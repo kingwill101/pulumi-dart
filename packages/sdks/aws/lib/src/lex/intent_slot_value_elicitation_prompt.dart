@@ -1,37 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'intent_slot_value_elicitation_prompt_message.dart';
 
-class IntentSlotValueElicitationPrompt {
+class const IntentSlotValueElicitationPrompt({
   /// The number of times to prompt the user for information. Must be a number between 1 and 5 (inclusive).
-  final pulumi.Input<int> maxAttempts;
-  final pulumi.Input<List<IntentSlotValueElicitationPromptMessage>> messages;
-  final pulumi.Input<String?>? responseCard;
-
-  /// Creates a new [IntentSlotValueElicitationPrompt].
-  /// [maxAttempts] The number of times to prompt the user for information. Must be a number between 1 and 5 (inclusive).
-  /// [messages] Required.
-  /// [responseCard] Optional.
-  const IntentSlotValueElicitationPrompt({
-    required this.maxAttempts,
-    required this.messages,
-    this.responseCard,
-  });
-
+  required final pulumi.Input<int> maxAttempts,
+  required final pulumi.Input<List<IntentSlotValueElicitationPromptMessage>>
+  messages,
+  final pulumi.Input<String?>? responseCard,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxAttempts': maxAttempts,
-      'messages': pulumi.Input.mapInputValue<List<IntentSlotValueElicitationPromptMessage>, List<Map<String, dynamic>>>(messages, (value) => pulumi.Input.encodeList<IntentSlotValueElicitationPromptMessage, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'messages':
+          pulumi.Input.mapInputValue<
+            List<IntentSlotValueElicitationPromptMessage>,
+            List<Map<String, dynamic>>
+          >(
+            messages,
+            (value) =>
+                pulumi.Input.encodeList<
+                  IntentSlotValueElicitationPromptMessage,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'responseCard': ?responseCard,
     };
   }
 
-  factory IntentSlotValueElicitationPrompt.fromMap(Map<String, dynamic> map) {
-    return IntentSlotValueElicitationPrompt(
-      maxAttempts: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxAttempts'])),
-      messages: pulumi.Input.fromValue(pulumi.Input.decodeList<IntentSlotValueElicitationPromptMessage>(map['messages']!, (value) => IntentSlotValueElicitationPromptMessage.fromMap((value as Map).cast<String, dynamic>()))),
-      responseCard: (() { final guardedValue = map['responseCard']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxAttempts: pulumi.decodeInput(map['maxAttempts'], pulumi.decodeInt),
+      messages: pulumi.decodeInput(
+        map['messages'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          IntentSlotValueElicitationPromptMessage.fromMap,
+        ),
+      ),
+      responseCard: pulumi.decodeOptionalInput(
+        map['responseCard'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

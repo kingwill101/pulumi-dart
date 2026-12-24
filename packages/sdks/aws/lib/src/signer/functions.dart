@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_signing_job_args.dart';
 import 'get_signing_job_result.dart';
 import 'get_signing_profile_args.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetSigningJobResult> getSigningJobOutput(
   GetSigningJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:signer/getSigningJob:getSigningJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSigningJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:signer/getSigningJob:getSigningJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSigningJobResult.fromMap);
 }
 
 /// Provides information about a Signer Signing Profile.
@@ -255,9 +258,11 @@ pulumi.Output<GetSigningProfileResult> getSigningProfileOutput(
   GetSigningProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:signer/getSigningProfile:getSigningProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSigningProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:signer/getSigningProfile:getSigningProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSigningProfileResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connectivity_test_args.dart';
 import 'connectivity_test_destination.dart';
 import 'connectivity_test_source.dart';
@@ -1388,6 +1389,7 @@ import 'connectivity_test_state.dart';
 class ConnectivityTest extends pulumi.CustomResource {
   /// Whether the analysis should skip firewall checking. Default value is false.
   late final pulumi.Output<bool?> bypassFirewallChecks;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1395,9 +1397,11 @@ class ConnectivityTest extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The user-supplied description of the Connectivity Test.
   /// Maximum of 512 characters.
   late final pulumi.Output<String?> description;
+
   /// Required. Destination specification of the Connectivity Test.
   /// You can use a combination of destination IP address, URI of a supported
   /// endpoint, project ID, or VPC network to identify the destination location.
@@ -1406,30 +1410,39 @@ class ConnectivityTest extends pulumi.CustomResource {
   /// destination that you don't intend to test.
   /// Structure is documented below.
   late final pulumi.Output<ConnectivityTestDestination> destination;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Resource labels to represent user-provided metadata.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Unique name for the connectivity test.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// IP Protocol of the test. When not provided, "TCP" is assumed.
   late final pulumi.Output<String?> protocol;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Other projects that may be relevant for reachability analysis.
   /// This is applicable to scenarios where a test can cross project
   /// boundaries.
   late final pulumi.Output<List<String>?> relatedProjects;
+
   /// Whether run analysis for the return path from destination to source.
   /// Default value is false.
   late final pulumi.Output<bool?> roundTrip;
+
   /// Required. Source specification of the Connectivity Test.
   /// You can use a combination of source IP address, URI of a supported
   /// endpoint, project ID, or VPC network to identify the source location.
@@ -1448,25 +1461,59 @@ class ConnectivityTest extends pulumi.CustomResource {
     ConnectivityTestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkmanagement/connectivityTest:ConnectivityTest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networkmanagement/connectivityTest:ConnectivityTest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     bypassFirewallChecks = registerOutput<bool?>('bypassFirewallChecks');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destination = registerOutput<ConnectivityTestDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityTestDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    destination = registerOutput<ConnectivityTestDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectivityTestDestination.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     protocol = registerOutput<String?>('protocol');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    relatedProjects = registerOutput<List<String>?>('relatedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    relatedProjects = registerOutput<List<String>?>(
+      'relatedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     roundTrip = registerOutput<bool?>('roundTrip');
-    source = registerOutput<ConnectivityTestSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityTestSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ConnectivityTestSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectivityTestSource.fromMap),
+    );
   }
 
   /// Gets an existing [ConnectivityTest] resource's state with the given [name] and [id].
@@ -1488,24 +1535,58 @@ class ConnectivityTest extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkmanagement/connectivityTest:ConnectivityTest',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkmanagement/connectivityTest:ConnectivityTest',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bypassFirewallChecks = registerOutput<bool?>('bypassFirewallChecks');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destination = registerOutput<ConnectivityTestDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityTestDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    destination = registerOutput<ConnectivityTestDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectivityTestDestination.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     protocol = registerOutput<String?>('protocol');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    relatedProjects = registerOutput<List<String>?>('relatedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    relatedProjects = registerOutput<List<String>?>(
+      'relatedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     roundTrip = registerOutput<bool?>('roundTrip');
-    source = registerOutput<ConnectivityTestSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityTestSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ConnectivityTestSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectivityTestSource.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ConnectivityTest] resource.
@@ -1515,21 +1596,55 @@ class ConnectivityTest extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     bypassFirewallChecks = registerOutput<bool?>('bypassFirewallChecks');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destination = registerOutput<ConnectivityTestDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityTestDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    destination = registerOutput<ConnectivityTestDestination>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectivityTestDestination.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     protocol = registerOutput<String?>('protocol');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    relatedProjects = registerOutput<List<String>?>('relatedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    relatedProjects = registerOutput<List<String>?>(
+      'relatedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     roundTrip = registerOutput<bool?>('roundTrip');
-    source = registerOutput<ConnectivityTestSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectivityTestSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<ConnectivityTestSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectivityTestSource.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_admin_rule_collection_args.dart';
 import 'network_manager_admin_rule_collection_state.dart';
 
@@ -395,10 +396,13 @@ import 'network_manager_admin_rule_collection_state.dart';
 class NetworkManagerAdminRuleCollection extends pulumi.CustomResource {
   /// A description of the Network Manager Admin Rule Collection.
   late final pulumi.Output<String?> description;
+
   /// Specifies the name which should be used for this Network Manager Admin Rule Collection. Changing this forces a new Network Manager Admin Rule Collection to be created.
   late final pulumi.Output<String> name;
+
   /// A list of Network Group ID which this Network Manager Admin Rule Collection applies to.
   late final pulumi.Output<List<String>> networkGroupIds;
+
   /// Specifies the ID of the Network Manager Security Admin Configuration. Changing this forces a new Network Manager Admin Rule Collection to be created.
   late final pulumi.Output<String> securityAdminConfigurationId;
 
@@ -411,15 +415,23 @@ class NetworkManagerAdminRuleCollection extends pulumi.CustomResource {
     NetworkManagerAdminRuleCollectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerAdminRuleCollection:NetworkManagerAdminRuleCollection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/networkManagerAdminRuleCollection:NetworkManagerAdminRuleCollection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    networkGroupIds = registerOutput<List<String>>('networkGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityAdminConfigurationId = registerOutput<String>('securityAdminConfigurationId');
+    networkGroupIds = registerOutput<List<String>>(
+      'networkGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityAdminConfigurationId = registerOutput<String>(
+      'securityAdminConfigurationId',
+    );
   }
 
   /// Gets an existing [NetworkManagerAdminRuleCollection] resource's state with the given [name] and [id].
@@ -441,15 +453,23 @@ class NetworkManagerAdminRuleCollection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerAdminRuleCollection:NetworkManagerAdminRuleCollection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/networkManagerAdminRuleCollection:NetworkManagerAdminRuleCollection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    networkGroupIds = registerOutput<List<String>>('networkGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityAdminConfigurationId = registerOutput<String>('securityAdminConfigurationId');
+    networkGroupIds = registerOutput<List<String>>(
+      'networkGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityAdminConfigurationId = registerOutput<String>(
+      'securityAdminConfigurationId',
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkManagerAdminRuleCollection] resource.
@@ -462,8 +482,16 @@ class NetworkManagerAdminRuleCollection extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    networkGroupIds = registerOutput<List<String>>('networkGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityAdminConfigurationId = registerOutput<String>('securityAdminConfigurationId');
+    name = registerOutput<String>('name');
+    networkGroupIds = registerOutput<List<String>>(
+      'networkGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityAdminConfigurationId = registerOutput<String>(
+      'securityAdminConfigurationId',
+    );
   }
 }

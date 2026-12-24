@@ -1,74 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProduct.
-class GetProductResult {
-  final String? acceptLanguage;
+class const GetProductResult({
+  final String? acceptLanguage,
+
   /// ARN of the product.
-  final String? arn;
+  final String? arn,
+
   /// Time when the product was created.
-  final String? createdTime;
+  final String? createdTime,
+
   /// Description of the product.
-  final String? description;
+  final String? description,
+
   /// Vendor of the product.
-  final String? distributor;
+  final String? distributor,
+
   /// Whether the product has a default path.
-  final bool? hasDefaultPath;
-  final String? id;
+  final bool? hasDefaultPath,
+  final String? id,
+
   /// Name of the product.
-  final String? name;
+  final String? name,
+
   /// Owner of the product.
-  final String? owner;
-  final String? region;
+  final String? owner,
+  final String? region,
+
   /// Status of the product.
-  final String? status;
+  final String? status,
+
   /// Field that provides support information about the product.
-  final String? supportDescription;
+  final String? supportDescription,
+
   /// Contact email for product support.
-  final String? supportEmail;
+  final String? supportEmail,
+
   /// Contact URL for product support.
-  final String? supportUrl;
+  final String? supportUrl,
+
   /// Tags applied to the product.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Type of product.
-  final String? type;
-
-  /// Creates a new [GetProductResult].
-  /// [acceptLanguage] Optional.
-  /// [arn] ARN of the product.
-  /// [createdTime] Time when the product was created.
-  /// [description] Description of the product.
-  /// [distributor] Vendor of the product.
-  /// [hasDefaultPath] Whether the product has a default path.
-  /// [id] Optional.
-  /// [name] Name of the product.
-  /// [owner] Owner of the product.
-  /// [region] Optional.
-  /// [status] Status of the product.
-  /// [supportDescription] Field that provides support information about the product.
-  /// [supportEmail] Contact email for product support.
-  /// [supportUrl] Contact URL for product support.
-  /// [tags] Tags applied to the product.
-  /// [type] Type of product.
-  const GetProductResult({
-    this.acceptLanguage,
-    this.arn,
-    this.createdTime,
-    this.description,
-    this.distributor,
-    this.hasDefaultPath,
-    this.id,
-    this.name,
-    this.owner,
-    this.region,
-    this.status,
-    this.supportDescription,
-    this.supportEmail,
-    this.supportUrl,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptLanguage': ?acceptLanguage,
@@ -90,24 +68,48 @@ class GetProductResult {
     };
   }
 
-  factory GetProductResult.fromMap(Map<String, dynamic> map) {
-    return GetProductResult(
-      acceptLanguage: (() { final guardedValue = map['acceptLanguage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTime: (() { final guardedValue = map['createdTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      distributor: (() { final guardedValue = map['distributor']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hasDefaultPath: (() { final guardedValue = map['hasDefaultPath']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportDescription: (() { final guardedValue = map['supportDescription']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportEmail: (() { final guardedValue = map['supportEmail']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportUrl: (() { final guardedValue = map['supportUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptLanguage: pulumi.decodeOptional(
+        map['acceptLanguage'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      createdTime: pulumi.decodeOptional(
+        map['createdTime'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      distributor: pulumi.decodeOptional(
+        map['distributor'],
+        pulumi.decodeString,
+      ),
+      hasDefaultPath: pulumi.decodeOptional(
+        map['hasDefaultPath'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeOptional(map['owner'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      supportDescription: pulumi.decodeOptional(
+        map['supportDescription'],
+        pulumi.decodeString,
+      ),
+      supportEmail: pulumi.decodeOptional(
+        map['supportEmail'],
+        pulumi.decodeString,
+      ),
+      supportUrl: pulumi.decodeOptional(map['supportUrl'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

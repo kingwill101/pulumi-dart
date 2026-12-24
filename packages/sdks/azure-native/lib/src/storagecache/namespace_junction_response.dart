@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class NamespaceJunctionResponse {
   /// Namespace path on a cache for a Storage Target.
   final pulumi.Input<String?>? namespacePath;
+
   /// Name of the access policy applied to this junction.
   final pulumi.Input<String?>? nfsAccessPolicy;
+
   /// NFS export where targetPath exists.
   final pulumi.Input<String?>? nfsExport;
+
   /// Path in Storage Target to which namespacePath points.
   final pulumi.Input<String?>? targetPath;
 
@@ -18,7 +21,7 @@ class NamespaceJunctionResponse {
   /// [nfsAccessPolicy] Name of the access policy applied to this junction.
   /// [nfsExport] NFS export where targetPath exists.
   /// [targetPath] Path in Storage Target to which namespacePath points.
-  NamespaceJunctionResponse({
+  new({
     this.namespacePath,
     pulumi.Input<String?>? nfsAccessPolicy,
     this.nfsExport,
@@ -34,12 +37,24 @@ class NamespaceJunctionResponse {
     };
   }
 
-  factory NamespaceJunctionResponse.fromMap(Map<String, dynamic> map) {
-    return NamespaceJunctionResponse(
-      namespacePath: (() { final guardedValue = map['namespacePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nfsAccessPolicy: (() { final guardedValue = map['nfsAccessPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nfsExport: (() { final guardedValue = map['nfsExport']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetPath: (() { final guardedValue = map['targetPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespacePath: pulumi.decodeOptionalInput(
+        map['namespacePath'],
+        pulumi.decodeString,
+      ),
+      nfsAccessPolicy: pulumi.decodeOptionalInput(
+        map['nfsAccessPolicy'],
+        pulumi.decodeString,
+      ),
+      nfsExport: pulumi.decodeOptionalInput(
+        map['nfsExport'],
+        pulumi.decodeString,
+      ),
+      targetPath: pulumi.decodeOptionalInput(
+        map['targetPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

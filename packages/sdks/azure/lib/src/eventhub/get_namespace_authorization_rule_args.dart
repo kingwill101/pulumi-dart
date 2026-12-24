@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNamespaceAuthorizationRule.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_namespace_authorization_rule_get_namespace_authorization_rule_args_doc}
-class GetNamespaceAuthorizationRuleArgs {
+class const GetNamespaceAuthorizationRuleArgs({
   /// The name of the EventHub Authorization Rule resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the EventHub Namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the resource group in which the EventHub Namespace exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNamespaceAuthorizationRuleArgs].
-  /// [name] The name of the EventHub Authorization Rule resource.
-  /// [namespaceName] Specifies the name of the EventHub Namespace.
-  /// [resourceGroupName] The name of the resource group in which the EventHub Namespace exists.
-  const GetNamespaceAuthorizationRuleArgs({
-    required this.name,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetNamespaceAuthorizationRuleArgs {
     };
   }
 
-  factory GetNamespaceAuthorizationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceAuthorizationRuleArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

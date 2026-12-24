@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity_response.dart';
 import 'project_args.dart';
 import 'project_catalog_settings_response.dart';
@@ -370,30 +371,43 @@ import 'system_data_response.dart';
 class Project extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Settings to be used when associating a project with a catalog.
   late final pulumi.Output<ProjectCatalogSettingsResponse?> catalogSettings;
+
   /// Description of the project.
   late final pulumi.Output<String?> description;
+
   /// Resource Id of an associated DevCenter
   late final pulumi.Output<String?> devCenterId;
+
   /// The URI of the Dev Center resource this project is associated with.
   late final pulumi.Output<String> devCenterUri;
+
   /// The display name of the project.
   late final pulumi.Output<String?> displayName;
+
   /// Managed identity properties
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// When specified, limits the maximum number of Dev Boxes a single user can create across all pools in the project. This will have no effect on existing Dev Boxes when reduced.
   late final pulumi.Output<int?> maxDevBoxesPerUser;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -406,24 +420,46 @@ class Project extends pulumi.CustomResource {
     ProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:devcenter:Project',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:devcenter:Project',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    catalogSettings = registerOutput<ProjectCatalogSettingsResponse?>('catalogSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectCatalogSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    catalogSettings = registerOutput<ProjectCatalogSettingsResponse?>(
+      'catalogSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectCatalogSettingsResponse.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     devCenterId = registerOutput<String?>('devCenterId');
     devCenterUri = registerOutput<String>('devCenterUri');
     displayName = registerOutput<String?>('displayName');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     maxDevBoxesPerUser = registerOutput<int?>('maxDevBoxesPerUser');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -437,18 +473,40 @@ class Project extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    catalogSettings = registerOutput<ProjectCatalogSettingsResponse?>('catalogSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectCatalogSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    catalogSettings = registerOutput<ProjectCatalogSettingsResponse?>(
+      'catalogSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectCatalogSettingsResponse.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
     devCenterId = registerOutput<String?>('devCenterId');
     devCenterUri = registerOutput<String>('devCenterUri');
     displayName = registerOutput<String?>('displayName');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     maxDevBoxesPerUser = registerOutput<int?>('maxDevBoxesPerUser');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

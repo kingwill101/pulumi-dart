@@ -1,65 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_global_cluster_member.dart';
 
 /// Result data returned by getGlobalCluster.
-class GetGlobalClusterResult {
+class const GetGlobalClusterResult({
   /// RDS Global Cluster ARN
-  final String? arn;
+  final String? arn,
+
   /// Name of the automatically created database on cluster creation.
-  final String? databaseName;
+  final String? databaseName,
+
   /// If the Global Cluster should have deletion protection enabled. The database can't be deleted when this value is set to `true`.
-  final bool? deletionProtection;
+  final bool? deletionProtection,
+
   /// Endpoint for the Global Cluster.
-  final String? endpoint;
+  final String? endpoint,
+
   /// Name of the database engine.
-  final String? engine;
+  final String? engine,
+
   /// Current lifecycle support status of the database engine for this Global Cluster.
-  final String? engineLifecycleSupport;
+  final String? engineLifecycleSupport,
+
   /// Version of the database engine for this Global Cluster.
-  final String? engineVersion;
-  final String? identifier;
+  final String? engineVersion,
+  final String? identifier,
+
   /// Set of objects containing Global Cluster members.
-  final List<GetGlobalClusterMember>? members;
-  final String? region;
+  final List<GetGlobalClusterMember>? members,
+  final String? region,
+
   /// AWS Region-unique, immutable identifier for the global database cluster.
-  final String? resourceId;
+  final String? resourceId,
+
   /// Whether the DB cluster is encrypted.
-  final bool? storageEncrypted;
+  final bool? storageEncrypted,
+
   /// Map of tags assigned to the Global Cluster.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetGlobalClusterResult].
-  /// [arn] RDS Global Cluster ARN
-  /// [databaseName] Name of the automatically created database on cluster creation.
-  /// [deletionProtection] If the Global Cluster should have deletion protection enabled. The database can't be deleted when this value is set to `true`.
-  /// [endpoint] Endpoint for the Global Cluster.
-  /// [engine] Name of the database engine.
-  /// [engineLifecycleSupport] Current lifecycle support status of the database engine for this Global Cluster.
-  /// [engineVersion] Version of the database engine for this Global Cluster.
-  /// [identifier] Optional.
-  /// [members] Set of objects containing Global Cluster members.
-  /// [region] Optional.
-  /// [resourceId] AWS Region-unique, immutable identifier for the global database cluster.
-  /// [storageEncrypted] Whether the DB cluster is encrypted.
-  /// [tags] Map of tags assigned to the Global Cluster.
-  const GetGlobalClusterResult({
-    this.arn,
-    this.databaseName,
-    this.deletionProtection,
-    this.endpoint,
-    this.engine,
-    this.engineLifecycleSupport,
-    this.engineVersion,
-    this.identifier,
-    this.members,
-    this.region,
-    this.resourceId,
-    this.storageEncrypted,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -70,7 +51,14 @@ class GetGlobalClusterResult {
       'engineLifecycleSupport': ?engineLifecycleSupport,
       'engineVersion': ?engineVersion,
       'identifier': ?identifier,
-      'members': ?(() { final guardedValue = members; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetGlobalClusterMember, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'members': ?switch (members) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetGlobalClusterMember, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'region': ?region,
       'resourceId': ?resourceId,
       'storageEncrypted': ?storageEncrypted,
@@ -78,21 +66,43 @@ class GetGlobalClusterResult {
     };
   }
 
-  factory GetGlobalClusterResult.fromMap(Map<String, dynamic> map) {
-    return GetGlobalClusterResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engineLifecycleSupport: (() { final guardedValue = map['engineLifecycleSupport']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engineVersion: (() { final guardedValue = map['engineVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetGlobalClusterMember>(guardedValue, (value) => GetGlobalClusterMember.fromMap((value as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageEncrypted: (() { final guardedValue = map['storageEncrypted']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      databaseName: pulumi.decodeOptional(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      deletionProtection: pulumi.decodeOptional(
+        map['deletionProtection'],
+        pulumi.decodeBool,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      engine: pulumi.decodeOptional(map['engine'], pulumi.decodeString),
+      engineLifecycleSupport: pulumi.decodeOptional(
+        map['engineLifecycleSupport'],
+        pulumi.decodeString,
+      ),
+      engineVersion: pulumi.decodeOptional(
+        map['engineVersion'],
+        pulumi.decodeString,
+      ),
+      identifier: pulumi.decodeOptional(map['identifier'], pulumi.decodeString),
+      members: pulumi.decodeOptional(
+        map['members'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetGlobalClusterMember.fromMap),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      resourceId: pulumi.decodeOptional(map['resourceId'], pulumi.decodeString),
+      storageEncrypted: pulumi.decodeOptional(
+        map['storageEncrypted'],
+        pulumi.decodeBool,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

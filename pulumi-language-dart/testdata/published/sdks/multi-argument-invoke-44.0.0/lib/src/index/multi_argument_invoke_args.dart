@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for multiArgumentInvoke.
 /// {@endtemplate}
 /// {@macro pulumi_index_multi_argument_invoke_args_doc}
-class MultiArgumentInvokeArgs {
-  final pulumi.Input<String> first;
-  final pulumi.Input<String?>? second;
-
-  /// Creates a new [MultiArgumentInvokeArgs].
-  /// [first] Required.
-  /// [second] Optional.
-  const MultiArgumentInvokeArgs({
-    required this.first,
-    this.second,
-  });
-
+class const MultiArgumentInvokeArgs({
+  required final pulumi.Input<String> first,
+  final pulumi.Input<String?>? second,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'first': first,
@@ -25,10 +17,10 @@ class MultiArgumentInvokeArgs {
     };
   }
 
-  factory MultiArgumentInvokeArgs.fromMap(Map<String, dynamic> map) {
-    return MultiArgumentInvokeArgs(
-      first: pulumi.Input.fromValue(map['first'] as String),
-      second: (() { final guardedValue = map['second']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      first: pulumi.decodeInput(map['first'], pulumi.decodeString),
+      second: pulumi.decodeOptionalInput(map['second'], pulumi.decodeString),
     );
   }
 }

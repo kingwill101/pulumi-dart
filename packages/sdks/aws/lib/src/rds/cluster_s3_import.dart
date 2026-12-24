@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterS3Import {
+class const ClusterS3Import({
   /// Bucket name where your backup is stored
-  final pulumi.Input<String> bucketName;
+  required final pulumi.Input<String> bucketName,
+
   /// Can be blank, but is the path to your backup
-  final pulumi.Input<String?>? bucketPrefix;
+  final pulumi.Input<String?>? bucketPrefix,
+
   /// Role applied to load the data.
-  final pulumi.Input<String> ingestionRole;
+  required final pulumi.Input<String> ingestionRole,
+
   /// Source engine for the backup
-  final pulumi.Input<String> sourceEngine;
+  required final pulumi.Input<String> sourceEngine,
+
   /// Version of the source engine used to make the backup
-  final pulumi.Input<String> sourceEngineVersion;
-
-  /// Creates a new [ClusterS3Import].
-  /// [bucketName] Bucket name where your backup is stored
-  /// [bucketPrefix] Can be blank, but is the path to your backup
-  /// [ingestionRole] Role applied to load the data.
-  /// [sourceEngine] Source engine for the backup
-  /// [sourceEngineVersion] Version of the source engine used to make the backup
-  const ClusterS3Import({
-    required this.bucketName,
-    this.bucketPrefix,
-    required this.ingestionRole,
-    required this.sourceEngine,
-    required this.sourceEngineVersion,
-  });
-
+  required final pulumi.Input<String> sourceEngineVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': bucketName,
@@ -38,13 +28,25 @@ class ClusterS3Import {
     };
   }
 
-  factory ClusterS3Import.fromMap(Map<String, dynamic> map) {
-    return ClusterS3Import(
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      bucketPrefix: (() { final guardedValue = map['bucketPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ingestionRole: pulumi.Input.fromValue(map['ingestionRole'] as String),
-      sourceEngine: pulumi.Input.fromValue(map['sourceEngine'] as String),
-      sourceEngineVersion: pulumi.Input.fromValue(map['sourceEngineVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      bucketPrefix: pulumi.decodeOptionalInput(
+        map['bucketPrefix'],
+        pulumi.decodeString,
+      ),
+      ingestionRole: pulumi.decodeInput(
+        map['ingestionRole'],
+        pulumi.decodeString,
+      ),
+      sourceEngine: pulumi.decodeInput(
+        map['sourceEngine'],
+        pulumi.decodeString,
+      ),
+      sourceEngineVersion: pulumi.decodeInput(
+        map['sourceEngineVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,39 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GlobalReachConnection.
 /// {@endtemplate}
 /// {@macro pulumi_avs_global_reach_connection_args_doc}
-class GlobalReachConnectionArgs {
+class const GlobalReachConnectionArgs({
   /// Authorization key from the peer express route used for the global reach
   /// connection
-  final pulumi.Input<String?>? authorizationKey;
+  final pulumi.Input<String?>? authorizationKey,
+
   /// The ID of the Private Cloud's ExpressRoute Circuit that is participating in the
   /// global reach connection
-  final pulumi.Input<String?>? expressRouteId;
+  final pulumi.Input<String?>? expressRouteId,
+
   /// Name of the global reach connection
-  final pulumi.Input<String?>? globalReachConnectionName;
+  final pulumi.Input<String?>? globalReachConnectionName,
+
   /// Identifier of the ExpressRoute Circuit to peer with in the global reach
   /// connection
-  final pulumi.Input<String?>? peerExpressRouteCircuit;
+  final pulumi.Input<String?>? peerExpressRouteCircuit,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GlobalReachConnectionArgs].
-  /// [authorizationKey] Authorization key from the peer express route used for the global reach
-  /// [expressRouteId] The ID of the Private Cloud's ExpressRoute Circuit that is participating in the
-  /// [globalReachConnectionName] Name of the global reach connection
-  /// [peerExpressRouteCircuit] Identifier of the ExpressRoute Circuit to peer with in the global reach
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GlobalReachConnectionArgs({
-    this.authorizationKey,
-    this.expressRouteId,
-    this.globalReachConnectionName,
-    this.peerExpressRouteCircuit,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationKey': ?authorizationKey,
@@ -50,14 +39,32 @@ class GlobalReachConnectionArgs {
     };
   }
 
-  factory GlobalReachConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GlobalReachConnectionArgs(
-      authorizationKey: (() { final guardedValue = map['authorizationKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expressRouteId: (() { final guardedValue = map['expressRouteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalReachConnectionName: (() { final guardedValue = map['globalReachConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerExpressRouteCircuit: (() { final guardedValue = map['peerExpressRouteCircuit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationKey: pulumi.decodeOptionalInput(
+        map['authorizationKey'],
+        pulumi.decodeString,
+      ),
+      expressRouteId: pulumi.decodeOptionalInput(
+        map['expressRouteId'],
+        pulumi.decodeString,
+      ),
+      globalReachConnectionName: pulumi.decodeOptionalInput(
+        map['globalReachConnectionName'],
+        pulumi.decodeString,
+      ),
+      peerExpressRouteCircuit: pulumi.decodeOptionalInput(
+        map['peerExpressRouteCircuit'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

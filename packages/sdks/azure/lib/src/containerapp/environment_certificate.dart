@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_certificate_args.dart';
 import 'environment_certificate_certificate_key_vault.dart';
 import 'environment_certificate_state.dart';
@@ -1041,28 +1042,39 @@ class EnvironmentCertificate extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** One of `certificateBlobBase64` and `certificateKeyVault` must be set.
   late final pulumi.Output<String?> certificateBlobBase64;
+
   /// A `certificateKeyVault` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** one of `certificateBlobBase64` and `certificateKeyVault` must be set.
-  late final pulumi.Output<EnvironmentCertificateCertificateKeyVault?> certificateKeyVault;
+  late final pulumi.Output<EnvironmentCertificateCertificateKeyVault?>
+  certificateKeyVault;
+
   /// The password for the Certificate. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** required if `certificateBlobBase64` is specified.
   late final pulumi.Output<String?> certificatePassword;
+
   /// The Container App Managed Environment ID to configure this Certificate on. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerAppEnvironmentId;
+
   /// The expiration date for the Certificate.
   late final pulumi.Output<String> expirationDate;
+
   /// The date of issue for the Certificate.
   late final pulumi.Output<String> issueDate;
+
   /// The Certificate Issuer.
   late final pulumi.Output<String> issuer;
+
   /// The name of the Container Apps Environment Certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Subject Name for the Certificate.
   late final pulumi.Output<String> subjectName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The Thumbprint of the Certificate.
   late final pulumi.Output<String> thumbprint;
 
@@ -1075,22 +1087,40 @@ class EnvironmentCertificate extends pulumi.CustomResource {
     EnvironmentCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentCertificate:EnvironmentCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['certificatePassword'],
-        ) {
+         'azure:containerapp/environmentCertificate:EnvironmentCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['certificatePassword'],
+       ) {
     certificateBlobBase64 = registerOutput<String?>('certificateBlobBase64');
-    certificateKeyVault = registerOutput<EnvironmentCertificateCertificateKeyVault?>('certificateKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentCertificateCertificateKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificatePassword = registerOutput<String?>('certificatePassword', isSecret: true);
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    certificateKeyVault =
+        registerOutput<EnvironmentCertificateCertificateKeyVault?>(
+          'certificateKeyVault',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnvironmentCertificateCertificateKeyVault.fromMap,
+          ),
+        );
+    certificatePassword = registerOutput<String?>(
+      'certificatePassword',
+      isSecret: true,
+    );
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     expirationDate = registerOutput<String>('expirationDate');
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     this.name = registerOutput<String>('name');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
   }
 
@@ -1113,21 +1143,39 @@ class EnvironmentCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentCertificate:EnvironmentCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerapp/environmentCertificate:EnvironmentCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateBlobBase64 = registerOutput<String?>('certificateBlobBase64');
-    certificateKeyVault = registerOutput<EnvironmentCertificateCertificateKeyVault?>('certificateKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentCertificateCertificateKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificatePassword = registerOutput<String?>('certificatePassword', isSecret: true);
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    certificateKeyVault =
+        registerOutput<EnvironmentCertificateCertificateKeyVault?>(
+          'certificateKeyVault',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnvironmentCertificateCertificateKeyVault.fromMap,
+          ),
+        );
+    certificatePassword = registerOutput<String?>(
+      'certificatePassword',
+      isSecret: true,
+    );
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     expirationDate = registerOutput<String>('expirationDate');
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     this.name = registerOutput<String>('name');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
   }
 
@@ -1138,19 +1186,37 @@ class EnvironmentCertificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['certificatePassword'],
+        additionalSecretOutputs: const ['certificatePassword'],
         isResourceReference: true,
       ) {
     certificateBlobBase64 = registerOutput<String?>('certificateBlobBase64');
-    certificateKeyVault = registerOutput<EnvironmentCertificateCertificateKeyVault?>('certificateKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentCertificateCertificateKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificatePassword = registerOutput<String?>('certificatePassword', isSecret: true);
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    certificateKeyVault =
+        registerOutput<EnvironmentCertificateCertificateKeyVault?>(
+          'certificateKeyVault',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnvironmentCertificateCertificateKeyVault.fromMap,
+          ),
+        );
+    certificatePassword = registerOutput<String?>(
+      'certificatePassword',
+      isSecret: true,
+    );
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     expirationDate = registerOutput<String>('expirationDate');
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     subjectName = registerOutput<String>('subjectName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
   }
 }

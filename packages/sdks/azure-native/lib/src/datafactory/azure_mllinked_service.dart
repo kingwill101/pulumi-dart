@@ -1,83 +1,80 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Azure ML Studio Web Service linked service.
-class AzureMLLinkedService {
+class const AzureMLLinkedService({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The API key for accessing the Azure ML model endpoint.
-  final pulumi.Input<dynamic> apiKey;
+  required final pulumi.Input<dynamic> apiKey,
+
   /// Type of authentication (Required to specify MSI) used to connect to AzureML. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? authentication;
+  final pulumi.Input<dynamic>? authentication,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// The Batch Execution REST URL for an Azure ML Studio Web Service endpoint. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> mlEndpoint;
+  required final pulumi.Input<dynamic> mlEndpoint,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// The ID of the service principal used to authenticate against the ARM-based updateResourceEndpoint of an Azure ML Studio web service. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalId;
+  final pulumi.Input<dynamic>? servicePrincipalId,
+
   /// The key of the service principal used to authenticate against the ARM-based updateResourceEndpoint of an Azure ML Studio web service.
-  final pulumi.Input<dynamic>? servicePrincipalKey;
+  final pulumi.Input<dynamic>? servicePrincipalKey,
+
   /// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? tenant;
+  final pulumi.Input<dynamic>? tenant,
+
   /// Type of linked service.
   /// Expected value is 'AzureML'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The Update Resource REST URL for an Azure ML Studio Web Service endpoint. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? updateResourceEndpoint;
+  final pulumi.Input<dynamic>? updateResourceEndpoint,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [AzureMLLinkedService].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [apiKey] The API key for accessing the Azure ML model endpoint.
-  /// [authentication] Type of authentication (Required to specify MSI) used to connect to AzureML. Type: string (or Expression with resultType string).
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [mlEndpoint] The Batch Execution REST URL for an Azure ML Studio Web Service endpoint. Type: string (or Expression with resultType string).
-  /// [parameters] Parameters for linked service.
-  /// [servicePrincipalId] The ID of the service principal used to authenticate against the ARM-based updateResourceEndpoint of an Azure ML Studio web service. Type: string (or Expression with resultType string).
-  /// [servicePrincipalKey] The key of the service principal used to authenticate against the ARM-based updateResourceEndpoint of an Azure ML Studio web service.
-  /// [tenant] The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
-  /// [type] Type of linked service.
-  /// [updateResourceEndpoint] The Update Resource REST URL for an Azure ML Studio Web Service endpoint. Type: string (or Expression with resultType string).
-  /// [version] Version of the linked service.
-  const AzureMLLinkedService({
-    this.annotations,
-    required this.apiKey,
-    this.authentication,
-    this.connectVia,
-    this.description,
-    this.encryptedCredential,
-    required this.mlEndpoint,
-    this.parameters,
-    this.servicePrincipalId,
-    this.servicePrincipalKey,
-    this.tenant,
-    required this.type,
-    this.updateResourceEndpoint,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
       'apiKey': apiKey,
       'authentication': ?authentication,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
       'encryptedCredential': ?encryptedCredential,
       'mlEndpoint': mlEndpoint,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'servicePrincipalId': ?servicePrincipalId,
       'servicePrincipalKey': ?servicePrincipalKey,
       'tenant': ?tenant,
@@ -87,22 +84,50 @@ class AzureMLLinkedService {
     };
   }
 
-  factory AzureMLLinkedService.fromMap(Map<String, dynamic> map) {
-    return AzureMLLinkedService(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      apiKey: pulumi.Input.fromValue(map['apiKey']),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mlEndpoint: pulumi.Input.fromValue(map['mlEndpoint']),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      servicePrincipalId: (() { final guardedValue = map['servicePrincipalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalKey: (() { final guardedValue = map['servicePrincipalKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenant: (() { final guardedValue = map['tenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      updateResourceEndpoint: (() { final guardedValue = map['updateResourceEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      apiKey: pulumi.decodeInput(map['apiKey'], (value) => value),
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      mlEndpoint: pulumi.decodeInput(map['mlEndpoint'], (value) => value),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      servicePrincipalId: pulumi.decodeOptionalInput(
+        map['servicePrincipalId'],
+        (value) => value,
+      ),
+      servicePrincipalKey: pulumi.decodeOptionalInput(
+        map['servicePrincipalKey'],
+        (value) => value,
+      ),
+      tenant: pulumi.decodeOptionalInput(map['tenant'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      updateResourceEndpoint: pulumi.decodeOptionalInput(
+        map['updateResourceEndpoint'],
+        (value) => value,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

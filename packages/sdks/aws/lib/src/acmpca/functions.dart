@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_args.dart';
 import 'get_certificate_authority_args.dart';
 import 'get_certificate_authority_result.dart';
@@ -133,11 +134,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:acmpca/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:acmpca/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Get information on a AWS Certificate Manager Private Certificate Authority (ACM PCA Certificate Authority).
@@ -262,9 +265,11 @@ pulumi.Output<GetCertificateAuthorityResult> getCertificateAuthorityOutput(
   GetCertificateAuthorityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:acmpca/getCertificateAuthority:getCertificateAuthority',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateAuthorityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:acmpca/getCertificateAuthority:getCertificateAuthority',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateAuthorityResult.fromMap);
 }

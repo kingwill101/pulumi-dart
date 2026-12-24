@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_routing_address_args.dart';
 import 'email_routing_address_state.dart';
 
@@ -129,17 +130,23 @@ import 'email_routing_address_state.dart';
 class EmailRoutingAddress extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The date and time the destination address has been created.
   late final pulumi.Output<String> created;
+
   /// The contact email address of the user.
   late final pulumi.Output<String> email;
+
   /// The date and time the destination address was last modified.
   late final pulumi.Output<String> modified;
+
   /// Destination address status. Non-admin callers may only set verified addresses back to unverified; setting to verified requires admin privileges.
   /// Available values: "unverified", "verified".
   late final pulumi.Output<String?> status;
+
   /// Destination address tag. (Deprecated, replaced by destination address identifier)
   late final pulumi.Output<String> tag;
+
   /// The date and time the destination address has been verified. Null means not verified yet.
   late final pulumi.Output<String> verified;
 
@@ -152,11 +159,11 @@ class EmailRoutingAddress extends pulumi.CustomResource {
     EmailRoutingAddressArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingAddress:EmailRoutingAddress',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailRoutingAddress:EmailRoutingAddress',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     email = registerOutput<String>('email');
@@ -185,11 +192,11 @@ class EmailRoutingAddress extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingAddress:EmailRoutingAddress',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailRoutingAddress:EmailRoutingAddress',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     email = registerOutput<String>('email');

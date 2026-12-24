@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties to attach new disk to the Virtual Machine.
-class AttachNewDataDiskOptions {
+class const AttachNewDataDiskOptions({
   /// The name of the disk to be attached.
-  final pulumi.Input<String?>? diskName;
+  final pulumi.Input<String?>? diskName,
+
   /// Size of the disk to be attached in Gibibytes.
-  final pulumi.Input<int?>? diskSizeGiB;
+  final pulumi.Input<int?>? diskSizeGiB,
+
   /// The storage type for the disk (i.e. Standard, Premium).
-  final pulumi.Input<dynamic>? diskType;
-
-  /// Creates a new [AttachNewDataDiskOptions].
-  /// [diskName] The name of the disk to be attached.
-  /// [diskSizeGiB] Size of the disk to be attached in Gibibytes.
-  /// [diskType] The storage type for the disk (i.e. Standard, Premium).
-  const AttachNewDataDiskOptions({
-    this.diskName,
-    this.diskSizeGiB,
-    this.diskType,
-  });
-
+  final pulumi.Input<dynamic>? diskType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskName': ?diskName,
@@ -29,11 +21,17 @@ class AttachNewDataDiskOptions {
     };
   }
 
-  factory AttachNewDataDiskOptions.fromMap(Map<String, dynamic> map) {
-    return AttachNewDataDiskOptions(
-      diskName: (() { final guardedValue = map['diskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskSizeGiB: (() { final guardedValue = map['diskSizeGiB']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      diskType: (() { final guardedValue = map['diskType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskName: pulumi.decodeOptionalInput(
+        map['diskName'],
+        pulumi.decodeString,
+      ),
+      diskSizeGiB: pulumi.decodeOptionalInput(
+        map['diskSizeGiB'],
+        pulumi.decodeInt,
+      ),
+      diskType: pulumi.decodeOptionalInput(map['diskType'], (value) => value),
     );
   }
 }

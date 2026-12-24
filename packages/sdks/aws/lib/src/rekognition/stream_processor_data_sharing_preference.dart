@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamProcessorDataSharingPreference {
+class const StreamProcessorDataSharingPreference({
   /// Whether you are sharing data with Rekognition to improve model performance.
-  final pulumi.Input<bool> optIn;
-
-  /// Creates a new [StreamProcessorDataSharingPreference].
-  /// [optIn] Whether you are sharing data with Rekognition to improve model performance.
-  const StreamProcessorDataSharingPreference({
-    required this.optIn,
-  });
-
+  required final pulumi.Input<bool> optIn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'optIn': optIn,
-    };
+    return <String, dynamic>{'optIn': optIn};
   }
 
-  factory StreamProcessorDataSharingPreference.fromMap(Map<String, dynamic> map) {
-    return StreamProcessorDataSharingPreference(
-      optIn: pulumi.Input.fromValue(map['optIn'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(optIn: pulumi.decodeInput(map['optIn'], pulumi.decodeBool));
   }
 }

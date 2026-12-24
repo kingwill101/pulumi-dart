@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ClusterPrincipalAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_kusto_cluster_principal_assignment_cluster_principal_assignment_args_doc}
-class ClusterPrincipalAssignmentArgs {
+class const ClusterPrincipalAssignmentArgs({
   /// The name of the cluster in which to create the resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the Kusto cluster principal assignment. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The object id of the principal. Changing this forces a new resource to be created.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The type of the principal. Valid values include `App`, `Group`, `User`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> principalType;
+  required final pulumi.Input<String> principalType,
+
   /// The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The cluster role assigned to the principal. Valid values include `AllDatabasesAdmin`, `AllDatabasesViewer`, and `AllDatabasesMonitor`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// The tenant id in which the principal resides. Changing this forces a new resource to be created.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [ClusterPrincipalAssignmentArgs].
-  /// [clusterName] The name of the cluster in which to create the resource. Changing this forces a new resource to be created.
-  /// [name] The name of the Kusto cluster principal assignment. Changing this forces a new resource to be created.
-  /// [principalId] The object id of the principal. Changing this forces a new resource to be created.
-  /// [principalType] The type of the principal. Valid values include `App`, `Group`, `User`. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
-  /// [role] The cluster role assigned to the principal. Valid values include `AllDatabasesAdmin`, `AllDatabasesViewer`, and `AllDatabasesMonitor`. Changing this forces a new resource to be created.
-  /// [tenantId] The tenant id in which the principal resides. Changing this forces a new resource to be created.
-  const ClusterPrincipalAssignmentArgs({
-    required this.clusterName,
-    this.name,
-    required this.principalId,
-    required this.principalType,
-    required this.resourceGroupName,
-    required this.role,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -52,15 +40,21 @@ class ClusterPrincipalAssignmentArgs {
     };
   }
 
-  factory ClusterPrincipalAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterPrincipalAssignmentArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      principalType: pulumi.Input.fromValue(map['principalType'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      principalType: pulumi.decodeInput(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

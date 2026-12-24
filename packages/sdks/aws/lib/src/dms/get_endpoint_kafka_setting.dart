@@ -2,69 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointKafkaSetting {
-  final pulumi.Input<String> broker;
-  final pulumi.Input<bool> includeControlDetails;
-  final pulumi.Input<bool> includeNullAndEmpty;
-  final pulumi.Input<bool> includePartitionValue;
-  final pulumi.Input<bool> includeTableAlterOperations;
-  final pulumi.Input<bool> includeTransactionDetails;
-  final pulumi.Input<String> messageFormat;
-  final pulumi.Input<int> messageMaxBytes;
-  final pulumi.Input<bool> noHexPrefix;
-  final pulumi.Input<bool> partitionIncludeSchemaTable;
-  final pulumi.Input<String> saslMechanism;
-  final pulumi.Input<String> saslPassword;
-  final pulumi.Input<String> saslUsername;
-  final pulumi.Input<String> securityProtocol;
-  final pulumi.Input<String> sslCaCertificateArn;
-  final pulumi.Input<String> sslClientCertificateArn;
-  final pulumi.Input<String> sslClientKeyArn;
-  final pulumi.Input<String> sslClientKeyPassword;
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [GetEndpointKafkaSetting].
-  /// [broker] Required.
-  /// [includeControlDetails] Required.
-  /// [includeNullAndEmpty] Required.
-  /// [includePartitionValue] Required.
-  /// [includeTableAlterOperations] Required.
-  /// [includeTransactionDetails] Required.
-  /// [messageFormat] Required.
-  /// [messageMaxBytes] Required.
-  /// [noHexPrefix] Required.
-  /// [partitionIncludeSchemaTable] Required.
-  /// [saslMechanism] Required.
-  /// [saslPassword] Required.
-  /// [saslUsername] Required.
-  /// [securityProtocol] Required.
-  /// [sslCaCertificateArn] Required.
-  /// [sslClientCertificateArn] Required.
-  /// [sslClientKeyArn] Required.
-  /// [sslClientKeyPassword] Required.
-  /// [topic] Required.
-  const GetEndpointKafkaSetting({
-    required this.broker,
-    required this.includeControlDetails,
-    required this.includeNullAndEmpty,
-    required this.includePartitionValue,
-    required this.includeTableAlterOperations,
-    required this.includeTransactionDetails,
-    required this.messageFormat,
-    required this.messageMaxBytes,
-    required this.noHexPrefix,
-    required this.partitionIncludeSchemaTable,
-    required this.saslMechanism,
-    required this.saslPassword,
-    required this.saslUsername,
-    required this.securityProtocol,
-    required this.sslCaCertificateArn,
-    required this.sslClientCertificateArn,
-    required this.sslClientKeyArn,
-    required this.sslClientKeyPassword,
-    required this.topic,
-  });
-
+class const GetEndpointKafkaSetting({
+  required final pulumi.Input<String> broker,
+  required final pulumi.Input<bool> includeControlDetails,
+  required final pulumi.Input<bool> includeNullAndEmpty,
+  required final pulumi.Input<bool> includePartitionValue,
+  required final pulumi.Input<bool> includeTableAlterOperations,
+  required final pulumi.Input<bool> includeTransactionDetails,
+  required final pulumi.Input<String> messageFormat,
+  required final pulumi.Input<int> messageMaxBytes,
+  required final pulumi.Input<bool> noHexPrefix,
+  required final pulumi.Input<bool> partitionIncludeSchemaTable,
+  required final pulumi.Input<String> saslMechanism,
+  required final pulumi.Input<String> saslPassword,
+  required final pulumi.Input<String> saslUsername,
+  required final pulumi.Input<String> securityProtocol,
+  required final pulumi.Input<String> sslCaCertificateArn,
+  required final pulumi.Input<String> sslClientCertificateArn,
+  required final pulumi.Input<String> sslClientKeyArn,
+  required final pulumi.Input<String> sslClientKeyPassword,
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'broker': broker,
@@ -89,27 +47,75 @@ class GetEndpointKafkaSetting {
     };
   }
 
-  factory GetEndpointKafkaSetting.fromMap(Map<String, dynamic> map) {
-    return GetEndpointKafkaSetting(
-      broker: pulumi.Input.fromValue(map['broker'] as String),
-      includeControlDetails: pulumi.Input.fromValue(map['includeControlDetails'] as bool),
-      includeNullAndEmpty: pulumi.Input.fromValue(map['includeNullAndEmpty'] as bool),
-      includePartitionValue: pulumi.Input.fromValue(map['includePartitionValue'] as bool),
-      includeTableAlterOperations: pulumi.Input.fromValue(map['includeTableAlterOperations'] as bool),
-      includeTransactionDetails: pulumi.Input.fromValue(map['includeTransactionDetails'] as bool),
-      messageFormat: pulumi.Input.fromValue(map['messageFormat'] as String),
-      messageMaxBytes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['messageMaxBytes'])),
-      noHexPrefix: pulumi.Input.fromValue(map['noHexPrefix'] as bool),
-      partitionIncludeSchemaTable: pulumi.Input.fromValue(map['partitionIncludeSchemaTable'] as bool),
-      saslMechanism: pulumi.Input.fromValue(map['saslMechanism'] as String),
-      saslPassword: pulumi.Input.fromValue(map['saslPassword'] as String),
-      saslUsername: pulumi.Input.fromValue(map['saslUsername'] as String),
-      securityProtocol: pulumi.Input.fromValue(map['securityProtocol'] as String),
-      sslCaCertificateArn: pulumi.Input.fromValue(map['sslCaCertificateArn'] as String),
-      sslClientCertificateArn: pulumi.Input.fromValue(map['sslClientCertificateArn'] as String),
-      sslClientKeyArn: pulumi.Input.fromValue(map['sslClientKeyArn'] as String),
-      sslClientKeyPassword: pulumi.Input.fromValue(map['sslClientKeyPassword'] as String),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      broker: pulumi.decodeInput(map['broker'], pulumi.decodeString),
+      includeControlDetails: pulumi.decodeInput(
+        map['includeControlDetails'],
+        pulumi.decodeBool,
+      ),
+      includeNullAndEmpty: pulumi.decodeInput(
+        map['includeNullAndEmpty'],
+        pulumi.decodeBool,
+      ),
+      includePartitionValue: pulumi.decodeInput(
+        map['includePartitionValue'],
+        pulumi.decodeBool,
+      ),
+      includeTableAlterOperations: pulumi.decodeInput(
+        map['includeTableAlterOperations'],
+        pulumi.decodeBool,
+      ),
+      includeTransactionDetails: pulumi.decodeInput(
+        map['includeTransactionDetails'],
+        pulumi.decodeBool,
+      ),
+      messageFormat: pulumi.decodeInput(
+        map['messageFormat'],
+        pulumi.decodeString,
+      ),
+      messageMaxBytes: pulumi.decodeInput(
+        map['messageMaxBytes'],
+        pulumi.decodeInt,
+      ),
+      noHexPrefix: pulumi.decodeInput(map['noHexPrefix'], pulumi.decodeBool),
+      partitionIncludeSchemaTable: pulumi.decodeInput(
+        map['partitionIncludeSchemaTable'],
+        pulumi.decodeBool,
+      ),
+      saslMechanism: pulumi.decodeInput(
+        map['saslMechanism'],
+        pulumi.decodeString,
+      ),
+      saslPassword: pulumi.decodeInput(
+        map['saslPassword'],
+        pulumi.decodeString,
+      ),
+      saslUsername: pulumi.decodeInput(
+        map['saslUsername'],
+        pulumi.decodeString,
+      ),
+      securityProtocol: pulumi.decodeInput(
+        map['securityProtocol'],
+        pulumi.decodeString,
+      ),
+      sslCaCertificateArn: pulumi.decodeInput(
+        map['sslCaCertificateArn'],
+        pulumi.decodeString,
+      ),
+      sslClientCertificateArn: pulumi.decodeInput(
+        map['sslClientCertificateArn'],
+        pulumi.decodeString,
+      ),
+      sslClientKeyArn: pulumi.decodeInput(
+        map['sslClientKeyArn'],
+        pulumi.decodeString,
+      ),
+      sslClientKeyPassword: pulumi.decodeInput(
+        map['sslClientKeyPassword'],
+        pulumi.decodeString,
+      ),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

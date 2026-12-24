@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificateMapEntry.
 /// {@endtemplate}
 /// {@macro pulumi_certificatemanager_v1_get_certificate_map_entry_args_doc}
-class GetCertificateMapEntryArgs {
-  final pulumi.Input<String> certificateMapEntryId;
-  final pulumi.Input<String> certificateMapId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCertificateMapEntryArgs].
-  /// [certificateMapEntryId] Required.
-  /// [certificateMapId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetCertificateMapEntryArgs({
-    required this.certificateMapEntryId,
-    required this.certificateMapId,
-    required this.location,
-    this.project,
-  });
-
+class const GetCertificateMapEntryArgs({
+  required final pulumi.Input<String> certificateMapEntryId,
+  required final pulumi.Input<String> certificateMapId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateMapEntryId': certificateMapEntryId,
@@ -33,12 +21,18 @@ class GetCertificateMapEntryArgs {
     };
   }
 
-  factory GetCertificateMapEntryArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateMapEntryArgs(
-      certificateMapEntryId: pulumi.Input.fromValue(map['certificateMapEntryId'] as String),
-      certificateMapId: pulumi.Input.fromValue(map['certificateMapId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateMapEntryId: pulumi.decodeInput(
+        map['certificateMapEntryId'],
+        pulumi.decodeString,
+      ),
+      certificateMapId: pulumi.decodeInput(
+        map['certificateMapId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

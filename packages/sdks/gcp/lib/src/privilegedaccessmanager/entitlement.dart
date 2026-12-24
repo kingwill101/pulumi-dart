@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'entitlement_additional_notification_targets.dart';
 import 'entitlement_approval_workflow.dart';
 import 'entitlement_args.dart';
@@ -444,14 +445,18 @@ import 'entitlement_state.dart';
 class Entitlement extends pulumi.CustomResource {
   /// AdditionalNotificationTargets includes email addresses to be notified.
   /// Structure is documented below.
-  late final pulumi.Output<EntitlementAdditionalNotificationTargets?> additionalNotificationTargets;
+  late final pulumi.Output<EntitlementAdditionalNotificationTargets?>
+  additionalNotificationTargets;
+
   /// The approvals needed before access will be granted to a requester.
   /// No approvals will be needed if this field is null. Different types of approval workflows that can be used to gate privileged access granting.
   /// Structure is documented below.
   late final pulumi.Output<EntitlementApprovalWorkflow?> approvalWorkflow;
+
   /// Output only. Create time stamp. A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z"
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -459,34 +464,46 @@ class Entitlement extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Who can create Grants using Entitlement. This list should contain at most one entry
   /// Structure is documented below.
   late final pulumi.Output<List<EntitlementEligibleUser>> eligibleUsers;
+
   /// The ID to use for this Entitlement. This will become the last part of the resource name.
   /// This value should be 4-63 characters, and valid characters are "[a-z]", "[0-9]", and "-". The first character should be from [a-z].
   /// This value should be unique among all other Entitlements under the specified `parent`.
   late final pulumi.Output<String> entitlementId;
+
   /// For Resource freshness validation (https://google.aip.dev/154)
   late final pulumi.Output<String> etag;
+
   /// The region of the Entitlement resource.
   late final pulumi.Output<String> location;
+
   /// The maximum amount of time for which access would be granted for a request.
   /// A requester can choose to ask for access for less than this duration but never more.
   /// Format: calculate the time in seconds and concatenate it with 's' i.e. 2 hours = "7200s", 45 minutes = "2700s"
   late final pulumi.Output<String> maxRequestDuration;
+
   /// Output Only. The entitlement's name follows a hierarchical structure, comprising the organization, folder, or project, alongside the region and a unique entitlement ID.
   /// Formats: organizations/{organization-number}/locations/{region}/entitlements/{entitlement-id}, folders/{folder-number}/locations/{region}/entitlements/{entitlement-id}, and projects/{project-id|project-number}/locations/{region}/entitlements/{entitlement-id}.
   late final pulumi.Output<String> name;
+
   /// Format: projects/{project-id|project-number} or organizations/{organization-number} or folders/{folder-number}
   late final pulumi.Output<String> parent;
+
   /// Privileged access that this service can be used to gate.
   /// Structure is documented below.
   late final pulumi.Output<EntitlementPrivilegedAccess> privilegedAccess;
+
   /// Defines the ways in which a requester should provide the justification while requesting for access.
   /// Structure is documented below.
-  late final pulumi.Output<EntitlementRequesterJustificationConfig> requesterJustificationConfig;
+  late final pulumi.Output<EntitlementRequesterJustificationConfig>
+  requesterJustificationConfig;
+
   /// Output only. The current state of the Entitlement.
   late final pulumi.Output<String> state;
+
   /// Output only. Update time stamp. A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> updateTime;
@@ -500,24 +517,53 @@ class Entitlement extends pulumi.CustomResource {
     EntitlementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:privilegedaccessmanager/entitlement:entitlement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    additionalNotificationTargets = registerOutput<EntitlementAdditionalNotificationTargets?>('additionalNotificationTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementAdditionalNotificationTargets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    approvalWorkflow = registerOutput<EntitlementApprovalWorkflow?>('approvalWorkflow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementApprovalWorkflow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:privilegedaccessmanager/entitlement:entitlement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    additionalNotificationTargets =
+        registerOutput<EntitlementAdditionalNotificationTargets?>(
+          'additionalNotificationTargets',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EntitlementAdditionalNotificationTargets.fromMap,
+          ),
+        );
+    approvalWorkflow = registerOutput<EntitlementApprovalWorkflow?>(
+      'approvalWorkflow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementApprovalWorkflow.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    eligibleUsers = registerOutput<List<EntitlementEligibleUser>>('eligibleUsers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntitlementEligibleUser>(guardedValue, (value) => EntitlementEligibleUser.fromMap((value as Map).cast<String, dynamic>())); });
+    eligibleUsers = registerOutput<List<EntitlementEligibleUser>>(
+      'eligibleUsers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntitlementEligibleUser.fromMap),
+      ),
+    );
     entitlementId = registerOutput<String>('entitlementId');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     maxRequestDuration = registerOutput<String>('maxRequestDuration');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    privilegedAccess = registerOutput<EntitlementPrivilegedAccess>('privilegedAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementPrivilegedAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    requesterJustificationConfig = registerOutput<EntitlementRequesterJustificationConfig>('requesterJustificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementRequesterJustificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privilegedAccess = registerOutput<EntitlementPrivilegedAccess>(
+      'privilegedAccess',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementPrivilegedAccess.fromMap),
+    );
+    requesterJustificationConfig =
+        registerOutput<EntitlementRequesterJustificationConfig>(
+          'requesterJustificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EntitlementRequesterJustificationConfig.fromMap,
+          ),
+        );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -541,24 +587,53 @@ class Entitlement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:privilegedaccessmanager/entitlement:entitlement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalNotificationTargets = registerOutput<EntitlementAdditionalNotificationTargets?>('additionalNotificationTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementAdditionalNotificationTargets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    approvalWorkflow = registerOutput<EntitlementApprovalWorkflow?>('approvalWorkflow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementApprovalWorkflow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:privilegedaccessmanager/entitlement:entitlement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalNotificationTargets =
+        registerOutput<EntitlementAdditionalNotificationTargets?>(
+          'additionalNotificationTargets',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EntitlementAdditionalNotificationTargets.fromMap,
+          ),
+        );
+    approvalWorkflow = registerOutput<EntitlementApprovalWorkflow?>(
+      'approvalWorkflow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementApprovalWorkflow.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    eligibleUsers = registerOutput<List<EntitlementEligibleUser>>('eligibleUsers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntitlementEligibleUser>(guardedValue, (value) => EntitlementEligibleUser.fromMap((value as Map).cast<String, dynamic>())); });
+    eligibleUsers = registerOutput<List<EntitlementEligibleUser>>(
+      'eligibleUsers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntitlementEligibleUser.fromMap),
+      ),
+    );
     entitlementId = registerOutput<String>('entitlementId');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     maxRequestDuration = registerOutput<String>('maxRequestDuration');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    privilegedAccess = registerOutput<EntitlementPrivilegedAccess>('privilegedAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementPrivilegedAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    requesterJustificationConfig = registerOutput<EntitlementRequesterJustificationConfig>('requesterJustificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementRequesterJustificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privilegedAccess = registerOutput<EntitlementPrivilegedAccess>(
+      'privilegedAccess',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementPrivilegedAccess.fromMap),
+    );
+    requesterJustificationConfig =
+        registerOutput<EntitlementRequesterJustificationConfig>(
+          'requesterJustificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EntitlementRequesterJustificationConfig.fromMap,
+          ),
+        );
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -572,19 +647,48 @@ class Entitlement extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalNotificationTargets = registerOutput<EntitlementAdditionalNotificationTargets?>('additionalNotificationTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementAdditionalNotificationTargets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    approvalWorkflow = registerOutput<EntitlementApprovalWorkflow?>('approvalWorkflow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementApprovalWorkflow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalNotificationTargets =
+        registerOutput<EntitlementAdditionalNotificationTargets?>(
+          'additionalNotificationTargets',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EntitlementAdditionalNotificationTargets.fromMap,
+          ),
+        );
+    approvalWorkflow = registerOutput<EntitlementApprovalWorkflow?>(
+      'approvalWorkflow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementApprovalWorkflow.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    eligibleUsers = registerOutput<List<EntitlementEligibleUser>>('eligibleUsers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntitlementEligibleUser>(guardedValue, (value) => EntitlementEligibleUser.fromMap((value as Map).cast<String, dynamic>())); });
+    eligibleUsers = registerOutput<List<EntitlementEligibleUser>>(
+      'eligibleUsers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntitlementEligibleUser.fromMap),
+      ),
+    );
     entitlementId = registerOutput<String>('entitlementId');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     maxRequestDuration = registerOutput<String>('maxRequestDuration');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    privilegedAccess = registerOutput<EntitlementPrivilegedAccess>('privilegedAccess', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementPrivilegedAccess.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    requesterJustificationConfig = registerOutput<EntitlementRequesterJustificationConfig>('requesterJustificationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementRequesterJustificationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privilegedAccess = registerOutput<EntitlementPrivilegedAccess>(
+      'privilegedAccess',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementPrivilegedAccess.fromMap),
+    );
+    requesterJustificationConfig =
+        registerOutput<EntitlementRequesterJustificationConfig>(
+          'requesterJustificationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EntitlementRequesterJustificationConfig.fromMap,
+          ),
+        );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
   }

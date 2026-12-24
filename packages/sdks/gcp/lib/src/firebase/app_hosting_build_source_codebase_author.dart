@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppHostingBuildSourceCodebaseAuthor {
+class const AppHostingBuildSourceCodebaseAuthor({
   /// Human-readable name. 63 character limit.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The 'email' field in a Git user's git.config, if available.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// The URI of an image file associated with the user's account in an
   /// external source control provider, if available.
-  final pulumi.Input<String?>? imageUri;
-
-  /// Creates a new [AppHostingBuildSourceCodebaseAuthor].
-  /// [displayName] Human-readable name. 63 character limit.
-  /// [email] The 'email' field in a Git user's git.config, if available.
-  /// [imageUri] The URI of an image file associated with the user's account in an
-  const AppHostingBuildSourceCodebaseAuthor({
-    this.displayName,
-    this.email,
-    this.imageUri,
-  });
-
+  final pulumi.Input<String?>? imageUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,11 +21,17 @@ class AppHostingBuildSourceCodebaseAuthor {
     };
   }
 
-  factory AppHostingBuildSourceCodebaseAuthor.fromMap(Map<String, dynamic> map) {
-    return AppHostingBuildSourceCodebaseAuthor(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageUri: (() { final guardedValue = map['imageUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      imageUri: pulumi.decodeOptionalInput(
+        map['imageUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Group.
 /// {@endtemplate}
 /// {@macro pulumi_iam_group_group_args_doc}
-class GroupArgs {
+class const GroupArgs({
   /// Group's name. Must consist of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: `=,.@-_.`. Group names are not distinguished by case. For example, you cannot create groups named both "ADMINS" and "admins".
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Path in which to create the group.
-  final pulumi.Input<String?>? path;
-
-  /// Creates a new [GroupArgs].
-  /// [name] Group's name. Must consist of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: `=,.@-_.`. Group names are not distinguished by case. For example, you cannot create groups named both "ADMINS" and "admins".
-  /// [path] Path in which to create the group.
-  const GroupArgs({
-    this.name,
-    this.path,
-  });
-
+  final pulumi.Input<String?>? path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'path': ?path,
-    };
+    return <String, dynamic>{'name': ?name, 'path': ?path};
   }
 
-  factory GroupArgs.fromMap(Map<String, dynamic> map) {
-    return GroupArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
     );
   }
 }

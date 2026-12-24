@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationInstance.
 /// {@endtemplate}
 /// {@macro pulumi_dms_get_replication_instance_get_replication_instance_args_doc}
-class GetReplicationInstanceArgs {
+class const GetReplicationInstanceArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The replication instance identifier.
-  final pulumi.Input<String> replicationInstanceId;
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetReplicationInstanceArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replicationInstanceId] The replication instance identifier.
-  /// [tags] Optional.
-  const GetReplicationInstanceArgs({
-    this.region,
-    required this.replicationInstanceId,
-    this.tags,
-  });
-
+  required final pulumi.Input<String> replicationInstanceId,
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -31,11 +22,17 @@ class GetReplicationInstanceArgs {
     };
   }
 
-  factory GetReplicationInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationInstanceArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationInstanceId: pulumi.Input.fromValue(map['replicationInstanceId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replicationInstanceId: pulumi.decodeInput(
+        map['replicationInstanceId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

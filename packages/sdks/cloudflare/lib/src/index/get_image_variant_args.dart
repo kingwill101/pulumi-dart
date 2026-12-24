@@ -6,30 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImageVariant.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_image_variant_get_image_variant_args_doc}
-class GetImageVariantArgs {
+class const GetImageVariantArgs({
   /// Account identifier tag.
-  final pulumi.Input<String?>? accountId;
-  final pulumi.Input<String> variantId;
-
-  /// Creates a new [GetImageVariantArgs].
-  /// [accountId] Account identifier tag.
-  /// [variantId] Required.
-  const GetImageVariantArgs({
-    this.accountId,
-    required this.variantId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+  required final pulumi.Input<String> variantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'variantId': variantId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'variantId': variantId};
   }
 
-  factory GetImageVariantArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageVariantArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      variantId: pulumi.Input.fromValue(map['variantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      variantId: pulumi.decodeInput(map['variantId'], pulumi.decodeString),
     );
   }
 }

@@ -1,38 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getZeroTrustDlpSensitivityLevel.
-class GetZeroTrustDlpSensitivityLevelResult {
-  final String? accountId;
-  final String? createdAt;
-  final String? description;
+class const GetZeroTrustDlpSensitivityLevelResult({
+  final String? accountId,
+  final String? createdAt,
+  final String? description,
+
   /// The ID of this resource.
-  final String? id;
-  final String? name;
-  final String? sensitivityGroupId;
-  final String? sensitivityLevelId;
-  final String? updatedAt;
-
-  /// Creates a new [GetZeroTrustDlpSensitivityLevelResult].
-  /// [accountId] Optional.
-  /// [createdAt] Optional.
-  /// [description] Optional.
-  /// [id] The ID of this resource.
-  /// [name] Optional.
-  /// [sensitivityGroupId] Optional.
-  /// [sensitivityLevelId] Optional.
-  /// [updatedAt] Optional.
-  const GetZeroTrustDlpSensitivityLevelResult({
-    this.accountId,
-    this.createdAt,
-    this.description,
-    this.id,
-    this.name,
-    this.sensitivityGroupId,
-    this.sensitivityLevelId,
-    this.updatedAt,
-  });
-
+  final String? id,
+  final String? name,
+  final String? sensitivityGroupId,
+  final String? sensitivityLevelId,
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -46,16 +28,25 @@ class GetZeroTrustDlpSensitivityLevelResult {
     };
   }
 
-  factory GetZeroTrustDlpSensitivityLevelResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpSensitivityLevelResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sensitivityGroupId: (() { final guardedValue = map['sensitivityGroupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sensitivityLevelId: (() { final guardedValue = map['sensitivityLevelId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sensitivityGroupId: pulumi.decodeOptional(
+        map['sensitivityGroupId'],
+        pulumi.decodeString,
+      ),
+      sensitivityLevelId: pulumi.decodeOptional(
+        map['sensitivityLevelId'],
+        pulumi.decodeString,
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

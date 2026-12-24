@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLogsMetricFilter.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_logs_metric_filter_args_doc}
-class GetLogsMetricFilterArgs {
+class const GetLogsMetricFilterArgs({
   /// Name of LogsMetricFilter
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLogsMetricFilterArgs].
-  /// [name] Name of LogsMetricFilter
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLogsMetricFilterArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetLogsMetricFilterArgs {
     };
   }
 
-  factory GetLogsMetricFilterArgs.fromMap(Map<String, dynamic> map) {
-    return GetLogsMetricFilterArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

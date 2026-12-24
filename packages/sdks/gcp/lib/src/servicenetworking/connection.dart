@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_args.dart';
 import 'connection_state.dart';
 
@@ -379,18 +380,23 @@ class Connection extends pulumi.CustomResource {
   /// Deleting a connection below.
   /// When set to "DELETE" or any other value, deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name of VPC network connected with service producers using VPC peering.
   late final pulumi.Output<String> network;
+
   /// (Computed) The name of the VPC Network Peering connection that was created by the service producer.
   late final pulumi.Output<String> peering;
+
   /// Named IP address range(s) of PEERING type reserved for
   /// this service provider. Note that invoking this method with a different range when connection
   /// is already established will not reallocate already provisioned service producer subnetworks.
   late final pulumi.Output<List<String>> reservedPeeringRanges;
+
   /// Provider peering service that is managing peering connectivity for a
   /// service provider organization. For Google services that support this functionality it is
   /// 'servicenetworking.googleapis.com'.
   late final pulumi.Output<String> service;
+
   /// When set to true, enforce an update of the reserved peering ranges on the existing service networking connection in case of a new connection creation failure.
   late final pulumi.Output<bool?> updateOnCreationFail;
 
@@ -403,15 +409,21 @@ class Connection extends pulumi.CustomResource {
     ConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicenetworking/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:servicenetworking/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     network = registerOutput<String>('network');
     peering = registerOutput<String>('peering');
-    reservedPeeringRanges = registerOutput<List<String>>('reservedPeeringRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    reservedPeeringRanges = registerOutput<List<String>>(
+      'reservedPeeringRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     service = registerOutput<String>('service');
     updateOnCreationFail = registerOutput<bool?>('updateOnCreationFail');
   }
@@ -435,15 +447,21 @@ class Connection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicenetworking/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:servicenetworking/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     network = registerOutput<String>('network');
     peering = registerOutput<String>('peering');
-    reservedPeeringRanges = registerOutput<List<String>>('reservedPeeringRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    reservedPeeringRanges = registerOutput<List<String>>(
+      'reservedPeeringRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     service = registerOutput<String>('service');
     updateOnCreationFail = registerOutput<bool?>('updateOnCreationFail');
   }
@@ -460,7 +478,13 @@ class Connection extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     network = registerOutput<String>('network');
     peering = registerOutput<String>('peering');
-    reservedPeeringRanges = registerOutput<List<String>>('reservedPeeringRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    reservedPeeringRanges = registerOutput<List<String>>(
+      'reservedPeeringRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     service = registerOutput<String>('service');
     updateOnCreationFail = registerOutput<bool?>('updateOnCreationFail');
   }

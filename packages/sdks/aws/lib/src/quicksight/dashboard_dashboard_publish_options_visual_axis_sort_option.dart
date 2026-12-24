@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardDashboardPublishOptionsVisualAxisSortOption {
+class const DashboardDashboardPublishOptionsVisualAxisSortOption({
   /// Availability status. Possibles values: ENABLED, DISABLED.
-  final pulumi.Input<String?>? availabilityStatus;
-
-  /// Creates a new [DashboardDashboardPublishOptionsVisualAxisSortOption].
-  /// [availabilityStatus] Availability status. Possibles values: ENABLED, DISABLED.
-  const DashboardDashboardPublishOptionsVisualAxisSortOption({
-    this.availabilityStatus,
-  });
-
+  final pulumi.Input<String?>? availabilityStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'availabilityStatus': ?availabilityStatus,
-    };
+    return <String, dynamic>{'availabilityStatus': ?availabilityStatus};
   }
 
-  factory DashboardDashboardPublishOptionsVisualAxisSortOption.fromMap(Map<String, dynamic> map) {
-    return DashboardDashboardPublishOptionsVisualAxisSortOption(
-      availabilityStatus: (() { final guardedValue = map['availabilityStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityStatus: pulumi.decodeOptionalInput(
+        map['availabilityStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

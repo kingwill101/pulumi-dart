@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IntegrationRuntimeSsisProxy {
+class const IntegrationRuntimeSsisProxy({
   /// The path in the data store to be used when moving data between Self-Hosted and Azure-SSIS Integration Runtimes.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Name of Self Hosted Integration Runtime as a proxy.
-  final pulumi.Input<String> selfHostedIntegrationRuntimeName;
+  required final pulumi.Input<String> selfHostedIntegrationRuntimeName,
+
   /// Name of Azure Blob Storage linked service to reference the staging data store to be used when moving data between self-hosted and Azure-SSIS integration runtimes.
-  final pulumi.Input<String> stagingStorageLinkedServiceName;
-
-  /// Creates a new [IntegrationRuntimeSsisProxy].
-  /// [path] The path in the data store to be used when moving data between Self-Hosted and Azure-SSIS Integration Runtimes.
-  /// [selfHostedIntegrationRuntimeName] Name of Self Hosted Integration Runtime as a proxy.
-  /// [stagingStorageLinkedServiceName] Name of Azure Blob Storage linked service to reference the staging data store to be used when moving data between self-hosted and Azure-SSIS integration runtimes.
-  const IntegrationRuntimeSsisProxy({
-    this.path,
-    required this.selfHostedIntegrationRuntimeName,
-    required this.stagingStorageLinkedServiceName,
-  });
-
+  required final pulumi.Input<String> stagingStorageLinkedServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'path': ?path,
@@ -28,11 +20,17 @@ class IntegrationRuntimeSsisProxy {
     };
   }
 
-  factory IntegrationRuntimeSsisProxy.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeSsisProxy(
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      selfHostedIntegrationRuntimeName: pulumi.Input.fromValue(map['selfHostedIntegrationRuntimeName'] as String),
-      stagingStorageLinkedServiceName: pulumi.Input.fromValue(map['stagingStorageLinkedServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      selfHostedIntegrationRuntimeName: pulumi.decodeInput(
+        map['selfHostedIntegrationRuntimeName'],
+        pulumi.decodeString,
+      ),
+      stagingStorageLinkedServiceName: pulumi.decodeInput(
+        map['stagingStorageLinkedServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

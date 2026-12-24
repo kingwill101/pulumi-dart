@@ -1,72 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'allocation_resource_status_response_compute_v1.dart';
 import 'allocation_specific_skureservation_response_compute_v1.dart';
 import 'share_settings_response_compute_v1.dart';
 
 /// Result data returned by getReservation.
-class GetReservationComputeV1Result {
+class const GetReservationComputeV1Result({
   /// Full or partial URL to a parent commitment. This field displays for reservations that are tied to a commitment.
-  final String? commitment;
+  final String? commitment,
+
   /// Creation timestamp in RFC3339 text format.
-  final String? creationTimestamp;
+  final String? creationTimestamp,
+
   /// An optional description of this resource. Provide this property when you create the resource.
-  final String? description;
+  final String? description,
+
   /// Type of the resource. Always compute#reservations for reservations.
-  final String? kind;
+  final String? kind,
+
   /// The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
-  final String? name;
+  final String? name,
+
   /// Resource policies to be added to this reservation. The key is defined by user, and the value is resource policy url. This is to define placement policy with reservation.
-  final Map<String, String>? resourcePolicies;
+  final Map<String, String>? resourcePolicies,
+
   /// Status information for Reservation resource.
-  final AllocationResourceStatusResponseComputeV1? resourceStatus;
+  final AllocationResourceStatusResponseComputeV1? resourceStatus,
+
   /// Reserved for future use.
-  final bool? satisfiesPzs;
+  final bool? satisfiesPzs,
+
   /// Server-defined fully-qualified URL for this resource.
-  final String? selfLink;
+  final String? selfLink,
+
   /// Specify share-settings to create a shared reservation. This property is optional. For more information about the syntax and options for this field and its subfields, see the guide for creating a shared reservation.
-  final ShareSettingsResponseComputeV1? shareSettings;
+  final ShareSettingsResponseComputeV1? shareSettings,
+
   /// Reservation for instances with specific machine shapes.
-  final AllocationSpecificSKUReservationResponseComputeV1? specificReservation;
+  final AllocationSpecificSKUReservationResponseComputeV1? specificReservation,
+
   /// Indicates whether the reservation can be consumed by VMs with affinity for "any" reservation. If the field is set, then only VMs that target the reservation by name can consume from this reservation.
-  final bool? specificReservationRequired;
+  final bool? specificReservationRequired,
+
   /// The status of the reservation.
-  final String? status;
+  final String? status,
+
   /// Zone in which the reservation resides. A zone must be provided if the reservation is created within a commitment.
-  final String? zone;
-
-  /// Creates a new [GetReservationComputeV1Result].
-  /// [commitment] Full or partial URL to a parent commitment. This field displays for reservations that are tied to a commitment.
-  /// [creationTimestamp] Creation timestamp in RFC3339 text format.
-  /// [description] An optional description of this resource. Provide this property when you create the resource.
-  /// [kind] Type of the resource. Always compute#reservations for reservations.
-  /// [name] The name of the resource, provided by the client when initially creating the resource. The resource name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
-  /// [resourcePolicies] Resource policies to be added to this reservation. The key is defined by user, and the value is resource policy url. This is to define placement policy with reservation.
-  /// [resourceStatus] Status information for Reservation resource.
-  /// [satisfiesPzs] Reserved for future use.
-  /// [selfLink] Server-defined fully-qualified URL for this resource.
-  /// [shareSettings] Specify share-settings to create a shared reservation. This property is optional. For more information about the syntax and options for this field and its subfields, see the guide for creating a shared reservation.
-  /// [specificReservation] Reservation for instances with specific machine shapes.
-  /// [specificReservationRequired] Indicates whether the reservation can be consumed by VMs with affinity for "any" reservation. If the field is set, then only VMs that target the reservation by name can consume from this reservation.
-  /// [status] The status of the reservation.
-  /// [zone] Zone in which the reservation resides. A zone must be provided if the reservation is created within a commitment.
-  const GetReservationComputeV1Result({
-    this.commitment,
-    this.creationTimestamp,
-    this.description,
-    this.kind,
-    this.name,
-    this.resourcePolicies,
-    this.resourceStatus,
-    this.satisfiesPzs,
-    this.selfLink,
-    this.shareSettings,
-    this.specificReservation,
-    this.specificReservationRequired,
-    this.status,
-    this.zone,
-  });
-
+  final String? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitment': ?commitment,
@@ -86,22 +69,46 @@ class GetReservationComputeV1Result {
     };
   }
 
-  factory GetReservationComputeV1Result.fromMap(Map<String, dynamic> map) {
-    return GetReservationComputeV1Result(
-      commitment: (() { final guardedValue = map['commitment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationTimestamp: (() { final guardedValue = map['creationTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourcePolicies: (() { final guardedValue = map['resourcePolicies']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      resourceStatus: (() { final guardedValue = map['resourceStatus']; if (guardedValue == null) return null; return AllocationResourceStatusResponseComputeV1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      satisfiesPzs: (() { final guardedValue = map['satisfiesPzs']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      shareSettings: (() { final guardedValue = map['shareSettings']; if (guardedValue == null) return null; return ShareSettingsResponseComputeV1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      specificReservation: (() { final guardedValue = map['specificReservation']; if (guardedValue == null) return null; return AllocationSpecificSKUReservationResponseComputeV1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      specificReservationRequired: (() { final guardedValue = map['specificReservationRequired']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitment: pulumi.decodeOptional(map['commitment'], pulumi.decodeString),
+      creationTimestamp: pulumi.decodeOptional(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourcePolicies: pulumi.decodeOptional(
+        map['resourcePolicies'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      resourceStatus: pulumi.decodeNullableObject(
+        map['resourceStatus'],
+        AllocationResourceStatusResponseComputeV1.fromMap,
+      ),
+      satisfiesPzs: pulumi.decodeOptional(
+        map['satisfiesPzs'],
+        pulumi.decodeBool,
+      ),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
+      shareSettings: pulumi.decodeNullableObject(
+        map['shareSettings'],
+        ShareSettingsResponseComputeV1.fromMap,
+      ),
+      specificReservation: pulumi.decodeNullableObject(
+        map['specificReservation'],
+        AllocationSpecificSKUReservationResponseComputeV1.fromMap,
+      ),
+      specificReservationRequired: pulumi.decodeOptional(
+        map['specificReservationRequired'],
+        pulumi.decodeBool,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      zone: pulumi.decodeOptional(map['zone'], pulumi.decodeString),
     );
   }
 }

@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSubscription.
-class GetSubscriptionResult {
+class const GetSubscriptionResult({
   /// Name of the API product for which the developer is purchasing a subscription.
-  final String? apiproduct;
+  final String? apiproduct,
+
   /// Time when the API product subscription was created in milliseconds since epoch.
-  final String? createdAt;
+  final String? createdAt,
+
   /// Time when the API product subscription ends in milliseconds since epoch.
-  final String? endTime;
+  final String? endTime,
+
   /// Time when the API product subscription was last modified in milliseconds since epoch.
-  final String? lastModifiedAt;
+  final String? lastModifiedAt,
+
   /// Name of the API product subscription.
-  final String? name;
+  final String? name,
+
   /// Time when the API product subscription starts in milliseconds since epoch.
-  final String? startTime;
-
-  /// Creates a new [GetSubscriptionResult].
-  /// [apiproduct] Name of the API product for which the developer is purchasing a subscription.
-  /// [createdAt] Time when the API product subscription was created in milliseconds since epoch.
-  /// [endTime] Time when the API product subscription ends in milliseconds since epoch.
-  /// [lastModifiedAt] Time when the API product subscription was last modified in milliseconds since epoch.
-  /// [name] Name of the API product subscription.
-  /// [startTime] Time when the API product subscription starts in milliseconds since epoch.
-  const GetSubscriptionResult({
-    this.apiproduct,
-    this.createdAt,
-    this.endTime,
-    this.lastModifiedAt,
-    this.name,
-    this.startTime,
-  });
-
+  final String? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiproduct': ?apiproduct,
@@ -43,14 +33,17 @@ class GetSubscriptionResult {
     };
   }
 
-  factory GetSubscriptionResult.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionResult(
-      apiproduct: (() { final guardedValue = map['apiproduct']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModifiedAt: (() { final guardedValue = map['lastModifiedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiproduct: pulumi.decodeOptional(map['apiproduct'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      endTime: pulumi.decodeOptional(map['endTime'], pulumi.decodeString),
+      lastModifiedAt: pulumi.decodeOptional(
+        map['lastModifiedAt'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      startTime: pulumi.decodeOptional(map['startTime'], pulumi.decodeString),
     );
   }
 }

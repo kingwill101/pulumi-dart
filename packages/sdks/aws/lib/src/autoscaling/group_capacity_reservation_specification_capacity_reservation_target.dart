@@ -2,31 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupCapacityReservationSpecificationCapacityReservationTarget {
+class const GroupCapacityReservationSpecificationCapacityReservationTarget({
   /// List of On-Demand Capacity Reservation IDs. Conflicts with `capacityReservationResourceGroupArns`.
-  final pulumi.Input<List<String>?>? capacityReservationIds;
+  final pulumi.Input<List<String>?>? capacityReservationIds,
+
   /// List of On-Demand Capacity Reservation Resource Group Arns. Conflicts with `capacityReservationIds`.
-  final pulumi.Input<List<String>?>? capacityReservationResourceGroupArns;
-
-  /// Creates a new [GroupCapacityReservationSpecificationCapacityReservationTarget].
-  /// [capacityReservationIds] List of On-Demand Capacity Reservation IDs. Conflicts with `capacityReservationResourceGroupArns`.
-  /// [capacityReservationResourceGroupArns] List of On-Demand Capacity Reservation Resource Group Arns. Conflicts with `capacityReservationIds`.
-  const GroupCapacityReservationSpecificationCapacityReservationTarget({
-    this.capacityReservationIds,
-    this.capacityReservationResourceGroupArns,
-  });
-
+  final pulumi.Input<List<String>?>? capacityReservationResourceGroupArns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityReservationIds': ?capacityReservationIds,
-      'capacityReservationResourceGroupArns': ?capacityReservationResourceGroupArns,
+      'capacityReservationResourceGroupArns':
+          ?capacityReservationResourceGroupArns,
     };
   }
 
-  factory GroupCapacityReservationSpecificationCapacityReservationTarget.fromMap(Map<String, dynamic> map) {
-    return GroupCapacityReservationSpecificationCapacityReservationTarget(
-      capacityReservationIds: (() { final guardedValue = map['capacityReservationIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      capacityReservationResourceGroupArns: (() { final guardedValue = map['capacityReservationResourceGroupArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityReservationIds: pulumi.decodeOptionalInput(
+        map['capacityReservationIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      capacityReservationResourceGroupArns: pulumi.decodeOptionalInput(
+        map['capacityReservationResourceGroupArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

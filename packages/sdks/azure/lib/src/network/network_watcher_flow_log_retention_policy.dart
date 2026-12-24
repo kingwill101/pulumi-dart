@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkWatcherFlowLogRetentionPolicy {
+class const NetworkWatcherFlowLogRetentionPolicy({
   /// The number of days to retain flow log records.
-  final pulumi.Input<int> days;
+  required final pulumi.Input<int> days,
+
   /// Boolean flag to enable/disable retention.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [NetworkWatcherFlowLogRetentionPolicy].
-  /// [days] The number of days to retain flow log records.
-  /// [enabled] Boolean flag to enable/disable retention.
-  const NetworkWatcherFlowLogRetentionPolicy({
-    required this.days,
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'days': days,
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'days': days, 'enabled': enabled};
   }
 
-  factory NetworkWatcherFlowLogRetentionPolicy.fromMap(Map<String, dynamic> map) {
-    return NetworkWatcherFlowLogRetentionPolicy(
-      days: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['days'])),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      days: pulumi.decodeInput(map['days'], pulumi.decodeInt),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

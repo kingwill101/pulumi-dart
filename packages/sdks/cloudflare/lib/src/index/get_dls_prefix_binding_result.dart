@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDlsPrefixBinding.
-class GetDlsPrefixBindingResult {
+class const GetDlsPrefixBindingResult({
   /// Identifier of a Cloudflare account.
-  final String? accountId;
+  final String? accountId,
+
   /// Unique identifier for the prefix binding.
-  final String? bindingId;
+  final String? bindingId,
+
   /// The CIDR that is bound.
-  final String? cidr;
+  final String? cidr,
+
   /// Unique identifier for the prefix binding.
-  final String? id;
+  final String? id,
+
   /// The ID of the parent prefix.
-  final String? prefixId;
+  final String? prefixId,
+
   /// The region key used for the binding.
-  final String? regionKey;
-
-  /// Creates a new [GetDlsPrefixBindingResult].
-  /// [accountId] Identifier of a Cloudflare account.
-  /// [bindingId] Unique identifier for the prefix binding.
-  /// [cidr] The CIDR that is bound.
-  /// [id] Unique identifier for the prefix binding.
-  /// [prefixId] The ID of the parent prefix.
-  /// [regionKey] The region key used for the binding.
-  const GetDlsPrefixBindingResult({
-    this.accountId,
-    this.bindingId,
-    this.cidr,
-    this.id,
-    this.prefixId,
-    this.regionKey,
-  });
-
+  final String? regionKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -43,14 +33,14 @@ class GetDlsPrefixBindingResult {
     };
   }
 
-  factory GetDlsPrefixBindingResult.fromMap(Map<String, dynamic> map) {
-    return GetDlsPrefixBindingResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bindingId: (() { final guardedValue = map['bindingId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cidr: (() { final guardedValue = map['cidr']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      prefixId: (() { final guardedValue = map['prefixId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      regionKey: (() { final guardedValue = map['regionKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      bindingId: pulumi.decodeOptional(map['bindingId'], pulumi.decodeString),
+      cidr: pulumi.decodeOptional(map['cidr'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      prefixId: pulumi.decodeOptional(map['prefixId'], pulumi.decodeString),
+      regionKey: pulumi.decodeOptional(map['regionKey'], pulumi.decodeString),
     );
   }
 }

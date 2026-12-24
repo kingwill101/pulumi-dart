@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_target_args.dart';
 import 'load_balancer_target_state.dart';
 
@@ -241,18 +242,23 @@ class LoadBalancerTargetResource extends pulumi.CustomResource {
   /// IP address for an IP Target. Required if
   /// `type` is `ip`.
   late final pulumi.Output<String?> ip;
+
   /// Label Selector selecting targets
   /// for this Load Balancer. Required if `type` is `labelSelector`.
   late final pulumi.Output<String?> labelSelector;
+
   /// ID of the Load Balancer to which
   /// the target gets attached.
   late final pulumi.Output<int> loadBalancerId;
+
   /// ID of the server which should be a
   /// target for this Load Balancer. Required if `type` is `server`
   late final pulumi.Output<int?> serverId;
+
   /// Type of the target. Possible values
   /// `server`, `labelSelector`, `ip`.
   late final pulumi.Output<String> type;
+
   /// use the private IP to connect to
   /// Load Balancer targets. Only allowed if type is `server` or
   /// `labelSelector`.
@@ -267,11 +273,11 @@ class LoadBalancerTargetResource extends pulumi.CustomResource {
     LoadBalancerTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/loadBalancerTarget:LoadBalancerTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/loadBalancerTarget:LoadBalancerTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     ip = registerOutput<String?>('ip');
     labelSelector = registerOutput<String?>('labelSelector');
     loadBalancerId = registerOutput<int>('loadBalancerId');
@@ -299,11 +305,11 @@ class LoadBalancerTargetResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/loadBalancerTarget:LoadBalancerTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/loadBalancerTarget:LoadBalancerTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     ip = registerOutput<String?>('ip');
     labelSelector = registerOutput<String?>('labelSelector');
     loadBalancerId = registerOutput<int>('loadBalancerId');

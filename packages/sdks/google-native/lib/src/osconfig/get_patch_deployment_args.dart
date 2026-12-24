@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPatchDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_osconfig_v1_get_patch_deployment_args_doc}
-class GetPatchDeploymentArgs {
-  final pulumi.Input<String> patchDeploymentId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetPatchDeploymentArgs].
-  /// [patchDeploymentId] Required.
-  /// [project] Optional.
-  const GetPatchDeploymentArgs({
-    required this.patchDeploymentId,
-    this.project,
-  });
-
+class const GetPatchDeploymentArgs({
+  required final pulumi.Input<String> patchDeploymentId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'patchDeploymentId': patchDeploymentId,
@@ -25,10 +17,13 @@ class GetPatchDeploymentArgs {
     };
   }
 
-  factory GetPatchDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetPatchDeploymentArgs(
-      patchDeploymentId: pulumi.Input.fromValue(map['patchDeploymentId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      patchDeploymentId: pulumi.decodeInput(
+        map['patchDeploymentId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

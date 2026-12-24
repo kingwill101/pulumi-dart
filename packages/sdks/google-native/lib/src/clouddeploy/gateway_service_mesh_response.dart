@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about the Kubernetes Gateway API service mesh configuration.
-class GatewayServiceMeshResponse {
+class const GatewayServiceMeshResponse({
   /// Name of the Kubernetes Deployment whose traffic is managed by the specified HTTPRoute and Service.
-  final pulumi.Input<String> deployment;
+  required final pulumi.Input<String> deployment,
+
   /// Name of the Gateway API HTTPRoute.
-  final pulumi.Input<String> httpRoute;
+  required final pulumi.Input<String> httpRoute,
+
   /// Optional. The time to wait for route updates to propagate. The maximum configurable time is 3 hours, in seconds format. If unspecified, there is no wait time.
-  final pulumi.Input<String> routeUpdateWaitTime;
+  required final pulumi.Input<String> routeUpdateWaitTime,
+
   /// Name of the Kubernetes Service.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [GatewayServiceMeshResponse].
-  /// [deployment] Name of the Kubernetes Deployment whose traffic is managed by the specified HTTPRoute and Service.
-  /// [httpRoute] Name of the Gateway API HTTPRoute.
-  /// [routeUpdateWaitTime] Optional. The time to wait for route updates to propagate. The maximum configurable time is 3 hours, in seconds format. If unspecified, there is no wait time.
-  /// [service] Name of the Kubernetes Service.
-  const GatewayServiceMeshResponse({
-    required this.deployment,
-    required this.httpRoute,
-    required this.routeUpdateWaitTime,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deployment': deployment,
@@ -34,12 +25,15 @@ class GatewayServiceMeshResponse {
     };
   }
 
-  factory GatewayServiceMeshResponse.fromMap(Map<String, dynamic> map) {
-    return GatewayServiceMeshResponse(
-      deployment: pulumi.Input.fromValue(map['deployment'] as String),
-      httpRoute: pulumi.Input.fromValue(map['httpRoute'] as String),
-      routeUpdateWaitTime: pulumi.Input.fromValue(map['routeUpdateWaitTime'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deployment: pulumi.decodeInput(map['deployment'], pulumi.decodeString),
+      httpRoute: pulumi.decodeInput(map['httpRoute'], pulumi.decodeString),
+      routeUpdateWaitTime: pulumi.decodeInput(
+        map['routeUpdateWaitTime'],
+        pulumi.decodeString,
+      ),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

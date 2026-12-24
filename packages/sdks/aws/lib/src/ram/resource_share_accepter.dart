@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_share_accepter_args.dart';
 import 'resource_share_accepter_state.dart';
 
@@ -243,20 +244,28 @@ import 'resource_share_accepter_state.dart';
 class ResourceShareAccepter extends pulumi.CustomResource {
   /// ARN of the resource share invitation.
   late final pulumi.Output<String> invitationArn;
+
   /// Account ID of the receiver account which accepts the invitation.
   late final pulumi.Output<String> receiverAccountId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of the resource ARNs shared via the resource share.
   late final pulumi.Output<List<String>> resources;
+
   /// Account ID of the sender account which submits the invitation.
   late final pulumi.Output<String> senderAccountId;
+
   /// ARN of the resource share.
   late final pulumi.Output<String> shareArn;
+
   /// ID of the resource share as displayed in the console.
   late final pulumi.Output<String> shareId;
+
   /// Name of the resource share.
   late final pulumi.Output<String> shareName;
+
   /// Status of the resource share (ACTIVE, PENDING, FAILED, DELETING, DELETED).
   late final pulumi.Output<String> status;
 
@@ -269,15 +278,21 @@ class ResourceShareAccepter extends pulumi.CustomResource {
     ResourceShareAccepterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/resourceShareAccepter:ResourceShareAccepter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ram/resourceShareAccepter:ResourceShareAccepter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     invitationArn = registerOutput<String>('invitationArn');
     receiverAccountId = registerOutput<String>('receiverAccountId');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<String>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resources = registerOutput<List<String>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     senderAccountId = registerOutput<String>('senderAccountId');
     shareArn = registerOutput<String>('shareArn');
     shareId = registerOutput<String>('shareId');
@@ -304,15 +319,21 @@ class ResourceShareAccepter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/resourceShareAccepter:ResourceShareAccepter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ram/resourceShareAccepter:ResourceShareAccepter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     invitationArn = registerOutput<String>('invitationArn');
     receiverAccountId = registerOutput<String>('receiverAccountId');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<String>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resources = registerOutput<List<String>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     senderAccountId = registerOutput<String>('senderAccountId');
     shareArn = registerOutput<String>('shareArn');
     shareId = registerOutput<String>('shareId');
@@ -332,7 +353,13 @@ class ResourceShareAccepter extends pulumi.CustomResource {
     invitationArn = registerOutput<String>('invitationArn');
     receiverAccountId = registerOutput<String>('receiverAccountId');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<String>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resources = registerOutput<List<String>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     senderAccountId = registerOutput<String>('senderAccountId');
     shareArn = registerOutput<String>('shareArn');
     shareId = registerOutput<String>('shareId');

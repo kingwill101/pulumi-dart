@@ -1,55 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_agent_identity_response.dart';
 import 'sku_response.dart';
 
 /// Result data returned by getJobAgent.
-class GetJobAgentResult {
+class const GetJobAgentResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID of the database to store job metadata in.
-  final String? databaseId;
+  final String? databaseId,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The identity of the job agent.
-  final JobAgentIdentityResponse? identity;
+  final JobAgentIdentityResponse? identity,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The name and tier of the SKU.
-  final SkuResponse? sku;
+  final SkuResponse? sku,
+
   /// The state of the job agent.
-  final String? state;
+  final String? state,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetJobAgentResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [databaseId] Resource ID of the database to store job metadata in.
-  /// [id] Resource ID.
-  /// [identity] The identity of the job agent.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [sku] The name and tier of the SKU.
-  /// [state] The state of the job agent.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetJobAgentResult({
-    this.azureApiVersion,
-    this.databaseId,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.sku,
-    this.state,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,18 +52,27 @@ class GetJobAgentResult {
     };
   }
 
-  factory GetJobAgentResult.fromMap(Map<String, dynamic> map) {
-    return GetJobAgentResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      databaseId: (() { final guardedValue = map['databaseId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return JobAgentIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      databaseId: pulumi.decodeOptional(map['databaseId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        JobAgentIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sku: pulumi.decodeNullableObject(map['sku'], SkuResponse.fromMap),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

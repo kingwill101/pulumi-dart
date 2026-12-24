@@ -28,5 +28,9 @@ func writeResourceReferenceConstructor(b *strings.Builder, declaration dartir.Re
 		declaration.TokenLiteral,
 		metadata,
 	)
-	writeConstructorAssignments(b, declaration.ConstructorAssignments)
+	assignments := declaration.ReferenceAssignments
+	if len(assignments) == 0 {
+		assignments = declaration.ConstructorAssignments
+	}
+	writeConstructorAssignments(b, assignments)
 }

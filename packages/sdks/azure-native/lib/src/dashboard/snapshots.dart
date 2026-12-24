@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Grafana Snapshots settings
-class Snapshots {
+class const Snapshots({
   /// Set to false to disable external snapshot publish endpoint
-  final pulumi.Input<bool?>? externalEnabled;
-
-  /// Creates a new [Snapshots].
-  /// [externalEnabled] Set to false to disable external snapshot publish endpoint
-  const Snapshots({
-    this.externalEnabled,
-  });
-
+  final pulumi.Input<bool?>? externalEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'externalEnabled': ?externalEnabled,
-    };
+    return <String, dynamic>{'externalEnabled': ?externalEnabled};
   }
 
-  factory Snapshots.fromMap(Map<String, dynamic> map) {
-    return Snapshots(
-      externalEnabled: (() { final guardedValue = map['externalEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalEnabled: pulumi.decodeOptionalInput(
+        map['externalEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

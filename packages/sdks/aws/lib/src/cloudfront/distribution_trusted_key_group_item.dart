@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionTrustedKeyGroupItem {
+class const DistributionTrustedKeyGroupItem({
   /// ID of the key group that contains the public keys.
-  final pulumi.Input<String?>? keyGroupId;
+  final pulumi.Input<String?>? keyGroupId,
+
   /// Set of active CloudFront key pairs associated with the signer account
-  final pulumi.Input<List<String>?>? keyPairIds;
-
-  /// Creates a new [DistributionTrustedKeyGroupItem].
-  /// [keyGroupId] ID of the key group that contains the public keys.
-  /// [keyPairIds] Set of active CloudFront key pairs associated with the signer account
-  const DistributionTrustedKeyGroupItem({
-    this.keyGroupId,
-    this.keyPairIds,
-  });
-
+  final pulumi.Input<List<String>?>? keyPairIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyGroupId': ?keyGroupId,
@@ -23,10 +16,16 @@ class DistributionTrustedKeyGroupItem {
     };
   }
 
-  factory DistributionTrustedKeyGroupItem.fromMap(Map<String, dynamic> map) {
-    return DistributionTrustedKeyGroupItem(
-      keyGroupId: (() { final guardedValue = map['keyGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyPairIds: (() { final guardedValue = map['keyPairIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyGroupId: pulumi.decodeOptionalInput(
+        map['keyGroupId'],
+        pulumi.decodeString,
+      ),
+      keyPairIds: pulumi.decodeOptionalInput(
+        map['keyPairIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

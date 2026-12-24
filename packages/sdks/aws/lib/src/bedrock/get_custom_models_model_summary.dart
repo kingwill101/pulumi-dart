@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCustomModelsModelSummary {
+class const GetCustomModelsModelSummary({
   /// Creation time of the model.
-  final pulumi.Input<String> creationTime;
+  required final pulumi.Input<String> creationTime,
+
   /// ARN of the custom model.
-  final pulumi.Input<String> modelArn;
+  required final pulumi.Input<String> modelArn,
+
   /// Name of the custom model.
-  final pulumi.Input<String> modelName;
-
-  /// Creates a new [GetCustomModelsModelSummary].
-  /// [creationTime] Creation time of the model.
-  /// [modelArn] ARN of the custom model.
-  /// [modelName] Name of the custom model.
-  const GetCustomModelsModelSummary({
-    required this.creationTime,
-    required this.modelArn,
-    required this.modelName,
-  });
-
+  required final pulumi.Input<String> modelName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creationTime': creationTime,
@@ -28,11 +20,14 @@ class GetCustomModelsModelSummary {
     };
   }
 
-  factory GetCustomModelsModelSummary.fromMap(Map<String, dynamic> map) {
-    return GetCustomModelsModelSummary(
-      creationTime: pulumi.Input.fromValue(map['creationTime'] as String),
-      modelArn: pulumi.Input.fromValue(map['modelArn'] as String),
-      modelName: pulumi.Input.fromValue(map['modelName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationTime: pulumi.decodeInput(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      modelArn: pulumi.decodeInput(map['modelArn'], pulumi.decodeString),
+      modelName: pulumi.decodeInput(map['modelName'], pulumi.decodeString),
     );
   }
 }

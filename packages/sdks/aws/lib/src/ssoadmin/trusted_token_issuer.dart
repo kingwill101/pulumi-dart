@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trusted_token_issuer_args.dart';
 import 'trusted_token_issuer_state.dart';
 import 'trusted_token_issuer_trusted_token_issuer_configuration.dart';
@@ -228,20 +229,29 @@ import 'trusted_token_issuer_trusted_token_issuer_configuration.dart';
 class TrustedTokenIssuer extends pulumi.CustomResource {
   /// ARN of the trusted token issuer.
   late final pulumi.Output<String> arn;
+
   /// A unique, case-sensitive ID that you provide to ensure the idempotency of the request. AWS generates a random value when not provided.
   late final pulumi.Output<String?> clientToken;
+
   /// ARN of the instance of IAM Identity Center.
   late final pulumi.Output<String> instanceArn;
+
   /// Name of the trusted token issuer.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// A block that specifies settings that apply to the trusted token issuer, these change depending on the type you specify in `trustedTokenIssuerType`. Documented below.
-  late final pulumi.Output<TrustedTokenIssuerTrustedTokenIssuerConfiguration> trustedTokenIssuerConfiguration;
+  late final pulumi.Output<TrustedTokenIssuerTrustedTokenIssuerConfiguration>
+  trustedTokenIssuerConfiguration;
+
   /// Specifies the type of the trusted token issuer. Valid values are `OIDC_JWT`
   ///
   /// The following arguments are optional:
@@ -256,19 +266,38 @@ class TrustedTokenIssuer extends pulumi.CustomResource {
     TrustedTokenIssuerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/trustedTokenIssuer:TrustedTokenIssuer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssoadmin/trustedTokenIssuer:TrustedTokenIssuer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     clientToken = registerOutput<String?>('clientToken');
     instanceArn = registerOutput<String>('instanceArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedTokenIssuerConfiguration = registerOutput<TrustedTokenIssuerTrustedTokenIssuerConfiguration>('trustedTokenIssuerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustedTokenIssuerTrustedTokenIssuerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedTokenIssuerConfiguration =
+        registerOutput<TrustedTokenIssuerTrustedTokenIssuerConfiguration>(
+          'trustedTokenIssuerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrustedTokenIssuerTrustedTokenIssuerConfiguration.fromMap,
+          ),
+        );
     trustedTokenIssuerType = registerOutput<String>('trustedTokenIssuerType');
   }
 
@@ -291,19 +320,38 @@ class TrustedTokenIssuer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/trustedTokenIssuer:TrustedTokenIssuer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssoadmin/trustedTokenIssuer:TrustedTokenIssuer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     clientToken = registerOutput<String?>('clientToken');
     instanceArn = registerOutput<String>('instanceArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedTokenIssuerConfiguration = registerOutput<TrustedTokenIssuerTrustedTokenIssuerConfiguration>('trustedTokenIssuerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustedTokenIssuerTrustedTokenIssuerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedTokenIssuerConfiguration =
+        registerOutput<TrustedTokenIssuerTrustedTokenIssuerConfiguration>(
+          'trustedTokenIssuerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrustedTokenIssuerTrustedTokenIssuerConfiguration.fromMap,
+          ),
+        );
     trustedTokenIssuerType = registerOutput<String>('trustedTokenIssuerType');
   }
 
@@ -319,11 +367,30 @@ class TrustedTokenIssuer extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     clientToken = registerOutput<String?>('clientToken');
     instanceArn = registerOutput<String>('instanceArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedTokenIssuerConfiguration = registerOutput<TrustedTokenIssuerTrustedTokenIssuerConfiguration>('trustedTokenIssuerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustedTokenIssuerTrustedTokenIssuerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedTokenIssuerConfiguration =
+        registerOutput<TrustedTokenIssuerTrustedTokenIssuerConfiguration>(
+          'trustedTokenIssuerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrustedTokenIssuerTrustedTokenIssuerConfiguration.fromMap,
+          ),
+        );
     trustedTokenIssuerType = registerOutput<String>('trustedTokenIssuerType');
   }
 }

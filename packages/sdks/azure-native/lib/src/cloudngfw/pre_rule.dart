@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'category_response.dart';
 import 'destination_addr_response.dart';
 import 'pre_rule_args.dart';
@@ -610,49 +611,71 @@ import 'tag_info_response.dart';
 class PreRule extends pulumi.CustomResource {
   /// rule action
   late final pulumi.Output<String?> actionType;
+
   /// array of rule applications
   late final pulumi.Output<List<String>?> applications;
+
   /// rule comment
   late final pulumi.Output<String?> auditComment;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// rule category
   late final pulumi.Output<CategoryResponse?> category;
+
   /// enable or disable decryption
   late final pulumi.Output<String?> decryptionRuleType;
+
   /// rule description
   late final pulumi.Output<String?> description;
+
   /// destination address
   late final pulumi.Output<DestinationAddrResponse?> destination;
+
   /// enable or disable logging
   late final pulumi.Output<String?> enableLogging;
+
   /// etag info
   late final pulumi.Output<String?> etag;
+
   /// inbound Inspection Certificate
   late final pulumi.Output<String?> inboundInspectionCertificate;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// cidr should not be 'any'
   late final pulumi.Output<String?> negateDestination;
+
   /// cidr should not be 'any'
   late final pulumi.Output<String?> negateSource;
   late final pulumi.Output<int> priority;
+
   /// any, application-default, TCP:number, UDP:number
   late final pulumi.Output<String?> protocol;
+
   /// prot port list
   late final pulumi.Output<List<String>?> protocolPortList;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// rule name
   late final pulumi.Output<String> ruleName;
+
   /// state of this rule
   late final pulumi.Output<String?> ruleState;
+
   /// source address
   late final pulumi.Output<SourceAddrResponse?> source;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// tag for rule
   late final pulumi.Output<List<TagInfoResponse>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -665,34 +688,70 @@ class PreRule extends pulumi.CustomResource {
     PreRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cloudngfw:PreRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cloudngfw:PreRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     actionType = registerOutput<String?>('actionType');
-    applications = registerOutput<List<String>?>('applications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    applications = registerOutput<List<String>?>(
+      'applications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auditComment = registerOutput<String?>('auditComment');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    category = registerOutput<CategoryResponse?>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CategoryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<CategoryResponse?>(
+      'category',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CategoryResponse.fromMap),
+    );
     decryptionRuleType = registerOutput<String?>('decryptionRuleType');
     description = registerOutput<String?>('description');
-    destination = registerOutput<DestinationAddrResponse?>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DestinationAddrResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<DestinationAddrResponse?>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DestinationAddrResponse.fromMap),
+    );
     enableLogging = registerOutput<String?>('enableLogging');
     etag = registerOutput<String?>('etag');
-    inboundInspectionCertificate = registerOutput<String?>('inboundInspectionCertificate');
+    inboundInspectionCertificate = registerOutput<String?>(
+      'inboundInspectionCertificate',
+    );
     this.name = registerOutput<String>('name');
     negateDestination = registerOutput<String?>('negateDestination');
     negateSource = registerOutput<String?>('negateSource');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String?>('protocol');
-    protocolPortList = registerOutput<List<String>?>('protocolPortList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocolPortList = registerOutput<List<String>?>(
+      'protocolPortList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     ruleName = registerOutput<String>('ruleName');
     ruleState = registerOutput<String?>('ruleState');
-    source = registerOutput<SourceAddrResponse?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SourceAddrResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<TagInfoResponse>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TagInfoResponse>(guardedValue, (value) => TagInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    source = registerOutput<SourceAddrResponse?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SourceAddrResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<List<TagInfoResponse>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TagInfoResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -706,28 +765,64 @@ class PreRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     actionType = registerOutput<String?>('actionType');
-    applications = registerOutput<List<String>?>('applications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    applications = registerOutput<List<String>?>(
+      'applications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     auditComment = registerOutput<String?>('auditComment');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    category = registerOutput<CategoryResponse?>('category', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CategoryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    category = registerOutput<CategoryResponse?>(
+      'category',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CategoryResponse.fromMap),
+    );
     decryptionRuleType = registerOutput<String?>('decryptionRuleType');
     description = registerOutput<String?>('description');
-    destination = registerOutput<DestinationAddrResponse?>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DestinationAddrResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<DestinationAddrResponse?>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DestinationAddrResponse.fromMap),
+    );
     enableLogging = registerOutput<String?>('enableLogging');
     etag = registerOutput<String?>('etag');
-    inboundInspectionCertificate = registerOutput<String?>('inboundInspectionCertificate');
-    this.name = registerOutput<String>('name');
+    inboundInspectionCertificate = registerOutput<String?>(
+      'inboundInspectionCertificate',
+    );
+    name = registerOutput<String>('name');
     negateDestination = registerOutput<String?>('negateDestination');
     negateSource = registerOutput<String?>('negateSource');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String?>('protocol');
-    protocolPortList = registerOutput<List<String>?>('protocolPortList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocolPortList = registerOutput<List<String>?>(
+      'protocolPortList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     ruleName = registerOutput<String>('ruleName');
     ruleState = registerOutput<String?>('ruleState');
-    source = registerOutput<SourceAddrResponse?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SourceAddrResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<TagInfoResponse>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TagInfoResponse>(guardedValue, (value) => TagInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    source = registerOutput<SourceAddrResponse?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SourceAddrResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<List<TagInfoResponse>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TagInfoResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

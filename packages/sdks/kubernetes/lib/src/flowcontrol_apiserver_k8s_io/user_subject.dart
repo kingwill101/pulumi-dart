@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// UserSubject holds detailed information for user-kind subject.
-class UserSubject {
+class const UserSubject({
   /// `name` is the username that matches, or "*" to match all usernames. Required.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [UserSubject].
-  /// [name] `name` is the username that matches, or "*" to match all usernames. Required.
-  const UserSubject({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory UserSubject.fromMap(Map<String, dynamic> map) {
-    return UserSubject(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

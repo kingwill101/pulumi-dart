@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GKEUpgradeFeatureCondition describes the condition of the feature for GKE clusters at a certain point of time.
-class ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta {
+class const ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta({
   /// Reason why the feature is in this status.
-  final pulumi.Input<String> reason;
+  required final pulumi.Input<String> reason,
+
   /// Status of the condition, one of True, False, Unknown.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Type of the condition, for example, "ready".
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Last timestamp the condition was updated.
-  final pulumi.Input<String> updateTime;
-
-  /// Creates a new [ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta].
-  /// [reason] Reason why the feature is in this status.
-  /// [status] Status of the condition, one of True, False, Unknown.
-  /// [type] Type of the condition, for example, "ready".
-  /// [updateTime] Last timestamp the condition was updated.
-  const ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta({
-    required this.reason,
-    required this.status,
-    required this.type,
-    required this.updateTime,
-  });
-
+  required final pulumi.Input<String> updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reason': reason,
@@ -34,12 +25,12 @@ class ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta {
     };
   }
 
-  factory ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta.fromMap(Map<String, dynamic> map) {
-    return ClusterUpgradeGKEUpgradeFeatureConditionResponseGkehubV1beta(
-      reason: pulumi.Input.fromValue(map['reason'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
     );
   }
 }

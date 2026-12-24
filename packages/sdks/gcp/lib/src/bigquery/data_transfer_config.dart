@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_transfer_config_args.dart';
 import 'data_transfer_config_email_preferences.dart';
 import 'data_transfer_config_encryption_configuration.dart';
@@ -984,8 +985,10 @@ class DataTransferConfig extends pulumi.CustomResource {
   /// just [today-1]. Only valid if the data source supports the feature.
   /// Set the value to 0 to use the default value.
   late final pulumi.Output<int?> dataRefreshWindowDays;
+
   /// The data source id. Cannot be changed once the transfer config is created.
   late final pulumi.Output<String> dataSourceId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -993,39 +996,52 @@ class DataTransferConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The BigQuery target dataset id.
   late final pulumi.Output<String?> destinationDatasetId;
+
   /// When set to true, no runs are scheduled for a given transfer.
   late final pulumi.Output<bool?> disabled;
+
   /// The user specified display name for the transfer config.
   late final pulumi.Output<String> displayName;
+
   /// Email notifications will be sent according to these preferences to the
   /// email address of the user who owns this transfer config.
   /// Structure is documented below.
-  late final pulumi.Output<DataTransferConfigEmailPreferences?> emailPreferences;
+  late final pulumi.Output<DataTransferConfigEmailPreferences?>
+  emailPreferences;
+
   /// Represents the encryption configuration for a transfer.
   /// Structure is documented below.
-  late final pulumi.Output<DataTransferConfigEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<DataTransferConfigEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// The geographic location where the transfer config should reside.
   /// Examples: US, EU, asia-northeast1. The default value is US.
   late final pulumi.Output<String?> location;
+
   /// The resource name of the transfer config. Transfer config names have the
   /// form projects/{projectId}/locations/{location}/transferConfigs/{configId}
   /// or projects/{projectId}/transferConfigs/{configId},
   /// where configId is usually a uuid, but this is not required.
   /// The name is ignored when creating a transfer config.
   late final pulumi.Output<String> name;
+
   /// Pub/Sub topic where notifications will be sent after transfer runs
   /// associated with this transfer config finish.
   late final pulumi.Output<String?> notificationPubsubTopic;
+
   /// Parameters specific to each data source. For more information see the bq tab in the 'Setting up a data transfer'
   /// section for each data source. For example the parameters for Cloud Storage transfers are listed here:
   /// https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq
   /// **NOTE** : If you are attempting to update a parameter that cannot be updated (due to api limitations) please force recreation of the resource.
   late final pulumi.Output<Map<String, String>> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Data transfer schedule. If the data source does not support a custom
   /// schedule, this should be empty. If it is empty, the default value for
   /// the data source will be used. The specified times are in UTC. Examples
@@ -1036,16 +1052,20 @@ class DataTransferConfig extends pulumi.CustomResource {
   /// NOTE: The minimum interval time between recurring transfers depends
   /// on the data source; refer to the documentation for your data source.
   late final pulumi.Output<String?> schedule;
+
   /// Options customizing the data transfer schedule.
   /// Structure is documented below.
   late final pulumi.Output<DataTransferConfigScheduleOptions?> scheduleOptions;
+
   /// Options customizing the type of data transfer schedule.
   /// Only the event-driven schedule is exposed here; time-based and manual
   /// schedules are configured through the `schedule` and `scheduleOptions`
   /// fields instead. This field cannot be used together with `schedule` or
   /// `scheduleOptions`.
   /// Structure is documented below.
-  late final pulumi.Output<DataTransferConfigScheduleOptionsV2?> scheduleOptionsV2;
+  late final pulumi.Output<DataTransferConfigScheduleOptionsV2?>
+  scheduleOptionsV2;
+
   /// Different parameters are configured primarily using the the `params` field on this
   /// resource. This block contains the parameters which contain secrets or passwords so that they can be marked
   /// sensitive and hidden from plan output. The name of the field, eg: secret_access_key, will be the key
@@ -1054,6 +1074,7 @@ class DataTransferConfig extends pulumi.CustomResource {
   /// to a different credential configuration in the config will require an apply to update state.
   /// Structure is documented below.
   late final pulumi.Output<DataTransferConfigSensitiveParams?> sensitiveParams;
+
   /// Service account email. If this field is set, transfer config will
   /// be created with this service account credentials. It requires that
   /// requesting user calling this API has permissions to act as this service account.
@@ -1068,28 +1089,67 @@ class DataTransferConfig extends pulumi.CustomResource {
     DataTransferConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/dataTransferConfig:DataTransferConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigquery/dataTransferConfig:DataTransferConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     dataRefreshWindowDays = registerOutput<int?>('dataRefreshWindowDays');
     dataSourceId = registerOutput<String>('dataSourceId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     destinationDatasetId = registerOutput<String?>('destinationDatasetId');
     disabled = registerOutput<bool?>('disabled');
     displayName = registerOutput<String>('displayName');
-    emailPreferences = registerOutput<DataTransferConfigEmailPreferences?>('emailPreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigEmailPreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionConfiguration = registerOutput<DataTransferConfigEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    emailPreferences = registerOutput<DataTransferConfigEmailPreferences?>(
+      'emailPreferences',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigEmailPreferences.fromMap,
+      ),
+    );
+    encryptionConfiguration =
+        registerOutput<DataTransferConfigEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataTransferConfigEncryptionConfiguration.fromMap,
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    notificationPubsubTopic = registerOutput<String?>('notificationPubsubTopic');
-    params = registerOutput<Map<String, String>>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notificationPubsubTopic = registerOutput<String?>(
+      'notificationPubsubTopic',
+    );
+    params = registerOutput<Map<String, String>>(
+      'params',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     schedule = registerOutput<String?>('schedule');
-    scheduleOptions = registerOutput<DataTransferConfigScheduleOptions?>('scheduleOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigScheduleOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleOptionsV2 = registerOutput<DataTransferConfigScheduleOptionsV2?>('scheduleOptionsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigScheduleOptionsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sensitiveParams = registerOutput<DataTransferConfigSensitiveParams?>('sensitiveParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigSensitiveParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleOptions = registerOutput<DataTransferConfigScheduleOptions?>(
+      'scheduleOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigScheduleOptions.fromMap,
+      ),
+    );
+    scheduleOptionsV2 = registerOutput<DataTransferConfigScheduleOptionsV2?>(
+      'scheduleOptionsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigScheduleOptionsV2.fromMap,
+      ),
+    );
+    sensitiveParams = registerOutput<DataTransferConfigSensitiveParams?>(
+      'sensitiveParams',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigSensitiveParams.fromMap,
+      ),
+    );
     serviceAccountName = registerOutput<String?>('serviceAccountName');
   }
 
@@ -1112,28 +1172,67 @@ class DataTransferConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/dataTransferConfig:DataTransferConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigquery/dataTransferConfig:DataTransferConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataRefreshWindowDays = registerOutput<int?>('dataRefreshWindowDays');
     dataSourceId = registerOutput<String>('dataSourceId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     destinationDatasetId = registerOutput<String?>('destinationDatasetId');
     disabled = registerOutput<bool?>('disabled');
     displayName = registerOutput<String>('displayName');
-    emailPreferences = registerOutput<DataTransferConfigEmailPreferences?>('emailPreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigEmailPreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionConfiguration = registerOutput<DataTransferConfigEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    emailPreferences = registerOutput<DataTransferConfigEmailPreferences?>(
+      'emailPreferences',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigEmailPreferences.fromMap,
+      ),
+    );
+    encryptionConfiguration =
+        registerOutput<DataTransferConfigEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataTransferConfigEncryptionConfiguration.fromMap,
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    notificationPubsubTopic = registerOutput<String?>('notificationPubsubTopic');
-    params = registerOutput<Map<String, String>>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notificationPubsubTopic = registerOutput<String?>(
+      'notificationPubsubTopic',
+    );
+    params = registerOutput<Map<String, String>>(
+      'params',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     schedule = registerOutput<String?>('schedule');
-    scheduleOptions = registerOutput<DataTransferConfigScheduleOptions?>('scheduleOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigScheduleOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleOptionsV2 = registerOutput<DataTransferConfigScheduleOptionsV2?>('scheduleOptionsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigScheduleOptionsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sensitiveParams = registerOutput<DataTransferConfigSensitiveParams?>('sensitiveParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigSensitiveParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleOptions = registerOutput<DataTransferConfigScheduleOptions?>(
+      'scheduleOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigScheduleOptions.fromMap,
+      ),
+    );
+    scheduleOptionsV2 = registerOutput<DataTransferConfigScheduleOptionsV2?>(
+      'scheduleOptionsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigScheduleOptionsV2.fromMap,
+      ),
+    );
+    sensitiveParams = registerOutput<DataTransferConfigSensitiveParams?>(
+      'sensitiveParams',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigSensitiveParams.fromMap,
+      ),
+    );
     serviceAccountName = registerOutput<String?>('serviceAccountName');
   }
 
@@ -1152,17 +1251,56 @@ class DataTransferConfig extends pulumi.CustomResource {
     destinationDatasetId = registerOutput<String?>('destinationDatasetId');
     disabled = registerOutput<bool?>('disabled');
     displayName = registerOutput<String>('displayName');
-    emailPreferences = registerOutput<DataTransferConfigEmailPreferences?>('emailPreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigEmailPreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionConfiguration = registerOutput<DataTransferConfigEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    emailPreferences = registerOutput<DataTransferConfigEmailPreferences?>(
+      'emailPreferences',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigEmailPreferences.fromMap,
+      ),
+    );
+    encryptionConfiguration =
+        registerOutput<DataTransferConfigEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataTransferConfigEncryptionConfiguration.fromMap,
+          ),
+        );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    notificationPubsubTopic = registerOutput<String?>('notificationPubsubTopic');
-    params = registerOutput<Map<String, String>>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    notificationPubsubTopic = registerOutput<String?>(
+      'notificationPubsubTopic',
+    );
+    params = registerOutput<Map<String, String>>(
+      'params',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     schedule = registerOutput<String?>('schedule');
-    scheduleOptions = registerOutput<DataTransferConfigScheduleOptions?>('scheduleOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigScheduleOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scheduleOptionsV2 = registerOutput<DataTransferConfigScheduleOptionsV2?>('scheduleOptionsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigScheduleOptionsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sensitiveParams = registerOutput<DataTransferConfigSensitiveParams?>('sensitiveParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTransferConfigSensitiveParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleOptions = registerOutput<DataTransferConfigScheduleOptions?>(
+      'scheduleOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigScheduleOptions.fromMap,
+      ),
+    );
+    scheduleOptionsV2 = registerOutput<DataTransferConfigScheduleOptionsV2?>(
+      'scheduleOptionsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigScheduleOptionsV2.fromMap,
+      ),
+    );
+    sensitiveParams = registerOutput<DataTransferConfigSensitiveParams?>(
+      'sensitiveParams',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataTransferConfigSensitiveParams.fromMap,
+      ),
+    );
     serviceAccountName = registerOutput<String?>('serviceAccountName');
   }
 }

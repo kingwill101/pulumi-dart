@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_placement_group_args.dart';
 import 'get_placement_group_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetPlacementGroupResult> getPlacementGroupOutput(
   GetPlacementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:proximity/getPlacementGroup:getPlacementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlacementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:proximity/getPlacementGroup:getPlacementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlacementGroupResult.fromMap);
 }

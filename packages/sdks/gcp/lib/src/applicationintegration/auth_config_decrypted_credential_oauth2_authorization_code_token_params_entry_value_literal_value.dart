@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthConfigDecryptedCredentialOauth2AuthorizationCodeTokenParamsEntryValueLiteralValue {
+class const AuthConfigDecryptedCredentialOauth2AuthorizationCodeTokenParamsEntryValueLiteralValue({
   /// String.
-  final pulumi.Input<String?>? stringValue;
-
-  /// Creates a new [AuthConfigDecryptedCredentialOauth2AuthorizationCodeTokenParamsEntryValueLiteralValue].
-  /// [stringValue] String.
-  const AuthConfigDecryptedCredentialOauth2AuthorizationCodeTokenParamsEntryValueLiteralValue({
-    this.stringValue,
-  });
-
+  final pulumi.Input<String?>? stringValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'stringValue': ?stringValue,
-    };
+    return <String, dynamic>{'stringValue': ?stringValue};
   }
 
-  factory AuthConfigDecryptedCredentialOauth2AuthorizationCodeTokenParamsEntryValueLiteralValue.fromMap(Map<String, dynamic> map) {
-    return AuthConfigDecryptedCredentialOauth2AuthorizationCodeTokenParamsEntryValueLiteralValue(
-      stringValue: (() { final guardedValue = map['stringValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      stringValue: pulumi.decodeOptionalInput(
+        map['stringValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

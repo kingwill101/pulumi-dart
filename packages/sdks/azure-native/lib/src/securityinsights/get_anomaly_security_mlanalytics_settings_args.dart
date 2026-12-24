@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAnomalySecurityMLAnalyticsSettings.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_anomaly_security_mlanalytics_settings_args_doc}
-class GetAnomalySecurityMLAnalyticsSettingsArgs {
+class const GetAnomalySecurityMLAnalyticsSettingsArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Security ML Analytics Settings resource name
-  final pulumi.Input<String> settingsResourceName;
+  required final pulumi.Input<String> settingsResourceName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetAnomalySecurityMLAnalyticsSettingsArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [settingsResourceName] Security ML Analytics Settings resource name
-  /// [workspaceName] The name of the workspace.
-  const GetAnomalySecurityMLAnalyticsSettingsArgs({
-    required this.resourceGroupName,
-    required this.settingsResourceName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetAnomalySecurityMLAnalyticsSettingsArgs {
     };
   }
 
-  factory GetAnomalySecurityMLAnalyticsSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAnomalySecurityMLAnalyticsSettingsArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      settingsResourceName: pulumi.Input.fromValue(map['settingsResourceName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      settingsResourceName: pulumi.decodeInput(
+        map['settingsResourceName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

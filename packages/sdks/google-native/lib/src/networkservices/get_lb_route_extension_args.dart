@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLbRouteExtension.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1beta1_get_lb_route_extension_args_doc}
-class GetLbRouteExtensionArgs {
-  final pulumi.Input<String> lbRouteExtensionId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetLbRouteExtensionArgs].
-  /// [lbRouteExtensionId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetLbRouteExtensionArgs({
-    required this.lbRouteExtensionId,
-    required this.location,
-    this.project,
-  });
-
+class const GetLbRouteExtensionArgs({
+  required final pulumi.Input<String> lbRouteExtensionId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lbRouteExtensionId': lbRouteExtensionId,
@@ -29,11 +19,14 @@ class GetLbRouteExtensionArgs {
     };
   }
 
-  factory GetLbRouteExtensionArgs.fromMap(Map<String, dynamic> map) {
-    return GetLbRouteExtensionArgs(
-      lbRouteExtensionId: pulumi.Input.fromValue(map['lbRouteExtensionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lbRouteExtensionId: pulumi.decodeInput(
+        map['lbRouteExtensionId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

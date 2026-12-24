@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'random_shuffle_args.dart';
 import 'random_shuffle_state.dart';
 
@@ -183,12 +184,16 @@ import 'random_shuffle_state.dart';
 class RandomShuffle extends pulumi.CustomResource {
   /// The list of strings to shuffle.
   late final pulumi.Output<List<String>> inputs;
+
   /// Arbitrary map of values that, when changed, will trigger recreation of resource. See the main provider documentation for more information.
   late final pulumi.Output<Map<String, String>?> keepers;
+
   /// The number of results to return. Defaults to the number of items in the `input` list. If fewer items are requested, some elements will be excluded from the result. If more items are requested, items will be repeated in the result but not more frequently than the number of items in the input list.
   late final pulumi.Output<int?> resultCount;
+
   /// Random permutation of the list of strings given in `input`. The number of elements is determined by `resultCount` if set, or the number of elements in `input`.
   late final pulumi.Output<List<String>> results;
+
   /// Arbitrary string with which to seed the random number generator, in order to produce less-volatile permutations of the list.
   late final pulumi.Output<String?> seed;
 
@@ -201,15 +206,33 @@ class RandomShuffle extends pulumi.CustomResource {
     RandomShuffleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'random:index/randomShuffle:RandomShuffle',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
-        ) {
-    inputs = registerOutput<List<String>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'random:index/randomShuffle:RandomShuffle',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.21.6').merge(options),
+       ) {
+    inputs = registerOutput<List<String>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resultCount = registerOutput<int?>('resultCount');
-    results = registerOutput<List<String>>('results', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    results = registerOutput<List<String>>(
+      'results',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     seed = registerOutput<String?>('seed');
   }
 
@@ -232,15 +255,33 @@ class RandomShuffle extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'random:index/randomShuffle:RandomShuffle',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    inputs = registerOutput<List<String>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'random:index/randomShuffle:RandomShuffle',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    inputs = registerOutput<List<String>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resultCount = registerOutput<int?>('resultCount');
-    results = registerOutput<List<String>>('results', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    results = registerOutput<List<String>>(
+      'results',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     seed = registerOutput<String?>('seed');
   }
 
@@ -253,10 +294,28 @@ class RandomShuffle extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    inputs = registerOutput<List<String>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    keepers = registerOutput<Map<String, String>?>('keepers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    inputs = registerOutput<List<String>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    keepers = registerOutput<Map<String, String>?>(
+      'keepers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resultCount = registerOutput<int?>('resultCount');
-    results = registerOutput<List<String>>('results', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    results = registerOutput<List<String>>(
+      'results',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     seed = registerOutput<String?>('seed');
   }
 }

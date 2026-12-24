@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hive_catalog_args.dart';
 import 'hive_catalog_replica.dart';
 import 'hive_catalog_state.dart';
@@ -437,6 +438,7 @@ import 'hive_catalog_state.dart';
 class HiveCatalog extends pulumi.CustomResource {
   /// Output only. The creation time of the catalog.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -444,22 +446,29 @@ class HiveCatalog extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the Hive catalog.
   late final pulumi.Output<String?> description;
+
   /// Cloud Storage location path where the catalog data will be stored. Format: gs://bucket/path/to/catalog
   late final pulumi.Output<String> locationUri;
+
   /// Name of the Hive Catalog.
   late final pulumi.Output<String> name;
+
   /// The primary location for mirroring the remote catalog metadata. It must be
   /// a BigLake-supported location, and it should be proximate to the remote
   /// catalog's location.
   late final pulumi.Output<String> primaryLocation;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The replicas for the catalog metadata.
   /// Structure is documented below.
   late final pulumi.Output<List<HiveCatalogReplica>> replicas;
+
   /// Output only. The update time of the catalog.
   late final pulumi.Output<String> updateTime;
 
@@ -472,11 +481,11 @@ class HiveCatalog extends pulumi.CustomResource {
     HiveCatalogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/hiveCatalog:HiveCatalog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:biglake/hiveCatalog:HiveCatalog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -484,7 +493,13 @@ class HiveCatalog extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     primaryLocation = registerOutput<String>('primaryLocation');
     project = registerOutput<String>('project');
-    replicas = registerOutput<List<HiveCatalogReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HiveCatalogReplica>(guardedValue, (value) => HiveCatalogReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<HiveCatalogReplica>>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HiveCatalogReplica.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -507,11 +522,11 @@ class HiveCatalog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/hiveCatalog:HiveCatalog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/hiveCatalog:HiveCatalog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -519,7 +534,13 @@ class HiveCatalog extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     primaryLocation = registerOutput<String>('primaryLocation');
     project = registerOutput<String>('project');
-    replicas = registerOutput<List<HiveCatalogReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HiveCatalogReplica>(guardedValue, (value) => HiveCatalogReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<HiveCatalogReplica>>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HiveCatalogReplica.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -536,10 +557,16 @@ class HiveCatalog extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationUri = registerOutput<String>('locationUri');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     primaryLocation = registerOutput<String>('primaryLocation');
     project = registerOutput<String>('project');
-    replicas = registerOutput<List<HiveCatalogReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HiveCatalogReplica>(guardedValue, (value) => HiveCatalogReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<HiveCatalogReplica>>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HiveCatalogReplica.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provisioning state of the partner configuration.
-enum PartnerConfigurationProvisioningState implements pulumi.PulumiEnum<String> {
+enum PartnerConfigurationProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCreating("Creating"),
   valueUpdating("Updating"),
   valueDeleting("Deleting"),
@@ -9,16 +10,16 @@ enum PartnerConfigurationProvisioningState implements pulumi.PulumiEnum<String> 
   valueCanceled("Canceled"),
   valueFailed("Failed");
 
-  const PartnerConfigurationProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PartnerConfigurationProvisioningState fromValue(String value) {
-    for (final item in PartnerConfigurationProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PartnerConfigurationProvisioningState value: $value');
-  }
+  static PartnerConfigurationProvisioningState fromValue(String value) =>
+      switch (value) {
+        "Creating" => .valueCreating,
+        "Updating" => .valueUpdating,
+        "Deleting" => .valueDeleting,
+        "Succeeded" => .valueSucceeded,
+        "Canceled" => .valueCanceled,
+        "Failed" => .valueFailed,
+        _ => throw ArgumentError(
+          'Unknown PartnerConfigurationProvisioningState value: $value',
+        ),
+      };
 }

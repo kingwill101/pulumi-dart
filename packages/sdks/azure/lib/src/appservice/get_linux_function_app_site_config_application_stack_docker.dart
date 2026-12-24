@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxFunctionAppSiteConfigApplicationStackDocker {
+class const GetLinuxFunctionAppSiteConfigApplicationStackDocker({
   /// The name of the Docker image used.
-  final pulumi.Input<String> imageName;
+  required final pulumi.Input<String> imageName,
+
   /// The image tag of the image used.
-  final pulumi.Input<String> imageTag;
+  required final pulumi.Input<String> imageTag,
+
   /// The password for the account to use to connect to the registry.
-  final pulumi.Input<String> registryPassword;
+  required final pulumi.Input<String> registryPassword,
+
   /// The URL of the docker registry.
-  final pulumi.Input<String> registryUrl;
+  required final pulumi.Input<String> registryUrl,
+
   /// The username used for connections to the registry.
-  final pulumi.Input<String> registryUsername;
-
-  /// Creates a new [GetLinuxFunctionAppSiteConfigApplicationStackDocker].
-  /// [imageName] The name of the Docker image used.
-  /// [imageTag] The image tag of the image used.
-  /// [registryPassword] The password for the account to use to connect to the registry.
-  /// [registryUrl] The URL of the docker registry.
-  /// [registryUsername] The username used for connections to the registry.
-  const GetLinuxFunctionAppSiteConfigApplicationStackDocker({
-    required this.imageName,
-    required this.imageTag,
-    required this.registryPassword,
-    required this.registryUrl,
-    required this.registryUsername,
-  });
-
+  required final pulumi.Input<String> registryUsername,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageName': imageName,
@@ -38,13 +28,19 @@ class GetLinuxFunctionAppSiteConfigApplicationStackDocker {
     };
   }
 
-  factory GetLinuxFunctionAppSiteConfigApplicationStackDocker.fromMap(Map<String, dynamic> map) {
-    return GetLinuxFunctionAppSiteConfigApplicationStackDocker(
-      imageName: pulumi.Input.fromValue(map['imageName'] as String),
-      imageTag: pulumi.Input.fromValue(map['imageTag'] as String),
-      registryPassword: pulumi.Input.fromValue(map['registryPassword'] as String),
-      registryUrl: pulumi.Input.fromValue(map['registryUrl'] as String),
-      registryUsername: pulumi.Input.fromValue(map['registryUsername'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageName: pulumi.decodeInput(map['imageName'], pulumi.decodeString),
+      imageTag: pulumi.decodeInput(map['imageTag'], pulumi.decodeString),
+      registryPassword: pulumi.decodeInput(
+        map['registryPassword'],
+        pulumi.decodeString,
+      ),
+      registryUrl: pulumi.decodeInput(map['registryUrl'], pulumi.decodeString),
+      registryUsername: pulumi.decodeInput(
+        map['registryUsername'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

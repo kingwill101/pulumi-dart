@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_args.dart';
 import 'namespace_state.dart';
 
@@ -119,39 +120,56 @@ import 'namespace_state.dart';
 class Namespace extends pulumi.CustomResource {
   /// ARN of namespace's admin user credentials secret.
   late final pulumi.Output<String> adminPasswordSecretArn;
+
   /// ID of the KMS key used to encrypt the namespace's admin credentials secret.
   late final pulumi.Output<String> adminPasswordSecretKmsKeyId;
+
   /// The password of the administrator for the first database created in the namespace. Conflicts with `manageAdminPassword` and `adminUserPasswordWo`.
   late final pulumi.Output<String?> adminUserPassword;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// The password of the administrator for the first database created in the namespace. Conflicts with `manageAdminPassword` and `adminUserPassword`. If set, requires `adminUserPasswordWoVersion` to be set.
   late final pulumi.Output<String?> adminUserPasswordWo;
+
   /// Required when `adminUserPasswordWo` is set. Changing this value triggers an update to `adminUserPasswordWo`.
   late final pulumi.Output<int?> adminUserPasswordWoVersion;
+
   /// The username of the administrator for the first database created in the namespace.
   late final pulumi.Output<String> adminUsername;
+
   /// ARN of the Redshift Serverless Namespace.
   late final pulumi.Output<String> arn;
+
   /// The name of the first database created in the namespace.
   late final pulumi.Output<String> dbName;
+
   /// ARN of the IAM role to set as a default in the namespace. When specifying `defaultIamRoleArn`, it also must be part of `iamRoles`.
   late final pulumi.Output<String?> defaultIamRoleArn;
+
   /// A list of IAM roles to associate with the namespace.
   late final pulumi.Output<List<String>> iamRoles;
+
   /// ARN of the Amazon Web Services KMS key used to encrypt your data.
   late final pulumi.Output<String> kmsKeyId;
+
   /// The types of logs the namespace can export. Available export types are `userlog`, `connectionlog`, and `useractivitylog`.
   late final pulumi.Output<List<String>?> logExports;
+
   /// Whether to use AWS SecretManager to manage namespace's admin credentials. Conflicts with `adminUserPassword` and `adminUserPasswordWo`.
   late final pulumi.Output<bool?> manageAdminPassword;
+
   /// The Redshift Namespace ID.
   late final pulumi.Output<String> namespaceId;
+
   /// The name of the namespace.
   late final pulumi.Output<String> namespaceName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -164,30 +182,68 @@ class Namespace extends pulumi.CustomResource {
     NamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshiftserverless/namespace:Namespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['adminUserPassword', 'adminUserPasswordWo', 'adminUsername'],
-        ) {
+         'aws:redshiftserverless/namespace:Namespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const [
+           'adminUserPassword',
+           'adminUserPasswordWo',
+           'adminUsername',
+         ],
+       ) {
     adminPasswordSecretArn = registerOutput<String>('adminPasswordSecretArn');
-    adminPasswordSecretKmsKeyId = registerOutput<String>('adminPasswordSecretKmsKeyId');
-    adminUserPassword = registerOutput<String?>('adminUserPassword', isSecret: true);
-    adminUserPasswordWo = registerOutput<String?>('adminUserPasswordWo', isSecret: true);
-    adminUserPasswordWoVersion = registerOutput<int?>('adminUserPasswordWoVersion');
+    adminPasswordSecretKmsKeyId = registerOutput<String>(
+      'adminPasswordSecretKmsKeyId',
+    );
+    adminUserPassword = registerOutput<String?>(
+      'adminUserPassword',
+      isSecret: true,
+    );
+    adminUserPasswordWo = registerOutput<String?>(
+      'adminUserPasswordWo',
+      isSecret: true,
+    );
+    adminUserPasswordWoVersion = registerOutput<int?>(
+      'adminUserPasswordWoVersion',
+    );
     adminUsername = registerOutput<String>('adminUsername', isSecret: true);
     arn = registerOutput<String>('arn');
     dbName = registerOutput<String>('dbName');
     defaultIamRoleArn = registerOutput<String?>('defaultIamRoleArn');
-    iamRoles = registerOutput<List<String>>('iamRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    iamRoles = registerOutput<List<String>>(
+      'iamRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    logExports = registerOutput<List<String>?>('logExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logExports = registerOutput<List<String>?>(
+      'logExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     manageAdminPassword = registerOutput<bool?>('manageAdminPassword');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Namespace] resource's state with the given [name] and [id].
@@ -209,29 +265,63 @@ class Namespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshiftserverless/namespace:Namespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshiftserverless/namespace:Namespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     adminPasswordSecretArn = registerOutput<String>('adminPasswordSecretArn');
-    adminPasswordSecretKmsKeyId = registerOutput<String>('adminPasswordSecretKmsKeyId');
-    adminUserPassword = registerOutput<String?>('adminUserPassword', isSecret: true);
-    adminUserPasswordWo = registerOutput<String?>('adminUserPasswordWo', isSecret: true);
-    adminUserPasswordWoVersion = registerOutput<int?>('adminUserPasswordWoVersion');
+    adminPasswordSecretKmsKeyId = registerOutput<String>(
+      'adminPasswordSecretKmsKeyId',
+    );
+    adminUserPassword = registerOutput<String?>(
+      'adminUserPassword',
+      isSecret: true,
+    );
+    adminUserPasswordWo = registerOutput<String?>(
+      'adminUserPasswordWo',
+      isSecret: true,
+    );
+    adminUserPasswordWoVersion = registerOutput<int?>(
+      'adminUserPasswordWoVersion',
+    );
     adminUsername = registerOutput<String>('adminUsername', isSecret: true);
     arn = registerOutput<String>('arn');
     dbName = registerOutput<String>('dbName');
     defaultIamRoleArn = registerOutput<String?>('defaultIamRoleArn');
-    iamRoles = registerOutput<List<String>>('iamRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    iamRoles = registerOutput<List<String>>(
+      'iamRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    logExports = registerOutput<List<String>?>('logExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logExports = registerOutput<List<String>?>(
+      'logExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     manageAdminPassword = registerOutput<bool?>('manageAdminPassword');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Namespace] resource.
@@ -241,26 +331,64 @@ class Namespace extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['adminUserPassword', 'adminUserPasswordWo', 'adminUsername'],
+        additionalSecretOutputs: const [
+          'adminUserPassword',
+          'adminUserPasswordWo',
+          'adminUsername',
+        ],
         isResourceReference: true,
       ) {
     adminPasswordSecretArn = registerOutput<String>('adminPasswordSecretArn');
-    adminPasswordSecretKmsKeyId = registerOutput<String>('adminPasswordSecretKmsKeyId');
-    adminUserPassword = registerOutput<String?>('adminUserPassword', isSecret: true);
-    adminUserPasswordWo = registerOutput<String?>('adminUserPasswordWo', isSecret: true);
-    adminUserPasswordWoVersion = registerOutput<int?>('adminUserPasswordWoVersion');
+    adminPasswordSecretKmsKeyId = registerOutput<String>(
+      'adminPasswordSecretKmsKeyId',
+    );
+    adminUserPassword = registerOutput<String?>(
+      'adminUserPassword',
+      isSecret: true,
+    );
+    adminUserPasswordWo = registerOutput<String?>(
+      'adminUserPasswordWo',
+      isSecret: true,
+    );
+    adminUserPasswordWoVersion = registerOutput<int?>(
+      'adminUserPasswordWoVersion',
+    );
     adminUsername = registerOutput<String>('adminUsername', isSecret: true);
     arn = registerOutput<String>('arn');
     dbName = registerOutput<String>('dbName');
     defaultIamRoleArn = registerOutput<String?>('defaultIamRoleArn');
-    iamRoles = registerOutput<List<String>>('iamRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    iamRoles = registerOutput<List<String>>(
+      'iamRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    logExports = registerOutput<List<String>?>('logExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logExports = registerOutput<List<String>?>(
+      'logExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     manageAdminPassword = registerOutput<bool?>('manageAdminPassword');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineContextSpecMemoryBankConfigStructuredMemoryConfigSchemaConfig {
+class const AiReasoningEngineContextSpecMemoryBankConfigStructuredMemoryConfigSchemaConfig({
   /// Required. Unique ID identifying the memory schema.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Optional. The memory schema defined as an OpenAPI Schema Object JSON string.
-  final pulumi.Input<String?>? memorySchema;
-
-  /// Creates a new [AiReasoningEngineContextSpecMemoryBankConfigStructuredMemoryConfigSchemaConfig].
-  /// [id] Required. Unique ID identifying the memory schema.
-  /// [memorySchema] Optional. The memory schema defined as an OpenAPI Schema Object JSON string.
-  const AiReasoningEngineContextSpecMemoryBankConfigStructuredMemoryConfigSchemaConfig({
-    required this.id,
-    this.memorySchema,
-  });
-
+  final pulumi.Input<String?>? memorySchema,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'memorySchema': ?memorySchema,
-    };
+    return <String, dynamic>{'id': id, 'memorySchema': ?memorySchema};
   }
 
-  factory AiReasoningEngineContextSpecMemoryBankConfigStructuredMemoryConfigSchemaConfig.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineContextSpecMemoryBankConfigStructuredMemoryConfigSchemaConfig(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      memorySchema: (() { final guardedValue = map['memorySchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      memorySchema: pulumi.decodeOptionalInput(
+        map['memorySchema'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReferenceImage.
 /// {@endtemplate}
 /// {@macro pulumi_vision_v1_get_reference_image_args_doc}
-class GetReferenceImageArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> productId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> referenceImageId;
-
-  /// Creates a new [GetReferenceImageArgs].
-  /// [location] Required.
-  /// [productId] Required.
-  /// [project] Optional.
-  /// [referenceImageId] Required.
-  const GetReferenceImageArgs({
-    required this.location,
-    required this.productId,
-    this.project,
-    required this.referenceImageId,
-  });
-
+class const GetReferenceImageArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> productId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> referenceImageId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,15 @@ class GetReferenceImageArgs {
     };
   }
 
-  factory GetReferenceImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetReferenceImageArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      referenceImageId: pulumi.Input.fromValue(map['referenceImageId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      referenceImageId: pulumi.decodeInput(
+        map['referenceImageId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

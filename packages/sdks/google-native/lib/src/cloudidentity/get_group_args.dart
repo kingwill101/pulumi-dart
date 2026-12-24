@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroup.
 /// {@endtemplate}
 /// {@macro pulumi_cloudidentity_v1_get_group_args_doc}
-class GetGroupArgs {
-  final pulumi.Input<String> groupId;
-
-  /// Creates a new [GetGroupArgs].
-  /// [groupId] Required.
-  const GetGroupArgs({
-    required this.groupId,
-  });
-
+class const GetGroupArgs({required final pulumi.Input<String> groupId}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-    };
+    return <String, dynamic>{'groupId': groupId};
   }
 
-  factory GetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
     );
   }
 }

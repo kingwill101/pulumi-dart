@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowTemplateEncryptionConfig {
+class const WorkflowTemplateEncryptionConfig({
   /// The Cloud KMS key name to use for encrypting workflow template [job arguments](https://docs.docs.cloud.google.com/dataproc/docs/concepts/workflows/use-workflows).
   ///
   /// When this this key is provided, the following workflow template job arguments, if present, are [CMEK encrypted](https://docs.cloud.google.com/dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_workflow_template_data):
@@ -16,23 +16,15 @@ class WorkflowTemplateEncryptionConfig {
   /// - [HiveJob](https://docs.cloud.google.com/dataproc/docs/reference/rest/v1/HiveJob) scriptVariables and queryList.queries
   /// - [PigJob](https://docs.cloud.google.com/dataproc/docs/reference/rest/v1/PigJob) scriptVariables  and queryList.queries
   /// - [PrestoJob](https://docs.cloud.google.com/dataproc/docs/reference/rest/v1/PrestoJob) scriptVariables and queryList.queries
-  final pulumi.Input<String?>? kmsKey;
-
-  /// Creates a new [WorkflowTemplateEncryptionConfig].
-  /// [kmsKey] The Cloud KMS key name to use for encrypting workflow template [job arguments](https://docs.docs.cloud.google.com/dataproc/docs/concepts/workflows/use-workflows).
-  const WorkflowTemplateEncryptionConfig({
-    this.kmsKey,
-  });
-
+  final pulumi.Input<String?>? kmsKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKey': ?kmsKey,
-    };
+    return <String, dynamic>{'kmsKey': ?kmsKey};
   }
 
-  factory WorkflowTemplateEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return WorkflowTemplateEncryptionConfig(
-      kmsKey: (() { final guardedValue = map['kmsKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKey: pulumi.decodeOptionalInput(map['kmsKey'], pulumi.decodeString),
     );
   }
 }

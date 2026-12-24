@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'confidential_compute_properties_response.dart';
 import 'container_container_group_profile_response.dart';
 import 'container_group_diagnostics_response.dart';
@@ -2242,45 +2243,72 @@ import 'volume_container_group_profile_response.dart';
 class ContainerGroupProfile extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The properties for confidential container group
-  late final pulumi.Output<ConfidentialComputePropertiesResponse?> confidentialComputeProperties;
+  late final pulumi.Output<ConfidentialComputePropertiesResponse?>
+  confidentialComputeProperties;
+
   /// The containers within the container group.
-  late final pulumi.Output<List<ContainerContainerGroupProfileResponse>> containers;
+  late final pulumi.Output<List<ContainerContainerGroupProfileResponse>>
+  containers;
+
   /// The diagnostic information for a container group.
   late final pulumi.Output<ContainerGroupDiagnosticsResponse?> diagnostics;
+
   /// The encryption properties for a container group.
   late final pulumi.Output<EncryptionPropertiesResponse?> encryptionProperties;
+
   /// extensions used by virtual kubelet
   late final pulumi.Output<List<DeploymentExtensionSpecResponse>?> extensions;
+
   /// The image registry credentials by which the container group is created from.
-  late final pulumi.Output<List<ImageRegistryCredentialContainerGroupProfileResponse>?> imageRegistryCredentials;
+  late final pulumi.Output<
+    List<ImageRegistryCredentialContainerGroupProfileResponse>?
+  >
+  imageRegistryCredentials;
+
   /// The init containers for a container group.
-  late final pulumi.Output<List<InitContainerDefinitionContainerGroupProfileResponse>?> initContainers;
+  late final pulumi.Output<
+    List<InitContainerDefinitionContainerGroupProfileResponse>?
+  >
+  initContainers;
+
   /// The IP address type of the container group.
   late final pulumi.Output<IpAddressResponse?> ipAddress;
+
   /// The resource location.
   late final pulumi.Output<String?> location;
+
   /// The resource name.
   late final pulumi.Output<String> name;
+
   /// The operating system type required by the containers in the container group.
   late final pulumi.Output<String> osType;
+
   /// The priority of the container group.
   late final pulumi.Output<String?> priority;
+
   /// Restart policy for all containers within the container group.
   /// - `Always` Always restart
   /// - `OnFailure` Restart on failure
   /// - `Never` Never restart
   late final pulumi.Output<String?> restartPolicy;
+
   /// The container group profile current revision number. This only appears in the response.
   late final pulumi.Output<int> revision;
+
   /// The SKU for a container group.
   late final pulumi.Output<String?> sku;
+
   /// The resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The resource type.
   late final pulumi.Output<String> type;
+
   /// The list of volumes that can be mounted by containers in this container group.
   late final pulumi.Output<List<VolumeContainerGroupProfileResponse>?> volumes;
+
   /// The zones for the container group.
   late final pulumi.Output<List<String>?> zones;
 
@@ -2293,20 +2321,85 @@ class ContainerGroupProfile extends pulumi.CustomResource {
     ContainerGroupProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:containerinstance:ContainerGroupProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:containerinstance:ContainerGroupProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    confidentialComputeProperties = registerOutput<ConfidentialComputePropertiesResponse?>('confidentialComputeProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfidentialComputePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    containers = registerOutput<List<ContainerContainerGroupProfileResponse>>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerContainerGroupProfileResponse>(guardedValue, (value) => ContainerContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    diagnostics = registerOutput<ContainerGroupDiagnosticsResponse?>('diagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerGroupDiagnosticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionProperties = registerOutput<EncryptionPropertiesResponse?>('encryptionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extensions = registerOutput<List<DeploymentExtensionSpecResponse>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeploymentExtensionSpecResponse>(guardedValue, (value) => DeploymentExtensionSpecResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    imageRegistryCredentials = registerOutput<List<ImageRegistryCredentialContainerGroupProfileResponse>?>('imageRegistryCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageRegistryCredentialContainerGroupProfileResponse>(guardedValue, (value) => ImageRegistryCredentialContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    initContainers = registerOutput<List<InitContainerDefinitionContainerGroupProfileResponse>?>('initContainers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InitContainerDefinitionContainerGroupProfileResponse>(guardedValue, (value) => InitContainerDefinitionContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipAddress = registerOutput<IpAddressResponse?>('ipAddress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpAddressResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    confidentialComputeProperties =
+        registerOutput<ConfidentialComputePropertiesResponse?>(
+          'confidentialComputeProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfidentialComputePropertiesResponse.fromMap,
+          ),
+        );
+    containers = registerOutput<List<ContainerContainerGroupProfileResponse>>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ContainerContainerGroupProfileResponse.fromMap,
+        ),
+      ),
+    );
+    diagnostics = registerOutput<ContainerGroupDiagnosticsResponse?>(
+      'diagnostics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ContainerGroupDiagnosticsResponse.fromMap,
+      ),
+    );
+    encryptionProperties = registerOutput<EncryptionPropertiesResponse?>(
+      'encryptionProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionPropertiesResponse.fromMap,
+      ),
+    );
+    extensions = registerOutput<List<DeploymentExtensionSpecResponse>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DeploymentExtensionSpecResponse.fromMap,
+        ),
+      ),
+    );
+    imageRegistryCredentials =
+        registerOutput<
+          List<ImageRegistryCredentialContainerGroupProfileResponse>?
+        >(
+          'imageRegistryCredentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ImageRegistryCredentialContainerGroupProfileResponse.fromMap,
+            ),
+          ),
+        );
+    initContainers =
+        registerOutput<
+          List<InitContainerDefinitionContainerGroupProfileResponse>?
+        >(
+          'initContainers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InitContainerDefinitionContainerGroupProfileResponse.fromMap,
+            ),
+          ),
+        );
+    ipAddress = registerOutput<IpAddressResponse?>(
+      'ipAddress',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpAddressResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
@@ -2314,10 +2407,31 @@ class ContainerGroupProfile extends pulumi.CustomResource {
     restartPolicy = registerOutput<String?>('restartPolicy');
     revision = registerOutput<int>('revision');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    volumes = registerOutput<List<VolumeContainerGroupProfileResponse>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeContainerGroupProfileResponse>(guardedValue, (value) => VolumeContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    volumes = registerOutput<List<VolumeContainerGroupProfileResponse>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeContainerGroupProfileResponse.fromMap,
+        ),
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ContainerGroupProfile] resource.
@@ -2330,24 +2444,110 @@ class ContainerGroupProfile extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    confidentialComputeProperties = registerOutput<ConfidentialComputePropertiesResponse?>('confidentialComputeProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfidentialComputePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    containers = registerOutput<List<ContainerContainerGroupProfileResponse>>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerContainerGroupProfileResponse>(guardedValue, (value) => ContainerContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    diagnostics = registerOutput<ContainerGroupDiagnosticsResponse?>('diagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerGroupDiagnosticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionProperties = registerOutput<EncryptionPropertiesResponse?>('encryptionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extensions = registerOutput<List<DeploymentExtensionSpecResponse>?>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeploymentExtensionSpecResponse>(guardedValue, (value) => DeploymentExtensionSpecResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    imageRegistryCredentials = registerOutput<List<ImageRegistryCredentialContainerGroupProfileResponse>?>('imageRegistryCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageRegistryCredentialContainerGroupProfileResponse>(guardedValue, (value) => ImageRegistryCredentialContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    initContainers = registerOutput<List<InitContainerDefinitionContainerGroupProfileResponse>?>('initContainers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InitContainerDefinitionContainerGroupProfileResponse>(guardedValue, (value) => InitContainerDefinitionContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipAddress = registerOutput<IpAddressResponse?>('ipAddress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IpAddressResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    confidentialComputeProperties =
+        registerOutput<ConfidentialComputePropertiesResponse?>(
+          'confidentialComputeProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfidentialComputePropertiesResponse.fromMap,
+          ),
+        );
+    containers = registerOutput<List<ContainerContainerGroupProfileResponse>>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ContainerContainerGroupProfileResponse.fromMap,
+        ),
+      ),
+    );
+    diagnostics = registerOutput<ContainerGroupDiagnosticsResponse?>(
+      'diagnostics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ContainerGroupDiagnosticsResponse.fromMap,
+      ),
+    );
+    encryptionProperties = registerOutput<EncryptionPropertiesResponse?>(
+      'encryptionProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionPropertiesResponse.fromMap,
+      ),
+    );
+    extensions = registerOutput<List<DeploymentExtensionSpecResponse>?>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DeploymentExtensionSpecResponse.fromMap,
+        ),
+      ),
+    );
+    imageRegistryCredentials =
+        registerOutput<
+          List<ImageRegistryCredentialContainerGroupProfileResponse>?
+        >(
+          'imageRegistryCredentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ImageRegistryCredentialContainerGroupProfileResponse.fromMap,
+            ),
+          ),
+        );
+    initContainers =
+        registerOutput<
+          List<InitContainerDefinitionContainerGroupProfileResponse>?
+        >(
+          'initContainers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InitContainerDefinitionContainerGroupProfileResponse.fromMap,
+            ),
+          ),
+        );
+    ipAddress = registerOutput<IpAddressResponse?>(
+      'ipAddress',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IpAddressResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     osType = registerOutput<String>('osType');
     priority = registerOutput<String?>('priority');
     restartPolicy = registerOutput<String?>('restartPolicy');
     revision = registerOutput<int>('revision');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    volumes = registerOutput<List<VolumeContainerGroupProfileResponse>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeContainerGroupProfileResponse>(guardedValue, (value) => VolumeContainerGroupProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    volumes = registerOutput<List<VolumeContainerGroupProfileResponse>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeContainerGroupProfileResponse.fromMap,
+        ),
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

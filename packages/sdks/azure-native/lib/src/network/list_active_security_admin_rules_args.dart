@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listActiveSecurityAdminRules.
 /// {@endtemplate}
 /// {@macro pulumi_network_list_active_security_admin_rules_args_doc}
-class ListActiveSecurityAdminRulesArgs {
+class const ListActiveSecurityAdminRulesArgs({
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// List of regions.
-  final pulumi.Input<List<String>?>? regions;
+  final pulumi.Input<List<String>?>? regions,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// When present, the value can be passed to a subsequent query call (together with the same query and scopes used in the current request) to retrieve the next page of data.
-  final pulumi.Input<String?>? skipToken;
+  final pulumi.Input<String?>? skipToken,
+
   /// An optional query parameter which specifies the maximum number of records to be returned by the server.
-  final pulumi.Input<int?>? top;
-
-  /// Creates a new [ListActiveSecurityAdminRulesArgs].
-  /// [networkManagerName] The name of the network manager.
-  /// [regions] List of regions.
-  /// [resourceGroupName] The name of the resource group.
-  /// [skipToken] When present, the value can be passed to a subsequent query call (together with the same query and scopes used in the current request) to retrieve the next page of data.
-  /// [top] An optional query parameter which specifies the maximum number of records to be returned by the server.
-  const ListActiveSecurityAdminRulesArgs({
-    required this.networkManagerName,
-    this.regions,
-    required this.resourceGroupName,
-    this.skipToken,
-    this.top,
-  });
-
+  final pulumi.Input<int?>? top,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkManagerName': networkManagerName,
@@ -42,13 +32,25 @@ class ListActiveSecurityAdminRulesArgs {
     };
   }
 
-  factory ListActiveSecurityAdminRulesArgs.fromMap(Map<String, dynamic> map) {
-    return ListActiveSecurityAdminRulesArgs(
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      skipToken: (() { final guardedValue = map['skipToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      top: (() { final guardedValue = map['top']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      regions: pulumi.decodeOptionalInput(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skipToken: pulumi.decodeOptionalInput(
+        map['skipToken'],
+        pulumi.decodeString,
+      ),
+      top: pulumi.decodeOptionalInput(map['top'], pulumi.decodeInt),
     );
   }
 }

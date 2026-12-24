@@ -1,63 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPlan.
-class GetPlanResult {
-  final String? arn;
+class const GetPlanResult({
+  final String? arn,
+
   /// Description of the plan.
-  final String? description;
+  final String? description,
+
   /// Execution role ARN for the plan.
-  final String? executionRole;
+  final String? executionRole,
+
   /// Name of the plan.
-  final String? name;
+  final String? name,
+
   /// Owner of the plan.
-  final String? owner;
+  final String? owner,
+
   /// Primary region for the plan.
-  final String? primaryRegion;
+  final String? primaryRegion,
+
   /// Recovery approach for the plan.
-  final String? recoveryApproach;
+  final String? recoveryApproach,
+
   /// Recovery time objective in minutes.
-  final int? recoveryTimeObjectiveMinutes;
-  final String? region;
+  final int? recoveryTimeObjectiveMinutes,
+  final String? region,
+
   /// List of regions included in the plan.
-  final List<String>? regions;
+  final List<String>? regions,
+
   /// Map of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Timestamp when the plan was last updated (RFC3339 format).
-  final String? updatedAt;
+  final String? updatedAt,
+
   /// Version of the plan.
-  final String? version;
-
-  /// Creates a new [GetPlanResult].
-  /// [arn] Optional.
-  /// [description] Description of the plan.
-  /// [executionRole] Execution role ARN for the plan.
-  /// [name] Name of the plan.
-  /// [owner] Owner of the plan.
-  /// [primaryRegion] Primary region for the plan.
-  /// [recoveryApproach] Recovery approach for the plan.
-  /// [recoveryTimeObjectiveMinutes] Recovery time objective in minutes.
-  /// [region] Optional.
-  /// [regions] List of regions included in the plan.
-  /// [tags] Map of tags assigned to the resource.
-  /// [updatedAt] Timestamp when the plan was last updated (RFC3339 format).
-  /// [version] Version of the plan.
-  const GetPlanResult({
-    this.arn,
-    this.description,
-    this.executionRole,
-    this.name,
-    this.owner,
-    this.primaryRegion,
-    this.recoveryApproach,
-    this.recoveryTimeObjectiveMinutes,
-    this.region,
-    this.regions,
-    this.tags,
-    this.updatedAt,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -76,21 +58,42 @@ class GetPlanResult {
     };
   }
 
-  factory GetPlanResult.fromMap(Map<String, dynamic> map) {
-    return GetPlanResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      executionRole: (() { final guardedValue = map['executionRole']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryRegion: (() { final guardedValue = map['primaryRegion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recoveryApproach: (() { final guardedValue = map['recoveryApproach']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recoveryTimeObjectiveMinutes: (() { final guardedValue = map['recoveryTimeObjectiveMinutes']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      executionRole: pulumi.decodeOptional(
+        map['executionRole'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeOptional(map['owner'], pulumi.decodeString),
+      primaryRegion: pulumi.decodeOptional(
+        map['primaryRegion'],
+        pulumi.decodeString,
+      ),
+      recoveryApproach: pulumi.decodeOptional(
+        map['recoveryApproach'],
+        pulumi.decodeString,
+      ),
+      recoveryTimeObjectiveMinutes: pulumi.decodeOptional(
+        map['recoveryTimeObjectiveMinutes'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      regions: pulumi.decodeOptional(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

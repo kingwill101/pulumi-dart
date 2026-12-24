@@ -1,18 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_iam_member_condition.dart';
 
 /// {@template pulumi_bigquery_dataset_iam_member_dataset_iam_member_args_doc}
 /// The set of arguments for DatasetIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_dataset_iam_member_dataset_iam_member_args_doc}
-class DatasetIamMemberArgs {
+class const DatasetIamMemberArgs({
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
-  final pulumi.Input<DatasetIamMemberCondition?>? condition;
+  final pulumi.Input<DatasetIamMemberCondition?>? condition,
+
   /// The dataset ID.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allAuthenticatedUsers**: A special identifier that represents anyone who is authenticated with a Google account or a service account.
@@ -25,32 +28,24 @@ class DatasetIamMemberArgs {
   /// * **projectWriters**: A special identifier that represents the Editors of the project of the dataset.
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **user:{emailid}**: An email address that represents a specific Google account. For example, alice@gmail.com or joe@example.com.
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.bigquery.DatasetIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [DatasetIamMemberArgs].
-  /// [condition] An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
-  /// [datasetId] The dataset ID.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const DatasetIamMemberArgs({
-    this.condition,
-    required this.datasetId,
-    required this.member,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<DatasetIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            DatasetIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'datasetId': datasetId,
       'member': member,
       'project': ?project,
@@ -58,13 +53,16 @@ class DatasetIamMemberArgs {
     };
   }
 
-  factory DatasetIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return DatasetIamMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DatasetIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        DatasetIamMemberCondition.fromMap,
+      ),
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

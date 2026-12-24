@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of DeploymentTargets
-class DeploymentTargets {
+class const DeploymentTargets({
   /// The filter type you want to apply on organizational units and accounts.
-  final pulumi.Input<dynamic>? accountFilterType;
+  final pulumi.Input<dynamic>? accountFilterType,
+
   /// AWS accounts that you want to create stack instances in the specified Region(s) for.
-  final pulumi.Input<List<String>?>? accounts;
+  final pulumi.Input<List<String>?>? accounts,
+
   /// Returns the value of the AccountsUrl property.
-  final pulumi.Input<String?>? accountsUrl;
+  final pulumi.Input<String?>? accountsUrl,
+
   /// The organization root ID or organizational unit (OU) IDs to which StackSets deploys.
-  final pulumi.Input<List<String>?>? organizationalUnitIds;
-
-  /// Creates a new [DeploymentTargets].
-  /// [accountFilterType] The filter type you want to apply on organizational units and accounts.
-  /// [accounts] AWS accounts that you want to create stack instances in the specified Region(s) for.
-  /// [accountsUrl] Returns the value of the AccountsUrl property.
-  /// [organizationalUnitIds] The organization root ID or organizational unit (OU) IDs to which StackSets deploys.
-  const DeploymentTargets({
-    this.accountFilterType,
-    this.accounts,
-    this.accountsUrl,
-    this.organizationalUnitIds,
-  });
-
+  final pulumi.Input<List<String>?>? organizationalUnitIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountFilterType': ?accountFilterType,
@@ -34,12 +25,24 @@ class DeploymentTargets {
     };
   }
 
-  factory DeploymentTargets.fromMap(Map<String, dynamic> map) {
-    return DeploymentTargets(
-      accountFilterType: (() { final guardedValue = map['accountFilterType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      accounts: (() { final guardedValue = map['accounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      accountsUrl: (() { final guardedValue = map['accountsUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationalUnitIds: (() { final guardedValue = map['organizationalUnitIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountFilterType: pulumi.decodeOptionalInput(
+        map['accountFilterType'],
+        (value) => value,
+      ),
+      accounts: pulumi.decodeOptionalInput(
+        map['accounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      accountsUrl: pulumi.decodeOptionalInput(
+        map['accountsUrl'],
+        pulumi.decodeString,
+      ),
+      organizationalUnitIds: pulumi.decodeOptionalInput(
+        map['organizationalUnitIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

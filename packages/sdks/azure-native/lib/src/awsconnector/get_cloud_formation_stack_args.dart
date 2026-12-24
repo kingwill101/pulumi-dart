@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudFormationStack.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_cloud_formation_stack_args_doc}
-class GetCloudFormationStackArgs {
+class const GetCloudFormationStackArgs({
   /// Name of CloudFormationStack
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudFormationStackArgs].
-  /// [name] Name of CloudFormationStack
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCloudFormationStackArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetCloudFormationStackArgs {
     };
   }
 
-  factory GetCloudFormationStackArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudFormationStackArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

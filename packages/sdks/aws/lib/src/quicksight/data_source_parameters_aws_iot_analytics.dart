@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceParametersAwsIotAnalytics {
+class const DataSourceParametersAwsIotAnalytics({
   /// Name of the data set to which to connect.
-  final pulumi.Input<String> dataSetName;
-
-  /// Creates a new [DataSourceParametersAwsIotAnalytics].
-  /// [dataSetName] Name of the data set to which to connect.
-  const DataSourceParametersAwsIotAnalytics({
-    required this.dataSetName,
-  });
-
+  required final pulumi.Input<String> dataSetName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataSetName': dataSetName,
-    };
+    return <String, dynamic>{'dataSetName': dataSetName};
   }
 
-  factory DataSourceParametersAwsIotAnalytics.fromMap(Map<String, dynamic> map) {
-    return DataSourceParametersAwsIotAnalytics(
-      dataSetName: pulumi.Input.fromValue(map['dataSetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSetName: pulumi.decodeInput(map['dataSetName'], pulumi.decodeString),
     );
   }
 }

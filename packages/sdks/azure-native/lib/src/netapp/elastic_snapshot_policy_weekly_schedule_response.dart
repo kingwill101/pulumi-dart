@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Weekly Schedule properties used to create NetApp snapshot policy
-class ElasticSnapshotPolicyWeeklyScheduleResponse {
+class const ElasticSnapshotPolicyWeeklyScheduleResponse({
   /// Indicates which weekday(s) snapshot(s) should be taken, accepts a list of week day names in english
-  final pulumi.Input<List<String>?>? days;
+  final pulumi.Input<List<String>?>? days,
+
   /// Indicates which hour in UTC timezone a snapshot should be taken
-  final pulumi.Input<int?>? hour;
+  final pulumi.Input<int?>? hour,
+
   /// Indicates which minute snapshot should be taken
-  final pulumi.Input<int?>? minute;
+  final pulumi.Input<int?>? minute,
+
   /// Weekly snapshot count to keep
-  final pulumi.Input<int?>? snapshotsToKeep;
-
-  /// Creates a new [ElasticSnapshotPolicyWeeklyScheduleResponse].
-  /// [days] Indicates which weekday(s) snapshot(s) should be taken, accepts a list of week day names in english
-  /// [hour] Indicates which hour in UTC timezone a snapshot should be taken
-  /// [minute] Indicates which minute snapshot should be taken
-  /// [snapshotsToKeep] Weekly snapshot count to keep
-  const ElasticSnapshotPolicyWeeklyScheduleResponse({
-    this.days,
-    this.hour,
-    this.minute,
-    this.snapshotsToKeep,
-  });
-
+  final pulumi.Input<int?>? snapshotsToKeep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'days': ?days,
@@ -34,12 +25,18 @@ class ElasticSnapshotPolicyWeeklyScheduleResponse {
     };
   }
 
-  factory ElasticSnapshotPolicyWeeklyScheduleResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticSnapshotPolicyWeeklyScheduleResponse(
-      days: (() { final guardedValue = map['days']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      hour: (() { final guardedValue = map['hour']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minute: (() { final guardedValue = map['minute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotsToKeep: (() { final guardedValue = map['snapshotsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      days: pulumi.decodeOptionalInput(
+        map['days'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      hour: pulumi.decodeOptionalInput(map['hour'], pulumi.decodeInt),
+      minute: pulumi.decodeOptionalInput(map['minute'], pulumi.decodeInt),
+      snapshotsToKeep: pulumi.decodeOptionalInput(
+        map['snapshotsToKeep'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

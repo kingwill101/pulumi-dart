@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_args.dart';
 import 'deployment_channel_profile.dart';
 import 'deployment_instagram_credentials.dart';
@@ -1175,16 +1176,20 @@ import 'deployment_whatsapp_credentials.dart';
 class DeploymentType extends pulumi.CustomResource {
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> app;
+
   /// The resource name of the app version to deploy.
   /// Format:
   /// projects/{project}/locations/{location}/apps/{app}/versions/{version}
   late final pulumi.Output<String> appVersion;
+
   /// A ChannelProfile configures the agent's behavior for a specific communication
   /// channel, such as web UI or telephony.
   /// Structure is documented below.
   late final pulumi.Output<DeploymentChannelProfile> channelProfile;
+
   /// Timestamp when this deployment was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1192,33 +1197,44 @@ class DeploymentType extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Display name of the deployment.
   late final pulumi.Output<String> displayName;
+
   /// Etag used to ensure the object hasn't changed during a read-modify-write
   /// operation. If the etag is empty, the update will overwrite any concurrent
   /// changes.
   late final pulumi.Output<String> etag;
+
   /// Ephemeral Meta credentials required when configuring an Instagram channel profile.
   /// Structure is documented below.
-  late final pulumi.Output<DeploymentInstagramCredentials?> instagramCredentials;
+  late final pulumi.Output<DeploymentInstagramCredentials?>
+  instagramCredentials;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The modality of the deployment.
   /// Possible values are: `MODALITY_TEXT`, `MODALITY_VOICE`, `MODALITY_VIDEO`.
   late final pulumi.Output<String?> modality;
+
   /// Model settings for the deployment.
   /// Overrides model settings configured at the app/agent levels.
   /// Structure is documented below.
   late final pulumi.Output<DeploymentModelSettings?> modelSettings;
+
   /// Identifier. The resource name of the deployment.
   /// Format:
   /// projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Timestamp when this deployment was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// Ephemeral Meta credentials required when configuring a WhatsApp channel profile.
   /// Structure is documented below.
   late final pulumi.Output<DeploymentWhatsappCredentials?> whatsappCredentials;
@@ -1232,26 +1248,46 @@ class DeploymentType extends pulumi.CustomResource {
     DeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/deployment:Deployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:ces/deployment:Deployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     app = registerOutput<String>('app');
     appVersion = registerOutput<String>('appVersion');
-    channelProfile = registerOutput<DeploymentChannelProfile>('channelProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentChannelProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    channelProfile = registerOutput<DeploymentChannelProfile>(
+      'channelProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentChannelProfile.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    instagramCredentials = registerOutput<DeploymentInstagramCredentials?>('instagramCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentInstagramCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instagramCredentials = registerOutput<DeploymentInstagramCredentials?>(
+      'instagramCredentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentInstagramCredentials.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     modality = registerOutput<String?>('modality');
-    modelSettings = registerOutput<DeploymentModelSettings?>('modelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelSettings = registerOutput<DeploymentModelSettings?>(
+      'modelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentModelSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    whatsappCredentials = registerOutput<DeploymentWhatsappCredentials?>('whatsappCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentWhatsappCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    whatsappCredentials = registerOutput<DeploymentWhatsappCredentials?>(
+      'whatsappCredentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentWhatsappCredentials.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DeploymentType] resource's state with the given [name] and [id].
@@ -1273,26 +1309,46 @@ class DeploymentType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/deployment:Deployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/deployment:Deployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     app = registerOutput<String>('app');
     appVersion = registerOutput<String>('appVersion');
-    channelProfile = registerOutput<DeploymentChannelProfile>('channelProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentChannelProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    channelProfile = registerOutput<DeploymentChannelProfile>(
+      'channelProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentChannelProfile.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    instagramCredentials = registerOutput<DeploymentInstagramCredentials?>('instagramCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentInstagramCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instagramCredentials = registerOutput<DeploymentInstagramCredentials?>(
+      'instagramCredentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentInstagramCredentials.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     modality = registerOutput<String?>('modality');
-    modelSettings = registerOutput<DeploymentModelSettings?>('modelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelSettings = registerOutput<DeploymentModelSettings?>(
+      'modelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentModelSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    whatsappCredentials = registerOutput<DeploymentWhatsappCredentials?>('whatsappCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentWhatsappCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    whatsappCredentials = registerOutput<DeploymentWhatsappCredentials?>(
+      'whatsappCredentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentWhatsappCredentials.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentType] resource.
@@ -1306,18 +1362,38 @@ class DeploymentType extends pulumi.CustomResource {
       ) {
     app = registerOutput<String>('app');
     appVersion = registerOutput<String>('appVersion');
-    channelProfile = registerOutput<DeploymentChannelProfile>('channelProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentChannelProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    channelProfile = registerOutput<DeploymentChannelProfile>(
+      'channelProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentChannelProfile.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    instagramCredentials = registerOutput<DeploymentInstagramCredentials?>('instagramCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentInstagramCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instagramCredentials = registerOutput<DeploymentInstagramCredentials?>(
+      'instagramCredentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentInstagramCredentials.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     modality = registerOutput<String?>('modality');
-    modelSettings = registerOutput<DeploymentModelSettings?>('modelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    modelSettings = registerOutput<DeploymentModelSettings?>(
+      'modelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentModelSettings.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    whatsappCredentials = registerOutput<DeploymentWhatsappCredentials?>('whatsappCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentWhatsappCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    whatsappCredentials = registerOutput<DeploymentWhatsappCredentials?>(
+      'whatsappCredentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentWhatsappCredentials.fromMap,
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_args.dart';
 import 'user_password_policy.dart';
 import 'user_sql_server_user_detail.dart';
@@ -1096,6 +1097,7 @@ class User extends pulumi.CustomResource {
   /// **Note**: This property is write-only and will not be read from the API.
   /// **Caution**: Existing database roles will be overwriten with new values from this field.
   late final pulumi.Output<List<String>?> databaseRoles;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1107,25 +1109,32 @@ class User extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> deletionPolicy;
+
   /// The host the user can connect from. This is only supported
   /// for BUILT_IN users in MySQL instances. Don't set this field for PostgreSQL and SQL Server instances.
   /// Can be an IP address. Changing this forces a new resource to be created.
   late final pulumi.Output<String> host;
+
   /// IAM email address for MySQL IAM database users.
   late final pulumi.Output<String> iamEmail;
+
   /// The name of the Cloud SQL instance. Changing this
   /// forces a new resource to be created.
   late final pulumi.Output<String> instance;
+
   /// The name of the user. Changing this forces a new resource
   /// to be created.
   late final pulumi.Output<String> name;
+
   /// The password for the user. Can be updated. For Postgres
   /// instances this is a Required field, unless type is set to either CLOUD_IAM_USER
   /// or CLOUD_IAM_SERVICE_ACCOUNT. Don't set this field for CLOUD_IAM_USER
   /// and CLOUD_IAM_SERVICE_ACCOUNT user types for any Cloud SQL instance.
   late final pulumi.Output<String?> password;
+
   /// The password policy for the user. Only supported for creating MySQL and Postgres users. Structure is documented below.
   late final pulumi.Output<UserPasswordPolicy?> passwordPolicy;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// The password for the user. Can be updated. For Postgres
   /// instances this is a Required field, unless type is set to either CLOUD_IAM_USER
@@ -1134,13 +1143,17 @@ class User extends pulumi.CustomResource {
   ///
   /// * &gt; **Note:** One of `value` or `valueWo` can only be set.
   late final pulumi.Output<String?> passwordWo;
+
   /// An integer value used to trigger an update for `passwordWo`. This property should be incremented when updating `passwordWo`. For more info see [updating write-only arguments](https://www.terraform.io/docs/providers/google/guides/using_write_only_attributes.html#updating-write-only-attributes).
   late final pulumi.Output<int?> passwordWoVersion;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// (read only) SQL Server specific user details. Structure is documented below.
   late final pulumi.Output<List<UserSqlServerUserDetail>> sqlServerUserDetails;
+
   /// The user type. It determines the method to authenticate the
   /// user during login. The default is the database's built-in user type. Flags
   /// include "BUILT_IN", "CLOUD_IAM_USER", "CLOUD_IAM_SERVICE_ACCOUNT", "CLOUD_IAM_GROUP",
@@ -1154,29 +1167,43 @@ class User extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [User]. {@macro pulumi_sql_user_user_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  User(
-    String name, {
-    UserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:sql/user:User',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['password', 'passwordWo'],
-        ) {
-    databaseRoles = registerOutput<List<String>?>('databaseRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+  User(String name, {UserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:sql/user:User',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['password', 'passwordWo'],
+      ) {
+    databaseRoles = registerOutput<List<String>?>(
+      'databaseRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     host = registerOutput<String>('host');
     iamEmail = registerOutput<String>('iamEmail');
     instance = registerOutput<String>('instance');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
-    passwordPolicy = registerOutput<UserPasswordPolicy?>('passwordPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPasswordPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    passwordPolicy = registerOutput<UserPasswordPolicy?>(
+      'passwordPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserPasswordPolicy.fromMap),
+    );
     passwordWo = registerOutput<String?>('passwordWo', isSecret: true);
     passwordWoVersion = registerOutput<int?>('passwordWoVersion');
     project = registerOutput<String>('project');
-    sqlServerUserDetails = registerOutput<List<UserSqlServerUserDetail>>('sqlServerUserDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserSqlServerUserDetail>(guardedValue, (value) => UserSqlServerUserDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    sqlServerUserDetails = registerOutput<List<UserSqlServerUserDetail>>(
+      'sqlServerUserDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UserSqlServerUserDetail.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -1199,23 +1226,40 @@ class User extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sql/user:User',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    databaseRoles = registerOutput<List<String>?>('databaseRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:sql/user:User',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    databaseRoles = registerOutput<List<String>?>(
+      'databaseRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     host = registerOutput<String>('host');
     iamEmail = registerOutput<String>('iamEmail');
     instance = registerOutput<String>('instance');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
-    passwordPolicy = registerOutput<UserPasswordPolicy?>('passwordPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPasswordPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    passwordPolicy = registerOutput<UserPasswordPolicy?>(
+      'passwordPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserPasswordPolicy.fromMap),
+    );
     passwordWo = registerOutput<String?>('passwordWo', isSecret: true);
     passwordWoVersion = registerOutput<int?>('passwordWoVersion');
     project = registerOutput<String>('project');
-    sqlServerUserDetails = registerOutput<List<UserSqlServerUserDetail>>('sqlServerUserDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserSqlServerUserDetail>(guardedValue, (value) => UserSqlServerUserDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    sqlServerUserDetails = registerOutput<List<UserSqlServerUserDetail>>(
+      'sqlServerUserDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UserSqlServerUserDetail.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -1226,21 +1270,38 @@ class User extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password', 'passwordWo'],
+        additionalSecretOutputs: const ['password', 'passwordWo'],
         isResourceReference: true,
       ) {
-    databaseRoles = registerOutput<List<String>?>('databaseRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    databaseRoles = registerOutput<List<String>?>(
+      'databaseRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     host = registerOutput<String>('host');
     iamEmail = registerOutput<String>('iamEmail');
     instance = registerOutput<String>('instance');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
-    passwordPolicy = registerOutput<UserPasswordPolicy?>('passwordPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPasswordPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    passwordPolicy = registerOutput<UserPasswordPolicy?>(
+      'passwordPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserPasswordPolicy.fromMap),
+    );
     passwordWo = registerOutput<String?>('passwordWo', isSecret: true);
     passwordWoVersion = registerOutput<int?>('passwordWoVersion');
     project = registerOutput<String>('project');
-    sqlServerUserDetails = registerOutput<List<UserSqlServerUserDetail>>('sqlServerUserDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserSqlServerUserDetail>(guardedValue, (value) => UserSqlServerUserDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    sqlServerUserDetails = registerOutput<List<UserSqlServerUserDetail>>(
+      'sqlServerUserDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UserSqlServerUserDetail.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 }

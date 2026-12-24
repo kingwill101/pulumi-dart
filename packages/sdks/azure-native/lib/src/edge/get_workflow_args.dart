@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkflow.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_workflow_args_doc}
-class GetWorkflowArgs {
+class const GetWorkflowArgs({
   /// The name of the Context.
-  final pulumi.Input<String> contextName;
+  required final pulumi.Input<String> contextName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the workflow
-  final pulumi.Input<String> workflowName;
-
-  /// Creates a new [GetWorkflowArgs].
-  /// [contextName] The name of the Context.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workflowName] Name of the workflow
-  const GetWorkflowArgs({
-    required this.contextName,
-    required this.resourceGroupName,
-    required this.workflowName,
-  });
-
+  required final pulumi.Input<String> workflowName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contextName': contextName,
@@ -32,11 +24,17 @@ class GetWorkflowArgs {
     };
   }
 
-  factory GetWorkflowArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkflowArgs(
-      contextName: pulumi.Input.fromValue(map['contextName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workflowName: pulumi.Input.fromValue(map['workflowName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contextName: pulumi.decodeInput(map['contextName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workflowName: pulumi.decodeInput(
+        map['workflowName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

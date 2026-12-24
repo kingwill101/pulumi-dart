@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Detected language for a structural component.
-class GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse {
+class const GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse({
   /// Confidence of detected language. Range `[0, 1]`.
-  final pulumi.Input<double> confidence;
+  required final pulumi.Input<double> confidence,
+
   /// The [BCP-47 language code](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier), such as `en-US` or `sr-Latn`.
-  final pulumi.Input<String> languageCode;
-
-  /// Creates a new [GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse].
-  /// [confidence] Confidence of detected language. Range `[0, 1]`.
-  /// [languageCode] The [BCP-47 language code](https://www.unicode.org/reports/tr35/#Unicode_locale_identifier), such as `en-US` or `sr-Latn`.
-  const GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse({
-    required this.confidence,
-    required this.languageCode,
-  });
-
+  required final pulumi.Input<String> languageCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidence': confidence,
@@ -24,10 +17,13 @@ class GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse {
     };
   }
 
-  factory GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDocumentaiV1DocumentPageDetectedLanguageResponse(
-      confidence: pulumi.Input.fromValue((map['confidence'] as num).toDouble()),
-      languageCode: pulumi.Input.fromValue(map['languageCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidence: pulumi.decodeInput(map['confidence'], pulumi.decodeNumber),
+      languageCode: pulumi.decodeInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExtensionAzureMonitorAgentStatus.
 /// {@endtemplate}
 /// {@macro pulumi_hdinsight_get_extension_azure_monitor_agent_status_args_doc}
-class GetExtensionAzureMonitorAgentStatusArgs {
+class const GetExtensionAzureMonitorAgentStatusArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExtensionAzureMonitorAgentStatusArgs].
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group.
-  const GetExtensionAzureMonitorAgentStatusArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class GetExtensionAzureMonitorAgentStatusArgs {
     };
   }
 
-  factory GetExtensionAzureMonitorAgentStatusArgs.fromMap(Map<String, dynamic> map) {
-    return GetExtensionAzureMonitorAgentStatusArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

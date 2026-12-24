@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkloadIdentityPoolJwksKey {
+class const GetWorkloadIdentityPoolJwksKey({
   /// The algorithm intended for use with the key (e.g. `RS256`).
-  final pulumi.Input<String> alg;
+  required final pulumi.Input<String> alg,
+
   /// The exponent for the RSA public key.
-  final pulumi.Input<String> e;
+  required final pulumi.Input<String> e,
+
   /// The unique identifier for the key.
-  final pulumi.Input<String> kid;
+  required final pulumi.Input<String> kid,
+
   /// The key type (e.g. `RSA`).
-  final pulumi.Input<String> kty;
+  required final pulumi.Input<String> kty,
+
   /// The modulus for the RSA public key.
-  final pulumi.Input<String> n;
+  required final pulumi.Input<String> n,
+
   /// The intended use of the public key (e.g. `sig`).
-  final pulumi.Input<String> use;
-
-  /// Creates a new [GetWorkloadIdentityPoolJwksKey].
-  /// [alg] The algorithm intended for use with the key (e.g. `RS256`).
-  /// [e] The exponent for the RSA public key.
-  /// [kid] The unique identifier for the key.
-  /// [kty] The key type (e.g. `RSA`).
-  /// [n] The modulus for the RSA public key.
-  /// [use] The intended use of the public key (e.g. `sig`).
-  const GetWorkloadIdentityPoolJwksKey({
-    required this.alg,
-    required this.e,
-    required this.kid,
-    required this.kty,
-    required this.n,
-    required this.use,
-  });
-
+  required final pulumi.Input<String> use,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alg': alg,
@@ -43,14 +32,14 @@ class GetWorkloadIdentityPoolJwksKey {
     };
   }
 
-  factory GetWorkloadIdentityPoolJwksKey.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadIdentityPoolJwksKey(
-      alg: pulumi.Input.fromValue(map['alg'] as String),
-      e: pulumi.Input.fromValue(map['e'] as String),
-      kid: pulumi.Input.fromValue(map['kid'] as String),
-      kty: pulumi.Input.fromValue(map['kty'] as String),
-      n: pulumi.Input.fromValue(map['n'] as String),
-      use: pulumi.Input.fromValue(map['use'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alg: pulumi.decodeInput(map['alg'], pulumi.decodeString),
+      e: pulumi.decodeInput(map['e'], pulumi.decodeString),
+      kid: pulumi.decodeInput(map['kid'], pulumi.decodeString),
+      kty: pulumi.decodeInput(map['kty'], pulumi.decodeString),
+      n: pulumi.decodeInput(map['n'], pulumi.decodeString),
+      use: pulumi.decodeInput(map['use'], pulumi.decodeString),
     );
   }
 }

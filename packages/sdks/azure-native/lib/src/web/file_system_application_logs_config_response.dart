@@ -9,19 +9,16 @@ class FileSystemApplicationLogsConfigResponse {
 
   /// Creates a new [FileSystemApplicationLogsConfigResponse].
   /// [level] Log level.
-  FileSystemApplicationLogsConfigResponse({
-    pulumi.Input<String?>? level,
-  }) : level = level ?? pulumi.Input.fromValue('Off');
+  new({pulumi.Input<String?>? level})
+    : level = level ?? pulumi.Input.fromValue('Off');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'level': ?level,
-    };
+    return <String, dynamic>{'level': ?level};
   }
 
-  factory FileSystemApplicationLogsConfigResponse.fromMap(Map<String, dynamic> map) {
-    return FileSystemApplicationLogsConfigResponse(
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
     );
   }
 }

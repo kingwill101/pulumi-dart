@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Methodology used to route traffic to the application's deployments.
-enum TrafficRoutingProtocol implements pulumi.PulumiEnum<String> {
+enum TrafficRoutingProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fixedRatio("FixedRatio");
 
-  const TrafficRoutingProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TrafficRoutingProtocol fromValue(String value) {
-    for (final item in TrafficRoutingProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TrafficRoutingProtocol value: $value');
-  }
+  static TrafficRoutingProtocol fromValue(String value) => switch (value) {
+    "FixedRatio" => .fixedRatio,
+    _ => throw ArgumentError('Unknown TrafficRoutingProtocol value: $value'),
+  };
 }

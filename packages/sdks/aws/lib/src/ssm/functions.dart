@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_contacts_rotation_args.dart';
 import 'get_contacts_rotation_result.dart';
 import 'get_document_args.dart';
@@ -140,11 +141,13 @@ pulumi.Output<GetContactsRotationResult> getContactsRotationOutput(
   GetContactsRotationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getContactsRotation:getContactsRotation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactsRotationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getContactsRotation:getContactsRotation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactsRotationResult.fromMap);
 }
 
 /// Gets the contents of the specified Systems Manager document.
@@ -402,11 +405,13 @@ pulumi.Output<GetDocumentResult> getDocumentOutput(
   GetDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getDocument:getDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getDocument:getDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentResult.fromMap);
 }
 
 /// Use this data source to get the instance IDs of SSM managed instances.
@@ -564,11 +569,13 @@ pulumi.Output<GetInstancesResult> getInstancesOutput(
   GetInstancesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getInstances:getInstances',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstancesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getInstances:getInstances',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstancesResult.fromMap);
 }
 
 /// Use this data source to get the window IDs of SSM maintenance windows.
@@ -726,11 +733,13 @@ pulumi.Output<GetMaintenanceWindowsResult> getMaintenanceWindowsOutput(
   GetMaintenanceWindowsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getMaintenanceWindows:getMaintenanceWindows',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMaintenanceWindowsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getMaintenanceWindows:getMaintenanceWindows',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMaintenanceWindowsResult.fromMap);
 }
 
 /// Provides an SSM Parameter data source.
@@ -963,11 +972,13 @@ pulumi.Output<GetParameterResult> getParameterOutput(
   GetParameterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getParameter:getParameter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetParameterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getParameter:getParameter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetParameterResult.fromMap);
 }
 
 /// Use this data source to get information about one or more System Manager parameters in a specific hierarchy.
@@ -1095,11 +1106,13 @@ pulumi.Output<GetParametersByPathResult> getParametersByPathOutput(
   GetParametersByPathArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getParametersByPath:getParametersByPath',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetParametersByPathResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getParametersByPath:getParametersByPath',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetParametersByPathResult.fromMap);
 }
 
 /// Provides an SSM Patch Baseline data source. Useful if you wish to reuse the default baselines provided.
@@ -1364,11 +1377,13 @@ pulumi.Output<GetPatchBaselineResult> getPatchBaselineOutput(
   GetPatchBaselineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getPatchBaseline:getPatchBaseline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPatchBaselineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getPatchBaseline:getPatchBaseline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPatchBaselineResult.fromMap);
 }
 
 /// Data source for retrieving AWS SSM (Systems Manager) Patch Baselines.
@@ -1659,9 +1674,11 @@ pulumi.Output<GetPatchBaselinesResult> getPatchBaselinesOutput(
   GetPatchBaselinesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ssm/getPatchBaselines:getPatchBaselines',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPatchBaselinesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ssm/getPatchBaselines:getPatchBaselines',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPatchBaselinesResult.fromMap);
 }

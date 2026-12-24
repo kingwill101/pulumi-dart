@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupMembership.
 /// {@endtemplate}
 /// {@macro pulumi_identitystore_group_membership_group_membership_args_doc}
-class GroupMembershipArgs {
+class const GroupMembershipArgs({
   /// Identifier for a group in the Identity Store.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// Identity Store ID associated with the Single Sign-On Instance.
-  final pulumi.Input<String> identityStoreId;
+  required final pulumi.Input<String> identityStoreId,
+
   /// Identifier for a user in the Identity Store.
-  final pulumi.Input<String> memberId;
+  required final pulumi.Input<String> memberId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GroupMembershipArgs].
-  /// [groupId] Identifier for a group in the Identity Store.
-  /// [identityStoreId] Identity Store ID associated with the Single Sign-On Instance.
-  /// [memberId] Identifier for a user in the Identity Store.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GroupMembershipArgs({
-    required this.groupId,
-    required this.identityStoreId,
-    required this.memberId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': groupId,
@@ -37,12 +28,15 @@ class GroupMembershipArgs {
     };
   }
 
-  factory GroupMembershipArgs.fromMap(Map<String, dynamic> map) {
-    return GroupMembershipArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      identityStoreId: pulumi.Input.fromValue(map['identityStoreId'] as String),
-      memberId: pulumi.Input.fromValue(map['memberId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      identityStoreId: pulumi.decodeInput(
+        map['identityStoreId'],
+        pulumi.decodeString,
+      ),
+      memberId: pulumi.decodeInput(map['memberId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

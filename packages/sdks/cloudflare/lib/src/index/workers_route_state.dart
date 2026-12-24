@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkersRoute resources.
-class WorkersRouteState {
+class const WorkersRouteState({
   /// Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
-  final pulumi.Input<String?>? pattern;
+  final pulumi.Input<String?>? pattern,
+
   /// Name of the script to run if the route matches.
-  final pulumi.Input<String?>? script;
+  final pulumi.Input<String?>? script,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [WorkersRouteState].
-  /// [pattern] Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
-  /// [script] Name of the script to run if the route matches.
-  /// [zoneId] Identifier.
-  const WorkersRouteState({
-    this.pattern,
-    this.script,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pattern': ?pattern,
@@ -29,11 +21,11 @@ class WorkersRouteState {
     };
   }
 
-  factory WorkersRouteState.fromMap(Map<String, dynamic> map) {
-    return WorkersRouteState(
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      script: (() { final guardedValue = map['script']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pattern: pulumi.decodeOptionalInput(map['pattern'], pulumi.decodeString),
+      script: pulumi.decodeOptionalInput(map['script'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

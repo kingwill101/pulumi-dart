@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsBotLocaleVoiceSettings {
+class const V2modelsBotLocaleVoiceSettings({
   /// Indicates the type of Amazon Polly voice that Amazon Lex should use for voice interaction with the user. Valid values are `standard` and `neural`. If not specified, the default is `standard`.
-  final pulumi.Input<String?>? engine;
+  final pulumi.Input<String?>? engine,
+
   /// Identifier of the Amazon Polly voice to use.
-  final pulumi.Input<String> voiceId;
-
-  /// Creates a new [V2modelsBotLocaleVoiceSettings].
-  /// [engine] Indicates the type of Amazon Polly voice that Amazon Lex should use for voice interaction with the user. Valid values are `standard` and `neural`. If not specified, the default is `standard`.
-  /// [voiceId] Identifier of the Amazon Polly voice to use.
-  const V2modelsBotLocaleVoiceSettings({
-    this.engine,
-    required this.voiceId,
-  });
-
+  required final pulumi.Input<String> voiceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'engine': ?engine,
-      'voiceId': voiceId,
-    };
+    return <String, dynamic>{'engine': ?engine, 'voiceId': voiceId};
   }
 
-  factory V2modelsBotLocaleVoiceSettings.fromMap(Map<String, dynamic> map) {
-    return V2modelsBotLocaleVoiceSettings(
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      voiceId: pulumi.Input.fromValue(map['voiceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      engine: pulumi.decodeOptionalInput(map['engine'], pulumi.decodeString),
+      voiceId: pulumi.decodeInput(map['voiceId'], pulumi.decodeString),
     );
   }
 }

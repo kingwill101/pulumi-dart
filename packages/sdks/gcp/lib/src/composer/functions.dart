@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_environment_args.dart';
 import 'get_environment_result.dart';
 import 'get_image_versions_args.dart';
@@ -182,11 +183,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:composer/getEnvironment:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:composer/getEnvironment:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Provides access to available Managed Airflow versions in a region for a given project.
@@ -385,11 +388,13 @@ pulumi.Output<GetImageVersionsResult> getImageVersionsOutput(
   GetImageVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:composer/getImageVersions:getImageVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:composer/getImageVersions:getImageVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageVersionsResult.fromMap);
 }
 
 /// Provides access to Kubernetes ConfigMap configuration for a given project, region and Managed Airflow Environment.
@@ -677,11 +682,13 @@ pulumi.Output<GetUserWorkloadsConfigMapResult> getUserWorkloadsConfigMapOutput(
   GetUserWorkloadsConfigMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:composer/getUserWorkloadsConfigMap:getUserWorkloadsConfigMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserWorkloadsConfigMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:composer/getUserWorkloadsConfigMap:getUserWorkloadsConfigMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserWorkloadsConfigMapResult.fromMap);
 }
 
 /// Provides access to Kubernetes Secret configuration for a given project, region
@@ -1015,9 +1022,11 @@ pulumi.Output<GetUserWorkloadsSecretResult> getUserWorkloadsSecretOutput(
   GetUserWorkloadsSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:composer/getUserWorkloadsSecret:getUserWorkloadsSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserWorkloadsSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:composer/getUserWorkloadsSecret:getUserWorkloadsSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserWorkloadsSecretResult.fromMap);
 }

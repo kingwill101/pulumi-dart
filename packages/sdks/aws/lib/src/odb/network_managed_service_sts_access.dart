@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkManagedServiceStsAccess {
+class const NetworkManagedServiceStsAccess({
   /// Domain name for which the DNS queries are forwarded.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// List of IPv4 addresses for the Amazon STS access.
-  final pulumi.Input<List<String>> ipv4Addresses;
+  required final pulumi.Input<List<String>> ipv4Addresses,
+
   /// Status of the Zero-ETL access.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Endpoint policy for STS access from the ODB network.
-  final pulumi.Input<String> stsPolicyDocument;
-
-  /// Creates a new [NetworkManagedServiceStsAccess].
-  /// [domainName] Domain name for which the DNS queries are forwarded.
-  /// [ipv4Addresses] List of IPv4 addresses for the Amazon STS access.
-  /// [status] Status of the Zero-ETL access.
-  /// [stsPolicyDocument] Endpoint policy for STS access from the ODB network.
-  const NetworkManagedServiceStsAccess({
-    required this.domainName,
-    required this.ipv4Addresses,
-    required this.status,
-    required this.stsPolicyDocument,
-  });
-
+  required final pulumi.Input<String> stsPolicyDocument,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -33,12 +24,18 @@ class NetworkManagedServiceStsAccess {
     };
   }
 
-  factory NetworkManagedServiceStsAccess.fromMap(Map<String, dynamic> map) {
-    return NetworkManagedServiceStsAccess(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      ipv4Addresses: pulumi.Input.fromValue((map['ipv4Addresses'] as List).cast<String>()),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      stsPolicyDocument: pulumi.Input.fromValue(map['stsPolicyDocument'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      ipv4Addresses: pulumi.decodeInput(
+        map['ipv4Addresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      stsPolicyDocument: pulumi.decodeInput(
+        map['stsPolicyDocument'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride {
+class const HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride({
   /// The jumbo frame size of the adapter. This parameter should only be modified based on your OEM guidance. Changing this forces a new Stack HCI Deployment Setting to be created.
-  final pulumi.Input<String?>? jumboPacket;
+  final pulumi.Input<String?>? jumboPacket,
+
   /// The network direct of the adapter. This parameter should only be modified based on your OEM guidance. Changing this forces a new Stack HCI Deployment Setting to be created.
-  final pulumi.Input<String?>? networkDirect;
+  final pulumi.Input<String?>? networkDirect,
+
   /// The network direct technology of the adapter. This parameter should only be modified based on your OEM guidance. Changing this forces a new Stack HCI Deployment Setting to be created.
-  final pulumi.Input<String?>? networkDirectTechnology;
-
-  /// Creates a new [HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride].
-  /// [jumboPacket] The jumbo frame size of the adapter. This parameter should only be modified based on your OEM guidance. Changing this forces a new Stack HCI Deployment Setting to be created.
-  /// [networkDirect] The network direct of the adapter. This parameter should only be modified based on your OEM guidance. Changing this forces a new Stack HCI Deployment Setting to be created.
-  /// [networkDirectTechnology] The network direct technology of the adapter. This parameter should only be modified based on your OEM guidance. Changing this forces a new Stack HCI Deployment Setting to be created.
-  const HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride({
-    this.jumboPacket,
-    this.networkDirect,
-    this.networkDirectTechnology,
-  });
-
+  final pulumi.Input<String?>? networkDirectTechnology,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jumboPacket': ?jumboPacket,
@@ -28,11 +20,20 @@ class HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride {
     };
   }
 
-  factory HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride.fromMap(Map<String, dynamic> map) {
-    return HciDeploymentSettingScaleUnitHostNetworkIntentAdapterPropertyOverride(
-      jumboPacket: (() { final guardedValue = map['jumboPacket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkDirect: (() { final guardedValue = map['networkDirect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkDirectTechnology: (() { final guardedValue = map['networkDirectTechnology']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jumboPacket: pulumi.decodeOptionalInput(
+        map['jumboPacket'],
+        pulumi.decodeString,
+      ),
+      networkDirect: pulumi.decodeOptionalInput(
+        map['networkDirect'],
+        pulumi.decodeString,
+      ),
+      networkDirectTechnology: pulumi.decodeOptionalInput(
+        map['networkDirectTechnology'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

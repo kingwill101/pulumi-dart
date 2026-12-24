@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type representing an identity assignment
-class AssignedIdentity {
+class const AssignedIdentity({
   /// The client ID of the identity.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Specifies the kind of Entra identity described by this object.
-  final pulumi.Input<dynamic> kind;
+  required final pulumi.Input<dynamic> kind,
+
   /// The principal ID of the identity.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The subject of this identity assignment.
-  final pulumi.Input<String?>? subject;
+  final pulumi.Input<String?>? subject,
+
   /// The tenant ID of the identity.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// Enumeration of identity types, from the perspective of management.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [AssignedIdentity].
-  /// [clientId] The client ID of the identity.
-  /// [kind] Specifies the kind of Entra identity described by this object.
-  /// [principalId] The principal ID of the identity.
-  /// [subject] The subject of this identity assignment.
-  /// [tenantId] The tenant ID of the identity.
-  /// [type] Enumeration of identity types, from the perspective of management.
-  const AssignedIdentity({
-    required this.clientId,
-    required this.kind,
-    required this.principalId,
-    this.subject,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -44,14 +33,14 @@ class AssignedIdentity {
     };
   }
 
-  factory AssignedIdentity.fromMap(Map<String, dynamic> map) {
-    return AssignedIdentity(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      kind: pulumi.Input.fromValue(map['kind']),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      subject: (() { final guardedValue = map['subject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], (value) => value),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      subject: pulumi.decodeOptionalInput(map['subject'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

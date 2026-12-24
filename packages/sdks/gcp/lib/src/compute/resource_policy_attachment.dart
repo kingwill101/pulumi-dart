@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_policy_attachment_args.dart';
 import 'resource_policy_attachment_state.dart';
 
@@ -392,14 +393,18 @@ class ResourcePolicyAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the instance in which the resource policies are attached to.
   late final pulumi.Output<String> instance;
+
   /// The resource policy to be attached to the instance for scheduling start/stop
   /// operations. Do not specify the self link.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the zone where the instance resides.
   late final pulumi.Output<String> zone;
 
@@ -412,11 +417,11 @@ class ResourcePolicyAttachment extends pulumi.CustomResource {
     ResourcePolicyAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/resourcePolicyAttachment:ResourcePolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/resourcePolicyAttachment:ResourcePolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     this.name = registerOutput<String>('name');
@@ -443,11 +448,11 @@ class ResourcePolicyAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/resourcePolicyAttachment:ResourcePolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/resourcePolicyAttachment:ResourcePolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     this.name = registerOutput<String>('name');
@@ -466,7 +471,7 @@ class ResourcePolicyAttachment extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }

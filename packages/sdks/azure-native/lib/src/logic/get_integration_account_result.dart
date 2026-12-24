@@ -1,51 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_account_sku_response.dart';
 import 'resource_reference_response.dart';
 
 /// Result data returned by getIntegrationAccount.
-class GetIntegrationAccountResult {
+class const GetIntegrationAccountResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The resource id.
-  final String? id;
+  final String? id,
+
   /// The integration service environment.
-  final ResourceReferenceResponse? integrationServiceEnvironment;
+  final ResourceReferenceResponse? integrationServiceEnvironment,
+
   /// The resource location.
-  final String? location;
+  final String? location,
+
   /// Gets the resource name.
-  final String? name;
+  final String? name,
+
   /// The sku.
-  final IntegrationAccountSkuResponse? sku;
+  final IntegrationAccountSkuResponse? sku,
+
   /// The workflow state.
-  final String? state;
+  final String? state,
+
   /// The resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Gets the resource type.
-  final String? type;
-
-  /// Creates a new [GetIntegrationAccountResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] The resource id.
-  /// [integrationServiceEnvironment] The integration service environment.
-  /// [location] The resource location.
-  /// [name] Gets the resource name.
-  /// [sku] The sku.
-  /// [state] The workflow state.
-  /// [tags] The resource tags.
-  /// [type] Gets the resource type.
-  const GetIntegrationAccountResult({
-    this.azureApiVersion,
-    this.id,
-    this.integrationServiceEnvironment,
-    this.location,
-    this.name,
-    this.sku,
-    this.state,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -60,17 +48,29 @@ class GetIntegrationAccountResult {
     };
   }
 
-  factory GetIntegrationAccountResult.fromMap(Map<String, dynamic> map) {
-    return GetIntegrationAccountResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      integrationServiceEnvironment: (() { final guardedValue = map['integrationServiceEnvironment']; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return IntegrationAccountSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      integrationServiceEnvironment: pulumi.decodeNullableObject(
+        map['integrationServiceEnvironment'],
+        ResourceReferenceResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sku: pulumi.decodeNullableObject(
+        map['sku'],
+        IntegrationAccountSkuResponse.fromMap,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

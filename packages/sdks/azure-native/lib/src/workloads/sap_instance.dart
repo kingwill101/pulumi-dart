@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sap_instance_args.dart';
 import 'sapmigrate_error_sap_instance_response.dart';
 import 'system_data_response.dart';
@@ -189,26 +190,37 @@ import 'system_data_response.dart';
 class SapInstance extends pulumi.CustomResource {
   /// Enter a business function/department identifier to group multiple SIDs.
   late final pulumi.Output<String> application;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The Environment; PRD, QA, DEV, etc to which SAP system belongs to. Select from the list of available dropdown values.
   late final pulumi.Output<String> environment;
+
   /// Defines the errors related to SAP Instance resource.
   late final pulumi.Output<SAPMigrateErrorSapInstanceResponse> errors;
+
   /// This is the SID of the production system in a landscape.  An SAP system could itself be a production SID or a part of a landscape with a different Production SID. This field can be used to relate non-prod SIDs, other components, SID (WEBDISP) to the prod SID. Enter the value of Production SID.
   late final pulumi.Output<String> landscapeSid;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Defines the provisioning states.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// This is the SID of SAP System. Keeping this not equal to ID as different landscapes can have repeated System SID IDs.
   late final pulumi.Output<String> systemSid;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -221,22 +233,38 @@ class SapInstance extends pulumi.CustomResource {
     SapInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:workloads:SapInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:workloads:SapInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     application = registerOutput<String>('application');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     environment = registerOutput<String>('environment');
-    errors = registerOutput<SAPMigrateErrorSapInstanceResponse>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SAPMigrateErrorSapInstanceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errors = registerOutput<SAPMigrateErrorSapInstanceResponse>(
+      'errors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SAPMigrateErrorSapInstanceResponse.fromMap,
+      ),
+    );
     landscapeSid = registerOutput<String>('landscapeSid');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     systemSid = registerOutput<String>('systemSid');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -252,14 +280,30 @@ class SapInstance extends pulumi.CustomResource {
     application = registerOutput<String>('application');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     environment = registerOutput<String>('environment');
-    errors = registerOutput<SAPMigrateErrorSapInstanceResponse>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SAPMigrateErrorSapInstanceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errors = registerOutput<SAPMigrateErrorSapInstanceResponse>(
+      'errors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SAPMigrateErrorSapInstanceResponse.fromMap,
+      ),
+    );
     landscapeSid = registerOutput<String>('landscapeSid');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     systemSid = registerOutput<String>('systemSid');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

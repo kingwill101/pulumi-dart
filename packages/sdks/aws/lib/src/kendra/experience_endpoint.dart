@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExperienceEndpoint {
+class const ExperienceEndpoint({
   /// Endpoint of your Amazon Kendra experience.
-  final pulumi.Input<String?>? endpoint;
+  final pulumi.Input<String?>? endpoint,
+
   /// Type of endpoint for your Amazon Kendra experience.
-  final pulumi.Input<String?>? endpointType;
-
-  /// Creates a new [ExperienceEndpoint].
-  /// [endpoint] Endpoint of your Amazon Kendra experience.
-  /// [endpointType] Type of endpoint for your Amazon Kendra experience.
-  const ExperienceEndpoint({
-    this.endpoint,
-    this.endpointType,
-  });
-
+  final pulumi.Input<String?>? endpointType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': ?endpoint,
@@ -23,10 +16,16 @@ class ExperienceEndpoint {
     };
   }
 
-  factory ExperienceEndpoint.fromMap(Map<String, dynamic> map) {
-    return ExperienceEndpoint(
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointType: (() { final guardedValue = map['endpointType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      endpointType: pulumi.decodeOptionalInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

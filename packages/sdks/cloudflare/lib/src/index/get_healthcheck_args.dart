@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHealthcheck.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_healthcheck_get_healthcheck_args_doc}
-class GetHealthcheckArgs {
+class const GetHealthcheckArgs({
   /// Identifier
-  final pulumi.Input<String> healthcheckId;
+  required final pulumi.Input<String> healthcheckId,
+
   /// Identifier
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetHealthcheckArgs].
-  /// [healthcheckId] Identifier
-  /// [zoneId] Identifier
-  const GetHealthcheckArgs({
-    required this.healthcheckId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'healthcheckId': healthcheckId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'healthcheckId': healthcheckId, 'zoneId': ?zoneId};
   }
 
-  factory GetHealthcheckArgs.fromMap(Map<String, dynamic> map) {
-    return GetHealthcheckArgs(
-      healthcheckId: pulumi.Input.fromValue(map['healthcheckId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthcheckId: pulumi.decodeInput(
+        map['healthcheckId'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

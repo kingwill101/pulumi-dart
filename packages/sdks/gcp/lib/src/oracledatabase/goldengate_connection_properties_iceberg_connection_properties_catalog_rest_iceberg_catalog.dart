@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogRestIcebergCatalog {
+class const GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogRestIcebergCatalog({
   /// The content of the configuration file containing additional properties for
   /// the REST catalog.
-  final pulumi.Input<String?>? properties;
+  final pulumi.Input<String?>? properties,
+
   /// The REST uri.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogRestIcebergCatalog].
-  /// [properties] The content of the configuration file containing additional properties for
-  /// [uri] The REST uri.
-  const GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogRestIcebergCatalog({
-    this.properties,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'properties': ?properties,
-      'uri': uri,
-    };
+    return <String, dynamic>{'properties': ?properties, 'uri': uri};
   }
 
-  factory GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogRestIcebergCatalog.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogRestIcebergCatalog(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

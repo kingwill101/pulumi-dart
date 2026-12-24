@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_schemas_args.dart';
 import 'get_schemas_result.dart';
 import 'get_sequences_args.dart';
@@ -129,11 +130,13 @@ pulumi.Output<GetSchemasResult> getSchemasOutput(
   GetSchemasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'postgresql:index/getSchemas:getSchemas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'postgresql:index/getSchemas:getSchemas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemasResult.fromMap);
 }
 
 /// The ``postgresql.getSequences`` data source retrieves a list of sequence names from a specified PostgreSQL database.
@@ -259,11 +262,13 @@ pulumi.Output<GetSequencesResult> getSequencesOutput(
   GetSequencesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'postgresql:index/getSequences:getSequences',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSequencesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'postgresql:index/getSequences:getSequences',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSequencesResult.fromMap);
 }
 
 /// The ``postgresql.getTables`` data source retrieves a list of table names from a specified PostgreSQL database.
@@ -389,9 +394,11 @@ pulumi.Output<GetTablesResult> getTablesOutput(
   GetTablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'postgresql:index/getTables:getTables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'postgresql:index/getTables:getTables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTablesResult.fromMap);
 }

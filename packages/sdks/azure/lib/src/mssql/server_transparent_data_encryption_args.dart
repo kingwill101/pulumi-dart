@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ServerTransparentDataEncryption.
 /// {@endtemplate}
 /// {@macro pulumi_mssql_server_transparent_data_encryption_server_transparent_data_encryption_args_doc}
-class ServerTransparentDataEncryptionArgs {
+class const ServerTransparentDataEncryptionArgs({
   /// When enabled, the server will continuously check the key vault for any new versions of the key being used as the TDE protector. If a new version of the key is detected, the TDE protector on the server will be automatically rotated to the latest key version within 60 minutes.
-  final pulumi.Input<bool?>? autoRotationEnabled;
+  final pulumi.Input<bool?>? autoRotationEnabled,
+
   /// To use customer managed keys from Azure Key Vault, provide the AKV Key ID. To use service managed keys, omit this field.
   ///
   /// &gt; **Note:** In order to use customer managed keys, the identity of the MSSQL server must have the following permissions on the key vault: 'get', 'wrapKey' and 'unwrapKey'
   ///
   /// &gt; **Note:** If `serverId` denotes a secondary server deployed for disaster recovery purposes, then the `keyVaultKeyId` should be the same key used for the primary server's transparent data encryption. Both primary and secondary servers should be encrypted with same key material.
-  final pulumi.Input<String?>? keyVaultKeyId;
-  final pulumi.Input<String?>? managedHsmKeyId;
+  final pulumi.Input<String?>? keyVaultKeyId,
+  final pulumi.Input<String?>? managedHsmKeyId,
+
   /// Specifies the name of the MS SQL Server. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serverId;
-
-  /// Creates a new [ServerTransparentDataEncryptionArgs].
-  /// [autoRotationEnabled] When enabled, the server will continuously check the key vault for any new versions of the key being used as the TDE protector. If a new version of the key is detected, the TDE protector on the server will be automatically rotated to the latest key version within 60 minutes.
-  /// [keyVaultKeyId] To use customer managed keys from Azure Key Vault, provide the AKV Key ID. To use service managed keys, omit this field.
-  /// [managedHsmKeyId] Optional.
-  /// [serverId] Specifies the name of the MS SQL Server. Changing this forces a new resource to be created.
-  const ServerTransparentDataEncryptionArgs({
-    this.autoRotationEnabled,
-    this.keyVaultKeyId,
-    this.managedHsmKeyId,
-    required this.serverId,
-  });
-
+  required final pulumi.Input<String> serverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRotationEnabled': ?autoRotationEnabled,
@@ -40,12 +30,21 @@ class ServerTransparentDataEncryptionArgs {
     };
   }
 
-  factory ServerTransparentDataEncryptionArgs.fromMap(Map<String, dynamic> map) {
-    return ServerTransparentDataEncryptionArgs(
-      autoRotationEnabled: (() { final guardedValue = map['autoRotationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      keyVaultKeyId: (() { final guardedValue = map['keyVaultKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedHsmKeyId: (() { final guardedValue = map['managedHsmKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRotationEnabled: pulumi.decodeOptionalInput(
+        map['autoRotationEnabled'],
+        pulumi.decodeBool,
+      ),
+      keyVaultKeyId: pulumi.decodeOptionalInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      managedHsmKeyId: pulumi.decodeOptionalInput(
+        map['managedHsmKeyId'],
+        pulumi.decodeString,
+      ),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
     );
   }
 }

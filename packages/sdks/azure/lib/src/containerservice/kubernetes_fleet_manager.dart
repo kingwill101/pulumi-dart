@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kubernetes_fleet_manager_args.dart';
 import 'kubernetes_fleet_manager_hub_profile.dart';
 import 'kubernetes_fleet_manager_state.dart';
@@ -186,12 +187,16 @@ import 'kubernetes_fleet_manager_state.dart';
 /// * Where `{fleetName}` is the name of the Fleet. For example `fleetValue`.
 class KubernetesFleetManager extends pulumi.CustomResource {
   late final pulumi.Output<KubernetesFleetManagerHubProfile?> hubProfile;
+
   /// The Azure Region where the Kubernetes Fleet Manager should exist. Changing this forces a new Kubernetes Fleet Manager to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this Kubernetes Fleet Manager. Changing this forces a new Kubernetes Fleet Manager to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group within which this Kubernetes Fleet Manager should exist. Changing this forces a new Kubernetes Fleet Manager to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Kubernetes Fleet Manager.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -204,16 +209,28 @@ class KubernetesFleetManager extends pulumi.CustomResource {
     KubernetesFleetManagerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/kubernetesFleetManager:KubernetesFleetManager',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    hubProfile = registerOutput<KubernetesFleetManagerHubProfile?>('hubProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesFleetManagerHubProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:containerservice/kubernetesFleetManager:KubernetesFleetManager',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    hubProfile = registerOutput<KubernetesFleetManagerHubProfile?>(
+      'hubProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesFleetManagerHubProfile.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [KubernetesFleetManager] resource's state with the given [name] and [id].
@@ -235,16 +252,28 @@ class KubernetesFleetManager extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/kubernetesFleetManager:KubernetesFleetManager',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    hubProfile = registerOutput<KubernetesFleetManagerHubProfile?>('hubProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesFleetManagerHubProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:containerservice/kubernetesFleetManager:KubernetesFleetManager',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    hubProfile = registerOutput<KubernetesFleetManagerHubProfile?>(
+      'hubProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesFleetManagerHubProfile.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [KubernetesFleetManager] resource.
@@ -256,10 +285,22 @@ class KubernetesFleetManager extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    hubProfile = registerOutput<KubernetesFleetManagerHubProfile?>('hubProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubernetesFleetManagerHubProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hubProfile = registerOutput<KubernetesFleetManagerHubProfile?>(
+      'hubProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubernetesFleetManagerHubProfile.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

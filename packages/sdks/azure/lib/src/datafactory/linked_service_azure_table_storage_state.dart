@@ -3,46 +3,33 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LinkedServiceAzureTableStorage resources.
-class LinkedServiceAzureTableStorageState {
+class const LinkedServiceAzureTableStorageState({
   /// A map of additional properties to associate with the Data Factory Linked Service.
   ///
   /// The following supported arguments are specific to Azure Table Storage Linked Service:
-  final pulumi.Input<Map<String, String>?>? additionalProperties;
+  final pulumi.Input<Map<String, String>?>? additionalProperties,
+
   /// List of tags that can be used for describing the Data Factory Linked Service.
-  final pulumi.Input<List<String>?>? annotations;
+  final pulumi.Input<List<String>?>? annotations,
+
   /// The connection string to an Azure Storage Account.
-  final pulumi.Input<String?>? connectionString;
+  final pulumi.Input<String?>? connectionString,
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
-  final pulumi.Input<String?>? dataFactoryId;
+  final pulumi.Input<String?>? dataFactoryId,
+
   /// The description for the Data Factory Linked Service.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The integration runtime reference to associate with the Data Factory Linked Service.
-  final pulumi.Input<String?>? integrationRuntimeName;
+  final pulumi.Input<String?>? integrationRuntimeName,
+
   /// Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A map of parameters to associate with the Data Factory Linked Service.
-  final pulumi.Input<Map<String, String>?>? parameters;
-
-  /// Creates a new [LinkedServiceAzureTableStorageState].
-  /// [additionalProperties] A map of additional properties to associate with the Data Factory Linked Service.
-  /// [annotations] List of tags that can be used for describing the Data Factory Linked Service.
-  /// [connectionString] The connection string to an Azure Storage Account.
-  /// [dataFactoryId] The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
-  /// [description] The description for the Data Factory Linked Service.
-  /// [integrationRuntimeName] The integration runtime reference to associate with the Data Factory Linked Service.
-  /// [name] Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
-  /// [parameters] A map of parameters to associate with the Data Factory Linked Service.
-  const LinkedServiceAzureTableStorageState({
-    this.additionalProperties,
-    this.annotations,
-    this.connectionString,
-    this.dataFactoryId,
-    this.description,
-    this.integrationRuntimeName,
-    this.name,
-    this.parameters,
-  });
-
+  final pulumi.Input<Map<String, String>?>? parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalProperties': ?additionalProperties,
@@ -56,16 +43,37 @@ class LinkedServiceAzureTableStorageState {
     };
   }
 
-  factory LinkedServiceAzureTableStorageState.fromMap(Map<String, dynamic> map) {
-    return LinkedServiceAzureTableStorageState(
-      additionalProperties: (() { final guardedValue = map['additionalProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataFactoryId: (() { final guardedValue = map['dataFactoryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationRuntimeName: (() { final guardedValue = map['integrationRuntimeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalProperties: pulumi.decodeOptionalInput(
+        map['additionalProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      dataFactoryId: pulumi.decodeOptionalInput(
+        map['dataFactoryId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      integrationRuntimeName: pulumi.decodeOptionalInput(
+        map['integrationRuntimeName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

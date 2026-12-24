@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RAI External SafetyProvider schema properties.
-class RaiExternalSafetyProviderSchemaProperties {
+class const RaiExternalSafetyProviderSchemaProperties({
   /// The Key Vault URI that contains the api key for safety provider urls.
-  final pulumi.Input<String?>? keyVaultUri;
+  final pulumi.Input<String?>? keyVaultUri,
+
   /// The managed identity to access the Key Vault.
-  final pulumi.Input<String?>? managedIdentity;
+  final pulumi.Input<String?>? managedIdentity,
+
   /// Safety provider mode sync/async.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// The unique identifier of the safety provider.
-  final pulumi.Input<String?>? providerId;
+  final pulumi.Input<String?>? providerId,
+
   /// Name of the safety provider.
-  final pulumi.Input<String?>? providerName;
+  final pulumi.Input<String?>? providerName,
+
   /// The name of the secret in Key Vault that contains the api key to access the webhook.
-  final pulumi.Input<String?>? secretName;
+  final pulumi.Input<String?>? secretName,
+
   /// Webhook URL for the safety provider.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [RaiExternalSafetyProviderSchemaProperties].
-  /// [keyVaultUri] The Key Vault URI that contains the api key for safety provider urls.
-  /// [managedIdentity] The managed identity to access the Key Vault.
-  /// [mode] Safety provider mode sync/async.
-  /// [providerId] The unique identifier of the safety provider.
-  /// [providerName] Name of the safety provider.
-  /// [secretName] The name of the secret in Key Vault that contains the api key to access the webhook.
-  /// [url] Webhook URL for the safety provider.
-  const RaiExternalSafetyProviderSchemaProperties({
-    this.keyVaultUri,
-    this.managedIdentity,
-    this.mode,
-    this.providerId,
-    this.providerName,
-    this.secretName,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultUri': ?keyVaultUri,
@@ -49,15 +37,30 @@ class RaiExternalSafetyProviderSchemaProperties {
     };
   }
 
-  factory RaiExternalSafetyProviderSchemaProperties.fromMap(Map<String, dynamic> map) {
-    return RaiExternalSafetyProviderSchemaProperties(
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedIdentity: (() { final guardedValue = map['managedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      providerId: (() { final guardedValue = map['providerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      providerName: (() { final guardedValue = map['providerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretName: (() { final guardedValue = map['secretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
+      managedIdentity: pulumi.decodeOptionalInput(
+        map['managedIdentity'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      providerId: pulumi.decodeOptionalInput(
+        map['providerId'],
+        pulumi.decodeString,
+      ),
+      providerName: pulumi.decodeOptionalInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeOptionalInput(
+        map['secretName'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

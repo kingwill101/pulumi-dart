@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of a stretched cluster.
-class StretchedClusterConfig {
+class const StretchedClusterConfig({
   /// Zone that will remain operational when connection between the two zones is lost. Specify the resource name of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-a` where `{project}` can either be a project number or a project ID.
-  final pulumi.Input<String> preferredLocation;
+  required final pulumi.Input<String> preferredLocation,
+
   /// Additional zone for a higher level of availability and load balancing. Specify the resource name of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-b` where `{project}` can either be a project number or a project ID.
-  final pulumi.Input<String> secondaryLocation;
-
-  /// Creates a new [StretchedClusterConfig].
-  /// [preferredLocation] Zone that will remain operational when connection between the two zones is lost. Specify the resource name of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-a` where `{project}` can either be a project number or a project ID.
-  /// [secondaryLocation] Additional zone for a higher level of availability and load balancing. Specify the resource name of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-b` where `{project}` can either be a project number or a project ID.
-  const StretchedClusterConfig({
-    required this.preferredLocation,
-    required this.secondaryLocation,
-  });
-
+  required final pulumi.Input<String> secondaryLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preferredLocation': preferredLocation,
@@ -24,10 +17,16 @@ class StretchedClusterConfig {
     };
   }
 
-  factory StretchedClusterConfig.fromMap(Map<String, dynamic> map) {
-    return StretchedClusterConfig(
-      preferredLocation: pulumi.Input.fromValue(map['preferredLocation'] as String),
-      secondaryLocation: pulumi.Input.fromValue(map['secondaryLocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preferredLocation: pulumi.decodeInput(
+        map['preferredLocation'],
+        pulumi.decodeString,
+      ),
+      secondaryLocation: pulumi.decodeInput(
+        map['secondaryLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

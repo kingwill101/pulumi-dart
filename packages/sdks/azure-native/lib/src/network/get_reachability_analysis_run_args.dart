@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReachabilityAnalysisRun.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_reachability_analysis_run_args_doc}
-class GetReachabilityAnalysisRunArgs {
+class const GetReachabilityAnalysisRunArgs({
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// Reachability Analysis Run name.
-  final pulumi.Input<String> reachabilityAnalysisRunName;
+  required final pulumi.Input<String> reachabilityAnalysisRunName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Workspace name.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetReachabilityAnalysisRunArgs].
-  /// [networkManagerName] The name of the network manager.
-  /// [reachabilityAnalysisRunName] Reachability Analysis Run name.
-  /// [resourceGroupName] The name of the resource group.
-  /// [workspaceName] Workspace name.
-  const GetReachabilityAnalysisRunArgs({
-    required this.networkManagerName,
-    required this.reachabilityAnalysisRunName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkManagerName': networkManagerName,
@@ -37,12 +28,24 @@ class GetReachabilityAnalysisRunArgs {
     };
   }
 
-  factory GetReachabilityAnalysisRunArgs.fromMap(Map<String, dynamic> map) {
-    return GetReachabilityAnalysisRunArgs(
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      reachabilityAnalysisRunName: pulumi.Input.fromValue(map['reachabilityAnalysisRunName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      reachabilityAnalysisRunName: pulumi.decodeInput(
+        map['reachabilityAnalysisRunName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_settings_args.dart';
 import 'instance_settings_metadata.dart';
 import 'instance_settings_state.dart';
@@ -181,15 +182,19 @@ class InstanceSettings extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The fingerprint used for optimistic locking of this resource.  Used
   /// internally during updates.
   late final pulumi.Output<String> fingerprint;
+
   /// The metadata key/value pairs assigned to all the instances in the corresponding scope.
   /// Structure is documented below.
   late final pulumi.Output<InstanceSettingsMetadata?> metadata;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the zone where the machine resides.
   late final pulumi.Output<String> zone;
 
@@ -202,14 +207,18 @@ class InstanceSettings extends pulumi.CustomResource {
     InstanceSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/instanceSettings:InstanceSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/instanceSettings:InstanceSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fingerprint = registerOutput<String>('fingerprint');
-    metadata = registerOutput<InstanceSettingsMetadata?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceSettingsMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<InstanceSettingsMetadata?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceSettingsMetadata.fromMap),
+    );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }
@@ -233,14 +242,18 @@ class InstanceSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/instanceSettings:InstanceSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/instanceSettings:InstanceSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fingerprint = registerOutput<String>('fingerprint');
-    metadata = registerOutput<InstanceSettingsMetadata?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceSettingsMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<InstanceSettingsMetadata?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceSettingsMetadata.fromMap),
+    );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }
@@ -256,7 +269,11 @@ class InstanceSettings extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     fingerprint = registerOutput<String>('fingerprint');
-    metadata = registerOutput<InstanceSettingsMetadata?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceSettingsMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<InstanceSettingsMetadata?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceSettingsMetadata.fromMap),
+    );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }

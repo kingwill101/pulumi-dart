@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedClusterApplicationTypeVersion.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_get_managed_cluster_application_type_version_args_doc}
-class GetManagedClusterApplicationTypeVersionArgs {
+class const GetManagedClusterApplicationTypeVersionArgs({
   /// The name of the application type name resource.
-  final pulumi.Input<String> applicationTypeName;
+  required final pulumi.Input<String> applicationTypeName,
+
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The application type version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetManagedClusterApplicationTypeVersionArgs].
-  /// [applicationTypeName] The name of the application type name resource.
-  /// [clusterName] The name of the cluster resource.
-  /// [resourceGroupName] The name of the resource group.
-  /// [version] The application type version.
-  const GetManagedClusterApplicationTypeVersionArgs({
-    required this.applicationTypeName,
-    required this.clusterName,
-    required this.resourceGroupName,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationTypeName': applicationTypeName,
@@ -37,12 +28,18 @@ class GetManagedClusterApplicationTypeVersionArgs {
     };
   }
 
-  factory GetManagedClusterApplicationTypeVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedClusterApplicationTypeVersionArgs(
-      applicationTypeName: pulumi.Input.fromValue(map['applicationTypeName'] as String),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationTypeName: pulumi.decodeInput(
+        map['applicationTypeName'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

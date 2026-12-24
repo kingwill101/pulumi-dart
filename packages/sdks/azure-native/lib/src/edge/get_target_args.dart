@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTarget.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_target_args_doc}
-class GetTargetArgs {
+class const GetTargetArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the target
-  final pulumi.Input<String> targetName;
-
-  /// Creates a new [GetTargetArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [targetName] Name of the target
-  const GetTargetArgs({
-    required this.resourceGroupName,
-    required this.targetName,
-  });
-
+  required final pulumi.Input<String> targetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetTargetArgs {
     };
   }
 
-  factory GetTargetArgs.fromMap(Map<String, dynamic> map) {
-    return GetTargetArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      targetName: pulumi.Input.fromValue(map['targetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      targetName: pulumi.decodeInput(map['targetName'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'target_instance_args.dart';
 import 'target_instance_state.dart';
 
@@ -1213,6 +1214,7 @@ import 'target_instance_state.dart';
 class TargetInstance extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1220,8 +1222,10 @@ class TargetInstance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// The Compute instance VM handling traffic for this target instance.
   /// Accepts the instance self-link, relative path
   /// (e.g. `projects/project/zones/zone/instances/instance`) or name. If
@@ -1229,6 +1233,7 @@ class TargetInstance extends pulumi.CustomResource {
   /// the provider-default zone and the project will default to the
   /// provider-level project.
   late final pulumi.Output<String> instance;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -1237,22 +1242,28 @@ class TargetInstance extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// NAT option controlling how IPs are NAT'ed to the instance.
   /// Currently only NO_NAT (default value) is supported.
   /// Default value is `NO_NAT`.
   /// Possible values are: `NO_NAT`.
   late final pulumi.Output<String?> natPolicy;
+
   /// (Optional, Beta)
   /// The URL of the network this target instance uses to forward traffic. If not specified, the traffic will be forwarded to the network that the default network interface belongs to.
   late final pulumi.Output<String?> network;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// (Optional, Beta)
   /// The resource URL for the security policy associated with this target instance.
   late final pulumi.Output<String?> securityPolicy;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// URL of the zone where the target instance resides.
   late final pulumi.Output<String> zone;
 
@@ -1265,11 +1276,11 @@ class TargetInstance extends pulumi.CustomResource {
     TargetInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/targetInstance:TargetInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/targetInstance:TargetInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -1302,11 +1313,11 @@ class TargetInstance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/targetInstance:TargetInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/targetInstance:TargetInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -1333,7 +1344,7 @@ class TargetInstance extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     instance = registerOutput<String>('instance');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     natPolicy = registerOutput<String?>('natPolicy');
     network = registerOutput<String?>('network');
     project = registerOutput<String>('project');

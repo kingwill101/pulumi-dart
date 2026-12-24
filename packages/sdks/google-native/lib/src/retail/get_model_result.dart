@@ -1,76 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_retail_v2_model_model_features_config_response.dart';
 import 'google_cloud_retail_v2_model_serving_config_list_response.dart';
 
 /// Result data returned by getModel.
-class GetModelResult {
+class const GetModelResult({
   /// Timestamp the Recommendation Model was created at.
-  final String? createTime;
+  final String? createTime,
+
   /// The state of data requirements for this model: `DATA_OK` and `DATA_ERROR`. Recommendation model cannot be trained if the data is in `DATA_ERROR` state. Recommendation model can have `DATA_ERROR` state even if serving state is `ACTIVE`: models were trained successfully before, but cannot be refreshed because model no longer has sufficient data for training.
-  final String? dataState;
+  final String? dataState,
+
   /// The display name of the model. Should be human readable, used to display Recommendation Models in the Retail Cloud Console Dashboard. UTF-8 encoded string with limit of 1024 characters.
-  final String? displayName;
+  final String? displayName,
+
   /// Optional. If `RECOMMENDATIONS_FILTERING_ENABLED`, recommendation filtering by attributes is enabled for the model.
-  final String? filteringOption;
+  final String? filteringOption,
+
   /// The timestamp when the latest successful tune finished.
-  final String? lastTuneTime;
+  final String? lastTuneTime,
+
   /// Optional. Additional model features config.
-  final GoogleCloudRetailV2ModelModelFeaturesConfigResponse? modelFeaturesConfig;
+  final GoogleCloudRetailV2ModelModelFeaturesConfigResponse?
+  modelFeaturesConfig,
+
   /// The fully qualified resource name of the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` catalog_id has char limit of 50. recommendation_model_id has char limit of 40.
-  final String? name;
+  final String? name,
+
   /// Optional. The optimization objective e.g. `cvr`. Currently supported values: `ctr`, `cvr`, `revenue-per-order`. If not specified, we choose default based on model type. Default depends on type of recommendation: `recommended-for-you` =&gt; `ctr` `others-you-may-like` =&gt; `ctr` `frequently-bought-together` =&gt; `revenue_per_order` This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = `frequently-bought-together` and optimization_objective = `ctr`), you receive an error 400 if you try to create/update a recommendation with this set of knobs.
-  final String? optimizationObjective;
+  final String? optimizationObjective,
+
   /// Optional. The state of periodic tuning. The period we use is 3 months - to do a one-off tune earlier use the `TuneModel` method. Default value is `PERIODIC_TUNING_ENABLED`.
-  final String? periodicTuningState;
+  final String? periodicTuningState,
+
   /// The list of valid serving configs associated with the PageOptimizationConfig.
-  final List<GoogleCloudRetailV2ModelServingConfigListResponse>? servingConfigLists;
+  final List<GoogleCloudRetailV2ModelServingConfigListResponse>?
+  servingConfigLists,
+
   /// The serving state of the model: `ACTIVE`, `NOT_ACTIVE`.
-  final String? servingState;
+  final String? servingState,
+
   /// Optional. The training state that the model is in (e.g. `TRAINING` or `PAUSED`). Since part of the cost of running the service is frequency of training - this can be used to determine when to train model in order to control cost. If not specified: the default value for `CreateModel` method is `TRAINING`. The default value for `UpdateModel` method is to keep the state the same as before.
-  final String? trainingState;
+  final String? trainingState,
+
   /// The tune operation associated with the model. Can be used to determine if there is an ongoing tune for this recommendation. Empty field implies no tune is goig on.
-  final String? tuningOperation;
+  final String? tuningOperation,
+
   /// The type of model e.g. `home-page`. Currently supported values: `recommended-for-you`, `others-you-may-like`, `frequently-bought-together`, `page-optimization`, `similar-items`, `buy-it-again`, `on-sale-items`, and `recently-viewed`(readonly value). This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = `frequently-bought-together` and optimization_objective = `ctr`), you receive an error 400 if you try to create/update a recommendation with this set of knobs.
-  final String? type;
+  final String? type,
+
   /// Timestamp the Recommendation Model was last updated. E.g. if a Recommendation Model was paused - this would be the time the pause was initiated.
-  final String? updateTime;
-
-  /// Creates a new [GetModelResult].
-  /// [createTime] Timestamp the Recommendation Model was created at.
-  /// [dataState] The state of data requirements for this model: `DATA_OK` and `DATA_ERROR`. Recommendation model cannot be trained if the data is in `DATA_ERROR` state. Recommendation model can have `DATA_ERROR` state even if serving state is `ACTIVE`: models were trained successfully before, but cannot be refreshed because model no longer has sufficient data for training.
-  /// [displayName] The display name of the model. Should be human readable, used to display Recommendation Models in the Retail Cloud Console Dashboard. UTF-8 encoded string with limit of 1024 characters.
-  /// [filteringOption] Optional. If `RECOMMENDATIONS_FILTERING_ENABLED`, recommendation filtering by attributes is enabled for the model.
-  /// [lastTuneTime] The timestamp when the latest successful tune finished.
-  /// [modelFeaturesConfig] Optional. Additional model features config.
-  /// [name] The fully qualified resource name of the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` catalog_id has char limit of 50. recommendation_model_id has char limit of 40.
-  /// [optimizationObjective] Optional. The optimization objective e.g. `cvr`. Currently supported values: `ctr`, `cvr`, `revenue-per-order`. If not specified, we choose default based on model type. Default depends on type of recommendation: `recommended-for-you` =&gt; `ctr` `others-you-may-like` =&gt; `ctr` `frequently-bought-together` =&gt; `revenue_per_order` This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = `frequently-bought-together` and optimization_objective = `ctr`), you receive an error 400 if you try to create/update a recommendation with this set of knobs.
-  /// [periodicTuningState] Optional. The state of periodic tuning. The period we use is 3 months - to do a one-off tune earlier use the `TuneModel` method. Default value is `PERIODIC_TUNING_ENABLED`.
-  /// [servingConfigLists] The list of valid serving configs associated with the PageOptimizationConfig.
-  /// [servingState] The serving state of the model: `ACTIVE`, `NOT_ACTIVE`.
-  /// [trainingState] Optional. The training state that the model is in (e.g. `TRAINING` or `PAUSED`). Since part of the cost of running the service is frequency of training - this can be used to determine when to train model in order to control cost. If not specified: the default value for `CreateModel` method is `TRAINING`. The default value for `UpdateModel` method is to keep the state the same as before.
-  /// [tuningOperation] The tune operation associated with the model. Can be used to determine if there is an ongoing tune for this recommendation. Empty field implies no tune is goig on.
-  /// [type] The type of model e.g. `home-page`. Currently supported values: `recommended-for-you`, `others-you-may-like`, `frequently-bought-together`, `page-optimization`, `similar-items`, `buy-it-again`, `on-sale-items`, and `recently-viewed`(readonly value). This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = `frequently-bought-together` and optimization_objective = `ctr`), you receive an error 400 if you try to create/update a recommendation with this set of knobs.
-  /// [updateTime] Timestamp the Recommendation Model was last updated. E.g. if a Recommendation Model was paused - this would be the time the pause was initiated.
-  const GetModelResult({
-    this.createTime,
-    this.dataState,
-    this.displayName,
-    this.filteringOption,
-    this.lastTuneTime,
-    this.modelFeaturesConfig,
-    this.name,
-    this.optimizationObjective,
-    this.periodicTuningState,
-    this.servingConfigLists,
-    this.servingState,
-    this.trainingState,
-    this.tuningOperation,
-    this.type,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -82,7 +65,14 @@ class GetModelResult {
       'name': ?name,
       'optimizationObjective': ?optimizationObjective,
       'periodicTuningState': ?periodicTuningState,
-      'servingConfigLists': ?(() { final guardedValue = servingConfigLists; if (guardedValue == null) return null; return pulumi.Input.encodeList<GoogleCloudRetailV2ModelServingConfigListResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'servingConfigLists': ?switch (servingConfigLists) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GoogleCloudRetailV2ModelServingConfigListResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'servingState': ?servingState,
       'trainingState': ?trainingState,
       'tuningOperation': ?tuningOperation,
@@ -91,23 +81,56 @@ class GetModelResult {
     };
   }
 
-  factory GetModelResult.fromMap(Map<String, dynamic> map) {
-    return GetModelResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataState: (() { final guardedValue = map['dataState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filteringOption: (() { final guardedValue = map['filteringOption']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastTuneTime: (() { final guardedValue = map['lastTuneTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modelFeaturesConfig: (() { final guardedValue = map['modelFeaturesConfig']; if (guardedValue == null) return null; return GoogleCloudRetailV2ModelModelFeaturesConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      optimizationObjective: (() { final guardedValue = map['optimizationObjective']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      periodicTuningState: (() { final guardedValue = map['periodicTuningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      servingConfigLists: (() { final guardedValue = map['servingConfigLists']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudRetailV2ModelServingConfigListResponse>(guardedValue, (value) => GoogleCloudRetailV2ModelServingConfigListResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      servingState: (() { final guardedValue = map['servingState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      trainingState: (() { final guardedValue = map['trainingState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tuningOperation: (() { final guardedValue = map['tuningOperation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      dataState: pulumi.decodeOptional(map['dataState'], pulumi.decodeString),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      filteringOption: pulumi.decodeOptional(
+        map['filteringOption'],
+        pulumi.decodeString,
+      ),
+      lastTuneTime: pulumi.decodeOptional(
+        map['lastTuneTime'],
+        pulumi.decodeString,
+      ),
+      modelFeaturesConfig: pulumi.decodeNullableObject(
+        map['modelFeaturesConfig'],
+        GoogleCloudRetailV2ModelModelFeaturesConfigResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      optimizationObjective: pulumi.decodeOptional(
+        map['optimizationObjective'],
+        pulumi.decodeString,
+      ),
+      periodicTuningState: pulumi.decodeOptional(
+        map['periodicTuningState'],
+        pulumi.decodeString,
+      ),
+      servingConfigLists: pulumi.decodeOptional(
+        map['servingConfigLists'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudRetailV2ModelServingConfigListResponse.fromMap,
+        ),
+      ),
+      servingState: pulumi.decodeOptional(
+        map['servingState'],
+        pulumi.decodeString,
+      ),
+      trainingState: pulumi.decodeOptional(
+        map['trainingState'],
+        pulumi.decodeString,
+      ),
+      tuningOperation: pulumi.decodeOptional(
+        map['tuningOperation'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

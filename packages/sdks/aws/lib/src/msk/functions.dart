@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bootstrap_brokers_args.dart';
 import 'get_bootstrap_brokers_result.dart';
 import 'get_broker_nodes_args.dart';
@@ -136,11 +137,13 @@ pulumi.Output<GetBootstrapBrokersResult> getBootstrapBrokersOutput(
   GetBootstrapBrokersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getBootstrapBrokers:getBootstrapBrokers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBootstrapBrokersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getBootstrapBrokers:getBootstrapBrokers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBootstrapBrokersResult.fromMap);
 }
 
 /// Get information on an Amazon MSK Broker Nodes.
@@ -265,11 +268,13 @@ pulumi.Output<GetBrokerNodesResult> getBrokerNodesOutput(
   GetBrokerNodesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getBrokerNodes:getBrokerNodes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerNodesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getBrokerNodes:getBrokerNodes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerNodesResult.fromMap);
 }
 
 /// Get information on an Amazon MSK Cluster.
@@ -396,11 +401,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Get information on an Amazon MSK Configuration.
@@ -525,11 +532,13 @@ pulumi.Output<GetConfigurationResult> getConfigurationOutput(
   GetConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getConfiguration:getConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getConfiguration:getConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationResult.fromMap);
 }
 
 /// Get information on a Amazon MSK Kafka Version
@@ -704,11 +713,13 @@ pulumi.Output<GetKafkaVersionResult> getKafkaVersionOutput(
   GetKafkaVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getKafkaVersion:getKafkaVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKafkaVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getKafkaVersion:getKafkaVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKafkaVersionResult.fromMap);
 }
 
 /// Get information on an Amazon MSK Topic.
@@ -840,11 +851,13 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getTopic:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getTopic:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }
 
 /// Get information on an Amazon MSK VPC Connection.
@@ -969,9 +982,11 @@ pulumi.Output<GetVpcConnectionResult> getVpcConnectionOutput(
   GetVpcConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:msk/getVpcConnection:getVpcConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:msk/getVpcConnection:getVpcConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcConnectionResult.fromMap);
 }

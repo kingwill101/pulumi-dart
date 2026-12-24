@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_policy_attachment_args.dart';
 import 'user_policy_attachment_state.dart';
 
@@ -216,6 +217,7 @@ import 'user_policy_attachment_state.dart';
 class UserPolicyAttachment extends pulumi.CustomResource {
   /// The ARN of the policy you want to apply
   late final pulumi.Output<String> policyArn;
+
   /// The user the policy should be applied to
   late final pulumi.Output<String> user;
 
@@ -228,11 +230,11 @@ class UserPolicyAttachment extends pulumi.CustomResource {
     UserPolicyAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/userPolicyAttachment:UserPolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/userPolicyAttachment:UserPolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     policyArn = registerOutput<String>('policyArn');
     user = registerOutput<String>('user');
   }
@@ -256,11 +258,11 @@ class UserPolicyAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/userPolicyAttachment:UserPolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/userPolicyAttachment:UserPolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     policyArn = registerOutput<String>('policyArn');
     user = registerOutput<String>('user');
   }

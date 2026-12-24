@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'token_validation_config_args.dart';
 import 'token_validation_config_credentials.dart';
 import 'token_validation_config_state.dart';
@@ -239,14 +240,17 @@ import 'token_validation_config_state.dart';
 /// ```
 class TokenValidationConfig extends pulumi.CustomResource {
   late final pulumi.Output<String> createdAt;
+
   /// Request payload for create and PUT credentials operations. Provided keys define the complete stored key set. Key identities (`{alg,kid}`) must be unique.
   late final pulumi.Output<TokenValidationConfigCredentials> credentials;
   late final pulumi.Output<String> description;
   late final pulumi.Output<String> lastUpdated;
   late final pulumi.Output<String> title;
   late final pulumi.Output<List<String>> tokenSources;
+
   /// Available values: "JWT".
   late final pulumi.Output<String> tokenType;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -259,17 +263,29 @@ class TokenValidationConfig extends pulumi.CustomResource {
     TokenValidationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tokenValidationConfig:TokenValidationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/tokenValidationConfig:TokenValidationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    credentials = registerOutput<TokenValidationConfigCredentials>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationConfigCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<TokenValidationConfigCredentials>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationConfigCredentials.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     lastUpdated = registerOutput<String>('lastUpdated');
     title = registerOutput<String>('title');
-    tokenSources = registerOutput<List<String>>('tokenSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tokenSources = registerOutput<List<String>>(
+      'tokenSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tokenType = registerOutput<String>('tokenType');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -293,17 +309,29 @@ class TokenValidationConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tokenValidationConfig:TokenValidationConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/tokenValidationConfig:TokenValidationConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    credentials = registerOutput<TokenValidationConfigCredentials>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationConfigCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<TokenValidationConfigCredentials>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationConfigCredentials.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     lastUpdated = registerOutput<String>('lastUpdated');
     title = registerOutput<String>('title');
-    tokenSources = registerOutput<List<String>>('tokenSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tokenSources = registerOutput<List<String>>(
+      'tokenSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tokenType = registerOutput<String>('tokenType');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -318,11 +346,23 @@ class TokenValidationConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
-    credentials = registerOutput<TokenValidationConfigCredentials>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationConfigCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<TokenValidationConfigCredentials>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationConfigCredentials.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     lastUpdated = registerOutput<String>('lastUpdated');
     title = registerOutput<String>('title');
-    tokenSources = registerOutput<List<String>>('tokenSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tokenSources = registerOutput<List<String>>(
+      'tokenSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tokenType = registerOutput<String>('tokenType');
     zoneId = registerOutput<String>('zoneId');
   }

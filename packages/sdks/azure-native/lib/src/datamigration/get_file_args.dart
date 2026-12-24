@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFile.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_get_file_args_doc}
-class GetFileArgs {
+class const GetFileArgs({
   /// Name of the File
-  final pulumi.Input<String> fileName;
+  required final pulumi.Input<String> fileName,
+
   /// Name of the resource group
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Name of the project
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// Name of the service
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetFileArgs].
-  /// [fileName] Name of the File
-  /// [groupName] Name of the resource group
-  /// [projectName] Name of the project
-  /// [serviceName] Name of the service
-  const GetFileArgs({
-    required this.fileName,
-    required this.groupName,
-    required this.projectName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileName': fileName,
@@ -37,12 +28,12 @@ class GetFileArgs {
     };
   }
 
-  factory GetFileArgs.fromMap(Map<String, dynamic> map) {
-    return GetFileArgs(
-      fileName: pulumi.Input.fromValue(map['fileName'] as String),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileName: pulumi.decodeInput(map['fileName'], pulumi.decodeString),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

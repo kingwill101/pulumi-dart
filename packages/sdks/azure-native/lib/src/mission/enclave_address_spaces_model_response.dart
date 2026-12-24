@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enclave Address Spaces
-class EnclaveAddressSpacesModelResponse {
+class const EnclaveAddressSpacesModelResponse({
   /// Enclave Address Space
-  final pulumi.Input<String?>? enclaveAddressSpace;
+  final pulumi.Input<String?>? enclaveAddressSpace,
+
   /// Managed Address Space
-  final pulumi.Input<String?>? managedAddressSpace;
-
-  /// Creates a new [EnclaveAddressSpacesModelResponse].
-  /// [enclaveAddressSpace] Enclave Address Space
-  /// [managedAddressSpace] Managed Address Space
-  const EnclaveAddressSpacesModelResponse({
-    this.enclaveAddressSpace,
-    this.managedAddressSpace,
-  });
-
+  final pulumi.Input<String?>? managedAddressSpace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enclaveAddressSpace': ?enclaveAddressSpace,
@@ -24,10 +17,16 @@ class EnclaveAddressSpacesModelResponse {
     };
   }
 
-  factory EnclaveAddressSpacesModelResponse.fromMap(Map<String, dynamic> map) {
-    return EnclaveAddressSpacesModelResponse(
-      enclaveAddressSpace: (() { final guardedValue = map['enclaveAddressSpace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedAddressSpace: (() { final guardedValue = map['managedAddressSpace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enclaveAddressSpace: pulumi.decodeOptionalInput(
+        map['enclaveAddressSpace'],
+        pulumi.decodeString,
+      ),
+      managedAddressSpace: pulumi.decodeOptionalInput(
+        map['managedAddressSpace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

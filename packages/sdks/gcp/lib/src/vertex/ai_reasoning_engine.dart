@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_reasoning_engine_args.dart';
 import 'ai_reasoning_engine_context_spec.dart';
 import 'ai_reasoning_engine_encryption_spec.dart';
@@ -5296,9 +5297,11 @@ class AiReasoningEngine extends pulumi.CustomResource {
   /// Optional. Configuration for how Agent Engine sub-resources should manage context.
   /// Structure is documented below.
   late final pulumi.Output<AiReasoningEngineContextSpec> contextSpec;
+
   /// The timestamp of when the Index was created in RFC3339 UTC "Zulu" format,
   /// with nanosecond resolution and up to nine fractional digits.
   late final pulumi.Output<String> createTime;
+
   /// Optional. The deletion policy for the reasoning engine.
   /// Setting this to FORCE allows the reasoning engine to be deleted regardless of child undeleted resources.
   ///
@@ -5308,45 +5311,58 @@ class AiReasoningEngine extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is permitted.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the ReasoningEngine.
   late final pulumi.Output<String?> description;
+
   /// The display name of the ReasoningEngine.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. Customer-managed encryption key spec for a ReasoningEngine.
   /// If set, this ReasoningEngine and all sub-resources of this ReasoningEngine
   /// will be secured by this key.
   /// Structure is documented below.
   late final pulumi.Output<AiReasoningEngineEncryptionSpec?> encryptionSpec;
+
   /// The labels associated with this ReasoningEngine. You can use these to
   /// organize and group your ReasoningEngines.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The generated name of the ReasoningEngine, in the format
   /// projects/{project}/locations/{location}/reasoningEngines/{reasoningEngine}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of the reasoning engine. eg us-central1
   late final pulumi.Output<String?> region;
+
   /// Optional. Configurations of the ReasoningEngine.
   /// Structure is documented below.
   late final pulumi.Output<AiReasoningEngineSpec> spec;
+
   /// (Optional, Beta)
   /// Optional. Traffic distribution configuration for the Reasoning Engine.
   /// &gt; **Note:** Because revision IDs do not exist before the resource is created, the best practice for initial deployment is to set `trafficSplitAlwaysLatest {}`. Once the resource is created, you can update the configuration to a manual split using newly generated revision IDs, short names (e.g. `rev-1`), or keywords such as `LATEST` and `PREVIOUS`.
   /// Structure is documented below.
   late final pulumi.Output<AiReasoningEngineTrafficConfig> trafficConfig;
+
   /// The timestamp of when the Index was last updated in RFC3339 UTC "Zulu"
   /// format, with nanosecond resolution and up to nine fractional digits.
   late final pulumi.Output<String> updateTime;
+
   /// (Beta)
   /// Output only. The URL of the reasoning engine.
   late final pulumi.Output<String> url;
@@ -5360,26 +5376,68 @@ class AiReasoningEngine extends pulumi.CustomResource {
     AiReasoningEngineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiReasoningEngine:AiReasoningEngine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    contextSpec = registerOutput<AiReasoningEngineContextSpec>('contextSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineContextSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiReasoningEngine:AiReasoningEngine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    contextSpec = registerOutput<AiReasoningEngineContextSpec>(
+      'contextSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineContextSpec.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiReasoningEngineEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiReasoningEngineEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineEncryptionSpec.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    spec = registerOutput<AiReasoningEngineSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficConfig = registerOutput<AiReasoningEngineTrafficConfig>('trafficConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineTrafficConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spec = registerOutput<AiReasoningEngineSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiReasoningEngineSpec.fromMap),
+    );
+    trafficConfig = registerOutput<AiReasoningEngineTrafficConfig>(
+      'trafficConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineTrafficConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
     url = registerOutput<String>('url');
   }
@@ -5403,25 +5461,67 @@ class AiReasoningEngine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiReasoningEngine:AiReasoningEngine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    contextSpec = registerOutput<AiReasoningEngineContextSpec>('contextSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineContextSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiReasoningEngine:AiReasoningEngine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    contextSpec = registerOutput<AiReasoningEngineContextSpec>(
+      'contextSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineContextSpec.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiReasoningEngineEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiReasoningEngineEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineEncryptionSpec.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    spec = registerOutput<AiReasoningEngineSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficConfig = registerOutput<AiReasoningEngineTrafficConfig>('trafficConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineTrafficConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spec = registerOutput<AiReasoningEngineSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiReasoningEngineSpec.fromMap),
+    );
+    trafficConfig = registerOutput<AiReasoningEngineTrafficConfig>(
+      'trafficConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineTrafficConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
     url = registerOutput<String>('url');
   }
@@ -5433,23 +5533,65 @@ class AiReasoningEngine extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    contextSpec = registerOutput<AiReasoningEngineContextSpec>('contextSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineContextSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contextSpec = registerOutput<AiReasoningEngineContextSpec>(
+      'contextSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineContextSpec.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiReasoningEngineEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiReasoningEngineEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineEncryptionSpec.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    spec = registerOutput<AiReasoningEngineSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficConfig = registerOutput<AiReasoningEngineTrafficConfig>('trafficConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiReasoningEngineTrafficConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spec = registerOutput<AiReasoningEngineSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiReasoningEngineSpec.fromMap),
+    );
+    trafficConfig = registerOutput<AiReasoningEngineTrafficConfig>(
+      'trafficConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiReasoningEngineTrafficConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
     url = registerOutput<String>('url');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'product_wiki_args.dart';
 import 'wiki_documentation_contract_response.dart';
 
@@ -207,10 +208,13 @@ import 'wiki_documentation_contract_response.dart';
 class ProductWiki extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Collection wiki documents included into this wiki.
   late final pulumi.Output<List<WikiDocumentationContractResponse>?> documents;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -223,13 +227,22 @@ class ProductWiki extends pulumi.CustomResource {
     ProductWikiArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:ProductWiki',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:ProductWiki',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    documents = registerOutput<List<WikiDocumentationContractResponse>?>('documents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WikiDocumentationContractResponse>(guardedValue, (value) => WikiDocumentationContractResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    documents = registerOutput<List<WikiDocumentationContractResponse>?>(
+      'documents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WikiDocumentationContractResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
@@ -244,8 +257,17 @@ class ProductWiki extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    documents = registerOutput<List<WikiDocumentationContractResponse>?>('documents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WikiDocumentationContractResponse>(guardedValue, (value) => WikiDocumentationContractResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    documents = registerOutput<List<WikiDocumentationContractResponse>?>(
+      'documents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WikiDocumentationContractResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

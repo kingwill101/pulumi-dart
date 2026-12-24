@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service Connection State
-class PrivateLinkServiceConnectionState {
+class const PrivateLinkServiceConnectionState({
   /// actions required
-  final pulumi.Input<String?>? actionsRequired;
+  final pulumi.Input<String?>? actionsRequired,
+
   /// description string
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// state status
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [PrivateLinkServiceConnectionState].
-  /// [actionsRequired] actions required
-  /// [description] description string
-  /// [status] state status
-  const PrivateLinkServiceConnectionState({
-    this.actionsRequired,
-    this.description,
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': ?actionsRequired,
@@ -29,11 +21,17 @@ class PrivateLinkServiceConnectionState {
     };
   }
 
-  factory PrivateLinkServiceConnectionState.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionState(
-      actionsRequired: (() { final guardedValue = map['actionsRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeOptionalInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

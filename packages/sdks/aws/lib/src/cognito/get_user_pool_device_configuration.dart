@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserPoolDeviceConfiguration {
+class const GetUserPoolDeviceConfiguration({
   /// - Whether a challenge is required on new devices.
-  final pulumi.Input<bool> challengeRequiredOnNewDevice;
+  required final pulumi.Input<bool> challengeRequiredOnNewDevice,
+
   /// - Whether devices are only remembered if the user prompts it.
-  final pulumi.Input<bool> deviceOnlyRememberedOnUserPrompt;
-
-  /// Creates a new [GetUserPoolDeviceConfiguration].
-  /// [challengeRequiredOnNewDevice] - Whether a challenge is required on new devices.
-  /// [deviceOnlyRememberedOnUserPrompt] - Whether devices are only remembered if the user prompts it.
-  const GetUserPoolDeviceConfiguration({
-    required this.challengeRequiredOnNewDevice,
-    required this.deviceOnlyRememberedOnUserPrompt,
-  });
-
+  required final pulumi.Input<bool> deviceOnlyRememberedOnUserPrompt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'challengeRequiredOnNewDevice': challengeRequiredOnNewDevice,
@@ -23,10 +16,16 @@ class GetUserPoolDeviceConfiguration {
     };
   }
 
-  factory GetUserPoolDeviceConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetUserPoolDeviceConfiguration(
-      challengeRequiredOnNewDevice: pulumi.Input.fromValue(map['challengeRequiredOnNewDevice'] as bool),
-      deviceOnlyRememberedOnUserPrompt: pulumi.Input.fromValue(map['deviceOnlyRememberedOnUserPrompt'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      challengeRequiredOnNewDevice: pulumi.decodeInput(
+        map['challengeRequiredOnNewDevice'],
+        pulumi.decodeBool,
+      ),
+      deviceOnlyRememberedOnUserPrompt: pulumi.decodeInput(
+        map['deviceOnlyRememberedOnUserPrompt'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

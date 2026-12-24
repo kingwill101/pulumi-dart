@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workload_identity_pool_managed_identity_args.dart';
 import 'workload_identity_pool_managed_identity_attestation_rule.dart';
 import 'workload_identity_pool_managed_identity_state.dart';
@@ -501,7 +502,11 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
   /// defined under a managed identity, matching workloads may receive that identity. A maximum of
   /// 50 AttestationRules can be set.
   /// Structure is documented below.
-  late final pulumi.Output<List<WorkloadIdentityPoolManagedIdentityAttestationRule>?> attestationRules;
+  late final pulumi.Output<
+    List<WorkloadIdentityPoolManagedIdentityAttestationRule>?
+  >
+  attestationRules;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -509,17 +514,22 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the managed identity. Cannot exceed 256 characters.
   late final pulumi.Output<String?> description;
+
   /// Whether the managed identity is disabled. If disabled, credentials may no longer be issued for
   /// the identity, however existing credentials will still be accepted until they expire.
   late final pulumi.Output<bool?> disabled;
+
   /// The resource name of the managed identity as
   /// `projects/{project_number}/locations/global/workloadIdentityPools/{workload_identity_pool_id}/namespaces/{workload_identity_pool_namespace_id}/managedIdentities/{workload_identity_pool_managed_identity_id}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The current state of the managed identity.
   /// * `ACTIVE`: The managed identity is active.
   /// * `DELETED`: The managed identity is soft-deleted. Soft-deleted managed identities are
@@ -527,10 +537,12 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
   /// identity using UndeleteWorkloadIdentityPoolManagedIdentity. You cannot reuse the ID of a
   /// soft-deleted managed identity until it is permanently deleted.
   late final pulumi.Output<String> state;
+
   /// The ID to use for the pool, which becomes the final component of the resource name. This
   /// value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix
   /// `gcp-` is reserved for use by Google, and may not be specified.
   late final pulumi.Output<String> workloadIdentityPoolId;
+
   /// The ID to use for the managed identity. This value must:
   /// * contain at most 63 characters
   /// * contain only lowercase alphanumeric characters or `-`
@@ -538,6 +550,7 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
   /// * end with an alphanumeric character
   /// The prefix `gcp-` will be reserved for future uses.
   late final pulumi.Output<String> workloadIdentityPoolManagedIdentityId;
+
   /// The ID to use for the namespace. This value must:
   /// * contain at most 63 characters
   /// * contain only lowercase alphanumeric characters or `-`
@@ -555,12 +568,24 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
     WorkloadIdentityPoolManagedIdentityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/workloadIdentityPoolManagedIdentity:WorkloadIdentityPoolManagedIdentity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attestationRules = registerOutput<List<WorkloadIdentityPoolManagedIdentityAttestationRule>?>('attestationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadIdentityPoolManagedIdentityAttestationRule>(guardedValue, (value) => WorkloadIdentityPoolManagedIdentityAttestationRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:iam/workloadIdentityPoolManagedIdentity:WorkloadIdentityPoolManagedIdentity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    attestationRules =
+        registerOutput<
+          List<WorkloadIdentityPoolManagedIdentityAttestationRule>?
+        >(
+          'attestationRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkloadIdentityPoolManagedIdentityAttestationRule.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
@@ -568,8 +593,12 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     workloadIdentityPoolId = registerOutput<String>('workloadIdentityPoolId');
-    workloadIdentityPoolManagedIdentityId = registerOutput<String>('workloadIdentityPoolManagedIdentityId');
-    workloadIdentityPoolNamespaceId = registerOutput<String>('workloadIdentityPoolNamespaceId');
+    workloadIdentityPoolManagedIdentityId = registerOutput<String>(
+      'workloadIdentityPoolManagedIdentityId',
+    );
+    workloadIdentityPoolNamespaceId = registerOutput<String>(
+      'workloadIdentityPoolNamespaceId',
+    );
   }
 
   /// Gets an existing [WorkloadIdentityPoolManagedIdentity] resource's state with the given [name] and [id].
@@ -591,12 +620,24 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/workloadIdentityPoolManagedIdentity:WorkloadIdentityPoolManagedIdentity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attestationRules = registerOutput<List<WorkloadIdentityPoolManagedIdentityAttestationRule>?>('attestationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadIdentityPoolManagedIdentityAttestationRule>(guardedValue, (value) => WorkloadIdentityPoolManagedIdentityAttestationRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:iam/workloadIdentityPoolManagedIdentity:WorkloadIdentityPoolManagedIdentity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attestationRules =
+        registerOutput<
+          List<WorkloadIdentityPoolManagedIdentityAttestationRule>?
+        >(
+          'attestationRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkloadIdentityPoolManagedIdentityAttestationRule.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
@@ -604,8 +645,12 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
     workloadIdentityPoolId = registerOutput<String>('workloadIdentityPoolId');
-    workloadIdentityPoolManagedIdentityId = registerOutput<String>('workloadIdentityPoolManagedIdentityId');
-    workloadIdentityPoolNamespaceId = registerOutput<String>('workloadIdentityPoolNamespaceId');
+    workloadIdentityPoolManagedIdentityId = registerOutput<String>(
+      'workloadIdentityPoolManagedIdentityId',
+    );
+    workloadIdentityPoolNamespaceId = registerOutput<String>(
+      'workloadIdentityPoolNamespaceId',
+    );
   }
 
   /// Creates a typed reference to an existing [WorkloadIdentityPoolManagedIdentity] resource.
@@ -617,15 +662,31 @@ class WorkloadIdentityPoolManagedIdentity extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attestationRules = registerOutput<List<WorkloadIdentityPoolManagedIdentityAttestationRule>?>('attestationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadIdentityPoolManagedIdentityAttestationRule>(guardedValue, (value) => WorkloadIdentityPoolManagedIdentityAttestationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    attestationRules =
+        registerOutput<
+          List<WorkloadIdentityPoolManagedIdentityAttestationRule>?
+        >(
+          'attestationRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkloadIdentityPoolManagedIdentityAttestationRule.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     workloadIdentityPoolId = registerOutput<String>('workloadIdentityPoolId');
-    workloadIdentityPoolManagedIdentityId = registerOutput<String>('workloadIdentityPoolManagedIdentityId');
-    workloadIdentityPoolNamespaceId = registerOutput<String>('workloadIdentityPoolNamespaceId');
+    workloadIdentityPoolManagedIdentityId = registerOutput<String>(
+      'workloadIdentityPoolManagedIdentityId',
+    );
+    workloadIdentityPoolNamespaceId = registerOutput<String>(
+      'workloadIdentityPoolNamespaceId',
+    );
   }
 }

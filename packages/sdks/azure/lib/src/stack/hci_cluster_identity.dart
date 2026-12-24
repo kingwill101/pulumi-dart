@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HciClusterIdentity {
+class const HciClusterIdentity({
   /// The Principal ID associated with this Managed Service Identity.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The Tenant ID of the Azure Active Directory which is used by the Azure Stack HCI Cluster. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If unspecified the Tenant ID of the Provider will be used.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// Specifies the type of Managed Service Identity that should be configured on the Azure Stack HCI Cluster. Possible value is `SystemAssigned`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [HciClusterIdentity].
-  /// [principalId] The Principal ID associated with this Managed Service Identity.
-  /// [tenantId] The Tenant ID of the Azure Active Directory which is used by the Azure Stack HCI Cluster. Changing this forces a new resource to be created.
-  /// [type] Specifies the type of Managed Service Identity that should be configured on the Azure Stack HCI Cluster. Possible value is `SystemAssigned`.
-  const HciClusterIdentity({
-    this.principalId,
-    this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -30,11 +22,17 @@ class HciClusterIdentity {
     };
   }
 
-  factory HciClusterIdentity.fromMap(Map<String, dynamic> map) {
-    return HciClusterIdentity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RedisFirewallRule.
 /// {@endtemplate}
 /// {@macro pulumi_redis_redis_firewall_rule_args_doc}
-class RedisFirewallRuleArgs {
+class const RedisFirewallRuleArgs({
   /// The name of the Redis cache.
-  final pulumi.Input<String> cacheName;
+  required final pulumi.Input<String> cacheName,
+
   /// highest IP address included in the range
-  final pulumi.Input<String> endIP;
+  required final pulumi.Input<String> endIP,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the firewall rule.
-  final pulumi.Input<String?>? ruleName;
+  final pulumi.Input<String?>? ruleName,
+
   /// lowest IP address included in the range
-  final pulumi.Input<String> startIP;
-
-  /// Creates a new [RedisFirewallRuleArgs].
-  /// [cacheName] The name of the Redis cache.
-  /// [endIP] highest IP address included in the range
-  /// [resourceGroupName] The name of the resource group.
-  /// [ruleName] The name of the firewall rule.
-  /// [startIP] lowest IP address included in the range
-  const RedisFirewallRuleArgs({
-    required this.cacheName,
-    required this.endIP,
-    required this.resourceGroupName,
-    this.ruleName,
-    required this.startIP,
-  });
-
+  required final pulumi.Input<String> startIP,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheName': cacheName,
@@ -42,13 +32,19 @@ class RedisFirewallRuleArgs {
     };
   }
 
-  factory RedisFirewallRuleArgs.fromMap(Map<String, dynamic> map) {
-    return RedisFirewallRuleArgs(
-      cacheName: pulumi.Input.fromValue(map['cacheName'] as String),
-      endIP: pulumi.Input.fromValue(map['endIP'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleName: (() { final guardedValue = map['ruleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startIP: pulumi.Input.fromValue(map['startIP'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheName: pulumi.decodeInput(map['cacheName'], pulumi.decodeString),
+      endIP: pulumi.decodeInput(map['endIP'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeOptionalInput(
+        map['ruleName'],
+        pulumi.decodeString,
+      ),
+      startIP: pulumi.decodeInput(map['startIP'], pulumi.decodeString),
     );
   }
 }

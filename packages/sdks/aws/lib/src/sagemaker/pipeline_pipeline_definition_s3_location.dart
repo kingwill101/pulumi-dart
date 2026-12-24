@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelinePipelineDefinitionS3Location {
+class const PipelinePipelineDefinitionS3Location({
   /// Name of the S3 bucket.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// The object key (or key name) uniquely identifies the object in an S3 bucket.
-  final pulumi.Input<String> objectKey;
+  required final pulumi.Input<String> objectKey,
+
   /// Version ID of the pipeline definition file. If not specified, Amazon SageMaker AI will retrieve the latest version.
-  final pulumi.Input<String?>? versionId;
-
-  /// Creates a new [PipelinePipelineDefinitionS3Location].
-  /// [bucket] Name of the S3 bucket.
-  /// [objectKey] The object key (or key name) uniquely identifies the object in an S3 bucket.
-  /// [versionId] Version ID of the pipeline definition file. If not specified, Amazon SageMaker AI will retrieve the latest version.
-  const PipelinePipelineDefinitionS3Location({
-    required this.bucket,
-    required this.objectKey,
-    this.versionId,
-  });
-
+  final pulumi.Input<String?>? versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,14 @@ class PipelinePipelineDefinitionS3Location {
     };
   }
 
-  factory PipelinePipelineDefinitionS3Location.fromMap(Map<String, dynamic> map) {
-    return PipelinePipelineDefinitionS3Location(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      objectKey: pulumi.Input.fromValue(map['objectKey'] as String),
-      versionId: (() { final guardedValue = map['versionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      objectKey: pulumi.decodeInput(map['objectKey'], pulumi.decodeString),
+      versionId: pulumi.decodeOptionalInput(
+        map['versionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

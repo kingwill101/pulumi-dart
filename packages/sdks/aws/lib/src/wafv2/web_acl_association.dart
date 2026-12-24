@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_association_args.dart';
 import 'web_acl_association_state.dart';
 
@@ -16,8 +17,10 @@ import 'web_acl_association_state.dart';
 class WebAclAssociation extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the resource to associate with the web ACL. This must be an ARN of an Application Load Balancer, an Amazon API Gateway stage (REST only, HTTP is unsupported), an Amazon Cognito User Pool, an Amazon AppSync GraphQL API, an Amazon App Runner service, an AWS Amplify application, an Amazon Bedrock AgentCore Gateway, or an Amazon Verified Access instance.
   late final pulumi.Output<String> resourceArn;
+
   /// ARN of the Web ACL that you want to associate with the resource.
   late final pulumi.Output<String> webAclArn;
 
@@ -30,11 +33,11 @@ class WebAclAssociation extends pulumi.CustomResource {
     WebAclAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclAssociation:WebAclAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:wafv2/webAclAssociation:WebAclAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     webAclArn = registerOutput<String>('webAclArn');
@@ -59,11 +62,11 @@ class WebAclAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclAssociation:WebAclAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafv2/webAclAssociation:WebAclAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     webAclArn = registerOutput<String>('webAclArn');

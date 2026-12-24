@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatabaseImport {
+class const DatabaseImport({
   /// Specifies the name of the SQL administrator.
-  final pulumi.Input<String> administratorLogin;
+  required final pulumi.Input<String> administratorLogin,
+
   /// Specifies the password of the SQL administrator.
-  final pulumi.Input<String> administratorLoginPassword;
+  required final pulumi.Input<String> administratorLoginPassword,
+
   /// Specifies the type of authentication used to access the server. Valid values are `SQL` or `ADPassword`.
-  final pulumi.Input<String> authenticationType;
+  required final pulumi.Input<String> authenticationType,
+
   /// The resource id for the storage account used to store BACPAC file. If set, private endpoint connection will be created for the storage account. Must match storage account used for storageUri parameter.
-  final pulumi.Input<String?>? storageAccountId;
+  final pulumi.Input<String?>? storageAccountId,
+
   /// Specifies the access key for the storage account.
-  final pulumi.Input<String> storageKey;
+  required final pulumi.Input<String> storageKey,
+
   /// Specifies the type of access key for the storage account. Valid values are `StorageAccessKey` or `SharedAccessKey`.
-  final pulumi.Input<String> storageKeyType;
+  required final pulumi.Input<String> storageKeyType,
+
   /// Specifies the blob URI of the .bacpac file.
-  final pulumi.Input<String> storageUri;
-
-  /// Creates a new [DatabaseImport].
-  /// [administratorLogin] Specifies the name of the SQL administrator.
-  /// [administratorLoginPassword] Specifies the password of the SQL administrator.
-  /// [authenticationType] Specifies the type of authentication used to access the server. Valid values are `SQL` or `ADPassword`.
-  /// [storageAccountId] The resource id for the storage account used to store BACPAC file. If set, private endpoint connection will be created for the storage account. Must match storage account used for storageUri parameter.
-  /// [storageKey] Specifies the access key for the storage account.
-  /// [storageKeyType] Specifies the type of access key for the storage account. Valid values are `StorageAccessKey` or `SharedAccessKey`.
-  /// [storageUri] Specifies the blob URI of the .bacpac file.
-  const DatabaseImport({
-    required this.administratorLogin,
-    required this.administratorLoginPassword,
-    required this.authenticationType,
-    this.storageAccountId,
-    required this.storageKey,
-    required this.storageKeyType,
-    required this.storageUri,
-  });
-
+  required final pulumi.Input<String> storageUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorLogin': administratorLogin,
@@ -48,15 +36,30 @@ class DatabaseImport {
     };
   }
 
-  factory DatabaseImport.fromMap(Map<String, dynamic> map) {
-    return DatabaseImport(
-      administratorLogin: pulumi.Input.fromValue(map['administratorLogin'] as String),
-      administratorLoginPassword: pulumi.Input.fromValue(map['administratorLoginPassword'] as String),
-      authenticationType: pulumi.Input.fromValue(map['authenticationType'] as String),
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageKey: pulumi.Input.fromValue(map['storageKey'] as String),
-      storageKeyType: pulumi.Input.fromValue(map['storageKeyType'] as String),
-      storageUri: pulumi.Input.fromValue(map['storageUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorLogin: pulumi.decodeInput(
+        map['administratorLogin'],
+        pulumi.decodeString,
+      ),
+      administratorLoginPassword: pulumi.decodeInput(
+        map['administratorLoginPassword'],
+        pulumi.decodeString,
+      ),
+      authenticationType: pulumi.decodeInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      storageAccountId: pulumi.decodeOptionalInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      storageKey: pulumi.decodeInput(map['storageKey'], pulumi.decodeString),
+      storageKeyType: pulumi.decodeInput(
+        map['storageKeyType'],
+        pulumi.decodeString,
+      ),
+      storageUri: pulumi.decodeInput(map['storageUri'], pulumi.decodeString),
     );
   }
 }

@@ -1,16 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_iammember_condition.dart';
 
 /// {@template pulumi_spanner_instance_iammember_instance_iammember_args_doc}
 /// The set of arguments for InstanceIAMMember.
 /// {@endtemplate}
 /// {@macro pulumi_spanner_instance_iammember_instance_iammember_args_doc}
-class InstanceIAMMemberArgs {
-  final pulumi.Input<InstanceIAMMemberCondition?>? condition;
+class const InstanceIAMMemberArgs({
+  final pulumi.Input<InstanceIAMMemberCondition?>? condition,
+
   /// The name of the instance.
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -21,32 +24,24 @@ class InstanceIAMMemberArgs {
   /// * **principalSet:{principalSet}**: Federated identity group. For example, principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.svc.id.goog/namespace/NAMESPACE
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.spanner.InstanceIAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [InstanceIAMMemberArgs].
-  /// [condition] Optional.
-  /// [instance] The name of the instance.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs. If it
-  /// [role] The role that should be applied. Only one
-  const InstanceIAMMemberArgs({
-    this.condition,
-    required this.instance,
-    required this.member,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<InstanceIAMMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            InstanceIAMMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'instance': instance,
       'member': member,
       'project': ?project,
@@ -54,13 +49,16 @@ class InstanceIAMMemberArgs {
     };
   }
 
-  factory InstanceIAMMemberArgs.fromMap(Map<String, dynamic> map) {
-    return InstanceIAMMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InstanceIAMMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        InstanceIAMMemberCondition.fromMap,
+      ),
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

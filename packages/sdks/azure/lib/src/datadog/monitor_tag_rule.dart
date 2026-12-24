@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitor_tag_rule_args.dart';
 import 'monitor_tag_rule_log.dart';
 import 'monitor_tag_rule_metric.dart';
@@ -393,10 +394,13 @@ import 'monitor_tag_rule_state.dart';
 class MonitorTagRule extends pulumi.CustomResource {
   /// The Datadog Monitor Id which should be used for this Datadog Monitor Tag Rule. Changing this forces a new Datadog Monitor Tag Rule to be created.
   late final pulumi.Output<String> datadogMonitorId;
+
   /// A `log` block as defined below.
   late final pulumi.Output<List<MonitorTagRuleLog>?> logs;
+
   /// A `metric` block as defined below.
   late final pulumi.Output<List<MonitorTagRuleMetric>?> metrics;
+
   /// The name of the Tag Rules configuration. The allowed value is `default`. Defaults to `default`.
   late final pulumi.Output<String> name;
 
@@ -409,14 +413,26 @@ class MonitorTagRule extends pulumi.CustomResource {
     MonitorTagRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datadog/monitorTagRule:MonitorTagRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:datadog/monitorTagRule:MonitorTagRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     datadogMonitorId = registerOutput<String>('datadogMonitorId');
-    logs = registerOutput<List<MonitorTagRuleLog>?>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorTagRuleLog>(guardedValue, (value) => MonitorTagRuleLog.fromMap((value as Map).cast<String, dynamic>())); });
-    metrics = registerOutput<List<MonitorTagRuleMetric>?>('metrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorTagRuleMetric>(guardedValue, (value) => MonitorTagRuleMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    logs = registerOutput<List<MonitorTagRuleLog>?>(
+      'logs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorTagRuleLog.fromMap),
+      ),
+    );
+    metrics = registerOutput<List<MonitorTagRuleMetric>?>(
+      'metrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorTagRuleMetric.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -439,14 +455,26 @@ class MonitorTagRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datadog/monitorTagRule:MonitorTagRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:datadog/monitorTagRule:MonitorTagRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     datadogMonitorId = registerOutput<String>('datadogMonitorId');
-    logs = registerOutput<List<MonitorTagRuleLog>?>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorTagRuleLog>(guardedValue, (value) => MonitorTagRuleLog.fromMap((value as Map).cast<String, dynamic>())); });
-    metrics = registerOutput<List<MonitorTagRuleMetric>?>('metrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorTagRuleMetric>(guardedValue, (value) => MonitorTagRuleMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    logs = registerOutput<List<MonitorTagRuleLog>?>(
+      'logs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorTagRuleLog.fromMap),
+      ),
+    );
+    metrics = registerOutput<List<MonitorTagRuleMetric>?>(
+      'metrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorTagRuleMetric.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -460,8 +488,20 @@ class MonitorTagRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     datadogMonitorId = registerOutput<String>('datadogMonitorId');
-    logs = registerOutput<List<MonitorTagRuleLog>?>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorTagRuleLog>(guardedValue, (value) => MonitorTagRuleLog.fromMap((value as Map).cast<String, dynamic>())); });
-    metrics = registerOutput<List<MonitorTagRuleMetric>?>('metrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorTagRuleMetric>(guardedValue, (value) => MonitorTagRuleMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    logs = registerOutput<List<MonitorTagRuleLog>?>(
+      'logs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorTagRuleLog.fromMap),
+      ),
+    );
+    metrics = registerOutput<List<MonitorTagRuleMetric>?>(
+      'metrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorTagRuleMetric.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

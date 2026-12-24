@@ -5,6 +5,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/blang/semver"
 	"github.com/kingwill101/pulumi-dart/pulumi-language-dart/codegen"
 )
 
@@ -83,4 +84,25 @@ func missingRequiredDependencies(existing *codegen.PubSpec, required map[string]
 	}
 	sort.Strings(missing)
 	return missing
+}
+
+// Regenerated libraries use Dart 3.13 syntax. Keep stricter SDK constraints.
+func applyGeneratedSDKFloor(existing, generated *codegen.PubSpec) bool {
+	target := generated.Environment["sdk"]
+	current := strings.TrimSpace(existing.Environment["sdk"])
+	if target == "" || current == target {
+		return false
+	}
+	if current != "" {
+		lower := strings.TrimLeft(strings.Fields(current)[0], "^>=")
+		version, err := semver.ParseTolerant(lower)
+		if err != nil || version.GTE(semver.Version{Major: 3, Minor: 13}) {
+			return false
+		}
+	}
+	if existing.Environment == nil {
+		existing.Environment = map[string]string{}
+	}
+	existing.Environment["sdk"] = target
+	return true
 }

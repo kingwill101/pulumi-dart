@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkGateway.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_gateway_get_virtual_network_gateway_args_doc}
-class GetVirtualNetworkGatewayArgs {
+class const GetVirtualNetworkGatewayArgs({
   /// Specifies the name of the Virtual Network Gateway.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Virtual Network Gateway is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetVirtualNetworkGatewayArgs].
-  /// [name] Specifies the name of the Virtual Network Gateway.
-  /// [resourceGroupName] Specifies the name of the resource group the Virtual Network Gateway is located in.
-  const GetVirtualNetworkGatewayArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetVirtualNetworkGatewayArgs {
     };
   }
 
-  factory GetVirtualNetworkGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

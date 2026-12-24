@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Update classification included in the software update configuration. A comma separated string with required values
-enum WindowsUpdateClasses implements pulumi.PulumiEnum<String> {
+enum WindowsUpdateClasses(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unclassified("Unclassified"),
   critical("Critical"),
   security("Security"),
@@ -12,16 +13,16 @@ enum WindowsUpdateClasses implements pulumi.PulumiEnum<String> {
   tools("Tools"),
   updates("Updates");
 
-  const WindowsUpdateClasses(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WindowsUpdateClasses fromValue(String value) {
-    for (final item in WindowsUpdateClasses.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WindowsUpdateClasses value: $value');
-  }
+  static WindowsUpdateClasses fromValue(String value) => switch (value) {
+    "Unclassified" => .unclassified,
+    "Critical" => .critical,
+    "Security" => .security,
+    "UpdateRollup" => .updateRollup,
+    "FeaturePack" => .featurePack,
+    "ServicePack" => .servicePack,
+    "Definition" => .definition,
+    "Tools" => .tools,
+    "Updates" => .updates,
+    _ => throw ArgumentError('Unknown WindowsUpdateClasses value: $value'),
+  };
 }

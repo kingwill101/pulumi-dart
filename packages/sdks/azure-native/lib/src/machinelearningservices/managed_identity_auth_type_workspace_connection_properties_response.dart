@@ -1,68 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_connection_managed_identity_response.dart';
 
-class ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse {
+class const ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse({
   /// Authentication type of the connection target
   /// Expected value is 'ManagedIdentity'.
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// Category of the connection
-  final pulumi.Input<String?>? category;
+  final pulumi.Input<String?>? category,
+
   /// A type definition that refers the id to an Azure Resource Manager resource.
-  final pulumi.Input<String> createdByWorkspaceArmId;
-  final pulumi.Input<WorkspaceConnectionManagedIdentityResponse?>? credentials;
-  final pulumi.Input<String?>? error;
-  final pulumi.Input<String?>? expiryTime;
+  required final pulumi.Input<String> createdByWorkspaceArmId,
+  final pulumi.Input<WorkspaceConnectionManagedIdentityResponse?>? credentials,
+  final pulumi.Input<String?>? error,
+  final pulumi.Input<String?>? expiryTime,
+
   /// Group based on connection category
-  final pulumi.Input<String> group;
-  final pulumi.Input<bool?>? isSharedToAll;
+  required final pulumi.Input<String> group,
+  final pulumi.Input<bool?>? isSharedToAll,
+
   /// Store user metadata for this connection
-  final pulumi.Input<Map<String, String>?>? metadata;
-  final pulumi.Input<String?>? peRequirement;
-  final pulumi.Input<String?>? peStatus;
-  final pulumi.Input<List<String>?>? sharedUserList;
-  final pulumi.Input<String?>? target;
-  final pulumi.Input<bool?>? useWorkspaceManagedIdentity;
-
-  /// Creates a new [ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse].
-  /// [authType] Authentication type of the connection target
-  /// [category] Category of the connection
-  /// [createdByWorkspaceArmId] A type definition that refers the id to an Azure Resource Manager resource.
-  /// [credentials] Optional.
-  /// [error] Optional.
-  /// [expiryTime] Optional.
-  /// [group] Group based on connection category
-  /// [isSharedToAll] Optional.
-  /// [metadata] Store user metadata for this connection
-  /// [peRequirement] Optional.
-  /// [peStatus] Optional.
-  /// [sharedUserList] Optional.
-  /// [target] Optional.
-  /// [useWorkspaceManagedIdentity] Optional.
-  const ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse({
-    required this.authType,
-    this.category,
-    required this.createdByWorkspaceArmId,
-    this.credentials,
-    this.error,
-    this.expiryTime,
-    required this.group,
-    this.isSharedToAll,
-    this.metadata,
-    this.peRequirement,
-    this.peStatus,
-    this.sharedUserList,
-    this.target,
-    this.useWorkspaceManagedIdentity,
-  });
-
+  final pulumi.Input<Map<String, String>?>? metadata,
+  final pulumi.Input<String?>? peRequirement,
+  final pulumi.Input<String?>? peStatus,
+  final pulumi.Input<List<String>?>? sharedUserList,
+  final pulumi.Input<String?>? target,
+  final pulumi.Input<bool?>? useWorkspaceManagedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authType': authType,
       'category': ?category,
       'createdByWorkspaceArmId': createdByWorkspaceArmId,
-      'credentials': ?pulumi.Input.mapOptionalInputValue<WorkspaceConnectionManagedIdentityResponse, Map<String, dynamic>>(credentials, (value) => value.toMap()),
+      'credentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkspaceConnectionManagedIdentityResponse,
+            Map<String, dynamic>
+          >(credentials, (value) => value.toMap()),
       'error': ?error,
       'expiryTime': ?expiryTime,
       'group': group,
@@ -76,22 +53,52 @@ class ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse {
     };
   }
 
-  factory ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse(
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdByWorkspaceArmId: pulumi.Input.fromValue(map['createdByWorkspaceArmId'] as String),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkspaceConnectionManagedIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      group: pulumi.Input.fromValue(map['group'] as String),
-      isSharedToAll: (() { final guardedValue = map['isSharedToAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      peRequirement: (() { final guardedValue = map['peRequirement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peStatus: (() { final guardedValue = map['peStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharedUserList: (() { final guardedValue = map['sharedUserList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useWorkspaceManagedIdentity: (() { final guardedValue = map['useWorkspaceManagedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      category: pulumi.decodeOptionalInput(
+        map['category'],
+        pulumi.decodeString,
+      ),
+      createdByWorkspaceArmId: pulumi.decodeInput(
+        map['createdByWorkspaceArmId'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeOptionalObjectInput(
+        map['credentials'],
+        WorkspaceConnectionManagedIdentityResponse.fromMap,
+      ),
+      error: pulumi.decodeOptionalInput(map['error'], pulumi.decodeString),
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      group: pulumi.decodeInput(map['group'], pulumi.decodeString),
+      isSharedToAll: pulumi.decodeOptionalInput(
+        map['isSharedToAll'],
+        pulumi.decodeBool,
+      ),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      peRequirement: pulumi.decodeOptionalInput(
+        map['peRequirement'],
+        pulumi.decodeString,
+      ),
+      peStatus: pulumi.decodeOptionalInput(
+        map['peStatus'],
+        pulumi.decodeString,
+      ),
+      sharedUserList: pulumi.decodeOptionalInput(
+        map['sharedUserList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
+      useWorkspaceManagedIdentity: pulumi.decodeOptionalInput(
+        map['useWorkspaceManagedIdentity'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

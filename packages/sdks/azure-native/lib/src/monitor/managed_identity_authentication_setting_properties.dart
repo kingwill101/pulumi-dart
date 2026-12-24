@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication setting properties for Azure Managed Identity
-class ManagedIdentityAuthenticationSettingProperties {
+class const ManagedIdentityAuthenticationSettingProperties({
   /// Supported kinds of authentication settings as discriminator
   /// Expected value is 'ManagedIdentity'.
-  final pulumi.Input<String> authenticationKind;
+  required final pulumi.Input<String> authenticationKind,
+
   /// Display name
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Name of the managed identity to use. Either 'SystemAssigned' or the resourceId of a user-assigned identity.
-  final pulumi.Input<String> managedIdentityName;
-
-  /// Creates a new [ManagedIdentityAuthenticationSettingProperties].
-  /// [authenticationKind] Supported kinds of authentication settings as discriminator
-  /// [displayName] Display name
-  /// [managedIdentityName] Name of the managed identity to use. Either 'SystemAssigned' or the resourceId of a user-assigned identity.
-  const ManagedIdentityAuthenticationSettingProperties({
-    required this.authenticationKind,
-    this.displayName,
-    required this.managedIdentityName,
-  });
-
+  required final pulumi.Input<String> managedIdentityName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationKind': authenticationKind,
@@ -30,11 +22,20 @@ class ManagedIdentityAuthenticationSettingProperties {
     };
   }
 
-  factory ManagedIdentityAuthenticationSettingProperties.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityAuthenticationSettingProperties(
-      authenticationKind: pulumi.Input.fromValue(map['authenticationKind'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedIdentityName: pulumi.Input.fromValue(map['managedIdentityName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationKind: pulumi.decodeInput(
+        map['authenticationKind'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      managedIdentityName: pulumi.decodeInput(
+        map['managedIdentityName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

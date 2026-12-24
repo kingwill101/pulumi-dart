@@ -1,37 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAuthorizationToken.
-class GetAuthorizationTokenResult {
+class const GetAuthorizationTokenResult({
   /// Temporary authorization token.
-  final String? authorizationToken;
-  final String? domain;
-  final String? domainOwner;
-  final int? durationSeconds;
+  final String? authorizationToken,
+  final String? domain,
+  final String? domainOwner,
+  final int? durationSeconds,
+
   /// Time in UTC RFC3339 format when the authorization token expires.
-  final String? expiration;
+  final String? expiration,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
-
-  /// Creates a new [GetAuthorizationTokenResult].
-  /// [authorizationToken] Temporary authorization token.
-  /// [domain] Optional.
-  /// [domainOwner] Optional.
-  /// [durationSeconds] Optional.
-  /// [expiration] Time in UTC RFC3339 format when the authorization token expires.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  const GetAuthorizationTokenResult({
-    this.authorizationToken,
-    this.domain,
-    this.domainOwner,
-    this.durationSeconds,
-    this.expiration,
-    this.id,
-    this.region,
-  });
-
+  final String? id,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationToken': ?authorizationToken,
@@ -44,15 +29,24 @@ class GetAuthorizationTokenResult {
     };
   }
 
-  factory GetAuthorizationTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizationTokenResult(
-      authorizationToken: (() { final guardedValue = map['authorizationToken']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainOwner: (() { final guardedValue = map['domainOwner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      durationSeconds: (() { final guardedValue = map['durationSeconds']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      expiration: (() { final guardedValue = map['expiration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationToken: pulumi.decodeOptional(
+        map['authorizationToken'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptional(map['domain'], pulumi.decodeString),
+      domainOwner: pulumi.decodeOptional(
+        map['domainOwner'],
+        pulumi.decodeString,
+      ),
+      durationSeconds: pulumi.decodeOptional(
+        map['durationSeconds'],
+        pulumi.decodeInt,
+      ),
+      expiration: pulumi.decodeOptional(map['expiration'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

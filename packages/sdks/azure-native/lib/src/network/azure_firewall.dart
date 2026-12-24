@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_firewall_application_rule_collection_response.dart';
 import 'azure_firewall_args.dart';
 import 'azure_firewall_autoscale_configuration_response.dart';
@@ -5221,44 +5222,72 @@ import 'sub_resource_response.dart';
 class AzureFirewall extends pulumi.CustomResource {
   /// The additional properties used to further config this azure firewall.
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// Collection of application rule collections used by Azure Firewall.
-  late final pulumi.Output<List<AzureFirewallApplicationRuleCollectionResponse>?> applicationRuleCollections;
+  late final pulumi.Output<
+    List<AzureFirewallApplicationRuleCollectionResponse>?
+  >
+  applicationRuleCollections;
+
   /// Properties to provide a custom autoscale configuration to this azure firewall.
-  late final pulumi.Output<AzureFirewallAutoscaleConfigurationResponse?> autoscaleConfiguration;
+  late final pulumi.Output<AzureFirewallAutoscaleConfigurationResponse?>
+  autoscaleConfiguration;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The firewallPolicy associated with this azure firewall.
   late final pulumi.Output<SubResourceResponse?> firewallPolicy;
+
   /// IP addresses associated with AzureFirewall.
   late final pulumi.Output<HubIPAddressesResponse?> hubIPAddresses;
+
   /// IP configuration of the Azure Firewall resource.
-  late final pulumi.Output<List<AzureFirewallIPConfigurationResponse>?> ipConfigurations;
+  late final pulumi.Output<List<AzureFirewallIPConfigurationResponse>?>
+  ipConfigurations;
+
   /// IpGroups associated with AzureFirewall.
   late final pulumi.Output<List<AzureFirewallIpGroupsResponse>> ipGroups;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// IP configuration of the Azure Firewall used for management traffic.
-  late final pulumi.Output<AzureFirewallIPConfigurationResponse?> managementIpConfiguration;
+  late final pulumi.Output<AzureFirewallIPConfigurationResponse?>
+  managementIpConfiguration;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Collection of NAT rule collections used by Azure Firewall.
-  late final pulumi.Output<List<AzureFirewallNatRuleCollectionResponse>?> natRuleCollections;
+  late final pulumi.Output<List<AzureFirewallNatRuleCollectionResponse>?>
+  natRuleCollections;
+
   /// Collection of network rule collections used by Azure Firewall.
-  late final pulumi.Output<List<AzureFirewallNetworkRuleCollectionResponse>?> networkRuleCollections;
+  late final pulumi.Output<List<AzureFirewallNetworkRuleCollectionResponse>?>
+  networkRuleCollections;
+
   /// The provisioning state of the Azure firewall resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The Azure Firewall Resource SKU.
   late final pulumi.Output<AzureFirewallSkuResponse?> sku;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The operation mode for Threat Intelligence.
   late final pulumi.Output<String?> threatIntelMode;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The virtualHub to which the firewall belongs.
   late final pulumi.Output<SubResourceResponse?> virtualHub;
+
   /// A list of availability zones denoting where the resource needs to come from.
   late final pulumi.Output<List<String>?> zones;
 
@@ -5271,32 +5300,129 @@ class AzureFirewall extends pulumi.CustomResource {
     AzureFirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:AzureFirewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    applicationRuleCollections = registerOutput<List<AzureFirewallApplicationRuleCollectionResponse>?>('applicationRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallApplicationRuleCollectionResponse>(guardedValue, (value) => AzureFirewallApplicationRuleCollectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    autoscaleConfiguration = registerOutput<AzureFirewallAutoscaleConfigurationResponse?>('autoscaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureFirewallAutoscaleConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:network:AzureFirewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    applicationRuleCollections =
+        registerOutput<List<AzureFirewallApplicationRuleCollectionResponse>?>(
+          'applicationRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallApplicationRuleCollectionResponse.fromMap,
+            ),
+          ),
+        );
+    autoscaleConfiguration =
+        registerOutput<AzureFirewallAutoscaleConfigurationResponse?>(
+          'autoscaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureFirewallAutoscaleConfigurationResponse.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    firewallPolicy = registerOutput<SubResourceResponse?>('firewallPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hubIPAddresses = registerOutput<HubIPAddressesResponse?>('hubIPAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubIPAddressesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipConfigurations = registerOutput<List<AzureFirewallIPConfigurationResponse>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallIPConfigurationResponse>(guardedValue, (value) => AzureFirewallIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipGroups = registerOutput<List<AzureFirewallIpGroupsResponse>>('ipGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallIpGroupsResponse>(guardedValue, (value) => AzureFirewallIpGroupsResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    firewallPolicy = registerOutput<SubResourceResponse?>(
+      'firewallPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    hubIPAddresses = registerOutput<HubIPAddressesResponse?>(
+      'hubIPAddresses',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubIPAddressesResponse.fromMap),
+    );
+    ipConfigurations =
+        registerOutput<List<AzureFirewallIPConfigurationResponse>?>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    ipGroups = registerOutput<List<AzureFirewallIpGroupsResponse>>(
+      'ipGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AzureFirewallIpGroupsResponse.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String?>('location');
-    managementIpConfiguration = registerOutput<AzureFirewallIPConfigurationResponse?>('managementIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureFirewallIPConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementIpConfiguration =
+        registerOutput<AzureFirewallIPConfigurationResponse?>(
+          'managementIpConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureFirewallIPConfigurationResponse.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    natRuleCollections = registerOutput<List<AzureFirewallNatRuleCollectionResponse>?>('natRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallNatRuleCollectionResponse>(guardedValue, (value) => AzureFirewallNatRuleCollectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    networkRuleCollections = registerOutput<List<AzureFirewallNetworkRuleCollectionResponse>?>('networkRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallNetworkRuleCollectionResponse>(guardedValue, (value) => AzureFirewallNetworkRuleCollectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    natRuleCollections =
+        registerOutput<List<AzureFirewallNatRuleCollectionResponse>?>(
+          'natRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallNatRuleCollectionResponse.fromMap,
+            ),
+          ),
+        );
+    networkRuleCollections =
+        registerOutput<List<AzureFirewallNetworkRuleCollectionResponse>?>(
+          'networkRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallNetworkRuleCollectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<AzureFirewallSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureFirewallSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<AzureFirewallSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureFirewallSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threatIntelMode = registerOutput<String?>('threatIntelMode');
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AzureFirewall] resource.
@@ -5308,26 +5434,123 @@ class AzureFirewall extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    applicationRuleCollections = registerOutput<List<AzureFirewallApplicationRuleCollectionResponse>?>('applicationRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallApplicationRuleCollectionResponse>(guardedValue, (value) => AzureFirewallApplicationRuleCollectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    autoscaleConfiguration = registerOutput<AzureFirewallAutoscaleConfigurationResponse?>('autoscaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureFirewallAutoscaleConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    applicationRuleCollections =
+        registerOutput<List<AzureFirewallApplicationRuleCollectionResponse>?>(
+          'applicationRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallApplicationRuleCollectionResponse.fromMap,
+            ),
+          ),
+        );
+    autoscaleConfiguration =
+        registerOutput<AzureFirewallAutoscaleConfigurationResponse?>(
+          'autoscaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureFirewallAutoscaleConfigurationResponse.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    firewallPolicy = registerOutput<SubResourceResponse?>('firewallPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hubIPAddresses = registerOutput<HubIPAddressesResponse?>('hubIPAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubIPAddressesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipConfigurations = registerOutput<List<AzureFirewallIPConfigurationResponse>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallIPConfigurationResponse>(guardedValue, (value) => AzureFirewallIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipGroups = registerOutput<List<AzureFirewallIpGroupsResponse>>('ipGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallIpGroupsResponse>(guardedValue, (value) => AzureFirewallIpGroupsResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    firewallPolicy = registerOutput<SubResourceResponse?>(
+      'firewallPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    hubIPAddresses = registerOutput<HubIPAddressesResponse?>(
+      'hubIPAddresses',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubIPAddressesResponse.fromMap),
+    );
+    ipConfigurations =
+        registerOutput<List<AzureFirewallIPConfigurationResponse>?>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    ipGroups = registerOutput<List<AzureFirewallIpGroupsResponse>>(
+      'ipGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AzureFirewallIpGroupsResponse.fromMap,
+        ),
+      ),
+    );
     location = registerOutput<String?>('location');
-    managementIpConfiguration = registerOutput<AzureFirewallIPConfigurationResponse?>('managementIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureFirewallIPConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    natRuleCollections = registerOutput<List<AzureFirewallNatRuleCollectionResponse>?>('natRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallNatRuleCollectionResponse>(guardedValue, (value) => AzureFirewallNatRuleCollectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    networkRuleCollections = registerOutput<List<AzureFirewallNetworkRuleCollectionResponse>?>('networkRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureFirewallNetworkRuleCollectionResponse>(guardedValue, (value) => AzureFirewallNetworkRuleCollectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managementIpConfiguration =
+        registerOutput<AzureFirewallIPConfigurationResponse?>(
+          'managementIpConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureFirewallIPConfigurationResponse.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    natRuleCollections =
+        registerOutput<List<AzureFirewallNatRuleCollectionResponse>?>(
+          'natRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallNatRuleCollectionResponse.fromMap,
+            ),
+          ),
+        );
+    networkRuleCollections =
+        registerOutput<List<AzureFirewallNetworkRuleCollectionResponse>?>(
+          'networkRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureFirewallNetworkRuleCollectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<AzureFirewallSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureFirewallSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<AzureFirewallSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureFirewallSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threatIntelMode = registerOutput<String?>('threatIntelMode');
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

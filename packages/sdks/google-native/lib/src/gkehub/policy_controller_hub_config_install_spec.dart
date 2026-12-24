@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The install_spec represents the intended state specified by the latest request that mutated install_spec in the feature spec, not the lifecycle state of the feature observed by the Hub feature controller that is reported in the feature state.
-enum PolicyControllerHubConfigInstallSpec implements pulumi.PulumiEnum<String> {
+enum PolicyControllerHubConfigInstallSpec(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   installSpecUnspecified("INSTALL_SPEC_UNSPECIFIED"),
   installSpecNotInstalled("INSTALL_SPEC_NOT_INSTALLED"),
   installSpecEnabled("INSTALL_SPEC_ENABLED"),
   installSpecSuspended("INSTALL_SPEC_SUSPENDED"),
   installSpecDetached("INSTALL_SPEC_DETACHED");
 
-  const PolicyControllerHubConfigInstallSpec(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PolicyControllerHubConfigInstallSpec fromValue(String value) {
-    for (final item in PolicyControllerHubConfigInstallSpec.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PolicyControllerHubConfigInstallSpec value: $value');
-  }
+  static PolicyControllerHubConfigInstallSpec fromValue(String value) =>
+      switch (value) {
+        "INSTALL_SPEC_UNSPECIFIED" => .installSpecUnspecified,
+        "INSTALL_SPEC_NOT_INSTALLED" => .installSpecNotInstalled,
+        "INSTALL_SPEC_ENABLED" => .installSpecEnabled,
+        "INSTALL_SPEC_SUSPENDED" => .installSpecSuspended,
+        "INSTALL_SPEC_DETACHED" => .installSpecDetached,
+        _ => throw ArgumentError(
+          'Unknown PolicyControllerHubConfigInstallSpec value: $value',
+        ),
+      };
 }

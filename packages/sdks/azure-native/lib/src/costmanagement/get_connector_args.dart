@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnector.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_connector_args_doc}
-class GetConnectorArgs {
+class const GetConnectorArgs({
   /// Connector Name.
-  final pulumi.Input<String> connectorName;
+  required final pulumi.Input<String> connectorName,
+
   /// Azure Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConnectorArgs].
-  /// [connectorName] Connector Name.
-  /// [resourceGroupName] Azure Resource Group Name.
-  const GetConnectorArgs({
-    required this.connectorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorName': connectorName,
@@ -27,10 +20,16 @@ class GetConnectorArgs {
     };
   }
 
-  factory GetConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectorArgs(
-      connectorName: pulumi.Input.fromValue(map['connectorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorName: pulumi.decodeInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

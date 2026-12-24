@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCatalogTablePartitionIndex {
+class const GetCatalogTablePartitionIndex({
   /// Name of the partition index.
-  final pulumi.Input<String> indexName;
+  required final pulumi.Input<String> indexName,
+
   /// Status of the partition index.
-  final pulumi.Input<String> indexStatus;
+  required final pulumi.Input<String> indexStatus,
+
   /// Keys for the partition index.
-  final pulumi.Input<List<String>> keys;
-
-  /// Creates a new [GetCatalogTablePartitionIndex].
-  /// [indexName] Name of the partition index.
-  /// [indexStatus] Status of the partition index.
-  /// [keys] Keys for the partition index.
-  const GetCatalogTablePartitionIndex({
-    required this.indexName,
-    required this.indexStatus,
-    required this.keys,
-  });
-
+  required final pulumi.Input<List<String>> keys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'indexName': indexName,
@@ -28,11 +20,14 @@ class GetCatalogTablePartitionIndex {
     };
   }
 
-  factory GetCatalogTablePartitionIndex.fromMap(Map<String, dynamic> map) {
-    return GetCatalogTablePartitionIndex(
-      indexName: pulumi.Input.fromValue(map['indexName'] as String),
-      indexStatus: pulumi.Input.fromValue(map['indexStatus'] as String),
-      keys: pulumi.Input.fromValue((map['keys'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexName: pulumi.decodeInput(map['indexName'], pulumi.decodeString),
+      indexStatus: pulumi.decodeInput(map['indexStatus'], pulumi.decodeString),
+      keys: pulumi.decodeInput(
+        map['keys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

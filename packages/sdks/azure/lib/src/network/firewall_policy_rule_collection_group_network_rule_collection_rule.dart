@@ -2,41 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule {
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<List<String>?>? destinationAddresses;
-  final pulumi.Input<List<String>?>? destinationFqdns;
+class const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule({
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<List<String>?>? destinationAddresses,
+  final pulumi.Input<List<String>?>? destinationFqdns,
+
   /// Specifies a list of destination IP groups.
-  final pulumi.Input<List<String>?>? destinationIpGroups;
-  final pulumi.Input<List<String>> destinationPorts;
+  final pulumi.Input<List<String>?>? destinationIpGroups,
+  required final pulumi.Input<List<String>> destinationPorts,
+
   /// The name which should be used for this Firewall Policy Rule Collection Group. Changing this forces a new Firewall Policy Rule Collection Group to be created.
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<String>> protocols;
-  final pulumi.Input<List<String>?>? sourceAddresses;
-  final pulumi.Input<List<String>?>? sourceIpGroups;
-
-  /// Creates a new [FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule].
-  /// [description] Optional.
-  /// [destinationAddresses] Optional.
-  /// [destinationFqdns] Optional.
-  /// [destinationIpGroups] Specifies a list of destination IP groups.
-  /// [destinationPorts] Required.
-  /// [name] The name which should be used for this Firewall Policy Rule Collection Group. Changing this forces a new Firewall Policy Rule Collection Group to be created.
-  /// [protocols] Required.
-  /// [sourceAddresses] Optional.
-  /// [sourceIpGroups] Optional.
-  const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule({
-    this.description,
-    this.destinationAddresses,
-    this.destinationFqdns,
-    this.destinationIpGroups,
-    required this.destinationPorts,
-    required this.name,
-    required this.protocols,
-    this.sourceAddresses,
-    this.sourceIpGroups,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<List<String>> protocols,
+  final pulumi.Input<List<String>?>? sourceAddresses,
+  final pulumi.Input<List<String>?>? sourceIpGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -51,17 +31,41 @@ class FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule {
     };
   }
 
-  factory FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationAddresses: (() { final guardedValue = map['destinationAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationFqdns: (() { final guardedValue = map['destinationFqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationIpGroups: (() { final guardedValue = map['destinationIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationPorts: pulumi.Input.fromValue((map['destinationPorts'] as List).cast<String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      protocols: pulumi.Input.fromValue((map['protocols'] as List).cast<String>()),
-      sourceAddresses: (() { final guardedValue = map['sourceAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceIpGroups: (() { final guardedValue = map['sourceIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destinationAddresses: pulumi.decodeOptionalInput(
+        map['destinationAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationFqdns: pulumi.decodeOptionalInput(
+        map['destinationFqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationIpGroups: pulumi.decodeOptionalInput(
+        map['destinationIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationPorts: pulumi.decodeInput(
+        map['destinationPorts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      protocols: pulumi.decodeInput(
+        map['protocols'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceAddresses: pulumi.decodeOptionalInput(
+        map['sourceAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceIpGroups: pulumi.decodeOptionalInput(
+        map['sourceIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

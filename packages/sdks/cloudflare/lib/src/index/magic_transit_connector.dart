@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_transit_connector_args.dart';
 import 'magic_transit_connector_device.dart';
 import 'magic_transit_connector_state.dart';
@@ -219,6 +220,7 @@ class MagicTransitConnector extends pulumi.CustomResource {
   late final pulumi.Output<MagicTransitConnectorDevice> device;
   late final pulumi.Output<double> interruptWindowDurationHours;
   late final pulumi.Output<double> interruptWindowHourOfDay;
+
   /// License key for the connector. This is only returned on creation and will not be available in subsequent reads.
   late final pulumi.Output<String> licenseKey;
   late final pulumi.Output<String> notes;
@@ -233,17 +235,25 @@ class MagicTransitConnector extends pulumi.CustomResource {
     MagicTransitConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitConnector:MagicTransitConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['licenseKey'],
-        ) {
+         'cloudflare:index/magicTransitConnector:MagicTransitConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['licenseKey'],
+       ) {
     accountId = registerOutput<String>('accountId');
     activated = registerOutput<bool>('activated');
-    device = registerOutput<MagicTransitConnectorDevice>('device', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitConnectorDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    interruptWindowDurationHours = registerOutput<double>('interruptWindowDurationHours');
-    interruptWindowHourOfDay = registerOutput<double>('interruptWindowHourOfDay');
+    device = registerOutput<MagicTransitConnectorDevice>(
+      'device',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitConnectorDevice.fromMap),
+    );
+    interruptWindowDurationHours = registerOutput<double>(
+      'interruptWindowDurationHours',
+    );
+    interruptWindowHourOfDay = registerOutput<double>(
+      'interruptWindowHourOfDay',
+    );
     licenseKey = registerOutput<String>('licenseKey', isSecret: true);
     notes = registerOutput<String>('notes');
     timezone = registerOutput<String>('timezone');
@@ -268,16 +278,24 @@ class MagicTransitConnector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitConnector:MagicTransitConnector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicTransitConnector:MagicTransitConnector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     activated = registerOutput<bool>('activated');
-    device = registerOutput<MagicTransitConnectorDevice>('device', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitConnectorDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    interruptWindowDurationHours = registerOutput<double>('interruptWindowDurationHours');
-    interruptWindowHourOfDay = registerOutput<double>('interruptWindowHourOfDay');
+    device = registerOutput<MagicTransitConnectorDevice>(
+      'device',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitConnectorDevice.fromMap),
+    );
+    interruptWindowDurationHours = registerOutput<double>(
+      'interruptWindowDurationHours',
+    );
+    interruptWindowHourOfDay = registerOutput<double>(
+      'interruptWindowHourOfDay',
+    );
     licenseKey = registerOutput<String>('licenseKey', isSecret: true);
     notes = registerOutput<String>('notes');
     timezone = registerOutput<String>('timezone');
@@ -290,14 +308,22 @@ class MagicTransitConnector extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['licenseKey'],
+        additionalSecretOutputs: const ['licenseKey'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     activated = registerOutput<bool>('activated');
-    device = registerOutput<MagicTransitConnectorDevice>('device', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitConnectorDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    interruptWindowDurationHours = registerOutput<double>('interruptWindowDurationHours');
-    interruptWindowHourOfDay = registerOutput<double>('interruptWindowHourOfDay');
+    device = registerOutput<MagicTransitConnectorDevice>(
+      'device',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitConnectorDevice.fromMap),
+    );
+    interruptWindowDurationHours = registerOutput<double>(
+      'interruptWindowDurationHours',
+    );
+    interruptWindowHourOfDay = registerOutput<double>(
+      'interruptWindowHourOfDay',
+    );
     licenseKey = registerOutput<String>('licenseKey', isSecret: true);
     notes = registerOutput<String>('notes');
     timezone = registerOutput<String>('timezone');

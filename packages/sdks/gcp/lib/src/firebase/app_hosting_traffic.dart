@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_hosting_traffic_args.dart';
 import 'app_hosting_traffic_current.dart';
 import 'app_hosting_traffic_rollout_policy.dart';
@@ -1747,36 +1748,47 @@ import 'app_hosting_traffic_target.dart';
 class AppHostingTraffic extends pulumi.CustomResource {
   /// Id of the backend that this Traffic config applies to
   late final pulumi.Output<String> backend;
+
   /// Time at which the backend was created.
   late final pulumi.Output<String> createTime;
+
   /// Current state of traffic allocation for the backend.
   /// When setting `target`, this field may differ for some time until the desired state is reached.
   /// Structure is documented below.
   late final pulumi.Output<List<AppHostingTrafficCurrent>> currents;
+
   /// Time at which the backend was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Server-computed checksum based on other values; may be sent
   /// on update or delete to ensure operation is done on expected resource.
   late final pulumi.Output<String> etag;
+
   /// The location the Backend that this Traffic config applies to
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the backend traffic config
   /// Format:
   /// `projects/{project}/locations/{locationId}/backends/{backendId}/traffic`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The policy for how builds and rollouts are triggered and rolled out.
   /// Structure is documented below.
   late final pulumi.Output<AppHostingTrafficRolloutPolicy?> rolloutPolicy;
+
   /// Set to manually control the desired traffic for the backend. This will
   /// cause current to eventually match this value. The percentages must add
   /// up to 100.
   /// Structure is documented below.
   late final pulumi.Output<AppHostingTrafficTarget?> target;
+
   /// System-assigned, unique identifier.
   late final pulumi.Output<String> uid;
+
   /// Time at which the backend was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1789,21 +1801,38 @@ class AppHostingTraffic extends pulumi.CustomResource {
     AppHostingTrafficArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appHostingTraffic:AppHostingTraffic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/appHostingTraffic:AppHostingTraffic',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     backend = registerOutput<String>('backend');
     createTime = registerOutput<String>('createTime');
-    currents = registerOutput<List<AppHostingTrafficCurrent>>('currents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingTrafficCurrent>(guardedValue, (value) => AppHostingTrafficCurrent.fromMap((value as Map).cast<String, dynamic>())); });
+    currents = registerOutput<List<AppHostingTrafficCurrent>>(
+      'currents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppHostingTrafficCurrent.fromMap),
+      ),
+    );
     deleteTime = registerOutput<String>('deleteTime');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rolloutPolicy = registerOutput<AppHostingTrafficRolloutPolicy?>('rolloutPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingTrafficRolloutPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<AppHostingTrafficTarget?>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingTrafficTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rolloutPolicy = registerOutput<AppHostingTrafficRolloutPolicy?>(
+      'rolloutPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppHostingTrafficRolloutPolicy.fromMap,
+      ),
+    );
+    target = registerOutput<AppHostingTrafficTarget?>(
+      'target',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingTrafficTarget.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -1827,21 +1856,38 @@ class AppHostingTraffic extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appHostingTraffic:AppHostingTraffic',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appHostingTraffic:AppHostingTraffic',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backend = registerOutput<String>('backend');
     createTime = registerOutput<String>('createTime');
-    currents = registerOutput<List<AppHostingTrafficCurrent>>('currents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingTrafficCurrent>(guardedValue, (value) => AppHostingTrafficCurrent.fromMap((value as Map).cast<String, dynamic>())); });
+    currents = registerOutput<List<AppHostingTrafficCurrent>>(
+      'currents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppHostingTrafficCurrent.fromMap),
+      ),
+    );
     deleteTime = registerOutput<String>('deleteTime');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rolloutPolicy = registerOutput<AppHostingTrafficRolloutPolicy?>('rolloutPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingTrafficRolloutPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<AppHostingTrafficTarget?>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingTrafficTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rolloutPolicy = registerOutput<AppHostingTrafficRolloutPolicy?>(
+      'rolloutPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppHostingTrafficRolloutPolicy.fromMap,
+      ),
+    );
+    target = registerOutput<AppHostingTrafficTarget?>(
+      'target',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingTrafficTarget.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -1857,14 +1903,31 @@ class AppHostingTraffic extends pulumi.CustomResource {
       ) {
     backend = registerOutput<String>('backend');
     createTime = registerOutput<String>('createTime');
-    currents = registerOutput<List<AppHostingTrafficCurrent>>('currents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppHostingTrafficCurrent>(guardedValue, (value) => AppHostingTrafficCurrent.fromMap((value as Map).cast<String, dynamic>())); });
+    currents = registerOutput<List<AppHostingTrafficCurrent>>(
+      'currents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppHostingTrafficCurrent.fromMap),
+      ),
+    );
     deleteTime = registerOutput<String>('deleteTime');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rolloutPolicy = registerOutput<AppHostingTrafficRolloutPolicy?>('rolloutPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingTrafficRolloutPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<AppHostingTrafficTarget?>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppHostingTrafficTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rolloutPolicy = registerOutput<AppHostingTrafficRolloutPolicy?>(
+      'rolloutPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AppHostingTrafficRolloutPolicy.fromMap,
+      ),
+    );
+    target = registerOutput<AppHostingTrafficTarget?>(
+      'target',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppHostingTrafficTarget.fromMap),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

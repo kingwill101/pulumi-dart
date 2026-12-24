@@ -2,50 +2,33 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceRootBlockDevice {
+class const GetInstanceRootBlockDevice({
   /// If the root block device will be deleted on termination.
-  final pulumi.Input<bool> deleteOnTermination;
+  required final pulumi.Input<bool> deleteOnTermination,
+
   /// Physical name of the device.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// If the EBS volume is encrypted.
-  final pulumi.Input<bool> encrypted;
+  required final pulumi.Input<bool> encrypted,
+
   /// `0` If the volume is not a provisioned IOPS image, otherwise the supported IOPS count.
-  final pulumi.Input<int> iops;
-  final pulumi.Input<String> kmsKeyId;
+  required final pulumi.Input<int> iops,
+  required final pulumi.Input<String> kmsKeyId,
+
   /// Map of tags assigned to the Instance.
-  final pulumi.Input<Map<String, String>> tags;
+  required final pulumi.Input<Map<String, String>> tags,
+
   /// Throughput of the volume, in MiB/s.
-  final pulumi.Input<int> throughput;
-  final pulumi.Input<String> volumeId;
+  required final pulumi.Input<int> throughput,
+  required final pulumi.Input<String> volumeId,
+
   /// Size of the volume, in GiB.
-  final pulumi.Input<int> volumeSize;
+  required final pulumi.Input<int> volumeSize,
+
   /// Type of the volume.
-  final pulumi.Input<String> volumeType;
-
-  /// Creates a new [GetInstanceRootBlockDevice].
-  /// [deleteOnTermination] If the root block device will be deleted on termination.
-  /// [deviceName] Physical name of the device.
-  /// [encrypted] If the EBS volume is encrypted.
-  /// [iops] `0` If the volume is not a provisioned IOPS image, otherwise the supported IOPS count.
-  /// [kmsKeyId] Required.
-  /// [tags] Map of tags assigned to the Instance.
-  /// [throughput] Throughput of the volume, in MiB/s.
-  /// [volumeId] Required.
-  /// [volumeSize] Size of the volume, in GiB.
-  /// [volumeType] Type of the volume.
-  const GetInstanceRootBlockDevice({
-    required this.deleteOnTermination,
-    required this.deviceName,
-    required this.encrypted,
-    required this.iops,
-    required this.kmsKeyId,
-    required this.tags,
-    required this.throughput,
-    required this.volumeId,
-    required this.volumeSize,
-    required this.volumeType,
-  });
-
+  required final pulumi.Input<String> volumeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteOnTermination': deleteOnTermination,
@@ -61,18 +44,24 @@ class GetInstanceRootBlockDevice {
     };
   }
 
-  factory GetInstanceRootBlockDevice.fromMap(Map<String, dynamic> map) {
-    return GetInstanceRootBlockDevice(
-      deleteOnTermination: pulumi.Input.fromValue(map['deleteOnTermination'] as bool),
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      encrypted: pulumi.Input.fromValue(map['encrypted'] as bool),
-      iops: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['iops'])),
-      kmsKeyId: pulumi.Input.fromValue(map['kmsKeyId'] as String),
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
-      throughput: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['throughput'])),
-      volumeId: pulumi.Input.fromValue(map['volumeId'] as String),
-      volumeSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['volumeSize'])),
-      volumeType: pulumi.Input.fromValue(map['volumeType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteOnTermination: pulumi.decodeInput(
+        map['deleteOnTermination'],
+        pulumi.decodeBool,
+      ),
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      encrypted: pulumi.decodeInput(map['encrypted'], pulumi.decodeBool),
+      iops: pulumi.decodeInput(map['iops'], pulumi.decodeInt),
+      kmsKeyId: pulumi.decodeInput(map['kmsKeyId'], pulumi.decodeString),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      throughput: pulumi.decodeInput(map['throughput'], pulumi.decodeInt),
+      volumeId: pulumi.decodeInput(map['volumeId'], pulumi.decodeString),
+      volumeSize: pulumi.decodeInput(map['volumeSize'], pulumi.decodeInt),
+      volumeType: pulumi.decodeInput(map['volumeType'], pulumi.decodeString),
     );
   }
 }

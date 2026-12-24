@@ -1,14 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_group_stack_attachment_args.dart';
 
 /// Manages a single membership edge through UpdatePolicyGroup (addStack / removeStack).
 class PolicyGroupStackAttachment extends pulumi.CustomResource {
   /// The name
   late final pulumi.Output<String> name;
+
   /// The organization name
   late final pulumi.Output<String> orgName;
+
   /// The policy group name
   late final pulumi.Output<String> policyGroup;
+
   /// The routing project
   late final pulumi.Output<String> routingProject;
 
@@ -21,11 +25,11 @@ class PolicyGroupStackAttachment extends pulumi.CustomResource {
     PolicyGroupStackAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api:PolicyGroupStackAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:api:PolicyGroupStackAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     orgName = registerOutput<String>('orgName');
     policyGroup = registerOutput<String>('policyGroup');
@@ -41,7 +45,7 @@ class PolicyGroupStackAttachment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgName = registerOutput<String>('orgName');
     policyGroup = registerOutput<String>('policyGroup');
     routingProject = registerOutput<String>('routingProject');

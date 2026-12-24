@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// type of target scope
-enum ScopeType implements pulumi.PulumiEnum<String> {
+enum ScopeType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueResourceGroup("ResourceGroup"),
   valueResource("Resource"),
   valueSubscription("Subscription");
 
-  const ScopeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScopeType fromValue(String value) {
-    for (final item in ScopeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScopeType value: $value');
-  }
+  static ScopeType fromValue(String value) => switch (value) {
+    "ResourceGroup" => .valueResourceGroup,
+    "Resource" => .valueResource,
+    "Subscription" => .valueSubscription,
+    _ => throw ArgumentError('Unknown ScopeType value: $value'),
+  };
 }

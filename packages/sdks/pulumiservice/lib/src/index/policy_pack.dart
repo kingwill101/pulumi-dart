@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_pack_args.dart';
 import 'policy_pack_policy_input.dart';
 
@@ -16,18 +17,25 @@ import 'policy_pack_policy_input.dart';
 class PolicyPack extends pulumi.CustomResource {
   /// Hash of the policy pack source directory. A change to the source replaces the policy pack, even when versionTag is unchanged.
   late final pulumi.Output<String> contentHash;
+
   /// Optional display name. Changing it requires a new versionTag (policy pack versions are immutable in Pulumi Cloud).
   late final pulumi.Output<String?> displayName;
+
   /// Policy pack name (unique within the org).
   late final pulumi.Output<String> name;
+
   /// Organization name.
   late final pulumi.Output<String> organization;
+
   /// Metadata for each policy in the pack.
   late final pulumi.Output<List<PolicyPackPolicyInput>?> policies;
+
   /// Path to the directory containing the policy pack source. The directory is tarballed and uploaded.
   late final pulumi.Output<String> sourcePath;
+
   /// Version number Pulumi Cloud assigned when this version of the policy pack was published.
   late final pulumi.Output<int> version;
+
   /// Semantic version tag (e.g. "1.0.0"). Versions are immutable; change to publish a new version.
   late final pulumi.Output<String> versionTag;
 
@@ -40,16 +48,23 @@ class PolicyPack extends pulumi.CustomResource {
     PolicyPackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:PolicyPack',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:index:PolicyPack',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     contentHash = registerOutput<String>('contentHash');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    policies = registerOutput<List<PolicyPackPolicyInput>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyPackPolicyInput>(guardedValue, (value) => PolicyPackPolicyInput.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<PolicyPackPolicyInput>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PolicyPackPolicyInput.fromMap),
+      ),
+    );
     sourcePath = registerOutput<String>('sourcePath');
     version = registerOutput<int>('version');
     versionTag = registerOutput<String>('versionTag');
@@ -66,9 +81,16 @@ class PolicyPack extends pulumi.CustomResource {
       ) {
     contentHash = registerOutput<String>('contentHash');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
-    policies = registerOutput<List<PolicyPackPolicyInput>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyPackPolicyInput>(guardedValue, (value) => PolicyPackPolicyInput.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<PolicyPackPolicyInput>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PolicyPackPolicyInput.fromMap),
+      ),
+    );
     sourcePath = registerOutput<String>('sourcePath');
     version = registerOutput<int>('version');
     versionTag = registerOutput<String>('versionTag');

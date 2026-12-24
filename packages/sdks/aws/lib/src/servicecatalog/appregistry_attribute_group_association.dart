@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'appregistry_attribute_group_association_args.dart';
 import 'appregistry_attribute_group_association_state.dart';
 
@@ -239,8 +240,10 @@ import 'appregistry_attribute_group_association_state.dart';
 class AppregistryAttributeGroupAssociation extends pulumi.CustomResource {
   /// ID of the application.
   late final pulumi.Output<String> applicationId;
+
   /// ID of the attribute group to associate with the application.
   late final pulumi.Output<String> attributeGroupId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -253,11 +256,11 @@ class AppregistryAttributeGroupAssociation extends pulumi.CustomResource {
     AppregistryAttributeGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/appregistryAttributeGroupAssociation:AppregistryAttributeGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:servicecatalog/appregistryAttributeGroupAssociation:AppregistryAttributeGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     attributeGroupId = registerOutput<String>('attributeGroupId');
     region = registerOutput<String>('region');
@@ -282,11 +285,11 @@ class AppregistryAttributeGroupAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicecatalog/appregistryAttributeGroupAssociation:AppregistryAttributeGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:servicecatalog/appregistryAttributeGroupAssociation:AppregistryAttributeGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     attributeGroupId = registerOutput<String>('attributeGroupId');
     region = registerOutput<String>('region');

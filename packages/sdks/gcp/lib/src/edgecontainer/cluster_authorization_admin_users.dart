@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAuthorizationAdminUsers {
+class const ClusterAuthorizationAdminUsers({
   /// An active Google username.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [ClusterAuthorizationAdminUsers].
-  /// [username] An active Google username.
-  const ClusterAuthorizationAdminUsers({
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': username,
-    };
+    return <String, dynamic>{'username': username};
   }
 
-  factory ClusterAuthorizationAdminUsers.fromMap(Map<String, dynamic> map) {
-    return ClusterAuthorizationAdminUsers(
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

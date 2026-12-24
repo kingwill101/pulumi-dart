@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubnetworks.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_subnetworks_get_subnetworks_args_doc}
-class GetSubnetworksArgs {
+class const GetSubnetworksArgs({
   /// A string filter as defined in the [REST API](https://cloud.google.com/compute/docs/reference/rest/v1/subnetworks/list#query-parameters).
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region this subnetwork has been created in. If
   /// unspecified, this defaults to the region configured in the provider.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetSubnetworksArgs].
-  /// [filter] A string filter as defined in the [REST API](https://cloud.google.com/compute/docs/reference/rest/v1/subnetworks/list#query-parameters).
-  /// [project] The ID of the project in which the resource belongs. If it
-  /// [region] The region this subnetwork has been created in. If
-  const GetSubnetworksArgs({
-    this.filter,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -34,11 +26,11 @@ class GetSubnetworksArgs {
     };
   }
 
-  factory GetSubnetworksArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubnetworksArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'maintenance_window_args.dart';
 import 'maintenance_window_state.dart';
 
@@ -153,30 +154,43 @@ import 'maintenance_window_state.dart';
 class MaintenanceWindow extends pulumi.CustomResource {
   /// Whether targets must be registered with the Maintenance Window before tasks can be defined for those targets.
   late final pulumi.Output<bool?> allowUnassociatedTargets;
+
   /// The number of hours before the end of the Maintenance Window that Systems Manager stops scheduling new tasks for execution.
   late final pulumi.Output<int> cutoff;
+
   /// A description for the maintenance window.
   late final pulumi.Output<String?> description;
+
   /// The duration of the Maintenance Window in hours.
   late final pulumi.Output<int> duration;
+
   /// Whether the maintenance window is enabled. Default: `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Timestamp in [ISO-8601 extended format](https://www.iso.org/iso-8601-date-and-time-format.html) when to no longer run the maintenance window.
   late final pulumi.Output<String?> endDate;
+
   /// The name of the maintenance window.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The schedule of the Maintenance Window in the form of a [cron or rate expression](https://docs.aws.amazon.com/systems-manager/latest/userguide/reference-cron-and-rate-expressions.html).
   late final pulumi.Output<String> schedule;
+
   /// The number of days to wait after the date and time specified by a CRON expression before running the maintenance window. Valid range is `1` to `6`.
   late final pulumi.Output<int?> scheduleOffset;
+
   /// Timezone for schedule in [Internet Assigned Numbers Authority (IANA) Time Zone Database format](https://www.iana.org/time-zones). For example: `America/Los_Angeles`, `etc/UTC`, or `Asia/Seoul`.
   late final pulumi.Output<String?> scheduleTimezone;
+
   /// Timestamp in [ISO-8601 extended format](https://www.iso.org/iso-8601-date-and-time-format.html) when to begin the maintenance window.
   late final pulumi.Output<String?> startDate;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -189,12 +203,14 @@ class MaintenanceWindow extends pulumi.CustomResource {
     MaintenanceWindowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/maintenanceWindow:MaintenanceWindow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    allowUnassociatedTargets = registerOutput<bool?>('allowUnassociatedTargets');
+         'aws:ssm/maintenanceWindow:MaintenanceWindow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    allowUnassociatedTargets = registerOutput<bool?>(
+      'allowUnassociatedTargets',
+    );
     cutoff = registerOutput<int>('cutoff');
     description = registerOutput<String?>('description');
     duration = registerOutput<int>('duration');
@@ -206,8 +222,20 @@ class MaintenanceWindow extends pulumi.CustomResource {
     scheduleOffset = registerOutput<int?>('scheduleOffset');
     scheduleTimezone = registerOutput<String?>('scheduleTimezone');
     startDate = registerOutput<String?>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [MaintenanceWindow] resource's state with the given [name] and [id].
@@ -229,12 +257,14 @@ class MaintenanceWindow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/maintenanceWindow:MaintenanceWindow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowUnassociatedTargets = registerOutput<bool?>('allowUnassociatedTargets');
+         'aws:ssm/maintenanceWindow:MaintenanceWindow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowUnassociatedTargets = registerOutput<bool?>(
+      'allowUnassociatedTargets',
+    );
     cutoff = registerOutput<int>('cutoff');
     description = registerOutput<String?>('description');
     duration = registerOutput<int>('duration');
@@ -246,8 +276,20 @@ class MaintenanceWindow extends pulumi.CustomResource {
     scheduleOffset = registerOutput<int?>('scheduleOffset');
     scheduleTimezone = registerOutput<String?>('scheduleTimezone');
     startDate = registerOutput<String?>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MaintenanceWindow] resource.
@@ -259,19 +301,33 @@ class MaintenanceWindow extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowUnassociatedTargets = registerOutput<bool?>('allowUnassociatedTargets');
+    allowUnassociatedTargets = registerOutput<bool?>(
+      'allowUnassociatedTargets',
+    );
     cutoff = registerOutput<int>('cutoff');
     description = registerOutput<String?>('description');
     duration = registerOutput<int>('duration');
     enabled = registerOutput<bool?>('enabled');
     endDate = registerOutput<String?>('endDate');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     schedule = registerOutput<String>('schedule');
     scheduleOffset = registerOutput<int?>('scheduleOffset');
     scheduleTimezone = registerOutput<String?>('scheduleTimezone');
     startDate = registerOutput<String?>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

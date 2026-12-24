@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attached_database_configuration_args.dart';
 import 'attached_database_configuration_sharing.dart';
 import 'attached_database_configuration_state.dart';
@@ -578,27 +579,37 @@ import 'attached_database_configuration_state.dart';
 class AttachedDatabaseConfiguration extends pulumi.CustomResource {
   /// The list of databases from the `clusterResourceId` which are currently attached to the cluster.
   late final pulumi.Output<List<String>> attachedDatabaseNames;
+
   /// The resource id of the cluster where the databases you would like to attach reside.
   late final pulumi.Output<String> clusterId;
+
   /// Specifies the name of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterName;
   late final pulumi.Output<String> clusterResourceId;
+
   /// The name of the database which you would like to attach, use * if you want to follow all current and future databases. Changing this forces a new resource to be created.
   late final pulumi.Output<String> databaseName;
+
   /// The database name to use for the attached database instead of using the original database name. Relevant only when attaching to a specific database.
   late final pulumi.Output<String?> databaseNameOverride;
+
   /// Adds a prefix to the attached databases name. When following an entire cluster, that prefix would be added to all of the databases original names from leader cluster.
   ///
   /// &gt; **Note:** Exactly one of  `databaseNameOverride` and `databaseNamePrefix` can be specified.
   late final pulumi.Output<String?> databaseNamePrefix;
+
   /// The default principals modification kind. Valid values are: `None` (default), `Replace` and `Union`. Defaults to `None`.
   late final pulumi.Output<String?> defaultPrincipalModificationKind;
+
   /// Specifies the location of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Kusto Attached Database Configuration to create. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the resource group of the Kusto Cluster for which the configuration will be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `sharing` block as defined below.
   late final pulumi.Output<AttachedDatabaseConfigurationSharing?> sharing;
 
@@ -611,23 +622,37 @@ class AttachedDatabaseConfiguration extends pulumi.CustomResource {
     AttachedDatabaseConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:kusto/attachedDatabaseConfiguration:AttachedDatabaseConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    attachedDatabaseNames = registerOutput<List<String>>('attachedDatabaseNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:kusto/attachedDatabaseConfiguration:AttachedDatabaseConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    attachedDatabaseNames = registerOutput<List<String>>(
+      'attachedDatabaseNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterId = registerOutput<String>('clusterId');
     clusterName = registerOutput<String>('clusterName');
     clusterResourceId = registerOutput<String>('clusterResourceId');
     databaseName = registerOutput<String>('databaseName');
     databaseNameOverride = registerOutput<String?>('databaseNameOverride');
     databaseNamePrefix = registerOutput<String?>('databaseNamePrefix');
-    defaultPrincipalModificationKind = registerOutput<String?>('defaultPrincipalModificationKind');
+    defaultPrincipalModificationKind = registerOutput<String?>(
+      'defaultPrincipalModificationKind',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sharing = registerOutput<AttachedDatabaseConfigurationSharing?>('sharing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AttachedDatabaseConfigurationSharing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sharing = registerOutput<AttachedDatabaseConfigurationSharing?>(
+      'sharing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AttachedDatabaseConfigurationSharing.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AttachedDatabaseConfiguration] resource's state with the given [name] and [id].
@@ -649,23 +674,37 @@ class AttachedDatabaseConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:kusto/attachedDatabaseConfiguration:AttachedDatabaseConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attachedDatabaseNames = registerOutput<List<String>>('attachedDatabaseNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:kusto/attachedDatabaseConfiguration:AttachedDatabaseConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attachedDatabaseNames = registerOutput<List<String>>(
+      'attachedDatabaseNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterId = registerOutput<String>('clusterId');
     clusterName = registerOutput<String>('clusterName');
     clusterResourceId = registerOutput<String>('clusterResourceId');
     databaseName = registerOutput<String>('databaseName');
     databaseNameOverride = registerOutput<String?>('databaseNameOverride');
     databaseNamePrefix = registerOutput<String?>('databaseNamePrefix');
-    defaultPrincipalModificationKind = registerOutput<String?>('defaultPrincipalModificationKind');
+    defaultPrincipalModificationKind = registerOutput<String?>(
+      'defaultPrincipalModificationKind',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sharing = registerOutput<AttachedDatabaseConfigurationSharing?>('sharing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AttachedDatabaseConfigurationSharing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sharing = registerOutput<AttachedDatabaseConfigurationSharing?>(
+      'sharing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AttachedDatabaseConfigurationSharing.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AttachedDatabaseConfiguration] resource.
@@ -677,17 +716,31 @@ class AttachedDatabaseConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attachedDatabaseNames = registerOutput<List<String>>('attachedDatabaseNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    attachedDatabaseNames = registerOutput<List<String>>(
+      'attachedDatabaseNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterId = registerOutput<String>('clusterId');
     clusterName = registerOutput<String>('clusterName');
     clusterResourceId = registerOutput<String>('clusterResourceId');
     databaseName = registerOutput<String>('databaseName');
     databaseNameOverride = registerOutput<String?>('databaseNameOverride');
     databaseNamePrefix = registerOutput<String?>('databaseNamePrefix');
-    defaultPrincipalModificationKind = registerOutput<String?>('defaultPrincipalModificationKind');
+    defaultPrincipalModificationKind = registerOutput<String?>(
+      'defaultPrincipalModificationKind',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sharing = registerOutput<AttachedDatabaseConfigurationSharing?>('sharing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AttachedDatabaseConfigurationSharing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sharing = registerOutput<AttachedDatabaseConfigurationSharing?>(
+      'sharing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AttachedDatabaseConfigurationSharing.fromMap,
+      ),
+    );
   }
 }

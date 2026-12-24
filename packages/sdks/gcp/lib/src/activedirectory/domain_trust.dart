@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_trust_args.dart';
 import 'domain_trust_state.dart';
 
@@ -195,24 +196,32 @@ class DomainTrust extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The fully qualified domain name. e.g. mydomain.myorganization.com, with the restrictions
   /// of https://cloud.google.com/managed-microsoft-ad/reference/rest/v1/projects.locations.global.domains.
   late final pulumi.Output<String> domain;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Whether the trusted side has forest/domain wide access or selective access to an approved set of resources.
   late final pulumi.Output<bool?> selectiveAuthentication;
+
   /// The target DNS server IP addresses which can resolve the remote domain involved in the trust.
   late final pulumi.Output<List<String>> targetDnsIpAddresses;
+
   /// The fully qualified target domain name which will be in trust with the current domain.
   late final pulumi.Output<String> targetDomainName;
+
   /// The trust direction, which decides if the current domain is trusted, trusting, or both.
   /// Possible values are: `INBOUND`, `OUTBOUND`, `BIDIRECTIONAL`.
   late final pulumi.Output<String> trustDirection;
+
   /// The trust secret used for the handshake with the target domain. This will not be stored.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> trustHandshakeSecret;
+
   /// The type of trust represented by the trust resource.
   /// Possible values are: `FOREST`, `EXTERNAL`.
   late final pulumi.Output<String> trustType;
@@ -226,20 +235,29 @@ class DomainTrust extends pulumi.CustomResource {
     DomainTrustArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:activedirectory/domainTrust:DomainTrust',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['trustHandshakeSecret'],
-        ) {
+         'gcp:activedirectory/domainTrust:DomainTrust',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['trustHandshakeSecret'],
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');
     project = registerOutput<String>('project');
     selectiveAuthentication = registerOutput<bool?>('selectiveAuthentication');
-    targetDnsIpAddresses = registerOutput<List<String>>('targetDnsIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetDnsIpAddresses = registerOutput<List<String>>(
+      'targetDnsIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     targetDomainName = registerOutput<String>('targetDomainName');
     trustDirection = registerOutput<String>('trustDirection');
-    trustHandshakeSecret = registerOutput<String>('trustHandshakeSecret', isSecret: true);
+    trustHandshakeSecret = registerOutput<String>(
+      'trustHandshakeSecret',
+      isSecret: true,
+    );
     trustType = registerOutput<String>('trustType');
   }
 
@@ -262,19 +280,28 @@ class DomainTrust extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:activedirectory/domainTrust:DomainTrust',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:activedirectory/domainTrust:DomainTrust',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');
     project = registerOutput<String>('project');
     selectiveAuthentication = registerOutput<bool?>('selectiveAuthentication');
-    targetDnsIpAddresses = registerOutput<List<String>>('targetDnsIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetDnsIpAddresses = registerOutput<List<String>>(
+      'targetDnsIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     targetDomainName = registerOutput<String>('targetDomainName');
     trustDirection = registerOutput<String>('trustDirection');
-    trustHandshakeSecret = registerOutput<String>('trustHandshakeSecret', isSecret: true);
+    trustHandshakeSecret = registerOutput<String>(
+      'trustHandshakeSecret',
+      isSecret: true,
+    );
     trustType = registerOutput<String>('trustType');
   }
 
@@ -285,17 +312,26 @@ class DomainTrust extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['trustHandshakeSecret'],
+        additionalSecretOutputs: const ['trustHandshakeSecret'],
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');
     project = registerOutput<String>('project');
     selectiveAuthentication = registerOutput<bool?>('selectiveAuthentication');
-    targetDnsIpAddresses = registerOutput<List<String>>('targetDnsIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    targetDnsIpAddresses = registerOutput<List<String>>(
+      'targetDnsIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     targetDomainName = registerOutput<String>('targetDomainName');
     trustDirection = registerOutput<String>('trustDirection');
-    trustHandshakeSecret = registerOutput<String>('trustHandshakeSecret', isSecret: true);
+    trustHandshakeSecret = registerOutput<String>(
+      'trustHandshakeSecret',
+      isSecret: true,
+    );
     trustType = registerOutput<String>('trustType');
   }
 }

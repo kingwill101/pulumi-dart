@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'expanded_properties_response.dart';
 import 'pim_role_eligibility_schedule_args.dart';
 import 'role_eligibility_schedule_request_properties_response_schedule_info.dart';
@@ -28,42 +29,67 @@ import 'role_eligibility_schedule_request_properties_response_ticket_info.dart';
 class PimRoleEligibilitySchedule extends pulumi.CustomResource {
   /// The approvalId of the role eligibility schedule request.
   late final pulumi.Output<String> approvalId;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'
   late final pulumi.Output<String?> condition;
+
   /// Version of the condition. Currently accepted value is '2.0'
   late final pulumi.Output<String?> conditionVersion;
+
   /// DateTime when role eligibility schedule request was created
   late final pulumi.Output<String> createdOn;
+
   /// Additional properties of principal, scope and role definition
   late final pulumi.Output<ExpandedPropertiesResponse> expandedProperties;
+
   /// Justification for the role eligibility
   late final pulumi.Output<String?> justification;
+
   /// The role eligibility schedule request name.
   late final pulumi.Output<String> name;
+
   /// The principal ID.
   late final pulumi.Output<String> principalId;
+
   /// The principal type of the assigned principal ID.
   late final pulumi.Output<String> principalType;
+
   /// The type of the role assignment schedule request. Eg: SelfActivate, AdminAssign etc
   late final pulumi.Output<String?> requestType;
+
   /// Id of the user who created this request
   late final pulumi.Output<String> requestorId;
+
   /// The role definition ID.
   late final pulumi.Output<String> roleDefinitionId;
+
   /// Schedule info of the role eligibility schedule
-  late final pulumi.Output<RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?> scheduleInfo;
+  late final pulumi.Output<
+    RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?
+  >
+  scheduleInfo;
+
   /// The role eligibility schedule request scope.
   late final pulumi.Output<String> scope;
+
   /// The status of the role eligibility schedule request.
   late final pulumi.Output<String> status;
+
   /// The resultant role eligibility schedule id or the role eligibility schedule id being updated
   late final pulumi.Output<String?> targetRoleEligibilityScheduleId;
+
   /// The role eligibility schedule instance id being updated
   late final pulumi.Output<String?> targetRoleEligibilityScheduleInstanceId;
+
   /// Ticket Info of the role eligibility
-  late final pulumi.Output<RoleEligibilityScheduleRequestPropertiesResponseTicketInfo?> ticketInfo;
+  late final pulumi.Output<
+    RoleEligibilityScheduleRequestPropertiesResponseTicketInfo?
+  >
+  ticketInfo;
+
   /// The role eligibility schedule request type.
   late final pulumi.Output<String> type;
 
@@ -76,17 +102,21 @@ class PimRoleEligibilitySchedule extends pulumi.CustomResource {
     PimRoleEligibilityScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:PimRoleEligibilitySchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:authorization:PimRoleEligibilitySchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     approvalId = registerOutput<String>('approvalId');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     condition = registerOutput<String?>('condition');
     conditionVersion = registerOutput<String?>('conditionVersion');
     createdOn = registerOutput<String>('createdOn');
-    expandedProperties = registerOutput<ExpandedPropertiesResponse>('expandedProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpandedPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expandedProperties = registerOutput<ExpandedPropertiesResponse>(
+      'expandedProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExpandedPropertiesResponse.fromMap),
+    );
     justification = registerOutput<String?>('justification');
     this.name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
@@ -94,12 +124,35 @@ class PimRoleEligibilitySchedule extends pulumi.CustomResource {
     requestType = registerOutput<String?>('requestType');
     requestorId = registerOutput<String>('requestorId');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    scheduleInfo = registerOutput<RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleInfo =
+        registerOutput<
+          RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?
+        >(
+          'scheduleInfo',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo
+                .fromMap,
+          ),
+        );
     scope = registerOutput<String>('scope');
     status = registerOutput<String>('status');
-    targetRoleEligibilityScheduleId = registerOutput<String?>('targetRoleEligibilityScheduleId');
-    targetRoleEligibilityScheduleInstanceId = registerOutput<String?>('targetRoleEligibilityScheduleInstanceId');
-    ticketInfo = registerOutput<RoleEligibilityScheduleRequestPropertiesResponseTicketInfo?>('ticketInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleEligibilityScheduleRequestPropertiesResponseTicketInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetRoleEligibilityScheduleId = registerOutput<String?>(
+      'targetRoleEligibilityScheduleId',
+    );
+    targetRoleEligibilityScheduleInstanceId = registerOutput<String?>(
+      'targetRoleEligibilityScheduleInstanceId',
+    );
+    ticketInfo =
+        registerOutput<
+          RoleEligibilityScheduleRequestPropertiesResponseTicketInfo?
+        >(
+          'ticketInfo',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleEligibilityScheduleRequestPropertiesResponseTicketInfo.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
   }
 
@@ -117,20 +170,47 @@ class PimRoleEligibilitySchedule extends pulumi.CustomResource {
     condition = registerOutput<String?>('condition');
     conditionVersion = registerOutput<String?>('conditionVersion');
     createdOn = registerOutput<String>('createdOn');
-    expandedProperties = registerOutput<ExpandedPropertiesResponse>('expandedProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpandedPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expandedProperties = registerOutput<ExpandedPropertiesResponse>(
+      'expandedProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExpandedPropertiesResponse.fromMap),
+    );
     justification = registerOutput<String?>('justification');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     requestType = registerOutput<String?>('requestType');
     requestorId = registerOutput<String>('requestorId');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    scheduleInfo = registerOutput<RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleInfo =
+        registerOutput<
+          RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo?
+        >(
+          'scheduleInfo',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleEligibilityScheduleRequestPropertiesResponseScheduleInfo
+                .fromMap,
+          ),
+        );
     scope = registerOutput<String>('scope');
     status = registerOutput<String>('status');
-    targetRoleEligibilityScheduleId = registerOutput<String?>('targetRoleEligibilityScheduleId');
-    targetRoleEligibilityScheduleInstanceId = registerOutput<String?>('targetRoleEligibilityScheduleInstanceId');
-    ticketInfo = registerOutput<RoleEligibilityScheduleRequestPropertiesResponseTicketInfo?>('ticketInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleEligibilityScheduleRequestPropertiesResponseTicketInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetRoleEligibilityScheduleId = registerOutput<String?>(
+      'targetRoleEligibilityScheduleId',
+    );
+    targetRoleEligibilityScheduleInstanceId = registerOutput<String?>(
+      'targetRoleEligibilityScheduleInstanceId',
+    );
+    ticketInfo =
+        registerOutput<
+          RoleEligibilityScheduleRequestPropertiesResponseTicketInfo?
+        >(
+          'ticketInfo',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleEligibilityScheduleRequestPropertiesResponseTicketInfo.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
   }
 }

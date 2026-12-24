@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetResourceCollectionTag {
+class const GetResourceCollectionTag({
   /// An AWS tag key that is used to identify the AWS resources that DevOps Guru analyzes.
-  final pulumi.Input<String> appBoundaryKey;
+  required final pulumi.Input<String> appBoundaryKey,
+
   /// Array of tag values.
-  final pulumi.Input<List<String>> tagValues;
-
-  /// Creates a new [GetResourceCollectionTag].
-  /// [appBoundaryKey] An AWS tag key that is used to identify the AWS resources that DevOps Guru analyzes.
-  /// [tagValues] Array of tag values.
-  const GetResourceCollectionTag({
-    required this.appBoundaryKey,
-    required this.tagValues,
-  });
-
+  required final pulumi.Input<List<String>> tagValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appBoundaryKey': appBoundaryKey,
@@ -23,10 +16,16 @@ class GetResourceCollectionTag {
     };
   }
 
-  factory GetResourceCollectionTag.fromMap(Map<String, dynamic> map) {
-    return GetResourceCollectionTag(
-      appBoundaryKey: pulumi.Input.fromValue(map['appBoundaryKey'] as String),
-      tagValues: pulumi.Input.fromValue((map['tagValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appBoundaryKey: pulumi.decodeInput(
+        map['appBoundaryKey'],
+        pulumi.decodeString,
+      ),
+      tagValues: pulumi.decodeInput(
+        map['tagValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

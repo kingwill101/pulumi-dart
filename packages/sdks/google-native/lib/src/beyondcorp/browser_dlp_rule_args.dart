@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_beyondcorp_partnerservices_v1alpha_group.dart';
 import 'google_cloud_beyondcorp_partnerservices_v1alpha_rule_setting.dart';
 
@@ -8,47 +9,62 @@ import 'google_cloud_beyondcorp_partnerservices_v1alpha_rule_setting.dart';
 /// The set of arguments for BrowserDlpRule.
 /// {@endtemplate}
 /// {@macro pulumi_beyondcorp_v1alpha_browser_dlp_rule_args_doc}
-class BrowserDlpRuleArgs {
+class const BrowserDlpRuleArgs({
   /// The group to which this Rule should be applied to.
-  final pulumi.Input<GoogleCloudBeyondcorpPartnerservicesV1alphaGroup> group;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> partnerTenantId;
+  required final pulumi.Input<GoogleCloudBeyondcorpPartnerservicesV1alphaGroup>
+  group,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> partnerTenantId,
+
   /// Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
-  final pulumi.Input<String?>? requestId;
+  final pulumi.Input<String?>? requestId,
+
   /// The policy settings to apply.
-  final pulumi.Input<GoogleCloudBeyondcorpPartnerservicesV1alphaRuleSetting> ruleSetting;
-
-  /// Creates a new [BrowserDlpRuleArgs].
-  /// [group] The group to which this Rule should be applied to.
-  /// [organizationId] Required.
-  /// [partnerTenantId] Required.
-  /// [requestId] Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
-  /// [ruleSetting] The policy settings to apply.
-  const BrowserDlpRuleArgs({
-    required this.group,
-    required this.organizationId,
-    required this.partnerTenantId,
-    this.requestId,
-    required this.ruleSetting,
-  });
-
+  required final pulumi.Input<
+    GoogleCloudBeyondcorpPartnerservicesV1alphaRuleSetting
+  >
+  ruleSetting,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'group': pulumi.Input.mapInputValue<GoogleCloudBeyondcorpPartnerservicesV1alphaGroup, Map<String, dynamic>>(group, (value) => value.toMap()),
+      'group':
+          pulumi.Input.mapInputValue<
+            GoogleCloudBeyondcorpPartnerservicesV1alphaGroup,
+            Map<String, dynamic>
+          >(group, (value) => value.toMap()),
       'organizationId': organizationId,
       'partnerTenantId': partnerTenantId,
       'requestId': ?requestId,
-      'ruleSetting': pulumi.Input.mapInputValue<GoogleCloudBeyondcorpPartnerservicesV1alphaRuleSetting, Map<String, dynamic>>(ruleSetting, (value) => value.toMap()),
+      'ruleSetting':
+          pulumi.Input.mapInputValue<
+            GoogleCloudBeyondcorpPartnerservicesV1alphaRuleSetting,
+            Map<String, dynamic>
+          >(ruleSetting, (value) => value.toMap()),
     };
   }
 
-  factory BrowserDlpRuleArgs.fromMap(Map<String, dynamic> map) {
-    return BrowserDlpRuleArgs(
-      group: pulumi.Input.fromValue(GoogleCloudBeyondcorpPartnerservicesV1alphaGroup.fromMap((map['group']! as Map).cast<String, dynamic>())),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      partnerTenantId: pulumi.Input.fromValue(map['partnerTenantId'] as String),
-      requestId: (() { final guardedValue = map['requestId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleSetting: pulumi.Input.fromValue(GoogleCloudBeyondcorpPartnerservicesV1alphaRuleSetting.fromMap((map['ruleSetting']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      group: pulumi.decodeObjectInput(
+        map['group'],
+        GoogleCloudBeyondcorpPartnerservicesV1alphaGroup.fromMap,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      partnerTenantId: pulumi.decodeInput(
+        map['partnerTenantId'],
+        pulumi.decodeString,
+      ),
+      requestId: pulumi.decodeOptionalInput(
+        map['requestId'],
+        pulumi.decodeString,
+      ),
+      ruleSetting: pulumi.decodeObjectInput(
+        map['ruleSetting'],
+        GoogleCloudBeyondcorpPartnerservicesV1alphaRuleSetting.fromMap,
+      ),
     );
   }
 }

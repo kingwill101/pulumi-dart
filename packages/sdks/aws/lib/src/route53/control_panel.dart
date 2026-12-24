@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_panel_args.dart';
 import 'control_panel_state.dart';
 
@@ -127,20 +128,27 @@ import 'control_panel_state.dart';
 class ControlPanel extends pulumi.CustomResource {
   /// ARN of the control panel.
   late final pulumi.Output<String> arn;
+
   /// ARN of the cluster in which this control panel will reside.
   late final pulumi.Output<String> clusterArn;
+
   /// Whether a control panel is default.
   late final pulumi.Output<bool> defaultControlPanel;
+
   /// Name describing the control panel.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Number routing controls in a control panel.
   late final pulumi.Output<int> routingControlCount;
+
   /// Status of control panel: `PENDING` when it is being created/updated, `PENDING_DELETION` when it is being deleted, and `DEPLOYED` otherwise.
   late final pulumi.Output<String> status;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -153,19 +161,31 @@ class ControlPanel extends pulumi.CustomResource {
     ControlPanelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53recoverycontrol/controlPanel:ControlPanel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:route53recoverycontrol/controlPanel:ControlPanel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     clusterArn = registerOutput<String>('clusterArn');
     defaultControlPanel = registerOutput<bool>('defaultControlPanel');
     this.name = registerOutput<String>('name');
     routingControlCount = registerOutput<int>('routingControlCount');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ControlPanel] resource's state with the given [name] and [id].
@@ -187,19 +207,31 @@ class ControlPanel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53recoverycontrol/controlPanel:ControlPanel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53recoverycontrol/controlPanel:ControlPanel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     clusterArn = registerOutput<String>('clusterArn');
     defaultControlPanel = registerOutput<bool>('defaultControlPanel');
     this.name = registerOutput<String>('name');
     routingControlCount = registerOutput<int>('routingControlCount');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ControlPanel] resource.
@@ -214,10 +246,22 @@ class ControlPanel extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     clusterArn = registerOutput<String>('clusterArn');
     defaultControlPanel = registerOutput<bool>('defaultControlPanel');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     routingControlCount = registerOutput<int>('routingControlCount');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

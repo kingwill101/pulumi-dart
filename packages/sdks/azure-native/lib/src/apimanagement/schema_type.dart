@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schema Type. Immutable.
-enum SchemaType implements pulumi.PulumiEnum<String> {
+enum SchemaType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   xml("xml"),
   json("json");
 
-  const SchemaType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SchemaType fromValue(String value) {
-    for (final item in SchemaType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SchemaType value: $value');
-  }
+  static SchemaType fromValue(String value) => switch (value) {
+    "xml" => .xml,
+    "json" => .json,
+    _ => throw ArgumentError('Unknown SchemaType value: $value'),
+  };
 }

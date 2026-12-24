@@ -1,73 +1,97 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_management_policy_activation_rules.dart';
 import 'role_management_policy_active_assignment_rules.dart';
 import 'role_management_policy_eligible_assignment_rules.dart';
 import 'role_management_policy_notification_rules.dart';
 
 /// Input properties used for looking up and filtering RoleManagementPolicy resources.
-class RoleManagementPolicyState {
+class const RoleManagementPolicyState({
   /// An `activationRules` block as defined below.
-  final pulumi.Input<RoleManagementPolicyActivationRules?>? activationRules;
+  final pulumi.Input<RoleManagementPolicyActivationRules?>? activationRules,
+
   /// An `activeAssignmentRules` block as defined below.
-  final pulumi.Input<RoleManagementPolicyActiveAssignmentRules?>? activeAssignmentRules;
+  final pulumi.Input<RoleManagementPolicyActiveAssignmentRules?>?
+  activeAssignmentRules,
+
   /// (String) The description of this policy.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// An `eligibleAssignmentRules` block as defined below.
-  final pulumi.Input<RoleManagementPolicyEligibleAssignmentRules?>? eligibleAssignmentRules;
+  final pulumi.Input<RoleManagementPolicyEligibleAssignmentRules?>?
+  eligibleAssignmentRules,
+
   /// (String) The name of this policy, which is typically a UUID and may change over time.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A `notificationRules` block as defined below.
-  final pulumi.Input<RoleManagementPolicyNotificationRules?>? notificationRules;
+  final pulumi.Input<RoleManagementPolicyNotificationRules?>? notificationRules,
+
   /// The scoped Role Definition ID of the role for which this policy will apply. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? roleDefinitionId;
+  final pulumi.Input<String?>? roleDefinitionId,
+
   /// The scope to which this Role Management Policy will apply. Can refer to a management group, a subscription, a resource group or a resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? scope;
-
-  /// Creates a new [RoleManagementPolicyState].
-  /// [activationRules] An `activationRules` block as defined below.
-  /// [activeAssignmentRules] An `activeAssignmentRules` block as defined below.
-  /// [description] (String) The description of this policy.
-  /// [eligibleAssignmentRules] An `eligibleAssignmentRules` block as defined below.
-  /// [name] (String) The name of this policy, which is typically a UUID and may change over time.
-  /// [notificationRules] A `notificationRules` block as defined below.
-  /// [roleDefinitionId] The scoped Role Definition ID of the role for which this policy will apply. Changing this forces a new resource to be created.
-  /// [scope] The scope to which this Role Management Policy will apply. Can refer to a management group, a subscription, a resource group or a resource. Changing this forces a new resource to be created.
-  const RoleManagementPolicyState({
-    this.activationRules,
-    this.activeAssignmentRules,
-    this.description,
-    this.eligibleAssignmentRules,
-    this.name,
-    this.notificationRules,
-    this.roleDefinitionId,
-    this.scope,
-  });
-
+  final pulumi.Input<String?>? scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'activationRules': ?pulumi.Input.mapOptionalInputValue<RoleManagementPolicyActivationRules, Map<String, dynamic>>(activationRules, (value) => value.toMap()),
-      'activeAssignmentRules': ?pulumi.Input.mapOptionalInputValue<RoleManagementPolicyActiveAssignmentRules, Map<String, dynamic>>(activeAssignmentRules, (value) => value.toMap()),
+      'activationRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            RoleManagementPolicyActivationRules,
+            Map<String, dynamic>
+          >(activationRules, (value) => value.toMap()),
+      'activeAssignmentRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            RoleManagementPolicyActiveAssignmentRules,
+            Map<String, dynamic>
+          >(activeAssignmentRules, (value) => value.toMap()),
       'description': ?description,
-      'eligibleAssignmentRules': ?pulumi.Input.mapOptionalInputValue<RoleManagementPolicyEligibleAssignmentRules, Map<String, dynamic>>(eligibleAssignmentRules, (value) => value.toMap()),
+      'eligibleAssignmentRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            RoleManagementPolicyEligibleAssignmentRules,
+            Map<String, dynamic>
+          >(eligibleAssignmentRules, (value) => value.toMap()),
       'name': ?name,
-      'notificationRules': ?pulumi.Input.mapOptionalInputValue<RoleManagementPolicyNotificationRules, Map<String, dynamic>>(notificationRules, (value) => value.toMap()),
+      'notificationRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            RoleManagementPolicyNotificationRules,
+            Map<String, dynamic>
+          >(notificationRules, (value) => value.toMap()),
       'roleDefinitionId': ?roleDefinitionId,
       'scope': ?scope,
     };
   }
 
-  factory RoleManagementPolicyState.fromMap(Map<String, dynamic> map) {
-    return RoleManagementPolicyState(
-      activationRules: (() { final guardedValue = map['activationRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      activeAssignmentRules: (() { final guardedValue = map['activeAssignmentRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eligibleAssignmentRules: (() { final guardedValue = map['eligibleAssignmentRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notificationRules: (() { final guardedValue = map['notificationRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      roleDefinitionId: (() { final guardedValue = map['roleDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activationRules: pulumi.decodeOptionalObjectInput(
+        map['activationRules'],
+        RoleManagementPolicyActivationRules.fromMap,
+      ),
+      activeAssignmentRules: pulumi.decodeOptionalObjectInput(
+        map['activeAssignmentRules'],
+        RoleManagementPolicyActiveAssignmentRules.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      eligibleAssignmentRules: pulumi.decodeOptionalObjectInput(
+        map['eligibleAssignmentRules'],
+        RoleManagementPolicyEligibleAssignmentRules.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      notificationRules: pulumi.decodeOptionalObjectInput(
+        map['notificationRules'],
+        RoleManagementPolicyNotificationRules.fromMap,
+      ),
+      roleDefinitionId: pulumi.decodeOptionalInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about a Windows OS.
-class WindowsOsInfo {
+class const WindowsOsInfo({
   /// The state of the Windows OS (i.e. NonSysprepped, SysprepRequested, SysprepApplied).
-  final pulumi.Input<dynamic>? windowsOsState;
-
-  /// Creates a new [WindowsOsInfo].
-  /// [windowsOsState] The state of the Windows OS (i.e. NonSysprepped, SysprepRequested, SysprepApplied).
-  const WindowsOsInfo({
-    this.windowsOsState,
-  });
-
+  final pulumi.Input<dynamic>? windowsOsState,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'windowsOsState': ?windowsOsState,
-    };
+    return <String, dynamic>{'windowsOsState': ?windowsOsState};
   }
 
-  factory WindowsOsInfo.fromMap(Map<String, dynamic> map) {
-    return WindowsOsInfo(
-      windowsOsState: (() { final guardedValue = map['windowsOsState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      windowsOsState: pulumi.decodeOptionalInput(
+        map['windowsOsState'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowEndpoint Authentication SystemAssignedManagedIdentity properties
-class DataflowEndpointAuthenticationSystemAssignedManagedIdentityResponse {
+class const DataflowEndpointAuthenticationSystemAssignedManagedIdentityResponse({
   /// Audience of the service to authenticate against. Optional; defaults to the audience for Service host configuration.
-  final pulumi.Input<String?>? audience;
-
-  /// Creates a new [DataflowEndpointAuthenticationSystemAssignedManagedIdentityResponse].
-  /// [audience] Audience of the service to authenticate against. Optional; defaults to the audience for Service host configuration.
-  const DataflowEndpointAuthenticationSystemAssignedManagedIdentityResponse({
-    this.audience,
-  });
-
+  final pulumi.Input<String?>? audience,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'audience': ?audience,
-    };
+    return <String, dynamic>{'audience': ?audience};
   }
 
-  factory DataflowEndpointAuthenticationSystemAssignedManagedIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointAuthenticationSystemAssignedManagedIdentityResponse(
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

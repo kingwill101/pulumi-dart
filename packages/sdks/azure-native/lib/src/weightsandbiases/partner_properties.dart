@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Partner's specific Properties
-class PartnerProperties {
+class const PartnerProperties({
   /// The region of the instance
-  final pulumi.Input<dynamic> region;
+  required final pulumi.Input<dynamic> region,
+
   /// The subdomain of the instance
-  final pulumi.Input<String> subdomain;
-
-  /// Creates a new [PartnerProperties].
-  /// [region] The region of the instance
-  /// [subdomain] The subdomain of the instance
-  const PartnerProperties({
-    required this.region,
-    required this.subdomain,
-  });
-
+  required final pulumi.Input<String> subdomain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': region,
-      'subdomain': subdomain,
-    };
+    return <String, dynamic>{'region': region, 'subdomain': subdomain};
   }
 
-  factory PartnerProperties.fromMap(Map<String, dynamic> map) {
-    return PartnerProperties(
-      region: pulumi.Input.fromValue(map['region']),
-      subdomain: pulumi.Input.fromValue(map['subdomain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeInput(map['region'], (value) => value),
+      subdomain: pulumi.decodeInput(map['subdomain'], pulumi.decodeString),
     );
   }
 }

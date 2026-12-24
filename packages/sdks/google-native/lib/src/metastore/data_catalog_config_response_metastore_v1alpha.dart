@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies how metastore metadata should be integrated with the Data Catalog service.
-class DataCatalogConfigResponseMetastoreV1alpha {
+class const DataCatalogConfigResponseMetastoreV1alpha({
   /// Optional. Defines whether the metastore metadata should be synced to Data Catalog. The default value is to disable syncing metastore metadata to Data Catalog.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [DataCatalogConfigResponseMetastoreV1alpha].
-  /// [enabled] Optional. Defines whether the metastore metadata should be synced to Data Catalog. The default value is to disable syncing metastore metadata to Data Catalog.
-  const DataCatalogConfigResponseMetastoreV1alpha({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory DataCatalogConfigResponseMetastoreV1alpha.fromMap(Map<String, dynamic> map) {
-    return DataCatalogConfigResponseMetastoreV1alpha(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

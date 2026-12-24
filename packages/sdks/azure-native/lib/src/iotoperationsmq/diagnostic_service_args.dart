@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_image.dart';
 import 'extended_location_property.dart';
 
@@ -11,30 +12,43 @@ import 'extended_location_property.dart';
 class DiagnosticServiceArgs {
   /// The frequency at which the data will be exported.
   final pulumi.Input<int?>? dataExportFrequencySeconds;
+
   /// Name of MQ diagnostic resource
   final pulumi.Input<String?>? diagnosticServiceName;
+
   /// Extended Location
   final pulumi.Input<ExtendedLocationProperty> extendedLocation;
+
   /// The details of Diagnostic Service Docker Image.
   final pulumi.Input<ContainerImage> image;
+
   /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
+
   /// The format for the logs generated.
   final pulumi.Input<String?>? logFormat;
+
   /// The format for the logs generated.
   final pulumi.Input<String?>? logLevel;
+
   /// The maximum data stored in MiB.
   final pulumi.Input<double?>? maxDataStorageSize;
+
   /// The port at which metrics is exposed.
   final pulumi.Input<int?>? metricsPort;
+
   /// Name of MQ resource
   final pulumi.Input<String> mqName;
+
   /// The destination to collect traces. Diagnostic service will push traces to this endpoint
   final pulumi.Input<String?>? openTelemetryTracesCollectorAddr;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Metric inactivity timeout.
   final pulumi.Input<int?>? staleDataTimeoutSeconds;
+
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -53,7 +67,7 @@ class DiagnosticServiceArgs {
   /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [staleDataTimeoutSeconds] Metric inactivity timeout.
   /// [tags] Resource tags.
-  DiagnosticServiceArgs({
+  new({
     pulumi.Input<int?>? dataExportFrequencySeconds,
     this.diagnosticServiceName,
     required this.extendedLocation,
@@ -68,14 +82,28 @@ class DiagnosticServiceArgs {
     required this.resourceGroupName,
     pulumi.Input<int?>? staleDataTimeoutSeconds,
     this.tags,
-  }) : dataExportFrequencySeconds = dataExportFrequencySeconds ?? pulumi.Input.fromValue(10), logFormat = logFormat ?? pulumi.Input.fromValue('json'), logLevel = logLevel ?? pulumi.Input.fromValue('info'), maxDataStorageSize = maxDataStorageSize ?? pulumi.Input.fromValue(16), metricsPort = metricsPort ?? pulumi.Input.fromValue(9600), staleDataTimeoutSeconds = staleDataTimeoutSeconds ?? pulumi.Input.fromValue(600);
+  }) : dataExportFrequencySeconds =
+           dataExportFrequencySeconds ?? pulumi.Input.fromValue(10),
+       logFormat = logFormat ?? pulumi.Input.fromValue('json'),
+       logLevel = logLevel ?? pulumi.Input.fromValue('info'),
+       maxDataStorageSize = maxDataStorageSize ?? pulumi.Input.fromValue(16),
+       metricsPort = metricsPort ?? pulumi.Input.fromValue(9600),
+       staleDataTimeoutSeconds =
+           staleDataTimeoutSeconds ?? pulumi.Input.fromValue(600);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataExportFrequencySeconds': ?dataExportFrequencySeconds,
       'diagnosticServiceName': ?diagnosticServiceName,
-      'extendedLocation': pulumi.Input.mapInputValue<ExtendedLocationProperty, Map<String, dynamic>>(extendedLocation, (value) => value.toMap()),
-      'image': pulumi.Input.mapInputValue<ContainerImage, Map<String, dynamic>>(image, (value) => value.toMap()),
+      'extendedLocation':
+          pulumi.Input.mapInputValue<
+            ExtendedLocationProperty,
+            Map<String, dynamic>
+          >(extendedLocation, (value) => value.toMap()),
+      'image': pulumi.Input.mapInputValue<ContainerImage, Map<String, dynamic>>(
+        image,
+        (value) => value.toMap(),
+      ),
       'location': ?location,
       'logFormat': ?logFormat,
       'logLevel': ?logLevel,
@@ -89,22 +117,58 @@ class DiagnosticServiceArgs {
     };
   }
 
-  factory DiagnosticServiceArgs.fromMap(Map<String, dynamic> map) {
-    return DiagnosticServiceArgs(
-      dataExportFrequencySeconds: (() { final guardedValue = map['dataExportFrequencySeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      diagnosticServiceName: (() { final guardedValue = map['diagnosticServiceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extendedLocation: pulumi.Input.fromValue(ExtendedLocationProperty.fromMap((map['extendedLocation']! as Map).cast<String, dynamic>())),
-      image: pulumi.Input.fromValue(ContainerImage.fromMap((map['image']! as Map).cast<String, dynamic>())),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logFormat: (() { final guardedValue = map['logFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logLevel: (() { final guardedValue = map['logLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxDataStorageSize: (() { final guardedValue = map['maxDataStorageSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      metricsPort: (() { final guardedValue = map['metricsPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      mqName: pulumi.Input.fromValue(map['mqName'] as String),
-      openTelemetryTracesCollectorAddr: (() { final guardedValue = map['openTelemetryTracesCollectorAddr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      staleDataTimeoutSeconds: (() { final guardedValue = map['staleDataTimeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataExportFrequencySeconds: pulumi.decodeOptionalInput(
+        map['dataExportFrequencySeconds'],
+        pulumi.decodeInt,
+      ),
+      diagnosticServiceName: pulumi.decodeOptionalInput(
+        map['diagnosticServiceName'],
+        pulumi.decodeString,
+      ),
+      extendedLocation: pulumi.decodeObjectInput(
+        map['extendedLocation'],
+        ExtendedLocationProperty.fromMap,
+      ),
+      image: pulumi.decodeObjectInput(map['image'], ContainerImage.fromMap),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      logFormat: pulumi.decodeOptionalInput(
+        map['logFormat'],
+        pulumi.decodeString,
+      ),
+      logLevel: pulumi.decodeOptionalInput(
+        map['logLevel'],
+        pulumi.decodeString,
+      ),
+      maxDataStorageSize: pulumi.decodeOptionalInput(
+        map['maxDataStorageSize'],
+        pulumi.decodeNumber,
+      ),
+      metricsPort: pulumi.decodeOptionalInput(
+        map['metricsPort'],
+        pulumi.decodeInt,
+      ),
+      mqName: pulumi.decodeInput(map['mqName'], pulumi.decodeString),
+      openTelemetryTracesCollectorAddr: pulumi.decodeOptionalInput(
+        map['openTelemetryTracesCollectorAddr'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      staleDataTimeoutSeconds: pulumi.decodeOptionalInput(
+        map['staleDataTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessKeys.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_access_keys_get_access_keys_args_doc}
-class GetAccessKeysArgs {
+class const GetAccessKeysArgs({
   /// Name of the IAM user associated with the access keys.
-  final pulumi.Input<String> user;
-
-  /// Creates a new [GetAccessKeysArgs].
-  /// [user] Name of the IAM user associated with the access keys.
-  const GetAccessKeysArgs({
-    required this.user,
-  });
-
+  required final pulumi.Input<String> user,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'user': user,
-    };
+    return <String, dynamic>{'user': user};
   }
 
-  factory GetAccessKeysArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessKeysArgs(
-      user: pulumi.Input.fromValue(map['user'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(user: pulumi.decodeInput(map['user'], pulumi.decodeString));
   }
 }

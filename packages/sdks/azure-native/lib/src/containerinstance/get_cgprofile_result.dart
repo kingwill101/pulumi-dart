@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'confidential_compute_properties_response.dart';
 import 'container_group_diagnostics_response.dart';
 import 'container_response.dart';
@@ -14,134 +15,130 @@ import 'system_data_response.dart';
 import 'volume_response.dart';
 
 /// Result data returned by getCGProfile.
-class GetCGProfileResult {
+class const GetCGProfileResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The properties for confidential container group
-  final ConfidentialComputePropertiesResponse? confidentialComputeProperties;
+  final ConfidentialComputePropertiesResponse? confidentialComputeProperties,
+
   /// The containers within the container group.
-  final List<ContainerResponse>? containers;
+  final List<ContainerResponse>? containers,
+
   /// The diagnostic information for a container group.
-  final ContainerGroupDiagnosticsResponse? diagnostics;
+  final ContainerGroupDiagnosticsResponse? diagnostics,
+
   /// The encryption properties for a container group.
-  final EncryptionPropertiesResponse? encryptionProperties;
+  final EncryptionPropertiesResponse? encryptionProperties,
+
   /// extensions used by virtual kubelet
-  final List<DeploymentExtensionSpecResponse>? extensions;
+  final List<DeploymentExtensionSpecResponse>? extensions,
+
   /// The resource id.
-  final String? id;
+  final String? id,
+
   /// The image registry credentials by which the container group is created from.
-  final List<ImageRegistryCredentialResponse>? imageRegistryCredentials;
+  final List<ImageRegistryCredentialResponse>? imageRegistryCredentials,
+
   /// The init containers for a container group.
-  final List<InitContainerDefinitionResponse>? initContainers;
+  final List<InitContainerDefinitionResponse>? initContainers,
+
   /// The IP address type of the container group.
-  final IpAddressResponse? ipAddress;
+  final IpAddressResponse? ipAddress,
+
   /// The resource location.
-  final String? location;
+  final String? location,
+
   /// The resource name.
-  final String? name;
+  final String? name,
+
   /// The operating system type required by the containers in the container group.
-  final String? osType;
+  final String? osType,
+
   /// The priority of the container group.
-  final String? priority;
+  final String? priority,
+
   /// Registered revisions are calculated at request time based off the records in the table logs.
-  final List<int>? registeredRevisions;
+  final List<int>? registeredRevisions,
+
   /// Restart policy for all containers within the container group.
   /// - `Always` Always restart
   /// - `OnFailure` Restart on failure
   /// - `Never` Never restart
-  final String? restartPolicy;
+  final String? restartPolicy,
+
   /// Container group profile current revision number
-  final int? revision;
+  final int? revision,
+
   /// The container security properties.
-  final SecurityContextDefinitionResponse? securityContext;
+  final SecurityContextDefinitionResponse? securityContext,
+
   /// Shutdown grace period for containers in a container group.
-  final String? shutdownGracePeriod;
+  final String? shutdownGracePeriod,
+
   /// The SKU for a container group.
-  final String? sku;
+  final String? sku,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Post completion time to live for containers of a CG
-  final String? timeToLive;
+  final String? timeToLive,
+
   /// The resource type.
-  final String? type;
+  final String? type,
+
   /// Gets or sets Krypton use property.
-  final bool? useKrypton;
+  final bool? useKrypton,
+
   /// The list of volumes that can be mounted by containers in this container group.
-  final List<VolumeResponse>? volumes;
+  final List<VolumeResponse>? volumes,
+
   /// The zones for the container group.
-  final List<String>? zones;
-
-  /// Creates a new [GetCGProfileResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [confidentialComputeProperties] The properties for confidential container group
-  /// [containers] The containers within the container group.
-  /// [diagnostics] The diagnostic information for a container group.
-  /// [encryptionProperties] The encryption properties for a container group.
-  /// [extensions] extensions used by virtual kubelet
-  /// [id] The resource id.
-  /// [imageRegistryCredentials] The image registry credentials by which the container group is created from.
-  /// [initContainers] The init containers for a container group.
-  /// [ipAddress] The IP address type of the container group.
-  /// [location] The resource location.
-  /// [name] The resource name.
-  /// [osType] The operating system type required by the containers in the container group.
-  /// [priority] The priority of the container group.
-  /// [registeredRevisions] Registered revisions are calculated at request time based off the records in the table logs.
-  /// [restartPolicy] Restart policy for all containers within the container group.
-  /// [revision] Container group profile current revision number
-  /// [securityContext] The container security properties.
-  /// [shutdownGracePeriod] Shutdown grace period for containers in a container group.
-  /// [sku] The SKU for a container group.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [tags] The resource tags.
-  /// [timeToLive] Post completion time to live for containers of a CG
-  /// [type] The resource type.
-  /// [useKrypton] Gets or sets Krypton use property.
-  /// [volumes] The list of volumes that can be mounted by containers in this container group.
-  /// [zones] The zones for the container group.
-  const GetCGProfileResult({
-    this.azureApiVersion,
-    this.confidentialComputeProperties,
-    this.containers,
-    this.diagnostics,
-    this.encryptionProperties,
-    this.extensions,
-    this.id,
-    this.imageRegistryCredentials,
-    this.initContainers,
-    this.ipAddress,
-    this.location,
-    this.name,
-    this.osType,
-    this.priority,
-    this.registeredRevisions,
-    this.restartPolicy,
-    this.revision,
-    this.securityContext,
-    this.shutdownGracePeriod,
-    this.sku,
-    this.systemData,
-    this.tags,
-    this.timeToLive,
-    this.type,
-    this.useKrypton,
-    this.volumes,
-    this.zones,
-  });
-
+  final List<String>? zones,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'confidentialComputeProperties': ?confidentialComputeProperties?.toMap(),
-      'containers': ?(() { final guardedValue = containers; if (guardedValue == null) return null; return pulumi.Input.encodeList<ContainerResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'containers': ?switch (containers) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ContainerResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'diagnostics': ?diagnostics?.toMap(),
       'encryptionProperties': ?encryptionProperties?.toMap(),
-      'extensions': ?(() { final guardedValue = extensions; if (guardedValue == null) return null; return pulumi.Input.encodeList<DeploymentExtensionSpecResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'extensions': ?switch (extensions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            DeploymentExtensionSpecResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
-      'imageRegistryCredentials': ?(() { final guardedValue = imageRegistryCredentials; if (guardedValue == null) return null; return pulumi.Input.encodeList<ImageRegistryCredentialResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'initContainers': ?(() { final guardedValue = initContainers; if (guardedValue == null) return null; return pulumi.Input.encodeList<InitContainerDefinitionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'imageRegistryCredentials': ?switch (imageRegistryCredentials) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ImageRegistryCredentialResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'initContainers': ?switch (initContainers) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            InitContainerDefinitionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'ipAddress': ?ipAddress?.toMap(),
       'location': ?location,
       'name': ?name,
@@ -158,40 +155,107 @@ class GetCGProfileResult {
       'timeToLive': ?timeToLive,
       'type': ?type,
       'useKrypton': ?useKrypton,
-      'volumes': ?(() { final guardedValue = volumes; if (guardedValue == null) return null; return pulumi.Input.encodeList<VolumeResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'volumes': ?switch (volumes) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<VolumeResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'zones': ?zones,
     };
   }
 
-  factory GetCGProfileResult.fromMap(Map<String, dynamic> map) {
-    return GetCGProfileResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      confidentialComputeProperties: (() { final guardedValue = map['confidentialComputeProperties']; if (guardedValue == null) return null; return ConfidentialComputePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      containers: (() { final guardedValue = map['containers']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerResponse>(guardedValue, (value) => ContainerResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      diagnostics: (() { final guardedValue = map['diagnostics']; if (guardedValue == null) return null; return ContainerGroupDiagnosticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      encryptionProperties: (() { final guardedValue = map['encryptionProperties']; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      extensions: (() { final guardedValue = map['extensions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeploymentExtensionSpecResponse>(guardedValue, (value) => DeploymentExtensionSpecResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      imageRegistryCredentials: (() { final guardedValue = map['imageRegistryCredentials']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageRegistryCredentialResponse>(guardedValue, (value) => ImageRegistryCredentialResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      initContainers: (() { final guardedValue = map['initContainers']; if (guardedValue == null) return null; return pulumi.Input.decodeList<InitContainerDefinitionResponse>(guardedValue, (value) => InitContainerDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return IpAddressResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      registeredRevisions: (() { final guardedValue = map['registeredRevisions']; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); })(),
-      restartPolicy: (() { final guardedValue = map['restartPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      securityContext: (() { final guardedValue = map['securityContext']; if (guardedValue == null) return null; return SecurityContextDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      shutdownGracePeriod: (() { final guardedValue = map['shutdownGracePeriod']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      timeToLive: (() { final guardedValue = map['timeToLive']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      useKrypton: (() { final guardedValue = map['useKrypton']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      volumes: (() { final guardedValue = map['volumes']; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeResponse>(guardedValue, (value) => VolumeResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      zones: (() { final guardedValue = map['zones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      confidentialComputeProperties: pulumi.decodeNullableObject(
+        map['confidentialComputeProperties'],
+        ConfidentialComputePropertiesResponse.fromMap,
+      ),
+      containers: pulumi.decodeOptional(
+        map['containers'],
+        (value) => pulumi.decodeObjectList(value, ContainerResponse.fromMap),
+      ),
+      diagnostics: pulumi.decodeNullableObject(
+        map['diagnostics'],
+        ContainerGroupDiagnosticsResponse.fromMap,
+      ),
+      encryptionProperties: pulumi.decodeNullableObject(
+        map['encryptionProperties'],
+        EncryptionPropertiesResponse.fromMap,
+      ),
+      extensions: pulumi.decodeOptional(
+        map['extensions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DeploymentExtensionSpecResponse.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      imageRegistryCredentials: pulumi.decodeOptional(
+        map['imageRegistryCredentials'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ImageRegistryCredentialResponse.fromMap,
+        ),
+      ),
+      initContainers: pulumi.decodeOptional(
+        map['initContainers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          InitContainerDefinitionResponse.fromMap,
+        ),
+      ),
+      ipAddress: pulumi.decodeNullableObject(
+        map['ipAddress'],
+        IpAddressResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      osType: pulumi.decodeOptional(map['osType'], pulumi.decodeString),
+      priority: pulumi.decodeOptional(map['priority'], pulumi.decodeString),
+      registeredRevisions: pulumi.decodeOptional(
+        map['registeredRevisions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      restartPolicy: pulumi.decodeOptional(
+        map['restartPolicy'],
+        pulumi.decodeString,
+      ),
+      revision: pulumi.decodeOptional(map['revision'], pulumi.decodeInt),
+      securityContext: pulumi.decodeNullableObject(
+        map['securityContext'],
+        SecurityContextDefinitionResponse.fromMap,
+      ),
+      shutdownGracePeriod: pulumi.decodeOptional(
+        map['shutdownGracePeriod'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptional(map['sku'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeToLive: pulumi.decodeOptional(map['timeToLive'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      useKrypton: pulumi.decodeOptional(map['useKrypton'], pulumi.decodeBool),
+      volumes: pulumi.decodeOptional(
+        map['volumes'],
+        (value) => pulumi.decodeObjectList(value, VolumeResponse.fromMap),
+      ),
+      zones: pulumi.decodeOptional(
+        map['zones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

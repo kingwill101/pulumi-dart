@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_policy_set_args.dart';
 import 'zero_trust_cws_policy_set_policy.dart';
 import 'zero_trust_cws_policy_set_state.dart';
@@ -212,16 +213,22 @@ class ZeroTrustCwsPolicySet extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Optional free-form description.
   late final pulumi.Output<String?> description;
+
   /// Workload IDs that exclude matching requests. Exclusions take precedence.
   late final pulumi.Output<List<String>> excludeWorkloadIds;
+
   /// Workload IDs that include matching requests. Empty or omitted includes all requests before exclusions.
   late final pulumi.Output<List<String>> includeWorkloadIds;
+
   /// Name of the policy set
   late final pulumi.Output<String> name;
+
   /// Policies to include with per-membership enforcement mode
   late final pulumi.Output<List<ZeroTrustCwsPolicySetPolicy>> policies;
+
   /// Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<String> updatedAt;
@@ -235,19 +242,44 @@ class ZeroTrustCwsPolicySet extends pulumi.CustomResource {
     ZeroTrustCwsPolicySetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsPolicySet:ZeroTrustCwsPolicySet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsPolicySet:ZeroTrustCwsPolicySet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    excludeWorkloadIds = registerOutput<List<String>>('excludeWorkloadIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    includeWorkloadIds = registerOutput<List<String>>('includeWorkloadIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludeWorkloadIds = registerOutput<List<String>>(
+      'excludeWorkloadIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    includeWorkloadIds = registerOutput<List<String>>(
+      'includeWorkloadIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    policies = registerOutput<List<ZeroTrustCwsPolicySetPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCwsPolicySetPolicy>(guardedValue, (value) => ZeroTrustCwsPolicySetPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    policies = registerOutput<List<ZeroTrustCwsPolicySetPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCwsPolicySetPolicy.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -270,19 +302,44 @@ class ZeroTrustCwsPolicySet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsPolicySet:ZeroTrustCwsPolicySet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsPolicySet:ZeroTrustCwsPolicySet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    excludeWorkloadIds = registerOutput<List<String>>('excludeWorkloadIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    includeWorkloadIds = registerOutput<List<String>>('includeWorkloadIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludeWorkloadIds = registerOutput<List<String>>(
+      'excludeWorkloadIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    includeWorkloadIds = registerOutput<List<String>>(
+      'includeWorkloadIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    policies = registerOutput<List<ZeroTrustCwsPolicySetPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCwsPolicySetPolicy>(guardedValue, (value) => ZeroTrustCwsPolicySetPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    policies = registerOutput<List<ZeroTrustCwsPolicySetPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCwsPolicySetPolicy.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -298,11 +355,36 @@ class ZeroTrustCwsPolicySet extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    excludeWorkloadIds = registerOutput<List<String>>('excludeWorkloadIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    includeWorkloadIds = registerOutput<List<String>>('includeWorkloadIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    policies = registerOutput<List<ZeroTrustCwsPolicySetPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCwsPolicySetPolicy>(guardedValue, (value) => ZeroTrustCwsPolicySetPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    excludeWorkloadIds = registerOutput<List<String>>(
+      'excludeWorkloadIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    includeWorkloadIds = registerOutput<List<String>>(
+      'includeWorkloadIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    policies = registerOutput<List<ZeroTrustCwsPolicySetPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCwsPolicySetPolicy.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

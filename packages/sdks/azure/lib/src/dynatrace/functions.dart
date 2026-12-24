@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_monitor_args.dart';
 import 'get_monitor_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetMonitorResult> getMonitorOutput(
   GetMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dynatrace/getMonitor:getMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dynatrace/getMonitor:getMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitorResult.fromMap);
 }

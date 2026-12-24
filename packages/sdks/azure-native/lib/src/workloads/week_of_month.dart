@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WeekOfMonth implements pulumi.PulumiEnum<String> {
+enum WeekOfMonth(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFirst("First"),
   valueSecond("Second"),
   valueThird("Third"),
@@ -8,16 +9,13 @@ enum WeekOfMonth implements pulumi.PulumiEnum<String> {
   valueLast("Last"),
   valueInvalid("Invalid");
 
-  const WeekOfMonth(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WeekOfMonth fromValue(String value) {
-    for (final item in WeekOfMonth.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WeekOfMonth value: $value');
-  }
+  static WeekOfMonth fromValue(String value) => switch (value) {
+    "First" => .valueFirst,
+    "Second" => .valueSecond,
+    "Third" => .valueThird,
+    "Fourth" => .valueFourth,
+    "Last" => .valueLast,
+    "Invalid" => .valueInvalid,
+    _ => throw ArgumentError('Unknown WeekOfMonth value: $value'),
+  };
 }

@@ -6,47 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for MasterSitesController.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_master_sites_controller_args_doc}
-class MasterSitesControllerArgs {
+class const MasterSitesControllerArgs({
   /// Gets or sets a value indicating whether multiple sites per site type are
   /// allowed.
-  final pulumi.Input<bool?>? allowMultipleSites;
+  final pulumi.Input<bool?>? allowMultipleSites,
+
   /// Gets or sets a value for customer storage account ARM id.
-  final pulumi.Input<String?>? customerStorageAccountArmId;
+  final pulumi.Input<String?>? customerStorageAccountArmId,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Gets or sets the state of public network access.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String?>? siteName;
+  final pulumi.Input<String?>? siteName,
+
   /// Gets or sets the sites that are a part of Master Site.
   /// The key
   /// should contain the Site ARM name.
-  final pulumi.Input<List<String>?>? sites;
+  final pulumi.Input<List<String>?>? sites,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [MasterSitesControllerArgs].
-  /// [allowMultipleSites] Gets or sets a value indicating whether multiple sites per site type are
-  /// [customerStorageAccountArmId] Gets or sets a value for customer storage account ARM id.
-  /// [location] The geo-location where the resource lives
-  /// [publicNetworkAccess] Gets or sets the state of public network access.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  /// [sites] Gets or sets the sites that are a part of Master Site.
-  /// [tags] Resource tags.
-  const MasterSitesControllerArgs({
-    this.allowMultipleSites,
-    this.customerStorageAccountArmId,
-    this.location,
-    this.publicNetworkAccess,
-    required this.resourceGroupName,
-    this.siteName,
-    this.sites,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowMultipleSites': ?allowMultipleSites,
@@ -60,16 +47,40 @@ class MasterSitesControllerArgs {
     };
   }
 
-  factory MasterSitesControllerArgs.fromMap(Map<String, dynamic> map) {
-    return MasterSitesControllerArgs(
-      allowMultipleSites: (() { final guardedValue = map['allowMultipleSites']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      customerStorageAccountArmId: (() { final guardedValue = map['customerStorageAccountArmId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: (() { final guardedValue = map['siteName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sites: (() { final guardedValue = map['sites']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowMultipleSites: pulumi.decodeOptionalInput(
+        map['allowMultipleSites'],
+        pulumi.decodeBool,
+      ),
+      customerStorageAccountArmId: pulumi.decodeOptionalInput(
+        map['customerStorageAccountArmId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeOptionalInput(
+        map['siteName'],
+        pulumi.decodeString,
+      ),
+      sites: pulumi.decodeOptionalInput(
+        map['sites'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

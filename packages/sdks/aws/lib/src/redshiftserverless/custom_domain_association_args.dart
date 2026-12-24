@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CustomDomainAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_redshiftserverless_custom_domain_association_custom_domain_association_args_doc}
-class CustomDomainAssociationArgs {
+class const CustomDomainAssociationArgs({
   /// ARN of the certificate for the custom domain association.
-  final pulumi.Input<String> customDomainCertificateArn;
+  required final pulumi.Input<String> customDomainCertificateArn,
+
   /// Custom domain to associate with the workgroup.
-  final pulumi.Input<String> customDomainName;
+  required final pulumi.Input<String> customDomainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the workgroup.
-  final pulumi.Input<String> workgroupName;
-
-  /// Creates a new [CustomDomainAssociationArgs].
-  /// [customDomainCertificateArn] ARN of the certificate for the custom domain association.
-  /// [customDomainName] Custom domain to associate with the workgroup.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [workgroupName] Name of the workgroup.
-  const CustomDomainAssociationArgs({
-    required this.customDomainCertificateArn,
-    required this.customDomainName,
-    this.region,
-    required this.workgroupName,
-  });
-
+  required final pulumi.Input<String> workgroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customDomainCertificateArn': customDomainCertificateArn,
@@ -37,12 +28,21 @@ class CustomDomainAssociationArgs {
     };
   }
 
-  factory CustomDomainAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return CustomDomainAssociationArgs(
-      customDomainCertificateArn: pulumi.Input.fromValue(map['customDomainCertificateArn'] as String),
-      customDomainName: pulumi.Input.fromValue(map['customDomainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workgroupName: pulumi.Input.fromValue(map['workgroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customDomainCertificateArn: pulumi.decodeInput(
+        map['customDomainCertificateArn'],
+        pulumi.decodeString,
+      ),
+      customDomainName: pulumi.decodeInput(
+        map['customDomainName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      workgroupName: pulumi.decodeInput(
+        map['workgroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

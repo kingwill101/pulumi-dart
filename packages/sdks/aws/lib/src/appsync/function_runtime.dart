@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FunctionRuntime {
+class const FunctionRuntime({
   /// Name of the runtime to use. Currently, the only allowed value is `APPSYNC_JS`.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Version of the runtime to use. Currently, the only allowed version is `1.0.0`.
-  final pulumi.Input<String> runtimeVersion;
-
-  /// Creates a new [FunctionRuntime].
-  /// [name] Name of the runtime to use. Currently, the only allowed value is `APPSYNC_JS`.
-  /// [runtimeVersion] Version of the runtime to use. Currently, the only allowed version is `1.0.0`.
-  const FunctionRuntime({
-    required this.name,
-    required this.runtimeVersion,
-  });
-
+  required final pulumi.Input<String> runtimeVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'runtimeVersion': runtimeVersion,
-    };
+    return <String, dynamic>{'name': name, 'runtimeVersion': runtimeVersion};
   }
 
-  factory FunctionRuntime.fromMap(Map<String, dynamic> map) {
-    return FunctionRuntime(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      runtimeVersion: pulumi.Input.fromValue(map['runtimeVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      runtimeVersion: pulumi.decodeInput(
+        map['runtimeVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

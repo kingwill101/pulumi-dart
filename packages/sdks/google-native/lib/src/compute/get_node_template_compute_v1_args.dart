@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNodeTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_node_template_compute_v1_args_doc}
-class GetNodeTemplateComputeV1Args {
-  final pulumi.Input<String> nodeTemplate;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetNodeTemplateComputeV1Args].
-  /// [nodeTemplate] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetNodeTemplateComputeV1Args({
-    required this.nodeTemplate,
-    this.project,
-    required this.region,
-  });
-
+class const GetNodeTemplateComputeV1Args({
+  required final pulumi.Input<String> nodeTemplate,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeTemplate': nodeTemplate,
@@ -29,11 +19,14 @@ class GetNodeTemplateComputeV1Args {
     };
   }
 
-  factory GetNodeTemplateComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetNodeTemplateComputeV1Args(
-      nodeTemplate: pulumi.Input.fromValue(map['nodeTemplate'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeTemplate: pulumi.decodeInput(
+        map['nodeTemplate'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_android_mampolicy_by_name_args.dart';
 import 'get_android_mampolicy_by_name_result.dart';
 import 'get_io_mampolicy_by_name_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAndroidMAMPolicyByNameResult> getAndroidMAMPolicyByNameOutput(
   GetAndroidMAMPolicyByNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:intune:getAndroidMAMPolicyByName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAndroidMAMPolicyByNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:intune:getAndroidMAMPolicyByName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAndroidMAMPolicyByNameResult.fromMap);
 }
 
 /// Returns Intune iOS policies.
@@ -55,9 +58,11 @@ pulumi.Output<GetIoMAMPolicyByNameResult> getIoMAMPolicyByNameOutput(
   GetIoMAMPolicyByNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:intune:getIoMAMPolicyByName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIoMAMPolicyByNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:intune:getIoMAMPolicyByName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIoMAMPolicyByNameResult.fromMap);
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobVpcConfig {
+class const TrainingJobVpcConfig({
   /// List of VPC security group IDs. Maximum of 5.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// List of subnet IDs. Maximum of 16.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [TrainingJobVpcConfig].
-  /// [securityGroupIds] List of VPC security group IDs. Maximum of 5.
-  /// [subnets] List of subnet IDs. Maximum of 16.
-  const TrainingJobVpcConfig({
-    required this.securityGroupIds,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -23,10 +16,16 @@ class TrainingJobVpcConfig {
     };
   }
 
-  factory TrainingJobVpcConfig.fromMap(Map<String, dynamic> map) {
-    return TrainingJobVpcConfig(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

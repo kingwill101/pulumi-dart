@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityProfile.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_security_profile_args_doc}
-class GetSecurityProfileArgs {
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> securityProfileId;
-
-  /// Creates a new [GetSecurityProfileArgs].
-  /// [organizationId] Required.
-  /// [securityProfileId] Required.
-  const GetSecurityProfileArgs({
-    required this.organizationId,
-    required this.securityProfileId,
-  });
-
+class const GetSecurityProfileArgs({
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> securityProfileId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationId': organizationId,
@@ -25,10 +17,16 @@ class GetSecurityProfileArgs {
     };
   }
 
-  factory GetSecurityProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityProfileArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      securityProfileId: pulumi.Input.fromValue(map['securityProfileId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      securityProfileId: pulumi.decodeInput(
+        map['securityProfileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OrganizationsFeatures.
 /// {@endtemplate}
 /// {@macro pulumi_iam_organizations_features_organizations_features_args_doc}
-class OrganizationsFeaturesArgs {
+class const OrganizationsFeaturesArgs({
   /// List of IAM features to enable. Valid values are `RootCredentialsManagement` and `RootSessions`.
-  final pulumi.Input<List<String>> enabledFeatures;
-
-  /// Creates a new [OrganizationsFeaturesArgs].
-  /// [enabledFeatures] List of IAM features to enable. Valid values are `RootCredentialsManagement` and `RootSessions`.
-  const OrganizationsFeaturesArgs({
-    required this.enabledFeatures,
-  });
-
+  required final pulumi.Input<List<String>> enabledFeatures,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledFeatures': enabledFeatures,
-    };
+    return <String, dynamic>{'enabledFeatures': enabledFeatures};
   }
 
-  factory OrganizationsFeaturesArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationsFeaturesArgs(
-      enabledFeatures: pulumi.Input.fromValue((map['enabledFeatures'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledFeatures: pulumi.decodeInput(
+        map['enabledFeatures'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

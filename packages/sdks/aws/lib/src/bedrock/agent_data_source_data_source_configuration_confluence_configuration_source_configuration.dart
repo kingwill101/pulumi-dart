@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfiguration {
+class const AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfiguration({
   /// Supported authentication type to authenticate and connect to your SharePoint site. Valid values: `OAUTH2_CLIENT_CREDENTIALS`, `OAUTH2_SHAREPOINT_APP_ONLY_CLIENT_CREDENTIALS`.
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// ARN of an AWS Secrets Manager secret that stores your authentication credentials for your SharePoint site. For more information on the key-value pairs that must be included in your secret, depending on your authentication type, see SharePoint connection configuration. Pattern: `^arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}$`.
-  final pulumi.Input<String> credentialsSecretArn;
+  required final pulumi.Input<String> credentialsSecretArn,
+
   /// Supported host type, whether online/cloud or server/on-premises. Valid values: `ONLINE`.
-  final pulumi.Input<String> hostType;
+  required final pulumi.Input<String> hostType,
+
   /// Salesforce host URL or instance URL. Pattern: `^https://[A-Za-z0-9][^\s]*$`.
-  final pulumi.Input<String> hostUrl;
-
-  /// Creates a new [AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfiguration].
-  /// [authType] Supported authentication type to authenticate and connect to your SharePoint site. Valid values: `OAUTH2_CLIENT_CREDENTIALS`, `OAUTH2_SHAREPOINT_APP_ONLY_CLIENT_CREDENTIALS`.
-  /// [credentialsSecretArn] ARN of an AWS Secrets Manager secret that stores your authentication credentials for your SharePoint site. For more information on the key-value pairs that must be included in your secret, depending on your authentication type, see SharePoint connection configuration. Pattern: `^arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}$`.
-  /// [hostType] Supported host type, whether online/cloud or server/on-premises. Valid values: `ONLINE`.
-  /// [hostUrl] Salesforce host URL or instance URL. Pattern: `^https://[A-Za-z0-9][^\s]*$`.
-  const AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfiguration({
-    required this.authType,
-    required this.credentialsSecretArn,
-    required this.hostType,
-    required this.hostUrl,
-  });
-
+  required final pulumi.Input<String> hostUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authType': authType,
@@ -33,12 +24,15 @@ class AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfigu
     };
   }
 
-  factory AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceDataSourceConfigurationConfluenceConfigurationSourceConfiguration(
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      credentialsSecretArn: pulumi.Input.fromValue(map['credentialsSecretArn'] as String),
-      hostType: pulumi.Input.fromValue(map['hostType'] as String),
-      hostUrl: pulumi.Input.fromValue(map['hostUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      credentialsSecretArn: pulumi.decodeInput(
+        map['credentialsSecretArn'],
+        pulumi.decodeString,
+      ),
+      hostType: pulumi.decodeInput(map['hostType'], pulumi.decodeString),
+      hostUrl: pulumi.decodeInput(map['hostUrl'], pulumi.decodeString),
     );
   }
 }

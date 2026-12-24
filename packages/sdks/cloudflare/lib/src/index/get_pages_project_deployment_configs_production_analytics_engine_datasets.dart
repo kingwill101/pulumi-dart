@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectDeploymentConfigsProductionAnalyticsEngineDatasets {
+class const GetPagesProjectDeploymentConfigsProductionAnalyticsEngineDatasets({
   /// Name of the dataset.
-  final pulumi.Input<String> dataset;
-
-  /// Creates a new [GetPagesProjectDeploymentConfigsProductionAnalyticsEngineDatasets].
-  /// [dataset] Name of the dataset.
-  const GetPagesProjectDeploymentConfigsProductionAnalyticsEngineDatasets({
-    required this.dataset,
-  });
-
+  required final pulumi.Input<String> dataset,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataset': dataset,
-    };
+    return <String, dynamic>{'dataset': dataset};
   }
 
-  factory GetPagesProjectDeploymentConfigsProductionAnalyticsEngineDatasets.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectDeploymentConfigsProductionAnalyticsEngineDatasets(
-      dataset: pulumi.Input.fromValue(map['dataset'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeInput(map['dataset'], pulumi.decodeString),
     );
   }
 }

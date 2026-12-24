@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudVmClusterIormConfigCacheDbPlan {
+class const GetCloudVmClusterIormConfigCacheDbPlan({
   /// The database name. For the default `DbPlan`, the `dbName` is `default`.
-  final pulumi.Input<String> dbName;
+  required final pulumi.Input<String> dbName,
+
   /// The flash cache limit for this database. This value is internally configured based on the share value assigned to the database.
-  final pulumi.Input<String> flashCacheLimit;
+  required final pulumi.Input<String> flashCacheLimit,
+
   /// The relative priority of this database.
-  final pulumi.Input<int> share;
-
-  /// Creates a new [GetCloudVmClusterIormConfigCacheDbPlan].
-  /// [dbName] The database name. For the default `DbPlan`, the `dbName` is `default`.
-  /// [flashCacheLimit] The flash cache limit for this database. This value is internally configured based on the share value assigned to the database.
-  /// [share] The relative priority of this database.
-  const GetCloudVmClusterIormConfigCacheDbPlan({
-    required this.dbName,
-    required this.flashCacheLimit,
-    required this.share,
-  });
-
+  required final pulumi.Input<int> share,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbName': dbName,
@@ -28,11 +20,14 @@ class GetCloudVmClusterIormConfigCacheDbPlan {
     };
   }
 
-  factory GetCloudVmClusterIormConfigCacheDbPlan.fromMap(Map<String, dynamic> map) {
-    return GetCloudVmClusterIormConfigCacheDbPlan(
-      dbName: pulumi.Input.fromValue(map['dbName'] as String),
-      flashCacheLimit: pulumi.Input.fromValue(map['flashCacheLimit'] as String),
-      share: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['share'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbName: pulumi.decodeInput(map['dbName'], pulumi.decodeString),
+      flashCacheLimit: pulumi.decodeInput(
+        map['flashCacheLimit'],
+        pulumi.decodeString,
+      ),
+      share: pulumi.decodeInput(map['share'], pulumi.decodeInt),
     );
   }
 }

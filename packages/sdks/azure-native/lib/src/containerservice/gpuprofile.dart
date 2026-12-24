@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GPU settings for the Agent Pool.
-class GPUProfile {
+class const GPUProfile({
   /// Whether to install GPU drivers. When it's not specified, default is Install.
-  final pulumi.Input<dynamic>? driver;
-
-  /// Creates a new [GPUProfile].
-  /// [driver] Whether to install GPU drivers. When it's not specified, default is Install.
-  const GPUProfile({
-    this.driver,
-  });
-
+  final pulumi.Input<dynamic>? driver,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'driver': ?driver,
-    };
+    return <String, dynamic>{'driver': ?driver};
   }
 
-  factory GPUProfile.fromMap(Map<String, dynamic> map) {
-    return GPUProfile(
-      driver: (() { final guardedValue = map['driver']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      driver: pulumi.decodeOptionalInput(map['driver'], (value) => value),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AliasRoutingStrategy {
+class const AliasRoutingStrategy({
   /// ID of the GameLift Fleet to point the alias to.
-  final pulumi.Input<String?>? fleetId;
+  final pulumi.Input<String?>? fleetId,
+
   /// Message text to be used with the `TERMINAL` routing strategy.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Type of routing strategyE.g., `SIMPLE` or `TERMINAL`
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AliasRoutingStrategy].
-  /// [fleetId] ID of the GameLift Fleet to point the alias to.
-  /// [message] Message text to be used with the `TERMINAL` routing strategy.
-  /// [type] Type of routing strategyE.g., `SIMPLE` or `TERMINAL`
-  const AliasRoutingStrategy({
-    this.fleetId,
-    this.message,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetId': ?fleetId,
@@ -28,11 +20,11 @@ class AliasRoutingStrategy {
     };
   }
 
-  factory AliasRoutingStrategy.fromMap(Map<String, dynamic> map) {
-    return AliasRoutingStrategy(
-      fleetId: (() { final guardedValue = map['fleetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetId: pulumi.decodeOptionalInput(map['fleetId'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

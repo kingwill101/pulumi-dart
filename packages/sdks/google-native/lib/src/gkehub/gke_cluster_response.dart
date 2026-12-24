@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GkeCluster contains information specific to GKE clusters.
-class GkeClusterResponse {
+class const GkeClusterResponse({
   /// If cluster_missing is set then it denotes that the GKE cluster no longer exists in the GKE Control Plane.
-  final pulumi.Input<bool> clusterMissing;
+  required final pulumi.Input<bool> clusterMissing,
+
   /// Immutable. Self-link of the Google Cloud resource for the GKE cluster. For example: //container.googleapis.com/projects/my-project/locations/us-west1-a/clusters/my-cluster Zonal clusters are also supported.
-  final pulumi.Input<String> resourceLink;
-
-  /// Creates a new [GkeClusterResponse].
-  /// [clusterMissing] If cluster_missing is set then it denotes that the GKE cluster no longer exists in the GKE Control Plane.
-  /// [resourceLink] Immutable. Self-link of the Google Cloud resource for the GKE cluster. For example: //container.googleapis.com/projects/my-project/locations/us-west1-a/clusters/my-cluster Zonal clusters are also supported.
-  const GkeClusterResponse({
-    required this.clusterMissing,
-    required this.resourceLink,
-  });
-
+  required final pulumi.Input<String> resourceLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterMissing': clusterMissing,
@@ -24,10 +17,16 @@ class GkeClusterResponse {
     };
   }
 
-  factory GkeClusterResponse.fromMap(Map<String, dynamic> map) {
-    return GkeClusterResponse(
-      clusterMissing: pulumi.Input.fromValue(map['clusterMissing'] as bool),
-      resourceLink: pulumi.Input.fromValue(map['resourceLink'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterMissing: pulumi.decodeInput(
+        map['clusterMissing'],
+        pulumi.decodeBool,
+      ),
+      resourceLink: pulumi.decodeInput(
+        map['resourceLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

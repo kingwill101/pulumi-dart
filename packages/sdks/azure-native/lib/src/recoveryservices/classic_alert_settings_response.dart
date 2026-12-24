@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for classic alerts
-class ClassicAlertSettingsResponse {
-  final pulumi.Input<String?>? alertsForCriticalOperations;
-  final pulumi.Input<String?>? emailNotificationsForSiteRecovery;
-
-  /// Creates a new [ClassicAlertSettingsResponse].
-  /// [alertsForCriticalOperations] Optional.
-  /// [emailNotificationsForSiteRecovery] Optional.
-  const ClassicAlertSettingsResponse({
-    this.alertsForCriticalOperations,
-    this.emailNotificationsForSiteRecovery,
-  });
-
+class const ClassicAlertSettingsResponse({
+  final pulumi.Input<String?>? alertsForCriticalOperations,
+  final pulumi.Input<String?>? emailNotificationsForSiteRecovery,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertsForCriticalOperations': ?alertsForCriticalOperations,
@@ -22,10 +14,16 @@ class ClassicAlertSettingsResponse {
     };
   }
 
-  factory ClassicAlertSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ClassicAlertSettingsResponse(
-      alertsForCriticalOperations: (() { final guardedValue = map['alertsForCriticalOperations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailNotificationsForSiteRecovery: (() { final guardedValue = map['emailNotificationsForSiteRecovery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertsForCriticalOperations: pulumi.decodeOptionalInput(
+        map['alertsForCriticalOperations'],
+        pulumi.decodeString,
+      ),
+      emailNotificationsForSiteRecovery: pulumi.decodeOptionalInput(
+        map['emailNotificationsForSiteRecovery'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

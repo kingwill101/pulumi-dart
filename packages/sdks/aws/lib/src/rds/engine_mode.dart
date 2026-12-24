@@ -1,21 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EngineMode implements pulumi.PulumiEnum<String> {
+enum EngineMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   provisioned("provisioned"),
   serverless("serverless"),
   parallelQuery("parallelquery"),
   global("global");
 
-  const EngineMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EngineMode fromValue(String value) {
-    for (final item in EngineMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EngineMode value: $value');
-  }
+  static EngineMode fromValue(String value) => switch (value) {
+    "provisioned" => .provisioned,
+    "serverless" => .serverless,
+    "parallelquery" => .parallelQuery,
+    "global" => .global,
+    _ => throw ArgumentError('Unknown EngineMode value: $value'),
+  };
 }

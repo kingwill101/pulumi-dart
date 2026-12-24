@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The shell type of the cloud shell.
-enum ShellType implements pulumi.PulumiEnum<String> {
+enum ShellType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBash("bash"),
   valuePwsh("pwsh"),
   valuePowershell("powershell");
 
-  const ShellType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ShellType fromValue(String value) {
-    for (final item in ShellType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ShellType value: $value');
-  }
+  static ShellType fromValue(String value) => switch (value) {
+    "bash" => .valueBash,
+    "pwsh" => .valuePwsh,
+    "powershell" => .valuePowershell,
+    _ => throw ArgumentError('Unknown ShellType value: $value'),
+  };
 }

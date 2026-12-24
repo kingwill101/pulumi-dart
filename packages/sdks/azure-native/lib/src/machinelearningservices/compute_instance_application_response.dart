@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines an Aml Instance application and its connectivity endpoint URI.
-class ComputeInstanceApplicationResponse {
+class const ComputeInstanceApplicationResponse({
   /// Name of the ComputeInstance application.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Application' endpoint URI.
-  final pulumi.Input<String?>? endpointUri;
-
-  /// Creates a new [ComputeInstanceApplicationResponse].
-  /// [displayName] Name of the ComputeInstance application.
-  /// [endpointUri] Application' endpoint URI.
-  const ComputeInstanceApplicationResponse({
-    this.displayName,
-    this.endpointUri,
-  });
-
+  final pulumi.Input<String?>? endpointUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -24,10 +17,16 @@ class ComputeInstanceApplicationResponse {
     };
   }
 
-  factory ComputeInstanceApplicationResponse.fromMap(Map<String, dynamic> map) {
-    return ComputeInstanceApplicationResponse(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointUri: (() { final guardedValue = map['endpointUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      endpointUri: pulumi.decodeOptionalInput(
+        map['endpointUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

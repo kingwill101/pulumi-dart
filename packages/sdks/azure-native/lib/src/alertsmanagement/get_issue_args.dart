@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIssue.
 /// {@endtemplate}
 /// {@macro pulumi_alertsmanagement_get_issue_args_doc}
-class GetIssueArgs {
+class const GetIssueArgs({
   /// The name of the IssueResource
-  final pulumi.Input<String> issueName;
+  required final pulumi.Input<String> issueName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetIssueArgs].
-  /// [issueName] The name of the IssueResource
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetIssueArgs({
-    required this.issueName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'issueName': issueName,
@@ -27,10 +20,10 @@ class GetIssueArgs {
     };
   }
 
-  factory GetIssueArgs.fromMap(Map<String, dynamic> map) {
-    return GetIssueArgs(
-      issueName: pulumi.Input.fromValue(map['issueName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issueName: pulumi.decodeInput(map['issueName'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

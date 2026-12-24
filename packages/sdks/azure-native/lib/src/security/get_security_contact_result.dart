@@ -1,55 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_contact_properties_notifications_by_role_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getSecurityContact.
-class GetSecurityContactResult {
+class const GetSecurityContactResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// List of email addresses which will get notifications from Microsoft Defender for Cloud by the configurations defined in this security contact.
-  final String? emails;
+  final String? emails,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Indicates whether the security contact is enabled.
-  final bool? isEnabled;
+  final bool? isEnabled,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Defines whether to send email notifications from Microsoft Defender for Cloud to persons with specific RBAC roles on the subscription.
-  final SecurityContactPropertiesNotificationsByRoleResponse? notificationsByRole;
+  final SecurityContactPropertiesNotificationsByRoleResponse?
+  notificationsByRole,
+
   /// A collection of sources types which evaluate the email notification.
-  final List<dynamic>? notificationsSources;
+  final List<dynamic>? notificationsSources,
+
   /// The security contact's phone number
-  final String? phone;
+  final String? phone,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetSecurityContactResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [emails] List of email addresses which will get notifications from Microsoft Defender for Cloud by the configurations defined in this security contact.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [isEnabled] Indicates whether the security contact is enabled.
-  /// [name] The name of the resource
-  /// [notificationsByRole] Defines whether to send email notifications from Microsoft Defender for Cloud to persons with specific RBAC roles on the subscription.
-  /// [notificationsSources] A collection of sources types which evaluate the email notification.
-  /// [phone] The security contact's phone number
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetSecurityContactResult({
-    this.azureApiVersion,
-    this.emails,
-    this.id,
-    this.isEnabled,
-    this.name,
-    this.notificationsByRole,
-    this.notificationsSources,
-    this.phone,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,18 +53,30 @@ class GetSecurityContactResult {
     };
   }
 
-  factory GetSecurityContactResult.fromMap(Map<String, dynamic> map) {
-    return GetSecurityContactResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      emails: (() { final guardedValue = map['emails']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notificationsByRole: (() { final guardedValue = map['notificationsByRole']; if (guardedValue == null) return null; return SecurityContactPropertiesNotificationsByRoleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      notificationsSources: (() { final guardedValue = map['notificationsSources']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      phone: (() { final guardedValue = map['phone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      emails: pulumi.decodeOptional(map['emails'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isEnabled: pulumi.decodeOptional(map['isEnabled'], pulumi.decodeBool),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      notificationsByRole: pulumi.decodeNullableObject(
+        map['notificationsByRole'],
+        SecurityContactPropertiesNotificationsByRoleResponse.fromMap,
+      ),
+      notificationsSources: pulumi.decodeOptional(
+        map['notificationsSources'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      phone: pulumi.decodeOptional(map['phone'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

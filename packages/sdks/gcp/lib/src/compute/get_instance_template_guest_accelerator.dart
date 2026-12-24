@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceTemplateGuestAccelerator {
+class const GetInstanceTemplateGuestAccelerator({
   /// The number of the guest accelerator cards exposed to this instance.
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// The accelerator type resource to expose to this instance. E.g. `nvidia-tesla-k80`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetInstanceTemplateGuestAccelerator].
-  /// [count] The number of the guest accelerator cards exposed to this instance.
-  /// [type] The accelerator type resource to expose to this instance. E.g. `nvidia-tesla-k80`.
-  const GetInstanceTemplateGuestAccelerator({
-    required this.count,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-      'type': type,
-    };
+    return <String, dynamic>{'count': count, 'type': type};
   }
 
-  factory GetInstanceTemplateGuestAccelerator.fromMap(Map<String, dynamic> map) {
-    return GetInstanceTemplateGuestAccelerator(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

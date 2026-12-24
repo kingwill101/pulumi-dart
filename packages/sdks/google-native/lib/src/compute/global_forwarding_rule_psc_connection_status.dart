@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum GlobalForwardingRulePscConnectionStatus implements pulumi.PulumiEnum<String> {
+enum GlobalForwardingRulePscConnectionStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   accepted("ACCEPTED"),
   closed("CLOSED"),
   needsAttention("NEEDS_ATTENTION"),
@@ -8,16 +9,16 @@ enum GlobalForwardingRulePscConnectionStatus implements pulumi.PulumiEnum<String
   rejected("REJECTED"),
   statusUnspecified("STATUS_UNSPECIFIED");
 
-  const GlobalForwardingRulePscConnectionStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GlobalForwardingRulePscConnectionStatus fromValue(String value) {
-    for (final item in GlobalForwardingRulePscConnectionStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GlobalForwardingRulePscConnectionStatus value: $value');
-  }
+  static GlobalForwardingRulePscConnectionStatus fromValue(String value) =>
+      switch (value) {
+        "ACCEPTED" => .accepted,
+        "CLOSED" => .closed,
+        "NEEDS_ATTENTION" => .needsAttention,
+        "PENDING" => .pending,
+        "REJECTED" => .rejected,
+        "STATUS_UNSPECIFIED" => .statusUnspecified,
+        _ => throw ArgumentError(
+          'Unknown GlobalForwardingRulePscConnectionStatus value: $value',
+        ),
+      };
 }

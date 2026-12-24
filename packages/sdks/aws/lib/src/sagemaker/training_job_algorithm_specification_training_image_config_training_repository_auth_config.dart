@@ -2,25 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobAlgorithmSpecificationTrainingImageConfigTrainingRepositoryAuthConfig {
+class const TrainingJobAlgorithmSpecificationTrainingImageConfigTrainingRepositoryAuthConfig({
   /// ARN of the Lambda function that provides credentials to authenticate to the private Docker registry.
-  final pulumi.Input<String?>? trainingRepositoryCredentialsProviderArn;
-
-  /// Creates a new [TrainingJobAlgorithmSpecificationTrainingImageConfigTrainingRepositoryAuthConfig].
-  /// [trainingRepositoryCredentialsProviderArn] ARN of the Lambda function that provides credentials to authenticate to the private Docker registry.
-  const TrainingJobAlgorithmSpecificationTrainingImageConfigTrainingRepositoryAuthConfig({
-    this.trainingRepositoryCredentialsProviderArn,
-  });
-
+  final pulumi.Input<String?>? trainingRepositoryCredentialsProviderArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'trainingRepositoryCredentialsProviderArn': ?trainingRepositoryCredentialsProviderArn,
+      'trainingRepositoryCredentialsProviderArn':
+          ?trainingRepositoryCredentialsProviderArn,
     };
   }
 
-  factory TrainingJobAlgorithmSpecificationTrainingImageConfigTrainingRepositoryAuthConfig.fromMap(Map<String, dynamic> map) {
-    return TrainingJobAlgorithmSpecificationTrainingImageConfigTrainingRepositoryAuthConfig(
-      trainingRepositoryCredentialsProviderArn: (() { final guardedValue = map['trainingRepositoryCredentialsProviderArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trainingRepositoryCredentialsProviderArn: pulumi.decodeOptionalInput(
+        map['trainingRepositoryCredentialsProviderArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

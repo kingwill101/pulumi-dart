@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ActionConditionModelProperties
-class ActionConditionModelProperties {
+class const ActionConditionModelProperties({
   /// Logic to apply to the filtering conditions. You can specify that, in order to satisfy the filter, a log must match all conditions or must match at least one condition.
-  final pulumi.Input<dynamic>? action;
-
-  /// Creates a new [ActionConditionModelProperties].
-  /// [action] Logic to apply to the filtering conditions. You can specify that, in order to satisfy the filter, a log must match all conditions or must match at least one condition.
-  const ActionConditionModelProperties({
-    this.action,
-  });
-
+  final pulumi.Input<dynamic>? action,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-    };
+    return <String, dynamic>{'action': ?action};
   }
 
-  factory ActionConditionModelProperties.fromMap(Map<String, dynamic> map) {
-    return ActionConditionModelProperties(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
     );
   }
 }

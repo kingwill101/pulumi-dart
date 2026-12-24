@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Generates version number based on version number of source image
-class DistributeVersionerSource {
+class const DistributeVersionerSource({
   /// Version numbering scheme to be used.
   /// Expected value is 'Source'.
-  final pulumi.Input<String> scheme;
-
-  /// Creates a new [DistributeVersionerSource].
-  /// [scheme] Version numbering scheme to be used.
-  const DistributeVersionerSource({
-    required this.scheme,
-  });
-
+  required final pulumi.Input<String> scheme,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scheme': scheme,
-    };
+    return <String, dynamic>{'scheme': scheme};
   }
 
-  factory DistributeVersionerSource.fromMap(Map<String, dynamic> map) {
-    return DistributeVersionerSource(
-      scheme: pulumi.Input.fromValue(map['scheme'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(scheme: pulumi.decodeInput(map['scheme'], pulumi.decodeString));
   }
 }

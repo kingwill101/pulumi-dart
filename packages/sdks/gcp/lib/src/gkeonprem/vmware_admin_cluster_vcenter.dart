@@ -2,48 +2,34 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmwareAdminClusterVcenter {
+class const VmwareAdminClusterVcenter({
   /// The vCenter IP address.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Contains the vCenter CA certificate public key for SSL verification.
-  final pulumi.Input<String?>? caCertData;
+  final pulumi.Input<String?>? caCertData,
+
   /// The name of the vCenter cluster for the admin cluster.
-  final pulumi.Input<String?>? cluster;
+  final pulumi.Input<String?>? cluster,
+
   /// The name of the virtual machine disk (VMDK) for the admin cluster.
-  final pulumi.Input<String?>? dataDisk;
+  final pulumi.Input<String?>? dataDisk,
+
   /// The name of the vCenter datacenter for the admin cluster.
-  final pulumi.Input<String?>? datacenter;
+  final pulumi.Input<String?>? datacenter,
+
   /// The name of the vCenter datastore for the admin cluster.
-  final pulumi.Input<String?>? datastore;
+  final pulumi.Input<String?>? datastore,
+
   /// The name of the vCenter folder for the admin cluster.
-  final pulumi.Input<String?>? folder;
+  final pulumi.Input<String?>? folder,
+
   /// The name of the vCenter resource pool for the admin cluster.
-  final pulumi.Input<String?>? resourcePool;
+  final pulumi.Input<String?>? resourcePool,
+
   /// The name of the vCenter storage policy for the user cluster.
-  final pulumi.Input<String?>? storagePolicyName;
-
-  /// Creates a new [VmwareAdminClusterVcenter].
-  /// [address] The vCenter IP address.
-  /// [caCertData] Contains the vCenter CA certificate public key for SSL verification.
-  /// [cluster] The name of the vCenter cluster for the admin cluster.
-  /// [dataDisk] The name of the virtual machine disk (VMDK) for the admin cluster.
-  /// [datacenter] The name of the vCenter datacenter for the admin cluster.
-  /// [datastore] The name of the vCenter datastore for the admin cluster.
-  /// [folder] The name of the vCenter folder for the admin cluster.
-  /// [resourcePool] The name of the vCenter resource pool for the admin cluster.
-  /// [storagePolicyName] The name of the vCenter storage policy for the user cluster.
-  const VmwareAdminClusterVcenter({
-    this.address,
-    this.caCertData,
-    this.cluster,
-    this.dataDisk,
-    this.datacenter,
-    this.datastore,
-    this.folder,
-    this.resourcePool,
-    this.storagePolicyName,
-  });
-
+  final pulumi.Input<String?>? storagePolicyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
@@ -58,17 +44,35 @@ class VmwareAdminClusterVcenter {
     };
   }
 
-  factory VmwareAdminClusterVcenter.fromMap(Map<String, dynamic> map) {
-    return VmwareAdminClusterVcenter(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      caCertData: (() { final guardedValue = map['caCertData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cluster: (() { final guardedValue = map['cluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataDisk: (() { final guardedValue = map['dataDisk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datacenter: (() { final guardedValue = map['datacenter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datastore: (() { final guardedValue = map['datastore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourcePool: (() { final guardedValue = map['resourcePool']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storagePolicyName: (() { final guardedValue = map['storagePolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      caCertData: pulumi.decodeOptionalInput(
+        map['caCertData'],
+        pulumi.decodeString,
+      ),
+      cluster: pulumi.decodeOptionalInput(map['cluster'], pulumi.decodeString),
+      dataDisk: pulumi.decodeOptionalInput(
+        map['dataDisk'],
+        pulumi.decodeString,
+      ),
+      datacenter: pulumi.decodeOptionalInput(
+        map['datacenter'],
+        pulumi.decodeString,
+      ),
+      datastore: pulumi.decodeOptionalInput(
+        map['datastore'],
+        pulumi.decodeString,
+      ),
+      folder: pulumi.decodeOptionalInput(map['folder'], pulumi.decodeString),
+      resourcePool: pulumi.decodeOptionalInput(
+        map['resourcePool'],
+        pulumi.decodeString,
+      ),
+      storagePolicyName: pulumi.decodeOptionalInput(
+        map['storagePolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

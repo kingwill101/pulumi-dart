@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the OS Disk.
-class OSDiskDetailsResponse {
+class const OSDiskDetailsResponse({
   /// The type of the OS on the VM.
-  final pulumi.Input<String?>? osType;
+  final pulumi.Input<String?>? osType,
+
   /// The id of the disk containing the OS.
-  final pulumi.Input<String?>? osVhdId;
+  final pulumi.Input<String?>? osVhdId,
+
   /// The OS disk VHD name.
-  final pulumi.Input<String?>? vhdName;
-
-  /// Creates a new [OSDiskDetailsResponse].
-  /// [osType] The type of the OS on the VM.
-  /// [osVhdId] The id of the disk containing the OS.
-  /// [vhdName] The OS disk VHD name.
-  const OSDiskDetailsResponse({
-    this.osType,
-    this.osVhdId,
-    this.vhdName,
-  });
-
+  final pulumi.Input<String?>? vhdName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'osType': ?osType,
@@ -29,11 +21,11 @@ class OSDiskDetailsResponse {
     };
   }
 
-  factory OSDiskDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return OSDiskDetailsResponse(
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osVhdId: (() { final guardedValue = map['osVhdId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vhdName: (() { final guardedValue = map['vhdName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osType: pulumi.decodeOptionalInput(map['osType'], pulumi.decodeString),
+      osVhdId: pulumi.decodeOptionalInput(map['osVhdId'], pulumi.decodeString),
+      vhdName: pulumi.decodeOptionalInput(map['vhdName'], pulumi.decodeString),
     );
   }
 }

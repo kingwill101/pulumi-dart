@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'outbound_web_identity_federation_state.dart';
 
 /// Manages an AWS IAM (Identity & Access Management) Outbound Web Identity Federation.
@@ -124,11 +125,11 @@ class OutboundWebIdentityFederation extends pulumi.CustomResource {
     Map<String, dynamic>? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/outboundWebIdentityFederation:OutboundWebIdentityFederation',
-          name,
-          pulumi.Input.mapToInputs(args ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/outboundWebIdentityFederation:OutboundWebIdentityFederation',
+         name,
+         pulumi.Input.mapToInputs(args ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     issuerIdentifier = registerOutput<String>('issuerIdentifier');
   }
 
@@ -151,11 +152,11 @@ class OutboundWebIdentityFederation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/outboundWebIdentityFederation:OutboundWebIdentityFederation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/outboundWebIdentityFederation:OutboundWebIdentityFederation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     issuerIdentifier = registerOutput<String>('issuerIdentifier');
   }
 

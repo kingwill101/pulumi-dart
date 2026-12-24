@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBuildpackBinding.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_buildpack_binding_args_doc}
-class GetBuildpackBindingArgs {
+class const GetBuildpackBindingArgs({
   /// The name of the build service resource.
-  final pulumi.Input<String> buildServiceName;
+  required final pulumi.Input<String> buildServiceName,
+
   /// The name of the builder resource.
-  final pulumi.Input<String> builderName;
+  required final pulumi.Input<String> builderName,
+
   /// The name of the Buildpack Binding Name
-  final pulumi.Input<String> buildpackBindingName;
+  required final pulumi.Input<String> buildpackBindingName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetBuildpackBindingArgs].
-  /// [buildServiceName] The name of the build service resource.
-  /// [builderName] The name of the builder resource.
-  /// [buildpackBindingName] The name of the Buildpack Binding Name
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const GetBuildpackBindingArgs({
-    required this.buildServiceName,
-    required this.builderName,
-    required this.buildpackBindingName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'buildServiceName': buildServiceName,
@@ -42,13 +32,22 @@ class GetBuildpackBindingArgs {
     };
   }
 
-  factory GetBuildpackBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetBuildpackBindingArgs(
-      buildServiceName: pulumi.Input.fromValue(map['buildServiceName'] as String),
-      builderName: pulumi.Input.fromValue(map['builderName'] as String),
-      buildpackBindingName: pulumi.Input.fromValue(map['buildpackBindingName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildServiceName: pulumi.decodeInput(
+        map['buildServiceName'],
+        pulumi.decodeString,
+      ),
+      builderName: pulumi.decodeInput(map['builderName'], pulumi.decodeString),
+      buildpackBindingName: pulumi.decodeInput(
+        map['buildpackBindingName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

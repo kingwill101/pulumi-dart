@@ -2,30 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern {
-  final pulumi.Input<Map<String, dynamic>?>? all;
+class const WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern({
+  final pulumi.Input<Map<String, dynamic>?>? all,
+
   /// List of JSON pointer expressions to inspect (e.g., `/foo/bar`).
-  final pulumi.Input<List<String>?>? includedPaths;
-
-  /// Creates a new [WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern].
-  /// [all] Optional.
-  /// [includedPaths] List of JSON pointer expressions to inspect (e.g., `/foo/bar`).
-  const WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern({
-    this.all,
-    this.includedPaths,
-  });
-
+  final pulumi.Input<List<String>?>? includedPaths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'all': ?all,
-      'includedPaths': ?includedPaths,
-    };
+    return <String, dynamic>{'all': ?all, 'includedPaths': ?includedPaths};
   }
 
-  factory WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBodyMatchPattern(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      includedPaths: (() { final guardedValue = map['includedPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(
+        map['all'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      includedPaths: pulumi.decodeOptionalInput(
+        map['includedPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

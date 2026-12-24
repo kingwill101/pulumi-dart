@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGcpUserAccessBinding.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_v1_get_gcp_user_access_binding_args_doc}
-class GetGcpUserAccessBindingArgs {
-  final pulumi.Input<String> gcpUserAccessBindingId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetGcpUserAccessBindingArgs].
-  /// [gcpUserAccessBindingId] Required.
-  /// [organizationId] Required.
-  const GetGcpUserAccessBindingArgs({
-    required this.gcpUserAccessBindingId,
-    required this.organizationId,
-  });
-
+class const GetGcpUserAccessBindingArgs({
+  required final pulumi.Input<String> gcpUserAccessBindingId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gcpUserAccessBindingId': gcpUserAccessBindingId,
@@ -25,10 +17,16 @@ class GetGcpUserAccessBindingArgs {
     };
   }
 
-  factory GetGcpUserAccessBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetGcpUserAccessBindingArgs(
-      gcpUserAccessBindingId: pulumi.Input.fromValue(map['gcpUserAccessBindingId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcpUserAccessBindingId: pulumi.decodeInput(
+        map['gcpUserAccessBindingId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

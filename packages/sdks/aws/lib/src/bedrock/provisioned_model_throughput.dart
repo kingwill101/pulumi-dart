@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provisioned_model_throughput_args.dart';
 import 'provisioned_model_throughput_state.dart';
 import 'provisioned_model_throughput_timeouts.dart';
@@ -149,18 +150,25 @@ import 'provisioned_model_throughput_timeouts.dart';
 class ProvisionedModelThroughput extends pulumi.CustomResource {
   /// Commitment duration requested for the Provisioned Throughput. For custom models, you can purchase on-demand Provisioned Throughput by omitting this argument. Valid values: `OneMonth`, `SixMonths`.
   late final pulumi.Output<String?> commitmentDuration;
+
   /// ARN of the model to associate with this Provisioned Throughput.
   late final pulumi.Output<String> modelArn;
+
   /// Number of model units to allocate. A model unit delivers a specific throughput level for the specified model.
   late final pulumi.Output<int> modelUnits;
+
   /// ARN of the Provisioned Throughput.
   late final pulumi.Output<String> provisionedModelArn;
+
   /// Unique name for this Provisioned Throughput.
   late final pulumi.Output<String> provisionedModelName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ProvisionedModelThroughputTimeouts?> timeouts;
@@ -174,20 +182,38 @@ class ProvisionedModelThroughput extends pulumi.CustomResource {
     ProvisionedModelThroughputArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/provisionedModelThroughput:ProvisionedModelThroughput',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/provisionedModelThroughput:ProvisionedModelThroughput',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     commitmentDuration = registerOutput<String?>('commitmentDuration');
     modelArn = registerOutput<String>('modelArn');
     modelUnits = registerOutput<int>('modelUnits');
     provisionedModelArn = registerOutput<String>('provisionedModelArn');
     provisionedModelName = registerOutput<String>('provisionedModelName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ProvisionedModelThroughputTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProvisionedModelThroughputTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ProvisionedModelThroughputTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProvisionedModelThroughputTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [ProvisionedModelThroughput] resource's state with the given [name] and [id].
@@ -209,20 +235,38 @@ class ProvisionedModelThroughput extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/provisionedModelThroughput:ProvisionedModelThroughput',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/provisionedModelThroughput:ProvisionedModelThroughput',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     commitmentDuration = registerOutput<String?>('commitmentDuration');
     modelArn = registerOutput<String>('modelArn');
     modelUnits = registerOutput<int>('modelUnits');
     provisionedModelArn = registerOutput<String>('provisionedModelArn');
     provisionedModelName = registerOutput<String>('provisionedModelName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ProvisionedModelThroughputTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProvisionedModelThroughputTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ProvisionedModelThroughputTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProvisionedModelThroughputTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ProvisionedModelThroughput] resource.
@@ -240,8 +284,26 @@ class ProvisionedModelThroughput extends pulumi.CustomResource {
     provisionedModelArn = registerOutput<String>('provisionedModelArn');
     provisionedModelName = registerOutput<String>('provisionedModelName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ProvisionedModelThroughputTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProvisionedModelThroughputTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ProvisionedModelThroughputTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProvisionedModelThroughputTimeouts.fromMap,
+      ),
+    );
   }
 }

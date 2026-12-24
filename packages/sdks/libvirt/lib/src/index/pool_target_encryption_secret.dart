@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolTargetEncryptionSecret {
+class const PoolTargetEncryptionSecret({
   /// Defines the type of the secret used for encryption purposes.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Sets the universally unique identifier (UUID) for the encryption secret.
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [PoolTargetEncryptionSecret].
-  /// [type] Defines the type of the secret used for encryption purposes.
-  /// [uuid] Sets the universally unique identifier (UUID) for the encryption secret.
-  const PoolTargetEncryptionSecret({
-    required this.type,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'uuid': uuid,
-    };
+    return <String, dynamic>{'type': type, 'uuid': uuid};
   }
 
-  factory PoolTargetEncryptionSecret.fromMap(Map<String, dynamic> map) {
-    return PoolTargetEncryptionSecret(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

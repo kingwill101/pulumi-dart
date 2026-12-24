@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamSourceConfigMongodbSourceConfigExcludeObjectsDatabaseCollectionField {
+class const StreamSourceConfigMongodbSourceConfigExcludeObjectsDatabaseCollectionField({
   /// Field name.
-  final pulumi.Input<String?>? field;
-
-  /// Creates a new [StreamSourceConfigMongodbSourceConfigExcludeObjectsDatabaseCollectionField].
-  /// [field] Field name.
-  const StreamSourceConfigMongodbSourceConfigExcludeObjectsDatabaseCollectionField({
-    this.field,
-  });
-
+  final pulumi.Input<String?>? field,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': ?field,
-    };
+    return <String, dynamic>{'field': ?field};
   }
 
-  factory StreamSourceConfigMongodbSourceConfigExcludeObjectsDatabaseCollectionField.fromMap(Map<String, dynamic> map) {
-    return StreamSourceConfigMongodbSourceConfigExcludeObjectsDatabaseCollectionField(
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
     );
   }
 }

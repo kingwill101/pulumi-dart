@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Internal use only.
-class DeploymentCapacitySettings {
+class const DeploymentCapacitySettings({
   /// The designated capacity.
-  final pulumi.Input<int?>? designatedCapacity;
+  final pulumi.Input<int?>? designatedCapacity,
+
   /// The priority of this capacity setting.
-  final pulumi.Input<int?>? priority;
-
-  /// Creates a new [DeploymentCapacitySettings].
-  /// [designatedCapacity] The designated capacity.
-  /// [priority] The priority of this capacity setting.
-  const DeploymentCapacitySettings({
-    this.designatedCapacity,
-    this.priority,
-  });
-
+  final pulumi.Input<int?>? priority,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'designatedCapacity': ?designatedCapacity,
@@ -24,10 +17,13 @@ class DeploymentCapacitySettings {
     };
   }
 
-  factory DeploymentCapacitySettings.fromMap(Map<String, dynamic> map) {
-    return DeploymentCapacitySettings(
-      designatedCapacity: (() { final guardedValue = map['designatedCapacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      designatedCapacity: pulumi.decodeOptionalInput(
+        map['designatedCapacity'],
+        pulumi.decodeInt,
+      ),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
     );
   }
 }

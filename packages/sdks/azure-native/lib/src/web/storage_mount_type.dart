@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the storage mount.
-enum StorageMountType implements pulumi.PulumiEnum<String> {
+enum StorageMountType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   azureFiles("AzureFiles"),
   localStorage("LocalStorage"),
   fileShare("FileShare");
 
-  const StorageMountType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StorageMountType fromValue(String value) {
-    for (final item in StorageMountType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StorageMountType value: $value');
-  }
+  static StorageMountType fromValue(String value) => switch (value) {
+    "AzureFiles" => .azureFiles,
+    "LocalStorage" => .localStorage,
+    "FileShare" => .fileShare,
+    _ => throw ArgumentError('Unknown StorageMountType value: $value'),
+  };
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCustomModelTrainingDataConfig {
+class const GetCustomModelTrainingDataConfig({
   /// S3 URI where the validation data is stored.
-  final pulumi.Input<String> s3Uri;
-
-  /// Creates a new [GetCustomModelTrainingDataConfig].
-  /// [s3Uri] S3 URI where the validation data is stored.
-  const GetCustomModelTrainingDataConfig({
-    required this.s3Uri,
-  });
-
+  required final pulumi.Input<String> s3Uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      's3Uri': s3Uri,
-    };
+    return <String, dynamic>{'s3Uri': s3Uri};
   }
 
-  factory GetCustomModelTrainingDataConfig.fromMap(Map<String, dynamic> map) {
-    return GetCustomModelTrainingDataConfig(
-      s3Uri: pulumi.Input.fromValue(map['s3Uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(s3Uri: pulumi.decodeInput(map['s3Uri'], pulumi.decodeString));
   }
 }

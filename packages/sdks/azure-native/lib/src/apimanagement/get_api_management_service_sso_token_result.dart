@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getApiManagementServiceSsoToken.
-class GetApiManagementServiceSsoTokenResult {
+class const GetApiManagementServiceSsoTokenResult({
   /// Redirect URL to the Publisher Portal containing the SSO token.
-  final String? redirectUri;
-
-  /// Creates a new [GetApiManagementServiceSsoTokenResult].
-  /// [redirectUri] Redirect URL to the Publisher Portal containing the SSO token.
-  const GetApiManagementServiceSsoTokenResult({
-    this.redirectUri,
-  });
-
+  final String? redirectUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'redirectUri': ?redirectUri,
-    };
+    return <String, dynamic>{'redirectUri': ?redirectUri};
   }
 
-  factory GetApiManagementServiceSsoTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetApiManagementServiceSsoTokenResult(
-      redirectUri: (() { final guardedValue = map['redirectUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      redirectUri: pulumi.decodeOptional(
+        map['redirectUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

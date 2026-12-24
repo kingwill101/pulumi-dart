@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones).
-class TimeZoneResponse {
+class const TimeZoneResponse({
   /// Optional. IANA Time Zone Database version number, e.g. "2019a".
-  final pulumi.Input<String> version;
-
-  /// Creates a new [TimeZoneResponse].
-  /// [version] Optional. IANA Time Zone Database version number, e.g. "2019a".
-  const TimeZoneResponse({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory TimeZoneResponse.fromMap(Map<String, dynamic> map) {
-    return TimeZoneResponse(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

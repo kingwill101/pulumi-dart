@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details on the Estimated Network Costs for AVS Assessment.
-class AvsEstimatedNetworkResponse {
+class const AvsEstimatedNetworkResponse({
   /// Monthly cost for network type.
-  final pulumi.Input<double?>? monthlyPrice;
+  final pulumi.Input<double?>? monthlyPrice,
+
   /// Recommended Network Sku.
-  final pulumi.Input<String?>? networkType;
-
-  /// Creates a new [AvsEstimatedNetworkResponse].
-  /// [monthlyPrice] Monthly cost for network type.
-  /// [networkType] Recommended Network Sku.
-  const AvsEstimatedNetworkResponse({
-    this.monthlyPrice,
-    this.networkType,
-  });
-
+  final pulumi.Input<String?>? networkType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monthlyPrice': ?monthlyPrice,
@@ -24,10 +17,16 @@ class AvsEstimatedNetworkResponse {
     };
   }
 
-  factory AvsEstimatedNetworkResponse.fromMap(Map<String, dynamic> map) {
-    return AvsEstimatedNetworkResponse(
-      monthlyPrice: (() { final guardedValue = map['monthlyPrice']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monthlyPrice: pulumi.decodeOptionalInput(
+        map['monthlyPrice'],
+        pulumi.decodeNumber,
+      ),
+      networkType: pulumi.decodeOptionalInput(
+        map['networkType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

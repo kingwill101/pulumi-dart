@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listListPendingFlow.
 /// {@endtemplate}
 /// {@macro pulumi_azuredatatransfer_list_list_pending_flow_args_doc}
-class ListListPendingFlowArgs {
+class const ListListPendingFlowArgs({
   /// The name for the connection that is to be requested.
-  final pulumi.Input<String> connectionName;
+  required final pulumi.Input<String> connectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListListPendingFlowArgs].
-  /// [connectionName] The name for the connection that is to be requested.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListListPendingFlowArgs({
-    required this.connectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': connectionName,
@@ -27,10 +20,16 @@ class ListListPendingFlowArgs {
     };
   }
 
-  factory ListListPendingFlowArgs.fromMap(Map<String, dynamic> map) {
-    return ListListPendingFlowArgs(
-      connectionName: pulumi.Input.fromValue(map['connectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

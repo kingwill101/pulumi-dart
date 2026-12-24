@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'list_credential_response_response_error.dart';
 import 'list_credential_response_response_properties.dart';
 
 /// Result data returned by listProvisionedClusterInstanceAdminKubeconfig.
-class ListProvisionedClusterInstanceAdminKubeconfigResult {
-  final ListCredentialResponseResponseError? error;
+class const ListProvisionedClusterInstanceAdminKubeconfigResult({
+  final ListCredentialResponseResponseError? error,
+
   /// Operation Id
-  final String? id;
+  final String? id,
+
   /// Operation Name
-  final String? name;
-  final ListCredentialResponseResponseProperties? properties;
+  final String? name,
+  final ListCredentialResponseResponseProperties? properties,
+
   /// ARM Resource Id of the provisioned cluster instance
-  final String? resourceId;
+  final String? resourceId,
+
   /// Provisioning state of the resource
-  final String? status;
-
-  /// Creates a new [ListProvisionedClusterInstanceAdminKubeconfigResult].
-  /// [error] Optional.
-  /// [id] Operation Id
-  /// [name] Operation Name
-  /// [properties] Optional.
-  /// [resourceId] ARM Resource Id of the provisioned cluster instance
-  /// [status] Provisioning state of the resource
-  const ListProvisionedClusterInstanceAdminKubeconfigResult({
-    this.error,
-    this.id,
-    this.name,
-    this.properties,
-    this.resourceId,
-    this.status,
-  });
-
+  final String? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'error': ?error?.toMap(),
@@ -43,14 +33,20 @@ class ListProvisionedClusterInstanceAdminKubeconfigResult {
     };
   }
 
-  factory ListProvisionedClusterInstanceAdminKubeconfigResult.fromMap(Map<String, dynamic> map) {
-    return ListProvisionedClusterInstanceAdminKubeconfigResult(
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return ListCredentialResponseResponseError.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return ListCredentialResponseResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error: pulumi.decodeNullableObject(
+        map['error'],
+        ListCredentialResponseResponseError.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        ListCredentialResponseResponseProperties.fromMap,
+      ),
+      resourceId: pulumi.decodeOptional(map['resourceId'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
     );
   }
 }

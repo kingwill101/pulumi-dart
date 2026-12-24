@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessPointVpcConfiguration {
+class const AccessPointVpcConfiguration({
   /// VPC ID from which the access point allows connections.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [AccessPointVpcConfiguration].
-  /// [vpcId] VPC ID from which the access point allows connections.
-  const AccessPointVpcConfiguration({
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vpcId': vpcId,
-    };
+    return <String, dynamic>{'vpcId': vpcId};
   }
 
-  factory AccessPointVpcConfiguration.fromMap(Map<String, dynamic> map) {
-    return AccessPointVpcConfiguration(
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString));
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConsoleWithLocation.
 /// {@endtemplate}
 /// {@macro pulumi_portal_get_console_with_location_args_doc}
-class GetConsoleWithLocationArgs {
+class const GetConsoleWithLocationArgs({
   /// The name of the console
-  final pulumi.Input<String> consoleName;
+  required final pulumi.Input<String> consoleName,
+
   /// The provider location
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetConsoleWithLocationArgs].
-  /// [consoleName] The name of the console
-  /// [location] The provider location
-  const GetConsoleWithLocationArgs({
-    required this.consoleName,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'consoleName': consoleName,
-      'location': location,
-    };
+    return <String, dynamic>{'consoleName': consoleName, 'location': location};
   }
 
-  factory GetConsoleWithLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetConsoleWithLocationArgs(
-      consoleName: pulumi.Input.fromValue(map['consoleName'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consoleName: pulumi.decodeInput(map['consoleName'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

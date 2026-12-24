@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provision_script_args.dart';
 import 'provision_script_state.dart';
 
@@ -409,15 +410,19 @@ class ProvisionScript extends pulumi.CustomResource {
   /// a database. You can create and use a database in the script or explicitly reference a
   /// google_sql_database.
   late final pulumi.Output<String?> database;
+
   /// The deletion policy for the resources created by the script. The
   /// default is "ABANDON". It must be "ABANDON" to allow Terraform to abandon the resources. If you
   /// want to delete resources, add statements in the script such as `drop … if exists`.
   late final pulumi.Output<String?> deletionPolicy;
+
   /// The description of the provision script.
   late final pulumi.Output<String?> description;
+
   /// The name of the Cloud SQL instance. Changing this forces the script to
   /// be run on the new instance.
   late final pulumi.Output<String> instance;
+
   /// The resource name of the Secret Manager secret storing the
   /// password. The secret should be a regional secret and stored in the exact same region as the Cloud
   /// SQL instance. Follow https://docs.cloud.google.com/secret-manager/regional-secrets/create-regional-secret.
@@ -425,15 +430,18 @@ class ProvisionScript extends pulumi.CustomResource {
   /// Otherwise, the script is run using the identity account used to apply your Terraform config.
   /// Changing this field forces the script to be run again.
   late final pulumi.Output<String?> passwordSecretVersion;
+
   /// The ID of the project in which the resource belongs. If it is not provided,
   /// the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The SQL script to provision database resources. Its execution time limit
   /// is 30 s and it will be canceled if it takes longer than 30 s. You can use patterns like
   /// `create if not exists …` or `if not exists (select …) then … end if` to avoid existence-related
   /// errors. If it's not possible to make a statement idempotent, you can run it once and then remove
   /// it from this script.
   late final pulumi.Output<String> script;
+
   /// The name of the built-in database user to authenticate as. For MySQL user,
   /// omit '@' and the hostname. The user should exist as a built-in user in the database.
   /// When `user` and `passwordSecretVersion` are provided, the script is run using this user.
@@ -450,11 +458,11 @@ class ProvisionScript extends pulumi.CustomResource {
     ProvisionScriptArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sql/provisionScript:ProvisionScript',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:sql/provisionScript:ProvisionScript',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String?>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -484,11 +492,11 @@ class ProvisionScript extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sql/provisionScript:ProvisionScript',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:sql/provisionScript:ProvisionScript',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String?>('deletionPolicy');
     description = registerOutput<String?>('description');

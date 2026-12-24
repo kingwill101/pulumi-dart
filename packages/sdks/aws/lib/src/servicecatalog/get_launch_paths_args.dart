@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLaunchPaths.
 /// {@endtemplate}
 /// {@macro pulumi_servicecatalog_get_launch_paths_get_launch_paths_args_doc}
-class GetLaunchPathsArgs {
+class const GetLaunchPathsArgs({
   /// Language code. Valid values: `en` (English), `jp` (Japanese), `zh` (Chinese). Default value is `en`.
-  final pulumi.Input<String?>? acceptLanguage;
+  final pulumi.Input<String?>? acceptLanguage,
+
   /// Product identifier.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> productId;
+  required final pulumi.Input<String> productId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetLaunchPathsArgs].
-  /// [acceptLanguage] Language code. Valid values: `en` (English), `jp` (Japanese), `zh` (Chinese). Default value is `en`.
-  /// [productId] Product identifier.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetLaunchPathsArgs({
-    this.acceptLanguage,
-    required this.productId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptLanguage': ?acceptLanguage,
@@ -34,11 +26,14 @@ class GetLaunchPathsArgs {
     };
   }
 
-  factory GetLaunchPathsArgs.fromMap(Map<String, dynamic> map) {
-    return GetLaunchPathsArgs(
-      acceptLanguage: (() { final guardedValue = map['acceptLanguage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptLanguage: pulumi.decodeOptionalInput(
+        map['acceptLanguage'],
+        pulumi.decodeString,
+      ),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

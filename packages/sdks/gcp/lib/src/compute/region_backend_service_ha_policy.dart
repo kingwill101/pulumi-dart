@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_backend_service_ha_policy_leader.dart';
 
-class RegionBackendServiceHaPolicy {
+class const RegionBackendServiceHaPolicy({
   /// Specifies whether fast IP move is enabled, and if so, the mechanism to achieve it.
   /// Supported values are:
   /// * `DISABLED`: Fast IP Move is disabled. You can only use the haPolicy.leader API to
@@ -17,31 +18,34 @@ class RegionBackendServiceHaPolicy {
   /// forwarding rule IP address with that VM, and both new and in-flight packets
   /// are quickly delivered to that VM.
   /// Possible values are: `DISABLED`, `GARP_RA`.
-  final pulumi.Input<String?>? fastIpMove;
+  final pulumi.Input<String?>? fastIpMove,
+
   /// Selects one of the network endpoints attached to the backend NEGs of this service as the
   /// active endpoint (the leader) that receives all traffic.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceHaPolicyLeader?>? leader;
-
-  /// Creates a new [RegionBackendServiceHaPolicy].
-  /// [fastIpMove] Specifies whether fast IP move is enabled, and if so, the mechanism to achieve it.
-  /// [leader] Selects one of the network endpoints attached to the backend NEGs of this service as the
-  const RegionBackendServiceHaPolicy({
-    this.fastIpMove,
-    this.leader,
-  });
-
+  final pulumi.Input<RegionBackendServiceHaPolicyLeader?>? leader,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fastIpMove': ?fastIpMove,
-      'leader': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceHaPolicyLeader, Map<String, dynamic>>(leader, (value) => value.toMap()),
+      'leader':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceHaPolicyLeader,
+            Map<String, dynamic>
+          >(leader, (value) => value.toMap()),
     };
   }
 
-  factory RegionBackendServiceHaPolicy.fromMap(Map<String, dynamic> map) {
-    return RegionBackendServiceHaPolicy(
-      fastIpMove: (() { final guardedValue = map['fastIpMove']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      leader: (() { final guardedValue = map['leader']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceHaPolicyLeader.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fastIpMove: pulumi.decodeOptionalInput(
+        map['fastIpMove'],
+        pulumi.decodeString,
+      ),
+      leader: pulumi.decodeOptionalObjectInput(
+        map['leader'],
+        RegionBackendServiceHaPolicyLeader.fromMap,
+      ),
     );
   }
 }

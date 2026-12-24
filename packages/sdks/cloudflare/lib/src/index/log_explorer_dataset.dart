@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_explorer_dataset_args.dart';
 import 'log_explorer_dataset_field.dart';
 import 'log_explorer_dataset_state.dart';
@@ -228,22 +229,29 @@ import 'log_explorer_dataset_state.dart';
 class LogExplorerDataset extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// RFC3339 timestamp recording when the API created this dataset.
   late final pulumi.Output<String> createdAt;
+
   /// Dataset type name to create (e.g. `httpRequests`).
   late final pulumi.Output<String> dataset;
+
   /// Unique dataset ID.
   late final pulumi.Output<String> datasetId;
+
   /// Set to `false` to allow deletion of this dataset.
   late final pulumi.Output<bool> deletionProtection;
+
   /// Whether to enable or disable log ingest for this dataset.
   late final pulumi.Output<bool> enabled;
+
   /// Controls which fields the API ingests. Defaults to all available
   /// fields when absent.
   /// Each dataset requires its own timestamp field to remain enabled (the
   /// field name varies per dataset type); omitting it from an explicit
   /// selection is rejected by the API.
   late final pulumi.Output<List<LogExplorerDatasetField>> fields;
+
   /// Optional Logpush filter predicate to restrict which events are ingested.
   /// Omitting this attribute means no filter. An empty string also means no filter.
   /// Removing a configured filter sends an empty string to clear it in the API.
@@ -251,15 +259,20 @@ class LogExplorerDataset extends pulumi.CustomResource {
   /// See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)
   /// for syntax and examples.
   late final pulumi.Output<String> filter;
+
   /// Whether to filter attack traffic from the Logpush job. The API defaults to true on creation for http*requests, firewall*events, and network*analytics*logs. If omitted on update, the existing setting is kept. The API omits this setting for datasets that do not support it.
   late final pulumi.Output<bool> filterAttackTraffic;
+
   /// Public ID of the account or zone that owns this dataset.
   late final pulumi.Output<String> objectId;
+
   /// Whether this dataset belongs to an account or a zone.
   /// Available values: "account", "zone".
   late final pulumi.Output<String> objectType;
+
   /// RFC3339 timestamp recording when the API last updated this dataset.
   late final pulumi.Output<String> updatedAt;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -272,18 +285,25 @@ class LogExplorerDataset extends pulumi.CustomResource {
     LogExplorerDatasetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logExplorerDataset:LogExplorerDataset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/logExplorerDataset:LogExplorerDataset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     createdAt = registerOutput<String>('createdAt');
     dataset = registerOutput<String>('dataset');
     datasetId = registerOutput<String>('datasetId');
     deletionProtection = registerOutput<bool>('deletionProtection');
     enabled = registerOutput<bool>('enabled');
-    fields = registerOutput<List<LogExplorerDatasetField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogExplorerDatasetField>(guardedValue, (value) => LogExplorerDatasetField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<LogExplorerDatasetField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LogExplorerDatasetField.fromMap),
+      ),
+    );
     filter = registerOutput<String>('filter');
     filterAttackTraffic = registerOutput<bool>('filterAttackTraffic');
     objectId = registerOutput<String>('objectId');
@@ -311,18 +331,25 @@ class LogExplorerDataset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logExplorerDataset:LogExplorerDataset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/logExplorerDataset:LogExplorerDataset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     createdAt = registerOutput<String>('createdAt');
     dataset = registerOutput<String>('dataset');
     datasetId = registerOutput<String>('datasetId');
     deletionProtection = registerOutput<bool>('deletionProtection');
     enabled = registerOutput<bool>('enabled');
-    fields = registerOutput<List<LogExplorerDatasetField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogExplorerDatasetField>(guardedValue, (value) => LogExplorerDatasetField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<LogExplorerDatasetField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LogExplorerDatasetField.fromMap),
+      ),
+    );
     filter = registerOutput<String>('filter');
     filterAttackTraffic = registerOutput<bool>('filterAttackTraffic');
     objectId = registerOutput<String>('objectId');
@@ -346,7 +373,14 @@ class LogExplorerDataset extends pulumi.CustomResource {
     datasetId = registerOutput<String>('datasetId');
     deletionProtection = registerOutput<bool>('deletionProtection');
     enabled = registerOutput<bool>('enabled');
-    fields = registerOutput<List<LogExplorerDatasetField>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogExplorerDatasetField>(guardedValue, (value) => LogExplorerDatasetField.fromMap((value as Map).cast<String, dynamic>())); });
+    fields = registerOutput<List<LogExplorerDatasetField>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LogExplorerDatasetField.fromMap),
+      ),
+    );
     filter = registerOutput<String>('filter');
     filterAttackTraffic = registerOutput<bool>('filterAttackTraffic');
     objectId = registerOutput<String>('objectId');

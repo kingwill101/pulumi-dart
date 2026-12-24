@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkforcePoolAccessRestrictionsAllowedService {
+class const WorkforcePoolAccessRestrictionsAllowedService({
   /// Domain name of the service.
   /// Example: console.cloud.google
-  final pulumi.Input<String?>? domain;
-
-  /// Creates a new [WorkforcePoolAccessRestrictionsAllowedService].
-  /// [domain] Domain name of the service.
-  const WorkforcePoolAccessRestrictionsAllowedService({
-    this.domain,
-  });
-
+  final pulumi.Input<String?>? domain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': ?domain,
-    };
+    return <String, dynamic>{'domain': ?domain};
   }
 
-  factory WorkforcePoolAccessRestrictionsAllowedService.fromMap(Map<String, dynamic> map) {
-    return WorkforcePoolAccessRestrictionsAllowedService(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
     );
   }
 }

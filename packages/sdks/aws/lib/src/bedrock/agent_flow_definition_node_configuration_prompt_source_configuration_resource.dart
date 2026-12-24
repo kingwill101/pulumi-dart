@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationResource {
+class const AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationResource({
   /// ARN of the prompt from Prompt management.
-  final pulumi.Input<String> promptArn;
-
-  /// Creates a new [AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationResource].
-  /// [promptArn] ARN of the prompt from Prompt management.
-  const AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationResource({
-    required this.promptArn,
-  });
-
+  required final pulumi.Input<String> promptArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'promptArn': promptArn,
-    };
+    return <String, dynamic>{'promptArn': promptArn};
   }
 
-  factory AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationResource.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeConfigurationPromptSourceConfigurationResource(
-      promptArn: pulumi.Input.fromValue(map['promptArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      promptArn: pulumi.decodeInput(map['promptArn'], pulumi.decodeString),
     );
   }
 }

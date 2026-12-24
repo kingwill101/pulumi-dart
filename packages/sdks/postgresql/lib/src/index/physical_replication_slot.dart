@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'physical_replication_slot_args.dart';
 import 'physical_replication_slot_state.dart';
 
@@ -122,11 +123,11 @@ class PhysicalReplicationSlot extends pulumi.CustomResource {
     PhysicalReplicationSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/physicalReplicationSlot:PhysicalReplicationSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
-        ) {
+         'postgresql:index/physicalReplicationSlot:PhysicalReplicationSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
   }
 
@@ -149,11 +150,11 @@ class PhysicalReplicationSlot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/physicalReplicationSlot:PhysicalReplicationSlot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'postgresql:index/physicalReplicationSlot:PhysicalReplicationSlot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
   }
 
@@ -166,6 +167,6 @@ class PhysicalReplicationSlot extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

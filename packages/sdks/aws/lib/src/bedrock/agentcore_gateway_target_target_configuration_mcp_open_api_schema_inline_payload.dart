@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationMcpOpenApiSchemaInlinePayload {
+class const AgentcoreGatewayTargetTargetConfigurationMcpOpenApiSchemaInlinePayload({
   /// Inline schema payload content.
-  final pulumi.Input<String> payload;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationMcpOpenApiSchemaInlinePayload].
-  /// [payload] Inline schema payload content.
-  const AgentcoreGatewayTargetTargetConfigurationMcpOpenApiSchemaInlinePayload({
-    required this.payload,
-  });
-
+  required final pulumi.Input<String> payload,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'payload': payload,
-    };
+    return <String, dynamic>{'payload': payload};
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationMcpOpenApiSchemaInlinePayload.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationMcpOpenApiSchemaInlinePayload(
-      payload: pulumi.Input.fromValue(map['payload'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      payload: pulumi.decodeInput(map['payload'], pulumi.decodeString),
     );
   }
 }

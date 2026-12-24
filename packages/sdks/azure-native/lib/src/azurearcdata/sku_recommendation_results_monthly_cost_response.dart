@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Monthly cost of the particular SKU.
-class SkuRecommendationResultsMonthlyCostResponse {
+class const SkuRecommendationResultsMonthlyCostResponse({
   /// Represents the Cost of Compute.
-  final pulumi.Input<double?>? computeCost;
+  final pulumi.Input<double?>? computeCost,
+
   /// Represents the Cost of Storage.
-  final pulumi.Input<double?>? storageCost;
+  final pulumi.Input<double?>? storageCost,
+
   /// Represents the Total Cost.
-  final pulumi.Input<double?>? totalCost;
-
-  /// Creates a new [SkuRecommendationResultsMonthlyCostResponse].
-  /// [computeCost] Represents the Cost of Compute.
-  /// [storageCost] Represents the Cost of Storage.
-  /// [totalCost] Represents the Total Cost.
-  const SkuRecommendationResultsMonthlyCostResponse({
-    this.computeCost,
-    this.storageCost,
-    this.totalCost,
-  });
-
+  final pulumi.Input<double?>? totalCost,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeCost': ?computeCost,
@@ -29,11 +21,20 @@ class SkuRecommendationResultsMonthlyCostResponse {
     };
   }
 
-  factory SkuRecommendationResultsMonthlyCostResponse.fromMap(Map<String, dynamic> map) {
-    return SkuRecommendationResultsMonthlyCostResponse(
-      computeCost: (() { final guardedValue = map['computeCost']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      storageCost: (() { final guardedValue = map['storageCost']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      totalCost: (() { final guardedValue = map['totalCost']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeCost: pulumi.decodeOptionalInput(
+        map['computeCost'],
+        pulumi.decodeNumber,
+      ),
+      storageCost: pulumi.decodeOptionalInput(
+        map['storageCost'],
+        pulumi.decodeNumber,
+      ),
+      totalCost: pulumi.decodeOptionalInput(
+        map['totalCost'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

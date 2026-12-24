@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerTenant.
 /// {@endtemplate}
 /// {@macro pulumi_beyondcorp_v1alpha_get_partner_tenant_args_doc}
-class GetPartnerTenantArgs {
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> partnerTenantId;
-
-  /// Creates a new [GetPartnerTenantArgs].
-  /// [organizationId] Required.
-  /// [partnerTenantId] Required.
-  const GetPartnerTenantArgs({
-    required this.organizationId,
-    required this.partnerTenantId,
-  });
-
+class const GetPartnerTenantArgs({
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> partnerTenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationId': organizationId,
@@ -25,10 +17,16 @@ class GetPartnerTenantArgs {
     };
   }
 
-  factory GetPartnerTenantArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerTenantArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      partnerTenantId: pulumi.Input.fromValue(map['partnerTenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      partnerTenantId: pulumi.decodeInput(
+        map['partnerTenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

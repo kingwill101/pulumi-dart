@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkSecurityPerimeterProfile.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_security_perimeter_profile_get_network_security_perimeter_profile_args_doc}
-class GetNetworkSecurityPerimeterProfileArgs {
+class const GetNetworkSecurityPerimeterProfileArgs({
   /// The name of this Network Security Perimeter Profile.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the Network Security Perimeter.
-  final pulumi.Input<String> networkSecurityPerimeterId;
-
-  /// Creates a new [GetNetworkSecurityPerimeterProfileArgs].
-  /// [name] The name of this Network Security Perimeter Profile.
-  /// [networkSecurityPerimeterId] The ID of the Network Security Perimeter.
-  const GetNetworkSecurityPerimeterProfileArgs({
-    required this.name,
-    required this.networkSecurityPerimeterId,
-  });
-
+  required final pulumi.Input<String> networkSecurityPerimeterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetNetworkSecurityPerimeterProfileArgs {
     };
   }
 
-  factory GetNetworkSecurityPerimeterProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkSecurityPerimeterProfileArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      networkSecurityPerimeterId: pulumi.Input.fromValue(map['networkSecurityPerimeterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      networkSecurityPerimeterId: pulumi.decodeInput(
+        map['networkSecurityPerimeterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

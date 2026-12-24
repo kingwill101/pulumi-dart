@@ -1,39 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_memory_configuration_session_summary_configuration.dart';
 
-class AgentAgentMemoryConfiguration {
+class const AgentAgentMemoryConfiguration({
   /// Type of memory being stored by the agent. See [AWS API documentation](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_MemoryConfiguration.html) for possible values.
-  final pulumi.Input<List<String>> enabledMemoryTypes;
+  required final pulumi.Input<List<String>> enabledMemoryTypes,
+
   /// Configuration block for `SESSION_SUMMARY` memory type enabled for the agent. See `sessionSummaryConfiguration` Block for details.
-  final pulumi.Input<List<AgentAgentMemoryConfigurationSessionSummaryConfiguration>> sessionSummaryConfigurations;
+  required final pulumi.Input<
+    List<AgentAgentMemoryConfigurationSessionSummaryConfiguration>
+  >
+  sessionSummaryConfigurations,
+
   /// Number of days the agent is configured to retain the conversational context. Minimum value of 0, maximum value of 30.
-  final pulumi.Input<int> storageDays;
-
-  /// Creates a new [AgentAgentMemoryConfiguration].
-  /// [enabledMemoryTypes] Type of memory being stored by the agent. See [AWS API documentation](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_MemoryConfiguration.html) for possible values.
-  /// [sessionSummaryConfigurations] Configuration block for `SESSION_SUMMARY` memory type enabled for the agent. See `sessionSummaryConfiguration` Block for details.
-  /// [storageDays] Number of days the agent is configured to retain the conversational context. Minimum value of 0, maximum value of 30.
-  const AgentAgentMemoryConfiguration({
-    required this.enabledMemoryTypes,
-    required this.sessionSummaryConfigurations,
-    required this.storageDays,
-  });
-
+  required final pulumi.Input<int> storageDays,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabledMemoryTypes': enabledMemoryTypes,
-      'sessionSummaryConfigurations': pulumi.Input.mapInputValue<List<AgentAgentMemoryConfigurationSessionSummaryConfiguration>, List<Map<String, dynamic>>>(sessionSummaryConfigurations, (value) => pulumi.Input.encodeList<AgentAgentMemoryConfigurationSessionSummaryConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sessionSummaryConfigurations':
+          pulumi.Input.mapInputValue<
+            List<AgentAgentMemoryConfigurationSessionSummaryConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            sessionSummaryConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AgentAgentMemoryConfigurationSessionSummaryConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'storageDays': storageDays,
     };
   }
 
-  factory AgentAgentMemoryConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentAgentMemoryConfiguration(
-      enabledMemoryTypes: pulumi.Input.fromValue((map['enabledMemoryTypes'] as List).cast<String>()),
-      sessionSummaryConfigurations: pulumi.Input.fromValue(pulumi.Input.decodeList<AgentAgentMemoryConfigurationSessionSummaryConfiguration>(map['sessionSummaryConfigurations']!, (value) => AgentAgentMemoryConfigurationSessionSummaryConfiguration.fromMap((value as Map).cast<String, dynamic>()))),
-      storageDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['storageDays'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledMemoryTypes: pulumi.decodeInput(
+        map['enabledMemoryTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sessionSummaryConfigurations: pulumi.decodeInput(
+        map['sessionSummaryConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentAgentMemoryConfigurationSessionSummaryConfiguration.fromMap,
+        ),
+      ),
+      storageDays: pulumi.decodeInput(map['storageDays'], pulumi.decodeInt),
     );
   }
 }

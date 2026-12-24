@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tracker_association_args.dart';
 import 'tracker_association_state.dart';
 
@@ -187,8 +188,10 @@ import 'tracker_association_state.dart';
 class TrackerAssociation extends pulumi.CustomResource {
   /// ARN for the geofence collection to be associated to tracker resource. Used when you need to specify a resource across all AWS.
   late final pulumi.Output<String> consumerArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The name of the tracker resource to be associated with a geofence collection.
   late final pulumi.Output<String> trackerName;
 
@@ -201,11 +204,11 @@ class TrackerAssociation extends pulumi.CustomResource {
     TrackerAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:location/trackerAssociation:TrackerAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:location/trackerAssociation:TrackerAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     consumerArn = registerOutput<String>('consumerArn');
     region = registerOutput<String>('region');
     trackerName = registerOutput<String>('trackerName');
@@ -230,11 +233,11 @@ class TrackerAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:location/trackerAssociation:TrackerAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:location/trackerAssociation:TrackerAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     consumerArn = registerOutput<String>('consumerArn');
     region = registerOutput<String>('region');
     trackerName = registerOutput<String>('trackerName');

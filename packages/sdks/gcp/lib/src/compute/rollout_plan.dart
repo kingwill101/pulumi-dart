@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rollout_plan_args.dart';
 import 'rollout_plan_state.dart';
 import 'rollout_plan_wave.dart';
@@ -258,19 +259,25 @@ class RolloutPlan extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// The location scope of the rollout plan.
   /// Possible values are: `LOCATION_SCOPE_UNSPECIFIED`, `ZONAL`, `REGIONAL`.
   late final pulumi.Output<String?> locationScope;
+
   /// Name of the resource. Provided by the client when the resource is created.
   /// The name must be 1-63 characters long, and comply with RFC1035.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The waves included in this rollout plan.
   /// Structure is documented below.
   late final pulumi.Output<List<RolloutPlanWave>> waves;
@@ -284,18 +291,24 @@ class RolloutPlan extends pulumi.CustomResource {
     RolloutPlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/rolloutPlan:RolloutPlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/rolloutPlan:RolloutPlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationScope = registerOutput<String?>('locationScope');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    waves = registerOutput<List<RolloutPlanWave>>('waves', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutPlanWave>(guardedValue, (value) => RolloutPlanWave.fromMap((value as Map).cast<String, dynamic>())); });
+    waves = registerOutput<List<RolloutPlanWave>>(
+      'waves',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RolloutPlanWave.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [RolloutPlan] resource's state with the given [name] and [id].
@@ -317,18 +330,24 @@ class RolloutPlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/rolloutPlan:RolloutPlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/rolloutPlan:RolloutPlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationScope = registerOutput<String?>('locationScope');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    waves = registerOutput<List<RolloutPlanWave>>('waves', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutPlanWave>(guardedValue, (value) => RolloutPlanWave.fromMap((value as Map).cast<String, dynamic>())); });
+    waves = registerOutput<List<RolloutPlanWave>>(
+      'waves',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RolloutPlanWave.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RolloutPlan] resource.
@@ -343,9 +362,15 @@ class RolloutPlan extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     locationScope = registerOutput<String?>('locationScope');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    waves = registerOutput<List<RolloutPlanWave>>('waves', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutPlanWave>(guardedValue, (value) => RolloutPlanWave.fromMap((value as Map).cast<String, dynamic>())); });
+    waves = registerOutput<List<RolloutPlanWave>>(
+      'waves',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RolloutPlanWave.fromMap),
+      ),
+    );
   }
 }

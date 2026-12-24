@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_broker_args.dart';
 import 'get_broker_engine_types_args.dart';
 import 'get_broker_engine_types_result.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetBrokerResult> getBrokerOutput(
   GetBrokerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:mq/getBroker:getBroker',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:mq/getBroker:getBroker',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerResult.fromMap);
 }
 
 /// Provides details about available MQ broker engine types. Use this data source to retrieve supported engine types and their versions for Amazon MQ brokers.
@@ -155,11 +158,13 @@ pulumi.Output<GetBrokerEngineTypesResult> getBrokerEngineTypesOutput(
   GetBrokerEngineTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:mq/getBrokerEngineTypes:getBrokerEngineTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerEngineTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:mq/getBrokerEngineTypes:getBrokerEngineTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerEngineTypesResult.fromMap);
 }
 
 /// Provides details about available MQ broker instance type offerings. Use this data source to discover supported instance types, storage types, and deployment modes for Amazon MQ brokers.
@@ -432,9 +437,11 @@ pulumi.Output<GetInstanceTypeOfferingsResult> getInstanceTypeOfferingsOutput(
   GetInstanceTypeOfferingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:mq/getInstanceTypeOfferings:getInstanceTypeOfferings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTypeOfferingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:mq/getInstanceTypeOfferings:getInstanceTypeOfferings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTypeOfferingsResult.fromMap);
 }

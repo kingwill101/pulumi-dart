@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InMage specific protection profile details.
-class InMagePolicyDetailsResponse {
+class const InMagePolicyDetailsResponse({
   /// The app consistent snapshot frequency in minutes.
-  final pulumi.Input<int?>? appConsistentFrequencyInMinutes;
+  final pulumi.Input<int?>? appConsistentFrequencyInMinutes,
+
   /// Gets the class type. Overridden in derived classes.
   /// Expected value is 'InMage'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// A value indicating whether multi-VM sync has to be enabled.
-  final pulumi.Input<String?>? multiVmSyncStatus;
+  final pulumi.Input<String?>? multiVmSyncStatus,
+
   /// The duration in minutes until which the recovery points need to be stored.
-  final pulumi.Input<int?>? recoveryPointHistory;
+  final pulumi.Input<int?>? recoveryPointHistory,
+
   /// The recovery point threshold in minutes.
-  final pulumi.Input<int?>? recoveryPointThresholdInMinutes;
-
-  /// Creates a new [InMagePolicyDetailsResponse].
-  /// [appConsistentFrequencyInMinutes] The app consistent snapshot frequency in minutes.
-  /// [instanceType] Gets the class type. Overridden in derived classes.
-  /// [multiVmSyncStatus] A value indicating whether multi-VM sync has to be enabled.
-  /// [recoveryPointHistory] The duration in minutes until which the recovery points need to be stored.
-  /// [recoveryPointThresholdInMinutes] The recovery point threshold in minutes.
-  const InMagePolicyDetailsResponse({
-    this.appConsistentFrequencyInMinutes,
-    required this.instanceType,
-    this.multiVmSyncStatus,
-    this.recoveryPointHistory,
-    this.recoveryPointThresholdInMinutes,
-  });
-
+  final pulumi.Input<int?>? recoveryPointThresholdInMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appConsistentFrequencyInMinutes': ?appConsistentFrequencyInMinutes,
@@ -40,13 +30,28 @@ class InMagePolicyDetailsResponse {
     };
   }
 
-  factory InMagePolicyDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMagePolicyDetailsResponse(
-      appConsistentFrequencyInMinutes: (() { final guardedValue = map['appConsistentFrequencyInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      multiVmSyncStatus: (() { final guardedValue = map['multiVmSyncStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryPointHistory: (() { final guardedValue = map['recoveryPointHistory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      recoveryPointThresholdInMinutes: (() { final guardedValue = map['recoveryPointThresholdInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appConsistentFrequencyInMinutes: pulumi.decodeOptionalInput(
+        map['appConsistentFrequencyInMinutes'],
+        pulumi.decodeInt,
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      multiVmSyncStatus: pulumi.decodeOptionalInput(
+        map['multiVmSyncStatus'],
+        pulumi.decodeString,
+      ),
+      recoveryPointHistory: pulumi.decodeOptionalInput(
+        map['recoveryPointHistory'],
+        pulumi.decodeInt,
+      ),
+      recoveryPointThresholdInMinutes: pulumi.decodeOptionalInput(
+        map['recoveryPointThresholdInMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_aaddata_connector_args.dart';
 import 'get_aaddata_connector_result.dart';
 import 'get_aatpdata_connector_args.dart';
@@ -122,11 +123,13 @@ pulumi.Output<GetAADDataConnectorResult> getAADDataConnectorOutput(
   GetAADDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAADDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAADDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAADDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAADDataConnectorResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -151,11 +154,13 @@ pulumi.Output<GetAATPDataConnectorResult> getAATPDataConnectorOutput(
   GetAATPDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAATPDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAATPDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAATPDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAATPDataConnectorResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -180,11 +185,13 @@ pulumi.Output<GetASCDataConnectorResult> getASCDataConnectorOutput(
   GetASCDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getASCDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetASCDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getASCDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetASCDataConnectorResult.fromMap);
 }
 
 /// Gets the action of alert rule.
@@ -211,11 +218,13 @@ pulumi.Output<GetActionResult> getActionOutput(
   GetActionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionResult.fromMap);
 }
 
 /// Gets an entity query.
@@ -236,15 +245,18 @@ Future<GetActivityCustomEntityQueryResult> getActivityCustomEntityQuery(
   return GetActivityCustomEntityQueryResult.fromMap(result);
 }
 
-pulumi.Output<GetActivityCustomEntityQueryResult> getActivityCustomEntityQueryOutput(
+pulumi.Output<GetActivityCustomEntityQueryResult>
+getActivityCustomEntityQueryOutput(
   GetActivityCustomEntityQueryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getActivityCustomEntityQuery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActivityCustomEntityQueryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getActivityCustomEntityQuery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActivityCustomEntityQueryResult.fromMap);
 }
 
 /// Gets a setting.
@@ -269,11 +281,13 @@ pulumi.Output<GetAnomaliesResult> getAnomaliesOutput(
   GetAnomaliesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAnomalies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnomaliesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAnomalies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnomaliesResult.fromMap);
 }
 
 /// Gets the Security ML Analytics Settings.
@@ -281,7 +295,8 @@ pulumi.Output<GetAnomaliesResult> getAnomaliesOutput(
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securityinsights_get_anomaly_security_mlanalytics_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAnomalySecurityMLAnalyticsSettingsResult> getAnomalySecurityMLAnalyticsSettings(
+Future<GetAnomalySecurityMLAnalyticsSettingsResult>
+getAnomalySecurityMLAnalyticsSettings(
   GetAnomalySecurityMLAnalyticsSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -294,15 +309,18 @@ Future<GetAnomalySecurityMLAnalyticsSettingsResult> getAnomalySecurityMLAnalytic
   return GetAnomalySecurityMLAnalyticsSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetAnomalySecurityMLAnalyticsSettingsResult> getAnomalySecurityMLAnalyticsSettingsOutput(
+pulumi.Output<GetAnomalySecurityMLAnalyticsSettingsResult>
+getAnomalySecurityMLAnalyticsSettingsOutput(
   GetAnomalySecurityMLAnalyticsSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAnomalySecurityMLAnalyticsSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnomalySecurityMLAnalyticsSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAnomalySecurityMLAnalyticsSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnomalySecurityMLAnalyticsSettingsResult.fromMap);
 }
 
 /// Gets the automation rule.
@@ -329,11 +347,13 @@ pulumi.Output<GetAutomationRuleResult> getAutomationRuleOutput(
   GetAutomationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAutomationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutomationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAutomationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutomationRuleResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -354,15 +374,18 @@ Future<GetAwsCloudTrailDataConnectorResult> getAwsCloudTrailDataConnector(
   return GetAwsCloudTrailDataConnectorResult.fromMap(result);
 }
 
-pulumi.Output<GetAwsCloudTrailDataConnectorResult> getAwsCloudTrailDataConnectorOutput(
+pulumi.Output<GetAwsCloudTrailDataConnectorResult>
+getAwsCloudTrailDataConnectorOutput(
   GetAwsCloudTrailDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getAwsCloudTrailDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAwsCloudTrailDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getAwsCloudTrailDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAwsCloudTrailDataConnectorResult.fromMap);
 }
 
 /// Gets a bookmark.
@@ -389,11 +412,13 @@ pulumi.Output<GetBookmarkResult> getBookmarkOutput(
   GetBookmarkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getBookmark',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBookmarkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getBookmark',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBookmarkResult.fromMap);
 }
 
 /// Gets a bookmark relation.
@@ -420,11 +445,13 @@ pulumi.Output<GetBookmarkRelationResult> getBookmarkRelationOutput(
   GetBookmarkRelationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getBookmarkRelation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBookmarkRelationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getBookmarkRelation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBookmarkRelationResult.fromMap);
 }
 
 /// Gets an installed packages by its id.
@@ -451,11 +478,13 @@ pulumi.Output<GetContentPackageResult> getContentPackageOutput(
   GetContentPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getContentPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContentPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getContentPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContentPackageResult.fromMap);
 }
 
 /// Gets a template byt its identifier.
@@ -485,11 +514,13 @@ pulumi.Output<GetContentTemplateResult> getContentTemplateOutput(
   GetContentTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getContentTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContentTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getContentTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContentTemplateResult.fromMap);
 }
 
 /// Gets a data connector definition.
@@ -497,7 +528,8 @@ pulumi.Output<GetContentTemplateResult> getContentTemplateOutput(
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securityinsights_get_customizable_connector_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCustomizableConnectorDefinitionResult> getCustomizableConnectorDefinition(
+Future<GetCustomizableConnectorDefinitionResult>
+getCustomizableConnectorDefinition(
   GetCustomizableConnectorDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -510,15 +542,18 @@ Future<GetCustomizableConnectorDefinitionResult> getCustomizableConnectorDefinit
   return GetCustomizableConnectorDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomizableConnectorDefinitionResult> getCustomizableConnectorDefinitionOutput(
+pulumi.Output<GetCustomizableConnectorDefinitionResult>
+getCustomizableConnectorDefinitionOutput(
   GetCustomizableConnectorDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getCustomizableConnectorDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomizableConnectorDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getCustomizableConnectorDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomizableConnectorDefinitionResult.fromMap);
 }
 
 /// Timeline for an entity.
@@ -545,11 +580,13 @@ pulumi.Output<GetEntitiesGetTimelineResult> getEntitiesGetTimelineOutput(
   GetEntitiesGetTimelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getEntitiesGetTimeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntitiesGetTimelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getEntitiesGetTimeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntitiesGetTimelineResult.fromMap);
 }
 
 /// Gets a setting.
@@ -574,11 +611,13 @@ pulumi.Output<GetEntityAnalyticsResult> getEntityAnalyticsOutput(
   GetEntityAnalyticsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getEntityAnalytics',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityAnalyticsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getEntityAnalytics',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityAnalyticsResult.fromMap);
 }
 
 /// Execute Insights for an entity.
@@ -605,11 +644,13 @@ pulumi.Output<GetEntityInsightsResult> getEntityInsightsOutput(
   GetEntityInsightsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getEntityInsights',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityInsightsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getEntityInsights',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityInsightsResult.fromMap);
 }
 
 /// Gets a setting.
@@ -634,11 +675,13 @@ pulumi.Output<GetEyesOnResult> getEyesOnOutput(
   GetEyesOnArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getEyesOn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEyesOnResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getEyesOn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEyesOnResult.fromMap);
 }
 
 /// Gets a file import.
@@ -665,11 +708,13 @@ pulumi.Output<GetFileImportResult> getFileImportOutput(
   GetFileImportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getFileImport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFileImportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getFileImport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFileImportResult.fromMap);
 }
 
 /// Gets the alert rule.
@@ -694,11 +739,13 @@ pulumi.Output<GetFusionAlertRuleResult> getFusionAlertRuleOutput(
   GetFusionAlertRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getFusionAlertRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFusionAlertRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getFusionAlertRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFusionAlertRuleResult.fromMap);
 }
 
 /// Gets a hunt, without relations and comments.
@@ -725,11 +772,13 @@ pulumi.Output<GetHuntResult> getHuntOutput(
   GetHuntArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getHunt',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHuntResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getHunt',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHuntResult.fromMap);
 }
 
 /// Gets a hunt comment
@@ -756,11 +805,13 @@ pulumi.Output<GetHuntCommentResult> getHuntCommentOutput(
   GetHuntCommentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getHuntComment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHuntCommentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getHuntComment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHuntCommentResult.fromMap);
 }
 
 /// Gets a hunt relation
@@ -787,11 +838,13 @@ pulumi.Output<GetHuntRelationResult> getHuntRelationOutput(
   GetHuntRelationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getHuntRelation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHuntRelationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getHuntRelation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHuntRelationResult.fromMap);
 }
 
 /// Gets a given incident.
@@ -818,11 +871,13 @@ pulumi.Output<GetIncidentResult> getIncidentOutput(
   GetIncidentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getIncident',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIncidentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getIncident',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIncidentResult.fromMap);
 }
 
 /// Gets a comment for a given incident.
@@ -849,11 +904,13 @@ pulumi.Output<GetIncidentCommentResult> getIncidentCommentOutput(
   GetIncidentCommentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getIncidentComment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIncidentCommentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getIncidentComment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIncidentCommentResult.fromMap);
 }
 
 /// Gets a relation for a given incident.
@@ -880,11 +937,13 @@ pulumi.Output<GetIncidentRelationResult> getIncidentRelationOutput(
   GetIncidentRelationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getIncidentRelation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIncidentRelationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getIncidentRelation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIncidentRelationResult.fromMap);
 }
 
 /// Gets an incident task.
@@ -911,11 +970,13 @@ pulumi.Output<GetIncidentTaskResult> getIncidentTaskOutput(
   GetIncidentTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getIncidentTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIncidentTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getIncidentTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIncidentTaskResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -940,11 +1001,13 @@ pulumi.Output<GetMCASDataConnectorResult> getMCASDataConnectorOutput(
   GetMCASDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getMCASDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMCASDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getMCASDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMCASDataConnectorResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -969,11 +1032,13 @@ pulumi.Output<GetMDATPDataConnectorResult> getMDATPDataConnectorOutput(
   GetMDATPDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getMDATPDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMDATPDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getMDATPDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMDATPDataConnectorResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -998,11 +1063,13 @@ pulumi.Output<GetMSTIDataConnectorResult> getMSTIDataConnectorOutput(
   GetMSTIDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getMSTIDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMSTIDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getMSTIDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMSTIDataConnectorResult.fromMap);
 }
 
 /// Get a Metadata.
@@ -1029,11 +1096,13 @@ pulumi.Output<GetMetadataResult> getMetadataOutput(
   GetMetadataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getMetadata',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetadataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getMetadata',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetadataResult.fromMap);
 }
 
 /// Gets the alert rule.
@@ -1041,7 +1110,8 @@ pulumi.Output<GetMetadataResult> getMetadataOutput(
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securityinsights_get_microsoft_security_incident_creation_alert_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMicrosoftSecurityIncidentCreationAlertRuleResult> getMicrosoftSecurityIncidentCreationAlertRule(
+Future<GetMicrosoftSecurityIncidentCreationAlertRuleResult>
+getMicrosoftSecurityIncidentCreationAlertRule(
   GetMicrosoftSecurityIncidentCreationAlertRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1054,15 +1124,18 @@ Future<GetMicrosoftSecurityIncidentCreationAlertRuleResult> getMicrosoftSecurity
   return GetMicrosoftSecurityIncidentCreationAlertRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetMicrosoftSecurityIncidentCreationAlertRuleResult> getMicrosoftSecurityIncidentCreationAlertRuleOutput(
+pulumi.Output<GetMicrosoftSecurityIncidentCreationAlertRuleResult>
+getMicrosoftSecurityIncidentCreationAlertRuleOutput(
   GetMicrosoftSecurityIncidentCreationAlertRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getMicrosoftSecurityIncidentCreationAlertRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMicrosoftSecurityIncidentCreationAlertRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getMicrosoftSecurityIncidentCreationAlertRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMicrosoftSecurityIncidentCreationAlertRuleResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -1087,11 +1160,13 @@ pulumi.Output<GetOfficeDataConnectorResult> getOfficeDataConnectorOutput(
   GetOfficeDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getOfficeDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOfficeDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getOfficeDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOfficeDataConnectorResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -1099,7 +1174,8 @@ pulumi.Output<GetOfficeDataConnectorResult> getOfficeDataConnectorOutput(
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securityinsights_get_premium_microsoft_defender_for_threat_intelligence_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPremiumMicrosoftDefenderForThreatIntelligenceResult> getPremiumMicrosoftDefenderForThreatIntelligence(
+Future<GetPremiumMicrosoftDefenderForThreatIntelligenceResult>
+getPremiumMicrosoftDefenderForThreatIntelligence(
   GetPremiumMicrosoftDefenderForThreatIntelligenceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1112,15 +1188,18 @@ Future<GetPremiumMicrosoftDefenderForThreatIntelligenceResult> getPremiumMicroso
   return GetPremiumMicrosoftDefenderForThreatIntelligenceResult.fromMap(result);
 }
 
-pulumi.Output<GetPremiumMicrosoftDefenderForThreatIntelligenceResult> getPremiumMicrosoftDefenderForThreatIntelligenceOutput(
+pulumi.Output<GetPremiumMicrosoftDefenderForThreatIntelligenceResult>
+getPremiumMicrosoftDefenderForThreatIntelligenceOutput(
   GetPremiumMicrosoftDefenderForThreatIntelligenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getPremiumMicrosoftDefenderForThreatIntelligence',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPremiumMicrosoftDefenderForThreatIntelligenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getPremiumMicrosoftDefenderForThreatIntelligence',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPremiumMicrosoftDefenderForThreatIntelligenceResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -1141,15 +1220,18 @@ Future<GetRestApiPollerDataConnectorResult> getRestApiPollerDataConnector(
   return GetRestApiPollerDataConnectorResult.fromMap(result);
 }
 
-pulumi.Output<GetRestApiPollerDataConnectorResult> getRestApiPollerDataConnectorOutput(
+pulumi.Output<GetRestApiPollerDataConnectorResult>
+getRestApiPollerDataConnectorOutput(
   GetRestApiPollerDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getRestApiPollerDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestApiPollerDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getRestApiPollerDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestApiPollerDataConnectorResult.fromMap);
 }
 
 /// Gets the alert rule.
@@ -1174,11 +1256,13 @@ pulumi.Output<GetScheduledAlertRuleResult> getScheduledAlertRuleOutput(
   GetScheduledAlertRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getScheduledAlertRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledAlertRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getScheduledAlertRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledAlertRuleResult.fromMap);
 }
 
 /// Get Sentinel onboarding state
@@ -1201,15 +1285,18 @@ Future<GetSentinelOnboardingStateResult> getSentinelOnboardingState(
   return GetSentinelOnboardingStateResult.fromMap(result);
 }
 
-pulumi.Output<GetSentinelOnboardingStateResult> getSentinelOnboardingStateOutput(
+pulumi.Output<GetSentinelOnboardingStateResult>
+getSentinelOnboardingStateOutput(
   GetSentinelOnboardingStateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getSentinelOnboardingState',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSentinelOnboardingStateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getSentinelOnboardingState',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSentinelOnboardingStateResult.fromMap);
 }
 
 /// Gets a source control byt its identifier.
@@ -1236,11 +1323,13 @@ pulumi.Output<GetSourceControlResult> getSourceControlOutput(
   GetSourceControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getSourceControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getSourceControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceControlResult.fromMap);
 }
 
 /// Gets a data connector.
@@ -1265,11 +1354,13 @@ pulumi.Output<GetTIDataConnectorResult> getTIDataConnectorOutput(
   GetTIDataConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getTIDataConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTIDataConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getTIDataConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTIDataConnectorResult.fromMap);
 }
 
 /// View a threat intelligence indicator by name.
@@ -1292,15 +1383,18 @@ Future<GetThreatIntelligenceIndicatorResult> getThreatIntelligenceIndicator(
   return GetThreatIntelligenceIndicatorResult.fromMap(result);
 }
 
-pulumi.Output<GetThreatIntelligenceIndicatorResult> getThreatIntelligenceIndicatorOutput(
+pulumi.Output<GetThreatIntelligenceIndicatorResult>
+getThreatIntelligenceIndicatorOutput(
   GetThreatIntelligenceIndicatorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getThreatIntelligenceIndicator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetThreatIntelligenceIndicatorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getThreatIntelligenceIndicator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetThreatIntelligenceIndicatorResult.fromMap);
 }
 
 /// Gets a setting.
@@ -1325,11 +1419,13 @@ pulumi.Output<GetUebaResult> getUebaOutput(
   GetUebaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getUeba',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUebaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getUeba',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUebaResult.fromMap);
 }
 
 /// Get a watchlist, without its watchlist items.
@@ -1356,11 +1452,13 @@ pulumi.Output<GetWatchlistResult> getWatchlistOutput(
   GetWatchlistArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getWatchlist',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWatchlistResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getWatchlist',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWatchlistResult.fromMap);
 }
 
 /// Get a watchlist item.
@@ -1387,11 +1485,13 @@ pulumi.Output<GetWatchlistItemResult> getWatchlistItemOutput(
   GetWatchlistItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getWatchlistItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWatchlistItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getWatchlistItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWatchlistItemResult.fromMap);
 }
 
 /// Gets a workspace manager assignment
@@ -1414,15 +1514,18 @@ Future<GetWorkspaceManagerAssignmentResult> getWorkspaceManagerAssignment(
   return GetWorkspaceManagerAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceManagerAssignmentResult> getWorkspaceManagerAssignmentOutput(
+pulumi.Output<GetWorkspaceManagerAssignmentResult>
+getWorkspaceManagerAssignmentOutput(
   GetWorkspaceManagerAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getWorkspaceManagerAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceManagerAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getWorkspaceManagerAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceManagerAssignmentResult.fromMap);
 }
 
 /// Gets a workspace manager configuration
@@ -1445,15 +1548,18 @@ Future<GetWorkspaceManagerConfigurationResult> getWorkspaceManagerConfiguration(
   return GetWorkspaceManagerConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceManagerConfigurationResult> getWorkspaceManagerConfigurationOutput(
+pulumi.Output<GetWorkspaceManagerConfigurationResult>
+getWorkspaceManagerConfigurationOutput(
   GetWorkspaceManagerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getWorkspaceManagerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceManagerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getWorkspaceManagerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceManagerConfigurationResult.fromMap);
 }
 
 /// Gets a workspace manager group
@@ -1480,11 +1586,13 @@ pulumi.Output<GetWorkspaceManagerGroupResult> getWorkspaceManagerGroupOutput(
   GetWorkspaceManagerGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getWorkspaceManagerGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceManagerGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getWorkspaceManagerGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceManagerGroupResult.fromMap);
 }
 
 /// Gets a workspace manager member
@@ -1511,11 +1619,13 @@ pulumi.Output<GetWorkspaceManagerMemberResult> getWorkspaceManagerMemberOutput(
   GetWorkspaceManagerMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:getWorkspaceManagerMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceManagerMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:getWorkspaceManagerMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceManagerMemberResult.fromMap);
 }
 
 /// Get geodata for a single IP address
@@ -1542,11 +1652,13 @@ pulumi.Output<ListGeodataByIpResult> listGeodataByIpOutput(
   ListGeodataByIpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:listGeodataByIp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGeodataByIpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:listGeodataByIp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGeodataByIpResult.fromMap);
 }
 
 /// Gets a list of repositories metadata.
@@ -1569,15 +1681,18 @@ Future<ListSourceControlRepositoriesResult> listSourceControlRepositories(
   return ListSourceControlRepositoriesResult.fromMap(result);
 }
 
-pulumi.Output<ListSourceControlRepositoriesResult> listSourceControlRepositoriesOutput(
+pulumi.Output<ListSourceControlRepositoriesResult>
+listSourceControlRepositoriesOutput(
   ListSourceControlRepositoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:listSourceControlRepositories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSourceControlRepositoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:listSourceControlRepositories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSourceControlRepositoriesResult.fromMap);
 }
 
 /// Get whois information for a single domain name
@@ -1604,9 +1719,11 @@ pulumi.Output<ListWhoisByDomainResult> listWhoisByDomainOutput(
   ListWhoisByDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:securityinsights:listWhoisByDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWhoisByDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:securityinsights:listWhoisByDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWhoisByDomainResult.fromMap);
 }

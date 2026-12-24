@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersOriginRangeRequests {
+class const GetRulesetRuleActionParametersOriginRangeRequests({
   /// Whether to use range requests. `default` is the behaviour the zone gets without this rule.
   /// Available values: "on", "off", "default".
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [GetRulesetRuleActionParametersOriginRangeRequests].
-  /// [mode] Whether to use range requests. `default` is the behaviour the zone gets without this rule.
-  const GetRulesetRuleActionParametersOriginRangeRequests({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory GetRulesetRuleActionParametersOriginRangeRequests.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersOriginRangeRequests(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

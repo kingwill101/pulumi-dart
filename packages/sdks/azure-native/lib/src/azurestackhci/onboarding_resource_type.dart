@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the onboarding resource to support polymorphic resource.
-enum OnboardingResourceType implements pulumi.PulumiEnum<String> {
+enum OnboardingResourceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   hybridComputeMachine("HybridComputeMachine");
 
-  const OnboardingResourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OnboardingResourceType fromValue(String value) {
-    for (final item in OnboardingResourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OnboardingResourceType value: $value');
-  }
+  static OnboardingResourceType fromValue(String value) => switch (value) {
+    "HybridComputeMachine" => .hybridComputeMachine,
+    _ => throw ArgumentError('Unknown OnboardingResourceType value: $value'),
+  };
 }

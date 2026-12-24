@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_firestore_v1_get_database_args_doc}
-class GetDatabaseArgs {
-  final pulumi.Input<String> databaseId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatabaseArgs].
-  /// [databaseId] Required.
-  /// [project] Optional.
-  const GetDatabaseArgs({
-    required this.databaseId,
-    this.project,
-  });
-
+class const GetDatabaseArgs({
+  required final pulumi.Input<String> databaseId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'databaseId': databaseId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'databaseId': databaseId, 'project': ?project};
   }
 
-  factory GetDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseArgs(
-      databaseId: pulumi.Input.fromValue(map['databaseId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseId: pulumi.decodeInput(map['databaseId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

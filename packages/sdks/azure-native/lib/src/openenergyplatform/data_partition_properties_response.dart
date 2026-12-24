@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the properties of an individual data partition.
-class DataPartitionPropertiesResponse {
+class const DataPartitionPropertiesResponse({
   /// Name of the data partition
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Name of the data partition
-  final pulumi.Input<String?>? provisioningState;
-
-  /// Creates a new [DataPartitionPropertiesResponse].
-  /// [name] Name of the data partition
-  /// [provisioningState] Name of the data partition
-  const DataPartitionPropertiesResponse({
-    this.name,
-    this.provisioningState,
-  });
-
+  final pulumi.Input<String?>? provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -24,10 +17,13 @@ class DataPartitionPropertiesResponse {
     };
   }
 
-  factory DataPartitionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DataPartitionPropertiesResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

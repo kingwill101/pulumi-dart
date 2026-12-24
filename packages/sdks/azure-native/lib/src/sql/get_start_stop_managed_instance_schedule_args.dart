@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStartStopManagedInstanceSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_start_stop_managed_instance_schedule_args_doc}
-class GetStartStopManagedInstanceScheduleArgs {
+class const GetStartStopManagedInstanceScheduleArgs({
   /// The name of the managed instance.
-  final pulumi.Input<String> managedInstanceName;
+  required final pulumi.Input<String> managedInstanceName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the managed instance Start/Stop schedule.
-  final pulumi.Input<String> startStopScheduleName;
-
-  /// Creates a new [GetStartStopManagedInstanceScheduleArgs].
-  /// [managedInstanceName] The name of the managed instance.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [startStopScheduleName] Name of the managed instance Start/Stop schedule.
-  const GetStartStopManagedInstanceScheduleArgs({
-    required this.managedInstanceName,
-    required this.resourceGroupName,
-    required this.startStopScheduleName,
-  });
-
+  required final pulumi.Input<String> startStopScheduleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedInstanceName': managedInstanceName,
@@ -32,11 +24,20 @@ class GetStartStopManagedInstanceScheduleArgs {
     };
   }
 
-  factory GetStartStopManagedInstanceScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetStartStopManagedInstanceScheduleArgs(
-      managedInstanceName: pulumi.Input.fromValue(map['managedInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      startStopScheduleName: pulumi.Input.fromValue(map['startStopScheduleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedInstanceName: pulumi.decodeInput(
+        map['managedInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      startStopScheduleName: pulumi.decodeInput(
+        map['startStopScheduleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssessmentMetadataInSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_assessment_metadata_in_subscription_args_doc}
-class GetAssessmentMetadataInSubscriptionArgs {
+class const GetAssessmentMetadataInSubscriptionArgs({
   /// The Assessment Key - Unique key for the assessment type
-  final pulumi.Input<String> assessmentMetadataName;
-
-  /// Creates a new [GetAssessmentMetadataInSubscriptionArgs].
-  /// [assessmentMetadataName] The Assessment Key - Unique key for the assessment type
-  const GetAssessmentMetadataInSubscriptionArgs({
-    required this.assessmentMetadataName,
-  });
-
+  required final pulumi.Input<String> assessmentMetadataName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'assessmentMetadataName': assessmentMetadataName,
-    };
+    return <String, dynamic>{'assessmentMetadataName': assessmentMetadataName};
   }
 
-  factory GetAssessmentMetadataInSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssessmentMetadataInSubscriptionArgs(
-      assessmentMetadataName: pulumi.Input.fromValue(map['assessmentMetadataName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentMetadataName: pulumi.decodeInput(
+        map['assessmentMetadataName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

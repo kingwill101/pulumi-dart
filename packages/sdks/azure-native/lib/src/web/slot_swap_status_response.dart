@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the last successful slot swap operation.
-class SlotSwapStatusResponse {
+class const SlotSwapStatusResponse({
   /// The destination slot of the last swap operation.
-  final pulumi.Input<String> destinationSlotName;
+  required final pulumi.Input<String> destinationSlotName,
+
   /// The source slot of the last swap operation.
-  final pulumi.Input<String> sourceSlotName;
+  required final pulumi.Input<String> sourceSlotName,
+
   /// The time the last successful slot swap completed.
-  final pulumi.Input<String> timestampUtc;
-
-  /// Creates a new [SlotSwapStatusResponse].
-  /// [destinationSlotName] The destination slot of the last swap operation.
-  /// [sourceSlotName] The source slot of the last swap operation.
-  /// [timestampUtc] The time the last successful slot swap completed.
-  const SlotSwapStatusResponse({
-    required this.destinationSlotName,
-    required this.sourceSlotName,
-    required this.timestampUtc,
-  });
-
+  required final pulumi.Input<String> timestampUtc,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationSlotName': destinationSlotName,
@@ -29,11 +21,20 @@ class SlotSwapStatusResponse {
     };
   }
 
-  factory SlotSwapStatusResponse.fromMap(Map<String, dynamic> map) {
-    return SlotSwapStatusResponse(
-      destinationSlotName: pulumi.Input.fromValue(map['destinationSlotName'] as String),
-      sourceSlotName: pulumi.Input.fromValue(map['sourceSlotName'] as String),
-      timestampUtc: pulumi.Input.fromValue(map['timestampUtc'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationSlotName: pulumi.decodeInput(
+        map['destinationSlotName'],
+        pulumi.decodeString,
+      ),
+      sourceSlotName: pulumi.decodeInput(
+        map['sourceSlotName'],
+        pulumi.decodeString,
+      ),
+      timestampUtc: pulumi.decodeInput(
+        map['timestampUtc'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

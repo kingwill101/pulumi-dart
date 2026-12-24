@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReservedIp.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_reserved_ip_get_reserved_ip_args_doc}
-class GetReservedIpArgs {
+class const GetReservedIpArgs({
   /// The allocated IP address of the specific reserved IP to retrieve.
-  final pulumi.Input<String> ipAddress;
-
-  /// Creates a new [GetReservedIpArgs].
-  /// [ipAddress] The allocated IP address of the specific reserved IP to retrieve.
-  const GetReservedIpArgs({
-    required this.ipAddress,
-  });
-
+  required final pulumi.Input<String> ipAddress,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddress': ipAddress,
-    };
+    return <String, dynamic>{'ipAddress': ipAddress};
   }
 
-  factory GetReservedIpArgs.fromMap(Map<String, dynamic> map) {
-    return GetReservedIpArgs(
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
     );
   }
 }

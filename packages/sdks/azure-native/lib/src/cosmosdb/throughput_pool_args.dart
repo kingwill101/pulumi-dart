@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ThroughputPool.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_throughput_pool_args_doc}
-class ThroughputPoolArgs {
+class const ThroughputPoolArgs({
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Value for throughput to be shared among CosmosDB resources in the pool.
-  final pulumi.Input<int?>? maxThroughput;
+  final pulumi.Input<int?>? maxThroughput,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Cosmos DB Throughput Pool name.
-  final pulumi.Input<String?>? throughputPoolName;
-
-  /// Creates a new [ThroughputPoolArgs].
-  /// [location] The geo-location where the resource lives
-  /// [maxThroughput] Value for throughput to be shared among CosmosDB resources in the pool.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  /// [throughputPoolName] Cosmos DB Throughput Pool name.
-  const ThroughputPoolArgs({
-    this.location,
-    this.maxThroughput,
-    required this.resourceGroupName,
-    this.tags,
-    this.throughputPoolName,
-  });
-
+  final pulumi.Input<String?>? throughputPoolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -42,13 +32,28 @@ class ThroughputPoolArgs {
     };
   }
 
-  factory ThroughputPoolArgs.fromMap(Map<String, dynamic> map) {
-    return ThroughputPoolArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxThroughput: (() { final guardedValue = map['maxThroughput']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      throughputPoolName: (() { final guardedValue = map['throughputPoolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      maxThroughput: pulumi.decodeOptionalInput(
+        map['maxThroughput'],
+        pulumi.decodeInt,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      throughputPoolName: pulumi.decodeOptionalInput(
+        map['throughputPoolName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

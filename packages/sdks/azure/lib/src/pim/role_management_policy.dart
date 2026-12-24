@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_management_policy_activation_rules.dart';
 import 'role_management_policy_active_assignment_rules.dart';
 import 'role_management_policy_args.dart';
@@ -352,18 +353,28 @@ import 'role_management_policy_state.dart';
 class RoleManagementPolicy extends pulumi.CustomResource {
   /// An `activationRules` block as defined below.
   late final pulumi.Output<RoleManagementPolicyActivationRules> activationRules;
+
   /// An `activeAssignmentRules` block as defined below.
-  late final pulumi.Output<RoleManagementPolicyActiveAssignmentRules> activeAssignmentRules;
+  late final pulumi.Output<RoleManagementPolicyActiveAssignmentRules>
+  activeAssignmentRules;
+
   /// (String) The description of this policy.
   late final pulumi.Output<String> description;
+
   /// An `eligibleAssignmentRules` block as defined below.
-  late final pulumi.Output<RoleManagementPolicyEligibleAssignmentRules> eligibleAssignmentRules;
+  late final pulumi.Output<RoleManagementPolicyEligibleAssignmentRules>
+  eligibleAssignmentRules;
+
   /// (String) The name of this policy, which is typically a UUID and may change over time.
   late final pulumi.Output<String> name;
+
   /// A `notificationRules` block as defined below.
-  late final pulumi.Output<RoleManagementPolicyNotificationRules> notificationRules;
+  late final pulumi.Output<RoleManagementPolicyNotificationRules>
+  notificationRules;
+
   /// The scoped Role Definition ID of the role for which this policy will apply. Changing this forces a new resource to be created.
   late final pulumi.Output<String> roleDefinitionId;
+
   /// The scope to which this Role Management Policy will apply. Can refer to a management group, a subscription, a resource group or a resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> scope;
 
@@ -376,17 +387,43 @@ class RoleManagementPolicy extends pulumi.CustomResource {
     RoleManagementPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:pim/roleManagementPolicy:RoleManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    activationRules = registerOutput<RoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    activeAssignmentRules = registerOutput<RoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:pim/roleManagementPolicy:RoleManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    activationRules = registerOutput<RoleManagementPolicyActivationRules>(
+      'activationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleManagementPolicyActivationRules.fromMap,
+      ),
+    );
+    activeAssignmentRules =
+        registerOutput<RoleManagementPolicyActiveAssignmentRules>(
+          'activeAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleManagementPolicyActiveAssignmentRules.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
-    eligibleAssignmentRules = registerOutput<RoleManagementPolicyEligibleAssignmentRules>('eligibleAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eligibleAssignmentRules =
+        registerOutput<RoleManagementPolicyEligibleAssignmentRules>(
+          'eligibleAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleManagementPolicyEligibleAssignmentRules.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    notificationRules = registerOutput<RoleManagementPolicyNotificationRules>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationRules = registerOutput<RoleManagementPolicyNotificationRules>(
+      'notificationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleManagementPolicyNotificationRules.fromMap,
+      ),
+    );
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
     scope = registerOutput<String>('scope');
   }
@@ -410,17 +447,43 @@ class RoleManagementPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:pim/roleManagementPolicy:RoleManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    activationRules = registerOutput<RoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    activeAssignmentRules = registerOutput<RoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:pim/roleManagementPolicy:RoleManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activationRules = registerOutput<RoleManagementPolicyActivationRules>(
+      'activationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleManagementPolicyActivationRules.fromMap,
+      ),
+    );
+    activeAssignmentRules =
+        registerOutput<RoleManagementPolicyActiveAssignmentRules>(
+          'activeAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleManagementPolicyActiveAssignmentRules.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
-    eligibleAssignmentRules = registerOutput<RoleManagementPolicyEligibleAssignmentRules>('eligibleAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eligibleAssignmentRules =
+        registerOutput<RoleManagementPolicyEligibleAssignmentRules>(
+          'eligibleAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleManagementPolicyEligibleAssignmentRules.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    notificationRules = registerOutput<RoleManagementPolicyNotificationRules>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationRules = registerOutput<RoleManagementPolicyNotificationRules>(
+      'notificationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleManagementPolicyNotificationRules.fromMap,
+      ),
+    );
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
     scope = registerOutput<String>('scope');
   }
@@ -434,12 +497,38 @@ class RoleManagementPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    activationRules = registerOutput<RoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    activeAssignmentRules = registerOutput<RoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activationRules = registerOutput<RoleManagementPolicyActivationRules>(
+      'activationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleManagementPolicyActivationRules.fromMap,
+      ),
+    );
+    activeAssignmentRules =
+        registerOutput<RoleManagementPolicyActiveAssignmentRules>(
+          'activeAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleManagementPolicyActiveAssignmentRules.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
-    eligibleAssignmentRules = registerOutput<RoleManagementPolicyEligibleAssignmentRules>('eligibleAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    notificationRules = registerOutput<RoleManagementPolicyNotificationRules>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eligibleAssignmentRules =
+        registerOutput<RoleManagementPolicyEligibleAssignmentRules>(
+          'eligibleAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoleManagementPolicyEligibleAssignmentRules.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    notificationRules = registerOutput<RoleManagementPolicyNotificationRules>(
+      'notificationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RoleManagementPolicyNotificationRules.fromMap,
+      ),
+    );
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
     scope = registerOutput<String>('scope');
   }

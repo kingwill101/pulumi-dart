@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage {
-  final pulumi.Input<String> revisionDatetime;
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage].
-  /// [revisionDatetime] Required.
-  /// [version] Required.
-  const GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage({
-    required this.revisionDatetime,
-    required this.version,
-  });
-
+class const GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage({
+  required final pulumi.Input<String> revisionDatetime,
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'revisionDatetime': revisionDatetime,
@@ -21,10 +13,13 @@ class GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage {
     };
   }
 
-  factory GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentWebApplicationFirewallStatusAttackSignaturesPackage(
-      revisionDatetime: pulumi.Input.fromValue(map['revisionDatetime'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revisionDatetime: pulumi.decodeInput(
+        map['revisionDatetime'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

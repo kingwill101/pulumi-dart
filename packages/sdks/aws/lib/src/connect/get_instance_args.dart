@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_connect_get_instance_get_instance_args_doc}
-class GetInstanceArgs {
+class const GetInstanceArgs({
   /// Returns information on a specific connect instance by alias
   ///
   /// &gt; **NOTE:** One of either `instanceId` or `instanceAlias` is required.
-  final pulumi.Input<String?>? instanceAlias;
+  final pulumi.Input<String?>? instanceAlias,
+
   /// Returns information on a specific connect instance by ID
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assigned to the instance.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [instanceAlias] Returns information on a specific connect instance by alias
-  /// [instanceId] Returns information on a specific connect instance by ID
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assigned to the instance.
-  const GetInstanceArgs({
-    this.instanceAlias,
-    this.instanceId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceAlias': ?instanceAlias,
@@ -39,12 +30,21 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      instanceAlias: (() { final guardedValue = map['instanceAlias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceAlias: pulumi.decodeOptionalInput(
+        map['instanceAlias'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_state.dart';
 import 'private_endpoint.dart';
 
@@ -8,55 +9,70 @@ import 'private_endpoint.dart';
 /// The set of arguments for PrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_relay_private_endpoint_connection_args_doc}
-class PrivateEndpointConnectionArgs {
+class const PrivateEndpointConnectionArgs({
   /// The namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The Private Endpoint resource for this Connection.
-  final pulumi.Input<PrivateEndpoint?>? privateEndpoint;
+  final pulumi.Input<PrivateEndpoint?>? privateEndpoint,
+
   /// The PrivateEndpointConnection name
-  final pulumi.Input<String?>? privateEndpointConnectionName;
+  final pulumi.Input<String?>? privateEndpointConnectionName,
+
   /// Details about the state of the connection.
-  final pulumi.Input<ConnectionState?>? privateLinkServiceConnectionState;
+  final pulumi.Input<ConnectionState?>? privateLinkServiceConnectionState,
+
   /// Provisioning state of the Private Endpoint Connection.
-  final pulumi.Input<dynamic>? provisioningState;
+  final pulumi.Input<dynamic>? provisioningState,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [PrivateEndpointConnectionArgs].
-  /// [namespaceName] The namespace name
-  /// [privateEndpoint] The Private Endpoint resource for this Connection.
-  /// [privateEndpointConnectionName] The PrivateEndpointConnection name
-  /// [privateLinkServiceConnectionState] Details about the state of the connection.
-  /// [provisioningState] Provisioning state of the Private Endpoint Connection.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const PrivateEndpointConnectionArgs({
-    required this.namespaceName,
-    this.privateEndpoint,
-    this.privateEndpointConnectionName,
-    this.privateLinkServiceConnectionState,
-    this.provisioningState,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
-      'privateEndpoint': ?pulumi.Input.mapOptionalInputValue<PrivateEndpoint, Map<String, dynamic>>(privateEndpoint, (value) => value.toMap()),
+      'privateEndpoint':
+          ?pulumi.Input.mapOptionalInputValue<
+            PrivateEndpoint,
+            Map<String, dynamic>
+          >(privateEndpoint, (value) => value.toMap()),
       'privateEndpointConnectionName': ?privateEndpointConnectionName,
-      'privateLinkServiceConnectionState': ?pulumi.Input.mapOptionalInputValue<ConnectionState, Map<String, dynamic>>(privateLinkServiceConnectionState, (value) => value.toMap()),
+      'privateLinkServiceConnectionState':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectionState,
+            Map<String, dynamic>
+          >(privateLinkServiceConnectionState, (value) => value.toMap()),
       'provisioningState': ?provisioningState,
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory PrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpointConnectionArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      privateEndpoint: (() { final guardedValue = map['privateEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PrivateEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      privateEndpointConnectionName: (() { final guardedValue = map['privateEndpointConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateLinkServiceConnectionState: (() { final guardedValue = map['privateLinkServiceConnectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectionState.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      privateEndpoint: pulumi.decodeOptionalObjectInput(
+        map['privateEndpoint'],
+        PrivateEndpoint.fromMap,
+      ),
+      privateEndpointConnectionName: pulumi.decodeOptionalInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      privateLinkServiceConnectionState: pulumi.decodeOptionalObjectInput(
+        map['privateLinkServiceConnectionState'],
+        ConnectionState.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

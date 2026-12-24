@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRouteSpecHttpRouteTimeoutPerRequest {
-  final pulumi.Input<String> unit;
-  final pulumi.Input<int> value;
-
-  /// Creates a new [GetRouteSpecHttpRouteTimeoutPerRequest].
-  /// [unit] Required.
-  /// [value] Required.
-  const GetRouteSpecHttpRouteTimeoutPerRequest({
-    required this.unit,
-    required this.value,
-  });
-
+class const GetRouteSpecHttpRouteTimeoutPerRequest({
+  required final pulumi.Input<String> unit,
+  required final pulumi.Input<int> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'unit': unit,
-      'value': value,
-    };
+    return <String, dynamic>{'unit': unit, 'value': value};
   }
 
-  factory GetRouteSpecHttpRouteTimeoutPerRequest.fromMap(Map<String, dynamic> map) {
-    return GetRouteSpecHttpRouteTimeoutPerRequest(
-      unit: pulumi.Input.fromValue(map['unit'] as String),
-      value: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['value'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeInt),
     );
   }
 }

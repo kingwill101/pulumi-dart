@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'findings_refinement_args.dart';
 import 'findings_refinement_outcome_filter.dart';
 import 'findings_refinement_state.dart';
@@ -388,34 +389,44 @@ import 'findings_refinement_state.dart';
 class FindingsRefinement extends pulumi.CustomResource {
   /// The timestamp of when the findings refinement was created.
   late final pulumi.Output<String> createTime;
+
   /// Display name of the findings refinement.
   late final pulumi.Output<String?> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Full resource name for the findings refinement.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/findingsRefinements/{findings_refinement}
   late final pulumi.Output<String> name;
+
   /// The outcome filters for the findings refinement. These allow you to specify
   /// filters that are applied to the outcome variables in the detection.
   /// All filters must be true for a detection to match the findings refinement.
   /// Structure is documented below.
-  late final pulumi.Output<List<FindingsRefinementOutcomeFilter>?> outcomeFilters;
+  late final pulumi.Output<List<FindingsRefinementOutcomeFilter>?>
+  outcomeFilters;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The query for the findings refinement. Works in conjunction with the type
   /// field to determine the findings refinement behavior. The syntax of this
   /// query is the same as a UDM search string. See the following for more
   /// information:
   /// https://cloud.google.com/chronicle/docs/investigation/udm-search
   late final pulumi.Output<String?> query;
+
   /// DETECTION_EXCLUSION is the only supported type of findings refinement.
   /// Possible values:
   /// DETECTION_EXCLUSION
   late final pulumi.Output<String?> type;
+
   /// The timestamp of when the findings refinement was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -428,17 +439,26 @@ class FindingsRefinement extends pulumi.CustomResource {
     FindingsRefinementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/findingsRefinement:FindingsRefinement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/findingsRefinement:FindingsRefinement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     displayName = registerOutput<String?>('displayName');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    outcomeFilters = registerOutput<List<FindingsRefinementOutcomeFilter>?>('outcomeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FindingsRefinementOutcomeFilter>(guardedValue, (value) => FindingsRefinementOutcomeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    outcomeFilters = registerOutput<List<FindingsRefinementOutcomeFilter>?>(
+      'outcomeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FindingsRefinementOutcomeFilter.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     query = registerOutput<String?>('query');
     type = registerOutput<String?>('type');
@@ -464,17 +484,26 @@ class FindingsRefinement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/findingsRefinement:FindingsRefinement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/findingsRefinement:FindingsRefinement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     displayName = registerOutput<String?>('displayName');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    outcomeFilters = registerOutput<List<FindingsRefinementOutcomeFilter>?>('outcomeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FindingsRefinementOutcomeFilter>(guardedValue, (value) => FindingsRefinementOutcomeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    outcomeFilters = registerOutput<List<FindingsRefinementOutcomeFilter>?>(
+      'outcomeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FindingsRefinementOutcomeFilter.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     query = registerOutput<String?>('query');
     type = registerOutput<String?>('type');
@@ -494,8 +523,17 @@ class FindingsRefinement extends pulumi.CustomResource {
     displayName = registerOutput<String?>('displayName');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    outcomeFilters = registerOutput<List<FindingsRefinementOutcomeFilter>?>('outcomeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FindingsRefinementOutcomeFilter>(guardedValue, (value) => FindingsRefinementOutcomeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    outcomeFilters = registerOutput<List<FindingsRefinementOutcomeFilter>?>(
+      'outcomeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FindingsRefinementOutcomeFilter.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
     query = registerOutput<String?>('query');
     type = registerOutput<String?>('type');

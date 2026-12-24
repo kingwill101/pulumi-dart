@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccount.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_get_account_args_doc}
-class GetAccountArgs {
+class const GetAccountArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAccountArgs].
-  /// [accountName] The name of the share account.
-  /// [resourceGroupName] The resource group name.
-  const GetAccountArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class GetAccountArgs {
     };
   }
 
-  factory GetAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

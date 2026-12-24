@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_azure_traffic_collector_args.dart';
 import 'get_azure_traffic_collector_result.dart';
 import 'get_collector_policy_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAzureTrafficCollectorResult> getAzureTrafficCollectorOutput(
   GetAzureTrafficCollectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkfunction:getAzureTrafficCollector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureTrafficCollectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkfunction:getAzureTrafficCollector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureTrafficCollectorResult.fromMap);
 }
 
 /// Gets the collector policy in a specified Traffic Collector
@@ -55,9 +58,11 @@ pulumi.Output<GetCollectorPolicyResult> getCollectorPolicyOutput(
   GetCollectorPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkfunction:getCollectorPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCollectorPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkfunction:getCollectorPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCollectorPolicyResult.fromMap);
 }

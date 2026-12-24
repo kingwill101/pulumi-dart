@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'recording_configuration_args.dart';
 import 'recording_configuration_destination_configuration.dart';
 import 'recording_configuration_state.dart';
@@ -168,22 +169,32 @@ import 'recording_configuration_thumbnail_configuration.dart';
 class RecordingConfiguration extends pulumi.CustomResource {
   /// ARN of the Recording Configuration.
   late final pulumi.Output<String> arn;
+
   /// Object containing destination configuration for where recorded video will be stored.
-  late final pulumi.Output<RecordingConfigurationDestinationConfiguration> destinationConfiguration;
+  late final pulumi.Output<RecordingConfigurationDestinationConfiguration>
+  destinationConfiguration;
+
   /// Recording Configuration name.
   late final pulumi.Output<String> name;
+
   /// If a broadcast disconnects and then reconnects within the specified interval, the multiple streams will be considered a single broadcast and merged together.
   late final pulumi.Output<int> recordingReconnectWindowSeconds;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The current state of the Recording Configuration.
   late final pulumi.Output<String> state;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Object containing information to enable/disable the recording of thumbnails for a live session and modify the interval at which thumbnails are generated for the live session.
-  late final pulumi.Output<RecordingConfigurationThumbnailConfiguration> thumbnailConfiguration;
+  late final pulumi.Output<RecordingConfigurationThumbnailConfiguration>
+  thumbnailConfiguration;
 
   /// Creates a new [RecordingConfiguration].
   /// [name] The Pulumi resource name.
@@ -194,20 +205,48 @@ class RecordingConfiguration extends pulumi.CustomResource {
     RecordingConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ivs/recordingConfiguration:RecordingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ivs/recordingConfiguration:RecordingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    destinationConfiguration = registerOutput<RecordingConfigurationDestinationConfiguration>('destinationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordingConfigurationDestinationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfiguration =
+        registerOutput<RecordingConfigurationDestinationConfiguration>(
+          'destinationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordingConfigurationDestinationConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    recordingReconnectWindowSeconds = registerOutput<int>('recordingReconnectWindowSeconds');
+    recordingReconnectWindowSeconds = registerOutput<int>(
+      'recordingReconnectWindowSeconds',
+    );
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    thumbnailConfiguration = registerOutput<RecordingConfigurationThumbnailConfiguration>('thumbnailConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordingConfigurationThumbnailConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    thumbnailConfiguration =
+        registerOutput<RecordingConfigurationThumbnailConfiguration>(
+          'thumbnailConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordingConfigurationThumbnailConfiguration.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [RecordingConfiguration] resource's state with the given [name] and [id].
@@ -229,20 +268,48 @@ class RecordingConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ivs/recordingConfiguration:RecordingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ivs/recordingConfiguration:RecordingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    destinationConfiguration = registerOutput<RecordingConfigurationDestinationConfiguration>('destinationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordingConfigurationDestinationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationConfiguration =
+        registerOutput<RecordingConfigurationDestinationConfiguration>(
+          'destinationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordingConfigurationDestinationConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    recordingReconnectWindowSeconds = registerOutput<int>('recordingReconnectWindowSeconds');
+    recordingReconnectWindowSeconds = registerOutput<int>(
+      'recordingReconnectWindowSeconds',
+    );
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    thumbnailConfiguration = registerOutput<RecordingConfigurationThumbnailConfiguration>('thumbnailConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordingConfigurationThumbnailConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    thumbnailConfiguration =
+        registerOutput<RecordingConfigurationThumbnailConfiguration>(
+          'thumbnailConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordingConfigurationThumbnailConfiguration.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [RecordingConfiguration] resource.
@@ -255,13 +322,41 @@ class RecordingConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    destinationConfiguration = registerOutput<RecordingConfigurationDestinationConfiguration>('destinationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordingConfigurationDestinationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    recordingReconnectWindowSeconds = registerOutput<int>('recordingReconnectWindowSeconds');
+    destinationConfiguration =
+        registerOutput<RecordingConfigurationDestinationConfiguration>(
+          'destinationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordingConfigurationDestinationConfiguration.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    recordingReconnectWindowSeconds = registerOutput<int>(
+      'recordingReconnectWindowSeconds',
+    );
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    thumbnailConfiguration = registerOutput<RecordingConfigurationThumbnailConfiguration>('thumbnailConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordingConfigurationThumbnailConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    thumbnailConfiguration =
+        registerOutput<RecordingConfigurationThumbnailConfiguration>(
+          'thumbnailConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RecordingConfigurationThumbnailConfiguration.fromMap,
+          ),
+        );
   }
 }

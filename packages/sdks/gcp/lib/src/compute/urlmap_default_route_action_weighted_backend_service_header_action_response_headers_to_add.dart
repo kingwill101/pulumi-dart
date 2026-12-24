@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersToAdd {
+class const URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersToAdd({
   /// The name of the header to add.
-  final pulumi.Input<String?>? headerName;
+  final pulumi.Input<String?>? headerName,
+
   /// The value of the header to add.
-  final pulumi.Input<String?>? headerValue;
+  final pulumi.Input<String?>? headerValue,
+
   /// If false, headerValue is appended to any values that already exist for the header.
   /// If true, headerValue is set for the header, discarding any values that were set for that header.
-  final pulumi.Input<bool?>? replace;
-
-  /// Creates a new [URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersToAdd].
-  /// [headerName] The name of the header to add.
-  /// [headerValue] The value of the header to add.
-  /// [replace] If false, headerValue is appended to any values that already exist for the header.
-  const URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersToAdd({
-    this.headerName,
-    this.headerValue,
-    this.replace,
-  });
-
+  final pulumi.Input<bool?>? replace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': ?headerName,
@@ -29,11 +21,17 @@ class URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersT
     };
   }
 
-  factory URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersToAdd.fromMap(Map<String, dynamic> map) {
-    return URLMapDefaultRouteActionWeightedBackendServiceHeaderActionResponseHeadersToAdd(
-      headerName: (() { final guardedValue = map['headerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerValue: (() { final guardedValue = map['headerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replace: (() { final guardedValue = map['replace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeOptionalInput(
+        map['headerName'],
+        pulumi.decodeString,
+      ),
+      headerValue: pulumi.decodeOptionalInput(
+        map['headerValue'],
+        pulumi.decodeString,
+      ),
+      replace: pulumi.decodeOptionalInput(map['replace'], pulumi.decodeBool),
     );
   }
 }

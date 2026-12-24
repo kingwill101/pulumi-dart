@@ -6,22 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KeyRing.
 /// {@endtemplate}
 /// {@macro pulumi_cloudkms_v1_key_ring_args_doc}
-class KeyRingArgs {
+class const KeyRingArgs({
   /// Required. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`
-  final pulumi.Input<String?>? keyRingId;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [KeyRingArgs].
-  /// [keyRingId] Required. It must be unique within a location and match the regular expression `[a-zA-Z0-9_-]{1,63}`
-  /// [location] Optional.
-  /// [project] Optional.
-  const KeyRingArgs({
-    this.keyRingId,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? keyRingId,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyRingId': ?keyRingId,
@@ -30,11 +20,17 @@ class KeyRingArgs {
     };
   }
 
-  factory KeyRingArgs.fromMap(Map<String, dynamic> map) {
-    return KeyRingArgs(
-      keyRingId: (() { final guardedValue = map['keyRingId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyRingId: pulumi.decodeOptionalInput(
+        map['keyRingId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

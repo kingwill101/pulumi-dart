@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'standard_web_test_request.dart';
 import 'standard_web_test_validation_rules.dart';
 
@@ -8,66 +9,48 @@ import 'standard_web_test_validation_rules.dart';
 /// The set of arguments for StandardWebTest.
 /// {@endtemplate}
 /// {@macro pulumi_appinsights_standard_web_test_standard_web_test_args_doc}
-class StandardWebTestArgs {
+class const StandardWebTestArgs({
   /// The ID of the Application Insights instance on which the WebTest operates. Changing this forces a new Application Insights Standard WebTest to be created.
-  final pulumi.Input<String> applicationInsightsId;
+  required final pulumi.Input<String> applicationInsightsId,
+
   /// Purpose/user defined descriptive test for this WebTest.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Should the WebTest be enabled?
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Interval in seconds between test runs for this WebTest. Valid options are `300`, `600` and `900`. Defaults to `300`.
-  final pulumi.Input<int?>? frequency;
+  final pulumi.Input<int?>? frequency,
+
   /// Specifies a list of where to physically run the tests from to give global coverage for accessibility of your application.
   ///
   /// &gt; **Note:** [Valid options for geo locations are described here](https://docs.microsoft.com/azure/azure-monitor/app/monitor-web-app-availability#location-population-tags)
-  final pulumi.Input<List<String>> geoLocations;
+  required final pulumi.Input<List<String>> geoLocations,
+
   /// The Azure Region where the Application Insights Standard WebTest should exist. Changing this forces a new Application Insights Standard WebTest to be created. It needs to correlate with location of the parent resource (azurerm_application_insights)
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name which should be used for this Application Insights Standard WebTest. Changing this forces a new Application Insights Standard WebTest to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A `request` block as defined below.
-  final pulumi.Input<StandardWebTestRequest> request;
+  required final pulumi.Input<StandardWebTestRequest> request,
+
   /// The name of the Resource Group where the Application Insights Standard WebTest should exist. Changing this forces a new Application Insights Standard WebTest to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Should the retry on WebTest failure be enabled?
-  final pulumi.Input<bool?>? retryEnabled;
+  final pulumi.Input<bool?>? retryEnabled,
+
   /// A mapping of tags which should be assigned to the Application Insights Standard WebTest.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Seconds until this WebTest will timeout and fail. Default is `30`.
-  final pulumi.Input<int?>? timeout;
+  final pulumi.Input<int?>? timeout,
+
   /// A `validationRules` block as defined below.
-  final pulumi.Input<StandardWebTestValidationRules?>? validationRules;
-
-  /// Creates a new [StandardWebTestArgs].
-  /// [applicationInsightsId] The ID of the Application Insights instance on which the WebTest operates. Changing this forces a new Application Insights Standard WebTest to be created.
-  /// [description] Purpose/user defined descriptive test for this WebTest.
-  /// [enabled] Should the WebTest be enabled?
-  /// [frequency] Interval in seconds between test runs for this WebTest. Valid options are `300`, `600` and `900`. Defaults to `300`.
-  /// [geoLocations] Specifies a list of where to physically run the tests from to give global coverage for accessibility of your application.
-  /// [location] The Azure Region where the Application Insights Standard WebTest should exist. Changing this forces a new Application Insights Standard WebTest to be created. It needs to correlate with location of the parent resource (azurerm_application_insights)
-  /// [name] The name which should be used for this Application Insights Standard WebTest. Changing this forces a new Application Insights Standard WebTest to be created.
-  /// [request] A `request` block as defined below.
-  /// [resourceGroupName] The name of the Resource Group where the Application Insights Standard WebTest should exist. Changing this forces a new Application Insights Standard WebTest to be created.
-  /// [retryEnabled] Should the retry on WebTest failure be enabled?
-  /// [tags] A mapping of tags which should be assigned to the Application Insights Standard WebTest.
-  /// [timeout] Seconds until this WebTest will timeout and fail. Default is `30`.
-  /// [validationRules] A `validationRules` block as defined below.
-  const StandardWebTestArgs({
-    required this.applicationInsightsId,
-    this.description,
-    this.enabled,
-    this.frequency,
-    required this.geoLocations,
-    this.location,
-    this.name,
-    required this.request,
-    required this.resourceGroupName,
-    this.retryEnabled,
-    this.tags,
-    this.timeout,
-    this.validationRules,
-  });
-
+  final pulumi.Input<StandardWebTestValidationRules?>? validationRules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationInsightsId': applicationInsightsId,
@@ -77,30 +60,65 @@ class StandardWebTestArgs {
       'geoLocations': geoLocations,
       'location': ?location,
       'name': ?name,
-      'request': pulumi.Input.mapInputValue<StandardWebTestRequest, Map<String, dynamic>>(request, (value) => value.toMap()),
+      'request':
+          pulumi.Input.mapInputValue<
+            StandardWebTestRequest,
+            Map<String, dynamic>
+          >(request, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
       'retryEnabled': ?retryEnabled,
       'tags': ?tags,
       'timeout': ?timeout,
-      'validationRules': ?pulumi.Input.mapOptionalInputValue<StandardWebTestValidationRules, Map<String, dynamic>>(validationRules, (value) => value.toMap()),
+      'validationRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            StandardWebTestValidationRules,
+            Map<String, dynamic>
+          >(validationRules, (value) => value.toMap()),
     };
   }
 
-  factory StandardWebTestArgs.fromMap(Map<String, dynamic> map) {
-    return StandardWebTestArgs(
-      applicationInsightsId: pulumi.Input.fromValue(map['applicationInsightsId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      geoLocations: pulumi.Input.fromValue((map['geoLocations'] as List).cast<String>()),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      request: pulumi.Input.fromValue(StandardWebTestRequest.fromMap((map['request']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      retryEnabled: (() { final guardedValue = map['retryEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      validationRules: (() { final guardedValue = map['validationRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StandardWebTestValidationRules.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationInsightsId: pulumi.decodeInput(
+        map['applicationInsightsId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      frequency: pulumi.decodeOptionalInput(map['frequency'], pulumi.decodeInt),
+      geoLocations: pulumi.decodeInput(
+        map['geoLocations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      request: pulumi.decodeObjectInput(
+        map['request'],
+        StandardWebTestRequest.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      retryEnabled: pulumi.decodeOptionalInput(
+        map['retryEnabled'],
+        pulumi.decodeBool,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeInt),
+      validationRules: pulumi.decodeOptionalObjectInput(
+        map['validationRules'],
+        StandardWebTestValidationRules.fromMap,
+      ),
     );
   }
 }

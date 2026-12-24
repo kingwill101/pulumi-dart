@@ -1,21 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describe which measurement selection type will be used
-enum GoogleCloudAiplatformV1StudySpecMeasurementSelectionType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudAiplatformV1StudySpecMeasurementSelectionType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   measurementSelectionTypeUnspecified("MEASUREMENT_SELECTION_TYPE_UNSPECIFIED"),
   lastMeasurement("LAST_MEASUREMENT"),
   bestMeasurement("BEST_MEASUREMENT");
 
-  const GoogleCloudAiplatformV1StudySpecMeasurementSelectionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudAiplatformV1StudySpecMeasurementSelectionType fromValue(String value) {
-    for (final item in GoogleCloudAiplatformV1StudySpecMeasurementSelectionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudAiplatformV1StudySpecMeasurementSelectionType value: $value');
-  }
+  static GoogleCloudAiplatformV1StudySpecMeasurementSelectionType fromValue(
+    String value,
+  ) => switch (value) {
+    "MEASUREMENT_SELECTION_TYPE_UNSPECIFIED" =>
+      .measurementSelectionTypeUnspecified,
+    "LAST_MEASUREMENT" => .lastMeasurement,
+    "BEST_MEASUREMENT" => .bestMeasurement,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudAiplatformV1StudySpecMeasurementSelectionType value: $value',
+    ),
+  };
 }

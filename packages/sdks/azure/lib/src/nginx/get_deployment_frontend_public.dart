@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDeploymentFrontendPublic {
+class const GetDeploymentFrontendPublic({
   /// The list of Public IP Resource IDs for this NGINX Deployment.
-  final pulumi.Input<List<String>> ipAddresses;
-
-  /// Creates a new [GetDeploymentFrontendPublic].
-  /// [ipAddresses] The list of Public IP Resource IDs for this NGINX Deployment.
-  const GetDeploymentFrontendPublic({
-    required this.ipAddresses,
-  });
-
+  required final pulumi.Input<List<String>> ipAddresses,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddresses': ipAddresses,
-    };
+    return <String, dynamic>{'ipAddresses': ipAddresses};
   }
 
-  factory GetDeploymentFrontendPublic.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentFrontendPublic(
-      ipAddresses: pulumi.Input.fromValue((map['ipAddresses'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddresses: pulumi.decodeInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

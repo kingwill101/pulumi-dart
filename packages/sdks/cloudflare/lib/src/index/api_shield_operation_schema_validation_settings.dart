@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_shield_operation_schema_validation_settings_args.dart';
 import 'api_shield_operation_schema_validation_settings_state.dart';
 
@@ -147,8 +148,10 @@ class ApiShieldOperationSchemaValidationSettings extends pulumi.CustomResource {
   /// - `null` indicates that no operation level mitigation is in place, see Zone Level Schema Validation Settings for mitigation action that will be applied
   /// Available values: "log", "block", "none".
   late final pulumi.Output<String?> mitigationAction;
+
   /// UUID.
   late final pulumi.Output<String> operationId;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -161,11 +164,11 @@ class ApiShieldOperationSchemaValidationSettings extends pulumi.CustomResource {
     ApiShieldOperationSchemaValidationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldOperationSchemaValidationSettings:ApiShieldOperationSchemaValidationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/apiShieldOperationSchemaValidationSettings:ApiShieldOperationSchemaValidationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     mitigationAction = registerOutput<String?>('mitigationAction');
     operationId = registerOutput<String>('operationId');
     zoneId = registerOutput<String>('zoneId');
@@ -190,11 +193,11 @@ class ApiShieldOperationSchemaValidationSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldOperationSchemaValidationSettings:ApiShieldOperationSchemaValidationSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/apiShieldOperationSchemaValidationSettings:ApiShieldOperationSchemaValidationSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     mitigationAction = registerOutput<String?>('mitigationAction');
     operationId = registerOutput<String>('operationId');
     zoneId = registerOutput<String>('zoneId');

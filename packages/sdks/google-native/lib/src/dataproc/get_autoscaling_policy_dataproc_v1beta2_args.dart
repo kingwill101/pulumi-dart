@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutoscalingPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dataproc_v1beta2_get_autoscaling_policy_dataproc_v1beta2_args_doc}
-class GetAutoscalingPolicyDataprocV1beta2Args {
-  final pulumi.Input<String> autoscalingPolicyId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAutoscalingPolicyDataprocV1beta2Args].
-  /// [autoscalingPolicyId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAutoscalingPolicyDataprocV1beta2Args({
-    required this.autoscalingPolicyId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAutoscalingPolicyDataprocV1beta2Args({
+  required final pulumi.Input<String> autoscalingPolicyId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoscalingPolicyId': autoscalingPolicyId,
@@ -29,11 +19,14 @@ class GetAutoscalingPolicyDataprocV1beta2Args {
     };
   }
 
-  factory GetAutoscalingPolicyDataprocV1beta2Args.fromMap(Map<String, dynamic> map) {
-    return GetAutoscalingPolicyDataprocV1beta2Args(
-      autoscalingPolicyId: pulumi.Input.fromValue(map['autoscalingPolicyId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscalingPolicyId: pulumi.decodeInput(
+        map['autoscalingPolicyId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,57 +1,62 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_resources_resource.dart';
 
 /// Result data returned by getResources.
-class GetResourcesResult {
+class const GetResourcesResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The name of this Resource.
-  final String? name;
-  final Map<String, String>? requiredTags;
+  final String? name,
+  final Map<String, String>? requiredTags,
+
   /// The name of the Resource Group in which this Resource exists.
-  final String? resourceGroupName;
+  final String? resourceGroupName,
+
   /// One or more `resource` blocks as defined below.
-  final List<GetResourcesResource>? resources;
+  final List<GetResourcesResource>? resources,
+
   /// The type of this Resource. (e.g. `Microsoft.Network/virtualNetworks`).
-  final String? type;
-
-  /// Creates a new [GetResourcesResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] The name of this Resource.
-  /// [requiredTags] Optional.
-  /// [resourceGroupName] The name of the Resource Group in which this Resource exists.
-  /// [resources] One or more `resource` blocks as defined below.
-  /// [type] The type of this Resource. (e.g. `Microsoft.Network/virtualNetworks`).
-  const GetResourcesResult({
-    this.id,
-    this.name,
-    this.requiredTags,
-    this.resourceGroupName,
-    this.resources,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
       'name': ?name,
       'requiredTags': ?requiredTags,
       'resourceGroupName': ?resourceGroupName,
-      'resources': ?(() { final guardedValue = resources; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetResourcesResource, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'resources': ?switch (resources) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetResourcesResource, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'type': ?type,
     };
   }
 
-  factory GetResourcesResult.fromMap(Map<String, dynamic> map) {
-    return GetResourcesResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requiredTags: (() { final guardedValue = map['requiredTags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetResourcesResource>(guardedValue, (value) => GetResourcesResource.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      requiredTags: pulumi.decodeOptional(
+        map['requiredTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resources: pulumi.decodeOptional(
+        map['resources'],
+        (value) => pulumi.decodeObjectList(value, GetResourcesResource.fromMap),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

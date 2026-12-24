@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage {
+class const DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage({
   /// The name of the App Image Config.
-  final pulumi.Input<String> appImageConfigName;
+  required final pulumi.Input<String> appImageConfigName,
+
   /// The name of the Custom Image.
-  final pulumi.Input<String> imageName;
+  required final pulumi.Input<String> imageName,
+
   /// The version number of the Custom Image.
-  final pulumi.Input<int?>? imageVersionNumber;
-
-  /// Creates a new [DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage].
-  /// [appImageConfigName] The name of the App Image Config.
-  /// [imageName] The name of the Custom Image.
-  /// [imageVersionNumber] The version number of the Custom Image.
-  const DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage({
-    required this.appImageConfigName,
-    required this.imageName,
-    this.imageVersionNumber,
-  });
-
+  final pulumi.Input<int?>? imageVersionNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appImageConfigName': appImageConfigName,
@@ -28,11 +20,17 @@ class DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage {
     };
   }
 
-  factory DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage.fromMap(Map<String, dynamic> map) {
-    return DomainDefaultUserSettingsCodeEditorAppSettingsCustomImage(
-      appImageConfigName: pulumi.Input.fromValue(map['appImageConfigName'] as String),
-      imageName: pulumi.Input.fromValue(map['imageName'] as String),
-      imageVersionNumber: (() { final guardedValue = map['imageVersionNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appImageConfigName: pulumi.decodeInput(
+        map['appImageConfigName'],
+        pulumi.decodeString,
+      ),
+      imageName: pulumi.decodeInput(map['imageName'], pulumi.decodeString),
+      imageVersionNumber: pulumi.decodeOptionalInput(
+        map['imageVersionNumber'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

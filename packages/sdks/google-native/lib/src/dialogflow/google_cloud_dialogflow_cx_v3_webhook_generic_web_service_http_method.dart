@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. HTTP method for the flexible webhook calls. Standard webhook always uses POST.
-enum GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   httpMethodUnspecified("HTTP_METHOD_UNSPECIFIED"),
   post("POST"),
   get("GET"),
@@ -11,16 +13,19 @@ enum GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod implements pulu
   patch("PATCH"),
   options("OPTIONS");
 
-  const GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod fromValue(String value) {
-    for (final item in GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod value: $value');
-  }
+  static GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod fromValue(
+    String value,
+  ) => switch (value) {
+    "HTTP_METHOD_UNSPECIFIED" => .httpMethodUnspecified,
+    "POST" => .post,
+    "GET" => .get,
+    "HEAD" => .head,
+    "PUT" => .put,
+    "DELETE" => .delete,
+    "PATCH" => .patch,
+    "OPTIONS" => .options,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudDialogflowCxV3WebhookGenericWebServiceHttpMethod value: $value',
+    ),
+  };
 }

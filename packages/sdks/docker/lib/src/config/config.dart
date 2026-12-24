@@ -1,7 +1,9 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'dart:convert';
+
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_auth.dart';
 
 /// Configuration values for the docker package.
@@ -56,7 +58,8 @@ class DockerConfig {
     return (raw).toBool();
   }
 
-  bool get disableDockerDaemonCheckIsSecret => _isSecret('disableDockerDaemonCheck');
+  bool get disableDockerDaemonCheckIsSecret =>
+      _isSecret('disableDockerDaemonCheck');
 
   /// The Docker daemon address
   String? get host {
@@ -84,7 +87,11 @@ class DockerConfig {
 
   List<RegistryAuth>? get registryAuth {
     final raw = _raw('registryAuth');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryAuth>(jsonDecode(guardedValue), (value) => RegistryAuth.fromMap((value as Map).cast<String, dynamic>())); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) =>
+          pulumi.decodeObjectList(jsonDecode(value), RegistryAuth.fromMap),
+    );
   }
 
   bool get registryAuthIsSecret => _isSecret('registryAuth');
@@ -92,11 +99,13 @@ class DockerConfig {
   /// Additional SSH option flags to be appended when using `ssh://` protocol
   List<String>? get sshOpts {
     final raw = _raw('sshOpts');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return (jsonDecode(guardedValue) as List).cast<String>(); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) => pulumi.decodeList(jsonDecode(value), pulumi.decodeString),
+    );
   }
 
   bool get sshOptsIsSecret => _isSecret('sshOpts');
-
 }
 
 const config = DockerConfig();

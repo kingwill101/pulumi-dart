@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_alias_args.dart';
 import 'get_alias_result.dart';
 import 'get_subscription_tar_directory_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetAliasResult> getAliasOutput(
   GetAliasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:subscription:getAlias',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:subscription:getAlias',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAliasResult.fromMap);
 }
 
 /// The operation to view Initiator Subscription Changed Request
@@ -55,13 +58,16 @@ Future<GetSubscriptionTarDirectoryResult> getSubscriptionTarDirectory(
   return GetSubscriptionTarDirectoryResult.fromMap(result);
 }
 
-pulumi.Output<GetSubscriptionTarDirectoryResult> getSubscriptionTarDirectoryOutput(
+pulumi.Output<GetSubscriptionTarDirectoryResult>
+getSubscriptionTarDirectoryOutput(
   GetSubscriptionTarDirectoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:subscription:getSubscriptionTarDirectory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionTarDirectoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:subscription:getSubscriptionTarDirectory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionTarDirectoryResult.fromMap);
 }

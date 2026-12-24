@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_disk_pool_args.dart';
 import 'get_disk_pool_result.dart';
 import 'get_iscsi_target_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetDiskPoolResult> getDiskPoolOutput(
   GetDiskPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagepool:getDiskPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagepool:getDiskPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskPoolResult.fromMap);
 }
 
 /// Get an iSCSI Target.
@@ -55,9 +58,11 @@ pulumi.Output<GetIscsiTargetResult> getIscsiTargetOutput(
   GetIscsiTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagepool:getIscsiTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIscsiTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagepool:getIscsiTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIscsiTargetResult.fromMap);
 }

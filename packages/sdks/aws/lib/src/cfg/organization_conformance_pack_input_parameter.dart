@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OrganizationConformancePackInputParameter {
+class const OrganizationConformancePackInputParameter({
   /// The input key.
-  final pulumi.Input<String> parameterName;
+  required final pulumi.Input<String> parameterName,
+
   /// The input value.
-  final pulumi.Input<String> parameterValue;
-
-  /// Creates a new [OrganizationConformancePackInputParameter].
-  /// [parameterName] The input key.
-  /// [parameterValue] The input value.
-  const OrganizationConformancePackInputParameter({
-    required this.parameterName,
-    required this.parameterValue,
-  });
-
+  required final pulumi.Input<String> parameterValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameterName': parameterName,
@@ -23,10 +16,16 @@ class OrganizationConformancePackInputParameter {
     };
   }
 
-  factory OrganizationConformancePackInputParameter.fromMap(Map<String, dynamic> map) {
-    return OrganizationConformancePackInputParameter(
-      parameterName: pulumi.Input.fromValue(map['parameterName'] as String),
-      parameterValue: pulumi.Input.fromValue(map['parameterValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameterName: pulumi.decodeInput(
+        map['parameterName'],
+        pulumi.decodeString,
+      ),
+      parameterValue: pulumi.decodeInput(
+        map['parameterValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

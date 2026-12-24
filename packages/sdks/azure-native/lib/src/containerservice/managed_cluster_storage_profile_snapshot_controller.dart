@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Snapshot Controller settings for the storage profile.
-class ManagedClusterStorageProfileSnapshotController {
+class const ManagedClusterStorageProfileSnapshotController({
   /// Whether to enable Snapshot Controller. The default value is true.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ManagedClusterStorageProfileSnapshotController].
-  /// [enabled] Whether to enable Snapshot Controller. The default value is true.
-  const ManagedClusterStorageProfileSnapshotController({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ManagedClusterStorageProfileSnapshotController.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterStorageProfileSnapshotController(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

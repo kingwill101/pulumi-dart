@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVendorSkuPreview.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_vendor_sku_preview_args_doc}
-class GetVendorSkuPreviewArgs {
+class const GetVendorSkuPreviewArgs({
   /// Preview subscription ID.
-  final pulumi.Input<String> previewSubscription;
+  required final pulumi.Input<String> previewSubscription,
+
   /// The name of the vendor sku.
-  final pulumi.Input<String> skuName;
+  required final pulumi.Input<String> skuName,
+
   /// The name of the vendor.
-  final pulumi.Input<String> vendorName;
-
-  /// Creates a new [GetVendorSkuPreviewArgs].
-  /// [previewSubscription] Preview subscription ID.
-  /// [skuName] The name of the vendor sku.
-  /// [vendorName] The name of the vendor.
-  const GetVendorSkuPreviewArgs({
-    required this.previewSubscription,
-    required this.skuName,
-    required this.vendorName,
-  });
-
+  required final pulumi.Input<String> vendorName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'previewSubscription': previewSubscription,
@@ -32,11 +24,14 @@ class GetVendorSkuPreviewArgs {
     };
   }
 
-  factory GetVendorSkuPreviewArgs.fromMap(Map<String, dynamic> map) {
-    return GetVendorSkuPreviewArgs(
-      previewSubscription: pulumi.Input.fromValue(map['previewSubscription'] as String),
-      skuName: pulumi.Input.fromValue(map['skuName'] as String),
-      vendorName: pulumi.Input.fromValue(map['vendorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      previewSubscription: pulumi.decodeInput(
+        map['previewSubscription'],
+        pulumi.decodeString,
+      ),
+      skuName: pulumi.decodeInput(map['skuName'], pulumi.decodeString),
+      vendorName: pulumi.decodeInput(map['vendorName'], pulumi.decodeString),
     );
   }
 }

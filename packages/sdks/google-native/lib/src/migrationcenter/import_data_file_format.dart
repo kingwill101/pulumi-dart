@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The payload format.
-enum ImportDataFileFormat implements pulumi.PulumiEnum<String> {
+enum ImportDataFileFormat(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   importJobFormatUnspecified("IMPORT_JOB_FORMAT_UNSPECIFIED"),
   importJobFormatRvtoolsXlsx("IMPORT_JOB_FORMAT_RVTOOLS_XLSX"),
   importJobFormatRvtoolsCsv("IMPORT_JOB_FORMAT_RVTOOLS_CSV"),
@@ -9,16 +10,13 @@ enum ImportDataFileFormat implements pulumi.PulumiEnum<String> {
   importJobFormatExportedAzureCsv("IMPORT_JOB_FORMAT_EXPORTED_AZURE_CSV"),
   importJobFormatStratozoneCsv("IMPORT_JOB_FORMAT_STRATOZONE_CSV");
 
-  const ImportDataFileFormat(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ImportDataFileFormat fromValue(String value) {
-    for (final item in ImportDataFileFormat.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ImportDataFileFormat value: $value');
-  }
+  static ImportDataFileFormat fromValue(String value) => switch (value) {
+    "IMPORT_JOB_FORMAT_UNSPECIFIED" => .importJobFormatUnspecified,
+    "IMPORT_JOB_FORMAT_RVTOOLS_XLSX" => .importJobFormatRvtoolsXlsx,
+    "IMPORT_JOB_FORMAT_RVTOOLS_CSV" => .importJobFormatRvtoolsCsv,
+    "IMPORT_JOB_FORMAT_EXPORTED_AWS_CSV" => .importJobFormatExportedAwsCsv,
+    "IMPORT_JOB_FORMAT_EXPORTED_AZURE_CSV" => .importJobFormatExportedAzureCsv,
+    "IMPORT_JOB_FORMAT_STRATOZONE_CSV" => .importJobFormatStratozoneCsv,
+    _ => throw ArgumentError('Unknown ImportDataFileFormat value: $value'),
+  };
 }

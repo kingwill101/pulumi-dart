@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubscriptionStateOverrideActionResponse {
+class const SubscriptionStateOverrideActionResponse({
   /// The action.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// The state.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [SubscriptionStateOverrideActionResponse].
-  /// [action] The action.
-  /// [state] The state.
-  const SubscriptionStateOverrideActionResponse({
-    required this.action,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'state': state,
-    };
+    return <String, dynamic>{'action': action, 'state': state};
   }
 
-  factory SubscriptionStateOverrideActionResponse.fromMap(Map<String, dynamic> map) {
-    return SubscriptionStateOverrideActionResponse(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

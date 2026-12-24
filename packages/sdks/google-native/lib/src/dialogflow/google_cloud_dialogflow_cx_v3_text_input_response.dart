@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the natural language text to be processed.
-class GoogleCloudDialogflowCxV3TextInputResponse {
+class const GoogleCloudDialogflowCxV3TextInputResponse({
   /// The UTF-8 encoded natural language text to be processed. Text length must not exceed 256 characters.
-  final pulumi.Input<String> text;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3TextInputResponse].
-  /// [text] The UTF-8 encoded natural language text to be processed. Text length must not exceed 256 characters.
-  const GoogleCloudDialogflowCxV3TextInputResponse({
-    required this.text,
-  });
-
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'text': text,
-    };
+    return <String, dynamic>{'text': text};
   }
 
-  factory GoogleCloudDialogflowCxV3TextInputResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3TextInputResponse(
-      text: pulumi.Input.fromValue(map['text'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(text: pulumi.decodeInput(map['text'], pulumi.decodeString));
   }
 }

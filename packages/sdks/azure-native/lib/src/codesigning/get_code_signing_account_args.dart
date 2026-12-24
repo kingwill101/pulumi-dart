@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCodeSigningAccount.
 /// {@endtemplate}
 /// {@macro pulumi_codesigning_get_code_signing_account_args_doc}
-class GetCodeSigningAccountArgs {
+class const GetCodeSigningAccountArgs({
   /// Artifact Signing account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCodeSigningAccountArgs].
-  /// [accountName] Artifact Signing account name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCodeSigningAccountArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class GetCodeSigningAccountArgs {
     };
   }
 
-  factory GetCodeSigningAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetCodeSigningAccountArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

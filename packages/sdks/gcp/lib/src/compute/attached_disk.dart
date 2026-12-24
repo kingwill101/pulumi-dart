@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attached_disk_args.dart';
 import 'attached_disk_state.dart';
 
@@ -265,6 +266,7 @@ class AttachedDisk extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Specifies a unique device name of your choice that is
   /// reflected into the /dev/disk/by-id/google-* tree of a Linux operating
   /// system running within the instance. This name can be used to
@@ -275,16 +277,19 @@ class AttachedDisk extends pulumi.CustomResource {
   /// to this disk, in the form persistent-disks-x, where x is a number
   /// assigned by Google Compute Engine.
   late final pulumi.Output<String> deviceName;
+
   /// `name` or `selfLink` of the disk that will be attached.
   ///
   ///
   /// - - -
   late final pulumi.Output<String> disk;
+
   /// `name` or `selfLink` of the compute instance that the disk will be attached to.
   /// If the `selfLink` is provided then `zone` and `project` are extracted from the
   /// self link. If only the name is used then `zone` and `project` must be defined
   /// as properties on the resource or provider.
   late final pulumi.Output<String> instance;
+
   /// The disk interface used for attaching this disk.
   ///
   /// This field is only used for specific cases, please don't specify
@@ -295,6 +300,7 @@ class AttachedDisk extends pulumi.CustomResource {
   /// "SCSI"
   /// "NVME"
   late final pulumi.Output<String?> interface;
+
   /// The mode in which to attach this disk, either READ_WRITE or
   /// READ_ONLY. If not specified, the default is to attach the disk in
   /// READ_WRITE mode.
@@ -303,9 +309,11 @@ class AttachedDisk extends pulumi.CustomResource {
   /// "READ_ONLY"
   /// "READ_WRITE"
   late final pulumi.Output<String?> mode;
+
   /// The project that the referenced compute instance is a part of. If `instance` is referenced by its
   /// `selfLink` the project defined in the link will take precedence.
   late final pulumi.Output<String> project;
+
   /// The zone that the referenced compute instance is located within. If `instance` is referenced by its
   /// `selfLink` the zone defined in the link will take precedence.
   late final pulumi.Output<String> zone;
@@ -319,11 +327,11 @@ class AttachedDisk extends pulumi.CustomResource {
     AttachedDiskArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/attachedDisk:AttachedDisk',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/attachedDisk:AttachedDisk',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deviceName = registerOutput<String>('deviceName');
     disk = registerOutput<String>('disk');
@@ -353,11 +361,11 @@ class AttachedDisk extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/attachedDisk:AttachedDisk',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/attachedDisk:AttachedDisk',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deviceName = registerOutput<String>('deviceName');
     disk = registerOutput<String>('disk');

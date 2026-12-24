@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_image_version_args.dart';
 import 'get_image_version_result.dart';
 
@@ -133,9 +134,11 @@ pulumi.Output<GetImageVersionResult> getImageVersionOutput(
   GetImageVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambdamicrovms/getImageVersion:getImageVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambdamicrovms/getImageVersion:getImageVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageVersionResult.fromMap);
 }

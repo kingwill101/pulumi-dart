@@ -2,32 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineSinkSchemaField {
-  final pulumi.Input<String?>? metadataKey;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<bool?>? required;
-  final pulumi.Input<String?>? sqlName;
+class const PipelineSinkSchemaField({
+  final pulumi.Input<String?>? metadataKey,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<bool?>? required,
+  final pulumi.Input<String?>? sqlName,
+
   /// Available values: "int32", "int64", "float32", "float64", "bool", "string", "binary", "timestamp", "json".
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Available values: "second", "millisecond", "microsecond", "nanosecond".
-  final pulumi.Input<String?>? unit;
-
-  /// Creates a new [PipelineSinkSchemaField].
-  /// [metadataKey] Optional.
-  /// [name] Optional.
-  /// [required] Optional.
-  /// [sqlName] Optional.
-  /// [type] Available values: "int32", "int64", "float32", "float64", "bool", "string", "binary", "timestamp", "json".
-  /// [unit] Available values: "second", "millisecond", "microsecond", "nanosecond".
-  const PipelineSinkSchemaField({
-    this.metadataKey,
-    this.name,
-    this.required,
-    this.sqlName,
-    required this.type,
-    this.unit,
-  });
-
+  final pulumi.Input<String?>? unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataKey': ?metadataKey,
@@ -39,14 +25,17 @@ class PipelineSinkSchemaField {
     };
   }
 
-  factory PipelineSinkSchemaField.fromMap(Map<String, dynamic> map) {
-    return PipelineSinkSchemaField(
-      metadataKey: (() { final guardedValue = map['metadataKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      required: (() { final guardedValue = map['required']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sqlName: (() { final guardedValue = map['sqlName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataKey: pulumi.decodeOptionalInput(
+        map['metadataKey'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      required: pulumi.decodeOptionalInput(map['required'], pulumi.decodeBool),
+      sqlName: pulumi.decodeOptionalInput(map['sqlName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      unit: pulumi.decodeOptionalInput(map['unit'], pulumi.decodeString),
     );
   }
 }

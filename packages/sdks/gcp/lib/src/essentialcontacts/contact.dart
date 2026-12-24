@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'contact_args.dart';
 import 'contact_state.dart';
 
@@ -196,14 +197,19 @@ class Contact extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The email address to send notifications to. This does not need to be a Google account.
   late final pulumi.Output<String> email;
+
   /// The preferred language for notifications, as a ISO 639-1 language code. See Supported languages for a list of supported languages.
   late final pulumi.Output<String> languageTag;
+
   /// The identifier for the contact. Format: {resourceType}/{resource_id}/contacts/{contact_id}
   late final pulumi.Output<String> name;
+
   /// The categories of notifications that the contact will receive communications for.
   late final pulumi.Output<List<String>> notificationCategorySubscriptions;
+
   /// The resource to save this contact for. Format: organizations/{organization_id}, folders/{folder_id} or projects/{project_id}
   late final pulumi.Output<String> parent;
 
@@ -216,16 +222,22 @@ class Contact extends pulumi.CustomResource {
     ContactArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:essentialcontacts/contact:Contact',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:essentialcontacts/contact:Contact',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     email = registerOutput<String>('email');
     languageTag = registerOutput<String>('languageTag');
     this.name = registerOutput<String>('name');
-    notificationCategorySubscriptions = registerOutput<List<String>>('notificationCategorySubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationCategorySubscriptions = registerOutput<List<String>>(
+      'notificationCategorySubscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     parent = registerOutput<String>('parent');
   }
 
@@ -248,16 +260,22 @@ class Contact extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:essentialcontacts/contact:Contact',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:essentialcontacts/contact:Contact',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     email = registerOutput<String>('email');
     languageTag = registerOutput<String>('languageTag');
     this.name = registerOutput<String>('name');
-    notificationCategorySubscriptions = registerOutput<List<String>>('notificationCategorySubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationCategorySubscriptions = registerOutput<List<String>>(
+      'notificationCategorySubscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     parent = registerOutput<String>('parent');
   }
 
@@ -273,8 +291,14 @@ class Contact extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     email = registerOutput<String>('email');
     languageTag = registerOutput<String>('languageTag');
-    this.name = registerOutput<String>('name');
-    notificationCategorySubscriptions = registerOutput<List<String>>('notificationCategorySubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    notificationCategorySubscriptions = registerOutput<List<String>>(
+      'notificationCategorySubscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     parent = registerOutput<String>('parent');
   }
 }

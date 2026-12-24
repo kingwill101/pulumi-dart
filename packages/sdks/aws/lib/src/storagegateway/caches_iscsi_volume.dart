@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'caches_iscsi_volume_args.dart';
 import 'caches_iscsi_volume_state.dart';
 
@@ -406,38 +407,55 @@ import 'caches_iscsi_volume_state.dart';
 class CachesIscsiVolume extends pulumi.CustomResource {
   /// Volume ARN, e.g., `arn:aws:storagegateway:us-east-1:123456789012:gateway/sgw-12345678/volume/vol-12345678`.
   late final pulumi.Output<String> arn;
+
   /// Whether mutual CHAP is enabled for the iSCSI target.
   late final pulumi.Output<bool> chapEnabled;
+
   /// ARN of the gateway.
   late final pulumi.Output<String> gatewayArn;
+
   /// Set to `true` to use Amazon S3 server side encryption with your own AWS KMS key, or `false` to use a key managed by Amazon S3.
   late final pulumi.Output<bool?> kmsEncrypted;
+
   /// ARN of the AWS KMS key used for Amazon S3 server side encryption. Is required when `kmsEncrypted` is set.
   late final pulumi.Output<String?> kmsKey;
+
   /// Logical disk number.
   late final pulumi.Output<int> lunNumber;
+
   /// The network interface of the gateway on which to expose the iSCSI target. Only IPv4 addresses are accepted.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// The port used to communicate with iSCSI targets.
   late final pulumi.Output<int> networkInterfacePort;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The snapshot ID of the snapshot to restore as the new cached volumeE.g., `snap-1122aabb`.
   late final pulumi.Output<String?> snapshotId;
+
   /// The ARN for an existing volume. Specifying this ARN makes the new volume into an exact copy of the specified existing volume's latest recovery point. The `volumeSizeInBytes` value for this new volume must be equal to or larger than the size of the existing volume, in bytes.
   late final pulumi.Output<String?> sourceVolumeArn;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Target ARN, e.g., `arn:aws:storagegateway:us-east-1:123456789012:gateway/sgw-12345678/target/iqn.1997-05.com.amazon:TargetName`.
   late final pulumi.Output<String> targetArn;
+
   /// The name of the iSCSI target used by initiators to connect to the target and as a suffix for the target ARN. The target name must be unique across all volumes of a gateway.
   late final pulumi.Output<String> targetName;
+
   /// Volume ARN, e.g., `arn:aws:storagegateway:us-east-1:123456789012:gateway/sgw-12345678/volume/vol-12345678`.
   late final pulumi.Output<String> volumeArn;
+
   /// Volume ID, e.g., `vol-12345678`.
   late final pulumi.Output<String> volumeId;
+
   /// The size of the volume in bytes.
   late final pulumi.Output<int> volumeSizeInBytes;
 
@@ -450,11 +468,11 @@ class CachesIscsiVolume extends pulumi.CustomResource {
     CachesIscsiVolumeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/cachesIscsiVolume:CachesIscsiVolume',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:storagegateway/cachesIscsiVolume:CachesIscsiVolume',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     chapEnabled = registerOutput<bool>('chapEnabled');
     gatewayArn = registerOutput<String>('gatewayArn');
@@ -466,8 +484,20 @@ class CachesIscsiVolume extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     snapshotId = registerOutput<String?>('snapshotId');
     sourceVolumeArn = registerOutput<String?>('sourceVolumeArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
     targetName = registerOutput<String>('targetName');
     volumeArn = registerOutput<String>('volumeArn');
@@ -494,11 +524,11 @@ class CachesIscsiVolume extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/cachesIscsiVolume:CachesIscsiVolume',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:storagegateway/cachesIscsiVolume:CachesIscsiVolume',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     chapEnabled = registerOutput<bool>('chapEnabled');
     gatewayArn = registerOutput<String>('gatewayArn');
@@ -510,8 +540,20 @@ class CachesIscsiVolume extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     snapshotId = registerOutput<String?>('snapshotId');
     sourceVolumeArn = registerOutput<String?>('sourceVolumeArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
     targetName = registerOutput<String>('targetName');
     volumeArn = registerOutput<String>('volumeArn');
@@ -539,8 +581,20 @@ class CachesIscsiVolume extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     snapshotId = registerOutput<String?>('snapshotId');
     sourceVolumeArn = registerOutput<String?>('sourceVolumeArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
     targetName = registerOutput<String>('targetName');
     volumeArn = registerOutput<String>('volumeArn');

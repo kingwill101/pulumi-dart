@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The tier of the service.
-enum ServiceTierMetastoreV1alpha implements pulumi.PulumiEnum<String> {
+enum ServiceTierMetastoreV1alpha(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tierUnspecified("TIER_UNSPECIFIED"),
   developer("DEVELOPER"),
   enterprise("ENTERPRISE");
 
-  const ServiceTierMetastoreV1alpha(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceTierMetastoreV1alpha fromValue(String value) {
-    for (final item in ServiceTierMetastoreV1alpha.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceTierMetastoreV1alpha value: $value');
-  }
+  static ServiceTierMetastoreV1alpha fromValue(String value) => switch (value) {
+    "TIER_UNSPECIFIED" => .tierUnspecified,
+    "DEVELOPER" => .developer,
+    "ENTERPRISE" => .enterprise,
+    _ => throw ArgumentError(
+      'Unknown ServiceTierMetastoreV1alpha value: $value',
+    ),
+  };
 }

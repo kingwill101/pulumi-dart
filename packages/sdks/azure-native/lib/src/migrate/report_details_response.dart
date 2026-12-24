@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Business case report details.
-class ReportDetailsResponse {
+class const ReportDetailsResponse({
   /// Report status.
-  final pulumi.Input<String> reportStatus;
+  required final pulumi.Input<String> reportStatus,
+
   /// Report type.
-  final pulumi.Input<String> reportType;
-
-  /// Creates a new [ReportDetailsResponse].
-  /// [reportStatus] Report status.
-  /// [reportType] Report type.
-  const ReportDetailsResponse({
-    required this.reportStatus,
-    required this.reportType,
-  });
-
+  required final pulumi.Input<String> reportType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reportStatus': reportStatus,
@@ -24,10 +17,13 @@ class ReportDetailsResponse {
     };
   }
 
-  factory ReportDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ReportDetailsResponse(
-      reportStatus: pulumi.Input.fromValue(map['reportStatus'] as String),
-      reportType: pulumi.Input.fromValue(map['reportType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportStatus: pulumi.decodeInput(
+        map['reportStatus'],
+        pulumi.decodeString,
+      ),
+      reportType: pulumi.decodeInput(map['reportType'], pulumi.decodeString),
     );
   }
 }

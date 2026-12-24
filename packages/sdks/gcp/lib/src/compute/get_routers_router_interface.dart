@@ -2,33 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoutersRouterInterface {
-  final pulumi.Input<String> ipRange;
-  final pulumi.Input<String> linkedInterconnectAttachment;
-  final pulumi.Input<String> linkedVpnTunnel;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> privateIpAddress;
-  final pulumi.Input<String> redundantInterface;
-  final pulumi.Input<String> subnetwork;
-
-  /// Creates a new [GetRoutersRouterInterface].
-  /// [ipRange] Required.
-  /// [linkedInterconnectAttachment] Required.
-  /// [linkedVpnTunnel] Required.
-  /// [name] Required.
-  /// [privateIpAddress] Required.
-  /// [redundantInterface] Required.
-  /// [subnetwork] Required.
-  const GetRoutersRouterInterface({
-    required this.ipRange,
-    required this.linkedInterconnectAttachment,
-    required this.linkedVpnTunnel,
-    required this.name,
-    required this.privateIpAddress,
-    required this.redundantInterface,
-    required this.subnetwork,
-  });
-
+class const GetRoutersRouterInterface({
+  required final pulumi.Input<String> ipRange,
+  required final pulumi.Input<String> linkedInterconnectAttachment,
+  required final pulumi.Input<String> linkedVpnTunnel,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> privateIpAddress,
+  required final pulumi.Input<String> redundantInterface,
+  required final pulumi.Input<String> subnetwork,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipRange': ipRange,
@@ -41,15 +23,27 @@ class GetRoutersRouterInterface {
     };
   }
 
-  factory GetRoutersRouterInterface.fromMap(Map<String, dynamic> map) {
-    return GetRoutersRouterInterface(
-      ipRange: pulumi.Input.fromValue(map['ipRange'] as String),
-      linkedInterconnectAttachment: pulumi.Input.fromValue(map['linkedInterconnectAttachment'] as String),
-      linkedVpnTunnel: pulumi.Input.fromValue(map['linkedVpnTunnel'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      privateIpAddress: pulumi.Input.fromValue(map['privateIpAddress'] as String),
-      redundantInterface: pulumi.Input.fromValue(map['redundantInterface'] as String),
-      subnetwork: pulumi.Input.fromValue(map['subnetwork'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipRange: pulumi.decodeInput(map['ipRange'], pulumi.decodeString),
+      linkedInterconnectAttachment: pulumi.decodeInput(
+        map['linkedInterconnectAttachment'],
+        pulumi.decodeString,
+      ),
+      linkedVpnTunnel: pulumi.decodeInput(
+        map['linkedVpnTunnel'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      privateIpAddress: pulumi.decodeInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      redundantInterface: pulumi.decodeInput(
+        map['redundantInterface'],
+        pulumi.decodeString,
+      ),
+      subnetwork: pulumi.decodeInput(map['subnetwork'], pulumi.decodeString),
     );
   }
 }

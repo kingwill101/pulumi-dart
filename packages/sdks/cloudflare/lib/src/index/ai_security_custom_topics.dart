@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_security_custom_topics_args.dart';
 import 'ai_security_custom_topics_state.dart';
 import 'ai_security_custom_topics_topic.dart';
@@ -152,6 +153,7 @@ import 'ai_security_custom_topics_topic.dart';
 class AiSecurityCustomTopics extends pulumi.CustomResource {
   /// Custom topic categories for AI Security for Apps content detection.
   late final pulumi.Output<List<AiSecurityCustomTopicsTopic>?> topics;
+
   /// Defines the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -164,12 +166,19 @@ class AiSecurityCustomTopics extends pulumi.CustomResource {
     AiSecurityCustomTopicsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSecurityCustomTopics:AiSecurityCustomTopics',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    topics = registerOutput<List<AiSecurityCustomTopicsTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiSecurityCustomTopicsTopic>(guardedValue, (value) => AiSecurityCustomTopicsTopic.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/aiSecurityCustomTopics:AiSecurityCustomTopics',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    topics = registerOutput<List<AiSecurityCustomTopicsTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiSecurityCustomTopicsTopic.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -192,12 +201,19 @@ class AiSecurityCustomTopics extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSecurityCustomTopics:AiSecurityCustomTopics',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    topics = registerOutput<List<AiSecurityCustomTopicsTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiSecurityCustomTopicsTopic>(guardedValue, (value) => AiSecurityCustomTopicsTopic.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/aiSecurityCustomTopics:AiSecurityCustomTopics',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    topics = registerOutput<List<AiSecurityCustomTopicsTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiSecurityCustomTopicsTopic.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -210,7 +226,14 @@ class AiSecurityCustomTopics extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    topics = registerOutput<List<AiSecurityCustomTopicsTopic>?>('topics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiSecurityCustomTopicsTopic>(guardedValue, (value) => AiSecurityCustomTopicsTopic.fromMap((value as Map).cast<String, dynamic>())); });
+    topics = registerOutput<List<AiSecurityCustomTopicsTopic>?>(
+      'topics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiSecurityCustomTopicsTopic.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

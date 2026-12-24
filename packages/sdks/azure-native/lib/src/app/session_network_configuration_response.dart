@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Session network configuration.
-class SessionNetworkConfigurationResponse {
+class const SessionNetworkConfigurationResponse({
   /// Network status for the sessions.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [SessionNetworkConfigurationResponse].
-  /// [status] Network status for the sessions.
-  const SessionNetworkConfigurationResponse({
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory SessionNetworkConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return SessionNetworkConfigurationResponse(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

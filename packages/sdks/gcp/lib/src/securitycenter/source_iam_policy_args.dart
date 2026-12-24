@@ -6,23 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SourceIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_source_iam_policy_source_iam_policy_args_doc}
-class SourceIamPolicyArgs {
+class const SourceIamPolicyArgs({
   /// The organization whose Cloud Security Command Center the Source
   /// lives in.
-  final pulumi.Input<String> organization;
-  final pulumi.Input<String> policyData;
-  final pulumi.Input<String> source;
-
-  /// Creates a new [SourceIamPolicyArgs].
-  /// [organization] The organization whose Cloud Security Command Center the Source
-  /// [policyData] Required.
-  /// [source] Required.
-  const SourceIamPolicyArgs({
-    required this.organization,
-    required this.policyData,
-    required this.source,
-  });
-
+  required final pulumi.Input<String> organization,
+  required final pulumi.Input<String> policyData,
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organization': organization,
@@ -31,11 +21,14 @@ class SourceIamPolicyArgs {
     };
   }
 
-  factory SourceIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return SourceIamPolicyArgs(
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      policyData: pulumi.Input.fromValue(map['policyData'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      policyData: pulumi.decodeInput(map['policyData'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
     );
   }
 }

@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Allow or deny type.
-enum CustomConstraintActionType implements pulumi.PulumiEnum<String> {
+enum CustomConstraintActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   actionTypeUnspecified("ACTION_TYPE_UNSPECIFIED"),
   allow("ALLOW"),
   deny("DENY");
 
-  const CustomConstraintActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CustomConstraintActionType fromValue(String value) {
-    for (final item in CustomConstraintActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CustomConstraintActionType value: $value');
-  }
+  static CustomConstraintActionType fromValue(String value) => switch (value) {
+    "ACTION_TYPE_UNSPECIFIED" => .actionTypeUnspecified,
+    "ALLOW" => .allow,
+    "DENY" => .deny,
+    _ => throw ArgumentError(
+      'Unknown CustomConstraintActionType value: $value',
+    ),
+  };
 }

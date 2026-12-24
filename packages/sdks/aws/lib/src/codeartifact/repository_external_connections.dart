@@ -2,22 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryExternalConnections {
+class const RepositoryExternalConnections({
   /// The name of the external connection associated with a repository.
-  final pulumi.Input<String> externalConnectionName;
-  final pulumi.Input<String?>? packageFormat;
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [RepositoryExternalConnections].
-  /// [externalConnectionName] The name of the external connection associated with a repository.
-  /// [packageFormat] Optional.
-  /// [status] Optional.
-  const RepositoryExternalConnections({
-    required this.externalConnectionName,
-    this.packageFormat,
-    this.status,
-  });
-
+  required final pulumi.Input<String> externalConnectionName,
+  final pulumi.Input<String?>? packageFormat,
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'externalConnectionName': externalConnectionName,
@@ -26,11 +16,17 @@ class RepositoryExternalConnections {
     };
   }
 
-  factory RepositoryExternalConnections.fromMap(Map<String, dynamic> map) {
-    return RepositoryExternalConnections(
-      externalConnectionName: pulumi.Input.fromValue(map['externalConnectionName'] as String),
-      packageFormat: (() { final guardedValue = map['packageFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalConnectionName: pulumi.decodeInput(
+        map['externalConnectionName'],
+        pulumi.decodeString,
+      ),
+      packageFormat: pulumi.decodeOptionalInput(
+        map['packageFormat'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

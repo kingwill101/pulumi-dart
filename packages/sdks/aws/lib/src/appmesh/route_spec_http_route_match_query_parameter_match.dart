@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouteSpecHttpRouteMatchQueryParameterMatch {
+class const RouteSpecHttpRouteMatchQueryParameterMatch({
   /// Exact query parameter to match on.
-  final pulumi.Input<String?>? exact;
-
-  /// Creates a new [RouteSpecHttpRouteMatchQueryParameterMatch].
-  /// [exact] Exact query parameter to match on.
-  const RouteSpecHttpRouteMatchQueryParameterMatch({
-    this.exact,
-  });
-
+  final pulumi.Input<String?>? exact,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exact': ?exact,
-    };
+    return <String, dynamic>{'exact': ?exact};
   }
 
-  factory RouteSpecHttpRouteMatchQueryParameterMatch.fromMap(Map<String, dynamic> map) {
-    return RouteSpecHttpRouteMatchQueryParameterMatch(
-      exact: (() { final guardedValue = map['exact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exact: pulumi.decodeOptionalInput(map['exact'], pulumi.decodeString),
     );
   }
 }

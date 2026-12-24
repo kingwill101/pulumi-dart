@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCapacityReservation.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_capacity_reservation_args_doc}
-class GetCapacityReservationArgs {
+class const GetCapacityReservationArgs({
   /// The name of the capacity reservation group.
-  final pulumi.Input<String> capacityReservationGroupName;
+  required final pulumi.Input<String> capacityReservationGroupName,
+
   /// The name of the capacity reservation.
-  final pulumi.Input<String> capacityReservationName;
+  required final pulumi.Input<String> capacityReservationName,
+
   /// The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the capacity reservation that is managed by the platform and can change outside of control plane operations.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCapacityReservationArgs].
-  /// [capacityReservationGroupName] The name of the capacity reservation group.
-  /// [capacityReservationName] The name of the capacity reservation.
-  /// [expand] The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the capacity reservation that is managed by the platform and can change outside of control plane operations.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCapacityReservationArgs({
-    required this.capacityReservationGroupName,
-    required this.capacityReservationName,
-    this.expand,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityReservationGroupName': capacityReservationGroupName,
@@ -37,12 +28,21 @@ class GetCapacityReservationArgs {
     };
   }
 
-  factory GetCapacityReservationArgs.fromMap(Map<String, dynamic> map) {
-    return GetCapacityReservationArgs(
-      capacityReservationGroupName: pulumi.Input.fromValue(map['capacityReservationGroupName'] as String),
-      capacityReservationName: pulumi.Input.fromValue(map['capacityReservationName'] as String),
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityReservationGroupName: pulumi.decodeInput(
+        map['capacityReservationGroupName'],
+        pulumi.decodeString,
+      ),
+      capacityReservationName: pulumi.decodeInput(
+        map['capacityReservationName'],
+        pulumi.decodeString,
+      ),
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

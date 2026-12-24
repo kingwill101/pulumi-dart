@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// network service design group properties.
-class NetworkServiceDesignGroupPropertiesFormat {
+class const NetworkServiceDesignGroupPropertiesFormat({
   /// The network service design group description.
-  final pulumi.Input<String?>? description;
-
-  /// Creates a new [NetworkServiceDesignGroupPropertiesFormat].
-  /// [description] The network service design group description.
-  const NetworkServiceDesignGroupPropertiesFormat({
-    this.description,
-  });
-
+  final pulumi.Input<String?>? description,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-    };
+    return <String, dynamic>{'description': ?description};
   }
 
-  factory NetworkServiceDesignGroupPropertiesFormat.fromMap(Map<String, dynamic> map) {
-    return NetworkServiceDesignGroupPropertiesFormat(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

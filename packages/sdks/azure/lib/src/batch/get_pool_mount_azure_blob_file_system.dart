@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPoolMountAzureBlobFileSystem {
+class const GetPoolMountAzureBlobFileSystem({
   /// The Azure Storage Account key.
-  final pulumi.Input<String> accountKey;
+  required final pulumi.Input<String> accountKey,
+
   /// The Batch Account name associated with the Batch pool.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Additional command line options to pass to the mount command. These are 'net use' options in Windows and 'mount' options in Linux.
-  final pulumi.Input<String> blobfuseOptions;
+  required final pulumi.Input<String> blobfuseOptions,
+
   /// The Azure Blob Storage Container name.
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// The ARM resource id of the user assigned identity. This property is mutually exclusive with both `accountKey` and `sasKey`; exactly one must be specified.
-  final pulumi.Input<String> identityId;
+  required final pulumi.Input<String> identityId,
+
   /// The relative path on compute node where the file system will be mounted All file systems are mounted relative to the Batch mounts directory, accessible via the `AZ_BATCH_NODE_MOUNTS_DIR` environment variable.
-  final pulumi.Input<String> relativeMountPath;
+  required final pulumi.Input<String> relativeMountPath,
+
   /// The Azure Storage SAS token. This property is mutually exclusive with both `accountKey` and `identityId`; exactly one must be specified.
-  final pulumi.Input<String> sasKey;
-
-  /// Creates a new [GetPoolMountAzureBlobFileSystem].
-  /// [accountKey] The Azure Storage Account key.
-  /// [accountName] The Batch Account name associated with the Batch pool.
-  /// [blobfuseOptions] Additional command line options to pass to the mount command. These are 'net use' options in Windows and 'mount' options in Linux.
-  /// [containerName] The Azure Blob Storage Container name.
-  /// [identityId] The ARM resource id of the user assigned identity. This property is mutually exclusive with both `accountKey` and `sasKey`; exactly one must be specified.
-  /// [relativeMountPath] The relative path on compute node where the file system will be mounted All file systems are mounted relative to the Batch mounts directory, accessible via the `AZ_BATCH_NODE_MOUNTS_DIR` environment variable.
-  /// [sasKey] The Azure Storage SAS token. This property is mutually exclusive with both `accountKey` and `identityId`; exactly one must be specified.
-  const GetPoolMountAzureBlobFileSystem({
-    required this.accountKey,
-    required this.accountName,
-    required this.blobfuseOptions,
-    required this.containerName,
-    required this.identityId,
-    required this.relativeMountPath,
-    required this.sasKey,
-  });
-
+  required final pulumi.Input<String> sasKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountKey': accountKey,
@@ -48,15 +36,24 @@ class GetPoolMountAzureBlobFileSystem {
     };
   }
 
-  factory GetPoolMountAzureBlobFileSystem.fromMap(Map<String, dynamic> map) {
-    return GetPoolMountAzureBlobFileSystem(
-      accountKey: pulumi.Input.fromValue(map['accountKey'] as String),
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      blobfuseOptions: pulumi.Input.fromValue(map['blobfuseOptions'] as String),
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      identityId: pulumi.Input.fromValue(map['identityId'] as String),
-      relativeMountPath: pulumi.Input.fromValue(map['relativeMountPath'] as String),
-      sasKey: pulumi.Input.fromValue(map['sasKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountKey: pulumi.decodeInput(map['accountKey'], pulumi.decodeString),
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      blobfuseOptions: pulumi.decodeInput(
+        map['blobfuseOptions'],
+        pulumi.decodeString,
+      ),
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      identityId: pulumi.decodeInput(map['identityId'], pulumi.decodeString),
+      relativeMountPath: pulumi.decodeInput(
+        map['relativeMountPath'],
+        pulumi.decodeString,
+      ),
+      sasKey: pulumi.decodeInput(map['sasKey'], pulumi.decodeString),
     );
   }
 }

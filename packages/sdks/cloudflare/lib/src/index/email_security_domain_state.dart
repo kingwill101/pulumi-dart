@@ -1,110 +1,87 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_security_domain_authorization.dart';
 import 'email_security_domain_emails_processed.dart';
 
 /// Input properties used for looking up and filtering EmailSecurityDomain resources.
-class EmailSecurityDomainState {
+class const EmailSecurityDomainState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Delivery modes to onboard the domain through.
-  final pulumi.Input<List<String>?>? allowedDeliveryModes;
-  final pulumi.Input<EmailSecurityDomainAuthorization?>? authorization;
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<List<String>?>? allowedDeliveryModes,
+  final pulumi.Input<EmailSecurityDomainAuthorization?>? authorization,
+  final pulumi.Input<String?>? createdAt,
+
   /// Available values: "none", "good", "invalid".
-  final pulumi.Input<String?>? dmarcStatus;
+  final pulumi.Input<String?>? dmarcStatus,
+
   /// The email domain to protect.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`.
-  final pulumi.Input<List<String>?>? dropDispositions;
-  final pulumi.Input<EmailSecurityDomainEmailsProcessed?>? emailsProcessed;
+  final pulumi.Input<List<String>?>? dropDispositions,
+  final pulumi.Input<EmailSecurityDomainEmailsProcessed?>? emailsProcessed,
+
   /// The mailbox folder to scan, for API-scanning domains.
   /// Available values: "AllItems", "Inbox".
-  final pulumi.Input<String?>? folder;
+  final pulumi.Input<String?>? folder,
+
   /// Available values: "Microsoft", "Google".
-  final pulumi.Input<String?>? inboxProvider;
+  final pulumi.Input<String?>? inboxProvider,
+
   /// Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
-  final pulumi.Input<String?>? integrationId;
+  final pulumi.Input<String?>? integrationId,
+
   /// Source IP ranges mail is accepted from. Any other source is rejected.
-  final pulumi.Input<List<String>?>? ipRestrictions;
+  final pulumi.Input<List<String>?>? ipRestrictions,
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
-  final pulumi.Input<String?>? lastModified;
+  final pulumi.Input<String?>? lastModified,
+
   /// Number of hops to trace back through received headers when reconstructing the original message (1-20).
-  final pulumi.Input<int?>? lookbackHops;
-  final pulumi.Input<String?>? modifiedAt;
-  final pulumi.Input<String?>? o365TenantId;
+  final pulumi.Input<int?>? lookbackHops,
+  final pulumi.Input<String?>? modifiedAt,
+  final pulumi.Input<String?>? o365TenantId,
+
   /// Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`.
-  final pulumi.Input<List<String>?>? regions;
+  final pulumi.Input<List<String>?>? regions,
+
   /// Require TLS on inbound connections.
-  final pulumi.Input<bool?>? requireTlsInbound;
+  final pulumi.Input<bool?>? requireTlsInbound,
+
   /// Require TLS on outbound connections.
-  final pulumi.Input<bool?>? requireTlsOutbound;
+  final pulumi.Input<bool?>? requireTlsOutbound,
+
   /// Available values: "none", "good", "neutral", "open", "invalid".
-  final pulumi.Input<String?>? spfStatus;
+  final pulumi.Input<String?>? spfStatus,
+
   /// Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. `mx.example.com`).
-  final pulumi.Input<String?>? transport;
-
-  /// Creates a new [EmailSecurityDomainState].
-  /// [accountId] Identifier.
-  /// [allowedDeliveryModes] Delivery modes to onboard the domain through.
-  /// [authorization] Optional.
-  /// [createdAt] Optional.
-  /// [dmarcStatus] Available values: "none", "good", "invalid".
-  /// [domain] The email domain to protect.
-  /// [dropDispositions] Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`.
-  /// [emailsProcessed] Optional.
-  /// [folder] The mailbox folder to scan, for API-scanning domains.
-  /// [inboxProvider] Available values: "Microsoft", "Google".
-  /// [integrationId] Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
-  /// [ipRestrictions] Source IP ranges mail is accepted from. Any other source is rejected.
-  /// [lastModified] Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
-  /// [lookbackHops] Number of hops to trace back through received headers when reconstructing the original message (1-20).
-  /// [modifiedAt] Optional.
-  /// [o365TenantId] Optional.
-  /// [regions] Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`.
-  /// [requireTlsInbound] Require TLS on inbound connections.
-  /// [requireTlsOutbound] Require TLS on outbound connections.
-  /// [spfStatus] Available values: "none", "good", "neutral", "open", "invalid".
-  /// [status] Available values: "PENDING", "ACTIVE", "FAILED", "TIMEOUT".
-  /// [transport] The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. `mx.example.com`).
-  const EmailSecurityDomainState({
-    this.accountId,
-    this.allowedDeliveryModes,
-    this.authorization,
-    this.createdAt,
-    this.dmarcStatus,
-    this.domain,
-    this.dropDispositions,
-    this.emailsProcessed,
-    this.folder,
-    this.inboxProvider,
-    this.integrationId,
-    this.ipRestrictions,
-    this.lastModified,
-    this.lookbackHops,
-    this.modifiedAt,
-    this.o365TenantId,
-    this.regions,
-    this.requireTlsInbound,
-    this.requireTlsOutbound,
-    this.spfStatus,
-    this.status,
-    this.transport,
-  });
-
+  final pulumi.Input<String?>? transport,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
       'allowedDeliveryModes': ?allowedDeliveryModes,
-      'authorization': ?pulumi.Input.mapOptionalInputValue<EmailSecurityDomainAuthorization, Map<String, dynamic>>(authorization, (value) => value.toMap()),
+      'authorization':
+          ?pulumi.Input.mapOptionalInputValue<
+            EmailSecurityDomainAuthorization,
+            Map<String, dynamic>
+          >(authorization, (value) => value.toMap()),
       'createdAt': ?createdAt,
       'dmarcStatus': ?dmarcStatus,
       'domain': ?domain,
       'dropDispositions': ?dropDispositions,
-      'emailsProcessed': ?pulumi.Input.mapOptionalInputValue<EmailSecurityDomainEmailsProcessed, Map<String, dynamic>>(emailsProcessed, (value) => value.toMap()),
+      'emailsProcessed':
+          ?pulumi.Input.mapOptionalInputValue<
+            EmailSecurityDomainEmailsProcessed,
+            Map<String, dynamic>
+          >(emailsProcessed, (value) => value.toMap()),
       'folder': ?folder,
       'inboxProvider': ?inboxProvider,
       'integrationId': ?integrationId,
@@ -122,30 +99,87 @@ class EmailSecurityDomainState {
     };
   }
 
-  factory EmailSecurityDomainState.fromMap(Map<String, dynamic> map) {
-    return EmailSecurityDomainState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      allowedDeliveryModes: (() { final guardedValue = map['allowedDeliveryModes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      authorization: (() { final guardedValue = map['authorization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EmailSecurityDomainAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dmarcStatus: (() { final guardedValue = map['dmarcStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dropDispositions: (() { final guardedValue = map['dropDispositions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      emailsProcessed: (() { final guardedValue = map['emailsProcessed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EmailSecurityDomainEmailsProcessed.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inboxProvider: (() { final guardedValue = map['inboxProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationId: (() { final guardedValue = map['integrationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipRestrictions: (() { final guardedValue = map['ipRestrictions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lookbackHops: (() { final guardedValue = map['lookbackHops']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      modifiedAt: (() { final guardedValue = map['modifiedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      o365TenantId: (() { final guardedValue = map['o365TenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      requireTlsInbound: (() { final guardedValue = map['requireTlsInbound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requireTlsOutbound: (() { final guardedValue = map['requireTlsOutbound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      spfStatus: (() { final guardedValue = map['spfStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transport: (() { final guardedValue = map['transport']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      allowedDeliveryModes: pulumi.decodeOptionalInput(
+        map['allowedDeliveryModes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      authorization: pulumi.decodeOptionalObjectInput(
+        map['authorization'],
+        EmailSecurityDomainAuthorization.fromMap,
+      ),
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      dmarcStatus: pulumi.decodeOptionalInput(
+        map['dmarcStatus'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      dropDispositions: pulumi.decodeOptionalInput(
+        map['dropDispositions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      emailsProcessed: pulumi.decodeOptionalObjectInput(
+        map['emailsProcessed'],
+        EmailSecurityDomainEmailsProcessed.fromMap,
+      ),
+      folder: pulumi.decodeOptionalInput(map['folder'], pulumi.decodeString),
+      inboxProvider: pulumi.decodeOptionalInput(
+        map['inboxProvider'],
+        pulumi.decodeString,
+      ),
+      integrationId: pulumi.decodeOptionalInput(
+        map['integrationId'],
+        pulumi.decodeString,
+      ),
+      ipRestrictions: pulumi.decodeOptionalInput(
+        map['ipRestrictions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      lastModified: pulumi.decodeOptionalInput(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      lookbackHops: pulumi.decodeOptionalInput(
+        map['lookbackHops'],
+        pulumi.decodeInt,
+      ),
+      modifiedAt: pulumi.decodeOptionalInput(
+        map['modifiedAt'],
+        pulumi.decodeString,
+      ),
+      o365TenantId: pulumi.decodeOptionalInput(
+        map['o365TenantId'],
+        pulumi.decodeString,
+      ),
+      regions: pulumi.decodeOptionalInput(
+        map['regions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      requireTlsInbound: pulumi.decodeOptionalInput(
+        map['requireTlsInbound'],
+        pulumi.decodeBool,
+      ),
+      requireTlsOutbound: pulumi.decodeOptionalInput(
+        map['requireTlsOutbound'],
+        pulumi.decodeBool,
+      ),
+      spfStatus: pulumi.decodeOptionalInput(
+        map['spfStatus'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      transport: pulumi.decodeOptionalInput(
+        map['transport'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

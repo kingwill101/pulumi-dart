@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_args.dart';
 import 'stream_state.dart';
 import 'stream_target_definition.dart';
@@ -269,24 +270,34 @@ import 'stream_timeouts.dart';
 class Stream extends pulumi.CustomResource {
   /// ARN of the retrieved stream.
   late final pulumi.Output<String> arn;
+
   /// ID of the cluster for which to create the stream.
   late final pulumi.Output<String> clusterIdentifier;
+
   /// Time when the stream was created.
   late final pulumi.Output<String> creationTime;
+
   /// Format of the stream records. Valid values: `JSON`.
   late final pulumi.Output<String> format;
+
   /// Ordering mode for the stream. Determines how change events are ordered when delivered to the target. Valid values: `UNORDERED`.
   late final pulumi.Output<String> ordering;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current status of the retrieved stream. Valid values: `CREATING`, `ACTIVE`, `DELETING`, `DELETED`, `FAILED`, `IMPAIRED`.
   late final pulumi.Output<String> status;
+
   /// ID of the retrieved stream.
   late final pulumi.Output<String> streamIdentifier;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN. See `targetDefinition` Block below.
   ///
   /// The following arguments are optional:
@@ -297,16 +308,13 @@ class Stream extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Stream]. {@macro pulumi_dsql_stream_stream_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Stream(
-    String name, {
-    StreamArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:dsql/stream:Stream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Stream(String name, {StreamArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:dsql/stream:Stream',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     creationTime = registerOutput<String>('creationTime');
@@ -315,10 +323,30 @@ class Stream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     streamIdentifier = registerOutput<String>('streamIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDefinition = registerOutput<StreamTargetDefinition>('targetDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamTargetDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<StreamTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDefinition = registerOutput<StreamTargetDefinition>(
+      'targetDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamTargetDefinition.fromMap),
+    );
+    timeouts = registerOutput<StreamTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Stream] resource's state with the given [name] and [id].
@@ -340,11 +368,11 @@ class Stream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dsql/stream:Stream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dsql/stream:Stream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     creationTime = registerOutput<String>('creationTime');
@@ -353,10 +381,30 @@ class Stream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     streamIdentifier = registerOutput<String>('streamIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDefinition = registerOutput<StreamTargetDefinition>('targetDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamTargetDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<StreamTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDefinition = registerOutput<StreamTargetDefinition>(
+      'targetDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamTargetDefinition.fromMap),
+    );
+    timeouts = registerOutput<StreamTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Stream] resource.
@@ -376,9 +424,29 @@ class Stream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
     streamIdentifier = registerOutput<String>('streamIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDefinition = registerOutput<StreamTargetDefinition>('targetDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamTargetDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<StreamTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDefinition = registerOutput<StreamTargetDefinition>(
+      'targetDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamTargetDefinition.fromMap),
+    );
+    timeouts = registerOutput<StreamTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamTimeouts.fromMap),
+    );
   }
 }

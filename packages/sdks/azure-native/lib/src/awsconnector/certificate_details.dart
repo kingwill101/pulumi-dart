@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of CertificateDetails
-class CertificateDetails {
+class const CertificateDetails({
   /// The CA identifier of the CA certificate used for the DB instance's server certificate.
-  final pulumi.Input<String?>? caIdentifier;
+  final pulumi.Input<String?>? caIdentifier,
+
   /// The expiration date of the DB instance’s server certificate.
-  final pulumi.Input<String?>? validTill;
-
-  /// Creates a new [CertificateDetails].
-  /// [caIdentifier] The CA identifier of the CA certificate used for the DB instance's server certificate.
-  /// [validTill] The expiration date of the DB instance’s server certificate.
-  const CertificateDetails({
-    this.caIdentifier,
-    this.validTill,
-  });
-
+  final pulumi.Input<String?>? validTill,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caIdentifier': ?caIdentifier,
@@ -24,10 +17,16 @@ class CertificateDetails {
     };
   }
 
-  factory CertificateDetails.fromMap(Map<String, dynamic> map) {
-    return CertificateDetails(
-      caIdentifier: (() { final guardedValue = map['caIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validTill: (() { final guardedValue = map['validTill']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caIdentifier: pulumi.decodeOptionalInput(
+        map['caIdentifier'],
+        pulumi.decodeString,
+      ),
+      validTill: pulumi.decodeOptionalInput(
+        map['validTill'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

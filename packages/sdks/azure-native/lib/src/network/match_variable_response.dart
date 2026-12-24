@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Define match variables.
-class MatchVariableResponse {
+class const MatchVariableResponse({
   /// The selector of match variable.
-  final pulumi.Input<String?>? selector;
+  final pulumi.Input<String?>? selector,
+
   /// Match Variable.
-  final pulumi.Input<String> variableName;
-
-  /// Creates a new [MatchVariableResponse].
-  /// [selector] The selector of match variable.
-  /// [variableName] Match Variable.
-  const MatchVariableResponse({
-    this.selector,
-    required this.variableName,
-  });
-
+  required final pulumi.Input<String> variableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'selector': ?selector,
@@ -24,10 +17,16 @@ class MatchVariableResponse {
     };
   }
 
-  factory MatchVariableResponse.fromMap(Map<String, dynamic> map) {
-    return MatchVariableResponse(
-      selector: (() { final guardedValue = map['selector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      variableName: pulumi.Input.fromValue(map['variableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      selector: pulumi.decodeOptionalInput(
+        map['selector'],
+        pulumi.decodeString,
+      ),
+      variableName: pulumi.decodeInput(
+        map['variableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

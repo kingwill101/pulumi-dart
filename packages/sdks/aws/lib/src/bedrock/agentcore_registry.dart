@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_registry_approval_configuration.dart';
 import 'agentcore_registry_args.dart';
 import 'agentcore_registry_authorizer_configuration.dart';
@@ -451,21 +452,30 @@ import 'agentcore_registry_timeouts.dart';
 /// ```
 class AgentcoreRegistry extends pulumi.CustomResource {
   /// Approval configuration for registry records. See below.
-  late final pulumi.Output<List<AgentcoreRegistryApprovalConfiguration>> approvalConfigurations;
+  late final pulumi.Output<List<AgentcoreRegistryApprovalConfiguration>>
+  approvalConfigurations;
+
   /// Authorizer configuration for the registry. Required when `authorizerType` is `CUSTOM_JWT`. See below.
-  late final pulumi.Output<AgentcoreRegistryAuthorizerConfiguration?> authorizerConfiguration;
+  late final pulumi.Output<AgentcoreRegistryAuthorizerConfiguration?>
+  authorizerConfiguration;
+
   /// Type of authorizer to use for the registry. Valid values are `AWS_IAM` (default) and `CUSTOM_JWT`. This controls the authorization method for the Search and Invoke APIs used by consumers.
   late final pulumi.Output<String> authorizerType;
+
   /// Description of the registry.
   late final pulumi.Output<String?> description;
+
   /// Name of the registry. Must be unique within your account, start with a letter or number, and contain only letters, numbers, underscores, hyphens, periods, and forward slashes. Maximum length of 64 characters.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the registry.
   late final pulumi.Output<String> registryArn;
+
   /// Unique identifier of the registry.
   late final pulumi.Output<String> registryId;
   late final pulumi.Output<AgentcoreRegistryTimeouts?> timeouts;
@@ -479,20 +489,41 @@ class AgentcoreRegistry extends pulumi.CustomResource {
     AgentcoreRegistryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreRegistry:AgentcoreRegistry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    approvalConfigurations = registerOutput<List<AgentcoreRegistryApprovalConfiguration>>('approvalConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreRegistryApprovalConfiguration>(guardedValue, (value) => AgentcoreRegistryApprovalConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    authorizerConfiguration = registerOutput<AgentcoreRegistryAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreRegistryAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreRegistry:AgentcoreRegistry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    approvalConfigurations =
+        registerOutput<List<AgentcoreRegistryApprovalConfiguration>>(
+          'approvalConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreRegistryApprovalConfiguration.fromMap,
+            ),
+          ),
+        );
+    authorizerConfiguration =
+        registerOutput<AgentcoreRegistryAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreRegistryAuthorizerConfiguration.fromMap,
+          ),
+        );
     authorizerType = registerOutput<String>('authorizerType');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryArn = registerOutput<String>('registryArn');
     registryId = registerOutput<String>('registryId');
-    timeouts = registerOutput<AgentcoreRegistryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreRegistryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcoreRegistryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreRegistryTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AgentcoreRegistry] resource's state with the given [name] and [id].
@@ -514,20 +545,41 @@ class AgentcoreRegistry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreRegistry:AgentcoreRegistry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    approvalConfigurations = registerOutput<List<AgentcoreRegistryApprovalConfiguration>>('approvalConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreRegistryApprovalConfiguration>(guardedValue, (value) => AgentcoreRegistryApprovalConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    authorizerConfiguration = registerOutput<AgentcoreRegistryAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreRegistryAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreRegistry:AgentcoreRegistry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    approvalConfigurations =
+        registerOutput<List<AgentcoreRegistryApprovalConfiguration>>(
+          'approvalConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreRegistryApprovalConfiguration.fromMap,
+            ),
+          ),
+        );
+    authorizerConfiguration =
+        registerOutput<AgentcoreRegistryAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreRegistryAuthorizerConfiguration.fromMap,
+          ),
+        );
     authorizerType = registerOutput<String>('authorizerType');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryArn = registerOutput<String>('registryArn');
     registryId = registerOutput<String>('registryId');
-    timeouts = registerOutput<AgentcoreRegistryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreRegistryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcoreRegistryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreRegistryTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreRegistry] resource.
@@ -539,14 +591,35 @@ class AgentcoreRegistry extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    approvalConfigurations = registerOutput<List<AgentcoreRegistryApprovalConfiguration>>('approvalConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreRegistryApprovalConfiguration>(guardedValue, (value) => AgentcoreRegistryApprovalConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    authorizerConfiguration = registerOutput<AgentcoreRegistryAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreRegistryAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalConfigurations =
+        registerOutput<List<AgentcoreRegistryApprovalConfiguration>>(
+          'approvalConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreRegistryApprovalConfiguration.fromMap,
+            ),
+          ),
+        );
+    authorizerConfiguration =
+        registerOutput<AgentcoreRegistryAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreRegistryAuthorizerConfiguration.fromMap,
+          ),
+        );
     authorizerType = registerOutput<String>('authorizerType');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryArn = registerOutput<String>('registryArn');
     registryId = registerOutput<String>('registryId');
-    timeouts = registerOutput<AgentcoreRegistryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreRegistryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcoreRegistryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreRegistryTimeouts.fromMap),
+    );
   }
 }

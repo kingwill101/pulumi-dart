@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the Managed Identity.
-class ManagedIdentityReference {
+class const ManagedIdentityReference({
   /// The type of managed identity used.
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// The user identity ARM resource id if the managed identity type is 'UserAssigned'.
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [ManagedIdentityReference].
-  /// [type] The type of managed identity used.
-  /// [userAssignedIdentity] The user identity ARM resource id if the managed identity type is 'UserAssigned'.
-  const ManagedIdentityReference({
-    this.type,
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': ?type,
@@ -24,10 +17,13 @@ class ManagedIdentityReference {
     };
   }
 
-  factory ManagedIdentityReference.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityReference(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

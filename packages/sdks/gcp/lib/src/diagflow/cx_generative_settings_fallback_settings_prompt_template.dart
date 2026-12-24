@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxGenerativeSettingsFallbackSettingsPromptTemplate {
+class const CxGenerativeSettingsFallbackSettingsPromptTemplate({
   /// Prompt name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// If the flag is true, the prompt is frozen and cannot be modified by users.
-  final pulumi.Input<bool?>? frozen;
+  final pulumi.Input<bool?>? frozen,
+
   /// Prompt text that is sent to a LLM on no-match default, placeholders are filled downstream. For example: "Here is a conversation $conversation, a response is: "
-  final pulumi.Input<String?>? promptText;
-
-  /// Creates a new [CxGenerativeSettingsFallbackSettingsPromptTemplate].
-  /// [displayName] Prompt name.
-  /// [frozen] If the flag is true, the prompt is frozen and cannot be modified by users.
-  /// [promptText] Prompt text that is sent to a LLM on no-match default, placeholders are filled downstream. For example: "Here is a conversation $conversation, a response is: "
-  const CxGenerativeSettingsFallbackSettingsPromptTemplate({
-    this.displayName,
-    this.frozen,
-    this.promptText,
-  });
-
+  final pulumi.Input<String?>? promptText,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -28,11 +20,17 @@ class CxGenerativeSettingsFallbackSettingsPromptTemplate {
     };
   }
 
-  factory CxGenerativeSettingsFallbackSettingsPromptTemplate.fromMap(Map<String, dynamic> map) {
-    return CxGenerativeSettingsFallbackSettingsPromptTemplate(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      frozen: (() { final guardedValue = map['frozen']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      promptText: (() { final guardedValue = map['promptText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      frozen: pulumi.decodeOptionalInput(map['frozen'], pulumi.decodeBool),
+      promptText: pulumi.decodeOptionalInput(
+        map['promptText'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

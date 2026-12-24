@@ -3,45 +3,32 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Static input data definition.
-class StaticInputDataResponse {
+class const StaticInputDataResponse({
   /// Mapping of column names to special uses.
-  final pulumi.Input<Map<String, String>?>? columns;
+  final pulumi.Input<Map<String, String>?>? columns,
+
   /// The context metadata of the data source.
-  final pulumi.Input<String?>? dataContext;
+  final pulumi.Input<String?>? dataContext,
+
   /// Monitoring input data type enum.
   /// Expected value is 'Static'.
-  final pulumi.Input<String> inputDataType;
+  required final pulumi.Input<String> inputDataType,
+
   /// [Required] Specifies the type of job.
-  final pulumi.Input<String> jobInputType;
+  required final pulumi.Input<String> jobInputType,
+
   /// Reference to the component asset used to preprocess the data.
-  final pulumi.Input<String?>? preprocessingComponentId;
+  final pulumi.Input<String?>? preprocessingComponentId,
+
   /// [Required] Input Asset URI.
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// [Required] The end date of the data window.
-  final pulumi.Input<String> windowEnd;
+  required final pulumi.Input<String> windowEnd,
+
   /// [Required] The start date of the data window.
-  final pulumi.Input<String> windowStart;
-
-  /// Creates a new [StaticInputDataResponse].
-  /// [columns] Mapping of column names to special uses.
-  /// [dataContext] The context metadata of the data source.
-  /// [inputDataType] Monitoring input data type enum.
-  /// [jobInputType] [Required] Specifies the type of job.
-  /// [preprocessingComponentId] Reference to the component asset used to preprocess the data.
-  /// [uri] [Required] Input Asset URI.
-  /// [windowEnd] [Required] The end date of the data window.
-  /// [windowStart] [Required] The start date of the data window.
-  const StaticInputDataResponse({
-    this.columns,
-    this.dataContext,
-    required this.inputDataType,
-    required this.jobInputType,
-    this.preprocessingComponentId,
-    required this.uri,
-    required this.windowEnd,
-    required this.windowStart,
-  });
-
+  required final pulumi.Input<String> windowStart,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columns': ?columns,
@@ -55,16 +42,31 @@ class StaticInputDataResponse {
     };
   }
 
-  factory StaticInputDataResponse.fromMap(Map<String, dynamic> map) {
-    return StaticInputDataResponse(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      dataContext: (() { final guardedValue = map['dataContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inputDataType: pulumi.Input.fromValue(map['inputDataType'] as String),
-      jobInputType: pulumi.Input.fromValue(map['jobInputType'] as String),
-      preprocessingComponentId: (() { final guardedValue = map['preprocessingComponentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      windowEnd: pulumi.Input.fromValue(map['windowEnd'] as String),
-      windowStart: pulumi.Input.fromValue(map['windowStart'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      dataContext: pulumi.decodeOptionalInput(
+        map['dataContext'],
+        pulumi.decodeString,
+      ),
+      inputDataType: pulumi.decodeInput(
+        map['inputDataType'],
+        pulumi.decodeString,
+      ),
+      jobInputType: pulumi.decodeInput(
+        map['jobInputType'],
+        pulumi.decodeString,
+      ),
+      preprocessingComponentId: pulumi.decodeOptionalInput(
+        map['preprocessingComponentId'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      windowEnd: pulumi.decodeInput(map['windowEnd'], pulumi.decodeString),
+      windowStart: pulumi.decodeInput(map['windowStart'], pulumi.decodeString),
     );
   }
 }

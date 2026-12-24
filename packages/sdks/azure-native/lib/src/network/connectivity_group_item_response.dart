@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connectivity group item.
-class ConnectivityGroupItemResponse {
+class const ConnectivityGroupItemResponse({
   /// Group connectivity type.
-  final pulumi.Input<String> groupConnectivity;
+  required final pulumi.Input<String> groupConnectivity,
+
   /// Flag if global is supported.
-  final pulumi.Input<String?>? isGlobal;
+  final pulumi.Input<String?>? isGlobal,
+
   /// Network group Id.
-  final pulumi.Input<String> networkGroupId;
+  required final pulumi.Input<String> networkGroupId,
+
   /// Flag if need to use hub gateway.
-  final pulumi.Input<String?>? useHubGateway;
-
-  /// Creates a new [ConnectivityGroupItemResponse].
-  /// [groupConnectivity] Group connectivity type.
-  /// [isGlobal] Flag if global is supported.
-  /// [networkGroupId] Network group Id.
-  /// [useHubGateway] Flag if need to use hub gateway.
-  const ConnectivityGroupItemResponse({
-    required this.groupConnectivity,
-    this.isGlobal,
-    required this.networkGroupId,
-    this.useHubGateway,
-  });
-
+  final pulumi.Input<String?>? useHubGateway,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupConnectivity': groupConnectivity,
@@ -34,12 +25,24 @@ class ConnectivityGroupItemResponse {
     };
   }
 
-  factory ConnectivityGroupItemResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectivityGroupItemResponse(
-      groupConnectivity: pulumi.Input.fromValue(map['groupConnectivity'] as String),
-      isGlobal: (() { final guardedValue = map['isGlobal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkGroupId: pulumi.Input.fromValue(map['networkGroupId'] as String),
-      useHubGateway: (() { final guardedValue = map['useHubGateway']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupConnectivity: pulumi.decodeInput(
+        map['groupConnectivity'],
+        pulumi.decodeString,
+      ),
+      isGlobal: pulumi.decodeOptionalInput(
+        map['isGlobal'],
+        pulumi.decodeString,
+      ),
+      networkGroupId: pulumi.decodeInput(
+        map['networkGroupId'],
+        pulumi.decodeString,
+      ),
+      useHubGateway: pulumi.decodeOptionalInput(
+        map['useHubGateway'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

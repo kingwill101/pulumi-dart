@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_budget_args.dart';
 import 'get_budget_result.dart';
 import 'get_cloud_connector_args.dart';
@@ -56,11 +57,13 @@ pulumi.Output<GetBudgetResult> getBudgetOutput(
   GetBudgetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getBudget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBudgetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getBudget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBudgetResult.fromMap);
 }
 
 /// Get a cloud connector definition
@@ -85,11 +88,13 @@ pulumi.Output<GetCloudConnectorResult> getCloudConnectorOutput(
   GetCloudConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getCloudConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getCloudConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudConnectorResult.fromMap);
 }
 
 /// Get a connector definition
@@ -114,11 +119,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Get a cost allocation rule by rule name and billing account or enterprise enrollment.
@@ -145,11 +152,13 @@ pulumi.Output<GetCostAllocationRuleResult> getCostAllocationRuleOutput(
   GetCostAllocationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getCostAllocationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCostAllocationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getCostAllocationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCostAllocationRuleResult.fromMap);
 }
 
 /// The operation to get the export for the defined scope by export name.
@@ -176,11 +185,13 @@ pulumi.Output<GetExportResult> getExportOutput(
   GetExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExportResult.fromMap);
 }
 
 /// Get a markup rule by its rule name.
@@ -205,11 +216,13 @@ pulumi.Output<GetMarkupRuleResult> getMarkupRuleOutput(
   GetMarkupRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getMarkupRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMarkupRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getMarkupRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMarkupRuleResult.fromMap);
 }
 
 /// Gets the report for a subscription by report name.
@@ -234,11 +247,13 @@ pulumi.Output<GetReportResult> getReportOutput(
   GetReportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportResult.fromMap);
 }
 
 /// Gets the report for a billing account by report name.
@@ -263,11 +278,13 @@ pulumi.Output<GetReportByBillingAccountResult> getReportByBillingAccountOutput(
   GetReportByBillingAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getReportByBillingAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportByBillingAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getReportByBillingAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportByBillingAccountResult.fromMap);
 }
 
 /// Gets the report for a department by report name.
@@ -292,11 +309,13 @@ pulumi.Output<GetReportByDepartmentResult> getReportByDepartmentOutput(
   GetReportByDepartmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getReportByDepartment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportByDepartmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getReportByDepartment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportByDepartmentResult.fromMap);
 }
 
 /// Gets the report for a resource group under a subscription by report name.
@@ -317,15 +336,18 @@ Future<GetReportByResourceGroupNameResult> getReportByResourceGroupName(
   return GetReportByResourceGroupNameResult.fromMap(result);
 }
 
-pulumi.Output<GetReportByResourceGroupNameResult> getReportByResourceGroupNameOutput(
+pulumi.Output<GetReportByResourceGroupNameResult>
+getReportByResourceGroupNameOutput(
   GetReportByResourceGroupNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getReportByResourceGroupName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportByResourceGroupNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getReportByResourceGroupName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportByResourceGroupNameResult.fromMap);
 }
 
 /// Get the private scheduled action by name.
@@ -352,11 +374,13 @@ pulumi.Output<GetScheduledActionResult> getScheduledActionOutput(
   GetScheduledActionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getScheduledAction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledActionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getScheduledAction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledActionResult.fromMap);
 }
 
 /// Get the shared scheduled action from the given scope by name.
@@ -383,11 +407,13 @@ pulumi.Output<GetScheduledActionByScopeResult> getScheduledActionByScopeOutput(
   GetScheduledActionByScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getScheduledActionByScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledActionByScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getScheduledActionByScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledActionByScopeResult.fromMap);
 }
 
 /// Retrieves the current value for a specific setting.
@@ -412,11 +438,13 @@ pulumi.Output<GetSettingResult> getSettingOutput(
   GetSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSettingResult.fromMap);
 }
 
 /// Get the setting from the given scope by name.
@@ -441,11 +469,13 @@ pulumi.Output<GetTagInheritanceSettingResult> getTagInheritanceSettingOutput(
   GetTagInheritanceSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getTagInheritanceSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagInheritanceSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getTagInheritanceSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagInheritanceSettingResult.fromMap);
 }
 
 /// Gets the view by view name.
@@ -472,11 +502,13 @@ pulumi.Output<GetViewResult> getViewOutput(
   GetViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetViewResult.fromMap);
 }
 
 /// Gets the view for the defined scope by view name.
@@ -503,9 +535,11 @@ pulumi.Output<GetViewByScopeResult> getViewByScopeOutput(
   GetViewByScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:costmanagement:getViewByScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetViewByScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:costmanagement:getViewByScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetViewByScopeResult.fromMap);
 }

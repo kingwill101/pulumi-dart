@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ssh_public_key_args.dart';
 import 'get_ssh_public_key_oslogin_v1alpha_args.dart';
 import 'get_ssh_public_key_oslogin_v1alpha_result.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetSshPublicKeyResult> getSshPublicKeyOutput(
   GetSshPublicKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:oslogin/v1:getSshPublicKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshPublicKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:oslogin/v1:getSshPublicKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshPublicKeyResult.fromMap);
 }
 
 /// Retrieves an SSH public key.
@@ -49,15 +52,18 @@ Future<GetSshPublicKeyOsloginV1alphaResult> getSshPublicKeyOsloginV1alpha(
   return GetSshPublicKeyOsloginV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetSshPublicKeyOsloginV1alphaResult> getSshPublicKeyOsloginV1alphaOutput(
+pulumi.Output<GetSshPublicKeyOsloginV1alphaResult>
+getSshPublicKeyOsloginV1alphaOutput(
   GetSshPublicKeyOsloginV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:oslogin/v1alpha:getSshPublicKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshPublicKeyOsloginV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:oslogin/v1alpha:getSshPublicKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshPublicKeyOsloginV1alphaResult.fromMap);
 }
 
 /// Retrieves an SSH public key.
@@ -76,13 +82,16 @@ Future<GetSshPublicKeyOsloginV1betaResult> getSshPublicKeyOsloginV1beta(
   return GetSshPublicKeyOsloginV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetSshPublicKeyOsloginV1betaResult> getSshPublicKeyOsloginV1betaOutput(
+pulumi.Output<GetSshPublicKeyOsloginV1betaResult>
+getSshPublicKeyOsloginV1betaOutput(
   GetSshPublicKeyOsloginV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:oslogin/v1beta:getSshPublicKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshPublicKeyOsloginV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:oslogin/v1beta:getSshPublicKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshPublicKeyOsloginV1betaResult.fromMap);
 }

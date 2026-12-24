@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuestPoliciesAssignmentOsType {
+class const GuestPoliciesAssignmentOsType({
   /// Targets VM instances with OS Inventory enabled and having the following OS architecture.
-  final pulumi.Input<String?>? osArchitecture;
+  final pulumi.Input<String?>? osArchitecture,
+
   /// Targets VM instances with OS Inventory enabled and having the following OS short name, for example "debian" or "windows".
-  final pulumi.Input<String?>? osShortName;
+  final pulumi.Input<String?>? osShortName,
+
   /// Targets VM instances with OS Inventory enabled and having the following following OS version.
-  final pulumi.Input<String?>? osVersion;
-
-  /// Creates a new [GuestPoliciesAssignmentOsType].
-  /// [osArchitecture] Targets VM instances with OS Inventory enabled and having the following OS architecture.
-  /// [osShortName] Targets VM instances with OS Inventory enabled and having the following OS short name, for example "debian" or "windows".
-  /// [osVersion] Targets VM instances with OS Inventory enabled and having the following following OS version.
-  const GuestPoliciesAssignmentOsType({
-    this.osArchitecture,
-    this.osShortName,
-    this.osVersion,
-  });
-
+  final pulumi.Input<String?>? osVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'osArchitecture': ?osArchitecture,
@@ -28,11 +20,20 @@ class GuestPoliciesAssignmentOsType {
     };
   }
 
-  factory GuestPoliciesAssignmentOsType.fromMap(Map<String, dynamic> map) {
-    return GuestPoliciesAssignmentOsType(
-      osArchitecture: (() { final guardedValue = map['osArchitecture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osShortName: (() { final guardedValue = map['osShortName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osVersion: (() { final guardedValue = map['osVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osArchitecture: pulumi.decodeOptionalInput(
+        map['osArchitecture'],
+        pulumi.decodeString,
+      ),
+      osShortName: pulumi.decodeOptionalInput(
+        map['osShortName'],
+        pulumi.decodeString,
+      ),
+      osVersion: pulumi.decodeOptionalInput(
+        map['osVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

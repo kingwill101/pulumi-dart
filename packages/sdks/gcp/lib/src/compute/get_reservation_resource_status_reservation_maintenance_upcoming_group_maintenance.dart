@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance {
+class const GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance({
   /// Indicates if the maintenance can be customer triggered.
-  final pulumi.Input<bool> canReschedule;
+  required final pulumi.Input<bool> canReschedule,
+
   /// The latest time for the planned maintenance window to start. This timestamp value is in RFC3339 text format.
-  final pulumi.Input<String> latestWindowStartTime;
+  required final pulumi.Input<String> latestWindowStartTime,
+
   /// Indicates whether the UpcomingMaintenance will be triggered on VM shutdown.
-  final pulumi.Input<bool> maintenanceOnShutdown;
+  required final pulumi.Input<bool> maintenanceOnShutdown,
+
   /// The reasons for the maintenance. Only valid for vms.
-  final pulumi.Input<List<String>> maintenanceReasons;
+  required final pulumi.Input<List<String>> maintenanceReasons,
+
   /// Status of the maintenance.
-  final pulumi.Input<String> maintenanceStatus;
+  required final pulumi.Input<String> maintenanceStatus,
+
   /// Defines the type of maintenance.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The time by which the maintenance disruption will be completed. This timestamp value is in RFC3339 text format.
-  final pulumi.Input<String> windowEndTime;
+  required final pulumi.Input<String> windowEndTime,
+
   /// The current start time of the maintenance window. This timestamp value is in RFC3339 text format.
-  final pulumi.Input<String> windowStartTime;
-
-  /// Creates a new [GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance].
-  /// [canReschedule] Indicates if the maintenance can be customer triggered.
-  /// [latestWindowStartTime] The latest time for the planned maintenance window to start. This timestamp value is in RFC3339 text format.
-  /// [maintenanceOnShutdown] Indicates whether the UpcomingMaintenance will be triggered on VM shutdown.
-  /// [maintenanceReasons] The reasons for the maintenance. Only valid for vms.
-  /// [maintenanceStatus] Status of the maintenance.
-  /// [type] Defines the type of maintenance.
-  /// [windowEndTime] The time by which the maintenance disruption will be completed. This timestamp value is in RFC3339 text format.
-  /// [windowStartTime] The current start time of the maintenance window. This timestamp value is in RFC3339 text format.
-  const GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance({
-    required this.canReschedule,
-    required this.latestWindowStartTime,
-    required this.maintenanceOnShutdown,
-    required this.maintenanceReasons,
-    required this.maintenanceStatus,
-    required this.type,
-    required this.windowEndTime,
-    required this.windowStartTime,
-  });
-
+  required final pulumi.Input<String> windowStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'canReschedule': canReschedule,
@@ -53,16 +40,37 @@ class GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance
     };
   }
 
-  factory GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance.fromMap(Map<String, dynamic> map) {
-    return GetReservationResourceStatusReservationMaintenanceUpcomingGroupMaintenance(
-      canReschedule: pulumi.Input.fromValue(map['canReschedule'] as bool),
-      latestWindowStartTime: pulumi.Input.fromValue(map['latestWindowStartTime'] as String),
-      maintenanceOnShutdown: pulumi.Input.fromValue(map['maintenanceOnShutdown'] as bool),
-      maintenanceReasons: pulumi.Input.fromValue((map['maintenanceReasons'] as List).cast<String>()),
-      maintenanceStatus: pulumi.Input.fromValue(map['maintenanceStatus'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      windowEndTime: pulumi.Input.fromValue(map['windowEndTime'] as String),
-      windowStartTime: pulumi.Input.fromValue(map['windowStartTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canReschedule: pulumi.decodeInput(
+        map['canReschedule'],
+        pulumi.decodeBool,
+      ),
+      latestWindowStartTime: pulumi.decodeInput(
+        map['latestWindowStartTime'],
+        pulumi.decodeString,
+      ),
+      maintenanceOnShutdown: pulumi.decodeInput(
+        map['maintenanceOnShutdown'],
+        pulumi.decodeBool,
+      ),
+      maintenanceReasons: pulumi.decodeInput(
+        map['maintenanceReasons'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maintenanceStatus: pulumi.decodeInput(
+        map['maintenanceStatus'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      windowEndTime: pulumi.decodeInput(
+        map['windowEndTime'],
+        pulumi.decodeString,
+      ),
+      windowStartTime: pulumi.decodeInput(
+        map['windowStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

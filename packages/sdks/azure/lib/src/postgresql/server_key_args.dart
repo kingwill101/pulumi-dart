@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ServerKey.
 /// {@endtemplate}
 /// {@macro pulumi_postgresql_server_key_server_key_args_doc}
-class ServerKeyArgs {
+class const ServerKeyArgs({
   /// The URL to a Key Vault Key.
-  final pulumi.Input<String> keyVaultKeyId;
+  required final pulumi.Input<String> keyVaultKeyId,
+
   /// The ID of the PostgreSQL Server. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serverId;
-
-  /// Creates a new [ServerKeyArgs].
-  /// [keyVaultKeyId] The URL to a Key Vault Key.
-  /// [serverId] The ID of the PostgreSQL Server. Changing this forces a new resource to be created.
-  const ServerKeyArgs({
-    required this.keyVaultKeyId,
-    required this.serverId,
-  });
-
+  required final pulumi.Input<String> serverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultKeyId': keyVaultKeyId,
@@ -27,10 +20,13 @@ class ServerKeyArgs {
     };
   }
 
-  factory ServerKeyArgs.fromMap(Map<String, dynamic> map) {
-    return ServerKeyArgs(
-      keyVaultKeyId: pulumi.Input.fromValue(map['keyVaultKeyId'] as String),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultKeyId: pulumi.decodeInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
     );
   }
 }

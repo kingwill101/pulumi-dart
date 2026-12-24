@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_oauth2_credential_provider_args.dart';
 import 'agentcore_oauth2_credential_provider_client_secret_arn.dart';
 import 'agentcore_oauth2_credential_provider_oauth2_provider_config.dart';
@@ -631,22 +632,36 @@ import 'agentcore_oauth2_credential_provider_timeouts.dart';
 class AgentcoreOauth2CredentialProvider extends pulumi.CustomResource {
   /// Callback URL to register on the OAuth2 credential provider as an allowed callback URL. This URL is where the OAuth2 authorization server redirects users after they complete the authorization flow.
   late final pulumi.Output<String> callbackUrl;
+
   /// ARN of the AWS Secrets Manager secret containing the client secret. See `clientSecretArn` Block below.
-  late final pulumi.Output<List<AgentcoreOauth2CredentialProviderClientSecretArn>> clientSecretArns;
+  late final pulumi.Output<
+    List<AgentcoreOauth2CredentialProviderClientSecretArn>
+  >
+  clientSecretArns;
+
   /// ARN of the OAuth2 credential provider.
   late final pulumi.Output<String> credentialProviderArn;
+
   /// Vendor of the OAuth2 credential provider. Valid values include `CustomOauth2`, `GithubOauth2`, `GoogleOauth2`, `MicrosoftOauth2`, `SalesforceOauth2`, `SlackOauth2`, `AtlassianOauth2`, `LinkedinOauth2`, and a number of additional supported vendors (e.g. `XOauth2`, `FacebookOauth2`, `SpotifyOauth2`) configured via `includedOauth2ProviderConfig`. Refer to the AWS API for the full, current list.
   late final pulumi.Output<String> credentialProviderVendor;
+
   /// Name of the OAuth2 credential provider.
   late final pulumi.Output<String> name;
+
   /// OAuth2 provider configuration. Must contain exactly one provider type. See `oauth2ProviderConfig` Block below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<AgentcoreOauth2CredentialProviderOauth2ProviderConfig> oauth2ProviderConfig;
+  late final pulumi.Output<
+    AgentcoreOauth2CredentialProviderOauth2ProviderConfig
+  >
+  oauth2ProviderConfig;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreOauth2CredentialProviderTimeouts?> timeouts;
@@ -660,21 +675,58 @@ class AgentcoreOauth2CredentialProvider extends pulumi.CustomResource {
     AgentcoreOauth2CredentialProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreOauth2CredentialProvider:AgentcoreOauth2CredentialProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentcoreOauth2CredentialProvider:AgentcoreOauth2CredentialProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     callbackUrl = registerOutput<String>('callbackUrl');
-    clientSecretArns = registerOutput<List<AgentcoreOauth2CredentialProviderClientSecretArn>>('clientSecretArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOauth2CredentialProviderClientSecretArn>(guardedValue, (value) => AgentcoreOauth2CredentialProviderClientSecretArn.fromMap((value as Map).cast<String, dynamic>())); });
+    clientSecretArns =
+        registerOutput<List<AgentcoreOauth2CredentialProviderClientSecretArn>>(
+          'clientSecretArns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreOauth2CredentialProviderClientSecretArn.fromMap,
+            ),
+          ),
+        );
     credentialProviderArn = registerOutput<String>('credentialProviderArn');
-    credentialProviderVendor = registerOutput<String>('credentialProviderVendor');
+    credentialProviderVendor = registerOutput<String>(
+      'credentialProviderVendor',
+    );
     this.name = registerOutput<String>('name');
-    oauth2ProviderConfig = registerOutput<AgentcoreOauth2CredentialProviderOauth2ProviderConfig>('oauth2ProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOauth2CredentialProviderOauth2ProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    oauth2ProviderConfig =
+        registerOutput<AgentcoreOauth2CredentialProviderOauth2ProviderConfig>(
+          'oauth2ProviderConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreOauth2CredentialProviderOauth2ProviderConfig.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreOauth2CredentialProviderTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOauth2CredentialProviderTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreOauth2CredentialProviderTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOauth2CredentialProviderTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreOauth2CredentialProvider] resource's state with the given [name] and [id].
@@ -696,21 +748,58 @@ class AgentcoreOauth2CredentialProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreOauth2CredentialProvider:AgentcoreOauth2CredentialProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentcoreOauth2CredentialProvider:AgentcoreOauth2CredentialProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     callbackUrl = registerOutput<String>('callbackUrl');
-    clientSecretArns = registerOutput<List<AgentcoreOauth2CredentialProviderClientSecretArn>>('clientSecretArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOauth2CredentialProviderClientSecretArn>(guardedValue, (value) => AgentcoreOauth2CredentialProviderClientSecretArn.fromMap((value as Map).cast<String, dynamic>())); });
+    clientSecretArns =
+        registerOutput<List<AgentcoreOauth2CredentialProviderClientSecretArn>>(
+          'clientSecretArns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreOauth2CredentialProviderClientSecretArn.fromMap,
+            ),
+          ),
+        );
     credentialProviderArn = registerOutput<String>('credentialProviderArn');
-    credentialProviderVendor = registerOutput<String>('credentialProviderVendor');
+    credentialProviderVendor = registerOutput<String>(
+      'credentialProviderVendor',
+    );
     this.name = registerOutput<String>('name');
-    oauth2ProviderConfig = registerOutput<AgentcoreOauth2CredentialProviderOauth2ProviderConfig>('oauth2ProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOauth2CredentialProviderOauth2ProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    oauth2ProviderConfig =
+        registerOutput<AgentcoreOauth2CredentialProviderOauth2ProviderConfig>(
+          'oauth2ProviderConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreOauth2CredentialProviderOauth2ProviderConfig.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreOauth2CredentialProviderTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOauth2CredentialProviderTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreOauth2CredentialProviderTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOauth2CredentialProviderTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreOauth2CredentialProvider] resource.
@@ -723,14 +812,51 @@ class AgentcoreOauth2CredentialProvider extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     callbackUrl = registerOutput<String>('callbackUrl');
-    clientSecretArns = registerOutput<List<AgentcoreOauth2CredentialProviderClientSecretArn>>('clientSecretArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOauth2CredentialProviderClientSecretArn>(guardedValue, (value) => AgentcoreOauth2CredentialProviderClientSecretArn.fromMap((value as Map).cast<String, dynamic>())); });
+    clientSecretArns =
+        registerOutput<List<AgentcoreOauth2CredentialProviderClientSecretArn>>(
+          'clientSecretArns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreOauth2CredentialProviderClientSecretArn.fromMap,
+            ),
+          ),
+        );
     credentialProviderArn = registerOutput<String>('credentialProviderArn');
-    credentialProviderVendor = registerOutput<String>('credentialProviderVendor');
-    this.name = registerOutput<String>('name');
-    oauth2ProviderConfig = registerOutput<AgentcoreOauth2CredentialProviderOauth2ProviderConfig>('oauth2ProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOauth2CredentialProviderOauth2ProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentialProviderVendor = registerOutput<String>(
+      'credentialProviderVendor',
+    );
+    name = registerOutput<String>('name');
+    oauth2ProviderConfig =
+        registerOutput<AgentcoreOauth2CredentialProviderOauth2ProviderConfig>(
+          'oauth2ProviderConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreOauth2CredentialProviderOauth2ProviderConfig.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreOauth2CredentialProviderTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOauth2CredentialProviderTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreOauth2CredentialProviderTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOauth2CredentialProviderTimeouts.fromMap,
+      ),
+    );
   }
 }

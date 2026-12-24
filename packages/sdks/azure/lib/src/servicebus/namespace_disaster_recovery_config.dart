@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_disaster_recovery_config_args.dart';
 import 'namespace_disaster_recovery_config_state.dart';
 
@@ -370,18 +371,25 @@ import 'namespace_disaster_recovery_config_state.dart';
 class NamespaceDisasterRecoveryConfig extends pulumi.CustomResource {
   /// The Shared access policies used to access the connection string for the alias.
   late final pulumi.Output<String?> aliasAuthorizationRuleId;
+
   /// The primary access key for the authorization rule `RootManageSharedAccessKey`.
   late final pulumi.Output<String> defaultPrimaryKey;
+
   /// The secondary access key for the authorization rule `RootManageSharedAccessKey`.
   late final pulumi.Output<String> defaultSecondaryKey;
+
   /// Specifies the name of the Disaster Recovery Config. This is the alias DNS name that will be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Service Bus Namespace to replicate to.
   late final pulumi.Output<String> partnerNamespaceId;
+
   /// The alias Primary Connection String for the ServiceBus Namespace.
   late final pulumi.Output<String> primaryConnectionStringAlias;
+
   /// The ID of the primary Service Bus Namespace to replicate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> primaryNamespaceId;
+
   /// The alias Secondary Connection String for the ServiceBus Namespace
   late final pulumi.Output<String> secondaryConnectionStringAlias;
 
@@ -394,20 +402,39 @@ class NamespaceDisasterRecoveryConfig extends pulumi.CustomResource {
     NamespaceDisasterRecoveryConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicebus/namespaceDisasterRecoveryConfig:NamespaceDisasterRecoveryConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['defaultPrimaryKey', 'defaultSecondaryKey', 'primaryConnectionStringAlias', 'secondaryConnectionStringAlias'],
-        ) {
-    aliasAuthorizationRuleId = registerOutput<String?>('aliasAuthorizationRuleId');
-    defaultPrimaryKey = registerOutput<String>('defaultPrimaryKey', isSecret: true);
-    defaultSecondaryKey = registerOutput<String>('defaultSecondaryKey', isSecret: true);
+         'azure:servicebus/namespaceDisasterRecoveryConfig:NamespaceDisasterRecoveryConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'defaultPrimaryKey',
+           'defaultSecondaryKey',
+           'primaryConnectionStringAlias',
+           'secondaryConnectionStringAlias',
+         ],
+       ) {
+    aliasAuthorizationRuleId = registerOutput<String?>(
+      'aliasAuthorizationRuleId',
+    );
+    defaultPrimaryKey = registerOutput<String>(
+      'defaultPrimaryKey',
+      isSecret: true,
+    );
+    defaultSecondaryKey = registerOutput<String>(
+      'defaultSecondaryKey',
+      isSecret: true,
+    );
     this.name = registerOutput<String>('name');
     partnerNamespaceId = registerOutput<String>('partnerNamespaceId');
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryNamespaceId = registerOutput<String>('primaryNamespaceId');
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
   }
 
   /// Gets an existing [NamespaceDisasterRecoveryConfig] resource's state with the given [name] and [id].
@@ -429,19 +456,33 @@ class NamespaceDisasterRecoveryConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicebus/namespaceDisasterRecoveryConfig:NamespaceDisasterRecoveryConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aliasAuthorizationRuleId = registerOutput<String?>('aliasAuthorizationRuleId');
-    defaultPrimaryKey = registerOutput<String>('defaultPrimaryKey', isSecret: true);
-    defaultSecondaryKey = registerOutput<String>('defaultSecondaryKey', isSecret: true);
+         'azure:servicebus/namespaceDisasterRecoveryConfig:NamespaceDisasterRecoveryConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aliasAuthorizationRuleId = registerOutput<String?>(
+      'aliasAuthorizationRuleId',
+    );
+    defaultPrimaryKey = registerOutput<String>(
+      'defaultPrimaryKey',
+      isSecret: true,
+    );
+    defaultSecondaryKey = registerOutput<String>(
+      'defaultSecondaryKey',
+      isSecret: true,
+    );
     this.name = registerOutput<String>('name');
     partnerNamespaceId = registerOutput<String>('partnerNamespaceId');
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryNamespaceId = registerOutput<String>('primaryNamespaceId');
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
   }
 
   /// Creates a typed reference to an existing [NamespaceDisasterRecoveryConfig] resource.
@@ -451,16 +492,35 @@ class NamespaceDisasterRecoveryConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['defaultPrimaryKey', 'defaultSecondaryKey', 'primaryConnectionStringAlias', 'secondaryConnectionStringAlias'],
+        additionalSecretOutputs: const [
+          'defaultPrimaryKey',
+          'defaultSecondaryKey',
+          'primaryConnectionStringAlias',
+          'secondaryConnectionStringAlias',
+        ],
         isResourceReference: true,
       ) {
-    aliasAuthorizationRuleId = registerOutput<String?>('aliasAuthorizationRuleId');
-    defaultPrimaryKey = registerOutput<String>('defaultPrimaryKey', isSecret: true);
-    defaultSecondaryKey = registerOutput<String>('defaultSecondaryKey', isSecret: true);
-    this.name = registerOutput<String>('name');
+    aliasAuthorizationRuleId = registerOutput<String?>(
+      'aliasAuthorizationRuleId',
+    );
+    defaultPrimaryKey = registerOutput<String>(
+      'defaultPrimaryKey',
+      isSecret: true,
+    );
+    defaultSecondaryKey = registerOutput<String>(
+      'defaultSecondaryKey',
+      isSecret: true,
+    );
+    name = registerOutput<String>('name');
     partnerNamespaceId = registerOutput<String>('partnerNamespaceId');
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryNamespaceId = registerOutput<String>('primaryNamespaceId');
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
   }
 }

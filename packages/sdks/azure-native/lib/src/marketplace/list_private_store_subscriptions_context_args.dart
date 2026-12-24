@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listPrivateStoreSubscriptionsContext.
 /// {@endtemplate}
 /// {@macro pulumi_marketplace_list_private_store_subscriptions_context_args_doc}
-class ListPrivateStoreSubscriptionsContextArgs {
+class const ListPrivateStoreSubscriptionsContextArgs({
   /// The store ID - must use the tenant ID
-  final pulumi.Input<String> privateStoreId;
-
-  /// Creates a new [ListPrivateStoreSubscriptionsContextArgs].
-  /// [privateStoreId] The store ID - must use the tenant ID
-  const ListPrivateStoreSubscriptionsContextArgs({
-    required this.privateStoreId,
-  });
-
+  required final pulumi.Input<String> privateStoreId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateStoreId': privateStoreId,
-    };
+    return <String, dynamic>{'privateStoreId': privateStoreId};
   }
 
-  factory ListPrivateStoreSubscriptionsContextArgs.fromMap(Map<String, dynamic> map) {
-    return ListPrivateStoreSubscriptionsContextArgs(
-      privateStoreId: pulumi.Input.fromValue(map['privateStoreId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateStoreId: pulumi.decodeInput(
+        map['privateStoreId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

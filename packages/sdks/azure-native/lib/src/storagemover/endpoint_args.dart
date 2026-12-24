@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Endpoint.
 /// {@endtemplate}
 /// {@macro pulumi_storagemover_endpoint_args_doc}
-class EndpointArgs {
+class const EndpointArgs({
   /// The name of the Endpoint resource.
-  final pulumi.Input<String?>? endpointName;
+  final pulumi.Input<String?>? endpointName,
+
   /// The resource specific properties for the Storage Mover resource.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Storage Mover resource.
-  final pulumi.Input<String> storageMoverName;
-
-  /// Creates a new [EndpointArgs].
-  /// [endpointName] The name of the Endpoint resource.
-  /// [properties] The resource specific properties for the Storage Mover resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageMoverName] The name of the Storage Mover resource.
-  const EndpointArgs({
-    this.endpointName,
-    required this.properties,
-    required this.resourceGroupName,
-    required this.storageMoverName,
-  });
-
+  required final pulumi.Input<String> storageMoverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': ?endpointName,
@@ -37,12 +28,21 @@ class EndpointArgs {
     };
   }
 
-  factory EndpointArgs.fromMap(Map<String, dynamic> map) {
-    return EndpointArgs(
-      endpointName: (() { final guardedValue = map['endpointName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageMoverName: pulumi.Input.fromValue(map['storageMoverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointName: pulumi.decodeOptionalInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageMoverName: pulumi.decodeInput(
+        map['storageMoverName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

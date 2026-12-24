@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiContact {
+class const ApiContact({
   /// The email address of the contact person/organization.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// The name of the contact person/organization.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Absolute URL of the contact information.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [ApiContact].
-  /// [email] The email address of the contact person/organization.
-  /// [name] The name of the contact person/organization.
-  /// [url] Absolute URL of the contact information.
-  const ApiContact({
-    this.email,
-    this.name,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': ?email,
-      'name': ?name,
-      'url': ?url,
-    };
+    return <String, dynamic>{'email': ?email, 'name': ?name, 'url': ?url};
   }
 
-  factory ApiContact.fromMap(Map<String, dynamic> map) {
-    return ApiContact(
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

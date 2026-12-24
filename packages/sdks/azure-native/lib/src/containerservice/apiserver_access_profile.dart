@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Access profile for the Fleet hub API server.
-class APIServerAccessProfile {
+class const APIServerAccessProfile({
   /// Whether to create the Fleet hub as a private cluster or not.
-  final pulumi.Input<bool?>? enablePrivateCluster;
+  final pulumi.Input<bool?>? enablePrivateCluster,
+
   /// Whether to enable apiserver vnet integration for the Fleet hub or not.
-  final pulumi.Input<bool?>? enableVnetIntegration;
+  final pulumi.Input<bool?>? enableVnetIntegration,
+
   /// The subnet to be used when apiserver vnet integration is enabled. It is required when creating a new Fleet with BYO vnet.
-  final pulumi.Input<String?>? subnetId;
-
-  /// Creates a new [APIServerAccessProfile].
-  /// [enablePrivateCluster] Whether to create the Fleet hub as a private cluster or not.
-  /// [enableVnetIntegration] Whether to enable apiserver vnet integration for the Fleet hub or not.
-  /// [subnetId] The subnet to be used when apiserver vnet integration is enabled. It is required when creating a new Fleet with BYO vnet.
-  const APIServerAccessProfile({
-    this.enablePrivateCluster,
-    this.enableVnetIntegration,
-    this.subnetId,
-  });
-
+  final pulumi.Input<String?>? subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enablePrivateCluster': ?enablePrivateCluster,
@@ -29,11 +21,20 @@ class APIServerAccessProfile {
     };
   }
 
-  factory APIServerAccessProfile.fromMap(Map<String, dynamic> map) {
-    return APIServerAccessProfile(
-      enablePrivateCluster: (() { final guardedValue = map['enablePrivateCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableVnetIntegration: (() { final guardedValue = map['enableVnetIntegration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enablePrivateCluster: pulumi.decodeOptionalInput(
+        map['enablePrivateCluster'],
+        pulumi.decodeBool,
+      ),
+      enableVnetIntegration: pulumi.decodeOptionalInput(
+        map['enableVnetIntegration'],
+        pulumi.decodeBool,
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

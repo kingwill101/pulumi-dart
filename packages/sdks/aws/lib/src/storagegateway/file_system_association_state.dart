@@ -1,60 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'file_system_association_cache_attributes.dart';
 
 /// Input properties used for looking up and filtering FileSystemAssociation resources.
-class FileSystemAssociationState {
+class const FileSystemAssociationState({
   /// ARN of the newly created file system association.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// ARN of the storage used for the audit logs.
-  final pulumi.Input<String?>? auditDestinationArn;
+  final pulumi.Input<String?>? auditDestinationArn,
+
   /// Refresh cache information. see Cache Attributes for more details.
-  final pulumi.Input<FileSystemAssociationCacheAttributes?>? cacheAttributes;
+  final pulumi.Input<FileSystemAssociationCacheAttributes?>? cacheAttributes,
+
   /// ARN of the gateway.
-  final pulumi.Input<String?>? gatewayArn;
+  final pulumi.Input<String?>? gatewayArn,
+
   /// ARN of the Amazon FSx file system to associate with the FSx File Gateway.
-  final pulumi.Input<String?>? locationArn;
+  final pulumi.Input<String?>? locationArn,
+
   /// The password of the user credential.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// The user name of the user credential that has permission to access the root share of the Amazon FSx file system. The user account must belong to the Amazon FSx delegated admin user group.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [FileSystemAssociationState].
-  /// [arn] ARN of the newly created file system association.
-  /// [auditDestinationArn] ARN of the storage used for the audit logs.
-  /// [cacheAttributes] Refresh cache information. see Cache Attributes for more details.
-  /// [gatewayArn] ARN of the gateway.
-  /// [locationArn] ARN of the Amazon FSx file system to associate with the FSx File Gateway.
-  /// [password] The password of the user credential.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [username] The user name of the user credential that has permission to access the root share of the Amazon FSx file system. The user account must belong to the Amazon FSx delegated admin user group.
-  const FileSystemAssociationState({
-    this.arn,
-    this.auditDestinationArn,
-    this.cacheAttributes,
-    this.gatewayArn,
-    this.locationArn,
-    this.password,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
       'auditDestinationArn': ?auditDestinationArn,
-      'cacheAttributes': ?pulumi.Input.mapOptionalInputValue<FileSystemAssociationCacheAttributes, Map<String, dynamic>>(cacheAttributes, (value) => value.toMap()),
+      'cacheAttributes':
+          ?pulumi.Input.mapOptionalInputValue<
+            FileSystemAssociationCacheAttributes,
+            Map<String, dynamic>
+          >(cacheAttributes, (value) => value.toMap()),
       'gatewayArn': ?gatewayArn,
       'locationArn': ?locationArn,
       'password': ?password,
@@ -65,18 +55,42 @@ class FileSystemAssociationState {
     };
   }
 
-  factory FileSystemAssociationState.fromMap(Map<String, dynamic> map) {
-    return FileSystemAssociationState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      auditDestinationArn: (() { final guardedValue = map['auditDestinationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cacheAttributes: (() { final guardedValue = map['cacheAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FileSystemAssociationCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      gatewayArn: (() { final guardedValue = map['gatewayArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      locationArn: (() { final guardedValue = map['locationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      auditDestinationArn: pulumi.decodeOptionalInput(
+        map['auditDestinationArn'],
+        pulumi.decodeString,
+      ),
+      cacheAttributes: pulumi.decodeOptionalObjectInput(
+        map['cacheAttributes'],
+        FileSystemAssociationCacheAttributes.fromMap,
+      ),
+      gatewayArn: pulumi.decodeOptionalInput(
+        map['gatewayArn'],
+        pulumi.decodeString,
+      ),
+      locationArn: pulumi.decodeOptionalInput(
+        map['locationArn'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

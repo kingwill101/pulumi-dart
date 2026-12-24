@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authorization error details.
-class AuthorizationError {
+class const AuthorizationError({
   /// Error code
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Error message
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [AuthorizationError].
-  /// [code] Error code
-  /// [message] Error message
-  const AuthorizationError({
-    this.code,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': ?code,
-      'message': ?message,
-    };
+    return <String, dynamic>{'code': ?code, 'message': ?message};
   }
 
-  factory AuthorizationError.fromMap(Map<String, dynamic> map) {
-    return AuthorizationError(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

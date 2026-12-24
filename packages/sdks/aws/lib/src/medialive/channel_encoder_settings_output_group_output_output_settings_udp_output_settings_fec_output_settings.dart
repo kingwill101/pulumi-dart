@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecOutputSettings {
+class const ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecOutputSettings({
   /// Height of the FEC protection matrix.
-  final pulumi.Input<int?>? columnDepth;
+  final pulumi.Input<int?>? columnDepth,
+
   /// Enables column only or column and row based FEC.
-  final pulumi.Input<String?>? includeFec;
+  final pulumi.Input<String?>? includeFec,
+
   /// Width of the FEC protection matrix.
-  final pulumi.Input<int?>? rowLength;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecOutputSettings].
-  /// [columnDepth] Height of the FEC protection matrix.
-  /// [includeFec] Enables column only or column and row based FEC.
-  /// [rowLength] Width of the FEC protection matrix.
-  const ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecOutputSettings({
-    this.columnDepth,
-    this.includeFec,
-    this.rowLength,
-  });
-
+  final pulumi.Input<int?>? rowLength,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnDepth': ?columnDepth,
@@ -28,11 +20,17 @@ class ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecO
     };
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecOutputSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputOutputSettingsUdpOutputSettingsFecOutputSettings(
-      columnDepth: (() { final guardedValue = map['columnDepth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      includeFec: (() { final guardedValue = map['includeFec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rowLength: (() { final guardedValue = map['rowLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnDepth: pulumi.decodeOptionalInput(
+        map['columnDepth'],
+        pulumi.decodeInt,
+      ),
+      includeFec: pulumi.decodeOptionalInput(
+        map['includeFec'],
+        pulumi.decodeString,
+      ),
+      rowLength: pulumi.decodeOptionalInput(map['rowLength'], pulumi.decodeInt),
     );
   }
 }

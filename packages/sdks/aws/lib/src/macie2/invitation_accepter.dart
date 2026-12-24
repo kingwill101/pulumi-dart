@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invitation_accepter_args.dart';
 import 'invitation_accepter_state.dart';
 
@@ -242,8 +243,10 @@ import 'invitation_accepter_state.dart';
 class InvitationAccepter extends pulumi.CustomResource {
   /// AWS account ID for the account that sent the invitation.
   late final pulumi.Output<String> administratorAccountId;
+
   /// Unique identifier for the invitation.
   late final pulumi.Output<String> invitationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -256,11 +259,11 @@ class InvitationAccepter extends pulumi.CustomResource {
     InvitationAccepterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:macie2/invitationAccepter:InvitationAccepter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:macie2/invitationAccepter:InvitationAccepter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     administratorAccountId = registerOutput<String>('administratorAccountId');
     invitationId = registerOutput<String>('invitationId');
     region = registerOutput<String>('region');
@@ -285,11 +288,11 @@ class InvitationAccepter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:macie2/invitationAccepter:InvitationAccepter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:macie2/invitationAccepter:InvitationAccepter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     administratorAccountId = registerOutput<String>('administratorAccountId');
     invitationId = registerOutput<String>('invitationId');
     region = registerOutput<String>('region');

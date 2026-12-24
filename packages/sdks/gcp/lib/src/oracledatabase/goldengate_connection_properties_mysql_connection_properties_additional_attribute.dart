@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionPropertiesMysqlConnectionPropertiesAdditionalAttribute {
+class const GoldengateConnectionPropertiesMysqlConnectionPropertiesAdditionalAttribute({
   /// The name of the property entry.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The value of the property entry.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GoldengateConnectionPropertiesMysqlConnectionPropertiesAdditionalAttribute].
-  /// [key] The name of the property entry.
-  /// [value] The value of the property entry.
-  const GoldengateConnectionPropertiesMysqlConnectionPropertiesAdditionalAttribute({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory GoldengateConnectionPropertiesMysqlConnectionPropertiesAdditionalAttribute.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionPropertiesMysqlConnectionPropertiesAdditionalAttribute(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

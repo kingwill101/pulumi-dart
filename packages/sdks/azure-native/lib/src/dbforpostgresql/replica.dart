@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Replica properties of a server.
-class Replica {
+class const Replica({
   /// Type of operation to apply on the read replica. This property is write only. Standalone means that the read replica will be promoted to a standalone server, and will become a completely independent entity from the replication set. Switchover means that the read replica will roles with the primary server.
-  final pulumi.Input<dynamic>? promoteMode;
+  final pulumi.Input<dynamic>? promoteMode,
+
   /// Data synchronization option to use when processing the operation specified in the promoteMode property. This property is write only.
-  final pulumi.Input<dynamic>? promoteOption;
+  final pulumi.Input<dynamic>? promoteOption,
+
   /// Role of the server in a replication set.
-  final pulumi.Input<dynamic>? role;
-
-  /// Creates a new [Replica].
-  /// [promoteMode] Type of operation to apply on the read replica. This property is write only. Standalone means that the read replica will be promoted to a standalone server, and will become a completely independent entity from the replication set. Switchover means that the read replica will roles with the primary server.
-  /// [promoteOption] Data synchronization option to use when processing the operation specified in the promoteMode property. This property is write only.
-  /// [role] Role of the server in a replication set.
-  const Replica({
-    this.promoteMode,
-    this.promoteOption,
-    this.role,
-  });
-
+  final pulumi.Input<dynamic>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'promoteMode': ?promoteMode,
@@ -29,11 +21,17 @@ class Replica {
     };
   }
 
-  factory Replica.fromMap(Map<String, dynamic> map) {
-    return Replica(
-      promoteMode: (() { final guardedValue = map['promoteMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      promoteOption: (() { final guardedValue = map['promoteOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      promoteMode: pulumi.decodeOptionalInput(
+        map['promoteMode'],
+        (value) => value,
+      ),
+      promoteOption: pulumi.decodeOptionalInput(
+        map['promoteOption'],
+        (value) => value,
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], (value) => value),
     );
   }
 }

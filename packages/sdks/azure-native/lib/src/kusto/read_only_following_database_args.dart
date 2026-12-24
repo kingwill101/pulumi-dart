@@ -6,41 +6,29 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ReadOnlyFollowingDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_kusto_read_only_following_database_args_doc}
-class ReadOnlyFollowingDatabaseArgs {
+class const ReadOnlyFollowingDatabaseArgs({
   /// By default, any user who run operation on a database become an Admin on it. This property allows the caller to exclude the caller from Admins list.
-  final pulumi.Input<String?>? callerRole;
+  final pulumi.Input<String?>? callerRole,
+
   /// The name of the Kusto cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the database in the Kusto cluster.
-  final pulumi.Input<String?>? databaseName;
+  final pulumi.Input<String?>? databaseName,
+
   /// The time the data should be kept in cache for fast queries in TimeSpan.
-  final pulumi.Input<String?>? hotCachePeriod;
+  final pulumi.Input<String?>? hotCachePeriod,
+
   /// Kind of the database
   /// Expected value is 'ReadOnlyFollowing'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ReadOnlyFollowingDatabaseArgs].
-  /// [callerRole] By default, any user who run operation on a database become an Admin on it. This property allows the caller to exclude the caller from Admins list.
-  /// [clusterName] The name of the Kusto cluster.
-  /// [databaseName] The name of the database in the Kusto cluster.
-  /// [hotCachePeriod] The time the data should be kept in cache for fast queries in TimeSpan.
-  /// [kind] Kind of the database
-  /// [location] Resource location.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ReadOnlyFollowingDatabaseArgs({
-    this.callerRole,
-    required this.clusterName,
-    this.databaseName,
-    this.hotCachePeriod,
-    required this.kind,
-    this.location,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'callerRole': ?callerRole,
@@ -53,15 +41,30 @@ class ReadOnlyFollowingDatabaseArgs {
     };
   }
 
-  factory ReadOnlyFollowingDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return ReadOnlyFollowingDatabaseArgs(
-      callerRole: (() { final guardedValue = map['callerRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hotCachePeriod: (() { final guardedValue = map['hotCachePeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      callerRole: pulumi.decodeOptionalInput(
+        map['callerRole'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      hotCachePeriod: pulumi.decodeOptionalInput(
+        map['hotCachePeriod'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

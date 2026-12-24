@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EventConfigurations.
 /// {@endtemplate}
 /// {@macro pulumi_iot_event_configurations_event_configurations_args_doc}
-class EventConfigurationsArgs {
+class const EventConfigurationsArgs({
   /// Map. The new event configuration values. You can use only these strings as keys: `THING_GROUP_HIERARCHY`, `THING_GROUP_MEMBERSHIP`, `THING_TYPE`, `THING_TYPE_ASSOCIATION`, `THING_GROUP`, `THING`, `POLICY`, `CA_CERTIFICATE`, `JOB_EXECUTION`, `CERTIFICATE`, `JOB`. Use boolean for values of mapping.
-  final pulumi.Input<Map<String, bool>> eventConfigurations;
+  required final pulumi.Input<Map<String, bool>> eventConfigurations,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [EventConfigurationsArgs].
-  /// [eventConfigurations] Map. The new event configuration values. You can use only these strings as keys: `THING_GROUP_HIERARCHY`, `THING_GROUP_MEMBERSHIP`, `THING_TYPE`, `THING_TYPE_ASSOCIATION`, `THING_GROUP`, `THING`, `POLICY`, `CA_CERTIFICATE`, `JOB_EXECUTION`, `CERTIFICATE`, `JOB`. Use boolean for values of mapping.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const EventConfigurationsArgs({
-    required this.eventConfigurations,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventConfigurations': eventConfigurations,
@@ -27,10 +20,13 @@ class EventConfigurationsArgs {
     };
   }
 
-  factory EventConfigurationsArgs.fromMap(Map<String, dynamic> map) {
-    return EventConfigurationsArgs(
-      eventConfigurations: pulumi.Input.fromValue((map['eventConfigurations'] as Map).cast<String, bool>()),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventConfigurations: pulumi.decodeInput(
+        map['eventConfigurations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineMediationTransformation {
+class const PipelineMediationTransformation({
   /// The CEL expression template to apply to transform messages.
   /// The following CEL extension functions are provided for
   /// use in this CEL expression:
@@ -79,23 +79,18 @@ class PipelineMediationTransformation {
   /// - The result is a CEL map that corresponds to the JSON
   /// representation of the CloudEvent. To convert that data to a JSON
   /// string it can be chained with the toJsonString function.
-  final pulumi.Input<String?>? transformationTemplate;
-
-  /// Creates a new [PipelineMediationTransformation].
-  /// [transformationTemplate] The CEL expression template to apply to transform messages.
-  const PipelineMediationTransformation({
-    this.transformationTemplate,
-  });
-
+  final pulumi.Input<String?>? transformationTemplate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'transformationTemplate': ?transformationTemplate,
-    };
+    return <String, dynamic>{'transformationTemplate': ?transformationTemplate};
   }
 
-  factory PipelineMediationTransformation.fromMap(Map<String, dynamic> map) {
-    return PipelineMediationTransformation(
-      transformationTemplate: (() { final guardedValue = map['transformationTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      transformationTemplate: pulumi.decodeOptionalInput(
+        map['transformationTemplate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

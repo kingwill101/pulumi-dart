@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_connection_args.dart';
 import 'private_endpoint_property_response.dart';
 import 'private_link_service_connection_state_property_response.dart';
@@ -186,18 +187,26 @@ import 'system_data_response.dart';
 class PrivateEndpointConnection extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Group id of the private endpoint.
   late final pulumi.Output<String> groupId;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Private endpoint which the connection belongs to.
   late final pulumi.Output<PrivateEndpointPropertyResponse> privateEndpoint;
+
   /// Connection State of the Private Endpoint Connection.
-  late final pulumi.Output<PrivateLinkServiceConnectionStatePropertyResponse> privateLinkServiceConnectionState;
+  late final pulumi.Output<PrivateLinkServiceConnectionStatePropertyResponse>
+  privateLinkServiceConnectionState;
+
   /// Provisioning state of the private endpoint.
   late final pulumi.Output<String> provisioningState;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -210,18 +219,35 @@ class PrivateEndpointConnection extends pulumi.CustomResource {
     PrivateEndpointConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:kusto:PrivateEndpointConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:kusto:PrivateEndpointConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     groupId = registerOutput<String>('groupId');
     this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<PrivateEndpointPropertyResponse>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateEndpointPropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkServiceConnectionState = registerOutput<PrivateLinkServiceConnectionStatePropertyResponse>('privateLinkServiceConnectionState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServiceConnectionStatePropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint = registerOutput<PrivateEndpointPropertyResponse>(
+      'privateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateEndpointPropertyResponse.fromMap,
+      ),
+    );
+    privateLinkServiceConnectionState =
+        registerOutput<PrivateLinkServiceConnectionStatePropertyResponse>(
+          'privateLinkServiceConnectionState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PrivateLinkServiceConnectionStatePropertyResponse.fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -236,11 +262,28 @@ class PrivateEndpointConnection extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     groupId = registerOutput<String>('groupId');
-    this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<PrivateEndpointPropertyResponse>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateEndpointPropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkServiceConnectionState = registerOutput<PrivateLinkServiceConnectionStatePropertyResponse>('privateLinkServiceConnectionState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServiceConnectionStatePropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    privateEndpoint = registerOutput<PrivateEndpointPropertyResponse>(
+      'privateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateEndpointPropertyResponse.fromMap,
+      ),
+    );
+    privateLinkServiceConnectionState =
+        registerOutput<PrivateLinkServiceConnectionStatePropertyResponse>(
+          'privateLinkServiceConnectionState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PrivateLinkServiceConnectionStatePropertyResponse.fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

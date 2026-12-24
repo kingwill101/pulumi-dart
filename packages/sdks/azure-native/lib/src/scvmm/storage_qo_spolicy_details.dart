@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The StorageQoSPolicyDetails definition.
-class StorageQoSPolicyDetails {
+class const StorageQoSPolicyDetails({
   /// The ID of the QoS policy.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the policy.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [StorageQoSPolicyDetails].
-  /// [id] The ID of the QoS policy.
-  /// [name] The name of the policy.
-  const StorageQoSPolicyDetails({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory StorageQoSPolicyDetails.fromMap(Map<String, dynamic> map) {
-    return StorageQoSPolicyDetails(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,14 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_args.dart';
 
 /// Creates a new Workspace in a given Repository.
 /// Auto-naming is currently not supported for this resource.
 class Workspace extends pulumi.CustomResource {
   late final pulumi.Output<String> location;
+
   /// The workspace's name.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
   late final pulumi.Output<String> repositoryId;
+
   /// Required. The ID to use for the workspace, which will become the final component of the workspace's resource name.
   late final pulumi.Output<String> workspaceId;
 
@@ -21,11 +24,19 @@ class Workspace extends pulumi.CustomResource {
     WorkspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:dataform/v1beta1:Workspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project', 'repositoryId', 'workspaceId']).merge(options),
-        ) {
+         'google-native:dataform/v1beta1:Workspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: [
+             'location',
+             'project',
+             'repositoryId',
+             'workspaceId',
+           ],
+         ).merge(options),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -43,7 +54,7 @@ class Workspace extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     repositoryId = registerOutput<String>('repositoryId');
     workspaceId = registerOutput<String>('workspaceId');

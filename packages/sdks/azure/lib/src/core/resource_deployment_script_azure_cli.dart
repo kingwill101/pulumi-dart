@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_deployment_script_azure_cli_args.dart';
 import 'resource_deployment_script_azure_cli_container.dart';
 import 'resource_deployment_script_azure_cli_environment_variable.dart';
@@ -343,38 +344,60 @@ import 'resource_deployment_script_azure_cli_storage_account.dart';
 class ResourceDeploymentScriptAzureCli extends pulumi.CustomResource {
   /// Specifies the cleanup preference when the script execution gets in a terminal state. Possible values are `Always`, `OnExpiration`, `OnSuccess`. Defaults to `Always`. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String?> cleanupPreference;
+
   /// Command line arguments to pass to the script. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String?> commandLine;
+
   /// A `container` block as defined below. Changing this forces a new Resource Deployment Script to be created.
-  late final pulumi.Output<ResourceDeploymentScriptAzureCliContainer?> container;
+  late final pulumi.Output<ResourceDeploymentScriptAzureCliContainer?>
+  container;
+
   /// An `environmentVariable` block as defined below. Changing this forces a new Resource Deployment Script to be created.
-  late final pulumi.Output<List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?> environmentVariables;
+  late final pulumi.Output<
+    List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?
+  >
+  environmentVariables;
+
   /// Gets or sets how the deployment script should be forced to execute even if the script resource has not changed. Can be current time stamp or a GUID. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String?> forceUpdateTag;
+
   /// An `identity` block as defined below. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<ResourceDeploymentScriptAzureCliIdentity?> identity;
+
   /// Specifies the Azure Region where the Resource Deployment Script should exist. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name which should be used for this Resource Deployment Script. The name length must be from 1 to 260 characters. The name can only contain alphanumeric, underscore, parentheses, hyphen and period, and it cannot end with a period. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String> name;
+
   /// List of script outputs.
   late final pulumi.Output<String> outputs;
+
   /// Uri for the script. This is the entry point for the external script. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String?> primaryScriptUri;
+
   /// Specifies the name of the Resource Group where the Resource Deployment Script should exist. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Interval for which the service retains the script resource after it reaches a terminal state. Resource will be deleted when this duration expires. The time duration should be between `1` hour and `26` hours (inclusive) and should be specified in ISO 8601 format. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String> retentionInterval;
+
   /// Script body. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String?> scriptContent;
+
   /// A `storageAccount` block as defined below. Changing this forces a new Resource Deployment Script to be created.
-  late final pulumi.Output<ResourceDeploymentScriptAzureCliStorageAccount?> storageAccount;
+  late final pulumi.Output<ResourceDeploymentScriptAzureCliStorageAccount?>
+  storageAccount;
+
   /// Supporting files for the external script. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<List<String>?> supportingScriptUris;
+
   /// A mapping of tags which should be assigned to the Resource Deployment Script.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Maximum allowed script execution time specified in ISO 8601 format. Needs to be greater than 0 and smaller than 1 day. Defaults to `P1D`. Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String?> timeout;
+
   /// Specifies the version of the Azure CLI that should be used in the format `X.Y.Z` (e.g. `2.30.0`). A canonical list of versions [is available from the Microsoft Container Registry API](https://mcr.microsoft.com/v2/azure-cli/tags/list). Changing this forces a new Resource Deployment Script to be created.
   late final pulumi.Output<String> version;
 
@@ -387,17 +410,41 @@ class ResourceDeploymentScriptAzureCli extends pulumi.CustomResource {
     ResourceDeploymentScriptAzureCliArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceDeploymentScriptAzureCli:ResourceDeploymentScriptAzureCli',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:core/resourceDeploymentScriptAzureCli:ResourceDeploymentScriptAzureCli',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cleanupPreference = registerOutput<String?>('cleanupPreference');
     commandLine = registerOutput<String?>('commandLine');
-    container = registerOutput<ResourceDeploymentScriptAzureCliContainer?>('container', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentVariables = registerOutput<List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceDeploymentScriptAzureCliEnvironmentVariable>(guardedValue, (value) => ResourceDeploymentScriptAzureCliEnvironmentVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    container = registerOutput<ResourceDeploymentScriptAzureCliContainer?>(
+      'container',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDeploymentScriptAzureCliContainer.fromMap,
+      ),
+    );
+    environmentVariables =
+        registerOutput<
+          List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?
+        >(
+          'environmentVariables',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResourceDeploymentScriptAzureCliEnvironmentVariable.fromMap,
+            ),
+          ),
+        );
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
-    identity = registerOutput<ResourceDeploymentScriptAzureCliIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ResourceDeploymentScriptAzureCliIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDeploymentScriptAzureCliIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     outputs = registerOutput<String>('outputs');
@@ -405,9 +452,28 @@ class ResourceDeploymentScriptAzureCli extends pulumi.CustomResource {
     resourceGroupName = registerOutput<String>('resourceGroupName');
     retentionInterval = registerOutput<String>('retentionInterval');
     scriptContent = registerOutput<String?>('scriptContent');
-    storageAccount = registerOutput<ResourceDeploymentScriptAzureCliStorageAccount?>('storageAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliStorageAccount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    supportingScriptUris = registerOutput<List<String>?>('supportingScriptUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccount =
+        registerOutput<ResourceDeploymentScriptAzureCliStorageAccount?>(
+          'storageAccount',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceDeploymentScriptAzureCliStorageAccount.fromMap,
+          ),
+        );
+    supportingScriptUris = registerOutput<List<String>?>(
+      'supportingScriptUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<String?>('timeout');
     version = registerOutput<String>('version');
   }
@@ -431,17 +497,41 @@ class ResourceDeploymentScriptAzureCli extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceDeploymentScriptAzureCli:ResourceDeploymentScriptAzureCli',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:core/resourceDeploymentScriptAzureCli:ResourceDeploymentScriptAzureCli',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cleanupPreference = registerOutput<String?>('cleanupPreference');
     commandLine = registerOutput<String?>('commandLine');
-    container = registerOutput<ResourceDeploymentScriptAzureCliContainer?>('container', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentVariables = registerOutput<List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceDeploymentScriptAzureCliEnvironmentVariable>(guardedValue, (value) => ResourceDeploymentScriptAzureCliEnvironmentVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    container = registerOutput<ResourceDeploymentScriptAzureCliContainer?>(
+      'container',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDeploymentScriptAzureCliContainer.fromMap,
+      ),
+    );
+    environmentVariables =
+        registerOutput<
+          List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?
+        >(
+          'environmentVariables',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResourceDeploymentScriptAzureCliEnvironmentVariable.fromMap,
+            ),
+          ),
+        );
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
-    identity = registerOutput<ResourceDeploymentScriptAzureCliIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ResourceDeploymentScriptAzureCliIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDeploymentScriptAzureCliIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     outputs = registerOutput<String>('outputs');
@@ -449,9 +539,28 @@ class ResourceDeploymentScriptAzureCli extends pulumi.CustomResource {
     resourceGroupName = registerOutput<String>('resourceGroupName');
     retentionInterval = registerOutput<String>('retentionInterval');
     scriptContent = registerOutput<String?>('scriptContent');
-    storageAccount = registerOutput<ResourceDeploymentScriptAzureCliStorageAccount?>('storageAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliStorageAccount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    supportingScriptUris = registerOutput<List<String>?>('supportingScriptUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccount =
+        registerOutput<ResourceDeploymentScriptAzureCliStorageAccount?>(
+          'storageAccount',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceDeploymentScriptAzureCliStorageAccount.fromMap,
+          ),
+        );
+    supportingScriptUris = registerOutput<List<String>?>(
+      'supportingScriptUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<String?>('timeout');
     version = registerOutput<String>('version');
   }
@@ -467,20 +576,63 @@ class ResourceDeploymentScriptAzureCli extends pulumi.CustomResource {
       ) {
     cleanupPreference = registerOutput<String?>('cleanupPreference');
     commandLine = registerOutput<String?>('commandLine');
-    container = registerOutput<ResourceDeploymentScriptAzureCliContainer?>('container', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentVariables = registerOutput<List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceDeploymentScriptAzureCliEnvironmentVariable>(guardedValue, (value) => ResourceDeploymentScriptAzureCliEnvironmentVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    container = registerOutput<ResourceDeploymentScriptAzureCliContainer?>(
+      'container',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDeploymentScriptAzureCliContainer.fromMap,
+      ),
+    );
+    environmentVariables =
+        registerOutput<
+          List<ResourceDeploymentScriptAzureCliEnvironmentVariable>?
+        >(
+          'environmentVariables',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResourceDeploymentScriptAzureCliEnvironmentVariable.fromMap,
+            ),
+          ),
+        );
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
-    identity = registerOutput<ResourceDeploymentScriptAzureCliIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ResourceDeploymentScriptAzureCliIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDeploymentScriptAzureCliIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     outputs = registerOutput<String>('outputs');
     primaryScriptUri = registerOutput<String?>('primaryScriptUri');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     retentionInterval = registerOutput<String>('retentionInterval');
     scriptContent = registerOutput<String?>('scriptContent');
-    storageAccount = registerOutput<ResourceDeploymentScriptAzureCliStorageAccount?>('storageAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDeploymentScriptAzureCliStorageAccount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    supportingScriptUris = registerOutput<List<String>?>('supportingScriptUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccount =
+        registerOutput<ResourceDeploymentScriptAzureCliStorageAccount?>(
+          'storageAccount',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceDeploymentScriptAzureCliStorageAccount.fromMap,
+          ),
+        );
+    supportingScriptUris = registerOutput<List<String>?>(
+      'supportingScriptUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<String?>('timeout');
     version = registerOutput<String>('version');
   }

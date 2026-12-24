@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserProfileUserSettingsCanvasAppSettingsGenerativeAiSettings {
-  final pulumi.Input<String?>? amazonBedrockRoleArn;
-
-  /// Creates a new [UserProfileUserSettingsCanvasAppSettingsGenerativeAiSettings].
-  /// [amazonBedrockRoleArn] Optional.
-  const UserProfileUserSettingsCanvasAppSettingsGenerativeAiSettings({
-    this.amazonBedrockRoleArn,
-  });
-
+class const UserProfileUserSettingsCanvasAppSettingsGenerativeAiSettings({
+  final pulumi.Input<String?>? amazonBedrockRoleArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'amazonBedrockRoleArn': ?amazonBedrockRoleArn,
-    };
+    return <String, dynamic>{'amazonBedrockRoleArn': ?amazonBedrockRoleArn};
   }
 
-  factory UserProfileUserSettingsCanvasAppSettingsGenerativeAiSettings.fromMap(Map<String, dynamic> map) {
-    return UserProfileUserSettingsCanvasAppSettingsGenerativeAiSettings(
-      amazonBedrockRoleArn: (() { final guardedValue = map['amazonBedrockRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amazonBedrockRoleArn: pulumi.decodeOptionalInput(
+        map['amazonBedrockRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

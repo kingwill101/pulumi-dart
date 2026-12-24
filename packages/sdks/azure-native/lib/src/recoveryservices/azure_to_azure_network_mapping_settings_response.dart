@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A2A Network Mapping fabric specific settings.
-class AzureToAzureNetworkMappingSettingsResponse {
+class const AzureToAzureNetworkMappingSettingsResponse({
   /// Gets the Instance type.
   /// Expected value is 'AzureToAzure'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// The primary fabric location.
-  final pulumi.Input<String?>? primaryFabricLocation;
+  final pulumi.Input<String?>? primaryFabricLocation,
+
   /// The recovery fabric location.
-  final pulumi.Input<String?>? recoveryFabricLocation;
-
-  /// Creates a new [AzureToAzureNetworkMappingSettingsResponse].
-  /// [instanceType] Gets the Instance type.
-  /// [primaryFabricLocation] The primary fabric location.
-  /// [recoveryFabricLocation] The recovery fabric location.
-  const AzureToAzureNetworkMappingSettingsResponse({
-    required this.instanceType,
-    this.primaryFabricLocation,
-    this.recoveryFabricLocation,
-  });
-
+  final pulumi.Input<String?>? recoveryFabricLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': instanceType,
@@ -30,11 +22,20 @@ class AzureToAzureNetworkMappingSettingsResponse {
     };
   }
 
-  factory AzureToAzureNetworkMappingSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AzureToAzureNetworkMappingSettingsResponse(
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      primaryFabricLocation: (() { final guardedValue = map['primaryFabricLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryFabricLocation: (() { final guardedValue = map['recoveryFabricLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      primaryFabricLocation: pulumi.decodeOptionalInput(
+        map['primaryFabricLocation'],
+        pulumi.decodeString,
+      ),
+      recoveryFabricLocation: pulumi.decodeOptionalInput(
+        map['recoveryFabricLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

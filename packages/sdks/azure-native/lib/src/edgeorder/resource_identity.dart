@@ -6,16 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ResourceIdentity {
   /// Identity type
   final pulumi.Input<String?>? type;
+
   /// User Assigned Identities
   final pulumi.Input<List<String>?>? userAssignedIdentities;
 
   /// Creates a new [ResourceIdentity].
   /// [type] Identity type
   /// [userAssignedIdentities] User Assigned Identities
-  ResourceIdentity({
-    pulumi.Input<String?>? type,
-    this.userAssignedIdentities,
-  }) : type = type ?? pulumi.Input.fromValue('None');
+  new({pulumi.Input<String?>? type, this.userAssignedIdentities})
+    : type = type ?? pulumi.Input.fromValue('None');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +23,13 @@ class ResourceIdentity {
     };
   }
 
-  factory ResourceIdentity.fromMap(Map<String, dynamic> map) {
-    return ResourceIdentity(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

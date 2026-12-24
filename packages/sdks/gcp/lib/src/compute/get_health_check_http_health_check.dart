@@ -2,17 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetHealthCheckHttpHealthCheck {
+class const GetHealthCheckHttpHealthCheck({
   /// The value of the host header in the HTTP health check request.
   /// If left empty (default value), the public IP on behalf of which this health
   /// check is performed will be used.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// The TCP port number for the HTTP health check request.
   /// The default value is 80.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Port name as defined in InstanceGroup#NamedPort#name. If both port and
   /// portName are defined, port takes precedence.
-  final pulumi.Input<String> portName;
+  required final pulumi.Input<String> portName,
+
   /// Specifies how port is selected for health checking, can be one of the
   /// following values:
   ///
@@ -27,36 +30,21 @@ class GetHealthCheckHttpHealthCheck {
   ///
   /// If not specified, HTTP health check follows behavior specified in 'port' and
   /// 'portName' fields. Possible values: ["USE_FIXED_PORT", "USE_NAMED_PORT", "USE_SERVING_PORT"]
-  final pulumi.Input<String> portSpecification;
+  required final pulumi.Input<String> portSpecification,
+
   /// Specifies the type of proxy header to append before sending data to the
   /// backend. Default value: "NONE" Possible values: ["NONE", "PROXY_V1"]
-  final pulumi.Input<String> proxyHeader;
+  required final pulumi.Input<String> proxyHeader,
+
   /// The request path of the HTTP health check request.
   /// The default value is /.
-  final pulumi.Input<String> requestPath;
+  required final pulumi.Input<String> requestPath,
+
   /// The bytes to match against the beginning of the response data. If left empty
   /// (the default value), any response will indicate health. The response data
   /// can only be ASCII.
-  final pulumi.Input<String> response;
-
-  /// Creates a new [GetHealthCheckHttpHealthCheck].
-  /// [host] The value of the host header in the HTTP health check request.
-  /// [port] The TCP port number for the HTTP health check request.
-  /// [portName] Port name as defined in InstanceGroup#NamedPort#name. If both port and
-  /// [portSpecification] Specifies how port is selected for health checking, can be one of the
-  /// [proxyHeader] Specifies the type of proxy header to append before sending data to the
-  /// [requestPath] The request path of the HTTP health check request.
-  /// [response] The bytes to match against the beginning of the response data. If left empty
-  const GetHealthCheckHttpHealthCheck({
-    required this.host,
-    required this.port,
-    required this.portName,
-    required this.portSpecification,
-    required this.proxyHeader,
-    required this.requestPath,
-    required this.response,
-  });
-
+  required final pulumi.Input<String> response,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': host,
@@ -69,15 +57,18 @@ class GetHealthCheckHttpHealthCheck {
     };
   }
 
-  factory GetHealthCheckHttpHealthCheck.fromMap(Map<String, dynamic> map) {
-    return GetHealthCheckHttpHealthCheck(
-      host: pulumi.Input.fromValue(map['host'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      portName: pulumi.Input.fromValue(map['portName'] as String),
-      portSpecification: pulumi.Input.fromValue(map['portSpecification'] as String),
-      proxyHeader: pulumi.Input.fromValue(map['proxyHeader'] as String),
-      requestPath: pulumi.Input.fromValue(map['requestPath'] as String),
-      response: pulumi.Input.fromValue(map['response'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      portName: pulumi.decodeInput(map['portName'], pulumi.decodeString),
+      portSpecification: pulumi.decodeInput(
+        map['portSpecification'],
+        pulumi.decodeString,
+      ),
+      proxyHeader: pulumi.decodeInput(map['proxyHeader'], pulumi.decodeString),
+      requestPath: pulumi.decodeInput(map['requestPath'], pulumi.decodeString),
+      response: pulumi.decodeInput(map['response'], pulumi.decodeString),
     );
   }
 }

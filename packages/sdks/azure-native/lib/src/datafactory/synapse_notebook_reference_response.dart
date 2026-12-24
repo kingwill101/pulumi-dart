@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Synapse notebook reference type.
-class SynapseNotebookReferenceResponse {
+class const SynapseNotebookReferenceResponse({
   /// Reference notebook name. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> referenceName;
+  required final pulumi.Input<dynamic> referenceName,
+
   /// Synapse notebook reference type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [SynapseNotebookReferenceResponse].
-  /// [referenceName] Reference notebook name. Type: string (or Expression with resultType string).
-  /// [type] Synapse notebook reference type.
-  const SynapseNotebookReferenceResponse({
-    required this.referenceName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'referenceName': referenceName,
-      'type': type,
-    };
+    return <String, dynamic>{'referenceName': referenceName, 'type': type};
   }
 
-  factory SynapseNotebookReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return SynapseNotebookReferenceResponse(
-      referenceName: pulumi.Input.fromValue(map['referenceName']),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referenceName: pulumi.decodeInput(map['referenceName'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

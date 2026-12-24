@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_harness_args.dart';
 import 'agentcore_harness_authorizer_configuration.dart';
 import 'agentcore_harness_environment.dart';
@@ -1176,51 +1177,76 @@ import 'agentcore_harness_truncation.dart';
 class AgentcoreHarness extends pulumi.CustomResource {
   /// List of tool names allowed for the harness. Use `["*"]` to allow all tools.
   late final pulumi.Output<List<String>> allowedTools;
+
   /// ARN of the managed memory resource.
   late final pulumi.Output<String> arn;
+
   /// Authorization configuration for authenticating requests. See `authorizerConfiguration` Block below.
-  late final pulumi.Output<AgentcoreHarnessAuthorizerConfiguration?> authorizerConfiguration;
+  late final pulumi.Output<AgentcoreHarnessAuthorizerConfiguration?>
+  authorizerConfiguration;
+
   /// Actual deployed environment configuration. See `environmentActual` Block below.
-  late final pulumi.Output<List<AgentcoreHarnessEnvironmentActual>> environmentActuals;
+  late final pulumi.Output<List<AgentcoreHarnessEnvironmentActual>>
+  environmentActuals;
+
   /// Environment artifact configuration. See `environmentArtifact` Block below.
-  late final pulumi.Output<AgentcoreHarnessEnvironmentArtifact?> environmentArtifact;
+  late final pulumi.Output<AgentcoreHarnessEnvironmentArtifact?>
+  environmentArtifact;
+
   /// Map of environment variables. Set to an empty map (`{}`) to remove all environment variables.
   late final pulumi.Output<Map<String, String>> environmentVariables;
+
   /// Compute environment configuration. See `environment` Block below. If not specified, configured values can be found in `environmentActual`. Clearing this value will leave the environment configuration as is, but Terraform will not track changes.
   late final pulumi.Output<List<AgentcoreHarnessEnvironment>?> environments;
+
   /// ARN of the IAM role that the harness assumes to access AWS services.
   late final pulumi.Output<String> executionRoleArn;
+
   /// Unique identifier of the Harness.
   late final pulumi.Output<String> harnessId;
+
   /// Name of the harness. Must be 1-40 characters, start with a letter, and contain only alphanumeric characters and underscores.
   late final pulumi.Output<String> harnessName;
+
   /// Maximum number of iterations the agent loop can perform.
   late final pulumi.Output<int> maxIterations;
+
   /// Maximum total number of output tokens the agent can generate across all model calls within a single invocation.
   late final pulumi.Output<int> maxTokens;
+
   /// Memory configuration. See `memory` Block below. If not specified, configured values can be found in `memoryActual`. Clearing this value will reset the memory configuration to default values.
   late final pulumi.Output<AgentcoreHarnessMemory?> memory;
+
   /// Actual deployed memory configuration. See `memoryActual` Block below.
   late final pulumi.Output<List<AgentcoreHarnessMemoryActual>> memoryActuals;
+
   /// Model configuration for the harness. See `model` Block below.
   late final pulumi.Output<AgentcoreHarnessModel> model;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Skill configurations. See `skill` Block below.
   late final pulumi.Output<List<AgentcoreHarnessSkill>?> skills;
+
   /// System prompt blocks for the harness. See `systemPrompt` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<AgentcoreHarnessSystemPrompt>> systemPrompts;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Timeout in seconds for the harness execution.
   late final pulumi.Output<int> timeoutSeconds;
   late final pulumi.Output<AgentcoreHarnessTimeouts?> timeouts;
+
   /// Tool configurations. See `tool` Block below.
   late final pulumi.Output<List<AgentcoreHarnessTool>?> tools;
+
   /// Truncation configuration for conversation history. See `truncation` Block below.
   late final pulumi.Output<List<AgentcoreHarnessTruncation>> truncations;
 
@@ -1233,36 +1259,141 @@ class AgentcoreHarness extends pulumi.CustomResource {
     AgentcoreHarnessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreHarness:AgentcoreHarness',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['environmentVariables'],
-        ) {
-    allowedTools = registerOutput<List<String>>('allowedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:bedrock/agentcoreHarness:AgentcoreHarness',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['environmentVariables'],
+       ) {
+    allowedTools = registerOutput<List<String>>(
+      'allowedTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    authorizerConfiguration = registerOutput<AgentcoreHarnessAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentActuals = registerOutput<List<AgentcoreHarnessEnvironmentActual>>('environmentActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessEnvironmentActual>(guardedValue, (value) => AgentcoreHarnessEnvironmentActual.fromMap((value as Map).cast<String, dynamic>())); });
-    environmentArtifact = registerOutput<AgentcoreHarnessEnvironmentArtifact?>('environmentArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessEnvironmentArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentVariables = registerOutput<Map<String, String>>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environments = registerOutput<List<AgentcoreHarnessEnvironment>?>('environments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessEnvironment>(guardedValue, (value) => AgentcoreHarnessEnvironment.fromMap((value as Map).cast<String, dynamic>())); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreHarnessAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreHarnessAuthorizerConfiguration.fromMap,
+          ),
+        );
+    environmentActuals =
+        registerOutput<List<AgentcoreHarnessEnvironmentActual>>(
+          'environmentActuals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreHarnessEnvironmentActual.fromMap,
+            ),
+          ),
+        );
+    environmentArtifact = registerOutput<AgentcoreHarnessEnvironmentArtifact?>(
+      'environmentArtifact',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreHarnessEnvironmentArtifact.fromMap,
+      ),
+    );
+    environmentVariables = registerOutput<Map<String, String>>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environments = registerOutput<List<AgentcoreHarnessEnvironment>?>(
+      'environments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessEnvironment.fromMap),
+      ),
+    );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     harnessId = registerOutput<String>('harnessId');
     harnessName = registerOutput<String>('harnessName');
     maxIterations = registerOutput<int>('maxIterations');
     maxTokens = registerOutput<int>('maxTokens');
-    memory = registerOutput<AgentcoreHarnessMemory?>('memory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessMemory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    memoryActuals = registerOutput<List<AgentcoreHarnessMemoryActual>>('memoryActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessMemoryActual>(guardedValue, (value) => AgentcoreHarnessMemoryActual.fromMap((value as Map).cast<String, dynamic>())); });
-    model = registerOutput<AgentcoreHarnessModel>('model', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memory = registerOutput<AgentcoreHarnessMemory?>(
+      'memory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessMemory.fromMap),
+    );
+    memoryActuals = registerOutput<List<AgentcoreHarnessMemoryActual>>(
+      'memoryActuals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreHarnessMemoryActual.fromMap,
+        ),
+      ),
+    );
+    model = registerOutput<AgentcoreHarnessModel>(
+      'model',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessModel.fromMap),
+    );
     region = registerOutput<String>('region');
-    skills = registerOutput<List<AgentcoreHarnessSkill>?>('skills', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessSkill>(guardedValue, (value) => AgentcoreHarnessSkill.fromMap((value as Map).cast<String, dynamic>())); });
-    systemPrompts = registerOutput<List<AgentcoreHarnessSystemPrompt>>('systemPrompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessSystemPrompt>(guardedValue, (value) => AgentcoreHarnessSystemPrompt.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    skills = registerOutput<List<AgentcoreHarnessSkill>?>(
+      'skills',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessSkill.fromMap),
+      ),
+    );
+    systemPrompts = registerOutput<List<AgentcoreHarnessSystemPrompt>>(
+      'systemPrompts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreHarnessSystemPrompt.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeoutSeconds = registerOutput<int>('timeoutSeconds');
-    timeouts = registerOutput<AgentcoreHarnessTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tools = registerOutput<List<AgentcoreHarnessTool>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessTool>(guardedValue, (value) => AgentcoreHarnessTool.fromMap((value as Map).cast<String, dynamic>())); });
-    truncations = registerOutput<List<AgentcoreHarnessTruncation>>('truncations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessTruncation>(guardedValue, (value) => AgentcoreHarnessTruncation.fromMap((value as Map).cast<String, dynamic>())); });
+    timeouts = registerOutput<AgentcoreHarnessTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessTimeouts.fromMap),
+    );
+    tools = registerOutput<List<AgentcoreHarnessTool>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AgentcoreHarnessTool.fromMap),
+      ),
+    );
+    truncations = registerOutput<List<AgentcoreHarnessTruncation>>(
+      'truncations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessTruncation.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreHarness] resource's state with the given [name] and [id].
@@ -1284,35 +1415,140 @@ class AgentcoreHarness extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreHarness:AgentcoreHarness',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedTools = registerOutput<List<String>>('allowedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:bedrock/agentcoreHarness:AgentcoreHarness',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedTools = registerOutput<List<String>>(
+      'allowedTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    authorizerConfiguration = registerOutput<AgentcoreHarnessAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentActuals = registerOutput<List<AgentcoreHarnessEnvironmentActual>>('environmentActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessEnvironmentActual>(guardedValue, (value) => AgentcoreHarnessEnvironmentActual.fromMap((value as Map).cast<String, dynamic>())); });
-    environmentArtifact = registerOutput<AgentcoreHarnessEnvironmentArtifact?>('environmentArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessEnvironmentArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentVariables = registerOutput<Map<String, String>>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environments = registerOutput<List<AgentcoreHarnessEnvironment>?>('environments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessEnvironment>(guardedValue, (value) => AgentcoreHarnessEnvironment.fromMap((value as Map).cast<String, dynamic>())); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreHarnessAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreHarnessAuthorizerConfiguration.fromMap,
+          ),
+        );
+    environmentActuals =
+        registerOutput<List<AgentcoreHarnessEnvironmentActual>>(
+          'environmentActuals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreHarnessEnvironmentActual.fromMap,
+            ),
+          ),
+        );
+    environmentArtifact = registerOutput<AgentcoreHarnessEnvironmentArtifact?>(
+      'environmentArtifact',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreHarnessEnvironmentArtifact.fromMap,
+      ),
+    );
+    environmentVariables = registerOutput<Map<String, String>>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environments = registerOutput<List<AgentcoreHarnessEnvironment>?>(
+      'environments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessEnvironment.fromMap),
+      ),
+    );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     harnessId = registerOutput<String>('harnessId');
     harnessName = registerOutput<String>('harnessName');
     maxIterations = registerOutput<int>('maxIterations');
     maxTokens = registerOutput<int>('maxTokens');
-    memory = registerOutput<AgentcoreHarnessMemory?>('memory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessMemory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    memoryActuals = registerOutput<List<AgentcoreHarnessMemoryActual>>('memoryActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessMemoryActual>(guardedValue, (value) => AgentcoreHarnessMemoryActual.fromMap((value as Map).cast<String, dynamic>())); });
-    model = registerOutput<AgentcoreHarnessModel>('model', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memory = registerOutput<AgentcoreHarnessMemory?>(
+      'memory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessMemory.fromMap),
+    );
+    memoryActuals = registerOutput<List<AgentcoreHarnessMemoryActual>>(
+      'memoryActuals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreHarnessMemoryActual.fromMap,
+        ),
+      ),
+    );
+    model = registerOutput<AgentcoreHarnessModel>(
+      'model',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessModel.fromMap),
+    );
     region = registerOutput<String>('region');
-    skills = registerOutput<List<AgentcoreHarnessSkill>?>('skills', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessSkill>(guardedValue, (value) => AgentcoreHarnessSkill.fromMap((value as Map).cast<String, dynamic>())); });
-    systemPrompts = registerOutput<List<AgentcoreHarnessSystemPrompt>>('systemPrompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessSystemPrompt>(guardedValue, (value) => AgentcoreHarnessSystemPrompt.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    skills = registerOutput<List<AgentcoreHarnessSkill>?>(
+      'skills',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessSkill.fromMap),
+      ),
+    );
+    systemPrompts = registerOutput<List<AgentcoreHarnessSystemPrompt>>(
+      'systemPrompts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreHarnessSystemPrompt.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeoutSeconds = registerOutput<int>('timeoutSeconds');
-    timeouts = registerOutput<AgentcoreHarnessTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tools = registerOutput<List<AgentcoreHarnessTool>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessTool>(guardedValue, (value) => AgentcoreHarnessTool.fromMap((value as Map).cast<String, dynamic>())); });
-    truncations = registerOutput<List<AgentcoreHarnessTruncation>>('truncations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessTruncation>(guardedValue, (value) => AgentcoreHarnessTruncation.fromMap((value as Map).cast<String, dynamic>())); });
+    timeouts = registerOutput<AgentcoreHarnessTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessTimeouts.fromMap),
+    );
+    tools = registerOutput<List<AgentcoreHarnessTool>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AgentcoreHarnessTool.fromMap),
+      ),
+    );
+    truncations = registerOutput<List<AgentcoreHarnessTruncation>>(
+      'truncations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessTruncation.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreHarness] resource.
@@ -1322,32 +1558,137 @@ class AgentcoreHarness extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['environmentVariables'],
+        additionalSecretOutputs: const ['environmentVariables'],
         isResourceReference: true,
       ) {
-    allowedTools = registerOutput<List<String>>('allowedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedTools = registerOutput<List<String>>(
+      'allowedTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    authorizerConfiguration = registerOutput<AgentcoreHarnessAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentActuals = registerOutput<List<AgentcoreHarnessEnvironmentActual>>('environmentActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessEnvironmentActual>(guardedValue, (value) => AgentcoreHarnessEnvironmentActual.fromMap((value as Map).cast<String, dynamic>())); });
-    environmentArtifact = registerOutput<AgentcoreHarnessEnvironmentArtifact?>('environmentArtifact', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessEnvironmentArtifact.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environmentVariables = registerOutput<Map<String, String>>('environmentVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environments = registerOutput<List<AgentcoreHarnessEnvironment>?>('environments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessEnvironment>(guardedValue, (value) => AgentcoreHarnessEnvironment.fromMap((value as Map).cast<String, dynamic>())); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreHarnessAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreHarnessAuthorizerConfiguration.fromMap,
+          ),
+        );
+    environmentActuals =
+        registerOutput<List<AgentcoreHarnessEnvironmentActual>>(
+          'environmentActuals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreHarnessEnvironmentActual.fromMap,
+            ),
+          ),
+        );
+    environmentArtifact = registerOutput<AgentcoreHarnessEnvironmentArtifact?>(
+      'environmentArtifact',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreHarnessEnvironmentArtifact.fromMap,
+      ),
+    );
+    environmentVariables = registerOutput<Map<String, String>>(
+      'environmentVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environments = registerOutput<List<AgentcoreHarnessEnvironment>?>(
+      'environments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessEnvironment.fromMap),
+      ),
+    );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     harnessId = registerOutput<String>('harnessId');
     harnessName = registerOutput<String>('harnessName');
     maxIterations = registerOutput<int>('maxIterations');
     maxTokens = registerOutput<int>('maxTokens');
-    memory = registerOutput<AgentcoreHarnessMemory?>('memory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessMemory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    memoryActuals = registerOutput<List<AgentcoreHarnessMemoryActual>>('memoryActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessMemoryActual>(guardedValue, (value) => AgentcoreHarnessMemoryActual.fromMap((value as Map).cast<String, dynamic>())); });
-    model = registerOutput<AgentcoreHarnessModel>('model', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessModel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memory = registerOutput<AgentcoreHarnessMemory?>(
+      'memory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessMemory.fromMap),
+    );
+    memoryActuals = registerOutput<List<AgentcoreHarnessMemoryActual>>(
+      'memoryActuals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreHarnessMemoryActual.fromMap,
+        ),
+      ),
+    );
+    model = registerOutput<AgentcoreHarnessModel>(
+      'model',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessModel.fromMap),
+    );
     region = registerOutput<String>('region');
-    skills = registerOutput<List<AgentcoreHarnessSkill>?>('skills', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessSkill>(guardedValue, (value) => AgentcoreHarnessSkill.fromMap((value as Map).cast<String, dynamic>())); });
-    systemPrompts = registerOutput<List<AgentcoreHarnessSystemPrompt>>('systemPrompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessSystemPrompt>(guardedValue, (value) => AgentcoreHarnessSystemPrompt.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    skills = registerOutput<List<AgentcoreHarnessSkill>?>(
+      'skills',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessSkill.fromMap),
+      ),
+    );
+    systemPrompts = registerOutput<List<AgentcoreHarnessSystemPrompt>>(
+      'systemPrompts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreHarnessSystemPrompt.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeoutSeconds = registerOutput<int>('timeoutSeconds');
-    timeouts = registerOutput<AgentcoreHarnessTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreHarnessTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tools = registerOutput<List<AgentcoreHarnessTool>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessTool>(guardedValue, (value) => AgentcoreHarnessTool.fromMap((value as Map).cast<String, dynamic>())); });
-    truncations = registerOutput<List<AgentcoreHarnessTruncation>>('truncations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreHarnessTruncation>(guardedValue, (value) => AgentcoreHarnessTruncation.fromMap((value as Map).cast<String, dynamic>())); });
+    timeouts = registerOutput<AgentcoreHarnessTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreHarnessTimeouts.fromMap),
+    );
+    tools = registerOutput<List<AgentcoreHarnessTool>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AgentcoreHarnessTool.fromMap),
+      ),
+    );
+    truncations = registerOutput<List<AgentcoreHarnessTruncation>>(
+      'truncations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AgentcoreHarnessTruncation.fromMap),
+      ),
+    );
   }
 }

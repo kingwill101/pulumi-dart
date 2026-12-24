@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppAudioProcessingConfigBargeInConfig {
+class const AppAudioProcessingConfigBargeInConfig({
   /// If enabled, the agent will adapt its next response based on the assumption
   /// that the user hasn't heard the full preceding agent message.
   /// This should not be used in scenarios where agent responses are displayed
   /// visually.
-  final pulumi.Input<bool?>? bargeInAwareness;
-
-  /// Creates a new [AppAudioProcessingConfigBargeInConfig].
-  /// [bargeInAwareness] If enabled, the agent will adapt its next response based on the assumption
-  const AppAudioProcessingConfigBargeInConfig({
-    this.bargeInAwareness,
-  });
-
+  final pulumi.Input<bool?>? bargeInAwareness,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bargeInAwareness': ?bargeInAwareness,
-    };
+    return <String, dynamic>{'bargeInAwareness': ?bargeInAwareness};
   }
 
-  factory AppAudioProcessingConfigBargeInConfig.fromMap(Map<String, dynamic> map) {
-    return AppAudioProcessingConfigBargeInConfig(
-      bargeInAwareness: (() { final guardedValue = map['bargeInAwareness']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bargeInAwareness: pulumi.decodeOptionalInput(
+        map['bargeInAwareness'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

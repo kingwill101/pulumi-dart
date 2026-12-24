@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'directory_config_args.dart';
 import 'directory_config_certificate_based_auth_properties.dart';
 import 'directory_config_service_account_credentials.dart';
@@ -192,17 +193,24 @@ import 'directory_config_state.dart';
 /// ```
 class DirectoryConfig extends pulumi.CustomResource {
   /// Configuration block for the certificate-based authentication properties used to authenticate SAML 2.0 Identity Provider (IdP) user identities to Active Directory domain-joined streaming instances. See `certificateBasedAuthProperties` below.
-  late final pulumi.Output<DirectoryConfigCertificateBasedAuthProperties?> certificateBasedAuthProperties;
+  late final pulumi.Output<DirectoryConfigCertificateBasedAuthProperties?>
+  certificateBasedAuthProperties;
+
   /// Date and time, in UTC and extended RFC 3339 format, when the directory config was created.
   late final pulumi.Output<String> createdTime;
+
   /// Fully qualified name of the directory.
   late final pulumi.Output<String> directoryName;
+
   /// Distinguished names of the organizational units for computer accounts.
   late final pulumi.Output<List<String>> organizationalUnitDistinguishedNames;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for the name of the directory and organizational unit (OU) to use to join the directory config to a Microsoft Active Directory domain. See `serviceAccountCredentials` below.
-  late final pulumi.Output<DirectoryConfigServiceAccountCredentials> serviceAccountCredentials;
+  late final pulumi.Output<DirectoryConfigServiceAccountCredentials>
+  serviceAccountCredentials;
 
   /// Creates a new [DirectoryConfig].
   /// [name] The Pulumi resource name.
@@ -213,17 +221,37 @@ class DirectoryConfig extends pulumi.CustomResource {
     DirectoryConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appstream/directoryConfig:DirectoryConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    certificateBasedAuthProperties = registerOutput<DirectoryConfigCertificateBasedAuthProperties?>('certificateBasedAuthProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryConfigCertificateBasedAuthProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:appstream/directoryConfig:DirectoryConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    certificateBasedAuthProperties =
+        registerOutput<DirectoryConfigCertificateBasedAuthProperties?>(
+          'certificateBasedAuthProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DirectoryConfigCertificateBasedAuthProperties.fromMap,
+          ),
+        );
     createdTime = registerOutput<String>('createdTime');
     directoryName = registerOutput<String>('directoryName');
-    organizationalUnitDistinguishedNames = registerOutput<List<String>>('organizationalUnitDistinguishedNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    organizationalUnitDistinguishedNames = registerOutput<List<String>>(
+      'organizationalUnitDistinguishedNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    serviceAccountCredentials = registerOutput<DirectoryConfigServiceAccountCredentials>('serviceAccountCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryConfigServiceAccountCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceAccountCredentials =
+        registerOutput<DirectoryConfigServiceAccountCredentials>(
+          'serviceAccountCredentials',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DirectoryConfigServiceAccountCredentials.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [DirectoryConfig] resource's state with the given [name] and [id].
@@ -245,17 +273,37 @@ class DirectoryConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appstream/directoryConfig:DirectoryConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    certificateBasedAuthProperties = registerOutput<DirectoryConfigCertificateBasedAuthProperties?>('certificateBasedAuthProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryConfigCertificateBasedAuthProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:appstream/directoryConfig:DirectoryConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    certificateBasedAuthProperties =
+        registerOutput<DirectoryConfigCertificateBasedAuthProperties?>(
+          'certificateBasedAuthProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DirectoryConfigCertificateBasedAuthProperties.fromMap,
+          ),
+        );
     createdTime = registerOutput<String>('createdTime');
     directoryName = registerOutput<String>('directoryName');
-    organizationalUnitDistinguishedNames = registerOutput<List<String>>('organizationalUnitDistinguishedNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    organizationalUnitDistinguishedNames = registerOutput<List<String>>(
+      'organizationalUnitDistinguishedNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    serviceAccountCredentials = registerOutput<DirectoryConfigServiceAccountCredentials>('serviceAccountCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryConfigServiceAccountCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceAccountCredentials =
+        registerOutput<DirectoryConfigServiceAccountCredentials>(
+          'serviceAccountCredentials',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DirectoryConfigServiceAccountCredentials.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [DirectoryConfig] resource.
@@ -267,11 +315,31 @@ class DirectoryConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    certificateBasedAuthProperties = registerOutput<DirectoryConfigCertificateBasedAuthProperties?>('certificateBasedAuthProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryConfigCertificateBasedAuthProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateBasedAuthProperties =
+        registerOutput<DirectoryConfigCertificateBasedAuthProperties?>(
+          'certificateBasedAuthProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DirectoryConfigCertificateBasedAuthProperties.fromMap,
+          ),
+        );
     createdTime = registerOutput<String>('createdTime');
     directoryName = registerOutput<String>('directoryName');
-    organizationalUnitDistinguishedNames = registerOutput<List<String>>('organizationalUnitDistinguishedNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    organizationalUnitDistinguishedNames = registerOutput<List<String>>(
+      'organizationalUnitDistinguishedNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    serviceAccountCredentials = registerOutput<DirectoryConfigServiceAccountCredentials>('serviceAccountCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryConfigServiceAccountCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceAccountCredentials =
+        registerOutput<DirectoryConfigServiceAccountCredentials>(
+          'serviceAccountCredentials',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DirectoryConfigServiceAccountCredentials.fromMap,
+          ),
+        );
   }
 }

@@ -1,39 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscriber_queue_limit.dart';
 
 /// The settings of Client Config.
-class ClientConfig {
+class const ClientConfig({
   /// Upper bound of a client's Keep Alive, in seconds.
-  final pulumi.Input<int?>? maxKeepAliveSeconds;
+  final pulumi.Input<int?>? maxKeepAliveSeconds,
+
   /// Upper bound of Message Expiry Interval, in seconds.
-  final pulumi.Input<int?>? maxMessageExpirySeconds;
+  final pulumi.Input<int?>? maxMessageExpirySeconds,
+
   /// Max message size for a packet in Bytes.
-  final pulumi.Input<int?>? maxPacketSizeBytes;
+  final pulumi.Input<int?>? maxPacketSizeBytes,
+
   /// Upper bound of Receive Maximum that a client can request in the CONNECT packet.
-  final pulumi.Input<int?>? maxReceiveMaximum;
+  final pulumi.Input<int?>? maxReceiveMaximum,
+
   /// Upper bound of Session Expiry Interval, in seconds.
-  final pulumi.Input<int?>? maxSessionExpirySeconds;
+  final pulumi.Input<int?>? maxSessionExpirySeconds,
+
   /// The limit on the number of queued messages for a subscriber.
-  final pulumi.Input<SubscriberQueueLimit?>? subscriberQueueLimit;
-
-  /// Creates a new [ClientConfig].
-  /// [maxKeepAliveSeconds] Upper bound of a client's Keep Alive, in seconds.
-  /// [maxMessageExpirySeconds] Upper bound of Message Expiry Interval, in seconds.
-  /// [maxPacketSizeBytes] Max message size for a packet in Bytes.
-  /// [maxReceiveMaximum] Upper bound of Receive Maximum that a client can request in the CONNECT packet.
-  /// [maxSessionExpirySeconds] Upper bound of Session Expiry Interval, in seconds.
-  /// [subscriberQueueLimit] The limit on the number of queued messages for a subscriber.
-  const ClientConfig({
-    this.maxKeepAliveSeconds,
-    this.maxMessageExpirySeconds,
-    this.maxPacketSizeBytes,
-    this.maxReceiveMaximum,
-    this.maxSessionExpirySeconds,
-    this.subscriberQueueLimit,
-  });
-
+  final pulumi.Input<SubscriberQueueLimit?>? subscriberQueueLimit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxKeepAliveSeconds': ?maxKeepAliveSeconds,
@@ -41,18 +31,40 @@ class ClientConfig {
       'maxPacketSizeBytes': ?maxPacketSizeBytes,
       'maxReceiveMaximum': ?maxReceiveMaximum,
       'maxSessionExpirySeconds': ?maxSessionExpirySeconds,
-      'subscriberQueueLimit': ?pulumi.Input.mapOptionalInputValue<SubscriberQueueLimit, Map<String, dynamic>>(subscriberQueueLimit, (value) => value.toMap()),
+      'subscriberQueueLimit':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubscriberQueueLimit,
+            Map<String, dynamic>
+          >(subscriberQueueLimit, (value) => value.toMap()),
     };
   }
 
-  factory ClientConfig.fromMap(Map<String, dynamic> map) {
-    return ClientConfig(
-      maxKeepAliveSeconds: (() { final guardedValue = map['maxKeepAliveSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxMessageExpirySeconds: (() { final guardedValue = map['maxMessageExpirySeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxPacketSizeBytes: (() { final guardedValue = map['maxPacketSizeBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxReceiveMaximum: (() { final guardedValue = map['maxReceiveMaximum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxSessionExpirySeconds: (() { final guardedValue = map['maxSessionExpirySeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      subscriberQueueLimit: (() { final guardedValue = map['subscriberQueueLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubscriberQueueLimit.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxKeepAliveSeconds: pulumi.decodeOptionalInput(
+        map['maxKeepAliveSeconds'],
+        pulumi.decodeInt,
+      ),
+      maxMessageExpirySeconds: pulumi.decodeOptionalInput(
+        map['maxMessageExpirySeconds'],
+        pulumi.decodeInt,
+      ),
+      maxPacketSizeBytes: pulumi.decodeOptionalInput(
+        map['maxPacketSizeBytes'],
+        pulumi.decodeInt,
+      ),
+      maxReceiveMaximum: pulumi.decodeOptionalInput(
+        map['maxReceiveMaximum'],
+        pulumi.decodeInt,
+      ),
+      maxSessionExpirySeconds: pulumi.decodeOptionalInput(
+        map['maxSessionExpirySeconds'],
+        pulumi.decodeInt,
+      ),
+      subscriberQueueLimit: pulumi.decodeOptionalObjectInput(
+        map['subscriberQueueLimit'],
+        SubscriberQueueLimit.fromMap,
+      ),
     );
   }
 }

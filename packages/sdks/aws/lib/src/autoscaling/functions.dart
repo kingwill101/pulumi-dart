@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ami_ids_args.dart';
 import 'get_ami_ids_result.dart';
 import 'get_group_args.dart';
@@ -283,11 +284,13 @@ pulumi.Output<GetAmiIdsResult> getAmiIdsOutput(
   GetAmiIdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:autoscaling/getAmiIds:getAmiIds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAmiIdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:autoscaling/getAmiIds:getAmiIds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAmiIdsResult.fromMap);
 }
 
 /// Use this data source to get information on an existing Auto Scaling group.
@@ -412,9 +415,11 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:autoscaling/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:autoscaling/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }

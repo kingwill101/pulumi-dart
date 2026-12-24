@@ -6,16 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class VirtualNetworkRuleResponse {
   /// The action of virtual network rule.
   final pulumi.Input<String?>? action;
+
   /// Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}.
   final pulumi.Input<String> virtualNetworkResourceId;
 
   /// Creates a new [VirtualNetworkRuleResponse].
   /// [action] The action of virtual network rule.
   /// [virtualNetworkResourceId] Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}.
-  VirtualNetworkRuleResponse({
-    pulumi.Input<String?>? action,
-    required this.virtualNetworkResourceId,
-  }) : action = action ?? pulumi.Input.fromValue('Allow');
+  new({pulumi.Input<String?>? action, required this.virtualNetworkResourceId})
+    : action = action ?? pulumi.Input.fromValue('Allow');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +23,13 @@ class VirtualNetworkRuleResponse {
     };
   }
 
-  factory VirtualNetworkRuleResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkRuleResponse(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkResourceId: pulumi.Input.fromValue(map['virtualNetworkResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      virtualNetworkResourceId: pulumi.decodeInput(
+        map['virtualNetworkResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

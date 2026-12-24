@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connection string for the mongo cluster
-class ConnectionStringResponse {
+class const ConnectionStringResponse({
   /// Value of the connection string
-  final pulumi.Input<String> connectionString;
+  required final pulumi.Input<String> connectionString,
+
   /// Description of the connection string
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Name of the connection string.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ConnectionStringResponse].
-  /// [connectionString] Value of the connection string
-  /// [description] Description of the connection string
-  /// [name] Name of the connection string.
-  const ConnectionStringResponse({
-    required this.connectionString,
-    required this.description,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionString': connectionString,
@@ -29,11 +21,14 @@ class ConnectionStringResponse {
     };
   }
 
-  factory ConnectionStringResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectionStringResponse(
-      connectionString: pulumi.Input.fromValue(map['connectionString'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The VirtualSwitchConfigurationOverrides of a cluster.
-class VirtualSwitchConfigurationOverrides {
+class const VirtualSwitchConfigurationOverrides({
   /// Enable IoV for Virtual Switch
-  final pulumi.Input<String?>? enableIov;
+  final pulumi.Input<String?>? enableIov,
+
   /// Load Balancing Algorithm for Virtual Switch
-  final pulumi.Input<String?>? loadBalancingAlgorithm;
-
-  /// Creates a new [VirtualSwitchConfigurationOverrides].
-  /// [enableIov] Enable IoV for Virtual Switch
-  /// [loadBalancingAlgorithm] Load Balancing Algorithm for Virtual Switch
-  const VirtualSwitchConfigurationOverrides({
-    this.enableIov,
-    this.loadBalancingAlgorithm,
-  });
-
+  final pulumi.Input<String?>? loadBalancingAlgorithm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableIov': ?enableIov,
@@ -24,10 +17,16 @@ class VirtualSwitchConfigurationOverrides {
     };
   }
 
-  factory VirtualSwitchConfigurationOverrides.fromMap(Map<String, dynamic> map) {
-    return VirtualSwitchConfigurationOverrides(
-      enableIov: (() { final guardedValue = map['enableIov']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancingAlgorithm: (() { final guardedValue = map['loadBalancingAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableIov: pulumi.decodeOptionalInput(
+        map['enableIov'],
+        pulumi.decodeString,
+      ),
+      loadBalancingAlgorithm: pulumi.decodeOptionalInput(
+        map['loadBalancingAlgorithm'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

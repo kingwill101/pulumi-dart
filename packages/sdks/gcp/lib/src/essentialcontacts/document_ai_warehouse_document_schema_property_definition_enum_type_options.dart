@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions {
+class const DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions({
   /// List of possible enum values.
-  final pulumi.Input<List<String>> possibleValues;
+  required final pulumi.Input<List<String>> possibleValues,
+
   /// Make sure the enum property value provided in the document is in the possile value list during document creation. The validation check runs by default.
-  final pulumi.Input<bool?>? validationCheckDisabled;
-
-  /// Creates a new [DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions].
-  /// [possibleValues] List of possible enum values.
-  /// [validationCheckDisabled] Make sure the enum property value provided in the document is in the possile value list during document creation. The validation check runs by default.
-  const DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions({
-    required this.possibleValues,
-    this.validationCheckDisabled,
-  });
-
+  final pulumi.Input<bool?>? validationCheckDisabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'possibleValues': possibleValues,
@@ -23,10 +16,16 @@ class DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions {
     };
   }
 
-  factory DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions.fromMap(Map<String, dynamic> map) {
-    return DocumentAiWarehouseDocumentSchemaPropertyDefinitionEnumTypeOptions(
-      possibleValues: pulumi.Input.fromValue((map['possibleValues'] as List).cast<String>()),
-      validationCheckDisabled: (() { final guardedValue = map['validationCheckDisabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      possibleValues: pulumi.decodeInput(
+        map['possibleValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      validationCheckDisabled: pulumi.decodeOptionalInput(
+        map['validationCheckDisabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

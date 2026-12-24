@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServicePrincipalSamlSingleSignOn {
+class const GetServicePrincipalSamlSingleSignOn({
   /// The relative URI the service provider would redirect to after completion of the single sign-on flow.
-  final pulumi.Input<String> relayState;
-
-  /// Creates a new [GetServicePrincipalSamlSingleSignOn].
-  /// [relayState] The relative URI the service provider would redirect to after completion of the single sign-on flow.
-  const GetServicePrincipalSamlSingleSignOn({
-    required this.relayState,
-  });
-
+  required final pulumi.Input<String> relayState,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'relayState': relayState,
-    };
+    return <String, dynamic>{'relayState': relayState};
   }
 
-  factory GetServicePrincipalSamlSingleSignOn.fromMap(Map<String, dynamic> map) {
-    return GetServicePrincipalSamlSingleSignOn(
-      relayState: pulumi.Input.fromValue(map['relayState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      relayState: pulumi.decodeInput(map['relayState'], pulumi.decodeString),
     );
   }
 }

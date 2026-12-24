@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TokenRequest contains parameters of a service account token.
-class TokenRequestPatch {
+class const TokenRequestPatch({
   /// audience is the intended audience of the token in "TokenRequestSpec". It will default to the audiences of kube apiserver.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// expirationSeconds is the duration of validity of the token in "TokenRequestSpec". It has the same default value of "ExpirationSeconds" in "TokenRequestSpec".
-  final pulumi.Input<int?>? expirationSeconds;
-
-  /// Creates a new [TokenRequestPatch].
-  /// [audience] audience is the intended audience of the token in "TokenRequestSpec". It will default to the audiences of kube apiserver.
-  /// [expirationSeconds] expirationSeconds is the duration of validity of the token in "TokenRequestSpec". It has the same default value of "ExpirationSeconds" in "TokenRequestSpec".
-  const TokenRequestPatch({
-    this.audience,
-    this.expirationSeconds,
-  });
-
+  final pulumi.Input<int?>? expirationSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': ?audience,
@@ -24,10 +17,16 @@ class TokenRequestPatch {
     };
   }
 
-  factory TokenRequestPatch.fromMap(Map<String, dynamic> map) {
-    return TokenRequestPatch(
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expirationSeconds: (() { final guardedValue = map['expirationSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      expirationSeconds: pulumi.decodeOptionalInput(
+        map['expirationSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

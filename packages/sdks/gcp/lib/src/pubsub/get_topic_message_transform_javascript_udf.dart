@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTopicMessageTransformJavascriptUdf {
+class const GetTopicMessageTransformJavascriptUdf({
   /// JavaScript code that contains a function 'function_name' with the
   /// following signature:
   /// '''
@@ -31,29 +31,22 @@ class GetTopicMessageTransformJavascriptUdf {
   /// function &lt;function_name&gt;(message, metadata) {
   /// }
   /// '''
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Name of the JavaScript function that should be applied to Pub/Sub messages.
-  final pulumi.Input<String> functionName;
-
-  /// Creates a new [GetTopicMessageTransformJavascriptUdf].
-  /// [code] JavaScript code that contains a function 'function_name' with the
-  /// [functionName] Name of the JavaScript function that should be applied to Pub/Sub messages.
-  const GetTopicMessageTransformJavascriptUdf({
-    required this.code,
-    required this.functionName,
-  });
-
+  required final pulumi.Input<String> functionName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-      'functionName': functionName,
-    };
+    return <String, dynamic>{'code': code, 'functionName': functionName};
   }
 
-  factory GetTopicMessageTransformJavascriptUdf.fromMap(Map<String, dynamic> map) {
-    return GetTopicMessageTransformJavascriptUdf(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      functionName: pulumi.Input.fromValue(map['functionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      functionName: pulumi.decodeInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

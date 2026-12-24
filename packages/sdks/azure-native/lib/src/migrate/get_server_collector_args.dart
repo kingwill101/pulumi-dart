@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerCollector.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_server_collector_args_doc}
-class GetServerCollectorArgs {
+class const GetServerCollectorArgs({
   /// Name of the Azure Migrate project.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// Name of the Azure Resource Group that project is part of.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Unique name of a Server collector within a project.
-  final pulumi.Input<String> serverCollectorName;
-
-  /// Creates a new [GetServerCollectorArgs].
-  /// [projectName] Name of the Azure Migrate project.
-  /// [resourceGroupName] Name of the Azure Resource Group that project is part of.
-  /// [serverCollectorName] Unique name of a Server collector within a project.
-  const GetServerCollectorArgs({
-    required this.projectName,
-    required this.resourceGroupName,
-    required this.serverCollectorName,
-  });
-
+  required final pulumi.Input<String> serverCollectorName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'projectName': projectName,
@@ -32,11 +24,17 @@ class GetServerCollectorArgs {
     };
   }
 
-  factory GetServerCollectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerCollectorArgs(
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverCollectorName: pulumi.Input.fromValue(map['serverCollectorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverCollectorName: pulumi.decodeInput(
+        map['serverCollectorName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

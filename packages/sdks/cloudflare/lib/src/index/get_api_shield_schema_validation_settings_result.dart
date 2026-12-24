@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getApiShieldSchemaValidationSettings.
-class GetApiShieldSchemaValidationSettingsResult {
+class const GetApiShieldSchemaValidationSettingsResult({
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// The default mitigation action used when there is no mitigation action defined on the operation
-  final String? validationDefaultMitigationAction;
-  final String? validationOverrideMitigationAction;
+  final String? validationDefaultMitigationAction,
+  final String? validationOverrideMitigationAction,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetApiShieldSchemaValidationSettingsResult].
-  /// [id] Identifier.
-  /// [validationDefaultMitigationAction] The default mitigation action used when there is no mitigation action defined on the operation
-  /// [validationOverrideMitigationAction] Optional.
-  /// [zoneId] Identifier.
-  const GetApiShieldSchemaValidationSettingsResult({
-    this.id,
-    this.validationDefaultMitigationAction,
-    this.validationOverrideMitigationAction,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -32,12 +23,18 @@ class GetApiShieldSchemaValidationSettingsResult {
     };
   }
 
-  factory GetApiShieldSchemaValidationSettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldSchemaValidationSettingsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validationDefaultMitigationAction: (() { final guardedValue = map['validationDefaultMitigationAction']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validationOverrideMitigationAction: (() { final guardedValue = map['validationOverrideMitigationAction']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      validationDefaultMitigationAction: pulumi.decodeOptional(
+        map['validationDefaultMitigationAction'],
+        pulumi.decodeString,
+      ),
+      validationOverrideMitigationAction: pulumi.decodeOptional(
+        map['validationOverrideMitigationAction'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

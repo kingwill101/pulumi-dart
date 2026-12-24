@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'resource_claim_patch_args.dart';
 import 'resource_claim_spec_patch.dart';
@@ -14,12 +15,16 @@ import 'resource_claim_status_patch.dart';
 class ResourceClaimPatchResourceK8sIoV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Spec describes what is being requested and how to configure it. The spec is immutable.
   late final pulumi.Output<ResourceClaimSpecPatch?> spec;
+
   /// Status describes whether the claim is ready to use and what has been allocated.
   late final pulumi.Output<ResourceClaimStatusPatch?> status;
 
@@ -32,16 +37,28 @@ class ResourceClaimPatchResourceK8sIoV1 extends pulumi.CustomResource {
     ResourceClaimPatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:resource.k8s.io/v1:ResourceClaimPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:resource.k8s.io/v1:ResourceClaimPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<ResourceClaimSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceClaimSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<ResourceClaimStatusPatch?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceClaimStatusPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<ResourceClaimSpecPatch?>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceClaimSpecPatch.fromMap),
+    );
+    status = registerOutput<ResourceClaimStatusPatch?>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceClaimStatusPatch.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceClaimPatchResourceK8sIoV1] resource.
@@ -55,8 +72,20 @@ class ResourceClaimPatchResourceK8sIoV1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<ResourceClaimSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceClaimSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<ResourceClaimStatusPatch?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceClaimStatusPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<ResourceClaimSpecPatch?>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceClaimSpecPatch.fromMap),
+    );
+    status = registerOutput<ResourceClaimStatusPatch?>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceClaimStatusPatch.fromMap),
+    );
   }
 }

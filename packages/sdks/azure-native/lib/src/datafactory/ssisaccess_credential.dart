@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SSIS access credential.
-class SSISAccessCredential {
+class const SSISAccessCredential({
   /// Domain for windows authentication. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> domain;
+  required final pulumi.Input<dynamic> domain,
+
   /// Password for windows authentication.
-  final pulumi.Input<dynamic> password;
+  required final pulumi.Input<dynamic> password,
+
   /// UseName for windows authentication. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> userName;
-
-  /// Creates a new [SSISAccessCredential].
-  /// [domain] Domain for windows authentication. Type: string (or Expression with resultType string).
-  /// [password] Password for windows authentication.
-  /// [userName] UseName for windows authentication. Type: string (or Expression with resultType string).
-  const SSISAccessCredential({
-    required this.domain,
-    required this.password,
-    required this.userName,
-  });
-
+  required final pulumi.Input<dynamic> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': domain,
@@ -29,11 +21,11 @@ class SSISAccessCredential {
     };
   }
 
-  factory SSISAccessCredential.fromMap(Map<String, dynamic> map) {
-    return SSISAccessCredential(
-      domain: pulumi.Input.fromValue(map['domain']),
-      password: pulumi.Input.fromValue(map['password']),
-      userName: pulumi.Input.fromValue(map['userName']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeInput(map['domain'], (value) => value),
+      password: pulumi.decodeInput(map['password'], (value) => value),
+      userName: pulumi.decodeInput(map['userName'], (value) => value),
     );
   }
 }

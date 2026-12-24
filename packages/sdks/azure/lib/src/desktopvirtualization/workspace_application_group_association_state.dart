@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkspaceApplicationGroupAssociation resources.
-class WorkspaceApplicationGroupAssociationState {
+class const WorkspaceApplicationGroupAssociationState({
   /// The resource ID for the Virtual Desktop Application Group. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? applicationGroupId;
+  final pulumi.Input<String?>? applicationGroupId,
+
   /// The resource ID for the Virtual Desktop Workspace. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [WorkspaceApplicationGroupAssociationState].
-  /// [applicationGroupId] The resource ID for the Virtual Desktop Application Group. Changing this forces a new resource to be created.
-  /// [workspaceId] The resource ID for the Virtual Desktop Workspace. Changing this forces a new resource to be created.
-  const WorkspaceApplicationGroupAssociationState({
-    this.applicationGroupId,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationGroupId': ?applicationGroupId,
@@ -24,10 +17,16 @@ class WorkspaceApplicationGroupAssociationState {
     };
   }
 
-  factory WorkspaceApplicationGroupAssociationState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceApplicationGroupAssociationState(
-      applicationGroupId: (() { final guardedValue = map['applicationGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationGroupId: pulumi.decodeOptionalInput(
+        map['applicationGroupId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

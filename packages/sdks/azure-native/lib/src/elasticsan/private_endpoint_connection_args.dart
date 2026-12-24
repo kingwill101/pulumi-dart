@@ -1,55 +1,66 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_link_service_connection_state.dart';
 
 /// {@template pulumi_elasticsan_private_endpoint_connection_args_doc}
 /// The set of arguments for PrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_elasticsan_private_endpoint_connection_args_doc}
-class PrivateEndpointConnectionArgs {
+class const PrivateEndpointConnectionArgs({
   /// The name of the ElasticSan.
-  final pulumi.Input<String> elasticSanName;
+  required final pulumi.Input<String> elasticSanName,
+
   /// List of resources private endpoint is mapped
-  final pulumi.Input<List<String>?>? groupIds;
+  final pulumi.Input<List<String>?>? groupIds,
+
   /// The name of the Private Endpoint connection.
-  final pulumi.Input<String?>? privateEndpointConnectionName;
+  final pulumi.Input<String?>? privateEndpointConnectionName,
+
   /// Private Link Service Connection State.
-  final pulumi.Input<PrivateLinkServiceConnectionState> privateLinkServiceConnectionState;
+  required final pulumi.Input<PrivateLinkServiceConnectionState>
+  privateLinkServiceConnectionState,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [PrivateEndpointConnectionArgs].
-  /// [elasticSanName] The name of the ElasticSan.
-  /// [groupIds] List of resources private endpoint is mapped
-  /// [privateEndpointConnectionName] The name of the Private Endpoint connection.
-  /// [privateLinkServiceConnectionState] Private Link Service Connection State.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const PrivateEndpointConnectionArgs({
-    required this.elasticSanName,
-    this.groupIds,
-    this.privateEndpointConnectionName,
-    required this.privateLinkServiceConnectionState,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticSanName': elasticSanName,
       'groupIds': ?groupIds,
       'privateEndpointConnectionName': ?privateEndpointConnectionName,
-      'privateLinkServiceConnectionState': pulumi.Input.mapInputValue<PrivateLinkServiceConnectionState, Map<String, dynamic>>(privateLinkServiceConnectionState, (value) => value.toMap()),
+      'privateLinkServiceConnectionState':
+          pulumi.Input.mapInputValue<
+            PrivateLinkServiceConnectionState,
+            Map<String, dynamic>
+          >(privateLinkServiceConnectionState, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory PrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpointConnectionArgs(
-      elasticSanName: pulumi.Input.fromValue(map['elasticSanName'] as String),
-      groupIds: (() { final guardedValue = map['groupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      privateEndpointConnectionName: (() { final guardedValue = map['privateEndpointConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateLinkServiceConnectionState: pulumi.Input.fromValue(PrivateLinkServiceConnectionState.fromMap((map['privateLinkServiceConnectionState']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticSanName: pulumi.decodeInput(
+        map['elasticSanName'],
+        pulumi.decodeString,
+      ),
+      groupIds: pulumi.decodeOptionalInput(
+        map['groupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      privateEndpointConnectionName: pulumi.decodeOptionalInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      privateLinkServiceConnectionState: pulumi.decodeObjectInput(
+        map['privateLinkServiceConnectionState'],
+        PrivateLinkServiceConnectionState.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

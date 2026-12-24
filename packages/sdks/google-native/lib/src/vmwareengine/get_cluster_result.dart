@@ -1,46 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stretched_cluster_config_response.dart';
 
 /// Result data returned by getCluster.
-class GetClusterResult {
+class const GetClusterResult({
   /// Creation time of this resource.
-  final String? createTime;
+  final String? createTime,
+
   /// True if the cluster is a management cluster; false otherwise. There can only be one management cluster in a private cloud and it has to be the first one.
-  final bool? management;
+  final bool? management,
+
   /// The resource name of this cluster. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster`
-  final String? name;
+  final String? name,
+
   /// The map of cluster node types in this cluster, where the key is canonical identifier of the node type (corresponds to the `NodeType`).
-  final Map<String, String>? nodeTypeConfigs;
+  final Map<String, String>? nodeTypeConfigs,
+
   /// State of the resource.
-  final String? state;
+  final String? state,
+
   /// Optional. Configuration of a stretched cluster. Required for clusters that belong to a STRETCHED private cloud.
-  final StretchedClusterConfigResponse? stretchedClusterConfig;
+  final StretchedClusterConfigResponse? stretchedClusterConfig,
+
   /// System-generated unique identifier for the resource.
-  final String? uid;
+  final String? uid,
+
   /// Last update time of this resource.
-  final String? updateTime;
-
-  /// Creates a new [GetClusterResult].
-  /// [createTime] Creation time of this resource.
-  /// [management] True if the cluster is a management cluster; false otherwise. There can only be one management cluster in a private cloud and it has to be the first one.
-  /// [name] The resource name of this cluster. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster`
-  /// [nodeTypeConfigs] The map of cluster node types in this cluster, where the key is canonical identifier of the node type (corresponds to the `NodeType`).
-  /// [state] State of the resource.
-  /// [stretchedClusterConfig] Optional. Configuration of a stretched cluster. Required for clusters that belong to a STRETCHED private cloud.
-  /// [uid] System-generated unique identifier for the resource.
-  /// [updateTime] Last update time of this resource.
-  const GetClusterResult({
-    this.createTime,
-    this.management,
-    this.name,
-    this.nodeTypeConfigs,
-    this.state,
-    this.stretchedClusterConfig,
-    this.uid,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -54,16 +43,22 @@ class GetClusterResult {
     };
   }
 
-  factory GetClusterResult.fromMap(Map<String, dynamic> map) {
-    return GetClusterResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      management: (() { final guardedValue = map['management']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nodeTypeConfigs: (() { final guardedValue = map['nodeTypeConfigs']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stretchedClusterConfig: (() { final guardedValue = map['stretchedClusterConfig']; if (guardedValue == null) return null; return StretchedClusterConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      management: pulumi.decodeOptional(map['management'], pulumi.decodeBool),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      nodeTypeConfigs: pulumi.decodeOptional(
+        map['nodeTypeConfigs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      stretchedClusterConfig: pulumi.decodeNullableObject(
+        map['stretchedClusterConfig'],
+        StretchedClusterConfigResponse.fromMap,
+      ),
+      uid: pulumi.decodeOptional(map['uid'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

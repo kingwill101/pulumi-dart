@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFunctionAppHostKeys.
 /// {@endtemplate}
 /// {@macro pulumi_appservice_get_function_app_host_keys_get_function_app_host_keys_args_doc}
-class GetFunctionAppHostKeysArgs {
+class const GetFunctionAppHostKeysArgs({
   /// The name of the Function App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Function App exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFunctionAppHostKeysArgs].
-  /// [name] The name of the Function App.
-  /// [resourceGroupName] The name of the Resource Group where the Function App exists.
-  const GetFunctionAppHostKeysArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetFunctionAppHostKeysArgs {
     };
   }
 
-  factory GetFunctionAppHostKeysArgs.fromMap(Map<String, dynamic> map) {
-    return GetFunctionAppHostKeysArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,38 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FederatedIdentityCredential.
 /// {@endtemplate}
 /// {@macro pulumi_armmsi_federated_identity_credential_federated_identity_credential_args_doc}
-class FederatedIdentityCredentialArgs {
+class const FederatedIdentityCredentialArgs({
   /// Specifies the audience for this Federated Identity Credential.
-  final pulumi.Input<String> audience;
+  required final pulumi.Input<String> audience,
+
   /// Specifies the issuer of this Federated Identity Credential.
-  final pulumi.Input<String> issuer;
+  required final pulumi.Input<String> issuer,
+
   /// Specifies the name of this Federated Identity Credential. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? parentId;
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? parentId,
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// Specifies the subject for this Federated Identity Credential.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// Specifies the ID of the User Assigned Identity for this Federated Identity Credential. Changing this forces a new Federated Identity Credential to be created.
-  final pulumi.Input<String?>? userAssignedIdentityId;
-
-  /// Creates a new [FederatedIdentityCredentialArgs].
-  /// [audience] Specifies the audience for this Federated Identity Credential.
-  /// [issuer] Specifies the issuer of this Federated Identity Credential.
-  /// [name] Specifies the name of this Federated Identity Credential. Changing this forces a new resource to be created.
-  /// [parentId] Optional.
-  /// [resourceGroupName] Optional.
-  /// [subject] Specifies the subject for this Federated Identity Credential.
-  /// [userAssignedIdentityId] Specifies the ID of the User Assigned Identity for this Federated Identity Credential. Changing this forces a new Federated Identity Credential to be created.
-  const FederatedIdentityCredentialArgs({
-    required this.audience,
-    required this.issuer,
-    this.name,
-    this.parentId,
-    this.resourceGroupName,
-    required this.subject,
-    this.userAssignedIdentityId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': audience,
@@ -50,15 +36,24 @@ class FederatedIdentityCredentialArgs {
     };
   }
 
-  factory FederatedIdentityCredentialArgs.fromMap(Map<String, dynamic> map) {
-    return FederatedIdentityCredentialArgs(
-      audience: pulumi.Input.fromValue(map['audience'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parentId: (() { final guardedValue = map['parentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      userAssignedIdentityId: (() { final guardedValue = map['userAssignedIdentityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeInput(map['audience'], pulumi.decodeString),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      parentId: pulumi.decodeOptionalInput(
+        map['parentId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      userAssignedIdentityId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

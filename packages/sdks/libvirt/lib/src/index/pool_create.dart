@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolCreate {
+class const PoolCreate({
   /// Experimental: whether to set pool autostart on the host. Defaults to true. Subject to change.
-  final pulumi.Input<bool?>? autostart;
+  final pulumi.Input<bool?>? autostart,
+
   /// Experimental: whether to run StoragePoolBuild for this pool. If unset, provider default behavior applies. Subject to change.
-  final pulumi.Input<bool?>? build;
+  final pulumi.Input<bool?>? build,
+
   /// Experimental: whether to start the pool after definition. Defaults to true. Subject to change.
-  final pulumi.Input<bool?>? start;
-
-  /// Creates a new [PoolCreate].
-  /// [autostart] Experimental: whether to set pool autostart on the host. Defaults to true. Subject to change.
-  /// [build] Experimental: whether to run StoragePoolBuild for this pool. If unset, provider default behavior applies. Subject to change.
-  /// [start] Experimental: whether to start the pool after definition. Defaults to true. Subject to change.
-  const PoolCreate({
-    this.autostart,
-    this.build,
-    this.start,
-  });
-
+  final pulumi.Input<bool?>? start,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autostart': ?autostart,
@@ -28,11 +20,14 @@ class PoolCreate {
     };
   }
 
-  factory PoolCreate.fromMap(Map<String, dynamic> map) {
-    return PoolCreate(
-      autostart: (() { final guardedValue = map['autostart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      build: (() { final guardedValue = map['build']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autostart: pulumi.decodeOptionalInput(
+        map['autostart'],
+        pulumi.decodeBool,
+      ),
+      build: pulumi.decodeOptionalInput(map['build'], pulumi.decodeBool),
+      start: pulumi.decodeOptionalInput(map['start'], pulumi.decodeBool),
     );
   }
 }

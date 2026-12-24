@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The daily volume cap for ingestion.
-class WorkspaceCapping {
+class const WorkspaceCapping({
   /// The workspace daily quota for ingestion.
-  final pulumi.Input<double?>? dailyQuotaGb;
-
-  /// Creates a new [WorkspaceCapping].
-  /// [dailyQuotaGb] The workspace daily quota for ingestion.
-  const WorkspaceCapping({
-    this.dailyQuotaGb,
-  });
-
+  final pulumi.Input<double?>? dailyQuotaGb,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dailyQuotaGb': ?dailyQuotaGb,
-    };
+    return <String, dynamic>{'dailyQuotaGb': ?dailyQuotaGb};
   }
 
-  factory WorkspaceCapping.fromMap(Map<String, dynamic> map) {
-    return WorkspaceCapping(
-      dailyQuotaGb: (() { final guardedValue = map['dailyQuotaGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dailyQuotaGb: pulumi.decodeOptionalInput(
+        map['dailyQuotaGb'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

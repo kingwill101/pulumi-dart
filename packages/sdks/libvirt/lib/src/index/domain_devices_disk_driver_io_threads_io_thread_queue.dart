@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskDriverIoThreadsIoThreadQueue {
+class const DomainDevicesDiskDriverIoThreadsIoThreadQueue({
   /// Determines the identifier for the I/O queue associated with the thread.
-  final pulumi.Input<double> id;
-
-  /// Creates a new [DomainDevicesDiskDriverIoThreadsIoThreadQueue].
-  /// [id] Determines the identifier for the I/O queue associated with the thread.
-  const DomainDevicesDiskDriverIoThreadsIoThreadQueue({
-    required this.id,
-  });
-
+  required final pulumi.Input<double> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory DomainDevicesDiskDriverIoThreadsIoThreadQueue.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskDriverIoThreadsIoThreadQueue(
-      id: pulumi.Input.fromValue((map['id'] as num).toDouble()),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeNumber));
   }
 }

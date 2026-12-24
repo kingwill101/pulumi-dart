@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfidentialCompute {
+class const ConfidentialCompute({
   /// Setting to Enable or Disable Confidential Compute
-  final pulumi.Input<dynamic>? mode;
-
-  /// Creates a new [ConfidentialCompute].
-  /// [mode] Setting to Enable or Disable Confidential Compute
-  const ConfidentialCompute({
-    this.mode,
-  });
-
+  final pulumi.Input<dynamic>? mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': ?mode,
-    };
+    return <String, dynamic>{'mode': ?mode};
   }
 
-  factory ConfidentialCompute.fromMap(Map<String, dynamic> map) {
-    return ConfidentialCompute(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
     );
   }
 }

@@ -3,41 +3,29 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the On Premise Sql resource that was assessed
-class OnPremiseSqlResourceDetailsResponse {
+class const OnPremiseSqlResourceDetailsResponse({
   /// The Sql database name installed on the machine
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the machine
-  final pulumi.Input<String> machineName;
+  required final pulumi.Input<String> machineName,
+
   /// The Sql server name installed on the machine
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The platform where the assessed resource resides
   /// Expected value is 'OnPremiseSql'.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// The oms agent Id installed on the machine
-  final pulumi.Input<String> sourceComputerId;
+  required final pulumi.Input<String> sourceComputerId,
+
   /// The unique Id of the machine
-  final pulumi.Input<String> vmuuid;
+  required final pulumi.Input<String> vmuuid,
+
   /// Azure resource Id of the workspace the machine is attached to
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [OnPremiseSqlResourceDetailsResponse].
-  /// [databaseName] The Sql database name installed on the machine
-  /// [machineName] The name of the machine
-  /// [serverName] The Sql server name installed on the machine
-  /// [source] The platform where the assessed resource resides
-  /// [sourceComputerId] The oms agent Id installed on the machine
-  /// [vmuuid] The unique Id of the machine
-  /// [workspaceId] Azure resource Id of the workspace the machine is attached to
-  const OnPremiseSqlResourceDetailsResponse({
-    required this.databaseName,
-    required this.machineName,
-    required this.serverName,
-    required this.source,
-    required this.sourceComputerId,
-    required this.vmuuid,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -50,15 +38,21 @@ class OnPremiseSqlResourceDetailsResponse {
     };
   }
 
-  factory OnPremiseSqlResourceDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return OnPremiseSqlResourceDetailsResponse(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      machineName: pulumi.Input.fromValue(map['machineName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      sourceComputerId: pulumi.Input.fromValue(map['sourceComputerId'] as String),
-      vmuuid: pulumi.Input.fromValue(map['vmuuid'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      machineName: pulumi.decodeInput(map['machineName'], pulumi.decodeString),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      sourceComputerId: pulumi.decodeInput(
+        map['sourceComputerId'],
+        pulumi.decodeString,
+      ),
+      vmuuid: pulumi.decodeInput(map['vmuuid'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

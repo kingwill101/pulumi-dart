@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection.dart';
 import 'copy_to_remote_args.dart';
 
@@ -337,10 +338,13 @@ import 'copy_to_remote_args.dart';
 class CopyToRemote extends pulumi.CustomResource {
   /// The parameters with which to connect to the remote host.
   late final pulumi.Output<Connection> connection;
+
   /// The destination path on the remote host. Any necessary parent directories will be created automatically. When the remote path is an existing directory, the source file or directory will be copied into that directory. When the source is a file and the remote path is an existing file, that file will be overwritten. When the source is a directory and the remote path an existing file, the copy will fail.
   late final pulumi.Output<String> remotePath;
+
   /// An [asset or an archive](https://www.pulumi.com/docs/concepts/assets-archives/) to upload as the source of the copy. The item will be copied as-is; archives like .tgz will not be unpacked. Directories are copied recursively, overwriting existing files.
   late final pulumi.Output<dynamic> source;
+
   /// Trigger replacements on changes to this input.
   late final pulumi.Output<List<dynamic>?> triggers;
 
@@ -353,16 +357,27 @@ class CopyToRemote extends pulumi.CustomResource {
     CopyToRemoteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'command:remote:CopyToRemote',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['triggers[*]']).merge(options),
-          additionalSecretOutputs: const ['connection'],
-        ) {
-    connection = registerOutput<Connection>('connection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Connection.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+         'command:remote:CopyToRemote',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(replaceOnChanges: ['triggers[*]'])
+             .merge(options),
+         additionalSecretOutputs: const ['connection'],
+       ) {
+    connection = registerOutput<Connection>(
+      'connection',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Connection.fromMap),
+      isSecret: true,
+    );
     remotePath = registerOutput<String>('remotePath');
     source = registerOutput<dynamic>('source');
-    triggers = registerOutput<List<dynamic>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    triggers = registerOutput<List<dynamic>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CopyToRemote] resource.
@@ -372,12 +387,22 @@ class CopyToRemote extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['connection'],
+        additionalSecretOutputs: const ['connection'],
         isResourceReference: true,
       ) {
-    connection = registerOutput<Connection>('connection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Connection.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+    connection = registerOutput<Connection>(
+      'connection',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Connection.fromMap),
+      isSecret: true,
+    );
     remotePath = registerOutput<String>('remotePath');
     source = registerOutput<dynamic>('source');
-    triggers = registerOutput<List<dynamic>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    triggers = registerOutput<List<dynamic>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
   }
 }

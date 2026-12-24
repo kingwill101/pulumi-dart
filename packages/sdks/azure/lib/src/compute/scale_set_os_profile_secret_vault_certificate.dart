@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScaleSetOsProfileSecretVaultCertificate {
+class const ScaleSetOsProfileSecretVaultCertificate({
   /// (Required, on windows machines) Specifies the certificate store on the Virtual Machine where the certificate should be added to.
-  final pulumi.Input<String?>? certificateStore;
+  final pulumi.Input<String?>? certificateStore,
+
   /// It is the Base64 encoding of a JSON Object that which is encoded in UTF-8 of which the contents need to be `data`, `dataType` and `password`.
-  final pulumi.Input<String> certificateUrl;
-
-  /// Creates a new [ScaleSetOsProfileSecretVaultCertificate].
-  /// [certificateStore] (Required, on windows machines) Specifies the certificate store on the Virtual Machine where the certificate should be added to.
-  /// [certificateUrl] It is the Base64 encoding of a JSON Object that which is encoded in UTF-8 of which the contents need to be `data`, `dataType` and `password`.
-  const ScaleSetOsProfileSecretVaultCertificate({
-    this.certificateStore,
-    required this.certificateUrl,
-  });
-
+  required final pulumi.Input<String> certificateUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateStore': ?certificateStore,
@@ -23,10 +16,16 @@ class ScaleSetOsProfileSecretVaultCertificate {
     };
   }
 
-  factory ScaleSetOsProfileSecretVaultCertificate.fromMap(Map<String, dynamic> map) {
-    return ScaleSetOsProfileSecretVaultCertificate(
-      certificateStore: (() { final guardedValue = map['certificateStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateUrl: pulumi.Input.fromValue(map['certificateUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateStore: pulumi.decodeOptionalInput(
+        map['certificateStore'],
+        pulumi.decodeString,
+      ),
+      certificateUrl: pulumi.decodeInput(
+        map['certificateUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

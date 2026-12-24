@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_policysimulator_v1alpha_replay_config_response.dart';
 import 'google_cloud_policysimulator_v1alpha_replay_results_summary_response.dart';
 import 'replay_policysimulator_v1alpha_args.dart';
@@ -9,13 +10,22 @@ import 'replay_policysimulator_v1alpha_args.dart';
 /// on Google Cloud even though it will be deleted from Pulumi state.
 class ReplayPolicysimulatorV1alpha extends pulumi.CustomResource {
   /// The configuration used for the `Replay`.
-  late final pulumi.Output<GoogleCloudPolicysimulatorV1alphaReplayConfigResponse> config;
+  late final pulumi.Output<
+    GoogleCloudPolicysimulatorV1alphaReplayConfigResponse
+  >
+  config;
   late final pulumi.Output<String> location;
+
   /// The resource name of the `Replay`, which has the following format: `{projects|folders|organizations}/{resource-id}/locations/global/replays/{replay-id}`, where `{resource-id}` is the ID of the project, folder, or organization that owns the Replay. Example: `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36`
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// Summary statistics about the replayed log entries.
-  late final pulumi.Output<GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse> resultsSummary;
+  late final pulumi.Output<
+    GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse
+  >
+  resultsSummary;
+
   /// The current state of the `Replay`.
   late final pulumi.Output<String> state;
 
@@ -28,16 +38,36 @@ class ReplayPolicysimulatorV1alpha extends pulumi.CustomResource {
     ReplayPolicysimulatorV1alphaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:policysimulator/v1alpha:Replay',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
-    config = registerOutput<GoogleCloudPolicysimulatorV1alphaReplayConfigResponse>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudPolicysimulatorV1alphaReplayConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'google-native:policysimulator/v1alpha:Replay',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
+    config =
+        registerOutput<GoogleCloudPolicysimulatorV1alphaReplayConfigResponse>(
+          'config',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudPolicysimulatorV1alphaReplayConfigResponse.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    resultsSummary = registerOutput<GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse>('resultsSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resultsSummary =
+        registerOutput<
+          GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse
+        >(
+          'resultsSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse
+                .fromMap,
+          ),
+        );
     state = registerOutput<String>('state');
   }
 
@@ -50,11 +80,28 @@ class ReplayPolicysimulatorV1alpha extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    config = registerOutput<GoogleCloudPolicysimulatorV1alphaReplayConfigResponse>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudPolicysimulatorV1alphaReplayConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config =
+        registerOutput<GoogleCloudPolicysimulatorV1alphaReplayConfigResponse>(
+          'config',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudPolicysimulatorV1alphaReplayConfigResponse.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    resultsSummary = registerOutput<GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse>('resultsSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resultsSummary =
+        registerOutput<
+          GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse
+        >(
+          'resultsSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudPolicysimulatorV1alphaReplayResultsSummaryResponse
+                .fromMap,
+          ),
+        );
     state = registerOutput<String>('state');
   }
 }

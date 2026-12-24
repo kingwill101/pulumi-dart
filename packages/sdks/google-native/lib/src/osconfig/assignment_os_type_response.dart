@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the criteria for selecting VM Instances by OS type.
-class AssignmentOsTypeResponse {
+class const AssignmentOsTypeResponse({
   /// Targets VM instances with OS Inventory enabled and having the following OS architecture.
-  final pulumi.Input<String> osArchitecture;
+  required final pulumi.Input<String> osArchitecture,
+
   /// Targets VM instances with OS Inventory enabled and having the following OS short name, for example "debian" or "windows".
-  final pulumi.Input<String> osShortName;
+  required final pulumi.Input<String> osShortName,
+
   /// Targets VM instances with OS Inventory enabled and having the following following OS version.
-  final pulumi.Input<String> osVersion;
-
-  /// Creates a new [AssignmentOsTypeResponse].
-  /// [osArchitecture] Targets VM instances with OS Inventory enabled and having the following OS architecture.
-  /// [osShortName] Targets VM instances with OS Inventory enabled and having the following OS short name, for example "debian" or "windows".
-  /// [osVersion] Targets VM instances with OS Inventory enabled and having the following following OS version.
-  const AssignmentOsTypeResponse({
-    required this.osArchitecture,
-    required this.osShortName,
-    required this.osVersion,
-  });
-
+  required final pulumi.Input<String> osVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'osArchitecture': osArchitecture,
@@ -29,11 +21,14 @@ class AssignmentOsTypeResponse {
     };
   }
 
-  factory AssignmentOsTypeResponse.fromMap(Map<String, dynamic> map) {
-    return AssignmentOsTypeResponse(
-      osArchitecture: pulumi.Input.fromValue(map['osArchitecture'] as String),
-      osShortName: pulumi.Input.fromValue(map['osShortName'] as String),
-      osVersion: pulumi.Input.fromValue(map['osVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osArchitecture: pulumi.decodeInput(
+        map['osArchitecture'],
+        pulumi.decodeString,
+      ),
+      osShortName: pulumi.decodeInput(map['osShortName'], pulumi.decodeString),
+      osVersion: pulumi.decodeInput(map['osVersion'], pulumi.decodeString),
     );
   }
 }

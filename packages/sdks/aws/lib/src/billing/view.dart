@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'view_args.dart';
 import 'view_data_filter_expression.dart';
 import 'view_state.dart';
@@ -144,35 +145,49 @@ import 'view_timeouts.dart';
 class View extends pulumi.CustomResource {
   /// ARN of the View.
   late final pulumi.Output<String> arn;
+
   /// Type of billing group. Valid values are PRIMARY|BILLING_GROUP|CUSTOM.
   late final pulumi.Output<String> billingViewType;
+
   /// Timestamp when the billing view was created.
   late final pulumi.Output<String> createdAt;
+
   /// Filter Cost Explorer APIs using the expression. See `dataFilterExpression` below for details.
   late final pulumi.Output<ViewDataFilterExpression?> dataFilterExpression;
+
   /// Number of billing views that use this billing view as a source.
   late final pulumi.Output<int> derivedViewCount;
+
   /// Description of the custom billing view.
   late final pulumi.Output<String?> description;
+
   /// Name of the custom billing view to be created.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Account owner of the billing view.
   late final pulumi.Output<String> ownerAccountId;
+
   /// AWS account ID that owns the source billing view, if this is a derived billing view.
   late final pulumi.Output<String> sourceAccountId;
+
   /// Number of source views associated with this billing view.
   late final pulumi.Output<int> sourceViewCount;
+
   /// List of ARNs of the source data views for the custom billing view.
   late final pulumi.Output<List<String>?> sourceViews;
+
   /// Key-value map of tags associated with the billing view being created.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// List of key value map specifying tags associated to the billing view.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ViewTimeouts?> timeouts;
+
   /// Time when the billing view was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Timestamp of when the billing view definition was last updated.
   late final pulumi.Output<String> viewDefinitionLastUpdatedAt;
 
@@ -180,32 +195,56 @@ class View extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [View]. {@macro pulumi_billing_view_view_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  View(
-    String name, {
-    ViewArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:billing/view:View',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  View(String name, {ViewArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:billing/view:View',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     billingViewType = registerOutput<String>('billingViewType');
     createdAt = registerOutput<String>('createdAt');
-    dataFilterExpression = registerOutput<ViewDataFilterExpression?>('dataFilterExpression', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ViewDataFilterExpression.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataFilterExpression = registerOutput<ViewDataFilterExpression?>(
+      'dataFilterExpression',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ViewDataFilterExpression.fromMap),
+    );
     derivedViewCount = registerOutput<int>('derivedViewCount');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     sourceAccountId = registerOutput<String>('sourceAccountId');
     sourceViewCount = registerOutput<int>('sourceViewCount');
-    sourceViews = registerOutput<List<String>?>('sourceViews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ViewTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ViewTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceViews = registerOutput<List<String>?>(
+      'sourceViews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ViewTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ViewTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    viewDefinitionLastUpdatedAt = registerOutput<String>('viewDefinitionLastUpdatedAt');
+    viewDefinitionLastUpdatedAt = registerOutput<String>(
+      'viewDefinitionLastUpdatedAt',
+    );
   }
 
   /// Gets an existing [View] resource's state with the given [name] and [id].
@@ -227,27 +266,54 @@ class View extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:billing/view:View',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:billing/view:View',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     billingViewType = registerOutput<String>('billingViewType');
     createdAt = registerOutput<String>('createdAt');
-    dataFilterExpression = registerOutput<ViewDataFilterExpression?>('dataFilterExpression', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ViewDataFilterExpression.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataFilterExpression = registerOutput<ViewDataFilterExpression?>(
+      'dataFilterExpression',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ViewDataFilterExpression.fromMap),
+    );
     derivedViewCount = registerOutput<int>('derivedViewCount');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     sourceAccountId = registerOutput<String>('sourceAccountId');
     sourceViewCount = registerOutput<int>('sourceViewCount');
-    sourceViews = registerOutput<List<String>?>('sourceViews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ViewTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ViewTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceViews = registerOutput<List<String>?>(
+      'sourceViews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ViewTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ViewTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    viewDefinitionLastUpdatedAt = registerOutput<String>('viewDefinitionLastUpdatedAt');
+    viewDefinitionLastUpdatedAt = registerOutput<String>(
+      'viewDefinitionLastUpdatedAt',
+    );
   }
 
   /// Creates a typed reference to an existing [View] resource.
@@ -262,18 +328,45 @@ class View extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     billingViewType = registerOutput<String>('billingViewType');
     createdAt = registerOutput<String>('createdAt');
-    dataFilterExpression = registerOutput<ViewDataFilterExpression?>('dataFilterExpression', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ViewDataFilterExpression.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataFilterExpression = registerOutput<ViewDataFilterExpression?>(
+      'dataFilterExpression',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ViewDataFilterExpression.fromMap),
+    );
     derivedViewCount = registerOutput<int>('derivedViewCount');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     sourceAccountId = registerOutput<String>('sourceAccountId');
     sourceViewCount = registerOutput<int>('sourceViewCount');
-    sourceViews = registerOutput<List<String>?>('sourceViews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ViewTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ViewTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceViews = registerOutput<List<String>?>(
+      'sourceViews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ViewTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ViewTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    viewDefinitionLastUpdatedAt = registerOutput<String>('viewDefinitionLastUpdatedAt');
+    viewDefinitionLastUpdatedAt = registerOutput<String>(
+      'viewDefinitionLastUpdatedAt',
+    );
   }
 }

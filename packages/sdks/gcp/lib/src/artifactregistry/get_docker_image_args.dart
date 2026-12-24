@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDockerImage.
 /// {@endtemplate}
 /// {@macro pulumi_artifactregistry_get_docker_image_get_docker_image_args_doc}
-class GetDockerImageArgs {
+class const GetDockerImageArgs({
   /// The image name to fetch. If no digest or tag is provided, then the latest modified image will be used.
-  final pulumi.Input<String> imageName;
+  required final pulumi.Input<String> imageName,
+
   /// The location of the artifact registry.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project ID in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The last part of the repository name to fetch from.
-  final pulumi.Input<String> repositoryId;
-
-  /// Creates a new [GetDockerImageArgs].
-  /// [imageName] The image name to fetch. If no digest or tag is provided, then the latest modified image will be used.
-  /// [location] The location of the artifact registry.
-  /// [project] The project ID in which the resource belongs. If it is not provided, the provider project is used.
-  /// [repositoryId] The last part of the repository name to fetch from.
-  const GetDockerImageArgs({
-    required this.imageName,
-    required this.location,
-    this.project,
-    required this.repositoryId,
-  });
-
+  required final pulumi.Input<String> repositoryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageName': imageName,
@@ -37,12 +28,15 @@ class GetDockerImageArgs {
     };
   }
 
-  factory GetDockerImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetDockerImageArgs(
-      imageName: pulumi.Input.fromValue(map['imageName'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageName: pulumi.decodeInput(map['imageName'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

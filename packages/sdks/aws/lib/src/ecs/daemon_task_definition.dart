@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'daemon_task_definition_args.dart';
 import 'daemon_task_definition_container_definition.dart';
 import 'daemon_task_definition_state.dart';
@@ -1130,30 +1131,43 @@ import 'daemon_task_definition_volume.dart';
 class DaemonTaskDefinition extends pulumi.CustomResource {
   /// Full ARN of the Daemon Task Definition (including both `family` and `revision`).
   late final pulumi.Output<String> arn;
+
   /// One or more container definition blocks. Detailed below.
-  late final pulumi.Output<List<DaemonTaskDefinitionContainerDefinition>> containerDefinitions;
+  late final pulumi.Output<List<DaemonTaskDefinitionContainerDefinition>>
+  containerDefinitions;
+
   /// Number of CPU units used by the task.
   late final pulumi.Output<String?> cpu;
+
   /// ARN of the task execution role that the Amazon ECS container agent and the Docker daemon can assume.
   late final pulumi.Output<String?> executionRoleArn;
+
   /// Unique name for your daemon task definition.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> family;
+
   /// Amount (in MiB) of memory used by the task.
   late final pulumi.Output<String?> memory;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Revision of the task in a particular family.
   late final pulumi.Output<int> revision;
+
   /// Status of the daemon task definition.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of IAM role that allows your Amazon ECS container task to make calls to other AWS services.
   late final pulumi.Output<String?> taskRoleArn;
+
   /// Repeatable configuration block for volumes that containers in your task may use. Detailed below.
   late final pulumi.Output<List<DaemonTaskDefinitionVolume>?> volumes;
 
@@ -1166,13 +1180,23 @@ class DaemonTaskDefinition extends pulumi.CustomResource {
     DaemonTaskDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/daemonTaskDefinition:DaemonTaskDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecs/daemonTaskDefinition:DaemonTaskDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    containerDefinitions = registerOutput<List<DaemonTaskDefinitionContainerDefinition>>('containerDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonTaskDefinitionContainerDefinition>(guardedValue, (value) => DaemonTaskDefinitionContainerDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    containerDefinitions =
+        registerOutput<List<DaemonTaskDefinitionContainerDefinition>>(
+          'containerDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DaemonTaskDefinitionContainerDefinition.fromMap,
+            ),
+          ),
+        );
     cpu = registerOutput<String?>('cpu');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     family = registerOutput<String>('family');
@@ -1180,10 +1204,29 @@ class DaemonTaskDefinition extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     revision = registerOutput<int>('revision');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskRoleArn = registerOutput<String?>('taskRoleArn');
-    volumes = registerOutput<List<DaemonTaskDefinitionVolume>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonTaskDefinitionVolume>(guardedValue, (value) => DaemonTaskDefinitionVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<DaemonTaskDefinitionVolume>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DaemonTaskDefinitionVolume.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [DaemonTaskDefinition] resource's state with the given [name] and [id].
@@ -1205,13 +1248,23 @@ class DaemonTaskDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/daemonTaskDefinition:DaemonTaskDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/daemonTaskDefinition:DaemonTaskDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    containerDefinitions = registerOutput<List<DaemonTaskDefinitionContainerDefinition>>('containerDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonTaskDefinitionContainerDefinition>(guardedValue, (value) => DaemonTaskDefinitionContainerDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    containerDefinitions =
+        registerOutput<List<DaemonTaskDefinitionContainerDefinition>>(
+          'containerDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DaemonTaskDefinitionContainerDefinition.fromMap,
+            ),
+          ),
+        );
     cpu = registerOutput<String?>('cpu');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     family = registerOutput<String>('family');
@@ -1219,10 +1272,29 @@ class DaemonTaskDefinition extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     revision = registerOutput<int>('revision');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskRoleArn = registerOutput<String?>('taskRoleArn');
-    volumes = registerOutput<List<DaemonTaskDefinitionVolume>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonTaskDefinitionVolume>(guardedValue, (value) => DaemonTaskDefinitionVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<DaemonTaskDefinitionVolume>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DaemonTaskDefinitionVolume.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DaemonTaskDefinition] resource.
@@ -1235,7 +1307,17 @@ class DaemonTaskDefinition extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    containerDefinitions = registerOutput<List<DaemonTaskDefinitionContainerDefinition>>('containerDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonTaskDefinitionContainerDefinition>(guardedValue, (value) => DaemonTaskDefinitionContainerDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    containerDefinitions =
+        registerOutput<List<DaemonTaskDefinitionContainerDefinition>>(
+          'containerDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DaemonTaskDefinitionContainerDefinition.fromMap,
+            ),
+          ),
+        );
     cpu = registerOutput<String?>('cpu');
     executionRoleArn = registerOutput<String?>('executionRoleArn');
     family = registerOutput<String>('family');
@@ -1243,9 +1325,28 @@ class DaemonTaskDefinition extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     revision = registerOutput<int>('revision');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskRoleArn = registerOutput<String?>('taskRoleArn');
-    volumes = registerOutput<List<DaemonTaskDefinitionVolume>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DaemonTaskDefinitionVolume>(guardedValue, (value) => DaemonTaskDefinitionVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<DaemonTaskDefinitionVolume>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DaemonTaskDefinitionVolume.fromMap),
+      ),
+    );
   }
 }

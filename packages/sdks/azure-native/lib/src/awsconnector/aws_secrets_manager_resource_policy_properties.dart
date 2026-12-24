@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of awsSecretsManagerResourcePolicy
-class AwsSecretsManagerResourcePolicyProperties {
+class const AwsSecretsManagerResourcePolicyProperties({
   /// Property blockPublicPolicy
-  final pulumi.Input<bool?>? blockPublicPolicy;
+  final pulumi.Input<bool?>? blockPublicPolicy,
+
   /// Property id
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Property resourcePolicy
-  final pulumi.Input<dynamic>? resourcePolicy;
+  final pulumi.Input<dynamic>? resourcePolicy,
+
   /// Property secretId
-  final pulumi.Input<String?>? secretId;
-
-  /// Creates a new [AwsSecretsManagerResourcePolicyProperties].
-  /// [blockPublicPolicy] Property blockPublicPolicy
-  /// [id] Property id
-  /// [resourcePolicy] Property resourcePolicy
-  /// [secretId] Property secretId
-  const AwsSecretsManagerResourcePolicyProperties({
-    this.blockPublicPolicy,
-    this.id,
-    this.resourcePolicy,
-    this.secretId,
-  });
-
+  final pulumi.Input<String?>? secretId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blockPublicPolicy': ?blockPublicPolicy,
@@ -34,12 +25,21 @@ class AwsSecretsManagerResourcePolicyProperties {
     };
   }
 
-  factory AwsSecretsManagerResourcePolicyProperties.fromMap(Map<String, dynamic> map) {
-    return AwsSecretsManagerResourcePolicyProperties(
-      blockPublicPolicy: (() { final guardedValue = map['blockPublicPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourcePolicy: (() { final guardedValue = map['resourcePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      secretId: (() { final guardedValue = map['secretId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blockPublicPolicy: pulumi.decodeOptionalInput(
+        map['blockPublicPolicy'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      resourcePolicy: pulumi.decodeOptionalInput(
+        map['resourcePolicy'],
+        (value) => value,
+      ),
+      secretId: pulumi.decodeOptionalInput(
+        map['secretId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

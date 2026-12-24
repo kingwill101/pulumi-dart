@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_weightsandbiases_get_instance_args_doc}
-class GetInstanceArgs {
+class const GetInstanceArgs({
   /// Name of the Instance resource
-  final pulumi.Input<String> instancename;
+  required final pulumi.Input<String> instancename,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [instancename] Name of the Instance resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetInstanceArgs({
-    required this.instancename,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instancename': instancename,
@@ -27,10 +20,16 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      instancename: pulumi.Input.fromValue(map['instancename'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instancename: pulumi.decodeInput(
+        map['instancename'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

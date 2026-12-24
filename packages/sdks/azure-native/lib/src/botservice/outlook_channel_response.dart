@@ -7,10 +7,13 @@ class OutlookChannelResponse {
   /// The channel name
   /// Expected value is 'OutlookChannel'.
   final pulumi.Input<String> channelName;
+
   /// Entity Tag of the resource
   final pulumi.Input<String?>? etag;
+
   /// Specifies the location of the resource.
   final pulumi.Input<String?>? location;
+
   /// Provisioning state of the resource
   final pulumi.Input<String> provisioningState;
 
@@ -19,7 +22,7 @@ class OutlookChannelResponse {
   /// [etag] Entity Tag of the resource
   /// [location] Specifies the location of the resource.
   /// [provisioningState] Provisioning state of the resource
-  OutlookChannelResponse({
+  new({
     required this.channelName,
     this.etag,
     pulumi.Input<String?>? location,
@@ -35,12 +38,18 @@ class OutlookChannelResponse {
     };
   }
 
-  factory OutlookChannelResponse.fromMap(Map<String, dynamic> map) {
-    return OutlookChannelResponse(
-      channelName: pulumi.Input.fromValue(map['channelName'] as String),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelName: pulumi.decodeInput(map['channelName'], pulumi.decodeString),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

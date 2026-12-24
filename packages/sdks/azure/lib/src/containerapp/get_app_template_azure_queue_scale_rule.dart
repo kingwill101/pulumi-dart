@@ -1,42 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_template_azure_queue_scale_rule_authentication.dart';
 
-class GetAppTemplateAzureQueueScaleRule {
-  final pulumi.Input<List<GetAppTemplateAzureQueueScaleRuleAuthentication>> authentications;
+class const GetAppTemplateAzureQueueScaleRule({
+  required final pulumi.Input<
+    List<GetAppTemplateAzureQueueScaleRuleAuthentication>
+  >
+  authentications,
+
   /// The name of the Container App.
-  final pulumi.Input<String> name;
-  final pulumi.Input<int> queueLength;
-  final pulumi.Input<String> queueName;
-
-  /// Creates a new [GetAppTemplateAzureQueueScaleRule].
-  /// [authentications] Required.
-  /// [name] The name of the Container App.
-  /// [queueLength] Required.
-  /// [queueName] Required.
-  const GetAppTemplateAzureQueueScaleRule({
-    required this.authentications,
-    required this.name,
-    required this.queueLength,
-    required this.queueName,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<int> queueLength,
+  required final pulumi.Input<String> queueName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authentications': pulumi.Input.mapInputValue<List<GetAppTemplateAzureQueueScaleRuleAuthentication>, List<Map<String, dynamic>>>(authentications, (value) => pulumi.Input.encodeList<GetAppTemplateAzureQueueScaleRuleAuthentication, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'authentications':
+          pulumi.Input.mapInputValue<
+            List<GetAppTemplateAzureQueueScaleRuleAuthentication>,
+            List<Map<String, dynamic>>
+          >(
+            authentications,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetAppTemplateAzureQueueScaleRuleAuthentication,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': name,
       'queueLength': queueLength,
       'queueName': queueName,
     };
   }
 
-  factory GetAppTemplateAzureQueueScaleRule.fromMap(Map<String, dynamic> map) {
-    return GetAppTemplateAzureQueueScaleRule(
-      authentications: pulumi.Input.fromValue(pulumi.Input.decodeList<GetAppTemplateAzureQueueScaleRuleAuthentication>(map['authentications']!, (value) => GetAppTemplateAzureQueueScaleRuleAuthentication.fromMap((value as Map).cast<String, dynamic>()))),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      queueLength: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['queueLength'])),
-      queueName: pulumi.Input.fromValue(map['queueName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authentications: pulumi.decodeInput(
+        map['authentications'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetAppTemplateAzureQueueScaleRuleAuthentication.fromMap,
+        ),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      queueLength: pulumi.decodeInput(map['queueLength'], pulumi.decodeInt),
+      queueName: pulumi.decodeInput(map['queueName'], pulumi.decodeString),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterStorageProfile {
+class const KubernetesClusterStorageProfile({
   /// Is the Blob CSI driver enabled? Defaults to `false`.
-  final pulumi.Input<bool?>? blobDriverEnabled;
+  final pulumi.Input<bool?>? blobDriverEnabled,
+
   /// Is the Disk CSI driver enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? diskDriverEnabled;
+  final pulumi.Input<bool?>? diskDriverEnabled,
+
   /// Is the File CSI driver enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? fileDriverEnabled;
+  final pulumi.Input<bool?>? fileDriverEnabled,
+
   /// Is the Snapshot Controller enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? snapshotControllerEnabled;
-
-  /// Creates a new [KubernetesClusterStorageProfile].
-  /// [blobDriverEnabled] Is the Blob CSI driver enabled? Defaults to `false`.
-  /// [diskDriverEnabled] Is the Disk CSI driver enabled? Defaults to `true`.
-  /// [fileDriverEnabled] Is the File CSI driver enabled? Defaults to `true`.
-  /// [snapshotControllerEnabled] Is the Snapshot Controller enabled? Defaults to `true`.
-  const KubernetesClusterStorageProfile({
-    this.blobDriverEnabled,
-    this.diskDriverEnabled,
-    this.fileDriverEnabled,
-    this.snapshotControllerEnabled,
-  });
-
+  final pulumi.Input<bool?>? snapshotControllerEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blobDriverEnabled': ?blobDriverEnabled,
@@ -33,12 +24,24 @@ class KubernetesClusterStorageProfile {
     };
   }
 
-  factory KubernetesClusterStorageProfile.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterStorageProfile(
-      blobDriverEnabled: (() { final guardedValue = map['blobDriverEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      diskDriverEnabled: (() { final guardedValue = map['diskDriverEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      fileDriverEnabled: (() { final guardedValue = map['fileDriverEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      snapshotControllerEnabled: (() { final guardedValue = map['snapshotControllerEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blobDriverEnabled: pulumi.decodeOptionalInput(
+        map['blobDriverEnabled'],
+        pulumi.decodeBool,
+      ),
+      diskDriverEnabled: pulumi.decodeOptionalInput(
+        map['diskDriverEnabled'],
+        pulumi.decodeBool,
+      ),
+      fileDriverEnabled: pulumi.decodeOptionalInput(
+        map['fileDriverEnabled'],
+        pulumi.decodeBool,
+      ),
+      snapshotControllerEnabled: pulumi.decodeOptionalInput(
+        map['snapshotControllerEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

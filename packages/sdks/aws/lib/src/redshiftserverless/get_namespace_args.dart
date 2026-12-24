@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNamespace.
 /// {@endtemplate}
 /// {@macro pulumi_redshiftserverless_get_namespace_get_namespace_args_doc}
-class GetNamespaceArgs {
+class const GetNamespaceArgs({
   /// The name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetNamespaceArgs].
-  /// [namespaceName] The name of the namespace.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetNamespaceArgs({
-    required this.namespaceName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namespaceName': namespaceName,
-      'region': ?region,
-    };
+    return <String, dynamic>{'namespaceName': namespaceName, 'region': ?region};
   }
 
-  factory GetNamespaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

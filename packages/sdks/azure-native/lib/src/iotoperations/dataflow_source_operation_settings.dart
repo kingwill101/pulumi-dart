@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DataflowSourceOperationSettings {
   /// Reference to the resource in Azure Device Registry where the data in the endpoint originates from.
   final pulumi.Input<String?>? assetRef;
+
   /// List of source locations. Can be Broker or Kafka topics. Supports wildcards # and +.
   final pulumi.Input<List<String>> dataSources;
+
   /// Reference to the Dataflow Endpoint resource. Can only be of Broker and Kafka type.
   final pulumi.Input<String> endpointRef;
+
   /// Schema CR reference. Data will be deserialized according to the schema, and dropped if it doesn't match.
   final pulumi.Input<String?>? schemaRef;
+
   /// Content is a JSON Schema. Allowed: JSON Schema/draft-7.
   final pulumi.Input<dynamic>? serializationFormat;
 
@@ -21,13 +25,14 @@ class DataflowSourceOperationSettings {
   /// [endpointRef] Reference to the Dataflow Endpoint resource. Can only be of Broker and Kafka type.
   /// [schemaRef] Schema CR reference. Data will be deserialized according to the schema, and dropped if it doesn't match.
   /// [serializationFormat] Content is a JSON Schema. Allowed: JSON Schema/draft-7.
-  DataflowSourceOperationSettings({
+  new({
     this.assetRef,
     required this.dataSources,
     required this.endpointRef,
     this.schemaRef,
     pulumi.Input<dynamic>? serializationFormat,
-  }) : serializationFormat = serializationFormat ?? pulumi.Input.fromValue('Json');
+  }) : serializationFormat =
+           serializationFormat ?? pulumi.Input.fromValue('Json');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -39,13 +44,25 @@ class DataflowSourceOperationSettings {
     };
   }
 
-  factory DataflowSourceOperationSettings.fromMap(Map<String, dynamic> map) {
-    return DataflowSourceOperationSettings(
-      assetRef: (() { final guardedValue = map['assetRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataSources: pulumi.Input.fromValue((map['dataSources'] as List).cast<String>()),
-      endpointRef: pulumi.Input.fromValue(map['endpointRef'] as String),
-      schemaRef: (() { final guardedValue = map['schemaRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serializationFormat: (() { final guardedValue = map['serializationFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assetRef: pulumi.decodeOptionalInput(
+        map['assetRef'],
+        pulumi.decodeString,
+      ),
+      dataSources: pulumi.decodeInput(
+        map['dataSources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      endpointRef: pulumi.decodeInput(map['endpointRef'], pulumi.decodeString),
+      schemaRef: pulumi.decodeOptionalInput(
+        map['schemaRef'],
+        pulumi.decodeString,
+      ),
+      serializationFormat: pulumi.decodeOptionalInput(
+        map['serializationFormat'],
+        (value) => value,
+      ),
     );
   }
 }

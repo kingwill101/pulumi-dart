@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Management RP details.
-class ResourceProviderDetailsResponse {
+class const ResourceProviderDetailsResponse({
   /// Resource provider namespace.
-  final pulumi.Input<String> resourceProviderNamespace;
-
-  /// Creates a new [ResourceProviderDetailsResponse].
-  /// [resourceProviderNamespace] Resource provider namespace.
-  const ResourceProviderDetailsResponse({
-    required this.resourceProviderNamespace,
-  });
-
+  required final pulumi.Input<String> resourceProviderNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceProviderNamespace': resourceProviderNamespace,
     };
   }
 
-  factory ResourceProviderDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderDetailsResponse(
-      resourceProviderNamespace: pulumi.Input.fromValue(map['resourceProviderNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceProviderNamespace: pulumi.decodeInput(
+        map['resourceProviderNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

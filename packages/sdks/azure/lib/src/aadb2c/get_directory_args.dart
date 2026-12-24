@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDirectory.
 /// {@endtemplate}
 /// {@macro pulumi_aadb2c_get_directory_get_directory_args_doc}
-class GetDirectoryArgs {
+class const GetDirectoryArgs({
   /// Domain name of the B2C tenant, including the `.onmicrosoft.com` suffix.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The name of the Resource Group where the AAD B2C Directory exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDirectoryArgs].
-  /// [domainName] Domain name of the B2C tenant, including the `.onmicrosoft.com` suffix.
-  /// [resourceGroupName] The name of the Resource Group where the AAD B2C Directory exists.
-  const GetDirectoryArgs({
-    required this.domainName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -27,10 +20,13 @@ class GetDirectoryArgs {
     };
   }
 
-  factory GetDirectoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetDirectoryArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

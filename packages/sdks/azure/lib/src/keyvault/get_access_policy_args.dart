@@ -6,27 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_access_policy_get_access_policy_args_doc}
-class GetAccessPolicyArgs {
+class const GetAccessPolicyArgs({
   /// Specifies the name of the Management Template. Possible values are: `Key Management`,
   /// `Secret Management`, `Certificate Management`, `Key & Secret Management`, `Key & Certificate Management`,
   /// `Secret & Certificate Management`,  `Key, Secret, & Certificate Management`
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetAccessPolicyArgs].
-  /// [name] Specifies the name of the Management Template. Possible values are: `Key Management`,
-  const GetAccessPolicyArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetAccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

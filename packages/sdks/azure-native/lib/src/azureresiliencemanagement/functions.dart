@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_drill_args.dart';
 import 'get_drill_result.dart';
 import 'get_enrollment_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetDrillResult> getDrillOutput(
   GetDrillArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureresiliencemanagement:getDrill',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDrillResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureresiliencemanagement:getDrill',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDrillResult.fromMap);
 }
 
 /// Get an Enrollment.
@@ -67,11 +70,13 @@ pulumi.Output<GetEnrollmentResult> getEnrollmentOutput(
   GetEnrollmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureresiliencemanagement:getEnrollment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnrollmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureresiliencemanagement:getEnrollment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnrollmentResult.fromMap);
 }
 
 /// Get a GoalAssignment
@@ -98,11 +103,13 @@ pulumi.Output<GetGoalAssignmentResult> getGoalAssignmentOutput(
   GetGoalAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureresiliencemanagement:getGoalAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGoalAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureresiliencemanagement:getGoalAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGoalAssignmentResult.fromMap);
 }
 
 /// Get a GoalTemplate
@@ -129,11 +136,13 @@ pulumi.Output<GetGoalTemplateResult> getGoalTemplateOutput(
   GetGoalTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureresiliencemanagement:getGoalTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGoalTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureresiliencemanagement:getGoalTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGoalTemplateResult.fromMap);
 }
 
 /// Get a RecoveryPlan
@@ -160,11 +169,13 @@ pulumi.Output<GetRecoveryPlanResult> getRecoveryPlanOutput(
   GetRecoveryPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureresiliencemanagement:getRecoveryPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecoveryPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureresiliencemanagement:getRecoveryPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecoveryPlanResult.fromMap);
 }
 
 /// Get a UsagePlan
@@ -191,9 +202,11 @@ pulumi.Output<GetUsagePlanResult> getUsagePlanOutput(
   GetUsagePlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureresiliencemanagement:getUsagePlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUsagePlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureresiliencemanagement:getUsagePlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUsagePlanResult.fromMap);
 }

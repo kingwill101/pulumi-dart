@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_firewall_policy_args_doc}
-class GetFirewallPolicyArgs {
-  final pulumi.Input<String> firewallPolicy;
-
-  /// Creates a new [GetFirewallPolicyArgs].
-  /// [firewallPolicy] Required.
-  const GetFirewallPolicyArgs({
-    required this.firewallPolicy,
-  });
-
+class const GetFirewallPolicyArgs({
+  required final pulumi.Input<String> firewallPolicy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'firewallPolicy': firewallPolicy,
-    };
+    return <String, dynamic>{'firewallPolicy': firewallPolicy};
   }
 
-  factory GetFirewallPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyArgs(
-      firewallPolicy: pulumi.Input.fromValue(map['firewallPolicy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallPolicy: pulumi.decodeInput(
+        map['firewallPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

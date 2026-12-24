@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'protected_item_args.dart';
 import 'protected_item_model_properties_response.dart';
 import 'protected_item_model_response_system_data.dart';
@@ -18,11 +19,14 @@ import 'protected_item_model_response_system_data.dart';
 class ProtectedItem extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets the name of the resource.
   late final pulumi.Output<String> name;
+
   /// Protected item model properties.
   late final pulumi.Output<ProtectedItemModelPropertiesResponse> properties;
   late final pulumi.Output<ProtectedItemModelResponseSystemData> systemData;
+
   /// Gets or sets the type of the resource.
   late final pulumi.Output<String> type;
 
@@ -35,15 +39,27 @@ class ProtectedItem extends pulumi.CustomResource {
     ProtectedItemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datareplication:ProtectedItem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datareplication:ProtectedItem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<ProtectedItemModelPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectedItemModelPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<ProtectedItemModelResponseSystemData>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectedItemModelResponseSystemData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<ProtectedItemModelPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectedItemModelPropertiesResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<ProtectedItemModelResponseSystemData>(
+      'systemData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectedItemModelResponseSystemData.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -57,9 +73,21 @@ class ProtectedItem extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<ProtectedItemModelPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectedItemModelPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<ProtectedItemModelResponseSystemData>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectedItemModelResponseSystemData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<ProtectedItemModelPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectedItemModelPropertiesResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<ProtectedItemModelResponseSystemData>(
+      'systemData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectedItemModelResponseSystemData.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

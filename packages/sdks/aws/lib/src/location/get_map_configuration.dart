@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMapConfiguration {
+class const GetMapConfiguration({
   /// The map style selected from an available data provider.
-  final pulumi.Input<String> style;
-
-  /// Creates a new [GetMapConfiguration].
-  /// [style] The map style selected from an available data provider.
-  const GetMapConfiguration({
-    required this.style,
-  });
-
+  required final pulumi.Input<String> style,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'style': style,
-    };
+    return <String, dynamic>{'style': style};
   }
 
-  factory GetMapConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetMapConfiguration(
-      style: pulumi.Input.fromValue(map['style'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(style: pulumi.decodeInput(map['style'], pulumi.decodeString));
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_listener_default_action_authenticate_cognito.dart';
 import 'get_listener_default_action_authenticate_oidc.dart';
 import 'get_listener_default_action_fixed_response.dart';
@@ -8,64 +9,151 @@ import 'get_listener_default_action_forward.dart';
 import 'get_listener_default_action_jwt_validation.dart';
 import 'get_listener_default_action_redirect.dart';
 
-class GetListenerDefaultAction {
-  final pulumi.Input<List<GetListenerDefaultActionAuthenticateCognito>> authenticateCognitos;
-  final pulumi.Input<List<GetListenerDefaultActionAuthenticateOidc>> authenticateOidcs;
-  final pulumi.Input<List<GetListenerDefaultActionFixedResponse>> fixedResponses;
-  final pulumi.Input<List<GetListenerDefaultActionForward>> forwards;
-  final pulumi.Input<List<GetListenerDefaultActionJwtValidation>> jwtValidations;
-  final pulumi.Input<int> order;
-  final pulumi.Input<List<GetListenerDefaultActionRedirect>> redirects;
-  final pulumi.Input<String> targetGroupArn;
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetListenerDefaultAction].
-  /// [authenticateCognitos] Required.
-  /// [authenticateOidcs] Required.
-  /// [fixedResponses] Required.
-  /// [forwards] Required.
-  /// [jwtValidations] Required.
-  /// [order] Required.
-  /// [redirects] Required.
-  /// [targetGroupArn] Required.
-  /// [type] Required.
-  const GetListenerDefaultAction({
-    required this.authenticateCognitos,
-    required this.authenticateOidcs,
-    required this.fixedResponses,
-    required this.forwards,
-    required this.jwtValidations,
-    required this.order,
-    required this.redirects,
-    required this.targetGroupArn,
-    required this.type,
-  });
-
+class const GetListenerDefaultAction({
+  required final pulumi.Input<List<GetListenerDefaultActionAuthenticateCognito>>
+  authenticateCognitos,
+  required final pulumi.Input<List<GetListenerDefaultActionAuthenticateOidc>>
+  authenticateOidcs,
+  required final pulumi.Input<List<GetListenerDefaultActionFixedResponse>>
+  fixedResponses,
+  required final pulumi.Input<List<GetListenerDefaultActionForward>> forwards,
+  required final pulumi.Input<List<GetListenerDefaultActionJwtValidation>>
+  jwtValidations,
+  required final pulumi.Input<int> order,
+  required final pulumi.Input<List<GetListenerDefaultActionRedirect>> redirects,
+  required final pulumi.Input<String> targetGroupArn,
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authenticateCognitos': pulumi.Input.mapInputValue<List<GetListenerDefaultActionAuthenticateCognito>, List<Map<String, dynamic>>>(authenticateCognitos, (value) => pulumi.Input.encodeList<GetListenerDefaultActionAuthenticateCognito, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'authenticateOidcs': pulumi.Input.mapInputValue<List<GetListenerDefaultActionAuthenticateOidc>, List<Map<String, dynamic>>>(authenticateOidcs, (value) => pulumi.Input.encodeList<GetListenerDefaultActionAuthenticateOidc, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'fixedResponses': pulumi.Input.mapInputValue<List<GetListenerDefaultActionFixedResponse>, List<Map<String, dynamic>>>(fixedResponses, (value) => pulumi.Input.encodeList<GetListenerDefaultActionFixedResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'forwards': pulumi.Input.mapInputValue<List<GetListenerDefaultActionForward>, List<Map<String, dynamic>>>(forwards, (value) => pulumi.Input.encodeList<GetListenerDefaultActionForward, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'jwtValidations': pulumi.Input.mapInputValue<List<GetListenerDefaultActionJwtValidation>, List<Map<String, dynamic>>>(jwtValidations, (value) => pulumi.Input.encodeList<GetListenerDefaultActionJwtValidation, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'authenticateCognitos':
+          pulumi.Input.mapInputValue<
+            List<GetListenerDefaultActionAuthenticateCognito>,
+            List<Map<String, dynamic>>
+          >(
+            authenticateCognitos,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetListenerDefaultActionAuthenticateCognito,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'authenticateOidcs':
+          pulumi.Input.mapInputValue<
+            List<GetListenerDefaultActionAuthenticateOidc>,
+            List<Map<String, dynamic>>
+          >(
+            authenticateOidcs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetListenerDefaultActionAuthenticateOidc,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'fixedResponses':
+          pulumi.Input.mapInputValue<
+            List<GetListenerDefaultActionFixedResponse>,
+            List<Map<String, dynamic>>
+          >(
+            fixedResponses,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetListenerDefaultActionFixedResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'forwards':
+          pulumi.Input.mapInputValue<
+            List<GetListenerDefaultActionForward>,
+            List<Map<String, dynamic>>
+          >(
+            forwards,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetListenerDefaultActionForward,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'jwtValidations':
+          pulumi.Input.mapInputValue<
+            List<GetListenerDefaultActionJwtValidation>,
+            List<Map<String, dynamic>>
+          >(
+            jwtValidations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetListenerDefaultActionJwtValidation,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'order': order,
-      'redirects': pulumi.Input.mapInputValue<List<GetListenerDefaultActionRedirect>, List<Map<String, dynamic>>>(redirects, (value) => pulumi.Input.encodeList<GetListenerDefaultActionRedirect, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'redirects':
+          pulumi.Input.mapInputValue<
+            List<GetListenerDefaultActionRedirect>,
+            List<Map<String, dynamic>>
+          >(
+            redirects,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetListenerDefaultActionRedirect,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'targetGroupArn': targetGroupArn,
       'type': type,
     };
   }
 
-  factory GetListenerDefaultAction.fromMap(Map<String, dynamic> map) {
-    return GetListenerDefaultAction(
-      authenticateCognitos: pulumi.Input.fromValue(pulumi.Input.decodeList<GetListenerDefaultActionAuthenticateCognito>(map['authenticateCognitos']!, (value) => GetListenerDefaultActionAuthenticateCognito.fromMap((value as Map).cast<String, dynamic>()))),
-      authenticateOidcs: pulumi.Input.fromValue(pulumi.Input.decodeList<GetListenerDefaultActionAuthenticateOidc>(map['authenticateOidcs']!, (value) => GetListenerDefaultActionAuthenticateOidc.fromMap((value as Map).cast<String, dynamic>()))),
-      fixedResponses: pulumi.Input.fromValue(pulumi.Input.decodeList<GetListenerDefaultActionFixedResponse>(map['fixedResponses']!, (value) => GetListenerDefaultActionFixedResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      forwards: pulumi.Input.fromValue(pulumi.Input.decodeList<GetListenerDefaultActionForward>(map['forwards']!, (value) => GetListenerDefaultActionForward.fromMap((value as Map).cast<String, dynamic>()))),
-      jwtValidations: pulumi.Input.fromValue(pulumi.Input.decodeList<GetListenerDefaultActionJwtValidation>(map['jwtValidations']!, (value) => GetListenerDefaultActionJwtValidation.fromMap((value as Map).cast<String, dynamic>()))),
-      order: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['order'])),
-      redirects: pulumi.Input.fromValue(pulumi.Input.decodeList<GetListenerDefaultActionRedirect>(map['redirects']!, (value) => GetListenerDefaultActionRedirect.fromMap((value as Map).cast<String, dynamic>()))),
-      targetGroupArn: pulumi.Input.fromValue(map['targetGroupArn'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticateCognitos: pulumi.decodeInput(
+        map['authenticateCognitos'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetListenerDefaultActionAuthenticateCognito.fromMap,
+        ),
+      ),
+      authenticateOidcs: pulumi.decodeInput(
+        map['authenticateOidcs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetListenerDefaultActionAuthenticateOidc.fromMap,
+        ),
+      ),
+      fixedResponses: pulumi.decodeInput(
+        map['fixedResponses'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetListenerDefaultActionFixedResponse.fromMap,
+        ),
+      ),
+      forwards: pulumi.decodeInput(
+        map['forwards'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetListenerDefaultActionForward.fromMap,
+        ),
+      ),
+      jwtValidations: pulumi.decodeInput(
+        map['jwtValidations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetListenerDefaultActionJwtValidation.fromMap,
+        ),
+      ),
+      order: pulumi.decodeInput(map['order'], pulumi.decodeInt),
+      redirects: pulumi.decodeInput(
+        map['redirects'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetListenerDefaultActionRedirect.fromMap,
+        ),
+      ),
+      targetGroupArn: pulumi.decodeInput(
+        map['targetGroupArn'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

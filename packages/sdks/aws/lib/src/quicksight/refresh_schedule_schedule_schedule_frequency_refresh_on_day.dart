@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RefreshScheduleScheduleScheduleFrequencyRefreshOnDay {
+class const RefreshScheduleScheduleScheduleFrequencyRefreshOnDay({
   /// Day of the month that you want to schedule refresh on.
-  final pulumi.Input<String?>? dayOfMonth;
+  final pulumi.Input<String?>? dayOfMonth,
+
   /// Day of the week that you want to schedule a refresh on. Valid values are `SUNDAY`, `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY` and `SATURDAY`.
-  final pulumi.Input<String?>? dayOfWeek;
-
-  /// Creates a new [RefreshScheduleScheduleScheduleFrequencyRefreshOnDay].
-  /// [dayOfMonth] Day of the month that you want to schedule refresh on.
-  /// [dayOfWeek] Day of the week that you want to schedule a refresh on. Valid values are `SUNDAY`, `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY` and `SATURDAY`.
-  const RefreshScheduleScheduleScheduleFrequencyRefreshOnDay({
-    this.dayOfMonth,
-    this.dayOfWeek,
-  });
-
+  final pulumi.Input<String?>? dayOfWeek,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfMonth': ?dayOfMonth,
@@ -23,10 +16,16 @@ class RefreshScheduleScheduleScheduleFrequencyRefreshOnDay {
     };
   }
 
-  factory RefreshScheduleScheduleScheduleFrequencyRefreshOnDay.fromMap(Map<String, dynamic> map) {
-    return RefreshScheduleScheduleScheduleFrequencyRefreshOnDay(
-      dayOfMonth: (() { final guardedValue = map['dayOfMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dayOfWeek: (() { final guardedValue = map['dayOfWeek']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfMonth: pulumi.decodeOptionalInput(
+        map['dayOfMonth'],
+        pulumi.decodeString,
+      ),
+      dayOfWeek: pulumi.decodeOptionalInput(
+        map['dayOfWeek'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

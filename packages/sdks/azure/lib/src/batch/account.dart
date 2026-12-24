@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_encryption.dart';
 import 'account_identity.dart';
@@ -284,46 +285,62 @@ import 'account_state.dart';
 class Account extends pulumi.CustomResource {
   /// The account endpoint used to interact with the Batch service.
   late final pulumi.Output<String> accountEndpoint;
+
   /// Specifies the allowed authentication mode for the Batch account. Possible values include `AAD`, `SharedKey` or `TaskAuthenticationToken`.
   late final pulumi.Output<List<String>> allowedAuthenticationModes;
+
   /// Specifies if customer managed key encryption should be used to encrypt batch account data. One `encryption` block as defined below.
   late final pulumi.Output<AccountEncryption?> encryption;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AccountIdentity?> identity;
+
   /// A `keyVaultReference` block, as defined below, that describes the Azure KeyVault reference to use when deploying the Azure Batch account using the `UserSubscription` pool allocation mode.
   late final pulumi.Output<AccountKeyVaultReference?> keyVaultReference;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Batch account. Only lowercase Alphanumeric characters allowed. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkProfile` block as defined below.
   late final pulumi.Output<AccountNetworkProfile?> networkProfile;
+
   /// Specifies the mode to use for pool allocation. Possible values are `BatchService` or `UserSubscription`. Defaults to `BatchService`.
   late final pulumi.Output<String?> poolAllocationMode;
+
   /// The Batch account primary access key.
   late final pulumi.Output<String> primaryAccessKey;
+
   /// Whether public network access is allowed for this server. Defaults to `true`.
   ///
   /// &gt; **NOTE:** When using `UserSubscription` mode, an Azure KeyVault reference has to be specified. See `keyVaultReference` below.
   ///
   /// &gt; **NOTE:** When using `UserSubscription` mode, the `Microsoft Azure Batch` service principal has to have `Contributor` role on your subscription scope, as documented [here](https://docs.microsoft.com/azure/batch/batch-account-create-portal#additional-configuration-for-user-subscription-mode).
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the resource group in which to create the Batch account. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** To work around [a bug in the Azure API](https://github.com/Azure/azure-rest-api-specs/issues/5574) this property is currently treated as case-insensitive. A future version of this provider will require that the casing is correct.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Batch account secondary access key.
   late final pulumi.Output<String> secondaryAccessKey;
+
   /// Specifies the storage account authentication mode. Possible values include `StorageKeys`, `BatchAccountManagedIdentity`.
   ///
   /// &gt; **NOTE:** When using `BatchAccountManagedIdentity` mod, the `identity.type` must set to `UserAssigned` or `SystemAssigned`.
   late final pulumi.Output<String?> storageAccountAuthenticationMode;
+
   /// Specifies the storage account to use for the Batch account. If not specified, Azure Batch will manage the storage.
   ///
   /// &gt; **NOTE:** When using `storageAccountId`, the `storageAccountAuthenticationMode` must be specified as well.
   late final pulumi.Output<String?> storageAccountId;
+
   /// Specifies the user assigned identity for the storage account.
   late final pulumi.Output<String?> storageAccountNodeIdentity;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -336,29 +353,72 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
-        ) {
+         'azure:batch/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryAccessKey',
+           'secondaryAccessKey',
+         ],
+       ) {
     accountEndpoint = registerOutput<String>('accountEndpoint');
-    allowedAuthenticationModes = registerOutput<List<String>>('allowedAuthenticationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    encryption = registerOutput<AccountEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReference = registerOutput<AccountKeyVaultReference?>('keyVaultReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountKeyVaultReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedAuthenticationModes = registerOutput<List<String>>(
+      'allowedAuthenticationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    encryption = registerOutput<AccountEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountEncryption.fromMap),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    keyVaultReference = registerOutput<AccountKeyVaultReference?>(
+      'keyVaultReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountKeyVaultReference.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<AccountNetworkProfile?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<AccountNetworkProfile?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountNetworkProfile.fromMap),
+    );
     poolAllocationMode = registerOutput<String?>('poolAllocationMode');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    storageAccountAuthenticationMode = registerOutput<String?>('storageAccountAuthenticationMode');
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    storageAccountAuthenticationMode = registerOutput<String?>(
+      'storageAccountAuthenticationMode',
+    );
     storageAccountId = registerOutput<String?>('storageAccountId');
-    storageAccountNodeIdentity = registerOutput<String?>('storageAccountNodeIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountNodeIdentity = registerOutput<String?>(
+      'storageAccountNodeIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -380,28 +440,68 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:batch/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountEndpoint = registerOutput<String>('accountEndpoint');
-    allowedAuthenticationModes = registerOutput<List<String>>('allowedAuthenticationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    encryption = registerOutput<AccountEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReference = registerOutput<AccountKeyVaultReference?>('keyVaultReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountKeyVaultReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedAuthenticationModes = registerOutput<List<String>>(
+      'allowedAuthenticationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    encryption = registerOutput<AccountEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountEncryption.fromMap),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    keyVaultReference = registerOutput<AccountKeyVaultReference?>(
+      'keyVaultReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountKeyVaultReference.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<AccountNetworkProfile?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<AccountNetworkProfile?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountNetworkProfile.fromMap),
+    );
     poolAllocationMode = registerOutput<String?>('poolAllocationMode');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    storageAccountAuthenticationMode = registerOutput<String?>('storageAccountAuthenticationMode');
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    storageAccountAuthenticationMode = registerOutput<String?>(
+      'storageAccountAuthenticationMode',
+    );
     storageAccountId = registerOutput<String?>('storageAccountId');
-    storageAccountNodeIdentity = registerOutput<String?>('storageAccountNodeIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountNodeIdentity = registerOutput<String?>(
+      'storageAccountNodeIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -411,25 +511,68 @@ class Account extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'secondaryAccessKey',
+        ],
         isResourceReference: true,
       ) {
     accountEndpoint = registerOutput<String>('accountEndpoint');
-    allowedAuthenticationModes = registerOutput<List<String>>('allowedAuthenticationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    encryption = registerOutput<AccountEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReference = registerOutput<AccountKeyVaultReference?>('keyVaultReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountKeyVaultReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedAuthenticationModes = registerOutput<List<String>>(
+      'allowedAuthenticationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    encryption = registerOutput<AccountEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountEncryption.fromMap),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    keyVaultReference = registerOutput<AccountKeyVaultReference?>(
+      'keyVaultReference',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountKeyVaultReference.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<AccountNetworkProfile?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<AccountNetworkProfile?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountNetworkProfile.fromMap),
+    );
     poolAllocationMode = registerOutput<String?>('poolAllocationMode');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    storageAccountAuthenticationMode = registerOutput<String?>('storageAccountAuthenticationMode');
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    storageAccountAuthenticationMode = registerOutput<String?>(
+      'storageAccountAuthenticationMode',
+    );
     storageAccountId = registerOutput<String?>('storageAccountId');
-    storageAccountNodeIdentity = registerOutput<String?>('storageAccountNodeIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountNodeIdentity = registerOutput<String?>(
+      'storageAccountNodeIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

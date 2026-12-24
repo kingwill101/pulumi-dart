@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UsagePlanKey resources.
-class UsagePlanKeyState {
+class const UsagePlanKeyState({
   /// Identifier of the API key resource.
-  final pulumi.Input<String?>? keyId;
+  final pulumi.Input<String?>? keyId,
+
   /// Type of the API key resource. Currently, the valid key type is API_KEY.
-  final pulumi.Input<String?>? keyType;
+  final pulumi.Input<String?>? keyType,
+
   /// Name of a usage plan key.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the usage plan resource representing to associate the key to.
-  final pulumi.Input<String?>? usagePlanId;
+  final pulumi.Input<String?>? usagePlanId,
+
   /// Value of a usage plan key.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [UsagePlanKeyState].
-  /// [keyId] Identifier of the API key resource.
-  /// [keyType] Type of the API key resource. Currently, the valid key type is API_KEY.
-  /// [name] Name of a usage plan key.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [usagePlanId] ID of the usage plan resource representing to associate the key to.
-  /// [value] Value of a usage plan key.
-  const UsagePlanKeyState({
-    this.keyId,
-    this.keyType,
-    this.name,
-    this.region,
-    this.usagePlanId,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyId': ?keyId,
@@ -44,14 +33,17 @@ class UsagePlanKeyState {
     };
   }
 
-  factory UsagePlanKeyState.fromMap(Map<String, dynamic> map) {
-    return UsagePlanKeyState(
-      keyId: (() { final guardedValue = map['keyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyType: (() { final guardedValue = map['keyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usagePlanId: (() { final guardedValue = map['usagePlanId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyId: pulumi.decodeOptionalInput(map['keyId'], pulumi.decodeString),
+      keyType: pulumi.decodeOptionalInput(map['keyType'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      usagePlanId: pulumi.decodeOptionalInput(
+        map['usagePlanId'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

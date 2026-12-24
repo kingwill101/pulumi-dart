@@ -1,58 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'format_types.dart';
 
 /// Connector mapping property format.
-class ConnectorMappingFormat {
+class const ConnectorMappingFormat({
   /// The oData language.
-  final pulumi.Input<String?>? acceptLanguage;
+  final pulumi.Input<String?>? acceptLanguage,
+
   /// Character separating array elements.
-  final pulumi.Input<String?>? arraySeparator;
+  final pulumi.Input<String?>? arraySeparator,
+
   /// The character that signifies a break between columns.
-  final pulumi.Input<String?>? columnDelimiter;
+  final pulumi.Input<String?>? columnDelimiter,
+
   /// The type mapping format.
-  final pulumi.Input<FormatTypes> formatType;
+  required final pulumi.Input<FormatTypes> formatType,
+
   /// Quote character, used to indicate enquoted fields.
-  final pulumi.Input<String?>? quoteCharacter;
+  final pulumi.Input<String?>? quoteCharacter,
+
   /// Escape character for quotes, can be the same as the quoteCharacter.
-  final pulumi.Input<String?>? quoteEscapeCharacter;
-
-  /// Creates a new [ConnectorMappingFormat].
-  /// [acceptLanguage] The oData language.
-  /// [arraySeparator] Character separating array elements.
-  /// [columnDelimiter] The character that signifies a break between columns.
-  /// [formatType] The type mapping format.
-  /// [quoteCharacter] Quote character, used to indicate enquoted fields.
-  /// [quoteEscapeCharacter] Escape character for quotes, can be the same as the quoteCharacter.
-  const ConnectorMappingFormat({
-    this.acceptLanguage,
-    this.arraySeparator,
-    this.columnDelimiter,
-    required this.formatType,
-    this.quoteCharacter,
-    this.quoteEscapeCharacter,
-  });
-
+  final pulumi.Input<String?>? quoteEscapeCharacter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptLanguage': ?acceptLanguage,
       'arraySeparator': ?arraySeparator,
       'columnDelimiter': ?columnDelimiter,
-      'formatType': pulumi.Input.mapInputValue<FormatTypes, String>(formatType, (value) => value.wireValue),
+      'formatType': pulumi.Input.mapInputValue<FormatTypes, String>(
+        formatType,
+        (value) => value.wireValue,
+      ),
       'quoteCharacter': ?quoteCharacter,
       'quoteEscapeCharacter': ?quoteEscapeCharacter,
     };
   }
 
-  factory ConnectorMappingFormat.fromMap(Map<String, dynamic> map) {
-    return ConnectorMappingFormat(
-      acceptLanguage: (() { final guardedValue = map['acceptLanguage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arraySeparator: (() { final guardedValue = map['arraySeparator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      columnDelimiter: (() { final guardedValue = map['columnDelimiter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      formatType: pulumi.Input.fromValue(FormatTypes.fromValue(map['formatType']! as String)),
-      quoteCharacter: (() { final guardedValue = map['quoteCharacter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      quoteEscapeCharacter: (() { final guardedValue = map['quoteEscapeCharacter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptLanguage: pulumi.decodeOptionalInput(
+        map['acceptLanguage'],
+        pulumi.decodeString,
+      ),
+      arraySeparator: pulumi.decodeOptionalInput(
+        map['arraySeparator'],
+        pulumi.decodeString,
+      ),
+      columnDelimiter: pulumi.decodeOptionalInput(
+        map['columnDelimiter'],
+        pulumi.decodeString,
+      ),
+      formatType: pulumi.decodeEnumInput(
+        map['formatType'],
+        FormatTypes.fromValue,
+      ),
+      quoteCharacter: pulumi.decodeOptionalInput(
+        map['quoteCharacter'],
+        pulumi.decodeString,
+      ),
+      quoteEscapeCharacter: pulumi.decodeOptionalInput(
+        map['quoteEscapeCharacter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EntryEntrySourceAncestor {
+class const EntryEntrySourceAncestor({
   /// The name of the ancestor resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The type of the ancestor resource.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [EntryEntrySourceAncestor].
-  /// [name] The name of the ancestor resource.
-  /// [type] The type of the ancestor resource.
-  const EntryEntrySourceAncestor({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory EntryEntrySourceAncestor.fromMap(Map<String, dynamic> map) {
-    return EntryEntrySourceAncestor(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

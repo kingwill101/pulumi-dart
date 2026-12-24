@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Extended Location.
-class ExtendedLocation {
+class const ExtendedLocation({
   /// Name of extended location.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ExtendedLocation].
-  /// [name] Name of extended location.
-  const ExtendedLocation({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory ExtendedLocation.fromMap(Map<String, dynamic> map) {
-    return ExtendedLocation(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

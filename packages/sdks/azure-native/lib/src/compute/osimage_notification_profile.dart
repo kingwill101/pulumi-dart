@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OSImageNotificationProfile {
+class const OSImageNotificationProfile({
   /// Specifies whether the OS Image Scheduled event is enabled or disabled.
-  final pulumi.Input<bool?>? enable;
+  final pulumi.Input<bool?>? enable,
+
   /// Length of time a Virtual Machine being reimaged or having its OS upgraded will have to potentially approve the OS Image Scheduled Event before the event is auto approved (timed out). The configuration is specified in ISO 8601 format, and the value must be 15 minutes (PT15M)
-  final pulumi.Input<String?>? notBeforeTimeout;
-
-  /// Creates a new [OSImageNotificationProfile].
-  /// [enable] Specifies whether the OS Image Scheduled event is enabled or disabled.
-  /// [notBeforeTimeout] Length of time a Virtual Machine being reimaged or having its OS upgraded will have to potentially approve the OS Image Scheduled Event before the event is auto approved (timed out). The configuration is specified in ISO 8601 format, and the value must be 15 minutes (PT15M)
-  const OSImageNotificationProfile({
-    this.enable,
-    this.notBeforeTimeout,
-  });
-
+  final pulumi.Input<String?>? notBeforeTimeout,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enable': ?enable,
@@ -23,10 +16,13 @@ class OSImageNotificationProfile {
     };
   }
 
-  factory OSImageNotificationProfile.fromMap(Map<String, dynamic> map) {
-    return OSImageNotificationProfile(
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      notBeforeTimeout: (() { final guardedValue = map['notBeforeTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
+      notBeforeTimeout: pulumi.decodeOptionalInput(
+        map['notBeforeTimeout'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

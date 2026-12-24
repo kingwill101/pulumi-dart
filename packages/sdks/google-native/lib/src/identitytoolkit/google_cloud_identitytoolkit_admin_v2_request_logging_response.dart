@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for logging requests made to this project to Stackdriver Logging
-class GoogleCloudIdentitytoolkitAdminV2RequestLoggingResponse {
+class const GoogleCloudIdentitytoolkitAdminV2RequestLoggingResponse({
   /// Whether logging is enabled for this project or not.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GoogleCloudIdentitytoolkitAdminV2RequestLoggingResponse].
-  /// [enabled] Whether logging is enabled for this project or not.
-  const GoogleCloudIdentitytoolkitAdminV2RequestLoggingResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GoogleCloudIdentitytoolkitAdminV2RequestLoggingResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIdentitytoolkitAdminV2RequestLoggingResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

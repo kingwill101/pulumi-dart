@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Agreement.
 /// {@endtemplate}
 /// {@macro pulumi_marketplace_agreement_agreement_args_doc}
-class AgreementArgs {
+class const AgreementArgs({
   /// The Offer of the Marketplace Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> offer;
+  required final pulumi.Input<String> offer,
+
   /// The Plan of the Marketplace Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> plan;
+  required final pulumi.Input<String> plan,
+
   /// The Publisher of the Marketplace Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> publisher;
-
-  /// Creates a new [AgreementArgs].
-  /// [offer] The Offer of the Marketplace Image. Changing this forces a new resource to be created.
-  /// [plan] The Plan of the Marketplace Image. Changing this forces a new resource to be created.
-  /// [publisher] The Publisher of the Marketplace Image. Changing this forces a new resource to be created.
-  const AgreementArgs({
-    required this.offer,
-    required this.plan,
-    required this.publisher,
-  });
-
+  required final pulumi.Input<String> publisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offer': offer,
@@ -32,11 +24,11 @@ class AgreementArgs {
     };
   }
 
-  factory AgreementArgs.fromMap(Map<String, dynamic> map) {
-    return AgreementArgs(
-      offer: pulumi.Input.fromValue(map['offer'] as String),
-      plan: pulumi.Input.fromValue(map['plan'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offer: pulumi.decodeInput(map['offer'], pulumi.decodeString),
+      plan: pulumi.decodeInput(map['plan'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
     );
   }
 }

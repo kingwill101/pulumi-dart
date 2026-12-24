@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getService.
-class GetServiceResult {
+class const GetServiceResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Azure location where the resource exists.
-  final String? location;
-  final String? name;
-  final String? resourceGroupName;
+  final String? location,
+  final String? name,
+  final String? resourceGroupName,
+
   /// The SKU name of database migration service.
-  final String? skuName;
+  final String? skuName,
+
   /// The ID of the virtual subnet resource to which the database migration service exists.
-  final String? subnetId;
+  final String? subnetId,
+
   /// A mapping of tags to assigned to the resource.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetServiceResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Azure location where the resource exists.
-  /// [name] Optional.
-  /// [resourceGroupName] Optional.
-  /// [skuName] The SKU name of database migration service.
-  /// [subnetId] The ID of the virtual subnet resource to which the database migration service exists.
-  /// [tags] A mapping of tags to assigned to the resource.
-  const GetServiceResult({
-    this.id,
-    this.location,
-    this.name,
-    this.resourceGroupName,
-    this.skuName,
-    this.subnetId,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -46,15 +33,21 @@ class GetServiceResult {
     };
   }
 
-  factory GetServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetServiceResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      skuName: (() { final guardedValue = map['skuName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skuName: pulumi.decodeOptional(map['skuName'], pulumi.decodeString),
+      subnetId: pulumi.decodeOptional(map['subnetId'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

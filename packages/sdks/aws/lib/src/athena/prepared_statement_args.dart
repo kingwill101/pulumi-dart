@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PreparedStatement.
 /// {@endtemplate}
 /// {@macro pulumi_athena_prepared_statement_prepared_statement_args_doc}
-class PreparedStatementArgs {
+class const PreparedStatementArgs({
   /// Brief explanation of prepared statement. Maximum length of 1024.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of the prepared statement. Maximum length of 256.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The query string for the prepared statement.
-  final pulumi.Input<String> queryStatement;
+  required final pulumi.Input<String> queryStatement,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The name of the workgroup to which the prepared statement belongs.
-  final pulumi.Input<String> workgroup;
-
-  /// Creates a new [PreparedStatementArgs].
-  /// [description] Brief explanation of prepared statement. Maximum length of 1024.
-  /// [name] The name of the prepared statement. Maximum length of 256.
-  /// [queryStatement] The query string for the prepared statement.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [workgroup] The name of the workgroup to which the prepared statement belongs.
-  const PreparedStatementArgs({
-    this.description,
-    this.name,
-    required this.queryStatement,
-    this.region,
-    required this.workgroup,
-  });
-
+  required final pulumi.Input<String> workgroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -42,13 +32,19 @@ class PreparedStatementArgs {
     };
   }
 
-  factory PreparedStatementArgs.fromMap(Map<String, dynamic> map) {
-    return PreparedStatementArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryStatement: pulumi.Input.fromValue(map['queryStatement'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workgroup: pulumi.Input.fromValue(map['workgroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      queryStatement: pulumi.decodeInput(
+        map['queryStatement'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      workgroup: pulumi.decodeInput(map['workgroup'], pulumi.decodeString),
     );
   }
 }

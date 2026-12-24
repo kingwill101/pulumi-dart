@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names.
-class SubjectRbacAuthorizationK8sIoV1alpha1 {
+class const SubjectRbacAuthorizationK8sIoV1alpha1({
   /// APIVersion holds the API group and version of the referenced subject. Defaults to "v1" for ServiceAccount subjects. Defaults to "rbac.authorization.k8s.io/v1alpha1" for User and Group subjects.
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Kind of object being referenced. Values defined by this API group are "User", "Group", and "ServiceAccount". If the Authorizer does not recognized the kind value, the Authorizer should report an error.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Name of the object being referenced.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Namespace of the referenced object.  If the object kind is non-namespace, such as "User" or "Group", and this value is not empty the Authorizer should report an error.
-  final pulumi.Input<String?>? namespace;
-
-  /// Creates a new [SubjectRbacAuthorizationK8sIoV1alpha1].
-  /// [apiVersion] APIVersion holds the API group and version of the referenced subject. Defaults to "v1" for ServiceAccount subjects. Defaults to "rbac.authorization.k8s.io/v1alpha1" for User and Group subjects.
-  /// [kind] Kind of object being referenced. Values defined by this API group are "User", "Group", and "ServiceAccount". If the Authorizer does not recognized the kind value, the Authorizer should report an error.
-  /// [name] Name of the object being referenced.
-  /// [namespace] Namespace of the referenced object.  If the object kind is non-namespace, such as "User" or "Group", and this value is not empty the Authorizer should report an error.
-  const SubjectRbacAuthorizationK8sIoV1alpha1({
-    this.apiVersion,
-    required this.kind,
-    required this.name,
-    this.namespace,
-  });
-
+  final pulumi.Input<String?>? namespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
@@ -34,12 +25,18 @@ class SubjectRbacAuthorizationK8sIoV1alpha1 {
     };
   }
 
-  factory SubjectRbacAuthorizationK8sIoV1alpha1.fromMap(Map<String, dynamic> map) {
-    return SubjectRbacAuthorizationK8sIoV1alpha1(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

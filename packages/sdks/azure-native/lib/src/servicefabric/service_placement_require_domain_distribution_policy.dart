@@ -11,32 +11,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// In the event that one of the datacenters goes offline, normally the replica that was placed in that
 /// datacenter will be packed into one of the remaining datacenters. If this is not desirable then this
 /// policy should be set.
-class ServicePlacementRequireDomainDistributionPolicy {
+class const ServicePlacementRequireDomainDistributionPolicy({
   /// The name of the domain that should used for placement as per this policy.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The type of placement policy for a service fabric service. Following are the possible values.
   /// Expected value is 'RequiredDomainDistribution'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ServicePlacementRequireDomainDistributionPolicy].
-  /// [domainName] The name of the domain that should used for placement as per this policy.
-  /// [type] The type of placement policy for a service fabric service. Following are the possible values.
-  const ServicePlacementRequireDomainDistributionPolicy({
-    required this.domainName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainName': domainName,
-      'type': type,
-    };
+    return <String, dynamic>{'domainName': domainName, 'type': type};
   }
 
-  factory ServicePlacementRequireDomainDistributionPolicy.fromMap(Map<String, dynamic> map) {
-    return ServicePlacementRequireDomainDistributionPolicy(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

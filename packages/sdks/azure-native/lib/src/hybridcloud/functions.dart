@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cloud_connection_args.dart';
 import 'get_cloud_connection_result.dart';
 import 'get_cloud_connector_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetCloudConnectionResult> getCloudConnectionOutput(
   GetCloudConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcloud:getCloudConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcloud:getCloudConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudConnectionResult.fromMap);
 }
 
 /// Gets the specified cloud connector in a specified resource group.
@@ -55,9 +58,11 @@ pulumi.Output<GetCloudConnectorResult> getCloudConnectorOutput(
   GetCloudConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcloud:getCloudConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcloud:getCloudConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudConnectorResult.fromMap);
 }

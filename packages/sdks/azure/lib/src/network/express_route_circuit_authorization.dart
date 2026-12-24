@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_authorization_args.dart';
 import 'express_route_circuit_authorization_state.dart';
 
@@ -305,12 +306,16 @@ import 'express_route_circuit_authorization_state.dart';
 class ExpressRouteCircuitAuthorization extends pulumi.CustomResource {
   /// The Authorization Key.
   late final pulumi.Output<String> authorizationKey;
+
   /// The authorization use status.
   late final pulumi.Output<String> authorizationUseStatus;
+
   /// The name of the Express Route Circuit in which to create the Authorization. Changing this forces a new resource to be created.
   late final pulumi.Output<String> expressRouteCircuitName;
+
   /// The name of the ExpressRoute circuit. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -323,13 +328,16 @@ class ExpressRouteCircuitAuthorization extends pulumi.CustomResource {
     ExpressRouteCircuitAuthorizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/expressRouteCircuitAuthorization:ExpressRouteCircuitAuthorization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['authorizationKey'],
-        ) {
-    authorizationKey = registerOutput<String>('authorizationKey', isSecret: true);
+         'azure:network/expressRouteCircuitAuthorization:ExpressRouteCircuitAuthorization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['authorizationKey'],
+       ) {
+    authorizationKey = registerOutput<String>(
+      'authorizationKey',
+      isSecret: true,
+    );
     authorizationUseStatus = registerOutput<String>('authorizationUseStatus');
     expressRouteCircuitName = registerOutput<String>('expressRouteCircuitName');
     this.name = registerOutput<String>('name');
@@ -355,12 +363,15 @@ class ExpressRouteCircuitAuthorization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/expressRouteCircuitAuthorization:ExpressRouteCircuitAuthorization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authorizationKey = registerOutput<String>('authorizationKey', isSecret: true);
+         'azure:network/expressRouteCircuitAuthorization:ExpressRouteCircuitAuthorization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authorizationKey = registerOutput<String>(
+      'authorizationKey',
+      isSecret: true,
+    );
     authorizationUseStatus = registerOutput<String>('authorizationUseStatus');
     expressRouteCircuitName = registerOutput<String>('expressRouteCircuitName');
     this.name = registerOutput<String>('name');
@@ -374,13 +385,16 @@ class ExpressRouteCircuitAuthorization extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['authorizationKey'],
+        additionalSecretOutputs: const ['authorizationKey'],
         isResourceReference: true,
       ) {
-    authorizationKey = registerOutput<String>('authorizationKey', isSecret: true);
+    authorizationKey = registerOutput<String>(
+      'authorizationKey',
+      isSecret: true,
+    );
     authorizationUseStatus = registerOutput<String>('authorizationUseStatus');
     expressRouteCircuitName = registerOutput<String>('expressRouteCircuitName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

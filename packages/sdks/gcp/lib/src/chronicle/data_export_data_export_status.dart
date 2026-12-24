@@ -2,32 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataExportDataExportStatus {
+class const DataExportDataExportStatus({
   /// (Output)
   /// Indicates whether the data export is filtered by RBAC.
-  final pulumi.Input<bool?>? dataRbacFiltered;
+  final pulumi.Input<bool?>? dataRbacFiltered,
+
   /// (Output)
   /// The error message if the stage is FINISHED_FAILURE.
-  final pulumi.Input<String?>? error;
+  final pulumi.Input<String?>? error,
+
   /// (Output)
   /// List of exported glob patterns.
-  final pulumi.Input<List<String>?>? exportedGlobPatterns;
+  final pulumi.Input<List<String>?>? exportedGlobPatterns,
+
   /// (Output)
   /// The stage/status of a given data export request.
-  final pulumi.Input<String?>? stage;
-
-  /// Creates a new [DataExportDataExportStatus].
-  /// [dataRbacFiltered] (Output)
-  /// [error] (Output)
-  /// [exportedGlobPatterns] (Output)
-  /// [stage] (Output)
-  const DataExportDataExportStatus({
-    this.dataRbacFiltered,
-    this.error,
-    this.exportedGlobPatterns,
-    this.stage,
-  });
-
+  final pulumi.Input<String?>? stage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataRbacFiltered': ?dataRbacFiltered,
@@ -37,12 +28,18 @@ class DataExportDataExportStatus {
     };
   }
 
-  factory DataExportDataExportStatus.fromMap(Map<String, dynamic> map) {
-    return DataExportDataExportStatus(
-      dataRbacFiltered: (() { final guardedValue = map['dataRbacFiltered']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exportedGlobPatterns: (() { final guardedValue = map['exportedGlobPatterns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      stage: (() { final guardedValue = map['stage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataRbacFiltered: pulumi.decodeOptionalInput(
+        map['dataRbacFiltered'],
+        pulumi.decodeBool,
+      ),
+      error: pulumi.decodeOptionalInput(map['error'], pulumi.decodeString),
+      exportedGlobPatterns: pulumi.decodeOptionalInput(
+        map['exportedGlobPatterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      stage: pulumi.decodeOptionalInput(map['stage'], pulumi.decodeString),
     );
   }
 }

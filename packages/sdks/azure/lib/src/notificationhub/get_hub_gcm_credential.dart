@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetHubGcmCredential {
+class const GetHubGcmCredential({
   /// The API Key associated with the Google Cloud Messaging service.
-  final pulumi.Input<String> apiKey;
-
-  /// Creates a new [GetHubGcmCredential].
-  /// [apiKey] The API Key associated with the Google Cloud Messaging service.
-  const GetHubGcmCredential({
-    required this.apiKey,
-  });
-
+  required final pulumi.Input<String> apiKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiKey': apiKey,
-    };
+    return <String, dynamic>{'apiKey': apiKey};
   }
 
-  factory GetHubGcmCredential.fromMap(Map<String, dynamic> map) {
-    return GetHubGcmCredential(
-      apiKey: pulumi.Input.fromValue(map['apiKey'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(apiKey: pulumi.decodeInput(map['apiKey'], pulumi.decodeString));
   }
 }

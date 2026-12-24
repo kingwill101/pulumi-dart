@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connected_environment_storage_response_properties.dart';
 import 'connected_environments_storage_args.dart';
 import 'system_data_response.dart';
@@ -214,12 +215,17 @@ import 'system_data_response.dart';
 class ConnectedEnvironmentsStorage extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Storage properties
-  late final pulumi.Output<ConnectedEnvironmentStorageResponseProperties> properties;
+  late final pulumi.Output<ConnectedEnvironmentStorageResponseProperties>
+  properties;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -232,15 +238,25 @@ class ConnectedEnvironmentsStorage extends pulumi.CustomResource {
     ConnectedEnvironmentsStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:app:ConnectedEnvironmentsStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:app:ConnectedEnvironmentsStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<ConnectedEnvironmentStorageResponseProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectedEnvironmentStorageResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<ConnectedEnvironmentStorageResponseProperties>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectedEnvironmentStorageResponseProperties.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -254,9 +270,19 @@ class ConnectedEnvironmentsStorage extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<ConnectedEnvironmentStorageResponseProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectedEnvironmentStorageResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<ConnectedEnvironmentStorageResponseProperties>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectedEnvironmentStorageResponseProperties.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

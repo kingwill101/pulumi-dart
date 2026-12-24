@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_resize_request_args.dart';
 import 'region_resize_request_requested_run_duration.dart';
 import 'region_resize_request_state.dart';
@@ -716,6 +717,7 @@ import 'region_resize_request_status.dart';
 class RegionResizeRequest extends pulumi.CustomResource {
   /// The creation timestamp for this resize request in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -723,24 +725,34 @@ class RegionResizeRequest extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resize-request.
   late final pulumi.Output<String?> description;
+
   /// The reference of the regional instance group manager this ResizeRequest is a part of.
   late final pulumi.Output<String> instanceGroupManager;
+
   /// The name of this resize request. The name must be 1-63 characters long, and comply with RFC1035.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The reference of the compute region scoping this request. If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// Requested run duration for instances that will be created by this request. At the end of the run duration instances will be deleted.
   /// Structure is documented below.
-  late final pulumi.Output<RegionResizeRequestRequestedRunDuration?> requestedRunDuration;
+  late final pulumi.Output<RegionResizeRequestRequestedRunDuration?>
+  requestedRunDuration;
+
   /// The number of instances to be created by this resize request. The group's target size will be increased by this number.
   late final pulumi.Output<int> resizeBy;
+
   /// Current state of the request.
   late final pulumi.Output<String> state;
+
   /// Status of the request.
   /// Structure is documented below.
   late final pulumi.Output<List<RegionResizeRequestStatus>> statuses;
@@ -754,11 +766,11 @@ class RegionResizeRequest extends pulumi.CustomResource {
     RegionResizeRequestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionResizeRequest:RegionResizeRequest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionResizeRequest:RegionResizeRequest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -766,10 +778,24 @@ class RegionResizeRequest extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    requestedRunDuration = registerOutput<RegionResizeRequestRequestedRunDuration?>('requestedRunDuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionResizeRequestRequestedRunDuration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestedRunDuration =
+        registerOutput<RegionResizeRequestRequestedRunDuration?>(
+          'requestedRunDuration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionResizeRequestRequestedRunDuration.fromMap,
+          ),
+        );
     resizeBy = registerOutput<int>('resizeBy');
     state = registerOutput<String>('state');
-    statuses = registerOutput<List<RegionResizeRequestStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionResizeRequestStatus>(guardedValue, (value) => RegionResizeRequestStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<RegionResizeRequestStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionResizeRequestStatus.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [RegionResizeRequest] resource's state with the given [name] and [id].
@@ -791,11 +817,11 @@ class RegionResizeRequest extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionResizeRequest:RegionResizeRequest',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionResizeRequest:RegionResizeRequest',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -803,10 +829,24 @@ class RegionResizeRequest extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    requestedRunDuration = registerOutput<RegionResizeRequestRequestedRunDuration?>('requestedRunDuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionResizeRequestRequestedRunDuration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestedRunDuration =
+        registerOutput<RegionResizeRequestRequestedRunDuration?>(
+          'requestedRunDuration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionResizeRequestRequestedRunDuration.fromMap,
+          ),
+        );
     resizeBy = registerOutput<int>('resizeBy');
     this.state = registerOutput<String>('state');
-    statuses = registerOutput<List<RegionResizeRequestStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionResizeRequestStatus>(guardedValue, (value) => RegionResizeRequestStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<RegionResizeRequestStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionResizeRequestStatus.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RegionResizeRequest] resource.
@@ -822,12 +862,26 @@ class RegionResizeRequest extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    requestedRunDuration = registerOutput<RegionResizeRequestRequestedRunDuration?>('requestedRunDuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionResizeRequestRequestedRunDuration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestedRunDuration =
+        registerOutput<RegionResizeRequestRequestedRunDuration?>(
+          'requestedRunDuration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionResizeRequestRequestedRunDuration.fromMap,
+          ),
+        );
     resizeBy = registerOutput<int>('resizeBy');
     state = registerOutput<String>('state');
-    statuses = registerOutput<List<RegionResizeRequestStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionResizeRequestStatus>(guardedValue, (value) => RegionResizeRequestStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<RegionResizeRequestStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionResizeRequestStatus.fromMap),
+      ),
+    );
   }
 }

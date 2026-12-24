@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alias_args.dart';
 import 'alias_state.dart';
 
@@ -160,14 +161,19 @@ import 'alias_state.dart';
 class Alias extends pulumi.CustomResource {
   /// ARN of the key alias.
   late final pulumi.Output<String> arn;
+
   /// Display name of the alias. The name must start with the word "alias" followed by a forward slash (alias/).
   late final pulumi.Output<String> name;
+
   /// Creates a unique alias beginning with the specified prefix. The name must start with the word "alias" followed by a forward slash (alias/). Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the target key identifier.
   late final pulumi.Output<String> targetKeyArn;
+
   /// Identifier for the key for which the alias is for, can be either an ARN or key_id.
   late final pulumi.Output<String> targetKeyId;
 
@@ -175,16 +181,13 @@ class Alias extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Alias]. {@macro pulumi_kms_alias_alias_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Alias(
-    String name, {
-    AliasArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:kms/alias:Alias',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Alias(String name, {AliasArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:kms/alias:Alias',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -212,11 +215,11 @@ class Alias extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/alias:Alias',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kms/alias:Alias',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -235,7 +238,7 @@ class Alias extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     region = registerOutput<String>('region');
     targetKeyArn = registerOutput<String>('targetKeyArn');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_profile_args.dart';
 import 'security_profile_custom_intercept_profile.dart';
 import 'security_profile_custom_mirroring_profile.dart';
@@ -2154,14 +2155,19 @@ import 'security_profile_wildfire_analysis_profile.dart';
 class SecurityProfile extends pulumi.CustomResource {
   /// Time the security profile was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// The configuration for defining the Intercept Endpoint Group used to
   /// intercept traffic to third-party firewall appliances.
   /// Structure is documented below.
-  late final pulumi.Output<SecurityProfileCustomInterceptProfile?> customInterceptProfile;
+  late final pulumi.Output<SecurityProfileCustomInterceptProfile?>
+  customInterceptProfile;
+
   /// The configuration for defining the Mirroring Endpoint Group used to
   /// mirror traffic to third-party collectors.
   /// Structure is documented below.
-  late final pulumi.Output<SecurityProfileCustomMirroringProfile?> customMirroringProfile;
+  late final pulumi.Output<SecurityProfileCustomMirroringProfile?>
+  customMirroringProfile;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2169,46 +2175,63 @@ class SecurityProfile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of the security profile. The Max length is 512 characters.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// This checksum is computed by the server based on the value of other fields,
   /// and may be sent on update and delete requests to ensure the client has an up-to-date
   /// value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// A map of key/value label pairs to assign to the resource.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the security profile.
   /// The default value is `global`.
   late final pulumi.Output<String?> location;
+
   /// The name of the security profile resource.
   late final pulumi.Output<String> name;
+
   /// The name of the parent this security profile belongs to.
   /// Format: `organizations/{organization_id}` or `projects/{project_id}`.
   late final pulumi.Output<String?> parent;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Server-defined URL of this resource.
   late final pulumi.Output<String> selfLink;
+
   /// The threat prevention configuration for the security profile.
   /// Structure is documented below.
-  late final pulumi.Output<SecurityProfileThreatPreventionProfile?> threatPreventionProfile;
+  late final pulumi.Output<SecurityProfileThreatPreventionProfile?>
+  threatPreventionProfile;
+
   /// The type of security profile.
   /// Possible values are: `THREAT_PREVENTION`, `URL_FILTERING`, `CUSTOM_MIRRORING`, `CUSTOM_INTERCEPT`, `WILDFIRE_ANALYSIS`.
   late final pulumi.Output<String> type;
+
   /// Time the security profile was updated in UTC.
   late final pulumi.Output<String> updateTime;
+
   /// The url filtering configuration for the security profile.
   /// Structure is documented below.
-  late final pulumi.Output<SecurityProfileUrlFilteringProfile?> urlFilteringProfile;
+  late final pulumi.Output<SecurityProfileUrlFilteringProfile?>
+  urlFilteringProfile;
+
   /// The wildfire analysis configuration for the security profile.
   /// Structure is documented below.
-  late final pulumi.Output<SecurityProfileWildfireAnalysisProfile?> wildfireAnalysisProfile;
+  late final pulumi.Output<SecurityProfileWildfireAnalysisProfile?>
+  wildfireAnalysisProfile;
 
   /// Creates a new [SecurityProfile].
   /// [name] The Pulumi resource name.
@@ -2219,30 +2242,84 @@ class SecurityProfile extends pulumi.CustomResource {
     SecurityProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/securityProfile:SecurityProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networksecurity/securityProfile:SecurityProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
-    customInterceptProfile = registerOutput<SecurityProfileCustomInterceptProfile?>('customInterceptProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileCustomInterceptProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customMirroringProfile = registerOutput<SecurityProfileCustomMirroringProfile?>('customMirroringProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileCustomMirroringProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customInterceptProfile =
+        registerOutput<SecurityProfileCustomInterceptProfile?>(
+          'customInterceptProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileCustomInterceptProfile.fromMap,
+          ),
+        );
+    customMirroringProfile =
+        registerOutput<SecurityProfileCustomMirroringProfile?>(
+          'customMirroringProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileCustomMirroringProfile.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     selfLink = registerOutput<String>('selfLink');
-    threatPreventionProfile = registerOutput<SecurityProfileThreatPreventionProfile?>('threatPreventionProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileThreatPreventionProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    threatPreventionProfile =
+        registerOutput<SecurityProfileThreatPreventionProfile?>(
+          'threatPreventionProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileThreatPreventionProfile.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
-    urlFilteringProfile = registerOutput<SecurityProfileUrlFilteringProfile?>('urlFilteringProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileUrlFilteringProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    wildfireAnalysisProfile = registerOutput<SecurityProfileWildfireAnalysisProfile?>('wildfireAnalysisProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileWildfireAnalysisProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    urlFilteringProfile = registerOutput<SecurityProfileUrlFilteringProfile?>(
+      'urlFilteringProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityProfileUrlFilteringProfile.fromMap,
+      ),
+    );
+    wildfireAnalysisProfile =
+        registerOutput<SecurityProfileWildfireAnalysisProfile?>(
+          'wildfireAnalysisProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileWildfireAnalysisProfile.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [SecurityProfile] resource's state with the given [name] and [id].
@@ -2264,29 +2341,83 @@ class SecurityProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/securityProfile:SecurityProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networksecurity/securityProfile:SecurityProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    customInterceptProfile = registerOutput<SecurityProfileCustomInterceptProfile?>('customInterceptProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileCustomInterceptProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customMirroringProfile = registerOutput<SecurityProfileCustomMirroringProfile?>('customMirroringProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileCustomMirroringProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customInterceptProfile =
+        registerOutput<SecurityProfileCustomInterceptProfile?>(
+          'customInterceptProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileCustomInterceptProfile.fromMap,
+          ),
+        );
+    customMirroringProfile =
+        registerOutput<SecurityProfileCustomMirroringProfile?>(
+          'customMirroringProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileCustomMirroringProfile.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     selfLink = registerOutput<String>('selfLink');
-    threatPreventionProfile = registerOutput<SecurityProfileThreatPreventionProfile?>('threatPreventionProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileThreatPreventionProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    threatPreventionProfile =
+        registerOutput<SecurityProfileThreatPreventionProfile?>(
+          'threatPreventionProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileThreatPreventionProfile.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
-    urlFilteringProfile = registerOutput<SecurityProfileUrlFilteringProfile?>('urlFilteringProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileUrlFilteringProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    wildfireAnalysisProfile = registerOutput<SecurityProfileWildfireAnalysisProfile?>('wildfireAnalysisProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileWildfireAnalysisProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    urlFilteringProfile = registerOutput<SecurityProfileUrlFilteringProfile?>(
+      'urlFilteringProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityProfileUrlFilteringProfile.fromMap,
+      ),
+    );
+    wildfireAnalysisProfile =
+        registerOutput<SecurityProfileWildfireAnalysisProfile?>(
+          'wildfireAnalysisProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileWildfireAnalysisProfile.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [SecurityProfile] resource.
@@ -2296,26 +2427,80 @@ class SecurityProfile extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    customInterceptProfile = registerOutput<SecurityProfileCustomInterceptProfile?>('customInterceptProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileCustomInterceptProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customMirroringProfile = registerOutput<SecurityProfileCustomMirroringProfile?>('customMirroringProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileCustomMirroringProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customInterceptProfile =
+        registerOutput<SecurityProfileCustomInterceptProfile?>(
+          'customInterceptProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileCustomInterceptProfile.fromMap,
+          ),
+        );
+    customMirroringProfile =
+        registerOutput<SecurityProfileCustomMirroringProfile?>(
+          'customMirroringProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileCustomMirroringProfile.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     selfLink = registerOutput<String>('selfLink');
-    threatPreventionProfile = registerOutput<SecurityProfileThreatPreventionProfile?>('threatPreventionProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileThreatPreventionProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    threatPreventionProfile =
+        registerOutput<SecurityProfileThreatPreventionProfile?>(
+          'threatPreventionProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileThreatPreventionProfile.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
-    urlFilteringProfile = registerOutput<SecurityProfileUrlFilteringProfile?>('urlFilteringProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileUrlFilteringProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    wildfireAnalysisProfile = registerOutput<SecurityProfileWildfireAnalysisProfile?>('wildfireAnalysisProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityProfileWildfireAnalysisProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    urlFilteringProfile = registerOutput<SecurityProfileUrlFilteringProfile?>(
+      'urlFilteringProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityProfileUrlFilteringProfile.fromMap,
+      ),
+    );
+    wildfireAnalysisProfile =
+        registerOutput<SecurityProfileWildfireAnalysisProfile?>(
+          'wildfireAnalysisProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityProfileWildfireAnalysisProfile.fromMap,
+          ),
+        );
   }
 }

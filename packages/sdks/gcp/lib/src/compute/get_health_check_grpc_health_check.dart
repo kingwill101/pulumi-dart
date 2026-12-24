@@ -2,20 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetHealthCheckGrpcHealthCheck {
+class const GetHealthCheckGrpcHealthCheck({
   /// The gRPC service name for the health check.
   /// The value of grpcServiceName has the following meanings by convention:
   /// - Empty serviceName means the overall status of all services at the backend.
   /// - Non-empty serviceName means the health of that gRPC service, as defined by the owner of the service.
   /// The grpcServiceName can only be ASCII.
-  final pulumi.Input<String> grpcServiceName;
+  required final pulumi.Input<String> grpcServiceName,
+
   /// The port number for the health check request.
   /// Must be specified if portName and portSpecification are not set
   /// or if portSpecification is USE_FIXED_PORT. Valid values are 1 through 65535.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Port name as defined in InstanceGroup#NamedPort#name. If both port and
   /// portName are defined, port takes precedence.
-  final pulumi.Input<String> portName;
+  required final pulumi.Input<String> portName,
+
   /// Specifies how port is selected for health checking, can be one of the
   /// following values:
   ///
@@ -30,20 +33,8 @@ class GetHealthCheckGrpcHealthCheck {
   ///
   /// If not specified, gRPC health check follows behavior specified in 'port' and
   /// 'portName' fields. Possible values: ["USE_FIXED_PORT", "USE_NAMED_PORT", "USE_SERVING_PORT"]
-  final pulumi.Input<String> portSpecification;
-
-  /// Creates a new [GetHealthCheckGrpcHealthCheck].
-  /// [grpcServiceName] The gRPC service name for the health check.
-  /// [port] The port number for the health check request.
-  /// [portName] Port name as defined in InstanceGroup#NamedPort#name. If both port and
-  /// [portSpecification] Specifies how port is selected for health checking, can be one of the
-  const GetHealthCheckGrpcHealthCheck({
-    required this.grpcServiceName,
-    required this.port,
-    required this.portName,
-    required this.portSpecification,
-  });
-
+  required final pulumi.Input<String> portSpecification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grpcServiceName': grpcServiceName,
@@ -53,12 +44,18 @@ class GetHealthCheckGrpcHealthCheck {
     };
   }
 
-  factory GetHealthCheckGrpcHealthCheck.fromMap(Map<String, dynamic> map) {
-    return GetHealthCheckGrpcHealthCheck(
-      grpcServiceName: pulumi.Input.fromValue(map['grpcServiceName'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      portName: pulumi.Input.fromValue(map['portName'] as String),
-      portSpecification: pulumi.Input.fromValue(map['portSpecification'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grpcServiceName: pulumi.decodeInput(
+        map['grpcServiceName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      portName: pulumi.decodeInput(map['portName'], pulumi.decodeString),
+      portSpecification: pulumi.decodeInput(
+        map['portSpecification'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutonomousDatabaseSourceConfigurationCrossRegionDataGuard {
+class const AutonomousDatabaseSourceConfigurationCrossRegionDataGuard({
   /// ARN of the source Autonomous Database.
-  final pulumi.Input<String> sourceAutonomousDatabaseArn;
-
-  /// Creates a new [AutonomousDatabaseSourceConfigurationCrossRegionDataGuard].
-  /// [sourceAutonomousDatabaseArn] ARN of the source Autonomous Database.
-  const AutonomousDatabaseSourceConfigurationCrossRegionDataGuard({
-    required this.sourceAutonomousDatabaseArn,
-  });
-
+  required final pulumi.Input<String> sourceAutonomousDatabaseArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceAutonomousDatabaseArn': sourceAutonomousDatabaseArn,
     };
   }
 
-  factory AutonomousDatabaseSourceConfigurationCrossRegionDataGuard.fromMap(Map<String, dynamic> map) {
-    return AutonomousDatabaseSourceConfigurationCrossRegionDataGuard(
-      sourceAutonomousDatabaseArn: pulumi.Input.fromValue(map['sourceAutonomousDatabaseArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceAutonomousDatabaseArn: pulumi.decodeInput(
+        map['sourceAutonomousDatabaseArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

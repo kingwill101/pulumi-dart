@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'folder_args.dart';
 import 'folder_state.dart';
 
@@ -313,6 +314,7 @@ class Folder extends pulumi.CustomResource {
   /// Optional. The containing Folder resource name.
   /// Format: `projects/*/locations/*/folders/*` or `projects/*/locations/*/teamFolders/*`.
   late final pulumi.Output<String?> containingFolder;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -320,15 +322,20 @@ class Folder extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Required. The Folder's user-friendly name.
   late final pulumi.Output<String> displayName;
+
   /// The unique identifier for the Folder.
   late final pulumi.Output<String> folderId;
+
   /// The Folder's name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the region
   late final pulumi.Output<String> region;
 
@@ -336,16 +343,13 @@ class Folder extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Folder]. {@macro pulumi_dataform_folder_folder_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Folder(
-    String name, {
-    FolderArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:dataform/folder:Folder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Folder(String name, {FolderArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:dataform/folder:Folder',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     containingFolder = registerOutput<String?>('containingFolder');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -374,11 +378,11 @@ class Folder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/folder:Folder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataform/folder:Folder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containingFolder = registerOutput<String?>('containingFolder');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -401,7 +405,7 @@ class Folder extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     folderId = registerOutput<String>('folderId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
   }

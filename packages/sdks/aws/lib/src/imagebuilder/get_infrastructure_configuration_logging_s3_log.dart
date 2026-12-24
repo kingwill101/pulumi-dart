@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInfrastructureConfigurationLoggingS3Log {
+class const GetInfrastructureConfigurationLoggingS3Log({
   /// Name of the S3 Bucket for logging.
-  final pulumi.Input<String> s3BucketName;
+  required final pulumi.Input<String> s3BucketName,
+
   /// Key prefix for S3 Bucket logging.
-  final pulumi.Input<String> s3KeyPrefix;
-
-  /// Creates a new [GetInfrastructureConfigurationLoggingS3Log].
-  /// [s3BucketName] Name of the S3 Bucket for logging.
-  /// [s3KeyPrefix] Key prefix for S3 Bucket logging.
-  const GetInfrastructureConfigurationLoggingS3Log({
-    required this.s3BucketName,
-    required this.s3KeyPrefix,
-  });
-
+  required final pulumi.Input<String> s3KeyPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       's3BucketName': s3BucketName,
@@ -23,10 +16,13 @@ class GetInfrastructureConfigurationLoggingS3Log {
     };
   }
 
-  factory GetInfrastructureConfigurationLoggingS3Log.fromMap(Map<String, dynamic> map) {
-    return GetInfrastructureConfigurationLoggingS3Log(
-      s3BucketName: pulumi.Input.fromValue(map['s3BucketName'] as String),
-      s3KeyPrefix: pulumi.Input.fromValue(map['s3KeyPrefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      s3BucketName: pulumi.decodeInput(
+        map['s3BucketName'],
+        pulumi.decodeString,
+      ),
+      s3KeyPrefix: pulumi.decodeInput(map['s3KeyPrefix'], pulumi.decodeString),
     );
   }
 }

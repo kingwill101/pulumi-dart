@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLicense.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcompute_get_license_args_doc}
-class GetLicenseArgs {
+class const GetLicenseArgs({
   /// The name of the license.
-  final pulumi.Input<String> licenseName;
+  required final pulumi.Input<String> licenseName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLicenseArgs].
-  /// [licenseName] The name of the license.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLicenseArgs({
-    required this.licenseName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'licenseName': licenseName,
@@ -27,10 +20,13 @@ class GetLicenseArgs {
     };
   }
 
-  factory GetLicenseArgs.fromMap(Map<String, dynamic> map) {
-    return GetLicenseArgs(
-      licenseName: pulumi.Input.fromValue(map['licenseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseName: pulumi.decodeInput(map['licenseName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

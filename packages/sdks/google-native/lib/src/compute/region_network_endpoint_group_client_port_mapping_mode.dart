@@ -1,20 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Only valid when networkEndpointType is "GCE_VM_IP_PORT" and the NEG is regional.
-enum RegionNetworkEndpointGroupClientPortMappingMode implements pulumi.PulumiEnum<String> {
+enum RegionNetworkEndpointGroupClientPortMappingMode(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   clientPortPerEndpoint("CLIENT_PORT_PER_ENDPOINT"),
   portMappingDisabled("PORT_MAPPING_DISABLED");
 
-  const RegionNetworkEndpointGroupClientPortMappingMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegionNetworkEndpointGroupClientPortMappingMode fromValue(String value) {
-    for (final item in RegionNetworkEndpointGroupClientPortMappingMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegionNetworkEndpointGroupClientPortMappingMode value: $value');
-  }
+  static RegionNetworkEndpointGroupClientPortMappingMode fromValue(
+    String value,
+  ) => switch (value) {
+    "CLIENT_PORT_PER_ENDPOINT" => .clientPortPerEndpoint,
+    "PORT_MAPPING_DISABLED" => .portMappingDisabled,
+    _ => throw ArgumentError(
+      'Unknown RegionNetworkEndpointGroupClientPortMappingMode value: $value',
+    ),
+  };
 }

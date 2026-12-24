@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpokeReason {
+class const SpokeReason({
   /// The code associated with this reason.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Human-readable details about this reason.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Additional information provided by the user in the RejectSpoke call.
-  final pulumi.Input<String?>? userDetails;
-
-  /// Creates a new [SpokeReason].
-  /// [code] The code associated with this reason.
-  /// [message] Human-readable details about this reason.
-  /// [userDetails] Additional information provided by the user in the RejectSpoke call.
-  const SpokeReason({
-    this.code,
-    this.message,
-    this.userDetails,
-  });
-
+  final pulumi.Input<String?>? userDetails,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
@@ -28,11 +20,14 @@ class SpokeReason {
     };
   }
 
-  factory SpokeReason.fromMap(Map<String, dynamic> map) {
-    return SpokeReason(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userDetails: (() { final guardedValue = map['userDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      userDetails: pulumi.decodeOptionalInput(
+        map['userDetails'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

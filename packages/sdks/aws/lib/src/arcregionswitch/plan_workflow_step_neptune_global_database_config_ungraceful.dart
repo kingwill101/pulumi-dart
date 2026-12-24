@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepNeptuneGlobalDatabaseConfigUngraceful {
-  final pulumi.Input<String> ungraceful;
-
-  /// Creates a new [PlanWorkflowStepNeptuneGlobalDatabaseConfigUngraceful].
-  /// [ungraceful] Required.
-  const PlanWorkflowStepNeptuneGlobalDatabaseConfigUngraceful({
-    required this.ungraceful,
-  });
-
+class const PlanWorkflowStepNeptuneGlobalDatabaseConfigUngraceful({
+  required final pulumi.Input<String> ungraceful,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ungraceful': ungraceful,
-    };
+    return <String, dynamic>{'ungraceful': ungraceful};
   }
 
-  factory PlanWorkflowStepNeptuneGlobalDatabaseConfigUngraceful.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepNeptuneGlobalDatabaseConfigUngraceful(
-      ungraceful: pulumi.Input.fromValue(map['ungraceful'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ungraceful: pulumi.decodeInput(map['ungraceful'], pulumi.decodeString),
     );
   }
 }

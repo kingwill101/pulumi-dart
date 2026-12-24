@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateLinkAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_private_link_association_args_doc}
-class GetPrivateLinkAssociationArgs {
+class const GetPrivateLinkAssociationArgs({
   /// The management group ID.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// The ID of the PLA
-  final pulumi.Input<String> plaId;
-
-  /// Creates a new [GetPrivateLinkAssociationArgs].
-  /// [groupId] The management group ID.
-  /// [plaId] The ID of the PLA
-  const GetPrivateLinkAssociationArgs({
-    required this.groupId,
-    required this.plaId,
-  });
-
+  required final pulumi.Input<String> plaId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-      'plaId': plaId,
-    };
+    return <String, dynamic>{'groupId': groupId, 'plaId': plaId};
   }
 
-  factory GetPrivateLinkAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkAssociationArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      plaId: pulumi.Input.fromValue(map['plaId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      plaId: pulumi.decodeInput(map['plaId'], pulumi.decodeString),
     );
   }
 }

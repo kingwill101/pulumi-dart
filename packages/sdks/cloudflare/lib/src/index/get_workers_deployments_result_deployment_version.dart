@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkersDeploymentsResultDeploymentVersion {
+class const GetWorkersDeploymentsResultDeploymentVersion({
   /// Percentage of traffic served by this version.
-  final pulumi.Input<double> percentage;
+  required final pulumi.Input<double> percentage,
+
   /// Identifier of the Worker Version.
-  final pulumi.Input<String> versionId;
-
-  /// Creates a new [GetWorkersDeploymentsResultDeploymentVersion].
-  /// [percentage] Percentage of traffic served by this version.
-  /// [versionId] Identifier of the Worker Version.
-  const GetWorkersDeploymentsResultDeploymentVersion({
-    required this.percentage,
-    required this.versionId,
-  });
-
+  required final pulumi.Input<String> versionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'percentage': percentage,
-      'versionId': versionId,
-    };
+    return <String, dynamic>{'percentage': percentage, 'versionId': versionId};
   }
 
-  factory GetWorkersDeploymentsResultDeploymentVersion.fromMap(Map<String, dynamic> map) {
-    return GetWorkersDeploymentsResultDeploymentVersion(
-      percentage: pulumi.Input.fromValue((map['percentage'] as num).toDouble()),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      percentage: pulumi.decodeInput(map['percentage'], pulumi.decodeNumber),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
     );
   }
 }

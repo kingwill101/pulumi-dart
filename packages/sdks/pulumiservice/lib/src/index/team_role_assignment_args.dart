@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TeamRoleAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_index_team_role_assignment_args_doc}
-class TeamRoleAssignmentArgs {
+class const TeamRoleAssignmentArgs({
   /// The Pulumi Cloud organization name.
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// The ID of the custom role to assign.
-  final pulumi.Input<String> roleId;
+  required final pulumi.Input<String> roleId,
+
   /// The team name.
-  final pulumi.Input<String> teamName;
-
-  /// Creates a new [TeamRoleAssignmentArgs].
-  /// [organizationName] The Pulumi Cloud organization name.
-  /// [roleId] The ID of the custom role to assign.
-  /// [teamName] The team name.
-  const TeamRoleAssignmentArgs({
-    required this.organizationName,
-    required this.roleId,
-    required this.teamName,
-  });
-
+  required final pulumi.Input<String> teamName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationName': organizationName,
@@ -32,11 +24,14 @@ class TeamRoleAssignmentArgs {
     };
   }
 
-  factory TeamRoleAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return TeamRoleAssignmentArgs(
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
-      teamName: pulumi.Input.fromValue(map['teamName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
+      teamName: pulumi.decodeInput(map['teamName'], pulumi.decodeString),
     );
   }
 }

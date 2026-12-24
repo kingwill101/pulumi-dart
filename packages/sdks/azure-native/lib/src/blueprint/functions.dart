@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_assignment_args.dart';
 import 'get_assignment_result.dart';
 import 'get_blueprint_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetAssignmentResult> getAssignmentOutput(
   GetAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:blueprint:getAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:blueprint:getAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssignmentResult.fromMap);
 }
 
 /// Get a blueprint definition.
@@ -63,11 +66,13 @@ pulumi.Output<GetBlueprintResult> getBlueprintOutput(
   GetBlueprintArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:blueprint:getBlueprint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlueprintResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:blueprint:getBlueprint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlueprintResult.fromMap);
 }
 
 /// Get a blueprint artifact.
@@ -88,15 +93,18 @@ Future<GetPolicyAssignmentArtifactResult> getPolicyAssignmentArtifact(
   return GetPolicyAssignmentArtifactResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicyAssignmentArtifactResult> getPolicyAssignmentArtifactOutput(
+pulumi.Output<GetPolicyAssignmentArtifactResult>
+getPolicyAssignmentArtifactOutput(
   GetPolicyAssignmentArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:blueprint:getPolicyAssignmentArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyAssignmentArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:blueprint:getPolicyAssignmentArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyAssignmentArtifactResult.fromMap);
 }
 
 /// Get a published version of a blueprint definition.
@@ -121,11 +129,13 @@ pulumi.Output<GetPublishedBlueprintResult> getPublishedBlueprintOutput(
   GetPublishedBlueprintArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:blueprint:getPublishedBlueprint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublishedBlueprintResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:blueprint:getPublishedBlueprint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublishedBlueprintResult.fromMap);
 }
 
 /// Get a blueprint artifact.
@@ -150,11 +160,13 @@ pulumi.Output<GetRoleAssignmentArtifactResult> getRoleAssignmentArtifactOutput(
   GetRoleAssignmentArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:blueprint:getRoleAssignmentArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleAssignmentArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:blueprint:getRoleAssignmentArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleAssignmentArtifactResult.fromMap);
 }
 
 /// Get a blueprint artifact.
@@ -179,9 +191,11 @@ pulumi.Output<GetTemplateArtifactResult> getTemplateArtifactOutput(
   GetTemplateArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:blueprint:getTemplateArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTemplateArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:blueprint:getTemplateArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTemplateArtifactResult.fromMap);
 }

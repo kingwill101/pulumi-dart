@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Read-only endpoint of the failover group instance.
-class InstanceFailoverGroupReadOnlyEndpoint {
+class const InstanceFailoverGroupReadOnlyEndpoint({
   /// Failover policy of the read-only endpoint for the failover group.
-  final pulumi.Input<dynamic>? failoverPolicy;
-
-  /// Creates a new [InstanceFailoverGroupReadOnlyEndpoint].
-  /// [failoverPolicy] Failover policy of the read-only endpoint for the failover group.
-  const InstanceFailoverGroupReadOnlyEndpoint({
-    this.failoverPolicy,
-  });
-
+  final pulumi.Input<dynamic>? failoverPolicy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'failoverPolicy': ?failoverPolicy,
-    };
+    return <String, dynamic>{'failoverPolicy': ?failoverPolicy};
   }
 
-  factory InstanceFailoverGroupReadOnlyEndpoint.fromMap(Map<String, dynamic> map) {
-    return InstanceFailoverGroupReadOnlyEndpoint(
-      failoverPolicy: (() { final guardedValue = map['failoverPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failoverPolicy: pulumi.decodeOptionalInput(
+        map['failoverPolicy'],
+        (value) => value,
+      ),
     );
   }
 }

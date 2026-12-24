@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayPoliciesResultExpiration {
+class const GetZeroTrustGatewayPoliciesResultExpiration({
   /// Defines the default duration a policy active in minutes. Must set in order to use the `resetExpiration` endpoint on this rule.
-  final pulumi.Input<int> duration;
+  required final pulumi.Input<int> duration,
+
   /// Indicates whether the policy is expired.
-  final pulumi.Input<bool> expired;
+  required final pulumi.Input<bool> expired,
+
   /// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
-  final pulumi.Input<String> expiresAt;
-
-  /// Creates a new [GetZeroTrustGatewayPoliciesResultExpiration].
-  /// [duration] Defines the default duration a policy active in minutes. Must set in order to use the `resetExpiration` endpoint on this rule.
-  /// [expired] Indicates whether the policy is expired.
-  /// [expiresAt] Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
-  const GetZeroTrustGatewayPoliciesResultExpiration({
-    required this.duration,
-    required this.expired,
-    required this.expiresAt,
-  });
-
+  required final pulumi.Input<String> expiresAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'duration': duration,
@@ -28,11 +20,11 @@ class GetZeroTrustGatewayPoliciesResultExpiration {
     };
   }
 
-  factory GetZeroTrustGatewayPoliciesResultExpiration.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayPoliciesResultExpiration(
-      duration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['duration'])),
-      expired: pulumi.Input.fromValue(map['expired'] as bool),
-      expiresAt: pulumi.Input.fromValue(map['expiresAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeInt),
+      expired: pulumi.decodeInput(map['expired'], pulumi.decodeBool),
+      expiresAt: pulumi.decodeInput(map['expiresAt'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For display only. Metadata associated with a VPC connector.
-class VpcConnectorInfoResponse {
+class const VpcConnectorInfoResponse({
   /// Name of a VPC connector.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Location in which the VPC connector is deployed.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// URI of a VPC connector.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [VpcConnectorInfoResponse].
-  /// [displayName] Name of a VPC connector.
-  /// [location] Location in which the VPC connector is deployed.
-  /// [uri] URI of a VPC connector.
-  const VpcConnectorInfoResponse({
-    required this.displayName,
-    required this.location,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -29,11 +21,11 @@ class VpcConnectorInfoResponse {
     };
   }
 
-  factory VpcConnectorInfoResponse.fromMap(Map<String, dynamic> map) {
-    return VpcConnectorInfoResponse(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

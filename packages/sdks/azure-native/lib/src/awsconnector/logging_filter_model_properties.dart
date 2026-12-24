@@ -1,34 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'filter.dart';
 
 /// Definition of LoggingFilterModelProperties
-class LoggingFilterModelProperties {
+class const LoggingFilterModelProperties({
   /// Default handling for logs that don't match any of the specified filtering conditions.
-  final pulumi.Input<dynamic>? defaultBehavior;
+  final pulumi.Input<dynamic>? defaultBehavior,
+
   /// The filters that you want to apply to the logs.
-  final pulumi.Input<List<Filter>?>? filters;
-
-  /// Creates a new [LoggingFilterModelProperties].
-  /// [defaultBehavior] Default handling for logs that don't match any of the specified filtering conditions.
-  /// [filters] The filters that you want to apply to the logs.
-  const LoggingFilterModelProperties({
-    this.defaultBehavior,
-    this.filters,
-  });
-
+  final pulumi.Input<List<Filter>?>? filters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultBehavior': ?defaultBehavior,
-      'filters': ?pulumi.Input.mapOptionalInputValue<List<Filter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<Filter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Filter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) => pulumi.Input.encodeList<Filter, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
     };
   }
 
-  factory LoggingFilterModelProperties.fromMap(Map<String, dynamic> map) {
-    return LoggingFilterModelProperties(
-      defaultBehavior: (() { final guardedValue = map['defaultBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Filter>(guardedValue, (value) => Filter.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultBehavior: pulumi.decodeOptionalInput(
+        map['defaultBehavior'],
+        (value) => value,
+      ),
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, Filter.fromMap),
+      ),
     );
   }
 }

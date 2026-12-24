@@ -1,49 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_channel_v1_cloud_identity_info_response.dart';
 
 /// Result data returned by getChannelPartnerLink.
-class GetChannelPartnerLinkResult {
+class const GetChannelPartnerLinkResult({
   /// Cloud Identity info of the channel partner (IR).
-  final GoogleCloudChannelV1CloudIdentityInfoResponse? channelPartnerCloudIdentityInfo;
+  final GoogleCloudChannelV1CloudIdentityInfoResponse?
+  channelPartnerCloudIdentityInfo,
+
   /// Timestamp of when the channel partner link is created.
-  final String? createTime;
+  final String? createTime,
+
   /// URI of the web page where partner accepts the link invitation.
-  final String? inviteLinkUri;
+  final String? inviteLinkUri,
+
   /// State of the channel partner link.
-  final String? linkState;
+  final String? linkState,
+
   /// Resource name for the channel partner link, in the format accounts/{account_id}/channelPartnerLinks/{id}.
-  final String? name;
+  final String? name,
+
   /// Public identifier that a customer must use to generate a transfer token to move to this distributor-reseller combination.
-  final String? publicId;
+  final String? publicId,
+
   /// Cloud Identity ID of the linked reseller.
-  final String? resellerCloudIdentityId;
+  final String? resellerCloudIdentityId,
+
   /// Timestamp of when the channel partner link is updated.
-  final String? updateTime;
-
-  /// Creates a new [GetChannelPartnerLinkResult].
-  /// [channelPartnerCloudIdentityInfo] Cloud Identity info of the channel partner (IR).
-  /// [createTime] Timestamp of when the channel partner link is created.
-  /// [inviteLinkUri] URI of the web page where partner accepts the link invitation.
-  /// [linkState] State of the channel partner link.
-  /// [name] Resource name for the channel partner link, in the format accounts/{account_id}/channelPartnerLinks/{id}.
-  /// [publicId] Public identifier that a customer must use to generate a transfer token to move to this distributor-reseller combination.
-  /// [resellerCloudIdentityId] Cloud Identity ID of the linked reseller.
-  /// [updateTime] Timestamp of when the channel partner link is updated.
-  const GetChannelPartnerLinkResult({
-    this.channelPartnerCloudIdentityInfo,
-    this.createTime,
-    this.inviteLinkUri,
-    this.linkState,
-    this.name,
-    this.publicId,
-    this.resellerCloudIdentityId,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'channelPartnerCloudIdentityInfo': ?channelPartnerCloudIdentityInfo?.toMap(),
+      'channelPartnerCloudIdentityInfo': ?channelPartnerCloudIdentityInfo
+          ?.toMap(),
       'createTime': ?createTime,
       'inviteLinkUri': ?inviteLinkUri,
       'linkState': ?linkState,
@@ -54,16 +45,25 @@ class GetChannelPartnerLinkResult {
     };
   }
 
-  factory GetChannelPartnerLinkResult.fromMap(Map<String, dynamic> map) {
-    return GetChannelPartnerLinkResult(
-      channelPartnerCloudIdentityInfo: (() { final guardedValue = map['channelPartnerCloudIdentityInfo']; if (guardedValue == null) return null; return GoogleCloudChannelV1CloudIdentityInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      inviteLinkUri: (() { final guardedValue = map['inviteLinkUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      linkState: (() { final guardedValue = map['linkState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicId: (() { final guardedValue = map['publicId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resellerCloudIdentityId: (() { final guardedValue = map['resellerCloudIdentityId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelPartnerCloudIdentityInfo: pulumi.decodeNullableObject(
+        map['channelPartnerCloudIdentityInfo'],
+        GoogleCloudChannelV1CloudIdentityInfoResponse.fromMap,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      inviteLinkUri: pulumi.decodeOptional(
+        map['inviteLinkUri'],
+        pulumi.decodeString,
+      ),
+      linkState: pulumi.decodeOptional(map['linkState'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publicId: pulumi.decodeOptional(map['publicId'], pulumi.decodeString),
+      resellerCloudIdentityId: pulumi.decodeOptional(
+        map['resellerCloudIdentityId'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

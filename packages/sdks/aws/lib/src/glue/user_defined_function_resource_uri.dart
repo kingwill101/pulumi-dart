@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserDefinedFunctionResourceUri {
+class const UserDefinedFunctionResourceUri({
   /// Type of the resource. can be one of `JAR`, `FILE`, and `ARCHIVE`.
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// URI for accessing the resource.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [UserDefinedFunctionResourceUri].
-  /// [resourceType] Type of the resource. can be one of `JAR`, `FILE`, and `ARCHIVE`.
-  /// [uri] URI for accessing the resource.
-  const UserDefinedFunctionResourceUri({
-    required this.resourceType,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceType': resourceType,
-      'uri': uri,
-    };
+    return <String, dynamic>{'resourceType': resourceType, 'uri': uri};
   }
 
-  factory UserDefinedFunctionResourceUri.fromMap(Map<String, dynamic> map) {
-    return UserDefinedFunctionResourceUri(
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -7,18 +7,10 @@ import 'my_enum.dart';
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_index_resource_args_doc}
-class ResourceArgs {
-  final pulumi.Input<MyEnum> theEnum;
-  final pulumi.Input<String> theString;
-
-  /// Creates a new [ResourceArgs].
-  /// [theEnum] Required.
-  /// [theString] Required.
-  const ResourceArgs({
-    required this.theEnum,
-    required this.theString,
-  });
-
+class const ResourceArgs({
+  required final pulumi.Input<MyEnum> theEnum,
+  required final pulumi.Input<String> theString,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'theEnum': pulumi.Input.mapInputValue<MyEnum, String>(theEnum, (value) => value.wireValue),
@@ -26,10 +18,10 @@ class ResourceArgs {
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      theEnum: pulumi.Input.fromValue(MyEnum.fromValue(map['theEnum']! as String)),
-      theString: pulumi.Input.fromValue(map['theString'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      theEnum: pulumi.decodeEnumInput(map['theEnum'], MyEnum.fromValue),
+      theString: pulumi.decodeInput(map['theString'], pulumi.decodeString),
     );
   }
 }

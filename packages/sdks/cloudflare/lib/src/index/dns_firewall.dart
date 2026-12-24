@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_firewall_args.dart';
 import 'dns_firewall_attack_mitigation.dart';
 import 'dns_firewall_state.dart';
@@ -245,20 +246,26 @@ import 'dns_firewall_state.dart';
 class DnsFirewall extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Attack mitigation settings
   late final pulumi.Output<DnsFirewallAttackMitigation> attackMitigation;
+
   /// Whether to refuse to answer queries for the ANY type
   late final pulumi.Output<bool?> deprecateAnyRequests;
+
   /// Number of IPv4 addresses to assign to the DNS Firewall cluster. Only used during cluster creation and cannot be changed later.
   late final pulumi.Output<int> dnsFirewallIpCount;
   late final pulumi.Output<List<String>> dnsFirewallIps;
+
   /// Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
   late final pulumi.Output<bool?> ecsFallback;
+
   /// By default, Cloudflare attempts to cache responses for as long as
   /// indicated by the TTL received from upstream nameservers. This setting
   /// sets an upper bound on this duration. For caching purposes, higher TTLs
   /// will be decreased to the maximum value defined by this setting.
   late final pulumi.Output<double> maximumCacheTtl;
+
   /// By default, Cloudflare attempts to cache responses for as long as
   /// indicated by the TTL received from upstream nameservers. This setting
   /// sets a lower bound on this duration. For caching purposes, lower TTLs
@@ -273,10 +280,13 @@ class DnsFirewall extends pulumi.CustomResource {
   /// responses may be removed earlier for capacity or other operational
   /// reasons.
   late final pulumi.Output<double> minimumCacheTtl;
+
   /// Last modification of DNS Firewall cluster
   late final pulumi.Output<String> modifiedOn;
+
   /// DNS Firewall cluster name
   late final pulumi.Output<String> name;
+
   /// This setting controls how long DNS Firewall should cache negative
   /// responses (e.g., NXDOMAIN) from the upstream servers.
   ///
@@ -284,8 +294,10 @@ class DnsFirewall extends pulumi.CustomResource {
   /// Cloudflare returns to clients. Cloudflare will always forward the TTL
   /// value received from upstream nameservers.
   late final pulumi.Output<double?> negativeCacheTtl;
+
   /// Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
   late final pulumi.Output<double?> ratelimit;
+
   /// Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
   late final pulumi.Output<double> retries;
   late final pulumi.Output<List<String>> upstreamIps;
@@ -299,16 +311,26 @@ class DnsFirewall extends pulumi.CustomResource {
     DnsFirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsFirewall:DnsFirewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dnsFirewall:DnsFirewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    attackMitigation = registerOutput<DnsFirewallAttackMitigation>('attackMitigation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsFirewallAttackMitigation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attackMitigation = registerOutput<DnsFirewallAttackMitigation>(
+      'attackMitigation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DnsFirewallAttackMitigation.fromMap),
+    );
     deprecateAnyRequests = registerOutput<bool?>('deprecateAnyRequests');
     dnsFirewallIpCount = registerOutput<int>('dnsFirewallIpCount');
-    dnsFirewallIps = registerOutput<List<String>>('dnsFirewallIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsFirewallIps = registerOutput<List<String>>(
+      'dnsFirewallIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ecsFallback = registerOutput<bool?>('ecsFallback');
     maximumCacheTtl = registerOutput<double>('maximumCacheTtl');
     minimumCacheTtl = registerOutput<double>('minimumCacheTtl');
@@ -317,7 +339,13 @@ class DnsFirewall extends pulumi.CustomResource {
     negativeCacheTtl = registerOutput<double?>('negativeCacheTtl');
     ratelimit = registerOutput<double?>('ratelimit');
     retries = registerOutput<double>('retries');
-    upstreamIps = registerOutput<List<String>>('upstreamIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    upstreamIps = registerOutput<List<String>>(
+      'upstreamIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DnsFirewall] resource's state with the given [name] and [id].
@@ -339,16 +367,26 @@ class DnsFirewall extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsFirewall:DnsFirewall',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dnsFirewall:DnsFirewall',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    attackMitigation = registerOutput<DnsFirewallAttackMitigation>('attackMitigation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsFirewallAttackMitigation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attackMitigation = registerOutput<DnsFirewallAttackMitigation>(
+      'attackMitigation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DnsFirewallAttackMitigation.fromMap),
+    );
     deprecateAnyRequests = registerOutput<bool?>('deprecateAnyRequests');
     dnsFirewallIpCount = registerOutput<int>('dnsFirewallIpCount');
-    dnsFirewallIps = registerOutput<List<String>>('dnsFirewallIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsFirewallIps = registerOutput<List<String>>(
+      'dnsFirewallIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ecsFallback = registerOutput<bool?>('ecsFallback');
     maximumCacheTtl = registerOutput<double>('maximumCacheTtl');
     minimumCacheTtl = registerOutput<double>('minimumCacheTtl');
@@ -357,7 +395,13 @@ class DnsFirewall extends pulumi.CustomResource {
     negativeCacheTtl = registerOutput<double?>('negativeCacheTtl');
     ratelimit = registerOutput<double?>('ratelimit');
     retries = registerOutput<double>('retries');
-    upstreamIps = registerOutput<List<String>>('upstreamIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    upstreamIps = registerOutput<List<String>>(
+      'upstreamIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DnsFirewall] resource.
@@ -370,18 +414,34 @@ class DnsFirewall extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    attackMitigation = registerOutput<DnsFirewallAttackMitigation>('attackMitigation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsFirewallAttackMitigation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attackMitigation = registerOutput<DnsFirewallAttackMitigation>(
+      'attackMitigation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DnsFirewallAttackMitigation.fromMap),
+    );
     deprecateAnyRequests = registerOutput<bool?>('deprecateAnyRequests');
     dnsFirewallIpCount = registerOutput<int>('dnsFirewallIpCount');
-    dnsFirewallIps = registerOutput<List<String>>('dnsFirewallIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsFirewallIps = registerOutput<List<String>>(
+      'dnsFirewallIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ecsFallback = registerOutput<bool?>('ecsFallback');
     maximumCacheTtl = registerOutput<double>('maximumCacheTtl');
     minimumCacheTtl = registerOutput<double>('minimumCacheTtl');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     negativeCacheTtl = registerOutput<double?>('negativeCacheTtl');
     ratelimit = registerOutput<double?>('ratelimit');
     retries = registerOutput<double>('retries');
-    upstreamIps = registerOutput<List<String>>('upstreamIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    upstreamIps = registerOutput<List<String>>(
+      'upstreamIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

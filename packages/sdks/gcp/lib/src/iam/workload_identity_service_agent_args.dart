@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkloadIdentityServiceAgent.
 /// {@endtemplate}
 /// {@macro pulumi_iam_workload_identity_service_agent_workload_identity_service_agent_args_doc}
-class WorkloadIdentityServiceAgentArgs {
+class const WorkloadIdentityServiceAgentArgs({
   /// The parent resource path.
-  final pulumi.Input<String> parent;
-
-  /// Creates a new [WorkloadIdentityServiceAgentArgs].
-  /// [parent] The parent resource path.
-  const WorkloadIdentityServiceAgentArgs({
-    required this.parent,
-  });
-
+  required final pulumi.Input<String> parent,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parent': parent,
-    };
+    return <String, dynamic>{'parent': parent};
   }
 
-  factory WorkloadIdentityServiceAgentArgs.fromMap(Map<String, dynamic> map) {
-    return WorkloadIdentityServiceAgentArgs(
-      parent: pulumi.Input.fromValue(map['parent'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(parent: pulumi.decodeInput(map['parent'], pulumi.decodeString));
   }
 }

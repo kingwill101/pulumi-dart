@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HTTP Proxy configuration for the VM.
-class HttpProxyConfigurationResponse {
+class const HttpProxyConfigurationResponse({
   /// Gets or sets httpsProxy url.
-  final pulumi.Input<String?>? httpsProxy;
-
-  /// Creates a new [HttpProxyConfigurationResponse].
-  /// [httpsProxy] Gets or sets httpsProxy url.
-  const HttpProxyConfigurationResponse({
-    this.httpsProxy,
-  });
-
+  final pulumi.Input<String?>? httpsProxy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'httpsProxy': ?httpsProxy,
-    };
+    return <String, dynamic>{'httpsProxy': ?httpsProxy};
   }
 
-  factory HttpProxyConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return HttpProxyConfigurationResponse(
-      httpsProxy: (() { final guardedValue = map['httpsProxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpsProxy: pulumi.decodeOptionalInput(
+        map['httpsProxy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

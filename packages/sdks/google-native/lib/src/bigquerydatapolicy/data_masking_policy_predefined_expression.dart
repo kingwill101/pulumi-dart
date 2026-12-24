@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A predefined masking expression.
-enum DataMaskingPolicyPredefinedExpression implements pulumi.PulumiEnum<String> {
+enum DataMaskingPolicyPredefinedExpression(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   predefinedExpressionUnspecified("PREDEFINED_EXPRESSION_UNSPECIFIED"),
   sha256("SHA256"),
   alwaysNull("ALWAYS_NULL"),
@@ -11,16 +12,18 @@ enum DataMaskingPolicyPredefinedExpression implements pulumi.PulumiEnum<String> 
   emailMask("EMAIL_MASK"),
   dateYearMask("DATE_YEAR_MASK");
 
-  const DataMaskingPolicyPredefinedExpression(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataMaskingPolicyPredefinedExpression fromValue(String value) {
-    for (final item in DataMaskingPolicyPredefinedExpression.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataMaskingPolicyPredefinedExpression value: $value');
-  }
+  static DataMaskingPolicyPredefinedExpression fromValue(String value) =>
+      switch (value) {
+        "PREDEFINED_EXPRESSION_UNSPECIFIED" => .predefinedExpressionUnspecified,
+        "SHA256" => .sha256,
+        "ALWAYS_NULL" => .alwaysNull,
+        "DEFAULT_MASKING_VALUE" => .defaultMaskingValue,
+        "LAST_FOUR_CHARACTERS" => .lastFourCharacters,
+        "FIRST_FOUR_CHARACTERS" => .firstFourCharacters,
+        "EMAIL_MASK" => .emailMask,
+        "DATE_YEAR_MASK" => .dateYearMask,
+        _ => throw ArgumentError(
+          'Unknown DataMaskingPolicyPredefinedExpression value: $value',
+        ),
+      };
 }

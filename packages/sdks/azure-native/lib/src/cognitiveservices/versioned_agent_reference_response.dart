@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type modeling a reference to a version of an agent definition.
-class VersionedAgentReferenceResponse {
+class const VersionedAgentReferenceResponse({
   /// Gets the agent's unique identifier within the organization (subscription).
-  final pulumi.Input<String?>? agentId;
+  final pulumi.Input<String?>? agentId,
+
   /// Gets the agent's name (unique within the project/app).
-  final pulumi.Input<String?>? agentName;
+  final pulumi.Input<String?>? agentName,
+
   /// Gets the agent's version (unique for each agent lineage).
-  final pulumi.Input<String?>? agentVersion;
-
-  /// Creates a new [VersionedAgentReferenceResponse].
-  /// [agentId] Gets the agent's unique identifier within the organization (subscription).
-  /// [agentName] Gets the agent's name (unique within the project/app).
-  /// [agentVersion] Gets the agent's version (unique for each agent lineage).
-  const VersionedAgentReferenceResponse({
-    this.agentId,
-    this.agentName,
-    this.agentVersion,
-  });
-
+  final pulumi.Input<String?>? agentVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': ?agentId,
@@ -29,11 +21,17 @@ class VersionedAgentReferenceResponse {
     };
   }
 
-  factory VersionedAgentReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return VersionedAgentReferenceResponse(
-      agentId: (() { final guardedValue = map['agentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentName: (() { final guardedValue = map['agentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentVersion: (() { final guardedValue = map['agentVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeOptionalInput(map['agentId'], pulumi.decodeString),
+      agentName: pulumi.decodeOptionalInput(
+        map['agentName'],
+        pulumi.decodeString,
+      ),
+      agentVersion: pulumi.decodeOptionalInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

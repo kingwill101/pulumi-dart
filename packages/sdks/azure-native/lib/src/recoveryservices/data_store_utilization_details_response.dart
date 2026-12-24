@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the appliance resource.
-class DataStoreUtilizationDetailsResponse {
+class const DataStoreUtilizationDetailsResponse({
   /// The datastore name.
-  final pulumi.Input<String> dataStoreName;
+  required final pulumi.Input<String> dataStoreName,
+
   /// The total snapshots created for server migration in the datastore.
-  final pulumi.Input<double> totalSnapshotsCreated;
+  required final pulumi.Input<double> totalSnapshotsCreated,
+
   /// The total count of snapshots supported by the datastore.
-  final pulumi.Input<double> totalSnapshotsSupported;
-
-  /// Creates a new [DataStoreUtilizationDetailsResponse].
-  /// [dataStoreName] The datastore name.
-  /// [totalSnapshotsCreated] The total snapshots created for server migration in the datastore.
-  /// [totalSnapshotsSupported] The total count of snapshots supported by the datastore.
-  const DataStoreUtilizationDetailsResponse({
-    required this.dataStoreName,
-    required this.totalSnapshotsCreated,
-    required this.totalSnapshotsSupported,
-  });
-
+  required final pulumi.Input<double> totalSnapshotsSupported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataStoreName': dataStoreName,
@@ -29,11 +21,20 @@ class DataStoreUtilizationDetailsResponse {
     };
   }
 
-  factory DataStoreUtilizationDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return DataStoreUtilizationDetailsResponse(
-      dataStoreName: pulumi.Input.fromValue(map['dataStoreName'] as String),
-      totalSnapshotsCreated: pulumi.Input.fromValue((map['totalSnapshotsCreated'] as num).toDouble()),
-      totalSnapshotsSupported: pulumi.Input.fromValue((map['totalSnapshotsSupported'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataStoreName: pulumi.decodeInput(
+        map['dataStoreName'],
+        pulumi.decodeString,
+      ),
+      totalSnapshotsCreated: pulumi.decodeInput(
+        map['totalSnapshotsCreated'],
+        pulumi.decodeNumber,
+      ),
+      totalSnapshotsSupported: pulumi.decodeInput(
+        map['totalSnapshotsSupported'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

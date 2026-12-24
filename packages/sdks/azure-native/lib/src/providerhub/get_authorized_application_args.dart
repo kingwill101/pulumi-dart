@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorizedApplication.
 /// {@endtemplate}
 /// {@macro pulumi_providerhub_get_authorized_application_args_doc}
-class GetAuthorizedApplicationArgs {
+class const GetAuthorizedApplicationArgs({
   /// The application ID.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// The name of the resource provider hosted within ProviderHub.
-  final pulumi.Input<String> providerNamespace;
-
-  /// Creates a new [GetAuthorizedApplicationArgs].
-  /// [applicationId] The application ID.
-  /// [providerNamespace] The name of the resource provider hosted within ProviderHub.
-  const GetAuthorizedApplicationArgs({
-    required this.applicationId,
-    required this.providerNamespace,
-  });
-
+  required final pulumi.Input<String> providerNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -27,10 +20,16 @@ class GetAuthorizedApplicationArgs {
     };
   }
 
-  factory GetAuthorizedApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizedApplicationArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      providerNamespace: pulumi.Input.fromValue(map['providerNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      providerNamespace: pulumi.decodeInput(
+        map['providerNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

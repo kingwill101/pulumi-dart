@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_address_group_iam_policy_args.dart';
 import 'get_address_group_iam_policy_result.dart';
 import 'get_address_groups_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetAddressGroupIamPolicyResult> getAddressGroupIamPolicyOutput(
   GetAddressGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:networksecurity/getAddressGroupIamPolicy:getAddressGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:networksecurity/getAddressGroupIamPolicy:getAddressGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressGroupIamPolicyResult.fromMap);
 }
 
 /// AddressGroups are used to group IP addresses together for use in firewall policies. This data source allows you to list address groups in a project or organization and location.
@@ -278,9 +281,11 @@ pulumi.Output<GetAddressGroupsResult> getAddressGroupsOutput(
   GetAddressGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:networksecurity/getAddressGroups:getAddressGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:networksecurity/getAddressGroups:getAddressGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressGroupsResult.fromMap);
 }

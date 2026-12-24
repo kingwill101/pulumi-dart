@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes destination endpoint for routing traffic.
-class GatewayDestinationResponse {
+class const GatewayDestinationResponse({
   /// Name of the service fabric Mesh application.
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// name of the endpoint in the service.
-  final pulumi.Input<String> endpointName;
+  required final pulumi.Input<String> endpointName,
+
   /// service that contains the endpoint.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GatewayDestinationResponse].
-  /// [applicationName] Name of the service fabric Mesh application.
-  /// [endpointName] name of the endpoint in the service.
-  /// [serviceName] service that contains the endpoint.
-  const GatewayDestinationResponse({
-    required this.applicationName,
-    required this.endpointName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -29,11 +21,17 @@ class GatewayDestinationResponse {
     };
   }
 
-  factory GatewayDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return GatewayDestinationResponse(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

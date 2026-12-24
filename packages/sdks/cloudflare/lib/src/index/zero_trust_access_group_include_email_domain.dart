@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupIncludeEmailDomain {
+class const ZeroTrustAccessGroupIncludeEmailDomain({
   /// The email domain to match.
-  final pulumi.Input<String> domain;
-
-  /// Creates a new [ZeroTrustAccessGroupIncludeEmailDomain].
-  /// [domain] The email domain to match.
-  const ZeroTrustAccessGroupIncludeEmailDomain({
-    required this.domain,
-  });
-
+  required final pulumi.Input<String> domain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': domain,
-    };
+    return <String, dynamic>{'domain': domain};
   }
 
-  factory ZeroTrustAccessGroupIncludeEmailDomain.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupIncludeEmailDomain(
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(domain: pulumi.decodeInput(map['domain'], pulumi.decodeString));
   }
 }

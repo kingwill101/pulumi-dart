@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DefaultSnatStatus contains the desired state of whether default sNAT should be disabled on the cluster.
-class DefaultSnatStatus {
+class const DefaultSnatStatus({
   /// Disables cluster default sNAT rules.
-  final pulumi.Input<bool?>? disabled;
-
-  /// Creates a new [DefaultSnatStatus].
-  /// [disabled] Disables cluster default sNAT rules.
-  const DefaultSnatStatus({
-    this.disabled,
-  });
-
+  final pulumi.Input<bool?>? disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': ?disabled,
-    };
+    return <String, dynamic>{'disabled': ?disabled};
   }
 
-  factory DefaultSnatStatus.fromMap(Map<String, dynamic> map) {
-    return DefaultSnatStatus(
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Name of the Sku.
-enum SkuType implements pulumi.PulumiEnum<String> {
+enum SkuType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDeveloper("Developer"),
   valueStandard("Standard"),
   valuePremium("Premium"),
@@ -11,16 +12,15 @@ enum SkuType implements pulumi.PulumiEnum<String> {
   valueBasicV2("BasicV2"),
   valueStandardV2("StandardV2");
 
-  const SkuType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SkuType fromValue(String value) {
-    for (final item in SkuType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SkuType value: $value');
-  }
+  static SkuType fromValue(String value) => switch (value) {
+    "Developer" => .valueDeveloper,
+    "Standard" => .valueStandard,
+    "Premium" => .valuePremium,
+    "Basic" => .valueBasic,
+    "Consumption" => .valueConsumption,
+    "Isolated" => .valueIsolated,
+    "BasicV2" => .valueBasicV2,
+    "StandardV2" => .valueStandardV2,
+    _ => throw ArgumentError('Unknown SkuType value: $value'),
+  };
 }

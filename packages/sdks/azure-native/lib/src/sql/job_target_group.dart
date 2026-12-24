@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_target_group_args.dart';
 import 'job_target_response.dart';
 
@@ -498,10 +499,13 @@ import 'job_target_response.dart';
 class JobTargetGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Members of the target group.
   late final pulumi.Output<List<JobTargetResponse>> members;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -514,13 +518,19 @@ class JobTargetGroup extends pulumi.CustomResource {
     JobTargetGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:JobTargetGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:JobTargetGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    members = registerOutput<List<JobTargetResponse>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobTargetResponse>(guardedValue, (value) => JobTargetResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    members = registerOutput<List<JobTargetResponse>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobTargetResponse.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
@@ -535,8 +545,14 @@ class JobTargetGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    members = registerOutput<List<JobTargetResponse>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobTargetResponse>(guardedValue, (value) => JobTargetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    members = registerOutput<List<JobTargetResponse>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobTargetResponse.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

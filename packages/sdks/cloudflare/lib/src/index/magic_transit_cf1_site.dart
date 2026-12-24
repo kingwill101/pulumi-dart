@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_transit_cf1_site_args.dart';
 import 'magic_transit_cf1_site_body.dart';
 import 'magic_transit_cf1_site_location.dart';
@@ -198,10 +199,12 @@ class MagicTransitCf1Site extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<List<MagicTransitCf1SiteBody>> bodies;
   late final pulumi.Output<String> createdOn;
+
   /// A human-provided description of the CF1 Site.
   late final pulumi.Output<String?> description;
   late final pulumi.Output<MagicTransitCf1SiteLocation?> location;
   late final pulumi.Output<String> modifiedOn;
+
   /// A human-provided name describing the CF1 Site that should be unique within the account.
   late final pulumi.Output<String?> name;
 
@@ -214,16 +217,27 @@ class MagicTransitCf1Site extends pulumi.CustomResource {
     MagicTransitCf1SiteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitCf1Site:MagicTransitCf1Site',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicTransitCf1Site:MagicTransitCf1Site',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    bodies = registerOutput<List<MagicTransitCf1SiteBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitCf1SiteBody>(guardedValue, (value) => MagicTransitCf1SiteBody.fromMap((value as Map).cast<String, dynamic>())); });
+    bodies = registerOutput<List<MagicTransitCf1SiteBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MagicTransitCf1SiteBody.fromMap),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    location = registerOutput<MagicTransitCf1SiteLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitCf1SiteLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<MagicTransitCf1SiteLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitCf1SiteLocation.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String?>('name');
   }
@@ -247,16 +261,27 @@ class MagicTransitCf1Site extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitCf1Site:MagicTransitCf1Site',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicTransitCf1Site:MagicTransitCf1Site',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    bodies = registerOutput<List<MagicTransitCf1SiteBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitCf1SiteBody>(guardedValue, (value) => MagicTransitCf1SiteBody.fromMap((value as Map).cast<String, dynamic>())); });
+    bodies = registerOutput<List<MagicTransitCf1SiteBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MagicTransitCf1SiteBody.fromMap),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    location = registerOutput<MagicTransitCf1SiteLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitCf1SiteLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<MagicTransitCf1SiteLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitCf1SiteLocation.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String?>('name');
   }
@@ -271,11 +296,22 @@ class MagicTransitCf1Site extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    bodies = registerOutput<List<MagicTransitCf1SiteBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitCf1SiteBody>(guardedValue, (value) => MagicTransitCf1SiteBody.fromMap((value as Map).cast<String, dynamic>())); });
+    bodies = registerOutput<List<MagicTransitCf1SiteBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MagicTransitCf1SiteBody.fromMap),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    location = registerOutput<MagicTransitCf1SiteLocation?>('location', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitCf1SiteLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    location = registerOutput<MagicTransitCf1SiteLocation?>(
+      'location',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitCf1SiteLocation.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AzureArc state indicates whether to include azure arc related costs in on-premises or not.
-enum AzureArcState implements pulumi.PulumiEnum<String> {
+enum AzureArcState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled"),
   unknown("Unknown");
 
-  const AzureArcState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureArcState fromValue(String value) {
-    for (final item in AzureArcState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureArcState value: $value');
-  }
+  static AzureArcState fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    "Unknown" => .unknown,
+    _ => throw ArgumentError('Unknown AzureArcState value: $value'),
+  };
 }

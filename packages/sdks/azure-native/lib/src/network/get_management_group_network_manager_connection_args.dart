@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementGroupNetworkManagerConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_management_group_network_manager_connection_args_doc}
-class GetManagementGroupNetworkManagerConnectionArgs {
+class const GetManagementGroupNetworkManagerConnectionArgs({
   /// The management group Id which uniquely identify the Microsoft Azure management group.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// Name for the network manager connection.
-  final pulumi.Input<String> networkManagerConnectionName;
-
-  /// Creates a new [GetManagementGroupNetworkManagerConnectionArgs].
-  /// [managementGroupId] The management group Id which uniquely identify the Microsoft Azure management group.
-  /// [networkManagerConnectionName] Name for the network manager connection.
-  const GetManagementGroupNetworkManagerConnectionArgs({
-    required this.managementGroupId,
-    required this.networkManagerConnectionName,
-  });
-
+  required final pulumi.Input<String> networkManagerConnectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -27,10 +20,16 @@ class GetManagementGroupNetworkManagerConnectionArgs {
     };
   }
 
-  factory GetManagementGroupNetworkManagerConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementGroupNetworkManagerConnectionArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      networkManagerConnectionName: pulumi.Input.fromValue(map['networkManagerConnectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      networkManagerConnectionName: pulumi.decodeInput(
+        map['networkManagerConnectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

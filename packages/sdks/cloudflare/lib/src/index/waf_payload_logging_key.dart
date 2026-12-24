@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'waf_payload_logging_key_args.dart';
 import 'waf_payload_logging_key_state.dart';
 
@@ -122,8 +123,10 @@ import 'waf_payload_logging_key_state.dart';
 class WafPayloadLoggingKey extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads.
   late final pulumi.Output<String> publicKey;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -136,11 +139,11 @@ class WafPayloadLoggingKey extends pulumi.CustomResource {
     WafPayloadLoggingKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     publicKey = registerOutput<String>('publicKey');
     zoneId = registerOutput<String?>('zoneId');
@@ -165,11 +168,11 @@ class WafPayloadLoggingKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/wafPayloadLoggingKey:WafPayloadLoggingKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     publicKey = registerOutput<String>('publicKey');
     zoneId = registerOutput<String?>('zoneId');

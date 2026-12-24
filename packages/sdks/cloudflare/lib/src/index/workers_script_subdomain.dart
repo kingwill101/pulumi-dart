@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workers_script_subdomain_args.dart';
 import 'workers_script_subdomain_state.dart';
 
@@ -155,10 +156,13 @@ import 'workers_script_subdomain_state.dart';
 class WorkersScriptSubdomain extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Whether the Worker should be available on the workers.dev subdomain.
   late final pulumi.Output<bool> enabled;
+
   /// Whether the Worker's Preview URLs should be available on the workers.dev subdomain.
   late final pulumi.Output<bool> previewsEnabled;
+
   /// Name of the script.
   late final pulumi.Output<String> scriptName;
 
@@ -171,11 +175,11 @@ class WorkersScriptSubdomain extends pulumi.CustomResource {
     WorkersScriptSubdomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersScriptSubdomain:WorkersScriptSubdomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workersScriptSubdomain:WorkersScriptSubdomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     enabled = registerOutput<bool>('enabled');
     previewsEnabled = registerOutput<bool>('previewsEnabled');
@@ -201,11 +205,11 @@ class WorkersScriptSubdomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersScriptSubdomain:WorkersScriptSubdomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workersScriptSubdomain:WorkersScriptSubdomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     enabled = registerOutput<bool>('enabled');
     previewsEnabled = registerOutput<bool>('previewsEnabled');

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecurityGatewayHubInternetGateway {
+class const GetSecurityGatewayHubInternetGateway({
   /// Output only. List of IP addresses assigned to the Cloud NAT.
-  final pulumi.Input<List<String>> assignedIps;
-
-  /// Creates a new [GetSecurityGatewayHubInternetGateway].
-  /// [assignedIps] Output only. List of IP addresses assigned to the Cloud NAT.
-  const GetSecurityGatewayHubInternetGateway({
-    required this.assignedIps,
-  });
-
+  required final pulumi.Input<List<String>> assignedIps,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'assignedIps': assignedIps,
-    };
+    return <String, dynamic>{'assignedIps': assignedIps};
   }
 
-  factory GetSecurityGatewayHubInternetGateway.fromMap(Map<String, dynamic> map) {
-    return GetSecurityGatewayHubInternetGateway(
-      assignedIps: pulumi.Input.fromValue((map['assignedIps'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignedIps: pulumi.decodeInput(
+        map['assignedIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

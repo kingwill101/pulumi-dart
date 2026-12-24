@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault {
+class const WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault({
   /// The URL to the Key Vault Secret which stores the protected settings.
-  final pulumi.Input<String> secretUrl;
+  required final pulumi.Input<String> secretUrl,
+
   /// The ID of the source Key Vault.
-  final pulumi.Input<String> sourceVaultId;
-
-  /// Creates a new [WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault].
-  /// [secretUrl] The URL to the Key Vault Secret which stores the protected settings.
-  /// [sourceVaultId] The ID of the source Key Vault.
-  const WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault({
-    required this.secretUrl,
-    required this.sourceVaultId,
-  });
-
+  required final pulumi.Input<String> sourceVaultId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretUrl': secretUrl,
@@ -23,10 +16,13 @@ class WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault {
     };
   }
 
-  factory WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault.fromMap(Map<String, dynamic> map) {
-    return WindowsVirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault(
-      secretUrl: pulumi.Input.fromValue(map['secretUrl'] as String),
-      sourceVaultId: pulumi.Input.fromValue(map['sourceVaultId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretUrl: pulumi.decodeInput(map['secretUrl'], pulumi.decodeString),
+      sourceVaultId: pulumi.decodeInput(
+        map['sourceVaultId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

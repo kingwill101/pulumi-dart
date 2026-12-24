@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageOutputResourceAmi {
+class const GetImageOutputResourceAmi({
   /// Account identifier of the AMI.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Description of the AMI.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Identifier of the AMI.
-  final pulumi.Input<String> image;
+  required final pulumi.Input<String> image,
+
   /// Name of the AMI.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetImageOutputResourceAmi].
-  /// [accountId] Account identifier of the AMI.
-  /// [description] Description of the AMI.
-  /// [image] Identifier of the AMI.
-  /// [name] Name of the AMI.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetImageOutputResourceAmi({
-    required this.accountId,
-    required this.description,
-    required this.image,
-    required this.name,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -38,13 +28,13 @@ class GetImageOutputResourceAmi {
     };
   }
 
-  factory GetImageOutputResourceAmi.fromMap(Map<String, dynamic> map) {
-    return GetImageOutputResourceAmi(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      image: pulumi.Input.fromValue(map['image'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      image: pulumi.decodeInput(map['image'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

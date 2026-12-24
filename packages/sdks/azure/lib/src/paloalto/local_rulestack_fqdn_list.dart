@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_rulestack_fqdn_list_args.dart';
 import 'local_rulestack_fqdn_list_state.dart';
 
@@ -235,12 +236,16 @@ import 'local_rulestack_fqdn_list_state.dart';
 class LocalRulestackFqdnList extends pulumi.CustomResource {
   /// The comment for Audit purposes.
   late final pulumi.Output<String?> auditComment;
+
   /// The description for the FQDN List.
   late final pulumi.Output<String?> description;
+
   /// Specifies a list of Fully Qualified Domain Names.
   late final pulumi.Output<List<String>> fullyQualifiedDomainNames;
+
   /// The name which should be used for this Palo Alto Local Rulestack FQDN List.
   late final pulumi.Output<String> name;
+
   /// The ID of the TODO. Changing this forces a new Palo Alto Local Rulestack FQDN List to be created.
   late final pulumi.Output<String> rulestackId;
 
@@ -253,14 +258,20 @@ class LocalRulestackFqdnList extends pulumi.CustomResource {
     LocalRulestackFqdnListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackFqdnList:LocalRulestackFqdnList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:paloalto/localRulestackFqdnList:LocalRulestackFqdnList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
-    fullyQualifiedDomainNames = registerOutput<List<String>>('fullyQualifiedDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fullyQualifiedDomainNames = registerOutput<List<String>>(
+      'fullyQualifiedDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     rulestackId = registerOutput<String>('rulestackId');
   }
@@ -284,14 +295,20 @@ class LocalRulestackFqdnList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackFqdnList:LocalRulestackFqdnList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:paloalto/localRulestackFqdnList:LocalRulestackFqdnList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
-    fullyQualifiedDomainNames = registerOutput<List<String>>('fullyQualifiedDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fullyQualifiedDomainNames = registerOutput<List<String>>(
+      'fullyQualifiedDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     rulestackId = registerOutput<String>('rulestackId');
   }
@@ -307,8 +324,14 @@ class LocalRulestackFqdnList extends pulumi.CustomResource {
       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
-    fullyQualifiedDomainNames = registerOutput<List<String>>('fullyQualifiedDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    fullyQualifiedDomainNames = registerOutput<List<String>>(
+      'fullyQualifiedDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     rulestackId = registerOutput<String>('rulestackId');
   }
 }

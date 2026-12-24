@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties pertaining to the Nfs3Target
-class Nfs3Target {
+class const Nfs3Target({
   /// IP address or host name of an NFSv3 host (e.g., 10.0.44.44).
-  final pulumi.Input<String?>? target;
+  final pulumi.Input<String?>? target,
+
   /// Identifies the StorageCache usage model to be used for this storage target.
-  final pulumi.Input<String?>? usageModel;
+  final pulumi.Input<String?>? usageModel,
+
   /// Amount of time (in seconds) the cache waits before it checks the back-end storage for file updates.
-  final pulumi.Input<int?>? verificationTimer;
+  final pulumi.Input<int?>? verificationTimer,
+
   /// Amount of time (in seconds) the cache waits after the last file change before it copies the changed file to back-end storage.
-  final pulumi.Input<int?>? writeBackTimer;
-
-  /// Creates a new [Nfs3Target].
-  /// [target] IP address or host name of an NFSv3 host (e.g., 10.0.44.44).
-  /// [usageModel] Identifies the StorageCache usage model to be used for this storage target.
-  /// [verificationTimer] Amount of time (in seconds) the cache waits before it checks the back-end storage for file updates.
-  /// [writeBackTimer] Amount of time (in seconds) the cache waits after the last file change before it copies the changed file to back-end storage.
-  const Nfs3Target({
-    this.target,
-    this.usageModel,
-    this.verificationTimer,
-    this.writeBackTimer,
-  });
-
+  final pulumi.Input<int?>? writeBackTimer,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'target': ?target,
@@ -34,12 +25,21 @@ class Nfs3Target {
     };
   }
 
-  factory Nfs3Target.fromMap(Map<String, dynamic> map) {
-    return Nfs3Target(
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usageModel: (() { final guardedValue = map['usageModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      verificationTimer: (() { final guardedValue = map['verificationTimer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      writeBackTimer: (() { final guardedValue = map['writeBackTimer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
+      usageModel: pulumi.decodeOptionalInput(
+        map['usageModel'],
+        pulumi.decodeString,
+      ),
+      verificationTimer: pulumi.decodeOptionalInput(
+        map['verificationTimer'],
+        pulumi.decodeInt,
+      ),
+      writeBackTimer: pulumi.decodeOptionalInput(
+        map['writeBackTimer'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

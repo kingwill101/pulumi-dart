@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnection.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_connection_args_doc}
-class GetConnectionArgs {
+class const GetConnectionArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The name of connection.
-  final pulumi.Input<String> connectionName;
+  required final pulumi.Input<String> connectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConnectionArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [connectionName] The name of connection.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConnectionArgs({
-    required this.automationAccountName,
-    required this.connectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -32,11 +24,20 @@ class GetConnectionArgs {
     };
   }
 
-  factory GetConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectionArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      connectionName: pulumi.Input.fromValue(map['connectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      connectionName: pulumi.decodeInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

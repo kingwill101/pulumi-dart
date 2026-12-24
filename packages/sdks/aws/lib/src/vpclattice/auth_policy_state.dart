@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AuthPolicy resources.
-class AuthPolicyState {
+class const AuthPolicyState({
   /// Auth policy. The policy string in JSON must not contain newlines or blank lines.
-  final pulumi.Input<String?>? policy;
+  final pulumi.Input<String?>? policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID or ARN of the service network or service for which the policy is created.
-  final pulumi.Input<String?>? resourceIdentifier;
+  final pulumi.Input<String?>? resourceIdentifier,
+
   /// State of the auth policy. The auth policy is only active when the auth type is set to `AWS_IAM`. If you provide a policy, then authentication and authorization decisions are made based on this policy and the client's IAM policy. If the Auth type is `NONE`, then, any auth policy you provide will remain inactive.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [AuthPolicyState].
-  /// [policy] Auth policy. The policy string in JSON must not contain newlines or blank lines.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceIdentifier] ID or ARN of the service network or service for which the policy is created.
-  /// [state] State of the auth policy. The auth policy is only active when the auth type is set to `AWS_IAM`. If you provide a policy, then authentication and authorization decisions are made based on this policy and the client's IAM policy. If the Auth type is `NONE`, then, any auth policy you provide will remain inactive.
-  const AuthPolicyState({
-    this.policy,
-    this.region,
-    this.resourceIdentifier,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,
@@ -34,12 +25,15 @@ class AuthPolicyState {
     };
   }
 
-  factory AuthPolicyState.fromMap(Map<String, dynamic> map) {
-    return AuthPolicyState(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceIdentifier: (() { final guardedValue = map['resourceIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceIdentifier: pulumi.decodeOptionalInput(
+        map['resourceIdentifier'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateStoreCollection.
 /// {@endtemplate}
 /// {@macro pulumi_marketplace_get_private_store_collection_args_doc}
-class GetPrivateStoreCollectionArgs {
+class const GetPrivateStoreCollectionArgs({
   /// The collection ID
-  final pulumi.Input<String> collectionId;
+  required final pulumi.Input<String> collectionId,
+
   /// The store ID - must use the tenant ID
-  final pulumi.Input<String> privateStoreId;
-
-  /// Creates a new [GetPrivateStoreCollectionArgs].
-  /// [collectionId] The collection ID
-  /// [privateStoreId] The store ID - must use the tenant ID
-  const GetPrivateStoreCollectionArgs({
-    required this.collectionId,
-    required this.privateStoreId,
-  });
-
+  required final pulumi.Input<String> privateStoreId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionId': collectionId,
@@ -27,10 +20,16 @@ class GetPrivateStoreCollectionArgs {
     };
   }
 
-  factory GetPrivateStoreCollectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateStoreCollectionArgs(
-      collectionId: pulumi.Input.fromValue(map['collectionId'] as String),
-      privateStoreId: pulumi.Input.fromValue(map['privateStoreId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionId: pulumi.decodeInput(
+        map['collectionId'],
+        pulumi.decodeString,
+      ),
+      privateStoreId: pulumi.decodeInput(
+        map['privateStoreId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

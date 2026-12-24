@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_args.dart';
 import 'zone_state.dart';
 import 'zone_vpc.dart';
@@ -600,27 +601,38 @@ import 'zone_vpc.dart';
 class Zone extends pulumi.CustomResource {
   /// ARN of the Hosted Zone.
   late final pulumi.Output<String> arn;
+
   /// A comment for the hosted zone. Defaults to 'Managed by Pulumi'.
   late final pulumi.Output<String> comment;
+
   /// The ID of the reusable delegation set whose NS records you want to assign to the hosted zone. Conflicts with `vpc` as delegation sets can only be used for public zones.
   late final pulumi.Output<String?> delegationSetId;
+
   /// Boolean to indicate whether to enable accelerated recovery for the hosted zone. Defaults to `false`. Once set, switching to `false` requires explicitly specifying `false` rather than removing the argument.
   late final pulumi.Output<bool> enableAcceleratedRecovery;
+
   /// Whether to destroy all records (possibly managed outside of this provider) in the zone when destroying the zone.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// This is the name of the hosted zone.
   late final pulumi.Output<String> name;
+
   /// A list of name servers in associated (or default) delegation set.
   /// Find more about delegation sets in [AWS docs](https://docs.aws.amazon.com/Route53/latest/APIReference/actions-on-reusable-delegation-sets.html).
   late final pulumi.Output<List<String>> nameServers;
+
   /// The Route 53 name server that created the SOA record.
   late final pulumi.Output<String> primaryNameServer;
+
   /// A mapping of tags to assign to the zone. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block(s) specifying VPC(s) to associate with a private hosted zone. Conflicts with the `delegationSetId` argument in this resource and any `aws.route53.ZoneAssociation` resource specifying the same zone ID. Detailed below.
   late final pulumi.Output<List<ZoneVpc>?> vpcs;
+
   /// The Hosted Zone ID. This can be referenced by zone records.
   late final pulumi.Output<String> zoneId;
 
@@ -628,27 +640,50 @@ class Zone extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Zone]. {@macro pulumi_route53_zone_zone_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Zone(
-    String name, {
-    ZoneArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:route53/zone:Zone',
-          name,
-          pulumi.Input.mapToInputs((args ?? ZoneArgs()).toMap()),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Zone(String name, {ZoneArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:route53/zone:Zone',
+        name,
+        pulumi.Input.mapToInputs((args ?? ZoneArgs()).toMap()),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     comment = registerOutput<String>('comment');
     delegationSetId = registerOutput<String?>('delegationSetId');
-    enableAcceleratedRecovery = registerOutput<bool>('enableAcceleratedRecovery');
+    enableAcceleratedRecovery = registerOutput<bool>(
+      'enableAcceleratedRecovery',
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryNameServer = registerOutput<String>('primaryNameServer');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcs = registerOutput<List<ZoneVpc>?>('vpcs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVpc>(guardedValue, (value) => ZoneVpc.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcs = registerOutput<List<ZoneVpc>?>(
+      'vpcs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneVpc.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -671,22 +706,48 @@ class Zone extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/zone:Zone',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53/zone:Zone',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     comment = registerOutput<String>('comment');
     delegationSetId = registerOutput<String?>('delegationSetId');
-    enableAcceleratedRecovery = registerOutput<bool>('enableAcceleratedRecovery');
+    enableAcceleratedRecovery = registerOutput<bool>(
+      'enableAcceleratedRecovery',
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryNameServer = registerOutput<String>('primaryNameServer');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcs = registerOutput<List<ZoneVpc>?>('vpcs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVpc>(guardedValue, (value) => ZoneVpc.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcs = registerOutput<List<ZoneVpc>?>(
+      'vpcs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneVpc.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -702,14 +763,40 @@ class Zone extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     comment = registerOutput<String>('comment');
     delegationSetId = registerOutput<String?>('delegationSetId');
-    enableAcceleratedRecovery = registerOutput<bool>('enableAcceleratedRecovery');
+    enableAcceleratedRecovery = registerOutput<bool>(
+      'enableAcceleratedRecovery',
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryNameServer = registerOutput<String>('primaryNameServer');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcs = registerOutput<List<ZoneVpc>?>('vpcs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVpc>(guardedValue, (value) => ZoneVpc.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcs = registerOutput<List<ZoneVpc>?>(
+      'vpcs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneVpc.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

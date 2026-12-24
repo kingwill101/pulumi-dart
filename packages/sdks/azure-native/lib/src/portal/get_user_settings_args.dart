@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUserSettings.
 /// {@endtemplate}
 /// {@macro pulumi_portal_get_user_settings_args_doc}
-class GetUserSettingsArgs {
+class const GetUserSettingsArgs({
   /// The name of the user settings
-  final pulumi.Input<String> userSettingsName;
-
-  /// Creates a new [GetUserSettingsArgs].
-  /// [userSettingsName] The name of the user settings
-  const GetUserSettingsArgs({
-    required this.userSettingsName,
-  });
-
+  required final pulumi.Input<String> userSettingsName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userSettingsName': userSettingsName,
-    };
+    return <String, dynamic>{'userSettingsName': userSettingsName};
   }
 
-  factory GetUserSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserSettingsArgs(
-      userSettingsName: pulumi.Input.fromValue(map['userSettingsName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userSettingsName: pulumi.decodeInput(
+        map['userSettingsName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

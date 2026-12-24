@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 import 'provider_terraform_config_result.dart';
 
@@ -9,12 +10,16 @@ import 'provider_terraform_config_result.dart';
 class ProviderProvider extends pulumi.ProviderResource {
   /// The Hetzner Cloud API endpoint, can be used to override the default API Endpoint https://api.hetzner.cloud/v1.
   late final pulumi.Output<String?> endpoint;
+
   /// The Hetzner API endpoint, can be used to override the default API Endpoint https://api.hetzner.com/v1.
   late final pulumi.Output<String?> endpointHetzner;
+
   /// The type of function to be used during the polling.
   late final pulumi.Output<String?> pollFunction;
+
   /// The interval at which actions are polled by the client. Default `500ms`. Increase this interval if you run into rate limiting errors.
   late final pulumi.Output<String?> pollInterval;
+
   /// The Hetzner Cloud API token, can also be specified with the HCLOUD_TOKEN environment variable.
   late final pulumi.Output<String?> token;
 
@@ -27,12 +32,12 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-          additionalSecretOutputs: const ['token'],
-        ) {
+         'hcloud',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+         additionalSecretOutputs: const ['token'],
+       ) {
     endpoint = registerOutput<String?>('endpoint');
     endpointHetzner = registerOutput<String?>('endpointHetzner');
     pollFunction = registerOutput<String?>('pollFunction');

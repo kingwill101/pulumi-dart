@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProviderRegistration.
 /// {@endtemplate}
 /// {@macro pulumi_providerhub_get_provider_registration_args_doc}
-class GetProviderRegistrationArgs {
+class const GetProviderRegistrationArgs({
   /// The name of the resource provider hosted within ProviderHub.
-  final pulumi.Input<String> providerNamespace;
-
-  /// Creates a new [GetProviderRegistrationArgs].
-  /// [providerNamespace] The name of the resource provider hosted within ProviderHub.
-  const GetProviderRegistrationArgs({
-    required this.providerNamespace,
-  });
-
+  required final pulumi.Input<String> providerNamespace,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'providerNamespace': providerNamespace,
-    };
+    return <String, dynamic>{'providerNamespace': providerNamespace};
   }
 
-  factory GetProviderRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return GetProviderRegistrationArgs(
-      providerNamespace: pulumi.Input.fromValue(map['providerNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      providerNamespace: pulumi.decodeInput(
+        map['providerNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

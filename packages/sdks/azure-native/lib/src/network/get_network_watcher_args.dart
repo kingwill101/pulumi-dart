@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkWatcher.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_watcher_args_doc}
-class GetNetworkWatcherArgs {
+class const GetNetworkWatcherArgs({
   /// The name of the network watcher.
-  final pulumi.Input<String> networkWatcherName;
+  required final pulumi.Input<String> networkWatcherName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkWatcherArgs].
-  /// [networkWatcherName] The name of the network watcher.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNetworkWatcherArgs({
-    required this.networkWatcherName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkWatcherName': networkWatcherName,
@@ -27,10 +20,16 @@ class GetNetworkWatcherArgs {
     };
   }
 
-  factory GetNetworkWatcherArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkWatcherArgs(
-      networkWatcherName: pulumi.Input.fromValue(map['networkWatcherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkWatcherName: pulumi.decodeInput(
+        map['networkWatcherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

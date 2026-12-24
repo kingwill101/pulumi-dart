@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServicePrincipalFeature {
+class const GetServicePrincipalFeature({
   /// Whether this service principal represents a custom SAML application.
-  final pulumi.Input<bool> customSingleSignOnApp;
+  required final pulumi.Input<bool> customSingleSignOnApp,
+
   /// Whether this service principal represents an Enterprise Application.
-  final pulumi.Input<bool> enterpriseApplication;
+  required final pulumi.Input<bool> enterpriseApplication,
+
   /// Whether this service principal represents a gallery application.
-  final pulumi.Input<bool> galleryApplication;
+  required final pulumi.Input<bool> galleryApplication,
+
   /// Whether this app is visible to users in My Apps and Office 365 Launcher.
-  final pulumi.Input<bool> visibleToUsers;
-
-  /// Creates a new [GetServicePrincipalFeature].
-  /// [customSingleSignOnApp] Whether this service principal represents a custom SAML application.
-  /// [enterpriseApplication] Whether this service principal represents an Enterprise Application.
-  /// [galleryApplication] Whether this service principal represents a gallery application.
-  /// [visibleToUsers] Whether this app is visible to users in My Apps and Office 365 Launcher.
-  const GetServicePrincipalFeature({
-    required this.customSingleSignOnApp,
-    required this.enterpriseApplication,
-    required this.galleryApplication,
-    required this.visibleToUsers,
-  });
-
+  required final pulumi.Input<bool> visibleToUsers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customSingleSignOnApp': customSingleSignOnApp,
@@ -33,12 +24,24 @@ class GetServicePrincipalFeature {
     };
   }
 
-  factory GetServicePrincipalFeature.fromMap(Map<String, dynamic> map) {
-    return GetServicePrincipalFeature(
-      customSingleSignOnApp: pulumi.Input.fromValue(map['customSingleSignOnApp'] as bool),
-      enterpriseApplication: pulumi.Input.fromValue(map['enterpriseApplication'] as bool),
-      galleryApplication: pulumi.Input.fromValue(map['galleryApplication'] as bool),
-      visibleToUsers: pulumi.Input.fromValue(map['visibleToUsers'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customSingleSignOnApp: pulumi.decodeInput(
+        map['customSingleSignOnApp'],
+        pulumi.decodeBool,
+      ),
+      enterpriseApplication: pulumi.decodeInput(
+        map['enterpriseApplication'],
+        pulumi.decodeBool,
+      ),
+      galleryApplication: pulumi.decodeInput(
+        map['galleryApplication'],
+        pulumi.decodeBool,
+      ),
+      visibleToUsers: pulumi.decodeInput(
+        map['visibleToUsers'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

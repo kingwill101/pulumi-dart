@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InsightFiltersKeyword {
+class const InsightFiltersKeyword({
   /// A value for the keyword.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [InsightFiltersKeyword].
-  /// [value] A value for the keyword.
-  const InsightFiltersKeyword({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory InsightFiltersKeyword.fromMap(Map<String, dynamic> map) {
-    return InsightFiltersKeyword(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

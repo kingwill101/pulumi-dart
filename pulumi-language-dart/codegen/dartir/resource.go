@@ -24,7 +24,11 @@ type ResourceClass struct {
 	ReplaceOnChangesLiterals        []string
 	Outputs                         []ResourceOutput
 	ConstructorAssignments          []Assignment
-	Members                         ResourceMembers
+	// ReferenceAssignments are the output assignments for the `.reference`
+	// constructor, whose only parameter is `urn`; targets therefore differ
+	// from the main constructor when a field shadows `name`/`args`/`options`.
+	ReferenceAssignments []Assignment
+	Members              ResourceMembers
 }
 
 type ResourceOutput struct {

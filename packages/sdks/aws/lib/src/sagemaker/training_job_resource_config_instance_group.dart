@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobResourceConfigInstanceGroup {
+class const TrainingJobResourceConfigInstanceGroup({
   /// Number of instances in the group.
-  final pulumi.Input<int?>? instanceCount;
+  final pulumi.Input<int?>? instanceCount,
+
   /// Name of the instance group.
-  final pulumi.Input<String?>? instanceGroupName;
+  final pulumi.Input<String?>? instanceGroupName,
+
   /// ML compute instance type for the group.
-  final pulumi.Input<String?>? instanceType;
-
-  /// Creates a new [TrainingJobResourceConfigInstanceGroup].
-  /// [instanceCount] Number of instances in the group.
-  /// [instanceGroupName] Name of the instance group.
-  /// [instanceType] ML compute instance type for the group.
-  const TrainingJobResourceConfigInstanceGroup({
-    this.instanceCount,
-    this.instanceGroupName,
-    this.instanceType,
-  });
-
+  final pulumi.Input<String?>? instanceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceCount': ?instanceCount,
@@ -28,11 +20,20 @@ class TrainingJobResourceConfigInstanceGroup {
     };
   }
 
-  factory TrainingJobResourceConfigInstanceGroup.fromMap(Map<String, dynamic> map) {
-    return TrainingJobResourceConfigInstanceGroup(
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceGroupName: (() { final guardedValue = map['instanceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      instanceGroupName: pulumi.decodeOptionalInput(
+        map['instanceGroupName'],
+        pulumi.decodeString,
+      ),
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

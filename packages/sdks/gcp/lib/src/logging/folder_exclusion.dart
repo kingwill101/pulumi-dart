@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'folder_exclusion_args.dart';
 import 'folder_exclusion_state.dart';
 
@@ -192,16 +193,20 @@ import 'folder_exclusion_state.dart';
 class FolderExclusion extends pulumi.CustomResource {
   /// A human-readable description.
   late final pulumi.Output<String?> description;
+
   /// Whether this exclusion rule should be disabled or not. This defaults to
   /// false.
   late final pulumi.Output<bool?> disabled;
+
   /// The filter to apply when excluding logs. Only log entries that match the filter are excluded.
   /// See [Advanced Log Filters](https://cloud.google.com/logging/docs/view/advanced-filters) for information on how to
   /// write a filter.
   late final pulumi.Output<String> filter;
+
   /// The folder to be exported to the sink. Note that either [FOLDER_ID] or "folders/[FOLDER_ID]" is
   /// accepted.
   late final pulumi.Output<String> folder;
+
   /// The name of the logging exclusion.
   late final pulumi.Output<String> name;
 
@@ -214,11 +219,11 @@ class FolderExclusion extends pulumi.CustomResource {
     FolderExclusionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/folderExclusion:FolderExclusion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:logging/folderExclusion:FolderExclusion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     filter = registerOutput<String>('filter');
@@ -245,11 +250,11 @@ class FolderExclusion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/folderExclusion:FolderExclusion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:logging/folderExclusion:FolderExclusion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     filter = registerOutput<String>('filter');
@@ -270,6 +275,6 @@ class FolderExclusion extends pulumi.CustomResource {
     disabled = registerOutput<bool?>('disabled');
     filter = registerOutput<String>('filter');
     folder = registerOutput<String>('folder');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_compute_resource.dart';
 import 'cluster_network_resource.dart';
@@ -556,14 +557,17 @@ class Cluster extends pulumi.CustomResource {
   /// ID of the cluster to create. Must start with a lowercase letter,
   /// use only lowercase letters and numbers, and be at most 10 characters long.
   late final pulumi.Output<String> clusterId;
+
   /// Compute resources available to the cluster. Keys specify the ID of the
   /// compute resource by which it can be referenced elsewhere, and must conform
   /// to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case,
   /// alphanumeric, and at most 63 characters).
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterComputeResource>?> computeResources;
+
   /// Time that the cluster was originally created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -571,21 +575,27 @@ class Cluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-provided description of the cluster.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// [Labels](https://cloud.google.com/compute/docs/labeling-resources) applied
   /// to the cluster. Labels can be used to organize clusters and to filter them
   /// in queries.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. [Relative resource name](https://google.aip.dev/122) of the cluster, in the
   /// format `projects/{project}/locations/{location}/clusters/{cluster}`.
   late final pulumi.Output<String> name;
+
   /// Network resources available to the cluster. Must contain at most one value.
   /// Keys specify the ID of the network resource by which it can be referenced
   /// elsewhere, and must conform to
@@ -593,27 +603,33 @@ class Cluster extends pulumi.CustomResource {
   /// alphanumeric, and at most 63 characters).
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterNetworkResource>> networkResources;
+
   /// The component responsible for scheduling and running workloads on the
   /// cluster as well as providing the user interface for interacting with the
   /// cluster at runtime.
   /// Structure is documented below.
   late final pulumi.Output<ClusterOrchestrator?> orchestrator;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Indicates whether changes to the cluster are currently in flight. If this
   /// is `true`, then the current state might not match the cluster's intended
   /// state.
   late final pulumi.Output<bool> reconciling;
+
   /// Storage resources available to the cluster. Keys specify the ID of the
   /// storage resource by which it can be referenced elsewhere, and must conform
   /// to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case,
   /// alphanumeric, and at most 63 characters).
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterStorageResource>?> storageResources;
+
   /// Time that the cluster was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -626,27 +642,72 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:hypercomputecluster/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:hypercomputecluster/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    computeResources = registerOutput<List<ClusterComputeResource>?>('computeResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterComputeResource>(guardedValue, (value) => ClusterComputeResource.fromMap((value as Map).cast<String, dynamic>())); });
+    computeResources = registerOutput<List<ClusterComputeResource>?>(
+      'computeResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterComputeResource.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkResources = registerOutput<List<ClusterNetworkResource>>('networkResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNetworkResource>(guardedValue, (value) => ClusterNetworkResource.fromMap((value as Map).cast<String, dynamic>())); });
-    orchestrator = registerOutput<ClusterOrchestrator?>('orchestrator', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterOrchestrator.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkResources = registerOutput<List<ClusterNetworkResource>>(
+      'networkResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterNetworkResource.fromMap),
+      ),
+    );
+    orchestrator = registerOutput<ClusterOrchestrator?>(
+      'orchestrator',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterOrchestrator.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    storageResources = registerOutput<List<ClusterStorageResource>?>('storageResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterStorageResource>(guardedValue, (value) => ClusterStorageResource.fromMap((value as Map).cast<String, dynamic>())); });
+    storageResources = registerOutput<List<ClusterStorageResource>?>(
+      'storageResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterStorageResource.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -669,26 +730,71 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:hypercomputecluster/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:hypercomputecluster/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    computeResources = registerOutput<List<ClusterComputeResource>?>('computeResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterComputeResource>(guardedValue, (value) => ClusterComputeResource.fromMap((value as Map).cast<String, dynamic>())); });
+    computeResources = registerOutput<List<ClusterComputeResource>?>(
+      'computeResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterComputeResource.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkResources = registerOutput<List<ClusterNetworkResource>>('networkResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNetworkResource>(guardedValue, (value) => ClusterNetworkResource.fromMap((value as Map).cast<String, dynamic>())); });
-    orchestrator = registerOutput<ClusterOrchestrator?>('orchestrator', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterOrchestrator.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkResources = registerOutput<List<ClusterNetworkResource>>(
+      'networkResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterNetworkResource.fromMap),
+      ),
+    );
+    orchestrator = registerOutput<ClusterOrchestrator?>(
+      'orchestrator',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterOrchestrator.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    storageResources = registerOutput<List<ClusterStorageResource>?>('storageResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterStorageResource>(guardedValue, (value) => ClusterStorageResource.fromMap((value as Map).cast<String, dynamic>())); });
+    storageResources = registerOutput<List<ClusterStorageResource>?>(
+      'storageResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterStorageResource.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -699,24 +805,69 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    computeResources = registerOutput<List<ClusterComputeResource>?>('computeResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterComputeResource>(guardedValue, (value) => ClusterComputeResource.fromMap((value as Map).cast<String, dynamic>())); });
+    computeResources = registerOutput<List<ClusterComputeResource>?>(
+      'computeResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterComputeResource.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkResources = registerOutput<List<ClusterNetworkResource>>('networkResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNetworkResource>(guardedValue, (value) => ClusterNetworkResource.fromMap((value as Map).cast<String, dynamic>())); });
-    orchestrator = registerOutput<ClusterOrchestrator?>('orchestrator', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterOrchestrator.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkResources = registerOutput<List<ClusterNetworkResource>>(
+      'networkResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterNetworkResource.fromMap),
+      ),
+    );
+    orchestrator = registerOutput<ClusterOrchestrator?>(
+      'orchestrator',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterOrchestrator.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    storageResources = registerOutput<List<ClusterStorageResource>?>('storageResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterStorageResource>(guardedValue, (value) => ClusterStorageResource.fromMap((value as Map).cast<String, dynamic>())); });
+    storageResources = registerOutput<List<ClusterStorageResource>?>(
+      'storageResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterStorageResource.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

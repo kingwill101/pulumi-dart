@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'snapshot_settings_args.dart';
 import 'snapshot_settings_state.dart';
 import 'snapshot_settings_storage_location.dart';
@@ -186,6 +187,7 @@ class SnapshotSettings extends pulumi.CustomResource {
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Policy of which storage location is going to be resolved, and additional data
   /// that particularizes how the policy is going to be carried out
   /// Structure is documented below.
@@ -200,13 +202,19 @@ class SnapshotSettings extends pulumi.CustomResource {
     SnapshotSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/snapshotSettings:SnapshotSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/snapshotSettings:SnapshotSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     project = registerOutput<String>('project');
-    storageLocation = registerOutput<SnapshotSettingsStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SnapshotSettingsStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageLocation = registerOutput<SnapshotSettingsStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SnapshotSettingsStorageLocation.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [SnapshotSettings] resource's state with the given [name] and [id].
@@ -228,13 +236,19 @@ class SnapshotSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/snapshotSettings:SnapshotSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/snapshotSettings:SnapshotSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     project = registerOutput<String>('project');
-    storageLocation = registerOutput<SnapshotSettingsStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SnapshotSettingsStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageLocation = registerOutput<SnapshotSettingsStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SnapshotSettingsStorageLocation.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SnapshotSettings] resource.
@@ -247,6 +261,12 @@ class SnapshotSettings extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     project = registerOutput<String>('project');
-    storageLocation = registerOutput<SnapshotSettingsStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SnapshotSettingsStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageLocation = registerOutput<SnapshotSettingsStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SnapshotSettingsStorageLocation.fromMap,
+      ),
+    );
   }
 }

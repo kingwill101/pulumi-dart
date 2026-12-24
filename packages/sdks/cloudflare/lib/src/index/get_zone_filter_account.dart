@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZoneFilterAccount {
+class const GetZoneFilterAccount({
   /// Filter by an account ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// An account Name. Optional filter operators can be provided to extend refine the search:
   /// * `equal` (default)
   /// * `notEqual`
@@ -14,27 +15,16 @@ class GetZoneFilterAccount {
   /// * `startsWithCaseSensitive`
   /// * `endsWithCaseSensitive`
   /// * `containsCaseSensitive`
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetZoneFilterAccount].
-  /// [id] Filter by an account ID.
-  /// [name] An account Name. Optional filter operators can be provided to extend refine the search:
-  const GetZoneFilterAccount({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetZoneFilterAccount.fromMap(Map<String, dynamic> map) {
-    return GetZoneFilterAccount(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

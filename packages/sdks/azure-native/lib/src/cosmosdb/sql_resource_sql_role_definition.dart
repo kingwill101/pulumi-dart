@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'permission_sql_resource_sql_role_definition_response.dart';
 import 'sql_resource_sql_role_definition_args.dart';
 
@@ -244,14 +245,22 @@ import 'sql_resource_sql_role_definition_args.dart';
 class SqlResourceSqlRoleDefinition extends pulumi.CustomResource {
   /// A set of fully qualified Scopes at or below which Role Assignments may be created using this Role Definition. This will allow application of this Role Definition on the entire database account or any underlying Database / Collection. Must have at least one element. Scopes higher than Database account are not enforceable as assignable Scopes. Note that resources referenced in assignable Scopes need not exist.
   late final pulumi.Output<List<String>?> assignableScopes;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the database account.
   late final pulumi.Output<String> name;
+
   /// The set of operations allowed through this Role Definition.
-  late final pulumi.Output<List<PermissionSqlResourceSqlRoleDefinitionResponse>?> permissions;
+  late final pulumi.Output<
+    List<PermissionSqlResourceSqlRoleDefinitionResponse>?
+  >
+  permissions;
+
   /// A user-friendly name for the Role Definition. Must be unique for the database account.
   late final pulumi.Output<String?> roleName;
+
   /// The type of Azure resource.
   late final pulumi.Output<String> type;
 
@@ -264,15 +273,31 @@ class SqlResourceSqlRoleDefinition extends pulumi.CustomResource {
     SqlResourceSqlRoleDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cosmosdb:SqlResourceSqlRoleDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assignableScopes = registerOutput<List<String>?>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:cosmosdb:SqlResourceSqlRoleDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assignableScopes = registerOutput<List<String>?>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<PermissionSqlResourceSqlRoleDefinitionResponse>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PermissionSqlResourceSqlRoleDefinitionResponse>(guardedValue, (value) => PermissionSqlResourceSqlRoleDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions =
+        registerOutput<List<PermissionSqlResourceSqlRoleDefinitionResponse>?>(
+          'permissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PermissionSqlResourceSqlRoleDefinitionResponse.fromMap,
+            ),
+          ),
+        );
     roleName = registerOutput<String?>('roleName');
     type = registerOutput<String>('type');
   }
@@ -286,10 +311,26 @@ class SqlResourceSqlRoleDefinition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assignableScopes = registerOutput<List<String>?>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    assignableScopes = registerOutput<List<String>?>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<PermissionSqlResourceSqlRoleDefinitionResponse>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PermissionSqlResourceSqlRoleDefinitionResponse>(guardedValue, (value) => PermissionSqlResourceSqlRoleDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    permissions =
+        registerOutput<List<PermissionSqlResourceSqlRoleDefinitionResponse>?>(
+          'permissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PermissionSqlResourceSqlRoleDefinitionResponse.fromMap,
+            ),
+          ),
+        );
     roleName = registerOutput<String?>('roleName');
     type = registerOutput<String>('type');
   }

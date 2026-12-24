@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A message describing the state of a particular execution stage.
-class ExecutionStageStateResponse {
+class const ExecutionStageStateResponse({
   /// The time at which the stage transitioned to this state.
-  final pulumi.Input<String> currentStateTime;
+  required final pulumi.Input<String> currentStateTime,
+
   /// The name of the execution stage.
-  final pulumi.Input<String> executionStageName;
+  required final pulumi.Input<String> executionStageName,
+
   /// Executions stage states allow the same set of values as JobState.
-  final pulumi.Input<String> executionStageState;
-
-  /// Creates a new [ExecutionStageStateResponse].
-  /// [currentStateTime] The time at which the stage transitioned to this state.
-  /// [executionStageName] The name of the execution stage.
-  /// [executionStageState] Executions stage states allow the same set of values as JobState.
-  const ExecutionStageStateResponse({
-    required this.currentStateTime,
-    required this.executionStageName,
-    required this.executionStageState,
-  });
-
+  required final pulumi.Input<String> executionStageState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentStateTime': currentStateTime,
@@ -29,11 +21,20 @@ class ExecutionStageStateResponse {
     };
   }
 
-  factory ExecutionStageStateResponse.fromMap(Map<String, dynamic> map) {
-    return ExecutionStageStateResponse(
-      currentStateTime: pulumi.Input.fromValue(map['currentStateTime'] as String),
-      executionStageName: pulumi.Input.fromValue(map['executionStageName'] as String),
-      executionStageState: pulumi.Input.fromValue(map['executionStageState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentStateTime: pulumi.decodeInput(
+        map['currentStateTime'],
+        pulumi.decodeString,
+      ),
+      executionStageName: pulumi.decodeInput(
+        map['executionStageName'],
+        pulumi.decodeString,
+      ),
+      executionStageState: pulumi.decodeInput(
+        map['executionStageState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

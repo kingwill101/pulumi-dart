@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelDestinationMediaPackageSetting {
+class const ChannelDestinationMediaPackageSetting({
   /// ID of the channel in MediaPackage that is the destination for this output group.
-  final pulumi.Input<String> channelId;
-
-  /// Creates a new [ChannelDestinationMediaPackageSetting].
-  /// [channelId] ID of the channel in MediaPackage that is the destination for this output group.
-  const ChannelDestinationMediaPackageSetting({
-    required this.channelId,
-  });
-
+  required final pulumi.Input<String> channelId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'channelId': channelId,
-    };
+    return <String, dynamic>{'channelId': channelId};
   }
 
-  factory ChannelDestinationMediaPackageSetting.fromMap(Map<String, dynamic> map) {
-    return ChannelDestinationMediaPackageSetting(
-      channelId: pulumi.Input.fromValue(map['channelId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelId: pulumi.decodeInput(map['channelId'], pulumi.decodeString),
     );
   }
 }

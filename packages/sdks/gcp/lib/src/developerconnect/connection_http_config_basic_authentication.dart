@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionHttpConfigBasicAuthentication {
+class const ConnectionHttpConfigBasicAuthentication({
   /// The password SecretManager secret version to authenticate as.
-  final pulumi.Input<String?>? passwordSecretVersion;
+  final pulumi.Input<String?>? passwordSecretVersion,
+
   /// The username to authenticate as.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [ConnectionHttpConfigBasicAuthentication].
-  /// [passwordSecretVersion] The password SecretManager secret version to authenticate as.
-  /// [username] The username to authenticate as.
-  const ConnectionHttpConfigBasicAuthentication({
-    this.passwordSecretVersion,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'passwordSecretVersion': ?passwordSecretVersion,
@@ -23,10 +16,13 @@ class ConnectionHttpConfigBasicAuthentication {
     };
   }
 
-  factory ConnectionHttpConfigBasicAuthentication.fromMap(Map<String, dynamic> map) {
-    return ConnectionHttpConfigBasicAuthentication(
-      passwordSecretVersion: (() { final guardedValue = map['passwordSecretVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      passwordSecretVersion: pulumi.decodeOptionalInput(
+        map['passwordSecretVersion'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

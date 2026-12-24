@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_settings_args.dart';
 import 'zero_trust_dlp_settings_payload_logging.dart';
 import 'zero_trust_dlp_settings_state.dart';
@@ -165,10 +166,13 @@ import 'zero_trust_dlp_settings_state.dart';
 /// ```
 class ZeroTrustDlpSettings extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Whether AI context analysis is enabled at the account level.
   late final pulumi.Output<bool> aiContextAnalysis;
+
   /// Whether OCR is enabled at the account level.
   late final pulumi.Output<bool> ocr;
+
   /// Request model for payload log settings within the DLP settings endpoint.
   /// Unlike the legacy endpoint, null and missing are treated identically here
   /// (both mean "not provided" for PATCH, "reset to default" for PUT).
@@ -183,15 +187,21 @@ class ZeroTrustDlpSettings extends pulumi.CustomResource {
     ZeroTrustDlpSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpSettings:ZeroTrustDlpSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpSettings:ZeroTrustDlpSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiContextAnalysis = registerOutput<bool>('aiContextAnalysis');
     ocr = registerOutput<bool>('ocr');
-    payloadLogging = registerOutput<ZeroTrustDlpSettingsPayloadLogging>('payloadLogging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpSettingsPayloadLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    payloadLogging = registerOutput<ZeroTrustDlpSettingsPayloadLogging>(
+      'payloadLogging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpSettingsPayloadLogging.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustDlpSettings] resource's state with the given [name] and [id].
@@ -213,15 +223,21 @@ class ZeroTrustDlpSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpSettings:ZeroTrustDlpSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpSettings:ZeroTrustDlpSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiContextAnalysis = registerOutput<bool>('aiContextAnalysis');
     ocr = registerOutput<bool>('ocr');
-    payloadLogging = registerOutput<ZeroTrustDlpSettingsPayloadLogging>('payloadLogging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpSettingsPayloadLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    payloadLogging = registerOutput<ZeroTrustDlpSettingsPayloadLogging>(
+      'payloadLogging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpSettingsPayloadLogging.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustDlpSettings] resource.
@@ -236,6 +252,12 @@ class ZeroTrustDlpSettings extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     aiContextAnalysis = registerOutput<bool>('aiContextAnalysis');
     ocr = registerOutput<bool>('ocr');
-    payloadLogging = registerOutput<ZeroTrustDlpSettingsPayloadLogging>('payloadLogging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpSettingsPayloadLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    payloadLogging = registerOutput<ZeroTrustDlpSettingsPayloadLogging>(
+      'payloadLogging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpSettingsPayloadLogging.fromMap,
+      ),
+    );
   }
 }

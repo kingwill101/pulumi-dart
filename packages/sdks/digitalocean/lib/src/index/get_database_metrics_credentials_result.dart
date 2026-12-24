@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatabaseMetricsCredentials.
-class GetDatabaseMetricsCredentialsResult {
+class const GetDatabaseMetricsCredentialsResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The password for accessing database metrics. This is marked as sensitive.
-  final String? password;
+  final String? password,
+
   /// The username for accessing database metrics.
-  final String? username;
-
-  /// Creates a new [GetDatabaseMetricsCredentialsResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [password] The password for accessing database metrics. This is marked as sensitive.
-  /// [username] The username for accessing database metrics.
-  const GetDatabaseMetricsCredentialsResult({
-    this.id,
-    this.password,
-    this.username,
-  });
-
+  final String? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -28,11 +21,11 @@ class GetDatabaseMetricsCredentialsResult {
     };
   }
 
-  factory GetDatabaseMetricsCredentialsResult.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseMetricsCredentialsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      password: pulumi.decodeOptional(map['password'], pulumi.decodeString),
+      username: pulumi.decodeOptional(map['username'], pulumi.decodeString),
     );
   }
 }

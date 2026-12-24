@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTypeProvider.
 /// {@endtemplate}
 /// {@macro pulumi_deploymentmanager_v2beta_get_type_provider_deploymentmanager_v2beta_args_doc}
-class GetTypeProviderDeploymentmanagerV2betaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> typeProvider;
-
-  /// Creates a new [GetTypeProviderDeploymentmanagerV2betaArgs].
-  /// [project] Optional.
-  /// [typeProvider] Required.
-  const GetTypeProviderDeploymentmanagerV2betaArgs({
-    this.project,
-    required this.typeProvider,
-  });
-
+class const GetTypeProviderDeploymentmanagerV2betaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> typeProvider,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'typeProvider': typeProvider,
-    };
+    return <String, dynamic>{'project': ?project, 'typeProvider': typeProvider};
   }
 
-  factory GetTypeProviderDeploymentmanagerV2betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetTypeProviderDeploymentmanagerV2betaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      typeProvider: pulumi.Input.fromValue(map['typeProvider'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      typeProvider: pulumi.decodeInput(
+        map['typeProvider'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

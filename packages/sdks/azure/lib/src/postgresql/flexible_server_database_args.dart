@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FlexibleServerDatabase.
 /// {@endtemplate}
 /// {@macro pulumi_postgresql_flexible_server_database_flexible_server_database_args_doc}
-class FlexibleServerDatabaseArgs {
+class const FlexibleServerDatabaseArgs({
   /// Specifies the Charset for the Azure PostgreSQL Flexible Server Database, which needs [to be a valid PostgreSQL Charset](https://www.postgresql.org/docs/current/static/multibyte.html). Defaults to `UTF8`. Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  final pulumi.Input<String?>? charset;
+  final pulumi.Input<String?>? charset,
+
   /// Specifies the Collation for the Azure PostgreSQL Flexible Server Database, which needs [to be a valid PostgreSQL Collation](https://www.postgresql.org/docs/current/static/collation.html). Defaults to `en_US.utf8`. Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  final pulumi.Input<String?>? collation;
+  final pulumi.Input<String?>? collation,
+
   /// Specifies the name of the PostgreSQL Database, which needs [to be a valid PostgreSQL identifier](https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS). Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Azure PostgreSQL Flexible Server from which to create this PostgreSQL Flexible Server Database. Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  final pulumi.Input<String> serverId;
-
-  /// Creates a new [FlexibleServerDatabaseArgs].
-  /// [charset] Specifies the Charset for the Azure PostgreSQL Flexible Server Database, which needs [to be a valid PostgreSQL Charset](https://www.postgresql.org/docs/current/static/multibyte.html). Defaults to `UTF8`. Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  /// [collation] Specifies the Collation for the Azure PostgreSQL Flexible Server Database, which needs [to be a valid PostgreSQL Collation](https://www.postgresql.org/docs/current/static/collation.html). Defaults to `en_US.utf8`. Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  /// [name] Specifies the name of the PostgreSQL Database, which needs [to be a valid PostgreSQL identifier](https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS). Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  /// [serverId] The ID of the Azure PostgreSQL Flexible Server from which to create this PostgreSQL Flexible Server Database. Changing this forces a new Azure PostgreSQL Flexible Server Database to be created.
-  const FlexibleServerDatabaseArgs({
-    this.charset,
-    this.collation,
-    this.name,
-    required this.serverId,
-  });
-
+  required final pulumi.Input<String> serverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'charset': ?charset,
@@ -37,12 +28,15 @@ class FlexibleServerDatabaseArgs {
     };
   }
 
-  factory FlexibleServerDatabaseArgs.fromMap(Map<String, dynamic> map) {
-    return FlexibleServerDatabaseArgs(
-      charset: (() { final guardedValue = map['charset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      collation: (() { final guardedValue = map['collation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      charset: pulumi.decodeOptionalInput(map['charset'], pulumi.decodeString),
+      collation: pulumi.decodeOptionalInput(
+        map['collation'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
     );
   }
 }

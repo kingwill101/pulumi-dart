@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityProfileWildfireAnalysisProfileWildfireOverride {
+class const SecurityProfileWildfireAnalysisProfileWildfireOverride({
   /// Threat action override.
   /// Possible values are: `WILDFIRE_DEFAULT_ACTION`, `WILDFIRE_ALLOW`, `WILDFIRE_ALERT`, `WILDFIRE_DENY`.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Required protocol to match.
   /// Possible values are: `WILDFIRE_SMTP`, `WILDFIRE_SMB`, `WILDFIRE_POP3`, `WILDFIRE_IMAP`, `WILDFIRE_HTTP2`, `WILDFIRE_HTTP`, `WILDFIRE_FTP`.
-  final pulumi.Input<String> protocol;
-
-  /// Creates a new [SecurityProfileWildfireAnalysisProfileWildfireOverride].
-  /// [action] Threat action override.
-  /// [protocol] Required protocol to match.
-  const SecurityProfileWildfireAnalysisProfileWildfireOverride({
-    required this.action,
-    required this.protocol,
-  });
-
+  required final pulumi.Input<String> protocol,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'protocol': protocol,
-    };
+    return <String, dynamic>{'action': action, 'protocol': protocol};
   }
 
-  factory SecurityProfileWildfireAnalysisProfileWildfireOverride.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileWildfireAnalysisProfileWildfireOverride(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The programming language used.
-enum GenerationLanguage implements pulumi.PulumiEnum<String> {
+enum GenerationLanguage(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueClojure("clojure"),
   valueCsharp("csharp"),
   valueErlang("erlang"),
@@ -16,16 +17,20 @@ enum GenerationLanguage implements pulumi.PulumiEnum<String> {
   valueRust("rust"),
   valueSwift("swift");
 
-  const GenerationLanguage(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GenerationLanguage fromValue(String value) {
-    for (final item in GenerationLanguage.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GenerationLanguage value: $value');
-  }
+  static GenerationLanguage fromValue(String value) => switch (value) {
+    "clojure" => .valueClojure,
+    "csharp" => .valueCsharp,
+    "erlang" => .valueErlang,
+    "go" => .valueGo,
+    "gomodule" => .valueGomodule,
+    "gradle" => .valueGradle,
+    "java" => .valueJava,
+    "javascript" => .valueJavascript,
+    "php" => .valuePhp,
+    "python" => .valuePython,
+    "ruby" => .valueRuby,
+    "rust" => .valueRust,
+    "swift" => .valueSwift,
+    _ => throw ArgumentError('Unknown GenerationLanguage value: $value'),
+  };
 }

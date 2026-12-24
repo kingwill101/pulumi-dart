@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_node.dart';
 import 'cluster_server_side_encryption.dart';
@@ -143,64 +144,84 @@ import 'cluster_state.dart';
 class Cluster extends pulumi.CustomResource {
   /// The ARN of the DAX cluster
   late final pulumi.Output<String> arn;
+
   /// List of Availability Zones in which the
   /// nodes will be created
   late final pulumi.Output<List<String>?> availabilityZones;
+
   /// The DNS name of the DAX cluster without the port appended
   late final pulumi.Output<String> clusterAddress;
+
   /// The type of encryption the
   /// cluster's endpoint should support. Valid values are: `NONE` and `TLS`.
   /// Default value is `NONE`.
   late final pulumi.Output<String?> clusterEndpointEncryptionType;
+
   /// Group identifier. DAX converts this name to
   /// lowercase
   late final pulumi.Output<String> clusterName;
+
   /// The configuration endpoint for this DAX cluster,
   /// consisting of a DNS name and a port number
   late final pulumi.Output<String> configurationEndpoint;
+
   /// Description for the cluster
   late final pulumi.Output<String?> description;
+
   /// Valid ARN that identifies
   /// an IAM role. At runtime, DAX will assume this role and use the role's
   /// permissions to access DynamoDB on your behalf
   late final pulumi.Output<String> iamRoleArn;
+
   /// Specifies the weekly time range for when
   /// maintenance on the cluster is performed. The format is `ddd:hh24:mi-ddd:hh24:mi`
   /// (24H Clock UTC). The minimum maintenance window is a 60 minute period. Example:
   /// `sun:05:00-sun:09:00`
   late final pulumi.Output<String> maintenanceWindow;
+
   /// The compute and memory capacity of the nodes. See
   /// [Nodes](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html#DAX.concepts.nodes) for supported node types
   late final pulumi.Output<String> nodeType;
+
   /// List of node objects including `id`, `address`, `port` and
   /// `availabilityZone`. Referenceable e.g., as
   /// `${aws_dax_cluster.test.nodes.0.address}`
   late final pulumi.Output<List<ClusterNode>> nodes;
+
   /// ARN of an
   /// SNS topic to send DAX notifications to. Example:
   /// `arn:aws:sns:us-east-1:012345678999:my_sns_topic`
   late final pulumi.Output<String?> notificationTopicArn;
+
   /// Name of the parameter group to associate
   /// with this DAX cluster
   late final pulumi.Output<String> parameterGroupName;
+
   /// The port used by the configuration endpoint
   late final pulumi.Output<int> port;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The number of nodes in the DAX cluster. A
   /// replication factor of 1 will create a single-node cluster, without any read
   /// replicas
   late final pulumi.Output<int> replicationFactor;
+
   /// One or more VPC security groups associated
   /// with the cluster
   late final pulumi.Output<List<String>> securityGroupIds;
+
   /// Encrypt at rest options
   late final pulumi.Output<ClusterServerSideEncryption?> serverSideEncryption;
+
   /// Name of the subnet group to be used for the
   /// cluster
   late final pulumi.Output<String> subnetGroupName;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -213,32 +234,68 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dax/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dax/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>?>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>?>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterAddress = registerOutput<String>('clusterAddress');
-    clusterEndpointEncryptionType = registerOutput<String?>('clusterEndpointEncryptionType');
+    clusterEndpointEncryptionType = registerOutput<String?>(
+      'clusterEndpointEncryptionType',
+    );
     clusterName = registerOutput<String>('clusterName');
     configurationEndpoint = registerOutput<String>('configurationEndpoint');
     description = registerOutput<String?>('description');
     iamRoleArn = registerOutput<String>('iamRoleArn');
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
     nodeType = registerOutput<String>('nodeType');
-    nodes = registerOutput<List<ClusterNode>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNode>(guardedValue, (value) => ClusterNode.fromMap((value as Map).cast<String, dynamic>())); });
+    nodes = registerOutput<List<ClusterNode>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNode.fromMap),
+      ),
+    );
     notificationTopicArn = registerOutput<String?>('notificationTopicArn');
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int>('replicationFactor');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    serverSideEncryption = registerOutput<ClusterServerSideEncryption?>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    serverSideEncryption = registerOutput<ClusterServerSideEncryption?>(
+      'serverSideEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterServerSideEncryption.fromMap),
+    );
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -260,32 +317,68 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dax/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dax/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>?>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>?>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterAddress = registerOutput<String>('clusterAddress');
-    clusterEndpointEncryptionType = registerOutput<String?>('clusterEndpointEncryptionType');
+    clusterEndpointEncryptionType = registerOutput<String?>(
+      'clusterEndpointEncryptionType',
+    );
     clusterName = registerOutput<String>('clusterName');
     configurationEndpoint = registerOutput<String>('configurationEndpoint');
     description = registerOutput<String?>('description');
     iamRoleArn = registerOutput<String>('iamRoleArn');
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
     nodeType = registerOutput<String>('nodeType');
-    nodes = registerOutput<List<ClusterNode>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNode>(guardedValue, (value) => ClusterNode.fromMap((value as Map).cast<String, dynamic>())); });
+    nodes = registerOutput<List<ClusterNode>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNode.fromMap),
+      ),
+    );
     notificationTopicArn = registerOutput<String?>('notificationTopicArn');
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int>('replicationFactor');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    serverSideEncryption = registerOutput<ClusterServerSideEncryption?>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    serverSideEncryption = registerOutput<ClusterServerSideEncryption?>(
+      'serverSideEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterServerSideEncryption.fromMap),
+    );
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -298,25 +391,61 @@ class Cluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>?>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>?>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterAddress = registerOutput<String>('clusterAddress');
-    clusterEndpointEncryptionType = registerOutput<String?>('clusterEndpointEncryptionType');
+    clusterEndpointEncryptionType = registerOutput<String?>(
+      'clusterEndpointEncryptionType',
+    );
     clusterName = registerOutput<String>('clusterName');
     configurationEndpoint = registerOutput<String>('configurationEndpoint');
     description = registerOutput<String?>('description');
     iamRoleArn = registerOutput<String>('iamRoleArn');
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
     nodeType = registerOutput<String>('nodeType');
-    nodes = registerOutput<List<ClusterNode>>('nodes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNode>(guardedValue, (value) => ClusterNode.fromMap((value as Map).cast<String, dynamic>())); });
+    nodes = registerOutput<List<ClusterNode>>(
+      'nodes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNode.fromMap),
+      ),
+    );
     notificationTopicArn = registerOutput<String?>('notificationTopicArn');
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int>('replicationFactor');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    serverSideEncryption = registerOutput<ClusterServerSideEncryption?>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    serverSideEncryption = registerOutput<ClusterServerSideEncryption?>(
+      'serverSideEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterServerSideEncryption.fromMap),
+    );
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ForNode provides information about which nodes should consume this endpoint.
-class ForNode {
+class const ForNode({
   /// name represents the name of the node.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ForNode].
-  /// [name] name represents the name of the node.
-  const ForNode({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory ForNode.fromMap(Map<String, dynamic> map) {
-    return ForNode(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

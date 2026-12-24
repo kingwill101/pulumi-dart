@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DEPRECATED 1.9 - This group version of IPBlock is deprecated by networking/v1/IPBlock. IPBlock describes a particular CIDR (Ex. "192.168.1.1/24") that is allowed to the pods matched by a NetworkPolicySpec's podSelector. The except entry describes CIDRs that should not be included within this rule.
-class IPBlock {
+class const IPBlock({
   /// CIDR is a string representing the IP Block Valid examples are "192.168.1.1/24"
-  final pulumi.Input<String> cidr;
+  required final pulumi.Input<String> cidr,
+
   /// Except is a slice of CIDRs that should not be included within an IP Block Valid examples are "192.168.1.1/24" Except values will be rejected if they are outside the CIDR range
-  final pulumi.Input<List<String>?>? except;
-
-  /// Creates a new [IPBlock].
-  /// [cidr] CIDR is a string representing the IP Block Valid examples are "192.168.1.1/24"
-  /// [except] Except is a slice of CIDRs that should not be included within an IP Block Valid examples are "192.168.1.1/24" Except values will be rejected if they are outside the CIDR range
-  const IPBlock({
-    required this.cidr,
-    this.except,
-  });
-
+  final pulumi.Input<List<String>?>? except,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidr': cidr,
-      'except': ?except,
-    };
+    return <String, dynamic>{'cidr': cidr, 'except': ?except};
   }
 
-  factory IPBlock.fromMap(Map<String, dynamic> map) {
-    return IPBlock(
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-      except: (() { final guardedValue = map['except']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString),
+      except: pulumi.decodeOptionalInput(
+        map['except'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

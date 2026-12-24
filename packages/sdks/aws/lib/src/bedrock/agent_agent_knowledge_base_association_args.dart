@@ -1,47 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_knowledge_base_association_timeouts.dart';
 
 /// {@template pulumi_bedrock_agent_agent_knowledge_base_association_agent_agent_knowledge_base_association_args_doc}
 /// The set of arguments for AgentAgentKnowledgeBaseAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_bedrock_agent_agent_knowledge_base_association_agent_agent_knowledge_base_association_args_doc}
-class AgentAgentKnowledgeBaseAssociationArgs {
+class const AgentAgentKnowledgeBaseAssociationArgs({
   /// Unique identifier of the agent with which you want to associate the knowledge base.
-  final pulumi.Input<String> agentId;
+  required final pulumi.Input<String> agentId,
+
   /// Version of the agent with which you want to associate the knowledge base. Valid values: `DRAFT`. Defaults to `DRAFT`.
-  final pulumi.Input<String?>? agentVersion;
+  final pulumi.Input<String?>? agentVersion,
+
   /// Description of what the agent should use the knowledge base for.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Unique identifier of the knowledge base to associate with the agent.
-  final pulumi.Input<String> knowledgeBaseId;
+  required final pulumi.Input<String> knowledgeBaseId,
+
   /// Whether to use the knowledge base when sending an [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html) request. Valid values: `ENABLED`, `DISABLED`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> knowledgeBaseState;
+  required final pulumi.Input<String> knowledgeBaseState,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-  final pulumi.Input<AgentAgentKnowledgeBaseAssociationTimeouts?>? timeouts;
-
-  /// Creates a new [AgentAgentKnowledgeBaseAssociationArgs].
-  /// [agentId] Unique identifier of the agent with which you want to associate the knowledge base.
-  /// [agentVersion] Version of the agent with which you want to associate the knowledge base. Valid values: `DRAFT`. Defaults to `DRAFT`.
-  /// [description] Description of what the agent should use the knowledge base for.
-  /// [knowledgeBaseId] Unique identifier of the knowledge base to associate with the agent.
-  /// [knowledgeBaseState] Whether to use the knowledge base when sending an [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html) request. Valid values: `ENABLED`, `DISABLED`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [timeouts] Optional.
-  const AgentAgentKnowledgeBaseAssociationArgs({
-    required this.agentId,
-    this.agentVersion,
-    required this.description,
-    required this.knowledgeBaseId,
-    required this.knowledgeBaseState,
-    this.region,
-    this.timeouts,
-  });
-
+  final pulumi.Input<String?>? region,
+  final pulumi.Input<AgentAgentKnowledgeBaseAssociationTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -50,19 +38,35 @@ class AgentAgentKnowledgeBaseAssociationArgs {
       'knowledgeBaseId': knowledgeBaseId,
       'knowledgeBaseState': knowledgeBaseState,
       'region': ?region,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<AgentAgentKnowledgeBaseAssociationTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            AgentAgentKnowledgeBaseAssociationTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory AgentAgentKnowledgeBaseAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return AgentAgentKnowledgeBaseAssociationArgs(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      agentVersion: (() { final guardedValue = map['agentVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      knowledgeBaseId: pulumi.Input.fromValue(map['knowledgeBaseId'] as String),
-      knowledgeBaseState: pulumi.Input.fromValue(map['knowledgeBaseState'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AgentAgentKnowledgeBaseAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      agentVersion: pulumi.decodeOptionalInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      knowledgeBaseId: pulumi.decodeInput(
+        map['knowledgeBaseId'],
+        pulumi.decodeString,
+      ),
+      knowledgeBaseState: pulumi.decodeInput(
+        map['knowledgeBaseState'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        AgentAgentKnowledgeBaseAssociationTimeouts.fromMap,
+      ),
     );
   }
 }

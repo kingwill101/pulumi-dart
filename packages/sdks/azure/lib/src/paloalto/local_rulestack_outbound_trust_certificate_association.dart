@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_rulestack_outbound_trust_certificate_association_args.dart';
 import 'local_rulestack_outbound_trust_certificate_association_state.dart';
 
@@ -248,7 +249,8 @@ import 'local_rulestack_outbound_trust_certificate_association_state.dart';
 /// This resource uses the following Azure API Providers:
 ///
 /// * `PaloAltoNetworks.Cloudngfw` - 2025-10-08
-class LocalRulestackOutboundTrustCertificateAssociation extends pulumi.CustomResource {
+class LocalRulestackOutboundTrustCertificateAssociation
+    extends pulumi.CustomResource {
   /// The ID of the Certificate to use as the Outbound Trust Certificate. Changing this forces a new Palo Alto Networks Rulestack Outbound Trust Certificate Association to be created.
   late final pulumi.Output<String> certificateId;
 
@@ -261,11 +263,11 @@ class LocalRulestackOutboundTrustCertificateAssociation extends pulumi.CustomRes
     LocalRulestackOutboundTrustCertificateAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackOutboundTrustCertificateAssociation:LocalRulestackOutboundTrustCertificateAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:paloalto/localRulestackOutboundTrustCertificateAssociation:LocalRulestackOutboundTrustCertificateAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     certificateId = registerOutput<String>('certificateId');
   }
 
@@ -288,11 +290,11 @@ class LocalRulestackOutboundTrustCertificateAssociation extends pulumi.CustomRes
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackOutboundTrustCertificateAssociation:LocalRulestackOutboundTrustCertificateAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:paloalto/localRulestackOutboundTrustCertificateAssociation:LocalRulestackOutboundTrustCertificateAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateId = registerOutput<String>('certificateId');
   }
 

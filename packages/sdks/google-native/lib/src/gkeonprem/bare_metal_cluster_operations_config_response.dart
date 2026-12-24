@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the bare metal user cluster's observability infrastructure.
-class BareMetalClusterOperationsConfigResponse {
+class const BareMetalClusterOperationsConfigResponse({
   /// Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics).
-  final pulumi.Input<bool> enableApplicationLogs;
-
-  /// Creates a new [BareMetalClusterOperationsConfigResponse].
-  /// [enableApplicationLogs] Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics).
-  const BareMetalClusterOperationsConfigResponse({
-    required this.enableApplicationLogs,
-  });
-
+  required final pulumi.Input<bool> enableApplicationLogs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableApplicationLogs': enableApplicationLogs,
-    };
+    return <String, dynamic>{'enableApplicationLogs': enableApplicationLogs};
   }
 
-  factory BareMetalClusterOperationsConfigResponse.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterOperationsConfigResponse(
-      enableApplicationLogs: pulumi.Input.fromValue(map['enableApplicationLogs'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableApplicationLogs: pulumi.decodeInput(
+        map['enableApplicationLogs'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

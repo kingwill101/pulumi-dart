@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMpaAccountScope.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_mpa_account_scope_get_mpa_account_scope_args_doc}
-class GetMpaAccountScopeArgs {
+class const GetMpaAccountScopeArgs({
   /// The Billing Account Name of the MPA account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The Customer Name in the above Billing Account.
-  final pulumi.Input<String> customerName;
-
-  /// Creates a new [GetMpaAccountScopeArgs].
-  /// [billingAccountName] The Billing Account Name of the MPA account.
-  /// [customerName] The Customer Name in the above Billing Account.
-  const GetMpaAccountScopeArgs({
-    required this.billingAccountName,
-    required this.customerName,
-  });
-
+  required final pulumi.Input<String> customerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -27,10 +20,16 @@ class GetMpaAccountScopeArgs {
     };
   }
 
-  factory GetMpaAccountScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetMpaAccountScopeArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      customerName: pulumi.Input.fromValue(map['customerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      customerName: pulumi.decodeInput(
+        map['customerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

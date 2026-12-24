@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomationRulePropertyValuesChangedConditionResponse {
-  final pulumi.Input<String?>? changeType;
-  final pulumi.Input<String?>? operator;
-  final pulumi.Input<String?>? propertyName;
-  final pulumi.Input<List<String>?>? propertyValues;
-
-  /// Creates a new [AutomationRulePropertyValuesChangedConditionResponse].
-  /// [changeType] Optional.
-  /// [operator] Optional.
-  /// [propertyName] Optional.
-  /// [propertyValues] Optional.
-  const AutomationRulePropertyValuesChangedConditionResponse({
-    this.changeType,
-    this.operator,
-    this.propertyName,
-    this.propertyValues,
-  });
-
+class const AutomationRulePropertyValuesChangedConditionResponse({
+  final pulumi.Input<String?>? changeType,
+  final pulumi.Input<String?>? operator,
+  final pulumi.Input<String?>? propertyName,
+  final pulumi.Input<List<String>?>? propertyValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'changeType': ?changeType,
@@ -29,12 +17,24 @@ class AutomationRulePropertyValuesChangedConditionResponse {
     };
   }
 
-  factory AutomationRulePropertyValuesChangedConditionResponse.fromMap(Map<String, dynamic> map) {
-    return AutomationRulePropertyValuesChangedConditionResponse(
-      changeType: (() { final guardedValue = map['changeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: (() { final guardedValue = map['operator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      propertyName: (() { final guardedValue = map['propertyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      propertyValues: (() { final guardedValue = map['propertyValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      changeType: pulumi.decodeOptionalInput(
+        map['changeType'],
+        pulumi.decodeString,
+      ),
+      operator: pulumi.decodeOptionalInput(
+        map['operator'],
+        pulumi.decodeString,
+      ),
+      propertyName: pulumi.decodeOptionalInput(
+        map['propertyName'],
+        pulumi.decodeString,
+      ),
+      propertyValues: pulumi.decodeOptionalInput(
+        map['propertyValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

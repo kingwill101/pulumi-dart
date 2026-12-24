@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DocumentClassifierVpcConfig {
+class const DocumentClassifierVpcConfig({
   /// List of security group IDs.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// List of VPC subnets.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [DocumentClassifierVpcConfig].
-  /// [securityGroupIds] List of security group IDs.
-  /// [subnets] List of VPC subnets.
-  const DocumentClassifierVpcConfig({
-    required this.securityGroupIds,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -23,10 +16,16 @@ class DocumentClassifierVpcConfig {
     };
   }
 
-  factory DocumentClassifierVpcConfig.fromMap(Map<String, dynamic> map) {
-    return DocumentClassifierVpcConfig(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

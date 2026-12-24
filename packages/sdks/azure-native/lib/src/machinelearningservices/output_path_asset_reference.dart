@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to an asset via its path in a job output.
-class OutputPathAssetReference {
+class const OutputPathAssetReference({
   /// ARM resource ID of the job.
-  final pulumi.Input<String?>? jobId;
+  final pulumi.Input<String?>? jobId,
+
   /// The path of the file/directory in the job output.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Enum to determine which reference method to use for an asset.
   /// Expected value is 'OutputPath'.
-  final pulumi.Input<String> referenceType;
-
-  /// Creates a new [OutputPathAssetReference].
-  /// [jobId] ARM resource ID of the job.
-  /// [path] The path of the file/directory in the job output.
-  /// [referenceType] Enum to determine which reference method to use for an asset.
-  const OutputPathAssetReference({
-    this.jobId,
-    this.path,
-    required this.referenceType,
-  });
-
+  required final pulumi.Input<String> referenceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobId': ?jobId,
@@ -30,11 +22,14 @@ class OutputPathAssetReference {
     };
   }
 
-  factory OutputPathAssetReference.fromMap(Map<String, dynamic> map) {
-    return OutputPathAssetReference(
-      jobId: (() { final guardedValue = map['jobId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      referenceType: pulumi.Input.fromValue(map['referenceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobId: pulumi.decodeOptionalInput(map['jobId'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      referenceType: pulumi.decodeInput(
+        map['referenceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

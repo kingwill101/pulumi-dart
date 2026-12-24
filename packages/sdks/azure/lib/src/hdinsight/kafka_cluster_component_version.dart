@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KafkaClusterComponentVersion {
+class const KafkaClusterComponentVersion({
   /// The version of Kafka which should be used for this HDInsight Kafka Cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String> kafka;
-
-  /// Creates a new [KafkaClusterComponentVersion].
-  /// [kafka] The version of Kafka which should be used for this HDInsight Kafka Cluster. Changing this forces a new resource to be created.
-  const KafkaClusterComponentVersion({
-    required this.kafka,
-  });
-
+  required final pulumi.Input<String> kafka,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kafka': kafka,
-    };
+    return <String, dynamic>{'kafka': kafka};
   }
 
-  factory KafkaClusterComponentVersion.fromMap(Map<String, dynamic> map) {
-    return KafkaClusterComponentVersion(
-      kafka: pulumi.Input.fromValue(map['kafka'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(kafka: pulumi.decodeInput(map['kafka'], pulumi.decodeString));
   }
 }

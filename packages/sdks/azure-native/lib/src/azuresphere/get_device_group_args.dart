@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeviceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_azuresphere_get_device_group_args_doc}
-class GetDeviceGroupArgs {
+class const GetDeviceGroupArgs({
   /// Name of catalog
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// Name of device group.
-  final pulumi.Input<String> deviceGroupName;
+  required final pulumi.Input<String> deviceGroupName,
+
   /// Name of product.
-  final pulumi.Input<String> productName;
+  required final pulumi.Input<String> productName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDeviceGroupArgs].
-  /// [catalogName] Name of catalog
-  /// [deviceGroupName] Name of device group.
-  /// [productName] Name of product.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDeviceGroupArgs({
-    required this.catalogName,
-    required this.deviceGroupName,
-    required this.productName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -37,12 +28,18 @@ class GetDeviceGroupArgs {
     };
   }
 
-  factory GetDeviceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeviceGroupArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      deviceGroupName: pulumi.Input.fromValue(map['deviceGroupName'] as String),
-      productName: pulumi.Input.fromValue(map['productName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      deviceGroupName: pulumi.decodeInput(
+        map['deviceGroupName'],
+        pulumi.decodeString,
+      ),
+      productName: pulumi.decodeInput(map['productName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

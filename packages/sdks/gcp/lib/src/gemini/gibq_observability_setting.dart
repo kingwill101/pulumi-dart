@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gibq_observability_setting_args.dart';
 import 'gibq_observability_setting_conversational_analytics_setting.dart';
 import 'gibq_observability_setting_state.dart';
@@ -176,9 +177,14 @@ import 'gibq_observability_setting_state.dart';
 class GibqObservabilitySetting extends pulumi.CustomResource {
   /// Settings for Conversational Analytics, which can be used to enable observability features.
   /// Structure is documented below.
-  late final pulumi.Output<GibqObservabilitySettingConversationalAnalyticsSetting?> conversationalAnalyticsSetting;
+  late final pulumi.Output<
+    GibqObservabilitySettingConversationalAnalyticsSetting?
+  >
+  conversationalAnalyticsSetting;
+
   /// Create time stamp.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -186,25 +192,33 @@ class GibqObservabilitySetting extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Id of the requesting object.
   late final pulumi.Output<String> gibqObservabilitySettingId;
+
   /// Labels as key value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String?> location;
+
   /// Identifier. Name of the resource.
   /// Format:projects/{project}/locations/{location}/gibqObservabilitySettings/{gibq_observability_setting}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Update time stamp.
   late final pulumi.Output<String> updateTime;
 
@@ -217,22 +231,51 @@ class GibqObservabilitySetting extends pulumi.CustomResource {
     GibqObservabilitySettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gemini/gibqObservabilitySetting:GibqObservabilitySetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    conversationalAnalyticsSetting = registerOutput<GibqObservabilitySettingConversationalAnalyticsSetting?>('conversationalAnalyticsSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GibqObservabilitySettingConversationalAnalyticsSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gemini/gibqObservabilitySetting:GibqObservabilitySetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    conversationalAnalyticsSetting =
+        registerOutput<GibqObservabilitySettingConversationalAnalyticsSetting?>(
+          'conversationalAnalyticsSetting',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GibqObservabilitySettingConversationalAnalyticsSetting.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gibqObservabilitySettingId = registerOutput<String>('gibqObservabilitySettingId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gibqObservabilitySettingId = registerOutput<String>(
+      'gibqObservabilitySettingId',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -255,21 +298,50 @@ class GibqObservabilitySetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gemini/gibqObservabilitySetting:GibqObservabilitySetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    conversationalAnalyticsSetting = registerOutput<GibqObservabilitySettingConversationalAnalyticsSetting?>('conversationalAnalyticsSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GibqObservabilitySettingConversationalAnalyticsSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gemini/gibqObservabilitySetting:GibqObservabilitySetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    conversationalAnalyticsSetting =
+        registerOutput<GibqObservabilitySettingConversationalAnalyticsSetting?>(
+          'conversationalAnalyticsSetting',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GibqObservabilitySettingConversationalAnalyticsSetting.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gibqObservabilitySettingId = registerOutput<String>('gibqObservabilitySettingId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gibqObservabilitySettingId = registerOutput<String>(
+      'gibqObservabilitySettingId',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -280,19 +352,48 @@ class GibqObservabilitySetting extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    conversationalAnalyticsSetting = registerOutput<GibqObservabilitySettingConversationalAnalyticsSetting?>('conversationalAnalyticsSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GibqObservabilitySettingConversationalAnalyticsSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    conversationalAnalyticsSetting =
+        registerOutput<GibqObservabilitySettingConversationalAnalyticsSetting?>(
+          'conversationalAnalyticsSetting',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GibqObservabilitySettingConversationalAnalyticsSetting.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gibqObservabilitySettingId = registerOutput<String>('gibqObservabilitySettingId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gibqObservabilitySettingId = registerOutput<String>(
+      'gibqObservabilitySettingId',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

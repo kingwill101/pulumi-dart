@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workflow_access_control.dart';
 import 'workflow_args.dart';
 import 'workflow_identity.dart';
@@ -184,40 +185,57 @@ import 'workflow_state.dart';
 class Workflow extends pulumi.CustomResource {
   /// A `accessControl` block as defined below.
   late final pulumi.Output<WorkflowAccessControl?> accessControl;
+
   /// The Access Endpoint for the Logic App Workflow.
   late final pulumi.Output<String> accessEndpoint;
+
   /// The list of access endpoint IP addresses of connector.
   late final pulumi.Output<List<String>> connectorEndpointIpAddresses;
+
   /// The list of outgoing IP addresses of connector.
   late final pulumi.Output<List<String>> connectorOutboundIpAddresses;
+
   /// Is the Logic App Workflow enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<WorkflowIdentity?> identity;
+
   /// The ID of the Integration Service Environment to which this Logic App Workflow belongs. Changing this forces a new Logic App Workflow to be created.
   late final pulumi.Output<String?> integrationServiceEnvironmentId;
+
   /// Specifies the supported Azure location where the Logic App Workflow exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The ID of the integration account linked by this Logic App Workflow.
   late final pulumi.Output<String?> logicAppIntegrationAccountId;
+
   /// Specifies the name of the Logic App Workflow. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A map of Key-Value pairs.
   ///
   /// &gt; **Note:** Any parameters specified must exist in the Schema defined in `workflowParameters`.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The name of the Resource Group in which the Logic App Workflow should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The list of access endpoint IP addresses of workflow.
   late final pulumi.Output<List<String>> workflowEndpointIpAddresses;
+
   /// The list of outgoing IP addresses of workflow.
   late final pulumi.Output<List<String>> workflowOutboundIpAddresses;
+
   /// Specifies a map of Key-Value pairs of the Parameter Definitions to use for this Logic App Workflow. The key is the parameter name, and the value is a JSON encoded string of the parameter definition (see: &lt;https://docs.microsoft.com/azure/logic-apps/logic-apps-workflow-definition-language#parameters&gt;).
   late final pulumi.Output<Map<String, String>?> workflowParameters;
+
   /// Specifies the Schema to use for this Logic App Workflow. Defaults to `https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> workflowSchema;
+
   /// Specifies the version of the Schema used for this Logic App Workflow. Defaults to `1.0.0.0`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> workflowVersion;
 
@@ -230,27 +248,81 @@ class Workflow extends pulumi.CustomResource {
     WorkflowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/workflow:Workflow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    accessControl = registerOutput<WorkflowAccessControl?>('accessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowAccessControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:logicapps/workflow:Workflow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    accessControl = registerOutput<WorkflowAccessControl?>(
+      'accessControl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkflowAccessControl.fromMap),
+    );
     accessEndpoint = registerOutput<String>('accessEndpoint');
-    connectorEndpointIpAddresses = registerOutput<List<String>>('connectorEndpointIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectorOutboundIpAddresses = registerOutput<List<String>>('connectorOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    connectorEndpointIpAddresses = registerOutput<List<String>>(
+      'connectorEndpointIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectorOutboundIpAddresses = registerOutput<List<String>>(
+      'connectorOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    identity = registerOutput<WorkflowIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationServiceEnvironmentId = registerOutput<String?>('integrationServiceEnvironmentId');
+    identity = registerOutput<WorkflowIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkflowIdentity.fromMap),
+    );
+    integrationServiceEnvironmentId = registerOutput<String?>(
+      'integrationServiceEnvironmentId',
+    );
     location = registerOutput<String>('location');
-    logicAppIntegrationAccountId = registerOutput<String?>('logicAppIntegrationAccountId');
+    logicAppIntegrationAccountId = registerOutput<String?>(
+      'logicAppIntegrationAccountId',
+    );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    workflowEndpointIpAddresses = registerOutput<List<String>>('workflowEndpointIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    workflowOutboundIpAddresses = registerOutput<List<String>>('workflowOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    workflowParameters = registerOutput<Map<String, String>?>('workflowParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    workflowEndpointIpAddresses = registerOutput<List<String>>(
+      'workflowEndpointIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    workflowOutboundIpAddresses = registerOutput<List<String>>(
+      'workflowOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    workflowParameters = registerOutput<Map<String, String>?>(
+      'workflowParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workflowSchema = registerOutput<String?>('workflowSchema');
     workflowVersion = registerOutput<String?>('workflowVersion');
   }
@@ -274,27 +346,81 @@ class Workflow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/workflow:Workflow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessControl = registerOutput<WorkflowAccessControl?>('accessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowAccessControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:logicapps/workflow:Workflow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessControl = registerOutput<WorkflowAccessControl?>(
+      'accessControl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkflowAccessControl.fromMap),
+    );
     accessEndpoint = registerOutput<String>('accessEndpoint');
-    connectorEndpointIpAddresses = registerOutput<List<String>>('connectorEndpointIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectorOutboundIpAddresses = registerOutput<List<String>>('connectorOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    connectorEndpointIpAddresses = registerOutput<List<String>>(
+      'connectorEndpointIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectorOutboundIpAddresses = registerOutput<List<String>>(
+      'connectorOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    identity = registerOutput<WorkflowIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationServiceEnvironmentId = registerOutput<String?>('integrationServiceEnvironmentId');
+    identity = registerOutput<WorkflowIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkflowIdentity.fromMap),
+    );
+    integrationServiceEnvironmentId = registerOutput<String?>(
+      'integrationServiceEnvironmentId',
+    );
     location = registerOutput<String>('location');
-    logicAppIntegrationAccountId = registerOutput<String?>('logicAppIntegrationAccountId');
+    logicAppIntegrationAccountId = registerOutput<String?>(
+      'logicAppIntegrationAccountId',
+    );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    workflowEndpointIpAddresses = registerOutput<List<String>>('workflowEndpointIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    workflowOutboundIpAddresses = registerOutput<List<String>>('workflowOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    workflowParameters = registerOutput<Map<String, String>?>('workflowParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    workflowEndpointIpAddresses = registerOutput<List<String>>(
+      'workflowEndpointIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    workflowOutboundIpAddresses = registerOutput<List<String>>(
+      'workflowOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    workflowParameters = registerOutput<Map<String, String>?>(
+      'workflowParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workflowSchema = registerOutput<String?>('workflowSchema');
     workflowVersion = registerOutput<String?>('workflowVersion');
   }
@@ -308,22 +434,76 @@ class Workflow extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessControl = registerOutput<WorkflowAccessControl?>('accessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowAccessControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessControl = registerOutput<WorkflowAccessControl?>(
+      'accessControl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkflowAccessControl.fromMap),
+    );
     accessEndpoint = registerOutput<String>('accessEndpoint');
-    connectorEndpointIpAddresses = registerOutput<List<String>>('connectorEndpointIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectorOutboundIpAddresses = registerOutput<List<String>>('connectorOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    connectorEndpointIpAddresses = registerOutput<List<String>>(
+      'connectorEndpointIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectorOutboundIpAddresses = registerOutput<List<String>>(
+      'connectorOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    identity = registerOutput<WorkflowIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationServiceEnvironmentId = registerOutput<String?>('integrationServiceEnvironmentId');
+    identity = registerOutput<WorkflowIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkflowIdentity.fromMap),
+    );
+    integrationServiceEnvironmentId = registerOutput<String?>(
+      'integrationServiceEnvironmentId',
+    );
     location = registerOutput<String>('location');
-    logicAppIntegrationAccountId = registerOutput<String?>('logicAppIntegrationAccountId');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    logicAppIntegrationAccountId = registerOutput<String?>(
+      'logicAppIntegrationAccountId',
+    );
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    workflowEndpointIpAddresses = registerOutput<List<String>>('workflowEndpointIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    workflowOutboundIpAddresses = registerOutput<List<String>>('workflowOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    workflowParameters = registerOutput<Map<String, String>?>('workflowParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    workflowEndpointIpAddresses = registerOutput<List<String>>(
+      'workflowEndpointIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    workflowOutboundIpAddresses = registerOutput<List<String>>(
+      'workflowOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    workflowParameters = registerOutput<Map<String, String>?>(
+      'workflowParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workflowSchema = registerOutput<String?>('workflowSchema');
     workflowVersion = registerOutput<String?>('workflowVersion');
   }

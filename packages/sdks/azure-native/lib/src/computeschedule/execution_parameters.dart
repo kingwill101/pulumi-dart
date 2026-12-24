@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'retry_policy.dart';
 
 /// Extra details needed to run the user's request
-class ExecutionParameters {
+class const ExecutionParameters({
   /// Details that could optimize the user's request
-  final pulumi.Input<dynamic>? optimizationPreference;
+  final pulumi.Input<dynamic>? optimizationPreference,
+
   /// Retry policy the user can pass
-  final pulumi.Input<RetryPolicy?>? retryPolicy;
-
-  /// Creates a new [ExecutionParameters].
-  /// [optimizationPreference] Details that could optimize the user's request
-  /// [retryPolicy] Retry policy the user can pass
-  const ExecutionParameters({
-    this.optimizationPreference,
-    this.retryPolicy,
-  });
-
+  final pulumi.Input<RetryPolicy?>? retryPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'optimizationPreference': ?optimizationPreference,
-      'retryPolicy': ?pulumi.Input.mapOptionalInputValue<RetryPolicy, Map<String, dynamic>>(retryPolicy, (value) => value.toMap()),
+      'retryPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RetryPolicy,
+            Map<String, dynamic>
+          >(retryPolicy, (value) => value.toMap()),
     };
   }
 
-  factory ExecutionParameters.fromMap(Map<String, dynamic> map) {
-    return ExecutionParameters(
-      optimizationPreference: (() { final guardedValue = map['optimizationPreference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      retryPolicy: (() { final guardedValue = map['retryPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optimizationPreference: pulumi.decodeOptionalInput(
+        map['optimizationPreference'],
+        (value) => value,
+      ),
+      retryPolicy: pulumi.decodeOptionalObjectInput(
+        map['retryPolicy'],
+        RetryPolicy.fromMap,
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RoutingConfig configures the behaviour of fleet logging feature.
-class FleetObservabilityRoutingConfigResponse {
+class const FleetObservabilityRoutingConfigResponse({
   /// mode configures the logs routing mode.
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [FleetObservabilityRoutingConfigResponse].
-  /// [mode] mode configures the logs routing mode.
-  const FleetObservabilityRoutingConfigResponse({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory FleetObservabilityRoutingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return FleetObservabilityRoutingConfigResponse(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

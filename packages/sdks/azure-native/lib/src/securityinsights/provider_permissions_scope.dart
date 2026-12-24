@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The scope on which the user should have permissions, in order to be able to create connections.
-enum ProviderPermissionsScope implements pulumi.PulumiEnum<String> {
+enum ProviderPermissionsScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSubscription("Subscription"),
   valueResourceGroup("ResourceGroup"),
   valueWorkspace("Workspace");
 
-  const ProviderPermissionsScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProviderPermissionsScope fromValue(String value) {
-    for (final item in ProviderPermissionsScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProviderPermissionsScope value: $value');
-  }
+  static ProviderPermissionsScope fromValue(String value) => switch (value) {
+    "Subscription" => .valueSubscription,
+    "ResourceGroup" => .valueResourceGroup,
+    "Workspace" => .valueWorkspace,
+    _ => throw ArgumentError('Unknown ProviderPermissionsScope value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/list_meta.dart';
 import 'service_cidr.dart';
 import 'service_cidrlist_args.dart';
@@ -7,10 +8,13 @@ import 'service_cidrlist_args.dart';
 class ServiceCIDRListNetworkingK8sIoV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// items is the list of ServiceCIDRs.
   late final pulumi.Output<List<ServiceCIDR>> items;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ListMeta> metadata;
 
@@ -23,15 +27,24 @@ class ServiceCIDRListNetworkingK8sIoV1 extends pulumi.CustomResource {
     ServiceCIDRListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:networking.k8s.io/v1:ServiceCIDRList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:networking.k8s.io/v1:ServiceCIDRList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<ServiceCIDR>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCIDR>(guardedValue, (value) => ServiceCIDR.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ServiceCIDR>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCIDR.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ServiceCIDRListNetworkingK8sIoV1] resource.
@@ -44,8 +57,17 @@ class ServiceCIDRListNetworkingK8sIoV1 extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<ServiceCIDR>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCIDR>(guardedValue, (value) => ServiceCIDR.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ServiceCIDR>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCIDR.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_export_args.dart';
 import 'data_export_data_export_status.dart';
 import 'data_export_ingestion_label.dart';
@@ -557,37 +558,52 @@ import 'data_export_state.dart';
 class DataExport extends pulumi.CustomResource {
   /// Timestamp indicating when the DataExport resource was created.
   late final pulumi.Output<String> createTime;
+
   /// The unique identifier for the data export.
   late final pulumi.Output<String> dataExportId;
+
   /// Status of the current export.
   /// Structure is documented below.
   late final pulumi.Output<List<DataExportDataExportStatus>> dataExportStatuses;
+
   /// Last, exclusive time from the range.
   late final pulumi.Output<String> endTime;
+
   /// The estimated export volume in bytes.
   late final pulumi.Output<int> estimatedVolume;
+
   /// Actual volume of data exported.
   late final pulumi.Output<int> exportedVolume;
+
   /// Link to the destination Cloud Storage bucket.
   late final pulumi.Output<String> gcsBucket;
+
   /// The specific log types to include in the Data Export request.
   late final pulumi.Output<List<String>> includeLogTypes;
+
   /// The ingestion labels used to filter the export.
   /// Structure is documented below.
   late final pulumi.Output<List<DataExportIngestionLabel>?> ingestionLabels;
+
   /// The unique identifier for the Chronicle instance.
   late final pulumi.Output<String> instance;
+
   /// The location of the resource.
   late final pulumi.Output<String> location;
+
   /// The resource name of the data export.
   late final pulumi.Output<String> name;
+
   /// The namespaces used to filter the export.
   late final pulumi.Output<List<String>?> namespaces;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Start, inclusive time from the range.
   late final pulumi.Output<String> startTime;
+
   /// Timestamp indicating the last time the DataExport resource was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -600,24 +616,50 @@ class DataExport extends pulumi.CustomResource {
     DataExportArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataExport:DataExport',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/dataExport:DataExport',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataExportId = registerOutput<String>('dataExportId');
-    dataExportStatuses = registerOutput<List<DataExportDataExportStatus>>('dataExportStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExportDataExportStatus>(guardedValue, (value) => DataExportDataExportStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    dataExportStatuses = registerOutput<List<DataExportDataExportStatus>>(
+      'dataExportStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportDataExportStatus.fromMap),
+      ),
+    );
     endTime = registerOutput<String>('endTime');
     estimatedVolume = registerOutput<int>('estimatedVolume');
     exportedVolume = registerOutput<int>('exportedVolume');
     gcsBucket = registerOutput<String>('gcsBucket');
-    includeLogTypes = registerOutput<List<String>>('includeLogTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ingestionLabels = registerOutput<List<DataExportIngestionLabel>?>('ingestionLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExportIngestionLabel>(guardedValue, (value) => DataExportIngestionLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    includeLogTypes = registerOutput<List<String>>(
+      'includeLogTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ingestionLabels = registerOutput<List<DataExportIngestionLabel>?>(
+      'ingestionLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportIngestionLabel.fromMap),
+      ),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    namespaces = registerOutput<List<String>?>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    namespaces = registerOutput<List<String>?>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     startTime = registerOutput<String>('startTime');
     updateTime = registerOutput<String>('updateTime');
@@ -642,24 +684,50 @@ class DataExport extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataExport:DataExport',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/dataExport:DataExport',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataExportId = registerOutput<String>('dataExportId');
-    dataExportStatuses = registerOutput<List<DataExportDataExportStatus>>('dataExportStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExportDataExportStatus>(guardedValue, (value) => DataExportDataExportStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    dataExportStatuses = registerOutput<List<DataExportDataExportStatus>>(
+      'dataExportStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportDataExportStatus.fromMap),
+      ),
+    );
     endTime = registerOutput<String>('endTime');
     estimatedVolume = registerOutput<int>('estimatedVolume');
     exportedVolume = registerOutput<int>('exportedVolume');
     gcsBucket = registerOutput<String>('gcsBucket');
-    includeLogTypes = registerOutput<List<String>>('includeLogTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ingestionLabels = registerOutput<List<DataExportIngestionLabel>?>('ingestionLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExportIngestionLabel>(guardedValue, (value) => DataExportIngestionLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    includeLogTypes = registerOutput<List<String>>(
+      'includeLogTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ingestionLabels = registerOutput<List<DataExportIngestionLabel>?>(
+      'ingestionLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportIngestionLabel.fromMap),
+      ),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    namespaces = registerOutput<List<String>?>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    namespaces = registerOutput<List<String>?>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     startTime = registerOutput<String>('startTime');
     updateTime = registerOutput<String>('updateTime');
@@ -676,17 +744,43 @@ class DataExport extends pulumi.CustomResource {
       ) {
     createTime = registerOutput<String>('createTime');
     dataExportId = registerOutput<String>('dataExportId');
-    dataExportStatuses = registerOutput<List<DataExportDataExportStatus>>('dataExportStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExportDataExportStatus>(guardedValue, (value) => DataExportDataExportStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    dataExportStatuses = registerOutput<List<DataExportDataExportStatus>>(
+      'dataExportStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportDataExportStatus.fromMap),
+      ),
+    );
     endTime = registerOutput<String>('endTime');
     estimatedVolume = registerOutput<int>('estimatedVolume');
     exportedVolume = registerOutput<int>('exportedVolume');
     gcsBucket = registerOutput<String>('gcsBucket');
-    includeLogTypes = registerOutput<List<String>>('includeLogTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ingestionLabels = registerOutput<List<DataExportIngestionLabel>?>('ingestionLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExportIngestionLabel>(guardedValue, (value) => DataExportIngestionLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    includeLogTypes = registerOutput<List<String>>(
+      'includeLogTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ingestionLabels = registerOutput<List<DataExportIngestionLabel>?>(
+      'ingestionLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportIngestionLabel.fromMap),
+      ),
+    );
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    namespaces = registerOutput<List<String>?>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    namespaces = registerOutput<List<String>?>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     startTime = registerOutput<String>('startTime');
     updateTime = registerOutput<String>('updateTime');

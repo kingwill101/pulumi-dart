@@ -71,32 +71,32 @@ func TestGeneratePackageEmitsNamedTypesAndRefs(t *testing.T) {
 	assert.Contains(t, content, "enum WidgetMode")
 	assert.Contains(t, content, `readOnly("read-only"),`)
 	assert.Contains(t, content, `readWrite("read-write");`)
-	assert.Contains(t, content, "const WidgetMode(this.wireValue);")
-	assert.Contains(t, content, "final String wireValue;")
+	assert.Contains(t, content, "enum WidgetMode(@override final String wireValue)")
+	assert.Contains(t, content, "enum WidgetMode(@override final String wireValue)")
 	assert.Contains(t, content, "static WidgetMode fromValue(String value)")
 
-	assert.Contains(t, content, "class WidgetMetadata")
-	assert.Contains(t, content, "final pulumi.Input<String> owner;")
-	assert.Contains(t, content, "final pulumi.Input<WidgetMode> mode;")
+	assert.Contains(t, content, "class const WidgetMetadata({")
+	assert.Contains(t, content, "final pulumi.Input<String> owner,")
+	assert.Contains(t, content, "final pulumi.Input<WidgetMode> mode,")
 	assert.Contains(t, content, "'mode': pulumi.Input.mapInputValue<WidgetMode, String>(mode, (value) => value.wireValue),")
-	assert.Contains(t, content, "mode: pulumi.Input.fromValue(WidgetMode.fromValue(map['mode']! as String))")
+	assert.Contains(t, content, "mode: pulumi.decodeEnumInput(map['mode'], WidgetMode.fromValue)")
 
-	assert.Contains(t, content, "class WidgetArgs")
-	assert.Contains(t, content, "final pulumi.Input<WidgetMode> mode;")
-	assert.Contains(t, content, "final pulumi.Input<WidgetMetadata?>? metadata;")
-	assert.Contains(t, content, "metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WidgetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),")
-	assert.Contains(t, content, "mode: pulumi.Input.fromValue(WidgetMode.fromValue(map['mode']! as String))")
+	assert.Contains(t, content, "class const WidgetArgs({")
+	assert.Contains(t, content, "final pulumi.Input<WidgetMode> mode,")
+	assert.Contains(t, content, "final pulumi.Input<WidgetMetadata?>? metadata,")
+	assert.Contains(t, content, "metadata: pulumi.decodeOptionalObjectInput(map['metadata'], WidgetMetadata.fromMap),")
+	assert.Contains(t, content, "mode: pulumi.decodeEnumInput(map['mode'], WidgetMode.fromValue)")
 	assert.Contains(
 		t,
 		content,
 		"'metadata': ?pulumi.Input.mapOptionalInputValue<WidgetMetadata, Map<String, dynamic>>(metadata, (value) => value.toMap()),",
 	)
 
-	assert.Contains(t, content, "class GetWidgetDetailsResult")
-	assert.Contains(t, content, "final WidgetMetadata? metadata;")
-	assert.Contains(t, content, "return WidgetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>())")
-	assert.Contains(t, content, "final WidgetMode? mode;")
-	assert.Contains(t, content, "return WidgetMode.fromValue(guardedValue as String)")
+	assert.Contains(t, content, "class const GetWidgetDetailsResult({")
+	assert.Contains(t, content, "final WidgetMetadata? metadata,")
+	assert.Contains(t, content, "metadata: pulumi.decodeNullableObject(map['metadata'], WidgetMetadata.fromMap)")
+	assert.Contains(t, content, "final WidgetMode? mode,")
+	assert.Contains(t, content, "mode: pulumi.decodeEnumOptional(map['mode'], WidgetMode.fromValue)")
 }
 
 func TestGeneratePackageFromMapUsesNonNullDecodeForOptionalObjectProperties(t *testing.T) {
@@ -144,12 +144,12 @@ func TestGeneratePackageFromMapUsesNonNullDecodeForOptionalObjectProperties(t *t
 	assert.Contains(
 		t,
 		content,
-		"metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WidgetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),",
+		"metadata: pulumi.decodeOptionalObjectInput(map['metadata'], WidgetMetadata.fromMap),",
 	)
 	assert.Contains(
 		t,
 		content,
-		"metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return WidgetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),",
+		"metadata: pulumi.decodeNullableObject(map['metadata'], WidgetMetadata.fromMap),",
 	)
 }
 
@@ -182,7 +182,7 @@ func TestGeneratePackageTreatsEmptyObjectTypesAsMaps(t *testing.T) {
 	require.NoError(t, err)
 
 	_, content := readGeneratedPackageLibraries(t, targetDir, "pulumi_sample")
-	assert.Contains(t, content, "final pulumi.Input<Map<String, dynamic>?>? opaque;")
+	assert.Contains(t, content, "final pulumi.Input<Map<String, dynamic>?>? opaque,")
 	assert.Contains(t, content, "'opaque': ?opaque,")
 	assert.NotContains(t, content, "Input<Opaque>")
 	assert.NotContains(t, content, "index/opaque.dart")
@@ -258,7 +258,7 @@ func TestGeneratePackageAvoidsResourceTypeNameCollisions(t *testing.T) {
 	require.NoError(t, err)
 
 	_, content := readGeneratedPackageLibraries(t, targetDir, "pulumi_sample")
-	assert.Contains(t, content, "class Widget {")
+	assert.Contains(t, content, "class const Widget({")
 	assert.Contains(t, content, "class WidgetResource extends pulumi.CustomResource")
 	assert.Contains(t, content, "export 'index/widget_resource.dart';")
 }

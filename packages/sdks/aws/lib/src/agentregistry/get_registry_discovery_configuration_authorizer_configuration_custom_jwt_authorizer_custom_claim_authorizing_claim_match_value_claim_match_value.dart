@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerCustomClaimAuthorizingClaimMatchValueClaimMatchValue {
+class const GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerCustomClaimAuthorizingClaimMatchValueClaimMatchValue({
   /// Single string value to match.
-  final pulumi.Input<String> matchValueString;
+  required final pulumi.Input<String> matchValueString,
+
   /// Set of string values to match.
-  final pulumi.Input<List<String>> matchValueStringLists;
-
-  /// Creates a new [GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerCustomClaimAuthorizingClaimMatchValueClaimMatchValue].
-  /// [matchValueString] Single string value to match.
-  /// [matchValueStringLists] Set of string values to match.
-  const GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerCustomClaimAuthorizingClaimMatchValueClaimMatchValue({
-    required this.matchValueString,
-    required this.matchValueStringLists,
-  });
-
+  required final pulumi.Input<List<String>> matchValueStringLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchValueString': matchValueString,
@@ -23,10 +16,16 @@ class GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorize
     };
   }
 
-  factory GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerCustomClaimAuthorizingClaimMatchValueClaimMatchValue.fromMap(Map<String, dynamic> map) {
-    return GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerCustomClaimAuthorizingClaimMatchValueClaimMatchValue(
-      matchValueString: pulumi.Input.fromValue(map['matchValueString'] as String),
-      matchValueStringLists: pulumi.Input.fromValue((map['matchValueStringLists'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchValueString: pulumi.decodeInput(
+        map['matchValueString'],
+        pulumi.decodeString,
+      ),
+      matchValueStringLists: pulumi.decodeInput(
+        map['matchValueStringLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

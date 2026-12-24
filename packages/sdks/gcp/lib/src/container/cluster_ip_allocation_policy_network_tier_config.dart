@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterIpAllocationPolicyNetworkTierConfig {
+class const ClusterIpAllocationPolicyNetworkTierConfig({
   /// Network tier configuration.
   /// Accepted values are:
   /// * `NETWORK_TIER_DEFAULT`: (Default) Use project-level configuration.
   /// * `NETWORK_TIER_PREMIUM`: Premium network tier.
   /// * `NETWORK_TIER_STANDARD`: Standard network tier.
-  final pulumi.Input<String> networkTier;
-
-  /// Creates a new [ClusterIpAllocationPolicyNetworkTierConfig].
-  /// [networkTier] Network tier configuration.
-  const ClusterIpAllocationPolicyNetworkTierConfig({
-    required this.networkTier,
-  });
-
+  required final pulumi.Input<String> networkTier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'networkTier': networkTier,
-    };
+    return <String, dynamic>{'networkTier': networkTier};
   }
 
-  factory ClusterIpAllocationPolicyNetworkTierConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterIpAllocationPolicyNetworkTierConfig(
-      networkTier: pulumi.Input.fromValue(map['networkTier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkTier: pulumi.decodeInput(map['networkTier'], pulumi.decodeString),
     );
   }
 }

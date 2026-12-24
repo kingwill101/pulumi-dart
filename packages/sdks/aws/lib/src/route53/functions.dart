@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_delegation_set_args.dart';
 import 'get_delegation_set_result.dart';
 import 'get_profiles_profile_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetDelegationSetResult> getDelegationSetOutput(
   GetDelegationSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getDelegationSet:getDelegationSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDelegationSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getDelegationSet:getDelegationSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDelegationSetResult.fromMap);
 }
 
 /// Provides details about an AWS Route 53 Profile.
@@ -391,11 +394,13 @@ pulumi.Output<GetProfilesProfileResult> getProfilesProfileOutput(
   GetProfilesProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getProfilesProfile:getProfilesProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfilesProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getProfilesProfile:getProfilesProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfilesProfileResult.fromMap);
 }
 
 /// Data source for managing an AWS Route 53 Profiles.
@@ -512,11 +517,13 @@ pulumi.Output<GetProfilesProfilesResult> getProfilesProfilesOutput(
   GetProfilesProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getProfilesProfiles:getProfilesProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfilesProfilesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getProfilesProfiles:getProfilesProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfilesProfilesResult.fromMap);
 }
 
 /// `aws.route53.ResolverQueryLogConfig` provides details about a specific Route53 Resolver Query Logging Configuration.
@@ -813,11 +820,13 @@ pulumi.Output<GetQueryLogConfigResult> getQueryLogConfigOutput(
   GetQueryLogConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getQueryLogConfig:getQueryLogConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueryLogConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getQueryLogConfig:getQueryLogConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueryLogConfigResult.fromMap);
 }
 
 /// Use this data source to get the details of resource records in a Route 53 hosted zone.
@@ -1128,11 +1137,13 @@ pulumi.Output<GetRecordsResult> getRecordsOutput(
   GetRecordsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getRecords:getRecords',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecordsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getRecords:getRecords',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecordsResult.fromMap);
 }
 
 /// `aws.route53.ResolverEndpoint` provides details about a specific Route53 Resolver Endpoint.
@@ -1393,11 +1404,13 @@ pulumi.Output<GetResolverEndpointResult> getResolverEndpointOutput(
   GetResolverEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverEndpoint:getResolverEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverEndpoint:getResolverEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverEndpointResult.fromMap);
 }
 
 /// `aws.route53.ResolverFirewallConfig` provides details about a specific a Route 53 Resolver DNS Firewall config.
@@ -1526,11 +1539,13 @@ pulumi.Output<GetResolverFirewallConfigResult> getResolverFirewallConfigOutput(
   GetResolverFirewallConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverFirewallConfig:getResolverFirewallConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverFirewallConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverFirewallConfig:getResolverFirewallConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverFirewallConfigResult.fromMap);
 }
 
 /// `aws.route53.ResolverFirewallDomainList` Retrieves the specified firewall domain list.
@@ -1655,15 +1670,18 @@ Future<GetResolverFirewallDomainListResult> getResolverFirewallDomainList(
   return GetResolverFirewallDomainListResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverFirewallDomainListResult> getResolverFirewallDomainListOutput(
+pulumi.Output<GetResolverFirewallDomainListResult>
+getResolverFirewallDomainListOutput(
   GetResolverFirewallDomainListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverFirewallDomainList:getResolverFirewallDomainList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverFirewallDomainListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverFirewallDomainList:getResolverFirewallDomainList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverFirewallDomainListResult.fromMap);
 }
 
 /// `aws.route53.ResolverFirewallRuleGroup` Retrieves the specified firewall rule group.
@@ -1788,15 +1806,18 @@ Future<GetResolverFirewallRuleGroupResult> getResolverFirewallRuleGroup(
   return GetResolverFirewallRuleGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverFirewallRuleGroupResult> getResolverFirewallRuleGroupOutput(
+pulumi.Output<GetResolverFirewallRuleGroupResult>
+getResolverFirewallRuleGroupOutput(
   GetResolverFirewallRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverFirewallRuleGroup:getResolverFirewallRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverFirewallRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverFirewallRuleGroup:getResolverFirewallRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverFirewallRuleGroupResult.fromMap);
 }
 
 /// `aws.route53.ResolverFirewallRuleGroupAssociation` Retrieves the specified firewall rule group association.
@@ -1908,7 +1929,8 @@ pulumi.Output<GetResolverFirewallRuleGroupResult> getResolverFirewallRuleGroupOu
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_route53_get_resolver_firewall_rule_group_association_get_resolver_firewall_rule_group_association_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResolverFirewallRuleGroupAssociationResult> getResolverFirewallRuleGroupAssociation(
+Future<GetResolverFirewallRuleGroupAssociationResult>
+getResolverFirewallRuleGroupAssociation(
   GetResolverFirewallRuleGroupAssociationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1921,15 +1943,18 @@ Future<GetResolverFirewallRuleGroupAssociationResult> getResolverFirewallRuleGro
   return GetResolverFirewallRuleGroupAssociationResult.fromMap(result);
 }
 
-pulumi.Output<GetResolverFirewallRuleGroupAssociationResult> getResolverFirewallRuleGroupAssociationOutput(
+pulumi.Output<GetResolverFirewallRuleGroupAssociationResult>
+getResolverFirewallRuleGroupAssociationOutput(
   GetResolverFirewallRuleGroupAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverFirewallRuleGroupAssociation:getResolverFirewallRuleGroupAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverFirewallRuleGroupAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverFirewallRuleGroupAssociation:getResolverFirewallRuleGroupAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverFirewallRuleGroupAssociationResult.fromMap);
 }
 
 /// `aws.route53.getResolverFirewallRules` Provides details about rules in a specific Route53 Resolver Firewall rule group.
@@ -2056,11 +2081,13 @@ pulumi.Output<GetResolverFirewallRulesResult> getResolverFirewallRulesOutput(
   GetResolverFirewallRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverFirewallRules:getResolverFirewallRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverFirewallRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverFirewallRules:getResolverFirewallRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverFirewallRulesResult.fromMap);
 }
 
 /// `aws.route53.ResolverRule` provides details about a specific Route53 Resolver rule.
@@ -2194,11 +2221,13 @@ pulumi.Output<GetResolverRuleResult> getResolverRuleOutput(
   GetResolverRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverRule:getResolverRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverRule:getResolverRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverRuleResult.fromMap);
 }
 
 /// `aws.route53.getResolverRules` provides details about a set of Route53 Resolver rules.
@@ -2554,11 +2583,13 @@ pulumi.Output<GetResolverRulesResult> getResolverRulesOutput(
   GetResolverRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getResolverRules:getResolverRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResolverRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getResolverRules:getResolverRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResolverRulesResult.fromMap);
 }
 
 /// Generates an Route53 traffic policy document in JSON format for use with resources that expect policy documents such as `aws.route53.TrafficPolicy`.
@@ -3482,11 +3513,13 @@ pulumi.Output<GetTrafficPolicyDocumentResult> getTrafficPolicyDocumentOutput(
   GetTrafficPolicyDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getTrafficPolicyDocument:getTrafficPolicyDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrafficPolicyDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getTrafficPolicyDocument:getTrafficPolicyDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrafficPolicyDocumentResult.fromMap);
 }
 
 /// `aws.route53.Zone` provides details about a specific Route 53 Hosted Zone.
@@ -3828,11 +3861,13 @@ pulumi.Output<GetZoneResult> getZoneOutput(
   GetZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getZone:getZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getZone:getZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneResult.fromMap);
 }
 
 /// This resource can be useful for getting back a list of Route53 Hosted Zone IDs for a Region.
@@ -3943,10 +3978,7 @@ pulumi.Output<GetZoneResult> getZoneOutput(
 ///   example: ${all.ids}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetZonesResult> getZones(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetZonesResult> getZones({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'aws:route53/getZones:getZones',
@@ -3956,13 +3988,14 @@ Future<GetZonesResult> getZones(
   return GetZonesResult.fromMap(result);
 }
 
-pulumi.Output<GetZonesResult> getZonesOutput(
-  {
+pulumi.Output<GetZonesResult> getZonesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:route53/getZones:getZones',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetZonesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:route53/getZones:getZones',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetZonesResult.fromMap);
 }

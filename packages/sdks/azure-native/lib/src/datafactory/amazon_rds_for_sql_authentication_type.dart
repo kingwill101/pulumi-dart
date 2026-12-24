@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type used for authentication. Type: string.
-enum AmazonRdsForSqlAuthenticationType implements pulumi.PulumiEnum<String> {
+enum AmazonRdsForSqlAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sQL("SQL"),
   windows("Windows");
 
-  const AmazonRdsForSqlAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AmazonRdsForSqlAuthenticationType fromValue(String value) {
-    for (final item in AmazonRdsForSqlAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AmazonRdsForSqlAuthenticationType value: $value');
-  }
+  static AmazonRdsForSqlAuthenticationType fromValue(String value) =>
+      switch (value) {
+        "SQL" => .sQL,
+        "Windows" => .windows,
+        _ => throw ArgumentError(
+          'Unknown AmazonRdsForSqlAuthenticationType value: $value',
+        ),
+      };
 }

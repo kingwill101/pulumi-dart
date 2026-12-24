@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of PartitionedPrefix
-class PartitionedPrefix {
+class const PartitionedPrefix({
   /// Specifies the partition date source for the partitioned prefix. PartitionDateSource can be EventTime or DeliveryTime.
-  final pulumi.Input<dynamic>? partitionDateSource;
-
-  /// Creates a new [PartitionedPrefix].
-  /// [partitionDateSource] Specifies the partition date source for the partitioned prefix. PartitionDateSource can be EventTime or DeliveryTime.
-  const PartitionedPrefix({
-    this.partitionDateSource,
-  });
-
+  final pulumi.Input<dynamic>? partitionDateSource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partitionDateSource': ?partitionDateSource,
-    };
+    return <String, dynamic>{'partitionDateSource': ?partitionDateSource};
   }
 
-  factory PartitionedPrefix.fromMap(Map<String, dynamic> map) {
-    return PartitionedPrefix(
-      partitionDateSource: (() { final guardedValue = map['partitionDateSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionDateSource: pulumi.decodeOptionalInput(
+        map['partitionDateSource'],
+        (value) => value,
+      ),
     );
   }
 }

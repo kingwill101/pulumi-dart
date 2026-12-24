@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties pertaining to the UnknownTarget
-class UnknownTarget {
+class const UnknownTarget({
   /// Dictionary of string-&gt;string pairs containing information about the Storage Target.
-  final pulumi.Input<Map<String, String>?>? attributes;
-
-  /// Creates a new [UnknownTarget].
-  /// [attributes] Dictionary of string-&gt;string pairs containing information about the Storage Target.
-  const UnknownTarget({
-    this.attributes,
-  });
-
+  final pulumi.Input<Map<String, String>?>? attributes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attributes': ?attributes,
-    };
+    return <String, dynamic>{'attributes': ?attributes};
   }
 
-  factory UnknownTarget.fromMap(Map<String, dynamic> map) {
-    return UnknownTarget(
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeOptionalInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

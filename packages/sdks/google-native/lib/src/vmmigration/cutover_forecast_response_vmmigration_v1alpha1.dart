@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CutoverForecast holds information about future CutoverJobs of a MigratingVm.
-class CutoverForecastResponseVmmigrationV1alpha1 {
+class const CutoverForecastResponseVmmigrationV1alpha1({
   /// Estimation of the CutoverJob duration.
-  final pulumi.Input<String> estimatedCutoverJobDuration;
-
-  /// Creates a new [CutoverForecastResponseVmmigrationV1alpha1].
-  /// [estimatedCutoverJobDuration] Estimation of the CutoverJob duration.
-  const CutoverForecastResponseVmmigrationV1alpha1({
-    required this.estimatedCutoverJobDuration,
-  });
-
+  required final pulumi.Input<String> estimatedCutoverJobDuration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'estimatedCutoverJobDuration': estimatedCutoverJobDuration,
     };
   }
 
-  factory CutoverForecastResponseVmmigrationV1alpha1.fromMap(Map<String, dynamic> map) {
-    return CutoverForecastResponseVmmigrationV1alpha1(
-      estimatedCutoverJobDuration: pulumi.Input.fromValue(map['estimatedCutoverJobDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      estimatedCutoverJobDuration: pulumi.decodeInput(
+        map['estimatedCutoverJobDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

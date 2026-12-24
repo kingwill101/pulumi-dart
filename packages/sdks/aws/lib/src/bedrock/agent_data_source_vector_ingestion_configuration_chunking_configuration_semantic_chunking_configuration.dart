@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticChunkingConfiguration {
+class const AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticChunkingConfiguration({
   /// Dissimilarity threshold for splitting chunks.
-  final pulumi.Input<int> breakpointPercentileThreshold;
+  required final pulumi.Input<int> breakpointPercentileThreshold,
+
   /// Buffer size.
-  final pulumi.Input<int> bufferSize;
+  required final pulumi.Input<int> bufferSize,
+
   /// Maximum number of tokens a chunk can contain.
-  final pulumi.Input<int> maxToken;
-
-  /// Creates a new [AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticChunkingConfiguration].
-  /// [breakpointPercentileThreshold] Dissimilarity threshold for splitting chunks.
-  /// [bufferSize] Buffer size.
-  /// [maxToken] Maximum number of tokens a chunk can contain.
-  const AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticChunkingConfiguration({
-    required this.breakpointPercentileThreshold,
-    required this.bufferSize,
-    required this.maxToken,
-  });
-
+  required final pulumi.Input<int> maxToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'breakpointPercentileThreshold': breakpointPercentileThreshold,
@@ -28,11 +20,14 @@ class AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticCh
     };
   }
 
-  factory AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticChunkingConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceVectorIngestionConfigurationChunkingConfigurationSemanticChunkingConfiguration(
-      breakpointPercentileThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['breakpointPercentileThreshold'])),
-      bufferSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bufferSize'])),
-      maxToken: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxToken'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      breakpointPercentileThreshold: pulumi.decodeInput(
+        map['breakpointPercentileThreshold'],
+        pulumi.decodeInt,
+      ),
+      bufferSize: pulumi.decodeInput(map['bufferSize'], pulumi.decodeInt),
+      maxToken: pulumi.decodeInput(map['maxToken'], pulumi.decodeInt),
     );
   }
 }

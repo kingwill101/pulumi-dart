@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_validation_operation_settings_args.dart';
 import 'schema_validation_operation_settings_state.dart';
 
@@ -142,8 +143,10 @@ class SchemaValidationOperationSettings extends pulumi.CustomResource {
   /// - `null` - clears any mitigation action
   /// Available values: "log", "block", "none".
   late final pulumi.Output<String> mitigationAction;
+
   /// UUID.
   late final pulumi.Output<String> operationId;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -156,11 +159,11 @@ class SchemaValidationOperationSettings extends pulumi.CustomResource {
     SchemaValidationOperationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/schemaValidationOperationSettings:SchemaValidationOperationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/schemaValidationOperationSettings:SchemaValidationOperationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     mitigationAction = registerOutput<String>('mitigationAction');
     operationId = registerOutput<String>('operationId');
     zoneId = registerOutput<String>('zoneId');
@@ -185,11 +188,11 @@ class SchemaValidationOperationSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/schemaValidationOperationSettings:SchemaValidationOperationSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/schemaValidationOperationSettings:SchemaValidationOperationSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     mitigationAction = registerOutput<String>('mitigationAction');
     operationId = registerOutput<String>('operationId');
     zoneId = registerOutput<String>('zoneId');

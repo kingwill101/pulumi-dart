@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_role_definition_args.dart';
 import 'get_role_definition_result.dart';
 import 'get_user_assigned_identity_args.dart';
@@ -287,11 +288,13 @@ pulumi.Output<GetRoleDefinitionResult> getRoleDefinitionOutput(
   GetRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:authorization/getRoleDefinition:getRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:authorization/getRoleDefinition:getRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleDefinitionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing User Assigned Identity.
@@ -465,9 +468,11 @@ pulumi.Output<GetUserAssignedIdentityResult> getUserAssignedIdentityOutput(
   GetUserAssignedIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:authorization/getUserAssignedIdentity:getUserAssignedIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAssignedIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:authorization/getUserAssignedIdentity:getUserAssignedIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAssignedIdentityResult.fromMap);
 }

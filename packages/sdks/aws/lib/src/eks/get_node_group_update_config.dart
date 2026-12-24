@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNodeGroupUpdateConfig {
-  final pulumi.Input<int> maxUnavailable;
-  final pulumi.Input<int> maxUnavailablePercentage;
-  final pulumi.Input<String> updateStrategy;
-
-  /// Creates a new [GetNodeGroupUpdateConfig].
-  /// [maxUnavailable] Required.
-  /// [maxUnavailablePercentage] Required.
-  /// [updateStrategy] Required.
-  const GetNodeGroupUpdateConfig({
-    required this.maxUnavailable,
-    required this.maxUnavailablePercentage,
-    required this.updateStrategy,
-  });
-
+class const GetNodeGroupUpdateConfig({
+  required final pulumi.Input<int> maxUnavailable,
+  required final pulumi.Input<int> maxUnavailablePercentage,
+  required final pulumi.Input<String> updateStrategy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxUnavailable': maxUnavailable,
@@ -25,11 +15,20 @@ class GetNodeGroupUpdateConfig {
     };
   }
 
-  factory GetNodeGroupUpdateConfig.fromMap(Map<String, dynamic> map) {
-    return GetNodeGroupUpdateConfig(
-      maxUnavailable: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxUnavailable'])),
-      maxUnavailablePercentage: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxUnavailablePercentage'])),
-      updateStrategy: pulumi.Input.fromValue(map['updateStrategy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxUnavailable: pulumi.decodeInput(
+        map['maxUnavailable'],
+        pulumi.decodeInt,
+      ),
+      maxUnavailablePercentage: pulumi.decodeInput(
+        map['maxUnavailablePercentage'],
+        pulumi.decodeInt,
+      ),
+      updateStrategy: pulumi.decodeInput(
+        map['updateStrategy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

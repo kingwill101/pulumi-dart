@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum SourceTriggerEvent implements pulumi.PulumiEnum<String> {
+enum SourceTriggerEvent(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCommit("commit"),
   valuePullrequest("pullrequest");
 
-  const SourceTriggerEvent(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SourceTriggerEvent fromValue(String value) {
-    for (final item in SourceTriggerEvent.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SourceTriggerEvent value: $value');
-  }
+  static SourceTriggerEvent fromValue(String value) => switch (value) {
+    "commit" => .valueCommit,
+    "pullrequest" => .valuePullrequest,
+    _ => throw ArgumentError('Unknown SourceTriggerEvent value: $value'),
+  };
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RequestLoggingResponse {
+class const RequestLoggingResponse({
   /// For payload logging, we only collect payload by default. If customers also want to collect the specified headers, they can set them in captureHeaders so that backend will collect those headers along with payload.
-  final pulumi.Input<List<String>?>? captureHeaders;
-
-  /// Creates a new [RequestLoggingResponse].
-  /// [captureHeaders] For payload logging, we only collect payload by default. If customers also want to collect the specified headers, they can set them in captureHeaders so that backend will collect those headers along with payload.
-  const RequestLoggingResponse({
-    this.captureHeaders,
-  });
-
+  final pulumi.Input<List<String>?>? captureHeaders,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'captureHeaders': ?captureHeaders,
-    };
+    return <String, dynamic>{'captureHeaders': ?captureHeaders};
   }
 
-  factory RequestLoggingResponse.fromMap(Map<String, dynamic> map) {
-    return RequestLoggingResponse(
-      captureHeaders: (() { final guardedValue = map['captureHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      captureHeaders: pulumi.decodeOptionalInput(
+        map['captureHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

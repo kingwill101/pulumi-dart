@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_injection_match_set_args.dart';
 import 'sql_injection_match_set_sql_injection_match_tuple.dart';
 import 'sql_injection_match_set_state.dart';
@@ -171,10 +172,13 @@ import 'sql_injection_match_set_state.dart';
 class SqlInjectionMatchSet extends pulumi.CustomResource {
   /// ARN of the SQL injection match set.
   late final pulumi.Output<String> arn;
+
   /// Name or description of the SQL Injection Match Set.
   late final pulumi.Output<String> name;
+
   /// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
-  late final pulumi.Output<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?> sqlInjectionMatchTuples;
+  late final pulumi.Output<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>
+  sqlInjectionMatchTuples;
 
   /// Creates a new [SqlInjectionMatchSet].
   /// [name] The Pulumi resource name.
@@ -185,14 +189,24 @@ class SqlInjectionMatchSet extends pulumi.CustomResource {
     SqlInjectionMatchSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/sqlInjectionMatchSet:SqlInjectionMatchSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:waf/sqlInjectionMatchSet:SqlInjectionMatchSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    sqlInjectionMatchTuples = registerOutput<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>('sqlInjectionMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SqlInjectionMatchSetSqlInjectionMatchTuple>(guardedValue, (value) => SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    sqlInjectionMatchTuples =
+        registerOutput<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>(
+          'sqlInjectionMatchTuples',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [SqlInjectionMatchSet] resource's state with the given [name] and [id].
@@ -214,14 +228,24 @@ class SqlInjectionMatchSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/sqlInjectionMatchSet:SqlInjectionMatchSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:waf/sqlInjectionMatchSet:SqlInjectionMatchSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    sqlInjectionMatchTuples = registerOutput<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>('sqlInjectionMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SqlInjectionMatchSetSqlInjectionMatchTuple>(guardedValue, (value) => SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    sqlInjectionMatchTuples =
+        registerOutput<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>(
+          'sqlInjectionMatchTuples',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [SqlInjectionMatchSet] resource.
@@ -234,7 +258,17 @@ class SqlInjectionMatchSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
-    sqlInjectionMatchTuples = registerOutput<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>('sqlInjectionMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SqlInjectionMatchSetSqlInjectionMatchTuple>(guardedValue, (value) => SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    sqlInjectionMatchTuples =
+        registerOutput<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>(
+          'sqlInjectionMatchTuples',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SqlInjectionMatchSetSqlInjectionMatchTuple.fromMap,
+            ),
+          ),
+        );
   }
 }

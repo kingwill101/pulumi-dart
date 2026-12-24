@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The mapping content.
-class IotMappingProperties {
+class const IotMappingProperties({
   /// The mapping.
-  final pulumi.Input<dynamic>? content;
-
-  /// Creates a new [IotMappingProperties].
-  /// [content] The mapping.
-  const IotMappingProperties({
-    this.content,
-  });
-
+  final pulumi.Input<dynamic>? content,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': ?content,
-    };
+    return <String, dynamic>{'content': ?content};
   }
 
-  factory IotMappingProperties.fromMap(Map<String, dynamic> map) {
-    return IotMappingProperties(
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeOptionalInput(map['content'], (value) => value),
     );
   }
 }

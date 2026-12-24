@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 
 /// The description of the Windows IoT Device Service.
@@ -180,24 +181,34 @@ import 'service_args.dart';
 class Service extends pulumi.CustomResource {
   /// Windows IoT Device Service OEM AAD domain
   late final pulumi.Output<String?> adminDomainName;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Windows IoT Device Service ODM AAD domain
   late final pulumi.Output<String?> billingDomainName;
+
   /// The Etag field is *not* required. If it is provided in the response body, it must also be provided as a header per the normal ETag convention.
   late final pulumi.Output<String?> etag;
+
   /// The Azure Region where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Windows IoT Device Service notes.
   late final pulumi.Output<String?> notes;
+
   /// Windows IoT Device Service device allocation,
   late final pulumi.Output<double?> quantity;
+
   /// Windows IoT Device Service start date,
   late final pulumi.Output<String> startDate;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource.
   late final pulumi.Output<String> type;
 
@@ -210,11 +221,11 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:windowsiot:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:windowsiot:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     adminDomainName = registerOutput<String?>('adminDomainName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     billingDomainName = registerOutput<String?>('billingDomainName');
@@ -224,7 +235,13 @@ class Service extends pulumi.CustomResource {
     notes = registerOutput<String?>('notes');
     quantity = registerOutput<double?>('quantity');
     startDate = registerOutput<String>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -242,11 +259,17 @@ class Service extends pulumi.CustomResource {
     billingDomainName = registerOutput<String?>('billingDomainName');
     etag = registerOutput<String?>('etag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
     quantity = registerOutput<double?>('quantity');
     startDate = registerOutput<String>('startDate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

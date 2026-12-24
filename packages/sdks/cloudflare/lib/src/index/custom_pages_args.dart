@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CustomPages.
 /// {@endtemplate}
 /// {@macro pulumi_index_custom_pages_custom_pages_args_doc}
-class CustomPagesArgs {
+class const CustomPagesArgs({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Custom page type.
   /// Available values: "1000*errors", "500*errors", "basic*challenge", "country*challenge", "ip*block", "managed*challenge", "ratelimit*block", "under*attack", "waf*block", "waf*challenge".
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// The custom page state.
   /// Available values: "default", "customized".
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// The URL associated with the custom page.
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [CustomPagesArgs].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [identifier] Custom page type.
-  /// [state] The custom page state.
-  /// [url] The URL associated with the custom page.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const CustomPagesArgs({
-    this.accountId,
-    required this.identifier,
-    required this.state,
-    this.url,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -44,13 +34,16 @@ class CustomPagesArgs {
     };
   }
 
-  factory CustomPagesArgs.fromMap(Map<String, dynamic> map) {
-    return CustomPagesArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

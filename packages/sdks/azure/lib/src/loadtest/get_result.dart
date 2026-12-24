@@ -1,57 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_encryption.dart';
 import 'get_identity.dart';
 
 /// Result data returned by get.
-class GetResult {
+class const GetResult({
   /// Resource data plane URI.
-  final String? dataPlaneUri;
+  final String? dataPlaneUri,
+
   /// Description of the resource.
-  final String? description;
+  final String? description,
+
   /// An `encryption` block as defined below.
-  final List<GetEncryption>? encryptions;
+  final List<GetEncryption>? encryptions,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// An `identity` block as defined below.
-  final List<GetIdentity>? identities;
+  final List<GetIdentity>? identities,
+
   /// The Azure Region where the Load Test exists.
-  final String? location;
-  final String? name;
-  final String? resourceGroupName;
+  final String? location,
+  final String? name,
+  final String? resourceGroupName,
+
   /// A mapping of tags assigned to the Load Test Service.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetResult].
-  /// [dataPlaneUri] Resource data plane URI.
-  /// [description] Description of the resource.
-  /// [encryptions] An `encryption` block as defined below.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [identities] An `identity` block as defined below.
-  /// [location] The Azure Region where the Load Test exists.
-  /// [name] Optional.
-  /// [resourceGroupName] Optional.
-  /// [tags] A mapping of tags assigned to the Load Test Service.
-  const GetResult({
-    this.dataPlaneUri,
-    this.description,
-    this.encryptions,
-    this.id,
-    this.identities,
-    this.location,
-    this.name,
-    this.resourceGroupName,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataPlaneUri': ?dataPlaneUri,
       'description': ?description,
-      'encryptions': ?(() { final guardedValue = encryptions; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetEncryption, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'encryptions': ?switch (encryptions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetEncryption, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
-      'identities': ?(() { final guardedValue = identities; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIdentity, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'identities': ?switch (identities) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetIdentity, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'location': ?location,
       'name': ?name,
       'resourceGroupName': ?resourceGroupName,
@@ -59,17 +58,35 @@ class GetResult {
     };
   }
 
-  factory GetResult.fromMap(Map<String, dynamic> map) {
-    return GetResult(
-      dataPlaneUri: (() { final guardedValue = map['dataPlaneUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      encryptions: (() { final guardedValue = map['encryptions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetEncryption>(guardedValue, (value) => GetEncryption.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identities: (() { final guardedValue = map['identities']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIdentity>(guardedValue, (value) => GetIdentity.fromMap((value as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPlaneUri: pulumi.decodeOptional(
+        map['dataPlaneUri'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptions: pulumi.decodeOptional(
+        map['encryptions'],
+        (value) => pulumi.decodeObjectList(value, GetEncryption.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identities: pulumi.decodeOptional(
+        map['identities'],
+        (value) => pulumi.decodeObjectList(value, GetIdentity.fromMap),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

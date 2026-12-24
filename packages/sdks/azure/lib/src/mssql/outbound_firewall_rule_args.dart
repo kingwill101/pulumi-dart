@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OutboundFirewallRule.
 /// {@endtemplate}
 /// {@macro pulumi_mssql_outbound_firewall_rule_outbound_firewall_rule_args_doc}
-class OutboundFirewallRuleArgs {
+class const OutboundFirewallRuleArgs({
   /// The name of the outbound firewall rule. This should be a FQDN. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The resource ID of the SQL Server on which to create the Outbound Firewall Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serverId;
-
-  /// Creates a new [OutboundFirewallRuleArgs].
-  /// [name] The name of the outbound firewall rule. This should be a FQDN. Changing this forces a new resource to be created.
-  /// [serverId] The resource ID of the SQL Server on which to create the Outbound Firewall Rule. Changing this forces a new resource to be created.
-  const OutboundFirewallRuleArgs({
-    this.name,
-    required this.serverId,
-  });
-
+  required final pulumi.Input<String> serverId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'serverId': serverId,
-    };
+    return <String, dynamic>{'name': ?name, 'serverId': serverId};
   }
 
-  factory OutboundFirewallRuleArgs.fromMap(Map<String, dynamic> map) {
-    return OutboundFirewallRuleArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
     );
   }
 }

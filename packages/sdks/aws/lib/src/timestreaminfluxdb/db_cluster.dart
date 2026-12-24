@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'db_cluster_args.dart';
 import 'db_cluster_db_backup_configuration.dart';
 import 'db_cluster_log_delivery_configuration.dart';
@@ -1651,65 +1652,95 @@ import 'db_cluster_timeouts.dart';
 class DbCluster extends pulumi.CustomResource {
   /// Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `dbStorageType` places restrictions on this argument's minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: `"InfluxIOIncludedT1": `20`, `"InfluxIOIncludedT2" and `"InfluxIOIncludedT3": `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<int> allocatedStorage;
+
   /// ARN of the Timestream for InfluxDB cluster.
   late final pulumi.Output<String> arn;
+
   /// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<String?> bucket;
+
   /// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
-  late final pulumi.Output<List<DbClusterDbBackupConfiguration>?> dbBackupConfigurations;
+  late final pulumi.Output<List<DbClusterDbBackupConfiguration>?>
+  dbBackupConfigurations;
+
   /// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
   late final pulumi.Output<String> dbInstanceType;
+
   /// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
   late final pulumi.Output<String?> dbParameterGroupIdentifier;
+
   /// Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use `"InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for `allocatedStorage` is 400.
   late final pulumi.Output<String> dbStorageType;
+
   /// Type of cluster to create. Valid options are: `"MULTI_NODE_READ_REPLICAS"`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<String> deploymentType;
+
   /// Endpoint used to connect to InfluxDB. The default InfluxDB port is 8086.
   late final pulumi.Output<String> endpoint;
+
   /// Database engine type of the DB cluster.
   late final pulumi.Output<String> engineType;
+
   /// Behavior of failure recovery when the primary node of the cluster fails. Valid options are: `"AUTOMATIC"` and `"NO_FAILOVER"`.
   late final pulumi.Output<String> failoverMode;
+
   /// ARN of the AWS Secrets Manager secret containing the initial InfluxDB authorization parameters. For InfluxDB V2 clusters, the secret value is a JSON formatted key-value pair holding InfluxDB authorization values: organization, bucket, username, and password. For InfluxDB V3 clusters, the secret contains the InfluxDB admin token.
   late final pulumi.Output<String> influxAuthParametersSecretArn;
+
   /// Configuration for sending InfluxDB engine logs to a specified S3 bucket. This argument is updatable.
-  late final pulumi.Output<DbClusterLogDeliveryConfiguration?> logDeliveryConfiguration;
+  late final pulumi.Output<DbClusterLogDeliveryConfiguration?>
+  logDeliveryConfiguration;
+
   /// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<DbClusterMaintenanceSchedule?> maintenanceSchedule;
+
   /// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
   ///
   /// &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
   late final pulumi.Output<String> networkType;
+
   /// Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<String?> organization;
+
   /// Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group) as the AWS API rejects it.
   late final pulumi.Output<String?> password;
+
   /// Port on which the cluster accepts connections. Valid values: `1024`-`65535`. Cannot be `2375`-`2376`, `7788`-`7799`, `8090`, or `51678`-`51680`. This argument is updatable.
   late final pulumi.Output<int> port;
+
   /// Whether to configure the DB cluster with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
   late final pulumi.Output<bool> publiclyAccessible;
+
   /// Endpoint used to connect to the Timestream for InfluxDB cluster for read-only operations.
   late final pulumi.Output<String> readerEndpoint;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
   late final pulumi.Output<DbClusterRestore?> restore;
+
   /// ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
   late final pulumi.Output<String> restoredFromDbBackupId;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<DbClusterTimeouts?> timeouts;
+
   /// Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<String?> username;
+
   /// List of VPC security group IDs to associate with the cluster.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
+
   /// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
   late final pulumi.Output<List<String>> vpcSubnetIds;
 
@@ -1722,26 +1753,53 @@ class DbCluster extends pulumi.CustomResource {
     DbClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:timestreaminfluxdb/dbCluster:DbCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'aws:timestreaminfluxdb/dbCluster:DbCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String?>('bucket');
-    dbBackupConfigurations = registerOutput<List<DbClusterDbBackupConfiguration>?>('dbBackupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DbClusterDbBackupConfiguration>(guardedValue, (value) => DbClusterDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    dbBackupConfigurations =
+        registerOutput<List<DbClusterDbBackupConfiguration>?>(
+          'dbBackupConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DbClusterDbBackupConfiguration.fromMap,
+            ),
+          ),
+        );
     dbInstanceType = registerOutput<String>('dbInstanceType');
-    dbParameterGroupIdentifier = registerOutput<String?>('dbParameterGroupIdentifier');
+    dbParameterGroupIdentifier = registerOutput<String?>(
+      'dbParameterGroupIdentifier',
+    );
     dbStorageType = registerOutput<String>('dbStorageType');
     deploymentType = registerOutput<String>('deploymentType');
     endpoint = registerOutput<String>('endpoint');
     engineType = registerOutput<String>('engineType');
     failoverMode = registerOutput<String>('failoverMode');
-    influxAuthParametersSecretArn = registerOutput<String>('influxAuthParametersSecretArn');
-    logDeliveryConfiguration = registerOutput<DbClusterLogDeliveryConfiguration?>('logDeliveryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterLogDeliveryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedule = registerOutput<DbClusterMaintenanceSchedule?>('maintenanceSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterMaintenanceSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    influxAuthParametersSecretArn = registerOutput<String>(
+      'influxAuthParametersSecretArn',
+    );
+    logDeliveryConfiguration =
+        registerOutput<DbClusterLogDeliveryConfiguration?>(
+          'logDeliveryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DbClusterLogDeliveryConfiguration.fromMap,
+          ),
+        );
+    maintenanceSchedule = registerOutput<DbClusterMaintenanceSchedule?>(
+      'maintenanceSchedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DbClusterMaintenanceSchedule.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
     organization = registerOutput<String?>('organization');
@@ -1750,14 +1808,46 @@ class DbCluster extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
-    restore = registerOutput<DbClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<DbClusterRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DbClusterRestore.fromMap),
+    );
     restoredFromDbBackupId = registerOutput<String>('restoredFromDbBackupId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DbClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DbClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DbClusterTimeouts.fromMap),
+    );
     username = registerOutput<String?>('username');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcSubnetIds = registerOutput<List<String>>('vpcSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcSubnetIds = registerOutput<List<String>>(
+      'vpcSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DbCluster] resource's state with the given [name] and [id].
@@ -1779,25 +1869,52 @@ class DbCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:timestreaminfluxdb/dbCluster:DbCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:timestreaminfluxdb/dbCluster:DbCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String?>('bucket');
-    dbBackupConfigurations = registerOutput<List<DbClusterDbBackupConfiguration>?>('dbBackupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DbClusterDbBackupConfiguration>(guardedValue, (value) => DbClusterDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    dbBackupConfigurations =
+        registerOutput<List<DbClusterDbBackupConfiguration>?>(
+          'dbBackupConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DbClusterDbBackupConfiguration.fromMap,
+            ),
+          ),
+        );
     dbInstanceType = registerOutput<String>('dbInstanceType');
-    dbParameterGroupIdentifier = registerOutput<String?>('dbParameterGroupIdentifier');
+    dbParameterGroupIdentifier = registerOutput<String?>(
+      'dbParameterGroupIdentifier',
+    );
     dbStorageType = registerOutput<String>('dbStorageType');
     deploymentType = registerOutput<String>('deploymentType');
     endpoint = registerOutput<String>('endpoint');
     engineType = registerOutput<String>('engineType');
     failoverMode = registerOutput<String>('failoverMode');
-    influxAuthParametersSecretArn = registerOutput<String>('influxAuthParametersSecretArn');
-    logDeliveryConfiguration = registerOutput<DbClusterLogDeliveryConfiguration?>('logDeliveryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterLogDeliveryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedule = registerOutput<DbClusterMaintenanceSchedule?>('maintenanceSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterMaintenanceSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    influxAuthParametersSecretArn = registerOutput<String>(
+      'influxAuthParametersSecretArn',
+    );
+    logDeliveryConfiguration =
+        registerOutput<DbClusterLogDeliveryConfiguration?>(
+          'logDeliveryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DbClusterLogDeliveryConfiguration.fromMap,
+          ),
+        );
+    maintenanceSchedule = registerOutput<DbClusterMaintenanceSchedule?>(
+      'maintenanceSchedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DbClusterMaintenanceSchedule.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
     organization = registerOutput<String?>('organization');
@@ -1806,14 +1923,46 @@ class DbCluster extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
-    restore = registerOutput<DbClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<DbClusterRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DbClusterRestore.fromMap),
+    );
     restoredFromDbBackupId = registerOutput<String>('restoredFromDbBackupId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DbClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DbClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DbClusterTimeouts.fromMap),
+    );
     username = registerOutput<String?>('username');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcSubnetIds = registerOutput<List<String>>('vpcSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcSubnetIds = registerOutput<List<String>>(
+      'vpcSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DbCluster] resource.
@@ -1823,24 +1972,51 @@ class DbCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String?>('bucket');
-    dbBackupConfigurations = registerOutput<List<DbClusterDbBackupConfiguration>?>('dbBackupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DbClusterDbBackupConfiguration>(guardedValue, (value) => DbClusterDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    dbBackupConfigurations =
+        registerOutput<List<DbClusterDbBackupConfiguration>?>(
+          'dbBackupConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DbClusterDbBackupConfiguration.fromMap,
+            ),
+          ),
+        );
     dbInstanceType = registerOutput<String>('dbInstanceType');
-    dbParameterGroupIdentifier = registerOutput<String?>('dbParameterGroupIdentifier');
+    dbParameterGroupIdentifier = registerOutput<String?>(
+      'dbParameterGroupIdentifier',
+    );
     dbStorageType = registerOutput<String>('dbStorageType');
     deploymentType = registerOutput<String>('deploymentType');
     endpoint = registerOutput<String>('endpoint');
     engineType = registerOutput<String>('engineType');
     failoverMode = registerOutput<String>('failoverMode');
-    influxAuthParametersSecretArn = registerOutput<String>('influxAuthParametersSecretArn');
-    logDeliveryConfiguration = registerOutput<DbClusterLogDeliveryConfiguration?>('logDeliveryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterLogDeliveryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maintenanceSchedule = registerOutput<DbClusterMaintenanceSchedule?>('maintenanceSchedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterMaintenanceSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    influxAuthParametersSecretArn = registerOutput<String>(
+      'influxAuthParametersSecretArn',
+    );
+    logDeliveryConfiguration =
+        registerOutput<DbClusterLogDeliveryConfiguration?>(
+          'logDeliveryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DbClusterLogDeliveryConfiguration.fromMap,
+          ),
+        );
+    maintenanceSchedule = registerOutput<DbClusterMaintenanceSchedule?>(
+      'maintenanceSchedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DbClusterMaintenanceSchedule.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
     organization = registerOutput<String?>('organization');
     password = registerOutput<String?>('password', isSecret: true);
@@ -1848,13 +2024,45 @@ class DbCluster extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
-    restore = registerOutput<DbClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<DbClusterRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DbClusterRestore.fromMap),
+    );
     restoredFromDbBackupId = registerOutput<String>('restoredFromDbBackupId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DbClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DbClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DbClusterTimeouts.fromMap),
+    );
     username = registerOutput<String?>('username');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcSubnetIds = registerOutput<List<String>>('vpcSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcSubnetIds = registerOutput<List<String>>(
+      'vpcSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

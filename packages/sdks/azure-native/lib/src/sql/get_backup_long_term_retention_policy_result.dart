@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getBackupLongTermRetentionPolicy.
-class GetBackupLongTermRetentionPolicyResult {
+class const GetBackupLongTermRetentionPolicyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The monthly retention policy for an LTR backup in an ISO 8601 format.
-  final String? monthlyRetention;
+  final String? monthlyRetention,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// The week of year to take the yearly backup in an ISO 8601 format.
-  final int? weekOfYear;
+  final int? weekOfYear,
+
   /// The weekly retention policy for an LTR backup in an ISO 8601 format.
-  final String? weeklyRetention;
+  final String? weeklyRetention,
+
   /// The yearly retention policy for an LTR backup in an ISO 8601 format.
-  final String? yearlyRetention;
-
-  /// Creates a new [GetBackupLongTermRetentionPolicyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [monthlyRetention] The monthly retention policy for an LTR backup in an ISO 8601 format.
-  /// [name] Resource name.
-  /// [type] Resource type.
-  /// [weekOfYear] The week of year to take the yearly backup in an ISO 8601 format.
-  /// [weeklyRetention] The weekly retention policy for an LTR backup in an ISO 8601 format.
-  /// [yearlyRetention] The yearly retention policy for an LTR backup in an ISO 8601 format.
-  const GetBackupLongTermRetentionPolicyResult({
-    this.azureApiVersion,
-    this.id,
-    this.monthlyRetention,
-    this.name,
-    this.type,
-    this.weekOfYear,
-    this.weeklyRetention,
-    this.yearlyRetention,
-  });
-
+  final String? yearlyRetention,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -53,16 +41,28 @@ class GetBackupLongTermRetentionPolicyResult {
     };
   }
 
-  factory GetBackupLongTermRetentionPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupLongTermRetentionPolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      monthlyRetention: (() { final guardedValue = map['monthlyRetention']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      weekOfYear: (() { final guardedValue = map['weekOfYear']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      weeklyRetention: (() { final guardedValue = map['weeklyRetention']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      yearlyRetention: (() { final guardedValue = map['yearlyRetention']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      monthlyRetention: pulumi.decodeOptional(
+        map['monthlyRetention'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      weekOfYear: pulumi.decodeOptional(map['weekOfYear'], pulumi.decodeInt),
+      weeklyRetention: pulumi.decodeOptional(
+        map['weeklyRetention'],
+        pulumi.decodeString,
+      ),
+      yearlyRetention: pulumi.decodeOptional(
+        map['yearlyRetention'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

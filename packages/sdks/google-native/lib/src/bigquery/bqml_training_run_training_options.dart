@@ -3,39 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Output-only, Beta] Training options used by this training run. These options are mutable for subsequent training runs. Default values are explicitly stored for options not specified in the input query of the first training run. For subsequent training runs, any option not explicitly specified in the input query will be copied from the previous training run.
-class BqmlTrainingRunTrainingOptions {
-  final pulumi.Input<bool?>? earlyStop;
-  final pulumi.Input<double?>? l1Reg;
-  final pulumi.Input<double?>? l2Reg;
-  final pulumi.Input<double?>? learnRate;
-  final pulumi.Input<String?>? learnRateStrategy;
-  final pulumi.Input<double?>? lineSearchInitLearnRate;
-  final pulumi.Input<String?>? maxIteration;
-  final pulumi.Input<double?>? minRelProgress;
-  final pulumi.Input<bool?>? warmStart;
-
-  /// Creates a new [BqmlTrainingRunTrainingOptions].
-  /// [earlyStop] Optional.
-  /// [l1Reg] Optional.
-  /// [l2Reg] Optional.
-  /// [learnRate] Optional.
-  /// [learnRateStrategy] Optional.
-  /// [lineSearchInitLearnRate] Optional.
-  /// [maxIteration] Optional.
-  /// [minRelProgress] Optional.
-  /// [warmStart] Optional.
-  const BqmlTrainingRunTrainingOptions({
-    this.earlyStop,
-    this.l1Reg,
-    this.l2Reg,
-    this.learnRate,
-    this.learnRateStrategy,
-    this.lineSearchInitLearnRate,
-    this.maxIteration,
-    this.minRelProgress,
-    this.warmStart,
-  });
-
+class const BqmlTrainingRunTrainingOptions({
+  final pulumi.Input<bool?>? earlyStop,
+  final pulumi.Input<double?>? l1Reg,
+  final pulumi.Input<double?>? l2Reg,
+  final pulumi.Input<double?>? learnRate,
+  final pulumi.Input<String?>? learnRateStrategy,
+  final pulumi.Input<double?>? lineSearchInitLearnRate,
+  final pulumi.Input<String?>? maxIteration,
+  final pulumi.Input<double?>? minRelProgress,
+  final pulumi.Input<bool?>? warmStart,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'earlyStop': ?earlyStop,
@@ -50,17 +28,38 @@ class BqmlTrainingRunTrainingOptions {
     };
   }
 
-  factory BqmlTrainingRunTrainingOptions.fromMap(Map<String, dynamic> map) {
-    return BqmlTrainingRunTrainingOptions(
-      earlyStop: (() { final guardedValue = map['earlyStop']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      l1Reg: (() { final guardedValue = map['l1Reg']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      l2Reg: (() { final guardedValue = map['l2Reg']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      learnRate: (() { final guardedValue = map['learnRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      learnRateStrategy: (() { final guardedValue = map['learnRateStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lineSearchInitLearnRate: (() { final guardedValue = map['lineSearchInitLearnRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maxIteration: (() { final guardedValue = map['maxIteration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minRelProgress: (() { final guardedValue = map['minRelProgress']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      warmStart: (() { final guardedValue = map['warmStart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      earlyStop: pulumi.decodeOptionalInput(
+        map['earlyStop'],
+        pulumi.decodeBool,
+      ),
+      l1Reg: pulumi.decodeOptionalInput(map['l1Reg'], pulumi.decodeNumber),
+      l2Reg: pulumi.decodeOptionalInput(map['l2Reg'], pulumi.decodeNumber),
+      learnRate: pulumi.decodeOptionalInput(
+        map['learnRate'],
+        pulumi.decodeNumber,
+      ),
+      learnRateStrategy: pulumi.decodeOptionalInput(
+        map['learnRateStrategy'],
+        pulumi.decodeString,
+      ),
+      lineSearchInitLearnRate: pulumi.decodeOptionalInput(
+        map['lineSearchInitLearnRate'],
+        pulumi.decodeNumber,
+      ),
+      maxIteration: pulumi.decodeOptionalInput(
+        map['maxIteration'],
+        pulumi.decodeString,
+      ),
+      minRelProgress: pulumi.decodeOptionalInput(
+        map['minRelProgress'],
+        pulumi.decodeNumber,
+      ),
+      warmStart: pulumi.decodeOptionalInput(
+        map['warmStart'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

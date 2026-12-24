@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hadoop_cluster_args.dart';
 import 'hadoop_cluster_component_version.dart';
 import 'hadoop_cluster_compute_isolation.dart';
@@ -540,46 +541,68 @@ import 'hadoop_cluster_storage_account_gen2.dart';
 class HadoopCluster extends pulumi.CustomResource {
   /// Specifies the Version of HDInsights which should be used for this Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterVersion;
+
   /// A `componentVersion` block as defined below.
   late final pulumi.Output<HadoopClusterComponentVersion> componentVersion;
+
   /// A `computeIsolation` block as defined below.
   late final pulumi.Output<HadoopClusterComputeIsolation?> computeIsolation;
+
   /// One or more `diskEncryption` block as defined below.
   late final pulumi.Output<List<HadoopClusterDiskEncryption>?> diskEncryptions;
+
   /// An `extension` block as defined below.
   late final pulumi.Output<HadoopClusterExtension?> extension;
+
   /// A `gateway` block as defined below.
   late final pulumi.Output<HadoopClusterGateway> gateway;
+
   /// The HTTPS Connectivity Endpoint for this HDInsight Hadoop Cluster.
   late final pulumi.Output<String> httpsEndpoint;
+
   /// Specifies the Azure Region which this HDInsight Hadoop Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `metastores` block as defined below.
   late final pulumi.Output<HadoopClusterMetastores?> metastores;
+
   /// A `monitor` block as defined below.
   late final pulumi.Output<HadoopClusterMonitor?> monitor;
+
   /// Specifies the name for this HDInsight Hadoop Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `network` block as defined below.
   late final pulumi.Output<HadoopClusterNetwork?> network;
+
   /// A `privateLinkConfiguration` block as defined below.
-  late final pulumi.Output<HadoopClusterPrivateLinkConfiguration?> privateLinkConfiguration;
+  late final pulumi.Output<HadoopClusterPrivateLinkConfiguration?>
+  privateLinkConfiguration;
+
   /// Specifies the name of the Resource Group in which this HDInsight Hadoop Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `roles` block as defined below.
   late final pulumi.Output<HadoopClusterRoles> roles;
+
   /// A `securityProfile` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<HadoopClusterSecurityProfile?> securityProfile;
+
   /// The SSH Connectivity Endpoint for this HDInsight Hadoop Cluster.
   late final pulumi.Output<String> sshEndpoint;
+
   /// A `storageAccountGen2` block as defined below.
   late final pulumi.Output<HadoopClusterStorageAccountGen2?> storageAccountGen2;
+
   /// One or more `storageAccount` block as defined below.
   late final pulumi.Output<List<HadoopClusterStorageAccount>?> storageAccounts;
+
   /// A map of Tags which should be assigned to this HDInsight Hadoop Cluster.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Tier which should be used for this HDInsight Hadoop Cluster. Possible values are `Standard` or `Premium`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> tier;
+
   /// The minimal supported TLS version. Possible values are 1.0, 1.1 or 1.2. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Starting on June 30, 2020, Azure HDInsight will enforce TLS 1.2 or later versions for all HTTPS connections. For more information, see [Azure HDInsight TLS 1.2 Enforcement](https://azure.microsoft.com/en-us/updates/azure-hdinsight-tls-12-enforcement/).
@@ -594,31 +617,106 @@ class HadoopCluster extends pulumi.CustomResource {
     HadoopClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hdinsight/hadoopCluster:HadoopCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:hdinsight/hadoopCluster:HadoopCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<HadoopClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<HadoopClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<HadoopClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HadoopClusterDiskEncryption>(guardedValue, (value) => HadoopClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    extension = registerOutput<HadoopClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<HadoopClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<HadoopClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<HadoopClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<HadoopClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HadoopClusterDiskEncryption.fromMap),
+      ),
+    );
+    extension = registerOutput<HadoopClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterExtension.fromMap),
+    );
+    gateway = registerOutput<HadoopClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<HadoopClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<HadoopClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<HadoopClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<HadoopClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterMonitor.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<HadoopClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<HadoopClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<HadoopClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<HadoopClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HadoopClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    roles = registerOutput<HadoopClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<HadoopClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<HadoopClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<HadoopClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterSecurityProfile.fromMap,
+      ),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<HadoopClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<HadoopClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HadoopClusterStorageAccount>(guardedValue, (value) => HadoopClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<HadoopClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<HadoopClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HadoopClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }
@@ -642,31 +740,106 @@ class HadoopCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hdinsight/hadoopCluster:HadoopCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:hdinsight/hadoopCluster:HadoopCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<HadoopClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<HadoopClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<HadoopClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HadoopClusterDiskEncryption>(guardedValue, (value) => HadoopClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    extension = registerOutput<HadoopClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<HadoopClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<HadoopClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<HadoopClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<HadoopClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HadoopClusterDiskEncryption.fromMap),
+      ),
+    );
+    extension = registerOutput<HadoopClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterExtension.fromMap),
+    );
+    gateway = registerOutput<HadoopClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<HadoopClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<HadoopClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<HadoopClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<HadoopClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterMonitor.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<HadoopClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<HadoopClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<HadoopClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<HadoopClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HadoopClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    roles = registerOutput<HadoopClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<HadoopClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<HadoopClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<HadoopClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterSecurityProfile.fromMap,
+      ),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<HadoopClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<HadoopClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HadoopClusterStorageAccount>(guardedValue, (value) => HadoopClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<HadoopClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<HadoopClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HadoopClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }
@@ -681,25 +854,100 @@ class HadoopCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<HadoopClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<HadoopClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<HadoopClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HadoopClusterDiskEncryption>(guardedValue, (value) => HadoopClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    extension = registerOutput<HadoopClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<HadoopClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<HadoopClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<HadoopClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<HadoopClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HadoopClusterDiskEncryption.fromMap),
+      ),
+    );
+    extension = registerOutput<HadoopClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterExtension.fromMap),
+    );
+    gateway = registerOutput<HadoopClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<HadoopClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<HadoopClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    network = registerOutput<HadoopClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<HadoopClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<HadoopClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<HadoopClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterMonitor.fromMap),
+    );
+    name = registerOutput<String>('name');
+    network = registerOutput<HadoopClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<HadoopClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HadoopClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    roles = registerOutput<HadoopClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<HadoopClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<HadoopClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HadoopClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<HadoopClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterSecurityProfile.fromMap,
+      ),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<HadoopClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HadoopClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<HadoopClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HadoopClusterStorageAccount>(guardedValue, (value) => HadoopClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<HadoopClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HadoopClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<HadoopClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HadoopClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSingleServerServerAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_dbformysql_get_single_server_server_administrator_args_doc}
-class GetSingleServerServerAdministratorArgs {
+class const GetSingleServerServerAdministratorArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetSingleServerServerAdministratorArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  const GetSingleServerServerAdministratorArgs({
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetSingleServerServerAdministratorArgs {
     };
   }
 
-  factory GetSingleServerServerAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return GetSingleServerServerAdministratorArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

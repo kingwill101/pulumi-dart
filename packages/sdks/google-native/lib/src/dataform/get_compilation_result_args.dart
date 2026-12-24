@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCompilationResult.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_v1beta1_get_compilation_result_args_doc}
-class GetCompilationResultArgs {
-  final pulumi.Input<String> compilationResultId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repositoryId;
-
-  /// Creates a new [GetCompilationResultArgs].
-  /// [compilationResultId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [repositoryId] Required.
-  const GetCompilationResultArgs({
-    required this.compilationResultId,
-    required this.location,
-    this.project,
-    required this.repositoryId,
-  });
-
+class const GetCompilationResultArgs({
+  required final pulumi.Input<String> compilationResultId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repositoryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compilationResultId': compilationResultId,
@@ -33,12 +21,18 @@ class GetCompilationResultArgs {
     };
   }
 
-  factory GetCompilationResultArgs.fromMap(Map<String, dynamic> map) {
-    return GetCompilationResultArgs(
-      compilationResultId: pulumi.Input.fromValue(map['compilationResultId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compilationResultId: pulumi.decodeInput(
+        map['compilationResultId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

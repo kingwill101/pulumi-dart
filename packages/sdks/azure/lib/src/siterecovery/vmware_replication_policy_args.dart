@@ -6,43 +6,45 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VMWareReplicationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_siterecovery_v_mware_replication_policy_vmware_replication_policy_args_doc}
-class VMWareReplicationPolicyArgs {
+class const VMWareReplicationPolicyArgs({
   /// Specifies the frequency at which to create application consistent recovery points. Must between `0` to `720`.
-  final pulumi.Input<int> applicationConsistentSnapshotFrequencyInMinutes;
+  required final pulumi.Input<int>
+  applicationConsistentSnapshotFrequencyInMinutes,
+
   /// The name which should be used for this Classic Replication Policy. Changing this forces a new Replication Policy to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the period up to which the recovery points will be retained. Must between `0` to `21600`.
-  final pulumi.Input<int> recoveryPointRetentionInMinutes;
+  required final pulumi.Input<int> recoveryPointRetentionInMinutes,
+
   /// ID of the Recovery Services Vault. Changing this forces a new Replication Policy to be created.
-  final pulumi.Input<String> recoveryVaultId;
-
-  /// Creates a new [VMWareReplicationPolicyArgs].
-  /// [applicationConsistentSnapshotFrequencyInMinutes] Specifies the frequency at which to create application consistent recovery points. Must between `0` to `720`.
-  /// [name] The name which should be used for this Classic Replication Policy. Changing this forces a new Replication Policy to be created.
-  /// [recoveryPointRetentionInMinutes] Specifies the period up to which the recovery points will be retained. Must between `0` to `21600`.
-  /// [recoveryVaultId] ID of the Recovery Services Vault. Changing this forces a new Replication Policy to be created.
-  const VMWareReplicationPolicyArgs({
-    required this.applicationConsistentSnapshotFrequencyInMinutes,
-    this.name,
-    required this.recoveryPointRetentionInMinutes,
-    required this.recoveryVaultId,
-  });
-
+  required final pulumi.Input<String> recoveryVaultId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'applicationConsistentSnapshotFrequencyInMinutes': applicationConsistentSnapshotFrequencyInMinutes,
+      'applicationConsistentSnapshotFrequencyInMinutes':
+          applicationConsistentSnapshotFrequencyInMinutes,
       'name': ?name,
       'recoveryPointRetentionInMinutes': recoveryPointRetentionInMinutes,
       'recoveryVaultId': recoveryVaultId,
     };
   }
 
-  factory VMWareReplicationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return VMWareReplicationPolicyArgs(
-      applicationConsistentSnapshotFrequencyInMinutes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['applicationConsistentSnapshotFrequencyInMinutes'])),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryPointRetentionInMinutes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['recoveryPointRetentionInMinutes'])),
-      recoveryVaultId: pulumi.Input.fromValue(map['recoveryVaultId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationConsistentSnapshotFrequencyInMinutes: pulumi.decodeInput(
+        map['applicationConsistentSnapshotFrequencyInMinutes'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      recoveryPointRetentionInMinutes: pulumi.decodeInput(
+        map['recoveryPointRetentionInMinutes'],
+        pulumi.decodeInt,
+      ),
+      recoveryVaultId: pulumi.decodeInput(
+        map['recoveryVaultId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

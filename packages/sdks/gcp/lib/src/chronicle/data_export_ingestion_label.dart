@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataExportIngestionLabel {
+class const DataExportIngestionLabel({
   /// The key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DataExportIngestionLabel].
-  /// [key] The key.
-  /// [value] The value.
-  const DataExportIngestionLabel({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory DataExportIngestionLabel.fromMap(Map<String, dynamic> map) {
-    return DataExportIngestionLabel(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

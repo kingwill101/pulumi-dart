@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTopic.
 /// {@endtemplate}
 /// {@macro pulumi_pubsublite_v1_get_topic_args_doc}
-class GetTopicArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> topicId;
-
-  /// Creates a new [GetTopicArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [topicId] Required.
-  const GetTopicArgs({
-    required this.location,
-    this.project,
-    required this.topicId,
-  });
-
+class const GetTopicArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> topicId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetTopicArgs {
     };
   }
 
-  factory GetTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetTopicArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topicId: pulumi.Input.fromValue(map['topicId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      topicId: pulumi.decodeInput(map['topicId'], pulumi.decodeString),
     );
   }
 }

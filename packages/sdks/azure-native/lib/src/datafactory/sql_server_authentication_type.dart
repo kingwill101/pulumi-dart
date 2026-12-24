@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type used for authentication. Type: string.
-enum SqlServerAuthenticationType implements pulumi.PulumiEnum<String> {
+enum SqlServerAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sQL("SQL"),
   windows("Windows"),
   userAssignedManagedIdentity("UserAssignedManagedIdentity");
 
-  const SqlServerAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SqlServerAuthenticationType fromValue(String value) {
-    for (final item in SqlServerAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SqlServerAuthenticationType value: $value');
-  }
+  static SqlServerAuthenticationType fromValue(String value) => switch (value) {
+    "SQL" => .sQL,
+    "Windows" => .windows,
+    "UserAssignedManagedIdentity" => .userAssignedManagedIdentity,
+    _ => throw ArgumentError(
+      'Unknown SqlServerAuthenticationType value: $value',
+    ),
+  };
 }

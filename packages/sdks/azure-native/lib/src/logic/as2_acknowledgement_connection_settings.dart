@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The AS2 agreement acknowledgement connection settings.
-class AS2AcknowledgementConnectionSettings {
+class const AS2AcknowledgementConnectionSettings({
   /// Indicates whether to ignore mismatch in certificate name.
-  final pulumi.Input<bool> ignoreCertificateNameMismatch;
+  required final pulumi.Input<bool> ignoreCertificateNameMismatch,
+
   /// Indicates whether to keep the connection alive.
-  final pulumi.Input<bool> keepHttpConnectionAlive;
+  required final pulumi.Input<bool> keepHttpConnectionAlive,
+
   /// Indicates whether to support HTTP status code 'CONTINUE'.
-  final pulumi.Input<bool> supportHttpStatusCodeContinue;
+  required final pulumi.Input<bool> supportHttpStatusCodeContinue,
+
   /// Indicates whether to unfold the HTTP headers.
-  final pulumi.Input<bool> unfoldHttpHeaders;
-
-  /// Creates a new [AS2AcknowledgementConnectionSettings].
-  /// [ignoreCertificateNameMismatch] Indicates whether to ignore mismatch in certificate name.
-  /// [keepHttpConnectionAlive] Indicates whether to keep the connection alive.
-  /// [supportHttpStatusCodeContinue] Indicates whether to support HTTP status code 'CONTINUE'.
-  /// [unfoldHttpHeaders] Indicates whether to unfold the HTTP headers.
-  const AS2AcknowledgementConnectionSettings({
-    required this.ignoreCertificateNameMismatch,
-    required this.keepHttpConnectionAlive,
-    required this.supportHttpStatusCodeContinue,
-    required this.unfoldHttpHeaders,
-  });
-
+  required final pulumi.Input<bool> unfoldHttpHeaders,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ignoreCertificateNameMismatch': ignoreCertificateNameMismatch,
@@ -34,12 +25,24 @@ class AS2AcknowledgementConnectionSettings {
     };
   }
 
-  factory AS2AcknowledgementConnectionSettings.fromMap(Map<String, dynamic> map) {
-    return AS2AcknowledgementConnectionSettings(
-      ignoreCertificateNameMismatch: pulumi.Input.fromValue(map['ignoreCertificateNameMismatch'] as bool),
-      keepHttpConnectionAlive: pulumi.Input.fromValue(map['keepHttpConnectionAlive'] as bool),
-      supportHttpStatusCodeContinue: pulumi.Input.fromValue(map['supportHttpStatusCodeContinue'] as bool),
-      unfoldHttpHeaders: pulumi.Input.fromValue(map['unfoldHttpHeaders'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ignoreCertificateNameMismatch: pulumi.decodeInput(
+        map['ignoreCertificateNameMismatch'],
+        pulumi.decodeBool,
+      ),
+      keepHttpConnectionAlive: pulumi.decodeInput(
+        map['keepHttpConnectionAlive'],
+        pulumi.decodeBool,
+      ),
+      supportHttpStatusCodeContinue: pulumi.decodeInput(
+        map['supportHttpStatusCodeContinue'],
+        pulumi.decodeBool,
+      ),
+      unfoldHttpHeaders: pulumi.decodeInput(
+        map['unfoldHttpHeaders'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationStoreEncryption {
+class const ConfigurationStoreEncryption({
   /// Specifies the client ID of the identity which will be used to access key vault.
-  final pulumi.Input<String?>? identityClientId;
+  final pulumi.Input<String?>? identityClientId,
+
   /// Specifies the URI of the key vault key used to encrypt data.
-  final pulumi.Input<String?>? keyVaultKeyIdentifier;
-
-  /// Creates a new [ConfigurationStoreEncryption].
-  /// [identityClientId] Specifies the client ID of the identity which will be used to access key vault.
-  /// [keyVaultKeyIdentifier] Specifies the URI of the key vault key used to encrypt data.
-  const ConfigurationStoreEncryption({
-    this.identityClientId,
-    this.keyVaultKeyIdentifier,
-  });
-
+  final pulumi.Input<String?>? keyVaultKeyIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': ?identityClientId,
@@ -23,10 +16,16 @@ class ConfigurationStoreEncryption {
     };
   }
 
-  factory ConfigurationStoreEncryption.fromMap(Map<String, dynamic> map) {
-    return ConfigurationStoreEncryption(
-      identityClientId: (() { final guardedValue = map['identityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultKeyIdentifier: (() { final guardedValue = map['keyVaultKeyIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeOptionalInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      keyVaultKeyIdentifier: pulumi.decodeOptionalInput(
+        map['keyVaultKeyIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

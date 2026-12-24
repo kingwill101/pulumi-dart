@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_subscription_args.dart';
 import 'account_subscription_rate_plan.dart';
 import 'account_subscription_state.dart';
@@ -200,19 +201,26 @@ import 'account_subscription_state.dart';
 class AccountSubscription extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// The monetary unit in which pricing information is displayed.
   late final pulumi.Output<String> currency;
+
   /// The end of the current period and also when the next billing is due.
   late final pulumi.Output<String> currentPeriodEnd;
+
   /// When the current billing period started. May match initial*period*start if this is the first period.
   late final pulumi.Output<String> currentPeriodStart;
+
   /// How often the subscription is renewed automatically.
   /// Available values: "weekly", "monthly", "quarterly", "yearly".
   late final pulumi.Output<String> frequency;
+
   /// The price of the subscription that will be billed, in US dollars.
   late final pulumi.Output<double> price;
+
   /// The rate plan applied to the subscription.
   late final pulumi.Output<AccountSubscriptionRatePlan> ratePlan;
+
   /// The state that the subscription is in.
   /// Available values: "Trial", "Provisioned", "Paid", "AwaitingPayment", "Cancelled", "Failed", "Expired".
   late final pulumi.Output<String> state;
@@ -226,18 +234,22 @@ class AccountSubscription extends pulumi.CustomResource {
     AccountSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountSubscription:AccountSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accountSubscription:AccountSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     currency = registerOutput<String>('currency');
     currentPeriodEnd = registerOutput<String>('currentPeriodEnd');
     currentPeriodStart = registerOutput<String>('currentPeriodStart');
     frequency = registerOutput<String>('frequency');
     price = registerOutput<double>('price');
-    ratePlan = registerOutput<AccountSubscriptionRatePlan>('ratePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSubscriptionRatePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ratePlan = registerOutput<AccountSubscriptionRatePlan>(
+      'ratePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSubscriptionRatePlan.fromMap),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -260,18 +272,22 @@ class AccountSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountSubscription:AccountSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accountSubscription:AccountSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     currency = registerOutput<String>('currency');
     currentPeriodEnd = registerOutput<String>('currentPeriodEnd');
     currentPeriodStart = registerOutput<String>('currentPeriodStart');
     frequency = registerOutput<String>('frequency');
     price = registerOutput<double>('price');
-    ratePlan = registerOutput<AccountSubscriptionRatePlan>('ratePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSubscriptionRatePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ratePlan = registerOutput<AccountSubscriptionRatePlan>(
+      'ratePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSubscriptionRatePlan.fromMap),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -290,7 +306,11 @@ class AccountSubscription extends pulumi.CustomResource {
     currentPeriodStart = registerOutput<String>('currentPeriodStart');
     frequency = registerOutput<String>('frequency');
     price = registerOutput<double>('price');
-    ratePlan = registerOutput<AccountSubscriptionRatePlan>('ratePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSubscriptionRatePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ratePlan = registerOutput<AccountSubscriptionRatePlan>(
+      'ratePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSubscriptionRatePlan.fromMap),
+    );
     state = registerOutput<String>('state');
   }
 }

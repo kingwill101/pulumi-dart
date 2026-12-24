@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiskIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_disk_iam_policy_get_disk_iam_policy_args_doc}
-class GetDiskIamPolicyArgs {
+class const GetDiskIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// A reference to the zone where the disk resides. Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no zone is provided in the parent identifier and no
   /// zone is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetDiskIamPolicyArgs].
-  /// [name] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [zone] A reference to the zone where the disk resides. Used to find the parent resource to bind the IAM policy to. If not specified,
-  const GetDiskIamPolicyArgs({
-    required this.name,
-    this.project,
-    this.zone,
-  });
-
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'project': ?project,
-      'zone': ?zone,
-    };
+    return <String, dynamic>{'name': name, 'project': ?project, 'zone': ?zone};
   }
 
-  factory GetDiskIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiskIamPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

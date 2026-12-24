@@ -1,56 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_properties_response.dart';
 import 'run_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by listTaskRunDetails.
-class ListTaskRunDetailsResult {
+class const ListTaskRunDetailsResult({
   /// How the run should be forced to rerun even if the run request configuration has not changed
-  final String? forceUpdateTag;
+  final String? forceUpdateTag,
+
   /// The resource ID.
-  final String? id;
+  final String? id,
+
   /// Identity for the resource.
-  final IdentityPropertiesResponse? identity;
+  final IdentityPropertiesResponse? identity,
+
   /// The location of the resource
-  final String? location;
+  final String? location,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// The provisioning state of this task run
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The request (parameters) for the run
-  final dynamic runRequest;
+  final dynamic runRequest,
+
   /// The result of this task run
-  final RunResponse? runResult;
+  final RunResponse? runResult,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource.
-  final String? type;
-
-  /// Creates a new [ListTaskRunDetailsResult].
-  /// [forceUpdateTag] How the run should be forced to rerun even if the run request configuration has not changed
-  /// [id] The resource ID.
-  /// [identity] Identity for the resource.
-  /// [location] The location of the resource
-  /// [name] The name of the resource.
-  /// [provisioningState] The provisioning state of this task run
-  /// [runRequest] The request (parameters) for the run
-  /// [runResult] The result of this task run
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [type] The type of the resource.
-  const ListTaskRunDetailsResult({
-    this.forceUpdateTag,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.runRequest,
-    this.runResult,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forceUpdateTag': ?forceUpdateTag,
@@ -66,18 +53,33 @@ class ListTaskRunDetailsResult {
     };
   }
 
-  factory ListTaskRunDetailsResult.fromMap(Map<String, dynamic> map) {
-    return ListTaskRunDetailsResult(
-      forceUpdateTag: (() { final guardedValue = map['forceUpdateTag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      runRequest: (() { final guardedValue = map['runRequest']; if (guardedValue == null) return null; return guardedValue; })(),
-      runResult: (() { final guardedValue = map['runResult']; if (guardedValue == null) return null; return RunResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forceUpdateTag: pulumi.decodeOptional(
+        map['forceUpdateTag'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityPropertiesResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      runRequest: pulumi.decodeOptional(map['runRequest'], (value) => value),
+      runResult: pulumi.decodeNullableObject(
+        map['runResult'],
+        RunResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

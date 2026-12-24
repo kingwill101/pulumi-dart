@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTag.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_tag_get_tag_args_doc}
-class GetTagArgs {
+class const GetTagArgs({
   /// The name of the tag.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetTagArgs].
-  /// [name] The name of the tag.
-  const GetTagArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetTagArgs.fromMap(Map<String, dynamic> map) {
-    return GetTagArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

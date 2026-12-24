@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDeviceAwsLocation {
+class const GetDeviceAwsLocation({
   /// ARN of the subnet that the device is located in.
-  final pulumi.Input<String> subnetArn;
+  required final pulumi.Input<String> subnetArn,
+
   /// Zone that the device is located in.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetDeviceAwsLocation].
-  /// [subnetArn] ARN of the subnet that the device is located in.
-  /// [zone] Zone that the device is located in.
-  const GetDeviceAwsLocation({
-    required this.subnetArn,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subnetArn': subnetArn,
-      'zone': zone,
-    };
+    return <String, dynamic>{'subnetArn': subnetArn, 'zone': zone};
   }
 
-  factory GetDeviceAwsLocation.fromMap(Map<String, dynamic> map) {
-    return GetDeviceAwsLocation(
-      subnetArn: pulumi.Input.fromValue(map['subnetArn'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subnetArn: pulumi.decodeInput(map['subnetArn'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

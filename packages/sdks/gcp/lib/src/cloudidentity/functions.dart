@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_group_lookup_args.dart';
 import 'get_group_lookup_result.dart';
 import 'get_group_memberships_args.dart';
@@ -151,11 +152,13 @@ pulumi.Output<GetGroupLookupResult> getGroupLookupOutput(
   GetGroupLookupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudidentity/getGroupLookup:getGroupLookup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupLookupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudidentity/getGroupLookup:getGroupLookup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupLookupResult.fromMap);
 }
 
 /// Use this data source to get list of the Cloud Identity Group Memberships within a given Group.
@@ -289,11 +292,13 @@ pulumi.Output<GetGroupMembershipsResult> getGroupMembershipsOutput(
   GetGroupMembershipsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudidentity/getGroupMemberships:getGroupMemberships',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupMembershipsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudidentity/getGroupMemberships:getGroupMemberships',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupMembershipsResult.fromMap);
 }
 
 /// Use this data source to get list of the Cloud Identity Group Memberships within a given Group. Whereas `gcp.cloudidentity.getGroupMemberships` returns details of only direct members of the group, `gcp.cloudidentity.getGroupTransitiveMemberships` will return details about both direct and indirect members. For example, a user is an indirect member of Group A if the user is a direct member of Group B and Group B is a direct member of Group A.
@@ -420,15 +425,18 @@ Future<GetGroupTransitiveMembershipsResult> getGroupTransitiveMemberships(
   return GetGroupTransitiveMembershipsResult.fromMap(result);
 }
 
-pulumi.Output<GetGroupTransitiveMembershipsResult> getGroupTransitiveMembershipsOutput(
+pulumi.Output<GetGroupTransitiveMembershipsResult>
+getGroupTransitiveMembershipsOutput(
   GetGroupTransitiveMembershipsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudidentity/getGroupTransitiveMemberships:getGroupTransitiveMemberships',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupTransitiveMembershipsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudidentity/getGroupTransitiveMemberships:getGroupTransitiveMemberships',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupTransitiveMembershipsResult.fromMap);
 }
 
 /// Use this data source to get list of the Cloud Identity Groups under a customer or namespace.
@@ -555,11 +563,13 @@ pulumi.Output<GetGroupsResult> getGroupsOutput(
   GetGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudidentity/getGroups:getGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudidentity/getGroups:getGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupsResult.fromMap);
 }
 
 /// Use this data source to list Cloud Identity policies.
@@ -769,11 +779,13 @@ pulumi.Output<GetPoliciesResult> getPoliciesOutput(
   GetPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudidentity/getPolicies:getPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoliciesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudidentity/getPolicies:getPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoliciesResult.fromMap);
 }
 
 /// Use this data source to retrieve a Cloud Identity policy.
@@ -969,9 +981,11 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:cloudidentity/getPolicy:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:cloudidentity/getPolicy:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tunnel_dest_group_args.dart';
 import 'tunnel_dest_group_state.dart';
 
@@ -178,6 +179,7 @@ import 'tunnel_dest_group_state.dart';
 class TunnelDestGroup extends pulumi.CustomResource {
   /// List of CIDRs that this group applies to.
   late final pulumi.Output<List<String>?> cidrs;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -185,15 +187,20 @@ class TunnelDestGroup extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// List of FQDNs that this group applies to.
   late final pulumi.Output<List<String>?> fqdns;
+
   /// Unique tunnel destination group name.
   late final pulumi.Output<String> groupName;
+
   /// Full resource name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the tunnel group. Must be the same as the network resources in the group.
   late final pulumi.Output<String> region;
 
@@ -206,14 +213,26 @@ class TunnelDestGroup extends pulumi.CustomResource {
     TunnelDestGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iap/tunnelDestGroup:TunnelDestGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    cidrs = registerOutput<List<String>?>('cidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:iap/tunnelDestGroup:TunnelDestGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    cidrs = registerOutput<List<String>?>(
+      'cidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     groupName = registerOutput<String>('groupName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -239,14 +258,26 @@ class TunnelDestGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iap/tunnelDestGroup:TunnelDestGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cidrs = registerOutput<List<String>?>('cidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:iap/tunnelDestGroup:TunnelDestGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cidrs = registerOutput<List<String>?>(
+      'cidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     groupName = registerOutput<String>('groupName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -262,11 +293,23 @@ class TunnelDestGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cidrs = registerOutput<List<String>?>('cidrs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cidrs = registerOutput<List<String>?>(
+      'cidrs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     groupName = registerOutput<String>('groupName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
   }

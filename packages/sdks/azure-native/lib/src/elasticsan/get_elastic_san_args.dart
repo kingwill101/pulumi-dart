@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getElasticSan.
 /// {@endtemplate}
 /// {@macro pulumi_elasticsan_get_elastic_san_args_doc}
-class GetElasticSanArgs {
+class const GetElasticSanArgs({
   /// The name of the ElasticSan.
-  final pulumi.Input<String> elasticSanName;
+  required final pulumi.Input<String> elasticSanName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetElasticSanArgs].
-  /// [elasticSanName] The name of the ElasticSan.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetElasticSanArgs({
-    required this.elasticSanName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticSanName': elasticSanName,
@@ -27,10 +20,16 @@ class GetElasticSanArgs {
     };
   }
 
-  factory GetElasticSanArgs.fromMap(Map<String, dynamic> map) {
-    return GetElasticSanArgs(
-      elasticSanName: pulumi.Input.fromValue(map['elasticSanName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticSanName: pulumi.decodeInput(
+        map['elasticSanName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

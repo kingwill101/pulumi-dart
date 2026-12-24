@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustAccessShortLivedCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_access_short_lived_certificate_get_zero_trust_access_short_lived_certificate_args_doc}
-class GetZeroTrustAccessShortLivedCertificateArgs {
+class const GetZeroTrustAccessShortLivedCertificateArgs({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// UUID.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetZeroTrustAccessShortLivedCertificateArgs].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [appId] UUID.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const GetZeroTrustAccessShortLivedCertificateArgs({
-    this.accountId,
-    required this.appId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -32,11 +24,14 @@ class GetZeroTrustAccessShortLivedCertificateArgs {
     };
   }
 
-  factory GetZeroTrustAccessShortLivedCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessShortLivedCertificateArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

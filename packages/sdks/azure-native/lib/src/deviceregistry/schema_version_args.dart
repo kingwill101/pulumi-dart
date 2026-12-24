@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SchemaVersion.
 /// {@endtemplate}
 /// {@macro pulumi_deviceregistry_schema_version_args_doc}
-class SchemaVersionArgs {
+class const SchemaVersionArgs({
   /// Human-readable description of the schema.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Schema content.
-  final pulumi.Input<String> schemaContent;
+  required final pulumi.Input<String> schemaContent,
+
   /// Schema name parameter.
-  final pulumi.Input<String> schemaName;
+  required final pulumi.Input<String> schemaName,
+
   /// Schema registry name parameter.
-  final pulumi.Input<String> schemaRegistryName;
+  required final pulumi.Input<String> schemaRegistryName,
+
   /// Schema version name parameter.
-  final pulumi.Input<String?>? schemaVersionName;
-
-  /// Creates a new [SchemaVersionArgs].
-  /// [description] Human-readable description of the schema.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schemaContent] Schema content.
-  /// [schemaName] Schema name parameter.
-  /// [schemaRegistryName] Schema registry name parameter.
-  /// [schemaVersionName] Schema version name parameter.
-  const SchemaVersionArgs({
-    this.description,
-    required this.resourceGroupName,
-    required this.schemaContent,
-    required this.schemaName,
-    required this.schemaRegistryName,
-    this.schemaVersionName,
-  });
-
+  final pulumi.Input<String?>? schemaVersionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -47,14 +36,29 @@ class SchemaVersionArgs {
     };
   }
 
-  factory SchemaVersionArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaVersionArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaContent: pulumi.Input.fromValue(map['schemaContent'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
-      schemaRegistryName: pulumi.Input.fromValue(map['schemaRegistryName'] as String),
-      schemaVersionName: (() { final guardedValue = map['schemaVersionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaContent: pulumi.decodeInput(
+        map['schemaContent'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
+      schemaRegistryName: pulumi.decodeInput(
+        map['schemaRegistryName'],
+        pulumi.decodeString,
+      ),
+      schemaVersionName: pulumi.decodeOptionalInput(
+        map['schemaVersionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

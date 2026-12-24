@@ -2,50 +2,36 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetShareResource {
+class const GetShareResource({
   /// When the object was created.
-  final pulumi.Input<String> created;
+  required final pulumi.Input<String> created,
+
   /// Share Resource identifier.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Resource Metadata.
-  final pulumi.Input<String> meta;
+  required final pulumi.Input<String> meta,
+
   /// When the object was last modified.
-  final pulumi.Input<String> modified;
+  required final pulumi.Input<String> modified,
+
   /// Account identifier.
-  final pulumi.Input<String> resourceAccountId;
+  required final pulumi.Input<String> resourceAccountId,
+
   /// Identifier assigned by the service that owns the shared resource.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// Resource Type.
   /// Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", "gateway-block-page-settings", "gateway-extended-email-matching", "idp-federation-grant", "trust-grant".
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// Resource Version.
-  final pulumi.Input<int> resourceVersion;
+  required final pulumi.Input<int> resourceVersion,
+
   /// Resource Status.
   /// Available values: "active", "deleting", "deleted".
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetShareResource].
-  /// [created] When the object was created.
-  /// [id] Share Resource identifier.
-  /// [meta] Resource Metadata.
-  /// [modified] When the object was last modified.
-  /// [resourceAccountId] Account identifier.
-  /// [resourceId] Identifier assigned by the service that owns the shared resource.
-  /// [resourceType] Resource Type.
-  /// [resourceVersion] Resource Version.
-  /// [status] Resource Status.
-  const GetShareResource({
-    required this.created,
-    required this.id,
-    required this.meta,
-    required this.modified,
-    required this.resourceAccountId,
-    required this.resourceId,
-    required this.resourceType,
-    required this.resourceVersion,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': created,
@@ -60,17 +46,26 @@ class GetShareResource {
     };
   }
 
-  factory GetShareResource.fromMap(Map<String, dynamic> map) {
-    return GetShareResource(
-      created: pulumi.Input.fromValue(map['created'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      meta: pulumi.Input.fromValue(map['meta'] as String),
-      modified: pulumi.Input.fromValue(map['modified'] as String),
-      resourceAccountId: pulumi.Input.fromValue(map['resourceAccountId'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      resourceVersion: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['resourceVersion'])),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeInput(map['created'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      meta: pulumi.decodeInput(map['meta'], pulumi.decodeString),
+      modified: pulumi.decodeInput(map['modified'], pulumi.decodeString),
+      resourceAccountId: pulumi.decodeInput(
+        map['resourceAccountId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      resourceVersion: pulumi.decodeInput(
+        map['resourceVersion'],
+        pulumi.decodeInt,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

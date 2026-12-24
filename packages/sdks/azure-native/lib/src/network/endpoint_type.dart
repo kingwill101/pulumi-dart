@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The endpoint type.
-enum EndpointType implements pulumi.PulumiEnum<String> {
+enum EndpointType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzureVM("AzureVM"),
   valueAzureVNet("AzureVNet"),
   valueAzureSubnet("AzureSubnet"),
@@ -12,16 +13,16 @@ enum EndpointType implements pulumi.PulumiEnum<String> {
   valueAzureVMSS("AzureVMSS"),
   valueAzureArcNetwork("AzureArcNetwork");
 
-  const EndpointType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointType fromValue(String value) {
-    for (final item in EndpointType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointType value: $value');
-  }
+  static EndpointType fromValue(String value) => switch (value) {
+    "AzureVM" => .valueAzureVM,
+    "AzureVNet" => .valueAzureVNet,
+    "AzureSubnet" => .valueAzureSubnet,
+    "ExternalAddress" => .valueExternalAddress,
+    "MMAWorkspaceMachine" => .valueMMAWorkspaceMachine,
+    "MMAWorkspaceNetwork" => .valueMMAWorkspaceNetwork,
+    "AzureArcVM" => .valueAzureArcVM,
+    "AzureVMSS" => .valueAzureVMSS,
+    "AzureArcNetwork" => .valueAzureArcNetwork,
+    _ => throw ArgumentError('Unknown EndpointType value: $value'),
+  };
 }

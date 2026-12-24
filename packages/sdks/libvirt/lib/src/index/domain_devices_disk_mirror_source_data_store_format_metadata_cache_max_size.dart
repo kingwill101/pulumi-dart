@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorSourceDataStoreFormatMetadataCacheMaxSize {
+class const DomainDevicesDiskMirrorSourceDataStoreFormatMetadataCacheMaxSize({
   /// Specifies the unit for the maximum size of the metadata cache in the data store format.
-  final pulumi.Input<String?>? unit;
+  final pulumi.Input<String?>? unit,
+
   /// Sets the value for the maximum size of the metadata cache in the data store format configuration.
-  final pulumi.Input<double> value;
-
-  /// Creates a new [DomainDevicesDiskMirrorSourceDataStoreFormatMetadataCacheMaxSize].
-  /// [unit] Specifies the unit for the maximum size of the metadata cache in the data store format.
-  /// [value] Sets the value for the maximum size of the metadata cache in the data store format configuration.
-  const DomainDevicesDiskMirrorSourceDataStoreFormatMetadataCacheMaxSize({
-    this.unit,
-    required this.value,
-  });
-
+  required final pulumi.Input<double> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'unit': ?unit,
-      'value': value,
-    };
+    return <String, dynamic>{'unit': ?unit, 'value': value};
   }
 
-  factory DomainDevicesDiskMirrorSourceDataStoreFormatMetadataCacheMaxSize.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorSourceDataStoreFormatMetadataCacheMaxSize(
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      unit: pulumi.decodeOptionalInput(map['unit'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

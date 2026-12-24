@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PerimeterBasedAccessRuleResponse {
+class const PerimeterBasedAccessRuleResponse({
   /// NSP id in the ARM id format.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Location of the NSP supplied.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Resource guid of the NSP supplied.
-  final pulumi.Input<String> perimeterGuid;
-
-  /// Creates a new [PerimeterBasedAccessRuleResponse].
-  /// [id] NSP id in the ARM id format.
-  /// [location] Location of the NSP supplied.
-  /// [perimeterGuid] Resource guid of the NSP supplied.
-  const PerimeterBasedAccessRuleResponse({
-    required this.id,
-    required this.location,
-    required this.perimeterGuid,
-  });
-
+  required final pulumi.Input<String> perimeterGuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -28,11 +20,14 @@ class PerimeterBasedAccessRuleResponse {
     };
   }
 
-  factory PerimeterBasedAccessRuleResponse.fromMap(Map<String, dynamic> map) {
-    return PerimeterBasedAccessRuleResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      perimeterGuid: pulumi.Input.fromValue(map['perimeterGuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      perimeterGuid: pulumi.decodeInput(
+        map['perimeterGuid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

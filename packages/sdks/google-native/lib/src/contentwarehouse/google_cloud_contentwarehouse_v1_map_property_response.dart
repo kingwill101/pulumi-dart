@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Map property value. Represents a structured entries of key value pairs, consisting of field names which map to dynamically typed values.
-class GoogleCloudContentwarehouseV1MapPropertyResponse {
+class const GoogleCloudContentwarehouseV1MapPropertyResponse({
   /// Unordered map of dynamically typed values.
-  final pulumi.Input<Map<String, String>> fields;
-
-  /// Creates a new [GoogleCloudContentwarehouseV1MapPropertyResponse].
-  /// [fields] Unordered map of dynamically typed values.
-  const GoogleCloudContentwarehouseV1MapPropertyResponse({
-    required this.fields,
-  });
-
+  required final pulumi.Input<Map<String, String>> fields,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fields': fields,
-    };
+    return <String, dynamic>{'fields': fields};
   }
 
-  factory GoogleCloudContentwarehouseV1MapPropertyResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContentwarehouseV1MapPropertyResponse(
-      fields: pulumi.Input.fromValue((map['fields'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fields: pulumi.decodeInput(
+        map['fields'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

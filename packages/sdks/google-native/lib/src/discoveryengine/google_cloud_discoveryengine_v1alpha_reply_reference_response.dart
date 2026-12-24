@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines reference in reply.
-class GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse {
+class const GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse({
   /// Anchor text.
-  final pulumi.Input<String> anchorText;
+  required final pulumi.Input<String> anchorText,
+
   /// Anchor text end index.
-  final pulumi.Input<int> end;
+  required final pulumi.Input<int> end,
+
   /// Anchor text start index.
-  final pulumi.Input<int> start;
+  required final pulumi.Input<int> start,
+
   /// URI link reference.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse].
-  /// [anchorText] Anchor text.
-  /// [end] Anchor text end index.
-  /// [start] Anchor text start index.
-  /// [uri] URI link reference.
-  const GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse({
-    required this.anchorText,
-    required this.end,
-    required this.start,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'anchorText': anchorText,
@@ -34,12 +25,12 @@ class GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse {
     };
   }
 
-  factory GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDiscoveryengineV1alphaReplyReferenceResponse(
-      anchorText: pulumi.Input.fromValue(map['anchorText'] as String),
-      end: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['end'])),
-      start: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['start'])),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      anchorText: pulumi.decodeInput(map['anchorText'], pulumi.decodeString),
+      end: pulumi.decodeInput(map['end'], pulumi.decodeInt),
+      start: pulumi.decodeInput(map['start'], pulumi.decodeInt),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

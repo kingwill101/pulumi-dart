@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMagicWanIpsecTunnelIpsecTunnelHealthCheckTarget {
+class const GetMagicWanIpsecTunnelIpsecTunnelHealthCheckTarget({
   /// The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests.
-  final pulumi.Input<String> effective;
+  required final pulumi.Input<String> effective,
+
   /// The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used.
-  final pulumi.Input<String> saved;
-
-  /// Creates a new [GetMagicWanIpsecTunnelIpsecTunnelHealthCheckTarget].
-  /// [effective] The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests.
-  /// [saved] The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used.
-  const GetMagicWanIpsecTunnelIpsecTunnelHealthCheckTarget({
-    required this.effective,
-    required this.saved,
-  });
-
+  required final pulumi.Input<String> saved,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'effective': effective,
-      'saved': saved,
-    };
+    return <String, dynamic>{'effective': effective, 'saved': saved};
   }
 
-  factory GetMagicWanIpsecTunnelIpsecTunnelHealthCheckTarget.fromMap(Map<String, dynamic> map) {
-    return GetMagicWanIpsecTunnelIpsecTunnelHealthCheckTarget(
-      effective: pulumi.Input.fromValue(map['effective'] as String),
-      saved: pulumi.Input.fromValue(map['saved'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effective: pulumi.decodeInput(map['effective'], pulumi.decodeString),
+      saved: pulumi.decodeInput(map['saved'], pulumi.decodeString),
     );
   }
 }

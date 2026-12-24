@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_review_history_definition_by_id_args.dart';
 import 'get_access_review_history_definition_by_id_result.dart';
 import 'get_access_review_schedule_definition_by_id_args.dart';
@@ -80,7 +81,8 @@ import 'list_subscriptions_result.dart';
 /// Other available API versions: 2021-11-16-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_access_review_history_definition_by_id_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccessReviewHistoryDefinitionByIdResult> getAccessReviewHistoryDefinitionById(
+Future<GetAccessReviewHistoryDefinitionByIdResult>
+getAccessReviewHistoryDefinitionById(
   GetAccessReviewHistoryDefinitionByIdArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -93,15 +95,18 @@ Future<GetAccessReviewHistoryDefinitionByIdResult> getAccessReviewHistoryDefinit
   return GetAccessReviewHistoryDefinitionByIdResult.fromMap(result);
 }
 
-pulumi.Output<GetAccessReviewHistoryDefinitionByIdResult> getAccessReviewHistoryDefinitionByIdOutput(
+pulumi.Output<GetAccessReviewHistoryDefinitionByIdResult>
+getAccessReviewHistoryDefinitionByIdOutput(
   GetAccessReviewHistoryDefinitionByIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getAccessReviewHistoryDefinitionById',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessReviewHistoryDefinitionByIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getAccessReviewHistoryDefinitionById',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessReviewHistoryDefinitionByIdResult.fromMap);
 }
 
 /// Get single access review definition
@@ -111,7 +116,8 @@ pulumi.Output<GetAccessReviewHistoryDefinitionByIdResult> getAccessReviewHistory
 /// Other available API versions: 2021-03-01-preview, 2021-07-01-preview, 2021-11-16-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_access_review_schedule_definition_by_id_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccessReviewScheduleDefinitionByIdResult> getAccessReviewScheduleDefinitionById(
+Future<GetAccessReviewScheduleDefinitionByIdResult>
+getAccessReviewScheduleDefinitionById(
   GetAccessReviewScheduleDefinitionByIdArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -124,21 +130,23 @@ Future<GetAccessReviewScheduleDefinitionByIdResult> getAccessReviewScheduleDefin
   return GetAccessReviewScheduleDefinitionByIdResult.fromMap(result);
 }
 
-pulumi.Output<GetAccessReviewScheduleDefinitionByIdResult> getAccessReviewScheduleDefinitionByIdOutput(
+pulumi.Output<GetAccessReviewScheduleDefinitionByIdResult>
+getAccessReviewScheduleDefinitionByIdOutput(
   GetAccessReviewScheduleDefinitionByIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getAccessReviewScheduleDefinitionById',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessReviewScheduleDefinitionByIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getAccessReviewScheduleDefinitionById',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessReviewScheduleDefinitionByIdResult.fromMap);
 }
 
 /// Use this function to access the current configuration of the native Azure provider.
 /// [options] Invoke options controlling this call.
-Future<GetClientConfigResult> getClientConfig(
-  {
+Future<GetClientConfigResult> getClientConfig({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -150,15 +158,16 @@ Future<GetClientConfigResult> getClientConfig(
   return GetClientConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetClientConfigResult> getClientConfigOutput(
-  {
+pulumi.Output<GetClientConfigResult> getClientConfigOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getClientConfig',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetClientConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getClientConfig',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetClientConfigResult.fromMap);
 }
 
 /// Use this function to get an Azure authentication token for the current login context.
@@ -181,11 +190,13 @@ pulumi.Output<GetClientTokenResult> getClientTokenOutput(
   GetClientTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getClientToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getClientToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientTokenResult.fromMap);
 }
 
 /// Get the specified deny assignment.
@@ -210,11 +221,13 @@ pulumi.Output<GetDenyAssignmentResult> getDenyAssignmentOutput(
   GetDenyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getDenyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDenyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getDenyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDenyAssignmentResult.fromMap);
 }
 
 /// Gets a management lock at the resource group level.
@@ -222,7 +235,8 @@ pulumi.Output<GetDenyAssignmentResult> getDenyAssignmentOutput(
 /// Uses Azure REST API version 2020-05-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_management_lock_at_resource_group_level_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagementLockAtResourceGroupLevelResult> getManagementLockAtResourceGroupLevel(
+Future<GetManagementLockAtResourceGroupLevelResult>
+getManagementLockAtResourceGroupLevel(
   GetManagementLockAtResourceGroupLevelArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -235,15 +249,18 @@ Future<GetManagementLockAtResourceGroupLevelResult> getManagementLockAtResourceG
   return GetManagementLockAtResourceGroupLevelResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementLockAtResourceGroupLevelResult> getManagementLockAtResourceGroupLevelOutput(
+pulumi.Output<GetManagementLockAtResourceGroupLevelResult>
+getManagementLockAtResourceGroupLevelOutput(
   GetManagementLockAtResourceGroupLevelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getManagementLockAtResourceGroupLevel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementLockAtResourceGroupLevelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getManagementLockAtResourceGroupLevel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementLockAtResourceGroupLevelResult.fromMap);
 }
 
 /// Get the management lock of a resource or any level below resource.
@@ -264,15 +281,18 @@ Future<GetManagementLockAtResourceLevelResult> getManagementLockAtResourceLevel(
   return GetManagementLockAtResourceLevelResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementLockAtResourceLevelResult> getManagementLockAtResourceLevelOutput(
+pulumi.Output<GetManagementLockAtResourceLevelResult>
+getManagementLockAtResourceLevelOutput(
   GetManagementLockAtResourceLevelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getManagementLockAtResourceLevel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementLockAtResourceLevelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getManagementLockAtResourceLevel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementLockAtResourceLevelResult.fromMap);
 }
 
 /// Gets a management lock at the subscription level.
@@ -280,7 +300,8 @@ pulumi.Output<GetManagementLockAtResourceLevelResult> getManagementLockAtResourc
 /// Uses Azure REST API version 2020-05-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_management_lock_at_subscription_level_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagementLockAtSubscriptionLevelResult> getManagementLockAtSubscriptionLevel(
+Future<GetManagementLockAtSubscriptionLevelResult>
+getManagementLockAtSubscriptionLevel(
   GetManagementLockAtSubscriptionLevelArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -293,15 +314,18 @@ Future<GetManagementLockAtSubscriptionLevelResult> getManagementLockAtSubscripti
   return GetManagementLockAtSubscriptionLevelResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementLockAtSubscriptionLevelResult> getManagementLockAtSubscriptionLevelOutput(
+pulumi.Output<GetManagementLockAtSubscriptionLevelResult>
+getManagementLockAtSubscriptionLevelOutput(
   GetManagementLockAtSubscriptionLevelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getManagementLockAtSubscriptionLevel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementLockAtSubscriptionLevelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getManagementLockAtSubscriptionLevel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementLockAtSubscriptionLevelResult.fromMap);
 }
 
 /// Get a management lock by scope.
@@ -326,11 +350,13 @@ pulumi.Output<GetManagementLockByScopeResult> getManagementLockByScopeOutput(
   GetManagementLockByScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getManagementLockByScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementLockByScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getManagementLockByScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementLockByScopeResult.fromMap);
 }
 
 /// Get the specified role eligibility schedule request.
@@ -351,15 +377,18 @@ Future<GetPimRoleEligibilityScheduleResult> getPimRoleEligibilitySchedule(
   return GetPimRoleEligibilityScheduleResult.fromMap(result);
 }
 
-pulumi.Output<GetPimRoleEligibilityScheduleResult> getPimRoleEligibilityScheduleOutput(
+pulumi.Output<GetPimRoleEligibilityScheduleResult>
+getPimRoleEligibilityScheduleOutput(
   GetPimRoleEligibilityScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPimRoleEligibilitySchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPimRoleEligibilityScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPimRoleEligibilitySchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPimRoleEligibilityScheduleResult.fromMap);
 }
 
 /// This operation retrieves a single policy assignment, given its name and the scope it was created at.
@@ -386,11 +415,13 @@ pulumi.Output<GetPolicyAssignmentResult> getPolicyAssignmentOutput(
   GetPolicyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyAssignmentResult.fromMap);
 }
 
 /// This operation retrieves the policy definition in the given subscription with the given name.
@@ -417,11 +448,13 @@ pulumi.Output<GetPolicyDefinitionResult> getPolicyDefinitionOutput(
   GetPolicyDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicyDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicyDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDefinitionResult.fromMap);
 }
 
 /// This operation retrieves the policy definition in the given management group with the given name.
@@ -431,7 +464,8 @@ pulumi.Output<GetPolicyDefinitionResult> getPolicyDefinitionOutput(
 /// Other available API versions: 2020-09-01, 2021-06-01, 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_policy_definition_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPolicyDefinitionAtManagementGroupResult> getPolicyDefinitionAtManagementGroup(
+Future<GetPolicyDefinitionAtManagementGroupResult>
+getPolicyDefinitionAtManagementGroup(
   GetPolicyDefinitionAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -444,15 +478,18 @@ Future<GetPolicyDefinitionAtManagementGroupResult> getPolicyDefinitionAtManageme
   return GetPolicyDefinitionAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicyDefinitionAtManagementGroupResult> getPolicyDefinitionAtManagementGroupOutput(
+pulumi.Output<GetPolicyDefinitionAtManagementGroupResult>
+getPolicyDefinitionAtManagementGroupOutput(
   GetPolicyDefinitionAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicyDefinitionAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDefinitionAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicyDefinitionAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDefinitionAtManagementGroupResult.fromMap);
 }
 
 /// This operation retrieves the policy definition version in the given subscription with the given name.
@@ -475,15 +512,18 @@ Future<GetPolicyDefinitionVersionResult> getPolicyDefinitionVersion(
   return GetPolicyDefinitionVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicyDefinitionVersionResult> getPolicyDefinitionVersionOutput(
+pulumi.Output<GetPolicyDefinitionVersionResult>
+getPolicyDefinitionVersionOutput(
   GetPolicyDefinitionVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicyDefinitionVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDefinitionVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicyDefinitionVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDefinitionVersionResult.fromMap);
 }
 
 /// This operation retrieves the policy definition version in the given management group with the given name.
@@ -493,7 +533,8 @@ pulumi.Output<GetPolicyDefinitionVersionResult> getPolicyDefinitionVersionOutput
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_policy_definition_version_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPolicyDefinitionVersionAtManagementGroupResult> getPolicyDefinitionVersionAtManagementGroup(
+Future<GetPolicyDefinitionVersionAtManagementGroupResult>
+getPolicyDefinitionVersionAtManagementGroup(
   GetPolicyDefinitionVersionAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -506,15 +547,18 @@ Future<GetPolicyDefinitionVersionAtManagementGroupResult> getPolicyDefinitionVer
   return GetPolicyDefinitionVersionAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicyDefinitionVersionAtManagementGroupResult> getPolicyDefinitionVersionAtManagementGroupOutput(
+pulumi.Output<GetPolicyDefinitionVersionAtManagementGroupResult>
+getPolicyDefinitionVersionAtManagementGroupOutput(
   GetPolicyDefinitionVersionAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicyDefinitionVersionAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDefinitionVersionAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicyDefinitionVersionAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDefinitionVersionAtManagementGroupResult.fromMap);
 }
 
 /// This operation retrieves a single policy exemption, given its name and the scope it was created at.
@@ -541,11 +585,13 @@ pulumi.Output<GetPolicyExemptionResult> getPolicyExemptionOutput(
   GetPolicyExemptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicyExemption',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyExemptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicyExemption',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyExemptionResult.fromMap);
 }
 
 /// This operation retrieves the policy set definition in the given subscription with the given name.
@@ -572,11 +618,13 @@ pulumi.Output<GetPolicySetDefinitionResult> getPolicySetDefinitionOutput(
   GetPolicySetDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicySetDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicySetDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicySetDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicySetDefinitionResult.fromMap);
 }
 
 /// This operation retrieves the policy set definition in the given management group with the given name.
@@ -586,7 +634,8 @@ pulumi.Output<GetPolicySetDefinitionResult> getPolicySetDefinitionOutput(
 /// Other available API versions: 2020-09-01, 2021-06-01, 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_policy_set_definition_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPolicySetDefinitionAtManagementGroupResult> getPolicySetDefinitionAtManagementGroup(
+Future<GetPolicySetDefinitionAtManagementGroupResult>
+getPolicySetDefinitionAtManagementGroup(
   GetPolicySetDefinitionAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -599,15 +648,18 @@ Future<GetPolicySetDefinitionAtManagementGroupResult> getPolicySetDefinitionAtMa
   return GetPolicySetDefinitionAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicySetDefinitionAtManagementGroupResult> getPolicySetDefinitionAtManagementGroupOutput(
+pulumi.Output<GetPolicySetDefinitionAtManagementGroupResult>
+getPolicySetDefinitionAtManagementGroupOutput(
   GetPolicySetDefinitionAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicySetDefinitionAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicySetDefinitionAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicySetDefinitionAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicySetDefinitionAtManagementGroupResult.fromMap);
 }
 
 /// This operation retrieves the policy set definition version in the given subscription with the given name and version.
@@ -630,15 +682,18 @@ Future<GetPolicySetDefinitionVersionResult> getPolicySetDefinitionVersion(
   return GetPolicySetDefinitionVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicySetDefinitionVersionResult> getPolicySetDefinitionVersionOutput(
+pulumi.Output<GetPolicySetDefinitionVersionResult>
+getPolicySetDefinitionVersionOutput(
   GetPolicySetDefinitionVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicySetDefinitionVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicySetDefinitionVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicySetDefinitionVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicySetDefinitionVersionResult.fromMap);
 }
 
 /// This operation retrieves the policy set definition version in the given management group with the given name and version.
@@ -648,7 +703,8 @@ pulumi.Output<GetPolicySetDefinitionVersionResult> getPolicySetDefinitionVersion
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_policy_set_definition_version_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPolicySetDefinitionVersionAtManagementGroupResult> getPolicySetDefinitionVersionAtManagementGroup(
+Future<GetPolicySetDefinitionVersionAtManagementGroupResult>
+getPolicySetDefinitionVersionAtManagementGroup(
   GetPolicySetDefinitionVersionAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -661,15 +717,18 @@ Future<GetPolicySetDefinitionVersionAtManagementGroupResult> getPolicySetDefinit
   return GetPolicySetDefinitionVersionAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetPolicySetDefinitionVersionAtManagementGroupResult> getPolicySetDefinitionVersionAtManagementGroupOutput(
+pulumi.Output<GetPolicySetDefinitionVersionAtManagementGroupResult>
+getPolicySetDefinitionVersionAtManagementGroupOutput(
   GetPolicySetDefinitionVersionAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPolicySetDefinitionVersionAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicySetDefinitionVersionAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPolicySetDefinitionVersionAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicySetDefinitionVersionAtManagementGroupResult.fromMap);
 }
 
 /// Get a single private link association
@@ -694,11 +753,13 @@ pulumi.Output<GetPrivateLinkAssociationResult> getPrivateLinkAssociationOutput(
   GetPrivateLinkAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getPrivateLinkAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getPrivateLinkAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkAssociationResult.fromMap);
 }
 
 /// Get a resource management private link(resource-level).
@@ -719,15 +780,18 @@ Future<GetResourceManagementPrivateLinkResult> getResourceManagementPrivateLink(
   return GetResourceManagementPrivateLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetResourceManagementPrivateLinkResult> getResourceManagementPrivateLinkOutput(
+pulumi.Output<GetResourceManagementPrivateLinkResult>
+getResourceManagementPrivateLinkOutput(
   GetResourceManagementPrivateLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getResourceManagementPrivateLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceManagementPrivateLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getResourceManagementPrivateLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceManagementPrivateLinkResult.fromMap);
 }
 
 /// Get a role assignment by scope and name.
@@ -754,11 +818,13 @@ pulumi.Output<GetRoleAssignmentResult> getRoleAssignmentOutput(
   GetRoleAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getRoleAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getRoleAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleAssignmentResult.fromMap);
 }
 
 /// Get role definition by ID (GUID).
@@ -785,11 +851,13 @@ pulumi.Output<GetRoleDefinitionResult> getRoleDefinitionOutput(
   GetRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleDefinitionResult.fromMap);
 }
 
 /// Get the specified role management policy for a resource scope
@@ -816,11 +884,13 @@ pulumi.Output<GetRoleManagementPolicyResult> getRoleManagementPolicyOutput(
   GetRoleManagementPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getRoleManagementPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleManagementPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getRoleManagementPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleManagementPolicyResult.fromMap);
 }
 
 /// Get the specified role management policy assignment for a resource scope
@@ -830,7 +900,8 @@ pulumi.Output<GetRoleManagementPolicyResult> getRoleManagementPolicyOutput(
 /// Other available API versions: 2020-10-01, 2020-10-01-preview, 2024-02-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_role_management_policy_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRoleManagementPolicyAssignmentResult> getRoleManagementPolicyAssignment(
+Future<GetRoleManagementPolicyAssignmentResult>
+getRoleManagementPolicyAssignment(
   GetRoleManagementPolicyAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -843,15 +914,18 @@ Future<GetRoleManagementPolicyAssignmentResult> getRoleManagementPolicyAssignmen
   return GetRoleManagementPolicyAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetRoleManagementPolicyAssignmentResult> getRoleManagementPolicyAssignmentOutput(
+pulumi.Output<GetRoleManagementPolicyAssignmentResult>
+getRoleManagementPolicyAssignmentOutput(
   GetRoleManagementPolicyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getRoleManagementPolicyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleManagementPolicyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getRoleManagementPolicyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleManagementPolicyAssignmentResult.fromMap);
 }
 
 /// Get access review history definition by definition Id
@@ -859,7 +933,8 @@ pulumi.Output<GetRoleManagementPolicyAssignmentResult> getRoleManagementPolicyAs
 /// Uses Azure REST API version 2021-12-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_scope_access_review_history_definition_by_id_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetScopeAccessReviewHistoryDefinitionByIdResult> getScopeAccessReviewHistoryDefinitionById(
+Future<GetScopeAccessReviewHistoryDefinitionByIdResult>
+getScopeAccessReviewHistoryDefinitionById(
   GetScopeAccessReviewHistoryDefinitionByIdArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -872,15 +947,18 @@ Future<GetScopeAccessReviewHistoryDefinitionByIdResult> getScopeAccessReviewHist
   return GetScopeAccessReviewHistoryDefinitionByIdResult.fromMap(result);
 }
 
-pulumi.Output<GetScopeAccessReviewHistoryDefinitionByIdResult> getScopeAccessReviewHistoryDefinitionByIdOutput(
+pulumi.Output<GetScopeAccessReviewHistoryDefinitionByIdResult>
+getScopeAccessReviewHistoryDefinitionByIdOutput(
   GetScopeAccessReviewHistoryDefinitionByIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getScopeAccessReviewHistoryDefinitionById',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeAccessReviewHistoryDefinitionByIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getScopeAccessReviewHistoryDefinitionById',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeAccessReviewHistoryDefinitionByIdResult.fromMap);
 }
 
 /// Get single access review definition
@@ -888,7 +966,8 @@ pulumi.Output<GetScopeAccessReviewHistoryDefinitionByIdResult> getScopeAccessRev
 /// Uses Azure REST API version 2021-12-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_scope_access_review_schedule_definition_by_id_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetScopeAccessReviewScheduleDefinitionByIdResult> getScopeAccessReviewScheduleDefinitionById(
+Future<GetScopeAccessReviewScheduleDefinitionByIdResult>
+getScopeAccessReviewScheduleDefinitionById(
   GetScopeAccessReviewScheduleDefinitionByIdArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -901,15 +980,18 @@ Future<GetScopeAccessReviewScheduleDefinitionByIdResult> getScopeAccessReviewSch
   return GetScopeAccessReviewScheduleDefinitionByIdResult.fromMap(result);
 }
 
-pulumi.Output<GetScopeAccessReviewScheduleDefinitionByIdResult> getScopeAccessReviewScheduleDefinitionByIdOutput(
+pulumi.Output<GetScopeAccessReviewScheduleDefinitionByIdResult>
+getScopeAccessReviewScheduleDefinitionByIdOutput(
   GetScopeAccessReviewScheduleDefinitionByIdArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getScopeAccessReviewScheduleDefinitionById',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeAccessReviewScheduleDefinitionByIdResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getScopeAccessReviewScheduleDefinitionById',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeAccessReviewScheduleDefinitionByIdResult.fromMap);
 }
 
 /// This operation retrieves a single variable, given its name and the subscription it was created at.
@@ -936,11 +1018,13 @@ pulumi.Output<GetVariableResult> getVariableOutput(
   GetVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableResult.fromMap);
 }
 
 /// This operation retrieves a single variable, given its name and the  management group it was created at.
@@ -963,15 +1047,18 @@ Future<GetVariableAtManagementGroupResult> getVariableAtManagementGroup(
   return GetVariableAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetVariableAtManagementGroupResult> getVariableAtManagementGroupOutput(
+pulumi.Output<GetVariableAtManagementGroupResult>
+getVariableAtManagementGroupOutput(
   GetVariableAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getVariableAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getVariableAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableAtManagementGroupResult.fromMap);
 }
 
 /// This operation retrieves a single variable value; given its name, subscription it was created at and the variable it's created for.
@@ -998,11 +1085,13 @@ pulumi.Output<GetVariableValueResult> getVariableValueOutput(
   GetVariableValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getVariableValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getVariableValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableValueResult.fromMap);
 }
 
 /// This operation retrieves a single variable value; given its name,  management group it was created at and the variable it's created for.
@@ -1012,7 +1101,8 @@ pulumi.Output<GetVariableValueResult> getVariableValueOutput(
 /// Other available API versions: 2024-12-01-preview, 2025-12-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_get_variable_value_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVariableValueAtManagementGroupResult> getVariableValueAtManagementGroup(
+Future<GetVariableValueAtManagementGroupResult>
+getVariableValueAtManagementGroup(
   GetVariableValueAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1025,15 +1115,18 @@ Future<GetVariableValueAtManagementGroupResult> getVariableValueAtManagementGrou
   return GetVariableValueAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetVariableValueAtManagementGroupResult> getVariableValueAtManagementGroupOutput(
+pulumi.Output<GetVariableValueAtManagementGroupResult>
+getVariableValueAtManagementGroupOutput(
   GetVariableValueAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:getVariableValueAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableValueAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:getVariableValueAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableValueAtManagementGroupResult.fromMap);
 }
 
 /// This operation lists all the policy definition versions for all policy definitions within a subscription.
@@ -1042,8 +1135,7 @@ pulumi.Output<GetVariableValueAtManagementGroupResult> getVariableValueAtManagem
 ///
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPolicyDefinitionVersionAllResult> listPolicyDefinitionVersionAll(
-  {
+Future<ListPolicyDefinitionVersionAllResult> listPolicyDefinitionVersionAll({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1055,15 +1147,15 @@ Future<ListPolicyDefinitionVersionAllResult> listPolicyDefinitionVersionAll(
   return ListPolicyDefinitionVersionAllResult.fromMap(result);
 }
 
-pulumi.Output<ListPolicyDefinitionVersionAllResult> listPolicyDefinitionVersionAllOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listPolicyDefinitionVersionAll',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPolicyDefinitionVersionAllResult.fromMap);
+pulumi.Output<ListPolicyDefinitionVersionAllResult>
+listPolicyDefinitionVersionAllOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listPolicyDefinitionVersionAll',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListPolicyDefinitionVersionAllResult.fromMap);
 }
 
 /// This operation lists all the policy definition versions for all policy definitions at the management group scope.
@@ -1073,7 +1165,8 @@ pulumi.Output<ListPolicyDefinitionVersionAllResult> listPolicyDefinitionVersionA
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_list_policy_definition_version_all_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListPolicyDefinitionVersionAllAtManagementGroupResult> listPolicyDefinitionVersionAllAtManagementGroup(
+Future<ListPolicyDefinitionVersionAllAtManagementGroupResult>
+listPolicyDefinitionVersionAllAtManagementGroup(
   ListPolicyDefinitionVersionAllAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1086,15 +1179,18 @@ Future<ListPolicyDefinitionVersionAllAtManagementGroupResult> listPolicyDefiniti
   return ListPolicyDefinitionVersionAllAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<ListPolicyDefinitionVersionAllAtManagementGroupResult> listPolicyDefinitionVersionAllAtManagementGroupOutput(
+pulumi.Output<ListPolicyDefinitionVersionAllAtManagementGroupResult>
+listPolicyDefinitionVersionAllAtManagementGroupOutput(
   ListPolicyDefinitionVersionAllAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listPolicyDefinitionVersionAllAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListPolicyDefinitionVersionAllAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listPolicyDefinitionVersionAllAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListPolicyDefinitionVersionAllAtManagementGroupResult.fromMap);
 }
 
 /// This operation lists all the built-in policy definition versions for all built-in policy definitions.
@@ -1103,10 +1199,8 @@ pulumi.Output<ListPolicyDefinitionVersionAllAtManagementGroupResult> listPolicyD
 ///
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPolicyDefinitionVersionAllBuiltinsResult> listPolicyDefinitionVersionAllBuiltins(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<ListPolicyDefinitionVersionAllBuiltinsResult>
+listPolicyDefinitionVersionAllBuiltins({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:authorization:listPolicyDefinitionVersionAllBuiltins',
@@ -1116,15 +1210,17 @@ Future<ListPolicyDefinitionVersionAllBuiltinsResult> listPolicyDefinitionVersion
   return ListPolicyDefinitionVersionAllBuiltinsResult.fromMap(result);
 }
 
-pulumi.Output<ListPolicyDefinitionVersionAllBuiltinsResult> listPolicyDefinitionVersionAllBuiltinsOutput(
-  {
+pulumi.Output<ListPolicyDefinitionVersionAllBuiltinsResult>
+listPolicyDefinitionVersionAllBuiltinsOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listPolicyDefinitionVersionAllBuiltins',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPolicyDefinitionVersionAllBuiltinsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listPolicyDefinitionVersionAllBuiltins',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListPolicyDefinitionVersionAllBuiltinsResult.fromMap);
 }
 
 /// This operation lists all the policy set definition versions for all policy set definitions within a subscription.
@@ -1133,10 +1229,8 @@ pulumi.Output<ListPolicyDefinitionVersionAllBuiltinsResult> listPolicyDefinition
 ///
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPolicySetDefinitionVersionAllResult> listPolicySetDefinitionVersionAll(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<ListPolicySetDefinitionVersionAllResult>
+listPolicySetDefinitionVersionAll({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:authorization:listPolicySetDefinitionVersionAll',
@@ -1146,15 +1240,15 @@ Future<ListPolicySetDefinitionVersionAllResult> listPolicySetDefinitionVersionAl
   return ListPolicySetDefinitionVersionAllResult.fromMap(result);
 }
 
-pulumi.Output<ListPolicySetDefinitionVersionAllResult> listPolicySetDefinitionVersionAllOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listPolicySetDefinitionVersionAll',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPolicySetDefinitionVersionAllResult.fromMap);
+pulumi.Output<ListPolicySetDefinitionVersionAllResult>
+listPolicySetDefinitionVersionAllOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listPolicySetDefinitionVersionAll',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListPolicySetDefinitionVersionAllResult.fromMap);
 }
 
 /// This operation lists all the policy set definition versions for all policy set definitions at the management group scope.
@@ -1164,7 +1258,8 @@ pulumi.Output<ListPolicySetDefinitionVersionAllResult> listPolicySetDefinitionVe
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_authorization_list_policy_set_definition_version_all_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListPolicySetDefinitionVersionAllAtManagementGroupResult> listPolicySetDefinitionVersionAllAtManagementGroup(
+Future<ListPolicySetDefinitionVersionAllAtManagementGroupResult>
+listPolicySetDefinitionVersionAllAtManagementGroup(
   ListPolicySetDefinitionVersionAllAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1174,18 +1269,23 @@ Future<ListPolicySetDefinitionVersionAllAtManagementGroupResult> listPolicySetDe
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListPolicySetDefinitionVersionAllAtManagementGroupResult.fromMap(result);
+  return ListPolicySetDefinitionVersionAllAtManagementGroupResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListPolicySetDefinitionVersionAllAtManagementGroupResult> listPolicySetDefinitionVersionAllAtManagementGroupOutput(
+pulumi.Output<ListPolicySetDefinitionVersionAllAtManagementGroupResult>
+listPolicySetDefinitionVersionAllAtManagementGroupOutput(
   ListPolicySetDefinitionVersionAllAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listPolicySetDefinitionVersionAllAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListPolicySetDefinitionVersionAllAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listPolicySetDefinitionVersionAllAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListPolicySetDefinitionVersionAllAtManagementGroupResult.fromMap);
 }
 
 /// This operation lists all the built-in policy set definition versions for all built-in policy set definitions.
@@ -1194,8 +1294,8 @@ pulumi.Output<ListPolicySetDefinitionVersionAllAtManagementGroupResult> listPoli
 ///
 /// Other available API versions: 2023-04-01, 2024-05-01, 2025-03-01, 2025-11-01, 2025-12-01-preview, 2026-01-01-preview, 2026-06-01, 2026-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native authorization [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPolicySetDefinitionVersionAllBuiltinsResult> listPolicySetDefinitionVersionAllBuiltins(
-  {
+Future<ListPolicySetDefinitionVersionAllBuiltinsResult>
+listPolicySetDefinitionVersionAllBuiltins({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1207,15 +1307,17 @@ Future<ListPolicySetDefinitionVersionAllBuiltinsResult> listPolicySetDefinitionV
   return ListPolicySetDefinitionVersionAllBuiltinsResult.fromMap(result);
 }
 
-pulumi.Output<ListPolicySetDefinitionVersionAllBuiltinsResult> listPolicySetDefinitionVersionAllBuiltinsOutput(
-  {
+pulumi.Output<ListPolicySetDefinitionVersionAllBuiltinsResult>
+listPolicySetDefinitionVersionAllBuiltinsOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listPolicySetDefinitionVersionAllBuiltins',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPolicySetDefinitionVersionAllBuiltinsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listPolicySetDefinitionVersionAllBuiltins',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListPolicySetDefinitionVersionAllBuiltinsResult.fromMap);
 }
 
 /// Use this function to list all subscriptions for the authenticated account. See https://learn.microsoft.com/en-us/rest/api/resources/subscriptions/list for details.
@@ -1238,9 +1340,11 @@ pulumi.Output<ListSubscriptionsResult> listSubscriptionsOutput(
   ListSubscriptionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:authorization:listSubscriptions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSubscriptionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:authorization:listSubscriptions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSubscriptionsResult.fromMap);
 }

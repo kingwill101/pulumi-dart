@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkforcePoolIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iam_v1_get_workforce_pool_iam_policy_args_doc}
-class GetWorkforcePoolIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> workforcePoolId;
-
-  /// Creates a new [GetWorkforcePoolIamPolicyArgs].
-  /// [location] Required.
-  /// [workforcePoolId] Required.
-  const GetWorkforcePoolIamPolicyArgs({
-    required this.location,
-    required this.workforcePoolId,
-  });
-
+class const GetWorkforcePoolIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> workforcePoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -25,10 +17,13 @@ class GetWorkforcePoolIamPolicyArgs {
     };
   }
 
-  factory GetWorkforcePoolIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkforcePoolIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      workforcePoolId: pulumi.Input.fromValue(map['workforcePoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      workforcePoolId: pulumi.decodeInput(
+        map['workforcePoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

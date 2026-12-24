@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listGitLabSubgroup.
 /// {@endtemplate}
 /// {@macro pulumi_security_list_git_lab_subgroup_args_doc}
-class ListGitLabSubgroupArgs {
+class const ListGitLabSubgroupArgs({
   /// The GitLab group fully-qualified name.
-  final pulumi.Input<String> groupFQName;
+  required final pulumi.Input<String> groupFQName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The security connector name.
-  final pulumi.Input<String> securityConnectorName;
-
-  /// Creates a new [ListGitLabSubgroupArgs].
-  /// [groupFQName] The GitLab group fully-qualified name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [securityConnectorName] The security connector name.
-  const ListGitLabSubgroupArgs({
-    required this.groupFQName,
-    required this.resourceGroupName,
-    required this.securityConnectorName,
-  });
-
+  required final pulumi.Input<String> securityConnectorName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupFQName': groupFQName,
@@ -32,11 +24,17 @@ class ListGitLabSubgroupArgs {
     };
   }
 
-  factory ListGitLabSubgroupArgs.fromMap(Map<String, dynamic> map) {
-    return ListGitLabSubgroupArgs(
-      groupFQName: pulumi.Input.fromValue(map['groupFQName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityConnectorName: pulumi.Input.fromValue(map['securityConnectorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupFQName: pulumi.decodeInput(map['groupFQName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityConnectorName: pulumi.decodeInput(
+        map['securityConnectorName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

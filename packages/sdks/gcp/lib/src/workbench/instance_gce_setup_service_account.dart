@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGceSetupServiceAccount {
+class const InstanceGceSetupServiceAccount({
   /// Optional. Email address of the service account.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// (Output)
   /// Output only. The list of scopes to be made available for this
   /// service account. Set by the CLH to https://www.googleapis.com/auth/cloud-platform
-  final pulumi.Input<List<String>?>? scopes;
-
-  /// Creates a new [InstanceGceSetupServiceAccount].
-  /// [email] Optional. Email address of the service account.
-  /// [scopes] (Output)
-  const InstanceGceSetupServiceAccount({
-    this.email,
-    this.scopes,
-  });
-
+  final pulumi.Input<List<String>?>? scopes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': ?email,
-      'scopes': ?scopes,
-    };
+    return <String, dynamic>{'email': ?email, 'scopes': ?scopes};
   }
 
-  factory InstanceGceSetupServiceAccount.fromMap(Map<String, dynamic> map) {
-    return InstanceGceSetupServiceAccount(
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scopes: (() { final guardedValue = map['scopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      scopes: pulumi.decodeOptionalInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

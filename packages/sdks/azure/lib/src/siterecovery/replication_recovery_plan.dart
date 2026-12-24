@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_recovery_plan_args.dart';
 import 'replication_recovery_plan_azure_to_azure_settings.dart';
 import 'replication_recovery_plan_boot_recovery_group.dart';
@@ -1485,19 +1486,30 @@ import 'replication_recovery_plan_state.dart';
 /// ```
 class ReplicationRecoveryPlan extends pulumi.CustomResource {
   /// An `azureToAzureSettings` block as defined below.
-  late final pulumi.Output<ReplicationRecoveryPlanAzureToAzureSettings?> azureToAzureSettings;
+  late final pulumi.Output<ReplicationRecoveryPlanAzureToAzureSettings?>
+  azureToAzureSettings;
+
   /// One or more `bootRecoveryGroup` blocks as defined below.
-  late final pulumi.Output<List<ReplicationRecoveryPlanBootRecoveryGroup>> bootRecoveryGroups;
+  late final pulumi.Output<List<ReplicationRecoveryPlanBootRecoveryGroup>>
+  bootRecoveryGroups;
+
   /// One `failoverRecoveryGroup` block as defined below.
-  late final pulumi.Output<ReplicationRecoveryPlanFailoverRecoveryGroup> failoverRecoveryGroup;
+  late final pulumi.Output<ReplicationRecoveryPlanFailoverRecoveryGroup>
+  failoverRecoveryGroup;
+
   /// The name of the Replication Plan. The name can contain only letters, numbers, and hyphens. It should start with a letter and end with a letter or a number. Can be a maximum of 63 characters. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the vault that should be updated. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryVaultId;
+
   /// One `shutdownRecoveryGroup` block as defined below.
-  late final pulumi.Output<ReplicationRecoveryPlanShutdownRecoveryGroup> shutdownRecoveryGroup;
+  late final pulumi.Output<ReplicationRecoveryPlanShutdownRecoveryGroup>
+  shutdownRecoveryGroup;
+
   /// ID of source fabric to be recovered from. Changing this forces a new Replication Plan to be created.
   late final pulumi.Output<String> sourceRecoveryFabricId;
+
   /// ID of target fabric to recover. Changing this forces a new Replication Plan to be created.
   late final pulumi.Output<String> targetRecoveryFabricId;
 
@@ -1510,17 +1522,48 @@ class ReplicationRecoveryPlan extends pulumi.CustomResource {
     ReplicationRecoveryPlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/replicationRecoveryPlan:ReplicationRecoveryPlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    azureToAzureSettings = registerOutput<ReplicationRecoveryPlanAzureToAzureSettings?>('azureToAzureSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanAzureToAzureSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootRecoveryGroups = registerOutput<List<ReplicationRecoveryPlanBootRecoveryGroup>>('bootRecoveryGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationRecoveryPlanBootRecoveryGroup>(guardedValue, (value) => ReplicationRecoveryPlanBootRecoveryGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    failoverRecoveryGroup = registerOutput<ReplicationRecoveryPlanFailoverRecoveryGroup>('failoverRecoveryGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanFailoverRecoveryGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:siterecovery/replicationRecoveryPlan:ReplicationRecoveryPlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    azureToAzureSettings =
+        registerOutput<ReplicationRecoveryPlanAzureToAzureSettings?>(
+          'azureToAzureSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanAzureToAzureSettings.fromMap,
+          ),
+        );
+    bootRecoveryGroups =
+        registerOutput<List<ReplicationRecoveryPlanBootRecoveryGroup>>(
+          'bootRecoveryGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationRecoveryPlanBootRecoveryGroup.fromMap,
+            ),
+          ),
+        );
+    failoverRecoveryGroup =
+        registerOutput<ReplicationRecoveryPlanFailoverRecoveryGroup>(
+          'failoverRecoveryGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanFailoverRecoveryGroup.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
-    shutdownRecoveryGroup = registerOutput<ReplicationRecoveryPlanShutdownRecoveryGroup>('shutdownRecoveryGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanShutdownRecoveryGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shutdownRecoveryGroup =
+        registerOutput<ReplicationRecoveryPlanShutdownRecoveryGroup>(
+          'shutdownRecoveryGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanShutdownRecoveryGroup.fromMap,
+          ),
+        );
     sourceRecoveryFabricId = registerOutput<String>('sourceRecoveryFabricId');
     targetRecoveryFabricId = registerOutput<String>('targetRecoveryFabricId');
   }
@@ -1544,17 +1587,48 @@ class ReplicationRecoveryPlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/replicationRecoveryPlan:ReplicationRecoveryPlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    azureToAzureSettings = registerOutput<ReplicationRecoveryPlanAzureToAzureSettings?>('azureToAzureSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanAzureToAzureSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootRecoveryGroups = registerOutput<List<ReplicationRecoveryPlanBootRecoveryGroup>>('bootRecoveryGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationRecoveryPlanBootRecoveryGroup>(guardedValue, (value) => ReplicationRecoveryPlanBootRecoveryGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    failoverRecoveryGroup = registerOutput<ReplicationRecoveryPlanFailoverRecoveryGroup>('failoverRecoveryGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanFailoverRecoveryGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:siterecovery/replicationRecoveryPlan:ReplicationRecoveryPlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    azureToAzureSettings =
+        registerOutput<ReplicationRecoveryPlanAzureToAzureSettings?>(
+          'azureToAzureSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanAzureToAzureSettings.fromMap,
+          ),
+        );
+    bootRecoveryGroups =
+        registerOutput<List<ReplicationRecoveryPlanBootRecoveryGroup>>(
+          'bootRecoveryGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationRecoveryPlanBootRecoveryGroup.fromMap,
+            ),
+          ),
+        );
+    failoverRecoveryGroup =
+        registerOutput<ReplicationRecoveryPlanFailoverRecoveryGroup>(
+          'failoverRecoveryGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanFailoverRecoveryGroup.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
-    shutdownRecoveryGroup = registerOutput<ReplicationRecoveryPlanShutdownRecoveryGroup>('shutdownRecoveryGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanShutdownRecoveryGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shutdownRecoveryGroup =
+        registerOutput<ReplicationRecoveryPlanShutdownRecoveryGroup>(
+          'shutdownRecoveryGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanShutdownRecoveryGroup.fromMap,
+          ),
+        );
     sourceRecoveryFabricId = registerOutput<String>('sourceRecoveryFabricId');
     targetRecoveryFabricId = registerOutput<String>('targetRecoveryFabricId');
   }
@@ -1568,12 +1642,43 @@ class ReplicationRecoveryPlan extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    azureToAzureSettings = registerOutput<ReplicationRecoveryPlanAzureToAzureSettings?>('azureToAzureSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanAzureToAzureSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootRecoveryGroups = registerOutput<List<ReplicationRecoveryPlanBootRecoveryGroup>>('bootRecoveryGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationRecoveryPlanBootRecoveryGroup>(guardedValue, (value) => ReplicationRecoveryPlanBootRecoveryGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    failoverRecoveryGroup = registerOutput<ReplicationRecoveryPlanFailoverRecoveryGroup>('failoverRecoveryGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanFailoverRecoveryGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    azureToAzureSettings =
+        registerOutput<ReplicationRecoveryPlanAzureToAzureSettings?>(
+          'azureToAzureSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanAzureToAzureSettings.fromMap,
+          ),
+        );
+    bootRecoveryGroups =
+        registerOutput<List<ReplicationRecoveryPlanBootRecoveryGroup>>(
+          'bootRecoveryGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationRecoveryPlanBootRecoveryGroup.fromMap,
+            ),
+          ),
+        );
+    failoverRecoveryGroup =
+        registerOutput<ReplicationRecoveryPlanFailoverRecoveryGroup>(
+          'failoverRecoveryGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanFailoverRecoveryGroup.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
-    shutdownRecoveryGroup = registerOutput<ReplicationRecoveryPlanShutdownRecoveryGroup>('shutdownRecoveryGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationRecoveryPlanShutdownRecoveryGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shutdownRecoveryGroup =
+        registerOutput<ReplicationRecoveryPlanShutdownRecoveryGroup>(
+          'shutdownRecoveryGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationRecoveryPlanShutdownRecoveryGroup.fromMap,
+          ),
+        );
     sourceRecoveryFabricId = registerOutput<String>('sourceRecoveryFabricId');
     targetRecoveryFabricId = registerOutput<String>('targetRecoveryFabricId');
   }

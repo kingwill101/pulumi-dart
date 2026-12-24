@@ -1,35 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'revision_template_response.dart';
 import 'traffic_target_response.dart';
 
 /// ServiceSpec holds the desired state of the Route (from the client), which is used to manipulate the underlying Route and Configuration(s).
-class ServiceSpecResponse {
+class const ServiceSpecResponse({
   /// Holds the latest specification for the Revision to be stamped out.
-  final pulumi.Input<RevisionTemplateResponse> template;
+  required final pulumi.Input<RevisionTemplateResponse> template,
+
   /// Specifies how to distribute traffic over a collection of Knative Revisions and Configurations to the Service's main URL.
-  final pulumi.Input<List<TrafficTargetResponse>> traffic;
-
-  /// Creates a new [ServiceSpecResponse].
-  /// [template] Holds the latest specification for the Revision to be stamped out.
-  /// [traffic] Specifies how to distribute traffic over a collection of Knative Revisions and Configurations to the Service's main URL.
-  const ServiceSpecResponse({
-    required this.template,
-    required this.traffic,
-  });
-
+  required final pulumi.Input<List<TrafficTargetResponse>> traffic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'template': pulumi.Input.mapInputValue<RevisionTemplateResponse, Map<String, dynamic>>(template, (value) => value.toMap()),
-      'traffic': pulumi.Input.mapInputValue<List<TrafficTargetResponse>, List<Map<String, dynamic>>>(traffic, (value) => pulumi.Input.encodeList<TrafficTargetResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'template':
+          pulumi.Input.mapInputValue<
+            RevisionTemplateResponse,
+            Map<String, dynamic>
+          >(template, (value) => value.toMap()),
+      'traffic':
+          pulumi.Input.mapInputValue<
+            List<TrafficTargetResponse>,
+            List<Map<String, dynamic>>
+          >(
+            traffic,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TrafficTargetResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ServiceSpecResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceSpecResponse(
-      template: pulumi.Input.fromValue(RevisionTemplateResponse.fromMap((map['template']! as Map).cast<String, dynamic>())),
-      traffic: pulumi.Input.fromValue(pulumi.Input.decodeList<TrafficTargetResponse>(map['traffic']!, (value) => TrafficTargetResponse.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      template: pulumi.decodeObjectInput(
+        map['template'],
+        RevisionTemplateResponse.fromMap,
+      ),
+      traffic: pulumi.decodeInput(
+        map['traffic'],
+        (value) =>
+            pulumi.decodeObjectList(value, TrafficTargetResponse.fromMap),
+      ),
     );
   }
 }

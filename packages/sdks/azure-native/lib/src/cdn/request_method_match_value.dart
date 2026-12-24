@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RequestMethodMatchValue implements pulumi.PulumiEnum<String> {
+enum RequestMethodMatchValue(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   gET("GET"),
   hEAD("HEAD"),
   pOST("POST"),
@@ -9,16 +10,14 @@ enum RequestMethodMatchValue implements pulumi.PulumiEnum<String> {
   oPTIONS("OPTIONS"),
   tRACE("TRACE");
 
-  const RequestMethodMatchValue(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RequestMethodMatchValue fromValue(String value) {
-    for (final item in RequestMethodMatchValue.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RequestMethodMatchValue value: $value');
-  }
+  static RequestMethodMatchValue fromValue(String value) => switch (value) {
+    "GET" => .gET,
+    "HEAD" => .hEAD,
+    "POST" => .pOST,
+    "PUT" => .pUT,
+    "DELETE" => .dELETE,
+    "OPTIONS" => .oPTIONS,
+    "TRACE" => .tRACE,
+    _ => throw ArgumentError('Unknown RequestMethodMatchValue value: $value'),
+  };
 }

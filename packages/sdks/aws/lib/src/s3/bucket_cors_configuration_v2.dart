@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_cors_configuration_v2_args.dart';
 import 'bucket_cors_configuration_v2_cors_rule.dart';
 import 'bucket_cors_configuration_v2_state.dart';
@@ -312,10 +313,13 @@ import 'bucket_cors_configuration_v2_state.dart';
 class BucketCorsConfigurationV2 extends pulumi.CustomResource {
   /// Name of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// Set of origins and methods (cross-origin access that you want to allow). See below. You can configure up to 100 rules.
   late final pulumi.Output<List<BucketCorsConfigurationV2CorsRule>> corsRules;
+
   /// Account ID of the expected bucket owner.
   late final pulumi.Output<String?> expectedBucketOwner;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -328,13 +332,22 @@ class BucketCorsConfigurationV2 extends pulumi.CustomResource {
     BucketCorsConfigurationV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketCorsConfigurationV2:BucketCorsConfigurationV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketCorsConfigurationV2:BucketCorsConfigurationV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
-    corsRules = registerOutput<List<BucketCorsConfigurationV2CorsRule>>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketCorsConfigurationV2CorsRule>(guardedValue, (value) => BucketCorsConfigurationV2CorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    corsRules = registerOutput<List<BucketCorsConfigurationV2CorsRule>>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketCorsConfigurationV2CorsRule.fromMap,
+        ),
+      ),
+    );
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
   }
@@ -358,13 +371,22 @@ class BucketCorsConfigurationV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketCorsConfigurationV2:BucketCorsConfigurationV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketCorsConfigurationV2:BucketCorsConfigurationV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
-    corsRules = registerOutput<List<BucketCorsConfigurationV2CorsRule>>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketCorsConfigurationV2CorsRule>(guardedValue, (value) => BucketCorsConfigurationV2CorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    corsRules = registerOutput<List<BucketCorsConfigurationV2CorsRule>>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketCorsConfigurationV2CorsRule.fromMap,
+        ),
+      ),
+    );
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
   }
@@ -379,7 +401,16 @@ class BucketCorsConfigurationV2 extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bucket = registerOutput<String>('bucket');
-    corsRules = registerOutput<List<BucketCorsConfigurationV2CorsRule>>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketCorsConfigurationV2CorsRule>(guardedValue, (value) => BucketCorsConfigurationV2CorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    corsRules = registerOutput<List<BucketCorsConfigurationV2CorsRule>>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketCorsConfigurationV2CorsRule.fromMap,
+        ),
+      ),
+    );
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
   }

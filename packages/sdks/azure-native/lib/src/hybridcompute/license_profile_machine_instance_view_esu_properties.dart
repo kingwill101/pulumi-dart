@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'license.dart';
 
 /// Properties for the Machine ESU profile.
-class LicenseProfileMachineInstanceViewEsuProperties {
+class const LicenseProfileMachineInstanceViewEsuProperties({
   /// The assigned license resource.
-  final pulumi.Input<License?>? assignedLicense;
+  final pulumi.Input<License?>? assignedLicense,
+
   /// Describes the license assignment state (Assigned or NotAssigned).
-  final pulumi.Input<dynamic>? licenseAssignmentState;
-
-  /// Creates a new [LicenseProfileMachineInstanceViewEsuProperties].
-  /// [assignedLicense] The assigned license resource.
-  /// [licenseAssignmentState] Describes the license assignment state (Assigned or NotAssigned).
-  const LicenseProfileMachineInstanceViewEsuProperties({
-    this.assignedLicense,
-    this.licenseAssignmentState,
-  });
-
+  final pulumi.Input<dynamic>? licenseAssignmentState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'assignedLicense': ?pulumi.Input.mapOptionalInputValue<License, Map<String, dynamic>>(assignedLicense, (value) => value.toMap()),
+      'assignedLicense':
+          ?pulumi.Input.mapOptionalInputValue<License, Map<String, dynamic>>(
+            assignedLicense,
+            (value) => value.toMap(),
+          ),
       'licenseAssignmentState': ?licenseAssignmentState,
     };
   }
 
-  factory LicenseProfileMachineInstanceViewEsuProperties.fromMap(Map<String, dynamic> map) {
-    return LicenseProfileMachineInstanceViewEsuProperties(
-      assignedLicense: (() { final guardedValue = map['assignedLicense']; if (guardedValue == null) return null; return pulumi.Input.fromValue(License.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      licenseAssignmentState: (() { final guardedValue = map['licenseAssignmentState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignedLicense: pulumi.decodeOptionalObjectInput(
+        map['assignedLicense'],
+        License.fromMap,
+      ),
+      licenseAssignmentState: pulumi.decodeOptionalInput(
+        map['licenseAssignmentState'],
+        (value) => value,
+      ),
     );
   }
 }

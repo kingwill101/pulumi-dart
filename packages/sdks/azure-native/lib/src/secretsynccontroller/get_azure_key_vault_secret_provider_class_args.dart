@@ -6,31 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzureKeyVaultSecretProviderClass.
 /// {@endtemplate}
 /// {@macro pulumi_secretsynccontroller_get_azure_key_vault_secret_provider_class_args_doc}
-class GetAzureKeyVaultSecretProviderClassArgs {
+class const GetAzureKeyVaultSecretProviderClassArgs({
   /// The name of the AzureKeyVaultSecretProviderClass
-  final pulumi.Input<String> azureKeyVaultSecretProviderClassName;
+  required final pulumi.Input<String> azureKeyVaultSecretProviderClassName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAzureKeyVaultSecretProviderClassArgs].
-  /// [azureKeyVaultSecretProviderClassName] The name of the AzureKeyVaultSecretProviderClass
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAzureKeyVaultSecretProviderClassArgs({
-    required this.azureKeyVaultSecretProviderClassName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'azureKeyVaultSecretProviderClassName': azureKeyVaultSecretProviderClassName,
+      'azureKeyVaultSecretProviderClassName':
+          azureKeyVaultSecretProviderClassName,
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory GetAzureKeyVaultSecretProviderClassArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzureKeyVaultSecretProviderClassArgs(
-      azureKeyVaultSecretProviderClassName: pulumi.Input.fromValue(map['azureKeyVaultSecretProviderClassName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureKeyVaultSecretProviderClassName: pulumi.decodeInput(
+        map['azureKeyVaultSecretProviderClassName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

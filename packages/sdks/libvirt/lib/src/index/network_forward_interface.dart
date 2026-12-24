@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkForwardInterface {
+class const NetworkForwardInterface({
   /// Specifies the device for the forwarding interface.
-  final pulumi.Input<String?>? dev;
-
-  /// Creates a new [NetworkForwardInterface].
-  /// [dev] Specifies the device for the forwarding interface.
-  const NetworkForwardInterface({
-    this.dev,
-  });
-
+  final pulumi.Input<String?>? dev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': ?dev,
-    };
+    return <String, dynamic>{'dev': ?dev};
   }
 
-  factory NetworkForwardInterface.fromMap(Map<String, dynamic> map) {
-    return NetworkForwardInterface(
-      dev: (() { final guardedValue = map['dev']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dev: pulumi.decodeOptionalInput(map['dev'], pulumi.decodeString),
     );
   }
 }

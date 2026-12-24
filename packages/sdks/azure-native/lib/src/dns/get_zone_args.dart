@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZone.
 /// {@endtemplate}
 /// {@macro pulumi_dns_get_zone_args_doc}
-class GetZoneArgs {
+class const GetZoneArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the DNS zone (without a terminating dot).
-  final pulumi.Input<String> zoneName;
-
-  /// Creates a new [GetZoneArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [zoneName] The name of the DNS zone (without a terminating dot).
-  const GetZoneArgs({
-    required this.resourceGroupName,
-    required this.zoneName,
-  });
-
+  required final pulumi.Input<String> zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetZoneArgs {
     };
   }
 
-  factory GetZoneArgs.fromMap(Map<String, dynamic> map) {
-    return GetZoneArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      zoneName: pulumi.Input.fromValue(map['zoneName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      zoneName: pulumi.decodeInput(map['zoneName'], pulumi.decodeString),
     );
   }
 }

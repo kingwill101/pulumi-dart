@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAvailabilitySet.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_availability_set_args_doc}
-class GetAvailabilitySetArgs {
+class const GetAvailabilitySetArgs({
   /// The name of the availability set.
-  final pulumi.Input<String> availabilitySetName;
+  required final pulumi.Input<String> availabilitySetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAvailabilitySetArgs].
-  /// [availabilitySetName] The name of the availability set.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAvailabilitySetArgs({
-    required this.availabilitySetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilitySetName': availabilitySetName,
@@ -27,10 +20,16 @@ class GetAvailabilitySetArgs {
     };
   }
 
-  factory GetAvailabilitySetArgs.fromMap(Map<String, dynamic> map) {
-    return GetAvailabilitySetArgs(
-      availabilitySetName: pulumi.Input.fromValue(map['availabilitySetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilitySetName: pulumi.decodeInput(
+        map['availabilitySetName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

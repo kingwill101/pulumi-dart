@@ -1,30 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getToken.
-class GetTokenResult {
+class const GetTokenResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? identifier;
+  final String? id,
+  final String? identifier,
+
   /// The generated token for use in subsequent verification steps.
-  final String? token;
-  final String? type;
-  final String? verificationMethod;
-
-  /// Creates a new [GetTokenResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [identifier] Optional.
-  /// [token] The generated token for use in subsequent verification steps.
-  /// [type] Optional.
-  /// [verificationMethod] Optional.
-  const GetTokenResult({
-    this.id,
-    this.identifier,
-    this.token,
-    this.type,
-    this.verificationMethod,
-  });
-
+  final String? token,
+  final String? type,
+  final String? verificationMethod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -35,13 +23,16 @@ class GetTokenResult {
     };
   }
 
-  factory GetTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetTokenResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      verificationMethod: (() { final guardedValue = map['verificationMethod']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identifier: pulumi.decodeOptional(map['identifier'], pulumi.decodeString),
+      token: pulumi.decodeOptional(map['token'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      verificationMethod: pulumi.decodeOptional(
+        map['verificationMethod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

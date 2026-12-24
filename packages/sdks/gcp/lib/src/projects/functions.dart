@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ancestry_args.dart';
 import 'get_ancestry_result.dart';
 import 'get_iam_custom_role_args.dart';
@@ -137,11 +138,13 @@ pulumi.Output<GetAncestryResult> getAncestryOutput(
   GetAncestryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getAncestry:getAncestry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAncestryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getAncestry:getAncestry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAncestryResult.fromMap);
 }
 
 /// Get information about a Google Cloud Project IAM Custom Role. Note that you must have the `roles/iam.roleViewer` role (or equivalent permissions) at the project level to use this datasource.
@@ -319,11 +322,13 @@ pulumi.Output<GetIamCustomRoleResult> getIamCustomRoleOutput(
   GetIamCustomRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getIamCustomRole:getIamCustomRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamCustomRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getIamCustomRole:getIamCustomRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamCustomRoleResult.fromMap);
 }
 
 /// Get information about Google Cloud IAM Custom Roles from a project.
@@ -463,11 +468,13 @@ pulumi.Output<GetIamCustomRolesResult> getIamCustomRolesOutput(
   GetIamCustomRolesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getIamCustomRoles:getIamCustomRoles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamCustomRolesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getIamCustomRoles:getIamCustomRoles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamCustomRolesResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a project.
@@ -592,11 +599,13 @@ pulumi.Output<GetIamPolicyResult> getIamPolicyOutput(
   GetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getIamPolicy:getIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getIamPolicy:getIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIamPolicyResult.fromMap);
 }
 
 /// Allows management of Organization policies for a Google Project. For more information see
@@ -744,11 +753,13 @@ pulumi.Output<GetOrganizationPolicyResult> getOrganizationPolicyOutput(
   GetOrganizationPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getOrganizationPolicy:getOrganizationPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getOrganizationPolicy:getOrganizationPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationPolicyResult.fromMap);
 }
 
 /// Retrieve information about a set of projects based on a filter. See the
@@ -905,11 +916,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getProject:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getProject:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Verify the API service for the Google Cloud Platform project to see if it is enabled or not.
@@ -1047,9 +1060,11 @@ pulumi.Output<GetProjectServiceResult> getProjectServiceOutput(
   GetProjectServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:projects/getProjectService:getProjectService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:projects/getProjectService:getProjectService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectServiceResult.fromMap);
 }

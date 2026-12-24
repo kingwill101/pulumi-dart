@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class SubstituteFromDefinition {
   /// Define whether it is ConfigMap or Secret that holds the variables to be used in substitution.
   final pulumi.Input<String?>? kind;
+
   /// Name of the ConfigMap/Secret that holds the variables to be used in substitution.
   final pulumi.Input<String?>? name;
+
   /// Set to True to proceed without ConfigMap/Secret, if it is not present.
   final pulumi.Input<bool?>? optional;
 
@@ -15,11 +17,8 @@ class SubstituteFromDefinition {
   /// [kind] Define whether it is ConfigMap or Secret that holds the variables to be used in substitution.
   /// [name] Name of the ConfigMap/Secret that holds the variables to be used in substitution.
   /// [optional] Set to True to proceed without ConfigMap/Secret, if it is not present.
-  SubstituteFromDefinition({
-    this.kind,
-    this.name,
-    pulumi.Input<bool?>? optional,
-  }) : optional = optional ?? pulumi.Input.fromValue(false);
+  new({this.kind, this.name, pulumi.Input<bool?>? optional})
+    : optional = optional ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +28,11 @@ class SubstituteFromDefinition {
     };
   }
 
-  factory SubstituteFromDefinition.fromMap(Map<String, dynamic> map) {
-    return SubstituteFromDefinition(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      optional: (() { final guardedValue = map['optional']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      optional: pulumi.decodeOptionalInput(map['optional'], pulumi.decodeBool),
     );
   }
 }

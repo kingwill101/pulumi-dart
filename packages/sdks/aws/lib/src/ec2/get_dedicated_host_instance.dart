@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDedicatedHostInstance {
+class const GetDedicatedHostInstance({
   /// The ID of the instance running on the Dedicated Host.
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// The instance type of the running instance.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// The ID of the AWS account that owns the instance.
-  final pulumi.Input<String> ownerId;
-
-  /// Creates a new [GetDedicatedHostInstance].
-  /// [instanceId] The ID of the instance running on the Dedicated Host.
-  /// [instanceType] The instance type of the running instance.
-  /// [ownerId] The ID of the AWS account that owns the instance.
-  const GetDedicatedHostInstance({
-    required this.instanceId,
-    required this.instanceType,
-    required this.ownerId,
-  });
-
+  required final pulumi.Input<String> ownerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -28,11 +20,14 @@ class GetDedicatedHostInstance {
     };
   }
 
-  factory GetDedicatedHostInstance.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedHostInstance(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      ownerId: pulumi.Input.fromValue(map['ownerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      ownerId: pulumi.decodeInput(map['ownerId'], pulumi.decodeString),
     );
   }
 }

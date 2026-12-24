@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatascanDataQualitySpecPostScanActionsNotificationReportRecipients {
+class const DatascanDataQualitySpecPostScanActionsNotificationReportRecipients({
   /// The email recipients who will receive the DataQualityScan results report.
-  final pulumi.Input<List<String>?>? emails;
-
-  /// Creates a new [DatascanDataQualitySpecPostScanActionsNotificationReportRecipients].
-  /// [emails] The email recipients who will receive the DataQualityScan results report.
-  const DatascanDataQualitySpecPostScanActionsNotificationReportRecipients({
-    this.emails,
-  });
-
+  final pulumi.Input<List<String>?>? emails,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'emails': ?emails,
-    };
+    return <String, dynamic>{'emails': ?emails};
   }
 
-  factory DatascanDataQualitySpecPostScanActionsNotificationReportRecipients.fromMap(Map<String, dynamic> map) {
-    return DatascanDataQualitySpecPostScanActionsNotificationReportRecipients(
-      emails: (() { final guardedValue = map['emails']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emails: pulumi.decodeOptionalInput(
+        map['emails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

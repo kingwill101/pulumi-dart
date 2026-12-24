@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkConnectionMonitorTestConfigurationTcpConfiguration {
+class const NetworkConnectionMonitorTestConfigurationTcpConfiguration({
   /// The destination port behavior for the TCP connection. Possible values are `None` and `ListenIfAvailable`.
-  final pulumi.Input<String?>? destinationPortBehavior;
+  final pulumi.Input<String?>? destinationPortBehavior,
+
   /// The port for the TCP connection.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Should path evaluation with trace route be enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? traceRouteEnabled;
-
-  /// Creates a new [NetworkConnectionMonitorTestConfigurationTcpConfiguration].
-  /// [destinationPortBehavior] The destination port behavior for the TCP connection. Possible values are `None` and `ListenIfAvailable`.
-  /// [port] The port for the TCP connection.
-  /// [traceRouteEnabled] Should path evaluation with trace route be enabled? Defaults to `true`.
-  const NetworkConnectionMonitorTestConfigurationTcpConfiguration({
-    this.destinationPortBehavior,
-    required this.port,
-    this.traceRouteEnabled,
-  });
-
+  final pulumi.Input<bool?>? traceRouteEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationPortBehavior': ?destinationPortBehavior,
@@ -28,11 +20,17 @@ class NetworkConnectionMonitorTestConfigurationTcpConfiguration {
     };
   }
 
-  factory NetworkConnectionMonitorTestConfigurationTcpConfiguration.fromMap(Map<String, dynamic> map) {
-    return NetworkConnectionMonitorTestConfigurationTcpConfiguration(
-      destinationPortBehavior: (() { final guardedValue = map['destinationPortBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      traceRouteEnabled: (() { final guardedValue = map['traceRouteEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationPortBehavior: pulumi.decodeOptionalInput(
+        map['destinationPortBehavior'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      traceRouteEnabled: pulumi.decodeOptionalInput(
+        map['traceRouteEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

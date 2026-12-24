@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies whether the rule is enabled.
-enum ReplicationRuleStatus implements pulumi.PulumiEnum<String> {
+enum ReplicationRuleStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled");
 
-  const ReplicationRuleStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReplicationRuleStatus fromValue(String value) {
-    for (final item in ReplicationRuleStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReplicationRuleStatus value: $value');
-  }
+  static ReplicationRuleStatus fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    _ => throw ArgumentError('Unknown ReplicationRuleStatus value: $value'),
+  };
 }

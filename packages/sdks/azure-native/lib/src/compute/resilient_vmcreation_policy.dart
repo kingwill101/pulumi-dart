@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration parameters used while performing resilient VM creation.
-class ResilientVMCreationPolicy {
+class const ResilientVMCreationPolicy({
   /// Specifies whether resilient VM creation should be enabled on the virtual machine scale set. The default value is false.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ResilientVMCreationPolicy].
-  /// [enabled] Specifies whether resilient VM creation should be enabled on the virtual machine scale set. The default value is false.
-  const ResilientVMCreationPolicy({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ResilientVMCreationPolicy.fromMap(Map<String, dynamic> map) {
-    return ResilientVMCreationPolicy(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

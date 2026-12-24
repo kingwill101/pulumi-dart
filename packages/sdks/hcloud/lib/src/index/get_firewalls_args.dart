@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewalls.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_firewalls_get_firewalls_args_doc}
-class GetFirewallsArgs {
+class const GetFirewallsArgs({
   /// Sorts list by date.
-  final pulumi.Input<bool?>? mostRecent;
+  final pulumi.Input<bool?>? mostRecent,
+
   /// [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
-  final pulumi.Input<String?>? withSelector;
-
-  /// Creates a new [GetFirewallsArgs].
-  /// [mostRecent] Sorts list by date.
-  /// [withSelector] [Label selector](https://docs.hetzner.cloud/reference/cloud#label-selector)
-  const GetFirewallsArgs({
-    this.mostRecent,
-    this.withSelector,
-  });
-
+  final pulumi.Input<String?>? withSelector,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mostRecent': ?mostRecent,
@@ -27,10 +20,16 @@ class GetFirewallsArgs {
     };
   }
 
-  factory GetFirewallsArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallsArgs(
-      mostRecent: (() { final guardedValue = map['mostRecent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      withSelector: (() { final guardedValue = map['withSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mostRecent: pulumi.decodeOptionalInput(
+        map['mostRecent'],
+        pulumi.decodeBool,
+      ),
+      withSelector: pulumi.decodeOptionalInput(
+        map['withSelector'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

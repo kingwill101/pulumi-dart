@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PageRuleActionsCacheKeyFieldsHost {
-  final pulumi.Input<bool?>? resolved;
-
-  /// Creates a new [PageRuleActionsCacheKeyFieldsHost].
-  /// [resolved] Optional.
-  const PageRuleActionsCacheKeyFieldsHost({
-    this.resolved,
-  });
-
+class const PageRuleActionsCacheKeyFieldsHost({
+  final pulumi.Input<bool?>? resolved,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resolved': ?resolved,
-    };
+    return <String, dynamic>{'resolved': ?resolved};
   }
 
-  factory PageRuleActionsCacheKeyFieldsHost.fromMap(Map<String, dynamic> map) {
-    return PageRuleActionsCacheKeyFieldsHost(
-      resolved: (() { final guardedValue = map['resolved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resolved: pulumi.decodeOptionalInput(map['resolved'], pulumi.decodeBool),
     );
   }
 }

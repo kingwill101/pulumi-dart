@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_direct_line_speech_args.dart';
 import 'channel_direct_line_speech_state.dart';
 
@@ -331,20 +332,27 @@ import 'channel_direct_line_speech_state.dart';
 class ChannelDirectLineSpeech extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// The ID of the Cognitive Account this Bot Channel should be associated with. Either `cognitiveAccountId` or both `cognitiveServiceAccessKey` and `cognitiveServiceLocation` must be specified.
   ///
   /// &gt; **Note:** Once added, `cognitiveAccountId` cannot be removed, doing so forces a new resource to be created.
   late final pulumi.Output<String?> cognitiveAccountId;
+
   /// The access key to access the Cognitive Service. Either `cognitiveAccountId` or both `cognitiveServiceAccessKey` and `cognitiveServiceLocation` must be specified.
   late final pulumi.Output<String?> cognitiveServiceAccessKey;
+
   /// Specifies the supported Azure location where the Cognitive Service resource exists. Either `cognitiveAccountId` or both `cognitiveServiceAccessKey` and `cognitiveServiceLocation` must be specified.
   late final pulumi.Output<String?> cognitiveServiceLocation;
+
   /// The custom speech model id for the Direct Line Speech Channel.
   late final pulumi.Output<String?> customSpeechModelId;
+
   /// The custom voice deployment id for the Direct Line Speech Channel.
   late final pulumi.Output<String?> customVoiceDeploymentId;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the resource group where the Direct Line Speech Channel should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -357,18 +365,25 @@ class ChannelDirectLineSpeech extends pulumi.CustomResource {
     ChannelDirectLineSpeechArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelDirectLineSpeech:ChannelDirectLineSpeech',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['cognitiveServiceAccessKey'],
-        ) {
+         'azure:bot/channelDirectLineSpeech:ChannelDirectLineSpeech',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['cognitiveServiceAccessKey'],
+       ) {
     botName = registerOutput<String>('botName');
     cognitiveAccountId = registerOutput<String?>('cognitiveAccountId');
-    cognitiveServiceAccessKey = registerOutput<String?>('cognitiveServiceAccessKey', isSecret: true);
-    cognitiveServiceLocation = registerOutput<String?>('cognitiveServiceLocation');
+    cognitiveServiceAccessKey = registerOutput<String?>(
+      'cognitiveServiceAccessKey',
+      isSecret: true,
+    );
+    cognitiveServiceLocation = registerOutput<String?>(
+      'cognitiveServiceLocation',
+    );
     customSpeechModelId = registerOutput<String?>('customSpeechModelId');
-    customVoiceDeploymentId = registerOutput<String?>('customVoiceDeploymentId');
+    customVoiceDeploymentId = registerOutput<String?>(
+      'customVoiceDeploymentId',
+    );
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -392,17 +407,24 @@ class ChannelDirectLineSpeech extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelDirectLineSpeech:ChannelDirectLineSpeech',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelDirectLineSpeech:ChannelDirectLineSpeech',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
     cognitiveAccountId = registerOutput<String?>('cognitiveAccountId');
-    cognitiveServiceAccessKey = registerOutput<String?>('cognitiveServiceAccessKey', isSecret: true);
-    cognitiveServiceLocation = registerOutput<String?>('cognitiveServiceLocation');
+    cognitiveServiceAccessKey = registerOutput<String?>(
+      'cognitiveServiceAccessKey',
+      isSecret: true,
+    );
+    cognitiveServiceLocation = registerOutput<String?>(
+      'cognitiveServiceLocation',
+    );
     customSpeechModelId = registerOutput<String?>('customSpeechModelId');
-    customVoiceDeploymentId = registerOutput<String?>('customVoiceDeploymentId');
+    customVoiceDeploymentId = registerOutput<String?>(
+      'customVoiceDeploymentId',
+    );
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -414,15 +436,22 @@ class ChannelDirectLineSpeech extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['cognitiveServiceAccessKey'],
+        additionalSecretOutputs: const ['cognitiveServiceAccessKey'],
         isResourceReference: true,
       ) {
     botName = registerOutput<String>('botName');
     cognitiveAccountId = registerOutput<String?>('cognitiveAccountId');
-    cognitiveServiceAccessKey = registerOutput<String?>('cognitiveServiceAccessKey', isSecret: true);
-    cognitiveServiceLocation = registerOutput<String?>('cognitiveServiceLocation');
+    cognitiveServiceAccessKey = registerOutput<String?>(
+      'cognitiveServiceAccessKey',
+      isSecret: true,
+    );
+    cognitiveServiceLocation = registerOutput<String?>(
+      'cognitiveServiceLocation',
+    );
     customSpeechModelId = registerOutput<String?>('customSpeechModelId');
-    customVoiceDeploymentId = registerOutput<String?>('customVoiceDeploymentId');
+    customVoiceDeploymentId = registerOutput<String?>(
+      'customVoiceDeploymentId',
+    );
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }

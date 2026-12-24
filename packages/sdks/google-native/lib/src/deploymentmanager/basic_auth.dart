@@ -3,29 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Basic Auth used as a credential.
-class BasicAuth {
-  final pulumi.Input<String?>? password;
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [BasicAuth].
-  /// [password] Optional.
-  /// [user] Optional.
-  const BasicAuth({
-    this.password,
-    this.user,
-  });
-
+class const BasicAuth({
+  final pulumi.Input<String?>? password,
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': ?password,
-      'user': ?user,
-    };
+    return <String, dynamic>{'password': ?password, 'user': ?user};
   }
 
-  factory BasicAuth.fromMap(Map<String, dynamic> map) {
-    return BasicAuth(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

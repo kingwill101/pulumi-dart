@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTenantIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_identitytoolkit_v2_get_tenant_iam_policy_args_doc}
-class GetTenantIamPolicyArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetTenantIamPolicyArgs].
-  /// [project] Optional.
-  /// [tenantId] Required.
-  const GetTenantIamPolicyArgs({
-    this.project,
-    required this.tenantId,
-  });
-
+class const GetTenantIamPolicyArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'tenantId': tenantId,
-    };
+    return <String, dynamic>{'project': ?project, 'tenantId': tenantId};
   }
 
-  factory GetTenantIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTenantIamPolicyArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

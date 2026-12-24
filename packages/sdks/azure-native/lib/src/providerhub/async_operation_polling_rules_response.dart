@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AsyncOperationPollingRulesResponse {
+class const AsyncOperationPollingRulesResponse({
   /// The additional options.
-  final pulumi.Input<String?>? additionalOptions;
+  final pulumi.Input<String?>? additionalOptions,
+
   /// The authorization actions.
-  final pulumi.Input<List<String>?>? authorizationActions;
-
-  /// Creates a new [AsyncOperationPollingRulesResponse].
-  /// [additionalOptions] The additional options.
-  /// [authorizationActions] The authorization actions.
-  const AsyncOperationPollingRulesResponse({
-    this.additionalOptions,
-    this.authorizationActions,
-  });
-
+  final pulumi.Input<List<String>?>? authorizationActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalOptions': ?additionalOptions,
@@ -23,10 +16,16 @@ class AsyncOperationPollingRulesResponse {
     };
   }
 
-  factory AsyncOperationPollingRulesResponse.fromMap(Map<String, dynamic> map) {
-    return AsyncOperationPollingRulesResponse(
-      additionalOptions: (() { final guardedValue = map['additionalOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizationActions: (() { final guardedValue = map['authorizationActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalOptions: pulumi.decodeOptionalInput(
+        map['additionalOptions'],
+        pulumi.decodeString,
+      ),
+      authorizationActions: pulumi.decodeOptionalInput(
+        map['authorizationActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

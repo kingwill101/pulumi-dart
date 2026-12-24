@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This enumerates the possible sources of a disk's creation.
-enum DiskCreateOption implements pulumi.PulumiEnum<String> {
+enum DiskCreateOption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   empty("Empty"),
   attach("Attach"),
   fromImage("FromImage"),
@@ -14,16 +15,18 @@ enum DiskCreateOption implements pulumi.PulumiEnum<String> {
   uploadPreparedSecure("UploadPreparedSecure"),
   copyFromSanSnapshot("CopyFromSanSnapshot");
 
-  const DiskCreateOption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskCreateOption fromValue(String value) {
-    for (final item in DiskCreateOption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskCreateOption value: $value');
-  }
+  static DiskCreateOption fromValue(String value) => switch (value) {
+    "Empty" => .empty,
+    "Attach" => .attach,
+    "FromImage" => .fromImage,
+    "Import" => .import,
+    "Copy" => .copy,
+    "Restore" => .restore,
+    "Upload" => .upload,
+    "CopyStart" => .copyStart,
+    "ImportSecure" => .importSecure,
+    "UploadPreparedSecure" => .uploadPreparedSecure,
+    "CopyFromSanSnapshot" => .copyFromSanSnapshot,
+    _ => throw ArgumentError('Unknown DiskCreateOption value: $value'),
+  };
 }

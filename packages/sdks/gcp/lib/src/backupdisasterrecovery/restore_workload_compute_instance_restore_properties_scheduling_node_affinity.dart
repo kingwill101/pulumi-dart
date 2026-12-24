@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity {
+class const RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity({
   /// (Optional)
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Possible values are: `OPERATOR_UNSPECIFIED`, `IN`, `NOT_IN`.
-  final pulumi.Input<String?>? operator;
+  final pulumi.Input<String?>? operator,
+
   /// (Optional)
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity].
-  /// [key] (Optional)
-  /// [operator] Possible values are: `OPERATOR_UNSPECIFIED`, `IN`, `NOT_IN`.
-  /// [values] (Optional)
-  const RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity({
-    this.key,
-    this.operator,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -28,11 +20,17 @@ class RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity {
     };
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesSchedulingNodeAffinity(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: (() { final guardedValue = map['operator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      operator: pulumi.decodeOptionalInput(
+        map['operator'],
+        pulumi.decodeString,
+      ),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHybridRunbookWorker.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_hybrid_runbook_worker_args_doc}
-class GetHybridRunbookWorkerArgs {
+class const GetHybridRunbookWorkerArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The hybrid runbook worker group name
-  final pulumi.Input<String> hybridRunbookWorkerGroupName;
+  required final pulumi.Input<String> hybridRunbookWorkerGroupName,
+
   /// The hybrid runbook worker id
-  final pulumi.Input<String> hybridRunbookWorkerId;
+  required final pulumi.Input<String> hybridRunbookWorkerId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHybridRunbookWorkerArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [hybridRunbookWorkerGroupName] The hybrid runbook worker group name
-  /// [hybridRunbookWorkerId] The hybrid runbook worker id
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetHybridRunbookWorkerArgs({
-    required this.automationAccountName,
-    required this.hybridRunbookWorkerGroupName,
-    required this.hybridRunbookWorkerId,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -37,12 +28,24 @@ class GetHybridRunbookWorkerArgs {
     };
   }
 
-  factory GetHybridRunbookWorkerArgs.fromMap(Map<String, dynamic> map) {
-    return GetHybridRunbookWorkerArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      hybridRunbookWorkerGroupName: pulumi.Input.fromValue(map['hybridRunbookWorkerGroupName'] as String),
-      hybridRunbookWorkerId: pulumi.Input.fromValue(map['hybridRunbookWorkerId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      hybridRunbookWorkerGroupName: pulumi.decodeInput(
+        map['hybridRunbookWorkerGroupName'],
+        pulumi.decodeString,
+      ),
+      hybridRunbookWorkerId: pulumi.decodeInput(
+        map['hybridRunbookWorkerId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

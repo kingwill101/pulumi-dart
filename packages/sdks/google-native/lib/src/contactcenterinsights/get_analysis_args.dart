@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAnalysis.
 /// {@endtemplate}
 /// {@macro pulumi_contactcenterinsights_v1_get_analysis_args_doc}
-class GetAnalysisArgs {
-  final pulumi.Input<String> analysisId;
-  final pulumi.Input<String> conversationId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAnalysisArgs].
-  /// [analysisId] Required.
-  /// [conversationId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAnalysisArgs({
-    required this.analysisId,
-    required this.conversationId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAnalysisArgs({
+  required final pulumi.Input<String> analysisId,
+  required final pulumi.Input<String> conversationId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'analysisId': analysisId,
@@ -33,12 +21,15 @@ class GetAnalysisArgs {
     };
   }
 
-  factory GetAnalysisArgs.fromMap(Map<String, dynamic> map) {
-    return GetAnalysisArgs(
-      analysisId: pulumi.Input.fromValue(map['analysisId'] as String),
-      conversationId: pulumi.Input.fromValue(map['conversationId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      analysisId: pulumi.decodeInput(map['analysisId'], pulumi.decodeString),
+      conversationId: pulumi.decodeInput(
+        map['conversationId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

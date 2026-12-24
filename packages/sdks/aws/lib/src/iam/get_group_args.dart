@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroup.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_group_get_group_args_doc}
-class GetGroupArgs {
+class const GetGroupArgs({
   /// Friendly IAM group name to match.
-  final pulumi.Input<String> groupName;
-
-  /// Creates a new [GetGroupArgs].
-  /// [groupName] Friendly IAM group name to match.
-  const GetGroupArgs({
-    required this.groupName,
-  });
-
+  required final pulumi.Input<String> groupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupName': groupName,
-    };
+    return <String, dynamic>{'groupName': groupName};
   }
 
-  factory GetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupArgs(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
     );
   }
 }

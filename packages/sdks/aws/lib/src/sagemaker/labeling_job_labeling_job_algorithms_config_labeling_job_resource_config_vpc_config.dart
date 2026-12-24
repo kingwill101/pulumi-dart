@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig {
+class const LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig({
   /// VPC security group IDs.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// IDs of the subnets in the VPC to which to connect the training job. Fields are documented below.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig].
-  /// [securityGroupIds] VPC security group IDs.
-  /// [subnets] IDs of the subnets in the VPC to which to connect the training job. Fields are documented below.
-  const LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig({
-    required this.securityGroupIds,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -23,10 +16,16 @@ class LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig {
     };
   }
 
-  factory LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig.fromMap(Map<String, dynamic> map) {
-    return LabelingJobLabelingJobAlgorithmsConfigLabelingJobResourceConfigVpcConfig(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

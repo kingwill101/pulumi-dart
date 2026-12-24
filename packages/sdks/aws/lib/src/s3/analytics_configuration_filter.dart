@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalyticsConfigurationFilter {
+class const AnalyticsConfigurationFilter({
   /// Object prefix for filtering.
-  final pulumi.Input<String?>? prefix;
+  final pulumi.Input<String?>? prefix,
+
   /// Set of object tags for filtering.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [AnalyticsConfigurationFilter].
-  /// [prefix] Object prefix for filtering.
-  /// [tags] Set of object tags for filtering.
-  const AnalyticsConfigurationFilter({
-    this.prefix,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prefix': ?prefix,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'prefix': ?prefix, 'tags': ?tags};
   }
 
-  factory AnalyticsConfigurationFilter.fromMap(Map<String, dynamic> map) {
-    return AnalyticsConfigurationFilter(
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

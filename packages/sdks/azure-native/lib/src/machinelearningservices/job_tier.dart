@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum to determine the job tier.
-enum JobTier implements pulumi.PulumiEnum<String> {
+enum JobTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   null_("Null"),
   spot("Spot"),
   basic("Basic"),
   standard("Standard"),
   premium("Premium");
 
-  const JobTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobTier fromValue(String value) {
-    for (final item in JobTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobTier value: $value');
-  }
+  static JobTier fromValue(String value) => switch (value) {
+    "Null" => .null_,
+    "Spot" => .spot,
+    "Basic" => .basic,
+    "Standard" => .standard,
+    "Premium" => .premium,
+    _ => throw ArgumentError('Unknown JobTier value: $value'),
+  };
 }

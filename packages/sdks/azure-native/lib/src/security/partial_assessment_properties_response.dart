@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes properties of an assessment as related to the standard
-class PartialAssessmentPropertiesResponse {
+class const PartialAssessmentPropertiesResponse({
   /// The assessment key
-  final pulumi.Input<String?>? assessmentKey;
-
-  /// Creates a new [PartialAssessmentPropertiesResponse].
-  /// [assessmentKey] The assessment key
-  const PartialAssessmentPropertiesResponse({
-    this.assessmentKey,
-  });
-
+  final pulumi.Input<String?>? assessmentKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'assessmentKey': ?assessmentKey,
-    };
+    return <String, dynamic>{'assessmentKey': ?assessmentKey};
   }
 
-  factory PartialAssessmentPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return PartialAssessmentPropertiesResponse(
-      assessmentKey: (() { final guardedValue = map['assessmentKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentKey: pulumi.decodeOptionalInput(
+        map['assessmentKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

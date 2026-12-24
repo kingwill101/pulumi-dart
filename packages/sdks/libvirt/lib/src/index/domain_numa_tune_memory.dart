@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainNumaTuneMemory {
+class const DomainNumaTuneMemory({
   /// Sets the allocation mode for NUMA memory, influencing how memory is distributed across nodes.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// Specifies the nodeset for memory allocation for the NUMA settings, allowing for tailored memory configurations.
-  final pulumi.Input<String?>? nodeset;
+  final pulumi.Input<String?>? nodeset,
+
   /// Defines the placement strategy for NUMA memory, orienting memory allocation toward specific nodes.
-  final pulumi.Input<String?>? placement;
-
-  /// Creates a new [DomainNumaTuneMemory].
-  /// [mode] Sets the allocation mode for NUMA memory, influencing how memory is distributed across nodes.
-  /// [nodeset] Specifies the nodeset for memory allocation for the NUMA settings, allowing for tailored memory configurations.
-  /// [placement] Defines the placement strategy for NUMA memory, orienting memory allocation toward specific nodes.
-  const DomainNumaTuneMemory({
-    this.mode,
-    this.nodeset,
-    this.placement,
-  });
-
+  final pulumi.Input<String?>? placement,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': ?mode,
@@ -28,11 +20,14 @@ class DomainNumaTuneMemory {
     };
   }
 
-  factory DomainNumaTuneMemory.fromMap(Map<String, dynamic> map) {
-    return DomainNumaTuneMemory(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodeset: (() { final guardedValue = map['nodeset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      placement: (() { final guardedValue = map['placement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      nodeset: pulumi.decodeOptionalInput(map['nodeset'], pulumi.decodeString),
+      placement: pulumi.decodeOptionalInput(
+        map['placement'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

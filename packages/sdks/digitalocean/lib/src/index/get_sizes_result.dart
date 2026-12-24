@@ -1,45 +1,65 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_sizes_filter.dart';
 import 'get_sizes_size.dart';
 import 'get_sizes_sort.dart';
 
 /// Result data returned by getSizes.
-class GetSizesResult {
-  final List<GetSizesFilter>? filters;
+class const GetSizesResult({
+  final List<GetSizesFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<GetSizesSize>? sizes;
-  final List<GetSizesSort>? sorts;
-
-  /// Creates a new [GetSizesResult].
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [sizes] Optional.
-  /// [sorts] Optional.
-  const GetSizesResult({
-    this.filters,
-    this.id,
-    this.sizes,
-    this.sorts,
-  });
-
+  final String? id,
+  final List<GetSizesSize>? sizes,
+  final List<GetSizesSort>? sorts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSizesFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetSizesFilter, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
-      'sizes': ?(() { final guardedValue = sizes; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSizesSize, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'sorts': ?(() { final guardedValue = sorts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSizesSort, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'sizes': ?switch (sizes) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetSizesSize, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'sorts': ?switch (sorts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetSizesSort, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetSizesResult.fromMap(Map<String, dynamic> map) {
-    return GetSizesResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSizesFilter>(guardedValue, (value) => GetSizesFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sizes: (() { final guardedValue = map['sizes']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSizesSize>(guardedValue, (value) => GetSizesSize.fromMap((value as Map).cast<String, dynamic>())); })(),
-      sorts: (() { final guardedValue = map['sorts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSizesSort>(guardedValue, (value) => GetSizesSort.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, GetSizesFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      sizes: pulumi.decodeOptional(
+        map['sizes'],
+        (value) => pulumi.decodeObjectList(value, GetSizesSize.fromMap),
+      ),
+      sorts: pulumi.decodeOptional(
+        map['sorts'],
+        (value) => pulumi.decodeObjectList(value, GetSizesSort.fromMap),
+      ),
     );
   }
 }

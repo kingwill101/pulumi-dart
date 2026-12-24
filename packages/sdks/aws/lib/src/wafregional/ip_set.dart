@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_set_args.dart';
 import 'ip_set_ip_set_descriptor.dart';
 import 'ip_set_state.dart';
@@ -187,10 +188,13 @@ import 'ip_set_state.dart';
 class IpSet extends pulumi.CustomResource {
   /// ARN of the WAF IPSet.
   late final pulumi.Output<String> arn;
+
   /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR notation) from which web requests originate. See `ipSetDescriptor` Block below for details.
   late final pulumi.Output<List<IpSetIpSetDescriptor>?> ipSetDescriptors;
+
   /// Name or description of the IPSet.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -198,18 +202,21 @@ class IpSet extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [IpSet]. {@macro pulumi_wafregional_ip_set_ip_set_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  IpSet(
-    String name, {
-    IpSetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:wafregional/ipSet:IpSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  IpSet(String name, {IpSetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:wafregional/ipSet:IpSet',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    ipSetDescriptors = registerOutput<List<IpSetIpSetDescriptor>?>('ipSetDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpSetIpSetDescriptor>(guardedValue, (value) => IpSetIpSetDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
+    ipSetDescriptors = registerOutput<List<IpSetIpSetDescriptor>?>(
+      'ipSetDescriptors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpSetIpSetDescriptor.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -233,13 +240,19 @@ class IpSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/ipSet:IpSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafregional/ipSet:IpSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    ipSetDescriptors = registerOutput<List<IpSetIpSetDescriptor>?>('ipSetDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpSetIpSetDescriptor>(guardedValue, (value) => IpSetIpSetDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
+    ipSetDescriptors = registerOutput<List<IpSetIpSetDescriptor>?>(
+      'ipSetDescriptors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpSetIpSetDescriptor.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -254,8 +267,14 @@ class IpSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    ipSetDescriptors = registerOutput<List<IpSetIpSetDescriptor>?>('ipSetDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpSetIpSetDescriptor>(guardedValue, (value) => IpSetIpSetDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    ipSetDescriptors = registerOutput<List<IpSetIpSetDescriptor>?>(
+      'ipSetDescriptors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpSetIpSetDescriptor.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

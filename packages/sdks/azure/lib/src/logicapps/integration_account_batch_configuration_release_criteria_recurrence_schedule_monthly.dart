@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthly {
+class const IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthly({
   /// The occurrence of the week within the month.
-  final pulumi.Input<int> week;
+  required final pulumi.Input<int> week,
+
   /// The day of the occurrence. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` and `Saturday`.
-  final pulumi.Input<String> weekday;
-
-  /// Creates a new [IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthly].
-  /// [week] The occurrence of the week within the month.
-  /// [weekday] The day of the occurrence. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday` and `Saturday`.
-  const IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthly({
-    required this.week,
-    required this.weekday,
-  });
-
+  required final pulumi.Input<String> weekday,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'week': week,
-      'weekday': weekday,
-    };
+    return <String, dynamic>{'week': week, 'weekday': weekday};
   }
 
-  factory IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthly.fromMap(Map<String, dynamic> map) {
-    return IntegrationAccountBatchConfigurationReleaseCriteriaRecurrenceScheduleMonthly(
-      week: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['week'])),
-      weekday: pulumi.Input.fromValue(map['weekday'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      week: pulumi.decodeInput(map['week'], pulumi.decodeInt),
+      weekday: pulumi.decodeInput(map['weekday'], pulumi.decodeString),
     );
   }
 }

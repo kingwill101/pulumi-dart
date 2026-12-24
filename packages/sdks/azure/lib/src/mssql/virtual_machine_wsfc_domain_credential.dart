@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualMachineWsfcDomainCredential {
+class const VirtualMachineWsfcDomainCredential({
   /// The account password used for creating cluster.
-  final pulumi.Input<String> clusterBootstrapAccountPassword;
+  required final pulumi.Input<String> clusterBootstrapAccountPassword,
+
   /// The account password used for operating cluster.
-  final pulumi.Input<String> clusterOperatorAccountPassword;
+  required final pulumi.Input<String> clusterOperatorAccountPassword,
+
   /// The account password under which SQL service will run on all participating SQL virtual machines in the cluster.
-  final pulumi.Input<String> sqlServiceAccountPassword;
-
-  /// Creates a new [VirtualMachineWsfcDomainCredential].
-  /// [clusterBootstrapAccountPassword] The account password used for creating cluster.
-  /// [clusterOperatorAccountPassword] The account password used for operating cluster.
-  /// [sqlServiceAccountPassword] The account password under which SQL service will run on all participating SQL virtual machines in the cluster.
-  const VirtualMachineWsfcDomainCredential({
-    required this.clusterBootstrapAccountPassword,
-    required this.clusterOperatorAccountPassword,
-    required this.sqlServiceAccountPassword,
-  });
-
+  required final pulumi.Input<String> sqlServiceAccountPassword,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterBootstrapAccountPassword': clusterBootstrapAccountPassword,
@@ -28,11 +20,20 @@ class VirtualMachineWsfcDomainCredential {
     };
   }
 
-  factory VirtualMachineWsfcDomainCredential.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineWsfcDomainCredential(
-      clusterBootstrapAccountPassword: pulumi.Input.fromValue(map['clusterBootstrapAccountPassword'] as String),
-      clusterOperatorAccountPassword: pulumi.Input.fromValue(map['clusterOperatorAccountPassword'] as String),
-      sqlServiceAccountPassword: pulumi.Input.fromValue(map['sqlServiceAccountPassword'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterBootstrapAccountPassword: pulumi.decodeInput(
+        map['clusterBootstrapAccountPassword'],
+        pulumi.decodeString,
+      ),
+      clusterOperatorAccountPassword: pulumi.decodeInput(
+        map['clusterOperatorAccountPassword'],
+        pulumi.decodeString,
+      ),
+      sqlServiceAccountPassword: pulumi.decodeInput(
+        map['sqlServiceAccountPassword'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

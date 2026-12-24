@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_cost_management_export_args.dart';
 import 'account_cost_management_export_export_data_options.dart';
 import 'account_cost_management_export_export_data_storage_location.dart';
@@ -365,20 +366,30 @@ import 'account_cost_management_export_state.dart';
 class AccountCostManagementExport extends pulumi.CustomResource {
   /// Is the cost management export active? Default is `true`.
   late final pulumi.Output<bool?> active;
+
   /// The id of the billing account on which to create an export. Changing this forces a new resource to be created.
   late final pulumi.Output<String> billingAccountId;
+
   /// A `exportDataOptions` block as defined below.
-  late final pulumi.Output<AccountCostManagementExportExportDataOptions> exportDataOptions;
+  late final pulumi.Output<AccountCostManagementExportExportDataOptions>
+  exportDataOptions;
+
   /// A `exportDataStorageLocation` block as defined below.
-  late final pulumi.Output<AccountCostManagementExportExportDataStorageLocation> exportDataStorageLocation;
+  late final pulumi.Output<AccountCostManagementExportExportDataStorageLocation>
+  exportDataStorageLocation;
+
   /// Format for export. Valid values are `Csv` only. Default is `Csv`.
   late final pulumi.Output<String?> fileFormat;
+
   /// Specifies the name of the Cost Management Export. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The date the export will stop capturing information.
   late final pulumi.Output<String> recurrencePeriodEndDate;
+
   /// The date the export will start capturing information.
   late final pulumi.Output<String> recurrencePeriodStartDate;
+
   /// How often the requested information will be exported. Valid values include `Annually`, `Daily`, `Monthly`, `Weekly`.
   late final pulumi.Output<String> recurrenceType;
 
@@ -391,19 +402,35 @@ class AccountCostManagementExport extends pulumi.CustomResource {
     AccountCostManagementExportArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:billing/accountCostManagementExport:AccountCostManagementExport',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:billing/accountCostManagementExport:AccountCostManagementExport',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     active = registerOutput<bool?>('active');
     billingAccountId = registerOutput<String>('billingAccountId');
-    exportDataOptions = registerOutput<AccountCostManagementExportExportDataOptions>('exportDataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCostManagementExportExportDataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exportDataStorageLocation = registerOutput<AccountCostManagementExportExportDataStorageLocation>('exportDataStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCostManagementExportExportDataStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    exportDataOptions =
+        registerOutput<AccountCostManagementExportExportDataOptions>(
+          'exportDataOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountCostManagementExportExportDataOptions.fromMap,
+          ),
+        );
+    exportDataStorageLocation =
+        registerOutput<AccountCostManagementExportExportDataStorageLocation>(
+          'exportDataStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountCostManagementExportExportDataStorageLocation.fromMap,
+          ),
+        );
     fileFormat = registerOutput<String?>('fileFormat');
     this.name = registerOutput<String>('name');
     recurrencePeriodEndDate = registerOutput<String>('recurrencePeriodEndDate');
-    recurrencePeriodStartDate = registerOutput<String>('recurrencePeriodStartDate');
+    recurrencePeriodStartDate = registerOutput<String>(
+      'recurrencePeriodStartDate',
+    );
     recurrenceType = registerOutput<String>('recurrenceType');
   }
 
@@ -426,19 +453,35 @@ class AccountCostManagementExport extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:billing/accountCostManagementExport:AccountCostManagementExport',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:billing/accountCostManagementExport:AccountCostManagementExport',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     active = registerOutput<bool?>('active');
     billingAccountId = registerOutput<String>('billingAccountId');
-    exportDataOptions = registerOutput<AccountCostManagementExportExportDataOptions>('exportDataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCostManagementExportExportDataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exportDataStorageLocation = registerOutput<AccountCostManagementExportExportDataStorageLocation>('exportDataStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCostManagementExportExportDataStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    exportDataOptions =
+        registerOutput<AccountCostManagementExportExportDataOptions>(
+          'exportDataOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountCostManagementExportExportDataOptions.fromMap,
+          ),
+        );
+    exportDataStorageLocation =
+        registerOutput<AccountCostManagementExportExportDataStorageLocation>(
+          'exportDataStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountCostManagementExportExportDataStorageLocation.fromMap,
+          ),
+        );
     fileFormat = registerOutput<String?>('fileFormat');
     this.name = registerOutput<String>('name');
     recurrencePeriodEndDate = registerOutput<String>('recurrencePeriodEndDate');
-    recurrencePeriodStartDate = registerOutput<String>('recurrencePeriodStartDate');
+    recurrencePeriodStartDate = registerOutput<String>(
+      'recurrencePeriodStartDate',
+    );
     recurrenceType = registerOutput<String>('recurrenceType');
   }
 
@@ -453,12 +496,28 @@ class AccountCostManagementExport extends pulumi.CustomResource {
       ) {
     active = registerOutput<bool?>('active');
     billingAccountId = registerOutput<String>('billingAccountId');
-    exportDataOptions = registerOutput<AccountCostManagementExportExportDataOptions>('exportDataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCostManagementExportExportDataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exportDataStorageLocation = registerOutput<AccountCostManagementExportExportDataStorageLocation>('exportDataStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCostManagementExportExportDataStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    exportDataOptions =
+        registerOutput<AccountCostManagementExportExportDataOptions>(
+          'exportDataOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountCostManagementExportExportDataOptions.fromMap,
+          ),
+        );
+    exportDataStorageLocation =
+        registerOutput<AccountCostManagementExportExportDataStorageLocation>(
+          'exportDataStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountCostManagementExportExportDataStorageLocation.fromMap,
+          ),
+        );
     fileFormat = registerOutput<String?>('fileFormat');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     recurrencePeriodEndDate = registerOutput<String>('recurrencePeriodEndDate');
-    recurrencePeriodStartDate = registerOutput<String>('recurrencePeriodStartDate');
+    recurrencePeriodStartDate = registerOutput<String>(
+      'recurrencePeriodStartDate',
+    );
     recurrenceType = registerOutput<String>('recurrenceType');
   }
 }

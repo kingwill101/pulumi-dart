@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage Discovery Scope. This had added validations
-class StorageDiscoveryScope {
+class const StorageDiscoveryScope({
   /// Display name of the collection
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Resource types for the collection
-  final pulumi.Input<List<dynamic>> resourceTypes;
+  required final pulumi.Input<List<dynamic>> resourceTypes,
+
   /// The storage account tags keys to filter
-  final pulumi.Input<List<String>?>? tagKeysOnly;
+  final pulumi.Input<List<String>?>? tagKeysOnly,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [StorageDiscoveryScope].
-  /// [displayName] Display name of the collection
-  /// [resourceTypes] Resource types for the collection
-  /// [tagKeysOnly] The storage account tags keys to filter
-  /// [tags] Resource tags.
-  const StorageDiscoveryScope({
-    required this.displayName,
-    required this.resourceTypes,
-    this.tagKeysOnly,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -34,12 +25,21 @@ class StorageDiscoveryScope {
     };
   }
 
-  factory StorageDiscoveryScope.fromMap(Map<String, dynamic> map) {
-    return StorageDiscoveryScope(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      resourceTypes: pulumi.Input.fromValue((map['resourceTypes'] as List).cast<dynamic>()),
-      tagKeysOnly: (() { final guardedValue = map['tagKeysOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      resourceTypes: pulumi.decodeInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      tagKeysOnly: pulumi.decodeOptionalInput(
+        map['tagKeysOnly'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

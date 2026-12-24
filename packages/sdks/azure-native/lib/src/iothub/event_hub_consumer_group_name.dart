@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The EventHub consumer group name.
-class EventHubConsumerGroupName {
+class const EventHubConsumerGroupName({
   /// EventHub consumer group name
-  final pulumi.Input<String> name;
-
-  /// Creates a new [EventHubConsumerGroupName].
-  /// [name] EventHub consumer group name
-  const EventHubConsumerGroupName({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory EventHubConsumerGroupName.fromMap(Map<String, dynamic> map) {
-    return EventHubConsumerGroupName(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

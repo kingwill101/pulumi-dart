@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_pool_args.dart';
 import 'get_agent_pool_result.dart';
 import 'get_auto_upgrade_profile_args.dart';
@@ -78,11 +79,13 @@ pulumi.Output<GetAgentPoolResult> getAgentPoolOutput(
   GetAgentPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getAgentPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getAgentPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPoolResult.fromMap);
 }
 
 /// Get a AutoUpgradeProfile
@@ -109,11 +112,13 @@ pulumi.Output<GetAutoUpgradeProfileResult> getAutoUpgradeProfileOutput(
   GetAutoUpgradeProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getAutoUpgradeProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoUpgradeProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getAutoUpgradeProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoUpgradeProfileResult.fromMap);
 }
 
 /// Fetch a deployment safeguard by name
@@ -140,11 +145,13 @@ pulumi.Output<GetDeploymentSafeguardResult> getDeploymentSafeguardOutput(
   GetDeploymentSafeguardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getDeploymentSafeguard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentSafeguardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getDeploymentSafeguard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentSafeguardResult.fromMap);
 }
 
 /// Gets a Fleet.
@@ -171,11 +178,13 @@ pulumi.Output<GetFleetResult> getFleetOutput(
   GetFleetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetResult.fromMap);
 }
 
 /// Get a FleetManagedNamespace
@@ -202,11 +211,13 @@ pulumi.Output<GetFleetManagedNamespaceResult> getFleetManagedNamespaceOutput(
   GetFleetManagedNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getFleetManagedNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetManagedNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getFleetManagedNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetManagedNamespaceResult.fromMap);
 }
 
 /// Get a FleetMember
@@ -233,11 +244,13 @@ pulumi.Output<GetFleetMemberResult> getFleetMemberOutput(
   GetFleetMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getFleetMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getFleetMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetMemberResult.fromMap);
 }
 
 /// Get a FleetUpdateStrategy
@@ -264,11 +277,13 @@ pulumi.Output<GetFleetUpdateStrategyResult> getFleetUpdateStrategyOutput(
   GetFleetUpdateStrategyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getFleetUpdateStrategy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetUpdateStrategyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getFleetUpdateStrategy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetUpdateStrategyResult.fromMap);
 }
 
 /// The IdentityBinding resource.
@@ -295,11 +310,13 @@ pulumi.Output<GetIdentityBindingResult> getIdentityBindingOutput(
   GetIdentityBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getIdentityBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIdentityBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getIdentityBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIdentityBindingResult.fromMap);
 }
 
 /// Configuration for JWT authenticator in the managed cluster.
@@ -326,11 +343,13 @@ pulumi.Output<GetJWTAuthenticatorResult> getJWTAuthenticatorOutput(
   GetJWTAuthenticatorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getJWTAuthenticator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJWTAuthenticatorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getJWTAuthenticator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJWTAuthenticatorResult.fromMap);
 }
 
 /// The configurations regarding multiple standard load balancers. If not supplied, single load balancer mode will be used. Multiple standard load balancers mode will be used if at lease one configuration is supplied. There has to be a configuration named `kubernetes`.
@@ -357,11 +376,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// Planned maintenance configuration, used to configure when updates can be deployed to a Managed Cluster. See [planned maintenance](https://docs.microsoft.com/azure/aks/planned-maintenance) for more information about planned maintenance.
@@ -384,15 +405,18 @@ Future<GetMaintenanceConfigurationResult> getMaintenanceConfiguration(
   return GetMaintenanceConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetMaintenanceConfigurationResult> getMaintenanceConfigurationOutput(
+pulumi.Output<GetMaintenanceConfigurationResult>
+getMaintenanceConfigurationOutput(
   GetMaintenanceConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getMaintenanceConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMaintenanceConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getMaintenanceConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMaintenanceConfigurationResult.fromMap);
 }
 
 /// Managed cluster.
@@ -419,11 +443,13 @@ pulumi.Output<GetManagedClusterResult> getManagedClusterOutput(
   GetManagedClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getManagedCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getManagedCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterResult.fromMap);
 }
 
 /// A managed cluster snapshot resource.
@@ -450,11 +476,13 @@ pulumi.Output<GetManagedClusterSnapshotResult> getManagedClusterSnapshotOutput(
   GetManagedClusterSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getManagedClusterSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getManagedClusterSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterSnapshotResult.fromMap);
 }
 
 /// Namespace managed by ARM.
@@ -481,11 +509,13 @@ pulumi.Output<GetManagedNamespaceResult> getManagedNamespaceOutput(
   GetManagedNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getManagedNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getManagedNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedNamespaceResult.fromMap);
 }
 
 /// Mesh membership of a managed cluster.
@@ -512,11 +542,13 @@ pulumi.Output<GetMeshMembershipResult> getMeshMembershipOutput(
   GetMeshMembershipArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getMeshMembership',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMeshMembershipResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getMeshMembership',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMeshMembershipResult.fromMap);
 }
 
 /// Namespace managed by ARM.
@@ -541,11 +573,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// To learn more about private clusters, see: https://docs.microsoft.com/azure/aks/private-clusters
@@ -568,15 +602,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// A node pool snapshot resource.
@@ -603,11 +640,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Defines binding between a resource and role
@@ -630,15 +669,18 @@ Future<GetTrustedAccessRoleBindingResult> getTrustedAccessRoleBinding(
   return GetTrustedAccessRoleBindingResult.fromMap(result);
 }
 
-pulumi.Output<GetTrustedAccessRoleBindingResult> getTrustedAccessRoleBindingOutput(
+pulumi.Output<GetTrustedAccessRoleBindingResult>
+getTrustedAccessRoleBindingOutput(
   GetTrustedAccessRoleBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getTrustedAccessRoleBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrustedAccessRoleBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getTrustedAccessRoleBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrustedAccessRoleBindingResult.fromMap);
 }
 
 /// Get a UpdateRun
@@ -665,11 +707,13 @@ pulumi.Output<GetUpdateRunResult> getUpdateRunOutput(
   GetUpdateRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:getUpdateRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUpdateRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:getUpdateRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUpdateRunResult.fromMap);
 }
 
 /// Lists the user credentials of a Fleet.
@@ -696,11 +740,13 @@ pulumi.Output<ListFleetCredentialsResult> listFleetCredentialsOutput(
   ListFleetCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listFleetCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListFleetCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listFleetCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListFleetCredentialsResult.fromMap);
 }
 
 /// Gets the accessProfile for the specified role name of the managed cluster with a specified resource group and name.
@@ -723,15 +769,18 @@ Future<ListManagedClusterAccessProfileResult> listManagedClusterAccessProfile(
   return ListManagedClusterAccessProfileResult.fromMap(result);
 }
 
-pulumi.Output<ListManagedClusterAccessProfileResult> listManagedClusterAccessProfileOutput(
+pulumi.Output<ListManagedClusterAccessProfileResult>
+listManagedClusterAccessProfileOutput(
   ListManagedClusterAccessProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listManagedClusterAccessProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListManagedClusterAccessProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listManagedClusterAccessProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListManagedClusterAccessProfileResult.fromMap);
 }
 
 /// The list credential result response.
@@ -741,7 +790,8 @@ pulumi.Output<ListManagedClusterAccessProfileResult> listManagedClusterAccessPro
 /// Other available API versions: 2019-11-01, 2020-01-01, 2020-02-01, 2020-03-01, 2020-04-01, 2020-06-01, 2020-07-01, 2020-09-01, 2020-11-01, 2020-12-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-07-01, 2021-08-01, 2021-09-01, 2021-10-01, 2021-11-01-preview, 2022-01-01, 2022-01-02-preview, 2022-02-01, 2022-02-02-preview, 2022-03-01, 2022-03-02-preview, 2022-04-01, 2022-04-02-preview, 2022-05-02-preview, 2022-06-01, 2022-06-02-preview, 2022-07-01, 2022-07-02-preview, 2022-08-02-preview, 2022-08-03-preview, 2022-09-01, 2022-09-02-preview, 2022-10-02-preview, 2022-11-01, 2022-11-02-preview, 2023-01-01, 2023-01-02-preview, 2023-02-01, 2023-02-02-preview, 2023-03-01, 2023-03-02-preview, 2023-04-01, 2023-04-02-preview, 2023-05-01, 2023-05-02-preview, 2023-06-01, 2023-06-02-preview, 2023-07-01, 2023-07-02-preview, 2023-08-01, 2023-08-02-preview, 2023-09-01, 2023-09-02-preview, 2023-10-01, 2023-10-02-preview, 2023-11-01, 2023-11-02-preview, 2024-01-01, 2024-01-02-preview, 2024-02-01, 2024-02-02-preview, 2024-03-02-preview, 2024-04-02-preview, 2024-05-01, 2024-05-02-preview, 2024-06-02-preview, 2024-07-01, 2024-07-02-preview, 2024-08-01, 2024-09-01, 2024-09-02-preview, 2024-10-01, 2024-10-02-preview, 2025-01-01, 2025-01-02-preview, 2025-02-01, 2025-02-02-preview, 2025-03-01, 2025-03-02-preview, 2025-04-01, 2025-04-02-preview, 2025-05-01, 2025-05-02-preview, 2025-06-02-preview, 2025-07-01, 2025-07-02-preview, 2025-08-01, 2025-08-02-preview, 2025-09-02-preview, 2025-10-01, 2025-10-02-preview, 2026-01-01, 2026-01-02-preview, 2026-02-01, 2026-02-02-preview, 2026-03-01, 2026-03-02-preview, 2026-04-01, 2026-04-02-preview, 2026-05-01, 2026-05-02-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native containerservice [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_containerservice_list_managed_cluster_admin_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListManagedClusterAdminCredentialsResult> listManagedClusterAdminCredentials(
+Future<ListManagedClusterAdminCredentialsResult>
+listManagedClusterAdminCredentials(
   ListManagedClusterAdminCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -754,15 +804,18 @@ Future<ListManagedClusterAdminCredentialsResult> listManagedClusterAdminCredenti
   return ListManagedClusterAdminCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListManagedClusterAdminCredentialsResult> listManagedClusterAdminCredentialsOutput(
+pulumi.Output<ListManagedClusterAdminCredentialsResult>
+listManagedClusterAdminCredentialsOutput(
   ListManagedClusterAdminCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listManagedClusterAdminCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListManagedClusterAdminCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listManagedClusterAdminCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListManagedClusterAdminCredentialsResult.fromMap);
 }
 
 /// The list credential result response.
@@ -772,7 +825,8 @@ pulumi.Output<ListManagedClusterAdminCredentialsResult> listManagedClusterAdminC
 /// Other available API versions: 2019-11-01, 2020-01-01, 2020-02-01, 2020-03-01, 2020-04-01, 2020-06-01, 2020-07-01, 2020-09-01, 2020-11-01, 2020-12-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-07-01, 2021-08-01, 2021-09-01, 2021-10-01, 2021-11-01-preview, 2022-01-01, 2022-01-02-preview, 2022-02-01, 2022-02-02-preview, 2022-03-01, 2022-03-02-preview, 2022-04-01, 2022-04-02-preview, 2022-05-02-preview, 2022-06-01, 2022-06-02-preview, 2022-07-01, 2022-07-02-preview, 2022-08-02-preview, 2022-08-03-preview, 2022-09-01, 2022-09-02-preview, 2022-10-02-preview, 2022-11-01, 2022-11-02-preview, 2023-01-01, 2023-01-02-preview, 2023-02-01, 2023-02-02-preview, 2023-03-01, 2023-03-02-preview, 2023-04-01, 2023-04-02-preview, 2023-05-01, 2023-05-02-preview, 2023-06-01, 2023-06-02-preview, 2023-07-01, 2023-07-02-preview, 2023-08-01, 2023-08-02-preview, 2023-09-01, 2023-09-02-preview, 2023-10-01, 2023-10-02-preview, 2023-11-01, 2023-11-02-preview, 2024-01-01, 2024-01-02-preview, 2024-02-01, 2024-02-02-preview, 2024-03-02-preview, 2024-04-02-preview, 2024-05-01, 2024-05-02-preview, 2024-06-02-preview, 2024-07-01, 2024-07-02-preview, 2024-08-01, 2024-09-01, 2024-09-02-preview, 2024-10-01, 2024-10-02-preview, 2025-01-01, 2025-01-02-preview, 2025-02-01, 2025-02-02-preview, 2025-03-01, 2025-03-02-preview, 2025-04-01, 2025-04-02-preview, 2025-05-01, 2025-05-02-preview, 2025-06-02-preview, 2025-07-01, 2025-07-02-preview, 2025-08-01, 2025-08-02-preview, 2025-09-02-preview, 2025-10-01, 2025-10-02-preview, 2026-01-01, 2026-01-02-preview, 2026-02-01, 2026-02-02-preview, 2026-03-01, 2026-03-02-preview, 2026-04-01, 2026-04-02-preview, 2026-05-01, 2026-05-02-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native containerservice [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_containerservice_list_managed_cluster_monitoring_user_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListManagedClusterMonitoringUserCredentialsResult> listManagedClusterMonitoringUserCredentials(
+Future<ListManagedClusterMonitoringUserCredentialsResult>
+listManagedClusterMonitoringUserCredentials(
   ListManagedClusterMonitoringUserCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -785,15 +839,18 @@ Future<ListManagedClusterMonitoringUserCredentialsResult> listManagedClusterMoni
   return ListManagedClusterMonitoringUserCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListManagedClusterMonitoringUserCredentialsResult> listManagedClusterMonitoringUserCredentialsOutput(
+pulumi.Output<ListManagedClusterMonitoringUserCredentialsResult>
+listManagedClusterMonitoringUserCredentialsOutput(
   ListManagedClusterMonitoringUserCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listManagedClusterMonitoringUserCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListManagedClusterMonitoringUserCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listManagedClusterMonitoringUserCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListManagedClusterMonitoringUserCredentialsResult.fromMap);
 }
 
 /// The list credential result response.
@@ -803,7 +860,8 @@ pulumi.Output<ListManagedClusterMonitoringUserCredentialsResult> listManagedClus
 /// Other available API versions: 2019-11-01, 2020-01-01, 2020-02-01, 2020-03-01, 2020-04-01, 2020-06-01, 2020-07-01, 2020-09-01, 2020-11-01, 2020-12-01, 2021-02-01, 2021-03-01, 2021-05-01, 2021-07-01, 2021-08-01, 2021-09-01, 2021-10-01, 2021-11-01-preview, 2022-01-01, 2022-01-02-preview, 2022-02-01, 2022-02-02-preview, 2022-03-01, 2022-03-02-preview, 2022-04-01, 2022-04-02-preview, 2022-05-02-preview, 2022-06-01, 2022-06-02-preview, 2022-07-01, 2022-07-02-preview, 2022-08-02-preview, 2022-08-03-preview, 2022-09-01, 2022-09-02-preview, 2022-10-02-preview, 2022-11-01, 2022-11-02-preview, 2023-01-01, 2023-01-02-preview, 2023-02-01, 2023-02-02-preview, 2023-03-01, 2023-03-02-preview, 2023-04-01, 2023-04-02-preview, 2023-05-01, 2023-05-02-preview, 2023-06-01, 2023-06-02-preview, 2023-07-01, 2023-07-02-preview, 2023-08-01, 2023-08-02-preview, 2023-09-01, 2023-09-02-preview, 2023-10-01, 2023-10-02-preview, 2023-11-01, 2023-11-02-preview, 2024-01-01, 2024-01-02-preview, 2024-02-01, 2024-02-02-preview, 2024-03-02-preview, 2024-04-02-preview, 2024-05-01, 2024-05-02-preview, 2024-06-02-preview, 2024-07-01, 2024-07-02-preview, 2024-08-01, 2024-09-01, 2024-09-02-preview, 2024-10-01, 2024-10-02-preview, 2025-01-01, 2025-01-02-preview, 2025-02-01, 2025-02-02-preview, 2025-03-01, 2025-03-02-preview, 2025-04-01, 2025-04-02-preview, 2025-05-01, 2025-05-02-preview, 2025-06-02-preview, 2025-07-01, 2025-07-02-preview, 2025-08-01, 2025-08-02-preview, 2025-09-02-preview, 2025-10-01, 2025-10-02-preview, 2026-01-01, 2026-01-02-preview, 2026-02-01, 2026-02-02-preview, 2026-03-01, 2026-03-02-preview, 2026-04-01, 2026-04-02-preview, 2026-05-01, 2026-05-02-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native containerservice [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_containerservice_list_managed_cluster_user_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListManagedClusterUserCredentialsResult> listManagedClusterUserCredentials(
+Future<ListManagedClusterUserCredentialsResult>
+listManagedClusterUserCredentials(
   ListManagedClusterUserCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -816,15 +874,18 @@ Future<ListManagedClusterUserCredentialsResult> listManagedClusterUserCredential
   return ListManagedClusterUserCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListManagedClusterUserCredentialsResult> listManagedClusterUserCredentialsOutput(
+pulumi.Output<ListManagedClusterUserCredentialsResult>
+listManagedClusterUserCredentialsOutput(
   ListManagedClusterUserCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listManagedClusterUserCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListManagedClusterUserCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listManagedClusterUserCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListManagedClusterUserCredentialsResult.fromMap);
 }
 
 /// The list credential result response.
@@ -847,15 +908,18 @@ Future<ListManagedNamespaceCredentialResult> listManagedNamespaceCredential(
   return ListManagedNamespaceCredentialResult.fromMap(result);
 }
 
-pulumi.Output<ListManagedNamespaceCredentialResult> listManagedNamespaceCredentialOutput(
+pulumi.Output<ListManagedNamespaceCredentialResult>
+listManagedNamespaceCredentialOutput(
   ListManagedNamespaceCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listManagedNamespaceCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListManagedNamespaceCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listManagedNamespaceCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListManagedNamespaceCredentialResult.fromMap);
 }
 
 /// The list credential result response.
@@ -880,9 +944,11 @@ pulumi.Output<ListNamespaceCredentialResult> listNamespaceCredentialOutput(
   ListNamespaceCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:containerservice:listNamespaceCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:containerservice:listNamespaceCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceCredentialResult.fromMap);
 }

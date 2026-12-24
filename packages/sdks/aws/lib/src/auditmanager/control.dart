@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_args.dart';
 import 'control_control_mapping_source.dart';
 import 'control_state.dart';
@@ -176,25 +177,35 @@ import 'control_state.dart';
 class Control extends pulumi.CustomResource {
   /// Recommended actions to carry out if the control isn't fulfilled.
   late final pulumi.Output<String?> actionPlanInstructions;
+
   /// Title of the action plan for remediating the control.
   late final pulumi.Output<String?> actionPlanTitle;
+
   /// ARN of the control.
   late final pulumi.Output<String> arn;
+
   /// Data mapping sources. See `controlMappingSources` below.
-  late final pulumi.Output<List<ControlControlMappingSource>?> controlMappingSources;
+  late final pulumi.Output<List<ControlControlMappingSource>?>
+  controlMappingSources;
+
   /// Description of the control.
   late final pulumi.Output<String?> description;
+
   /// Name of the control.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the control. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Steps to follow to determine if the control is satisfied.
   late final pulumi.Output<String?> testingInformation;
+
   /// Type of control, such as a custom control or a standard control.
   late final pulumi.Output<String> type;
 
@@ -207,20 +218,39 @@ class Control extends pulumi.CustomResource {
     ControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:auditmanager/control:Control',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:auditmanager/control:Control',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     actionPlanInstructions = registerOutput<String?>('actionPlanInstructions');
     actionPlanTitle = registerOutput<String?>('actionPlanTitle');
     arn = registerOutput<String>('arn');
-    controlMappingSources = registerOutput<List<ControlControlMappingSource>?>('controlMappingSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlControlMappingSource>(guardedValue, (value) => ControlControlMappingSource.fromMap((value as Map).cast<String, dynamic>())); });
+    controlMappingSources = registerOutput<List<ControlControlMappingSource>?>(
+      'controlMappingSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ControlControlMappingSource.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     testingInformation = registerOutput<String?>('testingInformation');
     type = registerOutput<String>('type');
   }
@@ -244,20 +274,39 @@ class Control extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:auditmanager/control:Control',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:auditmanager/control:Control',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     actionPlanInstructions = registerOutput<String?>('actionPlanInstructions');
     actionPlanTitle = registerOutput<String?>('actionPlanTitle');
     arn = registerOutput<String>('arn');
-    controlMappingSources = registerOutput<List<ControlControlMappingSource>?>('controlMappingSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlControlMappingSource>(guardedValue, (value) => ControlControlMappingSource.fromMap((value as Map).cast<String, dynamic>())); });
+    controlMappingSources = registerOutput<List<ControlControlMappingSource>?>(
+      'controlMappingSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ControlControlMappingSource.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     testingInformation = registerOutput<String?>('testingInformation');
     type = registerOutput<String>('type');
   }
@@ -274,12 +323,31 @@ class Control extends pulumi.CustomResource {
     actionPlanInstructions = registerOutput<String?>('actionPlanInstructions');
     actionPlanTitle = registerOutput<String?>('actionPlanTitle');
     arn = registerOutput<String>('arn');
-    controlMappingSources = registerOutput<List<ControlControlMappingSource>?>('controlMappingSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlControlMappingSource>(guardedValue, (value) => ControlControlMappingSource.fromMap((value as Map).cast<String, dynamic>())); });
+    controlMappingSources = registerOutput<List<ControlControlMappingSource>?>(
+      'controlMappingSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ControlControlMappingSource.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     testingInformation = registerOutput<String?>('testingInformation');
     type = registerOutput<String>('type');
   }

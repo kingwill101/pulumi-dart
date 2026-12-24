@@ -1,20 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NetworkAttachmentConnectionPreference implements pulumi.PulumiEnum<String> {
+enum NetworkAttachmentConnectionPreference(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   acceptAutomatic("ACCEPT_AUTOMATIC"),
   acceptManual("ACCEPT_MANUAL"),
   invalid("INVALID");
 
-  const NetworkAttachmentConnectionPreference(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkAttachmentConnectionPreference fromValue(String value) {
-    for (final item in NetworkAttachmentConnectionPreference.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkAttachmentConnectionPreference value: $value');
-  }
+  static NetworkAttachmentConnectionPreference fromValue(String value) =>
+      switch (value) {
+        "ACCEPT_AUTOMATIC" => .acceptAutomatic,
+        "ACCEPT_MANUAL" => .acceptManual,
+        "INVALID" => .invalid,
+        _ => throw ArgumentError(
+          'Unknown NetworkAttachmentConnectionPreference value: $value',
+        ),
+      };
 }

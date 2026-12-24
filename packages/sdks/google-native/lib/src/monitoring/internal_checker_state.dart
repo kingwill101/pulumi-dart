@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The current operational state of the internal checker.
-enum InternalCheckerState implements pulumi.PulumiEnum<String> {
+enum InternalCheckerState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unspecified("UNSPECIFIED"),
   creating("CREATING"),
   running("RUNNING");
 
-  const InternalCheckerState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InternalCheckerState fromValue(String value) {
-    for (final item in InternalCheckerState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InternalCheckerState value: $value');
-  }
+  static InternalCheckerState fromValue(String value) => switch (value) {
+    "UNSPECIFIED" => .unspecified,
+    "CREATING" => .creating,
+    "RUNNING" => .running,
+    _ => throw ArgumentError('Unknown InternalCheckerState value: $value'),
+  };
 }

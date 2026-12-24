@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_region_endpoint_args.dart';
 import 'multi_region_endpoint_details.dart';
 import 'multi_region_endpoint_route.dart';
@@ -153,20 +154,27 @@ import 'multi_region_endpoint_timeouts.dart';
 class MultiRegionEndpoint extends pulumi.CustomResource {
   /// ARN of the multi-region endpoint.
   late final pulumi.Output<String> arn;
+
   /// Configuration details for the endpoint. See `details` Block below.
   late final pulumi.Output<MultiRegionEndpointDetails?> details;
+
   /// ID assigned to the multi-region endpoint.
   late final pulumi.Output<String> endpointId;
+
   /// Name of the multi-region endpoint.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> endpointName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of active routes. See `routes` Block below.
   late final pulumi.Output<List<MultiRegionEndpointRoute>> routes;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<MultiRegionEndpointTimeouts?> timeouts;
@@ -180,20 +188,47 @@ class MultiRegionEndpoint extends pulumi.CustomResource {
     MultiRegionEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/multiRegionEndpoint:MultiRegionEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/multiRegionEndpoint:MultiRegionEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    details = registerOutput<MultiRegionEndpointDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionEndpointDetails?>(
+      'details',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionEndpointDetails.fromMap),
+    );
     endpointId = registerOutput<String>('endpointId');
     endpointName = registerOutput<String>('endpointName');
     region = registerOutput<String>('region');
-    routes = registerOutput<List<MultiRegionEndpointRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiRegionEndpointRoute>(guardedValue, (value) => MultiRegionEndpointRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MultiRegionEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routes = registerOutput<List<MultiRegionEndpointRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MultiRegionEndpointRoute.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MultiRegionEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionEndpointTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [MultiRegionEndpoint] resource's state with the given [name] and [id].
@@ -215,20 +250,47 @@ class MultiRegionEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/multiRegionEndpoint:MultiRegionEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/multiRegionEndpoint:MultiRegionEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    details = registerOutput<MultiRegionEndpointDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionEndpointDetails?>(
+      'details',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionEndpointDetails.fromMap),
+    );
     endpointId = registerOutput<String>('endpointId');
     endpointName = registerOutput<String>('endpointName');
     region = registerOutput<String>('region');
-    routes = registerOutput<List<MultiRegionEndpointRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiRegionEndpointRoute>(guardedValue, (value) => MultiRegionEndpointRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MultiRegionEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routes = registerOutput<List<MultiRegionEndpointRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MultiRegionEndpointRoute.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MultiRegionEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionEndpointTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [MultiRegionEndpoint] resource.
@@ -241,13 +303,40 @@ class MultiRegionEndpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    details = registerOutput<MultiRegionEndpointDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<MultiRegionEndpointDetails?>(
+      'details',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionEndpointDetails.fromMap),
+    );
     endpointId = registerOutput<String>('endpointId');
     endpointName = registerOutput<String>('endpointName');
     region = registerOutput<String>('region');
-    routes = registerOutput<List<MultiRegionEndpointRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiRegionEndpointRoute>(guardedValue, (value) => MultiRegionEndpointRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MultiRegionEndpointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionEndpointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routes = registerOutput<List<MultiRegionEndpointRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MultiRegionEndpointRoute.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MultiRegionEndpointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionEndpointTimeouts.fromMap),
+    );
   }
 }

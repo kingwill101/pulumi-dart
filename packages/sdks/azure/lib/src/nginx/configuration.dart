@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_args.dart';
 import 'configuration_config_file.dart';
 import 'configuration_protected_file.dart';
@@ -806,12 +807,16 @@ import 'configuration_state.dart';
 class Configuration extends pulumi.CustomResource {
   /// One or more `configFile` blocks as defined below.
   late final pulumi.Output<List<ConfigurationConfigFile>?> configFiles;
+
   /// The ID of the Nginx Deployment. Changing this forces a new Nginx Configuration to be created.
   late final pulumi.Output<String> nginxDeploymentId;
+
   /// Specifies the package data for this configuration.
   late final pulumi.Output<String?> packageData;
+
   /// One or more `protectedFile` blocks with sensitive information as defined below. If specified `configFile` must also be specified.
   late final pulumi.Output<List<ConfigurationProtectedFile>?> protectedFiles;
+
   /// Specifies the root file path of this Nginx Configuration.
   late final pulumi.Output<String> rootFile;
 
@@ -824,15 +829,29 @@ class Configuration extends pulumi.CustomResource {
     ConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:nginx/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    configFiles = registerOutput<List<ConfigurationConfigFile>?>('configFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationConfigFile>(guardedValue, (value) => ConfigurationConfigFile.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:nginx/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    configFiles = registerOutput<List<ConfigurationConfigFile>?>(
+      'configFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationConfigFile.fromMap),
+      ),
+    );
     nginxDeploymentId = registerOutput<String>('nginxDeploymentId');
     packageData = registerOutput<String?>('packageData');
-    protectedFiles = registerOutput<List<ConfigurationProtectedFile>?>('protectedFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationProtectedFile>(guardedValue, (value) => ConfigurationProtectedFile.fromMap((value as Map).cast<String, dynamic>())); });
+    protectedFiles = registerOutput<List<ConfigurationProtectedFile>?>(
+      'protectedFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationProtectedFile.fromMap),
+      ),
+    );
     rootFile = registerOutput<String>('rootFile');
   }
 
@@ -855,15 +874,29 @@ class Configuration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:nginx/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configFiles = registerOutput<List<ConfigurationConfigFile>?>('configFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationConfigFile>(guardedValue, (value) => ConfigurationConfigFile.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:nginx/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configFiles = registerOutput<List<ConfigurationConfigFile>?>(
+      'configFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationConfigFile.fromMap),
+      ),
+    );
     nginxDeploymentId = registerOutput<String>('nginxDeploymentId');
     packageData = registerOutput<String?>('packageData');
-    protectedFiles = registerOutput<List<ConfigurationProtectedFile>?>('protectedFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationProtectedFile>(guardedValue, (value) => ConfigurationProtectedFile.fromMap((value as Map).cast<String, dynamic>())); });
+    protectedFiles = registerOutput<List<ConfigurationProtectedFile>?>(
+      'protectedFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationProtectedFile.fromMap),
+      ),
+    );
     rootFile = registerOutput<String>('rootFile');
   }
 
@@ -876,10 +909,24 @@ class Configuration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configFiles = registerOutput<List<ConfigurationConfigFile>?>('configFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationConfigFile>(guardedValue, (value) => ConfigurationConfigFile.fromMap((value as Map).cast<String, dynamic>())); });
+    configFiles = registerOutput<List<ConfigurationConfigFile>?>(
+      'configFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationConfigFile.fromMap),
+      ),
+    );
     nginxDeploymentId = registerOutput<String>('nginxDeploymentId');
     packageData = registerOutput<String?>('packageData');
-    protectedFiles = registerOutput<List<ConfigurationProtectedFile>?>('protectedFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConfigurationProtectedFile>(guardedValue, (value) => ConfigurationProtectedFile.fromMap((value as Map).cast<String, dynamic>())); });
+    protectedFiles = registerOutput<List<ConfigurationProtectedFile>?>(
+      'protectedFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationProtectedFile.fromMap),
+      ),
+    );
     rootFile = registerOutput<String>('rootFile');
   }
 }

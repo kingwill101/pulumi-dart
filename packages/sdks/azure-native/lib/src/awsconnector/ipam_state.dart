@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum IpamState implements pulumi.PulumiEnum<String> {
+enum IpamState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   createComplete("create-complete"),
   createFailed("create-failed"),
   createInProgress("create-in-progress"),
@@ -15,16 +16,19 @@ enum IpamState implements pulumi.PulumiEnum<String> {
   modifyInProgress("modify-in-progress"),
   restoreInProgress("restore-in-progress");
 
-  const IpamState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IpamState fromValue(String value) {
-    for (final item in IpamState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IpamState value: $value');
-  }
+  static IpamState fromValue(String value) => switch (value) {
+    "create-complete" => .createComplete,
+    "create-failed" => .createFailed,
+    "create-in-progress" => .createInProgress,
+    "delete-complete" => .deleteComplete,
+    "delete-failed" => .deleteFailed,
+    "delete-in-progress" => .deleteInProgress,
+    "isolate-complete" => .isolateComplete,
+    "isolate-in-progress" => .isolateInProgress,
+    "modify-complete" => .modifyComplete,
+    "modify-failed" => .modifyFailed,
+    "modify-in-progress" => .modifyInProgress,
+    "restore-in-progress" => .restoreInProgress,
+    _ => throw ArgumentError('Unknown IpamState value: $value'),
+  };
 }

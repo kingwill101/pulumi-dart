@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNodeSpecServiceDiscoveryDns {
+class const VirtualNodeSpecServiceDiscoveryDns({
   /// DNS host name for your virtual node.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// Preferred IP version that this virtual node uses. Valid values: `IPv6_PREFERRED`, `IPv4_PREFERRED`, `IPv4_ONLY`, `IPv6_ONLY`.
-  final pulumi.Input<String?>? ipPreference;
+  final pulumi.Input<String?>? ipPreference,
+
   /// DNS response type for the virtual node. Valid values: `LOADBALANCER`, `ENDPOINTS`.
-  final pulumi.Input<String?>? responseType;
-
-  /// Creates a new [VirtualNodeSpecServiceDiscoveryDns].
-  /// [hostname] DNS host name for your virtual node.
-  /// [ipPreference] Preferred IP version that this virtual node uses. Valid values: `IPv6_PREFERRED`, `IPv4_PREFERRED`, `IPv4_ONLY`, `IPv6_ONLY`.
-  /// [responseType] DNS response type for the virtual node. Valid values: `LOADBALANCER`, `ENDPOINTS`.
-  const VirtualNodeSpecServiceDiscoveryDns({
-    required this.hostname,
-    this.ipPreference,
-    this.responseType,
-  });
-
+  final pulumi.Input<String?>? responseType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostname': hostname,
@@ -28,11 +20,17 @@ class VirtualNodeSpecServiceDiscoveryDns {
     };
   }
 
-  factory VirtualNodeSpecServiceDiscoveryDns.fromMap(Map<String, dynamic> map) {
-    return VirtualNodeSpecServiceDiscoveryDns(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      ipPreference: (() { final guardedValue = map['ipPreference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      responseType: (() { final guardedValue = map['responseType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      ipPreference: pulumi.decodeOptionalInput(
+        map['ipPreference'],
+        pulumi.decodeString,
+      ),
+      responseType: pulumi.decodeOptionalInput(
+        map['responseType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

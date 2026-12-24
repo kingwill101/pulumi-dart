@@ -1,32 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatabaseInstanceLatestRecoveryTime.
-class GetDatabaseInstanceLatestRecoveryTimeResult {
+class const GetDatabaseInstanceLatestRecoveryTimeResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The name of the instance.
-  final String? instance;
+  final String? instance,
+
   /// Timestamp, identifies the latest recovery time of the source instance.
-  final String? latestRecoveryTime;
+  final String? latestRecoveryTime,
+
   /// The ID of the project in which the resource belongs.
-  final String? project;
-  final String? sourceInstanceDeletionTime;
-
-  /// Creates a new [GetDatabaseInstanceLatestRecoveryTimeResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instance] The name of the instance.
-  /// [latestRecoveryTime] Timestamp, identifies the latest recovery time of the source instance.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [sourceInstanceDeletionTime] Optional.
-  const GetDatabaseInstanceLatestRecoveryTimeResult({
-    this.id,
-    this.instance,
-    this.latestRecoveryTime,
-    this.project,
-    this.sourceInstanceDeletionTime,
-  });
-
+  final String? project,
+  final String? sourceInstanceDeletionTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -37,13 +27,19 @@ class GetDatabaseInstanceLatestRecoveryTimeResult {
     };
   }
 
-  factory GetDatabaseInstanceLatestRecoveryTimeResult.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstanceLatestRecoveryTimeResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instance: (() { final guardedValue = map['instance']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      latestRecoveryTime: (() { final guardedValue = map['latestRecoveryTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceInstanceDeletionTime: (() { final guardedValue = map['sourceInstanceDeletionTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instance: pulumi.decodeOptional(map['instance'], pulumi.decodeString),
+      latestRecoveryTime: pulumi.decodeOptional(
+        map['latestRecoveryTime'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      sourceInstanceDeletionTime: pulumi.decodeOptional(
+        map['sourceInstanceDeletionTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

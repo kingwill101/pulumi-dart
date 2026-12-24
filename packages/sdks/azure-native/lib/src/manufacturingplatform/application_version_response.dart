@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about application versions
-class ApplicationVersionResponse {
+class const ApplicationVersionResponse({
   /// Is Deprecated
-  final pulumi.Input<bool> isDeprecated;
+  required final pulumi.Input<bool> isDeprecated,
+
   /// Is Latest
-  final pulumi.Input<bool> isLatest;
+  required final pulumi.Input<bool> isLatest,
+
   /// Is Preview
-  final pulumi.Input<bool> isPreview;
+  required final pulumi.Input<bool> isPreview,
+
   /// Application Version
-  final pulumi.Input<String> version;
-
-  /// Creates a new [ApplicationVersionResponse].
-  /// [isDeprecated] Is Deprecated
-  /// [isLatest] Is Latest
-  /// [isPreview] Is Preview
-  /// [version] Application Version
-  const ApplicationVersionResponse({
-    required this.isDeprecated,
-    required this.isLatest,
-    required this.isPreview,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isDeprecated': isDeprecated,
@@ -34,12 +25,12 @@ class ApplicationVersionResponse {
     };
   }
 
-  factory ApplicationVersionResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationVersionResponse(
-      isDeprecated: pulumi.Input.fromValue(map['isDeprecated'] as bool),
-      isLatest: pulumi.Input.fromValue(map['isLatest'] as bool),
-      isPreview: pulumi.Input.fromValue(map['isPreview'] as bool),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isDeprecated: pulumi.decodeInput(map['isDeprecated'], pulumi.decodeBool),
+      isLatest: pulumi.decodeInput(map['isLatest'], pulumi.decodeBool),
+      isPreview: pulumi.decodeInput(map['isPreview'], pulumi.decodeBool),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

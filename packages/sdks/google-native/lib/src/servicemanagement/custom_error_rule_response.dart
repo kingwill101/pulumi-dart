@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A custom error rule.
-class CustomErrorRuleResponse {
+class const CustomErrorRuleResponse({
   /// Mark this message as possible payload in error response. Otherwise, objects of this type will be filtered when they appear in error payload.
-  final pulumi.Input<bool> isErrorType;
+  required final pulumi.Input<bool> isErrorType,
+
   /// Selects messages to which this rule applies. Refer to selector for syntax details.
-  final pulumi.Input<String> selector;
-
-  /// Creates a new [CustomErrorRuleResponse].
-  /// [isErrorType] Mark this message as possible payload in error response. Otherwise, objects of this type will be filtered when they appear in error payload.
-  /// [selector] Selects messages to which this rule applies. Refer to selector for syntax details.
-  const CustomErrorRuleResponse({
-    required this.isErrorType,
-    required this.selector,
-  });
-
+  required final pulumi.Input<String> selector,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isErrorType': isErrorType,
-      'selector': selector,
-    };
+    return <String, dynamic>{'isErrorType': isErrorType, 'selector': selector};
   }
 
-  factory CustomErrorRuleResponse.fromMap(Map<String, dynamic> map) {
-    return CustomErrorRuleResponse(
-      isErrorType: pulumi.Input.fromValue(map['isErrorType'] as bool),
-      selector: pulumi.Input.fromValue(map['selector'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isErrorType: pulumi.decodeInput(map['isErrorType'], pulumi.decodeBool),
+      selector: pulumi.decodeInput(map['selector'], pulumi.decodeString),
     );
   }
 }

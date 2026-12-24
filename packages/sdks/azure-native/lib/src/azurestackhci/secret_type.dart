@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the secret used for authentication.
-enum SecretType implements pulumi.PulumiEnum<String> {
+enum SecretType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   keyVault("KeyVault"),
   sshPubKey("SshPubKey");
 
-  const SecretType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SecretType fromValue(String value) {
-    for (final item in SecretType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SecretType value: $value');
-  }
+  static SecretType fromValue(String value) => switch (value) {
+    "KeyVault" => .keyVault,
+    "SshPubKey" => .sshPubKey,
+    _ => throw ArgumentError('Unknown SecretType value: $value'),
+  };
 }

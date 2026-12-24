@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfig.
 /// {@endtemplate}
 /// {@macro pulumi_runtimeconfig_get_config_get_config_args_doc}
-class GetConfigArgs {
+class const GetConfigArgs({
   /// The name of the Runtime Configurator configuration.
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetConfigArgs].
-  /// [name] The name of the Runtime Configurator configuration.
-  /// [project] The project in which the resource belongs. If it
-  const GetConfigArgs({
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'project': ?project,
-    };
+    return <String, dynamic>{'name': name, 'project': ?project};
   }
 
-  factory GetConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

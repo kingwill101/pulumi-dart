@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slo_args.dart';
 import 'slo_basic_sli.dart';
 import 'slo_request_based_sli.dart';
@@ -1658,10 +1659,12 @@ class Slo extends pulumi.CustomResource {
   /// `basicSli`, `requestBasedSli`, `windowsBasedSli`
   /// Structure is documented below.
   late final pulumi.Output<SloBasicSli?> basicSli;
+
   /// A calendar period, semantically "since the start of the current
   /// &lt;calendarPeriod&gt;".
   /// Possible values are: `DAY`, `WEEK`, `FORTNIGHT`, `MONTH`.
   late final pulumi.Output<String?> calendarPeriod;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1669,17 +1672,22 @@ class Slo extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name used for UI elements listing this SLO.
   late final pulumi.Output<String?> displayName;
+
   /// The fraction of service that must be good in order for this objective
   /// to be met. 0 &lt; goal &lt;= 0.999
   late final pulumi.Output<double> goal;
+
   /// The full resource name for this service. The syntax is:
   /// projects/[PROJECT_ID_OR_NUMBER]/services/[SERVICE_ID]/serviceLevelObjectives/[SLO_NAME]
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A request-based SLI defines a SLI for which atomic units of
   /// service are counted directly.
   /// A SLI describes a good service.
@@ -1689,19 +1697,24 @@ class Slo extends pulumi.CustomResource {
   /// `basicSli`, `requestBasedSli`, `windowsBasedSli`
   /// Structure is documented below.
   late final pulumi.Output<SloRequestBasedSli?> requestBasedSli;
+
   /// A rolling time period, semantically "in the past X days".
   /// Must be between 1 to 30 days, inclusive.
   late final pulumi.Output<int?> rollingPeriodDays;
+
   /// ID of the service to which this SLO belongs.
   late final pulumi.Output<String> service;
+
   /// The id to use for this ServiceLevelObjective. If omitted, an id will be generated instead.
   late final pulumi.Output<String> sloId;
+
   /// This field is intended to be used for organizing and identifying the AlertPolicy
   /// objects.The field can contain up to 64 entries. Each key and value is limited
   /// to 63 Unicode characters or 128 bytes, whichever is smaller. Labels and values
   /// can contain only lowercase letters, numerals, underscores, and dashes. Keys
   /// must begin with a letter.
   late final pulumi.Output<Map<String, String>?> userLabels;
+
   /// A windows-based SLI defines the criteria for time windows.
   /// goodService is defined based off the count of these time windows
   /// for which the provided service was of good quality.
@@ -1717,29 +1730,43 @@ class Slo extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Slo]. {@macro pulumi_monitoring_slo_slo_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Slo(
-    String name, {
-    SloArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:monitoring/slo:Slo',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    basicSli = registerOutput<SloBasicSli?>('basicSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloBasicSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Slo(String name, {SloArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:monitoring/slo:Slo',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    basicSli = registerOutput<SloBasicSli?>(
+      'basicSli',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SloBasicSli.fromMap),
+    );
     calendarPeriod = registerOutput<String?>('calendarPeriod');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     goal = registerOutput<double>('goal');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    requestBasedSli = registerOutput<SloRequestBasedSli?>('requestBasedSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloRequestBasedSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestBasedSli = registerOutput<SloRequestBasedSli?>(
+      'requestBasedSli',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SloRequestBasedSli.fromMap),
+    );
     rollingPeriodDays = registerOutput<int?>('rollingPeriodDays');
     service = registerOutput<String>('service');
     sloId = registerOutput<String>('sloId');
-    userLabels = registerOutput<Map<String, String>?>('userLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    windowsBasedSli = registerOutput<SloWindowsBasedSli?>('windowsBasedSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloWindowsBasedSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userLabels = registerOutput<Map<String, String>?>(
+      'userLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    windowsBasedSli = registerOutput<SloWindowsBasedSli?>(
+      'windowsBasedSli',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SloWindowsBasedSli.fromMap),
+    );
   }
 
   /// Gets an existing [Slo] resource's state with the given [name] and [id].
@@ -1761,24 +1788,41 @@ class Slo extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/slo:Slo',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    basicSli = registerOutput<SloBasicSli?>('basicSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloBasicSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:monitoring/slo:Slo',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    basicSli = registerOutput<SloBasicSli?>(
+      'basicSli',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SloBasicSli.fromMap),
+    );
     calendarPeriod = registerOutput<String?>('calendarPeriod');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     goal = registerOutput<double>('goal');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    requestBasedSli = registerOutput<SloRequestBasedSli?>('requestBasedSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloRequestBasedSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestBasedSli = registerOutput<SloRequestBasedSli?>(
+      'requestBasedSli',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SloRequestBasedSli.fromMap),
+    );
     rollingPeriodDays = registerOutput<int?>('rollingPeriodDays');
     service = registerOutput<String>('service');
     sloId = registerOutput<String>('sloId');
-    userLabels = registerOutput<Map<String, String>?>('userLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    windowsBasedSli = registerOutput<SloWindowsBasedSli?>('windowsBasedSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloWindowsBasedSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userLabels = registerOutput<Map<String, String>?>(
+      'userLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    windowsBasedSli = registerOutput<SloWindowsBasedSli?>(
+      'windowsBasedSli',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SloWindowsBasedSli.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Slo] resource.
@@ -1790,18 +1834,35 @@ class Slo extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    basicSli = registerOutput<SloBasicSli?>('basicSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloBasicSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    basicSli = registerOutput<SloBasicSli?>(
+      'basicSli',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SloBasicSli.fromMap),
+    );
     calendarPeriod = registerOutput<String?>('calendarPeriod');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     goal = registerOutput<double>('goal');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    requestBasedSli = registerOutput<SloRequestBasedSli?>('requestBasedSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloRequestBasedSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requestBasedSli = registerOutput<SloRequestBasedSli?>(
+      'requestBasedSli',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SloRequestBasedSli.fromMap),
+    );
     rollingPeriodDays = registerOutput<int?>('rollingPeriodDays');
     service = registerOutput<String>('service');
     sloId = registerOutput<String>('sloId');
-    userLabels = registerOutput<Map<String, String>?>('userLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    windowsBasedSli = registerOutput<SloWindowsBasedSli?>('windowsBasedSli', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SloWindowsBasedSli.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    userLabels = registerOutput<Map<String, String>?>(
+      'userLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    windowsBasedSli = registerOutput<SloWindowsBasedSli?>(
+      'windowsBasedSli',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SloWindowsBasedSli.fromMap),
+    );
   }
 }

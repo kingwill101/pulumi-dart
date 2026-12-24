@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_args.dart';
 import 'topic_state.dart';
 import 'topic_timeouts.dart';
@@ -211,18 +212,25 @@ import 'topic_timeouts.dart';
 class Topic extends pulumi.CustomResource {
   /// ARN of the Topic.
   late final pulumi.Output<String> arn;
+
   /// ARN that uniquely identifies MSK Cluster.
   late final pulumi.Output<String> clusterArn;
+
   /// Explicit configured Kafka configuration in JSON format for Topic.
   late final pulumi.Output<String?> configs;
+
   /// Aggregated Kafka configuration in JSON format for Topic, both explicit set values from `configs` and implicit set values (AWS default configuration, historically set values or manual configuration from outside Terraform).
   late final pulumi.Output<String> configsActual;
+
   /// Name of Topic.
   late final pulumi.Output<String> name;
+
   /// Number of partitions for Topic.
   late final pulumi.Output<int> partitionCount;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Replication factor for Topic.
   ///
   /// The following arguments are optional:
@@ -233,16 +241,13 @@ class Topic extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Topic]. {@macro pulumi_msk_topic_topic_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Topic(
-    String name, {
-    TopicArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:msk/topic:Topic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Topic(String name, {TopicArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:msk/topic:Topic',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     clusterArn = registerOutput<String>('clusterArn');
     configs = registerOutput<String?>('configs');
@@ -251,7 +256,10 @@ class Topic extends pulumi.CustomResource {
     partitionCount = registerOutput<int>('partitionCount');
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int>('replicationFactor');
-    timeouts = registerOutput<TopicTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TopicTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TopicTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Topic] resource's state with the given [name] and [id].
@@ -273,11 +281,11 @@ class Topic extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/topic:Topic',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/topic:Topic',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     clusterArn = registerOutput<String>('clusterArn');
     configs = registerOutput<String?>('configs');
@@ -286,7 +294,10 @@ class Topic extends pulumi.CustomResource {
     partitionCount = registerOutput<int>('partitionCount');
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int>('replicationFactor');
-    timeouts = registerOutput<TopicTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TopicTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TopicTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Topic] resource.
@@ -302,10 +313,13 @@ class Topic extends pulumi.CustomResource {
     clusterArn = registerOutput<String>('clusterArn');
     configs = registerOutput<String?>('configs');
     configsActual = registerOutput<String>('configsActual');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     partitionCount = registerOutput<int>('partitionCount');
     region = registerOutput<String>('region');
     replicationFactor = registerOutput<int>('replicationFactor');
-    timeouts = registerOutput<TopicTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<TopicTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TopicTimeouts.fromMap),
+    );
   }
 }

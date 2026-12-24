@@ -1,80 +1,78 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Google BigQuery service linked service.
-class GoogleBigQueryV2LinkedService {
+class const GoogleBigQueryV2LinkedService({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The OAuth 2.0 authentication mechanism used for authentication.
-  final pulumi.Input<dynamic> authenticationType;
+  required final pulumi.Input<dynamic> authenticationType,
+
   /// The client id of the google application used to acquire the refresh token. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? clientId;
+  final pulumi.Input<dynamic>? clientId,
+
   /// The client secret of the google application used to acquire the refresh token.
-  final pulumi.Input<dynamic>? clientSecret;
+  final pulumi.Input<dynamic>? clientSecret,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// The content of the .json key file that is used to authenticate the service account. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? keyFileContent;
+  final pulumi.Input<dynamic>? keyFileContent,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// The default BigQuery project id to query against. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> projectId;
+  required final pulumi.Input<dynamic> projectId,
+
   /// The refresh token obtained from Google for authorizing access to BigQuery for UserAuthentication.
-  final pulumi.Input<dynamic>? refreshToken;
+  final pulumi.Input<dynamic>? refreshToken,
+
   /// Type of linked service.
   /// Expected value is 'GoogleBigQueryV2'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GoogleBigQueryV2LinkedService].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [authenticationType] The OAuth 2.0 authentication mechanism used for authentication.
-  /// [clientId] The client id of the google application used to acquire the refresh token. Type: string (or Expression with resultType string).
-  /// [clientSecret] The client secret of the google application used to acquire the refresh token.
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [keyFileContent] The content of the .json key file that is used to authenticate the service account. Type: string (or Expression with resultType string).
-  /// [parameters] Parameters for linked service.
-  /// [projectId] The default BigQuery project id to query against. Type: string (or Expression with resultType string).
-  /// [refreshToken] The refresh token obtained from Google for authorizing access to BigQuery for UserAuthentication.
-  /// [type] Type of linked service.
-  /// [version] Version of the linked service.
-  const GoogleBigQueryV2LinkedService({
-    this.annotations,
-    required this.authenticationType,
-    this.clientId,
-    this.clientSecret,
-    this.connectVia,
-    this.description,
-    this.encryptedCredential,
-    this.keyFileContent,
-    this.parameters,
-    required this.projectId,
-    this.refreshToken,
-    required this.type,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
       'authenticationType': authenticationType,
       'clientId': ?clientId,
       'clientSecret': ?clientSecret,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
       'encryptedCredential': ?encryptedCredential,
       'keyFileContent': ?keyFileContent,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'projectId': projectId,
       'refreshToken': ?refreshToken,
       'type': type,
@@ -82,21 +80,49 @@ class GoogleBigQueryV2LinkedService {
     };
   }
 
-  factory GoogleBigQueryV2LinkedService.fromMap(Map<String, dynamic> map) {
-    return GoogleBigQueryV2LinkedService(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      authenticationType: pulumi.Input.fromValue(map['authenticationType']),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyFileContent: (() { final guardedValue = map['keyFileContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      projectId: pulumi.Input.fromValue(map['projectId']),
-      refreshToken: (() { final guardedValue = map['refreshToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      authenticationType: pulumi.decodeInput(
+        map['authenticationType'],
+        (value) => value,
+      ),
+      clientId: pulumi.decodeOptionalInput(map['clientId'], (value) => value),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      keyFileContent: pulumi.decodeOptionalInput(
+        map['keyFileContent'],
+        (value) => value,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      projectId: pulumi.decodeInput(map['projectId'], (value) => value),
+      refreshToken: pulumi.decodeOptionalInput(
+        map['refreshToken'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

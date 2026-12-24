@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a part of a training phrase.
-class GoogleCloudDialogflowV2IntentTrainingPhrasePart {
+class const GoogleCloudDialogflowV2IntentTrainingPhrasePart({
   /// Optional. The parameter name for the value extracted from the annotated part of the example. This field is required for annotated parts of the training phrase.
-  final pulumi.Input<String?>? alias;
+  final pulumi.Input<String?>? alias,
+
   /// Optional. The entity type name prefixed with `@`. This field is required for annotated parts of the training phrase.
-  final pulumi.Input<String?>? entityType;
+  final pulumi.Input<String?>? entityType,
+
   /// The text for this part.
-  final pulumi.Input<String> text;
+  required final pulumi.Input<String> text,
+
   /// Optional. Indicates whether the text was manually annotated. This field is set to true when the Dialogflow Console is used to manually annotate the part. When creating an annotated part with the API, you must set this to true.
-  final pulumi.Input<bool?>? userDefined;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentTrainingPhrasePart].
-  /// [alias] Optional. The parameter name for the value extracted from the annotated part of the example. This field is required for annotated parts of the training phrase.
-  /// [entityType] Optional. The entity type name prefixed with `@`. This field is required for annotated parts of the training phrase.
-  /// [text] The text for this part.
-  /// [userDefined] Optional. Indicates whether the text was manually annotated. This field is set to true when the Dialogflow Console is used to manually annotate the part. When creating an annotated part with the API, you must set this to true.
-  const GoogleCloudDialogflowV2IntentTrainingPhrasePart({
-    this.alias,
-    this.entityType,
-    required this.text,
-    this.userDefined,
-  });
-
+  final pulumi.Input<bool?>? userDefined,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': ?alias,
@@ -34,12 +25,18 @@ class GoogleCloudDialogflowV2IntentTrainingPhrasePart {
     };
   }
 
-  factory GoogleCloudDialogflowV2IntentTrainingPhrasePart.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentTrainingPhrasePart(
-      alias: (() { final guardedValue = map['alias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityType: (() { final guardedValue = map['entityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      text: pulumi.Input.fromValue(map['text'] as String),
-      userDefined: (() { final guardedValue = map['userDefined']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeOptionalInput(map['alias'], pulumi.decodeString),
+      entityType: pulumi.decodeOptionalInput(
+        map['entityType'],
+        pulumi.decodeString,
+      ),
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
+      userDefined: pulumi.decodeOptionalInput(
+        map['userDefined'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

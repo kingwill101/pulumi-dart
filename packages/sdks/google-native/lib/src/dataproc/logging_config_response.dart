@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The runtime logging config of the job.
-class LoggingConfigResponse {
+class const LoggingConfigResponse({
   /// The per-package log levels for the driver. This can include "root" package name to configure rootLogger. Examples: - 'com.google = FATAL' - 'root = INFO' - 'org.apache = DEBUG'
-  final pulumi.Input<Map<String, String>> driverLogLevels;
-
-  /// Creates a new [LoggingConfigResponse].
-  /// [driverLogLevels] The per-package log levels for the driver. This can include "root" package name to configure rootLogger. Examples: - 'com.google = FATAL' - 'root = INFO' - 'org.apache = DEBUG'
-  const LoggingConfigResponse({
-    required this.driverLogLevels,
-  });
-
+  required final pulumi.Input<Map<String, String>> driverLogLevels,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'driverLogLevels': driverLogLevels,
-    };
+    return <String, dynamic>{'driverLogLevels': driverLogLevels};
   }
 
-  factory LoggingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return LoggingConfigResponse(
-      driverLogLevels: pulumi.Input.fromValue((map['driverLogLevels'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      driverLogLevels: pulumi.decodeInput(
+        map['driverLogLevels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

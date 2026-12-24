@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_instance_args.dart';
 import 'database_instance_state.dart';
 
@@ -689,6 +690,7 @@ class DatabaseInstance extends pulumi.CustomResource {
   /// The database URL in the form of https://{instance-id}.firebaseio.com for us-central1 instances
   /// or https://{instance-id}.{region}.firebasedatabase.app in other regions.
   late final pulumi.Output<String> databaseUrl;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -696,24 +698,31 @@ class DatabaseInstance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The intended database state. Possible values: ACTIVE, DISABLED.
   late final pulumi.Output<String?> desiredState;
+
   /// The globally unique identifier of the Firebase Realtime Database instance.
   /// Instance IDs cannot be reused after deletion.
   late final pulumi.Output<String> instanceId;
+
   /// The fully-qualified resource name of the Firebase Realtime Database, in
   /// the format: projects/PROJECT_NUMBER/locations/REGION_IDENTIFIER/instances/INSTANCE_ID
   /// PROJECT_NUMBER: The Firebase project's [`ProjectNumber`](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects#FirebaseProject.FIELDS.project_number)
   /// Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510).
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the region where the Firebase Realtime database resides.
   /// Check all [available regions](https://firebase.google.com/docs/projects/locations#rtdb-locations)
   late final pulumi.Output<String> region;
+
   /// The current database state. Set desiredState to :DISABLED to disable the database and :ACTIVE to reenable the database
   late final pulumi.Output<String> state;
+
   /// The database type.
   /// Each project can create one default Firebase Realtime Database, which cannot be deleted once created.
   /// Creating user Databases is only available for projects on the Blaze plan.
@@ -731,11 +740,11 @@ class DatabaseInstance extends pulumi.CustomResource {
     DatabaseInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/databaseInstance:DatabaseInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/databaseInstance:DatabaseInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     databaseUrl = registerOutput<String>('databaseUrl');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
@@ -766,11 +775,11 @@ class DatabaseInstance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/databaseInstance:DatabaseInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/databaseInstance:DatabaseInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     databaseUrl = registerOutput<String>('databaseUrl');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
@@ -795,7 +804,7 @@ class DatabaseInstance extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
     instanceId = registerOutput<String>('instanceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');

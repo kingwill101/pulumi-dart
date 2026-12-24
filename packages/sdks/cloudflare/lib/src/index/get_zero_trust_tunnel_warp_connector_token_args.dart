@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustTunnelWarpConnectorToken.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_tunnel_warp_connector_token_get_zero_trust_tunnel_warp_connector_token_args_doc}
-class GetZeroTrustTunnelWarpConnectorTokenArgs {
+class const GetZeroTrustTunnelWarpConnectorTokenArgs({
   /// Cloudflare account ID
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// UUID of the tunnel.
-  final pulumi.Input<String> tunnelId;
-
-  /// Creates a new [GetZeroTrustTunnelWarpConnectorTokenArgs].
-  /// [accountId] Cloudflare account ID
-  /// [tunnelId] UUID of the tunnel.
-  const GetZeroTrustTunnelWarpConnectorTokenArgs({
-    required this.accountId,
-    required this.tunnelId,
-  });
-
+  required final pulumi.Input<String> tunnelId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'tunnelId': tunnelId,
-    };
+    return <String, dynamic>{'accountId': accountId, 'tunnelId': tunnelId};
   }
 
-  factory GetZeroTrustTunnelWarpConnectorTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustTunnelWarpConnectorTokenArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      tunnelId: pulumi.Input.fromValue(map['tunnelId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      tunnelId: pulumi.decodeInput(map['tunnelId'], pulumi.decodeString),
     );
   }
 }

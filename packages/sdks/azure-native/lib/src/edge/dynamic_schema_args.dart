@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DynamicSchema.
 /// {@endtemplate}
 /// {@macro pulumi_edge_dynamic_schema_args_doc}
-class DynamicSchemaArgs {
+class const DynamicSchemaArgs({
   /// The name of the DynamicSchema
-  final pulumi.Input<String?>? dynamicSchemaName;
+  final pulumi.Input<String?>? dynamicSchemaName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Schema
-  final pulumi.Input<String> schemaName;
-
-  /// Creates a new [DynamicSchemaArgs].
-  /// [dynamicSchemaName] The name of the DynamicSchema
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schemaName] The name of the Schema
-  const DynamicSchemaArgs({
-    this.dynamicSchemaName,
-    required this.resourceGroupName,
-    required this.schemaName,
-  });
-
+  required final pulumi.Input<String> schemaName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dynamicSchemaName': ?dynamicSchemaName,
@@ -32,11 +24,17 @@ class DynamicSchemaArgs {
     };
   }
 
-  factory DynamicSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return DynamicSchemaArgs(
-      dynamicSchemaName: (() { final guardedValue = map['dynamicSchemaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dynamicSchemaName: pulumi.decodeOptionalInput(
+        map['dynamicSchemaName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
     );
   }
 }

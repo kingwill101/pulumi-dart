@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'field_level_encryption_config_args.dart';
 import 'field_level_encryption_config_content_type_profile_config.dart';
 import 'field_level_encryption_config_query_arg_profile_config.dart';
@@ -264,16 +265,23 @@ import 'field_level_encryption_config_state.dart';
 class FieldLevelEncryptionConfig extends pulumi.CustomResource {
   /// The Field Level Encryption Config ARN.
   late final pulumi.Output<String> arn;
+
   /// Internal value used by CloudFront to allow future updates to the Field Level Encryption Config.
   late final pulumi.Output<String> callerReference;
+
   /// An optional comment about the Field Level Encryption Config.
   late final pulumi.Output<String?> comment;
+
   /// Content Type Profile Config specifies when to forward content if a content type isn't recognized and profiles to use as by default in a request if a query argument doesn't specify a profile to use.
-  late final pulumi.Output<FieldLevelEncryptionConfigContentTypeProfileConfig> contentTypeProfileConfig;
+  late final pulumi.Output<FieldLevelEncryptionConfigContentTypeProfileConfig>
+  contentTypeProfileConfig;
+
   /// The current version of the Field Level Encryption Config. For example: `E2QWRUHAPOMQZL`.
   late final pulumi.Output<String> etag;
+
   /// Query Arg Profile Config that specifies when to forward content if a profile isn't found and the profile that can be provided as a query argument in a request.
-  late final pulumi.Output<FieldLevelEncryptionConfigQueryArgProfileConfig> queryArgProfileConfig;
+  late final pulumi.Output<FieldLevelEncryptionConfigQueryArgProfileConfig>
+  queryArgProfileConfig;
 
   /// Creates a new [FieldLevelEncryptionConfig].
   /// [name] The Pulumi resource name.
@@ -284,17 +292,31 @@ class FieldLevelEncryptionConfig extends pulumi.CustomResource {
     FieldLevelEncryptionConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/fieldLevelEncryptionConfig:FieldLevelEncryptionConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/fieldLevelEncryptionConfig:FieldLevelEncryptionConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     callerReference = registerOutput<String>('callerReference');
     comment = registerOutput<String?>('comment');
-    contentTypeProfileConfig = registerOutput<FieldLevelEncryptionConfigContentTypeProfileConfig>('contentTypeProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contentTypeProfileConfig =
+        registerOutput<FieldLevelEncryptionConfigContentTypeProfileConfig>(
+          'contentTypeProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
-    queryArgProfileConfig = registerOutput<FieldLevelEncryptionConfigQueryArgProfileConfig>('queryArgProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    queryArgProfileConfig =
+        registerOutput<FieldLevelEncryptionConfigQueryArgProfileConfig>(
+          'queryArgProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [FieldLevelEncryptionConfig] resource's state with the given [name] and [id].
@@ -316,17 +338,31 @@ class FieldLevelEncryptionConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/fieldLevelEncryptionConfig:FieldLevelEncryptionConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/fieldLevelEncryptionConfig:FieldLevelEncryptionConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     callerReference = registerOutput<String>('callerReference');
     comment = registerOutput<String?>('comment');
-    contentTypeProfileConfig = registerOutput<FieldLevelEncryptionConfigContentTypeProfileConfig>('contentTypeProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contentTypeProfileConfig =
+        registerOutput<FieldLevelEncryptionConfigContentTypeProfileConfig>(
+          'contentTypeProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
-    queryArgProfileConfig = registerOutput<FieldLevelEncryptionConfigQueryArgProfileConfig>('queryArgProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    queryArgProfileConfig =
+        registerOutput<FieldLevelEncryptionConfigQueryArgProfileConfig>(
+          'queryArgProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [FieldLevelEncryptionConfig] resource.
@@ -341,8 +377,22 @@ class FieldLevelEncryptionConfig extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     callerReference = registerOutput<String>('callerReference');
     comment = registerOutput<String?>('comment');
-    contentTypeProfileConfig = registerOutput<FieldLevelEncryptionConfigContentTypeProfileConfig>('contentTypeProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contentTypeProfileConfig =
+        registerOutput<FieldLevelEncryptionConfigContentTypeProfileConfig>(
+          'contentTypeProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
-    queryArgProfileConfig = registerOutput<FieldLevelEncryptionConfigQueryArgProfileConfig>('queryArgProfileConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    queryArgProfileConfig =
+        registerOutput<FieldLevelEncryptionConfigQueryArgProfileConfig>(
+          'queryArgProfileConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap,
+          ),
+        );
   }
 }

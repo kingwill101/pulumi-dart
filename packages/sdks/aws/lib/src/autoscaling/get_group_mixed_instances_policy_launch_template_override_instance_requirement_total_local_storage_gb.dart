@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGroupMixedInstancesPolicyLaunchTemplateOverrideInstanceRequirementTotalLocalStorageGb {
+class const GetGroupMixedInstancesPolicyLaunchTemplateOverrideInstanceRequirementTotalLocalStorageGb({
   /// Maximum.
-  final pulumi.Input<double> max;
+  required final pulumi.Input<double> max,
+
   /// Minimum.
-  final pulumi.Input<double> min;
-
-  /// Creates a new [GetGroupMixedInstancesPolicyLaunchTemplateOverrideInstanceRequirementTotalLocalStorageGb].
-  /// [max] Maximum.
-  /// [min] Minimum.
-  const GetGroupMixedInstancesPolicyLaunchTemplateOverrideInstanceRequirementTotalLocalStorageGb({
-    required this.max,
-    required this.min,
-  });
-
+  required final pulumi.Input<double> min,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'max': max,
-      'min': min,
-    };
+    return <String, dynamic>{'max': max, 'min': min};
   }
 
-  factory GetGroupMixedInstancesPolicyLaunchTemplateOverrideInstanceRequirementTotalLocalStorageGb.fromMap(Map<String, dynamic> map) {
-    return GetGroupMixedInstancesPolicyLaunchTemplateOverrideInstanceRequirementTotalLocalStorageGb(
-      max: pulumi.Input.fromValue((map['max'] as num).toDouble()),
-      min: pulumi.Input.fromValue((map['min'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      max: pulumi.decodeInput(map['max'], pulumi.decodeNumber),
+      min: pulumi.decodeInput(map['min'], pulumi.decodeNumber),
     );
   }
 }

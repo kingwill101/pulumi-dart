@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Looker instance Admin settings fields.
-class AdminSettingsResponse {
+class const AdminSettingsResponse({
   /// Email domain allowlist for the instance.
-  final pulumi.Input<List<String>> allowedEmailDomains;
-
-  /// Creates a new [AdminSettingsResponse].
-  /// [allowedEmailDomains] Email domain allowlist for the instance.
-  const AdminSettingsResponse({
-    required this.allowedEmailDomains,
-  });
-
+  required final pulumi.Input<List<String>> allowedEmailDomains,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedEmailDomains': allowedEmailDomains,
-    };
+    return <String, dynamic>{'allowedEmailDomains': allowedEmailDomains};
   }
 
-  factory AdminSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AdminSettingsResponse(
-      allowedEmailDomains: pulumi.Input.fromValue((map['allowedEmailDomains'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedEmailDomains: pulumi.decodeInput(
+        map['allowedEmailDomains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

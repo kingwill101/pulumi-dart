@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'risk_behavior_args.dart';
 import 'risk_behavior_behaviors.dart';
 import 'risk_behavior_state.dart';
@@ -168,6 +169,7 @@ import 'risk_behavior_state.dart';
 /// &gt; This resource does not currently support `pulumi import`.
 class RiskBehavior extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Settings for each behavior to update, keyed by behavior ID.
   late final pulumi.Output<Map<String, RiskBehaviorBehaviors>> behaviors;
 
@@ -180,13 +182,19 @@ class RiskBehavior extends pulumi.CustomResource {
     RiskBehaviorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/riskBehavior:RiskBehavior',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/riskBehavior:RiskBehavior',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    behaviors = registerOutput<Map<String, RiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<RiskBehaviorBehaviors>(guardedValue, (value) => RiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });
+    behaviors = registerOutput<Map<String, RiskBehaviorBehaviors>>(
+      'behaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, RiskBehaviorBehaviors.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [RiskBehavior] resource's state with the given [name] and [id].
@@ -208,13 +216,19 @@ class RiskBehavior extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/riskBehavior:RiskBehavior',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/riskBehavior:RiskBehavior',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    behaviors = registerOutput<Map<String, RiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<RiskBehaviorBehaviors>(guardedValue, (value) => RiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });
+    behaviors = registerOutput<Map<String, RiskBehaviorBehaviors>>(
+      'behaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, RiskBehaviorBehaviors.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RiskBehavior] resource.
@@ -227,6 +241,12 @@ class RiskBehavior extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    behaviors = registerOutput<Map<String, RiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<RiskBehaviorBehaviors>(guardedValue, (value) => RiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });
+    behaviors = registerOutput<Map<String, RiskBehaviorBehaviors>>(
+      'behaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, RiskBehaviorBehaviors.fromMap),
+      ),
+    );
   }
 }

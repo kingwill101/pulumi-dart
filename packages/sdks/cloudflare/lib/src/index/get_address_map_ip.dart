@@ -2,30 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAddressMapIp {
-  final pulumi.Input<String> createdAt;
+class const GetAddressMapIp({
+  required final pulumi.Input<String> createdAt,
+
   /// An IPv4 or IPv6 address.
-  final pulumi.Input<String> ip;
-
-  /// Creates a new [GetAddressMapIp].
-  /// [createdAt] Required.
-  /// [ip] An IPv4 or IPv6 address.
-  const GetAddressMapIp({
-    required this.createdAt,
-    required this.ip,
-  });
-
+  required final pulumi.Input<String> ip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'createdAt': createdAt,
-      'ip': ip,
-    };
+    return <String, dynamic>{'createdAt': createdAt, 'ip': ip};
   }
 
-  factory GetAddressMapIp.fromMap(Map<String, dynamic> map) {
-    return GetAddressMapIp(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      ip: pulumi.Input.fromValue(map['ip'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      ip: pulumi.decodeInput(map['ip'], pulumi.decodeString),
     );
   }
 }

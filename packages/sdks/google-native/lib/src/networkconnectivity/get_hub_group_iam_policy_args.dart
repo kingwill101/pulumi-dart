@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHubGroupIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networkconnectivity_v1_get_hub_group_iam_policy_args_doc}
-class GetHubGroupIamPolicyArgs {
-  final pulumi.Input<String> groupId;
-  final pulumi.Input<String> hubId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHubGroupIamPolicyArgs].
-  /// [groupId] Required.
-  /// [hubId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetHubGroupIamPolicyArgs({
-    required this.groupId,
-    required this.hubId,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetHubGroupIamPolicyArgs({
+  required final pulumi.Input<String> groupId,
+  required final pulumi.Input<String> hubId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': groupId,
@@ -33,12 +21,15 @@ class GetHubGroupIamPolicyArgs {
     };
   }
 
-  factory GetHubGroupIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetHubGroupIamPolicyArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      hubId: pulumi.Input.fromValue(map['hubId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      hubId: pulumi.decodeInput(map['hubId'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

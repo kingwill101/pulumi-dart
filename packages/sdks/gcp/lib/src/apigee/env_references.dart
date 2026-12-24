@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'env_references_args.dart';
 import 'env_references_state.dart';
 
@@ -33,15 +34,20 @@ class EnvReferences extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. A human-readable description of this reference.
   late final pulumi.Output<String?> description;
+
   /// The Apigee environment group associated with the Apigee environment,
   /// in the format `organizations/{{org_name}}/environments/{{env_name}}`.
   late final pulumi.Output<String> envId;
+
   /// Required. The resource id of this reference. Values must match the regular expression [\w\s-.]+.
   late final pulumi.Output<String> name;
+
   /// Required. The id of the resource to which this reference refers. Must be the id of a resource that exists in the parent environment and is of the given resourceType.
   late final pulumi.Output<String> refers;
+
   /// The type of resource referred to by this reference. Valid values are 'KeyStore' or 'TrustStore'.
   late final pulumi.Output<String> resourceType;
 
@@ -54,11 +60,11 @@ class EnvReferences extends pulumi.CustomResource {
     EnvReferencesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/envReferences:EnvReferences',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/envReferences:EnvReferences',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     envId = registerOutput<String>('envId');
@@ -86,11 +92,11 @@ class EnvReferences extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/envReferences:EnvReferences',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/envReferences:EnvReferences',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     envId = registerOutput<String>('envId');
@@ -111,7 +117,7 @@ class EnvReferences extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     envId = registerOutput<String>('envId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     refers = registerOutput<String>('refers');
     resourceType = registerOutput<String>('resourceType');
   }

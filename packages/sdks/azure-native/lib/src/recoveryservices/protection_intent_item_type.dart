@@ -1,24 +1,29 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// backup protectionIntent type.
-enum ProtectionIntentItemType implements pulumi.PulumiEnum<String> {
+enum ProtectionIntentItemType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueAzureResourceItem("AzureResourceItem"),
   valueRecoveryServiceVaultItem("RecoveryServiceVaultItem"),
-  valueAzureWorkloadContainerAutoProtectionIntent("AzureWorkloadContainerAutoProtectionIntent"),
+  valueAzureWorkloadContainerAutoProtectionIntent(
+    "AzureWorkloadContainerAutoProtectionIntent",
+  ),
   valueAzureWorkloadAutoProtectionIntent("AzureWorkloadAutoProtectionIntent"),
-  valueAzureWorkloadSQLAutoProtectionIntent("AzureWorkloadSQLAutoProtectionIntent");
+  valueAzureWorkloadSQLAutoProtectionIntent(
+    "AzureWorkloadSQLAutoProtectionIntent",
+  );
 
-  const ProtectionIntentItemType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProtectionIntentItemType fromValue(String value) {
-    for (final item in ProtectionIntentItemType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProtectionIntentItemType value: $value');
-  }
+  static ProtectionIntentItemType fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "AzureResourceItem" => .valueAzureResourceItem,
+    "RecoveryServiceVaultItem" => .valueRecoveryServiceVaultItem,
+    "AzureWorkloadContainerAutoProtectionIntent" =>
+      .valueAzureWorkloadContainerAutoProtectionIntent,
+    "AzureWorkloadAutoProtectionIntent" =>
+      .valueAzureWorkloadAutoProtectionIntent,
+    "AzureWorkloadSQLAutoProtectionIntent" =>
+      .valueAzureWorkloadSQLAutoProtectionIntent,
+    _ => throw ArgumentError('Unknown ProtectionIntentItemType value: $value'),
+  };
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains information of estimated or observed impact on various metrics for an Azure SQL Database, Server or Elastic Pool Recommended Action.
-class RecommendedActionImpactRecordResponse {
+class const RecommendedActionImpactRecordResponse({
   /// Gets the absolute value of this dimension if applicable. e.g., Number of Queries affected
-  final pulumi.Input<double> absoluteValue;
+  required final pulumi.Input<double> absoluteValue,
+
   /// Gets the absolute change in the value of this dimension. e.g., Absolute Disk space change in Megabytes
-  final pulumi.Input<double> changeValueAbsolute;
+  required final pulumi.Input<double> changeValueAbsolute,
+
   /// Gets the relative change in the value of this dimension. e.g., Relative Disk space change in Percentage
-  final pulumi.Input<double> changeValueRelative;
-  /// Gets the name of the impact dimension. e.g., CPUChange, DiskSpaceChange, NumberOfQueriesAffected.
-  final pulumi.Input<String> dimensionName;
-  /// Gets the name of the impact dimension. e.g., CPUChange, DiskSpaceChange, NumberOfQueriesAffected.
-  final pulumi.Input<String> unit;
+  required final pulumi.Input<double> changeValueRelative,
 
-  /// Creates a new [RecommendedActionImpactRecordResponse].
-  /// [absoluteValue] Gets the absolute value of this dimension if applicable. e.g., Number of Queries affected
-  /// [changeValueAbsolute] Gets the absolute change in the value of this dimension. e.g., Absolute Disk space change in Megabytes
-  /// [changeValueRelative] Gets the relative change in the value of this dimension. e.g., Relative Disk space change in Percentage
-  /// [dimensionName] Gets the name of the impact dimension. e.g., CPUChange, DiskSpaceChange, NumberOfQueriesAffected.
-  /// [unit] Gets the name of the impact dimension. e.g., CPUChange, DiskSpaceChange, NumberOfQueriesAffected.
-  const RecommendedActionImpactRecordResponse({
-    required this.absoluteValue,
-    required this.changeValueAbsolute,
-    required this.changeValueRelative,
-    required this.dimensionName,
-    required this.unit,
-  });
+  /// Gets the name of the impact dimension. e.g., CPUChange, DiskSpaceChange, NumberOfQueriesAffected.
+  required final pulumi.Input<String> dimensionName,
 
+  /// Gets the name of the impact dimension. e.g., CPUChange, DiskSpaceChange, NumberOfQueriesAffected.
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'absoluteValue': absoluteValue,
@@ -39,13 +29,25 @@ class RecommendedActionImpactRecordResponse {
     };
   }
 
-  factory RecommendedActionImpactRecordResponse.fromMap(Map<String, dynamic> map) {
-    return RecommendedActionImpactRecordResponse(
-      absoluteValue: pulumi.Input.fromValue((map['absoluteValue'] as num).toDouble()),
-      changeValueAbsolute: pulumi.Input.fromValue((map['changeValueAbsolute'] as num).toDouble()),
-      changeValueRelative: pulumi.Input.fromValue((map['changeValueRelative'] as num).toDouble()),
-      dimensionName: pulumi.Input.fromValue(map['dimensionName'] as String),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      absoluteValue: pulumi.decodeInput(
+        map['absoluteValue'],
+        pulumi.decodeNumber,
+      ),
+      changeValueAbsolute: pulumi.decodeInput(
+        map['changeValueAbsolute'],
+        pulumi.decodeNumber,
+      ),
+      changeValueRelative: pulumi.decodeInput(
+        map['changeValueRelative'],
+        pulumi.decodeNumber,
+      ),
+      dimensionName: pulumi.decodeInput(
+        map['dimensionName'],
+        pulumi.decodeString,
+      ),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

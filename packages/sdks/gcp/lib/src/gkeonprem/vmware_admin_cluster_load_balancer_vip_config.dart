@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmwareAdminClusterLoadBalancerVipConfig {
+class const VmwareAdminClusterLoadBalancerVipConfig({
   /// The VIP to configure the load balancer for add-ons.
   ///
   /// &lt;a name="nestedLoadBalancerF5Config"&gt;&lt;/a&gt;The `f5Config` block supports:
-  final pulumi.Input<String?>? addonsVip;
+  final pulumi.Input<String?>? addonsVip,
+
   /// The VIP which you previously set aside for the Kubernetes
   /// API of this VMware Admin Cluster.
-  final pulumi.Input<String> controlPlaneVip;
-
-  /// Creates a new [VmwareAdminClusterLoadBalancerVipConfig].
-  /// [addonsVip] The VIP to configure the load balancer for add-ons.
-  /// [controlPlaneVip] The VIP which you previously set aside for the Kubernetes
-  const VmwareAdminClusterLoadBalancerVipConfig({
-    this.addonsVip,
-    required this.controlPlaneVip,
-  });
-
+  required final pulumi.Input<String> controlPlaneVip,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonsVip': ?addonsVip,
@@ -26,10 +19,16 @@ class VmwareAdminClusterLoadBalancerVipConfig {
     };
   }
 
-  factory VmwareAdminClusterLoadBalancerVipConfig.fromMap(Map<String, dynamic> map) {
-    return VmwareAdminClusterLoadBalancerVipConfig(
-      addonsVip: (() { final guardedValue = map['addonsVip']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      controlPlaneVip: pulumi.Input.fromValue(map['controlPlaneVip'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonsVip: pulumi.decodeOptionalInput(
+        map['addonsVip'],
+        pulumi.decodeString,
+      ),
+      controlPlaneVip: pulumi.decodeInput(
+        map['controlPlaneVip'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,6 @@
 name: pulumi
 description: Pulumi core SDK for Dart infrastructure as code programs.
-version: 3.1.1
+version: 3.2.0
 license: MIT
 homepage: https://www.pulumi.com
 repository: https://github.com/kingwill101/pulumi-dart/tree/master/packages/pulumi-dart
@@ -13,7 +13,7 @@ topics:
   - devops
 resolution: workspace
 environment:
-  sdk: ">=3.11.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 
 # Add regular dependencies here.
 dependencies:

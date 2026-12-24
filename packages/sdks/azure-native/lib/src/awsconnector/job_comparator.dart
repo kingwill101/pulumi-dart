@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum JobComparator implements pulumi.PulumiEnum<String> {
+enum JobComparator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cONTAINS("CONTAINS"),
   eQ("EQ"),
   gT("GT"),
@@ -11,16 +12,15 @@ enum JobComparator implements pulumi.PulumiEnum<String> {
   nE("NE"),
   sTARTSWITH("STARTS_WITH");
 
-  const JobComparator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobComparator fromValue(String value) {
-    for (final item in JobComparator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobComparator value: $value');
-  }
+  static JobComparator fromValue(String value) => switch (value) {
+    "CONTAINS" => .cONTAINS,
+    "EQ" => .eQ,
+    "GT" => .gT,
+    "GTE" => .gTE,
+    "LT" => .lT,
+    "LTE" => .lTE,
+    "NE" => .nE,
+    "STARTS_WITH" => .sTARTSWITH,
+    _ => throw ArgumentError('Unknown JobComparator value: $value'),
+  };
 }

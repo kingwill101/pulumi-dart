@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotGuardrailModelSafetySafetySetting {
+class const AppVersionSnapshotGuardrailModelSafetySafetySetting({
   /// (Output)
   /// The harm category.
   /// Possible values:
@@ -10,7 +10,8 @@ class AppVersionSnapshotGuardrailModelSafetySafetySetting {
   /// HARM_CATEGORY_DANGEROUS_CONTENT
   /// HARM_CATEGORY_HARASSMENT
   /// HARM_CATEGORY_SEXUALLY_EXPLICIT
-  final pulumi.Input<String?>? category;
+  final pulumi.Input<String?>? category,
+
   /// (Output)
   /// The harm block threshold.
   /// Possible values:
@@ -19,27 +20,22 @@ class AppVersionSnapshotGuardrailModelSafetySafetySetting {
   /// BLOCK_ONLY_HIGH
   /// BLOCK_NONE
   /// OFF
-  final pulumi.Input<String?>? threshold;
-
-  /// Creates a new [AppVersionSnapshotGuardrailModelSafetySafetySetting].
-  /// [category] (Output)
-  /// [threshold] (Output)
-  const AppVersionSnapshotGuardrailModelSafetySafetySetting({
-    this.category,
-    this.threshold,
-  });
-
+  final pulumi.Input<String?>? threshold,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'category': ?category,
-      'threshold': ?threshold,
-    };
+    return <String, dynamic>{'category': ?category, 'threshold': ?threshold};
   }
 
-  factory AppVersionSnapshotGuardrailModelSafetySafetySetting.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotGuardrailModelSafetySafetySetting(
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      threshold: (() { final guardedValue = map['threshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeOptionalInput(
+        map['category'],
+        pulumi.decodeString,
+      ),
+      threshold: pulumi.decodeOptionalInput(
+        map['threshold'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

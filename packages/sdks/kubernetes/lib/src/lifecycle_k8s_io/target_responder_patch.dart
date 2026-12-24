@@ -3,17 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TargetResponder allows you to specify the responder reacting to the Eviction. Responders should observe and communicate through the Eviction API (see .state) to help with the graceful eviction of a target (e.g. termination of a pod).
-class TargetResponderPatch {
+class const TargetResponderPatch({
   /// name allows you to identify the responder reacting to the Eviction.
   ///
   /// It must be a valid domain-prefixed key (such as "acme.io/foo"). This field must be unique for each responder. This field is required.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// priority for this responder. Higher priorities are selected first by the evictionrequest-controller. If there are responders with the same priority, the responder whose domain name comes first in the alphabetical higher domain order, will be picked. This means that the top domain labels are compared alphabetically first, followed by the lower domain labels. The key is compared last.
   ///
   /// The responder that is the managing controller of the pod should set the value of this field to 10000 to allow both for preemption or fallback registration by other responders.
   ///
   /// The minimum value is 0 and the maximum value is 100000. The interval 0-999 is reserved for responders with *.k8s.io suffix. This field is required and immutable.
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// state specifies a state that is assigned by the evictionrequest-controller. Responders should observe this state in order to navigate their lifecycle. - Inactive means that the responder should not yet process this eviction request. - Active means that the responder is either running or expected to start soon.
   /// Also, startTime has been set in the ResponderStatus by the evictionrequest-controller.
   ///
@@ -31,18 +33,8 @@ class TargetResponderPatch {
   /// in ResponderStatus.
   ///
   /// Please refer to the ResponderStatus in .status.responders for more details on each responder.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [TargetResponderPatch].
-  /// [name] name allows you to identify the responder reacting to the Eviction.
-  /// [priority] priority for this responder. Higher priorities are selected first by the evictionrequest-controller. If there are responders with the same priority, the responder whose domain name comes first in the alphabetical higher domain order, will be picked. This means that the top domain labels are compared alphabetically first, followed by the lower domain labels. The key is compared last.
-  /// [state] state specifies a state that is assigned by the evictionrequest-controller. Responders should observe this state in order to navigate their lifecycle. - Inactive means that the responder should not yet process this eviction request. - Active means that the responder is either running or expected to start soon.
-  const TargetResponderPatch({
-    this.name,
-    this.priority,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -51,11 +43,11 @@ class TargetResponderPatch {
     };
   }
 
-  factory TargetResponderPatch.fromMap(Map<String, dynamic> map) {
-    return TargetResponderPatch(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

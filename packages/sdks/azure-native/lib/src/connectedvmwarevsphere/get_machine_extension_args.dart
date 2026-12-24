@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMachineExtension.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_machine_extension_args_doc}
-class GetMachineExtensionArgs {
+class const GetMachineExtensionArgs({
   /// The name of the machine extension.
-  final pulumi.Input<String> extensionName;
+  required final pulumi.Input<String> extensionName,
+
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the machine containing the extension.
-  final pulumi.Input<String> virtualMachineName;
-
-  /// Creates a new [GetMachineExtensionArgs].
-  /// [extensionName] The name of the machine extension.
-  /// [resourceGroupName] The Resource Group Name.
-  /// [virtualMachineName] The name of the machine containing the extension.
-  const GetMachineExtensionArgs({
-    required this.extensionName,
-    required this.resourceGroupName,
-    required this.virtualMachineName,
-  });
-
+  required final pulumi.Input<String> virtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extensionName': extensionName,
@@ -32,11 +24,20 @@ class GetMachineExtensionArgs {
     };
   }
 
-  factory GetMachineExtensionArgs.fromMap(Map<String, dynamic> map) {
-    return GetMachineExtensionArgs(
-      extensionName: pulumi.Input.fromValue(map['extensionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualMachineName: pulumi.Input.fromValue(map['virtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extensionName: pulumi.decodeInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualMachineName: pulumi.decodeInput(
+        map['virtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

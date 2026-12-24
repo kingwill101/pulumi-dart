@@ -1,69 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location.dart';
 
 /// {@template pulumi_deviceregistry_discovered_asset_endpoint_profile_args_doc}
 /// The set of arguments for DiscoveredAssetEndpointProfile.
 /// {@endtemplate}
 /// {@macro pulumi_deviceregistry_discovered_asset_endpoint_profile_args_doc}
-class DiscoveredAssetEndpointProfileArgs {
+class const DiscoveredAssetEndpointProfileArgs({
   /// Stringified JSON that contains connectivity type specific further configuration (e.g. OPC UA, Modbus, ONVIF).
-  final pulumi.Input<String?>? additionalConfiguration;
+  final pulumi.Input<String?>? additionalConfiguration,
+
   /// Discovered Asset Endpoint Profile name parameter.
-  final pulumi.Input<String?>? discoveredAssetEndpointProfileName;
+  final pulumi.Input<String?>? discoveredAssetEndpointProfileName,
+
   /// Identifier used to detect changes in the asset endpoint profile.
-  final pulumi.Input<String> discoveryId;
+  required final pulumi.Input<String> discoveryId,
+
   /// Defines the configuration for the connector type that is being used with the endpoint profile.
-  final pulumi.Input<String> endpointProfileType;
+  required final pulumi.Input<String> endpointProfileType,
+
   /// The extended location.
-  final pulumi.Input<ExtendedLocation> extendedLocation;
+  required final pulumi.Input<ExtendedLocation> extendedLocation,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// List of supported authentication methods supported by the target server.
-  final pulumi.Input<List<dynamic>?>? supportedAuthenticationMethods;
+  final pulumi.Input<List<dynamic>?>? supportedAuthenticationMethods,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The local valid URI specifying the network address/DNS name of a southbound device. The scheme part of the targetAddress URI specifies the type of the device. The additionalConfiguration field holds further connector type specific configuration.
-  final pulumi.Input<String> targetAddress;
+  required final pulumi.Input<String> targetAddress,
+
   /// An integer that is incremented each time the resource is modified.
-  final pulumi.Input<double> version;
-
-  /// Creates a new [DiscoveredAssetEndpointProfileArgs].
-  /// [additionalConfiguration] Stringified JSON that contains connectivity type specific further configuration (e.g. OPC UA, Modbus, ONVIF).
-  /// [discoveredAssetEndpointProfileName] Discovered Asset Endpoint Profile name parameter.
-  /// [discoveryId] Identifier used to detect changes in the asset endpoint profile.
-  /// [endpointProfileType] Defines the configuration for the connector type that is being used with the endpoint profile.
-  /// [extendedLocation] The extended location.
-  /// [location] The geo-location where the resource lives
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [supportedAuthenticationMethods] List of supported authentication methods supported by the target server.
-  /// [tags] Resource tags.
-  /// [targetAddress] The local valid URI specifying the network address/DNS name of a southbound device. The scheme part of the targetAddress URI specifies the type of the device. The additionalConfiguration field holds further connector type specific configuration.
-  /// [version] An integer that is incremented each time the resource is modified.
-  const DiscoveredAssetEndpointProfileArgs({
-    this.additionalConfiguration,
-    this.discoveredAssetEndpointProfileName,
-    required this.discoveryId,
-    required this.endpointProfileType,
-    required this.extendedLocation,
-    this.location,
-    required this.resourceGroupName,
-    this.supportedAuthenticationMethods,
-    this.tags,
-    required this.targetAddress,
-    required this.version,
-  });
-
+  required final pulumi.Input<double> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalConfiguration': ?additionalConfiguration,
       'discoveredAssetEndpointProfileName': ?discoveredAssetEndpointProfileName,
       'discoveryId': discoveryId,
       'endpointProfileType': endpointProfileType,
-      'extendedLocation': pulumi.Input.mapInputValue<ExtendedLocation, Map<String, dynamic>>(extendedLocation, (value) => value.toMap()),
+      'extendedLocation':
+          pulumi.Input.mapInputValue<ExtendedLocation, Map<String, dynamic>>(
+            extendedLocation,
+            (value) => value.toMap(),
+          ),
       'location': ?location,
       'resourceGroupName': resourceGroupName,
       'supportedAuthenticationMethods': ?supportedAuthenticationMethods,
@@ -73,19 +62,46 @@ class DiscoveredAssetEndpointProfileArgs {
     };
   }
 
-  factory DiscoveredAssetEndpointProfileArgs.fromMap(Map<String, dynamic> map) {
-    return DiscoveredAssetEndpointProfileArgs(
-      additionalConfiguration: (() { final guardedValue = map['additionalConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      discoveredAssetEndpointProfileName: (() { final guardedValue = map['discoveredAssetEndpointProfileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      discoveryId: pulumi.Input.fromValue(map['discoveryId'] as String),
-      endpointProfileType: pulumi.Input.fromValue(map['endpointProfileType'] as String),
-      extendedLocation: pulumi.Input.fromValue(ExtendedLocation.fromMap((map['extendedLocation']! as Map).cast<String, dynamic>())),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      supportedAuthenticationMethods: (() { final guardedValue = map['supportedAuthenticationMethods']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetAddress: pulumi.Input.fromValue(map['targetAddress'] as String),
-      version: pulumi.Input.fromValue((map['version'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalConfiguration: pulumi.decodeOptionalInput(
+        map['additionalConfiguration'],
+        pulumi.decodeString,
+      ),
+      discoveredAssetEndpointProfileName: pulumi.decodeOptionalInput(
+        map['discoveredAssetEndpointProfileName'],
+        pulumi.decodeString,
+      ),
+      discoveryId: pulumi.decodeInput(map['discoveryId'], pulumi.decodeString),
+      endpointProfileType: pulumi.decodeInput(
+        map['endpointProfileType'],
+        pulumi.decodeString,
+      ),
+      extendedLocation: pulumi.decodeObjectInput(
+        map['extendedLocation'],
+        ExtendedLocation.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      supportedAuthenticationMethods: pulumi.decodeOptionalInput(
+        map['supportedAuthenticationMethods'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetAddress: pulumi.decodeInput(
+        map['targetAddress'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeNumber),
     );
   }
 }

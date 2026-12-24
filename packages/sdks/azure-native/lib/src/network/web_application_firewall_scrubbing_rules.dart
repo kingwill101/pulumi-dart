@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Allow certain variables to be scrubbed on WAF logs
-class WebApplicationFirewallScrubbingRules {
+class const WebApplicationFirewallScrubbingRules({
   /// The variable to be scrubbed from the logs.
-  final pulumi.Input<dynamic> matchVariable;
+  required final pulumi.Input<dynamic> matchVariable,
+
   /// When matchVariable is a collection, operator used to specify which elements in the collection this rule applies to.
-  final pulumi.Input<String?>? selector;
+  final pulumi.Input<String?>? selector,
+
   /// When matchVariable is a collection, operate on the selector to specify which elements in the collection this rule applies to.
-  final pulumi.Input<dynamic> selectorMatchOperator;
+  required final pulumi.Input<dynamic> selectorMatchOperator,
+
   /// Defines the state of log scrubbing rule. Default value is Enabled.
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [WebApplicationFirewallScrubbingRules].
-  /// [matchVariable] The variable to be scrubbed from the logs.
-  /// [selector] When matchVariable is a collection, operator used to specify which elements in the collection this rule applies to.
-  /// [selectorMatchOperator] When matchVariable is a collection, operate on the selector to specify which elements in the collection this rule applies to.
-  /// [state] Defines the state of log scrubbing rule. Default value is Enabled.
-  const WebApplicationFirewallScrubbingRules({
-    required this.matchVariable,
-    this.selector,
-    required this.selectorMatchOperator,
-    this.state,
-  });
-
+  final pulumi.Input<dynamic>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchVariable': matchVariable,
@@ -34,12 +25,18 @@ class WebApplicationFirewallScrubbingRules {
     };
   }
 
-  factory WebApplicationFirewallScrubbingRules.fromMap(Map<String, dynamic> map) {
-    return WebApplicationFirewallScrubbingRules(
-      matchVariable: pulumi.Input.fromValue(map['matchVariable']),
-      selector: (() { final guardedValue = map['selector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      selectorMatchOperator: pulumi.Input.fromValue(map['selectorMatchOperator']),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchVariable: pulumi.decodeInput(map['matchVariable'], (value) => value),
+      selector: pulumi.decodeOptionalInput(
+        map['selector'],
+        pulumi.decodeString,
+      ),
+      selectorMatchOperator: pulumi.decodeInput(
+        map['selectorMatchOperator'],
+        (value) => value,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

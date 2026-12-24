@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZoneVmExtensionPolicyInstanceSelectorLabelSelector {
+class const ZoneVmExtensionPolicyInstanceSelectorLabelSelector({
   /// A map of key-value pairs representing VM labels.
-  final pulumi.Input<Map<String, String>?>? inclusionLabels;
-
-  /// Creates a new [ZoneVmExtensionPolicyInstanceSelectorLabelSelector].
-  /// [inclusionLabels] A map of key-value pairs representing VM labels.
-  const ZoneVmExtensionPolicyInstanceSelectorLabelSelector({
-    this.inclusionLabels,
-  });
-
+  final pulumi.Input<Map<String, String>?>? inclusionLabels,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inclusionLabels': ?inclusionLabels,
-    };
+    return <String, dynamic>{'inclusionLabels': ?inclusionLabels};
   }
 
-  factory ZoneVmExtensionPolicyInstanceSelectorLabelSelector.fromMap(Map<String, dynamic> map) {
-    return ZoneVmExtensionPolicyInstanceSelectorLabelSelector(
-      inclusionLabels: (() { final guardedValue = map['inclusionLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inclusionLabels: pulumi.decodeOptionalInput(
+        map['inclusionLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

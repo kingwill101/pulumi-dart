@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuousParameterRange {
+class const HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuousParameterRange({
   /// Maximum value.
-  final pulumi.Input<String> maxValue;
+  required final pulumi.Input<String> maxValue,
+
   /// Minimum value.
-  final pulumi.Input<String> minValue;
+  required final pulumi.Input<String> minValue,
+
   /// Parameter name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Scaling rule for the range.
-  final pulumi.Input<String?>? scalingType;
-
-  /// Creates a new [HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuousParameterRange].
-  /// [maxValue] Maximum value.
-  /// [minValue] Minimum value.
-  /// [name] Parameter name.
-  /// [scalingType] Scaling rule for the range.
-  const HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuousParameterRange({
-    required this.maxValue,
-    required this.minValue,
-    required this.name,
-    this.scalingType,
-  });
-
+  final pulumi.Input<String?>? scalingType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxValue': maxValue,
@@ -33,12 +24,15 @@ class HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuous
     };
   }
 
-  factory HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuousParameterRange.fromMap(Map<String, dynamic> map) {
-    return HyperParameterTuningJobTrainingJobDefinitionHyperParameterRangesContinuousParameterRange(
-      maxValue: pulumi.Input.fromValue(map['maxValue'] as String),
-      minValue: pulumi.Input.fromValue(map['minValue'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      scalingType: (() { final guardedValue = map['scalingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxValue: pulumi.decodeInput(map['maxValue'], pulumi.decodeString),
+      minValue: pulumi.decodeInput(map['minValue'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      scalingType: pulumi.decodeOptionalInput(
+        map['scalingType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

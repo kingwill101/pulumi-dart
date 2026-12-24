@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpringCloudCustomizedAcceleratorGitRepositorySshAuth {
+class const SpringCloudCustomizedAcceleratorGitRepositorySshAuth({
   /// Specifies the Public SSH Key of git repository basic auth.
-  final pulumi.Input<String?>? hostKey;
+  final pulumi.Input<String?>? hostKey,
+
   /// Specifies the SSH Key algorithm of git repository basic auth.
-  final pulumi.Input<String?>? hostKeyAlgorithm;
+  final pulumi.Input<String?>? hostKeyAlgorithm,
+
   /// Specifies the Private SSH Key of git repository basic auth.
-  final pulumi.Input<String> privateKey;
-
-  /// Creates a new [SpringCloudCustomizedAcceleratorGitRepositorySshAuth].
-  /// [hostKey] Specifies the Public SSH Key of git repository basic auth.
-  /// [hostKeyAlgorithm] Specifies the SSH Key algorithm of git repository basic auth.
-  /// [privateKey] Specifies the Private SSH Key of git repository basic auth.
-  const SpringCloudCustomizedAcceleratorGitRepositorySshAuth({
-    this.hostKey,
-    this.hostKeyAlgorithm,
-    required this.privateKey,
-  });
-
+  required final pulumi.Input<String> privateKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostKey': ?hostKey,
@@ -28,11 +20,14 @@ class SpringCloudCustomizedAcceleratorGitRepositorySshAuth {
     };
   }
 
-  factory SpringCloudCustomizedAcceleratorGitRepositorySshAuth.fromMap(Map<String, dynamic> map) {
-    return SpringCloudCustomizedAcceleratorGitRepositorySshAuth(
-      hostKey: (() { final guardedValue = map['hostKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostKeyAlgorithm: (() { final guardedValue = map['hostKeyAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostKey: pulumi.decodeOptionalInput(map['hostKey'], pulumi.decodeString),
+      hostKeyAlgorithm: pulumi.decodeOptionalInput(
+        map['hostKeyAlgorithm'],
+        pulumi.decodeString,
+      ),
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
     );
   }
 }

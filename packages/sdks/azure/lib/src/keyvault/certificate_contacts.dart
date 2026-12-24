@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_contacts_args.dart';
 import 'certificate_contacts_contact.dart';
 import 'certificate_contacts_state.dart';
@@ -419,6 +420,7 @@ import 'certificate_contacts_state.dart';
 class CertificateContacts extends pulumi.CustomResource {
   /// One or more `contact` blocks as defined below.
   late final pulumi.Output<List<CertificateContactsContact>?> contacts;
+
   /// The ID of the Key Vault. Changing this forces a new resource to be created.
   late final pulumi.Output<String> keyVaultId;
 
@@ -431,12 +433,19 @@ class CertificateContacts extends pulumi.CustomResource {
     CertificateContactsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/certificateContacts:CertificateContacts',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    contacts = registerOutput<List<CertificateContactsContact>?>('contacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateContactsContact>(guardedValue, (value) => CertificateContactsContact.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:keyvault/certificateContacts:CertificateContacts',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    contacts = registerOutput<List<CertificateContactsContact>?>(
+      'contacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateContactsContact.fromMap),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
   }
 
@@ -459,12 +468,19 @@ class CertificateContacts extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/certificateContacts:CertificateContacts',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    contacts = registerOutput<List<CertificateContactsContact>?>('contacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateContactsContact>(guardedValue, (value) => CertificateContactsContact.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:keyvault/certificateContacts:CertificateContacts',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    contacts = registerOutput<List<CertificateContactsContact>?>(
+      'contacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateContactsContact.fromMap),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
   }
 
@@ -477,7 +493,14 @@ class CertificateContacts extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    contacts = registerOutput<List<CertificateContactsContact>?>('contacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateContactsContact>(guardedValue, (value) => CertificateContactsContact.fromMap((value as Map).cast<String, dynamic>())); });
+    contacts = registerOutput<List<CertificateContactsContact>?>(
+      'contacts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateContactsContact.fromMap),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
   }
 }

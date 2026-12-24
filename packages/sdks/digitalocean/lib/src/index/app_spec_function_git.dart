@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppSpecFunctionGit {
+class const AppSpecFunctionGit({
   /// The name of the branch to use.
-  final pulumi.Input<String?>? branch;
+  final pulumi.Input<String?>? branch,
+
   /// The clone URL of the repo.
-  final pulumi.Input<String?>? repoCloneUrl;
-
-  /// Creates a new [AppSpecFunctionGit].
-  /// [branch] The name of the branch to use.
-  /// [repoCloneUrl] The clone URL of the repo.
-  const AppSpecFunctionGit({
-    this.branch,
-    this.repoCloneUrl,
-  });
-
+  final pulumi.Input<String?>? repoCloneUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'branch': ?branch,
-      'repoCloneUrl': ?repoCloneUrl,
-    };
+    return <String, dynamic>{'branch': ?branch, 'repoCloneUrl': ?repoCloneUrl};
   }
 
-  factory AppSpecFunctionGit.fromMap(Map<String, dynamic> map) {
-    return AppSpecFunctionGit(
-      branch: (() { final guardedValue = map['branch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repoCloneUrl: (() { final guardedValue = map['repoCloneUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branch: pulumi.decodeOptionalInput(map['branch'], pulumi.decodeString),
+      repoCloneUrl: pulumi.decodeOptionalInput(
+        map['repoCloneUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

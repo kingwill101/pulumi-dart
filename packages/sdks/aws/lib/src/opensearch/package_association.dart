@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'package_association_args.dart';
 import 'package_association_state.dart';
 
@@ -260,10 +261,13 @@ import 'package_association_state.dart';
 class PackageAssociation extends pulumi.CustomResource {
   /// Name of the domain to associate the package with.
   late final pulumi.Output<String> domainName;
+
   /// Internal ID of the package to associate with a domain.
   late final pulumi.Output<String> packageId;
+
   /// Reference path for the package.
   late final pulumi.Output<String> referencePath;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -276,11 +280,11 @@ class PackageAssociation extends pulumi.CustomResource {
     PackageAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/packageAssociation:PackageAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:opensearch/packageAssociation:PackageAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     domainName = registerOutput<String>('domainName');
     packageId = registerOutput<String>('packageId');
     referencePath = registerOutput<String>('referencePath');
@@ -306,11 +310,11 @@ class PackageAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/packageAssociation:PackageAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearch/packageAssociation:PackageAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainName = registerOutput<String>('domainName');
     packageId = registerOutput<String>('packageId');
     referencePath = registerOutput<String>('referencePath');

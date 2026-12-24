@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
-enum FilterOperatorType implements pulumi.PulumiEnum<String> {
+enum FilterOperatorType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNumberIn("NumberIn"),
   valueNumberNotIn("NumberNotIn"),
   valueNumberLessThan("NumberLessThan"),
@@ -22,16 +23,26 @@ enum FilterOperatorType implements pulumi.PulumiEnum<String> {
   valueIsNullOrUndefined("IsNullOrUndefined"),
   valueIsNotNull("IsNotNull");
 
-  const FilterOperatorType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FilterOperatorType fromValue(String value) {
-    for (final item in FilterOperatorType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FilterOperatorType value: $value');
-  }
+  static FilterOperatorType fromValue(String value) => switch (value) {
+    "NumberIn" => .valueNumberIn,
+    "NumberNotIn" => .valueNumberNotIn,
+    "NumberLessThan" => .valueNumberLessThan,
+    "NumberGreaterThan" => .valueNumberGreaterThan,
+    "NumberLessThanOrEquals" => .valueNumberLessThanOrEquals,
+    "NumberGreaterThanOrEquals" => .valueNumberGreaterThanOrEquals,
+    "BoolEquals" => .valueBoolEquals,
+    "StringIn" => .valueStringIn,
+    "StringNotIn" => .valueStringNotIn,
+    "StringBeginsWith" => .valueStringBeginsWith,
+    "StringEndsWith" => .valueStringEndsWith,
+    "StringContains" => .valueStringContains,
+    "NumberInRange" => .valueNumberInRange,
+    "NumberNotInRange" => .valueNumberNotInRange,
+    "StringNotBeginsWith" => .valueStringNotBeginsWith,
+    "StringNotEndsWith" => .valueStringNotEndsWith,
+    "StringNotContains" => .valueStringNotContains,
+    "IsNullOrUndefined" => .valueIsNullOrUndefined,
+    "IsNotNull" => .valueIsNotNull,
+    _ => throw ArgumentError('Unknown FilterOperatorType value: $value'),
+  };
 }

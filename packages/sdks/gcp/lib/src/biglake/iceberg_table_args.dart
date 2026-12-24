@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iceberg_table_partition_spec.dart';
 import 'iceberg_table_schema.dart';
 import 'iceberg_table_sort_order.dart';
@@ -9,61 +10,46 @@ import 'iceberg_table_sort_order.dart';
 /// The set of arguments for IcebergTable.
 /// {@endtemplate}
 /// {@macro pulumi_biglake_iceberg_table_iceberg_table_args_doc}
-class IcebergTableArgs {
+class const IcebergTableArgs({
   /// The name of the IcebergCatalog.
-  final pulumi.Input<String> catalog;
+  required final pulumi.Input<String> catalog,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The location of the table.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the table.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The parent namespace of the table.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// The partition spec of the table.
   /// Structure is documented below.
-  final pulumi.Input<IcebergTablePartitionSpec?>? partitionSpec;
+  final pulumi.Input<IcebergTablePartitionSpec?>? partitionSpec,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// User-defined properties for the table.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// The schema of the table.
   /// Structure is documented below.
-  final pulumi.Input<IcebergTableSchema> schema;
+  required final pulumi.Input<IcebergTableSchema> schema,
+
   /// The sort order of the table.
   /// Structure is documented below.
-  final pulumi.Input<IcebergTableSortOrder?>? sortOrder;
-
-  /// Creates a new [IcebergTableArgs].
-  /// [catalog] The name of the IcebergCatalog.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [location] The location of the table.
-  /// [name] The name of the table.
-  /// [namespace] The parent namespace of the table.
-  /// [partitionSpec] The partition spec of the table.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [properties] User-defined properties for the table.
-  /// [schema] The schema of the table.
-  /// [sortOrder] The sort order of the table.
-  const IcebergTableArgs({
-    required this.catalog,
-    this.deletionPolicy,
-    this.location,
-    this.name,
-    required this.namespace,
-    this.partitionSpec,
-    this.project,
-    this.properties,
-    required this.schema,
-    this.sortOrder,
-  });
-
+  final pulumi.Input<IcebergTableSortOrder?>? sortOrder,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalog': catalog,
@@ -71,26 +57,56 @@ class IcebergTableArgs {
       'location': ?location,
       'name': ?name,
       'namespace': namespace,
-      'partitionSpec': ?pulumi.Input.mapOptionalInputValue<IcebergTablePartitionSpec, Map<String, dynamic>>(partitionSpec, (value) => value.toMap()),
+      'partitionSpec':
+          ?pulumi.Input.mapOptionalInputValue<
+            IcebergTablePartitionSpec,
+            Map<String, dynamic>
+          >(partitionSpec, (value) => value.toMap()),
       'project': ?project,
       'properties': ?properties,
-      'schema': pulumi.Input.mapInputValue<IcebergTableSchema, Map<String, dynamic>>(schema, (value) => value.toMap()),
-      'sortOrder': ?pulumi.Input.mapOptionalInputValue<IcebergTableSortOrder, Map<String, dynamic>>(sortOrder, (value) => value.toMap()),
+      'schema':
+          pulumi.Input.mapInputValue<IcebergTableSchema, Map<String, dynamic>>(
+            schema,
+            (value) => value.toMap(),
+          ),
+      'sortOrder':
+          ?pulumi.Input.mapOptionalInputValue<
+            IcebergTableSortOrder,
+            Map<String, dynamic>
+          >(sortOrder, (value) => value.toMap()),
     };
   }
 
-  factory IcebergTableArgs.fromMap(Map<String, dynamic> map) {
-    return IcebergTableArgs(
-      catalog: pulumi.Input.fromValue(map['catalog'] as String),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      partitionSpec: (() { final guardedValue = map['partitionSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IcebergTablePartitionSpec.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      schema: pulumi.Input.fromValue(IcebergTableSchema.fromMap((map['schema']! as Map).cast<String, dynamic>())),
-      sortOrder: (() { final guardedValue = map['sortOrder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IcebergTableSortOrder.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalog: pulumi.decodeInput(map['catalog'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      partitionSpec: pulumi.decodeOptionalObjectInput(
+        map['partitionSpec'],
+        IcebergTablePartitionSpec.fromMap,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      schema: pulumi.decodeObjectInput(
+        map['schema'],
+        IcebergTableSchema.fromMap,
+      ),
+      sortOrder: pulumi.decodeOptionalObjectInput(
+        map['sortOrder'],
+        IcebergTableSortOrder.fromMap,
+      ),
     );
   }
 }

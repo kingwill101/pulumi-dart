@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the HA software configuration.
-class HighAvailabilitySoftwareConfiguration {
+class const HighAvailabilitySoftwareConfiguration({
   /// The fencing client id.
-  final pulumi.Input<String> fencingClientId;
+  required final pulumi.Input<String> fencingClientId,
+
   /// The fencing client id secret/password. The secret should never expire. This will be used pacemaker to start/stop the cluster VMs.
-  final pulumi.Input<String> fencingClientPassword;
-
-  /// Creates a new [HighAvailabilitySoftwareConfiguration].
-  /// [fencingClientId] The fencing client id.
-  /// [fencingClientPassword] The fencing client id secret/password. The secret should never expire. This will be used pacemaker to start/stop the cluster VMs.
-  const HighAvailabilitySoftwareConfiguration({
-    required this.fencingClientId,
-    required this.fencingClientPassword,
-  });
-
+  required final pulumi.Input<String> fencingClientPassword,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fencingClientId': fencingClientId,
@@ -24,10 +17,16 @@ class HighAvailabilitySoftwareConfiguration {
     };
   }
 
-  factory HighAvailabilitySoftwareConfiguration.fromMap(Map<String, dynamic> map) {
-    return HighAvailabilitySoftwareConfiguration(
-      fencingClientId: pulumi.Input.fromValue(map['fencingClientId'] as String),
-      fencingClientPassword: pulumi.Input.fromValue(map['fencingClientPassword'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fencingClientId: pulumi.decodeInput(
+        map['fencingClientId'],
+        pulumi.decodeString,
+      ),
+      fencingClientPassword: pulumi.decodeInput(
+        map['fencingClientPassword'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

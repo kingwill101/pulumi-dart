@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_args.dart';
 import 'app_resource_spec.dart';
 import 'app_state.dart';
@@ -144,22 +145,31 @@ import 'app_state.dart';
 class App extends pulumi.CustomResource {
   /// The name of the app.
   late final pulumi.Output<String> appName;
+
   /// The type of app. Valid values are `JupyterServer`, `KernelGateway`, `RStudioServerPro`, `RSessionGateway`, `TensorBoard`, `CodeEditor`, `JupyterLab`, `DetailedProfiler`, and `Canvas`.
   late final pulumi.Output<String> appType;
+
   /// ARN of the app.
   late final pulumi.Output<String> arn;
+
   /// The domain ID.
   late final pulumi.Output<String> domainId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Instance type and the ARN of the SageMaker AI image created on the instance. See Resource Spec below.
   late final pulumi.Output<AppResourceSpec> resourceSpec;
+
   /// The name of the space. At least one of `userProfileName` or `spaceName` required.
   late final pulumi.Output<String?> spaceName;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The user profile name. At least one of `userProfileName` or `spaceName` required.
   late final pulumi.Output<String?> userProfileName;
 
@@ -167,25 +177,38 @@ class App extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [App]. {@macro pulumi_sagemaker_app_app_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  App(
-    String name, {
-    AppArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sagemaker/app:App',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  App(String name, {AppArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sagemaker/app:App',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     appName = registerOutput<String>('appName');
     appType = registerOutput<String>('appType');
     arn = registerOutput<String>('arn');
     domainId = registerOutput<String>('domainId');
     region = registerOutput<String>('region');
-    resourceSpec = registerOutput<AppResourceSpec>('resourceSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceSpec = registerOutput<AppResourceSpec>(
+      'resourceSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppResourceSpec.fromMap),
+    );
     spaceName = registerOutput<String?>('spaceName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userProfileName = registerOutput<String?>('userProfileName');
   }
 
@@ -208,20 +231,36 @@ class App extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/app:App',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/app:App',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appName = registerOutput<String>('appName');
     appType = registerOutput<String>('appType');
     arn = registerOutput<String>('arn');
     domainId = registerOutput<String>('domainId');
     region = registerOutput<String>('region');
-    resourceSpec = registerOutput<AppResourceSpec>('resourceSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceSpec = registerOutput<AppResourceSpec>(
+      'resourceSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppResourceSpec.fromMap),
+    );
     spaceName = registerOutput<String?>('spaceName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userProfileName = registerOutput<String?>('userProfileName');
   }
 
@@ -239,10 +278,26 @@ class App extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     domainId = registerOutput<String>('domainId');
     region = registerOutput<String>('region');
-    resourceSpec = registerOutput<AppResourceSpec>('resourceSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceSpec = registerOutput<AppResourceSpec>(
+      'resourceSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppResourceSpec.fromMap),
+    );
     spaceName = registerOutput<String?>('spaceName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userProfileName = registerOutput<String?>('userProfileName');
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Private Service Connect connectivity](https://cloud.google.com/vpc/docs/private-service-connect#service-attachments)
-class PrivateServiceConnectConnectivityResponse {
+class const PrivateServiceConnectConnectivityResponse({
   /// A service attachment that exposes a database, and has the following format: projects/{project}/regions/{region}/serviceAttachments/{service_attachment_name}
-  final pulumi.Input<String> serviceAttachment;
-
-  /// Creates a new [PrivateServiceConnectConnectivityResponse].
-  /// [serviceAttachment] A service attachment that exposes a database, and has the following format: projects/{project}/regions/{region}/serviceAttachments/{service_attachment_name}
-  const PrivateServiceConnectConnectivityResponse({
-    required this.serviceAttachment,
-  });
-
+  required final pulumi.Input<String> serviceAttachment,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceAttachment': serviceAttachment,
-    };
+    return <String, dynamic>{'serviceAttachment': serviceAttachment};
   }
 
-  factory PrivateServiceConnectConnectivityResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateServiceConnectConnectivityResponse(
-      serviceAttachment: pulumi.Input.fromValue(map['serviceAttachment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAttachment: pulumi.decodeInput(
+        map['serviceAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

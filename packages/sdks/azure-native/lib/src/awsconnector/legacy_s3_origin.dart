@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of LegacyS3Origin
-class LegacyS3Origin {
+class const LegacyS3Origin({
   /// Property dnsName
-  final pulumi.Input<String?>? dnsName;
+  final pulumi.Input<String?>? dnsName,
+
   /// Property originAccessIdentity
-  final pulumi.Input<String?>? originAccessIdentity;
-
-  /// Creates a new [LegacyS3Origin].
-  /// [dnsName] Property dnsName
-  /// [originAccessIdentity] Property originAccessIdentity
-  const LegacyS3Origin({
-    this.dnsName,
-    this.originAccessIdentity,
-  });
-
+  final pulumi.Input<String?>? originAccessIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsName': ?dnsName,
@@ -24,10 +17,13 @@ class LegacyS3Origin {
     };
   }
 
-  factory LegacyS3Origin.fromMap(Map<String, dynamic> map) {
-    return LegacyS3Origin(
-      dnsName: (() { final guardedValue = map['dnsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      originAccessIdentity: (() { final guardedValue = map['originAccessIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsName: pulumi.decodeOptionalInput(map['dnsName'], pulumi.decodeString),
+      originAccessIdentity: pulumi.decodeOptionalInput(
+        map['originAccessIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'diagnostic_setting_args.dart';
 import 'log_settings_response.dart';
 
@@ -230,20 +231,28 @@ import 'log_settings_response.dart';
 class DiagnosticSetting extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The resource Id for the event hub authorization rule.
   late final pulumi.Output<String?> eventHubAuthorizationRuleId;
+
   /// The name of the event hub. If none is specified, the default event hub will be selected.
   late final pulumi.Output<String?> eventHubName;
+
   /// The list of logs settings.
   late final pulumi.Output<List<LogSettingsResponse>?> logs;
+
   /// Azure resource name
   late final pulumi.Output<String> name;
+
   /// The service bus rule Id of the diagnostic setting. This is here to maintain backwards compatibility.
   late final pulumi.Output<String?> serviceBusRuleId;
+
   /// The resource ID of the storage account to which you would like to send Diagnostic Logs.
   late final pulumi.Output<String?> storageAccountId;
+
   /// Azure resource type
   late final pulumi.Output<String> type;
+
   /// The workspace ID (resource ID of a Log Analytics workspace) for a Log Analytics workspace to which you would like to send Diagnostic Logs. Example: /subscriptions/4b9e8510-67ab-4e9a-95a9-e2f1e570ea9c/resourceGroups/insights-integration/providers/Microsoft.OperationalInsights/workspaces/viruela2
   late final pulumi.Output<String?> workspaceId;
 
@@ -256,15 +265,23 @@ class DiagnosticSetting extends pulumi.CustomResource {
     DiagnosticSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:aadiam:DiagnosticSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:aadiam:DiagnosticSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    eventHubAuthorizationRuleId = registerOutput<String?>('eventHubAuthorizationRuleId');
+    eventHubAuthorizationRuleId = registerOutput<String?>(
+      'eventHubAuthorizationRuleId',
+    );
     eventHubName = registerOutput<String?>('eventHubName');
-    logs = registerOutput<List<LogSettingsResponse>?>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogSettingsResponse>(guardedValue, (value) => LogSettingsResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    logs = registerOutput<List<LogSettingsResponse>?>(
+      'logs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LogSettingsResponse.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     serviceBusRuleId = registerOutput<String?>('serviceBusRuleId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -282,10 +299,18 @@ class DiagnosticSetting extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    eventHubAuthorizationRuleId = registerOutput<String?>('eventHubAuthorizationRuleId');
+    eventHubAuthorizationRuleId = registerOutput<String?>(
+      'eventHubAuthorizationRuleId',
+    );
     eventHubName = registerOutput<String?>('eventHubName');
-    logs = registerOutput<List<LogSettingsResponse>?>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogSettingsResponse>(guardedValue, (value) => LogSettingsResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    logs = registerOutput<List<LogSettingsResponse>?>(
+      'logs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LogSettingsResponse.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     serviceBusRuleId = registerOutput<String?>('serviceBusRuleId');
     storageAccountId = registerOutput<String?>('storageAccountId');
     type = registerOutput<String>('type');

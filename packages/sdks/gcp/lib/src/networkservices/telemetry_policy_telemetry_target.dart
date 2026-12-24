@@ -2,30 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TelemetryPolicyTelemetryTarget {
+class const TelemetryPolicyTelemetryTarget({
   /// Lists references to the resources that are targeted by the policy.
   /// Types of resources supported:
   /// - `run.googleapis.com/`
   /// - `compute.googleapis.com/`
   /// - `networkservices.googleapis.com/`
   /// The format must be the full resource name of a supported resource.
-  final pulumi.Input<List<String>> resources;
-
-  /// Creates a new [TelemetryPolicyTelemetryTarget].
-  /// [resources] Lists references to the resources that are targeted by the policy.
-  const TelemetryPolicyTelemetryTarget({
-    required this.resources,
-  });
-
+  required final pulumi.Input<List<String>> resources,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resources': resources,
-    };
+    return <String, dynamic>{'resources': resources};
   }
 
-  factory TelemetryPolicyTelemetryTarget.fromMap(Map<String, dynamic> map) {
-    return TelemetryPolicyTelemetryTarget(
-      resources: pulumi.Input.fromValue((map['resources'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resources: pulumi.decodeInput(
+        map['resources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

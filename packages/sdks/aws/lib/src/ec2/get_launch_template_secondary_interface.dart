@@ -2,33 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplateSecondaryInterface {
-  final pulumi.Input<bool> deleteOnTermination;
-  final pulumi.Input<int> deviceIndex;
-  final pulumi.Input<String> interfaceType;
-  final pulumi.Input<int> networkCardIndex;
-  final pulumi.Input<int> privateIpAddressCount;
-  final pulumi.Input<List<String>> privateIpAddresses;
-  final pulumi.Input<String> secondarySubnetId;
-
-  /// Creates a new [GetLaunchTemplateSecondaryInterface].
-  /// [deleteOnTermination] Required.
-  /// [deviceIndex] Required.
-  /// [interfaceType] Required.
-  /// [networkCardIndex] Required.
-  /// [privateIpAddressCount] Required.
-  /// [privateIpAddresses] Required.
-  /// [secondarySubnetId] Required.
-  const GetLaunchTemplateSecondaryInterface({
-    required this.deleteOnTermination,
-    required this.deviceIndex,
-    required this.interfaceType,
-    required this.networkCardIndex,
-    required this.privateIpAddressCount,
-    required this.privateIpAddresses,
-    required this.secondarySubnetId,
-  });
-
+class const GetLaunchTemplateSecondaryInterface({
+  required final pulumi.Input<bool> deleteOnTermination,
+  required final pulumi.Input<int> deviceIndex,
+  required final pulumi.Input<String> interfaceType,
+  required final pulumi.Input<int> networkCardIndex,
+  required final pulumi.Input<int> privateIpAddressCount,
+  required final pulumi.Input<List<String>> privateIpAddresses,
+  required final pulumi.Input<String> secondarySubnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteOnTermination': deleteOnTermination,
@@ -41,15 +23,33 @@ class GetLaunchTemplateSecondaryInterface {
     };
   }
 
-  factory GetLaunchTemplateSecondaryInterface.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplateSecondaryInterface(
-      deleteOnTermination: pulumi.Input.fromValue(map['deleteOnTermination'] as bool),
-      deviceIndex: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['deviceIndex'])),
-      interfaceType: pulumi.Input.fromValue(map['interfaceType'] as String),
-      networkCardIndex: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['networkCardIndex'])),
-      privateIpAddressCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['privateIpAddressCount'])),
-      privateIpAddresses: pulumi.Input.fromValue((map['privateIpAddresses'] as List).cast<String>()),
-      secondarySubnetId: pulumi.Input.fromValue(map['secondarySubnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteOnTermination: pulumi.decodeInput(
+        map['deleteOnTermination'],
+        pulumi.decodeBool,
+      ),
+      deviceIndex: pulumi.decodeInput(map['deviceIndex'], pulumi.decodeInt),
+      interfaceType: pulumi.decodeInput(
+        map['interfaceType'],
+        pulumi.decodeString,
+      ),
+      networkCardIndex: pulumi.decodeInput(
+        map['networkCardIndex'],
+        pulumi.decodeInt,
+      ),
+      privateIpAddressCount: pulumi.decodeInput(
+        map['privateIpAddressCount'],
+        pulumi.decodeInt,
+      ),
+      privateIpAddresses: pulumi.decodeInput(
+        map['privateIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      secondarySubnetId: pulumi.decodeInput(
+        map['secondarySubnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

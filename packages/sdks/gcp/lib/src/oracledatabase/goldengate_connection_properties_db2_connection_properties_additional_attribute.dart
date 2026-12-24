@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionPropertiesDb2ConnectionPropertiesAdditionalAttribute {
+class const GoldengateConnectionPropertiesDb2ConnectionPropertiesAdditionalAttribute({
   /// The name of the property entry.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The value of the property entry.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GoldengateConnectionPropertiesDb2ConnectionPropertiesAdditionalAttribute].
-  /// [key] The name of the property entry.
-  /// [value] The value of the property entry.
-  const GoldengateConnectionPropertiesDb2ConnectionPropertiesAdditionalAttribute({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory GoldengateConnectionPropertiesDb2ConnectionPropertiesAdditionalAttribute.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionPropertiesDb2ConnectionPropertiesAdditionalAttribute(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Resource resources.
-class ResourceState {
+class const ResourceState({
   /// ID of the parent API resource
-  final pulumi.Input<String?>? parentId;
+  final pulumi.Input<String?>? parentId,
+
   /// Complete path for this API resource, including all parent paths.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Last path segment of this API resource.
-  final pulumi.Input<String?>? pathPart;
+  final pulumi.Input<String?>? pathPart,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated REST API
-  final pulumi.Input<dynamic>? restApi;
-
-  /// Creates a new [ResourceState].
-  /// [parentId] ID of the parent API resource
-  /// [path] Complete path for this API resource, including all parent paths.
-  /// [pathPart] Last path segment of this API resource.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApi] ID of the associated REST API
-  const ResourceState({
-    this.parentId,
-    this.path,
-    this.pathPart,
-    this.region,
-    this.restApi,
-  });
-
+  final pulumi.Input<dynamic>? restApi,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parentId': ?parentId,
@@ -39,13 +29,19 @@ class ResourceState {
     };
   }
 
-  factory ResourceState.fromMap(Map<String, dynamic> map) {
-    return ResourceState(
-      parentId: (() { final guardedValue = map['parentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pathPart: (() { final guardedValue = map['pathPart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApi: (() { final guardedValue = map['restApi']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parentId: pulumi.decodeOptionalInput(
+        map['parentId'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      pathPart: pulumi.decodeOptionalInput(
+        map['pathPart'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApi: pulumi.decodeOptionalInput(map['restApi'], (value) => value),
     );
   }
 }

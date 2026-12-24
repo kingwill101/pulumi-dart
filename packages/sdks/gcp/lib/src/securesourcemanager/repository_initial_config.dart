@@ -2,31 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryInitialConfig {
+class const RepositoryInitialConfig({
   /// Default branch name of the repository.
-  final pulumi.Input<String?>? defaultBranch;
+  final pulumi.Input<String?>? defaultBranch,
+
   /// List of gitignore template names user can choose from.
   /// Valid values can be viewed at https://cloud.google.com/secure-source-manager/docs/reference/rest/v1/projects.locations.repositories#initialconfig.
-  final pulumi.Input<List<String>?>? gitignores;
+  final pulumi.Input<List<String>?>? gitignores,
+
   /// License template name user can choose from.
   /// Valid values can be viewed at https://cloud.google.com/secure-source-manager/docs/reference/rest/v1/projects.locations.repositories#initialconfig.
-  final pulumi.Input<String?>? license;
+  final pulumi.Input<String?>? license,
+
   /// README template name.
   /// Valid values can be viewed at https://cloud.google.com/secure-source-manager/docs/reference/rest/v1/projects.locations.repositories#initialconfig.
-  final pulumi.Input<String?>? readme;
-
-  /// Creates a new [RepositoryInitialConfig].
-  /// [defaultBranch] Default branch name of the repository.
-  /// [gitignores] List of gitignore template names user can choose from.
-  /// [license] License template name user can choose from.
-  /// [readme] README template name.
-  const RepositoryInitialConfig({
-    this.defaultBranch,
-    this.gitignores,
-    this.license,
-    this.readme,
-  });
-
+  final pulumi.Input<String?>? readme,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultBranch': ?defaultBranch,
@@ -36,12 +27,18 @@ class RepositoryInitialConfig {
     };
   }
 
-  factory RepositoryInitialConfig.fromMap(Map<String, dynamic> map) {
-    return RepositoryInitialConfig(
-      defaultBranch: (() { final guardedValue = map['defaultBranch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gitignores: (() { final guardedValue = map['gitignores']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      license: (() { final guardedValue = map['license']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readme: (() { final guardedValue = map['readme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultBranch: pulumi.decodeOptionalInput(
+        map['defaultBranch'],
+        pulumi.decodeString,
+      ),
+      gitignores: pulumi.decodeOptionalInput(
+        map['gitignores'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      license: pulumi.decodeOptionalInput(map['license'], pulumi.decodeString),
+      readme: pulumi.decodeOptionalInput(map['readme'], pulumi.decodeString),
     );
   }
 }

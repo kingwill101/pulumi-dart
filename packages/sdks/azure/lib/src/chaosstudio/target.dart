@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'target_args.dart';
 import 'target_state.dart';
 
@@ -315,8 +316,10 @@ import 'target_state.dart';
 class Target extends pulumi.CustomResource {
   /// The Azure Region where the Chaos Studio Target should exist. Changing this forces a new Chaos Studio Target to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the Target Resource Id within which this Chaos Studio Target should exist. Changing this forces a new Chaos Studio Target to be created.
   late final pulumi.Output<String> targetResourceId;
+
   /// The name of the Chaos Studio Target. This has the format of [publisher]-[targetType] e.g. `Microsoft-StorageAccount`. For supported values please see this Target Type column in [this table](https://learn.microsoft.com/azure/chaos-studio/chaos-studio-fault-providers). Changing this forces a new Chaos Studio Target to be created.
   late final pulumi.Output<String> targetType;
 
@@ -324,16 +327,13 @@ class Target extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Target]. {@macro pulumi_chaosstudio_target_target_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Target(
-    String name, {
-    TargetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:chaosstudio/target:Target',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Target(String name, {TargetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:chaosstudio/target:Target',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     location = registerOutput<String>('location');
     targetResourceId = registerOutput<String>('targetResourceId');
     targetType = registerOutput<String>('targetType');
@@ -358,11 +358,11 @@ class Target extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:chaosstudio/target:Target',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:chaosstudio/target:Target',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     targetResourceId = registerOutput<String>('targetResourceId');
     targetType = registerOutput<String>('targetType');

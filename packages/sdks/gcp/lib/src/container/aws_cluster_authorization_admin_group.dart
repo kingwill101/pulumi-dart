@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AwsClusterAuthorizationAdminGroup {
+class const AwsClusterAuthorizationAdminGroup({
   /// The name of the group, e.g. `my-group@domain.com`.
-  final pulumi.Input<String> group;
-
-  /// Creates a new [AwsClusterAuthorizationAdminGroup].
-  /// [group] The name of the group, e.g. `my-group@domain.com`.
-  const AwsClusterAuthorizationAdminGroup({
-    required this.group,
-  });
-
+  required final pulumi.Input<String> group,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'group': group,
-    };
+    return <String, dynamic>{'group': group};
   }
 
-  factory AwsClusterAuthorizationAdminGroup.fromMap(Map<String, dynamic> map) {
-    return AwsClusterAuthorizationAdminGroup(
-      group: pulumi.Input.fromValue(map['group'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(group: pulumi.decodeInput(map['group'], pulumi.decodeString));
   }
 }

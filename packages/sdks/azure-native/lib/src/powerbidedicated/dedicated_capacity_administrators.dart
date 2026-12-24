@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An array of administrator user identities
-class DedicatedCapacityAdministrators {
+class const DedicatedCapacityAdministrators({
   /// An array of administrator user identities.
-  final pulumi.Input<List<String>?>? members;
-
-  /// Creates a new [DedicatedCapacityAdministrators].
-  /// [members] An array of administrator user identities.
-  const DedicatedCapacityAdministrators({
-    this.members,
-  });
-
+  final pulumi.Input<List<String>?>? members,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'members': ?members,
-    };
+    return <String, dynamic>{'members': ?members};
   }
 
-  factory DedicatedCapacityAdministrators.fromMap(Map<String, dynamic> map) {
-    return DedicatedCapacityAdministrators(
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

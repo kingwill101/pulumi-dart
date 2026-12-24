@@ -6,14 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AzureFunctionReceiver {
   /// The azure resource id of the function app.
   final pulumi.Input<String> functionAppResourceId;
+
   /// The function name in the function app.
   final pulumi.Input<String> functionName;
+
   /// The http trigger url where http request sent to.
   final pulumi.Input<String> httpTriggerUrl;
+
   /// The principal id of the managed identity. The value can be "None", "SystemAssigned"
   final pulumi.Input<String?>? managedIdentity;
+
   /// The name of the azure function receiver. Names must be unique across all receivers within an action group.
   final pulumi.Input<String> name;
+
   /// Indicates whether to use common alert schema.
   final pulumi.Input<bool?>? useCommonAlertSchema;
 
@@ -24,14 +29,15 @@ class AzureFunctionReceiver {
   /// [managedIdentity] The principal id of the managed identity. The value can be "None", "SystemAssigned"
   /// [name] The name of the azure function receiver. Names must be unique across all receivers within an action group.
   /// [useCommonAlertSchema] Indicates whether to use common alert schema.
-  AzureFunctionReceiver({
+  new({
     required this.functionAppResourceId,
     required this.functionName,
     required this.httpTriggerUrl,
     this.managedIdentity,
     required this.name,
     pulumi.Input<bool?>? useCommonAlertSchema,
-  }) : useCommonAlertSchema = useCommonAlertSchema ?? pulumi.Input.fromValue(false);
+  }) : useCommonAlertSchema =
+           useCommonAlertSchema ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -44,14 +50,29 @@ class AzureFunctionReceiver {
     };
   }
 
-  factory AzureFunctionReceiver.fromMap(Map<String, dynamic> map) {
-    return AzureFunctionReceiver(
-      functionAppResourceId: pulumi.Input.fromValue(map['functionAppResourceId'] as String),
-      functionName: pulumi.Input.fromValue(map['functionName'] as String),
-      httpTriggerUrl: pulumi.Input.fromValue(map['httpTriggerUrl'] as String),
-      managedIdentity: (() { final guardedValue = map['managedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      useCommonAlertSchema: (() { final guardedValue = map['useCommonAlertSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionAppResourceId: pulumi.decodeInput(
+        map['functionAppResourceId'],
+        pulumi.decodeString,
+      ),
+      functionName: pulumi.decodeInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      httpTriggerUrl: pulumi.decodeInput(
+        map['httpTriggerUrl'],
+        pulumi.decodeString,
+      ),
+      managedIdentity: pulumi.decodeOptionalInput(
+        map['managedIdentity'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      useCommonAlertSchema: pulumi.decodeOptionalInput(
+        map['useCommonAlertSchema'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

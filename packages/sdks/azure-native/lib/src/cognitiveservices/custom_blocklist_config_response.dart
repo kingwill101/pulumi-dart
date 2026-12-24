@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the source to which filter applies.
-class CustomBlocklistConfigResponse {
+class const CustomBlocklistConfigResponse({
   /// If blocking would occur.
-  final pulumi.Input<bool?>? blocking;
+  final pulumi.Input<bool?>? blocking,
+
   /// Name of ContentFilter.
-  final pulumi.Input<String?>? blocklistName;
+  final pulumi.Input<String?>? blocklistName,
+
   /// Content source to apply the Content Filters.
-  final pulumi.Input<String?>? source;
-
-  /// Creates a new [CustomBlocklistConfigResponse].
-  /// [blocking] If blocking would occur.
-  /// [blocklistName] Name of ContentFilter.
-  /// [source] Content source to apply the Content Filters.
-  const CustomBlocklistConfigResponse({
-    this.blocking,
-    this.blocklistName,
-    this.source,
-  });
-
+  final pulumi.Input<String?>? source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blocking': ?blocking,
@@ -29,11 +21,14 @@ class CustomBlocklistConfigResponse {
     };
   }
 
-  factory CustomBlocklistConfigResponse.fromMap(Map<String, dynamic> map) {
-    return CustomBlocklistConfigResponse(
-      blocking: (() { final guardedValue = map['blocking']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      blocklistName: (() { final guardedValue = map['blocklistName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blocking: pulumi.decodeOptionalInput(map['blocking'], pulumi.decodeBool),
+      blocklistName: pulumi.decodeOptionalInput(
+        map['blocklistName'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDelegationSettingSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_list_delegation_setting_secrets_args_doc}
-class ListDelegationSettingSecretsArgs {
+class const ListDelegationSettingSecretsArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ListDelegationSettingSecretsArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [serviceName] The name of the API Management service.
-  const ListDelegationSettingSecretsArgs({
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class ListDelegationSettingSecretsArgs {
     };
   }
 
-  factory ListDelegationSettingSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListDelegationSettingSecretsArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

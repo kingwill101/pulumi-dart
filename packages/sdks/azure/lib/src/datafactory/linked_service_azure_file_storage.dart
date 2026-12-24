@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_azure_file_storage_args.dart';
 import 'linked_service_azure_file_storage_key_vault_password.dart';
 import 'linked_service_azure_file_storage_state.dart';
@@ -262,28 +263,41 @@ class LinkedServiceAzureFileStorage extends pulumi.CustomResource {
   ///
   /// The following supported arguments are specific to Azure File Storage Linked Service:
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Linked Service.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The connection string.
   late final pulumi.Output<String> connectionString;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Linked Service.
   late final pulumi.Output<String?> description;
+
   /// The name of the file share.
   late final pulumi.Output<String?> fileShare;
+
   /// The Host name of the server.
   late final pulumi.Output<String?> host;
+
   /// The integration runtime reference to associate with the Data Factory Linked Service.
   late final pulumi.Output<String?> integrationRuntimeName;
+
   /// A `keyVaultPassword` block as defined below. Use this argument to store Azure File Storage password in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service.
-  late final pulumi.Output<LinkedServiceAzureFileStorageKeyVaultPassword?> keyVaultPassword;
+  late final pulumi.Output<LinkedServiceAzureFileStorageKeyVaultPassword?>
+  keyVaultPassword;
+
   /// Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Linked Service.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The password to log in the server.
   late final pulumi.Output<String?> password;
+
   /// The user ID to log in the server.
   late final pulumi.Output<String?> userId;
 
@@ -296,23 +310,51 @@ class LinkedServiceAzureFileStorage extends pulumi.CustomResource {
     LinkedServiceAzureFileStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceAzureFileStorage:LinkedServiceAzureFileStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['connectionString', 'password'],
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String>('connectionString', isSecret: true);
+         'azure:datafactory/linkedServiceAzureFileStorage:LinkedServiceAzureFileStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['connectionString', 'password'],
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String>(
+      'connectionString',
+      isSecret: true,
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     fileShare = registerOutput<String?>('fileShare');
     host = registerOutput<String?>('host');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultPassword = registerOutput<LinkedServiceAzureFileStorageKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureFileStorageKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultPassword =
+        registerOutput<LinkedServiceAzureFileStorageKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureFileStorageKeyVaultPassword.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     password = registerOutput<String?>('password', isSecret: true);
     userId = registerOutput<String?>('userId');
   }
@@ -336,22 +378,50 @@ class LinkedServiceAzureFileStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceAzureFileStorage:LinkedServiceAzureFileStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String>('connectionString', isSecret: true);
+         'azure:datafactory/linkedServiceAzureFileStorage:LinkedServiceAzureFileStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String>(
+      'connectionString',
+      isSecret: true,
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     fileShare = registerOutput<String?>('fileShare');
     host = registerOutput<String?>('host');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultPassword = registerOutput<LinkedServiceAzureFileStorageKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureFileStorageKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultPassword =
+        registerOutput<LinkedServiceAzureFileStorageKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureFileStorageKeyVaultPassword.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     password = registerOutput<String?>('password', isSecret: true);
     userId = registerOutput<String?>('userId');
   }
@@ -363,20 +433,48 @@ class LinkedServiceAzureFileStorage extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['connectionString', 'password'],
+        additionalSecretOutputs: const ['connectionString', 'password'],
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String>('connectionString', isSecret: true);
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String>(
+      'connectionString',
+      isSecret: true,
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     fileShare = registerOutput<String?>('fileShare');
     host = registerOutput<String?>('host');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultPassword = registerOutput<LinkedServiceAzureFileStorageKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureFileStorageKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    keyVaultPassword =
+        registerOutput<LinkedServiceAzureFileStorageKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureFileStorageKeyVaultPassword.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     password = registerOutput<String?>('password', isSecret: true);
     userId = registerOutput<String?>('userId');
   }

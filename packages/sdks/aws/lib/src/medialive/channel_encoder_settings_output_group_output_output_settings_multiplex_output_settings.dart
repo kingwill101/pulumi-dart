@@ -1,27 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_encoder_settings_output_group_output_output_settings_multiplex_output_settings_destination.dart';
 
-class ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettings {
+class const ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettings({
   /// Multiplex destination. See `destination` Block for details.
-  final pulumi.Input<ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettingsDestination> destination;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettings].
-  /// [destination] Multiplex destination. See `destination` Block for details.
-  const ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettings({
-    required this.destination,
-  });
-
+  required final pulumi.Input<
+    ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettingsDestination
+  >
+  destination,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'destination': pulumi.Input.mapInputValue<ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettingsDestination, Map<String, dynamic>>(destination, (value) => value.toMap()),
+      'destination':
+          pulumi.Input.mapInputValue<
+            ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettingsDestination,
+            Map<String, dynamic>
+          >(destination, (value) => value.toMap()),
     };
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettings(
-      destination: pulumi.Input.fromValue(ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettingsDestination.fromMap((map['destination']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeObjectInput(
+        map['destination'],
+        ChannelEncoderSettingsOutputGroupOutputOutputSettingsMultiplexOutputSettingsDestination
+            .fromMap,
+      ),
     );
   }
 }

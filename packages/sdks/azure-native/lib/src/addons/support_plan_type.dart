@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'support_plan_type_args.dart';
 
 /// The status of the Canonical support plan.
@@ -145,10 +146,13 @@ import 'support_plan_type_args.dart';
 class SupportPlanType extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the Canonical support plan, i.e. "essential", "standard" or "advanced".
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the resource.
   late final pulumi.Output<String?> provisioningState;
+
   /// Microsoft.Addons/supportProvider
   late final pulumi.Output<String> type;
 
@@ -161,11 +165,11 @@ class SupportPlanType extends pulumi.CustomResource {
     SupportPlanTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:addons:SupportPlanType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:addons:SupportPlanType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String?>('provisioningState');
@@ -182,7 +186,7 @@ class SupportPlanType extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String?>('provisioningState');
     type = registerOutput<String>('type');
   }

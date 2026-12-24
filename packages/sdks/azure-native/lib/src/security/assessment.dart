@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_args.dart';
 import 'assessment_links_response.dart';
 import 'assessment_status_response_response.dart';
@@ -196,22 +197,32 @@ import 'security_assessment_partner_data_response.dart';
 class Assessment extends pulumi.CustomResource {
   /// Additional data regarding the assessment
   late final pulumi.Output<Map<String, String>?> additionalData;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// User friendly display name of the assessment
   late final pulumi.Output<String> displayName;
+
   /// Links relevant to the assessment
   late final pulumi.Output<AssessmentLinksResponse> links;
+
   /// Describes properties of an assessment metadata.
-  late final pulumi.Output<SecurityAssessmentMetadataPropertiesResponse?> metadata;
+  late final pulumi.Output<SecurityAssessmentMetadataPropertiesResponse?>
+  metadata;
+
   /// Resource name
   late final pulumi.Output<String> name;
+
   /// Data regarding 3rd party partner integration
   late final pulumi.Output<SecurityAssessmentPartnerDataResponse?> partnersData;
+
   /// Details of the resource that was assessed
   late final pulumi.Output<dynamic> resourceDetails;
+
   /// The result of the assessment
   late final pulumi.Output<AssessmentStatusResponseResponse> status;
+
   /// Resource type
   late final pulumi.Output<String> type;
 
@@ -224,20 +235,48 @@ class Assessment extends pulumi.CustomResource {
     AssessmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:Assessment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure-native:security:Assessment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String>('displayName');
-    links = registerOutput<AssessmentLinksResponse>('links', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentLinksResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metadata = registerOutput<SecurityAssessmentMetadataPropertiesResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentMetadataPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    links = registerOutput<AssessmentLinksResponse>(
+      'links',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentLinksResponse.fromMap),
+    );
+    metadata = registerOutput<SecurityAssessmentMetadataPropertiesResponse?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityAssessmentMetadataPropertiesResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    partnersData = registerOutput<SecurityAssessmentPartnerDataResponse?>('partnersData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentPartnerDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partnersData = registerOutput<SecurityAssessmentPartnerDataResponse?>(
+      'partnersData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityAssessmentPartnerDataResponse.fromMap,
+      ),
+    );
     resourceDetails = registerOutput<dynamic>('resourceDetails');
-    status = registerOutput<AssessmentStatusResponseResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentStatusResponseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<AssessmentStatusResponseResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssessmentStatusResponseResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -250,15 +289,43 @@ class Assessment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String>('displayName');
-    links = registerOutput<AssessmentLinksResponse>('links', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentLinksResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metadata = registerOutput<SecurityAssessmentMetadataPropertiesResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentMetadataPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    partnersData = registerOutput<SecurityAssessmentPartnerDataResponse?>('partnersData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityAssessmentPartnerDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    links = registerOutput<AssessmentLinksResponse>(
+      'links',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentLinksResponse.fromMap),
+    );
+    metadata = registerOutput<SecurityAssessmentMetadataPropertiesResponse?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityAssessmentMetadataPropertiesResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    partnersData = registerOutput<SecurityAssessmentPartnerDataResponse?>(
+      'partnersData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityAssessmentPartnerDataResponse.fromMap,
+      ),
+    );
     resourceDetails = registerOutput<dynamic>('resourceDetails');
-    status = registerOutput<AssessmentStatusResponseResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentStatusResponseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<AssessmentStatusResponseResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssessmentStatusResponseResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionJobTriggerInspectJobActionPubSub {
+class const PreventionJobTriggerInspectJobActionPubSub({
   /// Cloud Pub/Sub topic to send notifications to.
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [PreventionJobTriggerInspectJobActionPubSub].
-  /// [topic] Cloud Pub/Sub topic to send notifications to.
-  const PreventionJobTriggerInspectJobActionPubSub({
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topic': topic,
-    };
+    return <String, dynamic>{'topic': topic};
   }
 
-  factory PreventionJobTriggerInspectJobActionPubSub.fromMap(Map<String, dynamic> map) {
-    return PreventionJobTriggerInspectJobActionPubSub(
-      topic: pulumi.Input.fromValue(map['topic'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(topic: pulumi.decodeInput(map['topic'], pulumi.decodeString));
   }
 }

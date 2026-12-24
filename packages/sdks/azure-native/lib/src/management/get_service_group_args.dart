@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_management_get_service_group_args_doc}
-class GetServiceGroupArgs {
+class const GetServiceGroupArgs({
   /// ServiceGroup Name.
-  final pulumi.Input<String> serviceGroupName;
-
-  /// Creates a new [GetServiceGroupArgs].
-  /// [serviceGroupName] ServiceGroup Name.
-  const GetServiceGroupArgs({
-    required this.serviceGroupName,
-  });
-
+  required final pulumi.Input<String> serviceGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceGroupName': serviceGroupName,
-    };
+    return <String, dynamic>{'serviceGroupName': serviceGroupName};
   }
 
-  factory GetServiceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceGroupArgs(
-      serviceGroupName: pulumi.Input.fromValue(map['serviceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceGroupName: pulumi.decodeInput(
+        map['serviceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

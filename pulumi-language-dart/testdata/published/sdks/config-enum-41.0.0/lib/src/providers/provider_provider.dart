@@ -20,7 +20,7 @@ class ProviderProvider extends pulumi.ProviderResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '41.0.0').merge(options),
         ) {
-    aEnum = registerOutput<MyEnum>('aEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MyEnum.fromValue(guardedValue as String); });
+    aEnum = registerOutput<MyEnum>('aEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue));
     aString = registerOutput<String>('aString');
   }
 }

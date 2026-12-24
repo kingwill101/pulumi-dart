@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'object_replication_args.dart';
 import 'object_replication_rule.dart';
 import 'object_replication_state.dart';
@@ -515,14 +516,19 @@ import 'object_replication_state.dart';
 class ObjectReplication extends pulumi.CustomResource {
   /// The ID of the Object Replication in the destination storage account.
   late final pulumi.Output<String> destinationObjectReplicationId;
+
   /// The ID of the destination storage account. Changing this forces a new Storage Object Replication to be created.
   late final pulumi.Output<String> destinationStorageAccountId;
+
   /// Whether metrics are enabled for this object replication. Defaults to `false`.
   late final pulumi.Output<bool?> metricsEnabled;
+
   /// One or more `rules` blocks as defined below.
   late final pulumi.Output<List<ObjectReplicationRule>> rules;
+
   /// The ID of the Object Replication in the source storage account.
   late final pulumi.Output<String> sourceObjectReplicationId;
+
   /// The ID of the source storage account. Changing this forces a new Storage Object Replication to be created.
   late final pulumi.Output<String> sourceStorageAccountId;
 
@@ -535,16 +541,29 @@ class ObjectReplication extends pulumi.CustomResource {
     ObjectReplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/objectReplication:ObjectReplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    destinationObjectReplicationId = registerOutput<String>('destinationObjectReplicationId');
-    destinationStorageAccountId = registerOutput<String>('destinationStorageAccountId');
+         'azure:storage/objectReplication:ObjectReplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    destinationObjectReplicationId = registerOutput<String>(
+      'destinationObjectReplicationId',
+    );
+    destinationStorageAccountId = registerOutput<String>(
+      'destinationStorageAccountId',
+    );
     metricsEnabled = registerOutput<bool?>('metricsEnabled');
-    rules = registerOutput<List<ObjectReplicationRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectReplicationRule>(guardedValue, (value) => ObjectReplicationRule.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceObjectReplicationId = registerOutput<String>('sourceObjectReplicationId');
+    rules = registerOutput<List<ObjectReplicationRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ObjectReplicationRule.fromMap),
+      ),
+    );
+    sourceObjectReplicationId = registerOutput<String>(
+      'sourceObjectReplicationId',
+    );
     sourceStorageAccountId = registerOutput<String>('sourceStorageAccountId');
   }
 
@@ -567,16 +586,29 @@ class ObjectReplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/objectReplication:ObjectReplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinationObjectReplicationId = registerOutput<String>('destinationObjectReplicationId');
-    destinationStorageAccountId = registerOutput<String>('destinationStorageAccountId');
+         'azure:storage/objectReplication:ObjectReplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinationObjectReplicationId = registerOutput<String>(
+      'destinationObjectReplicationId',
+    );
+    destinationStorageAccountId = registerOutput<String>(
+      'destinationStorageAccountId',
+    );
     metricsEnabled = registerOutput<bool?>('metricsEnabled');
-    rules = registerOutput<List<ObjectReplicationRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectReplicationRule>(guardedValue, (value) => ObjectReplicationRule.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceObjectReplicationId = registerOutput<String>('sourceObjectReplicationId');
+    rules = registerOutput<List<ObjectReplicationRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ObjectReplicationRule.fromMap),
+      ),
+    );
+    sourceObjectReplicationId = registerOutput<String>(
+      'sourceObjectReplicationId',
+    );
     sourceStorageAccountId = registerOutput<String>('sourceStorageAccountId');
   }
 
@@ -589,11 +621,24 @@ class ObjectReplication extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinationObjectReplicationId = registerOutput<String>('destinationObjectReplicationId');
-    destinationStorageAccountId = registerOutput<String>('destinationStorageAccountId');
+    destinationObjectReplicationId = registerOutput<String>(
+      'destinationObjectReplicationId',
+    );
+    destinationStorageAccountId = registerOutput<String>(
+      'destinationStorageAccountId',
+    );
     metricsEnabled = registerOutput<bool?>('metricsEnabled');
-    rules = registerOutput<List<ObjectReplicationRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectReplicationRule>(guardedValue, (value) => ObjectReplicationRule.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceObjectReplicationId = registerOutput<String>('sourceObjectReplicationId');
+    rules = registerOutput<List<ObjectReplicationRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ObjectReplicationRule.fromMap),
+      ),
+    );
+    sourceObjectReplicationId = registerOutput<String>(
+      'sourceObjectReplicationId',
+    );
     sourceStorageAccountId = registerOutput<String>('sourceStorageAccountId');
   }
 }

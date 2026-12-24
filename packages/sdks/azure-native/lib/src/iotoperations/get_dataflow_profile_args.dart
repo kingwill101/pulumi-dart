@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataflowProfile.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperations_get_dataflow_profile_args_doc}
-class GetDataflowProfileArgs {
+class const GetDataflowProfileArgs({
   /// Name of Instance dataflowProfile resource
-  final pulumi.Input<String> dataflowProfileName;
+  required final pulumi.Input<String> dataflowProfileName,
+
   /// Name of instance.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataflowProfileArgs].
-  /// [dataflowProfileName] Name of Instance dataflowProfile resource
-  /// [instanceName] Name of instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDataflowProfileArgs({
-    required this.dataflowProfileName,
-    required this.instanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataflowProfileName': dataflowProfileName,
@@ -32,11 +24,20 @@ class GetDataflowProfileArgs {
     };
   }
 
-  factory GetDataflowProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataflowProfileArgs(
-      dataflowProfileName: pulumi.Input.fromValue(map['dataflowProfileName'] as String),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataflowProfileName: pulumi.decodeInput(
+        map['dataflowProfileName'],
+        pulumi.decodeString,
+      ),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

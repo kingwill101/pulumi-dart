@@ -1,40 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_catalog_encryption_settings_data_catalog_encryption_settings.dart';
 
 /// Input properties used for looking up and filtering DataCatalogEncryptionSettings resources.
-class DataCatalogEncryptionSettingsState {
+class const DataCatalogEncryptionSettingsState({
   /// ID of the Data Catalog to set the security configuration for. If none is provided, the AWS account ID is used by default.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Security configuration to set. see `dataCatalogEncryptionSettings` Block.
-  final pulumi.Input<DataCatalogEncryptionSettingsDataCatalogEncryptionSettings?>? dataCatalogEncryptionSettings;
+  final pulumi.Input<
+    DataCatalogEncryptionSettingsDataCatalogEncryptionSettings?
+  >?
+  dataCatalogEncryptionSettings,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DataCatalogEncryptionSettingsState].
-  /// [catalogId] ID of the Data Catalog to set the security configuration for. If none is provided, the AWS account ID is used by default.
-  /// [dataCatalogEncryptionSettings] Security configuration to set. see `dataCatalogEncryptionSettings` Block.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DataCatalogEncryptionSettingsState({
-    this.catalogId,
-    this.dataCatalogEncryptionSettings,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
-      'dataCatalogEncryptionSettings': ?pulumi.Input.mapOptionalInputValue<DataCatalogEncryptionSettingsDataCatalogEncryptionSettings, Map<String, dynamic>>(dataCatalogEncryptionSettings, (value) => value.toMap()),
+      'dataCatalogEncryptionSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataCatalogEncryptionSettingsDataCatalogEncryptionSettings,
+            Map<String, dynamic>
+          >(dataCatalogEncryptionSettings, (value) => value.toMap()),
       'region': ?region,
     };
   }
 
-  factory DataCatalogEncryptionSettingsState.fromMap(Map<String, dynamic> map) {
-    return DataCatalogEncryptionSettingsState(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataCatalogEncryptionSettings: (() { final guardedValue = map['dataCatalogEncryptionSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataCatalogEncryptionSettingsDataCatalogEncryptionSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      dataCatalogEncryptionSettings: pulumi.decodeOptionalObjectInput(
+        map['dataCatalogEncryptionSettings'],
+        DataCatalogEncryptionSettingsDataCatalogEncryptionSettings.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

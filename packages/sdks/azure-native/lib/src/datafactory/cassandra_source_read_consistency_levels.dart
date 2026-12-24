@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The consistency level specifies how many Cassandra servers must respond to a read request before returning data to the client application. Cassandra checks the specified number of Cassandra servers for data to satisfy the read request. Must be one of cassandraSourceReadConsistencyLevels. The default value is 'ONE'. It is case-insensitive.
-enum CassandraSourceReadConsistencyLevels implements pulumi.PulumiEnum<String> {
+enum CassandraSourceReadConsistencyLevels(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aLL("ALL"),
   eACHQUORUM("EACH_QUORUM"),
   qUORUM("QUORUM"),
@@ -13,16 +14,20 @@ enum CassandraSourceReadConsistencyLevels implements pulumi.PulumiEnum<String> {
   sERIAL("SERIAL"),
   lOCALSERIAL("LOCAL_SERIAL");
 
-  const CassandraSourceReadConsistencyLevels(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CassandraSourceReadConsistencyLevels fromValue(String value) {
-    for (final item in CassandraSourceReadConsistencyLevels.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CassandraSourceReadConsistencyLevels value: $value');
-  }
+  static CassandraSourceReadConsistencyLevels fromValue(String value) =>
+      switch (value) {
+        "ALL" => .aLL,
+        "EACH_QUORUM" => .eACHQUORUM,
+        "QUORUM" => .qUORUM,
+        "LOCAL_QUORUM" => .lOCALQUORUM,
+        "ONE" => .oNE,
+        "TWO" => .tWO,
+        "THREE" => .tHREE,
+        "LOCAL_ONE" => .lOCALONE,
+        "SERIAL" => .sERIAL,
+        "LOCAL_SERIAL" => .lOCALSERIAL,
+        _ => throw ArgumentError(
+          'Unknown CassandraSourceReadConsistencyLevels value: $value',
+        ),
+      };
 }

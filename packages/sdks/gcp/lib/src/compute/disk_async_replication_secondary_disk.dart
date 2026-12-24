@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DiskAsyncReplicationSecondaryDisk {
+class const DiskAsyncReplicationSecondaryDisk({
   /// The secondary disk.
-  final pulumi.Input<String> disk;
+  required final pulumi.Input<String> disk,
+
   /// Output-only. Status of replication on the secondary disk.
   ///
   /// - - -
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DiskAsyncReplicationSecondaryDisk].
-  /// [disk] The secondary disk.
-  /// [state] Output-only. Status of replication on the secondary disk.
-  const DiskAsyncReplicationSecondaryDisk({
-    required this.disk,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disk': disk,
-      'state': ?state,
-    };
+    return <String, dynamic>{'disk': disk, 'state': ?state};
   }
 
-  factory DiskAsyncReplicationSecondaryDisk.fromMap(Map<String, dynamic> map) {
-    return DiskAsyncReplicationSecondaryDisk(
-      disk: pulumi.Input.fromValue(map['disk'] as String),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disk: pulumi.decodeInput(map['disk'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMagicNetworkMonitoringConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_magic_network_monitoring_configuration_get_magic_network_monitoring_configuration_args_doc}
-class GetMagicNetworkMonitoringConfigurationArgs {
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [GetMagicNetworkMonitoringConfigurationArgs].
-  /// [accountId] Optional.
-  const GetMagicNetworkMonitoringConfigurationArgs({
-    this.accountId,
-  });
-
+class const GetMagicNetworkMonitoringConfigurationArgs({
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory GetMagicNetworkMonitoringConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetMagicNetworkMonitoringConfigurationArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

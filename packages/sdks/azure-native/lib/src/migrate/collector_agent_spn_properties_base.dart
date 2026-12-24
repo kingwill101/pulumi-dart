@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Collector agent SPN details class.
-class CollectorAgentSpnPropertiesBase {
+class const CollectorAgentSpnPropertiesBase({
   /// Gets the AAD application id.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// Gets the AAD audience url.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// Gets the AAD authority endpoint.
-  final pulumi.Input<String?>? authority;
+  final pulumi.Input<String?>? authority,
+
   /// Gets the object id of the AAD application.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// Gets the tenant id of the AAD application.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [CollectorAgentSpnPropertiesBase].
-  /// [applicationId] Gets the AAD application id.
-  /// [audience] Gets the AAD audience url.
-  /// [authority] Gets the AAD authority endpoint.
-  /// [objectId] Gets the object id of the AAD application.
-  /// [tenantId] Gets the tenant id of the AAD application.
-  const CollectorAgentSpnPropertiesBase({
-    this.applicationId,
-    this.audience,
-    this.authority,
-    this.objectId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -39,13 +29,28 @@ class CollectorAgentSpnPropertiesBase {
     };
   }
 
-  factory CollectorAgentSpnPropertiesBase.fromMap(Map<String, dynamic> map) {
-    return CollectorAgentSpnPropertiesBase(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authority: (() { final guardedValue = map['authority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      authority: pulumi.decodeOptionalInput(
+        map['authority'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

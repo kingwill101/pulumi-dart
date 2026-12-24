@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Utilization metrics values for a single VM.
-class VmUtilizationMetrics {
+class const VmUtilizationMetrics({
   /// Average CPU usage, percent.
-  final pulumi.Input<int?>? cpuAveragePercent;
+  final pulumi.Input<int?>? cpuAveragePercent,
+
   /// Max CPU usage, percent.
-  final pulumi.Input<int?>? cpuMaxPercent;
+  final pulumi.Input<int?>? cpuMaxPercent,
+
   /// Average disk IO rate, in kilobytes per second.
-  final pulumi.Input<String?>? diskIoRateAverageKbps;
+  final pulumi.Input<String?>? diskIoRateAverageKbps,
+
   /// Max disk IO rate, in kilobytes per second.
-  final pulumi.Input<String?>? diskIoRateMaxKbps;
+  final pulumi.Input<String?>? diskIoRateMaxKbps,
+
   /// Average memory usage, percent.
-  final pulumi.Input<int?>? memoryAveragePercent;
+  final pulumi.Input<int?>? memoryAveragePercent,
+
   /// Max memory usage, percent.
-  final pulumi.Input<int?>? memoryMaxPercent;
+  final pulumi.Input<int?>? memoryMaxPercent,
+
   /// Average network throughput (combined transmit-rates and receive-rates), in kilobytes per second.
-  final pulumi.Input<String?>? networkThroughputAverageKbps;
+  final pulumi.Input<String?>? networkThroughputAverageKbps,
+
   /// Max network throughput (combined transmit-rates and receive-rates), in kilobytes per second.
-  final pulumi.Input<String?>? networkThroughputMaxKbps;
-
-  /// Creates a new [VmUtilizationMetrics].
-  /// [cpuAveragePercent] Average CPU usage, percent.
-  /// [cpuMaxPercent] Max CPU usage, percent.
-  /// [diskIoRateAverageKbps] Average disk IO rate, in kilobytes per second.
-  /// [diskIoRateMaxKbps] Max disk IO rate, in kilobytes per second.
-  /// [memoryAveragePercent] Average memory usage, percent.
-  /// [memoryMaxPercent] Max memory usage, percent.
-  /// [networkThroughputAverageKbps] Average network throughput (combined transmit-rates and receive-rates), in kilobytes per second.
-  /// [networkThroughputMaxKbps] Max network throughput (combined transmit-rates and receive-rates), in kilobytes per second.
-  const VmUtilizationMetrics({
-    this.cpuAveragePercent,
-    this.cpuMaxPercent,
-    this.diskIoRateAverageKbps,
-    this.diskIoRateMaxKbps,
-    this.memoryAveragePercent,
-    this.memoryMaxPercent,
-    this.networkThroughputAverageKbps,
-    this.networkThroughputMaxKbps,
-  });
-
+  final pulumi.Input<String?>? networkThroughputMaxKbps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuAveragePercent': ?cpuAveragePercent,
@@ -54,16 +41,40 @@ class VmUtilizationMetrics {
     };
   }
 
-  factory VmUtilizationMetrics.fromMap(Map<String, dynamic> map) {
-    return VmUtilizationMetrics(
-      cpuAveragePercent: (() { final guardedValue = map['cpuAveragePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      cpuMaxPercent: (() { final guardedValue = map['cpuMaxPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      diskIoRateAverageKbps: (() { final guardedValue = map['diskIoRateAverageKbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskIoRateMaxKbps: (() { final guardedValue = map['diskIoRateMaxKbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memoryAveragePercent: (() { final guardedValue = map['memoryAveragePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      memoryMaxPercent: (() { final guardedValue = map['memoryMaxPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      networkThroughputAverageKbps: (() { final guardedValue = map['networkThroughputAverageKbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkThroughputMaxKbps: (() { final guardedValue = map['networkThroughputMaxKbps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuAveragePercent: pulumi.decodeOptionalInput(
+        map['cpuAveragePercent'],
+        pulumi.decodeInt,
+      ),
+      cpuMaxPercent: pulumi.decodeOptionalInput(
+        map['cpuMaxPercent'],
+        pulumi.decodeInt,
+      ),
+      diskIoRateAverageKbps: pulumi.decodeOptionalInput(
+        map['diskIoRateAverageKbps'],
+        pulumi.decodeString,
+      ),
+      diskIoRateMaxKbps: pulumi.decodeOptionalInput(
+        map['diskIoRateMaxKbps'],
+        pulumi.decodeString,
+      ),
+      memoryAveragePercent: pulumi.decodeOptionalInput(
+        map['memoryAveragePercent'],
+        pulumi.decodeInt,
+      ),
+      memoryMaxPercent: pulumi.decodeOptionalInput(
+        map['memoryMaxPercent'],
+        pulumi.decodeInt,
+      ),
+      networkThroughputAverageKbps: pulumi.decodeOptionalInput(
+        map['networkThroughputAverageKbps'],
+        pulumi.decodeString,
+      ),
+      networkThroughputMaxKbps: pulumi.decodeOptionalInput(
+        map['networkThroughputMaxKbps'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'open_id_connect_provider_args.dart';
 import 'open_id_connect_provider_state.dart';
 
@@ -278,18 +279,25 @@ import 'open_id_connect_provider_state.dart';
 class OpenIdConnectProvider extends pulumi.CustomResource {
   /// The name of the API Management Service in which this OpenID Connect Provider should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// The Client ID used for the Client Application.
   late final pulumi.Output<String> clientId;
+
   /// The Client Secret used for the Client Application.
   late final pulumi.Output<String> clientSecret;
+
   /// A description of this OpenID Connect Provider.
   late final pulumi.Output<String?> description;
+
   /// A user-friendly name for this OpenID Connect Provider.
   late final pulumi.Output<String> displayName;
+
   /// The URI of the Metadata endpoint.
   late final pulumi.Output<String> metadataEndpoint;
+
   /// the Name of the OpenID Connect Provider which should be created within the API Management Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -302,12 +310,12 @@ class OpenIdConnectProvider extends pulumi.CustomResource {
     OpenIdConnectProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/openIdConnectProvider:OpenIdConnectProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['clientId', 'clientSecret'],
-        ) {
+         'azure:apimanagement/openIdConnectProvider:OpenIdConnectProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['clientId', 'clientSecret'],
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     clientId = registerOutput<String>('clientId', isSecret: true);
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -337,11 +345,11 @@ class OpenIdConnectProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/openIdConnectProvider:OpenIdConnectProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/openIdConnectProvider:OpenIdConnectProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     clientId = registerOutput<String>('clientId', isSecret: true);
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -359,7 +367,7 @@ class OpenIdConnectProvider extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['clientId', 'clientSecret'],
+        additionalSecretOutputs: const ['clientId', 'clientSecret'],
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
@@ -368,7 +376,7 @@ class OpenIdConnectProvider extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     metadataEndpoint = registerOutput<String>('metadataEndpoint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

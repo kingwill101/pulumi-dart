@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_single_sign_on.dart';
 import 'domain_state.dart';
@@ -1207,31 +1208,43 @@ import 'domain_timeouts.dart';
 class Domain extends pulumi.CustomResource {
   /// ARN of the Domain.
   late final pulumi.Output<String> arn;
+
   /// Description of the Domain.
   late final pulumi.Output<String?> description;
+
   /// ARN of the role used by DataZone to configure the Domain.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> domainExecutionRole;
+
   /// Version of the Domain. Valid values are `V1` and `V2`. Defaults to `V1`.
   late final pulumi.Output<String> domainVersion;
+
   /// ARN of the KMS key used to encrypt the Amazon DataZone domain, metadata and reporting data.
   late final pulumi.Output<String?> kmsKeyIdentifier;
+
   /// Name of the Domain.
   late final pulumi.Output<String> name;
+
   /// URL of the data portal for the Domain.
   late final pulumi.Output<String> portalUrl;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the root domain unit.
   late final pulumi.Output<String> rootDomainUnitId;
+
   /// ARN of the service role used by DataZone. Required when `domainVersion` is set to `V2`.
   late final pulumi.Output<String?> serviceRole;
+
   /// Single sign on options, used to [enable AWS IAM Identity Center](https://docs.aws.amazon.com/datazone/latest/userguide/enable-IAM-identity-center-for-datazone.html) for DataZone.
   late final pulumi.Output<DomainSingleSignOn?> singleSignOn;
+
   /// Whether to skip the deletion check for the Domain.
   late final pulumi.Output<bool?> skipDeletionCheck;
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<DomainTimeouts?> timeouts;
@@ -1240,16 +1253,13 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_datazone_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:datazone/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:datazone/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     domainExecutionRole = registerOutput<String>('domainExecutionRole');
@@ -1260,11 +1270,31 @@ class Domain extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     rootDomainUnitId = registerOutput<String>('rootDomainUnitId');
     serviceRole = registerOutput<String?>('serviceRole');
-    singleSignOn = registerOutput<DomainSingleSignOn?>('singleSignOn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSingleSignOn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    singleSignOn = registerOutput<DomainSingleSignOn?>(
+      'singleSignOn',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSingleSignOn.fromMap),
+    );
     skipDeletionCheck = registerOutput<bool?>('skipDeletionCheck');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DomainTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DomainTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Domain] resource's state with the given [name] and [id].
@@ -1286,11 +1316,11 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datazone/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     domainExecutionRole = registerOutput<String>('domainExecutionRole');
@@ -1301,11 +1331,31 @@ class Domain extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     rootDomainUnitId = registerOutput<String>('rootDomainUnitId');
     serviceRole = registerOutput<String?>('serviceRole');
-    singleSignOn = registerOutput<DomainSingleSignOn?>('singleSignOn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSingleSignOn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    singleSignOn = registerOutput<DomainSingleSignOn?>(
+      'singleSignOn',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSingleSignOn.fromMap),
+    );
     skipDeletionCheck = registerOutput<bool?>('skipDeletionCheck');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DomainTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DomainTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Domain] resource.
@@ -1322,15 +1372,35 @@ class Domain extends pulumi.CustomResource {
     domainExecutionRole = registerOutput<String>('domainExecutionRole');
     domainVersion = registerOutput<String>('domainVersion');
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     portalUrl = registerOutput<String>('portalUrl');
     region = registerOutput<String>('region');
     rootDomainUnitId = registerOutput<String>('rootDomainUnitId');
     serviceRole = registerOutput<String?>('serviceRole');
-    singleSignOn = registerOutput<DomainSingleSignOn?>('singleSignOn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSingleSignOn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    singleSignOn = registerOutput<DomainSingleSignOn?>(
+      'singleSignOn',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainSingleSignOn.fromMap),
+    );
     skipDeletionCheck = registerOutput<bool?>('skipDeletionCheck');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DomainTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DomainTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainTimeouts.fromMap),
+    );
   }
 }

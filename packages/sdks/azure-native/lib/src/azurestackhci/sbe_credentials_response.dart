@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// secrets used for solution builder extension (SBE) partner extensibility.
-class SbeCredentialsResponse {
+class const SbeCredentialsResponse({
   /// secret name expected for Enterprise Cloud Engine (ECE).
-  final pulumi.Input<String?>? eceSecretName;
+  final pulumi.Input<String?>? eceSecretName,
+
   /// secret URI stored in keyvault.
-  final pulumi.Input<String?>? secretLocation;
+  final pulumi.Input<String?>? secretLocation,
+
   /// secret name stored in keyvault.
-  final pulumi.Input<String?>? secretName;
-
-  /// Creates a new [SbeCredentialsResponse].
-  /// [eceSecretName] secret name expected for Enterprise Cloud Engine (ECE).
-  /// [secretLocation] secret URI stored in keyvault.
-  /// [secretName] secret name stored in keyvault.
-  const SbeCredentialsResponse({
-    this.eceSecretName,
-    this.secretLocation,
-    this.secretName,
-  });
-
+  final pulumi.Input<String?>? secretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eceSecretName': ?eceSecretName,
@@ -29,11 +21,20 @@ class SbeCredentialsResponse {
     };
   }
 
-  factory SbeCredentialsResponse.fromMap(Map<String, dynamic> map) {
-    return SbeCredentialsResponse(
-      eceSecretName: (() { final guardedValue = map['eceSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretLocation: (() { final guardedValue = map['secretLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretName: (() { final guardedValue = map['secretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eceSecretName: pulumi.decodeOptionalInput(
+        map['eceSecretName'],
+        pulumi.decodeString,
+      ),
+      secretLocation: pulumi.decodeOptionalInput(
+        map['secretLocation'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeOptionalInput(
+        map['secretName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

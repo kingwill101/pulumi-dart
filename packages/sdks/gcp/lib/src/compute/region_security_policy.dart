@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_security_policy_advanced_options_config.dart';
 import 'region_security_policy_args.dart';
 import 'region_security_policy_ddos_protection_config.dart';
@@ -1983,10 +1984,14 @@ import 'region_security_policy_user_defined_field.dart';
 class RegionSecurityPolicy extends pulumi.CustomResource {
   /// Advanced Options Config of this security policy.
   /// Structure is documented below.
-  late final pulumi.Output<RegionSecurityPolicyAdvancedOptionsConfig?> advancedOptionsConfig;
+  late final pulumi.Output<RegionSecurityPolicyAdvancedOptionsConfig?>
+  advancedOptionsConfig;
+
   /// Configuration for Google Cloud Armor DDOS Proctection Config.
   /// Structure is documented below.
-  late final pulumi.Output<RegionSecurityPolicyDdosProtectionConfig?> ddosProtectionConfig;
+  late final pulumi.Output<RegionSecurityPolicyDdosProtectionConfig?>
+  ddosProtectionConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1994,29 +1999,39 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you create the resource.
   late final pulumi.Output<String?> description;
+
   /// Fingerprint of this resource. This field is used internally during
   /// updates of this resource.
   late final pulumi.Output<String> fingerprint;
+
   /// Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply with RFC1035.
   /// Specifically, the name must be 1-63 characters long and match the regular expression a-z? which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The unique identifier for the resource. This identifier is defined by the server.
   late final pulumi.Output<String> policyId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Region in which the created Region Security Policy should reside.
   /// If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// The set of rules that belong to this policy. There must always be a default rule (rule with priority 2147483647 and match "*"). If no rules are provided when creating a security policy, a default rule with action "allow" will be added.
   /// Structure is documented below.
   late final pulumi.Output<List<RegionSecurityPolicyRule>> rules;
+
   /// Server-defined URL for the resource.
   late final pulumi.Output<String> selfLink;
+
   /// Server-defined URL for this resource with the resource id.
   late final pulumi.Output<String> selfLinkWithPolicyId;
+
   /// The type indicates the intended use of the security policy.
   /// - CLOUD_ARMOR: Cloud Armor backend security policies can be configured to filter incoming HTTP requests targeting backend services. They filter requests before they hit the origin servers.
   /// - CLOUD_ARMOR_EDGE: Cloud Armor edge security policies can be configured to filter incoming HTTP requests targeting backend services (including Cloud CDN-enabled) as well as backend buckets (Cloud Storage). They filter requests before the request is served from Google's cache.
@@ -2024,11 +2039,13 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
   /// This field can be set only at resource creation time.
   /// Possible values are: `CLOUD_ARMOR`, `CLOUD_ARMOR_EDGE`, `CLOUD_ARMOR_NETWORK`.
   late final pulumi.Output<String?> type;
+
   /// Definitions of user-defined fields for CLOUD_ARMOR_NETWORK policies.
   /// A user-defined field consists of up to 4 bytes extracted from a fixed offset in the packet, relative to the IPv4, IPv6, TCP, or UDP header, with an optional mask to select certain bits.
   /// Rules may then specify matching values for these fields.
   /// Structure is documented below.
-  late final pulumi.Output<List<RegionSecurityPolicyUserDefinedField>?> userDefinedFields;
+  late final pulumi.Output<List<RegionSecurityPolicyUserDefinedField>?>
+  userDefinedFields;
 
   /// Creates a new [RegionSecurityPolicy].
   /// [name] The Pulumi resource name.
@@ -2039,13 +2056,27 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
     RegionSecurityPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionSecurityPolicy:RegionSecurityPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    advancedOptionsConfig = registerOutput<RegionSecurityPolicyAdvancedOptionsConfig?>('advancedOptionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionSecurityPolicyAdvancedOptionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ddosProtectionConfig = registerOutput<RegionSecurityPolicyDdosProtectionConfig?>('ddosProtectionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionSecurityPolicyDdosProtectionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionSecurityPolicy:RegionSecurityPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    advancedOptionsConfig =
+        registerOutput<RegionSecurityPolicyAdvancedOptionsConfig?>(
+          'advancedOptionsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionSecurityPolicyAdvancedOptionsConfig.fromMap,
+          ),
+        );
+    ddosProtectionConfig =
+        registerOutput<RegionSecurityPolicyDdosProtectionConfig?>(
+          'ddosProtectionConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionSecurityPolicyDdosProtectionConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
@@ -2053,11 +2084,28 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
     policyId = registerOutput<String>('policyId');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<RegionSecurityPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionSecurityPolicyRule>(guardedValue, (value) => RegionSecurityPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RegionSecurityPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionSecurityPolicyRule.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     selfLinkWithPolicyId = registerOutput<String>('selfLinkWithPolicyId');
     type = registerOutput<String?>('type');
-    userDefinedFields = registerOutput<List<RegionSecurityPolicyUserDefinedField>?>('userDefinedFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionSecurityPolicyUserDefinedField>(guardedValue, (value) => RegionSecurityPolicyUserDefinedField.fromMap((value as Map).cast<String, dynamic>())); });
+    userDefinedFields =
+        registerOutput<List<RegionSecurityPolicyUserDefinedField>?>(
+          'userDefinedFields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionSecurityPolicyUserDefinedField.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [RegionSecurityPolicy] resource's state with the given [name] and [id].
@@ -2079,13 +2127,27 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionSecurityPolicy:RegionSecurityPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    advancedOptionsConfig = registerOutput<RegionSecurityPolicyAdvancedOptionsConfig?>('advancedOptionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionSecurityPolicyAdvancedOptionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ddosProtectionConfig = registerOutput<RegionSecurityPolicyDdosProtectionConfig?>('ddosProtectionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionSecurityPolicyDdosProtectionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionSecurityPolicy:RegionSecurityPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    advancedOptionsConfig =
+        registerOutput<RegionSecurityPolicyAdvancedOptionsConfig?>(
+          'advancedOptionsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionSecurityPolicyAdvancedOptionsConfig.fromMap,
+          ),
+        );
+    ddosProtectionConfig =
+        registerOutput<RegionSecurityPolicyDdosProtectionConfig?>(
+          'ddosProtectionConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionSecurityPolicyDdosProtectionConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
@@ -2093,11 +2155,28 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
     policyId = registerOutput<String>('policyId');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<RegionSecurityPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionSecurityPolicyRule>(guardedValue, (value) => RegionSecurityPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RegionSecurityPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionSecurityPolicyRule.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     selfLinkWithPolicyId = registerOutput<String>('selfLinkWithPolicyId');
     type = registerOutput<String?>('type');
-    userDefinedFields = registerOutput<List<RegionSecurityPolicyUserDefinedField>?>('userDefinedFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionSecurityPolicyUserDefinedField>(guardedValue, (value) => RegionSecurityPolicyUserDefinedField.fromMap((value as Map).cast<String, dynamic>())); });
+    userDefinedFields =
+        registerOutput<List<RegionSecurityPolicyUserDefinedField>?>(
+          'userDefinedFields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionSecurityPolicyUserDefinedField.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [RegionSecurityPolicy] resource.
@@ -2109,19 +2188,50 @@ class RegionSecurityPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    advancedOptionsConfig = registerOutput<RegionSecurityPolicyAdvancedOptionsConfig?>('advancedOptionsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionSecurityPolicyAdvancedOptionsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ddosProtectionConfig = registerOutput<RegionSecurityPolicyDdosProtectionConfig?>('ddosProtectionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionSecurityPolicyDdosProtectionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    advancedOptionsConfig =
+        registerOutput<RegionSecurityPolicyAdvancedOptionsConfig?>(
+          'advancedOptionsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionSecurityPolicyAdvancedOptionsConfig.fromMap,
+          ),
+        );
+    ddosProtectionConfig =
+        registerOutput<RegionSecurityPolicyDdosProtectionConfig?>(
+          'ddosProtectionConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionSecurityPolicyDdosProtectionConfig.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<RegionSecurityPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionSecurityPolicyRule>(guardedValue, (value) => RegionSecurityPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RegionSecurityPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegionSecurityPolicyRule.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     selfLinkWithPolicyId = registerOutput<String>('selfLinkWithPolicyId');
     type = registerOutput<String?>('type');
-    userDefinedFields = registerOutput<List<RegionSecurityPolicyUserDefinedField>?>('userDefinedFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionSecurityPolicyUserDefinedField>(guardedValue, (value) => RegionSecurityPolicyUserDefinedField.fromMap((value as Map).cast<String, dynamic>())); });
+    userDefinedFields =
+        registerOutput<List<RegionSecurityPolicyUserDefinedField>?>(
+          'userDefinedFields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionSecurityPolicyUserDefinedField.fromMap,
+            ),
+          ),
+        );
   }
 }

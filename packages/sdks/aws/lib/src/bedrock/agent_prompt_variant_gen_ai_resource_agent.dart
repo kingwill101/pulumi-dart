@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPromptVariantGenAiResourceAgent {
+class const AgentPromptVariantGenAiResourceAgent({
   /// ARN of the agent with which to use the prompt.
-  final pulumi.Input<String> agentIdentifier;
-
-  /// Creates a new [AgentPromptVariantGenAiResourceAgent].
-  /// [agentIdentifier] ARN of the agent with which to use the prompt.
-  const AgentPromptVariantGenAiResourceAgent({
-    required this.agentIdentifier,
-  });
-
+  required final pulumi.Input<String> agentIdentifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'agentIdentifier': agentIdentifier,
-    };
+    return <String, dynamic>{'agentIdentifier': agentIdentifier};
   }
 
-  factory AgentPromptVariantGenAiResourceAgent.fromMap(Map<String, dynamic> map) {
-    return AgentPromptVariantGenAiResourceAgent(
-      agentIdentifier: pulumi.Input.fromValue(map['agentIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentIdentifier: pulumi.decodeInput(
+        map['agentIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

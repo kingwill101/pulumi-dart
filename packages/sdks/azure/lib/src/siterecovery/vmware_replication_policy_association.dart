@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vmware_replication_policy_association_args.dart';
 import 'vmware_replication_policy_association_state.dart';
 
@@ -291,8 +292,10 @@ import 'vmware_replication_policy_association_state.dart';
 class VmwareReplicationPolicyAssociation extends pulumi.CustomResource {
   /// The name of the replication policy association. Changing this forces a new association to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the VMWare replication policy which to be associated. Changing this forces a new association to be created.
   late final pulumi.Output<String> policyId;
+
   /// The ID of the Recovery Service Vault to which the policy should be associated.
   /// Changing this forces a new association to be created.
   late final pulumi.Output<String> recoveryVaultId;
@@ -306,11 +309,11 @@ class VmwareReplicationPolicyAssociation extends pulumi.CustomResource {
     VmwareReplicationPolicyAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/vmwareReplicationPolicyAssociation:VmwareReplicationPolicyAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:siterecovery/vmwareReplicationPolicyAssociation:VmwareReplicationPolicyAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
@@ -335,11 +338,11 @@ class VmwareReplicationPolicyAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/vmwareReplicationPolicyAssociation:VmwareReplicationPolicyAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:siterecovery/vmwareReplicationPolicyAssociation:VmwareReplicationPolicyAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
@@ -354,7 +357,7 @@ class VmwareReplicationPolicyAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
   }

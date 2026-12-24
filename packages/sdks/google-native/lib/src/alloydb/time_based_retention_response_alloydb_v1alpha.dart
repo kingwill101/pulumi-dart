@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A time based retention policy specifies that all backups within a certain time period should be retained.
-class TimeBasedRetentionResponseAlloydbV1alpha {
+class const TimeBasedRetentionResponseAlloydbV1alpha({
   /// The retention period.
-  final pulumi.Input<String> retentionPeriod;
-
-  /// Creates a new [TimeBasedRetentionResponseAlloydbV1alpha].
-  /// [retentionPeriod] The retention period.
-  const TimeBasedRetentionResponseAlloydbV1alpha({
-    required this.retentionPeriod,
-  });
-
+  required final pulumi.Input<String> retentionPeriod,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'retentionPeriod': retentionPeriod,
-    };
+    return <String, dynamic>{'retentionPeriod': retentionPeriod};
   }
 
-  factory TimeBasedRetentionResponseAlloydbV1alpha.fromMap(Map<String, dynamic> map) {
-    return TimeBasedRetentionResponseAlloydbV1alpha(
-      retentionPeriod: pulumi.Input.fromValue(map['retentionPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retentionPeriod: pulumi.decodeInput(
+        map['retentionPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

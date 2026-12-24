@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAiFeaturestoreEntitytypeIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_vertex_get_ai_featurestore_entitytype_iam_policy_get_ai_featurestore_entitytype_iam_policy_args_doc}
-class GetAiFeaturestoreEntitytypeIamPolicyArgs {
+class const GetAiFeaturestoreEntitytypeIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> entitytype;
+  required final pulumi.Input<String> entitytype,
+
   /// The name of the Featurestore to use, in the format projects/{project}/locations/{location}/featurestores/{featurestore}. Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> featurestore;
-
-  /// Creates a new [GetAiFeaturestoreEntitytypeIamPolicyArgs].
-  /// [entitytype] Used to find the parent resource to bind the IAM policy to
-  /// [featurestore] The name of the Featurestore to use, in the format projects/{project}/locations/{location}/featurestores/{featurestore}. Used to find the parent resource to bind the IAM policy to
-  const GetAiFeaturestoreEntitytypeIamPolicyArgs({
-    required this.entitytype,
-    required this.featurestore,
-  });
-
+  required final pulumi.Input<String> featurestore,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entitytype': entitytype,
@@ -27,10 +20,13 @@ class GetAiFeaturestoreEntitytypeIamPolicyArgs {
     };
   }
 
-  factory GetAiFeaturestoreEntitytypeIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAiFeaturestoreEntitytypeIamPolicyArgs(
-      entitytype: pulumi.Input.fromValue(map['entitytype'] as String),
-      featurestore: pulumi.Input.fromValue(map['featurestore'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entitytype: pulumi.decodeInput(map['entitytype'], pulumi.decodeString),
+      featurestore: pulumi.decodeInput(
+        map['featurestore'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

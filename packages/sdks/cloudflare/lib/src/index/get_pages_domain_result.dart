@@ -1,58 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_pages_domain_validation_data.dart';
 import 'get_pages_domain_verification_data.dart';
 
 /// Result data returned by getPagesDomain.
-class GetPagesDomainResult {
+class const GetPagesDomainResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// Available values: "google", "letsEncrypt".
-  final String? certificateAuthority;
-  final String? createdOn;
-  final String? domainId;
+  final String? certificateAuthority,
+  final String? createdOn,
+  final String? domainId,
+
   /// Fully qualified domain name for the Pages project, such as `example.com`.
-  final String? domainName;
+  final String? domainName,
+
   /// Fully qualified domain name for the Pages project, such as `example.com`.
-  final String? id;
+  final String? id,
+
   /// Fully qualified domain name for the Pages project, such as `example.com`.
-  final String? name;
+  final String? name,
+
   /// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-  final String? projectName;
+  final String? projectName,
+
   /// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
-  final String? status;
-  final GetPagesDomainValidationData? validationData;
-  final GetPagesDomainVerificationData? verificationData;
-  final String? zoneTag;
-
-  /// Creates a new [GetPagesDomainResult].
-  /// [accountId] Identifier.
-  /// [certificateAuthority] Available values: "google", "letsEncrypt".
-  /// [createdOn] Optional.
-  /// [domainId] Optional.
-  /// [domainName] Fully qualified domain name for the Pages project, such as `example.com`.
-  /// [id] Fully qualified domain name for the Pages project, such as `example.com`.
-  /// [name] Fully qualified domain name for the Pages project, such as `example.com`.
-  /// [projectName] Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-  /// [status] Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
-  /// [validationData] Optional.
-  /// [verificationData] Optional.
-  /// [zoneTag] Optional.
-  const GetPagesDomainResult({
-    this.accountId,
-    this.certificateAuthority,
-    this.createdOn,
-    this.domainId,
-    this.domainName,
-    this.id,
-    this.name,
-    this.projectName,
-    this.status,
-    this.validationData,
-    this.verificationData,
-    this.zoneTag,
-  });
-
+  final String? status,
+  final GetPagesDomainValidationData? validationData,
+  final GetPagesDomainVerificationData? verificationData,
+  final String? zoneTag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -70,20 +50,32 @@ class GetPagesDomainResult {
     };
   }
 
-  factory GetPagesDomainResult.fromMap(Map<String, dynamic> map) {
-    return GetPagesDomainResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateAuthority: (() { final guardedValue = map['certificateAuthority']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainId: (() { final guardedValue = map['domainId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectName: (() { final guardedValue = map['projectName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validationData: (() { final guardedValue = map['validationData']; if (guardedValue == null) return null; return GetPagesDomainValidationData.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      verificationData: (() { final guardedValue = map['verificationData']; if (guardedValue == null) return null; return GetPagesDomainVerificationData.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      zoneTag: (() { final guardedValue = map['zoneTag']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      certificateAuthority: pulumi.decodeOptional(
+        map['certificateAuthority'],
+        pulumi.decodeString,
+      ),
+      createdOn: pulumi.decodeOptional(map['createdOn'], pulumi.decodeString),
+      domainId: pulumi.decodeOptional(map['domainId'], pulumi.decodeString),
+      domainName: pulumi.decodeOptional(map['domainName'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      projectName: pulumi.decodeOptional(
+        map['projectName'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      validationData: pulumi.decodeNullableObject(
+        map['validationData'],
+        GetPagesDomainValidationData.fromMap,
+      ),
+      verificationData: pulumi.decodeNullableObject(
+        map['verificationData'],
+        GetPagesDomainVerificationData.fromMap,
+      ),
+      zoneTag: pulumi.decodeOptional(map['zoneTag'], pulumi.decodeString),
     );
   }
 }

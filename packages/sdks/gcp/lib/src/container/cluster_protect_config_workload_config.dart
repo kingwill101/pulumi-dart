@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterProtectConfigWorkloadConfig {
+class const ClusterProtectConfigWorkloadConfig({
   /// ) Sets which mode of auditing should be used for the cluster's workloads. Accepted values are DISABLED, BASIC.
-  final pulumi.Input<String> auditMode;
-
-  /// Creates a new [ClusterProtectConfigWorkloadConfig].
-  /// [auditMode] ) Sets which mode of auditing should be used for the cluster's workloads. Accepted values are DISABLED, BASIC.
-  const ClusterProtectConfigWorkloadConfig({
-    required this.auditMode,
-  });
-
+  required final pulumi.Input<String> auditMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'auditMode': auditMode,
-    };
+    return <String, dynamic>{'auditMode': auditMode};
   }
 
-  factory ClusterProtectConfigWorkloadConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterProtectConfigWorkloadConfig(
-      auditMode: pulumi.Input.fromValue(map['auditMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auditMode: pulumi.decodeInput(map['auditMode'], pulumi.decodeString),
     );
   }
 }

@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RemoteImageBuildAuthConfig {
+class const RemoteImageBuildAuthConfig({
   /// the auth token
-  final pulumi.Input<String?>? auth;
+  final pulumi.Input<String?>? auth,
+
   /// the user emal
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// hostname of the registry
-  final pulumi.Input<String> hostName;
+  required final pulumi.Input<String> hostName,
+
   /// the identity token
-  final pulumi.Input<String?>? identityToken;
+  final pulumi.Input<String?>? identityToken,
+
   /// the registry password
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// the registry token
-  final pulumi.Input<String?>? registryToken;
+  final pulumi.Input<String?>? registryToken,
+
   /// the server address
-  final pulumi.Input<String?>? serverAddress;
+  final pulumi.Input<String?>? serverAddress,
+
   /// the registry user name
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [RemoteImageBuildAuthConfig].
-  /// [auth] the auth token
-  /// [email] the user emal
-  /// [hostName] hostname of the registry
-  /// [identityToken] the identity token
-  /// [password] the registry password
-  /// [registryToken] the registry token
-  /// [serverAddress] the server address
-  /// [userName] the registry user name
-  const RemoteImageBuildAuthConfig({
-    this.auth,
-    this.email,
-    required this.hostName,
-    this.identityToken,
-    this.password,
-    this.registryToken,
-    this.serverAddress,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auth': ?auth,
@@ -53,16 +40,31 @@ class RemoteImageBuildAuthConfig {
     };
   }
 
-  factory RemoteImageBuildAuthConfig.fromMap(Map<String, dynamic> map) {
-    return RemoteImageBuildAuthConfig(
-      auth: (() { final guardedValue = map['auth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      identityToken: (() { final guardedValue = map['identityToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryToken: (() { final guardedValue = map['registryToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverAddress: (() { final guardedValue = map['serverAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auth: pulumi.decodeOptionalInput(map['auth'], pulumi.decodeString),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      identityToken: pulumi.decodeOptionalInput(
+        map['identityToken'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      registryToken: pulumi.decodeOptionalInput(
+        map['registryToken'],
+        pulumi.decodeString,
+      ),
+      serverAddress: pulumi.decodeOptionalInput(
+        map['serverAddress'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

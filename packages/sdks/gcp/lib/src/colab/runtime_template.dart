@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'runtime_template_args.dart';
 import 'runtime_template_data_persistent_disk_spec.dart';
 import 'runtime_template_encryption_spec.dart';
@@ -937,7 +938,9 @@ import 'runtime_template_state.dart';
 class RuntimeTemplate extends pulumi.CustomResource {
   /// The configuration for the data disk of the runtime.
   /// Structure is documented below.
-  late final pulumi.Output<RuntimeTemplateDataPersistentDiskSpec> dataPersistentDiskSpec;
+  late final pulumi.Output<RuntimeTemplateDataPersistentDiskSpec>
+  dataPersistentDiskSpec;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -945,46 +948,63 @@ class RuntimeTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the Runtime Template.
   late final pulumi.Output<String?> description;
+
   /// Required. The display name of the Runtime Template.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Customer-managed encryption key spec for the notebook runtime.
   /// Structure is documented below.
   late final pulumi.Output<RuntimeTemplateEncryptionSpec?> encryptionSpec;
+
   /// EUC configuration of the NotebookRuntimeTemplate.
   /// Structure is documented below.
   late final pulumi.Output<RuntimeTemplateEucConfig> eucConfig;
+
   /// Notebook Idle Shutdown configuration for the runtime.
   /// Structure is documented below.
-  late final pulumi.Output<RuntimeTemplateIdleShutdownConfig> idleShutdownConfig;
+  late final pulumi.Output<RuntimeTemplateIdleShutdownConfig>
+  idleShutdownConfig;
+
   /// Labels to identify and group the runtime template.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// The location for the resource: https://cloud.google.com/colab/docs/locations
   late final pulumi.Output<String> location;
+
   /// 'The machine configuration of the runtime.'
   /// Structure is documented below.
   late final pulumi.Output<RuntimeTemplateMachineSpec> machineSpec;
+
   /// The resource name of the Runtime Template
   late final pulumi.Output<String> name;
+
   /// The network configuration for the runtime.
   /// Structure is documented below.
   late final pulumi.Output<RuntimeTemplateNetworkSpec> networkSpec;
+
   /// Applies the given Compute Engine tags to the runtime.
   late final pulumi.Output<List<String>?> networkTags;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Runtime Shielded VM spec.
   /// Structure is documented below.
   late final pulumi.Output<RuntimeTemplateShieldedVmConfig> shieldedVmConfig;
+
   /// The notebook software configuration of the notebook runtime.
   /// Structure is documented below.
   late final pulumi.Output<RuntimeTemplateSoftwareConfig> softwareConfig;
@@ -998,30 +1018,99 @@ class RuntimeTemplate extends pulumi.CustomResource {
     RuntimeTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:colab/runtimeTemplate:RuntimeTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    dataPersistentDiskSpec = registerOutput<RuntimeTemplateDataPersistentDiskSpec>('dataPersistentDiskSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateDataPersistentDiskSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:colab/runtimeTemplate:RuntimeTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    dataPersistentDiskSpec =
+        registerOutput<RuntimeTemplateDataPersistentDiskSpec>(
+          'dataPersistentDiskSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RuntimeTemplateDataPersistentDiskSpec.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<RuntimeTemplateEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    eucConfig = registerOutput<RuntimeTemplateEucConfig>('eucConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateEucConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    idleShutdownConfig = registerOutput<RuntimeTemplateIdleShutdownConfig>('idleShutdownConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateIdleShutdownConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<RuntimeTemplateEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateEncryptionSpec.fromMap,
+      ),
+    );
+    eucConfig = registerOutput<RuntimeTemplateEucConfig>(
+      'eucConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateEucConfig.fromMap),
+    );
+    idleShutdownConfig = registerOutput<RuntimeTemplateIdleShutdownConfig>(
+      'idleShutdownConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateIdleShutdownConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    machineSpec = registerOutput<RuntimeTemplateMachineSpec>('machineSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateMachineSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    machineSpec = registerOutput<RuntimeTemplateMachineSpec>(
+      'machineSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateMachineSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networkSpec = registerOutput<RuntimeTemplateNetworkSpec>('networkSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateNetworkSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkTags = registerOutput<List<String>?>('networkTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkSpec = registerOutput<RuntimeTemplateNetworkSpec>(
+      'networkSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateNetworkSpec.fromMap),
+    );
+    networkTags = registerOutput<List<String>?>(
+      'networkTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    shieldedVmConfig = registerOutput<RuntimeTemplateShieldedVmConfig>('shieldedVmConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateShieldedVmConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    softwareConfig = registerOutput<RuntimeTemplateSoftwareConfig>('softwareConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateSoftwareConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    shieldedVmConfig = registerOutput<RuntimeTemplateShieldedVmConfig>(
+      'shieldedVmConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateShieldedVmConfig.fromMap,
+      ),
+    );
+    softwareConfig = registerOutput<RuntimeTemplateSoftwareConfig>(
+      'softwareConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateSoftwareConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [RuntimeTemplate] resource's state with the given [name] and [id].
@@ -1043,29 +1132,98 @@ class RuntimeTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:colab/runtimeTemplate:RuntimeTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dataPersistentDiskSpec = registerOutput<RuntimeTemplateDataPersistentDiskSpec>('dataPersistentDiskSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateDataPersistentDiskSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:colab/runtimeTemplate:RuntimeTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dataPersistentDiskSpec =
+        registerOutput<RuntimeTemplateDataPersistentDiskSpec>(
+          'dataPersistentDiskSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RuntimeTemplateDataPersistentDiskSpec.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<RuntimeTemplateEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    eucConfig = registerOutput<RuntimeTemplateEucConfig>('eucConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateEucConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    idleShutdownConfig = registerOutput<RuntimeTemplateIdleShutdownConfig>('idleShutdownConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateIdleShutdownConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<RuntimeTemplateEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateEncryptionSpec.fromMap,
+      ),
+    );
+    eucConfig = registerOutput<RuntimeTemplateEucConfig>(
+      'eucConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateEucConfig.fromMap),
+    );
+    idleShutdownConfig = registerOutput<RuntimeTemplateIdleShutdownConfig>(
+      'idleShutdownConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateIdleShutdownConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    machineSpec = registerOutput<RuntimeTemplateMachineSpec>('machineSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateMachineSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    machineSpec = registerOutput<RuntimeTemplateMachineSpec>(
+      'machineSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateMachineSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networkSpec = registerOutput<RuntimeTemplateNetworkSpec>('networkSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateNetworkSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkTags = registerOutput<List<String>?>('networkTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkSpec = registerOutput<RuntimeTemplateNetworkSpec>(
+      'networkSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateNetworkSpec.fromMap),
+    );
+    networkTags = registerOutput<List<String>?>(
+      'networkTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    shieldedVmConfig = registerOutput<RuntimeTemplateShieldedVmConfig>('shieldedVmConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateShieldedVmConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    softwareConfig = registerOutput<RuntimeTemplateSoftwareConfig>('softwareConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateSoftwareConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    shieldedVmConfig = registerOutput<RuntimeTemplateShieldedVmConfig>(
+      'shieldedVmConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateShieldedVmConfig.fromMap,
+      ),
+    );
+    softwareConfig = registerOutput<RuntimeTemplateSoftwareConfig>(
+      'softwareConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateSoftwareConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RuntimeTemplate] resource.
@@ -1075,26 +1233,95 @@ class RuntimeTemplate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    dataPersistentDiskSpec = registerOutput<RuntimeTemplateDataPersistentDiskSpec>('dataPersistentDiskSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateDataPersistentDiskSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataPersistentDiskSpec =
+        registerOutput<RuntimeTemplateDataPersistentDiskSpec>(
+          'dataPersistentDiskSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RuntimeTemplateDataPersistentDiskSpec.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<RuntimeTemplateEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    eucConfig = registerOutput<RuntimeTemplateEucConfig>('eucConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateEucConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    idleShutdownConfig = registerOutput<RuntimeTemplateIdleShutdownConfig>('idleShutdownConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateIdleShutdownConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<RuntimeTemplateEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateEncryptionSpec.fromMap,
+      ),
+    );
+    eucConfig = registerOutput<RuntimeTemplateEucConfig>(
+      'eucConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateEucConfig.fromMap),
+    );
+    idleShutdownConfig = registerOutput<RuntimeTemplateIdleShutdownConfig>(
+      'idleShutdownConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateIdleShutdownConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    machineSpec = registerOutput<RuntimeTemplateMachineSpec>('machineSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateMachineSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkSpec = registerOutput<RuntimeTemplateNetworkSpec>('networkSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateNetworkSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkTags = registerOutput<List<String>?>('networkTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    machineSpec = registerOutput<RuntimeTemplateMachineSpec>(
+      'machineSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateMachineSpec.fromMap),
+    );
+    name = registerOutput<String>('name');
+    networkSpec = registerOutput<RuntimeTemplateNetworkSpec>(
+      'networkSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuntimeTemplateNetworkSpec.fromMap),
+    );
+    networkTags = registerOutput<List<String>?>(
+      'networkTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    shieldedVmConfig = registerOutput<RuntimeTemplateShieldedVmConfig>('shieldedVmConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateShieldedVmConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    softwareConfig = registerOutput<RuntimeTemplateSoftwareConfig>('softwareConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuntimeTemplateSoftwareConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    shieldedVmConfig = registerOutput<RuntimeTemplateShieldedVmConfig>(
+      'shieldedVmConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateShieldedVmConfig.fromMap,
+      ),
+    );
+    softwareConfig = registerOutput<RuntimeTemplateSoftwareConfig>(
+      'softwareConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuntimeTemplateSoftwareConfig.fromMap,
+      ),
+    );
   }
 }

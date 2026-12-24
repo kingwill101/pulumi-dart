@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listQnAMakerEndpointKey.
 /// {@endtemplate}
 /// {@macro pulumi_botservice_list_qn_amaker_endpoint_key_args_doc}
-class ListQnAMakerEndpointKeyArgs {
+class const ListQnAMakerEndpointKeyArgs({
   /// Subscription key which provides access to this API.
-  final pulumi.Input<String?>? authkey;
+  final pulumi.Input<String?>? authkey,
+
   /// the host name of the QnA Maker endpoint
-  final pulumi.Input<String?>? hostname;
-
-  /// Creates a new [ListQnAMakerEndpointKeyArgs].
-  /// [authkey] Subscription key which provides access to this API.
-  /// [hostname] the host name of the QnA Maker endpoint
-  const ListQnAMakerEndpointKeyArgs({
-    this.authkey,
-    this.hostname,
-  });
-
+  final pulumi.Input<String?>? hostname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authkey': ?authkey,
-      'hostname': ?hostname,
-    };
+    return <String, dynamic>{'authkey': ?authkey, 'hostname': ?hostname};
   }
 
-  factory ListQnAMakerEndpointKeyArgs.fromMap(Map<String, dynamic> map) {
-    return ListQnAMakerEndpointKeyArgs(
-      authkey: (() { final guardedValue = map['authkey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authkey: pulumi.decodeOptionalInput(map['authkey'], pulumi.decodeString),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

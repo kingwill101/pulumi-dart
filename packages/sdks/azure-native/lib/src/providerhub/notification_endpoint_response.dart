@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NotificationEndpointResponse {
+class const NotificationEndpointResponse({
   /// The locations.
-  final pulumi.Input<List<String>?>? locations;
+  final pulumi.Input<List<String>?>? locations,
+
   /// The notification destination.
-  final pulumi.Input<String?>? notificationDestination;
-
-  /// Creates a new [NotificationEndpointResponse].
-  /// [locations] The locations.
-  /// [notificationDestination] The notification destination.
-  const NotificationEndpointResponse({
-    this.locations,
-    this.notificationDestination,
-  });
-
+  final pulumi.Input<String?>? notificationDestination,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'locations': ?locations,
@@ -23,10 +16,16 @@ class NotificationEndpointResponse {
     };
   }
 
-  factory NotificationEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return NotificationEndpointResponse(
-      locations: (() { final guardedValue = map['locations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notificationDestination: (() { final guardedValue = map['notificationDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locations: pulumi.decodeOptionalInput(
+        map['locations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notificationDestination: pulumi.decodeOptionalInput(
+        map['notificationDestination'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

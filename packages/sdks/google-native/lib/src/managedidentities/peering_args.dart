@@ -6,31 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Peering.
 /// {@endtemplate}
 /// {@macro pulumi_managedidentities_v1_peering_args_doc}
-class PeeringArgs {
+class const PeeringArgs({
   /// The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail.
-  final pulumi.Input<String> authorizedNetwork;
+  required final pulumi.Input<String> authorizedNetwork,
+
   /// Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form: `projects/{project_id}/locations/global/domains/{domain_name}`
-  final pulumi.Input<String> domainResource;
+  required final pulumi.Input<String> domainResource,
+
   /// Optional. Resource labels to represent user-provided metadata.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Required. Peering Id, unique name to identify peering. It should follow the regex format "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$"
-  final pulumi.Input<String> peeringId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [PeeringArgs].
-  /// [authorizedNetwork] The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail.
-  /// [domainResource] Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form: `projects/{project_id}/locations/global/domains/{domain_name}`
-  /// [labels] Optional. Resource labels to represent user-provided metadata.
-  /// [peeringId] Required. Peering Id, unique name to identify peering. It should follow the regex format "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$"
-  /// [project] Optional.
-  const PeeringArgs({
-    required this.authorizedNetwork,
-    required this.domainResource,
-    this.labels,
-    required this.peeringId,
-    this.project,
-  });
-
+  required final pulumi.Input<String> peeringId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizedNetwork': authorizedNetwork,
@@ -41,13 +30,22 @@ class PeeringArgs {
     };
   }
 
-  factory PeeringArgs.fromMap(Map<String, dynamic> map) {
-    return PeeringArgs(
-      authorizedNetwork: pulumi.Input.fromValue(map['authorizedNetwork'] as String),
-      domainResource: pulumi.Input.fromValue(map['domainResource'] as String),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      peeringId: pulumi.Input.fromValue(map['peeringId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizedNetwork: pulumi.decodeInput(
+        map['authorizedNetwork'],
+        pulumi.decodeString,
+      ),
+      domainResource: pulumi.decodeInput(
+        map['domainResource'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      peeringId: pulumi.decodeInput(map['peeringId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

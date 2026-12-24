@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'insights_config_args.dart';
 import 'insights_config_artifact_config.dart';
 import 'insights_config_error.dart';
@@ -2468,15 +2469,19 @@ class InsightsConfig extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// The name of the App Hub Application.
   /// Format:
   /// projects/{project}/locations/{location}/applications/{application}
   late final pulumi.Output<String?> appHubApplication;
+
   /// The artifact configurations of the artifacts that are deployed.
   /// Structure is documented below.
   late final pulumi.Output<List<InsightsConfigArtifactConfig>?> artifactConfigs;
+
   /// [Output only] Create timestamp
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2484,43 +2489,55 @@ class InsightsConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Any errors that occurred while setting up the InsightsConfig.
   /// Each error will be in the format: `field_name: errorMessage`, e.g.
   /// GetAppHubApplication: Permission denied while getting App Hub
   /// application. Please grant permissions to the P4SA.
   /// Structure is documented below.
   late final pulumi.Output<List<InsightsConfigError>> errors;
+
   /// ID of the requesting InsightsConfig.
   late final pulumi.Output<String> insightsConfigId;
+
   /// Set of labels associated with an InsightsConfig.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The name of the InsightsConfig.
   /// Format:
   /// projects/{project}/locations/{location}/insightsConfigs/{insightsConfig}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Reconciling (https://google.aip.dev/128#reconciliation).
   /// Set to true if the current state of InsightsConfig does not match the
   /// user's intended state, and the service is actively updating the resource to
   /// reconcile them. This can happen due to user-triggered updates or
   /// system actions like failover or maintenance.
   late final pulumi.Output<bool> reconciling;
+
   /// The runtime configurations where the application is deployed.
   /// Structure is documented below.
   late final pulumi.Output<List<InsightsConfigRuntimeConfig>> runtimeConfigs;
+
   /// (Output)
   /// The state of the Runtime.
   /// Possible values:
@@ -2528,9 +2545,11 @@ class InsightsConfig extends pulumi.CustomResource {
   /// LINKED
   /// UNLINKED
   late final pulumi.Output<String> state;
+
   /// The projects to track with the InsightsConfig.
   /// Structure is documented below.
   late final pulumi.Output<InsightsConfigTargetProjects?> targetProjects;
+
   /// [Output only] Update timestamp
   late final pulumi.Output<String> updateTime;
 
@@ -2543,30 +2562,90 @@ class InsightsConfig extends pulumi.CustomResource {
     InsightsConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:developerconnect/insightsConfig:InsightsConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:developerconnect/insightsConfig:InsightsConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     appHubApplication = registerOutput<String?>('appHubApplication');
-    artifactConfigs = registerOutput<List<InsightsConfigArtifactConfig>?>('artifactConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigArtifactConfig>(guardedValue, (value) => InsightsConfigArtifactConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    artifactConfigs = registerOutput<List<InsightsConfigArtifactConfig>?>(
+      'artifactConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsConfigArtifactConfig.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<InsightsConfigError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigError>(guardedValue, (value) => InsightsConfigError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<InsightsConfigError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InsightsConfigError.fromMap),
+      ),
+    );
     insightsConfigId = registerOutput<String>('insightsConfigId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    runtimeConfigs = registerOutput<List<InsightsConfigRuntimeConfig>>('runtimeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigRuntimeConfig>(guardedValue, (value) => InsightsConfigRuntimeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeConfigs = registerOutput<List<InsightsConfigRuntimeConfig>>(
+      'runtimeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InsightsConfigRuntimeConfig.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
-    targetProjects = registerOutput<InsightsConfigTargetProjects?>('targetProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsConfigTargetProjects.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetProjects = registerOutput<InsightsConfigTargetProjects?>(
+      'targetProjects',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsConfigTargetProjects.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -2589,29 +2668,89 @@ class InsightsConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:developerconnect/insightsConfig:InsightsConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:developerconnect/insightsConfig:InsightsConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     appHubApplication = registerOutput<String?>('appHubApplication');
-    artifactConfigs = registerOutput<List<InsightsConfigArtifactConfig>?>('artifactConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigArtifactConfig>(guardedValue, (value) => InsightsConfigArtifactConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    artifactConfigs = registerOutput<List<InsightsConfigArtifactConfig>?>(
+      'artifactConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsConfigArtifactConfig.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<InsightsConfigError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigError>(guardedValue, (value) => InsightsConfigError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<InsightsConfigError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InsightsConfigError.fromMap),
+      ),
+    );
     insightsConfigId = registerOutput<String>('insightsConfigId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    runtimeConfigs = registerOutput<List<InsightsConfigRuntimeConfig>>('runtimeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigRuntimeConfig>(guardedValue, (value) => InsightsConfigRuntimeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeConfigs = registerOutput<List<InsightsConfigRuntimeConfig>>(
+      'runtimeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InsightsConfigRuntimeConfig.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
-    targetProjects = registerOutput<InsightsConfigTargetProjects?>('targetProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsConfigTargetProjects.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetProjects = registerOutput<InsightsConfigTargetProjects?>(
+      'targetProjects',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsConfigTargetProjects.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -2622,27 +2761,87 @@ class InsightsConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     appHubApplication = registerOutput<String?>('appHubApplication');
-    artifactConfigs = registerOutput<List<InsightsConfigArtifactConfig>?>('artifactConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigArtifactConfig>(guardedValue, (value) => InsightsConfigArtifactConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    artifactConfigs = registerOutput<List<InsightsConfigArtifactConfig>?>(
+      'artifactConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsConfigArtifactConfig.fromMap,
+        ),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<InsightsConfigError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigError>(guardedValue, (value) => InsightsConfigError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<InsightsConfigError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InsightsConfigError.fromMap),
+      ),
+    );
     insightsConfigId = registerOutput<String>('insightsConfigId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    runtimeConfigs = registerOutput<List<InsightsConfigRuntimeConfig>>('runtimeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InsightsConfigRuntimeConfig>(guardedValue, (value) => InsightsConfigRuntimeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeConfigs = registerOutput<List<InsightsConfigRuntimeConfig>>(
+      'runtimeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InsightsConfigRuntimeConfig.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
-    targetProjects = registerOutput<InsightsConfigTargetProjects?>('targetProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsConfigTargetProjects.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetProjects = registerOutput<InsightsConfigTargetProjects?>(
+      'targetProjects',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsConfigTargetProjects.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

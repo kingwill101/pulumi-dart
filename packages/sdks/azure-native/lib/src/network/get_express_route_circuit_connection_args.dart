@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExpressRouteCircuitConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_express_route_circuit_connection_args_doc}
-class GetExpressRouteCircuitConnectionArgs {
+class const GetExpressRouteCircuitConnectionArgs({
   /// The name of the express route circuit.
-  final pulumi.Input<String> circuitName;
+  required final pulumi.Input<String> circuitName,
+
   /// The name of the express route circuit connection.
-  final pulumi.Input<String> connectionName;
+  required final pulumi.Input<String> connectionName,
+
   /// The name of the peering.
-  final pulumi.Input<String> peeringName;
+  required final pulumi.Input<String> peeringName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExpressRouteCircuitConnectionArgs].
-  /// [circuitName] The name of the express route circuit.
-  /// [connectionName] The name of the express route circuit connection.
-  /// [peeringName] The name of the peering.
-  /// [resourceGroupName] The name of the resource group.
-  const GetExpressRouteCircuitConnectionArgs({
-    required this.circuitName,
-    required this.connectionName,
-    required this.peeringName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'circuitName': circuitName,
@@ -37,12 +28,18 @@ class GetExpressRouteCircuitConnectionArgs {
     };
   }
 
-  factory GetExpressRouteCircuitConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetExpressRouteCircuitConnectionArgs(
-      circuitName: pulumi.Input.fromValue(map['circuitName'] as String),
-      connectionName: pulumi.Input.fromValue(map['connectionName'] as String),
-      peeringName: pulumi.Input.fromValue(map['peeringName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      circuitName: pulumi.decodeInput(map['circuitName'], pulumi.decodeString),
+      connectionName: pulumi.decodeInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      peeringName: pulumi.decodeInput(map['peeringName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

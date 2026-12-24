@@ -1,46 +1,61 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_aiplatform_v1_env_var.dart';
 
 /// The spec of a Container.
-class GoogleCloudAiplatformV1ContainerSpec {
+class const GoogleCloudAiplatformV1ContainerSpec({
   /// The arguments to be passed when starting the container.
-  final pulumi.Input<List<String>?>? args;
+  final pulumi.Input<List<String>?>? args,
+
   /// The command to be invoked when the container is started. It overrides the entrypoint instruction in Dockerfile when provided.
-  final pulumi.Input<List<String>?>? command;
+  final pulumi.Input<List<String>?>? command,
+
   /// Environment variables to be passed to the container. Maximum limit is 100.
-  final pulumi.Input<List<GoogleCloudAiplatformV1EnvVar>?>? env;
+  final pulumi.Input<List<GoogleCloudAiplatformV1EnvVar>?>? env,
+
   /// The URI of a container image in the Container Registry that is to be run on each worker replica.
-  final pulumi.Input<String> imageUri;
-
-  /// Creates a new [GoogleCloudAiplatformV1ContainerSpec].
-  /// [args] The arguments to be passed when starting the container.
-  /// [command] The command to be invoked when the container is started. It overrides the entrypoint instruction in Dockerfile when provided.
-  /// [env] Environment variables to be passed to the container. Maximum limit is 100.
-  /// [imageUri] The URI of a container image in the Container Registry that is to be run on each worker replica.
-  const GoogleCloudAiplatformV1ContainerSpec({
-    this.args,
-    this.command,
-    this.env,
-    required this.imageUri,
-  });
-
+  required final pulumi.Input<String> imageUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'args': ?args,
       'command': ?command,
-      'env': ?pulumi.Input.mapOptionalInputValue<List<GoogleCloudAiplatformV1EnvVar>, List<Map<String, dynamic>>>(env, (value) => pulumi.Input.encodeList<GoogleCloudAiplatformV1EnvVar, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'env':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GoogleCloudAiplatformV1EnvVar>,
+            List<Map<String, dynamic>>
+          >(
+            env,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GoogleCloudAiplatformV1EnvVar,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'imageUri': imageUri,
     };
   }
 
-  factory GoogleCloudAiplatformV1ContainerSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1ContainerSpec(
-      args: (() { final guardedValue = map['args']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      command: (() { final guardedValue = map['command']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      env: (() { final guardedValue = map['env']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GoogleCloudAiplatformV1EnvVar>(guardedValue, (value) => GoogleCloudAiplatformV1EnvVar.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      imageUri: pulumi.Input.fromValue(map['imageUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      args: pulumi.decodeOptionalInput(
+        map['args'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      command: pulumi.decodeOptionalInput(
+        map['command'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      env: pulumi.decodeOptionalInput(
+        map['env'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudAiplatformV1EnvVar.fromMap,
+        ),
+      ),
+      imageUri: pulumi.decodeInput(map['imageUri'], pulumi.decodeString),
     );
   }
 }

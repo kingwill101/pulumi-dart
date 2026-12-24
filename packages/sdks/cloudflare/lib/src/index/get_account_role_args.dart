@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountRole.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_account_role_get_account_role_args_doc}
-class GetAccountRoleArgs {
+class const GetAccountRoleArgs({
   /// Account identifier tag.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Role identifier tag.
-  final pulumi.Input<String> roleId;
-
-  /// Creates a new [GetAccountRoleArgs].
-  /// [accountId] Account identifier tag.
-  /// [roleId] Role identifier tag.
-  const GetAccountRoleArgs({
-    required this.accountId,
-    required this.roleId,
-  });
-
+  required final pulumi.Input<String> roleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'roleId': roleId,
-    };
+    return <String, dynamic>{'accountId': accountId, 'roleId': roleId};
   }
 
-  factory GetAccountRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountRoleArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
     );
   }
 }

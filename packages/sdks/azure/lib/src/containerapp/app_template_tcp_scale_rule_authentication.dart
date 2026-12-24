@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppTemplateTcpScaleRuleAuthentication {
+class const AppTemplateTcpScaleRuleAuthentication({
   /// The name of the Container App Secret to use for this Scale Rule Authentication.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// The Trigger Parameter name to use the supply the value retrieved from the `secretName`.
-  final pulumi.Input<String?>? triggerParameter;
-
-  /// Creates a new [AppTemplateTcpScaleRuleAuthentication].
-  /// [secretName] The name of the Container App Secret to use for this Scale Rule Authentication.
-  /// [triggerParameter] The Trigger Parameter name to use the supply the value retrieved from the `secretName`.
-  const AppTemplateTcpScaleRuleAuthentication({
-    required this.secretName,
-    this.triggerParameter,
-  });
-
+  final pulumi.Input<String?>? triggerParameter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretName': secretName,
@@ -23,10 +16,13 @@ class AppTemplateTcpScaleRuleAuthentication {
     };
   }
 
-  factory AppTemplateTcpScaleRuleAuthentication.fromMap(Map<String, dynamic> map) {
-    return AppTemplateTcpScaleRuleAuthentication(
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      triggerParameter: (() { final guardedValue = map['triggerParameter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      triggerParameter: pulumi.decodeOptionalInput(
+        map['triggerParameter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

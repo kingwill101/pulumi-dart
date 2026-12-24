@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DefaultScaleSettings {
+class const DefaultScaleSettings({
   /// Expected value is 'Default'.
-  final pulumi.Input<String> scaleType;
-
-  /// Creates a new [DefaultScaleSettings].
-  /// [scaleType] Expected value is 'Default'.
-  const DefaultScaleSettings({
-    required this.scaleType,
-  });
-
+  required final pulumi.Input<String> scaleType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scaleType': scaleType,
-    };
+    return <String, dynamic>{'scaleType': scaleType};
   }
 
-  factory DefaultScaleSettings.fromMap(Map<String, dynamic> map) {
-    return DefaultScaleSettings(
-      scaleType: pulumi.Input.fromValue(map['scaleType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scaleType: pulumi.decodeInput(map['scaleType'], pulumi.decodeString),
     );
   }
 }

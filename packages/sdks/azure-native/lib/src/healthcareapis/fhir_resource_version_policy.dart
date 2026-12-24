@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Controls how resources are versioned on the FHIR service
-enum FhirResourceVersionPolicy implements pulumi.PulumiEnum<String> {
+enum FhirResourceVersionPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNoVersion("no-version"),
   valueVersioned("versioned"),
   valueVersionedUpdate("versioned-update");
 
-  const FhirResourceVersionPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FhirResourceVersionPolicy fromValue(String value) {
-    for (final item in FhirResourceVersionPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FhirResourceVersionPolicy value: $value');
-  }
+  static FhirResourceVersionPolicy fromValue(String value) => switch (value) {
+    "no-version" => .valueNoVersion,
+    "versioned" => .valueVersioned,
+    "versioned-update" => .valueVersionedUpdate,
+    _ => throw ArgumentError('Unknown FhirResourceVersionPolicy value: $value'),
+  };
 }

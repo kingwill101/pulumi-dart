@@ -1,119 +1,93 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'activity_log_alert_criteria_resource_health.dart';
 import 'activity_log_alert_criteria_service_health.dart';
 
-class ActivityLogAlertCriteria {
+class const ActivityLogAlertCriteria({
   /// The email address or Azure Active Directory identifier of the user who performed the operation.
-  final pulumi.Input<String?>? caller;
+  final pulumi.Input<String?>? caller,
+
   /// The category of the operation. Possible values are `Administrative`, `Autoscale`, `Policy`, `Recommendation`, `ResourceHealth`, `Security` and `ServiceHealth`.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// The severity level of the event. Possible values are `Verbose`, `Informational`, `Warning`, `Error`, and `Critical`.
-  final pulumi.Input<String?>? level;
+  final pulumi.Input<String?>? level,
+
   /// A list of severity level of the event. Possible values are `Verbose`, `Informational`, `Warning`, `Error`, and `Critical`.
   ///
   /// &gt; **Note:** `level` and `levels` are mutually exclusive.
-  final pulumi.Input<List<String>?>? levels;
+  final pulumi.Input<List<String>?>? levels,
+
   /// The Resource Manager Role-Based Access Control operation name. Supported operation should be of the form: `&lt;resourceProvider&gt;/&lt;resourceType&gt;/&lt;operation&gt;`.
-  final pulumi.Input<String?>? operationName;
+  final pulumi.Input<String?>? operationName,
+
   /// The recommendation category of the event. Possible values are `Cost`, `Reliability`, `OperationalExcellence`, `HighAvailability`, `Performance` and `Security`.
-  final pulumi.Input<String?>? recommendationCategory;
+  final pulumi.Input<String?>? recommendationCategory,
+
   /// The recommendation impact of the event. Possible values are `High`, `Medium` and `Low`.
   ///
   /// &gt; **Note:** The `recommendationType`, `recommendationCategory`, and `recommendationImpact` fields can only be defined if the `category` field has been set to `Recommendation`.
-  final pulumi.Input<String?>? recommendationImpact;
+  final pulumi.Input<String?>? recommendationImpact,
+
   /// The recommendation type of the event.
-  final pulumi.Input<String?>? recommendationType;
+  final pulumi.Input<String?>? recommendationType,
+
   /// The name of resource group monitored by the activity log alert.
-  final pulumi.Input<String?>? resourceGroup;
+  final pulumi.Input<String?>? resourceGroup,
+
   /// A list of names of resource groups monitored by the activity log alert.
   ///
   /// &gt; **Note:** `resourceGroup` and `resourceGroups` are mutually exclusive.
-  final pulumi.Input<List<String>?>? resourceGroups;
+  final pulumi.Input<List<String>?>? resourceGroups,
+
   /// A block to define fine grain resource health settings.
-  final pulumi.Input<ActivityLogAlertCriteriaResourceHealth?>? resourceHealth;
+  final pulumi.Input<ActivityLogAlertCriteriaResourceHealth?>? resourceHealth,
+
   /// The specific resource monitored by the activity log alert. It should be within one of the `scopes`.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// A list of specific resources monitored by the activity log alert. It should be within one of the `scopes`.
   ///
   /// &gt; **Note:** `resourceId` and `resourceIds` are mutually exclusive.
-  final pulumi.Input<List<String>?>? resourceIds;
+  final pulumi.Input<List<String>?>? resourceIds,
+
   /// The name of the resource provider monitored by the activity log alert.
-  final pulumi.Input<String?>? resourceProvider;
+  final pulumi.Input<String?>? resourceProvider,
+
   /// A list of names of resource providers monitored by the activity log alert.
   ///
   /// &gt; **Note:** `resourceProvider` and `resourceProviders` are mutually exclusive.
-  final pulumi.Input<List<String>?>? resourceProviders;
+  final pulumi.Input<List<String>?>? resourceProviders,
+
   /// The resource type monitored by the activity log alert.
-  final pulumi.Input<String?>? resourceType;
+  final pulumi.Input<String?>? resourceType,
+
   /// A list of resource types monitored by the activity log alert.
   ///
   /// &gt; **Note:** `resourceType` and `resourceTypes` are mutually exclusive.
-  final pulumi.Input<List<String>?>? resourceTypes;
+  final pulumi.Input<List<String>?>? resourceTypes,
+
   /// A block to define fine grain service health settings.
-  final pulumi.Input<ActivityLogAlertCriteriaServiceHealth?>? serviceHealth;
+  final pulumi.Input<ActivityLogAlertCriteriaServiceHealth?>? serviceHealth,
+
   /// The status of the event. For example, `Started`, `Failed`, or `Succeeded`.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// A list of status of the event. For example, `Started`, `Failed`, or `Succeeded`.
   ///
   /// &gt; **Note:** `status` and `statuses` are mutually exclusive.
-  final pulumi.Input<List<String>?>? statuses;
+  final pulumi.Input<List<String>?>? statuses,
+
   /// The sub status of the event.
-  final pulumi.Input<String?>? subStatus;
+  final pulumi.Input<String?>? subStatus,
+
   /// A list of sub status of the event.
   ///
   /// &gt; **Note:** `subStatus` and `subStatuses` are mutually exclusive.
-  final pulumi.Input<List<String>?>? subStatuses;
-
-  /// Creates a new [ActivityLogAlertCriteria].
-  /// [caller] The email address or Azure Active Directory identifier of the user who performed the operation.
-  /// [category] The category of the operation. Possible values are `Administrative`, `Autoscale`, `Policy`, `Recommendation`, `ResourceHealth`, `Security` and `ServiceHealth`.
-  /// [level] The severity level of the event. Possible values are `Verbose`, `Informational`, `Warning`, `Error`, and `Critical`.
-  /// [levels] A list of severity level of the event. Possible values are `Verbose`, `Informational`, `Warning`, `Error`, and `Critical`.
-  /// [operationName] The Resource Manager Role-Based Access Control operation name. Supported operation should be of the form: `&lt;resourceProvider&gt;/&lt;resourceType&gt;/&lt;operation&gt;`.
-  /// [recommendationCategory] The recommendation category of the event. Possible values are `Cost`, `Reliability`, `OperationalExcellence`, `HighAvailability`, `Performance` and `Security`.
-  /// [recommendationImpact] The recommendation impact of the event. Possible values are `High`, `Medium` and `Low`.
-  /// [recommendationType] The recommendation type of the event.
-  /// [resourceGroup] The name of resource group monitored by the activity log alert.
-  /// [resourceGroups] A list of names of resource groups monitored by the activity log alert.
-  /// [resourceHealth] A block to define fine grain resource health settings.
-  /// [resourceId] The specific resource monitored by the activity log alert. It should be within one of the `scopes`.
-  /// [resourceIds] A list of specific resources monitored by the activity log alert. It should be within one of the `scopes`.
-  /// [resourceProvider] The name of the resource provider monitored by the activity log alert.
-  /// [resourceProviders] A list of names of resource providers monitored by the activity log alert.
-  /// [resourceType] The resource type monitored by the activity log alert.
-  /// [resourceTypes] A list of resource types monitored by the activity log alert.
-  /// [serviceHealth] A block to define fine grain service health settings.
-  /// [status] The status of the event. For example, `Started`, `Failed`, or `Succeeded`.
-  /// [statuses] A list of status of the event. For example, `Started`, `Failed`, or `Succeeded`.
-  /// [subStatus] The sub status of the event.
-  /// [subStatuses] A list of sub status of the event.
-  const ActivityLogAlertCriteria({
-    this.caller,
-    required this.category,
-    this.level,
-    this.levels,
-    this.operationName,
-    this.recommendationCategory,
-    this.recommendationImpact,
-    this.recommendationType,
-    this.resourceGroup,
-    this.resourceGroups,
-    this.resourceHealth,
-    this.resourceId,
-    this.resourceIds,
-    this.resourceProvider,
-    this.resourceProviders,
-    this.resourceType,
-    this.resourceTypes,
-    this.serviceHealth,
-    this.status,
-    this.statuses,
-    this.subStatus,
-    this.subStatuses,
-  });
-
+  final pulumi.Input<List<String>?>? subStatuses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caller': ?caller,
@@ -126,14 +100,22 @@ class ActivityLogAlertCriteria {
       'recommendationType': ?recommendationType,
       'resourceGroup': ?resourceGroup,
       'resourceGroups': ?resourceGroups,
-      'resourceHealth': ?pulumi.Input.mapOptionalInputValue<ActivityLogAlertCriteriaResourceHealth, Map<String, dynamic>>(resourceHealth, (value) => value.toMap()),
+      'resourceHealth':
+          ?pulumi.Input.mapOptionalInputValue<
+            ActivityLogAlertCriteriaResourceHealth,
+            Map<String, dynamic>
+          >(resourceHealth, (value) => value.toMap()),
       'resourceId': ?resourceId,
       'resourceIds': ?resourceIds,
       'resourceProvider': ?resourceProvider,
       'resourceProviders': ?resourceProviders,
       'resourceType': ?resourceType,
       'resourceTypes': ?resourceTypes,
-      'serviceHealth': ?pulumi.Input.mapOptionalInputValue<ActivityLogAlertCriteriaServiceHealth, Map<String, dynamic>>(serviceHealth, (value) => value.toMap()),
+      'serviceHealth':
+          ?pulumi.Input.mapOptionalInputValue<
+            ActivityLogAlertCriteriaServiceHealth,
+            Map<String, dynamic>
+          >(serviceHealth, (value) => value.toMap()),
       'status': ?status,
       'statuses': ?statuses,
       'subStatus': ?subStatus,
@@ -141,30 +123,84 @@ class ActivityLogAlertCriteria {
     };
   }
 
-  factory ActivityLogAlertCriteria.fromMap(Map<String, dynamic> map) {
-    return ActivityLogAlertCriteria(
-      caller: (() { final guardedValue = map['caller']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      category: pulumi.Input.fromValue(map['category'] as String),
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      levels: (() { final guardedValue = map['levels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      operationName: (() { final guardedValue = map['operationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recommendationCategory: (() { final guardedValue = map['recommendationCategory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recommendationImpact: (() { final guardedValue = map['recommendationImpact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recommendationType: (() { final guardedValue = map['recommendationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroup: (() { final guardedValue = map['resourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroups: (() { final guardedValue = map['resourceGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceHealth: (() { final guardedValue = map['resourceHealth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ActivityLogAlertCriteriaResourceHealth.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceIds: (() { final guardedValue = map['resourceIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceProvider: (() { final guardedValue = map['resourceProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceProviders: (() { final guardedValue = map['resourceProviders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceTypes: (() { final guardedValue = map['resourceTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      serviceHealth: (() { final guardedValue = map['serviceHealth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ActivityLogAlertCriteriaServiceHealth.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statuses: (() { final guardedValue = map['statuses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subStatus: (() { final guardedValue = map['subStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subStatuses: (() { final guardedValue = map['subStatuses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caller: pulumi.decodeOptionalInput(map['caller'], pulumi.decodeString),
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
+      levels: pulumi.decodeOptionalInput(
+        map['levels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      operationName: pulumi.decodeOptionalInput(
+        map['operationName'],
+        pulumi.decodeString,
+      ),
+      recommendationCategory: pulumi.decodeOptionalInput(
+        map['recommendationCategory'],
+        pulumi.decodeString,
+      ),
+      recommendationImpact: pulumi.decodeOptionalInput(
+        map['recommendationImpact'],
+        pulumi.decodeString,
+      ),
+      recommendationType: pulumi.decodeOptionalInput(
+        map['recommendationType'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeOptionalInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      resourceGroups: pulumi.decodeOptionalInput(
+        map['resourceGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceHealth: pulumi.decodeOptionalObjectInput(
+        map['resourceHealth'],
+        ActivityLogAlertCriteriaResourceHealth.fromMap,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      resourceIds: pulumi.decodeOptionalInput(
+        map['resourceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceProvider: pulumi.decodeOptionalInput(
+        map['resourceProvider'],
+        pulumi.decodeString,
+      ),
+      resourceProviders: pulumi.decodeOptionalInput(
+        map['resourceProviders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      resourceTypes: pulumi.decodeOptionalInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceHealth: pulumi.decodeOptionalObjectInput(
+        map['serviceHealth'],
+        ActivityLogAlertCriteriaServiceHealth.fromMap,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      statuses: pulumi.decodeOptionalInput(
+        map['statuses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subStatus: pulumi.decodeOptionalInput(
+        map['subStatus'],
+        pulumi.decodeString,
+      ),
+      subStatuses: pulumi.decodeOptionalInput(
+        map['subStatuses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

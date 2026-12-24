@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InvocationJobOutputDataConfigS3OutputDataConfig {
+class const InvocationJobOutputDataConfigS3OutputDataConfig({
   /// ID of the AWS account that owns the S3 bucket containing the output data.
-  final pulumi.Input<String?>? s3BucketOwner;
+  final pulumi.Input<String?>? s3BucketOwner,
+
   /// ARN of the KMS key that encrypts the S3 location of the output data.
-  final pulumi.Input<String?>? s3EncryptionKeyId;
+  final pulumi.Input<String?>? s3EncryptionKeyId,
+
   /// S3 location where the results of the batch inference job are stored.
-  final pulumi.Input<String> s3Uri;
-
-  /// Creates a new [InvocationJobOutputDataConfigS3OutputDataConfig].
-  /// [s3BucketOwner] ID of the AWS account that owns the S3 bucket containing the output data.
-  /// [s3EncryptionKeyId] ARN of the KMS key that encrypts the S3 location of the output data.
-  /// [s3Uri] S3 location where the results of the batch inference job are stored.
-  const InvocationJobOutputDataConfigS3OutputDataConfig({
-    this.s3BucketOwner,
-    this.s3EncryptionKeyId,
-    required this.s3Uri,
-  });
-
+  required final pulumi.Input<String> s3Uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       's3BucketOwner': ?s3BucketOwner,
@@ -28,11 +20,17 @@ class InvocationJobOutputDataConfigS3OutputDataConfig {
     };
   }
 
-  factory InvocationJobOutputDataConfigS3OutputDataConfig.fromMap(Map<String, dynamic> map) {
-    return InvocationJobOutputDataConfigS3OutputDataConfig(
-      s3BucketOwner: (() { final guardedValue = map['s3BucketOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3EncryptionKeyId: (() { final guardedValue = map['s3EncryptionKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3Uri: pulumi.Input.fromValue(map['s3Uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      s3BucketOwner: pulumi.decodeOptionalInput(
+        map['s3BucketOwner'],
+        pulumi.decodeString,
+      ),
+      s3EncryptionKeyId: pulumi.decodeOptionalInput(
+        map['s3EncryptionKeyId'],
+        pulumi.decodeString,
+      ),
+      s3Uri: pulumi.decodeInput(map['s3Uri'], pulumi.decodeString),
     );
   }
 }

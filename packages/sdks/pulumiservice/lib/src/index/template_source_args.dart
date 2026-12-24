@@ -1,49 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'template_source_destination.dart';
 
 /// {@template pulumi_index_template_source_args_doc}
 /// The set of arguments for TemplateSource.
 /// {@endtemplate}
 /// {@macro pulumi_index_template_source_args_doc}
-class TemplateSourceArgs {
+class const TemplateSourceArgs({
   /// The default destination for projects using templates from this source.
-  final pulumi.Input<TemplateSourceDestination?>? destination;
+  final pulumi.Input<TemplateSourceDestination?>? destination,
+
   /// Organization name.
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// Source name.
-  final pulumi.Input<String> sourceName;
+  required final pulumi.Input<String> sourceName,
+
   /// Github URL of the repository from which to grab templates.
-  final pulumi.Input<String> sourceURL;
-
-  /// Creates a new [TemplateSourceArgs].
-  /// [destination] The default destination for projects using templates from this source.
-  /// [organizationName] Organization name.
-  /// [sourceName] Source name.
-  /// [sourceURL] Github URL of the repository from which to grab templates.
-  const TemplateSourceArgs({
-    this.destination,
-    required this.organizationName,
-    required this.sourceName,
-    required this.sourceURL,
-  });
-
+  required final pulumi.Input<String> sourceURL,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'destination': ?pulumi.Input.mapOptionalInputValue<TemplateSourceDestination, Map<String, dynamic>>(destination, (value) => value.toMap()),
+      'destination':
+          ?pulumi.Input.mapOptionalInputValue<
+            TemplateSourceDestination,
+            Map<String, dynamic>
+          >(destination, (value) => value.toMap()),
       'organizationName': organizationName,
       'sourceName': sourceName,
       'sourceURL': sourceURL,
     };
   }
 
-  factory TemplateSourceArgs.fromMap(Map<String, dynamic> map) {
-    return TemplateSourceArgs(
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TemplateSourceDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      sourceName: pulumi.Input.fromValue(map['sourceName'] as String),
-      sourceURL: pulumi.Input.fromValue(map['sourceURL'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeOptionalObjectInput(
+        map['destination'],
+        TemplateSourceDestination.fromMap,
+      ),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      sourceName: pulumi.decodeInput(map['sourceName'], pulumi.decodeString),
+      sourceURL: pulumi.decodeInput(map['sourceURL'], pulumi.decodeString),
     );
   }
 }

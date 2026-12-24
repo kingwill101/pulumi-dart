@@ -1,40 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hyperv_license_response.dart';
 
 /// HyperV Virtualization Management Settings.
-class HypervVirtualizationManagementSettingsResponse {
+class const HypervVirtualizationManagementSettingsResponse({
   /// Licence and support list.
-  final pulumi.Input<List<HypervLicenseResponse>> licenseAndSupportList;
+  required final pulumi.Input<List<HypervLicenseResponse>>
+  licenseAndSupportList,
+
   /// Number of physical cores per licence.
-  final pulumi.Input<int> numberOfPhysicalCoresPerLicense;
+  required final pulumi.Input<int> numberOfPhysicalCoresPerLicense,
+
   /// Software Assurance Cost.
-  final pulumi.Input<double> softwareAssuranceCost;
-
-  /// Creates a new [HypervVirtualizationManagementSettingsResponse].
-  /// [licenseAndSupportList] Licence and support list.
-  /// [numberOfPhysicalCoresPerLicense] Number of physical cores per licence.
-  /// [softwareAssuranceCost] Software Assurance Cost.
-  const HypervVirtualizationManagementSettingsResponse({
-    required this.licenseAndSupportList,
-    required this.numberOfPhysicalCoresPerLicense,
-    required this.softwareAssuranceCost,
-  });
-
+  required final pulumi.Input<double> softwareAssuranceCost,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'licenseAndSupportList': pulumi.Input.mapInputValue<List<HypervLicenseResponse>, List<Map<String, dynamic>>>(licenseAndSupportList, (value) => pulumi.Input.encodeList<HypervLicenseResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'licenseAndSupportList':
+          pulumi.Input.mapInputValue<
+            List<HypervLicenseResponse>,
+            List<Map<String, dynamic>>
+          >(
+            licenseAndSupportList,
+            (value) =>
+                pulumi.Input.encodeList<
+                  HypervLicenseResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'numberOfPhysicalCoresPerLicense': numberOfPhysicalCoresPerLicense,
       'softwareAssuranceCost': softwareAssuranceCost,
     };
   }
 
-  factory HypervVirtualizationManagementSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return HypervVirtualizationManagementSettingsResponse(
-      licenseAndSupportList: pulumi.Input.fromValue(pulumi.Input.decodeList<HypervLicenseResponse>(map['licenseAndSupportList']!, (value) => HypervLicenseResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      numberOfPhysicalCoresPerLicense: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['numberOfPhysicalCoresPerLicense'])),
-      softwareAssuranceCost: pulumi.Input.fromValue((map['softwareAssuranceCost'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseAndSupportList: pulumi.decodeInput(
+        map['licenseAndSupportList'],
+        (value) =>
+            pulumi.decodeObjectList(value, HypervLicenseResponse.fromMap),
+      ),
+      numberOfPhysicalCoresPerLicense: pulumi.decodeInput(
+        map['numberOfPhysicalCoresPerLicense'],
+        pulumi.decodeInt,
+      ),
+      softwareAssuranceCost: pulumi.decodeInput(
+        map['softwareAssuranceCost'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

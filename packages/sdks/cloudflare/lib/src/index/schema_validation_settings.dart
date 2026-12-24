@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_validation_settings_args.dart';
 import 'schema_validation_settings_state.dart';
 
@@ -142,12 +143,14 @@ class SchemaValidationSettings extends pulumi.CustomResource {
   /// - `"none"` - skip running schema validation
   /// Available values: "none", "log", "block".
   late final pulumi.Output<String> validationDefaultMitigationAction;
+
   /// When set, this overrides both zone level and operation level mitigation actions.
   ///
   /// - `"none"` - skip running schema validation entirely for the request
   /// - `null` - clears any existing override
   /// Available values: "none".
   late final pulumi.Output<String?> validationOverrideMitigationAction;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -160,13 +163,17 @@ class SchemaValidationSettings extends pulumi.CustomResource {
     SchemaValidationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/schemaValidationSettings:SchemaValidationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    validationDefaultMitigationAction = registerOutput<String>('validationDefaultMitigationAction');
-    validationOverrideMitigationAction = registerOutput<String?>('validationOverrideMitigationAction');
+         'cloudflare:index/schemaValidationSettings:SchemaValidationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    validationDefaultMitigationAction = registerOutput<String>(
+      'validationDefaultMitigationAction',
+    );
+    validationOverrideMitigationAction = registerOutput<String?>(
+      'validationOverrideMitigationAction',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -189,13 +196,17 @@ class SchemaValidationSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/schemaValidationSettings:SchemaValidationSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    validationDefaultMitigationAction = registerOutput<String>('validationDefaultMitigationAction');
-    validationOverrideMitigationAction = registerOutput<String?>('validationOverrideMitigationAction');
+         'cloudflare:index/schemaValidationSettings:SchemaValidationSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    validationDefaultMitigationAction = registerOutput<String>(
+      'validationDefaultMitigationAction',
+    );
+    validationOverrideMitigationAction = registerOutput<String?>(
+      'validationOverrideMitigationAction',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -208,8 +219,12 @@ class SchemaValidationSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    validationDefaultMitigationAction = registerOutput<String>('validationDefaultMitigationAction');
-    validationOverrideMitigationAction = registerOutput<String?>('validationOverrideMitigationAction');
+    validationDefaultMitigationAction = registerOutput<String>(
+      'validationDefaultMitigationAction',
+    );
+    validationOverrideMitigationAction = registerOutput<String?>(
+      'validationOverrideMitigationAction',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

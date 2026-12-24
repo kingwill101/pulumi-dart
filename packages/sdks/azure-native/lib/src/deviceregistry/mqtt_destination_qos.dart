@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The MQTT QoS setting. Defaults to QoS 1.
-enum MqttDestinationQos implements pulumi.PulumiEnum<String> {
+enum MqttDestinationQos(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   qos0("Qos0"),
   qos1("Qos1");
 
-  const MqttDestinationQos(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MqttDestinationQos fromValue(String value) {
-    for (final item in MqttDestinationQos.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MqttDestinationQos value: $value');
-  }
+  static MqttDestinationQos fromValue(String value) => switch (value) {
+    "Qos0" => .qos0,
+    "Qos1" => .qos1,
+    _ => throw ArgumentError('Unknown MqttDestinationQos value: $value'),
+  };
 }

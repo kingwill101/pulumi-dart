@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggingOptions {
+class const FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggingOptions({
   /// Enables or disables the logging. Defaults to `false`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// CloudWatch group name for logging. This value is required if `enabled` is true.
-  final pulumi.Input<String?>? logGroupName;
+  final pulumi.Input<String?>? logGroupName,
+
   /// CloudWatch log stream name for logging. This value is required if `enabled` is true.
-  final pulumi.Input<String?>? logStreamName;
-
-  /// Creates a new [FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggingOptions].
-  /// [enabled] Enables or disables the logging. Defaults to `false`.
-  /// [logGroupName] CloudWatch group name for logging. This value is required if `enabled` is true.
-  /// [logStreamName] CloudWatch log stream name for logging. This value is required if `enabled` is true.
-  const FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggingOptions({
-    this.enabled,
-    this.logGroupName,
-    this.logStreamName,
-  });
-
+  final pulumi.Input<String?>? logStreamName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -28,11 +20,17 @@ class FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggi
     };
   }
 
-  factory FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggingOptions.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamSnowflakeConfigurationS3ConfigurationCloudwatchLoggingOptions(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logGroupName: (() { final guardedValue = map['logGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logStreamName: (() { final guardedValue = map['logStreamName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      logGroupName: pulumi.decodeOptionalInput(
+        map['logGroupName'],
+        pulumi.decodeString,
+      ),
+      logStreamName: pulumi.decodeOptionalInput(
+        map['logStreamName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

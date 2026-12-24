@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceTemplateVolumeGc {
+class const GetServiceTemplateVolumeGc({
   /// GCS Bucket name
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// A list of flags to pass to the gcsfuse command for configuring this volume.
   /// Flags should be passed without leading dashes.
-  final pulumi.Input<List<String>> mountOptions;
+  required final pulumi.Input<List<String>> mountOptions,
+
   /// If true, mount the GCS bucket as read-only
-  final pulumi.Input<bool> readOnly;
-
-  /// Creates a new [GetServiceTemplateVolumeGc].
-  /// [bucket] GCS Bucket name
-  /// [mountOptions] A list of flags to pass to the gcsfuse command for configuring this volume.
-  /// [readOnly] If true, mount the GCS bucket as read-only
-  const GetServiceTemplateVolumeGc({
-    required this.bucket,
-    required this.mountOptions,
-    required this.readOnly,
-  });
-
+  required final pulumi.Input<bool> readOnly,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -29,11 +21,14 @@ class GetServiceTemplateVolumeGc {
     };
   }
 
-  factory GetServiceTemplateVolumeGc.fromMap(Map<String, dynamic> map) {
-    return GetServiceTemplateVolumeGc(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      mountOptions: pulumi.Input.fromValue((map['mountOptions'] as List).cast<String>()),
-      readOnly: pulumi.Input.fromValue(map['readOnly'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      mountOptions: pulumi.decodeInput(
+        map['mountOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      readOnly: pulumi.decodeInput(map['readOnly'], pulumi.decodeBool),
     );
   }
 }

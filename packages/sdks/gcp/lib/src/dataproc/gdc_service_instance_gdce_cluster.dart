@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GdcServiceInstanceGdceCluster {
+class const GdcServiceInstanceGdceCluster({
   /// Gdce cluster resource id.
-  final pulumi.Input<String> gdceCluster;
-
-  /// Creates a new [GdcServiceInstanceGdceCluster].
-  /// [gdceCluster] Gdce cluster resource id.
-  const GdcServiceInstanceGdceCluster({
-    required this.gdceCluster,
-  });
-
+  required final pulumi.Input<String> gdceCluster,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gdceCluster': gdceCluster,
-    };
+    return <String, dynamic>{'gdceCluster': gdceCluster};
   }
 
-  factory GdcServiceInstanceGdceCluster.fromMap(Map<String, dynamic> map) {
-    return GdcServiceInstanceGdceCluster(
-      gdceCluster: pulumi.Input.fromValue(map['gdceCluster'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gdceCluster: pulumi.decodeInput(map['gdceCluster'], pulumi.decodeString),
     );
   }
 }

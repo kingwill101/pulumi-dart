@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodeConfigContainerdConfigWritableCgroups {
+class const ClusterNodeConfigContainerdConfigWritableCgroups({
   /// Whether writable cgroups are enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterNodeConfigContainerdConfigWritableCgroups].
-  /// [enabled] Whether writable cgroups are enabled.
-  const ClusterNodeConfigContainerdConfigWritableCgroups({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterNodeConfigContainerdConfigWritableCgroups.fromMap(Map<String, dynamic> map) {
-    return ClusterNodeConfigContainerdConfigWritableCgroups(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

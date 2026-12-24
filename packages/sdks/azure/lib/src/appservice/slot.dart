@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slot_args.dart';
 import 'slot_auth_settings.dart';
 import 'slot_connection_string.dart';
@@ -990,40 +991,58 @@ import 'slot_storage_account.dart';
 class Slot extends pulumi.CustomResource {
   /// The name of the App Service within which to create the App Service Slot. Changing this forces a new resource to be created.
   late final pulumi.Output<String> appServiceName;
+
   /// The ID of the App Service Plan within which to create this App Service Slot. Changing this forces a new resource to be created.
   late final pulumi.Output<String> appServicePlanId;
+
   /// A key-value pair of App Settings.
   late final pulumi.Output<Map<String, String>> appSettings;
+
   /// A `authSettings` block as defined below.
   late final pulumi.Output<SlotAuthSettings> authSettings;
+
   /// Should the App Service Slot send session affinity cookies, which route client requests in the same session to the same instance?
   late final pulumi.Output<bool> clientAffinityEnabled;
+
   /// An `connectionString` block as defined below.
   late final pulumi.Output<List<SlotConnectionString>> connectionStrings;
+
   /// The Default Hostname associated with the App Service Slot - such as `mysite.azurewebsites.net`
   late final pulumi.Output<String> defaultSiteHostname;
+
   /// Is the App Service Slot Enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Can the App Service Slot only be accessed via HTTPS? Defaults to `false`.
   late final pulumi.Output<bool?> httpsOnly;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<SlotIdentity?> identity;
+
   /// The User Assigned Identity Id used for looking up KeyVault secrets. The identity must be assigned to the application. See [Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity) for more information.
   late final pulumi.Output<String> keyVaultReferenceIdentityId;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `logs` block as defined below.
   late final pulumi.Output<SlotLogs> logs;
+
   /// Specifies the name of the App Service Slot component. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the App Service Slot component. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `siteConfig` object as defined below.
   late final pulumi.Output<SlotSiteConfig> siteConfig;
+
   /// A `siteCredential` block as defined below, which contains the site-level credentials used to publish to this App Service slot.
   late final pulumi.Output<List<SlotSiteCredential>> siteCredentials;
+
   /// One or more `storageAccount` blocks as defined below.
   late final pulumi.Output<List<SlotStorageAccount>> storageAccounts;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -1031,35 +1050,78 @@ class Slot extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Slot]. {@macro pulumi_appservice_slot_slot_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Slot(
-    String name, {
-    SlotArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:appservice/slot:Slot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Slot(String name, {SlotArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:appservice/slot:Slot',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     appServiceName = registerOutput<String>('appServiceName');
     appServicePlanId = registerOutput<String>('appServicePlanId');
-    appSettings = registerOutput<Map<String, String>>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<SlotAuthSettings>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<SlotAuthSettings>(
+      'authSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SlotAuthSettings.fromMap),
+    );
     clientAffinityEnabled = registerOutput<bool>('clientAffinityEnabled');
-    connectionStrings = registerOutput<List<SlotConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotConnectionString>(guardedValue, (value) => SlotConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
+    connectionStrings = registerOutput<List<SlotConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotConnectionString.fromMap),
+      ),
+    );
     defaultSiteHostname = registerOutput<String>('defaultSiteHostname');
     enabled = registerOutput<bool?>('enabled');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<SlotIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<SlotIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SlotIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     location = registerOutput<String>('location');
-    logs = registerOutput<SlotLogs>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotLogs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logs = registerOutput<SlotLogs>(
+      'logs',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SlotLogs.fromMap),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    siteConfig = registerOutput<SlotSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<SlotSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotSiteCredential>(guardedValue, (value) => SlotSiteCredential.fromMap((value as Map).cast<String, dynamic>())); });
-    storageAccounts = registerOutput<List<SlotStorageAccount>>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotStorageAccount>(guardedValue, (value) => SlotStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    siteConfig = registerOutput<SlotSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SlotSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<SlotSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotSiteCredential.fromMap),
+      ),
+    );
+    storageAccounts = registerOutput<List<SlotStorageAccount>>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Slot] resource's state with the given [name] and [id].
@@ -1081,30 +1143,76 @@ class Slot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/slot:Slot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/slot:Slot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appServiceName = registerOutput<String>('appServiceName');
     appServicePlanId = registerOutput<String>('appServicePlanId');
-    appSettings = registerOutput<Map<String, String>>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<SlotAuthSettings>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<SlotAuthSettings>(
+      'authSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SlotAuthSettings.fromMap),
+    );
     clientAffinityEnabled = registerOutput<bool>('clientAffinityEnabled');
-    connectionStrings = registerOutput<List<SlotConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotConnectionString>(guardedValue, (value) => SlotConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
+    connectionStrings = registerOutput<List<SlotConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotConnectionString.fromMap),
+      ),
+    );
     defaultSiteHostname = registerOutput<String>('defaultSiteHostname');
     enabled = registerOutput<bool?>('enabled');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<SlotIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<SlotIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SlotIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     location = registerOutput<String>('location');
-    logs = registerOutput<SlotLogs>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotLogs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logs = registerOutput<SlotLogs>(
+      'logs',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SlotLogs.fromMap),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    siteConfig = registerOutput<SlotSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<SlotSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotSiteCredential>(guardedValue, (value) => SlotSiteCredential.fromMap((value as Map).cast<String, dynamic>())); });
-    storageAccounts = registerOutput<List<SlotStorageAccount>>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotStorageAccount>(guardedValue, (value) => SlotStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    siteConfig = registerOutput<SlotSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SlotSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<SlotSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotSiteCredential.fromMap),
+      ),
+    );
+    storageAccounts = registerOutput<List<SlotStorageAccount>>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Slot] resource.
@@ -1118,22 +1226,68 @@ class Slot extends pulumi.CustomResource {
       ) {
     appServiceName = registerOutput<String>('appServiceName');
     appServicePlanId = registerOutput<String>('appServicePlanId');
-    appSettings = registerOutput<Map<String, String>>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<SlotAuthSettings>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<SlotAuthSettings>(
+      'authSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SlotAuthSettings.fromMap),
+    );
     clientAffinityEnabled = registerOutput<bool>('clientAffinityEnabled');
-    connectionStrings = registerOutput<List<SlotConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotConnectionString>(guardedValue, (value) => SlotConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
+    connectionStrings = registerOutput<List<SlotConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotConnectionString.fromMap),
+      ),
+    );
     defaultSiteHostname = registerOutput<String>('defaultSiteHostname');
     enabled = registerOutput<bool?>('enabled');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<SlotIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<SlotIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SlotIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     location = registerOutput<String>('location');
-    logs = registerOutput<SlotLogs>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotLogs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    logs = registerOutput<SlotLogs>(
+      'logs',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SlotLogs.fromMap),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    siteConfig = registerOutput<SlotSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<SlotSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotSiteCredential>(guardedValue, (value) => SlotSiteCredential.fromMap((value as Map).cast<String, dynamic>())); });
-    storageAccounts = registerOutput<List<SlotStorageAccount>>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SlotStorageAccount>(guardedValue, (value) => SlotStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    siteConfig = registerOutput<SlotSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SlotSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<SlotSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotSiteCredential.fromMap),
+      ),
+    );
+    storageAccounts = registerOutput<List<SlotStorageAccount>>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SlotStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

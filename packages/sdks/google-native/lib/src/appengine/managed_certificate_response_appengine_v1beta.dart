@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A certificate managed by App Engine.
-class ManagedCertificateResponseAppengineV1beta {
+class const ManagedCertificateResponseAppengineV1beta({
   /// Time at which the certificate was last renewed. The renewal process is fully managed. Certificate renewal will automatically occur before the certificate expires. Renewal errors can be tracked via ManagementStatus.
-  final pulumi.Input<String> lastRenewalTime;
+  required final pulumi.Input<String> lastRenewalTime,
+
   /// Status of certificate management. Refers to the most recent certificate acquisition or renewal attempt.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [ManagedCertificateResponseAppengineV1beta].
-  /// [lastRenewalTime] Time at which the certificate was last renewed. The renewal process is fully managed. Certificate renewal will automatically occur before the certificate expires. Renewal errors can be tracked via ManagementStatus.
-  /// [status] Status of certificate management. Refers to the most recent certificate acquisition or renewal attempt.
-  const ManagedCertificateResponseAppengineV1beta({
-    required this.lastRenewalTime,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastRenewalTime': lastRenewalTime,
@@ -24,10 +17,13 @@ class ManagedCertificateResponseAppengineV1beta {
     };
   }
 
-  factory ManagedCertificateResponseAppengineV1beta.fromMap(Map<String, dynamic> map) {
-    return ManagedCertificateResponseAppengineV1beta(
-      lastRenewalTime: pulumi.Input.fromValue(map['lastRenewalTime'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastRenewalTime: pulumi.decodeInput(
+        map['lastRenewalTime'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Header of otlp configuration
-class HeaderResponse {
+class const HeaderResponse({
   /// The key of otlp configuration header
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The value of otlp configuration header
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [HeaderResponse].
-  /// [key] The key of otlp configuration header
-  /// [value] The value of otlp configuration header
-  const HeaderResponse({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory HeaderResponse.fromMap(Map<String, dynamic> map) {
-    return HeaderResponse(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

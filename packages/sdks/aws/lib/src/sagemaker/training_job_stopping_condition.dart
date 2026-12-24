@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobStoppingCondition {
+class const TrainingJobStoppingCondition({
   /// Maximum time in seconds a training job can be pending before it is stopped. Valid values: 7200–2419200.
-  final pulumi.Input<int?>? maxPendingTimeInSeconds;
+  final pulumi.Input<int?>? maxPendingTimeInSeconds,
+
   /// Maximum time in seconds the training job can run before it is stopped.
-  final pulumi.Input<int?>? maxRuntimeInSeconds;
+  final pulumi.Input<int?>? maxRuntimeInSeconds,
+
   /// Maximum time in seconds to wait for a managed spot training job to complete.
-  final pulumi.Input<int?>? maxWaitTimeInSeconds;
-
-  /// Creates a new [TrainingJobStoppingCondition].
-  /// [maxPendingTimeInSeconds] Maximum time in seconds a training job can be pending before it is stopped. Valid values: 7200–2419200.
-  /// [maxRuntimeInSeconds] Maximum time in seconds the training job can run before it is stopped.
-  /// [maxWaitTimeInSeconds] Maximum time in seconds to wait for a managed spot training job to complete.
-  const TrainingJobStoppingCondition({
-    this.maxPendingTimeInSeconds,
-    this.maxRuntimeInSeconds,
-    this.maxWaitTimeInSeconds,
-  });
-
+  final pulumi.Input<int?>? maxWaitTimeInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxPendingTimeInSeconds': ?maxPendingTimeInSeconds,
@@ -28,11 +20,20 @@ class TrainingJobStoppingCondition {
     };
   }
 
-  factory TrainingJobStoppingCondition.fromMap(Map<String, dynamic> map) {
-    return TrainingJobStoppingCondition(
-      maxPendingTimeInSeconds: (() { final guardedValue = map['maxPendingTimeInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxRuntimeInSeconds: (() { final guardedValue = map['maxRuntimeInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxWaitTimeInSeconds: (() { final guardedValue = map['maxWaitTimeInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPendingTimeInSeconds: pulumi.decodeOptionalInput(
+        map['maxPendingTimeInSeconds'],
+        pulumi.decodeInt,
+      ),
+      maxRuntimeInSeconds: pulumi.decodeOptionalInput(
+        map['maxRuntimeInSeconds'],
+        pulumi.decodeInt,
+      ),
+      maxWaitTimeInSeconds: pulumi.decodeOptionalInput(
+        map['maxWaitTimeInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of key signature.
-enum UefiKeyType implements pulumi.PulumiEnum<String> {
+enum UefiKeyType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sha256("sha256"),
   x509("x509");
 
-  const UefiKeyType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UefiKeyType fromValue(String value) {
-    for (final item in UefiKeyType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UefiKeyType value: $value');
-  }
+  static UefiKeyType fromValue(String value) => switch (value) {
+    "sha256" => .sha256,
+    "x509" => .x509,
+    _ => throw ArgumentError('Unknown UefiKeyType value: $value'),
+  };
 }

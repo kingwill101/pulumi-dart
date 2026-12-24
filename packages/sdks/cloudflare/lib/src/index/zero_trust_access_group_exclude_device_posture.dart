@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupExcludeDevicePosture {
+class const ZeroTrustAccessGroupExcludeDevicePosture({
   /// The ID of the account that owns the device posture integration.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The ID of a device posture integration.
-  final pulumi.Input<String> integrationUid;
-
-  /// Creates a new [ZeroTrustAccessGroupExcludeDevicePosture].
-  /// [accountId] The ID of the account that owns the device posture integration.
-  /// [integrationUid] The ID of a device posture integration.
-  const ZeroTrustAccessGroupExcludeDevicePosture({
-    this.accountId,
-    required this.integrationUid,
-  });
-
+  required final pulumi.Input<String> integrationUid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -23,10 +16,16 @@ class ZeroTrustAccessGroupExcludeDevicePosture {
     };
   }
 
-  factory ZeroTrustAccessGroupExcludeDevicePosture.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupExcludeDevicePosture(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationUid: pulumi.Input.fromValue(map['integrationUid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      integrationUid: pulumi.decodeInput(
+        map['integrationUid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

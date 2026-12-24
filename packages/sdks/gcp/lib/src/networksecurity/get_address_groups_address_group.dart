@@ -2,28 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAddressGroupsAddressGroup {
-  final pulumi.Input<int> capacity;
-  final pulumi.Input<List<String>> items;
+class const GetAddressGroupsAddressGroup({
+  required final pulumi.Input<int> capacity,
+  required final pulumi.Input<List<String>> items,
+
   /// The location of the Address Group.
   ///
   /// - - -
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The name of the Address Group.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetAddressGroupsAddressGroup].
-  /// [capacity] Required.
-  /// [items] Required.
-  /// [location] The location of the Address Group.
-  /// [name] The name of the Address Group.
-  const GetAddressGroupsAddressGroup({
-    required this.capacity,
-    required this.items,
-    required this.location,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': capacity,
@@ -33,12 +23,15 @@ class GetAddressGroupsAddressGroup {
     };
   }
 
-  factory GetAddressGroupsAddressGroup.fromMap(Map<String, dynamic> map) {
-    return GetAddressGroupsAddressGroup(
-      capacity: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['capacity'])),
-      items: pulumi.Input.fromValue((map['items'] as List).cast<String>()),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeInput(map['capacity'], pulumi.decodeInt),
+      items: pulumi.decodeInput(
+        map['items'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

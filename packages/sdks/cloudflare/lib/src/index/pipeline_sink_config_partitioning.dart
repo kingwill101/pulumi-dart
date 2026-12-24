@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineSinkConfigPartitioning {
+class const PipelineSinkConfigPartitioning({
   /// The pattern of the date string
-  final pulumi.Input<String?>? timePattern;
-
-  /// Creates a new [PipelineSinkConfigPartitioning].
-  /// [timePattern] The pattern of the date string
-  const PipelineSinkConfigPartitioning({
-    this.timePattern,
-  });
-
+  final pulumi.Input<String?>? timePattern,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'timePattern': ?timePattern,
-    };
+    return <String, dynamic>{'timePattern': ?timePattern};
   }
 
-  factory PipelineSinkConfigPartitioning.fromMap(Map<String, dynamic> map) {
-    return PipelineSinkConfigPartitioning(
-      timePattern: (() { final guardedValue = map['timePattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      timePattern: pulumi.decodeOptionalInput(
+        map['timePattern'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

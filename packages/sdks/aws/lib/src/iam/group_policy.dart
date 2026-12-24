@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_policy_args.dart';
 import 'group_policy_state.dart';
 
@@ -249,12 +250,15 @@ import 'group_policy_state.dart';
 class GroupPolicy extends pulumi.CustomResource {
   /// The IAM group to attach to the policy.
   late final pulumi.Output<String> group;
+
   /// The name of the policy. If omitted, the provider will
   /// assign a random, unique name.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified
   /// prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// The policy document. This is a JSON formatted string.
   late final pulumi.Output<String> policy;
 
@@ -267,11 +271,11 @@ class GroupPolicy extends pulumi.CustomResource {
     GroupPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupPolicy:GroupPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/groupPolicy:GroupPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -297,11 +301,11 @@ class GroupPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupPolicy:GroupPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/groupPolicy:GroupPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -318,7 +322,7 @@ class GroupPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     group = registerOutput<String>('group');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     policy = registerOutput<String>('policy');
   }

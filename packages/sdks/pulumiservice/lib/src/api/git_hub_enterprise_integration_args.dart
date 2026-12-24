@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GitHubEnterpriseIntegration.
 /// {@endtemplate}
 /// {@macro pulumi_api_integrations_git_hub_enterprise_integration_args_doc}
-class GitHubEnterpriseIntegrationArgs {
+class const GitHubEnterpriseIntegrationArgs({
   /// Whether to disable code access for AI reviews
-  final pulumi.Input<bool?>? disableCodeAccessForReviews;
+  final pulumi.Input<bool?>? disableCodeAccessForReviews,
+
   /// Whether to disable detailed property-level diffs in PR comments
-  final pulumi.Input<bool?>? disableDetailedDiff;
+  final pulumi.Input<bool?>? disableDetailedDiff,
+
   /// Whether to disable PR comments while a pull request is in draft
-  final pulumi.Input<bool?>? disableDraftPRComments;
+  final pulumi.Input<bool?>? disableDraftPRComments,
+
   /// Whether to disable Neo AI summaries on PRs
-  final pulumi.Input<bool?>? disableNeoSummaries;
+  final pulumi.Input<bool?>? disableNeoSummaries,
+
   /// Whether to disable PR comments from the Pulumi GitHub App
-  final pulumi.Input<bool?>? disablePRComments;
+  final pulumi.Input<bool?>? disablePRComments,
+
   /// Whether per-user (individual) GitHub Enterprise authentication is enabled. Only applies to self-hosted GitHub Enterprise installations.
-  final pulumi.Input<bool?>? individualAuthEnabled;
+  final pulumi.Input<bool?>? individualAuthEnabled,
+
   /// The GitHub Enterprise integration identifier
-  final pulumi.Input<String> integrationId;
+  required final pulumi.Input<String> integrationId,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
-
-  /// Creates a new [GitHubEnterpriseIntegrationArgs].
-  /// [disableCodeAccessForReviews] Whether to disable code access for AI reviews
-  /// [disableDetailedDiff] Whether to disable detailed property-level diffs in PR comments
-  /// [disableDraftPRComments] Whether to disable PR comments while a pull request is in draft
-  /// [disableNeoSummaries] Whether to disable Neo AI summaries on PRs
-  /// [disablePRComments] Whether to disable PR comments from the Pulumi GitHub App
-  /// [individualAuthEnabled] Whether per-user (individual) GitHub Enterprise authentication is enabled. Only applies to self-hosted GitHub Enterprise installations.
-  /// [integrationId] The GitHub Enterprise integration identifier
-  /// [orgName] The organization name
-  const GitHubEnterpriseIntegrationArgs({
-    this.disableCodeAccessForReviews,
-    this.disableDetailedDiff,
-    this.disableDraftPRComments,
-    this.disableNeoSummaries,
-    this.disablePRComments,
-    this.individualAuthEnabled,
-    required this.integrationId,
-    required this.orgName,
-  });
-
+  required final pulumi.Input<String> orgName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableCodeAccessForReviews': ?disableCodeAccessForReviews,
@@ -57,16 +44,37 @@ class GitHubEnterpriseIntegrationArgs {
     };
   }
 
-  factory GitHubEnterpriseIntegrationArgs.fromMap(Map<String, dynamic> map) {
-    return GitHubEnterpriseIntegrationArgs(
-      disableCodeAccessForReviews: (() { final guardedValue = map['disableCodeAccessForReviews']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disableDetailedDiff: (() { final guardedValue = map['disableDetailedDiff']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disableDraftPRComments: (() { final guardedValue = map['disableDraftPRComments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disableNeoSummaries: (() { final guardedValue = map['disableNeoSummaries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disablePRComments: (() { final guardedValue = map['disablePRComments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      individualAuthEnabled: (() { final guardedValue = map['individualAuthEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      integrationId: pulumi.Input.fromValue(map['integrationId'] as String),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableCodeAccessForReviews: pulumi.decodeOptionalInput(
+        map['disableCodeAccessForReviews'],
+        pulumi.decodeBool,
+      ),
+      disableDetailedDiff: pulumi.decodeOptionalInput(
+        map['disableDetailedDiff'],
+        pulumi.decodeBool,
+      ),
+      disableDraftPRComments: pulumi.decodeOptionalInput(
+        map['disableDraftPRComments'],
+        pulumi.decodeBool,
+      ),
+      disableNeoSummaries: pulumi.decodeOptionalInput(
+        map['disableNeoSummaries'],
+        pulumi.decodeBool,
+      ),
+      disablePRComments: pulumi.decodeOptionalInput(
+        map['disablePRComments'],
+        pulumi.decodeBool,
+      ),
+      individualAuthEnabled: pulumi.decodeOptionalInput(
+        map['individualAuthEnabled'],
+        pulumi.decodeBool,
+      ),
+      integrationId: pulumi.decodeInput(
+        map['integrationId'],
+        pulumi.decodeString,
+      ),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
     );
   }
 }

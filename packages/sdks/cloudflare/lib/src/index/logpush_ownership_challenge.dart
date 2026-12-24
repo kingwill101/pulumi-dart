@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'logpush_ownership_challenge_args.dart';
 import 'logpush_ownership_challenge_state.dart';
 
@@ -126,11 +127,13 @@ import 'logpush_ownership_challenge_state.dart';
 class LogpushOwnershipChallenge extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
   late final pulumi.Output<String> destinationConf;
   late final pulumi.Output<String> filename;
   late final pulumi.Output<String> message;
   late final pulumi.Output<bool> valid;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -143,12 +146,12 @@ class LogpushOwnershipChallenge extends pulumi.CustomResource {
     LogpushOwnershipChallengeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logpushOwnershipChallenge:LogpushOwnershipChallenge',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['destinationConf'],
-        ) {
+         'cloudflare:index/logpushOwnershipChallenge:LogpushOwnershipChallenge',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['destinationConf'],
+       ) {
     accountId = registerOutput<String?>('accountId');
     destinationConf = registerOutput<String>('destinationConf', isSecret: true);
     filename = registerOutput<String>('filename');
@@ -176,11 +179,11 @@ class LogpushOwnershipChallenge extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logpushOwnershipChallenge:LogpushOwnershipChallenge',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/logpushOwnershipChallenge:LogpushOwnershipChallenge',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     destinationConf = registerOutput<String>('destinationConf', isSecret: true);
     filename = registerOutput<String>('filename');
@@ -196,7 +199,7 @@ class LogpushOwnershipChallenge extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['destinationConf'],
+        additionalSecretOutputs: const ['destinationConf'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');

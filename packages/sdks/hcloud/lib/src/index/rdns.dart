@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rdns_args.dart';
 import 'rdns_state.dart';
 
@@ -463,14 +464,19 @@ import 'rdns_state.dart';
 class Rdns extends pulumi.CustomResource {
   /// Domain name `ipAddress` should point to.
   late final pulumi.Output<String> dnsPtr;
+
   /// ID of the Floating IP the `ipAddress` belongs to.
   late final pulumi.Output<int?> floatingIpId;
+
   /// IP address that should point to `dnsPtr`.
   late final pulumi.Output<String> ipAddress;
+
   /// ID of the Load Balancer the `ipAddress` belongs to.
   late final pulumi.Output<int?> loadBalancerId;
+
   /// ID of the Primary IP the `ipAddress` belongs to.
   late final pulumi.Output<int?> primaryIpId;
+
   /// ID of the Server the `ipAddress` belongs to.
   late final pulumi.Output<int?> serverId;
 
@@ -478,16 +484,13 @@ class Rdns extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Rdns]. {@macro pulumi_index_rdns_rdns_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Rdns(
-    String name, {
-    RdnsArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'hcloud:index/rdns:Rdns',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+  Rdns(String name, {RdnsArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'hcloud:index/rdns:Rdns',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+      ) {
     dnsPtr = registerOutput<String>('dnsPtr');
     floatingIpId = registerOutput<int?>('floatingIpId');
     ipAddress = registerOutput<String>('ipAddress');
@@ -515,11 +518,11 @@ class Rdns extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/rdns:Rdns',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/rdns:Rdns',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dnsPtr = registerOutput<String>('dnsPtr');
     floatingIpId = registerOutput<int?>('floatingIpId');
     ipAddress = registerOutput<String>('ipAddress');

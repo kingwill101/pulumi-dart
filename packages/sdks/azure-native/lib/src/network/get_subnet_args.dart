@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubnet.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_subnet_args_doc}
-class GetSubnetArgs {
+class const GetSubnetArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the subnet.
-  final pulumi.Input<String> subnetName;
+  required final pulumi.Input<String> subnetName,
+
   /// The name of the virtual network.
-  final pulumi.Input<String> virtualNetworkName;
-
-  /// Creates a new [GetSubnetArgs].
-  /// [expand] Expands referenced resources.
-  /// [resourceGroupName] The name of the resource group.
-  /// [subnetName] The name of the subnet.
-  /// [virtualNetworkName] The name of the virtual network.
-  const GetSubnetArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.subnetName,
-    required this.virtualNetworkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -37,12 +28,18 @@ class GetSubnetArgs {
     };
   }
 
-  factory GetSubnetArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubnetArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subnetName: pulumi.Input.fromValue(map['subnetName'] as String),
-      virtualNetworkName: pulumi.Input.fromValue(map['virtualNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subnetName: pulumi.decodeInput(map['subnetName'], pulumi.decodeString),
+      virtualNetworkName: pulumi.decodeInput(
+        map['virtualNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

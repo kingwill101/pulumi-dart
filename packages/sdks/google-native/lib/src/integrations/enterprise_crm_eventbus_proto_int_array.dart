@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseCrmEventbusProtoIntArray {
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoIntArray].
-  /// [values] Optional.
-  const EnterpriseCrmEventbusProtoIntArray({
-    this.values,
-  });
-
+class const EnterpriseCrmEventbusProtoIntArray({
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': ?values,
-    };
+    return <String, dynamic>{'values': ?values};
   }
 
-  factory EnterpriseCrmEventbusProtoIntArray.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoIntArray(
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

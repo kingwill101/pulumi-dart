@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_mutual_tls_hostname_settings_args.dart';
 import 'access_mutual_tls_hostname_settings_setting.dart';
 import 'access_mutual_tls_hostname_settings_state.dart';
@@ -166,13 +167,18 @@ import 'access_mutual_tls_hostname_settings_state.dart';
 class AccessMutualTlsHostnameSettings extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Request client certificates for this hostname in China. Can only be set to true if this zone is china network enabled.
   late final pulumi.Output<bool> chinaNetwork;
+
   /// Client Certificate Forwarding is a feature that takes the client cert provided by the eyeball to the edge, and forwards it to the origin as a HTTP header to allow logging on the origin.
   late final pulumi.Output<bool> clientCertificateForwarding;
+
   /// The hostname that these settings apply to.
   late final pulumi.Output<String> hostname;
-  late final pulumi.Output<List<AccessMutualTlsHostnameSettingsSetting>> settings;
+  late final pulumi.Output<List<AccessMutualTlsHostnameSettingsSetting>>
+  settings;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -185,16 +191,27 @@ class AccessMutualTlsHostnameSettings extends pulumi.CustomResource {
     AccessMutualTlsHostnameSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessMutualTlsHostnameSettings:AccessMutualTlsHostnameSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessMutualTlsHostnameSettings:AccessMutualTlsHostnameSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     chinaNetwork = registerOutput<bool>('chinaNetwork');
-    clientCertificateForwarding = registerOutput<bool>('clientCertificateForwarding');
+    clientCertificateForwarding = registerOutput<bool>(
+      'clientCertificateForwarding',
+    );
     hostname = registerOutput<String>('hostname');
-    settings = registerOutput<List<AccessMutualTlsHostnameSettingsSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessMutualTlsHostnameSettingsSetting>(guardedValue, (value) => AccessMutualTlsHostnameSettingsSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<AccessMutualTlsHostnameSettingsSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessMutualTlsHostnameSettingsSetting.fromMap,
+        ),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -217,16 +234,27 @@ class AccessMutualTlsHostnameSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessMutualTlsHostnameSettings:AccessMutualTlsHostnameSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessMutualTlsHostnameSettings:AccessMutualTlsHostnameSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     chinaNetwork = registerOutput<bool>('chinaNetwork');
-    clientCertificateForwarding = registerOutput<bool>('clientCertificateForwarding');
+    clientCertificateForwarding = registerOutput<bool>(
+      'clientCertificateForwarding',
+    );
     hostname = registerOutput<String>('hostname');
-    settings = registerOutput<List<AccessMutualTlsHostnameSettingsSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessMutualTlsHostnameSettingsSetting>(guardedValue, (value) => AccessMutualTlsHostnameSettingsSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<AccessMutualTlsHostnameSettingsSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessMutualTlsHostnameSettingsSetting.fromMap,
+        ),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -241,9 +269,20 @@ class AccessMutualTlsHostnameSettings extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String?>('accountId');
     chinaNetwork = registerOutput<bool>('chinaNetwork');
-    clientCertificateForwarding = registerOutput<bool>('clientCertificateForwarding');
+    clientCertificateForwarding = registerOutput<bool>(
+      'clientCertificateForwarding',
+    );
     hostname = registerOutput<String>('hostname');
-    settings = registerOutput<List<AccessMutualTlsHostnameSettingsSetting>>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessMutualTlsHostnameSettingsSetting>(guardedValue, (value) => AccessMutualTlsHostnameSettingsSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    settings = registerOutput<List<AccessMutualTlsHostnameSettingsSetting>>(
+      'settings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccessMutualTlsHostnameSettingsSetting.fromMap,
+        ),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 }

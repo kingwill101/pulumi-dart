@@ -9,16 +9,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ListInferenceGroupDeltaModelsAsyncArgs {
   /// Gets or sets number of delta models to return. Default: -1, means that all will be returned.
   final pulumi.Input<int?>? count;
+
   /// InferenceGroup name.
   final pulumi.Input<String> groupName;
+
   /// InferencePool name.
   final pulumi.Input<String> poolName;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Gets or sets skip token for paginated response.
   final pulumi.Input<String?>? skipToken;
+
   /// Gets or sets target base model.
   final pulumi.Input<String?>? targetBaseModel;
+
   /// Name of Azure Machine Learning workspace.
   final pulumi.Input<String> workspaceName;
 
@@ -30,7 +36,7 @@ class ListInferenceGroupDeltaModelsAsyncArgs {
   /// [skipToken] Gets or sets skip token for paginated response.
   /// [targetBaseModel] Gets or sets target base model.
   /// [workspaceName] Name of Azure Machine Learning workspace.
-  ListInferenceGroupDeltaModelsAsyncArgs({
+  new({
     pulumi.Input<int?>? count,
     required this.groupName,
     required this.poolName,
@@ -52,15 +58,27 @@ class ListInferenceGroupDeltaModelsAsyncArgs {
     };
   }
 
-  factory ListInferenceGroupDeltaModelsAsyncArgs.fromMap(Map<String, dynamic> map) {
-    return ListInferenceGroupDeltaModelsAsyncArgs(
-      count: (() { final guardedValue = map['count']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      skipToken: (() { final guardedValue = map['skipToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetBaseModel: (() { final guardedValue = map['targetBaseModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeOptionalInput(map['count'], pulumi.decodeInt),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skipToken: pulumi.decodeOptionalInput(
+        map['skipToken'],
+        pulumi.decodeString,
+      ),
+      targetBaseModel: pulumi.decodeOptionalInput(
+        map['targetBaseModel'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

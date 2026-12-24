@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'statement_args.dart';
 import 'statement_parameter.dart';
 import 'statement_state.dart';
@@ -264,23 +265,31 @@ import 'statement_state.dart';
 class Statement extends pulumi.CustomResource {
   /// The cluster identifier. This parameter is required when connecting to a cluster and authenticating using either Secrets Manager or temporary credentials.
   late final pulumi.Output<String?> clusterIdentifier;
+
   /// The name of the database.
   late final pulumi.Output<String> database;
+
   /// The database user name.
   late final pulumi.Output<String?> dbUser;
   late final pulumi.Output<List<StatementParameter>?> parameters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The name or ARN of the secret that enables access to the database.
   late final pulumi.Output<String?> secretArn;
+
   /// The SQL statement text to run.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> sql;
+
   /// The name of the SQL statement. You can name the SQL statement when you create it to identify the query.
   late final pulumi.Output<String?> statementName;
+
   /// A value that indicates whether to send an event to the Amazon EventBridge event bus after the SQL statement runs.
   late final pulumi.Output<bool?> withEvent;
+
   /// The serverless workgroup name. This parameter is required when connecting to a serverless workgroup and authenticating using either Secrets Manager or temporary credentials.
   late final pulumi.Output<String?> workgroupName;
 
@@ -293,15 +302,21 @@ class Statement extends pulumi.CustomResource {
     StatementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshiftdata/statement:Statement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshiftdata/statement:Statement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     clusterIdentifier = registerOutput<String?>('clusterIdentifier');
     database = registerOutput<String>('database');
     dbUser = registerOutput<String?>('dbUser');
-    parameters = registerOutput<List<StatementParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StatementParameter>(guardedValue, (value) => StatementParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<List<StatementParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StatementParameter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     secretArn = registerOutput<String?>('secretArn');
     sql = registerOutput<String>('sql');
@@ -329,15 +344,21 @@ class Statement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshiftdata/statement:Statement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshiftdata/statement:Statement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterIdentifier = registerOutput<String?>('clusterIdentifier');
     database = registerOutput<String>('database');
     dbUser = registerOutput<String?>('dbUser');
-    parameters = registerOutput<List<StatementParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StatementParameter>(guardedValue, (value) => StatementParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<List<StatementParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StatementParameter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     secretArn = registerOutput<String?>('secretArn');
     sql = registerOutput<String>('sql');
@@ -358,7 +379,13 @@ class Statement extends pulumi.CustomResource {
     clusterIdentifier = registerOutput<String?>('clusterIdentifier');
     database = registerOutput<String>('database');
     dbUser = registerOutput<String?>('dbUser');
-    parameters = registerOutput<List<StatementParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StatementParameter>(guardedValue, (value) => StatementParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<List<StatementParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StatementParameter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     secretArn = registerOutput<String?>('secretArn');
     sql = registerOutput<String>('sql');

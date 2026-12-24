@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource Access Rule.
-class ResourceAccessRuleResponse {
+class const ResourceAccessRuleResponse({
   /// Resource Id
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Tenant Id
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [ResourceAccessRuleResponse].
-  /// [resourceId] Resource Id
-  /// [tenantId] Tenant Id
-  const ResourceAccessRuleResponse({
-    this.resourceId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': ?resourceId,
-      'tenantId': ?tenantId,
-    };
+    return <String, dynamic>{'resourceId': ?resourceId, 'tenantId': ?tenantId};
   }
 
-  factory ResourceAccessRuleResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceAccessRuleResponse(
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Variant2 {
-  final pulumi.Input<String> discriminantKind;
-  final pulumi.Input<String?>? extra;
-  final pulumi.Input<String?>? payload;
-
-  /// Creates a new [Variant2].
-  /// [discriminantKind] Required.
-  /// [extra] Optional.
-  /// [payload] Optional.
-  const Variant2({
-    required this.discriminantKind,
-    this.extra,
-    this.payload,
-  });
-
+class const Variant2({
+  required final pulumi.Input<String> discriminantKind,
+  final pulumi.Input<String?>? extra,
+  final pulumi.Input<String?>? payload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discriminantKind': discriminantKind,
@@ -25,11 +15,11 @@ class Variant2 {
     };
   }
 
-  factory Variant2.fromMap(Map<String, dynamic> map) {
-    return Variant2(
-      discriminantKind: pulumi.Input.fromValue(map['discriminantKind'] as String),
-      extra: (() { final guardedValue = map['extra']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      payload: (() { final guardedValue = map['payload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discriminantKind: pulumi.decodeInput(map['discriminantKind'], pulumi.decodeString),
+      extra: pulumi.decodeOptionalInput(map['extra'], pulumi.decodeString),
+      payload: pulumi.decodeOptionalInput(map['payload'], pulumi.decodeString),
     );
   }
 }

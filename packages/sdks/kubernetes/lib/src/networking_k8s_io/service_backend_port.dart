@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServiceBackendPort is the service port being referenced.
-class ServiceBackendPort {
+class const ServiceBackendPort({
   /// name is the name of the port on the Service. This is a mutually exclusive setting with "Number".
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// number is the numerical port number (e.g. 80) on the Service. This is a mutually exclusive setting with "Name".
-  final pulumi.Input<int?>? number;
-
-  /// Creates a new [ServiceBackendPort].
-  /// [name] name is the name of the port on the Service. This is a mutually exclusive setting with "Number".
-  /// [number] number is the numerical port number (e.g. 80) on the Service. This is a mutually exclusive setting with "Name".
-  const ServiceBackendPort({
-    this.name,
-    this.number,
-  });
-
+  final pulumi.Input<int?>? number,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'number': ?number,
-    };
+    return <String, dynamic>{'name': ?name, 'number': ?number};
   }
 
-  factory ServiceBackendPort.fromMap(Map<String, dynamic> map) {
-    return ServiceBackendPort(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      number: (() { final guardedValue = map['number']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      number: pulumi.decodeOptionalInput(map['number'], pulumi.decodeInt),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'input_args_type.dart';
 
 /// An input object, containing all information associated with the named input. All inputs are contained under a streaming job.
@@ -1465,10 +1466,13 @@ import 'input_args_type.dart';
 class InputStreamanalytics extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource name
   late final pulumi.Output<String?> name;
+
   /// The properties that are associated with an input. Required on PUT (CreateOrReplace) requests.
   late final pulumi.Output<dynamic> properties;
+
   /// Resource type
   late final pulumi.Output<String> type;
 
@@ -1481,11 +1485,11 @@ class InputStreamanalytics extends pulumi.CustomResource {
     InputArgsType? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:streamanalytics:Input',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:streamanalytics:Input',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String?>('name');
     properties = registerOutput<dynamic>('properties');
@@ -1502,7 +1506,7 @@ class InputStreamanalytics extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     properties = registerOutput<dynamic>('properties');
     type = registerOutput<String>('type');
   }

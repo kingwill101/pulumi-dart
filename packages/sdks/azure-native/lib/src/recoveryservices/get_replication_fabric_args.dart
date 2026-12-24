@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationFabric.
 /// {@endtemplate}
 /// {@macro pulumi_recoveryservices_get_replication_fabric_args_doc}
-class GetReplicationFabricArgs {
+class const GetReplicationFabricArgs({
   /// Fabric name.
-  final pulumi.Input<String> fabricName;
+  required final pulumi.Input<String> fabricName,
+
   /// OData filter options.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The name of the resource group where the recovery services vault is present.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the recovery services vault.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetReplicationFabricArgs].
-  /// [fabricName] Fabric name.
-  /// [filter] OData filter options.
-  /// [resourceGroupName] The name of the resource group where the recovery services vault is present.
-  /// [resourceName] The name of the recovery services vault.
-  const GetReplicationFabricArgs({
-    required this.fabricName,
-    this.filter,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricName': fabricName,
@@ -37,12 +28,18 @@ class GetReplicationFabricArgs {
     };
   }
 
-  factory GetReplicationFabricArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationFabricArgs(
-      fabricName: pulumi.Input.fromValue(map['fabricName'] as String),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fabricName: pulumi.decodeInput(map['fabricName'], pulumi.decodeString),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

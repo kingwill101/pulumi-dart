@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_config_args.dart';
 import 'get_config_iam_policy_args.dart';
 import 'get_config_iam_policy_result.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetConfigResult> getConfigOutput(
   GetConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:runtimeconfig/v1beta1:getConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:runtimeconfig/v1beta1:getConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -55,11 +58,13 @@ pulumi.Output<GetConfigIamPolicyResult> getConfigIamPolicyOutput(
   GetConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:runtimeconfig/v1beta1:getConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:runtimeconfig/v1beta1:getConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigIamPolicyResult.fromMap);
 }
 
 /// Gets information about a single variable.
@@ -82,11 +87,13 @@ pulumi.Output<GetVariableResult> getVariableOutput(
   GetVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:runtimeconfig/v1beta1:getVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:runtimeconfig/v1beta1:getVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableResult.fromMap);
 }
 
 /// Gets information about a single waiter.
@@ -109,9 +116,11 @@ pulumi.Output<GetWaiterResult> getWaiterOutput(
   GetWaiterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:runtimeconfig/v1beta1:getWaiter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaiterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:runtimeconfig/v1beta1:getWaiter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaiterResult.fromMap);
 }

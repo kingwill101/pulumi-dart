@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a name-pair value for a single label.
-class EndpointMatcherMetadataLabelMatcherMetadataLabelsResponse {
+class const EndpointMatcherMetadataLabelMatcherMetadataLabelsResponse({
   /// Label name presented as key in xDS Node Metadata.
-  final pulumi.Input<String> labelName;
+  required final pulumi.Input<String> labelName,
+
   /// Label value presented as value corresponding to the above key, in xDS Node Metadata.
-  final pulumi.Input<String> labelValue;
-
-  /// Creates a new [EndpointMatcherMetadataLabelMatcherMetadataLabelsResponse].
-  /// [labelName] Label name presented as key in xDS Node Metadata.
-  /// [labelValue] Label value presented as value corresponding to the above key, in xDS Node Metadata.
-  const EndpointMatcherMetadataLabelMatcherMetadataLabelsResponse({
-    required this.labelName,
-    required this.labelValue,
-  });
-
+  required final pulumi.Input<String> labelValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'labelName': labelName,
-      'labelValue': labelValue,
-    };
+    return <String, dynamic>{'labelName': labelName, 'labelValue': labelValue};
   }
 
-  factory EndpointMatcherMetadataLabelMatcherMetadataLabelsResponse.fromMap(Map<String, dynamic> map) {
-    return EndpointMatcherMetadataLabelMatcherMetadataLabelsResponse(
-      labelName: pulumi.Input.fromValue(map['labelName'] as String),
-      labelValue: pulumi.Input.fromValue(map['labelValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labelName: pulumi.decodeInput(map['labelName'], pulumi.decodeString),
+      labelValue: pulumi.decodeInput(map['labelValue'], pulumi.decodeString),
     );
   }
 }

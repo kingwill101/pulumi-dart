@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The secret management settings of the machines in the pool.
-class SecretsManagementSettingsResponse {
+class const SecretsManagementSettingsResponse({
   /// Where to store certificates on the machine.
-  final pulumi.Input<String?>? certificateStoreLocation;
+  final pulumi.Input<String?>? certificateStoreLocation,
+
   /// Name of the certificate store to use on the machine, currently 'My' and 'Root' are supported.
-  final pulumi.Input<String?>? certificateStoreName;
+  final pulumi.Input<String?>? certificateStoreName,
+
   /// Defines if the key of the certificates should be exportable.
-  final pulumi.Input<bool> keyExportable;
+  required final pulumi.Input<bool> keyExportable,
+
   /// The list of certificates to install on all machines in the pool.
-  final pulumi.Input<List<String>> observedCertificates;
-
-  /// Creates a new [SecretsManagementSettingsResponse].
-  /// [certificateStoreLocation] Where to store certificates on the machine.
-  /// [certificateStoreName] Name of the certificate store to use on the machine, currently 'My' and 'Root' are supported.
-  /// [keyExportable] Defines if the key of the certificates should be exportable.
-  /// [observedCertificates] The list of certificates to install on all machines in the pool.
-  const SecretsManagementSettingsResponse({
-    this.certificateStoreLocation,
-    this.certificateStoreName,
-    required this.keyExportable,
-    required this.observedCertificates,
-  });
-
+  required final pulumi.Input<List<String>> observedCertificates,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateStoreLocation': ?certificateStoreLocation,
@@ -34,12 +25,24 @@ class SecretsManagementSettingsResponse {
     };
   }
 
-  factory SecretsManagementSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return SecretsManagementSettingsResponse(
-      certificateStoreLocation: (() { final guardedValue = map['certificateStoreLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateStoreName: (() { final guardedValue = map['certificateStoreName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyExportable: pulumi.Input.fromValue(map['keyExportable'] as bool),
-      observedCertificates: pulumi.Input.fromValue((map['observedCertificates'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateStoreLocation: pulumi.decodeOptionalInput(
+        map['certificateStoreLocation'],
+        pulumi.decodeString,
+      ),
+      certificateStoreName: pulumi.decodeOptionalInput(
+        map['certificateStoreName'],
+        pulumi.decodeString,
+      ),
+      keyExportable: pulumi.decodeInput(
+        map['keyExportable'],
+        pulumi.decodeBool,
+      ),
+      observedCertificates: pulumi.decodeInput(
+        map['observedCertificates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

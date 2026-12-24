@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAlertRuleResource.
 /// {@endtemplate}
 /// {@macro pulumi_databasewatcher_get_alert_rule_resource_args_doc}
-class GetAlertRuleResourceArgs {
+class const GetAlertRuleResourceArgs({
   /// The alert rule proxy resource name.
-  final pulumi.Input<String> alertRuleResourceName;
+  required final pulumi.Input<String> alertRuleResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The database watcher name.
-  final pulumi.Input<String> watcherName;
-
-  /// Creates a new [GetAlertRuleResourceArgs].
-  /// [alertRuleResourceName] The alert rule proxy resource name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [watcherName] The database watcher name.
-  const GetAlertRuleResourceArgs({
-    required this.alertRuleResourceName,
-    required this.resourceGroupName,
-    required this.watcherName,
-  });
-
+  required final pulumi.Input<String> watcherName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertRuleResourceName': alertRuleResourceName,
@@ -32,11 +24,17 @@ class GetAlertRuleResourceArgs {
     };
   }
 
-  factory GetAlertRuleResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetAlertRuleResourceArgs(
-      alertRuleResourceName: pulumi.Input.fromValue(map['alertRuleResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      watcherName: pulumi.Input.fromValue(map['watcherName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertRuleResourceName: pulumi.decodeInput(
+        map['alertRuleResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      watcherName: pulumi.decodeInput(map['watcherName'], pulumi.decodeString),
     );
   }
 }

@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_core_get_resource_group_get_resource_group_args_doc}
-class GetResourceGroupArgs {
+class const GetResourceGroupArgs({
   /// The Name of this Resource Group.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetResourceGroupArgs].
-  /// [name] The Name of this Resource Group.
-  const GetResourceGroupArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetResourceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourceGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

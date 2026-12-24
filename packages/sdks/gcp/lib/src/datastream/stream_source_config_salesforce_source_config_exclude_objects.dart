@@ -1,28 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_source_config_salesforce_source_config_exclude_objects_object.dart';
 
-class StreamSourceConfigSalesforceSourceConfigExcludeObjects {
+class const StreamSourceConfigSalesforceSourceConfigExcludeObjects({
   /// Salesforce objects in data source.
   /// Structure is documented below.
-  final pulumi.Input<List<StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject>> objects;
-
-  /// Creates a new [StreamSourceConfigSalesforceSourceConfigExcludeObjects].
-  /// [objects] Salesforce objects in data source.
-  const StreamSourceConfigSalesforceSourceConfigExcludeObjects({
-    required this.objects,
-  });
-
+  required final pulumi.Input<
+    List<StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject>
+  >
+  objects,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'objects': pulumi.Input.mapInputValue<List<StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject>, List<Map<String, dynamic>>>(objects, (value) => pulumi.Input.encodeList<StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'objects':
+          pulumi.Input.mapInputValue<
+            List<StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject>,
+            List<Map<String, dynamic>>
+          >(
+            objects,
+            (value) =>
+                pulumi.Input.encodeList<
+                  StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory StreamSourceConfigSalesforceSourceConfigExcludeObjects.fromMap(Map<String, dynamic> map) {
-    return StreamSourceConfigSalesforceSourceConfigExcludeObjects(
-      objects: pulumi.Input.fromValue(pulumi.Input.decodeList<StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject>(map['objects']!, (value) => StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objects: pulumi.decodeInput(
+        map['objects'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          StreamSourceConfigSalesforceSourceConfigExcludeObjectsObject.fromMap,
+        ),
+      ),
     );
   }
 }

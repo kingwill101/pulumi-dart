@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessGroupExcludeCommonName {
+class const ZeroTrustAccessGroupExcludeCommonName({
   /// The common name to match.
-  final pulumi.Input<String> commonName;
-
-  /// Creates a new [ZeroTrustAccessGroupExcludeCommonName].
-  /// [commonName] The common name to match.
-  const ZeroTrustAccessGroupExcludeCommonName({
-    required this.commonName,
-  });
-
+  required final pulumi.Input<String> commonName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'commonName': commonName,
-    };
+    return <String, dynamic>{'commonName': commonName};
   }
 
-  factory ZeroTrustAccessGroupExcludeCommonName.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessGroupExcludeCommonName(
-      commonName: pulumi.Input.fromValue(map['commonName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonName: pulumi.decodeInput(map['commonName'], pulumi.decodeString),
     );
   }
 }

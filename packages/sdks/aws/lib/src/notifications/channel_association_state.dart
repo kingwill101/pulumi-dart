@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ChannelAssociation resources.
-class ChannelAssociationState {
+class const ChannelAssociationState({
   /// ARN of the channel to associate with the notification configuration. Must match pattern `^arn:aws:(chatbot|consoleapp|notifications-contacts):[a-zA-Z0-9-]*:[0-9]{12}:[a-zA-Z0-9-_.@]+/[a-zA-Z0-9/_.@:-]+$`.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// ARN of the notification configuration to associate the channel with.
-  final pulumi.Input<String?>? notificationConfigurationArn;
-
-  /// Creates a new [ChannelAssociationState].
-  /// [arn] ARN of the channel to associate with the notification configuration. Must match pattern `^arn:aws:(chatbot|consoleapp|notifications-contacts):[a-zA-Z0-9-]*:[0-9]{12}:[a-zA-Z0-9-_.@]+/[a-zA-Z0-9/_.@:-]+$`.
-  /// [notificationConfigurationArn] ARN of the notification configuration to associate the channel with.
-  const ChannelAssociationState({
-    this.arn,
-    this.notificationConfigurationArn,
-  });
-
+  final pulumi.Input<String?>? notificationConfigurationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -24,10 +17,13 @@ class ChannelAssociationState {
     };
   }
 
-  factory ChannelAssociationState.fromMap(Map<String, dynamic> map) {
-    return ChannelAssociationState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notificationConfigurationArn: (() { final guardedValue = map['notificationConfigurationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      notificationConfigurationArn: pulumi.decodeOptionalInput(
+        map['notificationConfigurationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

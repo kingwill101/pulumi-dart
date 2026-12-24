@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProject.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_project_get_project_args_doc}
-class GetProjectArgs {
+class const GetProjectArgs({
   /// the ID of the project to retrieve
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// the name of the project to retrieve. The data source will raise an error if more than
   /// one project has the provided name or if no project has that name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetProjectArgs].
-  /// [id] the ID of the project to retrieve
-  /// [name] the name of the project to retrieve. The data source will raise an error if more than
-  const GetProjectArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetProjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

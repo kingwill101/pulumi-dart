@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigurationSetVdmOptionGuardianOption {
+class const GetConfigurationSetVdmOptionGuardianOption({
   /// Status of your VDM optimized shared delivery.
-  final pulumi.Input<String> optimizedSharedDelivery;
-
-  /// Creates a new [GetConfigurationSetVdmOptionGuardianOption].
-  /// [optimizedSharedDelivery] Status of your VDM optimized shared delivery.
-  const GetConfigurationSetVdmOptionGuardianOption({
-    required this.optimizedSharedDelivery,
-  });
-
+  required final pulumi.Input<String> optimizedSharedDelivery,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'optimizedSharedDelivery': optimizedSharedDelivery,
     };
   }
 
-  factory GetConfigurationSetVdmOptionGuardianOption.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationSetVdmOptionGuardianOption(
-      optimizedSharedDelivery: pulumi.Input.fromValue(map['optimizedSharedDelivery'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optimizedSharedDelivery: pulumi.decodeInput(
+        map['optimizedSharedDelivery'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

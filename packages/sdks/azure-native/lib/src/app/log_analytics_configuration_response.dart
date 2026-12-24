@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Log Analytics configuration, must only be provided when destination is configured as 'log-analytics'
-class LogAnalyticsConfigurationResponse {
+class const LogAnalyticsConfigurationResponse({
   /// Log analytics customer id
-  final pulumi.Input<String?>? customerId;
+  final pulumi.Input<String?>? customerId,
+
   /// Boolean indicating whether to parse json string log into dynamic json columns
-  final pulumi.Input<bool?>? dynamicJsonColumns;
-
-  /// Creates a new [LogAnalyticsConfigurationResponse].
-  /// [customerId] Log analytics customer id
-  /// [dynamicJsonColumns] Boolean indicating whether to parse json string log into dynamic json columns
-  const LogAnalyticsConfigurationResponse({
-    this.customerId,
-    this.dynamicJsonColumns,
-  });
-
+  final pulumi.Input<bool?>? dynamicJsonColumns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerId': ?customerId,
@@ -24,10 +17,16 @@ class LogAnalyticsConfigurationResponse {
     };
   }
 
-  factory LogAnalyticsConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsConfigurationResponse(
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dynamicJsonColumns: (() { final guardedValue = map['dynamicJsonColumns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerId: pulumi.decodeOptionalInput(
+        map['customerId'],
+        pulumi.decodeString,
+      ),
+      dynamicJsonColumns: pulumi.decodeOptionalInput(
+        map['dynamicJsonColumns'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

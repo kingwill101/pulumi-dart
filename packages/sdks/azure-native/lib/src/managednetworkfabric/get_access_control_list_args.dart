@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessControlList.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_access_control_list_args_doc}
-class GetAccessControlListArgs {
+class const GetAccessControlListArgs({
   /// Name of the Access Control List.
-  final pulumi.Input<String> accessControlListName;
+  required final pulumi.Input<String> accessControlListName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAccessControlListArgs].
-  /// [accessControlListName] Name of the Access Control List.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAccessControlListArgs({
-    required this.accessControlListName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessControlListName': accessControlListName,
@@ -27,10 +20,16 @@ class GetAccessControlListArgs {
     };
   }
 
-  factory GetAccessControlListArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessControlListArgs(
-      accessControlListName: pulumi.Input.fromValue(map['accessControlListName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessControlListName: pulumi.decodeInput(
+        map['accessControlListName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional config for Apple for code flow.
-class GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse {
+class const GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse({
   /// Key ID for the private key.
-  final pulumi.Input<String> keyId;
+  required final pulumi.Input<String> keyId,
+
   /// Private key used for signing the client secret JWT.
-  final pulumi.Input<String> privateKey;
+  required final pulumi.Input<String> privateKey,
+
   /// Apple Developer Team ID.
-  final pulumi.Input<String> teamId;
-
-  /// Creates a new [GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse].
-  /// [keyId] Key ID for the private key.
-  /// [privateKey] Private key used for signing the client secret JWT.
-  /// [teamId] Apple Developer Team ID.
-  const GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse({
-    required this.keyId,
-    required this.privateKey,
-    required this.teamId,
-  });
-
+  required final pulumi.Input<String> teamId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyId': keyId,
@@ -29,11 +21,11 @@ class GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse {
     };
   }
 
-  factory GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIdentitytoolkitAdminV2CodeFlowConfigResponse(
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
-      teamId: pulumi.Input.fromValue(map['teamId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString),
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
+      teamId: pulumi.decodeInput(map['teamId'], pulumi.decodeString),
     );
   }
 }

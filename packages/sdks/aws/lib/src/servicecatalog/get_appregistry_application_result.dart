@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAppregistryApplication.
-class GetAppregistryApplicationResult {
+class const GetAppregistryApplicationResult({
   /// A map with a single tag key-value pair used to associate resources with the application.
-  final Map<String, String>? applicationTag;
+  final Map<String, String>? applicationTag,
+
   /// ARN of the application.
-  final String? arn;
+  final String? arn,
+
   /// Description of the application.
-  final String? description;
-  final String? id;
+  final String? description,
+  final String? id,
+
   /// Name of the application.
-  final String? name;
-  final String? region;
+  final String? name,
+  final String? region,
+
   /// A map of tags assigned to the Application. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetAppregistryApplicationResult].
-  /// [applicationTag] A map with a single tag key-value pair used to associate resources with the application.
-  /// [arn] ARN of the application.
-  /// [description] Description of the application.
-  /// [id] Optional.
-  /// [name] Name of the application.
-  /// [region] Optional.
-  /// [tags] A map of tags assigned to the Application. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const GetAppregistryApplicationResult({
-    this.applicationTag,
-    this.arn,
-    this.description,
-    this.id,
-    this.name,
-    this.region,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationTag': ?applicationTag,
@@ -46,15 +33,24 @@ class GetAppregistryApplicationResult {
     };
   }
 
-  factory GetAppregistryApplicationResult.fromMap(Map<String, dynamic> map) {
-    return GetAppregistryApplicationResult(
-      applicationTag: (() { final guardedValue = map['applicationTag']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationTag: pulumi.decodeOptional(
+        map['applicationTag'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

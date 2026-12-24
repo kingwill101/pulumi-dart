@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig {
+class const RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig({
   /// The match status to assign to the web request if the request doesn't have a valid IP address in the specified position. Valid values include: `MATCH` or `NO_MATCH`.
-  final pulumi.Input<String> fallbackBehavior;
+  required final pulumi.Input<String> fallbackBehavior,
+
   /// The name of the HTTP header to use for the IP address.
-  final pulumi.Input<String> headerName;
-
-  /// Creates a new [RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig].
-  /// [fallbackBehavior] The match status to assign to the web request if the request doesn't have a valid IP address in the specified position. Valid values include: `MATCH` or `NO_MATCH`.
-  /// [headerName] The name of the HTTP header to use for the IP address.
-  const RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig({
-    required this.fallbackBehavior,
-    required this.headerName,
-  });
-
+  required final pulumi.Input<String> headerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fallbackBehavior': fallbackBehavior,
@@ -23,10 +16,13 @@ class RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig {
     };
   }
 
-  factory RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementAsnMatchStatementForwardedIpConfig(
-      fallbackBehavior: pulumi.Input.fromValue(map['fallbackBehavior'] as String),
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fallbackBehavior: pulumi.decodeInput(
+        map['fallbackBehavior'],
+        pulumi.decodeString,
+      ),
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
     );
   }
 }

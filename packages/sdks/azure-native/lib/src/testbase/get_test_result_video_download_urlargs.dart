@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTestResultVideoDownloadURL.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_get_test_result_video_download_urlargs_doc}
-class GetTestResultVideoDownloadURLArgs {
+class const GetTestResultVideoDownloadURLArgs({
   /// The resource name of the Test Base Package.
-  final pulumi.Input<String> packageName;
+  required final pulumi.Input<String> packageName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
+  required final pulumi.Input<String> testBaseAccountName,
+
   /// The Test Result Name. It equals to TestResult-{TestResultId} string.
-  final pulumi.Input<String> testResultName;
-
-  /// Creates a new [GetTestResultVideoDownloadURLArgs].
-  /// [packageName] The resource name of the Test Base Package.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  /// [testResultName] The Test Result Name. It equals to TestResult-{TestResultId} string.
-  const GetTestResultVideoDownloadURLArgs({
-    required this.packageName,
-    required this.resourceGroupName,
-    required this.testBaseAccountName,
-    required this.testResultName,
-  });
-
+  required final pulumi.Input<String> testResultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'packageName': packageName,
@@ -37,12 +28,21 @@ class GetTestResultVideoDownloadURLArgs {
     };
   }
 
-  factory GetTestResultVideoDownloadURLArgs.fromMap(Map<String, dynamic> map) {
-    return GetTestResultVideoDownloadURLArgs(
-      packageName: pulumi.Input.fromValue(map['packageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
-      testResultName: pulumi.Input.fromValue(map['testResultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      packageName: pulumi.decodeInput(map['packageName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
+      testResultName: pulumi.decodeInput(
+        map['testResultName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

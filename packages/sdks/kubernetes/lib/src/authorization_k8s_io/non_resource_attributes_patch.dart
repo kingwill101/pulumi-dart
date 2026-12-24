@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NonResourceAttributes includes the authorization attributes available for non-resource requests to the Authorizer interface
-class NonResourceAttributesPatch {
+class const NonResourceAttributesPatch({
   /// path is the URL path of the request
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// verb is the standard HTTP verb
-  final pulumi.Input<String?>? verb;
-
-  /// Creates a new [NonResourceAttributesPatch].
-  /// [path] path is the URL path of the request
-  /// [verb] verb is the standard HTTP verb
-  const NonResourceAttributesPatch({
-    this.path,
-    this.verb,
-  });
-
+  final pulumi.Input<String?>? verb,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': ?path,
-      'verb': ?verb,
-    };
+    return <String, dynamic>{'path': ?path, 'verb': ?verb};
   }
 
-  factory NonResourceAttributesPatch.fromMap(Map<String, dynamic> map) {
-    return NonResourceAttributesPatch(
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      verb: (() { final guardedValue = map['verb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      verb: pulumi.decodeOptionalInput(map['verb'], pulumi.decodeString),
     );
   }
 }

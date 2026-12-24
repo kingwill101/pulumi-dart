@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_schedule_aiplatform_v1beta1_args_doc}
-class GetScheduleAiplatformV1beta1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> scheduleId;
-
-  /// Creates a new [GetScheduleAiplatformV1beta1Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [scheduleId] Required.
-  const GetScheduleAiplatformV1beta1Args({
-    required this.location,
-    this.project,
-    required this.scheduleId,
-  });
-
+class const GetScheduleAiplatformV1beta1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> scheduleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetScheduleAiplatformV1beta1Args {
     };
   }
 
-  factory GetScheduleAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetScheduleAiplatformV1beta1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduleId: pulumi.Input.fromValue(map['scheduleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      scheduleId: pulumi.decodeInput(map['scheduleId'], pulumi.decodeString),
     );
   }
 }

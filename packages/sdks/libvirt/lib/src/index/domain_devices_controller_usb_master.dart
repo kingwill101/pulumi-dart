@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesControllerUsbMaster {
+class const DomainDevicesControllerUsbMaster({
   /// Sets the starting port number for the master USB controller device configuration.
-  final pulumi.Input<double> startPort;
-
-  /// Creates a new [DomainDevicesControllerUsbMaster].
-  /// [startPort] Sets the starting port number for the master USB controller device configuration.
-  const DomainDevicesControllerUsbMaster({
-    required this.startPort,
-  });
-
+  required final pulumi.Input<double> startPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'startPort': startPort,
-    };
+    return <String, dynamic>{'startPort': startPort};
   }
 
-  factory DomainDevicesControllerUsbMaster.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesControllerUsbMaster(
-      startPort: pulumi.Input.fromValue((map['startPort'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      startPort: pulumi.decodeInput(map['startPort'], pulumi.decodeNumber),
     );
   }
 }

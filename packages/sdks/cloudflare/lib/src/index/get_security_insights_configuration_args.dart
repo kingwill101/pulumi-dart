@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityInsightsConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_security_insights_configuration_get_security_insights_configuration_args_doc}
-class GetSecurityInsightsConfigurationArgs {
+class const GetSecurityInsightsConfigurationArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [GetSecurityInsightsConfigurationArgs].
-  /// [accountId] Identifier.
-  const GetSecurityInsightsConfigurationArgs({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory GetSecurityInsightsConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityInsightsConfigurationArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

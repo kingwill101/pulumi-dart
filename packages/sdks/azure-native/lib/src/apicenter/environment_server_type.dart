@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the server that represents the environment.
-enum EnvironmentServerType implements pulumi.PulumiEnum<String> {
+enum EnvironmentServerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   azureAPIManagement("Azure API Management"),
   azureComputeService("Azure compute service"),
   apigeeAPIManagement("Apigee API Management"),
@@ -10,16 +11,14 @@ enum EnvironmentServerType implements pulumi.PulumiEnum<String> {
   kubernetes("Kubernetes"),
   muleSoftAPIManagement("MuleSoft API Management");
 
-  const EnvironmentServerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnvironmentServerType fromValue(String value) {
-    for (final item in EnvironmentServerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnvironmentServerType value: $value');
-  }
+  static EnvironmentServerType fromValue(String value) => switch (value) {
+    "Azure API Management" => .azureAPIManagement,
+    "Azure compute service" => .azureComputeService,
+    "Apigee API Management" => .apigeeAPIManagement,
+    "AWS API Gateway" => .aWSAPIGateway,
+    "Kong API Gateway" => .kongAPIGateway,
+    "Kubernetes" => .kubernetes,
+    "MuleSoft API Management" => .muleSoftAPIManagement,
+    _ => throw ArgumentError('Unknown EnvironmentServerType value: $value'),
+  };
 }

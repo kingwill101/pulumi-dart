@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_job_args.dart';
 import 'pipeline_job_backfill_pipeline_job.dart';
 import 'pipeline_job_mapping_pipeline_job.dart';
@@ -2198,8 +2199,10 @@ class PipelineJob extends pulumi.CustomResource {
   /// Specifies the backfill configuration.
   /// Structure is documented below.
   late final pulumi.Output<PipelineJobBackfillPipelineJob?> backfillPipelineJob;
+
   /// Healthcare Dataset under which the Pipeline Job is to run
   late final pulumi.Output<String> dataset;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2207,10 +2210,13 @@ class PipelineJob extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// If true, disables writing lineage for the pipeline.
   late final pulumi.Output<bool?> disableLineage;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// User-supplied key-value pairs used to organize Pipeline Jobs.
   /// Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of
   /// maximum 128 bytes, and must conform to the following PCRE regular expression:
@@ -2225,19 +2231,26 @@ class PipelineJob extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Location where the Pipeline Job is to run
   late final pulumi.Output<String> location;
+
   /// Specifies mapping configuration.
   /// Structure is documented below.
   late final pulumi.Output<PipelineJobMappingPipelineJob?> mappingPipelineJob;
+
   /// Specifies the name of the pipeline job. This field is user-assigned.
   late final pulumi.Output<String> name;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Specifies reconciliation configuration.
   /// Structure is documented below.
-  late final pulumi.Output<PipelineJobReconciliationPipelineJob?> reconciliationPipelineJob;
+  late final pulumi.Output<PipelineJobReconciliationPipelineJob?>
+  reconciliationPipelineJob;
+
   /// The fully qualified name of this dataset
   late final pulumi.Output<String> selfLink;
 
@@ -2250,23 +2263,62 @@ class PipelineJob extends pulumi.CustomResource {
     PipelineJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:healthcare/pipelineJob:PipelineJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    backfillPipelineJob = registerOutput<PipelineJobBackfillPipelineJob?>('backfillPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobBackfillPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:healthcare/pipelineJob:PipelineJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    backfillPipelineJob = registerOutput<PipelineJobBackfillPipelineJob?>(
+      'backfillPipelineJob',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineJobBackfillPipelineJob.fromMap,
+      ),
+    );
     dataset = registerOutput<String>('dataset');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableLineage = registerOutput<bool?>('disableLineage');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mappingPipelineJob = registerOutput<PipelineJobMappingPipelineJob?>('mappingPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobMappingPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mappingPipelineJob = registerOutput<PipelineJobMappingPipelineJob?>(
+      'mappingPipelineJob',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineJobMappingPipelineJob.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reconciliationPipelineJob = registerOutput<PipelineJobReconciliationPipelineJob?>('reconciliationPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobReconciliationPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reconciliationPipelineJob =
+        registerOutput<PipelineJobReconciliationPipelineJob?>(
+          'reconciliationPipelineJob',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PipelineJobReconciliationPipelineJob.fromMap,
+          ),
+        );
     selfLink = registerOutput<String>('selfLink');
   }
 
@@ -2289,22 +2341,61 @@ class PipelineJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:healthcare/pipelineJob:PipelineJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backfillPipelineJob = registerOutput<PipelineJobBackfillPipelineJob?>('backfillPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobBackfillPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:healthcare/pipelineJob:PipelineJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backfillPipelineJob = registerOutput<PipelineJobBackfillPipelineJob?>(
+      'backfillPipelineJob',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineJobBackfillPipelineJob.fromMap,
+      ),
+    );
     dataset = registerOutput<String>('dataset');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableLineage = registerOutput<bool?>('disableLineage');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mappingPipelineJob = registerOutput<PipelineJobMappingPipelineJob?>('mappingPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobMappingPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mappingPipelineJob = registerOutput<PipelineJobMappingPipelineJob?>(
+      'mappingPipelineJob',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineJobMappingPipelineJob.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reconciliationPipelineJob = registerOutput<PipelineJobReconciliationPipelineJob?>('reconciliationPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobReconciliationPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reconciliationPipelineJob =
+        registerOutput<PipelineJobReconciliationPipelineJob?>(
+          'reconciliationPipelineJob',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PipelineJobReconciliationPipelineJob.fromMap,
+          ),
+        );
     selfLink = registerOutput<String>('selfLink');
   }
 
@@ -2315,20 +2406,59 @@ class PipelineJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    backfillPipelineJob = registerOutput<PipelineJobBackfillPipelineJob?>('backfillPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobBackfillPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backfillPipelineJob = registerOutput<PipelineJobBackfillPipelineJob?>(
+      'backfillPipelineJob',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineJobBackfillPipelineJob.fromMap,
+      ),
+    );
     dataset = registerOutput<String>('dataset');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableLineage = registerOutput<bool?>('disableLineage');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    mappingPipelineJob = registerOutput<PipelineJobMappingPipelineJob?>('mappingPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobMappingPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reconciliationPipelineJob = registerOutput<PipelineJobReconciliationPipelineJob?>('reconciliationPipelineJob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineJobReconciliationPipelineJob.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mappingPipelineJob = registerOutput<PipelineJobMappingPipelineJob?>(
+      'mappingPipelineJob',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineJobMappingPipelineJob.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reconciliationPipelineJob =
+        registerOutput<PipelineJobReconciliationPipelineJob?>(
+          'reconciliationPipelineJob',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PipelineJobReconciliationPipelineJob.fromMap,
+          ),
+        );
     selfLink = registerOutput<String>('selfLink');
   }
 }

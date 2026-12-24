@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDnssecConfig.
 /// {@endtemplate}
 /// {@macro pulumi_dns_get_dnssec_config_args_doc}
-class GetDnssecConfigArgs {
+class const GetDnssecConfigArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the DNS zone (without a terminating dot).
-  final pulumi.Input<String> zoneName;
-
-  /// Creates a new [GetDnssecConfigArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [zoneName] The name of the DNS zone (without a terminating dot).
-  const GetDnssecConfigArgs({
-    required this.resourceGroupName,
-    required this.zoneName,
-  });
-
+  required final pulumi.Input<String> zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetDnssecConfigArgs {
     };
   }
 
-  factory GetDnssecConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetDnssecConfigArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      zoneName: pulumi.Input.fromValue(map['zoneName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      zoneName: pulumi.decodeInput(map['zoneName'], pulumi.decodeString),
     );
   }
 }

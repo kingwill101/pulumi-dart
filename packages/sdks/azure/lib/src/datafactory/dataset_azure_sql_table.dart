@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_azure_sql_table_args.dart';
 import 'dataset_azure_sql_table_schema_column.dart';
 import 'dataset_azure_sql_table_state.dart';
@@ -270,24 +271,35 @@ import 'dataset_azure_sql_table_state.dart';
 class DatasetAzureSqlTable extends pulumi.CustomResource {
   /// A map of additional properties to associate with the Data Factory Dataset Azure SQL Table.
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Dataset Azure SQL Table.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Dataset Azure SQL Table.
   late final pulumi.Output<String?> description;
+
   /// The folder that this Dataset is in. If not specified, the Dataset will appear at the root level.
   late final pulumi.Output<String?> folder;
+
   /// The Data Factory Linked Service ID in which to associate the Dataset with.
   late final pulumi.Output<String> linkedServiceId;
+
   /// Specifies the name of the Data Factory Dataset Azure SQL Table. Changing this forces a new resource to be created. Must be globally unique. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Dataset Azure SQL Table.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The schema name of the table in the Azure SQL Database.
   late final pulumi.Output<String?> schema;
+
   /// A `schemaColumn` block as defined below.
-  late final pulumi.Output<List<DatasetAzureSqlTableSchemaColumn>?> schemaColumns;
+  late final pulumi.Output<List<DatasetAzureSqlTableSchemaColumn>?>
+  schemaColumns;
+
   /// The table name of the table in the Azure SQL Database.
   late final pulumi.Output<String?> table;
 
@@ -300,21 +312,48 @@ class DatasetAzureSqlTable extends pulumi.CustomResource {
     DatasetAzureSqlTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/datasetAzureSqlTable:DatasetAzureSqlTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:datafactory/datasetAzureSqlTable:DatasetAzureSqlTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     folder = registerOutput<String?>('folder');
     linkedServiceId = registerOutput<String>('linkedServiceId');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     schema = registerOutput<String?>('schema');
-    schemaColumns = registerOutput<List<DatasetAzureSqlTableSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetAzureSqlTableSchemaColumn>(guardedValue, (value) => DatasetAzureSqlTableSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    schemaColumns = registerOutput<List<DatasetAzureSqlTableSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DatasetAzureSqlTableSchemaColumn.fromMap,
+        ),
+      ),
+    );
     table = registerOutput<String?>('table');
   }
 
@@ -337,21 +376,48 @@ class DatasetAzureSqlTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/datasetAzureSqlTable:DatasetAzureSqlTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:datafactory/datasetAzureSqlTable:DatasetAzureSqlTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     folder = registerOutput<String?>('folder');
     linkedServiceId = registerOutput<String>('linkedServiceId');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     schema = registerOutput<String?>('schema');
-    schemaColumns = registerOutput<List<DatasetAzureSqlTableSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetAzureSqlTableSchemaColumn>(guardedValue, (value) => DatasetAzureSqlTableSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    schemaColumns = registerOutput<List<DatasetAzureSqlTableSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DatasetAzureSqlTableSchemaColumn.fromMap,
+        ),
+      ),
+    );
     table = registerOutput<String?>('table');
   }
 
@@ -364,16 +430,43 @@ class DatasetAzureSqlTable extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     folder = registerOutput<String?>('folder');
     linkedServiceId = registerOutput<String>('linkedServiceId');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     schema = registerOutput<String?>('schema');
-    schemaColumns = registerOutput<List<DatasetAzureSqlTableSchemaColumn>?>('schemaColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatasetAzureSqlTableSchemaColumn>(guardedValue, (value) => DatasetAzureSqlTableSchemaColumn.fromMap((value as Map).cast<String, dynamic>())); });
+    schemaColumns = registerOutput<List<DatasetAzureSqlTableSchemaColumn>?>(
+      'schemaColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DatasetAzureSqlTableSchemaColumn.fromMap,
+        ),
+      ),
+    );
     table = registerOutput<String?>('table');
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about the condition of a component.
-class ComponentCondition {
+class const ComponentCondition({
   /// Condition error code for a component. For example, a health check error code.
-  final pulumi.Input<String?>? error;
+  final pulumi.Input<String?>? error,
+
   /// Message about the condition for a component. For example, information about a health check.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Status of the condition for a component. Valid values for "Healthy": "True", "False", or "Unknown".
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Type of condition for a component. Valid value: "Healthy"
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ComponentCondition].
-  /// [error] Condition error code for a component. For example, a health check error code.
-  /// [message] Message about the condition for a component. For example, information about a health check.
-  /// [status] Status of the condition for a component. Valid values for "Healthy": "True", "False", or "Unknown".
-  /// [type] Type of condition for a component. Valid value: "Healthy"
-  const ComponentCondition({
-    this.error,
-    this.message,
-    required this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'error': ?error,
@@ -34,12 +25,12 @@ class ComponentCondition {
     };
   }
 
-  factory ComponentCondition.fromMap(Map<String, dynamic> map) {
-    return ComponentCondition(
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error: pulumi.decodeOptionalInput(map['error'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

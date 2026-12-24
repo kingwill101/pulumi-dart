@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueue.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtasks_v2_get_queue_args_doc}
-class GetQueueArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> queueId;
-
-  /// Creates a new [GetQueueArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [queueId] Required.
-  const GetQueueArgs({
-    required this.location,
-    this.project,
-    required this.queueId,
-  });
-
+class const GetQueueArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> queueId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetQueueArgs {
     };
   }
 
-  factory GetQueueArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueueArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queueId: pulumi.Input.fromValue(map['queueId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      queueId: pulumi.decodeInput(map['queueId'], pulumi.decodeString),
     );
   }
 }

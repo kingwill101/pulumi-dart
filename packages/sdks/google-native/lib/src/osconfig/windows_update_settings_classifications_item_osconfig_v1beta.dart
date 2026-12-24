@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WindowsUpdateSettingsClassificationsItemOsconfigV1beta implements pulumi.PulumiEnum<String> {
+enum WindowsUpdateSettingsClassificationsItemOsconfigV1beta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   classificationUnspecified("CLASSIFICATION_UNSPECIFIED"),
   critical("CRITICAL"),
   security("SECURITY"),
@@ -12,16 +14,21 @@ enum WindowsUpdateSettingsClassificationsItemOsconfigV1beta implements pulumi.Pu
   updateRollup("UPDATE_ROLLUP"),
   update("UPDATE");
 
-  const WindowsUpdateSettingsClassificationsItemOsconfigV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WindowsUpdateSettingsClassificationsItemOsconfigV1beta fromValue(String value) {
-    for (final item in WindowsUpdateSettingsClassificationsItemOsconfigV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WindowsUpdateSettingsClassificationsItemOsconfigV1beta value: $value');
-  }
+  static WindowsUpdateSettingsClassificationsItemOsconfigV1beta fromValue(
+    String value,
+  ) => switch (value) {
+    "CLASSIFICATION_UNSPECIFIED" => .classificationUnspecified,
+    "CRITICAL" => .critical,
+    "SECURITY" => .security,
+    "DEFINITION" => .definition,
+    "DRIVER" => .driver,
+    "FEATURE_PACK" => .featurePack,
+    "SERVICE_PACK" => .servicePack,
+    "TOOL" => .tool,
+    "UPDATE_ROLLUP" => .updateRollup,
+    "UPDATE" => .update,
+    _ => throw ArgumentError(
+      'Unknown WindowsUpdateSettingsClassificationsItemOsconfigV1beta value: $value',
+    ),
+  };
 }

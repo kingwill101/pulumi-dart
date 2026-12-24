@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrefixListLocalRulestack.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_prefix_list_local_rulestack_args_doc}
-class GetPrefixListLocalRulestackArgs {
+class const GetPrefixListLocalRulestackArgs({
   /// LocalRulestack resource name
-  final pulumi.Input<String> localRulestackName;
+  required final pulumi.Input<String> localRulestackName,
+
   /// Local Rule priority
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrefixListLocalRulestackArgs].
-  /// [localRulestackName] LocalRulestack resource name
-  /// [name] Local Rule priority
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPrefixListLocalRulestackArgs({
-    required this.localRulestackName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'localRulestackName': localRulestackName,
@@ -32,11 +24,17 @@ class GetPrefixListLocalRulestackArgs {
     };
   }
 
-  factory GetPrefixListLocalRulestackArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrefixListLocalRulestackArgs(
-      localRulestackName: pulumi.Input.fromValue(map['localRulestackName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localRulestackName: pulumi.decodeInput(
+        map['localRulestackName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

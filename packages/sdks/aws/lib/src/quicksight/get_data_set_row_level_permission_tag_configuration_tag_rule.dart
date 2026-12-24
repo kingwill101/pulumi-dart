@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetRowLevelPermissionTagConfigurationTagRule {
-  final pulumi.Input<String> columnName;
-  final pulumi.Input<String> matchAllValue;
-  final pulumi.Input<String> tagKey;
-  final pulumi.Input<String> tagMultiValueDelimiter;
-
-  /// Creates a new [GetDataSetRowLevelPermissionTagConfigurationTagRule].
-  /// [columnName] Required.
-  /// [matchAllValue] Required.
-  /// [tagKey] Required.
-  /// [tagMultiValueDelimiter] Required.
-  const GetDataSetRowLevelPermissionTagConfigurationTagRule({
-    required this.columnName,
-    required this.matchAllValue,
-    required this.tagKey,
-    required this.tagMultiValueDelimiter,
-  });
-
+class const GetDataSetRowLevelPermissionTagConfigurationTagRule({
+  required final pulumi.Input<String> columnName,
+  required final pulumi.Input<String> matchAllValue,
+  required final pulumi.Input<String> tagKey,
+  required final pulumi.Input<String> tagMultiValueDelimiter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnName': columnName,
@@ -29,12 +17,18 @@ class GetDataSetRowLevelPermissionTagConfigurationTagRule {
     };
   }
 
-  factory GetDataSetRowLevelPermissionTagConfigurationTagRule.fromMap(Map<String, dynamic> map) {
-    return GetDataSetRowLevelPermissionTagConfigurationTagRule(
-      columnName: pulumi.Input.fromValue(map['columnName'] as String),
-      matchAllValue: pulumi.Input.fromValue(map['matchAllValue'] as String),
-      tagKey: pulumi.Input.fromValue(map['tagKey'] as String),
-      tagMultiValueDelimiter: pulumi.Input.fromValue(map['tagMultiValueDelimiter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnName: pulumi.decodeInput(map['columnName'], pulumi.decodeString),
+      matchAllValue: pulumi.decodeInput(
+        map['matchAllValue'],
+        pulumi.decodeString,
+      ),
+      tagKey: pulumi.decodeInput(map['tagKey'], pulumi.decodeString),
+      tagMultiValueDelimiter: pulumi.decodeInput(
+        map['tagMultiValueDelimiter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

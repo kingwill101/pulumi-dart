@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GcpUserAccessBindingScopedAccessSettingScopeClientScopeRestrictedClientApplication {
+class const GcpUserAccessBindingScopedAccessSettingScopeClientScopeRestrictedClientApplication({
   /// The OAuth client ID of the application.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The name of the application. Example: "Cloud Console"
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GcpUserAccessBindingScopedAccessSettingScopeClientScopeRestrictedClientApplication].
-  /// [clientId] The OAuth client ID of the application.
-  /// [name] The name of the application. Example: "Cloud Console"
-  const GcpUserAccessBindingScopedAccessSettingScopeClientScopeRestrictedClientApplication({
-    this.clientId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': ?clientId,
-      'name': ?name,
-    };
+    return <String, dynamic>{'clientId': ?clientId, 'name': ?name};
   }
 
-  factory GcpUserAccessBindingScopedAccessSettingScopeClientScopeRestrictedClientApplication.fromMap(Map<String, dynamic> map) {
-    return GcpUserAccessBindingScopedAccessSettingScopeClientScopeRestrictedClientApplication(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

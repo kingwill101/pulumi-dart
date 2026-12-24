@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iceberg_table_args.dart';
 import 'iceberg_table_partition_spec.dart';
 import 'iceberg_table_schema.dart';
@@ -1898,6 +1899,7 @@ import 'iceberg_table_state.dart';
 class IcebergTable extends pulumi.CustomResource {
   /// The name of the IcebergCatalog.
   late final pulumi.Output<String> catalog;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1905,23 +1907,31 @@ class IcebergTable extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location of the table.
   late final pulumi.Output<String> location;
+
   /// The name of the table.
   late final pulumi.Output<String> name;
+
   /// The parent namespace of the table.
   late final pulumi.Output<String> namespace;
+
   /// The partition spec of the table.
   /// Structure is documented below.
   late final pulumi.Output<IcebergTablePartitionSpec> partitionSpec;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// User-defined properties for the table.
   late final pulumi.Output<Map<String, String>> properties;
+
   /// The schema of the table.
   /// Structure is documented below.
   late final pulumi.Output<IcebergTableSchema> schema;
+
   /// The sort order of the table.
   /// Structure is documented below.
   late final pulumi.Output<IcebergTableSortOrder> sortOrder;
@@ -1935,21 +1945,39 @@ class IcebergTable extends pulumi.CustomResource {
     IcebergTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/icebergTable:IcebergTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:biglake/icebergTable:IcebergTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     catalog = registerOutput<String>('catalog');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
-    partitionSpec = registerOutput<IcebergTablePartitionSpec>('partitionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTablePartitionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partitionSpec = registerOutput<IcebergTablePartitionSpec>(
+      'partitionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTablePartitionSpec.fromMap),
+    );
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    schema = registerOutput<IcebergTableSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTableSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sortOrder = registerOutput<IcebergTableSortOrder>('sortOrder', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTableSortOrder.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<Map<String, String>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    schema = registerOutput<IcebergTableSchema>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTableSchema.fromMap),
+    );
+    sortOrder = registerOutput<IcebergTableSortOrder>(
+      'sortOrder',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTableSortOrder.fromMap),
+    );
   }
 
   /// Gets an existing [IcebergTable] resource's state with the given [name] and [id].
@@ -1971,21 +1999,39 @@ class IcebergTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/icebergTable:IcebergTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/icebergTable:IcebergTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     catalog = registerOutput<String>('catalog');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
-    partitionSpec = registerOutput<IcebergTablePartitionSpec>('partitionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTablePartitionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partitionSpec = registerOutput<IcebergTablePartitionSpec>(
+      'partitionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTablePartitionSpec.fromMap),
+    );
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    schema = registerOutput<IcebergTableSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTableSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sortOrder = registerOutput<IcebergTableSortOrder>('sortOrder', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTableSortOrder.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<Map<String, String>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    schema = registerOutput<IcebergTableSchema>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTableSchema.fromMap),
+    );
+    sortOrder = registerOutput<IcebergTableSortOrder>(
+      'sortOrder',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTableSortOrder.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [IcebergTable] resource.
@@ -2000,12 +2046,30 @@ class IcebergTable extends pulumi.CustomResource {
     catalog = registerOutput<String>('catalog');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
-    partitionSpec = registerOutput<IcebergTablePartitionSpec>('partitionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTablePartitionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partitionSpec = registerOutput<IcebergTablePartitionSpec>(
+      'partitionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTablePartitionSpec.fromMap),
+    );
     project = registerOutput<String>('project');
-    properties = registerOutput<Map<String, String>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    schema = registerOutput<IcebergTableSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTableSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sortOrder = registerOutput<IcebergTableSortOrder>('sortOrder', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergTableSortOrder.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<Map<String, String>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    schema = registerOutput<IcebergTableSchema>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTableSchema.fromMap),
+    );
+    sortOrder = registerOutput<IcebergTableSortOrder>(
+      'sortOrder',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IcebergTableSortOrder.fromMap),
+    );
   }
 }

@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Address information for domain registration.
-class Address {
+class const Address({
   /// First line of an Address.
-  final pulumi.Input<String> address1;
+  required final pulumi.Input<String> address1,
+
   /// The second line of the Address. Optional.
-  final pulumi.Input<String?>? address2;
+  final pulumi.Input<String?>? address2,
+
   /// The city for the address.
-  final pulumi.Input<String> city;
+  required final pulumi.Input<String> city,
+
   /// The country for the address.
-  final pulumi.Input<String> country;
+  required final pulumi.Input<String> country,
+
   /// The postal code for the address.
-  final pulumi.Input<String> postalCode;
+  required final pulumi.Input<String> postalCode,
+
   /// The state or province for the address.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [Address].
-  /// [address1] First line of an Address.
-  /// [address2] The second line of the Address. Optional.
-  /// [city] The city for the address.
-  /// [country] The country for the address.
-  /// [postalCode] The postal code for the address.
-  /// [state] The state or province for the address.
-  const Address({
-    required this.address1,
-    this.address2,
-    required this.city,
-    required this.country,
-    required this.postalCode,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address1': address1,
@@ -44,14 +33,17 @@ class Address {
     };
   }
 
-  factory Address.fromMap(Map<String, dynamic> map) {
-    return Address(
-      address1: pulumi.Input.fromValue(map['address1'] as String),
-      address2: (() { final guardedValue = map['address2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      city: pulumi.Input.fromValue(map['city'] as String),
-      country: pulumi.Input.fromValue(map['country'] as String),
-      postalCode: pulumi.Input.fromValue(map['postalCode'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address1: pulumi.decodeInput(map['address1'], pulumi.decodeString),
+      address2: pulumi.decodeOptionalInput(
+        map['address2'],
+        pulumi.decodeString,
+      ),
+      city: pulumi.decodeInput(map['city'], pulumi.decodeString),
+      country: pulumi.decodeInput(map['country'], pulumi.decodeString),
+      postalCode: pulumi.decodeInput(map['postalCode'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

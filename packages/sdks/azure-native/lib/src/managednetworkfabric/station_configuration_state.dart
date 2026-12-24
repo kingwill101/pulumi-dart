@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enabling a station. Either True/False.
-enum StationConfigurationState implements pulumi.PulumiEnum<String> {
+enum StationConfigurationState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const StationConfigurationState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StationConfigurationState fromValue(String value) {
-    for (final item in StationConfigurationState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StationConfigurationState value: $value');
-  }
+  static StationConfigurationState fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown StationConfigurationState value: $value'),
+  };
 }

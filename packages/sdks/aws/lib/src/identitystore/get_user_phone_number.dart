@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserPhoneNumber {
+class const GetUserPhoneNumber({
   /// When `true`, this is the primary phone number associated with the user.
-  final pulumi.Input<bool> primary;
+  required final pulumi.Input<bool> primary,
+
   /// The type of phone number.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The user's phone number.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetUserPhoneNumber].
-  /// [primary] When `true`, this is the primary phone number associated with the user.
-  /// [type] The type of phone number.
-  /// [value] The user's phone number.
-  const GetUserPhoneNumber({
-    required this.primary,
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'primary': primary,
-      'type': type,
-      'value': value,
-    };
+    return <String, dynamic>{'primary': primary, 'type': type, 'value': value};
   }
 
-  factory GetUserPhoneNumber.fromMap(Map<String, dynamic> map) {
-    return GetUserPhoneNumber(
-      primary: pulumi.Input.fromValue(map['primary'] as bool),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primary: pulumi.decodeInput(map['primary'], pulumi.decodeBool),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

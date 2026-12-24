@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository {
+class const GetRepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository({
   /// Specific uri to the registry, e.g. '"https://registry-1.docker.io"'
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GetRepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository].
-  /// [uri] Specific uri to the registry, e.g. '"https://registry-1.docker.io"'
-  const GetRepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory GetRepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryRemoteRepositoryConfigDockerRepositoryCustomRepository(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

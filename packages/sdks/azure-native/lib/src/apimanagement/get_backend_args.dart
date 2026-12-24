@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackend.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_backend_args_doc}
-class GetBackendArgs {
+class const GetBackendArgs({
   /// Identifier of the Backend entity. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> backendId;
+  required final pulumi.Input<String> backendId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetBackendArgs].
-  /// [backendId] Identifier of the Backend entity. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetBackendArgs({
-    required this.backendId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendId': backendId,
@@ -32,11 +24,14 @@ class GetBackendArgs {
     };
   }
 
-  factory GetBackendArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackendArgs(
-      backendId: pulumi.Input.fromValue(map['backendId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendId: pulumi.decodeInput(map['backendId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

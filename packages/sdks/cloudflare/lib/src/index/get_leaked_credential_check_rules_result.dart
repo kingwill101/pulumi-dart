@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLeakedCredentialCheckRulesResult {
+class const GetLeakedCredentialCheckRulesResult({
   /// Defines the unique ID for this custom detection.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Defines ehe ruleset expression to use in matching the password in a request.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Defines the ruleset expression to use in matching the username in a request.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetLeakedCredentialCheckRulesResult].
-  /// [id] Defines the unique ID for this custom detection.
-  /// [password] Defines ehe ruleset expression to use in matching the password in a request.
-  /// [username] Defines the ruleset expression to use in matching the username in a request.
-  const GetLeakedCredentialCheckRulesResult({
-    required this.id,
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -28,11 +20,11 @@ class GetLeakedCredentialCheckRulesResult {
     };
   }
 
-  factory GetLeakedCredentialCheckRulesResult.fromMap(Map<String, dynamic> map) {
-    return GetLeakedCredentialCheckRulesResult(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

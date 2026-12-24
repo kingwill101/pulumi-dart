@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sku change info of account.
-class SkuChangeInfoResponse {
+class const SkuChangeInfoResponse({
   /// Gets the count of downgrades.
-  final pulumi.Input<double?>? countOfDowngrades;
+  final pulumi.Input<double?>? countOfDowngrades,
+
   /// Gets the count of upgrades after downgrades.
-  final pulumi.Input<double?>? countOfUpgradesAfterDowngrades;
+  final pulumi.Input<double?>? countOfUpgradesAfterDowngrades,
+
   /// Gets the last change date.
-  final pulumi.Input<String?>? lastChangeDate;
-
-  /// Creates a new [SkuChangeInfoResponse].
-  /// [countOfDowngrades] Gets the count of downgrades.
-  /// [countOfUpgradesAfterDowngrades] Gets the count of upgrades after downgrades.
-  /// [lastChangeDate] Gets the last change date.
-  const SkuChangeInfoResponse({
-    this.countOfDowngrades,
-    this.countOfUpgradesAfterDowngrades,
-    this.lastChangeDate,
-  });
-
+  final pulumi.Input<String?>? lastChangeDate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'countOfDowngrades': ?countOfDowngrades,
@@ -29,11 +21,20 @@ class SkuChangeInfoResponse {
     };
   }
 
-  factory SkuChangeInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SkuChangeInfoResponse(
-      countOfDowngrades: (() { final guardedValue = map['countOfDowngrades']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      countOfUpgradesAfterDowngrades: (() { final guardedValue = map['countOfUpgradesAfterDowngrades']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      lastChangeDate: (() { final guardedValue = map['lastChangeDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      countOfDowngrades: pulumi.decodeOptionalInput(
+        map['countOfDowngrades'],
+        pulumi.decodeNumber,
+      ),
+      countOfUpgradesAfterDowngrades: pulumi.decodeOptionalInput(
+        map['countOfUpgradesAfterDowngrades'],
+        pulumi.decodeNumber,
+      ),
+      lastChangeDate: pulumi.decodeOptionalInput(
+        map['lastChangeDate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cache_access_policy_args.dart';
 import 'cache_access_policy_state.dart';
 
@@ -293,8 +294,10 @@ import 'cache_access_policy_state.dart';
 class CacheAccessPolicy extends pulumi.CustomResource {
   /// The name of the Redis Cache Access Policy. Changing this forces a new Redis Cache Access Policy to be created.
   late final pulumi.Output<String> name;
+
   /// Permissions that are going to be assigned to this Redis Cache Access Policy.
   late final pulumi.Output<String> permissions;
+
   /// The ID of the Redis Cache. Changing this forces a new Redis Cache Access Policy to be created.
   late final pulumi.Output<String> redisCacheId;
 
@@ -307,11 +310,11 @@ class CacheAccessPolicy extends pulumi.CustomResource {
     CacheAccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:redis/cacheAccessPolicy:CacheAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:redis/cacheAccessPolicy:CacheAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     permissions = registerOutput<String>('permissions');
     redisCacheId = registerOutput<String>('redisCacheId');
@@ -336,11 +339,11 @@ class CacheAccessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:redis/cacheAccessPolicy:CacheAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:redis/cacheAccessPolicy:CacheAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     permissions = registerOutput<String>('permissions');
     redisCacheId = registerOutput<String>('redisCacheId');
@@ -355,7 +358,7 @@ class CacheAccessPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     permissions = registerOutput<String>('permissions');
     redisCacheId = registerOutput<String>('redisCacheId');
   }

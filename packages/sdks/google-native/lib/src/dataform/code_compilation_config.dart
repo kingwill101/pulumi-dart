@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configures various aspects of Dataform code compilation.
-class CodeCompilationConfig {
+class const CodeCompilationConfig({
   /// Optional. The default schema (BigQuery dataset ID) for assertions.
-  final pulumi.Input<String?>? assertionSchema;
+  final pulumi.Input<String?>? assertionSchema,
+
   /// Optional. The suffix that should be appended to all database (Google Cloud project ID) names.
-  final pulumi.Input<String?>? databaseSuffix;
+  final pulumi.Input<String?>? databaseSuffix,
+
   /// Optional. The default database (Google Cloud project ID).
-  final pulumi.Input<String?>? defaultDatabase;
+  final pulumi.Input<String?>? defaultDatabase,
+
   /// Optional. The default BigQuery location to use. Defaults to "US". See the BigQuery docs for a full list of locations: https://cloud.google.com/bigquery/docs/locations.
-  final pulumi.Input<String?>? defaultLocation;
+  final pulumi.Input<String?>? defaultLocation,
+
   /// Optional. The default schema (BigQuery dataset ID).
-  final pulumi.Input<String?>? defaultSchema;
+  final pulumi.Input<String?>? defaultSchema,
+
   /// Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names.
-  final pulumi.Input<String?>? schemaSuffix;
+  final pulumi.Input<String?>? schemaSuffix,
+
   /// Optional. The prefix that should be prepended to all table names.
-  final pulumi.Input<String?>? tablePrefix;
+  final pulumi.Input<String?>? tablePrefix,
+
   /// Optional. User-defined variables that are made available to project code during compilation.
-  final pulumi.Input<Map<String, String>?>? vars;
-
-  /// Creates a new [CodeCompilationConfig].
-  /// [assertionSchema] Optional. The default schema (BigQuery dataset ID) for assertions.
-  /// [databaseSuffix] Optional. The suffix that should be appended to all database (Google Cloud project ID) names.
-  /// [defaultDatabase] Optional. The default database (Google Cloud project ID).
-  /// [defaultLocation] Optional. The default BigQuery location to use. Defaults to "US". See the BigQuery docs for a full list of locations: https://cloud.google.com/bigquery/docs/locations.
-  /// [defaultSchema] Optional. The default schema (BigQuery dataset ID).
-  /// [schemaSuffix] Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names.
-  /// [tablePrefix] Optional. The prefix that should be prepended to all table names.
-  /// [vars] Optional. User-defined variables that are made available to project code during compilation.
-  const CodeCompilationConfig({
-    this.assertionSchema,
-    this.databaseSuffix,
-    this.defaultDatabase,
-    this.defaultLocation,
-    this.defaultSchema,
-    this.schemaSuffix,
-    this.tablePrefix,
-    this.vars,
-  });
-
+  final pulumi.Input<Map<String, String>?>? vars,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assertionSchema': ?assertionSchema,
@@ -54,16 +41,40 @@ class CodeCompilationConfig {
     };
   }
 
-  factory CodeCompilationConfig.fromMap(Map<String, dynamic> map) {
-    return CodeCompilationConfig(
-      assertionSchema: (() { final guardedValue = map['assertionSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseSuffix: (() { final guardedValue = map['databaseSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultDatabase: (() { final guardedValue = map['defaultDatabase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultLocation: (() { final guardedValue = map['defaultLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultSchema: (() { final guardedValue = map['defaultSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaSuffix: (() { final guardedValue = map['schemaSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tablePrefix: (() { final guardedValue = map['tablePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vars: (() { final guardedValue = map['vars']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assertionSchema: pulumi.decodeOptionalInput(
+        map['assertionSchema'],
+        pulumi.decodeString,
+      ),
+      databaseSuffix: pulumi.decodeOptionalInput(
+        map['databaseSuffix'],
+        pulumi.decodeString,
+      ),
+      defaultDatabase: pulumi.decodeOptionalInput(
+        map['defaultDatabase'],
+        pulumi.decodeString,
+      ),
+      defaultLocation: pulumi.decodeOptionalInput(
+        map['defaultLocation'],
+        pulumi.decodeString,
+      ),
+      defaultSchema: pulumi.decodeOptionalInput(
+        map['defaultSchema'],
+        pulumi.decodeString,
+      ),
+      schemaSuffix: pulumi.decodeOptionalInput(
+        map['schemaSuffix'],
+        pulumi.decodeString,
+      ),
+      tablePrefix: pulumi.decodeOptionalInput(
+        map['tablePrefix'],
+        pulumi.decodeString,
+      ),
+      vars: pulumi.decodeOptionalInput(
+        map['vars'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

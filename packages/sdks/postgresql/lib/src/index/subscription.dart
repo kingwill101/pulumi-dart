@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_args.dart';
 import 'subscription_state.dart';
 
@@ -137,14 +138,19 @@ import 'subscription_state.dart';
 class Subscription extends pulumi.CustomResource {
   /// The connection string to the publisher. It should follow the [keyword/value format](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING)
   late final pulumi.Output<String> conninfo;
+
   /// Specifies whether the command should create the replication slot on the publisher. Default behavior is true
   late final pulumi.Output<bool?> createSlot;
+
   /// Which database to create the subscription on. Defaults to provider database.
   late final pulumi.Output<String> database;
+
   /// The name of the publication.
   late final pulumi.Output<String> name;
+
   /// Names of the publications on the publisher to subscribe to
   late final pulumi.Output<List<String>> publications;
+
   /// Name of the replication slot to use. The default behavior is to use the name of the subscription for the slot name
   late final pulumi.Output<String?> slotName;
 
@@ -157,17 +163,23 @@ class Subscription extends pulumi.CustomResource {
     SubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/subscription:Subscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
-          additionalSecretOutputs: const ['conninfo'],
-        ) {
+         'postgresql:index/subscription:Subscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
+         additionalSecretOutputs: const ['conninfo'],
+       ) {
     conninfo = registerOutput<String>('conninfo', isSecret: true);
     createSlot = registerOutput<bool?>('createSlot');
     database = registerOutput<String>('database');
     this.name = registerOutput<String>('name');
-    publications = registerOutput<List<String>>('publications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    publications = registerOutput<List<String>>(
+      'publications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     slotName = registerOutput<String?>('slotName');
   }
 
@@ -190,16 +202,22 @@ class Subscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/subscription:Subscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'postgresql:index/subscription:Subscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     conninfo = registerOutput<String>('conninfo', isSecret: true);
     createSlot = registerOutput<bool?>('createSlot');
     database = registerOutput<String>('database');
     this.name = registerOutput<String>('name');
-    publications = registerOutput<List<String>>('publications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    publications = registerOutput<List<String>>(
+      'publications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     slotName = registerOutput<String?>('slotName');
   }
 
@@ -210,14 +228,20 @@ class Subscription extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['conninfo'],
+        additionalSecretOutputs: const ['conninfo'],
         isResourceReference: true,
       ) {
     conninfo = registerOutput<String>('conninfo', isSecret: true);
     createSlot = registerOutput<bool?>('createSlot');
     database = registerOutput<String>('database');
-    this.name = registerOutput<String>('name');
-    publications = registerOutput<List<String>>('publications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    publications = registerOutput<List<String>>(
+      'publications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     slotName = registerOutput<String?>('slotName');
   }
 }

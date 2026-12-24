@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'device_managed_networks_args.dart';
 import 'device_managed_networks_config.dart';
 import 'device_managed_networks_state.dart';
@@ -164,12 +165,16 @@ import 'device_managed_networks_state.dart';
 /// ```
 class DeviceManagedNetworks extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The configuration object containing information for the WARP client to detect the managed network.
   late final pulumi.Output<DeviceManagedNetworksConfig> config;
+
   /// The name of the device managed network. This name must be unique.
   late final pulumi.Output<String> name;
+
   /// API UUID.
   late final pulumi.Output<String> networkId;
+
   /// The type of device managed network.
   /// Available values: "tls".
   late final pulumi.Output<String> type;
@@ -183,13 +188,17 @@ class DeviceManagedNetworks extends pulumi.CustomResource {
     DeviceManagedNetworksArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/deviceManagedNetworks:DeviceManagedNetworks',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/deviceManagedNetworks:DeviceManagedNetworks',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<DeviceManagedNetworksConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceManagedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<DeviceManagedNetworksConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceManagedNetworksConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     networkId = registerOutput<String>('networkId');
     type = registerOutput<String>('type');
@@ -214,13 +223,17 @@ class DeviceManagedNetworks extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/deviceManagedNetworks:DeviceManagedNetworks',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/deviceManagedNetworks:DeviceManagedNetworks',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<DeviceManagedNetworksConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceManagedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<DeviceManagedNetworksConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceManagedNetworksConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     networkId = registerOutput<String>('networkId');
     type = registerOutput<String>('type');
@@ -236,8 +249,12 @@ class DeviceManagedNetworks extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<DeviceManagedNetworksConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceManagedNetworksConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    config = registerOutput<DeviceManagedNetworksConfig>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceManagedNetworksConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     networkId = registerOutput<String>('networkId');
     type = registerOutput<String>('type');
   }

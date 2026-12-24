@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProvisionedClusterIdentity {
+class const ProvisionedClusterIdentity({
   /// The Principal ID associated with this Managed Service Identity.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The Tenant ID associated with this Managed Service Identity.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The type of the Managed Identity. The only possible value is `SystemAssigned`. Changing this forces a new Arc Kubernetes Provisioned Cluster to be created.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ProvisionedClusterIdentity].
-  /// [principalId] The Principal ID associated with this Managed Service Identity.
-  /// [tenantId] The Tenant ID associated with this Managed Service Identity.
-  /// [type] The type of the Managed Identity. The only possible value is `SystemAssigned`. Changing this forces a new Arc Kubernetes Provisioned Cluster to be created.
-  const ProvisionedClusterIdentity({
-    this.principalId,
-    this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -28,11 +20,17 @@ class ProvisionedClusterIdentity {
     };
   }
 
-  factory ProvisionedClusterIdentity.fromMap(Map<String, dynamic> map) {
-    return ProvisionedClusterIdentity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

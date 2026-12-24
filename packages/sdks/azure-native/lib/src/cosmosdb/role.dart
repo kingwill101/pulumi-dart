@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The set of roles permitted through this Role Definition.
-class Role {
+class const Role({
   /// The database name the role is applied.
-  final pulumi.Input<String?>? db;
+  final pulumi.Input<String?>? db,
+
   /// The role name.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [Role].
-  /// [db] The database name the role is applied.
-  /// [role] The role name.
-  const Role({
-    this.db,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'db': ?db,
-      'role': ?role,
-    };
+    return <String, dynamic>{'db': ?db, 'role': ?role};
   }
 
-  factory Role.fromMap(Map<String, dynamic> map) {
-    return Role(
-      db: (() { final guardedValue = map['db']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      db: pulumi.decodeOptionalInput(map['db'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

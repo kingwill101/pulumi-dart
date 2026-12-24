@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NodeGroupRolesItem implements pulumi.PulumiEnum<String> {
+enum NodeGroupRolesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   roleUnspecified("ROLE_UNSPECIFIED"),
   driver("DRIVER");
 
-  const NodeGroupRolesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeGroupRolesItem fromValue(String value) {
-    for (final item in NodeGroupRolesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeGroupRolesItem value: $value');
-  }
+  static NodeGroupRolesItem fromValue(String value) => switch (value) {
+    "ROLE_UNSPECIFIED" => .roleUnspecified,
+    "DRIVER" => .driver,
+    _ => throw ArgumentError('Unknown NodeGroupRolesItem value: $value'),
+  };
 }

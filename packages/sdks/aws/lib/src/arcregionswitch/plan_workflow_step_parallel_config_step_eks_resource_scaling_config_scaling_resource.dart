@@ -1,33 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'plan_workflow_step_parallel_config_step_eks_resource_scaling_config_scaling_resource_resource.dart';
 
-class PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResource {
+class const PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResource({
   /// Kubernetes namespace.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// Resources to scale. See `resources` Block for details.
-  final pulumi.Input<List<PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource>?>? resources;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResource].
-  /// [namespace] Kubernetes namespace.
-  /// [resources] Resources to scale. See `resources` Block for details.
-  const PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResource({
-    required this.namespace,
-    this.resources,
-  });
-
+  final pulumi.Input<
+    List<
+      PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource
+    >?
+  >?
+  resources,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespace': namespace,
-      'resources': ?pulumi.Input.mapOptionalInputValue<List<PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource>, List<Map<String, dynamic>>>(resources, (value) => pulumi.Input.encodeList<PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'resources':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource
+            >,
+            List<Map<String, dynamic>>
+          >(
+            resources,
+            (value) =>
+                pulumi.Input.encodeList<
+                  PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResource.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResource(
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource>(guardedValue, (value) => PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      resources: pulumi.decodeOptionalInput(
+        map['resources'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PlanWorkflowStepParallelConfigStepEksResourceScalingConfigScalingResourceResource
+              .fromMap,
+        ),
+      ),
     );
   }
 }

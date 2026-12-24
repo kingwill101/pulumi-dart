@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExternalAccessRule.
 /// {@endtemplate}
 /// {@macro pulumi_vmwareengine_v1_get_external_access_rule_args_doc}
-class GetExternalAccessRuleArgs {
-  final pulumi.Input<String> externalAccessRuleId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> networkPolicyId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetExternalAccessRuleArgs].
-  /// [externalAccessRuleId] Required.
-  /// [location] Required.
-  /// [networkPolicyId] Required.
-  /// [project] Optional.
-  const GetExternalAccessRuleArgs({
-    required this.externalAccessRuleId,
-    required this.location,
-    required this.networkPolicyId,
-    this.project,
-  });
-
+class const GetExternalAccessRuleArgs({
+  required final pulumi.Input<String> externalAccessRuleId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> networkPolicyId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'externalAccessRuleId': externalAccessRuleId,
@@ -33,12 +21,18 @@ class GetExternalAccessRuleArgs {
     };
   }
 
-  factory GetExternalAccessRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetExternalAccessRuleArgs(
-      externalAccessRuleId: pulumi.Input.fromValue(map['externalAccessRuleId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      networkPolicyId: pulumi.Input.fromValue(map['networkPolicyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalAccessRuleId: pulumi.decodeInput(
+        map['externalAccessRuleId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      networkPolicyId: pulumi.decodeInput(
+        map['networkPolicyId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

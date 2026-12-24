@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering OrganizationsFeatures resources.
-class OrganizationsFeaturesState {
+class const OrganizationsFeaturesState({
   /// List of IAM features to enable. Valid values are `RootCredentialsManagement` and `RootSessions`.
-  final pulumi.Input<List<String>?>? enabledFeatures;
-
-  /// Creates a new [OrganizationsFeaturesState].
-  /// [enabledFeatures] List of IAM features to enable. Valid values are `RootCredentialsManagement` and `RootSessions`.
-  const OrganizationsFeaturesState({
-    this.enabledFeatures,
-  });
-
+  final pulumi.Input<List<String>?>? enabledFeatures,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledFeatures': ?enabledFeatures,
-    };
+    return <String, dynamic>{'enabledFeatures': ?enabledFeatures};
   }
 
-  factory OrganizationsFeaturesState.fromMap(Map<String, dynamic> map) {
-    return OrganizationsFeaturesState(
-      enabledFeatures: (() { final guardedValue = map['enabledFeatures']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledFeatures: pulumi.decodeOptionalInput(
+        map['enabledFeatures'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

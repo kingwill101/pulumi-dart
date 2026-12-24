@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInspectTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_dlp_v2_get_inspect_template_args_doc}
-class GetInspectTemplateArgs {
-  final pulumi.Input<String> inspectTemplateId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInspectTemplateArgs].
-  /// [inspectTemplateId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetInspectTemplateArgs({
-    required this.inspectTemplateId,
-    required this.location,
-    this.project,
-  });
-
+class const GetInspectTemplateArgs({
+  required final pulumi.Input<String> inspectTemplateId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inspectTemplateId': inspectTemplateId,
@@ -29,11 +19,14 @@ class GetInspectTemplateArgs {
     };
   }
 
-  factory GetInspectTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetInspectTemplateArgs(
-      inspectTemplateId: pulumi.Input.fromValue(map['inspectTemplateId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inspectTemplateId: pulumi.decodeInput(
+        map['inspectTemplateId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

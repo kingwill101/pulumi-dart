@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesChannelSourceTcpReconnect {
+class const DomainDevicesChannelSourceTcpReconnect({
   /// Enables or disables the automatic reconnection feature for the UNIX domain socket.
-  final pulumi.Input<String> enabled;
+  required final pulumi.Input<String> enabled,
+
   /// Sets the timeout duration for reconnections in the UNIX socket settings.
-  final pulumi.Input<double?>? timeout;
-
-  /// Creates a new [DomainDevicesChannelSourceTcpReconnect].
-  /// [enabled] Enables or disables the automatic reconnection feature for the UNIX domain socket.
-  /// [timeout] Sets the timeout duration for reconnections in the UNIX socket settings.
-  const DomainDevicesChannelSourceTcpReconnect({
-    required this.enabled,
-    this.timeout,
-  });
-
+  final pulumi.Input<double?>? timeout,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'timeout': ?timeout,
-    };
+    return <String, dynamic>{'enabled': enabled, 'timeout': ?timeout};
   }
 
-  factory DomainDevicesChannelSourceTcpReconnect.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesChannelSourceTcpReconnect(
-      enabled: pulumi.Input.fromValue(map['enabled'] as String),
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeString),
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeNumber),
     );
   }
 }

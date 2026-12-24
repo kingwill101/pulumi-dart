@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomerSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_get_customer_subscription_args_doc}
-class GetCustomerSubscriptionArgs {
+class const GetCustomerSubscriptionArgs({
   /// Name of the product.
-  final pulumi.Input<String> customerSubscriptionName;
+  required final pulumi.Input<String> customerSubscriptionName,
+
   /// Name of the Azure Stack registration.
-  final pulumi.Input<String> registrationName;
+  required final pulumi.Input<String> registrationName,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetCustomerSubscriptionArgs].
-  /// [customerSubscriptionName] Name of the product.
-  /// [registrationName] Name of the Azure Stack registration.
-  /// [resourceGroup] Name of the resource group.
-  const GetCustomerSubscriptionArgs({
-    required this.customerSubscriptionName,
-    required this.registrationName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerSubscriptionName': customerSubscriptionName,
@@ -32,11 +24,20 @@ class GetCustomerSubscriptionArgs {
     };
   }
 
-  factory GetCustomerSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomerSubscriptionArgs(
-      customerSubscriptionName: pulumi.Input.fromValue(map['customerSubscriptionName'] as String),
-      registrationName: pulumi.Input.fromValue(map['registrationName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerSubscriptionName: pulumi.decodeInput(
+        map['customerSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      registrationName: pulumi.decodeInput(
+        map['registrationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

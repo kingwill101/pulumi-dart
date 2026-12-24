@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_projects_get_organization_policy_get_organization_policy_args_doc}
-class GetOrganizationPolicyArgs {
+class const GetOrganizationPolicyArgs({
   /// (Required) The name of the Constraint the Policy is configuring, for example, `serviceuser.services`. Check out the [complete list of available constraints](https://docs.cloud.google.com/resource-manager/docs/organization-policy/understanding-constraints#available_constraints).
-  final pulumi.Input<String> constraint;
+  required final pulumi.Input<String> constraint,
+
   /// The project ID.
-  final pulumi.Input<String> project;
-
-  /// Creates a new [GetOrganizationPolicyArgs].
-  /// [constraint] (Required) The name of the Constraint the Policy is configuring, for example, `serviceuser.services`. Check out the [complete list of available constraints](https://docs.cloud.google.com/resource-manager/docs/organization-policy/understanding-constraints#available_constraints).
-  /// [project] The project ID.
-  const GetOrganizationPolicyArgs({
-    required this.constraint,
-    required this.project,
-  });
-
+  required final pulumi.Input<String> project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'constraint': constraint,
-      'project': project,
-    };
+    return <String, dynamic>{'constraint': constraint, 'project': project};
   }
 
-  factory GetOrganizationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationPolicyArgs(
-      constraint: pulumi.Input.fromValue(map['constraint'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      constraint: pulumi.decodeInput(map['constraint'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_check_device_check_config_args.dart';
 import 'app_check_device_check_config_state.dart';
 
@@ -339,19 +340,25 @@ class AppCheckDeviceCheckConfig extends pulumi.CustomResource {
   /// The ID of an
   /// [Apple App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.iosApps#IosApp.FIELDS.app_id).
   late final pulumi.Output<String> appId;
+
   /// The key identifier of a private key enabled with DeviceCheck, created in your Apple Developer account.
   late final pulumi.Output<String> keyId;
+
   /// The relative resource name of the DeviceCheck configuration object
   late final pulumi.Output<String> name;
+
   /// The contents of the private key (.p8) file associated with the key specified by keyId.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> privateKey;
+
   /// Whether the privateKey field was previously set. Since App Check will never return the
   /// privateKey field, this field is the only way to find out whether it was previously set.
   late final pulumi.Output<bool> privateKeySet;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Specifies the duration for which App Check tokens exchanged from DeviceCheck artifacts will be valid.
   /// If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
@@ -366,12 +373,12 @@ class AppCheckDeviceCheckConfig extends pulumi.CustomResource {
     AppCheckDeviceCheckConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckDeviceCheckConfig:AppCheckDeviceCheckConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'gcp:firebase/appCheckDeviceCheckConfig:AppCheckDeviceCheckConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     appId = registerOutput<String>('appId');
     keyId = registerOutput<String>('keyId');
     this.name = registerOutput<String>('name');
@@ -400,11 +407,11 @@ class AppCheckDeviceCheckConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckDeviceCheckConfig:AppCheckDeviceCheckConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appCheckDeviceCheckConfig:AppCheckDeviceCheckConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appId = registerOutput<String>('appId');
     keyId = registerOutput<String>('keyId');
     this.name = registerOutput<String>('name');
@@ -421,12 +428,12 @@ class AppCheckDeviceCheckConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     appId = registerOutput<String>('appId');
     keyId = registerOutput<String>('keyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateKey = registerOutput<String>('privateKey', isSecret: true);
     privateKeySet = registerOutput<bool>('privateKeySet');
     project = registerOutput<String>('project');

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClientTlsPolicyServerValidationCaGrpcEndpoint {
+class const ClientTlsPolicyServerValidationCaGrpcEndpoint({
   /// The target URI of the gRPC endpoint. Only UDS path is supported, and should start with "unix:".
-  final pulumi.Input<String> targetUri;
-
-  /// Creates a new [ClientTlsPolicyServerValidationCaGrpcEndpoint].
-  /// [targetUri] The target URI of the gRPC endpoint. Only UDS path is supported, and should start with "unix:".
-  const ClientTlsPolicyServerValidationCaGrpcEndpoint({
-    required this.targetUri,
-  });
-
+  required final pulumi.Input<String> targetUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetUri': targetUri,
-    };
+    return <String, dynamic>{'targetUri': targetUri};
   }
 
-  factory ClientTlsPolicyServerValidationCaGrpcEndpoint.fromMap(Map<String, dynamic> map) {
-    return ClientTlsPolicyServerValidationCaGrpcEndpoint(
-      targetUri: pulumi.Input.fromValue(map['targetUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetUri: pulumi.decodeInput(map['targetUri'], pulumi.decodeString),
     );
   }
 }

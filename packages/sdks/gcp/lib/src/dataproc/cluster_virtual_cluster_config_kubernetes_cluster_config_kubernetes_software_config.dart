@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig {
+class const ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig({
   /// The components that should be installed in this Dataproc cluster. The key must be a string from the
   /// KubernetesComponent enumeration. The value is the version of the software to be installed. At least one entry must be specified.
   /// * **NOTE** : `component_version[SPARK]` is mandatory to set, or the creation of the cluster will fail.
-  final pulumi.Input<Map<String, String>> componentVersion;
+  required final pulumi.Input<Map<String, String>> componentVersion,
+
   /// The properties to set on daemon config files. Property keys are specified in prefix:property format,
   /// for example spark:spark.kubernetes.container.image.
-  final pulumi.Input<Map<String, String>?>? properties;
-
-  /// Creates a new [ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig].
-  /// [componentVersion] The components that should be installed in this Dataproc cluster. The key must be a string from the
-  /// [properties] The properties to set on daemon config files. Property keys are specified in prefix:property format,
-  const ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig({
-    required this.componentVersion,
-    this.properties,
-  });
-
+  final pulumi.Input<Map<String, String>?>? properties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentVersion': componentVersion,
@@ -26,10 +19,16 @@ class ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig
     };
   }
 
-  factory ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterVirtualClusterConfigKubernetesClusterConfigKubernetesSoftwareConfig(
-      componentVersion: pulumi.Input.fromValue((map['componentVersion'] as Map).cast<String, String>()),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentVersion: pulumi.decodeInput(
+        map['componentVersion'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

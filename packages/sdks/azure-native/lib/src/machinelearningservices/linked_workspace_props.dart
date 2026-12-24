@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// LinkedWorkspace specific properties.
-class LinkedWorkspaceProps {
+class const LinkedWorkspaceProps({
   /// ResourceId of the link target of the linked workspace.
-  final pulumi.Input<String?>? linkedWorkspaceResourceId;
+  final pulumi.Input<String?>? linkedWorkspaceResourceId,
+
   /// ResourceId of the user assigned identity for the linked workspace.
-  final pulumi.Input<String?>? userAssignedIdentityResourceId;
-
-  /// Creates a new [LinkedWorkspaceProps].
-  /// [linkedWorkspaceResourceId] ResourceId of the link target of the linked workspace.
-  /// [userAssignedIdentityResourceId] ResourceId of the user assigned identity for the linked workspace.
-  const LinkedWorkspaceProps({
-    this.linkedWorkspaceResourceId,
-    this.userAssignedIdentityResourceId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkedWorkspaceResourceId': ?linkedWorkspaceResourceId,
@@ -24,10 +17,16 @@ class LinkedWorkspaceProps {
     };
   }
 
-  factory LinkedWorkspaceProps.fromMap(Map<String, dynamic> map) {
-    return LinkedWorkspaceProps(
-      linkedWorkspaceResourceId: (() { final guardedValue = map['linkedWorkspaceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAssignedIdentityResourceId: (() { final guardedValue = map['userAssignedIdentityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedWorkspaceResourceId: pulumi.decodeOptionalInput(
+        map['linkedWorkspaceResourceId'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentityResourceId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

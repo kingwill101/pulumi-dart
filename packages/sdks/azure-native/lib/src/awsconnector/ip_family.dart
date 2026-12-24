@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum IpFamily implements pulumi.PulumiEnum<String> {
+enum IpFamily(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   ipv4("ipv4"),
   ipv6("ipv6");
 
-  const IpFamily(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IpFamily fromValue(String value) {
-    for (final item in IpFamily.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IpFamily value: $value');
-  }
+  static IpFamily fromValue(String value) => switch (value) {
+    "ipv4" => .ipv4,
+    "ipv6" => .ipv6,
+    _ => throw ArgumentError('Unknown IpFamily value: $value'),
+  };
 }

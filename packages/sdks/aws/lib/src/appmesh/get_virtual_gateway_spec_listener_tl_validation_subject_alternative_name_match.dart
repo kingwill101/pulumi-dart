@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualGatewaySpecListenerTlValidationSubjectAlternativeNameMatch {
-  final pulumi.Input<List<String>> exacts;
-
-  /// Creates a new [GetVirtualGatewaySpecListenerTlValidationSubjectAlternativeNameMatch].
-  /// [exacts] Required.
-  const GetVirtualGatewaySpecListenerTlValidationSubjectAlternativeNameMatch({
-    required this.exacts,
-  });
-
+class const GetVirtualGatewaySpecListenerTlValidationSubjectAlternativeNameMatch({
+  required final pulumi.Input<List<String>> exacts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exacts': exacts,
-    };
+    return <String, dynamic>{'exacts': exacts};
   }
 
-  factory GetVirtualGatewaySpecListenerTlValidationSubjectAlternativeNameMatch.fromMap(Map<String, dynamic> map) {
-    return GetVirtualGatewaySpecListenerTlValidationSubjectAlternativeNameMatch(
-      exacts: pulumi.Input.fromValue((map['exacts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exacts: pulumi.decodeInput(
+        map['exacts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScopeAccessReviewScheduleDefinitionById.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_scope_access_review_schedule_definition_by_id_args_doc}
-class GetScopeAccessReviewScheduleDefinitionByIdArgs {
+class const GetScopeAccessReviewScheduleDefinitionByIdArgs({
   /// The id of the access review schedule definition.
-  final pulumi.Input<String> scheduleDefinitionId;
+  required final pulumi.Input<String> scheduleDefinitionId,
+
   /// The scope of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetScopeAccessReviewScheduleDefinitionByIdArgs].
-  /// [scheduleDefinitionId] The id of the access review schedule definition.
-  /// [scope] The scope of the resource.
-  const GetScopeAccessReviewScheduleDefinitionByIdArgs({
-    required this.scheduleDefinitionId,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scheduleDefinitionId': scheduleDefinitionId,
@@ -27,10 +20,13 @@ class GetScopeAccessReviewScheduleDefinitionByIdArgs {
     };
   }
 
-  factory GetScopeAccessReviewScheduleDefinitionByIdArgs.fromMap(Map<String, dynamic> map) {
-    return GetScopeAccessReviewScheduleDefinitionByIdArgs(
-      scheduleDefinitionId: pulumi.Input.fromValue(map['scheduleDefinitionId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scheduleDefinitionId: pulumi.decodeInput(
+        map['scheduleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Mapping of user object ID to role assignments.
-class UserRoleAssignment {
+class const UserRoleAssignment({
   /// A map of roles to assign to the parent user.
-  final pulumi.Input<List<String>?>? roles;
-
-  /// Creates a new [UserRoleAssignment].
-  /// [roles] A map of roles to assign to the parent user.
-  const UserRoleAssignment({
-    this.roles,
-  });
-
+  final pulumi.Input<List<String>?>? roles,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'roles': ?roles,
-    };
+    return <String, dynamic>{'roles': ?roles};
   }
 
-  factory UserRoleAssignment.fromMap(Map<String, dynamic> map) {
-    return UserRoleAssignment(
-      roles: (() { final guardedValue = map['roles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roles: pulumi.decodeOptionalInput(
+        map['roles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

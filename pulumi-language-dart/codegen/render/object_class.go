@@ -13,12 +13,32 @@ func ObjectClass(declaration dartir.ObjectClass) []byte {
 	writeImports(&b, declaration.Imports)
 	b.WriteString("\n")
 	writeObjectClassDocs(&b, declaration)
-	fmt.Fprintf(&b, "class %s {\n", declaration.Name)
+	primary := true
 	for _, property := range declaration.Properties {
-		WriteDocComment(&b, "  ", property.Docs)
-		fmt.Fprintf(&b, "  final %s %s;\n", property.FieldType, property.FieldName)
+		primary = primary && property.DefaultExpression == ""
 	}
-	writeObjectConstructor(&b, declaration)
+	switch {
+	case len(declaration.Properties) == 0:
+		fmt.Fprintf(&b, "class const %s() {\n", declaration.Name)
+	case primary:
+		fmt.Fprintf(&b, "class const %s({\n", declaration.Name)
+		for _, property := range declaration.Properties {
+			WriteDocComment(&b, "  ", property.Docs)
+			b.WriteString("  ")
+			if property.Required {
+				b.WriteString("required ")
+			}
+			fmt.Fprintf(&b, "final %s %s,\n", property.FieldType, property.FieldName)
+		}
+		b.WriteString("}) {\n")
+	default:
+		fmt.Fprintf(&b, "class %s {\n", declaration.Name)
+		for _, property := range declaration.Properties {
+			WriteDocComment(&b, "  ", property.Docs)
+			fmt.Fprintf(&b, "  final %s %s;\n", property.FieldType, property.FieldName)
+		}
+		writeObjectConstructor(&b, declaration)
+	}
 	writeObjectToMap(&b, declaration.Properties)
 	writeObjectFromMap(&b, declaration)
 	b.WriteString("}\n")
@@ -46,23 +66,11 @@ func writeObjectClassDocs(b *strings.Builder, declaration dartir.ObjectClass) {
 }
 
 func writeObjectConstructor(b *strings.Builder, declaration dartir.ObjectClass) {
-	if len(declaration.Properties) == 0 {
-		fmt.Fprintf(b, "\n  const %s();\n\n", declaration.Name)
-		return
-	}
 	fmt.Fprintf(b, "\n  /// Creates a new [%s].\n", declaration.Name)
 	for _, property := range declaration.Properties {
 		fmt.Fprintf(b, "  /// [%s] %s\n", property.FieldName, property.ConstructorDocs)
 	}
-	hasDefaults := false
-	for _, property := range declaration.Properties {
-		hasDefaults = hasDefaults || property.DefaultExpression != ""
-	}
-	constructorModifier := "const "
-	if hasDefaults {
-		constructorModifier = ""
-	}
-	fmt.Fprintf(b, "  %s%s({\n", constructorModifier, declaration.Name)
+	b.WriteString("  new({\n")
 	for _, property := range declaration.Properties {
 		if property.DefaultExpression != "" {
 			parameterType := property.FieldType
@@ -77,15 +85,14 @@ func writeObjectConstructor(b *strings.Builder, declaration dartir.ObjectClass) 
 		}
 	}
 	b.WriteString("  })")
-	if hasDefaults {
-		separator := " :"
-		for _, property := range declaration.Properties {
-			if property.DefaultExpression == "" {
-				continue
-			}
-			fmt.Fprintf(b, "%s %s = %s ?? %s", separator, property.FieldName, property.FieldName, property.DefaultExpression)
-			separator = ","
+
+	separator := " :"
+	for _, property := range declaration.Properties {
+		if property.DefaultExpression == "" {
+			continue
 		}
+		fmt.Fprintf(b, "%s %s = %s ?? %s", separator, property.FieldName, property.FieldName, property.DefaultExpression)
+		separator = ","
 	}
 	b.WriteString(";\n\n")
 }
@@ -103,8 +110,8 @@ func writeObjectToMap(b *strings.Builder, properties []dartir.ObjectProperty) {
 }
 
 func writeObjectFromMap(b *strings.Builder, declaration dartir.ObjectClass) {
-	fmt.Fprintf(b, "  factory %s.fromMap(Map<String, dynamic> map) {\n", declaration.Name)
-	fmt.Fprintf(b, "    return %s(\n", declaration.Name)
+	b.WriteString("  factory fromMap(Map<String, dynamic> map) {\n")
+	b.WriteString("    return .new(\n")
 	for _, property := range declaration.Properties {
 		fmt.Fprintf(b, "      %s: %s,\n", property.FieldName, property.FromMapExpression)
 	}

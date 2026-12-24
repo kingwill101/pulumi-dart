@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRandomPassword.
 /// {@endtemplate}
 /// {@macro pulumi_secretsmanager_get_random_password_get_random_password_args_doc}
-class GetRandomPasswordArgs {
+class const GetRandomPasswordArgs({
   /// String of the characters that you don't want in the password.
-  final pulumi.Input<String?>? excludeCharacters;
+  final pulumi.Input<String?>? excludeCharacters,
+
   /// Whether to exclude lowercase letters from the password.
-  final pulumi.Input<bool?>? excludeLowercase;
+  final pulumi.Input<bool?>? excludeLowercase,
+
   /// Whether to exclude numbers from the password.
-  final pulumi.Input<bool?>? excludeNumbers;
+  final pulumi.Input<bool?>? excludeNumbers,
+
   /// Whether to exclude the following punctuation characters from the password: ``! " # $ % & ' ( ) * + , - . / : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~ .``
-  final pulumi.Input<bool?>? excludePunctuation;
+  final pulumi.Input<bool?>? excludePunctuation,
+
   /// Whether to exclude uppercase letters from the password.
-  final pulumi.Input<bool?>? excludeUppercase;
+  final pulumi.Input<bool?>? excludeUppercase,
+
   /// Whether to include the space character.
-  final pulumi.Input<bool?>? includeSpace;
+  final pulumi.Input<bool?>? includeSpace,
+
   /// Length of the password.
-  final pulumi.Input<int?>? passwordLength;
+  final pulumi.Input<int?>? passwordLength,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Whether to include at least one upper and lowercase letter, one number, and one punctuation.
-  final pulumi.Input<bool?>? requireEachIncludedType;
-
-  /// Creates a new [GetRandomPasswordArgs].
-  /// [excludeCharacters] String of the characters that you don't want in the password.
-  /// [excludeLowercase] Whether to exclude lowercase letters from the password.
-  /// [excludeNumbers] Whether to exclude numbers from the password.
-  /// [excludePunctuation] Whether to exclude the following punctuation characters from the password: ``! " # $ % & ' ( ) * + , - . / : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~ .``
-  /// [excludeUppercase] Whether to exclude uppercase letters from the password.
-  /// [includeSpace] Whether to include the space character.
-  /// [passwordLength] Length of the password.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [requireEachIncludedType] Whether to include at least one upper and lowercase letter, one number, and one punctuation.
-  const GetRandomPasswordArgs({
-    this.excludeCharacters,
-    this.excludeLowercase,
-    this.excludeNumbers,
-    this.excludePunctuation,
-    this.excludeUppercase,
-    this.includeSpace,
-    this.passwordLength,
-    this.region,
-    this.requireEachIncludedType,
-  });
-
+  final pulumi.Input<bool?>? requireEachIncludedType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludeCharacters': ?excludeCharacters,
@@ -62,17 +48,41 @@ class GetRandomPasswordArgs {
     };
   }
 
-  factory GetRandomPasswordArgs.fromMap(Map<String, dynamic> map) {
-    return GetRandomPasswordArgs(
-      excludeCharacters: (() { final guardedValue = map['excludeCharacters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      excludeLowercase: (() { final guardedValue = map['excludeLowercase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      excludeNumbers: (() { final guardedValue = map['excludeNumbers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      excludePunctuation: (() { final guardedValue = map['excludePunctuation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      excludeUppercase: (() { final guardedValue = map['excludeUppercase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      includeSpace: (() { final guardedValue = map['includeSpace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      passwordLength: (() { final guardedValue = map['passwordLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requireEachIncludedType: (() { final guardedValue = map['requireEachIncludedType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeCharacters: pulumi.decodeOptionalInput(
+        map['excludeCharacters'],
+        pulumi.decodeString,
+      ),
+      excludeLowercase: pulumi.decodeOptionalInput(
+        map['excludeLowercase'],
+        pulumi.decodeBool,
+      ),
+      excludeNumbers: pulumi.decodeOptionalInput(
+        map['excludeNumbers'],
+        pulumi.decodeBool,
+      ),
+      excludePunctuation: pulumi.decodeOptionalInput(
+        map['excludePunctuation'],
+        pulumi.decodeBool,
+      ),
+      excludeUppercase: pulumi.decodeOptionalInput(
+        map['excludeUppercase'],
+        pulumi.decodeBool,
+      ),
+      includeSpace: pulumi.decodeOptionalInput(
+        map['includeSpace'],
+        pulumi.decodeBool,
+      ),
+      passwordLength: pulumi.decodeOptionalInput(
+        map['passwordLength'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      requireEachIncludedType: pulumi.decodeOptionalInput(
+        map['requireEachIncludedType'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

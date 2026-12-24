@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess {
+class const ClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess({
   /// Public access type. Valid values: `DISABLED`, `SERVICE_PROVIDED_EIPS`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess].
-  /// [type] Public access type. Valid values: `DISABLED`, `SERVICE_PROVIDED_EIPS`.
-  const ClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess({
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory ClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess.fromMap(Map<String, dynamic> map) {
-    return ClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

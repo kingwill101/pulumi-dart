@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallRule.
 /// {@endtemplate}
 /// {@macro pulumi_databasefleetmanager_get_firewall_rule_args_doc}
-class GetFirewallRuleArgs {
+class const GetFirewallRuleArgs({
   /// Name of the firewall rule.
-  final pulumi.Input<String> firewallRuleName;
+  required final pulumi.Input<String> firewallRuleName,
+
   /// Name of the database fleet.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// Name of the fleetspace.
-  final pulumi.Input<String> fleetspaceName;
+  required final pulumi.Input<String> fleetspaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFirewallRuleArgs].
-  /// [firewallRuleName] Name of the firewall rule.
-  /// [fleetName] Name of the database fleet.
-  /// [fleetspaceName] Name of the fleetspace.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetFirewallRuleArgs({
-    required this.firewallRuleName,
-    required this.fleetName,
-    required this.fleetspaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallRuleName': firewallRuleName,
@@ -37,12 +28,21 @@ class GetFirewallRuleArgs {
     };
   }
 
-  factory GetFirewallRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallRuleArgs(
-      firewallRuleName: pulumi.Input.fromValue(map['firewallRuleName'] as String),
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      fleetspaceName: pulumi.Input.fromValue(map['fleetspaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallRuleName: pulumi.decodeInput(
+        map['firewallRuleName'],
+        pulumi.decodeString,
+      ),
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      fleetspaceName: pulumi.decodeInput(
+        map['fleetspaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

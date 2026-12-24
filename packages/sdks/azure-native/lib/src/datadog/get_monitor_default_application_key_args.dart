@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMonitorDefaultApplicationKey.
 /// {@endtemplate}
 /// {@macro pulumi_datadog_get_monitor_default_application_key_args_doc}
-class GetMonitorDefaultApplicationKeyArgs {
+class const GetMonitorDefaultApplicationKeyArgs({
   /// Monitor resource name
-  final pulumi.Input<String> monitorName;
+  required final pulumi.Input<String> monitorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMonitorDefaultApplicationKeyArgs].
-  /// [monitorName] Monitor resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMonitorDefaultApplicationKeyArgs({
-    required this.monitorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monitorName': monitorName,
@@ -27,10 +20,13 @@ class GetMonitorDefaultApplicationKeyArgs {
     };
   }
 
-  factory GetMonitorDefaultApplicationKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetMonitorDefaultApplicationKeyArgs(
-      monitorName: pulumi.Input.fromValue(map['monitorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monitorName: pulumi.decodeInput(map['monitorName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

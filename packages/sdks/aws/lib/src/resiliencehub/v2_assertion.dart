@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_assertion_args.dart';
 import 'v2_assertion_state.dart';
 
@@ -144,10 +145,13 @@ import 'v2_assertion_state.dart';
 class V2Assertion extends pulumi.CustomResource {
   /// Unique identifier of the assertion.
   late final pulumi.Output<String> assertionId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the service this assertion belongs to. Changing this value requires creating a new resource.
   late final pulumi.Output<String> serviceArn;
+
   /// Text of the resilience assertion.
   ///
   /// The following arguments are optional:
@@ -162,11 +166,11 @@ class V2Assertion extends pulumi.CustomResource {
     V2AssertionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2Assertion:V2Assertion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/v2Assertion:V2Assertion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     assertionId = registerOutput<String>('assertionId');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
@@ -192,11 +196,11 @@ class V2Assertion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2Assertion:V2Assertion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/v2Assertion:V2Assertion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assertionId = registerOutput<String>('assertionId');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');

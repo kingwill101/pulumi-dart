@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_link_args.dart';
 import 'get_app_link_member_args.dart';
 import 'get_app_link_member_result.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAppLinkResult> getAppLinkOutput(
   GetAppLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applink:getAppLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applink:getAppLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppLinkResult.fromMap);
 }
 
 /// Get an AppLinkMember.
@@ -55,9 +58,11 @@ pulumi.Output<GetAppLinkMemberResult> getAppLinkMemberOutput(
   GetAppLinkMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applink:getAppLinkMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppLinkMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applink:getAppLinkMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppLinkMemberResult.fromMap);
 }

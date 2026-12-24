@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'traffic_manager_nested_endpoint_args.dart';
 import 'traffic_manager_nested_endpoint_custom_header.dart';
 import 'traffic_manager_nested_endpoint_state.dart';
@@ -523,31 +524,44 @@ import 'traffic_manager_nested_endpoint_subnet.dart';
 /// ```
 class TrafficManagerNestedEndpoint extends pulumi.CustomResource {
   /// One or more `customHeader` blocks as defined below.
-  late final pulumi.Output<List<TrafficManagerNestedEndpointCustomHeader>?> customHeaders;
+  late final pulumi.Output<List<TrafficManagerNestedEndpointCustomHeader>?>
+  customHeaders;
+
   /// Is the endpoint enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Specifies the Azure location of the Endpoint, this must be specified for Profiles using the `Performance` routing method.
   late final pulumi.Output<String> endpointLocation;
+
   /// A list of Geographic Regions used to distribute traffic, such as `WORLD`, `UK` or `DE`. The same location can't be specified in two endpoints. [See the Geographic Hierarchies documentation for more information](https://docs.microsoft.com/rest/api/trafficmanager/geographichierarchies/getdefault).
   late final pulumi.Output<List<String>?> geoMappings;
+
   /// This argument specifies the minimum number of endpoints that must be ‘online’ in the child profile in order for the parent profile to direct traffic to any of the endpoints in that child profile. This value must be larger than `0`.
   ///
   /// &gt; **Note:** If `minChildEndpoints` is less than either `minimumRequiredChildEndpointsIpv4` or `minimumRequiredChildEndpointsIpv6`, then it won't have any effect.
   late final pulumi.Output<int> minimumChildEndpoints;
+
   /// This argument specifies the minimum number of IPv4 (DNS record type A) endpoints that must be ‘online’ in the child profile in order for the parent profile to direct traffic to any of the endpoints in that child profile. This argument only applies to Endpoints of type `nestedEndpoints` and
   late final pulumi.Output<int?> minimumRequiredChildEndpointsIpv4;
+
   /// This argument specifies the minimum number of IPv6 (DNS record type AAAA) endpoints that must be ‘online’ in the child profile in order for the parent profile to direct traffic to any of the endpoints in that child profile. This argument only applies to Endpoints of type `nestedEndpoints` and
   late final pulumi.Output<int?> minimumRequiredChildEndpointsIpv6;
+
   /// The name of the External Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the priority of this Endpoint, this must be specified for Profiles using the `Priority` traffic routing method. Supports values between 1 and 1000, with no Endpoints sharing the same value. If omitted the value will be computed in order of creation.
   late final pulumi.Output<int> priority;
+
   /// The ID of the Traffic Manager Profile that this External Endpoint should be created within. Changing this forces a new resource to be created.
   late final pulumi.Output<String> profileId;
+
   /// One or more `subnet` blocks as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<TrafficManagerNestedEndpointSubnet>?> subnets;
+
   /// The resource id of an Azure resource to target.
   late final pulumi.Output<String> targetResourceId;
+
   /// Specifies how much traffic should be distributed to this endpoint, this must be specified for Profiles using the Weighted traffic routing method. Valid values are between `1` and `1000`. Defaults to `1`.
   late final pulumi.Output<int?> weight;
 
@@ -560,22 +574,51 @@ class TrafficManagerNestedEndpoint extends pulumi.CustomResource {
     TrafficManagerNestedEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/trafficManagerNestedEndpoint:TrafficManagerNestedEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    customHeaders = registerOutput<List<TrafficManagerNestedEndpointCustomHeader>?>('customHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerNestedEndpointCustomHeader>(guardedValue, (value) => TrafficManagerNestedEndpointCustomHeader.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/trafficManagerNestedEndpoint:TrafficManagerNestedEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    customHeaders =
+        registerOutput<List<TrafficManagerNestedEndpointCustomHeader>?>(
+          'customHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficManagerNestedEndpointCustomHeader.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     endpointLocation = registerOutput<String>('endpointLocation');
-    geoMappings = registerOutput<List<String>?>('geoMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoMappings = registerOutput<List<String>?>(
+      'geoMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     minimumChildEndpoints = registerOutput<int>('minimumChildEndpoints');
-    minimumRequiredChildEndpointsIpv4 = registerOutput<int?>('minimumRequiredChildEndpointsIpv4');
-    minimumRequiredChildEndpointsIpv6 = registerOutput<int?>('minimumRequiredChildEndpointsIpv6');
+    minimumRequiredChildEndpointsIpv4 = registerOutput<int?>(
+      'minimumRequiredChildEndpointsIpv4',
+    );
+    minimumRequiredChildEndpointsIpv6 = registerOutput<int?>(
+      'minimumRequiredChildEndpointsIpv6',
+    );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     profileId = registerOutput<String>('profileId');
-    subnets = registerOutput<List<TrafficManagerNestedEndpointSubnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerNestedEndpointSubnet>(guardedValue, (value) => TrafficManagerNestedEndpointSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    subnets = registerOutput<List<TrafficManagerNestedEndpointSubnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficManagerNestedEndpointSubnet.fromMap,
+        ),
+      ),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
     weight = registerOutput<int?>('weight');
   }
@@ -599,22 +642,51 @@ class TrafficManagerNestedEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/trafficManagerNestedEndpoint:TrafficManagerNestedEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    customHeaders = registerOutput<List<TrafficManagerNestedEndpointCustomHeader>?>('customHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerNestedEndpointCustomHeader>(guardedValue, (value) => TrafficManagerNestedEndpointCustomHeader.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/trafficManagerNestedEndpoint:TrafficManagerNestedEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    customHeaders =
+        registerOutput<List<TrafficManagerNestedEndpointCustomHeader>?>(
+          'customHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficManagerNestedEndpointCustomHeader.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     endpointLocation = registerOutput<String>('endpointLocation');
-    geoMappings = registerOutput<List<String>?>('geoMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoMappings = registerOutput<List<String>?>(
+      'geoMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     minimumChildEndpoints = registerOutput<int>('minimumChildEndpoints');
-    minimumRequiredChildEndpointsIpv4 = registerOutput<int?>('minimumRequiredChildEndpointsIpv4');
-    minimumRequiredChildEndpointsIpv6 = registerOutput<int?>('minimumRequiredChildEndpointsIpv6');
+    minimumRequiredChildEndpointsIpv4 = registerOutput<int?>(
+      'minimumRequiredChildEndpointsIpv4',
+    );
+    minimumRequiredChildEndpointsIpv6 = registerOutput<int?>(
+      'minimumRequiredChildEndpointsIpv6',
+    );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     profileId = registerOutput<String>('profileId');
-    subnets = registerOutput<List<TrafficManagerNestedEndpointSubnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerNestedEndpointSubnet>(guardedValue, (value) => TrafficManagerNestedEndpointSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    subnets = registerOutput<List<TrafficManagerNestedEndpointSubnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficManagerNestedEndpointSubnet.fromMap,
+        ),
+      ),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
     weight = registerOutput<int?>('weight');
   }
@@ -628,17 +700,46 @@ class TrafficManagerNestedEndpoint extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    customHeaders = registerOutput<List<TrafficManagerNestedEndpointCustomHeader>?>('customHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerNestedEndpointCustomHeader>(guardedValue, (value) => TrafficManagerNestedEndpointCustomHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    customHeaders =
+        registerOutput<List<TrafficManagerNestedEndpointCustomHeader>?>(
+          'customHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficManagerNestedEndpointCustomHeader.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     endpointLocation = registerOutput<String>('endpointLocation');
-    geoMappings = registerOutput<List<String>?>('geoMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoMappings = registerOutput<List<String>?>(
+      'geoMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     minimumChildEndpoints = registerOutput<int>('minimumChildEndpoints');
-    minimumRequiredChildEndpointsIpv4 = registerOutput<int?>('minimumRequiredChildEndpointsIpv4');
-    minimumRequiredChildEndpointsIpv6 = registerOutput<int?>('minimumRequiredChildEndpointsIpv6');
-    this.name = registerOutput<String>('name');
+    minimumRequiredChildEndpointsIpv4 = registerOutput<int?>(
+      'minimumRequiredChildEndpointsIpv4',
+    );
+    minimumRequiredChildEndpointsIpv6 = registerOutput<int?>(
+      'minimumRequiredChildEndpointsIpv6',
+    );
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     profileId = registerOutput<String>('profileId');
-    subnets = registerOutput<List<TrafficManagerNestedEndpointSubnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerNestedEndpointSubnet>(guardedValue, (value) => TrafficManagerNestedEndpointSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    subnets = registerOutput<List<TrafficManagerNestedEndpointSubnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficManagerNestedEndpointSubnet.fromMap,
+        ),
+      ),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
     weight = registerOutput<int?>('weight');
   }

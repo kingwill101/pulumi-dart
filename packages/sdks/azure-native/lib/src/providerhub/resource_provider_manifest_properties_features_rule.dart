@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The features rule.
-class ResourceProviderManifestPropertiesFeaturesRule {
+class const ResourceProviderManifestPropertiesFeaturesRule({
   /// The required feature policy.
-  final pulumi.Input<dynamic> requiredFeaturesPolicy;
-
-  /// Creates a new [ResourceProviderManifestPropertiesFeaturesRule].
-  /// [requiredFeaturesPolicy] The required feature policy.
-  const ResourceProviderManifestPropertiesFeaturesRule({
-    required this.requiredFeaturesPolicy,
-  });
-
+  required final pulumi.Input<dynamic> requiredFeaturesPolicy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'requiredFeaturesPolicy': requiredFeaturesPolicy,
-    };
+    return <String, dynamic>{'requiredFeaturesPolicy': requiredFeaturesPolicy};
   }
 
-  factory ResourceProviderManifestPropertiesFeaturesRule.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderManifestPropertiesFeaturesRule(
-      requiredFeaturesPolicy: pulumi.Input.fromValue(map['requiredFeaturesPolicy']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      requiredFeaturesPolicy: pulumi.decodeInput(
+        map['requiredFeaturesPolicy'],
+        (value) => value,
+      ),
     );
   }
 }

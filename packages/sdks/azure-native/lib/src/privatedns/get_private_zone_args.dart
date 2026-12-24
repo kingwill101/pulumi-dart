@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateZone.
 /// {@endtemplate}
 /// {@macro pulumi_privatedns_get_private_zone_args_doc}
-class GetPrivateZoneArgs {
+class const GetPrivateZoneArgs({
   /// The name of the Private DNS zone (without a terminating dot).
-  final pulumi.Input<String> privateZoneName;
+  required final pulumi.Input<String> privateZoneName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateZoneArgs].
-  /// [privateZoneName] The name of the Private DNS zone (without a terminating dot).
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPrivateZoneArgs({
-    required this.privateZoneName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateZoneName': privateZoneName,
@@ -27,10 +20,16 @@ class GetPrivateZoneArgs {
     };
   }
 
-  factory GetPrivateZoneArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateZoneArgs(
-      privateZoneName: pulumi.Input.fromValue(map['privateZoneName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateZoneName: pulumi.decodeInput(
+        map['privateZoneName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

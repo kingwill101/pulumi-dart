@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkSecurityGroup.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_network_security_group_args_doc}
-class GetNetworkSecurityGroupArgs {
+class const GetNetworkSecurityGroupArgs({
   /// Name of the network security group
-  final pulumi.Input<String> networkSecurityGroupName;
+  required final pulumi.Input<String> networkSecurityGroupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkSecurityGroupArgs].
-  /// [networkSecurityGroupName] Name of the network security group
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkSecurityGroupArgs({
-    required this.networkSecurityGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkSecurityGroupName': networkSecurityGroupName,
@@ -27,10 +20,16 @@ class GetNetworkSecurityGroupArgs {
     };
   }
 
-  factory GetNetworkSecurityGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkSecurityGroupArgs(
-      networkSecurityGroupName: pulumi.Input.fromValue(map['networkSecurityGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkSecurityGroupName: pulumi.decodeInput(
+        map['networkSecurityGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

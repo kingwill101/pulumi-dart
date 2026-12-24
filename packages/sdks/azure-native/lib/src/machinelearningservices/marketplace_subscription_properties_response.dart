@@ -1,45 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'marketplace_plan_response.dart';
 
-class MarketplaceSubscriptionPropertiesResponse {
+class const MarketplaceSubscriptionPropertiesResponse({
   /// Marketplace Plan associated with the Marketplace Subscription.
-  final pulumi.Input<MarketplacePlanResponse> marketplacePlan;
+  required final pulumi.Input<MarketplacePlanResponse> marketplacePlan,
+
   /// Current status of the Marketplace Subscription.
-  final pulumi.Input<String> marketplaceSubscriptionStatus;
+  required final pulumi.Input<String> marketplaceSubscriptionStatus,
+
   /// [Required] Target Marketplace Model ID to create a Marketplace Subscription for.
-  final pulumi.Input<String> modelId;
+  required final pulumi.Input<String> modelId,
+
   /// Provisioning State of the Marketplace Subscription.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [MarketplaceSubscriptionPropertiesResponse].
-  /// [marketplacePlan] Marketplace Plan associated with the Marketplace Subscription.
-  /// [marketplaceSubscriptionStatus] Current status of the Marketplace Subscription.
-  /// [modelId] [Required] Target Marketplace Model ID to create a Marketplace Subscription for.
-  /// [provisioningState] Provisioning State of the Marketplace Subscription.
-  const MarketplaceSubscriptionPropertiesResponse({
-    required this.marketplacePlan,
-    required this.marketplaceSubscriptionStatus,
-    required this.modelId,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'marketplacePlan': pulumi.Input.mapInputValue<MarketplacePlanResponse, Map<String, dynamic>>(marketplacePlan, (value) => value.toMap()),
+      'marketplacePlan':
+          pulumi.Input.mapInputValue<
+            MarketplacePlanResponse,
+            Map<String, dynamic>
+          >(marketplacePlan, (value) => value.toMap()),
       'marketplaceSubscriptionStatus': marketplaceSubscriptionStatus,
       'modelId': modelId,
       'provisioningState': provisioningState,
     };
   }
 
-  factory MarketplaceSubscriptionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return MarketplaceSubscriptionPropertiesResponse(
-      marketplacePlan: pulumi.Input.fromValue(MarketplacePlanResponse.fromMap((map['marketplacePlan']! as Map).cast<String, dynamic>())),
-      marketplaceSubscriptionStatus: pulumi.Input.fromValue(map['marketplaceSubscriptionStatus'] as String),
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketplacePlan: pulumi.decodeObjectInput(
+        map['marketplacePlan'],
+        MarketplacePlanResponse.fromMap,
+      ),
+      marketplaceSubscriptionStatus: pulumi.decodeInput(
+        map['marketplaceSubscriptionStatus'],
+        pulumi.decodeString,
+      ),
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listContainerAppCustomHostNameAnalysis.
 /// {@endtemplate}
 /// {@macro pulumi_app_list_container_app_custom_host_name_analysis_args_doc}
-class ListContainerAppCustomHostNameAnalysisArgs {
+class const ListContainerAppCustomHostNameAnalysisArgs({
   /// Name of the Container App.
-  final pulumi.Input<String> containerAppName;
+  required final pulumi.Input<String> containerAppName,
+
   /// Custom hostname.
-  final pulumi.Input<String?>? customHostname;
+  final pulumi.Input<String?>? customHostname,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListContainerAppCustomHostNameAnalysisArgs].
-  /// [containerAppName] Name of the Container App.
-  /// [customHostname] Custom hostname.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListContainerAppCustomHostNameAnalysisArgs({
-    required this.containerAppName,
-    this.customHostname,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerAppName': containerAppName,
@@ -32,11 +24,20 @@ class ListContainerAppCustomHostNameAnalysisArgs {
     };
   }
 
-  factory ListContainerAppCustomHostNameAnalysisArgs.fromMap(Map<String, dynamic> map) {
-    return ListContainerAppCustomHostNameAnalysisArgs(
-      containerAppName: pulumi.Input.fromValue(map['containerAppName'] as String),
-      customHostname: (() { final guardedValue = map['customHostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerAppName: pulumi.decodeInput(
+        map['containerAppName'],
+        pulumi.decodeString,
+      ),
+      customHostname: pulumi.decodeOptionalInput(
+        map['customHostname'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

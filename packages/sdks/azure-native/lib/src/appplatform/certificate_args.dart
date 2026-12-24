@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Certificate.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_certificate_args_doc}
-class CertificateArgs {
+class const CertificateArgs({
   /// The name of the certificate resource.
-  final pulumi.Input<String?>? certificateName;
+  final pulumi.Input<String?>? certificateName,
+
   /// Properties of the certificate resource payload.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [CertificateArgs].
-  /// [certificateName] The name of the certificate resource.
-  /// [properties] Properties of the certificate resource payload.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const CertificateArgs({
-    this.certificateName,
-    this.properties,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': ?certificateName,
@@ -37,12 +28,21 @@ class CertificateArgs {
     };
   }
 
-  factory CertificateArgs.fromMap(Map<String, dynamic> map) {
-    return CertificateArgs(
-      certificateName: (() { final guardedValue = map['certificateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeOptionalInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

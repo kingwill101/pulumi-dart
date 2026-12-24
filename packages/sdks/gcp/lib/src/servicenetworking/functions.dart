@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_peered_dns_domain_args.dart';
 import 'get_peered_dns_domain_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<GetPeeredDnsDomainResult> getPeeredDnsDomainOutput(
   GetPeeredDnsDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:servicenetworking/getPeeredDnsDomain:getPeeredDnsDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPeeredDnsDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:servicenetworking/getPeeredDnsDomain:getPeeredDnsDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPeeredDnsDomainResult.fromMap);
 }

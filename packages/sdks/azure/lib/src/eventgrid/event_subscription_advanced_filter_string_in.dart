@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventSubscriptionAdvancedFilterStringIn {
+class const EventSubscriptionAdvancedFilterStringIn({
   /// Specifies the field within the event data that you want to use for filtering. Type of the field can be a number, boolean, or string.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Specifies an array of values to compare to when using a multiple values operator.
   ///
   /// &gt; **Note:** A maximum of total number of advanced filter values allowed on event subscription is 25.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [EventSubscriptionAdvancedFilterStringIn].
-  /// [key] Specifies the field within the event data that you want to use for filtering. Type of the field can be a number, boolean, or string.
-  /// [values] Specifies an array of values to compare to when using a multiple values operator.
-  const EventSubscriptionAdvancedFilterStringIn({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory EventSubscriptionAdvancedFilterStringIn.fromMap(Map<String, dynamic> map) {
-    return EventSubscriptionAdvancedFilterStringIn(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

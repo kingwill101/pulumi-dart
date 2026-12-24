@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomProviderAction {
+class const CustomProviderAction({
   /// Specifies the endpoint of the action.
-  final pulumi.Input<String> endpoint;
+  required final pulumi.Input<String> endpoint,
+
   /// Specifies the name of the action.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [CustomProviderAction].
-  /// [endpoint] Specifies the endpoint of the action.
-  /// [name] Specifies the name of the action.
-  const CustomProviderAction({
-    required this.endpoint,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endpoint': endpoint,
-      'name': name,
-    };
+    return <String, dynamic>{'endpoint': endpoint, 'name': name};
   }
 
-  factory CustomProviderAction.fromMap(Map<String, dynamic> map) {
-    return CustomProviderAction(
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

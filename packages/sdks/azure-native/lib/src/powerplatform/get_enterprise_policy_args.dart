@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnterprisePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_powerplatform_get_enterprise_policy_args_doc}
-class GetEnterprisePolicyArgs {
+class const GetEnterprisePolicyArgs({
   /// The EnterprisePolicy name.
-  final pulumi.Input<String> enterprisePolicyName;
+  required final pulumi.Input<String> enterprisePolicyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEnterprisePolicyArgs].
-  /// [enterprisePolicyName] The EnterprisePolicy name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEnterprisePolicyArgs({
-    required this.enterprisePolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enterprisePolicyName': enterprisePolicyName,
@@ -27,10 +20,16 @@ class GetEnterprisePolicyArgs {
     };
   }
 
-  factory GetEnterprisePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnterprisePolicyArgs(
-      enterprisePolicyName: pulumi.Input.fromValue(map['enterprisePolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enterprisePolicyName: pulumi.decodeInput(
+        map['enterprisePolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

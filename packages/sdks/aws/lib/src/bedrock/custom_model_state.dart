@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_model_output_data_config.dart';
 import 'custom_model_timeouts.dart';
 import 'custom_model_training_data_config.dart';
@@ -10,91 +11,65 @@ import 'custom_model_validation_metric.dart';
 import 'custom_model_vpc_config.dart';
 
 /// Input properties used for looking up and filtering CustomModel resources.
-class CustomModelState {
+class const CustomModelState({
   /// ARN of the base model.
-  final pulumi.Input<String?>? baseModelIdentifier;
+  final pulumi.Input<String?>? baseModelIdentifier,
+
   /// ARN of the output model.
-  final pulumi.Input<String?>? customModelArn;
+  final pulumi.Input<String?>? customModelArn,
+
   /// Key ARN used to encrypt the custom model at rest.
-  final pulumi.Input<String?>? customModelKmsKeyId;
+  final pulumi.Input<String?>? customModelKmsKeyId,
+
   /// Name for the custom model.
-  final pulumi.Input<String?>? customModelName;
+  final pulumi.Input<String?>? customModelName,
+
   /// Customization type. Valid values: `FINE_TUNING`, `CONTINUED_PRE_TRAINING`.
-  final pulumi.Input<String?>? customizationType;
+  final pulumi.Input<String?>? customizationType,
+
   /// [Parameters](https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html) related to tuning the model.
-  final pulumi.Input<Map<String, String>?>? hyperparameters;
+  final pulumi.Input<Map<String, String>?>? hyperparameters,
+
   /// ARN of the customization job.
-  final pulumi.Input<String?>? jobArn;
+  final pulumi.Input<String?>? jobArn,
+
   /// Name for the customization job.
-  final pulumi.Input<String?>? jobName;
+  final pulumi.Input<String?>? jobName,
+
   /// Status of the customization job. A successful job transitions from `InProgress` to `Completed` when the output model is ready to use.
-  final pulumi.Input<String?>? jobStatus;
+  final pulumi.Input<String?>? jobStatus,
+
   /// S3 location for the output data. See `outputDataConfig` below.
-  final pulumi.Input<CustomModelOutputDataConfig?>? outputDataConfig;
+  final pulumi.Input<CustomModelOutputDataConfig?>? outputDataConfig,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of an IAM role that Bedrock can assume to perform tasks on your behalf.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Map of tags to assign to the customization job and custom model. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<CustomModelTimeouts?>? timeouts;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<CustomModelTimeouts?>? timeouts,
+
   /// Information about the training dataset. See `trainingDataConfig` below.
-  final pulumi.Input<CustomModelTrainingDataConfig?>? trainingDataConfig;
+  final pulumi.Input<CustomModelTrainingDataConfig?>? trainingDataConfig,
+
   /// Metrics associated with the customization job.
-  final pulumi.Input<List<CustomModelTrainingMetric>?>? trainingMetrics;
+  final pulumi.Input<List<CustomModelTrainingMetric>?>? trainingMetrics,
+
   /// Information about the validation dataset. See `validationDataConfig` below.
-  final pulumi.Input<CustomModelValidationDataConfig?>? validationDataConfig;
+  final pulumi.Input<CustomModelValidationDataConfig?>? validationDataConfig,
+
   /// Loss metric for each validator that you provided.
-  final pulumi.Input<List<CustomModelValidationMetric>?>? validationMetrics;
+  final pulumi.Input<List<CustomModelValidationMetric>?>? validationMetrics,
+
   /// Configuration parameters for the private VPC that contains the resources you are using for this job. See `vpcConfig` below.
-  final pulumi.Input<CustomModelVpcConfig?>? vpcConfig;
-
-  /// Creates a new [CustomModelState].
-  /// [baseModelIdentifier] ARN of the base model.
-  /// [customModelArn] ARN of the output model.
-  /// [customModelKmsKeyId] Key ARN used to encrypt the custom model at rest.
-  /// [customModelName] Name for the custom model.
-  /// [customizationType] Customization type. Valid values: `FINE_TUNING`, `CONTINUED_PRE_TRAINING`.
-  /// [hyperparameters] [Parameters](https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html) related to tuning the model.
-  /// [jobArn] ARN of the customization job.
-  /// [jobName] Name for the customization job.
-  /// [jobStatus] Status of the customization job. A successful job transitions from `InProgress` to `Completed` when the output model is ready to use.
-  /// [outputDataConfig] S3 location for the output data. See `outputDataConfig` below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of an IAM role that Bedrock can assume to perform tasks on your behalf.
-  /// [tags] Map of tags to assign to the customization job and custom model. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  /// [trainingDataConfig] Information about the training dataset. See `trainingDataConfig` below.
-  /// [trainingMetrics] Metrics associated with the customization job.
-  /// [validationDataConfig] Information about the validation dataset. See `validationDataConfig` below.
-  /// [validationMetrics] Loss metric for each validator that you provided.
-  /// [vpcConfig] Configuration parameters for the private VPC that contains the resources you are using for this job. See `vpcConfig` below.
-  const CustomModelState({
-    this.baseModelIdentifier,
-    this.customModelArn,
-    this.customModelKmsKeyId,
-    this.customModelName,
-    this.customizationType,
-    this.hyperparameters,
-    this.jobArn,
-    this.jobName,
-    this.jobStatus,
-    this.outputDataConfig,
-    this.region,
-    this.roleArn,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-    this.trainingDataConfig,
-    this.trainingMetrics,
-    this.validationDataConfig,
-    this.validationMetrics,
-    this.vpcConfig,
-  });
-
+  final pulumi.Input<CustomModelVpcConfig?>? vpcConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'baseModelIdentifier': ?baseModelIdentifier,
@@ -106,42 +81,134 @@ class CustomModelState {
       'jobArn': ?jobArn,
       'jobName': ?jobName,
       'jobStatus': ?jobStatus,
-      'outputDataConfig': ?pulumi.Input.mapOptionalInputValue<CustomModelOutputDataConfig, Map<String, dynamic>>(outputDataConfig, (value) => value.toMap()),
+      'outputDataConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomModelOutputDataConfig,
+            Map<String, dynamic>
+          >(outputDataConfig, (value) => value.toMap()),
       'region': ?region,
       'roleArn': ?roleArn,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<CustomModelTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
-      'trainingDataConfig': ?pulumi.Input.mapOptionalInputValue<CustomModelTrainingDataConfig, Map<String, dynamic>>(trainingDataConfig, (value) => value.toMap()),
-      'trainingMetrics': ?pulumi.Input.mapOptionalInputValue<List<CustomModelTrainingMetric>, List<Map<String, dynamic>>>(trainingMetrics, (value) => pulumi.Input.encodeList<CustomModelTrainingMetric, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'validationDataConfig': ?pulumi.Input.mapOptionalInputValue<CustomModelValidationDataConfig, Map<String, dynamic>>(validationDataConfig, (value) => value.toMap()),
-      'validationMetrics': ?pulumi.Input.mapOptionalInputValue<List<CustomModelValidationMetric>, List<Map<String, dynamic>>>(validationMetrics, (value) => pulumi.Input.encodeList<CustomModelValidationMetric, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'vpcConfig': ?pulumi.Input.mapOptionalInputValue<CustomModelVpcConfig, Map<String, dynamic>>(vpcConfig, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomModelTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
+      'trainingDataConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomModelTrainingDataConfig,
+            Map<String, dynamic>
+          >(trainingDataConfig, (value) => value.toMap()),
+      'trainingMetrics':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CustomModelTrainingMetric>,
+            List<Map<String, dynamic>>
+          >(
+            trainingMetrics,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomModelTrainingMetric,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'validationDataConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomModelValidationDataConfig,
+            Map<String, dynamic>
+          >(validationDataConfig, (value) => value.toMap()),
+      'validationMetrics':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CustomModelValidationMetric>,
+            List<Map<String, dynamic>>
+          >(
+            validationMetrics,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomModelValidationMetric,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'vpcConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomModelVpcConfig,
+            Map<String, dynamic>
+          >(vpcConfig, (value) => value.toMap()),
     };
   }
 
-  factory CustomModelState.fromMap(Map<String, dynamic> map) {
-    return CustomModelState(
-      baseModelIdentifier: (() { final guardedValue = map['baseModelIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customModelArn: (() { final guardedValue = map['customModelArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customModelKmsKeyId: (() { final guardedValue = map['customModelKmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customModelName: (() { final guardedValue = map['customModelName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customizationType: (() { final guardedValue = map['customizationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hyperparameters: (() { final guardedValue = map['hyperparameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      jobArn: (() { final guardedValue = map['jobArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobName: (() { final guardedValue = map['jobName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobStatus: (() { final guardedValue = map['jobStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outputDataConfig: (() { final guardedValue = map['outputDataConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomModelOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomModelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      trainingDataConfig: (() { final guardedValue = map['trainingDataConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomModelTrainingDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      trainingMetrics: (() { final guardedValue = map['trainingMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CustomModelTrainingMetric>(guardedValue, (value) => CustomModelTrainingMetric.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      validationDataConfig: (() { final guardedValue = map['validationDataConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomModelValidationDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      validationMetrics: (() { final guardedValue = map['validationMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CustomModelValidationMetric>(guardedValue, (value) => CustomModelValidationMetric.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      vpcConfig: (() { final guardedValue = map['vpcConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baseModelIdentifier: pulumi.decodeOptionalInput(
+        map['baseModelIdentifier'],
+        pulumi.decodeString,
+      ),
+      customModelArn: pulumi.decodeOptionalInput(
+        map['customModelArn'],
+        pulumi.decodeString,
+      ),
+      customModelKmsKeyId: pulumi.decodeOptionalInput(
+        map['customModelKmsKeyId'],
+        pulumi.decodeString,
+      ),
+      customModelName: pulumi.decodeOptionalInput(
+        map['customModelName'],
+        pulumi.decodeString,
+      ),
+      customizationType: pulumi.decodeOptionalInput(
+        map['customizationType'],
+        pulumi.decodeString,
+      ),
+      hyperparameters: pulumi.decodeOptionalInput(
+        map['hyperparameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      jobArn: pulumi.decodeOptionalInput(map['jobArn'], pulumi.decodeString),
+      jobName: pulumi.decodeOptionalInput(map['jobName'], pulumi.decodeString),
+      jobStatus: pulumi.decodeOptionalInput(
+        map['jobStatus'],
+        pulumi.decodeString,
+      ),
+      outputDataConfig: pulumi.decodeOptionalObjectInput(
+        map['outputDataConfig'],
+        CustomModelOutputDataConfig.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        CustomModelTimeouts.fromMap,
+      ),
+      trainingDataConfig: pulumi.decodeOptionalObjectInput(
+        map['trainingDataConfig'],
+        CustomModelTrainingDataConfig.fromMap,
+      ),
+      trainingMetrics: pulumi.decodeOptionalInput(
+        map['trainingMetrics'],
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelTrainingMetric.fromMap),
+      ),
+      validationDataConfig: pulumi.decodeOptionalObjectInput(
+        map['validationDataConfig'],
+        CustomModelValidationDataConfig.fromMap,
+      ),
+      validationMetrics: pulumi.decodeOptionalInput(
+        map['validationMetrics'],
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelValidationMetric.fromMap),
+      ),
+      vpcConfig: pulumi.decodeOptionalObjectInput(
+        map['vpcConfig'],
+        CustomModelVpcConfig.fromMap,
+      ),
     );
   }
 }

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SyncGroup resources.
-class SyncGroupState {
+class const SyncGroupState({
   /// The name which should be used for this Storage Sync Group. Changing this forces a new Storage Sync Group to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The resource ID of the Storage Sync where this Storage Sync Group is. Changing this forces a new Storage Sync Group to be created.
-  final pulumi.Input<String?>? storageSyncId;
-
-  /// Creates a new [SyncGroupState].
-  /// [name] The name which should be used for this Storage Sync Group. Changing this forces a new Storage Sync Group to be created.
-  /// [storageSyncId] The resource ID of the Storage Sync where this Storage Sync Group is. Changing this forces a new Storage Sync Group to be created.
-  const SyncGroupState({
-    this.name,
-    this.storageSyncId,
-  });
-
+  final pulumi.Input<String?>? storageSyncId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'storageSyncId': ?storageSyncId,
-    };
+    return <String, dynamic>{'name': ?name, 'storageSyncId': ?storageSyncId};
   }
 
-  factory SyncGroupState.fromMap(Map<String, dynamic> map) {
-    return SyncGroupState(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageSyncId: (() { final guardedValue = map['storageSyncId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      storageSyncId: pulumi.decodeOptionalInput(
+        map['storageSyncId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecListenerTlValidationTrustFile {
+class const GetVirtualNodeSpecListenerTlValidationTrustFile({
   /// Certificate trust chain for a certificate stored on the file system of the mesh endpoint that the proxy is running on.
-  final pulumi.Input<String> certificateChain;
-
-  /// Creates a new [GetVirtualNodeSpecListenerTlValidationTrustFile].
-  /// [certificateChain] Certificate trust chain for a certificate stored on the file system of the mesh endpoint that the proxy is running on.
-  const GetVirtualNodeSpecListenerTlValidationTrustFile({
-    required this.certificateChain,
-  });
-
+  required final pulumi.Input<String> certificateChain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateChain': certificateChain,
-    };
+    return <String, dynamic>{'certificateChain': certificateChain};
   }
 
-  factory GetVirtualNodeSpecListenerTlValidationTrustFile.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecListenerTlValidationTrustFile(
-      certificateChain: pulumi.Input.fromValue(map['certificateChain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateChain: pulumi.decodeInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

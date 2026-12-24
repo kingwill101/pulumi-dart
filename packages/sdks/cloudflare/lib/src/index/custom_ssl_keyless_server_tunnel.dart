@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomSslKeylessServerTunnel {
+class const CustomSslKeylessServerTunnel({
   /// Private IP of the Key Server Host.
-  final pulumi.Input<String?>? privateIp;
+  final pulumi.Input<String?>? privateIp,
+
   /// Cloudflare Tunnel Virtual Network ID.
-  final pulumi.Input<String?>? vnetId;
-
-  /// Creates a new [CustomSslKeylessServerTunnel].
-  /// [privateIp] Private IP of the Key Server Host.
-  /// [vnetId] Cloudflare Tunnel Virtual Network ID.
-  const CustomSslKeylessServerTunnel({
-    this.privateIp,
-    this.vnetId,
-  });
-
+  final pulumi.Input<String?>? vnetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateIp': ?privateIp,
-      'vnetId': ?vnetId,
-    };
+    return <String, dynamic>{'privateIp': ?privateIp, 'vnetId': ?vnetId};
   }
 
-  factory CustomSslKeylessServerTunnel.fromMap(Map<String, dynamic> map) {
-    return CustomSslKeylessServerTunnel(
-      privateIp: (() { final guardedValue = map['privateIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vnetId: (() { final guardedValue = map['vnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateIp: pulumi.decodeOptionalInput(
+        map['privateIp'],
+        pulumi.decodeString,
+      ),
+      vnetId: pulumi.decodeOptionalInput(map['vnetId'], pulumi.decodeString),
     );
   }
 }

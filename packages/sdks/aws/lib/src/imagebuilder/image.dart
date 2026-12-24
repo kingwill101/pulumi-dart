@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_args.dart';
 import 'image_image_scanning_configuration.dart';
 import 'image_image_tests_configuration.dart';
@@ -146,44 +147,65 @@ import 'image_workflow.dart';
 class Image extends pulumi.CustomResource {
   /// ARN of the image.
   late final pulumi.Output<String> arn;
+
   /// ARN of the container recipe.
   late final pulumi.Output<String?> containerRecipeArn;
+
   /// Date the image was created.
   late final pulumi.Output<String> dateCreated;
+
   /// ARN of the Image Builder Distribution Configuration.
   late final pulumi.Output<String?> distributionConfigurationArn;
+
   /// Whether additional information about the image being created is collected. Defaults to `true`.
   late final pulumi.Output<bool?> enhancedImageMetadataEnabled;
+
   /// ARN of the service-linked role to be used by Image Builder to [execute workflows](https://docs.aws.amazon.com/imagebuilder/latest/userguide/manage-image-workflows.html).
   late final pulumi.Output<String> executionRole;
+
   /// ARN of the image recipe.
   late final pulumi.Output<String?> imageRecipeArn;
+
   /// Configuration block with image scanning configuration. Detailed below.
-  late final pulumi.Output<ImageImageScanningConfiguration> imageScanningConfiguration;
+  late final pulumi.Output<ImageImageScanningConfiguration>
+  imageScanningConfiguration;
+
   /// Configuration block with image tests configuration. Detailed below.
-  late final pulumi.Output<ImageImageTestsConfiguration> imageTestsConfiguration;
+  late final pulumi.Output<ImageImageTestsConfiguration>
+  imageTestsConfiguration;
+
   /// ARN of the Image Builder Infrastructure Configuration.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> infrastructureConfigurationArn;
+
   /// Configuration block with logging configuration. Detailed below.
   late final pulumi.Output<ImageLoggingConfiguration?> loggingConfiguration;
+
   /// Name of the AMI.
   late final pulumi.Output<String> name;
+
   /// Operating System version of the image.
   late final pulumi.Output<String> osVersion;
+
   /// List of objects with resources created by the image.
   late final pulumi.Output<List<ImageOutputResource>> outputResources;
+
   /// Platform of the image.
   late final pulumi.Output<String> platform;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags for the Image Builder Image. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Version of the image.
   late final pulumi.Output<String> version;
+
   /// Configuration block with the workflow configuration. Detailed below.
   late final pulumi.Output<List<ImageWorkflow>> workflows;
 
@@ -191,36 +213,80 @@ class Image extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Image]. {@macro pulumi_imagebuilder_image_image_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Image(
-    String name, {
-    ImageArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:imagebuilder/image:Image',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Image(String name, {ImageArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:imagebuilder/image:Image',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     containerRecipeArn = registerOutput<String?>('containerRecipeArn');
     dateCreated = registerOutput<String>('dateCreated');
-    distributionConfigurationArn = registerOutput<String?>('distributionConfigurationArn');
-    enhancedImageMetadataEnabled = registerOutput<bool?>('enhancedImageMetadataEnabled');
+    distributionConfigurationArn = registerOutput<String?>(
+      'distributionConfigurationArn',
+    );
+    enhancedImageMetadataEnabled = registerOutput<bool?>(
+      'enhancedImageMetadataEnabled',
+    );
     executionRole = registerOutput<String>('executionRole');
     imageRecipeArn = registerOutput<String?>('imageRecipeArn');
-    imageScanningConfiguration = registerOutput<ImageImageScanningConfiguration>('imageScanningConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageScanningConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    imageTestsConfiguration = registerOutput<ImageImageTestsConfiguration>('imageTestsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageTestsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    infrastructureConfigurationArn = registerOutput<String>('infrastructureConfigurationArn');
-    loggingConfiguration = registerOutput<ImageLoggingConfiguration?>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imageScanningConfiguration =
+        registerOutput<ImageImageScanningConfiguration>(
+          'imageScanningConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageImageScanningConfiguration.fromMap,
+          ),
+        );
+    imageTestsConfiguration = registerOutput<ImageImageTestsConfiguration>(
+      'imageTestsConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageImageTestsConfiguration.fromMap,
+      ),
+    );
+    infrastructureConfigurationArn = registerOutput<String>(
+      'infrastructureConfigurationArn',
+    );
+    loggingConfiguration = registerOutput<ImageLoggingConfiguration?>(
+      'loggingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageLoggingConfiguration.fromMap),
+    );
     this.name = registerOutput<String>('name');
     osVersion = registerOutput<String>('osVersion');
-    outputResources = registerOutput<List<ImageOutputResource>>('outputResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageOutputResource>(guardedValue, (value) => ImageOutputResource.fromMap((value as Map).cast<String, dynamic>())); });
+    outputResources = registerOutput<List<ImageOutputResource>>(
+      'outputResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageOutputResource.fromMap),
+      ),
+    );
     platform = registerOutput<String>('platform');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
-    workflows = registerOutput<List<ImageWorkflow>>('workflows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageWorkflow>(guardedValue, (value) => ImageWorkflow.fromMap((value as Map).cast<String, dynamic>())); });
+    workflows = registerOutput<List<ImageWorkflow>>(
+      'workflows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageWorkflow.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Image] resource's state with the given [name] and [id].
@@ -242,31 +308,78 @@ class Image extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:imagebuilder/image:Image',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:imagebuilder/image:Image',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     containerRecipeArn = registerOutput<String?>('containerRecipeArn');
     dateCreated = registerOutput<String>('dateCreated');
-    distributionConfigurationArn = registerOutput<String?>('distributionConfigurationArn');
-    enhancedImageMetadataEnabled = registerOutput<bool?>('enhancedImageMetadataEnabled');
+    distributionConfigurationArn = registerOutput<String?>(
+      'distributionConfigurationArn',
+    );
+    enhancedImageMetadataEnabled = registerOutput<bool?>(
+      'enhancedImageMetadataEnabled',
+    );
     executionRole = registerOutput<String>('executionRole');
     imageRecipeArn = registerOutput<String?>('imageRecipeArn');
-    imageScanningConfiguration = registerOutput<ImageImageScanningConfiguration>('imageScanningConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageScanningConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    imageTestsConfiguration = registerOutput<ImageImageTestsConfiguration>('imageTestsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageTestsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    infrastructureConfigurationArn = registerOutput<String>('infrastructureConfigurationArn');
-    loggingConfiguration = registerOutput<ImageLoggingConfiguration?>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imageScanningConfiguration =
+        registerOutput<ImageImageScanningConfiguration>(
+          'imageScanningConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageImageScanningConfiguration.fromMap,
+          ),
+        );
+    imageTestsConfiguration = registerOutput<ImageImageTestsConfiguration>(
+      'imageTestsConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageImageTestsConfiguration.fromMap,
+      ),
+    );
+    infrastructureConfigurationArn = registerOutput<String>(
+      'infrastructureConfigurationArn',
+    );
+    loggingConfiguration = registerOutput<ImageLoggingConfiguration?>(
+      'loggingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageLoggingConfiguration.fromMap),
+    );
     this.name = registerOutput<String>('name');
     osVersion = registerOutput<String>('osVersion');
-    outputResources = registerOutput<List<ImageOutputResource>>('outputResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageOutputResource>(guardedValue, (value) => ImageOutputResource.fromMap((value as Map).cast<String, dynamic>())); });
+    outputResources = registerOutput<List<ImageOutputResource>>(
+      'outputResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageOutputResource.fromMap),
+      ),
+    );
     platform = registerOutput<String>('platform');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
-    workflows = registerOutput<List<ImageWorkflow>>('workflows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageWorkflow>(guardedValue, (value) => ImageWorkflow.fromMap((value as Map).cast<String, dynamic>())); });
+    workflows = registerOutput<List<ImageWorkflow>>(
+      'workflows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageWorkflow.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Image] resource.
@@ -281,22 +394,69 @@ class Image extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     containerRecipeArn = registerOutput<String?>('containerRecipeArn');
     dateCreated = registerOutput<String>('dateCreated');
-    distributionConfigurationArn = registerOutput<String?>('distributionConfigurationArn');
-    enhancedImageMetadataEnabled = registerOutput<bool?>('enhancedImageMetadataEnabled');
+    distributionConfigurationArn = registerOutput<String?>(
+      'distributionConfigurationArn',
+    );
+    enhancedImageMetadataEnabled = registerOutput<bool?>(
+      'enhancedImageMetadataEnabled',
+    );
     executionRole = registerOutput<String>('executionRole');
     imageRecipeArn = registerOutput<String?>('imageRecipeArn');
-    imageScanningConfiguration = registerOutput<ImageImageScanningConfiguration>('imageScanningConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageScanningConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    imageTestsConfiguration = registerOutput<ImageImageTestsConfiguration>('imageTestsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageTestsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    infrastructureConfigurationArn = registerOutput<String>('infrastructureConfigurationArn');
-    loggingConfiguration = registerOutput<ImageLoggingConfiguration?>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    imageScanningConfiguration =
+        registerOutput<ImageImageScanningConfiguration>(
+          'imageScanningConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageImageScanningConfiguration.fromMap,
+          ),
+        );
+    imageTestsConfiguration = registerOutput<ImageImageTestsConfiguration>(
+      'imageTestsConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageImageTestsConfiguration.fromMap,
+      ),
+    );
+    infrastructureConfigurationArn = registerOutput<String>(
+      'infrastructureConfigurationArn',
+    );
+    loggingConfiguration = registerOutput<ImageLoggingConfiguration?>(
+      'loggingConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageLoggingConfiguration.fromMap),
+    );
+    name = registerOutput<String>('name');
     osVersion = registerOutput<String>('osVersion');
-    outputResources = registerOutput<List<ImageOutputResource>>('outputResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageOutputResource>(guardedValue, (value) => ImageOutputResource.fromMap((value as Map).cast<String, dynamic>())); });
+    outputResources = registerOutput<List<ImageOutputResource>>(
+      'outputResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageOutputResource.fromMap),
+      ),
+    );
     platform = registerOutput<String>('platform');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
-    workflows = registerOutput<List<ImageWorkflow>>('workflows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageWorkflow>(guardedValue, (value) => ImageWorkflow.fromMap((value as Map).cast<String, dynamic>())); });
+    workflows = registerOutput<List<ImageWorkflow>>(
+      'workflows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageWorkflow.fromMap),
+      ),
+    );
   }
 }

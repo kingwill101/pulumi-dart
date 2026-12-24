@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_prefix_item_response.dart';
 import 'system_data_response.dart';
 import 'user_rule_args.dart';
@@ -437,31 +438,44 @@ import 'user_rule_args.dart';
 class UserRule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A description for this rule.
   late final pulumi.Output<String?> description;
+
   /// The destination port ranges.
   late final pulumi.Output<List<String>?> destinationPortRanges;
+
   /// The destination address prefixes. CIDR or destination IP ranges.
   late final pulumi.Output<List<AddressPrefixItemResponse>?> destinations;
+
   /// Indicates if the traffic matched against the rule in inbound or outbound.
   late final pulumi.Output<String> direction;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Whether the rule is custom or default.
   /// Expected value is 'Custom'.
   late final pulumi.Output<String> kind;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Network protocol this rule applies to.
   late final pulumi.Output<String> protocol;
+
   /// The provisioning state of the security configuration user rule resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The source port ranges.
   late final pulumi.Output<List<String>?> sourcePortRanges;
+
   /// The CIDR or source IP ranges.
   late final pulumi.Output<List<AddressPrefixItemResponse>?> sources;
+
   /// The system metadata related to this resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -474,24 +488,54 @@ class UserRule extends pulumi.CustomResource {
     UserRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:UserRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:UserRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
-    destinationPortRanges = registerOutput<List<String>?>('destinationPortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    destinations = registerOutput<List<AddressPrefixItemResponse>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressPrefixItemResponse>(guardedValue, (value) => AddressPrefixItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationPortRanges = registerOutput<List<String>?>(
+      'destinationPortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    destinations = registerOutput<List<AddressPrefixItemResponse>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AddressPrefixItemResponse.fromMap),
+      ),
+    );
     direction = registerOutput<String>('direction');
     etag = registerOutput<String>('etag');
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     protocol = registerOutput<String>('protocol');
     provisioningState = registerOutput<String>('provisioningState');
-    sourcePortRanges = registerOutput<List<String>?>('sourcePortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sources = registerOutput<List<AddressPrefixItemResponse>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressPrefixItemResponse>(guardedValue, (value) => AddressPrefixItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourcePortRanges = registerOutput<List<String>?>(
+      'sourcePortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sources = registerOutput<List<AddressPrefixItemResponse>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AddressPrefixItemResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -506,17 +550,47 @@ class UserRule extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
-    destinationPortRanges = registerOutput<List<String>?>('destinationPortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    destinations = registerOutput<List<AddressPrefixItemResponse>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressPrefixItemResponse>(guardedValue, (value) => AddressPrefixItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationPortRanges = registerOutput<List<String>?>(
+      'destinationPortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    destinations = registerOutput<List<AddressPrefixItemResponse>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AddressPrefixItemResponse.fromMap),
+      ),
+    );
     direction = registerOutput<String>('direction');
     etag = registerOutput<String>('etag');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     protocol = registerOutput<String>('protocol');
     provisioningState = registerOutput<String>('provisioningState');
-    sourcePortRanges = registerOutput<List<String>?>('sourcePortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sources = registerOutput<List<AddressPrefixItemResponse>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressPrefixItemResponse>(guardedValue, (value) => AddressPrefixItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourcePortRanges = registerOutput<List<String>?>(
+      'sourcePortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sources = registerOutput<List<AddressPrefixItemResponse>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AddressPrefixItemResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

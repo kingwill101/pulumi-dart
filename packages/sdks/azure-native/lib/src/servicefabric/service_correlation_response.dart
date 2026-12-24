@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Creates a particular correlation between services.
-class ServiceCorrelationResponse {
+class const ServiceCorrelationResponse({
   /// The ServiceCorrelationScheme which describes the relationship between this service and the service specified via ServiceName.
-  final pulumi.Input<String> scheme;
+  required final pulumi.Input<String> scheme,
+
   /// The Arm Resource ID of the service that the correlation relationship is established with.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ServiceCorrelationResponse].
-  /// [scheme] The ServiceCorrelationScheme which describes the relationship between this service and the service specified via ServiceName.
-  /// [serviceName] The Arm Resource ID of the service that the correlation relationship is established with.
-  const ServiceCorrelationResponse({
-    required this.scheme,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scheme': scheme,
-      'serviceName': serviceName,
-    };
+    return <String, dynamic>{'scheme': scheme, 'serviceName': serviceName};
   }
 
-  factory ServiceCorrelationResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceCorrelationResponse(
-      scheme: pulumi.Input.fromValue(map['scheme'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scheme: pulumi.decodeInput(map['scheme'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

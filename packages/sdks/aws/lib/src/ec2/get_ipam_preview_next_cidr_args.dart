@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIpamPreviewNextCidr.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_get_ipam_preview_next_cidr_get_ipam_preview_next_cidr_args_doc}
-class GetIpamPreviewNextCidrArgs {
+class const GetIpamPreviewNextCidrArgs({
   /// Exclude a particular CIDR range from being returned by the pool.
-  final pulumi.Input<List<String>?>? disallowedCidrs;
+  final pulumi.Input<List<String>?>? disallowedCidrs,
+
   /// ID of the pool to which you want to assign a CIDR.
-  final pulumi.Input<String> ipamPoolId;
+  required final pulumi.Input<String> ipamPoolId,
+
   /// Netmask length of the CIDR you would like to preview from the IPAM pool.
-  final pulumi.Input<int?>? netmaskLength;
+  final pulumi.Input<int?>? netmaskLength,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetIpamPreviewNextCidrArgs].
-  /// [disallowedCidrs] Exclude a particular CIDR range from being returned by the pool.
-  /// [ipamPoolId] ID of the pool to which you want to assign a CIDR.
-  /// [netmaskLength] Netmask length of the CIDR you would like to preview from the IPAM pool.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetIpamPreviewNextCidrArgs({
-    this.disallowedCidrs,
-    required this.ipamPoolId,
-    this.netmaskLength,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disallowedCidrs': ?disallowedCidrs,
@@ -37,12 +28,18 @@ class GetIpamPreviewNextCidrArgs {
     };
   }
 
-  factory GetIpamPreviewNextCidrArgs.fromMap(Map<String, dynamic> map) {
-    return GetIpamPreviewNextCidrArgs(
-      disallowedCidrs: (() { final guardedValue = map['disallowedCidrs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipamPoolId: pulumi.Input.fromValue(map['ipamPoolId'] as String),
-      netmaskLength: (() { final guardedValue = map['netmaskLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disallowedCidrs: pulumi.decodeOptionalInput(
+        map['disallowedCidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipamPoolId: pulumi.decodeInput(map['ipamPoolId'], pulumi.decodeString),
+      netmaskLength: pulumi.decodeOptionalInput(
+        map['netmaskLength'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

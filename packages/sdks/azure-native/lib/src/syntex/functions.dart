@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_document_processor_args.dart';
 import 'get_document_processor_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetDocumentProcessorResult> getDocumentProcessorOutput(
   GetDocumentProcessorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:syntex:getDocumentProcessor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentProcessorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:syntex:getDocumentProcessor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentProcessorResult.fromMap);
 }

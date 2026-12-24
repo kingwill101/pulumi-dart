@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataRepositoryAssociationS3AutoImportPolicy {
+class const DataRepositoryAssociationS3AutoImportPolicy({
   /// List of file event types to automatically import from the linked S3 bucket. Valid values are `NEW`, `CHANGED`, `DELETED`. Max of 3.
-  final pulumi.Input<List<String>?>? events;
-
-  /// Creates a new [DataRepositoryAssociationS3AutoImportPolicy].
-  /// [events] List of file event types to automatically import from the linked S3 bucket. Valid values are `NEW`, `CHANGED`, `DELETED`. Max of 3.
-  const DataRepositoryAssociationS3AutoImportPolicy({
-    this.events,
-  });
-
+  final pulumi.Input<List<String>?>? events,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'events': ?events,
-    };
+    return <String, dynamic>{'events': ?events};
   }
 
-  factory DataRepositoryAssociationS3AutoImportPolicy.fromMap(Map<String, dynamic> map) {
-    return DataRepositoryAssociationS3AutoImportPolicy(
-      events: (() { final guardedValue = map['events']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      events: pulumi.decodeOptionalInput(
+        map['events'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

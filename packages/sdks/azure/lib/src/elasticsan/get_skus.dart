@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSkus {
+class const GetSkus({
   /// The name of this Elastic SAN.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The SKU tier.
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [GetSkus].
-  /// [name] The name of this Elastic SAN.
-  /// [tier] The SKU tier.
-  const GetSkus({
-    required this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': tier};
   }
 
-  factory GetSkus.fromMap(Map<String, dynamic> map) {
-    return GetSkus(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

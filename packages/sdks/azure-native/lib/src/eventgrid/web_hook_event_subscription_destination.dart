@@ -6,19 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class WebHookEventSubscriptionDestination {
   /// The Azure Active Directory Application ID or URI to get the access token that will be included as the bearer token in delivery requests.
   final pulumi.Input<String?>? azureActiveDirectoryApplicationIdOrUri;
+
   /// The Azure Active Directory Tenant ID to get the access token that will be included as the bearer token in delivery requests.
   final pulumi.Input<String?>? azureActiveDirectoryTenantId;
+
   /// Delivery attribute details.
   final pulumi.Input<List<dynamic>?>? deliveryAttributeMappings;
+
   /// Type of the endpoint for the event subscription destination.
   /// Expected value is 'WebHook'.
   final pulumi.Input<String> endpointType;
+
   /// The URL that represents the endpoint of the destination of an event subscription.
   final pulumi.Input<String?>? endpointUrl;
+
   /// Maximum number of events per batch.
   final pulumi.Input<int?>? maxEventsPerBatch;
+
   /// Minimum TLS version that should be supported by webhook endpoint
   final pulumi.Input<dynamic>? minimumTlsVersionAllowed;
+
   /// Preferred batch size in Kilobytes.
   final pulumi.Input<int?>? preferredBatchSizeInKilobytes;
 
@@ -31,7 +38,7 @@ class WebHookEventSubscriptionDestination {
   /// [maxEventsPerBatch] Maximum number of events per batch.
   /// [minimumTlsVersionAllowed] Minimum TLS version that should be supported by webhook endpoint
   /// [preferredBatchSizeInKilobytes] Preferred batch size in Kilobytes.
-  WebHookEventSubscriptionDestination({
+  new({
     this.azureActiveDirectoryApplicationIdOrUri,
     this.azureActiveDirectoryTenantId,
     this.deliveryAttributeMappings,
@@ -40,11 +47,14 @@ class WebHookEventSubscriptionDestination {
     pulumi.Input<int?>? maxEventsPerBatch,
     this.minimumTlsVersionAllowed,
     pulumi.Input<int?>? preferredBatchSizeInKilobytes,
-  }) : maxEventsPerBatch = maxEventsPerBatch ?? pulumi.Input.fromValue(1), preferredBatchSizeInKilobytes = preferredBatchSizeInKilobytes ?? pulumi.Input.fromValue(64);
+  }) : maxEventsPerBatch = maxEventsPerBatch ?? pulumi.Input.fromValue(1),
+       preferredBatchSizeInKilobytes =
+           preferredBatchSizeInKilobytes ?? pulumi.Input.fromValue(64);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'azureActiveDirectoryApplicationIdOrUri': ?azureActiveDirectoryApplicationIdOrUri,
+      'azureActiveDirectoryApplicationIdOrUri':
+          ?azureActiveDirectoryApplicationIdOrUri,
       'azureActiveDirectoryTenantId': ?azureActiveDirectoryTenantId,
       'deliveryAttributeMappings': ?deliveryAttributeMappings,
       'endpointType': endpointType,
@@ -55,16 +65,40 @@ class WebHookEventSubscriptionDestination {
     };
   }
 
-  factory WebHookEventSubscriptionDestination.fromMap(Map<String, dynamic> map) {
-    return WebHookEventSubscriptionDestination(
-      azureActiveDirectoryApplicationIdOrUri: (() { final guardedValue = map['azureActiveDirectoryApplicationIdOrUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureActiveDirectoryTenantId: (() { final guardedValue = map['azureActiveDirectoryTenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deliveryAttributeMappings: (() { final guardedValue = map['deliveryAttributeMappings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      endpointType: pulumi.Input.fromValue(map['endpointType'] as String),
-      endpointUrl: (() { final guardedValue = map['endpointUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxEventsPerBatch: (() { final guardedValue = map['maxEventsPerBatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minimumTlsVersionAllowed: (() { final guardedValue = map['minimumTlsVersionAllowed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      preferredBatchSizeInKilobytes: (() { final guardedValue = map['preferredBatchSizeInKilobytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureActiveDirectoryApplicationIdOrUri: pulumi.decodeOptionalInput(
+        map['azureActiveDirectoryApplicationIdOrUri'],
+        pulumi.decodeString,
+      ),
+      azureActiveDirectoryTenantId: pulumi.decodeOptionalInput(
+        map['azureActiveDirectoryTenantId'],
+        pulumi.decodeString,
+      ),
+      deliveryAttributeMappings: pulumi.decodeOptionalInput(
+        map['deliveryAttributeMappings'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      endpointType: pulumi.decodeInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      endpointUrl: pulumi.decodeOptionalInput(
+        map['endpointUrl'],
+        pulumi.decodeString,
+      ),
+      maxEventsPerBatch: pulumi.decodeOptionalInput(
+        map['maxEventsPerBatch'],
+        pulumi.decodeInt,
+      ),
+      minimumTlsVersionAllowed: pulumi.decodeOptionalInput(
+        map['minimumTlsVersionAllowed'],
+        (value) => value,
+      ),
+      preferredBatchSizeInKilobytes: pulumi.decodeOptionalInput(
+        map['preferredBatchSizeInKilobytes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

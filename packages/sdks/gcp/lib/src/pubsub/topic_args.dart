@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_ingestion_data_source_settings.dart';
 import 'topic_message_storage_policy.dart';
 import 'topic_message_transform.dart';
@@ -10,28 +11,33 @@ import 'topic_schema_settings.dart';
 /// The set of arguments for Topic.
 /// {@endtemplate}
 /// {@macro pulumi_pubsub_topic_topic_args_doc}
-class TopicArgs {
+class const TopicArgs({
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Settings for ingestion from a data source into this topic.
   /// Structure is documented below.
-  final pulumi.Input<TopicIngestionDataSourceSettings?>? ingestionDataSourceSettings;
+  final pulumi.Input<TopicIngestionDataSourceSettings?>?
+  ingestionDataSourceSettings,
+
   /// The resource name of the Cloud KMS CryptoKey to be used to protect access
   /// to messages published on this topic. Your project's PubSub service account
   /// (`service-{{PROJECT_NUMBER}}@gcp-sa-pubsub.iam.gserviceaccount.com`) must have
   /// `roles/cloudkms.cryptoKeyEncrypterDecrypter` to use this feature.
   /// The expected format is `projects/*/locations/*/keyRings/*/cryptoKeys/*`
-  final pulumi.Input<String?>? kmsKeyName;
+  final pulumi.Input<String?>? kmsKeyName,
+
   /// A set of key/value label pairs to assign to this Topic.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Indicates the minimum duration to retain a message after it is published
   /// to the topic. If this field is set, messages published to the topic in
   /// the last messageRetentionDuration are always available to subscribers.
@@ -40,24 +46,30 @@ class TopicArgs {
   /// set, message retention is controlled by settings on individual subscriptions.
   /// The rotation period has the format of a decimal number, followed by the
   /// letter `s` (seconds). Cannot be more than 31 days or less than 10 minutes.
-  final pulumi.Input<String?>? messageRetentionDuration;
+  final pulumi.Input<String?>? messageRetentionDuration,
+
   /// Policy constraining the set of Google Cloud Platform regions where
   /// messages published to the topic may be stored. If not present, then no
   /// constraints are in effect.
   /// Structure is documented below.
-  final pulumi.Input<TopicMessageStoragePolicy?>? messageStoragePolicy;
+  final pulumi.Input<TopicMessageStoragePolicy?>? messageStoragePolicy,
+
   /// Transforms to be applied to messages published to the topic. Transforms are applied in the
   /// order specified.
   /// Structure is documented below.
-  final pulumi.Input<List<TopicMessageTransform>?>? messageTransforms;
+  final pulumi.Input<List<TopicMessageTransform>?>? messageTransforms,
+
   /// Name of the topic.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Settings for validating messages published against a schema.
   /// Structure is documented below.
-  final pulumi.Input<TopicSchemaSettings?>? schemaSettings;
+  final pulumi.Input<TopicSchemaSettings?>? schemaSettings,
+
   /// Input only. Resource manager tags to be bound to the topic. Tag keys and
   /// values have the same definition as resource manager tags. Keys must be in
   /// the format tagKeys/{tag_key_id}, and values are in the format
@@ -66,63 +78,88 @@ class TopicArgs {
   /// time and modifying this field after creation will trigger recreation. To
   /// apply tags to an existing resource, see the `gcp.tags.TagValue`
   /// resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [TopicArgs].
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [ingestionDataSourceSettings] Settings for ingestion from a data source into this topic.
-  /// [kmsKeyName] The resource name of the Cloud KMS CryptoKey to be used to protect access
-  /// [labels] A set of key/value label pairs to assign to this Topic.
-  /// [messageRetentionDuration] Indicates the minimum duration to retain a message after it is published
-  /// [messageStoragePolicy] Policy constraining the set of Google Cloud Platform regions where
-  /// [messageTransforms] Transforms to be applied to messages published to the topic. Transforms are applied in the
-  /// [name] Name of the topic.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [schemaSettings] Settings for validating messages published against a schema.
-  /// [tags] Input only. Resource manager tags to be bound to the topic. Tag keys and
-  const TopicArgs({
-    this.deletionPolicy,
-    this.ingestionDataSourceSettings,
-    this.kmsKeyName,
-    this.labels,
-    this.messageRetentionDuration,
-    this.messageStoragePolicy,
-    this.messageTransforms,
-    this.name,
-    this.project,
-    this.schemaSettings,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
-      'ingestionDataSourceSettings': ?pulumi.Input.mapOptionalInputValue<TopicIngestionDataSourceSettings, Map<String, dynamic>>(ingestionDataSourceSettings, (value) => value.toMap()),
+      'ingestionDataSourceSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            TopicIngestionDataSourceSettings,
+            Map<String, dynamic>
+          >(ingestionDataSourceSettings, (value) => value.toMap()),
       'kmsKeyName': ?kmsKeyName,
       'labels': ?labels,
       'messageRetentionDuration': ?messageRetentionDuration,
-      'messageStoragePolicy': ?pulumi.Input.mapOptionalInputValue<TopicMessageStoragePolicy, Map<String, dynamic>>(messageStoragePolicy, (value) => value.toMap()),
-      'messageTransforms': ?pulumi.Input.mapOptionalInputValue<List<TopicMessageTransform>, List<Map<String, dynamic>>>(messageTransforms, (value) => pulumi.Input.encodeList<TopicMessageTransform, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'messageStoragePolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            TopicMessageStoragePolicy,
+            Map<String, dynamic>
+          >(messageStoragePolicy, (value) => value.toMap()),
+      'messageTransforms':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TopicMessageTransform>,
+            List<Map<String, dynamic>>
+          >(
+            messageTransforms,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TopicMessageTransform,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'project': ?project,
-      'schemaSettings': ?pulumi.Input.mapOptionalInputValue<TopicSchemaSettings, Map<String, dynamic>>(schemaSettings, (value) => value.toMap()),
+      'schemaSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            TopicSchemaSettings,
+            Map<String, dynamic>
+          >(schemaSettings, (value) => value.toMap()),
       'tags': ?tags,
     };
   }
 
-  factory TopicArgs.fromMap(Map<String, dynamic> map) {
-    return TopicArgs(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ingestionDataSourceSettings: (() { final guardedValue = map['ingestionDataSourceSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TopicIngestionDataSourceSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      messageRetentionDuration: (() { final guardedValue = map['messageRetentionDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      messageStoragePolicy: (() { final guardedValue = map['messageStoragePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TopicMessageStoragePolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      messageTransforms: (() { final guardedValue = map['messageTransforms']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TopicMessageTransform>(guardedValue, (value) => TopicMessageTransform.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaSettings: (() { final guardedValue = map['schemaSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TopicSchemaSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      ingestionDataSourceSettings: pulumi.decodeOptionalObjectInput(
+        map['ingestionDataSourceSettings'],
+        TopicIngestionDataSourceSettings.fromMap,
+      ),
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      messageRetentionDuration: pulumi.decodeOptionalInput(
+        map['messageRetentionDuration'],
+        pulumi.decodeString,
+      ),
+      messageStoragePolicy: pulumi.decodeOptionalObjectInput(
+        map['messageStoragePolicy'],
+        TopicMessageStoragePolicy.fromMap,
+      ),
+      messageTransforms: pulumi.decodeOptionalInput(
+        map['messageTransforms'],
+        (value) =>
+            pulumi.decodeObjectList(value, TopicMessageTransform.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      schemaSettings: pulumi.decodeOptionalObjectInput(
+        map['schemaSettings'],
+        TopicSchemaSettings.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

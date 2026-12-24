@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provides information about the relationship properties.
-class RelationshipMetadataResponse {
+class const RelationshipMetadataResponse({
   /// The type of the relationship source resource.
-  final pulumi.Input<String> sourceType;
+  required final pulumi.Input<String> sourceType,
+
   /// The type of the relationship target resource.
-  final pulumi.Input<String> targetType;
-
-  /// Creates a new [RelationshipMetadataResponse].
-  /// [sourceType] The type of the relationship source resource.
-  /// [targetType] The type of the relationship target resource.
-  const RelationshipMetadataResponse({
-    required this.sourceType,
-    required this.targetType,
-  });
-
+  required final pulumi.Input<String> targetType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceType': sourceType,
@@ -24,10 +17,10 @@ class RelationshipMetadataResponse {
     };
   }
 
-  factory RelationshipMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return RelationshipMetadataResponse(
-      sourceType: pulumi.Input.fromValue(map['sourceType'] as String),
-      targetType: pulumi.Input.fromValue(map['targetType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceType: pulumi.decodeInput(map['sourceType'], pulumi.decodeString),
+      targetType: pulumi.decodeInput(map['targetType'], pulumi.decodeString),
     );
   }
 }

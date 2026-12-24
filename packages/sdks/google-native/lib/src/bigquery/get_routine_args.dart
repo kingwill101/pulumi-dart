@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoutine.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_v2_get_routine_args_doc}
-class GetRoutineArgs {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? readMask;
-  final pulumi.Input<String> routineId;
-
-  /// Creates a new [GetRoutineArgs].
-  /// [datasetId] Required.
-  /// [project] Optional.
-  /// [readMask] Optional.
-  /// [routineId] Required.
-  const GetRoutineArgs({
-    required this.datasetId,
-    this.project,
-    this.readMask,
-    required this.routineId,
-  });
-
+class const GetRoutineArgs({
+  required final pulumi.Input<String> datasetId,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? readMask,
+  required final pulumi.Input<String> routineId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,12 +21,15 @@ class GetRoutineArgs {
     };
   }
 
-  factory GetRoutineArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoutineArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readMask: (() { final guardedValue = map['readMask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routineId: pulumi.Input.fromValue(map['routineId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      readMask: pulumi.decodeOptionalInput(
+        map['readMask'],
+        pulumi.decodeString,
+      ),
+      routineId: pulumi.decodeInput(map['routineId'], pulumi.decodeString),
     );
   }
 }

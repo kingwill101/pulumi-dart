@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SharedPrivateLinkResource.
 /// {@endtemplate}
 /// {@macro pulumi_signalr_shared_private_link_resource_shared_private_link_resource_args_doc}
-class SharedPrivateLinkResourceArgs {
+class const SharedPrivateLinkResourceArgs({
   /// The name of the Signalr Shared Private Link Resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The request message for requesting approval of the Shared Private Link Enabled Remote Resource.
-  final pulumi.Input<String?>? requestMessage;
+  final pulumi.Input<String?>? requestMessage,
+
   /// The id of the Signalr Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> signalrServiceId;
+  required final pulumi.Input<String> signalrServiceId,
+
   /// The sub resource name which the Signalr Private Endpoint can connect to. Possible values are `sites`, `vault`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> subResourceName;
+  required final pulumi.Input<String> subResourceName,
+
   /// The ID of the Shared Private Link Enabled Remote Resource which this Signalr Private Endpoint should be connected to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `subResourceName` should match with the type of the `targetResourceId` that's being specified.
-  final pulumi.Input<String> targetResourceId;
-
-  /// Creates a new [SharedPrivateLinkResourceArgs].
-  /// [name] The name of the Signalr Shared Private Link Resource. Changing this forces a new resource to be created.
-  /// [requestMessage] The request message for requesting approval of the Shared Private Link Enabled Remote Resource.
-  /// [signalrServiceId] The id of the Signalr Service. Changing this forces a new resource to be created.
-  /// [subResourceName] The sub resource name which the Signalr Private Endpoint can connect to. Possible values are `sites`, `vault`. Changing this forces a new resource to be created.
-  /// [targetResourceId] The ID of the Shared Private Link Enabled Remote Resource which this Signalr Private Endpoint should be connected to. Changing this forces a new resource to be created.
-  const SharedPrivateLinkResourceArgs({
-    this.name,
-    this.requestMessage,
-    required this.signalrServiceId,
-    required this.subResourceName,
-    required this.targetResourceId,
-  });
-
+  required final pulumi.Input<String> targetResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -44,13 +34,25 @@ class SharedPrivateLinkResourceArgs {
     };
   }
 
-  factory SharedPrivateLinkResourceArgs.fromMap(Map<String, dynamic> map) {
-    return SharedPrivateLinkResourceArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestMessage: (() { final guardedValue = map['requestMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      signalrServiceId: pulumi.Input.fromValue(map['signalrServiceId'] as String),
-      subResourceName: pulumi.Input.fromValue(map['subResourceName'] as String),
-      targetResourceId: pulumi.Input.fromValue(map['targetResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      requestMessage: pulumi.decodeOptionalInput(
+        map['requestMessage'],
+        pulumi.decodeString,
+      ),
+      signalrServiceId: pulumi.decodeInput(
+        map['signalrServiceId'],
+        pulumi.decodeString,
+      ),
+      subResourceName: pulumi.decodeInput(
+        map['subResourceName'],
+        pulumi.decodeString,
+      ),
+      targetResourceId: pulumi.decodeInput(
+        map['targetResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

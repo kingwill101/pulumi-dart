@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Prevents a term in the query from being used in search. Example: Don't search for "shoddy".
-class GoogleCloudRetailV2alphaRuleIgnoreAction {
+class const GoogleCloudRetailV2alphaRuleIgnoreAction({
   /// Terms to ignore in the search query.
-  final pulumi.Input<List<String>?>? ignoreTerms;
-
-  /// Creates a new [GoogleCloudRetailV2alphaRuleIgnoreAction].
-  /// [ignoreTerms] Terms to ignore in the search query.
-  const GoogleCloudRetailV2alphaRuleIgnoreAction({
-    this.ignoreTerms,
-  });
-
+  final pulumi.Input<List<String>?>? ignoreTerms,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ignoreTerms': ?ignoreTerms,
-    };
+    return <String, dynamic>{'ignoreTerms': ?ignoreTerms};
   }
 
-  factory GoogleCloudRetailV2alphaRuleIgnoreAction.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRetailV2alphaRuleIgnoreAction(
-      ignoreTerms: (() { final guardedValue = map['ignoreTerms']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ignoreTerms: pulumi.decodeOptionalInput(
+        map['ignoreTerms'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

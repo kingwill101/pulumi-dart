@@ -1,25 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by Cluster.getKubeconfig.
-class ClusterGetKubeconfigContainerV1beta1Result {
-  final String kubeconfig;
-
-  /// Creates a new [ClusterGetKubeconfigContainerV1beta1Result].
-  /// [kubeconfig] Required.
-  const ClusterGetKubeconfigContainerV1beta1Result({
-    required this.kubeconfig,
-  });
-
+class const ClusterGetKubeconfigContainerV1beta1Result({
+  required final String kubeconfig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kubeconfig': kubeconfig,
-    };
+    return <String, dynamic>{'kubeconfig': kubeconfig};
   }
 
-  factory ClusterGetKubeconfigContainerV1beta1Result.fromMap(Map<String, dynamic> map) {
-    return ClusterGetKubeconfigContainerV1beta1Result(
-      kubeconfig: map['kubeconfig'] as String,
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(kubeconfig: pulumi.decodeString(map['kubeconfig']));
   }
 }

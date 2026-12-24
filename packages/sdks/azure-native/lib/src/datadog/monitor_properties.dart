@@ -1,41 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'datadog_organization_properties.dart';
 import 'user_info.dart';
 
 /// Properties specific to the monitor resource.
-class MonitorProperties {
+class const MonitorProperties({
   /// Specify the Datadog organization name. In the case of linking to existing organizations, Id, ApiKey, and Applicationkey is required as well.
-  final pulumi.Input<DatadogOrganizationProperties?>? datadogOrganizationProperties;
+  final pulumi.Input<DatadogOrganizationProperties?>?
+  datadogOrganizationProperties,
+
   /// Flag specifying if the resource monitoring is enabled or disabled.
-  final pulumi.Input<dynamic>? monitoringStatus;
+  final pulumi.Input<dynamic>? monitoringStatus,
+
   /// Includes name, email and optionally, phone number. User Information can't be null.
-  final pulumi.Input<UserInfo?>? userInfo;
-
-  /// Creates a new [MonitorProperties].
-  /// [datadogOrganizationProperties] Specify the Datadog organization name. In the case of linking to existing organizations, Id, ApiKey, and Applicationkey is required as well.
-  /// [monitoringStatus] Flag specifying if the resource monitoring is enabled or disabled.
-  /// [userInfo] Includes name, email and optionally, phone number. User Information can't be null.
-  const MonitorProperties({
-    this.datadogOrganizationProperties,
-    this.monitoringStatus,
-    this.userInfo,
-  });
-
+  final pulumi.Input<UserInfo?>? userInfo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'datadogOrganizationProperties': ?pulumi.Input.mapOptionalInputValue<DatadogOrganizationProperties, Map<String, dynamic>>(datadogOrganizationProperties, (value) => value.toMap()),
+      'datadogOrganizationProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            DatadogOrganizationProperties,
+            Map<String, dynamic>
+          >(datadogOrganizationProperties, (value) => value.toMap()),
       'monitoringStatus': ?monitoringStatus,
-      'userInfo': ?pulumi.Input.mapOptionalInputValue<UserInfo, Map<String, dynamic>>(userInfo, (value) => value.toMap()),
+      'userInfo':
+          ?pulumi.Input.mapOptionalInputValue<UserInfo, Map<String, dynamic>>(
+            userInfo,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory MonitorProperties.fromMap(Map<String, dynamic> map) {
-    return MonitorProperties(
-      datadogOrganizationProperties: (() { final guardedValue = map['datadogOrganizationProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DatadogOrganizationProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      monitoringStatus: (() { final guardedValue = map['monitoringStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      userInfo: (() { final guardedValue = map['userInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datadogOrganizationProperties: pulumi.decodeOptionalObjectInput(
+        map['datadogOrganizationProperties'],
+        DatadogOrganizationProperties.fromMap,
+      ),
+      monitoringStatus: pulumi.decodeOptionalInput(
+        map['monitoringStatus'],
+        (value) => value,
+      ),
+      userInfo: pulumi.decodeOptionalObjectInput(
+        map['userInfo'],
+        UserInfo.fromMap,
+      ),
     );
   }
 }

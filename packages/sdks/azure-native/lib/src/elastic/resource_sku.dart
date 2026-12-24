@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Microsoft.Elastic SKU.
-class ResourceSku {
+class const ResourceSku({
   /// Name of the SKU.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ResourceSku].
-  /// [name] Name of the SKU.
-  const ResourceSku({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory ResourceSku.fromMap(Map<String, dynamic> map) {
-    return ResourceSku(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

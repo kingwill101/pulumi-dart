@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Start time of a 30-minute weekly maintenance window.
-class AmlFilesystemResponseMaintenanceWindow {
+class const AmlFilesystemResponseMaintenanceWindow({
   /// Day of the week on which the maintenance window will occur.
-  final pulumi.Input<String?>? dayOfWeek;
+  final pulumi.Input<String?>? dayOfWeek,
+
   /// The time of day (in UTC) to start the maintenance window.
-  final pulumi.Input<String?>? timeOfDayUTC;
-
-  /// Creates a new [AmlFilesystemResponseMaintenanceWindow].
-  /// [dayOfWeek] Day of the week on which the maintenance window will occur.
-  /// [timeOfDayUTC] The time of day (in UTC) to start the maintenance window.
-  const AmlFilesystemResponseMaintenanceWindow({
-    this.dayOfWeek,
-    this.timeOfDayUTC,
-  });
-
+  final pulumi.Input<String?>? timeOfDayUTC,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfWeek': ?dayOfWeek,
@@ -24,10 +17,16 @@ class AmlFilesystemResponseMaintenanceWindow {
     };
   }
 
-  factory AmlFilesystemResponseMaintenanceWindow.fromMap(Map<String, dynamic> map) {
-    return AmlFilesystemResponseMaintenanceWindow(
-      dayOfWeek: (() { final guardedValue = map['dayOfWeek']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeOfDayUTC: (() { final guardedValue = map['timeOfDayUTC']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfWeek: pulumi.decodeOptionalInput(
+        map['dayOfWeek'],
+        pulumi.decodeString,
+      ),
+      timeOfDayUTC: pulumi.decodeOptionalInput(
+        map['timeOfDayUTC'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

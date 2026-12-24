@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum UlimitName implements pulumi.PulumiEnum<String> {
+enum UlimitName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cORE("core"),
   cPU("cpu"),
   dATA("data"),
@@ -17,16 +18,22 @@ enum UlimitName implements pulumi.PulumiEnum<String> {
   sIGPENDING("sigpending"),
   sTACK("stack");
 
-  const UlimitName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UlimitName fromValue(String value) {
-    for (final item in UlimitName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UlimitName value: $value');
-  }
+  static UlimitName fromValue(String value) => switch (value) {
+    "core" => .cORE,
+    "cpu" => .cPU,
+    "data" => .dATA,
+    "fsize" => .fSIZE,
+    "locks" => .lOCKS,
+    "memlock" => .mEMLOCK,
+    "msgqueue" => .mSGQUEUE,
+    "nice" => .nICE,
+    "nofile" => .nOFILE,
+    "nproc" => .nPROC,
+    "rss" => .rSS,
+    "rtprio" => .rTPRIO,
+    "rttime" => .rTTIME,
+    "sigpending" => .sIGPENDING,
+    "stack" => .sTACK,
+    _ => throw ArgumentError('Unknown UlimitName value: $value'),
+  };
 }

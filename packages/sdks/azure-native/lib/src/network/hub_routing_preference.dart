@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The hubRoutingPreference of this VirtualHub.
-enum HubRoutingPreference implements pulumi.PulumiEnum<String> {
+enum HubRoutingPreference(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueExpressRoute("ExpressRoute"),
   valueVpnGateway("VpnGateway"),
   valueASPath("ASPath");
 
-  const HubRoutingPreference(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HubRoutingPreference fromValue(String value) {
-    for (final item in HubRoutingPreference.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HubRoutingPreference value: $value');
-  }
+  static HubRoutingPreference fromValue(String value) => switch (value) {
+    "ExpressRoute" => .valueExpressRoute,
+    "VpnGateway" => .valueVpnGateway,
+    "ASPath" => .valueASPath,
+    _ => throw ArgumentError('Unknown HubRoutingPreference value: $value'),
+  };
 }

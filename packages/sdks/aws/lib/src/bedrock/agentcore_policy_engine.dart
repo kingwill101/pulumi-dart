@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_policy_engine_args.dart';
 import 'agentcore_policy_engine_state.dart';
 import 'agentcore_policy_engine_timeouts.dart';
@@ -406,20 +407,27 @@ import 'agentcore_policy_engine_timeouts.dart';
 class AgentcorePolicyEngine extends pulumi.CustomResource {
   /// Description of the policy engine.
   late final pulumi.Output<String?> description;
+
   /// ARN of the KMS key used to encrypt the policy engine. If not set, the policy engine is encrypted with an AWS owned key.
   late final pulumi.Output<String?> encryptionKeyArn;
+
   /// Name of the policy engine. Must start with a letter and contain only letters, numbers, and underscores. Maximum length of 48 characters.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// ARN of the Policy Engine.
   late final pulumi.Output<String> policyEngineArn;
+
   /// Unique identifier of the Policy Engine.
   late final pulumi.Output<String> policyEngineId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcorePolicyEngineTimeouts?> timeouts;
@@ -433,20 +441,38 @@ class AgentcorePolicyEngine extends pulumi.CustomResource {
     AgentcorePolicyEngineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcorePolicyEngine:AgentcorePolicyEngine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentcorePolicyEngine:AgentcorePolicyEngine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     encryptionKeyArn = registerOutput<String?>('encryptionKeyArn');
     this.name = registerOutput<String>('name');
     policyEngineArn = registerOutput<String>('policyEngineArn');
     policyEngineId = registerOutput<String>('policyEngineId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcorePolicyEngineTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyEngineTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcorePolicyEngineTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcorePolicyEngineTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentcorePolicyEngine] resource's state with the given [name] and [id].
@@ -468,20 +494,38 @@ class AgentcorePolicyEngine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcorePolicyEngine:AgentcorePolicyEngine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentcorePolicyEngine:AgentcorePolicyEngine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     encryptionKeyArn = registerOutput<String?>('encryptionKeyArn');
     this.name = registerOutput<String>('name');
     policyEngineArn = registerOutput<String>('policyEngineArn');
     policyEngineId = registerOutput<String>('policyEngineId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcorePolicyEngineTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyEngineTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcorePolicyEngineTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcorePolicyEngineTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcorePolicyEngine] resource.
@@ -495,12 +539,30 @@ class AgentcorePolicyEngine extends pulumi.CustomResource {
       ) {
     description = registerOutput<String?>('description');
     encryptionKeyArn = registerOutput<String?>('encryptionKeyArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyEngineArn = registerOutput<String>('policyEngineArn');
     policyEngineId = registerOutput<String>('policyEngineId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcorePolicyEngineTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyEngineTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcorePolicyEngineTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcorePolicyEngineTimeouts.fromMap,
+      ),
+    );
   }
 }

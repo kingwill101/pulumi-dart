@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstancesBulkInsertOperationMetadataResponseDeploymentmanagerV2 {
+class const InstancesBulkInsertOperationMetadataResponseDeploymentmanagerV2({
   /// Status information per location (location name is key). Example key: zones/us-central1-a
-  final pulumi.Input<Map<String, String>> perLocationStatus;
-
-  /// Creates a new [InstancesBulkInsertOperationMetadataResponseDeploymentmanagerV2].
-  /// [perLocationStatus] Status information per location (location name is key). Example key: zones/us-central1-a
-  const InstancesBulkInsertOperationMetadataResponseDeploymentmanagerV2({
-    required this.perLocationStatus,
-  });
-
+  required final pulumi.Input<Map<String, String>> perLocationStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'perLocationStatus': perLocationStatus,
-    };
+    return <String, dynamic>{'perLocationStatus': perLocationStatus};
   }
 
-  factory InstancesBulkInsertOperationMetadataResponseDeploymentmanagerV2.fromMap(Map<String, dynamic> map) {
-    return InstancesBulkInsertOperationMetadataResponseDeploymentmanagerV2(
-      perLocationStatus: pulumi.Input.fromValue((map['perLocationStatus'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      perLocationStatus: pulumi.decodeInput(
+        map['perLocationStatus'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

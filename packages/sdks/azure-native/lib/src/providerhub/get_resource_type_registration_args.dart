@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourceTypeRegistration.
 /// {@endtemplate}
 /// {@macro pulumi_providerhub_get_resource_type_registration_args_doc}
-class GetResourceTypeRegistrationArgs {
+class const GetResourceTypeRegistrationArgs({
   /// The name of the resource provider hosted within ProviderHub.
-  final pulumi.Input<String> providerNamespace;
+  required final pulumi.Input<String> providerNamespace,
+
   /// The resource type.
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [GetResourceTypeRegistrationArgs].
-  /// [providerNamespace] The name of the resource provider hosted within ProviderHub.
-  /// [resourceType] The resource type.
-  const GetResourceTypeRegistrationArgs({
-    required this.providerNamespace,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'providerNamespace': providerNamespace,
@@ -27,10 +20,16 @@ class GetResourceTypeRegistrationArgs {
     };
   }
 
-  factory GetResourceTypeRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourceTypeRegistrationArgs(
-      providerNamespace: pulumi.Input.fromValue(map['providerNamespace'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      providerNamespace: pulumi.decodeInput(
+        map['providerNamespace'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

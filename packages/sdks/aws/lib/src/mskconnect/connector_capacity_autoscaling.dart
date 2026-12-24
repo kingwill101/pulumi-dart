@@ -1,52 +1,64 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_capacity_autoscaling_scale_in_policy.dart';
 import 'connector_capacity_autoscaling_scale_out_policy.dart';
 
-class ConnectorCapacityAutoscaling {
+class const ConnectorCapacityAutoscaling({
   /// Maximum number of workers allocated to the connector.
-  final pulumi.Input<int> maxWorkerCount;
+  required final pulumi.Input<int> maxWorkerCount,
+
   /// Number of microcontroller units (MCUs) allocated to each connector worker. Valid values: `1`, `2`, `4`, `8`. The default value is `1`.
-  final pulumi.Input<int?>? mcuCount;
+  final pulumi.Input<int?>? mcuCount,
+
   /// Minimum number of workers allocated to the connector.
-  final pulumi.Input<int> minWorkerCount;
+  required final pulumi.Input<int> minWorkerCount,
+
   /// Scale-in policy for the connector. See `scaleInPolicy` Block for details.
-  final pulumi.Input<ConnectorCapacityAutoscalingScaleInPolicy?>? scaleInPolicy;
+  final pulumi.Input<ConnectorCapacityAutoscalingScaleInPolicy?>? scaleInPolicy,
+
   /// Scale-out policy for the connector. See `scaleOutPolicy` Block for details.
-  final pulumi.Input<ConnectorCapacityAutoscalingScaleOutPolicy?>? scaleOutPolicy;
-
-  /// Creates a new [ConnectorCapacityAutoscaling].
-  /// [maxWorkerCount] Maximum number of workers allocated to the connector.
-  /// [mcuCount] Number of microcontroller units (MCUs) allocated to each connector worker. Valid values: `1`, `2`, `4`, `8`. The default value is `1`.
-  /// [minWorkerCount] Minimum number of workers allocated to the connector.
-  /// [scaleInPolicy] Scale-in policy for the connector. See `scaleInPolicy` Block for details.
-  /// [scaleOutPolicy] Scale-out policy for the connector. See `scaleOutPolicy` Block for details.
-  const ConnectorCapacityAutoscaling({
-    required this.maxWorkerCount,
-    this.mcuCount,
-    required this.minWorkerCount,
-    this.scaleInPolicy,
-    this.scaleOutPolicy,
-  });
-
+  final pulumi.Input<ConnectorCapacityAutoscalingScaleOutPolicy?>?
+  scaleOutPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxWorkerCount': maxWorkerCount,
       'mcuCount': ?mcuCount,
       'minWorkerCount': minWorkerCount,
-      'scaleInPolicy': ?pulumi.Input.mapOptionalInputValue<ConnectorCapacityAutoscalingScaleInPolicy, Map<String, dynamic>>(scaleInPolicy, (value) => value.toMap()),
-      'scaleOutPolicy': ?pulumi.Input.mapOptionalInputValue<ConnectorCapacityAutoscalingScaleOutPolicy, Map<String, dynamic>>(scaleOutPolicy, (value) => value.toMap()),
+      'scaleInPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectorCapacityAutoscalingScaleInPolicy,
+            Map<String, dynamic>
+          >(scaleInPolicy, (value) => value.toMap()),
+      'scaleOutPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectorCapacityAutoscalingScaleOutPolicy,
+            Map<String, dynamic>
+          >(scaleOutPolicy, (value) => value.toMap()),
     };
   }
 
-  factory ConnectorCapacityAutoscaling.fromMap(Map<String, dynamic> map) {
-    return ConnectorCapacityAutoscaling(
-      maxWorkerCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxWorkerCount'])),
-      mcuCount: (() { final guardedValue = map['mcuCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minWorkerCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minWorkerCount'])),
-      scaleInPolicy: (() { final guardedValue = map['scaleInPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectorCapacityAutoscalingScaleInPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      scaleOutPolicy: (() { final guardedValue = map['scaleOutPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectorCapacityAutoscalingScaleOutPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxWorkerCount: pulumi.decodeInput(
+        map['maxWorkerCount'],
+        pulumi.decodeInt,
+      ),
+      mcuCount: pulumi.decodeOptionalInput(map['mcuCount'], pulumi.decodeInt),
+      minWorkerCount: pulumi.decodeInput(
+        map['minWorkerCount'],
+        pulumi.decodeInt,
+      ),
+      scaleInPolicy: pulumi.decodeOptionalObjectInput(
+        map['scaleInPolicy'],
+        ConnectorCapacityAutoscalingScaleInPolicy.fromMap,
+      ),
+      scaleOutPolicy: pulumi.decodeOptionalObjectInput(
+        map['scaleOutPolicy'],
+        ConnectorCapacityAutoscalingScaleOutPolicy.fromMap,
+      ),
     );
   }
 }

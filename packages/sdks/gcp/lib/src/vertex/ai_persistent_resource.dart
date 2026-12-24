@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_persistent_resource_args.dart';
 import 'ai_persistent_resource_encryption_spec.dart';
 import 'ai_persistent_resource_error.dart';
@@ -1513,6 +1514,7 @@ import 'ai_persistent_resource_state.dart';
 class AiPersistentResource extends pulumi.CustomResource {
   /// Time when the PersistentResource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1520,16 +1522,20 @@ class AiPersistentResource extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the PersistentResource.
   /// The name can be up to 128 characters long and can consist of any UTF-8
   /// characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Represents a customer-managed encryption key specification that can be
   /// applied to a Vertex AI resource.
   /// Structure is documented below.
   late final pulumi.Output<AiPersistentResourceEncryptionSpec?> encryptionSpec;
+
   /// The `Status` type defines a logical error model that is suitable for
   /// different programming environments, including REST APIs and RPC APIs. It is
   /// used by [gRPC](https://github.com/grpc). Each `Status` message contains
@@ -1538,6 +1544,7 @@ class AiPersistentResource extends pulumi.CustomResource {
   /// [API Design Guide](https://cloud.google.com/apis/design/errors).
   /// Structure is documented below.
   late final pulumi.Output<List<AiPersistentResourceError>> errors;
+
   /// The labels with user-defined metadata to organize PersistentResource.
   /// Label keys and values can be no longer than 64 characters
   /// (Unicode codepoints), can only contain lowercase letters, numeric
@@ -1546,13 +1553,16 @@ class AiPersistentResource extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the PersistentResource. eg us-central1
   late final pulumi.Output<String?> location;
+
   /// The ID to use for the PersistentResource, which become the final component
   /// of the PersistentResource's resource name.
   /// The maximum length is 63 characters, and valid characters
   /// are `/^a-z?$/`.
   late final pulumi.Output<String> name;
+
   /// The full name of the Compute Engine
   /// [network](https://www.terraform.io/compute/docs/networks-and-firewalls#networks) to peered with
   /// Vertex AI to host the persistent resources.
@@ -1567,15 +1577,20 @@ class AiPersistentResource extends pulumi.CustomResource {
   /// If this field is left unspecified, the resources aren't peered with any
   /// network.
   late final pulumi.Output<String?> network;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configuration for PSC-I.
   /// Structure is documented below.
-  late final pulumi.Output<AiPersistentResourcePscInterfaceConfig?> pscInterfaceConfig;
+  late final pulumi.Output<AiPersistentResourcePscInterfaceConfig?>
+  pscInterfaceConfig;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// A list of names for the reserved IP ranges under the VPC network
   /// that can be used for this persistent resource.
   /// If set, we will deploy the persistent resource within the provided IP
@@ -1583,22 +1598,32 @@ class AiPersistentResource extends pulumi.CustomResource {
   /// ranges under the provided VPC network.
   /// Example: ['vertex-ai-ip-range'].
   late final pulumi.Output<List<String>?> reservedIpRanges;
+
   /// The spec of the pools of different resources.
   /// Structure is documented below.
-  late final pulumi.Output<List<AiPersistentResourceResourcePool>> resourcePools;
+  late final pulumi.Output<List<AiPersistentResourceResourcePool>>
+  resourcePools;
+
   /// Configuration for the runtime on a PersistentResource instance.
   /// Structure is documented below.
-  late final pulumi.Output<AiPersistentResourceResourceRuntimeSpec?> resourceRuntimeSpec;
+  late final pulumi.Output<AiPersistentResourceResourceRuntimeSpec?>
+  resourceRuntimeSpec;
+
   /// Persistent Cluster runtime information as output
   /// Structure is documented below.
-  late final pulumi.Output<List<AiPersistentResourceResourceRuntime>> resourceRuntimes;
+  late final pulumi.Output<List<AiPersistentResourceResourceRuntime>>
+  resourceRuntimes;
+
   /// Reserved for future use.
   late final pulumi.Output<bool> satisfiesPzi;
+
   /// Reserved for future use.
   late final pulumi.Output<bool> satisfiesPzs;
+
   /// Time when the PersistentResource for the first time entered the `RUNNING`
   /// state.
   late final pulumi.Output<String> startTime;
+
   /// The detailed state of a PersistentResource.
   /// Possible values:
   /// PROVISIONING
@@ -1608,6 +1633,7 @@ class AiPersistentResource extends pulumi.CustomResource {
   /// REBOOTING
   /// UPDATING
   late final pulumi.Output<String> state;
+
   /// Time when the PersistentResource was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1620,29 +1646,101 @@ class AiPersistentResource extends pulumi.CustomResource {
     AiPersistentResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiPersistentResource:AiPersistentResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:vertex/aiPersistentResource:AiPersistentResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiPersistentResourceEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourceEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    errors = registerOutput<List<AiPersistentResourceError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceError>(guardedValue, (value) => AiPersistentResourceError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiPersistentResourceEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiPersistentResourceEncryptionSpec.fromMap,
+      ),
+    );
+    errors = registerOutput<List<AiPersistentResourceError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiPersistentResourceError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<AiPersistentResourcePscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourcePscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reservedIpRanges = registerOutput<List<String>?>('reservedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    resourcePools = registerOutput<List<AiPersistentResourceResourcePool>>('resourcePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceResourcePool>(guardedValue, (value) => AiPersistentResourceResourcePool.fromMap((value as Map).cast<String, dynamic>())); });
-    resourceRuntimeSpec = registerOutput<AiPersistentResourceResourceRuntimeSpec?>('resourceRuntimeSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourceResourceRuntimeSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceRuntimes = registerOutput<List<AiPersistentResourceResourceRuntime>>('resourceRuntimes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceResourceRuntime>(guardedValue, (value) => AiPersistentResourceResourceRuntime.fromMap((value as Map).cast<String, dynamic>())); });
+    pscInterfaceConfig =
+        registerOutput<AiPersistentResourcePscInterfaceConfig?>(
+          'pscInterfaceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiPersistentResourcePscInterfaceConfig.fromMap,
+          ),
+        );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reservedIpRanges = registerOutput<List<String>?>(
+      'reservedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    resourcePools = registerOutput<List<AiPersistentResourceResourcePool>>(
+      'resourcePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiPersistentResourceResourcePool.fromMap,
+        ),
+      ),
+    );
+    resourceRuntimeSpec =
+        registerOutput<AiPersistentResourceResourceRuntimeSpec?>(
+          'resourceRuntimeSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiPersistentResourceResourceRuntimeSpec.fromMap,
+          ),
+        );
+    resourceRuntimes =
+        registerOutput<List<AiPersistentResourceResourceRuntime>>(
+          'resourceRuntimes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiPersistentResourceResourceRuntime.fromMap,
+            ),
+          ),
+        );
     satisfiesPzi = registerOutput<bool>('satisfiesPzi');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
     startTime = registerOutput<String>('startTime');
@@ -1669,28 +1767,100 @@ class AiPersistentResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiPersistentResource:AiPersistentResource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiPersistentResource:AiPersistentResource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiPersistentResourceEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourceEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    errors = registerOutput<List<AiPersistentResourceError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceError>(guardedValue, (value) => AiPersistentResourceError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiPersistentResourceEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiPersistentResourceEncryptionSpec.fromMap,
+      ),
+    );
+    errors = registerOutput<List<AiPersistentResourceError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiPersistentResourceError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<AiPersistentResourcePscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourcePscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reservedIpRanges = registerOutput<List<String>?>('reservedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    resourcePools = registerOutput<List<AiPersistentResourceResourcePool>>('resourcePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceResourcePool>(guardedValue, (value) => AiPersistentResourceResourcePool.fromMap((value as Map).cast<String, dynamic>())); });
-    resourceRuntimeSpec = registerOutput<AiPersistentResourceResourceRuntimeSpec?>('resourceRuntimeSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourceResourceRuntimeSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceRuntimes = registerOutput<List<AiPersistentResourceResourceRuntime>>('resourceRuntimes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceResourceRuntime>(guardedValue, (value) => AiPersistentResourceResourceRuntime.fromMap((value as Map).cast<String, dynamic>())); });
+    pscInterfaceConfig =
+        registerOutput<AiPersistentResourcePscInterfaceConfig?>(
+          'pscInterfaceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiPersistentResourcePscInterfaceConfig.fromMap,
+          ),
+        );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reservedIpRanges = registerOutput<List<String>?>(
+      'reservedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    resourcePools = registerOutput<List<AiPersistentResourceResourcePool>>(
+      'resourcePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiPersistentResourceResourcePool.fromMap,
+        ),
+      ),
+    );
+    resourceRuntimeSpec =
+        registerOutput<AiPersistentResourceResourceRuntimeSpec?>(
+          'resourceRuntimeSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiPersistentResourceResourceRuntimeSpec.fromMap,
+          ),
+        );
+    resourceRuntimes =
+        registerOutput<List<AiPersistentResourceResourceRuntime>>(
+          'resourceRuntimes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiPersistentResourceResourceRuntime.fromMap,
+            ),
+          ),
+        );
     satisfiesPzi = registerOutput<bool>('satisfiesPzi');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
     startTime = registerOutput<String>('startTime');
@@ -1705,26 +1875,98 @@ class AiPersistentResource extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiPersistentResourceEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourceEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    errors = registerOutput<List<AiPersistentResourceError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceError>(guardedValue, (value) => AiPersistentResourceError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiPersistentResourceEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiPersistentResourceEncryptionSpec.fromMap,
+      ),
+    );
+    errors = registerOutput<List<AiPersistentResourceError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiPersistentResourceError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<AiPersistentResourcePscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourcePscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reservedIpRanges = registerOutput<List<String>?>('reservedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    resourcePools = registerOutput<List<AiPersistentResourceResourcePool>>('resourcePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceResourcePool>(guardedValue, (value) => AiPersistentResourceResourcePool.fromMap((value as Map).cast<String, dynamic>())); });
-    resourceRuntimeSpec = registerOutput<AiPersistentResourceResourceRuntimeSpec?>('resourceRuntimeSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPersistentResourceResourceRuntimeSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceRuntimes = registerOutput<List<AiPersistentResourceResourceRuntime>>('resourceRuntimes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPersistentResourceResourceRuntime>(guardedValue, (value) => AiPersistentResourceResourceRuntime.fromMap((value as Map).cast<String, dynamic>())); });
+    pscInterfaceConfig =
+        registerOutput<AiPersistentResourcePscInterfaceConfig?>(
+          'pscInterfaceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiPersistentResourcePscInterfaceConfig.fromMap,
+          ),
+        );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reservedIpRanges = registerOutput<List<String>?>(
+      'reservedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    resourcePools = registerOutput<List<AiPersistentResourceResourcePool>>(
+      'resourcePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiPersistentResourceResourcePool.fromMap,
+        ),
+      ),
+    );
+    resourceRuntimeSpec =
+        registerOutput<AiPersistentResourceResourceRuntimeSpec?>(
+          'resourceRuntimeSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiPersistentResourceResourceRuntimeSpec.fromMap,
+          ),
+        );
+    resourceRuntimes =
+        registerOutput<List<AiPersistentResourceResourceRuntime>>(
+          'resourceRuntimes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiPersistentResourceResourceRuntime.fromMap,
+            ),
+          ),
+        );
     satisfiesPzi = registerOutput<bool>('satisfiesPzi');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
     startTime = registerOutput<String>('startTime');

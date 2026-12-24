@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getModelIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_ml_v1_get_model_iam_policy_args_doc}
-class GetModelIamPolicyArgs {
-  final pulumi.Input<String> modelId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetModelIamPolicyArgs].
-  /// [modelId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetModelIamPolicyArgs({
-    required this.modelId,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetModelIamPolicyArgs({
+  required final pulumi.Input<String> modelId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modelId': modelId,
@@ -29,11 +19,14 @@ class GetModelIamPolicyArgs {
     };
   }
 
-  factory GetModelIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetModelIamPolicyArgs(
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

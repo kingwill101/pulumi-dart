@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The standard assignment metadata
-class StandardAssignmentMetadataResponse {
+class const StandardAssignmentMetadataResponse({
   /// Standard assignment Created by object id (GUID)
-  final pulumi.Input<String> createdBy;
+  required final pulumi.Input<String> createdBy,
+
   /// Standard assignment creation date
-  final pulumi.Input<String> createdOn;
+  required final pulumi.Input<String> createdOn,
+
   /// Standard assignment last updated by object id (GUID)
-  final pulumi.Input<String> lastUpdatedBy;
+  required final pulumi.Input<String> lastUpdatedBy,
+
   /// Standard assignment last update date
-  final pulumi.Input<String> lastUpdatedOn;
-
-  /// Creates a new [StandardAssignmentMetadataResponse].
-  /// [createdBy] Standard assignment Created by object id (GUID)
-  /// [createdOn] Standard assignment creation date
-  /// [lastUpdatedBy] Standard assignment last updated by object id (GUID)
-  /// [lastUpdatedOn] Standard assignment last update date
-  const StandardAssignmentMetadataResponse({
-    required this.createdBy,
-    required this.createdOn,
-    required this.lastUpdatedBy,
-    required this.lastUpdatedOn,
-  });
-
+  required final pulumi.Input<String> lastUpdatedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdBy': createdBy,
@@ -34,12 +25,18 @@ class StandardAssignmentMetadataResponse {
     };
   }
 
-  factory StandardAssignmentMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return StandardAssignmentMetadataResponse(
-      createdBy: pulumi.Input.fromValue(map['createdBy'] as String),
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      lastUpdatedBy: pulumi.Input.fromValue(map['lastUpdatedBy'] as String),
-      lastUpdatedOn: pulumi.Input.fromValue(map['lastUpdatedOn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdBy: pulumi.decodeInput(map['createdBy'], pulumi.decodeString),
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      lastUpdatedBy: pulumi.decodeInput(
+        map['lastUpdatedBy'],
+        pulumi.decodeString,
+      ),
+      lastUpdatedOn: pulumi.decodeInput(
+        map['lastUpdatedOn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

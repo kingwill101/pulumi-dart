@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerDefaultActionForwardStickiness {
-  final pulumi.Input<int> duration;
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetListenerDefaultActionForwardStickiness].
-  /// [duration] Required.
-  /// [enabled] Required.
-  const GetListenerDefaultActionForwardStickiness({
-    required this.duration,
-    required this.enabled,
-  });
-
+class const GetListenerDefaultActionForwardStickiness({
+  required final pulumi.Input<int> duration,
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'duration': duration,
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'duration': duration, 'enabled': enabled};
   }
 
-  factory GetListenerDefaultActionForwardStickiness.fromMap(Map<String, dynamic> map) {
-    return GetListenerDefaultActionForwardStickiness(
-      duration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['duration'])),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeInt),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

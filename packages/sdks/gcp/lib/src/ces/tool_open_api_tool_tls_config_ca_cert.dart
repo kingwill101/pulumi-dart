@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolOpenApiToolTlsConfigCaCert {
+class const ToolOpenApiToolTlsConfigCaCert({
   /// (Output)
   /// The allowed custom CA certificates (in DER format) for
   /// HTTPS verification. This overrides the default SSL trust store. If this
@@ -15,31 +15,24 @@ class ToolOpenApiToolTlsConfigCaCert {
   /// -out example.com.crt \
   /// -extfile &lt;(printf "\nsubjectAltName='DNS:www.example.com'")
   /// A base64-encoded string.
-  final pulumi.Input<String?>? cert;
+  final pulumi.Input<String?>? cert,
+
   /// (Output)
   /// The name of the allowed custom CA certificates. This
   /// can be used to disambiguate the custom CA certificates.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [ToolOpenApiToolTlsConfigCaCert].
-  /// [cert] (Output)
-  /// [displayName] (Output)
-  const ToolOpenApiToolTlsConfigCaCert({
-    this.cert,
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cert': ?cert,
-      'displayName': ?displayName,
-    };
+    return <String, dynamic>{'cert': ?cert, 'displayName': ?displayName};
   }
 
-  factory ToolOpenApiToolTlsConfigCaCert.fromMap(Map<String, dynamic> map) {
-    return ToolOpenApiToolTlsConfigCaCert(
-      cert: (() { final guardedValue = map['cert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cert: pulumi.decodeOptionalInput(map['cert'], pulumi.decodeString),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

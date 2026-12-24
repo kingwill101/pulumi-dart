@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum DomainProcessingStatusType implements pulumi.PulumiEnum<String> {
+enum DomainProcessingStatusType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   active("Active"),
   creating("Creating"),
   deleting("Deleting"),
@@ -10,16 +11,16 @@ enum DomainProcessingStatusType implements pulumi.PulumiEnum<String> {
   updatingServiceSoftware("UpdatingServiceSoftware"),
   upgradingEngineVersion("UpgradingEngineVersion");
 
-  const DomainProcessingStatusType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DomainProcessingStatusType fromValue(String value) {
-    for (final item in DomainProcessingStatusType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DomainProcessingStatusType value: $value');
-  }
+  static DomainProcessingStatusType fromValue(String value) => switch (value) {
+    "Active" => .active,
+    "Creating" => .creating,
+    "Deleting" => .deleting,
+    "Isolated" => .isolated,
+    "Modifying" => .modifying,
+    "UpdatingServiceSoftware" => .updatingServiceSoftware,
+    "UpgradingEngineVersion" => .upgradingEngineVersion,
+    _ => throw ArgumentError(
+      'Unknown DomainProcessingStatusType value: $value',
+    ),
+  };
 }

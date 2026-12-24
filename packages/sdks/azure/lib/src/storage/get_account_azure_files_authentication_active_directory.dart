@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountAzureFilesAuthenticationActiveDirectory {
+class const GetAccountAzureFilesAuthenticationActiveDirectory({
   /// The domain GUID.
-  final pulumi.Input<String> domainGuid;
+  required final pulumi.Input<String> domainGuid,
+
   /// The primary domain that the AD DNS server is authoritative for.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The domain security identifier.
-  final pulumi.Input<String> domainSid;
+  required final pulumi.Input<String> domainSid,
+
   /// The name of the Active Directory forest.
-  final pulumi.Input<String> forestName;
+  required final pulumi.Input<String> forestName,
+
   /// The NetBIOS domain name.
-  final pulumi.Input<String> netbiosDomainName;
+  required final pulumi.Input<String> netbiosDomainName,
+
   /// The security identifier for Azure Storage.
-  final pulumi.Input<String> storageSid;
-
-  /// Creates a new [GetAccountAzureFilesAuthenticationActiveDirectory].
-  /// [domainGuid] The domain GUID.
-  /// [domainName] The primary domain that the AD DNS server is authoritative for.
-  /// [domainSid] The domain security identifier.
-  /// [forestName] The name of the Active Directory forest.
-  /// [netbiosDomainName] The NetBIOS domain name.
-  /// [storageSid] The security identifier for Azure Storage.
-  const GetAccountAzureFilesAuthenticationActiveDirectory({
-    required this.domainGuid,
-    required this.domainName,
-    required this.domainSid,
-    required this.forestName,
-    required this.netbiosDomainName,
-    required this.storageSid,
-  });
-
+  required final pulumi.Input<String> storageSid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainGuid': domainGuid,
@@ -43,14 +32,17 @@ class GetAccountAzureFilesAuthenticationActiveDirectory {
     };
   }
 
-  factory GetAccountAzureFilesAuthenticationActiveDirectory.fromMap(Map<String, dynamic> map) {
-    return GetAccountAzureFilesAuthenticationActiveDirectory(
-      domainGuid: pulumi.Input.fromValue(map['domainGuid'] as String),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      domainSid: pulumi.Input.fromValue(map['domainSid'] as String),
-      forestName: pulumi.Input.fromValue(map['forestName'] as String),
-      netbiosDomainName: pulumi.Input.fromValue(map['netbiosDomainName'] as String),
-      storageSid: pulumi.Input.fromValue(map['storageSid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainGuid: pulumi.decodeInput(map['domainGuid'], pulumi.decodeString),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      domainSid: pulumi.decodeInput(map['domainSid'], pulumi.decodeString),
+      forestName: pulumi.decodeInput(map['forestName'], pulumi.decodeString),
+      netbiosDomainName: pulumi.decodeInput(
+        map['netbiosDomainName'],
+        pulumi.decodeString,
+      ),
+      storageSid: pulumi.decodeInput(map['storageSid'], pulumi.decodeString),
     );
   }
 }

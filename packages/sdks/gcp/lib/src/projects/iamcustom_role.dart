@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iamcustom_role_args.dart';
 import 'iamcustom_role_state.dart';
 
@@ -167,6 +168,7 @@ import 'iamcustom_role_state.dart';
 class IAMCustomRole extends pulumi.CustomResource {
   /// (Optional) The current deleted state of the role.
   late final pulumi.Output<bool> deleted;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -174,21 +176,28 @@ class IAMCustomRole extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A human-readable description for the role.
   late final pulumi.Output<String?> description;
+
   /// The name of the role in the format `projects/{{project}}/roles/{{role_id}}`. Like `id`, this field can be used as a reference in other resources such as IAM role bindings.
   late final pulumi.Output<String> name;
+
   /// The names of the permissions this role grants when bound in an IAM policy. At least one permission must be specified.
   late final pulumi.Output<List<String>> permissions;
+
   /// The project that the custom role will be created in.
   /// Defaults to the provider project configuration.
   late final pulumi.Output<String> project;
+
   /// The camel case role id to use for this role. Cannot contain `-` characters.
   late final pulumi.Output<String> roleId;
+
   /// The current launch stage of the role.
   /// Defaults to `GA`.
   /// List of possible stages is [here](https://cloud.google.com/iam/reference/rest/v1/organizations.roles#Role.RoleLaunchStage).
   late final pulumi.Output<String?> stage;
+
   /// A human-readable title for the role.
   late final pulumi.Output<String> title;
 
@@ -201,16 +210,22 @@ class IAMCustomRole extends pulumi.CustomResource {
     IAMCustomRoleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/iAMCustomRole:IAMCustomRole',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:projects/iAMCustomRole:IAMCustomRole',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deleted = registerOutput<bool>('deleted');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     roleId = registerOutput<String>('roleId');
     stage = registerOutput<String?>('stage');
@@ -236,16 +251,22 @@ class IAMCustomRole extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/iAMCustomRole:IAMCustomRole',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:projects/iAMCustomRole:IAMCustomRole',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deleted = registerOutput<bool>('deleted');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     roleId = registerOutput<String>('roleId');
     stage = registerOutput<String?>('stage');
@@ -264,8 +285,14 @@ class IAMCustomRole extends pulumi.CustomResource {
     deleted = registerOutput<bool>('deleted');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     roleId = registerOutput<String>('roleId');
     stage = registerOutput<String?>('stage');

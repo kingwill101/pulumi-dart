@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of FunctionAssociation
-class FunctionAssociationResponse {
+class const FunctionAssociationResponse({
   /// The event type of the function, either ``viewer-request`` or ``viewer-response``. You cannot use origin-facing event types (``origin-request`` and ``origin-response``) with a CloudFront function.
-  final pulumi.Input<String?>? eventType;
+  final pulumi.Input<String?>? eventType,
+
   /// The Amazon Resource Name (ARN) of the function.
-  final pulumi.Input<String?>? functionARN;
-
-  /// Creates a new [FunctionAssociationResponse].
-  /// [eventType] The event type of the function, either ``viewer-request`` or ``viewer-response``. You cannot use origin-facing event types (``origin-request`` and ``origin-response``) with a CloudFront function.
-  /// [functionARN] The Amazon Resource Name (ARN) of the function.
-  const FunctionAssociationResponse({
-    this.eventType,
-    this.functionARN,
-  });
-
+  final pulumi.Input<String?>? functionARN,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventType': ?eventType,
@@ -24,10 +17,16 @@ class FunctionAssociationResponse {
     };
   }
 
-  factory FunctionAssociationResponse.fromMap(Map<String, dynamic> map) {
-    return FunctionAssociationResponse(
-      eventType: (() { final guardedValue = map['eventType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      functionARN: (() { final guardedValue = map['functionARN']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventType: pulumi.decodeOptionalInput(
+        map['eventType'],
+        pulumi.decodeString,
+      ),
+      functionARN: pulumi.decodeOptionalInput(
+        map['functionARN'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

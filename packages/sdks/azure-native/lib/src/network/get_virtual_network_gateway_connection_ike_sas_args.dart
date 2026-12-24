@@ -6,31 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkGatewayConnectionIkeSas.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_gateway_connection_ike_sas_args_doc}
-class GetVirtualNetworkGatewayConnectionIkeSasArgs {
+class const GetVirtualNetworkGatewayConnectionIkeSasArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network gateway Connection.
-  final pulumi.Input<String> virtualNetworkGatewayConnectionName;
-
-  /// Creates a new [GetVirtualNetworkGatewayConnectionIkeSasArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualNetworkGatewayConnectionName] The name of the virtual network gateway Connection.
-  const GetVirtualNetworkGatewayConnectionIkeSasArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkGatewayConnectionName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkGatewayConnectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
-      'virtualNetworkGatewayConnectionName': virtualNetworkGatewayConnectionName,
+      'virtualNetworkGatewayConnectionName':
+          virtualNetworkGatewayConnectionName,
     };
   }
 
-  factory GetVirtualNetworkGatewayConnectionIkeSasArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayConnectionIkeSasArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkGatewayConnectionName: pulumi.Input.fromValue(map['virtualNetworkGatewayConnectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkGatewayConnectionName: pulumi.decodeInput(
+        map['virtualNetworkGatewayConnectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

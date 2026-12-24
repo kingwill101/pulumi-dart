@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationsResultPolicyRequireLinkedAppToken {
+class const GetZeroTrustAccessApplicationsResultPolicyRequireLinkedAppToken({
   /// The ID of an Access OIDC SaaS application
-  final pulumi.Input<String> appUid;
-
-  /// Creates a new [GetZeroTrustAccessApplicationsResultPolicyRequireLinkedAppToken].
-  /// [appUid] The ID of an Access OIDC SaaS application
-  const GetZeroTrustAccessApplicationsResultPolicyRequireLinkedAppToken({
-    required this.appUid,
-  });
-
+  required final pulumi.Input<String> appUid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appUid': appUid,
-    };
+    return <String, dynamic>{'appUid': appUid};
   }
 
-  factory GetZeroTrustAccessApplicationsResultPolicyRequireLinkedAppToken.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationsResultPolicyRequireLinkedAppToken(
-      appUid: pulumi.Input.fromValue(map['appUid'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(appUid: pulumi.decodeInput(map['appUid'], pulumi.decodeString));
   }
 }

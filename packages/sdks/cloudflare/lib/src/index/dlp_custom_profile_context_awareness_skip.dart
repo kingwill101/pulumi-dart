@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DlpCustomProfileContextAwarenessSkip {
+class const DlpCustomProfileContextAwarenessSkip({
   /// If the content type is a file, skip context analysis and return all matches.
-  final pulumi.Input<bool?>? files;
-
-  /// Creates a new [DlpCustomProfileContextAwarenessSkip].
-  /// [files] If the content type is a file, skip context analysis and return all matches.
-  const DlpCustomProfileContextAwarenessSkip({
-    this.files,
-  });
-
+  final pulumi.Input<bool?>? files,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'files': ?files,
-    };
+    return <String, dynamic>{'files': ?files};
   }
 
-  factory DlpCustomProfileContextAwarenessSkip.fromMap(Map<String, dynamic> map) {
-    return DlpCustomProfileContextAwarenessSkip(
-      files: (() { final guardedValue = map['files']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      files: pulumi.decodeOptionalInput(map['files'], pulumi.decodeBool),
     );
   }
 }

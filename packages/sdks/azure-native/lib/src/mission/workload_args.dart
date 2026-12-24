@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Workload.
 /// {@endtemplate}
 /// {@macro pulumi_mission_workload_args_doc}
-class WorkloadArgs {
+class const WorkloadArgs({
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// List of resource group ids.
-  final pulumi.Input<List<String>?>? resourceGroupCollection;
+  final pulumi.Input<List<String>?>? resourceGroupCollection,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The name of the enclaveResource Resource
-  final pulumi.Input<String> virtualEnclaveName;
+  required final pulumi.Input<String> virtualEnclaveName,
+
   /// The name of the workloadResource Resource
-  final pulumi.Input<String?>? workloadName;
-
-  /// Creates a new [WorkloadArgs].
-  /// [location] The geo-location where the resource lives
-  /// [resourceGroupCollection] List of resource group ids.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  /// [virtualEnclaveName] The name of the enclaveResource Resource
-  /// [workloadName] The name of the workloadResource Resource
-  const WorkloadArgs({
-    this.location,
-    this.resourceGroupCollection,
-    required this.resourceGroupName,
-    this.tags,
-    required this.virtualEnclaveName,
-    this.workloadName,
-  });
-
+  final pulumi.Input<String?>? workloadName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -47,14 +36,32 @@ class WorkloadArgs {
     };
   }
 
-  factory WorkloadArgs.fromMap(Map<String, dynamic> map) {
-    return WorkloadArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupCollection: (() { final guardedValue = map['resourceGroupCollection']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      virtualEnclaveName: pulumi.Input.fromValue(map['virtualEnclaveName'] as String),
-      workloadName: (() { final guardedValue = map['workloadName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupCollection: pulumi.decodeOptionalInput(
+        map['resourceGroupCollection'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      virtualEnclaveName: pulumi.decodeInput(
+        map['virtualEnclaveName'],
+        pulumi.decodeString,
+      ),
+      workloadName: pulumi.decodeOptionalInput(
+        map['workloadName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

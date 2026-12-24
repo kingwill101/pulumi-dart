@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tag_value_args.dart';
 import 'tag_value_state.dart';
 
@@ -199,6 +200,7 @@ class TagValue extends pulumi.CustomResource {
   /// Output only. Creation time.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -206,17 +208,23 @@ class TagValue extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-assigned description of the TagValue. Must not exceed 256 characters.
   late final pulumi.Output<String?> description;
+
   /// The generated numeric id for the TagValue.
   late final pulumi.Output<String> name;
+
   /// Output only. Namespaced name of the TagValue. Will be in the format {parentNamespace}/{tagKeyShortName}/{shortName}.
   late final pulumi.Output<String> namespacedName;
+
   /// Input only. The resource name of the new TagValue's parent. Must be of the form tagKeys/{tag_key_id}.
   late final pulumi.Output<String> parent;
+
   /// Input only. User-assigned short name for TagValue. The short name should be unique for TagValues within the same parent TagKey.
   /// The short name can have a maximum length of 256 characters. The permitted character set for the shortName includes all UTF-8 encoded Unicode characters except single quotes ('), double quotes ("), backslashes (\\), and forward slashes (/).
   late final pulumi.Output<String> shortName;
+
   /// Output only. Update time.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> updateTime;
@@ -230,11 +238,11 @@ class TagValue extends pulumi.CustomResource {
     TagValueArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:tags/tagValue:TagValue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:tags/tagValue:TagValue',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -264,11 +272,11 @@ class TagValue extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:tags/tagValue:TagValue',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:tags/tagValue:TagValue',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -291,7 +299,7 @@ class TagValue extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespacedName = registerOutput<String>('namespacedName');
     parent = registerOutput<String>('parent');
     shortName = registerOutput<String>('shortName');

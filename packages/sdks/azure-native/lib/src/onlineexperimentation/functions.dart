@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_online_experimentation_workspace_args.dart';
 import 'get_online_experimentation_workspace_result.dart';
 import 'get_private_endpoint_connection_args.dart';
@@ -11,7 +12,8 @@ import 'get_private_endpoint_connection_result.dart';
 /// Other available API versions: 2025-08-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native onlineexperimentation [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_onlineexperimentation_get_online_experimentation_workspace_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOnlineExperimentationWorkspaceResult> getOnlineExperimentationWorkspace(
+Future<GetOnlineExperimentationWorkspaceResult>
+getOnlineExperimentationWorkspace(
   GetOnlineExperimentationWorkspaceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -24,15 +26,18 @@ Future<GetOnlineExperimentationWorkspaceResult> getOnlineExperimentationWorkspac
   return GetOnlineExperimentationWorkspaceResult.fromMap(result);
 }
 
-pulumi.Output<GetOnlineExperimentationWorkspaceResult> getOnlineExperimentationWorkspaceOutput(
+pulumi.Output<GetOnlineExperimentationWorkspaceResult>
+getOnlineExperimentationWorkspaceOutput(
   GetOnlineExperimentationWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:onlineexperimentation:getOnlineExperimentationWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOnlineExperimentationWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:onlineexperimentation:getOnlineExperimentationWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOnlineExperimentationWorkspaceResult.fromMap);
 }
 
 /// Gets the private endpoint connection details for an online experimentation workspace resource.
@@ -53,13 +58,16 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:onlineexperimentation:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:onlineexperimentation:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }

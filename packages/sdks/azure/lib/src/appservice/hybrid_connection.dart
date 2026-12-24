@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hybrid_connection_args.dart';
 import 'hybrid_connection_state.dart';
 
@@ -442,23 +443,32 @@ import 'hybrid_connection_state.dart';
 class HybridConnection extends pulumi.CustomResource {
   /// Specifies the name of the App Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> appServiceName;
+
   /// The hostname of the endpoint.
   late final pulumi.Output<String> hostname;
+
   /// The name of the Relay Namespace.
   late final pulumi.Output<String> namespaceName;
+
   /// The port of the endpoint.
   late final pulumi.Output<int> port;
+
   /// The ID of the Service Bus Relay. Changing this forces a new resource to be created.
   late final pulumi.Output<String> relayId;
   late final pulumi.Output<String> relayName;
+
   /// The name of the resource group in which to create the App Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name of the Service Bus key which has Send permissions. Defaults to `RootManageSharedAccessKey`.
   late final pulumi.Output<String?> sendKeyName;
+
   /// The value of the Service Bus Primary Access key.
   late final pulumi.Output<String> sendKeyValue;
+
   /// The name of the Service Bus namespace.
   late final pulumi.Output<String> serviceBusNamespace;
+
   /// The suffix for the service bus endpoint.
   late final pulumi.Output<String> serviceBusSuffix;
 
@@ -471,12 +481,12 @@ class HybridConnection extends pulumi.CustomResource {
     HybridConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/hybridConnection:HybridConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['sendKeyValue'],
-        ) {
+         'azure:appservice/hybridConnection:HybridConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['sendKeyValue'],
+       ) {
     appServiceName = registerOutput<String>('appServiceName');
     hostname = registerOutput<String>('hostname');
     namespaceName = registerOutput<String>('namespaceName');
@@ -509,11 +519,11 @@ class HybridConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/hybridConnection:HybridConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/hybridConnection:HybridConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appServiceName = registerOutput<String>('appServiceName');
     hostname = registerOutput<String>('hostname');
     namespaceName = registerOutput<String>('namespaceName');
@@ -534,7 +544,7 @@ class HybridConnection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['sendKeyValue'],
+        additionalSecretOutputs: const ['sendKeyValue'],
         isResourceReference: true,
       ) {
     appServiceName = registerOutput<String>('appServiceName');

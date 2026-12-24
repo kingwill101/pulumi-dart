@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CrawlerDynamodbTarget {
+class const CrawlerDynamodbTarget({
   /// Name of the DynamoDB table to crawl.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Whether to scan all the records, or to sample rows from the table. Scanning all the records can take a long time when the table is not a high throughput table.  defaults to `true`.
-  final pulumi.Input<bool?>? scanAll;
+  final pulumi.Input<bool?>? scanAll,
+
   /// Percentage of the configured read capacity units to use by the AWS Glue crawler. The valid values are null or a value between 0.1 to 1.5.
-  final pulumi.Input<double?>? scanRate;
-
-  /// Creates a new [CrawlerDynamodbTarget].
-  /// [path] Name of the DynamoDB table to crawl.
-  /// [scanAll] Whether to scan all the records, or to sample rows from the table. Scanning all the records can take a long time when the table is not a high throughput table.  defaults to `true`.
-  /// [scanRate] Percentage of the configured read capacity units to use by the AWS Glue crawler. The valid values are null or a value between 0.1 to 1.5.
-  const CrawlerDynamodbTarget({
-    required this.path,
-    this.scanAll,
-    this.scanRate,
-  });
-
+  final pulumi.Input<double?>? scanRate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'path': path,
@@ -28,11 +20,14 @@ class CrawlerDynamodbTarget {
     };
   }
 
-  factory CrawlerDynamodbTarget.fromMap(Map<String, dynamic> map) {
-    return CrawlerDynamodbTarget(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      scanAll: (() { final guardedValue = map['scanAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      scanRate: (() { final guardedValue = map['scanRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      scanAll: pulumi.decodeOptionalInput(map['scanAll'], pulumi.decodeBool),
+      scanRate: pulumi.decodeOptionalInput(
+        map['scanRate'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLoadTest.
 /// {@endtemplate}
 /// {@macro pulumi_loadtestservice_get_load_test_args_doc}
-class GetLoadTestArgs {
+class const GetLoadTestArgs({
   /// Load Test name
-  final pulumi.Input<String> loadTestName;
+  required final pulumi.Input<String> loadTestName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLoadTestArgs].
-  /// [loadTestName] Load Test name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLoadTestArgs({
-    required this.loadTestName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loadTestName': loadTestName,
@@ -27,10 +20,16 @@ class GetLoadTestArgs {
     };
   }
 
-  factory GetLoadTestArgs.fromMap(Map<String, dynamic> map) {
-    return GetLoadTestArgs(
-      loadTestName: pulumi.Input.fromValue(map['loadTestName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loadTestName: pulumi.decodeInput(
+        map['loadTestName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

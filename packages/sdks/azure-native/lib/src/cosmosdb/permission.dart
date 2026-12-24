@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The set of data plane operations permitted through this Role Definition.
-class Permission {
+class const Permission({
   /// An array of data actions that are allowed.
-  final pulumi.Input<List<String>?>? dataActions;
+  final pulumi.Input<List<String>?>? dataActions,
+
   /// The id for the permission.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// An array of data actions that are denied.
-  final pulumi.Input<List<String>?>? notDataActions;
-
-  /// Creates a new [Permission].
-  /// [dataActions] An array of data actions that are allowed.
-  /// [id] The id for the permission.
-  /// [notDataActions] An array of data actions that are denied.
-  const Permission({
-    this.dataActions,
-    this.id,
-    this.notDataActions,
-  });
-
+  final pulumi.Input<List<String>?>? notDataActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataActions': ?dataActions,
@@ -29,11 +21,17 @@ class Permission {
     };
   }
 
-  factory Permission.fromMap(Map<String, dynamic> map) {
-    return Permission(
-      dataActions: (() { final guardedValue = map['dataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notDataActions: (() { final guardedValue = map['notDataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataActions: pulumi.decodeOptionalInput(
+        map['dataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      notDataActions: pulumi.decodeOptionalInput(
+        map['notDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OptInResourceDataDatabase {
+class const OptInResourceDataDatabase({
   /// Identifier for the Data Catalog. By default, it is the account ID of the caller.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Name of the database resource. Unique to the Data Catalog.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [OptInResourceDataDatabase].
-  /// [catalogId] Identifier for the Data Catalog. By default, it is the account ID of the caller.
-  /// [name] Name of the database resource. Unique to the Data Catalog.
-  const OptInResourceDataDatabase({
-    this.catalogId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'catalogId': ?catalogId,
-      'name': name,
-    };
+    return <String, dynamic>{'catalogId': ?catalogId, 'name': name};
   }
 
-  factory OptInResourceDataDatabase.fromMap(Map<String, dynamic> map) {
-    return OptInResourceDataDatabase(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

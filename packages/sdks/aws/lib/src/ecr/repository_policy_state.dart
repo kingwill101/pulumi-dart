@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RepositoryPolicy resources.
-class RepositoryPolicyState {
+class const RepositoryPolicyState({
   /// The policy document. This is a JSON formatted string.
-  final pulumi.Input<dynamic>? policy;
+  final pulumi.Input<dynamic>? policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The registry ID where the repository was created.
-  final pulumi.Input<String?>? registryId;
+  final pulumi.Input<String?>? registryId,
+
   /// Name of the repository to apply the policy.
-  final pulumi.Input<String?>? repository;
-
-  /// Creates a new [RepositoryPolicyState].
-  /// [policy] The policy document. This is a JSON formatted string.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [registryId] The registry ID where the repository was created.
-  /// [repository] Name of the repository to apply the policy.
-  const RepositoryPolicyState({
-    this.policy,
-    this.region,
-    this.registryId,
-    this.repository,
-  });
-
+  final pulumi.Input<String?>? repository,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,
@@ -34,12 +25,18 @@ class RepositoryPolicyState {
     };
   }
 
-  factory RepositoryPolicyState.fromMap(Map<String, dynamic> map) {
-    return RepositoryPolicyState(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryId: (() { final guardedValue = map['registryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repository: (() { final guardedValue = map['repository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], (value) => value),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      registryId: pulumi.decodeOptionalInput(
+        map['registryId'],
+        pulumi.decodeString,
+      ),
+      repository: pulumi.decodeOptionalInput(
+        map['repository'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

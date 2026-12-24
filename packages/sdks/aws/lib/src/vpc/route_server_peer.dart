@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_server_peer_args.dart';
 import 'route_server_peer_bgp_options.dart';
 import 'route_server_peer_state.dart';
@@ -559,31 +560,43 @@ import 'route_server_peer_timeouts.dart';
 class RouteServerPeer extends pulumi.CustomResource {
   /// ARN of the route server peer.
   late final pulumi.Output<String> arn;
+
   /// BGP options for the peer, including ASN (Autonomous System Number) and BFD (Bidrectional Forwarding Detection) settings. Configuration block with BGP Options configuration Detailed below
   late final pulumi.Output<RouteServerPeerBgpOptions> bgpOptions;
+
   /// IP address of the Elastic network interface for the route server endpoint.
   late final pulumi.Output<String> endpointEniAddress;
+
   /// ID of the Elastic network interface for the route server endpoint.
   late final pulumi.Output<String> endpointEniId;
+
   /// IPv4 address of the peer device.
   late final pulumi.Output<String> peerAddress;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the route server endpoint for which to create a peer.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> routeServerEndpointId;
+
   /// ID of the route server associated with this peer.
   late final pulumi.Output<String> routeServerId;
+
   /// Unique identifier of the route server peer.
   late final pulumi.Output<String> routeServerPeerId;
+
   /// ID of the subnet containing the route server peer.
   late final pulumi.Output<String> subnetId;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<RouteServerPeerTimeouts?> timeouts;
+
   /// ID of the VPC containing the route server peer.
   late final pulumi.Output<String> vpcId;
 
@@ -596,13 +609,17 @@ class RouteServerPeer extends pulumi.CustomResource {
     RouteServerPeerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/routeServerPeer:RouteServerPeer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpc/routeServerPeer:RouteServerPeer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    bgpOptions = registerOutput<RouteServerPeerBgpOptions>('bgpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerPeerBgpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgpOptions = registerOutput<RouteServerPeerBgpOptions>(
+      'bgpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerPeerBgpOptions.fromMap),
+    );
     endpointEniAddress = registerOutput<String>('endpointEniAddress');
     endpointEniId = registerOutput<String>('endpointEniId');
     peerAddress = registerOutput<String>('peerAddress');
@@ -611,9 +628,25 @@ class RouteServerPeer extends pulumi.CustomResource {
     routeServerId = registerOutput<String>('routeServerId');
     routeServerPeerId = registerOutput<String>('routeServerPeerId');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RouteServerPeerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerPeerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RouteServerPeerTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerPeerTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -636,13 +669,17 @@ class RouteServerPeer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/routeServerPeer:RouteServerPeer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpc/routeServerPeer:RouteServerPeer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    bgpOptions = registerOutput<RouteServerPeerBgpOptions>('bgpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerPeerBgpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgpOptions = registerOutput<RouteServerPeerBgpOptions>(
+      'bgpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerPeerBgpOptions.fromMap),
+    );
     endpointEniAddress = registerOutput<String>('endpointEniAddress');
     endpointEniId = registerOutput<String>('endpointEniId');
     peerAddress = registerOutput<String>('peerAddress');
@@ -651,9 +688,25 @@ class RouteServerPeer extends pulumi.CustomResource {
     routeServerId = registerOutput<String>('routeServerId');
     routeServerPeerId = registerOutput<String>('routeServerPeerId');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RouteServerPeerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerPeerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RouteServerPeerTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerPeerTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -667,7 +720,11 @@ class RouteServerPeer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    bgpOptions = registerOutput<RouteServerPeerBgpOptions>('bgpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerPeerBgpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bgpOptions = registerOutput<RouteServerPeerBgpOptions>(
+      'bgpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerPeerBgpOptions.fromMap),
+    );
     endpointEniAddress = registerOutput<String>('endpointEniAddress');
     endpointEniId = registerOutput<String>('endpointEniId');
     peerAddress = registerOutput<String>('peerAddress');
@@ -676,9 +733,25 @@ class RouteServerPeer extends pulumi.CustomResource {
     routeServerId = registerOutput<String>('routeServerId');
     routeServerPeerId = registerOutput<String>('routeServerPeerId');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RouteServerPeerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerPeerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RouteServerPeerTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerPeerTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

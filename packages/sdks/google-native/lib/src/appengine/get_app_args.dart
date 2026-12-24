@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApp.
 /// {@endtemplate}
 /// {@macro pulumi_appengine_v1_get_app_args_doc}
-class GetAppArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String?>? includeExtraData;
-
-  /// Creates a new [GetAppArgs].
-  /// [appId] Required.
-  /// [includeExtraData] Optional.
-  const GetAppArgs({
-    required this.appId,
-    this.includeExtraData,
-  });
-
+class const GetAppArgs({
+  required final pulumi.Input<String> appId,
+  final pulumi.Input<String?>? includeExtraData,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -25,10 +17,13 @@ class GetAppArgs {
     };
   }
 
-  factory GetAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetAppArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      includeExtraData: (() { final guardedValue = map['includeExtraData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      includeExtraData: pulumi.decodeOptionalInput(
+        map['includeExtraData'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

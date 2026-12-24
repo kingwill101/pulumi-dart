@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_queue_args.dart';
 import 'get_queue_result.dart';
 import 'get_queues_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sqs/getQueue:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sqs/getQueue:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }
 
 /// Data source for managing an AWS SQS (Simple Queue) Queues.
@@ -261,9 +264,11 @@ pulumi.Output<GetQueuesResult> getQueuesOutput(
   GetQueuesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sqs/getQueues:getQueues',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueuesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sqs/getQueues:getQueues',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueuesResult.fromMap);
 }

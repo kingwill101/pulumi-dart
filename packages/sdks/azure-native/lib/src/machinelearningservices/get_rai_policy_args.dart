@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRaiPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_rai_policy_args_doc}
-class GetRaiPolicyArgs {
+class const GetRaiPolicyArgs({
   /// Name of the endpoint resource.
-  final pulumi.Input<String> endpointName;
+  required final pulumi.Input<String> endpointName,
+
   /// Name of the Rai Policy.
-  final pulumi.Input<String> raiPolicyName;
+  required final pulumi.Input<String> raiPolicyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetRaiPolicyArgs].
-  /// [endpointName] Name of the endpoint resource.
-  /// [raiPolicyName] Name of the Rai Policy.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const GetRaiPolicyArgs({
-    required this.endpointName,
-    required this.raiPolicyName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': endpointName,
@@ -37,12 +28,24 @@ class GetRaiPolicyArgs {
     };
   }
 
-  factory GetRaiPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRaiPolicyArgs(
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      raiPolicyName: pulumi.Input.fromValue(map['raiPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      raiPolicyName: pulumi.decodeInput(
+        map['raiPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

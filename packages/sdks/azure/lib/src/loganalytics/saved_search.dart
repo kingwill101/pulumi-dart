@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'saved_search_args.dart';
 import 'saved_search_state.dart';
 
@@ -258,18 +259,25 @@ import 'saved_search_state.dart';
 class SavedSearch extends pulumi.CustomResource {
   /// The category that the Saved Search will be listed under. Changing this forces a new resource to be created.
   late final pulumi.Output<String> category;
+
   /// The name that Saved Search will be displayed as. Changing this forces a new resource to be created.
   late final pulumi.Output<String> displayName;
+
   /// The function alias if the query serves as a function. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> functionAlias;
+
   /// The function parameters if the query serves as a function. Changing this forces a new resource to be created. For more examples and proper syntax please refer to [this document](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/functions/user-defined-functions).
   late final pulumi.Output<List<String>?> functionParameters;
+
   /// Specifies the ID of the Log Analytics Workspace that the Saved Search will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> logAnalyticsWorkspaceId;
+
   /// Specifies the name of the Log Analytics Saved Search. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The query expression for the saved search. Changing this forces a new resource to be created.
   late final pulumi.Output<String> query;
+
   /// A mapping of tags which should be assigned to the Logs Analytics Saved Search. Changing this forces a new resource to be created.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -282,19 +290,31 @@ class SavedSearch extends pulumi.CustomResource {
     SavedSearchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/savedSearch:SavedSearch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:loganalytics/savedSearch:SavedSearch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     category = registerOutput<String>('category');
     displayName = registerOutput<String>('displayName');
     functionAlias = registerOutput<String?>('functionAlias');
-    functionParameters = registerOutput<List<String>?>('functionParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    functionParameters = registerOutput<List<String>?>(
+      'functionParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     this.name = registerOutput<String>('name');
     query = registerOutput<String>('query');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SavedSearch] resource's state with the given [name] and [id].
@@ -316,19 +336,31 @@ class SavedSearch extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/savedSearch:SavedSearch',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:loganalytics/savedSearch:SavedSearch',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     category = registerOutput<String>('category');
     displayName = registerOutput<String>('displayName');
     functionAlias = registerOutput<String?>('functionAlias');
-    functionParameters = registerOutput<List<String>?>('functionParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    functionParameters = registerOutput<List<String>?>(
+      'functionParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     this.name = registerOutput<String>('name');
     query = registerOutput<String>('query');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SavedSearch] resource.
@@ -343,10 +375,22 @@ class SavedSearch extends pulumi.CustomResource {
     category = registerOutput<String>('category');
     displayName = registerOutput<String>('displayName');
     functionAlias = registerOutput<String?>('functionAlias');
-    functionParameters = registerOutput<List<String>?>('functionParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    functionParameters = registerOutput<List<String>?>(
+      'functionParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     query = registerOutput<String>('query');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

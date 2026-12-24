@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Solution Version Properties
-class SolutionVersionProperties {
+class const SolutionVersionProperties({
   /// App components spec
-  final pulumi.Input<dynamic> specification;
-
-  /// Creates a new [SolutionVersionProperties].
-  /// [specification] App components spec
-  const SolutionVersionProperties({
-    required this.specification,
-  });
-
+  required final pulumi.Input<dynamic> specification,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'specification': specification,
-    };
+    return <String, dynamic>{'specification': specification};
   }
 
-  factory SolutionVersionProperties.fromMap(Map<String, dynamic> map) {
-    return SolutionVersionProperties(
-      specification: pulumi.Input.fromValue(map['specification']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      specification: pulumi.decodeInput(map['specification'], (value) => value),
     );
   }
 }

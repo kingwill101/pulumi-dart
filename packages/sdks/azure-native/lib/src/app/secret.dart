@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Secret definition.
-class Secret {
+class const Secret({
   /// Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity.
-  final pulumi.Input<String?>? identity;
+  final pulumi.Input<String?>? identity,
+
   /// Azure Key Vault URL pointing to the secret referenced by the container app.
-  final pulumi.Input<String?>? keyVaultUrl;
+  final pulumi.Input<String?>? keyVaultUrl,
+
   /// Secret Name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Secret Value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [Secret].
-  /// [identity] Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity.
-  /// [keyVaultUrl] Azure Key Vault URL pointing to the secret referenced by the container app.
-  /// [name] Secret Name.
-  /// [value] Secret Value.
-  const Secret({
-    this.identity,
-    this.keyVaultUrl,
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity': ?identity,
@@ -34,12 +25,18 @@ class Secret {
     };
   }
 
-  factory Secret.fromMap(Map<String, dynamic> map) {
-    return Secret(
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUrl: (() { final guardedValue = map['keyVaultUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeOptionalInput(
+        map['identity'],
+        pulumi.decodeString,
+      ),
+      keyVaultUrl: pulumi.decodeOptionalInput(
+        map['keyVaultUrl'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

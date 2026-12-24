@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shared_vpchost_project_args.dart';
 import 'shared_vpchost_project_state.dart';
 
@@ -231,6 +232,7 @@ class SharedVPCHostProject extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID of the project that will serve as a Shared VPC host project
   late final pulumi.Output<String> project;
 
@@ -243,11 +245,11 @@ class SharedVPCHostProject extends pulumi.CustomResource {
     SharedVPCHostProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/sharedVPCHostProject:SharedVPCHostProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/sharedVPCHostProject:SharedVPCHostProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');
   }
@@ -271,11 +273,11 @@ class SharedVPCHostProject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/sharedVPCHostProject:SharedVPCHostProject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/sharedVPCHostProject:SharedVPCHostProject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');
   }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of this run.
-enum BackupRunStatusSqladminV1beta4 implements pulumi.PulumiEnum<String> {
+enum BackupRunStatusSqladminV1beta4(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sqlBackupRunStatusUnspecified("SQL_BACKUP_RUN_STATUS_UNSPECIFIED"),
   enqueued("ENQUEUED"),
   overdue("OVERDUE"),
@@ -13,16 +14,20 @@ enum BackupRunStatusSqladminV1beta4 implements pulumi.PulumiEnum<String> {
   deletionFailed("DELETION_FAILED"),
   deleted("DELETED");
 
-  const BackupRunStatusSqladminV1beta4(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackupRunStatusSqladminV1beta4 fromValue(String value) {
-    for (final item in BackupRunStatusSqladminV1beta4.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackupRunStatusSqladminV1beta4 value: $value');
-  }
+  static BackupRunStatusSqladminV1beta4 fromValue(String value) =>
+      switch (value) {
+        "SQL_BACKUP_RUN_STATUS_UNSPECIFIED" => .sqlBackupRunStatusUnspecified,
+        "ENQUEUED" => .enqueued,
+        "OVERDUE" => .overdue,
+        "RUNNING" => .running,
+        "FAILED" => .failed,
+        "SUCCESSFUL" => .successful,
+        "SKIPPED" => .skipped,
+        "DELETION_PENDING" => .deletionPending,
+        "DELETION_FAILED" => .deletionFailed,
+        "DELETED" => .deleted,
+        _ => throw ArgumentError(
+          'Unknown BackupRunStatusSqladminV1beta4 value: $value',
+        ),
+      };
 }

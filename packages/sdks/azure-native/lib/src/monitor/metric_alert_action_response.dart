@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An alert action.
-class MetricAlertActionResponse {
+class const MetricAlertActionResponse({
   /// the id of the action group to use.
-  final pulumi.Input<String?>? actionGroupId;
+  final pulumi.Input<String?>? actionGroupId,
+
   /// This field allows specifying custom properties, which would be appended to the alert payload sent as input to the webhook.
-  final pulumi.Input<Map<String, String>?>? webHookProperties;
-
-  /// Creates a new [MetricAlertActionResponse].
-  /// [actionGroupId] the id of the action group to use.
-  /// [webHookProperties] This field allows specifying custom properties, which would be appended to the alert payload sent as input to the webhook.
-  const MetricAlertActionResponse({
-    this.actionGroupId,
-    this.webHookProperties,
-  });
-
+  final pulumi.Input<Map<String, String>?>? webHookProperties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionGroupId': ?actionGroupId,
@@ -24,10 +17,16 @@ class MetricAlertActionResponse {
     };
   }
 
-  factory MetricAlertActionResponse.fromMap(Map<String, dynamic> map) {
-    return MetricAlertActionResponse(
-      actionGroupId: (() { final guardedValue = map['actionGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webHookProperties: (() { final guardedValue = map['webHookProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionGroupId: pulumi.decodeOptionalInput(
+        map['actionGroupId'],
+        pulumi.decodeString,
+      ),
+      webHookProperties: pulumi.decodeOptionalInput(
+        map['webHookProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

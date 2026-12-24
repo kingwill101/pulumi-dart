@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSnsTopic.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_sns_topic_args_doc}
-class GetSnsTopicArgs {
+class const GetSnsTopicArgs({
   /// Name of SnsTopic
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSnsTopicArgs].
-  /// [name] Name of SnsTopic
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetSnsTopicArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetSnsTopicArgs {
     };
   }
 
-  factory GetSnsTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetSnsTopicArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

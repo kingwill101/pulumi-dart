@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_profile_args.dart';
 import 'instance_profile_state.dart';
 
@@ -299,26 +300,37 @@ import 'instance_profile_state.dart';
 class InstanceProfile extends pulumi.CustomResource {
   /// ARN of the instance profile.
   late final pulumi.Output<String> arn;
+
   /// Availability Zone where the instance profile runs. Default is a random, system-chosen Availability Zone.
   late final pulumi.Output<String> availabilityZone;
+
   /// Description for the instance profile.
   late final pulumi.Output<String?> description;
+
   /// ARN of the KMS key used to encrypt the connection parameters for the instance profile. If you don't specify a value, DMS uses your default encryption key.
   late final pulumi.Output<String> kmsKeyArn;
+
   /// Name for the instance profile. If omitted, DMS assigns a generated name.
   late final pulumi.Output<String> name;
+
   /// Network type for the instance profile. Valid values are `IPV4`, `IPV6`, and `DUAL`.
   late final pulumi.Output<String> networkType;
+
   /// Whether the instance profile is publicly accessible. Default is `true`.
   late final pulumi.Output<bool> publiclyAccessible;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Subnet group to associate with the instance profile.
   late final pulumi.Output<String> subnetGroupIdentifier;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// VPC security group IDs to be used with the instance profile. The VPC security groups must work with the VPC containing the instance profile.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
 
@@ -331,11 +343,11 @@ class InstanceProfile extends pulumi.CustomResource {
     InstanceProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/instanceProfile:InstanceProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dms/instanceProfile:InstanceProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     description = registerOutput<String?>('description');
@@ -345,9 +357,27 @@ class InstanceProfile extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
     subnetGroupIdentifier = registerOutput<String>('subnetGroupIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [InstanceProfile] resource's state with the given [name] and [id].
@@ -369,11 +399,11 @@ class InstanceProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/instanceProfile:InstanceProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dms/instanceProfile:InstanceProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');
     description = registerOutput<String?>('description');
@@ -383,9 +413,27 @@ class InstanceProfile extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
     subnetGroupIdentifier = registerOutput<String>('subnetGroupIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [InstanceProfile] resource.
@@ -401,13 +449,31 @@ class InstanceProfile extends pulumi.CustomResource {
     availabilityZone = registerOutput<String>('availabilityZone');
     description = registerOutput<String?>('description');
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkType = registerOutput<String>('networkType');
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
     subnetGroupIdentifier = registerOutput<String>('subnetGroupIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

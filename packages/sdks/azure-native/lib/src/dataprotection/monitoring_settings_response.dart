@@ -1,28 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_monitor_alert_settings_response.dart';
 
 /// Monitoring Settings
-class MonitoringSettingsResponse {
+class const MonitoringSettingsResponse({
   /// Settings for Azure Monitor based alerts
-  final pulumi.Input<AzureMonitorAlertSettingsResponse?>? azureMonitorAlertSettings;
-
-  /// Creates a new [MonitoringSettingsResponse].
-  /// [azureMonitorAlertSettings] Settings for Azure Monitor based alerts
-  const MonitoringSettingsResponse({
-    this.azureMonitorAlertSettings,
-  });
-
+  final pulumi.Input<AzureMonitorAlertSettingsResponse?>?
+  azureMonitorAlertSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'azureMonitorAlertSettings': ?pulumi.Input.mapOptionalInputValue<AzureMonitorAlertSettingsResponse, Map<String, dynamic>>(azureMonitorAlertSettings, (value) => value.toMap()),
+      'azureMonitorAlertSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            AzureMonitorAlertSettingsResponse,
+            Map<String, dynamic>
+          >(azureMonitorAlertSettings, (value) => value.toMap()),
     };
   }
 
-  factory MonitoringSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return MonitoringSettingsResponse(
-      azureMonitorAlertSettings: (() { final guardedValue = map['azureMonitorAlertSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AzureMonitorAlertSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureMonitorAlertSettings: pulumi.decodeOptionalObjectInput(
+        map['azureMonitorAlertSettings'],
+        AzureMonitorAlertSettingsResponse.fromMap,
+      ),
     );
   }
 }

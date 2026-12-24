@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Image mapping rule profile
-class ImageMappingRuleProfileResponse {
+class const ImageMappingRuleProfileResponse({
   /// List of values.
-  final pulumi.Input<String?>? userConfiguration;
-
-  /// Creates a new [ImageMappingRuleProfileResponse].
-  /// [userConfiguration] List of values.
-  const ImageMappingRuleProfileResponse({
-    this.userConfiguration,
-  });
-
+  final pulumi.Input<String?>? userConfiguration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userConfiguration': ?userConfiguration,
-    };
+    return <String, dynamic>{'userConfiguration': ?userConfiguration};
   }
 
-  factory ImageMappingRuleProfileResponse.fromMap(Map<String, dynamic> map) {
-    return ImageMappingRuleProfileResponse(
-      userConfiguration: (() { final guardedValue = map['userConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userConfiguration: pulumi.decodeOptionalInput(
+        map['userConfiguration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

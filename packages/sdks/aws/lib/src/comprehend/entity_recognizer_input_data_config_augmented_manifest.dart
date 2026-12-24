@@ -2,38 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EntityRecognizerInputDataConfigAugmentedManifest {
+class const EntityRecognizerInputDataConfigAugmentedManifest({
   /// Location of annotation files.
-  final pulumi.Input<String?>? annotationDataS3Uri;
+  final pulumi.Input<String?>? annotationDataS3Uri,
+
   /// The JSON attribute that contains the annotations for the training documents.
-  final pulumi.Input<List<String>> attributeNames;
+  required final pulumi.Input<List<String>> attributeNames,
+
   /// Type of augmented manifest.
   /// One of `PLAIN_TEXT_DOCUMENT` or `SEMI_STRUCTURED_DOCUMENT`.
-  final pulumi.Input<String?>? documentType;
+  final pulumi.Input<String?>? documentType,
+
   /// Location of augmented manifest file.
-  final pulumi.Input<String> s3Uri;
+  required final pulumi.Input<String> s3Uri,
+
   /// Location of source PDF files.
-  final pulumi.Input<String?>? sourceDocumentsS3Uri;
+  final pulumi.Input<String?>? sourceDocumentsS3Uri,
+
   /// Purpose of data in augmented manifest.
   /// One of `TRAIN` or `TEST`.
-  final pulumi.Input<String?>? split;
-
-  /// Creates a new [EntityRecognizerInputDataConfigAugmentedManifest].
-  /// [annotationDataS3Uri] Location of annotation files.
-  /// [attributeNames] The JSON attribute that contains the annotations for the training documents.
-  /// [documentType] Type of augmented manifest.
-  /// [s3Uri] Location of augmented manifest file.
-  /// [sourceDocumentsS3Uri] Location of source PDF files.
-  /// [split] Purpose of data in augmented manifest.
-  const EntityRecognizerInputDataConfigAugmentedManifest({
-    this.annotationDataS3Uri,
-    required this.attributeNames,
-    this.documentType,
-    required this.s3Uri,
-    this.sourceDocumentsS3Uri,
-    this.split,
-  });
-
+  final pulumi.Input<String?>? split,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotationDataS3Uri': ?annotationDataS3Uri,
@@ -45,14 +34,26 @@ class EntityRecognizerInputDataConfigAugmentedManifest {
     };
   }
 
-  factory EntityRecognizerInputDataConfigAugmentedManifest.fromMap(Map<String, dynamic> map) {
-    return EntityRecognizerInputDataConfigAugmentedManifest(
-      annotationDataS3Uri: (() { final guardedValue = map['annotationDataS3Uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      attributeNames: pulumi.Input.fromValue((map['attributeNames'] as List).cast<String>()),
-      documentType: (() { final guardedValue = map['documentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3Uri: pulumi.Input.fromValue(map['s3Uri'] as String),
-      sourceDocumentsS3Uri: (() { final guardedValue = map['sourceDocumentsS3Uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      split: (() { final guardedValue = map['split']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotationDataS3Uri: pulumi.decodeOptionalInput(
+        map['annotationDataS3Uri'],
+        pulumi.decodeString,
+      ),
+      attributeNames: pulumi.decodeInput(
+        map['attributeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      documentType: pulumi.decodeOptionalInput(
+        map['documentType'],
+        pulumi.decodeString,
+      ),
+      s3Uri: pulumi.decodeInput(map['s3Uri'], pulumi.decodeString),
+      sourceDocumentsS3Uri: pulumi.decodeOptionalInput(
+        map['sourceDocumentsS3Uri'],
+        pulumi.decodeString,
+      ),
+      split: pulumi.decodeOptionalInput(map['split'], pulumi.decodeString),
     );
   }
 }

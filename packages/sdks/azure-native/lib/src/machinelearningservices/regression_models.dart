@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum for all Regression models supported by AutoML.
-enum RegressionModels implements pulumi.PulumiEnum<String> {
+enum RegressionModels(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   elasticNet("ElasticNet"),
   gradientBoosting("GradientBoosting"),
   decisionTree("DecisionTree"),
@@ -13,16 +14,17 @@ enum RegressionModels implements pulumi.PulumiEnum<String> {
   lightGBM("LightGBM"),
   xGBoostRegressor("XGBoostRegressor");
 
-  const RegressionModels(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegressionModels fromValue(String value) {
-    for (final item in RegressionModels.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegressionModels value: $value');
-  }
+  static RegressionModels fromValue(String value) => switch (value) {
+    "ElasticNet" => .elasticNet,
+    "GradientBoosting" => .gradientBoosting,
+    "DecisionTree" => .decisionTree,
+    "KNN" => .kNN,
+    "LassoLars" => .lassoLars,
+    "SGD" => .sGD,
+    "RandomForest" => .randomForest,
+    "ExtremeRandomTrees" => .extremeRandomTrees,
+    "LightGBM" => .lightGBM,
+    "XGBoostRegressor" => .xGBoostRegressor,
+    _ => throw ArgumentError('Unknown RegressionModels value: $value'),
+  };
 }

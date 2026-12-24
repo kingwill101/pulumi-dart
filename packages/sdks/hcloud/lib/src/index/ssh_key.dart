@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ssh_key_args.dart';
 import 'ssh_key_state.dart';
 
@@ -154,10 +155,13 @@ import 'ssh_key_state.dart';
 class SshKey extends pulumi.CustomResource {
   /// Fingerprint of the SSH public key.
   late final pulumi.Output<String> fingerprint;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the SSH Key.
   late final pulumi.Output<String> name;
+
   /// Public key of the SSH Key pair. If this is a file, it can be read using the `file` interpolation function.
   late final pulumi.Output<String> publicKey;
 
@@ -165,18 +169,21 @@ class SshKey extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [SshKey]. {@macro pulumi_index_ssh_key_ssh_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  SshKey(
-    String name, {
-    SshKeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'hcloud:index/sshKey:SshKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+  SshKey(String name, {SshKeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'hcloud:index/sshKey:SshKey',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+      ) {
     fingerprint = registerOutput<String>('fingerprint');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     publicKey = registerOutput<String>('publicKey');
   }
@@ -200,13 +207,19 @@ class SshKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/sshKey:SshKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/sshKey:SshKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fingerprint = registerOutput<String>('fingerprint');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     publicKey = registerOutput<String>('publicKey');
   }
@@ -221,8 +234,14 @@ class SshKey extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     fingerprint = registerOutput<String>('fingerprint');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     publicKey = registerOutput<String>('publicKey');
   }
 }

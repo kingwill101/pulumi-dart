@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustDlpSensitivityLevel.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_dlp_sensitivity_level_zero_trust_dlp_sensitivity_level_args_doc}
-class ZeroTrustDlpSensitivityLevelArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> sensitivityGroupId;
-
-  /// Creates a new [ZeroTrustDlpSensitivityLevelArgs].
-  /// [accountId] Required.
-  /// [description] Optional.
-  /// [name] Required.
-  /// [sensitivityGroupId] Required.
-  const ZeroTrustDlpSensitivityLevelArgs({
-    required this.accountId,
-    this.description,
-    required this.name,
-    required this.sensitivityGroupId,
-  });
-
+class const ZeroTrustDlpSensitivityLevelArgs({
+  required final pulumi.Input<String> accountId,
+  final pulumi.Input<String?>? description,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> sensitivityGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -33,12 +21,18 @@ class ZeroTrustDlpSensitivityLevelArgs {
     };
   }
 
-  factory ZeroTrustDlpSensitivityLevelArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpSensitivityLevelArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sensitivityGroupId: pulumi.Input.fromValue(map['sensitivityGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sensitivityGroupId: pulumi.decodeInput(
+        map['sensitivityGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

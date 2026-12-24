@@ -1,39 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_set_rule_unless_string_expression_evaluate.dart';
 
-class RuleSetRuleUnlessStringExpression {
+class const RuleSetRuleUnlessStringExpression({
   /// Left-hand operand of the expression. Exactly one of `analysis`, `attribute`, `clientCertificateAttribute`, or `mimeHeaderAttribute` must be configured.
-  final pulumi.Input<RuleSetRuleUnlessStringExpressionEvaluate?>? evaluate;
+  final pulumi.Input<RuleSetRuleUnlessStringExpressionEvaluate?>? evaluate,
+
   /// String matching operator. Valid values are `EQUALS`, `NOT_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, and `CONTAINS`.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// List of strings against which the selected operand is evaluated. Between 1 and 10 values are supported, each up to 4096 characters.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [RuleSetRuleUnlessStringExpression].
-  /// [evaluate] Left-hand operand of the expression. Exactly one of `analysis`, `attribute`, `clientCertificateAttribute`, or `mimeHeaderAttribute` must be configured.
-  /// [operator] String matching operator. Valid values are `EQUALS`, `NOT_EQUALS`, `STARTS_WITH`, `ENDS_WITH`, and `CONTAINS`.
-  /// [values] List of strings against which the selected operand is evaluated. Between 1 and 10 values are supported, each up to 4096 characters.
-  const RuleSetRuleUnlessStringExpression({
-    this.evaluate,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'evaluate': ?pulumi.Input.mapOptionalInputValue<RuleSetRuleUnlessStringExpressionEvaluate, Map<String, dynamic>>(evaluate, (value) => value.toMap()),
+      'evaluate':
+          ?pulumi.Input.mapOptionalInputValue<
+            RuleSetRuleUnlessStringExpressionEvaluate,
+            Map<String, dynamic>
+          >(evaluate, (value) => value.toMap()),
       'operator': operator,
       'values': values,
     };
   }
 
-  factory RuleSetRuleUnlessStringExpression.fromMap(Map<String, dynamic> map) {
-    return RuleSetRuleUnlessStringExpression(
-      evaluate: (() { final guardedValue = map['evaluate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RuleSetRuleUnlessStringExpressionEvaluate.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      evaluate: pulumi.decodeOptionalObjectInput(
+        map['evaluate'],
+        RuleSetRuleUnlessStringExpressionEvaluate.fromMap,
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

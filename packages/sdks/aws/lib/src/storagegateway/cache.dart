@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cache_args.dart';
 import 'cache_state.dart';
 
@@ -129,8 +130,10 @@ import 'cache_state.dart';
 class Cache extends pulumi.CustomResource {
   /// Local disk identifier. For example, `pci-0000:03:00.0-scsi-0:0:0:0`.
   late final pulumi.Output<String> diskId;
+
   /// ARN of the gateway.
   late final pulumi.Output<String> gatewayArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -138,16 +141,13 @@ class Cache extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Cache]. {@macro pulumi_storagegateway_cache_cache_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Cache(
-    String name, {
-    CacheArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:storagegateway/cache:Cache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Cache(String name, {CacheArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:storagegateway/cache:Cache',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     diskId = registerOutput<String>('diskId');
     gatewayArn = registerOutput<String>('gatewayArn');
     region = registerOutput<String>('region');
@@ -172,11 +172,11 @@ class Cache extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/cache:Cache',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:storagegateway/cache:Cache',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     diskId = registerOutput<String>('diskId');
     gatewayArn = registerOutput<String>('gatewayArn');
     region = registerOutput<String>('region');

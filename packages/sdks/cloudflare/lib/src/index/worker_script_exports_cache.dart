@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerScriptExportsCache {
+class const WorkerScriptExportsCache({
   /// Whether caching is enabled for this entrypoint.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [WorkerScriptExportsCache].
-  /// [enabled] Whether caching is enabled for this entrypoint.
-  const WorkerScriptExportsCache({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory WorkerScriptExportsCache.fromMap(Map<String, dynamic> map) {
-    return WorkerScriptExportsCache(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationGoogleMapsConfigPointSettings {
+class const DashboardChartDashboardChartVisualizationGoogleMapsConfigPointSettings({
   /// (Optional)
-  final pulumi.Input<String?>? color;
+  final pulumi.Input<String?>? color,
+
   /// Possible values are: `POINT_SIZE_TYPE_UNSPECIFIED`, `POINT_SIZE_TYPE_FIXED`, `POINT_SIZE_TYPE_PROPORTIONAL_TO_SIZE`.
-  final pulumi.Input<String?>? pointSizeType;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationGoogleMapsConfigPointSettings].
-  /// [color] (Optional)
-  /// [pointSizeType] Possible values are: `POINT_SIZE_TYPE_UNSPECIFIED`, `POINT_SIZE_TYPE_FIXED`, `POINT_SIZE_TYPE_PROPORTIONAL_TO_SIZE`.
-  const DashboardChartDashboardChartVisualizationGoogleMapsConfigPointSettings({
-    this.color,
-    this.pointSizeType,
-  });
-
+  final pulumi.Input<String?>? pointSizeType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'color': ?color,
-      'pointSizeType': ?pointSizeType,
-    };
+    return <String, dynamic>{'color': ?color, 'pointSizeType': ?pointSizeType};
   }
 
-  factory DashboardChartDashboardChartVisualizationGoogleMapsConfigPointSettings.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationGoogleMapsConfigPointSettings(
-      color: (() { final guardedValue = map['color']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pointSizeType: (() { final guardedValue = map['pointSizeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      color: pulumi.decodeOptionalInput(map['color'], pulumi.decodeString),
+      pointSizeType: pulumi.decodeOptionalInput(
+        map['pointSizeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

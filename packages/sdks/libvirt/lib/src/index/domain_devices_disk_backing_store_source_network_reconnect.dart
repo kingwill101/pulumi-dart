@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskBackingStoreSourceNetworkReconnect {
+class const DomainDevicesDiskBackingStoreSourceNetworkReconnect({
   /// Sets the delay duration before attempting to reconnect to a network storage source after a failure.
-  final pulumi.Input<String> delay;
-
-  /// Creates a new [DomainDevicesDiskBackingStoreSourceNetworkReconnect].
-  /// [delay] Sets the delay duration before attempting to reconnect to a network storage source after a failure.
-  const DomainDevicesDiskBackingStoreSourceNetworkReconnect({
-    required this.delay,
-  });
-
+  required final pulumi.Input<String> delay,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'delay': delay,
-    };
+    return <String, dynamic>{'delay': delay};
   }
 
-  factory DomainDevicesDiskBackingStoreSourceNetworkReconnect.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskBackingStoreSourceNetworkReconnect(
-      delay: pulumi.Input.fromValue(map['delay'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(delay: pulumi.decodeInput(map['delay'], pulumi.decodeString));
   }
 }

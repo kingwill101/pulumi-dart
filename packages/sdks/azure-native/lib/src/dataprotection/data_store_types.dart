@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// type of datastore; Operational/Vault/Archive
-enum DataStoreTypes implements pulumi.PulumiEnum<String> {
+enum DataStoreTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueOperationalStore("OperationalStore"),
   valueVaultStore("VaultStore"),
   valueArchiveStore("ArchiveStore");
 
-  const DataStoreTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataStoreTypes fromValue(String value) {
-    for (final item in DataStoreTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataStoreTypes value: $value');
-  }
+  static DataStoreTypes fromValue(String value) => switch (value) {
+    "OperationalStore" => .valueOperationalStore,
+    "VaultStore" => .valueVaultStore,
+    "ArchiveStore" => .valueArchiveStore,
+    _ => throw ArgumentError('Unknown DataStoreTypes value: $value'),
+  };
 }

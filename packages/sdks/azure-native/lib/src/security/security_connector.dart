@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_connector_args.dart';
 import 'system_data_response.dart';
 
@@ -279,28 +280,40 @@ import 'system_data_response.dart';
 class SecurityConnector extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The security connector environment data.
   late final pulumi.Output<dynamic> environmentData;
+
   /// The multi cloud resource's cloud name.
   late final pulumi.Output<String?> environmentName;
+
   /// Entity tag is used for comparing two or more entities from the same requested resource.
   late final pulumi.Output<String?> etag;
+
   /// The multi cloud resource identifier (account id in case of AWS connector, project number in case of GCP connector).
   late final pulumi.Output<String?> hierarchyIdentifier;
+
   /// The date on which the trial period will end, if applicable. Trial period exists for 30 days after upgrading to payed offerings.
   late final pulumi.Output<String> hierarchyIdentifierTrialEndDate;
+
   /// Kind of the resource
   late final pulumi.Output<String?> kind;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// A collection of offerings for the security connector.
   late final pulumi.Output<List<dynamic>?> offerings;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -313,23 +326,41 @@ class SecurityConnector extends pulumi.CustomResource {
     SecurityConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:SecurityConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:SecurityConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     environmentData = registerOutput<dynamic>('environmentData');
     environmentName = registerOutput<String?>('environmentName');
     etag = registerOutput<String?>('etag');
     hierarchyIdentifier = registerOutput<String?>('hierarchyIdentifier');
-    hierarchyIdentifierTrialEndDate = registerOutput<String>('hierarchyIdentifierTrialEndDate');
+    hierarchyIdentifierTrialEndDate = registerOutput<String>(
+      'hierarchyIdentifierTrialEndDate',
+    );
     kind = registerOutput<String?>('kind');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    offerings = registerOutput<List<dynamic>?>('offerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    offerings = registerOutput<List<dynamic>?>(
+      'offerings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -347,13 +378,31 @@ class SecurityConnector extends pulumi.CustomResource {
     environmentName = registerOutput<String?>('environmentName');
     etag = registerOutput<String?>('etag');
     hierarchyIdentifier = registerOutput<String?>('hierarchyIdentifier');
-    hierarchyIdentifierTrialEndDate = registerOutput<String>('hierarchyIdentifierTrialEndDate');
+    hierarchyIdentifierTrialEndDate = registerOutput<String>(
+      'hierarchyIdentifierTrialEndDate',
+    );
     kind = registerOutput<String?>('kind');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    offerings = registerOutput<List<dynamic>?>('offerings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    offerings = registerOutput<List<dynamic>?>(
+      'offerings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

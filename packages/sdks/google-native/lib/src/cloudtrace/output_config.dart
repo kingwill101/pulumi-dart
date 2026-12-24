@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// OutputConfig contains a destination for writing trace data.
-class OutputConfig {
+class const OutputConfig({
   /// The destination for writing trace data. Supported formats include: "bigquery.googleapis.com/projects/[PROJECT_ID]/datasets/[DATASET]"
-  final pulumi.Input<String?>? destination;
-
-  /// Creates a new [OutputConfig].
-  /// [destination] The destination for writing trace data. Supported formats include: "bigquery.googleapis.com/projects/[PROJECT_ID]/datasets/[DATASET]"
-  const OutputConfig({
-    this.destination,
-  });
-
+  final pulumi.Input<String?>? destination,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'destination': ?destination,
-    };
+    return <String, dynamic>{'destination': ?destination};
   }
 
-  factory OutputConfig.fromMap(Map<String, dynamic> map) {
-    return OutputConfig(
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeOptionalInput(
+        map['destination'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'maintenance_window_target_args.dart';
 import 'maintenance_window_target_state.dart';
 import 'maintenance_window_target_target.dart';
@@ -470,17 +471,23 @@ import 'maintenance_window_target_target.dart';
 class MaintenanceWindowTarget extends pulumi.CustomResource {
   /// The description of the maintenance window target.
   late final pulumi.Output<String?> description;
+
   /// The name of the maintenance window target.
   late final pulumi.Output<String> name;
+
   /// User-provided value that will be included in any CloudWatch events raised while running tasks for these targets in this Maintenance Window.
   late final pulumi.Output<String?> ownerInformation;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The type of target being registered with the Maintenance Window. Possible values are `INSTANCE` and `RESOURCE_GROUP`.
   late final pulumi.Output<String> resourceType;
+
   /// The targets to register with the maintenance window. In other words, the instances to run commands on when the maintenance window runs. You can specify targets using instance IDs, resource group names, or tags that have been applied to instances. For more information about these examples formats see
   /// (https://docs.aws.amazon.com/systems-manager/latest/userguide/mw-cli-tutorial-targets-examples.html)
   late final pulumi.Output<List<MaintenanceWindowTargetTarget>> targets;
+
   /// The ID of the maintenance window to register the target with.
   late final pulumi.Output<String> windowId;
 
@@ -493,17 +500,26 @@ class MaintenanceWindowTarget extends pulumi.CustomResource {
     MaintenanceWindowTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/maintenanceWindowTarget:MaintenanceWindowTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssm/maintenanceWindowTarget:MaintenanceWindowTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     ownerInformation = registerOutput<String?>('ownerInformation');
     region = registerOutput<String>('region');
     resourceType = registerOutput<String>('resourceType');
-    targets = registerOutput<List<MaintenanceWindowTargetTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MaintenanceWindowTargetTarget>(guardedValue, (value) => MaintenanceWindowTargetTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<MaintenanceWindowTargetTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MaintenanceWindowTargetTarget.fromMap,
+        ),
+      ),
+    );
     windowId = registerOutput<String>('windowId');
   }
 
@@ -526,17 +542,26 @@ class MaintenanceWindowTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/maintenanceWindowTarget:MaintenanceWindowTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/maintenanceWindowTarget:MaintenanceWindowTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     ownerInformation = registerOutput<String?>('ownerInformation');
     region = registerOutput<String>('region');
     resourceType = registerOutput<String>('resourceType');
-    targets = registerOutput<List<MaintenanceWindowTargetTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MaintenanceWindowTargetTarget>(guardedValue, (value) => MaintenanceWindowTargetTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<MaintenanceWindowTargetTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MaintenanceWindowTargetTarget.fromMap,
+        ),
+      ),
+    );
     windowId = registerOutput<String>('windowId');
   }
 
@@ -550,11 +575,20 @@ class MaintenanceWindowTarget extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerInformation = registerOutput<String?>('ownerInformation');
     region = registerOutput<String>('region');
     resourceType = registerOutput<String>('resourceType');
-    targets = registerOutput<List<MaintenanceWindowTargetTarget>>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MaintenanceWindowTargetTarget>(guardedValue, (value) => MaintenanceWindowTargetTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    targets = registerOutput<List<MaintenanceWindowTargetTarget>>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MaintenanceWindowTargetTarget.fromMap,
+        ),
+      ),
+    );
     windowId = registerOutput<String>('windowId');
   }
 }

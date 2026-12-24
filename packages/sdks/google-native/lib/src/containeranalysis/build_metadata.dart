@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BuildMetadata {
-  final pulumi.Input<String?>? finishedOn;
-  final pulumi.Input<String?>? invocationId;
-  final pulumi.Input<String?>? startedOn;
-
-  /// Creates a new [BuildMetadata].
-  /// [finishedOn] Optional.
-  /// [invocationId] Optional.
-  /// [startedOn] Optional.
-  const BuildMetadata({
-    this.finishedOn,
-    this.invocationId,
-    this.startedOn,
-  });
-
+class const BuildMetadata({
+  final pulumi.Input<String?>? finishedOn,
+  final pulumi.Input<String?>? invocationId,
+  final pulumi.Input<String?>? startedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'finishedOn': ?finishedOn,
@@ -25,11 +15,20 @@ class BuildMetadata {
     };
   }
 
-  factory BuildMetadata.fromMap(Map<String, dynamic> map) {
-    return BuildMetadata(
-      finishedOn: (() { final guardedValue = map['finishedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invocationId: (() { final guardedValue = map['invocationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startedOn: (() { final guardedValue = map['startedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      finishedOn: pulumi.decodeOptionalInput(
+        map['finishedOn'],
+        pulumi.decodeString,
+      ),
+      invocationId: pulumi.decodeOptionalInput(
+        map['invocationId'],
+        pulumi.decodeString,
+      ),
+      startedOn: pulumi.decodeOptionalInput(
+        map['startedOn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

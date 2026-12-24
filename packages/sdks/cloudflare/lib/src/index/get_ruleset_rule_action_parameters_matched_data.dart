@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersMatchedData {
+class const GetRulesetRuleActionParametersMatchedData({
   /// The public key to encrypt matched data logs with.
-  final pulumi.Input<String> publicKey;
-
-  /// Creates a new [GetRulesetRuleActionParametersMatchedData].
-  /// [publicKey] The public key to encrypt matched data logs with.
-  const GetRulesetRuleActionParametersMatchedData({
-    required this.publicKey,
-  });
-
+  required final pulumi.Input<String> publicKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publicKey': publicKey,
-    };
+    return <String, dynamic>{'publicKey': publicKey};
   }
 
-  factory GetRulesetRuleActionParametersMatchedData.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersMatchedData(
-      publicKey: pulumi.Input.fromValue(map['publicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicKey: pulumi.decodeInput(map['publicKey'], pulumi.decodeString),
     );
   }
 }

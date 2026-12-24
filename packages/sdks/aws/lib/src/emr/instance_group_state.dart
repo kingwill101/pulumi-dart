@@ -1,16 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_group_ebs_config.dart';
 
 /// Input properties used for looking up and filtering InstanceGroup resources.
-class InstanceGroupState {
+class const InstanceGroupState({
   /// The Auto Scaling policy document. This is a JSON formatted string. See [EMR Auto Scaling](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-automatic-scaling.html)
-  final pulumi.Input<String?>? autoscalingPolicy;
+  final pulumi.Input<String?>? autoscalingPolicy,
+
   /// If set, the bid price for each EC2 instance in the instance group, expressed in USD. By setting this attribute, the instance group is being declared as a Spot Instance, and will implicitly create a Spot request. Leave this blank to use On-Demand Instances.
-  final pulumi.Input<String?>? bidPrice;
+  final pulumi.Input<String?>? bidPrice,
+
   /// ID of the EMR Cluster to attach to. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? clusterId;
+  final pulumi.Input<String?>? clusterId,
+
   /// A JSON string for supplying list of configurations specific to the EMR instance group. Note that this can only be changed when using EMR release 5.21 or later.
   ///
   ///
@@ -213,59 +217,50 @@ class InstanceGroupState {
   ///         }
   ///         ]
   /// ```
-  final pulumi.Input<String?>? configurationsJson;
+  final pulumi.Input<String?>? configurationsJson,
+
   /// One or more `ebsConfig` blocks as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<List<InstanceGroupEbsConfig>?>? ebsConfigs;
+  final pulumi.Input<List<InstanceGroupEbsConfig>?>? ebsConfigs,
+
   /// Indicates whether an Amazon EBS volume is EBS-optimized. Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? ebsOptimized;
+  final pulumi.Input<bool?>? ebsOptimized,
+
   /// target number of instances for the instance group. defaults to 0.
-  final pulumi.Input<int?>? instanceCount;
+  final pulumi.Input<int?>? instanceCount,
+
   /// The EC2 instance type for all instances in the instance group. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? instanceType;
+  final pulumi.Input<String?>? instanceType,
+
   /// Human friendly name given to the instance group. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The number of instances currently running in this instance group.
-  final pulumi.Input<int?>? runningInstanceCount;
+  final pulumi.Input<int?>? runningInstanceCount,
+
   /// The current status of the instance group.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [InstanceGroupState].
-  /// [autoscalingPolicy] The Auto Scaling policy document. This is a JSON formatted string. See [EMR Auto Scaling](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-automatic-scaling.html)
-  /// [bidPrice] If set, the bid price for each EC2 instance in the instance group, expressed in USD. By setting this attribute, the instance group is being declared as a Spot Instance, and will implicitly create a Spot request. Leave this blank to use On-Demand Instances.
-  /// [clusterId] ID of the EMR Cluster to attach to. Changing this forces a new resource to be created.
-  /// [configurationsJson] A JSON string for supplying list of configurations specific to the EMR instance group. Note that this can only be changed when using EMR release 5.21 or later.
-  /// [ebsConfigs] One or more `ebsConfig` blocks as defined below. Changing this forces a new resource to be created.
-  /// [ebsOptimized] Indicates whether an Amazon EBS volume is EBS-optimized. Changing this forces a new resource to be created.
-  /// [instanceCount] target number of instances for the instance group. defaults to 0.
-  /// [instanceType] The EC2 instance type for all instances in the instance group. Changing this forces a new resource to be created.
-  /// [name] Human friendly name given to the instance group. Changing this forces a new resource to be created.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [runningInstanceCount] The number of instances currently running in this instance group.
-  /// [status] The current status of the instance group.
-  const InstanceGroupState({
-    this.autoscalingPolicy,
-    this.bidPrice,
-    this.clusterId,
-    this.configurationsJson,
-    this.ebsConfigs,
-    this.ebsOptimized,
-    this.instanceCount,
-    this.instanceType,
-    this.name,
-    this.region,
-    this.runningInstanceCount,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoscalingPolicy': ?autoscalingPolicy,
       'bidPrice': ?bidPrice,
       'clusterId': ?clusterId,
       'configurationsJson': ?configurationsJson,
-      'ebsConfigs': ?pulumi.Input.mapOptionalInputValue<List<InstanceGroupEbsConfig>, List<Map<String, dynamic>>>(ebsConfigs, (value) => pulumi.Input.encodeList<InstanceGroupEbsConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ebsConfigs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InstanceGroupEbsConfig>,
+            List<Map<String, dynamic>>
+          >(
+            ebsConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  InstanceGroupEbsConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'ebsOptimized': ?ebsOptimized,
       'instanceCount': ?instanceCount,
       'instanceType': ?instanceType,
@@ -276,20 +271,48 @@ class InstanceGroupState {
     };
   }
 
-  factory InstanceGroupState.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupState(
-      autoscalingPolicy: (() { final guardedValue = map['autoscalingPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bidPrice: (() { final guardedValue = map['bidPrice']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      configurationsJson: (() { final guardedValue = map['configurationsJson']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ebsConfigs: (() { final guardedValue = map['ebsConfigs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InstanceGroupEbsConfig>(guardedValue, (value) => InstanceGroupEbsConfig.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ebsOptimized: (() { final guardedValue = map['ebsOptimized']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runningInstanceCount: (() { final guardedValue = map['runningInstanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscalingPolicy: pulumi.decodeOptionalInput(
+        map['autoscalingPolicy'],
+        pulumi.decodeString,
+      ),
+      bidPrice: pulumi.decodeOptionalInput(
+        map['bidPrice'],
+        pulumi.decodeString,
+      ),
+      clusterId: pulumi.decodeOptionalInput(
+        map['clusterId'],
+        pulumi.decodeString,
+      ),
+      configurationsJson: pulumi.decodeOptionalInput(
+        map['configurationsJson'],
+        pulumi.decodeString,
+      ),
+      ebsConfigs: pulumi.decodeOptionalInput(
+        map['ebsConfigs'],
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupEbsConfig.fromMap),
+      ),
+      ebsOptimized: pulumi.decodeOptionalInput(
+        map['ebsOptimized'],
+        pulumi.decodeBool,
+      ),
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      runningInstanceCount: pulumi.decodeOptionalInput(
+        map['runningInstanceCount'],
+        pulumi.decodeInt,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

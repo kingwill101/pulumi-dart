@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_binding_args.dart';
 import 'get_binding_gkehub_v1alpha_args.dart';
 import 'get_binding_gkehub_v1alpha_result.dart';
@@ -92,11 +93,13 @@ pulumi.Output<GetBindingResult> getBindingOutput(
   GetBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBindingResult.fromMap);
 }
 
 /// Gets details of a single Feature.
@@ -119,11 +122,13 @@ pulumi.Output<GetFeatureResult> getFeatureOutput(
   GetFeatureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -146,11 +151,13 @@ pulumi.Output<GetFeatureIamPolicyResult> getFeatureIamPolicyOutput(
   GetFeatureIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getFeatureIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getFeatureIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureIamPolicyResult.fromMap);
 }
 
 /// Returns the details of a fleet.
@@ -173,11 +180,13 @@ pulumi.Output<GetFleetResult> getFleetOutput(
   GetFleetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetResult.fromMap);
 }
 
 /// Gets the details of a Membership.
@@ -200,11 +209,13 @@ pulumi.Output<GetMembershipResult> getMembershipOutput(
   GetMembershipArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getMembership',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getMembership',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -227,11 +238,13 @@ pulumi.Output<GetMembershipIamPolicyResult> getMembershipIamPolicyOutput(
   GetMembershipIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getMembershipIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getMembershipIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipIamPolicyResult.fromMap);
 }
 
 /// Returns the details of a fleet namespace.
@@ -254,11 +267,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Returns the details of a Scope RBACRoleBinding.
@@ -281,11 +296,13 @@ pulumi.Output<GetRbacrolebindingResult> getRbacrolebindingOutput(
   GetRbacrolebindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getRbacrolebinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRbacrolebindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getRbacrolebinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRbacrolebindingResult.fromMap);
 }
 
 /// Returns the details of a Scope.
@@ -308,11 +325,13 @@ pulumi.Output<GetScopeResult> getScopeOutput(
   GetScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -335,11 +354,13 @@ pulumi.Output<GetScopeIamPolicyResult> getScopeIamPolicyOutput(
   GetScopeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1:getScopeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1:getScopeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeIamPolicyResult.fromMap);
 }
 
 /// Gets the details of a Membership.
@@ -358,21 +379,25 @@ Future<GetMembershipGkehubV1alpha2Result> getMembershipGkehubV1alpha2(
   return GetMembershipGkehubV1alpha2Result.fromMap(result);
 }
 
-pulumi.Output<GetMembershipGkehubV1alpha2Result> getMembershipGkehubV1alpha2Output(
+pulumi.Output<GetMembershipGkehubV1alpha2Result>
+getMembershipGkehubV1alpha2Output(
   GetMembershipGkehubV1alpha2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha2:getMembership',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipGkehubV1alpha2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha2:getMembership',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipGkehubV1alpha2Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkehub_v1alpha2_get_membership_iam_policy_gkehub_v1alpha2_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMembershipIamPolicyGkehubV1alpha2Result> getMembershipIamPolicyGkehubV1alpha2(
+Future<GetMembershipIamPolicyGkehubV1alpha2Result>
+getMembershipIamPolicyGkehubV1alpha2(
   GetMembershipIamPolicyGkehubV1alpha2Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -385,15 +410,18 @@ Future<GetMembershipIamPolicyGkehubV1alpha2Result> getMembershipIamPolicyGkehubV
   return GetMembershipIamPolicyGkehubV1alpha2Result.fromMap(result);
 }
 
-pulumi.Output<GetMembershipIamPolicyGkehubV1alpha2Result> getMembershipIamPolicyGkehubV1alpha2Output(
+pulumi.Output<GetMembershipIamPolicyGkehubV1alpha2Result>
+getMembershipIamPolicyGkehubV1alpha2Output(
   GetMembershipIamPolicyGkehubV1alpha2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha2:getMembershipIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipIamPolicyGkehubV1alpha2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha2:getMembershipIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipIamPolicyGkehubV1alpha2Result.fromMap);
 }
 
 /// Returns the details of a MembershipBinding.
@@ -416,11 +444,13 @@ pulumi.Output<GetBindingGkehubV1alphaResult> getBindingGkehubV1alphaOutput(
   GetBindingGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBindingGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBindingGkehubV1alphaResult.fromMap);
 }
 
 /// Gets details of a single Feature.
@@ -443,11 +473,13 @@ pulumi.Output<GetFeatureGkehubV1alphaResult> getFeatureGkehubV1alphaOutput(
   GetFeatureGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureGkehubV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -466,15 +498,18 @@ Future<GetFeatureIamPolicyGkehubV1alphaResult> getFeatureIamPolicyGkehubV1alpha(
   return GetFeatureIamPolicyGkehubV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetFeatureIamPolicyGkehubV1alphaResult> getFeatureIamPolicyGkehubV1alphaOutput(
+pulumi.Output<GetFeatureIamPolicyGkehubV1alphaResult>
+getFeatureIamPolicyGkehubV1alphaOutput(
   GetFeatureIamPolicyGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getFeatureIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureIamPolicyGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getFeatureIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureIamPolicyGkehubV1alphaResult.fromMap);
 }
 
 /// Returns the details of a fleet.
@@ -497,11 +532,13 @@ pulumi.Output<GetFleetGkehubV1alphaResult> getFleetGkehubV1alphaOutput(
   GetFleetGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetGkehubV1alphaResult.fromMap);
 }
 
 /// Gets the details of a Membership.
@@ -520,21 +557,25 @@ Future<GetMembershipGkehubV1alphaResult> getMembershipGkehubV1alpha(
   return GetMembershipGkehubV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetMembershipGkehubV1alphaResult> getMembershipGkehubV1alphaOutput(
+pulumi.Output<GetMembershipGkehubV1alphaResult>
+getMembershipGkehubV1alphaOutput(
   GetMembershipGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getMembership',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getMembership',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipGkehubV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkehub_v1alpha_get_membership_iam_policy_gkehub_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMembershipIamPolicyGkehubV1alphaResult> getMembershipIamPolicyGkehubV1alpha(
+Future<GetMembershipIamPolicyGkehubV1alphaResult>
+getMembershipIamPolicyGkehubV1alpha(
   GetMembershipIamPolicyGkehubV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -547,15 +588,18 @@ Future<GetMembershipIamPolicyGkehubV1alphaResult> getMembershipIamPolicyGkehubV1
   return GetMembershipIamPolicyGkehubV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetMembershipIamPolicyGkehubV1alphaResult> getMembershipIamPolicyGkehubV1alphaOutput(
+pulumi.Output<GetMembershipIamPolicyGkehubV1alphaResult>
+getMembershipIamPolicyGkehubV1alphaOutput(
   GetMembershipIamPolicyGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getMembershipIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipIamPolicyGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getMembershipIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipIamPolicyGkehubV1alphaResult.fromMap);
 }
 
 /// Returns the details of a Membership RBACRoleBinding.
@@ -574,15 +618,18 @@ Future<GetMembershipRbacRoleBindingResult> getMembershipRbacRoleBinding(
   return GetMembershipRbacRoleBindingResult.fromMap(result);
 }
 
-pulumi.Output<GetMembershipRbacRoleBindingResult> getMembershipRbacRoleBindingOutput(
+pulumi.Output<GetMembershipRbacRoleBindingResult>
+getMembershipRbacRoleBindingOutput(
   GetMembershipRbacRoleBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getMembershipRbacRoleBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipRbacRoleBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getMembershipRbacRoleBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipRbacRoleBindingResult.fromMap);
 }
 
 /// Returns the details of a fleet namespace.
@@ -605,11 +652,13 @@ pulumi.Output<GetNamespaceGkehubV1alphaResult> getNamespaceGkehubV1alphaOutput(
   GetNamespaceGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceGkehubV1alphaResult.fromMap);
 }
 
 /// Returns the details of a Scope.
@@ -632,11 +681,13 @@ pulumi.Output<GetScopeGkehubV1alphaResult> getScopeGkehubV1alphaOutput(
   GetScopeGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeGkehubV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -655,15 +706,18 @@ Future<GetScopeIamPolicyGkehubV1alphaResult> getScopeIamPolicyGkehubV1alpha(
   return GetScopeIamPolicyGkehubV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetScopeIamPolicyGkehubV1alphaResult> getScopeIamPolicyGkehubV1alphaOutput(
+pulumi.Output<GetScopeIamPolicyGkehubV1alphaResult>
+getScopeIamPolicyGkehubV1alphaOutput(
   GetScopeIamPolicyGkehubV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getScopeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeIamPolicyGkehubV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getScopeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeIamPolicyGkehubV1alphaResult.fromMap);
 }
 
 /// Returns the details of a Scope RBACRoleBinding.
@@ -686,11 +740,13 @@ pulumi.Output<GetScopeRbacRoleBindingResult> getScopeRbacRoleBindingOutput(
   GetScopeRbacRoleBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1alpha:getScopeRbacRoleBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeRbacRoleBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1alpha:getScopeRbacRoleBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeRbacRoleBindingResult.fromMap);
 }
 
 /// Gets the details of a Membership.
@@ -709,21 +765,25 @@ Future<GetMembershipGkehubV1beta1Result> getMembershipGkehubV1beta1(
   return GetMembershipGkehubV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetMembershipGkehubV1beta1Result> getMembershipGkehubV1beta1Output(
+pulumi.Output<GetMembershipGkehubV1beta1Result>
+getMembershipGkehubV1beta1Output(
   GetMembershipGkehubV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta1:getMembership',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipGkehubV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta1:getMembership',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipGkehubV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkehub_v1beta1_get_membership_iam_policy_gkehub_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMembershipIamPolicyGkehubV1beta1Result> getMembershipIamPolicyGkehubV1beta1(
+Future<GetMembershipIamPolicyGkehubV1beta1Result>
+getMembershipIamPolicyGkehubV1beta1(
   GetMembershipIamPolicyGkehubV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -736,15 +796,18 @@ Future<GetMembershipIamPolicyGkehubV1beta1Result> getMembershipIamPolicyGkehubV1
   return GetMembershipIamPolicyGkehubV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetMembershipIamPolicyGkehubV1beta1Result> getMembershipIamPolicyGkehubV1beta1Output(
+pulumi.Output<GetMembershipIamPolicyGkehubV1beta1Result>
+getMembershipIamPolicyGkehubV1beta1Output(
   GetMembershipIamPolicyGkehubV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta1:getMembershipIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipIamPolicyGkehubV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta1:getMembershipIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipIamPolicyGkehubV1beta1Result.fromMap);
 }
 
 /// Returns the details of a MembershipBinding.
@@ -767,11 +830,13 @@ pulumi.Output<GetBindingGkehubV1betaResult> getBindingGkehubV1betaOutput(
   GetBindingGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBindingGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBindingGkehubV1betaResult.fromMap);
 }
 
 /// Gets details of a single Feature.
@@ -794,11 +859,13 @@ pulumi.Output<GetFeatureGkehubV1betaResult> getFeatureGkehubV1betaOutput(
   GetFeatureGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureGkehubV1betaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -817,15 +884,18 @@ Future<GetFeatureIamPolicyGkehubV1betaResult> getFeatureIamPolicyGkehubV1beta(
   return GetFeatureIamPolicyGkehubV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetFeatureIamPolicyGkehubV1betaResult> getFeatureIamPolicyGkehubV1betaOutput(
+pulumi.Output<GetFeatureIamPolicyGkehubV1betaResult>
+getFeatureIamPolicyGkehubV1betaOutput(
   GetFeatureIamPolicyGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getFeatureIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureIamPolicyGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getFeatureIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureIamPolicyGkehubV1betaResult.fromMap);
 }
 
 /// Returns the details of a fleet.
@@ -848,11 +918,13 @@ pulumi.Output<GetFleetGkehubV1betaResult> getFleetGkehubV1betaOutput(
   GetFleetGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetGkehubV1betaResult.fromMap);
 }
 
 /// Gets the details of a Membership.
@@ -875,17 +947,20 @@ pulumi.Output<GetMembershipGkehubV1betaResult> getMembershipGkehubV1betaOutput(
   GetMembershipGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getMembership',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getMembership',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipGkehubV1betaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkehub_v1beta_get_membership_iam_policy_gkehub_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMembershipIamPolicyGkehubV1betaResult> getMembershipIamPolicyGkehubV1beta(
+Future<GetMembershipIamPolicyGkehubV1betaResult>
+getMembershipIamPolicyGkehubV1beta(
   GetMembershipIamPolicyGkehubV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -898,21 +973,25 @@ Future<GetMembershipIamPolicyGkehubV1betaResult> getMembershipIamPolicyGkehubV1b
   return GetMembershipIamPolicyGkehubV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetMembershipIamPolicyGkehubV1betaResult> getMembershipIamPolicyGkehubV1betaOutput(
+pulumi.Output<GetMembershipIamPolicyGkehubV1betaResult>
+getMembershipIamPolicyGkehubV1betaOutput(
   GetMembershipIamPolicyGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getMembershipIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipIamPolicyGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getMembershipIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipIamPolicyGkehubV1betaResult.fromMap);
 }
 
 /// Returns the details of a Membership RBACRoleBinding.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkehub_v1beta_get_membership_rbac_role_binding_gkehub_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMembershipRbacRoleBindingGkehubV1betaResult> getMembershipRbacRoleBindingGkehubV1beta(
+Future<GetMembershipRbacRoleBindingGkehubV1betaResult>
+getMembershipRbacRoleBindingGkehubV1beta(
   GetMembershipRbacRoleBindingGkehubV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -925,15 +1004,18 @@ Future<GetMembershipRbacRoleBindingGkehubV1betaResult> getMembershipRbacRoleBind
   return GetMembershipRbacRoleBindingGkehubV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetMembershipRbacRoleBindingGkehubV1betaResult> getMembershipRbacRoleBindingGkehubV1betaOutput(
+pulumi.Output<GetMembershipRbacRoleBindingGkehubV1betaResult>
+getMembershipRbacRoleBindingGkehubV1betaOutput(
   GetMembershipRbacRoleBindingGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getMembershipRbacRoleBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMembershipRbacRoleBindingGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getMembershipRbacRoleBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMembershipRbacRoleBindingGkehubV1betaResult.fromMap);
 }
 
 /// Returns the details of a fleet namespace.
@@ -956,11 +1038,13 @@ pulumi.Output<GetNamespaceGkehubV1betaResult> getNamespaceGkehubV1betaOutput(
   GetNamespaceGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceGkehubV1betaResult.fromMap);
 }
 
 /// Returns the details of a Scope.
@@ -983,11 +1067,13 @@ pulumi.Output<GetScopeGkehubV1betaResult> getScopeGkehubV1betaOutput(
   GetScopeGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeGkehubV1betaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -1006,21 +1092,25 @@ Future<GetScopeIamPolicyGkehubV1betaResult> getScopeIamPolicyGkehubV1beta(
   return GetScopeIamPolicyGkehubV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetScopeIamPolicyGkehubV1betaResult> getScopeIamPolicyGkehubV1betaOutput(
+pulumi.Output<GetScopeIamPolicyGkehubV1betaResult>
+getScopeIamPolicyGkehubV1betaOutput(
   GetScopeIamPolicyGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getScopeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeIamPolicyGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getScopeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeIamPolicyGkehubV1betaResult.fromMap);
 }
 
 /// Returns the details of a Scope RBACRoleBinding.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkehub_v1beta_get_scope_rbac_role_binding_gkehub_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetScopeRbacRoleBindingGkehubV1betaResult> getScopeRbacRoleBindingGkehubV1beta(
+Future<GetScopeRbacRoleBindingGkehubV1betaResult>
+getScopeRbacRoleBindingGkehubV1beta(
   GetScopeRbacRoleBindingGkehubV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1033,13 +1123,16 @@ Future<GetScopeRbacRoleBindingGkehubV1betaResult> getScopeRbacRoleBindingGkehubV
   return GetScopeRbacRoleBindingGkehubV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetScopeRbacRoleBindingGkehubV1betaResult> getScopeRbacRoleBindingGkehubV1betaOutput(
+pulumi.Output<GetScopeRbacRoleBindingGkehubV1betaResult>
+getScopeRbacRoleBindingGkehubV1betaOutput(
   GetScopeRbacRoleBindingGkehubV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkehub/v1beta:getScopeRbacRoleBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopeRbacRoleBindingGkehubV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkehub/v1beta:getScopeRbacRoleBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopeRbacRoleBindingGkehubV1betaResult.fromMap);
 }

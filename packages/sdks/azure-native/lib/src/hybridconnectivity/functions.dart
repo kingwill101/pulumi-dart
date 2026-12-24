@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_endpoint_args.dart';
 import 'get_endpoint_result.dart';
 import 'get_public_cloud_connector_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetEndpointResult> getEndpointOutput(
   GetEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:getEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:getEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointResult.fromMap);
 }
 
 /// Get a PublicCloudConnector
@@ -67,11 +70,13 @@ pulumi.Output<GetPublicCloudConnectorResult> getPublicCloudConnectorOutput(
   GetPublicCloudConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:getPublicCloudConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicCloudConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:getPublicCloudConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicCloudConnectorResult.fromMap);
 }
 
 /// Gets the details about the service to the resource.
@@ -98,11 +103,13 @@ pulumi.Output<GetServiceConfigurationResult> getServiceConfigurationOutput(
   GetServiceConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:getServiceConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:getServiceConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceConfigurationResult.fromMap);
 }
 
 /// Get a SolutionConfiguration
@@ -127,11 +134,13 @@ pulumi.Output<GetSolutionConfigurationResult> getSolutionConfigurationOutput(
   GetSolutionConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:getSolutionConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:getSolutionConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionConfigurationResult.fromMap);
 }
 
 /// Gets the endpoint access credentials to the resource.
@@ -158,11 +167,13 @@ pulumi.Output<ListEndpointCredentialsResult> listEndpointCredentialsOutput(
   ListEndpointCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:listEndpointCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEndpointCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:listEndpointCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEndpointCredentialsResult.fromMap);
 }
 
 /// Gets the ingress gateway endpoint credentials
@@ -172,7 +183,8 @@ pulumi.Output<ListEndpointCredentialsResult> listEndpointCredentialsOutput(
 /// Other available API versions: 2023-03-15. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native hybridconnectivity [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_hybridconnectivity_list_endpoint_ingress_gateway_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListEndpointIngressGatewayCredentialsResult> listEndpointIngressGatewayCredentials(
+Future<ListEndpointIngressGatewayCredentialsResult>
+listEndpointIngressGatewayCredentials(
   ListEndpointIngressGatewayCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -185,15 +197,18 @@ Future<ListEndpointIngressGatewayCredentialsResult> listEndpointIngressGatewayCr
   return ListEndpointIngressGatewayCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListEndpointIngressGatewayCredentialsResult> listEndpointIngressGatewayCredentialsOutput(
+pulumi.Output<ListEndpointIngressGatewayCredentialsResult>
+listEndpointIngressGatewayCredentialsOutput(
   ListEndpointIngressGatewayCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:listEndpointIngressGatewayCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEndpointIngressGatewayCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:listEndpointIngressGatewayCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEndpointIngressGatewayCredentialsResult.fromMap);
 }
 
 /// Fetches the managed proxy details
@@ -216,13 +231,16 @@ Future<ListEndpointManagedProxyDetailsResult> listEndpointManagedProxyDetails(
   return ListEndpointManagedProxyDetailsResult.fromMap(result);
 }
 
-pulumi.Output<ListEndpointManagedProxyDetailsResult> listEndpointManagedProxyDetailsOutput(
+pulumi.Output<ListEndpointManagedProxyDetailsResult>
+listEndpointManagedProxyDetailsOutput(
   ListEndpointManagedProxyDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridconnectivity:listEndpointManagedProxyDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEndpointManagedProxyDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridconnectivity:listEndpointManagedProxyDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEndpointManagedProxyDetailsResult.fromMap);
 }

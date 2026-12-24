@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataCollectionRuleDestinationMonitorAccount {
+class const GetDataCollectionRuleDestinationMonitorAccount({
   /// The resource ID of the Monitor Account.
-  final pulumi.Input<String> monitorAccountId;
+  required final pulumi.Input<String> monitorAccountId,
+
   /// Specifies the name of the Data Collection Rule.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDataCollectionRuleDestinationMonitorAccount].
-  /// [monitorAccountId] The resource ID of the Monitor Account.
-  /// [name] Specifies the name of the Data Collection Rule.
-  const GetDataCollectionRuleDestinationMonitorAccount({
-    required this.monitorAccountId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monitorAccountId': monitorAccountId,
@@ -23,10 +16,13 @@ class GetDataCollectionRuleDestinationMonitorAccount {
     };
   }
 
-  factory GetDataCollectionRuleDestinationMonitorAccount.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionRuleDestinationMonitorAccount(
-      monitorAccountId: pulumi.Input.fromValue(map['monitorAccountId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monitorAccountId: pulumi.decodeInput(
+        map['monitorAccountId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

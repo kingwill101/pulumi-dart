@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'queue_consumer_args.dart';
 import 'queue_consumer_settings.dart';
 import 'queue_consumer_state.dart';
@@ -208,16 +209,20 @@ import 'queue_consumer_state.dart';
 class QueueConsumerResource extends pulumi.CustomResource {
   /// A Resource identifier.
   late final pulumi.Output<String> accountId;
+
   /// A Resource identifier.
   late final pulumi.Output<String> consumerId;
   late final pulumi.Output<String> createdOn;
   late final pulumi.Output<String?> deadLetterQueue;
+
   /// A Resource identifier.
   late final pulumi.Output<String> queueId;
   late final pulumi.Output<String> queueName;
+
   /// For `type: worker`: Name of a Worker
   late final pulumi.Output<String> scriptName;
   late final pulumi.Output<QueueConsumerSettings> settings;
+
   /// Available values: "worker", "httpPull", "notification".
   late final pulumi.Output<String> type;
 
@@ -230,11 +235,11 @@ class QueueConsumerResource extends pulumi.CustomResource {
     QueueConsumerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/queueConsumer:QueueConsumer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/queueConsumer:QueueConsumer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     consumerId = registerOutput<String>('consumerId');
     createdOn = registerOutput<String>('createdOn');
@@ -242,7 +247,11 @@ class QueueConsumerResource extends pulumi.CustomResource {
     queueId = registerOutput<String>('queueId');
     queueName = registerOutput<String>('queueName');
     scriptName = registerOutput<String>('scriptName');
-    settings = registerOutput<QueueConsumerSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueueConsumerSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<QueueConsumerSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueueConsumerSettings.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -265,11 +274,11 @@ class QueueConsumerResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/queueConsumer:QueueConsumer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/queueConsumer:QueueConsumer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     consumerId = registerOutput<String>('consumerId');
     createdOn = registerOutput<String>('createdOn');
@@ -277,7 +286,11 @@ class QueueConsumerResource extends pulumi.CustomResource {
     queueId = registerOutput<String>('queueId');
     queueName = registerOutput<String>('queueName');
     scriptName = registerOutput<String>('scriptName');
-    settings = registerOutput<QueueConsumerSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueueConsumerSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<QueueConsumerSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueueConsumerSettings.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -297,7 +310,11 @@ class QueueConsumerResource extends pulumi.CustomResource {
     queueId = registerOutput<String>('queueId');
     queueName = registerOutput<String>('queueName');
     scriptName = registerOutput<String>('scriptName');
-    settings = registerOutput<QueueConsumerSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueueConsumerSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<QueueConsumerSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueueConsumerSettings.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

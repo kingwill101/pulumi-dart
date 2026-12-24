@@ -6,19 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listPrivateStoreStopSellOffersPlansNotifications.
 /// {@endtemplate}
 /// {@macro pulumi_marketplace_list_private_store_stop_sell_offers_plans_notifications_args_doc}
-class ListPrivateStoreStopSellOffersPlansNotificationsArgs {
+class const ListPrivateStoreStopSellOffersPlansNotificationsArgs({
   /// The store ID - must use the tenant ID
-  final pulumi.Input<String> privateStoreId;
-  final pulumi.Input<List<String>?>? subscriptions;
-
-  /// Creates a new [ListPrivateStoreStopSellOffersPlansNotificationsArgs].
-  /// [privateStoreId] The store ID - must use the tenant ID
-  /// [subscriptions] Optional.
-  const ListPrivateStoreStopSellOffersPlansNotificationsArgs({
-    required this.privateStoreId,
-    this.subscriptions,
-  });
-
+  required final pulumi.Input<String> privateStoreId,
+  final pulumi.Input<List<String>?>? subscriptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateStoreId': privateStoreId,
@@ -26,10 +18,16 @@ class ListPrivateStoreStopSellOffersPlansNotificationsArgs {
     };
   }
 
-  factory ListPrivateStoreStopSellOffersPlansNotificationsArgs.fromMap(Map<String, dynamic> map) {
-    return ListPrivateStoreStopSellOffersPlansNotificationsArgs(
-      privateStoreId: pulumi.Input.fromValue(map['privateStoreId'] as String),
-      subscriptions: (() { final guardedValue = map['subscriptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateStoreId: pulumi.decodeInput(
+        map['privateStoreId'],
+        pulumi.decodeString,
+      ),
+      subscriptions: pulumi.decodeOptionalInput(
+        map['subscriptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

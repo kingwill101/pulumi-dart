@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkPeeringConnectionsOdbPeeringConnection {
+class const GetNetworkPeeringConnectionsOdbPeeringConnection({
   /// ARN for the ODB network peering connection.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Display name of the ODB network peering connection.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Unique identifier of the ODB network peering connection.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// ARN of the ODB network peering connection.
-  final pulumi.Input<String> odbNetworkArn;
+  required final pulumi.Input<String> odbNetworkArn,
+
   /// ARN of the peer network peering connection.
-  final pulumi.Input<String> peerNetworkArn;
-
-  /// Creates a new [GetNetworkPeeringConnectionsOdbPeeringConnection].
-  /// [arn] ARN for the ODB network peering connection.
-  /// [displayName] Display name of the ODB network peering connection.
-  /// [id] Unique identifier of the ODB network peering connection.
-  /// [odbNetworkArn] ARN of the ODB network peering connection.
-  /// [peerNetworkArn] ARN of the peer network peering connection.
-  const GetNetworkPeeringConnectionsOdbPeeringConnection({
-    required this.arn,
-    required this.displayName,
-    required this.id,
-    required this.odbNetworkArn,
-    required this.peerNetworkArn,
-  });
-
+  required final pulumi.Input<String> peerNetworkArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -38,13 +28,19 @@ class GetNetworkPeeringConnectionsOdbPeeringConnection {
     };
   }
 
-  factory GetNetworkPeeringConnectionsOdbPeeringConnection.fromMap(Map<String, dynamic> map) {
-    return GetNetworkPeeringConnectionsOdbPeeringConnection(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      odbNetworkArn: pulumi.Input.fromValue(map['odbNetworkArn'] as String),
-      peerNetworkArn: pulumi.Input.fromValue(map['peerNetworkArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      odbNetworkArn: pulumi.decodeInput(
+        map['odbNetworkArn'],
+        pulumi.decodeString,
+      ),
+      peerNetworkArn: pulumi.decodeInput(
+        map['peerNetworkArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

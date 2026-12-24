@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The auto provisioning configuration.
-class CustomRolloutSpecificationAutoProvisionConfigResponse {
-  final pulumi.Input<bool?>? resourceGraph;
-  final pulumi.Input<bool?>? storage;
-
-  /// Creates a new [CustomRolloutSpecificationAutoProvisionConfigResponse].
-  /// [resourceGraph] Optional.
-  /// [storage] Optional.
-  const CustomRolloutSpecificationAutoProvisionConfigResponse({
-    this.resourceGraph,
-    this.storage,
-  });
-
+class const CustomRolloutSpecificationAutoProvisionConfigResponse({
+  final pulumi.Input<bool?>? resourceGraph,
+  final pulumi.Input<bool?>? storage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGraph': ?resourceGraph,
@@ -22,10 +14,13 @@ class CustomRolloutSpecificationAutoProvisionConfigResponse {
     };
   }
 
-  factory CustomRolloutSpecificationAutoProvisionConfigResponse.fromMap(Map<String, dynamic> map) {
-    return CustomRolloutSpecificationAutoProvisionConfigResponse(
-      resourceGraph: (() { final guardedValue = map['resourceGraph']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      storage: (() { final guardedValue = map['storage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGraph: pulumi.decodeOptionalInput(
+        map['resourceGraph'],
+        pulumi.decodeBool,
+      ),
+      storage: pulumi.decodeOptionalInput(map['storage'], pulumi.decodeBool),
     );
   }
 }

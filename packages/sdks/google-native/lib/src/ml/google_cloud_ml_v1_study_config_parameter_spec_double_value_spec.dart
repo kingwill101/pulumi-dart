@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoogleCloudMlV1StudyConfigParameterSpecDoubleValueSpec {
+class const GoogleCloudMlV1StudyConfigParameterSpecDoubleValueSpec({
   /// Must be specified if type is `DOUBLE`. Maximum value of the parameter.
-  final pulumi.Input<double?>? maxValue;
+  final pulumi.Input<double?>? maxValue,
+
   /// Must be specified if type is `DOUBLE`. Minimum value of the parameter.
-  final pulumi.Input<double?>? minValue;
-
-  /// Creates a new [GoogleCloudMlV1StudyConfigParameterSpecDoubleValueSpec].
-  /// [maxValue] Must be specified if type is `DOUBLE`. Maximum value of the parameter.
-  /// [minValue] Must be specified if type is `DOUBLE`. Minimum value of the parameter.
-  const GoogleCloudMlV1StudyConfigParameterSpecDoubleValueSpec({
-    this.maxValue,
-    this.minValue,
-  });
-
+  final pulumi.Input<double?>? minValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-    };
+    return <String, dynamic>{'maxValue': ?maxValue, 'minValue': ?minValue};
   }
 
-  factory GoogleCloudMlV1StudyConfigParameterSpecDoubleValueSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudMlV1StudyConfigParameterSpecDoubleValueSpec(
-      maxValue: (() { final guardedValue = map['maxValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      minValue: (() { final guardedValue = map['minValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxValue: pulumi.decodeOptionalInput(
+        map['maxValue'],
+        pulumi.decodeNumber,
+      ),
+      minValue: pulumi.decodeOptionalInput(
+        map['minValue'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

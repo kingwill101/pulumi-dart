@@ -6,7 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProductSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_securityhub_product_subscription_product_subscription_args_doc}
-class ProductSubscriptionArgs {
+class const ProductSubscriptionArgs({
   /// The ARN of the product that generates findings that you want to import into Security Hub - see below.
   ///
   /// Amazon maintains a list of [Product integrations in AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings-providers.html) that changes over time. Any of the products on the linked [Available AWS service integrations](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html) or [Available third-party partner product integrations](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-partner-providers.html) can be configured using `aws.securityhub.ProductSubscription`.
@@ -46,29 +46,19 @@ class ProductSubscriptionArgs {
   /// * `arn:aws:securityhub:${var.region}::product/trend-micro/deep-security`
   /// * `arn:aws:securityhub:${var.region}::product/turbot/turbot`
   /// * `arn:aws:securityhub:${var.region}::product/twistlock/twistlock-enterprise`
-  final pulumi.Input<String> productArn;
+  required final pulumi.Input<String> productArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ProductSubscriptionArgs].
-  /// [productArn] The ARN of the product that generates findings that you want to import into Security Hub - see below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ProductSubscriptionArgs({
-    required this.productArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'productArn': productArn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'productArn': productArn, 'region': ?region};
   }
 
-  factory ProductSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return ProductSubscriptionArgs(
-      productArn: pulumi.Input.fromValue(map['productArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      productArn: pulumi.decodeInput(map['productArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

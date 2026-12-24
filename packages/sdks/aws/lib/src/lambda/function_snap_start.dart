@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FunctionSnapStart {
+class const FunctionSnapStart({
   /// When to apply snap start optimization. Valid value: `PublishedVersions`.
-  final pulumi.Input<String> applyOn;
+  required final pulumi.Input<String> applyOn,
+
   /// Optimization status of the snap start configuration. Valid values are `On` and `Off`.
-  final pulumi.Input<String?>? optimizationStatus;
-
-  /// Creates a new [FunctionSnapStart].
-  /// [applyOn] When to apply snap start optimization. Valid value: `PublishedVersions`.
-  /// [optimizationStatus] Optimization status of the snap start configuration. Valid values are `On` and `Off`.
-  const FunctionSnapStart({
-    required this.applyOn,
-    this.optimizationStatus,
-  });
-
+  final pulumi.Input<String?>? optimizationStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applyOn': applyOn,
@@ -23,10 +16,13 @@ class FunctionSnapStart {
     };
   }
 
-  factory FunctionSnapStart.fromMap(Map<String, dynamic> map) {
-    return FunctionSnapStart(
-      applyOn: pulumi.Input.fromValue(map['applyOn'] as String),
-      optimizationStatus: (() { final guardedValue = map['optimizationStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applyOn: pulumi.decodeInput(map['applyOn'], pulumi.decodeString),
+      optimizationStatus: pulumi.decodeOptionalInput(
+        map['optimizationStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,45 +1,74 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_gradientai_openai_api_keys_filter.dart';
 import 'get_gradientai_openai_api_keys_openai_api_key.dart';
 import 'get_gradientai_openai_api_keys_sort.dart';
 
 /// Result data returned by getGradientaiOpenaiApiKeys.
-class GetGradientaiOpenaiApiKeysResult {
-  final List<GetGradientaiOpenaiApiKeysFilter>? filters;
+class const GetGradientaiOpenaiApiKeysResult({
+  final List<GetGradientaiOpenaiApiKeysFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<GetGradientaiOpenaiApiKeysOpenaiApiKey>? openaiApiKeys;
-  final List<GetGradientaiOpenaiApiKeysSort>? sorts;
-
-  /// Creates a new [GetGradientaiOpenaiApiKeysResult].
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [openaiApiKeys] Optional.
-  /// [sorts] Optional.
-  const GetGradientaiOpenaiApiKeysResult({
-    this.filters,
-    this.id,
-    this.openaiApiKeys,
-    this.sorts,
-  });
-
+  final String? id,
+  final List<GetGradientaiOpenaiApiKeysOpenaiApiKey>? openaiApiKeys,
+  final List<GetGradientaiOpenaiApiKeysSort>? sorts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetGradientaiOpenaiApiKeysFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetGradientaiOpenaiApiKeysFilter,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
-      'openaiApiKeys': ?(() { final guardedValue = openaiApiKeys; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetGradientaiOpenaiApiKeysOpenaiApiKey, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'sorts': ?(() { final guardedValue = sorts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetGradientaiOpenaiApiKeysSort, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'openaiApiKeys': ?switch (openaiApiKeys) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetGradientaiOpenaiApiKeysOpenaiApiKey,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'sorts': ?switch (sorts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetGradientaiOpenaiApiKeysSort,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetGradientaiOpenaiApiKeysResult.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiOpenaiApiKeysResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetGradientaiOpenaiApiKeysFilter>(guardedValue, (value) => GetGradientaiOpenaiApiKeysFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      openaiApiKeys: (() { final guardedValue = map['openaiApiKeys']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetGradientaiOpenaiApiKeysOpenaiApiKey>(guardedValue, (value) => GetGradientaiOpenaiApiKeysOpenaiApiKey.fromMap((value as Map).cast<String, dynamic>())); })(),
-      sorts: (() { final guardedValue = map['sorts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetGradientaiOpenaiApiKeysSort>(guardedValue, (value) => GetGradientaiOpenaiApiKeysSort.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetGradientaiOpenaiApiKeysFilter.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      openaiApiKeys: pulumi.decodeOptional(
+        map['openaiApiKeys'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetGradientaiOpenaiApiKeysOpenaiApiKey.fromMap,
+        ),
+      ),
+      sorts: pulumi.decodeOptional(
+        map['sorts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetGradientaiOpenaiApiKeysSort.fromMap,
+        ),
+      ),
     );
   }
 }

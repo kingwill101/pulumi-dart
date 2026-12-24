@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Initial dump parallelism level.
-enum PerformanceConfigDumpParallelLevel implements pulumi.PulumiEnum<String> {
+enum PerformanceConfigDumpParallelLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dumpParallelLevelUnspecified("DUMP_PARALLEL_LEVEL_UNSPECIFIED"),
   min("MIN"),
   optimal("OPTIMAL"),
   max("MAX");
 
-  const PerformanceConfigDumpParallelLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PerformanceConfigDumpParallelLevel fromValue(String value) {
-    for (final item in PerformanceConfigDumpParallelLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PerformanceConfigDumpParallelLevel value: $value');
-  }
+  static PerformanceConfigDumpParallelLevel fromValue(String value) =>
+      switch (value) {
+        "DUMP_PARALLEL_LEVEL_UNSPECIFIED" => .dumpParallelLevelUnspecified,
+        "MIN" => .min,
+        "OPTIMAL" => .optimal,
+        "MAX" => .max,
+        _ => throw ArgumentError(
+          'Unknown PerformanceConfigDumpParallelLevel value: $value',
+        ),
+      };
 }

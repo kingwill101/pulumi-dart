@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ShareRecipient {
+class const ShareRecipient({
   /// Organization identifier.
-  final pulumi.Input<String?>? organizationId;
+  final pulumi.Input<String?>? organizationId,
+
   /// The account that will receive the share.
-  final pulumi.Input<String?>? recipientAccountId;
-
-  /// Creates a new [ShareRecipient].
-  /// [organizationId] Organization identifier.
-  /// [recipientAccountId] The account that will receive the share.
-  const ShareRecipient({
-    this.organizationId,
-    this.recipientAccountId,
-  });
-
+  final pulumi.Input<String?>? recipientAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationId': ?organizationId,
@@ -23,10 +16,16 @@ class ShareRecipient {
     };
   }
 
-  factory ShareRecipient.fromMap(Map<String, dynamic> map) {
-    return ShareRecipient(
-      organizationId: (() { final guardedValue = map['organizationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recipientAccountId: (() { final guardedValue = map['recipientAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeOptionalInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      recipientAccountId: pulumi.decodeOptionalInput(
+        map['recipientAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The direction.
-enum LoggingDirections implements pulumi.PulumiEnum<String> {
+enum LoggingDirections(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   request("Request"),
   response("Response");
 
-  const LoggingDirections(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LoggingDirections fromValue(String value) {
-    for (final item in LoggingDirections.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LoggingDirections value: $value');
-  }
+  static LoggingDirections fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Request" => .request,
+    "Response" => .response,
+    _ => throw ArgumentError('Unknown LoggingDirections value: $value'),
+  };
 }

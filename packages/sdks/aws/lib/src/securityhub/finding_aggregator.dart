@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'finding_aggregator_args.dart';
 import 'finding_aggregator_state.dart';
 
@@ -645,10 +646,13 @@ import 'finding_aggregator_state.dart';
 class FindingAggregator extends pulumi.CustomResource {
   /// ARN of the Security Hub finding aggregator.
   late final pulumi.Output<String> arn;
+
   /// Indicates whether to aggregate findings from all of the available Regions or from a specified list. The options are `ALL_REGIONS`, `ALL_REGIONS_EXCEPT_SPECIFIED`, `SPECIFIED_REGIONS` or `NO_REGIONS`. When `ALL_REGIONS` or `ALL_REGIONS_EXCEPT_SPECIFIED` are used, Security Hub will automatically aggregate findings from new Regions as Security Hub supports them and you opt into them.
   late final pulumi.Output<String> linkingMode;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of regions to include or exclude (required if `linkingMode` is set to `ALL_REGIONS_EXCEPT_SPECIFIED` or `SPECIFIED_REGIONS`)
   late final pulumi.Output<List<String>?> specifiedRegions;
 
@@ -661,15 +665,21 @@ class FindingAggregator extends pulumi.CustomResource {
     FindingAggregatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/findingAggregator:FindingAggregator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:securityhub/findingAggregator:FindingAggregator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     linkingMode = registerOutput<String>('linkingMode');
     region = registerOutput<String>('region');
-    specifiedRegions = registerOutput<List<String>?>('specifiedRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    specifiedRegions = registerOutput<List<String>?>(
+      'specifiedRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [FindingAggregator] resource's state with the given [name] and [id].
@@ -691,15 +701,21 @@ class FindingAggregator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/findingAggregator:FindingAggregator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securityhub/findingAggregator:FindingAggregator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     linkingMode = registerOutput<String>('linkingMode');
     region = registerOutput<String>('region');
-    specifiedRegions = registerOutput<List<String>?>('specifiedRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    specifiedRegions = registerOutput<List<String>?>(
+      'specifiedRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FindingAggregator] resource.
@@ -714,6 +730,12 @@ class FindingAggregator extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     linkingMode = registerOutput<String>('linkingMode');
     region = registerOutput<String>('region');
-    specifiedRegions = registerOutput<List<String>?>('specifiedRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    specifiedRegions = registerOutput<List<String>?>(
+      'specifiedRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

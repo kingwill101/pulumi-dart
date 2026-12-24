@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNetworkPropertiesVmipPool {
+class const VirtualNetworkPropertiesVmipPool({
   /// Ending IP address for the IP Pool
-  final pulumi.Input<String?>? endIP;
+  final pulumi.Input<String?>? endIP,
+
   /// Starting IP address for the IP Pool
-  final pulumi.Input<String?>? startIP;
-
-  /// Creates a new [VirtualNetworkPropertiesVmipPool].
-  /// [endIP] Ending IP address for the IP Pool
-  /// [startIP] Starting IP address for the IP Pool
-  const VirtualNetworkPropertiesVmipPool({
-    this.endIP,
-    this.startIP,
-  });
-
+  final pulumi.Input<String?>? startIP,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endIP': ?endIP,
-      'startIP': ?startIP,
-    };
+    return <String, dynamic>{'endIP': ?endIP, 'startIP': ?startIP};
   }
 
-  factory VirtualNetworkPropertiesVmipPool.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkPropertiesVmipPool(
-      endIP: (() { final guardedValue = map['endIP']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startIP: (() { final guardedValue = map['startIP']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endIP: pulumi.decodeOptionalInput(map['endIP'], pulumi.decodeString),
+      startIP: pulumi.decodeOptionalInput(map['startIP'], pulumi.decodeString),
     );
   }
 }

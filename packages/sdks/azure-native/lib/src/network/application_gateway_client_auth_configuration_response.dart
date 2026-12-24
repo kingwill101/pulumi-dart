@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Application gateway client authentication configuration.
-class ApplicationGatewayClientAuthConfigurationResponse {
+class const ApplicationGatewayClientAuthConfigurationResponse({
   /// Verify client certificate issuer name on the application gateway.
-  final pulumi.Input<bool?>? verifyClientCertIssuerDN;
+  final pulumi.Input<bool?>? verifyClientCertIssuerDN,
+
   /// Verify client certificate revocation status.
-  final pulumi.Input<String?>? verifyClientRevocation;
-
-  /// Creates a new [ApplicationGatewayClientAuthConfigurationResponse].
-  /// [verifyClientCertIssuerDN] Verify client certificate issuer name on the application gateway.
-  /// [verifyClientRevocation] Verify client certificate revocation status.
-  const ApplicationGatewayClientAuthConfigurationResponse({
-    this.verifyClientCertIssuerDN,
-    this.verifyClientRevocation,
-  });
-
+  final pulumi.Input<String?>? verifyClientRevocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'verifyClientCertIssuerDN': ?verifyClientCertIssuerDN,
@@ -24,10 +17,16 @@ class ApplicationGatewayClientAuthConfigurationResponse {
     };
   }
 
-  factory ApplicationGatewayClientAuthConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayClientAuthConfigurationResponse(
-      verifyClientCertIssuerDN: (() { final guardedValue = map['verifyClientCertIssuerDN']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      verifyClientRevocation: (() { final guardedValue = map['verifyClientRevocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      verifyClientCertIssuerDN: pulumi.decodeOptionalInput(
+        map['verifyClientCertIssuerDN'],
+        pulumi.decodeBool,
+      ),
+      verifyClientRevocation: pulumi.decodeOptionalInput(
+        map['verifyClientRevocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

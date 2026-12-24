@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'webhook_args.dart';
 import 'webhook_state.dart';
 
@@ -380,20 +381,28 @@ import 'webhook_state.dart';
 class Webhook extends pulumi.CustomResource {
   /// The name of the automation account in which the Webhook is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationAccountName;
+
   /// Controls if Webhook is enabled. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Timestamp when the webhook expires. Changing this forces a new resource to be created.
   late final pulumi.Output<String> expiryTime;
+
   /// Specifies the name of the Webhook. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Map of input parameters passed to runbook.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// The name of the resource group in which the Webhook is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Name of the hybrid worker group the Webhook job will run on.
   late final pulumi.Output<String?> runOnWorkerGroup;
+
   /// Name of the Automation Runbook to execute by Webhook.
   late final pulumi.Output<String> runbookName;
+
   /// URI to initiate the webhook. Can be generated using [Generate URI API](https://docs.microsoft.com/rest/api/automation/webhook/generate-uri). By default, new URI is generated on each new resource creation. Changing this forces a new resource to be created.
   late final pulumi.Output<String> uri;
 
@@ -406,17 +415,23 @@ class Webhook extends pulumi.CustomResource {
     WebhookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/webhook:Webhook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['uri'],
-        ) {
+         'azure:automation/webhook:Webhook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['uri'],
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     enabled = registerOutput<bool?>('enabled');
     expiryTime = registerOutput<String>('expiryTime');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     runOnWorkerGroup = registerOutput<String?>('runOnWorkerGroup');
     runbookName = registerOutput<String>('runbookName');
@@ -442,16 +457,22 @@ class Webhook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/webhook:Webhook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/webhook:Webhook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     enabled = registerOutput<bool?>('enabled');
     expiryTime = registerOutput<String>('expiryTime');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     runOnWorkerGroup = registerOutput<String?>('runOnWorkerGroup');
     runbookName = registerOutput<String>('runbookName');
@@ -465,14 +486,20 @@ class Webhook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['uri'],
+        additionalSecretOutputs: const ['uri'],
         isResourceReference: true,
       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     enabled = registerOutput<bool?>('enabled');
     expiryTime = registerOutput<String>('expiryTime');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     runOnWorkerGroup = registerOutput<String?>('runOnWorkerGroup');
     runbookName = registerOutput<String>('runbookName');

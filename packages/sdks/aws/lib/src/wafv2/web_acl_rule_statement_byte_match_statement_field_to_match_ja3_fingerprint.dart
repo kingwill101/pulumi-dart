@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint {
+class const WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint({
   /// Action to take if WAF cannot calculate the fingerprint. Valid values: `MATCH`, `NO_MATCH`.
-  final pulumi.Input<String> fallbackBehavior;
-
-  /// Creates a new [WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint].
-  /// [fallbackBehavior] Action to take if WAF cannot calculate the fingerprint. Valid values: `MATCH`, `NO_MATCH`.
-  const WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint({
-    required this.fallbackBehavior,
-  });
-
+  required final pulumi.Input<String> fallbackBehavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fallbackBehavior': fallbackBehavior,
-    };
+    return <String, dynamic>{'fallbackBehavior': fallbackBehavior};
   }
 
-  factory WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint(
-      fallbackBehavior: pulumi.Input.fromValue(map['fallbackBehavior'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fallbackBehavior: pulumi.decodeInput(
+        map['fallbackBehavior'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

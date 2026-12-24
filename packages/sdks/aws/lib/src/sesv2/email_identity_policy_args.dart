@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EmailIdentityPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_sesv2_email_identity_policy_email_identity_policy_args_doc}
-class EmailIdentityPolicyArgs {
+class const EmailIdentityPolicyArgs({
   /// Email identity.
-  final pulumi.Input<String> emailIdentity;
+  required final pulumi.Input<String> emailIdentity,
+
   /// The text of the policy in JSON format.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// The name of the policy.
-  final pulumi.Input<String> policyName;
+  required final pulumi.Input<String> policyName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [EmailIdentityPolicyArgs].
-  /// [emailIdentity] Email identity.
-  /// [policy] The text of the policy in JSON format.
-  /// [policyName] The name of the policy.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const EmailIdentityPolicyArgs({
-    required this.emailIdentity,
-    required this.policy,
-    required this.policyName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emailIdentity': emailIdentity,
@@ -37,12 +28,15 @@ class EmailIdentityPolicyArgs {
     };
   }
 
-  factory EmailIdentityPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return EmailIdentityPolicyArgs(
-      emailIdentity: pulumi.Input.fromValue(map['emailIdentity'] as String),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailIdentity: pulumi.decodeInput(
+        map['emailIdentity'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

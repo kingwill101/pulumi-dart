@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity properties of the factory resource.
-class FactoryIdentityResponse {
+class const FactoryIdentityResponse({
   /// The principal id of the identity.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The client tenant id of the identity.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The identity type.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// List of user assigned identities for the factory.
-  final pulumi.Input<dynamic>? userAssignedIdentities;
-
-  /// Creates a new [FactoryIdentityResponse].
-  /// [principalId] The principal id of the identity.
-  /// [tenantId] The client tenant id of the identity.
-  /// [type] The identity type.
-  /// [userAssignedIdentities] List of user assigned identities for the factory.
-  const FactoryIdentityResponse({
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<dynamic>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -34,12 +25,15 @@ class FactoryIdentityResponse {
     };
   }
 
-  factory FactoryIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return FactoryIdentityResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => value,
+      ),
     );
   }
 }

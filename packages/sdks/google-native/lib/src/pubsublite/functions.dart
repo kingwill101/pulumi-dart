@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_reservation_args.dart';
 import 'get_reservation_result.dart';
 import 'get_subscription_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetReservationResult> getReservationOutput(
   GetReservationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:pubsublite/v1:getReservation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:pubsublite/v1:getReservation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservationResult.fromMap);
 }
 
 /// Returns the subscription configuration.
@@ -53,11 +56,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:pubsublite/v1:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:pubsublite/v1:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Returns the topic configuration.
@@ -80,9 +85,11 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:pubsublite/v1:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:pubsublite/v1:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }

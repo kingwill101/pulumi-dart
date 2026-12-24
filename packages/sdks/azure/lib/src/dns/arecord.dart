@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'arecord_args.dart';
 import 'arecord_state.dart';
 
@@ -522,20 +523,27 @@ import 'arecord_state.dart';
 class ARecord extends pulumi.CustomResource {
   /// The FQDN of the DNS A Record.
   late final pulumi.Output<String> fqdn;
+
   /// The name of the DNS A Record. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// List of IPv4 Addresses. Conflicts with `targetResourceId`.
   late final pulumi.Output<List<String>?> records;
+
   /// Specifies the resource group where the DNS Zone (parent resource) exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   ///
   /// &gt; **Note:** either `records` OR `targetResourceId` must be specified, but not both.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The Azure resource id of the target object. Conflicts with `records`.
   late final pulumi.Output<String?> targetResourceId;
+
   /// The Time To Live (TTL) of the DNS record in seconds.
   late final pulumi.Output<int> ttl;
+
   /// Specifies the DNS Zone where the resource exists. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `zoneName` should be the name of resource `azure.dns.Zone` instead of `azure.privatedns.Zone`.
@@ -550,16 +558,28 @@ class ARecord extends pulumi.CustomResource {
     ARecordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dns/aRecord:ARecord',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:dns/aRecord:ARecord',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     fqdn = registerOutput<String>('fqdn');
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<String>?>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    records = registerOutput<List<String>?>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceId = registerOutput<String?>('targetResourceId');
     ttl = registerOutput<int>('ttl');
     zoneName = registerOutput<String>('zoneName');
@@ -584,16 +604,28 @@ class ARecord extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dns/aRecord:ARecord',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:dns/aRecord:ARecord',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fqdn = registerOutput<String>('fqdn');
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<String>?>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    records = registerOutput<List<String>?>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceId = registerOutput<String?>('targetResourceId');
     ttl = registerOutput<int>('ttl');
     zoneName = registerOutput<String>('zoneName');
@@ -609,10 +641,22 @@ class ARecord extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     fqdn = registerOutput<String>('fqdn');
-    this.name = registerOutput<String>('name');
-    records = registerOutput<List<String>?>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    records = registerOutput<List<String>?>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceId = registerOutput<String?>('targetResourceId');
     ttl = registerOutput<int>('ttl');
     zoneName = registerOutput<String>('zoneName');

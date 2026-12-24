@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GlobalClusterGlobalClusterMember {
+class const GlobalClusterGlobalClusterMember({
   /// ARN of member DB Cluster.
-  final pulumi.Input<String?>? dbClusterArn;
+  final pulumi.Input<String?>? dbClusterArn,
+
   /// Whether the member is the primary DB Cluster.
-  final pulumi.Input<bool?>? isWriter;
-
-  /// Creates a new [GlobalClusterGlobalClusterMember].
-  /// [dbClusterArn] ARN of member DB Cluster.
-  /// [isWriter] Whether the member is the primary DB Cluster.
-  const GlobalClusterGlobalClusterMember({
-    this.dbClusterArn,
-    this.isWriter,
-  });
-
+  final pulumi.Input<bool?>? isWriter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbClusterArn': ?dbClusterArn,
@@ -23,10 +16,13 @@ class GlobalClusterGlobalClusterMember {
     };
   }
 
-  factory GlobalClusterGlobalClusterMember.fromMap(Map<String, dynamic> map) {
-    return GlobalClusterGlobalClusterMember(
-      dbClusterArn: (() { final guardedValue = map['dbClusterArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isWriter: (() { final guardedValue = map['isWriter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbClusterArn: pulumi.decodeOptionalInput(
+        map['dbClusterArn'],
+        pulumi.decodeString,
+      ),
+      isWriter: pulumi.decodeOptionalInput(map['isWriter'], pulumi.decodeBool),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ContainerPortRange {
+class const ContainerPortRange({
   /// The last port in the range. Must be from 1 through 65535 and greater than `start`.
-  final pulumi.Input<double> end;
+  required final pulumi.Input<double> end,
+
   /// The first port in the range. Must be from 1 through 65535 and less than `end`.
-  final pulumi.Input<double> start;
-
-  /// Creates a new [ContainerPortRange].
-  /// [end] The last port in the range. Must be from 1 through 65535 and greater than `start`.
-  /// [start] The first port in the range. Must be from 1 through 65535 and less than `end`.
-  const ContainerPortRange({
-    required this.end,
-    required this.start,
-  });
-
+  required final pulumi.Input<double> start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'end': end,
-      'start': start,
-    };
+    return <String, dynamic>{'end': end, 'start': start};
   }
 
-  factory ContainerPortRange.fromMap(Map<String, dynamic> map) {
-    return ContainerPortRange(
-      end: pulumi.Input.fromValue((map['end'] as num).toDouble()),
-      start: pulumi.Input.fromValue((map['start'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeInput(map['end'], pulumi.decodeNumber),
+      start: pulumi.decodeInput(map['start'], pulumi.decodeNumber),
     );
   }
 }

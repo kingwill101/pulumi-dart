@@ -6,23 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPreRuleCounters.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_pre_rule_counters_args_doc}
-class GetPreRuleCountersArgs {
-  final pulumi.Input<String?>? firewallName;
+class const GetPreRuleCountersArgs({
+  final pulumi.Input<String?>? firewallName,
+
   /// GlobalRulestack resource name
-  final pulumi.Input<String> globalRulestackName;
+  required final pulumi.Input<String> globalRulestackName,
+
   /// Pre Rule priority
-  final pulumi.Input<String> priority;
-
-  /// Creates a new [GetPreRuleCountersArgs].
-  /// [firewallName] Optional.
-  /// [globalRulestackName] GlobalRulestack resource name
-  /// [priority] Pre Rule priority
-  const GetPreRuleCountersArgs({
-    this.firewallName,
-    required this.globalRulestackName,
-    required this.priority,
-  });
-
+  required final pulumi.Input<String> priority,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallName': ?firewallName,
@@ -31,11 +23,17 @@ class GetPreRuleCountersArgs {
     };
   }
 
-  factory GetPreRuleCountersArgs.fromMap(Map<String, dynamic> map) {
-    return GetPreRuleCountersArgs(
-      firewallName: (() { final guardedValue = map['firewallName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalRulestackName: pulumi.Input.fromValue(map['globalRulestackName'] as String),
-      priority: pulumi.Input.fromValue(map['priority'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallName: pulumi.decodeOptionalInput(
+        map['firewallName'],
+        pulumi.decodeString,
+      ),
+      globalRulestackName: pulumi.decodeInput(
+        map['globalRulestackName'],
+        pulumi.decodeString,
+      ),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeString),
     );
   }
 }

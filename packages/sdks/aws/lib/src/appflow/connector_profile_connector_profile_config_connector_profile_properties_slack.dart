@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesSlack {
+class const ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesSlack({
   /// Location of the Zendesk resource.
-  final pulumi.Input<String> instanceUrl;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesSlack].
-  /// [instanceUrl] Location of the Zendesk resource.
-  const ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesSlack({
-    required this.instanceUrl,
-  });
-
+  required final pulumi.Input<String> instanceUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceUrl': instanceUrl,
-    };
+    return <String, dynamic>{'instanceUrl': instanceUrl};
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesSlack.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfilePropertiesSlack(
-      instanceUrl: pulumi.Input.fromValue(map['instanceUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceUrl: pulumi.decodeInput(map['instanceUrl'], pulumi.decodeString),
     );
   }
 }

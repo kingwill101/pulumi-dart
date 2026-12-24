@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiagnostic.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_diagnostic_args_doc}
-class GetDiagnosticArgs {
+class const GetDiagnosticArgs({
   /// Name of Diagnostic.
-  final pulumi.Input<String> diagnosticName;
+  required final pulumi.Input<String> diagnosticName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiagnosticArgs].
-  /// [diagnosticName] Name of Diagnostic.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiagnosticArgs({
-    required this.diagnosticName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diagnosticName': diagnosticName,
@@ -27,10 +20,16 @@ class GetDiagnosticArgs {
     };
   }
 
-  factory GetDiagnosticArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiagnosticArgs(
-      diagnosticName: pulumi.Input.fromValue(map['diagnosticName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diagnosticName: pulumi.decodeInput(
+        map['diagnosticName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

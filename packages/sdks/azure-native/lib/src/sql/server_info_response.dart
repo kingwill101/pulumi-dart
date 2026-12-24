@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Server info for the server trust group.
-class ServerInfoResponse {
+class const ServerInfoResponse({
   /// Server Id.
-  final pulumi.Input<String> serverId;
-
-  /// Creates a new [ServerInfoResponse].
-  /// [serverId] Server Id.
-  const ServerInfoResponse({
-    required this.serverId,
-  });
-
+  required final pulumi.Input<String> serverId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serverId': serverId,
-    };
+    return <String, dynamic>{'serverId': serverId};
   }
 
-  factory ServerInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ServerInfoResponse(
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
     );
   }
 }

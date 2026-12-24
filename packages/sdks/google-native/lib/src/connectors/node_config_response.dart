@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Node configuration for the connection.
-class NodeConfigResponse {
+class const NodeConfigResponse({
   /// Maximum number of nodes in the runtime nodes.
-  final pulumi.Input<int> maxNodeCount;
+  required final pulumi.Input<int> maxNodeCount,
+
   /// Minimum number of nodes in the runtime nodes.
-  final pulumi.Input<int> minNodeCount;
-
-  /// Creates a new [NodeConfigResponse].
-  /// [maxNodeCount] Maximum number of nodes in the runtime nodes.
-  /// [minNodeCount] Minimum number of nodes in the runtime nodes.
-  const NodeConfigResponse({
-    required this.maxNodeCount,
-    required this.minNodeCount,
-  });
-
+  required final pulumi.Input<int> minNodeCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxNodeCount': maxNodeCount,
@@ -24,10 +17,10 @@ class NodeConfigResponse {
     };
   }
 
-  factory NodeConfigResponse.fromMap(Map<String, dynamic> map) {
-    return NodeConfigResponse(
-      maxNodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxNodeCount'])),
-      minNodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minNodeCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxNodeCount: pulumi.decodeInput(map['maxNodeCount'], pulumi.decodeInt),
+      minNodeCount: pulumi.decodeInput(map['minNodeCount'], pulumi.decodeInt),
     );
   }
 }

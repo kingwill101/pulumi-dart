@@ -2,53 +2,38 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerUpdatePolicy {
+class const InstanceGroupManagerUpdatePolicy({
   /// ) - Specifies the allowed actions list for this update. Valid values are: `"NONE"`, `"REFRESH"`, `"RESTART_IN_PLACE"`, `"RESTART"`, `"REPLACE"`. `allowedActions` is the only way to request `RESTART_IN_PLACE`. Conflicts with `minimalAction` and `mostDisruptiveAllowedAction`.
-  final pulumi.Input<List<String>?>? allowedActions;
+  final pulumi.Input<List<String>?>? allowedActions,
+
   /// , Specifies a fixed number of VM instances. This must be a positive integer. Conflicts with `maxSurgePercent`. Both cannot be 0.
-  final pulumi.Input<int?>? maxSurgeFixed;
+  final pulumi.Input<int?>? maxSurgeFixed,
+
   /// , Specifies a percentage of instances between 0 to 100%, inclusive. For example, specify 80 for 80%. Conflicts with `maxSurgeFixed`.
-  final pulumi.Input<int?>? maxSurgePercent;
+  final pulumi.Input<int?>? maxSurgePercent,
+
   /// , Specifies a fixed number of VM instances. This must be a positive integer.
-  final pulumi.Input<int?>? maxUnavailableFixed;
+  final pulumi.Input<int?>? maxUnavailableFixed,
+
   /// , Specifies a percentage of instances between 0 to 100%, inclusive. For example, specify 80 for 80%..
-  final pulumi.Input<int?>? maxUnavailablePercent;
+  final pulumi.Input<int?>? maxUnavailablePercent,
+
   /// ), Minimum number of seconds to wait for after a newly created instance becomes available. This value must be from range [0, 3600]
-  final pulumi.Input<int?>? minReadySec;
+  final pulumi.Input<int?>? minReadySec,
+
   /// Minimal action to be taken on an instance. You can specify either `NONE` to forbid any actions, `REFRESH` to update without stopping instances, `RESTART` to restart existing instances or `REPLACE` to delete and create new instances from the target template. If you specify a `REFRESH`, the Updater will attempt to perform that action only. However, if the Updater determines that the minimal action you specify is not enough to perform the update, it might perform a more disruptive action. Required in the `google` provider; optional in `google-beta` when `allowedActions` is set (conflicts with `allowedActions`).
-  final pulumi.Input<String?>? minimalAction;
+  final pulumi.Input<String?>? minimalAction,
+
   /// Most disruptive action that is allowed to be taken on an instance. You can specify either NONE to forbid any actions, REFRESH to allow actions that do not need instance restart, RESTART to allow actions that can be applied without instance replacing or REPLACE to allow all possible actions. If the Updater determines that the minimal update action needed is more disruptive than most disruptive allowed action you specify it will not perform the update at all. Conflicts with `allowedActions`.
-  final pulumi.Input<String?>? mostDisruptiveAllowedAction;
+  final pulumi.Input<String?>? mostDisruptiveAllowedAction,
+
   /// , The instance replacement method for managed instance groups. Valid values are: "RECREATE", "SUBSTITUTE". If SUBSTITUTE (default), the group replaces VM instances with new instances that have randomly generated names. If RECREATE, instance names are preserved.  You must also set maxUnavailableFixed or maxUnavailablePercent to be greater than 0.
   /// - - -
-  final pulumi.Input<String?>? replacementMethod;
+  final pulumi.Input<String?>? replacementMethod,
+
   /// The type of update process. You can specify either `PROACTIVE` so that the instance group manager proactively executes actions in order to bring instances to their target versions or `OPPORTUNISTIC` so that no action is proactively executed but the update will be performed as part of other actions (for example, resizes or recreateInstances calls).
-  final pulumi.Input<String> type;
-
-  /// Creates a new [InstanceGroupManagerUpdatePolicy].
-  /// [allowedActions] ) - Specifies the allowed actions list for this update. Valid values are: `"NONE"`, `"REFRESH"`, `"RESTART_IN_PLACE"`, `"RESTART"`, `"REPLACE"`. `allowedActions` is the only way to request `RESTART_IN_PLACE`. Conflicts with `minimalAction` and `mostDisruptiveAllowedAction`.
-  /// [maxSurgeFixed] , Specifies a fixed number of VM instances. This must be a positive integer. Conflicts with `maxSurgePercent`. Both cannot be 0.
-  /// [maxSurgePercent] , Specifies a percentage of instances between 0 to 100%, inclusive. For example, specify 80 for 80%. Conflicts with `maxSurgeFixed`.
-  /// [maxUnavailableFixed] , Specifies a fixed number of VM instances. This must be a positive integer.
-  /// [maxUnavailablePercent] , Specifies a percentage of instances between 0 to 100%, inclusive. For example, specify 80 for 80%..
-  /// [minReadySec] ), Minimum number of seconds to wait for after a newly created instance becomes available. This value must be from range [0, 3600]
-  /// [minimalAction] Minimal action to be taken on an instance. You can specify either `NONE` to forbid any actions, `REFRESH` to update without stopping instances, `RESTART` to restart existing instances or `REPLACE` to delete and create new instances from the target template. If you specify a `REFRESH`, the Updater will attempt to perform that action only. However, if the Updater determines that the minimal action you specify is not enough to perform the update, it might perform a more disruptive action. Required in the `google` provider; optional in `google-beta` when `allowedActions` is set (conflicts with `allowedActions`).
-  /// [mostDisruptiveAllowedAction] Most disruptive action that is allowed to be taken on an instance. You can specify either NONE to forbid any actions, REFRESH to allow actions that do not need instance restart, RESTART to allow actions that can be applied without instance replacing or REPLACE to allow all possible actions. If the Updater determines that the minimal update action needed is more disruptive than most disruptive allowed action you specify it will not perform the update at all. Conflicts with `allowedActions`.
-  /// [replacementMethod] , The instance replacement method for managed instance groups. Valid values are: "RECREATE", "SUBSTITUTE". If SUBSTITUTE (default), the group replaces VM instances with new instances that have randomly generated names. If RECREATE, instance names are preserved.  You must also set maxUnavailableFixed or maxUnavailablePercent to be greater than 0.
-  /// [type] The type of update process. You can specify either `PROACTIVE` so that the instance group manager proactively executes actions in order to bring instances to their target versions or `OPPORTUNISTIC` so that no action is proactively executed but the update will be performed as part of other actions (for example, resizes or recreateInstances calls).
-  const InstanceGroupManagerUpdatePolicy({
-    this.allowedActions,
-    this.maxSurgeFixed,
-    this.maxSurgePercent,
-    this.maxUnavailableFixed,
-    this.maxUnavailablePercent,
-    this.minReadySec,
-    this.minimalAction,
-    this.mostDisruptiveAllowedAction,
-    this.replacementMethod,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedActions': ?allowedActions,
@@ -64,18 +49,45 @@ class InstanceGroupManagerUpdatePolicy {
     };
   }
 
-  factory InstanceGroupManagerUpdatePolicy.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerUpdatePolicy(
-      allowedActions: (() { final guardedValue = map['allowedActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maxSurgeFixed: (() { final guardedValue = map['maxSurgeFixed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxSurgePercent: (() { final guardedValue = map['maxSurgePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxUnavailableFixed: (() { final guardedValue = map['maxUnavailableFixed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxUnavailablePercent: (() { final guardedValue = map['maxUnavailablePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minReadySec: (() { final guardedValue = map['minReadySec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minimalAction: (() { final guardedValue = map['minimalAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mostDisruptiveAllowedAction: (() { final guardedValue = map['mostDisruptiveAllowedAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replacementMethod: (() { final guardedValue = map['replacementMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedActions: pulumi.decodeOptionalInput(
+        map['allowedActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxSurgeFixed: pulumi.decodeOptionalInput(
+        map['maxSurgeFixed'],
+        pulumi.decodeInt,
+      ),
+      maxSurgePercent: pulumi.decodeOptionalInput(
+        map['maxSurgePercent'],
+        pulumi.decodeInt,
+      ),
+      maxUnavailableFixed: pulumi.decodeOptionalInput(
+        map['maxUnavailableFixed'],
+        pulumi.decodeInt,
+      ),
+      maxUnavailablePercent: pulumi.decodeOptionalInput(
+        map['maxUnavailablePercent'],
+        pulumi.decodeInt,
+      ),
+      minReadySec: pulumi.decodeOptionalInput(
+        map['minReadySec'],
+        pulumi.decodeInt,
+      ),
+      minimalAction: pulumi.decodeOptionalInput(
+        map['minimalAction'],
+        pulumi.decodeString,
+      ),
+      mostDisruptiveAllowedAction: pulumi.decodeOptionalInput(
+        map['mostDisruptiveAllowedAction'],
+        pulumi.decodeString,
+      ),
+      replacementMethod: pulumi.decodeOptionalInput(
+        map['replacementMethod'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

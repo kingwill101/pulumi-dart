@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enclave_address_spaces_model_response.dart';
 import 'enclave_default_settings_model_response.dart';
 import 'enclave_virtual_network_model_response.dart';
@@ -15,44 +16,64 @@ import 'system_data_response.dart';
 class GetVirtualEnclaveResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Deploy Bastion service (True or False).
   final bool? bastionEnabled;
+
   /// Community Resource Id.
   final String? communityResourceId;
+
   /// Enclave Address Spaces
   final EnclaveAddressSpacesModelResponse? enclaveAddressSpaces;
+
   /// Enclave default settings.
   final EnclaveDefaultSettingsModelResponse? enclaveDefaultSettings;
+
   /// Enclave role assignments
   final List<RoleAssignmentItemResponse>? enclaveRoleAssignments;
+
   /// Virtual Network.
   final EnclaveVirtualNetworkModelResponse? enclaveVirtualNetwork;
+
   /// Enclave specific policies
   final List<GovernedServiceItemResponse>? governedServiceList;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The managed service identities assigned to this resource.
   final ManagedServiceIdentityResponse? identity;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Maintenance Mode configuration.
   final MaintenanceModeConfigurationModelResponse? maintenanceModeConfiguration;
+
   /// Managed On Behalf Of Configuration.
   final ManagedOnBehalfOfConfigurationResponse? managedOnBehalfOfConfiguration;
+
   /// Managed resource group name.
   final String? managedResourceGroupName;
+
   /// The name of the resource
   final String? name;
+
   /// Provisioning State.
   final String? provisioningState;
+
   /// List of resource ids created by Virtual Enclave.
   final List<String>? resourceCollection;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Workload role assignments
   final List<RoleAssignmentItemResponse>? workloadRoleAssignments;
 
@@ -78,7 +99,7 @@ class GetVirtualEnclaveResult {
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [workloadRoleAssignments] Workload role assignments
-  GetVirtualEnclaveResult({
+  new({
     this.azureApiVersion,
     bool? bastionEnabled,
     this.communityResourceId,
@@ -109,14 +130,29 @@ class GetVirtualEnclaveResult {
       'communityResourceId': ?communityResourceId,
       'enclaveAddressSpaces': ?enclaveAddressSpaces?.toMap(),
       'enclaveDefaultSettings': ?enclaveDefaultSettings?.toMap(),
-      'enclaveRoleAssignments': ?(() { final guardedValue = enclaveRoleAssignments; if (guardedValue == null) return null; return pulumi.Input.encodeList<RoleAssignmentItemResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'enclaveRoleAssignments': ?switch (enclaveRoleAssignments) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            RoleAssignmentItemResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'enclaveVirtualNetwork': ?enclaveVirtualNetwork?.toMap(),
-      'governedServiceList': ?(() { final guardedValue = governedServiceList; if (guardedValue == null) return null; return pulumi.Input.encodeList<GovernedServiceItemResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'governedServiceList': ?switch (governedServiceList) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GovernedServiceItemResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'identity': ?identity?.toMap(),
       'location': ?location,
       'maintenanceModeConfiguration': ?maintenanceModeConfiguration?.toMap(),
-      'managedOnBehalfOfConfiguration': ?managedOnBehalfOfConfiguration?.toMap(),
+      'managedOnBehalfOfConfiguration': ?managedOnBehalfOfConfiguration
+          ?.toMap(),
       'managedResourceGroupName': ?managedResourceGroupName,
       'name': ?name,
       'provisioningState': ?provisioningState,
@@ -124,33 +160,94 @@ class GetVirtualEnclaveResult {
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
       'type': ?type,
-      'workloadRoleAssignments': ?(() { final guardedValue = workloadRoleAssignments; if (guardedValue == null) return null; return pulumi.Input.encodeList<RoleAssignmentItemResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'workloadRoleAssignments': ?switch (workloadRoleAssignments) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            RoleAssignmentItemResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetVirtualEnclaveResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualEnclaveResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bastionEnabled: (() { final guardedValue = map['bastionEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      communityResourceId: (() { final guardedValue = map['communityResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enclaveAddressSpaces: (() { final guardedValue = map['enclaveAddressSpaces']; if (guardedValue == null) return null; return EnclaveAddressSpacesModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      enclaveDefaultSettings: (() { final guardedValue = map['enclaveDefaultSettings']; if (guardedValue == null) return null; return EnclaveDefaultSettingsModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      enclaveRoleAssignments: (() { final guardedValue = map['enclaveRoleAssignments']; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleAssignmentItemResponse>(guardedValue, (value) => RoleAssignmentItemResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      enclaveVirtualNetwork: (() { final guardedValue = map['enclaveVirtualNetwork']; if (guardedValue == null) return null; return EnclaveVirtualNetworkModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      governedServiceList: (() { final guardedValue = map['governedServiceList']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GovernedServiceItemResponse>(guardedValue, (value) => GovernedServiceItemResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maintenanceModeConfiguration: (() { final guardedValue = map['maintenanceModeConfiguration']; if (guardedValue == null) return null; return MaintenanceModeConfigurationModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      managedOnBehalfOfConfiguration: (() { final guardedValue = map['managedOnBehalfOfConfiguration']; if (guardedValue == null) return null; return ManagedOnBehalfOfConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      managedResourceGroupName: (() { final guardedValue = map['managedResourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceCollection: (() { final guardedValue = map['resourceCollection']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workloadRoleAssignments: (() { final guardedValue = map['workloadRoleAssignments']; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleAssignmentItemResponse>(guardedValue, (value) => RoleAssignmentItemResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      bastionEnabled: pulumi.decodeOptional(
+        map['bastionEnabled'],
+        pulumi.decodeBool,
+      ),
+      communityResourceId: pulumi.decodeOptional(
+        map['communityResourceId'],
+        pulumi.decodeString,
+      ),
+      enclaveAddressSpaces: pulumi.decodeNullableObject(
+        map['enclaveAddressSpaces'],
+        EnclaveAddressSpacesModelResponse.fromMap,
+      ),
+      enclaveDefaultSettings: pulumi.decodeNullableObject(
+        map['enclaveDefaultSettings'],
+        EnclaveDefaultSettingsModelResponse.fromMap,
+      ),
+      enclaveRoleAssignments: pulumi.decodeOptional(
+        map['enclaveRoleAssignments'],
+        (value) =>
+            pulumi.decodeObjectList(value, RoleAssignmentItemResponse.fromMap),
+      ),
+      enclaveVirtualNetwork: pulumi.decodeNullableObject(
+        map['enclaveVirtualNetwork'],
+        EnclaveVirtualNetworkModelResponse.fromMap,
+      ),
+      governedServiceList: pulumi.decodeOptional(
+        map['governedServiceList'],
+        (value) =>
+            pulumi.decodeObjectList(value, GovernedServiceItemResponse.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      maintenanceModeConfiguration: pulumi.decodeNullableObject(
+        map['maintenanceModeConfiguration'],
+        MaintenanceModeConfigurationModelResponse.fromMap,
+      ),
+      managedOnBehalfOfConfiguration: pulumi.decodeNullableObject(
+        map['managedOnBehalfOfConfiguration'],
+        ManagedOnBehalfOfConfigurationResponse.fromMap,
+      ),
+      managedResourceGroupName: pulumi.decodeOptional(
+        map['managedResourceGroupName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceCollection: pulumi.decodeOptional(
+        map['resourceCollection'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      workloadRoleAssignments: pulumi.decodeOptional(
+        map['workloadRoleAssignments'],
+        (value) =>
+            pulumi.decodeObjectList(value, RoleAssignmentItemResponse.fromMap),
+      ),
     );
   }
 }

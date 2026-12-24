@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Schema.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_schema_args_doc}
-class SchemaArgs {
+class const SchemaArgs({
   /// Free-form schema entity description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Schema id identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? schemaId;
+  final pulumi.Input<String?>? schemaId,
+
   /// Schema Type. Immutable.
-  final pulumi.Input<dynamic> schemaType;
+  required final pulumi.Input<dynamic> schemaType,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Json-encoded string for non json-based schema.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [SchemaArgs].
-  /// [description] Free-form schema entity description.
-  /// [resourceGroupName] The name of the resource group.
-  /// [schemaId] Schema id identifier. Must be unique in the current API Management service instance.
-  /// [schemaType] Schema Type. Immutable.
-  /// [serviceName] The name of the API Management service.
-  /// [value] Json-encoded string for non json-based schema.
-  const SchemaArgs({
-    this.description,
-    required this.resourceGroupName,
-    this.schemaId,
-    required this.schemaType,
-    required this.serviceName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -47,14 +36,23 @@ class SchemaArgs {
     };
   }
 
-  factory SchemaArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaId: (() { final guardedValue = map['schemaId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaType: pulumi.Input.fromValue(map['schemaType']),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaId: pulumi.decodeOptionalInput(
+        map['schemaId'],
+        pulumi.decodeString,
+      ),
+      schemaType: pulumi.decodeInput(map['schemaType'], (value) => value),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

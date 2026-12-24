@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_customizations_args.dart';
 import 'account_customizations_state.dart';
 
@@ -298,8 +299,10 @@ import 'account_customizations_state.dart';
 class AccountCustomizations extends pulumi.CustomResource {
   /// Color used to identify the account in the AWS Management Console. Valid values are `none`, `red`, `darkBlue`, `lightBlue`, `green`, `yellow`, `orange`, `pink`, `purple`, and `teal`. Defaults to `none`.
   late final pulumi.Output<String> accountColor;
+
   /// Set of AWS region codes to display in the console. When omitted or empty, all regions are visible.
   late final pulumi.Output<List<String>> visibleRegions;
+
   /// Set of AWS service identifiers to display in the console. When omitted or empty, all services are visible.
   late final pulumi.Output<List<String>> visibleServices;
 
@@ -312,14 +315,26 @@ class AccountCustomizations extends pulumi.CustomResource {
     AccountCustomizationsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:uxc/accountCustomizations:AccountCustomizations',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:uxc/accountCustomizations:AccountCustomizations',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountColor = registerOutput<String>('accountColor');
-    visibleRegions = registerOutput<List<String>>('visibleRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    visibleServices = registerOutput<List<String>>('visibleServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    visibleRegions = registerOutput<List<String>>(
+      'visibleRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    visibleServices = registerOutput<List<String>>(
+      'visibleServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountCustomizations] resource's state with the given [name] and [id].
@@ -341,14 +356,26 @@ class AccountCustomizations extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:uxc/accountCustomizations:AccountCustomizations',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:uxc/accountCustomizations:AccountCustomizations',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountColor = registerOutput<String>('accountColor');
-    visibleRegions = registerOutput<List<String>>('visibleRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    visibleServices = registerOutput<List<String>>('visibleServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    visibleRegions = registerOutput<List<String>>(
+      'visibleRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    visibleServices = registerOutput<List<String>>(
+      'visibleServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountCustomizations] resource.
@@ -361,7 +388,19 @@ class AccountCustomizations extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountColor = registerOutput<String>('accountColor');
-    visibleRegions = registerOutput<List<String>>('visibleRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    visibleServices = registerOutput<List<String>>('visibleServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    visibleRegions = registerOutput<List<String>>(
+      'visibleRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    visibleServices = registerOutput<List<String>>(
+      'visibleServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

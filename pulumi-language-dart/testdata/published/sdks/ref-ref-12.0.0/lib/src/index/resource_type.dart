@@ -19,7 +19,7 @@ class ResourceType extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '12.0.0').merge(options),
         ) {
-    data = registerOutput<Data>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -31,6 +31,6 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<Data>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 }

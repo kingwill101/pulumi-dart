@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_group_args.dart';
 import 'zero_trust_access_group_exclude.dart';
 import 'zero_trust_access_group_include.dart';
@@ -230,16 +231,22 @@ import 'zero_trust_access_group_state.dart';
 class ZeroTrustAccessGroup extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules.
   late final pulumi.Output<List<ZeroTrustAccessGroupExclude>?> excludes;
+
   /// Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
   late final pulumi.Output<List<ZeroTrustAccessGroupInclude>> includes;
+
   /// Whether this is the default group
   late final pulumi.Output<bool?> isDefault;
+
   /// The name of the Access group.
   late final pulumi.Output<String> name;
+
   /// Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules.
   late final pulumi.Output<List<ZeroTrustAccessGroupRequire>?> requires;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -252,17 +259,38 @@ class ZeroTrustAccessGroup extends pulumi.CustomResource {
     ZeroTrustAccessGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessGroup:ZeroTrustAccessGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessGroup:ZeroTrustAccessGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    excludes = registerOutput<List<ZeroTrustAccessGroupExclude>?>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupExclude>(guardedValue, (value) => ZeroTrustAccessGroupExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<ZeroTrustAccessGroupInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupInclude>(guardedValue, (value) => ZeroTrustAccessGroupInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustAccessGroupExclude>?>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<ZeroTrustAccessGroupInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupInclude.fromMap),
+      ),
+    );
     isDefault = registerOutput<bool?>('isDefault');
     this.name = registerOutput<String>('name');
-    requires = registerOutput<List<ZeroTrustAccessGroupRequire>?>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupRequire>(guardedValue, (value) => ZeroTrustAccessGroupRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    requires = registerOutput<List<ZeroTrustAccessGroupRequire>?>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupRequire.fromMap),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -285,17 +313,38 @@ class ZeroTrustAccessGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessGroup:ZeroTrustAccessGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessGroup:ZeroTrustAccessGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    excludes = registerOutput<List<ZeroTrustAccessGroupExclude>?>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupExclude>(guardedValue, (value) => ZeroTrustAccessGroupExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<ZeroTrustAccessGroupInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupInclude>(guardedValue, (value) => ZeroTrustAccessGroupInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustAccessGroupExclude>?>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<ZeroTrustAccessGroupInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupInclude.fromMap),
+      ),
+    );
     isDefault = registerOutput<bool?>('isDefault');
     this.name = registerOutput<String>('name');
-    requires = registerOutput<List<ZeroTrustAccessGroupRequire>?>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupRequire>(guardedValue, (value) => ZeroTrustAccessGroupRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    requires = registerOutput<List<ZeroTrustAccessGroupRequire>?>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupRequire.fromMap),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -309,11 +358,32 @@ class ZeroTrustAccessGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
-    excludes = registerOutput<List<ZeroTrustAccessGroupExclude>?>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupExclude>(guardedValue, (value) => ZeroTrustAccessGroupExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<ZeroTrustAccessGroupInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupInclude>(guardedValue, (value) => ZeroTrustAccessGroupInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustAccessGroupExclude>?>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<ZeroTrustAccessGroupInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupInclude.fromMap),
+      ),
+    );
     isDefault = registerOutput<bool?>('isDefault');
-    this.name = registerOutput<String>('name');
-    requires = registerOutput<List<ZeroTrustAccessGroupRequire>?>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessGroupRequire>(guardedValue, (value) => ZeroTrustAccessGroupRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    requires = registerOutput<List<ZeroTrustAccessGroupRequire>?>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustAccessGroupRequire.fromMap),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 }

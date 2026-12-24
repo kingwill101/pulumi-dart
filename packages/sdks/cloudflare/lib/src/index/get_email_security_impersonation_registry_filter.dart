@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEmailSecurityImpersonationRegistryFilter {
+class const GetEmailSecurityImpersonationRegistryFilter({
   /// The sorting direction.
   /// Available values: "asc", "desc".
-  final pulumi.Input<String?>? direction;
+  final pulumi.Input<String?>? direction,
+
   /// Field to sort by.
   /// Available values: "name", "email", "createdAt".
-  final pulumi.Input<String?>? order;
+  final pulumi.Input<String?>? order,
+
   /// Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
-  final pulumi.Input<String?>? provenance;
+  final pulumi.Input<String?>? provenance,
+
   /// Search term for filtering records. Behavior may change.
-  final pulumi.Input<String?>? search;
-
-  /// Creates a new [GetEmailSecurityImpersonationRegistryFilter].
-  /// [direction] The sorting direction.
-  /// [order] Field to sort by.
-  /// [provenance] Available values: "A1S*INTERNAL", "SNOOPY-CASB*OFFICE*365", "SNOOPY-OFFICE*365", "SNOOPY-GOOGLE_DIRECTORY".
-  /// [search] Search term for filtering records. Behavior may change.
-  const GetEmailSecurityImpersonationRegistryFilter({
-    this.direction,
-    this.order,
-    this.provenance,
-    this.search,
-  });
-
+  final pulumi.Input<String?>? search,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'direction': ?direction,
@@ -35,12 +26,18 @@ class GetEmailSecurityImpersonationRegistryFilter {
     };
   }
 
-  factory GetEmailSecurityImpersonationRegistryFilter.fromMap(Map<String, dynamic> map) {
-    return GetEmailSecurityImpersonationRegistryFilter(
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      order: (() { final guardedValue = map['order']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provenance: (() { final guardedValue = map['provenance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      search: (() { final guardedValue = map['search']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeOptionalInput(
+        map['direction'],
+        pulumi.decodeString,
+      ),
+      order: pulumi.decodeOptionalInput(map['order'], pulumi.decodeString),
+      provenance: pulumi.decodeOptionalInput(
+        map['provenance'],
+        pulumi.decodeString,
+      ),
+      search: pulumi.decodeOptionalInput(map['search'], pulumi.decodeString),
     );
   }
 }

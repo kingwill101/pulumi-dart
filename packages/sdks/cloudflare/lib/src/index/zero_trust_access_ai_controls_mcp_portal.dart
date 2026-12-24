@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_ai_controls_mcp_portal_args.dart';
 import 'zero_trust_access_ai_controls_mcp_portal_server.dart';
 import 'zero_trust_access_ai_controls_mcp_portal_state.dart';
@@ -308,25 +309,34 @@ import 'zero_trust_access_ai_controls_mcp_portal_state.dart';
 /// ```
 class ZeroTrustAccessAiControlsMcpPortal extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Deprecated: use `codeMode` for new integrations. `true` maps to any non-off Code Mode policy; `false` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
   late final pulumi.Output<bool> allowCodeMode;
+
   /// Code Mode policy for this portal. `off`: Code Mode is unavailable; query parameters are ignored. `optIn`: Code Mode is off by default; clients turn it on with `?codemode=search_and_execute`. `defaultOn`: Code Mode is on by default; clients can opt out with `?codemode=off`. `enforced`: Code Mode is always on; query parameters are ignored. Defaults to `optIn` when omitted on create. If both `codeMode` and `allowCodeMode` are sent, they must be consistent or the request returns a 400.
   /// Available values: "off", "opt*in", "default*on", "enforced".
   late final pulumi.Output<String> codeMode;
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<String> createdBy;
+
   /// Optional description of the MCP portal.
   late final pulumi.Output<String?> description;
+
   /// Hostname where the MCP portal is available.
   late final pulumi.Output<String> hostname;
   late final pulumi.Output<String> modifiedAt;
   late final pulumi.Output<String> modifiedBy;
+
   /// Display name for the MCP portal.
   late final pulumi.Output<String> name;
+
   /// Route outbound MCP traffic through Zero Trust Secure Web Gateway.
   late final pulumi.Output<bool> secureWebGateway;
+
   /// MCP servers attached to the portal and their portal-specific settings.
-  late final pulumi.Output<List<ZeroTrustAccessAiControlsMcpPortalServer>> servers;
+  late final pulumi.Output<List<ZeroTrustAccessAiControlsMcpPortalServer>>
+  servers;
+
   /// Unique identifier for the MCP portal.
   late final pulumi.Output<String> zeroTrustAccessAiControlsMcpPortalId;
 
@@ -339,11 +349,11 @@ class ZeroTrustAccessAiControlsMcpPortal extends pulumi.CustomResource {
     ZeroTrustAccessAiControlsMcpPortalArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessAiControlsMcpPortal:ZeroTrustAccessAiControlsMcpPortal',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessAiControlsMcpPortal:ZeroTrustAccessAiControlsMcpPortal',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowCodeMode = registerOutput<bool>('allowCodeMode');
     codeMode = registerOutput<String>('codeMode');
@@ -355,8 +365,19 @@ class ZeroTrustAccessAiControlsMcpPortal extends pulumi.CustomResource {
     modifiedBy = registerOutput<String>('modifiedBy');
     this.name = registerOutput<String>('name');
     secureWebGateway = registerOutput<bool>('secureWebGateway');
-    servers = registerOutput<List<ZeroTrustAccessAiControlsMcpPortalServer>>('servers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpPortalServer>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpPortalServer.fromMap((value as Map).cast<String, dynamic>())); });
-    zeroTrustAccessAiControlsMcpPortalId = registerOutput<String>('zeroTrustAccessAiControlsMcpPortalId');
+    servers = registerOutput<List<ZeroTrustAccessAiControlsMcpPortalServer>>(
+      'servers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessAiControlsMcpPortalServer.fromMap,
+        ),
+      ),
+    );
+    zeroTrustAccessAiControlsMcpPortalId = registerOutput<String>(
+      'zeroTrustAccessAiControlsMcpPortalId',
+    );
   }
 
   /// Gets an existing [ZeroTrustAccessAiControlsMcpPortal] resource's state with the given [name] and [id].
@@ -378,11 +399,11 @@ class ZeroTrustAccessAiControlsMcpPortal extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessAiControlsMcpPortal:ZeroTrustAccessAiControlsMcpPortal',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessAiControlsMcpPortal:ZeroTrustAccessAiControlsMcpPortal',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowCodeMode = registerOutput<bool>('allowCodeMode');
     codeMode = registerOutput<String>('codeMode');
@@ -394,8 +415,19 @@ class ZeroTrustAccessAiControlsMcpPortal extends pulumi.CustomResource {
     modifiedBy = registerOutput<String>('modifiedBy');
     this.name = registerOutput<String>('name');
     secureWebGateway = registerOutput<bool>('secureWebGateway');
-    servers = registerOutput<List<ZeroTrustAccessAiControlsMcpPortalServer>>('servers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpPortalServer>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpPortalServer.fromMap((value as Map).cast<String, dynamic>())); });
-    zeroTrustAccessAiControlsMcpPortalId = registerOutput<String>('zeroTrustAccessAiControlsMcpPortalId');
+    servers = registerOutput<List<ZeroTrustAccessAiControlsMcpPortalServer>>(
+      'servers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessAiControlsMcpPortalServer.fromMap,
+        ),
+      ),
+    );
+    zeroTrustAccessAiControlsMcpPortalId = registerOutput<String>(
+      'zeroTrustAccessAiControlsMcpPortalId',
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustAccessAiControlsMcpPortal] resource.
@@ -416,9 +448,20 @@ class ZeroTrustAccessAiControlsMcpPortal extends pulumi.CustomResource {
     hostname = registerOutput<String>('hostname');
     modifiedAt = registerOutput<String>('modifiedAt');
     modifiedBy = registerOutput<String>('modifiedBy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     secureWebGateway = registerOutput<bool>('secureWebGateway');
-    servers = registerOutput<List<ZeroTrustAccessAiControlsMcpPortalServer>>('servers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpPortalServer>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpPortalServer.fromMap((value as Map).cast<String, dynamic>())); });
-    zeroTrustAccessAiControlsMcpPortalId = registerOutput<String>('zeroTrustAccessAiControlsMcpPortalId');
+    servers = registerOutput<List<ZeroTrustAccessAiControlsMcpPortalServer>>(
+      'servers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessAiControlsMcpPortalServer.fromMap,
+        ),
+      ),
+    );
+    zeroTrustAccessAiControlsMcpPortalId = registerOutput<String>(
+      'zeroTrustAccessAiControlsMcpPortalId',
+    );
   }
 }

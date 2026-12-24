@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LaunchTemplateMonitoring {
+class const LaunchTemplateMonitoring({
   /// If `true`, the launched EC2 instance will have detailed monitoring enabled.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [LaunchTemplateMonitoring].
-  /// [enabled] If `true`, the launched EC2 instance will have detailed monitoring enabled.
-  const LaunchTemplateMonitoring({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory LaunchTemplateMonitoring.fromMap(Map<String, dynamic> map) {
-    return LaunchTemplateMonitoring(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum Platform implements pulumi.PulumiEnum<String> {
+enum Platform(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDarwin386("darwin/386"),
   valueDarwinAmd64("darwin/amd64"),
   valueDarwinArm("darwin/arm"),
@@ -30,16 +31,35 @@ enum Platform implements pulumi.PulumiEnum<String> {
   valueWindows386("windows/386"),
   valueWindowsAmd64("windows/amd64");
 
-  const Platform(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Platform fromValue(String value) {
-    for (final item in Platform.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Platform value: $value');
-  }
+  static Platform fromValue(String value) => switch (value) {
+    "darwin/386" => .valueDarwin386,
+    "darwin/amd64" => .valueDarwinAmd64,
+    "darwin/arm" => .valueDarwinArm,
+    "darwin/arm64" => .valueDarwinArm64,
+    "dragonfly/amd64" => .valueDragonflyAmd64,
+    "freebsd/386" => .valueFreebsd386,
+    "freebsd/amd64" => .valueFreebsdAmd64,
+    "freebsd/arm" => .valueFreebsdArm,
+    "linux/386" => .valueLinux386,
+    "linux/amd64" => .valueLinuxAmd64,
+    "linux/arm" => .valueLinuxArm,
+    "linux/arm64" => .valueLinuxArm64,
+    "linux/mips64" => .valueLinuxMips64,
+    "linux/mips64le" => .valueLinuxMips64le,
+    "linux/ppc64le" => .valueLinuxPpc64le,
+    "linux/riscv64" => .valueLinuxRiscv64,
+    "linux/s390x" => .valueLinuxS390x,
+    "netbsd/386" => .valueNetbsd386,
+    "netbsd/amd64" => .valueNetbsdAmd64,
+    "netbsd/arm" => .valueNetbsdArm,
+    "openbsd/386" => .valueOpenbsd386,
+    "openbsd/amd64" => .valueOpenbsdAmd64,
+    "openbsd/arm" => .valueOpenbsdArm,
+    "plan9/386" => .valuePlan9386,
+    "plan9/amd64" => .valuePlan9Amd64,
+    "solaris/amd64" => .valueSolarisAmd64,
+    "windows/386" => .valueWindows386,
+    "windows/amd64" => .valueWindowsAmd64,
+    _ => throw ArgumentError('Unknown Platform value: $value'),
+  };
 }

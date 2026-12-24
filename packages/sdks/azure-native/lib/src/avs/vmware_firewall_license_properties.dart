@@ -1,44 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'label.dart';
 
 /// The properties of a VMware Firewall license
-class VmwareFirewallLicenseProperties {
+class const VmwareFirewallLicenseProperties({
   /// The Broadcom contract number associated with the license.
-  final pulumi.Input<String?>? broadcomContractNumber;
+  final pulumi.Input<String?>? broadcomContractNumber,
+
   /// The Broadcom site ID associated with the license.
-  final pulumi.Input<String?>? broadcomSiteId;
+  final pulumi.Input<String?>? broadcomSiteId,
+
   /// Number of cores included in the license, measured per hour
-  final pulumi.Input<int> cores;
+  required final pulumi.Input<int> cores,
+
   /// UTC datetime when the license expires
-  final pulumi.Input<String> endDate;
+  required final pulumi.Input<String> endDate,
+
   /// The kind of license.
   /// Expected value is 'VmwareFirewall'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Additional labels passed through for license reporting.
-  final pulumi.Input<List<Label>?>? labels;
+  final pulumi.Input<List<Label>?>? labels,
+
   /// License key
-  final pulumi.Input<String?>? licenseKey;
-
-  /// Creates a new [VmwareFirewallLicenseProperties].
-  /// [broadcomContractNumber] The Broadcom contract number associated with the license.
-  /// [broadcomSiteId] The Broadcom site ID associated with the license.
-  /// [cores] Number of cores included in the license, measured per hour
-  /// [endDate] UTC datetime when the license expires
-  /// [kind] The kind of license.
-  /// [labels] Additional labels passed through for license reporting.
-  /// [licenseKey] License key
-  const VmwareFirewallLicenseProperties({
-    this.broadcomContractNumber,
-    this.broadcomSiteId,
-    required this.cores,
-    required this.endDate,
-    required this.kind,
-    this.labels,
-    this.licenseKey,
-  });
-
+  final pulumi.Input<String?>? licenseKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'broadcomContractNumber': ?broadcomContractNumber,
@@ -46,20 +35,42 @@ class VmwareFirewallLicenseProperties {
       'cores': cores,
       'endDate': endDate,
       'kind': kind,
-      'labels': ?pulumi.Input.mapOptionalInputValue<List<Label>, List<Map<String, dynamic>>>(labels, (value) => pulumi.Input.encodeList<Label, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'labels':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Label>,
+            List<Map<String, dynamic>>
+          >(
+            labels,
+            (value) => pulumi.Input.encodeList<Label, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'licenseKey': ?licenseKey,
     };
   }
 
-  factory VmwareFirewallLicenseProperties.fromMap(Map<String, dynamic> map) {
-    return VmwareFirewallLicenseProperties(
-      broadcomContractNumber: (() { final guardedValue = map['broadcomContractNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      broadcomSiteId: (() { final guardedValue = map['broadcomSiteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cores: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cores'])),
-      endDate: pulumi.Input.fromValue(map['endDate'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Label>(guardedValue, (value) => Label.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      licenseKey: (() { final guardedValue = map['licenseKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      broadcomContractNumber: pulumi.decodeOptionalInput(
+        map['broadcomContractNumber'],
+        pulumi.decodeString,
+      ),
+      broadcomSiteId: pulumi.decodeOptionalInput(
+        map['broadcomSiteId'],
+        pulumi.decodeString,
+      ),
+      cores: pulumi.decodeInput(map['cores'], pulumi.decodeInt),
+      endDate: pulumi.decodeInput(map['endDate'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeObjectList(value, Label.fromMap),
+      ),
+      licenseKey: pulumi.decodeOptionalInput(
+        map['licenseKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

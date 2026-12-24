@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingServiceAccount.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_billing_service_account_get_billing_service_account_args_doc}
-class GetBillingServiceAccountArgs {
+class const GetBillingServiceAccountArgs({
   /// ID of the AWS billing service account.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [GetBillingServiceAccountArgs].
-  /// [id] ID of the AWS billing service account.
-  const GetBillingServiceAccountArgs({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory GetBillingServiceAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingServiceAccountArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

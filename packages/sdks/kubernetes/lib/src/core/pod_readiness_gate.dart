@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PodReadinessGate contains the reference to a pod condition
-class PodReadinessGate {
+class const PodReadinessGate({
   /// ConditionType refers to a condition in the pod's condition list with matching type.
-  final pulumi.Input<String> conditionType;
-
-  /// Creates a new [PodReadinessGate].
-  /// [conditionType] ConditionType refers to a condition in the pod's condition list with matching type.
-  const PodReadinessGate({
-    required this.conditionType,
-  });
-
+  required final pulumi.Input<String> conditionType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'conditionType': conditionType,
-    };
+    return <String, dynamic>{'conditionType': conditionType};
   }
 
-  factory PodReadinessGate.fromMap(Map<String, dynamic> map) {
-    return PodReadinessGate(
-      conditionType: pulumi.Input.fromValue(map['conditionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditionType: pulumi.decodeInput(
+        map['conditionType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

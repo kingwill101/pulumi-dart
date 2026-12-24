@@ -1,54 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_box_subaccount_access_settings.dart';
 
 /// Input properties used for looking up and filtering StorageBoxSubaccount resources.
-class StorageBoxSubaccountState {
+class const StorageBoxSubaccountState({
   /// Access settings for the Subaccount.
-  final pulumi.Input<StorageBoxSubaccountAccessSettings?>? accessSettings;
+  final pulumi.Input<StorageBoxSubaccountAccessSettings?>? accessSettings,
+
   /// A description of the Storage Box Subaccount.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Home directory of the Storage Box Subaccount. The directory will be created if it doesn't exist yet. Must not include a leading slash (`/`).
-  final pulumi.Input<String?>? homeDirectory;
+  final pulumi.Input<String?>? homeDirectory,
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Name of the Storage Box Subaccount.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Password of the Storage Box. For more details, see the [Storage Boxes password policy](https://docs.hetzner.cloud/reference/hetzner#storage-boxes-password-policy).
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// FQDN of the Storage Box Subaccount.
-  final pulumi.Input<String?>? server;
+  final pulumi.Input<String?>? server,
+
   /// ID of the Storage Box.
-  final pulumi.Input<int?>? storageBoxId;
+  final pulumi.Input<int?>? storageBoxId,
+
   /// Username of the Storage Box Subaccount.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [StorageBoxSubaccountState].
-  /// [accessSettings] Access settings for the Subaccount.
-  /// [description] A description of the Storage Box Subaccount.
-  /// [homeDirectory] Home directory of the Storage Box Subaccount. The directory will be created if it doesn't exist yet. Must not include a leading slash (`/`).
-  /// [labels] User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
-  /// [name] Name of the Storage Box Subaccount.
-  /// [password] Password of the Storage Box. For more details, see the [Storage Boxes password policy](https://docs.hetzner.cloud/reference/hetzner#storage-boxes-password-policy).
-  /// [server] FQDN of the Storage Box Subaccount.
-  /// [storageBoxId] ID of the Storage Box.
-  /// [username] Username of the Storage Box Subaccount.
-  const StorageBoxSubaccountState({
-    this.accessSettings,
-    this.description,
-    this.homeDirectory,
-    this.labels,
-    this.name,
-    this.password,
-    this.server,
-    this.storageBoxId,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessSettings': ?pulumi.Input.mapOptionalInputValue<StorageBoxSubaccountAccessSettings, Map<String, dynamic>>(accessSettings, (value) => value.toMap()),
+      'accessSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            StorageBoxSubaccountAccessSettings,
+            Map<String, dynamic>
+          >(accessSettings, (value) => value.toMap()),
       'description': ?description,
       'homeDirectory': ?homeDirectory,
       'labels': ?labels,
@@ -60,17 +51,38 @@ class StorageBoxSubaccountState {
     };
   }
 
-  factory StorageBoxSubaccountState.fromMap(Map<String, dynamic> map) {
-    return StorageBoxSubaccountState(
-      accessSettings: (() { final guardedValue = map['accessSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StorageBoxSubaccountAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      homeDirectory: (() { final guardedValue = map['homeDirectory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      server: (() { final guardedValue = map['server']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageBoxId: (() { final guardedValue = map['storageBoxId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessSettings: pulumi.decodeOptionalObjectInput(
+        map['accessSettings'],
+        StorageBoxSubaccountAccessSettings.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      homeDirectory: pulumi.decodeOptionalInput(
+        map['homeDirectory'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      server: pulumi.decodeOptionalInput(map['server'], pulumi.decodeString),
+      storageBoxId: pulumi.decodeOptionalInput(
+        map['storageBoxId'],
+        pulumi.decodeInt,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

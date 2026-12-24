@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The github scope connector's environment data
-class GithubScopeEnvironmentDataResponse {
+class const GithubScopeEnvironmentDataResponse({
   /// The type of the environment data.
   /// Expected value is 'GithubScope'.
-  final pulumi.Input<String> environmentType;
-
-  /// Creates a new [GithubScopeEnvironmentDataResponse].
-  /// [environmentType] The type of the environment data.
-  const GithubScopeEnvironmentDataResponse({
-    required this.environmentType,
-  });
-
+  required final pulumi.Input<String> environmentType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'environmentType': environmentType,
-    };
+    return <String, dynamic>{'environmentType': environmentType};
   }
 
-  factory GithubScopeEnvironmentDataResponse.fromMap(Map<String, dynamic> map) {
-    return GithubScopeEnvironmentDataResponse(
-      environmentType: pulumi.Input.fromValue(map['environmentType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentType: pulumi.decodeInput(
+        map['environmentType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

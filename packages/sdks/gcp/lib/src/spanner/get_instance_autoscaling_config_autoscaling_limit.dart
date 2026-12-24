@@ -2,33 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceAutoscalingConfigAutoscalingLimit {
+class const GetInstanceAutoscalingConfigAutoscalingLimit({
   /// Specifies maximum number of nodes allocated to the instance. If set, this number
   /// should be greater than or equal to min_nodes.
-  final pulumi.Input<int> maxNodes;
+  required final pulumi.Input<int> maxNodes,
+
   /// Specifies maximum number of processing units allocated to the instance.
   /// If set, this number should be multiples of 1000 and be greater than or equal to
   /// min_processing_units.
-  final pulumi.Input<int> maxProcessingUnits;
+  required final pulumi.Input<int> maxProcessingUnits,
+
   /// Specifies number of nodes allocated to the instance. If set, this number
   /// should be greater than or equal to 1.
-  final pulumi.Input<int> minNodes;
+  required final pulumi.Input<int> minNodes,
+
   /// Specifies minimum number of processing units allocated to the instance.
   /// If set, this number should be multiples of 1000.
-  final pulumi.Input<int> minProcessingUnits;
-
-  /// Creates a new [GetInstanceAutoscalingConfigAutoscalingLimit].
-  /// [maxNodes] Specifies maximum number of nodes allocated to the instance. If set, this number
-  /// [maxProcessingUnits] Specifies maximum number of processing units allocated to the instance.
-  /// [minNodes] Specifies number of nodes allocated to the instance. If set, this number
-  /// [minProcessingUnits] Specifies minimum number of processing units allocated to the instance.
-  const GetInstanceAutoscalingConfigAutoscalingLimit({
-    required this.maxNodes,
-    required this.maxProcessingUnits,
-    required this.minNodes,
-    required this.minProcessingUnits,
-  });
-
+  required final pulumi.Input<int> minProcessingUnits,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxNodes': maxNodes,
@@ -38,12 +29,18 @@ class GetInstanceAutoscalingConfigAutoscalingLimit {
     };
   }
 
-  factory GetInstanceAutoscalingConfigAutoscalingLimit.fromMap(Map<String, dynamic> map) {
-    return GetInstanceAutoscalingConfigAutoscalingLimit(
-      maxNodes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxNodes'])),
-      maxProcessingUnits: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxProcessingUnits'])),
-      minNodes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minNodes'])),
-      minProcessingUnits: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minProcessingUnits'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxNodes: pulumi.decodeInput(map['maxNodes'], pulumi.decodeInt),
+      maxProcessingUnits: pulumi.decodeInput(
+        map['maxProcessingUnits'],
+        pulumi.decodeInt,
+      ),
+      minNodes: pulumi.decodeInput(map['minNodes'], pulumi.decodeInt),
+      minProcessingUnits: pulumi.decodeInput(
+        map['minProcessingUnits'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -6,35 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAndroidApp.
 /// {@endtemplate}
 /// {@macro pulumi_firebase_get_android_app_get_android_app_args_doc}
-class GetAndroidAppArgs {
+class const GetAndroidAppArgs({
   /// The appId of name of the Firebase androidApp.
   ///
   ///
   /// - - -
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAndroidAppArgs].
-  /// [appId] The appId of name of the Firebase androidApp.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetAndroidAppArgs({
-    required this.appId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appId': appId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'appId': appId, 'project': ?project};
   }
 
-  factory GetAndroidAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetAndroidAppArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

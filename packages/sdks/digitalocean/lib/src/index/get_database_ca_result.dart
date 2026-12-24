@@ -1,24 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatabaseCa.
-class GetDatabaseCaResult {
+class const GetDatabaseCaResult({
   /// The CA certificate used to secure database connections decoded to a string.
-  final String? certificate;
-  final String? clusterId;
+  final String? certificate,
+  final String? clusterId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-
-  /// Creates a new [GetDatabaseCaResult].
-  /// [certificate] The CA certificate used to secure database connections decoded to a string.
-  /// [clusterId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  const GetDatabaseCaResult({
-    this.certificate,
-    this.clusterId,
-    this.id,
-  });
-
+  final String? id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificate': ?certificate,
@@ -27,11 +19,14 @@ class GetDatabaseCaResult {
     };
   }
 
-  factory GetDatabaseCaResult.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseCaResult(
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificate: pulumi.decodeOptional(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      clusterId: pulumi.decodeOptional(map['clusterId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
     );
   }
 }

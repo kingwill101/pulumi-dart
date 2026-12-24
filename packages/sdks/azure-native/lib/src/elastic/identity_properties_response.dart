@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity properties.
-class IdentityPropertiesResponse {
+class const IdentityPropertiesResponse({
   /// The identity ID.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The tenant ID of resource.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// Managed identity type.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [IdentityPropertiesResponse].
-  /// [principalId] The identity ID.
-  /// [tenantId] The tenant ID of resource.
-  /// [type] Managed identity type.
-  const IdentityPropertiesResponse({
-    required this.principalId,
-    required this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -29,11 +21,11 @@ class IdentityPropertiesResponse {
     };
   }
 
-  factory IdentityPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return IdentityPropertiesResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

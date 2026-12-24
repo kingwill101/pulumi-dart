@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An operator to apply the subject with.
-enum ConditionOp implements pulumi.PulumiEnum<String> {
+enum ConditionOp(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   noOp("NO_OP"),
   equals("EQUALS"),
   notEquals("NOT_EQUALS"),
@@ -9,16 +10,13 @@ enum ConditionOp implements pulumi.PulumiEnum<String> {
   notIn("NOT_IN"),
   discharged("DISCHARGED");
 
-  const ConditionOp(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConditionOp fromValue(String value) {
-    for (final item in ConditionOp.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConditionOp value: $value');
-  }
+  static ConditionOp fromValue(String value) => switch (value) {
+    "NO_OP" => .noOp,
+    "EQUALS" => .equals,
+    "NOT_EQUALS" => .notEquals,
+    "IN" => .in_,
+    "NOT_IN" => .notIn,
+    "DISCHARGED" => .discharged,
+    _ => throw ArgumentError('Unknown ConditionOp value: $value'),
+  };
 }

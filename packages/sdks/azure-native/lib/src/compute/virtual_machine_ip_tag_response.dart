@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains the IP tag associated with the public IP address.
-class VirtualMachineIpTagResponse {
+class const VirtualMachineIpTagResponse({
   /// IP tag type. Example: FirstPartyUsage.
-  final pulumi.Input<String?>? ipTagType;
+  final pulumi.Input<String?>? ipTagType,
+
   /// IP tag associated with the public IP. Example: SQL, Storage etc.
-  final pulumi.Input<String?>? tag;
-
-  /// Creates a new [VirtualMachineIpTagResponse].
-  /// [ipTagType] IP tag type. Example: FirstPartyUsage.
-  /// [tag] IP tag associated with the public IP. Example: SQL, Storage etc.
-  const VirtualMachineIpTagResponse({
-    this.ipTagType,
-    this.tag,
-  });
-
+  final pulumi.Input<String?>? tag,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipTagType': ?ipTagType,
-      'tag': ?tag,
-    };
+    return <String, dynamic>{'ipTagType': ?ipTagType, 'tag': ?tag};
   }
 
-  factory VirtualMachineIpTagResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineIpTagResponse(
-      ipTagType: (() { final guardedValue = map['ipTagType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipTagType: pulumi.decodeOptionalInput(
+        map['ipTagType'],
+        pulumi.decodeString,
+      ),
+      tag: pulumi.decodeOptionalInput(map['tag'], pulumi.decodeString),
     );
   }
 }

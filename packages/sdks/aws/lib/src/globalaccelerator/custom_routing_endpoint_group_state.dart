@@ -1,53 +1,86 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_routing_endpoint_group_destination_configuration.dart';
 import 'custom_routing_endpoint_group_endpoint_configuration.dart';
 
 /// Input properties used for looking up and filtering CustomRoutingEndpointGroup resources.
-class CustomRoutingEndpointGroupState {
+class const CustomRoutingEndpointGroupState({
   /// ARN of the custom routing endpoint group.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Port ranges and protocols for all endpoints in a custom routing endpoint group to accept client traffic on. See `destinationConfiguration` below.
-  final pulumi.Input<List<CustomRoutingEndpointGroupDestinationConfiguration>?>? destinationConfigurations;
+  final pulumi.Input<List<CustomRoutingEndpointGroupDestinationConfiguration>?>?
+  destinationConfigurations,
+
   /// Endpoint objects. See `endpointConfiguration` below.
-  final pulumi.Input<List<CustomRoutingEndpointGroupEndpointConfiguration>?>? endpointConfigurations;
+  final pulumi.Input<List<CustomRoutingEndpointGroupEndpointConfiguration>?>?
+  endpointConfigurations,
+
   /// AWS Region where the custom routing endpoint group is located.
-  final pulumi.Input<String?>? endpointGroupRegion;
+  final pulumi.Input<String?>? endpointGroupRegion,
+
   /// ARN of the custom routing listener.
-  final pulumi.Input<String?>? listenerArn;
-
-  /// Creates a new [CustomRoutingEndpointGroupState].
-  /// [arn] ARN of the custom routing endpoint group.
-  /// [destinationConfigurations] Port ranges and protocols for all endpoints in a custom routing endpoint group to accept client traffic on. See `destinationConfiguration` below.
-  /// [endpointConfigurations] Endpoint objects. See `endpointConfiguration` below.
-  /// [endpointGroupRegion] AWS Region where the custom routing endpoint group is located.
-  /// [listenerArn] ARN of the custom routing listener.
-  const CustomRoutingEndpointGroupState({
-    this.arn,
-    this.destinationConfigurations,
-    this.endpointConfigurations,
-    this.endpointGroupRegion,
-    this.listenerArn,
-  });
-
+  final pulumi.Input<String?>? listenerArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
-      'destinationConfigurations': ?pulumi.Input.mapOptionalInputValue<List<CustomRoutingEndpointGroupDestinationConfiguration>, List<Map<String, dynamic>>>(destinationConfigurations, (value) => pulumi.Input.encodeList<CustomRoutingEndpointGroupDestinationConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'endpointConfigurations': ?pulumi.Input.mapOptionalInputValue<List<CustomRoutingEndpointGroupEndpointConfiguration>, List<Map<String, dynamic>>>(endpointConfigurations, (value) => pulumi.Input.encodeList<CustomRoutingEndpointGroupEndpointConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'destinationConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CustomRoutingEndpointGroupDestinationConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            destinationConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomRoutingEndpointGroupDestinationConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'endpointConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CustomRoutingEndpointGroupEndpointConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            endpointConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomRoutingEndpointGroupEndpointConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'endpointGroupRegion': ?endpointGroupRegion,
       'listenerArn': ?listenerArn,
     };
   }
 
-  factory CustomRoutingEndpointGroupState.fromMap(Map<String, dynamic> map) {
-    return CustomRoutingEndpointGroupState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationConfigurations: (() { final guardedValue = map['destinationConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CustomRoutingEndpointGroupDestinationConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupDestinationConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      endpointConfigurations: (() { final guardedValue = map['endpointConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CustomRoutingEndpointGroupEndpointConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      endpointGroupRegion: (() { final guardedValue = map['endpointGroupRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      listenerArn: (() { final guardedValue = map['listenerArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      destinationConfigurations: pulumi.decodeOptionalInput(
+        map['destinationConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingEndpointGroupDestinationConfiguration.fromMap,
+        ),
+      ),
+      endpointConfigurations: pulumi.decodeOptionalInput(
+        map['endpointConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingEndpointGroupEndpointConfiguration.fromMap,
+        ),
+      ),
+      endpointGroupRegion: pulumi.decodeOptionalInput(
+        map['endpointGroupRegion'],
+        pulumi.decodeString,
+      ),
+      listenerArn: pulumi.decodeOptionalInput(
+        map['listenerArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod {
+class const GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod({
   /// Defines grace period for the imagefs.available soft eviction threshold
-  final pulumi.Input<String> imagefsAvailable;
+  required final pulumi.Input<String> imagefsAvailable,
+
   /// Defines grace period for the imagefs.inodesFree soft eviction threshold.
-  final pulumi.Input<String> imagefsInodesFree;
+  required final pulumi.Input<String> imagefsInodesFree,
+
   /// Defines grace period for the memory.available soft eviction threshold.
-  final pulumi.Input<String> memoryAvailable;
+  required final pulumi.Input<String> memoryAvailable,
+
   /// Defines grace period for the nodefs.available soft eviction threshold.
-  final pulumi.Input<String> nodefsAvailable;
+  required final pulumi.Input<String> nodefsAvailable,
+
   /// Defines grace period for the nodefs.inodesFree soft eviction threshold.
-  final pulumi.Input<String> nodefsInodesFree;
+  required final pulumi.Input<String> nodefsInodesFree,
+
   /// Defines grace period for the pid.available soft eviction threshold.
-  final pulumi.Input<String> pidAvailable;
-
-  /// Creates a new [GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod].
-  /// [imagefsAvailable] Defines grace period for the imagefs.available soft eviction threshold
-  /// [imagefsInodesFree] Defines grace period for the imagefs.inodesFree soft eviction threshold.
-  /// [memoryAvailable] Defines grace period for the memory.available soft eviction threshold.
-  /// [nodefsAvailable] Defines grace period for the nodefs.available soft eviction threshold.
-  /// [nodefsInodesFree] Defines grace period for the nodefs.inodesFree soft eviction threshold.
-  /// [pidAvailable] Defines grace period for the pid.available soft eviction threshold.
-  const GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod({
-    required this.imagefsAvailable,
-    required this.imagefsInodesFree,
-    required this.memoryAvailable,
-    required this.nodefsAvailable,
-    required this.nodefsInodesFree,
-    required this.pidAvailable,
-  });
-
+  required final pulumi.Input<String> pidAvailable,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imagefsAvailable': imagefsAvailable,
@@ -43,14 +32,32 @@ class GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod {
     };
   }
 
-  factory GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigKubeletConfigEvictionSoftGracePeriod(
-      imagefsAvailable: pulumi.Input.fromValue(map['imagefsAvailable'] as String),
-      imagefsInodesFree: pulumi.Input.fromValue(map['imagefsInodesFree'] as String),
-      memoryAvailable: pulumi.Input.fromValue(map['memoryAvailable'] as String),
-      nodefsAvailable: pulumi.Input.fromValue(map['nodefsAvailable'] as String),
-      nodefsInodesFree: pulumi.Input.fromValue(map['nodefsInodesFree'] as String),
-      pidAvailable: pulumi.Input.fromValue(map['pidAvailable'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imagefsAvailable: pulumi.decodeInput(
+        map['imagefsAvailable'],
+        pulumi.decodeString,
+      ),
+      imagefsInodesFree: pulumi.decodeInput(
+        map['imagefsInodesFree'],
+        pulumi.decodeString,
+      ),
+      memoryAvailable: pulumi.decodeInput(
+        map['memoryAvailable'],
+        pulumi.decodeString,
+      ),
+      nodefsAvailable: pulumi.decodeInput(
+        map['nodefsAvailable'],
+        pulumi.decodeString,
+      ),
+      nodefsInodesFree: pulumi.decodeInput(
+        map['nodefsInodesFree'],
+        pulumi.decodeString,
+      ),
+      pidAvailable: pulumi.decodeInput(
+        map['pidAvailable'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

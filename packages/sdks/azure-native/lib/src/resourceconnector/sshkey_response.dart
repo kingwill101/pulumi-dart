@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Appliance SSHKey definition.
-class SSHKeyResponse {
+class const SSHKeyResponse({
   /// User Private Key.
-  final pulumi.Input<String?>? privateKey;
+  final pulumi.Input<String?>? privateKey,
+
   /// User Public Key.
-  final pulumi.Input<String?>? publicKey;
-
-  /// Creates a new [SSHKeyResponse].
-  /// [privateKey] User Private Key.
-  /// [publicKey] User Public Key.
-  const SSHKeyResponse({
-    this.privateKey,
-    this.publicKey,
-  });
-
+  final pulumi.Input<String?>? publicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateKey': ?privateKey,
@@ -24,10 +17,16 @@ class SSHKeyResponse {
     };
   }
 
-  factory SSHKeyResponse.fromMap(Map<String, dynamic> map) {
-    return SSHKeyResponse(
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        pulumi.decodeString,
+      ),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

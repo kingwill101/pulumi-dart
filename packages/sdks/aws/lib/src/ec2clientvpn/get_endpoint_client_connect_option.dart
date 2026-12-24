@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointClientConnectOption {
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> lambdaFunctionArn;
-
-  /// Creates a new [GetEndpointClientConnectOption].
-  /// [enabled] Required.
-  /// [lambdaFunctionArn] Required.
-  const GetEndpointClientConnectOption({
-    required this.enabled,
-    required this.lambdaFunctionArn,
-  });
-
+class const GetEndpointClientConnectOption({
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> lambdaFunctionArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -21,10 +13,13 @@ class GetEndpointClientConnectOption {
     };
   }
 
-  factory GetEndpointClientConnectOption.fromMap(Map<String, dynamic> map) {
-    return GetEndpointClientConnectOption(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      lambdaFunctionArn: pulumi.Input.fromValue(map['lambdaFunctionArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      lambdaFunctionArn: pulumi.decodeInput(
+        map['lambdaFunctionArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

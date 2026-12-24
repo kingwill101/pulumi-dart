@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationEmbeddingModelConfigurationBedrockEmbeddingModelConfigurationAudioSegmentationConfiguration {
+class const AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationEmbeddingModelConfigurationBedrockEmbeddingModelConfigurationAudioSegmentationConfiguration({
   /// Duration in seconds for each audio or video segment.
-  final pulumi.Input<int> fixedLengthDuration;
-
-  /// Creates a new [AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationEmbeddingModelConfigurationBedrockEmbeddingModelConfigurationAudioSegmentationConfiguration].
-  /// [fixedLengthDuration] Duration in seconds for each audio or video segment.
-  const AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationEmbeddingModelConfigurationBedrockEmbeddingModelConfigurationAudioSegmentationConfiguration({
-    required this.fixedLengthDuration,
-  });
-
+  required final pulumi.Input<int> fixedLengthDuration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fixedLengthDuration': fixedLengthDuration,
-    };
+    return <String, dynamic>{'fixedLengthDuration': fixedLengthDuration};
   }
 
-  factory AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationEmbeddingModelConfigurationBedrockEmbeddingModelConfigurationAudioSegmentationConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationEmbeddingModelConfigurationBedrockEmbeddingModelConfigurationAudioSegmentationConfiguration(
-      fixedLengthDuration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fixedLengthDuration'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fixedLengthDuration: pulumi.decodeInput(
+        map['fixedLengthDuration'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

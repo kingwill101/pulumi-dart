@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PosturePolicySetPolicyConstraintSecurityHealthAnalyticsCustomModuleConfigResourceSelector {
+class const PosturePolicySetPolicyConstraintSecurityHealthAnalyticsCustomModuleConfigResourceSelector({
   /// The resource types to run the detector on.
-  final pulumi.Input<List<String>> resourceTypes;
-
-  /// Creates a new [PosturePolicySetPolicyConstraintSecurityHealthAnalyticsCustomModuleConfigResourceSelector].
-  /// [resourceTypes] The resource types to run the detector on.
-  const PosturePolicySetPolicyConstraintSecurityHealthAnalyticsCustomModuleConfigResourceSelector({
-    required this.resourceTypes,
-  });
-
+  required final pulumi.Input<List<String>> resourceTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceTypes': resourceTypes,
-    };
+    return <String, dynamic>{'resourceTypes': resourceTypes};
   }
 
-  factory PosturePolicySetPolicyConstraintSecurityHealthAnalyticsCustomModuleConfigResourceSelector.fromMap(Map<String, dynamic> map) {
-    return PosturePolicySetPolicyConstraintSecurityHealthAnalyticsCustomModuleConfigResourceSelector(
-      resourceTypes: pulumi.Input.fromValue((map['resourceTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceTypes: pulumi.decodeInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

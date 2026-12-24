@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL IaaS Agent least privilege mode.
-enum LeastPrivilegeMode implements pulumi.PulumiEnum<String> {
+enum LeastPrivilegeMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   notSet("NotSet");
 
-  const LeastPrivilegeMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LeastPrivilegeMode fromValue(String value) {
-    for (final item in LeastPrivilegeMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LeastPrivilegeMode value: $value');
-  }
+  static LeastPrivilegeMode fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "NotSet" => .notSet,
+    _ => throw ArgumentError('Unknown LeastPrivilegeMode value: $value'),
+  };
 }

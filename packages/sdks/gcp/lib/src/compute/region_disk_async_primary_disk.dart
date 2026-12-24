@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionDiskAsyncPrimaryDisk {
+class const RegionDiskAsyncPrimaryDisk({
   /// Primary disk for asynchronous disk replication.
-  final pulumi.Input<String> disk;
-
-  /// Creates a new [RegionDiskAsyncPrimaryDisk].
-  /// [disk] Primary disk for asynchronous disk replication.
-  const RegionDiskAsyncPrimaryDisk({
-    required this.disk,
-  });
-
+  required final pulumi.Input<String> disk,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disk': disk,
-    };
+    return <String, dynamic>{'disk': disk};
   }
 
-  factory RegionDiskAsyncPrimaryDisk.fromMap(Map<String, dynamic> map) {
-    return RegionDiskAsyncPrimaryDisk(
-      disk: pulumi.Input.fromValue(map['disk'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(disk: pulumi.decodeInput(map['disk'], pulumi.decodeString));
   }
 }

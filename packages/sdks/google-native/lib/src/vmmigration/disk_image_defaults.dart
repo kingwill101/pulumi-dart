@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains details about the image source used to create the disk.
-class DiskImageDefaults {
+class const DiskImageDefaults({
   /// The Image resource used when creating the disk.
-  final pulumi.Input<String> sourceImage;
-
-  /// Creates a new [DiskImageDefaults].
-  /// [sourceImage] The Image resource used when creating the disk.
-  const DiskImageDefaults({
-    required this.sourceImage,
-  });
-
+  required final pulumi.Input<String> sourceImage,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceImage': sourceImage,
-    };
+    return <String, dynamic>{'sourceImage': sourceImage};
   }
 
-  factory DiskImageDefaults.fromMap(Map<String, dynamic> map) {
-    return DiskImageDefaults(
-      sourceImage: pulumi.Input.fromValue(map['sourceImage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceImage: pulumi.decodeInput(map['sourceImage'], pulumi.decodeString),
     );
   }
 }

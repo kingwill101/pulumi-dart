@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleResourceTag {
+class const RuleResourceTag({
   /// Tag key.
   ///
   /// The following argument is optional:
-  final pulumi.Input<String> resourceTagKey;
+  required final pulumi.Input<String> resourceTagKey,
+
   /// Tag value.
-  final pulumi.Input<String?>? resourceTagValue;
-
-  /// Creates a new [RuleResourceTag].
-  /// [resourceTagKey] Tag key.
-  /// [resourceTagValue] Tag value.
-  const RuleResourceTag({
-    required this.resourceTagKey,
-    this.resourceTagValue,
-  });
-
+  final pulumi.Input<String?>? resourceTagValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceTagKey': resourceTagKey,
@@ -25,10 +18,16 @@ class RuleResourceTag {
     };
   }
 
-  factory RuleResourceTag.fromMap(Map<String, dynamic> map) {
-    return RuleResourceTag(
-      resourceTagKey: pulumi.Input.fromValue(map['resourceTagKey'] as String),
-      resourceTagValue: (() { final guardedValue = map['resourceTagValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceTagKey: pulumi.decodeInput(
+        map['resourceTagKey'],
+        pulumi.decodeString,
+      ),
+      resourceTagValue: pulumi.decodeOptionalInput(
+        map['resourceTagValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

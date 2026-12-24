@@ -1,34 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAccessPackage.
-class GetAccessPackageResult {
-  final String? catalogId;
+class const GetAccessPackageResult({
+  final String? catalogId,
+
   /// The description of the access package.
-  final String? description;
-  final String? displayName;
+  final String? description,
+  final String? displayName,
+
   /// Whether the access package is hidden from the requestor.
-  final bool? hidden;
+  final bool? hidden,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? objectId;
-
-  /// Creates a new [GetAccessPackageResult].
-  /// [catalogId] Optional.
-  /// [description] The description of the access package.
-  /// [displayName] Optional.
-  /// [hidden] Whether the access package is hidden from the requestor.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [objectId] Optional.
-  const GetAccessPackageResult({
-    this.catalogId,
-    this.description,
-    this.displayName,
-    this.hidden,
-    this.id,
-    this.objectId,
-  });
-
+  final String? id,
+  final String? objectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -40,14 +28,20 @@ class GetAccessPackageResult {
     };
   }
 
-  factory GetAccessPackageResult.fromMap(Map<String, dynamic> map) {
-    return GetAccessPackageResult(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hidden: (() { final guardedValue = map['hidden']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptional(map['catalogId'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      hidden: pulumi.decodeOptional(map['hidden'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      objectId: pulumi.decodeOptional(map['objectId'], pulumi.decodeString),
     );
   }
 }

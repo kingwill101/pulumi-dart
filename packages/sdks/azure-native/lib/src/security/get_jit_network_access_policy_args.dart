@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJitNetworkAccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_jit_network_access_policy_args_doc}
-class GetJitNetworkAccessPolicyArgs {
+class const GetJitNetworkAccessPolicyArgs({
   /// The location where ASC stores the data of the subscription. can be retrieved from Get locations
-  final pulumi.Input<String> ascLocation;
+  required final pulumi.Input<String> ascLocation,
+
   /// Name of a Just-in-Time access configuration policy.
-  final pulumi.Input<String> jitNetworkAccessPolicyName;
+  required final pulumi.Input<String> jitNetworkAccessPolicyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetJitNetworkAccessPolicyArgs].
-  /// [ascLocation] The location where ASC stores the data of the subscription. can be retrieved from Get locations
-  /// [jitNetworkAccessPolicyName] Name of a Just-in-Time access configuration policy.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetJitNetworkAccessPolicyArgs({
-    required this.ascLocation,
-    required this.jitNetworkAccessPolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ascLocation': ascLocation,
@@ -32,11 +24,17 @@ class GetJitNetworkAccessPolicyArgs {
     };
   }
 
-  factory GetJitNetworkAccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetJitNetworkAccessPolicyArgs(
-      ascLocation: pulumi.Input.fromValue(map['ascLocation'] as String),
-      jitNetworkAccessPolicyName: pulumi.Input.fromValue(map['jitNetworkAccessPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ascLocation: pulumi.decodeInput(map['ascLocation'], pulumi.decodeString),
+      jitNetworkAccessPolicyName: pulumi.decodeInput(
+        map['jitNetworkAccessPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

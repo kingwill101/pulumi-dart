@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessGroupIsDefaultAuthMethod {
+class const GetZeroTrustAccessGroupIsDefaultAuthMethod({
   /// The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
-  final pulumi.Input<String> authMethod;
-
-  /// Creates a new [GetZeroTrustAccessGroupIsDefaultAuthMethod].
-  /// [authMethod] The type of authentication method https://datatracker.ietf.org/doc/html/rfc8176#section-2.
-  const GetZeroTrustAccessGroupIsDefaultAuthMethod({
-    required this.authMethod,
-  });
-
+  required final pulumi.Input<String> authMethod,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authMethod': authMethod,
-    };
+    return <String, dynamic>{'authMethod': authMethod};
   }
 
-  factory GetZeroTrustAccessGroupIsDefaultAuthMethod.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessGroupIsDefaultAuthMethod(
-      authMethod: pulumi.Input.fromValue(map['authMethod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authMethod: pulumi.decodeInput(map['authMethod'], pulumi.decodeString),
     );
   }
 }

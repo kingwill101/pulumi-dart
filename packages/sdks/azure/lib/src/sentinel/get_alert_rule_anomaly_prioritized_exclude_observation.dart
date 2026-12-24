@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAlertRuleAnomalyPrioritizedExcludeObservation {
+class const GetAlertRuleAnomalyPrioritizedExcludeObservation({
   /// The description of the threshold observation.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The excluded value per `description`.
-  final pulumi.Input<String> exclude;
+  required final pulumi.Input<String> exclude,
+
   /// The guid of this Sentinel Alert Rule Template. Either `displayName` or `name` have to be specified.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The prioritized value per `description`.
-  final pulumi.Input<String> prioritize;
-
-  /// Creates a new [GetAlertRuleAnomalyPrioritizedExcludeObservation].
-  /// [description] The description of the threshold observation.
-  /// [exclude] The excluded value per `description`.
-  /// [name] The guid of this Sentinel Alert Rule Template. Either `displayName` or `name` have to be specified.
-  /// [prioritize] The prioritized value per `description`.
-  const GetAlertRuleAnomalyPrioritizedExcludeObservation({
-    required this.description,
-    required this.exclude,
-    required this.name,
-    required this.prioritize,
-  });
-
+  required final pulumi.Input<String> prioritize,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -33,12 +24,12 @@ class GetAlertRuleAnomalyPrioritizedExcludeObservation {
     };
   }
 
-  factory GetAlertRuleAnomalyPrioritizedExcludeObservation.fromMap(Map<String, dynamic> map) {
-    return GetAlertRuleAnomalyPrioritizedExcludeObservation(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      exclude: pulumi.Input.fromValue(map['exclude'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      prioritize: pulumi.Input.fromValue(map['prioritize'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      exclude: pulumi.decodeInput(map['exclude'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      prioritize: pulumi.decodeInput(map['prioritize'], pulumi.decodeString),
     );
   }
 }

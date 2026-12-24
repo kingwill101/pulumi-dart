@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebPubSubCustomCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_webpubsub_get_web_pub_sub_custom_certificate_args_doc}
-class GetWebPubSubCustomCertificateArgs {
+class const GetWebPubSubCustomCertificateArgs({
   /// Custom certificate name
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetWebPubSubCustomCertificateArgs].
-  /// [certificateName] Custom certificate name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the resource.
-  const GetWebPubSubCustomCertificateArgs({
-    required this.certificateName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -32,11 +24,20 @@ class GetWebPubSubCustomCertificateArgs {
     };
   }
 
-  factory GetWebPubSubCustomCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebPubSubCustomCertificateArgs(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regional_secret_version_args.dart';
 import 'regional_secret_version_customer_managed_encryption.dart';
 import 'regional_secret_version_state.dart';
@@ -1239,9 +1240,12 @@ import 'regional_secret_version_state.dart';
 class RegionalSecretVersion extends pulumi.CustomResource {
   /// The time at which the regional secret version was created.
   late final pulumi.Output<String> createTime;
+
   /// The customer-managed encryption configuration of the regional secret.
   /// Structure is documented below.
-  late final pulumi.Output<List<RegionalSecretVersionCustomerManagedEncryption>> customerManagedEncryptions;
+  late final pulumi.Output<List<RegionalSecretVersionCustomerManagedEncryption>>
+  customerManagedEncryptions;
+
   /// The deletion policy for the secret version. Setting `ABANDON` allows the resource
   /// to be abandoned rather than deleted. Setting `DISABLE` allows the resource to be
   /// disabled rather than deleted.
@@ -1255,22 +1259,30 @@ class RegionalSecretVersion extends pulumi.CustomResource {
   /// * ABANDON
   /// * PREVENT
   late final pulumi.Output<String> deletionPolicy;
+
   /// The time at which the regional secret version was destroyed. Only present if state is DESTROYED.
   late final pulumi.Output<String> destroyTime;
+
   /// The current state of the regional secret version.
   late final pulumi.Output<bool?> enabled;
+
   /// If set to 'true', the secret data is expected to be base64-encoded string and would be sent as is.
   late final pulumi.Output<bool?> isSecretDataBase64;
+
   /// Location of Secret Manager regional secret resource.
   late final pulumi.Output<String> location;
+
   /// The resource name of the regional secret version. Format:
   /// `projects/{{project}}/locations/{{location}}/secrets/{{secret_id}}/versions/{{version}}`
   late final pulumi.Output<String> name;
+
   /// Secret Manager regional secret resource.
   late final pulumi.Output<String> secret;
+
   /// The secret data. Must be no larger than 64KiB.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String?> secretData;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// (Optional, Write-Only)
   /// The secret data. Must be no larger than 64KiB.
@@ -1278,8 +1290,10 @@ class RegionalSecretVersion extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** One of `secretData` or `secretDataWo` can only be set.
   late final pulumi.Output<String?> secretDataWo;
+
   /// Triggers update of `secretDataWo` write-only. Increment this value when an update to `secretDataWo` is needed. For more info see [updating write-only arguments](https://www.terraform.io/docs/providers/google/guides/using_write_only_arguments.html#updating-write-only-arguments)
   late final pulumi.Output<String?> secretDataWoVersion;
+
   /// The version of the Regional Secret.
   late final pulumi.Output<String> version;
 
@@ -1292,14 +1306,24 @@ class RegionalSecretVersion extends pulumi.CustomResource {
     RegionalSecretVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:secretmanager/regionalSecretVersion:RegionalSecretVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['secretData', 'secretDataWo'],
-        ) {
+         'gcp:secretmanager/regionalSecretVersion:RegionalSecretVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['secretData', 'secretDataWo'],
+       ) {
     createTime = registerOutput<String>('createTime');
-    customerManagedEncryptions = registerOutput<List<RegionalSecretVersionCustomerManagedEncryption>>('customerManagedEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionalSecretVersionCustomerManagedEncryption>(guardedValue, (value) => RegionalSecretVersionCustomerManagedEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    customerManagedEncryptions =
+        registerOutput<List<RegionalSecretVersionCustomerManagedEncryption>>(
+          'customerManagedEncryptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionalSecretVersionCustomerManagedEncryption.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     destroyTime = registerOutput<String>('destroyTime');
     enabled = registerOutput<bool?>('enabled');
@@ -1332,13 +1356,23 @@ class RegionalSecretVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:secretmanager/regionalSecretVersion:RegionalSecretVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:secretmanager/regionalSecretVersion:RegionalSecretVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    customerManagedEncryptions = registerOutput<List<RegionalSecretVersionCustomerManagedEncryption>>('customerManagedEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionalSecretVersionCustomerManagedEncryption>(guardedValue, (value) => RegionalSecretVersionCustomerManagedEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    customerManagedEncryptions =
+        registerOutput<List<RegionalSecretVersionCustomerManagedEncryption>>(
+          'customerManagedEncryptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionalSecretVersionCustomerManagedEncryption.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     destroyTime = registerOutput<String>('destroyTime');
     enabled = registerOutput<bool?>('enabled');
@@ -1359,17 +1393,27 @@ class RegionalSecretVersion extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secretData', 'secretDataWo'],
+        additionalSecretOutputs: const ['secretData', 'secretDataWo'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    customerManagedEncryptions = registerOutput<List<RegionalSecretVersionCustomerManagedEncryption>>('customerManagedEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionalSecretVersionCustomerManagedEncryption>(guardedValue, (value) => RegionalSecretVersionCustomerManagedEncryption.fromMap((value as Map).cast<String, dynamic>())); });
+    customerManagedEncryptions =
+        registerOutput<List<RegionalSecretVersionCustomerManagedEncryption>>(
+          'customerManagedEncryptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionalSecretVersionCustomerManagedEncryption.fromMap,
+            ),
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     destroyTime = registerOutput<String>('destroyTime');
     enabled = registerOutput<bool?>('enabled');
     isSecretDataBase64 = registerOutput<bool?>('isSecretDataBase64');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     secret = registerOutput<String>('secret');
     secretData = registerOutput<String?>('secretData', isSecret: true);
     secretDataWo = registerOutput<String?>('secretDataWo', isSecret: true);

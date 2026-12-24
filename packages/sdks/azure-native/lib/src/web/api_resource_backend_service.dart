@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The API backend service
-class ApiResourceBackendService {
+class const ApiResourceBackendService({
   /// The service URL
-  final pulumi.Input<String?>? serviceUrl;
-
-  /// Creates a new [ApiResourceBackendService].
-  /// [serviceUrl] The service URL
-  const ApiResourceBackendService({
-    this.serviceUrl,
-  });
-
+  final pulumi.Input<String?>? serviceUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceUrl': ?serviceUrl,
-    };
+    return <String, dynamic>{'serviceUrl': ?serviceUrl};
   }
 
-  factory ApiResourceBackendService.fromMap(Map<String, dynamic> map) {
-    return ApiResourceBackendService(
-      serviceUrl: (() { final guardedValue = map['serviceUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceUrl: pulumi.decodeOptionalInput(
+        map['serviceUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

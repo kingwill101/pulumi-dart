@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Range used to validate longs and ints.
-class EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRangeResponse {
+class const EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRangeResponse({
   /// The inclusive maximum of the acceptable range.
-  final pulumi.Input<String> max;
+  required final pulumi.Input<String> max,
+
   /// The inclusive minimum of the acceptable range.
-  final pulumi.Input<String> min;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRangeResponse].
-  /// [max] The inclusive maximum of the acceptable range.
-  /// [min] The inclusive minimum of the acceptable range.
-  const EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRangeResponse({
-    required this.max,
-    required this.min,
-  });
-
+  required final pulumi.Input<String> min,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'max': max,
-      'min': min,
-    };
+    return <String, dynamic>{'max': max, 'min': min};
   }
 
-  factory EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRangeResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleIntRangeResponse(
-      max: pulumi.Input.fromValue(map['max'] as String),
-      min: pulumi.Input.fromValue(map['min'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      max: pulumi.decodeInput(map['max'], pulumi.decodeString),
+      min: pulumi.decodeInput(map['min'], pulumi.decodeString),
     );
   }
 }

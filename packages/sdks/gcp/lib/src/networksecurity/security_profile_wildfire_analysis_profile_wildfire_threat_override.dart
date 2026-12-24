@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityProfileWildfireAnalysisProfileWildfireThreatOverride {
+class const SecurityProfileWildfireAnalysisProfileWildfireThreatOverride({
   /// Threat action override.
   /// Possible values are: `WILDFIRE_DEFAULT_ACTION`, `WILDFIRE_ALLOW`.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Vendor-specific ID of a threat to override.
-  final pulumi.Input<String> threatId;
-
-  /// Creates a new [SecurityProfileWildfireAnalysisProfileWildfireThreatOverride].
-  /// [action] Threat action override.
-  /// [threatId] Vendor-specific ID of a threat to override.
-  const SecurityProfileWildfireAnalysisProfileWildfireThreatOverride({
-    required this.action,
-    required this.threatId,
-  });
-
+  required final pulumi.Input<String> threatId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'threatId': threatId,
-    };
+    return <String, dynamic>{'action': action, 'threatId': threatId};
   }
 
-  factory SecurityProfileWildfireAnalysisProfileWildfireThreatOverride.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileWildfireAnalysisProfileWildfireThreatOverride(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      threatId: pulumi.Input.fromValue(map['threatId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      threatId: pulumi.decodeInput(map['threatId'], pulumi.decodeString),
     );
   }
 }

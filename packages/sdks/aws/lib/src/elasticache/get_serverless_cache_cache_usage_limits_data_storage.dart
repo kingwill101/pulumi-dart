@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServerlessCacheCacheUsageLimitsDataStorage {
+class const GetServerlessCacheCacheUsageLimitsDataStorage({
   /// The maximum number of ECPUs the cache can consume per second.
-  final pulumi.Input<int> maximum;
+  required final pulumi.Input<int> maximum,
+
   /// The minimum number of ECPUs the cache can consume per second.
-  final pulumi.Input<int> minimum;
+  required final pulumi.Input<int> minimum,
+
   /// The unit that the storage is measured in.
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [GetServerlessCacheCacheUsageLimitsDataStorage].
-  /// [maximum] The maximum number of ECPUs the cache can consume per second.
-  /// [minimum] The minimum number of ECPUs the cache can consume per second.
-  /// [unit] The unit that the storage is measured in.
-  const GetServerlessCacheCacheUsageLimitsDataStorage({
-    required this.maximum,
-    required this.minimum,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maximum': maximum,
@@ -28,11 +20,11 @@ class GetServerlessCacheCacheUsageLimitsDataStorage {
     };
   }
 
-  factory GetServerlessCacheCacheUsageLimitsDataStorage.fromMap(Map<String, dynamic> map) {
-    return GetServerlessCacheCacheUsageLimitsDataStorage(
-      maximum: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maximum'])),
-      minimum: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minimum'])),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maximum: pulumi.decodeInput(map['maximum'], pulumi.decodeInt),
+      minimum: pulumi.decodeInput(map['minimum'], pulumi.decodeInt),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

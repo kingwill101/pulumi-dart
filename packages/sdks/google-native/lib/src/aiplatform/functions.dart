@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_artifact_aiplatform_v1beta1_args.dart';
 import 'get_artifact_aiplatform_v1beta1_result.dart';
 import 'get_artifact_args.dart';
@@ -178,11 +179,13 @@ pulumi.Output<GetArtifactResult> getArtifactOutput(
   GetArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactResult.fromMap);
 }
 
 /// Gets a BatchPredictionJob
@@ -205,11 +208,13 @@ pulumi.Output<GetBatchPredictionJobResult> getBatchPredictionJobOutput(
   GetBatchPredictionJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getBatchPredictionJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBatchPredictionJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getBatchPredictionJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBatchPredictionJobResult.fromMap);
 }
 
 /// Retrieves a specific Context.
@@ -232,11 +237,13 @@ pulumi.Output<GetContextResult> getContextOutput(
   GetContextArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getContext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContextResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getContext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContextResult.fromMap);
 }
 
 /// Gets a CustomJob.
@@ -259,11 +266,13 @@ pulumi.Output<GetCustomJobResult> getCustomJobOutput(
   GetCustomJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getCustomJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getCustomJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomJobResult.fromMap);
 }
 
 /// Gets a DataLabelingJob.
@@ -286,11 +295,13 @@ pulumi.Output<GetDataLabelingJobResult> getDataLabelingJobOutput(
   GetDataLabelingJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getDataLabelingJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataLabelingJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getDataLabelingJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataLabelingJobResult.fromMap);
 }
 
 /// Gets a Dataset.
@@ -313,11 +324,13 @@ pulumi.Output<GetDatasetResult> getDatasetOutput(
   GetDatasetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetResult.fromMap);
 }
 
 /// Gets a Dataset version.
@@ -340,11 +353,13 @@ pulumi.Output<GetDatasetVersionResult> getDatasetVersionOutput(
   GetDatasetVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getDatasetVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getDatasetVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetVersionResult.fromMap);
 }
 
 /// Get a DeploymentResourcePool.
@@ -367,11 +382,13 @@ pulumi.Output<GetDeploymentResourcePoolResult> getDeploymentResourcePoolOutput(
   GetDeploymentResourcePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getDeploymentResourcePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResourcePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getDeploymentResourcePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResourcePoolResult.fromMap);
 }
 
 /// Gets an Endpoint.
@@ -394,11 +411,13 @@ pulumi.Output<GetEndpointResult> getEndpointOutput(
   GetEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointResult.fromMap);
 }
 
 /// Gets details of a single EntityType.
@@ -421,11 +440,13 @@ pulumi.Output<GetEntityTypeResult> getEntityTypeOutput(
   GetEntityTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityTypeResult.fromMap);
 }
 
 /// Retrieves a specific Execution.
@@ -448,11 +469,13 @@ pulumi.Output<GetExecutionResult> getExecutionOutput(
   GetExecutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionResult.fromMap);
 }
 
 /// Gets a TensorboardExperiment.
@@ -475,11 +498,13 @@ pulumi.Output<GetExperimentResult> getExperimentOutput(
   GetExperimentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getExperiment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getExperiment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentResult.fromMap);
 }
 
 /// Gets details of a single FeatureGroup.
@@ -502,11 +527,13 @@ pulumi.Output<GetFeatureGroupResult> getFeatureGroupOutput(
   GetFeatureGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeatureGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeatureGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureGroupResult.fromMap);
 }
 
 /// Gets details of a single Feature.
@@ -529,11 +556,13 @@ pulumi.Output<GetFeatureGroupFeatureResult> getFeatureGroupFeatureOutput(
   GetFeatureGroupFeatureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeatureGroupFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureGroupFeatureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeatureGroupFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureGroupFeatureResult.fromMap);
 }
 
 /// Gets details of a single FeatureOnlineStore.
@@ -556,11 +585,13 @@ pulumi.Output<GetFeatureOnlineStoreResult> getFeatureOnlineStoreOutput(
   GetFeatureOnlineStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeatureOnlineStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureOnlineStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeatureOnlineStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureOnlineStoreResult.fromMap);
 }
 
 /// Gets details of a single Feature.
@@ -583,11 +614,13 @@ pulumi.Output<GetFeatureStoreFeatureResult> getFeatureStoreFeatureOutput(
   GetFeatureStoreFeatureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeatureStoreFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureStoreFeatureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeatureStoreFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureStoreFeatureResult.fromMap);
 }
 
 /// Gets details of a single FeatureView.
@@ -610,11 +643,13 @@ pulumi.Output<GetFeatureViewResult> getFeatureViewOutput(
   GetFeatureViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeatureView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeatureView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureViewResult.fromMap);
 }
 
 /// Gets details of a single Featurestore.
@@ -637,17 +672,20 @@ pulumi.Output<GetFeaturestoreResult> getFeaturestoreOutput(
   GetFeaturestoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeaturestore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeaturestoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeaturestore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeaturestoreResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1_get_featurestore_entity_type_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFeaturestoreEntityTypeIamPolicyResult> getFeaturestoreEntityTypeIamPolicy(
+Future<GetFeaturestoreEntityTypeIamPolicyResult>
+getFeaturestoreEntityTypeIamPolicy(
   GetFeaturestoreEntityTypeIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -660,15 +698,18 @@ Future<GetFeaturestoreEntityTypeIamPolicyResult> getFeaturestoreEntityTypeIamPol
   return GetFeaturestoreEntityTypeIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetFeaturestoreEntityTypeIamPolicyResult> getFeaturestoreEntityTypeIamPolicyOutput(
+pulumi.Output<GetFeaturestoreEntityTypeIamPolicyResult>
+getFeaturestoreEntityTypeIamPolicyOutput(
   GetFeaturestoreEntityTypeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeaturestoreEntityTypeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeaturestoreEntityTypeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeaturestoreEntityTypeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeaturestoreEntityTypeIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -691,11 +732,13 @@ pulumi.Output<GetFeaturestoreIamPolicyResult> getFeaturestoreIamPolicyOutput(
   GetFeaturestoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getFeaturestoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeaturestoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getFeaturestoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeaturestoreIamPolicyResult.fromMap);
 }
 
 /// Gets a HyperparameterTuningJob
@@ -714,15 +757,18 @@ Future<GetHyperparameterTuningJobResult> getHyperparameterTuningJob(
   return GetHyperparameterTuningJobResult.fromMap(result);
 }
 
-pulumi.Output<GetHyperparameterTuningJobResult> getHyperparameterTuningJobOutput(
+pulumi.Output<GetHyperparameterTuningJobResult>
+getHyperparameterTuningJobOutput(
   GetHyperparameterTuningJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getHyperparameterTuningJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHyperparameterTuningJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getHyperparameterTuningJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHyperparameterTuningJobResult.fromMap);
 }
 
 /// Gets an Index.
@@ -745,11 +791,13 @@ pulumi.Output<GetIndexResult> getIndexOutput(
   GetIndexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexResult.fromMap);
 }
 
 /// Gets an IndexEndpoint.
@@ -772,11 +820,13 @@ pulumi.Output<GetIndexEndpointResult> getIndexEndpointOutput(
   GetIndexEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getIndexEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getIndexEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexEndpointResult.fromMap);
 }
 
 /// Retrieves a specific MetadataSchema.
@@ -799,11 +849,13 @@ pulumi.Output<GetMetadataSchemaResult> getMetadataSchemaOutput(
   GetMetadataSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getMetadataSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetadataSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getMetadataSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetadataSchemaResult.fromMap);
 }
 
 /// Retrieves a specific MetadataStore.
@@ -826,11 +878,13 @@ pulumi.Output<GetMetadataStoreResult> getMetadataStoreOutput(
   GetMetadataStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getMetadataStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetadataStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getMetadataStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetadataStoreResult.fromMap);
 }
 
 /// Gets a ModelDeploymentMonitoringJob.
@@ -849,15 +903,18 @@ Future<GetModelDeploymentMonitoringJobResult> getModelDeploymentMonitoringJob(
   return GetModelDeploymentMonitoringJobResult.fromMap(result);
 }
 
-pulumi.Output<GetModelDeploymentMonitoringJobResult> getModelDeploymentMonitoringJobOutput(
+pulumi.Output<GetModelDeploymentMonitoringJobResult>
+getModelDeploymentMonitoringJobOutput(
   GetModelDeploymentMonitoringJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getModelDeploymentMonitoringJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelDeploymentMonitoringJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getModelDeploymentMonitoringJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelDeploymentMonitoringJobResult.fromMap);
 }
 
 /// Gets a NasJob
@@ -880,11 +937,13 @@ pulumi.Output<GetNasJobResult> getNasJobOutput(
   GetNasJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getNasJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNasJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getNasJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNasJobResult.fromMap);
 }
 
 /// Gets a NotebookRuntimeTemplate.
@@ -903,21 +962,25 @@ Future<GetNotebookRuntimeTemplateResult> getNotebookRuntimeTemplate(
   return GetNotebookRuntimeTemplateResult.fromMap(result);
 }
 
-pulumi.Output<GetNotebookRuntimeTemplateResult> getNotebookRuntimeTemplateOutput(
+pulumi.Output<GetNotebookRuntimeTemplateResult>
+getNotebookRuntimeTemplateOutput(
   GetNotebookRuntimeTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getNotebookRuntimeTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotebookRuntimeTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getNotebookRuntimeTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotebookRuntimeTemplateResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1_get_notebook_runtime_template_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNotebookRuntimeTemplateIamPolicyResult> getNotebookRuntimeTemplateIamPolicy(
+Future<GetNotebookRuntimeTemplateIamPolicyResult>
+getNotebookRuntimeTemplateIamPolicy(
   GetNotebookRuntimeTemplateIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -930,15 +993,18 @@ Future<GetNotebookRuntimeTemplateIamPolicyResult> getNotebookRuntimeTemplateIamP
   return GetNotebookRuntimeTemplateIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetNotebookRuntimeTemplateIamPolicyResult> getNotebookRuntimeTemplateIamPolicyOutput(
+pulumi.Output<GetNotebookRuntimeTemplateIamPolicyResult>
+getNotebookRuntimeTemplateIamPolicyOutput(
   GetNotebookRuntimeTemplateIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getNotebookRuntimeTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotebookRuntimeTemplateIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getNotebookRuntimeTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotebookRuntimeTemplateIamPolicyResult.fromMap);
 }
 
 /// Gets a PipelineJob.
@@ -961,11 +1027,13 @@ pulumi.Output<GetPipelineJobResult> getPipelineJobOutput(
   GetPipelineJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getPipelineJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getPipelineJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineJobResult.fromMap);
 }
 
 /// Gets a TensorboardRun.
@@ -988,11 +1056,13 @@ pulumi.Output<GetRunResult> getRunOutput(
   GetRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRunResult.fromMap);
 }
 
 /// Gets a Schedule.
@@ -1015,11 +1085,13 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
   GetScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleResult.fromMap);
 }
 
 /// Gets a SpecialistPool.
@@ -1042,11 +1114,13 @@ pulumi.Output<GetSpecialistPoolResult> getSpecialistPoolOutput(
   GetSpecialistPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getSpecialistPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpecialistPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getSpecialistPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpecialistPoolResult.fromMap);
 }
 
 /// Gets a Study by name.
@@ -1069,11 +1143,13 @@ pulumi.Output<GetStudyResult> getStudyOutput(
   GetStudyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getStudy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStudyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getStudy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStudyResult.fromMap);
 }
 
 /// Gets a Tensorboard.
@@ -1096,11 +1172,13 @@ pulumi.Output<GetTensorboardResult> getTensorboardOutput(
   GetTensorboardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getTensorboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTensorboardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getTensorboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTensorboardResult.fromMap);
 }
 
 /// Gets a TensorboardTimeSeries.
@@ -1123,11 +1201,13 @@ pulumi.Output<GetTimeSeriesResult> getTimeSeriesOutput(
   GetTimeSeriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getTimeSeries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTimeSeriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getTimeSeries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTimeSeriesResult.fromMap);
 }
 
 /// Gets a TrainingPipeline.
@@ -1150,11 +1230,13 @@ pulumi.Output<GetTrainingPipelineResult> getTrainingPipelineOutput(
   GetTrainingPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getTrainingPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrainingPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getTrainingPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrainingPipelineResult.fromMap);
 }
 
 /// Gets a Trial.
@@ -1177,11 +1259,13 @@ pulumi.Output<GetTrialResult> getTrialOutput(
   GetTrialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1:getTrial',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1:getTrial',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrialResult.fromMap);
 }
 
 /// Retrieves a specific Artifact.
@@ -1200,21 +1284,25 @@ Future<GetArtifactAiplatformV1beta1Result> getArtifactAiplatformV1beta1(
   return GetArtifactAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetArtifactAiplatformV1beta1Result> getArtifactAiplatformV1beta1Output(
+pulumi.Output<GetArtifactAiplatformV1beta1Result>
+getArtifactAiplatformV1beta1Output(
   GetArtifactAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a BatchPredictionJob
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_batch_prediction_job_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBatchPredictionJobAiplatformV1beta1Result> getBatchPredictionJobAiplatformV1beta1(
+Future<GetBatchPredictionJobAiplatformV1beta1Result>
+getBatchPredictionJobAiplatformV1beta1(
   GetBatchPredictionJobAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1227,15 +1315,18 @@ Future<GetBatchPredictionJobAiplatformV1beta1Result> getBatchPredictionJobAiplat
   return GetBatchPredictionJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetBatchPredictionJobAiplatformV1beta1Result> getBatchPredictionJobAiplatformV1beta1Output(
+pulumi.Output<GetBatchPredictionJobAiplatformV1beta1Result>
+getBatchPredictionJobAiplatformV1beta1Output(
   GetBatchPredictionJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getBatchPredictionJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBatchPredictionJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getBatchPredictionJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBatchPredictionJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Retrieves a specific Context.
@@ -1254,15 +1345,18 @@ Future<GetContextAiplatformV1beta1Result> getContextAiplatformV1beta1(
   return GetContextAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetContextAiplatformV1beta1Result> getContextAiplatformV1beta1Output(
+pulumi.Output<GetContextAiplatformV1beta1Result>
+getContextAiplatformV1beta1Output(
   GetContextAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getContext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContextAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getContext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContextAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a CustomJob.
@@ -1281,21 +1375,25 @@ Future<GetCustomJobAiplatformV1beta1Result> getCustomJobAiplatformV1beta1(
   return GetCustomJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetCustomJobAiplatformV1beta1Result> getCustomJobAiplatformV1beta1Output(
+pulumi.Output<GetCustomJobAiplatformV1beta1Result>
+getCustomJobAiplatformV1beta1Output(
   GetCustomJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getCustomJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getCustomJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a DataLabelingJob.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_data_labeling_job_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDataLabelingJobAiplatformV1beta1Result> getDataLabelingJobAiplatformV1beta1(
+Future<GetDataLabelingJobAiplatformV1beta1Result>
+getDataLabelingJobAiplatformV1beta1(
   GetDataLabelingJobAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1308,15 +1406,18 @@ Future<GetDataLabelingJobAiplatformV1beta1Result> getDataLabelingJobAiplatformV1
   return GetDataLabelingJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetDataLabelingJobAiplatformV1beta1Result> getDataLabelingJobAiplatformV1beta1Output(
+pulumi.Output<GetDataLabelingJobAiplatformV1beta1Result>
+getDataLabelingJobAiplatformV1beta1Output(
   GetDataLabelingJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getDataLabelingJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataLabelingJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getDataLabelingJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataLabelingJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a Dataset.
@@ -1335,21 +1436,25 @@ Future<GetDatasetAiplatformV1beta1Result> getDatasetAiplatformV1beta1(
   return GetDatasetAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetDatasetAiplatformV1beta1Result> getDatasetAiplatformV1beta1Output(
+pulumi.Output<GetDatasetAiplatformV1beta1Result>
+getDatasetAiplatformV1beta1Output(
   GetDatasetAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a Dataset version.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_dataset_version_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatasetVersionAiplatformV1beta1Result> getDatasetVersionAiplatformV1beta1(
+Future<GetDatasetVersionAiplatformV1beta1Result>
+getDatasetVersionAiplatformV1beta1(
   GetDatasetVersionAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1362,21 +1467,25 @@ Future<GetDatasetVersionAiplatformV1beta1Result> getDatasetVersionAiplatformV1be
   return GetDatasetVersionAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetDatasetVersionAiplatformV1beta1Result> getDatasetVersionAiplatformV1beta1Output(
+pulumi.Output<GetDatasetVersionAiplatformV1beta1Result>
+getDatasetVersionAiplatformV1beta1Output(
   GetDatasetVersionAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getDatasetVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetVersionAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getDatasetVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetVersionAiplatformV1beta1Result.fromMap);
 }
 
 /// Get a DeploymentResourcePool.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_deployment_resource_pool_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentResourcePoolAiplatformV1beta1Result> getDeploymentResourcePoolAiplatformV1beta1(
+Future<GetDeploymentResourcePoolAiplatformV1beta1Result>
+getDeploymentResourcePoolAiplatformV1beta1(
   GetDeploymentResourcePoolAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1389,15 +1498,18 @@ Future<GetDeploymentResourcePoolAiplatformV1beta1Result> getDeploymentResourcePo
   return GetDeploymentResourcePoolAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentResourcePoolAiplatformV1beta1Result> getDeploymentResourcePoolAiplatformV1beta1Output(
+pulumi.Output<GetDeploymentResourcePoolAiplatformV1beta1Result>
+getDeploymentResourcePoolAiplatformV1beta1Output(
   GetDeploymentResourcePoolAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getDeploymentResourcePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResourcePoolAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getDeploymentResourcePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResourcePoolAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets an Endpoint.
@@ -1416,15 +1528,18 @@ Future<GetEndpointAiplatformV1beta1Result> getEndpointAiplatformV1beta1(
   return GetEndpointAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetEndpointAiplatformV1beta1Result> getEndpointAiplatformV1beta1Output(
+pulumi.Output<GetEndpointAiplatformV1beta1Result>
+getEndpointAiplatformV1beta1Output(
   GetEndpointAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -1447,11 +1562,13 @@ pulumi.Output<GetEndpointIamPolicyResult> getEndpointIamPolicyOutput(
   GetEndpointIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getEndpointIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getEndpointIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single EntityType.
@@ -1470,15 +1587,18 @@ Future<GetEntityTypeAiplatformV1beta1Result> getEntityTypeAiplatformV1beta1(
   return GetEntityTypeAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetEntityTypeAiplatformV1beta1Result> getEntityTypeAiplatformV1beta1Output(
+pulumi.Output<GetEntityTypeAiplatformV1beta1Result>
+getEntityTypeAiplatformV1beta1Output(
   GetEntityTypeAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityTypeAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityTypeAiplatformV1beta1Result.fromMap);
 }
 
 /// Retrieves a specific Execution.
@@ -1497,15 +1617,18 @@ Future<GetExecutionAiplatformV1beta1Result> getExecutionAiplatformV1beta1(
   return GetExecutionAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetExecutionAiplatformV1beta1Result> getExecutionAiplatformV1beta1Output(
+pulumi.Output<GetExecutionAiplatformV1beta1Result>
+getExecutionAiplatformV1beta1Output(
   GetExecutionAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a TensorboardExperiment.
@@ -1524,15 +1647,18 @@ Future<GetExperimentAiplatformV1beta1Result> getExperimentAiplatformV1beta1(
   return GetExperimentAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetExperimentAiplatformV1beta1Result> getExperimentAiplatformV1beta1Output(
+pulumi.Output<GetExperimentAiplatformV1beta1Result>
+getExperimentAiplatformV1beta1Output(
   GetExperimentAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getExperiment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getExperiment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets details of a single FeatureGroup.
@@ -1551,21 +1677,25 @@ Future<GetFeatureGroupAiplatformV1beta1Result> getFeatureGroupAiplatformV1beta1(
   return GetFeatureGroupAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeatureGroupAiplatformV1beta1Result> getFeatureGroupAiplatformV1beta1Output(
+pulumi.Output<GetFeatureGroupAiplatformV1beta1Result>
+getFeatureGroupAiplatformV1beta1Output(
   GetFeatureGroupAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeatureGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureGroupAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeatureGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureGroupAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets details of a single Feature.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_feature_group_feature_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFeatureGroupFeatureAiplatformV1beta1Result> getFeatureGroupFeatureAiplatformV1beta1(
+Future<GetFeatureGroupFeatureAiplatformV1beta1Result>
+getFeatureGroupFeatureAiplatformV1beta1(
   GetFeatureGroupFeatureAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1578,21 +1708,25 @@ Future<GetFeatureGroupFeatureAiplatformV1beta1Result> getFeatureGroupFeatureAipl
   return GetFeatureGroupFeatureAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeatureGroupFeatureAiplatformV1beta1Result> getFeatureGroupFeatureAiplatformV1beta1Output(
+pulumi.Output<GetFeatureGroupFeatureAiplatformV1beta1Result>
+getFeatureGroupFeatureAiplatformV1beta1Output(
   GetFeatureGroupFeatureAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeatureGroupFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureGroupFeatureAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeatureGroupFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureGroupFeatureAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets details of a single FeatureOnlineStore.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_feature_online_store_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFeatureOnlineStoreAiplatformV1beta1Result> getFeatureOnlineStoreAiplatformV1beta1(
+Future<GetFeatureOnlineStoreAiplatformV1beta1Result>
+getFeatureOnlineStoreAiplatformV1beta1(
   GetFeatureOnlineStoreAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1605,21 +1739,25 @@ Future<GetFeatureOnlineStoreAiplatformV1beta1Result> getFeatureOnlineStoreAiplat
   return GetFeatureOnlineStoreAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeatureOnlineStoreAiplatformV1beta1Result> getFeatureOnlineStoreAiplatformV1beta1Output(
+pulumi.Output<GetFeatureOnlineStoreAiplatformV1beta1Result>
+getFeatureOnlineStoreAiplatformV1beta1Output(
   GetFeatureOnlineStoreAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeatureOnlineStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureOnlineStoreAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeatureOnlineStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureOnlineStoreAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets details of a single Feature.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_feature_store_feature_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFeatureStoreFeatureAiplatformV1beta1Result> getFeatureStoreFeatureAiplatformV1beta1(
+Future<GetFeatureStoreFeatureAiplatformV1beta1Result>
+getFeatureStoreFeatureAiplatformV1beta1(
   GetFeatureStoreFeatureAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1632,15 +1770,18 @@ Future<GetFeatureStoreFeatureAiplatformV1beta1Result> getFeatureStoreFeatureAipl
   return GetFeatureStoreFeatureAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeatureStoreFeatureAiplatformV1beta1Result> getFeatureStoreFeatureAiplatformV1beta1Output(
+pulumi.Output<GetFeatureStoreFeatureAiplatformV1beta1Result>
+getFeatureStoreFeatureAiplatformV1beta1Output(
   GetFeatureStoreFeatureAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeatureStoreFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureStoreFeatureAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeatureStoreFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureStoreFeatureAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets details of a single FeatureView.
@@ -1659,15 +1800,18 @@ Future<GetFeatureViewAiplatformV1beta1Result> getFeatureViewAiplatformV1beta1(
   return GetFeatureViewAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeatureViewAiplatformV1beta1Result> getFeatureViewAiplatformV1beta1Output(
+pulumi.Output<GetFeatureViewAiplatformV1beta1Result>
+getFeatureViewAiplatformV1beta1Output(
   GetFeatureViewAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeatureView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeatureViewAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeatureView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeatureViewAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets details of a single Featurestore.
@@ -1686,21 +1830,25 @@ Future<GetFeaturestoreAiplatformV1beta1Result> getFeaturestoreAiplatformV1beta1(
   return GetFeaturestoreAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeaturestoreAiplatformV1beta1Result> getFeaturestoreAiplatformV1beta1Output(
+pulumi.Output<GetFeaturestoreAiplatformV1beta1Result>
+getFeaturestoreAiplatformV1beta1Output(
   GetFeaturestoreAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeaturestore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeaturestoreAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeaturestore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeaturestoreAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_featurestore_entity_type_iam_policy_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result> getFeaturestoreEntityTypeIamPolicyAiplatformV1beta1(
+Future<GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result>
+getFeaturestoreEntityTypeIamPolicyAiplatformV1beta1(
   GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1710,24 +1858,30 @@ Future<GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result> getFeaturestor
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result.fromMap(result);
+  return GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result> getFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Output(
+pulumi.Output<GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result>
+getFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Output(
   GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeaturestoreEntityTypeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeaturestoreEntityTypeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeaturestoreEntityTypeIamPolicyAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_featurestore_iam_policy_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFeaturestoreIamPolicyAiplatformV1beta1Result> getFeaturestoreIamPolicyAiplatformV1beta1(
+Future<GetFeaturestoreIamPolicyAiplatformV1beta1Result>
+getFeaturestoreIamPolicyAiplatformV1beta1(
   GetFeaturestoreIamPolicyAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1740,21 +1894,25 @@ Future<GetFeaturestoreIamPolicyAiplatformV1beta1Result> getFeaturestoreIamPolicy
   return GetFeaturestoreIamPolicyAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetFeaturestoreIamPolicyAiplatformV1beta1Result> getFeaturestoreIamPolicyAiplatformV1beta1Output(
+pulumi.Output<GetFeaturestoreIamPolicyAiplatformV1beta1Result>
+getFeaturestoreIamPolicyAiplatformV1beta1Output(
   GetFeaturestoreIamPolicyAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getFeaturestoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFeaturestoreIamPolicyAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getFeaturestoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFeaturestoreIamPolicyAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a HyperparameterTuningJob
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_hyperparameter_tuning_job_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetHyperparameterTuningJobAiplatformV1beta1Result> getHyperparameterTuningJobAiplatformV1beta1(
+Future<GetHyperparameterTuningJobAiplatformV1beta1Result>
+getHyperparameterTuningJobAiplatformV1beta1(
   GetHyperparameterTuningJobAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1767,15 +1925,18 @@ Future<GetHyperparameterTuningJobAiplatformV1beta1Result> getHyperparameterTunin
   return GetHyperparameterTuningJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetHyperparameterTuningJobAiplatformV1beta1Result> getHyperparameterTuningJobAiplatformV1beta1Output(
+pulumi.Output<GetHyperparameterTuningJobAiplatformV1beta1Result>
+getHyperparameterTuningJobAiplatformV1beta1Output(
   GetHyperparameterTuningJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getHyperparameterTuningJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHyperparameterTuningJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getHyperparameterTuningJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHyperparameterTuningJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets an Index.
@@ -1798,17 +1959,20 @@ pulumi.Output<GetIndexAiplatformV1beta1Result> getIndexAiplatformV1beta1Output(
   GetIndexAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets an IndexEndpoint.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_index_endpoint_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIndexEndpointAiplatformV1beta1Result> getIndexEndpointAiplatformV1beta1(
+Future<GetIndexEndpointAiplatformV1beta1Result>
+getIndexEndpointAiplatformV1beta1(
   GetIndexEndpointAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1821,21 +1985,25 @@ Future<GetIndexEndpointAiplatformV1beta1Result> getIndexEndpointAiplatformV1beta
   return GetIndexEndpointAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetIndexEndpointAiplatformV1beta1Result> getIndexEndpointAiplatformV1beta1Output(
+pulumi.Output<GetIndexEndpointAiplatformV1beta1Result>
+getIndexEndpointAiplatformV1beta1Output(
   GetIndexEndpointAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getIndexEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexEndpointAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getIndexEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexEndpointAiplatformV1beta1Result.fromMap);
 }
 
 /// Retrieves a specific MetadataSchema.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_metadata_schema_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMetadataSchemaAiplatformV1beta1Result> getMetadataSchemaAiplatformV1beta1(
+Future<GetMetadataSchemaAiplatformV1beta1Result>
+getMetadataSchemaAiplatformV1beta1(
   GetMetadataSchemaAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1848,21 +2016,25 @@ Future<GetMetadataSchemaAiplatformV1beta1Result> getMetadataSchemaAiplatformV1be
   return GetMetadataSchemaAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetMetadataSchemaAiplatformV1beta1Result> getMetadataSchemaAiplatformV1beta1Output(
+pulumi.Output<GetMetadataSchemaAiplatformV1beta1Result>
+getMetadataSchemaAiplatformV1beta1Output(
   GetMetadataSchemaAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getMetadataSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetadataSchemaAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getMetadataSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetadataSchemaAiplatformV1beta1Result.fromMap);
 }
 
 /// Retrieves a specific MetadataStore.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_metadata_store_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMetadataStoreAiplatformV1beta1Result> getMetadataStoreAiplatformV1beta1(
+Future<GetMetadataStoreAiplatformV1beta1Result>
+getMetadataStoreAiplatformV1beta1(
   GetMetadataStoreAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1875,21 +2047,25 @@ Future<GetMetadataStoreAiplatformV1beta1Result> getMetadataStoreAiplatformV1beta
   return GetMetadataStoreAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetMetadataStoreAiplatformV1beta1Result> getMetadataStoreAiplatformV1beta1Output(
+pulumi.Output<GetMetadataStoreAiplatformV1beta1Result>
+getMetadataStoreAiplatformV1beta1Output(
   GetMetadataStoreAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getMetadataStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetadataStoreAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getMetadataStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetadataStoreAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a ModelDeploymentMonitoringJob.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_model_deployment_monitoring_job_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetModelDeploymentMonitoringJobAiplatformV1beta1Result> getModelDeploymentMonitoringJobAiplatformV1beta1(
+Future<GetModelDeploymentMonitoringJobAiplatformV1beta1Result>
+getModelDeploymentMonitoringJobAiplatformV1beta1(
   GetModelDeploymentMonitoringJobAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1902,15 +2078,18 @@ Future<GetModelDeploymentMonitoringJobAiplatformV1beta1Result> getModelDeploymen
   return GetModelDeploymentMonitoringJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetModelDeploymentMonitoringJobAiplatformV1beta1Result> getModelDeploymentMonitoringJobAiplatformV1beta1Output(
+pulumi.Output<GetModelDeploymentMonitoringJobAiplatformV1beta1Result>
+getModelDeploymentMonitoringJobAiplatformV1beta1Output(
   GetModelDeploymentMonitoringJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getModelDeploymentMonitoringJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelDeploymentMonitoringJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getModelDeploymentMonitoringJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelDeploymentMonitoringJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -1933,11 +2112,13 @@ pulumi.Output<GetModelIamPolicyResult> getModelIamPolicyOutput(
   GetModelIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getModelIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getModelIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelIamPolicyResult.fromMap);
 }
 
 /// Gets a NasJob
@@ -1956,21 +2137,25 @@ Future<GetNasJobAiplatformV1beta1Result> getNasJobAiplatformV1beta1(
   return GetNasJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetNasJobAiplatformV1beta1Result> getNasJobAiplatformV1beta1Output(
+pulumi.Output<GetNasJobAiplatformV1beta1Result>
+getNasJobAiplatformV1beta1Output(
   GetNasJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getNasJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNasJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getNasJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNasJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a NotebookRuntimeTemplate.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_notebook_runtime_template_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNotebookRuntimeTemplateAiplatformV1beta1Result> getNotebookRuntimeTemplateAiplatformV1beta1(
+Future<GetNotebookRuntimeTemplateAiplatformV1beta1Result>
+getNotebookRuntimeTemplateAiplatformV1beta1(
   GetNotebookRuntimeTemplateAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1983,21 +2168,25 @@ Future<GetNotebookRuntimeTemplateAiplatformV1beta1Result> getNotebookRuntimeTemp
   return GetNotebookRuntimeTemplateAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetNotebookRuntimeTemplateAiplatformV1beta1Result> getNotebookRuntimeTemplateAiplatformV1beta1Output(
+pulumi.Output<GetNotebookRuntimeTemplateAiplatformV1beta1Result>
+getNotebookRuntimeTemplateAiplatformV1beta1Output(
   GetNotebookRuntimeTemplateAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getNotebookRuntimeTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotebookRuntimeTemplateAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getNotebookRuntimeTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotebookRuntimeTemplateAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_notebook_runtime_template_iam_policy_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result> getNotebookRuntimeTemplateIamPolicyAiplatformV1beta1(
+Future<GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result>
+getNotebookRuntimeTemplateIamPolicyAiplatformV1beta1(
   GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2007,18 +2196,25 @@ Future<GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result> getNotebookRu
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result.fromMap(result);
+  return GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result> getNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Output(
+pulumi.Output<GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result>
+getNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Output(
   GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getNotebookRuntimeTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getNotebookRuntimeTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetNotebookRuntimeTemplateIamPolicyAiplatformV1beta1Result.fromMap,
+      );
 }
 
 /// Gets a PersistentResource.
@@ -2041,11 +2237,13 @@ pulumi.Output<GetPersistentResourceResult> getPersistentResourceOutput(
   GetPersistentResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getPersistentResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPersistentResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getPersistentResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPersistentResourceResult.fromMap);
 }
 
 /// Gets a PipelineJob.
@@ -2064,15 +2262,18 @@ Future<GetPipelineJobAiplatformV1beta1Result> getPipelineJobAiplatformV1beta1(
   return GetPipelineJobAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetPipelineJobAiplatformV1beta1Result> getPipelineJobAiplatformV1beta1Output(
+pulumi.Output<GetPipelineJobAiplatformV1beta1Result>
+getPipelineJobAiplatformV1beta1Output(
   GetPipelineJobAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getPipelineJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineJobAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getPipelineJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineJobAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a TensorboardRun.
@@ -2095,11 +2296,13 @@ pulumi.Output<GetRunAiplatformV1beta1Result> getRunAiplatformV1beta1Output(
   GetRunAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRunAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRunAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a Schedule.
@@ -2118,21 +2321,25 @@ Future<GetScheduleAiplatformV1beta1Result> getScheduleAiplatformV1beta1(
   return GetScheduleAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetScheduleAiplatformV1beta1Result> getScheduleAiplatformV1beta1Output(
+pulumi.Output<GetScheduleAiplatformV1beta1Result>
+getScheduleAiplatformV1beta1Output(
   GetScheduleAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a SpecialistPool.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_specialist_pool_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSpecialistPoolAiplatformV1beta1Result> getSpecialistPoolAiplatformV1beta1(
+Future<GetSpecialistPoolAiplatformV1beta1Result>
+getSpecialistPoolAiplatformV1beta1(
   GetSpecialistPoolAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2145,15 +2352,18 @@ Future<GetSpecialistPoolAiplatformV1beta1Result> getSpecialistPoolAiplatformV1be
   return GetSpecialistPoolAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSpecialistPoolAiplatformV1beta1Result> getSpecialistPoolAiplatformV1beta1Output(
+pulumi.Output<GetSpecialistPoolAiplatformV1beta1Result>
+getSpecialistPoolAiplatformV1beta1Output(
   GetSpecialistPoolAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getSpecialistPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpecialistPoolAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getSpecialistPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpecialistPoolAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a Study by name.
@@ -2176,11 +2386,13 @@ pulumi.Output<GetStudyAiplatformV1beta1Result> getStudyAiplatformV1beta1Output(
   GetStudyAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getStudy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStudyAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getStudy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStudyAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a Tensorboard.
@@ -2199,15 +2411,18 @@ Future<GetTensorboardAiplatformV1beta1Result> getTensorboardAiplatformV1beta1(
   return GetTensorboardAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetTensorboardAiplatformV1beta1Result> getTensorboardAiplatformV1beta1Output(
+pulumi.Output<GetTensorboardAiplatformV1beta1Result>
+getTensorboardAiplatformV1beta1Output(
   GetTensorboardAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getTensorboard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTensorboardAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getTensorboard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTensorboardAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a TensorboardTimeSeries.
@@ -2226,21 +2441,25 @@ Future<GetTimeSeriesAiplatformV1beta1Result> getTimeSeriesAiplatformV1beta1(
   return GetTimeSeriesAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetTimeSeriesAiplatformV1beta1Result> getTimeSeriesAiplatformV1beta1Output(
+pulumi.Output<GetTimeSeriesAiplatformV1beta1Result>
+getTimeSeriesAiplatformV1beta1Output(
   GetTimeSeriesAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getTimeSeries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTimeSeriesAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getTimeSeries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTimeSeriesAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a TrainingPipeline.
 /// [args] Arguments passed to this invoke. {@macro pulumi_aiplatform_v1beta1_get_training_pipeline_aiplatform_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTrainingPipelineAiplatformV1beta1Result> getTrainingPipelineAiplatformV1beta1(
+Future<GetTrainingPipelineAiplatformV1beta1Result>
+getTrainingPipelineAiplatformV1beta1(
   GetTrainingPipelineAiplatformV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2253,15 +2472,18 @@ Future<GetTrainingPipelineAiplatformV1beta1Result> getTrainingPipelineAiplatform
   return GetTrainingPipelineAiplatformV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetTrainingPipelineAiplatformV1beta1Result> getTrainingPipelineAiplatformV1beta1Output(
+pulumi.Output<GetTrainingPipelineAiplatformV1beta1Result>
+getTrainingPipelineAiplatformV1beta1Output(
   GetTrainingPipelineAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getTrainingPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrainingPipelineAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getTrainingPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrainingPipelineAiplatformV1beta1Result.fromMap);
 }
 
 /// Gets a Trial.
@@ -2284,9 +2506,11 @@ pulumi.Output<GetTrialAiplatformV1beta1Result> getTrialAiplatformV1beta1Output(
   GetTrialAiplatformV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:aiplatform/v1beta1:getTrial',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrialAiplatformV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:aiplatform/v1beta1:getTrial',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrialAiplatformV1beta1Result.fromMap);
 }

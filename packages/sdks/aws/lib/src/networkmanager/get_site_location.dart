@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSiteLocation {
+class const GetSiteLocation({
   /// Address of the location.
-  final pulumi.Input<String> address;
+  required final pulumi.Input<String> address,
+
   /// Latitude of the location.
-  final pulumi.Input<String> latitude;
+  required final pulumi.Input<String> latitude,
+
   /// Longitude of the location.
-  final pulumi.Input<String> longitude;
-
-  /// Creates a new [GetSiteLocation].
-  /// [address] Address of the location.
-  /// [latitude] Latitude of the location.
-  /// [longitude] Longitude of the location.
-  const GetSiteLocation({
-    required this.address,
-    required this.latitude,
-    required this.longitude,
-  });
-
+  required final pulumi.Input<String> longitude,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': address,
@@ -28,11 +20,11 @@ class GetSiteLocation {
     };
   }
 
-  factory GetSiteLocation.fromMap(Map<String, dynamic> map) {
-    return GetSiteLocation(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      latitude: pulumi.Input.fromValue(map['latitude'] as String),
-      longitude: pulumi.Input.fromValue(map['longitude'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      latitude: pulumi.decodeInput(map['latitude'], pulumi.decodeString),
+      longitude: pulumi.decodeInput(map['longitude'], pulumi.decodeString),
     );
   }
 }

@@ -6,31 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthority.
 /// {@endtemplate}
 /// {@macro pulumi_certificateauthority_get_authority_get_authority_args_doc}
-class GetAuthorityArgs {
+class const GetAuthorityArgs({
   /// ID of the certificate authority.
   ///
   /// - - -
-  final pulumi.Input<String?>? certificateAuthorityId;
+  final pulumi.Input<String?>? certificateAuthorityId,
+
   /// The location the certificate authority exists in.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the pool the certificate authority belongs to.
-  final pulumi.Input<String?>? pool;
+  final pulumi.Input<String?>? pool,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAuthorityArgs].
-  /// [certificateAuthorityId] ID of the certificate authority.
-  /// [location] The location the certificate authority exists in.
-  /// [pool] The name of the pool the certificate authority belongs to.
-  /// [project] The ID of the project in which the resource belongs. If it
-  const GetAuthorityArgs({
-    this.certificateAuthorityId,
-    this.location,
-    this.pool,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateAuthorityId': ?certificateAuthorityId,
@@ -40,12 +31,18 @@ class GetAuthorityArgs {
     };
   }
 
-  factory GetAuthorityArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorityArgs(
-      certificateAuthorityId: (() { final guardedValue = map['certificateAuthorityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pool: (() { final guardedValue = map['pool']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateAuthorityId: pulumi.decodeOptionalInput(
+        map['certificateAuthorityId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      pool: pulumi.decodeOptionalInput(map['pool'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

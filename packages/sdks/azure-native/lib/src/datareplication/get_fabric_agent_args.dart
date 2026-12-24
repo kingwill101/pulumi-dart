@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFabricAgent.
 /// {@endtemplate}
 /// {@macro pulumi_datareplication_get_fabric_agent_args_doc}
-class GetFabricAgentArgs {
+class const GetFabricAgentArgs({
   /// The fabric agent name.
-  final pulumi.Input<String> fabricAgentName;
+  required final pulumi.Input<String> fabricAgentName,
+
   /// The fabric name.
-  final pulumi.Input<String> fabricName;
+  required final pulumi.Input<String> fabricName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFabricAgentArgs].
-  /// [fabricAgentName] The fabric agent name.
-  /// [fabricName] The fabric name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetFabricAgentArgs({
-    required this.fabricAgentName,
-    required this.fabricName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricAgentName': fabricAgentName,
@@ -32,11 +24,17 @@ class GetFabricAgentArgs {
     };
   }
 
-  factory GetFabricAgentArgs.fromMap(Map<String, dynamic> map) {
-    return GetFabricAgentArgs(
-      fabricAgentName: pulumi.Input.fromValue(map['fabricAgentName'] as String),
-      fabricName: pulumi.Input.fromValue(map['fabricName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fabricAgentName: pulumi.decodeInput(
+        map['fabricAgentName'],
+        pulumi.decodeString,
+      ),
+      fabricName: pulumi.decodeInput(map['fabricName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

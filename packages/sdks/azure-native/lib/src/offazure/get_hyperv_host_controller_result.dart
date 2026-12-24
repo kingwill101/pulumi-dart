@@ -1,69 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'health_error_details_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getHypervHostController.
-class GetHypervHostControllerResult {
+class const GetHypervHostControllerResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Gets the timestamp marking Hyper-V host creation.
-  final String? createdTimestamp;
+  final String? createdTimestamp,
+
   /// Gets the errors.
-  final List<HealthErrorDetailsResponse>? errors;
+  final List<HealthErrorDetailsResponse>? errors,
+
   /// Gets or sets the FQDN/IPAddress of the Hyper-V host.
-  final String? fqdn;
+  final String? fqdn,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The status of the last operation.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Gets or sets the run as account ID of the Hyper-V host.
-  final String? runAsAccountId;
+  final String? runAsAccountId,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Gets the timestamp marking last updated on the Hyper-V host.
-  final String? updatedTimestamp;
+  final String? updatedTimestamp,
+
   /// Gets the version of the Hyper-V host.
-  final String? version;
-
-  /// Creates a new [GetHypervHostControllerResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [createdTimestamp] Gets the timestamp marking Hyper-V host creation.
-  /// [errors] Gets the errors.
-  /// [fqdn] Gets or sets the FQDN/IPAddress of the Hyper-V host.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [name] The name of the resource
-  /// [provisioningState] The status of the last operation.
-  /// [runAsAccountId] Gets or sets the run as account ID of the Hyper-V host.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [updatedTimestamp] Gets the timestamp marking last updated on the Hyper-V host.
-  /// [version] Gets the version of the Hyper-V host.
-  const GetHypervHostControllerResult({
-    this.azureApiVersion,
-    this.createdTimestamp,
-    this.errors,
-    this.fqdn,
-    this.id,
-    this.name,
-    this.provisioningState,
-    this.runAsAccountId,
-    this.systemData,
-    this.type,
-    this.updatedTimestamp,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'createdTimestamp': ?createdTimestamp,
-      'errors': ?(() { final guardedValue = errors; if (guardedValue == null) return null; return pulumi.Input.encodeList<HealthErrorDetailsResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'errors': ?switch (errors) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            HealthErrorDetailsResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'fqdn': ?fqdn,
       'id': ?id,
       'name': ?name,
@@ -76,20 +67,42 @@ class GetHypervHostControllerResult {
     };
   }
 
-  factory GetHypervHostControllerResult.fromMap(Map<String, dynamic> map) {
-    return GetHypervHostControllerResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTimestamp: (() { final guardedValue = map['createdTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      errors: (() { final guardedValue = map['errors']; if (guardedValue == null) return null; return pulumi.Input.decodeList<HealthErrorDetailsResponse>(guardedValue, (value) => HealthErrorDetailsResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      runAsAccountId: (() { final guardedValue = map['runAsAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedTimestamp: (() { final guardedValue = map['updatedTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      createdTimestamp: pulumi.decodeOptional(
+        map['createdTimestamp'],
+        pulumi.decodeString,
+      ),
+      errors: pulumi.decodeOptional(
+        map['errors'],
+        (value) =>
+            pulumi.decodeObjectList(value, HealthErrorDetailsResponse.fromMap),
+      ),
+      fqdn: pulumi.decodeOptional(map['fqdn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      runAsAccountId: pulumi.decodeOptional(
+        map['runAsAccountId'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      updatedTimestamp: pulumi.decodeOptional(
+        map['updatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

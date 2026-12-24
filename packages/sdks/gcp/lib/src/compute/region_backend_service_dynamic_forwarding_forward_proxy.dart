@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionBackendServiceDynamicForwardingForwardProxy {
+class const RegionBackendServiceDynamicForwardingForwardProxy({
   /// (Required, Beta)
   /// A boolean flag enabling dynamic forwarding proxy.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// (Required, Beta)
   /// Determines the dynamic forwarding proxy mode
   /// Possible values are: `DIRECT_FORWARDING`, `CLOUD_RUN`.
-  final pulumi.Input<String> proxyMode;
-
-  /// Creates a new [RegionBackendServiceDynamicForwardingForwardProxy].
-  /// [enabled] (Required, Beta)
-  /// [proxyMode] (Required, Beta)
-  const RegionBackendServiceDynamicForwardingForwardProxy({
-    required this.enabled,
-    required this.proxyMode,
-  });
-
+  required final pulumi.Input<String> proxyMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'proxyMode': proxyMode,
-    };
+    return <String, dynamic>{'enabled': enabled, 'proxyMode': proxyMode};
   }
 
-  factory RegionBackendServiceDynamicForwardingForwardProxy.fromMap(Map<String, dynamic> map) {
-    return RegionBackendServiceDynamicForwardingForwardProxy(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      proxyMode: pulumi.Input.fromValue(map['proxyMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      proxyMode: pulumi.decodeInput(map['proxyMode'], pulumi.decodeString),
     );
   }
 }

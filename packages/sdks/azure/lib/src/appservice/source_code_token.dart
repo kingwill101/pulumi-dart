@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_code_token_args.dart';
 import 'source_code_token_state.dart';
 
@@ -131,8 +132,10 @@ import 'source_code_token_state.dart';
 class SourceCodeToken extends pulumi.CustomResource {
   /// The OAuth access token.
   late final pulumi.Output<String> token;
+
   /// The OAuth access token secret.
   late final pulumi.Output<String?> tokenSecret;
+
   /// The source control type. Possible values are `BitBucket`, `Dropbox`, `GitHub` and `OneDrive`.
   late final pulumi.Output<String> type;
 
@@ -145,12 +148,12 @@ class SourceCodeToken extends pulumi.CustomResource {
     SourceCodeTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/sourceCodeToken:SourceCodeToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['token', 'tokenSecret'],
-        ) {
+         'azure:appservice/sourceCodeToken:SourceCodeToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['token', 'tokenSecret'],
+       ) {
     token = registerOutput<String>('token', isSecret: true);
     tokenSecret = registerOutput<String?>('tokenSecret', isSecret: true);
     type = registerOutput<String>('type');
@@ -175,11 +178,11 @@ class SourceCodeToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/sourceCodeToken:SourceCodeToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/sourceCodeToken:SourceCodeToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     token = registerOutput<String>('token', isSecret: true);
     tokenSecret = registerOutput<String?>('tokenSecret', isSecret: true);
     type = registerOutput<String>('type');
@@ -192,7 +195,7 @@ class SourceCodeToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['token', 'tokenSecret'],
+        additionalSecretOutputs: const ['token', 'tokenSecret'],
         isResourceReference: true,
       ) {
     token = registerOutput<String>('token', isSecret: true);

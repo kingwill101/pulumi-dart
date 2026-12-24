@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the behavior of resources that are no longer managed after the stack is updated or deleted.
-class ActionOnUnmanage {
+class const ActionOnUnmanage({
   /// Specifies an action for a newly unmanaged resource management group.
-  final pulumi.Input<dynamic>? managementGroups;
+  final pulumi.Input<dynamic>? managementGroups,
+
   /// Specifies an action for a newly unmanaged resource group.
-  final pulumi.Input<dynamic>? resourceGroups;
+  final pulumi.Input<dynamic>? resourceGroups,
+
   /// Specifies an action for a newly unmanaged resource.
-  final pulumi.Input<dynamic> resources;
+  required final pulumi.Input<dynamic> resources,
+
   /// Some resources do not support deletion.  This flag will denote how the stack should handle those resources.
-  final pulumi.Input<dynamic>? resourcesWithoutDeleteSupport;
-
-  /// Creates a new [ActionOnUnmanage].
-  /// [managementGroups] Specifies an action for a newly unmanaged resource management group.
-  /// [resourceGroups] Specifies an action for a newly unmanaged resource group.
-  /// [resources] Specifies an action for a newly unmanaged resource.
-  /// [resourcesWithoutDeleteSupport] Some resources do not support deletion.  This flag will denote how the stack should handle those resources.
-  const ActionOnUnmanage({
-    this.managementGroups,
-    this.resourceGroups,
-    required this.resources,
-    this.resourcesWithoutDeleteSupport,
-  });
-
+  final pulumi.Input<dynamic>? resourcesWithoutDeleteSupport,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroups': ?managementGroups,
@@ -34,12 +25,21 @@ class ActionOnUnmanage {
     };
   }
 
-  factory ActionOnUnmanage.fromMap(Map<String, dynamic> map) {
-    return ActionOnUnmanage(
-      managementGroups: (() { final guardedValue = map['managementGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroups: (() { final guardedValue = map['resourceGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resources: pulumi.Input.fromValue(map['resources']),
-      resourcesWithoutDeleteSupport: (() { final guardedValue = map['resourcesWithoutDeleteSupport']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroups: pulumi.decodeOptionalInput(
+        map['managementGroups'],
+        (value) => value,
+      ),
+      resourceGroups: pulumi.decodeOptionalInput(
+        map['resourceGroups'],
+        (value) => value,
+      ),
+      resources: pulumi.decodeInput(map['resources'], (value) => value),
+      resourcesWithoutDeleteSupport: pulumi.decodeOptionalInput(
+        map['resourcesWithoutDeleteSupport'],
+        (value) => value,
+      ),
     );
   }
 }

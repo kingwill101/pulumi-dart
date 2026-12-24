@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppSecret {
+class const GetAppSecret({
   /// Resource ID for the User Assigned Managed identity to use when pulling from the Container Registry.
-  final pulumi.Input<String> identity;
+  required final pulumi.Input<String> identity,
+
   /// The ID of a Key Vault secret.
-  final pulumi.Input<String> keyVaultSecretId;
+  required final pulumi.Input<String> keyVaultSecretId,
+
   /// The name of the Container App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The HTTP Header value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetAppSecret].
-  /// [identity] Resource ID for the User Assigned Managed identity to use when pulling from the Container Registry.
-  /// [keyVaultSecretId] The ID of a Key Vault secret.
-  /// [name] The name of the Container App.
-  /// [value] The HTTP Header value.
-  const GetAppSecret({
-    required this.identity,
-    required this.keyVaultSecretId,
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity': identity,
@@ -33,12 +24,15 @@ class GetAppSecret {
     };
   }
 
-  factory GetAppSecret.fromMap(Map<String, dynamic> map) {
-    return GetAppSecret(
-      identity: pulumi.Input.fromValue(map['identity'] as String),
-      keyVaultSecretId: pulumi.Input.fromValue(map['keyVaultSecretId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeInput(map['identity'], pulumi.decodeString),
+      keyVaultSecretId: pulumi.decodeInput(
+        map['keyVaultSecretId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// object type info
-class NameDescriptionObjectResponse {
+class const NameDescriptionObjectResponse({
   /// description value
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// name value
-  final pulumi.Input<String> name;
-
-  /// Creates a new [NameDescriptionObjectResponse].
-  /// [description] description value
-  /// [name] name value
-  const NameDescriptionObjectResponse({
-    this.description,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'name': name,
-    };
+    return <String, dynamic>{'description': ?description, 'name': name};
   }
 
-  factory NameDescriptionObjectResponse.fromMap(Map<String, dynamic> map) {
-    return NameDescriptionObjectResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

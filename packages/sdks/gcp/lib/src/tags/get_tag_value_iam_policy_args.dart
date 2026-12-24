@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTagValueIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_tags_get_tag_value_iam_policy_get_tag_value_iam_policy_args_doc}
-class GetTagValueIamPolicyArgs {
+class const GetTagValueIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> tagValue;
-
-  /// Creates a new [GetTagValueIamPolicyArgs].
-  /// [tagValue] Used to find the parent resource to bind the IAM policy to
-  const GetTagValueIamPolicyArgs({
-    required this.tagValue,
-  });
-
+  required final pulumi.Input<String> tagValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tagValue': tagValue,
-    };
+    return <String, dynamic>{'tagValue': tagValue};
   }
 
-  factory GetTagValueIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTagValueIamPolicyArgs(
-      tagValue: pulumi.Input.fromValue(map['tagValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tagValue: pulumi.decodeInput(map['tagValue'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironment.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_environment_args_doc}
-class GetEnvironmentArgs {
+class const GetEnvironmentArgs({
   /// The environment name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Pulumi Cloud organization that owns the environment.
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// The ESC project name. Defaults to `default`.
-  final pulumi.Input<String?>? projectName;
-
-  /// Creates a new [GetEnvironmentArgs].
-  /// [name] The environment name.
-  /// [organizationName] The Pulumi Cloud organization that owns the environment.
-  /// [projectName] The ESC project name. Defaults to `default`.
-  const GetEnvironmentArgs({
-    required this.name,
-    required this.organizationName,
-    this.projectName,
-  });
-
+  final pulumi.Input<String?>? projectName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetEnvironmentArgs {
     };
   }
 
-  factory GetEnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      projectName: (() { final guardedValue = map['projectName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeOptionalInput(
+        map['projectName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessApplicationTargetCriteriaRequireTargetAttributes {
-  final pulumi.Input<List<String>> hostnames;
-
-  /// Creates a new [AccessApplicationTargetCriteriaRequireTargetAttributes].
-  /// [hostnames] Required.
-  const AccessApplicationTargetCriteriaRequireTargetAttributes({
-    required this.hostnames,
-  });
-
+class const AccessApplicationTargetCriteriaRequireTargetAttributes({
+  required final pulumi.Input<List<String>> hostnames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostnames': hostnames,
-    };
+    return <String, dynamic>{'hostnames': hostnames};
   }
 
-  factory AccessApplicationTargetCriteriaRequireTargetAttributes.fromMap(Map<String, dynamic> map) {
-    return AccessApplicationTargetCriteriaRequireTargetAttributes(
-      hostnames: pulumi.Input.fromValue((map['hostnames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostnames: pulumi.decodeInput(
+        map['hostnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

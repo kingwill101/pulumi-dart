@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listManagedClusterAccessProfile.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_list_managed_cluster_access_profile_args_doc}
-class ListManagedClusterAccessProfileArgs {
+class const ListManagedClusterAccessProfileArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the managed cluster resource.
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// The name of the role for managed cluster accessProfile resource.
-  final pulumi.Input<String> roleName;
-
-  /// Creates a new [ListManagedClusterAccessProfileArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [resourceName] The name of the managed cluster resource.
-  /// [roleName] The name of the role for managed cluster accessProfile resource.
-  const ListManagedClusterAccessProfileArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-    required this.roleName,
-  });
-
+  required final pulumi.Input<String> roleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class ListManagedClusterAccessProfileArgs {
     };
   }
 
-  factory ListManagedClusterAccessProfileArgs.fromMap(Map<String, dynamic> map) {
-    return ListManagedClusterAccessProfileArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
     );
   }
 }

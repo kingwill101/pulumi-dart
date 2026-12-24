@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_aks_assessment_operation_args.dart';
 import 'get_aks_assessment_operation_result.dart';
 import 'get_assessment_args.dart';
@@ -118,11 +119,13 @@ pulumi.Output<GetAksAssessmentOperationResult> getAksAssessmentOperationOutput(
   GetAksAssessmentOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getAksAssessmentOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAksAssessmentOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getAksAssessmentOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAksAssessmentOperationResult.fromMap);
 }
 
 /// Get an existing assessment with the specified name. Returns a json object of type 'assessment' as specified in Models section.
@@ -147,11 +150,13 @@ pulumi.Output<GetAssessmentResult> getAssessmentOutput(
   GetAssessmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getAssessment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getAssessment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentResult.fromMap);
 }
 
 /// Get a AssessmentProject
@@ -174,15 +179,18 @@ Future<GetAssessmentProjectsOperationResult> getAssessmentProjectsOperation(
   return GetAssessmentProjectsOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetAssessmentProjectsOperationResult> getAssessmentProjectsOperationOutput(
+pulumi.Output<GetAssessmentProjectsOperationResult>
+getAssessmentProjectsOperationOutput(
   GetAssessmentProjectsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getAssessmentProjectsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentProjectsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getAssessmentProjectsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentProjectsOperationResult.fromMap);
 }
 
 /// Get a Assessment
@@ -209,11 +217,13 @@ pulumi.Output<GetAssessmentsOperationResult> getAssessmentsOperationOutput(
   GetAssessmentsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getAssessmentsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getAssessmentsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentsOperationResult.fromMap);
 }
 
 /// Get a AvsAssessment
@@ -236,15 +246,18 @@ Future<GetAvsAssessmentsOperationResult> getAvsAssessmentsOperation(
   return GetAvsAssessmentsOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetAvsAssessmentsOperationResult> getAvsAssessmentsOperationOutput(
+pulumi.Output<GetAvsAssessmentsOperationResult>
+getAvsAssessmentsOperationOutput(
   GetAvsAssessmentsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getAvsAssessmentsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvsAssessmentsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getAvsAssessmentsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvsAssessmentsOperationResult.fromMap);
 }
 
 /// Get a AvsAssessmentV2
@@ -265,15 +278,18 @@ Future<GetAvsAssessmentsV2OperationResult> getAvsAssessmentsV2Operation(
   return GetAvsAssessmentsV2OperationResult.fromMap(result);
 }
 
-pulumi.Output<GetAvsAssessmentsV2OperationResult> getAvsAssessmentsV2OperationOutput(
+pulumi.Output<GetAvsAssessmentsV2OperationResult>
+getAvsAssessmentsV2OperationOutput(
   GetAvsAssessmentsV2OperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getAvsAssessmentsV2Operation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvsAssessmentsV2OperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getAvsAssessmentsV2Operation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvsAssessmentsV2OperationResult.fromMap);
 }
 
 /// Get a BusinessCase
@@ -300,11 +316,13 @@ pulumi.Output<GetBusinessCaseOperationResult> getBusinessCaseOperationOutput(
   GetBusinessCaseOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getBusinessCaseOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBusinessCaseOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getBusinessCaseOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBusinessCaseOperationResult.fromMap);
 }
 
 /// Get the URL for downloading the business case in a report format.
@@ -314,7 +332,8 @@ pulumi.Output<GetBusinessCaseOperationResult> getBusinessCaseOperationOutput(
 /// Other available API versions: 2023-04-01-preview, 2023-05-01-preview, 2023-09-09-preview, 2024-03-03-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native migrate [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrate_get_business_case_operation_report_download_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBusinessCaseOperationReportDownloadUrlResult> getBusinessCaseOperationReportDownloadUrl(
+Future<GetBusinessCaseOperationReportDownloadUrlResult>
+getBusinessCaseOperationReportDownloadUrl(
   GetBusinessCaseOperationReportDownloadUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -327,15 +346,18 @@ Future<GetBusinessCaseOperationReportDownloadUrlResult> getBusinessCaseOperation
   return GetBusinessCaseOperationReportDownloadUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetBusinessCaseOperationReportDownloadUrlResult> getBusinessCaseOperationReportDownloadUrlOutput(
+pulumi.Output<GetBusinessCaseOperationReportDownloadUrlResult>
+getBusinessCaseOperationReportDownloadUrlOutput(
   GetBusinessCaseOperationReportDownloadUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getBusinessCaseOperationReportDownloadUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBusinessCaseOperationReportDownloadUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getBusinessCaseOperationReportDownloadUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBusinessCaseOperationReportDownloadUrlResult.fromMap);
 }
 
 /// Get a CompoundAssessment
@@ -356,15 +378,18 @@ Future<GetCompoundAssessmentOperationResult> getCompoundAssessmentOperation(
   return GetCompoundAssessmentOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetCompoundAssessmentOperationResult> getCompoundAssessmentOperationOutput(
+pulumi.Output<GetCompoundAssessmentOperationResult>
+getCompoundAssessmentOperationOutput(
   GetCompoundAssessmentOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getCompoundAssessmentOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCompoundAssessmentOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getCompoundAssessmentOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCompoundAssessmentOperationResult.fromMap);
 }
 
 /// Get information related to a specific group in the project. Returns a json object of type 'group' as specified in the models section.
@@ -389,11 +414,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Get a Group
@@ -420,11 +447,13 @@ pulumi.Output<GetGroupsOperationResult> getGroupsOperationOutput(
   GetGroupsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getGroupsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getGroupsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupsOperationResult.fromMap);
 }
 
 /// Get a HeterogeneousAssessment
@@ -432,7 +461,8 @@ pulumi.Output<GetGroupsOperationResult> getGroupsOperationOutput(
 /// Uses Azure REST API version 2024-03-03-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrate_get_heterogeneous_assessment_operation_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetHeterogeneousAssessmentOperationResult> getHeterogeneousAssessmentOperation(
+Future<GetHeterogeneousAssessmentOperationResult>
+getHeterogeneousAssessmentOperation(
   GetHeterogeneousAssessmentOperationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -445,15 +475,18 @@ Future<GetHeterogeneousAssessmentOperationResult> getHeterogeneousAssessmentOper
   return GetHeterogeneousAssessmentOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetHeterogeneousAssessmentOperationResult> getHeterogeneousAssessmentOperationOutput(
+pulumi.Output<GetHeterogeneousAssessmentOperationResult>
+getHeterogeneousAssessmentOperationOutput(
   GetHeterogeneousAssessmentOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getHeterogeneousAssessmentOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHeterogeneousAssessmentOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getHeterogeneousAssessmentOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHeterogeneousAssessmentOperationResult.fromMap);
 }
 
 /// Get a Hyper-V collector.
@@ -478,11 +511,13 @@ pulumi.Output<GetHyperVCollectorResult> getHyperVCollectorOutput(
   GetHyperVCollectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getHyperVCollector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHyperVCollectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getHyperVCollector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHyperVCollectorResult.fromMap);
 }
 
 /// Get a HypervCollector
@@ -505,15 +540,18 @@ Future<GetHypervCollectorsOperationResult> getHypervCollectorsOperation(
   return GetHypervCollectorsOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetHypervCollectorsOperationResult> getHypervCollectorsOperationOutput(
+pulumi.Output<GetHypervCollectorsOperationResult>
+getHypervCollectorsOperationOutput(
   GetHypervCollectorsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getHypervCollectorsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHypervCollectorsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getHypervCollectorsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHypervCollectorsOperationResult.fromMap);
 }
 
 /// Get a Import collector.
@@ -538,11 +576,13 @@ pulumi.Output<GetImportCollectorResult> getImportCollectorOutput(
   GetImportCollectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getImportCollector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportCollectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getImportCollector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportCollectorResult.fromMap);
 }
 
 /// Get a ImportCollector
@@ -565,15 +605,18 @@ Future<GetImportCollectorsOperationResult> getImportCollectorsOperation(
   return GetImportCollectorsOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetImportCollectorsOperationResult> getImportCollectorsOperationOutput(
+pulumi.Output<GetImportCollectorsOperationResult>
+getImportCollectorsOperationOutput(
   GetImportCollectorsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getImportCollectorsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportCollectorsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getImportCollectorsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportCollectorsOperationResult.fromMap);
 }
 
 /// Get a ImportSqlCollector
@@ -594,15 +637,18 @@ Future<GetImportSqlCollectorOperationResult> getImportSqlCollectorOperation(
   return GetImportSqlCollectorOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetImportSqlCollectorOperationResult> getImportSqlCollectorOperationOutput(
+pulumi.Output<GetImportSqlCollectorOperationResult>
+getImportSqlCollectorOperationOutput(
   GetImportSqlCollectorOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getImportSqlCollectorOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportSqlCollectorOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getImportSqlCollectorOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportSqlCollectorOperationResult.fromMap);
 }
 
 /// Get a MachineAssessmentV2
@@ -623,15 +669,18 @@ Future<GetMachineAssessmentsV2OperationResult> getMachineAssessmentsV2Operation(
   return GetMachineAssessmentsV2OperationResult.fromMap(result);
 }
 
-pulumi.Output<GetMachineAssessmentsV2OperationResult> getMachineAssessmentsV2OperationOutput(
+pulumi.Output<GetMachineAssessmentsV2OperationResult>
+getMachineAssessmentsV2OperationOutput(
   GetMachineAssessmentsV2OperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMachineAssessmentsV2Operation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineAssessmentsV2OperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMachineAssessmentsV2Operation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineAssessmentsV2OperationResult.fromMap);
 }
 
 /// Gets the details of the modernizeProject agent.
@@ -656,11 +705,13 @@ pulumi.Output<GetMigrateAgentResult> getMigrateAgentOutput(
   GetMigrateAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMigrateAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrateAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMigrateAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrateAgentResult.fromMap);
 }
 
 /// Migrate Project REST Resource.
@@ -685,11 +736,13 @@ pulumi.Output<GetMigrateProjectResult> getMigrateProjectOutput(
   GetMigrateProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMigrateProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrateProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMigrateProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrateProjectResult.fromMap);
 }
 
 /// Get information related to a specific migrate project. Returns a json object of type 'migrateProject' as specified in the models section.
@@ -699,7 +752,8 @@ pulumi.Output<GetMigrateProjectResult> getMigrateProjectOutput(
 /// Other available API versions: 2023-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native migrate [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrate_get_migrate_projects_controller_migrate_project_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMigrateProjectsControllerMigrateProjectResult> getMigrateProjectsControllerMigrateProject(
+Future<GetMigrateProjectsControllerMigrateProjectResult>
+getMigrateProjectsControllerMigrateProject(
   GetMigrateProjectsControllerMigrateProjectArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -712,15 +766,18 @@ Future<GetMigrateProjectsControllerMigrateProjectResult> getMigrateProjectsContr
   return GetMigrateProjectsControllerMigrateProjectResult.fromMap(result);
 }
 
-pulumi.Output<GetMigrateProjectsControllerMigrateProjectResult> getMigrateProjectsControllerMigrateProjectOutput(
+pulumi.Output<GetMigrateProjectsControllerMigrateProjectResult>
+getMigrateProjectsControllerMigrateProjectOutput(
   GetMigrateProjectsControllerMigrateProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMigrateProjectsControllerMigrateProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrateProjectsControllerMigrateProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMigrateProjectsControllerMigrateProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrateProjectsControllerMigrateProjectResult.fromMap);
 }
 
 /// Get a MigrationEntity
@@ -747,11 +804,13 @@ pulumi.Output<GetMigrationEntityResult> getMigrationEntityOutput(
   GetMigrationEntityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMigrationEntity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrationEntityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMigrationEntity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrationEntityResult.fromMap);
 }
 
 /// Get a MigrationEntityGroup
@@ -778,11 +837,13 @@ pulumi.Output<GetMigrationEntityGroupResult> getMigrationEntityGroupOutput(
   GetMigrationEntityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMigrationEntityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrationEntityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMigrationEntityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrationEntityGroupResult.fromMap);
 }
 
 /// Gets the details of the modernize project.
@@ -807,11 +868,13 @@ pulumi.Output<GetModernizeProjectResult> getModernizeProjectOutput(
   GetModernizeProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getModernizeProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModernizeProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getModernizeProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModernizeProjectResult.fromMap);
 }
 
 /// Gets the move collection.
@@ -838,11 +901,13 @@ pulumi.Output<GetMoveCollectionResult> getMoveCollectionOutput(
   GetMoveCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMoveCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMoveCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMoveCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMoveCollectionResult.fromMap);
 }
 
 /// Gets the Move Resource.
@@ -869,11 +934,13 @@ pulumi.Output<GetMoveResourceResult> getMoveResourceOutput(
   GetMoveResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getMoveResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMoveResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getMoveResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMoveResourceResult.fromMap);
 }
 
 /// Get information related to a specific private endpoint connection in the project. Returns a json object of type 'privateEndpointConnections' as specified in the models section.
@@ -894,15 +961,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get the private endpoint with the specified name.
@@ -912,7 +982,8 @@ pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOu
 /// Other available API versions: 2023-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native migrate [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrate_get_private_endpoint_connection_controller_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult> getPrivateEndpointConnectionControllerPrivateEndpointConnection(
+Future<GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionControllerPrivateEndpointConnection(
   GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -922,18 +993,28 @@ Future<GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult> ge
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult.fromMap(result);
+  return GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult> getPrivateEndpointConnectionControllerPrivateEndpointConnectionOutput(
+pulumi.Output<
+  GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult
+>
+getPrivateEndpointConnectionControllerPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionControllerPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getPrivateEndpointConnectionControllerPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getPrivateEndpointConnectionControllerPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetPrivateEndpointConnectionControllerPrivateEndpointConnectionResult
+            .fromMap,
+      );
 }
 
 /// Get a PrivateEndpointConnection
@@ -943,7 +1024,8 @@ pulumi.Output<GetPrivateEndpointConnectionControllerPrivateEndpointConnectionRes
 /// Other available API versions: 2023-03-15, 2023-04-01-preview, 2023-05-01-preview, 2023-09-09-preview, 2024-01-15, 2024-03-03-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native migrate [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrate_get_private_endpoint_connection_operation_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateEndpointConnectionOperationResult> getPrivateEndpointConnectionOperation(
+Future<GetPrivateEndpointConnectionOperationResult>
+getPrivateEndpointConnectionOperation(
   GetPrivateEndpointConnectionOperationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -956,15 +1038,18 @@ Future<GetPrivateEndpointConnectionOperationResult> getPrivateEndpointConnection
   return GetPrivateEndpointConnectionOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionOperationResult> getPrivateEndpointConnectionOperationOutput(
+pulumi.Output<GetPrivateEndpointConnectionOperationResult>
+getPrivateEndpointConnectionOperationOutput(
   GetPrivateEndpointConnectionOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getPrivateEndpointConnectionOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getPrivateEndpointConnectionOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionOperationResult.fromMap);
 }
 
 /// Get the project with the specified name.
@@ -989,11 +1074,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Get a Server collector.
@@ -1018,11 +1105,13 @@ pulumi.Output<GetServerCollectorResult> getServerCollectorOutput(
   GetServerCollectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getServerCollector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerCollectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getServerCollector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerCollectorResult.fromMap);
 }
 
 /// Get a ServerCollector
@@ -1045,15 +1134,18 @@ Future<GetServerCollectorsOperationResult> getServerCollectorsOperation(
   return GetServerCollectorsOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetServerCollectorsOperationResult> getServerCollectorsOperationOutput(
+pulumi.Output<GetServerCollectorsOperationResult>
+getServerCollectorsOperationOutput(
   GetServerCollectorsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getServerCollectorsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerCollectorsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getServerCollectorsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerCollectorsOperationResult.fromMap);
 }
 
 /// Solution REST Resource.
@@ -1078,11 +1170,13 @@ pulumi.Output<GetSolutionResult> getSolutionOutput(
   GetSolutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getSolution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getSolution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionResult.fromMap);
 }
 
 /// Class representing the config for the solution in the migrate project.
@@ -1107,11 +1201,13 @@ pulumi.Output<GetSolutionConfigResult> getSolutionConfigOutput(
   GetSolutionConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getSolutionConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getSolutionConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionConfigResult.fromMap);
 }
 
 /// Get a SqlAssessmentV2
@@ -1134,15 +1230,18 @@ Future<GetSqlAssessmentV2OperationResult> getSqlAssessmentV2Operation(
   return GetSqlAssessmentV2OperationResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlAssessmentV2OperationResult> getSqlAssessmentV2OperationOutput(
+pulumi.Output<GetSqlAssessmentV2OperationResult>
+getSqlAssessmentV2OperationOutput(
   GetSqlAssessmentV2OperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getSqlAssessmentV2Operation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlAssessmentV2OperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getSqlAssessmentV2Operation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlAssessmentV2OperationResult.fromMap);
 }
 
 /// Get a SqlAssessmentV3
@@ -1163,15 +1262,18 @@ Future<GetSqlAssessmentV3OperationResult> getSqlAssessmentV3Operation(
   return GetSqlAssessmentV3OperationResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlAssessmentV3OperationResult> getSqlAssessmentV3OperationOutput(
+pulumi.Output<GetSqlAssessmentV3OperationResult>
+getSqlAssessmentV3OperationOutput(
   GetSqlAssessmentV3OperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getSqlAssessmentV3Operation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlAssessmentV3OperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getSqlAssessmentV3Operation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlAssessmentV3OperationResult.fromMap);
 }
 
 /// Get a SqlCollector
@@ -1198,11 +1300,13 @@ pulumi.Output<GetSqlCollectorOperationResult> getSqlCollectorOperationOutput(
   GetSqlCollectorOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getSqlCollectorOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlCollectorOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getSqlCollectorOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlCollectorOperationResult.fromMap);
 }
 
 /// Get a Task
@@ -1229,11 +1333,13 @@ pulumi.Output<GetTaskResult> getTaskOutput(
   GetTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTaskResult.fromMap);
 }
 
 /// Get a VMware collector.
@@ -1258,11 +1364,13 @@ pulumi.Output<GetVMwareCollectorResult> getVMwareCollectorOutput(
   GetVMwareCollectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getVMwareCollector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVMwareCollectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getVMwareCollector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVMwareCollectorResult.fromMap);
 }
 
 /// Get a VmwareCollector
@@ -1285,15 +1393,18 @@ Future<GetVmwareCollectorsOperationResult> getVmwareCollectorsOperation(
   return GetVmwareCollectorsOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetVmwareCollectorsOperationResult> getVmwareCollectorsOperationOutput(
+pulumi.Output<GetVmwareCollectorsOperationResult>
+getVmwareCollectorsOperationOutput(
   GetVmwareCollectorsOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getVmwareCollectorsOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVmwareCollectorsOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getVmwareCollectorsOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVmwareCollectorsOperationResult.fromMap);
 }
 
 /// Get a Wave
@@ -1320,11 +1431,13 @@ pulumi.Output<GetWaveResult> getWaveOutput(
   GetWaveArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWave',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaveResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWave',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaveResult.fromMap);
 }
 
 /// Get a WebAppAssessmentV2
@@ -1347,15 +1460,18 @@ Future<GetWebAppAssessmentV2OperationResult> getWebAppAssessmentV2Operation(
   return GetWebAppAssessmentV2OperationResult.fromMap(result);
 }
 
-pulumi.Output<GetWebAppAssessmentV2OperationResult> getWebAppAssessmentV2OperationOutput(
+pulumi.Output<GetWebAppAssessmentV2OperationResult>
+getWebAppAssessmentV2OperationOutput(
   GetWebAppAssessmentV2OperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWebAppAssessmentV2Operation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppAssessmentV2OperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWebAppAssessmentV2Operation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppAssessmentV2OperationResult.fromMap);
 }
 
 /// Get a WebAppAssessmentV3
@@ -1376,15 +1492,18 @@ Future<GetWebAppAssessmentV3OperationResult> getWebAppAssessmentV3Operation(
   return GetWebAppAssessmentV3OperationResult.fromMap(result);
 }
 
-pulumi.Output<GetWebAppAssessmentV3OperationResult> getWebAppAssessmentV3OperationOutput(
+pulumi.Output<GetWebAppAssessmentV3OperationResult>
+getWebAppAssessmentV3OperationOutput(
   GetWebAppAssessmentV3OperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWebAppAssessmentV3Operation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppAssessmentV3OperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWebAppAssessmentV3Operation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppAssessmentV3OperationResult.fromMap);
 }
 
 /// Get a WebAppCollector
@@ -1407,15 +1526,18 @@ Future<GetWebAppCollectorOperationResult> getWebAppCollectorOperation(
   return GetWebAppCollectorOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetWebAppCollectorOperationResult> getWebAppCollectorOperationOutput(
+pulumi.Output<GetWebAppCollectorOperationResult>
+getWebAppCollectorOperationOutput(
   GetWebAppCollectorOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWebAppCollectorOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppCollectorOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWebAppCollectorOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppCollectorOperationResult.fromMap);
 }
 
 /// Gets the details of the workload deployment.
@@ -1440,11 +1562,13 @@ pulumi.Output<GetWorkloadDeploymentResult> getWorkloadDeploymentOutput(
   GetWorkloadDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWorkloadDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWorkloadDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadDeploymentResult.fromMap);
 }
 
 /// Gets the secrets of the workload deployment.
@@ -1452,7 +1576,8 @@ pulumi.Output<GetWorkloadDeploymentResult> getWorkloadDeploymentOutput(
 /// Uses Azure REST API version 2022-05-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrate_get_workload_deployment_secret_configurations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWorkloadDeploymentSecretConfigurationsResult> getWorkloadDeploymentSecretConfigurations(
+Future<GetWorkloadDeploymentSecretConfigurationsResult>
+getWorkloadDeploymentSecretConfigurations(
   GetWorkloadDeploymentSecretConfigurationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1465,15 +1590,18 @@ Future<GetWorkloadDeploymentSecretConfigurationsResult> getWorkloadDeploymentSec
   return GetWorkloadDeploymentSecretConfigurationsResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadDeploymentSecretConfigurationsResult> getWorkloadDeploymentSecretConfigurationsOutput(
+pulumi.Output<GetWorkloadDeploymentSecretConfigurationsResult>
+getWorkloadDeploymentSecretConfigurationsOutput(
   GetWorkloadDeploymentSecretConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWorkloadDeploymentSecretConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadDeploymentSecretConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWorkloadDeploymentSecretConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadDeploymentSecretConfigurationsResult.fromMap);
 }
 
 /// Gets the details of the workload instance.
@@ -1498,9 +1626,11 @@ pulumi.Output<GetWorkloadInstanceResult> getWorkloadInstanceOutput(
   GetWorkloadInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:migrate:getWorkloadInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:migrate:getWorkloadInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadInstanceResult.fromMap);
 }

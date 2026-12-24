@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Buildpack Binding Type
-enum BindingType implements pulumi.PulumiEnum<String> {
+enum BindingType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueApplicationInsights("ApplicationInsights"),
   valueApacheSkyWalking("ApacheSkyWalking"),
   valueAppDynamics("AppDynamics"),
@@ -10,16 +11,14 @@ enum BindingType implements pulumi.PulumiEnum<String> {
   valueElasticAPM("ElasticAPM"),
   valueCACertificates("CACertificates");
 
-  const BindingType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BindingType fromValue(String value) {
-    for (final item in BindingType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BindingType value: $value');
-  }
+  static BindingType fromValue(String value) => switch (value) {
+    "ApplicationInsights" => .valueApplicationInsights,
+    "ApacheSkyWalking" => .valueApacheSkyWalking,
+    "AppDynamics" => .valueAppDynamics,
+    "Dynatrace" => .valueDynatrace,
+    "NewRelic" => .valueNewRelic,
+    "ElasticAPM" => .valueElasticAPM,
+    "CACertificates" => .valueCACertificates,
+    _ => throw ArgumentError('Unknown BindingType value: $value'),
+  };
 }

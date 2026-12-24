@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbServers.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_db_servers_get_db_servers_args_doc}
-class GetDbServersArgs {
+class const GetDbServersArgs({
   /// The name of the Cloud Exadata Infrastructure.
-  final pulumi.Input<String> cloudExadataInfrastructureName;
+  required final pulumi.Input<String> cloudExadataInfrastructureName,
+
   /// The name of the Resource Group where the DB Server exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDbServersArgs].
-  /// [cloudExadataInfrastructureName] The name of the Cloud Exadata Infrastructure.
-  /// [resourceGroupName] The name of the Resource Group where the DB Server exists.
-  const GetDbServersArgs({
-    required this.cloudExadataInfrastructureName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudExadataInfrastructureName': cloudExadataInfrastructureName,
@@ -27,10 +20,16 @@ class GetDbServersArgs {
     };
   }
 
-  factory GetDbServersArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbServersArgs(
-      cloudExadataInfrastructureName: pulumi.Input.fromValue(map['cloudExadataInfrastructureName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudExadataInfrastructureName: pulumi.decodeInput(
+        map['cloudExadataInfrastructureName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

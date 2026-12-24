@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connector_args.dart';
 import 'get_connector_result.dart';
 import 'get_server_args.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:transfer/getConnector:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:transfer/getConnector:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Use this data source to get the ARN of an AWS Transfer Server for use in other
@@ -256,9 +259,11 @@ pulumi.Output<GetServerResult> getServerOutput(
   GetServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:transfer/getServer:getServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:transfer/getServer:getServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerResult.fromMap);
 }

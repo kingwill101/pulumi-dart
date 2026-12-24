@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The kind of the event source.
-enum EventSourceKind implements pulumi.PulumiEnum<String> {
+enum EventSourceKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMicrosoftEventHub("Microsoft.EventHub"),
   valueMicrosoftIoTHub("Microsoft.IoTHub");
 
-  const EventSourceKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EventSourceKind fromValue(String value) {
-    for (final item in EventSourceKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EventSourceKind value: $value');
-  }
+  static EventSourceKind fromValue(String value) => switch (value) {
+    "Microsoft.EventHub" => .valueMicrosoftEventHub,
+    "Microsoft.IoTHub" => .valueMicrosoftIoTHub,
+    _ => throw ArgumentError('Unknown EventSourceKind value: $value'),
+  };
 }

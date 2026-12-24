@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_node_args.dart';
 import 'get_node_result.dart';
 import 'get_node_tpu_v1alpha1_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetNodeResult> getNodeOutput(
   GetNodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:tpu/v1:getNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:tpu/v1:getNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeResult.fromMap);
 }
 
 /// Gets the details of a node.
@@ -57,11 +60,13 @@ pulumi.Output<GetNodeTpuV1alpha1Result> getNodeTpuV1alpha1Output(
   GetNodeTpuV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:tpu/v1alpha1:getNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTpuV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:tpu/v1alpha1:getNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTpuV1alpha1Result.fromMap);
 }
 
 /// Gets the details of a node.
@@ -84,11 +89,13 @@ pulumi.Output<GetNodeTpuV2Result> getNodeTpuV2Output(
   GetNodeTpuV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:tpu/v2:getNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTpuV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:tpu/v2:getNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTpuV2Result.fromMap);
 }
 
 /// Gets the details of a node.
@@ -111,11 +118,13 @@ pulumi.Output<GetNodeTpuV2alpha1Result> getNodeTpuV2alpha1Output(
   GetNodeTpuV2alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:tpu/v2alpha1:getNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTpuV2alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:tpu/v2alpha1:getNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTpuV2alpha1Result.fromMap);
 }
 
 /// Gets details of a queued resource.
@@ -138,9 +147,11 @@ pulumi.Output<GetQueuedResourceResult> getQueuedResourceOutput(
   GetQueuedResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:tpu/v2alpha1:getQueuedResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueuedResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:tpu/v2alpha1:getQueuedResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueuedResourceResult.fromMap);
 }

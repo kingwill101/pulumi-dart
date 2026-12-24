@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication method used to access the Hive server.
-enum HiveAuthenticationType implements pulumi.PulumiEnum<String> {
+enum HiveAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   anonymous("Anonymous"),
   username("Username"),
   usernameAndPassword("UsernameAndPassword"),
   windowsAzureHDInsightService("WindowsAzureHDInsightService");
 
-  const HiveAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HiveAuthenticationType fromValue(String value) {
-    for (final item in HiveAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HiveAuthenticationType value: $value');
-  }
+  static HiveAuthenticationType fromValue(String value) => switch (value) {
+    "Anonymous" => .anonymous,
+    "Username" => .username,
+    "UsernameAndPassword" => .usernameAndPassword,
+    "WindowsAzureHDInsightService" => .windowsAzureHDInsightService,
+    _ => throw ArgumentError('Unknown HiveAuthenticationType value: $value'),
+  };
 }

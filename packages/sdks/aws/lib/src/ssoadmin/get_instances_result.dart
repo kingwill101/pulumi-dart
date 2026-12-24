@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getInstances.
-class GetInstancesResult {
+class const GetInstancesResult({
   /// Set of ARNs of the SSO Instances.
-  final List<String>? arns;
+  final List<String>? arns,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Set of identifiers of the identity stores connected to the SSO Instances.
-  final List<String>? identityStoreIds;
-  final String? region;
-
-  /// Creates a new [GetInstancesResult].
-  /// [arns] Set of ARNs of the SSO Instances.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [identityStoreIds] Set of identifiers of the identity stores connected to the SSO Instances.
-  /// [region] Optional.
-  const GetInstancesResult({
-    this.arns,
-    this.id,
-    this.identityStoreIds,
-    this.region,
-  });
-
+  final List<String>? identityStoreIds,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arns': ?arns,
@@ -32,12 +23,18 @@ class GetInstancesResult {
     };
   }
 
-  factory GetInstancesResult.fromMap(Map<String, dynamic> map) {
-    return GetInstancesResult(
-      arns: (() { final guardedValue = map['arns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identityStoreIds: (() { final guardedValue = map['identityStoreIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arns: pulumi.decodeOptional(
+        map['arns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identityStoreIds: pulumi.decodeOptional(
+        map['identityStoreIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

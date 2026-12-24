@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityGatewayApplicationUpstreamExternalEndpoint {
+class const SecurityGatewayApplicationUpstreamExternalEndpoint({
   /// Hostname of the endpoint.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// Port of the endpoint.
-  final pulumi.Input<int> port;
-
-  /// Creates a new [SecurityGatewayApplicationUpstreamExternalEndpoint].
-  /// [hostname] Hostname of the endpoint.
-  /// [port] Port of the endpoint.
-  const SecurityGatewayApplicationUpstreamExternalEndpoint({
-    required this.hostname,
-    required this.port,
-  });
-
+  required final pulumi.Input<int> port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostname': hostname,
-      'port': port,
-    };
+    return <String, dynamic>{'hostname': hostname, 'port': port};
   }
 
-  factory SecurityGatewayApplicationUpstreamExternalEndpoint.fromMap(Map<String, dynamic> map) {
-    return SecurityGatewayApplicationUpstreamExternalEndpoint(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
     );
   }
 }

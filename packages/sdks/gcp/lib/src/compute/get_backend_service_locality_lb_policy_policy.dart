@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBackendServiceLocalityLbPolicyPolicy {
+class const GetBackendServiceLocalityLbPolicyPolicy({
   /// The name of the Backend Service.
   ///
   /// - - -
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetBackendServiceLocalityLbPolicyPolicy].
-  /// [name] The name of the Backend Service.
-  const GetBackendServiceLocalityLbPolicyPolicy({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetBackendServiceLocalityLbPolicyPolicy.fromMap(Map<String, dynamic> map) {
-    return GetBackendServiceLocalityLbPolicyPolicy(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

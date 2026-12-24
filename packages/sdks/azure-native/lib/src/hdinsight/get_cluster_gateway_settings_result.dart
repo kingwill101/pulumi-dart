@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getClusterGatewaySettings.
-class GetClusterGatewaySettingsResult {
+class const GetClusterGatewaySettingsResult({
   /// Indicates whether or not the gateway settings based authorization is enabled.
-  final String? isCredentialEnabled;
+  final String? isCredentialEnabled,
+
   /// The gateway settings user password.
-  final String? password;
+  final String? password,
+
   /// The gateway settings user name.
-  final String? userName;
-
-  /// Creates a new [GetClusterGatewaySettingsResult].
-  /// [isCredentialEnabled] Indicates whether or not the gateway settings based authorization is enabled.
-  /// [password] The gateway settings user password.
-  /// [userName] The gateway settings user name.
-  const GetClusterGatewaySettingsResult({
-    this.isCredentialEnabled,
-    this.password,
-    this.userName,
-  });
-
+  final String? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isCredentialEnabled': ?isCredentialEnabled,
@@ -28,11 +21,14 @@ class GetClusterGatewaySettingsResult {
     };
   }
 
-  factory GetClusterGatewaySettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetClusterGatewaySettingsResult(
-      isCredentialEnabled: (() { final guardedValue = map['isCredentialEnabled']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isCredentialEnabled: pulumi.decodeOptional(
+        map['isCredentialEnabled'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptional(map['password'], pulumi.decodeString),
+      userName: pulumi.decodeOptional(map['userName'], pulumi.decodeString),
     );
   }
 }

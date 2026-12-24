@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for static routes on this HubVnetConnectionConfiguration for static routes on this HubVnetConnection.
-class StaticRoutesConfig {
+class const StaticRoutesConfig({
   /// Boolean indicating whether static routes on this connection are automatically propagate to route tables which this connection propagates to.
-  final pulumi.Input<bool?>? propagateStaticRoutes;
+  final pulumi.Input<bool?>? propagateStaticRoutes,
+
   /// Parameter determining whether NVA in spoke vnet is bypassed for traffic with destination in spoke.
-  final pulumi.Input<dynamic>? vnetLocalRouteOverrideCriteria;
-
-  /// Creates a new [StaticRoutesConfig].
-  /// [propagateStaticRoutes] Boolean indicating whether static routes on this connection are automatically propagate to route tables which this connection propagates to.
-  /// [vnetLocalRouteOverrideCriteria] Parameter determining whether NVA in spoke vnet is bypassed for traffic with destination in spoke.
-  const StaticRoutesConfig({
-    this.propagateStaticRoutes,
-    this.vnetLocalRouteOverrideCriteria,
-  });
-
+  final pulumi.Input<dynamic>? vnetLocalRouteOverrideCriteria,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'propagateStaticRoutes': ?propagateStaticRoutes,
@@ -24,10 +17,16 @@ class StaticRoutesConfig {
     };
   }
 
-  factory StaticRoutesConfig.fromMap(Map<String, dynamic> map) {
-    return StaticRoutesConfig(
-      propagateStaticRoutes: (() { final guardedValue = map['propagateStaticRoutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      vnetLocalRouteOverrideCriteria: (() { final guardedValue = map['vnetLocalRouteOverrideCriteria']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      propagateStaticRoutes: pulumi.decodeOptionalInput(
+        map['propagateStaticRoutes'],
+        pulumi.decodeBool,
+      ),
+      vnetLocalRouteOverrideCriteria: pulumi.decodeOptionalInput(
+        map['vnetLocalRouteOverrideCriteria'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayWafConfigurationDisabledRuleGroup {
+class const GetApplicationGatewayWafConfigurationDisabledRuleGroup({
   /// The rule group where specific rules are disabled.
-  final pulumi.Input<String> ruleGroupName;
+  required final pulumi.Input<String> ruleGroupName,
+
   /// A list of rules which will be disabled in that group.
-  final pulumi.Input<List<int>> rules;
-
-  /// Creates a new [GetApplicationGatewayWafConfigurationDisabledRuleGroup].
-  /// [ruleGroupName] The rule group where specific rules are disabled.
-  /// [rules] A list of rules which will be disabled in that group.
-  const GetApplicationGatewayWafConfigurationDisabledRuleGroup({
-    required this.ruleGroupName,
-    required this.rules,
-  });
-
+  required final pulumi.Input<List<int>> rules,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ruleGroupName': ruleGroupName,
-      'rules': rules,
-    };
+    return <String, dynamic>{'ruleGroupName': ruleGroupName, 'rules': rules};
   }
 
-  factory GetApplicationGatewayWafConfigurationDisabledRuleGroup.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayWafConfigurationDisabledRuleGroup(
-      ruleGroupName: pulumi.Input.fromValue(map['ruleGroupName'] as String),
-      rules: pulumi.Input.fromValue((map['rules'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ruleGroupName: pulumi.decodeInput(
+        map['ruleGroupName'],
+        pulumi.decodeString,
+      ),
+      rules: pulumi.decodeInput(
+        map['rules'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

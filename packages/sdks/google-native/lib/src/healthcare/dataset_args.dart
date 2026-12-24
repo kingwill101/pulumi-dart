@@ -6,30 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Dataset.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1_dataset_args_doc}
-class DatasetArgs {
+class const DatasetArgs({
   /// The ID of the dataset that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`.
-  final pulumi.Input<String?>? datasetId;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? datasetId,
+  final pulumi.Input<String?>? location,
+
   /// Resource name of the dataset, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+
   /// The default timezone used by this dataset. Must be a either a valid IANA time zone name such as "America/New_York" or empty, which defaults to UTC. This is used for parsing times in resources, such as HL7 messages, where no explicit timezone is specified.
-  final pulumi.Input<String?>? timeZone;
-
-  /// Creates a new [DatasetArgs].
-  /// [datasetId] The ID of the dataset that is being created. The string must match the following regex: `[\p{L}\p{N}_\-\.]{1,256}`.
-  /// [location] Optional.
-  /// [name] Resource name of the dataset, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}`.
-  /// [project] Optional.
-  /// [timeZone] The default timezone used by this dataset. Must be a either a valid IANA time zone name such as "America/New_York" or empty, which defaults to UTC. This is used for parsing times in resources, such as HL7 messages, where no explicit timezone is specified.
-  const DatasetArgs({
-    this.datasetId,
-    this.location,
-    this.name,
-    this.project,
-    this.timeZone,
-  });
-
+  final pulumi.Input<String?>? timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': ?datasetId,
@@ -40,13 +28,22 @@ class DatasetArgs {
     };
   }
 
-  factory DatasetArgs.fromMap(Map<String, dynamic> map) {
-    return DatasetArgs(
-      datasetId: (() { final guardedValue = map['datasetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeOptionalInput(
+        map['datasetId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

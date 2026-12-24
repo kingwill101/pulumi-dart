@@ -1,204 +1,149 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_master_user_secret.dart';
 
 /// Result data returned by getInstance.
-class GetInstanceResult {
+class const GetInstanceResult({
   /// Hostname of the RDS instance. See also `endpoint` and `port`.
-  final String? address;
+  final String? address,
+
   /// Allocated storage size specified in gigabytes.
-  final int? allocatedStorage;
+  final int? allocatedStorage,
+
   /// Whether minor version patches are applied automatically.
-  final bool? autoMinorVersionUpgrade;
+  final bool? autoMinorVersionUpgrade,
+
   /// Name of the Availability Zone the DB instance is located in.
-  final String? availabilityZone;
+  final String? availabilityZone,
+
   /// Number of days for which automatic DB snapshots are retained.
-  final int? backupRetentionPeriod;
+  final int? backupRetentionPeriod,
+
   /// Identifier of the CA certificate for the DB instance.
-  final String? caCertIdentifier;
+  final String? caCertIdentifier,
+
   /// Mode of Database Insights that is enabled for the DB instance.
-  final String? databaseInsightsMode;
+  final String? databaseInsightsMode,
+
   /// If the DB instance is a member of a DB cluster, contains the name of the DB cluster that the DB instance is a member of.
-  final String? dbClusterIdentifier;
+  final String? dbClusterIdentifier,
+
   /// ARN for the DB instance.
-  final String? dbInstanceArn;
+  final String? dbInstanceArn,
+
   /// Name of the compute and memory capacity class of the DB instance.
-  final String? dbInstanceClass;
-  final String? dbInstanceIdentifier;
+  final String? dbInstanceClass,
+  final String? dbInstanceIdentifier,
+
   /// Port that the DB instance listens on.
-  final int? dbInstancePort;
+  final int? dbInstancePort,
+
   /// Name of the initial database of this instance that was provided at create time, if one was specified when the DB instance was created. This same name is returned for the life of the DB instance.
-  final String? dbName;
+  final String? dbName,
+
   /// Provides the list of DB parameter groups applied to this DB instance.
-  final List<String>? dbParameterGroups;
+  final List<String>? dbParameterGroups,
+
   /// Name of the subnet group associated with the DB instance.
-  final String? dbSubnetGroup;
+  final String? dbSubnetGroup,
+
   /// List of log types to export to CloudWatch.
-  final List<String>? enabledCloudwatchLogsExports;
+  final List<String>? enabledCloudwatchLogsExports,
+
   /// Connection endpoint in `address:port` format.
-  final String? endpoint;
+  final String? endpoint,
+
   /// Provides the name of the database engine to be used for this DB instance.
-  final String? engine;
+  final String? engine,
+
   /// Database engine version.
-  final String? engineVersion;
+  final String? engineVersion,
+
   /// Canonical hosted zone ID of the DB instance (to be used in a Route 53 Alias record).
-  final String? hostedZoneId;
+  final String? hostedZoneId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Provisioned IOPS (I/O operations per second) value.
-  final int? iops;
+  final int? iops,
+
   /// Amazon Web Services KMS key identifier that is used to encrypt the secret.
-  final String? kmsKeyId;
+  final String? kmsKeyId,
+
   /// License model information for this DB instance.
-  final String? licenseModel;
+  final String? licenseModel,
+
   /// Provides the master user secret. Only available when `manageMasterUserPassword` is set to true. Documented below.
-  final List<GetInstanceMasterUserSecret>? masterUserSecrets;
+  final List<GetInstanceMasterUserSecret>? masterUserSecrets,
+
   /// Master username for the DB instance.
-  final String? masterUsername;
+  final String? masterUsername,
+
   /// Upper limit to which Amazon RDS can automatically scale the storage of the DB instance.
-  final int? maxAllocatedStorage;
+  final int? maxAllocatedStorage,
+
   /// Interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance.
-  final int? monitoringInterval;
+  final int? monitoringInterval,
+
   /// ARN for the IAM role that permits RDS to send Enhanced Monitoring metrics to CloudWatch Logs.
-  final String? monitoringRoleArn;
+  final String? monitoringRoleArn,
+
   /// If the DB instance is a Multi-AZ deployment.
-  final bool? multiAz;
+  final bool? multiAz,
+
   /// Whether the DB instance uses the multi-tenant configuration of the Oracle CDB architecture.
-  final bool? multiTenant;
+  final bool? multiTenant,
+
   /// Network type of the DB instance.
-  final String? networkType;
+  final String? networkType,
+
   /// Provides the list of option group memberships for this DB instance.
-  final List<String>? optionGroupMemberships;
+  final List<String>? optionGroupMemberships,
+
   /// Database endpoint port, primarily used by an Aurora DB cluster. For a conventional RDS DB instance, the `dbInstancePort` is typically the preferred choice.
-  final int? port;
+  final int? port,
+
   /// Daily time range during which automated backups are created.
-  final String? preferredBackupWindow;
+  final String? preferredBackupWindow,
+
   /// Weekly time range during which system maintenance can occur in UTC.
-  final String? preferredMaintenanceWindow;
+  final String? preferredMaintenanceWindow,
+
   /// Accessibility options for the DB instance.
-  final bool? publiclyAccessible;
-  final String? region;
+  final bool? publiclyAccessible,
+  final String? region,
+
   /// Identifier of the source DB that this is a replica of.
-  final String? replicateSourceDb;
+  final String? replicateSourceDb,
+
   /// Identifier of the source Multi-AZ DB cluster that this is a replica of.
-  final String? replicateSourceDbCluster;
+  final String? replicateSourceDbCluster,
+
   /// RDS Resource ID of this instance.
-  final String? resourceId;
+  final String? resourceId,
+
   /// Whether the DB instance is encrypted.
-  final bool? storageEncrypted;
+  final bool? storageEncrypted,
+
   /// Storage throughput value for the DB instance.
-  final int? storageThroughput;
+  final int? storageThroughput,
+
   /// Storage type associated with DB instance.
-  final String? storageType;
-  final Map<String, String>? tags;
+  final String? storageType,
+  final Map<String, String>? tags,
+
   /// Time zone of the DB instance.
-  final String? timezone;
+  final String? timezone,
+
   /// Order in which the instances are upgraded (`first`, `second`, `last`). See [the AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Maintenance.AMVU.UpgradeRollout.html) for details.
-  final String? upgradeRolloutOrder;
+  final String? upgradeRolloutOrder,
+
   /// Provides a list of VPC security group elements that the DB instance belongs to.
-  final List<String>? vpcSecurityGroups;
-
-  /// Creates a new [GetInstanceResult].
-  /// [address] Hostname of the RDS instance. See also `endpoint` and `port`.
-  /// [allocatedStorage] Allocated storage size specified in gigabytes.
-  /// [autoMinorVersionUpgrade] Whether minor version patches are applied automatically.
-  /// [availabilityZone] Name of the Availability Zone the DB instance is located in.
-  /// [backupRetentionPeriod] Number of days for which automatic DB snapshots are retained.
-  /// [caCertIdentifier] Identifier of the CA certificate for the DB instance.
-  /// [databaseInsightsMode] Mode of Database Insights that is enabled for the DB instance.
-  /// [dbClusterIdentifier] If the DB instance is a member of a DB cluster, contains the name of the DB cluster that the DB instance is a member of.
-  /// [dbInstanceArn] ARN for the DB instance.
-  /// [dbInstanceClass] Name of the compute and memory capacity class of the DB instance.
-  /// [dbInstanceIdentifier] Optional.
-  /// [dbInstancePort] Port that the DB instance listens on.
-  /// [dbName] Name of the initial database of this instance that was provided at create time, if one was specified when the DB instance was created. This same name is returned for the life of the DB instance.
-  /// [dbParameterGroups] Provides the list of DB parameter groups applied to this DB instance.
-  /// [dbSubnetGroup] Name of the subnet group associated with the DB instance.
-  /// [enabledCloudwatchLogsExports] List of log types to export to CloudWatch.
-  /// [endpoint] Connection endpoint in `address:port` format.
-  /// [engine] Provides the name of the database engine to be used for this DB instance.
-  /// [engineVersion] Database engine version.
-  /// [hostedZoneId] Canonical hosted zone ID of the DB instance (to be used in a Route 53 Alias record).
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [iops] Provisioned IOPS (I/O operations per second) value.
-  /// [kmsKeyId] Amazon Web Services KMS key identifier that is used to encrypt the secret.
-  /// [licenseModel] License model information for this DB instance.
-  /// [masterUserSecrets] Provides the master user secret. Only available when `manageMasterUserPassword` is set to true. Documented below.
-  /// [masterUsername] Master username for the DB instance.
-  /// [maxAllocatedStorage] Upper limit to which Amazon RDS can automatically scale the storage of the DB instance.
-  /// [monitoringInterval] Interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance.
-  /// [monitoringRoleArn] ARN for the IAM role that permits RDS to send Enhanced Monitoring metrics to CloudWatch Logs.
-  /// [multiAz] If the DB instance is a Multi-AZ deployment.
-  /// [multiTenant] Whether the DB instance uses the multi-tenant configuration of the Oracle CDB architecture.
-  /// [networkType] Network type of the DB instance.
-  /// [optionGroupMemberships] Provides the list of option group memberships for this DB instance.
-  /// [port] Database endpoint port, primarily used by an Aurora DB cluster. For a conventional RDS DB instance, the `dbInstancePort` is typically the preferred choice.
-  /// [preferredBackupWindow] Daily time range during which automated backups are created.
-  /// [preferredMaintenanceWindow] Weekly time range during which system maintenance can occur in UTC.
-  /// [publiclyAccessible] Accessibility options for the DB instance.
-  /// [region] Optional.
-  /// [replicateSourceDb] Identifier of the source DB that this is a replica of.
-  /// [replicateSourceDbCluster] Identifier of the source Multi-AZ DB cluster that this is a replica of.
-  /// [resourceId] RDS Resource ID of this instance.
-  /// [storageEncrypted] Whether the DB instance is encrypted.
-  /// [storageThroughput] Storage throughput value for the DB instance.
-  /// [storageType] Storage type associated with DB instance.
-  /// [tags] Optional.
-  /// [timezone] Time zone of the DB instance.
-  /// [upgradeRolloutOrder] Order in which the instances are upgraded (`first`, `second`, `last`). See [the AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Maintenance.AMVU.UpgradeRollout.html) for details.
-  /// [vpcSecurityGroups] Provides a list of VPC security group elements that the DB instance belongs to.
-  const GetInstanceResult({
-    this.address,
-    this.allocatedStorage,
-    this.autoMinorVersionUpgrade,
-    this.availabilityZone,
-    this.backupRetentionPeriod,
-    this.caCertIdentifier,
-    this.databaseInsightsMode,
-    this.dbClusterIdentifier,
-    this.dbInstanceArn,
-    this.dbInstanceClass,
-    this.dbInstanceIdentifier,
-    this.dbInstancePort,
-    this.dbName,
-    this.dbParameterGroups,
-    this.dbSubnetGroup,
-    this.enabledCloudwatchLogsExports,
-    this.endpoint,
-    this.engine,
-    this.engineVersion,
-    this.hostedZoneId,
-    this.id,
-    this.iops,
-    this.kmsKeyId,
-    this.licenseModel,
-    this.masterUserSecrets,
-    this.masterUsername,
-    this.maxAllocatedStorage,
-    this.monitoringInterval,
-    this.monitoringRoleArn,
-    this.multiAz,
-    this.multiTenant,
-    this.networkType,
-    this.optionGroupMemberships,
-    this.port,
-    this.preferredBackupWindow,
-    this.preferredMaintenanceWindow,
-    this.publiclyAccessible,
-    this.region,
-    this.replicateSourceDb,
-    this.replicateSourceDbCluster,
-    this.resourceId,
-    this.storageEncrypted,
-    this.storageThroughput,
-    this.storageType,
-    this.tags,
-    this.timezone,
-    this.upgradeRolloutOrder,
-    this.vpcSecurityGroups,
-  });
-
+  final List<String>? vpcSecurityGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
@@ -225,7 +170,14 @@ class GetInstanceResult {
       'iops': ?iops,
       'kmsKeyId': ?kmsKeyId,
       'licenseModel': ?licenseModel,
-      'masterUserSecrets': ?(() { final guardedValue = masterUserSecrets; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceMasterUserSecret, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'masterUserSecrets': ?switch (masterUserSecrets) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceMasterUserSecret,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'masterUsername': ?masterUsername,
       'maxAllocatedStorage': ?maxAllocatedStorage,
       'monitoringInterval': ?monitoringInterval,
@@ -252,56 +204,162 @@ class GetInstanceResult {
     };
   }
 
-  factory GetInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetInstanceResult(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      allocatedStorage: (() { final guardedValue = map['allocatedStorage']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      autoMinorVersionUpgrade: (() { final guardedValue = map['autoMinorVersionUpgrade']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      backupRetentionPeriod: (() { final guardedValue = map['backupRetentionPeriod']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      caCertIdentifier: (() { final guardedValue = map['caCertIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      databaseInsightsMode: (() { final guardedValue = map['databaseInsightsMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbClusterIdentifier: (() { final guardedValue = map['dbClusterIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbInstanceArn: (() { final guardedValue = map['dbInstanceArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbInstanceClass: (() { final guardedValue = map['dbInstanceClass']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbInstanceIdentifier: (() { final guardedValue = map['dbInstanceIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbInstancePort: (() { final guardedValue = map['dbInstancePort']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      dbName: (() { final guardedValue = map['dbName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dbParameterGroups: (() { final guardedValue = map['dbParameterGroups']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      dbSubnetGroup: (() { final guardedValue = map['dbSubnetGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabledCloudwatchLogsExports: (() { final guardedValue = map['enabledCloudwatchLogsExports']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engineVersion: (() { final guardedValue = map['engineVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hostedZoneId: (() { final guardedValue = map['hostedZoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      iops: (() { final guardedValue = map['iops']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      licenseModel: (() { final guardedValue = map['licenseModel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      masterUserSecrets: (() { final guardedValue = map['masterUserSecrets']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceMasterUserSecret>(guardedValue, (value) => GetInstanceMasterUserSecret.fromMap((value as Map).cast<String, dynamic>())); })(),
-      masterUsername: (() { final guardedValue = map['masterUsername']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxAllocatedStorage: (() { final guardedValue = map['maxAllocatedStorage']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      monitoringInterval: (() { final guardedValue = map['monitoringInterval']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      monitoringRoleArn: (() { final guardedValue = map['monitoringRoleArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      multiAz: (() { final guardedValue = map['multiAz']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      multiTenant: (() { final guardedValue = map['multiTenant']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      optionGroupMemberships: (() { final guardedValue = map['optionGroupMemberships']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      preferredBackupWindow: (() { final guardedValue = map['preferredBackupWindow']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      preferredMaintenanceWindow: (() { final guardedValue = map['preferredMaintenanceWindow']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publiclyAccessible: (() { final guardedValue = map['publiclyAccessible']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      replicateSourceDb: (() { final guardedValue = map['replicateSourceDb']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      replicateSourceDbCluster: (() { final guardedValue = map['replicateSourceDbCluster']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageEncrypted: (() { final guardedValue = map['storageEncrypted']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      storageThroughput: (() { final guardedValue = map['storageThroughput']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      storageType: (() { final guardedValue = map['storageType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      timezone: (() { final guardedValue = map['timezone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      upgradeRolloutOrder: (() { final guardedValue = map['upgradeRolloutOrder']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vpcSecurityGroups: (() { final guardedValue = map['vpcSecurityGroups']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptional(map['address'], pulumi.decodeString),
+      allocatedStorage: pulumi.decodeOptional(
+        map['allocatedStorage'],
+        pulumi.decodeInt,
+      ),
+      autoMinorVersionUpgrade: pulumi.decodeOptional(
+        map['autoMinorVersionUpgrade'],
+        pulumi.decodeBool,
+      ),
+      availabilityZone: pulumi.decodeOptional(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      backupRetentionPeriod: pulumi.decodeOptional(
+        map['backupRetentionPeriod'],
+        pulumi.decodeInt,
+      ),
+      caCertIdentifier: pulumi.decodeOptional(
+        map['caCertIdentifier'],
+        pulumi.decodeString,
+      ),
+      databaseInsightsMode: pulumi.decodeOptional(
+        map['databaseInsightsMode'],
+        pulumi.decodeString,
+      ),
+      dbClusterIdentifier: pulumi.decodeOptional(
+        map['dbClusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      dbInstanceArn: pulumi.decodeOptional(
+        map['dbInstanceArn'],
+        pulumi.decodeString,
+      ),
+      dbInstanceClass: pulumi.decodeOptional(
+        map['dbInstanceClass'],
+        pulumi.decodeString,
+      ),
+      dbInstanceIdentifier: pulumi.decodeOptional(
+        map['dbInstanceIdentifier'],
+        pulumi.decodeString,
+      ),
+      dbInstancePort: pulumi.decodeOptional(
+        map['dbInstancePort'],
+        pulumi.decodeInt,
+      ),
+      dbName: pulumi.decodeOptional(map['dbName'], pulumi.decodeString),
+      dbParameterGroups: pulumi.decodeOptional(
+        map['dbParameterGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dbSubnetGroup: pulumi.decodeOptional(
+        map['dbSubnetGroup'],
+        pulumi.decodeString,
+      ),
+      enabledCloudwatchLogsExports: pulumi.decodeOptional(
+        map['enabledCloudwatchLogsExports'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      engine: pulumi.decodeOptional(map['engine'], pulumi.decodeString),
+      engineVersion: pulumi.decodeOptional(
+        map['engineVersion'],
+        pulumi.decodeString,
+      ),
+      hostedZoneId: pulumi.decodeOptional(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      iops: pulumi.decodeOptional(map['iops'], pulumi.decodeInt),
+      kmsKeyId: pulumi.decodeOptional(map['kmsKeyId'], pulumi.decodeString),
+      licenseModel: pulumi.decodeOptional(
+        map['licenseModel'],
+        pulumi.decodeString,
+      ),
+      masterUserSecrets: pulumi.decodeOptional(
+        map['masterUserSecrets'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceMasterUserSecret.fromMap),
+      ),
+      masterUsername: pulumi.decodeOptional(
+        map['masterUsername'],
+        pulumi.decodeString,
+      ),
+      maxAllocatedStorage: pulumi.decodeOptional(
+        map['maxAllocatedStorage'],
+        pulumi.decodeInt,
+      ),
+      monitoringInterval: pulumi.decodeOptional(
+        map['monitoringInterval'],
+        pulumi.decodeInt,
+      ),
+      monitoringRoleArn: pulumi.decodeOptional(
+        map['monitoringRoleArn'],
+        pulumi.decodeString,
+      ),
+      multiAz: pulumi.decodeOptional(map['multiAz'], pulumi.decodeBool),
+      multiTenant: pulumi.decodeOptional(map['multiTenant'], pulumi.decodeBool),
+      networkType: pulumi.decodeOptional(
+        map['networkType'],
+        pulumi.decodeString,
+      ),
+      optionGroupMemberships: pulumi.decodeOptional(
+        map['optionGroupMemberships'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      port: pulumi.decodeOptional(map['port'], pulumi.decodeInt),
+      preferredBackupWindow: pulumi.decodeOptional(
+        map['preferredBackupWindow'],
+        pulumi.decodeString,
+      ),
+      preferredMaintenanceWindow: pulumi.decodeOptional(
+        map['preferredMaintenanceWindow'],
+        pulumi.decodeString,
+      ),
+      publiclyAccessible: pulumi.decodeOptional(
+        map['publiclyAccessible'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      replicateSourceDb: pulumi.decodeOptional(
+        map['replicateSourceDb'],
+        pulumi.decodeString,
+      ),
+      replicateSourceDbCluster: pulumi.decodeOptional(
+        map['replicateSourceDbCluster'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptional(map['resourceId'], pulumi.decodeString),
+      storageEncrypted: pulumi.decodeOptional(
+        map['storageEncrypted'],
+        pulumi.decodeBool,
+      ),
+      storageThroughput: pulumi.decodeOptional(
+        map['storageThroughput'],
+        pulumi.decodeInt,
+      ),
+      storageType: pulumi.decodeOptional(
+        map['storageType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timezone: pulumi.decodeOptional(map['timezone'], pulumi.decodeString),
+      upgradeRolloutOrder: pulumi.decodeOptional(
+        map['upgradeRolloutOrder'],
+        pulumi.decodeString,
+      ),
+      vpcSecurityGroups: pulumi.decodeOptional(
+        map['vpcSecurityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

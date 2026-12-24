@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration detail for datastore
-class GoogleCloudApigeeV1DatastoreConfig {
+class const GoogleCloudApigeeV1DatastoreConfig({
   /// Name of the Cloud Storage bucket. Required for `gcs` target_type.
-  final pulumi.Input<String?>? bucketName;
+  final pulumi.Input<String?>? bucketName,
+
   /// BigQuery dataset name Required for `bigquery` target_type.
-  final pulumi.Input<String?>? datasetName;
+  final pulumi.Input<String?>? datasetName,
+
   /// Path of Cloud Storage bucket Required for `gcs` target_type.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// GCP project in which the datastore exists
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// Prefix of BigQuery table Required for `bigquery` target_type.
-  final pulumi.Input<String?>? tablePrefix;
-
-  /// Creates a new [GoogleCloudApigeeV1DatastoreConfig].
-  /// [bucketName] Name of the Cloud Storage bucket. Required for `gcs` target_type.
-  /// [datasetName] BigQuery dataset name Required for `bigquery` target_type.
-  /// [path] Path of Cloud Storage bucket Required for `gcs` target_type.
-  /// [project] GCP project in which the datastore exists
-  /// [tablePrefix] Prefix of BigQuery table Required for `bigquery` target_type.
-  const GoogleCloudApigeeV1DatastoreConfig({
-    this.bucketName,
-    this.datasetName,
-    this.path,
-    required this.project,
-    this.tablePrefix,
-  });
-
+  final pulumi.Input<String?>? tablePrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -39,13 +29,22 @@ class GoogleCloudApigeeV1DatastoreConfig {
     };
   }
 
-  factory GoogleCloudApigeeV1DatastoreConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1DatastoreConfig(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      datasetName: (() { final guardedValue = map['datasetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      tablePrefix: (() { final guardedValue = map['tablePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      datasetName: pulumi.decodeOptionalInput(
+        map['datasetName'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      tablePrefix: pulumi.decodeOptionalInput(
+        map['tablePrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

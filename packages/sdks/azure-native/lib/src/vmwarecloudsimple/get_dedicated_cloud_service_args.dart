@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDedicatedCloudService.
 /// {@endtemplate}
 /// {@macro pulumi_vmwarecloudsimple_get_dedicated_cloud_service_args_doc}
-class GetDedicatedCloudServiceArgs {
+class const GetDedicatedCloudServiceArgs({
   /// dedicated cloud Service name
-  final pulumi.Input<String> dedicatedCloudServiceName;
+  required final pulumi.Input<String> dedicatedCloudServiceName,
+
   /// The name of the resource group
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDedicatedCloudServiceArgs].
-  /// [dedicatedCloudServiceName] dedicated cloud Service name
-  /// [resourceGroupName] The name of the resource group
-  const GetDedicatedCloudServiceArgs({
-    required this.dedicatedCloudServiceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dedicatedCloudServiceName': dedicatedCloudServiceName,
@@ -27,10 +20,16 @@ class GetDedicatedCloudServiceArgs {
     };
   }
 
-  factory GetDedicatedCloudServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedCloudServiceArgs(
-      dedicatedCloudServiceName: pulumi.Input.fromValue(map['dedicatedCloudServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dedicatedCloudServiceName: pulumi.decodeInput(
+        map['dedicatedCloudServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

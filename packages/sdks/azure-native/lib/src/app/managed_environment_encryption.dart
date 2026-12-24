@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Peer traffic encryption settings for the Managed Environment
-class ManagedEnvironmentEncryption {
+class const ManagedEnvironmentEncryption({
   /// Boolean indicating whether the peer traffic encryption is enabled
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ManagedEnvironmentEncryption].
-  /// [enabled] Boolean indicating whether the peer traffic encryption is enabled
-  const ManagedEnvironmentEncryption({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ManagedEnvironmentEncryption.fromMap(Map<String, dynamic> map) {
-    return ManagedEnvironmentEncryption(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

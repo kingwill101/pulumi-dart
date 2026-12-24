@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_artifact_manifest_args.dart';
 import 'get_artifact_manifest_result.dart';
 import 'get_artifact_store_args.dart';
@@ -66,11 +67,13 @@ pulumi.Output<GetArtifactManifestResult> getArtifactManifestOutput(
   GetArtifactManifestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getArtifactManifest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactManifestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getArtifactManifest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactManifestResult.fromMap);
 }
 
 /// Gets information about the specified artifact store.
@@ -97,11 +100,13 @@ pulumi.Output<GetArtifactStoreResult> getArtifactStoreOutput(
   GetArtifactStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getArtifactStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getArtifactStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactStoreResult.fromMap);
 }
 
 /// Gets information about the specified configuration group schema.
@@ -124,15 +129,18 @@ Future<GetConfigurationGroupSchemaResult> getConfigurationGroupSchema(
   return GetConfigurationGroupSchemaResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationGroupSchemaResult> getConfigurationGroupSchemaOutput(
+pulumi.Output<GetConfigurationGroupSchemaResult>
+getConfigurationGroupSchemaOutput(
   GetConfigurationGroupSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getConfigurationGroupSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationGroupSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getConfigurationGroupSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationGroupSchemaResult.fromMap);
 }
 
 /// Gets information about the specified hybrid configuration group values.
@@ -155,15 +163,18 @@ Future<GetConfigurationGroupValueResult> getConfigurationGroupValue(
   return GetConfigurationGroupValueResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationGroupValueResult> getConfigurationGroupValueOutput(
+pulumi.Output<GetConfigurationGroupValueResult>
+getConfigurationGroupValueOutput(
   GetConfigurationGroupValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getConfigurationGroupValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationGroupValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getConfigurationGroupValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationGroupValueResult.fromMap);
 }
 
 /// Gets information about the specified device.
@@ -188,11 +199,13 @@ pulumi.Output<GetDeviceResult> getDeviceOutput(
   GetDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceResult.fromMap);
 }
 
 /// Gets information about the specified network function resource.
@@ -219,11 +232,13 @@ pulumi.Output<GetNetworkFunctionResult> getNetworkFunctionOutput(
   GetNetworkFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getNetworkFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getNetworkFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFunctionResult.fromMap);
 }
 
 /// Gets information about the specified networkFunctionDefinition group.
@@ -233,7 +248,8 @@ pulumi.Output<GetNetworkFunctionResult> getNetworkFunctionOutput(
 /// Other available API versions: 2023-09-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native hybridnetwork [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_hybridnetwork_get_network_function_definition_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFunctionDefinitionGroupResult> getNetworkFunctionDefinitionGroup(
+Future<GetNetworkFunctionDefinitionGroupResult>
+getNetworkFunctionDefinitionGroup(
   GetNetworkFunctionDefinitionGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -246,15 +262,18 @@ Future<GetNetworkFunctionDefinitionGroupResult> getNetworkFunctionDefinitionGrou
   return GetNetworkFunctionDefinitionGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFunctionDefinitionGroupResult> getNetworkFunctionDefinitionGroupOutput(
+pulumi.Output<GetNetworkFunctionDefinitionGroupResult>
+getNetworkFunctionDefinitionGroupOutput(
   GetNetworkFunctionDefinitionGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getNetworkFunctionDefinitionGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFunctionDefinitionGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getNetworkFunctionDefinitionGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFunctionDefinitionGroupResult.fromMap);
 }
 
 /// Gets information about a network function definition version.
@@ -264,7 +283,8 @@ pulumi.Output<GetNetworkFunctionDefinitionGroupResult> getNetworkFunctionDefinit
 /// Other available API versions: 2023-09-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native hybridnetwork [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_hybridnetwork_get_network_function_definition_version_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkFunctionDefinitionVersionResult> getNetworkFunctionDefinitionVersion(
+Future<GetNetworkFunctionDefinitionVersionResult>
+getNetworkFunctionDefinitionVersion(
   GetNetworkFunctionDefinitionVersionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -277,15 +297,18 @@ Future<GetNetworkFunctionDefinitionVersionResult> getNetworkFunctionDefinitionVe
   return GetNetworkFunctionDefinitionVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkFunctionDefinitionVersionResult> getNetworkFunctionDefinitionVersionOutput(
+pulumi.Output<GetNetworkFunctionDefinitionVersionResult>
+getNetworkFunctionDefinitionVersionOutput(
   GetNetworkFunctionDefinitionVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getNetworkFunctionDefinitionVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkFunctionDefinitionVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getNetworkFunctionDefinitionVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkFunctionDefinitionVersionResult.fromMap);
 }
 
 /// Gets information about the specified networkServiceDesign group.
@@ -308,15 +331,18 @@ Future<GetNetworkServiceDesignGroupResult> getNetworkServiceDesignGroup(
   return GetNetworkServiceDesignGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkServiceDesignGroupResult> getNetworkServiceDesignGroupOutput(
+pulumi.Output<GetNetworkServiceDesignGroupResult>
+getNetworkServiceDesignGroupOutput(
   GetNetworkServiceDesignGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getNetworkServiceDesignGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkServiceDesignGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getNetworkServiceDesignGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkServiceDesignGroupResult.fromMap);
 }
 
 /// Gets information about a network service design version.
@@ -339,15 +365,18 @@ Future<GetNetworkServiceDesignVersionResult> getNetworkServiceDesignVersion(
   return GetNetworkServiceDesignVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkServiceDesignVersionResult> getNetworkServiceDesignVersionOutput(
+pulumi.Output<GetNetworkServiceDesignVersionResult>
+getNetworkServiceDesignVersionOutput(
   GetNetworkServiceDesignVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getNetworkServiceDesignVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkServiceDesignVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getNetworkServiceDesignVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkServiceDesignVersionResult.fromMap);
 }
 
 /// Gets information about the specified publisher.
@@ -374,11 +403,13 @@ pulumi.Output<GetPublisherResult> getPublisherOutput(
   GetPublisherArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getPublisher',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublisherResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getPublisher',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublisherResult.fromMap);
 }
 
 /// Gets information about the specified network site.
@@ -405,11 +436,13 @@ pulumi.Output<GetSiteResult> getSiteOutput(
   GetSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteResult.fromMap);
 }
 
 /// Gets information about the specified site network service.
@@ -436,11 +469,13 @@ pulumi.Output<GetSiteNetworkServiceResult> getSiteNetworkServiceOutput(
   GetSiteNetworkServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getSiteNetworkService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteNetworkServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getSiteNetworkService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteNetworkServiceResult.fromMap);
 }
 
 /// Gets information about the specified vendor.
@@ -465,11 +500,13 @@ pulumi.Output<GetVendorResult> getVendorOutput(
   GetVendorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getVendor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVendorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getVendor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVendorResult.fromMap);
 }
 
 /// Gets the preview information of a vendor sku.
@@ -494,11 +531,13 @@ pulumi.Output<GetVendorSkuPreviewResult> getVendorSkuPreviewOutput(
   GetVendorSkuPreviewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getVendorSkuPreview',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVendorSkuPreviewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getVendorSkuPreview',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVendorSkuPreviewResult.fromMap);
 }
 
 /// Gets information about the specified sku.
@@ -523,11 +562,13 @@ pulumi.Output<GetVendorSkusResult> getVendorSkusOutput(
   GetVendorSkusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:getVendorSkus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVendorSkusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:getVendorSkus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVendorSkusResult.fromMap);
 }
 
 /// List credential for publishing artifacts defined in artifact manifest.
@@ -550,15 +591,18 @@ Future<ListArtifactManifestCredentialResult> listArtifactManifestCredential(
   return ListArtifactManifestCredentialResult.fromMap(result);
 }
 
-pulumi.Output<ListArtifactManifestCredentialResult> listArtifactManifestCredentialOutput(
+pulumi.Output<ListArtifactManifestCredentialResult>
+listArtifactManifestCredentialOutput(
   ListArtifactManifestCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:listArtifactManifestCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListArtifactManifestCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:listArtifactManifestCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListArtifactManifestCredentialResult.fromMap);
 }
 
 /// List network fabric controllers to artifact stores
@@ -566,7 +610,8 @@ pulumi.Output<ListArtifactManifestCredentialResult> listArtifactManifestCredenti
 /// Uses Azure REST API version 2024-04-15.
 /// [args] Arguments passed to this invoke. {@macro pulumi_hybridnetwork_list_artifact_store_network_fabric_controller_private_end_points_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult> listArtifactStoreNetworkFabricControllerPrivateEndPoints(
+Future<ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult>
+listArtifactStoreNetworkFabricControllerPrivateEndPoints(
   ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -576,18 +621,25 @@ Future<ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult> listArtif
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult.fromMap(result);
+  return ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult> listArtifactStoreNetworkFabricControllerPrivateEndPointsOutput(
+pulumi.Output<ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult>
+listArtifactStoreNetworkFabricControllerPrivateEndPointsOutput(
   ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:listArtifactStoreNetworkFabricControllerPrivateEndPoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:listArtifactStoreNetworkFabricControllerPrivateEndPoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult.fromMap,
+      );
 }
 
 /// List manual private endpoints on artifact stores
@@ -595,7 +647,8 @@ pulumi.Output<ListArtifactStoreNetworkFabricControllerPrivateEndPointsResult> li
 /// Uses Azure REST API version 2024-04-15.
 /// [args] Arguments passed to this invoke. {@macro pulumi_hybridnetwork_list_artifact_store_private_end_points_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListArtifactStorePrivateEndPointsResult> listArtifactStorePrivateEndPoints(
+Future<ListArtifactStorePrivateEndPointsResult>
+listArtifactStorePrivateEndPoints(
   ListArtifactStorePrivateEndPointsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -608,15 +661,18 @@ Future<ListArtifactStorePrivateEndPointsResult> listArtifactStorePrivateEndPoint
   return ListArtifactStorePrivateEndPointsResult.fromMap(result);
 }
 
-pulumi.Output<ListArtifactStorePrivateEndPointsResult> listArtifactStorePrivateEndPointsOutput(
+pulumi.Output<ListArtifactStorePrivateEndPointsResult>
+listArtifactStorePrivateEndPointsOutput(
   ListArtifactStorePrivateEndPointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:listArtifactStorePrivateEndPoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListArtifactStorePrivateEndPointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:listArtifactStorePrivateEndPoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListArtifactStorePrivateEndPointsResult.fromMap);
 }
 
 /// List the registration key for the device.
@@ -641,11 +697,13 @@ pulumi.Output<ListDeviceRegistrationKeyResult> listDeviceRegistrationKeyOutput(
   ListDeviceRegistrationKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:listDeviceRegistrationKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDeviceRegistrationKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:listDeviceRegistrationKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDeviceRegistrationKeyResult.fromMap);
 }
 
 /// Generate credentials for publishing SKU images.
@@ -670,9 +728,11 @@ pulumi.Output<ListVendorSkusCredentialResult> listVendorSkusCredentialOutput(
   ListVendorSkusCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridnetwork:listVendorSkusCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListVendorSkusCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridnetwork:listVendorSkusCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListVendorSkusCredentialResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_space_iam_policy_args.dart';
 import 'get_space_iam_policy_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetSpaceIamPolicyResult> getSpaceIamPolicyOutput(
   GetSpaceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:designcenter/getSpaceIamPolicy:getSpaceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpaceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:designcenter/getSpaceIamPolicy:getSpaceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpaceIamPolicyResult.fromMap);
 }

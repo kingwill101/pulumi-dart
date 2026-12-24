@@ -1,27 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_policy_rule_preconfigured_waf_config_exclusion_compute_beta.dart';
 
-class SecurityPolicyRulePreconfiguredWafConfigComputeBeta {
+class const SecurityPolicyRulePreconfiguredWafConfigComputeBeta({
   /// A list of exclusions to apply during preconfigured WAF evaluation.
-  final pulumi.Input<List<SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta>?>? exclusions;
-
-  /// Creates a new [SecurityPolicyRulePreconfiguredWafConfigComputeBeta].
-  /// [exclusions] A list of exclusions to apply during preconfigured WAF evaluation.
-  const SecurityPolicyRulePreconfiguredWafConfigComputeBeta({
-    this.exclusions,
-  });
-
+  final pulumi.Input<
+    List<SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta>?
+  >?
+  exclusions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'exclusions': ?pulumi.Input.mapOptionalInputValue<List<SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta>, List<Map<String, dynamic>>>(exclusions, (value) => pulumi.Input.encodeList<SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exclusions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta>,
+            List<Map<String, dynamic>>
+          >(
+            exclusions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory SecurityPolicyRulePreconfiguredWafConfigComputeBeta.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyRulePreconfiguredWafConfigComputeBeta(
-      exclusions: (() { final guardedValue = map['exclusions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta>(guardedValue, (value) => SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exclusions: pulumi.decodeOptionalInput(
+        map['exclusions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityPolicyRulePreconfiguredWafConfigExclusionComputeBeta.fromMap,
+        ),
+      ),
     );
   }
 }

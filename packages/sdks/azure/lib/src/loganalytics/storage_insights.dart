@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_insights_args.dart';
 import 'storage_insights_state.dart';
 
@@ -320,16 +321,22 @@ import 'storage_insights_state.dart';
 class StorageInsights extends pulumi.CustomResource {
   /// The names of the blob containers that the workspace should read.
   late final pulumi.Output<List<String>?> blobContainerNames;
+
   /// The name which should be used for this Log Analytics Storage Insights. Changing this forces a new Log Analytics Storage Insights to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Log Analytics Storage Insights should exist. Changing this forces a new Log Analytics Storage Insights to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the Storage Account used by this Log Analytics Storage Insights.
   late final pulumi.Output<String> storageAccountId;
+
   /// The storage access key to be used to connect to the storage account.
   late final pulumi.Output<String> storageAccountKey;
+
   /// The names of the Azure tables that the workspace should read.
   late final pulumi.Output<List<String>?> tableNames;
+
   /// The ID of the Log Analytics Workspace within which the Storage Insights should exist. Changing this forces a new Log Analytics Storage Insights to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -342,18 +349,33 @@ class StorageInsights extends pulumi.CustomResource {
     StorageInsightsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/storageInsights:StorageInsights',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['storageAccountKey'],
-        ) {
-    blobContainerNames = registerOutput<List<String>?>('blobContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:loganalytics/storageInsights:StorageInsights',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['storageAccountKey'],
+       ) {
+    blobContainerNames = registerOutput<List<String>?>(
+      'blobContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageAccountId = registerOutput<String>('storageAccountId');
-    storageAccountKey = registerOutput<String>('storageAccountKey', isSecret: true);
-    tableNames = registerOutput<List<String>?>('tableNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountKey = registerOutput<String>(
+      'storageAccountKey',
+      isSecret: true,
+    );
+    tableNames = registerOutput<List<String>?>(
+      'tableNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -376,17 +398,32 @@ class StorageInsights extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/storageInsights:StorageInsights',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    blobContainerNames = registerOutput<List<String>?>('blobContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:loganalytics/storageInsights:StorageInsights',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    blobContainerNames = registerOutput<List<String>?>(
+      'blobContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageAccountId = registerOutput<String>('storageAccountId');
-    storageAccountKey = registerOutput<String>('storageAccountKey', isSecret: true);
-    tableNames = registerOutput<List<String>?>('tableNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountKey = registerOutput<String>(
+      'storageAccountKey',
+      isSecret: true,
+    );
+    tableNames = registerOutput<List<String>?>(
+      'tableNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -397,15 +434,30 @@ class StorageInsights extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['storageAccountKey'],
+        additionalSecretOutputs: const ['storageAccountKey'],
         isResourceReference: true,
       ) {
-    blobContainerNames = registerOutput<List<String>?>('blobContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    blobContainerNames = registerOutput<List<String>?>(
+      'blobContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageAccountId = registerOutput<String>('storageAccountId');
-    storageAccountKey = registerOutput<String>('storageAccountKey', isSecret: true);
-    tableNames = registerOutput<List<String>?>('tableNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountKey = registerOutput<String>(
+      'storageAccountKey',
+      isSecret: true,
+    );
+    tableNames = registerOutput<List<String>?>(
+      'tableNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoleDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_role_definition_args_doc}
-class GetRoleDefinitionArgs {
+class const GetRoleDefinitionArgs({
   /// The ID of the role definition.
-  final pulumi.Input<String> roleDefinitionId;
+  required final pulumi.Input<String> roleDefinitionId,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetRoleDefinitionArgs].
-  /// [roleDefinitionId] The ID of the role definition.
-  /// [scope] The fully qualified Azure Resource manager identifier of the resource.
-  const GetRoleDefinitionArgs({
-    required this.roleDefinitionId,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleDefinitionId': roleDefinitionId,
@@ -27,10 +20,13 @@ class GetRoleDefinitionArgs {
     };
   }
 
-  factory GetRoleDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoleDefinitionArgs(
-      roleDefinitionId: pulumi.Input.fromValue(map['roleDefinitionId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleDefinitionId: pulumi.decodeInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

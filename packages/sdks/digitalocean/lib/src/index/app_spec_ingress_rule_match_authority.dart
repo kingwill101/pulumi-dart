@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppSpecIngressRuleMatchAuthority {
+class const AppSpecIngressRuleMatchAuthority({
   /// Exact match.
-  final pulumi.Input<String?>? exact;
-
-  /// Creates a new [AppSpecIngressRuleMatchAuthority].
-  /// [exact] Exact match.
-  const AppSpecIngressRuleMatchAuthority({
-    this.exact,
-  });
-
+  final pulumi.Input<String?>? exact,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exact': ?exact,
-    };
+    return <String, dynamic>{'exact': ?exact};
   }
 
-  factory AppSpecIngressRuleMatchAuthority.fromMap(Map<String, dynamic> map) {
-    return AppSpecIngressRuleMatchAuthority(
-      exact: (() { final guardedValue = map['exact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exact: pulumi.decodeOptionalInput(map['exact'], pulumi.decodeString),
     );
   }
 }

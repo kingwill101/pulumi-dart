@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'contact_details_response.dart';
 import 'copy_progress_response.dart';
 import 'data_export_details_response.dart';
@@ -15,152 +16,275 @@ import 'reverse_shipping_details_response.dart';
 import 'shipping_address_response.dart';
 
 /// Databox Job Details
-class DataBoxJobDetailsResponse {
+class const DataBoxJobDetailsResponse({
   /// Available actions on the job.
-  final pulumi.Input<List<String>> actions;
+  required final pulumi.Input<List<String>> actions,
+
   /// Shared access key to download the chain of custody logs
-  final pulumi.Input<String> chainOfCustodySasKey;
+  required final pulumi.Input<String> chainOfCustodySasKey,
+
   /// Contact details for notification and shipping.
-  final pulumi.Input<ContactDetailsResponse> contactDetails;
+  required final pulumi.Input<ContactDetailsResponse> contactDetails,
+
   /// List of copy log details.
-  final pulumi.Input<List<dynamic>> copyLogDetails;
+  required final pulumi.Input<List<dynamic>> copyLogDetails,
+
   /// Copy progress per storage account.
-  final pulumi.Input<List<CopyProgressResponse>> copyProgress;
+  required final pulumi.Input<List<CopyProgressResponse>> copyProgress,
+
   /// DataCenter code.
-  final pulumi.Input<String> dataCenterCode;
+  required final pulumi.Input<String> dataCenterCode,
+
   /// Details of the data to be exported from azure.
-  final pulumi.Input<List<DataExportDetailsResponse>?>? dataExportDetails;
+  final pulumi.Input<List<DataExportDetailsResponse>?>? dataExportDetails,
+
   /// Details of the data to be imported into azure.
-  final pulumi.Input<List<DataImportDetailsResponse>?>? dataImportDetails;
+  final pulumi.Input<List<DataImportDetailsResponse>?>? dataImportDetails,
+
   /// Datacenter address to ship to, for the given sku and storage location.
-  final pulumi.Input<dynamic> datacenterAddress;
+  required final pulumi.Input<dynamic> datacenterAddress,
+
   /// Delivery package shipping details.
-  final pulumi.Input<PackageShippingDetailsResponse> deliveryPackage;
+  required final pulumi.Input<PackageShippingDetailsResponse> deliveryPackage,
+
   /// Holds device data erasure details
-  final pulumi.Input<DeviceErasureDetailsResponse> deviceErasureDetails;
+  required final pulumi.Input<DeviceErasureDetailsResponse>
+  deviceErasureDetails,
+
   /// Set Device password for unlocking Databox. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+
-  final pulumi.Input<String?>? devicePassword;
+  final pulumi.Input<String?>? devicePassword,
+
   /// The expected size of the data, which needs to be transferred in this job, in terabytes.
-  final pulumi.Input<int?>? expectedDataSizeInTeraBytes;
+  final pulumi.Input<int?>? expectedDataSizeInTeraBytes,
+
   /// Indicates the type of job details.
   /// Expected value is 'DataBox'.
-  final pulumi.Input<String> jobDetailsType;
+  required final pulumi.Input<String> jobDetailsType,
+
   /// List of stages that run in the job.
-  final pulumi.Input<List<JobStagesResponse>> jobStages;
+  required final pulumi.Input<List<JobStagesResponse>> jobStages,
+
   /// Details about which key encryption type is being used.
-  final pulumi.Input<KeyEncryptionKeyResponse?>? keyEncryptionKey;
+  final pulumi.Input<KeyEncryptionKeyResponse?>? keyEncryptionKey,
+
   /// Last mitigation action performed on the job.
-  final pulumi.Input<LastMitigationActionOnJobResponse> lastMitigationActionOnJob;
+  required final pulumi.Input<LastMitigationActionOnJobResponse>
+  lastMitigationActionOnJob,
+
   /// Preferences for the order.
-  final pulumi.Input<PreferencesResponse?>? preferences;
+  final pulumi.Input<PreferencesResponse?>? preferences,
+
   /// Return package shipping details.
-  final pulumi.Input<PackageShippingDetailsResponse> returnPackage;
+  required final pulumi.Input<PackageShippingDetailsResponse> returnPackage,
+
   /// Shared access key to download the return shipment label
-  final pulumi.Input<String> reverseShipmentLabelSasKey;
+  required final pulumi.Input<String> reverseShipmentLabelSasKey,
+
   /// Optional Reverse Shipping details for order.
-  final pulumi.Input<ReverseShippingDetailsResponse?>? reverseShippingDetails;
+  final pulumi.Input<ReverseShippingDetailsResponse?>? reverseShippingDetails,
+
   /// Shipping address of the customer.
-  final pulumi.Input<ShippingAddressResponse?>? shippingAddress;
-
-  /// Creates a new [DataBoxJobDetailsResponse].
-  /// [actions] Available actions on the job.
-  /// [chainOfCustodySasKey] Shared access key to download the chain of custody logs
-  /// [contactDetails] Contact details for notification and shipping.
-  /// [copyLogDetails] List of copy log details.
-  /// [copyProgress] Copy progress per storage account.
-  /// [dataCenterCode] DataCenter code.
-  /// [dataExportDetails] Details of the data to be exported from azure.
-  /// [dataImportDetails] Details of the data to be imported into azure.
-  /// [datacenterAddress] Datacenter address to ship to, for the given sku and storage location.
-  /// [deliveryPackage] Delivery package shipping details.
-  /// [deviceErasureDetails] Holds device data erasure details
-  /// [devicePassword] Set Device password for unlocking Databox. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+
-  /// [expectedDataSizeInTeraBytes] The expected size of the data, which needs to be transferred in this job, in terabytes.
-  /// [jobDetailsType] Indicates the type of job details.
-  /// [jobStages] List of stages that run in the job.
-  /// [keyEncryptionKey] Details about which key encryption type is being used.
-  /// [lastMitigationActionOnJob] Last mitigation action performed on the job.
-  /// [preferences] Preferences for the order.
-  /// [returnPackage] Return package shipping details.
-  /// [reverseShipmentLabelSasKey] Shared access key to download the return shipment label
-  /// [reverseShippingDetails] Optional Reverse Shipping details for order.
-  /// [shippingAddress] Shipping address of the customer.
-  const DataBoxJobDetailsResponse({
-    required this.actions,
-    required this.chainOfCustodySasKey,
-    required this.contactDetails,
-    required this.copyLogDetails,
-    required this.copyProgress,
-    required this.dataCenterCode,
-    this.dataExportDetails,
-    this.dataImportDetails,
-    required this.datacenterAddress,
-    required this.deliveryPackage,
-    required this.deviceErasureDetails,
-    this.devicePassword,
-    this.expectedDataSizeInTeraBytes,
-    required this.jobDetailsType,
-    required this.jobStages,
-    this.keyEncryptionKey,
-    required this.lastMitigationActionOnJob,
-    this.preferences,
-    required this.returnPackage,
-    required this.reverseShipmentLabelSasKey,
-    this.reverseShippingDetails,
-    this.shippingAddress,
-  });
-
+  final pulumi.Input<ShippingAddressResponse?>? shippingAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
       'chainOfCustodySasKey': chainOfCustodySasKey,
-      'contactDetails': pulumi.Input.mapInputValue<ContactDetailsResponse, Map<String, dynamic>>(contactDetails, (value) => value.toMap()),
+      'contactDetails':
+          pulumi.Input.mapInputValue<
+            ContactDetailsResponse,
+            Map<String, dynamic>
+          >(contactDetails, (value) => value.toMap()),
       'copyLogDetails': copyLogDetails,
-      'copyProgress': pulumi.Input.mapInputValue<List<CopyProgressResponse>, List<Map<String, dynamic>>>(copyProgress, (value) => pulumi.Input.encodeList<CopyProgressResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'copyProgress':
+          pulumi.Input.mapInputValue<
+            List<CopyProgressResponse>,
+            List<Map<String, dynamic>>
+          >(
+            copyProgress,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CopyProgressResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dataCenterCode': dataCenterCode,
-      'dataExportDetails': ?pulumi.Input.mapOptionalInputValue<List<DataExportDetailsResponse>, List<Map<String, dynamic>>>(dataExportDetails, (value) => pulumi.Input.encodeList<DataExportDetailsResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'dataImportDetails': ?pulumi.Input.mapOptionalInputValue<List<DataImportDetailsResponse>, List<Map<String, dynamic>>>(dataImportDetails, (value) => pulumi.Input.encodeList<DataImportDetailsResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dataExportDetails':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DataExportDetailsResponse>,
+            List<Map<String, dynamic>>
+          >(
+            dataExportDetails,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DataExportDetailsResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'dataImportDetails':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DataImportDetailsResponse>,
+            List<Map<String, dynamic>>
+          >(
+            dataImportDetails,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DataImportDetailsResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'datacenterAddress': datacenterAddress,
-      'deliveryPackage': pulumi.Input.mapInputValue<PackageShippingDetailsResponse, Map<String, dynamic>>(deliveryPackage, (value) => value.toMap()),
-      'deviceErasureDetails': pulumi.Input.mapInputValue<DeviceErasureDetailsResponse, Map<String, dynamic>>(deviceErasureDetails, (value) => value.toMap()),
+      'deliveryPackage':
+          pulumi.Input.mapInputValue<
+            PackageShippingDetailsResponse,
+            Map<String, dynamic>
+          >(deliveryPackage, (value) => value.toMap()),
+      'deviceErasureDetails':
+          pulumi.Input.mapInputValue<
+            DeviceErasureDetailsResponse,
+            Map<String, dynamic>
+          >(deviceErasureDetails, (value) => value.toMap()),
       'devicePassword': ?devicePassword,
       'expectedDataSizeInTeraBytes': ?expectedDataSizeInTeraBytes,
       'jobDetailsType': jobDetailsType,
-      'jobStages': pulumi.Input.mapInputValue<List<JobStagesResponse>, List<Map<String, dynamic>>>(jobStages, (value) => pulumi.Input.encodeList<JobStagesResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'keyEncryptionKey': ?pulumi.Input.mapOptionalInputValue<KeyEncryptionKeyResponse, Map<String, dynamic>>(keyEncryptionKey, (value) => value.toMap()),
-      'lastMitigationActionOnJob': pulumi.Input.mapInputValue<LastMitigationActionOnJobResponse, Map<String, dynamic>>(lastMitigationActionOnJob, (value) => value.toMap()),
-      'preferences': ?pulumi.Input.mapOptionalInputValue<PreferencesResponse, Map<String, dynamic>>(preferences, (value) => value.toMap()),
-      'returnPackage': pulumi.Input.mapInputValue<PackageShippingDetailsResponse, Map<String, dynamic>>(returnPackage, (value) => value.toMap()),
+      'jobStages':
+          pulumi.Input.mapInputValue<
+            List<JobStagesResponse>,
+            List<Map<String, dynamic>>
+          >(
+            jobStages,
+            (value) =>
+                pulumi.Input.encodeList<
+                  JobStagesResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'keyEncryptionKey':
+          ?pulumi.Input.mapOptionalInputValue<
+            KeyEncryptionKeyResponse,
+            Map<String, dynamic>
+          >(keyEncryptionKey, (value) => value.toMap()),
+      'lastMitigationActionOnJob':
+          pulumi.Input.mapInputValue<
+            LastMitigationActionOnJobResponse,
+            Map<String, dynamic>
+          >(lastMitigationActionOnJob, (value) => value.toMap()),
+      'preferences':
+          ?pulumi.Input.mapOptionalInputValue<
+            PreferencesResponse,
+            Map<String, dynamic>
+          >(preferences, (value) => value.toMap()),
+      'returnPackage':
+          pulumi.Input.mapInputValue<
+            PackageShippingDetailsResponse,
+            Map<String, dynamic>
+          >(returnPackage, (value) => value.toMap()),
       'reverseShipmentLabelSasKey': reverseShipmentLabelSasKey,
-      'reverseShippingDetails': ?pulumi.Input.mapOptionalInputValue<ReverseShippingDetailsResponse, Map<String, dynamic>>(reverseShippingDetails, (value) => value.toMap()),
-      'shippingAddress': ?pulumi.Input.mapOptionalInputValue<ShippingAddressResponse, Map<String, dynamic>>(shippingAddress, (value) => value.toMap()),
+      'reverseShippingDetails':
+          ?pulumi.Input.mapOptionalInputValue<
+            ReverseShippingDetailsResponse,
+            Map<String, dynamic>
+          >(reverseShippingDetails, (value) => value.toMap()),
+      'shippingAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            ShippingAddressResponse,
+            Map<String, dynamic>
+          >(shippingAddress, (value) => value.toMap()),
     };
   }
 
-  factory DataBoxJobDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return DataBoxJobDetailsResponse(
-      actions: pulumi.Input.fromValue((map['actions'] as List).cast<String>()),
-      chainOfCustodySasKey: pulumi.Input.fromValue(map['chainOfCustodySasKey'] as String),
-      contactDetails: pulumi.Input.fromValue(ContactDetailsResponse.fromMap((map['contactDetails']! as Map).cast<String, dynamic>())),
-      copyLogDetails: pulumi.Input.fromValue((map['copyLogDetails'] as List).cast<dynamic>()),
-      copyProgress: pulumi.Input.fromValue(pulumi.Input.decodeList<CopyProgressResponse>(map['copyProgress']!, (value) => CopyProgressResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      dataCenterCode: pulumi.Input.fromValue(map['dataCenterCode'] as String),
-      dataExportDetails: (() { final guardedValue = map['dataExportDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataExportDetailsResponse>(guardedValue, (value) => DataExportDetailsResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      dataImportDetails: (() { final guardedValue = map['dataImportDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataImportDetailsResponse>(guardedValue, (value) => DataImportDetailsResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      datacenterAddress: pulumi.Input.fromValue(map['datacenterAddress']),
-      deliveryPackage: pulumi.Input.fromValue(PackageShippingDetailsResponse.fromMap((map['deliveryPackage']! as Map).cast<String, dynamic>())),
-      deviceErasureDetails: pulumi.Input.fromValue(DeviceErasureDetailsResponse.fromMap((map['deviceErasureDetails']! as Map).cast<String, dynamic>())),
-      devicePassword: (() { final guardedValue = map['devicePassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expectedDataSizeInTeraBytes: (() { final guardedValue = map['expectedDataSizeInTeraBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      jobDetailsType: pulumi.Input.fromValue(map['jobDetailsType'] as String),
-      jobStages: pulumi.Input.fromValue(pulumi.Input.decodeList<JobStagesResponse>(map['jobStages']!, (value) => JobStagesResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      keyEncryptionKey: (() { final guardedValue = map['keyEncryptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KeyEncryptionKeyResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      lastMitigationActionOnJob: pulumi.Input.fromValue(LastMitigationActionOnJobResponse.fromMap((map['lastMitigationActionOnJob']! as Map).cast<String, dynamic>())),
-      preferences: (() { final guardedValue = map['preferences']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PreferencesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      returnPackage: pulumi.Input.fromValue(PackageShippingDetailsResponse.fromMap((map['returnPackage']! as Map).cast<String, dynamic>())),
-      reverseShipmentLabelSasKey: pulumi.Input.fromValue(map['reverseShipmentLabelSasKey'] as String),
-      reverseShippingDetails: (() { final guardedValue = map['reverseShippingDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ReverseShippingDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      shippingAddress: (() { final guardedValue = map['shippingAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ShippingAddressResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      chainOfCustodySasKey: pulumi.decodeInput(
+        map['chainOfCustodySasKey'],
+        pulumi.decodeString,
+      ),
+      contactDetails: pulumi.decodeObjectInput(
+        map['contactDetails'],
+        ContactDetailsResponse.fromMap,
+      ),
+      copyLogDetails: pulumi.decodeInput(
+        map['copyLogDetails'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      copyProgress: pulumi.decodeInput(
+        map['copyProgress'],
+        (value) => pulumi.decodeObjectList(value, CopyProgressResponse.fromMap),
+      ),
+      dataCenterCode: pulumi.decodeInput(
+        map['dataCenterCode'],
+        pulumi.decodeString,
+      ),
+      dataExportDetails: pulumi.decodeOptionalInput(
+        map['dataExportDetails'],
+        (value) =>
+            pulumi.decodeObjectList(value, DataExportDetailsResponse.fromMap),
+      ),
+      dataImportDetails: pulumi.decodeOptionalInput(
+        map['dataImportDetails'],
+        (value) =>
+            pulumi.decodeObjectList(value, DataImportDetailsResponse.fromMap),
+      ),
+      datacenterAddress: pulumi.decodeInput(
+        map['datacenterAddress'],
+        (value) => value,
+      ),
+      deliveryPackage: pulumi.decodeObjectInput(
+        map['deliveryPackage'],
+        PackageShippingDetailsResponse.fromMap,
+      ),
+      deviceErasureDetails: pulumi.decodeObjectInput(
+        map['deviceErasureDetails'],
+        DeviceErasureDetailsResponse.fromMap,
+      ),
+      devicePassword: pulumi.decodeOptionalInput(
+        map['devicePassword'],
+        pulumi.decodeString,
+      ),
+      expectedDataSizeInTeraBytes: pulumi.decodeOptionalInput(
+        map['expectedDataSizeInTeraBytes'],
+        pulumi.decodeInt,
+      ),
+      jobDetailsType: pulumi.decodeInput(
+        map['jobDetailsType'],
+        pulumi.decodeString,
+      ),
+      jobStages: pulumi.decodeInput(
+        map['jobStages'],
+        (value) => pulumi.decodeObjectList(value, JobStagesResponse.fromMap),
+      ),
+      keyEncryptionKey: pulumi.decodeOptionalObjectInput(
+        map['keyEncryptionKey'],
+        KeyEncryptionKeyResponse.fromMap,
+      ),
+      lastMitigationActionOnJob: pulumi.decodeObjectInput(
+        map['lastMitigationActionOnJob'],
+        LastMitigationActionOnJobResponse.fromMap,
+      ),
+      preferences: pulumi.decodeOptionalObjectInput(
+        map['preferences'],
+        PreferencesResponse.fromMap,
+      ),
+      returnPackage: pulumi.decodeObjectInput(
+        map['returnPackage'],
+        PackageShippingDetailsResponse.fromMap,
+      ),
+      reverseShipmentLabelSasKey: pulumi.decodeInput(
+        map['reverseShipmentLabelSasKey'],
+        pulumi.decodeString,
+      ),
+      reverseShippingDetails: pulumi.decodeOptionalObjectInput(
+        map['reverseShippingDetails'],
+        ReverseShippingDetailsResponse.fromMap,
+      ),
+      shippingAddress: pulumi.decodeOptionalObjectInput(
+        map['shippingAddress'],
+        ShippingAddressResponse.fromMap,
+      ),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainTopicEventSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_domain_topic_event_subscription_args_doc}
-class GetDomainTopicEventSubscriptionArgs {
+class const GetDomainTopicEventSubscriptionArgs({
   /// Name of the top level domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Name of the event subscription to be found.
-  final pulumi.Input<String> eventSubscriptionName;
+  required final pulumi.Input<String> eventSubscriptionName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the domain topic.
-  final pulumi.Input<String> topicName;
-
-  /// Creates a new [GetDomainTopicEventSubscriptionArgs].
-  /// [domainName] Name of the top level domain.
-  /// [eventSubscriptionName] Name of the event subscription to be found.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  /// [topicName] Name of the domain topic.
-  const GetDomainTopicEventSubscriptionArgs({
-    required this.domainName,
-    required this.eventSubscriptionName,
-    required this.resourceGroupName,
-    required this.topicName,
-  });
-
+  required final pulumi.Input<String> topicName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -37,12 +28,18 @@ class GetDomainTopicEventSubscriptionArgs {
     };
   }
 
-  factory GetDomainTopicEventSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainTopicEventSubscriptionArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      eventSubscriptionName: pulumi.Input.fromValue(map['eventSubscriptionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      topicName: pulumi.Input.fromValue(map['topicName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      eventSubscriptionName: pulumi.decodeInput(
+        map['eventSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      topicName: pulumi.decodeInput(map['topicName'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DnsZonePeeringConfig {
+class const DnsZonePeeringConfig({
   /// The name of the producer VPC network.
-  final pulumi.Input<String> targetNetworkId;
+  required final pulumi.Input<String> targetNetworkId,
+
   /// The ID of the project that contains the producer VPC network.
-  final pulumi.Input<String> targetProjectId;
-
-  /// Creates a new [DnsZonePeeringConfig].
-  /// [targetNetworkId] The name of the producer VPC network.
-  /// [targetProjectId] The ID of the project that contains the producer VPC network.
-  const DnsZonePeeringConfig({
-    required this.targetNetworkId,
-    required this.targetProjectId,
-  });
-
+  required final pulumi.Input<String> targetProjectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetNetworkId': targetNetworkId,
@@ -23,10 +16,16 @@ class DnsZonePeeringConfig {
     };
   }
 
-  factory DnsZonePeeringConfig.fromMap(Map<String, dynamic> map) {
-    return DnsZonePeeringConfig(
-      targetNetworkId: pulumi.Input.fromValue(map['targetNetworkId'] as String),
-      targetProjectId: pulumi.Input.fromValue(map['targetProjectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetNetworkId: pulumi.decodeInput(
+        map['targetNetworkId'],
+        pulumi.decodeString,
+      ),
+      targetProjectId: pulumi.decodeInput(
+        map['targetProjectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

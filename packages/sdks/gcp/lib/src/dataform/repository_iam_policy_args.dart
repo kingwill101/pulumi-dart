@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RepositoryIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_repository_iam_policy_repository_iam_policy_args_doc}
-class RepositoryIamPolicyArgs {
-  final pulumi.Input<String> policyData;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? region;
-  final pulumi.Input<String> repository;
-
-  /// Creates a new [RepositoryIamPolicyArgs].
-  /// [policyData] Required.
-  /// [project] Optional.
-  /// [region] Optional.
-  /// [repository] Required.
-  const RepositoryIamPolicyArgs({
-    required this.policyData,
-    this.project,
-    this.region,
-    required this.repository,
-  });
-
+class const RepositoryIamPolicyArgs({
+  required final pulumi.Input<String> policyData,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? region,
+  required final pulumi.Input<String> repository,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyData': policyData,
@@ -33,12 +21,12 @@ class RepositoryIamPolicyArgs {
     };
   }
 
-  factory RepositoryIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return RepositoryIamPolicyArgs(
-      policyData: pulumi.Input.fromValue(map['policyData'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repository: pulumi.Input.fromValue(map['repository'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyData: pulumi.decodeInput(map['policyData'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      repository: pulumi.decodeInput(map['repository'], pulumi.decodeString),
     );
   }
 }

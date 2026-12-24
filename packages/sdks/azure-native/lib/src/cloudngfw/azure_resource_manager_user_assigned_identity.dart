@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A managed identity assigned by the user.
-class AzureResourceManagerUserAssignedIdentity {
+class const AzureResourceManagerUserAssignedIdentity({
   /// The active directory client identifier for this principal.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The active directory identifier for this principal.
-  final pulumi.Input<String?>? principalId;
-
-  /// Creates a new [AzureResourceManagerUserAssignedIdentity].
-  /// [clientId] The active directory client identifier for this principal.
-  /// [principalId] The active directory identifier for this principal.
-  const AzureResourceManagerUserAssignedIdentity({
-    this.clientId,
-    this.principalId,
-  });
-
+  final pulumi.Input<String?>? principalId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -24,10 +17,16 @@ class AzureResourceManagerUserAssignedIdentity {
     };
   }
 
-  factory AzureResourceManagerUserAssignedIdentity.fromMap(Map<String, dynamic> map) {
-    return AzureResourceManagerUserAssignedIdentity(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AiSecurity.
 /// {@endtemplate}
 /// {@macro pulumi_index_ai_security_ai_security_args_doc}
-class AiSecurityArgs {
+class const AiSecurityArgs({
   /// Whether AI Security for Apps is enabled on the zone.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Defines the zone.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [AiSecurityArgs].
-  /// [enabled] Whether AI Security for Apps is enabled on the zone.
-  /// [zoneId] Defines the zone.
-  const AiSecurityArgs({
-    this.enabled,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'enabled': ?enabled, 'zoneId': zoneId};
   }
 
-  factory AiSecurityArgs.fromMap(Map<String, dynamic> map) {
-    return AiSecurityArgs(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_record_args.dart';
 import 'dns_record_data.dart';
 import 'dns_record_settings.dart';
@@ -223,41 +224,59 @@ import 'dns_record_state.dart';
 class DnsRecord extends pulumi.CustomResource {
   /// Comments or notes about the DNS record. This field has no effect on DNS responses.
   late final pulumi.Output<String?> comment;
+
   /// When the record comment was last modified. Omitted if there is no comment.
   late final pulumi.Output<String> commentModifiedOn;
+
   /// A valid IPv4 address.
   late final pulumi.Output<String> content;
+
   /// When the record was created.
   late final pulumi.Output<String> createdOn;
+
   /// For `type: CAA`: Components of a CAA record.
   late final pulumi.Output<DnsRecordData?> data;
+
   /// Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
   late final pulumi.Output<bool> includeShadowMetadata;
+
   /// Extra Cloudflare-specific information about the record.
   late final pulumi.Output<String> meta;
+
   /// When the record was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// DNS record name (or @ for the zone apex) in Punycode.
   late final pulumi.Output<String> name;
+
   /// Required for MX, SRV and URI records; unused by other record types. Records with lower priorities are preferred.
   late final pulumi.Output<double?> priority;
+
   /// For `type: A` or `type: AAAA`: Enables private network routing to the origin.
   late final pulumi.Output<bool?> privateRouting;
+
   /// Whether the record can be proxied by Cloudflare or not.
   late final pulumi.Output<bool> proxiable;
+
   /// Whether the record is receiving the performance and security benefits of Cloudflare.
   late final pulumi.Output<bool> proxied;
+
   /// Settings for the DNS record.
   late final pulumi.Output<DnsRecordSettings> settings;
+
   /// Custom tags for the DNS record. This field has no effect on DNS responses.
   late final pulumi.Output<List<String>> tags;
+
   /// When the record tags were last modified. Omitted if there are no tags.
   late final pulumi.Output<String> tagsModifiedOn;
+
   /// Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
   late final pulumi.Output<double> ttl;
+
   /// Record type.
   /// Available values: "A", "AAAA", "CNAME", "MX", "NS", "OPENPGPKEY", "PTR", "TXT", "CAA", "CERT", "DNSKEY", "DS", "HTTPS", "LOC", "NAPTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "URI".
   late final pulumi.Output<String> type;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -270,16 +289,19 @@ class DnsRecord extends pulumi.CustomResource {
     DnsRecordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsRecord:DnsRecord',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dnsRecord:DnsRecord',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     comment = registerOutput<String?>('comment');
     commentModifiedOn = registerOutput<String>('commentModifiedOn');
     content = registerOutput<String>('content');
     createdOn = registerOutput<String>('createdOn');
-    data = registerOutput<DnsRecordData?>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsRecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<DnsRecordData?>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DnsRecordData.fromMap),
+    );
     includeShadowMetadata = registerOutput<bool>('includeShadowMetadata');
     meta = registerOutput<String>('meta');
     modifiedOn = registerOutput<String>('modifiedOn');
@@ -288,8 +310,18 @@ class DnsRecord extends pulumi.CustomResource {
     privateRouting = registerOutput<bool?>('privateRouting');
     proxiable = registerOutput<bool>('proxiable');
     proxied = registerOutput<bool>('proxied');
-    settings = registerOutput<DnsRecordSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsRecordSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    settings = registerOutput<DnsRecordSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DnsRecordSettings.fromMap),
+    );
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tagsModifiedOn = registerOutput<String>('tagsModifiedOn');
     ttl = registerOutput<double>('ttl');
     type = registerOutput<String>('type');
@@ -315,16 +347,19 @@ class DnsRecord extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsRecord:DnsRecord',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dnsRecord:DnsRecord',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     comment = registerOutput<String?>('comment');
     commentModifiedOn = registerOutput<String>('commentModifiedOn');
     content = registerOutput<String>('content');
     createdOn = registerOutput<String>('createdOn');
-    data = registerOutput<DnsRecordData?>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsRecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<DnsRecordData?>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DnsRecordData.fromMap),
+    );
     includeShadowMetadata = registerOutput<bool>('includeShadowMetadata');
     meta = registerOutput<String>('meta');
     modifiedOn = registerOutput<String>('modifiedOn');
@@ -333,8 +368,18 @@ class DnsRecord extends pulumi.CustomResource {
     privateRouting = registerOutput<bool?>('privateRouting');
     proxiable = registerOutput<bool>('proxiable');
     proxied = registerOutput<bool>('proxied');
-    settings = registerOutput<DnsRecordSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsRecordSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    settings = registerOutput<DnsRecordSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DnsRecordSettings.fromMap),
+    );
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tagsModifiedOn = registerOutput<String>('tagsModifiedOn');
     ttl = registerOutput<double>('ttl');
     type = registerOutput<String>('type');
@@ -354,17 +399,30 @@ class DnsRecord extends pulumi.CustomResource {
     commentModifiedOn = registerOutput<String>('commentModifiedOn');
     content = registerOutput<String>('content');
     createdOn = registerOutput<String>('createdOn');
-    data = registerOutput<DnsRecordData?>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsRecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<DnsRecordData?>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DnsRecordData.fromMap),
+    );
     includeShadowMetadata = registerOutput<bool>('includeShadowMetadata');
     meta = registerOutput<String>('meta');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<double?>('priority');
     privateRouting = registerOutput<bool?>('privateRouting');
     proxiable = registerOutput<bool>('proxiable');
     proxied = registerOutput<bool>('proxied');
-    settings = registerOutput<DnsRecordSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DnsRecordSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    settings = registerOutput<DnsRecordSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DnsRecordSettings.fromMap),
+    );
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tagsModifiedOn = registerOutput<String>('tagsModifiedOn');
     ttl = registerOutput<double>('ttl');
     type = registerOutput<String>('type');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'addons_config_addons_config.dart';
 import 'addons_config_args.dart';
 import 'addons_config_state.dart';
@@ -829,6 +830,7 @@ class AddonsConfig extends pulumi.CustomResource {
   /// Addon configurations of the Apigee organization.
   /// Structure is documented below.
   late final pulumi.Output<AddonsConfigAddonsConfig?> addonsConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -836,6 +838,7 @@ class AddonsConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name of the Apigee organization.
   late final pulumi.Output<String> org;
 
@@ -848,12 +851,16 @@ class AddonsConfig extends pulumi.CustomResource {
     AddonsConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/addonsConfig:AddonsConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    addonsConfig = registerOutput<AddonsConfigAddonsConfig?>('addonsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddonsConfigAddonsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:apigee/addonsConfig:AddonsConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    addonsConfig = registerOutput<AddonsConfigAddonsConfig?>(
+      'addonsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AddonsConfigAddonsConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     org = registerOutput<String>('org');
   }
@@ -877,12 +884,16 @@ class AddonsConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/addonsConfig:AddonsConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addonsConfig = registerOutput<AddonsConfigAddonsConfig?>('addonsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddonsConfigAddonsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:apigee/addonsConfig:AddonsConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addonsConfig = registerOutput<AddonsConfigAddonsConfig?>(
+      'addonsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AddonsConfigAddonsConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     org = registerOutput<String>('org');
   }
@@ -896,7 +907,11 @@ class AddonsConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addonsConfig = registerOutput<AddonsConfigAddonsConfig?>('addonsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddonsConfigAddonsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    addonsConfig = registerOutput<AddonsConfigAddonsConfig?>(
+      'addonsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AddonsConfigAddonsConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     org = registerOutput<String>('org');
   }

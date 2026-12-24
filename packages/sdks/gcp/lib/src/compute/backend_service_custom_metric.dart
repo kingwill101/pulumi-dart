@@ -2,9 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackendServiceCustomMetric {
+class const BackendServiceCustomMetric({
   /// If true, the metric data is not used for load balancing.
-  final pulumi.Input<bool> dryRun;
+  required final pulumi.Input<bool> dryRun,
+
   /// Name of a custom utilization signal. The name must be 1-64 characters
   /// long and match the regular expression a-z? which
   /// means the first character must be a lowercase letter, and all following
@@ -14,27 +15,16 @@ class BackendServiceCustomMetric {
   /// field can only be used for a global or regional backend service with the
   /// loadBalancingScheme set to &lt;code&gt;EXTERNAL_MANAGED&lt;/code&gt;,
   /// &lt;code&gt;INTERNAL_MANAGED&lt;/code&gt; &lt;code&gt;INTERNAL_SELF_MANAGED&lt;/code&gt;.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [BackendServiceCustomMetric].
-  /// [dryRun] If true, the metric data is not used for load balancing.
-  /// [name] Name of a custom utilization signal. The name must be 1-64 characters
-  const BackendServiceCustomMetric({
-    required this.dryRun,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dryRun': dryRun,
-      'name': name,
-    };
+    return <String, dynamic>{'dryRun': dryRun, 'name': name};
   }
 
-  factory BackendServiceCustomMetric.fromMap(Map<String, dynamic> map) {
-    return BackendServiceCustomMetric(
-      dryRun: pulumi.Input.fromValue(map['dryRun'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dryRun: pulumi.decodeInput(map['dryRun'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

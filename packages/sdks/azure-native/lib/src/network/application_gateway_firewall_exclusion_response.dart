@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Allow to exclude some variable satisfy the condition for the WAF check.
-class ApplicationGatewayFirewallExclusionResponse {
+class const ApplicationGatewayFirewallExclusionResponse({
   /// The variable to be excluded.
-  final pulumi.Input<String> matchVariable;
+  required final pulumi.Input<String> matchVariable,
+
   /// When matchVariable is a collection, operator used to specify which elements in the collection this exclusion applies to.
-  final pulumi.Input<String> selector;
+  required final pulumi.Input<String> selector,
+
   /// When matchVariable is a collection, operate on the selector to specify which elements in the collection this exclusion applies to.
-  final pulumi.Input<String> selectorMatchOperator;
-
-  /// Creates a new [ApplicationGatewayFirewallExclusionResponse].
-  /// [matchVariable] The variable to be excluded.
-  /// [selector] When matchVariable is a collection, operator used to specify which elements in the collection this exclusion applies to.
-  /// [selectorMatchOperator] When matchVariable is a collection, operate on the selector to specify which elements in the collection this exclusion applies to.
-  const ApplicationGatewayFirewallExclusionResponse({
-    required this.matchVariable,
-    required this.selector,
-    required this.selectorMatchOperator,
-  });
-
+  required final pulumi.Input<String> selectorMatchOperator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchVariable': matchVariable,
@@ -29,11 +21,17 @@ class ApplicationGatewayFirewallExclusionResponse {
     };
   }
 
-  factory ApplicationGatewayFirewallExclusionResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayFirewallExclusionResponse(
-      matchVariable: pulumi.Input.fromValue(map['matchVariable'] as String),
-      selector: pulumi.Input.fromValue(map['selector'] as String),
-      selectorMatchOperator: pulumi.Input.fromValue(map['selectorMatchOperator'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchVariable: pulumi.decodeInput(
+        map['matchVariable'],
+        pulumi.decodeString,
+      ),
+      selector: pulumi.decodeInput(map['selector'], pulumi.decodeString),
+      selectorMatchOperator: pulumi.decodeInput(
+        map['selectorMatchOperator'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

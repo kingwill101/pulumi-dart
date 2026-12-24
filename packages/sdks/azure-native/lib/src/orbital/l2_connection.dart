@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'l2_connection_args.dart';
 import 'l2_connections_properties_response_edge_site.dart';
 import 'l2_connections_properties_response_ground_station.dart';
@@ -266,24 +267,38 @@ import 'system_data_response.dart';
 class L2Connection extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Globally-unique identifier for this connection that is to be used as a circuit ID.
   late final pulumi.Output<String> circuitId;
+
   /// A reference to an Microsoft.Orbital/edgeSites resource to route traffic for.
   late final pulumi.Output<L2ConnectionsPropertiesResponseEdgeSite> edgeSite;
+
   /// A reference to an Microsoft.Orbital/groundStations resource to route traffic for.
-  late final pulumi.Output<L2ConnectionsPropertiesResponseGroundStation> groundStation;
+  late final pulumi.Output<L2ConnectionsPropertiesResponseGroundStation>
+  groundStation;
+
   /// The name of the partner router to establish a connection to within the ground station.
-  late final pulumi.Output<L2ConnectionsPropertiesResponseGroundStationPartnerRouter> groundStationPartnerRouter;
+  late final pulumi.Output<
+    L2ConnectionsPropertiesResponseGroundStationPartnerRouter
+  >
+  groundStationPartnerRouter;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The VLAN ID for the L2 connection.
   late final pulumi.Output<int> vlanId;
 
@@ -296,20 +311,52 @@ class L2Connection extends pulumi.CustomResource {
     L2ConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:orbital:L2Connection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:orbital:L2Connection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     circuitId = registerOutput<String>('circuitId');
-    edgeSite = registerOutput<L2ConnectionsPropertiesResponseEdgeSite>('edgeSite', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return L2ConnectionsPropertiesResponseEdgeSite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    groundStation = registerOutput<L2ConnectionsPropertiesResponseGroundStation>('groundStation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return L2ConnectionsPropertiesResponseGroundStation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    groundStationPartnerRouter = registerOutput<L2ConnectionsPropertiesResponseGroundStationPartnerRouter>('groundStationPartnerRouter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return L2ConnectionsPropertiesResponseGroundStationPartnerRouter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeSite = registerOutput<L2ConnectionsPropertiesResponseEdgeSite>(
+      'edgeSite',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        L2ConnectionsPropertiesResponseEdgeSite.fromMap,
+      ),
+    );
+    groundStation =
+        registerOutput<L2ConnectionsPropertiesResponseGroundStation>(
+          'groundStation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            L2ConnectionsPropertiesResponseGroundStation.fromMap,
+          ),
+        );
+    groundStationPartnerRouter =
+        registerOutput<
+          L2ConnectionsPropertiesResponseGroundStationPartnerRouter
+        >(
+          'groundStationPartnerRouter',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            L2ConnectionsPropertiesResponseGroundStationPartnerRouter.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vlanId = registerOutput<int>('vlanId');
   }
@@ -325,13 +372,45 @@ class L2Connection extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     circuitId = registerOutput<String>('circuitId');
-    edgeSite = registerOutput<L2ConnectionsPropertiesResponseEdgeSite>('edgeSite', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return L2ConnectionsPropertiesResponseEdgeSite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    groundStation = registerOutput<L2ConnectionsPropertiesResponseGroundStation>('groundStation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return L2ConnectionsPropertiesResponseGroundStation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    groundStationPartnerRouter = registerOutput<L2ConnectionsPropertiesResponseGroundStationPartnerRouter>('groundStationPartnerRouter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return L2ConnectionsPropertiesResponseGroundStationPartnerRouter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeSite = registerOutput<L2ConnectionsPropertiesResponseEdgeSite>(
+      'edgeSite',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        L2ConnectionsPropertiesResponseEdgeSite.fromMap,
+      ),
+    );
+    groundStation =
+        registerOutput<L2ConnectionsPropertiesResponseGroundStation>(
+          'groundStation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            L2ConnectionsPropertiesResponseGroundStation.fromMap,
+          ),
+        );
+    groundStationPartnerRouter =
+        registerOutput<
+          L2ConnectionsPropertiesResponseGroundStationPartnerRouter
+        >(
+          'groundStationPartnerRouter',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            L2ConnectionsPropertiesResponseGroundStationPartnerRouter.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vlanId = registerOutput<int>('vlanId');
   }

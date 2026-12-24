@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUpgradesUpgradeScheduleEditWindow {
+class const GetUpgradesUpgradeScheduleEditWindow({
   /// End of the edit window (RFC3339).
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// Start of the edit window (RFC3339).
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [GetUpgradesUpgradeScheduleEditWindow].
-  /// [endTime] End of the edit window (RFC3339).
-  /// [startTime] Start of the edit window (RFC3339).
-  const GetUpgradesUpgradeScheduleEditWindow({
-    required this.endTime,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endTime': endTime,
-      'startTime': startTime,
-    };
+    return <String, dynamic>{'endTime': endTime, 'startTime': startTime};
   }
 
-  factory GetUpgradesUpgradeScheduleEditWindow.fromMap(Map<String, dynamic> map) {
-    return GetUpgradesUpgradeScheduleEditWindow(
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

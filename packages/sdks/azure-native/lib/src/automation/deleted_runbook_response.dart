@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of deleted runbook.
-class DeletedRunbookResponse {
+class const DeletedRunbookResponse({
   /// Gets or sets the creation time.
-  final pulumi.Input<String?>? creationTime;
+  final pulumi.Input<String?>? creationTime,
+
   /// Gets or sets the last modified time.
-  final pulumi.Input<String?>? deletionTime;
+  final pulumi.Input<String?>? deletionTime,
+
   /// The resource id.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Gets or sets the location of the resource.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Gets or sets name of the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Gets or sets the Runbook Id.
-  final pulumi.Input<String?>? runbookId;
+  final pulumi.Input<String?>? runbookId,
+
   /// Type of the runbook.
-  final pulumi.Input<String?>? runbookType;
+  final pulumi.Input<String?>? runbookType,
+
   /// Gets or sets runtime of the runbook.
-  final pulumi.Input<String?>? runtime;
+  final pulumi.Input<String?>? runtime,
+
   /// Environment of the runbook.
-  final pulumi.Input<String?>? runtimeEnvironment;
-
-  /// Creates a new [DeletedRunbookResponse].
-  /// [creationTime] Gets or sets the creation time.
-  /// [deletionTime] Gets or sets the last modified time.
-  /// [id] The resource id.
-  /// [location] Gets or sets the location of the resource.
-  /// [name] Gets or sets name of the resource.
-  /// [runbookId] Gets or sets the Runbook Id.
-  /// [runbookType] Type of the runbook.
-  /// [runtime] Gets or sets runtime of the runbook.
-  /// [runtimeEnvironment] Environment of the runbook.
-  const DeletedRunbookResponse({
-    this.creationTime,
-    this.deletionTime,
-    this.id,
-    this.location,
-    this.name,
-    this.runbookId,
-    this.runbookType,
-    this.runtime,
-    this.runtimeEnvironment,
-  });
-
+  final pulumi.Input<String?>? runtimeEnvironment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creationTime': ?creationTime,
@@ -59,17 +45,35 @@ class DeletedRunbookResponse {
     };
   }
 
-  factory DeletedRunbookResponse.fromMap(Map<String, dynamic> map) {
-    return DeletedRunbookResponse(
-      creationTime: (() { final guardedValue = map['creationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionTime: (() { final guardedValue = map['deletionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runbookId: (() { final guardedValue = map['runbookId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runbookType: (() { final guardedValue = map['runbookType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runtime: (() { final guardedValue = map['runtime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runtimeEnvironment: (() { final guardedValue = map['runtimeEnvironment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationTime: pulumi.decodeOptionalInput(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      deletionTime: pulumi.decodeOptionalInput(
+        map['deletionTime'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      runbookId: pulumi.decodeOptionalInput(
+        map['runbookId'],
+        pulumi.decodeString,
+      ),
+      runbookType: pulumi.decodeOptionalInput(
+        map['runbookType'],
+        pulumi.decodeString,
+      ),
+      runtime: pulumi.decodeOptionalInput(map['runtime'], pulumi.decodeString),
+      runtimeEnvironment: pulumi.decodeOptionalInput(
+        map['runtimeEnvironment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Preferences related to the shipment logistics of the sku.
-class TransportPreferencesResponse {
+class const TransportPreferencesResponse({
   /// Indicates Shipment Logistics type that the customer preferred.
-  final pulumi.Input<String> preferredShipmentType;
-
-  /// Creates a new [TransportPreferencesResponse].
-  /// [preferredShipmentType] Indicates Shipment Logistics type that the customer preferred.
-  const TransportPreferencesResponse({
-    required this.preferredShipmentType,
-  });
-
+  required final pulumi.Input<String> preferredShipmentType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'preferredShipmentType': preferredShipmentType,
-    };
+    return <String, dynamic>{'preferredShipmentType': preferredShipmentType};
   }
 
-  factory TransportPreferencesResponse.fromMap(Map<String, dynamic> map) {
-    return TransportPreferencesResponse(
-      preferredShipmentType: pulumi.Input.fromValue(map['preferredShipmentType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preferredShipmentType: pulumi.decodeInput(
+        map['preferredShipmentType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

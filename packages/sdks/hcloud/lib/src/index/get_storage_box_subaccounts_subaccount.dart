@@ -1,53 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_storage_box_subaccounts_subaccount_access_settings.dart';
 
-class GetStorageBoxSubaccountsSubaccount {
+class const GetStorageBoxSubaccountsSubaccount({
   /// Access settings for the Subaccount.
-  final pulumi.Input<GetStorageBoxSubaccountsSubaccountAccessSettings> accessSettings;
+  required final pulumi.Input<GetStorageBoxSubaccountsSubaccountAccessSettings>
+  accessSettings,
+
   /// Description of the Storage Box Subaccount.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Home directory of the Storage Box Subaccount.
-  final pulumi.Input<String> homeDirectory;
+  required final pulumi.Input<String> homeDirectory,
+
   /// ID of the Storage Box Subaccount.
-  final pulumi.Input<int> id;
+  required final pulumi.Input<int> id,
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
-  final pulumi.Input<Map<String, String>> labels;
+  required final pulumi.Input<Map<String, String>> labels,
+
   /// Name of the Storage Box Subaccount.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// FQDN of the Storage Box Subaccount.
-  final pulumi.Input<String> server;
+  required final pulumi.Input<String> server,
+
   /// ID of the Storage Box.
-  final pulumi.Input<int> storageBoxId;
+  required final pulumi.Input<int> storageBoxId,
+
   /// Username of the Storage Box Subaccount.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetStorageBoxSubaccountsSubaccount].
-  /// [accessSettings] Access settings for the Subaccount.
-  /// [description] Description of the Storage Box Subaccount.
-  /// [homeDirectory] Home directory of the Storage Box Subaccount.
-  /// [id] ID of the Storage Box Subaccount.
-  /// [labels] User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
-  /// [name] Name of the Storage Box Subaccount.
-  /// [server] FQDN of the Storage Box Subaccount.
-  /// [storageBoxId] ID of the Storage Box.
-  /// [username] Username of the Storage Box Subaccount.
-  const GetStorageBoxSubaccountsSubaccount({
-    required this.accessSettings,
-    required this.description,
-    required this.homeDirectory,
-    required this.id,
-    required this.labels,
-    required this.name,
-    required this.server,
-    required this.storageBoxId,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessSettings': pulumi.Input.mapInputValue<GetStorageBoxSubaccountsSubaccountAccessSettings, Map<String, dynamic>>(accessSettings, (value) => value.toMap()),
+      'accessSettings':
+          pulumi.Input.mapInputValue<
+            GetStorageBoxSubaccountsSubaccountAccessSettings,
+            Map<String, dynamic>
+          >(accessSettings, (value) => value.toMap()),
       'description': description,
       'homeDirectory': homeDirectory,
       'id': id,
@@ -59,17 +51,26 @@ class GetStorageBoxSubaccountsSubaccount {
     };
   }
 
-  factory GetStorageBoxSubaccountsSubaccount.fromMap(Map<String, dynamic> map) {
-    return GetStorageBoxSubaccountsSubaccount(
-      accessSettings: pulumi.Input.fromValue(GetStorageBoxSubaccountsSubaccountAccessSettings.fromMap((map['accessSettings']! as Map).cast<String, dynamic>())),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      homeDirectory: pulumi.Input.fromValue(map['homeDirectory'] as String),
-      id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['id'])),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      server: pulumi.Input.fromValue(map['server'] as String),
-      storageBoxId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['storageBoxId'])),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessSettings: pulumi.decodeObjectInput(
+        map['accessSettings'],
+        GetStorageBoxSubaccountsSubaccountAccessSettings.fromMap,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      homeDirectory: pulumi.decodeInput(
+        map['homeDirectory'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeInt),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      server: pulumi.decodeInput(map['server'], pulumi.decodeString),
+      storageBoxId: pulumi.decodeInput(map['storageBoxId'], pulumi.decodeInt),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

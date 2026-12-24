@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity information for retrieving the certificate for the custom domain.
-class CustomDomainIdentity {
+class const CustomDomainIdentity({
   /// The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// The user identity associated with the resource.
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [CustomDomainIdentity].
-  /// [type] The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
-  /// [userAssignedIdentity] The user identity associated with the resource.
-  const CustomDomainIdentity({
-    this.type,
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': ?type,
@@ -24,10 +17,13 @@ class CustomDomainIdentity {
     };
   }
 
-  factory CustomDomainIdentity.fromMap(Map<String, dynamic> map) {
-    return CustomDomainIdentity(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

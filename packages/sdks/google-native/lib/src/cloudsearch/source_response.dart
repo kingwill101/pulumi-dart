@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines sources for the suggest/search APIs.
-class SourceResponse {
+class const SourceResponse({
   /// Source name for content indexed by the Indexing API.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Predefined content source for Google Apps.
-  final pulumi.Input<String> predefinedSource;
-
-  /// Creates a new [SourceResponse].
-  /// [name] Source name for content indexed by the Indexing API.
-  /// [predefinedSource] Predefined content source for Google Apps.
-  const SourceResponse({
-    required this.name,
-    required this.predefinedSource,
-  });
-
+  required final pulumi.Input<String> predefinedSource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -24,10 +17,13 @@ class SourceResponse {
     };
   }
 
-  factory SourceResponse.fromMap(Map<String, dynamic> map) {
-    return SourceResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      predefinedSource: pulumi.Input.fromValue(map['predefinedSource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      predefinedSource: pulumi.decodeInput(
+        map['predefinedSource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

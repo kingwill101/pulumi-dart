@@ -6,64 +6,46 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for MaintenanceWindow.
 /// {@endtemplate}
 /// {@macro pulumi_ssm_maintenance_window_maintenance_window_args_doc}
-class MaintenanceWindowArgs {
+class const MaintenanceWindowArgs({
   /// Whether targets must be registered with the Maintenance Window before tasks can be defined for those targets.
-  final pulumi.Input<bool?>? allowUnassociatedTargets;
+  final pulumi.Input<bool?>? allowUnassociatedTargets,
+
   /// The number of hours before the end of the Maintenance Window that Systems Manager stops scheduling new tasks for execution.
-  final pulumi.Input<int> cutoff;
+  required final pulumi.Input<int> cutoff,
+
   /// A description for the maintenance window.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The duration of the Maintenance Window in hours.
-  final pulumi.Input<int> duration;
+  required final pulumi.Input<int> duration,
+
   /// Whether the maintenance window is enabled. Default: `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Timestamp in [ISO-8601 extended format](https://www.iso.org/iso-8601-date-and-time-format.html) when to no longer run the maintenance window.
-  final pulumi.Input<String?>? endDate;
+  final pulumi.Input<String?>? endDate,
+
   /// The name of the maintenance window.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The schedule of the Maintenance Window in the form of a [cron or rate expression](https://docs.aws.amazon.com/systems-manager/latest/userguide/reference-cron-and-rate-expressions.html).
-  final pulumi.Input<String> schedule;
+  required final pulumi.Input<String> schedule,
+
   /// The number of days to wait after the date and time specified by a CRON expression before running the maintenance window. Valid range is `1` to `6`.
-  final pulumi.Input<int?>? scheduleOffset;
+  final pulumi.Input<int?>? scheduleOffset,
+
   /// Timezone for schedule in [Internet Assigned Numbers Authority (IANA) Time Zone Database format](https://www.iana.org/time-zones). For example: `America/Los_Angeles`, `etc/UTC`, or `Asia/Seoul`.
-  final pulumi.Input<String?>? scheduleTimezone;
+  final pulumi.Input<String?>? scheduleTimezone,
+
   /// Timestamp in [ISO-8601 extended format](https://www.iso.org/iso-8601-date-and-time-format.html) when to begin the maintenance window.
-  final pulumi.Input<String?>? startDate;
+  final pulumi.Input<String?>? startDate,
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [MaintenanceWindowArgs].
-  /// [allowUnassociatedTargets] Whether targets must be registered with the Maintenance Window before tasks can be defined for those targets.
-  /// [cutoff] The number of hours before the end of the Maintenance Window that Systems Manager stops scheduling new tasks for execution.
-  /// [description] A description for the maintenance window.
-  /// [duration] The duration of the Maintenance Window in hours.
-  /// [enabled] Whether the maintenance window is enabled. Default: `true`.
-  /// [endDate] Timestamp in [ISO-8601 extended format](https://www.iso.org/iso-8601-date-and-time-format.html) when to no longer run the maintenance window.
-  /// [name] The name of the maintenance window.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [schedule] The schedule of the Maintenance Window in the form of a [cron or rate expression](https://docs.aws.amazon.com/systems-manager/latest/userguide/reference-cron-and-rate-expressions.html).
-  /// [scheduleOffset] The number of days to wait after the date and time specified by a CRON expression before running the maintenance window. Valid range is `1` to `6`.
-  /// [scheduleTimezone] Timezone for schedule in [Internet Assigned Numbers Authority (IANA) Time Zone Database format](https://www.iana.org/time-zones). For example: `America/Los_Angeles`, `etc/UTC`, or `Asia/Seoul`.
-  /// [startDate] Timestamp in [ISO-8601 extended format](https://www.iso.org/iso-8601-date-and-time-format.html) when to begin the maintenance window.
-  /// [tags] A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const MaintenanceWindowArgs({
-    this.allowUnassociatedTargets,
-    required this.cutoff,
-    this.description,
-    required this.duration,
-    this.enabled,
-    this.endDate,
-    this.name,
-    this.region,
-    required this.schedule,
-    this.scheduleOffset,
-    this.scheduleTimezone,
-    this.startDate,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowUnassociatedTargets': ?allowUnassociatedTargets,
@@ -82,21 +64,39 @@ class MaintenanceWindowArgs {
     };
   }
 
-  factory MaintenanceWindowArgs.fromMap(Map<String, dynamic> map) {
-    return MaintenanceWindowArgs(
-      allowUnassociatedTargets: (() { final guardedValue = map['allowUnassociatedTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      cutoff: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cutoff'])),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      duration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['duration'])),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      endDate: (() { final guardedValue = map['endDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schedule: pulumi.Input.fromValue(map['schedule'] as String),
-      scheduleOffset: (() { final guardedValue = map['scheduleOffset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      scheduleTimezone: (() { final guardedValue = map['scheduleTimezone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startDate: (() { final guardedValue = map['startDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowUnassociatedTargets: pulumi.decodeOptionalInput(
+        map['allowUnassociatedTargets'],
+        pulumi.decodeBool,
+      ),
+      cutoff: pulumi.decodeInput(map['cutoff'], pulumi.decodeInt),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeInt),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      endDate: pulumi.decodeOptionalInput(map['endDate'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      schedule: pulumi.decodeInput(map['schedule'], pulumi.decodeString),
+      scheduleOffset: pulumi.decodeOptionalInput(
+        map['scheduleOffset'],
+        pulumi.decodeInt,
+      ),
+      scheduleTimezone: pulumi.decodeOptionalInput(
+        map['scheduleTimezone'],
+        pulumi.decodeString,
+      ),
+      startDate: pulumi.decodeOptionalInput(
+        map['startDate'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

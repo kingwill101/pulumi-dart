@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The minimum strength TLS cipher suite allowed for an application
-enum TlsCipherSuites implements pulumi.PulumiEnum<String> {
+enum TlsCipherSuites(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tLSAES256GCMSHA384("TLS_AES_256_GCM_SHA384"),
   tLSAES128GCMSHA256("TLS_AES_128_GCM_SHA256"),
   tLSECDHEECDSAWITHAES256GCMSHA384("TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"),
@@ -20,16 +21,27 @@ enum TlsCipherSuites implements pulumi.PulumiEnum<String> {
   tLSRSAWITHAES256CBCSHA("TLS_RSA_WITH_AES_256_CBC_SHA"),
   tLSRSAWITHAES128CBCSHA("TLS_RSA_WITH_AES_128_CBC_SHA");
 
-  const TlsCipherSuites(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TlsCipherSuites fromValue(String value) {
-    for (final item in TlsCipherSuites.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TlsCipherSuites value: $value');
-  }
+  static TlsCipherSuites fromValue(String value) => switch (value) {
+    "TLS_AES_256_GCM_SHA384" => .tLSAES256GCMSHA384,
+    "TLS_AES_128_GCM_SHA256" => .tLSAES128GCMSHA256,
+    "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384" =>
+      .tLSECDHEECDSAWITHAES256GCMSHA384,
+    "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256" =>
+      .tLSECDHEECDSAWITHAES128CBCSHA256,
+    "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256" =>
+      .tLSECDHEECDSAWITHAES128GCMSHA256,
+    "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384" => .tLSECDHERSAWITHAES256GCMSHA384,
+    "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256" => .tLSECDHERSAWITHAES128GCMSHA256,
+    "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384" => .tLSECDHERSAWITHAES256CBCSHA384,
+    "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256" => .tLSECDHERSAWITHAES128CBCSHA256,
+    "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA" => .tLSECDHERSAWITHAES256CBCSHA,
+    "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA" => .tLSECDHERSAWITHAES128CBCSHA,
+    "TLS_RSA_WITH_AES_256_GCM_SHA384" => .tLSRSAWITHAES256GCMSHA384,
+    "TLS_RSA_WITH_AES_128_GCM_SHA256" => .tLSRSAWITHAES128GCMSHA256,
+    "TLS_RSA_WITH_AES_256_CBC_SHA256" => .tLSRSAWITHAES256CBCSHA256,
+    "TLS_RSA_WITH_AES_128_CBC_SHA256" => .tLSRSAWITHAES128CBCSHA256,
+    "TLS_RSA_WITH_AES_256_CBC_SHA" => .tLSRSAWITHAES256CBCSHA,
+    "TLS_RSA_WITH_AES_128_CBC_SHA" => .tLSRSAWITHAES128CBCSHA,
+    _ => throw ArgumentError('Unknown TlsCipherSuites value: $value'),
+  };
 }

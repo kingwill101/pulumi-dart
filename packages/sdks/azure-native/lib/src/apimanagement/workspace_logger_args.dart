@@ -6,49 +6,35 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkspaceLogger.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_workspace_logger_args_doc}
-class WorkspaceLoggerArgs {
+class const WorkspaceLoggerArgs({
   /// The name and SendRule connection string of the event hub for azureEventHub logger.
   /// Instrumentation key for applicationInsights logger.
-  final pulumi.Input<Map<String, String>?>? credentials;
+  final pulumi.Input<Map<String, String>?>? credentials,
+
   /// Logger description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether records are buffered in the logger before publishing. Default is assumed to be true.
-  final pulumi.Input<bool?>? isBuffered;
+  final pulumi.Input<bool?>? isBuffered,
+
   /// Logger identifier. Must be unique in the API Management service instance.
-  final pulumi.Input<String?>? loggerId;
+  final pulumi.Input<String?>? loggerId,
+
   /// Logger type.
-  final pulumi.Input<dynamic> loggerType;
+  required final pulumi.Input<dynamic> loggerType,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Resource Id of a log target (either Azure Event Hub resource or Azure Application Insights resource).
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Workspace identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [WorkspaceLoggerArgs].
-  /// [credentials] The name and SendRule connection string of the event hub for azureEventHub logger.
-  /// [description] Logger description.
-  /// [isBuffered] Whether records are buffered in the logger before publishing. Default is assumed to be true.
-  /// [loggerId] Logger identifier. Must be unique in the API Management service instance.
-  /// [loggerType] Logger type.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceId] Azure Resource Id of a log target (either Azure Event Hub resource or Azure Application Insights resource).
-  /// [serviceName] The name of the API Management service.
-  /// [workspaceId] Workspace identifier. Must be unique in the current API Management service instance.
-  const WorkspaceLoggerArgs({
-    this.credentials,
-    this.description,
-    this.isBuffered,
-    this.loggerId,
-    required this.loggerType,
-    required this.resourceGroupName,
-    this.resourceId,
-    required this.serviceName,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentials': ?credentials,
@@ -63,17 +49,35 @@ class WorkspaceLoggerArgs {
     };
   }
 
-  factory WorkspaceLoggerArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceLoggerArgs(
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isBuffered: (() { final guardedValue = map['isBuffered']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      loggerId: (() { final guardedValue = map['loggerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loggerType: pulumi.Input.fromValue(map['loggerType']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentials: pulumi.decodeOptionalInput(
+        map['credentials'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      isBuffered: pulumi.decodeOptionalInput(
+        map['isBuffered'],
+        pulumi.decodeBool,
+      ),
+      loggerId: pulumi.decodeOptionalInput(
+        map['loggerId'],
+        pulumi.decodeString,
+      ),
+      loggerType: pulumi.decodeInput(map['loggerType'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

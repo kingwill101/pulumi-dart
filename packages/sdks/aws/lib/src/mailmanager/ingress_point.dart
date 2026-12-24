@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ingress_point_args.dart';
 import 'ingress_point_ingress_point_configuration.dart';
 import 'ingress_point_network_configuration.dart';
@@ -478,35 +479,52 @@ import 'ingress_point_timeouts.dart';
 class IngressPoint extends pulumi.CustomResource {
   /// DNS A record that identifies your ingress endpoint for email clients.
   late final pulumi.Output<String> aRecord;
+
   /// ARN of the Ingress Point.
   late final pulumi.Output<String> arn;
+
   /// Timestamp of when the ingress point was created.
   late final pulumi.Output<String> createdTimestamp;
+
   /// Configuration used to authenticate with the ingress point. See `ingressPointConfiguration` Block for details.
-  late final pulumi.Output<IngressPointIngressPointConfiguration?> ingressPointConfiguration;
+  late final pulumi.Output<IngressPointIngressPointConfiguration?>
+  ingressPointConfiguration;
+
   /// Timestamp of when the ingress point was last updated.
   late final pulumi.Output<String> lastUpdatedTimestamp;
+
   /// Name of the ingress point.
   late final pulumi.Output<String> name;
+
   /// Network configuration for the ingress point. See `networkConfiguration` Block for details. Changing this value forces a new resource.
-  late final pulumi.Output<IngressPointNetworkConfiguration?> networkConfiguration;
+  late final pulumi.Output<IngressPointNetworkConfiguration?>
+  networkConfiguration;
+
   /// Region where this resource is managed.
   late final pulumi.Output<String> region;
+
   /// Identifier of the rule set applied to the ingress point.
   late final pulumi.Output<String> ruleSetId;
+
   /// Status of the ingress point.
   late final pulumi.Output<String> status;
+
   /// Status to apply to the ingress point. Valid values are `ACTIVE` and `CLOSED`.
   late final pulumi.Output<String?> statusToUpdate;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<IngressPointTimeouts?> timeouts;
+
   /// TLS policy for the ingress point. Valid values are `REQUIRED`, `OPTIONAL`, and `FIPS`.
   late final pulumi.Output<String> tlsPolicy;
+
   /// Identifier of the traffic policy applied to the ingress point.
   late final pulumi.Output<String> trafficPolicyId;
+
   /// Type of the ingress point. Valid values are `OPEN`, `AUTH`, and `MTLS`. Changing this value forces a new resource.
   ///
   /// The following arguments are optional:
@@ -521,25 +539,54 @@ class IngressPoint extends pulumi.CustomResource {
     IngressPointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/ingressPoint:IngressPoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:mailmanager/ingressPoint:IngressPoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     aRecord = registerOutput<String>('aRecord');
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
-    ingressPointConfiguration = registerOutput<IngressPointIngressPointConfiguration?>('ingressPointConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointIngressPointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressPointConfiguration =
+        registerOutput<IngressPointIngressPointConfiguration?>(
+          'ingressPointConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IngressPointIngressPointConfiguration.fromMap,
+          ),
+        );
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<IngressPointNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<IngressPointNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressPointNetworkConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     ruleSetId = registerOutput<String>('ruleSetId');
     status = registerOutput<String>('status');
     statusToUpdate = registerOutput<String?>('statusToUpdate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<IngressPointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<IngressPointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IngressPointTimeouts.fromMap),
+    );
     tlsPolicy = registerOutput<String>('tlsPolicy');
     trafficPolicyId = registerOutput<String>('trafficPolicyId');
     type = registerOutput<String>('type');
@@ -564,25 +611,54 @@ class IngressPoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/ingressPoint:IngressPoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mailmanager/ingressPoint:IngressPoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aRecord = registerOutput<String>('aRecord');
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
-    ingressPointConfiguration = registerOutput<IngressPointIngressPointConfiguration?>('ingressPointConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointIngressPointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressPointConfiguration =
+        registerOutput<IngressPointIngressPointConfiguration?>(
+          'ingressPointConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IngressPointIngressPointConfiguration.fromMap,
+          ),
+        );
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<IngressPointNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<IngressPointNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressPointNetworkConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     ruleSetId = registerOutput<String>('ruleSetId');
     status = registerOutput<String>('status');
     statusToUpdate = registerOutput<String?>('statusToUpdate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<IngressPointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<IngressPointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IngressPointTimeouts.fromMap),
+    );
     tlsPolicy = registerOutput<String>('tlsPolicy');
     trafficPolicyId = registerOutput<String>('trafficPolicyId');
     type = registerOutput<String>('type');
@@ -600,17 +676,46 @@ class IngressPoint extends pulumi.CustomResource {
     aRecord = registerOutput<String>('aRecord');
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
-    ingressPointConfiguration = registerOutput<IngressPointIngressPointConfiguration?>('ingressPointConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointIngressPointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressPointConfiguration =
+        registerOutput<IngressPointIngressPointConfiguration?>(
+          'ingressPointConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IngressPointIngressPointConfiguration.fromMap,
+          ),
+        );
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<IngressPointNetworkConfiguration?>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<IngressPointNetworkConfiguration?>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IngressPointNetworkConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     ruleSetId = registerOutput<String>('ruleSetId');
     status = registerOutput<String>('status');
     statusToUpdate = registerOutput<String?>('statusToUpdate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<IngressPointTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IngressPointTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<IngressPointTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IngressPointTimeouts.fromMap),
+    );
     tlsPolicy = registerOutput<String>('tlsPolicy');
     trafficPolicyId = registerOutput<String>('trafficPolicyId');
     type = registerOutput<String>('type');

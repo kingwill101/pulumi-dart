@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU of the Maps Account.
-class Sku {
+class const Sku({
   /// The name of the SKU, in standard format (such as G2).
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [Sku].
-  /// [name] The name of the SKU, in standard format (such as G2).
-  const Sku({
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      name: pulumi.Input.fromValue(map['name']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], (value) => value));
   }
 }

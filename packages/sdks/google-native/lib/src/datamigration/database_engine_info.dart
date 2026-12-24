@@ -1,34 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_engine_info_engine.dart';
 
 /// The type and version of a source or destination database.
-class DatabaseEngineInfo {
+class const DatabaseEngineInfo({
   /// Engine type.
-  final pulumi.Input<DatabaseEngineInfoEngine> engine;
+  required final pulumi.Input<DatabaseEngineInfoEngine> engine,
+
   /// Engine version, for example "12.c.1".
-  final pulumi.Input<String> version;
-
-  /// Creates a new [DatabaseEngineInfo].
-  /// [engine] Engine type.
-  /// [version] Engine version, for example "12.c.1".
-  const DatabaseEngineInfo({
-    required this.engine,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'engine': pulumi.Input.mapInputValue<DatabaseEngineInfoEngine, String>(engine, (value) => value.wireValue),
+      'engine': pulumi.Input.mapInputValue<DatabaseEngineInfoEngine, String>(
+        engine,
+        (value) => value.wireValue,
+      ),
       'version': version,
     };
   }
 
-  factory DatabaseEngineInfo.fromMap(Map<String, dynamic> map) {
-    return DatabaseEngineInfo(
-      engine: pulumi.Input.fromValue(DatabaseEngineInfoEngine.fromValue(map['engine']! as String)),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      engine: pulumi.decodeEnumInput(
+        map['engine'],
+        DatabaseEngineInfoEngine.fromValue,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

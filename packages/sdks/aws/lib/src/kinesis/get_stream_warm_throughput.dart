@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetStreamWarmThroughput {
+class const GetStreamWarmThroughput({
   /// Current warm throughput value on the stream.
-  final pulumi.Input<int> currentMibPs;
+  required final pulumi.Input<int> currentMibPs,
+
   /// Target warm throughput value on the stream.
-  final pulumi.Input<int> targetMibPs;
-
-  /// Creates a new [GetStreamWarmThroughput].
-  /// [currentMibPs] Current warm throughput value on the stream.
-  /// [targetMibPs] Target warm throughput value on the stream.
-  const GetStreamWarmThroughput({
-    required this.currentMibPs,
-    required this.targetMibPs,
-  });
-
+  required final pulumi.Input<int> targetMibPs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentMibPs': currentMibPs,
@@ -23,10 +16,10 @@ class GetStreamWarmThroughput {
     };
   }
 
-  factory GetStreamWarmThroughput.fromMap(Map<String, dynamic> map) {
-    return GetStreamWarmThroughput(
-      currentMibPs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['currentMibPs'])),
-      targetMibPs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetMibPs'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentMibPs: pulumi.decodeInput(map['currentMibPs'], pulumi.decodeInt),
+      targetMibPs: pulumi.decodeInput(map['targetMibPs'], pulumi.decodeInt),
     );
   }
 }

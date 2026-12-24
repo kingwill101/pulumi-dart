@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GdcSparkApplicationSparkSqlApplicationConfigQueryList {
+class const GdcSparkApplicationSparkSqlApplicationConfigQueryList({
   /// The queries to run.
-  final pulumi.Input<List<String>> queries;
-
-  /// Creates a new [GdcSparkApplicationSparkSqlApplicationConfigQueryList].
-  /// [queries] The queries to run.
-  const GdcSparkApplicationSparkSqlApplicationConfigQueryList({
-    required this.queries,
-  });
-
+  required final pulumi.Input<List<String>> queries,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'queries': queries,
-    };
+    return <String, dynamic>{'queries': queries};
   }
 
-  factory GdcSparkApplicationSparkSqlApplicationConfigQueryList.fromMap(Map<String, dynamic> map) {
-    return GdcSparkApplicationSparkSqlApplicationConfigQueryList(
-      queries: pulumi.Input.fromValue((map['queries'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queries: pulumi.decodeInput(
+        map['queries'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

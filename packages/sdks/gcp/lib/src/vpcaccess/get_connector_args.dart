@@ -6,28 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnector.
 /// {@endtemplate}
 /// {@macro pulumi_vpcaccess_get_connector_get_connector_args_doc}
-class GetConnectorArgs {
+class const GetConnectorArgs({
   /// Name of the resource.
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the resource belongs. If it
   /// is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetConnectorArgs].
-  /// [name] Name of the resource.
-  /// [project] The ID of the project in which the resource belongs. If it
-  /// [region] The region in which the resource belongs. If it
-  const GetConnectorArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -36,11 +28,11 @@ class GetConnectorArgs {
     };
   }
 
-  factory GetConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectorArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

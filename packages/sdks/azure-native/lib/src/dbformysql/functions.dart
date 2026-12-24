@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_azure_adadministrator_args.dart';
 import 'get_azure_adadministrator_result.dart';
 import 'get_configuration_args.dart';
@@ -51,11 +52,13 @@ pulumi.Output<GetAzureADAdministratorResult> getAzureADAdministratorOutput(
   GetAzureADAdministratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getAzureADAdministrator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureADAdministratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getAzureADAdministrator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureADAdministratorResult.fromMap);
 }
 
 /// Gets information about a configuration of server.
@@ -82,11 +85,13 @@ pulumi.Output<GetConfigurationResult> getConfigurationOutput(
   GetConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationResult.fromMap);
 }
 
 /// Gets information about a database.
@@ -113,11 +118,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Gets information about a server firewall rule.
@@ -144,11 +151,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Get private DNS zone suffix in the cloud.
@@ -157,10 +166,8 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
 ///
 /// Other available API versions: 2022-01-01, 2022-09-30-preview, 2023-06-01-preview, 2023-06-30, 2023-12-01-preview, 2023-12-30, 2024-12-01-preview, 2024-12-30, 2025-06-01-preview, 2025-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dbformysql [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetGetPrivateDnsZoneSuffixExecuteResult> getGetPrivateDnsZoneSuffixExecute(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetGetPrivateDnsZoneSuffixExecuteResult>
+getGetPrivateDnsZoneSuffixExecute({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:dbformysql:getGetPrivateDnsZoneSuffixExecute',
@@ -170,15 +177,15 @@ Future<GetGetPrivateDnsZoneSuffixExecuteResult> getGetPrivateDnsZoneSuffixExecut
   return GetGetPrivateDnsZoneSuffixExecuteResult.fromMap(result);
 }
 
-pulumi.Output<GetGetPrivateDnsZoneSuffixExecuteResult> getGetPrivateDnsZoneSuffixExecuteOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getGetPrivateDnsZoneSuffixExecute',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetGetPrivateDnsZoneSuffixExecuteResult.fromMap);
+pulumi.Output<GetGetPrivateDnsZoneSuffixExecuteResult>
+getGetPrivateDnsZoneSuffixExecuteOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getGetPrivateDnsZoneSuffixExecute',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetGetPrivateDnsZoneSuffixExecuteResult.fromMap);
 }
 
 /// Get backup for a given server.
@@ -205,11 +212,13 @@ pulumi.Output<GetLongRunningBackupResult> getLongRunningBackupOutput(
   GetLongRunningBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getLongRunningBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLongRunningBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getLongRunningBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLongRunningBackupResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -232,15 +241,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets information about a server.
@@ -267,11 +279,13 @@ pulumi.Output<GetServerResult> getServerOutput(
   GetServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerResult.fromMap);
 }
 
 /// Gets information about a server.
@@ -296,11 +310,13 @@ pulumi.Output<GetSingleServerResult> getSingleServerOutput(
   GetSingleServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getSingleServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getSingleServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerResult.fromMap);
 }
 
 /// Gets information about a configuration of server.
@@ -321,15 +337,18 @@ Future<GetSingleServerConfigurationResult> getSingleServerConfiguration(
   return GetSingleServerConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerConfigurationResult> getSingleServerConfigurationOutput(
+pulumi.Output<GetSingleServerConfigurationResult>
+getSingleServerConfigurationOutput(
   GetSingleServerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getSingleServerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getSingleServerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerConfigurationResult.fromMap);
 }
 
 /// Gets information about a database.
@@ -354,11 +373,13 @@ pulumi.Output<GetSingleServerDatabaseResult> getSingleServerDatabaseOutput(
   GetSingleServerDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getSingleServerDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getSingleServerDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerDatabaseResult.fromMap);
 }
 
 /// Gets information about a server firewall rule.
@@ -379,15 +400,18 @@ Future<GetSingleServerFirewallRuleResult> getSingleServerFirewallRule(
   return GetSingleServerFirewallRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerFirewallRuleResult> getSingleServerFirewallRuleOutput(
+pulumi.Output<GetSingleServerFirewallRuleResult>
+getSingleServerFirewallRuleOutput(
   GetSingleServerFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getSingleServerFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getSingleServerFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerFirewallRuleResult.fromMap);
 }
 
 /// Gets information about a AAD server administrator.
@@ -395,7 +419,8 @@ pulumi.Output<GetSingleServerFirewallRuleResult> getSingleServerFirewallRuleOutp
 /// Uses Azure REST API version 2017-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dbformysql_get_single_server_server_administrator_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSingleServerServerAdministratorResult> getSingleServerServerAdministrator(
+Future<GetSingleServerServerAdministratorResult>
+getSingleServerServerAdministrator(
   GetSingleServerServerAdministratorArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -408,15 +433,18 @@ Future<GetSingleServerServerAdministratorResult> getSingleServerServerAdministra
   return GetSingleServerServerAdministratorResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerServerAdministratorResult> getSingleServerServerAdministratorOutput(
+pulumi.Output<GetSingleServerServerAdministratorResult>
+getSingleServerServerAdministratorOutput(
   GetSingleServerServerAdministratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getSingleServerServerAdministrator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerServerAdministratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getSingleServerServerAdministrator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerServerAdministratorResult.fromMap);
 }
 
 /// Gets a virtual network rule.
@@ -424,7 +452,8 @@ pulumi.Output<GetSingleServerServerAdministratorResult> getSingleServerServerAdm
 /// Uses Azure REST API version 2017-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dbformysql_get_single_server_virtual_network_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSingleServerVirtualNetworkRuleResult> getSingleServerVirtualNetworkRule(
+Future<GetSingleServerVirtualNetworkRuleResult>
+getSingleServerVirtualNetworkRule(
   GetSingleServerVirtualNetworkRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -437,13 +466,16 @@ Future<GetSingleServerVirtualNetworkRuleResult> getSingleServerVirtualNetworkRul
   return GetSingleServerVirtualNetworkRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerVirtualNetworkRuleResult> getSingleServerVirtualNetworkRuleOutput(
+pulumi.Output<GetSingleServerVirtualNetworkRuleResult>
+getSingleServerVirtualNetworkRuleOutput(
   GetSingleServerVirtualNetworkRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbformysql:getSingleServerVirtualNetworkRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerVirtualNetworkRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbformysql:getSingleServerVirtualNetworkRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerVirtualNetworkRuleResult.fromMap);
 }

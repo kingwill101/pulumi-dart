@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enforce TCP or prefer UDP protocol for connections from localDNS to upstream DNS server.
-enum LocalDNSProtocol implements pulumi.PulumiEnum<String> {
+enum LocalDNSProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePreferUDP("PreferUDP"),
   valueForceTCP("ForceTCP");
 
-  const LocalDNSProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LocalDNSProtocol fromValue(String value) {
-    for (final item in LocalDNSProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LocalDNSProtocol value: $value');
-  }
+  static LocalDNSProtocol fromValue(String value) => switch (value) {
+    "PreferUDP" => .valuePreferUDP,
+    "ForceTCP" => .valueForceTCP,
+    _ => throw ArgumentError('Unknown LocalDNSProtocol value: $value'),
+  };
 }

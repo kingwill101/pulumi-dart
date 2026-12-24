@@ -6,38 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Processor.
 /// {@endtemplate}
 /// {@macro pulumi_documentai_v1_processor_args_doc}
-class ProcessorArgs {
+class const ProcessorArgs({
   /// The time the processor was created.
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// The default processor version.
-  final pulumi.Input<String?>? defaultProcessorVersion;
+  final pulumi.Input<String?>? defaultProcessorVersion,
+
   /// The display name of the processor.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The [KMS key](https://cloud.google.com/security-key-management) used for encryption and decryption in CMEK scenarios.
-  final pulumi.Input<String?>? kmsKeyName;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? kmsKeyName,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+
   /// The processor type, such as: `OCR_PROCESSOR`, `INVOICE_PROCESSOR`. To get a list of processor types, see FetchProcessorTypes.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ProcessorArgs].
-  /// [createTime] The time the processor was created.
-  /// [defaultProcessorVersion] The default processor version.
-  /// [displayName] The display name of the processor.
-  /// [kmsKeyName] The [KMS key](https://cloud.google.com/security-key-management) used for encryption and decryption in CMEK scenarios.
-  /// [location] Optional.
-  /// [project] Optional.
-  /// [type] The processor type, such as: `OCR_PROCESSOR`, `INVOICE_PROCESSOR`. To get a list of processor types, see FetchProcessorTypes.
-  const ProcessorArgs({
-    this.createTime,
-    this.defaultProcessorVersion,
-    this.displayName,
-    this.kmsKeyName,
-    this.location,
-    this.project,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -50,15 +36,30 @@ class ProcessorArgs {
     };
   }
 
-  factory ProcessorArgs.fromMap(Map<String, dynamic> map) {
-    return ProcessorArgs(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultProcessorVersion: (() { final guardedValue = map['defaultProcessorVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      defaultProcessorVersion: pulumi.decodeOptionalInput(
+        map['defaultProcessorVersion'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

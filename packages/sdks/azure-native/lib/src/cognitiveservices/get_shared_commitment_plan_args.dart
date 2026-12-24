@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSharedCommitmentPlan.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_shared_commitment_plan_args_doc}
-class GetSharedCommitmentPlanArgs {
+class const GetSharedCommitmentPlanArgs({
   /// The name of the commitmentPlan associated with the Cognitive Services Account
-  final pulumi.Input<String> commitmentPlanName;
+  required final pulumi.Input<String> commitmentPlanName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSharedCommitmentPlanArgs].
-  /// [commitmentPlanName] The name of the commitmentPlan associated with the Cognitive Services Account
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetSharedCommitmentPlanArgs({
-    required this.commitmentPlanName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitmentPlanName': commitmentPlanName,
@@ -27,10 +20,16 @@ class GetSharedCommitmentPlanArgs {
     };
   }
 
-  factory GetSharedCommitmentPlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetSharedCommitmentPlanArgs(
-      commitmentPlanName: pulumi.Input.fromValue(map['commitmentPlanName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitmentPlanName: pulumi.decodeInput(
+        map['commitmentPlanName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

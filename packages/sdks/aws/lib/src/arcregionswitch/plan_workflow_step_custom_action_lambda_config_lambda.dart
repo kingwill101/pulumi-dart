@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepCustomActionLambdaConfigLambda {
+class const PlanWorkflowStepCustomActionLambdaConfigLambda({
   /// ARN of the Lambda function.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// ARN of the cross-account role to assume.
-  final pulumi.Input<String?>? crossAccountRole;
+  final pulumi.Input<String?>? crossAccountRole,
+
   /// External ID for cross-account role assumption.
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// Custom payload passed to the Lambda invocation.
-  final pulumi.Input<String?>? payload;
-
-  /// Creates a new [PlanWorkflowStepCustomActionLambdaConfigLambda].
-  /// [arn] ARN of the Lambda function.
-  /// [crossAccountRole] ARN of the cross-account role to assume.
-  /// [externalId] External ID for cross-account role assumption.
-  /// [payload] Custom payload passed to the Lambda invocation.
-  const PlanWorkflowStepCustomActionLambdaConfigLambda({
-    required this.arn,
-    this.crossAccountRole,
-    this.externalId,
-    this.payload,
-  });
-
+  final pulumi.Input<String?>? payload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -33,12 +24,18 @@ class PlanWorkflowStepCustomActionLambdaConfigLambda {
     };
   }
 
-  factory PlanWorkflowStepCustomActionLambdaConfigLambda.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepCustomActionLambdaConfigLambda(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      crossAccountRole: (() { final guardedValue = map['crossAccountRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      payload: (() { final guardedValue = map['payload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      crossAccountRole: pulumi.decodeOptionalInput(
+        map['crossAccountRole'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      payload: pulumi.decodeOptionalInput(map['payload'], pulumi.decodeString),
     );
   }
 }

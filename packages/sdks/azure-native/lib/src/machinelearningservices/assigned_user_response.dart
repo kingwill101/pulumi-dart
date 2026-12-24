@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A user that can be assigned to a compute instance.
-class AssignedUserResponse {
+class const AssignedUserResponse({
   /// User’s AAD Object Id.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// User’s AAD Tenant Id.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [AssignedUserResponse].
-  /// [objectId] User’s AAD Object Id.
-  /// [tenantId] User’s AAD Tenant Id.
-  const AssignedUserResponse({
-    required this.objectId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectId': objectId,
-      'tenantId': tenantId,
-    };
+    return <String, dynamic>{'objectId': objectId, 'tenantId': tenantId};
   }
 
-  factory AssignedUserResponse.fromMap(Map<String, dynamic> map) {
-    return AssignedUserResponse(
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

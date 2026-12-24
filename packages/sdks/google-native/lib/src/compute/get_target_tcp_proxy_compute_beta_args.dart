@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTargetTcpProxy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_target_tcp_proxy_compute_beta_args_doc}
-class GetTargetTcpProxyComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> targetTcpProxy;
-
-  /// Creates a new [GetTargetTcpProxyComputeBetaArgs].
-  /// [project] Optional.
-  /// [targetTcpProxy] Required.
-  const GetTargetTcpProxyComputeBetaArgs({
-    this.project,
-    required this.targetTcpProxy,
-  });
-
+class const GetTargetTcpProxyComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> targetTcpProxy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetTargetTcpProxyComputeBetaArgs {
     };
   }
 
-  factory GetTargetTcpProxyComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetTargetTcpProxyComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetTcpProxy: pulumi.Input.fromValue(map['targetTcpProxy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      targetTcpProxy: pulumi.decodeInput(
+        map['targetTcpProxy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

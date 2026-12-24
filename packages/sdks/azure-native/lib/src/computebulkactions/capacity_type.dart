@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies capacity type for launching instances. It can be in terms of VMs or vCPUs.
-enum CapacityType implements pulumi.PulumiEnum<String> {
+enum CapacityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   vM("VM"),
   vCpu("VCpu");
 
-  const CapacityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CapacityType fromValue(String value) {
-    for (final item in CapacityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CapacityType value: $value');
-  }
+  static CapacityType fromValue(String value) => switch (value) {
+    "VM" => .vM,
+    "VCpu" => .vCpu,
+    _ => throw ArgumentError('Unknown CapacityType value: $value'),
+  };
 }

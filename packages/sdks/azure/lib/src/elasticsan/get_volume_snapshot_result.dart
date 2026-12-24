@@ -1,35 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVolumeSnapshot.
-class GetVolumeSnapshotResult {
+class const GetVolumeSnapshotResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// The resource ID from which the Snapshot is created.
-  final String? sourceId;
+  final String? sourceId,
+
   /// The size of source volume.
-  final int? sourceVolumeSizeInGib;
-  final String? volumeGroupId;
+  final int? sourceVolumeSizeInGib,
+  final String? volumeGroupId,
+
   /// The source volume name of the Snapshot.
-  final String? volumeName;
-
-  /// Creates a new [GetVolumeSnapshotResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [sourceId] The resource ID from which the Snapshot is created.
-  /// [sourceVolumeSizeInGib] The size of source volume.
-  /// [volumeGroupId] Optional.
-  /// [volumeName] The source volume name of the Snapshot.
-  const GetVolumeSnapshotResult({
-    this.id,
-    this.name,
-    this.sourceId,
-    this.sourceVolumeSizeInGib,
-    this.volumeGroupId,
-    this.volumeName,
-  });
-
+  final String? volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -41,14 +29,20 @@ class GetVolumeSnapshotResult {
     };
   }
 
-  factory GetVolumeSnapshotResult.fromMap(Map<String, dynamic> map) {
-    return GetVolumeSnapshotResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceId: (() { final guardedValue = map['sourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceVolumeSizeInGib: (() { final guardedValue = map['sourceVolumeSizeInGib']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      volumeGroupId: (() { final guardedValue = map['volumeGroupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      volumeName: (() { final guardedValue = map['volumeName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sourceId: pulumi.decodeOptional(map['sourceId'], pulumi.decodeString),
+      sourceVolumeSizeInGib: pulumi.decodeOptional(
+        map['sourceVolumeSizeInGib'],
+        pulumi.decodeInt,
+      ),
+      volumeGroupId: pulumi.decodeOptional(
+        map['volumeGroupId'],
+        pulumi.decodeString,
+      ),
+      volumeName: pulumi.decodeOptional(map['volumeName'], pulumi.decodeString),
     );
   }
 }

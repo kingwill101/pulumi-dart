@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerReferencesDomain {
+class const WorkerReferencesDomain({
   /// ID of the TLS certificate issued for the custom domain.
-  final pulumi.Input<String?>? certificateId;
+  final pulumi.Input<String?>? certificateId,
+
   /// Full hostname of the custom domain, including the zone name.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// ID of the custom domain.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// ID of the zone.
-  final pulumi.Input<String?>? zoneId;
+  final pulumi.Input<String?>? zoneId,
+
   /// Name of the zone.
-  final pulumi.Input<String?>? zoneName;
-
-  /// Creates a new [WorkerReferencesDomain].
-  /// [certificateId] ID of the TLS certificate issued for the custom domain.
-  /// [hostname] Full hostname of the custom domain, including the zone name.
-  /// [id] ID of the custom domain.
-  /// [zoneId] ID of the zone.
-  /// [zoneName] Name of the zone.
-  const WorkerReferencesDomain({
-    this.certificateId,
-    this.hostname,
-    this.id,
-    this.zoneId,
-    this.zoneName,
-  });
-
+  final pulumi.Input<String?>? zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateId': ?certificateId,
@@ -38,13 +28,22 @@ class WorkerReferencesDomain {
     };
   }
 
-  factory WorkerReferencesDomain.fromMap(Map<String, dynamic> map) {
-    return WorkerReferencesDomain(
-      certificateId: (() { final guardedValue = map['certificateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneName: (() { final guardedValue = map['zoneName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateId: pulumi.decodeOptionalInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
+      zoneName: pulumi.decodeOptionalInput(
+        map['zoneName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

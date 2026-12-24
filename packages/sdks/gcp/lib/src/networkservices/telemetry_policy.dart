@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'telemetry_policy_args.dart';
 import 'telemetry_policy_metrics_configuration.dart';
 import 'telemetry_policy_state.dart';
@@ -664,6 +665,7 @@ import 'telemetry_policy_tracing_configuration.dart';
 class TelemetryPolicy extends pulumi.CustomResource {
   /// Time the TelemetryPolicy was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -671,36 +673,50 @@ class TelemetryPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Provides a human-readable name for the policy.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Set of label tags associated with the TelemetryPolicy resource.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Location (region) of the TelemetryPolicy resource to be created. Defaults to 'global'.
   late final pulumi.Output<String?> location;
+
   /// Specifies the top-level configuration block within the telemetry policy that contains all the settings for how metrics will be applied to the target resources.
   /// Structure is documented below.
-  late final pulumi.Output<TelemetryPolicyMetricsConfiguration?> metricsConfiguration;
+  late final pulumi.Output<TelemetryPolicyMetricsConfiguration?>
+  metricsConfiguration;
+
   /// Short name of the TelemetryPolicy resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Specifies the set of targets to which this telemetry policy applies.
   /// Structure is documented below.
   late final pulumi.Output<TelemetryPolicyTelemetryTarget> telemetryTarget;
+
   /// Specifies the top-level configuration block within the telemetry policy that contains all the settings for how tracing will be applied to the target resources.
   /// Structure is documented below.
-  late final pulumi.Output<TelemetryPolicyTracingConfiguration?> tracingConfiguration;
+  late final pulumi.Output<TelemetryPolicyTracingConfiguration?>
+  tracingConfiguration;
+
   /// Specifies the server-assigned unique identifier for the policy.
   late final pulumi.Output<String> uid;
+
   /// Time the TelemetryPolicy was updated in UTC.
   late final pulumi.Output<String> updateTime;
 
@@ -713,24 +729,62 @@ class TelemetryPolicy extends pulumi.CustomResource {
     TelemetryPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/telemetryPolicy:TelemetryPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networkservices/telemetryPolicy:TelemetryPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    metricsConfiguration = registerOutput<TelemetryPolicyMetricsConfiguration?>('metricsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyMetricsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricsConfiguration = registerOutput<TelemetryPolicyMetricsConfiguration?>(
+      'metricsConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyMetricsConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    telemetryTarget = registerOutput<TelemetryPolicyTelemetryTarget>('telemetryTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyTelemetryTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tracingConfiguration = registerOutput<TelemetryPolicyTracingConfiguration?>('tracingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyTracingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    telemetryTarget = registerOutput<TelemetryPolicyTelemetryTarget>(
+      'telemetryTarget',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyTelemetryTarget.fromMap,
+      ),
+    );
+    tracingConfiguration = registerOutput<TelemetryPolicyTracingConfiguration?>(
+      'tracingConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyTracingConfiguration.fromMap,
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -754,23 +808,61 @@ class TelemetryPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/telemetryPolicy:TelemetryPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkservices/telemetryPolicy:TelemetryPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    metricsConfiguration = registerOutput<TelemetryPolicyMetricsConfiguration?>('metricsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyMetricsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricsConfiguration = registerOutput<TelemetryPolicyMetricsConfiguration?>(
+      'metricsConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyMetricsConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    telemetryTarget = registerOutput<TelemetryPolicyTelemetryTarget>('telemetryTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyTelemetryTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tracingConfiguration = registerOutput<TelemetryPolicyTracingConfiguration?>('tracingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyTracingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    telemetryTarget = registerOutput<TelemetryPolicyTelemetryTarget>(
+      'telemetryTarget',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyTelemetryTarget.fromMap,
+      ),
+    );
+    tracingConfiguration = registerOutput<TelemetryPolicyTracingConfiguration?>(
+      'tracingConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyTracingConfiguration.fromMap,
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -782,21 +874,59 @@ class TelemetryPolicy extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    metricsConfiguration = registerOutput<TelemetryPolicyMetricsConfiguration?>('metricsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyMetricsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    metricsConfiguration = registerOutput<TelemetryPolicyMetricsConfiguration?>(
+      'metricsConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyMetricsConfiguration.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    telemetryTarget = registerOutput<TelemetryPolicyTelemetryTarget>('telemetryTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyTelemetryTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tracingConfiguration = registerOutput<TelemetryPolicyTracingConfiguration?>('tracingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPolicyTracingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    telemetryTarget = registerOutput<TelemetryPolicyTelemetryTarget>(
+      'telemetryTarget',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyTelemetryTarget.fromMap,
+      ),
+    );
+    tracingConfiguration = registerOutput<TelemetryPolicyTracingConfiguration?>(
+      'tracingConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TelemetryPolicyTracingConfiguration.fromMap,
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
   }

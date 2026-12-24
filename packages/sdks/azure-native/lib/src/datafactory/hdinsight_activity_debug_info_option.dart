@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Debug info option.
-enum HDInsightActivityDebugInfoOption implements pulumi.PulumiEnum<String> {
+enum HDInsightActivityDebugInfoOption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   always("Always"),
   failure("Failure");
 
-  const HDInsightActivityDebugInfoOption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HDInsightActivityDebugInfoOption fromValue(String value) {
-    for (final item in HDInsightActivityDebugInfoOption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HDInsightActivityDebugInfoOption value: $value');
-  }
+  static HDInsightActivityDebugInfoOption fromValue(String value) =>
+      switch (value) {
+        "None" => .none,
+        "Always" => .always,
+        "Failure" => .failure,
+        _ => throw ArgumentError(
+          'Unknown HDInsightActivityDebugInfoOption value: $value',
+        ),
+      };
 }

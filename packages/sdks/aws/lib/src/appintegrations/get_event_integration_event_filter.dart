@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEventIntegrationEventFilter {
+class const GetEventIntegrationEventFilter({
   /// Source of the events.
-  final pulumi.Input<String> source;
-
-  /// Creates a new [GetEventIntegrationEventFilter].
-  /// [source] Source of the events.
-  const GetEventIntegrationEventFilter({
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'source': source,
-    };
+    return <String, dynamic>{'source': source};
   }
 
-  factory GetEventIntegrationEventFilter.fromMap(Map<String, dynamic> map) {
-    return GetEventIntegrationEventFilter(
-      source: pulumi.Input.fromValue(map['source'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(source: pulumi.decodeInput(map['source'], pulumi.decodeString));
   }
 }

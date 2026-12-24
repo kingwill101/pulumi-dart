@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service ID
-enum ServiceIdentifier implements pulumi.PulumiEnum<String> {
+enum ServiceIdentifier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aKS("AKS"),
   appService("AppService"),
   azureFirewalls("AzureFirewalls"),
@@ -18,16 +19,22 @@ enum ServiceIdentifier implements pulumi.PulumiEnum<String> {
   serviceBus("ServiceBus"),
   storage("Storage");
 
-  const ServiceIdentifier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceIdentifier fromValue(String value) {
-    for (final item in ServiceIdentifier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceIdentifier value: $value');
-  }
+  static ServiceIdentifier fromValue(String value) => switch (value) {
+    "AKS" => .aKS,
+    "AppService" => .appService,
+    "AzureFirewalls" => .azureFirewalls,
+    "ContainerRegistry" => .containerRegistry,
+    "CosmosDB" => .cosmosDB,
+    "DataConnectors" => .dataConnectors,
+    "Insights" => .insights,
+    "KeyVault" => .keyVault,
+    "Logic" => .logic,
+    "MicrosoftSQL" => .microsoftSql,
+    "Monitoring" => .monitoring,
+    "PostgreSQL" => .postgreSql,
+    "PrivateDNSZones" => .privateDNSZones,
+    "ServiceBus" => .serviceBus,
+    "Storage" => .storage,
+    _ => throw ArgumentError('Unknown ServiceIdentifier value: $value'),
+  };
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationOptionalClaimIdToken {
+class const GetApplicationOptionalClaimIdToken({
   /// List of Additional Properties of the claim. If a property exists in this list, it modifies the behaviour of the optional claim.
-  final pulumi.Input<List<String>?>? additionalProperties;
+  final pulumi.Input<List<String>?>? additionalProperties,
+
   /// Whether the claim specified by the client is necessary to ensure a smooth authorization experience.
-  final pulumi.Input<bool?>? essential;
+  final pulumi.Input<bool?>? essential,
+
   /// The name of the optional claim.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The source of the claim. If `source` is absent, the claim is a predefined optional claim. If `source` is `user`, the value of `name` is the extension property from the user object.
-  final pulumi.Input<String?>? source;
-
-  /// Creates a new [GetApplicationOptionalClaimIdToken].
-  /// [additionalProperties] List of Additional Properties of the claim. If a property exists in this list, it modifies the behaviour of the optional claim.
-  /// [essential] Whether the claim specified by the client is necessary to ensure a smooth authorization experience.
-  /// [name] The name of the optional claim.
-  /// [source] The source of the claim. If `source` is absent, the claim is a predefined optional claim. If `source` is `user`, the value of `name` is the extension property from the user object.
-  const GetApplicationOptionalClaimIdToken({
-    this.additionalProperties,
-    this.essential,
-    required this.name,
-    this.source,
-  });
-
+  final pulumi.Input<String?>? source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalProperties': ?additionalProperties,
@@ -33,12 +24,18 @@ class GetApplicationOptionalClaimIdToken {
     };
   }
 
-  factory GetApplicationOptionalClaimIdToken.fromMap(Map<String, dynamic> map) {
-    return GetApplicationOptionalClaimIdToken(
-      additionalProperties: (() { final guardedValue = map['additionalProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      essential: (() { final guardedValue = map['essential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalProperties: pulumi.decodeOptionalInput(
+        map['additionalProperties'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      essential: pulumi.decodeOptionalInput(
+        map['essential'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
     );
   }
 }

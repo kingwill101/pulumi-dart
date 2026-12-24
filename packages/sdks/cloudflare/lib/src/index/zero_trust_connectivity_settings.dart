@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_connectivity_settings_args.dart';
 import 'zero_trust_connectivity_settings_state.dart';
 
@@ -137,8 +138,10 @@ import 'zero_trust_connectivity_settings_state.dart';
 class ZeroTrustConnectivitySettings extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
+
   /// A flag to enable the ICMP proxy for the account network.
   late final pulumi.Output<bool> icmpProxyEnabled;
+
   /// A flag to enable WARP to WARP traffic.
   late final pulumi.Output<bool> offrampWarpEnabled;
 
@@ -151,11 +154,11 @@ class ZeroTrustConnectivitySettings extends pulumi.CustomResource {
     ZeroTrustConnectivitySettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustConnectivitySettings:ZeroTrustConnectivitySettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustConnectivitySettings:ZeroTrustConnectivitySettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     icmpProxyEnabled = registerOutput<bool>('icmpProxyEnabled');
     offrampWarpEnabled = registerOutput<bool>('offrampWarpEnabled');
@@ -180,11 +183,11 @@ class ZeroTrustConnectivitySettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustConnectivitySettings:ZeroTrustConnectivitySettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustConnectivitySettings:ZeroTrustConnectivitySettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     icmpProxyEnabled = registerOutput<bool>('icmpProxyEnabled');
     offrampWarpEnabled = registerOutput<bool>('offrampWarpEnabled');

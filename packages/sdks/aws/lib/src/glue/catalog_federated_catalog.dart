@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CatalogFederatedCatalog {
+class const CatalogFederatedCatalog({
   /// Name of the connection to the external metastore.
-  final pulumi.Input<String?>? connectionName;
+  final pulumi.Input<String?>? connectionName,
+
   /// Type of connection used to access the federated catalog.
-  final pulumi.Input<String?>? connectionType;
+  final pulumi.Input<String?>? connectionType,
+
   /// Unique identifier for the federated catalog.
-  final pulumi.Input<String?>? identifier;
-
-  /// Creates a new [CatalogFederatedCatalog].
-  /// [connectionName] Name of the connection to the external metastore.
-  /// [connectionType] Type of connection used to access the federated catalog.
-  /// [identifier] Unique identifier for the federated catalog.
-  const CatalogFederatedCatalog({
-    this.connectionName,
-    this.connectionType,
-    this.identifier,
-  });
-
+  final pulumi.Input<String?>? identifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': ?connectionName,
@@ -28,11 +20,20 @@ class CatalogFederatedCatalog {
     };
   }
 
-  factory CatalogFederatedCatalog.fromMap(Map<String, dynamic> map) {
-    return CatalogFederatedCatalog(
-      connectionName: (() { final guardedValue = map['connectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionType: (() { final guardedValue = map['connectionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeOptionalInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      connectionType: pulumi.decodeOptionalInput(
+        map['connectionType'],
+        pulumi.decodeString,
+      ),
+      identifier: pulumi.decodeOptionalInput(
+        map['identifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

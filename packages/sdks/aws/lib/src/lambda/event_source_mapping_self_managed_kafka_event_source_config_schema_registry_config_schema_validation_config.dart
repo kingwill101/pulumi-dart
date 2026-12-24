@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig {
+class const EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig({
   /// Message attribute to validate. Valid values: `KEY`, `VALUE`.
-  final pulumi.Input<String?>? attribute;
-
-  /// Creates a new [EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig].
-  /// [attribute] Message attribute to validate. Valid values: `KEY`, `VALUE`.
-  const EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig({
-    this.attribute,
-  });
-
+  final pulumi.Input<String?>? attribute,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attribute': ?attribute,
-    };
+    return <String, dynamic>{'attribute': ?attribute};
   }
 
-  factory EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig.fromMap(Map<String, dynamic> map) {
-    return EventSourceMappingSelfManagedKafkaEventSourceConfigSchemaRegistryConfigSchemaValidationConfig(
-      attribute: (() { final guardedValue = map['attribute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attribute: pulumi.decodeOptionalInput(
+        map['attribute'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

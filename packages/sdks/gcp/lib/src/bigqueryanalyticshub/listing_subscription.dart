@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listing_subscription_args.dart';
 import 'listing_subscription_commercial_info.dart';
 import 'listing_subscription_destination_dataset.dart';
@@ -1088,11 +1089,15 @@ import 'listing_subscription_state.dart';
 class ListingSubscription extends pulumi.CustomResource {
   /// Commercial info metadata for this subscription. This is set if this is a commercial subscription i.e. if this subscription was created from subscribing to a commercial listing.
   /// Structure is documented below.
-  late final pulumi.Output<List<ListingSubscriptionCommercialInfo>> commercialInfos;
+  late final pulumi.Output<List<ListingSubscriptionCommercialInfo>>
+  commercialInfos;
+
   /// Timestamp when the subscription was created.
   late final pulumi.Output<String> creationTime;
+
   /// The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
   late final pulumi.Output<String> dataExchangeId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1100,42 +1105,62 @@ class ListingSubscription extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The destination dataset for this subscription.
   /// Structure is documented below.
-  late final pulumi.Output<ListingSubscriptionDestinationDataset?> destinationDataset;
+  late final pulumi.Output<ListingSubscriptionDestinationDataset?>
+  destinationDataset;
+
   /// Destination Pub/Sub subscription to create for the subscriber.
   /// Structure is documented below.
-  late final pulumi.Output<ListingSubscriptionDestinationPubsubSubscription?> destinationPubsubSubscription;
+  late final pulumi.Output<ListingSubscriptionDestinationPubsubSubscription?>
+  destinationPubsubSubscription;
+
   /// Timestamp when the subscription was last modified.
   late final pulumi.Output<String> lastModifyTime;
+
   /// Output only. Map of listing resource names to associated linked resource,
   /// e.g. projects/123/locations/US/dataExchanges/456/listings/789 &gt; projects/123/datasets/my_dataset
   /// Structure is documented below.
-  late final pulumi.Output<List<ListingSubscriptionLinkedDatasetMap>> linkedDatasetMaps;
+  late final pulumi.Output<List<ListingSubscriptionLinkedDatasetMap>>
+  linkedDatasetMaps;
+
   /// Output only. Linked resources created in the subscription. Only contains values if state = STATE_ACTIVE.
   /// Structure is documented below.
-  late final pulumi.Output<List<ListingSubscriptionLinkedResource>> linkedResources;
+  late final pulumi.Output<List<ListingSubscriptionLinkedResource>>
+  linkedResources;
+
   /// The ID of the listing. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
   late final pulumi.Output<String> listingId;
+
   /// The name of the location of the data exchange. Distinct from the location of the destination data set.
   late final pulumi.Output<String> location;
+
   /// Output only. By default, false. If true, the Subscriber agreed to the email sharing mandate that is enabled for Listing.
   late final pulumi.Output<bool> logLinkedDatasetQueryUserEmail;
+
   /// The resource name of the subscription. e.g. "projects/myproject/locations/US/subscriptions/123"
   late final pulumi.Output<String> name;
+
   /// Display name of the project of this subscription.
   late final pulumi.Output<String> organizationDisplayName;
+
   /// Organization of the project this subscription belongs to.
   late final pulumi.Output<String> organizationId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Listing shared asset type.
   late final pulumi.Output<String> resourceType;
+
   /// Current state of the subscription.
   late final pulumi.Output<String> state;
+
   /// Email of the subscriber.
   late final pulumi.Output<String> subscriberContact;
+
   /// The subscription id used to reference the subscription.
   late final pulumi.Output<String> subscriptionId;
 
@@ -1148,23 +1173,66 @@ class ListingSubscription extends pulumi.CustomResource {
     ListingSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/listingSubscription:ListingSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    commercialInfos = registerOutput<List<ListingSubscriptionCommercialInfo>>('commercialInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionCommercialInfo>(guardedValue, (value) => ListingSubscriptionCommercialInfo.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigqueryanalyticshub/listingSubscription:ListingSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    commercialInfos = registerOutput<List<ListingSubscriptionCommercialInfo>>(
+      'commercialInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ListingSubscriptionCommercialInfo.fromMap,
+        ),
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destinationDataset = registerOutput<ListingSubscriptionDestinationDataset?>('destinationDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingSubscriptionDestinationDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    destinationPubsubSubscription = registerOutput<ListingSubscriptionDestinationPubsubSubscription?>('destinationPubsubSubscription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingSubscriptionDestinationPubsubSubscription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationDataset = registerOutput<ListingSubscriptionDestinationDataset?>(
+      'destinationDataset',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ListingSubscriptionDestinationDataset.fromMap,
+      ),
+    );
+    destinationPubsubSubscription =
+        registerOutput<ListingSubscriptionDestinationPubsubSubscription?>(
+          'destinationPubsubSubscription',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ListingSubscriptionDestinationPubsubSubscription.fromMap,
+          ),
+        );
     lastModifyTime = registerOutput<String>('lastModifyTime');
-    linkedDatasetMaps = registerOutput<List<ListingSubscriptionLinkedDatasetMap>>('linkedDatasetMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionLinkedDatasetMap>(guardedValue, (value) => ListingSubscriptionLinkedDatasetMap.fromMap((value as Map).cast<String, dynamic>())); });
-    linkedResources = registerOutput<List<ListingSubscriptionLinkedResource>>('linkedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionLinkedResource>(guardedValue, (value) => ListingSubscriptionLinkedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatasetMaps =
+        registerOutput<List<ListingSubscriptionLinkedDatasetMap>>(
+          'linkedDatasetMaps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ListingSubscriptionLinkedDatasetMap.fromMap,
+            ),
+          ),
+        );
+    linkedResources = registerOutput<List<ListingSubscriptionLinkedResource>>(
+      'linkedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ListingSubscriptionLinkedResource.fromMap,
+        ),
+      ),
+    );
     listingId = registerOutput<String>('listingId');
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool>('logLinkedDatasetQueryUserEmail');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool>(
+      'logLinkedDatasetQueryUserEmail',
+    );
     this.name = registerOutput<String>('name');
     organizationDisplayName = registerOutput<String>('organizationDisplayName');
     organizationId = registerOutput<String>('organizationId');
@@ -1194,23 +1262,66 @@ class ListingSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/listingSubscription:ListingSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    commercialInfos = registerOutput<List<ListingSubscriptionCommercialInfo>>('commercialInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionCommercialInfo>(guardedValue, (value) => ListingSubscriptionCommercialInfo.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:bigqueryanalyticshub/listingSubscription:ListingSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    commercialInfos = registerOutput<List<ListingSubscriptionCommercialInfo>>(
+      'commercialInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ListingSubscriptionCommercialInfo.fromMap,
+        ),
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destinationDataset = registerOutput<ListingSubscriptionDestinationDataset?>('destinationDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingSubscriptionDestinationDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    destinationPubsubSubscription = registerOutput<ListingSubscriptionDestinationPubsubSubscription?>('destinationPubsubSubscription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingSubscriptionDestinationPubsubSubscription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationDataset = registerOutput<ListingSubscriptionDestinationDataset?>(
+      'destinationDataset',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ListingSubscriptionDestinationDataset.fromMap,
+      ),
+    );
+    destinationPubsubSubscription =
+        registerOutput<ListingSubscriptionDestinationPubsubSubscription?>(
+          'destinationPubsubSubscription',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ListingSubscriptionDestinationPubsubSubscription.fromMap,
+          ),
+        );
     lastModifyTime = registerOutput<String>('lastModifyTime');
-    linkedDatasetMaps = registerOutput<List<ListingSubscriptionLinkedDatasetMap>>('linkedDatasetMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionLinkedDatasetMap>(guardedValue, (value) => ListingSubscriptionLinkedDatasetMap.fromMap((value as Map).cast<String, dynamic>())); });
-    linkedResources = registerOutput<List<ListingSubscriptionLinkedResource>>('linkedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionLinkedResource>(guardedValue, (value) => ListingSubscriptionLinkedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatasetMaps =
+        registerOutput<List<ListingSubscriptionLinkedDatasetMap>>(
+          'linkedDatasetMaps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ListingSubscriptionLinkedDatasetMap.fromMap,
+            ),
+          ),
+        );
+    linkedResources = registerOutput<List<ListingSubscriptionLinkedResource>>(
+      'linkedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ListingSubscriptionLinkedResource.fromMap,
+        ),
+      ),
+    );
     listingId = registerOutput<String>('listingId');
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool>('logLinkedDatasetQueryUserEmail');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool>(
+      'logLinkedDatasetQueryUserEmail',
+    );
     this.name = registerOutput<String>('name');
     organizationDisplayName = registerOutput<String>('organizationDisplayName');
     organizationId = registerOutput<String>('organizationId');
@@ -1230,19 +1341,62 @@ class ListingSubscription extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    commercialInfos = registerOutput<List<ListingSubscriptionCommercialInfo>>('commercialInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionCommercialInfo>(guardedValue, (value) => ListingSubscriptionCommercialInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    commercialInfos = registerOutput<List<ListingSubscriptionCommercialInfo>>(
+      'commercialInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ListingSubscriptionCommercialInfo.fromMap,
+        ),
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destinationDataset = registerOutput<ListingSubscriptionDestinationDataset?>('destinationDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingSubscriptionDestinationDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    destinationPubsubSubscription = registerOutput<ListingSubscriptionDestinationPubsubSubscription?>('destinationPubsubSubscription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListingSubscriptionDestinationPubsubSubscription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationDataset = registerOutput<ListingSubscriptionDestinationDataset?>(
+      'destinationDataset',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ListingSubscriptionDestinationDataset.fromMap,
+      ),
+    );
+    destinationPubsubSubscription =
+        registerOutput<ListingSubscriptionDestinationPubsubSubscription?>(
+          'destinationPubsubSubscription',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ListingSubscriptionDestinationPubsubSubscription.fromMap,
+          ),
+        );
     lastModifyTime = registerOutput<String>('lastModifyTime');
-    linkedDatasetMaps = registerOutput<List<ListingSubscriptionLinkedDatasetMap>>('linkedDatasetMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionLinkedDatasetMap>(guardedValue, (value) => ListingSubscriptionLinkedDatasetMap.fromMap((value as Map).cast<String, dynamic>())); });
-    linkedResources = registerOutput<List<ListingSubscriptionLinkedResource>>('linkedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListingSubscriptionLinkedResource>(guardedValue, (value) => ListingSubscriptionLinkedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatasetMaps =
+        registerOutput<List<ListingSubscriptionLinkedDatasetMap>>(
+          'linkedDatasetMaps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ListingSubscriptionLinkedDatasetMap.fromMap,
+            ),
+          ),
+        );
+    linkedResources = registerOutput<List<ListingSubscriptionLinkedResource>>(
+      'linkedResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ListingSubscriptionLinkedResource.fromMap,
+        ),
+      ),
+    );
     listingId = registerOutput<String>('listingId');
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool>('logLinkedDatasetQueryUserEmail');
-    this.name = registerOutput<String>('name');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool>(
+      'logLinkedDatasetQueryUserEmail',
+    );
+    name = registerOutput<String>('name');
     organizationDisplayName = registerOutput<String>('organizationDisplayName');
     organizationId = registerOutput<String>('organizationId');
     project = registerOutput<String>('project');

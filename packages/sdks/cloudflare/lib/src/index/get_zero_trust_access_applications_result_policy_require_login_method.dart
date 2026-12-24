@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationsResultPolicyRequireLoginMethod {
+class const GetZeroTrustAccessApplicationsResultPolicyRequireLoginMethod({
   /// The ID of an identity provider.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetZeroTrustAccessApplicationsResultPolicyRequireLoginMethod].
-  /// [id] The ID of an identity provider.
-  const GetZeroTrustAccessApplicationsResultPolicyRequireLoginMethod({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetZeroTrustAccessApplicationsResultPolicyRequireLoginMethod.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationsResultPolicyRequireLoginMethod(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

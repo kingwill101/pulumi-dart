@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_args.dart';
 import 'budget_filter_response.dart';
 import 'budget_time_period_response.dart';
@@ -3386,28 +3387,36 @@ class Budget extends pulumi.CustomResource {
   ///
   /// Required for CategoryType(s): Cost.
   late final pulumi.Output<double?> amount;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The category of the budget.
   /// - 'Cost' defines a Budget.
   /// - 'ReservationUtilization' defines a Reservation Utilization Alert Rule.
   late final pulumi.Output<String> category;
+
   /// The current amount of cost which is being tracked for a budget.
   ///
   /// Supported for CategoryType(s): Cost.
   late final pulumi.Output<CurrentSpendResponse> currentSpend;
+
   /// eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not.
   late final pulumi.Output<String?> eTag;
+
   /// May be used to filter budgets by user-specified dimensions and/or tags.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   late final pulumi.Output<BudgetFilterResponse?> filter;
+
   /// The forecasted cost which is being tracked for a budget.
   ///
   /// Supported for CategoryType(s): Cost.
   late final pulumi.Output<ForecastSpendResponse> forecastSpend;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Dictionary of notifications associated with the budget.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
@@ -3415,6 +3424,7 @@ class Budget extends pulumi.CustomResource {
   /// - Constraints for **CategoryType: Cost** - Budget can have up to 5 notifications with thresholdType: Actual and 5 notifications with thresholdType: Forecasted.
   /// - Constraints for **CategoryType: ReservationUtilization** - Only one notification allowed. thresholdType is not applicable.
   late final pulumi.Output<Map<String, NotificationResponse>?> notifications;
+
   /// The time covered by a budget. Tracking of the amount will be reset based on the time grain.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
@@ -3436,12 +3446,14 @@ class Budget extends pulumi.CustomResource {
   ///
   /// Required for CategoryType(s): Cost, ReservationUtilization.
   late final pulumi.Output<String> timeGrain;
+
   /// The time period that defines the active period of the budget. The budget will evaluate data on or after the startDate and will expire on the endDate.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   ///
   /// Required for CategoryType(s): Cost, ReservationUtilization.
   late final pulumi.Output<BudgetTimePeriodResponse> timePeriod;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -3449,27 +3461,46 @@ class Budget extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Budget]. {@macro pulumi_costmanagement_budget_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Budget(
-    String name, {
-    BudgetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:costmanagement:Budget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Budget(String name, {BudgetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:costmanagement:Budget',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     amount = registerOutput<double?>('amount');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     category = registerOutput<String>('category');
-    currentSpend = registerOutput<CurrentSpendResponse>('currentSpend', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CurrentSpendResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentSpend = registerOutput<CurrentSpendResponse>(
+      'currentSpend',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CurrentSpendResponse.fromMap),
+    );
     eTag = registerOutput<String?>('eTag');
-    filter = registerOutput<BudgetFilterResponse?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    forecastSpend = registerOutput<ForecastSpendResponse>('forecastSpend', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ForecastSpendResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BudgetFilterResponse?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetFilterResponse.fromMap),
+    );
+    forecastSpend = registerOutput<ForecastSpendResponse>(
+      'forecastSpend',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ForecastSpendResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<Map<String, NotificationResponse>?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<NotificationResponse>(guardedValue, (value) => NotificationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    notifications = registerOutput<Map<String, NotificationResponse>?>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, NotificationResponse.fromMap),
+      ),
+    );
     timeGrain = registerOutput<String>('timeGrain');
-    timePeriod = registerOutput<BudgetTimePeriodResponse>('timePeriod', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetTimePeriodResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timePeriod = registerOutput<BudgetTimePeriodResponse>(
+      'timePeriod',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetTimePeriodResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -3485,14 +3516,36 @@ class Budget extends pulumi.CustomResource {
     amount = registerOutput<double?>('amount');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     category = registerOutput<String>('category');
-    currentSpend = registerOutput<CurrentSpendResponse>('currentSpend', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CurrentSpendResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    currentSpend = registerOutput<CurrentSpendResponse>(
+      'currentSpend',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CurrentSpendResponse.fromMap),
+    );
     eTag = registerOutput<String?>('eTag');
-    filter = registerOutput<BudgetFilterResponse?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    forecastSpend = registerOutput<ForecastSpendResponse>('forecastSpend', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ForecastSpendResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    notifications = registerOutput<Map<String, NotificationResponse>?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<NotificationResponse>(guardedValue, (value) => NotificationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    filter = registerOutput<BudgetFilterResponse?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetFilterResponse.fromMap),
+    );
+    forecastSpend = registerOutput<ForecastSpendResponse>(
+      'forecastSpend',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ForecastSpendResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    notifications = registerOutput<Map<String, NotificationResponse>?>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, NotificationResponse.fromMap),
+      ),
+    );
     timeGrain = registerOutput<String>('timeGrain');
-    timePeriod = registerOutput<BudgetTimePeriodResponse>('timePeriod', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetTimePeriodResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timePeriod = registerOutput<BudgetTimePeriodResponse>(
+      'timePeriod',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetTimePeriodResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

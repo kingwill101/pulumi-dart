@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_v1beta_get_access_policy_accesscontextmanager_v1beta_args_doc}
-class GetAccessPolicyAccesscontextmanagerV1betaArgs {
-  final pulumi.Input<String> accessPolicyId;
-
-  /// Creates a new [GetAccessPolicyAccesscontextmanagerV1betaArgs].
-  /// [accessPolicyId] Required.
-  const GetAccessPolicyAccesscontextmanagerV1betaArgs({
-    required this.accessPolicyId,
-  });
-
+class const GetAccessPolicyAccesscontextmanagerV1betaArgs({
+  required final pulumi.Input<String> accessPolicyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accessPolicyId': accessPolicyId,
-    };
+    return <String, dynamic>{'accessPolicyId': accessPolicyId};
   }
 
-  factory GetAccessPolicyAccesscontextmanagerV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessPolicyAccesscontextmanagerV1betaArgs(
-      accessPolicyId: pulumi.Input.fromValue(map['accessPolicyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyId: pulumi.decodeInput(
+        map['accessPolicyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

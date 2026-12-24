@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'credentials.dart';
 
 /// {@template pulumi_purview_kafka_configuration_args_doc}
@@ -10,22 +11,31 @@ import 'credentials.dart';
 class KafkaConfigurationArgs {
   /// The name of the account.
   final pulumi.Input<String> accountName;
+
   /// Consumer group for hook event hub.
   final pulumi.Input<String?>? consumerGroup;
+
   /// Credentials to access the event streaming service attached to the purview account.
   final pulumi.Input<Credentials?>? credentials;
+
   /// Optional partition Id for notification event hub. If not set, all partitions will be leveraged.
   final pulumi.Input<String?>? eventHubPartitionId;
+
   /// A type definition that refers the id to an Azure Resource Manager resource.
   final pulumi.Input<String?>? eventHubResourceId;
+
   /// The event hub type.
   final pulumi.Input<dynamic>? eventHubType;
+
   /// The state of the event streaming service
   final pulumi.Input<dynamic>? eventStreamingState;
+
   /// The event streaming service type
   final pulumi.Input<dynamic>? eventStreamingType;
+
   /// Name of kafka configuration.
   final pulumi.Input<String?>? kafkaConfigurationName;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
 
@@ -40,7 +50,7 @@ class KafkaConfigurationArgs {
   /// [eventStreamingType] The event streaming service type
   /// [kafkaConfigurationName] Name of kafka configuration.
   /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  KafkaConfigurationArgs({
+  new({
     required this.accountName,
     this.consumerGroup,
     this.credentials,
@@ -51,13 +61,20 @@ class KafkaConfigurationArgs {
     pulumi.Input<dynamic>? eventStreamingType,
     this.kafkaConfigurationName,
     required this.resourceGroupName,
-  }) : eventStreamingState = eventStreamingState ?? pulumi.Input.fromValue('Enabled'), eventStreamingType = eventStreamingType ?? pulumi.Input.fromValue('None');
+  }) : eventStreamingState =
+           eventStreamingState ?? pulumi.Input.fromValue('Enabled'),
+       eventStreamingType =
+           eventStreamingType ?? pulumi.Input.fromValue('None');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
       'consumerGroup': ?consumerGroup,
-      'credentials': ?pulumi.Input.mapOptionalInputValue<Credentials, Map<String, dynamic>>(credentials, (value) => value.toMap()),
+      'credentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            Credentials,
+            Map<String, dynamic>
+          >(credentials, (value) => value.toMap()),
       'eventHubPartitionId': ?eventHubPartitionId,
       'eventHubResourceId': ?eventHubResourceId,
       'eventHubType': ?eventHubType,
@@ -68,18 +85,45 @@ class KafkaConfigurationArgs {
     };
   }
 
-  factory KafkaConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return KafkaConfigurationArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      consumerGroup: (() { final guardedValue = map['consumerGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Credentials.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      eventHubPartitionId: (() { final guardedValue = map['eventHubPartitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventHubResourceId: (() { final guardedValue = map['eventHubResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventHubType: (() { final guardedValue = map['eventHubType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      eventStreamingState: (() { final guardedValue = map['eventStreamingState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      eventStreamingType: (() { final guardedValue = map['eventStreamingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      kafkaConfigurationName: (() { final guardedValue = map['kafkaConfigurationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      consumerGroup: pulumi.decodeOptionalInput(
+        map['consumerGroup'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeOptionalObjectInput(
+        map['credentials'],
+        Credentials.fromMap,
+      ),
+      eventHubPartitionId: pulumi.decodeOptionalInput(
+        map['eventHubPartitionId'],
+        pulumi.decodeString,
+      ),
+      eventHubResourceId: pulumi.decodeOptionalInput(
+        map['eventHubResourceId'],
+        pulumi.decodeString,
+      ),
+      eventHubType: pulumi.decodeOptionalInput(
+        map['eventHubType'],
+        (value) => value,
+      ),
+      eventStreamingState: pulumi.decodeOptionalInput(
+        map['eventStreamingState'],
+        (value) => value,
+      ),
+      eventStreamingType: pulumi.decodeOptionalInput(
+        map['eventStreamingType'],
+        (value) => value,
+      ),
+      kafkaConfigurationName: pulumi.decodeOptionalInput(
+        map['kafkaConfigurationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

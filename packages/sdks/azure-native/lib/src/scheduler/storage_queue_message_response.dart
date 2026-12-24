@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StorageQueueMessageResponse {
+class const StorageQueueMessageResponse({
   /// Gets or sets the message.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Gets or sets the queue name.
-  final pulumi.Input<String?>? queueName;
+  final pulumi.Input<String?>? queueName,
+
   /// Gets or sets the SAS key.
-  final pulumi.Input<String?>? sasToken;
+  final pulumi.Input<String?>? sasToken,
+
   /// Gets or sets the storage account name.
-  final pulumi.Input<String?>? storageAccount;
-
-  /// Creates a new [StorageQueueMessageResponse].
-  /// [message] Gets or sets the message.
-  /// [queueName] Gets or sets the queue name.
-  /// [sasToken] Gets or sets the SAS key.
-  /// [storageAccount] Gets or sets the storage account name.
-  const StorageQueueMessageResponse({
-    this.message,
-    this.queueName,
-    this.sasToken,
-    this.storageAccount,
-  });
-
+  final pulumi.Input<String?>? storageAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'message': ?message,
@@ -33,12 +24,21 @@ class StorageQueueMessageResponse {
     };
   }
 
-  factory StorageQueueMessageResponse.fromMap(Map<String, dynamic> map) {
-    return StorageQueueMessageResponse(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queueName: (() { final guardedValue = map['queueName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sasToken: (() { final guardedValue = map['sasToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccount: (() { final guardedValue = map['storageAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      queueName: pulumi.decodeOptionalInput(
+        map['queueName'],
+        pulumi.decodeString,
+      ),
+      sasToken: pulumi.decodeOptionalInput(
+        map['sasToken'],
+        pulumi.decodeString,
+      ),
+      storageAccount: pulumi.decodeOptionalInput(
+        map['storageAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

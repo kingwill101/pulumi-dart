@@ -1,15 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_type_compute_iam_member_condition.dart';
 
 /// Input properties used for looking up and filtering WebTypeComputeIamMember resources.
-class WebTypeComputeIamMemberState {
+class const WebTypeComputeIamMemberState({
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
-  final pulumi.Input<WebTypeComputeIamMemberCondition?>? condition;
+  final pulumi.Input<WebTypeComputeIamMemberCondition?>? condition,
+
   /// (Computed) The etag of the IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -22,32 +25,24 @@ class WebTypeComputeIamMemberState {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String?>? member;
+  final pulumi.Input<String?>? member,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.iap.WebTypeComputeIamBinding` can be used per role and condition combination. Multiple bindings for the same role are allowed if each has a different `condition` block (or one has no condition). Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [WebTypeComputeIamMemberState].
-  /// [condition] An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const WebTypeComputeIamMemberState({
-    this.condition,
-    this.etag,
-    this.member,
-    this.project,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<WebTypeComputeIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebTypeComputeIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'member': ?member,
       'project': ?project,
@@ -55,13 +50,16 @@ class WebTypeComputeIamMemberState {
     };
   }
 
-  factory WebTypeComputeIamMemberState.fromMap(Map<String, dynamic> map) {
-    return WebTypeComputeIamMemberState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebTypeComputeIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      member: (() { final guardedValue = map['member']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        WebTypeComputeIamMemberCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      member: pulumi.decodeOptionalInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

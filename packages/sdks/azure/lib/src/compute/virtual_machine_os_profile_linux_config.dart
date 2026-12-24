@@ -1,33 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_os_profile_linux_config_ssh_key.dart';
 
-class VirtualMachineOsProfileLinuxConfig {
+class const VirtualMachineOsProfileLinuxConfig({
   /// Specifies whether password authentication should be disabled. If set to `false`, an `adminPassword` must be specified.
-  final pulumi.Input<bool> disablePasswordAuthentication;
+  required final pulumi.Input<bool> disablePasswordAuthentication,
+
   /// One or more `sshKeys` blocks as defined below. This field is required if `disablePasswordAuthentication` is set to `true`.
-  final pulumi.Input<List<VirtualMachineOsProfileLinuxConfigSshKey>?>? sshKeys;
-
-  /// Creates a new [VirtualMachineOsProfileLinuxConfig].
-  /// [disablePasswordAuthentication] Specifies whether password authentication should be disabled. If set to `false`, an `adminPassword` must be specified.
-  /// [sshKeys] One or more `sshKeys` blocks as defined below. This field is required if `disablePasswordAuthentication` is set to `true`.
-  const VirtualMachineOsProfileLinuxConfig({
-    required this.disablePasswordAuthentication,
-    this.sshKeys,
-  });
-
+  final pulumi.Input<List<VirtualMachineOsProfileLinuxConfigSshKey>?>? sshKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disablePasswordAuthentication': disablePasswordAuthentication,
-      'sshKeys': ?pulumi.Input.mapOptionalInputValue<List<VirtualMachineOsProfileLinuxConfigSshKey>, List<Map<String, dynamic>>>(sshKeys, (value) => pulumi.Input.encodeList<VirtualMachineOsProfileLinuxConfigSshKey, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sshKeys':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VirtualMachineOsProfileLinuxConfigSshKey>,
+            List<Map<String, dynamic>>
+          >(
+            sshKeys,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VirtualMachineOsProfileLinuxConfigSshKey,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory VirtualMachineOsProfileLinuxConfig.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineOsProfileLinuxConfig(
-      disablePasswordAuthentication: pulumi.Input.fromValue(map['disablePasswordAuthentication'] as bool),
-      sshKeys: (() { final guardedValue = map['sshKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VirtualMachineOsProfileLinuxConfigSshKey>(guardedValue, (value) => VirtualMachineOsProfileLinuxConfigSshKey.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disablePasswordAuthentication: pulumi.decodeInput(
+        map['disablePasswordAuthentication'],
+        pulumi.decodeBool,
+      ),
+      sshKeys: pulumi.decodeOptionalInput(
+        map['sshKeys'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineOsProfileLinuxConfigSshKey.fromMap,
+        ),
+      ),
     );
   }
 }

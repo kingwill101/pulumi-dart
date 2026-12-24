@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status detail properties of the connected registry.
-class StatusDetailPropertiesResponse {
+class const StatusDetailPropertiesResponse({
   /// The code of the status.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// The correlation ID of the status.
-  final pulumi.Input<String> correlationId;
+  required final pulumi.Input<String> correlationId,
+
   /// The description of the status.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The timestamp of the status.
-  final pulumi.Input<String> timestamp;
+  required final pulumi.Input<String> timestamp,
+
   /// The component of the connected registry corresponding to the status.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [StatusDetailPropertiesResponse].
-  /// [code] The code of the status.
-  /// [correlationId] The correlation ID of the status.
-  /// [description] The description of the status.
-  /// [timestamp] The timestamp of the status.
-  /// [type] The component of the connected registry corresponding to the status.
-  const StatusDetailPropertiesResponse({
-    required this.code,
-    required this.correlationId,
-    required this.description,
-    required this.timestamp,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': code,
@@ -39,13 +29,16 @@ class StatusDetailPropertiesResponse {
     };
   }
 
-  factory StatusDetailPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return StatusDetailPropertiesResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      correlationId: pulumi.Input.fromValue(map['correlationId'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      timestamp: pulumi.Input.fromValue(map['timestamp'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      correlationId: pulumi.decodeInput(
+        map['correlationId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      timestamp: pulumi.decodeInput(map['timestamp'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

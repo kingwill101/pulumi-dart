@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PacketMirroringMirroredResourceInfoInstanceInfoComputeBeta {
+class const PacketMirroringMirroredResourceInfoInstanceInfoComputeBeta({
   /// Resource URL to the virtual machine instance which is being mirrored.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [PacketMirroringMirroredResourceInfoInstanceInfoComputeBeta].
-  /// [url] Resource URL to the virtual machine instance which is being mirrored.
-  const PacketMirroringMirroredResourceInfoInstanceInfoComputeBeta({
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': ?url,
-    };
+    return <String, dynamic>{'url': ?url};
   }
 
-  factory PacketMirroringMirroredResourceInfoInstanceInfoComputeBeta.fromMap(Map<String, dynamic> map) {
-    return PacketMirroringMirroredResourceInfoInstanceInfoComputeBeta(
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Timeline Query Errors.
-class TimelineErrorResponse {
+class const TimelineErrorResponse({
   /// the error message
-  final pulumi.Input<String> errorMessage;
+  required final pulumi.Input<String> errorMessage,
+
   /// the query kind
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// the query id
-  final pulumi.Input<String?>? queryId;
-
-  /// Creates a new [TimelineErrorResponse].
-  /// [errorMessage] the error message
-  /// [kind] the query kind
-  /// [queryId] the query id
-  const TimelineErrorResponse({
-    required this.errorMessage,
-    required this.kind,
-    this.queryId,
-  });
-
+  final pulumi.Input<String?>? queryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorMessage': errorMessage,
@@ -29,11 +21,14 @@ class TimelineErrorResponse {
     };
   }
 
-  factory TimelineErrorResponse.fromMap(Map<String, dynamic> map) {
-    return TimelineErrorResponse(
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      queryId: (() { final guardedValue = map['queryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      queryId: pulumi.decodeOptionalInput(map['queryId'], pulumi.decodeString),
     );
   }
 }

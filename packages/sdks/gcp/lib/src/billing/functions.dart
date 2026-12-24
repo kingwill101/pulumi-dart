@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_iam_policy_args.dart';
 import 'get_account_iam_policy_result.dart';
 
@@ -124,9 +125,11 @@ pulumi.Output<GetAccountIamPolicyResult> getAccountIamPolicyOutput(
   GetAccountIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:billing/getAccountIamPolicy:getAccountIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:billing/getAccountIamPolicy:getAccountIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountIamPolicyResult.fromMap);
 }

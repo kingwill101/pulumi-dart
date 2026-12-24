@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubnetDhcpAddressRange {
+class const SubnetDhcpAddressRange({
   /// (Output)
   /// The first IP address of the range.
-  final pulumi.Input<String?>? firstAddress;
+  final pulumi.Input<String?>? firstAddress,
+
   /// (Output)
   /// The last IP address of the range.
-  final pulumi.Input<String?>? lastAddress;
-
-  /// Creates a new [SubnetDhcpAddressRange].
-  /// [firstAddress] (Output)
-  /// [lastAddress] (Output)
-  const SubnetDhcpAddressRange({
-    this.firstAddress,
-    this.lastAddress,
-  });
-
+  final pulumi.Input<String?>? lastAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firstAddress': ?firstAddress,
@@ -25,10 +18,16 @@ class SubnetDhcpAddressRange {
     };
   }
 
-  factory SubnetDhcpAddressRange.fromMap(Map<String, dynamic> map) {
-    return SubnetDhcpAddressRange(
-      firstAddress: (() { final guardedValue = map['firstAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastAddress: (() { final guardedValue = map['lastAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firstAddress: pulumi.decodeOptionalInput(
+        map['firstAddress'],
+        pulumi.decodeString,
+      ),
+      lastAddress: pulumi.decodeOptionalInput(
+        map['lastAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

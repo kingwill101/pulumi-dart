@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobStepOutputTarget {
+class const JobStepOutputTarget({
   /// The ID of the Elastic Job Credential to use when connecting to the output destination.
-  final pulumi.Input<String?>? jobCredentialId;
+  final pulumi.Input<String?>? jobCredentialId,
+
   /// The ID of the output database.
-  final pulumi.Input<String> mssqlDatabaseId;
+  required final pulumi.Input<String> mssqlDatabaseId,
+
   /// The name of the output schema. Defaults to `dbo`.
-  final pulumi.Input<String?>? schemaName;
+  final pulumi.Input<String?>? schemaName,
+
   /// The name of the output table.
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [JobStepOutputTarget].
-  /// [jobCredentialId] The ID of the Elastic Job Credential to use when connecting to the output destination.
-  /// [mssqlDatabaseId] The ID of the output database.
-  /// [schemaName] The name of the output schema. Defaults to `dbo`.
-  /// [tableName] The name of the output table.
-  const JobStepOutputTarget({
-    this.jobCredentialId,
-    required this.mssqlDatabaseId,
-    this.schemaName,
-    required this.tableName,
-  });
-
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobCredentialId': ?jobCredentialId,
@@ -33,12 +24,21 @@ class JobStepOutputTarget {
     };
   }
 
-  factory JobStepOutputTarget.fromMap(Map<String, dynamic> map) {
-    return JobStepOutputTarget(
-      jobCredentialId: (() { final guardedValue = map['jobCredentialId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mssqlDatabaseId: pulumi.Input.fromValue(map['mssqlDatabaseId'] as String),
-      schemaName: (() { final guardedValue = map['schemaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobCredentialId: pulumi.decodeOptionalInput(
+        map['jobCredentialId'],
+        pulumi.decodeString,
+      ),
+      mssqlDatabaseId: pulumi.decodeInput(
+        map['mssqlDatabaseId'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeOptionalInput(
+        map['schemaName'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstantRPAdditionalDetails {
-  final pulumi.Input<String?>? azureBackupRGNamePrefix;
-  final pulumi.Input<String?>? azureBackupRGNameSuffix;
-
-  /// Creates a new [InstantRPAdditionalDetails].
-  /// [azureBackupRGNamePrefix] Optional.
-  /// [azureBackupRGNameSuffix] Optional.
-  const InstantRPAdditionalDetails({
-    this.azureBackupRGNamePrefix,
-    this.azureBackupRGNameSuffix,
-  });
-
+class const InstantRPAdditionalDetails({
+  final pulumi.Input<String?>? azureBackupRGNamePrefix,
+  final pulumi.Input<String?>? azureBackupRGNameSuffix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureBackupRGNamePrefix': ?azureBackupRGNamePrefix,
@@ -21,10 +13,16 @@ class InstantRPAdditionalDetails {
     };
   }
 
-  factory InstantRPAdditionalDetails.fromMap(Map<String, dynamic> map) {
-    return InstantRPAdditionalDetails(
-      azureBackupRGNamePrefix: (() { final guardedValue = map['azureBackupRGNamePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureBackupRGNameSuffix: (() { final guardedValue = map['azureBackupRGNameSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureBackupRGNamePrefix: pulumi.decodeOptionalInput(
+        map['azureBackupRGNamePrefix'],
+        pulumi.decodeString,
+      ),
+      azureBackupRGNameSuffix: pulumi.decodeOptionalInput(
+        map['azureBackupRGNameSuffix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

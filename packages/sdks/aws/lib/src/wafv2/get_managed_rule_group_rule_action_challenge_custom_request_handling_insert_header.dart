@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedRuleGroupRuleActionChallengeCustomRequestHandlingInsertHeader {
+class const GetManagedRuleGroupRuleActionChallengeCustomRequestHandlingInsertHeader({
   /// Managed rule group name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Value of the header.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetManagedRuleGroupRuleActionChallengeCustomRequestHandlingInsertHeader].
-  /// [name] Managed rule group name.
-  /// [value] Value of the header.
-  const GetManagedRuleGroupRuleActionChallengeCustomRequestHandlingInsertHeader({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory GetManagedRuleGroupRuleActionChallengeCustomRequestHandlingInsertHeader.fromMap(Map<String, dynamic> map) {
-    return GetManagedRuleGroupRuleActionChallengeCustomRequestHandlingInsertHeader(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

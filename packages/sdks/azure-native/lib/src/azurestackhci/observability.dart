@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class Observability {
   /// When set to true, collects log data to facilitate quicker issue resolution.
   final pulumi.Input<bool?>? episodicDataUpload;
+
   /// Location of your cluster. The log and diagnostic data is sent to the appropriate diagnostics servers depending upon where your cluster resides. Setting this to false results in all data sent to Microsoft to be stored outside of the EU.
   final pulumi.Input<bool?>? euLocation;
+
   /// Enables telemetry data to be sent to Microsoft
   final pulumi.Input<bool?>? streamingDataClient;
 
@@ -15,11 +17,14 @@ class Observability {
   /// [episodicDataUpload] When set to true, collects log data to facilitate quicker issue resolution.
   /// [euLocation] Location of your cluster. The log and diagnostic data is sent to the appropriate diagnostics servers depending upon where your cluster resides. Setting this to false results in all data sent to Microsoft to be stored outside of the EU.
   /// [streamingDataClient] Enables telemetry data to be sent to Microsoft
-  Observability({
+  new({
     pulumi.Input<bool?>? episodicDataUpload,
     pulumi.Input<bool?>? euLocation,
     pulumi.Input<bool?>? streamingDataClient,
-  }) : episodicDataUpload = episodicDataUpload ?? pulumi.Input.fromValue(true), euLocation = euLocation ?? pulumi.Input.fromValue(false), streamingDataClient = streamingDataClient ?? pulumi.Input.fromValue(true);
+  }) : episodicDataUpload = episodicDataUpload ?? pulumi.Input.fromValue(true),
+       euLocation = euLocation ?? pulumi.Input.fromValue(false),
+       streamingDataClient =
+           streamingDataClient ?? pulumi.Input.fromValue(true);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +34,20 @@ class Observability {
     };
   }
 
-  factory Observability.fromMap(Map<String, dynamic> map) {
-    return Observability(
-      episodicDataUpload: (() { final guardedValue = map['episodicDataUpload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      euLocation: (() { final guardedValue = map['euLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      streamingDataClient: (() { final guardedValue = map['streamingDataClient']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      episodicDataUpload: pulumi.decodeOptionalInput(
+        map['episodicDataUpload'],
+        pulumi.decodeBool,
+      ),
+      euLocation: pulumi.decodeOptionalInput(
+        map['euLocation'],
+        pulumi.decodeBool,
+      ),
+      streamingDataClient: pulumi.decodeOptionalInput(
+        map['streamingDataClient'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCluster.
 /// {@endtemplate}
 /// {@macro pulumi_alloydb_v1_get_cluster_args_doc}
-class GetClusterArgs {
-  final pulumi.Input<String> clusterId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetClusterArgs].
-  /// [clusterId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  const GetClusterArgs({
-    required this.clusterId,
-    required this.location,
-    this.project,
-    this.view,
-  });
-
+class const GetClusterArgs({
+  required final pulumi.Input<String> clusterId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -33,12 +21,12 @@ class GetClusterArgs {
     };
   }
 
-  factory GetClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetClusterArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

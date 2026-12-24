@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for R2ManagedDomain.
 /// {@endtemplate}
 /// {@macro pulumi_index_r2_managed_domain_r2_managed_domain_args_doc}
-class R2ManagedDomainArgs {
+class const R2ManagedDomainArgs({
   /// Cloudflare account ID that owns the R2 resource.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Name of the bucket.
-  final pulumi.Input<String> bucketName;
+  required final pulumi.Input<String> bucketName,
+
   /// Whether to enable public bucket access at the r2.dev domain.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Jurisdiction of the bucket
-  final pulumi.Input<String?>? jurisdiction;
-
-  /// Creates a new [R2ManagedDomainArgs].
-  /// [accountId] Cloudflare account ID that owns the R2 resource.
-  /// [bucketName] Name of the bucket.
-  /// [enabled] Whether to enable public bucket access at the r2.dev domain.
-  /// [jurisdiction] Jurisdiction of the bucket
-  const R2ManagedDomainArgs({
-    required this.accountId,
-    required this.bucketName,
-    required this.enabled,
-    this.jurisdiction,
-  });
-
+  final pulumi.Input<String?>? jurisdiction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -37,12 +28,15 @@ class R2ManagedDomainArgs {
     };
   }
 
-  factory R2ManagedDomainArgs.fromMap(Map<String, dynamic> map) {
-    return R2ManagedDomainArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      jurisdiction: (() { final guardedValue = map['jurisdiction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      jurisdiction: pulumi.decodeOptionalInput(
+        map['jurisdiction'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

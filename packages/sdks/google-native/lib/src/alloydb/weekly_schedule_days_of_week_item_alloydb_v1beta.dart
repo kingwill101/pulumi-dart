@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WeeklyScheduleDaysOfWeekItemAlloydbV1beta implements pulumi.PulumiEnum<String> {
+enum WeeklyScheduleDaysOfWeekItemAlloydbV1beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dayOfWeekUnspecified("DAY_OF_WEEK_UNSPECIFIED"),
   monday("MONDAY"),
   tuesday("TUESDAY"),
@@ -10,16 +11,18 @@ enum WeeklyScheduleDaysOfWeekItemAlloydbV1beta implements pulumi.PulumiEnum<Stri
   saturday("SATURDAY"),
   sunday("SUNDAY");
 
-  const WeeklyScheduleDaysOfWeekItemAlloydbV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WeeklyScheduleDaysOfWeekItemAlloydbV1beta fromValue(String value) {
-    for (final item in WeeklyScheduleDaysOfWeekItemAlloydbV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WeeklyScheduleDaysOfWeekItemAlloydbV1beta value: $value');
-  }
+  static WeeklyScheduleDaysOfWeekItemAlloydbV1beta fromValue(String value) =>
+      switch (value) {
+        "DAY_OF_WEEK_UNSPECIFIED" => .dayOfWeekUnspecified,
+        "MONDAY" => .monday,
+        "TUESDAY" => .tuesday,
+        "WEDNESDAY" => .wednesday,
+        "THURSDAY" => .thursday,
+        "FRIDAY" => .friday,
+        "SATURDAY" => .saturday,
+        "SUNDAY" => .sunday,
+        _ => throw ArgumentError(
+          'Unknown WeeklyScheduleDaysOfWeekItemAlloydbV1beta value: $value',
+        ),
+      };
 }

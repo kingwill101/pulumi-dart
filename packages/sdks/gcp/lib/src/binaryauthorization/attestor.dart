@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attestor_args.dart';
 import 'attestor_attestation_authority_note.dart';
 import 'attestor_state.dart';
@@ -763,7 +764,9 @@ import 'attestor_state.dart';
 class Attestor extends pulumi.CustomResource {
   /// A Container Analysis ATTESTATION_AUTHORITY Note, created by the user.
   /// Structure is documented below.
-  late final pulumi.Output<AttestorAttestationAuthorityNote> attestationAuthorityNote;
+  late final pulumi.Output<AttestorAttestationAuthorityNote>
+  attestationAuthorityNote;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -771,11 +774,14 @@ class Attestor extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A descriptive comment. This field may be updated. The field may be
   /// displayed in chooser dialogs.
   late final pulumi.Output<String?> description;
+
   /// The resource name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -789,12 +795,18 @@ class Attestor extends pulumi.CustomResource {
     AttestorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:binaryauthorization/attestor:Attestor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attestationAuthorityNote = registerOutput<AttestorAttestationAuthorityNote>('attestationAuthorityNote', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AttestorAttestationAuthorityNote.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:binaryauthorization/attestor:Attestor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    attestationAuthorityNote = registerOutput<AttestorAttestationAuthorityNote>(
+      'attestationAuthorityNote',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AttestorAttestationAuthorityNote.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -820,12 +832,18 @@ class Attestor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:binaryauthorization/attestor:Attestor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attestationAuthorityNote = registerOutput<AttestorAttestationAuthorityNote>('attestationAuthorityNote', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AttestorAttestationAuthorityNote.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:binaryauthorization/attestor:Attestor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attestationAuthorityNote = registerOutput<AttestorAttestationAuthorityNote>(
+      'attestationAuthorityNote',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AttestorAttestationAuthorityNote.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -841,10 +859,16 @@ class Attestor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attestationAuthorityNote = registerOutput<AttestorAttestationAuthorityNote>('attestationAuthorityNote', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AttestorAttestationAuthorityNote.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attestationAuthorityNote = registerOutput<AttestorAttestationAuthorityNote>(
+      'attestationAuthorityNote',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AttestorAttestationAuthorityNote.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

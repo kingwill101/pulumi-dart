@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getParticipant.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v2_get_participant_args_doc}
-class GetParticipantArgs {
-  final pulumi.Input<String> conversationId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> participantId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetParticipantArgs].
-  /// [conversationId] Required.
-  /// [location] Required.
-  /// [participantId] Required.
-  /// [project] Optional.
-  const GetParticipantArgs({
-    required this.conversationId,
-    required this.location,
-    required this.participantId,
-    this.project,
-  });
-
+class const GetParticipantArgs({
+  required final pulumi.Input<String> conversationId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> participantId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conversationId': conversationId,
@@ -33,12 +21,18 @@ class GetParticipantArgs {
     };
   }
 
-  factory GetParticipantArgs.fromMap(Map<String, dynamic> map) {
-    return GetParticipantArgs(
-      conversationId: pulumi.Input.fromValue(map['conversationId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      participantId: pulumi.Input.fromValue(map['participantId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conversationId: pulumi.decodeInput(
+        map['conversationId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      participantId: pulumi.decodeInput(
+        map['participantId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

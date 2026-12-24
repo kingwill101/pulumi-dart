@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFailoverGroupPartnerServer {
+class const GetFailoverGroupPartnerServer({
   /// The ID of the partner SQL server.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The location of the partner server.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The replication role of the partner server.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [GetFailoverGroupPartnerServer].
-  /// [id] The ID of the partner SQL server.
-  /// [location] The location of the partner server.
-  /// [role] The replication role of the partner server.
-  const GetFailoverGroupPartnerServer({
-    required this.id,
-    required this.location,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'location': location,
-      'role': role,
-    };
+    return <String, dynamic>{'id': id, 'location': location, 'role': role};
   }
 
-  factory GetFailoverGroupPartnerServer.fromMap(Map<String, dynamic> map) {
-    return GetFailoverGroupPartnerServer(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

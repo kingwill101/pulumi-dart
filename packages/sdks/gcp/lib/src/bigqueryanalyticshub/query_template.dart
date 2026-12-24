@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'query_template_args.dart';
 import 'query_template_encryption_configuration.dart';
 import 'query_template_routine.dart';
@@ -832,49 +833,65 @@ import 'query_template_state.dart';
 class QueryTemplate extends pulumi.CustomResource {
   /// Timestamp when the QueryTemplate was created.
   late final pulumi.Output<String> createTime;
+
   /// The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
   late final pulumi.Output<String> dataExchangeId;
+
   /// Sets the policy for deleting the QueryTemplate. Defaults to `DELETE_IF_DRAFTED`.
   /// * `ABANDON`: Untracks the resource from Terraform state but leaves it intact in BigQuery.
   /// * `DELETE`: Deletes the QueryTemplate from BigQuery.
   /// * `DELETE_IF_DRAFTED`: Deletes the QueryTemplate only if it is in a `DRAFTED` state; otherwise, it abandons it.
   /// * `PREVENT`: Prevents deletion of the QueryTemplate.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Short description of the QueryTemplate. The description must not contain
   /// Unicode non-characters and C0 and C1 control codes except tabs,
   /// new lines, carriage returns, and page breaks.
   /// Default value is an empty string. Max length: 2000 bytes.
   late final pulumi.Output<String?> description;
+
   /// Human-readable display name of the QueryTemplate. The display name must
   /// contain only Unicode letters, numbers (0-9), underscores (_), dashes (-),
   /// spaces ( ), ampersands (&) and can't start or end with spaces. Default
   /// value is an empty string.
   late final pulumi.Output<String> displayName;
+
   /// Documentation describing the QueryTemplate.
   late final pulumi.Output<String?> documentation;
+
   /// Encryption configuration for the query template.
   /// If set, the customer-managed KMS key is used to encrypt the query
   /// template definition body.
   /// Structure is documented below.
-  late final pulumi.Output<QueryTemplateEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<QueryTemplateEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// The name of the location this data exchange query template.
   late final pulumi.Output<String> location;
+
   /// The resource name of the QueryTemplate. e.g. `projects/myproject/locations/us/dataExchanges/123/queryTemplates/456`
   late final pulumi.Output<String> name;
+
   /// Email or URL of the primary point of contact of the QueryTemplate.
   late final pulumi.Output<String?> primaryContact;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Unique QueryTemplate ID.
   late final pulumi.Output<String> queryTemplateId;
+
   /// The routine associated with the QueryTemplate.
   /// Structure is documented below.
   late final pulumi.Output<QueryTemplateRoutine?> routine;
+
   /// The QueryTemplate lifecycle state.
   late final pulumi.Output<String> state;
+
   /// If set to `true`, the QueryTemplate will be submitted for approval and cannot be updated afterwards. This is a one-time action.
   late final pulumi.Output<bool?> submit;
+
   /// Timestamp when the QueryTemplate was last modified.
   late final pulumi.Output<String> updateTime;
 
@@ -887,24 +904,35 @@ class QueryTemplate extends pulumi.CustomResource {
     QueryTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/queryTemplate:QueryTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigqueryanalyticshub/queryTemplate:QueryTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     documentation = registerOutput<String?>('documentation');
-    encryptionConfiguration = registerOutput<QueryTemplateEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryTemplateEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration =
+        registerOutput<QueryTemplateEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            QueryTemplateEncryptionConfiguration.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     primaryContact = registerOutput<String?>('primaryContact');
     project = registerOutput<String>('project');
     queryTemplateId = registerOutput<String>('queryTemplateId');
-    routine = registerOutput<QueryTemplateRoutine?>('routine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryTemplateRoutine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routine = registerOutput<QueryTemplateRoutine?>(
+      'routine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueryTemplateRoutine.fromMap),
+    );
     state = registerOutput<String>('state');
     submit = registerOutput<bool?>('submit');
     updateTime = registerOutput<String>('updateTime');
@@ -929,24 +957,35 @@ class QueryTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/queryTemplate:QueryTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigqueryanalyticshub/queryTemplate:QueryTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     documentation = registerOutput<String?>('documentation');
-    encryptionConfiguration = registerOutput<QueryTemplateEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryTemplateEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration =
+        registerOutput<QueryTemplateEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            QueryTemplateEncryptionConfiguration.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     primaryContact = registerOutput<String?>('primaryContact');
     project = registerOutput<String>('project');
     queryTemplateId = registerOutput<String>('queryTemplateId');
-    routine = registerOutput<QueryTemplateRoutine?>('routine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryTemplateRoutine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routine = registerOutput<QueryTemplateRoutine?>(
+      'routine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueryTemplateRoutine.fromMap),
+    );
     this.state = registerOutput<String>('state');
     submit = registerOutput<bool?>('submit');
     updateTime = registerOutput<String>('updateTime');
@@ -967,13 +1006,24 @@ class QueryTemplate extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     documentation = registerOutput<String?>('documentation');
-    encryptionConfiguration = registerOutput<QueryTemplateEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryTemplateEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration =
+        registerOutput<QueryTemplateEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            QueryTemplateEncryptionConfiguration.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     primaryContact = registerOutput<String?>('primaryContact');
     project = registerOutput<String>('project');
     queryTemplateId = registerOutput<String>('queryTemplateId');
-    routine = registerOutput<QueryTemplateRoutine?>('routine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueryTemplateRoutine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routine = registerOutput<QueryTemplateRoutine?>(
+      'routine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueryTemplateRoutine.fromMap),
+    );
     state = registerOutput<String>('state');
     submit = registerOutput<bool?>('submit');
     updateTime = registerOutput<String>('updateTime');

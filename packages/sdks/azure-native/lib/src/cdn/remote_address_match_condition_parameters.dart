@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class RemoteAddressMatchConditionParameters {
   /// Match values to match against. The operator will apply to each value in here with OR semantics. If any of them match the variable with the given operator this match condition is considered a match.
   final pulumi.Input<List<String>?>? matchValues;
+
   /// Describes if this is negate condition or not
   final pulumi.Input<bool?>? negateCondition;
+
   /// Describes operator to be matched
   final pulumi.Input<dynamic> operator;
+
   /// List of transforms
   final pulumi.Input<List<dynamic>?>? transforms;
+
   /// Expected value is 'DeliveryRuleRemoteAddressConditionParameters'.
   final pulumi.Input<String> typeName;
 
@@ -21,7 +25,7 @@ class RemoteAddressMatchConditionParameters {
   /// [operator] Describes operator to be matched
   /// [transforms] List of transforms
   /// [typeName] Expected value is 'DeliveryRuleRemoteAddressConditionParameters'.
-  RemoteAddressMatchConditionParameters({
+  new({
     this.matchValues,
     pulumi.Input<bool?>? negateCondition,
     required this.operator,
@@ -39,13 +43,22 @@ class RemoteAddressMatchConditionParameters {
     };
   }
 
-  factory RemoteAddressMatchConditionParameters.fromMap(Map<String, dynamic> map) {
-    return RemoteAddressMatchConditionParameters(
-      matchValues: (() { final guardedValue = map['matchValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      negateCondition: (() { final guardedValue = map['negateCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      operator: pulumi.Input.fromValue(map['operator']),
-      transforms: (() { final guardedValue = map['transforms']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchValues: pulumi.decodeOptionalInput(
+        map['matchValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      negateCondition: pulumi.decodeOptionalInput(
+        map['negateCondition'],
+        pulumi.decodeBool,
+      ),
+      operator: pulumi.decodeInput(map['operator'], (value) => value),
+      transforms: pulumi.decodeOptionalInput(
+        map['transforms'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
     );
   }
 }

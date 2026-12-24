@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebhook.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_webhook_args_doc}
-class GetWebhookArgs {
+class const GetWebhookArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The webhook name.
-  final pulumi.Input<String> webhookName;
-
-  /// Creates a new [GetWebhookArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [webhookName] The webhook name.
-  const GetWebhookArgs({
-    required this.automationAccountName,
-    required this.resourceGroupName,
-    required this.webhookName,
-  });
-
+  required final pulumi.Input<String> webhookName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -32,11 +24,17 @@ class GetWebhookArgs {
     };
   }
 
-  factory GetWebhookArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebhookArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      webhookName: pulumi.Input.fromValue(map['webhookName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      webhookName: pulumi.decodeInput(map['webhookName'], pulumi.decodeString),
     );
   }
 }

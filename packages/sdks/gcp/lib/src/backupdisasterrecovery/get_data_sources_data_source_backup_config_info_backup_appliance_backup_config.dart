@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig {
+class const GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig({
   /// The name of the application.
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// The ID of the backup appliance.
-  final pulumi.Input<String> backupApplianceId;
+  required final pulumi.Input<String> backupApplianceId,
+
   /// The name of the backup appliance.
-  final pulumi.Input<String> backupApplianceName;
+  required final pulumi.Input<String> backupApplianceName,
+
   /// The name of the host where the application is running.
-  final pulumi.Input<String> hostName;
+  required final pulumi.Input<String> hostName,
+
   /// The ID of the SLA of this application.
-  final pulumi.Input<String> slaId;
+  required final pulumi.Input<String> slaId,
+
   /// The name of the SLP associated with the application.
-  final pulumi.Input<String> slpName;
+  required final pulumi.Input<String> slpName,
+
   /// The name of the SLT associated with the application.
-  final pulumi.Input<String> sltName;
-
-  /// Creates a new [GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig].
-  /// [applicationName] The name of the application.
-  /// [backupApplianceId] The ID of the backup appliance.
-  /// [backupApplianceName] The name of the backup appliance.
-  /// [hostName] The name of the host where the application is running.
-  /// [slaId] The ID of the SLA of this application.
-  /// [slpName] The name of the SLP associated with the application.
-  /// [sltName] The name of the SLT associated with the application.
-  const GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig({
-    required this.applicationName,
-    required this.backupApplianceId,
-    required this.backupApplianceName,
-    required this.hostName,
-    required this.slaId,
-    required this.slpName,
-    required this.sltName,
-  });
-
+  required final pulumi.Input<String> sltName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -48,15 +36,24 @@ class GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig {
     };
   }
 
-  factory GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig.fromMap(Map<String, dynamic> map) {
-    return GetDataSourcesDataSourceBackupConfigInfoBackupApplianceBackupConfig(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      backupApplianceId: pulumi.Input.fromValue(map['backupApplianceId'] as String),
-      backupApplianceName: pulumi.Input.fromValue(map['backupApplianceName'] as String),
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      slaId: pulumi.Input.fromValue(map['slaId'] as String),
-      slpName: pulumi.Input.fromValue(map['slpName'] as String),
-      sltName: pulumi.Input.fromValue(map['sltName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      backupApplianceId: pulumi.decodeInput(
+        map['backupApplianceId'],
+        pulumi.decodeString,
+      ),
+      backupApplianceName: pulumi.decodeInput(
+        map['backupApplianceName'],
+        pulumi.decodeString,
+      ),
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      slaId: pulumi.decodeInput(map['slaId'], pulumi.decodeString),
+      slpName: pulumi.decodeInput(map['slpName'], pulumi.decodeString),
+      sltName: pulumi.decodeInput(map['sltName'], pulumi.decodeString),
     );
   }
 }

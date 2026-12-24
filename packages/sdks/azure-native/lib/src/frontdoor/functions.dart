@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_experiment_args.dart';
 import 'get_experiment_result.dart';
 import 'get_front_door_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetExperimentResult> getExperimentOutput(
   GetExperimentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:frontdoor:getExperiment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:frontdoor:getExperiment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentResult.fromMap);
 }
 
 /// Gets a Front Door with the specified Front Door name under the specified subscription and resource group.
@@ -65,11 +68,13 @@ pulumi.Output<GetFrontDoorResult> getFrontDoorOutput(
   GetFrontDoorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:frontdoor:getFrontDoor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontDoorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:frontdoor:getFrontDoor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontDoorResult.fromMap);
 }
 
 /// Gets an NetworkExperiment Profile by ProfileName
@@ -92,15 +97,18 @@ Future<GetNetworkExperimentProfileResult> getNetworkExperimentProfile(
   return GetNetworkExperimentProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkExperimentProfileResult> getNetworkExperimentProfileOutput(
+pulumi.Output<GetNetworkExperimentProfileResult>
+getNetworkExperimentProfileOutput(
   GetNetworkExperimentProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:frontdoor:getNetworkExperimentProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkExperimentProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:frontdoor:getNetworkExperimentProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkExperimentProfileResult.fromMap);
 }
 
 /// Retrieve protection policy with specified name within a resource group.
@@ -127,11 +135,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:frontdoor:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:frontdoor:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Gets a Rules Engine Configuration with the specified name within the specified Front Door.
@@ -158,9 +168,11 @@ pulumi.Output<GetRulesEngineResult> getRulesEngineOutput(
   GetRulesEngineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:frontdoor:getRulesEngine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRulesEngineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:frontdoor:getRulesEngine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRulesEngineResult.fromMap);
 }

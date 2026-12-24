@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NamedResourcesIntSlice contains a slice of 64-bit integers.
-class NamedResourcesIntSlicePatch {
+class const NamedResourcesIntSlicePatch({
   /// Ints is the slice of 64-bit integers.
-  final pulumi.Input<List<int>?>? ints;
-
-  /// Creates a new [NamedResourcesIntSlicePatch].
-  /// [ints] Ints is the slice of 64-bit integers.
-  const NamedResourcesIntSlicePatch({
-    this.ints,
-  });
-
+  final pulumi.Input<List<int>?>? ints,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ints': ?ints,
-    };
+    return <String, dynamic>{'ints': ?ints};
   }
 
-  factory NamedResourcesIntSlicePatch.fromMap(Map<String, dynamic> map) {
-    return NamedResourcesIntSlicePatch(
-      ints: (() { final guardedValue = map['ints']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ints: pulumi.decodeOptionalInput(
+        map['ints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for IdentityPoolProviderPrincipalTag.
 /// {@endtemplate}
 /// {@macro pulumi_cognito_identity_pool_provider_principal_tag_identity_pool_provider_principal_tag_args_doc}
-class IdentityPoolProviderPrincipalTagArgs {
+class const IdentityPoolProviderPrincipalTagArgs({
   /// An identity pool ID.
-  final pulumi.Input<String> identityPoolId;
+  required final pulumi.Input<String> identityPoolId,
+
   /// The name of the identity provider.
-  final pulumi.Input<String> identityProviderName;
+  required final pulumi.Input<String> identityProviderName,
+
   /// String to string map of variables.
-  final pulumi.Input<Map<String, String>?>? principalTags;
+  final pulumi.Input<Map<String, String>?>? principalTags,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// use default (username and clientID) attribute mappings.
-  final pulumi.Input<bool?>? useDefaults;
-
-  /// Creates a new [IdentityPoolProviderPrincipalTagArgs].
-  /// [identityPoolId] An identity pool ID.
-  /// [identityProviderName] The name of the identity provider.
-  /// [principalTags] String to string map of variables.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [useDefaults] use default (username and clientID) attribute mappings.
-  const IdentityPoolProviderPrincipalTagArgs({
-    required this.identityPoolId,
-    required this.identityProviderName,
-    this.principalTags,
-    this.region,
-    this.useDefaults,
-  });
-
+  final pulumi.Input<bool?>? useDefaults,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityPoolId': identityPoolId,
@@ -42,13 +32,25 @@ class IdentityPoolProviderPrincipalTagArgs {
     };
   }
 
-  factory IdentityPoolProviderPrincipalTagArgs.fromMap(Map<String, dynamic> map) {
-    return IdentityPoolProviderPrincipalTagArgs(
-      identityPoolId: pulumi.Input.fromValue(map['identityPoolId'] as String),
-      identityProviderName: pulumi.Input.fromValue(map['identityProviderName'] as String),
-      principalTags: (() { final guardedValue = map['principalTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useDefaults: (() { final guardedValue = map['useDefaults']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityPoolId: pulumi.decodeInput(
+        map['identityPoolId'],
+        pulumi.decodeString,
+      ),
+      identityProviderName: pulumi.decodeInput(
+        map['identityProviderName'],
+        pulumi.decodeString,
+      ),
+      principalTags: pulumi.decodeOptionalInput(
+        map['principalTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      useDefaults: pulumi.decodeOptionalInput(
+        map['useDefaults'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,30 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRegexMatchStatementFieldToMatchJsonBodyMatchPattern {
+class const RuleGroupRuleStatementRegexMatchStatementFieldToMatchJsonBodyMatchPattern({
   /// Empty configuration block that is used for inspecting all headers.
-  final pulumi.Input<Map<String, dynamic>?>? all;
-  final pulumi.Input<List<String>?>? includedPaths;
-
-  /// Creates a new [RuleGroupRuleStatementRegexMatchStatementFieldToMatchJsonBodyMatchPattern].
-  /// [all] Empty configuration block that is used for inspecting all headers.
-  /// [includedPaths] Optional.
-  const RuleGroupRuleStatementRegexMatchStatementFieldToMatchJsonBodyMatchPattern({
-    this.all,
-    this.includedPaths,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? all,
+  final pulumi.Input<List<String>?>? includedPaths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'all': ?all,
-      'includedPaths': ?includedPaths,
-    };
+    return <String, dynamic>{'all': ?all, 'includedPaths': ?includedPaths};
   }
 
-  factory RuleGroupRuleStatementRegexMatchStatementFieldToMatchJsonBodyMatchPattern.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRegexMatchStatementFieldToMatchJsonBodyMatchPattern(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      includedPaths: (() { final guardedValue = map['includedPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(
+        map['all'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      includedPaths: pulumi.decodeOptionalInput(
+        map['includedPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_deployment_groups_args.dart';
 import 'zero_trust_device_deployment_groups_state.dart';
 import 'zero_trust_device_deployment_groups_version_config.dart';
@@ -176,16 +177,22 @@ import 'zero_trust_device_deployment_groups_version_config.dart';
 /// ```
 class ZeroTrustDeviceDeploymentGroups extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The RFC3339Nano timestamp when the deployment group was created.
   late final pulumi.Output<String> createdAt;
+
   /// A user-friendly name for the deployment group.
   late final pulumi.Output<String> name;
+
   /// Contains an optional list of policy IDs assigned to a group.
   late final pulumi.Output<List<String>?> policyIds;
+
   /// The RFC3339Nano timestamp when the deployment group was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Contains at least one version configuration.
-  late final pulumi.Output<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>> versionConfigs;
+  late final pulumi.Output<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>
+  versionConfigs;
 
   /// Creates a new [ZeroTrustDeviceDeploymentGroups].
   /// [name] The Pulumi resource name.
@@ -196,17 +203,33 @@ class ZeroTrustDeviceDeploymentGroups extends pulumi.CustomResource {
     ZeroTrustDeviceDeploymentGroupsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceDeploymentGroups:ZeroTrustDeviceDeploymentGroups',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceDeploymentGroups:ZeroTrustDeviceDeploymentGroups',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
-    policyIds = registerOutput<List<String>?>('policyIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyIds = registerOutput<List<String>?>(
+      'policyIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    versionConfigs = registerOutput<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDeploymentGroupsVersionConfig>(guardedValue, (value) => ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    versionConfigs =
+        registerOutput<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>(
+          'versionConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [ZeroTrustDeviceDeploymentGroups] resource's state with the given [name] and [id].
@@ -228,17 +251,33 @@ class ZeroTrustDeviceDeploymentGroups extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceDeploymentGroups:ZeroTrustDeviceDeploymentGroups',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceDeploymentGroups:ZeroTrustDeviceDeploymentGroups',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
-    policyIds = registerOutput<List<String>?>('policyIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyIds = registerOutput<List<String>?>(
+      'policyIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    versionConfigs = registerOutput<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDeploymentGroupsVersionConfig>(guardedValue, (value) => ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    versionConfigs =
+        registerOutput<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>(
+          'versionConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustDeviceDeploymentGroups] resource.
@@ -252,9 +291,25 @@ class ZeroTrustDeviceDeploymentGroups extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    this.name = registerOutput<String>('name');
-    policyIds = registerOutput<List<String>?>('policyIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    policyIds = registerOutput<List<String>?>(
+      'policyIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
-    versionConfigs = registerOutput<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDeploymentGroupsVersionConfig>(guardedValue, (value) => ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    versionConfigs =
+        registerOutput<List<ZeroTrustDeviceDeploymentGroupsVersionConfig>>(
+          'versionConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap,
+            ),
+          ),
+        );
   }
 }

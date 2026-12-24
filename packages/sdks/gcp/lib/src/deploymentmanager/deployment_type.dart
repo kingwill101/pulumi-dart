@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_args.dart';
 import 'deployment_label.dart';
 import 'deployment_state.dart';
@@ -253,6 +254,7 @@ class DeploymentType extends pulumi.CustomResource {
   /// Default value is `CREATE_OR_ACQUIRE`.
   /// Possible values are: `ACQUIRE`, `CREATE_OR_ACQUIRE`.
   late final pulumi.Output<String?> createPolicy;
+
   /// Set the policy to use for deleting new resources on update/delete.
   /// Valid values are `DELETE` (default) or `ABANDON`. If `DELETE`,
   /// resource is deleted after removal from Deployment Manager. If
@@ -262,6 +264,7 @@ class DeploymentType extends pulumi.CustomResource {
   /// Default value is `DELETE`.
   /// Possible values are: `ABANDON`, `DELETE`.
   late final pulumi.Output<String?> deletePolicy;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -269,18 +272,24 @@ class DeploymentType extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Unique identifier for deployment. Output only.
   late final pulumi.Output<String> deploymentId;
+
   /// Optional user-provided description of deployment.
   late final pulumi.Output<String?> description;
+
   /// Key-value pairs to apply to this labels.
   /// Structure is documented below.
   late final pulumi.Output<List<DeploymentLabel>?> labels;
+
   /// Output only. URL of the manifest representing the last manifest that
   /// was successfully deployed.
   late final pulumi.Output<String> manifest;
+
   /// Unique name for the deployment
   late final pulumi.Output<String> name;
+
   /// If set to true, a deployment is created with "shell" resources
   /// that are not actually instantiated. This allows you to preview a
   /// deployment. It can be updated to false to actually deploy
@@ -290,11 +299,14 @@ class DeploymentType extends pulumi.CustomResource {
   /// the provider will force-recreate deployments if either preview is updated
   /// to true or if other fields are updated while preview is true.
   late final pulumi.Output<bool?> preview;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. Server defined URL for the resource.
   late final pulumi.Output<String> selfLink;
+
   /// Parameters that define your deployment, including the deployment
   /// configuration and relevant templates.
   /// Structure is documented below.
@@ -309,23 +321,33 @@ class DeploymentType extends pulumi.CustomResource {
     DeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:deploymentmanager/deployment:Deployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:deploymentmanager/deployment:Deployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createPolicy = registerOutput<String?>('createPolicy');
     deletePolicy = registerOutput<String?>('deletePolicy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentId = registerOutput<String>('deploymentId');
     description = registerOutput<String?>('description');
-    labels = registerOutput<List<DeploymentLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeploymentLabel>(guardedValue, (value) => DeploymentLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<DeploymentLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DeploymentLabel.fromMap),
+      ),
+    );
     manifest = registerOutput<String>('manifest');
     this.name = registerOutput<String>('name');
     preview = registerOutput<bool?>('preview');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    target = registerOutput<DeploymentTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    target = registerOutput<DeploymentTarget>(
+      'target',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentTarget.fromMap),
+    );
   }
 
   /// Gets an existing [DeploymentType] resource's state with the given [name] and [id].
@@ -347,23 +369,33 @@ class DeploymentType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:deploymentmanager/deployment:Deployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:deploymentmanager/deployment:Deployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createPolicy = registerOutput<String?>('createPolicy');
     deletePolicy = registerOutput<String?>('deletePolicy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentId = registerOutput<String>('deploymentId');
     description = registerOutput<String?>('description');
-    labels = registerOutput<List<DeploymentLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeploymentLabel>(guardedValue, (value) => DeploymentLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<DeploymentLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DeploymentLabel.fromMap),
+      ),
+    );
     manifest = registerOutput<String>('manifest');
     this.name = registerOutput<String>('name');
     preview = registerOutput<bool?>('preview');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    target = registerOutput<DeploymentTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    target = registerOutput<DeploymentTarget>(
+      'target',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentTarget.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentType] resource.
@@ -380,12 +412,22 @@ class DeploymentType extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentId = registerOutput<String>('deploymentId');
     description = registerOutput<String?>('description');
-    labels = registerOutput<List<DeploymentLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeploymentLabel>(guardedValue, (value) => DeploymentLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<DeploymentLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DeploymentLabel.fromMap),
+      ),
+    );
     manifest = registerOutput<String>('manifest');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     preview = registerOutput<bool?>('preview');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    target = registerOutput<DeploymentTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    target = registerOutput<DeploymentTarget>(
+      'target',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentTarget.fromMap),
+    );
   }
 }

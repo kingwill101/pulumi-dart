@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the type of the task
-enum EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   task("TASK"),
   asisTemplate("ASIS_TEMPLATE"),
   ioTemplate("IO_TEMPLATE");
 
-  const EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType fromValue(String value) {
-    for (final item in EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType value: $value');
-  }
+  static EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType fromValue(
+    String value,
+  ) => switch (value) {
+    "TASK" => .task,
+    "ASIS_TEMPLATE" => .asisTemplate,
+    "IO_TEMPLATE" => .ioTemplate,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmFrontendsEventbusProtoTaskEntityTaskType value: $value',
+    ),
+  };
 }

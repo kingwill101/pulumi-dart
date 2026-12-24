@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AKS Deployment Specification.
-class AKSDeploymentSpecification {
+class const AKSDeploymentSpecification({
   /// Gets or sets the Merged Deployment and service Yaml.
-  final pulumi.Input<String?>? kubernetesObjectsYaml;
+  final pulumi.Input<String?>? kubernetesObjectsYaml,
+
   /// Gets or sets the load balancer type.
-  final pulumi.Input<dynamic>? loadBalancerType;
+  final pulumi.Input<dynamic>? loadBalancerType,
+
   /// Gets or sets the replica count to be created in AKS.
-  final pulumi.Input<String?>? replicaCount;
-
-  /// Creates a new [AKSDeploymentSpecification].
-  /// [kubernetesObjectsYaml] Gets or sets the Merged Deployment and service Yaml.
-  /// [loadBalancerType] Gets or sets the load balancer type.
-  /// [replicaCount] Gets or sets the replica count to be created in AKS.
-  const AKSDeploymentSpecification({
-    this.kubernetesObjectsYaml,
-    this.loadBalancerType,
-    this.replicaCount,
-  });
-
+  final pulumi.Input<String?>? replicaCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kubernetesObjectsYaml': ?kubernetesObjectsYaml,
@@ -29,11 +21,20 @@ class AKSDeploymentSpecification {
     };
   }
 
-  factory AKSDeploymentSpecification.fromMap(Map<String, dynamic> map) {
-    return AKSDeploymentSpecification(
-      kubernetesObjectsYaml: (() { final guardedValue = map['kubernetesObjectsYaml']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancerType: (() { final guardedValue = map['loadBalancerType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      replicaCount: (() { final guardedValue = map['replicaCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kubernetesObjectsYaml: pulumi.decodeOptionalInput(
+        map['kubernetesObjectsYaml'],
+        pulumi.decodeString,
+      ),
+      loadBalancerType: pulumi.decodeOptionalInput(
+        map['loadBalancerType'],
+        (value) => value,
+      ),
+      replicaCount: pulumi.decodeOptionalInput(
+        map['replicaCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties pertaining to the ClfsTarget
-class ClfsTarget {
+class const ClfsTarget({
   /// Resource ID of storage container.
-  final pulumi.Input<String?>? target;
-
-  /// Creates a new [ClfsTarget].
-  /// [target] Resource ID of storage container.
-  const ClfsTarget({
-    this.target,
-  });
-
+  final pulumi.Input<String?>? target,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'target': ?target,
-    };
+    return <String, dynamic>{'target': ?target};
   }
 
-  factory ClfsTarget.fromMap(Map<String, dynamic> map) {
-    return ClfsTarget(
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
     );
   }
 }

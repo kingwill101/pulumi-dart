@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CatalogDatabaseCreateTableDefaultPermissionPrincipal {
+class const CatalogDatabaseCreateTableDefaultPermissionPrincipal({
   /// Identifier for the Lake Formation principal.
-  final pulumi.Input<String?>? dataLakePrincipalIdentifier;
-
-  /// Creates a new [CatalogDatabaseCreateTableDefaultPermissionPrincipal].
-  /// [dataLakePrincipalIdentifier] Identifier for the Lake Formation principal.
-  const CatalogDatabaseCreateTableDefaultPermissionPrincipal({
-    this.dataLakePrincipalIdentifier,
-  });
-
+  final pulumi.Input<String?>? dataLakePrincipalIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataLakePrincipalIdentifier': ?dataLakePrincipalIdentifier,
     };
   }
 
-  factory CatalogDatabaseCreateTableDefaultPermissionPrincipal.fromMap(Map<String, dynamic> map) {
-    return CatalogDatabaseCreateTableDefaultPermissionPrincipal(
-      dataLakePrincipalIdentifier: (() { final guardedValue = map['dataLakePrincipalIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataLakePrincipalIdentifier: pulumi.decodeOptionalInput(
+        map['dataLakePrincipalIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

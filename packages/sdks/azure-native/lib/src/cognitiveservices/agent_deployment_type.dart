@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the type of deployment for the agent.
-enum AgentDeploymentType implements pulumi.PulumiEnum<String> {
+enum AgentDeploymentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   managed("Managed"),
   hosted("Hosted"),
   custom("Custom");
 
-  const AgentDeploymentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AgentDeploymentType fromValue(String value) {
-    for (final item in AgentDeploymentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AgentDeploymentType value: $value');
-  }
+  static AgentDeploymentType fromValue(String value) => switch (value) {
+    "Managed" => .managed,
+    "Hosted" => .hosted,
+    "Custom" => .custom,
+    _ => throw ArgumentError('Unknown AgentDeploymentType value: $value'),
+  };
 }

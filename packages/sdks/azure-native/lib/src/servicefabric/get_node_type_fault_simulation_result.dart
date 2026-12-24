@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fault_simulation_details_response.dart';
 
 /// Result data returned by getNodeTypeFaultSimulation.
-class GetNodeTypeFaultSimulationResult {
+class const GetNodeTypeFaultSimulationResult({
   /// Fault simulation details
-  final FaultSimulationDetailsResponse? details;
+  final FaultSimulationDetailsResponse? details,
+
   /// The end time of the fault simulation.
-  final String? endTime;
+  final String? endTime,
+
   /// unique identifier for the fault simulation.
-  final String? simulationId;
+  final String? simulationId,
+
   /// The start time of the fault simulation.
-  final String? startTime;
+  final String? startTime,
+
   /// Fault simulation status
-  final String? status;
-
-  /// Creates a new [GetNodeTypeFaultSimulationResult].
-  /// [details] Fault simulation details
-  /// [endTime] The end time of the fault simulation.
-  /// [simulationId] unique identifier for the fault simulation.
-  /// [startTime] The start time of the fault simulation.
-  /// [status] Fault simulation status
-  const GetNodeTypeFaultSimulationResult({
-    this.details,
-    this.endTime,
-    this.simulationId,
-    this.startTime,
-    this.status,
-  });
-
+  final String? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'details': ?details?.toMap(),
@@ -39,13 +31,19 @@ class GetNodeTypeFaultSimulationResult {
     };
   }
 
-  factory GetNodeTypeFaultSimulationResult.fromMap(Map<String, dynamic> map) {
-    return GetNodeTypeFaultSimulationResult(
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return FaultSimulationDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      simulationId: (() { final guardedValue = map['simulationId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      details: pulumi.decodeNullableObject(
+        map['details'],
+        FaultSimulationDetailsResponse.fromMap,
+      ),
+      endTime: pulumi.decodeOptional(map['endTime'], pulumi.decodeString),
+      simulationId: pulumi.decodeOptional(
+        map['simulationId'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptional(map['startTime'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
     );
   }
 }

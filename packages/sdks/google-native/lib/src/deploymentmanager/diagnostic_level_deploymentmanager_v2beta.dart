@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Level to record this diagnostic.
-enum DiagnosticLevelDeploymentmanagerV2beta implements pulumi.PulumiEnum<String> {
+enum DiagnosticLevelDeploymentmanagerV2beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   information("INFORMATION"),
   warning("WARNING"),
   error("ERROR");
 
-  const DiagnosticLevelDeploymentmanagerV2beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiagnosticLevelDeploymentmanagerV2beta fromValue(String value) {
-    for (final item in DiagnosticLevelDeploymentmanagerV2beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiagnosticLevelDeploymentmanagerV2beta value: $value');
-  }
+  static DiagnosticLevelDeploymentmanagerV2beta fromValue(String value) =>
+      switch (value) {
+        "UNKNOWN" => .unknown,
+        "INFORMATION" => .information,
+        "WARNING" => .warning,
+        "ERROR" => .error,
+        _ => throw ArgumentError(
+          'Unknown DiagnosticLevelDeploymentmanagerV2beta value: $value',
+        ),
+      };
 }

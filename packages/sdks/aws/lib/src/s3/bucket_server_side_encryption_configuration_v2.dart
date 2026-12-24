@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_server_side_encryption_configuration_v2_args.dart';
 import 'bucket_server_side_encryption_configuration_v2_rule.dart';
 import 'bucket_server_side_encryption_configuration_v2_state.dart';
@@ -510,12 +511,16 @@ import 'bucket_server_side_encryption_configuration_v2_state.dart';
 class BucketServerSideEncryptionConfigurationV2 extends pulumi.CustomResource {
   /// ID (name) of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// Account ID of the expected bucket owner.
   late final pulumi.Output<String?> expectedBucketOwner;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Set of server-side encryption configuration rules. See below. Currently, only a single rule is supported.
-  late final pulumi.Output<List<BucketServerSideEncryptionConfigurationV2Rule>> rules;
+  late final pulumi.Output<List<BucketServerSideEncryptionConfigurationV2Rule>>
+  rules;
 
   /// Creates a new [BucketServerSideEncryptionConfigurationV2].
   /// [name] The Pulumi resource name.
@@ -526,15 +531,24 @@ class BucketServerSideEncryptionConfigurationV2 extends pulumi.CustomResource {
     BucketServerSideEncryptionConfigurationV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketServerSideEncryptionConfigurationV2:BucketServerSideEncryptionConfigurationV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketServerSideEncryptionConfigurationV2:BucketServerSideEncryptionConfigurationV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<BucketServerSideEncryptionConfigurationV2Rule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketServerSideEncryptionConfigurationV2Rule>(guardedValue, (value) => BucketServerSideEncryptionConfigurationV2Rule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketServerSideEncryptionConfigurationV2Rule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketServerSideEncryptionConfigurationV2Rule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [BucketServerSideEncryptionConfigurationV2] resource's state with the given [name] and [id].
@@ -556,15 +570,24 @@ class BucketServerSideEncryptionConfigurationV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketServerSideEncryptionConfigurationV2:BucketServerSideEncryptionConfigurationV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketServerSideEncryptionConfigurationV2:BucketServerSideEncryptionConfigurationV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<BucketServerSideEncryptionConfigurationV2Rule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketServerSideEncryptionConfigurationV2Rule>(guardedValue, (value) => BucketServerSideEncryptionConfigurationV2Rule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketServerSideEncryptionConfigurationV2Rule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketServerSideEncryptionConfigurationV2Rule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BucketServerSideEncryptionConfigurationV2] resource.
@@ -579,6 +602,15 @@ class BucketServerSideEncryptionConfigurationV2 extends pulumi.CustomResource {
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<BucketServerSideEncryptionConfigurationV2Rule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketServerSideEncryptionConfigurationV2Rule>(guardedValue, (value) => BucketServerSideEncryptionConfigurationV2Rule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketServerSideEncryptionConfigurationV2Rule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketServerSideEncryptionConfigurationV2Rule.fromMap,
+        ),
+      ),
+    );
   }
 }

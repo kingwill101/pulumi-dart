@@ -1,27 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_code_interpreter_certificate_location_secrets_manager.dart';
 
-class AgentcoreCodeInterpreterCertificateLocation {
+class const AgentcoreCodeInterpreterCertificateLocation({
   /// AWS Secrets Manager location of the certificate. See `secretsManager` below.
-  final pulumi.Input<AgentcoreCodeInterpreterCertificateLocationSecretsManager?>? secretsManager;
-
-  /// Creates a new [AgentcoreCodeInterpreterCertificateLocation].
-  /// [secretsManager] AWS Secrets Manager location of the certificate. See `secretsManager` below.
-  const AgentcoreCodeInterpreterCertificateLocation({
-    this.secretsManager,
-  });
-
+  final pulumi.Input<
+    AgentcoreCodeInterpreterCertificateLocationSecretsManager?
+  >?
+  secretsManager,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'secretsManager': ?pulumi.Input.mapOptionalInputValue<AgentcoreCodeInterpreterCertificateLocationSecretsManager, Map<String, dynamic>>(secretsManager, (value) => value.toMap()),
+      'secretsManager':
+          ?pulumi.Input.mapOptionalInputValue<
+            AgentcoreCodeInterpreterCertificateLocationSecretsManager,
+            Map<String, dynamic>
+          >(secretsManager, (value) => value.toMap()),
     };
   }
 
-  factory AgentcoreCodeInterpreterCertificateLocation.fromMap(Map<String, dynamic> map) {
-    return AgentcoreCodeInterpreterCertificateLocation(
-      secretsManager: (() { final guardedValue = map['secretsManager']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AgentcoreCodeInterpreterCertificateLocationSecretsManager.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretsManager: pulumi.decodeOptionalObjectInput(
+        map['secretsManager'],
+        AgentcoreCodeInterpreterCertificateLocationSecretsManager.fromMap,
+      ),
     );
   }
 }

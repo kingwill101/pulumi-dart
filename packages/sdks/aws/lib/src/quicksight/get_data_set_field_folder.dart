@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetFieldFolder {
-  final pulumi.Input<List<String>> columns;
-  final pulumi.Input<String> description;
-  final pulumi.Input<String> fieldFoldersId;
-
-  /// Creates a new [GetDataSetFieldFolder].
-  /// [columns] Required.
-  /// [description] Required.
-  /// [fieldFoldersId] Required.
-  const GetDataSetFieldFolder({
-    required this.columns,
-    required this.description,
-    required this.fieldFoldersId,
-  });
-
+class const GetDataSetFieldFolder({
+  required final pulumi.Input<List<String>> columns,
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<String> fieldFoldersId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columns': columns,
@@ -25,11 +15,17 @@ class GetDataSetFieldFolder {
     };
   }
 
-  factory GetDataSetFieldFolder.fromMap(Map<String, dynamic> map) {
-    return GetDataSetFieldFolder(
-      columns: pulumi.Input.fromValue((map['columns'] as List).cast<String>()),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      fieldFoldersId: pulumi.Input.fromValue(map['fieldFoldersId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeInput(
+        map['columns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      fieldFoldersId: pulumi.decodeInput(
+        map['fieldFoldersId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

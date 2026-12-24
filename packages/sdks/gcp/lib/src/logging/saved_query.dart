@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'saved_query_args.dart';
 import 'saved_query_logging_query.dart';
 import 'saved_query_ops_analytics_query.dart';
@@ -811,6 +812,7 @@ import 'saved_query_state.dart';
 class SavedQuery extends pulumi.CustomResource {
   /// Output only. The creation timestamp of the saved query.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -818,25 +820,34 @@ class SavedQuery extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the saved query.
   late final pulumi.Output<String?> description;
+
   /// The user-visible display name of the saved query.
   late final pulumi.Output<String> displayName;
+
   /// The location of the resource see
   /// [supported regions](https://docs.cloud.google.com/logging/docs/region-support#bucket-regions).
   late final pulumi.Output<String> location;
+
   /// The contents of the saved query.
   /// Structure is documented below.
   late final pulumi.Output<SavedQueryLoggingQuery?> loggingQuery;
+
   /// The name of the saved query. For example: `my-saved-query`
   late final pulumi.Output<String> name;
+
   /// The contents of the saved query.
   /// Structure is documented below.
   late final pulumi.Output<SavedQueryOpsAnalyticsQuery?> opsAnalyticsQuery;
+
   /// The parent of the resource.
   late final pulumi.Output<String> parent;
+
   /// Output only. The last update timestamp of the saved query.
   late final pulumi.Output<String> updateTime;
+
   /// The visibility of the saved query.
   /// Possible values are: `SHARED`, `PRIVATE`.
   late final pulumi.Output<String> visibility;
@@ -850,19 +861,27 @@ class SavedQuery extends pulumi.CustomResource {
     SavedQueryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/savedQuery:SavedQuery',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:logging/savedQuery:SavedQuery',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    loggingQuery = registerOutput<SavedQueryLoggingQuery?>('loggingQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavedQueryLoggingQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingQuery = registerOutput<SavedQueryLoggingQuery?>(
+      'loggingQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavedQueryLoggingQuery.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    opsAnalyticsQuery = registerOutput<SavedQueryOpsAnalyticsQuery?>('opsAnalyticsQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavedQueryOpsAnalyticsQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    opsAnalyticsQuery = registerOutput<SavedQueryOpsAnalyticsQuery?>(
+      'opsAnalyticsQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavedQueryOpsAnalyticsQuery.fromMap),
+    );
     parent = registerOutput<String>('parent');
     updateTime = registerOutput<String>('updateTime');
     visibility = registerOutput<String>('visibility');
@@ -887,19 +906,27 @@ class SavedQuery extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/savedQuery:SavedQuery',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:logging/savedQuery:SavedQuery',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    loggingQuery = registerOutput<SavedQueryLoggingQuery?>('loggingQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavedQueryLoggingQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingQuery = registerOutput<SavedQueryLoggingQuery?>(
+      'loggingQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavedQueryLoggingQuery.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    opsAnalyticsQuery = registerOutput<SavedQueryOpsAnalyticsQuery?>('opsAnalyticsQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavedQueryOpsAnalyticsQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    opsAnalyticsQuery = registerOutput<SavedQueryOpsAnalyticsQuery?>(
+      'opsAnalyticsQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavedQueryOpsAnalyticsQuery.fromMap),
+    );
     parent = registerOutput<String>('parent');
     updateTime = registerOutput<String>('updateTime');
     visibility = registerOutput<String>('visibility');
@@ -919,9 +946,17 @@ class SavedQuery extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    loggingQuery = registerOutput<SavedQueryLoggingQuery?>('loggingQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavedQueryLoggingQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    opsAnalyticsQuery = registerOutput<SavedQueryOpsAnalyticsQuery?>('opsAnalyticsQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SavedQueryOpsAnalyticsQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingQuery = registerOutput<SavedQueryLoggingQuery?>(
+      'loggingQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavedQueryLoggingQuery.fromMap),
+    );
+    name = registerOutput<String>('name');
+    opsAnalyticsQuery = registerOutput<SavedQueryOpsAnalyticsQuery?>(
+      'opsAnalyticsQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SavedQueryOpsAnalyticsQuery.fromMap),
+    );
     parent = registerOutput<String>('parent');
     updateTime = registerOutput<String>('updateTime');
     visibility = registerOutput<String>('visibility');

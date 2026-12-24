@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'file_system_args.dart';
 import 'file_system_encryption_key.dart';
 import 'file_system_hsm_setting.dart';
@@ -373,30 +374,43 @@ class FileSystem extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Removing `encryptionKey` forces a new resource to be created.
   late final pulumi.Output<FileSystemEncryptionKey?> encryptionKey;
+
   /// A `hsmSetting` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<FileSystemHsmSetting?> hsmSetting;
+
   /// An `identity` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<FileSystemIdentity?> identity;
+
   /// The Azure Region where the Azure Managed Lustre File System should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `maintenanceWindow` block as defined below.
   late final pulumi.Output<FileSystemMaintenanceWindow> maintenanceWindow;
+
   /// IP Address of Managed Lustre File System Services.
   late final pulumi.Output<String> mgsAddress;
+
   /// The name which should be used for this Azure Managed Lustre File System. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Azure Managed Lustre File System should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `rootSquash` block as defined below.
   late final pulumi.Output<FileSystemRootSquash?> rootSquash;
+
   /// The SKU name for the Azure Managed Lustre File System. Possible values are `AMLFS-Durable-Premium-40`, `AMLFS-Durable-Premium-125`, `AMLFS-Durable-Premium-250` and `AMLFS-Durable-Premium-500`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> skuName;
+
   /// The size of the Azure Managed Lustre File System in TiB. The valid values for this field are dependant on which `skuName` has been defined in the configuration file. For more information on the valid values for this field please see the [product documentation](https://learn.microsoft.com/azure/azure-managed-lustre/create-file-system-resource-manager#file-system-type-and-size-options). Changing this forces a new resource to be created.
   late final pulumi.Output<int> storageCapacityInTb;
+
   /// The resource ID of the Subnet that is used for managing the Azure Managed Lustre file system and for client-facing operations. This subnet should have at least a /24 subnet mask within the Virtual Network's address space. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subnetId;
+
   /// A mapping of tags which should be assigned to the Azure Managed Lustre File System.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A list of availability zones for the Azure Managed Lustre File System. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>> zones;
 
@@ -409,25 +423,57 @@ class FileSystem extends pulumi.CustomResource {
     FileSystemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedlustre/fileSystem:FileSystem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    encryptionKey = registerOutput<FileSystemEncryptionKey?>('encryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hsmSetting = registerOutput<FileSystemHsmSetting?>('hsmSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemHsmSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<FileSystemIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:managedlustre/fileSystem:FileSystem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    encryptionKey = registerOutput<FileSystemEncryptionKey?>(
+      'encryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemEncryptionKey.fromMap),
+    );
+    hsmSetting = registerOutput<FileSystemHsmSetting?>(
+      'hsmSetting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemHsmSetting.fromMap),
+    );
+    identity = registerOutput<FileSystemIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    maintenanceWindow = registerOutput<FileSystemMaintenanceWindow>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow = registerOutput<FileSystemMaintenanceWindow>(
+      'maintenanceWindow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemMaintenanceWindow.fromMap),
+    );
     mgsAddress = registerOutput<String>('mgsAddress');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rootSquash = registerOutput<FileSystemRootSquash?>('rootSquash', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemRootSquash.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rootSquash = registerOutput<FileSystemRootSquash?>(
+      'rootSquash',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemRootSquash.fromMap),
+    );
     skuName = registerOutput<String>('skuName');
     storageCapacityInTb = registerOutput<int>('storageCapacityInTb');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [FileSystem] resource's state with the given [name] and [id].
@@ -449,25 +495,57 @@ class FileSystem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:managedlustre/fileSystem:FileSystem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    encryptionKey = registerOutput<FileSystemEncryptionKey?>('encryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hsmSetting = registerOutput<FileSystemHsmSetting?>('hsmSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemHsmSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<FileSystemIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:managedlustre/fileSystem:FileSystem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    encryptionKey = registerOutput<FileSystemEncryptionKey?>(
+      'encryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemEncryptionKey.fromMap),
+    );
+    hsmSetting = registerOutput<FileSystemHsmSetting?>(
+      'hsmSetting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemHsmSetting.fromMap),
+    );
+    identity = registerOutput<FileSystemIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    maintenanceWindow = registerOutput<FileSystemMaintenanceWindow>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow = registerOutput<FileSystemMaintenanceWindow>(
+      'maintenanceWindow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemMaintenanceWindow.fromMap),
+    );
     mgsAddress = registerOutput<String>('mgsAddress');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rootSquash = registerOutput<FileSystemRootSquash?>('rootSquash', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemRootSquash.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rootSquash = registerOutput<FileSystemRootSquash?>(
+      'rootSquash',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemRootSquash.fromMap),
+    );
     skuName = registerOutput<String>('skuName');
     storageCapacityInTb = registerOutput<int>('storageCapacityInTb');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FileSystem] resource.
@@ -479,19 +557,51 @@ class FileSystem extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    encryptionKey = registerOutput<FileSystemEncryptionKey?>('encryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hsmSetting = registerOutput<FileSystemHsmSetting?>('hsmSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemHsmSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<FileSystemIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionKey = registerOutput<FileSystemEncryptionKey?>(
+      'encryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemEncryptionKey.fromMap),
+    );
+    hsmSetting = registerOutput<FileSystemHsmSetting?>(
+      'hsmSetting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemHsmSetting.fromMap),
+    );
+    identity = registerOutput<FileSystemIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    maintenanceWindow = registerOutput<FileSystemMaintenanceWindow>('maintenanceWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemMaintenanceWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceWindow = registerOutput<FileSystemMaintenanceWindow>(
+      'maintenanceWindow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemMaintenanceWindow.fromMap),
+    );
     mgsAddress = registerOutput<String>('mgsAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rootSquash = registerOutput<FileSystemRootSquash?>('rootSquash', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemRootSquash.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rootSquash = registerOutput<FileSystemRootSquash?>(
+      'rootSquash',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FileSystemRootSquash.fromMap),
+    );
     skuName = registerOutput<String>('skuName');
     storageCapacityInTb = registerOutput<int>('storageCapacityInTb');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

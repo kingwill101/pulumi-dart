@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TeamsRuleRuleSettingsForward {
+class const TeamsRuleRuleSettingsForward({
   /// Specify the public Worker ID of the target Worker.
-  final pulumi.Input<String> workerId;
-
-  /// Creates a new [TeamsRuleRuleSettingsForward].
-  /// [workerId] Specify the public Worker ID of the target Worker.
-  const TeamsRuleRuleSettingsForward({
-    required this.workerId,
-  });
-
+  required final pulumi.Input<String> workerId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workerId': workerId,
-    };
+    return <String, dynamic>{'workerId': workerId};
   }
 
-  factory TeamsRuleRuleSettingsForward.fromMap(Map<String, dynamic> map) {
-    return TeamsRuleRuleSettingsForward(
-      workerId: pulumi.Input.fromValue(map['workerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workerId: pulumi.decodeInput(map['workerId'], pulumi.decodeString),
     );
   }
 }

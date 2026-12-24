@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVendorSkus.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_vendor_skus_args_doc}
-class GetVendorSkusArgs {
+class const GetVendorSkusArgs({
   /// The name of the sku.
-  final pulumi.Input<String> skuName;
+  required final pulumi.Input<String> skuName,
+
   /// The name of the vendor.
-  final pulumi.Input<String> vendorName;
-
-  /// Creates a new [GetVendorSkusArgs].
-  /// [skuName] The name of the sku.
-  /// [vendorName] The name of the vendor.
-  const GetVendorSkusArgs({
-    required this.skuName,
-    required this.vendorName,
-  });
-
+  required final pulumi.Input<String> vendorName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'skuName': skuName,
-      'vendorName': vendorName,
-    };
+    return <String, dynamic>{'skuName': skuName, 'vendorName': vendorName};
   }
 
-  factory GetVendorSkusArgs.fromMap(Map<String, dynamic> map) {
-    return GetVendorSkusArgs(
-      skuName: pulumi.Input.fromValue(map['skuName'] as String),
-      vendorName: pulumi.Input.fromValue(map['vendorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      skuName: pulumi.decodeInput(map['skuName'], pulumi.decodeString),
+      vendorName: pulumi.decodeInput(map['vendorName'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'precursor_args.dart';
 import 'precursor_rule.dart';
 import 'precursor_state.dart';
@@ -188,11 +189,14 @@ class Precursor extends pulumi.CustomResource {
   /// allows detections to affect bot scores.
   /// Available values: "off", "monitor", "arm".
   late final pulumi.Output<String> mode;
+
   /// The ordered list of Precursor rules for the zone.
   late final pulumi.Output<List<PrecursorRule>> rules;
+
   /// Whether Precursor shows an interstitial when it takes action on a
   /// request.
   late final pulumi.Output<bool?> showInterstitial;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -205,13 +209,19 @@ class Precursor extends pulumi.CustomResource {
     PrecursorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/precursor:Precursor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/precursor:Precursor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     mode = registerOutput<String>('mode');
-    rules = registerOutput<List<PrecursorRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrecursorRule>(guardedValue, (value) => PrecursorRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<PrecursorRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrecursorRule.fromMap),
+      ),
+    );
     showInterstitial = registerOutput<bool?>('showInterstitial');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -235,13 +245,19 @@ class Precursor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/precursor:Precursor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/precursor:Precursor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     mode = registerOutput<String>('mode');
-    rules = registerOutput<List<PrecursorRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrecursorRule>(guardedValue, (value) => PrecursorRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<PrecursorRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrecursorRule.fromMap),
+      ),
+    );
     showInterstitial = registerOutput<bool?>('showInterstitial');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -256,7 +272,13 @@ class Precursor extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     mode = registerOutput<String>('mode');
-    rules = registerOutput<List<PrecursorRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrecursorRule>(guardedValue, (value) => PrecursorRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<PrecursorRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrecursorRule.fromMap),
+      ),
+    );
     showInterstitial = registerOutput<bool?>('showInterstitial');
     zoneId = registerOutput<String>('zoneId');
   }

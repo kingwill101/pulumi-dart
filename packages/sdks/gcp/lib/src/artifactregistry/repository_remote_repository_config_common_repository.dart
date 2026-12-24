@@ -2,28 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryRemoteRepositoryConfigCommonRepository {
+class const RepositoryRemoteRepositoryConfigCommonRepository({
   /// One of:
   /// a. Artifact Registry Repository resource, e.g. `projects/UPSTREAM_PROJECT_ID/locations/REGION/repositories/UPSTREAM_REPOSITORY`
   /// b. URI to the registry, e.g. `"https://registry-1.docker.io"`
   /// c. URI to Artifact Registry Repository, e.g. `"https://REGION-docker.pkg.dev/UPSTREAM_PROJECT_ID/UPSTREAM_REPOSITORY"`
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [RepositoryRemoteRepositoryConfigCommonRepository].
-  /// [uri] One of:
-  const RepositoryRemoteRepositoryConfigCommonRepository({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory RepositoryRemoteRepositoryConfigCommonRepository.fromMap(Map<String, dynamic> map) {
-    return RepositoryRemoteRepositoryConfigCommonRepository(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

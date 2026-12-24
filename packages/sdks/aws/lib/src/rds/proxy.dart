@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'proxy_args.dart';
 import 'proxy_auth.dart';
 import 'proxy_state.dart';
@@ -706,36 +707,52 @@ import 'proxy_state.dart';
 class Proxy extends pulumi.CustomResource {
   /// ARN for the proxy.
   late final pulumi.Output<String> arn;
+
   /// Configuration block(s) with authorization mechanisms to connect to the associated instances or clusters. Required when `defaultAuthScheme` is `NONE` or unspecified. See the `auth` block below.
   late final pulumi.Output<List<ProxyAuth>?> auths;
+
   /// Whether the proxy includes detailed information about SQL statements in its logs. This information helps you to debug issues involving SQL behavior or the performance and scalability of the proxy connections. The debug information includes the text of SQL statements that you submit through the proxy. Thus, only enable this setting when needed for debugging, and only when you have security measures in place to safeguard any sensitive information that appears in the logs.
   late final pulumi.Output<bool?> debugLogging;
+
   /// Default authentication scheme that the proxy uses for client connections to the proxy and connections from the proxy to the underlying database. Valid values are `NONE` and `IAM_AUTH`. Defaults to `NONE`.
   late final pulumi.Output<String> defaultAuthScheme;
+
   /// Endpoint that you can use to connect to the proxy. You include the endpoint value in the connection string for a database client application.
   late final pulumi.Output<String> endpoint;
+
   /// Network type of the DB proxy endpoint. Valid values are `IPV4`, `IPV6` and `DUAL`. Defaults to `IPV4`. If `IPV6` is specified, the subnets associated with the proxy must be IPv6-only, and `targetConnectionNetworkType` must be `IPV6`.
   late final pulumi.Output<String> endpointNetworkType;
+
   /// Kinds of databases that the proxy can connect to. This value determines which database network protocol the proxy recognizes when it interprets network traffic to and from the database. For Aurora MySQL, RDS for MariaDB, and RDS for MySQL databases, specify `MYSQL`. For Aurora PostgreSQL and RDS for PostgreSQL databases, specify `POSTGRESQL`. For RDS for Microsoft SQL Server, specify `SQLSERVER`. Valid values are `MYSQL`, `POSTGRESQL`, and `SQLSERVER`.
   late final pulumi.Output<String> engineFamily;
+
   /// Number of seconds that a connection to the proxy can be inactive before the proxy disconnects it. You can set this value higher or lower than the connection timeout limit for the associated database.
   late final pulumi.Output<int> idleClientTimeout;
+
   /// Identifier for the proxy. This name must be unique for all proxies owned by your AWS account in the specified AWS Region. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether TLS encryption is required for connections to the proxy. Enabling this setting enforces encrypted TLS connections to the proxy.
   late final pulumi.Output<bool?> requireTls;
+
   /// ARN of the IAM role that the proxy uses to access secrets in AWS Secrets Manager.
   late final pulumi.Output<String> roleArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Network type that the proxy uses to connect to the target database. Valid values are `IPV4` and `IPV6`. Defaults to `IPV4`.
   late final pulumi.Output<String> targetConnectionNetworkType;
+
   /// One or more VPC security group IDs to associate with the new proxy.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
+
   /// One or more VPC subnet IDs to associate with the new proxy.
   late final pulumi.Output<List<String>> vpcSubnetIds;
 
@@ -743,18 +760,21 @@ class Proxy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Proxy]. {@macro pulumi_rds_proxy_proxy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Proxy(
-    String name, {
-    ProxyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:rds/proxy:Proxy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Proxy(String name, {ProxyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:rds/proxy:Proxy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    auths = registerOutput<List<ProxyAuth>?>('auths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProxyAuth>(guardedValue, (value) => ProxyAuth.fromMap((value as Map).cast<String, dynamic>())); });
+    auths = registerOutput<List<ProxyAuth>?>(
+      'auths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProxyAuth.fromMap),
+      ),
+    );
     debugLogging = registerOutput<bool?>('debugLogging');
     defaultAuthScheme = registerOutput<String>('defaultAuthScheme');
     endpoint = registerOutput<String>('endpoint');
@@ -765,11 +785,37 @@ class Proxy extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     requireTls = registerOutput<bool?>('requireTls');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetConnectionNetworkType = registerOutput<String>('targetConnectionNetworkType');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcSubnetIds = registerOutput<List<String>>('vpcSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetConnectionNetworkType = registerOutput<String>(
+      'targetConnectionNetworkType',
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcSubnetIds = registerOutput<List<String>>(
+      'vpcSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Proxy] resource's state with the given [name] and [id].
@@ -791,13 +837,19 @@ class Proxy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/proxy:Proxy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/proxy:Proxy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    auths = registerOutput<List<ProxyAuth>?>('auths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProxyAuth>(guardedValue, (value) => ProxyAuth.fromMap((value as Map).cast<String, dynamic>())); });
+    auths = registerOutput<List<ProxyAuth>?>(
+      'auths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProxyAuth.fromMap),
+      ),
+    );
     debugLogging = registerOutput<bool?>('debugLogging');
     defaultAuthScheme = registerOutput<String>('defaultAuthScheme');
     endpoint = registerOutput<String>('endpoint');
@@ -808,11 +860,37 @@ class Proxy extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     requireTls = registerOutput<bool?>('requireTls');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetConnectionNetworkType = registerOutput<String>('targetConnectionNetworkType');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcSubnetIds = registerOutput<List<String>>('vpcSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetConnectionNetworkType = registerOutput<String>(
+      'targetConnectionNetworkType',
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcSubnetIds = registerOutput<List<String>>(
+      'vpcSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Proxy] resource.
@@ -825,21 +903,53 @@ class Proxy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    auths = registerOutput<List<ProxyAuth>?>('auths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProxyAuth>(guardedValue, (value) => ProxyAuth.fromMap((value as Map).cast<String, dynamic>())); });
+    auths = registerOutput<List<ProxyAuth>?>(
+      'auths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProxyAuth.fromMap),
+      ),
+    );
     debugLogging = registerOutput<bool?>('debugLogging');
     defaultAuthScheme = registerOutput<String>('defaultAuthScheme');
     endpoint = registerOutput<String>('endpoint');
     endpointNetworkType = registerOutput<String>('endpointNetworkType');
     engineFamily = registerOutput<String>('engineFamily');
     idleClientTimeout = registerOutput<int>('idleClientTimeout');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     requireTls = registerOutput<bool?>('requireTls');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetConnectionNetworkType = registerOutput<String>('targetConnectionNetworkType');
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcSubnetIds = registerOutput<List<String>>('vpcSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetConnectionNetworkType = registerOutput<String>(
+      'targetConnectionNetworkType',
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcSubnetIds = registerOutput<List<String>>(
+      'vpcSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

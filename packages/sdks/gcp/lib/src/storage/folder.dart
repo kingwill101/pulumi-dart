@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'folder_args.dart';
 import 'folder_state.dart';
 
@@ -256,8 +257,10 @@ import 'folder_state.dart';
 class Folder extends pulumi.CustomResource {
   /// The name of the bucket that contains the folder.
   late final pulumi.Output<String> bucket;
+
   /// The timestamp at which this folder was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -265,15 +268,20 @@ class Folder extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// If set to true, items within folder if any will be force destroyed.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// The metadata generation of the folder.
   late final pulumi.Output<String> metageneration;
+
   /// The name of the folder expressed as a path. Must include
   /// trailing '/'. For example, `example_dir/example_dir2/`, `example@#/`, `a-b/d-f/`.
   late final pulumi.Output<String> name;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The timestamp at which this folder was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -281,16 +289,13 @@ class Folder extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Folder]. {@macro pulumi_storage_folder_folder_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Folder(
-    String name, {
-    FolderArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:storage/folder:Folder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Folder(String name, {FolderArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:storage/folder:Folder',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -320,11 +325,11 @@ class Folder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/folder:Folder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/folder:Folder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -349,7 +354,7 @@ class Folder extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     metageneration = registerOutput<String>('metageneration');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     selfLink = registerOutput<String>('selfLink');
     updateTime = registerOutput<String>('updateTime');
   }

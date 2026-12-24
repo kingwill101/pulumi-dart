@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMaintenanceConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_maintenance_configuration_args_doc}
-class GetMaintenanceConfigurationArgs {
+class const GetMaintenanceConfigurationArgs({
   /// The name of the maintenance configuration.
-  final pulumi.Input<String> configName;
+  required final pulumi.Input<String> configName,
+
   /// The name of the Managed Environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMaintenanceConfigurationArgs].
-  /// [configName] The name of the maintenance configuration.
-  /// [environmentName] The name of the Managed Environment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMaintenanceConfigurationArgs({
-    required this.configName,
-    required this.environmentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configName': configName,
@@ -32,11 +24,17 @@ class GetMaintenanceConfigurationArgs {
     };
   }
 
-  factory GetMaintenanceConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetMaintenanceConfigurationArgs(
-      configName: pulumi.Input.fromValue(map['configName'] as String),
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configName: pulumi.decodeInput(map['configName'], pulumi.decodeString),
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

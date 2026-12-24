@@ -1,71 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_dex_test_data.dart';
 import 'get_zero_trust_dex_test_filter.dart';
 import 'get_zero_trust_dex_test_target_policy.dart';
 
 /// Result data returned by getZeroTrustDexTest.
-class GetZeroTrustDexTestResult {
+class const GetZeroTrustDexTestResult({
   /// Unique identifier linked to an account.
-  final String? accountId;
+  final String? accountId,
+
   /// Date the test was created, in RFC 3339 format.
-  final String? created;
+  final String? created,
+
   /// The configuration object which contains the details for the WARP client to conduct the test.
-  final GetZeroTrustDexTestData? data;
+  final GetZeroTrustDexTestData? data,
+
   /// Additional details about the test.
-  final String? description;
+  final String? description,
+
   /// The unique identifier for the test.
-  final String? dexTestId;
+  final String? dexTestId,
+
   /// Determines whether or not the test is active.
-  final bool? enabled;
-  final GetZeroTrustDexTestFilter? filter;
+  final bool? enabled,
+  final GetZeroTrustDexTestFilter? filter,
+
   /// The unique identifier for the test.
-  final String? id;
+  final String? id,
+
   /// How often the test will run.
-  final String? interval;
+  final String? interval,
+
   /// The name of the DEX test. Must be unique.
-  final String? name;
+  final String? name,
+
   /// DEX rules targeted by this test
-  final List<GetZeroTrustDexTestTargetPolicy>? targetPolicies;
-  final bool? targeted;
+  final List<GetZeroTrustDexTestTargetPolicy>? targetPolicies,
+  final bool? targeted,
+
   /// The unique identifier for the test.
-  final String? testId;
+  final String? testId,
+
   /// Date the test was last updated, in RFC 3339 format.
-  final String? updated;
-
-  /// Creates a new [GetZeroTrustDexTestResult].
-  /// [accountId] Unique identifier linked to an account.
-  /// [created] Date the test was created, in RFC 3339 format.
-  /// [data] The configuration object which contains the details for the WARP client to conduct the test.
-  /// [description] Additional details about the test.
-  /// [dexTestId] The unique identifier for the test.
-  /// [enabled] Determines whether or not the test is active.
-  /// [filter] Optional.
-  /// [id] The unique identifier for the test.
-  /// [interval] How often the test will run.
-  /// [name] The name of the DEX test. Must be unique.
-  /// [targetPolicies] DEX rules targeted by this test
-  /// [targeted] Optional.
-  /// [testId] The unique identifier for the test.
-  /// [updated] Date the test was last updated, in RFC 3339 format.
-  const GetZeroTrustDexTestResult({
-    this.accountId,
-    this.created,
-    this.data,
-    this.description,
-    this.dexTestId,
-    this.enabled,
-    this.filter,
-    this.id,
-    this.interval,
-    this.name,
-    this.targetPolicies,
-    this.targeted,
-    this.testId,
-    this.updated,
-  });
-
+  final String? updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -78,29 +58,51 @@ class GetZeroTrustDexTestResult {
       'id': ?id,
       'interval': ?interval,
       'name': ?name,
-      'targetPolicies': ?(() { final guardedValue = targetPolicies; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetZeroTrustDexTestTargetPolicy, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'targetPolicies': ?switch (targetPolicies) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetZeroTrustDexTestTargetPolicy,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'targeted': ?targeted,
       'testId': ?testId,
       'updated': ?updated,
     };
   }
 
-  factory GetZeroTrustDexTestResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDexTestResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return GetZeroTrustDexTestData.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dexTestId: (() { final guardedValue = map['dexTestId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetZeroTrustDexTestFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetPolicies: (() { final guardedValue = map['targetPolicies']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetZeroTrustDexTestTargetPolicy>(guardedValue, (value) => GetZeroTrustDexTestTargetPolicy.fromMap((value as Map).cast<String, dynamic>())); })(),
-      targeted: (() { final guardedValue = map['targeted']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      testId: (() { final guardedValue = map['testId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updated: (() { final guardedValue = map['updated']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      data: pulumi.decodeNullableObject(
+        map['data'],
+        GetZeroTrustDexTestData.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      dexTestId: pulumi.decodeOptional(map['dexTestId'], pulumi.decodeString),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetZeroTrustDexTestFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      interval: pulumi.decodeOptional(map['interval'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      targetPolicies: pulumi.decodeOptional(
+        map['targetPolicies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetZeroTrustDexTestTargetPolicy.fromMap,
+        ),
+      ),
+      targeted: pulumi.decodeOptional(map['targeted'], pulumi.decodeBool),
+      testId: pulumi.decodeOptional(map['testId'], pulumi.decodeString),
+      updated: pulumi.decodeOptional(map['updated'], pulumi.decodeString),
     );
   }
 }

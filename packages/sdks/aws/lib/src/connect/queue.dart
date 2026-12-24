@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'queue_args.dart';
 import 'queue_outbound_caller_config.dart';
 import 'queue_state.dart';
@@ -505,28 +506,40 @@ import 'queue_state.dart';
 class Queue extends pulumi.CustomResource {
   /// ARN of the Queue.
   late final pulumi.Output<String> arn;
+
   /// Specifies the description of the Queue.
   late final pulumi.Output<String?> description;
+
   /// Specifies the identifier of the Hours of Operation.
   late final pulumi.Output<String> hoursOfOperationId;
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
   late final pulumi.Output<String> instanceId;
+
   /// Specifies the maximum number of contacts that can be in the queue before it is considered full. Minimum value of 0.
   late final pulumi.Output<int?> maxContacts;
+
   /// Specifies the name of the Queue.
   late final pulumi.Output<String> name;
+
   /// A block that defines the outbound caller ID name, number, and outbound whisper flow. The Outbound Caller Config block is documented below.
   late final pulumi.Output<QueueOutboundCallerConfig?> outboundCallerConfig;
+
   /// The identifier for the Queue.
   late final pulumi.Output<String> queueId;
+
   /// Specifies a list of quick connects IDs that determine the quick connects available to agents who are working the queue.
   late final pulumi.Output<List<String>?> quickConnectIds;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specifies the description of the Queue. Valid values are `ENABLED`, `DISABLED`.
   late final pulumi.Output<String> status;
+
   /// Tags to apply to the Queue. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -534,29 +547,48 @@ class Queue extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Queue]. {@macro pulumi_connect_queue_queue_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Queue(
-    String name, {
-    QueueArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:connect/queue:Queue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Queue(String name, {QueueArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:connect/queue:Queue',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     hoursOfOperationId = registerOutput<String>('hoursOfOperationId');
     instanceId = registerOutput<String>('instanceId');
     maxContacts = registerOutput<int?>('maxContacts');
     this.name = registerOutput<String>('name');
-    outboundCallerConfig = registerOutput<QueueOutboundCallerConfig?>('outboundCallerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueueOutboundCallerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outboundCallerConfig = registerOutput<QueueOutboundCallerConfig?>(
+      'outboundCallerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueueOutboundCallerConfig.fromMap),
+    );
     queueId = registerOutput<String>('queueId');
-    quickConnectIds = registerOutput<List<String>?>('quickConnectIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    quickConnectIds = registerOutput<List<String>?>(
+      'quickConnectIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Queue] resource's state with the given [name] and [id].
@@ -578,24 +610,46 @@ class Queue extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/queue:Queue',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/queue:Queue',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     hoursOfOperationId = registerOutput<String>('hoursOfOperationId');
     instanceId = registerOutput<String>('instanceId');
     maxContacts = registerOutput<int?>('maxContacts');
     this.name = registerOutput<String>('name');
-    outboundCallerConfig = registerOutput<QueueOutboundCallerConfig?>('outboundCallerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueueOutboundCallerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outboundCallerConfig = registerOutput<QueueOutboundCallerConfig?>(
+      'outboundCallerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueueOutboundCallerConfig.fromMap),
+    );
     queueId = registerOutput<String>('queueId');
-    quickConnectIds = registerOutput<List<String>?>('quickConnectIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    quickConnectIds = registerOutput<List<String>?>(
+      'quickConnectIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Queue] resource.
@@ -612,13 +666,35 @@ class Queue extends pulumi.CustomResource {
     hoursOfOperationId = registerOutput<String>('hoursOfOperationId');
     instanceId = registerOutput<String>('instanceId');
     maxContacts = registerOutput<int?>('maxContacts');
-    this.name = registerOutput<String>('name');
-    outboundCallerConfig = registerOutput<QueueOutboundCallerConfig?>('outboundCallerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QueueOutboundCallerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    outboundCallerConfig = registerOutput<QueueOutboundCallerConfig?>(
+      'outboundCallerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, QueueOutboundCallerConfig.fromMap),
+    );
     queueId = registerOutput<String>('queueId');
-    quickConnectIds = registerOutput<List<String>?>('quickConnectIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    quickConnectIds = registerOutput<List<String>?>(
+      'quickConnectIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

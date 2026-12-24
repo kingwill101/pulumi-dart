@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFlexibleServerHighAvailability {
+class const GetFlexibleServerHighAvailability({
   /// The high availability mode of the MySQL Flexible Server.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// The availability zone of the standby Flexible Server.
-  final pulumi.Input<String> standbyAvailabilityZone;
-
-  /// Creates a new [GetFlexibleServerHighAvailability].
-  /// [mode] The high availability mode of the MySQL Flexible Server.
-  /// [standbyAvailabilityZone] The availability zone of the standby Flexible Server.
-  const GetFlexibleServerHighAvailability({
-    required this.mode,
-    required this.standbyAvailabilityZone,
-  });
-
+  required final pulumi.Input<String> standbyAvailabilityZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': mode,
@@ -23,10 +16,13 @@ class GetFlexibleServerHighAvailability {
     };
   }
 
-  factory GetFlexibleServerHighAvailability.fromMap(Map<String, dynamic> map) {
-    return GetFlexibleServerHighAvailability(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      standbyAvailabilityZone: pulumi.Input.fromValue(map['standbyAvailabilityZone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      standbyAvailabilityZone: pulumi.decodeInput(
+        map['standbyAvailabilityZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

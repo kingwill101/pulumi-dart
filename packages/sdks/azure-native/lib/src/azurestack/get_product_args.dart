@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProduct.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_get_product_args_doc}
-class GetProductArgs {
+class const GetProductArgs({
   /// Name of the product.
-  final pulumi.Input<String> productName;
+  required final pulumi.Input<String> productName,
+
   /// Name of the Azure Stack registration.
-  final pulumi.Input<String> registrationName;
+  required final pulumi.Input<String> registrationName,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [GetProductArgs].
-  /// [productName] Name of the product.
-  /// [registrationName] Name of the Azure Stack registration.
-  /// [resourceGroup] Name of the resource group.
-  const GetProductArgs({
-    required this.productName,
-    required this.registrationName,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'productName': productName,
@@ -32,11 +24,17 @@ class GetProductArgs {
     };
   }
 
-  factory GetProductArgs.fromMap(Map<String, dynamic> map) {
-    return GetProductArgs(
-      productName: pulumi.Input.fromValue(map['productName'] as String),
-      registrationName: pulumi.Input.fromValue(map['registrationName'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      productName: pulumi.decodeInput(map['productName'], pulumi.decodeString),
+      registrationName: pulumi.decodeInput(
+        map['registrationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

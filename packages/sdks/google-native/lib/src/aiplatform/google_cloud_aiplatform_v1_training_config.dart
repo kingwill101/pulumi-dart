@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CMLE training config. For every active learning labeling iteration, system will train a machine learning model on CMLE. The trained model will be used by data sampling algorithm to select DataItems.
-class GoogleCloudAiplatformV1TrainingConfig {
+class const GoogleCloudAiplatformV1TrainingConfig({
   /// The timeout hours for the CMLE training job, expressed in milli hours i.e. 1,000 value in this field means 1 hour.
-  final pulumi.Input<String?>? timeoutTrainingMilliHours;
-
-  /// Creates a new [GoogleCloudAiplatformV1TrainingConfig].
-  /// [timeoutTrainingMilliHours] The timeout hours for the CMLE training job, expressed in milli hours i.e. 1,000 value in this field means 1 hour.
-  const GoogleCloudAiplatformV1TrainingConfig({
-    this.timeoutTrainingMilliHours,
-  });
-
+  final pulumi.Input<String?>? timeoutTrainingMilliHours,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'timeoutTrainingMilliHours': ?timeoutTrainingMilliHours,
     };
   }
 
-  factory GoogleCloudAiplatformV1TrainingConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1TrainingConfig(
-      timeoutTrainingMilliHours: (() { final guardedValue = map['timeoutTrainingMilliHours']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      timeoutTrainingMilliHours: pulumi.decodeOptionalInput(
+        map['timeoutTrainingMilliHours'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

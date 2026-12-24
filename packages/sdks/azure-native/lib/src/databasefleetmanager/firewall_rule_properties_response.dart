@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Firewall rule properties.
-class FirewallRulePropertiesResponse {
+class const FirewallRulePropertiesResponse({
   /// End IP address.
-  final pulumi.Input<String?>? endIpAddress;
+  final pulumi.Input<String?>? endIpAddress,
+
   /// Provisioning state.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Start IP address.
-  final pulumi.Input<String?>? startIpAddress;
-
-  /// Creates a new [FirewallRulePropertiesResponse].
-  /// [endIpAddress] End IP address.
-  /// [provisioningState] Provisioning state.
-  /// [startIpAddress] Start IP address.
-  const FirewallRulePropertiesResponse({
-    this.endIpAddress,
-    required this.provisioningState,
-    this.startIpAddress,
-  });
-
+  final pulumi.Input<String?>? startIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endIpAddress': ?endIpAddress,
@@ -29,11 +21,20 @@ class FirewallRulePropertiesResponse {
     };
   }
 
-  factory FirewallRulePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return FirewallRulePropertiesResponse(
-      endIpAddress: (() { final guardedValue = map['endIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      startIpAddress: (() { final guardedValue = map['startIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endIpAddress: pulumi.decodeOptionalInput(
+        map['endIpAddress'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      startIpAddress: pulumi.decodeOptionalInput(
+        map['startIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

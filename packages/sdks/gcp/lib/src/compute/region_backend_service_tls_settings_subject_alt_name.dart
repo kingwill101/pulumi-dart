@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionBackendServiceTlsSettingsSubjectAltName {
+class const RegionBackendServiceTlsSettingsSubjectAltName({
   /// The SAN specified as a DNS Name.
-  final pulumi.Input<String?>? dnsName;
+  final pulumi.Input<String?>? dnsName,
+
   /// The SAN specified as a URI.
-  final pulumi.Input<String?>? uniformResourceIdentifier;
-
-  /// Creates a new [RegionBackendServiceTlsSettingsSubjectAltName].
-  /// [dnsName] The SAN specified as a DNS Name.
-  /// [uniformResourceIdentifier] The SAN specified as a URI.
-  const RegionBackendServiceTlsSettingsSubjectAltName({
-    this.dnsName,
-    this.uniformResourceIdentifier,
-  });
-
+  final pulumi.Input<String?>? uniformResourceIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsName': ?dnsName,
@@ -23,10 +16,13 @@ class RegionBackendServiceTlsSettingsSubjectAltName {
     };
   }
 
-  factory RegionBackendServiceTlsSettingsSubjectAltName.fromMap(Map<String, dynamic> map) {
-    return RegionBackendServiceTlsSettingsSubjectAltName(
-      dnsName: (() { final guardedValue = map['dnsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uniformResourceIdentifier: (() { final guardedValue = map['uniformResourceIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsName: pulumi.decodeOptionalInput(map['dnsName'], pulumi.decodeString),
+      uniformResourceIdentifier: pulumi.decodeOptionalInput(
+        map['uniformResourceIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

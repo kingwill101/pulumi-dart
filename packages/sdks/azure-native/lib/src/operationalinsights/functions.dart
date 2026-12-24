@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_args.dart';
 import 'get_cluster_result.dart';
 import 'get_data_export_args.dart';
@@ -54,11 +55,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets a data export instance.
@@ -85,11 +88,13 @@ pulumi.Output<GetDataExportResult> getDataExportOutput(
   GetDataExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getDataExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getDataExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataExportResult.fromMap);
 }
 
 /// Gets a datasource instance.
@@ -116,11 +121,13 @@ pulumi.Output<GetDataSourceResult> getDataSourceOutput(
   GetDataSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getDataSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getDataSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSourceResult.fromMap);
 }
 
 /// Gets a linked service instance.
@@ -147,11 +154,13 @@ pulumi.Output<GetLinkedServiceResult> getLinkedServiceOutput(
   GetLinkedServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getLinkedService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkedServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getLinkedService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkedServiceResult.fromMap);
 }
 
 /// Gets all linked storage account of a specific data source type associated with the specified workspace.
@@ -178,11 +187,13 @@ pulumi.Output<GetLinkedStorageAccountResult> getLinkedStorageAccountOutput(
   GetLinkedStorageAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getLinkedStorageAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkedStorageAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getLinkedStorageAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkedStorageAccountResult.fromMap);
 }
 
 /// Returns the specified machine group as it existed during the specified time interval.
@@ -207,11 +218,13 @@ pulumi.Output<GetMachineGroupResult> getMachineGroupOutput(
   GetMachineGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getMachineGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getMachineGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineGroupResult.fromMap);
 }
 
 /// Gets a specific Log Analytics Query defined within a Log Analytics QueryPack.
@@ -238,11 +251,13 @@ pulumi.Output<GetQueryResult> getQueryOutput(
   GetQueryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getQuery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getQuery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueryResult.fromMap);
 }
 
 /// Returns a Log Analytics QueryPack.
@@ -269,11 +284,13 @@ pulumi.Output<GetQueryPackResult> getQueryPackOutput(
   GetQueryPackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getQueryPack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueryPackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getQueryPack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueryPackResult.fromMap);
 }
 
 /// Gets the specified saved search for a given workspace.
@@ -300,11 +317,13 @@ pulumi.Output<GetSavedSearchResult> getSavedSearchOutput(
   GetSavedSearchArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getSavedSearch',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSavedSearchResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getSavedSearch',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSavedSearchResult.fromMap);
 }
 
 /// Gets the shared keys for a workspace.
@@ -331,11 +350,13 @@ pulumi.Output<GetSharedKeysResult> getSharedKeysOutput(
   GetSharedKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getSharedKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getSharedKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedKeysResult.fromMap);
 }
 
 /// Gets a storage insight instance.
@@ -362,11 +383,13 @@ pulumi.Output<GetStorageInsightConfigResult> getStorageInsightConfigOutput(
   GetStorageInsightConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getStorageInsightConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageInsightConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getStorageInsightConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageInsightConfigResult.fromMap);
 }
 
 /// Gets Log Analytics workspace Summary rules.
@@ -393,11 +416,13 @@ pulumi.Output<GetSummaryLogResult> getSummaryLogOutput(
   GetSummaryLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getSummaryLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSummaryLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getSummaryLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSummaryLogResult.fromMap);
 }
 
 /// Gets a Log Analytics workspace table.
@@ -424,11 +449,13 @@ pulumi.Output<GetTableResult> getTableOutput(
   GetTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResult.fromMap);
 }
 
 /// Gets a workspace instance.
@@ -455,11 +482,13 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }
 
 /// Gets the shared keys for a workspace.
@@ -484,9 +513,11 @@ pulumi.Output<GetWorkspaceSharedKeysResult> getWorkspaceSharedKeysOutput(
   GetWorkspaceSharedKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationalinsights:getWorkspaceSharedKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceSharedKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationalinsights:getWorkspaceSharedKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceSharedKeysResult.fromMap);
 }

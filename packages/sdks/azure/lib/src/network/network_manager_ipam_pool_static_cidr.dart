@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_ipam_pool_static_cidr_args.dart';
 import 'network_manager_ipam_pool_static_cidr_state.dart';
 
@@ -364,10 +365,13 @@ class NetworkManagerIpamPoolStaticCidr extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Exactly one of `addressPrefixes` or `numberOfIpAddressesToAllocate` must be specified.
   late final pulumi.Output<List<String>?> addressPrefixes;
+
   /// The ID of the Network Manager IP Address Management (IPAM) Pool. Changing this forces a new Network Manager IPAM Pool Static CIDR to be created.
   late final pulumi.Output<String> ipamPoolId;
+
   /// The name which should be used for this Network Manager IPAM Pool Static CIDR. Changing this forces a new Network Manager IPAM Pool Static CIDR to be created.
   late final pulumi.Output<String> name;
+
   /// The number of IP addresses to allocate to the Static CIDR. The value must be a string representing a positive integer which is a positive power of 2, e.g., `"16"`.
   ///
   /// &gt; **Note:** Exactly one of `addressPrefixes` or `numberOfIpAddressesToAllocate` must be specified.
@@ -382,15 +386,23 @@ class NetworkManagerIpamPoolStaticCidr extends pulumi.CustomResource {
     NetworkManagerIpamPoolStaticCidrArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerIpamPoolStaticCidr:NetworkManagerIpamPoolStaticCidr',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkManagerIpamPoolStaticCidr:NetworkManagerIpamPoolStaticCidr',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipamPoolId = registerOutput<String>('ipamPoolId');
     this.name = registerOutput<String>('name');
-    numberOfIpAddressesToAllocate = registerOutput<String?>('numberOfIpAddressesToAllocate');
+    numberOfIpAddressesToAllocate = registerOutput<String?>(
+      'numberOfIpAddressesToAllocate',
+    );
   }
 
   /// Gets an existing [NetworkManagerIpamPoolStaticCidr] resource's state with the given [name] and [id].
@@ -412,15 +424,23 @@ class NetworkManagerIpamPoolStaticCidr extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerIpamPoolStaticCidr:NetworkManagerIpamPoolStaticCidr',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkManagerIpamPoolStaticCidr:NetworkManagerIpamPoolStaticCidr',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipamPoolId = registerOutput<String>('ipamPoolId');
     this.name = registerOutput<String>('name');
-    numberOfIpAddressesToAllocate = registerOutput<String?>('numberOfIpAddressesToAllocate');
+    numberOfIpAddressesToAllocate = registerOutput<String?>(
+      'numberOfIpAddressesToAllocate',
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkManagerIpamPoolStaticCidr] resource.
@@ -432,9 +452,17 @@ class NetworkManagerIpamPoolStaticCidr extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipamPoolId = registerOutput<String>('ipamPoolId');
-    this.name = registerOutput<String>('name');
-    numberOfIpAddressesToAllocate = registerOutput<String?>('numberOfIpAddressesToAllocate');
+    name = registerOutput<String>('name');
+    numberOfIpAddressesToAllocate = registerOutput<String?>(
+      'numberOfIpAddressesToAllocate',
+    );
   }
 }

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User identity details.
-class UserIdentityContract {
+class const UserIdentityContract({
   /// Identifier value within provider.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Identity provider name.
-  final pulumi.Input<String?>? provider;
-
-  /// Creates a new [UserIdentityContract].
-  /// [id] Identifier value within provider.
-  /// [provider] Identity provider name.
-  const UserIdentityContract({
-    this.id,
-    this.provider,
-  });
-
+  final pulumi.Input<String?>? provider,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'provider': ?provider,
-    };
+    return <String, dynamic>{'id': ?id, 'provider': ?provider};
   }
 
-  factory UserIdentityContract.fromMap(Map<String, dynamic> map) {
-    return UserIdentityContract(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provider: (() { final guardedValue = map['provider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      provider: pulumi.decodeOptionalInput(
+        map['provider'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AutoRebuild setting for the derived image
-enum AutoRebuildSetting implements pulumi.PulumiEnum<String> {
+enum AutoRebuildSetting(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   onBaseImageUpdate("OnBaseImageUpdate");
 
-  const AutoRebuildSetting(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutoRebuildSetting fromValue(String value) {
-    for (final item in AutoRebuildSetting.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutoRebuildSetting value: $value');
-  }
+  static AutoRebuildSetting fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "OnBaseImageUpdate" => .onBaseImageUpdate,
+    _ => throw ArgumentError('Unknown AutoRebuildSetting value: $value'),
+  };
 }

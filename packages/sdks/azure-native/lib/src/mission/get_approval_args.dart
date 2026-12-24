@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApproval.
 /// {@endtemplate}
 /// {@macro pulumi_mission_get_approval_args_doc}
-class GetApprovalArgs {
+class const GetApprovalArgs({
   /// The name of the approvals resource.
-  final pulumi.Input<String> approvalName;
+  required final pulumi.Input<String> approvalName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetApprovalArgs].
-  /// [approvalName] The name of the approvals resource.
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetApprovalArgs({
-    required this.approvalName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'approvalName': approvalName,
@@ -27,10 +20,13 @@ class GetApprovalArgs {
     };
   }
 
-  factory GetApprovalArgs.fromMap(Map<String, dynamic> map) {
-    return GetApprovalArgs(
-      approvalName: pulumi.Input.fromValue(map['approvalName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalName: pulumi.decodeInput(
+        map['approvalName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_profile_args.dart';
 import 'frontdoor_profile_identity.dart';
 import 'frontdoor_profile_log_scrubbing_rule.dart';
@@ -320,20 +321,28 @@ import 'frontdoor_profile_state.dart';
 class FrontdoorProfile extends pulumi.CustomResource {
   /// An `identity` block as defined below.
   late final pulumi.Output<FrontdoorProfileIdentity?> identity;
+
   /// One or more `logScrubbingRule` blocks as defined below.
   ///
   /// &gt; **Note:** When no `logScrubbingRule` blocks are defined, log scrubbing will be automatically `disabled`. When one or more `logScrubbingRule` blocks are present, log scrubbing will be `enabled`.
-  late final pulumi.Output<List<FrontdoorProfileLogScrubbingRule>?> logScrubbingRules;
+  late final pulumi.Output<List<FrontdoorProfileLogScrubbingRule>?>
+  logScrubbingRules;
+
   /// Specifies the name of the Front Door Profile. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where this Front Door Profile should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The UUID of this Front Door Profile which will be sent in the HTTP Header as the `X-Azure-FDID` attribute.
   late final pulumi.Output<String> resourceGuid;
+
   /// Specifies the maximum response timeout in seconds. Possible values are between `16` and `240` seconds (inclusive). Defaults to `120` seconds.
   late final pulumi.Output<int?> responseTimeoutSeconds;
+
   /// Specifies the SKU for this Front Door Profile. Possible values include `Standard_AzureFrontDoor` and `Premium_AzureFrontDoor`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> skuName;
+
   /// Specifies a mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -346,19 +355,38 @@ class FrontdoorProfile extends pulumi.CustomResource {
     FrontdoorProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorProfile:FrontdoorProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    identity = registerOutput<FrontdoorProfileIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorProfileIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logScrubbingRules = registerOutput<List<FrontdoorProfileLogScrubbingRule>?>('logScrubbingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorProfileLogScrubbingRule>(guardedValue, (value) => FrontdoorProfileLogScrubbingRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:cdn/frontdoorProfile:FrontdoorProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    identity = registerOutput<FrontdoorProfileIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorProfileIdentity.fromMap),
+    );
+    logScrubbingRules = registerOutput<List<FrontdoorProfileLogScrubbingRule>?>(
+      'logScrubbingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FrontdoorProfileLogScrubbingRule.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     resourceGuid = registerOutput<String>('resourceGuid');
     responseTimeoutSeconds = registerOutput<int?>('responseTimeoutSeconds');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [FrontdoorProfile] resource's state with the given [name] and [id].
@@ -380,19 +408,38 @@ class FrontdoorProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorProfile:FrontdoorProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    identity = registerOutput<FrontdoorProfileIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorProfileIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logScrubbingRules = registerOutput<List<FrontdoorProfileLogScrubbingRule>?>('logScrubbingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorProfileLogScrubbingRule>(guardedValue, (value) => FrontdoorProfileLogScrubbingRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:cdn/frontdoorProfile:FrontdoorProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    identity = registerOutput<FrontdoorProfileIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorProfileIdentity.fromMap),
+    );
+    logScrubbingRules = registerOutput<List<FrontdoorProfileLogScrubbingRule>?>(
+      'logScrubbingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FrontdoorProfileLogScrubbingRule.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     resourceGuid = registerOutput<String>('resourceGuid');
     responseTimeoutSeconds = registerOutput<int?>('responseTimeoutSeconds');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FrontdoorProfile] resource.
@@ -404,13 +451,32 @@ class FrontdoorProfile extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    identity = registerOutput<FrontdoorProfileIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorProfileIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logScrubbingRules = registerOutput<List<FrontdoorProfileLogScrubbingRule>?>('logScrubbingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorProfileLogScrubbingRule>(guardedValue, (value) => FrontdoorProfileLogScrubbingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    identity = registerOutput<FrontdoorProfileIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorProfileIdentity.fromMap),
+    );
+    logScrubbingRules = registerOutput<List<FrontdoorProfileLogScrubbingRule>?>(
+      'logScrubbingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FrontdoorProfileLogScrubbingRule.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     resourceGuid = registerOutput<String>('resourceGuid');
     responseTimeoutSeconds = registerOutput<int?>('responseTimeoutSeconds');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The KPI participant profile metadata.
-class KpiParticipantProfilesMetadataResponse {
+class const KpiParticipantProfilesMetadataResponse({
   /// Name of the type.
-  final pulumi.Input<String> typeName;
-
-  /// Creates a new [KpiParticipantProfilesMetadataResponse].
-  /// [typeName] Name of the type.
-  const KpiParticipantProfilesMetadataResponse({
-    required this.typeName,
-  });
-
+  required final pulumi.Input<String> typeName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'typeName': typeName,
-    };
+    return <String, dynamic>{'typeName': typeName};
   }
 
-  factory KpiParticipantProfilesMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return KpiParticipantProfilesMetadataResponse(
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
     );
   }
 }

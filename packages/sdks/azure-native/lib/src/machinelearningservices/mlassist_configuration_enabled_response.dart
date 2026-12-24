@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Labeling MLAssist configuration definition when MLAssist is enabled
-class MLAssistConfigurationEnabledResponse {
+class const MLAssistConfigurationEnabledResponse({
   /// [Required] AML compute binding used in inferencing.
-  final pulumi.Input<String> inferencingComputeBinding;
+  required final pulumi.Input<String> inferencingComputeBinding,
+
   /// Expected value is 'Enabled'.
-  final pulumi.Input<String> mlAssist;
+  required final pulumi.Input<String> mlAssist,
+
   /// [Required] AML compute binding used in training.
-  final pulumi.Input<String> trainingComputeBinding;
-
-  /// Creates a new [MLAssistConfigurationEnabledResponse].
-  /// [inferencingComputeBinding] [Required] AML compute binding used in inferencing.
-  /// [mlAssist] Expected value is 'Enabled'.
-  /// [trainingComputeBinding] [Required] AML compute binding used in training.
-  const MLAssistConfigurationEnabledResponse({
-    required this.inferencingComputeBinding,
-    required this.mlAssist,
-    required this.trainingComputeBinding,
-  });
-
+  required final pulumi.Input<String> trainingComputeBinding,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inferencingComputeBinding': inferencingComputeBinding,
@@ -29,11 +21,17 @@ class MLAssistConfigurationEnabledResponse {
     };
   }
 
-  factory MLAssistConfigurationEnabledResponse.fromMap(Map<String, dynamic> map) {
-    return MLAssistConfigurationEnabledResponse(
-      inferencingComputeBinding: pulumi.Input.fromValue(map['inferencingComputeBinding'] as String),
-      mlAssist: pulumi.Input.fromValue(map['mlAssist'] as String),
-      trainingComputeBinding: pulumi.Input.fromValue(map['trainingComputeBinding'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inferencingComputeBinding: pulumi.decodeInput(
+        map['inferencingComputeBinding'],
+        pulumi.decodeString,
+      ),
+      mlAssist: pulumi.decodeInput(map['mlAssist'], pulumi.decodeString),
+      trainingComputeBinding: pulumi.decodeInput(
+        map['trainingComputeBinding'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

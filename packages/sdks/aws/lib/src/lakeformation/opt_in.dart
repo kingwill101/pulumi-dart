@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'opt_in_args.dart';
 import 'opt_in_condition.dart';
 import 'opt_in_principal.dart';
@@ -185,14 +186,19 @@ import 'opt_in_state.dart';
 class OptIn extends pulumi.CustomResource {
   /// Lake Formation condition, which applies to permissions and opt-ins that contain an expression. See `condition` Block for more details.
   late final pulumi.Output<List<OptInCondition>?> conditions;
+
   /// Last modified date and time of the record.
   late final pulumi.Output<String> lastModified;
+
   /// User who updated the record.
   late final pulumi.Output<String> lastUpdatedBy;
+
   /// Lake Formation principal. Supported principals are IAM users or IAM roles. See `principal` Block for more details.
   late final pulumi.Output<List<OptInPrincipal>> principals;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Structure for the resource. See `resourceData` Block for more details.
   late final pulumi.Output<List<OptInResourceData>?> resourceDatas;
 
@@ -200,22 +206,37 @@ class OptIn extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [OptIn]. {@macro pulumi_lakeformation_opt_in_opt_in_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  OptIn(
-    String name, {
-    OptInArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:lakeformation/optIn:OptIn',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    conditions = registerOutput<List<OptInCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInCondition>(guardedValue, (value) => OptInCondition.fromMap((value as Map).cast<String, dynamic>())); });
+  OptIn(String name, {OptInArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:lakeformation/optIn:OptIn',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    conditions = registerOutput<List<OptInCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInCondition.fromMap),
+      ),
+    );
     lastModified = registerOutput<String>('lastModified');
     lastUpdatedBy = registerOutput<String>('lastUpdatedBy');
-    principals = registerOutput<List<OptInPrincipal>>('principals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInPrincipal>(guardedValue, (value) => OptInPrincipal.fromMap((value as Map).cast<String, dynamic>())); });
+    principals = registerOutput<List<OptInPrincipal>>(
+      'principals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInPrincipal.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    resourceDatas = registerOutput<List<OptInResourceData>?>('resourceDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInResourceData>(guardedValue, (value) => OptInResourceData.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceDatas = registerOutput<List<OptInResourceData>?>(
+      'resourceDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInResourceData.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [OptIn] resource's state with the given [name] and [id].
@@ -237,17 +258,35 @@ class OptIn extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/optIn:OptIn',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    conditions = registerOutput<List<OptInCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInCondition>(guardedValue, (value) => OptInCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:lakeformation/optIn:OptIn',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    conditions = registerOutput<List<OptInCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInCondition.fromMap),
+      ),
+    );
     lastModified = registerOutput<String>('lastModified');
     lastUpdatedBy = registerOutput<String>('lastUpdatedBy');
-    principals = registerOutput<List<OptInPrincipal>>('principals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInPrincipal>(guardedValue, (value) => OptInPrincipal.fromMap((value as Map).cast<String, dynamic>())); });
+    principals = registerOutput<List<OptInPrincipal>>(
+      'principals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInPrincipal.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    resourceDatas = registerOutput<List<OptInResourceData>?>('resourceDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInResourceData>(guardedValue, (value) => OptInResourceData.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceDatas = registerOutput<List<OptInResourceData>?>(
+      'resourceDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInResourceData.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OptIn] resource.
@@ -259,11 +298,29 @@ class OptIn extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    conditions = registerOutput<List<OptInCondition>?>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInCondition>(guardedValue, (value) => OptInCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<OptInCondition>?>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInCondition.fromMap),
+      ),
+    );
     lastModified = registerOutput<String>('lastModified');
     lastUpdatedBy = registerOutput<String>('lastUpdatedBy');
-    principals = registerOutput<List<OptInPrincipal>>('principals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInPrincipal>(guardedValue, (value) => OptInPrincipal.fromMap((value as Map).cast<String, dynamic>())); });
+    principals = registerOutput<List<OptInPrincipal>>(
+      'principals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInPrincipal.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
-    resourceDatas = registerOutput<List<OptInResourceData>?>('resourceDatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OptInResourceData>(guardedValue, (value) => OptInResourceData.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceDatas = registerOutput<List<OptInResourceData>?>(
+      'resourceDatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OptInResourceData.fromMap),
+      ),
+    );
   }
 }

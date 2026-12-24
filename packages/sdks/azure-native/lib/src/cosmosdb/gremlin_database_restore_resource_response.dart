@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specific Gremlin Databases to restore.
-class GremlinDatabaseRestoreResourceResponse {
+class const GremlinDatabaseRestoreResourceResponse({
   /// The name of the gremlin database available for restore.
-  final pulumi.Input<String?>? databaseName;
+  final pulumi.Input<String?>? databaseName,
+
   /// The names of the graphs available for restore.
-  final pulumi.Input<List<String>?>? graphNames;
-
-  /// Creates a new [GremlinDatabaseRestoreResourceResponse].
-  /// [databaseName] The name of the gremlin database available for restore.
-  /// [graphNames] The names of the graphs available for restore.
-  const GremlinDatabaseRestoreResourceResponse({
-    this.databaseName,
-    this.graphNames,
-  });
-
+  final pulumi.Input<List<String>?>? graphNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': ?databaseName,
@@ -24,10 +17,16 @@ class GremlinDatabaseRestoreResourceResponse {
     };
   }
 
-  factory GremlinDatabaseRestoreResourceResponse.fromMap(Map<String, dynamic> map) {
-    return GremlinDatabaseRestoreResourceResponse(
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      graphNames: (() { final guardedValue = map['graphNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      graphNames: pulumi.decodeOptionalInput(
+        map['graphNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

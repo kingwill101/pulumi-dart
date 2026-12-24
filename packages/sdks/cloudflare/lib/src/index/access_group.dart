@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_group_args.dart';
 import 'access_group_exclude.dart';
 import 'access_group_include.dart';
@@ -230,16 +231,22 @@ import 'access_group_state.dart';
 class AccessGroup extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules.
   late final pulumi.Output<List<AccessGroupExclude>?> excludes;
+
   /// Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
   late final pulumi.Output<List<AccessGroupInclude>> includes;
+
   /// Whether this is the default group
   late final pulumi.Output<bool?> isDefault;
+
   /// The name of the Access group.
   late final pulumi.Output<String> name;
+
   /// Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules.
   late final pulumi.Output<List<AccessGroupRequire>?> requires;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -252,17 +259,35 @@ class AccessGroup extends pulumi.CustomResource {
     AccessGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessGroup:AccessGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessGroup:AccessGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    excludes = registerOutput<List<AccessGroupExclude>?>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupExclude>(guardedValue, (value) => AccessGroupExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<AccessGroupInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupInclude>(guardedValue, (value) => AccessGroupInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<AccessGroupExclude>?>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<AccessGroupInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupInclude.fromMap),
+      ),
+    );
     isDefault = registerOutput<bool?>('isDefault');
     this.name = registerOutput<String>('name');
-    requires = registerOutput<List<AccessGroupRequire>?>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupRequire>(guardedValue, (value) => AccessGroupRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    requires = registerOutput<List<AccessGroupRequire>?>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupRequire.fromMap),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -285,17 +310,35 @@ class AccessGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessGroup:AccessGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessGroup:AccessGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    excludes = registerOutput<List<AccessGroupExclude>?>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupExclude>(guardedValue, (value) => AccessGroupExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<AccessGroupInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupInclude>(guardedValue, (value) => AccessGroupInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<AccessGroupExclude>?>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<AccessGroupInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupInclude.fromMap),
+      ),
+    );
     isDefault = registerOutput<bool?>('isDefault');
     this.name = registerOutput<String>('name');
-    requires = registerOutput<List<AccessGroupRequire>?>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupRequire>(guardedValue, (value) => AccessGroupRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    requires = registerOutput<List<AccessGroupRequire>?>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupRequire.fromMap),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -309,11 +352,29 @@ class AccessGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
-    excludes = registerOutput<List<AccessGroupExclude>?>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupExclude>(guardedValue, (value) => AccessGroupExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<AccessGroupInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupInclude>(guardedValue, (value) => AccessGroupInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<AccessGroupExclude>?>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<AccessGroupInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupInclude.fromMap),
+      ),
+    );
     isDefault = registerOutput<bool?>('isDefault');
-    this.name = registerOutput<String>('name');
-    requires = registerOutput<List<AccessGroupRequire>?>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessGroupRequire>(guardedValue, (value) => AccessGroupRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    requires = registerOutput<List<AccessGroupRequire>?>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessGroupRequire.fromMap),
+      ),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 }

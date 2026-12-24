@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'logging_args.dart';
 import 'logging_state.dart';
 
@@ -280,16 +281,21 @@ import 'logging_state.dart';
 class Logging extends pulumi.CustomResource {
   /// Name of an existing S3 bucket where the log files are to be stored. Required when `logDestinationType` is `s3`. Must be in the same region as the cluster and the cluster must have read bucket and put object permissions. For more information on the permissions required for the bucket, please read the AWS [documentation](http://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html#db-auditing-enable-logging)
   late final pulumi.Output<String?> bucketName;
+
   /// Identifier of the source cluster.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> clusterIdentifier;
+
   /// Log destination type. Valid values are `s3` and `cloudwatch`.
   late final pulumi.Output<String?> logDestinationType;
+
   /// Collection of exported log types. Required when `logDestinationType` is `cloudwatch`. Valid values are `connectionlog`, `useractivitylog`, and `userlog`.
   late final pulumi.Output<List<String>?> logExports;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Prefix applied to the log file names.
   late final pulumi.Output<String?> s3KeyPrefix;
 
@@ -302,15 +308,21 @@ class Logging extends pulumi.CustomResource {
     LoggingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/logging:Logging',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/logging:Logging',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucketName = registerOutput<String?>('bucketName');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     logDestinationType = registerOutput<String?>('logDestinationType');
-    logExports = registerOutput<List<String>?>('logExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logExports = registerOutput<List<String>?>(
+      'logExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     s3KeyPrefix = registerOutput<String?>('s3KeyPrefix');
   }
@@ -334,15 +346,21 @@ class Logging extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/logging:Logging',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/logging:Logging',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucketName = registerOutput<String?>('bucketName');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     logDestinationType = registerOutput<String?>('logDestinationType');
-    logExports = registerOutput<List<String>?>('logExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logExports = registerOutput<List<String>?>(
+      'logExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     s3KeyPrefix = registerOutput<String?>('s3KeyPrefix');
   }
@@ -359,7 +377,13 @@ class Logging extends pulumi.CustomResource {
     bucketName = registerOutput<String?>('bucketName');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     logDestinationType = registerOutput<String?>('logDestinationType');
-    logExports = registerOutput<List<String>?>('logExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logExports = registerOutput<List<String>?>(
+      'logExports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     s3KeyPrefix = registerOutput<String?>('s3KeyPrefix');
   }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTaxonomyIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_datacatalog_v1beta1_get_taxonomy_iam_policy_datacatalog_v1beta1_args_doc}
-class GetTaxonomyIamPolicyDatacatalogV1beta1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> taxonomyId;
-
-  /// Creates a new [GetTaxonomyIamPolicyDatacatalogV1beta1Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [taxonomyId] Required.
-  const GetTaxonomyIamPolicyDatacatalogV1beta1Args({
-    required this.location,
-    this.project,
-    required this.taxonomyId,
-  });
-
+class const GetTaxonomyIamPolicyDatacatalogV1beta1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> taxonomyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetTaxonomyIamPolicyDatacatalogV1beta1Args {
     };
   }
 
-  factory GetTaxonomyIamPolicyDatacatalogV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetTaxonomyIamPolicyDatacatalogV1beta1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taxonomyId: pulumi.Input.fromValue(map['taxonomyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      taxonomyId: pulumi.decodeInput(map['taxonomyId'], pulumi.decodeString),
     );
   }
 }

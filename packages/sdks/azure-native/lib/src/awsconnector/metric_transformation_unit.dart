@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The unit to assign to the metric. If you omit this, the unit is set as ``None``.
-enum MetricTransformationUnit implements pulumi.PulumiEnum<String> {
+enum MetricTransformationUnit(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   bits("Bits"),
   bitsSecond("Bits/Second"),
   bytes("Bytes"),
@@ -30,16 +31,34 @@ enum MetricTransformationUnit implements pulumi.PulumiEnum<String> {
   terabytes("Terabytes"),
   terabytesSecond("Terabytes/Second");
 
-  const MetricTransformationUnit(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MetricTransformationUnit fromValue(String value) {
-    for (final item in MetricTransformationUnit.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MetricTransformationUnit value: $value');
-  }
+  static MetricTransformationUnit fromValue(String value) => switch (value) {
+    "Bits" => .bits,
+    "Bits/Second" => .bitsSecond,
+    "Bytes" => .bytes,
+    "Bytes/Second" => .bytesSecond,
+    "Count" => .count,
+    "Count/Second" => .countSecond,
+    "Gigabits" => .gigabits,
+    "Gigabits/Second" => .gigabitsSecond,
+    "Gigabytes" => .gigabytes,
+    "Gigabytes/Second" => .gigabytesSecond,
+    "Kilobits" => .kilobits,
+    "Kilobits/Second" => .kilobitsSecond,
+    "Kilobytes" => .kilobytes,
+    "Kilobytes/Second" => .kilobytesSecond,
+    "Megabits" => .megabits,
+    "Megabits/Second" => .megabitsSecond,
+    "Megabytes" => .megabytes,
+    "Megabytes/Second" => .megabytesSecond,
+    "Microseconds" => .microseconds,
+    "Milliseconds" => .milliseconds,
+    "None" => .none,
+    "Percent" => .percent,
+    "Seconds" => .seconds,
+    "Terabits" => .terabits,
+    "Terabits/Second" => .terabitsSecond,
+    "Terabytes" => .terabytes,
+    "Terabytes/Second" => .terabytesSecond,
+    _ => throw ArgumentError('Unknown MetricTransformationUnit value: $value'),
+  };
 }

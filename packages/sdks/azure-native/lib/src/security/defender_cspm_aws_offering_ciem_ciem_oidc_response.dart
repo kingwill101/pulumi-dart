@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AWS Defender CSPM Permissions Management OIDC (open id connect) connection configurations
-class DefenderCspmAwsOfferingCiemCiemOidcResponse {
+class const DefenderCspmAwsOfferingCiemCiemOidcResponse({
   /// the azure active directory app name used of authenticating against AWS
-  final pulumi.Input<String?>? azureActiveDirectoryAppName;
+  final pulumi.Input<String?>? azureActiveDirectoryAppName,
+
   /// The cloud role ARN in AWS for Permissions Management used for oidc connection
-  final pulumi.Input<String?>? cloudRoleArn;
-
-  /// Creates a new [DefenderCspmAwsOfferingCiemCiemOidcResponse].
-  /// [azureActiveDirectoryAppName] the azure active directory app name used of authenticating against AWS
-  /// [cloudRoleArn] The cloud role ARN in AWS for Permissions Management used for oidc connection
-  const DefenderCspmAwsOfferingCiemCiemOidcResponse({
-    this.azureActiveDirectoryAppName,
-    this.cloudRoleArn,
-  });
-
+  final pulumi.Input<String?>? cloudRoleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureActiveDirectoryAppName': ?azureActiveDirectoryAppName,
@@ -24,10 +17,16 @@ class DefenderCspmAwsOfferingCiemCiemOidcResponse {
     };
   }
 
-  factory DefenderCspmAwsOfferingCiemCiemOidcResponse.fromMap(Map<String, dynamic> map) {
-    return DefenderCspmAwsOfferingCiemCiemOidcResponse(
-      azureActiveDirectoryAppName: (() { final guardedValue = map['azureActiveDirectoryAppName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureActiveDirectoryAppName: pulumi.decodeOptionalInput(
+        map['azureActiveDirectoryAppName'],
+        pulumi.decodeString,
+      ),
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

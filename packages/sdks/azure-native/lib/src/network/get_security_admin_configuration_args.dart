@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityAdminConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_security_admin_configuration_args_doc}
-class GetSecurityAdminConfigurationArgs {
+class const GetSecurityAdminConfigurationArgs({
   /// The name of the network manager Security Configuration.
-  final pulumi.Input<String> configurationName;
+  required final pulumi.Input<String> configurationName,
+
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSecurityAdminConfigurationArgs].
-  /// [configurationName] The name of the network manager Security Configuration.
-  /// [networkManagerName] The name of the network manager.
-  /// [resourceGroupName] The name of the resource group.
-  const GetSecurityAdminConfigurationArgs({
-    required this.configurationName,
-    required this.networkManagerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationName': configurationName,
@@ -32,11 +24,20 @@ class GetSecurityAdminConfigurationArgs {
     };
   }
 
-  factory GetSecurityAdminConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityAdminConfigurationArgs(
-      configurationName: pulumi.Input.fromValue(map['configurationName'] as String),
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationName: pulumi.decodeInput(
+        map['configurationName'],
+        pulumi.decodeString,
+      ),
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

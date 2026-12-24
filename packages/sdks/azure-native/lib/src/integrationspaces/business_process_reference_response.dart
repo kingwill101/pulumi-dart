@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The business process reference.
-class BusinessProcessReferenceResponse {
+class const BusinessProcessReferenceResponse({
   /// The business process name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The business process version.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [BusinessProcessReferenceResponse].
-  /// [name] The business process name.
-  /// [version] The business process version.
-  const BusinessProcessReferenceResponse({
-    this.name,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'version': ?version,
-    };
+    return <String, dynamic>{'name': ?name, 'version': ?version};
   }
 
-  factory BusinessProcessReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return BusinessProcessReferenceResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

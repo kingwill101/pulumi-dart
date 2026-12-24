@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aml_filesystem_identity_type.dart';
 
 /// Managed Identity properties.
-class AmlFilesystemIdentity {
+class const AmlFilesystemIdentity({
   /// The type of identity used for the resource.
-  final pulumi.Input<AmlFilesystemIdentityType?>? type;
+  final pulumi.Input<AmlFilesystemIdentityType?>? type,
+
   /// A dictionary where each key is a user assigned identity resource ID, and each key's value is an empty dictionary.
-  final pulumi.Input<List<String>?>? userAssignedIdentities;
-
-  /// Creates a new [AmlFilesystemIdentity].
-  /// [type] The type of identity used for the resource.
-  /// [userAssignedIdentities] A dictionary where each key is a user assigned identity resource ID, and each key's value is an empty dictionary.
-  const AmlFilesystemIdentity({
-    this.type,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<List<String>?>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'type': ?pulumi.Input.mapOptionalInputValue<AmlFilesystemIdentityType, String>(type, (value) => value.wireValue),
+      'type':
+          ?pulumi.Input.mapOptionalInputValue<
+            AmlFilesystemIdentityType,
+            String
+          >(type, (value) => value.wireValue),
       'userAssignedIdentities': ?userAssignedIdentities,
     };
   }
 
-  factory AmlFilesystemIdentity.fromMap(Map<String, dynamic> map) {
-    return AmlFilesystemIdentity(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AmlFilesystemIdentityType.fromValue(guardedValue as String)); })(),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeEnumOptionalInput(
+        map['type'],
+        AmlFilesystemIdentityType.fromValue,
+      ),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

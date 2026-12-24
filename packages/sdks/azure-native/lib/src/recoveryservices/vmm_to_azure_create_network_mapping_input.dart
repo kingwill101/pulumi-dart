@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Create network mappings input properties/behavior specific to Vmm to Azure Network mapping.
-class VmmToAzureCreateNetworkMappingInput {
+class const VmmToAzureCreateNetworkMappingInput({
   /// The instance type.
   /// Expected value is 'VmmToAzure'.
-  final pulumi.Input<String> instanceType;
-
-  /// Creates a new [VmmToAzureCreateNetworkMappingInput].
-  /// [instanceType] The instance type.
-  const VmmToAzureCreateNetworkMappingInput({
-    required this.instanceType,
-  });
-
+  required final pulumi.Input<String> instanceType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceType': instanceType,
-    };
+    return <String, dynamic>{'instanceType': instanceType};
   }
 
-  factory VmmToAzureCreateNetworkMappingInput.fromMap(Map<String, dynamic> map) {
-    return VmmToAzureCreateNetworkMappingInput(
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

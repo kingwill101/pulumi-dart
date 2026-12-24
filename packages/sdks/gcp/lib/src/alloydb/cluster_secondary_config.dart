@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterSecondaryConfig {
+class const ClusterSecondaryConfig({
   /// Name of the primary cluster must be in the format
   /// 'projects/{project}/locations/{location}/clusters/{cluster_id}'
-  final pulumi.Input<String> primaryClusterName;
-
-  /// Creates a new [ClusterSecondaryConfig].
-  /// [primaryClusterName] Name of the primary cluster must be in the format
-  const ClusterSecondaryConfig({
-    required this.primaryClusterName,
-  });
-
+  required final pulumi.Input<String> primaryClusterName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'primaryClusterName': primaryClusterName,
-    };
+    return <String, dynamic>{'primaryClusterName': primaryClusterName};
   }
 
-  factory ClusterSecondaryConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterSecondaryConfig(
-      primaryClusterName: pulumi.Input.fromValue(map['primaryClusterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryClusterName: pulumi.decodeInput(
+        map['primaryClusterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

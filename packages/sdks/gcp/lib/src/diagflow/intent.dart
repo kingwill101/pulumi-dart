@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'intent_args.dart';
 import 'intent_followup_intent_info.dart';
 import 'intent_state.dart';
@@ -668,10 +669,12 @@ class Intent extends pulumi.CustomResource {
   /// The name of the action associated with the intent.
   /// Note: The action name must not contain whitespaces.
   late final pulumi.Output<String> action;
+
   /// The list of platforms for which the first responses will be copied from the messages in PLATFORM_UNSPECIFIED
   /// (i.e. default platform).
   /// Each value may be one of: `FACEBOOK`, `SLACK`, `TELEGRAM`, `KIK`, `SKYPE`, `LINE`, `VIBER`, `ACTIONS_ON_GOOGLE`, `GOOGLE_HANGOUTS`.
   late final pulumi.Output<List<String>?> defaultResponsePlatforms;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -679,45 +682,58 @@ class Intent extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of this intent to be displayed on the console.
   late final pulumi.Output<String> displayName;
+
   /// The collection of event names that trigger the intent. If the collection of input contexts is not empty, all of
   /// the contexts must be present in the active user session for an event to trigger this intent. See the
   /// [events reference](https://cloud.google.com/dialogflow/docs/events-overview) for more details.
   late final pulumi.Output<List<String>?> events;
+
   /// Information about all followup intents that have this intent as a direct or indirect parent. We populate this field
   /// only in the output.
   /// Structure is documented below.
   late final pulumi.Output<List<IntentFollowupIntentInfo>> followupIntentInfos;
+
   /// The list of context names required for this intent to be triggered.
   /// Format: projects/&lt;Project ID&gt;/agent/sessions/-/contexts/&lt;Context ID&gt;.
   late final pulumi.Output<List<String>?> inputContextNames;
+
   /// Indicates whether this is a fallback intent.
   late final pulumi.Output<bool> isFallback;
+
   /// Indicates whether Machine Learning is disabled for the intent.
   /// Note: If mlDisabled setting is set to true, then this intent is not taken into account during inference in ML
   /// ONLY match mode. Also, auto-markup in the UI is turned off.
   late final pulumi.Output<bool> mlDisabled;
+
   /// The unique identifier of this intent.
   /// Format: projects/&lt;Project ID&gt;/agent/intents/&lt;Intent ID&gt;.
   late final pulumi.Output<String> name;
+
   /// The unique identifier of the parent intent in the chain of followup intents.
   /// Format: projects/&lt;Project ID&gt;/agent/intents/&lt;Intent ID&gt;.
   late final pulumi.Output<String> parentFollowupIntentName;
+
   /// The priority of this intent. Higher numbers represent higher priorities.
   /// - If the supplied value is unspecified or 0, the service translates the value to 500,000, which corresponds
   /// to the Normal priority in the console.
   /// - If the supplied value is negative, the intent is ignored in runtime detect intent requests.
   late final pulumi.Output<int> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Indicates whether to delete all contexts in the current session when this intent is matched.
   late final pulumi.Output<bool> resetContexts;
+
   /// The unique identifier of the root intent in the chain of followup intents. It identifies the correct followup
   /// intents chain for this intent.
   /// Format: projects/&lt;Project ID&gt;/agent/intents/&lt;Intent ID&gt;.
   late final pulumi.Output<String> rootFollowupIntentName;
+
   /// Indicates whether webhooks are enabled for the intent.
   /// * WEBHOOK_STATE_ENABLED: Webhook is enabled in the agent and in the intent.
   /// * WEBHOOK_STATE_ENABLED_FOR_SLOT_FILLING: Webhook is enabled in the agent and in the intent. Also, each slot
@@ -729,27 +745,51 @@ class Intent extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Intent]. {@macro pulumi_diagflow_intent_intent_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Intent(
-    String name, {
-    IntentArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:diagflow/intent:Intent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Intent(String name, {IntentArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:diagflow/intent:Intent',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     action = registerOutput<String>('action');
-    defaultResponsePlatforms = registerOutput<List<String>?>('defaultResponsePlatforms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    defaultResponsePlatforms = registerOutput<List<String>?>(
+      'defaultResponsePlatforms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    events = registerOutput<List<String>?>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    followupIntentInfos = registerOutput<List<IntentFollowupIntentInfo>>('followupIntentInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IntentFollowupIntentInfo>(guardedValue, (value) => IntentFollowupIntentInfo.fromMap((value as Map).cast<String, dynamic>())); });
-    inputContextNames = registerOutput<List<String>?>('inputContextNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>?>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    followupIntentInfos = registerOutput<List<IntentFollowupIntentInfo>>(
+      'followupIntentInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IntentFollowupIntentInfo.fromMap),
+      ),
+    );
+    inputContextNames = registerOutput<List<String>?>(
+      'inputContextNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     isFallback = registerOutput<bool>('isFallback');
     mlDisabled = registerOutput<bool>('mlDisabled');
     this.name = registerOutput<String>('name');
-    parentFollowupIntentName = registerOutput<String>('parentFollowupIntentName');
+    parentFollowupIntentName = registerOutput<String>(
+      'parentFollowupIntentName',
+    );
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     resetContexts = registerOutput<bool>('resetContexts');
@@ -776,22 +816,49 @@ class Intent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/intent:Intent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/intent:Intent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
-    defaultResponsePlatforms = registerOutput<List<String>?>('defaultResponsePlatforms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    defaultResponsePlatforms = registerOutput<List<String>?>(
+      'defaultResponsePlatforms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    events = registerOutput<List<String>?>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    followupIntentInfos = registerOutput<List<IntentFollowupIntentInfo>>('followupIntentInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IntentFollowupIntentInfo>(guardedValue, (value) => IntentFollowupIntentInfo.fromMap((value as Map).cast<String, dynamic>())); });
-    inputContextNames = registerOutput<List<String>?>('inputContextNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>?>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    followupIntentInfos = registerOutput<List<IntentFollowupIntentInfo>>(
+      'followupIntentInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IntentFollowupIntentInfo.fromMap),
+      ),
+    );
+    inputContextNames = registerOutput<List<String>?>(
+      'inputContextNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     isFallback = registerOutput<bool>('isFallback');
     mlDisabled = registerOutput<bool>('mlDisabled');
     this.name = registerOutput<String>('name');
-    parentFollowupIntentName = registerOutput<String>('parentFollowupIntentName');
+    parentFollowupIntentName = registerOutput<String>(
+      'parentFollowupIntentName',
+    );
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     resetContexts = registerOutput<bool>('resetContexts');
@@ -809,16 +876,43 @@ class Intent extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     action = registerOutput<String>('action');
-    defaultResponsePlatforms = registerOutput<List<String>?>('defaultResponsePlatforms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    defaultResponsePlatforms = registerOutput<List<String>?>(
+      'defaultResponsePlatforms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    events = registerOutput<List<String>?>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    followupIntentInfos = registerOutput<List<IntentFollowupIntentInfo>>('followupIntentInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IntentFollowupIntentInfo>(guardedValue, (value) => IntentFollowupIntentInfo.fromMap((value as Map).cast<String, dynamic>())); });
-    inputContextNames = registerOutput<List<String>?>('inputContextNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>?>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    followupIntentInfos = registerOutput<List<IntentFollowupIntentInfo>>(
+      'followupIntentInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IntentFollowupIntentInfo.fromMap),
+      ),
+    );
+    inputContextNames = registerOutput<List<String>?>(
+      'inputContextNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     isFallback = registerOutput<bool>('isFallback');
     mlDisabled = registerOutput<bool>('mlDisabled');
-    this.name = registerOutput<String>('name');
-    parentFollowupIntentName = registerOutput<String>('parentFollowupIntentName');
+    name = registerOutput<String>('name');
+    parentFollowupIntentName = registerOutput<String>(
+      'parentFollowupIntentName',
+    );
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     resetContexts = registerOutput<bool>('resetContexts');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_region_args.dart';
 import 'service_region_state.dart';
 import 'service_region_vpc_settings.dart';
@@ -659,16 +660,22 @@ import 'service_region_vpc_settings.dart';
 class ServiceRegion extends pulumi.CustomResource {
   /// The number of domain controllers desired in the replicated directory. Minimum value of `2`.
   late final pulumi.Output<int> desiredNumberOfDomainControllers;
+
   /// The identifier of the directory to which you want to add Region replication.
   late final pulumi.Output<String> directoryId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The name of the Region where you want to add domain controllers for replication.
   late final pulumi.Output<String> regionName;
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// VPC information in the replicated Region. Detailed below.
   late final pulumi.Output<ServiceRegionVpcSettings> vpcSettings;
 
@@ -681,18 +688,36 @@ class ServiceRegion extends pulumi.CustomResource {
     ServiceRegionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/serviceRegion:ServiceRegion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    desiredNumberOfDomainControllers = registerOutput<int>('desiredNumberOfDomainControllers');
+         'aws:directoryservice/serviceRegion:ServiceRegion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    desiredNumberOfDomainControllers = registerOutput<int>(
+      'desiredNumberOfDomainControllers',
+    );
     directoryId = registerOutput<String>('directoryId');
     region = registerOutput<String>('region');
     regionName = registerOutput<String>('regionName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSettings = registerOutput<ServiceRegionVpcSettings>('vpcSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceRegionVpcSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSettings = registerOutput<ServiceRegionVpcSettings>(
+      'vpcSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceRegionVpcSettings.fromMap),
+    );
   }
 
   /// Gets an existing [ServiceRegion] resource's state with the given [name] and [id].
@@ -714,18 +739,36 @@ class ServiceRegion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/serviceRegion:ServiceRegion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    desiredNumberOfDomainControllers = registerOutput<int>('desiredNumberOfDomainControllers');
+         'aws:directoryservice/serviceRegion:ServiceRegion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    desiredNumberOfDomainControllers = registerOutput<int>(
+      'desiredNumberOfDomainControllers',
+    );
     directoryId = registerOutput<String>('directoryId');
     region = registerOutput<String>('region');
     regionName = registerOutput<String>('regionName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSettings = registerOutput<ServiceRegionVpcSettings>('vpcSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceRegionVpcSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSettings = registerOutput<ServiceRegionVpcSettings>(
+      'vpcSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceRegionVpcSettings.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ServiceRegion] resource.
@@ -737,12 +780,30 @@ class ServiceRegion extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    desiredNumberOfDomainControllers = registerOutput<int>('desiredNumberOfDomainControllers');
+    desiredNumberOfDomainControllers = registerOutput<int>(
+      'desiredNumberOfDomainControllers',
+    );
     directoryId = registerOutput<String>('directoryId');
     region = registerOutput<String>('region');
     regionName = registerOutput<String>('regionName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSettings = registerOutput<ServiceRegionVpcSettings>('vpcSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceRegionVpcSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSettings = registerOutput<ServiceRegionVpcSettings>(
+      'vpcSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceRegionVpcSettings.fromMap),
+    );
   }
 }

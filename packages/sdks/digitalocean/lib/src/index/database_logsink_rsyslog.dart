@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_logsink_rsyslog_args.dart';
 import 'database_logsink_rsyslog_state.dart';
 
@@ -1001,31 +1002,44 @@ import 'database_logsink_rsyslog_state.dart';
 class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
   /// CA certificate for TLS verification in PEM format. Can be specified using `file()` function.
   late final pulumi.Output<String?> caCert;
+
   /// Client certificate for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`.
   late final pulumi.Output<String?> clientCert;
+
   /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
   late final pulumi.Output<String?> clientKey;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
   late final pulumi.Output<String?> clientKeyWo;
+
   /// An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
   late final pulumi.Output<int?> clientKeyWoVersion;
+
   /// UUID of the source database cluster that will forward logs.
   late final pulumi.Output<String> clusterId;
+
   /// Log format to use. Must be one of `rfc5424` (default), `rfc3164`, or `custom`.
   late final pulumi.Output<String?> format;
+
   /// Custom logline template. **Required** when `format` is set to `custom`. Supports rsyslog-style templating with the following tokens: `%HOSTNAME%`, `%app-name%`, `%msg%`, `%msgid%`, `%pri%`, `%procid%`, `%structured-data%`, `%timestamp%`, and `%timestamp:::date-rfc3339%`.
   late final pulumi.Output<String?> logline;
+
   /// The unique identifier for the logsink as returned by the DigitalOcean API.
   late final pulumi.Output<String> logsinkId;
+
   /// Display name for the logsink. **Note**: This is immutable; changing it will force recreation of the resource.
   late final pulumi.Output<String> name;
+
   /// Port number for the rsyslog server. Must be between 1 and 65535.
   late final pulumi.Output<int> port;
+
   /// Hostname or IP address of the rsyslog server.
   late final pulumi.Output<String> server;
+
   /// Content of the structured data block for RFC5424 messages.
   late final pulumi.Output<String?> structuredData;
+
   /// Enable TLS encryption for the rsyslog connection. Defaults to `false`. **Note**: It is highly recommended to enable TLS as log messages may contain sensitive information.
   late final pulumi.Output<bool?> tls;
 
@@ -1038,12 +1052,12 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
     DatabaseLogsinkRsyslogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseLogsinkRsyslog:DatabaseLogsinkRsyslog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['caCert', 'clientKey', 'clientKeyWo'],
-        ) {
+         'digitalocean:index/databaseLogsinkRsyslog:DatabaseLogsinkRsyslog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['caCert', 'clientKey', 'clientKeyWo'],
+       ) {
     caCert = registerOutput<String?>('caCert', isSecret: true);
     clientCert = registerOutput<String?>('clientCert');
     clientKey = registerOutput<String?>('clientKey', isSecret: true);
@@ -1079,11 +1093,11 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseLogsinkRsyslog:DatabaseLogsinkRsyslog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseLogsinkRsyslog:DatabaseLogsinkRsyslog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     caCert = registerOutput<String?>('caCert', isSecret: true);
     clientCert = registerOutput<String?>('clientCert');
     clientKey = registerOutput<String?>('clientKey', isSecret: true);
@@ -1107,7 +1121,7 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['caCert', 'clientKey', 'clientKeyWo'],
+        additionalSecretOutputs: const ['caCert', 'clientKey', 'clientKeyWo'],
         isResourceReference: true,
       ) {
     caCert = registerOutput<String?>('caCert', isSecret: true);
@@ -1119,7 +1133,7 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
     format = registerOutput<String?>('format');
     logline = registerOutput<String?>('logline');
     logsinkId = registerOutput<String>('logsinkId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     port = registerOutput<int>('port');
     server = registerOutput<String>('server');
     structuredData = registerOutput<String?>('structuredData');

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the condition for the delivery rule.
-enum MatchVariable implements pulumi.PulumiEnum<String> {
+enum MatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   remoteAddress("RemoteAddress"),
   requestMethod("RequestMethod"),
   queryString("QueryString"),
@@ -22,16 +23,26 @@ enum MatchVariable implements pulumi.PulumiEnum<String> {
   hostName("HostName"),
   sslProtocol("SslProtocol");
 
-  const MatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MatchVariable fromValue(String value) {
-    for (final item in MatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MatchVariable value: $value');
-  }
+  static MatchVariable fromValue(String value) => switch (value) {
+    "RemoteAddress" => .remoteAddress,
+    "RequestMethod" => .requestMethod,
+    "QueryString" => .queryString,
+    "PostArgs" => .postArgs,
+    "RequestUri" => .requestUri,
+    "RequestHeader" => .requestHeader,
+    "RequestBody" => .requestBody,
+    "RequestScheme" => .requestScheme,
+    "UrlPath" => .urlPath,
+    "UrlFileExtension" => .urlFileExtension,
+    "UrlFileName" => .urlFileName,
+    "HttpVersion" => .httpVersion,
+    "Cookies" => .cookies,
+    "IsDevice" => .isDevice,
+    "SocketAddr" => .socketAddr,
+    "ClientPort" => .clientPort,
+    "ServerPort" => .serverPort,
+    "HostName" => .hostName,
+    "SslProtocol" => .sslProtocol,
+    _ => throw ArgumentError('Unknown MatchVariable value: $value'),
+  };
 }

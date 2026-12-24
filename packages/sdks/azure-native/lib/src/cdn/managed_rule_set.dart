@@ -1,46 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_rule_group_override.dart';
 
 /// Defines a managed rule set.
-class ManagedRuleSet {
+class const ManagedRuleSet({
   /// Verizon only : If the rule set supports anomaly detection mode, this describes the threshold for blocking requests.
-  final pulumi.Input<int?>? anomalyScore;
+  final pulumi.Input<int?>? anomalyScore,
+
   /// Defines the rule overrides to apply to the rule set.
-  final pulumi.Input<List<ManagedRuleGroupOverride>?>? ruleGroupOverrides;
+  final pulumi.Input<List<ManagedRuleGroupOverride>?>? ruleGroupOverrides,
+
   /// Defines the rule set type to use.
-  final pulumi.Input<String> ruleSetType;
+  required final pulumi.Input<String> ruleSetType,
+
   /// Defines the version of the rule set to use.
-  final pulumi.Input<String> ruleSetVersion;
-
-  /// Creates a new [ManagedRuleSet].
-  /// [anomalyScore] Verizon only : If the rule set supports anomaly detection mode, this describes the threshold for blocking requests.
-  /// [ruleGroupOverrides] Defines the rule overrides to apply to the rule set.
-  /// [ruleSetType] Defines the rule set type to use.
-  /// [ruleSetVersion] Defines the version of the rule set to use.
-  const ManagedRuleSet({
-    this.anomalyScore,
-    this.ruleGroupOverrides,
-    required this.ruleSetType,
-    required this.ruleSetVersion,
-  });
-
+  required final pulumi.Input<String> ruleSetVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'anomalyScore': ?anomalyScore,
-      'ruleGroupOverrides': ?pulumi.Input.mapOptionalInputValue<List<ManagedRuleGroupOverride>, List<Map<String, dynamic>>>(ruleGroupOverrides, (value) => pulumi.Input.encodeList<ManagedRuleGroupOverride, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ruleGroupOverrides':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ManagedRuleGroupOverride>,
+            List<Map<String, dynamic>>
+          >(
+            ruleGroupOverrides,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ManagedRuleGroupOverride,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'ruleSetType': ruleSetType,
       'ruleSetVersion': ruleSetVersion,
     };
   }
 
-  factory ManagedRuleSet.fromMap(Map<String, dynamic> map) {
-    return ManagedRuleSet(
-      anomalyScore: (() { final guardedValue = map['anomalyScore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      ruleGroupOverrides: (() { final guardedValue = map['ruleGroupOverrides']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ManagedRuleGroupOverride>(guardedValue, (value) => ManagedRuleGroupOverride.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ruleSetType: pulumi.Input.fromValue(map['ruleSetType'] as String),
-      ruleSetVersion: pulumi.Input.fromValue(map['ruleSetVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      anomalyScore: pulumi.decodeOptionalInput(
+        map['anomalyScore'],
+        pulumi.decodeInt,
+      ),
+      ruleGroupOverrides: pulumi.decodeOptionalInput(
+        map['ruleGroupOverrides'],
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedRuleGroupOverride.fromMap),
+      ),
+      ruleSetType: pulumi.decodeInput(map['ruleSetType'], pulumi.decodeString),
+      ruleSetVersion: pulumi.decodeInput(
+        map['ruleSetVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

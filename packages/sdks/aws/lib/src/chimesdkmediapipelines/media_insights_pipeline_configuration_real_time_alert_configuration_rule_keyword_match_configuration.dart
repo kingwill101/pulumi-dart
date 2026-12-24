@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMatchConfiguration {
+class const MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMatchConfiguration({
   /// Collection of keywords to match.
-  final pulumi.Input<List<String>> keywords;
+  required final pulumi.Input<List<String>> keywords,
+
   /// Negate the rule.
-  final pulumi.Input<bool?>? negate;
+  final pulumi.Input<bool?>? negate,
+
   /// Rule name.
-  final pulumi.Input<String> ruleName;
-
-  /// Creates a new [MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMatchConfiguration].
-  /// [keywords] Collection of keywords to match.
-  /// [negate] Negate the rule.
-  /// [ruleName] Rule name.
-  const MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMatchConfiguration({
-    required this.keywords,
-    this.negate,
-    required this.ruleName,
-  });
-
+  required final pulumi.Input<String> ruleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keywords': keywords,
@@ -28,11 +20,14 @@ class MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMat
     };
   }
 
-  factory MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMatchConfiguration.fromMap(Map<String, dynamic> map) {
-    return MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleKeywordMatchConfiguration(
-      keywords: pulumi.Input.fromValue((map['keywords'] as List).cast<String>()),
-      negate: (() { final guardedValue = map['negate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keywords: pulumi.decodeInput(
+        map['keywords'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      negate: pulumi.decodeOptionalInput(map['negate'], pulumi.decodeBool),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
     );
   }
 }

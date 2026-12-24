@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbNode.
 /// {@endtemplate}
 /// {@macro pulumi_odb_get_db_node_get_db_node_args_doc}
-class GetDbNodeArgs {
+class const GetDbNodeArgs({
   /// Unique identifier of the cloud vm cluster.
-  final pulumi.Input<String> cloudVmClusterId;
+  required final pulumi.Input<String> cloudVmClusterId,
+
   /// Unique identifier of DB node associated with vm cluster.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetDbNodeArgs].
-  /// [cloudVmClusterId] Unique identifier of the cloud vm cluster.
-  /// [id] Unique identifier of DB node associated with vm cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetDbNodeArgs({
-    required this.cloudVmClusterId,
-    required this.id,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudVmClusterId': cloudVmClusterId,
@@ -34,11 +26,14 @@ class GetDbNodeArgs {
     };
   }
 
-  factory GetDbNodeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbNodeArgs(
-      cloudVmClusterId: pulumi.Input.fromValue(map['cloudVmClusterId'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudVmClusterId: pulumi.decodeInput(
+        map['cloudVmClusterId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

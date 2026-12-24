@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedPrivateEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_datafactory_get_managed_private_endpoint_args_doc}
-class GetManagedPrivateEndpointArgs {
+class const GetManagedPrivateEndpointArgs({
   /// The factory name.
-  final pulumi.Input<String> factoryName;
+  required final pulumi.Input<String> factoryName,
+
   /// Managed private endpoint name
-  final pulumi.Input<String> managedPrivateEndpointName;
+  required final pulumi.Input<String> managedPrivateEndpointName,
+
   /// Managed virtual network name
-  final pulumi.Input<String> managedVirtualNetworkName;
+  required final pulumi.Input<String> managedVirtualNetworkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedPrivateEndpointArgs].
-  /// [factoryName] The factory name.
-  /// [managedPrivateEndpointName] Managed private endpoint name
-  /// [managedVirtualNetworkName] Managed virtual network name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetManagedPrivateEndpointArgs({
-    required this.factoryName,
-    required this.managedPrivateEndpointName,
-    required this.managedVirtualNetworkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'factoryName': factoryName,
@@ -37,12 +28,21 @@ class GetManagedPrivateEndpointArgs {
     };
   }
 
-  factory GetManagedPrivateEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedPrivateEndpointArgs(
-      factoryName: pulumi.Input.fromValue(map['factoryName'] as String),
-      managedPrivateEndpointName: pulumi.Input.fromValue(map['managedPrivateEndpointName'] as String),
-      managedVirtualNetworkName: pulumi.Input.fromValue(map['managedVirtualNetworkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      factoryName: pulumi.decodeInput(map['factoryName'], pulumi.decodeString),
+      managedPrivateEndpointName: pulumi.decodeInput(
+        map['managedPrivateEndpointName'],
+        pulumi.decodeString,
+      ),
+      managedVirtualNetworkName: pulumi.decodeInput(
+        map['managedVirtualNetworkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCaCerts.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_ca_certs_get_ca_certs_args_doc}
-class GetCaCertsArgs {
+class const GetCaCertsArgs({
   /// The name or self link of the instance.
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// The ID of the project in which the resource belongs. If `project` is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCaCertsArgs].
-  /// [instance] The name or self link of the instance.
-  /// [project] The ID of the project in which the resource belongs. If `project` is not provided, the provider project is used.
-  const GetCaCertsArgs({
-    required this.instance,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instance': instance,
-      'project': ?project,
-    };
+    return <String, dynamic>{'instance': instance, 'project': ?project};
   }
 
-  factory GetCaCertsArgs.fromMap(Map<String, dynamic> map) {
-    return GetCaCertsArgs(
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

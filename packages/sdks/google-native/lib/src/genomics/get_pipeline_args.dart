@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPipeline.
 /// {@endtemplate}
 /// {@macro pulumi_genomics_v1alpha2_get_pipeline_args_doc}
-class GetPipelineArgs {
-  final pulumi.Input<String> pipelineId;
-
-  /// Creates a new [GetPipelineArgs].
-  /// [pipelineId] Required.
-  const GetPipelineArgs({
-    required this.pipelineId,
-  });
-
+class const GetPipelineArgs({required final pulumi.Input<String> pipelineId}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pipelineId': pipelineId,
-    };
+    return <String, dynamic>{'pipelineId': pipelineId};
   }
 
-  factory GetPipelineArgs.fromMap(Map<String, dynamic> map) {
-    return GetPipelineArgs(
-      pipelineId: pulumi.Input.fromValue(map['pipelineId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pipelineId: pulumi.decodeInput(map['pipelineId'], pulumi.decodeString),
     );
   }
 }

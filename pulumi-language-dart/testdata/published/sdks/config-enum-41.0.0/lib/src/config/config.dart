@@ -19,7 +19,7 @@ class ConfigEnumConfig {
 
   MyEnum? get aEnum {
     final raw = _raw('aEnum');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return MyEnum.fromValue(guardedValue as String); })();
+    return switch (raw) { null => null, final guardedValue => MyEnum.fromValue(guardedValue as String) };
   }
 
   MyEnum requireAEnum() {

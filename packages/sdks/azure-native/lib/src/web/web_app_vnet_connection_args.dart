@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppVnetConnection.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_vnet_connection_args_doc}
-class WebAppVnetConnectionArgs {
+class const WebAppVnetConnectionArgs({
   /// A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection.
-  final pulumi.Input<String?>? certBlob;
+  final pulumi.Input<String?>? certBlob,
+
   /// DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses.
-  final pulumi.Input<String?>? dnsServers;
+  final pulumi.Input<String?>? dnsServers,
+
   /// Flag that is used to denote if this is VNET injection
-  final pulumi.Input<bool?>? isSwift;
+  final pulumi.Input<bool?>? isSwift,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the virtual network.
-  final pulumi.Input<String?>? vnetName;
+  final pulumi.Input<String?>? vnetName,
+
   /// The Virtual Network's resource ID.
-  final pulumi.Input<String?>? vnetResourceId;
-
-  /// Creates a new [WebAppVnetConnectionArgs].
-  /// [certBlob] A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection.
-  /// [dnsServers] DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses.
-  /// [isSwift] Flag that is used to denote if this is VNET injection
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vnetName] Name of the virtual network.
-  /// [vnetResourceId] The Virtual Network's resource ID.
-  const WebAppVnetConnectionArgs({
-    this.certBlob,
-    this.dnsServers,
-    this.isSwift,
-    this.kind,
-    required this.name,
-    required this.resourceGroupName,
-    this.vnetName,
-    this.vnetResourceId,
-  });
-
+  final pulumi.Input<String?>? vnetResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certBlob': ?certBlob,
@@ -57,16 +44,31 @@ class WebAppVnetConnectionArgs {
     };
   }
 
-  factory WebAppVnetConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppVnetConnectionArgs(
-      certBlob: (() { final guardedValue = map['certBlob']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isSwift: (() { final guardedValue = map['isSwift']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vnetName: (() { final guardedValue = map['vnetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vnetResourceId: (() { final guardedValue = map['vnetResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certBlob: pulumi.decodeOptionalInput(
+        map['certBlob'],
+        pulumi.decodeString,
+      ),
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        pulumi.decodeString,
+      ),
+      isSwift: pulumi.decodeOptionalInput(map['isSwift'], pulumi.decodeBool),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vnetName: pulumi.decodeOptionalInput(
+        map['vnetName'],
+        pulumi.decodeString,
+      ),
+      vnetResourceId: pulumi.decodeOptionalInput(
+        map['vnetResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

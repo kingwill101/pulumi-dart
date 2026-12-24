@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_group_manager_all_instances_config.dart';
 import 'instance_group_manager_args.dart';
 import 'instance_group_manager_auto_healing_policies.dart';
@@ -1321,10 +1322,14 @@ class InstanceGroupManager extends pulumi.CustomResource {
   /// Properties to set on all instances in the group. After setting
   /// allInstancesConfig on the group, you must update the group's instances to
   /// apply the configuration.
-  late final pulumi.Output<InstanceGroupManagerAllInstancesConfig?> allInstancesConfig;
+  late final pulumi.Output<InstanceGroupManagerAllInstancesConfig?>
+  allInstancesConfig;
+
   /// The autohealing policies for this managed instance
   /// group. You can specify only one value. Structure is documented below. For more information, see the [official documentation](https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances#monitoring_groups).
-  late final pulumi.Output<InstanceGroupManagerAutoHealingPolicies?> autoHealingPolicies;
+  late final pulumi.Output<InstanceGroupManagerAutoHealingPolicies?>
+  autoHealingPolicies;
+
   /// The base instance name to use for
   /// instances in this group. The value must be a valid
   /// [RFC1035](https://www.ietf.org/rfc/rfc1035.txt) name. Supported characters
@@ -1332,8 +1337,10 @@ class InstanceGroupManager extends pulumi.CustomResource {
   /// appending a hyphen and a random four-character string to the base instance
   /// name.
   late final pulumi.Output<String> baseInstanceName;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1344,17 +1351,24 @@ class InstanceGroupManager extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional textual description of the instance
   /// group manager.
   late final pulumi.Output<String?> description;
+
   /// The fingerprint of the instance group manager.
   late final pulumi.Output<String> fingerprint;
+
   /// The full URL of the instance group created by the manager.
   late final pulumi.Output<String> instanceGroup;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> instanceGroupManagerId;
+
   /// The instance lifecycle policy for this managed instance group. Structure is documented below.
-  late final pulumi.Output<InstanceGroupManagerInstanceLifecyclePolicy> instanceLifecyclePolicy;
+  late final pulumi.Output<InstanceGroupManagerInstanceLifecyclePolicy>
+  instanceLifecyclePolicy;
+
   /// Pagination behavior of the `listManagedInstances` API
   /// method for this managed instance group. Valid values are: `PAGELESS`, `PAGINATED`.
   /// If `PAGELESS` (default), Pagination is disabled for the group's `listManagedInstances` API method.
@@ -1362,66 +1376,93 @@ class InstanceGroupManager extends pulumi.CustomResource {
   /// response. If `PAGINATED`, pagination is enabled, `maxResults` and `pageToken` query parameters are
   /// respected.
   late final pulumi.Output<String?> listManagedInstancesResults;
+
   /// The name of the instance group manager. Must be 1-63
   /// characters long and comply with
   /// [RFC1035](https://www.ietf.org/rfc/rfc1035.txt). Supported characters
   /// include lowercase letters, numbers, and hyphens.
   late final pulumi.Output<String> name;
+
   /// The named port configuration. See the section below
   /// for details on configuration.
   late final pulumi.Output<List<InstanceGroupManagerNamedPort>?> namedPorts;
   late final pulumi.Output<String> operation;
+
   /// ) Input only additional params for instance group manager creation. Structure is documented below. For more information, see [API](https://cloud.google.com/compute/docs/reference/rest/beta/instanceGroupManagers/insert).
   late final pulumi.Output<InstanceGroupManagerParams?> params;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Resource policies for this managed instance group. Structure is documented below.
-  late final pulumi.Output<InstanceGroupManagerResourcePolicies?> resourcePolicies;
+  late final pulumi.Output<InstanceGroupManagerResourcePolicies?>
+  resourcePolicies;
+
   /// The URL of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// ) The service account to be used as credentials for all operations performed by the managed instance group on instances. The service account needs all permissions required to create and delete instances. By default, the service account {projectNumber}@cloudservices.gserviceaccount.com is used.
   late final pulumi.Output<String> serviceAccount;
+
   /// The standby policy for stopped and suspended instances. Structure is documented below. For more information, see the [official documentation](https://cloud.google.com/compute/docs/instance-groups/suspended-and-stopped-vms-in-mig).
   late final pulumi.Output<InstanceGroupManagerStandbyPolicy> standbyPolicy;
+
   /// Disks created on the instances that will be preserved on instance delete, update, etc. Structure is documented below. For more information see the [official documentation](https://cloud.google.com/compute/docs/instance-groups/configuring-stateful-disks-in-migs).
-  late final pulumi.Output<List<InstanceGroupManagerStatefulDisk>?> statefulDisks;
+  late final pulumi.Output<List<InstanceGroupManagerStatefulDisk>?>
+  statefulDisks;
+
   /// External network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name. Structure is documented below.
-  late final pulumi.Output<List<InstanceGroupManagerStatefulExternalIp>?> statefulExternalIps;
+  late final pulumi.Output<List<InstanceGroupManagerStatefulExternalIp>?>
+  statefulExternalIps;
+
   /// Internal network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name. Structure is documented below.
-  late final pulumi.Output<List<InstanceGroupManagerStatefulInternalIp>?> statefulInternalIps;
+  late final pulumi.Output<List<InstanceGroupManagerStatefulInternalIp>?>
+  statefulInternalIps;
+
   /// The status of this managed instance group.
   late final pulumi.Output<List<InstanceGroupManagerStatus>> statuses;
+
   /// The full URL of all target pools to which new
   /// instances in the group are added. Updating the target pools attribute does
   /// not affect existing instances.
   late final pulumi.Output<List<String>?> targetPools;
+
   /// The target number of running instances for this managed
   /// instance group. This value will fight with autoscaler settings when set, and generally shouldn't be set
   /// when using one. If a value is required, such as to specify a creation-time target size for the MIG,
   /// `lifecycle.ignore_changes` can be used to prevent Terraform from modifying the value. Defaults to `0`.
   late final pulumi.Output<int> targetSize;
+
   /// The policy that specifies how the MIG creates its VMs to achieve the target size. Structure is documented below.
-  late final pulumi.Output<List<InstanceGroupManagerTargetSizePolicy>> targetSizePolicies;
+  late final pulumi.Output<List<InstanceGroupManagerTargetSizePolicy>>
+  targetSizePolicies;
+
   /// The target number of stopped instances for this managed instance group.
   late final pulumi.Output<int> targetStoppedSize;
+
   /// The target number of suspended instances for this managed instance group.
   late final pulumi.Output<int> targetSuspendedSize;
+
   /// The update policy for this managed instance group. Structure is documented below. For more information, see the [official documentation](https://cloud.google.com/compute/docs/instance-groups/updating-managed-instance-groups) and [API](https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroupManagers/patch).
   late final pulumi.Output<InstanceGroupManagerUpdatePolicy> updatePolicy;
+
   /// Application versions managed by this instance group. Each
   /// version deals with a specific instance template, allowing canary release scenarios.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceGroupManagerVersion>> versions;
+
   /// Whether to wait for all instances to be created/updated before
   /// returning. Note that if this is set to true and the operation does not succeed, this provider will
   /// continue trying until it times out.
   late final pulumi.Output<bool?> waitForInstances;
+
   /// When used with `waitForInstances` it specifies the status to wait for.
   /// When `STABLE` is specified this resource will wait until the instances are stable before returning. When `UPDATED` is
   /// set, it will wait for the version target to be reached and any per instance configs to be effective as well as all
   /// instances to be stable before returning. The possible values are `STABLE` and `UPDATED`
   late final pulumi.Output<String?> waitForInstancesStatus;
+
   /// The zone that instances in this group should be created
   /// in.
   ///
@@ -1437,13 +1478,27 @@ class InstanceGroupManager extends pulumi.CustomResource {
     InstanceGroupManagerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/instanceGroupManager:InstanceGroupManager',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allInstancesConfig = registerOutput<InstanceGroupManagerAllInstancesConfig?>('allInstancesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerAllInstancesConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoHealingPolicies = registerOutput<InstanceGroupManagerAutoHealingPolicies?>('autoHealingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerAutoHealingPolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/instanceGroupManager:InstanceGroupManager',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    allInstancesConfig =
+        registerOutput<InstanceGroupManagerAllInstancesConfig?>(
+          'allInstancesConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerAllInstancesConfig.fromMap,
+          ),
+        );
+    autoHealingPolicies =
+        registerOutput<InstanceGroupManagerAutoHealingPolicies?>(
+          'autoHealingPolicies',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerAutoHealingPolicies.fromMap,
+          ),
+        );
     baseInstanceName = registerOutput<String>('baseInstanceName');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1451,28 +1506,127 @@ class InstanceGroupManager extends pulumi.CustomResource {
     fingerprint = registerOutput<String>('fingerprint');
     instanceGroup = registerOutput<String>('instanceGroup');
     instanceGroupManagerId = registerOutput<int>('instanceGroupManagerId');
-    instanceLifecyclePolicy = registerOutput<InstanceGroupManagerInstanceLifecyclePolicy>('instanceLifecyclePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerInstanceLifecyclePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    listManagedInstancesResults = registerOutput<String?>('listManagedInstancesResults');
+    instanceLifecyclePolicy =
+        registerOutput<InstanceGroupManagerInstanceLifecyclePolicy>(
+          'instanceLifecyclePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerInstanceLifecyclePolicy.fromMap,
+          ),
+        );
+    listManagedInstancesResults = registerOutput<String?>(
+      'listManagedInstancesResults',
+    );
     this.name = registerOutput<String>('name');
-    namedPorts = registerOutput<List<InstanceGroupManagerNamedPort>?>('namedPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerNamedPort>(guardedValue, (value) => InstanceGroupManagerNamedPort.fromMap((value as Map).cast<String, dynamic>())); });
+    namedPorts = registerOutput<List<InstanceGroupManagerNamedPort>?>(
+      'namedPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceGroupManagerNamedPort.fromMap,
+        ),
+      ),
+    );
     operation = registerOutput<String>('operation');
-    params = registerOutput<InstanceGroupManagerParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<InstanceGroupManagerParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGroupManagerParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    resourcePolicies = registerOutput<InstanceGroupManagerResourcePolicies?>('resourcePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerResourcePolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourcePolicies = registerOutput<InstanceGroupManagerResourcePolicies?>(
+      'resourcePolicies',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerResourcePolicies.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     serviceAccount = registerOutput<String>('serviceAccount');
-    standbyPolicy = registerOutput<InstanceGroupManagerStandbyPolicy>('standbyPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerStandbyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statefulDisks = registerOutput<List<InstanceGroupManagerStatefulDisk>?>('statefulDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulDisk>(guardedValue, (value) => InstanceGroupManagerStatefulDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    statefulExternalIps = registerOutput<List<InstanceGroupManagerStatefulExternalIp>?>('statefulExternalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulExternalIp>(guardedValue, (value) => InstanceGroupManagerStatefulExternalIp.fromMap((value as Map).cast<String, dynamic>())); });
-    statefulInternalIps = registerOutput<List<InstanceGroupManagerStatefulInternalIp>?>('statefulInternalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulInternalIp>(guardedValue, (value) => InstanceGroupManagerStatefulInternalIp.fromMap((value as Map).cast<String, dynamic>())); });
-    statuses = registerOutput<List<InstanceGroupManagerStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatus>(guardedValue, (value) => InstanceGroupManagerStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    targetPools = registerOutput<List<String>?>('targetPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    standbyPolicy = registerOutput<InstanceGroupManagerStandbyPolicy>(
+      'standbyPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerStandbyPolicy.fromMap,
+      ),
+    );
+    statefulDisks = registerOutput<List<InstanceGroupManagerStatefulDisk>?>(
+      'statefulDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceGroupManagerStatefulDisk.fromMap,
+        ),
+      ),
+    );
+    statefulExternalIps =
+        registerOutput<List<InstanceGroupManagerStatefulExternalIp>?>(
+          'statefulExternalIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerStatefulExternalIp.fromMap,
+            ),
+          ),
+        );
+    statefulInternalIps =
+        registerOutput<List<InstanceGroupManagerStatefulInternalIp>?>(
+          'statefulInternalIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerStatefulInternalIp.fromMap,
+            ),
+          ),
+        );
+    statuses = registerOutput<List<InstanceGroupManagerStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupManagerStatus.fromMap),
+      ),
+    );
+    targetPools = registerOutput<List<String>?>(
+      'targetPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     targetSize = registerOutput<int>('targetSize');
-    targetSizePolicies = registerOutput<List<InstanceGroupManagerTargetSizePolicy>>('targetSizePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerTargetSizePolicy>(guardedValue, (value) => InstanceGroupManagerTargetSizePolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    targetSizePolicies =
+        registerOutput<List<InstanceGroupManagerTargetSizePolicy>>(
+          'targetSizePolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerTargetSizePolicy.fromMap,
+            ),
+          ),
+        );
     targetStoppedSize = registerOutput<int>('targetStoppedSize');
     targetSuspendedSize = registerOutput<int>('targetSuspendedSize');
-    updatePolicy = registerOutput<InstanceGroupManagerUpdatePolicy>('updatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    versions = registerOutput<List<InstanceGroupManagerVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerVersion>(guardedValue, (value) => InstanceGroupManagerVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    updatePolicy = registerOutput<InstanceGroupManagerUpdatePolicy>(
+      'updatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerUpdatePolicy.fromMap,
+      ),
+    );
+    versions = registerOutput<List<InstanceGroupManagerVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupManagerVersion.fromMap),
+      ),
+    );
     waitForInstances = registerOutput<bool?>('waitForInstances');
     waitForInstancesStatus = registerOutput<String?>('waitForInstancesStatus');
     zone = registerOutput<String>('zone');
@@ -1497,13 +1651,27 @@ class InstanceGroupManager extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/instanceGroupManager:InstanceGroupManager',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allInstancesConfig = registerOutput<InstanceGroupManagerAllInstancesConfig?>('allInstancesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerAllInstancesConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoHealingPolicies = registerOutput<InstanceGroupManagerAutoHealingPolicies?>('autoHealingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerAutoHealingPolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/instanceGroupManager:InstanceGroupManager',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allInstancesConfig =
+        registerOutput<InstanceGroupManagerAllInstancesConfig?>(
+          'allInstancesConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerAllInstancesConfig.fromMap,
+          ),
+        );
+    autoHealingPolicies =
+        registerOutput<InstanceGroupManagerAutoHealingPolicies?>(
+          'autoHealingPolicies',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerAutoHealingPolicies.fromMap,
+          ),
+        );
     baseInstanceName = registerOutput<String>('baseInstanceName');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1511,28 +1679,127 @@ class InstanceGroupManager extends pulumi.CustomResource {
     fingerprint = registerOutput<String>('fingerprint');
     instanceGroup = registerOutput<String>('instanceGroup');
     instanceGroupManagerId = registerOutput<int>('instanceGroupManagerId');
-    instanceLifecyclePolicy = registerOutput<InstanceGroupManagerInstanceLifecyclePolicy>('instanceLifecyclePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerInstanceLifecyclePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    listManagedInstancesResults = registerOutput<String?>('listManagedInstancesResults');
+    instanceLifecyclePolicy =
+        registerOutput<InstanceGroupManagerInstanceLifecyclePolicy>(
+          'instanceLifecyclePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerInstanceLifecyclePolicy.fromMap,
+          ),
+        );
+    listManagedInstancesResults = registerOutput<String?>(
+      'listManagedInstancesResults',
+    );
     this.name = registerOutput<String>('name');
-    namedPorts = registerOutput<List<InstanceGroupManagerNamedPort>?>('namedPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerNamedPort>(guardedValue, (value) => InstanceGroupManagerNamedPort.fromMap((value as Map).cast<String, dynamic>())); });
+    namedPorts = registerOutput<List<InstanceGroupManagerNamedPort>?>(
+      'namedPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceGroupManagerNamedPort.fromMap,
+        ),
+      ),
+    );
     operation = registerOutput<String>('operation');
-    params = registerOutput<InstanceGroupManagerParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<InstanceGroupManagerParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGroupManagerParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    resourcePolicies = registerOutput<InstanceGroupManagerResourcePolicies?>('resourcePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerResourcePolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourcePolicies = registerOutput<InstanceGroupManagerResourcePolicies?>(
+      'resourcePolicies',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerResourcePolicies.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     serviceAccount = registerOutput<String>('serviceAccount');
-    standbyPolicy = registerOutput<InstanceGroupManagerStandbyPolicy>('standbyPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerStandbyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statefulDisks = registerOutput<List<InstanceGroupManagerStatefulDisk>?>('statefulDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulDisk>(guardedValue, (value) => InstanceGroupManagerStatefulDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    statefulExternalIps = registerOutput<List<InstanceGroupManagerStatefulExternalIp>?>('statefulExternalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulExternalIp>(guardedValue, (value) => InstanceGroupManagerStatefulExternalIp.fromMap((value as Map).cast<String, dynamic>())); });
-    statefulInternalIps = registerOutput<List<InstanceGroupManagerStatefulInternalIp>?>('statefulInternalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulInternalIp>(guardedValue, (value) => InstanceGroupManagerStatefulInternalIp.fromMap((value as Map).cast<String, dynamic>())); });
-    statuses = registerOutput<List<InstanceGroupManagerStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatus>(guardedValue, (value) => InstanceGroupManagerStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    targetPools = registerOutput<List<String>?>('targetPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    standbyPolicy = registerOutput<InstanceGroupManagerStandbyPolicy>(
+      'standbyPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerStandbyPolicy.fromMap,
+      ),
+    );
+    statefulDisks = registerOutput<List<InstanceGroupManagerStatefulDisk>?>(
+      'statefulDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceGroupManagerStatefulDisk.fromMap,
+        ),
+      ),
+    );
+    statefulExternalIps =
+        registerOutput<List<InstanceGroupManagerStatefulExternalIp>?>(
+          'statefulExternalIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerStatefulExternalIp.fromMap,
+            ),
+          ),
+        );
+    statefulInternalIps =
+        registerOutput<List<InstanceGroupManagerStatefulInternalIp>?>(
+          'statefulInternalIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerStatefulInternalIp.fromMap,
+            ),
+          ),
+        );
+    statuses = registerOutput<List<InstanceGroupManagerStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupManagerStatus.fromMap),
+      ),
+    );
+    targetPools = registerOutput<List<String>?>(
+      'targetPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     targetSize = registerOutput<int>('targetSize');
-    targetSizePolicies = registerOutput<List<InstanceGroupManagerTargetSizePolicy>>('targetSizePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerTargetSizePolicy>(guardedValue, (value) => InstanceGroupManagerTargetSizePolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    targetSizePolicies =
+        registerOutput<List<InstanceGroupManagerTargetSizePolicy>>(
+          'targetSizePolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerTargetSizePolicy.fromMap,
+            ),
+          ),
+        );
     targetStoppedSize = registerOutput<int>('targetStoppedSize');
     targetSuspendedSize = registerOutput<int>('targetSuspendedSize');
-    updatePolicy = registerOutput<InstanceGroupManagerUpdatePolicy>('updatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    versions = registerOutput<List<InstanceGroupManagerVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerVersion>(guardedValue, (value) => InstanceGroupManagerVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    updatePolicy = registerOutput<InstanceGroupManagerUpdatePolicy>(
+      'updatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerUpdatePolicy.fromMap,
+      ),
+    );
+    versions = registerOutput<List<InstanceGroupManagerVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupManagerVersion.fromMap),
+      ),
+    );
     waitForInstances = registerOutput<bool?>('waitForInstances');
     waitForInstancesStatus = registerOutput<String?>('waitForInstancesStatus');
     zone = registerOutput<String>('zone');
@@ -1547,8 +1814,22 @@ class InstanceGroupManager extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allInstancesConfig = registerOutput<InstanceGroupManagerAllInstancesConfig?>('allInstancesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerAllInstancesConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoHealingPolicies = registerOutput<InstanceGroupManagerAutoHealingPolicies?>('autoHealingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerAutoHealingPolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allInstancesConfig =
+        registerOutput<InstanceGroupManagerAllInstancesConfig?>(
+          'allInstancesConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerAllInstancesConfig.fromMap,
+          ),
+        );
+    autoHealingPolicies =
+        registerOutput<InstanceGroupManagerAutoHealingPolicies?>(
+          'autoHealingPolicies',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerAutoHealingPolicies.fromMap,
+          ),
+        );
     baseInstanceName = registerOutput<String>('baseInstanceName');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1556,28 +1837,127 @@ class InstanceGroupManager extends pulumi.CustomResource {
     fingerprint = registerOutput<String>('fingerprint');
     instanceGroup = registerOutput<String>('instanceGroup');
     instanceGroupManagerId = registerOutput<int>('instanceGroupManagerId');
-    instanceLifecyclePolicy = registerOutput<InstanceGroupManagerInstanceLifecyclePolicy>('instanceLifecyclePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerInstanceLifecyclePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    listManagedInstancesResults = registerOutput<String?>('listManagedInstancesResults');
-    this.name = registerOutput<String>('name');
-    namedPorts = registerOutput<List<InstanceGroupManagerNamedPort>?>('namedPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerNamedPort>(guardedValue, (value) => InstanceGroupManagerNamedPort.fromMap((value as Map).cast<String, dynamic>())); });
+    instanceLifecyclePolicy =
+        registerOutput<InstanceGroupManagerInstanceLifecyclePolicy>(
+          'instanceLifecyclePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceGroupManagerInstanceLifecyclePolicy.fromMap,
+          ),
+        );
+    listManagedInstancesResults = registerOutput<String?>(
+      'listManagedInstancesResults',
+    );
+    name = registerOutput<String>('name');
+    namedPorts = registerOutput<List<InstanceGroupManagerNamedPort>?>(
+      'namedPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceGroupManagerNamedPort.fromMap,
+        ),
+      ),
+    );
     operation = registerOutput<String>('operation');
-    params = registerOutput<InstanceGroupManagerParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<InstanceGroupManagerParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGroupManagerParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    resourcePolicies = registerOutput<InstanceGroupManagerResourcePolicies?>('resourcePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerResourcePolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourcePolicies = registerOutput<InstanceGroupManagerResourcePolicies?>(
+      'resourcePolicies',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerResourcePolicies.fromMap,
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
     serviceAccount = registerOutput<String>('serviceAccount');
-    standbyPolicy = registerOutput<InstanceGroupManagerStandbyPolicy>('standbyPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerStandbyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statefulDisks = registerOutput<List<InstanceGroupManagerStatefulDisk>?>('statefulDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulDisk>(guardedValue, (value) => InstanceGroupManagerStatefulDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    statefulExternalIps = registerOutput<List<InstanceGroupManagerStatefulExternalIp>?>('statefulExternalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulExternalIp>(guardedValue, (value) => InstanceGroupManagerStatefulExternalIp.fromMap((value as Map).cast<String, dynamic>())); });
-    statefulInternalIps = registerOutput<List<InstanceGroupManagerStatefulInternalIp>?>('statefulInternalIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatefulInternalIp>(guardedValue, (value) => InstanceGroupManagerStatefulInternalIp.fromMap((value as Map).cast<String, dynamic>())); });
-    statuses = registerOutput<List<InstanceGroupManagerStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerStatus>(guardedValue, (value) => InstanceGroupManagerStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    targetPools = registerOutput<List<String>?>('targetPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    standbyPolicy = registerOutput<InstanceGroupManagerStandbyPolicy>(
+      'standbyPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerStandbyPolicy.fromMap,
+      ),
+    );
+    statefulDisks = registerOutput<List<InstanceGroupManagerStatefulDisk>?>(
+      'statefulDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InstanceGroupManagerStatefulDisk.fromMap,
+        ),
+      ),
+    );
+    statefulExternalIps =
+        registerOutput<List<InstanceGroupManagerStatefulExternalIp>?>(
+          'statefulExternalIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerStatefulExternalIp.fromMap,
+            ),
+          ),
+        );
+    statefulInternalIps =
+        registerOutput<List<InstanceGroupManagerStatefulInternalIp>?>(
+          'statefulInternalIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerStatefulInternalIp.fromMap,
+            ),
+          ),
+        );
+    statuses = registerOutput<List<InstanceGroupManagerStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupManagerStatus.fromMap),
+      ),
+    );
+    targetPools = registerOutput<List<String>?>(
+      'targetPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     targetSize = registerOutput<int>('targetSize');
-    targetSizePolicies = registerOutput<List<InstanceGroupManagerTargetSizePolicy>>('targetSizePolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerTargetSizePolicy>(guardedValue, (value) => InstanceGroupManagerTargetSizePolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    targetSizePolicies =
+        registerOutput<List<InstanceGroupManagerTargetSizePolicy>>(
+          'targetSizePolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceGroupManagerTargetSizePolicy.fromMap,
+            ),
+          ),
+        );
     targetStoppedSize = registerOutput<int>('targetStoppedSize');
     targetSuspendedSize = registerOutput<int>('targetSuspendedSize');
-    updatePolicy = registerOutput<InstanceGroupManagerUpdatePolicy>('updatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGroupManagerUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    versions = registerOutput<List<InstanceGroupManagerVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceGroupManagerVersion>(guardedValue, (value) => InstanceGroupManagerVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    updatePolicy = registerOutput<InstanceGroupManagerUpdatePolicy>(
+      'updatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InstanceGroupManagerUpdatePolicy.fromMap,
+      ),
+    );
+    versions = registerOutput<List<InstanceGroupManagerVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceGroupManagerVersion.fromMap),
+      ),
+    );
     waitForInstances = registerOutput<bool?>('waitForInstances');
     waitForInstancesStatus = registerOutput<String?>('waitForInstancesStatus');
     zone = registerOutput<String>('zone');

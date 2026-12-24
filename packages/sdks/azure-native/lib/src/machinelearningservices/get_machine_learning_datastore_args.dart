@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMachineLearningDatastore.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_machine_learning_datastore_args_doc}
-class GetMachineLearningDatastoreArgs {
+class const GetMachineLearningDatastoreArgs({
   /// The Datastore name.
-  final pulumi.Input<String> datastoreName;
+  required final pulumi.Input<String> datastoreName,
+
   /// Name of the resource group in which workspace is located.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Azure Machine Learning workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetMachineLearningDatastoreArgs].
-  /// [datastoreName] The Datastore name.
-  /// [resourceGroupName] Name of the resource group in which workspace is located.
-  /// [workspaceName] Name of Azure Machine Learning workspace.
-  const GetMachineLearningDatastoreArgs({
-    required this.datastoreName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datastoreName': datastoreName,
@@ -32,11 +24,20 @@ class GetMachineLearningDatastoreArgs {
     };
   }
 
-  factory GetMachineLearningDatastoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetMachineLearningDatastoreArgs(
-      datastoreName: pulumi.Input.fromValue(map['datastoreName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datastoreName: pulumi.decodeInput(
+        map['datastoreName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

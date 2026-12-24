@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeidService.
 /// {@endtemplate}
 /// {@macro pulumi_healthdataaiservices_get_deid_service_args_doc}
-class GetDeidServiceArgs {
+class const GetDeidServiceArgs({
   /// The name of the deid service
-  final pulumi.Input<String> deidServiceName;
+  required final pulumi.Input<String> deidServiceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDeidServiceArgs].
-  /// [deidServiceName] The name of the deid service
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDeidServiceArgs({
-    required this.deidServiceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deidServiceName': deidServiceName,
@@ -27,10 +20,16 @@ class GetDeidServiceArgs {
     };
   }
 
-  factory GetDeidServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeidServiceArgs(
-      deidServiceName: pulumi.Input.fromValue(map['deidServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deidServiceName: pulumi.decodeInput(
+        map['deidServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

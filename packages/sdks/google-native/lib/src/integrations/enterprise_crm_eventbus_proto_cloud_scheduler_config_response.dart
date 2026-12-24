@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cloud Scheduler Trigger configuration
-class EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse {
+class const EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse({
   /// The cron tab of cloud scheduler trigger.
-  final pulumi.Input<String> cronTab;
+  required final pulumi.Input<String> cronTab,
+
   /// Optional. When the job was deleted from Pantheon UI, error_message will be populated when Get/List integrations
-  final pulumi.Input<String> errorMessage;
+  required final pulumi.Input<String> errorMessage,
+
   /// The location where associated cloud scheduler job will be created
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Service account used by Cloud Scheduler to trigger the integration at scheduled time
-  final pulumi.Input<String> serviceAccountEmail;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse].
-  /// [cronTab] The cron tab of cloud scheduler trigger.
-  /// [errorMessage] Optional. When the job was deleted from Pantheon UI, error_message will be populated when Get/List integrations
-  /// [location] The location where associated cloud scheduler job will be created
-  /// [serviceAccountEmail] Service account used by Cloud Scheduler to trigger the integration at scheduled time
-  const EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse({
-    required this.cronTab,
-    required this.errorMessage,
-    required this.location,
-    required this.serviceAccountEmail,
-  });
-
+  required final pulumi.Input<String> serviceAccountEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cronTab': cronTab,
@@ -34,12 +25,18 @@ class EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse {
     };
   }
 
-  factory EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoCloudSchedulerConfigResponse(
-      cronTab: pulumi.Input.fromValue(map['cronTab'] as String),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      serviceAccountEmail: pulumi.Input.fromValue(map['serviceAccountEmail'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cronTab: pulumi.decodeInput(map['cronTab'], pulumi.decodeString),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      serviceAccountEmail: pulumi.decodeInput(
+        map['serviceAccountEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

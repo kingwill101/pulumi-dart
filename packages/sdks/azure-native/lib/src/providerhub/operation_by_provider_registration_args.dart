@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OperationByProviderRegistration.
 /// {@endtemplate}
 /// {@macro pulumi_providerhub_operation_by_provider_registration_args_doc}
-class OperationByProviderRegistrationArgs {
+class const OperationByProviderRegistrationArgs({
   /// The name of the resource provider hosted within ProviderHub.
-  final pulumi.Input<String> providerNamespace;
-
-  /// Creates a new [OperationByProviderRegistrationArgs].
-  /// [providerNamespace] The name of the resource provider hosted within ProviderHub.
-  const OperationByProviderRegistrationArgs({
-    required this.providerNamespace,
-  });
-
+  required final pulumi.Input<String> providerNamespace,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'providerNamespace': providerNamespace,
-    };
+    return <String, dynamic>{'providerNamespace': providerNamespace};
   }
 
-  factory OperationByProviderRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return OperationByProviderRegistrationArgs(
-      providerNamespace: pulumi.Input.fromValue(map['providerNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      providerNamespace: pulumi.decodeInput(
+        map['providerNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

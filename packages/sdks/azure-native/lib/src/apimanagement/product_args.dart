@@ -1,58 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'product_state.dart';
 
 /// {@template pulumi_apimanagement_product_args_doc}
 /// The set of arguments for Product.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_product_args_doc}
-class ProductArgs {
+class const ProductArgs({
   /// whether subscription approval is required. If false, new subscriptions will be approved automatically enabling developers to call the product’s APIs immediately after subscribing. If true, administrators must manually approve the subscription before the developer can any of the product’s APIs. Can be present only if subscriptionRequired property is present and has a value of false.
-  final pulumi.Input<bool?>? approvalRequired;
+  final pulumi.Input<bool?>? approvalRequired,
+
   /// Product description. May include HTML formatting tags.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Product name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Product identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? productId;
+  final pulumi.Input<String?>? productId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished.
-  final pulumi.Input<ProductState?>? state;
+  final pulumi.Input<ProductState?>? state,
+
   /// Whether a product subscription is required for accessing APIs included in this product. If true, the product is referred to as "protected" and a valid subscription key is required for a request to an API included in the product to succeed. If false, the product is referred to as "open" and requests to an API included in the product can be made without a subscription key. If property is omitted when creating a new product it's value is assumed to be true.
-  final pulumi.Input<bool?>? subscriptionRequired;
+  final pulumi.Input<bool?>? subscriptionRequired,
+
   /// Whether the number of subscriptions a user can have to this product at the same time. Set to null or omit to allow unlimited per user subscriptions. Can be present only if subscriptionRequired property is present and has a value of false.
-  final pulumi.Input<int?>? subscriptionsLimit;
+  final pulumi.Input<int?>? subscriptionsLimit,
+
   /// Product terms of use. Developers trying to subscribe to the product will be presented and required to accept these terms before they can complete the subscription process.
-  final pulumi.Input<String?>? terms;
-
-  /// Creates a new [ProductArgs].
-  /// [approvalRequired] whether subscription approval is required. If false, new subscriptions will be approved automatically enabling developers to call the product’s APIs immediately after subscribing. If true, administrators must manually approve the subscription before the developer can any of the product’s APIs. Can be present only if subscriptionRequired property is present and has a value of false.
-  /// [description] Product description. May include HTML formatting tags.
-  /// [displayName] Product name.
-  /// [productId] Product identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [state] whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished.
-  /// [subscriptionRequired] Whether a product subscription is required for accessing APIs included in this product. If true, the product is referred to as "protected" and a valid subscription key is required for a request to an API included in the product to succeed. If false, the product is referred to as "open" and requests to an API included in the product can be made without a subscription key. If property is omitted when creating a new product it's value is assumed to be true.
-  /// [subscriptionsLimit] Whether the number of subscriptions a user can have to this product at the same time. Set to null or omit to allow unlimited per user subscriptions. Can be present only if subscriptionRequired property is present and has a value of false.
-  /// [terms] Product terms of use. Developers trying to subscribe to the product will be presented and required to accept these terms before they can complete the subscription process.
-  const ProductArgs({
-    this.approvalRequired,
-    this.description,
-    required this.displayName,
-    this.productId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    this.state,
-    this.subscriptionRequired,
-    this.subscriptionsLimit,
-    this.terms,
-  });
-
+  final pulumi.Input<String?>? terms,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'approvalRequired': ?approvalRequired,
@@ -61,25 +47,49 @@ class ProductArgs {
       'productId': ?productId,
       'resourceGroupName': resourceGroupName,
       'serviceName': serviceName,
-      'state': ?pulumi.Input.mapOptionalInputValue<ProductState, String>(state, (value) => value.wireValue),
+      'state': ?pulumi.Input.mapOptionalInputValue<ProductState, String>(
+        state,
+        (value) => value.wireValue,
+      ),
       'subscriptionRequired': ?subscriptionRequired,
       'subscriptionsLimit': ?subscriptionsLimit,
       'terms': ?terms,
     };
   }
 
-  factory ProductArgs.fromMap(Map<String, dynamic> map) {
-    return ProductArgs(
-      approvalRequired: (() { final guardedValue = map['approvalRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      productId: (() { final guardedValue = map['productId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ProductState.fromValue(guardedValue as String)); })(),
-      subscriptionRequired: (() { final guardedValue = map['subscriptionRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      subscriptionsLimit: (() { final guardedValue = map['subscriptionsLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      terms: (() { final guardedValue = map['terms']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalRequired: pulumi.decodeOptionalInput(
+        map['approvalRequired'],
+        pulumi.decodeBool,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      productId: pulumi.decodeOptionalInput(
+        map['productId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      state: pulumi.decodeEnumOptionalInput(
+        map['state'],
+        ProductState.fromValue,
+      ),
+      subscriptionRequired: pulumi.decodeOptionalInput(
+        map['subscriptionRequired'],
+        pulumi.decodeBool,
+      ),
+      subscriptionsLimit: pulumi.decodeOptionalInput(
+        map['subscriptionsLimit'],
+        pulumi.decodeInt,
+      ),
+      terms: pulumi.decodeOptionalInput(map['terms'], pulumi.decodeString),
     );
   }
 }

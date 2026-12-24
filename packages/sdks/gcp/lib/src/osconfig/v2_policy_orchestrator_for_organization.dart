@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_policy_orchestrator_for_organization_args.dart';
 import 'v2_policy_orchestrator_for_organization_orchestrated_resource.dart';
 import 'v2_policy_orchestrator_for_organization_orchestration_scope.dart';
@@ -486,8 +487,10 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
   /// - `UPSERT` - Orchestrator will create or update target resources.
   /// - `DELETE` - Orchestrator will delete target resources, if they exist
   late final pulumi.Output<String> action;
+
   /// Output only. Timestamp when the policy orchestrator resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -495,38 +498,57 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Freeform text describing the purpose of the resource.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Output only. This checksum is computed by the server based on the value of other
   /// fields, and may be sent on update and delete requests to ensure the
   /// client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// Optional. Labels as key value pairs
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Immutable. Identifier. In form of
   /// * `organizations/{organization_id}/locations/global/policyOrchestrators/{orchestrator_id}`
   /// * `folders/{folder_id}/locations/global/policyOrchestrators/{orchestrator_id}`
   /// * `projects/{project_id_or_number}/locations/global/policyOrchestrators/{orchestrator_id}`
   late final pulumi.Output<String> name;
+
   /// Represents a resource that is being orchestrated by the policy orchestrator.
   /// Structure is documented below.
-  late final pulumi.Output<V2PolicyOrchestratorForOrganizationOrchestratedResource> orchestratedResource;
+  late final pulumi.Output<
+    V2PolicyOrchestratorForOrganizationOrchestratedResource
+  >
+  orchestratedResource;
+
   /// Defines a set of selectors which drive which resources are in scope of policy
   /// orchestration.
   /// Structure is documented below.
-  late final pulumi.Output<V2PolicyOrchestratorForOrganizationOrchestrationScope?> orchestrationScope;
+  late final pulumi.Output<
+    V2PolicyOrchestratorForOrganizationOrchestrationScope?
+  >
+  orchestrationScope;
+
   /// Describes the state of the orchestration process.
   /// Structure is documented below.
-  late final pulumi.Output<List<V2PolicyOrchestratorForOrganizationOrchestrationState>> orchestrationStates;
+  late final pulumi.Output<
+    List<V2PolicyOrchestratorForOrganizationOrchestrationState>
+  >
+  orchestrationStates;
+
   /// Part of `parent`. Required. The parent resource name in the form of:
   /// * `organizations/{organization_id}/locations/global`
   /// * `folders/{folder_id}/locations/global`
   /// * `projects/{project_id_or_number}/locations/global`
   late final pulumi.Output<String> organizationId;
+
   /// Required. The logical identifier of the policy orchestrator, with the following
   /// restrictions:
   /// * Must contain only lowercase letters, numbers, and hyphens.
@@ -535,12 +557,15 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
   /// * Must end with a number or a letter.
   /// * Must be unique within the parent.
   late final pulumi.Output<String> policyOrchestratorId;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Output only. Set to true, if the there are ongoing changes being applied by the
   /// orchestrator.
   late final pulumi.Output<bool> reconciling;
+
   /// Optional. State of the orchestrator. Can be updated to change orchestrator behaviour.
   /// Allowed values:
   /// - `ACTIVE` - orchestrator is actively looking for actions to be taken.
@@ -549,6 +574,7 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
   /// instead of an enum, to avoid the need of propagating new states to all the
   /// client code.
   late final pulumi.Output<String?> state;
+
   /// Output only. Timestamp when the policy orchestrator resource was last modified.
   late final pulumi.Output<String> updateTime;
 
@@ -561,26 +587,72 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
     V2PolicyOrchestratorForOrganizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:osconfig/v2PolicyOrchestratorForOrganization:V2PolicyOrchestratorForOrganization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:osconfig/v2PolicyOrchestratorForOrganization:V2PolicyOrchestratorForOrganization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     action = registerOutput<String>('action');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    orchestratedResource = registerOutput<V2PolicyOrchestratorForOrganizationOrchestratedResource>('orchestratedResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyOrchestratorForOrganizationOrchestratedResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    orchestrationScope = registerOutput<V2PolicyOrchestratorForOrganizationOrchestrationScope?>('orchestrationScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyOrchestratorForOrganizationOrchestrationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    orchestrationStates = registerOutput<List<V2PolicyOrchestratorForOrganizationOrchestrationState>>('orchestrationStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2PolicyOrchestratorForOrganizationOrchestrationState>(guardedValue, (value) => V2PolicyOrchestratorForOrganizationOrchestrationState.fromMap((value as Map).cast<String, dynamic>())); });
+    orchestratedResource =
+        registerOutput<V2PolicyOrchestratorForOrganizationOrchestratedResource>(
+          'orchestratedResource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2PolicyOrchestratorForOrganizationOrchestratedResource.fromMap,
+          ),
+        );
+    orchestrationScope =
+        registerOutput<V2PolicyOrchestratorForOrganizationOrchestrationScope?>(
+          'orchestrationScope',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2PolicyOrchestratorForOrganizationOrchestrationScope.fromMap,
+          ),
+        );
+    orchestrationStates =
+        registerOutput<
+          List<V2PolicyOrchestratorForOrganizationOrchestrationState>
+        >(
+          'orchestrationStates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              V2PolicyOrchestratorForOrganizationOrchestrationState.fromMap,
+            ),
+          ),
+        );
     organizationId = registerOutput<String>('organizationId');
     policyOrchestratorId = registerOutput<String>('policyOrchestratorId');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     state = registerOutput<String?>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -605,25 +677,71 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:osconfig/v2PolicyOrchestratorForOrganization:V2PolicyOrchestratorForOrganization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:osconfig/v2PolicyOrchestratorForOrganization:V2PolicyOrchestratorForOrganization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    orchestratedResource = registerOutput<V2PolicyOrchestratorForOrganizationOrchestratedResource>('orchestratedResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyOrchestratorForOrganizationOrchestratedResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    orchestrationScope = registerOutput<V2PolicyOrchestratorForOrganizationOrchestrationScope?>('orchestrationScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyOrchestratorForOrganizationOrchestrationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    orchestrationStates = registerOutput<List<V2PolicyOrchestratorForOrganizationOrchestrationState>>('orchestrationStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2PolicyOrchestratorForOrganizationOrchestrationState>(guardedValue, (value) => V2PolicyOrchestratorForOrganizationOrchestrationState.fromMap((value as Map).cast<String, dynamic>())); });
+    orchestratedResource =
+        registerOutput<V2PolicyOrchestratorForOrganizationOrchestratedResource>(
+          'orchestratedResource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2PolicyOrchestratorForOrganizationOrchestratedResource.fromMap,
+          ),
+        );
+    orchestrationScope =
+        registerOutput<V2PolicyOrchestratorForOrganizationOrchestrationScope?>(
+          'orchestrationScope',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2PolicyOrchestratorForOrganizationOrchestrationScope.fromMap,
+          ),
+        );
+    orchestrationStates =
+        registerOutput<
+          List<V2PolicyOrchestratorForOrganizationOrchestrationState>
+        >(
+          'orchestrationStates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              V2PolicyOrchestratorForOrganizationOrchestrationState.fromMap,
+            ),
+          ),
+        );
     organizationId = registerOutput<String>('organizationId');
     policyOrchestratorId = registerOutput<String>('policyOrchestratorId');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     this.state = registerOutput<String?>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -636,23 +754,69 @@ class V2PolicyOrchestratorForOrganization extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     action = registerOutput<String>('action');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    orchestratedResource = registerOutput<V2PolicyOrchestratorForOrganizationOrchestratedResource>('orchestratedResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyOrchestratorForOrganizationOrchestratedResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    orchestrationScope = registerOutput<V2PolicyOrchestratorForOrganizationOrchestrationScope?>('orchestrationScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyOrchestratorForOrganizationOrchestrationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    orchestrationStates = registerOutput<List<V2PolicyOrchestratorForOrganizationOrchestrationState>>('orchestrationStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2PolicyOrchestratorForOrganizationOrchestrationState>(guardedValue, (value) => V2PolicyOrchestratorForOrganizationOrchestrationState.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    orchestratedResource =
+        registerOutput<V2PolicyOrchestratorForOrganizationOrchestratedResource>(
+          'orchestratedResource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2PolicyOrchestratorForOrganizationOrchestratedResource.fromMap,
+          ),
+        );
+    orchestrationScope =
+        registerOutput<V2PolicyOrchestratorForOrganizationOrchestrationScope?>(
+          'orchestrationScope',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2PolicyOrchestratorForOrganizationOrchestrationScope.fromMap,
+          ),
+        );
+    orchestrationStates =
+        registerOutput<
+          List<V2PolicyOrchestratorForOrganizationOrchestrationState>
+        >(
+          'orchestrationStates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              V2PolicyOrchestratorForOrganizationOrchestrationState.fromMap,
+            ),
+          ),
+        );
     organizationId = registerOutput<String>('organizationId');
     policyOrchestratorId = registerOutput<String>('policyOrchestratorId');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     state = registerOutput<String?>('state');
     updateTime = registerOutput<String>('updateTime');

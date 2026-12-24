@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_search_get_service_args_doc}
-class GetServiceArgs {
+class const GetServiceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Azure AI Search service associated with the specified resource group.
-  final pulumi.Input<String> searchServiceName;
-
-  /// Creates a new [GetServiceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [searchServiceName] The name of the Azure AI Search service associated with the specified resource group.
-  const GetServiceArgs({
-    required this.resourceGroupName,
-    required this.searchServiceName,
-  });
-
+  required final pulumi.Input<String> searchServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      searchServiceName: pulumi.Input.fromValue(map['searchServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      searchServiceName: pulumi.decodeInput(
+        map['searchServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

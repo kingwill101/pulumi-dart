@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_lineage_event_args.dart';
 import 'get_lineage_event_result.dart';
 import 'get_process_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetLineageEventResult> getLineageEventOutput(
   GetLineageEventArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalineage/v1:getLineageEvent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLineageEventResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalineage/v1:getLineageEvent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLineageEventResult.fromMap);
 }
 
 /// Gets the details of the specified process.
@@ -53,11 +56,13 @@ pulumi.Output<GetProcessResult> getProcessOutput(
   GetProcessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalineage/v1:getProcess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProcessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalineage/v1:getProcess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProcessResult.fromMap);
 }
 
 /// Gets the details of the specified run.
@@ -80,9 +85,11 @@ pulumi.Output<GetRunResult> getRunOutput(
   GetRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datalineage/v1:getRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datalineage/v1:getRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRunResult.fromMap);
 }

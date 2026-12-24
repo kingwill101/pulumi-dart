@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption {
+class const GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption({
   /// The behavior of the exclusion end time.
-  final pulumi.Input<String> endTimeBehavior;
+  required final pulumi.Input<String> endTimeBehavior,
+
   /// The scope of automatic upgrades to restrict in the exclusion window.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption].
-  /// [endTimeBehavior] The behavior of the exclusion end time.
-  /// [scope] The scope of automatic upgrades to restrict in the exclusion window.
-  const GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption({
-    required this.endTimeBehavior,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTimeBehavior': endTimeBehavior,
@@ -23,10 +16,13 @@ class GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption {
     };
   }
 
-  factory GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption.fromMap(Map<String, dynamic> map) {
-    return GetClusterMaintenancePolicyMaintenanceExclusionExclusionOption(
-      endTimeBehavior: pulumi.Input.fromValue(map['endTimeBehavior'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTimeBehavior: pulumi.decodeInput(
+        map['endTimeBehavior'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

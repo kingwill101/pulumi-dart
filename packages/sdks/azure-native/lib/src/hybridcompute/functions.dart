@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_gateway_args.dart';
 import 'get_gateway_result.dart';
 import 'get_license_args.dart';
@@ -42,11 +43,13 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }
 
 /// Retrieves information about the view of a license.
@@ -73,11 +76,13 @@ pulumi.Output<GetLicenseResult> getLicenseOutput(
   GetLicenseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseResult.fromMap);
 }
 
 /// Retrieves information about the view of a license profile.
@@ -104,11 +109,13 @@ pulumi.Output<GetLicenseProfileResult> getLicenseProfileOutput(
   GetLicenseProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getLicenseProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getLicenseProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseProfileResult.fromMap);
 }
 
 /// Retrieves information about the model view or the instance view of a hybrid machine.
@@ -135,11 +142,13 @@ pulumi.Output<GetMachineResult> getMachineOutput(
   GetMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineResult.fromMap);
 }
 
 /// The operation to get the extension.
@@ -166,11 +175,13 @@ pulumi.Output<GetMachineExtensionResult> getMachineExtensionOutput(
   GetMachineExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getMachineExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getMachineExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineExtensionResult.fromMap);
 }
 
 /// The operation to get a run command.
@@ -197,11 +208,13 @@ pulumi.Output<GetMachineRunCommandResult> getMachineRunCommandOutput(
   GetMachineRunCommandArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getMachineRunCommand',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineRunCommandResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getMachineRunCommand',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineRunCommandResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -224,15 +237,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Returns a Azure Arc PrivateLinkScope.
@@ -259,11 +275,13 @@ pulumi.Output<GetPrivateLinkScopeResult> getPrivateLinkScopeOutput(
   GetPrivateLinkScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getPrivateLinkScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getPrivateLinkScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkScopeResult.fromMap);
 }
 
 /// Gets a scoped resource in a private link scope.
@@ -284,13 +302,16 @@ Future<GetPrivateLinkScopedResourceResult> getPrivateLinkScopedResource(
   return GetPrivateLinkScopedResourceResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateLinkScopedResourceResult> getPrivateLinkScopedResourceOutput(
+pulumi.Output<GetPrivateLinkScopedResourceResult>
+getPrivateLinkScopedResourceOutput(
   GetPrivateLinkScopedResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hybridcompute:getPrivateLinkScopedResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateLinkScopedResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hybridcompute:getPrivateLinkScopedResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateLinkScopedResourceResult.fromMap);
 }

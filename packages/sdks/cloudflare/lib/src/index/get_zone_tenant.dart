@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZoneTenant {
+class const GetZoneTenant({
   /// Identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the Tenant account.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetZoneTenant].
-  /// [id] Identifier
-  /// [name] The name of the Tenant account.
-  const GetZoneTenant({
-    required this.id,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'name': name,
-    };
+    return <String, dynamic>{'id': id, 'name': name};
   }
 
-  factory GetZoneTenant.fromMap(Map<String, dynamic> map) {
-    return GetZoneTenant(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

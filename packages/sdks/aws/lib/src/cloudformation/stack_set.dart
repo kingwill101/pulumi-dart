@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stack_set_args.dart';
 import 'stack_set_auto_deployment.dart';
 import 'stack_set_managed_execution.dart';
@@ -606,38 +607,55 @@ import 'stack_set_state.dart';
 class StackSet extends pulumi.CustomResource {
   /// Amazon Resource Number (ARN) of the IAM Role in the administrator account. This must be defined when using the `SELF_MANAGED` permission model.
   late final pulumi.Output<String?> administrationRoleArn;
+
   /// ARN of the StackSet.
   late final pulumi.Output<String> arn;
+
   /// Configuration block containing the auto-deployment model for your StackSet. This can only be defined when using the `SERVICE_MANAGED` permission model.
   late final pulumi.Output<StackSetAutoDeployment?> autoDeployment;
+
   /// Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. Valid values: `SELF` (default), `DELEGATED_ADMIN`.
   late final pulumi.Output<String?> callAs;
+
   /// A list of capabilities. Valid values: `CAPABILITY_IAM`, `CAPABILITY_NAMED_IAM`, `CAPABILITY_AUTO_EXPAND`.
   late final pulumi.Output<List<String>?> capabilities;
+
   /// Description of the StackSet.
   late final pulumi.Output<String?> description;
+
   /// Name of the IAM Role in all target accounts for StackSet operations. Defaults to `AWSCloudFormationStackSetExecutionRole` when using the `SELF_MANAGED` permission model. This should not be defined when using the `SERVICE_MANAGED` permission model.
   late final pulumi.Output<String> executionRoleName;
+
   /// Configuration block to allow StackSets to perform non-conflicting operations concurrently and queues conflicting operations.
   late final pulumi.Output<StackSetManagedExecution?> managedExecution;
+
   /// Name of the StackSet. The name must be unique in the region where you create your StackSet. The name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and cannot be longer than 128 characters.
   late final pulumi.Output<String> name;
+
   /// Preferences for how AWS CloudFormation performs a stack set update.
   late final pulumi.Output<StackSetOperationPreferences?> operationPreferences;
+
   /// Key-value map of input parameters for the StackSet template. All template parameters, including those with a `Default`, must be configured or ignored with `lifecycle` configuration block `ignoreChanges` argument. All `NoEcho` template parameters must be ignored with the `lifecycle` configuration block `ignoreChanges` argument.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// Describes how the IAM roles required for your StackSet are created. Valid values: `SELF_MANAGED` (default), `SERVICE_MANAGED`.
   late final pulumi.Output<String?> permissionModel;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Unique identifier of the StackSet.
   late final pulumi.Output<String> stackSetId;
+
   /// Key-value map of tags to associate with this StackSet and the Stacks created from it. AWS CloudFormation also propagates these tags to supported resources that are created in the Stacks. A maximum number of 50 tags can be specified. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// String containing the CloudFormation template body. Maximum size: 51,200 bytes. Conflicts with `templateUrl`.
   late final pulumi.Output<String> templateBody;
+
   /// String containing the location of a file containing the CloudFormation template body. The URL must point to a template that is located in an Amazon S3 bucket. Maximum location file size: 460,800 bytes. Conflicts with `templateBody`.
   late final pulumi.Output<String?> templateUrl;
 
@@ -650,27 +668,65 @@ class StackSet extends pulumi.CustomResource {
     StackSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudformation/stackSet:StackSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudformation/stackSet:StackSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     administrationRoleArn = registerOutput<String?>('administrationRoleArn');
     arn = registerOutput<String>('arn');
-    autoDeployment = registerOutput<StackSetAutoDeployment?>('autoDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetAutoDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoDeployment = registerOutput<StackSetAutoDeployment?>(
+      'autoDeployment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StackSetAutoDeployment.fromMap),
+    );
     callAs = registerOutput<String?>('callAs');
-    capabilities = registerOutput<List<String>?>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    capabilities = registerOutput<List<String>?>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionRoleName = registerOutput<String>('executionRoleName');
-    managedExecution = registerOutput<StackSetManagedExecution?>('managedExecution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetManagedExecution.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedExecution = registerOutput<StackSetManagedExecution?>(
+      'managedExecution',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StackSetManagedExecution.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    operationPreferences = registerOutput<StackSetOperationPreferences?>('operationPreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetOperationPreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    operationPreferences = registerOutput<StackSetOperationPreferences?>(
+      'operationPreferences',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StackSetOperationPreferences.fromMap,
+      ),
+    );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     permissionModel = registerOutput<String?>('permissionModel');
     region = registerOutput<String>('region');
     stackSetId = registerOutput<String>('stackSetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateBody = registerOutput<String>('templateBody');
     templateUrl = registerOutput<String?>('templateUrl');
   }
@@ -694,27 +750,65 @@ class StackSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudformation/stackSet:StackSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudformation/stackSet:StackSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     administrationRoleArn = registerOutput<String?>('administrationRoleArn');
     arn = registerOutput<String>('arn');
-    autoDeployment = registerOutput<StackSetAutoDeployment?>('autoDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetAutoDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoDeployment = registerOutput<StackSetAutoDeployment?>(
+      'autoDeployment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StackSetAutoDeployment.fromMap),
+    );
     callAs = registerOutput<String?>('callAs');
-    capabilities = registerOutput<List<String>?>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    capabilities = registerOutput<List<String>?>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionRoleName = registerOutput<String>('executionRoleName');
-    managedExecution = registerOutput<StackSetManagedExecution?>('managedExecution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetManagedExecution.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedExecution = registerOutput<StackSetManagedExecution?>(
+      'managedExecution',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StackSetManagedExecution.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    operationPreferences = registerOutput<StackSetOperationPreferences?>('operationPreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetOperationPreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    operationPreferences = registerOutput<StackSetOperationPreferences?>(
+      'operationPreferences',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StackSetOperationPreferences.fromMap,
+      ),
+    );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     permissionModel = registerOutput<String?>('permissionModel');
     region = registerOutput<String>('region');
     stackSetId = registerOutput<String>('stackSetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateBody = registerOutput<String>('templateBody');
     templateUrl = registerOutput<String?>('templateUrl');
   }
@@ -730,20 +824,58 @@ class StackSet extends pulumi.CustomResource {
       ) {
     administrationRoleArn = registerOutput<String?>('administrationRoleArn');
     arn = registerOutput<String>('arn');
-    autoDeployment = registerOutput<StackSetAutoDeployment?>('autoDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetAutoDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoDeployment = registerOutput<StackSetAutoDeployment?>(
+      'autoDeployment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StackSetAutoDeployment.fromMap),
+    );
     callAs = registerOutput<String?>('callAs');
-    capabilities = registerOutput<List<String>?>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    capabilities = registerOutput<List<String>?>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionRoleName = registerOutput<String>('executionRoleName');
-    managedExecution = registerOutput<StackSetManagedExecution?>('managedExecution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetManagedExecution.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    operationPreferences = registerOutput<StackSetOperationPreferences?>('operationPreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StackSetOperationPreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    managedExecution = registerOutput<StackSetManagedExecution?>(
+      'managedExecution',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StackSetManagedExecution.fromMap),
+    );
+    name = registerOutput<String>('name');
+    operationPreferences = registerOutput<StackSetOperationPreferences?>(
+      'operationPreferences',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StackSetOperationPreferences.fromMap,
+      ),
+    );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     permissionModel = registerOutput<String?>('permissionModel');
     region = registerOutput<String>('region');
     stackSetId = registerOutput<String>('stackSetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateBody = registerOutput<String>('templateBody');
     templateUrl = registerOutput<String?>('templateUrl');
   }

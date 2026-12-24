@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_virtual_network_args_doc}
-class GetVirtualNetworkArgs {
+class const GetVirtualNetworkArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the virtual network
-  final pulumi.Input<String> virtualNetworkName;
-
-  /// Creates a new [GetVirtualNetworkArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualNetworkName] Name of the virtual network
-  const GetVirtualNetworkArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualNetworkArgs {
     };
   }
 
-  factory GetVirtualNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkName: pulumi.Input.fromValue(map['virtualNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkName: pulumi.decodeInput(
+        map['virtualNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

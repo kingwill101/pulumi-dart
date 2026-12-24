@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkloadNetworkPublicIP.
 /// {@endtemplate}
 /// {@macro pulumi_avs_workload_network_public_ipargs_doc}
-class WorkloadNetworkPublicIPArgs {
+class const WorkloadNetworkPublicIPArgs({
   /// Display name of the Public IP Block.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Number of Public IPs requested.
-  final pulumi.Input<double?>? numberOfPublicIPs;
+  final pulumi.Input<double?>? numberOfPublicIPs,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// ID of the DNS zone.
-  final pulumi.Input<String?>? publicIPId;
+  final pulumi.Input<String?>? publicIPId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [WorkloadNetworkPublicIPArgs].
-  /// [displayName] Display name of the Public IP Block.
-  /// [numberOfPublicIPs] Number of Public IPs requested.
-  /// [privateCloudName] Name of the private cloud
-  /// [publicIPId] ID of the DNS zone.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const WorkloadNetworkPublicIPArgs({
-    this.displayName,
-    this.numberOfPublicIPs,
-    required this.privateCloudName,
-    this.publicIPId,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -42,13 +32,28 @@ class WorkloadNetworkPublicIPArgs {
     };
   }
 
-  factory WorkloadNetworkPublicIPArgs.fromMap(Map<String, dynamic> map) {
-    return WorkloadNetworkPublicIPArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numberOfPublicIPs: (() { final guardedValue = map['numberOfPublicIPs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      publicIPId: (() { final guardedValue = map['publicIPId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      numberOfPublicIPs: pulumi.decodeOptionalInput(
+        map['numberOfPublicIPs'],
+        pulumi.decodeNumber,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      publicIPId: pulumi.decodeOptionalInput(
+        map['publicIPId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

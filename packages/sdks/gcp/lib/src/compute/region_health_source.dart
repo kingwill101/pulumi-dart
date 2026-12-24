@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_health_source_args.dart';
 import 'region_health_source_state.dart';
 
@@ -334,6 +335,7 @@ import 'region_health_source_state.dart';
 class RegionHealthSource extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -341,16 +343,20 @@ class RegionHealthSource extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when you
   /// create the resource.
   late final pulumi.Output<String?> description;
+
   /// Fingerprint of this resource. A hash of the contents stored in this object.
   /// This field is used in optimistic locking.
   late final pulumi.Output<String> fingerprint;
+
   /// URL to the `HealthAggregationPolicy` resource. Must be set. Must
   /// be regional and in the same region as the `HealthSource`. Can be
   /// mutated.
   late final pulumi.Output<String?> healthAggregationPolicy;
+
   /// Name of the resource. Provided by the client when the resource is created.
   /// The name must be 1-63 characters long, and comply with RFC1035.
   /// Specifically, the name must be 1-63 characters long and match the regular
@@ -359,18 +365,23 @@ class RegionHealthSource extends pulumi.CustomResource {
   /// be a dash, lowercase letter, or digit, except the last character, which
   /// cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// URL of the region where the health source resides.
   late final pulumi.Output<String> region;
+
   /// Server-defined URL with id for the resource.
   late final pulumi.Output<String> selfLinkWithId;
+
   /// Specifies the type of the `HealthSource`. The only allowed value
   /// is `BACKEND_SERVICE`. Must be specified when the
   /// `HealthSource` is created, and cannot be mutated.
   /// Possible values are: `BACKEND_SERVICE`.
   late final pulumi.Output<String> sourceType;
+
   /// URLs to the source resources. Must be size 1. Must be a
   /// `BackendService` if the `sourceType` is `BACKEND_SERVICE`. The
   /// `BackendService` must have load balancing scheme
@@ -392,16 +403,18 @@ class RegionHealthSource extends pulumi.CustomResource {
     RegionHealthSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionHealthSource:RegionHealthSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionHealthSource:RegionHealthSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
-    healthAggregationPolicy = registerOutput<String?>('healthAggregationPolicy');
+    healthAggregationPolicy = registerOutput<String?>(
+      'healthAggregationPolicy',
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -429,16 +442,18 @@ class RegionHealthSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionHealthSource:RegionHealthSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionHealthSource:RegionHealthSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
-    healthAggregationPolicy = registerOutput<String?>('healthAggregationPolicy');
+    healthAggregationPolicy = registerOutput<String?>(
+      'healthAggregationPolicy',
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -460,8 +475,10 @@ class RegionHealthSource extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
-    healthAggregationPolicy = registerOutput<String?>('healthAggregationPolicy');
-    this.name = registerOutput<String>('name');
+    healthAggregationPolicy = registerOutput<String?>(
+      'healthAggregationPolicy',
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLinkWithId = registerOutput<String>('selfLinkWithId');

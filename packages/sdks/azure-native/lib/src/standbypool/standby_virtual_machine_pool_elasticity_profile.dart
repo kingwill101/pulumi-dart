@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the elasticity profile.
-class StandbyVirtualMachinePoolElasticityProfile {
+class const StandbyVirtualMachinePoolElasticityProfile({
   /// Specifies the maximum number of virtual machines in the standby virtual machine pool.
-  final pulumi.Input<double> maxReadyCapacity;
+  required final pulumi.Input<double> maxReadyCapacity,
+
   /// Specifies the desired minimum number of virtual machines in the standby virtual machine pool. MinReadyCapacity cannot exceed MaxReadyCapacity.
-  final pulumi.Input<double?>? minReadyCapacity;
-
-  /// Creates a new [StandbyVirtualMachinePoolElasticityProfile].
-  /// [maxReadyCapacity] Specifies the maximum number of virtual machines in the standby virtual machine pool.
-  /// [minReadyCapacity] Specifies the desired minimum number of virtual machines in the standby virtual machine pool. MinReadyCapacity cannot exceed MaxReadyCapacity.
-  const StandbyVirtualMachinePoolElasticityProfile({
-    required this.maxReadyCapacity,
-    this.minReadyCapacity,
-  });
-
+  final pulumi.Input<double?>? minReadyCapacity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxReadyCapacity': maxReadyCapacity,
@@ -24,10 +17,16 @@ class StandbyVirtualMachinePoolElasticityProfile {
     };
   }
 
-  factory StandbyVirtualMachinePoolElasticityProfile.fromMap(Map<String, dynamic> map) {
-    return StandbyVirtualMachinePoolElasticityProfile(
-      maxReadyCapacity: pulumi.Input.fromValue((map['maxReadyCapacity'] as num).toDouble()),
-      minReadyCapacity: (() { final guardedValue = map['minReadyCapacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxReadyCapacity: pulumi.decodeInput(
+        map['maxReadyCapacity'],
+        pulumi.decodeNumber,
+      ),
+      minReadyCapacity: pulumi.decodeOptionalInput(
+        map['minReadyCapacity'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the Active Directory account type for Azure Storage.
-enum AccountType implements pulumi.PulumiEnum<String> {
+enum AccountType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUser("User"),
   valueComputer("Computer");
 
-  const AccountType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AccountType fromValue(String value) {
-    for (final item in AccountType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AccountType value: $value');
-  }
+  static AccountType fromValue(String value) => switch (value) {
+    "User" => .valueUser,
+    "Computer" => .valueComputer,
+    _ => throw ArgumentError('Unknown AccountType value: $value'),
+  };
 }

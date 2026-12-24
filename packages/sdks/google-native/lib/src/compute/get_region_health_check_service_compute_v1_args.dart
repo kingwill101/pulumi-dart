@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionHealthCheckService.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_region_health_check_service_compute_v1_args_doc}
-class GetRegionHealthCheckServiceComputeV1Args {
-  final pulumi.Input<String> healthCheckService;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionHealthCheckServiceComputeV1Args].
-  /// [healthCheckService] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionHealthCheckServiceComputeV1Args({
-    required this.healthCheckService,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionHealthCheckServiceComputeV1Args({
+  required final pulumi.Input<String> healthCheckService,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'healthCheckService': healthCheckService,
@@ -29,11 +19,14 @@ class GetRegionHealthCheckServiceComputeV1Args {
     };
   }
 
-  factory GetRegionHealthCheckServiceComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetRegionHealthCheckServiceComputeV1Args(
-      healthCheckService: pulumi.Input.fromValue(map['healthCheckService'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthCheckService: pulumi.decodeInput(
+        map['healthCheckService'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

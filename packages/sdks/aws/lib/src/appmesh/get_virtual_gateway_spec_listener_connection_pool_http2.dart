@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualGatewaySpecListenerConnectionPoolHttp2 {
-  final pulumi.Input<int> maxRequests;
-
-  /// Creates a new [GetVirtualGatewaySpecListenerConnectionPoolHttp2].
-  /// [maxRequests] Required.
-  const GetVirtualGatewaySpecListenerConnectionPoolHttp2({
-    required this.maxRequests,
-  });
-
+class const GetVirtualGatewaySpecListenerConnectionPoolHttp2({
+  required final pulumi.Input<int> maxRequests,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxRequests': maxRequests,
-    };
+    return <String, dynamic>{'maxRequests': maxRequests};
   }
 
-  factory GetVirtualGatewaySpecListenerConnectionPoolHttp2.fromMap(Map<String, dynamic> map) {
-    return GetVirtualGatewaySpecListenerConnectionPoolHttp2(
-      maxRequests: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxRequests'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxRequests: pulumi.decodeInput(map['maxRequests'], pulumi.decodeInt),
     );
   }
 }

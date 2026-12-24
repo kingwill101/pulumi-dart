@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationReplay.
 /// {@endtemplate}
 /// {@macro pulumi_policysimulator_v1_get_organization_replay_args_doc}
-class GetOrganizationReplayArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> replayId;
-
-  /// Creates a new [GetOrganizationReplayArgs].
-  /// [location] Required.
-  /// [organizationId] Required.
-  /// [replayId] Required.
-  const GetOrganizationReplayArgs({
-    required this.location,
-    required this.organizationId,
-    required this.replayId,
-  });
-
+class const GetOrganizationReplayArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> replayId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetOrganizationReplayArgs {
     };
   }
 
-  factory GetOrganizationReplayArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationReplayArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      replayId: pulumi.Input.fromValue(map['replayId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      replayId: pulumi.decodeInput(map['replayId'], pulumi.decodeString),
     );
   }
 }

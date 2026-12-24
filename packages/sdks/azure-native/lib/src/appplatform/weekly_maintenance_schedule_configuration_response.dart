@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Weekly planned maintenance
-class WeeklyMaintenanceScheduleConfigurationResponse {
+class const WeeklyMaintenanceScheduleConfigurationResponse({
   /// The day to run the maintenance job
-  final pulumi.Input<String> day;
+  required final pulumi.Input<String> day,
+
   /// The duration time to run the maintenance job, specified in ISO8601 format, e.g. PT8H
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// The frequency to run the maintenance job
   /// Expected value is 'Weekly'.
-  final pulumi.Input<String> frequency;
+  required final pulumi.Input<String> frequency,
+
   /// The hour to run the maintenance job
-  final pulumi.Input<int> hour;
-
-  /// Creates a new [WeeklyMaintenanceScheduleConfigurationResponse].
-  /// [day] The day to run the maintenance job
-  /// [duration] The duration time to run the maintenance job, specified in ISO8601 format, e.g. PT8H
-  /// [frequency] The frequency to run the maintenance job
-  /// [hour] The hour to run the maintenance job
-  const WeeklyMaintenanceScheduleConfigurationResponse({
-    required this.day,
-    required this.duration,
-    required this.frequency,
-    required this.hour,
-  });
-
+  required final pulumi.Input<int> hour,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'day': day,
@@ -35,12 +26,12 @@ class WeeklyMaintenanceScheduleConfigurationResponse {
     };
   }
 
-  factory WeeklyMaintenanceScheduleConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return WeeklyMaintenanceScheduleConfigurationResponse(
-      day: pulumi.Input.fromValue(map['day'] as String),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      frequency: pulumi.Input.fromValue(map['frequency'] as String),
-      hour: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hour'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      day: pulumi.decodeInput(map['day'], pulumi.decodeString),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      frequency: pulumi.decodeInput(map['frequency'], pulumi.decodeString),
+      hour: pulumi.decodeInput(map['hour'], pulumi.decodeInt),
     );
   }
 }

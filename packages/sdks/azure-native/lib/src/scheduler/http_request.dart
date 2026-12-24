@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HttpRequest {
+class const HttpRequest({
   /// Gets or sets the authentication method of the request.
-  final pulumi.Input<dynamic>? authentication;
+  final pulumi.Input<dynamic>? authentication,
+
   /// Gets or sets the request body.
-  final pulumi.Input<String?>? body;
+  final pulumi.Input<String?>? body,
+
   /// Gets or sets the headers.
-  final pulumi.Input<Map<String, String>?>? headers;
+  final pulumi.Input<Map<String, String>?>? headers,
+
   /// Gets or sets the method of the request.
-  final pulumi.Input<String?>? method;
+  final pulumi.Input<String?>? method,
+
   /// Gets or sets the URI of the request.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [HttpRequest].
-  /// [authentication] Gets or sets the authentication method of the request.
-  /// [body] Gets or sets the request body.
-  /// [headers] Gets or sets the headers.
-  /// [method] Gets or sets the method of the request.
-  /// [uri] Gets or sets the URI of the request.
-  const HttpRequest({
-    this.authentication,
-    this.body,
-    this.headers,
-    this.method,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authentication': ?authentication,
@@ -38,13 +28,19 @@ class HttpRequest {
     };
   }
 
-  factory HttpRequest.fromMap(Map<String, dynamic> map) {
-    return HttpRequest(
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      method: (() { final guardedValue = map['method']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        (value) => value,
+      ),
+      body: pulumi.decodeOptionalInput(map['body'], pulumi.decodeString),
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      method: pulumi.decodeOptionalInput(map['method'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

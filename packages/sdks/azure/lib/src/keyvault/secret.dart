@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secret_args.dart';
 import 'secret_state.dart';
 
@@ -369,33 +370,45 @@ import 'secret_state.dart';
 class Secret extends pulumi.CustomResource {
   /// Specifies the content type for the Key Vault Secret.
   late final pulumi.Output<String?> contentType;
+
   /// Expiration UTC datetime (Y-m-d'T'H:M:S'Z').
   late final pulumi.Output<String?> expirationDate;
+
   /// The ID of the Key Vault where the Secret should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> keyVaultId;
+
   /// Specifies the name of the Key Vault Secret. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Key not usable before the provided UTC datetime (Y-m-d'T'H:M:S'Z').
   late final pulumi.Output<String?> notBeforeDate;
+
   /// The (Versioned) ID for this Key Vault Secret. This property points to a specific version of a Key Vault Secret, as such using this won't auto-rotate values if used in other Azure Services.
   late final pulumi.Output<String> resourceId;
+
   /// The Versionless ID of the Key Vault Secret. This property allows other Azure Services (that support it) to auto-rotate their value when the Key Vault Secret is updated.
   late final pulumi.Output<String> resourceVersionlessId;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the value of the Key Vault Secret. Changing this will create a new version of the Key Vault Secret.
   late final pulumi.Output<String?> value;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Specifies the value of the Key Vault Secret. Changing this will create a new version of the Key Vault Secret.
   ///
   /// &gt; **Note:** One of `value` or `valueWo` must be specified.
   late final pulumi.Output<String?> valueWo;
+
   /// An integer value used to trigger an update for `valueWo`. This property should be incremented when updating `valueWo`.
   ///
   /// &gt; **Note:** Key Vault strips newlines. To preserve newlines in multi-line secrets try replacing them with `\n` or by base 64 encoding them with `replace(file("mySecretFile"), "/\n/", "\n")` or `base64encode(file("mySecretFile"))`, respectively.
   late final pulumi.Output<int?> valueWoVersion;
+
   /// The current version of the Key Vault Secret.
   late final pulumi.Output<String> version;
+
   /// The Base ID of the Key Vault Secret.
   late final pulumi.Output<String> versionlessId;
 
@@ -403,17 +416,14 @@ class Secret extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Secret]. {@macro pulumi_keyvault_secret_secret_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Secret(
-    String name, {
-    SecretArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:keyvault/secret:Secret',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['value', 'valueWo'],
-        ) {
+  Secret(String name, {SecretArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:keyvault/secret:Secret',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+        additionalSecretOutputs: const ['value', 'valueWo'],
+      ) {
     contentType = registerOutput<String?>('contentType');
     expirationDate = registerOutput<String?>('expirationDate');
     keyVaultId = registerOutput<String>('keyVaultId');
@@ -421,7 +431,13 @@ class Secret extends pulumi.CustomResource {
     notBeforeDate = registerOutput<String?>('notBeforeDate');
     resourceId = registerOutput<String>('resourceId');
     resourceVersionlessId = registerOutput<String>('resourceVersionlessId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
     valueWo = registerOutput<String?>('valueWo', isSecret: true);
     valueWoVersion = registerOutput<int?>('valueWoVersion');
@@ -448,11 +464,11 @@ class Secret extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/secret:Secret',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:keyvault/secret:Secret',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     contentType = registerOutput<String?>('contentType');
     expirationDate = registerOutput<String?>('expirationDate');
     keyVaultId = registerOutput<String>('keyVaultId');
@@ -460,7 +476,13 @@ class Secret extends pulumi.CustomResource {
     notBeforeDate = registerOutput<String?>('notBeforeDate');
     resourceId = registerOutput<String>('resourceId');
     resourceVersionlessId = registerOutput<String>('resourceVersionlessId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
     valueWo = registerOutput<String?>('valueWo', isSecret: true);
     valueWoVersion = registerOutput<int?>('valueWoVersion');
@@ -475,17 +497,23 @@ class Secret extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value', 'valueWo'],
+        additionalSecretOutputs: const ['value', 'valueWo'],
         isResourceReference: true,
       ) {
     contentType = registerOutput<String?>('contentType');
     expirationDate = registerOutput<String?>('expirationDate');
     keyVaultId = registerOutput<String>('keyVaultId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     notBeforeDate = registerOutput<String?>('notBeforeDate');
     resourceId = registerOutput<String>('resourceId');
     resourceVersionlessId = registerOutput<String>('resourceVersionlessId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
     valueWo = registerOutput<String?>('valueWo', isSecret: true);
     valueWoVersion = registerOutput<int?>('valueWoVersion');

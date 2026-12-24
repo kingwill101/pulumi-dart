@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes what transforms are applied before matching
-enum Transform implements pulumi.PulumiEnum<String> {
+enum Transform(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   lowercase("Lowercase"),
   uppercase("Uppercase"),
   trim("Trim"),
@@ -9,16 +10,13 @@ enum Transform implements pulumi.PulumiEnum<String> {
   urlEncode("UrlEncode"),
   removeNulls("RemoveNulls");
 
-  const Transform(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Transform fromValue(String value) {
-    for (final item in Transform.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Transform value: $value');
-  }
+  static Transform fromValue(String value) => switch (value) {
+    "Lowercase" => .lowercase,
+    "Uppercase" => .uppercase,
+    "Trim" => .trim,
+    "UrlDecode" => .urlDecode,
+    "UrlEncode" => .urlEncode,
+    "RemoveNulls" => .removeNulls,
+    _ => throw ArgumentError('Unknown Transform value: $value'),
+  };
 }

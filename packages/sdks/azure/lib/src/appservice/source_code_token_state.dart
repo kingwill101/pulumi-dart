@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SourceCodeToken resources.
-class SourceCodeTokenState {
+class const SourceCodeTokenState({
   /// The OAuth access token.
-  final pulumi.Input<String?>? token;
+  final pulumi.Input<String?>? token,
+
   /// The OAuth access token secret.
-  final pulumi.Input<String?>? tokenSecret;
+  final pulumi.Input<String?>? tokenSecret,
+
   /// The source control type. Possible values are `BitBucket`, `Dropbox`, `GitHub` and `OneDrive`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [SourceCodeTokenState].
-  /// [token] The OAuth access token.
-  /// [tokenSecret] The OAuth access token secret.
-  /// [type] The source control type. Possible values are `BitBucket`, `Dropbox`, `GitHub` and `OneDrive`.
-  const SourceCodeTokenState({
-    this.token,
-    this.tokenSecret,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'token': ?token,
@@ -29,11 +21,14 @@ class SourceCodeTokenState {
     };
   }
 
-  factory SourceCodeTokenState.fromMap(Map<String, dynamic> map) {
-    return SourceCodeTokenState(
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenSecret: (() { final guardedValue = map['tokenSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      token: pulumi.decodeOptionalInput(map['token'], pulumi.decodeString),
+      tokenSecret: pulumi.decodeOptionalInput(
+        map['tokenSecret'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

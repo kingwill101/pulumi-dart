@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum DomainType implements pulumi.PulumiEnum<String> {
+enum DomainType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   standard("standard"),
   vpc("vpc");
 
-  const DomainType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DomainType fromValue(String value) {
-    for (final item in DomainType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DomainType value: $value');
-  }
+  static DomainType fromValue(String value) => switch (value) {
+    "standard" => .standard,
+    "vpc" => .vpc,
+    _ => throw ArgumentError('Unknown DomainType value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_transit_site_wan_args.dart';
 import 'magic_transit_site_wan_state.dart';
 import 'magic_transit_site_wan_static_addressing.dart';
@@ -231,6 +232,7 @@ import 'magic_transit_site_wan_static_addressing.dart';
 class MagicTransitSiteWan extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
+
   /// Magic WAN health check rate for tunnels created on this link. The default value is `mid`.
   /// Available values: "low", "mid", "high".
   late final pulumi.Output<String> healthCheckRate;
@@ -238,14 +240,20 @@ class MagicTransitSiteWan extends pulumi.CustomResource {
   late final pulumi.Output<String?> name;
   late final pulumi.Output<int> physport;
   late final pulumi.Output<int?> priority;
+
   /// Provisioned download rate of the WAN circuit in kilobits per second.
   late final pulumi.Output<int?> provisionedDownloadKbps;
+
   /// Provisioned upload rate of the WAN circuit in kilobits per second.
   late final pulumi.Output<int?> provisionedUploadKbps;
+
   /// Identifier
   late final pulumi.Output<String> siteId;
+
   /// Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary*address when the site is in high availability mode.
-  late final pulumi.Output<MagicTransitSiteWanStaticAddressing?> staticAddressing;
+  late final pulumi.Output<MagicTransitSiteWanStaticAddressing?>
+  staticAddressing;
+
   /// VLAN ID. Use zero for untagged.
   late final pulumi.Output<int?> vlanTag;
 
@@ -258,11 +266,11 @@ class MagicTransitSiteWan extends pulumi.CustomResource {
     MagicTransitSiteWanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSiteWan:MagicTransitSiteWan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicTransitSiteWan:MagicTransitSiteWan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     healthCheckRate = registerOutput<String>('healthCheckRate');
     loadBalanceInnerFlows = registerOutput<bool>('loadBalanceInnerFlows');
@@ -272,7 +280,13 @@ class MagicTransitSiteWan extends pulumi.CustomResource {
     provisionedDownloadKbps = registerOutput<int?>('provisionedDownloadKbps');
     provisionedUploadKbps = registerOutput<int?>('provisionedUploadKbps');
     siteId = registerOutput<String>('siteId');
-    staticAddressing = registerOutput<MagicTransitSiteWanStaticAddressing?>('staticAddressing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteWanStaticAddressing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    staticAddressing = registerOutput<MagicTransitSiteWanStaticAddressing?>(
+      'staticAddressing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicTransitSiteWanStaticAddressing.fromMap,
+      ),
+    );
     vlanTag = registerOutput<int?>('vlanTag');
   }
 
@@ -295,11 +309,11 @@ class MagicTransitSiteWan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSiteWan:MagicTransitSiteWan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicTransitSiteWan:MagicTransitSiteWan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     healthCheckRate = registerOutput<String>('healthCheckRate');
     loadBalanceInnerFlows = registerOutput<bool>('loadBalanceInnerFlows');
@@ -309,7 +323,13 @@ class MagicTransitSiteWan extends pulumi.CustomResource {
     provisionedDownloadKbps = registerOutput<int?>('provisionedDownloadKbps');
     provisionedUploadKbps = registerOutput<int?>('provisionedUploadKbps');
     siteId = registerOutput<String>('siteId');
-    staticAddressing = registerOutput<MagicTransitSiteWanStaticAddressing?>('staticAddressing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteWanStaticAddressing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    staticAddressing = registerOutput<MagicTransitSiteWanStaticAddressing?>(
+      'staticAddressing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicTransitSiteWanStaticAddressing.fromMap,
+      ),
+    );
     vlanTag = registerOutput<int?>('vlanTag');
   }
 
@@ -325,13 +345,19 @@ class MagicTransitSiteWan extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     healthCheckRate = registerOutput<String>('healthCheckRate');
     loadBalanceInnerFlows = registerOutput<bool>('loadBalanceInnerFlows');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     physport = registerOutput<int>('physport');
     priority = registerOutput<int?>('priority');
     provisionedDownloadKbps = registerOutput<int?>('provisionedDownloadKbps');
     provisionedUploadKbps = registerOutput<int?>('provisionedUploadKbps');
     siteId = registerOutput<String>('siteId');
-    staticAddressing = registerOutput<MagicTransitSiteWanStaticAddressing?>('staticAddressing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteWanStaticAddressing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    staticAddressing = registerOutput<MagicTransitSiteWanStaticAddressing?>(
+      'staticAddressing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicTransitSiteWanStaticAddressing.fromMap,
+      ),
+    );
     vlanTag = registerOutput<int?>('vlanTag');
   }
 }

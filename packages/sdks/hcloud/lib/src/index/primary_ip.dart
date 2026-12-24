@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'primary_ip_args.dart';
 import 'primary_ip_state.dart';
 
@@ -261,24 +262,34 @@ import 'primary_ip_state.dart';
 class PrimaryIp extends pulumi.CustomResource {
   /// ID of the resource the Primary IP should be assigned to.
   late final pulumi.Output<int> assigneeId;
+
   /// Type of the resource the Primary IP should be assigned to.
   late final pulumi.Output<String> assigneeType;
+
   /// Whether auto delete is enabled. Setting `autoDelete` to `true` is not recommended, because if a server assigned to the managed ip is deleted, it will also delete the primary IP which will break the terraform state.
   late final pulumi.Output<bool> autoDelete;
+
   /// Name of the Datacenter for the Primary IP. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
   late final pulumi.Output<String> datacenter;
+
   /// Whether delete protection is enabled.
   late final pulumi.Output<bool> deleteProtection;
+
   /// IP address of the Primary IP.
   late final pulumi.Output<String> ipAddress;
+
   /// IP network of the Primary IP for IPv6 addresses. Only set if `type` is `ipv6`.
   late final pulumi.Output<String> ipNetwork;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Location for the Primary IP. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
   late final pulumi.Output<String> location;
+
   /// Name of the Primary IP.
   late final pulumi.Output<String> name;
+
   /// Type of the Primary IP (`ipv4` or `ipv6`).
   late final pulumi.Output<String> type;
 
@@ -291,11 +302,11 @@ class PrimaryIp extends pulumi.CustomResource {
     PrimaryIpArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/primaryIp:PrimaryIp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/primaryIp:PrimaryIp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     assigneeId = registerOutput<int>('assigneeId');
     assigneeType = registerOutput<String>('assigneeType');
     autoDelete = registerOutput<bool>('autoDelete');
@@ -303,7 +314,13 @@ class PrimaryIp extends pulumi.CustomResource {
     deleteProtection = registerOutput<bool>('deleteProtection');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -328,11 +345,11 @@ class PrimaryIp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/primaryIp:PrimaryIp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/primaryIp:PrimaryIp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assigneeId = registerOutput<int>('assigneeId');
     assigneeType = registerOutput<String>('assigneeType');
     autoDelete = registerOutput<bool>('autoDelete');
@@ -340,7 +357,13 @@ class PrimaryIp extends pulumi.CustomResource {
     deleteProtection = registerOutput<bool>('deleteProtection');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -362,9 +385,15 @@ class PrimaryIp extends pulumi.CustomResource {
     deleteProtection = registerOutput<bool>('deleteProtection');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

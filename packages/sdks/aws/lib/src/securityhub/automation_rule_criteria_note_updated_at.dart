@@ -1,39 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automation_rule_criteria_note_updated_at_date_range.dart';
 
-class AutomationRuleCriteriaNoteUpdatedAt {
+class const AutomationRuleCriteriaNoteUpdatedAt({
   /// A configuration block of the date range for the date filter. See dateRange below for more details.
-  final pulumi.Input<AutomationRuleCriteriaNoteUpdatedAtDateRange?>? dateRange;
+  final pulumi.Input<AutomationRuleCriteriaNoteUpdatedAtDateRange?>? dateRange,
+
   /// An end date for the date filter. Required with `start` if `dateRange` is not specified.
-  final pulumi.Input<String?>? end;
+  final pulumi.Input<String?>? end,
+
   /// A start date for the date filter. Required with `end` if `dateRange` is not specified.
-  final pulumi.Input<String?>? start;
-
-  /// Creates a new [AutomationRuleCriteriaNoteUpdatedAt].
-  /// [dateRange] A configuration block of the date range for the date filter. See dateRange below for more details.
-  /// [end] An end date for the date filter. Required with `start` if `dateRange` is not specified.
-  /// [start] A start date for the date filter. Required with `end` if `dateRange` is not specified.
-  const AutomationRuleCriteriaNoteUpdatedAt({
-    this.dateRange,
-    this.end,
-    this.start,
-  });
-
+  final pulumi.Input<String?>? start,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dateRange': ?pulumi.Input.mapOptionalInputValue<AutomationRuleCriteriaNoteUpdatedAtDateRange, Map<String, dynamic>>(dateRange, (value) => value.toMap()),
+      'dateRange':
+          ?pulumi.Input.mapOptionalInputValue<
+            AutomationRuleCriteriaNoteUpdatedAtDateRange,
+            Map<String, dynamic>
+          >(dateRange, (value) => value.toMap()),
       'end': ?end,
       'start': ?start,
     };
   }
 
-  factory AutomationRuleCriteriaNoteUpdatedAt.fromMap(Map<String, dynamic> map) {
-    return AutomationRuleCriteriaNoteUpdatedAt(
-      dateRange: (() { final guardedValue = map['dateRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AutomationRuleCriteriaNoteUpdatedAtDateRange.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      end: (() { final guardedValue = map['end']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dateRange: pulumi.decodeOptionalObjectInput(
+        map['dateRange'],
+        AutomationRuleCriteriaNoteUpdatedAtDateRange.fromMap,
+      ),
+      end: pulumi.decodeOptionalInput(map['end'], pulumi.decodeString),
+      start: pulumi.decodeOptionalInput(map['start'], pulumi.decodeString),
     );
   }
 }

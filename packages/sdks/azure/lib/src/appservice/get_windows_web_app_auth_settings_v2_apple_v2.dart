@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppAuthSettingsV2AppleV2 {
+class const GetWindowsWebAppAuthSettingsV2AppleV2({
   /// The OAuth 2.0 client ID used by the app for authentication.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-  final pulumi.Input<String> clientSecretSettingName;
+  required final pulumi.Input<String> clientSecretSettingName,
+
   /// The list of Login scopes that are requested as part of Microsoft Account authentication.
-  final pulumi.Input<List<String>> loginScopes;
-
-  /// Creates a new [GetWindowsWebAppAuthSettingsV2AppleV2].
-  /// [clientId] The OAuth 2.0 client ID used by the app for authentication.
-  /// [clientSecretSettingName] The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-  /// [loginScopes] The list of Login scopes that are requested as part of Microsoft Account authentication.
-  const GetWindowsWebAppAuthSettingsV2AppleV2({
-    required this.clientId,
-    required this.clientSecretSettingName,
-    required this.loginScopes,
-  });
-
+  required final pulumi.Input<List<String>> loginScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -28,11 +20,17 @@ class GetWindowsWebAppAuthSettingsV2AppleV2 {
     };
   }
 
-  factory GetWindowsWebAppAuthSettingsV2AppleV2.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppAuthSettingsV2AppleV2(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecretSettingName: pulumi.Input.fromValue(map['clientSecretSettingName'] as String),
-      loginScopes: pulumi.Input.fromValue((map['loginScopes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecretSettingName: pulumi.decodeInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      loginScopes: pulumi.decodeInput(
+        map['loginScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

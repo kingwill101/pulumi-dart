@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KeyvaluestoreKey.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_keyvaluestore_key_keyvaluestore_key_args_doc}
-class KeyvaluestoreKeyArgs {
+class const KeyvaluestoreKeyArgs({
   /// Key to put.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// ARN of the Key Value Store.
-  final pulumi.Input<String> keyValueStoreArn;
+  required final pulumi.Input<String> keyValueStoreArn,
+
   /// Value to put.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [KeyvaluestoreKeyArgs].
-  /// [key] Key to put.
-  /// [keyValueStoreArn] ARN of the Key Value Store.
-  /// [value] Value to put.
-  const KeyvaluestoreKeyArgs({
-    required this.key,
-    required this.keyValueStoreArn,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -32,11 +24,14 @@ class KeyvaluestoreKeyArgs {
     };
   }
 
-  factory KeyvaluestoreKeyArgs.fromMap(Map<String, dynamic> map) {
-    return KeyvaluestoreKeyArgs(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      keyValueStoreArn: pulumi.Input.fromValue(map['keyValueStoreArn'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      keyValueStoreArn: pulumi.decodeInput(
+        map['keyValueStoreArn'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFeedbackMessage.
 /// {@endtemplate}
 /// {@macro pulumi_datalabeling_v1beta1_get_feedback_message_args_doc}
-class GetFeedbackMessageArgs {
-  final pulumi.Input<String> annotatedDatasetId;
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> feedbackMessageId;
-  final pulumi.Input<String> feedbackThreadId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFeedbackMessageArgs].
-  /// [annotatedDatasetId] Required.
-  /// [datasetId] Required.
-  /// [feedbackMessageId] Required.
-  /// [feedbackThreadId] Required.
-  /// [project] Optional.
-  const GetFeedbackMessageArgs({
-    required this.annotatedDatasetId,
-    required this.datasetId,
-    required this.feedbackMessageId,
-    required this.feedbackThreadId,
-    this.project,
-  });
-
+class const GetFeedbackMessageArgs({
+  required final pulumi.Input<String> annotatedDatasetId,
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> feedbackMessageId,
+  required final pulumi.Input<String> feedbackThreadId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotatedDatasetId': annotatedDatasetId,
@@ -37,13 +23,22 @@ class GetFeedbackMessageArgs {
     };
   }
 
-  factory GetFeedbackMessageArgs.fromMap(Map<String, dynamic> map) {
-    return GetFeedbackMessageArgs(
-      annotatedDatasetId: pulumi.Input.fromValue(map['annotatedDatasetId'] as String),
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      feedbackMessageId: pulumi.Input.fromValue(map['feedbackMessageId'] as String),
-      feedbackThreadId: pulumi.Input.fromValue(map['feedbackThreadId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotatedDatasetId: pulumi.decodeInput(
+        map['annotatedDatasetId'],
+        pulumi.decodeString,
+      ),
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      feedbackMessageId: pulumi.decodeInput(
+        map['feedbackMessageId'],
+        pulumi.decodeString,
+      ),
+      feedbackThreadId: pulumi.decodeInput(
+        map['feedbackThreadId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

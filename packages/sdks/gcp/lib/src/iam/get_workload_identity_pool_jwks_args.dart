@@ -6,27 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadIdentityPoolJwks.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_workload_identity_pool_jwks_get_workload_identity_pool_jwks_args_doc}
-class GetWorkloadIdentityPoolJwksArgs {
+class const GetWorkloadIdentityPoolJwksArgs({
   /// The JWKS URI to retrieve the public keys from (e.g. from `google_iam_workload_identity_pool_openid_config.jwks_uri`).
   ///
   /// - - -
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetWorkloadIdentityPoolJwksArgs].
-  /// [resourceName] The JWKS URI to retrieve the public keys from (e.g. from `google_iam_workload_identity_pool_openid_config.jwks_uri`).
-  const GetWorkloadIdentityPoolJwksArgs({
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceName': resourceName,
-    };
+    return <String, dynamic>{'resourceName': resourceName};
   }
 
-  factory GetWorkloadIdentityPoolJwksArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadIdentityPoolJwksArgs(
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

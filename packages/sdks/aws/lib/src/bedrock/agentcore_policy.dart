@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_policy_args.dart';
 import 'agentcore_policy_definition.dart';
 import 'agentcore_policy_state.dart';
@@ -195,21 +196,28 @@ import 'agentcore_policy_timeouts.dart';
 class AgentcorePolicy extends pulumi.CustomResource {
   /// Policy definition. See `definition` Block for details.
   late final pulumi.Output<AgentcorePolicyDefinition> definition;
+
   /// Description of the policy.
   late final pulumi.Output<String?> description;
+
   /// Name of the policy. Must be 1-48 characters and match the pattern `^[A-Za-z][A-Za-z0-9_]*$`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// ARN of the Policy.
   late final pulumi.Output<String> policyArn;
+
   /// Identifier of the Policy Engine that owns this policy. Changing this forces a new resource to be created.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> policyEngineId;
+
   /// Identifier of the Policy.
   late final pulumi.Output<String> policyId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<AgentcorePolicyTimeouts?> timeouts;
+
   /// Controls whether validation findings cause policy creation or update to fail. Valid values: `FAIL_ON_ANY_FINDINGS`, `IGNORE_ALL_FINDINGS`. Defaults to `FAIL_ON_ANY_FINDINGS`.
   late final pulumi.Output<String?> validationMode;
 
@@ -222,19 +230,27 @@ class AgentcorePolicy extends pulumi.CustomResource {
     AgentcorePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcorePolicy:AgentcorePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    definition = registerOutput<AgentcorePolicyDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcorePolicy:AgentcorePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    definition = registerOutput<AgentcorePolicyDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcorePolicyDefinition.fromMap),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     policyArn = registerOutput<String>('policyArn');
     policyEngineId = registerOutput<String>('policyEngineId');
     policyId = registerOutput<String>('policyId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<AgentcorePolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcorePolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcorePolicyTimeouts.fromMap),
+    );
     validationMode = registerOutput<String?>('validationMode');
   }
 
@@ -257,19 +273,27 @@ class AgentcorePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcorePolicy:AgentcorePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    definition = registerOutput<AgentcorePolicyDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcorePolicy:AgentcorePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    definition = registerOutput<AgentcorePolicyDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcorePolicyDefinition.fromMap),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     policyArn = registerOutput<String>('policyArn');
     policyEngineId = registerOutput<String>('policyEngineId');
     policyId = registerOutput<String>('policyId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<AgentcorePolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcorePolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcorePolicyTimeouts.fromMap),
+    );
     validationMode = registerOutput<String?>('validationMode');
   }
 
@@ -282,14 +306,22 @@ class AgentcorePolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    definition = registerOutput<AgentcorePolicyDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<AgentcorePolicyDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcorePolicyDefinition.fromMap),
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyArn = registerOutput<String>('policyArn');
     policyEngineId = registerOutput<String>('policyEngineId');
     policyId = registerOutput<String>('policyId');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<AgentcorePolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcorePolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcorePolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcorePolicyTimeouts.fromMap),
+    );
     validationMode = registerOutput<String?>('validationMode');
   }
 }

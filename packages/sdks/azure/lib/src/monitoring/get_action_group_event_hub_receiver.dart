@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetActionGroupEventHubReceiver {
+class const GetActionGroupEventHubReceiver({
   /// The name of the specific Event Hub queue.
-  final pulumi.Input<String> eventHubName;
+  required final pulumi.Input<String> eventHubName,
+
   /// The namespace name of the Event Hub.
-  final pulumi.Input<String> eventHubNamespace;
+  required final pulumi.Input<String> eventHubNamespace,
+
   /// Specifies the name of the Action Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID for the subscription containing this Event Hub. Default to the subscription ID of the Action Group.
-  final pulumi.Input<String> subscriptionId;
+  required final pulumi.Input<String> subscriptionId,
+
   /// The Tenant ID for the subscription containing this Event Hub.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// Indicates whether to use common alert schema.
-  final pulumi.Input<bool?>? useCommonAlertSchema;
-
-  /// Creates a new [GetActionGroupEventHubReceiver].
-  /// [eventHubName] The name of the specific Event Hub queue.
-  /// [eventHubNamespace] The namespace name of the Event Hub.
-  /// [name] Specifies the name of the Action Group.
-  /// [subscriptionId] The ID for the subscription containing this Event Hub. Default to the subscription ID of the Action Group.
-  /// [tenantId] The Tenant ID for the subscription containing this Event Hub.
-  /// [useCommonAlertSchema] Indicates whether to use common alert schema.
-  const GetActionGroupEventHubReceiver({
-    required this.eventHubName,
-    required this.eventHubNamespace,
-    required this.name,
-    required this.subscriptionId,
-    required this.tenantId,
-    this.useCommonAlertSchema,
-  });
-
+  final pulumi.Input<bool?>? useCommonAlertSchema,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventHubName': eventHubName,
@@ -43,14 +32,26 @@ class GetActionGroupEventHubReceiver {
     };
   }
 
-  factory GetActionGroupEventHubReceiver.fromMap(Map<String, dynamic> map) {
-    return GetActionGroupEventHubReceiver(
-      eventHubName: pulumi.Input.fromValue(map['eventHubName'] as String),
-      eventHubNamespace: pulumi.Input.fromValue(map['eventHubNamespace'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      useCommonAlertSchema: (() { final guardedValue = map['useCommonAlertSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventHubName: pulumi.decodeInput(
+        map['eventHubName'],
+        pulumi.decodeString,
+      ),
+      eventHubNamespace: pulumi.decodeInput(
+        map['eventHubNamespace'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      useCommonAlertSchema: pulumi.decodeOptionalInput(
+        map['useCommonAlertSchema'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents an Azure Monitor Workspace (AMW) account used for emitting metrics.
-class AmwAccount {
+class const AmwAccount({
   /// The ARM resource ID of the managed identity with access to the source account.
-  final pulumi.Input<String> identity;
+  required final pulumi.Input<String> identity,
+
   /// The ARM resource ID of the account where metrics are emitted.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [AmwAccount].
-  /// [identity] The ARM resource ID of the managed identity with access to the source account.
-  /// [resourceId] The ARM resource ID of the account where metrics are emitted.
-  const AmwAccount({
-    required this.identity,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identity': identity,
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'identity': identity, 'resourceId': resourceId};
   }
 
-  factory AmwAccount.fromMap(Map<String, dynamic> map) {
-    return AmwAccount(
-      identity: pulumi.Input.fromValue(map['identity'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeInput(map['identity'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

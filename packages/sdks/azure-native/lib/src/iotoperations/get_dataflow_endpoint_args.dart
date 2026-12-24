@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataflowEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperations_get_dataflow_endpoint_args_doc}
-class GetDataflowEndpointArgs {
+class const GetDataflowEndpointArgs({
   /// Name of Instance dataflowEndpoint resource
-  final pulumi.Input<String> dataflowEndpointName;
+  required final pulumi.Input<String> dataflowEndpointName,
+
   /// Name of instance.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataflowEndpointArgs].
-  /// [dataflowEndpointName] Name of Instance dataflowEndpoint resource
-  /// [instanceName] Name of instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDataflowEndpointArgs({
-    required this.dataflowEndpointName,
-    required this.instanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataflowEndpointName': dataflowEndpointName,
@@ -32,11 +24,20 @@ class GetDataflowEndpointArgs {
     };
   }
 
-  factory GetDataflowEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataflowEndpointArgs(
-      dataflowEndpointName: pulumi.Input.fromValue(map['dataflowEndpointName'] as String),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataflowEndpointName: pulumi.decodeInput(
+        map['dataflowEndpointName'],
+        pulumi.decodeString,
+      ),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

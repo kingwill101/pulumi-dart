@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetColumnLevelPermissionRule {
+class const DataSetColumnLevelPermissionRule({
   /// Array of column names.
-  final pulumi.Input<List<String>?>? columnNames;
+  final pulumi.Input<List<String>?>? columnNames,
+
   /// Array of ARNs for Amazon QuickSight users or groups.
-  final pulumi.Input<List<String>?>? principals;
-
-  /// Creates a new [DataSetColumnLevelPermissionRule].
-  /// [columnNames] Array of column names.
-  /// [principals] Array of ARNs for Amazon QuickSight users or groups.
-  const DataSetColumnLevelPermissionRule({
-    this.columnNames,
-    this.principals,
-  });
-
+  final pulumi.Input<List<String>?>? principals,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnNames': ?columnNames,
@@ -23,10 +16,16 @@ class DataSetColumnLevelPermissionRule {
     };
   }
 
-  factory DataSetColumnLevelPermissionRule.fromMap(Map<String, dynamic> map) {
-    return DataSetColumnLevelPermissionRule(
-      columnNames: (() { final guardedValue = map['columnNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      principals: (() { final guardedValue = map['principals']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnNames: pulumi.decodeOptionalInput(
+        map['columnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principals: pulumi.decodeOptionalInput(
+        map['principals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

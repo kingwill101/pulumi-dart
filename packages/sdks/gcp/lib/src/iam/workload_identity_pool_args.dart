@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workload_identity_pool_attestation_rule.dart';
 import 'workload_identity_pool_inline_certificate_issuance_config.dart';
 import 'workload_identity_pool_inline_trust_config.dart';
@@ -9,39 +10,48 @@ import 'workload_identity_pool_inline_trust_config.dart';
 /// The set of arguments for WorkloadIdentityPool.
 /// {@endtemplate}
 /// {@macro pulumi_iam_workload_identity_pool_workload_identity_pool_args_doc}
-class WorkloadIdentityPoolArgs {
+class const WorkloadIdentityPoolArgs({
   /// Defines which workloads can receive an identity within a pool. When an AttestationRule is
   /// defined under a managed identity, matching workloads may receive that identity. A maximum of
   /// 50 AttestationRules can be set.
   /// Structure is documented below.
-  final pulumi.Input<List<WorkloadIdentityPoolAttestationRule>?>? attestationRules;
+  final pulumi.Input<List<WorkloadIdentityPoolAttestationRule>?>?
+  attestationRules,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// A description of the pool. Cannot exceed 256 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use
   /// existing tokens to access resources. If the pool is re-enabled, existing tokens grant
   /// access again.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// A display name for the pool. Cannot exceed 32 characters.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Represents configuration for generating mutual TLS (mTLS) certificates for the identities
   /// within this pool. Defines the Certificate Authority (CA) pool resources and configurations
   /// required for issuance and rotation of mTLS workload certificates.
   /// Structure is documented below.
-  final pulumi.Input<WorkloadIdentityPoolInlineCertificateIssuanceConfig?>? inlineCertificateIssuanceConfig;
+  final pulumi.Input<WorkloadIdentityPoolInlineCertificateIssuanceConfig?>?
+  inlineCertificateIssuanceConfig,
+
   /// Represents config to add additional trusted trust domains. Defines configuration for extending
   /// trust to additional trust domains. By establishing trust with another domain, the current
   /// domain will recognize and accept certificates issued by entities within the trusted domains.
   /// Note that a trust domain automatically trusts itself, eliminating the need for explicit
   /// configuration.
   /// Structure is documented below.
-  final pulumi.Input<WorkloadIdentityPoolInlineTrustConfig?>? inlineTrustConfig;
+  final pulumi.Input<WorkloadIdentityPoolInlineTrustConfig?>? inlineTrustConfig,
+
   /// The mode for the pool is operating in. Pools with an unspecified mode will operate as if they
   /// are in `FEDERATION_ONLY` mode.
   /// &gt; **Note** This field cannot be changed after the Workload Identity Pool is created. While
@@ -65,66 +75,87 @@ class WorkloadIdentityPoolArgs {
   /// * `spiffe://&lt;trust-domain&gt;/ns/&lt;kubernetes-namespace&gt;/sa/&lt;kubernetes-service-account&gt;`
   /// * `spiffe://&lt;trust-domain&gt;/resources/&lt;resource-scope&gt;/&lt;resource-name&gt;`
   /// Possible values are: `FEDERATION_ONLY`, `TRUST_DOMAIN`, `SYSTEM_TRUST_DOMAIN`.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The ID to use for the pool, which becomes the final component of the resource name. This
   /// value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix
   /// `gcp-` is reserved for use by Google, and may not be specified.
-  final pulumi.Input<String> workloadIdentityPoolId;
-
-  /// Creates a new [WorkloadIdentityPoolArgs].
-  /// [attestationRules] Defines which workloads can receive an identity within a pool. When an AttestationRule is
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] A description of the pool. Cannot exceed 256 characters.
-  /// [disabled] Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use
-  /// [displayName] A display name for the pool. Cannot exceed 32 characters.
-  /// [inlineCertificateIssuanceConfig] Represents configuration for generating mutual TLS (mTLS) certificates for the identities
-  /// [inlineTrustConfig] Represents config to add additional trusted trust domains. Defines configuration for extending
-  /// [mode] The mode for the pool is operating in. Pools with an unspecified mode will operate as if they
-  /// [project] The ID of the project in which the resource belongs.
-  /// [workloadIdentityPoolId] The ID to use for the pool, which becomes the final component of the resource name. This
-  const WorkloadIdentityPoolArgs({
-    this.attestationRules,
-    this.deletionPolicy,
-    this.description,
-    this.disabled,
-    this.displayName,
-    this.inlineCertificateIssuanceConfig,
-    this.inlineTrustConfig,
-    this.mode,
-    this.project,
-    required this.workloadIdentityPoolId,
-  });
-
+  required final pulumi.Input<String> workloadIdentityPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'attestationRules': ?pulumi.Input.mapOptionalInputValue<List<WorkloadIdentityPoolAttestationRule>, List<Map<String, dynamic>>>(attestationRules, (value) => pulumi.Input.encodeList<WorkloadIdentityPoolAttestationRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'attestationRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WorkloadIdentityPoolAttestationRule>,
+            List<Map<String, dynamic>>
+          >(
+            attestationRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WorkloadIdentityPoolAttestationRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'deletionPolicy': ?deletionPolicy,
       'description': ?description,
       'disabled': ?disabled,
       'displayName': ?displayName,
-      'inlineCertificateIssuanceConfig': ?pulumi.Input.mapOptionalInputValue<WorkloadIdentityPoolInlineCertificateIssuanceConfig, Map<String, dynamic>>(inlineCertificateIssuanceConfig, (value) => value.toMap()),
-      'inlineTrustConfig': ?pulumi.Input.mapOptionalInputValue<WorkloadIdentityPoolInlineTrustConfig, Map<String, dynamic>>(inlineTrustConfig, (value) => value.toMap()),
+      'inlineCertificateIssuanceConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkloadIdentityPoolInlineCertificateIssuanceConfig,
+            Map<String, dynamic>
+          >(inlineCertificateIssuanceConfig, (value) => value.toMap()),
+      'inlineTrustConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkloadIdentityPoolInlineTrustConfig,
+            Map<String, dynamic>
+          >(inlineTrustConfig, (value) => value.toMap()),
       'mode': ?mode,
       'project': ?project,
       'workloadIdentityPoolId': workloadIdentityPoolId,
     };
   }
 
-  factory WorkloadIdentityPoolArgs.fromMap(Map<String, dynamic> map) {
-    return WorkloadIdentityPoolArgs(
-      attestationRules: (() { final guardedValue = map['attestationRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WorkloadIdentityPoolAttestationRule>(guardedValue, (value) => WorkloadIdentityPoolAttestationRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inlineCertificateIssuanceConfig: (() { final guardedValue = map['inlineCertificateIssuanceConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkloadIdentityPoolInlineCertificateIssuanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      inlineTrustConfig: (() { final guardedValue = map['inlineTrustConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkloadIdentityPoolInlineTrustConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadIdentityPoolId: pulumi.Input.fromValue(map['workloadIdentityPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestationRules: pulumi.decodeOptionalInput(
+        map['attestationRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkloadIdentityPoolAttestationRule.fromMap,
+        ),
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      inlineCertificateIssuanceConfig: pulumi.decodeOptionalObjectInput(
+        map['inlineCertificateIssuanceConfig'],
+        WorkloadIdentityPoolInlineCertificateIssuanceConfig.fromMap,
+      ),
+      inlineTrustConfig: pulumi.decodeOptionalObjectInput(
+        map['inlineTrustConfig'],
+        WorkloadIdentityPoolInlineTrustConfig.fromMap,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workloadIdentityPoolId: pulumi.decodeInput(
+        map['workloadIdentityPoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

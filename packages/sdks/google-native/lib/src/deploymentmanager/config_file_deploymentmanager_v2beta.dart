@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigFileDeploymentmanagerV2beta {
+class const ConfigFileDeploymentmanagerV2beta({
   /// The contents of the file.
-  final pulumi.Input<String?>? content;
-
-  /// Creates a new [ConfigFileDeploymentmanagerV2beta].
-  /// [content] The contents of the file.
-  const ConfigFileDeploymentmanagerV2beta({
-    this.content,
-  });
-
+  final pulumi.Input<String?>? content,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': ?content,
-    };
+    return <String, dynamic>{'content': ?content};
   }
 
-  factory ConfigFileDeploymentmanagerV2beta.fromMap(Map<String, dynamic> map) {
-    return ConfigFileDeploymentmanagerV2beta(
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
     );
   }
 }

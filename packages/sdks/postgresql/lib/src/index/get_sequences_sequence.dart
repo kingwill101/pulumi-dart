@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSequencesSequence {
+class const GetSequencesSequence({
   /// The sequence's data type as defined in ``information_schema.sequences``.
-  final pulumi.Input<String> dataType;
+  required final pulumi.Input<String> dataType,
+
   /// The sequence name.
-  final pulumi.Input<String> objectName;
+  required final pulumi.Input<String> objectName,
+
   /// The parent schema.
-  final pulumi.Input<String> schemaName;
-
-  /// Creates a new [GetSequencesSequence].
-  /// [dataType] The sequence's data type as defined in ``information_schema.sequences``.
-  /// [objectName] The sequence name.
-  /// [schemaName] The parent schema.
-  const GetSequencesSequence({
-    required this.dataType,
-    required this.objectName,
-    required this.schemaName,
-  });
-
+  required final pulumi.Input<String> schemaName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataType': dataType,
@@ -28,11 +20,11 @@ class GetSequencesSequence {
     };
   }
 
-  factory GetSequencesSequence.fromMap(Map<String, dynamic> map) {
-    return GetSequencesSequence(
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
-      objectName: pulumi.Input.fromValue(map['objectName'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
+      objectName: pulumi.decodeInput(map['objectName'], pulumi.decodeString),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
     );
   }
 }

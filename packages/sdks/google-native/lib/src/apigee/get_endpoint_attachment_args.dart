@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEndpointAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_endpoint_attachment_args_doc}
-class GetEndpointAttachmentArgs {
-  final pulumi.Input<String> endpointAttachmentId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetEndpointAttachmentArgs].
-  /// [endpointAttachmentId] Required.
-  /// [organizationId] Required.
-  const GetEndpointAttachmentArgs({
-    required this.endpointAttachmentId,
-    required this.organizationId,
-  });
-
+class const GetEndpointAttachmentArgs({
+  required final pulumi.Input<String> endpointAttachmentId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointAttachmentId': endpointAttachmentId,
@@ -25,10 +17,16 @@ class GetEndpointAttachmentArgs {
     };
   }
 
-  factory GetEndpointAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetEndpointAttachmentArgs(
-      endpointAttachmentId: pulumi.Input.fromValue(map['endpointAttachmentId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointAttachmentId: pulumi.decodeInput(
+        map['endpointAttachmentId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

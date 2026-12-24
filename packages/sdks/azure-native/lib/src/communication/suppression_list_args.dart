@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SuppressionList.
 /// {@endtemplate}
 /// {@macro pulumi_communication_suppression_list_args_doc}
-class SuppressionListArgs {
+class const SuppressionListArgs({
   /// The name of the Domains resource.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The name of the EmailService resource.
-  final pulumi.Input<String> emailServiceName;
+  required final pulumi.Input<String> emailServiceName,
+
   /// The name of the suppression list. This value must match one of the valid sender usernames of the sending domain.
-  final pulumi.Input<String?>? listName;
+  final pulumi.Input<String?>? listName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the suppression list.
-  final pulumi.Input<String?>? suppressionListName;
-
-  /// Creates a new [SuppressionListArgs].
-  /// [domainName] The name of the Domains resource.
-  /// [emailServiceName] The name of the EmailService resource.
-  /// [listName] The name of the suppression list. This value must match one of the valid sender usernames of the sending domain.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [suppressionListName] The name of the suppression list.
-  const SuppressionListArgs({
-    required this.domainName,
-    required this.emailServiceName,
-    this.listName,
-    required this.resourceGroupName,
-    this.suppressionListName,
-  });
-
+  final pulumi.Input<String?>? suppressionListName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -42,13 +32,25 @@ class SuppressionListArgs {
     };
   }
 
-  factory SuppressionListArgs.fromMap(Map<String, dynamic> map) {
-    return SuppressionListArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      emailServiceName: pulumi.Input.fromValue(map['emailServiceName'] as String),
-      listName: (() { final guardedValue = map['listName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      suppressionListName: (() { final guardedValue = map['suppressionListName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      emailServiceName: pulumi.decodeInput(
+        map['emailServiceName'],
+        pulumi.decodeString,
+      ),
+      listName: pulumi.decodeOptionalInput(
+        map['listName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      suppressionListName: pulumi.decodeOptionalInput(
+        map['suppressionListName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

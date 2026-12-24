@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Supported protocols for the customer's endpoint.
-enum AFDEndpointProtocols implements pulumi.PulumiEnum<String> {
+enum AFDEndpointProtocols(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   http("Http"),
   https("Https");
 
-  const AFDEndpointProtocols(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AFDEndpointProtocols fromValue(String value) {
-    for (final item in AFDEndpointProtocols.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AFDEndpointProtocols value: $value');
-  }
+  static AFDEndpointProtocols fromValue(String value) => switch (value) {
+    "Http" => .http,
+    "Https" => .https,
+    _ => throw ArgumentError('Unknown AFDEndpointProtocols value: $value'),
+  };
 }

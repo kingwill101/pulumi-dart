@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BudgetActionSubscriber {
+class const BudgetActionSubscriber({
   /// Address that AWS sends budget notifications to, either an SNS topic or an email.
-  final pulumi.Input<String> address;
+  required final pulumi.Input<String> address,
+
   /// Type of notification that AWS sends to a subscriber. Valid values are `SNS` or `EMAIL`.
-  final pulumi.Input<String> subscriptionType;
-
-  /// Creates a new [BudgetActionSubscriber].
-  /// [address] Address that AWS sends budget notifications to, either an SNS topic or an email.
-  /// [subscriptionType] Type of notification that AWS sends to a subscriber. Valid values are `SNS` or `EMAIL`.
-  const BudgetActionSubscriber({
-    required this.address,
-    required this.subscriptionType,
-  });
-
+  required final pulumi.Input<String> subscriptionType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': address,
@@ -23,10 +16,13 @@ class BudgetActionSubscriber {
     };
   }
 
-  factory BudgetActionSubscriber.fromMap(Map<String, dynamic> map) {
-    return BudgetActionSubscriber(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      subscriptionType: pulumi.Input.fromValue(map['subscriptionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      subscriptionType: pulumi.decodeInput(
+        map['subscriptionType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

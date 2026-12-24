@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of authentication configured.
-enum AuthConfigAuthType implements pulumi.PulumiEnum<String> {
+enum AuthConfigAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   authTypeUnspecified("AUTH_TYPE_UNSPECIFIED"),
   userPassword("USER_PASSWORD"),
   oauth2JwtBearer("OAUTH2_JWT_BEARER"),
@@ -9,16 +10,13 @@ enum AuthConfigAuthType implements pulumi.PulumiEnum<String> {
   sshPublicKey("SSH_PUBLIC_KEY"),
   oauth2AuthCodeFlow("OAUTH2_AUTH_CODE_FLOW");
 
-  const AuthConfigAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthConfigAuthType fromValue(String value) {
-    for (final item in AuthConfigAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthConfigAuthType value: $value');
-  }
+  static AuthConfigAuthType fromValue(String value) => switch (value) {
+    "AUTH_TYPE_UNSPECIFIED" => .authTypeUnspecified,
+    "USER_PASSWORD" => .userPassword,
+    "OAUTH2_JWT_BEARER" => .oauth2JwtBearer,
+    "OAUTH2_CLIENT_CREDENTIALS" => .oauth2ClientCredentials,
+    "SSH_PUBLIC_KEY" => .sshPublicKey,
+    "OAUTH2_AUTH_CODE_FLOW" => .oauth2AuthCodeFlow,
+    _ => throw ArgumentError('Unknown AuthConfigAuthType value: $value'),
+  };
 }

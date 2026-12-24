@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SpringCloudElasticApplicationPerformanceMonitoring.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_spring_cloud_elastic_application_performance_monitoring_spring_cloud_elastic_application_performance_monitoring_args_doc}
-class SpringCloudElasticApplicationPerformanceMonitoringArgs {
+class const SpringCloudElasticApplicationPerformanceMonitoringArgs({
   /// Specifies a list of the packages which should be used to determine whether a stack trace frame is an in-app frame or a library frame. This is a comma separated list of package names.
-  final pulumi.Input<List<String>> applicationPackages;
+  required final pulumi.Input<List<String>> applicationPackages,
+
   /// Specifies whether the Spring Cloud Application Performance Monitoring resource for Application Insights is enabled globally. Defaults to `false`.
-  final pulumi.Input<bool?>? globallyEnabled;
+  final pulumi.Input<bool?>? globallyEnabled,
+
   /// The name which should be used for this Spring Cloud Application Performance Monitoring resource for Elastic. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the server URL. The URL must be fully qualified, including protocol (http or https) and port.
-  final pulumi.Input<String> serverUrl;
+  required final pulumi.Input<String> serverUrl,
+
   /// Specifies the service name which is used to keep all the errors and transactions of your service together and is the primary filter in the Elastic APM user interface.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// The ID of the Spring Cloud Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> springCloudServiceId;
-
-  /// Creates a new [SpringCloudElasticApplicationPerformanceMonitoringArgs].
-  /// [applicationPackages] Specifies a list of the packages which should be used to determine whether a stack trace frame is an in-app frame or a library frame. This is a comma separated list of package names.
-  /// [globallyEnabled] Specifies whether the Spring Cloud Application Performance Monitoring resource for Application Insights is enabled globally. Defaults to `false`.
-  /// [name] The name which should be used for this Spring Cloud Application Performance Monitoring resource for Elastic. Changing this forces a new resource to be created.
-  /// [serverUrl] Specifies the server URL. The URL must be fully qualified, including protocol (http or https) and port.
-  /// [serviceName] Specifies the service name which is used to keep all the errors and transactions of your service together and is the primary filter in the Elastic APM user interface.
-  /// [springCloudServiceId] The ID of the Spring Cloud Service. Changing this forces a new resource to be created.
-  const SpringCloudElasticApplicationPerformanceMonitoringArgs({
-    required this.applicationPackages,
-    this.globallyEnabled,
-    this.name,
-    required this.serverUrl,
-    required this.serviceName,
-    required this.springCloudServiceId,
-  });
-
+  required final pulumi.Input<String> springCloudServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationPackages': applicationPackages,
@@ -47,14 +36,23 @@ class SpringCloudElasticApplicationPerformanceMonitoringArgs {
     };
   }
 
-  factory SpringCloudElasticApplicationPerformanceMonitoringArgs.fromMap(Map<String, dynamic> map) {
-    return SpringCloudElasticApplicationPerformanceMonitoringArgs(
-      applicationPackages: pulumi.Input.fromValue((map['applicationPackages'] as List).cast<String>()),
-      globallyEnabled: (() { final guardedValue = map['globallyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverUrl: pulumi.Input.fromValue(map['serverUrl'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      springCloudServiceId: pulumi.Input.fromValue(map['springCloudServiceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationPackages: pulumi.decodeInput(
+        map['applicationPackages'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      globallyEnabled: pulumi.decodeOptionalInput(
+        map['globallyEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      serverUrl: pulumi.decodeInput(map['serverUrl'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      springCloudServiceId: pulumi.decodeInput(
+        map['springCloudServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

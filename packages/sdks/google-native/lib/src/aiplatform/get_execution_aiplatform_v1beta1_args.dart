@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExecution.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_execution_aiplatform_v1beta1_args_doc}
-class GetExecutionAiplatformV1beta1Args {
-  final pulumi.Input<String> executionId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> metadataStoreId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetExecutionAiplatformV1beta1Args].
-  /// [executionId] Required.
-  /// [location] Required.
-  /// [metadataStoreId] Required.
-  /// [project] Optional.
-  const GetExecutionAiplatformV1beta1Args({
-    required this.executionId,
-    required this.location,
-    required this.metadataStoreId,
-    this.project,
-  });
-
+class const GetExecutionAiplatformV1beta1Args({
+  required final pulumi.Input<String> executionId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> metadataStoreId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executionId': executionId,
@@ -33,12 +21,15 @@ class GetExecutionAiplatformV1beta1Args {
     };
   }
 
-  factory GetExecutionAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetExecutionAiplatformV1beta1Args(
-      executionId: pulumi.Input.fromValue(map['executionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      metadataStoreId: pulumi.Input.fromValue(map['metadataStoreId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executionId: pulumi.decodeInput(map['executionId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      metadataStoreId: pulumi.decodeInput(
+        map['metadataStoreId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

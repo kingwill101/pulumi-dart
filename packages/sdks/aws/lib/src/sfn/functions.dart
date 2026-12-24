@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_activity_args.dart';
 import 'get_activity_result.dart';
 import 'get_alias_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetActivityResult> getActivityOutput(
   GetActivityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sfn/getActivity:getActivity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActivityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sfn/getActivity:getActivity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActivityResult.fromMap);
 }
 
 /// Data source for managing an AWS SFN (Step Functions) State Machine Alias.
@@ -268,11 +271,13 @@ pulumi.Output<GetAliasResult> getAliasOutput(
   GetAliasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sfn/getAlias:getAlias',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sfn/getAlias:getAlias',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAliasResult.fromMap);
 }
 
 /// Use this data source to get the ARN of a State Machine in AWS Step
@@ -399,11 +404,13 @@ pulumi.Output<GetStateMachineResult> getStateMachineOutput(
   GetStateMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sfn/getStateMachine:getStateMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStateMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sfn/getStateMachine:getStateMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStateMachineResult.fromMap);
 }
 
 /// Data source for managing an AWS SFN (Step Functions) State Machine Versions.
@@ -530,9 +537,11 @@ pulumi.Output<GetStateMachineVersionsResult> getStateMachineVersionsOutput(
   GetStateMachineVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sfn/getStateMachineVersions:getStateMachineVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStateMachineVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sfn/getStateMachineVersions:getStateMachineVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStateMachineVersionsResult.fromMap);
 }

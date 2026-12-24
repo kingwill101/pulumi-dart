@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfidentialLedgerCertificateBasedSecurityPrincipal {
+class const GetConfidentialLedgerCertificateBasedSecurityPrincipal({
   /// The Ledger Role to grant this Certificate Security Principal.
-  final pulumi.Input<String> ledgerRoleName;
+  required final pulumi.Input<String> ledgerRoleName,
+
   /// The public key, in PEM format, of the certificate used by this identity to authenticate with the Confidential Ledger.
-  final pulumi.Input<String> pemPublicKey;
-
-  /// Creates a new [GetConfidentialLedgerCertificateBasedSecurityPrincipal].
-  /// [ledgerRoleName] The Ledger Role to grant this Certificate Security Principal.
-  /// [pemPublicKey] The public key, in PEM format, of the certificate used by this identity to authenticate with the Confidential Ledger.
-  const GetConfidentialLedgerCertificateBasedSecurityPrincipal({
-    required this.ledgerRoleName,
-    required this.pemPublicKey,
-  });
-
+  required final pulumi.Input<String> pemPublicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ledgerRoleName': ledgerRoleName,
@@ -23,10 +16,16 @@ class GetConfidentialLedgerCertificateBasedSecurityPrincipal {
     };
   }
 
-  factory GetConfidentialLedgerCertificateBasedSecurityPrincipal.fromMap(Map<String, dynamic> map) {
-    return GetConfidentialLedgerCertificateBasedSecurityPrincipal(
-      ledgerRoleName: pulumi.Input.fromValue(map['ledgerRoleName'] as String),
-      pemPublicKey: pulumi.Input.fromValue(map['pemPublicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ledgerRoleName: pulumi.decodeInput(
+        map['ledgerRoleName'],
+        pulumi.decodeString,
+      ),
+      pemPublicKey: pulumi.decodeInput(
+        map['pemPublicKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

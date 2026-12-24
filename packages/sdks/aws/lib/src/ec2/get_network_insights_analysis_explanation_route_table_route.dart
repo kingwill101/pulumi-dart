@@ -2,42 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkInsightsAnalysisExplanationRouteTableRoute {
-  final pulumi.Input<String> destinationCidr;
-  final pulumi.Input<String> destinationPrefixListId;
-  final pulumi.Input<String> egressOnlyInternetGatewayId;
-  final pulumi.Input<String> gatewayId;
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String> natGatewayId;
-  final pulumi.Input<String> networkInterfaceId;
-  final pulumi.Input<String> origin;
-  final pulumi.Input<String> transitGatewayId;
-  final pulumi.Input<String> vpcPeeringConnectionId;
-
-  /// Creates a new [GetNetworkInsightsAnalysisExplanationRouteTableRoute].
-  /// [destinationCidr] Required.
-  /// [destinationPrefixListId] Required.
-  /// [egressOnlyInternetGatewayId] Required.
-  /// [gatewayId] Required.
-  /// [instanceId] Required.
-  /// [natGatewayId] Required.
-  /// [networkInterfaceId] Required.
-  /// [origin] Required.
-  /// [transitGatewayId] Required.
-  /// [vpcPeeringConnectionId] Required.
-  const GetNetworkInsightsAnalysisExplanationRouteTableRoute({
-    required this.destinationCidr,
-    required this.destinationPrefixListId,
-    required this.egressOnlyInternetGatewayId,
-    required this.gatewayId,
-    required this.instanceId,
-    required this.natGatewayId,
-    required this.networkInterfaceId,
-    required this.origin,
-    required this.transitGatewayId,
-    required this.vpcPeeringConnectionId,
-  });
-
+class const GetNetworkInsightsAnalysisExplanationRouteTableRoute({
+  required final pulumi.Input<String> destinationCidr,
+  required final pulumi.Input<String> destinationPrefixListId,
+  required final pulumi.Input<String> egressOnlyInternetGatewayId,
+  required final pulumi.Input<String> gatewayId,
+  required final pulumi.Input<String> instanceId,
+  required final pulumi.Input<String> natGatewayId,
+  required final pulumi.Input<String> networkInterfaceId,
+  required final pulumi.Input<String> origin,
+  required final pulumi.Input<String> transitGatewayId,
+  required final pulumi.Input<String> vpcPeeringConnectionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationCidr': destinationCidr,
@@ -53,18 +29,39 @@ class GetNetworkInsightsAnalysisExplanationRouteTableRoute {
     };
   }
 
-  factory GetNetworkInsightsAnalysisExplanationRouteTableRoute.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInsightsAnalysisExplanationRouteTableRoute(
-      destinationCidr: pulumi.Input.fromValue(map['destinationCidr'] as String),
-      destinationPrefixListId: pulumi.Input.fromValue(map['destinationPrefixListId'] as String),
-      egressOnlyInternetGatewayId: pulumi.Input.fromValue(map['egressOnlyInternetGatewayId'] as String),
-      gatewayId: pulumi.Input.fromValue(map['gatewayId'] as String),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      natGatewayId: pulumi.Input.fromValue(map['natGatewayId'] as String),
-      networkInterfaceId: pulumi.Input.fromValue(map['networkInterfaceId'] as String),
-      origin: pulumi.Input.fromValue(map['origin'] as String),
-      transitGatewayId: pulumi.Input.fromValue(map['transitGatewayId'] as String),
-      vpcPeeringConnectionId: pulumi.Input.fromValue(map['vpcPeeringConnectionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationCidr: pulumi.decodeInput(
+        map['destinationCidr'],
+        pulumi.decodeString,
+      ),
+      destinationPrefixListId: pulumi.decodeInput(
+        map['destinationPrefixListId'],
+        pulumi.decodeString,
+      ),
+      egressOnlyInternetGatewayId: pulumi.decodeInput(
+        map['egressOnlyInternetGatewayId'],
+        pulumi.decodeString,
+      ),
+      gatewayId: pulumi.decodeInput(map['gatewayId'], pulumi.decodeString),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      natGatewayId: pulumi.decodeInput(
+        map['natGatewayId'],
+        pulumi.decodeString,
+      ),
+      networkInterfaceId: pulumi.decodeInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
+      origin: pulumi.decodeInput(map['origin'], pulumi.decodeString),
+      transitGatewayId: pulumi.decodeInput(
+        map['transitGatewayId'],
+        pulumi.decodeString,
+      ),
+      vpcPeeringConnectionId: pulumi.decodeInput(
+        map['vpcPeeringConnectionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

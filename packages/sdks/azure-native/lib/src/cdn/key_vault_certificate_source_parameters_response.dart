@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the parameters for using a user's KeyVault certificate for securing custom domain.
-class KeyVaultCertificateSourceParametersResponse {
+class const KeyVaultCertificateSourceParametersResponse({
   /// Describes the action that shall be taken when the certificate is removed from Key Vault.
-  final pulumi.Input<String> deleteRule;
+  required final pulumi.Input<String> deleteRule,
+
   /// Resource group of the user's Key Vault containing the SSL certificate
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of Key Vault Secret (representing the full certificate PFX) in Key Vault.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// The version(GUID) of Key Vault Secret in Key Vault.
-  final pulumi.Input<String?>? secretVersion;
+  final pulumi.Input<String?>? secretVersion,
+
   /// Subscription Id of the user's Key Vault containing the SSL certificate
-  final pulumi.Input<String> subscriptionId;
+  required final pulumi.Input<String> subscriptionId,
+
   /// Expected value is 'KeyVaultCertificateSourceParameters'.
-  final pulumi.Input<String> typeName;
+  required final pulumi.Input<String> typeName,
+
   /// Describes the action that shall be taken when the certificate is updated in Key Vault.
-  final pulumi.Input<String> updateRule;
+  required final pulumi.Input<String> updateRule,
+
   /// The name of the user's Key Vault containing the SSL certificate
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [KeyVaultCertificateSourceParametersResponse].
-  /// [deleteRule] Describes the action that shall be taken when the certificate is removed from Key Vault.
-  /// [resourceGroupName] Resource group of the user's Key Vault containing the SSL certificate
-  /// [secretName] The name of Key Vault Secret (representing the full certificate PFX) in Key Vault.
-  /// [secretVersion] The version(GUID) of Key Vault Secret in Key Vault.
-  /// [subscriptionId] Subscription Id of the user's Key Vault containing the SSL certificate
-  /// [typeName] Expected value is 'KeyVaultCertificateSourceParameters'.
-  /// [updateRule] Describes the action that shall be taken when the certificate is updated in Key Vault.
-  /// [vaultName] The name of the user's Key Vault containing the SSL certificate
-  const KeyVaultCertificateSourceParametersResponse({
-    required this.deleteRule,
-    required this.resourceGroupName,
-    required this.secretName,
-    this.secretVersion,
-    required this.subscriptionId,
-    required this.typeName,
-    required this.updateRule,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteRule': deleteRule,
@@ -54,16 +41,25 @@ class KeyVaultCertificateSourceParametersResponse {
     };
   }
 
-  factory KeyVaultCertificateSourceParametersResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultCertificateSourceParametersResponse(
-      deleteRule: pulumi.Input.fromValue(map['deleteRule'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      secretVersion: (() { final guardedValue = map['secretVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
-      updateRule: pulumi.Input.fromValue(map['updateRule'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteRule: pulumi.decodeInput(map['deleteRule'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      secretVersion: pulumi.decodeOptionalInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
+      updateRule: pulumi.decodeInput(map['updateRule'], pulumi.decodeString),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

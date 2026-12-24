@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listListEffectiveVirtualNetworkByNetworkGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_list_list_effective_virtual_network_by_network_group_args_doc}
-class ListListEffectiveVirtualNetworkByNetworkGroupArgs {
+class const ListListEffectiveVirtualNetworkByNetworkGroupArgs({
   /// The name of the network group.
-  final pulumi.Input<String> networkGroupName;
+  required final pulumi.Input<String> networkGroupName,
+
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// When present, the value can be passed to a subsequent query call (together with the same query and scopes used in the current request) to retrieve the next page of data.
-  final pulumi.Input<String?>? skipToken;
-
-  /// Creates a new [ListListEffectiveVirtualNetworkByNetworkGroupArgs].
-  /// [networkGroupName] The name of the network group.
-  /// [networkManagerName] The name of the network manager.
-  /// [resourceGroupName] The name of the resource group.
-  /// [skipToken] When present, the value can be passed to a subsequent query call (together with the same query and scopes used in the current request) to retrieve the next page of data.
-  const ListListEffectiveVirtualNetworkByNetworkGroupArgs({
-    required this.networkGroupName,
-    required this.networkManagerName,
-    required this.resourceGroupName,
-    this.skipToken,
-  });
-
+  final pulumi.Input<String?>? skipToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkGroupName': networkGroupName,
@@ -37,12 +28,24 @@ class ListListEffectiveVirtualNetworkByNetworkGroupArgs {
     };
   }
 
-  factory ListListEffectiveVirtualNetworkByNetworkGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ListListEffectiveVirtualNetworkByNetworkGroupArgs(
-      networkGroupName: pulumi.Input.fromValue(map['networkGroupName'] as String),
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      skipToken: (() { final guardedValue = map['skipToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkGroupName: pulumi.decodeInput(
+        map['networkGroupName'],
+        pulumi.decodeString,
+      ),
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skipToken: pulumi.decodeOptionalInput(
+        map['skipToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

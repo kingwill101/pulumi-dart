@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerDestination.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_partner_destination_args_doc}
-class GetPartnerDestinationArgs {
+class const GetPartnerDestinationArgs({
   /// Name of the partner destination.
-  final pulumi.Input<String> partnerDestinationName;
+  required final pulumi.Input<String> partnerDestinationName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPartnerDestinationArgs].
-  /// [partnerDestinationName] Name of the partner destination.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetPartnerDestinationArgs({
-    required this.partnerDestinationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partnerDestinationName': partnerDestinationName,
@@ -27,10 +20,16 @@ class GetPartnerDestinationArgs {
     };
   }
 
-  factory GetPartnerDestinationArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerDestinationArgs(
-      partnerDestinationName: pulumi.Input.fromValue(map['partnerDestinationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partnerDestinationName: pulumi.decodeInput(
+        map['partnerDestinationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

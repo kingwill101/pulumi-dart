@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsNielsenConfiguration {
+class const ChannelEncoderSettingsNielsenConfiguration({
   /// Distributor ID assigned to your organization by Nielsen.
-  final pulumi.Input<String?>? distributorId;
+  final pulumi.Input<String?>? distributorId,
+
   /// Enables Nielsen PCM to ID3 tagging.
-  final pulumi.Input<String?>? nielsenPcmToId3Tagging;
-
-  /// Creates a new [ChannelEncoderSettingsNielsenConfiguration].
-  /// [distributorId] Distributor ID assigned to your organization by Nielsen.
-  /// [nielsenPcmToId3Tagging] Enables Nielsen PCM to ID3 tagging.
-  const ChannelEncoderSettingsNielsenConfiguration({
-    this.distributorId,
-    this.nielsenPcmToId3Tagging,
-  });
-
+  final pulumi.Input<String?>? nielsenPcmToId3Tagging,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'distributorId': ?distributorId,
@@ -23,10 +16,16 @@ class ChannelEncoderSettingsNielsenConfiguration {
     };
   }
 
-  factory ChannelEncoderSettingsNielsenConfiguration.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsNielsenConfiguration(
-      distributorId: (() { final guardedValue = map['distributorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nielsenPcmToId3Tagging: (() { final guardedValue = map['nielsenPcmToId3Tagging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      distributorId: pulumi.decodeOptionalInput(
+        map['distributorId'],
+        pulumi.decodeString,
+      ),
+      nielsenPcmToId3Tagging: pulumi.decodeOptionalInput(
+        map['nielsenPcmToId3Tagging'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

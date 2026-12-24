@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_availability_set_args.dart';
 import 'get_availability_set_result.dart';
 import 'get_cloud_args.dart';
@@ -48,11 +49,13 @@ pulumi.Output<GetAvailabilitySetResult> getAvailabilitySetOutput(
   GetAvailabilitySetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getAvailabilitySet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvailabilitySetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getAvailabilitySet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvailabilitySetResult.fromMap);
 }
 
 /// Implements Cloud GET method.
@@ -79,11 +82,13 @@ pulumi.Output<GetCloudResult> getCloudOutput(
   GetCloudArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getCloud',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getCloud',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudResult.fromMap);
 }
 
 /// Implements GuestAgent GET method.
@@ -110,11 +115,13 @@ pulumi.Output<GetGuestAgentResult> getGuestAgentOutput(
   GetGuestAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getGuestAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getGuestAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestAgentResult.fromMap);
 }
 
 /// Implements HybridIdentityMetadata GET method.
@@ -141,11 +148,13 @@ pulumi.Output<GetHybridIdentityMetadataResult> getHybridIdentityMetadataOutput(
   GetHybridIdentityMetadataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getHybridIdentityMetadata',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridIdentityMetadataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getHybridIdentityMetadata',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridIdentityMetadataResult.fromMap);
 }
 
 /// Shows an inventory item.
@@ -172,11 +181,13 @@ pulumi.Output<GetInventoryItemResult> getInventoryItemOutput(
   GetInventoryItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getInventoryItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInventoryItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getInventoryItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInventoryItemResult.fromMap);
 }
 
 /// The operation to get the extension.
@@ -203,11 +214,13 @@ pulumi.Output<GetMachineExtensionResult> getMachineExtensionOutput(
   GetMachineExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getMachineExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getMachineExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineExtensionResult.fromMap);
 }
 
 /// Implements GuestAgent GET method.
@@ -232,11 +245,13 @@ pulumi.Output<GetVMInstanceGuestAgentResult> getVMInstanceGuestAgentOutput(
   GetVMInstanceGuestAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getVMInstanceGuestAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVMInstanceGuestAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getVMInstanceGuestAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVMInstanceGuestAgentResult.fromMap);
 }
 
 /// Implements VirtualMachine GET method.
@@ -263,11 +278,13 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }
 
 /// Retrieves information about a virtual machine instance.
@@ -294,11 +311,13 @@ pulumi.Output<GetVirtualMachineInstanceResult> getVirtualMachineInstanceOutput(
   GetVirtualMachineInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getVirtualMachineInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getVirtualMachineInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineInstanceResult.fromMap);
 }
 
 /// Implements VirtualMachineTemplate GET method.
@@ -325,11 +344,13 @@ pulumi.Output<GetVirtualMachineTemplateResult> getVirtualMachineTemplateOutput(
   GetVirtualMachineTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getVirtualMachineTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getVirtualMachineTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineTemplateResult.fromMap);
 }
 
 /// Implements VirtualNetwork GET method.
@@ -356,11 +377,13 @@ pulumi.Output<GetVirtualNetworkResult> getVirtualNetworkOutput(
   GetVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkResult.fromMap);
 }
 
 /// Implements VMMServer GET method.
@@ -387,9 +410,11 @@ pulumi.Output<GetVmmServerResult> getVmmServerOutput(
   GetVmmServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:scvmm:getVmmServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVmmServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:scvmm:getVmmServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVmmServerResult.fromMap);
 }

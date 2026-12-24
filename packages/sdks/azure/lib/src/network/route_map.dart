@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_map_args.dart';
 import 'route_map_rule.dart';
 import 'route_map_state.dart';
@@ -418,8 +419,10 @@ import 'route_map_state.dart';
 class RouteMap extends pulumi.CustomResource {
   /// The name which should be used for this Route Map. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `rule` block as defined below.
   late final pulumi.Output<List<RouteMapRule>?> rules;
+
   /// The resource ID of the Virtual Hub. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualHubId;
 
@@ -432,13 +435,19 @@ class RouteMap extends pulumi.CustomResource {
     RouteMapArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routeMap:RouteMap',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/routeMap:RouteMap',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<RouteMapRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteMapRule>(guardedValue, (value) => RouteMapRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RouteMapRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteMapRule.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -461,13 +470,19 @@ class RouteMap extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routeMap:RouteMap',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/routeMap:RouteMap',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<RouteMapRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteMapRule>(guardedValue, (value) => RouteMapRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RouteMapRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteMapRule.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -480,8 +495,14 @@ class RouteMap extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
-    rules = registerOutput<List<RouteMapRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteMapRule>(guardedValue, (value) => RouteMapRule.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    rules = registerOutput<List<RouteMapRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteMapRule.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 }

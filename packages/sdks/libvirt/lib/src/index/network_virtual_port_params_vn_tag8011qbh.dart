@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkVirtualPortParamsVnTag8011qbh {
+class const NetworkVirtualPortParamsVnTag8011qbh({
   /// Specifies the profile ID for VNTag 8011QBH virtual port parameters.
-  final pulumi.Input<String?>? profileId;
-
-  /// Creates a new [NetworkVirtualPortParamsVnTag8011qbh].
-  /// [profileId] Specifies the profile ID for VNTag 8011QBH virtual port parameters.
-  const NetworkVirtualPortParamsVnTag8011qbh({
-    this.profileId,
-  });
-
+  final pulumi.Input<String?>? profileId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'profileId': ?profileId,
-    };
+    return <String, dynamic>{'profileId': ?profileId};
   }
 
-  factory NetworkVirtualPortParamsVnTag8011qbh.fromMap(Map<String, dynamic> map) {
-    return NetworkVirtualPortParamsVnTag8011qbh(
-      profileId: (() { final guardedValue = map['profileId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      profileId: pulumi.decodeOptionalInput(
+        map['profileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

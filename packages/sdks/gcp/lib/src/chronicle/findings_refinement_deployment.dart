@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'findings_refinement_deployment_args.dart';
 import 'findings_refinement_deployment_detection_exclusion_application.dart';
 import 'findings_refinement_deployment_state.dart';
@@ -299,25 +300,36 @@ class FindingsRefinementDeployment extends pulumi.CustomResource {
   /// Cannot be set to true unless enabled is set to false.
   /// If currently set to true, enabled cannot be updated to true.
   late final pulumi.Output<bool?> archived;
+
   /// Describes the detectors a detection exclusion is applied to.
   /// Structure is documented below.
-  late final pulumi.Output<FindingsRefinementDeploymentDetectionExclusionApplication?> detectionExclusionApplication;
+  late final pulumi.Output<
+    FindingsRefinementDeploymentDetectionExclusionApplication?
+  >
+  detectionExclusionApplication;
+
   /// Whether the findings refinement is currently deployed continuously against
   /// incoming findings.
   late final pulumi.Output<bool?> enabled;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> findingsRefinement;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The resource name of the findings refinement deployment.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/findingsRefinements/{findings_refinement}/deployment
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The timestamp when the findings refinement deployment was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -330,13 +342,22 @@ class FindingsRefinementDeployment extends pulumi.CustomResource {
     FindingsRefinementDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/findingsRefinementDeployment:FindingsRefinementDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/findingsRefinementDeployment:FindingsRefinementDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     archived = registerOutput<bool?>('archived');
-    detectionExclusionApplication = registerOutput<FindingsRefinementDeploymentDetectionExclusionApplication?>('detectionExclusionApplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FindingsRefinementDeploymentDetectionExclusionApplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detectionExclusionApplication =
+        registerOutput<
+          FindingsRefinementDeploymentDetectionExclusionApplication?
+        >(
+          'detectionExclusionApplication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FindingsRefinementDeploymentDetectionExclusionApplication.fromMap,
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     findingsRefinement = registerOutput<String>('findingsRefinement');
     instance = registerOutput<String>('instance');
@@ -365,13 +386,22 @@ class FindingsRefinementDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/findingsRefinementDeployment:FindingsRefinementDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/findingsRefinementDeployment:FindingsRefinementDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     archived = registerOutput<bool?>('archived');
-    detectionExclusionApplication = registerOutput<FindingsRefinementDeploymentDetectionExclusionApplication?>('detectionExclusionApplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FindingsRefinementDeploymentDetectionExclusionApplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detectionExclusionApplication =
+        registerOutput<
+          FindingsRefinementDeploymentDetectionExclusionApplication?
+        >(
+          'detectionExclusionApplication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FindingsRefinementDeploymentDetectionExclusionApplication.fromMap,
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     findingsRefinement = registerOutput<String>('findingsRefinement');
     instance = registerOutput<String>('instance');
@@ -391,12 +421,21 @@ class FindingsRefinementDeployment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     archived = registerOutput<bool?>('archived');
-    detectionExclusionApplication = registerOutput<FindingsRefinementDeploymentDetectionExclusionApplication?>('detectionExclusionApplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FindingsRefinementDeploymentDetectionExclusionApplication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detectionExclusionApplication =
+        registerOutput<
+          FindingsRefinementDeploymentDetectionExclusionApplication?
+        >(
+          'detectionExclusionApplication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FindingsRefinementDeploymentDetectionExclusionApplication.fromMap,
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
     findingsRefinement = registerOutput<String>('findingsRefinement');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

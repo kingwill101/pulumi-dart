@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinationSettingsFont {
+class const ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinationSettingsFont({
   /// Key used to extract the password from EC2 Parameter store.
-  final pulumi.Input<String?>? passwordParam;
+  final pulumi.Input<String?>? passwordParam,
+
   /// Path to a file accessible to the live stream.
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// Username for the server.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinationSettingsFont].
-  /// [passwordParam] Key used to extract the password from EC2 Parameter store.
-  /// [uri] Path to a file accessible to the live stream.
-  /// [username] Username for the server.
-  const ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinationSettingsFont({
-    this.passwordParam,
-    required this.uri,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'passwordParam': ?passwordParam,
@@ -28,11 +20,17 @@ class ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinati
     };
   }
 
-  factory ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinationSettingsFont.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsCaptionDescriptionDestinationSettingsBurnInDestinationSettingsFont(
-      passwordParam: (() { final guardedValue = map['passwordParam']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      passwordParam: pulumi.decodeOptionalInput(
+        map['passwordParam'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

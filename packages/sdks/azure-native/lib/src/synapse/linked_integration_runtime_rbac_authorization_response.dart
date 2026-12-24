@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The role based access control (RBAC) authorization type integration runtime.
-class LinkedIntegrationRuntimeRbacAuthorizationResponse {
+class const LinkedIntegrationRuntimeRbacAuthorizationResponse({
   /// The authorization type for integration runtime sharing.
   /// Expected value is 'RBAC'.
-  final pulumi.Input<String> authorizationType;
+  required final pulumi.Input<String> authorizationType,
+
   /// The resource identifier of the integration runtime to be shared.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [LinkedIntegrationRuntimeRbacAuthorizationResponse].
-  /// [authorizationType] The authorization type for integration runtime sharing.
-  /// [resourceId] The resource identifier of the integration runtime to be shared.
-  const LinkedIntegrationRuntimeRbacAuthorizationResponse({
-    required this.authorizationType,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationType': authorizationType,
@@ -25,10 +18,13 @@ class LinkedIntegrationRuntimeRbacAuthorizationResponse {
     };
   }
 
-  factory LinkedIntegrationRuntimeRbacAuthorizationResponse.fromMap(Map<String, dynamic> map) {
-    return LinkedIntegrationRuntimeRbacAuthorizationResponse(
-      authorizationType: pulumi.Input.fromValue(map['authorizationType'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationType: pulumi.decodeInput(
+        map['authorizationType'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

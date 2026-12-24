@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'compute_settings.dart';
 import 'facility_settings.dart';
 import 'labor_settings.dart';
@@ -10,61 +11,98 @@ import 'security_settings.dart';
 import 'storage_settings.dart';
 
 /// On-premise settings.
-class OnPremiseSettings {
+class const OnPremiseSettings({
   /// Compute settings.
-  final pulumi.Input<ComputeSettings> computeSettings;
+  required final pulumi.Input<ComputeSettings> computeSettings,
+
   /// Facility settings.
-  final pulumi.Input<FacilitySettings> facilitySettings;
+  required final pulumi.Input<FacilitySettings> facilitySettings,
+
   /// Labour settings.
-  final pulumi.Input<LaborSettings> laborSettings;
+  required final pulumi.Input<LaborSettings> laborSettings,
+
   /// Management settings.
-  final pulumi.Input<ManagementSettings?>? managementSettings;
+  final pulumi.Input<ManagementSettings?>? managementSettings,
+
   /// Network settings.
-  final pulumi.Input<NetworkSettings> networkSettings;
+  required final pulumi.Input<NetworkSettings> networkSettings,
+
   /// Security settings.
-  final pulumi.Input<SecuritySettings> securitySettings;
+  required final pulumi.Input<SecuritySettings> securitySettings,
+
   /// Storage settings.
-  final pulumi.Input<StorageSettings> storageSettings;
-
-  /// Creates a new [OnPremiseSettings].
-  /// [computeSettings] Compute settings.
-  /// [facilitySettings] Facility settings.
-  /// [laborSettings] Labour settings.
-  /// [managementSettings] Management settings.
-  /// [networkSettings] Network settings.
-  /// [securitySettings] Security settings.
-  /// [storageSettings] Storage settings.
-  const OnPremiseSettings({
-    required this.computeSettings,
-    required this.facilitySettings,
-    required this.laborSettings,
-    this.managementSettings,
-    required this.networkSettings,
-    required this.securitySettings,
-    required this.storageSettings,
-  });
-
+  required final pulumi.Input<StorageSettings> storageSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'computeSettings': pulumi.Input.mapInputValue<ComputeSettings, Map<String, dynamic>>(computeSettings, (value) => value.toMap()),
-      'facilitySettings': pulumi.Input.mapInputValue<FacilitySettings, Map<String, dynamic>>(facilitySettings, (value) => value.toMap()),
-      'laborSettings': pulumi.Input.mapInputValue<LaborSettings, Map<String, dynamic>>(laborSettings, (value) => value.toMap()),
-      'managementSettings': ?pulumi.Input.mapOptionalInputValue<ManagementSettings, Map<String, dynamic>>(managementSettings, (value) => value.toMap()),
-      'networkSettings': pulumi.Input.mapInputValue<NetworkSettings, Map<String, dynamic>>(networkSettings, (value) => value.toMap()),
-      'securitySettings': pulumi.Input.mapInputValue<SecuritySettings, Map<String, dynamic>>(securitySettings, (value) => value.toMap()),
-      'storageSettings': pulumi.Input.mapInputValue<StorageSettings, Map<String, dynamic>>(storageSettings, (value) => value.toMap()),
+      'computeSettings':
+          pulumi.Input.mapInputValue<ComputeSettings, Map<String, dynamic>>(
+            computeSettings,
+            (value) => value.toMap(),
+          ),
+      'facilitySettings':
+          pulumi.Input.mapInputValue<FacilitySettings, Map<String, dynamic>>(
+            facilitySettings,
+            (value) => value.toMap(),
+          ),
+      'laborSettings':
+          pulumi.Input.mapInputValue<LaborSettings, Map<String, dynamic>>(
+            laborSettings,
+            (value) => value.toMap(),
+          ),
+      'managementSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ManagementSettings,
+            Map<String, dynamic>
+          >(managementSettings, (value) => value.toMap()),
+      'networkSettings':
+          pulumi.Input.mapInputValue<NetworkSettings, Map<String, dynamic>>(
+            networkSettings,
+            (value) => value.toMap(),
+          ),
+      'securitySettings':
+          pulumi.Input.mapInputValue<SecuritySettings, Map<String, dynamic>>(
+            securitySettings,
+            (value) => value.toMap(),
+          ),
+      'storageSettings':
+          pulumi.Input.mapInputValue<StorageSettings, Map<String, dynamic>>(
+            storageSettings,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory OnPremiseSettings.fromMap(Map<String, dynamic> map) {
-    return OnPremiseSettings(
-      computeSettings: pulumi.Input.fromValue(ComputeSettings.fromMap((map['computeSettings']! as Map).cast<String, dynamic>())),
-      facilitySettings: pulumi.Input.fromValue(FacilitySettings.fromMap((map['facilitySettings']! as Map).cast<String, dynamic>())),
-      laborSettings: pulumi.Input.fromValue(LaborSettings.fromMap((map['laborSettings']! as Map).cast<String, dynamic>())),
-      managementSettings: (() { final guardedValue = map['managementSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ManagementSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      networkSettings: pulumi.Input.fromValue(NetworkSettings.fromMap((map['networkSettings']! as Map).cast<String, dynamic>())),
-      securitySettings: pulumi.Input.fromValue(SecuritySettings.fromMap((map['securitySettings']! as Map).cast<String, dynamic>())),
-      storageSettings: pulumi.Input.fromValue(StorageSettings.fromMap((map['storageSettings']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeSettings: pulumi.decodeObjectInput(
+        map['computeSettings'],
+        ComputeSettings.fromMap,
+      ),
+      facilitySettings: pulumi.decodeObjectInput(
+        map['facilitySettings'],
+        FacilitySettings.fromMap,
+      ),
+      laborSettings: pulumi.decodeObjectInput(
+        map['laborSettings'],
+        LaborSettings.fromMap,
+      ),
+      managementSettings: pulumi.decodeOptionalObjectInput(
+        map['managementSettings'],
+        ManagementSettings.fromMap,
+      ),
+      networkSettings: pulumi.decodeObjectInput(
+        map['networkSettings'],
+        NetworkSettings.fromMap,
+      ),
+      securitySettings: pulumi.decodeObjectInput(
+        map['securitySettings'],
+        SecuritySettings.fromMap,
+      ),
+      storageSettings: pulumi.decodeObjectInput(
+        map['storageSettings'],
+        StorageSettings.fromMap,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Key Encryption Key (KEK) information.
-class KeyEncryptionKeyInfo {
+class const KeyEncryptionKeyInfo({
   /// The key URL / identifier.
-  final pulumi.Input<String?>? keyIdentifier;
+  final pulumi.Input<String?>? keyIdentifier,
+
   /// The KeyVault resource ARM Id for key.
-  final pulumi.Input<String?>? keyVaultResourceArmId;
-
-  /// Creates a new [KeyEncryptionKeyInfo].
-  /// [keyIdentifier] The key URL / identifier.
-  /// [keyVaultResourceArmId] The KeyVault resource ARM Id for key.
-  const KeyEncryptionKeyInfo({
-    this.keyIdentifier,
-    this.keyVaultResourceArmId,
-  });
-
+  final pulumi.Input<String?>? keyVaultResourceArmId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyIdentifier': ?keyIdentifier,
@@ -24,10 +17,16 @@ class KeyEncryptionKeyInfo {
     };
   }
 
-  factory KeyEncryptionKeyInfo.fromMap(Map<String, dynamic> map) {
-    return KeyEncryptionKeyInfo(
-      keyIdentifier: (() { final guardedValue = map['keyIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultResourceArmId: (() { final guardedValue = map['keyVaultResourceArmId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyIdentifier: pulumi.decodeOptionalInput(
+        map['keyIdentifier'],
+        pulumi.decodeString,
+      ),
+      keyVaultResourceArmId: pulumi.decodeOptionalInput(
+        map['keyVaultResourceArmId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

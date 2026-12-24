@@ -1,39 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workflow_template_placement_managed_cluster_config.dart';
 
-class WorkflowTemplatePlacementManagedCluster {
+class const WorkflowTemplatePlacementManagedCluster({
   /// Required. The cluster name prefix. A unique cluster name will be formed by appending a random suffix. The name must contain only lower-case letters (a-z), numbers (0-9), and hyphens (-). Must begin with a letter. Cannot begin or end with hyphen. Must consist of between 2 and 35 characters.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Required. The cluster configuration. Structure is documented below.
-  final pulumi.Input<WorkflowTemplatePlacementManagedClusterConfig> config;
+  required final pulumi.Input<WorkflowTemplatePlacementManagedClusterConfig>
+  config,
+
   /// The labels to associate with this cluster. Label keys must be between 1 and 63 characters long, and must conform to the following PCRE regular expression: {0,63} No more than 32 labels can be associated with a given cluster.
-  final pulumi.Input<Map<String, String>?>? labels;
-
-  /// Creates a new [WorkflowTemplatePlacementManagedCluster].
-  /// [clusterName] Required. The cluster name prefix. A unique cluster name will be formed by appending a random suffix. The name must contain only lower-case letters (a-z), numbers (0-9), and hyphens (-). Must begin with a letter. Cannot begin or end with hyphen. Must consist of between 2 and 35 characters.
-  /// [config] Required. The cluster configuration. Structure is documented below.
-  /// [labels] The labels to associate with this cluster. Label keys must be between 1 and 63 characters long, and must conform to the following PCRE regular expression: {0,63} No more than 32 labels can be associated with a given cluster.
-  const WorkflowTemplatePlacementManagedCluster({
-    required this.clusterName,
-    required this.config,
-    this.labels,
-  });
-
+  final pulumi.Input<Map<String, String>?>? labels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
-      'config': pulumi.Input.mapInputValue<WorkflowTemplatePlacementManagedClusterConfig, Map<String, dynamic>>(config, (value) => value.toMap()),
+      'config':
+          pulumi.Input.mapInputValue<
+            WorkflowTemplatePlacementManagedClusterConfig,
+            Map<String, dynamic>
+          >(config, (value) => value.toMap()),
       'labels': ?labels,
     };
   }
 
-  factory WorkflowTemplatePlacementManagedCluster.fromMap(Map<String, dynamic> map) {
-    return WorkflowTemplatePlacementManagedCluster(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      config: pulumi.Input.fromValue(WorkflowTemplatePlacementManagedClusterConfig.fromMap((map['config']! as Map).cast<String, dynamic>())),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      config: pulumi.decodeObjectInput(
+        map['config'],
+        WorkflowTemplatePlacementManagedClusterConfig.fromMap,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

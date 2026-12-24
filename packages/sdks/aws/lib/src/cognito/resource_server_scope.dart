@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceServerScope {
+class const ResourceServerScope({
   /// The scope description.
-  final pulumi.Input<String> scopeDescription;
+  required final pulumi.Input<String> scopeDescription,
+
   /// The scope name.
-  final pulumi.Input<String> scopeName;
-
-  /// Creates a new [ResourceServerScope].
-  /// [scopeDescription] The scope description.
-  /// [scopeName] The scope name.
-  const ResourceServerScope({
-    required this.scopeDescription,
-    required this.scopeName,
-  });
-
+  required final pulumi.Input<String> scopeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scopeDescription': scopeDescription,
@@ -23,10 +16,13 @@ class ResourceServerScope {
     };
   }
 
-  factory ResourceServerScope.fromMap(Map<String, dynamic> map) {
-    return ResourceServerScope(
-      scopeDescription: pulumi.Input.fromValue(map['scopeDescription'] as String),
-      scopeName: pulumi.Input.fromValue(map['scopeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scopeDescription: pulumi.decodeInput(
+        map['scopeDescription'],
+        pulumi.decodeString,
+      ),
+      scopeName: pulumi.decodeInput(map['scopeName'], pulumi.decodeString),
     );
   }
 }

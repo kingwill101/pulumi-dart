@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Credential details of the shares in account.
-class ShareCredentialDetailsResponse {
+class const ShareCredentialDetailsResponse({
   /// Password for the share.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Name of the share.
-  final pulumi.Input<String> shareName;
+  required final pulumi.Input<String> shareName,
+
   /// Type of the share.
-  final pulumi.Input<String> shareType;
+  required final pulumi.Input<String> shareType,
+
   /// Access protocols supported on the device.
-  final pulumi.Input<List<String>> supportedAccessProtocols;
+  required final pulumi.Input<List<String>> supportedAccessProtocols,
+
   /// User name for the share.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [ShareCredentialDetailsResponse].
-  /// [password] Password for the share.
-  /// [shareName] Name of the share.
-  /// [shareType] Type of the share.
-  /// [supportedAccessProtocols] Access protocols supported on the device.
-  /// [userName] User name for the share.
-  const ShareCredentialDetailsResponse({
-    required this.password,
-    required this.shareName,
-    required this.shareType,
-    required this.supportedAccessProtocols,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': password,
@@ -39,13 +29,16 @@ class ShareCredentialDetailsResponse {
     };
   }
 
-  factory ShareCredentialDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ShareCredentialDetailsResponse(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      shareName: pulumi.Input.fromValue(map['shareName'] as String),
-      shareType: pulumi.Input.fromValue(map['shareType'] as String),
-      supportedAccessProtocols: pulumi.Input.fromValue((map['supportedAccessProtocols'] as List).cast<String>()),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      shareName: pulumi.decodeInput(map['shareName'], pulumi.decodeString),
+      shareType: pulumi.decodeInput(map['shareType'], pulumi.decodeString),
+      supportedAccessProtocols: pulumi.decodeInput(
+        map['supportedAccessProtocols'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

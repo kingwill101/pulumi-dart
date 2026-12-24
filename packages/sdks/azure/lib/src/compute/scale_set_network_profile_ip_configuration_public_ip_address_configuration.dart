@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration {
+class const ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration({
   /// The domain name label for the DNS settings.
-  final pulumi.Input<String> domainNameLabel;
+  required final pulumi.Input<String> domainNameLabel,
+
   /// The idle timeout in minutes. This value must be between 4 and 30.
-  final pulumi.Input<int> idleTimeout;
+  required final pulumi.Input<int> idleTimeout,
+
   /// The name of the public IP address configuration
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration].
-  /// [domainNameLabel] The domain name label for the DNS settings.
-  /// [idleTimeout] The idle timeout in minutes. This value must be between 4 and 30.
-  /// [name] The name of the public IP address configuration
-  const ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration({
-    required this.domainNameLabel,
-    required this.idleTimeout,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainNameLabel': domainNameLabel,
@@ -28,11 +20,14 @@ class ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration {
     };
   }
 
-  factory ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration.fromMap(Map<String, dynamic> map) {
-    return ScaleSetNetworkProfileIpConfigurationPublicIpAddressConfiguration(
-      domainNameLabel: pulumi.Input.fromValue(map['domainNameLabel'] as String),
-      idleTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['idleTimeout'])),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainNameLabel: pulumi.decodeInput(
+        map['domainNameLabel'],
+        pulumi.decodeString,
+      ),
+      idleTimeout: pulumi.decodeInput(map['idleTimeout'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

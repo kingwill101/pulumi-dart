@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_interface_attachment_args.dart';
 import 'network_interface_attachment_state.dart';
 
@@ -134,16 +135,22 @@ import 'network_interface_attachment_state.dart';
 class NetworkInterfaceAttachmentEc2 extends pulumi.CustomResource {
   /// ENI Attachment ID.
   late final pulumi.Output<String> attachmentId;
+
   /// Network interface index (int).
   late final pulumi.Output<int> deviceIndex;
+
   /// Instance ID to attach.
   late final pulumi.Output<String> instanceId;
+
   /// Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
   late final pulumi.Output<int> networkCardIndex;
+
   /// ENI ID to attach.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the Network Interface Attachment.
   late final pulumi.Output<String> status;
 
@@ -156,11 +163,11 @@ class NetworkInterfaceAttachmentEc2 extends pulumi.CustomResource {
     NetworkInterfaceAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInterfaceAttachment:NetworkInterfaceAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/networkInterfaceAttachment:NetworkInterfaceAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     attachmentId = registerOutput<String>('attachmentId');
     deviceIndex = registerOutput<int>('deviceIndex');
     instanceId = registerOutput<String>('instanceId');
@@ -189,11 +196,11 @@ class NetworkInterfaceAttachmentEc2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInterfaceAttachment:NetworkInterfaceAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/networkInterfaceAttachment:NetworkInterfaceAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     attachmentId = registerOutput<String>('attachmentId');
     deviceIndex = registerOutput<int>('deviceIndex');
     instanceId = registerOutput<String>('instanceId');

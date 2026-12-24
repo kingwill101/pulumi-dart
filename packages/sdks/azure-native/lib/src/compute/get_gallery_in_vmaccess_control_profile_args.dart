@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGalleryInVMAccessControlProfile.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_gallery_in_vmaccess_control_profile_args_doc}
-class GetGalleryInVMAccessControlProfileArgs {
+class const GetGalleryInVMAccessControlProfileArgs({
   /// The name of the Shared Image Gallery.
-  final pulumi.Input<String> galleryName;
+  required final pulumi.Input<String> galleryName,
+
   /// The name of the gallery inVMAccessControlProfile to be retrieved.
-  final pulumi.Input<String> inVMAccessControlProfileName;
+  required final pulumi.Input<String> inVMAccessControlProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGalleryInVMAccessControlProfileArgs].
-  /// [galleryName] The name of the Shared Image Gallery.
-  /// [inVMAccessControlProfileName] The name of the gallery inVMAccessControlProfile to be retrieved.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetGalleryInVMAccessControlProfileArgs({
-    required this.galleryName,
-    required this.inVMAccessControlProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'galleryName': galleryName,
@@ -32,11 +24,17 @@ class GetGalleryInVMAccessControlProfileArgs {
     };
   }
 
-  factory GetGalleryInVMAccessControlProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetGalleryInVMAccessControlProfileArgs(
-      galleryName: pulumi.Input.fromValue(map['galleryName'] as String),
-      inVMAccessControlProfileName: pulumi.Input.fromValue(map['inVMAccessControlProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      galleryName: pulumi.decodeInput(map['galleryName'], pulumi.decodeString),
+      inVMAccessControlProfileName: pulumi.decodeInput(
+        map['inVMAccessControlProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_sink_args.dart';
 import 'pipeline_sink_config.dart';
 import 'pipeline_sink_format.dart';
@@ -433,23 +434,31 @@ import 'pipeline_sink_used_by.dart';
 class PipelineSink extends pulumi.CustomResource {
   /// Specifies the public ID of the account.
   late final pulumi.Output<String> accountId;
+
   /// Defines the configuration of the R2 Sink.
   late final pulumi.Output<PipelineSinkConfig?> config;
   late final pulumi.Output<String> createdAt;
+
   /// Defines the output data format of a sink.
   late final pulumi.Output<PipelineSinkFormat?> format;
+
   /// Indicates the latest version of this sink.
   late final pulumi.Output<int> latest;
   late final pulumi.Output<String> modifiedAt;
+
   /// Defines the name of the Sink.
   late final pulumi.Output<String> name;
+
   /// Defines the schema of the events in the data stream.
   late final pulumi.Output<PipelineSinkSchema?> schema;
+
   /// Specifies the type of sink.
   /// Available values: "r2", "r2*data*catalog", "basinCatalog".
   late final pulumi.Output<String> type;
+
   /// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
   late final pulumi.Output<List<PipelineSinkUsedBy>> usedBies;
+
   /// Indicates the version of this sink.
   late final pulumi.Output<int> version;
 
@@ -462,21 +471,39 @@ class PipelineSink extends pulumi.CustomResource {
     PipelineSinkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pipelineSink:PipelineSink',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/pipelineSink:PipelineSink',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<PipelineSinkConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<PipelineSinkConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    format = registerOutput<PipelineSinkFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    format = registerOutput<PipelineSinkFormat?>(
+      'format',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkFormat.fromMap),
+    );
     latest = registerOutput<int>('latest');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
-    schema = registerOutput<PipelineSinkSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<PipelineSinkSchema?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkSchema.fromMap),
+    );
     type = registerOutput<String>('type');
-    usedBies = registerOutput<List<PipelineSinkUsedBy>>('usedBies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineSinkUsedBy>(guardedValue, (value) => PipelineSinkUsedBy.fromMap((value as Map).cast<String, dynamic>())); });
+    usedBies = registerOutput<List<PipelineSinkUsedBy>>(
+      'usedBies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineSinkUsedBy.fromMap),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -499,21 +526,39 @@ class PipelineSink extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pipelineSink:PipelineSink',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/pipelineSink:PipelineSink',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<PipelineSinkConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<PipelineSinkConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    format = registerOutput<PipelineSinkFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    format = registerOutput<PipelineSinkFormat?>(
+      'format',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkFormat.fromMap),
+    );
     latest = registerOutput<int>('latest');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
-    schema = registerOutput<PipelineSinkSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<PipelineSinkSchema?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkSchema.fromMap),
+    );
     type = registerOutput<String>('type');
-    usedBies = registerOutput<List<PipelineSinkUsedBy>>('usedBies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineSinkUsedBy>(guardedValue, (value) => PipelineSinkUsedBy.fromMap((value as Map).cast<String, dynamic>())); });
+    usedBies = registerOutput<List<PipelineSinkUsedBy>>(
+      'usedBies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineSinkUsedBy.fromMap),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 
@@ -527,15 +572,33 @@ class PipelineSink extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<PipelineSinkConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<PipelineSinkConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
-    format = registerOutput<PipelineSinkFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    format = registerOutput<PipelineSinkFormat?>(
+      'format',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkFormat.fromMap),
+    );
     latest = registerOutput<int>('latest');
     modifiedAt = registerOutput<String>('modifiedAt');
-    this.name = registerOutput<String>('name');
-    schema = registerOutput<PipelineSinkSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    schema = registerOutput<PipelineSinkSchema?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineSinkSchema.fromMap),
+    );
     type = registerOutput<String>('type');
-    usedBies = registerOutput<List<PipelineSinkUsedBy>>('usedBies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineSinkUsedBy>(guardedValue, (value) => PipelineSinkUsedBy.fromMap((value as Map).cast<String, dynamic>())); });
+    usedBies = registerOutput<List<PipelineSinkUsedBy>>(
+      'usedBies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineSinkUsedBy.fromMap),
+      ),
+    );
     version = registerOutput<int>('version');
   }
 }

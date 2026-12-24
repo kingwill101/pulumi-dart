@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNatAddress.
-class GetNatAddressResult {
+class const GetNatAddressResult({
   /// The static IPV4 address.
-  final String? ipAddress;
+  final String? ipAddress,
+
   /// Resource ID of the NAT address.
-  final String? name;
+  final String? name,
+
   /// State of the nat address.
-  final String? state;
-
-  /// Creates a new [GetNatAddressResult].
-  /// [ipAddress] The static IPV4 address.
-  /// [name] Resource ID of the NAT address.
-  /// [state] State of the nat address.
-  const GetNatAddressResult({
-    this.ipAddress,
-    this.name,
-    this.state,
-  });
-
+  final String? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddress': ?ipAddress,
@@ -28,11 +21,11 @@ class GetNatAddressResult {
     };
   }
 
-  factory GetNatAddressResult.fromMap(Map<String, dynamic> map) {
-    return GetNatAddressResult(
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeOptional(map['ipAddress'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
     );
   }
 }

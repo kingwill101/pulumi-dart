@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRemediationAtManagementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_policyinsights_get_remediation_at_management_group_args_doc}
-class GetRemediationAtManagementGroupArgs {
+class const GetRemediationAtManagementGroupArgs({
   /// Management group ID.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// The namespace for Microsoft Management RP; only "Microsoft.Management" is allowed.
-  final pulumi.Input<String> managementGroupsNamespace;
+  required final pulumi.Input<String> managementGroupsNamespace,
+
   /// The name of the remediation.
-  final pulumi.Input<String> remediationName;
-
-  /// Creates a new [GetRemediationAtManagementGroupArgs].
-  /// [managementGroupId] Management group ID.
-  /// [managementGroupsNamespace] The namespace for Microsoft Management RP; only "Microsoft.Management" is allowed.
-  /// [remediationName] The name of the remediation.
-  const GetRemediationAtManagementGroupArgs({
-    required this.managementGroupId,
-    required this.managementGroupsNamespace,
-    required this.remediationName,
-  });
-
+  required final pulumi.Input<String> remediationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -32,11 +24,20 @@ class GetRemediationAtManagementGroupArgs {
     };
   }
 
-  factory GetRemediationAtManagementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetRemediationAtManagementGroupArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      managementGroupsNamespace: pulumi.Input.fromValue(map['managementGroupsNamespace'] as String),
-      remediationName: pulumi.Input.fromValue(map['remediationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      managementGroupsNamespace: pulumi.decodeInput(
+        map['managementGroupsNamespace'],
+        pulumi.decodeString,
+      ),
+      remediationName: pulumi.decodeInput(
+        map['remediationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

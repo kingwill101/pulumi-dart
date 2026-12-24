@@ -3,36 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering CredentialUserManagedIdentity resources.
-class CredentialUserManagedIdentityState {
+class const CredentialUserManagedIdentityState({
   /// List of tags that can be used for describing the Data Factory Credential.
   ///
   /// &gt; **Note:** Manually altering a Credential resource will cause annotations to be lost, resulting in a change being detected on the next run.
-  final pulumi.Input<List<String>?>? annotations;
+  final pulumi.Input<List<String>?>? annotations,
+
   /// The Data Factory ID in which to associate the Credential with. Changing this forces a new resource.
-  final pulumi.Input<String?>? dataFactoryId;
+  final pulumi.Input<String?>? dataFactoryId,
+
   /// The description for the Data Factory Credential.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The Resouce ID of an existing User Assigned Managed Identity. This can be changed without recreating the resource. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Attempting to create a Credential resource without first assigning the identity to the parent Data Factory will result in an Azure API error.
-  final pulumi.Input<String?>? identityId;
+  final pulumi.Input<String?>? identityId,
+
   /// Specifies the name of the Credential. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [CredentialUserManagedIdentityState].
-  /// [annotations] List of tags that can be used for describing the Data Factory Credential.
-  /// [dataFactoryId] The Data Factory ID in which to associate the Credential with. Changing this forces a new resource.
-  /// [description] The description for the Data Factory Credential.
-  /// [identityId] The Resouce ID of an existing User Assigned Managed Identity. This can be changed without recreating the resource. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the Credential. Changing this forces a new resource to be created.
-  const CredentialUserManagedIdentityState({
-    this.annotations,
-    this.dataFactoryId,
-    this.description,
-    this.identityId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -43,13 +33,25 @@ class CredentialUserManagedIdentityState {
     };
   }
 
-  factory CredentialUserManagedIdentityState.fromMap(Map<String, dynamic> map) {
-    return CredentialUserManagedIdentityState(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      dataFactoryId: (() { final guardedValue = map['dataFactoryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityId: (() { final guardedValue = map['identityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dataFactoryId: pulumi.decodeOptionalInput(
+        map['dataFactoryId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      identityId: pulumi.decodeOptionalInput(
+        map['identityId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_documentai_v1beta3_processor_version_alias_response.dart';
 import 'processor_documentai_v1beta3_args.dart';
 
@@ -7,22 +8,33 @@ import 'processor_documentai_v1beta3_args.dart';
 class ProcessorDocumentaiV1beta3 extends pulumi.CustomResource {
   /// The time the processor was created.
   late final pulumi.Output<String> createTime;
+
   /// The default processor version.
   late final pulumi.Output<String> defaultProcessorVersion;
+
   /// The display name of the processor.
   late final pulumi.Output<String> displayName;
+
   /// The [KMS key](https://cloud.google.com/security-key-management) used for encryption and decryption in CMEK scenarios.
   late final pulumi.Output<String> kmsKeyName;
   late final pulumi.Output<String> location;
+
   /// Immutable. The resource name of the processor. Format: `projects/{project}/locations/{location}/processors/{processor}`
   late final pulumi.Output<String> name;
+
   /// Immutable. The http endpoint that can be called to invoke processing.
   late final pulumi.Output<String> processEndpoint;
+
   /// The processor version aliases.
-  late final pulumi.Output<List<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>> processorVersionAliases;
+  late final pulumi.Output<
+    List<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>
+  >
+  processorVersionAliases;
   late final pulumi.Output<String> project;
+
   /// The state of the processor.
   late final pulumi.Output<String> state;
+
   /// The processor type, such as: `OCR_PROCESSOR`, `INVOICE_PROCESSOR`. To get a list of processor types, see FetchProcessorTypes.
   late final pulumi.Output<String> type;
 
@@ -35,11 +47,14 @@ class ProcessorDocumentaiV1beta3 extends pulumi.CustomResource {
     ProcessorDocumentaiV1beta3Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:documentai/v1beta3:Processor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
+         'google-native:documentai/v1beta3:Processor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     defaultProcessorVersion = registerOutput<String>('defaultProcessorVersion');
     displayName = registerOutput<String>('displayName');
@@ -47,7 +62,19 @@ class ProcessorDocumentaiV1beta3 extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     processEndpoint = registerOutput<String>('processEndpoint');
-    processorVersionAliases = registerOutput<List<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>>('processorVersionAliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>(guardedValue, (value) => GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    processorVersionAliases =
+        registerOutput<
+          List<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>
+        >(
+          'processorVersionAliases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     type = registerOutput<String>('type');
@@ -67,9 +94,21 @@ class ProcessorDocumentaiV1beta3 extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     kmsKeyName = registerOutput<String>('kmsKeyName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     processEndpoint = registerOutput<String>('processEndpoint');
-    processorVersionAliases = registerOutput<List<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>>('processorVersionAliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>(guardedValue, (value) => GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    processorVersionAliases =
+        registerOutput<
+          List<GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse>
+        >(
+          'processorVersionAliases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudDocumentaiV1beta3ProcessorVersionAliasResponse.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     type = registerOutput<String>('type');

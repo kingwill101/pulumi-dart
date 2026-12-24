@@ -2,41 +2,29 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpotFleetRequestLaunchTemplateConfigLaunchTemplateSpecification {
+class const SpotFleetRequestLaunchTemplateConfigLaunchTemplateSpecification({
   /// The ID of the launch template. Conflicts with `name`.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the launch template. Conflicts with `id`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Template version. Unlike the AutoScaling equivalent, does not support `$Latest` or `$Default`, so use the launchTemplate resource's attribute, e.g., `"${aws_launch_template.foo.latest_version}"`. It will use the default version if omitted.
   ///
   /// **Note:** The specified launch template can specify only a subset of the
   /// inputs of `aws.ec2.LaunchTemplate`.  There are limitations on
   /// what you can specify as spot fleet does not support all the attributes that are supported by Auto Scaling groups. [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html#launch-templates-spot-fleet) is currently sparse, but at least `instanceInitiatedShutdownBehavior` is confirmed unsupported.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [SpotFleetRequestLaunchTemplateConfigLaunchTemplateSpecification].
-  /// [id] The ID of the launch template. Conflicts with `name`.
-  /// [name] The name of the launch template. Conflicts with `id`.
-  /// [version] Template version. Unlike the AutoScaling equivalent, does not support `$Latest` or `$Default`, so use the launchTemplate resource's attribute, e.g., `"${aws_launch_template.foo.latest_version}"`. It will use the default version if omitted.
-  const SpotFleetRequestLaunchTemplateConfigLaunchTemplateSpecification({
-    this.id,
-    this.name,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-      'version': ?version,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name, 'version': ?version};
   }
 
-  factory SpotFleetRequestLaunchTemplateConfigLaunchTemplateSpecification.fromMap(Map<String, dynamic> map) {
-    return SpotFleetRequestLaunchTemplateConfigLaunchTemplateSpecification(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

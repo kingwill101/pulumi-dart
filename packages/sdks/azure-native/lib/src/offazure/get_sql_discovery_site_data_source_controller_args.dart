@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlDiscoverySiteDataSourceController.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_get_sql_discovery_site_data_source_controller_args_doc}
-class GetSqlDiscoverySiteDataSourceControllerArgs {
+class const GetSqlDiscoverySiteDataSourceControllerArgs({
   /// SQL Discovery site data source name.
-  final pulumi.Input<String> discoverySiteDataSourceName;
+  required final pulumi.Input<String> discoverySiteDataSourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String> siteName;
+  required final pulumi.Input<String> siteName,
+
   /// SQL site name.
-  final pulumi.Input<String> sqlSiteName;
-
-  /// Creates a new [GetSqlDiscoverySiteDataSourceControllerArgs].
-  /// [discoverySiteDataSourceName] SQL Discovery site data source name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  /// [sqlSiteName] SQL site name.
-  const GetSqlDiscoverySiteDataSourceControllerArgs({
-    required this.discoverySiteDataSourceName,
-    required this.resourceGroupName,
-    required this.siteName,
-    required this.sqlSiteName,
-  });
-
+  required final pulumi.Input<String> sqlSiteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoverySiteDataSourceName': discoverySiteDataSourceName,
@@ -37,12 +28,18 @@ class GetSqlDiscoverySiteDataSourceControllerArgs {
     };
   }
 
-  factory GetSqlDiscoverySiteDataSourceControllerArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlDiscoverySiteDataSourceControllerArgs(
-      discoverySiteDataSourceName: pulumi.Input.fromValue(map['discoverySiteDataSourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
-      sqlSiteName: pulumi.Input.fromValue(map['sqlSiteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoverySiteDataSourceName: pulumi.decodeInput(
+        map['discoverySiteDataSourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
+      sqlSiteName: pulumi.decodeInput(map['sqlSiteName'], pulumi.decodeString),
     );
   }
 }

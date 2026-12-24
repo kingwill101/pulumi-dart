@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LicenseConfiguration resources.
-class LicenseConfigurationState {
+class const LicenseConfigurationState({
   /// The license configuration ARN.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Description of the license configuration.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Number of licenses managed by the license configuration.
-  final pulumi.Input<int?>? licenseCount;
+  final pulumi.Input<int?>? licenseCount,
+
   /// Sets the number of available licenses as a hard limit.
-  final pulumi.Input<bool?>? licenseCountHardLimit;
+  final pulumi.Input<bool?>? licenseCountHardLimit,
+
   /// Dimension to use to track license inventory. Specify either `vCPU`, `Instance`, `Core` or `Socket`.
-  final pulumi.Input<String?>? licenseCountingType;
+  final pulumi.Input<String?>? licenseCountingType,
+
   /// Array of configured License Manager rules.
-  final pulumi.Input<List<String>?>? licenseRules;
+  final pulumi.Input<List<String>?>? licenseRules,
+
   /// Name of the license configuration.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Account ID of the owner of the license configuration.
-  final pulumi.Input<String?>? ownerAccountId;
+  final pulumi.Input<String?>? ownerAccountId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [LicenseConfigurationState].
-  /// [arn] The license configuration ARN.
-  /// [description] Description of the license configuration.
-  /// [licenseCount] Number of licenses managed by the license configuration.
-  /// [licenseCountHardLimit] Sets the number of available licenses as a hard limit.
-  /// [licenseCountingType] Dimension to use to track license inventory. Specify either `vCPU`, `Instance`, `Core` or `Socket`.
-  /// [licenseRules] Array of configured License Manager rules.
-  /// [name] Name of the license configuration.
-  /// [ownerAccountId] Account ID of the owner of the license configuration.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const LicenseConfigurationState({
-    this.arn,
-    this.description,
-    this.licenseCount,
-    this.licenseCountHardLimit,
-    this.licenseCountingType,
-    this.licenseRules,
-    this.name,
-    this.ownerAccountId,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -69,19 +53,43 @@ class LicenseConfigurationState {
     };
   }
 
-  factory LicenseConfigurationState.fromMap(Map<String, dynamic> map) {
-    return LicenseConfigurationState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      licenseCount: (() { final guardedValue = map['licenseCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      licenseCountHardLimit: (() { final guardedValue = map['licenseCountHardLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      licenseCountingType: (() { final guardedValue = map['licenseCountingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      licenseRules: (() { final guardedValue = map['licenseRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerAccountId: (() { final guardedValue = map['ownerAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      licenseCount: pulumi.decodeOptionalInput(
+        map['licenseCount'],
+        pulumi.decodeInt,
+      ),
+      licenseCountHardLimit: pulumi.decodeOptionalInput(
+        map['licenseCountHardLimit'],
+        pulumi.decodeBool,
+      ),
+      licenseCountingType: pulumi.decodeOptionalInput(
+        map['licenseCountingType'],
+        pulumi.decodeString,
+      ),
+      licenseRules: pulumi.decodeOptionalInput(
+        map['licenseRules'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ownerAccountId: pulumi.decodeOptionalInput(
+        map['ownerAccountId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

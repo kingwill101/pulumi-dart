@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Microsoft Defender Container image assessment configuration
-class DefenderCspmGcpOfferingMdcContainersImageAssessment {
+class const DefenderCspmGcpOfferingMdcContainersImageAssessment({
   /// Is Microsoft Defender container image assessment enabled
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The service account email address in GCP for this feature
-  final pulumi.Input<String?>? serviceAccountEmailAddress;
+  final pulumi.Input<String?>? serviceAccountEmailAddress,
+
   /// The workload identity provider id in GCP for this feature
-  final pulumi.Input<String?>? workloadIdentityProviderId;
-
-  /// Creates a new [DefenderCspmGcpOfferingMdcContainersImageAssessment].
-  /// [enabled] Is Microsoft Defender container image assessment enabled
-  /// [serviceAccountEmailAddress] The service account email address in GCP for this feature
-  /// [workloadIdentityProviderId] The workload identity provider id in GCP for this feature
-  const DefenderCspmGcpOfferingMdcContainersImageAssessment({
-    this.enabled,
-    this.serviceAccountEmailAddress,
-    this.workloadIdentityProviderId,
-  });
-
+  final pulumi.Input<String?>? workloadIdentityProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -29,11 +21,17 @@ class DefenderCspmGcpOfferingMdcContainersImageAssessment {
     };
   }
 
-  factory DefenderCspmGcpOfferingMdcContainersImageAssessment.fromMap(Map<String, dynamic> map) {
-    return DefenderCspmGcpOfferingMdcContainersImageAssessment(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      serviceAccountEmailAddress: (() { final guardedValue = map['serviceAccountEmailAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadIdentityProviderId: (() { final guardedValue = map['workloadIdentityProviderId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      serviceAccountEmailAddress: pulumi.decodeOptionalInput(
+        map['serviceAccountEmailAddress'],
+        pulumi.decodeString,
+      ),
+      workloadIdentityProviderId: pulumi.decodeOptionalInput(
+        map['workloadIdentityProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workers_deployment_annotations.dart';
 import 'workers_deployment_args.dart';
 import 'workers_deployment_code_update_strategy.dart';
@@ -226,20 +227,27 @@ import 'workers_deployment_version.dart';
 class WorkersDeployment extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Metadata attached to the deployment.
   late final pulumi.Output<WorkersDeploymentAnnotations> annotations;
   late final pulumi.Output<String> authorEmail;
+
   /// Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
-  late final pulumi.Output<WorkersDeploymentCodeUpdateStrategy?> codeUpdateStrategy;
+  late final pulumi.Output<WorkersDeploymentCodeUpdateStrategy?>
+  codeUpdateStrategy;
   late final pulumi.Output<String> createdOn;
+
   /// If set to true, the deployment will be created even if normally blocked by something such rolling back to an older version when a secret has changed.
   late final pulumi.Output<bool?> force;
+
   /// Name of the script.
   late final pulumi.Output<String> scriptName;
   late final pulumi.Output<String> source;
+
   /// Strategy for routing traffic across the listed versions. `percentage` splits traffic according to each version's `percentage`.
   /// Available values: "percentage".
   late final pulumi.Output<String> strategy;
+
   /// Worker versions included in this deployment. Each object must contain a `versionId` UUID and a `percentage`; percentages across all objects must total 100. In the `cf` CLI, pass the entire array as one JSON value to `--versions`, either inline, for example `--versions '[{"versionId":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f","percentage":100}]'`, or from a JSON file with `--versions @versions.json`.
   late final pulumi.Output<List<WorkersDeploymentVersion>> versions;
 
@@ -252,21 +260,40 @@ class WorkersDeployment extends pulumi.CustomResource {
     WorkersDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersDeployment:WorkersDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workersDeployment:WorkersDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    annotations = registerOutput<WorkersDeploymentAnnotations>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkersDeploymentAnnotations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<WorkersDeploymentAnnotations>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkersDeploymentAnnotations.fromMap,
+      ),
+    );
     authorEmail = registerOutput<String>('authorEmail');
-    codeUpdateStrategy = registerOutput<WorkersDeploymentCodeUpdateStrategy?>('codeUpdateStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkersDeploymentCodeUpdateStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codeUpdateStrategy = registerOutput<WorkersDeploymentCodeUpdateStrategy?>(
+      'codeUpdateStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkersDeploymentCodeUpdateStrategy.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     force = registerOutput<bool?>('force');
     scriptName = registerOutput<String>('scriptName');
     source = registerOutput<String>('source');
     strategy = registerOutput<String>('strategy');
-    versions = registerOutput<List<WorkersDeploymentVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkersDeploymentVersion>(guardedValue, (value) => WorkersDeploymentVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    versions = registerOutput<List<WorkersDeploymentVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkersDeploymentVersion.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [WorkersDeployment] resource's state with the given [name] and [id].
@@ -288,21 +315,40 @@ class WorkersDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersDeployment:WorkersDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workersDeployment:WorkersDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    annotations = registerOutput<WorkersDeploymentAnnotations>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkersDeploymentAnnotations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<WorkersDeploymentAnnotations>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkersDeploymentAnnotations.fromMap,
+      ),
+    );
     authorEmail = registerOutput<String>('authorEmail');
-    codeUpdateStrategy = registerOutput<WorkersDeploymentCodeUpdateStrategy?>('codeUpdateStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkersDeploymentCodeUpdateStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codeUpdateStrategy = registerOutput<WorkersDeploymentCodeUpdateStrategy?>(
+      'codeUpdateStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkersDeploymentCodeUpdateStrategy.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     force = registerOutput<bool?>('force');
     scriptName = registerOutput<String>('scriptName');
     source = registerOutput<String>('source');
     strategy = registerOutput<String>('strategy');
-    versions = registerOutput<List<WorkersDeploymentVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkersDeploymentVersion>(guardedValue, (value) => WorkersDeploymentVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    versions = registerOutput<List<WorkersDeploymentVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkersDeploymentVersion.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WorkersDeployment] resource.
@@ -315,14 +361,33 @@ class WorkersDeployment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    annotations = registerOutput<WorkersDeploymentAnnotations>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkersDeploymentAnnotations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<WorkersDeploymentAnnotations>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkersDeploymentAnnotations.fromMap,
+      ),
+    );
     authorEmail = registerOutput<String>('authorEmail');
-    codeUpdateStrategy = registerOutput<WorkersDeploymentCodeUpdateStrategy?>('codeUpdateStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkersDeploymentCodeUpdateStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    codeUpdateStrategy = registerOutput<WorkersDeploymentCodeUpdateStrategy?>(
+      'codeUpdateStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkersDeploymentCodeUpdateStrategy.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     force = registerOutput<bool?>('force');
     scriptName = registerOutput<String>('scriptName');
     source = registerOutput<String>('source');
     strategy = registerOutput<String>('strategy');
-    versions = registerOutput<List<WorkersDeploymentVersion>>('versions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkersDeploymentVersion>(guardedValue, (value) => WorkersDeploymentVersion.fromMap((value as Map).cast<String, dynamic>())); });
+    versions = registerOutput<List<WorkersDeploymentVersion>>(
+      'versions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkersDeploymentVersion.fromMap),
+      ),
+    );
   }
 }

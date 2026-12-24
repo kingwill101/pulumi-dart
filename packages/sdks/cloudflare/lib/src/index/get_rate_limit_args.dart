@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRateLimit.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_rate_limit_get_rate_limit_args_doc}
-class GetRateLimitArgs {
+class const GetRateLimitArgs({
   /// Defines the unique identifier of the rate limit.
-  final pulumi.Input<String> rateLimitId;
+  required final pulumi.Input<String> rateLimitId,
+
   /// Defines an identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetRateLimitArgs].
-  /// [rateLimitId] Defines the unique identifier of the rate limit.
-  /// [zoneId] Defines an identifier.
-  const GetRateLimitArgs({
-    required this.rateLimitId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rateLimitId': rateLimitId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'rateLimitId': rateLimitId, 'zoneId': ?zoneId};
   }
 
-  factory GetRateLimitArgs.fromMap(Map<String, dynamic> map) {
-    return GetRateLimitArgs(
-      rateLimitId: pulumi.Input.fromValue(map['rateLimitId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rateLimitId: pulumi.decodeInput(map['rateLimitId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

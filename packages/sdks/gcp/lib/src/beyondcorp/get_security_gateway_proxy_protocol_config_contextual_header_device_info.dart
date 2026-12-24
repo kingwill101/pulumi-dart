@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecurityGatewayProxyProtocolConfigContextualHeaderDeviceInfo {
+class const GetSecurityGatewayProxyProtocolConfigContextualHeaderDeviceInfo({
   /// The output type of the delegated device info. Possible values: ["PROTOBUF", "JSON", "NONE"]
-  final pulumi.Input<String> outputType;
-
-  /// Creates a new [GetSecurityGatewayProxyProtocolConfigContextualHeaderDeviceInfo].
-  /// [outputType] The output type of the delegated device info. Possible values: ["PROTOBUF", "JSON", "NONE"]
-  const GetSecurityGatewayProxyProtocolConfigContextualHeaderDeviceInfo({
-    required this.outputType,
-  });
-
+  required final pulumi.Input<String> outputType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'outputType': outputType,
-    };
+    return <String, dynamic>{'outputType': outputType};
   }
 
-  factory GetSecurityGatewayProxyProtocolConfigContextualHeaderDeviceInfo.fromMap(Map<String, dynamic> map) {
-    return GetSecurityGatewayProxyProtocolConfigContextualHeaderDeviceInfo(
-      outputType: pulumi.Input.fromValue(map['outputType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      outputType: pulumi.decodeInput(map['outputType'], pulumi.decodeString),
     );
   }
 }

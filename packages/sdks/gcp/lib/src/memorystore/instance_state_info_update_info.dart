@@ -2,32 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceStateInfoUpdateInfo {
+class const InstanceStateInfoUpdateInfo({
   /// (Output)
   /// Output only. Target engine version for the instance.
-  final pulumi.Input<String?>? targetEngineVersion;
+  final pulumi.Input<String?>? targetEngineVersion,
+
   /// (Output)
   /// Output only. Target node type for the instance.
-  final pulumi.Input<String?>? targetNodeType;
+  final pulumi.Input<String?>? targetNodeType,
+
   /// (Output)
   /// Output only. Target number of replica nodes per shard for the instance.
-  final pulumi.Input<int?>? targetReplicaCount;
+  final pulumi.Input<int?>? targetReplicaCount,
+
   /// (Output)
   /// Output only. Target number of shards for the instance.
-  final pulumi.Input<int?>? targetShardCount;
-
-  /// Creates a new [InstanceStateInfoUpdateInfo].
-  /// [targetEngineVersion] (Output)
-  /// [targetNodeType] (Output)
-  /// [targetReplicaCount] (Output)
-  /// [targetShardCount] (Output)
-  const InstanceStateInfoUpdateInfo({
-    this.targetEngineVersion,
-    this.targetNodeType,
-    this.targetReplicaCount,
-    this.targetShardCount,
-  });
-
+  final pulumi.Input<int?>? targetShardCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetEngineVersion': ?targetEngineVersion,
@@ -37,12 +28,24 @@ class InstanceStateInfoUpdateInfo {
     };
   }
 
-  factory InstanceStateInfoUpdateInfo.fromMap(Map<String, dynamic> map) {
-    return InstanceStateInfoUpdateInfo(
-      targetEngineVersion: (() { final guardedValue = map['targetEngineVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetNodeType: (() { final guardedValue = map['targetNodeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetReplicaCount: (() { final guardedValue = map['targetReplicaCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      targetShardCount: (() { final guardedValue = map['targetShardCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetEngineVersion: pulumi.decodeOptionalInput(
+        map['targetEngineVersion'],
+        pulumi.decodeString,
+      ),
+      targetNodeType: pulumi.decodeOptionalInput(
+        map['targetNodeType'],
+        pulumi.decodeString,
+      ),
+      targetReplicaCount: pulumi.decodeOptionalInput(
+        map['targetReplicaCount'],
+        pulumi.decodeInt,
+      ),
+      targetShardCount: pulumi.decodeOptionalInput(
+        map['targetShardCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_pipeline_job_args.dart';
 import 'ai_pipeline_job_encryption_spec.dart';
 import 'ai_pipeline_job_error.dart';
@@ -2651,6 +2652,7 @@ class AiPipelineJob extends pulumi.CustomResource {
   /// (Output)
   /// Task create time.
   late final pulumi.Output<String> createTime;
+
   /// The deletion policy for the pipeline job. Setting `FORCE` will cancel the pipeline
   /// job if it is in an active state before deleting it. Defaults to `DELETE`.
   ///
@@ -2661,71 +2663,97 @@ class AiPipelineJob extends pulumi.CustomResource {
   /// When set to "DELETE", Terraform will attempt to delete the pipeline job without
   /// cancelling it first, which will fail if the pipeline job is still in an active state.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the Pipeline. The name can be up to 128 characters long and can consist of any UTF-8 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Customer-managed encryption key options for a pipelineJob. If set, this PipelineJob and all of its sub-resources will be secured by this key.
   /// Structure is documented below.
   late final pulumi.Output<AiPipelineJobEncryptionSpec?> encryptionSpec;
+
   /// (Output)
   /// Task end time.
   late final pulumi.Output<String> endTime;
+
   /// (Output)
   /// The error that occurred during task execution. Only populated when the task's state is FAILED or CANCELLED.
   /// Structure is documented below.
   late final pulumi.Output<List<AiPipelineJobError>> errors;
+
   /// The details of pipeline run. Not available in the list view.
   /// Structure is documented below.
   late final pulumi.Output<List<AiPipelineJobJobDetail>> jobDetails;
+
   /// The labels with user-defined metadata to organize PipelineJob.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// (Output)
   /// The resource name of the Context.
   late final pulumi.Output<String> name;
+
   /// The full name of the Compute Engine network to which the Pipeline Job's workload should be peered. For example, `projects/12345/global/networks/myVPC`. Format is of the form `projects/{project}/global/networks/{network}`. Where `{project}` is a project number, as in `12345`, and `{network}` is a network name. Private services access must already be configured for the network. Pipeline job will apply the network configuration to the Google Cloud resources being launched, if applied, such as Vertex AI Training or Dataflow job. If left unspecified, the workload is not peered with any network.
   late final pulumi.Output<String?> network;
+
   /// The ID to use for the PipelineJob, which will become the final component of the PipelineJob name. If not provided, an ID will be automatically generated.
   /// This value should be less than 128 characters, and valid characters are `/[a-z][0-9]-/`.
   late final pulumi.Output<String?> pipelineJobId;
+
   /// The spec of the pipeline. This is a JSON object that describes the pipeline.
   late final pulumi.Output<String> pipelineSpec;
+
   /// Whether to do component level validations before job creation.
   late final pulumi.Output<bool?> preflightValidations;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configuration for PSC-I for PipelineJob.
   /// Structure is documented below.
   late final pulumi.Output<AiPipelineJobPscInterfaceConfig?> pscInterfaceConfig;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of the pipeline job. eg us-central1
   late final pulumi.Output<String?> region;
+
   /// A list of names for the reserved ip ranges under the VPC network that can be used for this Pipeline Job's workload. If set, we will deploy the Pipeline Job's workload within the provided ip ranges. Otherwise, the job will be deployed to any ip ranges under the provided VPC network.
   late final pulumi.Output<List<String>?> reservedIpRanges;
+
   /// Runtime config of the pipeline.
   /// Structure is documented below.
   late final pulumi.Output<AiPipelineJobRuntimeConfig?> runtimeConfig;
+
   /// The schedule resource name. Only returned if the Pipeline is created by Schedule API.
   late final pulumi.Output<String> scheduleName;
+
   /// The service account that the pipeline workload runs as. If not specified, the Compute Engine default service account in the project will be used. Users starting the pipeline must have the iam.serviceAccounts.actAs permission on this service account.
   late final pulumi.Output<String> serviceAccount;
+
   /// (Output)
   /// Task start time.
   late final pulumi.Output<String> startTime;
+
   /// (Output)
   /// The detailed state of the task.
   late final pulumi.Output<String> state;
+
   /// Pipeline template metadata. Will fill up fields if PipelineJob.template_uri is from supported template registry.
   /// Structure is documented below.
-  late final pulumi.Output<List<AiPipelineJobTemplateMetadata>> templateMetadatas;
+  late final pulumi.Output<List<AiPipelineJobTemplateMetadata>>
+  templateMetadatas;
+
   /// A template uri from where the PipelineJob.pipeline_spec, if empty, will be downloaded. Currently, only uri from Vertex Template Registry & Gallery is supported.
   late final pulumi.Output<String?> templateUri;
+
   /// (Output)
   /// Timestamp when this Context was last updated.
   late final pulumi.Output<String> updateTime;
@@ -2739,37 +2767,99 @@ class AiPipelineJob extends pulumi.CustomResource {
     AiPipelineJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiPipelineJob:AiPipelineJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:vertex/aiPipelineJob:AiPipelineJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiPipelineJobEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiPipelineJobEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiPipelineJobEncryptionSpec.fromMap),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiPipelineJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobError>(guardedValue, (value) => AiPipelineJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    jobDetails = registerOutput<List<AiPipelineJobJobDetail>>('jobDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobJobDetail>(guardedValue, (value) => AiPipelineJobJobDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiPipelineJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiPipelineJobError.fromMap),
+      ),
+    );
+    jobDetails = registerOutput<List<AiPipelineJobJobDetail>>(
+      'jobDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiPipelineJobJobDetail.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     pipelineJobId = registerOutput<String?>('pipelineJobId');
     pipelineSpec = registerOutput<String>('pipelineSpec');
     preflightValidations = registerOutput<bool?>('preflightValidations');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<AiPipelineJobPscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobPscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscInterfaceConfig = registerOutput<AiPipelineJobPscInterfaceConfig?>(
+      'pscInterfaceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiPipelineJobPscInterfaceConfig.fromMap,
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    reservedIpRanges = registerOutput<List<String>?>('reservedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    runtimeConfig = registerOutput<AiPipelineJobRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reservedIpRanges = registerOutput<List<String>?>(
+      'reservedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    runtimeConfig = registerOutput<AiPipelineJobRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiPipelineJobRuntimeConfig.fromMap),
+    );
     scheduleName = registerOutput<String>('scheduleName');
     serviceAccount = registerOutput<String>('serviceAccount');
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
-    templateMetadatas = registerOutput<List<AiPipelineJobTemplateMetadata>>('templateMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobTemplateMetadata>(guardedValue, (value) => AiPipelineJobTemplateMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    templateMetadatas = registerOutput<List<AiPipelineJobTemplateMetadata>>(
+      'templateMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiPipelineJobTemplateMetadata.fromMap,
+        ),
+      ),
+    );
     templateUri = registerOutput<String?>('templateUri');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -2793,36 +2883,98 @@ class AiPipelineJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiPipelineJob:AiPipelineJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiPipelineJob:AiPipelineJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiPipelineJobEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiPipelineJobEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiPipelineJobEncryptionSpec.fromMap),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiPipelineJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobError>(guardedValue, (value) => AiPipelineJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    jobDetails = registerOutput<List<AiPipelineJobJobDetail>>('jobDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobJobDetail>(guardedValue, (value) => AiPipelineJobJobDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiPipelineJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiPipelineJobError.fromMap),
+      ),
+    );
+    jobDetails = registerOutput<List<AiPipelineJobJobDetail>>(
+      'jobDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiPipelineJobJobDetail.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     pipelineJobId = registerOutput<String?>('pipelineJobId');
     pipelineSpec = registerOutput<String>('pipelineSpec');
     preflightValidations = registerOutput<bool?>('preflightValidations');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<AiPipelineJobPscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobPscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscInterfaceConfig = registerOutput<AiPipelineJobPscInterfaceConfig?>(
+      'pscInterfaceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiPipelineJobPscInterfaceConfig.fromMap,
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    reservedIpRanges = registerOutput<List<String>?>('reservedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    runtimeConfig = registerOutput<AiPipelineJobRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reservedIpRanges = registerOutput<List<String>?>(
+      'reservedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    runtimeConfig = registerOutput<AiPipelineJobRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiPipelineJobRuntimeConfig.fromMap),
+    );
     scheduleName = registerOutput<String>('scheduleName');
     serviceAccount = registerOutput<String>('serviceAccount');
     startTime = registerOutput<String>('startTime');
     this.state = registerOutput<String>('state');
-    templateMetadatas = registerOutput<List<AiPipelineJobTemplateMetadata>>('templateMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobTemplateMetadata>(guardedValue, (value) => AiPipelineJobTemplateMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    templateMetadatas = registerOutput<List<AiPipelineJobTemplateMetadata>>(
+      'templateMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiPipelineJobTemplateMetadata.fromMap,
+        ),
+      ),
+    );
     templateUri = registerOutput<String?>('templateUri');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -2834,34 +2986,96 @@ class AiPipelineJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiPipelineJobEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiPipelineJobEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiPipelineJobEncryptionSpec.fromMap),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiPipelineJobError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobError>(guardedValue, (value) => AiPipelineJobError.fromMap((value as Map).cast<String, dynamic>())); });
-    jobDetails = registerOutput<List<AiPipelineJobJobDetail>>('jobDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobJobDetail>(guardedValue, (value) => AiPipelineJobJobDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    errors = registerOutput<List<AiPipelineJobError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiPipelineJobError.fromMap),
+      ),
+    );
+    jobDetails = registerOutput<List<AiPipelineJobJobDetail>>(
+      'jobDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiPipelineJobJobDetail.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     pipelineJobId = registerOutput<String?>('pipelineJobId');
     pipelineSpec = registerOutput<String>('pipelineSpec');
     preflightValidations = registerOutput<bool?>('preflightValidations');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<AiPipelineJobPscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobPscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscInterfaceConfig = registerOutput<AiPipelineJobPscInterfaceConfig?>(
+      'pscInterfaceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiPipelineJobPscInterfaceConfig.fromMap,
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    reservedIpRanges = registerOutput<List<String>?>('reservedIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    runtimeConfig = registerOutput<AiPipelineJobRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiPipelineJobRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reservedIpRanges = registerOutput<List<String>?>(
+      'reservedIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    runtimeConfig = registerOutput<AiPipelineJobRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiPipelineJobRuntimeConfig.fromMap),
+    );
     scheduleName = registerOutput<String>('scheduleName');
     serviceAccount = registerOutput<String>('serviceAccount');
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
-    templateMetadatas = registerOutput<List<AiPipelineJobTemplateMetadata>>('templateMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiPipelineJobTemplateMetadata>(guardedValue, (value) => AiPipelineJobTemplateMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    templateMetadatas = registerOutput<List<AiPipelineJobTemplateMetadata>>(
+      'templateMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiPipelineJobTemplateMetadata.fromMap,
+        ),
+      ),
+    );
     templateUri = registerOutput<String?>('templateUri');
     updateTime = registerOutput<String>('updateTime');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'asset_args.dart';
 import 'asset_discovery_spec.dart';
 import 'asset_discovery_status.dart';
@@ -466,8 +467,10 @@ import 'asset_state.dart';
 class Asset extends pulumi.CustomResource {
   /// Output only. The time when the asset was created.
   late final pulumi.Output<String> createTime;
+
   /// The zone for the resource
   late final pulumi.Output<String> dataplexZone;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -475,41 +478,58 @@ class Asset extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Description of the asset.
   late final pulumi.Output<String?> description;
+
   /// Required. Specification of the discovery feature applied to data referenced by this asset. When this spec is left unset, the asset will use the spec set on the parent zone.
   late final pulumi.Output<AssetDiscoverySpec> discoverySpec;
+
   /// Output only. Status of the discovery feature applied to data referenced by this asset.
   late final pulumi.Output<List<AssetDiscoveryStatus>> discoveryStatuses;
+
   /// Optional. User friendly display name.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. User defined labels for the asset.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The lake for the resource
   late final pulumi.Output<String> lake;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// The name of the asset.
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Required. Immutable. Specification of the resource that is referenced by this asset.
   late final pulumi.Output<AssetResourceSpec> resourceSpec;
+
   /// Output only. Status of the resource referenced by this asset.
   late final pulumi.Output<List<AssetResourceStatus>> resourceStatuses;
+
   /// Output only. Status of the security policy applied to resource referenced by this asset.
   late final pulumi.Output<List<AssetSecurityStatus>> securityStatuses;
+
   /// Output only. Current state of the asset. Possible values: STATE_UNSPECIFIED, ACTIVE, CREATING, DELETING, ACTION_REQUIRED
   late final pulumi.Output<String> state;
+
   /// Output only. System generated globally unique ID for the asset. This ID will be different if the asset is deleted and re-created with the same name.
   late final pulumi.Output<String> uid;
+
   /// Output only. The time when the asset was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -517,34 +537,77 @@ class Asset extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Asset]. {@macro pulumi_dataplex_asset_asset_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Asset(
-    String name, {
-    AssetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:dataplex/asset:Asset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+  Asset(String name, {AssetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:dataplex/asset:Asset',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
     createTime = registerOutput<String>('createTime');
     dataplexZone = registerOutput<String>('dataplexZone');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    discoverySpec = registerOutput<AssetDiscoverySpec>('discoverySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetDiscoverySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    discoveryStatuses = registerOutput<List<AssetDiscoveryStatus>>('discoveryStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetDiscoveryStatus>(guardedValue, (value) => AssetDiscoveryStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    discoverySpec = registerOutput<AssetDiscoverySpec>(
+      'discoverySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetDiscoverySpec.fromMap),
+    );
+    discoveryStatuses = registerOutput<List<AssetDiscoveryStatus>>(
+      'discoveryStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetDiscoveryStatus.fromMap),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lake = registerOutput<String>('lake');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceSpec = registerOutput<AssetResourceSpec>('resourceSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceStatuses = registerOutput<List<AssetResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetResourceStatus>(guardedValue, (value) => AssetResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    securityStatuses = registerOutput<List<AssetSecurityStatus>>('securityStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetSecurityStatus>(guardedValue, (value) => AssetSecurityStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceSpec = registerOutput<AssetResourceSpec>(
+      'resourceSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetResourceSpec.fromMap),
+    );
+    resourceStatuses = registerOutput<List<AssetResourceStatus>>(
+      'resourceStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetResourceStatus.fromMap),
+      ),
+    );
+    securityStatuses = registerOutput<List<AssetSecurityStatus>>(
+      'securityStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetSecurityStatus.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -569,28 +632,74 @@ class Asset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/asset:Asset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataplex/asset:Asset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataplexZone = registerOutput<String>('dataplexZone');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    discoverySpec = registerOutput<AssetDiscoverySpec>('discoverySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetDiscoverySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    discoveryStatuses = registerOutput<List<AssetDiscoveryStatus>>('discoveryStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetDiscoveryStatus>(guardedValue, (value) => AssetDiscoveryStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    discoverySpec = registerOutput<AssetDiscoverySpec>(
+      'discoverySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetDiscoverySpec.fromMap),
+    );
+    discoveryStatuses = registerOutput<List<AssetDiscoveryStatus>>(
+      'discoveryStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetDiscoveryStatus.fromMap),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lake = registerOutput<String>('lake');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceSpec = registerOutput<AssetResourceSpec>('resourceSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceStatuses = registerOutput<List<AssetResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetResourceStatus>(guardedValue, (value) => AssetResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    securityStatuses = registerOutput<List<AssetSecurityStatus>>('securityStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetSecurityStatus>(guardedValue, (value) => AssetSecurityStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceSpec = registerOutput<AssetResourceSpec>(
+      'resourceSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetResourceSpec.fromMap),
+    );
+    resourceStatuses = registerOutput<List<AssetResourceStatus>>(
+      'resourceStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetResourceStatus.fromMap),
+      ),
+    );
+    securityStatuses = registerOutput<List<AssetSecurityStatus>>(
+      'securityStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetSecurityStatus.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -603,26 +712,72 @@ class Asset extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     dataplexZone = registerOutput<String>('dataplexZone');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    discoverySpec = registerOutput<AssetDiscoverySpec>('discoverySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetDiscoverySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    discoveryStatuses = registerOutput<List<AssetDiscoveryStatus>>('discoveryStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetDiscoveryStatus>(guardedValue, (value) => AssetDiscoveryStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    discoverySpec = registerOutput<AssetDiscoverySpec>(
+      'discoverySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetDiscoverySpec.fromMap),
+    );
+    discoveryStatuses = registerOutput<List<AssetDiscoveryStatus>>(
+      'discoveryStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetDiscoveryStatus.fromMap),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lake = registerOutput<String>('lake');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceSpec = registerOutput<AssetResourceSpec>('resourceSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resourceStatuses = registerOutput<List<AssetResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetResourceStatus>(guardedValue, (value) => AssetResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    securityStatuses = registerOutput<List<AssetSecurityStatus>>('securityStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssetSecurityStatus>(guardedValue, (value) => AssetSecurityStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceSpec = registerOutput<AssetResourceSpec>(
+      'resourceSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetResourceSpec.fromMap),
+    );
+    resourceStatuses = registerOutput<List<AssetResourceStatus>>(
+      'resourceStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetResourceStatus.fromMap),
+      ),
+    );
+    securityStatuses = registerOutput<List<AssetSecurityStatus>>(
+      'securityStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AssetSecurityStatus.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

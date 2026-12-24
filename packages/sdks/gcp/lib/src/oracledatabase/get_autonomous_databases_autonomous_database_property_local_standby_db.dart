@@ -2,19 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb {
+class const GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb({
   /// The date and time the Autonomous Data Guard role was switched for the
   /// standby Autonomous Database.
-  final pulumi.Input<String> dataGuardRoleChangedTime;
+  required final pulumi.Input<String> dataGuardRoleChangedTime,
+
   /// The date and time the Disaster Recovery role was switched for the standby
   /// Autonomous Database.
-  final pulumi.Input<String> disasterRecoveryRoleChangedTime;
+  required final pulumi.Input<String> disasterRecoveryRoleChangedTime,
+
   /// The amount of time, in seconds, that the data of the standby database lags
   /// in comparison to the data of the primary database.
-  final pulumi.Input<String> lagTimeDuration;
+  required final pulumi.Input<String> lagTimeDuration,
+
   /// The additional details about the current lifecycle state of the
   /// Autonomous Database.
-  final pulumi.Input<String> lifecycleDetails;
+  required final pulumi.Input<String> lifecycleDetails,
+
   /// Possible values:
   /// STATE_UNSPECIFIED
   /// PROVISIONING
@@ -38,22 +42,8 @@ class GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb {
   /// UPGRADING
   /// INACCESSIBLE
   /// STANDBY
-  final pulumi.Input<String> state;
-
-  /// Creates a new [GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb].
-  /// [dataGuardRoleChangedTime] The date and time the Autonomous Data Guard role was switched for the
-  /// [disasterRecoveryRoleChangedTime] The date and time the Disaster Recovery role was switched for the standby
-  /// [lagTimeDuration] The amount of time, in seconds, that the data of the standby database lags
-  /// [lifecycleDetails] The additional details about the current lifecycle state of the
-  /// [state] Possible values:
-  const GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb({
-    required this.dataGuardRoleChangedTime,
-    required this.disasterRecoveryRoleChangedTime,
-    required this.lagTimeDuration,
-    required this.lifecycleDetails,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataGuardRoleChangedTime': dataGuardRoleChangedTime,
@@ -64,13 +54,25 @@ class GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb {
     };
   }
 
-  factory GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabasesAutonomousDatabasePropertyLocalStandbyDb(
-      dataGuardRoleChangedTime: pulumi.Input.fromValue(map['dataGuardRoleChangedTime'] as String),
-      disasterRecoveryRoleChangedTime: pulumi.Input.fromValue(map['disasterRecoveryRoleChangedTime'] as String),
-      lagTimeDuration: pulumi.Input.fromValue(map['lagTimeDuration'] as String),
-      lifecycleDetails: pulumi.Input.fromValue(map['lifecycleDetails'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataGuardRoleChangedTime: pulumi.decodeInput(
+        map['dataGuardRoleChangedTime'],
+        pulumi.decodeString,
+      ),
+      disasterRecoveryRoleChangedTime: pulumi.decodeInput(
+        map['disasterRecoveryRoleChangedTime'],
+        pulumi.decodeString,
+      ),
+      lagTimeDuration: pulumi.decodeInput(
+        map['lagTimeDuration'],
+        pulumi.decodeString,
+      ),
+      lifecycleDetails: pulumi.decodeInput(
+        map['lifecycleDetails'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

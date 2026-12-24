@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the license type indicating the caller has already acquired licenses for the Dev Boxes that will be created.
-enum LicenseType implements pulumi.PulumiEnum<String> {
+enum LicenseType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWindowsClient("Windows_Client");
 
-  const LicenseType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LicenseType fromValue(String value) {
-    for (final item in LicenseType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LicenseType value: $value');
-  }
+  static LicenseType fromValue(String value) => switch (value) {
+    "Windows_Client" => .valueWindowsClient,
+    _ => throw ArgumentError('Unknown LicenseType value: $value'),
+  };
 }

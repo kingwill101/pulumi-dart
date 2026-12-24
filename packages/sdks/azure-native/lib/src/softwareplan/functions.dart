@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hybrid_use_benefit_args.dart';
 import 'get_hybrid_use_benefit_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetHybridUseBenefitResult> getHybridUseBenefitOutput(
   GetHybridUseBenefitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:softwareplan:getHybridUseBenefit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridUseBenefitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:softwareplan:getHybridUseBenefit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridUseBenefitResult.fromMap);
 }

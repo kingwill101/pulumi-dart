@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostQuery.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_host_query_args_doc}
-class GetHostQueryArgs {
-  final pulumi.Input<String> hostQueryId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetHostQueryArgs].
-  /// [hostQueryId] Required.
-  /// [organizationId] Required.
-  const GetHostQueryArgs({
-    required this.hostQueryId,
-    required this.organizationId,
-  });
-
+class const GetHostQueryArgs({
+  required final pulumi.Input<String> hostQueryId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostQueryId': hostQueryId,
@@ -25,10 +17,13 @@ class GetHostQueryArgs {
     };
   }
 
-  factory GetHostQueryArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostQueryArgs(
-      hostQueryId: pulumi.Input.fromValue(map['hostQueryId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostQueryId: pulumi.decodeInput(map['hostQueryId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

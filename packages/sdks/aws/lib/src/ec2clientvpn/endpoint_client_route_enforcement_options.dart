@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointClientRouteEnforcementOptions {
+class const EndpointClientRouteEnforcementOptions({
   /// Enable or disable Client Route Enforcement. The default is `false` (not enabled).
-  final pulumi.Input<bool?>? enforced;
-
-  /// Creates a new [EndpointClientRouteEnforcementOptions].
-  /// [enforced] Enable or disable Client Route Enforcement. The default is `false` (not enabled).
-  const EndpointClientRouteEnforcementOptions({
-    this.enforced,
-  });
-
+  final pulumi.Input<bool?>? enforced,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enforced': ?enforced,
-    };
+    return <String, dynamic>{'enforced': ?enforced};
   }
 
-  factory EndpointClientRouteEnforcementOptions.fromMap(Map<String, dynamic> map) {
-    return EndpointClientRouteEnforcementOptions(
-      enforced: (() { final guardedValue = map['enforced']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforced: pulumi.decodeOptionalInput(map['enforced'], pulumi.decodeBool),
     );
   }
 }

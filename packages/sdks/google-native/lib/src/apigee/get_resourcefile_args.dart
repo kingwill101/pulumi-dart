@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourcefile.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_resourcefile_args_doc}
-class GetResourcefileArgs {
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetResourcefileArgs].
-  /// [environmentId] Required.
-  /// [name] Required.
-  /// [organizationId] Required.
-  /// [type] Required.
-  const GetResourcefileArgs({
-    required this.environmentId,
-    required this.name,
-    required this.organizationId,
-    required this.type,
-  });
-
+class const GetResourcefileArgs({
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -33,12 +21,18 @@ class GetResourcefileArgs {
     };
   }
 
-  factory GetResourcefileArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourcefileArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

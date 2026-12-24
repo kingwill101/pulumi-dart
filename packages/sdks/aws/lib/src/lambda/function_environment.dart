@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FunctionEnvironment {
+class const FunctionEnvironment({
   /// Map of environment variables available to your Lambda function during execution.
-  final pulumi.Input<Map<String, String>?>? variables;
-
-  /// Creates a new [FunctionEnvironment].
-  /// [variables] Map of environment variables available to your Lambda function during execution.
-  const FunctionEnvironment({
-    this.variables,
-  });
-
+  final pulumi.Input<Map<String, String>?>? variables,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'variables': ?variables,
-    };
+    return <String, dynamic>{'variables': ?variables};
   }
 
-  factory FunctionEnvironment.fromMap(Map<String, dynamic> map) {
-    return FunctionEnvironment(
-      variables: (() { final guardedValue = map['variables']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      variables: pulumi.decodeOptionalInput(
+        map['variables'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

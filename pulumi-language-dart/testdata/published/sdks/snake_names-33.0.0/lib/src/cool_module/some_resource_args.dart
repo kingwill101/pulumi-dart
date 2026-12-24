@@ -7,18 +7,10 @@ import 'nested_input.dart';
 /// The set of arguments for SomeResource.
 /// {@endtemplate}
 /// {@macro pulumi_cool_module_some_resource_args_doc}
-class SomeResourceArgs {
-  final pulumi.Input<NestedInput> nested;
-  final pulumi.Input<bool> theInput;
-
-  /// Creates a new [SomeResourceArgs].
-  /// [nested] Required.
-  /// [theInput] Required.
-  const SomeResourceArgs({
-    required this.nested,
-    required this.theInput,
-  });
-
+class const SomeResourceArgs({
+  required final pulumi.Input<NestedInput> nested,
+  required final pulumi.Input<bool> theInput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nested': pulumi.Input.mapInputValue<NestedInput, Map<String, dynamic>>(nested, (value) => value.toMap()),
@@ -26,10 +18,10 @@ class SomeResourceArgs {
     };
   }
 
-  factory SomeResourceArgs.fromMap(Map<String, dynamic> map) {
-    return SomeResourceArgs(
-      nested: pulumi.Input.fromValue(NestedInput.fromMap((map['nested']! as Map).cast<String, dynamic>())),
-      theInput: pulumi.Input.fromValue(map['the_input'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nested: pulumi.decodeObjectInput(map['nested'], NestedInput.fromMap),
+      theInput: pulumi.decodeInput(map['the_input'], pulumi.decodeBool),
     );
   }
 }

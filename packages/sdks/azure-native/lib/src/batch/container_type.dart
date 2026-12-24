@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The container technology to be used.
-enum ContainerType implements pulumi.PulumiEnum<String> {
+enum ContainerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dockerCompatible("DockerCompatible"),
   criCompatible("CriCompatible");
 
-  const ContainerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContainerType fromValue(String value) {
-    for (final item in ContainerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContainerType value: $value');
-  }
+  static ContainerType fromValue(String value) => switch (value) {
+    "DockerCompatible" => .dockerCompatible,
+    "CriCompatible" => .criCompatible,
+    _ => throw ArgumentError('Unknown ContainerType value: $value'),
+  };
 }

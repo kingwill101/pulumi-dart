@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_domain_validation_option.dart';
 import 'certificate_options.dart';
@@ -839,45 +840,61 @@ class Certificate extends pulumi.CustomResource {
   late final pulumi.Output<String?> certificateAuthorityArn;
   late final pulumi.Output<String?> certificateBody;
   late final pulumi.Output<String?> certificateChain;
+
   /// Domain to be validated
   late final pulumi.Output<String> domainName;
+
   /// Set of domain validation objects which can be used to complete certificate validation.
   /// Can have more than one element, e.g., if SANs are defined.
   /// Only set if `DNS`-validation was used.
-  late final pulumi.Output<List<CertificateDomainValidationOption>> domainValidationOptions;
+  late final pulumi.Output<List<CertificateDomainValidationOption>>
+  domainValidationOptions;
   late final pulumi.Output<String?> earlyRenewalDuration;
   late final pulumi.Output<String> keyAlgorithm;
+
   /// Expiration date and time of the certificate.
   late final pulumi.Output<String> notAfter;
+
   /// Start of the validity period of the certificate.
   late final pulumi.Output<String> notBefore;
   late final pulumi.Output<CertificateOptions> options;
+
   /// `true` if a Private certificate eligible for managed renewal is within the `earlyRenewalDuration` period.
   late final pulumi.Output<bool> pendingRenewal;
   late final pulumi.Output<String?> privateKey;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   late final pulumi.Output<String?> privateKeyWo;
   late final pulumi.Output<int?> privateKeyWoVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// * Creating an Amazon issued certificate
   late final pulumi.Output<String> region;
+
   /// Whether the certificate is eligible for managed renewal.
   late final pulumi.Output<String> renewalEligibility;
+
   /// Contains information about the status of ACM's [managed renewal](https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html) for the certificate.
   late final pulumi.Output<List<CertificateRenewalSummary>> renewalSummaries;
+
   /// Status of the certificate.
   late final pulumi.Output<String> status;
   late final pulumi.Output<List<String>> subjectAlternativeNames;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Source of the certificate.
   late final pulumi.Output<String> type;
+
   /// List of addresses that received a validation email. Only set if `EMAIL` validation was used.
   late final pulumi.Output<List<String>> validationEmails;
   late final pulumi.Output<String> validationMethod;
-  late final pulumi.Output<List<CertificateValidationOption>?> validationOptions;
+  late final pulumi.Output<List<CertificateValidationOption>?>
+  validationOptions;
 
   /// Creates a new [Certificate].
   /// [name] The Pulumi resource name.
@@ -888,38 +905,92 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:acm/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['privateKey', 'privateKeyWo'],
-        ) {
+         'aws:acm/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['privateKey', 'privateKeyWo'],
+       ) {
     arn = registerOutput<String>('arn');
-    certificateAuthorityArn = registerOutput<String?>('certificateAuthorityArn');
+    certificateAuthorityArn = registerOutput<String?>(
+      'certificateAuthorityArn',
+    );
     certificateBody = registerOutput<String?>('certificateBody');
     certificateChain = registerOutput<String?>('certificateChain');
     domainName = registerOutput<String>('domainName');
-    domainValidationOptions = registerOutput<List<CertificateDomainValidationOption>>('domainValidationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateDomainValidationOption>(guardedValue, (value) => CertificateDomainValidationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    domainValidationOptions =
+        registerOutput<List<CertificateDomainValidationOption>>(
+          'domainValidationOptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificateDomainValidationOption.fromMap,
+            ),
+          ),
+        );
     earlyRenewalDuration = registerOutput<String?>('earlyRenewalDuration');
     keyAlgorithm = registerOutput<String>('keyAlgorithm');
     notAfter = registerOutput<String>('notAfter');
     notBefore = registerOutput<String>('notBefore');
-    this.options = registerOutput<CertificateOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.options = registerOutput<CertificateOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CertificateOptions.fromMap),
+    );
     pendingRenewal = registerOutput<bool>('pendingRenewal');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     privateKeyWo = registerOutput<String?>('privateKeyWo', isSecret: true);
     privateKeyWoVersion = registerOutput<int?>('privateKeyWoVersion');
     region = registerOutput<String>('region');
     renewalEligibility = registerOutput<String>('renewalEligibility');
-    renewalSummaries = registerOutput<List<CertificateRenewalSummary>>('renewalSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateRenewalSummary>(guardedValue, (value) => CertificateRenewalSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    renewalSummaries = registerOutput<List<CertificateRenewalSummary>>(
+      'renewalSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRenewalSummary.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    subjectAlternativeNames = registerOutput<List<String>>('subjectAlternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subjectAlternativeNames = registerOutput<List<String>>(
+      'subjectAlternativeNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    validationEmails = registerOutput<List<String>>('validationEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    validationEmails = registerOutput<List<String>>(
+      'validationEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     validationMethod = registerOutput<String>('validationMethod');
-    validationOptions = registerOutput<List<CertificateValidationOption>?>('validationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateValidationOption>(guardedValue, (value) => CertificateValidationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    validationOptions = registerOutput<List<CertificateValidationOption>?>(
+      'validationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateValidationOption.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Certificate] resource's state with the given [name] and [id].
@@ -941,37 +1012,91 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:acm/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:acm/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    certificateAuthorityArn = registerOutput<String?>('certificateAuthorityArn');
+    certificateAuthorityArn = registerOutput<String?>(
+      'certificateAuthorityArn',
+    );
     certificateBody = registerOutput<String?>('certificateBody');
     certificateChain = registerOutput<String?>('certificateChain');
     domainName = registerOutput<String>('domainName');
-    domainValidationOptions = registerOutput<List<CertificateDomainValidationOption>>('domainValidationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateDomainValidationOption>(guardedValue, (value) => CertificateDomainValidationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    domainValidationOptions =
+        registerOutput<List<CertificateDomainValidationOption>>(
+          'domainValidationOptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificateDomainValidationOption.fromMap,
+            ),
+          ),
+        );
     earlyRenewalDuration = registerOutput<String?>('earlyRenewalDuration');
     keyAlgorithm = registerOutput<String>('keyAlgorithm');
     notAfter = registerOutput<String>('notAfter');
     notBefore = registerOutput<String>('notBefore');
-    this.options = registerOutput<CertificateOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.options = registerOutput<CertificateOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CertificateOptions.fromMap),
+    );
     pendingRenewal = registerOutput<bool>('pendingRenewal');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     privateKeyWo = registerOutput<String?>('privateKeyWo', isSecret: true);
     privateKeyWoVersion = registerOutput<int?>('privateKeyWoVersion');
     region = registerOutput<String>('region');
     renewalEligibility = registerOutput<String>('renewalEligibility');
-    renewalSummaries = registerOutput<List<CertificateRenewalSummary>>('renewalSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateRenewalSummary>(guardedValue, (value) => CertificateRenewalSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    renewalSummaries = registerOutput<List<CertificateRenewalSummary>>(
+      'renewalSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRenewalSummary.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    subjectAlternativeNames = registerOutput<List<String>>('subjectAlternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subjectAlternativeNames = registerOutput<List<String>>(
+      'subjectAlternativeNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    validationEmails = registerOutput<List<String>>('validationEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    validationEmails = registerOutput<List<String>>(
+      'validationEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     validationMethod = registerOutput<String>('validationMethod');
-    validationOptions = registerOutput<List<CertificateValidationOption>?>('validationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateValidationOption>(guardedValue, (value) => CertificateValidationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    validationOptions = registerOutput<List<CertificateValidationOption>?>(
+      'validationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateValidationOption.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Certificate] resource.
@@ -981,34 +1106,88 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey', 'privateKeyWo'],
+        additionalSecretOutputs: const ['privateKey', 'privateKeyWo'],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    certificateAuthorityArn = registerOutput<String?>('certificateAuthorityArn');
+    certificateAuthorityArn = registerOutput<String?>(
+      'certificateAuthorityArn',
+    );
     certificateBody = registerOutput<String?>('certificateBody');
     certificateChain = registerOutput<String?>('certificateChain');
     domainName = registerOutput<String>('domainName');
-    domainValidationOptions = registerOutput<List<CertificateDomainValidationOption>>('domainValidationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateDomainValidationOption>(guardedValue, (value) => CertificateDomainValidationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    domainValidationOptions =
+        registerOutput<List<CertificateDomainValidationOption>>(
+          'domainValidationOptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificateDomainValidationOption.fromMap,
+            ),
+          ),
+        );
     earlyRenewalDuration = registerOutput<String?>('earlyRenewalDuration');
     keyAlgorithm = registerOutput<String>('keyAlgorithm');
     notAfter = registerOutput<String>('notAfter');
     notBefore = registerOutput<String>('notBefore');
-    this.options = registerOutput<CertificateOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    options = registerOutput<CertificateOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CertificateOptions.fromMap),
+    );
     pendingRenewal = registerOutput<bool>('pendingRenewal');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     privateKeyWo = registerOutput<String?>('privateKeyWo', isSecret: true);
     privateKeyWoVersion = registerOutput<int?>('privateKeyWoVersion');
     region = registerOutput<String>('region');
     renewalEligibility = registerOutput<String>('renewalEligibility');
-    renewalSummaries = registerOutput<List<CertificateRenewalSummary>>('renewalSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateRenewalSummary>(guardedValue, (value) => CertificateRenewalSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    renewalSummaries = registerOutput<List<CertificateRenewalSummary>>(
+      'renewalSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRenewalSummary.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    subjectAlternativeNames = registerOutput<List<String>>('subjectAlternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subjectAlternativeNames = registerOutput<List<String>>(
+      'subjectAlternativeNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    validationEmails = registerOutput<List<String>>('validationEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    validationEmails = registerOutput<List<String>>(
+      'validationEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     validationMethod = registerOutput<String>('validationMethod');
-    validationOptions = registerOutput<List<CertificateValidationOption>?>('validationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateValidationOption>(guardedValue, (value) => CertificateValidationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    validationOptions = registerOutput<List<CertificateValidationOption>?>(
+      'validationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateValidationOption.fromMap),
+      ),
+    );
   }
 }

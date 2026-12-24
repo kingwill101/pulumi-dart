@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain {
+class const GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain({
   /// Is the Front Door Custom Domain or Front Door Endpoint active?
-  final pulumi.Input<bool> active;
+  required final pulumi.Input<bool> active,
+
   /// The ID of the Front Door Custom Domain or Front Door Endpoint associated with this Front Door Security Policy.
-  final pulumi.Input<String> cdnFrontdoorDomainId;
-
-  /// Creates a new [GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain].
-  /// [active] Is the Front Door Custom Domain or Front Door Endpoint active?
-  /// [cdnFrontdoorDomainId] The ID of the Front Door Custom Domain or Front Door Endpoint associated with this Front Door Security Policy.
-  const GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain({
-    required this.active,
-    required this.cdnFrontdoorDomainId,
-  });
-
+  required final pulumi.Input<String> cdnFrontdoorDomainId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': active,
@@ -23,10 +16,13 @@ class GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain {
     };
   }
 
-  factory GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorSecurityPolicySecurityPolicyFirewallAssociationDomain(
-      active: pulumi.Input.fromValue(map['active'] as bool),
-      cdnFrontdoorDomainId: pulumi.Input.fromValue(map['cdnFrontdoorDomainId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      active: pulumi.decodeInput(map['active'], pulumi.decodeBool),
+      cdnFrontdoorDomainId: pulumi.decodeInput(
+        map['cdnFrontdoorDomainId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

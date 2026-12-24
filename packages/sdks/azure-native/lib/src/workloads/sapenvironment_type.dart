@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the environment type - Production/Non Production.
-enum SAPEnvironmentType implements pulumi.PulumiEnum<String> {
+enum SAPEnvironmentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   nonProd("NonProd"),
   prod("Prod");
 
-  const SAPEnvironmentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SAPEnvironmentType fromValue(String value) {
-    for (final item in SAPEnvironmentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SAPEnvironmentType value: $value');
-  }
+  static SAPEnvironmentType fromValue(String value) => switch (value) {
+    "NonProd" => .nonProd,
+    "Prod" => .prod,
+    _ => throw ArgumentError('Unknown SAPEnvironmentType value: $value'),
+  };
 }

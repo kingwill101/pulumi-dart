@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResolverFirewallConfig.
 /// {@endtemplate}
 /// {@macro pulumi_route53_resolver_firewall_config_resolver_firewall_config_args_doc}
-class ResolverFirewallConfigArgs {
+class const ResolverFirewallConfigArgs({
   /// Determines how Route 53 Resolver handles queries during failures, for example when all traffic that is sent to DNS Firewall fails to receive a reply. By default, fail open is disabled, which means the failure mode is closed. This approach favors security over availability. DNS Firewall blocks queries that it is unable to evaluate properly. If you enable this option, the failure mode is open. This approach favors availability over security. DNS Firewall allows queries to proceed if it is unable to properly evaluate them. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? firewallFailOpen;
+  final pulumi.Input<String?>? firewallFailOpen,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ID of the VPC that the configuration is for.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [ResolverFirewallConfigArgs].
-  /// [firewallFailOpen] Determines how Route 53 Resolver handles queries during failures, for example when all traffic that is sent to DNS Firewall fails to receive a reply. By default, fail open is disabled, which means the failure mode is closed. This approach favors security over availability. DNS Firewall blocks queries that it is unable to evaluate properly. If you enable this option, the failure mode is open. This approach favors availability over security. DNS Firewall allows queries to proceed if it is unable to properly evaluate them. Valid values: `ENABLED`, `DISABLED`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceId] The ID of the VPC that the configuration is for.
-  const ResolverFirewallConfigArgs({
-    this.firewallFailOpen,
-    this.region,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallFailOpen': ?firewallFailOpen,
@@ -32,11 +24,14 @@ class ResolverFirewallConfigArgs {
     };
   }
 
-  factory ResolverFirewallConfigArgs.fromMap(Map<String, dynamic> map) {
-    return ResolverFirewallConfigArgs(
-      firewallFailOpen: (() { final guardedValue = map['firewallFailOpen']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallFailOpen: pulumi.decodeOptionalInput(
+        map['firewallFailOpen'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

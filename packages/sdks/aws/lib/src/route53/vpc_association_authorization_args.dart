@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcAssociationAuthorization.
 /// {@endtemplate}
 /// {@macro pulumi_route53_vpc_association_authorization_vpc_association_authorization_args_doc}
-class VpcAssociationAuthorizationArgs {
+class const VpcAssociationAuthorizationArgs({
   /// The VPC to authorize for association with the private hosted zone.
-  final pulumi.Input<String> vpcId;
+  required final pulumi.Input<String> vpcId,
+
   /// The VPC's region. Defaults to the region of the AWS provider.
-  final pulumi.Input<String?>? vpcRegion;
+  final pulumi.Input<String?>? vpcRegion,
+
   /// The ID of the private hosted zone that you want to authorize associating a VPC with.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [VpcAssociationAuthorizationArgs].
-  /// [vpcId] The VPC to authorize for association with the private hosted zone.
-  /// [vpcRegion] The VPC's region. Defaults to the region of the AWS provider.
-  /// [zoneId] The ID of the private hosted zone that you want to authorize associating a VPC with.
-  const VpcAssociationAuthorizationArgs({
-    required this.vpcId,
-    this.vpcRegion,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'vpcId': vpcId,
@@ -32,11 +24,14 @@ class VpcAssociationAuthorizationArgs {
     };
   }
 
-  factory VpcAssociationAuthorizationArgs.fromMap(Map<String, dynamic> map) {
-    return VpcAssociationAuthorizationArgs(
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
-      vpcRegion: (() { final guardedValue = map['vpcRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
+      vpcRegion: pulumi.decodeOptionalInput(
+        map['vpcRegion'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DedicatedInferenceToken.
 /// {@endtemplate}
 /// {@macro pulumi_index_dedicated_inference_token_dedicated_inference_token_args_doc}
-class DedicatedInferenceTokenArgs {
+class const DedicatedInferenceTokenArgs({
   /// The ID of the dedicated inference endpoint this token belongs to. Changing this forces a new resource.
-  final pulumi.Input<String> dedicatedInferenceId;
+  required final pulumi.Input<String> dedicatedInferenceId,
+
   /// A human-readable name for the token. Changing this forces a new resource.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DedicatedInferenceTokenArgs].
-  /// [dedicatedInferenceId] The ID of the dedicated inference endpoint this token belongs to. Changing this forces a new resource.
-  /// [name] A human-readable name for the token. Changing this forces a new resource.
-  const DedicatedInferenceTokenArgs({
-    required this.dedicatedInferenceId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dedicatedInferenceId': dedicatedInferenceId,
@@ -27,10 +20,13 @@ class DedicatedInferenceTokenArgs {
     };
   }
 
-  factory DedicatedInferenceTokenArgs.fromMap(Map<String, dynamic> map) {
-    return DedicatedInferenceTokenArgs(
-      dedicatedInferenceId: pulumi.Input.fromValue(map['dedicatedInferenceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dedicatedInferenceId: pulumi.decodeInput(
+        map['dedicatedInferenceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

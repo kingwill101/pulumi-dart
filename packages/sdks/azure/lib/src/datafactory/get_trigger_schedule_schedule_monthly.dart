@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTriggerScheduleScheduleMonthly {
+class const GetTriggerScheduleScheduleMonthly({
   /// The occurrence of the specified day during the month.
-  final pulumi.Input<int> week;
+  required final pulumi.Input<int> week,
+
   /// The day of the week on which the trigger runs.
-  final pulumi.Input<String> weekday;
-
-  /// Creates a new [GetTriggerScheduleScheduleMonthly].
-  /// [week] The occurrence of the specified day during the month.
-  /// [weekday] The day of the week on which the trigger runs.
-  const GetTriggerScheduleScheduleMonthly({
-    required this.week,
-    required this.weekday,
-  });
-
+  required final pulumi.Input<String> weekday,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'week': week,
-      'weekday': weekday,
-    };
+    return <String, dynamic>{'week': week, 'weekday': weekday};
   }
 
-  factory GetTriggerScheduleScheduleMonthly.fromMap(Map<String, dynamic> map) {
-    return GetTriggerScheduleScheduleMonthly(
-      week: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['week'])),
-      weekday: pulumi.Input.fromValue(map['weekday'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      week: pulumi.decodeInput(map['week'], pulumi.decodeInt),
+      weekday: pulumi.decodeInput(map['weekday'], pulumi.decodeString),
     );
   }
 }

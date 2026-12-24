@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerDefaultActionForwardTargetGroup {
+class const GetListenerDefaultActionForwardTargetGroup({
   /// ARN of the listener. Required if `loadBalancerArn` and `port` is not set.
-  final pulumi.Input<String> arn;
-  final pulumi.Input<int> weight;
-
-  /// Creates a new [GetListenerDefaultActionForwardTargetGroup].
-  /// [arn] ARN of the listener. Required if `loadBalancerArn` and `port` is not set.
-  /// [weight] Required.
-  const GetListenerDefaultActionForwardTargetGroup({
-    required this.arn,
-    required this.weight,
-  });
-
+  required final pulumi.Input<String> arn,
+  required final pulumi.Input<int> weight,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'weight': weight,
-    };
+    return <String, dynamic>{'arn': arn, 'weight': weight};
   }
 
-  factory GetListenerDefaultActionForwardTargetGroup.fromMap(Map<String, dynamic> map) {
-    return GetListenerDefaultActionForwardTargetGroup(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      weight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      weight: pulumi.decodeInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

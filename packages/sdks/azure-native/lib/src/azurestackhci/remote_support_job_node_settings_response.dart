@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the settings of a remote support node.
-class RemoteSupportJobNodeSettingsResponse {
+class const RemoteSupportJobNodeSettingsResponse({
   /// The error message, if any, from the last connection attempt.
-  final pulumi.Input<String> connectionErrorMessage;
+  required final pulumi.Input<String> connectionErrorMessage,
+
   /// The current connection status of the remote support session.
-  final pulumi.Input<String> connectionStatus;
+  required final pulumi.Input<String> connectionStatus,
+
   /// The timestamp when the node settings were created, in UTC.
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// The state of the remote support node.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// The timestamp when the node settings were last updated, in UTC.
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [RemoteSupportJobNodeSettingsResponse].
-  /// [connectionErrorMessage] The error message, if any, from the last connection attempt.
-  /// [connectionStatus] The current connection status of the remote support session.
-  /// [createdAt] The timestamp when the node settings were created, in UTC.
-  /// [state] The state of the remote support node.
-  /// [updatedAt] The timestamp when the node settings were last updated, in UTC.
-  const RemoteSupportJobNodeSettingsResponse({
-    required this.connectionErrorMessage,
-    required this.connectionStatus,
-    required this.createdAt,
-    required this.state,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionErrorMessage': connectionErrorMessage,
@@ -39,13 +29,19 @@ class RemoteSupportJobNodeSettingsResponse {
     };
   }
 
-  factory RemoteSupportJobNodeSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return RemoteSupportJobNodeSettingsResponse(
-      connectionErrorMessage: pulumi.Input.fromValue(map['connectionErrorMessage'] as String),
-      connectionStatus: pulumi.Input.fromValue(map['connectionStatus'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionErrorMessage: pulumi.decodeInput(
+        map['connectionErrorMessage'],
+        pulumi.decodeString,
+      ),
+      connectionStatus: pulumi.decodeInput(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

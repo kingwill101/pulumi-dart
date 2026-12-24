@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesSmartcardHostCert {
+class const DomainDevicesSmartcardHostCert({
   /// Specifies the file path for the host certificate linked to the smartcard.
-  final pulumi.Input<String> file;
-
-  /// Creates a new [DomainDevicesSmartcardHostCert].
-  /// [file] Specifies the file path for the host certificate linked to the smartcard.
-  const DomainDevicesSmartcardHostCert({
-    required this.file,
-  });
-
+  required final pulumi.Input<String> file,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'file': file,
-    };
+    return <String, dynamic>{'file': file};
   }
 
-  factory DomainDevicesSmartcardHostCert.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesSmartcardHostCert(
-      file: pulumi.Input.fromValue(map['file'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(file: pulumi.decodeInput(map['file'], pulumi.decodeString));
   }
 }

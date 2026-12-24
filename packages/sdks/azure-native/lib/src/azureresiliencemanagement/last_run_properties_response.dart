@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Last Run properties.
-class LastRunPropertiesResponse {
+class const LastRunPropertiesResponse({
   /// Attestation state of the last run of this Drill.
-  final pulumi.Input<String> lastRunAttestation;
+  required final pulumi.Input<String> lastRunAttestation,
+
   /// Timespan of the last run of this Drill.
-  final pulumi.Input<String> lastRunDuration;
+  required final pulumi.Input<String> lastRunDuration,
+
   /// Status of the last run of this Drill.
-  final pulumi.Input<String> lastRunState;
+  required final pulumi.Input<String> lastRunState,
+
   /// Timestamp of the last run of this Drill.
-  final pulumi.Input<String> lastRunTime;
-
-  /// Creates a new [LastRunPropertiesResponse].
-  /// [lastRunAttestation] Attestation state of the last run of this Drill.
-  /// [lastRunDuration] Timespan of the last run of this Drill.
-  /// [lastRunState] Status of the last run of this Drill.
-  /// [lastRunTime] Timestamp of the last run of this Drill.
-  const LastRunPropertiesResponse({
-    required this.lastRunAttestation,
-    required this.lastRunDuration,
-    required this.lastRunState,
-    required this.lastRunTime,
-  });
-
+  required final pulumi.Input<String> lastRunTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastRunAttestation': lastRunAttestation,
@@ -34,12 +25,21 @@ class LastRunPropertiesResponse {
     };
   }
 
-  factory LastRunPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LastRunPropertiesResponse(
-      lastRunAttestation: pulumi.Input.fromValue(map['lastRunAttestation'] as String),
-      lastRunDuration: pulumi.Input.fromValue(map['lastRunDuration'] as String),
-      lastRunState: pulumi.Input.fromValue(map['lastRunState'] as String),
-      lastRunTime: pulumi.Input.fromValue(map['lastRunTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastRunAttestation: pulumi.decodeInput(
+        map['lastRunAttestation'],
+        pulumi.decodeString,
+      ),
+      lastRunDuration: pulumi.decodeInput(
+        map['lastRunDuration'],
+        pulumi.decodeString,
+      ),
+      lastRunState: pulumi.decodeInput(
+        map['lastRunState'],
+        pulumi.decodeString,
+      ),
+      lastRunTime: pulumi.decodeInput(map['lastRunTime'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The auth type
-enum CcpAuthType implements pulumi.PulumiEnum<String> {
+enum CcpAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBasic("Basic"),
   valueAPIKey("APIKey"),
   valueOAuth2("OAuth2"),
@@ -14,16 +15,18 @@ enum CcpAuthType implements pulumi.PulumiEnum<String> {
   valueOracle("Oracle"),
   valueNone("None");
 
-  const CcpAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CcpAuthType fromValue(String value) {
-    for (final item in CcpAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CcpAuthType value: $value');
-  }
+  static CcpAuthType fromValue(String value) => switch (value) {
+    "Basic" => .valueBasic,
+    "APIKey" => .valueAPIKey,
+    "OAuth2" => .valueOAuth2,
+    "AWS" => .valueAWS,
+    "GCP" => .valueGCP,
+    "Session" => .valueSession,
+    "JwtToken" => .valueJwtToken,
+    "GitHub" => .valueGitHub,
+    "ServiceBus" => .valueServiceBus,
+    "Oracle" => .valueOracle,
+    "None" => .valueNone,
+    _ => throw ArgumentError('Unknown CcpAuthType value: $value'),
+  };
 }

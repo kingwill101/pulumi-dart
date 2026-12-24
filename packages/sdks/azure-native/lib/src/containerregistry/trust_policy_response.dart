@@ -6,28 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TrustPolicyResponse {
   /// The value that indicates whether the policy is enabled or not.
   final pulumi.Input<String?>? status;
+
   /// The type of trust policy.
   final pulumi.Input<String?>? type;
 
   /// Creates a new [TrustPolicyResponse].
   /// [status] The value that indicates whether the policy is enabled or not.
   /// [type] The type of trust policy.
-  TrustPolicyResponse({
-    pulumi.Input<String?>? status,
-    pulumi.Input<String?>? type,
-  }) : status = status ?? pulumi.Input.fromValue('disabled'), type = type ?? pulumi.Input.fromValue('Notary');
+  new({pulumi.Input<String?>? status, pulumi.Input<String?>? type})
+    : status = status ?? pulumi.Input.fromValue('disabled'),
+      type = type ?? pulumi.Input.fromValue('Notary');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-      'type': ?type,
-    };
+    return <String, dynamic>{'status': ?status, 'type': ?type};
   }
 
-  factory TrustPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return TrustPolicyResponse(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityGatewayApplicationUpstreamNetwork {
+class const SecurityGatewayApplicationUpstreamNetwork({
   /// Required. Network name is of the format:
   /// `projects/{project}/global/networks/{network}`
-  final pulumi.Input<String> name;
-
-  /// Creates a new [SecurityGatewayApplicationUpstreamNetwork].
-  /// [name] Required. Network name is of the format:
-  const SecurityGatewayApplicationUpstreamNetwork({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory SecurityGatewayApplicationUpstreamNetwork.fromMap(Map<String, dynamic> map) {
-    return SecurityGatewayApplicationUpstreamNetwork(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

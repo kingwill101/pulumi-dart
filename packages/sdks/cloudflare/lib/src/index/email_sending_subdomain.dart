@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_sending_subdomain_args.dart';
 import 'email_sending_subdomain_state.dart';
 
@@ -129,24 +130,33 @@ import 'email_sending_subdomain_state.dart';
 class EmailSendingSubdomain extends pulumi.CustomResource {
   /// The date and time the destination address has been created.
   late final pulumi.Output<String> created;
+
   /// The DKIM selector used for email signing. Wildcard rows publish the selector and sign with `d=&lt;base&gt;`.
   late final pulumi.Output<String> dkimSelector;
+
   /// Whether a send request that includes a recipient suppressed on
   /// this subdomain drops that recipient and still delivers to the
   /// rest, instead of failing the entire request.
   late final pulumi.Output<bool> dropSuppressedRecipients;
+
   /// Whether Email Sending is enabled on this subdomain.
   late final pulumi.Output<bool> enabled;
+
   /// The date and time the destination address was last modified.
   late final pulumi.Output<String> modified;
+
   /// The domain name within the zone. A wildcard is allowed only as the complete leftmost label (`*.example.com`) and requires the account wildcard Email Sending entitlement. The derived Return-Path hostname, including its bounce prefix, must be at most 201 characters after ASCII conversion; wildcards use the base hostname.
   late final pulumi.Output<String> name;
+
   /// Whether sent messages from this subdomain can be previewed in the activity log.
   late final pulumi.Output<bool> previewEnabled;
+
   /// The return-path domain used for bounce handling. Wildcard rows use `cf-bounce.&lt;base&gt;`.
   late final pulumi.Output<String> returnPathDomain;
+
   /// Sending subdomain identifier.
   late final pulumi.Output<String> tag;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -159,11 +169,11 @@ class EmailSendingSubdomain extends pulumi.CustomResource {
     EmailSendingSubdomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSendingSubdomain:EmailSendingSubdomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailSendingSubdomain:EmailSendingSubdomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     created = registerOutput<String>('created');
     dkimSelector = registerOutput<String>('dkimSelector');
     dropSuppressedRecipients = registerOutput<bool>('dropSuppressedRecipients');
@@ -195,11 +205,11 @@ class EmailSendingSubdomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSendingSubdomain:EmailSendingSubdomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailSendingSubdomain:EmailSendingSubdomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     created = registerOutput<String>('created');
     dkimSelector = registerOutput<String>('dkimSelector');
     dropSuppressedRecipients = registerOutput<bool>('dropSuppressedRecipients');
@@ -226,7 +236,7 @@ class EmailSendingSubdomain extends pulumi.CustomResource {
     dropSuppressedRecipients = registerOutput<bool>('dropSuppressedRecipients');
     enabled = registerOutput<bool>('enabled');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     previewEnabled = registerOutput<bool>('previewEnabled');
     returnPathDomain = registerOutput<String>('returnPathDomain');
     tag = registerOutput<String>('tag');

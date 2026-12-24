@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCustomSslGeoRestrictions {
+class const GetCustomSslGeoRestrictions({
   /// Available values: "us", "eu", "highestSecurity".
-  final pulumi.Input<String> label;
-
-  /// Creates a new [GetCustomSslGeoRestrictions].
-  /// [label] Available values: "us", "eu", "highestSecurity".
-  const GetCustomSslGeoRestrictions({
-    required this.label,
-  });
-
+  required final pulumi.Input<String> label,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'label': label,
-    };
+    return <String, dynamic>{'label': label};
   }
 
-  factory GetCustomSslGeoRestrictions.fromMap(Map<String, dynamic> map) {
-    return GetCustomSslGeoRestrictions(
-      label: pulumi.Input.fromValue(map['label'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(label: pulumi.decodeInput(map['label'], pulumi.decodeString));
   }
 }

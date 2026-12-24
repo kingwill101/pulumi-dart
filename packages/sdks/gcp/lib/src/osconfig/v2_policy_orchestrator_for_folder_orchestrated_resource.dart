@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_policy_orchestrator_for_folder_orchestrated_resource_os_policy_assignment_v1_payload.dart';
 
-class V2PolicyOrchestratorForFolderOrchestratedResource {
+class const V2PolicyOrchestratorForFolderOrchestratedResource({
   /// ID of the resource to be used while generating set of affected resources.
   /// For UPSERT action the value is auto-generated during PolicyOrchestrator
   /// creation when not set. When the value is set it should following next
@@ -18,7 +19,8 @@ class V2PolicyOrchestratorForFolderOrchestratedResource {
   ///
   ///
   /// &lt;a name="nestedOrchestratedResourceOsPolicyAssignmentV1Payload"&gt;&lt;/a&gt;The `osPolicyAssignmentV1Payload` block supports:
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// OS policy assignment is an API resource that is used to
   /// apply a set of OS policies to a dynamically targeted group of Compute Engine
   /// VM instances.
@@ -31,27 +33,30 @@ class V2PolicyOrchestratorForFolderOrchestratedResource {
   /// [OS policy and OS policy
   /// assignment](https://cloud.google.com/compute/docs/os-configuration-management/working-with-os-policies).
   /// Structure is documented below.
-  final pulumi.Input<V2PolicyOrchestratorForFolderOrchestratedResourceOsPolicyAssignmentV1Payload?>? osPolicyAssignmentV1Payload;
-
-  /// Creates a new [V2PolicyOrchestratorForFolderOrchestratedResource].
-  /// [id] ID of the resource to be used while generating set of affected resources.
-  /// [osPolicyAssignmentV1Payload] OS policy assignment is an API resource that is used to
-  const V2PolicyOrchestratorForFolderOrchestratedResource({
-    this.id,
-    this.osPolicyAssignmentV1Payload,
-  });
-
+  final pulumi.Input<
+    V2PolicyOrchestratorForFolderOrchestratedResourceOsPolicyAssignmentV1Payload?
+  >?
+  osPolicyAssignmentV1Payload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
-      'osPolicyAssignmentV1Payload': ?pulumi.Input.mapOptionalInputValue<V2PolicyOrchestratorForFolderOrchestratedResourceOsPolicyAssignmentV1Payload, Map<String, dynamic>>(osPolicyAssignmentV1Payload, (value) => value.toMap()),
+      'osPolicyAssignmentV1Payload':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2PolicyOrchestratorForFolderOrchestratedResourceOsPolicyAssignmentV1Payload,
+            Map<String, dynamic>
+          >(osPolicyAssignmentV1Payload, (value) => value.toMap()),
     };
   }
 
-  factory V2PolicyOrchestratorForFolderOrchestratedResource.fromMap(Map<String, dynamic> map) {
-    return V2PolicyOrchestratorForFolderOrchestratedResource(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osPolicyAssignmentV1Payload: (() { final guardedValue = map['osPolicyAssignmentV1Payload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2PolicyOrchestratorForFolderOrchestratedResourceOsPolicyAssignmentV1Payload.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      osPolicyAssignmentV1Payload: pulumi.decodeOptionalObjectInput(
+        map['osPolicyAssignmentV1Payload'],
+        V2PolicyOrchestratorForFolderOrchestratedResourceOsPolicyAssignmentV1Payload
+            .fromMap,
+      ),
     );
   }
 }

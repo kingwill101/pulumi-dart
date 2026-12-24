@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'floating_ip_args.dart';
 import 'floating_ip_state.dart';
 
@@ -218,20 +219,28 @@ import 'floating_ip_state.dart';
 class FloatingIp extends pulumi.CustomResource {
   /// Whether delete protection is enabled.
   late final pulumi.Output<bool> deleteProtection;
+
   /// Description of the Floating IP.
   late final pulumi.Output<String> description;
+
   /// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
   late final pulumi.Output<String> homeLocation;
+
   /// IP address of the Floating IP.
   late final pulumi.Output<String> ipAddress;
+
   /// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
   late final pulumi.Output<String> ipNetwork;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Floating IP.
   late final pulumi.Output<String> name;
+
   /// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
   late final pulumi.Output<int> serverId;
+
   /// Type of the Floating IP (`ipv4` or `ipv6`).
   late final pulumi.Output<String> type;
 
@@ -244,17 +253,23 @@ class FloatingIp extends pulumi.CustomResource {
     FloatingIpArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/floatingIp:FloatingIp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/floatingIp:FloatingIp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     deleteProtection = registerOutput<bool>('deleteProtection');
     description = registerOutput<String>('description');
     homeLocation = registerOutput<String>('homeLocation');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     serverId = registerOutput<int>('serverId');
     type = registerOutput<String>('type');
@@ -279,17 +294,23 @@ class FloatingIp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/floatingIp:FloatingIp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/floatingIp:FloatingIp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deleteProtection = registerOutput<bool>('deleteProtection');
     description = registerOutput<String>('description');
     homeLocation = registerOutput<String>('homeLocation');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     serverId = registerOutput<int>('serverId');
     type = registerOutput<String>('type');
@@ -309,8 +330,14 @@ class FloatingIp extends pulumi.CustomResource {
     homeLocation = registerOutput<String>('homeLocation');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     serverId = registerOutput<int>('serverId');
     type = registerOutput<String>('type');
   }

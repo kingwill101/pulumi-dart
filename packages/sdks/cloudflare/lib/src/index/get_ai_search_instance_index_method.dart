@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstanceIndexMethod {
+class const GetAiSearchInstanceIndexMethod({
   /// Enable keyword (BM25) storage backend.
-  final pulumi.Input<bool> keyword;
+  required final pulumi.Input<bool> keyword,
+
   /// Enable vector (embedding) storage backend.
-  final pulumi.Input<bool> vector;
-
-  /// Creates a new [GetAiSearchInstanceIndexMethod].
-  /// [keyword] Enable keyword (BM25) storage backend.
-  /// [vector] Enable vector (embedding) storage backend.
-  const GetAiSearchInstanceIndexMethod({
-    required this.keyword,
-    required this.vector,
-  });
-
+  required final pulumi.Input<bool> vector,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyword': keyword,
-      'vector': vector,
-    };
+    return <String, dynamic>{'keyword': keyword, 'vector': vector};
   }
 
-  factory GetAiSearchInstanceIndexMethod.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstanceIndexMethod(
-      keyword: pulumi.Input.fromValue(map['keyword'] as bool),
-      vector: pulumi.Input.fromValue(map['vector'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyword: pulumi.decodeInput(map['keyword'], pulumi.decodeBool),
+      vector: pulumi.decodeInput(map['vector'], pulumi.decodeBool),
     );
   }
 }

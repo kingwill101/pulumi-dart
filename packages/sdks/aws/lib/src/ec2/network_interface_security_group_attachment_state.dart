@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering NetworkInterfaceSecurityGroupAttachment resources.
-class NetworkInterfaceSecurityGroupAttachmentState {
+class const NetworkInterfaceSecurityGroupAttachmentState({
   /// ID of the network interface to attach to.
-  final pulumi.Input<String?>? networkInterfaceId;
+  final pulumi.Input<String?>? networkInterfaceId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the security group.
-  final pulumi.Input<String?>? securityGroupId;
-
-  /// Creates a new [NetworkInterfaceSecurityGroupAttachmentState].
-  /// [networkInterfaceId] ID of the network interface to attach to.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroupId] ID of the security group.
-  const NetworkInterfaceSecurityGroupAttachmentState({
-    this.networkInterfaceId,
-    this.region,
-    this.securityGroupId,
-  });
-
+  final pulumi.Input<String?>? securityGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkInterfaceId': ?networkInterfaceId,
@@ -29,11 +21,17 @@ class NetworkInterfaceSecurityGroupAttachmentState {
     };
   }
 
-  factory NetworkInterfaceSecurityGroupAttachmentState.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaceSecurityGroupAttachmentState(
-      networkInterfaceId: (() { final guardedValue = map['networkInterfaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupId: (() { final guardedValue = map['securityGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkInterfaceId: pulumi.decodeOptionalInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroupId: pulumi.decodeOptionalInput(
+        map['securityGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

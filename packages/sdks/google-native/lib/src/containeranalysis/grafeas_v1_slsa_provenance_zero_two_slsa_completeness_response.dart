@@ -3,21 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates that the builder claims certain fields in this message to be complete.
-class GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse {
-  final pulumi.Input<bool> environment;
-  final pulumi.Input<bool> materials;
-  final pulumi.Input<bool> parameters;
-
-  /// Creates a new [GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse].
-  /// [environment] Required.
-  /// [materials] Required.
-  /// [parameters] Required.
-  const GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse({
-    required this.environment,
-    required this.materials,
-    required this.parameters,
-  });
-
+class const GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse({
+  required final pulumi.Input<bool> environment,
+  required final pulumi.Input<bool> materials,
+  required final pulumi.Input<bool> parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environment': environment,
@@ -26,11 +16,11 @@ class GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse {
     };
   }
 
-  factory GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse.fromMap(Map<String, dynamic> map) {
-    return GrafeasV1SlsaProvenanceZeroTwoSlsaCompletenessResponse(
-      environment: pulumi.Input.fromValue(map['environment'] as bool),
-      materials: pulumi.Input.fromValue(map['materials'] as bool),
-      parameters: pulumi.Input.fromValue(map['parameters'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeBool),
+      materials: pulumi.decodeInput(map['materials'], pulumi.decodeBool),
+      parameters: pulumi.decodeInput(map['parameters'], pulumi.decodeBool),
     );
   }
 }

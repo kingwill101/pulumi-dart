@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo {
+class const GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo({
   /// List of strings. The list of segments that the `send-via` `action` uses.
-  final pulumi.Input<List<String>?>? segments;
-
-  /// Creates a new [GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo].
-  /// [segments] List of strings. The list of segments that the `send-via` `action` uses.
-  const GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo({
-    this.segments,
-  });
-
+  final pulumi.Input<List<String>?>? segments,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'segments': ?segments,
-    };
+    return <String, dynamic>{'segments': ?segments};
   }
 
-  factory GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo(
-      segments: (() { final guardedValue = map['segments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      segments: pulumi.decodeOptionalInput(
+        map['segments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

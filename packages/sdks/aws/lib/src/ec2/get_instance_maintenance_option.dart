@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceMaintenanceOption {
+class const GetInstanceMaintenanceOption({
   /// Automatic recovery behavior of the instance.
-  final pulumi.Input<String> autoRecovery;
-
-  /// Creates a new [GetInstanceMaintenanceOption].
-  /// [autoRecovery] Automatic recovery behavior of the instance.
-  const GetInstanceMaintenanceOption({
-    required this.autoRecovery,
-  });
-
+  required final pulumi.Input<String> autoRecovery,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'autoRecovery': autoRecovery,
-    };
+    return <String, dynamic>{'autoRecovery': autoRecovery};
   }
 
-  factory GetInstanceMaintenanceOption.fromMap(Map<String, dynamic> map) {
-    return GetInstanceMaintenanceOption(
-      autoRecovery: pulumi.Input.fromValue(map['autoRecovery'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRecovery: pulumi.decodeInput(
+        map['autoRecovery'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

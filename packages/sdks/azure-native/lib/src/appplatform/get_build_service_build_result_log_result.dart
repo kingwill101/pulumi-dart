@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getBuildServiceBuildResultLog.
-class GetBuildServiceBuildResultLogResult {
+class const GetBuildServiceBuildResultLogResult({
   /// The public download URL of this build result log
-  final String? blobUrl;
-
-  /// Creates a new [GetBuildServiceBuildResultLogResult].
-  /// [blobUrl] The public download URL of this build result log
-  const GetBuildServiceBuildResultLogResult({
-    this.blobUrl,
-  });
-
+  final String? blobUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'blobUrl': ?blobUrl,
-    };
+    return <String, dynamic>{'blobUrl': ?blobUrl};
   }
 
-  factory GetBuildServiceBuildResultLogResult.fromMap(Map<String, dynamic> map) {
-    return GetBuildServiceBuildResultLogResult(
-      blobUrl: (() { final guardedValue = map['blobUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blobUrl: pulumi.decodeOptional(map['blobUrl'], pulumi.decodeString),
     );
   }
 }

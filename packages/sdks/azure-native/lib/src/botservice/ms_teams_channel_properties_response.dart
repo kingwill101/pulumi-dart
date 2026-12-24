@@ -6,14 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class MsTeamsChannelPropertiesResponse {
   /// Whether this channel accepted terms
   final pulumi.Input<bool?>? acceptedTerms;
+
   /// Webhook for Microsoft Teams channel calls
   final pulumi.Input<String?>? callingWebhook;
+
   /// Deployment environment for Microsoft Teams channel calls
   final pulumi.Input<String?>? deploymentEnvironment;
+
   /// Enable calling for Microsoft Teams channel
   final pulumi.Input<bool?>? enableCalling;
+
   /// Webhook for Microsoft Teams channel calls
   final pulumi.Input<String?>? incomingCallRoute;
+
   /// Whether this channel is enabled for the bot
   final pulumi.Input<bool> isEnabled;
 
@@ -24,14 +29,17 @@ class MsTeamsChannelPropertiesResponse {
   /// [enableCalling] Enable calling for Microsoft Teams channel
   /// [incomingCallRoute] Webhook for Microsoft Teams channel calls
   /// [isEnabled] Whether this channel is enabled for the bot
-  MsTeamsChannelPropertiesResponse({
+  new({
     this.acceptedTerms,
     this.callingWebhook,
     pulumi.Input<String?>? deploymentEnvironment,
     pulumi.Input<bool?>? enableCalling,
     this.incomingCallRoute,
     required this.isEnabled,
-  }) : deploymentEnvironment = deploymentEnvironment ?? pulumi.Input.fromValue('CommercialDeployment'), enableCalling = enableCalling ?? pulumi.Input.fromValue(false);
+  }) : deploymentEnvironment =
+           deploymentEnvironment ??
+           pulumi.Input.fromValue('CommercialDeployment'),
+       enableCalling = enableCalling ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -44,14 +52,29 @@ class MsTeamsChannelPropertiesResponse {
     };
   }
 
-  factory MsTeamsChannelPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return MsTeamsChannelPropertiesResponse(
-      acceptedTerms: (() { final guardedValue = map['acceptedTerms']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      callingWebhook: (() { final guardedValue = map['callingWebhook']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentEnvironment: (() { final guardedValue = map['deploymentEnvironment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableCalling: (() { final guardedValue = map['enableCalling']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      incomingCallRoute: (() { final guardedValue = map['incomingCallRoute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isEnabled: pulumi.Input.fromValue(map['isEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptedTerms: pulumi.decodeOptionalInput(
+        map['acceptedTerms'],
+        pulumi.decodeBool,
+      ),
+      callingWebhook: pulumi.decodeOptionalInput(
+        map['callingWebhook'],
+        pulumi.decodeString,
+      ),
+      deploymentEnvironment: pulumi.decodeOptionalInput(
+        map['deploymentEnvironment'],
+        pulumi.decodeString,
+      ),
+      enableCalling: pulumi.decodeOptionalInput(
+        map['enableCalling'],
+        pulumi.decodeBool,
+      ),
+      incomingCallRoute: pulumi.decodeOptionalInput(
+        map['incomingCallRoute'],
+        pulumi.decodeString,
+      ),
+      isEnabled: pulumi.decodeInput(map['isEnabled'], pulumi.decodeBool),
     );
   }
 }

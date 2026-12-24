@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_args.dart';
 import 'group_sse_configuration.dart';
 import 'group_state.dart';
@@ -270,27 +271,38 @@ import 'group_state.dart';
 class Group extends pulumi.CustomResource {
   /// Timestamp when the access group was created.
   late final pulumi.Output<String> creationTime;
+
   /// Timestamp when the access group was deleted.
   late final pulumi.Output<String> deletionTime;
+
   /// Description of the verified access group.
   late final pulumi.Output<String> description;
+
   /// Timestamp when the access group was last updated.
   late final pulumi.Output<String> lastUpdatedTime;
+
   /// AWS account number owning this resource.
   late final pulumi.Output<String> owner;
+
   /// Policy document that is associated with this resource.
   late final pulumi.Output<String?> policyDocument;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block to use KMS keys for server-side encryption. See below.
   late final pulumi.Output<GroupSseConfiguration> sseConfiguration;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of this verified access group.
   late final pulumi.Output<String> verifiedaccessGroupArn;
+
   /// ID of this verified access group.
   late final pulumi.Output<String> verifiedaccessGroupId;
+
   /// ID of the verified access instance this group is associated with.
   ///
   /// The following arguments are optional:
@@ -300,16 +312,13 @@ class Group extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Group]. {@macro pulumi_verifiedaccess_group_group_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Group(
-    String name, {
-    GroupArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:verifiedaccess/group:Group',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Group(String name, {GroupArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:verifiedaccess/group:Group',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     creationTime = registerOutput<String>('creationTime');
     deletionTime = registerOutput<String>('deletionTime');
     description = registerOutput<String>('description');
@@ -317,12 +326,30 @@ class Group extends pulumi.CustomResource {
     owner = registerOutput<String>('owner');
     policyDocument = registerOutput<String?>('policyDocument');
     region = registerOutput<String>('region');
-    sseConfiguration = registerOutput<GroupSseConfiguration>('sseConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupSseConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sseConfiguration = registerOutput<GroupSseConfiguration>(
+      'sseConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupSseConfiguration.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verifiedaccessGroupArn = registerOutput<String>('verifiedaccessGroupArn');
     verifiedaccessGroupId = registerOutput<String>('verifiedaccessGroupId');
-    verifiedaccessInstanceId = registerOutput<String>('verifiedaccessInstanceId');
+    verifiedaccessInstanceId = registerOutput<String>(
+      'verifiedaccessInstanceId',
+    );
   }
 
   /// Gets an existing [Group] resource's state with the given [name] and [id].
@@ -344,11 +371,11 @@ class Group extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/group:Group',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:verifiedaccess/group:Group',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     deletionTime = registerOutput<String>('deletionTime');
     description = registerOutput<String>('description');
@@ -356,12 +383,30 @@ class Group extends pulumi.CustomResource {
     owner = registerOutput<String>('owner');
     policyDocument = registerOutput<String?>('policyDocument');
     region = registerOutput<String>('region');
-    sseConfiguration = registerOutput<GroupSseConfiguration>('sseConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupSseConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sseConfiguration = registerOutput<GroupSseConfiguration>(
+      'sseConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupSseConfiguration.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verifiedaccessGroupArn = registerOutput<String>('verifiedaccessGroupArn');
     verifiedaccessGroupId = registerOutput<String>('verifiedaccessGroupId');
-    verifiedaccessInstanceId = registerOutput<String>('verifiedaccessInstanceId');
+    verifiedaccessInstanceId = registerOutput<String>(
+      'verifiedaccessInstanceId',
+    );
   }
 
   /// Creates a typed reference to an existing [Group] resource.
@@ -380,11 +425,29 @@ class Group extends pulumi.CustomResource {
     owner = registerOutput<String>('owner');
     policyDocument = registerOutput<String?>('policyDocument');
     region = registerOutput<String>('region');
-    sseConfiguration = registerOutput<GroupSseConfiguration>('sseConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupSseConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sseConfiguration = registerOutput<GroupSseConfiguration>(
+      'sseConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupSseConfiguration.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verifiedaccessGroupArn = registerOutput<String>('verifiedaccessGroupArn');
     verifiedaccessGroupId = registerOutput<String>('verifiedaccessGroupId');
-    verifiedaccessInstanceId = registerOutput<String>('verifiedaccessInstanceId');
+    verifiedaccessInstanceId = registerOutput<String>(
+      'verifiedaccessInstanceId',
+    );
   }
 }

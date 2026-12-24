@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smb_file_share_args.dart';
 import 'smb_file_share_cache_attributes.dart';
 import 'smb_file_share_state.dart';
@@ -275,64 +276,93 @@ import 'smb_file_share_state.dart';
 class SmbFileShare extends pulumi.CustomResource {
   /// The files and folders on this share will only be visible to users with read access. Default value is `false`.
   late final pulumi.Output<bool?> accessBasedEnumeration;
+
   /// A list of users in the Active Directory that have admin access to the file share. Only valid if `authentication` is set to `ActiveDirectory`.
   late final pulumi.Output<List<String>?> adminUserLists;
+
   /// ARN of the SMB File Share.
   late final pulumi.Output<String> arn;
+
   /// ARN of the CloudWatch Log Group used for the audit logs.
   late final pulumi.Output<String?> auditDestinationArn;
+
   /// The authentication method that users use to access the file share. Defaults to `ActiveDirectory`. Valid values: `ActiveDirectory`, `GuestAccess`.
   late final pulumi.Output<String?> authentication;
+
   /// The region of the S3 buck used by the file share. Required when specifying a `vpcEndpointDnsName`.
   late final pulumi.Output<String?> bucketRegion;
+
   /// Refresh cache information. see `cacheAttributes` Block for more details.
   late final pulumi.Output<SmbFileShareCacheAttributes?> cacheAttributes;
+
   /// The case of an object name in an Amazon S3 bucket. For `ClientSpecified`, the client determines the case sensitivity. For `CaseSensitive`, the gateway determines the case sensitivity. The default value is `ClientSpecified`.
   late final pulumi.Output<String?> caseSensitivity;
+
   /// The default [storage class](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_CreateNFSFileShare.html#StorageGateway-CreateNFSFileShare-request-DefaultStorageClass) for objects put into an Amazon S3 bucket by the file gateway. Defaults to `S3_STANDARD`.
   late final pulumi.Output<String?> defaultStorageClass;
+
   /// The name of the file share. Must be set if an S3 prefix name is set in `locationArn`.
   late final pulumi.Output<String> fileShareName;
+
   /// ID of the SMB File Share.
   late final pulumi.Output<String> fileshareId;
+
   /// ARN of the file gateway.
   late final pulumi.Output<String> gatewayArn;
+
   /// Boolean value that enables guessing of the MIME type for uploaded objects based on file extensions. Defaults to `true`.
   late final pulumi.Output<bool?> guessMimeTypeEnabled;
+
   /// A list of users in the Active Directory that are not allowed to access the file share. Only valid if `authentication` is set to `ActiveDirectory`.
   late final pulumi.Output<List<String>?> invalidUserLists;
+
   /// Boolean value if `true` to use Amazon S3 server side encryption with your own AWS KMS key, or `false` to use a key managed by Amazon S3. Defaults to `false`.
   late final pulumi.Output<bool?> kmsEncrypted;
+
   /// ARN for KMS key used for Amazon S3 server side encryption. This value can only be set when `kmsEncrypted` is true.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// The ARN of the backed storage used for storing file data.
   late final pulumi.Output<String> locationArn;
+
   /// The notification policy of the file share. For more information see the [AWS Documentation](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_CreateNFSFileShare.html#StorageGateway-CreateNFSFileShare-request-NotificationPolicy). Default value is `{}`.
   late final pulumi.Output<String?> notificationPolicy;
+
   /// Access Control List permission for S3 objects. Defaults to `private`.
   late final pulumi.Output<String?> objectAcl;
+
   /// Boolean to indicate Opportunistic lock (oplock) status. Defaults to `true`.
   late final pulumi.Output<bool> oplocksEnabled;
+
   /// File share path used by the NFS client to identify the mount point.
   late final pulumi.Output<String> path;
+
   /// Boolean to indicate write status of file share. File share does not accept writes if `true`. Defaults to `false`.
   late final pulumi.Output<bool?> readOnly;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Boolean who pays the cost of the request and the data download from the Amazon S3 bucket. Set this value to `true` if you want the requester to pay instead of the bucket owner. Defaults to `false`.
   late final pulumi.Output<bool?> requesterPays;
+
   /// The ARN of the AWS Identity and Access Management (IAM) role that a file gateway assumes when it accesses the underlying storage.
   late final pulumi.Output<String> roleArn;
+
   /// Set this value to `true` to enable ACL (access control list) on the SMB fileshare. Set it to `false` to map file and directory permissions to the POSIX permissions. This setting applies only to `ActiveDirectory` authentication type.
   late final pulumi.Output<bool?> smbAclEnabled;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// **Note:** If you have previously included a `cacheAttributes` block in your configuration, removing it will not reset the refresh cache value and the previous value will remain. You must explicitly set a new value to change it.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// A list of users in the Active Directory that are allowed to access the file share. If you need to specify an Active directory group, add '@' before the name of the group. It will be set on Allowed group in AWS console. Only valid if `authentication` is set to `ActiveDirectory`.
   late final pulumi.Output<List<String>?> validUserLists;
+
   /// The DNS name of the VPC endpoint for S3 private link.
   late final pulumi.Output<String?> vpcEndpointDnsName;
 
@@ -345,25 +375,41 @@ class SmbFileShare extends pulumi.CustomResource {
     SmbFileShareArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/smbFileShare:SmbFileShare',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:storagegateway/smbFileShare:SmbFileShare',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accessBasedEnumeration = registerOutput<bool?>('accessBasedEnumeration');
-    adminUserLists = registerOutput<List<String>?>('adminUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    adminUserLists = registerOutput<List<String>?>(
+      'adminUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     auditDestinationArn = registerOutput<String?>('auditDestinationArn');
     authentication = registerOutput<String?>('authentication');
     bucketRegion = registerOutput<String?>('bucketRegion');
-    cacheAttributes = registerOutput<SmbFileShareCacheAttributes?>('cacheAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SmbFileShareCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheAttributes = registerOutput<SmbFileShareCacheAttributes?>(
+      'cacheAttributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SmbFileShareCacheAttributes.fromMap),
+    );
     caseSensitivity = registerOutput<String?>('caseSensitivity');
     defaultStorageClass = registerOutput<String?>('defaultStorageClass');
     fileShareName = registerOutput<String>('fileShareName');
     fileshareId = registerOutput<String>('fileshareId');
     gatewayArn = registerOutput<String>('gatewayArn');
     guessMimeTypeEnabled = registerOutput<bool?>('guessMimeTypeEnabled');
-    invalidUserLists = registerOutput<List<String>?>('invalidUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    invalidUserLists = registerOutput<List<String>?>(
+      'invalidUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsEncrypted = registerOutput<bool?>('kmsEncrypted');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     locationArn = registerOutput<String>('locationArn');
@@ -376,9 +422,27 @@ class SmbFileShare extends pulumi.CustomResource {
     requesterPays = registerOutput<bool?>('requesterPays');
     roleArn = registerOutput<String>('roleArn');
     smbAclEnabled = registerOutput<bool?>('smbAclEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    validUserLists = registerOutput<List<String>?>('validUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    validUserLists = registerOutput<List<String>?>(
+      'validUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vpcEndpointDnsName = registerOutput<String?>('vpcEndpointDnsName');
   }
 
@@ -401,25 +465,41 @@ class SmbFileShare extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/smbFileShare:SmbFileShare',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:storagegateway/smbFileShare:SmbFileShare',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessBasedEnumeration = registerOutput<bool?>('accessBasedEnumeration');
-    adminUserLists = registerOutput<List<String>?>('adminUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    adminUserLists = registerOutput<List<String>?>(
+      'adminUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     auditDestinationArn = registerOutput<String?>('auditDestinationArn');
     authentication = registerOutput<String?>('authentication');
     bucketRegion = registerOutput<String?>('bucketRegion');
-    cacheAttributes = registerOutput<SmbFileShareCacheAttributes?>('cacheAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SmbFileShareCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheAttributes = registerOutput<SmbFileShareCacheAttributes?>(
+      'cacheAttributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SmbFileShareCacheAttributes.fromMap),
+    );
     caseSensitivity = registerOutput<String?>('caseSensitivity');
     defaultStorageClass = registerOutput<String?>('defaultStorageClass');
     fileShareName = registerOutput<String>('fileShareName');
     fileshareId = registerOutput<String>('fileshareId');
     gatewayArn = registerOutput<String>('gatewayArn');
     guessMimeTypeEnabled = registerOutput<bool?>('guessMimeTypeEnabled');
-    invalidUserLists = registerOutput<List<String>?>('invalidUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    invalidUserLists = registerOutput<List<String>?>(
+      'invalidUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsEncrypted = registerOutput<bool?>('kmsEncrypted');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     locationArn = registerOutput<String>('locationArn');
@@ -432,9 +512,27 @@ class SmbFileShare extends pulumi.CustomResource {
     requesterPays = registerOutput<bool?>('requesterPays');
     roleArn = registerOutput<String>('roleArn');
     smbAclEnabled = registerOutput<bool?>('smbAclEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    validUserLists = registerOutput<List<String>?>('validUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    validUserLists = registerOutput<List<String>?>(
+      'validUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vpcEndpointDnsName = registerOutput<String?>('vpcEndpointDnsName');
   }
 
@@ -448,19 +546,35 @@ class SmbFileShare extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accessBasedEnumeration = registerOutput<bool?>('accessBasedEnumeration');
-    adminUserLists = registerOutput<List<String>?>('adminUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    adminUserLists = registerOutput<List<String>?>(
+      'adminUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     auditDestinationArn = registerOutput<String?>('auditDestinationArn');
     authentication = registerOutput<String?>('authentication');
     bucketRegion = registerOutput<String?>('bucketRegion');
-    cacheAttributes = registerOutput<SmbFileShareCacheAttributes?>('cacheAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SmbFileShareCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheAttributes = registerOutput<SmbFileShareCacheAttributes?>(
+      'cacheAttributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SmbFileShareCacheAttributes.fromMap),
+    );
     caseSensitivity = registerOutput<String?>('caseSensitivity');
     defaultStorageClass = registerOutput<String?>('defaultStorageClass');
     fileShareName = registerOutput<String>('fileShareName');
     fileshareId = registerOutput<String>('fileshareId');
     gatewayArn = registerOutput<String>('gatewayArn');
     guessMimeTypeEnabled = registerOutput<bool?>('guessMimeTypeEnabled');
-    invalidUserLists = registerOutput<List<String>?>('invalidUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    invalidUserLists = registerOutput<List<String>?>(
+      'invalidUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kmsEncrypted = registerOutput<bool?>('kmsEncrypted');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     locationArn = registerOutput<String>('locationArn');
@@ -473,9 +587,27 @@ class SmbFileShare extends pulumi.CustomResource {
     requesterPays = registerOutput<bool?>('requesterPays');
     roleArn = registerOutput<String>('roleArn');
     smbAclEnabled = registerOutput<bool?>('smbAclEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    validUserLists = registerOutput<List<String>?>('validUserLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    validUserLists = registerOutput<List<String>?>(
+      'validUserLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vpcEndpointDnsName = registerOutput<String?>('vpcEndpointDnsName');
   }
 }

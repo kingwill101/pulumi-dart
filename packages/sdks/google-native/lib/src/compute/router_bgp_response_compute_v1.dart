@@ -1,51 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'router_advertised_ip_range_response_compute_v1.dart';
 
-class RouterBgpResponseComputeV1 {
+class const RouterBgpResponseComputeV1({
   /// User-specified flag to indicate which mode to use for advertisement. The options are DEFAULT or CUSTOM.
-  final pulumi.Input<String> advertiseMode;
+  required final pulumi.Input<String> advertiseMode,
+
   /// User-specified list of prefix groups to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These groups will be advertised in addition to any specified prefixes. Leave this field blank to advertise no custom groups.
-  final pulumi.Input<List<String>> advertisedGroups;
+  required final pulumi.Input<List<String>> advertisedGroups,
+
   /// User-specified list of individual IP ranges to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These IP ranges will be advertised in addition to any specified groups. Leave this field blank to advertise no custom IP ranges.
-  final pulumi.Input<List<RouterAdvertisedIpRangeResponseComputeV1>> advertisedIpRanges;
+  required final pulumi.Input<List<RouterAdvertisedIpRangeResponseComputeV1>>
+  advertisedIpRanges,
+
   /// Local BGP Autonomous System Number (ASN). Must be an RFC6996 private ASN, either 16-bit or 32-bit. The value will be fixed for this router resource. All VPN tunnels that link to this router will have the same local ASN.
-  final pulumi.Input<int> asn;
+  required final pulumi.Input<int> asn,
+
   /// The interval in seconds between BGP keepalive messages that are sent to the peer. Hold time is three times the interval at which keepalive messages are sent, and the hold time is the maximum number of seconds allowed to elapse between successive keepalive messages that BGP receives from a peer. BGP will use the smaller of either the local hold time value or the peer's hold time value as the hold time for the BGP connection between the two peers. If set, this value must be between 20 and 60. The default is 20.
-  final pulumi.Input<int> keepaliveInterval;
-
-  /// Creates a new [RouterBgpResponseComputeV1].
-  /// [advertiseMode] User-specified flag to indicate which mode to use for advertisement. The options are DEFAULT or CUSTOM.
-  /// [advertisedGroups] User-specified list of prefix groups to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These groups will be advertised in addition to any specified prefixes. Leave this field blank to advertise no custom groups.
-  /// [advertisedIpRanges] User-specified list of individual IP ranges to advertise in custom mode. This field can only be populated if advertise_mode is CUSTOM and is advertised to all peers of the router. These IP ranges will be advertised in addition to any specified groups. Leave this field blank to advertise no custom IP ranges.
-  /// [asn] Local BGP Autonomous System Number (ASN). Must be an RFC6996 private ASN, either 16-bit or 32-bit. The value will be fixed for this router resource. All VPN tunnels that link to this router will have the same local ASN.
-  /// [keepaliveInterval] The interval in seconds between BGP keepalive messages that are sent to the peer. Hold time is three times the interval at which keepalive messages are sent, and the hold time is the maximum number of seconds allowed to elapse between successive keepalive messages that BGP receives from a peer. BGP will use the smaller of either the local hold time value or the peer's hold time value as the hold time for the BGP connection between the two peers. If set, this value must be between 20 and 60. The default is 20.
-  const RouterBgpResponseComputeV1({
-    required this.advertiseMode,
-    required this.advertisedGroups,
-    required this.advertisedIpRanges,
-    required this.asn,
-    required this.keepaliveInterval,
-  });
-
+  required final pulumi.Input<int> keepaliveInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advertiseMode': advertiseMode,
       'advertisedGroups': advertisedGroups,
-      'advertisedIpRanges': pulumi.Input.mapInputValue<List<RouterAdvertisedIpRangeResponseComputeV1>, List<Map<String, dynamic>>>(advertisedIpRanges, (value) => pulumi.Input.encodeList<RouterAdvertisedIpRangeResponseComputeV1, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'advertisedIpRanges':
+          pulumi.Input.mapInputValue<
+            List<RouterAdvertisedIpRangeResponseComputeV1>,
+            List<Map<String, dynamic>>
+          >(
+            advertisedIpRanges,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RouterAdvertisedIpRangeResponseComputeV1,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'asn': asn,
       'keepaliveInterval': keepaliveInterval,
     };
   }
 
-  factory RouterBgpResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return RouterBgpResponseComputeV1(
-      advertiseMode: pulumi.Input.fromValue(map['advertiseMode'] as String),
-      advertisedGroups: pulumi.Input.fromValue((map['advertisedGroups'] as List).cast<String>()),
-      advertisedIpRanges: pulumi.Input.fromValue(pulumi.Input.decodeList<RouterAdvertisedIpRangeResponseComputeV1>(map['advertisedIpRanges']!, (value) => RouterAdvertisedIpRangeResponseComputeV1.fromMap((value as Map).cast<String, dynamic>()))),
-      asn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['asn'])),
-      keepaliveInterval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['keepaliveInterval'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advertiseMode: pulumi.decodeInput(
+        map['advertiseMode'],
+        pulumi.decodeString,
+      ),
+      advertisedGroups: pulumi.decodeInput(
+        map['advertisedGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      advertisedIpRanges: pulumi.decodeInput(
+        map['advertisedIpRanges'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RouterAdvertisedIpRangeResponseComputeV1.fromMap,
+        ),
+      ),
+      asn: pulumi.decodeInput(map['asn'], pulumi.decodeInt),
+      keepaliveInterval: pulumi.decodeInput(
+        map['keepaliveInterval'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getModel.
 /// {@endtemplate}
 /// {@macro pulumi_retail_v2beta_get_model_retail_v2beta_args_doc}
-class GetModelRetailV2betaArgs {
-  final pulumi.Input<String> catalogId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> modelId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetModelRetailV2betaArgs].
-  /// [catalogId] Required.
-  /// [location] Required.
-  /// [modelId] Required.
-  /// [project] Optional.
-  const GetModelRetailV2betaArgs({
-    required this.catalogId,
-    required this.location,
-    required this.modelId,
-    this.project,
-  });
-
+class const GetModelRetailV2betaArgs({
+  required final pulumi.Input<String> catalogId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> modelId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': catalogId,
@@ -33,12 +21,12 @@ class GetModelRetailV2betaArgs {
     };
   }
 
-  factory GetModelRetailV2betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetModelRetailV2betaArgs(
-      catalogId: pulumi.Input.fromValue(map['catalogId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeInput(map['catalogId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

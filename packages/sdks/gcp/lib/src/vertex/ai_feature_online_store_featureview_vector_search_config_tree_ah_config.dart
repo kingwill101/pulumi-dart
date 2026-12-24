@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiFeatureOnlineStoreFeatureviewVectorSearchConfigTreeAhConfig {
+class const AiFeatureOnlineStoreFeatureviewVectorSearchConfigTreeAhConfig({
   /// Number of embeddings on each leaf node. The default value is 1000 if not set.
-  final pulumi.Input<String?>? leafNodeEmbeddingCount;
-
-  /// Creates a new [AiFeatureOnlineStoreFeatureviewVectorSearchConfigTreeAhConfig].
-  /// [leafNodeEmbeddingCount] Number of embeddings on each leaf node. The default value is 1000 if not set.
-  const AiFeatureOnlineStoreFeatureviewVectorSearchConfigTreeAhConfig({
-    this.leafNodeEmbeddingCount,
-  });
-
+  final pulumi.Input<String?>? leafNodeEmbeddingCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'leafNodeEmbeddingCount': ?leafNodeEmbeddingCount,
-    };
+    return <String, dynamic>{'leafNodeEmbeddingCount': ?leafNodeEmbeddingCount};
   }
 
-  factory AiFeatureOnlineStoreFeatureviewVectorSearchConfigTreeAhConfig.fromMap(Map<String, dynamic> map) {
-    return AiFeatureOnlineStoreFeatureviewVectorSearchConfigTreeAhConfig(
-      leafNodeEmbeddingCount: (() { final guardedValue = map['leafNodeEmbeddingCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      leafNodeEmbeddingCount: pulumi.decodeOptionalInput(
+        map['leafNodeEmbeddingCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

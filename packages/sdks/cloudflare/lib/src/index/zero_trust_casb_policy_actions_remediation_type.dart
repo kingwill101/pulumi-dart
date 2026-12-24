@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustCasbPolicyActionsRemediationType {
+class const ZeroTrustCasbPolicyActionsRemediationType({
   /// The ID of the remediation type to execute.
-  final pulumi.Input<String> remediationTypeId;
-
-  /// Creates a new [ZeroTrustCasbPolicyActionsRemediationType].
-  /// [remediationTypeId] The ID of the remediation type to execute.
-  const ZeroTrustCasbPolicyActionsRemediationType({
-    required this.remediationTypeId,
-  });
-
+  required final pulumi.Input<String> remediationTypeId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'remediationTypeId': remediationTypeId,
-    };
+    return <String, dynamic>{'remediationTypeId': remediationTypeId};
   }
 
-  factory ZeroTrustCasbPolicyActionsRemediationType.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustCasbPolicyActionsRemediationType(
-      remediationTypeId: pulumi.Input.fromValue(map['remediationTypeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      remediationTypeId: pulumi.decodeInput(
+        map['remediationTypeId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

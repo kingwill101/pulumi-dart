@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_db_engine_version_args.dart';
 import 'custom_db_engine_version_state.dart';
 
@@ -779,42 +780,61 @@ import 'custom_db_engine_version_state.dart';
 class CustomDbEngineVersion extends pulumi.CustomResource {
   /// ARN for the custom engine version.
   late final pulumi.Output<String> arn;
+
   /// Date and time that the CEV was created.
   late final pulumi.Output<String> createTime;
+
   /// Name of the Amazon S3 bucket that contains the database installation files.
   late final pulumi.Output<String?> databaseInstallationFilesS3BucketName;
+
   /// Prefix for the Amazon S3 bucket that contains the database installation files.
   late final pulumi.Output<String?> databaseInstallationFilesS3Prefix;
+
   /// Name of the DB parameter group family for the CEV.
   late final pulumi.Output<String> dbParameterGroupFamily;
+
   /// Description of the CEV.
   late final pulumi.Output<String?> description;
+
   /// Name of the database engine. Valid values are `custom-oracle*`, `custom-sqlserver*`.
   late final pulumi.Output<String> engine;
+
   /// Version of the database engine.
   late final pulumi.Output<String> engineVersion;
+
   /// Name of the manifest file within the local filesystem. Conflicts with `manifest`.
   late final pulumi.Output<String?> filename;
+
   /// ID of the AMI that was created with the CEV.
   late final pulumi.Output<String> imageId;
+
   /// ARN of the AWS KMS key that is used to encrypt the database installation files. Required for RDS Custom for Oracle.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Major version of the database engine.
   late final pulumi.Output<String> majorEngineVersion;
+
   /// Manifest file, in JSON format, that contains the list of database installation files. Conflicts with `filename`.
   late final pulumi.Output<String?> manifest;
+
   /// Returned manifest file, in JSON format, service generated and often different from input `manifest`.
   late final pulumi.Output<String> manifestComputed;
+
   /// Triggers updates. Must be set to a base64-encoded SHA256 hash of the manifest source specified with `filename`. The usual way to set this is filebase64sha256("manifest.json") where "manifest.json" is the local filename of the manifest source.
   late final pulumi.Output<String?> manifestHash;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the AMI to create the CEV from. Required for RDS Custom for SQL Server. For RDS Custom for Oracle, you can specify an AMI ID that was used in a different Oracle CEV.
   late final pulumi.Output<String?> sourceImageId;
+
   /// Status of the CEV. Valid values are `available`, `inactive`, `inactive-except-restore`.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -827,15 +847,19 @@ class CustomDbEngineVersion extends pulumi.CustomResource {
     CustomDbEngineVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/customDbEngineVersion:CustomDbEngineVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/customDbEngineVersion:CustomDbEngineVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createTime = registerOutput<String>('createTime');
-    databaseInstallationFilesS3BucketName = registerOutput<String?>('databaseInstallationFilesS3BucketName');
-    databaseInstallationFilesS3Prefix = registerOutput<String?>('databaseInstallationFilesS3Prefix');
+    databaseInstallationFilesS3BucketName = registerOutput<String?>(
+      'databaseInstallationFilesS3BucketName',
+    );
+    databaseInstallationFilesS3Prefix = registerOutput<String?>(
+      'databaseInstallationFilesS3Prefix',
+    );
     dbParameterGroupFamily = registerOutput<String>('dbParameterGroupFamily');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
@@ -850,8 +874,20 @@ class CustomDbEngineVersion extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     sourceImageId = registerOutput<String?>('sourceImageId');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CustomDbEngineVersion] resource's state with the given [name] and [id].
@@ -873,15 +909,19 @@ class CustomDbEngineVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/customDbEngineVersion:CustomDbEngineVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/customDbEngineVersion:CustomDbEngineVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createTime = registerOutput<String>('createTime');
-    databaseInstallationFilesS3BucketName = registerOutput<String?>('databaseInstallationFilesS3BucketName');
-    databaseInstallationFilesS3Prefix = registerOutput<String?>('databaseInstallationFilesS3Prefix');
+    databaseInstallationFilesS3BucketName = registerOutput<String?>(
+      'databaseInstallationFilesS3BucketName',
+    );
+    databaseInstallationFilesS3Prefix = registerOutput<String?>(
+      'databaseInstallationFilesS3Prefix',
+    );
     dbParameterGroupFamily = registerOutput<String>('dbParameterGroupFamily');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
@@ -896,8 +936,20 @@ class CustomDbEngineVersion extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     sourceImageId = registerOutput<String?>('sourceImageId');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomDbEngineVersion] resource.
@@ -911,8 +963,12 @@ class CustomDbEngineVersion extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     createTime = registerOutput<String>('createTime');
-    databaseInstallationFilesS3BucketName = registerOutput<String?>('databaseInstallationFilesS3BucketName');
-    databaseInstallationFilesS3Prefix = registerOutput<String?>('databaseInstallationFilesS3Prefix');
+    databaseInstallationFilesS3BucketName = registerOutput<String?>(
+      'databaseInstallationFilesS3BucketName',
+    );
+    databaseInstallationFilesS3Prefix = registerOutput<String?>(
+      'databaseInstallationFilesS3Prefix',
+    );
     dbParameterGroupFamily = registerOutput<String>('dbParameterGroupFamily');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
@@ -927,7 +983,19 @@ class CustomDbEngineVersion extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     sourceImageId = registerOutput<String?>('sourceImageId');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

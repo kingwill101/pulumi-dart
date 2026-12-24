@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'elastic_pool_args.dart';
 import 'elastic_pool_per_database_settings.dart';
 import 'elastic_pool_sku.dart';
@@ -351,34 +352,47 @@ class ElasticPool extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** The default value for `enclaveType` field is unset not `Default`.
   late final pulumi.Output<String> enclaveType;
+
   /// Specifies the number of high availability replicas for the elastic pool. Defaults to `1`. Possible values are between `0` and `4`.
   ///
   /// &gt; **Note:** The `highAvailabilityReplicaCount` property is only supported for `Hyperscale` tier elastic pools.
   late final pulumi.Output<int> highAvailabilityReplicaCount;
+
   /// Specifies the license type applied to this database. Possible values are `LicenseIncluded` and `BasePrice`.
   late final pulumi.Output<String> licenseType;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Public Maintenance Configuration window to apply to the elastic pool. Valid values include `SQL_Default`, `SQL_EastUS_DB_1`, `SQL_EastUS2_DB_1`, `SQL_SoutheastAsia_DB_1`, `SQL_AustraliaEast_DB_1`, `SQL_NorthEurope_DB_1`, `SQL_SouthCentralUS_DB_1`, `SQL_WestUS2_DB_1`, `SQL_UKSouth_DB_1`, `SQL_WestEurope_DB_1`, `SQL_EastUS_DB_2`, `SQL_EastUS2_DB_2`, `SQL_WestUS2_DB_2`, `SQL_SoutheastAsia_DB_2`, `SQL_AustraliaEast_DB_2`, `SQL_NorthEurope_DB_2`, `SQL_SouthCentralUS_DB_2`, `SQL_UKSouth_DB_2`, `SQL_WestEurope_DB_2`, `SQL_AustraliaSoutheast_DB_1`, `SQL_BrazilSouth_DB_1`, `SQL_CanadaCentral_DB_1`, `SQL_CanadaEast_DB_1`, `SQL_CentralUS_DB_1`, `SQL_EastAsia_DB_1`, `SQL_FranceCentral_DB_1`, `SQL_GermanyWestCentral_DB_1`, `SQL_CentralIndia_DB_1`, `SQL_SouthIndia_DB_1`, `SQL_JapanEast_DB_1`, `SQL_JapanWest_DB_1`, `SQL_NorthCentralUS_DB_1`, `SQL_UKWest_DB_1`, `SQL_WestUS_DB_1`, `SQL_AustraliaSoutheast_DB_2`, `SQL_BrazilSouth_DB_2`, `SQL_CanadaCentral_DB_2`, `SQL_CanadaEast_DB_2`, `SQL_CentralUS_DB_2`, `SQL_EastAsia_DB_2`, `SQL_FranceCentral_DB_2`, `SQL_GermanyWestCentral_DB_2`, `SQL_CentralIndia_DB_2`, `SQL_SouthIndia_DB_2`, `SQL_JapanEast_DB_2`, `SQL_JapanWest_DB_2`, `SQL_NorthCentralUS_DB_2`, `SQL_UKWest_DB_2`, `SQL_WestUS_DB_2`, `SQL_WestCentralUS_DB_1`, `SQL_FranceSouth_DB_1`, `SQL_WestCentralUS_DB_2`, `SQL_FranceSouth_DB_2`, `SQL_SwitzerlandNorth_DB_1`, `SQL_SwitzerlandNorth_DB_2`, `SQL_BrazilSoutheast_DB_1`, `SQL_UAENorth_DB_1`, `SQL_BrazilSoutheast_DB_2`, `SQL_UAENorth_DB_2`, `SQL_SouthAfricaNorth_DB_1`, `SQL_SouthAfricaNorth_DB_2`, `SQL_WestUS3_DB_1`, `SQL_WestUS3_DB_2`, `SQL_SwedenCentral_DB_1`, `SQL_SwedenCentral_DB_2`. Defaults to `SQL_Default`.
   late final pulumi.Output<String?> maintenanceConfigurationName;
+
   /// The max data size of the elastic pool in bytes. Conflicts with `maxSizeGb`.
   ///
   /// &gt; **Note:** One of either `maxSizeGb` or `maxSizeBytes` must be specified.
   late final pulumi.Output<int> maxSizeBytes;
+
   /// The max data size of the elastic pool in gigabytes. Conflicts with `maxSizeBytes`.
   late final pulumi.Output<double> maxSizeGb;
+
   /// The name of the elastic pool. This needs to be globally unique. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `perDatabaseSettings` block as defined below.
   late final pulumi.Output<ElasticPoolPerDatabaseSettings> perDatabaseSettings;
+
   /// The name of the resource group in which to create the elastic pool. This must be the same as the resource group of the underlying SQL server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name of the SQL Server on which to create the elastic pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> serverName;
+
   /// A `sku` block as defined below.
   late final pulumi.Output<ElasticPoolSku> sku;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Whether or not this elastic pool is zone redundant. `tier` needs to be `Premium` for `DTU` based or `BusinessCritical` for `vCore` based `sku`.
   late final pulumi.Output<bool?> zoneRedundant;
 
@@ -391,24 +405,44 @@ class ElasticPool extends pulumi.CustomResource {
     ElasticPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/elasticPool:ElasticPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mssql/elasticPool:ElasticPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     enclaveType = registerOutput<String>('enclaveType');
-    highAvailabilityReplicaCount = registerOutput<int>('highAvailabilityReplicaCount');
+    highAvailabilityReplicaCount = registerOutput<int>(
+      'highAvailabilityReplicaCount',
+    );
     licenseType = registerOutput<String>('licenseType');
     location = registerOutput<String>('location');
-    maintenanceConfigurationName = registerOutput<String?>('maintenanceConfigurationName');
+    maintenanceConfigurationName = registerOutput<String?>(
+      'maintenanceConfigurationName',
+    );
     maxSizeBytes = registerOutput<int>('maxSizeBytes');
     maxSizeGb = registerOutput<double>('maxSizeGb');
     this.name = registerOutput<String>('name');
-    perDatabaseSettings = registerOutput<ElasticPoolPerDatabaseSettings>('perDatabaseSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticPoolPerDatabaseSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    perDatabaseSettings = registerOutput<ElasticPoolPerDatabaseSettings>(
+      'perDatabaseSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ElasticPoolPerDatabaseSettings.fromMap,
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serverName = registerOutput<String>('serverName');
-    sku = registerOutput<ElasticPoolSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticPoolSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ElasticPoolSku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ElasticPoolSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
   }
 
@@ -431,24 +465,44 @@ class ElasticPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/elasticPool:ElasticPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/elasticPool:ElasticPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enclaveType = registerOutput<String>('enclaveType');
-    highAvailabilityReplicaCount = registerOutput<int>('highAvailabilityReplicaCount');
+    highAvailabilityReplicaCount = registerOutput<int>(
+      'highAvailabilityReplicaCount',
+    );
     licenseType = registerOutput<String>('licenseType');
     location = registerOutput<String>('location');
-    maintenanceConfigurationName = registerOutput<String?>('maintenanceConfigurationName');
+    maintenanceConfigurationName = registerOutput<String?>(
+      'maintenanceConfigurationName',
+    );
     maxSizeBytes = registerOutput<int>('maxSizeBytes');
     maxSizeGb = registerOutput<double>('maxSizeGb');
     this.name = registerOutput<String>('name');
-    perDatabaseSettings = registerOutput<ElasticPoolPerDatabaseSettings>('perDatabaseSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticPoolPerDatabaseSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    perDatabaseSettings = registerOutput<ElasticPoolPerDatabaseSettings>(
+      'perDatabaseSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ElasticPoolPerDatabaseSettings.fromMap,
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serverName = registerOutput<String>('serverName');
-    sku = registerOutput<ElasticPoolSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticPoolSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ElasticPoolSku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ElasticPoolSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
   }
 
@@ -462,18 +516,38 @@ class ElasticPool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     enclaveType = registerOutput<String>('enclaveType');
-    highAvailabilityReplicaCount = registerOutput<int>('highAvailabilityReplicaCount');
+    highAvailabilityReplicaCount = registerOutput<int>(
+      'highAvailabilityReplicaCount',
+    );
     licenseType = registerOutput<String>('licenseType');
     location = registerOutput<String>('location');
-    maintenanceConfigurationName = registerOutput<String?>('maintenanceConfigurationName');
+    maintenanceConfigurationName = registerOutput<String?>(
+      'maintenanceConfigurationName',
+    );
     maxSizeBytes = registerOutput<int>('maxSizeBytes');
     maxSizeGb = registerOutput<double>('maxSizeGb');
-    this.name = registerOutput<String>('name');
-    perDatabaseSettings = registerOutput<ElasticPoolPerDatabaseSettings>('perDatabaseSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticPoolPerDatabaseSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    perDatabaseSettings = registerOutput<ElasticPoolPerDatabaseSettings>(
+      'perDatabaseSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ElasticPoolPerDatabaseSettings.fromMap,
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serverName = registerOutput<String>('serverName');
-    sku = registerOutput<ElasticPoolSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticPoolSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ElasticPoolSku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ElasticPoolSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
   }
 }

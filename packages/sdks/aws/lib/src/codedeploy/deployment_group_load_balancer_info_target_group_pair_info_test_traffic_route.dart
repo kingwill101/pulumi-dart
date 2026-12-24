@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeploymentGroupLoadBalancerInfoTargetGroupPairInfoTestTrafficRoute {
+class const DeploymentGroupLoadBalancerInfoTargetGroupPairInfoTestTrafficRoute({
   /// List of ARNs of the load balancer listeners.
-  final pulumi.Input<List<String>> listenerArns;
-
-  /// Creates a new [DeploymentGroupLoadBalancerInfoTargetGroupPairInfoTestTrafficRoute].
-  /// [listenerArns] List of ARNs of the load balancer listeners.
-  const DeploymentGroupLoadBalancerInfoTargetGroupPairInfoTestTrafficRoute({
-    required this.listenerArns,
-  });
-
+  required final pulumi.Input<List<String>> listenerArns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'listenerArns': listenerArns,
-    };
+    return <String, dynamic>{'listenerArns': listenerArns};
   }
 
-  factory DeploymentGroupLoadBalancerInfoTargetGroupPairInfoTestTrafficRoute.fromMap(Map<String, dynamic> map) {
-    return DeploymentGroupLoadBalancerInfoTargetGroupPairInfoTestTrafficRoute(
-      listenerArns: pulumi.Input.fromValue((map['listenerArns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      listenerArns: pulumi.decodeInput(
+        map['listenerArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

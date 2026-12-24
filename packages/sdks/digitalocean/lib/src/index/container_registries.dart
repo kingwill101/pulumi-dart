@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_registries_args.dart';
 import 'container_registries_state.dart';
 
@@ -20,11 +21,11 @@ class ContainerRegistries extends pulumi.CustomResource {
     ContainerRegistriesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/containerRegistries:ContainerRegistries',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/containerRegistries:ContainerRegistries',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     endpoint = registerOutput<String>('endpoint');
     this.name = registerOutput<String>('name');
@@ -53,11 +54,11 @@ class ContainerRegistries extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/containerRegistries:ContainerRegistries',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/containerRegistries:ContainerRegistries',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     endpoint = registerOutput<String>('endpoint');
     this.name = registerOutput<String>('name');
@@ -78,7 +79,7 @@ class ContainerRegistries extends pulumi.CustomResource {
       ) {
     createdAt = registerOutput<String>('createdAt');
     endpoint = registerOutput<String>('endpoint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serverUrl = registerOutput<String>('serverUrl');
     storageUsageBytes = registerOutput<int>('storageUsageBytes');

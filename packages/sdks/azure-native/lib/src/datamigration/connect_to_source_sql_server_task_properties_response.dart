@@ -1,55 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connect_to_source_sql_server_task_input_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for the task that validates connection to SQL Server and also validates source server requirements
-class ConnectToSourceSqlServerTaskPropertiesResponse {
+class const ConnectToSourceSqlServerTaskPropertiesResponse({
   /// Key value pairs of client data to attach meta data information to task
-  final pulumi.Input<Map<String, String>?>? clientData;
+  final pulumi.Input<Map<String, String>?>? clientData,
+
   /// Array of command properties.
-  final pulumi.Input<List<dynamic>> commands;
+  required final pulumi.Input<List<dynamic>> commands,
+
   /// Array of errors. This is ignored if submitted.
-  final pulumi.Input<List<ODataErrorResponse>> errors;
+  required final pulumi.Input<List<ODataErrorResponse>> errors,
+
   /// Task input
-  final pulumi.Input<ConnectToSourceSqlServerTaskInputResponse?>? input;
+  final pulumi.Input<ConnectToSourceSqlServerTaskInputResponse?>? input,
+
   /// Task output. This is ignored if submitted.
-  final pulumi.Input<List<dynamic>> output;
+  required final pulumi.Input<List<dynamic>> output,
+
   /// The state of the task. This is ignored if submitted.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Task id
-  final pulumi.Input<String?>? taskId;
+  final pulumi.Input<String?>? taskId,
+
   /// Task type.
   /// Expected value is 'ConnectToSource.SqlServer'.
-  final pulumi.Input<String> taskType;
-
-  /// Creates a new [ConnectToSourceSqlServerTaskPropertiesResponse].
-  /// [clientData] Key value pairs of client data to attach meta data information to task
-  /// [commands] Array of command properties.
-  /// [errors] Array of errors. This is ignored if submitted.
-  /// [input] Task input
-  /// [output] Task output. This is ignored if submitted.
-  /// [state] The state of the task. This is ignored if submitted.
-  /// [taskId] Task id
-  /// [taskType] Task type.
-  const ConnectToSourceSqlServerTaskPropertiesResponse({
-    this.clientData,
-    required this.commands,
-    required this.errors,
-    this.input,
-    required this.output,
-    required this.state,
-    this.taskId,
-    required this.taskType,
-  });
-
+  required final pulumi.Input<String> taskType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
       'commands': commands,
-      'errors': pulumi.Input.mapInputValue<List<ODataErrorResponse>, List<Map<String, dynamic>>>(errors, (value) => pulumi.Input.encodeList<ODataErrorResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'input': ?pulumi.Input.mapOptionalInputValue<ConnectToSourceSqlServerTaskInputResponse, Map<String, dynamic>>(input, (value) => value.toMap()),
+      'errors':
+          pulumi.Input.mapInputValue<
+            List<ODataErrorResponse>,
+            List<Map<String, dynamic>>
+          >(
+            errors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ODataErrorResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'input':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectToSourceSqlServerTaskInputResponse,
+            Map<String, dynamic>
+          >(input, (value) => value.toMap()),
       'output': output,
       'state': state,
       'taskId': ?taskId,
@@ -57,16 +60,31 @@ class ConnectToSourceSqlServerTaskPropertiesResponse {
     };
   }
 
-  factory ConnectToSourceSqlServerTaskPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectToSourceSqlServerTaskPropertiesResponse(
-      clientData: (() { final guardedValue = map['clientData']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      commands: pulumi.Input.fromValue((map['commands'] as List).cast<dynamic>()),
-      errors: pulumi.Input.fromValue(pulumi.Input.decodeList<ODataErrorResponse>(map['errors']!, (value) => ODataErrorResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      input: (() { final guardedValue = map['input']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectToSourceSqlServerTaskInputResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      output: pulumi.Input.fromValue((map['output'] as List).cast<dynamic>()),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      taskId: (() { final guardedValue = map['taskId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taskType: pulumi.Input.fromValue(map['taskType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientData: pulumi.decodeOptionalInput(
+        map['clientData'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      commands: pulumi.decodeInput(
+        map['commands'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      errors: pulumi.decodeInput(
+        map['errors'],
+        (value) => pulumi.decodeObjectList(value, ODataErrorResponse.fromMap),
+      ),
+      input: pulumi.decodeOptionalObjectInput(
+        map['input'],
+        ConnectToSourceSqlServerTaskInputResponse.fromMap,
+      ),
+      output: pulumi.decodeInput(
+        map['output'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      taskId: pulumi.decodeOptionalInput(map['taskId'], pulumi.decodeString),
+      taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
 }

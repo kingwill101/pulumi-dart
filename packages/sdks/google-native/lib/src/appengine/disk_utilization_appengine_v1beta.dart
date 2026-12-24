@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target scaling by disk usage. Only applicable in the App Engine flexible environment.
-class DiskUtilizationAppengineV1beta {
+class const DiskUtilizationAppengineV1beta({
   /// Target bytes read per second.
-  final pulumi.Input<int?>? targetReadBytesPerSecond;
+  final pulumi.Input<int?>? targetReadBytesPerSecond,
+
   /// Target ops read per seconds.
-  final pulumi.Input<int?>? targetReadOpsPerSecond;
+  final pulumi.Input<int?>? targetReadOpsPerSecond,
+
   /// Target bytes written per second.
-  final pulumi.Input<int?>? targetWriteBytesPerSecond;
+  final pulumi.Input<int?>? targetWriteBytesPerSecond,
+
   /// Target ops written per second.
-  final pulumi.Input<int?>? targetWriteOpsPerSecond;
-
-  /// Creates a new [DiskUtilizationAppengineV1beta].
-  /// [targetReadBytesPerSecond] Target bytes read per second.
-  /// [targetReadOpsPerSecond] Target ops read per seconds.
-  /// [targetWriteBytesPerSecond] Target bytes written per second.
-  /// [targetWriteOpsPerSecond] Target ops written per second.
-  const DiskUtilizationAppengineV1beta({
-    this.targetReadBytesPerSecond,
-    this.targetReadOpsPerSecond,
-    this.targetWriteBytesPerSecond,
-    this.targetWriteOpsPerSecond,
-  });
-
+  final pulumi.Input<int?>? targetWriteOpsPerSecond,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetReadBytesPerSecond': ?targetReadBytesPerSecond,
@@ -34,12 +25,24 @@ class DiskUtilizationAppengineV1beta {
     };
   }
 
-  factory DiskUtilizationAppengineV1beta.fromMap(Map<String, dynamic> map) {
-    return DiskUtilizationAppengineV1beta(
-      targetReadBytesPerSecond: (() { final guardedValue = map['targetReadBytesPerSecond']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      targetReadOpsPerSecond: (() { final guardedValue = map['targetReadOpsPerSecond']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      targetWriteBytesPerSecond: (() { final guardedValue = map['targetWriteBytesPerSecond']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      targetWriteOpsPerSecond: (() { final guardedValue = map['targetWriteOpsPerSecond']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetReadBytesPerSecond: pulumi.decodeOptionalInput(
+        map['targetReadBytesPerSecond'],
+        pulumi.decodeInt,
+      ),
+      targetReadOpsPerSecond: pulumi.decodeOptionalInput(
+        map['targetReadOpsPerSecond'],
+        pulumi.decodeInt,
+      ),
+      targetWriteBytesPerSecond: pulumi.decodeOptionalInput(
+        map['targetWriteBytesPerSecond'],
+        pulumi.decodeInt,
+      ),
+      targetWriteOpsPerSecond: pulumi.decodeOptionalInput(
+        map['targetWriteOpsPerSecond'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

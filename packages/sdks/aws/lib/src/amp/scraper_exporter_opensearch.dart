@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScraperExporterOpensearch {
+class const ScraperExporterOpensearch({
   /// ARN of the OpenSearch domain.
-  final pulumi.Input<String> domainArn;
-
-  /// Creates a new [ScraperExporterOpensearch].
-  /// [domainArn] ARN of the OpenSearch domain.
-  const ScraperExporterOpensearch({
-    required this.domainArn,
-  });
-
+  required final pulumi.Input<String> domainArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainArn': domainArn,
-    };
+    return <String, dynamic>{'domainArn': domainArn};
   }
 
-  factory ScraperExporterOpensearch.fromMap(Map<String, dynamic> map) {
-    return ScraperExporterOpensearch(
-      domainArn: pulumi.Input.fromValue(map['domainArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainArn: pulumi.decodeInput(map['domainArn'], pulumi.decodeString),
     );
   }
 }

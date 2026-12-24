@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ApplianceCluster contains information specific to GDC Edge Appliance Clusters.
-class ApplianceCluster {
+class const ApplianceCluster({
   /// Immutable. Self-link of the Google Cloud resource for the Appliance Cluster. For example: //transferappliance.googleapis.com/projects/my-project/locations/us-west1-a/appliances/my-appliance
-  final pulumi.Input<String?>? resourceLink;
-
-  /// Creates a new [ApplianceCluster].
-  /// [resourceLink] Immutable. Self-link of the Google Cloud resource for the Appliance Cluster. For example: //transferappliance.googleapis.com/projects/my-project/locations/us-west1-a/appliances/my-appliance
-  const ApplianceCluster({
-    this.resourceLink,
-  });
-
+  final pulumi.Input<String?>? resourceLink,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceLink': ?resourceLink,
-    };
+    return <String, dynamic>{'resourceLink': ?resourceLink};
   }
 
-  factory ApplianceCluster.fromMap(Map<String, dynamic> map) {
-    return ApplianceCluster(
-      resourceLink: (() { final guardedValue = map['resourceLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceLink: pulumi.decodeOptionalInput(
+        map['resourceLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

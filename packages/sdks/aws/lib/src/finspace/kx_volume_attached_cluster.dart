@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KxVolumeAttachedCluster {
+class const KxVolumeAttachedCluster({
   /// Name of the KX cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Status of the KX cluster.
-  final pulumi.Input<String> clusterStatus;
+  required final pulumi.Input<String> clusterStatus,
+
   /// Type of the KX cluster.
-  final pulumi.Input<String> clusterType;
-
-  /// Creates a new [KxVolumeAttachedCluster].
-  /// [clusterName] Name of the KX cluster.
-  /// [clusterStatus] Status of the KX cluster.
-  /// [clusterType] Type of the KX cluster.
-  const KxVolumeAttachedCluster({
-    required this.clusterName,
-    required this.clusterStatus,
-    required this.clusterType,
-  });
-
+  required final pulumi.Input<String> clusterType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -28,11 +20,14 @@ class KxVolumeAttachedCluster {
     };
   }
 
-  factory KxVolumeAttachedCluster.fromMap(Map<String, dynamic> map) {
-    return KxVolumeAttachedCluster(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      clusterStatus: pulumi.Input.fromValue(map['clusterStatus'] as String),
-      clusterType: pulumi.Input.fromValue(map['clusterType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      clusterStatus: pulumi.decodeInput(
+        map['clusterStatus'],
+        pulumi.decodeString,
+      ),
+      clusterType: pulumi.decodeInput(map['clusterType'], pulumi.decodeString),
     );
   }
 }

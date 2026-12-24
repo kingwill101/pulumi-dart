@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrameworkDeploymentFramework {
+class const FrameworkDeploymentFramework({
   /// In the format:
   /// {parent}/locations/{location}/frameworks/{framework}
-  final pulumi.Input<String> framework;
+  required final pulumi.Input<String> framework,
+
   /// Major revision id of the framework.
-  final pulumi.Input<String> majorRevisionId;
-
-  /// Creates a new [FrameworkDeploymentFramework].
-  /// [framework] In the format:
-  /// [majorRevisionId] Major revision id of the framework.
-  const FrameworkDeploymentFramework({
-    required this.framework,
-    required this.majorRevisionId,
-  });
-
+  required final pulumi.Input<String> majorRevisionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'framework': framework,
@@ -24,10 +17,13 @@ class FrameworkDeploymentFramework {
     };
   }
 
-  factory FrameworkDeploymentFramework.fromMap(Map<String, dynamic> map) {
-    return FrameworkDeploymentFramework(
-      framework: pulumi.Input.fromValue(map['framework'] as String),
-      majorRevisionId: pulumi.Input.fromValue(map['majorRevisionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      framework: pulumi.decodeInput(map['framework'], pulumi.decodeString),
+      majorRevisionId: pulumi.decodeInput(
+        map['majorRevisionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

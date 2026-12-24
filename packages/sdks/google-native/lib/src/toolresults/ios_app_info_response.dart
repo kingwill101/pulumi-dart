@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// iOS app information
-class IosAppInfoResponse {
+class const IosAppInfoResponse({
   /// The name of the app. Required
-  final pulumi.Input<String> name;
-
-  /// Creates a new [IosAppInfoResponse].
-  /// [name] The name of the app. Required
-  const IosAppInfoResponse({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory IosAppInfoResponse.fromMap(Map<String, dynamic> map) {
-    return IosAppInfoResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

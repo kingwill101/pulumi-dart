@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of server X509Names.
-class X509CertificateName {
+class const X509CertificateName({
   /// Thumbprint for the Issuer of the Certificate.
-  final pulumi.Input<String?>? issuerCertificateThumbprint;
+  final pulumi.Input<String?>? issuerCertificateThumbprint,
+
   /// Common Name of the Certificate.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [X509CertificateName].
-  /// [issuerCertificateThumbprint] Thumbprint for the Issuer of the Certificate.
-  /// [name] Common Name of the Certificate.
-  const X509CertificateName({
-    this.issuerCertificateThumbprint,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'issuerCertificateThumbprint': ?issuerCertificateThumbprint,
@@ -24,10 +17,13 @@ class X509CertificateName {
     };
   }
 
-  factory X509CertificateName.fromMap(Map<String, dynamic> map) {
-    return X509CertificateName(
-      issuerCertificateThumbprint: (() { final guardedValue = map['issuerCertificateThumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuerCertificateThumbprint: pulumi.decodeOptionalInput(
+        map['issuerCertificateThumbprint'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

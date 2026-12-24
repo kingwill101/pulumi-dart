@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualRouterPeering.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_router_peering_args_doc}
-class GetVirtualRouterPeeringArgs {
+class const GetVirtualRouterPeeringArgs({
   /// The name of the Virtual Router Peering.
-  final pulumi.Input<String> peeringName;
+  required final pulumi.Input<String> peeringName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Virtual Router.
-  final pulumi.Input<String> virtualRouterName;
-
-  /// Creates a new [GetVirtualRouterPeeringArgs].
-  /// [peeringName] The name of the Virtual Router Peering.
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualRouterName] The name of the Virtual Router.
-  const GetVirtualRouterPeeringArgs({
-    required this.peeringName,
-    required this.resourceGroupName,
-    required this.virtualRouterName,
-  });
-
+  required final pulumi.Input<String> virtualRouterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peeringName': peeringName,
@@ -32,11 +24,17 @@ class GetVirtualRouterPeeringArgs {
     };
   }
 
-  factory GetVirtualRouterPeeringArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualRouterPeeringArgs(
-      peeringName: pulumi.Input.fromValue(map['peeringName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualRouterName: pulumi.Input.fromValue(map['virtualRouterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peeringName: pulumi.decodeInput(map['peeringName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualRouterName: pulumi.decodeInput(
+        map['virtualRouterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

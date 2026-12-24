@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Open AI Integration details.
-class OpenAIIntegrationProperties {
+class const OpenAIIntegrationProperties({
   /// Value of API key for Open AI resource
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The API endpoint for Open AI resource
-  final pulumi.Input<String?>? openAIResourceEndpoint;
+  final pulumi.Input<String?>? openAIResourceEndpoint,
+
   /// The resource name of Open AI resource
-  final pulumi.Input<String?>? openAIResourceId;
-
-  /// Creates a new [OpenAIIntegrationProperties].
-  /// [key] Value of API key for Open AI resource
-  /// [openAIResourceEndpoint] The API endpoint for Open AI resource
-  /// [openAIResourceId] The resource name of Open AI resource
-  const OpenAIIntegrationProperties({
-    this.key,
-    this.openAIResourceEndpoint,
-    this.openAIResourceId,
-  });
-
+  final pulumi.Input<String?>? openAIResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -29,11 +21,17 @@ class OpenAIIntegrationProperties {
     };
   }
 
-  factory OpenAIIntegrationProperties.fromMap(Map<String, dynamic> map) {
-    return OpenAIIntegrationProperties(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openAIResourceEndpoint: (() { final guardedValue = map['openAIResourceEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openAIResourceId: (() { final guardedValue = map['openAIResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      openAIResourceEndpoint: pulumi.decodeOptionalInput(
+        map['openAIResourceEndpoint'],
+        pulumi.decodeString,
+      ),
+      openAIResourceId: pulumi.decodeOptionalInput(
+        map['openAIResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

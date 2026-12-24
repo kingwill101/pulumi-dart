@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network settings for an app service plan.
-class ServerFarmNetworkSettings {
+class const ServerFarmNetworkSettings({
   /// Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration. This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}
-  final pulumi.Input<String?>? virtualNetworkSubnetId;
-
-  /// Creates a new [ServerFarmNetworkSettings].
-  /// [virtualNetworkSubnetId] Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration. This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}
-  const ServerFarmNetworkSettings({
-    this.virtualNetworkSubnetId,
-  });
-
+  final pulumi.Input<String?>? virtualNetworkSubnetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'virtualNetworkSubnetId': ?virtualNetworkSubnetId,
-    };
+    return <String, dynamic>{'virtualNetworkSubnetId': ?virtualNetworkSubnetId};
   }
 
-  factory ServerFarmNetworkSettings.fromMap(Map<String, dynamic> map) {
-    return ServerFarmNetworkSettings(
-      virtualNetworkSubnetId: (() { final guardedValue = map['virtualNetworkSubnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      virtualNetworkSubnetId: pulumi.decodeOptionalInput(
+        map['virtualNetworkSubnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,116 +1,88 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_name_endpoint_configuration.dart';
 import 'domain_name_mutual_tls_authentication.dart';
 
 /// Input properties used for looking up and filtering DomainName resources.
-class DomainNameState {
+class const DomainNameState({
   /// ARN of domain name.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// ARN for an AWS-managed certificate. AWS Certificate Manager is the only supported source. Used when an edge-optimized domain name is desired. Conflicts with `certificateName`, `certificateBody`, `certificateChain`, `certificatePrivateKey`, `regionalCertificateArn`, and `regionalCertificateName`.
-  final pulumi.Input<String?>? certificateArn;
+  final pulumi.Input<String?>? certificateArn,
+
   /// Certificate issued for the domain name being registered, in PEM format. Only valid for `EDGE` endpoint configuration type. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`.
-  final pulumi.Input<String?>? certificateBody;
+  final pulumi.Input<String?>? certificateBody,
+
   /// Certificate for the CA that issued the certificate, along with any intermediate CA certificates required to create an unbroken chain to a certificate trusted by the intended API clients. Only valid for `EDGE` endpoint configuration type. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`.
-  final pulumi.Input<String?>? certificateChain;
+  final pulumi.Input<String?>? certificateChain,
+
   /// Unique name to use when registering this certificate as an IAM server certificate. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`. Required if `certificateArn` is not set.
-  final pulumi.Input<String?>? certificateName;
+  final pulumi.Input<String?>? certificateName,
+
   /// Private key associated with the domain certificate given in `certificateBody`. Only valid for `EDGE` endpoint configuration type. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`.
-  final pulumi.Input<String?>? certificatePrivateKey;
+  final pulumi.Input<String?>? certificatePrivateKey,
+
   /// Upload date associated with the domain certificate.
-  final pulumi.Input<String?>? certificateUploadDate;
+  final pulumi.Input<String?>? certificateUploadDate,
+
   /// Hostname created by CloudFront to represent the distribution that implements this domain name mapping.
-  final pulumi.Input<String?>? cloudfrontDomainName;
+  final pulumi.Input<String?>? cloudfrontDomainName,
+
   /// For convenience, the hosted zone ID (`Z2FDTNDATAQYW2`) that can be used to create a Route53 alias record for the distribution.
-  final pulumi.Input<String?>? cloudfrontZoneId;
+  final pulumi.Input<String?>? cloudfrontZoneId,
+
   /// Fully-qualified domain name to register.
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// Identifier for the domain name resource. Supported only for private custom domain names.
-  final pulumi.Input<String?>? domainNameId;
+  final pulumi.Input<String?>? domainNameId,
+
   /// Endpoint access mode of the DomainName. Only available for domain names that use security policies that start with `SecurityPolicy_`. Valid values: `BASIC`, `STRICT`.
-  final pulumi.Input<String?>? endpointAccessMode;
+  final pulumi.Input<String?>? endpointAccessMode,
+
   /// Configuration block defining API endpoint information including type. See below.
-  final pulumi.Input<DomainNameEndpointConfiguration?>? endpointConfiguration;
+  final pulumi.Input<DomainNameEndpointConfiguration?>? endpointConfiguration,
+
   /// Mutual TLS authentication configuration for the domain name. See below.
-  final pulumi.Input<DomainNameMutualTlsAuthentication?>? mutualTlsAuthentication;
+  final pulumi.Input<DomainNameMutualTlsAuthentication?>?
+  mutualTlsAuthentication,
+
   /// ARN of the AWS-issued certificate used to validate custom domain ownership (when `certificateArn` is issued via an ACM Private CA or `mutualTlsAuthentication` is configured with an ACM-imported certificate.)
-  final pulumi.Input<String?>? ownershipVerificationCertificateArn;
+  final pulumi.Input<String?>? ownershipVerificationCertificateArn,
+
   /// Stringified JSON policy document that applies to the execute-api service for this DomainName regardless of the caller and Method configuration. Supported only for private custom domain names.
-  final pulumi.Input<String?>? policy;
+  final pulumi.Input<String?>? policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN for an AWS-managed certificate. AWS Certificate Manager is the only supported source. Used when a regional domain name is desired. Conflicts with `certificateArn`, `certificateName`, `certificateBody`, `certificateChain`, and `certificatePrivateKey`.
-  final pulumi.Input<String?>? regionalCertificateArn;
+  final pulumi.Input<String?>? regionalCertificateArn,
+
   /// User-friendly name of the certificate that will be used by regional endpoint for this domain name. Conflicts with `certificateArn`, `certificateName`, `certificateBody`, `certificateChain`, and `certificatePrivateKey`.
-  final pulumi.Input<String?>? regionalCertificateName;
+  final pulumi.Input<String?>? regionalCertificateName,
+
   /// Hostname for the custom domain's regional endpoint.
-  final pulumi.Input<String?>? regionalDomainName;
+  final pulumi.Input<String?>? regionalDomainName,
+
   /// Hosted zone ID that can be used to create a Route53 alias record for the regional endpoint.
-  final pulumi.Input<String?>? regionalZoneId;
+  final pulumi.Input<String?>? regionalZoneId,
+
   /// Mode to route traffic for the domain name. Valid values: `BASE_PATH_MAPPING_ONLY`, `ROUTING_RULE_ONLY`, `ROUTING_RULE_THEN_BASE_PATH_MAPPING`.
-  final pulumi.Input<String?>? routingMode;
+  final pulumi.Input<String?>? routingMode,
+
   /// TLS version + cipher suite for this DomainName. Must be configured to perform drift detection. For a list of valid security policies, see [DomainName](https://docs.aws.amazon.com/apigateway/latest/api/API_DomainName.html) in the Amazon API Gateway API Reference.
-  final pulumi.Input<String?>? securityPolicy;
+  final pulumi.Input<String?>? securityPolicy,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [DomainNameState].
-  /// [arn] ARN of domain name.
-  /// [certificateArn] ARN for an AWS-managed certificate. AWS Certificate Manager is the only supported source. Used when an edge-optimized domain name is desired. Conflicts with `certificateName`, `certificateBody`, `certificateChain`, `certificatePrivateKey`, `regionalCertificateArn`, and `regionalCertificateName`.
-  /// [certificateBody] Certificate issued for the domain name being registered, in PEM format. Only valid for `EDGE` endpoint configuration type. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`.
-  /// [certificateChain] Certificate for the CA that issued the certificate, along with any intermediate CA certificates required to create an unbroken chain to a certificate trusted by the intended API clients. Only valid for `EDGE` endpoint configuration type. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`.
-  /// [certificateName] Unique name to use when registering this certificate as an IAM server certificate. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`. Required if `certificateArn` is not set.
-  /// [certificatePrivateKey] Private key associated with the domain certificate given in `certificateBody`. Only valid for `EDGE` endpoint configuration type. Conflicts with `certificateArn`, `regionalCertificateArn`, and `regionalCertificateName`.
-  /// [certificateUploadDate] Upload date associated with the domain certificate.
-  /// [cloudfrontDomainName] Hostname created by CloudFront to represent the distribution that implements this domain name mapping.
-  /// [cloudfrontZoneId] For convenience, the hosted zone ID (`Z2FDTNDATAQYW2`) that can be used to create a Route53 alias record for the distribution.
-  /// [domainName] Fully-qualified domain name to register.
-  /// [domainNameId] Identifier for the domain name resource. Supported only for private custom domain names.
-  /// [endpointAccessMode] Endpoint access mode of the DomainName. Only available for domain names that use security policies that start with `SecurityPolicy_`. Valid values: `BASIC`, `STRICT`.
-  /// [endpointConfiguration] Configuration block defining API endpoint information including type. See below.
-  /// [mutualTlsAuthentication] Mutual TLS authentication configuration for the domain name. See below.
-  /// [ownershipVerificationCertificateArn] ARN of the AWS-issued certificate used to validate custom domain ownership (when `certificateArn` is issued via an ACM Private CA or `mutualTlsAuthentication` is configured with an ACM-imported certificate.)
-  /// [policy] Stringified JSON policy document that applies to the execute-api service for this DomainName regardless of the caller and Method configuration. Supported only for private custom domain names.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [regionalCertificateArn] ARN for an AWS-managed certificate. AWS Certificate Manager is the only supported source. Used when a regional domain name is desired. Conflicts with `certificateArn`, `certificateName`, `certificateBody`, `certificateChain`, and `certificatePrivateKey`.
-  /// [regionalCertificateName] User-friendly name of the certificate that will be used by regional endpoint for this domain name. Conflicts with `certificateArn`, `certificateName`, `certificateBody`, `certificateChain`, and `certificatePrivateKey`.
-  /// [regionalDomainName] Hostname for the custom domain's regional endpoint.
-  /// [regionalZoneId] Hosted zone ID that can be used to create a Route53 alias record for the regional endpoint.
-  /// [routingMode] Mode to route traffic for the domain name. Valid values: `BASE_PATH_MAPPING_ONLY`, `ROUTING_RULE_ONLY`, `ROUTING_RULE_THEN_BASE_PATH_MAPPING`.
-  /// [securityPolicy] TLS version + cipher suite for this DomainName. Must be configured to perform drift detection. For a list of valid security policies, see [DomainName](https://docs.aws.amazon.com/apigateway/latest/api/API_DomainName.html) in the Amazon API Gateway API Reference.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const DomainNameState({
-    this.arn,
-    this.certificateArn,
-    this.certificateBody,
-    this.certificateChain,
-    this.certificateName,
-    this.certificatePrivateKey,
-    this.certificateUploadDate,
-    this.cloudfrontDomainName,
-    this.cloudfrontZoneId,
-    this.domainName,
-    this.domainNameId,
-    this.endpointAccessMode,
-    this.endpointConfiguration,
-    this.mutualTlsAuthentication,
-    this.ownershipVerificationCertificateArn,
-    this.policy,
-    this.region,
-    this.regionalCertificateArn,
-    this.regionalCertificateName,
-    this.regionalDomainName,
-    this.regionalZoneId,
-    this.routingMode,
-    this.securityPolicy,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -125,9 +97,18 @@ class DomainNameState {
       'domainName': ?domainName,
       'domainNameId': ?domainNameId,
       'endpointAccessMode': ?endpointAccessMode,
-      'endpointConfiguration': ?pulumi.Input.mapOptionalInputValue<DomainNameEndpointConfiguration, Map<String, dynamic>>(endpointConfiguration, (value) => value.toMap()),
-      'mutualTlsAuthentication': ?pulumi.Input.mapOptionalInputValue<DomainNameMutualTlsAuthentication, Map<String, dynamic>>(mutualTlsAuthentication, (value) => value.toMap()),
-      'ownershipVerificationCertificateArn': ?ownershipVerificationCertificateArn,
+      'endpointConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainNameEndpointConfiguration,
+            Map<String, dynamic>
+          >(endpointConfiguration, (value) => value.toMap()),
+      'mutualTlsAuthentication':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainNameMutualTlsAuthentication,
+            Map<String, dynamic>
+          >(mutualTlsAuthentication, (value) => value.toMap()),
+      'ownershipVerificationCertificateArn':
+          ?ownershipVerificationCertificateArn,
       'policy': ?policy,
       'region': ?region,
       'regionalCertificateArn': ?regionalCertificateArn,
@@ -141,33 +122,99 @@ class DomainNameState {
     };
   }
 
-  factory DomainNameState.fromMap(Map<String, dynamic> map) {
-    return DomainNameState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateArn: (() { final guardedValue = map['certificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateBody: (() { final guardedValue = map['certificateBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateChain: (() { final guardedValue = map['certificateChain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateName: (() { final guardedValue = map['certificateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificatePrivateKey: (() { final guardedValue = map['certificatePrivateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateUploadDate: (() { final guardedValue = map['certificateUploadDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cloudfrontDomainName: (() { final guardedValue = map['cloudfrontDomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cloudfrontZoneId: (() { final guardedValue = map['cloudfrontZoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainNameId: (() { final guardedValue = map['domainNameId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointAccessMode: (() { final guardedValue = map['endpointAccessMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointConfiguration: (() { final guardedValue = map['endpointConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainNameEndpointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mutualTlsAuthentication: (() { final guardedValue = map['mutualTlsAuthentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainNameMutualTlsAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ownershipVerificationCertificateArn: (() { final guardedValue = map['ownershipVerificationCertificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionalCertificateArn: (() { final guardedValue = map['regionalCertificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionalCertificateName: (() { final guardedValue = map['regionalCertificateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionalDomainName: (() { final guardedValue = map['regionalDomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionalZoneId: (() { final guardedValue = map['regionalZoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingMode: (() { final guardedValue = map['routingMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityPolicy: (() { final guardedValue = map['securityPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      certificateArn: pulumi.decodeOptionalInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      certificateBody: pulumi.decodeOptionalInput(
+        map['certificateBody'],
+        pulumi.decodeString,
+      ),
+      certificateChain: pulumi.decodeOptionalInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
+      certificateName: pulumi.decodeOptionalInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      certificatePrivateKey: pulumi.decodeOptionalInput(
+        map['certificatePrivateKey'],
+        pulumi.decodeString,
+      ),
+      certificateUploadDate: pulumi.decodeOptionalInput(
+        map['certificateUploadDate'],
+        pulumi.decodeString,
+      ),
+      cloudfrontDomainName: pulumi.decodeOptionalInput(
+        map['cloudfrontDomainName'],
+        pulumi.decodeString,
+      ),
+      cloudfrontZoneId: pulumi.decodeOptionalInput(
+        map['cloudfrontZoneId'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      domainNameId: pulumi.decodeOptionalInput(
+        map['domainNameId'],
+        pulumi.decodeString,
+      ),
+      endpointAccessMode: pulumi.decodeOptionalInput(
+        map['endpointAccessMode'],
+        pulumi.decodeString,
+      ),
+      endpointConfiguration: pulumi.decodeOptionalObjectInput(
+        map['endpointConfiguration'],
+        DomainNameEndpointConfiguration.fromMap,
+      ),
+      mutualTlsAuthentication: pulumi.decodeOptionalObjectInput(
+        map['mutualTlsAuthentication'],
+        DomainNameMutualTlsAuthentication.fromMap,
+      ),
+      ownershipVerificationCertificateArn: pulumi.decodeOptionalInput(
+        map['ownershipVerificationCertificateArn'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      regionalCertificateArn: pulumi.decodeOptionalInput(
+        map['regionalCertificateArn'],
+        pulumi.decodeString,
+      ),
+      regionalCertificateName: pulumi.decodeOptionalInput(
+        map['regionalCertificateName'],
+        pulumi.decodeString,
+      ),
+      regionalDomainName: pulumi.decodeOptionalInput(
+        map['regionalDomainName'],
+        pulumi.decodeString,
+      ),
+      regionalZoneId: pulumi.decodeOptionalInput(
+        map['regionalZoneId'],
+        pulumi.decodeString,
+      ),
+      routingMode: pulumi.decodeOptionalInput(
+        map['routingMode'],
+        pulumi.decodeString,
+      ),
+      securityPolicy: pulumi.decodeOptionalInput(
+        map['securityPolicy'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

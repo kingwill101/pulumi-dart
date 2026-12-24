@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings {
+class const ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings({
   /// Average bitrate in bits/second.
-  final pulumi.Input<double?>? bitrate;
+  final pulumi.Input<double?>? bitrate,
+
   /// Dolby Digital Plus with Dolby Atmos coding mode.
-  final pulumi.Input<String?>? codingMode;
+  final pulumi.Input<String?>? codingMode,
+
   /// Sets the dialnorm for the output.
-  final pulumi.Input<double?>? dialnorm;
+  final pulumi.Input<double?>? dialnorm,
+
   /// Dolby dynamic range compression profile.
-  final pulumi.Input<String?>? drcLine;
+  final pulumi.Input<String?>? drcLine,
+
   /// Profile for heavy Dolby dynamic range compression.
-  final pulumi.Input<String?>? drcRf;
+  final pulumi.Input<String?>? drcRf,
+
   /// Height dimensional trim.
-  final pulumi.Input<double?>? heightTrim;
+  final pulumi.Input<double?>? heightTrim,
+
   /// Surround dimensional trim.
-  final pulumi.Input<double?>? surroundTrim;
-
-  /// Creates a new [ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings].
-  /// [bitrate] Average bitrate in bits/second.
-  /// [codingMode] Dolby Digital Plus with Dolby Atmos coding mode.
-  /// [dialnorm] Sets the dialnorm for the output.
-  /// [drcLine] Dolby dynamic range compression profile.
-  /// [drcRf] Profile for heavy Dolby dynamic range compression.
-  /// [heightTrim] Height dimensional trim.
-  /// [surroundTrim] Surround dimensional trim.
-  const ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings({
-    this.bitrate,
-    this.codingMode,
-    this.dialnorm,
-    this.drcLine,
-    this.drcRf,
-    this.heightTrim,
-    this.surroundTrim,
-  });
-
+  final pulumi.Input<double?>? surroundTrim,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bitrate': ?bitrate,
@@ -48,15 +36,27 @@ class ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings {
     };
   }
 
-  factory ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsAudioDescriptionCodecSettingsEac3AtmosSettings(
-      bitrate: (() { final guardedValue = map['bitrate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      codingMode: (() { final guardedValue = map['codingMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dialnorm: (() { final guardedValue = map['dialnorm']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      drcLine: (() { final guardedValue = map['drcLine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      drcRf: (() { final guardedValue = map['drcRf']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      heightTrim: (() { final guardedValue = map['heightTrim']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      surroundTrim: (() { final guardedValue = map['surroundTrim']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bitrate: pulumi.decodeOptionalInput(map['bitrate'], pulumi.decodeNumber),
+      codingMode: pulumi.decodeOptionalInput(
+        map['codingMode'],
+        pulumi.decodeString,
+      ),
+      dialnorm: pulumi.decodeOptionalInput(
+        map['dialnorm'],
+        pulumi.decodeNumber,
+      ),
+      drcLine: pulumi.decodeOptionalInput(map['drcLine'], pulumi.decodeString),
+      drcRf: pulumi.decodeOptionalInput(map['drcRf'], pulumi.decodeString),
+      heightTrim: pulumi.decodeOptionalInput(
+        map['heightTrim'],
+        pulumi.decodeNumber,
+      ),
+      surroundTrim: pulumi.decodeOptionalInput(
+        map['surroundTrim'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

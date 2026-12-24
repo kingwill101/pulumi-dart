@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DataShareAuthorization.
 /// {@endtemplate}
 /// {@macro pulumi_redshift_data_share_authorization_data_share_authorization_args_doc}
-class DataShareAuthorizationArgs {
+class const DataShareAuthorizationArgs({
   /// Whether to allow write operations for a datashare.
-  final pulumi.Input<bool?>? allowWrites;
+  final pulumi.Input<bool?>? allowWrites,
+
   /// Identifier of the data consumer that is authorized to access the datashare. This identifier is an AWS account ID or a keyword, such as `ADX`.
-  final pulumi.Input<String> consumerIdentifier;
+  required final pulumi.Input<String> consumerIdentifier,
+
   /// ARN of the datashare that producers are to authorize sharing for.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> dataShareArn;
+  required final pulumi.Input<String> dataShareArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DataShareAuthorizationArgs].
-  /// [allowWrites] Whether to allow write operations for a datashare.
-  /// [consumerIdentifier] Identifier of the data consumer that is authorized to access the datashare. This identifier is an AWS account ID or a keyword, such as `ADX`.
-  /// [dataShareArn] ARN of the datashare that producers are to authorize sharing for.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DataShareAuthorizationArgs({
-    this.allowWrites,
-    required this.consumerIdentifier,
-    required this.dataShareArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowWrites': ?allowWrites,
@@ -39,12 +30,21 @@ class DataShareAuthorizationArgs {
     };
   }
 
-  factory DataShareAuthorizationArgs.fromMap(Map<String, dynamic> map) {
-    return DataShareAuthorizationArgs(
-      allowWrites: (() { final guardedValue = map['allowWrites']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      consumerIdentifier: pulumi.Input.fromValue(map['consumerIdentifier'] as String),
-      dataShareArn: pulumi.Input.fromValue(map['dataShareArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowWrites: pulumi.decodeOptionalInput(
+        map['allowWrites'],
+        pulumi.decodeBool,
+      ),
+      consumerIdentifier: pulumi.decodeInput(
+        map['consumerIdentifier'],
+        pulumi.decodeString,
+      ),
+      dataShareArn: pulumi.decodeInput(
+        map['dataShareArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

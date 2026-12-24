@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The WSDL service.
-class WsdlServiceResponse {
+class const WsdlServiceResponse({
   /// The list of endpoints' qualified names.
-  final pulumi.Input<List<String>?>? endpointQualifiedNames;
+  final pulumi.Input<List<String>?>? endpointQualifiedNames,
+
   /// The qualified name.
-  final pulumi.Input<String?>? qualifiedName;
-
-  /// Creates a new [WsdlServiceResponse].
-  /// [endpointQualifiedNames] The list of endpoints' qualified names.
-  /// [qualifiedName] The qualified name.
-  const WsdlServiceResponse({
-    this.endpointQualifiedNames,
-    this.qualifiedName,
-  });
-
+  final pulumi.Input<String?>? qualifiedName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointQualifiedNames': ?endpointQualifiedNames,
@@ -24,10 +17,16 @@ class WsdlServiceResponse {
     };
   }
 
-  factory WsdlServiceResponse.fromMap(Map<String, dynamic> map) {
-    return WsdlServiceResponse(
-      endpointQualifiedNames: (() { final guardedValue = map['endpointQualifiedNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      qualifiedName: (() { final guardedValue = map['qualifiedName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointQualifiedNames: pulumi.decodeOptionalInput(
+        map['endpointQualifiedNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      qualifiedName: pulumi.decodeOptionalInput(
+        map['qualifiedName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

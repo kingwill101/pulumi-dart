@@ -1,24 +1,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of rule
-enum RoleManagementPolicyRuleType implements pulumi.PulumiEnum<String> {
+enum RoleManagementPolicyRuleType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   roleManagementPolicyApprovalRule("RoleManagementPolicyApprovalRule"),
-  roleManagementPolicyAuthenticationContextRule("RoleManagementPolicyAuthenticationContextRule"),
+  roleManagementPolicyAuthenticationContextRule(
+    "RoleManagementPolicyAuthenticationContextRule",
+  ),
   roleManagementPolicyEnablementRule("RoleManagementPolicyEnablementRule"),
   roleManagementPolicyExpirationRule("RoleManagementPolicyExpirationRule"),
   roleManagementPolicyNotificationRule("RoleManagementPolicyNotificationRule"),
   roleManagementPolicyPimOnlyModeRule("RoleManagementPolicyPimOnlyModeRule");
 
-  const RoleManagementPolicyRuleType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoleManagementPolicyRuleType fromValue(String value) {
-    for (final item in RoleManagementPolicyRuleType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoleManagementPolicyRuleType value: $value');
-  }
+  static RoleManagementPolicyRuleType fromValue(
+    String value,
+  ) => switch (value) {
+    "RoleManagementPolicyApprovalRule" => .roleManagementPolicyApprovalRule,
+    "RoleManagementPolicyAuthenticationContextRule" =>
+      .roleManagementPolicyAuthenticationContextRule,
+    "RoleManagementPolicyEnablementRule" => .roleManagementPolicyEnablementRule,
+    "RoleManagementPolicyExpirationRule" => .roleManagementPolicyExpirationRule,
+    "RoleManagementPolicyNotificationRule" =>
+      .roleManagementPolicyNotificationRule,
+    "RoleManagementPolicyPimOnlyModeRule" =>
+      .roleManagementPolicyPimOnlyModeRule,
+    _ => throw ArgumentError(
+      'Unknown RoleManagementPolicyRuleType value: $value',
+    ),
+  };
 }

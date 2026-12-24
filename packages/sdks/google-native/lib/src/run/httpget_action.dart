@@ -1,52 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'httpheader.dart';
 
 /// HTTPGetAction describes an action based on HTTP Get requests.
-class HTTPGetAction {
+class const HTTPGetAction({
   /// Not supported by Cloud Run.
-  final pulumi.Input<String?>? host;
+  final pulumi.Input<String?>? host,
+
   /// Custom headers to set in the request. HTTP allows repeated headers.
-  final pulumi.Input<List<HTTPHeader>?>? httpHeaders;
+  final pulumi.Input<List<HTTPHeader>?>? httpHeaders,
+
   /// Path to access on the HTTP server.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Port number to access on the container. Number must be in the range 1 to 65535.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// Not supported by Cloud Run.
-  final pulumi.Input<String?>? scheme;
-
-  /// Creates a new [HTTPGetAction].
-  /// [host] Not supported by Cloud Run.
-  /// [httpHeaders] Custom headers to set in the request. HTTP allows repeated headers.
-  /// [path] Path to access on the HTTP server.
-  /// [port] Port number to access on the container. Number must be in the range 1 to 65535.
-  /// [scheme] Not supported by Cloud Run.
-  const HTTPGetAction({
-    this.host,
-    this.httpHeaders,
-    this.path,
-    this.port,
-    this.scheme,
-  });
-
+  final pulumi.Input<String?>? scheme,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': ?host,
-      'httpHeaders': ?pulumi.Input.mapOptionalInputValue<List<HTTPHeader>, List<Map<String, dynamic>>>(httpHeaders, (value) => pulumi.Input.encodeList<HTTPHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'httpHeaders':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<HTTPHeader>,
+            List<Map<String, dynamic>>
+          >(
+            httpHeaders,
+            (value) =>
+                pulumi.Input.encodeList<HTTPHeader, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'path': ?path,
       'port': ?port,
       'scheme': ?scheme,
     };
   }
 
-  factory HTTPGetAction.fromMap(Map<String, dynamic> map) {
-    return HTTPGetAction(
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      httpHeaders: (() { final guardedValue = map['httpHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<HTTPHeader>(guardedValue, (value) => HTTPHeader.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      scheme: (() { final guardedValue = map['scheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      httpHeaders: pulumi.decodeOptionalInput(
+        map['httpHeaders'],
+        (value) => pulumi.decodeObjectList(value, HTTPHeader.fromMap),
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      scheme: pulumi.decodeOptionalInput(map['scheme'], pulumi.decodeString),
     );
   }
 }

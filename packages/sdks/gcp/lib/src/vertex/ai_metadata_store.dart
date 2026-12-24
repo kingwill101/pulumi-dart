@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_metadata_store_args.dart';
 import 'ai_metadata_store_encryption_spec.dart';
 import 'ai_metadata_store_state.dart';
@@ -160,6 +161,7 @@ import 'ai_metadata_store_vertex_state.dart';
 class AiMetadataStore extends pulumi.CustomResource {
   /// The timestamp of when the MetadataStore was created in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -167,21 +169,28 @@ class AiMetadataStore extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the MetadataStore.
   late final pulumi.Output<String?> description;
+
   /// Customer-managed encryption key spec for a MetadataStore. If set, this MetadataStore and all sub-resources of this MetadataStore will be secured by this key.
   /// Structure is documented below.
   late final pulumi.Output<AiMetadataStoreEncryptionSpec?> encryptionSpec;
+
   /// The name of the MetadataStore. This value may be up to 60 characters, and valid characters are [a-z0-9_]. The first character cannot be a number.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the Metadata Store. eg us-central1
   late final pulumi.Output<String> region;
+
   /// State information of the MetadataStore.
   /// Structure is documented below.
   late final pulumi.Output<List<AiMetadataStoreState>> states;
+
   /// The timestamp of when the MetadataStore was last updated in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   late final pulumi.Output<String> updateTime;
 
@@ -194,19 +203,31 @@ class AiMetadataStore extends pulumi.CustomResource {
     AiMetadataStoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiMetadataStore:AiMetadataStore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiMetadataStore:AiMetadataStore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    encryptionSpec = registerOutput<AiMetadataStoreEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiMetadataStoreEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpec = registerOutput<AiMetadataStoreEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiMetadataStoreEncryptionSpec.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    states = registerOutput<List<AiMetadataStoreState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiMetadataStoreState>(guardedValue, (value) => AiMetadataStoreState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<AiMetadataStoreState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiMetadataStoreState.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -229,19 +250,31 @@ class AiMetadataStore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiMetadataStore:AiMetadataStore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiMetadataStore:AiMetadataStore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    encryptionSpec = registerOutput<AiMetadataStoreEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiMetadataStoreEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpec = registerOutput<AiMetadataStoreEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiMetadataStoreEncryptionSpec.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    states = registerOutput<List<AiMetadataStoreState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiMetadataStoreState>(guardedValue, (value) => AiMetadataStoreState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<AiMetadataStoreState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiMetadataStoreState.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -257,11 +290,23 @@ class AiMetadataStore extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    encryptionSpec = registerOutput<AiMetadataStoreEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiMetadataStoreEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    encryptionSpec = registerOutput<AiMetadataStoreEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiMetadataStoreEncryptionSpec.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
-    states = registerOutput<List<AiMetadataStoreState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiMetadataStoreState>(guardedValue, (value) => AiMetadataStoreState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<AiMetadataStoreState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiMetadataStoreState.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

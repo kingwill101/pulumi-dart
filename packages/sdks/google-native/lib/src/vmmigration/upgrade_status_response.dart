@@ -1,38 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'status_response.dart';
 
 /// UpgradeStatus contains information about upgradeAppliance operation.
-class UpgradeStatusResponse {
+class const UpgradeStatusResponse({
   /// Provides details on the state of the upgrade operation in case of an error.
-  final pulumi.Input<StatusResponse> error;
+  required final pulumi.Input<StatusResponse> error,
+
   /// The version from which we upgraded.
-  final pulumi.Input<String> previousVersion;
+  required final pulumi.Input<String> previousVersion,
+
   /// The time the operation was started.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// The state of the upgradeAppliance operation.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// The version to upgrade to.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [UpgradeStatusResponse].
-  /// [error] Provides details on the state of the upgrade operation in case of an error.
-  /// [previousVersion] The version from which we upgraded.
-  /// [startTime] The time the operation was started.
-  /// [state] The state of the upgradeAppliance operation.
-  /// [version] The version to upgrade to.
-  const UpgradeStatusResponse({
-    required this.error,
-    required this.previousVersion,
-    required this.startTime,
-    required this.state,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'error': pulumi.Input.mapInputValue<StatusResponse, Map<String, dynamic>>(error, (value) => value.toMap()),
+      'error': pulumi.Input.mapInputValue<StatusResponse, Map<String, dynamic>>(
+        error,
+        (value) => value.toMap(),
+      ),
       'previousVersion': previousVersion,
       'startTime': startTime,
       'state': state,
@@ -40,13 +34,16 @@ class UpgradeStatusResponse {
     };
   }
 
-  factory UpgradeStatusResponse.fromMap(Map<String, dynamic> map) {
-    return UpgradeStatusResponse(
-      error: pulumi.Input.fromValue(StatusResponse.fromMap((map['error']! as Map).cast<String, dynamic>())),
-      previousVersion: pulumi.Input.fromValue(map['previousVersion'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error: pulumi.decodeObjectInput(map['error'], StatusResponse.fromMap),
+      previousVersion: pulumi.decodeInput(
+        map['previousVersion'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

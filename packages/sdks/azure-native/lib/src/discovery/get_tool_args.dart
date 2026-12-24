@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTool.
 /// {@endtemplate}
 /// {@macro pulumi_discovery_get_tool_args_doc}
-class GetToolArgs {
+class const GetToolArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Tool
-  final pulumi.Input<String> toolName;
-
-  /// Creates a new [GetToolArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [toolName] The name of the Tool
-  const GetToolArgs({
-    required this.resourceGroupName,
-    required this.toolName,
-  });
-
+  required final pulumi.Input<String> toolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetToolArgs {
     };
   }
 
-  factory GetToolArgs.fromMap(Map<String, dynamic> map) {
-    return GetToolArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      toolName: pulumi.Input.fromValue(map['toolName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      toolName: pulumi.decodeInput(map['toolName'], pulumi.decodeString),
     );
   }
 }

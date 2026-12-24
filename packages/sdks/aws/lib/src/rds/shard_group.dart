@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shard_group_args.dart';
 import 'shard_group_state.dart';
 import 'shard_group_timeouts.dart';
@@ -260,26 +261,37 @@ import 'shard_group_timeouts.dart';
 class ShardGroup extends pulumi.CustomResource {
   /// ARN of the shard group.
   late final pulumi.Output<String> arn;
+
   /// Whether to create standby DB shard groups for the DB shard group. Valid values are `0` (no standby DB shard group, the default), `1` (one standby DB shard group in a different Availability Zone), and `2` (two standby DB shard groups in two different Availability Zones).
   late final pulumi.Output<int> computeRedundancy;
+
   /// Name of the primary DB cluster for the DB shard group.
   late final pulumi.Output<String> dbClusterIdentifier;
+
   /// Name of the DB shard group.
   late final pulumi.Output<String> dbShardGroupIdentifier;
+
   /// AWS Region-unique, immutable identifier for the DB shard group.
   late final pulumi.Output<String> dbShardGroupResourceId;
+
   /// Connection endpoint for the DB shard group.
   late final pulumi.Output<String> endpoint;
+
   /// Maximum capacity of the DB shard group in Aurora capacity units (ACUs).
   late final pulumi.Output<double> maxAcu;
+
   /// Minimum capacity of the DB shard group in Aurora capacity units (ACUs).
   late final pulumi.Output<double> minAcu;
+
   /// Whether the DB shard group is publicly accessible.
   late final pulumi.Output<bool> publiclyAccessible;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ShardGroupTimeouts?> timeouts;
@@ -293,11 +305,11 @@ class ShardGroup extends pulumi.CustomResource {
     ShardGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/shardGroup:ShardGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/shardGroup:ShardGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     computeRedundancy = registerOutput<int>('computeRedundancy');
     dbClusterIdentifier = registerOutput<String>('dbClusterIdentifier');
@@ -308,9 +320,25 @@ class ShardGroup extends pulumi.CustomResource {
     minAcu = registerOutput<double>('minAcu');
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ShardGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ShardGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ShardGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ShardGroupTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [ShardGroup] resource's state with the given [name] and [id].
@@ -332,11 +360,11 @@ class ShardGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/shardGroup:ShardGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/shardGroup:ShardGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     computeRedundancy = registerOutput<int>('computeRedundancy');
     dbClusterIdentifier = registerOutput<String>('dbClusterIdentifier');
@@ -347,9 +375,25 @@ class ShardGroup extends pulumi.CustomResource {
     minAcu = registerOutput<double>('minAcu');
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ShardGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ShardGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ShardGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ShardGroupTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ShardGroup] resource.
@@ -371,8 +415,24 @@ class ShardGroup extends pulumi.CustomResource {
     minAcu = registerOutput<double>('minAcu');
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ShardGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ShardGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ShardGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ShardGroupTimeouts.fromMap),
+    );
   }
 }

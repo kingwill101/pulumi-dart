@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of RemoteAccess
-class RemoteAccessResponse {
+class const RemoteAccessResponse({
   /// Property ec2SshKey
-  final pulumi.Input<String?>? ec2SshKey;
+  final pulumi.Input<String?>? ec2SshKey,
+
   /// Property sourceSecurityGroups
-  final pulumi.Input<List<String>?>? sourceSecurityGroups;
-
-  /// Creates a new [RemoteAccessResponse].
-  /// [ec2SshKey] Property ec2SshKey
-  /// [sourceSecurityGroups] Property sourceSecurityGroups
-  const RemoteAccessResponse({
-    this.ec2SshKey,
-    this.sourceSecurityGroups,
-  });
-
+  final pulumi.Input<List<String>?>? sourceSecurityGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ec2SshKey': ?ec2SshKey,
@@ -24,10 +17,16 @@ class RemoteAccessResponse {
     };
   }
 
-  factory RemoteAccessResponse.fromMap(Map<String, dynamic> map) {
-    return RemoteAccessResponse(
-      ec2SshKey: (() { final guardedValue = map['ec2SshKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceSecurityGroups: (() { final guardedValue = map['sourceSecurityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ec2SshKey: pulumi.decodeOptionalInput(
+        map['ec2SshKey'],
+        pulumi.decodeString,
+      ),
+      sourceSecurityGroups: pulumi.decodeOptionalInput(
+        map['sourceSecurityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

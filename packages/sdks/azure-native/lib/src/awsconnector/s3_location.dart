@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of S3Location
-class S3Location {
+class const S3Location({
   /// The name of the S3 bucket where the OpenAPI file is stored.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// The Amazon S3 ETag (a file checksum) of the OpenAPI file. If you don't specify a value, API Gateway skips ETag validation of your OpenAPI file.
-  final pulumi.Input<String?>? eTag;
+  final pulumi.Input<String?>? eTag,
+
   /// The file name of the OpenAPI file (Amazon S3 object name).
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// For versioning-enabled buckets, a specific version of the OpenAPI file.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [S3Location].
-  /// [bucket] The name of the S3 bucket where the OpenAPI file is stored.
-  /// [eTag] The Amazon S3 ETag (a file checksum) of the OpenAPI file. If you don't specify a value, API Gateway skips ETag validation of your OpenAPI file.
-  /// [key] The file name of the OpenAPI file (Amazon S3 object name).
-  /// [version] For versioning-enabled buckets, a specific version of the OpenAPI file.
-  const S3Location({
-    this.bucket,
-    this.eTag,
-    this.key,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -34,12 +25,12 @@ class S3Location {
     };
   }
 
-  factory S3Location.fromMap(Map<String, dynamic> map) {
-    return S3Location(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eTag: (() { final guardedValue = map['eTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      eTag: pulumi.decodeOptionalInput(map['eTag'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContentTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_content_template_args_doc}
-class GetContentTemplateArgs {
+class const GetContentTemplateArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// template Id
-  final pulumi.Input<String> templateId;
+  required final pulumi.Input<String> templateId,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetContentTemplateArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [templateId] template Id
-  /// [workspaceName] The name of the workspace.
-  const GetContentTemplateArgs({
-    required this.resourceGroupName,
-    required this.templateId,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetContentTemplateArgs {
     };
   }
 
-  factory GetContentTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetContentTemplateArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      templateId: pulumi.Input.fromValue(map['templateId'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      templateId: pulumi.decodeInput(map['templateId'], pulumi.decodeString),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Historical state information.
-class StateHistoryResponse {
+class const StateHistoryResponse({
   /// The state of the batch at this point in history.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Details about the state at this point in history.
-  final pulumi.Input<String> stateMessage;
+  required final pulumi.Input<String> stateMessage,
+
   /// The time when the batch entered the historical state.
-  final pulumi.Input<String> stateStartTime;
-
-  /// Creates a new [StateHistoryResponse].
-  /// [state] The state of the batch at this point in history.
-  /// [stateMessage] Details about the state at this point in history.
-  /// [stateStartTime] The time when the batch entered the historical state.
-  const StateHistoryResponse({
-    required this.state,
-    required this.stateMessage,
-    required this.stateStartTime,
-  });
-
+  required final pulumi.Input<String> stateStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'state': state,
@@ -29,11 +21,17 @@ class StateHistoryResponse {
     };
   }
 
-  factory StateHistoryResponse.fromMap(Map<String, dynamic> map) {
-    return StateHistoryResponse(
-      state: pulumi.Input.fromValue(map['state'] as String),
-      stateMessage: pulumi.Input.fromValue(map['stateMessage'] as String),
-      stateStartTime: pulumi.Input.fromValue(map['stateStartTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      stateMessage: pulumi.decodeInput(
+        map['stateMessage'],
+        pulumi.decodeString,
+      ),
+      stateStartTime: pulumi.decodeInput(
+        map['stateStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHub.
 /// {@endtemplate}
 /// {@macro pulumi_notificationhub_get_hub_get_hub_args_doc}
-class GetHubArgs {
+class const GetHubArgs({
   /// Specifies the Name of the Notification Hub.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the Name of the Notification Hub Namespace which contains the Notification Hub.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Specifies the Name of the Resource Group within which the Notification Hub exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHubArgs].
-  /// [name] Specifies the Name of the Notification Hub.
-  /// [namespaceName] Specifies the Name of the Notification Hub Namespace which contains the Notification Hub.
-  /// [resourceGroupName] Specifies the Name of the Resource Group within which the Notification Hub exists.
-  const GetHubArgs({
-    required this.name,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetHubArgs {
     };
   }
 
-  factory GetHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetHubArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

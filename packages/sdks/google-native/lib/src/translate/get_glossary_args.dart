@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlossary.
 /// {@endtemplate}
 /// {@macro pulumi_translate_v3_get_glossary_args_doc}
-class GetGlossaryArgs {
-  final pulumi.Input<String> glossaryId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGlossaryArgs].
-  /// [glossaryId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetGlossaryArgs({
-    required this.glossaryId,
-    required this.location,
-    this.project,
-  });
-
+class const GetGlossaryArgs({
+  required final pulumi.Input<String> glossaryId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'glossaryId': glossaryId,
@@ -29,11 +19,11 @@ class GetGlossaryArgs {
     };
   }
 
-  factory GetGlossaryArgs.fromMap(Map<String, dynamic> map) {
-    return GetGlossaryArgs(
-      glossaryId: pulumi.Input.fromValue(map['glossaryId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      glossaryId: pulumi.decodeInput(map['glossaryId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

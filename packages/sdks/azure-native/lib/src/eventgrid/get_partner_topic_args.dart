@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerTopic.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_partner_topic_args_doc}
-class GetPartnerTopicArgs {
+class const GetPartnerTopicArgs({
   /// Name of the partner topic.
-  final pulumi.Input<String> partnerTopicName;
+  required final pulumi.Input<String> partnerTopicName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPartnerTopicArgs].
-  /// [partnerTopicName] Name of the partner topic.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetPartnerTopicArgs({
-    required this.partnerTopicName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partnerTopicName': partnerTopicName,
@@ -27,10 +20,16 @@ class GetPartnerTopicArgs {
     };
   }
 
-  factory GetPartnerTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerTopicArgs(
-      partnerTopicName: pulumi.Input.fromValue(map['partnerTopicName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partnerTopicName: pulumi.decodeInput(
+        map['partnerTopicName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

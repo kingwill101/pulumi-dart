@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2FolderNotificationConfigStreamingConfig {
+class const V2FolderNotificationConfigStreamingConfig({
   /// Expression that defines the filter to apply across create/update
   /// events of assets or findings as specified by the event type. The
   /// expression is a list of zero or more restrictions combined via
@@ -22,23 +22,13 @@ class V2FolderNotificationConfigStreamingConfig {
   /// See
   /// [Filtering notifications](https://cloud.google.com/security-command-center/docs/how-to-api-filter-notifications)
   /// for information on how to write a filter.
-  final pulumi.Input<String> filter;
-
-  /// Creates a new [V2FolderNotificationConfigStreamingConfig].
-  /// [filter] Expression that defines the filter to apply across create/update
-  const V2FolderNotificationConfigStreamingConfig({
-    required this.filter,
-  });
-
+  required final pulumi.Input<String> filter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': filter,
-    };
+    return <String, dynamic>{'filter': filter};
   }
 
-  factory V2FolderNotificationConfigStreamingConfig.fromMap(Map<String, dynamic> map) {
-    return V2FolderNotificationConfigStreamingConfig(
-      filter: pulumi.Input.fromValue(map['filter'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(filter: pulumi.decodeInput(map['filter'], pulumi.decodeString));
   }
 }

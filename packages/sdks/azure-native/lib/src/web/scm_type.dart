@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SCM type.
-enum ScmType implements pulumi.PulumiEnum<String> {
+enum ScmType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   dropbox("Dropbox"),
   tfs("Tfs"),
@@ -17,16 +18,21 @@ enum ScmType implements pulumi.PulumiEnum<String> {
   vSO("VSO"),
   vSTSRM("VSTSRM");
 
-  const ScmType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScmType fromValue(String value) {
-    for (final item in ScmType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScmType value: $value');
-  }
+  static ScmType fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Dropbox" => .dropbox,
+    "Tfs" => .tfs,
+    "LocalGit" => .localGit,
+    "GitHub" => .gitHub,
+    "CodePlexGit" => .codePlexGit,
+    "CodePlexHg" => .codePlexHg,
+    "BitbucketGit" => .bitbucketGit,
+    "BitbucketHg" => .bitbucketHg,
+    "ExternalGit" => .externalGit,
+    "ExternalHg" => .externalHg,
+    "OneDrive" => .oneDrive,
+    "VSO" => .vSO,
+    "VSTSRM" => .vSTSRM,
+    _ => throw ArgumentError('Unknown ScmType value: $value'),
+  };
 }

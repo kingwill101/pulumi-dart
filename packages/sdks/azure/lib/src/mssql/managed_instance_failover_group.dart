@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_instance_failover_group_args.dart';
 import 'managed_instance_failover_group_partner_region.dart';
 import 'managed_instance_failover_group_read_write_endpoint_failover_policy.dart';
@@ -1664,20 +1665,32 @@ import 'managed_instance_failover_group_state.dart';
 class ManagedInstanceFailoverGroup extends pulumi.CustomResource {
   /// The Azure Region where the Managed Instance Failover Group should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The ID of the Azure SQL Managed Instance which will be replicated using a Managed Instance Failover Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> managedInstanceId;
+
   /// The name which should be used for this Managed Instance Failover Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Azure SQL Managed Instance which will be replicated to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> partnerManagedInstanceId;
+
   /// A `partnerRegion` block as defined below.
-  late final pulumi.Output<List<ManagedInstanceFailoverGroupPartnerRegion>> partnerRegions;
+  late final pulumi.Output<List<ManagedInstanceFailoverGroupPartnerRegion>>
+  partnerRegions;
+
   /// A `readWriteEndpointFailoverPolicy` block as defined below.
-  late final pulumi.Output<ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy> readWriteEndpointFailoverPolicy;
+  late final pulumi.Output<
+    ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy
+  >
+  readWriteEndpointFailoverPolicy;
+
   /// Failover policy for the read-only endpoint. Defaults to `true`.
   late final pulumi.Output<bool?> readonlyEndpointFailoverPolicyEnabled;
+
   /// The partner replication role of the Managed Instance Failover Group.
   late final pulumi.Output<String> role;
+
   /// The type of the secondary Managed Instance. Possible values are `Geo`, `Standby`. Defaults to `Geo`.
   late final pulumi.Output<String?> secondaryType;
 
@@ -1690,18 +1703,41 @@ class ManagedInstanceFailoverGroup extends pulumi.CustomResource {
     ManagedInstanceFailoverGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/managedInstanceFailoverGroup:ManagedInstanceFailoverGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mssql/managedInstanceFailoverGroup:ManagedInstanceFailoverGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
     managedInstanceId = registerOutput<String>('managedInstanceId');
     this.name = registerOutput<String>('name');
-    partnerManagedInstanceId = registerOutput<String>('partnerManagedInstanceId');
-    partnerRegions = registerOutput<List<ManagedInstanceFailoverGroupPartnerRegion>>('partnerRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedInstanceFailoverGroupPartnerRegion>(guardedValue, (value) => ManagedInstanceFailoverGroupPartnerRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    readWriteEndpointFailoverPolicy = registerOutput<ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy>('readWriteEndpointFailoverPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readonlyEndpointFailoverPolicyEnabled = registerOutput<bool?>('readonlyEndpointFailoverPolicyEnabled');
+    partnerManagedInstanceId = registerOutput<String>(
+      'partnerManagedInstanceId',
+    );
+    partnerRegions =
+        registerOutput<List<ManagedInstanceFailoverGroupPartnerRegion>>(
+          'partnerRegions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedInstanceFailoverGroupPartnerRegion.fromMap,
+            ),
+          ),
+        );
+    readWriteEndpointFailoverPolicy =
+        registerOutput<
+          ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy
+        >(
+          'readWriteEndpointFailoverPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy.fromMap,
+          ),
+        );
+    readonlyEndpointFailoverPolicyEnabled = registerOutput<bool?>(
+      'readonlyEndpointFailoverPolicyEnabled',
+    );
     role = registerOutput<String>('role');
     secondaryType = registerOutput<String?>('secondaryType');
   }
@@ -1725,18 +1761,41 @@ class ManagedInstanceFailoverGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/managedInstanceFailoverGroup:ManagedInstanceFailoverGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/managedInstanceFailoverGroup:ManagedInstanceFailoverGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     managedInstanceId = registerOutput<String>('managedInstanceId');
     this.name = registerOutput<String>('name');
-    partnerManagedInstanceId = registerOutput<String>('partnerManagedInstanceId');
-    partnerRegions = registerOutput<List<ManagedInstanceFailoverGroupPartnerRegion>>('partnerRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedInstanceFailoverGroupPartnerRegion>(guardedValue, (value) => ManagedInstanceFailoverGroupPartnerRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    readWriteEndpointFailoverPolicy = registerOutput<ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy>('readWriteEndpointFailoverPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readonlyEndpointFailoverPolicyEnabled = registerOutput<bool?>('readonlyEndpointFailoverPolicyEnabled');
+    partnerManagedInstanceId = registerOutput<String>(
+      'partnerManagedInstanceId',
+    );
+    partnerRegions =
+        registerOutput<List<ManagedInstanceFailoverGroupPartnerRegion>>(
+          'partnerRegions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedInstanceFailoverGroupPartnerRegion.fromMap,
+            ),
+          ),
+        );
+    readWriteEndpointFailoverPolicy =
+        registerOutput<
+          ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy
+        >(
+          'readWriteEndpointFailoverPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy.fromMap,
+          ),
+        );
+    readonlyEndpointFailoverPolicyEnabled = registerOutput<bool?>(
+      'readonlyEndpointFailoverPolicyEnabled',
+    );
     role = registerOutput<String>('role');
     secondaryType = registerOutput<String?>('secondaryType');
   }
@@ -1752,11 +1811,34 @@ class ManagedInstanceFailoverGroup extends pulumi.CustomResource {
       ) {
     location = registerOutput<String>('location');
     managedInstanceId = registerOutput<String>('managedInstanceId');
-    this.name = registerOutput<String>('name');
-    partnerManagedInstanceId = registerOutput<String>('partnerManagedInstanceId');
-    partnerRegions = registerOutput<List<ManagedInstanceFailoverGroupPartnerRegion>>('partnerRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedInstanceFailoverGroupPartnerRegion>(guardedValue, (value) => ManagedInstanceFailoverGroupPartnerRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    readWriteEndpointFailoverPolicy = registerOutput<ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy>('readWriteEndpointFailoverPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readonlyEndpointFailoverPolicyEnabled = registerOutput<bool?>('readonlyEndpointFailoverPolicyEnabled');
+    name = registerOutput<String>('name');
+    partnerManagedInstanceId = registerOutput<String>(
+      'partnerManagedInstanceId',
+    );
+    partnerRegions =
+        registerOutput<List<ManagedInstanceFailoverGroupPartnerRegion>>(
+          'partnerRegions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedInstanceFailoverGroupPartnerRegion.fromMap,
+            ),
+          ),
+        );
+    readWriteEndpointFailoverPolicy =
+        registerOutput<
+          ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy
+        >(
+          'readWriteEndpointFailoverPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstanceFailoverGroupReadWriteEndpointFailoverPolicy.fromMap,
+          ),
+        );
+    readonlyEndpointFailoverPolicyEnabled = registerOutput<bool?>(
+      'readonlyEndpointFailoverPolicyEnabled',
+    );
     role = registerOutput<String>('role');
     secondaryType = registerOutput<String?>('secondaryType');
   }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ConnectionStatus indicates the state of the connection.
-class ConnectionStatusResponse {
+class const ConnectionStatusResponse({
   /// Description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// State.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Status provides detailed information for the state.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [ConnectionStatusResponse].
-  /// [description] Description.
-  /// [state] State.
-  /// [status] Status provides detailed information for the state.
-  const ConnectionStatusResponse({
-    required this.description,
-    required this.state,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -29,11 +21,11 @@ class ConnectionStatusResponse {
     };
   }
 
-  factory ConnectionStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectionStatusResponse(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

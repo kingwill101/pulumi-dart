@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_rule_action.dart';
 import 'firewall_rule_args.dart';
 import 'firewall_rule_filter.dart';
@@ -231,16 +232,21 @@ import 'firewall_rule_state.dart';
 class FirewallRule extends pulumi.CustomResource {
   /// The action to perform when the threshold of matched traffic within the configured period is exceeded.
   late final pulumi.Output<FirewallRuleAction> action;
+
   /// An informative summary of the firewall rule.
   late final pulumi.Output<String> description;
   late final pulumi.Output<FirewallRuleFilter> filter;
+
   /// When true, indicates that the firewall rule is currently paused.
   late final pulumi.Output<bool> paused;
+
   /// The priority of the rule. Optional value used to define the processing order. A lower number indicates a higher priority. If not provided, rules with a defined priority will be processed before rules without a priority.
   late final pulumi.Output<double> priority;
   late final pulumi.Output<List<String>> products;
+
   /// A short reference tag. Allows you to select related firewall rules.
   late final pulumi.Output<String> ref;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -253,17 +259,31 @@ class FirewallRule extends pulumi.CustomResource {
     FirewallRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/firewallRule:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    action = registerOutput<FirewallRuleAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/firewallRule:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    action = registerOutput<FirewallRuleAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallRuleAction.fromMap),
+    );
     description = registerOutput<String>('description');
-    filter = registerOutput<FirewallRuleFilter>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallRuleFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<FirewallRuleFilter>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallRuleFilter.fromMap),
+    );
     paused = registerOutput<bool>('paused');
     priority = registerOutput<double>('priority');
-    products = registerOutput<List<String>>('products', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    products = registerOutput<List<String>>(
+      'products',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ref = registerOutput<String>('ref');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -287,17 +307,31 @@ class FirewallRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/firewallRule:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<FirewallRuleAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/firewallRule:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<FirewallRuleAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallRuleAction.fromMap),
+    );
     description = registerOutput<String>('description');
-    filter = registerOutput<FirewallRuleFilter>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallRuleFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<FirewallRuleFilter>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallRuleFilter.fromMap),
+    );
     paused = registerOutput<bool>('paused');
     priority = registerOutput<double>('priority');
-    products = registerOutput<List<String>>('products', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    products = registerOutput<List<String>>(
+      'products',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ref = registerOutput<String>('ref');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -311,12 +345,26 @@ class FirewallRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<FirewallRuleAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<FirewallRuleAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallRuleAction.fromMap),
+    );
     description = registerOutput<String>('description');
-    filter = registerOutput<FirewallRuleFilter>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallRuleFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<FirewallRuleFilter>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallRuleFilter.fromMap),
+    );
     paused = registerOutput<bool>('paused');
     priority = registerOutput<double>('priority');
-    products = registerOutput<List<String>>('products', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    products = registerOutput<List<String>>(
+      'products',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ref = registerOutput<String>('ref');
     zoneId = registerOutput<String>('zoneId');
   }

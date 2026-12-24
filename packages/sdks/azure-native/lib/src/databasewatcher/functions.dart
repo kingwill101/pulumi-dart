@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_alert_rule_resource_args.dart';
 import 'get_alert_rule_resource_result.dart';
 import 'get_shared_private_link_resource_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetAlertRuleResourceResult> getAlertRuleResourceOutput(
   GetAlertRuleResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasewatcher:getAlertRuleResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertRuleResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasewatcher:getAlertRuleResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertRuleResourceResult.fromMap);
 }
 
 /// Get a SharedPrivateLinkResource
@@ -59,15 +62,18 @@ Future<GetSharedPrivateLinkResourceResult> getSharedPrivateLinkResource(
   return GetSharedPrivateLinkResourceResult.fromMap(result);
 }
 
-pulumi.Output<GetSharedPrivateLinkResourceResult> getSharedPrivateLinkResourceOutput(
+pulumi.Output<GetSharedPrivateLinkResourceResult>
+getSharedPrivateLinkResourceOutput(
   GetSharedPrivateLinkResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasewatcher:getSharedPrivateLinkResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedPrivateLinkResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasewatcher:getSharedPrivateLinkResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedPrivateLinkResourceResult.fromMap);
 }
 
 /// Get a Target
@@ -94,11 +100,13 @@ pulumi.Output<GetTargetResult> getTargetOutput(
   GetTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasewatcher:getTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasewatcher:getTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetResult.fromMap);
 }
 
 /// Get a Watcher
@@ -125,9 +133,11 @@ pulumi.Output<GetWatcherResult> getWatcherOutput(
   GetWatcherArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasewatcher:getWatcher',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWatcherResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasewatcher:getWatcher',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWatcherResult.fromMap);
 }

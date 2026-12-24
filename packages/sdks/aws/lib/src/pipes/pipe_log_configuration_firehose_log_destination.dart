@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeLogConfigurationFirehoseLogDestination {
+class const PipeLogConfigurationFirehoseLogDestination({
   /// ARN of the Kinesis Data Firehose delivery stream to which EventBridge delivers the pipe log records.
-  final pulumi.Input<String> deliveryStreamArn;
-
-  /// Creates a new [PipeLogConfigurationFirehoseLogDestination].
-  /// [deliveryStreamArn] ARN of the Kinesis Data Firehose delivery stream to which EventBridge delivers the pipe log records.
-  const PipeLogConfigurationFirehoseLogDestination({
-    required this.deliveryStreamArn,
-  });
-
+  required final pulumi.Input<String> deliveryStreamArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deliveryStreamArn': deliveryStreamArn,
-    };
+    return <String, dynamic>{'deliveryStreamArn': deliveryStreamArn};
   }
 
-  factory PipeLogConfigurationFirehoseLogDestination.fromMap(Map<String, dynamic> map) {
-    return PipeLogConfigurationFirehoseLogDestination(
-      deliveryStreamArn: pulumi.Input.fromValue(map['deliveryStreamArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryStreamArn: pulumi.decodeInput(
+        map['deliveryStreamArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

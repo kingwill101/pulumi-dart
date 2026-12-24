@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ClusterEndpointEncryptionTypeEnumValue
-class ClusterEndpointEncryptionTypeEnumValueResponse {
+class const ClusterEndpointEncryptionTypeEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ClusterEndpointEncryptionTypeEnumValueResponse].
-  /// [value] Property value
-  const ClusterEndpointEncryptionTypeEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ClusterEndpointEncryptionTypeEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterEndpointEncryptionTypeEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

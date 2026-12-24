@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleConfig {
+class const GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleConfig({
   /// Available storage size for Exascale in GBs.
-  final pulumi.Input<int> availableStorageSizeGb;
+  required final pulumi.Input<int> availableStorageSizeGb,
+
   /// Available storage size for VM storage on Exascale in GBs.
-  final pulumi.Input<int> availableVmStorageSizeGb;
+  required final pulumi.Input<int> availableVmStorageSizeGb,
+
   /// Total storage size needed for Exascale in GBs.
-  final pulumi.Input<int> totalStorageSizeGb;
+  required final pulumi.Input<int> totalStorageSizeGb,
+
   /// Storage size needed for VM storage on Exascale in GBs.
-  final pulumi.Input<int> totalVmStorageSizeGb;
-
-  /// Creates a new [GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleConfig].
-  /// [availableStorageSizeGb] Available storage size for Exascale in GBs.
-  /// [availableVmStorageSizeGb] Available storage size for VM storage on Exascale in GBs.
-  /// [totalStorageSizeGb] Total storage size needed for Exascale in GBs.
-  /// [totalVmStorageSizeGb] Storage size needed for VM storage on Exascale in GBs.
-  const GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleConfig({
-    required this.availableStorageSizeGb,
-    required this.availableVmStorageSizeGb,
-    required this.totalStorageSizeGb,
-    required this.totalVmStorageSizeGb,
-  });
-
+  required final pulumi.Input<int> totalVmStorageSizeGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availableStorageSizeGb': availableStorageSizeGb,
@@ -33,12 +24,24 @@ class GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleCo
     };
   }
 
-  factory GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleConfig.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyExascaleConfig(
-      availableStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['availableStorageSizeGb'])),
-      availableVmStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['availableVmStorageSizeGb'])),
-      totalStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalStorageSizeGb'])),
-      totalVmStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalVmStorageSizeGb'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availableStorageSizeGb: pulumi.decodeInput(
+        map['availableStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      availableVmStorageSizeGb: pulumi.decodeInput(
+        map['availableVmStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      totalStorageSizeGb: pulumi.decodeInput(
+        map['totalStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      totalVmStorageSizeGb: pulumi.decodeInput(
+        map['totalVmStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

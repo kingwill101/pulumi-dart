@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageVersionHookMicrovmImageHook {
+class const GetImageVersionHookMicrovmImageHook({
   /// Whether the ready hook is `ENABLED` or `DISABLED`.
-  final pulumi.Input<String> ready;
+  required final pulumi.Input<String> ready,
+
   /// Maximum time in seconds for the ready hook to complete.
-  final pulumi.Input<int> readyTimeoutInSeconds;
+  required final pulumi.Input<int> readyTimeoutInSeconds,
+
   /// Whether the validate hook is `ENABLED` or `DISABLED`.
-  final pulumi.Input<String> validate;
+  required final pulumi.Input<String> validate,
+
   /// Maximum time in seconds for the validate hook to complete.
-  final pulumi.Input<int> validateTimeoutInSeconds;
-
-  /// Creates a new [GetImageVersionHookMicrovmImageHook].
-  /// [ready] Whether the ready hook is `ENABLED` or `DISABLED`.
-  /// [readyTimeoutInSeconds] Maximum time in seconds for the ready hook to complete.
-  /// [validate] Whether the validate hook is `ENABLED` or `DISABLED`.
-  /// [validateTimeoutInSeconds] Maximum time in seconds for the validate hook to complete.
-  const GetImageVersionHookMicrovmImageHook({
-    required this.ready,
-    required this.readyTimeoutInSeconds,
-    required this.validate,
-    required this.validateTimeoutInSeconds,
-  });
-
+  required final pulumi.Input<int> validateTimeoutInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ready': ready,
@@ -33,12 +24,18 @@ class GetImageVersionHookMicrovmImageHook {
     };
   }
 
-  factory GetImageVersionHookMicrovmImageHook.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionHookMicrovmImageHook(
-      ready: pulumi.Input.fromValue(map['ready'] as String),
-      readyTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['readyTimeoutInSeconds'])),
-      validate: pulumi.Input.fromValue(map['validate'] as String),
-      validateTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['validateTimeoutInSeconds'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ready: pulumi.decodeInput(map['ready'], pulumi.decodeString),
+      readyTimeoutInSeconds: pulumi.decodeInput(
+        map['readyTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      validate: pulumi.decodeInput(map['validate'], pulumi.decodeString),
+      validateTimeoutInSeconds: pulumi.decodeInput(
+        map['validateTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Restore parameters.
-class RestoredLogs {
+class const RestoredLogs({
   /// The timestamp to end the restore by (UTC).
-  final pulumi.Input<String?>? endRestoreTime;
+  final pulumi.Input<String?>? endRestoreTime,
+
   /// The table to restore data from.
-  final pulumi.Input<String?>? sourceTable;
+  final pulumi.Input<String?>? sourceTable,
+
   /// The timestamp to start the restore from (UTC).
-  final pulumi.Input<String?>? startRestoreTime;
-
-  /// Creates a new [RestoredLogs].
-  /// [endRestoreTime] The timestamp to end the restore by (UTC).
-  /// [sourceTable] The table to restore data from.
-  /// [startRestoreTime] The timestamp to start the restore from (UTC).
-  const RestoredLogs({
-    this.endRestoreTime,
-    this.sourceTable,
-    this.startRestoreTime,
-  });
-
+  final pulumi.Input<String?>? startRestoreTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endRestoreTime': ?endRestoreTime,
@@ -29,11 +21,20 @@ class RestoredLogs {
     };
   }
 
-  factory RestoredLogs.fromMap(Map<String, dynamic> map) {
-    return RestoredLogs(
-      endRestoreTime: (() { final guardedValue = map['endRestoreTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceTable: (() { final guardedValue = map['sourceTable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startRestoreTime: (() { final guardedValue = map['startRestoreTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endRestoreTime: pulumi.decodeOptionalInput(
+        map['endRestoreTime'],
+        pulumi.decodeString,
+      ),
+      sourceTable: pulumi.decodeOptionalInput(
+        map['sourceTable'],
+        pulumi.decodeString,
+      ),
+      startRestoreTime: pulumi.decodeOptionalInput(
+        map['startRestoreTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

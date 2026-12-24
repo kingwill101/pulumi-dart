@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_args.dart';
 import 'feature_evaluation_rule.dart';
 import 'feature_state.dart';
@@ -838,34 +839,49 @@ import 'feature_variation.dart';
 class Feature extends pulumi.CustomResource {
   /// The ARN of the feature.
   late final pulumi.Output<String> arn;
+
   /// The date and time that the feature is created.
   late final pulumi.Output<String> createdTime;
+
   /// The name of the variation to use as the default variation. The default variation is served to users who are not allocated to any ongoing launches or experiments of this feature. This variation must also be listed in the `variations` structure. If you omit `defaultVariation`, the first variation listed in the `variations` structure is used as the default variation.
   late final pulumi.Output<String> defaultVariation;
+
   /// Specifies the description of the feature.
   late final pulumi.Output<String?> description;
+
   /// Specify users that should always be served a specific variation of a feature. Each user is specified by a key-value pair . For each key, specify a user by entering their user ID, account ID, or some other identifier. For the value, specify the name of the variation that they are to be served.
   late final pulumi.Output<Map<String, String>?> entityOverrides;
+
   /// One or more blocks that define the evaluation rules for the feature. Detailed below
   late final pulumi.Output<List<FeatureEvaluationRule>> evaluationRules;
+
   /// Specify `ALL_RULES` to activate the traffic allocation specified by any ongoing launches or experiments. Specify `DEFAULT_VARIATION` to serve the default variation to all users instead.
   late final pulumi.Output<String> evaluationStrategy;
+
   /// The date and time that the feature was most recently updated.
   late final pulumi.Output<String> lastUpdatedTime;
+
   /// The name for the new feature. Minimum length of `1`. Maximum length of `127`.
   late final pulumi.Output<String> name;
+
   /// The name or ARN of the project that is to contain the new feature.
   late final pulumi.Output<String> project;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The current state of the feature. Valid values are `AVAILABLE` and `UPDATING`.
   late final pulumi.Output<String> status;
+
   /// Tags to apply to the feature. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Defines the type of value used to define the different feature variations. Valid Values: `STRING`, `LONG`, `DOUBLE`, `BOOLEAN`.
   late final pulumi.Output<String> valueType;
+
   /// One or more blocks that contain the configuration of the feature's different variations. Detailed below
   late final pulumi.Output<List<FeatureVariation>> variations;
 
@@ -878,27 +894,58 @@ class Feature extends pulumi.CustomResource {
     FeatureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:evidently/feature:Feature',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:evidently/feature:Feature',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdTime = registerOutput<String>('createdTime');
     defaultVariation = registerOutput<String>('defaultVariation');
     description = registerOutput<String?>('description');
-    entityOverrides = registerOutput<Map<String, String>?>('entityOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    evaluationRules = registerOutput<List<FeatureEvaluationRule>>('evaluationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureEvaluationRule>(guardedValue, (value) => FeatureEvaluationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    entityOverrides = registerOutput<Map<String, String>?>(
+      'entityOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    evaluationRules = registerOutput<List<FeatureEvaluationRule>>(
+      'evaluationRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FeatureEvaluationRule.fromMap),
+      ),
+    );
     evaluationStrategy = registerOutput<String>('evaluationStrategy');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     valueType = registerOutput<String>('valueType');
-    variations = registerOutput<List<FeatureVariation>>('variations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureVariation>(guardedValue, (value) => FeatureVariation.fromMap((value as Map).cast<String, dynamic>())); });
+    variations = registerOutput<List<FeatureVariation>>(
+      'variations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureVariation.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Feature] resource's state with the given [name] and [id].
@@ -920,27 +967,58 @@ class Feature extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:evidently/feature:Feature',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:evidently/feature:Feature',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdTime = registerOutput<String>('createdTime');
     defaultVariation = registerOutput<String>('defaultVariation');
     description = registerOutput<String?>('description');
-    entityOverrides = registerOutput<Map<String, String>?>('entityOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    evaluationRules = registerOutput<List<FeatureEvaluationRule>>('evaluationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureEvaluationRule>(guardedValue, (value) => FeatureEvaluationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    entityOverrides = registerOutput<Map<String, String>?>(
+      'entityOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    evaluationRules = registerOutput<List<FeatureEvaluationRule>>(
+      'evaluationRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FeatureEvaluationRule.fromMap),
+      ),
+    );
     evaluationStrategy = registerOutput<String>('evaluationStrategy');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     valueType = registerOutput<String>('valueType');
-    variations = registerOutput<List<FeatureVariation>>('variations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureVariation>(guardedValue, (value) => FeatureVariation.fromMap((value as Map).cast<String, dynamic>())); });
+    variations = registerOutput<List<FeatureVariation>>(
+      'variations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureVariation.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Feature] resource.
@@ -956,17 +1034,48 @@ class Feature extends pulumi.CustomResource {
     createdTime = registerOutput<String>('createdTime');
     defaultVariation = registerOutput<String>('defaultVariation');
     description = registerOutput<String?>('description');
-    entityOverrides = registerOutput<Map<String, String>?>('entityOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    evaluationRules = registerOutput<List<FeatureEvaluationRule>>('evaluationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureEvaluationRule>(guardedValue, (value) => FeatureEvaluationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    entityOverrides = registerOutput<Map<String, String>?>(
+      'entityOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    evaluationRules = registerOutput<List<FeatureEvaluationRule>>(
+      'evaluationRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FeatureEvaluationRule.fromMap),
+      ),
+    );
     evaluationStrategy = registerOutput<String>('evaluationStrategy');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     valueType = registerOutput<String>('valueType');
-    variations = registerOutput<List<FeatureVariation>>('variations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureVariation>(guardedValue, (value) => FeatureVariation.fromMap((value as Map).cast<String, dynamic>())); });
+    variations = registerOutput<List<FeatureVariation>>(
+      'variations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureVariation.fromMap),
+      ),
+    );
   }
 }

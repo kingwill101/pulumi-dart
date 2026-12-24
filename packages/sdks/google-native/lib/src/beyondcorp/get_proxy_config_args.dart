@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProxyConfig.
 /// {@endtemplate}
 /// {@macro pulumi_beyondcorp_v1alpha_get_proxy_config_args_doc}
-class GetProxyConfigArgs {
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> partnerTenantId;
-  final pulumi.Input<String> proxyConfigId;
-
-  /// Creates a new [GetProxyConfigArgs].
-  /// [organizationId] Required.
-  /// [partnerTenantId] Required.
-  /// [proxyConfigId] Required.
-  const GetProxyConfigArgs({
-    required this.organizationId,
-    required this.partnerTenantId,
-    required this.proxyConfigId,
-  });
-
+class const GetProxyConfigArgs({
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> partnerTenantId,
+  required final pulumi.Input<String> proxyConfigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationId': organizationId,
@@ -29,11 +19,20 @@ class GetProxyConfigArgs {
     };
   }
 
-  factory GetProxyConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetProxyConfigArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      partnerTenantId: pulumi.Input.fromValue(map['partnerTenantId'] as String),
-      proxyConfigId: pulumi.Input.fromValue(map['proxyConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      partnerTenantId: pulumi.decodeInput(
+        map['partnerTenantId'],
+        pulumi.decodeString,
+      ),
+      proxyConfigId: pulumi.decodeInput(
+        map['proxyConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

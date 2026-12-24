@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_info_response.dart';
 import 'pull_request_response.dart';
 import 'repository_resource_info_response.dart';
@@ -285,36 +286,53 @@ import 'workload_identity_federation_response.dart';
 class SourceControl extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Array of source control content types.
   late final pulumi.Output<List<String>> contentTypes;
+
   /// A description of the source control
   late final pulumi.Output<String?> description;
+
   /// The display name of the source control
   late final pulumi.Output<String> displayName;
+
   /// Etag of the azure resource
   late final pulumi.Output<String?> etag;
+
   /// Information regarding the latest deployment for the source control.
   late final pulumi.Output<DeploymentInfoResponse> lastDeploymentInfo;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Information regarding the pull request of the source control.
   late final pulumi.Output<PullRequestResponse> pullRequest;
+
   /// The repository type of the source control
   late final pulumi.Output<String> repoType;
+
   /// Repository metadata.
   late final pulumi.Output<RepositoryResponse> repository;
+
   /// Information regarding the resources created in user's repository.
-  late final pulumi.Output<RepositoryResourceInfoResponse?> repositoryResourceInfo;
+  late final pulumi.Output<RepositoryResourceInfoResponse?>
+  repositoryResourceInfo;
+
   /// Service principal metadata.
   late final pulumi.Output<ServicePrincipalResponse?> servicePrincipal;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The version number associated with the source control
   late final pulumi.Output<String> version;
+
   /// Workload Identity metadata.
-  late final pulumi.Output<WorkloadIdentityFederationResponse> workloadIdentityFederation;
+  late final pulumi.Output<WorkloadIdentityFederationResponse>
+  workloadIdentityFederation;
 
   /// Creates a new [SourceControl].
   /// [name] The Pulumi resource name.
@@ -325,27 +343,66 @@ class SourceControl extends pulumi.CustomResource {
     SourceControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:securityinsights:SourceControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:securityinsights:SourceControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    contentTypes = registerOutput<List<String>>('contentTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    contentTypes = registerOutput<List<String>>(
+      'contentTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String?>('etag');
-    lastDeploymentInfo = registerOutput<DeploymentInfoResponse>('lastDeploymentInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastDeploymentInfo = registerOutput<DeploymentInfoResponse>(
+      'lastDeploymentInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentInfoResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    pullRequest = registerOutput<PullRequestResponse>('pullRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PullRequestResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pullRequest = registerOutput<PullRequestResponse>(
+      'pullRequest',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PullRequestResponse.fromMap),
+    );
     repoType = registerOutput<String>('repoType');
-    repository = registerOutput<RepositoryResponse>('repository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    repositoryResourceInfo = registerOutput<RepositoryResourceInfoResponse?>('repositoryResourceInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryResourceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    servicePrincipal = registerOutput<ServicePrincipalResponse?>('servicePrincipal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePrincipalResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    repository = registerOutput<RepositoryResponse>(
+      'repository',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryResponse.fromMap),
+    );
+    repositoryResourceInfo = registerOutput<RepositoryResourceInfoResponse?>(
+      'repositoryResourceInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryResourceInfoResponse.fromMap,
+      ),
+    );
+    servicePrincipal = registerOutput<ServicePrincipalResponse?>(
+      'servicePrincipal',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServicePrincipalResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
-    workloadIdentityFederation = registerOutput<WorkloadIdentityFederationResponse>('workloadIdentityFederation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadIdentityFederationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workloadIdentityFederation =
+        registerOutput<WorkloadIdentityFederationResponse>(
+          'workloadIdentityFederation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WorkloadIdentityFederationResponse.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [SourceControl] resource.
@@ -358,20 +415,59 @@ class SourceControl extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    contentTypes = registerOutput<List<String>>('contentTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    contentTypes = registerOutput<List<String>>(
+      'contentTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String?>('etag');
-    lastDeploymentInfo = registerOutput<DeploymentInfoResponse>('lastDeploymentInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    pullRequest = registerOutput<PullRequestResponse>('pullRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PullRequestResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastDeploymentInfo = registerOutput<DeploymentInfoResponse>(
+      'lastDeploymentInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentInfoResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    pullRequest = registerOutput<PullRequestResponse>(
+      'pullRequest',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PullRequestResponse.fromMap),
+    );
     repoType = registerOutput<String>('repoType');
-    repository = registerOutput<RepositoryResponse>('repository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    repositoryResourceInfo = registerOutput<RepositoryResourceInfoResponse?>('repositoryResourceInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryResourceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    servicePrincipal = registerOutput<ServicePrincipalResponse?>('servicePrincipal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePrincipalResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    repository = registerOutput<RepositoryResponse>(
+      'repository',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryResponse.fromMap),
+    );
+    repositoryResourceInfo = registerOutput<RepositoryResourceInfoResponse?>(
+      'repositoryResourceInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryResourceInfoResponse.fromMap,
+      ),
+    );
+    servicePrincipal = registerOutput<ServicePrincipalResponse?>(
+      'servicePrincipal',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServicePrincipalResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
-    workloadIdentityFederation = registerOutput<WorkloadIdentityFederationResponse>('workloadIdentityFederation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadIdentityFederationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workloadIdentityFederation =
+        registerOutput<WorkloadIdentityFederationResponse>(
+          'workloadIdentityFederation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WorkloadIdentityFederationResponse.fromMap,
+          ),
+        );
   }
 }

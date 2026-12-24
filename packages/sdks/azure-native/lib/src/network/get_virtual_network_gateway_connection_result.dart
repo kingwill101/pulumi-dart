@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gateway_custom_bgp_ip_address_ip_configuration_response.dart';
 import 'ipsec_policy_response.dart';
 import 'local_network_gateway_response.dart';
@@ -10,148 +11,110 @@ import 'tunnel_connection_health_response.dart';
 import 'virtual_network_gateway_response.dart';
 
 /// Result data returned by getVirtualNetworkGatewayConnection.
-class GetVirtualNetworkGatewayConnectionResult {
+class const GetVirtualNetworkGatewayConnectionResult({
   /// The authorizationKey.
-  final String? authorizationKey;
+  final String? authorizationKey,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The connection mode for this connection.
-  final String? connectionMode;
+  final String? connectionMode,
+
   /// Connection protocol used for this connection.
-  final String? connectionProtocol;
+  final String? connectionProtocol,
+
   /// Virtual Network Gateway connection status.
-  final String? connectionStatus;
+  final String? connectionStatus,
+
   /// Gateway connection type.
-  final String? connectionType;
+  final String? connectionType,
+
   /// The dead peer detection timeout of this connection in seconds.
-  final int? dpdTimeoutSeconds;
+  final int? dpdTimeoutSeconds,
+
   /// The egress bytes transferred in this connection.
-  final double? egressBytesTransferred;
+  final double? egressBytesTransferred,
+
   /// List of egress NatRules.
-  final List<SubResourceResponse>? egressNatRules;
+  final List<SubResourceResponse>? egressNatRules,
+
   /// EnableBgp flag.
-  final bool? enableBgp;
+  final bool? enableBgp,
+
   /// Bypass the ExpressRoute gateway when accessing private-links. ExpressRoute FastPath (expressRouteGatewayBypass) must be enabled.
-  final bool? enablePrivateLinkFastPath;
+  final bool? enablePrivateLinkFastPath,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Bypass ExpressRoute Gateway for data forwarding.
-  final bool? expressRouteGatewayBypass;
+  final bool? expressRouteGatewayBypass,
+
   /// GatewayCustomBgpIpAddresses to be used for virtual network gateway Connection.
-  final List<GatewayCustomBgpIpAddressIpConfigurationResponse>? gatewayCustomBgpIpAddresses;
+  final List<GatewayCustomBgpIpAddressIpConfigurationResponse>?
+  gatewayCustomBgpIpAddresses,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The ingress bytes transferred in this connection.
-  final double? ingressBytesTransferred;
+  final double? ingressBytesTransferred,
+
   /// List of ingress NatRules.
-  final List<SubResourceResponse>? ingressNatRules;
+  final List<SubResourceResponse>? ingressNatRules,
+
   /// The IPSec Policies to be considered by this connection.
-  final List<IpsecPolicyResponse>? ipsecPolicies;
+  final List<IpsecPolicyResponse>? ipsecPolicies,
+
   /// The reference to local network gateway resource.
-  final LocalNetworkGatewayResponse? localNetworkGateway2;
+  final LocalNetworkGatewayResponse? localNetworkGateway2,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The reference to peerings resource.
-  final SubResourceResponse? peer;
+  final SubResourceResponse? peer,
+
   /// The provisioning state of the virtual network gateway connection resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The resource GUID property of the virtual network gateway connection resource.
-  final String? resourceGuid;
+  final String? resourceGuid,
+
   /// The routing weight.
-  final int? routingWeight;
+  final int? routingWeight,
+
   /// The IPSec shared key.
-  final String? sharedKey;
+  final String? sharedKey,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The Traffic Selector Policies to be considered by this connection.
-  final List<TrafficSelectorPolicyResponse>? trafficSelectorPolicies;
+  final List<TrafficSelectorPolicyResponse>? trafficSelectorPolicies,
+
   /// Collection of all tunnels' connection health status.
-  final List<TunnelConnectionHealthResponse>? tunnelConnectionStatus;
+  final List<TunnelConnectionHealthResponse>? tunnelConnectionStatus,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// Use private local Azure IP for the connection.
-  final bool? useLocalAzureIpAddress;
+  final bool? useLocalAzureIpAddress,
+
   /// Enable policy-based traffic selectors.
-  final bool? usePolicyBasedTrafficSelectors;
-  /// The reference to virtual network gateway resource.
-  final VirtualNetworkGatewayResponse? virtualNetworkGateway1;
-  /// The reference to virtual network gateway resource.
-  final VirtualNetworkGatewayResponse? virtualNetworkGateway2;
+  final bool? usePolicyBasedTrafficSelectors,
 
-  /// Creates a new [GetVirtualNetworkGatewayConnectionResult].
-  /// [authorizationKey] The authorizationKey.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [connectionMode] The connection mode for this connection.
-  /// [connectionProtocol] Connection protocol used for this connection.
-  /// [connectionStatus] Virtual Network Gateway connection status.
-  /// [connectionType] Gateway connection type.
-  /// [dpdTimeoutSeconds] The dead peer detection timeout of this connection in seconds.
-  /// [egressBytesTransferred] The egress bytes transferred in this connection.
-  /// [egressNatRules] List of egress NatRules.
-  /// [enableBgp] EnableBgp flag.
-  /// [enablePrivateLinkFastPath] Bypass the ExpressRoute gateway when accessing private-links. ExpressRoute FastPath (expressRouteGatewayBypass) must be enabled.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [expressRouteGatewayBypass] Bypass ExpressRoute Gateway for data forwarding.
-  /// [gatewayCustomBgpIpAddresses] GatewayCustomBgpIpAddresses to be used for virtual network gateway Connection.
-  /// [id] Resource ID.
-  /// [ingressBytesTransferred] The ingress bytes transferred in this connection.
-  /// [ingressNatRules] List of ingress NatRules.
-  /// [ipsecPolicies] The IPSec Policies to be considered by this connection.
-  /// [localNetworkGateway2] The reference to local network gateway resource.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [peer] The reference to peerings resource.
-  /// [provisioningState] The provisioning state of the virtual network gateway connection resource.
-  /// [resourceGuid] The resource GUID property of the virtual network gateway connection resource.
-  /// [routingWeight] The routing weight.
-  /// [sharedKey] The IPSec shared key.
-  /// [tags] Resource tags.
-  /// [trafficSelectorPolicies] The Traffic Selector Policies to be considered by this connection.
-  /// [tunnelConnectionStatus] Collection of all tunnels' connection health status.
-  /// [type] Resource type.
-  /// [useLocalAzureIpAddress] Use private local Azure IP for the connection.
-  /// [usePolicyBasedTrafficSelectors] Enable policy-based traffic selectors.
-  /// [virtualNetworkGateway1] The reference to virtual network gateway resource.
-  /// [virtualNetworkGateway2] The reference to virtual network gateway resource.
-  const GetVirtualNetworkGatewayConnectionResult({
-    this.authorizationKey,
-    this.azureApiVersion,
-    this.connectionMode,
-    this.connectionProtocol,
-    this.connectionStatus,
-    this.connectionType,
-    this.dpdTimeoutSeconds,
-    this.egressBytesTransferred,
-    this.egressNatRules,
-    this.enableBgp,
-    this.enablePrivateLinkFastPath,
-    this.etag,
-    this.expressRouteGatewayBypass,
-    this.gatewayCustomBgpIpAddresses,
-    this.id,
-    this.ingressBytesTransferred,
-    this.ingressNatRules,
-    this.ipsecPolicies,
-    this.localNetworkGateway2,
-    this.location,
-    this.name,
-    this.peer,
-    this.provisioningState,
-    this.resourceGuid,
-    this.routingWeight,
-    this.sharedKey,
-    this.tags,
-    this.trafficSelectorPolicies,
-    this.tunnelConnectionStatus,
-    this.type,
-    this.useLocalAzureIpAddress,
-    this.usePolicyBasedTrafficSelectors,
-    this.virtualNetworkGateway1,
-    this.virtualNetworkGateway2,
-  });
+  /// The reference to virtual network gateway resource.
+  final VirtualNetworkGatewayResponse? virtualNetworkGateway1,
 
+  /// The reference to virtual network gateway resource.
+  final VirtualNetworkGatewayResponse? virtualNetworkGateway2,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationKey': ?authorizationKey,
@@ -162,16 +125,44 @@ class GetVirtualNetworkGatewayConnectionResult {
       'connectionType': ?connectionType,
       'dpdTimeoutSeconds': ?dpdTimeoutSeconds,
       'egressBytesTransferred': ?egressBytesTransferred,
-      'egressNatRules': ?(() { final guardedValue = egressNatRules; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'egressNatRules': ?switch (egressNatRules) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'enableBgp': ?enableBgp,
       'enablePrivateLinkFastPath': ?enablePrivateLinkFastPath,
       'etag': ?etag,
       'expressRouteGatewayBypass': ?expressRouteGatewayBypass,
-      'gatewayCustomBgpIpAddresses': ?(() { final guardedValue = gatewayCustomBgpIpAddresses; if (guardedValue == null) return null; return pulumi.Input.encodeList<GatewayCustomBgpIpAddressIpConfigurationResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'gatewayCustomBgpIpAddresses': ?switch (gatewayCustomBgpIpAddresses) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GatewayCustomBgpIpAddressIpConfigurationResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'ingressBytesTransferred': ?ingressBytesTransferred,
-      'ingressNatRules': ?(() { final guardedValue = ingressNatRules; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'ipsecPolicies': ?(() { final guardedValue = ipsecPolicies; if (guardedValue == null) return null; return pulumi.Input.encodeList<IpsecPolicyResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'ingressNatRules': ?switch (ingressNatRules) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'ipsecPolicies': ?switch (ipsecPolicies) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<IpsecPolicyResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'localNetworkGateway2': ?localNetworkGateway2?.toMap(),
       'location': ?location,
       'name': ?name,
@@ -181,8 +172,22 @@ class GetVirtualNetworkGatewayConnectionResult {
       'routingWeight': ?routingWeight,
       'sharedKey': ?sharedKey,
       'tags': ?tags,
-      'trafficSelectorPolicies': ?(() { final guardedValue = trafficSelectorPolicies; if (guardedValue == null) return null; return pulumi.Input.encodeList<TrafficSelectorPolicyResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'tunnelConnectionStatus': ?(() { final guardedValue = tunnelConnectionStatus; if (guardedValue == null) return null; return pulumi.Input.encodeList<TunnelConnectionHealthResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'trafficSelectorPolicies': ?switch (trafficSelectorPolicies) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            TrafficSelectorPolicyResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'tunnelConnectionStatus': ?switch (tunnelConnectionStatus) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            TunnelConnectionHealthResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'type': ?type,
       'useLocalAzureIpAddress': ?useLocalAzureIpAddress,
       'usePolicyBasedTrafficSelectors': ?usePolicyBasedTrafficSelectors,
@@ -191,42 +196,132 @@ class GetVirtualNetworkGatewayConnectionResult {
     };
   }
 
-  factory GetVirtualNetworkGatewayConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayConnectionResult(
-      authorizationKey: (() { final guardedValue = map['authorizationKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionMode: (() { final guardedValue = map['connectionMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionProtocol: (() { final guardedValue = map['connectionProtocol']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionStatus: (() { final guardedValue = map['connectionStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionType: (() { final guardedValue = map['connectionType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dpdTimeoutSeconds: (() { final guardedValue = map['dpdTimeoutSeconds']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      egressBytesTransferred: (() { final guardedValue = map['egressBytesTransferred']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      egressNatRules: (() { final guardedValue = map['egressNatRules']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      enableBgp: (() { final guardedValue = map['enableBgp']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enablePrivateLinkFastPath: (() { final guardedValue = map['enablePrivateLinkFastPath']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expressRouteGatewayBypass: (() { final guardedValue = map['expressRouteGatewayBypass']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      gatewayCustomBgpIpAddresses: (() { final guardedValue = map['gatewayCustomBgpIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GatewayCustomBgpIpAddressIpConfigurationResponse>(guardedValue, (value) => GatewayCustomBgpIpAddressIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ingressBytesTransferred: (() { final guardedValue = map['ingressBytesTransferred']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      ingressNatRules: (() { final guardedValue = map['ingressNatRules']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      ipsecPolicies: (() { final guardedValue = map['ipsecPolicies']; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpsecPolicyResponse>(guardedValue, (value) => IpsecPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      localNetworkGateway2: (() { final guardedValue = map['localNetworkGateway2']; if (guardedValue == null) return null; return LocalNetworkGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peer: (() { final guardedValue = map['peer']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGuid: (() { final guardedValue = map['resourceGuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      routingWeight: (() { final guardedValue = map['routingWeight']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      sharedKey: (() { final guardedValue = map['sharedKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      trafficSelectorPolicies: (() { final guardedValue = map['trafficSelectorPolicies']; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficSelectorPolicyResponse>(guardedValue, (value) => TrafficSelectorPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      tunnelConnectionStatus: (() { final guardedValue = map['tunnelConnectionStatus']; if (guardedValue == null) return null; return pulumi.Input.decodeList<TunnelConnectionHealthResponse>(guardedValue, (value) => TunnelConnectionHealthResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      useLocalAzureIpAddress: (() { final guardedValue = map['useLocalAzureIpAddress']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      usePolicyBasedTrafficSelectors: (() { final guardedValue = map['usePolicyBasedTrafficSelectors']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      virtualNetworkGateway1: (() { final guardedValue = map['virtualNetworkGateway1']; if (guardedValue == null) return null; return VirtualNetworkGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      virtualNetworkGateway2: (() { final guardedValue = map['virtualNetworkGateway2']; if (guardedValue == null) return null; return VirtualNetworkGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationKey: pulumi.decodeOptional(
+        map['authorizationKey'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connectionMode: pulumi.decodeOptional(
+        map['connectionMode'],
+        pulumi.decodeString,
+      ),
+      connectionProtocol: pulumi.decodeOptional(
+        map['connectionProtocol'],
+        pulumi.decodeString,
+      ),
+      connectionStatus: pulumi.decodeOptional(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      connectionType: pulumi.decodeOptional(
+        map['connectionType'],
+        pulumi.decodeString,
+      ),
+      dpdTimeoutSeconds: pulumi.decodeOptional(
+        map['dpdTimeoutSeconds'],
+        pulumi.decodeInt,
+      ),
+      egressBytesTransferred: pulumi.decodeOptional(
+        map['egressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      egressNatRules: pulumi.decodeOptional(
+        map['egressNatRules'],
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+      enableBgp: pulumi.decodeOptional(map['enableBgp'], pulumi.decodeBool),
+      enablePrivateLinkFastPath: pulumi.decodeOptional(
+        map['enablePrivateLinkFastPath'],
+        pulumi.decodeBool,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      expressRouteGatewayBypass: pulumi.decodeOptional(
+        map['expressRouteGatewayBypass'],
+        pulumi.decodeBool,
+      ),
+      gatewayCustomBgpIpAddresses: pulumi.decodeOptional(
+        map['gatewayCustomBgpIpAddresses'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GatewayCustomBgpIpAddressIpConfigurationResponse.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ingressBytesTransferred: pulumi.decodeOptional(
+        map['ingressBytesTransferred'],
+        pulumi.decodeNumber,
+      ),
+      ingressNatRules: pulumi.decodeOptional(
+        map['ingressNatRules'],
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+      ipsecPolicies: pulumi.decodeOptional(
+        map['ipsecPolicies'],
+        (value) => pulumi.decodeObjectList(value, IpsecPolicyResponse.fromMap),
+      ),
+      localNetworkGateway2: pulumi.decodeNullableObject(
+        map['localNetworkGateway2'],
+        LocalNetworkGatewayResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      peer: pulumi.decodeNullableObject(
+        map['peer'],
+        SubResourceResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceGuid: pulumi.decodeOptional(
+        map['resourceGuid'],
+        pulumi.decodeString,
+      ),
+      routingWeight: pulumi.decodeOptional(
+        map['routingWeight'],
+        pulumi.decodeInt,
+      ),
+      sharedKey: pulumi.decodeOptional(map['sharedKey'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      trafficSelectorPolicies: pulumi.decodeOptional(
+        map['trafficSelectorPolicies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficSelectorPolicyResponse.fromMap,
+        ),
+      ),
+      tunnelConnectionStatus: pulumi.decodeOptional(
+        map['tunnelConnectionStatus'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          TunnelConnectionHealthResponse.fromMap,
+        ),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      useLocalAzureIpAddress: pulumi.decodeOptional(
+        map['useLocalAzureIpAddress'],
+        pulumi.decodeBool,
+      ),
+      usePolicyBasedTrafficSelectors: pulumi.decodeOptional(
+        map['usePolicyBasedTrafficSelectors'],
+        pulumi.decodeBool,
+      ),
+      virtualNetworkGateway1: pulumi.decodeNullableObject(
+        map['virtualNetworkGateway1'],
+        VirtualNetworkGatewayResponse.fromMap,
+      ),
+      virtualNetworkGateway2: pulumi.decodeNullableObject(
+        map['virtualNetworkGateway2'],
+        VirtualNetworkGatewayResponse.fromMap,
+      ),
     );
   }
 }

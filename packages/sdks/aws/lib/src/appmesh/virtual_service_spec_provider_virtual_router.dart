@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualServiceSpecProviderVirtualRouter {
+class const VirtualServiceSpecProviderVirtualRouter({
   /// Name of the virtual router that is acting as a service provider. Must be between 1 and 255 characters in length.
-  final pulumi.Input<String> virtualRouterName;
-
-  /// Creates a new [VirtualServiceSpecProviderVirtualRouter].
-  /// [virtualRouterName] Name of the virtual router that is acting as a service provider. Must be between 1 and 255 characters in length.
-  const VirtualServiceSpecProviderVirtualRouter({
-    required this.virtualRouterName,
-  });
-
+  required final pulumi.Input<String> virtualRouterName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'virtualRouterName': virtualRouterName,
-    };
+    return <String, dynamic>{'virtualRouterName': virtualRouterName};
   }
 
-  factory VirtualServiceSpecProviderVirtualRouter.fromMap(Map<String, dynamic> map) {
-    return VirtualServiceSpecProviderVirtualRouter(
-      virtualRouterName: pulumi.Input.fromValue(map['virtualRouterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      virtualRouterName: pulumi.decodeInput(
+        map['virtualRouterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

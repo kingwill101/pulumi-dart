@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVMInstanceGuestAgent.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_get_vminstance_guest_agent_args_doc}
-class GetVMInstanceGuestAgentArgs {
+class const GetVMInstanceGuestAgentArgs({
   /// The fully qualified Azure Resource manager identifier of the Hybrid Compute machine resource to be extended.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetVMInstanceGuestAgentArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the Hybrid Compute machine resource to be extended.
-  const GetVMInstanceGuestAgentArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory GetVMInstanceGuestAgentArgs.fromMap(Map<String, dynamic> map) {
-    return GetVMInstanceGuestAgentArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PatchGroup.
 /// {@endtemplate}
 /// {@macro pulumi_ssm_patch_group_patch_group_args_doc}
-class PatchGroupArgs {
+class const PatchGroupArgs({
   /// The ID of the patch baseline to register the patch group with.
-  final pulumi.Input<String> baselineId;
+  required final pulumi.Input<String> baselineId,
+
   /// The name of the patch group that should be registered with the patch baseline.
-  final pulumi.Input<String> patchGroup;
+  required final pulumi.Input<String> patchGroup,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [PatchGroupArgs].
-  /// [baselineId] The ID of the patch baseline to register the patch group with.
-  /// [patchGroup] The name of the patch group that should be registered with the patch baseline.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const PatchGroupArgs({
-    required this.baselineId,
-    required this.patchGroup,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'baselineId': baselineId,
@@ -32,11 +24,11 @@ class PatchGroupArgs {
     };
   }
 
-  factory PatchGroupArgs.fromMap(Map<String, dynamic> map) {
-    return PatchGroupArgs(
-      baselineId: pulumi.Input.fromValue(map['baselineId'] as String),
-      patchGroup: pulumi.Input.fromValue(map['patchGroup'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baselineId: pulumi.decodeInput(map['baselineId'], pulumi.decodeString),
+      patchGroup: pulumi.decodeInput(map['patchGroup'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

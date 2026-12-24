@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the feature window
-class FeatureWindowResponse {
+class const FeatureWindowResponse({
   /// Specifies the feature window end time
-  final pulumi.Input<String?>? featureWindowEnd;
+  final pulumi.Input<String?>? featureWindowEnd,
+
   /// Specifies the feature window start time
-  final pulumi.Input<String?>? featureWindowStart;
-
-  /// Creates a new [FeatureWindowResponse].
-  /// [featureWindowEnd] Specifies the feature window end time
-  /// [featureWindowStart] Specifies the feature window start time
-  const FeatureWindowResponse({
-    this.featureWindowEnd,
-    this.featureWindowStart,
-  });
-
+  final pulumi.Input<String?>? featureWindowStart,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureWindowEnd': ?featureWindowEnd,
@@ -24,10 +17,16 @@ class FeatureWindowResponse {
     };
   }
 
-  factory FeatureWindowResponse.fromMap(Map<String, dynamic> map) {
-    return FeatureWindowResponse(
-      featureWindowEnd: (() { final guardedValue = map['featureWindowEnd']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      featureWindowStart: (() { final guardedValue = map['featureWindowStart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureWindowEnd: pulumi.decodeOptionalInput(
+        map['featureWindowEnd'],
+        pulumi.decodeString,
+      ),
+      featureWindowStart: pulumi.decodeOptionalInput(
+        map['featureWindowStart'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

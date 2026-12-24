@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_private_endpoint_args.dart';
 import 'managed_private_endpoint_state.dart';
 
@@ -312,16 +313,20 @@ import 'managed_private_endpoint_state.dart';
 class ManagedPrivateEndpoint extends pulumi.CustomResource {
   /// The ID of the Data Factory on which to create the Managed Private Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> dataFactoryId;
+
   /// Fully qualified domain names. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Possible values are listed in [documentation](https://docs.microsoft.com/azure/private-link/private-endpoint-overview#dns-configuration).
   late final pulumi.Output<List<String>> fqdns;
+
   /// Specifies the name which should be used for this Managed Private Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the sub resource name which the Data Factory Private Endpoint is able to connect to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `subresourceName` must not be specified when `targetResourceId` is a Private Link Service. For all other target resources, `subresourceName` is required and must be at least 3 characters in length.
   late final pulumi.Output<String?> subresourceName;
+
   /// The ID of the Private Link Enabled Remote Resource which this Data Factory Private Endpoint should be connected to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetResourceId;
 
@@ -334,13 +339,19 @@ class ManagedPrivateEndpoint extends pulumi.CustomResource {
     ManagedPrivateEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/managedPrivateEndpoint:ManagedPrivateEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:datafactory/managedPrivateEndpoint:ManagedPrivateEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dataFactoryId = registerOutput<String>('dataFactoryId');
-    fqdns = registerOutput<List<String>>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     subresourceName = registerOutput<String?>('subresourceName');
     targetResourceId = registerOutput<String>('targetResourceId');
@@ -365,13 +376,19 @@ class ManagedPrivateEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/managedPrivateEndpoint:ManagedPrivateEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:datafactory/managedPrivateEndpoint:ManagedPrivateEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataFactoryId = registerOutput<String>('dataFactoryId');
-    fqdns = registerOutput<List<String>>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     subresourceName = registerOutput<String?>('subresourceName');
     targetResourceId = registerOutput<String>('targetResourceId');
@@ -387,8 +404,14 @@ class ManagedPrivateEndpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     dataFactoryId = registerOutput<String>('dataFactoryId');
-    fqdns = registerOutput<List<String>>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    fqdns = registerOutput<List<String>>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     subresourceName = registerOutput<String?>('subresourceName');
     targetResourceId = registerOutput<String>('targetResourceId');
   }

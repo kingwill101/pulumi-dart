@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_logic_prompt_template_args.dart';
 import 'ai_logic_prompt_template_state.dart';
 
@@ -489,6 +490,7 @@ import 'ai_logic_prompt_template_state.dart';
 class AiLogicPromptTemplate extends pulumi.CustomResource {
   /// Timestamp when the PromptTemplate was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -496,36 +498,47 @@ class AiLogicPromptTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the PromptTemplate.
   late final pulumi.Output<String?> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Indicates if the PromptTemplate has been locked for mutations.  It is
   /// strongly recommended that PromptTemplates used in production Apps be
   /// locked to avoid accidental distruption to live apps.
   /// To modify a PromptTemplate that has been locked, a call to ModifyLock with
   /// lock=false is required first.
   late final pulumi.Output<bool> locked;
+
   /// The model name parsed from the template_string.
   late final pulumi.Output<String> model;
+
   /// Identifier. The resource name of the PromptTemplate.
   /// Format:
   /// projects/{project}/locations/{location}/templates/{prompt_template}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// For the `global` location only. If true, the write operation (create,
   /// update, or delete) will apply to the global region only. Otherwise, the
   /// operation will also propagate to all applicable regions.
   late final pulumi.Output<bool?> regionalPropagationDisabled;
+
   /// Timestamp when the PromptTemplate state was last changed.
   late final pulumi.Output<String> stateChangeTime;
+
   /// The unique ID of the PromptTemplate, which is the final component of the
   /// PromptTemplate's resource name.
   late final pulumi.Output<String> templateId;
+
   /// The [Dotprompt](https://google.github.io/dotprompt/getting-started) raw template string.
   late final pulumi.Output<String> templateString;
+
   /// Timestamp when the PromptTemplate was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -538,11 +551,11 @@ class AiLogicPromptTemplate extends pulumi.CustomResource {
     AiLogicPromptTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/aiLogicPromptTemplate:AiLogicPromptTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/aiLogicPromptTemplate:AiLogicPromptTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
@@ -551,7 +564,9 @@ class AiLogicPromptTemplate extends pulumi.CustomResource {
     model = registerOutput<String>('model');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    regionalPropagationDisabled = registerOutput<bool?>('regionalPropagationDisabled');
+    regionalPropagationDisabled = registerOutput<bool?>(
+      'regionalPropagationDisabled',
+    );
     stateChangeTime = registerOutput<String>('stateChangeTime');
     templateId = registerOutput<String>('templateId');
     templateString = registerOutput<String>('templateString');
@@ -577,11 +592,11 @@ class AiLogicPromptTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/aiLogicPromptTemplate:AiLogicPromptTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/aiLogicPromptTemplate:AiLogicPromptTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
@@ -590,7 +605,9 @@ class AiLogicPromptTemplate extends pulumi.CustomResource {
     model = registerOutput<String>('model');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    regionalPropagationDisabled = registerOutput<bool?>('regionalPropagationDisabled');
+    regionalPropagationDisabled = registerOutput<bool?>(
+      'regionalPropagationDisabled',
+    );
     stateChangeTime = registerOutput<String>('stateChangeTime');
     templateId = registerOutput<String>('templateId');
     templateString = registerOutput<String>('templateString');
@@ -612,9 +629,11 @@ class AiLogicPromptTemplate extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     locked = registerOutput<bool>('locked');
     model = registerOutput<String>('model');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    regionalPropagationDisabled = registerOutput<bool?>('regionalPropagationDisabled');
+    regionalPropagationDisabled = registerOutput<bool?>(
+      'regionalPropagationDisabled',
+    );
     stateChangeTime = registerOutput<String>('stateChangeTime');
     templateId = registerOutput<String>('templateId');
     templateString = registerOutput<String>('templateString');

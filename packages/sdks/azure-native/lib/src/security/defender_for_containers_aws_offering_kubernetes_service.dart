@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The kubernetes service connection configuration
-class DefenderForContainersAwsOfferingKubernetesService {
+class const DefenderForContainersAwsOfferingKubernetesService({
   /// The cloud role ARN in AWS for this feature used for provisioning resources
-  final pulumi.Input<String?>? cloudRoleArn;
-
-  /// Creates a new [DefenderForContainersAwsOfferingKubernetesService].
-  /// [cloudRoleArn] The cloud role ARN in AWS for this feature used for provisioning resources
-  const DefenderForContainersAwsOfferingKubernetesService({
-    this.cloudRoleArn,
-  });
-
+  final pulumi.Input<String?>? cloudRoleArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cloudRoleArn': ?cloudRoleArn,
-    };
+    return <String, dynamic>{'cloudRoleArn': ?cloudRoleArn};
   }
 
-  factory DefenderForContainersAwsOfferingKubernetesService.fromMap(Map<String, dynamic> map) {
-    return DefenderForContainersAwsOfferingKubernetesService(
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

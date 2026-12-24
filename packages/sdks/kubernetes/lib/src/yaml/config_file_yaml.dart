@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_file_yaml_args.dart';
 
 /// {{% notes type="info" %}}
@@ -276,12 +277,12 @@ class ConfigFileYaml extends pulumi.ComponentResource {
     ConfigFileYamlArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'kubernetes:yaml:ConfigFile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.ComponentResourceOptions(),
-          remote: true,
-        ) {
+         'kubernetes:yaml:ConfigFile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.ComponentResourceOptions(),
+         remote: true,
+       ) {
     resources = registerOutput<String?>('resources');
   }
 }

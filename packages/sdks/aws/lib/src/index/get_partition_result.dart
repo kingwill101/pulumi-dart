@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPartition.
-class GetPartitionResult {
+class const GetPartitionResult({
   /// Base DNS domain name for the current partition (e.g., `amazonaws.com` in AWS Commercial, `amazonaws.com.cn` in AWS China).
-  final String? dnsSuffix;
+  final String? dnsSuffix,
+
   /// (**Deprecated**) Identifier of the current partition (e.g., `aws` in AWS Commercial, `aws-cn` in AWS China). Use `partition` instead.
-  final String? id;
+  final String? id,
+
   /// Identifier of the current partition (e.g., `aws` in AWS Commercial, `aws-cn` in AWS China).
-  final String? partition;
+  final String? partition,
+
   /// Prefix of service names (e.g., `com.amazonaws` in AWS Commercial, `cn.com.amazonaws` in AWS China).
-  final String? reverseDnsPrefix;
-
-  /// Creates a new [GetPartitionResult].
-  /// [dnsSuffix] Base DNS domain name for the current partition (e.g., `amazonaws.com` in AWS Commercial, `amazonaws.com.cn` in AWS China).
-  /// [id] (**Deprecated**) Identifier of the current partition (e.g., `aws` in AWS Commercial, `aws-cn` in AWS China). Use `partition` instead.
-  /// [partition] Identifier of the current partition (e.g., `aws` in AWS Commercial, `aws-cn` in AWS China).
-  /// [reverseDnsPrefix] Prefix of service names (e.g., `com.amazonaws` in AWS Commercial, `cn.com.amazonaws` in AWS China).
-  const GetPartitionResult({
-    this.dnsSuffix,
-    this.id,
-    this.partition,
-    this.reverseDnsPrefix,
-  });
-
+  final String? reverseDnsPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsSuffix': ?dnsSuffix,
@@ -33,12 +25,15 @@ class GetPartitionResult {
     };
   }
 
-  factory GetPartitionResult.fromMap(Map<String, dynamic> map) {
-    return GetPartitionResult(
-      dnsSuffix: (() { final guardedValue = map['dnsSuffix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      partition: (() { final guardedValue = map['partition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      reverseDnsPrefix: (() { final guardedValue = map['reverseDnsPrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsSuffix: pulumi.decodeOptional(map['dnsSuffix'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      partition: pulumi.decodeOptional(map['partition'], pulumi.decodeString),
+      reverseDnsPrefix: pulumi.decodeOptional(
+        map['reverseDnsPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

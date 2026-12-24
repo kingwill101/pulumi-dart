@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_topic_args.dart';
 import 'system_data_response.dart';
 
@@ -176,19 +177,26 @@ import 'system_data_response.dart';
 class NamespaceTopic extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Event retention for the namespace topic expressed in days. The property default value is 1 day.
   /// Min event retention duration value is 1 day and max event retention duration value is 1 day.
   late final pulumi.Output<int?> eventRetentionInDays;
+
   /// This determines the format that is expected for incoming events published to the topic.
   late final pulumi.Output<String?> inputSchema;
+
   /// Name of the resource.
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the namespace topic.
   late final pulumi.Output<String> provisioningState;
+
   /// Publisher type of the namespace topic.
   late final pulumi.Output<String?> publisherType;
+
   /// The system metadata relating to the Event Grid resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Type of the resource.
   late final pulumi.Output<String> type;
 
@@ -201,18 +209,22 @@ class NamespaceTopic extends pulumi.CustomResource {
     NamespaceTopicArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:eventgrid:NamespaceTopic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:eventgrid:NamespaceTopic',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eventRetentionInDays = registerOutput<int?>('eventRetentionInDays');
     inputSchema = registerOutput<String?>('inputSchema');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     publisherType = registerOutput<String?>('publisherType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -228,10 +240,14 @@ class NamespaceTopic extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eventRetentionInDays = registerOutput<int?>('eventRetentionInDays');
     inputSchema = registerOutput<String?>('inputSchema');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     publisherType = registerOutput<String?>('publisherType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

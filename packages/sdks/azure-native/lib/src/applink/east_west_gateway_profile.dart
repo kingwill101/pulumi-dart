@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AppLinkMember east-west gateway profile.
-class EastWestGatewayProfile {
+class const EastWestGatewayProfile({
   /// East-West gateway visibility.
-  final pulumi.Input<dynamic> visibility;
-
-  /// Creates a new [EastWestGatewayProfile].
-  /// [visibility] East-West gateway visibility.
-  const EastWestGatewayProfile({
-    required this.visibility,
-  });
-
+  required final pulumi.Input<dynamic> visibility,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'visibility': visibility,
-    };
+    return <String, dynamic>{'visibility': visibility};
   }
 
-  factory EastWestGatewayProfile.fromMap(Map<String, dynamic> map) {
-    return EastWestGatewayProfile(
-      visibility: pulumi.Input.fromValue(map['visibility']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      visibility: pulumi.decodeInput(map['visibility'], (value) => value),
     );
   }
 }

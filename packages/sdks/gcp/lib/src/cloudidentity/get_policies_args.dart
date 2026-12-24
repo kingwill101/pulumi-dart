@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicies.
 /// {@endtemplate}
 /// {@macro pulumi_cloudidentity_get_policies_get_policies_args_doc}
-class GetPoliciesArgs {
+class const GetPoliciesArgs({
   /// Filter expression for listing policies, as documented in the Cloud Identity Policy API policies.list method.
-  final pulumi.Input<String?>? filter;
-
-  /// Creates a new [GetPoliciesArgs].
-  /// [filter] Filter expression for listing policies, as documented in the Cloud Identity Policy API policies.list method.
-  const GetPoliciesArgs({
-    this.filter,
-  });
-
+  final pulumi.Input<String?>? filter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': ?filter,
-    };
+    return <String, dynamic>{'filter': ?filter};
   }
 
-  factory GetPoliciesArgs.fromMap(Map<String, dynamic> map) {
-    return GetPoliciesArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
     );
   }
 }

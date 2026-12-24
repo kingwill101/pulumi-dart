@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServingConfig.
 /// {@endtemplate}
 /// {@macro pulumi_retail_v2alpha_get_serving_config_retail_v2alpha_args_doc}
-class GetServingConfigRetailV2alphaArgs {
-  final pulumi.Input<String> catalogId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> servingConfigId;
-
-  /// Creates a new [GetServingConfigRetailV2alphaArgs].
-  /// [catalogId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [servingConfigId] Required.
-  const GetServingConfigRetailV2alphaArgs({
-    required this.catalogId,
-    required this.location,
-    this.project,
-    required this.servingConfigId,
-  });
-
+class const GetServingConfigRetailV2alphaArgs({
+  required final pulumi.Input<String> catalogId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> servingConfigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': catalogId,
@@ -33,12 +21,15 @@ class GetServingConfigRetailV2alphaArgs {
     };
   }
 
-  factory GetServingConfigRetailV2alphaArgs.fromMap(Map<String, dynamic> map) {
-    return GetServingConfigRetailV2alphaArgs(
-      catalogId: pulumi.Input.fromValue(map['catalogId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      servingConfigId: pulumi.Input.fromValue(map['servingConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeInput(map['catalogId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      servingConfigId: pulumi.decodeInput(
+        map['servingConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

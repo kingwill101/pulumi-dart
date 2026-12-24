@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterIpAllocationPolicyAutoIpamConfig {
+class const ClusterIpAllocationPolicyAutoIpamConfig({
   /// The flag that enables Auto IPAM on this cluster.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterIpAllocationPolicyAutoIpamConfig].
-  /// [enabled] The flag that enables Auto IPAM on this cluster.
-  const ClusterIpAllocationPolicyAutoIpamConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterIpAllocationPolicyAutoIpamConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterIpAllocationPolicyAutoIpamConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

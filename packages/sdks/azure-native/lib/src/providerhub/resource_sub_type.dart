@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource sub type.
-enum ResourceSubType implements pulumi.PulumiEnum<String> {
+enum ResourceSubType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   asyncOperation("AsyncOperation");
 
-  const ResourceSubType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceSubType fromValue(String value) {
-    for (final item in ResourceSubType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceSubType value: $value');
-  }
+  static ResourceSubType fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "AsyncOperation" => .asyncOperation,
+    _ => throw ArgumentError('Unknown ResourceSubType value: $value'),
+  };
 }

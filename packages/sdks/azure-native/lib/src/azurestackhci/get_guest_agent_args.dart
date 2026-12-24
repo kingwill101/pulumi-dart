@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGuestAgent.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_guest_agent_args_doc}
-class GetGuestAgentArgs {
+class const GetGuestAgentArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetGuestAgentArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetGuestAgentArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory GetGuestAgentArgs.fromMap(Map<String, dynamic> map) {
-    return GetGuestAgentArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

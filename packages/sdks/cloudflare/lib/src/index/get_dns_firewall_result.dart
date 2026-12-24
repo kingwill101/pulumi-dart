@@ -1,69 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dns_firewall_attack_mitigation.dart';
 
 /// Result data returned by getDnsFirewall.
-class GetDnsFirewallResult {
+class const GetDnsFirewallResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// Attack mitigation settings
-  final GetDnsFirewallAttackMitigation? attackMitigation;
+  final GetDnsFirewallAttackMitigation? attackMitigation,
+
   /// Whether to refuse to answer queries for the ANY type
-  final bool? deprecateAnyRequests;
+  final bool? deprecateAnyRequests,
+
   /// Identifier.
-  final String? dnsFirewallId;
-  final List<String>? dnsFirewallIps;
+  final String? dnsFirewallId,
+  final List<String>? dnsFirewallIps,
+
   /// Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
-  final bool? ecsFallback;
+  final bool? ecsFallback,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// By default, Cloudflare attempts to cache responses for as long as
   /// indicated by the TTL received from upstream nameservers. This setting
   /// sets an upper bound on this duration. For caching purposes, higher TTLs
   /// will be decreased to the maximum value defined by this setting.
-  final double? maximumCacheTtl;
-  final double? minimumCacheTtl;
-  final String? modifiedOn;
-  final String? name;
-  final double? negativeCacheTtl;
-  final double? ratelimit;
-  final double? retries;
-  final List<String>? upstreamIps;
-
-  /// Creates a new [GetDnsFirewallResult].
-  /// [accountId] Identifier.
-  /// [attackMitigation] Attack mitigation settings
-  /// [deprecateAnyRequests] Whether to refuse to answer queries for the ANY type
-  /// [dnsFirewallId] Identifier.
-  /// [dnsFirewallIps] Optional.
-  /// [ecsFallback] Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
-  /// [id] Identifier.
-  /// [maximumCacheTtl] By default, Cloudflare attempts to cache responses for as long as
-  /// [minimumCacheTtl] Optional.
-  /// [modifiedOn] Optional.
-  /// [name] Optional.
-  /// [negativeCacheTtl] Optional.
-  /// [ratelimit] Optional.
-  /// [retries] Optional.
-  /// [upstreamIps] Optional.
-  const GetDnsFirewallResult({
-    this.accountId,
-    this.attackMitigation,
-    this.deprecateAnyRequests,
-    this.dnsFirewallId,
-    this.dnsFirewallIps,
-    this.ecsFallback,
-    this.id,
-    this.maximumCacheTtl,
-    this.minimumCacheTtl,
-    this.modifiedOn,
-    this.name,
-    this.negativeCacheTtl,
-    this.ratelimit,
-    this.retries,
-    this.upstreamIps,
-  });
-
+  final double? maximumCacheTtl,
+  final double? minimumCacheTtl,
+  final String? modifiedOn,
+  final String? name,
+  final double? negativeCacheTtl,
+  final double? ratelimit,
+  final double? retries,
+  final List<String>? upstreamIps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -84,23 +58,47 @@ class GetDnsFirewallResult {
     };
   }
 
-  factory GetDnsFirewallResult.fromMap(Map<String, dynamic> map) {
-    return GetDnsFirewallResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      attackMitigation: (() { final guardedValue = map['attackMitigation']; if (guardedValue == null) return null; return GetDnsFirewallAttackMitigation.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      deprecateAnyRequests: (() { final guardedValue = map['deprecateAnyRequests']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      dnsFirewallId: (() { final guardedValue = map['dnsFirewallId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnsFirewallIps: (() { final guardedValue = map['dnsFirewallIps']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      ecsFallback: (() { final guardedValue = map['ecsFallback']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maximumCacheTtl: (() { final guardedValue = map['maximumCacheTtl']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      minimumCacheTtl: (() { final guardedValue = map['minimumCacheTtl']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      negativeCacheTtl: (() { final guardedValue = map['negativeCacheTtl']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      ratelimit: (() { final guardedValue = map['ratelimit']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      retries: (() { final guardedValue = map['retries']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      upstreamIps: (() { final guardedValue = map['upstreamIps']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      attackMitigation: pulumi.decodeNullableObject(
+        map['attackMitigation'],
+        GetDnsFirewallAttackMitigation.fromMap,
+      ),
+      deprecateAnyRequests: pulumi.decodeOptional(
+        map['deprecateAnyRequests'],
+        pulumi.decodeBool,
+      ),
+      dnsFirewallId: pulumi.decodeOptional(
+        map['dnsFirewallId'],
+        pulumi.decodeString,
+      ),
+      dnsFirewallIps: pulumi.decodeOptional(
+        map['dnsFirewallIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ecsFallback: pulumi.decodeOptional(map['ecsFallback'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      maximumCacheTtl: pulumi.decodeOptional(
+        map['maximumCacheTtl'],
+        pulumi.decodeNumber,
+      ),
+      minimumCacheTtl: pulumi.decodeOptional(
+        map['minimumCacheTtl'],
+        pulumi.decodeNumber,
+      ),
+      modifiedOn: pulumi.decodeOptional(map['modifiedOn'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      negativeCacheTtl: pulumi.decodeOptional(
+        map['negativeCacheTtl'],
+        pulumi.decodeNumber,
+      ),
+      ratelimit: pulumi.decodeOptional(map['ratelimit'], pulumi.decodeNumber),
+      retries: pulumi.decodeOptional(map['retries'], pulumi.decodeNumber),
+      upstreamIps: pulumi.decodeOptional(
+        map['upstreamIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

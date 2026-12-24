@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_tag_args.dart';
 import 'zero_trust_access_tag_state.dart';
 
@@ -133,6 +134,7 @@ import 'zero_trust_access_tag_state.dart';
 class ZeroTrustAccessTag extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The name of the tag
   late final pulumi.Output<String> name;
 
@@ -145,11 +147,11 @@ class ZeroTrustAccessTag extends pulumi.CustomResource {
     ZeroTrustAccessTagArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessTag:ZeroTrustAccessTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessTag:ZeroTrustAccessTag',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     this.name = registerOutput<String>('name');
   }
@@ -173,11 +175,11 @@ class ZeroTrustAccessTag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessTag:ZeroTrustAccessTag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessTag:ZeroTrustAccessTag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     this.name = registerOutput<String>('name');
   }
@@ -192,6 +194,6 @@ class ZeroTrustAccessTag extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

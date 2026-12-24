@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_batch_rule_set_args.dart';
 import 'frontdoor_batch_rule_set_rule.dart';
 import 'frontdoor_batch_rule_set_state.dart';
@@ -1103,8 +1104,10 @@ import 'frontdoor_batch_rule_set_state.dart';
 class FrontdoorBatchRuleSet extends pulumi.CustomResource {
   /// The resource ID of the Front Door Profile where this Front Door Batch Rule Set should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cdnFrontdoorProfileId;
+
   /// The name which should be used for this Front Door Batch Rule Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `rule` blocks as defined below. The configured blocks represent the complete set of rules managed for this Front Door Batch Rule Set. The final rule ordering is determined by each block's `order` value. A maximum of `100` `rule` blocks may be defined.
   ///
   /// &gt; **Note:** The `rule` blocks must be declared in ascending `order`, gaps between different rules are allowed. To insert, remove, or move a rule, update the full `rule` collection in the same ascending order that you want Terraform to store.
@@ -1123,14 +1126,21 @@ class FrontdoorBatchRuleSet extends pulumi.CustomResource {
     FrontdoorBatchRuleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorBatchRuleSet:FrontdoorBatchRuleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cdn/frontdoorBatchRuleSet:FrontdoorBatchRuleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<FrontdoorBatchRuleSetRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBatchRuleSetRule>(guardedValue, (value) => FrontdoorBatchRuleSetRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FrontdoorBatchRuleSetRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorBatchRuleSetRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [FrontdoorBatchRuleSet] resource's state with the given [name] and [id].
@@ -1152,14 +1162,21 @@ class FrontdoorBatchRuleSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorBatchRuleSet:FrontdoorBatchRuleSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cdn/frontdoorBatchRuleSet:FrontdoorBatchRuleSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
     this.name = registerOutput<String>('name');
-    rules = registerOutput<List<FrontdoorBatchRuleSetRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBatchRuleSetRule>(guardedValue, (value) => FrontdoorBatchRuleSetRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FrontdoorBatchRuleSetRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorBatchRuleSetRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FrontdoorBatchRuleSet] resource.
@@ -1172,7 +1189,14 @@ class FrontdoorBatchRuleSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
-    this.name = registerOutput<String>('name');
-    rules = registerOutput<List<FrontdoorBatchRuleSetRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBatchRuleSetRule>(guardedValue, (value) => FrontdoorBatchRuleSetRule.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    rules = registerOutput<List<FrontdoorBatchRuleSetRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorBatchRuleSetRule.fromMap),
+      ),
+    );
   }
 }

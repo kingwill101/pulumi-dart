@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Third Party Management settings.
-class ThirdPartyManagementSettingsResponse {
+class const ThirdPartyManagementSettingsResponse({
   /// License Cost.
-  final pulumi.Input<double> licenseCost;
+  required final pulumi.Input<double> licenseCost,
+
   /// Support Cost.
-  final pulumi.Input<double> supportCost;
-
-  /// Creates a new [ThirdPartyManagementSettingsResponse].
-  /// [licenseCost] License Cost.
-  /// [supportCost] Support Cost.
-  const ThirdPartyManagementSettingsResponse({
-    required this.licenseCost,
-    required this.supportCost,
-  });
-
+  required final pulumi.Input<double> supportCost,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'licenseCost': licenseCost,
@@ -24,10 +17,10 @@ class ThirdPartyManagementSettingsResponse {
     };
   }
 
-  factory ThirdPartyManagementSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ThirdPartyManagementSettingsResponse(
-      licenseCost: pulumi.Input.fromValue((map['licenseCost'] as num).toDouble()),
-      supportCost: pulumi.Input.fromValue((map['supportCost'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseCost: pulumi.decodeInput(map['licenseCost'], pulumi.decodeNumber),
+      supportCost: pulumi.decodeInput(map['supportCost'], pulumi.decodeNumber),
     );
   }
 }

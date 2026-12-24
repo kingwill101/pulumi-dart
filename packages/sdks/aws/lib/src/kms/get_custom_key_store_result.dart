@@ -1,42 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCustomKeyStore.
-class GetCustomKeyStoreResult {
+class const GetCustomKeyStoreResult({
   /// ID for the CloudHSM cluster that is associated with the custom key store.
-  final String? cloudHsmClusterId;
+  final String? cloudHsmClusterId,
+
   /// Whether the custom key store is connected to its CloudHSM cluster.
-  final String? connectionState;
+  final String? connectionState,
+
   /// Date and time when the custom key store was created.
-  final String? creationDate;
-  final String? customKeyStoreId;
-  final String? customKeyStoreName;
+  final String? creationDate,
+  final String? customKeyStoreId,
+  final String? customKeyStoreName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
+  final String? id,
+  final String? region,
+
   /// Trust anchor certificate of the associated CloudHSM cluster.
-  final String? trustAnchorCertificate;
-
-  /// Creates a new [GetCustomKeyStoreResult].
-  /// [cloudHsmClusterId] ID for the CloudHSM cluster that is associated with the custom key store.
-  /// [connectionState] Whether the custom key store is connected to its CloudHSM cluster.
-  /// [creationDate] Date and time when the custom key store was created.
-  /// [customKeyStoreId] Optional.
-  /// [customKeyStoreName] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [trustAnchorCertificate] Trust anchor certificate of the associated CloudHSM cluster.
-  const GetCustomKeyStoreResult({
-    this.cloudHsmClusterId,
-    this.connectionState,
-    this.creationDate,
-    this.customKeyStoreId,
-    this.customKeyStoreName,
-    this.id,
-    this.region,
-    this.trustAnchorCertificate,
-  });
-
+  final String? trustAnchorCertificate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudHsmClusterId': ?cloudHsmClusterId,
@@ -50,16 +35,34 @@ class GetCustomKeyStoreResult {
     };
   }
 
-  factory GetCustomKeyStoreResult.fromMap(Map<String, dynamic> map) {
-    return GetCustomKeyStoreResult(
-      cloudHsmClusterId: (() { final guardedValue = map['cloudHsmClusterId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionState: (() { final guardedValue = map['connectionState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customKeyStoreId: (() { final guardedValue = map['customKeyStoreId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customKeyStoreName: (() { final guardedValue = map['customKeyStoreName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      trustAnchorCertificate: (() { final guardedValue = map['trustAnchorCertificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudHsmClusterId: pulumi.decodeOptional(
+        map['cloudHsmClusterId'],
+        pulumi.decodeString,
+      ),
+      connectionState: pulumi.decodeOptional(
+        map['connectionState'],
+        pulumi.decodeString,
+      ),
+      creationDate: pulumi.decodeOptional(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      customKeyStoreId: pulumi.decodeOptional(
+        map['customKeyStoreId'],
+        pulumi.decodeString,
+      ),
+      customKeyStoreName: pulumi.decodeOptional(
+        map['customKeyStoreName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      trustAnchorCertificate: pulumi.decodeOptional(
+        map['trustAnchorCertificate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

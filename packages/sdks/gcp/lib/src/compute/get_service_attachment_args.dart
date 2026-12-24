@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_service_attachment_get_service_attachment_args_doc}
-class GetServiceAttachmentArgs {
+class const GetServiceAttachmentArgs({
   /// The name of the service attachment to retrieve.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the service attachment resides.
   /// If it is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetServiceAttachmentArgs].
-  /// [name] The name of the service attachment to retrieve.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] The region in which the service attachment resides.
-  const GetServiceAttachmentArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,11 +26,11 @@ class GetServiceAttachmentArgs {
     };
   }
 
-  factory GetServiceAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceAttachmentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,39 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_folders_folder.dart';
 
 /// Result data returned by getFolders.
-class GetFoldersResult {
+class const GetFoldersResult({
   /// A list of folders matching the provided filter. Structure is defined below.
-  final List<GetFoldersFolder>? folders;
+  final List<GetFoldersFolder>? folders,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? parentId;
-
-  /// Creates a new [GetFoldersResult].
-  /// [folders] A list of folders matching the provided filter. Structure is defined below.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [parentId] Optional.
-  const GetFoldersResult({
-    this.folders,
-    this.id,
-    this.parentId,
-  });
-
+  final String? id,
+  final String? parentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'folders': ?(() { final guardedValue = folders; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetFoldersFolder, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'folders': ?switch (folders) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetFoldersFolder, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
       'parentId': ?parentId,
     };
   }
 
-  factory GetFoldersResult.fromMap(Map<String, dynamic> map) {
-    return GetFoldersResult(
-      folders: (() { final guardedValue = map['folders']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetFoldersFolder>(guardedValue, (value) => GetFoldersFolder.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parentId: (() { final guardedValue = map['parentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      folders: pulumi.decodeOptional(
+        map['folders'],
+        (value) => pulumi.decodeObjectList(value, GetFoldersFolder.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      parentId: pulumi.decodeOptional(map['parentId'], pulumi.decodeString),
     );
   }
 }

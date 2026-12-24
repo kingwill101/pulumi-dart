@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure OpenAI blocklist config.
-class RaiBlocklistConfigResponse {
+class const RaiBlocklistConfigResponse({
   /// If blocking would occur.
-  final pulumi.Input<bool?>? blocking;
+  final pulumi.Input<bool?>? blocking,
+
   /// Name of ContentFilter.
-  final pulumi.Input<String?>? blocklistName;
-
-  /// Creates a new [RaiBlocklistConfigResponse].
-  /// [blocking] If blocking would occur.
-  /// [blocklistName] Name of ContentFilter.
-  const RaiBlocklistConfigResponse({
-    this.blocking,
-    this.blocklistName,
-  });
-
+  final pulumi.Input<String?>? blocklistName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blocking': ?blocking,
@@ -24,10 +17,13 @@ class RaiBlocklistConfigResponse {
     };
   }
 
-  factory RaiBlocklistConfigResponse.fromMap(Map<String, dynamic> map) {
-    return RaiBlocklistConfigResponse(
-      blocking: (() { final guardedValue = map['blocking']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      blocklistName: (() { final guardedValue = map['blocklistName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blocking: pulumi.decodeOptionalInput(map['blocking'], pulumi.decodeBool),
+      blocklistName: pulumi.decodeOptionalInput(
+        map['blocklistName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

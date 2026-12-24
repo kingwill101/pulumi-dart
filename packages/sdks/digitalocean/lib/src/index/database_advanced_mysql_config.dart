@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_advanced_mysql_config_args.dart';
 import 'database_advanced_mysql_config_state.dart';
 
@@ -383,6 +384,7 @@ import 'database_advanced_mysql_config_state.dart';
 class DatabaseAdvancedMysqlConfig extends pulumi.CustomResource {
   /// The ID of the target MySQL Advanced Edition cluster.
   late final pulumi.Output<String> clusterId;
+
   /// A map of MySQL system variable names to their string values. Only parameters included in this map are managed by Terraform.
   late final pulumi.Output<Map<String, String>?> mysqlParameters;
 
@@ -395,13 +397,19 @@ class DatabaseAdvancedMysqlConfig extends pulumi.CustomResource {
     DatabaseAdvancedMysqlConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseAdvancedMysqlConfig:DatabaseAdvancedMysqlConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/databaseAdvancedMysqlConfig:DatabaseAdvancedMysqlConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    mysqlParameters = registerOutput<Map<String, String>?>('mysqlParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    mysqlParameters = registerOutput<Map<String, String>?>(
+      'mysqlParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DatabaseAdvancedMysqlConfig] resource's state with the given [name] and [id].
@@ -423,13 +431,19 @@ class DatabaseAdvancedMysqlConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseAdvancedMysqlConfig:DatabaseAdvancedMysqlConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseAdvancedMysqlConfig:DatabaseAdvancedMysqlConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    mysqlParameters = registerOutput<Map<String, String>?>('mysqlParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    mysqlParameters = registerOutput<Map<String, String>?>(
+      'mysqlParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DatabaseAdvancedMysqlConfig] resource.
@@ -442,6 +456,12 @@ class DatabaseAdvancedMysqlConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    mysqlParameters = registerOutput<Map<String, String>?>('mysqlParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    mysqlParameters = registerOutput<Map<String, String>?>(
+      'mysqlParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

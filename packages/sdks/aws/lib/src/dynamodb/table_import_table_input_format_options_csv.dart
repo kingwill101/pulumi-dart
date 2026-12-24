@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableImportTableInputFormatOptionsCsv {
+class const TableImportTableInputFormatOptionsCsv({
   /// The delimiter used for separating items in the CSV file being imported.
-  final pulumi.Input<String?>? delimiter;
+  final pulumi.Input<String?>? delimiter,
+
   /// List of the headers used to specify a common header for all source CSV files being imported.
-  final pulumi.Input<List<String>?>? headerLists;
-
-  /// Creates a new [TableImportTableInputFormatOptionsCsv].
-  /// [delimiter] The delimiter used for separating items in the CSV file being imported.
-  /// [headerLists] List of the headers used to specify a common header for all source CSV files being imported.
-  const TableImportTableInputFormatOptionsCsv({
-    this.delimiter,
-    this.headerLists,
-  });
-
+  final pulumi.Input<List<String>?>? headerLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'delimiter': ?delimiter,
@@ -23,10 +16,16 @@ class TableImportTableInputFormatOptionsCsv {
     };
   }
 
-  factory TableImportTableInputFormatOptionsCsv.fromMap(Map<String, dynamic> map) {
-    return TableImportTableInputFormatOptionsCsv(
-      delimiter: (() { final guardedValue = map['delimiter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerLists: (() { final guardedValue = map['headerLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      delimiter: pulumi.decodeOptionalInput(
+        map['delimiter'],
+        pulumi.decodeString,
+      ),
+      headerLists: pulumi.decodeOptionalInput(
+        map['headerLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

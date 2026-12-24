@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database Identity properties.
-class DatabaseIdentity {
+class const DatabaseIdentity({
   /// Client Id of the database identity.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Principal Id of the database identity.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// Resource Id of the database identity.
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [DatabaseIdentity].
-  /// [clientId] Client Id of the database identity.
-  /// [principalId] Principal Id of the database identity.
-  /// [resourceId] Resource Id of the database identity.
-  const DatabaseIdentity({
-    this.clientId,
-    this.principalId,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -29,11 +21,20 @@ class DatabaseIdentity {
     };
   }
 
-  factory DatabaseIdentity.fromMap(Map<String, dynamic> map) {
-    return DatabaseIdentity(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

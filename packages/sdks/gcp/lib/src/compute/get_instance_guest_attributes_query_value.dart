@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceGuestAttributesQueryValue {
+class const GetInstanceGuestAttributesQueryValue({
   /// Key of the guest_attribute.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Namespace of the guest_attribute.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// Value of the guest_attribute.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetInstanceGuestAttributesQueryValue].
-  /// [key] Key of the guest_attribute.
-  /// [namespace] Namespace of the guest_attribute.
-  /// [value] Value of the guest_attribute.
-  const GetInstanceGuestAttributesQueryValue({
-    required this.key,
-    required this.namespace,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -28,11 +20,11 @@ class GetInstanceGuestAttributesQueryValue {
     };
   }
 
-  factory GetInstanceGuestAttributesQueryValue.fromMap(Map<String, dynamic> map) {
-    return GetInstanceGuestAttributesQueryValue(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

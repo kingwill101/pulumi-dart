@@ -1,57 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_alias_routing_configuration.dart';
 import 'agent_agent_alias_timeouts.dart';
 
 /// Input properties used for looking up and filtering AgentAgentAlias resources.
-class AgentAgentAliasState {
+class const AgentAgentAliasState({
   /// ARN of the alias.
-  final pulumi.Input<String?>? agentAliasArn;
+  final pulumi.Input<String?>? agentAliasArn,
+
   /// Unique identifier of the alias.
-  final pulumi.Input<String?>? agentAliasId;
+  final pulumi.Input<String?>? agentAliasId,
+
   /// Name of the alias.
-  final pulumi.Input<String?>? agentAliasName;
+  final pulumi.Input<String?>? agentAliasName,
+
   /// Identifier of the agent to create an alias for.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? agentId;
+  final pulumi.Input<String?>? agentId,
+
   /// Description of the alias.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Details about the routing configuration of the alias. See `routingConfiguration` Block for details.
-  final pulumi.Input<List<AgentAgentAliasRoutingConfiguration>?>? routingConfigurations;
+  final pulumi.Input<List<AgentAgentAliasRoutingConfiguration>?>?
+  routingConfigurations,
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<AgentAgentAliasTimeouts?>? timeouts;
-
-  /// Creates a new [AgentAgentAliasState].
-  /// [agentAliasArn] ARN of the alias.
-  /// [agentAliasId] Unique identifier of the alias.
-  /// [agentAliasName] Name of the alias.
-  /// [agentId] Identifier of the agent to create an alias for.
-  /// [description] Description of the alias.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routingConfigurations] Details about the routing configuration of the alias. See `routingConfiguration` Block for details.
-  /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  const AgentAgentAliasState({
-    this.agentAliasArn,
-    this.agentAliasId,
-    this.agentAliasName,
-    this.agentId,
-    this.description,
-    this.region,
-    this.routingConfigurations,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<AgentAgentAliasTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentAliasArn': ?agentAliasArn,
@@ -60,25 +46,67 @@ class AgentAgentAliasState {
       'agentId': ?agentId,
       'description': ?description,
       'region': ?region,
-      'routingConfigurations': ?pulumi.Input.mapOptionalInputValue<List<AgentAgentAliasRoutingConfiguration>, List<Map<String, dynamic>>>(routingConfigurations, (value) => pulumi.Input.encodeList<AgentAgentAliasRoutingConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'routingConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AgentAgentAliasRoutingConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            routingConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AgentAgentAliasRoutingConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<AgentAgentAliasTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            AgentAgentAliasTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory AgentAgentAliasState.fromMap(Map<String, dynamic> map) {
-    return AgentAgentAliasState(
-      agentAliasArn: (() { final guardedValue = map['agentAliasArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentAliasId: (() { final guardedValue = map['agentAliasId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentAliasName: (() { final guardedValue = map['agentAliasName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentId: (() { final guardedValue = map['agentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingConfigurations: (() { final guardedValue = map['routingConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AgentAgentAliasRoutingConfiguration>(guardedValue, (value) => AgentAgentAliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AgentAgentAliasTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentAliasArn: pulumi.decodeOptionalInput(
+        map['agentAliasArn'],
+        pulumi.decodeString,
+      ),
+      agentAliasId: pulumi.decodeOptionalInput(
+        map['agentAliasId'],
+        pulumi.decodeString,
+      ),
+      agentAliasName: pulumi.decodeOptionalInput(
+        map['agentAliasName'],
+        pulumi.decodeString,
+      ),
+      agentId: pulumi.decodeOptionalInput(map['agentId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routingConfigurations: pulumi.decodeOptionalInput(
+        map['routingConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentAgentAliasRoutingConfiguration.fromMap,
+        ),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        AgentAgentAliasTimeouts.fromMap,
+      ),
     );
   }
 }

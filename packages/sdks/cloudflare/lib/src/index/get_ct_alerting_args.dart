@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCtAlerting.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_ct_alerting_get_ct_alerting_args_doc}
-class GetCtAlertingArgs {
+class const GetCtAlertingArgs({
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetCtAlertingArgs].
-  /// [zoneId] Identifier.
-  const GetCtAlertingArgs({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetCtAlertingArgs.fromMap(Map<String, dynamic> map) {
-    return GetCtAlertingArgs(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings of suggestion trigger.
-class GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings {
+class const GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings({
   /// Do not trigger if last utterance is small talk.
-  final pulumi.Input<bool?>? noSmalltalk;
+  final pulumi.Input<bool?>? noSmalltalk,
+
   /// Only trigger suggestion if participant role of last utterance is END_USER.
-  final pulumi.Input<bool?>? onlyEndUser;
-
-  /// Creates a new [GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings].
-  /// [noSmalltalk] Do not trigger if last utterance is small talk.
-  /// [onlyEndUser] Only trigger suggestion if participant role of last utterance is END_USER.
-  const GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings({
-    this.noSmalltalk,
-    this.onlyEndUser,
-  });
-
+  final pulumi.Input<bool?>? onlyEndUser,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'noSmalltalk': ?noSmalltalk,
@@ -24,10 +17,16 @@ class GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings 
     };
   }
 
-  factory GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings(
-      noSmalltalk: (() { final guardedValue = map['noSmalltalk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      onlyEndUser: (() { final guardedValue = map['onlyEndUser']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      noSmalltalk: pulumi.decodeOptionalInput(
+        map['noSmalltalk'],
+        pulumi.decodeBool,
+      ),
+      onlyEndUser: pulumi.decodeOptionalInput(
+        map['onlyEndUser'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

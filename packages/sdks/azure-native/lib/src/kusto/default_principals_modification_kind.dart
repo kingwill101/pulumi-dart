@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The default principals modification kind
-enum DefaultPrincipalsModificationKind implements pulumi.PulumiEnum<String> {
+enum DefaultPrincipalsModificationKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnion("Union"),
   valueReplace("Replace"),
   valueNone("None");
 
-  const DefaultPrincipalsModificationKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DefaultPrincipalsModificationKind fromValue(String value) {
-    for (final item in DefaultPrincipalsModificationKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DefaultPrincipalsModificationKind value: $value');
-  }
+  static DefaultPrincipalsModificationKind fromValue(String value) =>
+      switch (value) {
+        "Union" => .valueUnion,
+        "Replace" => .valueReplace,
+        "None" => .valueNone,
+        _ => throw ArgumentError(
+          'Unknown DefaultPrincipalsModificationKind value: $value',
+        ),
+      };
 }

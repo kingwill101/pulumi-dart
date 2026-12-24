@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ApiTagDescription resources.
-class ApiTagDescriptionState {
+class const ApiTagDescriptionState({
   /// The The ID of the API Management API Tag. Changing this forces a new API Management API Tag Description to be created.
-  final pulumi.Input<String?>? apiTagId;
+  final pulumi.Input<String?>? apiTagId,
+
   /// The description of the Tag.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The description of the external documentation resources describing the tag.
-  final pulumi.Input<String?>? externalDocumentationDescription;
+  final pulumi.Input<String?>? externalDocumentationDescription,
+
   /// The URL of external documentation resources describing the tag.
-  final pulumi.Input<String?>? externalDocumentationUrl;
-
-  /// Creates a new [ApiTagDescriptionState].
-  /// [apiTagId] The The ID of the API Management API Tag. Changing this forces a new API Management API Tag Description to be created.
-  /// [description] The description of the Tag.
-  /// [externalDocumentationDescription] The description of the external documentation resources describing the tag.
-  /// [externalDocumentationUrl] The URL of external documentation resources describing the tag.
-  const ApiTagDescriptionState({
-    this.apiTagId,
-    this.description,
-    this.externalDocumentationDescription,
-    this.externalDocumentationUrl,
-  });
-
+  final pulumi.Input<String?>? externalDocumentationUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiTagId': ?apiTagId,
@@ -34,12 +25,24 @@ class ApiTagDescriptionState {
     };
   }
 
-  factory ApiTagDescriptionState.fromMap(Map<String, dynamic> map) {
-    return ApiTagDescriptionState(
-      apiTagId: (() { final guardedValue = map['apiTagId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalDocumentationDescription: (() { final guardedValue = map['externalDocumentationDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalDocumentationUrl: (() { final guardedValue = map['externalDocumentationUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiTagId: pulumi.decodeOptionalInput(
+        map['apiTagId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      externalDocumentationDescription: pulumi.decodeOptionalInput(
+        map['externalDocumentationDescription'],
+        pulumi.decodeString,
+      ),
+      externalDocumentationUrl: pulumi.decodeOptionalInput(
+        map['externalDocumentationUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

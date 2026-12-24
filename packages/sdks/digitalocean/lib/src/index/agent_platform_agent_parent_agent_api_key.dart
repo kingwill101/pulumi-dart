@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPlatformAgentParentAgentApiKey {
+class const AgentPlatformAgentParentAgentApiKey({
   /// API Key value
-  final pulumi.Input<String?>? apiKey;
-
-  /// Creates a new [AgentPlatformAgentParentAgentApiKey].
-  /// [apiKey] API Key value
-  const AgentPlatformAgentParentAgentApiKey({
-    this.apiKey,
-  });
-
+  final pulumi.Input<String?>? apiKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiKey': ?apiKey,
-    };
+    return <String, dynamic>{'apiKey': ?apiKey};
   }
 
-  factory AgentPlatformAgentParentAgentApiKey.fromMap(Map<String, dynamic> map) {
-    return AgentPlatformAgentParentAgentApiKey(
-      apiKey: (() { final guardedValue = map['apiKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeOptionalInput(map['apiKey'], pulumi.decodeString),
     );
   }
 }

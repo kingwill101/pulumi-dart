@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Gate.
 /// {@endtemplate}
 /// {@macro pulumi_api_gate_args_doc}
-class GateArgs {
+class const GateArgs({
   /// Whether the change gate is enabled
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The change gate identifier
-  final pulumi.Input<String?>? gateID;
+  final pulumi.Input<String?>? gateID,
+
   /// Name of the change gate
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
+  required final pulumi.Input<String> orgName,
+
   /// Rule configuration for the gate
-  final pulumi.Input<dynamic> rule;
+  required final pulumi.Input<dynamic> rule,
+
   /// Target configuration for the gate
-  final pulumi.Input<dynamic> target;
-
-  /// Creates a new [GateArgs].
-  /// [enabled] Whether the change gate is enabled
-  /// [gateID] The change gate identifier
-  /// [name] Name of the change gate
-  /// [orgName] The organization name
-  /// [rule] Rule configuration for the gate
-  /// [target] Target configuration for the gate
-  const GateArgs({
-    required this.enabled,
-    this.gateID,
-    required this.name,
-    required this.orgName,
-    required this.rule,
-    required this.target,
-  });
-
+  required final pulumi.Input<dynamic> target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -47,14 +36,14 @@ class GateArgs {
     };
   }
 
-  factory GateArgs.fromMap(Map<String, dynamic> map) {
-    return GateArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      gateID: (() { final guardedValue = map['gateID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
-      rule: pulumi.Input.fromValue(map['rule']),
-      target: pulumi.Input.fromValue(map['target']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      gateID: pulumi.decodeOptionalInput(map['gateID'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
+      rule: pulumi.decodeInput(map['rule'], (value) => value),
+      target: pulumi.decodeInput(map['target'], (value) => value),
     );
   }
 }

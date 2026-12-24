@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_authorization_response.dart';
 import 'express_route_circuit_peering_response.dart';
 import 'express_route_circuit_service_provider_properties_response.dart';
@@ -8,118 +9,96 @@ import 'express_route_circuit_sku_response.dart';
 import 'sub_resource_response.dart';
 
 /// Result data returned by getExpressRouteCircuit.
-class GetExpressRouteCircuitResult {
+class const GetExpressRouteCircuitResult({
   /// Allow classic operations.
-  final bool? allowClassicOperations;
+  final bool? allowClassicOperations,
+
   /// The authorizationKey.
-  final String? authorizationKey;
+  final String? authorizationKey,
+
   /// The authorization status of the Circuit.
-  final String? authorizationStatus;
+  final String? authorizationStatus,
+
   /// The list of authorizations.
-  final List<ExpressRouteCircuitAuthorizationResponse>? authorizations;
+  final List<ExpressRouteCircuitAuthorizationResponse>? authorizations,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The bandwidth of the circuit when the circuit is provisioned on an ExpressRoutePort resource.
-  final double? bandwidthInGbps;
+  final double? bandwidthInGbps,
+
   /// The CircuitProvisioningState state of the resource.
-  final String? circuitProvisioningState;
+  final String? circuitProvisioningState,
+
   /// Flag denoting rate-limiting status of the ExpressRoute direct-port circuit.
-  final bool? enableDirectPortRateLimit;
+  final bool? enableDirectPortRateLimit,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// The reference to the ExpressRoutePort resource when the circuit is provisioned on an ExpressRoutePort resource.
-  final SubResourceResponse? expressRoutePort;
+  final SubResourceResponse? expressRoutePort,
+
   /// The GatewayManager Etag.
-  final String? gatewayManagerEtag;
+  final String? gatewayManagerEtag,
+
   /// Flag denoting global reach status.
-  final bool? globalReachEnabled;
+  final bool? globalReachEnabled,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The list of peerings.
-  final List<ExpressRouteCircuitPeeringResponse>? peerings;
+  final List<ExpressRouteCircuitPeeringResponse>? peerings,
+
   /// The provisioning state of the express route circuit resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The ServiceKey.
-  final String? serviceKey;
+  final String? serviceKey,
+
   /// The ServiceProviderNotes.
-  final String? serviceProviderNotes;
+  final String? serviceProviderNotes,
+
   /// The ServiceProviderProperties.
-  final ExpressRouteCircuitServiceProviderPropertiesResponse? serviceProviderProperties;
+  final ExpressRouteCircuitServiceProviderPropertiesResponse?
+  serviceProviderProperties,
+
   /// The ServiceProviderProvisioningState state of the resource.
-  final String? serviceProviderProvisioningState;
+  final String? serviceProviderProvisioningState,
+
   /// The SKU.
-  final ExpressRouteCircuitSkuResponse? sku;
+  final ExpressRouteCircuitSkuResponse? sku,
+
   /// The identifier of the circuit traffic. Outer tag for QinQ encapsulation.
-  final int? stag;
+  final int? stag,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetExpressRouteCircuitResult].
-  /// [allowClassicOperations] Allow classic operations.
-  /// [authorizationKey] The authorizationKey.
-  /// [authorizationStatus] The authorization status of the Circuit.
-  /// [authorizations] The list of authorizations.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [bandwidthInGbps] The bandwidth of the circuit when the circuit is provisioned on an ExpressRoutePort resource.
-  /// [circuitProvisioningState] The CircuitProvisioningState state of the resource.
-  /// [enableDirectPortRateLimit] Flag denoting rate-limiting status of the ExpressRoute direct-port circuit.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [expressRoutePort] The reference to the ExpressRoutePort resource when the circuit is provisioned on an ExpressRoutePort resource.
-  /// [gatewayManagerEtag] The GatewayManager Etag.
-  /// [globalReachEnabled] Flag denoting global reach status.
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [peerings] The list of peerings.
-  /// [provisioningState] The provisioning state of the express route circuit resource.
-  /// [serviceKey] The ServiceKey.
-  /// [serviceProviderNotes] The ServiceProviderNotes.
-  /// [serviceProviderProperties] The ServiceProviderProperties.
-  /// [serviceProviderProvisioningState] The ServiceProviderProvisioningState state of the resource.
-  /// [sku] The SKU.
-  /// [stag] The identifier of the circuit traffic. Outer tag for QinQ encapsulation.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetExpressRouteCircuitResult({
-    this.allowClassicOperations,
-    this.authorizationKey,
-    this.authorizationStatus,
-    this.authorizations,
-    this.azureApiVersion,
-    this.bandwidthInGbps,
-    this.circuitProvisioningState,
-    this.enableDirectPortRateLimit,
-    this.etag,
-    this.expressRoutePort,
-    this.gatewayManagerEtag,
-    this.globalReachEnabled,
-    this.id,
-    this.location,
-    this.name,
-    this.peerings,
-    this.provisioningState,
-    this.serviceKey,
-    this.serviceProviderNotes,
-    this.serviceProviderProperties,
-    this.serviceProviderProvisioningState,
-    this.sku,
-    this.stag,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowClassicOperations': ?allowClassicOperations,
       'authorizationKey': ?authorizationKey,
       'authorizationStatus': ?authorizationStatus,
-      'authorizations': ?(() { final guardedValue = authorizations; if (guardedValue == null) return null; return pulumi.Input.encodeList<ExpressRouteCircuitAuthorizationResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'authorizations': ?switch (authorizations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ExpressRouteCircuitAuthorizationResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'azureApiVersion': ?azureApiVersion,
       'bandwidthInGbps': ?bandwidthInGbps,
       'circuitProvisioningState': ?circuitProvisioningState,
@@ -131,7 +110,14 @@ class GetExpressRouteCircuitResult {
       'id': ?id,
       'location': ?location,
       'name': ?name,
-      'peerings': ?(() { final guardedValue = peerings; if (guardedValue == null) return null; return pulumi.Input.encodeList<ExpressRouteCircuitPeeringResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'peerings': ?switch (peerings) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ExpressRouteCircuitPeeringResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'serviceKey': ?serviceKey,
       'serviceProviderNotes': ?serviceProviderNotes,
@@ -144,33 +130,93 @@ class GetExpressRouteCircuitResult {
     };
   }
 
-  factory GetExpressRouteCircuitResult.fromMap(Map<String, dynamic> map) {
-    return GetExpressRouteCircuitResult(
-      allowClassicOperations: (() { final guardedValue = map['allowClassicOperations']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      authorizationKey: (() { final guardedValue = map['authorizationKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authorizationStatus: (() { final guardedValue = map['authorizationStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authorizations: (() { final guardedValue = map['authorizations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitAuthorizationResponse>(guardedValue, (value) => ExpressRouteCircuitAuthorizationResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bandwidthInGbps: (() { final guardedValue = map['bandwidthInGbps']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      circuitProvisioningState: (() { final guardedValue = map['circuitProvisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enableDirectPortRateLimit: (() { final guardedValue = map['enableDirectPortRateLimit']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expressRoutePort: (() { final guardedValue = map['expressRoutePort']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      gatewayManagerEtag: (() { final guardedValue = map['gatewayManagerEtag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      globalReachEnabled: (() { final guardedValue = map['globalReachEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peerings: (() { final guardedValue = map['peerings']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitPeeringResponse>(guardedValue, (value) => ExpressRouteCircuitPeeringResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceKey: (() { final guardedValue = map['serviceKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceProviderNotes: (() { final guardedValue = map['serviceProviderNotes']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceProviderProperties: (() { final guardedValue = map['serviceProviderProperties']; if (guardedValue == null) return null; return ExpressRouteCircuitServiceProviderPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      serviceProviderProvisioningState: (() { final guardedValue = map['serviceProviderProvisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return ExpressRouteCircuitSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      stag: (() { final guardedValue = map['stag']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowClassicOperations: pulumi.decodeOptional(
+        map['allowClassicOperations'],
+        pulumi.decodeBool,
+      ),
+      authorizationKey: pulumi.decodeOptional(
+        map['authorizationKey'],
+        pulumi.decodeString,
+      ),
+      authorizationStatus: pulumi.decodeOptional(
+        map['authorizationStatus'],
+        pulumi.decodeString,
+      ),
+      authorizations: pulumi.decodeOptional(
+        map['authorizations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitAuthorizationResponse.fromMap,
+        ),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      bandwidthInGbps: pulumi.decodeOptional(
+        map['bandwidthInGbps'],
+        pulumi.decodeNumber,
+      ),
+      circuitProvisioningState: pulumi.decodeOptional(
+        map['circuitProvisioningState'],
+        pulumi.decodeString,
+      ),
+      enableDirectPortRateLimit: pulumi.decodeOptional(
+        map['enableDirectPortRateLimit'],
+        pulumi.decodeBool,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      expressRoutePort: pulumi.decodeNullableObject(
+        map['expressRoutePort'],
+        SubResourceResponse.fromMap,
+      ),
+      gatewayManagerEtag: pulumi.decodeOptional(
+        map['gatewayManagerEtag'],
+        pulumi.decodeString,
+      ),
+      globalReachEnabled: pulumi.decodeOptional(
+        map['globalReachEnabled'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      peerings: pulumi.decodeOptional(
+        map['peerings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitPeeringResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      serviceKey: pulumi.decodeOptional(map['serviceKey'], pulumi.decodeString),
+      serviceProviderNotes: pulumi.decodeOptional(
+        map['serviceProviderNotes'],
+        pulumi.decodeString,
+      ),
+      serviceProviderProperties: pulumi.decodeNullableObject(
+        map['serviceProviderProperties'],
+        ExpressRouteCircuitServiceProviderPropertiesResponse.fromMap,
+      ),
+      serviceProviderProvisioningState: pulumi.decodeOptional(
+        map['serviceProviderProvisioningState'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(
+        map['sku'],
+        ExpressRouteCircuitSkuResponse.fromMap,
+      ),
+      stag: pulumi.decodeOptional(map['stag'], pulumi.decodeInt),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

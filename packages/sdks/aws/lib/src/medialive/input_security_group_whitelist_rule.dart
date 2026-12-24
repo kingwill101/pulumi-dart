@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InputSecurityGroupWhitelistRule {
+class const InputSecurityGroupWhitelistRule({
   /// IPv4 CIDR that's whitelisted.
-  final pulumi.Input<String> cidr;
-
-  /// Creates a new [InputSecurityGroupWhitelistRule].
-  /// [cidr] IPv4 CIDR that's whitelisted.
-  const InputSecurityGroupWhitelistRule({
-    required this.cidr,
-  });
-
+  required final pulumi.Input<String> cidr,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidr': cidr,
-    };
+    return <String, dynamic>{'cidr': cidr};
   }
 
-  factory InputSecurityGroupWhitelistRule.fromMap(Map<String, dynamic> map) {
-    return InputSecurityGroupWhitelistRule(
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString));
   }
 }

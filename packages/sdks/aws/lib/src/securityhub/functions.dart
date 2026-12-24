@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_enabled_standards_args.dart';
 import 'get_enabled_standards_result.dart';
 import 'get_security_controls_args.dart';
@@ -118,11 +119,13 @@ pulumi.Output<GetEnabledStandardsResult> getEnabledStandardsOutput(
   GetEnabledStandardsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:securityhub/getEnabledStandards:getEnabledStandards',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnabledStandardsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:securityhub/getEnabledStandards:getEnabledStandards',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnabledStandardsResult.fromMap);
 }
 
 /// Lists security controls.
@@ -323,11 +326,13 @@ pulumi.Output<GetSecurityControlsResult> getSecurityControlsOutput(
   GetSecurityControlsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:securityhub/getSecurityControls:getSecurityControls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityControlsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:securityhub/getSecurityControls:getSecurityControls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityControlsResult.fromMap);
 }
 
 /// Data source for managing an AWS Security Hub Standards Control Associations.
@@ -471,13 +476,16 @@ Future<GetStandardsControlAssociationsResult> getStandardsControlAssociations(
   return GetStandardsControlAssociationsResult.fromMap(result);
 }
 
-pulumi.Output<GetStandardsControlAssociationsResult> getStandardsControlAssociationsOutput(
+pulumi.Output<GetStandardsControlAssociationsResult>
+getStandardsControlAssociationsOutput(
   GetStandardsControlAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:securityhub/getStandardsControlAssociations:getStandardsControlAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStandardsControlAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:securityhub/getStandardsControlAssociations:getStandardsControlAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStandardsControlAssociationsResult.fromMap);
 }

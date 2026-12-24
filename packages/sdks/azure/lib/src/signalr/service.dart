@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_cor.dart';
 import 'service_identity.dart';
@@ -354,59 +355,84 @@ import 'service_upstream_endpoint.dart';
 class Service extends pulumi.CustomResource {
   /// Whether to enable AAD auth? Defaults to `true`.
   late final pulumi.Output<bool?> aadAuthEnabled;
+
   /// Specifies if Connectivity Logs are enabled or not. Defaults to `false`.
   late final pulumi.Output<bool?> connectivityLogsEnabled;
+
   /// A `cors` block as documented below.
   late final pulumi.Output<List<ServiceCor>> cors;
+
   /// The FQDN of the SignalR service.
   late final pulumi.Output<String> hostname;
+
   /// Specifies if Http Request Logs are enabled or not. Defaults to `false`.
   late final pulumi.Output<bool?> httpRequestLogsEnabled;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<ServiceIdentity?> identity;
+
   /// The publicly accessible IP of the SignalR service.
   late final pulumi.Output<String> ipAddress;
+
   /// A `liveTrace` block as defined below.
   late final pulumi.Output<ServiceLiveTrace?> liveTrace;
   late final pulumi.Output<bool?> liveTraceEnabled;
+
   /// Whether to enable local auth? Defaults to `true`.
   late final pulumi.Output<bool?> localAuthEnabled;
+
   /// Specifies the supported Azure location where the SignalR service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies if Messaging Logs are enabled or not. Defaults to `false`.
   late final pulumi.Output<bool?> messagingLogsEnabled;
+
   /// The name of the SignalR service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The primary access key for the SignalR service.
   late final pulumi.Output<String> primaryAccessKey;
+
   /// The primary connection string for the SignalR service.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// Whether to enable public network access? Defaults to `true`.
   ///
   /// &gt; **Note:** `publicNetworkAccessEnabled` cannot be set to `false` in `Free` sku tier.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The publicly accessible port of the SignalR service which is designed for browser/client use.
   late final pulumi.Output<int> publicPort;
+
   /// The name of the resource group in which to create the SignalR service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The secondary access key for the SignalR service.
   late final pulumi.Output<String> secondaryAccessKey;
+
   /// The secondary connection string for the SignalR service.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The publicly accessible port of the SignalR service which is designed for customer server side use.
   late final pulumi.Output<int> serverPort;
+
   /// Specifies the client connection timeout. Defaults to `30`.
   late final pulumi.Output<int?> serverlessConnectionTimeoutInSeconds;
+
   /// Specifies the service mode. Possible values are `Classic`, `Default` and `Serverless`. Defaults to `Default`.
   late final pulumi.Output<String?> serviceMode;
+
   /// A `sku` block as documented below.
   late final pulumi.Output<ServiceSku> sku;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Whether to request client certificate during TLS handshake? Defaults to `false`.
   ///
   /// &gt; **Note:** `tlsClientCertEnabled` cannot be set to `true` in `Free` sku tier.
   late final pulumi.Output<bool?> tlsClientCertEnabled;
+
   /// An `upstreamEndpoint` block as documented below. Using this block requires the SignalR service to be Serverless. When creating multiple blocks they will be processed in the order they are defined in.
   late final pulumi.Output<List<ServiceUpstreamEndpoint>?> upstreamEndpoints;
 
@@ -419,39 +445,90 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:signalr/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryAccessKey', 'primaryConnectionString', 'secondaryAccessKey', 'secondaryConnectionString'],
-        ) {
+         'azure:signalr/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryAccessKey',
+           'primaryConnectionString',
+           'secondaryAccessKey',
+           'secondaryConnectionString',
+         ],
+       ) {
     aadAuthEnabled = registerOutput<bool?>('aadAuthEnabled');
     connectivityLogsEnabled = registerOutput<bool?>('connectivityLogsEnabled');
-    cors = registerOutput<List<ServiceCor>>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCor>(guardedValue, (value) => ServiceCor.fromMap((value as Map).cast<String, dynamic>())); });
+    cors = registerOutput<List<ServiceCor>>(
+      'cors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCor.fromMap),
+      ),
+    );
     hostname = registerOutput<String>('hostname');
     httpRequestLogsEnabled = registerOutput<bool?>('httpRequestLogsEnabled');
-    identity = registerOutput<ServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceIdentity.fromMap),
+    );
     ipAddress = registerOutput<String>('ipAddress');
-    liveTrace = registerOutput<ServiceLiveTrace?>('liveTrace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceLiveTrace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    liveTrace = registerOutput<ServiceLiveTrace?>(
+      'liveTrace',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceLiveTrace.fromMap),
+    );
     liveTraceEnabled = registerOutput<bool?>('liveTraceEnabled');
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     messagingLogsEnabled = registerOutput<bool?>('messagingLogsEnabled');
     this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     publicPort = registerOutput<int>('publicPort');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     serverPort = registerOutput<int>('serverPort');
-    serverlessConnectionTimeoutInSeconds = registerOutput<int?>('serverlessConnectionTimeoutInSeconds');
+    serverlessConnectionTimeoutInSeconds = registerOutput<int?>(
+      'serverlessConnectionTimeoutInSeconds',
+    );
     serviceMode = registerOutput<String?>('serviceMode');
-    sku = registerOutput<ServiceSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ServiceSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ServiceSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tlsClientCertEnabled = registerOutput<bool?>('tlsClientCertEnabled');
-    upstreamEndpoints = registerOutput<List<ServiceUpstreamEndpoint>?>('upstreamEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceUpstreamEndpoint>(guardedValue, (value) => ServiceUpstreamEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    upstreamEndpoints = registerOutput<List<ServiceUpstreamEndpoint>?>(
+      'upstreamEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceUpstreamEndpoint.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Service] resource's state with the given [name] and [id].
@@ -473,38 +550,84 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:signalr/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:signalr/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aadAuthEnabled = registerOutput<bool?>('aadAuthEnabled');
     connectivityLogsEnabled = registerOutput<bool?>('connectivityLogsEnabled');
-    cors = registerOutput<List<ServiceCor>>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCor>(guardedValue, (value) => ServiceCor.fromMap((value as Map).cast<String, dynamic>())); });
+    cors = registerOutput<List<ServiceCor>>(
+      'cors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCor.fromMap),
+      ),
+    );
     hostname = registerOutput<String>('hostname');
     httpRequestLogsEnabled = registerOutput<bool?>('httpRequestLogsEnabled');
-    identity = registerOutput<ServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceIdentity.fromMap),
+    );
     ipAddress = registerOutput<String>('ipAddress');
-    liveTrace = registerOutput<ServiceLiveTrace?>('liveTrace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceLiveTrace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    liveTrace = registerOutput<ServiceLiveTrace?>(
+      'liveTrace',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceLiveTrace.fromMap),
+    );
     liveTraceEnabled = registerOutput<bool?>('liveTraceEnabled');
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     messagingLogsEnabled = registerOutput<bool?>('messagingLogsEnabled');
     this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     publicPort = registerOutput<int>('publicPort');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     serverPort = registerOutput<int>('serverPort');
-    serverlessConnectionTimeoutInSeconds = registerOutput<int?>('serverlessConnectionTimeoutInSeconds');
+    serverlessConnectionTimeoutInSeconds = registerOutput<int?>(
+      'serverlessConnectionTimeoutInSeconds',
+    );
     serviceMode = registerOutput<String?>('serviceMode');
-    sku = registerOutput<ServiceSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ServiceSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ServiceSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tlsClientCertEnabled = registerOutput<bool?>('tlsClientCertEnabled');
-    upstreamEndpoints = registerOutput<List<ServiceUpstreamEndpoint>?>('upstreamEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceUpstreamEndpoint>(guardedValue, (value) => ServiceUpstreamEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    upstreamEndpoints = registerOutput<List<ServiceUpstreamEndpoint>?>(
+      'upstreamEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceUpstreamEndpoint.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Service] resource.
@@ -514,35 +637,86 @@ class Service extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryAccessKey', 'primaryConnectionString', 'secondaryAccessKey', 'secondaryConnectionString'],
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'primaryConnectionString',
+          'secondaryAccessKey',
+          'secondaryConnectionString',
+        ],
         isResourceReference: true,
       ) {
     aadAuthEnabled = registerOutput<bool?>('aadAuthEnabled');
     connectivityLogsEnabled = registerOutput<bool?>('connectivityLogsEnabled');
-    cors = registerOutput<List<ServiceCor>>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCor>(guardedValue, (value) => ServiceCor.fromMap((value as Map).cast<String, dynamic>())); });
+    cors = registerOutput<List<ServiceCor>>(
+      'cors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCor.fromMap),
+      ),
+    );
     hostname = registerOutput<String>('hostname');
     httpRequestLogsEnabled = registerOutput<bool?>('httpRequestLogsEnabled');
-    identity = registerOutput<ServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceIdentity.fromMap),
+    );
     ipAddress = registerOutput<String>('ipAddress');
-    liveTrace = registerOutput<ServiceLiveTrace?>('liveTrace', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceLiveTrace.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    liveTrace = registerOutput<ServiceLiveTrace?>(
+      'liveTrace',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceLiveTrace.fromMap),
+    );
     liveTraceEnabled = registerOutput<bool?>('liveTraceEnabled');
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     messagingLogsEnabled = registerOutput<bool?>('messagingLogsEnabled');
-    this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    name = registerOutput<String>('name');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     publicPort = registerOutput<int>('publicPort');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     serverPort = registerOutput<int>('serverPort');
-    serverlessConnectionTimeoutInSeconds = registerOutput<int?>('serverlessConnectionTimeoutInSeconds');
+    serverlessConnectionTimeoutInSeconds = registerOutput<int?>(
+      'serverlessConnectionTimeoutInSeconds',
+    );
     serviceMode = registerOutput<String?>('serviceMode');
-    sku = registerOutput<ServiceSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ServiceSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ServiceSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tlsClientCertEnabled = registerOutput<bool?>('tlsClientCertEnabled');
-    upstreamEndpoints = registerOutput<List<ServiceUpstreamEndpoint>?>('upstreamEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceUpstreamEndpoint>(guardedValue, (value) => ServiceUpstreamEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    upstreamEndpoints = registerOutput<List<ServiceUpstreamEndpoint>?>(
+      'upstreamEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceUpstreamEndpoint.fromMap),
+      ),
+    );
   }
 }

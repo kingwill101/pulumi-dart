@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket {
+class const GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket({
   /// The list of cloud storage bucket names to exclude in the DatasetConfig.
   /// Exactly one of the bucketName and bucketPrefixRegex should be specified.
-  final pulumi.Input<String> bucketName;
+  required final pulumi.Input<String> bucketName,
+
   /// The list of regex patterns for bucket names matching the regex.
   /// Regex should follow the syntax specified in google/re2 on GitHub.
   /// Exactly one of the bucketName and bucketPrefixRegex should be specified.
-  final pulumi.Input<String> bucketPrefixRegex;
-
-  /// Creates a new [GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket].
-  /// [bucketName] The list of cloud storage bucket names to exclude in the DatasetConfig.
-  /// [bucketPrefixRegex] The list of regex patterns for bucket names matching the regex.
-  const GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket({
-    required this.bucketName,
-    required this.bucketPrefixRegex,
-  });
-
+  required final pulumi.Input<String> bucketPrefixRegex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': bucketName,
@@ -26,10 +19,13 @@ class GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket {
     };
   }
 
-  factory GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket.fromMap(Map<String, dynamic> map) {
-    return GetInsightsDatasetConfigExcludeCloudStorageBucketCloudStorageBucket(
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      bucketPrefixRegex: pulumi.Input.fromValue(map['bucketPrefixRegex'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      bucketPrefixRegex: pulumi.decodeInput(
+        map['bucketPrefixRegex'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

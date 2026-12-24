@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CryptoKeyPrimary {
+class const CryptoKeyPrimary({
   /// The resource name for the CryptoKey.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// (Output)
   /// The current state of the CryptoKeyVersion.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [CryptoKeyPrimary].
-  /// [name] The resource name for the CryptoKey.
-  /// [state] (Output)
-  const CryptoKeyPrimary({
-    this.name,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'state': ?state,
-    };
+    return <String, dynamic>{'name': ?name, 'state': ?state};
   }
 
-  factory CryptoKeyPrimary.fromMap(Map<String, dynamic> map) {
-    return CryptoKeyPrimary(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

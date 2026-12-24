@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDnsForwardingRuleset.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_get_dns_forwarding_ruleset_args_doc}
-class GetDnsForwardingRulesetArgs {
+class const GetDnsForwardingRulesetArgs({
   /// The name of the DNS forwarding ruleset.
-  final pulumi.Input<String> dnsForwardingRulesetName;
+  required final pulumi.Input<String> dnsForwardingRulesetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDnsForwardingRulesetArgs].
-  /// [dnsForwardingRulesetName] The name of the DNS forwarding ruleset.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDnsForwardingRulesetArgs({
-    required this.dnsForwardingRulesetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsForwardingRulesetName': dnsForwardingRulesetName,
@@ -27,10 +20,16 @@ class GetDnsForwardingRulesetArgs {
     };
   }
 
-  factory GetDnsForwardingRulesetArgs.fromMap(Map<String, dynamic> map) {
-    return GetDnsForwardingRulesetArgs(
-      dnsForwardingRulesetName: pulumi.Input.fromValue(map['dnsForwardingRulesetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsForwardingRulesetName: pulumi.decodeInput(
+        map['dnsForwardingRulesetName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

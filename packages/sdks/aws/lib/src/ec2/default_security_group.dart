@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_security_group_args.dart';
 import 'default_security_group_egress.dart';
 import 'default_security_group_ingress.dart';
@@ -464,24 +465,33 @@ import 'default_security_group_state.dart';
 class DefaultSecurityGroup extends pulumi.CustomResource {
   /// ARN of the security group.
   late final pulumi.Output<String> arn;
+
   /// Description of the security group.
   late final pulumi.Output<String> description;
+
   /// Configuration block. Detailed below.
   late final pulumi.Output<List<DefaultSecurityGroupEgress>> egress;
+
   /// Configuration block. Detailed below.
   late final pulumi.Output<List<DefaultSecurityGroupIngress>> ingress;
+
   /// Name of the security group.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> namePrefix;
+
   /// Owner ID.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<bool?> revokeRulesOnDelete;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// VPC ID. **Note that changing the `vpcId` will _not_ restore any default security group rules that were modified, added, or removed.** It will be left in its current state.
   late final pulumi.Output<String> vpcId;
 
@@ -494,22 +504,48 @@ class DefaultSecurityGroup extends pulumi.CustomResource {
     DefaultSecurityGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/defaultSecurityGroup:DefaultSecurityGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/defaultSecurityGroup:DefaultSecurityGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String>('description');
-    egress = registerOutput<List<DefaultSecurityGroupEgress>>('egress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultSecurityGroupEgress>(guardedValue, (value) => DefaultSecurityGroupEgress.fromMap((value as Map).cast<String, dynamic>())); });
-    ingress = registerOutput<List<DefaultSecurityGroupIngress>>('ingress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultSecurityGroupIngress>(guardedValue, (value) => DefaultSecurityGroupIngress.fromMap((value as Map).cast<String, dynamic>())); });
+    egress = registerOutput<List<DefaultSecurityGroupEgress>>(
+      'egress',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefaultSecurityGroupEgress.fromMap),
+      ),
+    );
+    ingress = registerOutput<List<DefaultSecurityGroupIngress>>(
+      'ingress',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefaultSecurityGroupIngress.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     revokeRulesOnDelete = registerOutput<bool?>('revokeRulesOnDelete');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -532,22 +568,48 @@ class DefaultSecurityGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/defaultSecurityGroup:DefaultSecurityGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/defaultSecurityGroup:DefaultSecurityGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String>('description');
-    egress = registerOutput<List<DefaultSecurityGroupEgress>>('egress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultSecurityGroupEgress>(guardedValue, (value) => DefaultSecurityGroupEgress.fromMap((value as Map).cast<String, dynamic>())); });
-    ingress = registerOutput<List<DefaultSecurityGroupIngress>>('ingress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultSecurityGroupIngress>(guardedValue, (value) => DefaultSecurityGroupIngress.fromMap((value as Map).cast<String, dynamic>())); });
+    egress = registerOutput<List<DefaultSecurityGroupEgress>>(
+      'egress',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefaultSecurityGroupEgress.fromMap),
+      ),
+    );
+    ingress = registerOutput<List<DefaultSecurityGroupIngress>>(
+      'ingress',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefaultSecurityGroupIngress.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     revokeRulesOnDelete = registerOutput<bool?>('revokeRulesOnDelete');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -562,15 +624,41 @@ class DefaultSecurityGroup extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String>('description');
-    egress = registerOutput<List<DefaultSecurityGroupEgress>>('egress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultSecurityGroupEgress>(guardedValue, (value) => DefaultSecurityGroupEgress.fromMap((value as Map).cast<String, dynamic>())); });
-    ingress = registerOutput<List<DefaultSecurityGroupIngress>>('ingress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultSecurityGroupIngress>(guardedValue, (value) => DefaultSecurityGroupIngress.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    egress = registerOutput<List<DefaultSecurityGroupEgress>>(
+      'egress',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefaultSecurityGroupEgress.fromMap),
+      ),
+    );
+    ingress = registerOutput<List<DefaultSecurityGroupIngress>>(
+      'ingress',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefaultSecurityGroupIngress.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     revokeRulesOnDelete = registerOutput<bool?>('revokeRulesOnDelete');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

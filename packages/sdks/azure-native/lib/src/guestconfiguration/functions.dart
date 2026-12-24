@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_guest_configuration_assignment_args.dart';
 import 'get_guest_configuration_assignment_result.dart';
 import 'get_guest_configuration_assignments_vmssargs.dart';
@@ -28,15 +29,18 @@ Future<GetGuestConfigurationAssignmentResult> getGuestConfigurationAssignment(
   return GetGuestConfigurationAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetGuestConfigurationAssignmentResult> getGuestConfigurationAssignmentOutput(
+pulumi.Output<GetGuestConfigurationAssignmentResult>
+getGuestConfigurationAssignmentOutput(
   GetGuestConfigurationAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:guestconfiguration:getGuestConfigurationAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestConfigurationAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:guestconfiguration:getGuestConfigurationAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestConfigurationAssignmentResult.fromMap);
 }
 
 /// Get information about a guest configuration assignment for VMSS
@@ -46,7 +50,8 @@ pulumi.Output<GetGuestConfigurationAssignmentResult> getGuestConfigurationAssign
 /// Other available API versions: 2022-01-25. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native guestconfiguration [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_guestconfiguration_get_guest_configuration_assignments_vmssargs_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGuestConfigurationAssignmentsVMSSResult> getGuestConfigurationAssignmentsVMSS(
+Future<GetGuestConfigurationAssignmentsVMSSResult>
+getGuestConfigurationAssignmentsVMSS(
   GetGuestConfigurationAssignmentsVMSSArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -59,15 +64,18 @@ Future<GetGuestConfigurationAssignmentsVMSSResult> getGuestConfigurationAssignme
   return GetGuestConfigurationAssignmentsVMSSResult.fromMap(result);
 }
 
-pulumi.Output<GetGuestConfigurationAssignmentsVMSSResult> getGuestConfigurationAssignmentsVMSSOutput(
+pulumi.Output<GetGuestConfigurationAssignmentsVMSSResult>
+getGuestConfigurationAssignmentsVMSSOutput(
   GetGuestConfigurationAssignmentsVMSSArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:guestconfiguration:getGuestConfigurationAssignmentsVMSS',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestConfigurationAssignmentsVMSSResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:guestconfiguration:getGuestConfigurationAssignmentsVMSS',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestConfigurationAssignmentsVMSSResult.fromMap);
 }
 
 /// Get information about a guest configuration assignment
@@ -77,7 +85,8 @@ pulumi.Output<GetGuestConfigurationAssignmentsVMSSResult> getGuestConfigurationA
 /// Other available API versions: 2022-01-25. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native guestconfiguration [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_guestconfiguration_get_guest_configuration_connected_vmwarev_sphere_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGuestConfigurationConnectedVMwarevSphereAssignmentResult> getGuestConfigurationConnectedVMwarevSphereAssignment(
+Future<GetGuestConfigurationConnectedVMwarevSphereAssignmentResult>
+getGuestConfigurationConnectedVMwarevSphereAssignment(
   GetGuestConfigurationConnectedVMwarevSphereAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -87,18 +96,25 @@ Future<GetGuestConfigurationConnectedVMwarevSphereAssignmentResult> getGuestConf
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetGuestConfigurationConnectedVMwarevSphereAssignmentResult.fromMap(result);
+  return GetGuestConfigurationConnectedVMwarevSphereAssignmentResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetGuestConfigurationConnectedVMwarevSphereAssignmentResult> getGuestConfigurationConnectedVMwarevSphereAssignmentOutput(
+pulumi.Output<GetGuestConfigurationConnectedVMwarevSphereAssignmentResult>
+getGuestConfigurationConnectedVMwarevSphereAssignmentOutput(
   GetGuestConfigurationConnectedVMwarevSphereAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:guestconfiguration:getGuestConfigurationConnectedVMwarevSphereAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestConfigurationConnectedVMwarevSphereAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:guestconfiguration:getGuestConfigurationConnectedVMwarevSphereAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetGuestConfigurationConnectedVMwarevSphereAssignmentResult.fromMap,
+      );
 }
 
 /// Get information about a guest configuration assignment
@@ -108,7 +124,8 @@ pulumi.Output<GetGuestConfigurationConnectedVMwarevSphereAssignmentResult> getGu
 /// Other available API versions: 2022-01-25. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native guestconfiguration [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_guestconfiguration_get_guest_configuration_hcrpassignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGuestConfigurationHCRPAssignmentResult> getGuestConfigurationHCRPAssignment(
+Future<GetGuestConfigurationHCRPAssignmentResult>
+getGuestConfigurationHCRPAssignment(
   GetGuestConfigurationHCRPAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -121,13 +138,16 @@ Future<GetGuestConfigurationHCRPAssignmentResult> getGuestConfigurationHCRPAssig
   return GetGuestConfigurationHCRPAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetGuestConfigurationHCRPAssignmentResult> getGuestConfigurationHCRPAssignmentOutput(
+pulumi.Output<GetGuestConfigurationHCRPAssignmentResult>
+getGuestConfigurationHCRPAssignmentOutput(
   GetGuestConfigurationHCRPAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:guestconfiguration:getGuestConfigurationHCRPAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestConfigurationHCRPAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:guestconfiguration:getGuestConfigurationHCRPAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestConfigurationHCRPAssignmentResult.fromMap);
 }

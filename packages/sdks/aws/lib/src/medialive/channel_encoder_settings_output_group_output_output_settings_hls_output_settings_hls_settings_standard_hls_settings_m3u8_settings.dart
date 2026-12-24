@@ -2,80 +2,58 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsSettingsStandardHlsSettingsM3u8Settings {
+class const ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsSettingsStandardHlsSettingsM3u8Settings({
   /// Number of audio frames to insert for each PES packet.
-  final pulumi.Input<int?>? audioFramesPerPes;
+  final pulumi.Input<int?>? audioFramesPerPes,
+
   /// Packet identifier (PID) of the elementary audio streams in the transport stream.
-  final pulumi.Input<String?>? audioPids;
+  final pulumi.Input<String?>? audioPids,
+
   /// Packet identifier (PID) for ECM in the transport stream.
-  final pulumi.Input<String?>? ecmPid;
+  final pulumi.Input<String?>? ecmPid,
+
   /// When set to `passthrough`, passes through Nielsen ID3.
-  final pulumi.Input<String?>? nielsenId3Behavior;
+  final pulumi.Input<String?>? nielsenId3Behavior,
+
   /// Number of milliseconds between instances of this table in the output transport stream.
-  final pulumi.Input<int?>? patInterval;
+  final pulumi.Input<int?>? patInterval,
+
   /// When set to `pcrEveryPesPacket`, a Program Clock Reference value is inserted for every Packetized Elementary Stream.
-  final pulumi.Input<String?>? pcrControl;
+  final pulumi.Input<String?>? pcrControl,
+
   /// Maximum time, in milliseconds, between Program Clock References.
-  final pulumi.Input<int?>? pcrPeriod;
+  final pulumi.Input<int?>? pcrPeriod,
+
   /// Packet identifier (PID) of the Program Clock Reference in the transport stream.
-  final pulumi.Input<String?>? pcrPid;
+  final pulumi.Input<String?>? pcrPid,
+
   /// Number of milliseconds between instances of this table in the output transport stream.
-  final pulumi.Input<int?>? pmtInterval;
+  final pulumi.Input<int?>? pmtInterval,
+
   /// Packet identifier (PID) for the Program Map Table in the transport stream.
-  final pulumi.Input<String?>? pmtPid;
+  final pulumi.Input<String?>? pmtPid,
+
   /// Value of the program number field in the Program Map Table.
-  final pulumi.Input<int?>? programNum;
+  final pulumi.Input<int?>? programNum,
+
   /// When set to `passthrough`, passes through SCTE-35.
-  final pulumi.Input<String?>? scte35Behavior;
+  final pulumi.Input<String?>? scte35Behavior,
+
   /// Packet identifier (PID) of the SCTE-35 stream in the transport stream.
-  final pulumi.Input<String?>? scte35Pid;
+  final pulumi.Input<String?>? scte35Pid,
+
   /// When set to `passthrough`, passes through timed metadata.
-  final pulumi.Input<String?>? timedMetadataBehavior;
+  final pulumi.Input<String?>? timedMetadataBehavior,
+
   /// Packet identifier (PID) of the timed metadata stream in the transport stream.
-  final pulumi.Input<String?>? timedMetadataPid;
+  final pulumi.Input<String?>? timedMetadataPid,
+
   /// Value of the transport stream ID field in the Program Map Table.
-  final pulumi.Input<int?>? transportStreamId;
+  final pulumi.Input<int?>? transportStreamId,
+
   /// Packet identifier (PID) of the elementary video stream in the transport stream.
-  final pulumi.Input<String?>? videoPid;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsSettingsStandardHlsSettingsM3u8Settings].
-  /// [audioFramesPerPes] Number of audio frames to insert for each PES packet.
-  /// [audioPids] Packet identifier (PID) of the elementary audio streams in the transport stream.
-  /// [ecmPid] Packet identifier (PID) for ECM in the transport stream.
-  /// [nielsenId3Behavior] When set to `passthrough`, passes through Nielsen ID3.
-  /// [patInterval] Number of milliseconds between instances of this table in the output transport stream.
-  /// [pcrControl] When set to `pcrEveryPesPacket`, a Program Clock Reference value is inserted for every Packetized Elementary Stream.
-  /// [pcrPeriod] Maximum time, in milliseconds, between Program Clock References.
-  /// [pcrPid] Packet identifier (PID) of the Program Clock Reference in the transport stream.
-  /// [pmtInterval] Number of milliseconds between instances of this table in the output transport stream.
-  /// [pmtPid] Packet identifier (PID) for the Program Map Table in the transport stream.
-  /// [programNum] Value of the program number field in the Program Map Table.
-  /// [scte35Behavior] When set to `passthrough`, passes through SCTE-35.
-  /// [scte35Pid] Packet identifier (PID) of the SCTE-35 stream in the transport stream.
-  /// [timedMetadataBehavior] When set to `passthrough`, passes through timed metadata.
-  /// [timedMetadataPid] Packet identifier (PID) of the timed metadata stream in the transport stream.
-  /// [transportStreamId] Value of the transport stream ID field in the Program Map Table.
-  /// [videoPid] Packet identifier (PID) of the elementary video stream in the transport stream.
-  const ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsSettingsStandardHlsSettingsM3u8Settings({
-    this.audioFramesPerPes,
-    this.audioPids,
-    this.ecmPid,
-    this.nielsenId3Behavior,
-    this.patInterval,
-    this.pcrControl,
-    this.pcrPeriod,
-    this.pcrPid,
-    this.pmtInterval,
-    this.pmtPid,
-    this.programNum,
-    this.scte35Behavior,
-    this.scte35Pid,
-    this.timedMetadataBehavior,
-    this.timedMetadataPid,
-    this.transportStreamId,
-    this.videoPid,
-  });
-
+  final pulumi.Input<String?>? videoPid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audioFramesPerPes': ?audioFramesPerPes,
@@ -98,25 +76,64 @@ class ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsS
     };
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsSettingsStandardHlsSettingsM3u8Settings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputOutputSettingsHlsOutputSettingsHlsSettingsStandardHlsSettingsM3u8Settings(
-      audioFramesPerPes: (() { final guardedValue = map['audioFramesPerPes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      audioPids: (() { final guardedValue = map['audioPids']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ecmPid: (() { final guardedValue = map['ecmPid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nielsenId3Behavior: (() { final guardedValue = map['nielsenId3Behavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      patInterval: (() { final guardedValue = map['patInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      pcrControl: (() { final guardedValue = map['pcrControl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pcrPeriod: (() { final guardedValue = map['pcrPeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      pcrPid: (() { final guardedValue = map['pcrPid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pmtInterval: (() { final guardedValue = map['pmtInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      pmtPid: (() { final guardedValue = map['pmtPid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      programNum: (() { final guardedValue = map['programNum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      scte35Behavior: (() { final guardedValue = map['scte35Behavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scte35Pid: (() { final guardedValue = map['scte35Pid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timedMetadataBehavior: (() { final guardedValue = map['timedMetadataBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timedMetadataPid: (() { final guardedValue = map['timedMetadataPid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transportStreamId: (() { final guardedValue = map['transportStreamId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      videoPid: (() { final guardedValue = map['videoPid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audioFramesPerPes: pulumi.decodeOptionalInput(
+        map['audioFramesPerPes'],
+        pulumi.decodeInt,
+      ),
+      audioPids: pulumi.decodeOptionalInput(
+        map['audioPids'],
+        pulumi.decodeString,
+      ),
+      ecmPid: pulumi.decodeOptionalInput(map['ecmPid'], pulumi.decodeString),
+      nielsenId3Behavior: pulumi.decodeOptionalInput(
+        map['nielsenId3Behavior'],
+        pulumi.decodeString,
+      ),
+      patInterval: pulumi.decodeOptionalInput(
+        map['patInterval'],
+        pulumi.decodeInt,
+      ),
+      pcrControl: pulumi.decodeOptionalInput(
+        map['pcrControl'],
+        pulumi.decodeString,
+      ),
+      pcrPeriod: pulumi.decodeOptionalInput(map['pcrPeriod'], pulumi.decodeInt),
+      pcrPid: pulumi.decodeOptionalInput(map['pcrPid'], pulumi.decodeString),
+      pmtInterval: pulumi.decodeOptionalInput(
+        map['pmtInterval'],
+        pulumi.decodeInt,
+      ),
+      pmtPid: pulumi.decodeOptionalInput(map['pmtPid'], pulumi.decodeString),
+      programNum: pulumi.decodeOptionalInput(
+        map['programNum'],
+        pulumi.decodeInt,
+      ),
+      scte35Behavior: pulumi.decodeOptionalInput(
+        map['scte35Behavior'],
+        pulumi.decodeString,
+      ),
+      scte35Pid: pulumi.decodeOptionalInput(
+        map['scte35Pid'],
+        pulumi.decodeString,
+      ),
+      timedMetadataBehavior: pulumi.decodeOptionalInput(
+        map['timedMetadataBehavior'],
+        pulumi.decodeString,
+      ),
+      timedMetadataPid: pulumi.decodeOptionalInput(
+        map['timedMetadataPid'],
+        pulumi.decodeString,
+      ),
+      transportStreamId: pulumi.decodeOptionalInput(
+        map['transportStreamId'],
+        pulumi.decodeInt,
+      ),
+      videoPid: pulumi.decodeOptionalInput(
+        map['videoPid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

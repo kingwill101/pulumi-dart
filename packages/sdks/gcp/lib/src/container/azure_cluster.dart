@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_cluster_args.dart';
 import 'azure_cluster_authorization.dart';
 import 'azure_cluster_azure_services_authentication.dart';
@@ -928,18 +929,26 @@ class AzureCluster extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Configuration related to the cluster RBAC settings.
   late final pulumi.Output<AzureClusterAuthorization> authorization;
+
   /// The Azure region where the cluster runs. Each Google Cloud region supports a subset of nearby Azure regions. You can call to list all supported Azure regions within a given Google Cloud region.
   late final pulumi.Output<String> azureRegion;
+
   /// Azure authentication configuration for management of Azure resources
-  late final pulumi.Output<AzureClusterAzureServicesAuthentication?> azureServicesAuthentication;
+  late final pulumi.Output<AzureClusterAzureServicesAuthentication?>
+  azureServicesAuthentication;
+
   /// Name of the AzureClient. The `AzureClient` resource must reside on the same GCP project and region as the `AzureCluster`. `AzureClient` names are formatted as `projects/&lt;project-number&gt;/locations/&lt;region&gt;/azureClients/&lt;client-id&gt;`. See Resource Names (https:cloud.google.com/apis/design/resource_names) for more details on Google Cloud resource names.
   late final pulumi.Output<String?> client;
+
   /// Configuration related to the cluster control plane.
   late final pulumi.Output<AzureClusterControlPlane> controlPlane;
+
   /// Output only. The time at which this cluster was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -947,38 +956,55 @@ class AzureCluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. A human readable description of this cluster. Cannot be longer than 255 UTF-8 encoded bytes.
   late final pulumi.Output<String?> description;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// Output only. The endpoint of the cluster's API server.
   late final pulumi.Output<String> endpoint;
+
   /// Allows clients to perform consistent read-modify-writes through optimistic concurrency control. May be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// Fleet configuration.
   late final pulumi.Output<AzureClusterFleet> fleet;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// Logging configuration.
   late final pulumi.Output<AzureClusterLoggingConfig> loggingConfig;
+
   /// The name of this resource.
   late final pulumi.Output<String> name;
+
   /// Cluster-wide networking configuration.
   late final pulumi.Output<AzureClusterNetworking> networking;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// Output only. If set, there are currently changes in flight to the cluster.
   late final pulumi.Output<bool> reconciling;
+
   /// The ARM ID of the resource group where the cluster resources are deployed. For example: `/subscriptions/*/resourceGroups/*`
   late final pulumi.Output<String> resourceGroupId;
+
   /// Output only. The current state of the cluster. Possible values: STATE_UNSPECIFIED, PROVISIONING, RUNNING, RECONCILING, STOPPING, ERROR, DEGRADED
   late final pulumi.Output<String> state;
+
   /// Output only. A globally unique identifier for the cluster.
   late final pulumi.Output<String> uid;
+
   /// Output only. The time at which this cluster was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// Output only. Workload Identity settings.
-  late final pulumi.Output<List<AzureClusterWorkloadIdentityConfig>> workloadIdentityConfigs;
+  late final pulumi.Output<List<AzureClusterWorkloadIdentityConfig>>
+  workloadIdentityConfigs;
 
   /// Creates a new [AzureCluster].
   /// [name] The Pulumi resource name.
@@ -989,35 +1015,84 @@ class AzureCluster extends pulumi.CustomResource {
     AzureClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:container/azureCluster:AzureCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authorization = registerOutput<AzureClusterAuthorization>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:container/azureCluster:AzureCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authorization = registerOutput<AzureClusterAuthorization>(
+      'authorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterAuthorization.fromMap),
+    );
     azureRegion = registerOutput<String>('azureRegion');
-    azureServicesAuthentication = registerOutput<AzureClusterAzureServicesAuthentication?>('azureServicesAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterAzureServicesAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureServicesAuthentication =
+        registerOutput<AzureClusterAzureServicesAuthentication?>(
+          'azureServicesAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureClusterAzureServicesAuthentication.fromMap,
+          ),
+        );
     client = registerOutput<String?>('client');
-    controlPlane = registerOutput<AzureClusterControlPlane>('controlPlane', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterControlPlane.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlane = registerOutput<AzureClusterControlPlane>(
+      'controlPlane',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterControlPlane.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
-    fleet = registerOutput<AzureClusterFleet>('fleet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterFleet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fleet = registerOutput<AzureClusterFleet>(
+      'fleet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterFleet.fromMap),
+    );
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<AzureClusterLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<AzureClusterLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterLoggingConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networking = registerOutput<AzureClusterNetworking>('networking', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterNetworking.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networking = registerOutput<AzureClusterNetworking>(
+      'networking',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterNetworking.fromMap),
+    );
     project = registerOutput<String>('project');
     reconciling = registerOutput<bool>('reconciling');
     resourceGroupId = registerOutput<String>('resourceGroupId');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    workloadIdentityConfigs = registerOutput<List<AzureClusterWorkloadIdentityConfig>>('workloadIdentityConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureClusterWorkloadIdentityConfig>(guardedValue, (value) => AzureClusterWorkloadIdentityConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    workloadIdentityConfigs =
+        registerOutput<List<AzureClusterWorkloadIdentityConfig>>(
+          'workloadIdentityConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureClusterWorkloadIdentityConfig.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [AzureCluster] resource's state with the given [name] and [id].
@@ -1039,35 +1114,84 @@ class AzureCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:container/azureCluster:AzureCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authorization = registerOutput<AzureClusterAuthorization>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:container/azureCluster:AzureCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authorization = registerOutput<AzureClusterAuthorization>(
+      'authorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterAuthorization.fromMap),
+    );
     azureRegion = registerOutput<String>('azureRegion');
-    azureServicesAuthentication = registerOutput<AzureClusterAzureServicesAuthentication?>('azureServicesAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterAzureServicesAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureServicesAuthentication =
+        registerOutput<AzureClusterAzureServicesAuthentication?>(
+          'azureServicesAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureClusterAzureServicesAuthentication.fromMap,
+          ),
+        );
     client = registerOutput<String?>('client');
-    controlPlane = registerOutput<AzureClusterControlPlane>('controlPlane', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterControlPlane.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlane = registerOutput<AzureClusterControlPlane>(
+      'controlPlane',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterControlPlane.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
-    fleet = registerOutput<AzureClusterFleet>('fleet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterFleet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fleet = registerOutput<AzureClusterFleet>(
+      'fleet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterFleet.fromMap),
+    );
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<AzureClusterLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<AzureClusterLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterLoggingConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networking = registerOutput<AzureClusterNetworking>('networking', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterNetworking.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networking = registerOutput<AzureClusterNetworking>(
+      'networking',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterNetworking.fromMap),
+    );
     project = registerOutput<String>('project');
     reconciling = registerOutput<bool>('reconciling');
     resourceGroupId = registerOutput<String>('resourceGroupId');
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    workloadIdentityConfigs = registerOutput<List<AzureClusterWorkloadIdentityConfig>>('workloadIdentityConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureClusterWorkloadIdentityConfig>(guardedValue, (value) => AzureClusterWorkloadIdentityConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    workloadIdentityConfigs =
+        registerOutput<List<AzureClusterWorkloadIdentityConfig>>(
+          'workloadIdentityConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureClusterWorkloadIdentityConfig.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AzureCluster] resource.
@@ -1079,29 +1203,78 @@ class AzureCluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authorization = registerOutput<AzureClusterAuthorization>('authorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authorization = registerOutput<AzureClusterAuthorization>(
+      'authorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterAuthorization.fromMap),
+    );
     azureRegion = registerOutput<String>('azureRegion');
-    azureServicesAuthentication = registerOutput<AzureClusterAzureServicesAuthentication?>('azureServicesAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterAzureServicesAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureServicesAuthentication =
+        registerOutput<AzureClusterAzureServicesAuthentication?>(
+          'azureServicesAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AzureClusterAzureServicesAuthentication.fromMap,
+          ),
+        );
     client = registerOutput<String?>('client');
-    controlPlane = registerOutput<AzureClusterControlPlane>('controlPlane', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterControlPlane.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    controlPlane = registerOutput<AzureClusterControlPlane>(
+      'controlPlane',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterControlPlane.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
-    fleet = registerOutput<AzureClusterFleet>('fleet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterFleet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fleet = registerOutput<AzureClusterFleet>(
+      'fleet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterFleet.fromMap),
+    );
     location = registerOutput<String>('location');
-    loggingConfig = registerOutput<AzureClusterLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networking = registerOutput<AzureClusterNetworking>('networking', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureClusterNetworking.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingConfig = registerOutput<AzureClusterLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterLoggingConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
+    networking = registerOutput<AzureClusterNetworking>(
+      'networking',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureClusterNetworking.fromMap),
+    );
     project = registerOutput<String>('project');
     reconciling = registerOutput<bool>('reconciling');
     resourceGroupId = registerOutput<String>('resourceGroupId');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
-    workloadIdentityConfigs = registerOutput<List<AzureClusterWorkloadIdentityConfig>>('workloadIdentityConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureClusterWorkloadIdentityConfig>(guardedValue, (value) => AzureClusterWorkloadIdentityConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    workloadIdentityConfigs =
+        registerOutput<List<AzureClusterWorkloadIdentityConfig>>(
+          'workloadIdentityConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AzureClusterWorkloadIdentityConfig.fromMap,
+            ),
+          ),
+        );
   }
 }

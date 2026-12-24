@@ -1,36 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getResource.
-class GetResourceResult {
+class const GetResourceResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? identifier;
+  final String? id,
+  final String? identifier,
+
   /// JSON string matching the CloudFormation resource type schema with current configuration.
-  final String? properties;
-  final String? region;
-  final String? roleArn;
-  final String? typeName;
-  final String? typeVersionId;
-
-  /// Creates a new [GetResourceResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [identifier] Optional.
-  /// [properties] JSON string matching the CloudFormation resource type schema with current configuration.
-  /// [region] Optional.
-  /// [roleArn] Optional.
-  /// [typeName] Optional.
-  /// [typeVersionId] Optional.
-  const GetResourceResult({
-    this.id,
-    this.identifier,
-    this.properties,
-    this.region,
-    this.roleArn,
-    this.typeName,
-    this.typeVersionId,
-  });
-
+  final String? properties,
+  final String? region,
+  final String? roleArn,
+  final String? typeName,
+  final String? typeVersionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -43,15 +27,18 @@ class GetResourceResult {
     };
   }
 
-  factory GetResourceResult.fromMap(Map<String, dynamic> map) {
-    return GetResourceResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      typeName: (() { final guardedValue = map['typeName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      typeVersionId: (() { final guardedValue = map['typeVersionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identifier: pulumi.decodeOptional(map['identifier'], pulumi.decodeString),
+      properties: pulumi.decodeOptional(map['properties'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptional(map['roleArn'], pulumi.decodeString),
+      typeName: pulumi.decodeOptional(map['typeName'], pulumi.decodeString),
+      typeVersionId: pulumi.decodeOptional(
+        map['typeVersionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

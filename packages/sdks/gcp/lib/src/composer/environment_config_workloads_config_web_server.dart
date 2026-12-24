@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentConfigWorkloadsConfigWebServer {
+class const EnvironmentConfigWorkloadsConfigWebServer({
   /// CPU request and limit for Airflow web server.
-  final pulumi.Input<double?>? cpu;
+  final pulumi.Input<double?>? cpu,
+
   /// Memory (GB) request and limit for Airflow web server.
-  final pulumi.Input<double?>? memoryGb;
+  final pulumi.Input<double?>? memoryGb,
+
   /// Storage (GB) request and limit for Airflow web server.
-  final pulumi.Input<double?>? storageGb;
-
-  /// Creates a new [EnvironmentConfigWorkloadsConfigWebServer].
-  /// [cpu] CPU request and limit for Airflow web server.
-  /// [memoryGb] Memory (GB) request and limit for Airflow web server.
-  /// [storageGb] Storage (GB) request and limit for Airflow web server.
-  const EnvironmentConfigWorkloadsConfigWebServer({
-    this.cpu,
-    this.memoryGb,
-    this.storageGb,
-  });
-
+  final pulumi.Input<double?>? storageGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpu': ?cpu,
@@ -28,11 +20,17 @@ class EnvironmentConfigWorkloadsConfigWebServer {
     };
   }
 
-  factory EnvironmentConfigWorkloadsConfigWebServer.fromMap(Map<String, dynamic> map) {
-    return EnvironmentConfigWorkloadsConfigWebServer(
-      cpu: (() { final guardedValue = map['cpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      memoryGb: (() { final guardedValue = map['memoryGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      storageGb: (() { final guardedValue = map['storageGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeOptionalInput(map['cpu'], pulumi.decodeNumber),
+      memoryGb: pulumi.decodeOptionalInput(
+        map['memoryGb'],
+        pulumi.decodeNumber,
+      ),
+      storageGb: pulumi.decodeOptionalInput(
+        map['storageGb'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

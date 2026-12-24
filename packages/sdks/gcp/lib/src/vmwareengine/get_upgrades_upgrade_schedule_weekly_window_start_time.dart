@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUpgradesUpgradeScheduleWeeklyWindowStartTime {
-  final pulumi.Input<int> hours;
-  final pulumi.Input<int> minutes;
-
-  /// Creates a new [GetUpgradesUpgradeScheduleWeeklyWindowStartTime].
-  /// [hours] Required.
-  /// [minutes] Required.
-  const GetUpgradesUpgradeScheduleWeeklyWindowStartTime({
-    required this.hours,
-    required this.minutes,
-  });
-
+class const GetUpgradesUpgradeScheduleWeeklyWindowStartTime({
+  required final pulumi.Input<int> hours,
+  required final pulumi.Input<int> minutes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hours': hours,
-      'minutes': minutes,
-    };
+    return <String, dynamic>{'hours': hours, 'minutes': minutes};
   }
 
-  factory GetUpgradesUpgradeScheduleWeeklyWindowStartTime.fromMap(Map<String, dynamic> map) {
-    return GetUpgradesUpgradeScheduleWeeklyWindowStartTime(
-      hours: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hours'])),
-      minutes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minutes'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hours: pulumi.decodeInput(map['hours'], pulumi.decodeInt),
+      minutes: pulumi.decodeInput(map['minutes'], pulumi.decodeInt),
     );
   }
 }

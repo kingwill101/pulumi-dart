@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupPolicyBlobStorageRetentionRuleLifeCycle {
+class const BackupPolicyBlobStorageRetentionRuleLifeCycle({
   /// The type of data store. The only possible value is `VaultStore`. Changing this forces a new Backup Policy Blob Storage to be created.
-  final pulumi.Input<String> dataStoreType;
+  required final pulumi.Input<String> dataStoreType,
+
   /// The retention duration up to which the backups are to be retained in the data stores. It should follow `ISO 8601` duration format. Changing this forces a new Backup Policy Blob Storage to be created.
-  final pulumi.Input<String> duration;
-
-  /// Creates a new [BackupPolicyBlobStorageRetentionRuleLifeCycle].
-  /// [dataStoreType] The type of data store. The only possible value is `VaultStore`. Changing this forces a new Backup Policy Blob Storage to be created.
-  /// [duration] The retention duration up to which the backups are to be retained in the data stores. It should follow `ISO 8601` duration format. Changing this forces a new Backup Policy Blob Storage to be created.
-  const BackupPolicyBlobStorageRetentionRuleLifeCycle({
-    required this.dataStoreType,
-    required this.duration,
-  });
-
+  required final pulumi.Input<String> duration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataStoreType': dataStoreType,
@@ -23,10 +16,13 @@ class BackupPolicyBlobStorageRetentionRuleLifeCycle {
     };
   }
 
-  factory BackupPolicyBlobStorageRetentionRuleLifeCycle.fromMap(Map<String, dynamic> map) {
-    return BackupPolicyBlobStorageRetentionRuleLifeCycle(
-      dataStoreType: pulumi.Input.fromValue(map['dataStoreType'] as String),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataStoreType: pulumi.decodeInput(
+        map['dataStoreType'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
     );
   }
 }

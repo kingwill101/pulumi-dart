@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iceberg_catalog_args.dart';
 import 'iceberg_catalog_federated_catalog_options.dart';
 import 'iceberg_catalog_replica.dart';
@@ -1140,23 +1141,29 @@ import 'iceberg_catalog_state.dart';
 class IcebergCatalog extends pulumi.CustomResource {
   /// Output only. The service account used for credential vending. It might be empty if credential vending was never enabled for the catalog.
   late final pulumi.Output<String> biglakeServiceAccount;
+
   /// Output only. The unique ID of the service account used for credential vending. Used for federation scenarios.
   late final pulumi.Output<String> biglakeServiceAccountId;
+
   /// The catalog type of the IcebergCatalog.
   /// * `CATALOG_TYPE_GCS_BUCKET`: Google Cloud Storage bucket catalog type.
   /// * `CATALOG_TYPE_BIGLAKE`: BigLake catalog type.
   /// * `CATALOG_TYPE_FEDERATED`: Federated catalog type, for integrating with external Iceberg REST Catalogs such as Databricks Unity Catalog or AWS Glue.
   /// Possible values are: `CATALOG_TYPE_GCS_BUCKET`, `CATALOG_TYPE_BIGLAKE`, `CATALOG_TYPE_FEDERATED`.
   late final pulumi.Output<String> catalogType;
+
   /// Output only. The creation time of the IcebergCatalog.
   late final pulumi.Output<String> createTime;
+
   /// The credential mode used for the catalog. CREDENTIAL_MODE_END_USER - End user credentials, default. The authenticating user must have access to the catalog resources and the corresponding Google Cloud Storage files. CREDENTIAL_MODE_VENDED_CREDENTIALS - Use credential vending. The authenticating user must have access to the catalog resources and the system will provide the caller with downscoped credentials to access the Google Cloud Storage files. All table operations in this mode would require `X-Iceberg-Access-Delegation` header with `vended-credentials` value included. System will generate a service account and the catalog administrator must grant the service account appropriate permissions.
   /// Possible values are: `CREDENTIAL_MODE_END_USER`, `CREDENTIAL_MODE_VENDED_CREDENTIALS`.
   late final pulumi.Output<String> credentialMode;
+
   /// The default storage location for the catalog, e.g., `gs://my-bucket`.
   /// Output only when the catalog type is CATALOG_TYPE_GCS_BUCKET.
   /// Required when the catalog type is CATALOG_TYPE_BIGLAKE.
   late final pulumi.Output<String> defaultLocation;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1164,33 +1171,44 @@ class IcebergCatalog extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-provided description of the catalog. Maximum 1024 UTF-8 characters.
   late final pulumi.Output<String?> description;
+
   /// Options for a CATALOG_TYPE_FEDERATED catalog. Required when catalogType
   /// is CATALOG_TYPE_FEDERATED.
   /// Structure is documented below.
-  late final pulumi.Output<IcebergCatalogFederatedCatalogOptions?> federatedCatalogOptions;
+  late final pulumi.Output<IcebergCatalogFederatedCatalogOptions?>
+  federatedCatalogOptions;
+
   /// The name of the IcebergCatalog.
   /// For CATALOG_TYPE_GCS_BUCKET typed catalogs, the name needs to be the
   /// exact same value of the GCS bucket's name. For example, for a bucket:
   /// gs://bucket-name, the catalog name will be exactly "bucket-name".
   late final pulumi.Output<String> name;
+
   /// The primary location for mirroring the remote catalog metadata. It must be
   /// a BigLake-supported location, and it should be proximate to the remote
   /// catalog's location.
   late final pulumi.Output<String?> primaryLocation;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The replicas for the catalog metadata.
   /// Structure is documented below.
   late final pulumi.Output<List<IcebergCatalogReplica>> replicas;
+
   /// Configuration for the additional GCS locations that are permitted for use
   /// by resources within this catalog.
   /// Structure is documented below.
-  late final pulumi.Output<IcebergCatalogRestrictedLocationsConfig> restrictedLocationsConfig;
+  late final pulumi.Output<IcebergCatalogRestrictedLocationsConfig>
+  restrictedLocationsConfig;
+
   /// Output only. The GCP region(s) where the physical metadata for the tables is stored, e.g. `us-central1`, `nam4` or `us`. This will contain one value for all locations, except for the catalogs that are configured to use custom dual region buckets.
   late final pulumi.Output<List<String>> storageRegions;
+
   /// Output only. The last modification time of the IcebergCatalog.
   late final pulumi.Output<String> updateTime;
 
@@ -1203,11 +1221,11 @@ class IcebergCatalog extends pulumi.CustomResource {
     IcebergCatalogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/icebergCatalog:IcebergCatalog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:biglake/icebergCatalog:IcebergCatalog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     biglakeServiceAccount = registerOutput<String>('biglakeServiceAccount');
     biglakeServiceAccountId = registerOutput<String>('biglakeServiceAccountId');
     catalogType = registerOutput<String>('catalogType');
@@ -1216,13 +1234,40 @@ class IcebergCatalog extends pulumi.CustomResource {
     defaultLocation = registerOutput<String>('defaultLocation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    federatedCatalogOptions = registerOutput<IcebergCatalogFederatedCatalogOptions?>('federatedCatalogOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergCatalogFederatedCatalogOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedCatalogOptions =
+        registerOutput<IcebergCatalogFederatedCatalogOptions?>(
+          'federatedCatalogOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IcebergCatalogFederatedCatalogOptions.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     primaryLocation = registerOutput<String?>('primaryLocation');
     project = registerOutput<String>('project');
-    replicas = registerOutput<List<IcebergCatalogReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IcebergCatalogReplica>(guardedValue, (value) => IcebergCatalogReplica.fromMap((value as Map).cast<String, dynamic>())); });
-    restrictedLocationsConfig = registerOutput<IcebergCatalogRestrictedLocationsConfig>('restrictedLocationsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergCatalogRestrictedLocationsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageRegions = registerOutput<List<String>>('storageRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    replicas = registerOutput<List<IcebergCatalogReplica>>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IcebergCatalogReplica.fromMap),
+      ),
+    );
+    restrictedLocationsConfig =
+        registerOutput<IcebergCatalogRestrictedLocationsConfig>(
+          'restrictedLocationsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IcebergCatalogRestrictedLocationsConfig.fromMap,
+          ),
+        );
+    storageRegions = registerOutput<List<String>>(
+      'storageRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1245,11 +1290,11 @@ class IcebergCatalog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/icebergCatalog:IcebergCatalog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/icebergCatalog:IcebergCatalog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     biglakeServiceAccount = registerOutput<String>('biglakeServiceAccount');
     biglakeServiceAccountId = registerOutput<String>('biglakeServiceAccountId');
     catalogType = registerOutput<String>('catalogType');
@@ -1258,13 +1303,40 @@ class IcebergCatalog extends pulumi.CustomResource {
     defaultLocation = registerOutput<String>('defaultLocation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    federatedCatalogOptions = registerOutput<IcebergCatalogFederatedCatalogOptions?>('federatedCatalogOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergCatalogFederatedCatalogOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedCatalogOptions =
+        registerOutput<IcebergCatalogFederatedCatalogOptions?>(
+          'federatedCatalogOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IcebergCatalogFederatedCatalogOptions.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     primaryLocation = registerOutput<String?>('primaryLocation');
     project = registerOutput<String>('project');
-    replicas = registerOutput<List<IcebergCatalogReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IcebergCatalogReplica>(guardedValue, (value) => IcebergCatalogReplica.fromMap((value as Map).cast<String, dynamic>())); });
-    restrictedLocationsConfig = registerOutput<IcebergCatalogRestrictedLocationsConfig>('restrictedLocationsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergCatalogRestrictedLocationsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageRegions = registerOutput<List<String>>('storageRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    replicas = registerOutput<List<IcebergCatalogReplica>>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IcebergCatalogReplica.fromMap),
+      ),
+    );
+    restrictedLocationsConfig =
+        registerOutput<IcebergCatalogRestrictedLocationsConfig>(
+          'restrictedLocationsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IcebergCatalogRestrictedLocationsConfig.fromMap,
+          ),
+        );
+    storageRegions = registerOutput<List<String>>(
+      'storageRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1285,13 +1357,40 @@ class IcebergCatalog extends pulumi.CustomResource {
     defaultLocation = registerOutput<String>('defaultLocation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    federatedCatalogOptions = registerOutput<IcebergCatalogFederatedCatalogOptions?>('federatedCatalogOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergCatalogFederatedCatalogOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    federatedCatalogOptions =
+        registerOutput<IcebergCatalogFederatedCatalogOptions?>(
+          'federatedCatalogOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IcebergCatalogFederatedCatalogOptions.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
     primaryLocation = registerOutput<String?>('primaryLocation');
     project = registerOutput<String>('project');
-    replicas = registerOutput<List<IcebergCatalogReplica>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IcebergCatalogReplica>(guardedValue, (value) => IcebergCatalogReplica.fromMap((value as Map).cast<String, dynamic>())); });
-    restrictedLocationsConfig = registerOutput<IcebergCatalogRestrictedLocationsConfig>('restrictedLocationsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IcebergCatalogRestrictedLocationsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageRegions = registerOutput<List<String>>('storageRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    replicas = registerOutput<List<IcebergCatalogReplica>>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IcebergCatalogReplica.fromMap),
+      ),
+    );
+    restrictedLocationsConfig =
+        registerOutput<IcebergCatalogRestrictedLocationsConfig>(
+          'restrictedLocationsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IcebergCatalogRestrictedLocationsConfig.fromMap,
+          ),
+        );
+    storageRegions = registerOutput<List<String>>(
+      'storageRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

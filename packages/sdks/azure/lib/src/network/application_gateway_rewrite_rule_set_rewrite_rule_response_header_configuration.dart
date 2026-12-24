@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration {
+class const ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration({
   /// Header name of the header configuration.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// Header value of the header configuration. To delete a response header set this property to an empty string.
-  final pulumi.Input<String> headerValue;
-
-  /// Creates a new [ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration].
-  /// [headerName] Header name of the header configuration.
-  /// [headerValue] Header value of the header configuration. To delete a response header set this property to an empty string.
-  const ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration({
-    required this.headerName,
-    required this.headerValue,
-  });
-
+  required final pulumi.Input<String> headerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -23,10 +16,10 @@ class ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration {
     };
   }
 
-  factory ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayRewriteRuleSetRewriteRuleResponseHeaderConfiguration(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: pulumi.Input.fromValue(map['headerValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeInput(map['headerValue'], pulumi.decodeString),
     );
   }
 }

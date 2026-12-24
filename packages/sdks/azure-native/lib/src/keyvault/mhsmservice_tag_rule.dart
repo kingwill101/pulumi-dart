@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A rule governing the accessibility of a managed hsm pool from a specific service tags.
-class MHSMServiceTagRule {
+class const MHSMServiceTagRule({
   /// Name of the service tag.
-  final pulumi.Input<String> tag;
-
-  /// Creates a new [MHSMServiceTagRule].
-  /// [tag] Name of the service tag.
-  const MHSMServiceTagRule({
-    required this.tag,
-  });
-
+  required final pulumi.Input<String> tag,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tag': tag,
-    };
+    return <String, dynamic>{'tag': tag};
   }
 
-  factory MHSMServiceTagRule.fromMap(Map<String, dynamic> map) {
-    return MHSMServiceTagRule(
-      tag: pulumi.Input.fromValue(map['tag'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(tag: pulumi.decodeInput(map['tag'], pulumi.decodeString));
   }
 }

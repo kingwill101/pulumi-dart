@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_provider_registration_args.dart';
 import 'resource_provider_registration_feature.dart';
 import 'resource_provider_registration_state.dart';
@@ -274,6 +275,7 @@ class ResourceProviderRegistration extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** The `feature` block allows a Preview Feature to be explicitly Registered or Unregistered for this Resource Provider - once a Feature has been explicitly Registered or Unregistered, it must be specified in the Terraform Configuration (it's not possible to reset this to the default, unspecified, state).
   late final pulumi.Output<List<ResourceProviderRegistrationFeature>?> features;
+
   /// The namespace of the Resource Provider which should be registered. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
 
@@ -286,12 +288,21 @@ class ResourceProviderRegistration extends pulumi.CustomResource {
     ResourceProviderRegistrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceProviderRegistration:ResourceProviderRegistration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    features = registerOutput<List<ResourceProviderRegistrationFeature>?>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceProviderRegistrationFeature>(guardedValue, (value) => ResourceProviderRegistrationFeature.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:core/resourceProviderRegistration:ResourceProviderRegistration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    features = registerOutput<List<ResourceProviderRegistrationFeature>?>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ResourceProviderRegistrationFeature.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -314,12 +325,21 @@ class ResourceProviderRegistration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceProviderRegistration:ResourceProviderRegistration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    features = registerOutput<List<ResourceProviderRegistrationFeature>?>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceProviderRegistrationFeature>(guardedValue, (value) => ResourceProviderRegistrationFeature.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:core/resourceProviderRegistration:ResourceProviderRegistration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    features = registerOutput<List<ResourceProviderRegistrationFeature>?>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ResourceProviderRegistrationFeature.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -332,7 +352,16 @@ class ResourceProviderRegistration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    features = registerOutput<List<ResourceProviderRegistrationFeature>?>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceProviderRegistrationFeature>(guardedValue, (value) => ResourceProviderRegistrationFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    features = registerOutput<List<ResourceProviderRegistrationFeature>?>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ResourceProviderRegistrationFeature.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

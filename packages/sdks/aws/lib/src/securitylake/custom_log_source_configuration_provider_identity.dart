@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomLogSourceConfigurationProviderIdentity {
+class const CustomLogSourceConfigurationProviderIdentity({
   /// The external ID used to estalish trust relationship with the AWS identity.
-  final pulumi.Input<String> externalId;
+  required final pulumi.Input<String> externalId,
+
   /// The AWS identity principal.
-  final pulumi.Input<String> principal;
-
-  /// Creates a new [CustomLogSourceConfigurationProviderIdentity].
-  /// [externalId] The external ID used to estalish trust relationship with the AWS identity.
-  /// [principal] The AWS identity principal.
-  const CustomLogSourceConfigurationProviderIdentity({
-    required this.externalId,
-    required this.principal,
-  });
-
+  required final pulumi.Input<String> principal,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'externalId': externalId,
-      'principal': principal,
-    };
+    return <String, dynamic>{'externalId': externalId, 'principal': principal};
   }
 
-  factory CustomLogSourceConfigurationProviderIdentity.fromMap(Map<String, dynamic> map) {
-    return CustomLogSourceConfigurationProviderIdentity(
-      externalId: pulumi.Input.fromValue(map['externalId'] as String),
-      principal: pulumi.Input.fromValue(map['principal'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalId: pulumi.decodeInput(map['externalId'], pulumi.decodeString),
+      principal: pulumi.decodeInput(map['principal'], pulumi.decodeString),
     );
   }
 }

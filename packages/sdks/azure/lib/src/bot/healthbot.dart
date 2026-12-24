@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'healthbot_args.dart';
 import 'healthbot_state.dart';
 
@@ -189,16 +190,21 @@ import 'healthbot_state.dart';
 class Healthbot extends pulumi.CustomResource {
   /// The management portal url.
   late final pulumi.Output<String> botManagementPortalUrl;
+
   /// Specifies The Azure Region where the resource exists. Changing this force a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies The name of the Healthbot Service resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies The name of the Resource Group in which to create the Healthbot Service. changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name which should be used for the SKU of the service. Possible values are `C0`, `C1`, `F0`, `PES` and `S1`.
   ///
   /// &gt; **Note:** Downgrading to `F0` forces a new resource to be created.
   late final pulumi.Output<String> skuName;
+
   /// A mapping of tags which should be assigned to the service.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -211,17 +217,23 @@ class Healthbot extends pulumi.CustomResource {
     HealthbotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/healthbot:Healthbot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:bot/healthbot:Healthbot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     botManagementPortalUrl = registerOutput<String>('botManagementPortalUrl');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Healthbot] resource's state with the given [name] and [id].
@@ -243,17 +255,23 @@ class Healthbot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/healthbot:Healthbot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/healthbot:Healthbot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botManagementPortalUrl = registerOutput<String>('botManagementPortalUrl');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Healthbot] resource.
@@ -267,9 +285,15 @@ class Healthbot extends pulumi.CustomResource {
       ) {
     botManagementPortalUrl = registerOutput<String>('botManagementPortalUrl');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

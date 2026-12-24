@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_transit_site_lan_args.dart';
 import 'magic_transit_site_lan_nat.dart';
 import 'magic_transit_site_lan_remote_subnet.dart';
@@ -479,21 +480,30 @@ class MagicTransitSiteLan extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<int?> bondId;
+
   /// mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link.
   late final pulumi.Output<bool?> haLink;
+
   /// mark true to use this LAN for source-based breakout traffic
   late final pulumi.Output<bool?> isBreakout;
+
   /// mark true to use this LAN for source-based prioritized traffic
   late final pulumi.Output<bool?> isPrioritized;
   late final pulumi.Output<String?> name;
   late final pulumi.Output<MagicTransitSiteLanNat?> nat;
   late final pulumi.Output<int?> physport;
-  late final pulumi.Output<List<MagicTransitSiteLanRemoteSubnet>?> remoteSubnets;
-  late final pulumi.Output<List<MagicTransitSiteLanRoutedSubnet>?> routedSubnets;
+  late final pulumi.Output<List<MagicTransitSiteLanRemoteSubnet>?>
+  remoteSubnets;
+  late final pulumi.Output<List<MagicTransitSiteLanRoutedSubnet>?>
+  routedSubnets;
+
   /// Identifier
   late final pulumi.Output<String> siteId;
+
   /// If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static*address is required along with secondary and virtual address.
-  late final pulumi.Output<MagicTransitSiteLanStaticAddressing?> staticAddressing;
+  late final pulumi.Output<MagicTransitSiteLanStaticAddressing?>
+  staticAddressing;
+
   /// VLAN ID. Use zero for untagged.
   late final pulumi.Output<int?> vlanTag;
 
@@ -506,23 +516,51 @@ class MagicTransitSiteLan extends pulumi.CustomResource {
     MagicTransitSiteLanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSiteLan:MagicTransitSiteLan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicTransitSiteLan:MagicTransitSiteLan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     bondId = registerOutput<int?>('bondId');
     haLink = registerOutput<bool?>('haLink');
     isBreakout = registerOutput<bool?>('isBreakout');
     isPrioritized = registerOutput<bool?>('isPrioritized');
     this.name = registerOutput<String?>('name');
-    nat = registerOutput<MagicTransitSiteLanNat?>('nat', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLanNat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nat = registerOutput<MagicTransitSiteLanNat?>(
+      'nat',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteLanNat.fromMap),
+    );
     physport = registerOutput<int?>('physport');
-    remoteSubnets = registerOutput<List<MagicTransitSiteLanRemoteSubnet>?>('remoteSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitSiteLanRemoteSubnet>(guardedValue, (value) => MagicTransitSiteLanRemoteSubnet.fromMap((value as Map).cast<String, dynamic>())); });
-    routedSubnets = registerOutput<List<MagicTransitSiteLanRoutedSubnet>?>('routedSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitSiteLanRoutedSubnet>(guardedValue, (value) => MagicTransitSiteLanRoutedSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    remoteSubnets = registerOutput<List<MagicTransitSiteLanRemoteSubnet>?>(
+      'remoteSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MagicTransitSiteLanRemoteSubnet.fromMap,
+        ),
+      ),
+    );
+    routedSubnets = registerOutput<List<MagicTransitSiteLanRoutedSubnet>?>(
+      'routedSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MagicTransitSiteLanRoutedSubnet.fromMap,
+        ),
+      ),
+    );
     siteId = registerOutput<String>('siteId');
-    staticAddressing = registerOutput<MagicTransitSiteLanStaticAddressing?>('staticAddressing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLanStaticAddressing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    staticAddressing = registerOutput<MagicTransitSiteLanStaticAddressing?>(
+      'staticAddressing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicTransitSiteLanStaticAddressing.fromMap,
+      ),
+    );
     vlanTag = registerOutput<int?>('vlanTag');
   }
 
@@ -545,23 +583,51 @@ class MagicTransitSiteLan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSiteLan:MagicTransitSiteLan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicTransitSiteLan:MagicTransitSiteLan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     bondId = registerOutput<int?>('bondId');
     haLink = registerOutput<bool?>('haLink');
     isBreakout = registerOutput<bool?>('isBreakout');
     isPrioritized = registerOutput<bool?>('isPrioritized');
     this.name = registerOutput<String?>('name');
-    nat = registerOutput<MagicTransitSiteLanNat?>('nat', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLanNat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nat = registerOutput<MagicTransitSiteLanNat?>(
+      'nat',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteLanNat.fromMap),
+    );
     physport = registerOutput<int?>('physport');
-    remoteSubnets = registerOutput<List<MagicTransitSiteLanRemoteSubnet>?>('remoteSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitSiteLanRemoteSubnet>(guardedValue, (value) => MagicTransitSiteLanRemoteSubnet.fromMap((value as Map).cast<String, dynamic>())); });
-    routedSubnets = registerOutput<List<MagicTransitSiteLanRoutedSubnet>?>('routedSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitSiteLanRoutedSubnet>(guardedValue, (value) => MagicTransitSiteLanRoutedSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    remoteSubnets = registerOutput<List<MagicTransitSiteLanRemoteSubnet>?>(
+      'remoteSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MagicTransitSiteLanRemoteSubnet.fromMap,
+        ),
+      ),
+    );
+    routedSubnets = registerOutput<List<MagicTransitSiteLanRoutedSubnet>?>(
+      'routedSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MagicTransitSiteLanRoutedSubnet.fromMap,
+        ),
+      ),
+    );
     siteId = registerOutput<String>('siteId');
-    staticAddressing = registerOutput<MagicTransitSiteLanStaticAddressing?>('staticAddressing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLanStaticAddressing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    staticAddressing = registerOutput<MagicTransitSiteLanStaticAddressing?>(
+      'staticAddressing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicTransitSiteLanStaticAddressing.fromMap,
+      ),
+    );
     vlanTag = registerOutput<int?>('vlanTag');
   }
 
@@ -579,13 +645,41 @@ class MagicTransitSiteLan extends pulumi.CustomResource {
     haLink = registerOutput<bool?>('haLink');
     isBreakout = registerOutput<bool?>('isBreakout');
     isPrioritized = registerOutput<bool?>('isPrioritized');
-    this.name = registerOutput<String?>('name');
-    nat = registerOutput<MagicTransitSiteLanNat?>('nat', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLanNat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String?>('name');
+    nat = registerOutput<MagicTransitSiteLanNat?>(
+      'nat',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteLanNat.fromMap),
+    );
     physport = registerOutput<int?>('physport');
-    remoteSubnets = registerOutput<List<MagicTransitSiteLanRemoteSubnet>?>('remoteSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitSiteLanRemoteSubnet>(guardedValue, (value) => MagicTransitSiteLanRemoteSubnet.fromMap((value as Map).cast<String, dynamic>())); });
-    routedSubnets = registerOutput<List<MagicTransitSiteLanRoutedSubnet>?>('routedSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicTransitSiteLanRoutedSubnet>(guardedValue, (value) => MagicTransitSiteLanRoutedSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    remoteSubnets = registerOutput<List<MagicTransitSiteLanRemoteSubnet>?>(
+      'remoteSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MagicTransitSiteLanRemoteSubnet.fromMap,
+        ),
+      ),
+    );
+    routedSubnets = registerOutput<List<MagicTransitSiteLanRoutedSubnet>?>(
+      'routedSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MagicTransitSiteLanRoutedSubnet.fromMap,
+        ),
+      ),
+    );
     siteId = registerOutput<String>('siteId');
-    staticAddressing = registerOutput<MagicTransitSiteLanStaticAddressing?>('staticAddressing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteLanStaticAddressing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    staticAddressing = registerOutput<MagicTransitSiteLanStaticAddressing?>(
+      'staticAddressing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MagicTransitSiteLanStaticAddressing.fromMap,
+      ),
+    );
     vlanTag = registerOutput<int?>('vlanTag');
   }
 }

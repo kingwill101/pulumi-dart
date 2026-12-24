@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_azure_blob_storage_args.dart';
 import 'linked_service_azure_blob_storage_key_vault_sas_token.dart';
 import 'linked_service_azure_blob_storage_sas_token_linked_key_vault_key.dart';
@@ -265,33 +266,50 @@ class LinkedServiceAzureBlobStorage extends pulumi.CustomResource {
   ///
   /// The following supported arguments are specific to Azure Blob Storage Linked Service:
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Linked Service.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The connection string. Conflicts with `connectionStringInsecure`, `sasUri` and `serviceEndpoint`.
   late final pulumi.Output<String?> connectionString;
+
   /// The connection string sent insecurely. Conflicts with `connectionString`, `sasUri` and `serviceEndpoint`.
   ///
   /// &gt; **Note:** `connectionString` uses the Azure [SecureString](https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.management.datafactory.models.securestring) to encrypt the contents within the REST payload sent to Azure whilst the `connectionStringInsecure` is sent as a regular string. Both properties are still sent using SSL/HTTPS. At this time the portal will not decrypt Secure Strings so the `connectionString` property in the portal will show as `******` whilst `connectionStringInsecure` will be viewable in the portal.
   late final pulumi.Output<String?> connectionStringInsecure;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Linked Service.
   late final pulumi.Output<String?> description;
+
   /// The integration runtime reference to associate with the Data Factory Linked Service.
   late final pulumi.Output<String?> integrationRuntimeName;
-  late final pulumi.Output<LinkedServiceAzureBlobStorageKeyVaultSasToken> keyVaultSasToken;
+  late final pulumi.Output<LinkedServiceAzureBlobStorageKeyVaultSasToken>
+  keyVaultSasToken;
+
   /// Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// A map of parameters to associate with the Data Factory Linked Service.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// A `sasTokenLinkedKeyVaultKey` block as defined below. Use this argument to store SAS Token in an existing Key Vault. It needs an existing Key Vault Data Factory Linked Service. A `sasUri` is required.
-  late final pulumi.Output<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey> sasTokenLinkedKeyVaultKey;
+  late final pulumi.Output<
+    LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey
+  >
+  sasTokenLinkedKeyVaultKey;
+
   /// The SAS URI. Conflicts with `connectionStringInsecure`, `connectionString` and `serviceEndpoint`.
   late final pulumi.Output<String?> sasUri;
   late final pulumi.Output<String?> serviceEndpoint;
   late final pulumi.Output<String?> servicePrincipalId;
   late final pulumi.Output<String?> servicePrincipalKey;
-  late final pulumi.Output<LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?> servicePrincipalLinkedKeyVaultKey;
+  late final pulumi.Output<
+    LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?
+  >
+  servicePrincipalLinkedKeyVaultKey;
   late final pulumi.Output<String?> storageKind;
   late final pulumi.Output<String?> tenantId;
   late final pulumi.Output<bool?> useManagedIdentity;
@@ -305,28 +323,82 @@ class LinkedServiceAzureBlobStorage extends pulumi.CustomResource {
     LinkedServiceAzureBlobStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceAzureBlobStorage:LinkedServiceAzureBlobStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['connectionString', 'sasUri', 'serviceEndpoint'],
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
-    connectionStringInsecure = registerOutput<String?>('connectionStringInsecure');
+         'azure:datafactory/linkedServiceAzureBlobStorage:LinkedServiceAzureBlobStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'connectionString',
+           'sasUri',
+           'serviceEndpoint',
+         ],
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
+    connectionStringInsecure = registerOutput<String?>(
+      'connectionStringInsecure',
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultSasToken = registerOutput<LinkedServiceAzureBlobStorageKeyVaultSasToken>('keyVaultSasToken', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageKeyVaultSasToken.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultSasToken =
+        registerOutput<LinkedServiceAzureBlobStorageKeyVaultSasToken>(
+          'keyVaultSasToken',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageKeyVaultSasToken.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    sasTokenLinkedKeyVaultKey = registerOutput<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey>('sasTokenLinkedKeyVaultKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    sasTokenLinkedKeyVaultKey =
+        registerOutput<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey>(
+          'sasTokenLinkedKeyVaultKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.fromMap,
+          ),
+        );
     sasUri = registerOutput<String?>('sasUri', isSecret: true);
-    serviceEndpoint = registerOutput<String?>('serviceEndpoint', isSecret: true);
+    serviceEndpoint = registerOutput<String?>(
+      'serviceEndpoint',
+      isSecret: true,
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
     servicePrincipalKey = registerOutput<String?>('servicePrincipalKey');
-    servicePrincipalLinkedKeyVaultKey = registerOutput<LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?>('servicePrincipalLinkedKeyVaultKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    servicePrincipalLinkedKeyVaultKey =
+        registerOutput<
+          LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?
+        >(
+          'servicePrincipalLinkedKeyVaultKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey
+                .fromMap,
+          ),
+        );
     storageKind = registerOutput<String?>('storageKind');
     tenantId = registerOutput<String?>('tenantId');
     useManagedIdentity = registerOutput<bool?>('useManagedIdentity');
@@ -351,27 +423,77 @@ class LinkedServiceAzureBlobStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceAzureBlobStorage:LinkedServiceAzureBlobStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
-    connectionStringInsecure = registerOutput<String?>('connectionStringInsecure');
+         'azure:datafactory/linkedServiceAzureBlobStorage:LinkedServiceAzureBlobStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
+    connectionStringInsecure = registerOutput<String?>(
+      'connectionStringInsecure',
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultSasToken = registerOutput<LinkedServiceAzureBlobStorageKeyVaultSasToken>('keyVaultSasToken', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageKeyVaultSasToken.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultSasToken =
+        registerOutput<LinkedServiceAzureBlobStorageKeyVaultSasToken>(
+          'keyVaultSasToken',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageKeyVaultSasToken.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    sasTokenLinkedKeyVaultKey = registerOutput<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey>('sasTokenLinkedKeyVaultKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    sasTokenLinkedKeyVaultKey =
+        registerOutput<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey>(
+          'sasTokenLinkedKeyVaultKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.fromMap,
+          ),
+        );
     sasUri = registerOutput<String?>('sasUri', isSecret: true);
-    serviceEndpoint = registerOutput<String?>('serviceEndpoint', isSecret: true);
+    serviceEndpoint = registerOutput<String?>(
+      'serviceEndpoint',
+      isSecret: true,
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
     servicePrincipalKey = registerOutput<String?>('servicePrincipalKey');
-    servicePrincipalLinkedKeyVaultKey = registerOutput<LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?>('servicePrincipalLinkedKeyVaultKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    servicePrincipalLinkedKeyVaultKey =
+        registerOutput<
+          LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?
+        >(
+          'servicePrincipalLinkedKeyVaultKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey
+                .fromMap,
+          ),
+        );
     storageKind = registerOutput<String?>('storageKind');
     tenantId = registerOutput<String?>('tenantId');
     useManagedIdentity = registerOutput<bool?>('useManagedIdentity');
@@ -384,25 +506,79 @@ class LinkedServiceAzureBlobStorage extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['connectionString', 'sasUri', 'serviceEndpoint'],
+        additionalSecretOutputs: const [
+          'connectionString',
+          'sasUri',
+          'serviceEndpoint',
+        ],
         isResourceReference: true,
       ) {
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
-    connectionStringInsecure = registerOutput<String?>('connectionStringInsecure');
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
+    connectionStringInsecure = registerOutput<String?>(
+      'connectionStringInsecure',
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultSasToken = registerOutput<LinkedServiceAzureBlobStorageKeyVaultSasToken>('keyVaultSasToken', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageKeyVaultSasToken.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    sasTokenLinkedKeyVaultKey = registerOutput<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey>('sasTokenLinkedKeyVaultKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultSasToken =
+        registerOutput<LinkedServiceAzureBlobStorageKeyVaultSasToken>(
+          'keyVaultSasToken',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageKeyVaultSasToken.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    sasTokenLinkedKeyVaultKey =
+        registerOutput<LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey>(
+          'sasTokenLinkedKeyVaultKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageSasTokenLinkedKeyVaultKey.fromMap,
+          ),
+        );
     sasUri = registerOutput<String?>('sasUri', isSecret: true);
-    serviceEndpoint = registerOutput<String?>('serviceEndpoint', isSecret: true);
+    serviceEndpoint = registerOutput<String?>(
+      'serviceEndpoint',
+      isSecret: true,
+    );
     servicePrincipalId = registerOutput<String?>('servicePrincipalId');
     servicePrincipalKey = registerOutput<String?>('servicePrincipalKey');
-    servicePrincipalLinkedKeyVaultKey = registerOutput<LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?>('servicePrincipalLinkedKeyVaultKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    servicePrincipalLinkedKeyVaultKey =
+        registerOutput<
+          LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey?
+        >(
+          'servicePrincipalLinkedKeyVaultKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVaultKey
+                .fromMap,
+          ),
+        );
     storageKind = registerOutput<String?>('storageKind');
     tenantId = registerOutput<String?>('tenantId');
     useManagedIdentity = registerOutput<bool?>('useManagedIdentity');

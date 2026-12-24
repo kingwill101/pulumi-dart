@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum TargetHealthReasonEnum implements pulumi.PulumiEnum<String> {
+enum TargetHealthReasonEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   elbInitialHealthChecking("Elb.InitialHealthChecking"),
   elbInternalError("Elb.InternalError"),
   elbRegistrationInProgress("Elb.RegistrationInProgress"),
@@ -15,16 +16,19 @@ enum TargetHealthReasonEnum implements pulumi.PulumiEnum<String> {
   targetResponseCodeMismatch("Target.ResponseCodeMismatch"),
   targetTimeout("Target.Timeout");
 
-  const TargetHealthReasonEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TargetHealthReasonEnum fromValue(String value) {
-    for (final item in TargetHealthReasonEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TargetHealthReasonEnum value: $value');
-  }
+  static TargetHealthReasonEnum fromValue(String value) => switch (value) {
+    "Elb.InitialHealthChecking" => .elbInitialHealthChecking,
+    "Elb.InternalError" => .elbInternalError,
+    "Elb.RegistrationInProgress" => .elbRegistrationInProgress,
+    "Target.DeregistrationInProgress" => .targetDeregistrationInProgress,
+    "Target.FailedHealthChecks" => .targetFailedHealthChecks,
+    "Target.HealthCheckDisabled" => .targetHealthCheckDisabled,
+    "Target.InvalidState" => .targetInvalidState,
+    "Target.IpUnusable" => .targetIpUnusable,
+    "Target.NotInUse" => .targetNotInUse,
+    "Target.NotRegistered" => .targetNotRegistered,
+    "Target.ResponseCodeMismatch" => .targetResponseCodeMismatch,
+    "Target.Timeout" => .targetTimeout,
+    _ => throw ArgumentError('Unknown TargetHealthReasonEnum value: $value'),
+  };
 }

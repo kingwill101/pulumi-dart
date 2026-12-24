@@ -2,13 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DevicePostureIntegrationConfig {
+class const DevicePostureIntegrationConfig({
   /// If present, this id will be passed in the `CF-Access-Client-ID` header when hitting the `apiUrl`.
-  final pulumi.Input<String?>? accessClientId;
+  final pulumi.Input<String?>? accessClientId,
+
   /// If present, this secret will be passed in the `CF-Access-Client-Secret` header when hitting the `apiUrl`.
   ///
   /// This secret will be passed in the `CF-Access-Client-Secret` header when hitting the `apiUrl`.
-  final pulumi.Input<String?>? accessClientSecret;
+  final pulumi.Input<String?>? accessClientSecret,
+
   /// The Workspace One API URL provided in the Workspace One Admin Dashboard.
   ///
   /// The Crowdstrike API URL.
@@ -20,9 +22,11 @@ class DevicePostureIntegrationConfig {
   /// The SentinelOne S2S API URL.
   ///
   /// The Custom Device Posture Integration  API URL.
-  final pulumi.Input<String?>? apiUrl;
+  final pulumi.Input<String?>? apiUrl,
+
   /// The Workspace One Authorization URL depending on your region.
-  final pulumi.Input<String?>? authUrl;
+  final pulumi.Input<String?>? authUrl,
+
   /// The Workspace One client ID provided in the Workspace One Admin Dashboard.
   ///
   /// The Crowdstrike client ID.
@@ -30,9 +34,11 @@ class DevicePostureIntegrationConfig {
   /// The Intune client ID.
   ///
   /// The Kolide client ID.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The Uptycs client secret.
-  final pulumi.Input<String?>? clientKey;
+  final pulumi.Input<String?>? clientKey,
+
   /// The Workspace One client secret provided in the Workspace One Admin Dashboard.
   ///
   /// The Crowdstrike client secret.
@@ -46,34 +52,15 @@ class DevicePostureIntegrationConfig {
   /// The Tanium client secret.
   ///
   /// The SentinelOne S2S client secret.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// The Crowdstrike customer ID.
   ///
   /// The Uptycs customer ID.
   ///
   /// The Intune customer ID.
-  final pulumi.Input<String?>? customerId;
-
-  /// Creates a new [DevicePostureIntegrationConfig].
-  /// [accessClientId] If present, this id will be passed in the `CF-Access-Client-ID` header when hitting the `apiUrl`.
-  /// [accessClientSecret] If present, this secret will be passed in the `CF-Access-Client-Secret` header when hitting the `apiUrl`.
-  /// [apiUrl] The Workspace One API URL provided in the Workspace One Admin Dashboard.
-  /// [authUrl] The Workspace One Authorization URL depending on your region.
-  /// [clientId] The Workspace One client ID provided in the Workspace One Admin Dashboard.
-  /// [clientKey] The Uptycs client secret.
-  /// [clientSecret] The Workspace One client secret provided in the Workspace One Admin Dashboard.
-  /// [customerId] The Crowdstrike customer ID.
-  const DevicePostureIntegrationConfig({
-    this.accessClientId,
-    this.accessClientSecret,
-    this.apiUrl,
-    this.authUrl,
-    this.clientId,
-    this.clientKey,
-    this.clientSecret,
-    this.customerId,
-  });
-
+  final pulumi.Input<String?>? customerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessClientId': ?accessClientId,
@@ -87,16 +74,34 @@ class DevicePostureIntegrationConfig {
     };
   }
 
-  factory DevicePostureIntegrationConfig.fromMap(Map<String, dynamic> map) {
-    return DevicePostureIntegrationConfig(
-      accessClientId: (() { final guardedValue = map['accessClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accessClientSecret: (() { final guardedValue = map['accessClientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      apiUrl: (() { final guardedValue = map['apiUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authUrl: (() { final guardedValue = map['authUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientKey: (() { final guardedValue = map['clientKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessClientId: pulumi.decodeOptionalInput(
+        map['accessClientId'],
+        pulumi.decodeString,
+      ),
+      accessClientSecret: pulumi.decodeOptionalInput(
+        map['accessClientSecret'],
+        pulumi.decodeString,
+      ),
+      apiUrl: pulumi.decodeOptionalInput(map['apiUrl'], pulumi.decodeString),
+      authUrl: pulumi.decodeOptionalInput(map['authUrl'], pulumi.decodeString),
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientKey: pulumi.decodeOptionalInput(
+        map['clientKey'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      customerId: pulumi.decodeOptionalInput(
+        map['customerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

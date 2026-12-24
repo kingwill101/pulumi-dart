@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource Health Status
-enum ResourceHealthStatus implements pulumi.PulumiEnum<String> {
+enum ResourceHealthStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHealthy("Healthy"),
   valueTransientDegraded("TransientDegraded"),
   valuePersistentDegraded("PersistentDegraded"),
@@ -9,16 +10,13 @@ enum ResourceHealthStatus implements pulumi.PulumiEnum<String> {
   valuePersistentUnhealthy("PersistentUnhealthy"),
   valueInvalid("Invalid");
 
-  const ResourceHealthStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceHealthStatus fromValue(String value) {
-    for (final item in ResourceHealthStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceHealthStatus value: $value');
-  }
+  static ResourceHealthStatus fromValue(String value) => switch (value) {
+    "Healthy" => .valueHealthy,
+    "TransientDegraded" => .valueTransientDegraded,
+    "PersistentDegraded" => .valuePersistentDegraded,
+    "TransientUnhealthy" => .valueTransientUnhealthy,
+    "PersistentUnhealthy" => .valuePersistentUnhealthy,
+    "Invalid" => .valueInvalid,
+    _ => throw ArgumentError('Unknown ResourceHealthStatus value: $value'),
+  };
 }

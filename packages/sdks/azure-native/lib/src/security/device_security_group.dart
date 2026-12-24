@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'allowlist_custom_alert_rule_response.dart';
 import 'denylist_custom_alert_rule_response.dart';
 import 'device_security_group_args.dart';
@@ -167,19 +168,30 @@ import 'time_window_custom_alert_rule_response.dart';
 /// ```
 class DeviceSecurityGroup extends pulumi.CustomResource {
   /// The allow-list custom alert rules.
-  late final pulumi.Output<List<AllowlistCustomAlertRuleResponse>?> allowlistRules;
+  late final pulumi.Output<List<AllowlistCustomAlertRuleResponse>?>
+  allowlistRules;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The deny-list custom alert rules.
-  late final pulumi.Output<List<DenylistCustomAlertRuleResponse>?> denylistRules;
+  late final pulumi.Output<List<DenylistCustomAlertRuleResponse>?>
+  denylistRules;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The list of custom alert threshold rules.
-  late final pulumi.Output<List<ThresholdCustomAlertRuleResponse>?> thresholdRules;
+  late final pulumi.Output<List<ThresholdCustomAlertRuleResponse>?>
+  thresholdRules;
+
   /// The list of custom alert time-window rules.
-  late final pulumi.Output<List<TimeWindowCustomAlertRuleResponse>?> timeWindowRules;
+  late final pulumi.Output<List<TimeWindowCustomAlertRuleResponse>?>
+  timeWindowRules;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -192,18 +204,58 @@ class DeviceSecurityGroup extends pulumi.CustomResource {
     DeviceSecurityGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:DeviceSecurityGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowlistRules = registerOutput<List<AllowlistCustomAlertRuleResponse>?>('allowlistRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AllowlistCustomAlertRuleResponse>(guardedValue, (value) => AllowlistCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:security:DeviceSecurityGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowlistRules = registerOutput<List<AllowlistCustomAlertRuleResponse>?>(
+      'allowlistRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AllowlistCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    denylistRules = registerOutput<List<DenylistCustomAlertRuleResponse>?>('denylistRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenylistCustomAlertRuleResponse>(guardedValue, (value) => DenylistCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    denylistRules = registerOutput<List<DenylistCustomAlertRuleResponse>?>(
+      'denylistRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenylistCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    thresholdRules = registerOutput<List<ThresholdCustomAlertRuleResponse>?>('thresholdRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThresholdCustomAlertRuleResponse>(guardedValue, (value) => ThresholdCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    timeWindowRules = registerOutput<List<TimeWindowCustomAlertRuleResponse>?>('timeWindowRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TimeWindowCustomAlertRuleResponse>(guardedValue, (value) => TimeWindowCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    thresholdRules = registerOutput<List<ThresholdCustomAlertRuleResponse>?>(
+      'thresholdRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ThresholdCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
+    timeWindowRules = registerOutput<List<TimeWindowCustomAlertRuleResponse>?>(
+      'timeWindowRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TimeWindowCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -216,13 +268,53 @@ class DeviceSecurityGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowlistRules = registerOutput<List<AllowlistCustomAlertRuleResponse>?>('allowlistRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AllowlistCustomAlertRuleResponse>(guardedValue, (value) => AllowlistCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    allowlistRules = registerOutput<List<AllowlistCustomAlertRuleResponse>?>(
+      'allowlistRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AllowlistCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    denylistRules = registerOutput<List<DenylistCustomAlertRuleResponse>?>('denylistRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenylistCustomAlertRuleResponse>(guardedValue, (value) => DenylistCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    thresholdRules = registerOutput<List<ThresholdCustomAlertRuleResponse>?>('thresholdRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThresholdCustomAlertRuleResponse>(guardedValue, (value) => ThresholdCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    timeWindowRules = registerOutput<List<TimeWindowCustomAlertRuleResponse>?>('timeWindowRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TimeWindowCustomAlertRuleResponse>(guardedValue, (value) => TimeWindowCustomAlertRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    denylistRules = registerOutput<List<DenylistCustomAlertRuleResponse>?>(
+      'denylistRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenylistCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    thresholdRules = registerOutput<List<ThresholdCustomAlertRuleResponse>?>(
+      'thresholdRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ThresholdCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
+    timeWindowRules = registerOutput<List<TimeWindowCustomAlertRuleResponse>?>(
+      'timeWindowRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TimeWindowCustomAlertRuleResponse.fromMap,
+        ),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

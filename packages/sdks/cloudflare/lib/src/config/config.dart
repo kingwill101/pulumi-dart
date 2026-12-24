@@ -94,8 +94,8 @@ class CloudflareConfig {
     return raw;
   }
 
-  bool get userAgentOperatorSuffixIsSecret => _isSecret('userAgentOperatorSuffix');
-
+  bool get userAgentOperatorSuffixIsSecret =>
+      _isSecret('userAgentOperatorSuffix');
 }
 
 const config = CloudflareConfig();

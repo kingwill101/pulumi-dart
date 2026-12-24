@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A feature for gallery image.
-class GalleryImageFeatureResponse {
+class const GalleryImageFeatureResponse({
   /// The name of the gallery image feature.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The minimum gallery image version which supports this feature.
-  final pulumi.Input<String?>? startsAtVersion;
+  final pulumi.Input<String?>? startsAtVersion,
+
   /// The value of the gallery image feature.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GalleryImageFeatureResponse].
-  /// [name] The name of the gallery image feature.
-  /// [startsAtVersion] The minimum gallery image version which supports this feature.
-  /// [value] The value of the gallery image feature.
-  const GalleryImageFeatureResponse({
-    this.name,
-    this.startsAtVersion,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,14 @@ class GalleryImageFeatureResponse {
     };
   }
 
-  factory GalleryImageFeatureResponse.fromMap(Map<String, dynamic> map) {
-    return GalleryImageFeatureResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startsAtVersion: (() { final guardedValue = map['startsAtVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      startsAtVersion: pulumi.decodeOptionalInput(
+        map['startsAtVersion'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

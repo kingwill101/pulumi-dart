@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties for creating a custom image from a VHD.
-class CustomImagePropertiesCustom {
+class const CustomImagePropertiesCustom({
   /// The image name.
-  final pulumi.Input<String?>? imageName;
+  final pulumi.Input<String?>? imageName,
+
   /// The OS type of the custom image (i.e. Windows, Linux)
-  final pulumi.Input<dynamic> osType;
+  required final pulumi.Input<dynamic> osType,
+
   /// Indicates whether sysprep has been run on the VHD.
-  final pulumi.Input<bool?>? sysPrep;
-
-  /// Creates a new [CustomImagePropertiesCustom].
-  /// [imageName] The image name.
-  /// [osType] The OS type of the custom image (i.e. Windows, Linux)
-  /// [sysPrep] Indicates whether sysprep has been run on the VHD.
-  const CustomImagePropertiesCustom({
-    this.imageName,
-    required this.osType,
-    this.sysPrep,
-  });
-
+  final pulumi.Input<bool?>? sysPrep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageName': ?imageName,
@@ -29,11 +21,14 @@ class CustomImagePropertiesCustom {
     };
   }
 
-  factory CustomImagePropertiesCustom.fromMap(Map<String, dynamic> map) {
-    return CustomImagePropertiesCustom(
-      imageName: (() { final guardedValue = map['imageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osType: pulumi.Input.fromValue(map['osType']),
-      sysPrep: (() { final guardedValue = map['sysPrep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageName: pulumi.decodeOptionalInput(
+        map['imageName'],
+        pulumi.decodeString,
+      ),
+      osType: pulumi.decodeInput(map['osType'], (value) => value),
+      sysPrep: pulumi.decodeOptionalInput(map['sysPrep'], pulumi.decodeBool),
     );
   }
 }

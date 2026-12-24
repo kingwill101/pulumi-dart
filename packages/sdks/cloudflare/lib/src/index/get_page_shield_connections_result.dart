@@ -1,61 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPageShieldConnections.
-class GetPageShieldConnectionsResult {
-  final String? addedAt;
-  /// Identifier
-  final String? connectionId;
-  final bool? domainReportedMalicious;
-  final String? firstPageUrl;
-  final String? firstSeenAt;
-  final String? host;
-  /// Identifier
-  final String? id;
-  final String? lastSeenAt;
-  final List<String>? maliciousDomainCategories;
-  final List<String>? maliciousUrlCategories;
-  final List<String>? pageUrls;
-  final String? url;
-  final bool? urlContainsCdnCgiPath;
-  final bool? urlReportedMalicious;
-  /// Identifier
-  final String? zoneId;
+class const GetPageShieldConnectionsResult({
+  final String? addedAt,
 
-  /// Creates a new [GetPageShieldConnectionsResult].
-  /// [addedAt] Optional.
-  /// [connectionId] Identifier
-  /// [domainReportedMalicious] Optional.
-  /// [firstPageUrl] Optional.
-  /// [firstSeenAt] Optional.
-  /// [host] Optional.
-  /// [id] Identifier
-  /// [lastSeenAt] Optional.
-  /// [maliciousDomainCategories] Optional.
-  /// [maliciousUrlCategories] Optional.
-  /// [pageUrls] Optional.
-  /// [url] Optional.
-  /// [urlContainsCdnCgiPath] Optional.
-  /// [urlReportedMalicious] Optional.
-  /// [zoneId] Identifier
-  const GetPageShieldConnectionsResult({
-    this.addedAt,
-    this.connectionId,
-    this.domainReportedMalicious,
-    this.firstPageUrl,
-    this.firstSeenAt,
-    this.host,
-    this.id,
-    this.lastSeenAt,
-    this.maliciousDomainCategories,
-    this.maliciousUrlCategories,
-    this.pageUrls,
-    this.url,
-    this.urlContainsCdnCgiPath,
-    this.urlReportedMalicious,
-    this.zoneId,
-  });
+  /// Identifier
+  final String? connectionId,
+  final bool? domainReportedMalicious,
+  final String? firstPageUrl,
+  final String? firstSeenAt,
+  final String? host,
 
+  /// Identifier
+  final String? id,
+  final String? lastSeenAt,
+  final List<String>? maliciousDomainCategories,
+  final List<String>? maliciousUrlCategories,
+  final List<String>? pageUrls,
+  final String? url,
+  final bool? urlContainsCdnCgiPath,
+  final bool? urlReportedMalicious,
+
+  /// Identifier
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addedAt': ?addedAt,
@@ -76,23 +46,50 @@ class GetPageShieldConnectionsResult {
     };
   }
 
-  factory GetPageShieldConnectionsResult.fromMap(Map<String, dynamic> map) {
-    return GetPageShieldConnectionsResult(
-      addedAt: (() { final guardedValue = map['addedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionId: (() { final guardedValue = map['connectionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainReportedMalicious: (() { final guardedValue = map['domainReportedMalicious']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      firstPageUrl: (() { final guardedValue = map['firstPageUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      firstSeenAt: (() { final guardedValue = map['firstSeenAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastSeenAt: (() { final guardedValue = map['lastSeenAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maliciousDomainCategories: (() { final guardedValue = map['maliciousDomainCategories']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      maliciousUrlCategories: (() { final guardedValue = map['maliciousUrlCategories']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      pageUrls: (() { final guardedValue = map['pageUrls']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      urlContainsCdnCgiPath: (() { final guardedValue = map['urlContainsCdnCgiPath']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      urlReportedMalicious: (() { final guardedValue = map['urlReportedMalicious']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addedAt: pulumi.decodeOptional(map['addedAt'], pulumi.decodeString),
+      connectionId: pulumi.decodeOptional(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      domainReportedMalicious: pulumi.decodeOptional(
+        map['domainReportedMalicious'],
+        pulumi.decodeBool,
+      ),
+      firstPageUrl: pulumi.decodeOptional(
+        map['firstPageUrl'],
+        pulumi.decodeString,
+      ),
+      firstSeenAt: pulumi.decodeOptional(
+        map['firstSeenAt'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeOptional(map['host'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastSeenAt: pulumi.decodeOptional(map['lastSeenAt'], pulumi.decodeString),
+      maliciousDomainCategories: pulumi.decodeOptional(
+        map['maliciousDomainCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maliciousUrlCategories: pulumi.decodeOptional(
+        map['maliciousUrlCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      pageUrls: pulumi.decodeOptional(
+        map['pageUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      url: pulumi.decodeOptional(map['url'], pulumi.decodeString),
+      urlContainsCdnCgiPath: pulumi.decodeOptional(
+        map['urlContainsCdnCgiPath'],
+        pulumi.decodeBool,
+      ),
+      urlReportedMalicious: pulumi.decodeOptional(
+        map['urlReportedMalicious'],
+        pulumi.decodeBool,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

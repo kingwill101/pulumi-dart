@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The type of field.
-enum GoogleCloudDataplexV1SchemaSchemaFieldType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDataplexV1SchemaSchemaFieldType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   boolean("BOOLEAN"),
   byte("BYTE"),
@@ -19,16 +21,26 @@ enum GoogleCloudDataplexV1SchemaSchemaFieldType implements pulumi.PulumiEnum<Str
   record("RECORD"),
   null_("NULL");
 
-  const GoogleCloudDataplexV1SchemaSchemaFieldType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDataplexV1SchemaSchemaFieldType fromValue(String value) {
-    for (final item in GoogleCloudDataplexV1SchemaSchemaFieldType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDataplexV1SchemaSchemaFieldType value: $value');
-  }
+  static GoogleCloudDataplexV1SchemaSchemaFieldType fromValue(String value) =>
+      switch (value) {
+        "TYPE_UNSPECIFIED" => .typeUnspecified,
+        "BOOLEAN" => .boolean,
+        "BYTE" => .byte,
+        "INT16" => .int16,
+        "INT32" => .int32,
+        "INT64" => .int64,
+        "FLOAT" => .float,
+        "DOUBLE" => .double_,
+        "DECIMAL" => .decimal,
+        "STRING" => .string_,
+        "BINARY" => .binary,
+        "TIMESTAMP" => .timestamp,
+        "DATE" => .date,
+        "TIME" => .time,
+        "RECORD" => .record,
+        "NULL" => .null_,
+        _ => throw ArgumentError(
+          'Unknown GoogleCloudDataplexV1SchemaSchemaFieldType value: $value',
+        ),
+      };
 }

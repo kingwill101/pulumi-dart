@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_args.dart';
 import 'endpoint_state.dart';
 
@@ -322,6 +323,7 @@ import 'endpoint_state.dart';
 class Endpoint extends pulumi.CustomResource {
   /// Creation timestamp in RFC 3339 text format.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -329,26 +331,36 @@ class Endpoint extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of the endpoint.
   late final pulumi.Output<String?> description;
+
   /// URL of the endpoint's network address to which traffic is to be sent by Packet Mirroring.
   late final pulumi.Output<String> endpointForwardingRule;
+
   /// Internal IP address of the endpoint's network entry point.
   late final pulumi.Output<String> endpointIp;
+
   /// The location for the endpoint.
   late final pulumi.Output<String> location;
+
   /// Name of the endpoint in the format projects/{project_id}/locations/{locationId}/endpoints/{endpointId}.
   late final pulumi.Output<String> name;
+
   /// Name of the VPC network that is connected to the IDS endpoint. This can either contain the VPC network name itself (like "src-net") or the full URL to the network (like "projects/{project_id}/global/networks/src-net").
   late final pulumi.Output<String> network;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The minimum alert severity level that is reported by the endpoint.
   /// Possible values are: `INFORMATIONAL`, `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.
   late final pulumi.Output<String> severity;
+
   /// Configuration for threat IDs excluded from generating alerts. Limit: 99 IDs.
   late final pulumi.Output<List<String>?> threatExceptions;
+
   /// Last update timestamp in RFC 3339 text format.
   late final pulumi.Output<String> updateTime;
 
@@ -361,11 +373,11 @@ class Endpoint extends pulumi.CustomResource {
     EndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudids/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:cloudids/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -376,7 +388,13 @@ class Endpoint extends pulumi.CustomResource {
     network = registerOutput<String>('network');
     project = registerOutput<String>('project');
     severity = registerOutput<String>('severity');
-    threatExceptions = registerOutput<List<String>?>('threatExceptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    threatExceptions = registerOutput<List<String>?>(
+      'threatExceptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -399,11 +417,11 @@ class Endpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudids/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:cloudids/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -414,7 +432,13 @@ class Endpoint extends pulumi.CustomResource {
     network = registerOutput<String>('network');
     project = registerOutput<String>('project');
     severity = registerOutput<String>('severity');
-    threatExceptions = registerOutput<List<String>?>('threatExceptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    threatExceptions = registerOutput<List<String>?>(
+      'threatExceptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -433,11 +457,17 @@ class Endpoint extends pulumi.CustomResource {
     endpointForwardingRule = registerOutput<String>('endpointForwardingRule');
     endpointIp = registerOutput<String>('endpointIp');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     project = registerOutput<String>('project');
     severity = registerOutput<String>('severity');
-    threatExceptions = registerOutput<List<String>?>('threatExceptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    threatExceptions = registerOutput<List<String>?>(
+      'threatExceptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

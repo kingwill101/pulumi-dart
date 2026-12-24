@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'restored_logs_response.dart';
 import 'result_statistics_response.dart';
 import 'schema_response.dart';
@@ -229,36 +230,52 @@ import 'table_args.dart';
 class Table extends pulumi.CustomResource {
   /// The tables long-term retention in days. Calculated as (totalRetentionInDays-retentionInDays).
   late final pulumi.Output<int> archiveRetentionInDays;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The timestamp that table plan was last modified (UTC).
   late final pulumi.Output<String> lastPlanModifiedDate;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Instruct the system how to handle and charge the logs ingested to this table.
   late final pulumi.Output<String?> plan;
+
   /// The protection level of the table. Determines the default data access isolation behavior.
   late final pulumi.Output<String?> protectionLevel;
+
   /// Table's current provisioning state. If set to 'updating', indicates a resource lock due to ongoing operation, forbidding any update to the table until the ongoing operation is concluded.
   late final pulumi.Output<String> provisioningState;
+
   /// Parameters of the restore operation that initiated this table.
   late final pulumi.Output<RestoredLogsResponse?> restoredLogs;
+
   /// Search job execution statistics.
   late final pulumi.Output<ResultStatisticsResponse> resultStatistics;
+
   /// In Analytics table: the tables analytics retention in days, between 4 and 730. Setting this property to -1 will default to the workspace retention. In Basic and Auxiliary table: read only property.
   late final pulumi.Output<int?> retentionInDays;
+
   /// True - Value originates from workspace retention in days, False - Customer specific.
   late final pulumi.Output<bool> retentionInDaysAsDefault;
+
   /// Table schema.
   late final pulumi.Output<SchemaResponse?> schema;
+
   /// Parameters of the search job that initiated this table.
   late final pulumi.Output<SearchResultsResponse?> searchResults;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The table total retention in days, between 4 and 4383. Setting this property to -1 will default to retentionInDays.
   late final pulumi.Output<int?> totalRetentionInDays;
+
   /// True - Value originates from retention in days, False - Customer specific.
   late final pulumi.Output<bool> totalRetentionInDaysAsDefault;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -266,16 +283,13 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_operationalinsights_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:operationalinsights:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:operationalinsights:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     archiveRetentionInDays = registerOutput<int>('archiveRetentionInDays');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     lastPlanModifiedDate = registerOutput<String>('lastPlanModifiedDate');
@@ -283,15 +297,37 @@ class Table extends pulumi.CustomResource {
     plan = registerOutput<String?>('plan');
     protectionLevel = registerOutput<String?>('protectionLevel');
     provisioningState = registerOutput<String>('provisioningState');
-    restoredLogs = registerOutput<RestoredLogsResponse?>('restoredLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoredLogsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resultStatistics = registerOutput<ResultStatisticsResponse>('resultStatistics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResultStatisticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restoredLogs = registerOutput<RestoredLogsResponse?>(
+      'restoredLogs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RestoredLogsResponse.fromMap),
+    );
+    resultStatistics = registerOutput<ResultStatisticsResponse>(
+      'resultStatistics',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResultStatisticsResponse.fromMap),
+    );
     retentionInDays = registerOutput<int?>('retentionInDays');
     retentionInDaysAsDefault = registerOutput<bool>('retentionInDaysAsDefault');
-    schema = registerOutput<SchemaResponse?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SchemaResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    searchResults = registerOutput<SearchResultsResponse?>('searchResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchResultsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<SchemaResponse?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SchemaResponse.fromMap),
+    );
+    searchResults = registerOutput<SearchResultsResponse?>(
+      'searchResults',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SearchResultsResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
-    totalRetentionInDaysAsDefault = registerOutput<bool>('totalRetentionInDaysAsDefault');
+    totalRetentionInDaysAsDefault = registerOutput<bool>(
+      'totalRetentionInDaysAsDefault',
+    );
     type = registerOutput<String>('type');
   }
 
@@ -307,19 +343,41 @@ class Table extends pulumi.CustomResource {
     archiveRetentionInDays = registerOutput<int>('archiveRetentionInDays');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     lastPlanModifiedDate = registerOutput<String>('lastPlanModifiedDate');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     plan = registerOutput<String?>('plan');
     protectionLevel = registerOutput<String?>('protectionLevel');
     provisioningState = registerOutput<String>('provisioningState');
-    restoredLogs = registerOutput<RestoredLogsResponse?>('restoredLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoredLogsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resultStatistics = registerOutput<ResultStatisticsResponse>('resultStatistics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResultStatisticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restoredLogs = registerOutput<RestoredLogsResponse?>(
+      'restoredLogs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RestoredLogsResponse.fromMap),
+    );
+    resultStatistics = registerOutput<ResultStatisticsResponse>(
+      'resultStatistics',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResultStatisticsResponse.fromMap),
+    );
     retentionInDays = registerOutput<int?>('retentionInDays');
     retentionInDaysAsDefault = registerOutput<bool>('retentionInDaysAsDefault');
-    schema = registerOutput<SchemaResponse?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SchemaResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    searchResults = registerOutput<SearchResultsResponse?>('searchResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchResultsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<SchemaResponse?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SchemaResponse.fromMap),
+    );
+    searchResults = registerOutput<SearchResultsResponse?>(
+      'searchResults',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SearchResultsResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     totalRetentionInDays = registerOutput<int?>('totalRetentionInDays');
-    totalRetentionInDaysAsDefault = registerOutput<bool>('totalRetentionInDaysAsDefault');
+    totalRetentionInDaysAsDefault = registerOutput<bool>(
+      'totalRetentionInDaysAsDefault',
+    );
     type = registerOutput<String>('type');
   }
 }

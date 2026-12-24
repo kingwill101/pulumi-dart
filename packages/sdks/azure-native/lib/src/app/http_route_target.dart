@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Targets - Container App Names, Revision Names, Labels.
-class HttpRouteTarget {
+class const HttpRouteTarget({
   /// Container App Name to route requests to
-  final pulumi.Input<String> containerApp;
+  required final pulumi.Input<String> containerApp,
+
   /// Label/Revision to route requests to
-  final pulumi.Input<String?>? label;
+  final pulumi.Input<String?>? label,
+
   /// Revision to route requests to
-  final pulumi.Input<String?>? revision;
+  final pulumi.Input<String?>? revision,
+
   /// Weighted routing
-  final pulumi.Input<int?>? weight;
-
-  /// Creates a new [HttpRouteTarget].
-  /// [containerApp] Container App Name to route requests to
-  /// [label] Label/Revision to route requests to
-  /// [revision] Revision to route requests to
-  /// [weight] Weighted routing
-  const HttpRouteTarget({
-    required this.containerApp,
-    this.label,
-    this.revision,
-    this.weight,
-  });
-
+  final pulumi.Input<int?>? weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerApp': containerApp,
@@ -34,12 +25,18 @@ class HttpRouteTarget {
     };
   }
 
-  factory HttpRouteTarget.fromMap(Map<String, dynamic> map) {
-    return HttpRouteTarget(
-      containerApp: pulumi.Input.fromValue(map['containerApp'] as String),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      weight: (() { final guardedValue = map['weight']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerApp: pulumi.decodeInput(
+        map['containerApp'],
+        pulumi.decodeString,
+      ),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      revision: pulumi.decodeOptionalInput(
+        map['revision'],
+        pulumi.decodeString,
+      ),
+      weight: pulumi.decodeOptionalInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

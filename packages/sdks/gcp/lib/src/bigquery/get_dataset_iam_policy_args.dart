@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatasetIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_get_dataset_iam_policy_get_dataset_iam_policy_args_doc}
-class GetDatasetIamPolicyArgs {
+class const GetDatasetIamPolicyArgs({
   /// The dataset ID.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDatasetIamPolicyArgs].
-  /// [datasetId] The dataset ID.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetDatasetIamPolicyArgs({
-    required this.datasetId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasetId': datasetId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'datasetId': datasetId, 'project': ?project};
   }
 
-  factory GetDatasetIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatasetIamPolicyArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

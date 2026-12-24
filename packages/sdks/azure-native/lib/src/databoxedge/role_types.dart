@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Role type.
-enum RoleTypes implements pulumi.PulumiEnum<String> {
+enum RoleTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIOT("IOT"),
   valueASA("ASA"),
   valueFunctions("Functions"),
@@ -10,16 +11,14 @@ enum RoleTypes implements pulumi.PulumiEnum<String> {
   valueCloudEdgeManagement("CloudEdgeManagement"),
   valueKubernetes("Kubernetes");
 
-  const RoleTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoleTypes fromValue(String value) {
-    for (final item in RoleTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoleTypes value: $value');
-  }
+  static RoleTypes fromValue(String value) => switch (value) {
+    "IOT" => .valueIOT,
+    "ASA" => .valueASA,
+    "Functions" => .valueFunctions,
+    "Cognitive" => .valueCognitive,
+    "MEC" => .valueMEC,
+    "CloudEdgeManagement" => .valueCloudEdgeManagement,
+    "Kubernetes" => .valueKubernetes,
+    _ => throw ArgumentError('Unknown RoleTypes value: $value'),
+  };
 }

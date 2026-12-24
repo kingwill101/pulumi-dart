@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityPolicyRuleMatchConfig {
+class const SecurityPolicyRuleMatchConfig({
   /// CIDR IP address range. Maximum number of srcIpRanges allowed is 10.
-  final pulumi.Input<List<String>?>? srcIpRanges;
-
-  /// Creates a new [SecurityPolicyRuleMatchConfig].
-  /// [srcIpRanges] CIDR IP address range. Maximum number of srcIpRanges allowed is 10.
-  const SecurityPolicyRuleMatchConfig({
-    this.srcIpRanges,
-  });
-
+  final pulumi.Input<List<String>?>? srcIpRanges,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'srcIpRanges': ?srcIpRanges,
-    };
+    return <String, dynamic>{'srcIpRanges': ?srcIpRanges};
   }
 
-  factory SecurityPolicyRuleMatchConfig.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyRuleMatchConfig(
-      srcIpRanges: (() { final guardedValue = map['srcIpRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      srcIpRanges: pulumi.decodeOptionalInput(
+        map['srcIpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

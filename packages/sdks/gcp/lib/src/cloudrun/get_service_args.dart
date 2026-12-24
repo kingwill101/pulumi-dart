@@ -6,28 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_cloudrun_get_service_get_service_args_doc}
-class GetServiceArgs {
+class const GetServiceArgs({
   /// The location of the cloud run instance. eg us-central1
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Name must be unique within a Google Cloud project and region.
   /// Is required when creating resources. Name is primarily intended
   /// for creation idempotence and configuration definition. Cannot be updated.
   /// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetServiceArgs].
-  /// [location] The location of the cloud run instance. eg us-central1
-  /// [name] Name must be unique within a Google Cloud project and region.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetServiceArgs({
-    required this.location,
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -36,11 +28,11 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

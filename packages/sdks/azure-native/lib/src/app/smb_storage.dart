@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SMB storage properties
-class SmbStorage {
+class const SmbStorage({
   /// Access mode for storage
-  final pulumi.Input<dynamic>? accessMode;
+  final pulumi.Input<dynamic>? accessMode,
+
   /// The domain name for the user.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// The host name or IP address of the SMB server.
-  final pulumi.Input<String?>? host;
+  final pulumi.Input<String?>? host,
+
   /// The password for the user.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The path to the SMB shared folder.
-  final pulumi.Input<String?>? shareName;
+  final pulumi.Input<String?>? shareName,
+
   /// The user to log on to the SMB server.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [SmbStorage].
-  /// [accessMode] Access mode for storage
-  /// [domain] The domain name for the user.
-  /// [host] The host name or IP address of the SMB server.
-  /// [password] The password for the user.
-  /// [shareName] The path to the SMB shared folder.
-  /// [username] The user to log on to the SMB server.
-  const SmbStorage({
-    this.accessMode,
-    this.domain,
-    this.host,
-    this.password,
-    this.shareName,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessMode': ?accessMode,
@@ -44,14 +33,26 @@ class SmbStorage {
     };
   }
 
-  factory SmbStorage.fromMap(Map<String, dynamic> map) {
-    return SmbStorage(
-      accessMode: (() { final guardedValue = map['accessMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shareName: (() { final guardedValue = map['shareName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessMode: pulumi.decodeOptionalInput(
+        map['accessMode'],
+        (value) => value,
+      ),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      shareName: pulumi.decodeOptionalInput(
+        map['shareName'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSuppression.
 /// {@endtemplate}
 /// {@macro pulumi_advisor_get_suppression_args_doc}
-class GetSuppressionArgs {
+class const GetSuppressionArgs({
   /// The name of the suppression.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The recommendation ID.
-  final pulumi.Input<String> recommendationId;
+  required final pulumi.Input<String> recommendationId,
+
   /// The fully qualified Azure Resource Manager identifier of the resource to which the recommendation applies.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetSuppressionArgs].
-  /// [name] The name of the suppression.
-  /// [recommendationId] The recommendation ID.
-  /// [resourceUri] The fully qualified Azure Resource Manager identifier of the resource to which the recommendation applies.
-  const GetSuppressionArgs({
-    required this.name,
-    required this.recommendationId,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,14 @@ class GetSuppressionArgs {
     };
   }
 
-  factory GetSuppressionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSuppressionArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      recommendationId: pulumi.Input.fromValue(map['recommendationId'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      recommendationId: pulumi.decodeInput(
+        map['recommendationId'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

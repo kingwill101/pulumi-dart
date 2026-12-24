@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_named_value_args.dart';
 import 'workspace_named_value_state.dart';
 import 'workspace_named_value_value_from_key_vault.dart';
@@ -335,24 +336,31 @@ import 'workspace_named_value_value_from_key_vault.dart';
 class WorkspaceNamedValue extends pulumi.CustomResource {
   /// The ID of the API Management Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementWorkspaceId;
+
   /// The display name of this API Management Workspace Named Value.
   late final pulumi.Output<String> displayName;
+
   /// The name of the API Management Workspace Named Value. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies whether the API Management Workspace Named Value is secret. Defaults to `false`.
   ///
   /// &gt; **Note:** Setting the field `secret` to `true` does not make this field sensitive in Terraform, instead it marks the value as secret and encrypts the value in Azure.
   late final pulumi.Output<bool?> secret;
+
   /// A list of tags to be applied to the API Management Workspace Named Value.
   late final pulumi.Output<List<String>?> tags;
+
   /// The value of this API Management Workspace Named Value.
   ///
   /// &gt; **Note:** Exactly one of `value` or `valueFromKeyVault` must be specified.
   late final pulumi.Output<String?> value;
+
   /// A `valueFromKeyVault` block as defined below.
   ///
   /// &gt; **Note:** Exactly one of `value` or `valueFromKeyVault` must be specified. If `valueFromKeyVault` is specified, `secret` must also be set to `true`.
-  late final pulumi.Output<WorkspaceNamedValueValueFromKeyVault?> valueFromKeyVault;
+  late final pulumi.Output<WorkspaceNamedValueValueFromKeyVault?>
+  valueFromKeyVault;
 
   /// Creates a new [WorkspaceNamedValue].
   /// [name] The Pulumi resource name.
@@ -363,19 +371,33 @@ class WorkspaceNamedValue extends pulumi.CustomResource {
     WorkspaceNamedValueArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspaceNamedValue:WorkspaceNamedValue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+         'azure:apimanagement/workspaceNamedValue:WorkspaceNamedValue',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     secret = registerOutput<bool?>('secret');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
-    valueFromKeyVault = registerOutput<WorkspaceNamedValueValueFromKeyVault?>('valueFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceNamedValueValueFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    valueFromKeyVault = registerOutput<WorkspaceNamedValueValueFromKeyVault?>(
+      'valueFromKeyVault',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceNamedValueValueFromKeyVault.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [WorkspaceNamedValue] resource's state with the given [name] and [id].
@@ -397,18 +419,32 @@ class WorkspaceNamedValue extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspaceNamedValue:WorkspaceNamedValue',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+         'azure:apimanagement/workspaceNamedValue:WorkspaceNamedValue',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     secret = registerOutput<bool?>('secret');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
-    valueFromKeyVault = registerOutput<WorkspaceNamedValueValueFromKeyVault?>('valueFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceNamedValueValueFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    valueFromKeyVault = registerOutput<WorkspaceNamedValueValueFromKeyVault?>(
+      'valueFromKeyVault',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceNamedValueValueFromKeyVault.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WorkspaceNamedValue] resource.
@@ -418,15 +454,29 @@ class WorkspaceNamedValue extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     secret = registerOutput<bool?>('secret');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
-    valueFromKeyVault = registerOutput<WorkspaceNamedValueValueFromKeyVault?>('valueFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceNamedValueValueFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    valueFromKeyVault = registerOutput<WorkspaceNamedValueValueFromKeyVault?>(
+      'valueFromKeyVault',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceNamedValueValueFromKeyVault.fromMap,
+      ),
+    );
   }
 }

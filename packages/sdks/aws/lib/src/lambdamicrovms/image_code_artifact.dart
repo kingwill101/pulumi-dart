@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ImageCodeArtifact {
+class const ImageCodeArtifact({
   /// S3 URI of the zip archive containing the application code and Dockerfile (e.g., `s3://bucket/code.zip`).
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [ImageCodeArtifact].
-  /// [uri] S3 URI of the zip archive containing the application code and Dockerfile (e.g., `s3://bucket/code.zip`).
-  const ImageCodeArtifact({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory ImageCodeArtifact.fromMap(Map<String, dynamic> map) {
-    return ImageCodeArtifact(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

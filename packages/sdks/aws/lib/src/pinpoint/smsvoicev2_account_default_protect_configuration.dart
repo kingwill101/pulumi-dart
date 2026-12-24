@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_account_default_protect_configuration_args.dart';
 import 'smsvoicev2_account_default_protect_configuration_state.dart';
 
@@ -166,11 +167,13 @@ import 'smsvoicev2_account_default_protect_configuration_state.dart';
 /// ```sh
 /// $ pulumi import aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration example us-west-2
 /// ```
-class Smsvoicev2AccountDefaultProtectConfiguration extends pulumi.CustomResource {
+class Smsvoicev2AccountDefaultProtectConfiguration
+    extends pulumi.CustomResource {
   /// ID of the protect configuration.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> protectConfigurationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   ///
   /// &gt; **Note:** The `accountDefault` attribute of `aws.pinpoint.Smsvoicev2ProtectConfiguration` changes when this resource is applied, and Terraform shows the new value after the next refresh.
@@ -185,11 +188,11 @@ class Smsvoicev2AccountDefaultProtectConfiguration extends pulumi.CustomResource
     Smsvoicev2AccountDefaultProtectConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     protectConfigurationId = registerOutput<String>('protectConfigurationId');
     region = registerOutput<String>('region');
   }
@@ -213,11 +216,11 @@ class Smsvoicev2AccountDefaultProtectConfiguration extends pulumi.CustomResource
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2AccountDefaultProtectConfiguration:Smsvoicev2AccountDefaultProtectConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     protectConfigurationId = registerOutput<String>('protectConfigurationId');
     region = registerOutput<String>('region');
   }

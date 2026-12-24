@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatascanDataQualitySpecRuleRowConditionExpectation {
+class const DatascanDataQualitySpecRuleRowConditionExpectation({
   /// The SQL expression.
-  final pulumi.Input<String> sqlExpression;
-
-  /// Creates a new [DatascanDataQualitySpecRuleRowConditionExpectation].
-  /// [sqlExpression] The SQL expression.
-  const DatascanDataQualitySpecRuleRowConditionExpectation({
-    required this.sqlExpression,
-  });
-
+  required final pulumi.Input<String> sqlExpression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sqlExpression': sqlExpression,
-    };
+    return <String, dynamic>{'sqlExpression': sqlExpression};
   }
 
-  factory DatascanDataQualitySpecRuleRowConditionExpectation.fromMap(Map<String, dynamic> map) {
-    return DatascanDataQualitySpecRuleRowConditionExpectation(
-      sqlExpression: pulumi.Input.fromValue(map['sqlExpression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sqlExpression: pulumi.decodeInput(
+        map['sqlExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

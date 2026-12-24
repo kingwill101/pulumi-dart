@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinkedServiceSqlManagedInstanceKeyVaultPassword {
+class const LinkedServiceSqlManagedInstanceKeyVaultPassword({
   /// Specifies the name of an existing Key Vault Data Factory Linked Service.
-  final pulumi.Input<String> linkedServiceName;
+  required final pulumi.Input<String> linkedServiceName,
+
   /// Specifies the secret name in Azure Key Vault that stores SQL Managed Instance password.
-  final pulumi.Input<String> secretName;
-
-  /// Creates a new [LinkedServiceSqlManagedInstanceKeyVaultPassword].
-  /// [linkedServiceName] Specifies the name of an existing Key Vault Data Factory Linked Service.
-  /// [secretName] Specifies the secret name in Azure Key Vault that stores SQL Managed Instance password.
-  const LinkedServiceSqlManagedInstanceKeyVaultPassword({
-    required this.linkedServiceName,
-    required this.secretName,
-  });
-
+  required final pulumi.Input<String> secretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkedServiceName': linkedServiceName,
@@ -23,10 +16,13 @@ class LinkedServiceSqlManagedInstanceKeyVaultPassword {
     };
   }
 
-  factory LinkedServiceSqlManagedInstanceKeyVaultPassword.fromMap(Map<String, dynamic> map) {
-    return LinkedServiceSqlManagedInstanceKeyVaultPassword(
-      linkedServiceName: pulumi.Input.fromValue(map['linkedServiceName'] as String),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedServiceName: pulumi.decodeInput(
+        map['linkedServiceName'],
+        pulumi.decodeString,
+      ),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
     );
   }
 }

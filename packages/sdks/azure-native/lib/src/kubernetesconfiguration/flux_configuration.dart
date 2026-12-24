@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_blob_definition_response.dart';
 import 'bucket_definition_response.dart';
 import 'flux_configuration_args.dart';
@@ -934,48 +935,71 @@ import 'system_data_response.dart';
 class FluxConfiguration extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Parameters to reconcile to the AzureBlob source kind type.
   late final pulumi.Output<AzureBlobDefinitionResponse?> azureBlob;
+
   /// Parameters to reconcile to the Bucket source kind type.
   late final pulumi.Output<BucketDefinitionResponse?> bucket;
+
   /// Combined status of the Flux Kubernetes resources created by the fluxConfiguration or created by the managed objects.
   late final pulumi.Output<String> complianceState;
+
   /// Key-value pairs of protected configuration settings for the configuration
   late final pulumi.Output<Map<String, String>?> configurationProtectedSettings;
+
   /// Error message returned to the user in the case of provisioning failure.
   late final pulumi.Output<String> errorMessage;
+
   /// Parameters to reconcile to the GitRepository source kind type.
   late final pulumi.Output<GitRepositoryDefinitionResponse?> gitRepository;
+
   /// Array of kustomizations used to reconcile the artifact pulled by the source type on the cluster.
-  late final pulumi.Output<Map<String, KustomizationDefinitionResponse>?> kustomizations;
+  late final pulumi.Output<Map<String, KustomizationDefinitionResponse>?>
+  kustomizations;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The namespace to which this configuration is installed to. Maximum of 253 lower case alphanumeric characters, hyphen and period only.
   late final pulumi.Output<String?> namespace;
+
   /// Status of the creation of the fluxConfiguration.
   late final pulumi.Output<String> provisioningState;
+
   /// Maximum duration to wait for flux configuration reconciliation. E.g PT1H, PT5M, P1D
   late final pulumi.Output<String?> reconciliationWaitDuration;
+
   /// Public Key associated with this fluxConfiguration (either generated within the cluster or provided by the user).
   late final pulumi.Output<String> repositoryPublicKey;
+
   /// Scope at which the operator will be installed.
   late final pulumi.Output<String?> scope;
+
   /// Source Kind to pull the configuration data from.
   late final pulumi.Output<String?> sourceKind;
+
   /// Branch and/or SHA of the source commit synced with the cluster.
   late final pulumi.Output<String> sourceSyncedCommitId;
+
   /// Datetime the fluxConfiguration synced its source on the cluster.
   late final pulumi.Output<String> sourceUpdatedAt;
+
   /// Datetime the fluxConfiguration synced its status on the cluster with Azure.
   late final pulumi.Output<String> statusUpdatedAt;
+
   /// Statuses of the Flux Kubernetes resources created by the fluxConfiguration or created by the managed objects provisioned by the fluxConfiguration.
   late final pulumi.Output<List<ObjectStatusDefinitionResponse>> statuses;
+
   /// Whether this configuration should suspend its reconciliation of its kustomizations and sources.
   late final pulumi.Output<bool?> suspend;
+
   /// Top level metadata https://github.com/Azure/azure-resource-manager-rpc/blob/master/v1.0/common-api-contracts.md#system-metadata-for-all-azure-resources
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Whether flux configuration deployment should wait for cluster to reconcile the kustomizations.
   late final pulumi.Output<bool?> waitForReconciliation;
 
@@ -988,32 +1012,77 @@ class FluxConfiguration extends pulumi.CustomResource {
     FluxConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:kubernetesconfiguration:FluxConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:kubernetesconfiguration:FluxConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    azureBlob = registerOutput<AzureBlobDefinitionResponse?>('azureBlob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureBlobDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bucket = registerOutput<BucketDefinitionResponse?>('bucket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureBlob = registerOutput<AzureBlobDefinitionResponse?>(
+      'azureBlob',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureBlobDefinitionResponse.fromMap),
+    );
+    bucket = registerOutput<BucketDefinitionResponse?>(
+      'bucket',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketDefinitionResponse.fromMap),
+    );
     complianceState = registerOutput<String>('complianceState');
-    configurationProtectedSettings = registerOutput<Map<String, String>?>('configurationProtectedSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    configurationProtectedSettings = registerOutput<Map<String, String>?>(
+      'configurationProtectedSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     errorMessage = registerOutput<String>('errorMessage');
-    gitRepository = registerOutput<GitRepositoryDefinitionResponse?>('gitRepository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GitRepositoryDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kustomizations = registerOutput<Map<String, KustomizationDefinitionResponse>?>('kustomizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<KustomizationDefinitionResponse>(guardedValue, (value) => KustomizationDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    gitRepository = registerOutput<GitRepositoryDefinitionResponse?>(
+      'gitRepository',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GitRepositoryDefinitionResponse.fromMap,
+      ),
+    );
+    kustomizations =
+        registerOutput<Map<String, KustomizationDefinitionResponse>?>(
+          'kustomizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectMap(
+              value,
+              KustomizationDefinitionResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
     provisioningState = registerOutput<String>('provisioningState');
-    reconciliationWaitDuration = registerOutput<String?>('reconciliationWaitDuration');
+    reconciliationWaitDuration = registerOutput<String?>(
+      'reconciliationWaitDuration',
+    );
     repositoryPublicKey = registerOutput<String>('repositoryPublicKey');
     scope = registerOutput<String?>('scope');
     sourceKind = registerOutput<String?>('sourceKind');
     sourceSyncedCommitId = registerOutput<String>('sourceSyncedCommitId');
     sourceUpdatedAt = registerOutput<String>('sourceUpdatedAt');
     statusUpdatedAt = registerOutput<String>('statusUpdatedAt');
-    statuses = registerOutput<List<ObjectStatusDefinitionResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectStatusDefinitionResponse>(guardedValue, (value) => ObjectStatusDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<ObjectStatusDefinitionResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ObjectStatusDefinitionResponse.fromMap,
+        ),
+      ),
+    );
     suspend = registerOutput<bool?>('suspend');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     waitForReconciliation = registerOutput<bool?>('waitForReconciliation');
   }
@@ -1028,26 +1097,71 @@ class FluxConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    azureBlob = registerOutput<AzureBlobDefinitionResponse?>('azureBlob', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureBlobDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bucket = registerOutput<BucketDefinitionResponse?>('bucket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureBlob = registerOutput<AzureBlobDefinitionResponse?>(
+      'azureBlob',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureBlobDefinitionResponse.fromMap),
+    );
+    bucket = registerOutput<BucketDefinitionResponse?>(
+      'bucket',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketDefinitionResponse.fromMap),
+    );
     complianceState = registerOutput<String>('complianceState');
-    configurationProtectedSettings = registerOutput<Map<String, String>?>('configurationProtectedSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    configurationProtectedSettings = registerOutput<Map<String, String>?>(
+      'configurationProtectedSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     errorMessage = registerOutput<String>('errorMessage');
-    gitRepository = registerOutput<GitRepositoryDefinitionResponse?>('gitRepository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GitRepositoryDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kustomizations = registerOutput<Map<String, KustomizationDefinitionResponse>?>('kustomizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<KustomizationDefinitionResponse>(guardedValue, (value) => KustomizationDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    gitRepository = registerOutput<GitRepositoryDefinitionResponse?>(
+      'gitRepository',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GitRepositoryDefinitionResponse.fromMap,
+      ),
+    );
+    kustomizations =
+        registerOutput<Map<String, KustomizationDefinitionResponse>?>(
+          'kustomizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectMap(
+              value,
+              KustomizationDefinitionResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
     provisioningState = registerOutput<String>('provisioningState');
-    reconciliationWaitDuration = registerOutput<String?>('reconciliationWaitDuration');
+    reconciliationWaitDuration = registerOutput<String?>(
+      'reconciliationWaitDuration',
+    );
     repositoryPublicKey = registerOutput<String>('repositoryPublicKey');
     scope = registerOutput<String?>('scope');
     sourceKind = registerOutput<String?>('sourceKind');
     sourceSyncedCommitId = registerOutput<String>('sourceSyncedCommitId');
     sourceUpdatedAt = registerOutput<String>('sourceUpdatedAt');
     statusUpdatedAt = registerOutput<String>('statusUpdatedAt');
-    statuses = registerOutput<List<ObjectStatusDefinitionResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ObjectStatusDefinitionResponse>(guardedValue, (value) => ObjectStatusDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    statuses = registerOutput<List<ObjectStatusDefinitionResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ObjectStatusDefinitionResponse.fromMap,
+        ),
+      ),
+    );
     suspend = registerOutput<bool?>('suspend');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     waitForReconciliation = registerOutput<bool?>('waitForReconciliation');
   }

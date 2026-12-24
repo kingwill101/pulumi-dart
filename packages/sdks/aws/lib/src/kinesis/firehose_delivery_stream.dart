@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firehose_delivery_stream_args.dart';
 import 'firehose_delivery_stream_elasticsearch_configuration.dart';
 import 'firehose_delivery_stream_extended_s3_configuration.dart';
@@ -5650,42 +5651,75 @@ import 'firehose_delivery_stream_state.dart';
 class FirehoseDeliveryStream extends pulumi.CustomResource {
   /// ARN specifying the Stream
   late final pulumi.Output<String> arn;
+
   /// Destination where the data is delivered. The only options are `s3` (Deprecated, use `extendedS3` instead), `extendedS3`, `redshift`, `elasticsearch`, `splunk`, `httpEndpoint`, `opensearch`, `opensearchserverless` and `snowflake`.
   late final pulumi.Output<String> destination;
+
   /// Identifier of the destination for the delivery stream.
   late final pulumi.Output<String> destinationId;
+
   /// Configuration options when `destination` is `elasticsearch`. See `elasticsearchConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamElasticsearchConfiguration?> elasticsearchConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamElasticsearchConfiguration?>
+  elasticsearchConfiguration;
+
   /// Enhanced configuration options for the s3 destination. See `extendedS3Configuration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamExtendedS3Configuration?> extendedS3Configuration;
+  late final pulumi.Output<FirehoseDeliveryStreamExtendedS3Configuration?>
+  extendedS3Configuration;
+
   /// Configuration options when `destination` is `httpEndpoint`. Requires the user to also specify an `s3Configuration` block.  See `httpEndpointConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamHttpEndpointConfiguration?> httpEndpointConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamHttpEndpointConfiguration?>
+  httpEndpointConfiguration;
+
   /// Configuration options when `destination` is `iceberg`. See `icebergConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamIcebergConfiguration?> icebergConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamIcebergConfiguration?>
+  icebergConfiguration;
+
   /// Stream and role ARNs for a Kinesis data stream used as the source for a delivery stream. See `kinesisSourceConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamKinesisSourceConfiguration?> kinesisSourceConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamKinesisSourceConfiguration?>
+  kinesisSourceConfiguration;
+
   /// Configuration for the Amazon MSK cluster to be used as the source for a delivery stream. See `mskSourceConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamMskSourceConfiguration?> mskSourceConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamMskSourceConfiguration?>
+  mskSourceConfiguration;
+
   /// Name to identify the stream. This is unique to the AWS account and region the Stream is created in. When using for WAF logging, name must be prefixed with `aws-waf-logs-`. See [AWS Documentation](https://docs.aws.amazon.com/waf/latest/developerguide/waf-policies.html#waf-policies-logging-config) for more details.
   late final pulumi.Output<String> name;
+
   /// Configuration options when `destination` is `opensearch`. See `opensearchConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamOpensearchConfiguration?> opensearchConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamOpensearchConfiguration?>
+  opensearchConfiguration;
+
   /// Configuration options when `destination` is `opensearchserverless`. See `opensearchserverlessConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamOpensearchserverlessConfiguration?> opensearchserverlessConfiguration;
+  late final pulumi.Output<
+    FirehoseDeliveryStreamOpensearchserverlessConfiguration?
+  >
+  opensearchserverlessConfiguration;
+
   /// Configuration options when `destination` is `redshift`. Requires the user to also specify an `s3Configuration` block. See `redshiftConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamRedshiftConfiguration?> redshiftConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamRedshiftConfiguration?>
+  redshiftConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Encrypt at rest options. See `serverSideEncryption` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamServerSideEncryption?> serverSideEncryption;
+  late final pulumi.Output<FirehoseDeliveryStreamServerSideEncryption?>
+  serverSideEncryption;
+
   /// Configuration options when `destination` is `snowflake`. See `snowflakeConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamSnowflakeConfiguration?> snowflakeConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamSnowflakeConfiguration?>
+  snowflakeConfiguration;
+
   /// Configuration options when `destination` is `splunk`. See `splunkConfiguration` block below for details.
-  late final pulumi.Output<FirehoseDeliveryStreamSplunkConfiguration?> splunkConfiguration;
+  late final pulumi.Output<FirehoseDeliveryStreamSplunkConfiguration?>
+  splunkConfiguration;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Version identifier of the delivery stream.
   ///
   /// &gt; **NOTE:** Server-side encryption should not be enabled when a kinesis stream is configured as the source of the firehose delivery stream.
@@ -5700,30 +5734,128 @@ class FirehoseDeliveryStream extends pulumi.CustomResource {
     FirehoseDeliveryStreamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/firehoseDeliveryStream:FirehoseDeliveryStream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:kinesis/firehoseDeliveryStream:FirehoseDeliveryStream',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     destination = registerOutput<String>('destination');
     destinationId = registerOutput<String>('destinationId');
-    elasticsearchConfiguration = registerOutput<FirehoseDeliveryStreamElasticsearchConfiguration?>('elasticsearchConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamElasticsearchConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extendedS3Configuration = registerOutput<FirehoseDeliveryStreamExtendedS3Configuration?>('extendedS3Configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamExtendedS3Configuration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    httpEndpointConfiguration = registerOutput<FirehoseDeliveryStreamHttpEndpointConfiguration?>('httpEndpointConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamHttpEndpointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    icebergConfiguration = registerOutput<FirehoseDeliveryStreamIcebergConfiguration?>('icebergConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamIcebergConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kinesisSourceConfiguration = registerOutput<FirehoseDeliveryStreamKinesisSourceConfiguration?>('kinesisSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mskSourceConfiguration = registerOutput<FirehoseDeliveryStreamMskSourceConfiguration?>('mskSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamMskSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    elasticsearchConfiguration =
+        registerOutput<FirehoseDeliveryStreamElasticsearchConfiguration?>(
+          'elasticsearchConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamElasticsearchConfiguration.fromMap,
+          ),
+        );
+    extendedS3Configuration =
+        registerOutput<FirehoseDeliveryStreamExtendedS3Configuration?>(
+          'extendedS3Configuration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamExtendedS3Configuration.fromMap,
+          ),
+        );
+    httpEndpointConfiguration =
+        registerOutput<FirehoseDeliveryStreamHttpEndpointConfiguration?>(
+          'httpEndpointConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamHttpEndpointConfiguration.fromMap,
+          ),
+        );
+    icebergConfiguration =
+        registerOutput<FirehoseDeliveryStreamIcebergConfiguration?>(
+          'icebergConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamIcebergConfiguration.fromMap,
+          ),
+        );
+    kinesisSourceConfiguration =
+        registerOutput<FirehoseDeliveryStreamKinesisSourceConfiguration?>(
+          'kinesisSourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap,
+          ),
+        );
+    mskSourceConfiguration =
+        registerOutput<FirehoseDeliveryStreamMskSourceConfiguration?>(
+          'mskSourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamMskSourceConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    opensearchConfiguration = registerOutput<FirehoseDeliveryStreamOpensearchConfiguration?>('opensearchConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamOpensearchConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    opensearchserverlessConfiguration = registerOutput<FirehoseDeliveryStreamOpensearchserverlessConfiguration?>('opensearchserverlessConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamOpensearchserverlessConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redshiftConfiguration = registerOutput<FirehoseDeliveryStreamRedshiftConfiguration?>('redshiftConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamRedshiftConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    opensearchConfiguration =
+        registerOutput<FirehoseDeliveryStreamOpensearchConfiguration?>(
+          'opensearchConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamOpensearchConfiguration.fromMap,
+          ),
+        );
+    opensearchserverlessConfiguration =
+        registerOutput<
+          FirehoseDeliveryStreamOpensearchserverlessConfiguration?
+        >(
+          'opensearchserverlessConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamOpensearchserverlessConfiguration.fromMap,
+          ),
+        );
+    redshiftConfiguration =
+        registerOutput<FirehoseDeliveryStreamRedshiftConfiguration?>(
+          'redshiftConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamRedshiftConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    serverSideEncryption = registerOutput<FirehoseDeliveryStreamServerSideEncryption?>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    snowflakeConfiguration = registerOutput<FirehoseDeliveryStreamSnowflakeConfiguration?>('snowflakeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamSnowflakeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    splunkConfiguration = registerOutput<FirehoseDeliveryStreamSplunkConfiguration?>('splunkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamSplunkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serverSideEncryption =
+        registerOutput<FirehoseDeliveryStreamServerSideEncryption?>(
+          'serverSideEncryption',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamServerSideEncryption.fromMap,
+          ),
+        );
+    snowflakeConfiguration =
+        registerOutput<FirehoseDeliveryStreamSnowflakeConfiguration?>(
+          'snowflakeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamSnowflakeConfiguration.fromMap,
+          ),
+        );
+    splunkConfiguration =
+        registerOutput<FirehoseDeliveryStreamSplunkConfiguration?>(
+          'splunkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamSplunkConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionId = registerOutput<String>('versionId');
   }
 
@@ -5746,30 +5878,128 @@ class FirehoseDeliveryStream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/firehoseDeliveryStream:FirehoseDeliveryStream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kinesis/firehoseDeliveryStream:FirehoseDeliveryStream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     destination = registerOutput<String>('destination');
     destinationId = registerOutput<String>('destinationId');
-    elasticsearchConfiguration = registerOutput<FirehoseDeliveryStreamElasticsearchConfiguration?>('elasticsearchConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamElasticsearchConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extendedS3Configuration = registerOutput<FirehoseDeliveryStreamExtendedS3Configuration?>('extendedS3Configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamExtendedS3Configuration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    httpEndpointConfiguration = registerOutput<FirehoseDeliveryStreamHttpEndpointConfiguration?>('httpEndpointConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamHttpEndpointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    icebergConfiguration = registerOutput<FirehoseDeliveryStreamIcebergConfiguration?>('icebergConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamIcebergConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kinesisSourceConfiguration = registerOutput<FirehoseDeliveryStreamKinesisSourceConfiguration?>('kinesisSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mskSourceConfiguration = registerOutput<FirehoseDeliveryStreamMskSourceConfiguration?>('mskSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamMskSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    elasticsearchConfiguration =
+        registerOutput<FirehoseDeliveryStreamElasticsearchConfiguration?>(
+          'elasticsearchConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamElasticsearchConfiguration.fromMap,
+          ),
+        );
+    extendedS3Configuration =
+        registerOutput<FirehoseDeliveryStreamExtendedS3Configuration?>(
+          'extendedS3Configuration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamExtendedS3Configuration.fromMap,
+          ),
+        );
+    httpEndpointConfiguration =
+        registerOutput<FirehoseDeliveryStreamHttpEndpointConfiguration?>(
+          'httpEndpointConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamHttpEndpointConfiguration.fromMap,
+          ),
+        );
+    icebergConfiguration =
+        registerOutput<FirehoseDeliveryStreamIcebergConfiguration?>(
+          'icebergConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamIcebergConfiguration.fromMap,
+          ),
+        );
+    kinesisSourceConfiguration =
+        registerOutput<FirehoseDeliveryStreamKinesisSourceConfiguration?>(
+          'kinesisSourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap,
+          ),
+        );
+    mskSourceConfiguration =
+        registerOutput<FirehoseDeliveryStreamMskSourceConfiguration?>(
+          'mskSourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamMskSourceConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    opensearchConfiguration = registerOutput<FirehoseDeliveryStreamOpensearchConfiguration?>('opensearchConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamOpensearchConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    opensearchserverlessConfiguration = registerOutput<FirehoseDeliveryStreamOpensearchserverlessConfiguration?>('opensearchserverlessConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamOpensearchserverlessConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redshiftConfiguration = registerOutput<FirehoseDeliveryStreamRedshiftConfiguration?>('redshiftConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamRedshiftConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    opensearchConfiguration =
+        registerOutput<FirehoseDeliveryStreamOpensearchConfiguration?>(
+          'opensearchConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamOpensearchConfiguration.fromMap,
+          ),
+        );
+    opensearchserverlessConfiguration =
+        registerOutput<
+          FirehoseDeliveryStreamOpensearchserverlessConfiguration?
+        >(
+          'opensearchserverlessConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamOpensearchserverlessConfiguration.fromMap,
+          ),
+        );
+    redshiftConfiguration =
+        registerOutput<FirehoseDeliveryStreamRedshiftConfiguration?>(
+          'redshiftConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamRedshiftConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    serverSideEncryption = registerOutput<FirehoseDeliveryStreamServerSideEncryption?>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    snowflakeConfiguration = registerOutput<FirehoseDeliveryStreamSnowflakeConfiguration?>('snowflakeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamSnowflakeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    splunkConfiguration = registerOutput<FirehoseDeliveryStreamSplunkConfiguration?>('splunkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamSplunkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serverSideEncryption =
+        registerOutput<FirehoseDeliveryStreamServerSideEncryption?>(
+          'serverSideEncryption',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamServerSideEncryption.fromMap,
+          ),
+        );
+    snowflakeConfiguration =
+        registerOutput<FirehoseDeliveryStreamSnowflakeConfiguration?>(
+          'snowflakeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamSnowflakeConfiguration.fromMap,
+          ),
+        );
+    splunkConfiguration =
+        registerOutput<FirehoseDeliveryStreamSplunkConfiguration?>(
+          'splunkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamSplunkConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionId = registerOutput<String>('versionId');
   }
 
@@ -5785,22 +6015,120 @@ class FirehoseDeliveryStream extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     destination = registerOutput<String>('destination');
     destinationId = registerOutput<String>('destinationId');
-    elasticsearchConfiguration = registerOutput<FirehoseDeliveryStreamElasticsearchConfiguration?>('elasticsearchConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamElasticsearchConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extendedS3Configuration = registerOutput<FirehoseDeliveryStreamExtendedS3Configuration?>('extendedS3Configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamExtendedS3Configuration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    httpEndpointConfiguration = registerOutput<FirehoseDeliveryStreamHttpEndpointConfiguration?>('httpEndpointConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamHttpEndpointConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    icebergConfiguration = registerOutput<FirehoseDeliveryStreamIcebergConfiguration?>('icebergConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamIcebergConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kinesisSourceConfiguration = registerOutput<FirehoseDeliveryStreamKinesisSourceConfiguration?>('kinesisSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mskSourceConfiguration = registerOutput<FirehoseDeliveryStreamMskSourceConfiguration?>('mskSourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamMskSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    opensearchConfiguration = registerOutput<FirehoseDeliveryStreamOpensearchConfiguration?>('opensearchConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamOpensearchConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    opensearchserverlessConfiguration = registerOutput<FirehoseDeliveryStreamOpensearchserverlessConfiguration?>('opensearchserverlessConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamOpensearchserverlessConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redshiftConfiguration = registerOutput<FirehoseDeliveryStreamRedshiftConfiguration?>('redshiftConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamRedshiftConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    elasticsearchConfiguration =
+        registerOutput<FirehoseDeliveryStreamElasticsearchConfiguration?>(
+          'elasticsearchConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamElasticsearchConfiguration.fromMap,
+          ),
+        );
+    extendedS3Configuration =
+        registerOutput<FirehoseDeliveryStreamExtendedS3Configuration?>(
+          'extendedS3Configuration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamExtendedS3Configuration.fromMap,
+          ),
+        );
+    httpEndpointConfiguration =
+        registerOutput<FirehoseDeliveryStreamHttpEndpointConfiguration?>(
+          'httpEndpointConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamHttpEndpointConfiguration.fromMap,
+          ),
+        );
+    icebergConfiguration =
+        registerOutput<FirehoseDeliveryStreamIcebergConfiguration?>(
+          'icebergConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamIcebergConfiguration.fromMap,
+          ),
+        );
+    kinesisSourceConfiguration =
+        registerOutput<FirehoseDeliveryStreamKinesisSourceConfiguration?>(
+          'kinesisSourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap,
+          ),
+        );
+    mskSourceConfiguration =
+        registerOutput<FirehoseDeliveryStreamMskSourceConfiguration?>(
+          'mskSourceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamMskSourceConfiguration.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    opensearchConfiguration =
+        registerOutput<FirehoseDeliveryStreamOpensearchConfiguration?>(
+          'opensearchConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamOpensearchConfiguration.fromMap,
+          ),
+        );
+    opensearchserverlessConfiguration =
+        registerOutput<
+          FirehoseDeliveryStreamOpensearchserverlessConfiguration?
+        >(
+          'opensearchserverlessConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamOpensearchserverlessConfiguration.fromMap,
+          ),
+        );
+    redshiftConfiguration =
+        registerOutput<FirehoseDeliveryStreamRedshiftConfiguration?>(
+          'redshiftConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamRedshiftConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    serverSideEncryption = registerOutput<FirehoseDeliveryStreamServerSideEncryption?>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    snowflakeConfiguration = registerOutput<FirehoseDeliveryStreamSnowflakeConfiguration?>('snowflakeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamSnowflakeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    splunkConfiguration = registerOutput<FirehoseDeliveryStreamSplunkConfiguration?>('splunkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirehoseDeliveryStreamSplunkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serverSideEncryption =
+        registerOutput<FirehoseDeliveryStreamServerSideEncryption?>(
+          'serverSideEncryption',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamServerSideEncryption.fromMap,
+          ),
+        );
+    snowflakeConfiguration =
+        registerOutput<FirehoseDeliveryStreamSnowflakeConfiguration?>(
+          'snowflakeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamSnowflakeConfiguration.fromMap,
+          ),
+        );
+    splunkConfiguration =
+        registerOutput<FirehoseDeliveryStreamSplunkConfiguration?>(
+          'splunkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirehoseDeliveryStreamSplunkConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionId = registerOutput<String>('versionId');
   }
 }

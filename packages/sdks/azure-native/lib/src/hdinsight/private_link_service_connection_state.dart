@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The private link service connection state.
-class PrivateLinkServiceConnectionState {
+class const PrivateLinkServiceConnectionState({
   /// Whether there is further actions.
-  final pulumi.Input<String?>? actionsRequired;
+  final pulumi.Input<String?>? actionsRequired,
+
   /// The optional description of the status.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The concrete private link service connection.
-  final pulumi.Input<dynamic> status;
-
-  /// Creates a new [PrivateLinkServiceConnectionState].
-  /// [actionsRequired] Whether there is further actions.
-  /// [description] The optional description of the status.
-  /// [status] The concrete private link service connection.
-  const PrivateLinkServiceConnectionState({
-    this.actionsRequired,
-    this.description,
-    required this.status,
-  });
-
+  required final pulumi.Input<dynamic> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': ?actionsRequired,
@@ -29,11 +21,17 @@ class PrivateLinkServiceConnectionState {
     };
   }
 
-  factory PrivateLinkServiceConnectionState.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionState(
-      actionsRequired: (() { final guardedValue = map['actionsRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(map['status']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeOptionalInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], (value) => value),
     );
   }
 }

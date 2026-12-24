@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_partner_configuration_args_doc}
-class GetPartnerConfigurationArgs {
+class const GetPartnerConfigurationArgs({
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPartnerConfigurationArgs].
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetPartnerConfigurationArgs({
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceGroupName': resourceGroupName,
-    };
+    return <String, dynamic>{'resourceGroupName': resourceGroupName};
   }
 
-  factory GetPartnerConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerConfigurationArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSas.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_sas_get_sas_args_doc}
-class GetSasArgs {
+class const GetSasArgs({
   /// The connection string for the Event Hub to which this SAS applies.
-  final pulumi.Input<String> connectionString;
+  required final pulumi.Input<String> connectionString,
+
   /// The expiration time and date of this SAS. Must be a valid ISO-8601 format time/date string.
-  final pulumi.Input<String> expiry;
-
-  /// Creates a new [GetSasArgs].
-  /// [connectionString] The connection string for the Event Hub to which this SAS applies.
-  /// [expiry] The expiration time and date of this SAS. Must be a valid ISO-8601 format time/date string.
-  const GetSasArgs({
-    required this.connectionString,
-    required this.expiry,
-  });
-
+  required final pulumi.Input<String> expiry,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionString': connectionString,
@@ -27,10 +20,13 @@ class GetSasArgs {
     };
   }
 
-  factory GetSasArgs.fromMap(Map<String, dynamic> map) {
-    return GetSasArgs(
-      connectionString: pulumi.Input.fromValue(map['connectionString'] as String),
-      expiry: pulumi.Input.fromValue(map['expiry'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      expiry: pulumi.decodeInput(map['expiry'], pulumi.decodeString),
     );
   }
 }

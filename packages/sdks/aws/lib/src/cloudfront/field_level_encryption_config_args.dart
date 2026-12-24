@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'field_level_encryption_config_content_type_profile_config.dart';
 import 'field_level_encryption_config_query_arg_profile_config.dart';
 
@@ -8,37 +9,47 @@ import 'field_level_encryption_config_query_arg_profile_config.dart';
 /// The set of arguments for FieldLevelEncryptionConfig.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_field_level_encryption_config_field_level_encryption_config_args_doc}
-class FieldLevelEncryptionConfigArgs {
+class const FieldLevelEncryptionConfigArgs({
   /// An optional comment about the Field Level Encryption Config.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// Content Type Profile Config specifies when to forward content if a content type isn't recognized and profiles to use as by default in a request if a query argument doesn't specify a profile to use.
-  final pulumi.Input<FieldLevelEncryptionConfigContentTypeProfileConfig> contentTypeProfileConfig;
+  required final pulumi.Input<
+    FieldLevelEncryptionConfigContentTypeProfileConfig
+  >
+  contentTypeProfileConfig,
+
   /// Query Arg Profile Config that specifies when to forward content if a profile isn't found and the profile that can be provided as a query argument in a request.
-  final pulumi.Input<FieldLevelEncryptionConfigQueryArgProfileConfig> queryArgProfileConfig;
-
-  /// Creates a new [FieldLevelEncryptionConfigArgs].
-  /// [comment] An optional comment about the Field Level Encryption Config.
-  /// [contentTypeProfileConfig] Content Type Profile Config specifies when to forward content if a content type isn't recognized and profiles to use as by default in a request if a query argument doesn't specify a profile to use.
-  /// [queryArgProfileConfig] Query Arg Profile Config that specifies when to forward content if a profile isn't found and the profile that can be provided as a query argument in a request.
-  const FieldLevelEncryptionConfigArgs({
-    this.comment,
-    required this.contentTypeProfileConfig,
-    required this.queryArgProfileConfig,
-  });
-
+  required final pulumi.Input<FieldLevelEncryptionConfigQueryArgProfileConfig>
+  queryArgProfileConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
-      'contentTypeProfileConfig': pulumi.Input.mapInputValue<FieldLevelEncryptionConfigContentTypeProfileConfig, Map<String, dynamic>>(contentTypeProfileConfig, (value) => value.toMap()),
-      'queryArgProfileConfig': pulumi.Input.mapInputValue<FieldLevelEncryptionConfigQueryArgProfileConfig, Map<String, dynamic>>(queryArgProfileConfig, (value) => value.toMap()),
+      'contentTypeProfileConfig':
+          pulumi.Input.mapInputValue<
+            FieldLevelEncryptionConfigContentTypeProfileConfig,
+            Map<String, dynamic>
+          >(contentTypeProfileConfig, (value) => value.toMap()),
+      'queryArgProfileConfig':
+          pulumi.Input.mapInputValue<
+            FieldLevelEncryptionConfigQueryArgProfileConfig,
+            Map<String, dynamic>
+          >(queryArgProfileConfig, (value) => value.toMap()),
     };
   }
 
-  factory FieldLevelEncryptionConfigArgs.fromMap(Map<String, dynamic> map) {
-    return FieldLevelEncryptionConfigArgs(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contentTypeProfileConfig: pulumi.Input.fromValue(FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap((map['contentTypeProfileConfig']! as Map).cast<String, dynamic>())),
-      queryArgProfileConfig: pulumi.Input.fromValue(FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap((map['queryArgProfileConfig']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      contentTypeProfileConfig: pulumi.decodeObjectInput(
+        map['contentTypeProfileConfig'],
+        FieldLevelEncryptionConfigContentTypeProfileConfig.fromMap,
+      ),
+      queryArgProfileConfig: pulumi.decodeObjectInput(
+        map['queryArgProfileConfig'],
+        FieldLevelEncryptionConfigQueryArgProfileConfig.fromMap,
+      ),
     );
   }
 }

@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionEventingConfigAuthConfigUserPasswordPassword {
+class const ConnectionEventingConfigAuthConfigUserPasswordPassword({
   /// The resource name of the secret version in the format,
   /// format as: projects/*/secrets/*/versions/*.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [ConnectionEventingConfigAuthConfigUserPasswordPassword].
-  /// [secretVersion] The resource name of the secret version in the format,
-  const ConnectionEventingConfigAuthConfigUserPasswordPassword({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory ConnectionEventingConfigAuthConfigUserPasswordPassword.fromMap(Map<String, dynamic> map) {
-    return ConnectionEventingConfigAuthConfigUserPasswordPassword(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,49 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'springbootservers_properties.dart';
 
 /// {@template pulumi_offazurespringboot_springbootserver_args_doc}
 /// The set of arguments for Springbootserver.
 /// {@endtemplate}
 /// {@macro pulumi_offazurespringboot_springbootserver_args_doc}
-class SpringbootserverArgs {
+class const SpringbootserverArgs({
   /// The springbootservers resource definition.
-  final pulumi.Input<SpringbootserversProperties?>? properties;
+  final pulumi.Input<SpringbootserversProperties?>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The springbootsites name.
-  final pulumi.Input<String> siteName;
+  required final pulumi.Input<String> siteName,
+
   /// The springbootservers name.
-  final pulumi.Input<String?>? springbootserversName;
-
-  /// Creates a new [SpringbootserverArgs].
-  /// [properties] The springbootservers resource definition.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] The springbootsites name.
-  /// [springbootserversName] The springbootservers name.
-  const SpringbootserverArgs({
-    this.properties,
-    required this.resourceGroupName,
-    required this.siteName,
-    this.springbootserversName,
-  });
-
+  final pulumi.Input<String?>? springbootserversName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'properties': ?pulumi.Input.mapOptionalInputValue<SpringbootserversProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpringbootserversProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
       'siteName': siteName,
       'springbootserversName': ?springbootserversName,
     };
   }
 
-  factory SpringbootserverArgs.fromMap(Map<String, dynamic> map) {
-    return SpringbootserverArgs(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpringbootserversProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
-      springbootserversName: (() { final guardedValue = map['springbootserversName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        SpringbootserversProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
+      springbootserversName: pulumi.decodeOptionalInput(
+        map['springbootserversName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

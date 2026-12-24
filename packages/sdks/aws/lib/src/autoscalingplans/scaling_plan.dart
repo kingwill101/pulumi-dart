@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scaling_plan_application_source.dart';
 import 'scaling_plan_args.dart';
 import 'scaling_plan_scaling_instruction.dart';
@@ -946,12 +947,17 @@ import 'scaling_plan_state.dart';
 class ScalingPlan extends pulumi.CustomResource {
   /// CloudFormation stack or set of tags. You can create one scaling plan per application source.
   late final pulumi.Output<ScalingPlanApplicationSource> applicationSource;
+
   /// Name of the scaling plan. Names cannot contain vertical bars, colons, or forward slashes.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Scaling instructions. More details can be found in the [AWS Auto Scaling API Reference](https://docs.aws.amazon.com/autoscaling/plans/APIReference/API_ScalingInstruction.html).
-  late final pulumi.Output<List<ScalingPlanScalingInstruction>> scalingInstructions;
+  late final pulumi.Output<List<ScalingPlanScalingInstruction>>
+  scalingInstructions;
+
   /// The version number of the scaling plan. This value is always 1.
   late final pulumi.Output<int> scalingPlanVersion;
 
@@ -964,15 +970,30 @@ class ScalingPlan extends pulumi.CustomResource {
     ScalingPlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:autoscalingplans/scalingPlan:ScalingPlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    applicationSource = registerOutput<ScalingPlanApplicationSource>('applicationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScalingPlanApplicationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:autoscalingplans/scalingPlan:ScalingPlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    applicationSource = registerOutput<ScalingPlanApplicationSource>(
+      'applicationSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScalingPlanApplicationSource.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scalingInstructions = registerOutput<List<ScalingPlanScalingInstruction>>('scalingInstructions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanScalingInstruction>(guardedValue, (value) => ScalingPlanScalingInstruction.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingInstructions = registerOutput<List<ScalingPlanScalingInstruction>>(
+      'scalingInstructions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScalingPlanScalingInstruction.fromMap,
+        ),
+      ),
+    );
     scalingPlanVersion = registerOutput<int>('scalingPlanVersion');
   }
 
@@ -995,15 +1016,30 @@ class ScalingPlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:autoscalingplans/scalingPlan:ScalingPlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationSource = registerOutput<ScalingPlanApplicationSource>('applicationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScalingPlanApplicationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:autoscalingplans/scalingPlan:ScalingPlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationSource = registerOutput<ScalingPlanApplicationSource>(
+      'applicationSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScalingPlanApplicationSource.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scalingInstructions = registerOutput<List<ScalingPlanScalingInstruction>>('scalingInstructions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanScalingInstruction>(guardedValue, (value) => ScalingPlanScalingInstruction.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingInstructions = registerOutput<List<ScalingPlanScalingInstruction>>(
+      'scalingInstructions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScalingPlanScalingInstruction.fromMap,
+        ),
+      ),
+    );
     scalingPlanVersion = registerOutput<int>('scalingPlanVersion');
   }
 
@@ -1016,10 +1052,25 @@ class ScalingPlan extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationSource = registerOutput<ScalingPlanApplicationSource>('applicationSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScalingPlanApplicationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    applicationSource = registerOutput<ScalingPlanApplicationSource>(
+      'applicationSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScalingPlanApplicationSource.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scalingInstructions = registerOutput<List<ScalingPlanScalingInstruction>>('scalingInstructions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanScalingInstruction>(guardedValue, (value) => ScalingPlanScalingInstruction.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingInstructions = registerOutput<List<ScalingPlanScalingInstruction>>(
+      'scalingInstructions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScalingPlanScalingInstruction.fromMap,
+        ),
+      ),
+    );
     scalingPlanVersion = registerOutput<int>('scalingPlanVersion');
   }
 }

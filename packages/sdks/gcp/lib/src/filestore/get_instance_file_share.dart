@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_file_share_nfs_export_option.dart';
 
-class GetInstanceFileShare {
+class const GetInstanceFileShare({
   /// File share capacity in GiB. Acceptable instance capacities for each tier are as follows:
   /// * BASIC_HDD: 1024-65433 GiB in 1 GiB increments or its multiples.
   /// * BASIC_SSD: 2560-65433 GiB in 1 GiB increments or its multiples.
@@ -11,53 +12,67 @@ class GetInstanceFileShare {
   /// * ZONAL: 100-102400 GiB (100-10239 GiB in 1 GiB increments or its multiples; 10240-102400 GiB in 2560 GiB increments or its multiples).
   /// * ENTERPRISE: 1024-10240 GiB in 256 GiB increments or its multiples.
   /// * REGIONAL: 1024-102400 GiB (100-102400 GiB in supported regions): ((100 or 1024)-10239 GiB in 1 GiB increments or its multiples; 10240-102400 GiB in 2560 GiB increments or its multiples).
-  final pulumi.Input<int> capacityGb;
+  required final pulumi.Input<int> capacityGb,
+
   /// The name of a Filestore instance.
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Nfs Export Options. There is a limit of 10 export options per file share.
-  final pulumi.Input<List<GetInstanceFileShareNfsExportOption>> nfsExportOptions;
+  required final pulumi.Input<List<GetInstanceFileShareNfsExportOption>>
+  nfsExportOptions,
+
   /// The resource name of the backup, in the format
   /// projects/{projectId}/locations/{locationId}/backups/{backupId},
   /// that this file share has been restored from.
-  final pulumi.Input<String> sourceBackup;
+  required final pulumi.Input<String> sourceBackup,
+
   /// The resource name of the BackupDR backup, in the format
   /// 'projects/{project_id}/locations/{location_id}/backupVaults/{backupvault_id}/dataSources/{datasource_id}/backups/{backup_id}',
   /// that this file share has been restored from.
-  final pulumi.Input<String> sourceBackupdrBackup;
-
-  /// Creates a new [GetInstanceFileShare].
-  /// [capacityGb] File share capacity in GiB. Acceptable instance capacities for each tier are as follows:
-  /// [name] The name of a Filestore instance.
-  /// [nfsExportOptions] Nfs Export Options. There is a limit of 10 export options per file share.
-  /// [sourceBackup] The resource name of the backup, in the format
-  /// [sourceBackupdrBackup] The resource name of the BackupDR backup, in the format
-  const GetInstanceFileShare({
-    required this.capacityGb,
-    required this.name,
-    required this.nfsExportOptions,
-    required this.sourceBackup,
-    required this.sourceBackupdrBackup,
-  });
-
+  required final pulumi.Input<String> sourceBackupdrBackup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityGb': capacityGb,
       'name': name,
-      'nfsExportOptions': pulumi.Input.mapInputValue<List<GetInstanceFileShareNfsExportOption>, List<Map<String, dynamic>>>(nfsExportOptions, (value) => pulumi.Input.encodeList<GetInstanceFileShareNfsExportOption, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'nfsExportOptions':
+          pulumi.Input.mapInputValue<
+            List<GetInstanceFileShareNfsExportOption>,
+            List<Map<String, dynamic>>
+          >(
+            nfsExportOptions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetInstanceFileShareNfsExportOption,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'sourceBackup': sourceBackup,
       'sourceBackupdrBackup': sourceBackupdrBackup,
     };
   }
 
-  factory GetInstanceFileShare.fromMap(Map<String, dynamic> map) {
-    return GetInstanceFileShare(
-      capacityGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['capacityGb'])),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nfsExportOptions: pulumi.Input.fromValue(pulumi.Input.decodeList<GetInstanceFileShareNfsExportOption>(map['nfsExportOptions']!, (value) => GetInstanceFileShareNfsExportOption.fromMap((value as Map).cast<String, dynamic>()))),
-      sourceBackup: pulumi.Input.fromValue(map['sourceBackup'] as String),
-      sourceBackupdrBackup: pulumi.Input.fromValue(map['sourceBackupdrBackup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityGb: pulumi.decodeInput(map['capacityGb'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nfsExportOptions: pulumi.decodeInput(
+        map['nfsExportOptions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceFileShareNfsExportOption.fromMap,
+        ),
+      ),
+      sourceBackup: pulumi.decodeInput(
+        map['sourceBackup'],
+        pulumi.decodeString,
+      ),
+      sourceBackupdrBackup: pulumi.decodeInput(
+        map['sourceBackupdrBackup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

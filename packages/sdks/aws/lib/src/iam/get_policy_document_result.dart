@@ -1,48 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_policy_document_statement.dart';
 
 /// Result data returned by getPolicyDocument.
-class GetPolicyDocumentResult {
+class const GetPolicyDocumentResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Standard JSON policy document rendered based on the arguments above.
-  final String? json;
+  final String? json,
+
   /// Minified JSON policy document rendered based on the arguments above.
-  final String? minifiedJson;
-  final String? overrideJson;
-  final List<String>? overridePolicyDocuments;
-  final String? policyId;
-  final String? sourceJson;
-  final List<String>? sourcePolicyDocuments;
-  final List<GetPolicyDocumentStatement>? statements;
-  final String? version;
-
-  /// Creates a new [GetPolicyDocumentResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [json] Standard JSON policy document rendered based on the arguments above.
-  /// [minifiedJson] Minified JSON policy document rendered based on the arguments above.
-  /// [overrideJson] Optional.
-  /// [overridePolicyDocuments] Optional.
-  /// [policyId] Optional.
-  /// [sourceJson] Optional.
-  /// [sourcePolicyDocuments] Optional.
-  /// [statements] Optional.
-  /// [version] Optional.
-  const GetPolicyDocumentResult({
-    this.id,
-    this.json,
-    this.minifiedJson,
-    this.overrideJson,
-    this.overridePolicyDocuments,
-    this.policyId,
-    this.sourceJson,
-    this.sourcePolicyDocuments,
-    this.statements,
-    this.version,
-  });
-
+  final String? minifiedJson,
+  final String? overrideJson,
+  final List<String>? overridePolicyDocuments,
+  final String? policyId,
+  final String? sourceJson,
+  final List<String>? sourcePolicyDocuments,
+  final List<GetPolicyDocumentStatement>? statements,
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -53,23 +32,46 @@ class GetPolicyDocumentResult {
       'policyId': ?policyId,
       'sourceJson': ?sourceJson,
       'sourcePolicyDocuments': ?sourcePolicyDocuments,
-      'statements': ?(() { final guardedValue = statements; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetPolicyDocumentStatement, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'statements': ?switch (statements) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetPolicyDocumentStatement,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'version': ?version,
     };
   }
 
-  factory GetPolicyDocumentResult.fromMap(Map<String, dynamic> map) {
-    return GetPolicyDocumentResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      json: (() { final guardedValue = map['json']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      minifiedJson: (() { final guardedValue = map['minifiedJson']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      overrideJson: (() { final guardedValue = map['overrideJson']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      overridePolicyDocuments: (() { final guardedValue = map['overridePolicyDocuments']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceJson: (() { final guardedValue = map['sourceJson']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourcePolicyDocuments: (() { final guardedValue = map['sourcePolicyDocuments']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      statements: (() { final guardedValue = map['statements']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetPolicyDocumentStatement>(guardedValue, (value) => GetPolicyDocumentStatement.fromMap((value as Map).cast<String, dynamic>())); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      json: pulumi.decodeOptional(map['json'], pulumi.decodeString),
+      minifiedJson: pulumi.decodeOptional(
+        map['minifiedJson'],
+        pulumi.decodeString,
+      ),
+      overrideJson: pulumi.decodeOptional(
+        map['overrideJson'],
+        pulumi.decodeString,
+      ),
+      overridePolicyDocuments: pulumi.decodeOptional(
+        map['overridePolicyDocuments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      policyId: pulumi.decodeOptional(map['policyId'], pulumi.decodeString),
+      sourceJson: pulumi.decodeOptional(map['sourceJson'], pulumi.decodeString),
+      sourcePolicyDocuments: pulumi.decodeOptional(
+        map['sourcePolicyDocuments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      statements: pulumi.decodeOptional(
+        map['statements'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetPolicyDocumentStatement.fromMap),
+      ),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

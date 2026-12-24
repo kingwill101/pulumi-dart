@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure backup parameters
-class AzureBackupParams {
+class const AzureBackupParams({
   /// BackupType ; Full/Incremental etc
-  final pulumi.Input<String> backupType;
+  required final pulumi.Input<String> backupType,
+
   /// Type of the specific object - used for deserializing
   /// Expected value is 'AzureBackupParams'.
-  final pulumi.Input<String> objectType;
-
-  /// Creates a new [AzureBackupParams].
-  /// [backupType] BackupType ; Full/Incremental etc
-  /// [objectType] Type of the specific object - used for deserializing
-  const AzureBackupParams({
-    required this.backupType,
-    required this.objectType,
-  });
-
+  required final pulumi.Input<String> objectType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupType': backupType,
@@ -25,10 +18,10 @@ class AzureBackupParams {
     };
   }
 
-  factory AzureBackupParams.fromMap(Map<String, dynamic> map) {
-    return AzureBackupParams(
-      backupType: pulumi.Input.fromValue(map['backupType'] as String),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupType: pulumi.decodeInput(map['backupType'], pulumi.decodeString),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
     );
   }
 }

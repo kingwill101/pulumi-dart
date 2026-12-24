@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of State
-class State {
+class const State({
   /// Status code of the Instance.
-  final pulumi.Input<int?>? code;
+  final pulumi.Input<int?>? code,
+
   /// Status code of the Instance.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [State].
-  /// [code] Status code of the Instance.
-  /// [name] Status code of the Instance.
-  const State({
-    this.code,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': ?code,
-      'name': ?name,
-    };
+    return <String, dynamic>{'code': ?code, 'name': ?name};
   }
 
-  factory State.fromMap(Map<String, dynamic> map) {
-    return State(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

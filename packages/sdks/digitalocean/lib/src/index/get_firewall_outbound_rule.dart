@@ -2,55 +2,41 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallOutboundRule {
+class const GetFirewallOutboundRule({
   /// The action to take for traffic matching this rule.
   /// This may be one of "allow" or "deny". Defaults to "allow" when not set.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// An array of strings containing the IPv4
   /// addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
   /// outbound traffic will be allowed.
-  final pulumi.Input<List<String>?>? destinationAddresses;
+  final pulumi.Input<List<String>?>? destinationAddresses,
+
   /// An array containing the IDs of
   /// the Droplets to which the outbound traffic will be allowed.
-  final pulumi.Input<List<int>?>? destinationDropletIds;
-  final pulumi.Input<List<String>?>? destinationKubernetesIds;
+  final pulumi.Input<List<int>?>? destinationDropletIds,
+  final pulumi.Input<List<String>?>? destinationKubernetesIds,
+
   /// An array containing the IDs
   /// of the Load Balancers to which the outbound traffic will be allowed.
-  final pulumi.Input<List<String>?>? destinationLoadBalancerUids;
+  final pulumi.Input<List<String>?>? destinationLoadBalancerUids,
+
   /// An array containing the names of Tags
   /// corresponding to groups of Droplets to which the outbound traffic will
   /// be allowed.
   /// traffic.
-  final pulumi.Input<List<String>?>? destinationTags;
+  final pulumi.Input<List<String>?>? destinationTags,
+
   /// The ports on which traffic will be allowed
   /// specified as a string containing a single port, a range (e.g. "8000-9000"),
   /// or "1-65535" to open all ports for a protocol. Required for when protocol is
   /// `tcp` or `udp`.
-  final pulumi.Input<String?>? portRange;
+  final pulumi.Input<String?>? portRange,
+
   /// The type of traffic to be allowed.
   /// This may be one of "tcp", "udp", or "icmp".
-  final pulumi.Input<String> protocol;
-
-  /// Creates a new [GetFirewallOutboundRule].
-  /// [action] The action to take for traffic matching this rule.
-  /// [destinationAddresses] An array of strings containing the IPv4
-  /// [destinationDropletIds] An array containing the IDs of
-  /// [destinationKubernetesIds] Optional.
-  /// [destinationLoadBalancerUids] An array containing the IDs
-  /// [destinationTags] An array containing the names of Tags
-  /// [portRange] The ports on which traffic will be allowed
-  /// [protocol] The type of traffic to be allowed.
-  const GetFirewallOutboundRule({
-    this.action,
-    this.destinationAddresses,
-    this.destinationDropletIds,
-    this.destinationKubernetesIds,
-    this.destinationLoadBalancerUids,
-    this.destinationTags,
-    this.portRange,
-    required this.protocol,
-  });
-
+  required final pulumi.Input<String> protocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -64,16 +50,34 @@ class GetFirewallOutboundRule {
     };
   }
 
-  factory GetFirewallOutboundRule.fromMap(Map<String, dynamic> map) {
-    return GetFirewallOutboundRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationAddresses: (() { final guardedValue = map['destinationAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationDropletIds: (() { final guardedValue = map['destinationDropletIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      destinationKubernetesIds: (() { final guardedValue = map['destinationKubernetesIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationLoadBalancerUids: (() { final guardedValue = map['destinationLoadBalancerUids']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationTags: (() { final guardedValue = map['destinationTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      portRange: (() { final guardedValue = map['portRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      destinationAddresses: pulumi.decodeOptionalInput(
+        map['destinationAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationDropletIds: pulumi.decodeOptionalInput(
+        map['destinationDropletIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      destinationKubernetesIds: pulumi.decodeOptionalInput(
+        map['destinationKubernetesIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationLoadBalancerUids: pulumi.decodeOptionalInput(
+        map['destinationLoadBalancerUids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationTags: pulumi.decodeOptionalInput(
+        map['destinationTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      portRange: pulumi.decodeOptionalInput(
+        map['portRange'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
     );
   }
 }

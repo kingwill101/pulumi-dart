@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_set_definition_args.dart';
 import 'policy_set_definition_policy_definition_group.dart';
 import 'policy_set_definition_policy_definition_reference.dart';
@@ -289,19 +290,28 @@ import 'policy_set_definition_state.dart';
 class PolicySetDefinition extends pulumi.CustomResource {
   /// The description of this Policy Set Definition.
   late final pulumi.Output<String?> description;
+
   /// The display name of this Policy Set Definition.
   late final pulumi.Output<String> displayName;
   late final pulumi.Output<String?> managementGroupId;
+
   /// The metadata for the Policy Set Definition in JSON format.
   late final pulumi.Output<String> metadata;
+
   /// The name which should be used for this Policy Set Definition. Changing this forces a new Policy Set Definition to be created.
   late final pulumi.Output<String> name;
+
   /// The parameters for the Policy Set Definition in JSON format. Reducing the number of parameters forces a new resource to be created.
   late final pulumi.Output<String?> parameters;
+
   /// One or more `policyDefinitionGroup` blocks as defined below.
-  late final pulumi.Output<List<PolicySetDefinitionPolicyDefinitionGroup>?> policyDefinitionGroups;
+  late final pulumi.Output<List<PolicySetDefinitionPolicyDefinitionGroup>?>
+  policyDefinitionGroups;
+
   /// One or more `policyDefinitionReference` blocks as defined below.
-  late final pulumi.Output<List<PolicySetDefinitionPolicyDefinitionReference>> policyDefinitionReferences;
+  late final pulumi.Output<List<PolicySetDefinitionPolicyDefinitionReference>>
+  policyDefinitionReferences;
+
   /// The Policy Set Definition type. Possible values are `BuiltIn`, `Custom`, `NotSpecified`, and `Static`. Changing this forces a new Policy Set Definition to be created.
   late final pulumi.Output<String> policyType;
 
@@ -314,19 +324,39 @@ class PolicySetDefinition extends pulumi.CustomResource {
     PolicySetDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:policy/policySetDefinition:PolicySetDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:policy/policySetDefinition:PolicySetDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     managementGroupId = registerOutput<String?>('managementGroupId');
     metadata = registerOutput<String>('metadata');
     this.name = registerOutput<String>('name');
     parameters = registerOutput<String?>('parameters');
-    policyDefinitionGroups = registerOutput<List<PolicySetDefinitionPolicyDefinitionGroup>?>('policyDefinitionGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicySetDefinitionPolicyDefinitionGroup>(guardedValue, (value) => PolicySetDefinitionPolicyDefinitionGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    policyDefinitionReferences = registerOutput<List<PolicySetDefinitionPolicyDefinitionReference>>('policyDefinitionReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicySetDefinitionPolicyDefinitionReference>(guardedValue, (value) => PolicySetDefinitionPolicyDefinitionReference.fromMap((value as Map).cast<String, dynamic>())); });
+    policyDefinitionGroups =
+        registerOutput<List<PolicySetDefinitionPolicyDefinitionGroup>?>(
+          'policyDefinitionGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PolicySetDefinitionPolicyDefinitionGroup.fromMap,
+            ),
+          ),
+        );
+    policyDefinitionReferences =
+        registerOutput<List<PolicySetDefinitionPolicyDefinitionReference>>(
+          'policyDefinitionReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PolicySetDefinitionPolicyDefinitionReference.fromMap,
+            ),
+          ),
+        );
     policyType = registerOutput<String>('policyType');
   }
 
@@ -349,19 +379,39 @@ class PolicySetDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:policy/policySetDefinition:PolicySetDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:policy/policySetDefinition:PolicySetDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     managementGroupId = registerOutput<String?>('managementGroupId');
     metadata = registerOutput<String>('metadata');
     this.name = registerOutput<String>('name');
     parameters = registerOutput<String?>('parameters');
-    policyDefinitionGroups = registerOutput<List<PolicySetDefinitionPolicyDefinitionGroup>?>('policyDefinitionGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicySetDefinitionPolicyDefinitionGroup>(guardedValue, (value) => PolicySetDefinitionPolicyDefinitionGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    policyDefinitionReferences = registerOutput<List<PolicySetDefinitionPolicyDefinitionReference>>('policyDefinitionReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicySetDefinitionPolicyDefinitionReference>(guardedValue, (value) => PolicySetDefinitionPolicyDefinitionReference.fromMap((value as Map).cast<String, dynamic>())); });
+    policyDefinitionGroups =
+        registerOutput<List<PolicySetDefinitionPolicyDefinitionGroup>?>(
+          'policyDefinitionGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PolicySetDefinitionPolicyDefinitionGroup.fromMap,
+            ),
+          ),
+        );
+    policyDefinitionReferences =
+        registerOutput<List<PolicySetDefinitionPolicyDefinitionReference>>(
+          'policyDefinitionReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PolicySetDefinitionPolicyDefinitionReference.fromMap,
+            ),
+          ),
+        );
     policyType = registerOutput<String>('policyType');
   }
 
@@ -378,10 +428,30 @@ class PolicySetDefinition extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     managementGroupId = registerOutput<String?>('managementGroupId');
     metadata = registerOutput<String>('metadata');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parameters = registerOutput<String?>('parameters');
-    policyDefinitionGroups = registerOutput<List<PolicySetDefinitionPolicyDefinitionGroup>?>('policyDefinitionGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicySetDefinitionPolicyDefinitionGroup>(guardedValue, (value) => PolicySetDefinitionPolicyDefinitionGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    policyDefinitionReferences = registerOutput<List<PolicySetDefinitionPolicyDefinitionReference>>('policyDefinitionReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicySetDefinitionPolicyDefinitionReference>(guardedValue, (value) => PolicySetDefinitionPolicyDefinitionReference.fromMap((value as Map).cast<String, dynamic>())); });
+    policyDefinitionGroups =
+        registerOutput<List<PolicySetDefinitionPolicyDefinitionGroup>?>(
+          'policyDefinitionGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PolicySetDefinitionPolicyDefinitionGroup.fromMap,
+            ),
+          ),
+        );
+    policyDefinitionReferences =
+        registerOutput<List<PolicySetDefinitionPolicyDefinitionReference>>(
+          'policyDefinitionReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PolicySetDefinitionPolicyDefinitionReference.fromMap,
+            ),
+          ),
+        );
     policyType = registerOutput<String>('policyType');
   }
 }

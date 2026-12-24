@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The deployment status summary for all deployments created by the remediation.
-class RemediationDeploymentSummaryResponse {
+class const RemediationDeploymentSummaryResponse({
   /// The number of deployments required by the remediation that have failed.
-  final pulumi.Input<int> failedDeployments;
+  required final pulumi.Input<int> failedDeployments,
+
   /// The number of deployments required by the remediation that have succeeded.
-  final pulumi.Input<int> successfulDeployments;
+  required final pulumi.Input<int> successfulDeployments,
+
   /// The number of deployments required by the remediation.
-  final pulumi.Input<int> totalDeployments;
-
-  /// Creates a new [RemediationDeploymentSummaryResponse].
-  /// [failedDeployments] The number of deployments required by the remediation that have failed.
-  /// [successfulDeployments] The number of deployments required by the remediation that have succeeded.
-  /// [totalDeployments] The number of deployments required by the remediation.
-  const RemediationDeploymentSummaryResponse({
-    required this.failedDeployments,
-    required this.successfulDeployments,
-    required this.totalDeployments,
-  });
-
+  required final pulumi.Input<int> totalDeployments,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failedDeployments': failedDeployments,
@@ -29,11 +21,20 @@ class RemediationDeploymentSummaryResponse {
     };
   }
 
-  factory RemediationDeploymentSummaryResponse.fromMap(Map<String, dynamic> map) {
-    return RemediationDeploymentSummaryResponse(
-      failedDeployments: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['failedDeployments'])),
-      successfulDeployments: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['successfulDeployments'])),
-      totalDeployments: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalDeployments'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failedDeployments: pulumi.decodeInput(
+        map['failedDeployments'],
+        pulumi.decodeInt,
+      ),
+      successfulDeployments: pulumi.decodeInput(
+        map['successfulDeployments'],
+        pulumi.decodeInt,
+      ),
+      totalDeployments: pulumi.decodeInput(
+        map['totalDeployments'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

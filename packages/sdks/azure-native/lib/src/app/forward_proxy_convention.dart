@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The convention used to determine the url of the request made.
-enum ForwardProxyConvention implements pulumi.PulumiEnum<String> {
+enum ForwardProxyConvention(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNoProxy("NoProxy"),
   valueStandard("Standard"),
   valueCustom("Custom");
 
-  const ForwardProxyConvention(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ForwardProxyConvention fromValue(String value) {
-    for (final item in ForwardProxyConvention.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ForwardProxyConvention value: $value');
-  }
+  static ForwardProxyConvention fromValue(String value) => switch (value) {
+    "NoProxy" => .valueNoProxy,
+    "Standard" => .valueStandard,
+    "Custom" => .valueCustom,
+    _ => throw ArgumentError('Unknown ForwardProxyConvention value: $value'),
+  };
 }

@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPolicySetDefinitionPolicyDefinitionGroup {
+class const GetPolicySetDefinitionPolicyDefinitionGroup({
   /// The ID of a resource that contains additional metadata about this policy definition group.
-  final pulumi.Input<String> additionalMetadataResourceId;
+  required final pulumi.Input<String> additionalMetadataResourceId,
+
   /// The category of this policy definition group.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// The description of this policy definition group.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Specifies the display name of the Policy Set Definition. Conflicts with `name`.
   ///
   /// **NOTE** As `displayName` is not unique errors may occur when there are multiple policy set definitions with same display name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Specifies the name of the Policy Set Definition. Conflicts with `displayName`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetPolicySetDefinitionPolicyDefinitionGroup].
-  /// [additionalMetadataResourceId] The ID of a resource that contains additional metadata about this policy definition group.
-  /// [category] The category of this policy definition group.
-  /// [description] The description of this policy definition group.
-  /// [displayName] Specifies the display name of the Policy Set Definition. Conflicts with `name`.
-  /// [name] Specifies the name of the Policy Set Definition. Conflicts with `displayName`.
-  const GetPolicySetDefinitionPolicyDefinitionGroup({
-    required this.additionalMetadataResourceId,
-    required this.category,
-    required this.description,
-    required this.displayName,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalMetadataResourceId': additionalMetadataResourceId,
@@ -40,13 +30,16 @@ class GetPolicySetDefinitionPolicyDefinitionGroup {
     };
   }
 
-  factory GetPolicySetDefinitionPolicyDefinitionGroup.fromMap(Map<String, dynamic> map) {
-    return GetPolicySetDefinitionPolicyDefinitionGroup(
-      additionalMetadataResourceId: pulumi.Input.fromValue(map['additionalMetadataResourceId'] as String),
-      category: pulumi.Input.fromValue(map['category'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalMetadataResourceId: pulumi.decodeInput(
+        map['additionalMetadataResourceId'],
+        pulumi.decodeString,
+      ),
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

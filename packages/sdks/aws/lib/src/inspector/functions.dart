@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_rules_packages_args.dart';
 import 'get_rules_packages_result.dart';
 
@@ -273,9 +274,11 @@ pulumi.Output<GetRulesPackagesResult> getRulesPackagesOutput(
   GetRulesPackagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:inspector/getRulesPackages:getRulesPackages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRulesPackagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:inspector/getRulesPackages:getRulesPackages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRulesPackagesResult.fromMap);
 }

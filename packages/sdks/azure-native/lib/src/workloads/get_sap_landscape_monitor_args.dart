@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSapLandscapeMonitor.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sap_landscape_monitor_args_doc}
-class GetSapLandscapeMonitorArgs {
+class const GetSapLandscapeMonitorArgs({
   /// Name of the SAP monitor resource.
-  final pulumi.Input<String> monitorName;
+  required final pulumi.Input<String> monitorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSapLandscapeMonitorArgs].
-  /// [monitorName] Name of the SAP monitor resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetSapLandscapeMonitorArgs({
-    required this.monitorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monitorName': monitorName,
@@ -27,10 +20,13 @@ class GetSapLandscapeMonitorArgs {
     };
   }
 
-  factory GetSapLandscapeMonitorArgs.fromMap(Map<String, dynamic> map) {
-    return GetSapLandscapeMonitorArgs(
-      monitorName: pulumi.Input.fromValue(map['monitorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monitorName: pulumi.decodeInput(map['monitorName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

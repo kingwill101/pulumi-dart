@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreBrowserCertificateLocationSecretsManager {
+class const AgentcoreBrowserCertificateLocationSecretsManager({
   /// ARN of the AWS Secrets Manager secret containing the certificate.
-  final pulumi.Input<String> secretArn;
-
-  /// Creates a new [AgentcoreBrowserCertificateLocationSecretsManager].
-  /// [secretArn] ARN of the AWS Secrets Manager secret containing the certificate.
-  const AgentcoreBrowserCertificateLocationSecretsManager({
-    required this.secretArn,
-  });
-
+  required final pulumi.Input<String> secretArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretArn': secretArn,
-    };
+    return <String, dynamic>{'secretArn': secretArn};
   }
 
-  factory AgentcoreBrowserCertificateLocationSecretsManager.fromMap(Map<String, dynamic> map) {
-    return AgentcoreBrowserCertificateLocationSecretsManager(
-      secretArn: pulumi.Input.fromValue(map['secretArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretArn: pulumi.decodeInput(map['secretArn'], pulumi.decodeString),
     );
   }
 }

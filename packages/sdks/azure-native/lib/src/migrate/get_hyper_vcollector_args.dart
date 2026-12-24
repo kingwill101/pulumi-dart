@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHyperVCollector.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_hyper_vcollector_args_doc}
-class GetHyperVCollectorArgs {
+class const GetHyperVCollectorArgs({
   /// Unique name of a Hyper-V collector within a project.
-  final pulumi.Input<String> hyperVCollectorName;
+  required final pulumi.Input<String> hyperVCollectorName,
+
   /// Name of the Azure Migrate project.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// Name of the Azure Resource Group that project is part of.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHyperVCollectorArgs].
-  /// [hyperVCollectorName] Unique name of a Hyper-V collector within a project.
-  /// [projectName] Name of the Azure Migrate project.
-  /// [resourceGroupName] Name of the Azure Resource Group that project is part of.
-  const GetHyperVCollectorArgs({
-    required this.hyperVCollectorName,
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hyperVCollectorName': hyperVCollectorName,
@@ -32,11 +24,17 @@ class GetHyperVCollectorArgs {
     };
   }
 
-  factory GetHyperVCollectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetHyperVCollectorArgs(
-      hyperVCollectorName: pulumi.Input.fromValue(map['hyperVCollectorName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hyperVCollectorName: pulumi.decodeInput(
+        map['hyperVCollectorName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetContactChannelDeliveryAddress {
-  final pulumi.Input<String> simpleAddress;
-
-  /// Creates a new [GetContactChannelDeliveryAddress].
-  /// [simpleAddress] Required.
-  const GetContactChannelDeliveryAddress({
-    required this.simpleAddress,
-  });
-
+class const GetContactChannelDeliveryAddress({
+  required final pulumi.Input<String> simpleAddress,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'simpleAddress': simpleAddress,
-    };
+    return <String, dynamic>{'simpleAddress': simpleAddress};
   }
 
-  factory GetContactChannelDeliveryAddress.fromMap(Map<String, dynamic> map) {
-    return GetContactChannelDeliveryAddress(
-      simpleAddress: pulumi.Input.fromValue(map['simpleAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      simpleAddress: pulumi.decodeInput(
+        map['simpleAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

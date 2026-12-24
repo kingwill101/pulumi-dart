@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BareMetalAdminVipConfig for bare metal load balancer configurations.
-class BareMetalAdminVipConfigResponse {
+class const BareMetalAdminVipConfigResponse({
   /// The VIP which you previously set aside for the Kubernetes API of this bare metal admin cluster.
-  final pulumi.Input<String> controlPlaneVip;
-
-  /// Creates a new [BareMetalAdminVipConfigResponse].
-  /// [controlPlaneVip] The VIP which you previously set aside for the Kubernetes API of this bare metal admin cluster.
-  const BareMetalAdminVipConfigResponse({
-    required this.controlPlaneVip,
-  });
-
+  required final pulumi.Input<String> controlPlaneVip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'controlPlaneVip': controlPlaneVip,
-    };
+    return <String, dynamic>{'controlPlaneVip': controlPlaneVip};
   }
 
-  factory BareMetalAdminVipConfigResponse.fromMap(Map<String, dynamic> map) {
-    return BareMetalAdminVipConfigResponse(
-      controlPlaneVip: pulumi.Input.fromValue(map['controlPlaneVip'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      controlPlaneVip: pulumi.decodeInput(
+        map['controlPlaneVip'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

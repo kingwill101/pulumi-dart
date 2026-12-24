@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ContactNotificationCategorySubscriptionsItem implements pulumi.PulumiEnum<String> {
+enum ContactNotificationCategorySubscriptionsItem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   notificationCategoryUnspecified("NOTIFICATION_CATEGORY_UNSPECIFIED"),
   all("ALL"),
   suspension("SUSPENSION"),
@@ -11,16 +13,19 @@ enum ContactNotificationCategorySubscriptionsItem implements pulumi.PulumiEnum<S
   productUpdates("PRODUCT_UPDATES"),
   technicalIncidents("TECHNICAL_INCIDENTS");
 
-  const ContactNotificationCategorySubscriptionsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContactNotificationCategorySubscriptionsItem fromValue(String value) {
-    for (final item in ContactNotificationCategorySubscriptionsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContactNotificationCategorySubscriptionsItem value: $value');
-  }
+  static ContactNotificationCategorySubscriptionsItem fromValue(String value) =>
+      switch (value) {
+        "NOTIFICATION_CATEGORY_UNSPECIFIED" => .notificationCategoryUnspecified,
+        "ALL" => .all,
+        "SUSPENSION" => .suspension,
+        "SECURITY" => .security,
+        "TECHNICAL" => .technical,
+        "BILLING" => .billing,
+        "LEGAL" => .legal,
+        "PRODUCT_UPDATES" => .productUpdates,
+        "TECHNICAL_INCIDENTS" => .technicalIncidents,
+        _ => throw ArgumentError(
+          'Unknown ContactNotificationCategorySubscriptionsItem value: $value',
+        ),
+      };
 }

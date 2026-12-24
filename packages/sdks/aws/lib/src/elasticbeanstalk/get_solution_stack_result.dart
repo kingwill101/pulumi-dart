@@ -1,30 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSolutionStack.
-class GetSolutionStackResult {
+class const GetSolutionStackResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final bool? mostRecent;
+  final String? id,
+  final bool? mostRecent,
+
   /// Name of the solution stack.
-  final String? name;
-  final String? nameRegex;
-  final String? region;
-
-  /// Creates a new [GetSolutionStackResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [mostRecent] Optional.
-  /// [name] Name of the solution stack.
-  /// [nameRegex] Optional.
-  /// [region] Optional.
-  const GetSolutionStackResult({
-    this.id,
-    this.mostRecent,
-    this.name,
-    this.nameRegex,
-    this.region,
-  });
-
+  final String? name,
+  final String? nameRegex,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -35,13 +23,13 @@ class GetSolutionStackResult {
     };
   }
 
-  factory GetSolutionStackResult.fromMap(Map<String, dynamic> map) {
-    return GetSolutionStackResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mostRecent: (() { final guardedValue = map['mostRecent']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nameRegex: (() { final guardedValue = map['nameRegex']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      mostRecent: pulumi.decodeOptional(map['mostRecent'], pulumi.decodeBool),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      nameRegex: pulumi.decodeOptional(map['nameRegex'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

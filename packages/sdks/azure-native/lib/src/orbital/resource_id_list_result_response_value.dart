@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceIdListResultResponseValue {
+class const ResourceIdListResultResponseValue({
   /// The Azure Resource ID.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ResourceIdListResultResponseValue].
-  /// [id] The Azure Resource ID.
-  const ResourceIdListResultResponseValue({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory ResourceIdListResultResponseValue.fromMap(Map<String, dynamic> map) {
-    return ResourceIdListResultResponseValue(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

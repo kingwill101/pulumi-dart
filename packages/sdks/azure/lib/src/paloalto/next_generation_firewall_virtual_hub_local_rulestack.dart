@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'next_generation_firewall_virtual_hub_local_rulestack_args.dart';
 import 'next_generation_firewall_virtual_hub_local_rulestack_destination_nat.dart';
 import 'next_generation_firewall_virtual_hub_local_rulestack_dns_settings.dart';
@@ -465,25 +466,43 @@ import 'next_generation_firewall_virtual_hub_local_rulestack_state.dart';
 /// ```sh
 /// $ pulumi import azure:paloalto/nextGenerationFirewallVirtualHubLocalRulestack:NextGenerationFirewallVirtualHubLocalRulestack example /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/PaloAltoNetworks.Cloudngfw/firewalls/myVhubRulestackFW
 /// ```
-class NextGenerationFirewallVirtualHubLocalRulestack extends pulumi.CustomResource {
+class NextGenerationFirewallVirtualHubLocalRulestack
+    extends pulumi.CustomResource {
   /// One or more `destinationNat` blocks as defined below.
-  late final pulumi.Output<List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?> destinationNats;
+  late final pulumi.Output<
+    List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?
+  >
+  destinationNats;
+
   /// A `dnsSettings` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?> dnsSettings;
+  late final pulumi.Output<
+    NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?
+  >
+  dnsSettings;
+
   /// The marketplace offer ID. Defaults to `panSwfwCloudNgfw`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> marketplaceOfferId;
+
   /// The name which should be used for this Palo Alto Next Generation Firewall VHub Local Rulestack. Changing this forces a new Palo Alto Next Generation Firewall VHub Local Rulestack to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkProfile` block as defined below.
-  late final pulumi.Output<NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile> networkProfile;
+  late final pulumi.Output<
+    NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+  >
+  networkProfile;
+
   /// The billing plan ID as published by Liftr.PAN. Defaults to `panw-cloud-ngfw-payg`.
   ///
   /// &gt; **Note:** The former `planId` `panw-cloud-ngfw-payg` is defined as stop sell, but has been set as the default to not break any existing resources that were originally provisioned with it. Users need to explicitly set `planId` to `panw-cngfw-payg` when creating new resources.
   late final pulumi.Output<String?> planId;
+
   /// The name of the Resource Group where the Palo Alto Next Generation Firewall VHub Local Rulestack should exist. Changing this forces a new Palo Alto Next Generation Firewall VHub Local Rulestack to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the Local Rulestack to be used for this Next Generation Firewall.
   late final pulumi.Output<String> rulestackId;
+
   /// A mapping of tags which should be assigned to the Palo Alto Next Generation Firewall VHub Local Rulestack.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -496,20 +515,58 @@ class NextGenerationFirewallVirtualHubLocalRulestack extends pulumi.CustomResour
     NextGenerationFirewallVirtualHubLocalRulestackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/nextGenerationFirewallVirtualHubLocalRulestack:NextGenerationFirewallVirtualHubLocalRulestack',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualHubLocalRulestackDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubLocalRulestackDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:paloalto/nextGenerationFirewallVirtualHubLocalRulestack:NextGenerationFirewallVirtualHubLocalRulestack',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    destinationNats =
+        registerOutput<
+          List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubLocalRulestackDestinationNat
+                  .fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<
+          NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?
+        >(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubLocalRulestackDnsSettings.fromMap,
+          ),
+        );
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<
+          NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+                .fromMap,
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     rulestackId = registerOutput<String>('rulestackId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NextGenerationFirewallVirtualHubLocalRulestack] resource's state with the given [name] and [id].
@@ -531,20 +588,58 @@ class NextGenerationFirewallVirtualHubLocalRulestack extends pulumi.CustomResour
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/nextGenerationFirewallVirtualHubLocalRulestack:NextGenerationFirewallVirtualHubLocalRulestack',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualHubLocalRulestackDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubLocalRulestackDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:paloalto/nextGenerationFirewallVirtualHubLocalRulestack:NextGenerationFirewallVirtualHubLocalRulestack',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinationNats =
+        registerOutput<
+          List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubLocalRulestackDestinationNat
+                  .fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<
+          NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?
+        >(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubLocalRulestackDnsSettings.fromMap,
+          ),
+        );
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<
+          NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+                .fromMap,
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     rulestackId = registerOutput<String>('rulestackId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NextGenerationFirewallVirtualHubLocalRulestack] resource.
@@ -556,14 +651,52 @@ class NextGenerationFirewallVirtualHubLocalRulestack extends pulumi.CustomResour
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinationNats = registerOutput<List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?>('destinationNats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>(guardedValue, (value) => NextGenerationFirewallVirtualHubLocalRulestackDestinationNat.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsSettings = registerOutput<NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubLocalRulestackDnsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationNats =
+        registerOutput<
+          List<NextGenerationFirewallVirtualHubLocalRulestackDestinationNat>?
+        >(
+          'destinationNats',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NextGenerationFirewallVirtualHubLocalRulestackDestinationNat
+                  .fromMap,
+            ),
+          ),
+        );
+    dnsSettings =
+        registerOutput<
+          NextGenerationFirewallVirtualHubLocalRulestackDnsSettings?
+        >(
+          'dnsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubLocalRulestackDnsSettings.fromMap,
+          ),
+        );
     marketplaceOfferId = registerOutput<String?>('marketplaceOfferId');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile =
+        registerOutput<
+          NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NextGenerationFirewallVirtualHubLocalRulestackNetworkProfile
+                .fromMap,
+          ),
+        );
     planId = registerOutput<String?>('planId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     rulestackId = registerOutput<String>('rulestackId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

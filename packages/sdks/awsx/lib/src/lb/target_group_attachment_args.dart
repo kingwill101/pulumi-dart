@@ -9,36 +9,25 @@ import 'package:pulumi_aws/lb.dart' as pulumi_aws_lb;
 /// The set of arguments for TargetGroupAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_lb_target_group_attachment_args_doc}
-class TargetGroupAttachmentArgs {
+class const TargetGroupAttachmentArgs({
   /// EC2 Instance to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  final pulumi.Input<pulumi_aws_ec2.Instance?>? instance;
+  final pulumi.Input<pulumi_aws_ec2.Instance?>? instance,
+
   /// ID of an EC2 Instance to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Lambda Function to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  final pulumi.Input<pulumi_aws_lambda.FunctionType?>? lambda;
+  final pulumi.Input<pulumi_aws_lambda.FunctionType?>? lambda,
+
   /// ARN of a Lambda Function to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  final pulumi.Input<String?>? lambdaArn;
+  final pulumi.Input<String?>? lambdaArn,
+
   /// Target Group to attach to. Exactly one of [targetGroup] or [targetGroupArn] must be specified.
-  final pulumi.Input<pulumi_aws_lb.TargetGroup?>? targetGroup;
+  final pulumi.Input<pulumi_aws_lb.TargetGroup?>? targetGroup,
+
   /// ARN of the Target Group to attach to. Exactly one of [targetGroup] or [targetGroupArn] must be specified.
-  final pulumi.Input<String?>? targetGroupArn;
-
-  /// Creates a new [TargetGroupAttachmentArgs].
-  /// [instance] EC2 Instance to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  /// [instanceId] ID of an EC2 Instance to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  /// [lambda] Lambda Function to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  /// [lambdaArn] ARN of a Lambda Function to attach to the Target Group. Exactly 1 of [instance], [instanceId], [lambda] or [lambdaArn] must be provided.
-  /// [targetGroup] Target Group to attach to. Exactly one of [targetGroup] or [targetGroupArn] must be specified.
-  /// [targetGroupArn] ARN of the Target Group to attach to. Exactly one of [targetGroup] or [targetGroupArn] must be specified.
-  const TargetGroupAttachmentArgs({
-    this.instance,
-    this.instanceId,
-    this.lambda,
-    this.lambdaArn,
-    this.targetGroup,
-    this.targetGroupArn,
-  });
-
+  final pulumi.Input<String?>? targetGroupArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instance': ?instance,
@@ -50,14 +39,32 @@ class TargetGroupAttachmentArgs {
     };
   }
 
-  factory TargetGroupAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return TargetGroupAttachmentArgs(
-      instance: (() { final guardedValue = map['instance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as pulumi_aws_ec2.Instance); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lambda: (() { final guardedValue = map['lambda']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as pulumi_aws_lambda.FunctionType); })(),
-      lambdaArn: (() { final guardedValue = map['lambdaArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetGroup: (() { final guardedValue = map['targetGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as pulumi_aws_lb.TargetGroup); })(),
-      targetGroupArn: (() { final guardedValue = map['targetGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instance: pulumi.decodeOptionalInput(
+        map['instance'],
+        (value) => value as pulumi_aws_ec2.Instance,
+      ),
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      lambda: pulumi.decodeOptionalInput(
+        map['lambda'],
+        (value) => value as pulumi_aws_lambda.FunctionType,
+      ),
+      lambdaArn: pulumi.decodeOptionalInput(
+        map['lambdaArn'],
+        pulumi.decodeString,
+      ),
+      targetGroup: pulumi.decodeOptionalInput(
+        map['targetGroup'],
+        (value) => value as pulumi_aws_lb.TargetGroup,
+      ),
+      targetGroupArn: pulumi.decodeOptionalInput(
+        map['targetGroupArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

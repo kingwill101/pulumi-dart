@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzureLargeInstance.
 /// {@endtemplate}
 /// {@macro pulumi_azurelargeinstance_get_azure_large_instance_args_doc}
-class GetAzureLargeInstanceArgs {
+class const GetAzureLargeInstanceArgs({
   /// Name of the AzureLargeInstance.
-  final pulumi.Input<String> azureLargeInstanceName;
+  required final pulumi.Input<String> azureLargeInstanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAzureLargeInstanceArgs].
-  /// [azureLargeInstanceName] Name of the AzureLargeInstance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAzureLargeInstanceArgs({
-    required this.azureLargeInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureLargeInstanceName': azureLargeInstanceName,
@@ -27,10 +20,16 @@ class GetAzureLargeInstanceArgs {
     };
   }
 
-  factory GetAzureLargeInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzureLargeInstanceArgs(
-      azureLargeInstanceName: pulumi.Input.fromValue(map['azureLargeInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureLargeInstanceName: pulumi.decodeInput(
+        map['azureLargeInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

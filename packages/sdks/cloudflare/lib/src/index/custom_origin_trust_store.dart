@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_origin_trust_store_args.dart';
 import 'custom_origin_trust_store_state.dart';
 
@@ -155,19 +156,26 @@ import 'custom_origin_trust_store_state.dart';
 class CustomOriginTrustStore extends pulumi.CustomResource {
   /// The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported.
   late final pulumi.Output<String> certificate;
+
   /// When the certificate expires.
   late final pulumi.Output<String> expiresOn;
+
   /// The certificate authority that issued the certificate.
   late final pulumi.Output<String> issuer;
+
   /// The type of hash used for the certificate.
   late final pulumi.Output<String> signature;
+
   /// Status of the zone's custom SSL.
   /// Available values: "initializing", "pending*deployment", "active", "pending*deletion", "deleted", "expired".
   late final pulumi.Output<String> status;
+
   /// When the certificate was last modified. Only returned when uploading a certificate.
   late final pulumi.Output<String> updatedAt;
+
   /// When the certificate was uploaded to Cloudflare.
   late final pulumi.Output<String> uploadedOn;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -180,11 +188,11 @@ class CustomOriginTrustStore extends pulumi.CustomResource {
     CustomOriginTrustStoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customOriginTrustStore:CustomOriginTrustStore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/customOriginTrustStore:CustomOriginTrustStore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     issuer = registerOutput<String>('issuer');
@@ -214,11 +222,11 @@ class CustomOriginTrustStore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customOriginTrustStore:CustomOriginTrustStore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/customOriginTrustStore:CustomOriginTrustStore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     issuer = registerOutput<String>('issuer');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_group_args.dart';
 import 'get_application_group_result.dart';
 import 'get_cluster_args.dart';
@@ -56,11 +57,13 @@ pulumi.Output<GetApplicationGroupResult> getApplicationGroupOutput(
   GetApplicationGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getApplicationGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getApplicationGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationGroupResult.fromMap);
 }
 
 /// Gets the resource description of the specified Event Hubs Cluster.
@@ -87,11 +90,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets a description for the specified consumer group.
@@ -118,11 +123,13 @@ pulumi.Output<GetConsumerGroupResult> getConsumerGroupOutput(
   GetConsumerGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getConsumerGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConsumerGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getConsumerGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConsumerGroupResult.fromMap);
 }
 
 /// Retrieves Alias(Disaster Recovery configuration) for primary or secondary namespace
@@ -149,11 +156,13 @@ pulumi.Output<GetDisasterRecoveryConfigResult> getDisasterRecoveryConfigOutput(
   GetDisasterRecoveryConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getDisasterRecoveryConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDisasterRecoveryConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getDisasterRecoveryConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDisasterRecoveryConfigResult.fromMap);
 }
 
 /// Gets an Event Hubs description for the specified Event Hub.
@@ -180,11 +189,13 @@ pulumi.Output<GetEventHubResult> getEventHubOutput(
   GetEventHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getEventHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getEventHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventHubResult.fromMap);
 }
 
 /// Gets an AuthorizationRule for an Event Hub by rule name.
@@ -207,15 +218,18 @@ Future<GetEventHubAuthorizationRuleResult> getEventHubAuthorizationRule(
   return GetEventHubAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetEventHubAuthorizationRuleResult> getEventHubAuthorizationRuleOutput(
+pulumi.Output<GetEventHubAuthorizationRuleResult>
+getEventHubAuthorizationRuleOutput(
   GetEventHubAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getEventHubAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventHubAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getEventHubAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventHubAuthorizationRuleResult.fromMap);
 }
 
 /// Gets the description of the specified namespace.
@@ -242,11 +256,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Gets an AuthorizationRule for a Namespace by rule name.
@@ -269,15 +285,18 @@ Future<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule(
   return GetNamespaceAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRuleOutput(
+pulumi.Output<GetNamespaceAuthorizationRuleResult>
+getNamespaceAuthorizationRuleOutput(
   GetNamespaceAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getNamespaceAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getNamespaceAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAuthorizationRuleResult.fromMap);
 }
 
 /// Gets an IpFilterRule for a Namespace by rule name.
@@ -302,11 +321,13 @@ pulumi.Output<GetNamespaceIpFilterRuleResult> getNamespaceIpFilterRuleOutput(
   GetNamespaceIpFilterRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getNamespaceIpFilterRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceIpFilterRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getNamespaceIpFilterRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceIpFilterRuleResult.fromMap);
 }
 
 /// Gets NetworkRuleSet for a Namespace.
@@ -329,15 +350,18 @@ Future<GetNamespaceNetworkRuleSetResult> getNamespaceNetworkRuleSet(
   return GetNamespaceNetworkRuleSetResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceNetworkRuleSetResult> getNamespaceNetworkRuleSetOutput(
+pulumi.Output<GetNamespaceNetworkRuleSetResult>
+getNamespaceNetworkRuleSetOutput(
   GetNamespaceNetworkRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getNamespaceNetworkRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceNetworkRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getNamespaceNetworkRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceNetworkRuleSetResult.fromMap);
 }
 
 /// Gets an VirtualNetworkRule for a Namespace by rule name.
@@ -358,15 +382,18 @@ Future<GetNamespaceVirtualNetworkRuleResult> getNamespaceVirtualNetworkRule(
   return GetNamespaceVirtualNetworkRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceVirtualNetworkRuleResult> getNamespaceVirtualNetworkRuleOutput(
+pulumi.Output<GetNamespaceVirtualNetworkRuleResult>
+getNamespaceVirtualNetworkRuleOutput(
   GetNamespaceVirtualNetworkRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getNamespaceVirtualNetworkRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceVirtualNetworkRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getNamespaceVirtualNetworkRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceVirtualNetworkRuleResult.fromMap);
 }
 
 /// Gets a description for the specified Private Endpoint Connection name.
@@ -389,15 +416,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the details of an EventHub schema group.
@@ -424,11 +454,13 @@ pulumi.Output<GetSchemaRegistryResult> getSchemaRegistryOutput(
   GetSchemaRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:getSchemaRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:getSchemaRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaRegistryResult.fromMap);
 }
 
 /// Gets the primary and secondary connection strings for the Namespace.
@@ -451,15 +483,18 @@ Future<ListDisasterRecoveryConfigKeysResult> listDisasterRecoveryConfigKeys(
   return ListDisasterRecoveryConfigKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListDisasterRecoveryConfigKeysResult> listDisasterRecoveryConfigKeysOutput(
+pulumi.Output<ListDisasterRecoveryConfigKeysResult>
+listDisasterRecoveryConfigKeysOutput(
   ListDisasterRecoveryConfigKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:listDisasterRecoveryConfigKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDisasterRecoveryConfigKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:listDisasterRecoveryConfigKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDisasterRecoveryConfigKeysResult.fromMap);
 }
 
 /// Gets the ACS and SAS connection strings for the Event Hub.
@@ -486,11 +521,13 @@ pulumi.Output<ListEventHubKeysResult> listEventHubKeysOutput(
   ListEventHubKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:listEventHubKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEventHubKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:listEventHubKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEventHubKeysResult.fromMap);
 }
 
 /// Gets the primary and secondary connection strings for the Namespace.
@@ -517,9 +554,11 @@ pulumi.Output<ListNamespaceKeysResult> listNamespaceKeysOutput(
   ListNamespaceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventhub:listNamespaceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventhub:listNamespaceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceKeysResult.fromMap);
 }

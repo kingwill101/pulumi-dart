@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_caption_language_args.dart';
 import 'stream_caption_language_state.dart';
 
@@ -136,16 +137,22 @@ import 'stream_caption_language_state.dart';
 class StreamCaptionLanguage extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The WebVTT file containing the caption or subtitle content.
   late final pulumi.Output<String?> file;
+
   /// Whether the caption was generated via AI.
   late final pulumi.Output<bool> generated;
+
   /// A Cloudflare-generated unique identifier for a media item.
   late final pulumi.Output<String> identifier;
+
   /// The language label displayed in the native language to users.
   late final pulumi.Output<String> label;
+
   /// The language tag in BCP 47 format.
   late final pulumi.Output<String> language;
+
   /// The status of a generated caption.
   /// Available values: "ready", "inprogress", "error".
   late final pulumi.Output<String> status;
@@ -159,11 +166,11 @@ class StreamCaptionLanguage extends pulumi.CustomResource {
     StreamCaptionLanguageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamCaptionLanguage:StreamCaptionLanguage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/streamCaptionLanguage:StreamCaptionLanguage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     file = registerOutput<String?>('file');
     generated = registerOutput<bool>('generated');
@@ -192,11 +199,11 @@ class StreamCaptionLanguage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamCaptionLanguage:StreamCaptionLanguage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/streamCaptionLanguage:StreamCaptionLanguage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     file = registerOutput<String?>('file');
     generated = registerOutput<bool>('generated');

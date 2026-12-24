@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_zone_transfers_tsig_args.dart';
 import 'dns_zone_transfers_tsig_state.dart';
 
@@ -142,10 +143,13 @@ import 'dns_zone_transfers_tsig_state.dart';
 /// ```
 class DnsZoneTransfersTsig extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// TSIG algorithm.
   late final pulumi.Output<String> algo;
+
   /// TSIG key name.
   late final pulumi.Output<String> name;
+
   /// TSIG secret.
   late final pulumi.Output<String> secret;
 
@@ -158,12 +162,12 @@ class DnsZoneTransfersTsig extends pulumi.CustomResource {
     DnsZoneTransfersTsigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersTsig:DnsZoneTransfersTsig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+         'cloudflare:index/dnsZoneTransfersTsig:DnsZoneTransfersTsig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['secret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     algo = registerOutput<String>('algo');
     this.name = registerOutput<String>('name');
@@ -189,11 +193,11 @@ class DnsZoneTransfersTsig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersTsig:DnsZoneTransfersTsig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dnsZoneTransfersTsig:DnsZoneTransfersTsig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     algo = registerOutput<String>('algo');
     this.name = registerOutput<String>('name');
@@ -207,12 +211,12 @@ class DnsZoneTransfersTsig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     algo = registerOutput<String>('algo');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     secret = registerOutput<String>('secret', isSecret: true);
   }
 }

@@ -6,39 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerlessCollectionGroup.
 /// {@endtemplate}
 /// {@macro pulumi_opensearch_get_serverless_collection_group_get_serverless_collection_group_args_doc}
-class GetServerlessCollectionGroupArgs {
+class const GetServerlessCollectionGroupArgs({
   /// ID of the collection group.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Name of the collection group.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   ///
   /// &gt; Specify exactly one of `id` or `name`.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetServerlessCollectionGroupArgs].
-  /// [id] ID of the collection group.
-  /// [name] Name of the collection group.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetServerlessCollectionGroupArgs({
-    this.id,
-    this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-      'region': ?region,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name, 'region': ?region};
   }
 
-  factory GetServerlessCollectionGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerlessCollectionGroupArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

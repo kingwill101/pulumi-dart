@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMxRecord.
 /// {@endtemplate}
 /// {@macro pulumi_dns_get_mx_record_get_mx_record_args_doc}
-class GetMxRecordArgs {
+class const GetMxRecordArgs({
   /// The name of the DNS MX Record.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the resource group where the DNS Zone (parent resource) exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specifies the DNS Zone where the resource exists.
-  final pulumi.Input<String> zoneName;
-
-  /// Creates a new [GetMxRecordArgs].
-  /// [name] The name of the DNS MX Record.
-  /// [resourceGroupName] Specifies the resource group where the DNS Zone (parent resource) exists.
-  /// [zoneName] Specifies the DNS Zone where the resource exists.
-  const GetMxRecordArgs({
-    this.name,
-    required this.resourceGroupName,
-    required this.zoneName,
-  });
-
+  required final pulumi.Input<String> zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -32,11 +24,14 @@ class GetMxRecordArgs {
     };
   }
 
-  factory GetMxRecordArgs.fromMap(Map<String, dynamic> map) {
-    return GetMxRecordArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      zoneName: pulumi.Input.fromValue(map['zoneName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      zoneName: pulumi.decodeInput(map['zoneName'], pulumi.decodeString),
     );
   }
 }

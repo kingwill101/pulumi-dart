@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'realtime_log_config_args.dart';
 import 'realtime_log_config_endpoint.dart';
 import 'realtime_log_config_state.dart';
@@ -852,12 +853,16 @@ import 'realtime_log_config_state.dart';
 class RealtimeLogConfig extends pulumi.CustomResource {
   /// ARN of the CloudFront real-time log configuration.
   late final pulumi.Output<String> arn;
+
   /// The Amazon Kinesis data streams where real-time log data is sent.
   late final pulumi.Output<RealtimeLogConfigEndpoint> endpoint;
+
   /// The fields that are included in each real-time log record. See the [AWS documentation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html#understand-real-time-log-config-fields) for supported values. This includes `viewer-request-log-data` and `viewer-response-log-data`, which carry the custom data that a CloudFront Function logs with `cf.logCustomData()`.
   late final pulumi.Output<List<String>> fields;
+
   /// The unique name to identify this real-time log configuration.
   late final pulumi.Output<String> name;
+
   /// The sampling rate for this real-time log configuration. The sampling rate determines the percentage of viewer requests that are represented in the real-time log data. An integer between `1` and `100`, inclusive.
   late final pulumi.Output<int> samplingRate;
 
@@ -870,14 +875,24 @@ class RealtimeLogConfig extends pulumi.CustomResource {
     RealtimeLogConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/realtimeLogConfig:RealtimeLogConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/realtimeLogConfig:RealtimeLogConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    endpoint = registerOutput<RealtimeLogConfigEndpoint>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RealtimeLogConfigEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fields = registerOutput<List<String>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    endpoint = registerOutput<RealtimeLogConfigEndpoint>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RealtimeLogConfigEndpoint.fromMap),
+    );
+    fields = registerOutput<List<String>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     samplingRate = registerOutput<int>('samplingRate');
   }
@@ -901,14 +916,24 @@ class RealtimeLogConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/realtimeLogConfig:RealtimeLogConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/realtimeLogConfig:RealtimeLogConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    endpoint = registerOutput<RealtimeLogConfigEndpoint>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RealtimeLogConfigEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fields = registerOutput<List<String>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    endpoint = registerOutput<RealtimeLogConfigEndpoint>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RealtimeLogConfigEndpoint.fromMap),
+    );
+    fields = registerOutput<List<String>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     samplingRate = registerOutput<int>('samplingRate');
   }
@@ -923,9 +948,19 @@ class RealtimeLogConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    endpoint = registerOutput<RealtimeLogConfigEndpoint>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RealtimeLogConfigEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fields = registerOutput<List<String>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    endpoint = registerOutput<RealtimeLogConfigEndpoint>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RealtimeLogConfigEndpoint.fromMap),
+    );
+    fields = registerOutput<List<String>>(
+      'fields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     samplingRate = registerOutput<int>('samplingRate');
   }
 }

@@ -1,34 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getArgoSmartRouting.
-class GetArgoSmartRoutingResult {
+class const GetArgoSmartRoutingResult({
   /// Specifies if the setting is editable.
-  final bool? editable;
+  final bool? editable,
+
   /// Specifies the zone associated with the API call.
-  final String? id;
+  final String? id,
+
   /// Specifies the time when the setting was last modified.
-  final String? modifiedOn;
+  final String? modifiedOn,
+
   /// Specifies the enablement value of Argo Smart Routing.
   /// Available values: "on", "off".
-  final String? value;
+  final String? value,
+
   /// Specifies the zone associated with the API call.
-  final String? zoneId;
-
-  /// Creates a new [GetArgoSmartRoutingResult].
-  /// [editable] Specifies if the setting is editable.
-  /// [id] Specifies the zone associated with the API call.
-  /// [modifiedOn] Specifies the time when the setting was last modified.
-  /// [value] Specifies the enablement value of Argo Smart Routing.
-  /// [zoneId] Specifies the zone associated with the API call.
-  const GetArgoSmartRoutingResult({
-    this.editable,
-    this.id,
-    this.modifiedOn,
-    this.value,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'editable': ?editable,
@@ -39,13 +30,13 @@ class GetArgoSmartRoutingResult {
     };
   }
 
-  factory GetArgoSmartRoutingResult.fromMap(Map<String, dynamic> map) {
-    return GetArgoSmartRoutingResult(
-      editable: (() { final guardedValue = map['editable']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      editable: pulumi.decodeOptional(map['editable'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      modifiedOn: pulumi.decodeOptional(map['modifiedOn'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

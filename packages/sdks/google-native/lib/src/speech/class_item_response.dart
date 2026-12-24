@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An item of the class.
-class ClassItemResponse {
+class const ClassItemResponse({
   /// The class item's value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ClassItemResponse].
-  /// [value] The class item's value.
-  const ClassItemResponse({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory ClassItemResponse.fromMap(Map<String, dynamic> map) {
-    return ClassItemResponse(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

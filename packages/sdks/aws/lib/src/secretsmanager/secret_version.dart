@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secret_version_args.dart';
 import 'secret_version_state.dart';
 
@@ -429,25 +430,35 @@ import 'secret_version_state.dart';
 class SecretVersion extends pulumi.CustomResource {
   /// (**Deprecated**) ARN of the secret. Use `secretArn` instead.
   late final pulumi.Output<String> arn;
+
   /// Whether a write-only secret string value is set.
   late final pulumi.Output<bool> hasSecretStringWo;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the secret.
   late final pulumi.Output<String> secretArn;
+
   /// Binary data that you want to encrypt and store in this version of the secret. This is required if `secretString` or `secretStringWo` is not set. Needs to be encoded to base64.
   late final pulumi.Output<String?> secretBinary;
+
   /// Secret to which you want to add a new version. You can specify either the ARN or the friendly name of the secret. The secret must already exist.
   late final pulumi.Output<String> secretId;
+
   /// Text data that you want to encrypt and store in this version of the secret. This is required if `secretBinary` or `secretStringWo` is not set.
   late final pulumi.Output<String?> secretString;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Text data that you want to encrypt and store in this version of the secret. This is required if `secretBinary` or `secretString` is not set. If set, requires `secretStringWoVersion` to be set.
   late final pulumi.Output<String?> secretStringWo;
+
   /// Required when `secretStringWo` is set. Changing this value triggers an update to `secretStringWo`.
   late final pulumi.Output<int?> secretStringWoVersion;
+
   /// Unique identifier of the version of the secret.
   late final pulumi.Output<String> versionId;
+
   /// List of staging labels that are attached to this version of the secret. A staging label must be unique to a single version of the secret. If you specify a staging label that's already associated with a different version of the same secret then that staging label is automatically removed from the other version and attached to this version. If you do not specify a value, then AWS Secrets Manager automatically moves the staging label `AWSCURRENT` to this new version on creation.
   ///
   /// &gt; **NOTE:** If `versionStages` is configured, you must include the `AWSCURRENT` staging label if this secret version is the only version or if the label is currently present on this secret version, otherwise this provider will show a perpetual difference.
@@ -462,12 +473,16 @@ class SecretVersion extends pulumi.CustomResource {
     SecretVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:secretsmanager/secretVersion:SecretVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['secretBinary', 'secretString', 'secretStringWo'],
-        ) {
+         'aws:secretsmanager/secretVersion:SecretVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const [
+           'secretBinary',
+           'secretString',
+           'secretStringWo',
+         ],
+       ) {
     arn = registerOutput<String>('arn');
     hasSecretStringWo = registerOutput<bool>('hasSecretStringWo');
     region = registerOutput<String>('region');
@@ -478,7 +493,13 @@ class SecretVersion extends pulumi.CustomResource {
     secretStringWo = registerOutput<String?>('secretStringWo', isSecret: true);
     secretStringWoVersion = registerOutput<int?>('secretStringWoVersion');
     versionId = registerOutput<String>('versionId');
-    versionStages = registerOutput<List<String>>('versionStages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    versionStages = registerOutput<List<String>>(
+      'versionStages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SecretVersion] resource's state with the given [name] and [id].
@@ -500,11 +521,11 @@ class SecretVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:secretsmanager/secretVersion:SecretVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:secretsmanager/secretVersion:SecretVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     hasSecretStringWo = registerOutput<bool>('hasSecretStringWo');
     region = registerOutput<String>('region');
@@ -515,7 +536,13 @@ class SecretVersion extends pulumi.CustomResource {
     secretStringWo = registerOutput<String?>('secretStringWo', isSecret: true);
     secretStringWoVersion = registerOutput<int?>('secretStringWoVersion');
     versionId = registerOutput<String>('versionId');
-    versionStages = registerOutput<List<String>>('versionStages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    versionStages = registerOutput<List<String>>(
+      'versionStages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SecretVersion] resource.
@@ -525,7 +552,11 @@ class SecretVersion extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secretBinary', 'secretString', 'secretStringWo'],
+        additionalSecretOutputs: const [
+          'secretBinary',
+          'secretString',
+          'secretStringWo',
+        ],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
@@ -538,6 +569,12 @@ class SecretVersion extends pulumi.CustomResource {
     secretStringWo = registerOutput<String?>('secretStringWo', isSecret: true);
     secretStringWoVersion = registerOutput<int?>('secretStringWoVersion');
     versionId = registerOutput<String>('versionId');
-    versionStages = registerOutput<List<String>>('versionStages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    versionStages = registerOutput<List<String>>(
+      'versionStages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

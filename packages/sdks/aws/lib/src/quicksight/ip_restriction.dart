@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_restriction_args.dart';
 import 'ip_restriction_state.dart';
 
@@ -160,14 +161,20 @@ import 'ip_restriction_state.dart';
 class IpRestriction extends pulumi.CustomResource {
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> awsAccountId;
+
   /// Whether IP rules are turned on.
   late final pulumi.Output<bool> enabled;
+
   /// Map of allowed IPv4 CIDR ranges and descriptions.
   late final pulumi.Output<Map<String, String>?> ipRestrictionRuleMap;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of allowed VPC endpoint IDs and descriptions.
-  late final pulumi.Output<Map<String, String>?> vpcEndpointIdRestrictionRuleMap;
+  late final pulumi.Output<Map<String, String>?>
+  vpcEndpointIdRestrictionRuleMap;
+
   /// Map of VPC IDs and descriptions. Traffic from all VPC endpoints that are present in the specified VPC is allowed.
   late final pulumi.Output<Map<String, String>?> vpcIdRestrictionRuleMap;
 
@@ -180,17 +187,35 @@ class IpRestriction extends pulumi.CustomResource {
     IpRestrictionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/ipRestriction:IpRestriction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/ipRestriction:IpRestriction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     enabled = registerOutput<bool>('enabled');
-    ipRestrictionRuleMap = registerOutput<Map<String, String>?>('ipRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'ipRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    vpcEndpointIdRestrictionRuleMap = registerOutput<Map<String, String>?>('vpcEndpointIdRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcIdRestrictionRuleMap = registerOutput<Map<String, String>?>('vpcIdRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    vpcEndpointIdRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'vpcEndpointIdRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcIdRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'vpcIdRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [IpRestriction] resource's state with the given [name] and [id].
@@ -212,17 +237,35 @@ class IpRestriction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/ipRestriction:IpRestriction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/ipRestriction:IpRestriction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     enabled = registerOutput<bool>('enabled');
-    ipRestrictionRuleMap = registerOutput<Map<String, String>?>('ipRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'ipRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    vpcEndpointIdRestrictionRuleMap = registerOutput<Map<String, String>?>('vpcEndpointIdRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcIdRestrictionRuleMap = registerOutput<Map<String, String>?>('vpcIdRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    vpcEndpointIdRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'vpcEndpointIdRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcIdRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'vpcIdRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IpRestriction] resource.
@@ -236,9 +279,27 @@ class IpRestriction extends pulumi.CustomResource {
       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     enabled = registerOutput<bool>('enabled');
-    ipRestrictionRuleMap = registerOutput<Map<String, String>?>('ipRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'ipRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    vpcEndpointIdRestrictionRuleMap = registerOutput<Map<String, String>?>('vpcEndpointIdRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcIdRestrictionRuleMap = registerOutput<Map<String, String>?>('vpcIdRestrictionRuleMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    vpcEndpointIdRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'vpcEndpointIdRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcIdRestrictionRuleMap = registerOutput<Map<String, String>?>(
+      'vpcIdRestrictionRuleMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

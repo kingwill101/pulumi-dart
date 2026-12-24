@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alias_args.dart';
 import 'alias_routing_configuration.dart';
 import 'alias_state.dart';
@@ -261,37 +262,47 @@ import 'alias_state.dart';
 class Alias extends pulumi.CustomResource {
   /// ARN identifying your state machine alias.
   late final pulumi.Output<String> arn;
+
   /// The date the state machine alias was created.
   late final pulumi.Output<String> creationDate;
+
   /// Description of the alias.
   late final pulumi.Output<String?> description;
+
   /// Name for the alias you are creating.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The StateMachine alias' route configuration settings. Fields documented below
-  late final pulumi.Output<List<AliasRoutingConfiguration>> routingConfigurations;
+  late final pulumi.Output<List<AliasRoutingConfiguration>>
+  routingConfigurations;
 
   /// Creates a new [Alias].
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Alias]. {@macro pulumi_sfn_alias_alias_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Alias(
-    String name, {
-    AliasArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sfn/alias:Alias',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Alias(String name, {AliasArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sfn/alias:Alias',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     creationDate = registerOutput<String>('creationDate');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    routingConfigurations = registerOutput<List<AliasRoutingConfiguration>>('routingConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AliasRoutingConfiguration>(guardedValue, (value) => AliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    routingConfigurations = registerOutput<List<AliasRoutingConfiguration>>(
+      'routingConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AliasRoutingConfiguration.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Alias] resource's state with the given [name] and [id].
@@ -313,17 +324,24 @@ class Alias extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sfn/alias:Alias',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sfn/alias:Alias',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationDate = registerOutput<String>('creationDate');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    routingConfigurations = registerOutput<List<AliasRoutingConfiguration>>('routingConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AliasRoutingConfiguration>(guardedValue, (value) => AliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    routingConfigurations = registerOutput<List<AliasRoutingConfiguration>>(
+      'routingConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AliasRoutingConfiguration.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Alias] resource.
@@ -338,8 +356,15 @@ class Alias extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     creationDate = registerOutput<String>('creationDate');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    routingConfigurations = registerOutput<List<AliasRoutingConfiguration>>('routingConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AliasRoutingConfiguration>(guardedValue, (value) => AliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    routingConfigurations = registerOutput<List<AliasRoutingConfiguration>>(
+      'routingConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AliasRoutingConfiguration.fromMap),
+      ),
+    );
   }
 }

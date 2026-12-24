@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_basic_auth_credential_args.dart';
 import 'zero_trust_cws_basic_auth_credential_state.dart';
 
@@ -126,6 +127,7 @@ class ZeroTrustCwsBasicAuthCredential extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<String> updatedAt;
+
   /// Login presented by the client. Printable ASCII only, excluding space and colon.
   late final pulumi.Output<String> username;
 
@@ -138,11 +140,11 @@ class ZeroTrustCwsBasicAuthCredential extends pulumi.CustomResource {
     ZeroTrustCwsBasicAuthCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsBasicAuthCredential:ZeroTrustCwsBasicAuthCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsBasicAuthCredential:ZeroTrustCwsBasicAuthCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     updatedAt = registerOutput<String>('updatedAt');
@@ -168,11 +170,11 @@ class ZeroTrustCwsBasicAuthCredential extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsBasicAuthCredential:ZeroTrustCwsBasicAuthCredential',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsBasicAuthCredential:ZeroTrustCwsBasicAuthCredential',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     updatedAt = registerOutput<String>('updatedAt');

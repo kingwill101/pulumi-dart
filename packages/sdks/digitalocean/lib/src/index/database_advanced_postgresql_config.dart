@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_advanced_postgresql_config_args.dart';
 import 'database_advanced_postgresql_config_state.dart';
 
@@ -430,6 +431,7 @@ import 'database_advanced_postgresql_config_state.dart';
 class DatabaseAdvancedPostgresqlConfig extends pulumi.CustomResource {
   /// The ID of the target PostgreSQL Advanced Edition cluster.
   late final pulumi.Output<String> clusterId;
+
   /// A map of PostgreSQL GUC parameter names to their string values. Only parameters included in this map are managed by Terraform. Values use PostgreSQL GUC syntax (for example, `workMem` is specified in kilobytes unless a unit suffix is provided).
   late final pulumi.Output<Map<String, String>?> pgParameters;
 
@@ -442,13 +444,19 @@ class DatabaseAdvancedPostgresqlConfig extends pulumi.CustomResource {
     DatabaseAdvancedPostgresqlConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseAdvancedPostgresqlConfig:DatabaseAdvancedPostgresqlConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/databaseAdvancedPostgresqlConfig:DatabaseAdvancedPostgresqlConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    pgParameters = registerOutput<Map<String, String>?>('pgParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pgParameters = registerOutput<Map<String, String>?>(
+      'pgParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DatabaseAdvancedPostgresqlConfig] resource's state with the given [name] and [id].
@@ -470,13 +478,19 @@ class DatabaseAdvancedPostgresqlConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseAdvancedPostgresqlConfig:DatabaseAdvancedPostgresqlConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseAdvancedPostgresqlConfig:DatabaseAdvancedPostgresqlConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    pgParameters = registerOutput<Map<String, String>?>('pgParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pgParameters = registerOutput<Map<String, String>?>(
+      'pgParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DatabaseAdvancedPostgresqlConfig] resource.
@@ -489,6 +503,12 @@ class DatabaseAdvancedPostgresqlConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    pgParameters = registerOutput<Map<String, String>?>('pgParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    pgParameters = registerOutput<Map<String, String>?>(
+      'pgParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

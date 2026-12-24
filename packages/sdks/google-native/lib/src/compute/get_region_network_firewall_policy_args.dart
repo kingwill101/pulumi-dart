@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionNetworkFirewallPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_region_network_firewall_policy_args_doc}
-class GetRegionNetworkFirewallPolicyArgs {
-  final pulumi.Input<String> firewallPolicy;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionNetworkFirewallPolicyArgs].
-  /// [firewallPolicy] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionNetworkFirewallPolicyArgs({
-    required this.firewallPolicy,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionNetworkFirewallPolicyArgs({
+  required final pulumi.Input<String> firewallPolicy,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallPolicy': firewallPolicy,
@@ -29,11 +19,14 @@ class GetRegionNetworkFirewallPolicyArgs {
     };
   }
 
-  factory GetRegionNetworkFirewallPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionNetworkFirewallPolicyArgs(
-      firewallPolicy: pulumi.Input.fromValue(map['firewallPolicy'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallPolicy: pulumi.decodeInput(
+        map['firewallPolicy'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

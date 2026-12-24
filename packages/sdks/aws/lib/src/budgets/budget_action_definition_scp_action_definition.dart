@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BudgetActionDefinitionScpActionDefinition {
+class const BudgetActionDefinitionScpActionDefinition({
   /// Policy ID attached.
-  final pulumi.Input<String> policyId;
+  required final pulumi.Input<String> policyId,
+
   /// List of target IDs.
-  final pulumi.Input<List<String>> targetIds;
-
-  /// Creates a new [BudgetActionDefinitionScpActionDefinition].
-  /// [policyId] Policy ID attached.
-  /// [targetIds] List of target IDs.
-  const BudgetActionDefinitionScpActionDefinition({
-    required this.policyId,
-    required this.targetIds,
-  });
-
+  required final pulumi.Input<List<String>> targetIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyId': policyId,
-      'targetIds': targetIds,
-    };
+    return <String, dynamic>{'policyId': policyId, 'targetIds': targetIds};
   }
 
-  factory BudgetActionDefinitionScpActionDefinition.fromMap(Map<String, dynamic> map) {
-    return BudgetActionDefinitionScpActionDefinition(
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
-      targetIds: pulumi.Input.fromValue((map['targetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
+      targetIds: pulumi.decodeInput(
+        map['targetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrustProviderSseSpecification {
+class const TrustProviderSseSpecification({
   /// Whether a customer managed key is in use.
-  final pulumi.Input<bool?>? customerManagedKeyEnabled;
+  final pulumi.Input<bool?>? customerManagedKeyEnabled,
+
   /// ARN of the KMS key.
-  final pulumi.Input<String?>? kmsKeyArn;
-
-  /// Creates a new [TrustProviderSseSpecification].
-  /// [customerManagedKeyEnabled] Whether a customer managed key is in use.
-  /// [kmsKeyArn] ARN of the KMS key.
-  const TrustProviderSseSpecification({
-    this.customerManagedKeyEnabled,
-    this.kmsKeyArn,
-  });
-
+  final pulumi.Input<String?>? kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerManagedKeyEnabled': ?customerManagedKeyEnabled,
@@ -23,10 +16,16 @@ class TrustProviderSseSpecification {
     };
   }
 
-  factory TrustProviderSseSpecification.fromMap(Map<String, dynamic> map) {
-    return TrustProviderSseSpecification(
-      customerManagedKeyEnabled: (() { final guardedValue = map['customerManagedKeyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kmsKeyArn: (() { final guardedValue = map['kmsKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerManagedKeyEnabled: pulumi.decodeOptionalInput(
+        map['customerManagedKeyEnabled'],
+        pulumi.decodeBool,
+      ),
+      kmsKeyArn: pulumi.decodeOptionalInput(
+        map['kmsKeyArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

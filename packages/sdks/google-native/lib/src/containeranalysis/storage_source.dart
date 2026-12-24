@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// StorageSource describes the location of the source in an archive file in Google Cloud Storage.
-class StorageSource {
+class const StorageSource({
   /// Google Cloud Storage bucket containing source (see [Bucket Name Requirements] (https://cloud.google.com/storage/docs/bucket-naming#requirements)).
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Google Cloud Storage generation for the object.
-  final pulumi.Input<String?>? generation;
+  final pulumi.Input<String?>? generation,
+
   /// Google Cloud Storage object containing source.
-  final pulumi.Input<String?>? object_;
-
-  /// Creates a new [StorageSource].
-  /// [bucket] Google Cloud Storage bucket containing source (see [Bucket Name Requirements] (https://cloud.google.com/storage/docs/bucket-naming#requirements)).
-  /// [generation] Google Cloud Storage generation for the object.
-  /// [object_] Google Cloud Storage object containing source.
-  const StorageSource({
-    this.bucket,
-    this.generation,
-    this.object_,
-  });
-
+  final pulumi.Input<String?>? object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -29,11 +21,14 @@ class StorageSource {
     };
   }
 
-  factory StorageSource.fromMap(Map<String, dynamic> map) {
-    return StorageSource(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      object_: (() { final guardedValue = map['object']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      generation: pulumi.decodeOptionalInput(
+        map['generation'],
+        pulumi.decodeString,
+      ),
+      object_: pulumi.decodeOptionalInput(map['object'], pulumi.decodeString),
     );
   }
 }

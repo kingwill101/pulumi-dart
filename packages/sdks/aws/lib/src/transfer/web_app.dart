@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_app_args.dart';
 import 'web_app_endpoint_details.dart';
 import 'web_app_identity_provider_details.dart';
@@ -756,23 +757,32 @@ import 'web_app_web_app_unit.dart';
 class WebApp extends pulumi.CustomResource {
   /// URL provided to interact with the Transfer Family web app. If `endpoint_details.vpc` block is specified, `accessEndpoint` must not be provided.
   late final pulumi.Output<String> accessEndpoint;
+
   /// ARN of the Web App.
   late final pulumi.Output<String> arn;
+
   /// Block for the endpoint configuration for the web app. If not specified, the web app will be created with a public endpoint. See `endpointDetails` Block below.
   late final pulumi.Output<WebAppEndpointDetails?> endpointDetails;
+
   /// Block for details of the identity provider to use with the web app. See `identityProviderDetails` Block below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<WebAppIdentityProviderDetails> identityProviderDetails;
+  late final pulumi.Output<WebAppIdentityProviderDetails>
+  identityProviderDetails;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value pairs that can be used to group and search for web apps.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of endpoint policy for the web app. Valid values are: `STANDARD`(default) or `FIPS`.
   late final pulumi.Output<String> webAppEndpointPolicy;
+
   /// ID of the Web App resource.
   late final pulumi.Output<String> webAppId;
+
   /// Block for number of concurrent connections or the user sessions on the web app. See `webAppUnits` Block below.
   late final pulumi.Output<List<WebAppWebAppUnit>> webAppUnits;
 
@@ -780,26 +790,51 @@ class WebApp extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [WebApp]. {@macro pulumi_transfer_web_app_web_app_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  WebApp(
-    String name, {
-    WebAppArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:transfer/webApp:WebApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  WebApp(String name, {WebAppArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:transfer/webApp:WebApp',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accessEndpoint = registerOutput<String>('accessEndpoint');
     arn = registerOutput<String>('arn');
-    endpointDetails = registerOutput<WebAppEndpointDetails?>('endpointDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAppEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviderDetails = registerOutput<WebAppIdentityProviderDetails>('identityProviderDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAppIdentityProviderDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointDetails = registerOutput<WebAppEndpointDetails?>(
+      'endpointDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAppEndpointDetails.fromMap),
+    );
+    identityProviderDetails = registerOutput<WebAppIdentityProviderDetails>(
+      'identityProviderDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAppIdentityProviderDetails.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     webAppEndpointPolicy = registerOutput<String>('webAppEndpointPolicy');
     webAppId = registerOutput<String>('webAppId');
-    webAppUnits = registerOutput<List<WebAppWebAppUnit>>('webAppUnits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAppWebAppUnit>(guardedValue, (value) => WebAppWebAppUnit.fromMap((value as Map).cast<String, dynamic>())); });
+    webAppUnits = registerOutput<List<WebAppWebAppUnit>>(
+      'webAppUnits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAppWebAppUnit.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [WebApp] resource's state with the given [name] and [id].
@@ -821,21 +856,49 @@ class WebApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/webApp:WebApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transfer/webApp:WebApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessEndpoint = registerOutput<String>('accessEndpoint');
     arn = registerOutput<String>('arn');
-    endpointDetails = registerOutput<WebAppEndpointDetails?>('endpointDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAppEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviderDetails = registerOutput<WebAppIdentityProviderDetails>('identityProviderDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAppIdentityProviderDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointDetails = registerOutput<WebAppEndpointDetails?>(
+      'endpointDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAppEndpointDetails.fromMap),
+    );
+    identityProviderDetails = registerOutput<WebAppIdentityProviderDetails>(
+      'identityProviderDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAppIdentityProviderDetails.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     webAppEndpointPolicy = registerOutput<String>('webAppEndpointPolicy');
     webAppId = registerOutput<String>('webAppId');
-    webAppUnits = registerOutput<List<WebAppWebAppUnit>>('webAppUnits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAppWebAppUnit>(guardedValue, (value) => WebAppWebAppUnit.fromMap((value as Map).cast<String, dynamic>())); });
+    webAppUnits = registerOutput<List<WebAppWebAppUnit>>(
+      'webAppUnits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAppWebAppUnit.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WebApp] resource.
@@ -849,13 +912,41 @@ class WebApp extends pulumi.CustomResource {
       ) {
     accessEndpoint = registerOutput<String>('accessEndpoint');
     arn = registerOutput<String>('arn');
-    endpointDetails = registerOutput<WebAppEndpointDetails?>('endpointDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAppEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviderDetails = registerOutput<WebAppIdentityProviderDetails>('identityProviderDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAppIdentityProviderDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointDetails = registerOutput<WebAppEndpointDetails?>(
+      'endpointDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAppEndpointDetails.fromMap),
+    );
+    identityProviderDetails = registerOutput<WebAppIdentityProviderDetails>(
+      'identityProviderDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAppIdentityProviderDetails.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     webAppEndpointPolicy = registerOutput<String>('webAppEndpointPolicy');
     webAppId = registerOutput<String>('webAppId');
-    webAppUnits = registerOutput<List<WebAppWebAppUnit>>('webAppUnits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAppWebAppUnit>(guardedValue, (value) => WebAppWebAppUnit.fromMap((value as Map).cast<String, dynamic>())); });
+    webAppUnits = registerOutput<List<WebAppWebAppUnit>>(
+      'webAppUnits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAppWebAppUnit.fromMap),
+      ),
+    );
   }
 }

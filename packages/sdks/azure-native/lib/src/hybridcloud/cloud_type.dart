@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The cloud connector type.
-enum CloudType implements pulumi.PulumiEnum<String> {
+enum CloudType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAWS("AWS");
 
-  const CloudType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CloudType fromValue(String value) {
-    for (final item in CloudType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CloudType value: $value');
-  }
+  static CloudType fromValue(String value) => switch (value) {
+    "AWS" => .valueAWS,
+    _ => throw ArgumentError('Unknown CloudType value: $value'),
+  };
 }

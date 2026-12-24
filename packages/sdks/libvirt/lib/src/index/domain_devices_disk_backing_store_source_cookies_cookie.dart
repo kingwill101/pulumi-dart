@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskBackingStoreSourceCookiesCookie {
+class const DomainDevicesDiskBackingStoreSourceCookiesCookie({
   /// Sets the name of the cookie for use in the backing store source configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Sets the value associated with the cookie defined in the backing store source.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DomainDevicesDiskBackingStoreSourceCookiesCookie].
-  /// [name] Sets the name of the cookie for use in the backing store source configuration.
-  /// [value] Sets the value associated with the cookie defined in the backing store source.
-  const DomainDevicesDiskBackingStoreSourceCookiesCookie({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory DomainDevicesDiskBackingStoreSourceCookiesCookie.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskBackingStoreSourceCookiesCookie(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

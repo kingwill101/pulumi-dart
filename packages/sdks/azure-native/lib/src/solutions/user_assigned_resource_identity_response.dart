@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the user assigned identity that is contained within the UserAssignedIdentities dictionary on ResourceIdentity
-class UserAssignedResourceIdentityResponse {
+class const UserAssignedResourceIdentityResponse({
   /// The principal id of user assigned identity.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The tenant id of user assigned identity.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [UserAssignedResourceIdentityResponse].
-  /// [principalId] The principal id of user assigned identity.
-  /// [tenantId] The tenant id of user assigned identity.
-  const UserAssignedResourceIdentityResponse({
-    required this.principalId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'principalId': principalId,
-      'tenantId': tenantId,
-    };
+    return <String, dynamic>{'principalId': principalId, 'tenantId': tenantId};
   }
 
-  factory UserAssignedResourceIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return UserAssignedResourceIdentityResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_cloud_armor_tier_args.dart';
 import 'project_cloud_armor_tier_state.dart';
 
@@ -371,6 +372,7 @@ class ProjectCloudArmorTier extends pulumi.CustomResource {
   /// Managed protection tier to be set.
   /// Possible values are: `CA_STANDARD`, `CA_ENTERPRISE_PAYGO`, `CA_ENTERPRISE_ANNUAL`.
   late final pulumi.Output<String> cloudArmorTier;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -378,6 +380,7 @@ class ProjectCloudArmorTier extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -391,11 +394,11 @@ class ProjectCloudArmorTier extends pulumi.CustomResource {
     ProjectCloudArmorTierArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectCloudArmorTier:ProjectCloudArmorTier',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/projectCloudArmorTier:ProjectCloudArmorTier',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     cloudArmorTier = registerOutput<String>('cloudArmorTier');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');
@@ -420,11 +423,11 @@ class ProjectCloudArmorTier extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectCloudArmorTier:ProjectCloudArmorTier',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/projectCloudArmorTier:ProjectCloudArmorTier',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cloudArmorTier = registerOutput<String>('cloudArmorTier');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');

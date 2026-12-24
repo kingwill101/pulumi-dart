@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiKeyRestrictionsIosKeyRestrictions {
+class const ApiKeyRestrictionsIosKeyRestrictions({
   /// A list of bundle IDs that are allowed when making API calls with this key.
-  final pulumi.Input<List<String>> allowedBundleIds;
-
-  /// Creates a new [ApiKeyRestrictionsIosKeyRestrictions].
-  /// [allowedBundleIds] A list of bundle IDs that are allowed when making API calls with this key.
-  const ApiKeyRestrictionsIosKeyRestrictions({
-    required this.allowedBundleIds,
-  });
-
+  required final pulumi.Input<List<String>> allowedBundleIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedBundleIds': allowedBundleIds,
-    };
+    return <String, dynamic>{'allowedBundleIds': allowedBundleIds};
   }
 
-  factory ApiKeyRestrictionsIosKeyRestrictions.fromMap(Map<String, dynamic> map) {
-    return ApiKeyRestrictionsIosKeyRestrictions(
-      allowedBundleIds: pulumi.Input.fromValue((map['allowedBundleIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedBundleIds: pulumi.decodeInput(
+        map['allowedBundleIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

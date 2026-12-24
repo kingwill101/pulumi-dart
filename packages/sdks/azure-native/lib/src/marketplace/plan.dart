@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Plan {
+class const Plan({
   /// Plan accessibility
-  final pulumi.Input<dynamic>? accessibility;
-
-  /// Creates a new [Plan].
-  /// [accessibility] Plan accessibility
-  const Plan({
-    this.accessibility,
-  });
-
+  final pulumi.Input<dynamic>? accessibility,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accessibility': ?accessibility,
-    };
+    return <String, dynamic>{'accessibility': ?accessibility};
   }
 
-  factory Plan.fromMap(Map<String, dynamic> map) {
-    return Plan(
-      accessibility: (() { final guardedValue = map['accessibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessibility: pulumi.decodeOptionalInput(
+        map['accessibility'],
+        (value) => value,
+      ),
     );
   }
 }

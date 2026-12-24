@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMembership.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1alpha_get_membership_gkehub_v1alpha_args_doc}
-class GetMembershipGkehubV1alphaArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> membershipId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMembershipGkehubV1alphaArgs].
-  /// [location] Required.
-  /// [membershipId] Required.
-  /// [project] Optional.
-  const GetMembershipGkehubV1alphaArgs({
-    required this.location,
-    required this.membershipId,
-    this.project,
-  });
-
+class const GetMembershipGkehubV1alphaArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> membershipId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetMembershipGkehubV1alphaArgs {
     };
   }
 
-  factory GetMembershipGkehubV1alphaArgs.fromMap(Map<String, dynamic> map) {
-    return GetMembershipGkehubV1alphaArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      membershipId: pulumi.Input.fromValue(map['membershipId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      membershipId: pulumi.decodeInput(
+        map['membershipId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

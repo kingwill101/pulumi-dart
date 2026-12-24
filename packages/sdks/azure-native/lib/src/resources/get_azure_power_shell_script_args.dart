@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzurePowerShellScript.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_azure_power_shell_script_args_doc}
-class GetAzurePowerShellScriptArgs {
+class const GetAzurePowerShellScriptArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the deployment script.
-  final pulumi.Input<String> scriptName;
-
-  /// Creates a new [GetAzurePowerShellScriptArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scriptName] Name of the deployment script.
-  const GetAzurePowerShellScriptArgs({
-    required this.resourceGroupName,
-    required this.scriptName,
-  });
-
+  required final pulumi.Input<String> scriptName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetAzurePowerShellScriptArgs {
     };
   }
 
-  factory GetAzurePowerShellScriptArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzurePowerShellScriptArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scriptName: pulumi.Input.fromValue(map['scriptName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scriptName: pulumi.decodeInput(map['scriptName'], pulumi.decodeString),
     );
   }
 }

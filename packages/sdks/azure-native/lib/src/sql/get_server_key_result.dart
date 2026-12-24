@@ -1,53 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getServerKey.
-class GetServerKeyResult {
+class const GetServerKeyResult({
   /// Key auto rotation opt-in flag. Either true or false.
-  final bool? autoRotationEnabled;
+  final bool? autoRotationEnabled,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The server key creation date.
-  final String? creationDate;
+  final String? creationDate,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Kind of encryption protector. This is metadata used for the Azure portal experience.
-  final String? kind;
+  final String? kind,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Subregion of the server key.
-  final String? subregion;
+  final String? subregion,
+
   /// Thumbprint of the server key.
-  final String? thumbprint;
+  final String? thumbprint,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetServerKeyResult].
-  /// [autoRotationEnabled] Key auto rotation opt-in flag. Either true or false.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [creationDate] The server key creation date.
-  /// [id] Resource ID.
-  /// [kind] Kind of encryption protector. This is metadata used for the Azure portal experience.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [subregion] Subregion of the server key.
-  /// [thumbprint] Thumbprint of the server key.
-  /// [type] Resource type.
-  const GetServerKeyResult({
-    this.autoRotationEnabled,
-    this.azureApiVersion,
-    this.creationDate,
-    this.id,
-    this.kind,
-    this.location,
-    this.name,
-    this.subregion,
-    this.thumbprint,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRotationEnabled': ?autoRotationEnabled,
@@ -63,18 +49,27 @@ class GetServerKeyResult {
     };
   }
 
-  factory GetServerKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetServerKeyResult(
-      autoRotationEnabled: (() { final guardedValue = map['autoRotationEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subregion: (() { final guardedValue = map['subregion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRotationEnabled: pulumi.decodeOptional(
+        map['autoRotationEnabled'],
+        pulumi.decodeBool,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      creationDate: pulumi.decodeOptional(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      subregion: pulumi.decodeOptional(map['subregion'], pulumi.decodeString),
+      thumbprint: pulumi.decodeOptional(map['thumbprint'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

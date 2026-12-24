@@ -2,24 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Data {
-  final pulumi.Input<String> output;
-
-  /// Creates a new [Data].
-  /// [output] Required.
-  const Data({
-    required this.output,
-  });
-
+class const Data({
+  required final pulumi.Input<String> output,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'output': output,
     };
   }
 
-  factory Data.fromMap(Map<String, dynamic> map) {
-    return Data(
-      output: pulumi.Input.fromValue(map['output'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      output: pulumi.decodeInput(map['output'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetricBucketOptionsLinearBuckets {
+class const MetricBucketOptionsLinearBuckets({
   /// Must be greater than 0.
-  final pulumi.Input<int> numFiniteBuckets;
+  required final pulumi.Input<int> numFiniteBuckets,
+
   /// Lower bound of the first bucket.
-  final pulumi.Input<double> offset;
+  required final pulumi.Input<double> offset,
+
   /// Must be greater than 0.
-  final pulumi.Input<double> width;
-
-  /// Creates a new [MetricBucketOptionsLinearBuckets].
-  /// [numFiniteBuckets] Must be greater than 0.
-  /// [offset] Lower bound of the first bucket.
-  /// [width] Must be greater than 0.
-  const MetricBucketOptionsLinearBuckets({
-    required this.numFiniteBuckets,
-    required this.offset,
-    required this.width,
-  });
-
+  required final pulumi.Input<double> width,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'numFiniteBuckets': numFiniteBuckets,
@@ -28,11 +20,14 @@ class MetricBucketOptionsLinearBuckets {
     };
   }
 
-  factory MetricBucketOptionsLinearBuckets.fromMap(Map<String, dynamic> map) {
-    return MetricBucketOptionsLinearBuckets(
-      numFiniteBuckets: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['numFiniteBuckets'])),
-      offset: pulumi.Input.fromValue((map['offset'] as num).toDouble()),
-      width: pulumi.Input.fromValue((map['width'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      numFiniteBuckets: pulumi.decodeInput(
+        map['numFiniteBuckets'],
+        pulumi.decodeInt,
+      ),
+      offset: pulumi.decodeInput(map['offset'], pulumi.decodeNumber),
+      width: pulumi.decodeInput(map['width'], pulumi.decodeNumber),
     );
   }
 }

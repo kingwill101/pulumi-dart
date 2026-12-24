@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstanceFailoverGroup.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_instance_failover_group_args_doc}
-class GetInstanceFailoverGroupArgs {
+class const GetInstanceFailoverGroupArgs({
   /// The name of the failover group.
-  final pulumi.Input<String> failoverGroupName;
+  required final pulumi.Input<String> failoverGroupName,
+
   /// The name of the region where the resource is located.
-  final pulumi.Input<String> locationName;
+  required final pulumi.Input<String> locationName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetInstanceFailoverGroupArgs].
-  /// [failoverGroupName] The name of the failover group.
-  /// [locationName] The name of the region where the resource is located.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  const GetInstanceFailoverGroupArgs({
-    required this.failoverGroupName,
-    required this.locationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failoverGroupName': failoverGroupName,
@@ -32,11 +24,20 @@ class GetInstanceFailoverGroupArgs {
     };
   }
 
-  factory GetInstanceFailoverGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceFailoverGroupArgs(
-      failoverGroupName: pulumi.Input.fromValue(map['failoverGroupName'] as String),
-      locationName: pulumi.Input.fromValue(map['locationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failoverGroupName: pulumi.decodeInput(
+        map['failoverGroupName'],
+        pulumi.decodeString,
+      ),
+      locationName: pulumi.decodeInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

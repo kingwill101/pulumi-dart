@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRelease.
 /// {@endtemplate}
 /// {@macro pulumi_firebasehosting_v1beta1_get_release_args_doc}
-class GetReleaseArgs {
-  final pulumi.Input<String> channelId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> releaseId;
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetReleaseArgs].
-  /// [channelId] Required.
-  /// [project] Optional.
-  /// [releaseId] Required.
-  /// [siteId] Required.
-  const GetReleaseArgs({
-    required this.channelId,
-    this.project,
-    required this.releaseId,
-    required this.siteId,
-  });
-
+class const GetReleaseArgs({
+  required final pulumi.Input<String> channelId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> releaseId,
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelId': channelId,
@@ -33,12 +21,12 @@ class GetReleaseArgs {
     };
   }
 
-  factory GetReleaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetReleaseArgs(
-      channelId: pulumi.Input.fromValue(map['channelId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      releaseId: pulumi.Input.fromValue(map['releaseId'] as String),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelId: pulumi.decodeInput(map['channelId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      releaseId: pulumi.decodeInput(map['releaseId'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessInfrastructureTargetIpIpv4 {
+class const ZeroTrustAccessInfrastructureTargetIpIpv4({
   /// IP address of the target
-  final pulumi.Input<String?>? ipAddr;
+  final pulumi.Input<String?>? ipAddr,
+
   /// (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
-  final pulumi.Input<String?>? virtualNetworkId;
-
-  /// Creates a new [ZeroTrustAccessInfrastructureTargetIpIpv4].
-  /// [ipAddr] IP address of the target
-  /// [virtualNetworkId] (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
-  const ZeroTrustAccessInfrastructureTargetIpIpv4({
-    this.ipAddr,
-    this.virtualNetworkId,
-  });
-
+  final pulumi.Input<String?>? virtualNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddr': ?ipAddr,
@@ -23,10 +16,13 @@ class ZeroTrustAccessInfrastructureTargetIpIpv4 {
     };
   }
 
-  factory ZeroTrustAccessInfrastructureTargetIpIpv4.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessInfrastructureTargetIpIpv4(
-      ipAddr: (() { final guardedValue = map['ipAddr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkId: (() { final guardedValue = map['virtualNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddr: pulumi.decodeOptionalInput(map['ipAddr'], pulumi.decodeString),
+      virtualNetworkId: pulumi.decodeOptionalInput(
+        map['virtualNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

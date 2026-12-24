@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_project_feature_config_args.dart';
 import 'control_project_feature_config_auto_annotate_config.dart';
 import 'control_project_feature_config_filter.dart';
@@ -474,9 +475,12 @@ class ControlProjectFeatureConfig extends pulumi.CustomResource {
   /// The configuration for the Auto Annotate feature, which uses AI models to generate
   /// annotations for objects in Cloud Storage buckets.
   /// Structure is documented below.
-  late final pulumi.Output<ControlProjectFeatureConfigAutoAnnotateConfig> autoAnnotateConfig;
+  late final pulumi.Output<ControlProjectFeatureConfigAutoAnnotateConfig>
+  autoAnnotateConfig;
+
   /// The time at which the feature configuration was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -484,23 +488,30 @@ class ControlProjectFeatureConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the feature configuration. The description can be up to 256 characters long.
   late final pulumi.Output<String?> description;
+
   /// The ID of the feature configuration, which becomes the final component of its resource name.
   /// The ID must be 1 to 63 characters long, start with a lowercase letter, and contain only
   /// lowercase letters, digits, and dashes. The last character can't be a dash.
   late final pulumi.Output<String> featureConfigId;
+
   /// A filter that limits the feature configuration to specific Cloud Storage buckets.
   /// Structure is documented below.
   late final pulumi.Output<ControlProjectFeatureConfigFilter?> filter;
+
   /// The resource name of the feature configuration, in the format
   /// `projects/{project}/locations/global/featureConfigs/{feature_config_id}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The type of the feature configuration, for example `AUTO_ANNOTATE`.
   late final pulumi.Output<String> type;
+
   /// The time at which the feature configuration was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -513,17 +524,30 @@ class ControlProjectFeatureConfig extends pulumi.CustomResource {
     ControlProjectFeatureConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/controlProjectFeatureConfig:ControlProjectFeatureConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    autoAnnotateConfig = registerOutput<ControlProjectFeatureConfigAutoAnnotateConfig>('autoAnnotateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectFeatureConfigAutoAnnotateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:storage/controlProjectFeatureConfig:ControlProjectFeatureConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    autoAnnotateConfig =
+        registerOutput<ControlProjectFeatureConfigAutoAnnotateConfig>(
+          'autoAnnotateConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ControlProjectFeatureConfigAutoAnnotateConfig.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     featureConfigId = registerOutput<String>('featureConfigId');
-    filter = registerOutput<ControlProjectFeatureConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectFeatureConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<ControlProjectFeatureConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlProjectFeatureConfigFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     type = registerOutput<String>('type');
@@ -549,17 +573,30 @@ class ControlProjectFeatureConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/controlProjectFeatureConfig:ControlProjectFeatureConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoAnnotateConfig = registerOutput<ControlProjectFeatureConfigAutoAnnotateConfig>('autoAnnotateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectFeatureConfigAutoAnnotateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:storage/controlProjectFeatureConfig:ControlProjectFeatureConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoAnnotateConfig =
+        registerOutput<ControlProjectFeatureConfigAutoAnnotateConfig>(
+          'autoAnnotateConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ControlProjectFeatureConfigAutoAnnotateConfig.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     featureConfigId = registerOutput<String>('featureConfigId');
-    filter = registerOutput<ControlProjectFeatureConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectFeatureConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<ControlProjectFeatureConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlProjectFeatureConfigFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     type = registerOutput<String>('type');
@@ -575,13 +612,26 @@ class ControlProjectFeatureConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoAnnotateConfig = registerOutput<ControlProjectFeatureConfigAutoAnnotateConfig>('autoAnnotateConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectFeatureConfigAutoAnnotateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoAnnotateConfig =
+        registerOutput<ControlProjectFeatureConfigAutoAnnotateConfig>(
+          'autoAnnotateConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ControlProjectFeatureConfigAutoAnnotateConfig.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     featureConfigId = registerOutput<String>('featureConfigId');
-    filter = registerOutput<ControlProjectFeatureConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectFeatureConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    filter = registerOutput<ControlProjectFeatureConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlProjectFeatureConfigFilter.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');

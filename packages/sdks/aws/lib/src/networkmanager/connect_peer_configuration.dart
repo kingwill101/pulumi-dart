@@ -1,39 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connect_peer_configuration_bgp_configuration.dart';
 
-class ConnectPeerConfiguration {
+class const ConnectPeerConfiguration({
   /// BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
-  final pulumi.Input<List<ConnectPeerConfigurationBgpConfiguration>?>? bgpConfigurations;
+  final pulumi.Input<List<ConnectPeerConfigurationBgpConfiguration>?>?
+  bgpConfigurations,
+
   /// Connect peer core network address.
-  final pulumi.Input<String?>? coreNetworkAddress;
+  final pulumi.Input<String?>? coreNetworkAddress,
+
   /// Inside IP addresses used for BGP peering. Required when the Connect attachment protocol is `GRE`. See `aws.networkmanager.ConnectAttachment` for details.
-  final pulumi.Input<List<String>?>? insideCidrBlocks;
+  final pulumi.Input<List<String>?>? insideCidrBlocks,
+
   /// Connect peer address.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? peerAddress;
+  final pulumi.Input<String?>? peerAddress,
+
   /// Tunnel protocol used for the Connect peer.
-  final pulumi.Input<String?>? protocol;
-
-  /// Creates a new [ConnectPeerConfiguration].
-  /// [bgpConfigurations] BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
-  /// [coreNetworkAddress] Connect peer core network address.
-  /// [insideCidrBlocks] Inside IP addresses used for BGP peering. Required when the Connect attachment protocol is `GRE`. See `aws.networkmanager.ConnectAttachment` for details.
-  /// [peerAddress] Connect peer address.
-  /// [protocol] Tunnel protocol used for the Connect peer.
-  const ConnectPeerConfiguration({
-    this.bgpConfigurations,
-    this.coreNetworkAddress,
-    this.insideCidrBlocks,
-    this.peerAddress,
-    this.protocol,
-  });
-
+  final pulumi.Input<String?>? protocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'bgpConfigurations': ?pulumi.Input.mapOptionalInputValue<List<ConnectPeerConfigurationBgpConfiguration>, List<Map<String, dynamic>>>(bgpConfigurations, (value) => pulumi.Input.encodeList<ConnectPeerConfigurationBgpConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'bgpConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ConnectPeerConfigurationBgpConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            bgpConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ConnectPeerConfigurationBgpConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'coreNetworkAddress': ?coreNetworkAddress,
       'insideCidrBlocks': ?insideCidrBlocks,
       'peerAddress': ?peerAddress,
@@ -41,13 +44,31 @@ class ConnectPeerConfiguration {
     };
   }
 
-  factory ConnectPeerConfiguration.fromMap(Map<String, dynamic> map) {
-    return ConnectPeerConfiguration(
-      bgpConfigurations: (() { final guardedValue = map['bgpConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ConnectPeerConfigurationBgpConfiguration>(guardedValue, (value) => ConnectPeerConfigurationBgpConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      coreNetworkAddress: (() { final guardedValue = map['coreNetworkAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      insideCidrBlocks: (() { final guardedValue = map['insideCidrBlocks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      peerAddress: (() { final guardedValue = map['peerAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bgpConfigurations: pulumi.decodeOptionalInput(
+        map['bgpConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectPeerConfigurationBgpConfiguration.fromMap,
+        ),
+      ),
+      coreNetworkAddress: pulumi.decodeOptionalInput(
+        map['coreNetworkAddress'],
+        pulumi.decodeString,
+      ),
+      insideCidrBlocks: pulumi.decodeOptionalInput(
+        map['insideCidrBlocks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      peerAddress: pulumi.decodeOptionalInput(
+        map['peerAddress'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

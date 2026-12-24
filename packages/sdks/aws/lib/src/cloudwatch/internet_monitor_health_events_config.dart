@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InternetMonitorHealthEventsConfig {
+class const InternetMonitorHealthEventsConfig({
   /// The health event threshold percentage set for availability scores.
-  final pulumi.Input<double?>? availabilityScoreThreshold;
+  final pulumi.Input<double?>? availabilityScoreThreshold,
+
   /// The health event threshold percentage set for performance scores.
-  final pulumi.Input<double?>? performanceScoreThreshold;
-
-  /// Creates a new [InternetMonitorHealthEventsConfig].
-  /// [availabilityScoreThreshold] The health event threshold percentage set for availability scores.
-  /// [performanceScoreThreshold] The health event threshold percentage set for performance scores.
-  const InternetMonitorHealthEventsConfig({
-    this.availabilityScoreThreshold,
-    this.performanceScoreThreshold,
-  });
-
+  final pulumi.Input<double?>? performanceScoreThreshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityScoreThreshold': ?availabilityScoreThreshold,
@@ -23,10 +16,16 @@ class InternetMonitorHealthEventsConfig {
     };
   }
 
-  factory InternetMonitorHealthEventsConfig.fromMap(Map<String, dynamic> map) {
-    return InternetMonitorHealthEventsConfig(
-      availabilityScoreThreshold: (() { final guardedValue = map['availabilityScoreThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      performanceScoreThreshold: (() { final guardedValue = map['performanceScoreThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityScoreThreshold: pulumi.decodeOptionalInput(
+        map['availabilityScoreThreshold'],
+        pulumi.decodeNumber,
+      ),
+      performanceScoreThreshold: pulumi.decodeOptionalInput(
+        map['performanceScoreThreshold'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

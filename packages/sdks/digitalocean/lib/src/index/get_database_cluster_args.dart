@@ -6,30 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseCluster.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_database_cluster_get_database_cluster_args_doc}
-class GetDatabaseClusterArgs {
+class const GetDatabaseClusterArgs({
   /// The name of the database cluster.
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<String>?>? tags;
-
-  /// Creates a new [GetDatabaseClusterArgs].
-  /// [name] The name of the database cluster.
-  /// [tags] Optional.
-  const GetDatabaseClusterArgs({
-    required this.name,
-    this.tags,
-  });
-
+  required final pulumi.Input<String> name,
+  final pulumi.Input<List<String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'name': name, 'tags': ?tags};
   }
 
-  factory GetDatabaseClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseClusterArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

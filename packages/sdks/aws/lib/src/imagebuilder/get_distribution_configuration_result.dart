@@ -1,57 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_distribution_configuration_distribution.dart';
 
 /// Result data returned by getDistributionConfiguration.
-class GetDistributionConfigurationResult {
-  final String? arn;
+class const GetDistributionConfigurationResult({
+  final String? arn,
+
   /// Date the distribution configuration was created.
-  final String? dateCreated;
+  final String? dateCreated,
+
   /// Date the distribution configuration was updated.
-  final String? dateUpdated;
+  final String? dateUpdated,
+
   /// Description of the container distribution configuration.
-  final String? description;
+  final String? description,
+
   /// Set of distributions.
-  final List<GetDistributionConfigurationDistribution>? distributions;
+  final List<GetDistributionConfigurationDistribution>? distributions,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Name of the distribution configuration.
-  final String? name;
+  final String? name,
+
   /// AWS Region of distribution.
-  final String? region;
+  final String? region,
+
   /// Key-value map of resource tags for the distribution configuration.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetDistributionConfigurationResult].
-  /// [arn] Optional.
-  /// [dateCreated] Date the distribution configuration was created.
-  /// [dateUpdated] Date the distribution configuration was updated.
-  /// [description] Description of the container distribution configuration.
-  /// [distributions] Set of distributions.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Name of the distribution configuration.
-  /// [region] AWS Region of distribution.
-  /// [tags] Key-value map of resource tags for the distribution configuration.
-  const GetDistributionConfigurationResult({
-    this.arn,
-    this.dateCreated,
-    this.dateUpdated,
-    this.description,
-    this.distributions,
-    this.id,
-    this.name,
-    this.region,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
       'dateCreated': ?dateCreated,
       'dateUpdated': ?dateUpdated,
       'description': ?description,
-      'distributions': ?(() { final guardedValue = distributions; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetDistributionConfigurationDistribution, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'distributions': ?switch (distributions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetDistributionConfigurationDistribution,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'name': ?name,
       'region': ?region,
@@ -59,17 +53,35 @@ class GetDistributionConfigurationResult {
     };
   }
 
-  factory GetDistributionConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetDistributionConfigurationResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dateCreated: (() { final guardedValue = map['dateCreated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dateUpdated: (() { final guardedValue = map['dateUpdated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      distributions: (() { final guardedValue = map['distributions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetDistributionConfigurationDistribution>(guardedValue, (value) => GetDistributionConfigurationDistribution.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      dateCreated: pulumi.decodeOptional(
+        map['dateCreated'],
+        pulumi.decodeString,
+      ),
+      dateUpdated: pulumi.decodeOptional(
+        map['dateUpdated'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      distributions: pulumi.decodeOptional(
+        map['distributions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetDistributionConfigurationDistribution.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

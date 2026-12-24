@@ -6,38 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroup.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_group_get_group_args_doc}
-class GetGroupArgs {
+class const GetGroupArgs({
   /// The display name for the group.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Whether to include transitive members (a flat list of all nested members). Defaults to `false`.
-  final pulumi.Input<bool?>? includeTransitiveMembers;
+  final pulumi.Input<bool?>? includeTransitiveMembers,
+
   /// Whether the group is mail-enabled.
-  final pulumi.Input<bool?>? mailEnabled;
+  final pulumi.Input<bool?>? mailEnabled,
+
   /// The mail alias for the group, unique in the organisation.
-  final pulumi.Input<String?>? mailNickname;
+  final pulumi.Input<String?>? mailNickname,
+
   /// Specifies the object ID of the group.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// Whether the group is a security group.
   ///
   /// &gt; One of `displayName`, `objectId` or `mailNickname` must be specified.
-  final pulumi.Input<bool?>? securityEnabled;
-
-  /// Creates a new [GetGroupArgs].
-  /// [displayName] The display name for the group.
-  /// [includeTransitiveMembers] Whether to include transitive members (a flat list of all nested members). Defaults to `false`.
-  /// [mailEnabled] Whether the group is mail-enabled.
-  /// [mailNickname] The mail alias for the group, unique in the organisation.
-  /// [objectId] Specifies the object ID of the group.
-  /// [securityEnabled] Whether the group is a security group.
-  const GetGroupArgs({
-    this.displayName,
-    this.includeTransitiveMembers,
-    this.mailEnabled,
-    this.mailNickname,
-    this.objectId,
-    this.securityEnabled,
-  });
-
+  final pulumi.Input<bool?>? securityEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -49,14 +38,32 @@ class GetGroupArgs {
     };
   }
 
-  factory GetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      includeTransitiveMembers: (() { final guardedValue = map['includeTransitiveMembers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      mailEnabled: (() { final guardedValue = map['mailEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      mailNickname: (() { final guardedValue = map['mailNickname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityEnabled: (() { final guardedValue = map['securityEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      includeTransitiveMembers: pulumi.decodeOptionalInput(
+        map['includeTransitiveMembers'],
+        pulumi.decodeBool,
+      ),
+      mailEnabled: pulumi.decodeOptionalInput(
+        map['mailEnabled'],
+        pulumi.decodeBool,
+      ),
+      mailNickname: pulumi.decodeOptionalInput(
+        map['mailNickname'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      securityEnabled: pulumi.decodeOptionalInput(
+        map['securityEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

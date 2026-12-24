@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_integration_account_args.dart';
 import 'get_integration_account_result.dart';
 import 'get_standard_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetIntegrationAccountResult> getIntegrationAccountOutput(
   GetIntegrationAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:logicapps/getIntegrationAccount:getIntegrationAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:logicapps/getIntegrationAccount:getIntegrationAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Logic App Standard instance.
@@ -315,11 +318,13 @@ pulumi.Output<GetStandardResult> getStandardOutput(
   GetStandardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:logicapps/getStandard:getStandard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStandardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:logicapps/getStandard:getStandard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStandardResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Logic App Workflow.
@@ -473,9 +478,11 @@ pulumi.Output<GetWorkflowResult> getWorkflowOutput(
   GetWorkflowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:logicapps/getWorkflow:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:logicapps/getWorkflow:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowResult.fromMap);
 }

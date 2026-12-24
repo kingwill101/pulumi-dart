@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpringCloudServiceTrace {
+class const SpringCloudServiceTrace({
   /// The connection string used for Application Insights.
-  final pulumi.Input<String?>? connectionString;
+  final pulumi.Input<String?>? connectionString,
+
   /// The sampling rate of Application Insights Agent. Must be between `0.0` and `100.0`. Defaults to `10.0`.
-  final pulumi.Input<double?>? sampleRate;
-
-  /// Creates a new [SpringCloudServiceTrace].
-  /// [connectionString] The connection string used for Application Insights.
-  /// [sampleRate] The sampling rate of Application Insights Agent. Must be between `0.0` and `100.0`. Defaults to `10.0`.
-  const SpringCloudServiceTrace({
-    this.connectionString,
-    this.sampleRate,
-  });
-
+  final pulumi.Input<double?>? sampleRate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionString': ?connectionString,
@@ -23,10 +16,16 @@ class SpringCloudServiceTrace {
     };
   }
 
-  factory SpringCloudServiceTrace.fromMap(Map<String, dynamic> map) {
-    return SpringCloudServiceTrace(
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sampleRate: (() { final guardedValue = map['sampleRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      sampleRate: pulumi.decodeOptionalInput(
+        map['sampleRate'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

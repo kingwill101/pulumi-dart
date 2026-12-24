@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Apt patching is completed by executing `apt-get update && apt-get upgrade`. Additional options can be set to control how this is executed.
-class AptSettingsResponse {
+class const AptSettingsResponse({
   /// List of packages to exclude from update. These packages will be excluded
-  final pulumi.Input<List<String>> excludes;
+  required final pulumi.Input<List<String>> excludes,
+
   /// An exclusive list of packages to be updated. These are the only packages that will be updated. If these packages are not installed, they will be ignored. This field cannot be specified with any other patch configuration fields.
-  final pulumi.Input<List<String>> exclusivePackages;
+  required final pulumi.Input<List<String>> exclusivePackages,
+
   /// By changing the type to DIST, the patching is performed using `apt-get dist-upgrade` instead.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AptSettingsResponse].
-  /// [excludes] List of packages to exclude from update. These packages will be excluded
-  /// [exclusivePackages] An exclusive list of packages to be updated. These are the only packages that will be updated. If these packages are not installed, they will be ignored. This field cannot be specified with any other patch configuration fields.
-  /// [type] By changing the type to DIST, the patching is performed using `apt-get dist-upgrade` instead.
-  const AptSettingsResponse({
-    required this.excludes,
-    required this.exclusivePackages,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludes': excludes,
@@ -29,11 +21,17 @@ class AptSettingsResponse {
     };
   }
 
-  factory AptSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AptSettingsResponse(
-      excludes: pulumi.Input.fromValue((map['excludes'] as List).cast<String>()),
-      exclusivePackages: pulumi.Input.fromValue((map['exclusivePackages'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludes: pulumi.decodeInput(
+        map['excludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      exclusivePackages: pulumi.decodeInput(
+        map['exclusivePackages'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

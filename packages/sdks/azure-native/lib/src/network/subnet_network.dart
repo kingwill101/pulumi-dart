@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_ipconfiguration_response.dart';
 import 'delegation_response.dart';
 import 'ipam_pool_prefix_allocation_response.dart';
@@ -810,54 +811,86 @@ import 'subnet_args.dart';
 class SubnetNetwork extends pulumi.CustomResource {
   /// The address prefix for the subnet.
   late final pulumi.Output<String?> addressPrefix;
+
   /// List of address prefixes for the subnet.
   late final pulumi.Output<List<String>?> addressPrefixes;
+
   /// Application gateway IP configurations of virtual network resource.
-  late final pulumi.Output<List<ApplicationGatewayIPConfigurationResponse>?> applicationGatewayIPConfigurations;
+  late final pulumi.Output<List<ApplicationGatewayIPConfigurationResponse>?>
+  applicationGatewayIPConfigurations;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Set this property to false to disable default outbound connectivity for all VMs in the subnet. This property can only be set at the time of subnet creation and cannot be updated for an existing subnet.
   late final pulumi.Output<bool?> defaultOutboundAccess;
+
   /// An array of references to the delegations on the subnet.
   late final pulumi.Output<List<DelegationResponse>?> delegations;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Array of IpAllocation which reference this subnet.
   late final pulumi.Output<List<SubResourceResponse>?> ipAllocations;
+
   /// Array of IP configuration profiles which reference this subnet.
-  late final pulumi.Output<List<IPConfigurationProfileResponse>> ipConfigurationProfiles;
+  late final pulumi.Output<List<IPConfigurationProfileResponse>>
+  ipConfigurationProfiles;
+
   /// An array of references to the network interface IP configurations using subnet.
   late final pulumi.Output<List<IPConfigurationResponse>> ipConfigurations;
+
   /// A list of IPAM Pools for allocating IP address prefixes.
-  late final pulumi.Output<List<IpamPoolPrefixAllocationResponse>?> ipamPoolPrefixAllocations;
+  late final pulumi.Output<List<IpamPoolPrefixAllocationResponse>?>
+  ipamPoolPrefixAllocations;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// Nat gateway associated with this subnet.
   late final pulumi.Output<SubResourceResponse?> natGateway;
+
   /// The reference to the NetworkSecurityGroup resource.
   late final pulumi.Output<NetworkSecurityGroupResponse?> networkSecurityGroup;
+
   /// Enable or Disable apply network policies on private end point in the subnet.
   late final pulumi.Output<String?> privateEndpointNetworkPolicies;
+
   /// An array of references to private endpoints.
   late final pulumi.Output<List<PrivateEndpointResponse>> privateEndpoints;
+
   /// Enable or Disable apply network policies on private link service in the subnet.
   late final pulumi.Output<String?> privateLinkServiceNetworkPolicies;
+
   /// The provisioning state of the subnet resource.
   late final pulumi.Output<String> provisioningState;
+
   /// A read-only string identifying the intention of use for this subnet based on delegations and other user-defined properties.
   late final pulumi.Output<String> purpose;
+
   /// An array of references to the external resources using subnet.
-  late final pulumi.Output<List<ResourceNavigationLinkResponse>> resourceNavigationLinks;
+  late final pulumi.Output<List<ResourceNavigationLinkResponse>>
+  resourceNavigationLinks;
+
   /// The reference to the RouteTable resource.
   late final pulumi.Output<RouteTableResponse?> routeTable;
+
   /// An array of references to services injecting into this subnet.
-  late final pulumi.Output<List<ServiceAssociationLinkResponse>> serviceAssociationLinks;
+  late final pulumi.Output<List<ServiceAssociationLinkResponse>>
+  serviceAssociationLinks;
+
   /// An array of service endpoint policies.
-  late final pulumi.Output<List<ServiceEndpointPolicyResponse>?> serviceEndpointPolicies;
+  late final pulumi.Output<List<ServiceEndpointPolicyResponse>?>
+  serviceEndpointPolicies;
+
   /// An array of service endpoints.
-  late final pulumi.Output<List<ServiceEndpointPropertiesFormatResponse>?> serviceEndpoints;
+  late final pulumi.Output<List<ServiceEndpointPropertiesFormatResponse>?>
+  serviceEndpoints;
+
   /// Set this property to Tenant to allow sharing subnet with other subscriptions in your AAD tenant. This property can only be set if defaultOutboundAccess is set to false, both properties can only be set if subnet is empty.
   late final pulumi.Output<String?> sharingScope;
+
   /// Resource type.
   late final pulumi.Output<String?> type;
 
@@ -870,35 +903,155 @@ class SubnetNetwork extends pulumi.CustomResource {
     SubnetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:Subnet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:Subnet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressPrefix = registerOutput<String?>('addressPrefix');
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    applicationGatewayIPConfigurations = registerOutput<List<ApplicationGatewayIPConfigurationResponse>?>('applicationGatewayIPConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayIPConfigurationResponse>(guardedValue, (value) => ApplicationGatewayIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    applicationGatewayIPConfigurations =
+        registerOutput<List<ApplicationGatewayIPConfigurationResponse>?>(
+          'applicationGatewayIPConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultOutboundAccess = registerOutput<bool?>('defaultOutboundAccess');
-    delegations = registerOutput<List<DelegationResponse>?>('delegations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DelegationResponse>(guardedValue, (value) => DelegationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    delegations = registerOutput<List<DelegationResponse>?>(
+      'delegations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DelegationResponse.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    ipAllocations = registerOutput<List<SubResourceResponse>?>('ipAllocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipConfigurationProfiles = registerOutput<List<IPConfigurationProfileResponse>>('ipConfigurationProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IPConfigurationProfileResponse>(guardedValue, (value) => IPConfigurationProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipConfigurations = registerOutput<List<IPConfigurationResponse>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IPConfigurationResponse>(guardedValue, (value) => IPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipamPoolPrefixAllocations = registerOutput<List<IpamPoolPrefixAllocationResponse>?>('ipamPoolPrefixAllocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpamPoolPrefixAllocationResponse>(guardedValue, (value) => IpamPoolPrefixAllocationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAllocations = registerOutput<List<SubResourceResponse>?>(
+      'ipAllocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    ipConfigurationProfiles =
+        registerOutput<List<IPConfigurationProfileResponse>>(
+          'ipConfigurationProfiles',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IPConfigurationProfileResponse.fromMap,
+            ),
+          ),
+        );
+    ipConfigurations = registerOutput<List<IPConfigurationResponse>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IPConfigurationResponse.fromMap),
+      ),
+    );
+    ipamPoolPrefixAllocations =
+        registerOutput<List<IpamPoolPrefixAllocationResponse>?>(
+          'ipamPoolPrefixAllocations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IpamPoolPrefixAllocationResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String?>('name');
-    natGateway = registerOutput<SubResourceResponse?>('natGateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>('networkSecurityGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkSecurityGroupResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateEndpointNetworkPolicies = registerOutput<String?>('privateEndpointNetworkPolicies');
-    privateEndpoints = registerOutput<List<PrivateEndpointResponse>>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointResponse>(guardedValue, (value) => PrivateEndpointResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    privateLinkServiceNetworkPolicies = registerOutput<String?>('privateLinkServiceNetworkPolicies');
+    natGateway = registerOutput<SubResourceResponse?>(
+      'natGateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>(
+      'networkSecurityGroup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkSecurityGroupResponse.fromMap,
+      ),
+    );
+    privateEndpointNetworkPolicies = registerOutput<String?>(
+      'privateEndpointNetworkPolicies',
+    );
+    privateEndpoints = registerOutput<List<PrivateEndpointResponse>>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrivateEndpointResponse.fromMap),
+      ),
+    );
+    privateLinkServiceNetworkPolicies = registerOutput<String?>(
+      'privateLinkServiceNetworkPolicies',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     purpose = registerOutput<String>('purpose');
-    resourceNavigationLinks = registerOutput<List<ResourceNavigationLinkResponse>>('resourceNavigationLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceNavigationLinkResponse>(guardedValue, (value) => ResourceNavigationLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    routeTable = registerOutput<RouteTableResponse?>('routeTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteTableResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceAssociationLinks = registerOutput<List<ServiceAssociationLinkResponse>>('serviceAssociationLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAssociationLinkResponse>(guardedValue, (value) => ServiceAssociationLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceEndpointPolicies = registerOutput<List<ServiceEndpointPolicyResponse>?>('serviceEndpointPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceEndpointPolicyResponse>(guardedValue, (value) => ServiceEndpointPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceEndpoints = registerOutput<List<ServiceEndpointPropertiesFormatResponse>?>('serviceEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceEndpointPropertiesFormatResponse>(guardedValue, (value) => ServiceEndpointPropertiesFormatResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceNavigationLinks =
+        registerOutput<List<ResourceNavigationLinkResponse>>(
+          'resourceNavigationLinks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResourceNavigationLinkResponse.fromMap,
+            ),
+          ),
+        );
+    routeTable = registerOutput<RouteTableResponse?>(
+      'routeTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteTableResponse.fromMap),
+    );
+    serviceAssociationLinks =
+        registerOutput<List<ServiceAssociationLinkResponse>>(
+          'serviceAssociationLinks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAssociationLinkResponse.fromMap,
+            ),
+          ),
+        );
+    serviceEndpointPolicies =
+        registerOutput<List<ServiceEndpointPolicyResponse>?>(
+          'serviceEndpointPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceEndpointPolicyResponse.fromMap,
+            ),
+          ),
+        );
+    serviceEndpoints =
+        registerOutput<List<ServiceEndpointPropertiesFormatResponse>?>(
+          'serviceEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceEndpointPropertiesFormatResponse.fromMap,
+            ),
+          ),
+        );
     sharingScope = registerOutput<String?>('sharingScope');
     type = registerOutput<String?>('type');
   }
@@ -913,29 +1066,149 @@ class SubnetNetwork extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     addressPrefix = registerOutput<String?>('addressPrefix');
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    applicationGatewayIPConfigurations = registerOutput<List<ApplicationGatewayIPConfigurationResponse>?>('applicationGatewayIPConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayIPConfigurationResponse>(guardedValue, (value) => ApplicationGatewayIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    applicationGatewayIPConfigurations =
+        registerOutput<List<ApplicationGatewayIPConfigurationResponse>?>(
+          'applicationGatewayIPConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultOutboundAccess = registerOutput<bool?>('defaultOutboundAccess');
-    delegations = registerOutput<List<DelegationResponse>?>('delegations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DelegationResponse>(guardedValue, (value) => DelegationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    delegations = registerOutput<List<DelegationResponse>?>(
+      'delegations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DelegationResponse.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    ipAllocations = registerOutput<List<SubResourceResponse>?>('ipAllocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipConfigurationProfiles = registerOutput<List<IPConfigurationProfileResponse>>('ipConfigurationProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IPConfigurationProfileResponse>(guardedValue, (value) => IPConfigurationProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipConfigurations = registerOutput<List<IPConfigurationResponse>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IPConfigurationResponse>(guardedValue, (value) => IPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    ipamPoolPrefixAllocations = registerOutput<List<IpamPoolPrefixAllocationResponse>?>('ipamPoolPrefixAllocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpamPoolPrefixAllocationResponse>(guardedValue, (value) => IpamPoolPrefixAllocationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String?>('name');
-    natGateway = registerOutput<SubResourceResponse?>('natGateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>('networkSecurityGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkSecurityGroupResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateEndpointNetworkPolicies = registerOutput<String?>('privateEndpointNetworkPolicies');
-    privateEndpoints = registerOutput<List<PrivateEndpointResponse>>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointResponse>(guardedValue, (value) => PrivateEndpointResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    privateLinkServiceNetworkPolicies = registerOutput<String?>('privateLinkServiceNetworkPolicies');
+    ipAllocations = registerOutput<List<SubResourceResponse>?>(
+      'ipAllocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    ipConfigurationProfiles =
+        registerOutput<List<IPConfigurationProfileResponse>>(
+          'ipConfigurationProfiles',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IPConfigurationProfileResponse.fromMap,
+            ),
+          ),
+        );
+    ipConfigurations = registerOutput<List<IPConfigurationResponse>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IPConfigurationResponse.fromMap),
+      ),
+    );
+    ipamPoolPrefixAllocations =
+        registerOutput<List<IpamPoolPrefixAllocationResponse>?>(
+          'ipamPoolPrefixAllocations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              IpamPoolPrefixAllocationResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String?>('name');
+    natGateway = registerOutput<SubResourceResponse?>(
+      'natGateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>(
+      'networkSecurityGroup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkSecurityGroupResponse.fromMap,
+      ),
+    );
+    privateEndpointNetworkPolicies = registerOutput<String?>(
+      'privateEndpointNetworkPolicies',
+    );
+    privateEndpoints = registerOutput<List<PrivateEndpointResponse>>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrivateEndpointResponse.fromMap),
+      ),
+    );
+    privateLinkServiceNetworkPolicies = registerOutput<String?>(
+      'privateLinkServiceNetworkPolicies',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     purpose = registerOutput<String>('purpose');
-    resourceNavigationLinks = registerOutput<List<ResourceNavigationLinkResponse>>('resourceNavigationLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceNavigationLinkResponse>(guardedValue, (value) => ResourceNavigationLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    routeTable = registerOutput<RouteTableResponse?>('routeTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteTableResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceAssociationLinks = registerOutput<List<ServiceAssociationLinkResponse>>('serviceAssociationLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceAssociationLinkResponse>(guardedValue, (value) => ServiceAssociationLinkResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceEndpointPolicies = registerOutput<List<ServiceEndpointPolicyResponse>?>('serviceEndpointPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceEndpointPolicyResponse>(guardedValue, (value) => ServiceEndpointPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceEndpoints = registerOutput<List<ServiceEndpointPropertiesFormatResponse>?>('serviceEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceEndpointPropertiesFormatResponse>(guardedValue, (value) => ServiceEndpointPropertiesFormatResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceNavigationLinks =
+        registerOutput<List<ResourceNavigationLinkResponse>>(
+          'resourceNavigationLinks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResourceNavigationLinkResponse.fromMap,
+            ),
+          ),
+        );
+    routeTable = registerOutput<RouteTableResponse?>(
+      'routeTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteTableResponse.fromMap),
+    );
+    serviceAssociationLinks =
+        registerOutput<List<ServiceAssociationLinkResponse>>(
+          'serviceAssociationLinks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceAssociationLinkResponse.fromMap,
+            ),
+          ),
+        );
+    serviceEndpointPolicies =
+        registerOutput<List<ServiceEndpointPolicyResponse>?>(
+          'serviceEndpointPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceEndpointPolicyResponse.fromMap,
+            ),
+          ),
+        );
+    serviceEndpoints =
+        registerOutput<List<ServiceEndpointPropertiesFormatResponse>?>(
+          'serviceEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceEndpointPropertiesFormatResponse.fromMap,
+            ),
+          ),
+        );
     sharingScope = registerOutput<String?>('sharingScope');
     type = registerOutput<String?>('type');
   }

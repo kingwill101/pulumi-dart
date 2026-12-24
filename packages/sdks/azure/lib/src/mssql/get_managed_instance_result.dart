@@ -1,104 +1,74 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_instance_identity.dart';
 
 /// Result data returned by getManagedInstance.
-class GetManagedInstanceResult {
+class const GetManagedInstanceResult({
   /// The administrator login name for the SQL Managed Instance.
-  final String? administratorLogin;
+  final String? administratorLogin,
+
   /// Specifies how the SQL Managed Instance will be collated.
-  final String? collation;
-  final String? customerManagedKeyId;
+  final String? collation,
+  final String? customerManagedKeyId,
+
   /// The Dns Zone where the SQL Managed Instance is located.
-  final String? dnsZone;
+  final String? dnsZone,
+
   /// The ID of the SQL Managed Instance which shares the DNS zone.
-  final String? dnsZonePartnerId;
+  final String? dnsZonePartnerId,
+
   /// The fully qualified domain name of the Azure Managed SQL Instance.
-  final String? fqdn;
+  final String? fqdn,
+
   /// Whether the SQL Managed Instance is using the Next-gen General Purpose service tier
-  final bool? generalPurposeV2Enabled;
+  final bool? generalPurposeV2Enabled,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// An `identity` block as defined below.
-  final List<GetManagedInstanceIdentity>? identities;
+  final List<GetManagedInstanceIdentity>? identities,
+
   /// What type of license the SQL Managed Instance uses.
-  final String? licenseType;
+  final String? licenseType,
+
   /// Specifies the supported Azure location where the resource exists.
-  final String? location;
+  final String? location,
+
   /// The Minimum TLS Version.
-  final String? minimumTlsVersion;
-  final String? name;
+  final String? minimumTlsVersion,
+  final String? name,
+
   /// Specifies how the SQL Managed Instance will be accessed.
-  final String? proxyOverride;
+  final String? proxyOverride,
+
   /// Whether the public data endpoint is enabled.
-  final bool? publicDataEndpointEnabled;
-  final String? resourceGroupName;
+  final bool? publicDataEndpointEnabled,
+  final String? resourceGroupName,
+
   /// Specifies the SKU Name of the SQL Managed Instance.
-  final String? skuName;
+  final String? skuName,
+
   /// Specifies the storage account type used to store backups for this database.
-  final String? storageAccountType;
+  final String? storageAccountType,
+
   /// Maximum storage space allocated for the SQL Managed Instance.
-  final int? storageSizeInGb;
+  final int? storageSizeInGb,
+
   /// The subnet resource ID that the SQL Managed Instance is associated with.
-  final String? subnetId;
+  final String? subnetId,
+
   /// A mapping of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The TimeZone ID that the SQL Managed Instance is running in.
-  final String? timezoneId;
+  final String? timezoneId,
+
   /// Number of cores that are assigned to the SQL Managed Instance.
-  final int? vcores;
-
-  /// Creates a new [GetManagedInstanceResult].
-  /// [administratorLogin] The administrator login name for the SQL Managed Instance.
-  /// [collation] Specifies how the SQL Managed Instance will be collated.
-  /// [customerManagedKeyId] Optional.
-  /// [dnsZone] The Dns Zone where the SQL Managed Instance is located.
-  /// [dnsZonePartnerId] The ID of the SQL Managed Instance which shares the DNS zone.
-  /// [fqdn] The fully qualified domain name of the Azure Managed SQL Instance.
-  /// [generalPurposeV2Enabled] Whether the SQL Managed Instance is using the Next-gen General Purpose service tier
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [identities] An `identity` block as defined below.
-  /// [licenseType] What type of license the SQL Managed Instance uses.
-  /// [location] Specifies the supported Azure location where the resource exists.
-  /// [minimumTlsVersion] The Minimum TLS Version.
-  /// [name] Optional.
-  /// [proxyOverride] Specifies how the SQL Managed Instance will be accessed.
-  /// [publicDataEndpointEnabled] Whether the public data endpoint is enabled.
-  /// [resourceGroupName] Optional.
-  /// [skuName] Specifies the SKU Name of the SQL Managed Instance.
-  /// [storageAccountType] Specifies the storage account type used to store backups for this database.
-  /// [storageSizeInGb] Maximum storage space allocated for the SQL Managed Instance.
-  /// [subnetId] The subnet resource ID that the SQL Managed Instance is associated with.
-  /// [tags] A mapping of tags assigned to the resource.
-  /// [timezoneId] The TimeZone ID that the SQL Managed Instance is running in.
-  /// [vcores] Number of cores that are assigned to the SQL Managed Instance.
-  const GetManagedInstanceResult({
-    this.administratorLogin,
-    this.collation,
-    this.customerManagedKeyId,
-    this.dnsZone,
-    this.dnsZonePartnerId,
-    this.fqdn,
-    this.generalPurposeV2Enabled,
-    this.id,
-    this.identities,
-    this.licenseType,
-    this.location,
-    this.minimumTlsVersion,
-    this.name,
-    this.proxyOverride,
-    this.publicDataEndpointEnabled,
-    this.resourceGroupName,
-    this.skuName,
-    this.storageAccountType,
-    this.storageSizeInGb,
-    this.subnetId,
-    this.tags,
-    this.timezoneId,
-    this.vcores,
-  });
-
+  final int? vcores,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorLogin': ?administratorLogin,
@@ -109,7 +79,14 @@ class GetManagedInstanceResult {
       'fqdn': ?fqdn,
       'generalPurposeV2Enabled': ?generalPurposeV2Enabled,
       'id': ?id,
-      'identities': ?(() { final guardedValue = identities; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetManagedInstanceIdentity, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'identities': ?switch (identities) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetManagedInstanceIdentity,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'licenseType': ?licenseType,
       'location': ?location,
       'minimumTlsVersion': ?minimumTlsVersion,
@@ -127,31 +104,71 @@ class GetManagedInstanceResult {
     };
   }
 
-  factory GetManagedInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedInstanceResult(
-      administratorLogin: (() { final guardedValue = map['administratorLogin']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      collation: (() { final guardedValue = map['collation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customerManagedKeyId: (() { final guardedValue = map['customerManagedKeyId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnsZone: (() { final guardedValue = map['dnsZone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnsZonePartnerId: (() { final guardedValue = map['dnsZonePartnerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      generalPurposeV2Enabled: (() { final guardedValue = map['generalPurposeV2Enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identities: (() { final guardedValue = map['identities']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetManagedInstanceIdentity>(guardedValue, (value) => GetManagedInstanceIdentity.fromMap((value as Map).cast<String, dynamic>())); })(),
-      licenseType: (() { final guardedValue = map['licenseType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      minimumTlsVersion: (() { final guardedValue = map['minimumTlsVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      proxyOverride: (() { final guardedValue = map['proxyOverride']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicDataEndpointEnabled: (() { final guardedValue = map['publicDataEndpointEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      skuName: (() { final guardedValue = map['skuName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountType: (() { final guardedValue = map['storageAccountType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageSizeInGb: (() { final guardedValue = map['storageSizeInGb']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      timezoneId: (() { final guardedValue = map['timezoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vcores: (() { final guardedValue = map['vcores']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorLogin: pulumi.decodeOptional(
+        map['administratorLogin'],
+        pulumi.decodeString,
+      ),
+      collation: pulumi.decodeOptional(map['collation'], pulumi.decodeString),
+      customerManagedKeyId: pulumi.decodeOptional(
+        map['customerManagedKeyId'],
+        pulumi.decodeString,
+      ),
+      dnsZone: pulumi.decodeOptional(map['dnsZone'], pulumi.decodeString),
+      dnsZonePartnerId: pulumi.decodeOptional(
+        map['dnsZonePartnerId'],
+        pulumi.decodeString,
+      ),
+      fqdn: pulumi.decodeOptional(map['fqdn'], pulumi.decodeString),
+      generalPurposeV2Enabled: pulumi.decodeOptional(
+        map['generalPurposeV2Enabled'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identities: pulumi.decodeOptional(
+        map['identities'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetManagedInstanceIdentity.fromMap),
+      ),
+      licenseType: pulumi.decodeOptional(
+        map['licenseType'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      minimumTlsVersion: pulumi.decodeOptional(
+        map['minimumTlsVersion'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      proxyOverride: pulumi.decodeOptional(
+        map['proxyOverride'],
+        pulumi.decodeString,
+      ),
+      publicDataEndpointEnabled: pulumi.decodeOptional(
+        map['publicDataEndpointEnabled'],
+        pulumi.decodeBool,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skuName: pulumi.decodeOptional(map['skuName'], pulumi.decodeString),
+      storageAccountType: pulumi.decodeOptional(
+        map['storageAccountType'],
+        pulumi.decodeString,
+      ),
+      storageSizeInGb: pulumi.decodeOptional(
+        map['storageSizeInGb'],
+        pulumi.decodeInt,
+      ),
+      subnetId: pulumi.decodeOptional(map['subnetId'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timezoneId: pulumi.decodeOptional(map['timezoneId'], pulumi.decodeString),
+      vcores: pulumi.decodeOptional(map['vcores'], pulumi.decodeInt),
     );
   }
 }

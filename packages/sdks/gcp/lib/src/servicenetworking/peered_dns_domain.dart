@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'peered_dns_domain_args.dart';
 import 'peered_dns_domain_state.dart';
 
@@ -167,16 +168,22 @@ class PeeredDnsDomain extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The DNS domain suffix of the peered DNS domain. Make sure to suffix with a `.` (dot).
   late final pulumi.Output<String> dnsSuffix;
+
   /// Internal name used for the peered DNS domain.
   late final pulumi.Output<String> name;
+
   /// The network in the consumer project.
   late final pulumi.Output<String> network;
+
   /// an identifier for the resource with format `services/{{service}}/projects/{{project}}/global/networks/{{network}}`
   late final pulumi.Output<String> parent;
+
   /// The producer project number. If not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Private service connection between service and consumer network, defaults to `servicenetworking.googleapis.com`
   late final pulumi.Output<String?> service;
 
@@ -189,11 +196,11 @@ class PeeredDnsDomain extends pulumi.CustomResource {
     PeeredDnsDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicenetworking/peeredDnsDomain:PeeredDnsDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:servicenetworking/peeredDnsDomain:PeeredDnsDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dnsSuffix = registerOutput<String>('dnsSuffix');
     this.name = registerOutput<String>('name');
@@ -222,11 +229,11 @@ class PeeredDnsDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicenetworking/peeredDnsDomain:PeeredDnsDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:servicenetworking/peeredDnsDomain:PeeredDnsDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dnsSuffix = registerOutput<String>('dnsSuffix');
     this.name = registerOutput<String>('name');
@@ -247,7 +254,7 @@ class PeeredDnsDomain extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dnsSuffix = registerOutput<String>('dnsSuffix');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     parent = registerOutput<String>('parent');
     project = registerOutput<String>('project');

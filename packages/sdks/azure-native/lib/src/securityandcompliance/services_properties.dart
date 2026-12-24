@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_connection.dart';
 import 'service_access_policy_entry.dart';
 import 'service_authentication_configuration_info.dart';
@@ -9,61 +10,112 @@ import 'service_cosmos_db_configuration_info.dart';
 import 'service_export_configuration_info.dart';
 
 /// The properties of a service instance.
-class ServicesProperties {
+class const ServicesProperties({
   /// The access policies of the service instance.
-  final pulumi.Input<List<ServiceAccessPolicyEntry>?>? accessPolicies;
+  final pulumi.Input<List<ServiceAccessPolicyEntry>?>? accessPolicies,
+
   /// The authentication configuration for the service instance.
-  final pulumi.Input<ServiceAuthenticationConfigurationInfo?>? authenticationConfiguration;
+  final pulumi.Input<ServiceAuthenticationConfigurationInfo?>?
+  authenticationConfiguration,
+
   /// The settings for the CORS configuration of the service instance.
-  final pulumi.Input<ServiceCorsConfigurationInfo?>? corsConfiguration;
+  final pulumi.Input<ServiceCorsConfigurationInfo?>? corsConfiguration,
+
   /// The settings for the Cosmos DB database backing the service.
-  final pulumi.Input<ServiceCosmosDbConfigurationInfo?>? cosmosDbConfiguration;
+  final pulumi.Input<ServiceCosmosDbConfigurationInfo?>? cosmosDbConfiguration,
+
   /// The settings for the export operation of the service instance.
-  final pulumi.Input<ServiceExportConfigurationInfo?>? exportConfiguration;
+  final pulumi.Input<ServiceExportConfigurationInfo?>? exportConfiguration,
+
   /// The list of private endpoint connections that are set up for this resource.
-  final pulumi.Input<List<PrivateEndpointConnection>?>? privateEndpointConnections;
+  final pulumi.Input<List<PrivateEndpointConnection>?>?
+  privateEndpointConnections,
+
   /// Control permission for data plane traffic coming from public networks while private endpoint is enabled.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
-
-  /// Creates a new [ServicesProperties].
-  /// [accessPolicies] The access policies of the service instance.
-  /// [authenticationConfiguration] The authentication configuration for the service instance.
-  /// [corsConfiguration] The settings for the CORS configuration of the service instance.
-  /// [cosmosDbConfiguration] The settings for the Cosmos DB database backing the service.
-  /// [exportConfiguration] The settings for the export operation of the service instance.
-  /// [privateEndpointConnections] The list of private endpoint connections that are set up for this resource.
-  /// [publicNetworkAccess] Control permission for data plane traffic coming from public networks while private endpoint is enabled.
-  const ServicesProperties({
-    this.accessPolicies,
-    this.authenticationConfiguration,
-    this.corsConfiguration,
-    this.cosmosDbConfiguration,
-    this.exportConfiguration,
-    this.privateEndpointConnections,
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessPolicies': ?pulumi.Input.mapOptionalInputValue<List<ServiceAccessPolicyEntry>, List<Map<String, dynamic>>>(accessPolicies, (value) => pulumi.Input.encodeList<ServiceAccessPolicyEntry, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'authenticationConfiguration': ?pulumi.Input.mapOptionalInputValue<ServiceAuthenticationConfigurationInfo, Map<String, dynamic>>(authenticationConfiguration, (value) => value.toMap()),
-      'corsConfiguration': ?pulumi.Input.mapOptionalInputValue<ServiceCorsConfigurationInfo, Map<String, dynamic>>(corsConfiguration, (value) => value.toMap()),
-      'cosmosDbConfiguration': ?pulumi.Input.mapOptionalInputValue<ServiceCosmosDbConfigurationInfo, Map<String, dynamic>>(cosmosDbConfiguration, (value) => value.toMap()),
-      'exportConfiguration': ?pulumi.Input.mapOptionalInputValue<ServiceExportConfigurationInfo, Map<String, dynamic>>(exportConfiguration, (value) => value.toMap()),
-      'privateEndpointConnections': ?pulumi.Input.mapOptionalInputValue<List<PrivateEndpointConnection>, List<Map<String, dynamic>>>(privateEndpointConnections, (value) => pulumi.Input.encodeList<PrivateEndpointConnection, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'accessPolicies':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ServiceAccessPolicyEntry>,
+            List<Map<String, dynamic>>
+          >(
+            accessPolicies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ServiceAccessPolicyEntry,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'authenticationConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceAuthenticationConfigurationInfo,
+            Map<String, dynamic>
+          >(authenticationConfiguration, (value) => value.toMap()),
+      'corsConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceCorsConfigurationInfo,
+            Map<String, dynamic>
+          >(corsConfiguration, (value) => value.toMap()),
+      'cosmosDbConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceCosmosDbConfigurationInfo,
+            Map<String, dynamic>
+          >(cosmosDbConfiguration, (value) => value.toMap()),
+      'exportConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceExportConfigurationInfo,
+            Map<String, dynamic>
+          >(exportConfiguration, (value) => value.toMap()),
+      'privateEndpointConnections':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<PrivateEndpointConnection>,
+            List<Map<String, dynamic>>
+          >(
+            privateEndpointConnections,
+            (value) =>
+                pulumi.Input.encodeList<
+                  PrivateEndpointConnection,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'publicNetworkAccess': ?publicNetworkAccess,
     };
   }
 
-  factory ServicesProperties.fromMap(Map<String, dynamic> map) {
-    return ServicesProperties(
-      accessPolicies: (() { final guardedValue = map['accessPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ServiceAccessPolicyEntry>(guardedValue, (value) => ServiceAccessPolicyEntry.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      authenticationConfiguration: (() { final guardedValue = map['authenticationConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceAuthenticationConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      corsConfiguration: (() { final guardedValue = map['corsConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceCorsConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      cosmosDbConfiguration: (() { final guardedValue = map['cosmosDbConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceCosmosDbConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      exportConfiguration: (() { final guardedValue = map['exportConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceExportConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PrivateEndpointConnection>(guardedValue, (value) => PrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicies: pulumi.decodeOptionalInput(
+        map['accessPolicies'],
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceAccessPolicyEntry.fromMap),
+      ),
+      authenticationConfiguration: pulumi.decodeOptionalObjectInput(
+        map['authenticationConfiguration'],
+        ServiceAuthenticationConfigurationInfo.fromMap,
+      ),
+      corsConfiguration: pulumi.decodeOptionalObjectInput(
+        map['corsConfiguration'],
+        ServiceCorsConfigurationInfo.fromMap,
+      ),
+      cosmosDbConfiguration: pulumi.decodeOptionalObjectInput(
+        map['cosmosDbConfiguration'],
+        ServiceCosmosDbConfigurationInfo.fromMap,
+      ),
+      exportConfiguration: pulumi.decodeOptionalObjectInput(
+        map['exportConfiguration'],
+        ServiceExportConfigurationInfo.fromMap,
+      ),
+      privateEndpointConnections: pulumi.decodeOptionalInput(
+        map['privateEndpointConnections'],
+        (value) =>
+            pulumi.decodeObjectList(value, PrivateEndpointConnection.fromMap),
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Record map for schema in azure monitor.
-class RecordMap {
+class const RecordMap({
   /// Record Map Key.
-  final pulumi.Input<String> from;
+  required final pulumi.Input<String> from,
+
   /// Record Map Value.
-  final pulumi.Input<String> to;
-
-  /// Creates a new [RecordMap].
-  /// [from] Record Map Key.
-  /// [to] Record Map Value.
-  const RecordMap({
-    required this.from,
-    required this.to,
-  });
-
+  required final pulumi.Input<String> to,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'from': from,
-      'to': to,
-    };
+    return <String, dynamic>{'from': from, 'to': to};
   }
 
-  factory RecordMap.fromMap(Map<String, dynamic> map) {
-    return RecordMap(
-      from: pulumi.Input.fromValue(map['from'] as String),
-      to: pulumi.Input.fromValue(map['to'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeInput(map['from'], pulumi.decodeString),
+      to: pulumi.decodeInput(map['to'], pulumi.decodeString),
     );
   }
 }

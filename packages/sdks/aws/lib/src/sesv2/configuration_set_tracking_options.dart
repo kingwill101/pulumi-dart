@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationSetTrackingOptions {
+class const ConfigurationSetTrackingOptions({
   /// Domain to use for tracking open and click events.
-  final pulumi.Input<String> customRedirectDomain;
+  required final pulumi.Input<String> customRedirectDomain,
+
   /// HTTPS policy to use for tracking open and click events. Valid values are `REQUIRE`, `REQUIRE_OPEN_ONLY` or `OPTIONAL`.
-  final pulumi.Input<String?>? httpsPolicy;
-
-  /// Creates a new [ConfigurationSetTrackingOptions].
-  /// [customRedirectDomain] Domain to use for tracking open and click events.
-  /// [httpsPolicy] HTTPS policy to use for tracking open and click events. Valid values are `REQUIRE`, `REQUIRE_OPEN_ONLY` or `OPTIONAL`.
-  const ConfigurationSetTrackingOptions({
-    required this.customRedirectDomain,
-    this.httpsPolicy,
-  });
-
+  final pulumi.Input<String?>? httpsPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customRedirectDomain': customRedirectDomain,
@@ -23,10 +16,16 @@ class ConfigurationSetTrackingOptions {
     };
   }
 
-  factory ConfigurationSetTrackingOptions.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetTrackingOptions(
-      customRedirectDomain: pulumi.Input.fromValue(map['customRedirectDomain'] as String),
-      httpsPolicy: (() { final guardedValue = map['httpsPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customRedirectDomain: pulumi.decodeInput(
+        map['customRedirectDomain'],
+        pulumi.decodeString,
+      ),
+      httpsPolicy: pulumi.decodeOptionalInput(
+        map['httpsPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

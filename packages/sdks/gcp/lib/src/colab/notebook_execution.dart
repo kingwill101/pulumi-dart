@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notebook_execution_args.dart';
 import 'notebook_execution_custom_environment_spec.dart';
 import 'notebook_execution_dataform_repository_source.dart';
@@ -5166,10 +5167,14 @@ import 'notebook_execution_workbench_runtime.dart';
 class NotebookExecution extends pulumi.CustomResource {
   /// Compute configuration to use for an execution job
   /// Structure is documented below.
-  late final pulumi.Output<NotebookExecutionCustomEnvironmentSpec?> customEnvironmentSpec;
+  late final pulumi.Output<NotebookExecutionCustomEnvironmentSpec?>
+  customEnvironmentSpec;
+
   /// The Dataform Repository containing the input notebook.
   /// Structure is documented below.
-  late final pulumi.Output<NotebookExecutionDataformRepositorySource?> dataformRepositorySource;
+  late final pulumi.Output<NotebookExecutionDataformRepositorySource?>
+  dataformRepositorySource;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -5177,33 +5182,48 @@ class NotebookExecution extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The content of the input notebook in ipynb format.
   /// Structure is documented below.
-  late final pulumi.Output<NotebookExecutionDirectNotebookSource?> directNotebookSource;
+  late final pulumi.Output<NotebookExecutionDirectNotebookSource?>
+  directNotebookSource;
+
   /// Required. The display name of the Notebook Execution.
   late final pulumi.Output<String> displayName;
+
   /// Max running time of the execution job in seconds (default 86400s / 24 hrs).
   late final pulumi.Output<String?> executionTimeout;
+
   /// The user email to run the execution as.
   late final pulumi.Output<String?> executionUser;
+
   /// The Cloud Storage uri for the input notebook.
   /// Structure is documented below.
-  late final pulumi.Output<NotebookExecutionGcsNotebookSource?> gcsNotebookSource;
+  late final pulumi.Output<NotebookExecutionGcsNotebookSource?>
+  gcsNotebookSource;
+
   /// The Cloud Storage location to upload the result to. Format:`gs://bucket-name`
   late final pulumi.Output<String> gcsOutputUri;
+
   /// The name of the kernel to use during notebook execution. If unset, the default kernel is used.
   late final pulumi.Output<String?> kernelName;
+
   /// The location for the resource: https://cloud.google.com/colab/docs/locations
   late final pulumi.Output<String> location;
+
   /// User specified ID for the Notebook Execution Job
   late final pulumi.Output<String> notebookExecutionJobId;
+
   /// The NotebookRuntimeTemplate to source compute configuration from.
   late final pulumi.Output<String?> notebookRuntimeTemplateResourceName;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The service account to run the execution as.
   late final pulumi.Output<String?> serviceAccount;
+
   /// Configuration for a Workbench Instances-based environment.
   /// Structure is documented below.
   late final pulumi.Output<NotebookExecutionWorkbenchRuntime?> workbenchRuntime;
@@ -5217,27 +5237,62 @@ class NotebookExecution extends pulumi.CustomResource {
     NotebookExecutionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:colab/notebookExecution:NotebookExecution',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    customEnvironmentSpec = registerOutput<NotebookExecutionCustomEnvironmentSpec?>('customEnvironmentSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionCustomEnvironmentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataformRepositorySource = registerOutput<NotebookExecutionDataformRepositorySource?>('dataformRepositorySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionDataformRepositorySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:colab/notebookExecution:NotebookExecution',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    customEnvironmentSpec =
+        registerOutput<NotebookExecutionCustomEnvironmentSpec?>(
+          'customEnvironmentSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionCustomEnvironmentSpec.fromMap,
+          ),
+        );
+    dataformRepositorySource =
+        registerOutput<NotebookExecutionDataformRepositorySource?>(
+          'dataformRepositorySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionDataformRepositorySource.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    directNotebookSource = registerOutput<NotebookExecutionDirectNotebookSource?>('directNotebookSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionDirectNotebookSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    directNotebookSource =
+        registerOutput<NotebookExecutionDirectNotebookSource?>(
+          'directNotebookSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionDirectNotebookSource.fromMap,
+          ),
+        );
     displayName = registerOutput<String>('displayName');
     executionTimeout = registerOutput<String?>('executionTimeout');
     executionUser = registerOutput<String?>('executionUser');
-    gcsNotebookSource = registerOutput<NotebookExecutionGcsNotebookSource?>('gcsNotebookSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionGcsNotebookSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsNotebookSource = registerOutput<NotebookExecutionGcsNotebookSource?>(
+      'gcsNotebookSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotebookExecutionGcsNotebookSource.fromMap,
+      ),
+    );
     gcsOutputUri = registerOutput<String>('gcsOutputUri');
     kernelName = registerOutput<String?>('kernelName');
     location = registerOutput<String>('location');
     notebookExecutionJobId = registerOutput<String>('notebookExecutionJobId');
-    notebookRuntimeTemplateResourceName = registerOutput<String?>('notebookRuntimeTemplateResourceName');
+    notebookRuntimeTemplateResourceName = registerOutput<String?>(
+      'notebookRuntimeTemplateResourceName',
+    );
     project = registerOutput<String>('project');
     serviceAccount = registerOutput<String?>('serviceAccount');
-    workbenchRuntime = registerOutput<NotebookExecutionWorkbenchRuntime?>('workbenchRuntime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionWorkbenchRuntime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workbenchRuntime = registerOutput<NotebookExecutionWorkbenchRuntime?>(
+      'workbenchRuntime',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotebookExecutionWorkbenchRuntime.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [NotebookExecution] resource's state with the given [name] and [id].
@@ -5259,27 +5314,62 @@ class NotebookExecution extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:colab/notebookExecution:NotebookExecution',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    customEnvironmentSpec = registerOutput<NotebookExecutionCustomEnvironmentSpec?>('customEnvironmentSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionCustomEnvironmentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataformRepositorySource = registerOutput<NotebookExecutionDataformRepositorySource?>('dataformRepositorySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionDataformRepositorySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:colab/notebookExecution:NotebookExecution',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    customEnvironmentSpec =
+        registerOutput<NotebookExecutionCustomEnvironmentSpec?>(
+          'customEnvironmentSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionCustomEnvironmentSpec.fromMap,
+          ),
+        );
+    dataformRepositorySource =
+        registerOutput<NotebookExecutionDataformRepositorySource?>(
+          'dataformRepositorySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionDataformRepositorySource.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    directNotebookSource = registerOutput<NotebookExecutionDirectNotebookSource?>('directNotebookSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionDirectNotebookSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    directNotebookSource =
+        registerOutput<NotebookExecutionDirectNotebookSource?>(
+          'directNotebookSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionDirectNotebookSource.fromMap,
+          ),
+        );
     displayName = registerOutput<String>('displayName');
     executionTimeout = registerOutput<String?>('executionTimeout');
     executionUser = registerOutput<String?>('executionUser');
-    gcsNotebookSource = registerOutput<NotebookExecutionGcsNotebookSource?>('gcsNotebookSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionGcsNotebookSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsNotebookSource = registerOutput<NotebookExecutionGcsNotebookSource?>(
+      'gcsNotebookSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotebookExecutionGcsNotebookSource.fromMap,
+      ),
+    );
     gcsOutputUri = registerOutput<String>('gcsOutputUri');
     kernelName = registerOutput<String?>('kernelName');
     location = registerOutput<String>('location');
     notebookExecutionJobId = registerOutput<String>('notebookExecutionJobId');
-    notebookRuntimeTemplateResourceName = registerOutput<String?>('notebookRuntimeTemplateResourceName');
+    notebookRuntimeTemplateResourceName = registerOutput<String?>(
+      'notebookRuntimeTemplateResourceName',
+    );
     project = registerOutput<String>('project');
     serviceAccount = registerOutput<String?>('serviceAccount');
-    workbenchRuntime = registerOutput<NotebookExecutionWorkbenchRuntime?>('workbenchRuntime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionWorkbenchRuntime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workbenchRuntime = registerOutput<NotebookExecutionWorkbenchRuntime?>(
+      'workbenchRuntime',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotebookExecutionWorkbenchRuntime.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NotebookExecution] resource.
@@ -5291,21 +5381,56 @@ class NotebookExecution extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    customEnvironmentSpec = registerOutput<NotebookExecutionCustomEnvironmentSpec?>('customEnvironmentSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionCustomEnvironmentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataformRepositorySource = registerOutput<NotebookExecutionDataformRepositorySource?>('dataformRepositorySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionDataformRepositorySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customEnvironmentSpec =
+        registerOutput<NotebookExecutionCustomEnvironmentSpec?>(
+          'customEnvironmentSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionCustomEnvironmentSpec.fromMap,
+          ),
+        );
+    dataformRepositorySource =
+        registerOutput<NotebookExecutionDataformRepositorySource?>(
+          'dataformRepositorySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionDataformRepositorySource.fromMap,
+          ),
+        );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    directNotebookSource = registerOutput<NotebookExecutionDirectNotebookSource?>('directNotebookSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionDirectNotebookSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    directNotebookSource =
+        registerOutput<NotebookExecutionDirectNotebookSource?>(
+          'directNotebookSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NotebookExecutionDirectNotebookSource.fromMap,
+          ),
+        );
     displayName = registerOutput<String>('displayName');
     executionTimeout = registerOutput<String?>('executionTimeout');
     executionUser = registerOutput<String?>('executionUser');
-    gcsNotebookSource = registerOutput<NotebookExecutionGcsNotebookSource?>('gcsNotebookSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionGcsNotebookSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsNotebookSource = registerOutput<NotebookExecutionGcsNotebookSource?>(
+      'gcsNotebookSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotebookExecutionGcsNotebookSource.fromMap,
+      ),
+    );
     gcsOutputUri = registerOutput<String>('gcsOutputUri');
     kernelName = registerOutput<String?>('kernelName');
     location = registerOutput<String>('location');
     notebookExecutionJobId = registerOutput<String>('notebookExecutionJobId');
-    notebookRuntimeTemplateResourceName = registerOutput<String?>('notebookRuntimeTemplateResourceName');
+    notebookRuntimeTemplateResourceName = registerOutput<String?>(
+      'notebookRuntimeTemplateResourceName',
+    );
     project = registerOutput<String>('project');
     serviceAccount = registerOutput<String?>('serviceAccount');
-    workbenchRuntime = registerOutput<NotebookExecutionWorkbenchRuntime?>('workbenchRuntime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotebookExecutionWorkbenchRuntime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workbenchRuntime = registerOutput<NotebookExecutionWorkbenchRuntime?>(
+      'workbenchRuntime',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NotebookExecutionWorkbenchRuntime.fromMap,
+      ),
+    );
   }
 }

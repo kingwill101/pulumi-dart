@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesWatchdogAlias {
+class const DomainDevicesWatchdogAlias({
   /// Sets the name of the alias for the persistent storage device, used for reference in management tasks.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [DomainDevicesWatchdogAlias].
-  /// [name] Sets the name of the alias for the persistent storage device, used for reference in management tasks.
-  const DomainDevicesWatchdogAlias({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory DomainDevicesWatchdogAlias.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesWatchdogAlias(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

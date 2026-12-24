@@ -2,12 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAppDataStoreSettingEngine {
+class const AppVersionSnapshotAppDataStoreSettingEngine({
   /// (Output)
   /// Identifier. The unique identifier of the toolset.
   /// Format:
   /// `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}`
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// (Output)
   /// The type of the data store. This field is readonly and populated by the
   /// server.
@@ -16,27 +17,16 @@ class AppVersionSnapshotAppDataStoreSettingEngine {
   /// UNSTRUCTURED
   /// FAQ
   /// CONNECTOR
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [AppVersionSnapshotAppDataStoreSettingEngine].
-  /// [name] (Output)
-  /// [type] (Output)
-  const AppVersionSnapshotAppDataStoreSettingEngine({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory AppVersionSnapshotAppDataStoreSettingEngine.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAppDataStoreSettingEngine(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

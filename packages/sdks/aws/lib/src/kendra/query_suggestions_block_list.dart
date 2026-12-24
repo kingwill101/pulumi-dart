@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'query_suggestions_block_list_args.dart';
 import 'query_suggestions_block_list_source_s3_path.dart';
 import 'query_suggestions_block_list_state.dart';
@@ -185,26 +186,36 @@ import 'query_suggestions_block_list_state.dart';
 class QuerySuggestionsBlockList extends pulumi.CustomResource {
   /// ARN of the block list.
   late final pulumi.Output<String> arn;
+
   /// Description for a block list.
   late final pulumi.Output<String?> description;
+
   /// Identifier of the index for a block list.
   late final pulumi.Output<String> indexId;
+
   /// Name for the block list.
   late final pulumi.Output<String> name;
+
   /// Unique identifier of the block list.
   late final pulumi.Output<String> querySuggestionsBlockListId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IAM (Identity and Access Management) role used to access the block list text file in S3.
   late final pulumi.Output<String> roleArn;
+
   /// S3 path where your block list text file is located. See `sourceS3Path` Block for details.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<QuerySuggestionsBlockListSourceS3Path> sourceS3Path;
+
   /// Current status of the block list.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider's defaultTags configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -217,22 +228,42 @@ class QuerySuggestionsBlockList extends pulumi.CustomResource {
     QuerySuggestionsBlockListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kendra/querySuggestionsBlockList:QuerySuggestionsBlockList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:kendra/querySuggestionsBlockList:QuerySuggestionsBlockList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     indexId = registerOutput<String>('indexId');
     this.name = registerOutput<String>('name');
-    querySuggestionsBlockListId = registerOutput<String>('querySuggestionsBlockListId');
+    querySuggestionsBlockListId = registerOutput<String>(
+      'querySuggestionsBlockListId',
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    sourceS3Path = registerOutput<QuerySuggestionsBlockListSourceS3Path>('sourceS3Path', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuerySuggestionsBlockListSourceS3Path.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceS3Path = registerOutput<QuerySuggestionsBlockListSourceS3Path>(
+      'sourceS3Path',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuerySuggestionsBlockListSourceS3Path.fromMap,
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [QuerySuggestionsBlockList] resource's state with the given [name] and [id].
@@ -254,22 +285,42 @@ class QuerySuggestionsBlockList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kendra/querySuggestionsBlockList:QuerySuggestionsBlockList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kendra/querySuggestionsBlockList:QuerySuggestionsBlockList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     indexId = registerOutput<String>('indexId');
     this.name = registerOutput<String>('name');
-    querySuggestionsBlockListId = registerOutput<String>('querySuggestionsBlockListId');
+    querySuggestionsBlockListId = registerOutput<String>(
+      'querySuggestionsBlockListId',
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    sourceS3Path = registerOutput<QuerySuggestionsBlockListSourceS3Path>('sourceS3Path', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuerySuggestionsBlockListSourceS3Path.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceS3Path = registerOutput<QuerySuggestionsBlockListSourceS3Path>(
+      'sourceS3Path',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuerySuggestionsBlockListSourceS3Path.fromMap,
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [QuerySuggestionsBlockList] resource.
@@ -284,13 +335,33 @@ class QuerySuggestionsBlockList extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     indexId = registerOutput<String>('indexId');
-    this.name = registerOutput<String>('name');
-    querySuggestionsBlockListId = registerOutput<String>('querySuggestionsBlockListId');
+    name = registerOutput<String>('name');
+    querySuggestionsBlockListId = registerOutput<String>(
+      'querySuggestionsBlockListId',
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    sourceS3Path = registerOutput<QuerySuggestionsBlockListSourceS3Path>('sourceS3Path', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuerySuggestionsBlockListSourceS3Path.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceS3Path = registerOutput<QuerySuggestionsBlockListSourceS3Path>(
+      'sourceS3Path',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuerySuggestionsBlockListSourceS3Path.fromMap,
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

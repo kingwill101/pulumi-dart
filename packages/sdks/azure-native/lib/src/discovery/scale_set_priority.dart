@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Virtual Machine Scale Set priority. If not specified, the default is 'Regular'.
-enum ScaleSetPriority implements pulumi.PulumiEnum<String> {
+enum ScaleSetPriority(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   regular("Regular"),
   spot("Spot");
 
-  const ScaleSetPriority(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScaleSetPriority fromValue(String value) {
-    for (final item in ScaleSetPriority.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScaleSetPriority value: $value');
-  }
+  static ScaleSetPriority fromValue(String value) => switch (value) {
+    "Regular" => .regular,
+    "Spot" => .spot,
+    _ => throw ArgumentError('Unknown ScaleSetPriority value: $value'),
+  };
 }

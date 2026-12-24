@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IndexUserTokenConfigurationsJwtTokenTypeConfiguration {
+class const IndexUserTokenConfigurationsJwtTokenTypeConfiguration({
   /// Regular expression that identifies the claim. Minimum length of 1. Maximum length of 100.
-  final pulumi.Input<String?>? claimRegex;
+  final pulumi.Input<String?>? claimRegex,
+
   /// Group attribute field. Minimum length of 1. Maximum length of 100.
-  final pulumi.Input<String?>? groupAttributeField;
+  final pulumi.Input<String?>? groupAttributeField,
+
   /// Issuer of the token. Minimum length of 1. Maximum length of 65.
-  final pulumi.Input<String?>? issuer;
+  final pulumi.Input<String?>? issuer,
+
   /// Location of the key. Valid values are `URL` or `SECRET_MANAGER`.
-  final pulumi.Input<String> keyLocation;
+  required final pulumi.Input<String> keyLocation,
+
   /// ARN of the secret.
-  final pulumi.Input<String?>? secretsManagerArn;
+  final pulumi.Input<String?>? secretsManagerArn,
+
   /// Signing key URL. Valid pattern is `^(https?|ftp|file):\/\/([^\s]*)`.
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// User name attribute field. Minimum length of 1. Maximum length of 100.
-  final pulumi.Input<String?>? userNameAttributeField;
-
-  /// Creates a new [IndexUserTokenConfigurationsJwtTokenTypeConfiguration].
-  /// [claimRegex] Regular expression that identifies the claim. Minimum length of 1. Maximum length of 100.
-  /// [groupAttributeField] Group attribute field. Minimum length of 1. Maximum length of 100.
-  /// [issuer] Issuer of the token. Minimum length of 1. Maximum length of 65.
-  /// [keyLocation] Location of the key. Valid values are `URL` or `SECRET_MANAGER`.
-  /// [secretsManagerArn] ARN of the secret.
-  /// [url] Signing key URL. Valid pattern is `^(https?|ftp|file):\/\/([^\s]*)`.
-  /// [userNameAttributeField] User name attribute field. Minimum length of 1. Maximum length of 100.
-  const IndexUserTokenConfigurationsJwtTokenTypeConfiguration({
-    this.claimRegex,
-    this.groupAttributeField,
-    this.issuer,
-    required this.keyLocation,
-    this.secretsManagerArn,
-    this.url,
-    this.userNameAttributeField,
-  });
-
+  final pulumi.Input<String?>? userNameAttributeField,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'claimRegex': ?claimRegex,
@@ -48,15 +36,27 @@ class IndexUserTokenConfigurationsJwtTokenTypeConfiguration {
     };
   }
 
-  factory IndexUserTokenConfigurationsJwtTokenTypeConfiguration.fromMap(Map<String, dynamic> map) {
-    return IndexUserTokenConfigurationsJwtTokenTypeConfiguration(
-      claimRegex: (() { final guardedValue = map['claimRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupAttributeField: (() { final guardedValue = map['groupAttributeField']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyLocation: pulumi.Input.fromValue(map['keyLocation'] as String),
-      secretsManagerArn: (() { final guardedValue = map['secretsManagerArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userNameAttributeField: (() { final guardedValue = map['userNameAttributeField']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      claimRegex: pulumi.decodeOptionalInput(
+        map['claimRegex'],
+        pulumi.decodeString,
+      ),
+      groupAttributeField: pulumi.decodeOptionalInput(
+        map['groupAttributeField'],
+        pulumi.decodeString,
+      ),
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
+      keyLocation: pulumi.decodeInput(map['keyLocation'], pulumi.decodeString),
+      secretsManagerArn: pulumi.decodeOptionalInput(
+        map['secretsManagerArn'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      userNameAttributeField: pulumi.decodeOptionalInput(
+        map['userNameAttributeField'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

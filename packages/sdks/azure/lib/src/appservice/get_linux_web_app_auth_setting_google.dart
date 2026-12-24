@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLinuxWebAppAuthSettingGoogle {
+class const GetLinuxWebAppAuthSettingGoogle({
   /// The OAuth 2.0 client ID used by the app for authentication.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The OAuth 2.0 client secret used by the app for authentication.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-  final pulumi.Input<String> clientSecretSettingName;
+  required final pulumi.Input<String> clientSecretSettingName,
+
   /// A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-  final pulumi.Input<List<String>> oauthScopes;
-
-  /// Creates a new [GetLinuxWebAppAuthSettingGoogle].
-  /// [clientId] The OAuth 2.0 client ID used by the app for authentication.
-  /// [clientSecret] The OAuth 2.0 client secret used by the app for authentication.
-  /// [clientSecretSettingName] The app setting name containing the OAuth 2.0 client secret used by the app for authentication.
-  /// [oauthScopes] A list of OAuth 2.0 scopes requested as part of Microsoft Account authentication.
-  const GetLinuxWebAppAuthSettingGoogle({
-    required this.clientId,
-    required this.clientSecret,
-    required this.clientSecretSettingName,
-    required this.oauthScopes,
-  });
-
+  required final pulumi.Input<List<String>> oauthScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -33,12 +24,21 @@ class GetLinuxWebAppAuthSettingGoogle {
     };
   }
 
-  factory GetLinuxWebAppAuthSettingGoogle.fromMap(Map<String, dynamic> map) {
-    return GetLinuxWebAppAuthSettingGoogle(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      clientSecretSettingName: pulumi.Input.fromValue(map['clientSecretSettingName'] as String),
-      oauthScopes: pulumi.Input.fromValue((map['oauthScopes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      clientSecretSettingName: pulumi.decodeInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      oauthScopes: pulumi.decodeInput(
+        map['oauthScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PrivateLinkServiceConnectionStateProperty {
+class const PrivateLinkServiceConnectionStateProperty({
   /// The private link service connection description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The private link service connection status.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [PrivateLinkServiceConnectionStateProperty].
-  /// [description] The private link service connection description.
-  /// [status] The private link service connection status.
-  const PrivateLinkServiceConnectionStateProperty({
-    required this.description,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': description,
-      'status': status,
-    };
+    return <String, dynamic>{'description': description, 'status': status};
   }
 
-  factory PrivateLinkServiceConnectionStateProperty.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionStateProperty(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

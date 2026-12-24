@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inbound_oidc_sso_profile_args.dart';
 import 'inbound_oidc_sso_profile_idp_config.dart';
 import 'inbound_oidc_sso_profile_rp_config.dart';
@@ -221,6 +222,7 @@ import 'inbound_oidc_sso_profile_state.dart';
 class InboundOidcSsoProfile extends pulumi.CustomResource {
   /// The customer. For example: `customers/C0123abc`. If omitted, the customer of the caller is used.
   late final pulumi.Output<String> customer;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -228,15 +230,20 @@ class InboundOidcSsoProfile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable name of the OIDC SSO profile.
   late final pulumi.Output<String?> displayName;
+
   /// OIDC identity provider configuration.
   /// Structure is documented below.
   late final pulumi.Output<InboundOidcSsoProfileIdpConfig> idpConfig;
+
   /// The server-assigned ID of the OIDC SSO profile (the last segment of `name`).
   late final pulumi.Output<String> inboundOidcSsoProfileId;
+
   /// Resource name of the OIDC SSO profile, in the format `inboundOidcSsoProfiles/{inbound_oidc_sso_profile_id}`.
   late final pulumi.Output<String> name;
+
   /// OIDC relying party (RP) configuration for this OIDC SSO profile. These are the RP details
   /// provided by Google that should be configured on the corresponding identity provider.
   /// Structure is documented below.
@@ -251,18 +258,30 @@ class InboundOidcSsoProfile extends pulumi.CustomResource {
     InboundOidcSsoProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/inboundOidcSsoProfile:InboundOidcSsoProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:cloudidentity/inboundOidcSsoProfile:InboundOidcSsoProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    idpConfig = registerOutput<InboundOidcSsoProfileIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundOidcSsoProfileIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundOidcSsoProfileIdpConfig>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundOidcSsoProfileIdpConfig.fromMap,
+      ),
+    );
     inboundOidcSsoProfileId = registerOutput<String>('inboundOidcSsoProfileId');
     this.name = registerOutput<String>('name');
-    rpConfig = registerOutput<InboundOidcSsoProfileRpConfig>('rpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundOidcSsoProfileRpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rpConfig = registerOutput<InboundOidcSsoProfileRpConfig>(
+      'rpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundOidcSsoProfileRpConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [InboundOidcSsoProfile] resource's state with the given [name] and [id].
@@ -284,18 +303,30 @@ class InboundOidcSsoProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/inboundOidcSsoProfile:InboundOidcSsoProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:cloudidentity/inboundOidcSsoProfile:InboundOidcSsoProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    idpConfig = registerOutput<InboundOidcSsoProfileIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundOidcSsoProfileIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundOidcSsoProfileIdpConfig>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundOidcSsoProfileIdpConfig.fromMap,
+      ),
+    );
     inboundOidcSsoProfileId = registerOutput<String>('inboundOidcSsoProfileId');
     this.name = registerOutput<String>('name');
-    rpConfig = registerOutput<InboundOidcSsoProfileRpConfig>('rpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundOidcSsoProfileRpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rpConfig = registerOutput<InboundOidcSsoProfileRpConfig>(
+      'rpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundOidcSsoProfileRpConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [InboundOidcSsoProfile] resource.
@@ -310,9 +341,21 @@ class InboundOidcSsoProfile extends pulumi.CustomResource {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    idpConfig = registerOutput<InboundOidcSsoProfileIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundOidcSsoProfileIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundOidcSsoProfileIdpConfig>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundOidcSsoProfileIdpConfig.fromMap,
+      ),
+    );
     inboundOidcSsoProfileId = registerOutput<String>('inboundOidcSsoProfileId');
-    this.name = registerOutput<String>('name');
-    rpConfig = registerOutput<InboundOidcSsoProfileRpConfig>('rpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundOidcSsoProfileRpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    rpConfig = registerOutput<InboundOidcSsoProfileRpConfig>(
+      'rpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundOidcSsoProfileRpConfig.fromMap,
+      ),
+    );
   }
 }

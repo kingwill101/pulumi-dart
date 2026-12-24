@@ -2,38 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineSinkUsedBy {
+class const PipelineSinkUsedBy({
   /// Indicates the API URL of the pipeline.
-  final pulumi.Input<String?>? href;
+  final pulumi.Input<String?>? href,
+
   /// Indicates the unique identifier of the pipeline.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Indicates the type of resource using this sink.
   /// Available values: "pipeline".
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [PipelineSinkUsedBy].
-  /// [href] Indicates the API URL of the pipeline.
-  /// [id] Indicates the unique identifier of the pipeline.
-  /// [type] Indicates the type of resource using this sink.
-  const PipelineSinkUsedBy({
-    this.href,
-    this.id,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'href': ?href,
-      'id': ?id,
-      'type': ?type,
-    };
+    return <String, dynamic>{'href': ?href, 'id': ?id, 'type': ?type};
   }
 
-  factory PipelineSinkUsedBy.fromMap(Map<String, dynamic> map) {
-    return PipelineSinkUsedBy(
-      href: (() { final guardedValue = map['href']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      href: pulumi.decodeOptionalInput(map['href'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

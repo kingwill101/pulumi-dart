@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_sources_config_args.dart';
 import 'event_sources_config_event_source.dart';
 import 'event_sources_config_state.dart';
@@ -172,6 +173,7 @@ import 'event_sources_config_state.dart';
 class EventSourcesConfig extends pulumi.CustomResource {
   /// Configuration information about the integration of DevOps Guru as the Consumer via EventBridge with another AWS Service. See `eventSources` below.
   late final pulumi.Output<List<EventSourcesConfigEventSource>> eventSources;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -184,12 +186,21 @@ class EventSourcesConfig extends pulumi.CustomResource {
     EventSourcesConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devopsguru/eventSourcesConfig:EventSourcesConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    eventSources = registerOutput<List<EventSourcesConfigEventSource>>('eventSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventSourcesConfigEventSource>(guardedValue, (value) => EventSourcesConfigEventSource.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:devopsguru/eventSourcesConfig:EventSourcesConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    eventSources = registerOutput<List<EventSourcesConfigEventSource>>(
+      'eventSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EventSourcesConfigEventSource.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -212,12 +223,21 @@ class EventSourcesConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devopsguru/eventSourcesConfig:EventSourcesConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    eventSources = registerOutput<List<EventSourcesConfigEventSource>>('eventSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventSourcesConfigEventSource>(guardedValue, (value) => EventSourcesConfigEventSource.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:devopsguru/eventSourcesConfig:EventSourcesConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    eventSources = registerOutput<List<EventSourcesConfigEventSource>>(
+      'eventSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EventSourcesConfigEventSource.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -230,7 +250,16 @@ class EventSourcesConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    eventSources = registerOutput<List<EventSourcesConfigEventSource>>('eventSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventSourcesConfigEventSource>(guardedValue, (value) => EventSourcesConfigEventSource.fromMap((value as Map).cast<String, dynamic>())); });
+    eventSources = registerOutput<List<EventSourcesConfigEventSource>>(
+      'eventSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EventSourcesConfigEventSource.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 }

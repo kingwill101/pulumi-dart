@@ -2,52 +2,39 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifications {
+class const SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifications({
   /// Notification mode for entitlement assigned.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? entitlementAssigned;
+  final pulumi.Input<String?>? entitlementAssigned,
+
   /// Notification mode for grant activated.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantActivated;
+  final pulumi.Input<String?>? grantActivated,
+
   /// Notification mode for grant activation failed.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantActivationFailed;
+  final pulumi.Input<String?>? grantActivationFailed,
+
   /// Notification mode for grant denied.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantDenied;
+  final pulumi.Input<String?>? grantDenied,
+
   /// Notification mode for grant ended.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantEnded;
+  final pulumi.Input<String?>? grantEnded,
+
   /// Notification mode for grant expired.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantExpired;
+  final pulumi.Input<String?>? grantExpired,
+
   /// Notification mode for grant externally modified.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantExternallyModified;
+  final pulumi.Input<String?>? grantExternallyModified,
+
   /// Notification mode for grant revoked.
   /// Possible values are: `NOTIFICATION_MODE_UNSPECIFIED`, `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? grantRevoked;
-
-  /// Creates a new [SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifications].
-  /// [entitlementAssigned] Notification mode for entitlement assigned.
-  /// [grantActivated] Notification mode for grant activated.
-  /// [grantActivationFailed] Notification mode for grant activation failed.
-  /// [grantDenied] Notification mode for grant denied.
-  /// [grantEnded] Notification mode for grant ended.
-  /// [grantExpired] Notification mode for grant expired.
-  /// [grantExternallyModified] Notification mode for grant externally modified.
-  /// [grantRevoked] Notification mode for grant revoked.
-  const SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifications({
-    this.entitlementAssigned,
-    this.grantActivated,
-    this.grantActivationFailed,
-    this.grantDenied,
-    this.grantEnded,
-    this.grantExpired,
-    this.grantExternallyModified,
-    this.grantRevoked,
-  });
-
+  final pulumi.Input<String?>? grantRevoked,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entitlementAssigned': ?entitlementAssigned,
@@ -61,16 +48,40 @@ class SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifi
     };
   }
 
-  factory SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifications.fromMap(Map<String, dynamic> map) {
-    return SettingsEmailNotificationSettingsCustomNotificationBehaviorRequesterNotifications(
-      entitlementAssigned: (() { final guardedValue = map['entitlementAssigned']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantActivated: (() { final guardedValue = map['grantActivated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantActivationFailed: (() { final guardedValue = map['grantActivationFailed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantDenied: (() { final guardedValue = map['grantDenied']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantEnded: (() { final guardedValue = map['grantEnded']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantExpired: (() { final guardedValue = map['grantExpired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantExternallyModified: (() { final guardedValue = map['grantExternallyModified']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grantRevoked: (() { final guardedValue = map['grantRevoked']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entitlementAssigned: pulumi.decodeOptionalInput(
+        map['entitlementAssigned'],
+        pulumi.decodeString,
+      ),
+      grantActivated: pulumi.decodeOptionalInput(
+        map['grantActivated'],
+        pulumi.decodeString,
+      ),
+      grantActivationFailed: pulumi.decodeOptionalInput(
+        map['grantActivationFailed'],
+        pulumi.decodeString,
+      ),
+      grantDenied: pulumi.decodeOptionalInput(
+        map['grantDenied'],
+        pulumi.decodeString,
+      ),
+      grantEnded: pulumi.decodeOptionalInput(
+        map['grantEnded'],
+        pulumi.decodeString,
+      ),
+      grantExpired: pulumi.decodeOptionalInput(
+        map['grantExpired'],
+        pulumi.decodeString,
+      ),
+      grantExternallyModified: pulumi.decodeOptionalInput(
+        map['grantExternallyModified'],
+        pulumi.decodeString,
+      ),
+      grantRevoked: pulumi.decodeOptionalInput(
+        map['grantRevoked'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

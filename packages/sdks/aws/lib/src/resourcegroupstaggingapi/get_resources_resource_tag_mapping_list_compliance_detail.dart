@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetResourcesResourceTagMappingListComplianceDetail {
+class const GetResourcesResourceTagMappingListComplianceDetail({
   /// Whether the resource is compliant.
   /// * `keysWithNoncompliantValues ` - Set of tag keys with non-compliant tag values.
   /// * `nonCompliantKeys ` - Set of non-compliant tag keys.
-  final pulumi.Input<bool> complianceStatus;
-  final pulumi.Input<List<String>> keysWithNoncompliantValues;
-  final pulumi.Input<List<String>> nonCompliantKeys;
-
-  /// Creates a new [GetResourcesResourceTagMappingListComplianceDetail].
-  /// [complianceStatus] Whether the resource is compliant.
-  /// [keysWithNoncompliantValues] Required.
-  /// [nonCompliantKeys] Required.
-  const GetResourcesResourceTagMappingListComplianceDetail({
-    required this.complianceStatus,
-    required this.keysWithNoncompliantValues,
-    required this.nonCompliantKeys,
-  });
-
+  required final pulumi.Input<bool> complianceStatus,
+  required final pulumi.Input<List<String>> keysWithNoncompliantValues,
+  required final pulumi.Input<List<String>> nonCompliantKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'complianceStatus': complianceStatus,
@@ -28,11 +18,20 @@ class GetResourcesResourceTagMappingListComplianceDetail {
     };
   }
 
-  factory GetResourcesResourceTagMappingListComplianceDetail.fromMap(Map<String, dynamic> map) {
-    return GetResourcesResourceTagMappingListComplianceDetail(
-      complianceStatus: pulumi.Input.fromValue(map['complianceStatus'] as bool),
-      keysWithNoncompliantValues: pulumi.Input.fromValue((map['keysWithNoncompliantValues'] as List).cast<String>()),
-      nonCompliantKeys: pulumi.Input.fromValue((map['nonCompliantKeys'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      complianceStatus: pulumi.decodeInput(
+        map['complianceStatus'],
+        pulumi.decodeBool,
+      ),
+      keysWithNoncompliantValues: pulumi.decodeInput(
+        map['keysWithNoncompliantValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      nonCompliantKeys: pulumi.decodeInput(
+        map['nonCompliantKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

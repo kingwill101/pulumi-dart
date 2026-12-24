@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_connection_args.dart';
 import 'get_app_connection_beyondcorp_v1alpha_args.dart';
 import 'get_app_connection_beyondcorp_v1alpha_result.dart';
@@ -86,11 +87,13 @@ pulumi.Output<GetAppConnectionResult> getAppConnectionOutput(
   GetAppConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getAppConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getAppConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -113,11 +116,13 @@ pulumi.Output<GetAppConnectionIamPolicyResult> getAppConnectionIamPolicyOutput(
   GetAppConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getAppConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getAppConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectionIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single AppConnector.
@@ -140,11 +145,13 @@ pulumi.Output<GetAppConnectorResult> getAppConnectorOutput(
   GetAppConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getAppConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getAppConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectorResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -167,11 +174,13 @@ pulumi.Output<GetAppConnectorIamPolicyResult> getAppConnectorIamPolicyOutput(
   GetAppConnectorIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getAppConnectorIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectorIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getAppConnectorIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectorIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single AppGateway.
@@ -194,11 +203,13 @@ pulumi.Output<GetAppGatewayResult> getAppGatewayOutput(
   GetAppGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getAppGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getAppGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppGatewayResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -221,17 +232,20 @@ pulumi.Output<GetAppGatewayIamPolicyResult> getAppGatewayIamPolicyOutput(
   GetAppGatewayIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getAppGatewayIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppGatewayIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getAppGatewayIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppGatewayIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1_get_client_connector_service_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetClientConnectorServiceIamPolicyResult> getClientConnectorServiceIamPolicy(
+Future<GetClientConnectorServiceIamPolicyResult>
+getClientConnectorServiceIamPolicy(
   GetClientConnectorServiceIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -244,15 +258,18 @@ Future<GetClientConnectorServiceIamPolicyResult> getClientConnectorServiceIamPol
   return GetClientConnectorServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetClientConnectorServiceIamPolicyResult> getClientConnectorServiceIamPolicyOutput(
+pulumi.Output<GetClientConnectorServiceIamPolicyResult>
+getClientConnectorServiceIamPolicyOutput(
   GetClientConnectorServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getClientConnectorServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientConnectorServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getClientConnectorServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientConnectorServiceIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -275,17 +292,20 @@ pulumi.Output<GetClientGatewayIamPolicyResult> getClientGatewayIamPolicyOutput(
   GetClientGatewayIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getClientGatewayIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientGatewayIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getClientGatewayIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientGatewayIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1_get_organization_partner_tenant_browser_dlp_rule_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult> getOrganizationPartnerTenantBrowserDlpRuleIamPolicy(
+Future<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult>
+getOrganizationPartnerTenantBrowserDlpRuleIamPolicy(
   GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -295,24 +315,30 @@ Future<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult> getOrganizatio
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult.fromMap(result);
+  return GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult> getOrganizationPartnerTenantBrowserDlpRuleIamPolicyOutput(
+pulumi.Output<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult>
+getOrganizationPartnerTenantBrowserDlpRuleIamPolicyOutput(
   GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getOrganizationPartnerTenantBrowserDlpRuleIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getOrganizationPartnerTenantBrowserDlpRuleIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1_get_organization_partner_tenant_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationPartnerTenantIamPolicyResult> getOrganizationPartnerTenantIamPolicy(
+Future<GetOrganizationPartnerTenantIamPolicyResult>
+getOrganizationPartnerTenantIamPolicy(
   GetOrganizationPartnerTenantIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -325,21 +351,25 @@ Future<GetOrganizationPartnerTenantIamPolicyResult> getOrganizationPartnerTenant
   return GetOrganizationPartnerTenantIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationPartnerTenantIamPolicyResult> getOrganizationPartnerTenantIamPolicyOutput(
+pulumi.Output<GetOrganizationPartnerTenantIamPolicyResult>
+getOrganizationPartnerTenantIamPolicyOutput(
   GetOrganizationPartnerTenantIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getOrganizationPartnerTenantIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPartnerTenantIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getOrganizationPartnerTenantIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationPartnerTenantIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1_get_organization_partner_tenant_proxy_config_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationPartnerTenantProxyConfigIamPolicyResult> getOrganizationPartnerTenantProxyConfigIamPolicy(
+Future<GetOrganizationPartnerTenantProxyConfigIamPolicyResult>
+getOrganizationPartnerTenantProxyConfigIamPolicy(
   GetOrganizationPartnerTenantProxyConfigIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -352,21 +382,25 @@ Future<GetOrganizationPartnerTenantProxyConfigIamPolicyResult> getOrganizationPa
   return GetOrganizationPartnerTenantProxyConfigIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationPartnerTenantProxyConfigIamPolicyResult> getOrganizationPartnerTenantProxyConfigIamPolicyOutput(
+pulumi.Output<GetOrganizationPartnerTenantProxyConfigIamPolicyResult>
+getOrganizationPartnerTenantProxyConfigIamPolicyOutput(
   GetOrganizationPartnerTenantProxyConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1:getOrganizationPartnerTenantProxyConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPartnerTenantProxyConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1:getOrganizationPartnerTenantProxyConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationPartnerTenantProxyConfigIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single AppConnection.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_app_connection_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAppConnectionBeyondcorpV1alphaResult> getAppConnectionBeyondcorpV1alpha(
+Future<GetAppConnectionBeyondcorpV1alphaResult>
+getAppConnectionBeyondcorpV1alpha(
   GetAppConnectionBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -379,21 +413,25 @@ Future<GetAppConnectionBeyondcorpV1alphaResult> getAppConnectionBeyondcorpV1alph
   return GetAppConnectionBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetAppConnectionBeyondcorpV1alphaResult> getAppConnectionBeyondcorpV1alphaOutput(
+pulumi.Output<GetAppConnectionBeyondcorpV1alphaResult>
+getAppConnectionBeyondcorpV1alphaOutput(
   GetAppConnectionBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getAppConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectionBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getAppConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectionBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_app_connection_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAppConnectionIamPolicyBeyondcorpV1alphaResult> getAppConnectionIamPolicyBeyondcorpV1alpha(
+Future<GetAppConnectionIamPolicyBeyondcorpV1alphaResult>
+getAppConnectionIamPolicyBeyondcorpV1alpha(
   GetAppConnectionIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -406,15 +444,18 @@ Future<GetAppConnectionIamPolicyBeyondcorpV1alphaResult> getAppConnectionIamPoli
   return GetAppConnectionIamPolicyBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetAppConnectionIamPolicyBeyondcorpV1alphaResult> getAppConnectionIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<GetAppConnectionIamPolicyBeyondcorpV1alphaResult>
+getAppConnectionIamPolicyBeyondcorpV1alphaOutput(
   GetAppConnectionIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getAppConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectionIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getAppConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectionIamPolicyBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets details of a single AppConnector.
@@ -433,21 +474,25 @@ Future<GetAppConnectorBeyondcorpV1alphaResult> getAppConnectorBeyondcorpV1alpha(
   return GetAppConnectorBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetAppConnectorBeyondcorpV1alphaResult> getAppConnectorBeyondcorpV1alphaOutput(
+pulumi.Output<GetAppConnectorBeyondcorpV1alphaResult>
+getAppConnectorBeyondcorpV1alphaOutput(
   GetAppConnectorBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getAppConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectorBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getAppConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectorBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_app_connector_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAppConnectorIamPolicyBeyondcorpV1alphaResult> getAppConnectorIamPolicyBeyondcorpV1alpha(
+Future<GetAppConnectorIamPolicyBeyondcorpV1alphaResult>
+getAppConnectorIamPolicyBeyondcorpV1alpha(
   GetAppConnectorIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -460,15 +505,18 @@ Future<GetAppConnectorIamPolicyBeyondcorpV1alphaResult> getAppConnectorIamPolicy
   return GetAppConnectorIamPolicyBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetAppConnectorIamPolicyBeyondcorpV1alphaResult> getAppConnectorIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<GetAppConnectorIamPolicyBeyondcorpV1alphaResult>
+getAppConnectorIamPolicyBeyondcorpV1alphaOutput(
   GetAppConnectorIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getAppConnectorIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppConnectorIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getAppConnectorIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppConnectorIamPolicyBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets details of a single AppGateway.
@@ -487,21 +535,25 @@ Future<GetAppGatewayBeyondcorpV1alphaResult> getAppGatewayBeyondcorpV1alpha(
   return GetAppGatewayBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetAppGatewayBeyondcorpV1alphaResult> getAppGatewayBeyondcorpV1alphaOutput(
+pulumi.Output<GetAppGatewayBeyondcorpV1alphaResult>
+getAppGatewayBeyondcorpV1alphaOutput(
   GetAppGatewayBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getAppGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppGatewayBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getAppGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppGatewayBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_app_gateway_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAppGatewayIamPolicyBeyondcorpV1alphaResult> getAppGatewayIamPolicyBeyondcorpV1alpha(
+Future<GetAppGatewayIamPolicyBeyondcorpV1alphaResult>
+getAppGatewayIamPolicyBeyondcorpV1alpha(
   GetAppGatewayIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -514,15 +566,18 @@ Future<GetAppGatewayIamPolicyBeyondcorpV1alphaResult> getAppGatewayIamPolicyBeyo
   return GetAppGatewayIamPolicyBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetAppGatewayIamPolicyBeyondcorpV1alphaResult> getAppGatewayIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<GetAppGatewayIamPolicyBeyondcorpV1alphaResult>
+getAppGatewayIamPolicyBeyondcorpV1alphaOutput(
   GetAppGatewayIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getAppGatewayIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppGatewayIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getAppGatewayIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppGatewayIamPolicyBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -541,15 +596,18 @@ Future<GetApplicationDomainIamPolicyResult> getApplicationDomainIamPolicy(
   return GetApplicationDomainIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationDomainIamPolicyResult> getApplicationDomainIamPolicyOutput(
+pulumi.Output<GetApplicationDomainIamPolicyResult>
+getApplicationDomainIamPolicyOutput(
   GetApplicationDomainIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getApplicationDomainIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationDomainIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getApplicationDomainIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationDomainIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -572,11 +630,13 @@ pulumi.Output<GetApplicationIamPolicyResult> getApplicationIamPolicyOutput(
   GetApplicationIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getApplicationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getApplicationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single BrowserDlpRule.
@@ -599,17 +659,20 @@ pulumi.Output<GetBrowserDlpRuleResult> getBrowserDlpRuleOutput(
   GetBrowserDlpRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getBrowserDlpRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrowserDlpRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getBrowserDlpRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrowserDlpRuleResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_client_connector_service_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult> getClientConnectorServiceIamPolicyBeyondcorpV1alpha(
+Future<GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult>
+getClientConnectorServiceIamPolicyBeyondcorpV1alpha(
   GetClientConnectorServiceIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -619,24 +682,30 @@ Future<GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult> getClientConne
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult.fromMap(result);
+  return GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult> getClientConnectorServiceIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult>
+getClientConnectorServiceIamPolicyBeyondcorpV1alphaOutput(
   GetClientConnectorServiceIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getClientConnectorServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getClientConnectorServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientConnectorServiceIamPolicyBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_client_gateway_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetClientGatewayIamPolicyBeyondcorpV1alphaResult> getClientGatewayIamPolicyBeyondcorpV1alpha(
+Future<GetClientGatewayIamPolicyBeyondcorpV1alphaResult>
+getClientGatewayIamPolicyBeyondcorpV1alpha(
   GetClientGatewayIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -649,15 +718,18 @@ Future<GetClientGatewayIamPolicyBeyondcorpV1alphaResult> getClientGatewayIamPoli
   return GetClientGatewayIamPolicyBeyondcorpV1alphaResult.fromMap(result);
 }
 
-pulumi.Output<GetClientGatewayIamPolicyBeyondcorpV1alphaResult> getClientGatewayIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<GetClientGatewayIamPolicyBeyondcorpV1alphaResult>
+getClientGatewayIamPolicyBeyondcorpV1alphaOutput(
   GetClientGatewayIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getClientGatewayIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientGatewayIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getClientGatewayIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientGatewayIamPolicyBeyondcorpV1alphaResult.fromMap);
 }
 
 /// Gets details of a single Connection.
@@ -680,11 +752,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -707,11 +781,13 @@ pulumi.Output<GetConnectionIamPolicyResult> getConnectionIamPolicyOutput(
   GetConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single Connector.
@@ -734,11 +810,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -761,11 +839,13 @@ pulumi.Output<GetConnectorIamPolicyResult> getConnectorIamPolicyOutput(
   GetConnectorIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getConnectorIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getConnectorIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -788,18 +868,24 @@ pulumi.Output<GetNetConnectionIamPolicyResult> getNetConnectionIamPolicyOutput(
   GetNetConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getNetConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getNetConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetConnectionIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_organization_partner_tenant_browser_dlp_rule_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult> getOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alpha(
-  GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs args, {
+Future<
+  GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult
+>
+getOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alpha(
+  GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs
+  args, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -808,24 +894,36 @@ Future<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResul
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult.fromMap(result);
+  return GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult> getOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaOutput(
-  GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs args, {
+pulumi.Output<
+  GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult
+>
+getOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaOutput(
+  GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs
+  args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getOrganizationPartnerTenantBrowserDlpRuleIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getOrganizationPartnerTenantBrowserDlpRuleIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaResult
+            .fromMap,
+      );
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_organization_partner_tenant_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult> getOrganizationPartnerTenantIamPolicyBeyondcorpV1alpha(
+Future<GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult>
+getOrganizationPartnerTenantIamPolicyBeyondcorpV1alpha(
   GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -835,24 +933,32 @@ Future<GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult> getOrganiza
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult.fromMap(result);
+  return GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult> getOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult>
+getOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaOutput(
   GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getOrganizationPartnerTenantIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getOrganizationPartnerTenantIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetOrganizationPartnerTenantIamPolicyBeyondcorpV1alphaResult.fromMap,
+      );
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_v1alpha_get_organization_partner_tenant_proxy_config_iam_policy_beyondcorp_v1alpha_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult> getOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alpha(
+Future<GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult>
+getOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alpha(
   GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -862,18 +968,28 @@ Future<GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult> 
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult.fromMap(result);
+  return GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult> getOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaOutput(
+pulumi.Output<
+  GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult
+>
+getOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaOutput(
   GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getOrganizationPartnerTenantProxyConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getOrganizationPartnerTenantProxyConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetOrganizationPartnerTenantProxyConfigIamPolicyBeyondcorpV1alphaResult
+            .fromMap,
+      );
 }
 
 /// Gets details of a single PartnerTenant.
@@ -896,11 +1012,13 @@ pulumi.Output<GetPartnerTenantResult> getPartnerTenantOutput(
   GetPartnerTenantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getPartnerTenant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerTenantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getPartnerTenant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerTenantResult.fromMap);
 }
 
 /// Gets details of a single ProxyConfig.
@@ -923,11 +1041,13 @@ pulumi.Output<GetProxyConfigResult> getProxyConfigOutput(
   GetProxyConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getProxyConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProxyConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getProxyConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProxyConfigResult.fromMap);
 }
 
 /// Gets details of a single Subscription.
@@ -950,9 +1070,11 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:beyondcorp/v1alpha:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:beyondcorp/v1alpha:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Filtering criteria to select VMs based on inventory details.
-class OSPolicyInventoryFilter {
+class const OSPolicyInventoryFilter({
   /// The OS short name
-  final pulumi.Input<String> osShortName;
+  required final pulumi.Input<String> osShortName,
+
   /// The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions.
-  final pulumi.Input<String?>? osVersion;
-
-  /// Creates a new [OSPolicyInventoryFilter].
-  /// [osShortName] The OS short name
-  /// [osVersion] The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions.
-  const OSPolicyInventoryFilter({
-    required this.osShortName,
-    this.osVersion,
-  });
-
+  final pulumi.Input<String?>? osVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'osShortName': osShortName,
@@ -24,10 +17,13 @@ class OSPolicyInventoryFilter {
     };
   }
 
-  factory OSPolicyInventoryFilter.fromMap(Map<String, dynamic> map) {
-    return OSPolicyInventoryFilter(
-      osShortName: pulumi.Input.fromValue(map['osShortName'] as String),
-      osVersion: (() { final guardedValue = map['osVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osShortName: pulumi.decodeInput(map['osShortName'], pulumi.decodeString),
+      osVersion: pulumi.decodeOptionalInput(
+        map['osVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

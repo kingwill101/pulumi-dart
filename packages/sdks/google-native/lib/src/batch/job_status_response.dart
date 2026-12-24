@@ -1,46 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'status_event_response.dart';
 
 /// Job status.
-class JobStatusResponse {
+class const JobStatusResponse({
   /// The duration of time that the Job spent in status RUNNING.
-  final pulumi.Input<String> runDuration;
+  required final pulumi.Input<String> runDuration,
+
   /// Job state
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Job status events
-  final pulumi.Input<List<StatusEventResponse>> statusEvents;
+  required final pulumi.Input<List<StatusEventResponse>> statusEvents,
+
   /// Aggregated task status for each TaskGroup in the Job. The map key is TaskGroup ID.
-  final pulumi.Input<Map<String, String>> taskGroups;
-
-  /// Creates a new [JobStatusResponse].
-  /// [runDuration] The duration of time that the Job spent in status RUNNING.
-  /// [state] Job state
-  /// [statusEvents] Job status events
-  /// [taskGroups] Aggregated task status for each TaskGroup in the Job. The map key is TaskGroup ID.
-  const JobStatusResponse({
-    required this.runDuration,
-    required this.state,
-    required this.statusEvents,
-    required this.taskGroups,
-  });
-
+  required final pulumi.Input<Map<String, String>> taskGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'runDuration': runDuration,
       'state': state,
-      'statusEvents': pulumi.Input.mapInputValue<List<StatusEventResponse>, List<Map<String, dynamic>>>(statusEvents, (value) => pulumi.Input.encodeList<StatusEventResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'statusEvents':
+          pulumi.Input.mapInputValue<
+            List<StatusEventResponse>,
+            List<Map<String, dynamic>>
+          >(
+            statusEvents,
+            (value) =>
+                pulumi.Input.encodeList<
+                  StatusEventResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'taskGroups': taskGroups,
     };
   }
 
-  factory JobStatusResponse.fromMap(Map<String, dynamic> map) {
-    return JobStatusResponse(
-      runDuration: pulumi.Input.fromValue(map['runDuration'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      statusEvents: pulumi.Input.fromValue(pulumi.Input.decodeList<StatusEventResponse>(map['statusEvents']!, (value) => StatusEventResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      taskGroups: pulumi.Input.fromValue((map['taskGroups'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      runDuration: pulumi.decodeInput(map['runDuration'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      statusEvents: pulumi.decodeInput(
+        map['statusEvents'],
+        (value) => pulumi.decodeObjectList(value, StatusEventResponse.fromMap),
+      ),
+      taskGroups: pulumi.decodeInput(
+        map['taskGroups'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

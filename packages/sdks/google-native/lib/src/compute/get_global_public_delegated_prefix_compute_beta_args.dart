@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalPublicDelegatedPrefix.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_global_public_delegated_prefix_compute_beta_args_doc}
-class GetGlobalPublicDelegatedPrefixComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> publicDelegatedPrefix;
-
-  /// Creates a new [GetGlobalPublicDelegatedPrefixComputeBetaArgs].
-  /// [project] Optional.
-  /// [publicDelegatedPrefix] Required.
-  const GetGlobalPublicDelegatedPrefixComputeBetaArgs({
-    this.project,
-    required this.publicDelegatedPrefix,
-  });
-
+class const GetGlobalPublicDelegatedPrefixComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> publicDelegatedPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetGlobalPublicDelegatedPrefixComputeBetaArgs {
     };
   }
 
-  factory GetGlobalPublicDelegatedPrefixComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetGlobalPublicDelegatedPrefixComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicDelegatedPrefix: pulumi.Input.fromValue(map['publicDelegatedPrefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      publicDelegatedPrefix: pulumi.decodeInput(
+        map['publicDelegatedPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

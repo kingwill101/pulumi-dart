@@ -1,40 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_target_information_response.dart';
 
 /// Option B configuration to be used for Management VPN.
-class FabricOptionBPropertiesResponse {
+class const FabricOptionBPropertiesResponse({
   /// Route Targets to be applied for outgoing routes from CE. This is for backward compatibility.
-  final pulumi.Input<List<String>?>? exportRouteTargets;
+  final pulumi.Input<List<String>?>? exportRouteTargets,
+
   /// Route Targets to be applied for incoming routes into CE. This is for backward compatibility.
-  final pulumi.Input<List<String>?>? importRouteTargets;
+  final pulumi.Input<List<String>?>? importRouteTargets,
+
   /// Route Targets to be applied.
-  final pulumi.Input<RouteTargetInformationResponse?>? routeTargets;
-
-  /// Creates a new [FabricOptionBPropertiesResponse].
-  /// [exportRouteTargets] Route Targets to be applied for outgoing routes from CE. This is for backward compatibility.
-  /// [importRouteTargets] Route Targets to be applied for incoming routes into CE. This is for backward compatibility.
-  /// [routeTargets] Route Targets to be applied.
-  const FabricOptionBPropertiesResponse({
-    this.exportRouteTargets,
-    this.importRouteTargets,
-    this.routeTargets,
-  });
-
+  final pulumi.Input<RouteTargetInformationResponse?>? routeTargets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exportRouteTargets': ?exportRouteTargets,
       'importRouteTargets': ?importRouteTargets,
-      'routeTargets': ?pulumi.Input.mapOptionalInputValue<RouteTargetInformationResponse, Map<String, dynamic>>(routeTargets, (value) => value.toMap()),
+      'routeTargets':
+          ?pulumi.Input.mapOptionalInputValue<
+            RouteTargetInformationResponse,
+            Map<String, dynamic>
+          >(routeTargets, (value) => value.toMap()),
     };
   }
 
-  factory FabricOptionBPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return FabricOptionBPropertiesResponse(
-      exportRouteTargets: (() { final guardedValue = map['exportRouteTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      importRouteTargets: (() { final guardedValue = map['importRouteTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      routeTargets: (() { final guardedValue = map['routeTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RouteTargetInformationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exportRouteTargets: pulumi.decodeOptionalInput(
+        map['exportRouteTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      importRouteTargets: pulumi.decodeOptionalInput(
+        map['importRouteTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      routeTargets: pulumi.decodeOptionalObjectInput(
+        map['routeTargets'],
+        RouteTargetInformationResponse.fromMap,
+      ),
     );
   }
 }

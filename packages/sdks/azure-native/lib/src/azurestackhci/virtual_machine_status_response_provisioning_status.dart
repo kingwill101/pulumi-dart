@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualMachineStatusResponseProvisioningStatus {
+class const VirtualMachineStatusResponseProvisioningStatus({
   /// The ID of the operation performed on the virtual machine
-  final pulumi.Input<String?>? operationId;
+  final pulumi.Input<String?>? operationId,
+
   /// The status of the operation performed on the virtual machine [Succeeded, Failed, InProgress]
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [VirtualMachineStatusResponseProvisioningStatus].
-  /// [operationId] The ID of the operation performed on the virtual machine
-  /// [status] The status of the operation performed on the virtual machine [Succeeded, Failed, InProgress]
-  const VirtualMachineStatusResponseProvisioningStatus({
-    this.operationId,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operationId': ?operationId,
-      'status': ?status,
-    };
+    return <String, dynamic>{'operationId': ?operationId, 'status': ?status};
   }
 
-  factory VirtualMachineStatusResponseProvisioningStatus.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineStatusResponseProvisioningStatus(
-      operationId: (() { final guardedValue = map['operationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationId: pulumi.decodeOptionalInput(
+        map['operationId'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

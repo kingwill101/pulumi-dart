@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Threshold-based evaluation rule for a signal definition
-class ThresholdRule {
+class const ThresholdRule({
   /// Operator how to compare the signal value with the threshold
-  final pulumi.Input<dynamic> operator;
+  required final pulumi.Input<dynamic> operator,
+
   /// Threshold value
-  final pulumi.Input<String> threshold;
-
-  /// Creates a new [ThresholdRule].
-  /// [operator] Operator how to compare the signal value with the threshold
-  /// [threshold] Threshold value
-  const ThresholdRule({
-    required this.operator,
-    required this.threshold,
-  });
-
+  required final pulumi.Input<String> threshold,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operator': operator,
-      'threshold': threshold,
-    };
+    return <String, dynamic>{'operator': operator, 'threshold': threshold};
   }
 
-  factory ThresholdRule.fromMap(Map<String, dynamic> map) {
-    return ThresholdRule(
-      operator: pulumi.Input.fromValue(map['operator']),
-      threshold: pulumi.Input.fromValue(map['threshold'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], (value) => value),
+      threshold: pulumi.decodeInput(map['threshold'], pulumi.decodeString),
     );
   }
 }

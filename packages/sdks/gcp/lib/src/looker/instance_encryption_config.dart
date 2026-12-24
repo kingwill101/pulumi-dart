@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceEncryptionConfig {
+class const InstanceEncryptionConfig({
   /// Name of the customer managed encryption key (CMEK) in KMS.
-  final pulumi.Input<String?>? kmsKeyName;
+  final pulumi.Input<String?>? kmsKeyName,
+
   /// (Output)
   /// Full name and version of the CMEK key currently in use to encrypt Looker data.
-  final pulumi.Input<String?>? kmsKeyNameVersion;
+  final pulumi.Input<String?>? kmsKeyNameVersion,
+
   /// (Output)
   /// Status of the customer managed encryption key (CMEK) in KMS.
-  final pulumi.Input<String?>? kmsKeyState;
-
-  /// Creates a new [InstanceEncryptionConfig].
-  /// [kmsKeyName] Name of the customer managed encryption key (CMEK) in KMS.
-  /// [kmsKeyNameVersion] (Output)
-  /// [kmsKeyState] (Output)
-  const InstanceEncryptionConfig({
-    this.kmsKeyName,
-    this.kmsKeyNameVersion,
-    this.kmsKeyState,
-  });
-
+  final pulumi.Input<String?>? kmsKeyState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyName': ?kmsKeyName,
@@ -30,11 +22,20 @@ class InstanceEncryptionConfig {
     };
   }
 
-  factory InstanceEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return InstanceEncryptionConfig(
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyNameVersion: (() { final guardedValue = map['kmsKeyNameVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyState: (() { final guardedValue = map['kmsKeyState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
+      kmsKeyNameVersion: pulumi.decodeOptionalInput(
+        map['kmsKeyNameVersion'],
+        pulumi.decodeString,
+      ),
+      kmsKeyState: pulumi.decodeOptionalInput(
+        map['kmsKeyState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleTimestreamTimestamp {
+class const TopicRuleTimestreamTimestamp({
   /// The precision of the timestamp value that results from the expression described in value. Valid values: `SECONDS`, `MILLISECONDS`, `MICROSECONDS`, `NANOSECONDS`.
-  final pulumi.Input<String> unit;
+  required final pulumi.Input<String> unit,
+
   /// An expression that returns a long epoch time value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [TopicRuleTimestreamTimestamp].
-  /// [unit] The precision of the timestamp value that results from the expression described in value. Valid values: `SECONDS`, `MILLISECONDS`, `MICROSECONDS`, `NANOSECONDS`.
-  /// [value] An expression that returns a long epoch time value.
-  const TopicRuleTimestreamTimestamp({
-    required this.unit,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'unit': unit,
-      'value': value,
-    };
+    return <String, dynamic>{'unit': unit, 'value': value};
   }
 
-  factory TopicRuleTimestreamTimestamp.fromMap(Map<String, dynamic> map) {
-    return TopicRuleTimestreamTimestamp(
-      unit: pulumi.Input.fromValue(map['unit'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

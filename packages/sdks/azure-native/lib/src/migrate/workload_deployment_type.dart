@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the instance type.
-enum WorkloadDeploymentType implements pulumi.PulumiEnum<String> {
+enum WorkloadDeploymentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIISAKSWorkloadDeployment("IISAKSWorkloadDeployment"),
   valueApacheTomcatAKSWorkloadDeployment("ApacheTomcatAKSWorkloadDeployment");
 
-  const WorkloadDeploymentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkloadDeploymentType fromValue(String value) {
-    for (final item in WorkloadDeploymentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkloadDeploymentType value: $value');
-  }
+  static WorkloadDeploymentType fromValue(String value) => switch (value) {
+    "IISAKSWorkloadDeployment" => .valueIISAKSWorkloadDeployment,
+    "ApacheTomcatAKSWorkloadDeployment" =>
+      .valueApacheTomcatAKSWorkloadDeployment,
+    _ => throw ArgumentError('Unknown WorkloadDeploymentType value: $value'),
+  };
 }

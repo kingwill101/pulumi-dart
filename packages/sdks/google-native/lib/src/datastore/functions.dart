@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_index_args.dart';
 import 'get_index_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<GetIndexResult> getIndexOutput(
   GetIndexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datastore/v1:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datastore/v1:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexResult.fromMap);
 }

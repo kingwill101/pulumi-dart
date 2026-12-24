@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Extended location is an extension of Azure locations. They provide a way to use their Azure ARC enabled Kubernetes clusters as target locations for deploying Azure services instances.
-class ExtendedLocation {
+class const ExtendedLocation({
   /// The name of the extended location.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The type of the extended location.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ExtendedLocation].
-  /// [name] The name of the extended location.
-  /// [type] The type of the extended location.
-  const ExtendedLocation({
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'type': type,
-    };
+    return <String, dynamic>{'name': name, 'type': type};
   }
 
-  factory ExtendedLocation.fromMap(Map<String, dynamic> map) {
-    return ExtendedLocation(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

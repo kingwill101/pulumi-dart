@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPipelineGroup.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_pipeline_group_args_doc}
-class GetPipelineGroupArgs {
+class const GetPipelineGroupArgs({
   /// The name of pipeline group. The name is case insensitive.
-  final pulumi.Input<String> pipelineGroupName;
+  required final pulumi.Input<String> pipelineGroupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPipelineGroupArgs].
-  /// [pipelineGroupName] The name of pipeline group. The name is case insensitive.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPipelineGroupArgs({
-    required this.pipelineGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pipelineGroupName': pipelineGroupName,
@@ -27,10 +20,16 @@ class GetPipelineGroupArgs {
     };
   }
 
-  factory GetPipelineGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetPipelineGroupArgs(
-      pipelineGroupName: pulumi.Input.fromValue(map['pipelineGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pipelineGroupName: pulumi.decodeInput(
+        map['pipelineGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

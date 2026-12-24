@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'size_constraint_set_args.dart';
 import 'size_constraint_set_size_constraint.dart';
 import 'size_constraint_set_state.dart';
@@ -185,12 +186,16 @@ import 'size_constraint_set_state.dart';
 class SizeConstraintSet extends pulumi.CustomResource {
   /// ARN of the WAF Size Constraint Set.
   late final pulumi.Output<String> arn;
+
   /// Name or description of the Size Constraint Set.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
-  late final pulumi.Output<List<SizeConstraintSetSizeConstraint>?> sizeConstraints;
+  late final pulumi.Output<List<SizeConstraintSetSizeConstraint>?>
+  sizeConstraints;
 
   /// Creates a new [SizeConstraintSet].
   /// [name] The Pulumi resource name.
@@ -201,15 +206,24 @@ class SizeConstraintSet extends pulumi.CustomResource {
     SizeConstraintSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/sizeConstraintSet:SizeConstraintSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:wafregional/sizeConstraintSet:SizeConstraintSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    sizeConstraints = registerOutput<List<SizeConstraintSetSizeConstraint>?>('sizeConstraints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SizeConstraintSetSizeConstraint>(guardedValue, (value) => SizeConstraintSetSizeConstraint.fromMap((value as Map).cast<String, dynamic>())); });
+    sizeConstraints = registerOutput<List<SizeConstraintSetSizeConstraint>?>(
+      'sizeConstraints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SizeConstraintSetSizeConstraint.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [SizeConstraintSet] resource's state with the given [name] and [id].
@@ -231,15 +245,24 @@ class SizeConstraintSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/sizeConstraintSet:SizeConstraintSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafregional/sizeConstraintSet:SizeConstraintSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    sizeConstraints = registerOutput<List<SizeConstraintSetSizeConstraint>?>('sizeConstraints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SizeConstraintSetSizeConstraint>(guardedValue, (value) => SizeConstraintSetSizeConstraint.fromMap((value as Map).cast<String, dynamic>())); });
+    sizeConstraints = registerOutput<List<SizeConstraintSetSizeConstraint>?>(
+      'sizeConstraints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SizeConstraintSetSizeConstraint.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SizeConstraintSet] resource.
@@ -252,8 +275,17 @@ class SizeConstraintSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    sizeConstraints = registerOutput<List<SizeConstraintSetSizeConstraint>?>('sizeConstraints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SizeConstraintSetSizeConstraint>(guardedValue, (value) => SizeConstraintSetSizeConstraint.fromMap((value as Map).cast<String, dynamic>())); });
+    sizeConstraints = registerOutput<List<SizeConstraintSetSizeConstraint>?>(
+      'sizeConstraints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SizeConstraintSetSizeConstraint.fromMap,
+        ),
+      ),
+    );
   }
 }

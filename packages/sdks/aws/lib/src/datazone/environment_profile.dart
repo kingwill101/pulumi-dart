@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_profile_args.dart';
 import 'environment_profile_state.dart';
 import 'environment_profile_user_parameter.dart';
@@ -826,28 +827,40 @@ import 'environment_profile_user_parameter.dart';
 class EnvironmentProfile extends pulumi.CustomResource {
   /// ID of the AWS account being used.
   late final pulumi.Output<String> awsAccountId;
+
   /// Desired region for environment profile.
   late final pulumi.Output<String> awsAccountRegion;
+
   /// Creation time of environment profile.
   late final pulumi.Output<String> createdAt;
+
   /// Creator of environment profile.
   late final pulumi.Output<String> createdBy;
+
   /// Description of environment profile.
   late final pulumi.Output<String> description;
+
   /// Domain Identifier for environment profile.
   late final pulumi.Output<String> domainIdentifier;
+
   /// ID of the blueprint which the environment will be created with.
   late final pulumi.Output<String> environmentBlueprintIdentifier;
+
   /// Name of the environment profile.
   late final pulumi.Output<String> name;
+
   /// Project identifier for environment profile.
   late final pulumi.Output<String> projectIdentifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Time of last update to environment profile.
   late final pulumi.Output<String> updatedAt;
+
   /// Array of user parameters of the environment profile with the following attributes:
-  late final pulumi.Output<List<EnvironmentProfileUserParameter>?> userParameters;
+  late final pulumi.Output<List<EnvironmentProfileUserParameter>?>
+  userParameters;
 
   /// Creates a new [EnvironmentProfile].
   /// [name] The Pulumi resource name.
@@ -858,23 +871,34 @@ class EnvironmentProfile extends pulumi.CustomResource {
     EnvironmentProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/environmentProfile:EnvironmentProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datazone/environmentProfile:EnvironmentProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     awsAccountRegion = registerOutput<String>('awsAccountRegion');
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    environmentBlueprintIdentifier = registerOutput<String>('environmentBlueprintIdentifier');
+    environmentBlueprintIdentifier = registerOutput<String>(
+      'environmentBlueprintIdentifier',
+    );
     this.name = registerOutput<String>('name');
     projectIdentifier = registerOutput<String>('projectIdentifier');
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
-    userParameters = registerOutput<List<EnvironmentProfileUserParameter>?>('userParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentProfileUserParameter>(guardedValue, (value) => EnvironmentProfileUserParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    userParameters = registerOutput<List<EnvironmentProfileUserParameter>?>(
+      'userParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentProfileUserParameter.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [EnvironmentProfile] resource's state with the given [name] and [id].
@@ -896,23 +920,34 @@ class EnvironmentProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datazone/environmentProfile:EnvironmentProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datazone/environmentProfile:EnvironmentProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     awsAccountRegion = registerOutput<String>('awsAccountRegion');
     createdAt = registerOutput<String>('createdAt');
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    environmentBlueprintIdentifier = registerOutput<String>('environmentBlueprintIdentifier');
+    environmentBlueprintIdentifier = registerOutput<String>(
+      'environmentBlueprintIdentifier',
+    );
     this.name = registerOutput<String>('name');
     projectIdentifier = registerOutput<String>('projectIdentifier');
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
-    userParameters = registerOutput<List<EnvironmentProfileUserParameter>?>('userParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentProfileUserParameter>(guardedValue, (value) => EnvironmentProfileUserParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    userParameters = registerOutput<List<EnvironmentProfileUserParameter>?>(
+      'userParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentProfileUserParameter.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EnvironmentProfile] resource.
@@ -930,11 +965,22 @@ class EnvironmentProfile extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String>('description');
     domainIdentifier = registerOutput<String>('domainIdentifier');
-    environmentBlueprintIdentifier = registerOutput<String>('environmentBlueprintIdentifier');
-    this.name = registerOutput<String>('name');
+    environmentBlueprintIdentifier = registerOutput<String>(
+      'environmentBlueprintIdentifier',
+    );
+    name = registerOutput<String>('name');
     projectIdentifier = registerOutput<String>('projectIdentifier');
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
-    userParameters = registerOutput<List<EnvironmentProfileUserParameter>?>('userParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentProfileUserParameter>(guardedValue, (value) => EnvironmentProfileUserParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    userParameters = registerOutput<List<EnvironmentProfileUserParameter>?>(
+      'userParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EnvironmentProfileUserParameter.fromMap,
+        ),
+      ),
+    );
   }
 }

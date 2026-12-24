@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_employee_args.dart';
 import 'get_employee_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetEmployeeResult> getEmployeeOutput(
   GetEmployeeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:contoso:getEmployee',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmployeeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:contoso:getEmployee',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmployeeResult.fromMap);
 }

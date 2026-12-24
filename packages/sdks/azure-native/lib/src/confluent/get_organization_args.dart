@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganization.
 /// {@endtemplate}
 /// {@macro pulumi_confluent_get_organization_args_doc}
-class GetOrganizationArgs {
+class const GetOrganizationArgs({
   /// Organization resource name
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOrganizationArgs].
-  /// [organizationName] Organization resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetOrganizationArgs({
-    required this.organizationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationName': organizationName,
@@ -27,10 +20,16 @@ class GetOrganizationArgs {
     };
   }
 
-  factory GetOrganizationArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationArgs(
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainOwnershipIdentifier.
 /// {@endtemplate}
 /// {@macro pulumi_domainregistration_get_domain_ownership_identifier_args_doc}
-class GetDomainOwnershipIdentifierArgs {
+class const GetDomainOwnershipIdentifierArgs({
   /// Name of domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Name of identifier.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Name of the resource group to which the resource belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDomainOwnershipIdentifierArgs].
-  /// [domainName] Name of domain.
-  /// [name] Name of identifier.
-  /// [resourceGroupName] Name of the resource group to which the resource belongs.
-  const GetDomainOwnershipIdentifierArgs({
-    required this.domainName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -32,11 +24,14 @@ class GetDomainOwnershipIdentifierArgs {
     };
   }
 
-  factory GetDomainOwnershipIdentifierArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainOwnershipIdentifierArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

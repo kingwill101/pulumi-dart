@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVCenter.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_vcenter_args_doc}
-class GetVCenterArgs {
+class const GetVCenterArgs({
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the vCenter.
-  final pulumi.Input<String> vcenterName;
-
-  /// Creates a new [GetVCenterArgs].
-  /// [resourceGroupName] The Resource Group Name.
-  /// [vcenterName] Name of the vCenter.
-  const GetVCenterArgs({
-    required this.resourceGroupName,
-    required this.vcenterName,
-  });
-
+  required final pulumi.Input<String> vcenterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetVCenterArgs {
     };
   }
 
-  factory GetVCenterArgs.fromMap(Map<String, dynamic> map) {
-    return GetVCenterArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vcenterName: pulumi.Input.fromValue(map['vcenterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vcenterName: pulumi.decodeInput(map['vcenterName'], pulumi.decodeString),
     );
   }
 }

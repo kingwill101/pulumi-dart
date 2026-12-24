@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutonomousDatabaseDbToolsDetail {
+class const AutonomousDatabaseDbToolsDetail({
   /// Compute capacity allocated to the database tool.
-  final pulumi.Input<double?>? computeCount;
+  final pulumi.Input<double?>? computeCount,
+
   /// Whether the database tool is enabled.
-  final pulumi.Input<bool?>? isEnabled;
+  final pulumi.Input<bool?>? isEnabled,
+
   /// Maximum idle time before the tool is shut down.
-  final pulumi.Input<int?>? maxIdleTimeInMinutes;
+  final pulumi.Input<int?>? maxIdleTimeInMinutes,
+
   /// Database tool name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [AutonomousDatabaseDbToolsDetail].
-  /// [computeCount] Compute capacity allocated to the database tool.
-  /// [isEnabled] Whether the database tool is enabled.
-  /// [maxIdleTimeInMinutes] Maximum idle time before the tool is shut down.
-  /// [name] Database tool name.
-  const AutonomousDatabaseDbToolsDetail({
-    this.computeCount,
-    this.isEnabled,
-    this.maxIdleTimeInMinutes,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeCount': ?computeCount,
@@ -33,12 +24,21 @@ class AutonomousDatabaseDbToolsDetail {
     };
   }
 
-  factory AutonomousDatabaseDbToolsDetail.fromMap(Map<String, dynamic> map) {
-    return AutonomousDatabaseDbToolsDetail(
-      computeCount: (() { final guardedValue = map['computeCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maxIdleTimeInMinutes: (() { final guardedValue = map['maxIdleTimeInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeCount: pulumi.decodeOptionalInput(
+        map['computeCount'],
+        pulumi.decodeNumber,
+      ),
+      isEnabled: pulumi.decodeOptionalInput(
+        map['isEnabled'],
+        pulumi.decodeBool,
+      ),
+      maxIdleTimeInMinutes: pulumi.decodeOptionalInput(
+        map['maxIdleTimeInMinutes'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

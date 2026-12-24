@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_lab_args.dart';
 import 'get_lab_result.dart';
 import 'get_virtual_network_args.dart';
@@ -155,11 +156,13 @@ pulumi.Output<GetLabResult> getLabOutput(
   GetLabArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devtest/getLab:getLab',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLabResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devtest/getLab:getLab',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLabResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Test Lab Virtual Network.
@@ -320,9 +323,11 @@ pulumi.Output<GetVirtualNetworkResult> getVirtualNetworkOutput(
   GetVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devtest/getVirtualNetwork:getVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devtest/getVirtualNetwork:getVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkResult.fromMap);
 }

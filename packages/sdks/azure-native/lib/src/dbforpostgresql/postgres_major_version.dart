@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Major version of PostgreSQL database engine.
-enum PostgresMajorVersion implements pulumi.PulumiEnum<String> {
+enum PostgresMajorVersion(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   resource18("18"),
   resource17("17"),
   resource16("16"),
@@ -11,16 +12,15 @@ enum PostgresMajorVersion implements pulumi.PulumiEnum<String> {
   resource12("12"),
   resource11("11");
 
-  const PostgresMajorVersion(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PostgresMajorVersion fromValue(String value) {
-    for (final item in PostgresMajorVersion.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PostgresMajorVersion value: $value');
-  }
+  static PostgresMajorVersion fromValue(String value) => switch (value) {
+    "18" => .resource18,
+    "17" => .resource17,
+    "16" => .resource16,
+    "15" => .resource15,
+    "14" => .resource14,
+    "13" => .resource13,
+    "12" => .resource12,
+    "11" => .resource11,
+    _ => throw ArgumentError('Unknown PostgresMajorVersion value: $value'),
+  };
 }

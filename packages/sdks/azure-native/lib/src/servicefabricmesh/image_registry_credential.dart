@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Image registry credential.
-class ImageRegistryCredential {
+class const ImageRegistryCredential({
   /// The password for the private registry. The password is required for create or update operations, however it is not returned in the get or list operations.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Docker image registry server, without protocol such as `http` and `https`.
-  final pulumi.Input<String> server;
+  required final pulumi.Input<String> server,
+
   /// The username for the private registry.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [ImageRegistryCredential].
-  /// [password] The password for the private registry. The password is required for create or update operations, however it is not returned in the get or list operations.
-  /// [server] Docker image registry server, without protocol such as `http` and `https`.
-  /// [username] The username for the private registry.
-  const ImageRegistryCredential({
-    this.password,
-    required this.server,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -29,11 +21,14 @@ class ImageRegistryCredential {
     };
   }
 
-  factory ImageRegistryCredential.fromMap(Map<String, dynamic> map) {
-    return ImageRegistryCredential(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      server: pulumi.Input.fromValue(map['server'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      server: pulumi.decodeInput(map['server'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the cache setting for all responses from this backend. The possible values are: USE_ORIGIN_HEADERS Requires the origin to set valid caching headers to cache content. Responses without these headers will not be cached at Google's edge, and will require a full trip to the origin on every request, potentially impacting performance and increasing load on the origin server. FORCE_CACHE_ALL Cache all content, ignoring any "private", "no-store" or "no-cache" directives in Cache-Control response headers. Warning: this may result in Cloud CDN caching private, per-user (user identifiable) content. CACHE_ALL_STATIC Automatically cache static content, including common image formats, media (video and audio), and web assets (JavaScript and CSS). Requests and responses that are marked as uncacheable, as well as dynamic content (including HTML), will not be cached.
-enum BackendServiceCdnPolicyCacheModeComputeBeta implements pulumi.PulumiEnum<String> {
+enum BackendServiceCdnPolicyCacheModeComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   cacheAllStatic("CACHE_ALL_STATIC"),
   forceCacheAll("FORCE_CACHE_ALL"),
   invalidCacheMode("INVALID_CACHE_MODE"),
   useOriginHeaders("USE_ORIGIN_HEADERS");
 
-  const BackendServiceCdnPolicyCacheModeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackendServiceCdnPolicyCacheModeComputeBeta fromValue(String value) {
-    for (final item in BackendServiceCdnPolicyCacheModeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackendServiceCdnPolicyCacheModeComputeBeta value: $value');
-  }
+  static BackendServiceCdnPolicyCacheModeComputeBeta fromValue(String value) =>
+      switch (value) {
+        "CACHE_ALL_STATIC" => .cacheAllStatic,
+        "FORCE_CACHE_ALL" => .forceCacheAll,
+        "INVALID_CACHE_MODE" => .invalidCacheMode,
+        "USE_ORIGIN_HEADERS" => .useOriginHeaders,
+        _ => throw ArgumentError(
+          'Unknown BackendServiceCdnPolicyCacheModeComputeBeta value: $value',
+        ),
+      };
 }

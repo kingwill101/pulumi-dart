@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainXenCommandlineArg {
+class const DomainXenCommandlineArg({
   /// Sets one additional argument token passed to the Xen qemu device model.
   ///
   /// See: &lt;https://libvirt.org/drvxen.html&gt;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DomainXenCommandlineArg].
-  /// [value] Sets one additional argument token passed to the Xen qemu device model.
-  const DomainXenCommandlineArg({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory DomainXenCommandlineArg.fromMap(Map<String, dynamic> map) {
-    return DomainXenCommandlineArg(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

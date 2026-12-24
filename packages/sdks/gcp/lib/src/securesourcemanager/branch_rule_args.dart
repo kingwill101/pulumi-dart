@@ -6,70 +6,52 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for BranchRule.
 /// {@endtemplate}
 /// {@macro pulumi_securesourcemanager_branch_rule_branch_rule_args_doc}
-class BranchRuleArgs {
+class const BranchRuleArgs({
   /// Determines if allow stale reviews or approvals before merging to the branch.
-  final pulumi.Input<bool?>? allowStaleReviews;
+  final pulumi.Input<bool?>? allowStaleReviews,
+
   /// The ID for the BranchRule.
-  final pulumi.Input<String> branchRuleId;
+  required final pulumi.Input<String> branchRuleId,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Determines if the branch rule is disabled or not.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// The BranchRule matches branches based on the specified regular expression. Use .* to match all branches.
-  final pulumi.Input<String> includePattern;
+  required final pulumi.Input<String> includePattern,
+
   /// The location for the Repository.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The minimum number of approvals required for the branch rule to be matched.
-  final pulumi.Input<int?>? minimumApprovalsCount;
+  final pulumi.Input<int?>? minimumApprovalsCount,
+
   /// The minimum number of reviews required for the branch rule to be matched.
-  final pulumi.Input<int?>? minimumReviewsCount;
+  final pulumi.Input<int?>? minimumReviewsCount,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The ID for the Repository.
-  final pulumi.Input<String> repositoryId;
+  required final pulumi.Input<String> repositoryId,
+
   /// Determines if require comments resolved before merging to the branch.
-  final pulumi.Input<bool?>? requireCommentsResolved;
+  final pulumi.Input<bool?>? requireCommentsResolved,
+
   /// Determines if require linear history before merging to the branch.
-  final pulumi.Input<bool?>? requireLinearHistory;
+  final pulumi.Input<bool?>? requireLinearHistory,
+
   /// Determines if the branch rule requires a pull request or not.
-  final pulumi.Input<bool?>? requirePullRequest;
-
-  /// Creates a new [BranchRuleArgs].
-  /// [allowStaleReviews] Determines if allow stale reviews or approvals before merging to the branch.
-  /// [branchRuleId] The ID for the BranchRule.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [disabled] Determines if the branch rule is disabled or not.
-  /// [includePattern] The BranchRule matches branches based on the specified regular expression. Use .* to match all branches.
-  /// [location] The location for the Repository.
-  /// [minimumApprovalsCount] The minimum number of approvals required for the branch rule to be matched.
-  /// [minimumReviewsCount] The minimum number of reviews required for the branch rule to be matched.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [repositoryId] The ID for the Repository.
-  /// [requireCommentsResolved] Determines if require comments resolved before merging to the branch.
-  /// [requireLinearHistory] Determines if require linear history before merging to the branch.
-  /// [requirePullRequest] Determines if the branch rule requires a pull request or not.
-  const BranchRuleArgs({
-    this.allowStaleReviews,
-    required this.branchRuleId,
-    this.deletionPolicy,
-    this.disabled,
-    required this.includePattern,
-    required this.location,
-    this.minimumApprovalsCount,
-    this.minimumReviewsCount,
-    this.project,
-    required this.repositoryId,
-    this.requireCommentsResolved,
-    this.requireLinearHistory,
-    this.requirePullRequest,
-  });
-
+  final pulumi.Input<bool?>? requirePullRequest,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowStaleReviews': ?allowStaleReviews,
@@ -88,21 +70,51 @@ class BranchRuleArgs {
     };
   }
 
-  factory BranchRuleArgs.fromMap(Map<String, dynamic> map) {
-    return BranchRuleArgs(
-      allowStaleReviews: (() { final guardedValue = map['allowStaleReviews']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      branchRuleId: pulumi.Input.fromValue(map['branchRuleId'] as String),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      includePattern: pulumi.Input.fromValue(map['includePattern'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      minimumApprovalsCount: (() { final guardedValue = map['minimumApprovalsCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minimumReviewsCount: (() { final guardedValue = map['minimumReviewsCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
-      requireCommentsResolved: (() { final guardedValue = map['requireCommentsResolved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requireLinearHistory: (() { final guardedValue = map['requireLinearHistory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      requirePullRequest: (() { final guardedValue = map['requirePullRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowStaleReviews: pulumi.decodeOptionalInput(
+        map['allowStaleReviews'],
+        pulumi.decodeBool,
+      ),
+      branchRuleId: pulumi.decodeInput(
+        map['branchRuleId'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      includePattern: pulumi.decodeInput(
+        map['includePattern'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      minimumApprovalsCount: pulumi.decodeOptionalInput(
+        map['minimumApprovalsCount'],
+        pulumi.decodeInt,
+      ),
+      minimumReviewsCount: pulumi.decodeOptionalInput(
+        map['minimumReviewsCount'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      requireCommentsResolved: pulumi.decodeOptionalInput(
+        map['requireCommentsResolved'],
+        pulumi.decodeBool,
+      ),
+      requireLinearHistory: pulumi.decodeOptionalInput(
+        map['requireLinearHistory'],
+        pulumi.decodeBool,
+      ),
+      requirePullRequest: pulumi.decodeOptionalInput(
+        map['requirePullRequest'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property/Properties which represent a unique ID.
-class StrongId {
+class const StrongId({
   /// Localized descriptions.
-  final pulumi.Input<Map<String, String>?>? description;
+  final pulumi.Input<Map<String, String>?>? description,
+
   /// Localized display name.
-  final pulumi.Input<Map<String, String>?>? displayName;
+  final pulumi.Input<Map<String, String>?>? displayName,
+
   /// The properties which make up the unique ID.
-  final pulumi.Input<List<String>> keyPropertyNames;
+  required final pulumi.Input<List<String>> keyPropertyNames,
+
   /// The Name identifying the strong ID.
-  final pulumi.Input<String> strongIdName;
-
-  /// Creates a new [StrongId].
-  /// [description] Localized descriptions.
-  /// [displayName] Localized display name.
-  /// [keyPropertyNames] The properties which make up the unique ID.
-  /// [strongIdName] The Name identifying the strong ID.
-  const StrongId({
-    this.description,
-    this.displayName,
-    required this.keyPropertyNames,
-    required this.strongIdName,
-  });
-
+  required final pulumi.Input<String> strongIdName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -34,12 +25,24 @@ class StrongId {
     };
   }
 
-  factory StrongId.fromMap(Map<String, dynamic> map) {
-    return StrongId(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      keyPropertyNames: pulumi.Input.fromValue((map['keyPropertyNames'] as List).cast<String>()),
-      strongIdName: pulumi.Input.fromValue(map['strongIdName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      keyPropertyNames: pulumi.decodeInput(
+        map['keyPropertyNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      strongIdName: pulumi.decodeInput(
+        map['strongIdName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

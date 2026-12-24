@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_pubsub_v1beta1a_args.dart';
 
 /// Creates the given topic with the given name.
@@ -15,11 +16,11 @@ class TopicPubsubV1beta1a extends pulumi.CustomResource {
     TopicPubsubV1beta1aArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:pubsub/v1beta1a:Topic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0').merge(options),
-        ) {
+         'google-native:pubsub/v1beta1a:Topic',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '0.32.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
   }
 
@@ -32,6 +33,6 @@ class TopicPubsubV1beta1a extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

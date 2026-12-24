@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_evaluator_args.dart';
 import 'agentcore_evaluator_evaluator_config.dart';
 import 'agentcore_evaluator_state.dart';
@@ -819,30 +820,42 @@ import 'agentcore_evaluator_timeouts.dart';
 class AgentcoreEvaluator extends pulumi.CustomResource {
   /// Timestamp when the evaluator was created.
   late final pulumi.Output<String> createdAt;
+
   /// Description of the evaluator. Length 1–200.
   late final pulumi.Output<String?> description;
+
   /// ARN of the evaluator.
   late final pulumi.Output<String> evaluatorArn;
+
   /// Configuration that defines how the evaluator assesses agent performance. See `evaluatorConfig` below.
   late final pulumi.Output<AgentcoreEvaluatorEvaluatorConfig> evaluatorConfig;
+
   /// Unique identifier of the evaluator.
   late final pulumi.Output<String> evaluatorId;
+
   /// Name of the evaluator. Must match the pattern `^[a-zA-Z][a-zA-Z0-9_]{0,47}$`.
   late final pulumi.Output<String> evaluatorName;
+
   /// ARN of a customer-managed KMS key used to encrypt the evaluator's sensitive data. Only symmetric encryption keys are supported.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Evaluation level that determines the scope of evaluation. Valid values: `TOOL_CALL`, `TRACE`, `SESSION`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> level;
+
   /// Whether the evaluator is locked because it is in use by an active online evaluation.
   late final pulumi.Output<bool> lockedForModification;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current status of the evaluator.
   late final pulumi.Output<String> status;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreEvaluatorTimeouts?> timeouts;
@@ -856,15 +869,21 @@ class AgentcoreEvaluator extends pulumi.CustomResource {
     AgentcoreEvaluatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreEvaluator:AgentcoreEvaluator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentcoreEvaluator:AgentcoreEvaluator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     evaluatorArn = registerOutput<String>('evaluatorArn');
-    evaluatorConfig = registerOutput<AgentcoreEvaluatorEvaluatorConfig>('evaluatorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreEvaluatorEvaluatorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluatorConfig = registerOutput<AgentcoreEvaluatorEvaluatorConfig>(
+      'evaluatorConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreEvaluatorEvaluatorConfig.fromMap,
+      ),
+    );
     evaluatorId = registerOutput<String>('evaluatorId');
     evaluatorName = registerOutput<String>('evaluatorName');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
@@ -872,9 +891,25 @@ class AgentcoreEvaluator extends pulumi.CustomResource {
     lockedForModification = registerOutput<bool>('lockedForModification');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreEvaluatorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreEvaluatorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreEvaluatorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreEvaluatorTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AgentcoreEvaluator] resource's state with the given [name] and [id].
@@ -896,15 +931,21 @@ class AgentcoreEvaluator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreEvaluator:AgentcoreEvaluator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentcoreEvaluator:AgentcoreEvaluator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     evaluatorArn = registerOutput<String>('evaluatorArn');
-    evaluatorConfig = registerOutput<AgentcoreEvaluatorEvaluatorConfig>('evaluatorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreEvaluatorEvaluatorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluatorConfig = registerOutput<AgentcoreEvaluatorEvaluatorConfig>(
+      'evaluatorConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreEvaluatorEvaluatorConfig.fromMap,
+      ),
+    );
     evaluatorId = registerOutput<String>('evaluatorId');
     evaluatorName = registerOutput<String>('evaluatorName');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
@@ -912,9 +953,25 @@ class AgentcoreEvaluator extends pulumi.CustomResource {
     lockedForModification = registerOutput<bool>('lockedForModification');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreEvaluatorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreEvaluatorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreEvaluatorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreEvaluatorTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreEvaluator] resource.
@@ -929,7 +986,13 @@ class AgentcoreEvaluator extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     evaluatorArn = registerOutput<String>('evaluatorArn');
-    evaluatorConfig = registerOutput<AgentcoreEvaluatorEvaluatorConfig>('evaluatorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreEvaluatorEvaluatorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluatorConfig = registerOutput<AgentcoreEvaluatorEvaluatorConfig>(
+      'evaluatorConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreEvaluatorEvaluatorConfig.fromMap,
+      ),
+    );
     evaluatorId = registerOutput<String>('evaluatorId');
     evaluatorName = registerOutput<String>('evaluatorName');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
@@ -937,8 +1000,24 @@ class AgentcoreEvaluator extends pulumi.CustomResource {
     lockedForModification = registerOutput<bool>('lockedForModification');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreEvaluatorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreEvaluatorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreEvaluatorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreEvaluatorTimeouts.fromMap),
+    );
   }
 }

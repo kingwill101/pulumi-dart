@@ -1,20 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Field to choose sampling strategy. Sampling strategy will decide which data should be selected for human labeling in every batch.
-enum GoogleCloudAiplatformV1SampleConfigSampleStrategy implements pulumi.PulumiEnum<String> {
+enum GoogleCloudAiplatformV1SampleConfigSampleStrategy(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   sampleStrategyUnspecified("SAMPLE_STRATEGY_UNSPECIFIED"),
   uncertainty("UNCERTAINTY");
 
-  const GoogleCloudAiplatformV1SampleConfigSampleStrategy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudAiplatformV1SampleConfigSampleStrategy fromValue(String value) {
-    for (final item in GoogleCloudAiplatformV1SampleConfigSampleStrategy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudAiplatformV1SampleConfigSampleStrategy value: $value');
-  }
+  static GoogleCloudAiplatformV1SampleConfigSampleStrategy fromValue(
+    String value,
+  ) => switch (value) {
+    "SAMPLE_STRATEGY_UNSPECIFIED" => .sampleStrategyUnspecified,
+    "UNCERTAINTY" => .uncertainty,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudAiplatformV1SampleConfigSampleStrategy value: $value',
+    ),
+  };
 }

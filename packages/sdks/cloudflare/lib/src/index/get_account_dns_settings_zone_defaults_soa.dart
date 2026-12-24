@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountDnsSettingsZoneDefaultsSoa {
+class const GetAccountDnsSettingsZoneDefaultsSoa({
   /// Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone.
-  final pulumi.Input<double> expire;
+  required final pulumi.Input<double> expire,
+
   /// The time to live (TTL) for negative caching of records within the zone.
-  final pulumi.Input<double> minTtl;
+  required final pulumi.Input<double> minTtl,
+
   /// The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used.
-  final pulumi.Input<String> mname;
+  required final pulumi.Input<String> mname,
+
   /// Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated.
-  final pulumi.Input<double> refresh;
+  required final pulumi.Input<double> refresh,
+
   /// Time in seconds after which secondary servers should retry queries after the primary server was unresponsive.
-  final pulumi.Input<double> retry;
+  required final pulumi.Input<double> retry,
+
   /// The email address of the zone administrator, with the first label representing the local part of the email address.
-  final pulumi.Input<String> rname;
+  required final pulumi.Input<String> rname,
+
   /// The time to live (TTL) of the SOA record itself.
-  final pulumi.Input<double> ttl;
-
-  /// Creates a new [GetAccountDnsSettingsZoneDefaultsSoa].
-  /// [expire] Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone.
-  /// [minTtl] The time to live (TTL) for negative caching of records within the zone.
-  /// [mname] The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used.
-  /// [refresh] Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated.
-  /// [retry] Time in seconds after which secondary servers should retry queries after the primary server was unresponsive.
-  /// [rname] The email address of the zone administrator, with the first label representing the local part of the email address.
-  /// [ttl] The time to live (TTL) of the SOA record itself.
-  const GetAccountDnsSettingsZoneDefaultsSoa({
-    required this.expire,
-    required this.minTtl,
-    required this.mname,
-    required this.refresh,
-    required this.retry,
-    required this.rname,
-    required this.ttl,
-  });
-
+  required final pulumi.Input<double> ttl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expire': expire,
@@ -48,15 +36,15 @@ class GetAccountDnsSettingsZoneDefaultsSoa {
     };
   }
 
-  factory GetAccountDnsSettingsZoneDefaultsSoa.fromMap(Map<String, dynamic> map) {
-    return GetAccountDnsSettingsZoneDefaultsSoa(
-      expire: pulumi.Input.fromValue((map['expire'] as num).toDouble()),
-      minTtl: pulumi.Input.fromValue((map['minTtl'] as num).toDouble()),
-      mname: pulumi.Input.fromValue(map['mname'] as String),
-      refresh: pulumi.Input.fromValue((map['refresh'] as num).toDouble()),
-      retry: pulumi.Input.fromValue((map['retry'] as num).toDouble()),
-      rname: pulumi.Input.fromValue(map['rname'] as String),
-      ttl: pulumi.Input.fromValue((map['ttl'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expire: pulumi.decodeInput(map['expire'], pulumi.decodeNumber),
+      minTtl: pulumi.decodeInput(map['minTtl'], pulumi.decodeNumber),
+      mname: pulumi.decodeInput(map['mname'], pulumi.decodeString),
+      refresh: pulumi.decodeInput(map['refresh'], pulumi.decodeNumber),
+      retry: pulumi.decodeInput(map['retry'], pulumi.decodeNumber),
+      rname: pulumi.decodeInput(map['rname'], pulumi.decodeString),
+      ttl: pulumi.decodeInput(map['ttl'], pulumi.decodeNumber),
     );
   }
 }

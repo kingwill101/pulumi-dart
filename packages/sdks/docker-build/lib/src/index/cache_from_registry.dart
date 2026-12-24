@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CacheFromRegistry {
+class const CacheFromRegistry({
   /// Fully qualified name of the cache image to import.
-  final pulumi.Input<String> ref;
-
-  /// Creates a new [CacheFromRegistry].
-  /// [ref] Fully qualified name of the cache image to import.
-  const CacheFromRegistry({
-    required this.ref,
-  });
-
+  required final pulumi.Input<String> ref,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ref': ref,
-    };
+    return <String, dynamic>{'ref': ref};
   }
 
-  factory CacheFromRegistry.fromMap(Map<String, dynamic> map) {
-    return CacheFromRegistry(
-      ref: pulumi.Input.fromValue(map['ref'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(ref: pulumi.decodeInput(map['ref'], pulumi.decodeString));
   }
 }

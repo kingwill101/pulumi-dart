@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU that defines the tier and kind of the peering.
-class PeeringSkuResponse {
+class const PeeringSkuResponse({
   /// The family of the peering SKU.
-  final pulumi.Input<String> family;
+  required final pulumi.Input<String> family,
+
   /// The name of the peering SKU.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The size of the peering SKU.
-  final pulumi.Input<String> size;
+  required final pulumi.Input<String> size,
+
   /// The tier of the peering SKU.
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [PeeringSkuResponse].
-  /// [family] The family of the peering SKU.
-  /// [name] The name of the peering SKU.
-  /// [size] The size of the peering SKU.
-  /// [tier] The tier of the peering SKU.
-  const PeeringSkuResponse({
-    required this.family,
-    this.name,
-    required this.size,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'family': family,
@@ -34,12 +25,12 @@ class PeeringSkuResponse {
     };
   }
 
-  factory PeeringSkuResponse.fromMap(Map<String, dynamic> map) {
-    return PeeringSkuResponse(
-      family: pulumi.Input.fromValue(map['family'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      size: pulumi.Input.fromValue(map['size'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      family: pulumi.decodeInput(map['family'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

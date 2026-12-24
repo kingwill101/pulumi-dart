@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkspaceApiKey resources.
-class WorkspaceApiKeyState {
+class const WorkspaceApiKeyState({
   /// Key token in JSON format. Use this value as a bearer token to authenticate HTTP requests to the workspace.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Name of the API key. Key names must be unique to the workspace.
-  final pulumi.Input<String?>? keyName;
+  final pulumi.Input<String?>? keyName,
+
   /// Permission level of the API key. Valid values are `VIEWER`, `EDITOR`, or `ADMIN`.
-  final pulumi.Input<String?>? keyRole;
+  final pulumi.Input<String?>? keyRole,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Time in seconds until the API key expires. Keys can be valid for up to 30 days.
-  final pulumi.Input<int?>? secondsToLive;
+  final pulumi.Input<int?>? secondsToLive,
+
   /// ID of the workspace that the API key is valid for.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [WorkspaceApiKeyState].
-  /// [key] Key token in JSON format. Use this value as a bearer token to authenticate HTTP requests to the workspace.
-  /// [keyName] Name of the API key. Key names must be unique to the workspace.
-  /// [keyRole] Permission level of the API key. Valid values are `VIEWER`, `EDITOR`, or `ADMIN`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [secondsToLive] Time in seconds until the API key expires. Keys can be valid for up to 30 days.
-  /// [workspaceId] ID of the workspace that the API key is valid for.
-  const WorkspaceApiKeyState({
-    this.key,
-    this.keyName,
-    this.keyRole,
-    this.region,
-    this.secondsToLive,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -44,14 +33,20 @@ class WorkspaceApiKeyState {
     };
   }
 
-  factory WorkspaceApiKeyState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceApiKeyState(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyRole: (() { final guardedValue = map['keyRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondsToLive: (() { final guardedValue = map['secondsToLive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      keyRole: pulumi.decodeOptionalInput(map['keyRole'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      secondsToLive: pulumi.decodeOptionalInput(
+        map['secondsToLive'],
+        pulumi.decodeInt,
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

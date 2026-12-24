@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AppLinkMember self managed upgrade profile
-class SelfManagedUpgradeProfile {
+class const SelfManagedUpgradeProfile({
   /// Istio version
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SelfManagedUpgradeProfile].
-  /// [version] Istio version
-  const SelfManagedUpgradeProfile({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory SelfManagedUpgradeProfile.fromMap(Map<String, dynamic> map) {
-    return SelfManagedUpgradeProfile(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

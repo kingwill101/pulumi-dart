@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionalParameterVersion.
 /// {@endtemplate}
 /// {@macro pulumi_parametermanager_get_regional_parameter_version_get_regional_parameter_version_args_doc}
-class GetRegionalParameterVersionArgs {
+class const GetRegionalParameterVersionArgs({
   /// The location of regional parameter.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The parameter for obtaining the Regional Parameter Version.
   /// This can be either the reference of the regional parameter as in `projects/{{project}}/locations/{{location}}/parameters/{{parameter_id}}` or only the name of the regional parameter as in `{{parameter_id}}`.
-  final pulumi.Input<String> parameter;
+  required final pulumi.Input<String> parameter,
+
   /// The version of the regional parameter to get.
-  final pulumi.Input<String> parameterVersionId;
+  required final pulumi.Input<String> parameterVersionId,
+
   /// The project for retrieving the Regional Parameter Version. If it's not specified,
   /// the provider project will be used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetRegionalParameterVersionArgs].
-  /// [location] The location of regional parameter.
-  /// [parameter] The parameter for obtaining the Regional Parameter Version.
-  /// [parameterVersionId] The version of the regional parameter to get.
-  /// [project] The project for retrieving the Regional Parameter Version. If it's not specified,
-  const GetRegionalParameterVersionArgs({
-    this.location,
-    required this.parameter,
-    required this.parameterVersionId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -39,12 +30,18 @@ class GetRegionalParameterVersionArgs {
     };
   }
 
-  factory GetRegionalParameterVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionalParameterVersionArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameter: pulumi.Input.fromValue(map['parameter'] as String),
-      parameterVersionId: pulumi.Input.fromValue(map['parameterVersionId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      parameter: pulumi.decodeInput(map['parameter'], pulumi.decodeString),
+      parameterVersionId: pulumi.decodeInput(
+        map['parameterVersionId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

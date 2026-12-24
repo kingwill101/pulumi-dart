@@ -2,36 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerDefaultActionAuthenticateCognito {
-  final pulumi.Input<Map<String, String>> authenticationRequestExtraParams;
-  final pulumi.Input<String> onUnauthenticatedRequest;
-  final pulumi.Input<String> scope;
-  final pulumi.Input<String> sessionCookieName;
-  final pulumi.Input<int> sessionTimeout;
-  final pulumi.Input<String> userPoolArn;
-  final pulumi.Input<String> userPoolClientId;
-  final pulumi.Input<String> userPoolDomain;
-
-  /// Creates a new [GetListenerDefaultActionAuthenticateCognito].
-  /// [authenticationRequestExtraParams] Required.
-  /// [onUnauthenticatedRequest] Required.
-  /// [scope] Required.
-  /// [sessionCookieName] Required.
-  /// [sessionTimeout] Required.
-  /// [userPoolArn] Required.
-  /// [userPoolClientId] Required.
-  /// [userPoolDomain] Required.
-  const GetListenerDefaultActionAuthenticateCognito({
-    required this.authenticationRequestExtraParams,
-    required this.onUnauthenticatedRequest,
-    required this.scope,
-    required this.sessionCookieName,
-    required this.sessionTimeout,
-    required this.userPoolArn,
-    required this.userPoolClientId,
-    required this.userPoolDomain,
-  });
-
+class const GetListenerDefaultActionAuthenticateCognito({
+  required final pulumi.Input<Map<String, String>>
+  authenticationRequestExtraParams,
+  required final pulumi.Input<String> onUnauthenticatedRequest,
+  required final pulumi.Input<String> scope,
+  required final pulumi.Input<String> sessionCookieName,
+  required final pulumi.Input<int> sessionTimeout,
+  required final pulumi.Input<String> userPoolArn,
+  required final pulumi.Input<String> userPoolClientId,
+  required final pulumi.Input<String> userPoolDomain,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationRequestExtraParams': authenticationRequestExtraParams,
@@ -45,16 +26,34 @@ class GetListenerDefaultActionAuthenticateCognito {
     };
   }
 
-  factory GetListenerDefaultActionAuthenticateCognito.fromMap(Map<String, dynamic> map) {
-    return GetListenerDefaultActionAuthenticateCognito(
-      authenticationRequestExtraParams: pulumi.Input.fromValue((map['authenticationRequestExtraParams'] as Map).cast<String, String>()),
-      onUnauthenticatedRequest: pulumi.Input.fromValue(map['onUnauthenticatedRequest'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-      sessionCookieName: pulumi.Input.fromValue(map['sessionCookieName'] as String),
-      sessionTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sessionTimeout'])),
-      userPoolArn: pulumi.Input.fromValue(map['userPoolArn'] as String),
-      userPoolClientId: pulumi.Input.fromValue(map['userPoolClientId'] as String),
-      userPoolDomain: pulumi.Input.fromValue(map['userPoolDomain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationRequestExtraParams: pulumi.decodeInput(
+        map['authenticationRequestExtraParams'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      onUnauthenticatedRequest: pulumi.decodeInput(
+        map['onUnauthenticatedRequest'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
+      sessionCookieName: pulumi.decodeInput(
+        map['sessionCookieName'],
+        pulumi.decodeString,
+      ),
+      sessionTimeout: pulumi.decodeInput(
+        map['sessionTimeout'],
+        pulumi.decodeInt,
+      ),
+      userPoolArn: pulumi.decodeInput(map['userPoolArn'], pulumi.decodeString),
+      userPoolClientId: pulumi.decodeInput(
+        map['userPoolClientId'],
+        pulumi.decodeString,
+      ),
+      userPoolDomain: pulumi.decodeInput(
+        map['userPoolDomain'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

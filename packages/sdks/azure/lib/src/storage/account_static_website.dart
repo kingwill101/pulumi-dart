@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountStaticWebsite {
+class const AccountStaticWebsite({
   /// The absolute path to a custom webpage that should be used when a request is made which does not correspond to an existing file.
-  final pulumi.Input<String?>? error404Document;
+  final pulumi.Input<String?>? error404Document,
+
   /// The webpage that Azure Storage serves for requests to the root of a website or any subfolder. For example, index.html. The value is case-sensitive.
-  final pulumi.Input<String?>? indexDocument;
-
-  /// Creates a new [AccountStaticWebsite].
-  /// [error404Document] The absolute path to a custom webpage that should be used when a request is made which does not correspond to an existing file.
-  /// [indexDocument] The webpage that Azure Storage serves for requests to the root of a website or any subfolder. For example, index.html. The value is case-sensitive.
-  const AccountStaticWebsite({
-    this.error404Document,
-    this.indexDocument,
-  });
-
+  final pulumi.Input<String?>? indexDocument,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'error404Document': ?error404Document,
@@ -23,10 +16,16 @@ class AccountStaticWebsite {
     };
   }
 
-  factory AccountStaticWebsite.fromMap(Map<String, dynamic> map) {
-    return AccountStaticWebsite(
-      error404Document: (() { final guardedValue = map['error404Document']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      indexDocument: (() { final guardedValue = map['indexDocument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error404Document: pulumi.decodeOptionalInput(
+        map['error404Document'],
+        pulumi.decodeString,
+      ),
+      indexDocument: pulumi.decodeOptionalInput(
+        map['indexDocument'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

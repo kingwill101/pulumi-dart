@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRouteSpecTcpRouteMatch {
-  final pulumi.Input<int> port;
-
-  /// Creates a new [GetRouteSpecTcpRouteMatch].
-  /// [port] Required.
-  const GetRouteSpecTcpRouteMatch({
-    required this.port,
-  });
-
+class const GetRouteSpecTcpRouteMatch({required final pulumi.Input<int> port}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': port,
-    };
+    return <String, dynamic>{'port': port};
   }
 
-  factory GetRouteSpecTcpRouteMatch.fromMap(Map<String, dynamic> map) {
-    return GetRouteSpecTcpRouteMatch(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(port: pulumi.decodeInput(map['port'], pulumi.decodeInt));
   }
 }

@@ -6,28 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAddressGroups.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_get_address_groups_get_address_groups_args_doc}
-class GetAddressGroupsArgs {
+class const GetAddressGroupsArgs({
   /// The location of the Address Group.
   ///
   /// - - -
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The parent of the Address Group. Use `organizations/{organization_id}` for organization-level address groups or `projects/{project_id}` for project-level address groups. Conflicts with `project`.
   ///
   /// &gt; **Note:** Exactly one of `project` or `parent` should be specified. If neither is set, the project is inferred from the provider configuration.
-  final pulumi.Input<String?>? parent;
+  final pulumi.Input<String?>? parent,
+
   /// The ID of the project. Conflicts with `parent`.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAddressGroupsArgs].
-  /// [location] The location of the Address Group.
-  /// [parent] The parent of the Address Group. Use `organizations/{organization_id}` for organization-level address groups or `projects/{project_id}` for project-level address groups. Conflicts with `project`.
-  /// [project] The ID of the project. Conflicts with `parent`.
-  const GetAddressGroupsArgs({
-    required this.location,
-    this.parent,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -36,11 +28,11 @@ class GetAddressGroupsArgs {
     };
   }
 
-  factory GetAddressGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAddressGroupsArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      parent: pulumi.decodeOptionalInput(map['parent'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

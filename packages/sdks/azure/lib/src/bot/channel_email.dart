@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_email_args.dart';
 import 'channel_email_state.dart';
 
@@ -278,14 +279,19 @@ import 'channel_email_state.dart';
 class ChannelEmail extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// The email address that the Bot will authenticate with.
   late final pulumi.Output<String> emailAddress;
+
   /// The email password that the Bot will authenticate with.
   late final pulumi.Output<String?> emailPassword;
+
   /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The magic code used to set up OAUTH authentication.
   late final pulumi.Output<String?> magicCode;
+
   /// The name of the resource group in which to create the Bot Channel. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -298,12 +304,12 @@ class ChannelEmail extends pulumi.CustomResource {
     ChannelEmailArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelEmail:ChannelEmail',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['emailPassword', 'magicCode'],
-        ) {
+         'azure:bot/channelEmail:ChannelEmail',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['emailPassword', 'magicCode'],
+       ) {
     botName = registerOutput<String>('botName');
     emailAddress = registerOutput<String>('emailAddress');
     emailPassword = registerOutput<String?>('emailPassword', isSecret: true);
@@ -331,11 +337,11 @@ class ChannelEmail extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelEmail:ChannelEmail',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelEmail:ChannelEmail',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
     emailAddress = registerOutput<String>('emailAddress');
     emailPassword = registerOutput<String?>('emailPassword', isSecret: true);
@@ -351,7 +357,7 @@ class ChannelEmail extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['emailPassword', 'magicCode'],
+        additionalSecretOutputs: const ['emailPassword', 'magicCode'],
         isResourceReference: true,
       ) {
     botName = registerOutput<String>('botName');

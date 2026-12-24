@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_config_args.dart';
 import 'report_config_group_preferenceset_assignment.dart';
 import 'report_config_state.dart';
@@ -271,6 +272,7 @@ import 'report_config_state.dart';
 class ReportConfig extends pulumi.CustomResource {
   /// The timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -278,26 +280,35 @@ class ReportConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Free-text description.
   late final pulumi.Output<String?> description;
+
   /// User-friendly display name. Maximum length is 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Collection of combinations of groups and preference sets.
   /// Structure is documented below.
-  late final pulumi.Output<List<ReportConfigGroupPreferencesetAssignment>> groupPreferencesetAssignments;
+  late final pulumi.Output<List<ReportConfigGroupPreferencesetAssignment>>
+  groupPreferencesetAssignments;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Name of resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// User specified ID for the report config. It will become the last component
   /// of the report config name. The ID must be unique within the project, must
   /// conform with RFC-1034, is restricted to lower-cased letters, and has a
   /// maximum length of 63 characters. The ID must match the regular expression:
   /// a-z?.
   late final pulumi.Output<String> reportConfigId;
+
   /// The timestamp when the resource was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -310,16 +321,26 @@ class ReportConfig extends pulumi.CustomResource {
     ReportConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/reportConfig:ReportConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:migrationcenter/reportConfig:ReportConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    groupPreferencesetAssignments = registerOutput<List<ReportConfigGroupPreferencesetAssignment>>('groupPreferencesetAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportConfigGroupPreferencesetAssignment>(guardedValue, (value) => ReportConfigGroupPreferencesetAssignment.fromMap((value as Map).cast<String, dynamic>())); });
+    groupPreferencesetAssignments =
+        registerOutput<List<ReportConfigGroupPreferencesetAssignment>>(
+          'groupPreferencesetAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReportConfigGroupPreferencesetAssignment.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -346,16 +367,26 @@ class ReportConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/reportConfig:ReportConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/reportConfig:ReportConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    groupPreferencesetAssignments = registerOutput<List<ReportConfigGroupPreferencesetAssignment>>('groupPreferencesetAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportConfigGroupPreferencesetAssignment>(guardedValue, (value) => ReportConfigGroupPreferencesetAssignment.fromMap((value as Map).cast<String, dynamic>())); });
+    groupPreferencesetAssignments =
+        registerOutput<List<ReportConfigGroupPreferencesetAssignment>>(
+          'groupPreferencesetAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReportConfigGroupPreferencesetAssignment.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -376,9 +407,19 @@ class ReportConfig extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    groupPreferencesetAssignments = registerOutput<List<ReportConfigGroupPreferencesetAssignment>>('groupPreferencesetAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportConfigGroupPreferencesetAssignment>(guardedValue, (value) => ReportConfigGroupPreferencesetAssignment.fromMap((value as Map).cast<String, dynamic>())); });
+    groupPreferencesetAssignments =
+        registerOutput<List<ReportConfigGroupPreferencesetAssignment>>(
+          'groupPreferencesetAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReportConfigGroupPreferencesetAssignment.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     reportConfigId = registerOutput<String>('reportConfigId');
     updateTime = registerOutput<String>('updateTime');

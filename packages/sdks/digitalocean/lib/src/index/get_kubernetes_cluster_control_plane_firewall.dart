@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterControlPlaneFirewall {
-  final pulumi.Input<List<String>> allowedAddresses;
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetKubernetesClusterControlPlaneFirewall].
-  /// [allowedAddresses] Required.
-  /// [enabled] Required.
-  const GetKubernetesClusterControlPlaneFirewall({
-    required this.allowedAddresses,
-    required this.enabled,
-  });
-
+class const GetKubernetesClusterControlPlaneFirewall({
+  required final pulumi.Input<List<String>> allowedAddresses,
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedAddresses': allowedAddresses,
@@ -21,10 +13,13 @@ class GetKubernetesClusterControlPlaneFirewall {
     };
   }
 
-  factory GetKubernetesClusterControlPlaneFirewall.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterControlPlaneFirewall(
-      allowedAddresses: pulumi.Input.fromValue((map['allowedAddresses'] as List).cast<String>()),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAddresses: pulumi.decodeInput(
+        map['allowedAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

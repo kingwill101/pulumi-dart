@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automation_rule_v2_action.dart';
 import 'automation_rule_v2_args.dart';
 import 'automation_rule_v2_criteria.dart';
@@ -418,22 +419,31 @@ class AutomationRuleV2 extends pulumi.CustomResource {
   /// Actions to take when the rule matches. Maximum of 1 action block. See `action` below.
   late final pulumi.Output<AutomationRuleV2Action> action;
   late final pulumi.Output<String> arn;
+
   /// Filtering type and configuration of the automation rule. See `criteria` below.
   late final pulumi.Output<AutomationRuleV2Criteria> criteria;
+
   /// A description of the automation rule.
   late final pulumi.Output<String> description;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the automation rule.
   late final pulumi.Output<String> ruleId;
+
   /// The name of the automation rule.
   late final pulumi.Output<String> ruleName;
+
   /// The priority of the rule. Lower values indicate higher priority.
   late final pulumi.Output<double> ruleOrder;
+
   /// The status of the rule. Valid values: `ENABLED`, `DISABLED`. Defaults to `ENABLED`.
   late final pulumi.Output<String> ruleStatus;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -446,22 +456,42 @@ class AutomationRuleV2 extends pulumi.CustomResource {
     AutomationRuleV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/automationRuleV2:AutomationRuleV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    action = registerOutput<AutomationRuleV2Action>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationRuleV2Action.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:securityhub/automationRuleV2:AutomationRuleV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    action = registerOutput<AutomationRuleV2Action>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomationRuleV2Action.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    criteria = registerOutput<AutomationRuleV2Criteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationRuleV2Criteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    criteria = registerOutput<AutomationRuleV2Criteria>(
+      'criteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomationRuleV2Criteria.fromMap),
+    );
     description = registerOutput<String>('description');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
     ruleName = registerOutput<String>('ruleName');
     ruleOrder = registerOutput<double>('ruleOrder');
     ruleStatus = registerOutput<String>('ruleStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AutomationRuleV2] resource's state with the given [name] and [id].
@@ -483,22 +513,42 @@ class AutomationRuleV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securityhub/automationRuleV2:AutomationRuleV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<AutomationRuleV2Action>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationRuleV2Action.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:securityhub/automationRuleV2:AutomationRuleV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<AutomationRuleV2Action>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomationRuleV2Action.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    criteria = registerOutput<AutomationRuleV2Criteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationRuleV2Criteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    criteria = registerOutput<AutomationRuleV2Criteria>(
+      'criteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomationRuleV2Criteria.fromMap),
+    );
     description = registerOutput<String>('description');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
     ruleName = registerOutput<String>('ruleName');
     ruleOrder = registerOutput<double>('ruleOrder');
     ruleStatus = registerOutput<String>('ruleStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AutomationRuleV2] resource.
@@ -510,16 +560,36 @@ class AutomationRuleV2 extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<AutomationRuleV2Action>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationRuleV2Action.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<AutomationRuleV2Action>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomationRuleV2Action.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    criteria = registerOutput<AutomationRuleV2Criteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationRuleV2Criteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    criteria = registerOutput<AutomationRuleV2Criteria>(
+      'criteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AutomationRuleV2Criteria.fromMap),
+    );
     description = registerOutput<String>('description');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
     ruleName = registerOutput<String>('ruleName');
     ruleOrder = registerOutput<double>('ruleOrder');
     ruleStatus = registerOutput<String>('ruleStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

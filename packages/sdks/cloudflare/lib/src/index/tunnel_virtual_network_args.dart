@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TunnelVirtualNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_index_tunnel_virtual_network_tunnel_virtual_network_args_doc}
-class TunnelVirtualNetworkArgs {
+class const TunnelVirtualNetworkArgs({
   /// Cloudflare account ID
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Optional remark describing the virtual network.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// If `true`, this virtual network is the default for the account.
-  final pulumi.Input<bool?>? isDefault;
+  final pulumi.Input<bool?>? isDefault,
+
   /// If `true`, this virtual network is the default for the account.
-  final pulumi.Input<bool?>? isDefaultNetwork;
+  final pulumi.Input<bool?>? isDefaultNetwork,
+
   /// A user-friendly name for the virtual network.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [TunnelVirtualNetworkArgs].
-  /// [accountId] Cloudflare account ID
-  /// [comment] Optional remark describing the virtual network.
-  /// [isDefault] If `true`, this virtual network is the default for the account.
-  /// [isDefaultNetwork] If `true`, this virtual network is the default for the account.
-  /// [name] A user-friendly name for the virtual network.
-  const TunnelVirtualNetworkArgs({
-    required this.accountId,
-    this.comment,
-    this.isDefault,
-    this.isDefaultNetwork,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -42,13 +32,19 @@ class TunnelVirtualNetworkArgs {
     };
   }
 
-  factory TunnelVirtualNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return TunnelVirtualNetworkArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDefault: (() { final guardedValue = map['isDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isDefaultNetwork: (() { final guardedValue = map['isDefaultNetwork']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      isDefault: pulumi.decodeOptionalInput(
+        map['isDefault'],
+        pulumi.decodeBool,
+      ),
+      isDefaultNetwork: pulumi.decodeOptionalInput(
+        map['isDefaultNetwork'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

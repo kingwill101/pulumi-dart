@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'idc_application_args.dart';
 import 'idc_application_authorized_token_issuer.dart';
 import 'idc_application_service_integration.dart';
@@ -150,26 +151,38 @@ import 'idc_application_state.dart';
 class IdcApplication extends pulumi.CustomResource {
   /// Type of application being created. Valid values are `None` or `Lakehouse`.
   late final pulumi.Output<String> applicationType;
+
   /// Token issuer list for the Amazon Redshift IAM Identity Center application instance. Refer to the authorizedTokenIssuer documentation for more details.
-  late final pulumi.Output<IdcApplicationAuthorizedTokenIssuer?> authorizedTokenIssuer;
+  late final pulumi.Output<IdcApplicationAuthorizedTokenIssuer?>
+  authorizedTokenIssuer;
+
   /// IAM role ARN for the Amazon Redshift IAM Identity Center application instance.
   late final pulumi.Output<String> iamRoleArn;
+
   /// Display name for the Amazon Redshift IAM Identity Center application instance.
   late final pulumi.Output<String> idcDisplayName;
+
   /// ARN of the IAM Identity Center instance where Amazon Redshift creates a new managed application.
   late final pulumi.Output<String> idcInstanceArn;
+
   /// ARN for the Amazon Redshift IAM Identity Center application.
   late final pulumi.Output<String> idcManagedApplicationArn;
+
   /// Namespace for the Amazon Redshift IAM Identity Center application instance.
   late final pulumi.Output<String> identityNamespace;
+
   /// ARN of the Redshift application in IAM Identity Center.
   late final pulumi.Output<String> redshiftIdcApplicationArn;
+
   /// Name of the Redshift application in IAM Identity Center.
   late final pulumi.Output<String> redshiftIdcApplicationName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Collection of service integrations for the Redshift IAM Identity Center application. Refer to the serviceIntegration documentation for more details.
-  late final pulumi.Output<IdcApplicationServiceIntegration?> serviceIntegration;
+  late final pulumi.Output<IdcApplicationServiceIntegration?>
+  serviceIntegration;
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -182,24 +195,55 @@ class IdcApplication extends pulumi.CustomResource {
     IdcApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/idcApplication:IdcApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/idcApplication:IdcApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationType = registerOutput<String>('applicationType');
-    authorizedTokenIssuer = registerOutput<IdcApplicationAuthorizedTokenIssuer?>('authorizedTokenIssuer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdcApplicationAuthorizedTokenIssuer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizedTokenIssuer =
+        registerOutput<IdcApplicationAuthorizedTokenIssuer?>(
+          'authorizedTokenIssuer',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IdcApplicationAuthorizedTokenIssuer.fromMap,
+          ),
+        );
     iamRoleArn = registerOutput<String>('iamRoleArn');
     idcDisplayName = registerOutput<String>('idcDisplayName');
     idcInstanceArn = registerOutput<String>('idcInstanceArn');
-    idcManagedApplicationArn = registerOutput<String>('idcManagedApplicationArn');
+    idcManagedApplicationArn = registerOutput<String>(
+      'idcManagedApplicationArn',
+    );
     identityNamespace = registerOutput<String>('identityNamespace');
-    redshiftIdcApplicationArn = registerOutput<String>('redshiftIdcApplicationArn');
-    redshiftIdcApplicationName = registerOutput<String>('redshiftIdcApplicationName');
+    redshiftIdcApplicationArn = registerOutput<String>(
+      'redshiftIdcApplicationArn',
+    );
+    redshiftIdcApplicationName = registerOutput<String>(
+      'redshiftIdcApplicationName',
+    );
     region = registerOutput<String>('region');
-    serviceIntegration = registerOutput<IdcApplicationServiceIntegration?>('serviceIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdcApplicationServiceIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceIntegration = registerOutput<IdcApplicationServiceIntegration?>(
+      'serviceIntegration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IdcApplicationServiceIntegration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [IdcApplication] resource's state with the given [name] and [id].
@@ -221,24 +265,55 @@ class IdcApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/idcApplication:IdcApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/idcApplication:IdcApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationType = registerOutput<String>('applicationType');
-    authorizedTokenIssuer = registerOutput<IdcApplicationAuthorizedTokenIssuer?>('authorizedTokenIssuer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdcApplicationAuthorizedTokenIssuer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizedTokenIssuer =
+        registerOutput<IdcApplicationAuthorizedTokenIssuer?>(
+          'authorizedTokenIssuer',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IdcApplicationAuthorizedTokenIssuer.fromMap,
+          ),
+        );
     iamRoleArn = registerOutput<String>('iamRoleArn');
     idcDisplayName = registerOutput<String>('idcDisplayName');
     idcInstanceArn = registerOutput<String>('idcInstanceArn');
-    idcManagedApplicationArn = registerOutput<String>('idcManagedApplicationArn');
+    idcManagedApplicationArn = registerOutput<String>(
+      'idcManagedApplicationArn',
+    );
     identityNamespace = registerOutput<String>('identityNamespace');
-    redshiftIdcApplicationArn = registerOutput<String>('redshiftIdcApplicationArn');
-    redshiftIdcApplicationName = registerOutput<String>('redshiftIdcApplicationName');
+    redshiftIdcApplicationArn = registerOutput<String>(
+      'redshiftIdcApplicationArn',
+    );
+    redshiftIdcApplicationName = registerOutput<String>(
+      'redshiftIdcApplicationName',
+    );
     region = registerOutput<String>('region');
-    serviceIntegration = registerOutput<IdcApplicationServiceIntegration?>('serviceIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdcApplicationServiceIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceIntegration = registerOutput<IdcApplicationServiceIntegration?>(
+      'serviceIntegration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IdcApplicationServiceIntegration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IdcApplication] resource.
@@ -251,17 +326,48 @@ class IdcApplication extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationType = registerOutput<String>('applicationType');
-    authorizedTokenIssuer = registerOutput<IdcApplicationAuthorizedTokenIssuer?>('authorizedTokenIssuer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdcApplicationAuthorizedTokenIssuer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizedTokenIssuer =
+        registerOutput<IdcApplicationAuthorizedTokenIssuer?>(
+          'authorizedTokenIssuer',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IdcApplicationAuthorizedTokenIssuer.fromMap,
+          ),
+        );
     iamRoleArn = registerOutput<String>('iamRoleArn');
     idcDisplayName = registerOutput<String>('idcDisplayName');
     idcInstanceArn = registerOutput<String>('idcInstanceArn');
-    idcManagedApplicationArn = registerOutput<String>('idcManagedApplicationArn');
+    idcManagedApplicationArn = registerOutput<String>(
+      'idcManagedApplicationArn',
+    );
     identityNamespace = registerOutput<String>('identityNamespace');
-    redshiftIdcApplicationArn = registerOutput<String>('redshiftIdcApplicationArn');
-    redshiftIdcApplicationName = registerOutput<String>('redshiftIdcApplicationName');
+    redshiftIdcApplicationArn = registerOutput<String>(
+      'redshiftIdcApplicationArn',
+    );
+    redshiftIdcApplicationName = registerOutput<String>(
+      'redshiftIdcApplicationName',
+    );
     region = registerOutput<String>('region');
-    serviceIntegration = registerOutput<IdcApplicationServiceIntegration?>('serviceIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdcApplicationServiceIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceIntegration = registerOutput<IdcApplicationServiceIntegration?>(
+      'serviceIntegration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IdcApplicationServiceIntegration.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

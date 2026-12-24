@@ -1,57 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getMtlsCertificate.
-class GetMtlsCertificateResult {
+class const GetMtlsCertificateResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// Indicates whether the certificate is a CA or leaf certificate.
-  final bool? ca;
+  final bool? ca,
+
   /// The uploaded root CA certificate.
-  final String? certificates;
+  final String? certificates,
+
   /// When the certificate expires.
-  final String? expiresOn;
+  final String? expiresOn,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// The certificate authority that issued the certificate.
-  final String? issuer;
+  final String? issuer,
+
   /// Identifier.
-  final String? mtlsCertificateId;
+  final String? mtlsCertificateId,
+
   /// Optional unique name for the certificate. Only used for human readability.
-  final String? name;
+  final String? name,
+
   /// The certificate serial number.
-  final String? serialNumber;
+  final String? serialNumber,
+
   /// The type of hash used for the certificate.
-  final String? signature;
+  final String? signature,
+
   /// This is the time the certificate was uploaded.
-  final String? uploadedOn;
-
-  /// Creates a new [GetMtlsCertificateResult].
-  /// [accountId] Identifier.
-  /// [ca] Indicates whether the certificate is a CA or leaf certificate.
-  /// [certificates] The uploaded root CA certificate.
-  /// [expiresOn] When the certificate expires.
-  /// [id] Identifier.
-  /// [issuer] The certificate authority that issued the certificate.
-  /// [mtlsCertificateId] Identifier.
-  /// [name] Optional unique name for the certificate. Only used for human readability.
-  /// [serialNumber] The certificate serial number.
-  /// [signature] The type of hash used for the certificate.
-  /// [uploadedOn] This is the time the certificate was uploaded.
-  const GetMtlsCertificateResult({
-    this.accountId,
-    this.ca,
-    this.certificates,
-    this.expiresOn,
-    this.id,
-    this.issuer,
-    this.mtlsCertificateId,
-    this.name,
-    this.serialNumber,
-    this.signature,
-    this.uploadedOn,
-  });
-
+  final String? uploadedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -68,19 +53,28 @@ class GetMtlsCertificateResult {
     };
   }
 
-  factory GetMtlsCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetMtlsCertificateResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ca: (() { final guardedValue = map['ca']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      certificates: (() { final guardedValue = map['certificates']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expiresOn: (() { final guardedValue = map['expiresOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mtlsCertificateId: (() { final guardedValue = map['mtlsCertificateId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serialNumber: (() { final guardedValue = map['serialNumber']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      signature: (() { final guardedValue = map['signature']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uploadedOn: (() { final guardedValue = map['uploadedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      ca: pulumi.decodeOptional(map['ca'], pulumi.decodeBool),
+      certificates: pulumi.decodeOptional(
+        map['certificates'],
+        pulumi.decodeString,
+      ),
+      expiresOn: pulumi.decodeOptional(map['expiresOn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      issuer: pulumi.decodeOptional(map['issuer'], pulumi.decodeString),
+      mtlsCertificateId: pulumi.decodeOptional(
+        map['mtlsCertificateId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      serialNumber: pulumi.decodeOptional(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
+      signature: pulumi.decodeOptional(map['signature'], pulumi.decodeString),
+      uploadedOn: pulumi.decodeOptional(map['uploadedOn'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'oauth_client_args.dart';
 import 'oauth_client_client_uri_verification.dart';
 import 'oauth_client_state.dart';
@@ -265,49 +266,72 @@ import 'oauth_client_state.dart';
 class OauthClient extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// Array of allowed CORS origins.
   late final pulumi.Output<List<String>?> allowedCorsOrigins;
+
   /// The unique identifier for an OAuth client.
   late final pulumi.Output<String> clientId;
+
   /// Human-readable name of the OAuth client.
   late final pulumi.Output<String> clientName;
+
   /// The client secret. This is the only time the secret is returned in a response.
   late final pulumi.Output<String> clientSecret;
+
   /// URL of the home page of the client.
   late final pulumi.Output<String?> clientUri;
+
   /// Client URI domain control verification state.
-  late final pulumi.Output<OauthClientClientUriVerification> clientUriVerification;
+  late final pulumi.Output<OauthClientClientUriVerification>
+  clientUriVerification;
+
   /// Timestamp when the OAuth client was created.
   late final pulumi.Output<String> createdAt;
+
   /// Array of OAuth grant types the client is allowed to use. `authorizationCode` is required; `refreshToken` may be included optionally.
   late final pulumi.Output<List<String>> grantTypes;
+
   /// Indicates whether the client has a rotated secret that has not yet been deleted.
   late final pulumi.Output<bool> hasRotatedSecret;
+
   /// URL of the client's logo.
   late final pulumi.Output<String?> logoUri;
+
   /// The unique identifier for an OAuth client.
   late final pulumi.Output<String?> oauthClientId;
+
   /// Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offlineAccess` cannot be optional.
   late final pulumi.Output<List<String>?> optionalScopes;
+
   /// URL that points to a privacy policy document.
   late final pulumi.Output<String?> policyUri;
+
   /// Array of allowed post-logout redirect URIs.
   late final pulumi.Output<List<String>?> postLogoutRedirectUris;
+
   /// Timestamp when the OAuth client was promoted to public visibility.
   late final pulumi.Output<String> promotedAt;
+
   /// Array of allowed redirect URIs for the client.
   late final pulumi.Output<List<String>> redirectUris;
+
   /// Array of OAuth response types the client is allowed to use.
   late final pulumi.Output<List<String>> responseTypes;
+
   /// Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offlineAccess` and `openid` are added or removed automatically based on `grantTypes` and `responseTypes`.
   late final pulumi.Output<List<String>> scopes;
+
   /// The authentication method the client uses at the token endpoint.
   /// Available values: "none", "client*secret*basic", "client*secret*post".
   late final pulumi.Output<String> tokenEndpointAuthMethod;
+
   /// URL that points to a terms of service document.
   late final pulumi.Output<String?> tosUri;
+
   /// Timestamp when the OAuth client was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Promote the OAuth client from private to public visibility. Only `public` is accepted; demotion to `private` is not supported. Promotion requires a non-empty client name, logo URI, verified client URI host, and at least one non-identity scope.
   /// Available values: "public".
   late final pulumi.Output<String?> visibility;
@@ -321,31 +345,79 @@ class OauthClient extends pulumi.CustomResource {
     OauthClientArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/oauthClient:OauthClient',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['clientSecret'],
-        ) {
+         'cloudflare:index/oauthClient:OauthClient',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['clientSecret'],
+       ) {
     accountId = registerOutput<String>('accountId');
-    allowedCorsOrigins = registerOutput<List<String>?>('allowedCorsOrigins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedCorsOrigins = registerOutput<List<String>?>(
+      'allowedCorsOrigins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     clientName = registerOutput<String>('clientName');
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
     clientUri = registerOutput<String?>('clientUri');
-    clientUriVerification = registerOutput<OauthClientClientUriVerification>('clientUriVerification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OauthClientClientUriVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientUriVerification = registerOutput<OauthClientClientUriVerification>(
+      'clientUriVerification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OauthClientClientUriVerification.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    grantTypes = registerOutput<List<String>>('grantTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTypes = registerOutput<List<String>>(
+      'grantTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hasRotatedSecret = registerOutput<bool>('hasRotatedSecret');
     logoUri = registerOutput<String?>('logoUri');
     oauthClientId = registerOutput<String?>('oauthClientId');
-    optionalScopes = registerOutput<List<String>?>('optionalScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    optionalScopes = registerOutput<List<String>?>(
+      'optionalScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyUri = registerOutput<String?>('policyUri');
-    postLogoutRedirectUris = registerOutput<List<String>?>('postLogoutRedirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    postLogoutRedirectUris = registerOutput<List<String>?>(
+      'postLogoutRedirectUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     promotedAt = registerOutput<String>('promotedAt');
-    redirectUris = registerOutput<List<String>>('redirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseTypes = registerOutput<List<String>>('responseTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    redirectUris = registerOutput<List<String>>(
+      'redirectUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseTypes = registerOutput<List<String>>(
+      'responseTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tokenEndpointAuthMethod = registerOutput<String>('tokenEndpointAuthMethod');
     tosUri = registerOutput<String?>('tosUri');
     updatedAt = registerOutput<String>('updatedAt');
@@ -371,30 +443,78 @@ class OauthClient extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/oauthClient:OauthClient',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/oauthClient:OauthClient',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    allowedCorsOrigins = registerOutput<List<String>?>('allowedCorsOrigins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedCorsOrigins = registerOutput<List<String>?>(
+      'allowedCorsOrigins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     clientName = registerOutput<String>('clientName');
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
     clientUri = registerOutput<String?>('clientUri');
-    clientUriVerification = registerOutput<OauthClientClientUriVerification>('clientUriVerification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OauthClientClientUriVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientUriVerification = registerOutput<OauthClientClientUriVerification>(
+      'clientUriVerification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OauthClientClientUriVerification.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    grantTypes = registerOutput<List<String>>('grantTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTypes = registerOutput<List<String>>(
+      'grantTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hasRotatedSecret = registerOutput<bool>('hasRotatedSecret');
     logoUri = registerOutput<String?>('logoUri');
     oauthClientId = registerOutput<String?>('oauthClientId');
-    optionalScopes = registerOutput<List<String>?>('optionalScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    optionalScopes = registerOutput<List<String>?>(
+      'optionalScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyUri = registerOutput<String?>('policyUri');
-    postLogoutRedirectUris = registerOutput<List<String>?>('postLogoutRedirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    postLogoutRedirectUris = registerOutput<List<String>?>(
+      'postLogoutRedirectUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     promotedAt = registerOutput<String>('promotedAt');
-    redirectUris = registerOutput<List<String>>('redirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseTypes = registerOutput<List<String>>('responseTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    redirectUris = registerOutput<List<String>>(
+      'redirectUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseTypes = registerOutput<List<String>>(
+      'responseTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tokenEndpointAuthMethod = registerOutput<String>('tokenEndpointAuthMethod');
     tosUri = registerOutput<String?>('tosUri');
     updatedAt = registerOutput<String>('updatedAt');
@@ -408,28 +528,76 @@ class OauthClient extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['clientSecret'],
+        additionalSecretOutputs: const ['clientSecret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    allowedCorsOrigins = registerOutput<List<String>?>('allowedCorsOrigins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedCorsOrigins = registerOutput<List<String>?>(
+      'allowedCorsOrigins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     clientName = registerOutput<String>('clientName');
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
     clientUri = registerOutput<String?>('clientUri');
-    clientUriVerification = registerOutput<OauthClientClientUriVerification>('clientUriVerification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OauthClientClientUriVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientUriVerification = registerOutput<OauthClientClientUriVerification>(
+      'clientUriVerification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OauthClientClientUriVerification.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    grantTypes = registerOutput<List<String>>('grantTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    grantTypes = registerOutput<List<String>>(
+      'grantTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hasRotatedSecret = registerOutput<bool>('hasRotatedSecret');
     logoUri = registerOutput<String?>('logoUri');
     oauthClientId = registerOutput<String?>('oauthClientId');
-    optionalScopes = registerOutput<List<String>?>('optionalScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    optionalScopes = registerOutput<List<String>?>(
+      'optionalScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyUri = registerOutput<String?>('policyUri');
-    postLogoutRedirectUris = registerOutput<List<String>?>('postLogoutRedirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    postLogoutRedirectUris = registerOutput<List<String>?>(
+      'postLogoutRedirectUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     promotedAt = registerOutput<String>('promotedAt');
-    redirectUris = registerOutput<List<String>>('redirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    responseTypes = registerOutput<List<String>>('responseTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    redirectUris = registerOutput<List<String>>(
+      'redirectUris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    responseTypes = registerOutput<List<String>>(
+      'responseTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tokenEndpointAuthMethod = registerOutput<String>('tokenEndpointAuthMethod');
     tosUri = registerOutput<String?>('tosUri');
     updatedAt = registerOutput<String>('updatedAt');

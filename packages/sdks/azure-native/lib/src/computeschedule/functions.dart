@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_scheduled_action_args.dart';
 import 'get_scheduled_action_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetScheduledActionResult> getScheduledActionOutput(
   GetScheduledActionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:computeschedule:getScheduledAction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledActionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:computeschedule:getScheduledAction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledActionResult.fromMap);
 }

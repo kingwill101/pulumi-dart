@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies an auto scale rule metric dimension.
-class ScaleRuleMetricDimensionResponse {
+class const ScaleRuleMetricDimensionResponse({
   /// Name of the dimension.
-  final pulumi.Input<String> dimensionName;
+  required final pulumi.Input<String> dimensionName,
+
   /// the dimension operator. Only 'Equals' and 'NotEquals' are supported. 'Equals' being equal to any of the values. 'NotEquals' being not equal to all of the values
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// list of dimension values. For example: ["App1","App2"].
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [ScaleRuleMetricDimensionResponse].
-  /// [dimensionName] Name of the dimension.
-  /// [operator] the dimension operator. Only 'Equals' and 'NotEquals' are supported. 'Equals' being equal to any of the values. 'NotEquals' being not equal to all of the values
-  /// [values] list of dimension values. For example: ["App1","App2"].
-  const ScaleRuleMetricDimensionResponse({
-    required this.dimensionName,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dimensionName': dimensionName,
@@ -29,11 +21,17 @@ class ScaleRuleMetricDimensionResponse {
     };
   }
 
-  factory ScaleRuleMetricDimensionResponse.fromMap(Map<String, dynamic> map) {
-    return ScaleRuleMetricDimensionResponse(
-      dimensionName: pulumi.Input.fromValue(map['dimensionName'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensionName: pulumi.decodeInput(
+        map['dimensionName'],
+        pulumi.decodeString,
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

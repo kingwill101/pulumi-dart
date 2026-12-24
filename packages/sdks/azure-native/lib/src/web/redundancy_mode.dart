@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Site redundancy mode
-enum RedundancyMode implements pulumi.PulumiEnum<String> {
+enum RedundancyMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueManual("Manual"),
   valueFailover("Failover"),
   valueActiveActive("ActiveActive"),
   valueGeoRedundant("GeoRedundant");
 
-  const RedundancyMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RedundancyMode fromValue(String value) {
-    for (final item in RedundancyMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RedundancyMode value: $value');
-  }
+  static RedundancyMode fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "Manual" => .valueManual,
+    "Failover" => .valueFailover,
+    "ActiveActive" => .valueActiveActive,
+    "GeoRedundant" => .valueGeoRedundant,
+    _ => throw ArgumentError('Unknown RedundancyMode value: $value'),
+  };
 }

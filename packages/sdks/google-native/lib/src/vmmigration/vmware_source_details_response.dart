@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VmwareSourceDetails message describes a specific source details for the vmware source type.
-class VmwareSourceDetailsResponse {
+class const VmwareSourceDetailsResponse({
   /// Input only. The credentials password. This is write only and can not be read in a GET operation.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// The hostname of the vcenter.
-  final pulumi.Input<String> resolvedVcenterHost;
+  required final pulumi.Input<String> resolvedVcenterHost,
+
   /// The thumbprint representing the certificate for the vcenter.
-  final pulumi.Input<String> thumbprint;
+  required final pulumi.Input<String> thumbprint,
+
   /// The credentials username.
-  final pulumi.Input<String> username;
+  required final pulumi.Input<String> username,
+
   /// The ip address of the vcenter this Source represents.
-  final pulumi.Input<String> vcenterIp;
-
-  /// Creates a new [VmwareSourceDetailsResponse].
-  /// [password] Input only. The credentials password. This is write only and can not be read in a GET operation.
-  /// [resolvedVcenterHost] The hostname of the vcenter.
-  /// [thumbprint] The thumbprint representing the certificate for the vcenter.
-  /// [username] The credentials username.
-  /// [vcenterIp] The ip address of the vcenter this Source represents.
-  const VmwareSourceDetailsResponse({
-    required this.password,
-    required this.resolvedVcenterHost,
-    required this.thumbprint,
-    required this.username,
-    required this.vcenterIp,
-  });
-
+  required final pulumi.Input<String> vcenterIp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': password,
@@ -39,13 +29,16 @@ class VmwareSourceDetailsResponse {
     };
   }
 
-  factory VmwareSourceDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareSourceDetailsResponse(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      resolvedVcenterHost: pulumi.Input.fromValue(map['resolvedVcenterHost'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
-      vcenterIp: pulumi.Input.fromValue(map['vcenterIp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      resolvedVcenterHost: pulumi.decodeInput(
+        map['resolvedVcenterHost'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
+      vcenterIp: pulumi.decodeInput(map['vcenterIp'], pulumi.decodeString),
     );
   }
 }

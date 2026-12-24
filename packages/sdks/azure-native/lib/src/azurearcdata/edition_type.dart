@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL Server edition.
-enum EditionType implements pulumi.PulumiEnum<String> {
+enum EditionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEvaluation("Evaluation"),
   valueEnterprise("Enterprise"),
   valueStandard("Standard"),
@@ -10,16 +11,14 @@ enum EditionType implements pulumi.PulumiEnum<String> {
   valueExpress("Express"),
   valueBusinessIntelligence("Business Intelligence");
 
-  const EditionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EditionType fromValue(String value) {
-    for (final item in EditionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EditionType value: $value');
-  }
+  static EditionType fromValue(String value) => switch (value) {
+    "Evaluation" => .valueEvaluation,
+    "Enterprise" => .valueEnterprise,
+    "Standard" => .valueStandard,
+    "Web" => .valueWeb,
+    "Developer" => .valueDeveloper,
+    "Express" => .valueExpress,
+    "Business Intelligence" => .valueBusinessIntelligence,
+    _ => throw ArgumentError('Unknown EditionType value: $value'),
+  };
 }

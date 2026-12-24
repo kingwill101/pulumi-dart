@@ -6,16 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class IPRuleResponse {
   /// The action of IP ACL rule.
   final pulumi.Input<String?>? action;
+
   /// Specifies the IP or IP range in CIDR format. Only IPV4 address is allowed.
   final pulumi.Input<String> iPAddressOrRange;
 
   /// Creates a new [IPRuleResponse].
   /// [action] The action of IP ACL rule.
   /// [iPAddressOrRange] Specifies the IP or IP range in CIDR format. Only IPV4 address is allowed.
-  IPRuleResponse({
-    pulumi.Input<String?>? action,
-    required this.iPAddressOrRange,
-  }) : action = action ?? pulumi.Input.fromValue('Allow');
+  new({pulumi.Input<String?>? action, required this.iPAddressOrRange})
+    : action = action ?? pulumi.Input.fromValue('Allow');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +23,13 @@ class IPRuleResponse {
     };
   }
 
-  factory IPRuleResponse.fromMap(Map<String, dynamic> map) {
-    return IPRuleResponse(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iPAddressOrRange: pulumi.Input.fromValue(map['iPAddressOrRange'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      iPAddressOrRange: pulumi.decodeInput(
+        map['iPAddressOrRange'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

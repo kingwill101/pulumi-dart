@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_args.dart';
 import 'image_data_disk.dart';
 import 'image_os_disk.dart';
@@ -193,22 +194,30 @@ class Image extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** `dataDisk` cannot be set together with `sourceVirtualMachineId`.
   late final pulumi.Output<List<ImageDataDisk>?> dataDisks;
+
   /// The Hyper-V Generation Type of the Virtual Machine created from the image as `V1`, `V2`. Defaults to `V1`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> hyperVGeneration;
+
   /// Specified the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the image. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `osDisk` blocks as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `osDisk` cannot be set together with `sourceVirtualMachineId`.
   late final pulumi.Output<ImageOsDisk?> osDisk;
+
   /// The name of the resource group in which to create the image. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Virtual Machine ID from which to create the image.
   late final pulumi.Output<String?> sourceVirtualMachineId;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Is zone resiliency enabled? Defaults to `false`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `zoneResilient` can only be set to `true` if the image is stored in a region that supports availability zones.
@@ -220,24 +229,36 @@ class Image extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Image]. {@macro pulumi_compute_image_image_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Image(
-    String name, {
-    ImageArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:compute/image:Image',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    dataDisks = registerOutput<List<ImageDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageDataDisk>(guardedValue, (value) => ImageDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
+  Image(String name, {ImageArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:compute/image:Image',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    dataDisks = registerOutput<List<ImageDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageDataDisk.fromMap),
+      ),
+    );
     hyperVGeneration = registerOutput<String?>('hyperVGeneration');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    osDisk = registerOutput<ImageOsDisk?>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    osDisk = registerOutput<ImageOsDisk?>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageOsDisk.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sourceVirtualMachineId = registerOutput<String?>('sourceVirtualMachineId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zoneResilient = registerOutput<bool?>('zoneResilient');
   }
 
@@ -260,19 +281,34 @@ class Image extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/image:Image',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dataDisks = registerOutput<List<ImageDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageDataDisk>(guardedValue, (value) => ImageDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/image:Image',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dataDisks = registerOutput<List<ImageDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageDataDisk.fromMap),
+      ),
+    );
     hyperVGeneration = registerOutput<String?>('hyperVGeneration');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    osDisk = registerOutput<ImageOsDisk?>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    osDisk = registerOutput<ImageOsDisk?>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageOsDisk.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sourceVirtualMachineId = registerOutput<String?>('sourceVirtualMachineId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zoneResilient = registerOutput<bool?>('zoneResilient');
   }
 
@@ -285,14 +321,29 @@ class Image extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dataDisks = registerOutput<List<ImageDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageDataDisk>(guardedValue, (value) => ImageDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    dataDisks = registerOutput<List<ImageDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageDataDisk.fromMap),
+      ),
+    );
     hyperVGeneration = registerOutput<String?>('hyperVGeneration');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    osDisk = registerOutput<ImageOsDisk?>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    osDisk = registerOutput<ImageOsDisk?>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageOsDisk.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sourceVirtualMachineId = registerOutput<String?>('sourceVirtualMachineId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zoneResilient = registerOutput<bool?>('zoneResilient');
   }
 }

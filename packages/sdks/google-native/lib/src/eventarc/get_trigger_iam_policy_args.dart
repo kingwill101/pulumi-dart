@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTriggerIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_eventarc_v1_get_trigger_iam_policy_args_doc}
-class GetTriggerIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> triggerId;
-
-  /// Creates a new [GetTriggerIamPolicyArgs].
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [triggerId] Required.
-  const GetTriggerIamPolicyArgs({
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.triggerId,
-  });
-
+class const GetTriggerIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> triggerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,15 @@ class GetTriggerIamPolicyArgs {
     };
   }
 
-  factory GetTriggerIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTriggerIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggerId: pulumi.Input.fromValue(map['triggerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      triggerId: pulumi.decodeInput(map['triggerId'], pulumi.decodeString),
     );
   }
 }

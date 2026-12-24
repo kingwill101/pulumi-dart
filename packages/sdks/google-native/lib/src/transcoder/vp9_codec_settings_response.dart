@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VP9 codec settings.
-class Vp9CodecSettingsResponse {
+class const Vp9CodecSettingsResponse({
   /// The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 480,000,000.
-  final pulumi.Input<int> bitrateBps;
+  required final pulumi.Input<int> bitrateBps,
+
   /// Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. **Note:** This field is not supported.
-  final pulumi.Input<int> crfLevel;
+  required final pulumi.Input<int> crfLevel,
+
   /// The target video frame rate in frames per second (FPS). Must be less than or equal to 120. Will default to the input frame rate if larger than the input frame rate. The API will generate an output FPS that is divisible by the input FPS, and smaller or equal to the target FPS. See [Calculating frame rate](https://cloud.google.com/transcoder/docs/concepts/frame-rate) for more information.
-  final pulumi.Input<double> frameRate;
+  required final pulumi.Input<double> frameRate,
+
   /// Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`.
-  final pulumi.Input<String> gopDuration;
+  required final pulumi.Input<String> gopDuration,
+
   /// Select the GOP size based on the specified frame count. Must be greater than zero.
-  final pulumi.Input<int> gopFrameCount;
+  required final pulumi.Input<int> gopFrameCount,
+
   /// The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output.
-  final pulumi.Input<int> heightPixels;
+  required final pulumi.Input<int> heightPixels,
+
   /// Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format
-  final pulumi.Input<String> pixelFormat;
+  required final pulumi.Input<String> pixelFormat,
+
   /// Enforces the specified codec profile. The following profiles are supported: * `profile0` (default) * `profile1` * `profile2` * `profile3` The available options are [WebM-compatible](https://www.webmproject.org/vp9/profiles/). Note that certain values for this field may cause the transcoder to override other fields you set in the `Vp9CodecSettings` message.
-  final pulumi.Input<String> profile;
+  required final pulumi.Input<String> profile,
+
   /// Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate
-  final pulumi.Input<String> rateControlMode;
+  required final pulumi.Input<String> rateControlMode,
+
   /// The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output.
-  final pulumi.Input<int> widthPixels;
-
-  /// Creates a new [Vp9CodecSettingsResponse].
-  /// [bitrateBps] The video bitrate in bits per second. The minimum value is 1,000. The maximum value is 480,000,000.
-  /// [crfLevel] Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. **Note:** This field is not supported.
-  /// [frameRate] The target video frame rate in frames per second (FPS). Must be less than or equal to 120. Will default to the input frame rate if larger than the input frame rate. The API will generate an output FPS that is divisible by the input FPS, and smaller or equal to the target FPS. See [Calculating frame rate](https://cloud.google.com/transcoder/docs/concepts/frame-rate) for more information.
-  /// [gopDuration] Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to [`segmentDuration`](#SegmentSettings), and [`segmentDuration`](#SegmentSettings) must be divisible by `gopDuration`.
-  /// [gopFrameCount] Select the GOP size based on the specified frame count. Must be greater than zero.
-  /// [heightPixels] The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output.
-  /// [pixelFormat] Pixel format to use. The default is `yuv420p`. Supported pixel formats: - `yuv420p` pixel format - `yuv422p` pixel format - `yuv444p` pixel format - `yuv420p10` 10-bit HDR pixel format - `yuv422p10` 10-bit HDR pixel format - `yuv444p10` 10-bit HDR pixel format - `yuv420p12` 12-bit HDR pixel format - `yuv422p12` 12-bit HDR pixel format - `yuv444p12` 12-bit HDR pixel format
-  /// [profile] Enforces the specified codec profile. The following profiles are supported: * `profile0` (default) * `profile1` * `profile2` * `profile3` The available options are [WebM-compatible](https://www.webmproject.org/vp9/profiles/). Note that certain values for this field may cause the transcoder to override other fields you set in the `Vp9CodecSettings` message.
-  /// [rateControlMode] Specify the mode. The default is `vbr`. Supported rate control modes: - `vbr` - variable bitrate
-  /// [widthPixels] The width of the video in pixels. Must be an even integer. When not specified, the width is adjusted to match the specified height and input aspect ratio. If both are omitted, the input width is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the width, in pixels, per the horizontal ASR. The API calculates the height per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output.
-  const Vp9CodecSettingsResponse({
-    required this.bitrateBps,
-    required this.crfLevel,
-    required this.frameRate,
-    required this.gopDuration,
-    required this.gopFrameCount,
-    required this.heightPixels,
-    required this.pixelFormat,
-    required this.profile,
-    required this.rateControlMode,
-    required this.widthPixels,
-  });
-
+  required final pulumi.Input<int> widthPixels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bitrateBps': bitrateBps,
@@ -64,18 +49,21 @@ class Vp9CodecSettingsResponse {
     };
   }
 
-  factory Vp9CodecSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return Vp9CodecSettingsResponse(
-      bitrateBps: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bitrateBps'])),
-      crfLevel: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['crfLevel'])),
-      frameRate: pulumi.Input.fromValue((map['frameRate'] as num).toDouble()),
-      gopDuration: pulumi.Input.fromValue(map['gopDuration'] as String),
-      gopFrameCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['gopFrameCount'])),
-      heightPixels: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['heightPixels'])),
-      pixelFormat: pulumi.Input.fromValue(map['pixelFormat'] as String),
-      profile: pulumi.Input.fromValue(map['profile'] as String),
-      rateControlMode: pulumi.Input.fromValue(map['rateControlMode'] as String),
-      widthPixels: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['widthPixels'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bitrateBps: pulumi.decodeInput(map['bitrateBps'], pulumi.decodeInt),
+      crfLevel: pulumi.decodeInput(map['crfLevel'], pulumi.decodeInt),
+      frameRate: pulumi.decodeInput(map['frameRate'], pulumi.decodeNumber),
+      gopDuration: pulumi.decodeInput(map['gopDuration'], pulumi.decodeString),
+      gopFrameCount: pulumi.decodeInput(map['gopFrameCount'], pulumi.decodeInt),
+      heightPixels: pulumi.decodeInput(map['heightPixels'], pulumi.decodeInt),
+      pixelFormat: pulumi.decodeInput(map['pixelFormat'], pulumi.decodeString),
+      profile: pulumi.decodeInput(map['profile'], pulumi.decodeString),
+      rateControlMode: pulumi.decodeInput(
+        map['rateControlMode'],
+        pulumi.decodeString,
+      ),
+      widthPixels: pulumi.decodeInput(map['widthPixels'], pulumi.decodeInt),
     );
   }
 }

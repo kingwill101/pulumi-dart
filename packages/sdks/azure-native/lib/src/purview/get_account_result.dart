@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_merge_info_response.dart';
 import 'account_properties_account_status_response.dart';
 import 'account_properties_endpoints_response.dart';
@@ -16,56 +17,82 @@ import 'system_data_response.dart';
 class GetAccountResult {
   /// Gets or sets the status of the account.
   final AccountPropertiesAccountStatusResponse? accountStatus;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// External Cloud Service connectors
   final CloudConnectorsResponse? cloudConnectors;
+
   /// Gets the time at which the entity was created.
   final String? createdAt;
+
   /// Gets the creator of the entity.
   final String? createdBy;
+
   /// Gets the creators of the entity's object id.
   final String? createdByObjectId;
+
   /// Gets the default domain in the account.
   final String? defaultDomain;
+
   /// The URIs that are the public endpoints of the account.
   final AccountPropertiesEndpointsResponse? endpoints;
+
   /// Gets or sets the friendly name.
   final String? friendlyName;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The Managed Identity of the resource
   final IdentityResponse? identity;
+
   /// Ingestion Storage Account Info
   final IngestionStorageResponse? ingestionStorage;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Gets or sets the state of managed eventhub. If enabled managed eventhub will be created, if disabled the managed eventhub will be removed.
   final String? managedEventHubState;
+
   /// Gets or sets the managed resource group name
   final String? managedResourceGroupName;
+
   /// Gets the resource identifiers of the managed resources.
   final AccountPropertiesManagedResourcesResponse? managedResources;
+
   /// Gets or sets the public network access for managed resources.
   final String? managedResourcesPublicNetworkAccess;
+
   /// Gets or sets the Merge Info.
   final AccountMergeInfoResponse? mergeInfo;
+
   /// The name of the resource
   final String? name;
+
   /// Gets the private endpoint connections information.
   final List<PrivateEndpointConnectionResponse>? privateEndpointConnections;
+
   /// Gets or sets the state of the provisioning.
   final String? provisioningState;
+
   /// Gets or sets the public network access.
   final String? publicNetworkAccess;
+
   /// Gets or sets the Sku.
   final AccountSkuResponse? sku;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// Gets or sets the state of tenant endpoint.
   final String? tenantEndpointState;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -97,7 +124,7 @@ class GetAccountResult {
   /// [tags] Resource tags.
   /// [tenantEndpointState] Gets or sets the state of tenant endpoint.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetAccountResult({
+  new({
     this.accountStatus,
     this.azureApiVersion,
     this.cloudConnectors,
@@ -125,7 +152,10 @@ class GetAccountResult {
     this.tags,
     this.tenantEndpointState,
     this.type,
-  }) : managedEventHubState = managedEventHubState ?? 'NotSpecified', managedResourcesPublicNetworkAccess = managedResourcesPublicNetworkAccess ?? 'NotSpecified', publicNetworkAccess = publicNetworkAccess ?? 'Enabled';
+  }) : managedEventHubState = managedEventHubState ?? 'NotSpecified',
+       managedResourcesPublicNetworkAccess =
+           managedResourcesPublicNetworkAccess ?? 'NotSpecified',
+       publicNetworkAccess = publicNetworkAccess ?? 'Enabled';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -145,10 +175,18 @@ class GetAccountResult {
       'managedEventHubState': ?managedEventHubState,
       'managedResourceGroupName': ?managedResourceGroupName,
       'managedResources': ?managedResources?.toMap(),
-      'managedResourcesPublicNetworkAccess': ?managedResourcesPublicNetworkAccess,
+      'managedResourcesPublicNetworkAccess':
+          ?managedResourcesPublicNetworkAccess,
       'mergeInfo': ?mergeInfo?.toMap(),
       'name': ?name,
-      'privateEndpointConnections': ?(() { final guardedValue = privateEndpointConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateEndpointConnectionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateEndpointConnections': ?switch (privateEndpointConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateEndpointConnectionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
       'sku': ?sku?.toMap(),
@@ -159,35 +197,98 @@ class GetAccountResult {
     };
   }
 
-  factory GetAccountResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountResult(
-      accountStatus: (() { final guardedValue = map['accountStatus']; if (guardedValue == null) return null; return AccountPropertiesAccountStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cloudConnectors: (() { final guardedValue = map['cloudConnectors']; if (guardedValue == null) return null; return CloudConnectorsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdByObjectId: (() { final guardedValue = map['createdByObjectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultDomain: (() { final guardedValue = map['defaultDomain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endpoints: (() { final guardedValue = map['endpoints']; if (guardedValue == null) return null; return AccountPropertiesEndpointsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      ingestionStorage: (() { final guardedValue = map['ingestionStorage']; if (guardedValue == null) return null; return IngestionStorageResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedEventHubState: (() { final guardedValue = map['managedEventHubState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedResourceGroupName: (() { final guardedValue = map['managedResourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedResources: (() { final guardedValue = map['managedResources']; if (guardedValue == null) return null; return AccountPropertiesManagedResourcesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      managedResourcesPublicNetworkAccess: (() { final guardedValue = map['managedResourcesPublicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mergeInfo: (() { final guardedValue = map['mergeInfo']; if (guardedValue == null) return null; return AccountMergeInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return AccountSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tenantEndpointState: (() { final guardedValue = map['tenantEndpointState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountStatus: pulumi.decodeNullableObject(
+        map['accountStatus'],
+        AccountPropertiesAccountStatusResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      cloudConnectors: pulumi.decodeNullableObject(
+        map['cloudConnectors'],
+        CloudConnectorsResponse.fromMap,
+      ),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      createdBy: pulumi.decodeOptional(map['createdBy'], pulumi.decodeString),
+      createdByObjectId: pulumi.decodeOptional(
+        map['createdByObjectId'],
+        pulumi.decodeString,
+      ),
+      defaultDomain: pulumi.decodeOptional(
+        map['defaultDomain'],
+        pulumi.decodeString,
+      ),
+      endpoints: pulumi.decodeNullableObject(
+        map['endpoints'],
+        AccountPropertiesEndpointsResponse.fromMap,
+      ),
+      friendlyName: pulumi.decodeOptional(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityResponse.fromMap,
+      ),
+      ingestionStorage: pulumi.decodeNullableObject(
+        map['ingestionStorage'],
+        IngestionStorageResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      managedEventHubState: pulumi.decodeOptional(
+        map['managedEventHubState'],
+        pulumi.decodeString,
+      ),
+      managedResourceGroupName: pulumi.decodeOptional(
+        map['managedResourceGroupName'],
+        pulumi.decodeString,
+      ),
+      managedResources: pulumi.decodeNullableObject(
+        map['managedResources'],
+        AccountPropertiesManagedResourcesResponse.fromMap,
+      ),
+      managedResourcesPublicNetworkAccess: pulumi.decodeOptional(
+        map['managedResourcesPublicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      mergeInfo: pulumi.decodeNullableObject(
+        map['mergeInfo'],
+        AccountMergeInfoResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      privateEndpointConnections: pulumi.decodeOptional(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], AccountSkuResponse.fromMap),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenantEndpointState: pulumi.decodeOptional(
+        map['tenantEndpointState'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

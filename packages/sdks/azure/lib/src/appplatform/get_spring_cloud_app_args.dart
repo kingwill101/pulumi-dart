@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpringCloudApp.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_spring_cloud_app_get_spring_cloud_app_args_doc}
-class GetSpringCloudAppArgs {
+class const GetSpringCloudAppArgs({
   /// The name of the Spring Cloud Application.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Spring Cloud Application exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Spring Cloud Service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetSpringCloudAppArgs].
-  /// [name] The name of the Spring Cloud Application.
-  /// [resourceGroupName] The name of the Resource Group where the Spring Cloud Application exists.
-  /// [serviceName] The name of the Spring Cloud Service.
-  const GetSpringCloudAppArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,14 @@ class GetSpringCloudAppArgs {
     };
   }
 
-  factory GetSpringCloudAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpringCloudAppArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

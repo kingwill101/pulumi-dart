@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'transit_gateway_route_table_attachment_args.dart';
 import 'transit_gateway_route_table_attachment_state.dart';
 
@@ -127,32 +128,46 @@ import 'transit_gateway_route_table_attachment_state.dart';
 class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
   /// Attachment ARN.
   late final pulumi.Output<String> arn;
+
   /// Policy rule number associated with the attachment.
   late final pulumi.Output<int> attachmentPolicyRuleNumber;
+
   /// Type of attachment.
   late final pulumi.Output<String> attachmentType;
+
   /// ARN of the core network.
   late final pulumi.Output<String> coreNetworkArn;
+
   /// ID of the core network.
   late final pulumi.Output<String> coreNetworkId;
+
   /// Edge location for the peer.
   late final pulumi.Output<String> edgeLocation;
+
   /// ID of the attachment account owner.
   late final pulumi.Output<String> ownerAccountId;
+
   /// ID of the peer for the attachment.
   late final pulumi.Output<String> peeringId;
+
   /// Attachment resource ARN.
   late final pulumi.Output<String> resourceArn;
+
   /// Routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   late final pulumi.Output<String?> routingPolicyLabel;
+
   /// Name of the segment attachment.
   late final pulumi.Output<String> segmentName;
+
   /// State of the attachment.
   late final pulumi.Output<String> state;
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of the transit gateway route table for the attachment.
   ///
   /// The following arguments are optional:
@@ -167,13 +182,15 @@ class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
     TransitGatewayRouteTableAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/transitGatewayRouteTableAttachment:TransitGatewayRouteTableAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/transitGatewayRouteTableAttachment:TransitGatewayRouteTableAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
@@ -184,9 +201,23 @@ class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    transitGatewayRouteTableArn = registerOutput<String>('transitGatewayRouteTableArn');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    transitGatewayRouteTableArn = registerOutput<String>(
+      'transitGatewayRouteTableArn',
+    );
   }
 
   /// Gets an existing [TransitGatewayRouteTableAttachment] resource's state with the given [name] and [id].
@@ -208,13 +239,15 @@ class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/transitGatewayRouteTableAttachment:TransitGatewayRouteTableAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/transitGatewayRouteTableAttachment:TransitGatewayRouteTableAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
@@ -225,9 +258,23 @@ class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    transitGatewayRouteTableArn = registerOutput<String>('transitGatewayRouteTableArn');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    transitGatewayRouteTableArn = registerOutput<String>(
+      'transitGatewayRouteTableArn',
+    );
   }
 
   /// Creates a typed reference to an existing [TransitGatewayRouteTableAttachment] resource.
@@ -240,7 +287,9 @@ class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
@@ -251,8 +300,22 @@ class TransitGatewayRouteTableAttachment extends pulumi.CustomResource {
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    transitGatewayRouteTableArn = registerOutput<String>('transitGatewayRouteTableArn');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    transitGatewayRouteTableArn = registerOutput<String>(
+      'transitGatewayRouteTableArn',
+    );
   }
 }

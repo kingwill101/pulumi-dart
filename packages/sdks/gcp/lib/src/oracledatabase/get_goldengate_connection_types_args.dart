@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGoldengateConnectionTypes.
 /// {@endtemplate}
 /// {@macro pulumi_oracledatabase_get_goldengate_connection_types_get_goldengate_connection_types_args_doc}
-class GetGoldengateConnectionTypesArgs {
+class const GetGoldengateConnectionTypesArgs({
   /// The location of resource.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project to which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGoldengateConnectionTypesArgs].
-  /// [location] The location of resource.
-  /// [project] The project to which the resource belongs. If it
-  const GetGoldengateConnectionTypesArgs({
-    required this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'project': ?project,
-    };
+    return <String, dynamic>{'location': location, 'project': ?project};
   }
 
-  factory GetGoldengateConnectionTypesArgs.fromMap(Map<String, dynamic> map) {
-    return GetGoldengateConnectionTypesArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_boost_action.dart';
 import 'control_condition.dart';
 import 'control_filter_action.dart';
@@ -12,125 +13,166 @@ import 'control_synonyms_action.dart';
 /// The set of arguments for Control.
 /// {@endtemplate}
 /// {@macro pulumi_discoveryengine_control_control_args_doc}
-class ControlArgs {
+class const ControlArgs({
   /// Changes the returned order of results.
   /// Structure is documented below.
-  final pulumi.Input<ControlBoostAction?>? boostAction;
+  final pulumi.Input<ControlBoostAction?>? boostAction,
+
   /// The collection ID. Currently only accepts "defaultCollection".
-  final pulumi.Input<String?>? collectionId;
+  final pulumi.Input<String?>? collectionId,
+
   /// The conditions under which the control is active.
   /// Structure is documented below.
-  final pulumi.Input<List<ControlCondition>?>? conditions;
+  final pulumi.Input<List<ControlCondition>?>? conditions,
+
   /// The unique id of the control.
-  final pulumi.Input<String> controlId;
+  required final pulumi.Input<String> controlId,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The display name of the control. This field must be a UTF-8 encoded
   /// string with a length limit of 128 characters.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The engine to add the control to.
-  final pulumi.Input<String> engineId;
+  required final pulumi.Input<String> engineId,
+
   /// Removes entries from returned results.
   /// Structure is documented below.
-  final pulumi.Input<ControlFilterAction?>? filterAction;
+  final pulumi.Input<ControlFilterAction?>? filterAction,
+
   /// The geographic location where the data store should reside. The value can
   /// only be one of "global", "us" and "eu".
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Promotes a specified link for a query.
   /// Structure is documented below.
-  final pulumi.Input<ControlPromoteAction?>? promoteAction;
+  final pulumi.Input<ControlPromoteAction?>? promoteAction,
+
   /// Redirects to a specified URI.
   /// Structure is documented below.
-  final pulumi.Input<ControlRedirectAction?>? redirectAction;
+  final pulumi.Input<ControlRedirectAction?>? redirectAction,
+
   /// The solution type that the control belongs to.
   /// Possible values are: `SOLUTION_TYPE_RECOMMENDATION`, `SOLUTION_TYPE_SEARCH`, `SOLUTION_TYPE_CHAT`, `SOLUTION_TYPE_GENERATIVE_CHAT`.
-  final pulumi.Input<String> solutionType;
+  required final pulumi.Input<String> solutionType,
+
   /// Associates queries with each other.
   /// Structure is documented below.
-  final pulumi.Input<ControlSynonymsAction?>? synonymsAction;
+  final pulumi.Input<ControlSynonymsAction?>? synonymsAction,
+
   /// The use cases that the control is used for.
   /// Each value may be one of: `SEARCH_USE_CASE_SEARCH`, `SEARCH_USE_CASE_BROWSE`.
-  final pulumi.Input<List<String>?>? useCases;
-
-  /// Creates a new [ControlArgs].
-  /// [boostAction] Changes the returned order of results.
-  /// [collectionId] The collection ID. Currently only accepts "defaultCollection".
-  /// [conditions] The conditions under which the control is active.
-  /// [controlId] The unique id of the control.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [displayName] The display name of the control. This field must be a UTF-8 encoded
-  /// [engineId] The engine to add the control to.
-  /// [filterAction] Removes entries from returned results.
-  /// [location] The geographic location where the data store should reside. The value can
-  /// [project] The ID of the project in which the resource belongs.
-  /// [promoteAction] Promotes a specified link for a query.
-  /// [redirectAction] Redirects to a specified URI.
-  /// [solutionType] The solution type that the control belongs to.
-  /// [synonymsAction] Associates queries with each other.
-  /// [useCases] The use cases that the control is used for.
-  const ControlArgs({
-    this.boostAction,
-    this.collectionId,
-    this.conditions,
-    required this.controlId,
-    this.deletionPolicy,
-    required this.displayName,
-    required this.engineId,
-    this.filterAction,
-    required this.location,
-    this.project,
-    this.promoteAction,
-    this.redirectAction,
-    required this.solutionType,
-    this.synonymsAction,
-    this.useCases,
-  });
-
+  final pulumi.Input<List<String>?>? useCases,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'boostAction': ?pulumi.Input.mapOptionalInputValue<ControlBoostAction, Map<String, dynamic>>(boostAction, (value) => value.toMap()),
+      'boostAction':
+          ?pulumi.Input.mapOptionalInputValue<
+            ControlBoostAction,
+            Map<String, dynamic>
+          >(boostAction, (value) => value.toMap()),
       'collectionId': ?collectionId,
-      'conditions': ?pulumi.Input.mapOptionalInputValue<List<ControlCondition>, List<Map<String, dynamic>>>(conditions, (value) => pulumi.Input.encodeList<ControlCondition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'conditions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ControlCondition>,
+            List<Map<String, dynamic>>
+          >(
+            conditions,
+            (value) =>
+                pulumi.Input.encodeList<ControlCondition, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'controlId': controlId,
       'deletionPolicy': ?deletionPolicy,
       'displayName': displayName,
       'engineId': engineId,
-      'filterAction': ?pulumi.Input.mapOptionalInputValue<ControlFilterAction, Map<String, dynamic>>(filterAction, (value) => value.toMap()),
+      'filterAction':
+          ?pulumi.Input.mapOptionalInputValue<
+            ControlFilterAction,
+            Map<String, dynamic>
+          >(filterAction, (value) => value.toMap()),
       'location': location,
       'project': ?project,
-      'promoteAction': ?pulumi.Input.mapOptionalInputValue<ControlPromoteAction, Map<String, dynamic>>(promoteAction, (value) => value.toMap()),
-      'redirectAction': ?pulumi.Input.mapOptionalInputValue<ControlRedirectAction, Map<String, dynamic>>(redirectAction, (value) => value.toMap()),
+      'promoteAction':
+          ?pulumi.Input.mapOptionalInputValue<
+            ControlPromoteAction,
+            Map<String, dynamic>
+          >(promoteAction, (value) => value.toMap()),
+      'redirectAction':
+          ?pulumi.Input.mapOptionalInputValue<
+            ControlRedirectAction,
+            Map<String, dynamic>
+          >(redirectAction, (value) => value.toMap()),
       'solutionType': solutionType,
-      'synonymsAction': ?pulumi.Input.mapOptionalInputValue<ControlSynonymsAction, Map<String, dynamic>>(synonymsAction, (value) => value.toMap()),
+      'synonymsAction':
+          ?pulumi.Input.mapOptionalInputValue<
+            ControlSynonymsAction,
+            Map<String, dynamic>
+          >(synonymsAction, (value) => value.toMap()),
       'useCases': ?useCases,
     };
   }
 
-  factory ControlArgs.fromMap(Map<String, dynamic> map) {
-    return ControlArgs(
-      boostAction: (() { final guardedValue = map['boostAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ControlBoostAction.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      collectionId: (() { final guardedValue = map['collectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      conditions: (() { final guardedValue = map['conditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ControlCondition>(guardedValue, (value) => ControlCondition.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      controlId: pulumi.Input.fromValue(map['controlId'] as String),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      engineId: pulumi.Input.fromValue(map['engineId'] as String),
-      filterAction: (() { final guardedValue = map['filterAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ControlFilterAction.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      promoteAction: (() { final guardedValue = map['promoteAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ControlPromoteAction.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      redirectAction: (() { final guardedValue = map['redirectAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ControlRedirectAction.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      solutionType: pulumi.Input.fromValue(map['solutionType'] as String),
-      synonymsAction: (() { final guardedValue = map['synonymsAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ControlSynonymsAction.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      useCases: (() { final guardedValue = map['useCases']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      boostAction: pulumi.decodeOptionalObjectInput(
+        map['boostAction'],
+        ControlBoostAction.fromMap,
+      ),
+      collectionId: pulumi.decodeOptionalInput(
+        map['collectionId'],
+        pulumi.decodeString,
+      ),
+      conditions: pulumi.decodeOptionalInput(
+        map['conditions'],
+        (value) => pulumi.decodeObjectList(value, ControlCondition.fromMap),
+      ),
+      controlId: pulumi.decodeInput(map['controlId'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      engineId: pulumi.decodeInput(map['engineId'], pulumi.decodeString),
+      filterAction: pulumi.decodeOptionalObjectInput(
+        map['filterAction'],
+        ControlFilterAction.fromMap,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      promoteAction: pulumi.decodeOptionalObjectInput(
+        map['promoteAction'],
+        ControlPromoteAction.fromMap,
+      ),
+      redirectAction: pulumi.decodeOptionalObjectInput(
+        map['redirectAction'],
+        ControlRedirectAction.fromMap,
+      ),
+      solutionType: pulumi.decodeInput(
+        map['solutionType'],
+        pulumi.decodeString,
+      ),
+      synonymsAction: pulumi.decodeOptionalObjectInput(
+        map['synonymsAction'],
+        ControlSynonymsAction.fromMap,
+      ),
+      useCases: pulumi.decodeOptionalInput(
+        map['useCases'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a managed rule to use for exclusion.
-class ExclusionManagedRule {
+class const ExclusionManagedRule({
   /// Identifier for the managed rule.
-  final pulumi.Input<String> ruleId;
-
-  /// Creates a new [ExclusionManagedRule].
-  /// [ruleId] Identifier for the managed rule.
-  const ExclusionManagedRule({
-    required this.ruleId,
-  });
-
+  required final pulumi.Input<String> ruleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ruleId': ruleId,
-    };
+    return <String, dynamic>{'ruleId': ruleId};
   }
 
-  factory ExclusionManagedRule.fromMap(Map<String, dynamic> map) {
-    return ExclusionManagedRule(
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString));
   }
 }

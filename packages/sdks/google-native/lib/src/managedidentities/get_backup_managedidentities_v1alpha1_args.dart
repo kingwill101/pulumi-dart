@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackup.
 /// {@endtemplate}
 /// {@macro pulumi_managedidentities_v1alpha1_get_backup_managedidentities_v1alpha1_args_doc}
-class GetBackupManagedidentitiesV1alpha1Args {
-  final pulumi.Input<String> backupId;
-  final pulumi.Input<String> domainId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBackupManagedidentitiesV1alpha1Args].
-  /// [backupId] Required.
-  /// [domainId] Required.
-  /// [project] Optional.
-  const GetBackupManagedidentitiesV1alpha1Args({
-    required this.backupId,
-    required this.domainId,
-    this.project,
-  });
-
+class const GetBackupManagedidentitiesV1alpha1Args({
+  required final pulumi.Input<String> backupId,
+  required final pulumi.Input<String> domainId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupId': backupId,
@@ -29,11 +19,11 @@ class GetBackupManagedidentitiesV1alpha1Args {
     };
   }
 
-  factory GetBackupManagedidentitiesV1alpha1Args.fromMap(Map<String, dynamic> map) {
-    return GetBackupManagedidentitiesV1alpha1Args(
-      backupId: pulumi.Input.fromValue(map['backupId'] as String),
-      domainId: pulumi.Input.fromValue(map['domainId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupId: pulumi.decodeInput(map['backupId'], pulumi.decodeString),
+      domainId: pulumi.decodeInput(map['domainId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -3,38 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ServerMicrosoftSupportAuditingPolicy resources.
-class ServerMicrosoftSupportAuditingPolicyState {
+class const ServerMicrosoftSupportAuditingPolicyState({
   /// The blob storage endpoint (e.g. https://example.blob.core.windows.net). This blob storage will hold all Microsoft support auditing logs.
-  final pulumi.Input<String?>? blobStorageEndpoint;
+  final pulumi.Input<String?>? blobStorageEndpoint,
+
   /// Whether to enable the extended auditing policy. Possible values are `true` and `false`. Defaults to `true`.
   ///
   /// &gt; **Note:** If `enabled` is `true`, `blobStorageEndpoint` or `logMonitoringEnabled` are required.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Enable audit events to Azure Monitor? To enable server audit events to Azure Monitor, please enable its main database audit events to Azure Monitor. Defaults to `true`.
-  final pulumi.Input<bool?>? logMonitoringEnabled;
+  final pulumi.Input<bool?>? logMonitoringEnabled,
+
   /// The ID of the SQL Server to set the extended auditing policy. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? serverId;
+  final pulumi.Input<String?>? serverId,
+
   /// The access key to use for the auditing storage account.
-  final pulumi.Input<String?>? storageAccountAccessKey;
+  final pulumi.Input<String?>? storageAccountAccessKey,
+
   /// The ID of the Subscription containing the Storage Account.
-  final pulumi.Input<String?>? storageAccountSubscriptionId;
-
-  /// Creates a new [ServerMicrosoftSupportAuditingPolicyState].
-  /// [blobStorageEndpoint] The blob storage endpoint (e.g. https://example.blob.core.windows.net). This blob storage will hold all Microsoft support auditing logs.
-  /// [enabled] Whether to enable the extended auditing policy. Possible values are `true` and `false`. Defaults to `true`.
-  /// [logMonitoringEnabled] Enable audit events to Azure Monitor? To enable server audit events to Azure Monitor, please enable its main database audit events to Azure Monitor. Defaults to `true`.
-  /// [serverId] The ID of the SQL Server to set the extended auditing policy. Changing this forces a new resource to be created.
-  /// [storageAccountAccessKey] The access key to use for the auditing storage account.
-  /// [storageAccountSubscriptionId] The ID of the Subscription containing the Storage Account.
-  const ServerMicrosoftSupportAuditingPolicyState({
-    this.blobStorageEndpoint,
-    this.enabled,
-    this.logMonitoringEnabled,
-    this.serverId,
-    this.storageAccountAccessKey,
-    this.storageAccountSubscriptionId,
-  });
-
+  final pulumi.Input<String?>? storageAccountSubscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blobStorageEndpoint': ?blobStorageEndpoint,
@@ -46,14 +35,29 @@ class ServerMicrosoftSupportAuditingPolicyState {
     };
   }
 
-  factory ServerMicrosoftSupportAuditingPolicyState.fromMap(Map<String, dynamic> map) {
-    return ServerMicrosoftSupportAuditingPolicyState(
-      blobStorageEndpoint: (() { final guardedValue = map['blobStorageEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logMonitoringEnabled: (() { final guardedValue = map['logMonitoringEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      serverId: (() { final guardedValue = map['serverId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountAccessKey: (() { final guardedValue = map['storageAccountAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountSubscriptionId: (() { final guardedValue = map['storageAccountSubscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blobStorageEndpoint: pulumi.decodeOptionalInput(
+        map['blobStorageEndpoint'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      logMonitoringEnabled: pulumi.decodeOptionalInput(
+        map['logMonitoringEnabled'],
+        pulumi.decodeBool,
+      ),
+      serverId: pulumi.decodeOptionalInput(
+        map['serverId'],
+        pulumi.decodeString,
+      ),
+      storageAccountAccessKey: pulumi.decodeOptionalInput(
+        map['storageAccountAccessKey'],
+        pulumi.decodeString,
+      ),
+      storageAccountSubscriptionId: pulumi.decodeOptionalInput(
+        map['storageAccountSubscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

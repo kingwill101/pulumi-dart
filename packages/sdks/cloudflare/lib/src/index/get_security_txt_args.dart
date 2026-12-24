@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityTxt.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_security_txt_get_security_txt_args_doc}
-class GetSecurityTxtArgs {
+class const GetSecurityTxtArgs({
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetSecurityTxtArgs].
-  /// [zoneId] Identifier.
-  const GetSecurityTxtArgs({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetSecurityTxtArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityTxtArgs(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpn_connection_route_args.dart';
 import 'vpn_connection_route_state.dart';
 
@@ -277,8 +278,10 @@ import 'vpn_connection_route_state.dart';
 class VpnConnectionRouteEc2 extends pulumi.CustomResource {
   /// CIDR block associated with the local subnet of the customer network.
   late final pulumi.Output<String> destinationCidrBlock;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the VPN connection.
   late final pulumi.Output<String> vpnConnectionId;
 
@@ -291,11 +294,11 @@ class VpnConnectionRouteEc2 extends pulumi.CustomResource {
     VpnConnectionRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpnConnectionRoute:VpnConnectionRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpnConnectionRoute:VpnConnectionRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     destinationCidrBlock = registerOutput<String>('destinationCidrBlock');
     region = registerOutput<String>('region');
     vpnConnectionId = registerOutput<String>('vpnConnectionId');
@@ -320,11 +323,11 @@ class VpnConnectionRouteEc2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpnConnectionRoute:VpnConnectionRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpnConnectionRoute:VpnConnectionRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     destinationCidrBlock = registerOutput<String>('destinationCidrBlock');
     region = registerOutput<String>('region');
     vpnConnectionId = registerOutput<String>('vpnConnectionId');

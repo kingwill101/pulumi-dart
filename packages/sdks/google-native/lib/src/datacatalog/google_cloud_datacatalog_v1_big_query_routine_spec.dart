@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Fields specific for BigQuery routines.
-class GoogleCloudDatacatalogV1BigQueryRoutineSpec {
+class const GoogleCloudDatacatalogV1BigQueryRoutineSpec({
   /// Paths of the imported libraries.
-  final pulumi.Input<List<String>?>? importedLibraries;
-
-  /// Creates a new [GoogleCloudDatacatalogV1BigQueryRoutineSpec].
-  /// [importedLibraries] Paths of the imported libraries.
-  const GoogleCloudDatacatalogV1BigQueryRoutineSpec({
-    this.importedLibraries,
-  });
-
+  final pulumi.Input<List<String>?>? importedLibraries,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'importedLibraries': ?importedLibraries,
-    };
+    return <String, dynamic>{'importedLibraries': ?importedLibraries};
   }
 
-  factory GoogleCloudDatacatalogV1BigQueryRoutineSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1BigQueryRoutineSpec(
-      importedLibraries: (() { final guardedValue = map['importedLibraries']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      importedLibraries: pulumi.decodeOptionalInput(
+        map['importedLibraries'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

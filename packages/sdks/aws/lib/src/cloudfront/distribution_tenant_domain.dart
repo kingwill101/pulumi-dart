@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionTenantDomain {
+class const DistributionTenantDomain({
   /// Set of domains associated with the distribution tenant.
-  final pulumi.Input<String> domain;
+  required final pulumi.Input<String> domain,
+
   /// Current status of the distribution tenant.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [DistributionTenantDomain].
-  /// [domain] Set of domains associated with the distribution tenant.
-  /// [status] Current status of the distribution tenant.
-  const DistributionTenantDomain({
-    required this.domain,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': domain,
-      'status': ?status,
-    };
+    return <String, dynamic>{'domain': domain, 'status': ?status};
   }
 
-  factory DistributionTenantDomain.fromMap(Map<String, dynamic> map) {
-    return DistributionTenantDomain(
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeInput(map['domain'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database principal role.
-enum DatabasePrincipalRole implements pulumi.PulumiEnum<String> {
+enum DatabasePrincipalRole(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAdmin("Admin"),
   valueIngestor("Ingestor"),
   valueMonitor("Monitor"),
@@ -9,16 +10,13 @@ enum DatabasePrincipalRole implements pulumi.PulumiEnum<String> {
   valueUnrestrictedViewer("UnrestrictedViewer"),
   valueViewer("Viewer");
 
-  const DatabasePrincipalRole(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabasePrincipalRole fromValue(String value) {
-    for (final item in DatabasePrincipalRole.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabasePrincipalRole value: $value');
-  }
+  static DatabasePrincipalRole fromValue(String value) => switch (value) {
+    "Admin" => .valueAdmin,
+    "Ingestor" => .valueIngestor,
+    "Monitor" => .valueMonitor,
+    "User" => .valueUser,
+    "UnrestrictedViewer" => .valueUnrestrictedViewer,
+    "Viewer" => .valueViewer,
+    _ => throw ArgumentError('Unknown DatabasePrincipalRole value: $value'),
+  };
 }

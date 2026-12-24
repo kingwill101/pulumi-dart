@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'droplet_snapshot_args.dart';
 import 'droplet_snapshot_state.dart';
 
@@ -231,14 +232,19 @@ import 'droplet_snapshot_state.dart';
 class DropletSnapshot extends pulumi.CustomResource {
   /// The date and time the Droplet snapshot was created.
   late final pulumi.Output<String> createdAt;
+
   /// The ID of the Droplet from which the snapshot will be taken.
   late final pulumi.Output<String> dropletId;
+
   /// The minimum size in gigabytes required for a Droplet to be created based on this snapshot.
   late final pulumi.Output<int> minDiskSize;
+
   /// A name for the Droplet snapshot.
   late final pulumi.Output<String> name;
+
   /// A list of DigitalOcean region "slugs" indicating where the droplet snapshot is available.
   late final pulumi.Output<List<String>> regions;
+
   /// The billable size of the Droplet snapshot in gigabytes.
   late final pulumi.Output<double> size;
 
@@ -251,16 +257,22 @@ class DropletSnapshot extends pulumi.CustomResource {
     DropletSnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dropletSnapshot:DropletSnapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/dropletSnapshot:DropletSnapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     dropletId = registerOutput<String>('dropletId');
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     size = registerOutput<double>('size');
   }
 
@@ -283,16 +295,22 @@ class DropletSnapshot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dropletSnapshot:DropletSnapshot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/dropletSnapshot:DropletSnapshot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     dropletId = registerOutput<String>('dropletId');
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     size = registerOutput<double>('size');
   }
 
@@ -308,8 +326,14 @@ class DropletSnapshot extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     dropletId = registerOutput<String>('dropletId');
     minDiskSize = registerOutput<int>('minDiskSize');
-    this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     size = registerOutput<double>('size');
   }
 }

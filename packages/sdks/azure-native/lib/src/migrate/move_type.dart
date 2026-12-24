@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the MoveType.
-enum MoveType implements pulumi.PulumiEnum<String> {
+enum MoveType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueRegionToRegion("RegionToRegion"),
   valueRegionToZone("RegionToZone");
 
-  const MoveType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MoveType fromValue(String value) {
-    for (final item in MoveType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MoveType value: $value');
-  }
+  static MoveType fromValue(String value) => switch (value) {
+    "RegionToRegion" => .valueRegionToRegion,
+    "RegionToZone" => .valueRegionToZone,
+    _ => throw ArgumentError('Unknown MoveType value: $value'),
+  };
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceStorageConfigStorageConfigKinesisStreamConfig {
+class const GetInstanceStorageConfigStorageConfigKinesisStreamConfig({
   /// ARN of the data stream.
-  final pulumi.Input<String> streamArn;
-
-  /// Creates a new [GetInstanceStorageConfigStorageConfigKinesisStreamConfig].
-  /// [streamArn] ARN of the data stream.
-  const GetInstanceStorageConfigStorageConfigKinesisStreamConfig({
-    required this.streamArn,
-  });
-
+  required final pulumi.Input<String> streamArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'streamArn': streamArn,
-    };
+    return <String, dynamic>{'streamArn': streamArn};
   }
 
-  factory GetInstanceStorageConfigStorageConfigKinesisStreamConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstanceStorageConfigStorageConfigKinesisStreamConfig(
-      streamArn: pulumi.Input.fromValue(map['streamArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      streamArn: pulumi.decodeInput(map['streamArn'], pulumi.decodeString),
     );
   }
 }

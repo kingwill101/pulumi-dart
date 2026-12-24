@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentQnaIntentConfigurationDataSourceConfigurationBedrockKnowledgeStoreConfigurationExactResponseFields {
+class const V2modelsIntentQnaIntentConfigurationDataSourceConfigurationBedrockKnowledgeStoreConfigurationExactResponseFields({
   /// Field name for the answer.
-  final pulumi.Input<String?>? answerField;
-
-  /// Creates a new [V2modelsIntentQnaIntentConfigurationDataSourceConfigurationBedrockKnowledgeStoreConfigurationExactResponseFields].
-  /// [answerField] Field name for the answer.
-  const V2modelsIntentQnaIntentConfigurationDataSourceConfigurationBedrockKnowledgeStoreConfigurationExactResponseFields({
-    this.answerField,
-  });
-
+  final pulumi.Input<String?>? answerField,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'answerField': ?answerField,
-    };
+    return <String, dynamic>{'answerField': ?answerField};
   }
 
-  factory V2modelsIntentQnaIntentConfigurationDataSourceConfigurationBedrockKnowledgeStoreConfigurationExactResponseFields.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentQnaIntentConfigurationDataSourceConfigurationBedrockKnowledgeStoreConfigurationExactResponseFields(
-      answerField: (() { final guardedValue = map['answerField']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      answerField: pulumi.decodeOptionalInput(
+        map['answerField'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

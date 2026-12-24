@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Drill asset properties.
-class AssetPropertiesOfDrillResponse {
+class const AssetPropertiesOfDrillResponse({
   /// Region where Drill's internal resources will be created.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// Resource group where Drill's internal resources will be created. If not specified, defaults to 'AzureResilienceManagementDrills'. This value is immutable after drill creation.
-  final pulumi.Input<String?>? resourceGroup;
+  final pulumi.Input<String?>? resourceGroup,
+
   /// Subscription where Drill's internal resources will be created.
-  final pulumi.Input<String> subscription;
-
-  /// Creates a new [AssetPropertiesOfDrillResponse].
-  /// [region] Region where Drill's internal resources will be created.
-  /// [resourceGroup] Resource group where Drill's internal resources will be created. If not specified, defaults to 'AzureResilienceManagementDrills'. This value is immutable after drill creation.
-  /// [subscription] Subscription where Drill's internal resources will be created.
-  const AssetPropertiesOfDrillResponse({
-    required this.region,
-    this.resourceGroup,
-    required this.subscription,
-  });
-
+  required final pulumi.Input<String> subscription,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': region,
@@ -29,11 +21,17 @@ class AssetPropertiesOfDrillResponse {
     };
   }
 
-  factory AssetPropertiesOfDrillResponse.fromMap(Map<String, dynamic> map) {
-    return AssetPropertiesOfDrillResponse(
-      region: pulumi.Input.fromValue(map['region'] as String),
-      resourceGroup: (() { final guardedValue = map['resourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscription: pulumi.Input.fromValue(map['subscription'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      resourceGroup: pulumi.decodeOptionalInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      subscription: pulumi.decodeInput(
+        map['subscription'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

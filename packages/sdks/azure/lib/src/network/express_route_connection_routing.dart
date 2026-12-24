@@ -1,45 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_connection_routing_propagated_route_table.dart';
 
-class ExpressRouteConnectionRouting {
+class const ExpressRouteConnectionRouting({
   /// The ID of the Virtual Hub Route Table associated with this Express Route Connection.
-  final pulumi.Input<String?>? associatedRouteTableId;
+  final pulumi.Input<String?>? associatedRouteTableId,
+
   /// The ID of the Route Map associated with this Express Route Connection for inbound routes.
-  final pulumi.Input<String?>? inboundRouteMapId;
+  final pulumi.Input<String?>? inboundRouteMapId,
+
   /// The ID of the Route Map associated with this Express Route Connection for outbound routes.
-  final pulumi.Input<String?>? outboundRouteMapId;
+  final pulumi.Input<String?>? outboundRouteMapId,
+
   /// A `propagatedRouteTable` block as defined below.
-  final pulumi.Input<ExpressRouteConnectionRoutingPropagatedRouteTable?>? propagatedRouteTable;
-
-  /// Creates a new [ExpressRouteConnectionRouting].
-  /// [associatedRouteTableId] The ID of the Virtual Hub Route Table associated with this Express Route Connection.
-  /// [inboundRouteMapId] The ID of the Route Map associated with this Express Route Connection for inbound routes.
-  /// [outboundRouteMapId] The ID of the Route Map associated with this Express Route Connection for outbound routes.
-  /// [propagatedRouteTable] A `propagatedRouteTable` block as defined below.
-  const ExpressRouteConnectionRouting({
-    this.associatedRouteTableId,
-    this.inboundRouteMapId,
-    this.outboundRouteMapId,
-    this.propagatedRouteTable,
-  });
-
+  final pulumi.Input<ExpressRouteConnectionRoutingPropagatedRouteTable?>?
+  propagatedRouteTable,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associatedRouteTableId': ?associatedRouteTableId,
       'inboundRouteMapId': ?inboundRouteMapId,
       'outboundRouteMapId': ?outboundRouteMapId,
-      'propagatedRouteTable': ?pulumi.Input.mapOptionalInputValue<ExpressRouteConnectionRoutingPropagatedRouteTable, Map<String, dynamic>>(propagatedRouteTable, (value) => value.toMap()),
+      'propagatedRouteTable':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExpressRouteConnectionRoutingPropagatedRouteTable,
+            Map<String, dynamic>
+          >(propagatedRouteTable, (value) => value.toMap()),
     };
   }
 
-  factory ExpressRouteConnectionRouting.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteConnectionRouting(
-      associatedRouteTableId: (() { final guardedValue = map['associatedRouteTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inboundRouteMapId: (() { final guardedValue = map['inboundRouteMapId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundRouteMapId: (() { final guardedValue = map['outboundRouteMapId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      propagatedRouteTable: (() { final guardedValue = map['propagatedRouteTable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExpressRouteConnectionRoutingPropagatedRouteTable.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associatedRouteTableId: pulumi.decodeOptionalInput(
+        map['associatedRouteTableId'],
+        pulumi.decodeString,
+      ),
+      inboundRouteMapId: pulumi.decodeOptionalInput(
+        map['inboundRouteMapId'],
+        pulumi.decodeString,
+      ),
+      outboundRouteMapId: pulumi.decodeOptionalInput(
+        map['outboundRouteMapId'],
+        pulumi.decodeString,
+      ),
+      propagatedRouteTable: pulumi.decodeOptionalObjectInput(
+        map['propagatedRouteTable'],
+        ExpressRouteConnectionRoutingPropagatedRouteTable.fromMap,
+      ),
     );
   }
 }

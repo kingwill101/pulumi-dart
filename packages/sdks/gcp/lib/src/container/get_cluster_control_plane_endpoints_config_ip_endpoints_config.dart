@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterControlPlaneEndpointsConfigIpEndpointsConfig {
+class const GetClusterControlPlaneEndpointsConfigIpEndpointsConfig({
   /// Controls whether to allow direct IP access.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterControlPlaneEndpointsConfigIpEndpointsConfig].
-  /// [enabled] Controls whether to allow direct IP access.
-  const GetClusterControlPlaneEndpointsConfigIpEndpointsConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterControlPlaneEndpointsConfigIpEndpointsConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterControlPlaneEndpointsConfigIpEndpointsConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

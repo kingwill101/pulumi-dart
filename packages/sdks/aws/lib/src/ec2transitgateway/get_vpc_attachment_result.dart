@@ -1,71 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_vpc_attachment_filter.dart';
 
 /// Result data returned by getVpcAttachment.
-class GetVpcAttachmentResult {
+class const GetVpcAttachmentResult({
   /// Whether Appliance Mode support is enabled.
-  final String? applianceModeSupport;
+  final String? applianceModeSupport,
+
   /// ARN of the attachment.
-  final String? arn;
+  final String? arn,
+
   /// Whether DNS support is enabled.
-  final String? dnsSupport;
-  final List<GetVpcAttachmentFilter>? filters;
+  final String? dnsSupport,
+  final List<GetVpcAttachmentFilter>? filters,
+
   /// EC2 Transit Gateway VPC Attachment identifier
-  final String? id;
+  final String? id,
+
   /// Whether IPv6 support is enabled.
-  final String? ipv6Support;
-  final String? region;
+  final String? ipv6Support,
+  final String? region,
+
   /// Whether Security Group Referencing Support is enabled.
-  final String? securityGroupReferencingSupport;
+  final String? securityGroupReferencingSupport,
+
   /// Identifiers of EC2 Subnets.
-  final List<String>? subnetIds;
+  final List<String>? subnetIds,
+
   /// Key-value tags for the EC2 Transit Gateway VPC Attachment
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// EC2 Transit Gateway identifier
-  final String? transitGatewayId;
+  final String? transitGatewayId,
+
   /// Identifier of EC2 VPC.
-  final String? vpcId;
+  final String? vpcId,
+
   /// Identifier of the AWS account that owns the EC2 VPC.
-  final String? vpcOwnerId;
-
-  /// Creates a new [GetVpcAttachmentResult].
-  /// [applianceModeSupport] Whether Appliance Mode support is enabled.
-  /// [arn] ARN of the attachment.
-  /// [dnsSupport] Whether DNS support is enabled.
-  /// [filters] Optional.
-  /// [id] EC2 Transit Gateway VPC Attachment identifier
-  /// [ipv6Support] Whether IPv6 support is enabled.
-  /// [region] Optional.
-  /// [securityGroupReferencingSupport] Whether Security Group Referencing Support is enabled.
-  /// [subnetIds] Identifiers of EC2 Subnets.
-  /// [tags] Key-value tags for the EC2 Transit Gateway VPC Attachment
-  /// [transitGatewayId] EC2 Transit Gateway identifier
-  /// [vpcId] Identifier of EC2 VPC.
-  /// [vpcOwnerId] Identifier of the AWS account that owns the EC2 VPC.
-  const GetVpcAttachmentResult({
-    this.applianceModeSupport,
-    this.arn,
-    this.dnsSupport,
-    this.filters,
-    this.id,
-    this.ipv6Support,
-    this.region,
-    this.securityGroupReferencingSupport,
-    this.subnetIds,
-    this.tags,
-    this.transitGatewayId,
-    this.vpcId,
-    this.vpcOwnerId,
-  });
-
+  final String? vpcOwnerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applianceModeSupport': ?applianceModeSupport,
       'arn': ?arn,
       'dnsSupport': ?dnsSupport,
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVpcAttachmentFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetVpcAttachmentFilter, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
       'ipv6Support': ?ipv6Support,
       'region': ?region,
@@ -78,21 +66,43 @@ class GetVpcAttachmentResult {
     };
   }
 
-  factory GetVpcAttachmentResult.fromMap(Map<String, dynamic> map) {
-    return GetVpcAttachmentResult(
-      applianceModeSupport: (() { final guardedValue = map['applianceModeSupport']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnsSupport: (() { final guardedValue = map['dnsSupport']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVpcAttachmentFilter>(guardedValue, (value) => GetVpcAttachmentFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipv6Support: (() { final guardedValue = map['ipv6Support']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securityGroupReferencingSupport: (() { final guardedValue = map['securityGroupReferencingSupport']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      transitGatewayId: (() { final guardedValue = map['transitGatewayId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vpcOwnerId: (() { final guardedValue = map['vpcOwnerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applianceModeSupport: pulumi.decodeOptional(
+        map['applianceModeSupport'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      dnsSupport: pulumi.decodeOptional(map['dnsSupport'], pulumi.decodeString),
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetVpcAttachmentFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipv6Support: pulumi.decodeOptional(
+        map['ipv6Support'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      securityGroupReferencingSupport: pulumi.decodeOptional(
+        map['securityGroupReferencingSupport'],
+        pulumi.decodeString,
+      ),
+      subnetIds: pulumi.decodeOptional(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      transitGatewayId: pulumi.decodeOptional(
+        map['transitGatewayId'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptional(map['vpcId'], pulumi.decodeString),
+      vpcOwnerId: pulumi.decodeOptional(map['vpcOwnerId'], pulumi.decodeString),
     );
   }
 }

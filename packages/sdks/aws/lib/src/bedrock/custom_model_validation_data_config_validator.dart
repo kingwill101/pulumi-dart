@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomModelValidationDataConfigValidator {
+class const CustomModelValidationDataConfigValidator({
   /// S3 URI where the validation data is stored.
-  final pulumi.Input<String> s3Uri;
-
-  /// Creates a new [CustomModelValidationDataConfigValidator].
-  /// [s3Uri] S3 URI where the validation data is stored.
-  const CustomModelValidationDataConfigValidator({
-    required this.s3Uri,
-  });
-
+  required final pulumi.Input<String> s3Uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      's3Uri': s3Uri,
-    };
+    return <String, dynamic>{'s3Uri': s3Uri};
   }
 
-  factory CustomModelValidationDataConfigValidator.fromMap(Map<String, dynamic> map) {
-    return CustomModelValidationDataConfigValidator(
-      s3Uri: pulumi.Input.fromValue(map['s3Uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(s3Uri: pulumi.decodeInput(map['s3Uri'], pulumi.decodeString));
   }
 }

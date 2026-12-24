@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DatabasePrincipalAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_database_principal_assignment_args_doc}
-class DatabasePrincipalAssignmentArgs {
+class const DatabasePrincipalAssignmentArgs({
   /// The name of the database in the Kusto pool.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the Kusto pool.
-  final pulumi.Input<String> kustoPoolName;
+  required final pulumi.Input<String> kustoPoolName,
+
   /// The name of the Kusto principalAssignment.
-  final pulumi.Input<String?>? principalAssignmentName;
+  final pulumi.Input<String?>? principalAssignmentName,
+
   /// The principal ID assigned to the database principal. It can be a user email, application ID, or security group name.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// Principal type.
-  final pulumi.Input<dynamic> principalType;
+  required final pulumi.Input<dynamic> principalType,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Database principal role.
-  final pulumi.Input<dynamic> role;
+  required final pulumi.Input<dynamic> role,
+
   /// The tenant id of the principal
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The name of the workspace
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [DatabasePrincipalAssignmentArgs].
-  /// [databaseName] The name of the database in the Kusto pool.
-  /// [kustoPoolName] The name of the Kusto pool.
-  /// [principalAssignmentName] The name of the Kusto principalAssignment.
-  /// [principalId] The principal ID assigned to the database principal. It can be a user email, application ID, or security group name.
-  /// [principalType] Principal type.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [role] Database principal role.
-  /// [tenantId] The tenant id of the principal
-  /// [workspaceName] The name of the workspace
-  const DatabasePrincipalAssignmentArgs({
-    required this.databaseName,
-    required this.kustoPoolName,
-    this.principalAssignmentName,
-    required this.principalId,
-    required this.principalType,
-    required this.resourceGroupName,
-    required this.role,
-    this.tenantId,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -62,17 +48,35 @@ class DatabasePrincipalAssignmentArgs {
     };
   }
 
-  factory DatabasePrincipalAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return DatabasePrincipalAssignmentArgs(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      kustoPoolName: pulumi.Input.fromValue(map['kustoPoolName'] as String),
-      principalAssignmentName: (() { final guardedValue = map['principalAssignmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      principalType: pulumi.Input.fromValue(map['principalType']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      role: pulumi.Input.fromValue(map['role']),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      kustoPoolName: pulumi.decodeInput(
+        map['kustoPoolName'],
+        pulumi.decodeString,
+      ),
+      principalAssignmentName: pulumi.decodeOptionalInput(
+        map['principalAssignmentName'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      principalType: pulumi.decodeInput(map['principalType'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeInput(map['role'], (value) => value),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

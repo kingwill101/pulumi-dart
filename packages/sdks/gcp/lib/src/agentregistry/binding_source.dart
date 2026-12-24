@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BindingSource {
+class const BindingSource({
   /// The identifier of the source Agent. Format: `urn:agent:{publisher}:{namespace}:{name}`
-  final pulumi.Input<String> identifier;
-
-  /// Creates a new [BindingSource].
-  /// [identifier] The identifier of the source Agent. Format: `urn:agent:{publisher}:{namespace}:{name}`
-  const BindingSource({
-    required this.identifier,
-  });
-
+  required final pulumi.Input<String> identifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identifier': identifier,
-    };
+    return <String, dynamic>{'identifier': identifier};
   }
 
-  factory BindingSource.fromMap(Map<String, dynamic> map) {
-    return BindingSource(
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
     );
   }
 }

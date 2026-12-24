@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayPolicyRuleSettingsPayloadLog {
+class const ZeroTrustGatewayPolicyRuleSettingsPayloadLog({
   /// Enable DLP payload logging for this rule.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ZeroTrustGatewayPolicyRuleSettingsPayloadLog].
-  /// [enabled] Enable DLP payload logging for this rule.
-  const ZeroTrustGatewayPolicyRuleSettingsPayloadLog({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ZeroTrustGatewayPolicyRuleSettingsPayloadLog.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPolicyRuleSettingsPayloadLog(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

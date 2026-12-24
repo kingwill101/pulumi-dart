@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_settings_args.dart';
 import 'account_settings_minimum_throughput_billing_commitment.dart';
 import 'account_settings_state.dart';
@@ -142,7 +143,9 @@ import 'account_settings_state.dart';
 /// ```
 class AccountSettings extends pulumi.CustomResource {
   /// Minimum throughput billing commitment configuration. Detailed below.
-  late final pulumi.Output<AccountSettingsMinimumThroughputBillingCommitment?> minimumThroughputBillingCommitment;
+  late final pulumi.Output<AccountSettingsMinimumThroughputBillingCommitment?>
+  minimumThroughputBillingCommitment;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -155,12 +158,19 @@ class AccountSettings extends pulumi.CustomResource {
     AccountSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/accountSettings:AccountSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    minimumThroughputBillingCommitment = registerOutput<AccountSettingsMinimumThroughputBillingCommitment?>('minimumThroughputBillingCommitment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettingsMinimumThroughputBillingCommitment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:kinesis/accountSettings:AccountSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    minimumThroughputBillingCommitment =
+        registerOutput<AccountSettingsMinimumThroughputBillingCommitment?>(
+          'minimumThroughputBillingCommitment',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountSettingsMinimumThroughputBillingCommitment.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
   }
 
@@ -183,12 +193,19 @@ class AccountSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/accountSettings:AccountSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    minimumThroughputBillingCommitment = registerOutput<AccountSettingsMinimumThroughputBillingCommitment?>('minimumThroughputBillingCommitment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettingsMinimumThroughputBillingCommitment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:kinesis/accountSettings:AccountSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    minimumThroughputBillingCommitment =
+        registerOutput<AccountSettingsMinimumThroughputBillingCommitment?>(
+          'minimumThroughputBillingCommitment',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountSettingsMinimumThroughputBillingCommitment.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
   }
 
@@ -201,7 +218,14 @@ class AccountSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    minimumThroughputBillingCommitment = registerOutput<AccountSettingsMinimumThroughputBillingCommitment?>('minimumThroughputBillingCommitment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettingsMinimumThroughputBillingCommitment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    minimumThroughputBillingCommitment =
+        registerOutput<AccountSettingsMinimumThroughputBillingCommitment?>(
+          'minimumThroughputBillingCommitment',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountSettingsMinimumThroughputBillingCommitment.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
   }
 }

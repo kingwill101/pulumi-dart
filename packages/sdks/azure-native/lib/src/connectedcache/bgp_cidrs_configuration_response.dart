@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Mcc cache node Bgp Cidr details.
-class BgpCidrsConfigurationResponse {
+class const BgpCidrsConfigurationResponse({
   /// Mcc cache node Bgp Cidr details.
-  final pulumi.Input<List<String>> bgpCidrs;
-
-  /// Creates a new [BgpCidrsConfigurationResponse].
-  /// [bgpCidrs] Mcc cache node Bgp Cidr details.
-  const BgpCidrsConfigurationResponse({
-    required this.bgpCidrs,
-  });
-
+  required final pulumi.Input<List<String>> bgpCidrs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bgpCidrs': bgpCidrs,
-    };
+    return <String, dynamic>{'bgpCidrs': bgpCidrs};
   }
 
-  factory BgpCidrsConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return BgpCidrsConfigurationResponse(
-      bgpCidrs: pulumi.Input.fromValue((map['bgpCidrs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bgpCidrs: pulumi.decodeInput(
+        map['bgpCidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

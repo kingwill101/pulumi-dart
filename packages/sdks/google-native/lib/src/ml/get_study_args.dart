@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStudy.
 /// {@endtemplate}
 /// {@macro pulumi_ml_v1_get_study_args_doc}
-class GetStudyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> studyId;
-
-  /// Creates a new [GetStudyArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [studyId] Required.
-  const GetStudyArgs({
-    required this.location,
-    this.project,
-    required this.studyId,
-  });
-
+class const GetStudyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> studyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetStudyArgs {
     };
   }
 
-  factory GetStudyArgs.fromMap(Map<String, dynamic> map) {
-    return GetStudyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      studyId: pulumi.Input.fromValue(map['studyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      studyId: pulumi.decodeInput(map['studyId'], pulumi.decodeString),
     );
   }
 }

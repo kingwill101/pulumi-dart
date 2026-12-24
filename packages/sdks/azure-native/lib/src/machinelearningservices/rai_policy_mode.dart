@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Content Filters mode.
-enum RaiPolicyMode implements pulumi.PulumiEnum<String> {
+enum RaiPolicyMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDefault("Default"),
   valueDeferred("Deferred"),
   valueBlocking("Blocking");
 
-  const RaiPolicyMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RaiPolicyMode fromValue(String value) {
-    for (final item in RaiPolicyMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RaiPolicyMode value: $value');
-  }
+  static RaiPolicyMode fromValue(String value) => switch (value) {
+    "Default" => .valueDefault,
+    "Deferred" => .valueDeferred,
+    "Blocking" => .valueBlocking,
+    _ => throw ArgumentError('Unknown RaiPolicyMode value: $value'),
+  };
 }

@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertPolicyAlertStrategyNotificationRateLimit {
+class const AlertPolicyAlertStrategyNotificationRateLimit({
   /// Not more than one notification per period.
   /// A duration in seconds with up to nine fractional digits, terminated by 's'. Example "60.5s".
-  final pulumi.Input<String?>? period;
-
-  /// Creates a new [AlertPolicyAlertStrategyNotificationRateLimit].
-  /// [period] Not more than one notification per period.
-  const AlertPolicyAlertStrategyNotificationRateLimit({
-    this.period,
-  });
-
+  final pulumi.Input<String?>? period,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'period': ?period,
-    };
+    return <String, dynamic>{'period': ?period};
   }
 
-  factory AlertPolicyAlertStrategyNotificationRateLimit.fromMap(Map<String, dynamic> map) {
-    return AlertPolicyAlertStrategyNotificationRateLimit(
-      period: (() { final guardedValue = map['period']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      period: pulumi.decodeOptionalInput(map['period'], pulumi.decodeString),
     );
   }
 }

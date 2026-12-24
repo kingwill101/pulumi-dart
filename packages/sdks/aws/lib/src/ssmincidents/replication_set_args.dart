@@ -1,17 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_set_region.dart';
 
 /// {@template pulumi_ssmincidents_replication_set_replication_set_args_doc}
 /// The set of arguments for ReplicationSet.
 /// {@endtemplate}
 /// {@macro pulumi_ssmincidents_replication_set_replication_set_args_doc}
-class ReplicationSetArgs {
+class const ReplicationSetArgs({
   /// The replication set's Regions. Use `regions` instead.
-  final pulumi.Input<List<ReplicationSetRegion>?>? region;
+  final pulumi.Input<List<ReplicationSetRegion>?>? region,
+
   /// The replication set's Regions.
-  final pulumi.Input<List<ReplicationSetRegion>?>? regions;
+  final pulumi.Input<List<ReplicationSetRegion>?>? regions,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// For information about the maximum allowed number of Regions and tag value constraints, see [CreateReplicationSet in the *AWS Systems Manager Incident Manager API Reference*](https://docs.aws.amazon.com/incident-manager/latest/APIReference/API_CreateReplicationSet.html).
@@ -25,31 +28,52 @@ class ReplicationSetArgs {
   /// &gt; **NOTE:** You must either use AWS-owned keys on all regions of a replication set, or customer managed keys. To change between an AWS owned key and a customer managed key, a replication set and it associated data must be deleted and recreated.
   ///
   /// &gt; **NOTE:** If possible, create all the customer managed keys you need (using the deploy command) before you create the replication set, or create the keys and replication set in the same deploy command. Otherwise, to delete a replication set, you must run one deploy command to delete the replication set and another to delete the AWS KMS keys used by the replication set. Deleting the AWS KMS keys before deleting the replication set results in an error. In that case, you must manually reenable the deleted key using the AWS Management Console before you can delete the replication set.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ReplicationSetArgs].
-  /// [region] The replication set's Regions. Use `regions` instead.
-  /// [regions] The replication set's Regions.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const ReplicationSetArgs({
-    this.region,
-    this.regions,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'region': ?pulumi.Input.mapOptionalInputValue<List<ReplicationSetRegion>, List<Map<String, dynamic>>>(region, (value) => pulumi.Input.encodeList<ReplicationSetRegion, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'regions': ?pulumi.Input.mapOptionalInputValue<List<ReplicationSetRegion>, List<Map<String, dynamic>>>(regions, (value) => pulumi.Input.encodeList<ReplicationSetRegion, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'region':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ReplicationSetRegion>,
+            List<Map<String, dynamic>>
+          >(
+            region,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReplicationSetRegion,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'regions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ReplicationSetRegion>,
+            List<Map<String, dynamic>>
+          >(
+            regions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReplicationSetRegion,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
     };
   }
 
-  factory ReplicationSetArgs.fromMap(Map<String, dynamic> map) {
-    return ReplicationSetArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ReplicationSetRegion>(guardedValue, (value) => ReplicationSetRegion.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(
+        map['region'],
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+      regions: pulumi.decodeOptionalInput(
+        map['regions'],
+        (value) => pulumi.decodeObjectList(value, ReplicationSetRegion.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

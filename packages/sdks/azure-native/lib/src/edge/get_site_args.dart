@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSite.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_site_args_doc}
-class GetSiteArgs {
+class const GetSiteArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Site
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetSiteArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] The name of the Site
-  const GetSiteArgs({
-    required this.resourceGroupName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetSiteArgs {
     };
   }
 
-  factory GetSiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetSiteArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

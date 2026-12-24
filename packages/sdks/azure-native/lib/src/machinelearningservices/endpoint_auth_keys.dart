@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Keys for endpoint authentication.
-class EndpointAuthKeys {
+class const EndpointAuthKeys({
   /// The primary key.
-  final pulumi.Input<String?>? primaryKey;
+  final pulumi.Input<String?>? primaryKey,
+
   /// The secondary key.
-  final pulumi.Input<String?>? secondaryKey;
-
-  /// Creates a new [EndpointAuthKeys].
-  /// [primaryKey] The primary key.
-  /// [secondaryKey] The secondary key.
-  const EndpointAuthKeys({
-    this.primaryKey,
-    this.secondaryKey,
-  });
-
+  final pulumi.Input<String?>? secondaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryKey': ?primaryKey,
@@ -24,10 +17,16 @@ class EndpointAuthKeys {
     };
   }
 
-  factory EndpointAuthKeys.fromMap(Map<String, dynamic> map) {
-    return EndpointAuthKeys(
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryKey: pulumi.decodeOptionalInput(
+        map['primaryKey'],
+        pulumi.decodeString,
+      ),
+      secondaryKey: pulumi.decodeOptionalInput(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

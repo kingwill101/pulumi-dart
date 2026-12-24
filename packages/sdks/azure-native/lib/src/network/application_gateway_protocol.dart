@@ -1,22 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The protocol used for the probe.
-enum ApplicationGatewayProtocol implements pulumi.PulumiEnum<String> {
+enum ApplicationGatewayProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHttp("Http"),
   valueHttps("Https"),
   valueTcp("Tcp"),
   valueTls("Tls");
 
-  const ApplicationGatewayProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApplicationGatewayProtocol fromValue(String value) {
-    for (final item in ApplicationGatewayProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApplicationGatewayProtocol value: $value');
-  }
+  static ApplicationGatewayProtocol fromValue(String value) => switch (value) {
+    "Http" => .valueHttp,
+    "Https" => .valueHttps,
+    "Tcp" => .valueTcp,
+    "Tls" => .valueTls,
+    _ => throw ArgumentError(
+      'Unknown ApplicationGatewayProtocol value: $value',
+    ),
+  };
 }

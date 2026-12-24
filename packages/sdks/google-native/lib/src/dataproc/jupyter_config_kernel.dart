@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Kernel
-enum JupyterConfigKernel implements pulumi.PulumiEnum<String> {
+enum JupyterConfigKernel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   kernelUnspecified("KERNEL_UNSPECIFIED"),
   python("PYTHON"),
   scala("SCALA");
 
-  const JupyterConfigKernel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JupyterConfigKernel fromValue(String value) {
-    for (final item in JupyterConfigKernel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JupyterConfigKernel value: $value');
-  }
+  static JupyterConfigKernel fromValue(String value) => switch (value) {
+    "KERNEL_UNSPECIFIED" => .kernelUnspecified,
+    "PYTHON" => .python,
+    "SCALA" => .scala,
+    _ => throw ArgumentError('Unknown JupyterConfigKernel value: $value'),
+  };
 }

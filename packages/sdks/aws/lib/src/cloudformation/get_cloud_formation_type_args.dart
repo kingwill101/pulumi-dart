@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudFormationType.
 /// {@endtemplate}
 /// {@macro pulumi_cloudformation_get_cloud_formation_type_get_cloud_formation_type_args_doc}
-class GetCloudFormationTypeArgs {
+class const GetCloudFormationTypeArgs({
   /// ARN of the CloudFormation Type. For example, `arn:aws:cloudformation:us-west-2::type/resource/AWS-EC2-VPC`.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// CloudFormation Registry Type. For example, `RESOURCE`.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// CloudFormation Type name. For example, `AWS::EC2::VPC`.
-  final pulumi.Input<String?>? typeName;
+  final pulumi.Input<String?>? typeName,
+
   /// Identifier of the CloudFormation Type version.
-  final pulumi.Input<String?>? versionId;
-
-  /// Creates a new [GetCloudFormationTypeArgs].
-  /// [arn] ARN of the CloudFormation Type. For example, `arn:aws:cloudformation:us-west-2::type/resource/AWS-EC2-VPC`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [type] CloudFormation Registry Type. For example, `RESOURCE`.
-  /// [typeName] CloudFormation Type name. For example, `AWS::EC2::VPC`.
-  /// [versionId] Identifier of the CloudFormation Type version.
-  const GetCloudFormationTypeArgs({
-    this.arn,
-    this.region,
-    this.type,
-    this.typeName,
-    this.versionId,
-  });
-
+  final pulumi.Input<String?>? versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -42,13 +32,19 @@ class GetCloudFormationTypeArgs {
     };
   }
 
-  factory GetCloudFormationTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudFormationTypeArgs(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      typeName: (() { final guardedValue = map['typeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      versionId: (() { final guardedValue = map['versionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      typeName: pulumi.decodeOptionalInput(
+        map['typeName'],
+        pulumi.decodeString,
+      ),
+      versionId: pulumi.decodeOptionalInput(
+        map['versionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

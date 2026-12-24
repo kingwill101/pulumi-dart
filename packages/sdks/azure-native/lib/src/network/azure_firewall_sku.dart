@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of an Azure Firewall.
-class AzureFirewallSku {
+class const AzureFirewallSku({
   /// Name of an Azure Firewall SKU.
-  final pulumi.Input<dynamic>? name;
+  final pulumi.Input<dynamic>? name,
+
   /// Tier of an Azure Firewall.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [AzureFirewallSku].
-  /// [name] Name of an Azure Firewall SKU.
-  /// [tier] Tier of an Azure Firewall.
-  const AzureFirewallSku({
-    this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'name': ?name, 'tier': ?tier};
   }
 
-  factory AzureFirewallSku.fromMap(Map<String, dynamic> map) {
-    return AzureFirewallSku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

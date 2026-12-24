@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'document_args.dart';
 import 'document_state.dart';
 
@@ -905,10 +906,13 @@ import 'document_state.dart';
 class Document extends pulumi.CustomResource {
   /// The collection ID, relative to database. For example: chatrooms or chatrooms/my-document/private-messages.
   late final pulumi.Output<String> collection;
+
   /// Creation timestamp in RFC3339 format.
   late final pulumi.Output<String> createTime;
+
   /// The Firestore database id. Defaults to `"(default)"`.
   late final pulumi.Output<String?> database;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -916,18 +920,24 @@ class Document extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The client-assigned document ID to use for this document during creation.
   late final pulumi.Output<String> documentId;
+
   /// The document's [fields](https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents) formated as a json string.
   late final pulumi.Output<String> fields;
+
   /// A server defined name for this document. Format:
   /// `projects/{{project_id}}/databases/{{database_id}}/documents/{{path}}/{{document_id}}`
   late final pulumi.Output<String> name;
+
   /// A relative path to the collection this document exists within
   late final pulumi.Output<String> path;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Last update timestamp in RFC3339 format.
   late final pulumi.Output<String> updateTime;
 
@@ -940,11 +950,11 @@ class Document extends pulumi.CustomResource {
     DocumentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/document:Document',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firestore/document:Document',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     collection = registerOutput<String>('collection');
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
@@ -976,11 +986,11 @@ class Document extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/document:Document',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firestore/document:Document',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     collection = registerOutput<String>('collection');
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
@@ -1008,7 +1018,7 @@ class Document extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     documentId = registerOutput<String>('documentId');
     fields = registerOutput<String>('fields');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     path = registerOutput<String>('path');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');

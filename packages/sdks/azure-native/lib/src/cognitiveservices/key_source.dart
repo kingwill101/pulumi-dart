@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enumerates the possible value of keySource for Encryption
-enum KeySource implements pulumi.PulumiEnum<String> {
+enum KeySource(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMicrosoftCognitiveServices("Microsoft.CognitiveServices"),
   valueMicrosoftKeyVault("Microsoft.KeyVault");
 
-  const KeySource(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KeySource fromValue(String value) {
-    for (final item in KeySource.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KeySource value: $value');
-  }
+  static KeySource fromValue(String value) => switch (value) {
+    "Microsoft.CognitiveServices" => .valueMicrosoftCognitiveServices,
+    "Microsoft.KeyVault" => .valueMicrosoftKeyVault,
+    _ => throw ArgumentError('Unknown KeySource value: $value'),
+  };
 }

@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for invokeArray.
 /// {@endtemplate}
 /// {@macro pulumi_index_invoke_array_args_doc}
-class InvokeArrayArgs {
-  final pulumi.Input<String> value;
-
-  /// Creates a new [InvokeArrayArgs].
-  /// [value] Required.
-  const InvokeArrayArgs({
-    required this.value,
-  });
-
+class const InvokeArrayArgs({
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory InvokeArrayArgs.fromMap(Map<String, dynamic> map) {
-    return InvokeArrayArgs(
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

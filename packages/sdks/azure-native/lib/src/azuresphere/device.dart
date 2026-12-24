@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'device_args.dart';
 import 'system_data_response.dart';
 
@@ -167,24 +168,34 @@ import 'system_data_response.dart';
 class Device extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// SKU of the chip
   late final pulumi.Output<String> chipSku;
+
   /// Device ID
   late final pulumi.Output<String?> deviceId;
+
   /// OS version available for installation when update requested
   late final pulumi.Output<String> lastAvailableOsVersion;
+
   /// OS version running on device when update requested
   late final pulumi.Output<String> lastInstalledOsVersion;
+
   /// Time when update requested and new OS version available
   late final pulumi.Output<String> lastOsUpdateUtc;
+
   /// Time when update was last requested
   late final pulumi.Output<String> lastUpdateRequestUtc;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The status of the last operation.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -192,16 +203,13 @@ class Device extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Device]. {@macro pulumi_azuresphere_device_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Device(
-    String name, {
-    DeviceArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:azuresphere:Device',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Device(String name, {DeviceArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:azuresphere:Device',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     chipSku = registerOutput<String>('chipSku');
     deviceId = registerOutput<String?>('deviceId');
@@ -211,7 +219,11 @@ class Device extends pulumi.CustomResource {
     lastUpdateRequestUtc = registerOutput<String>('lastUpdateRequestUtc');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -231,9 +243,13 @@ class Device extends pulumi.CustomResource {
     lastInstalledOsVersion = registerOutput<String>('lastInstalledOsVersion');
     lastOsUpdateUtc = registerOutput<String>('lastOsUpdateUtc');
     lastUpdateRequestUtc = registerOutput<String>('lastUpdateRequestUtc');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

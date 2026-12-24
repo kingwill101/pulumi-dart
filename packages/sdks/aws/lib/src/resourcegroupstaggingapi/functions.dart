@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_required_tags_args.dart';
 import 'get_required_tags_result.dart';
 import 'get_resources_args.dart';
@@ -118,11 +119,13 @@ pulumi.Output<GetRequiredTagsResult> getRequiredTagsOutput(
   GetRequiredTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:resourcegroupstaggingapi/getRequiredTags:getRequiredTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRequiredTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:resourcegroupstaggingapi/getRequiredTags:getRequiredTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRequiredTagsResult.fromMap);
 }
 
 /// Provides details about resource tagging.
@@ -495,9 +498,11 @@ pulumi.Output<GetResourcesResult> getResourcesOutput(
   GetResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:resourcegroupstaggingapi/getResources:getResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:resourcegroupstaggingapi/getResources:getResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcesResult.fromMap);
 }

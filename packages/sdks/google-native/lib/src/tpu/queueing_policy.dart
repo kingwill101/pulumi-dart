@@ -1,52 +1,62 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'interval.dart';
 
 /// Defines the policy of the QueuedRequest.
-class QueueingPolicy {
+class const QueueingPolicy({
   /// A relative time after which resources may be created.
-  final pulumi.Input<String?>? validAfterDuration;
+  final pulumi.Input<String?>? validAfterDuration,
+
   /// An absolute time at which resources may be created.
-  final pulumi.Input<String?>? validAfterTime;
+  final pulumi.Input<String?>? validAfterTime,
+
   /// An absolute time interval within which resources may be created.
-  final pulumi.Input<Interval?>? validInterval;
+  final pulumi.Input<Interval?>? validInterval,
+
   /// A relative time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed.
-  final pulumi.Input<String?>? validUntilDuration;
+  final pulumi.Input<String?>? validUntilDuration,
+
   /// An absolute time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed.
-  final pulumi.Input<String?>? validUntilTime;
-
-  /// Creates a new [QueueingPolicy].
-  /// [validAfterDuration] A relative time after which resources may be created.
-  /// [validAfterTime] An absolute time at which resources may be created.
-  /// [validInterval] An absolute time interval within which resources may be created.
-  /// [validUntilDuration] A relative time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed.
-  /// [validUntilTime] An absolute time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed.
-  const QueueingPolicy({
-    this.validAfterDuration,
-    this.validAfterTime,
-    this.validInterval,
-    this.validUntilDuration,
-    this.validUntilTime,
-  });
-
+  final pulumi.Input<String?>? validUntilTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'validAfterDuration': ?validAfterDuration,
       'validAfterTime': ?validAfterTime,
-      'validInterval': ?pulumi.Input.mapOptionalInputValue<Interval, Map<String, dynamic>>(validInterval, (value) => value.toMap()),
+      'validInterval':
+          ?pulumi.Input.mapOptionalInputValue<Interval, Map<String, dynamic>>(
+            validInterval,
+            (value) => value.toMap(),
+          ),
       'validUntilDuration': ?validUntilDuration,
       'validUntilTime': ?validUntilTime,
     };
   }
 
-  factory QueueingPolicy.fromMap(Map<String, dynamic> map) {
-    return QueueingPolicy(
-      validAfterDuration: (() { final guardedValue = map['validAfterDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validAfterTime: (() { final guardedValue = map['validAfterTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validInterval: (() { final guardedValue = map['validInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Interval.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      validUntilDuration: (() { final guardedValue = map['validUntilDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validUntilTime: (() { final guardedValue = map['validUntilTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      validAfterDuration: pulumi.decodeOptionalInput(
+        map['validAfterDuration'],
+        pulumi.decodeString,
+      ),
+      validAfterTime: pulumi.decodeOptionalInput(
+        map['validAfterTime'],
+        pulumi.decodeString,
+      ),
+      validInterval: pulumi.decodeOptionalObjectInput(
+        map['validInterval'],
+        Interval.fromMap,
+      ),
+      validUntilDuration: pulumi.decodeOptionalInput(
+        map['validUntilDuration'],
+        pulumi.decodeString,
+      ),
+      validUntilTime: pulumi.decodeOptionalInput(
+        map['validUntilTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

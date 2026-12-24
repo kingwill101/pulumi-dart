@@ -1,19 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_instance_properties_hardware_profile_dynamic_memory_config_response.dart';
 import 'virtual_machine_instance_properties_hardware_profile_virtual_machine_gpuresponse.dart';
 
 /// HardwareProfile - Specifies the hardware settings for the virtual machine instance.
 class VirtualMachineInstancePropertiesHardwareProfileResponse {
   /// Dynamic memory config
-  final pulumi.Input<VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfigResponse?>? dynamicMemoryConfig;
+  final pulumi.Input<
+    VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfigResponse?
+  >?
+  dynamicMemoryConfig;
+
   /// RAM in MB for the virtual machine instance
   final pulumi.Input<double?>? memoryMB;
+
   /// number of processors for the virtual machine instance
   final pulumi.Input<int?>? processors;
+
   /// virtualMachineGPUs - list of gpus to be attached to the virtual machine instance
-  final pulumi.Input<List<VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse>?>? virtualMachineGPUs;
+  final pulumi.Input<
+    List<
+      VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse
+    >?
+  >?
+  virtualMachineGPUs;
+
   /// Enum of VM Sizes
   final pulumi.Input<String?>? vmSize;
 
@@ -23,7 +36,7 @@ class VirtualMachineInstancePropertiesHardwareProfileResponse {
   /// [processors] number of processors for the virtual machine instance
   /// [virtualMachineGPUs] virtualMachineGPUs - list of gpus to be attached to the virtual machine instance
   /// [vmSize] Enum of VM Sizes
-  VirtualMachineInstancePropertiesHardwareProfileResponse({
+  new({
     this.dynamicMemoryConfig,
     this.memoryMB,
     this.processors,
@@ -33,21 +46,55 @@ class VirtualMachineInstancePropertiesHardwareProfileResponse {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dynamicMemoryConfig': ?pulumi.Input.mapOptionalInputValue<VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfigResponse, Map<String, dynamic>>(dynamicMemoryConfig, (value) => value.toMap()),
+      'dynamicMemoryConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfigResponse,
+            Map<String, dynamic>
+          >(dynamicMemoryConfig, (value) => value.toMap()),
       'memoryMB': ?memoryMB,
       'processors': ?processors,
-      'virtualMachineGPUs': ?pulumi.Input.mapOptionalInputValue<List<VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse>, List<Map<String, dynamic>>>(virtualMachineGPUs, (value) => pulumi.Input.encodeList<VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'virtualMachineGPUs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse
+            >,
+            List<Map<String, dynamic>>
+          >(
+            virtualMachineGPUs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'vmSize': ?vmSize,
     };
   }
 
-  factory VirtualMachineInstancePropertiesHardwareProfileResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineInstancePropertiesHardwareProfileResponse(
-      dynamicMemoryConfig: (() { final guardedValue = map['dynamicMemoryConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      memoryMB: (() { final guardedValue = map['memoryMB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      processors: (() { final guardedValue = map['processors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      virtualMachineGPUs: (() { final guardedValue = map['virtualMachineGPUs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse>(guardedValue, (value) => VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      vmSize: (() { final guardedValue = map['vmSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dynamicMemoryConfig: pulumi.decodeOptionalObjectInput(
+        map['dynamicMemoryConfig'],
+        VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfigResponse
+            .fromMap,
+      ),
+      memoryMB: pulumi.decodeOptionalInput(
+        map['memoryMB'],
+        pulumi.decodeNumber,
+      ),
+      processors: pulumi.decodeOptionalInput(
+        map['processors'],
+        pulumi.decodeInt,
+      ),
+      virtualMachineGPUs: pulumi.decodeOptionalInput(
+        map['virtualMachineGPUs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineInstancePropertiesHardwareProfileVirtualMachineGPUResponse
+              .fromMap,
+        ),
+      ),
+      vmSize: pulumi.decodeOptionalInput(map['vmSize'], pulumi.decodeString),
     );
   }
 }

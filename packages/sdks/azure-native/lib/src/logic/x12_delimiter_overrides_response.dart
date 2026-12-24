@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The X12 delimiter override settings.
-class X12DelimiterOverridesResponse {
+class const X12DelimiterOverridesResponse({
   /// The component separator.
-  final pulumi.Input<int> componentSeparator;
+  required final pulumi.Input<int> componentSeparator,
+
   /// The data element separator.
-  final pulumi.Input<int> dataElementSeparator;
+  required final pulumi.Input<int> dataElementSeparator,
+
   /// The message id.
-  final pulumi.Input<String?>? messageId;
+  final pulumi.Input<String?>? messageId,
+
   /// The protocol version.
-  final pulumi.Input<String?>? protocolVersion;
+  final pulumi.Input<String?>? protocolVersion,
+
   /// The replacement character.
-  final pulumi.Input<int> replaceCharacter;
+  required final pulumi.Input<int> replaceCharacter,
+
   /// The value indicating whether to replace separators in payload.
-  final pulumi.Input<bool> replaceSeparatorsInPayload;
+  required final pulumi.Input<bool> replaceSeparatorsInPayload,
+
   /// The segment terminator.
-  final pulumi.Input<int> segmentTerminator;
+  required final pulumi.Input<int> segmentTerminator,
+
   /// The segment terminator suffix.
-  final pulumi.Input<String> segmentTerminatorSuffix;
+  required final pulumi.Input<String> segmentTerminatorSuffix,
+
   /// The target namespace on which this delimiter settings has to be applied.
-  final pulumi.Input<String?>? targetNamespace;
-
-  /// Creates a new [X12DelimiterOverridesResponse].
-  /// [componentSeparator] The component separator.
-  /// [dataElementSeparator] The data element separator.
-  /// [messageId] The message id.
-  /// [protocolVersion] The protocol version.
-  /// [replaceCharacter] The replacement character.
-  /// [replaceSeparatorsInPayload] The value indicating whether to replace separators in payload.
-  /// [segmentTerminator] The segment terminator.
-  /// [segmentTerminatorSuffix] The segment terminator suffix.
-  /// [targetNamespace] The target namespace on which this delimiter settings has to be applied.
-  const X12DelimiterOverridesResponse({
-    required this.componentSeparator,
-    required this.dataElementSeparator,
-    this.messageId,
-    this.protocolVersion,
-    required this.replaceCharacter,
-    required this.replaceSeparatorsInPayload,
-    required this.segmentTerminator,
-    required this.segmentTerminatorSuffix,
-    this.targetNamespace,
-  });
-
+  final pulumi.Input<String?>? targetNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentSeparator': componentSeparator,
@@ -59,17 +45,44 @@ class X12DelimiterOverridesResponse {
     };
   }
 
-  factory X12DelimiterOverridesResponse.fromMap(Map<String, dynamic> map) {
-    return X12DelimiterOverridesResponse(
-      componentSeparator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['componentSeparator'])),
-      dataElementSeparator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dataElementSeparator'])),
-      messageId: (() { final guardedValue = map['messageId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocolVersion: (() { final guardedValue = map['protocolVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replaceCharacter: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['replaceCharacter'])),
-      replaceSeparatorsInPayload: pulumi.Input.fromValue(map['replaceSeparatorsInPayload'] as bool),
-      segmentTerminator: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['segmentTerminator'])),
-      segmentTerminatorSuffix: pulumi.Input.fromValue(map['segmentTerminatorSuffix'] as String),
-      targetNamespace: (() { final guardedValue = map['targetNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentSeparator: pulumi.decodeInput(
+        map['componentSeparator'],
+        pulumi.decodeInt,
+      ),
+      dataElementSeparator: pulumi.decodeInput(
+        map['dataElementSeparator'],
+        pulumi.decodeInt,
+      ),
+      messageId: pulumi.decodeOptionalInput(
+        map['messageId'],
+        pulumi.decodeString,
+      ),
+      protocolVersion: pulumi.decodeOptionalInput(
+        map['protocolVersion'],
+        pulumi.decodeString,
+      ),
+      replaceCharacter: pulumi.decodeInput(
+        map['replaceCharacter'],
+        pulumi.decodeInt,
+      ),
+      replaceSeparatorsInPayload: pulumi.decodeInput(
+        map['replaceSeparatorsInPayload'],
+        pulumi.decodeBool,
+      ),
+      segmentTerminator: pulumi.decodeInput(
+        map['segmentTerminator'],
+        pulumi.decodeInt,
+      ),
+      segmentTerminatorSuffix: pulumi.decodeInput(
+        map['segmentTerminatorSuffix'],
+        pulumi.decodeString,
+      ),
+      targetNamespace: pulumi.decodeOptionalInput(
+        map['targetNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

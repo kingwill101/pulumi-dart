@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Label object for Deployments
-class DeploymentLabelEntryDeploymentmanagerV2 {
+class const DeploymentLabelEntryDeploymentmanagerV2({
   /// Key of the label
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Value of the label
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [DeploymentLabelEntryDeploymentmanagerV2].
-  /// [key] Key of the label
-  /// [value] Value of the label
-  const DeploymentLabelEntryDeploymentmanagerV2({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory DeploymentLabelEntryDeploymentmanagerV2.fromMap(Map<String, dynamic> map) {
-    return DeploymentLabelEntryDeploymentmanagerV2(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

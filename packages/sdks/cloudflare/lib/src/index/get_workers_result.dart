@@ -1,66 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_workers_result_observability.dart';
 import 'get_workers_result_previews_base_config.dart';
 import 'get_workers_result_references.dart';
 import 'get_workers_result_subdomain.dart';
 import 'get_workers_result_tail_consumer.dart';
 
-class GetWorkersResult {
+class const GetWorkersResult({
   /// When the Worker was created.
-  final pulumi.Input<String> createdOn;
+  required final pulumi.Input<String> createdOn,
+
   /// When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
-  final pulumi.Input<String> deployedOn;
+  required final pulumi.Input<String> deployedOn,
+
   /// Immutable ID of the Worker.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Whether logpush is enabled for the Worker.
-  final pulumi.Input<bool> logpush;
+  required final pulumi.Input<bool> logpush,
+
   /// Name of the Worker.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Observability settings for the Worker.
-  final pulumi.Input<GetWorkersResultObservability> observability;
+  required final pulumi.Input<GetWorkersResultObservability> observability,
+
   /// Template configuration used when creating new Previews for this Worker.
-  final pulumi.Input<GetWorkersResultPreviewsBaseConfig> previewsBaseConfig;
+  required final pulumi.Input<GetWorkersResultPreviewsBaseConfig>
+  previewsBaseConfig,
+
   /// Other resources that reference the Worker and depend on it existing.
-  final pulumi.Input<GetWorkersResultReferences> references;
+  required final pulumi.Input<GetWorkersResultReferences> references,
+
   /// Subdomain settings for the Worker.
-  final pulumi.Input<GetWorkersResultSubdomain> subdomain;
+  required final pulumi.Input<GetWorkersResultSubdomain> subdomain,
+
   /// Tags associated with the Worker.
-  final pulumi.Input<List<String>> tags;
+  required final pulumi.Input<List<String>> tags,
+
   /// Other Workers that should consume logs from the Worker.
-  final pulumi.Input<List<GetWorkersResultTailConsumer>> tailConsumers;
+  required final pulumi.Input<List<GetWorkersResultTailConsumer>> tailConsumers,
+
   /// When the Worker was most recently updated.
-  final pulumi.Input<String> updatedOn;
-
-  /// Creates a new [GetWorkersResult].
-  /// [createdOn] When the Worker was created.
-  /// [deployedOn] When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
-  /// [id] Immutable ID of the Worker.
-  /// [logpush] Whether logpush is enabled for the Worker.
-  /// [name] Name of the Worker.
-  /// [observability] Observability settings for the Worker.
-  /// [previewsBaseConfig] Template configuration used when creating new Previews for this Worker.
-  /// [references] Other resources that reference the Worker and depend on it existing.
-  /// [subdomain] Subdomain settings for the Worker.
-  /// [tags] Tags associated with the Worker.
-  /// [tailConsumers] Other Workers that should consume logs from the Worker.
-  /// [updatedOn] When the Worker was most recently updated.
-  const GetWorkersResult({
-    required this.createdOn,
-    required this.deployedOn,
-    required this.id,
-    required this.logpush,
-    required this.name,
-    required this.observability,
-    required this.previewsBaseConfig,
-    required this.references,
-    required this.subdomain,
-    required this.tags,
-    required this.tailConsumers,
-    required this.updatedOn,
-  });
-
+  required final pulumi.Input<String> updatedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdOn': createdOn,
@@ -68,30 +53,78 @@ class GetWorkersResult {
       'id': id,
       'logpush': logpush,
       'name': name,
-      'observability': pulumi.Input.mapInputValue<GetWorkersResultObservability, Map<String, dynamic>>(observability, (value) => value.toMap()),
-      'previewsBaseConfig': pulumi.Input.mapInputValue<GetWorkersResultPreviewsBaseConfig, Map<String, dynamic>>(previewsBaseConfig, (value) => value.toMap()),
-      'references': pulumi.Input.mapInputValue<GetWorkersResultReferences, Map<String, dynamic>>(references, (value) => value.toMap()),
-      'subdomain': pulumi.Input.mapInputValue<GetWorkersResultSubdomain, Map<String, dynamic>>(subdomain, (value) => value.toMap()),
+      'observability':
+          pulumi.Input.mapInputValue<
+            GetWorkersResultObservability,
+            Map<String, dynamic>
+          >(observability, (value) => value.toMap()),
+      'previewsBaseConfig':
+          pulumi.Input.mapInputValue<
+            GetWorkersResultPreviewsBaseConfig,
+            Map<String, dynamic>
+          >(previewsBaseConfig, (value) => value.toMap()),
+      'references':
+          pulumi.Input.mapInputValue<
+            GetWorkersResultReferences,
+            Map<String, dynamic>
+          >(references, (value) => value.toMap()),
+      'subdomain':
+          pulumi.Input.mapInputValue<
+            GetWorkersResultSubdomain,
+            Map<String, dynamic>
+          >(subdomain, (value) => value.toMap()),
       'tags': tags,
-      'tailConsumers': pulumi.Input.mapInputValue<List<GetWorkersResultTailConsumer>, List<Map<String, dynamic>>>(tailConsumers, (value) => pulumi.Input.encodeList<GetWorkersResultTailConsumer, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'tailConsumers':
+          pulumi.Input.mapInputValue<
+            List<GetWorkersResultTailConsumer>,
+            List<Map<String, dynamic>>
+          >(
+            tailConsumers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetWorkersResultTailConsumer,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'updatedOn': updatedOn,
     };
   }
 
-  factory GetWorkersResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkersResult(
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      deployedOn: pulumi.Input.fromValue(map['deployedOn'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      logpush: pulumi.Input.fromValue(map['logpush'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      observability: pulumi.Input.fromValue(GetWorkersResultObservability.fromMap((map['observability']! as Map).cast<String, dynamic>())),
-      previewsBaseConfig: pulumi.Input.fromValue(GetWorkersResultPreviewsBaseConfig.fromMap((map['previewsBaseConfig']! as Map).cast<String, dynamic>())),
-      references: pulumi.Input.fromValue(GetWorkersResultReferences.fromMap((map['references']! as Map).cast<String, dynamic>())),
-      subdomain: pulumi.Input.fromValue(GetWorkersResultSubdomain.fromMap((map['subdomain']! as Map).cast<String, dynamic>())),
-      tags: pulumi.Input.fromValue((map['tags'] as List).cast<String>()),
-      tailConsumers: pulumi.Input.fromValue(pulumi.Input.decodeList<GetWorkersResultTailConsumer>(map['tailConsumers']!, (value) => GetWorkersResultTailConsumer.fromMap((value as Map).cast<String, dynamic>()))),
-      updatedOn: pulumi.Input.fromValue(map['updatedOn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      deployedOn: pulumi.decodeInput(map['deployedOn'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      logpush: pulumi.decodeInput(map['logpush'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      observability: pulumi.decodeObjectInput(
+        map['observability'],
+        GetWorkersResultObservability.fromMap,
+      ),
+      previewsBaseConfig: pulumi.decodeObjectInput(
+        map['previewsBaseConfig'],
+        GetWorkersResultPreviewsBaseConfig.fromMap,
+      ),
+      references: pulumi.decodeObjectInput(
+        map['references'],
+        GetWorkersResultReferences.fromMap,
+      ),
+      subdomain: pulumi.decodeObjectInput(
+        map['subdomain'],
+        GetWorkersResultSubdomain.fromMap,
+      ),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tailConsumers: pulumi.decodeInput(
+        map['tailConsumers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetWorkersResultTailConsumer.fromMap,
+        ),
+      ),
+      updatedOn: pulumi.decodeInput(map['updatedOn'], pulumi.decodeString),
     );
   }
 }

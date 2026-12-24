@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMulticastDomainAssociation {
+class const GetMulticastDomainAssociation({
   /// The ID of the subnet associated with the transit gateway multicast domain.
-  final pulumi.Input<String> subnetId;
+  required final pulumi.Input<String> subnetId,
+
   /// The ID of the transit gateway attachment.
-  final pulumi.Input<String> transitGatewayAttachmentId;
-
-  /// Creates a new [GetMulticastDomainAssociation].
-  /// [subnetId] The ID of the subnet associated with the transit gateway multicast domain.
-  /// [transitGatewayAttachmentId] The ID of the transit gateway attachment.
-  const GetMulticastDomainAssociation({
-    required this.subnetId,
-    required this.transitGatewayAttachmentId,
-  });
-
+  required final pulumi.Input<String> transitGatewayAttachmentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'subnetId': subnetId,
@@ -23,10 +16,13 @@ class GetMulticastDomainAssociation {
     };
   }
 
-  factory GetMulticastDomainAssociation.fromMap(Map<String, dynamic> map) {
-    return GetMulticastDomainAssociation(
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
-      transitGatewayAttachmentId: pulumi.Input.fromValue(map['transitGatewayAttachmentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
+      transitGatewayAttachmentId: pulumi.decodeInput(
+        map['transitGatewayAttachmentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

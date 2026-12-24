@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_iam_member_args.dart';
 import 'repository_iam_member_condition.dart';
 import 'repository_iam_member_state.dart';
@@ -21,12 +22,18 @@ class RepositoryIamMember extends pulumi.CustomResource {
     RepositoryIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/repositoryIamMember:RepositoryIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<RepositoryIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dataform/repositoryIamMember:RepositoryIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<RepositoryIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     project = registerOutput<String>('project');
@@ -54,12 +61,18 @@ class RepositoryIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/repositoryIamMember:RepositoryIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<RepositoryIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dataform/repositoryIamMember:RepositoryIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<RepositoryIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     project = registerOutput<String>('project');
@@ -77,7 +90,13 @@ class RepositoryIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<RepositoryIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<RepositoryIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     project = registerOutput<String>('project');

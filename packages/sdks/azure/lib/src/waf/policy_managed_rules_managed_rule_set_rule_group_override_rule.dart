@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyManagedRulesManagedRuleSetRuleGroupOverrideRule {
+class const PolicyManagedRulesManagedRuleSetRuleGroupOverrideRule({
   /// Describes the override action to be applied when rule matches. Possible values are `Allow`, `AnomalyScoring`, `Block`, `JSChallenge` and `Log`. `JSChallenge` is only valid for rulesets of type `Microsoft_BotManagerRuleSet`.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// Describes if the managed rule is in enabled state or disabled state. Defaults to `false`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Identifier for the managed rule.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [PolicyManagedRulesManagedRuleSetRuleGroupOverrideRule].
-  /// [action] Describes the override action to be applied when rule matches. Possible values are `Allow`, `AnomalyScoring`, `Block`, `JSChallenge` and `Log`. `JSChallenge` is only valid for rulesets of type `Microsoft_BotManagerRuleSet`.
-  /// [enabled] Describes if the managed rule is in enabled state or disabled state. Defaults to `false`.
-  /// [id] Identifier for the managed rule.
-  const PolicyManagedRulesManagedRuleSetRuleGroupOverrideRule({
-    this.action,
-    this.enabled,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-      'enabled': ?enabled,
-      'id': id,
-    };
+    return <String, dynamic>{'action': ?action, 'enabled': ?enabled, 'id': id};
   }
 
-  factory PolicyManagedRulesManagedRuleSetRuleGroupOverrideRule.fromMap(Map<String, dynamic> map) {
-    return PolicyManagedRulesManagedRuleSetRuleGroupOverrideRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

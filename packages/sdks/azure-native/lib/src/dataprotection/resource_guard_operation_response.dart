@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This class contains all the details about a critical operation.
-class ResourceGuardOperationResponse {
+class const ResourceGuardOperationResponse({
   /// Type of resource request.
-  final pulumi.Input<String> requestResourceType;
+  required final pulumi.Input<String> requestResourceType,
+
   /// Name of the critical operation.
-  final pulumi.Input<String> vaultCriticalOperation;
-
-  /// Creates a new [ResourceGuardOperationResponse].
-  /// [requestResourceType] Type of resource request.
-  /// [vaultCriticalOperation] Name of the critical operation.
-  const ResourceGuardOperationResponse({
-    required this.requestResourceType,
-    required this.vaultCriticalOperation,
-  });
-
+  required final pulumi.Input<String> vaultCriticalOperation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'requestResourceType': requestResourceType,
@@ -24,10 +17,16 @@ class ResourceGuardOperationResponse {
     };
   }
 
-  factory ResourceGuardOperationResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceGuardOperationResponse(
-      requestResourceType: pulumi.Input.fromValue(map['requestResourceType'] as String),
-      vaultCriticalOperation: pulumi.Input.fromValue(map['vaultCriticalOperation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      requestResourceType: pulumi.decodeInput(
+        map['requestResourceType'],
+        pulumi.decodeString,
+      ),
+      vaultCriticalOperation: pulumi.decodeInput(
+        map['vaultCriticalOperation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

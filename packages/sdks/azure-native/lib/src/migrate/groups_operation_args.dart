@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupsOperation.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_groups_operation_args_doc}
-class GroupsOperationArgs {
+class const GroupsOperationArgs({
   /// Group ARM name
-  final pulumi.Input<String?>? groupName;
+  final pulumi.Input<String?>? groupName,
+
   /// The type of group.
-  final pulumi.Input<dynamic>? groupType;
+  final pulumi.Input<dynamic>? groupType,
+
   /// Assessment Project Name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The status of the last operation.
-  final pulumi.Input<dynamic>? provisioningState;
+  final pulumi.Input<dynamic>? provisioningState,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// List of assessment types supported on this group.
-  final pulumi.Input<List<dynamic>?>? supportedAssessmentTypes;
-
-  /// Creates a new [GroupsOperationArgs].
-  /// [groupName] Group ARM name
-  /// [groupType] The type of group.
-  /// [projectName] Assessment Project Name
-  /// [provisioningState] The status of the last operation.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [supportedAssessmentTypes] List of assessment types supported on this group.
-  const GroupsOperationArgs({
-    this.groupName,
-    this.groupType,
-    required this.projectName,
-    this.provisioningState,
-    required this.resourceGroupName,
-    this.supportedAssessmentTypes,
-  });
-
+  final pulumi.Input<List<dynamic>?>? supportedAssessmentTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': ?groupName,
@@ -47,14 +36,26 @@ class GroupsOperationArgs {
     };
   }
 
-  factory GroupsOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GroupsOperationArgs(
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupType: (() { final guardedValue = map['groupType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      supportedAssessmentTypes: (() { final guardedValue = map['supportedAssessmentTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
+      groupType: pulumi.decodeOptionalInput(map['groupType'], (value) => value),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      supportedAssessmentTypes: pulumi.decodeOptionalInput(
+        map['supportedAssessmentTypes'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

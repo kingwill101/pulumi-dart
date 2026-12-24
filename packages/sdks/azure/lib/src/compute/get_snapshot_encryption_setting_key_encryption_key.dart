@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSnapshotEncryptionSettingKeyEncryptionKey {
-  final pulumi.Input<String> keyUrl;
-  final pulumi.Input<String> sourceVaultId;
-
-  /// Creates a new [GetSnapshotEncryptionSettingKeyEncryptionKey].
-  /// [keyUrl] Required.
-  /// [sourceVaultId] Required.
-  const GetSnapshotEncryptionSettingKeyEncryptionKey({
-    required this.keyUrl,
-    required this.sourceVaultId,
-  });
-
+class const GetSnapshotEncryptionSettingKeyEncryptionKey({
+  required final pulumi.Input<String> keyUrl,
+  required final pulumi.Input<String> sourceVaultId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyUrl': keyUrl,
-      'sourceVaultId': sourceVaultId,
-    };
+    return <String, dynamic>{'keyUrl': keyUrl, 'sourceVaultId': sourceVaultId};
   }
 
-  factory GetSnapshotEncryptionSettingKeyEncryptionKey.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotEncryptionSettingKeyEncryptionKey(
-      keyUrl: pulumi.Input.fromValue(map['keyUrl'] as String),
-      sourceVaultId: pulumi.Input.fromValue(map['sourceVaultId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyUrl: pulumi.decodeInput(map['keyUrl'], pulumi.decodeString),
+      sourceVaultId: pulumi.decodeInput(
+        map['sourceVaultId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

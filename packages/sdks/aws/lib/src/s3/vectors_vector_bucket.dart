@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vectors_vector_bucket_args.dart';
 import 'vectors_vector_bucket_encryption_configuration.dart';
 import 'vectors_vector_bucket_state.dart';
@@ -267,18 +268,26 @@ import 'vectors_vector_bucket_state.dart';
 class VectorsVectorBucket extends pulumi.CustomResource {
   /// Date and time when the vector bucket was created.
   late final pulumi.Output<String> creationTime;
+
   /// Encryption configuration for the vector bucket. See `encryptionConfiguration` below for more details.
-  late final pulumi.Output<List<VectorsVectorBucketEncryptionConfiguration>> encryptionConfigurations;
+  late final pulumi.Output<List<VectorsVectorBucketEncryptionConfiguration>>
+  encryptionConfigurations;
+
   /// Boolean that indicates all indexes and vectors should be deleted from the vector bucket *when the vector bucket is destroyed* so that the vector bucket can be destroyed without error. Once this parameter is set to `true`, there must be a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the vector bucket or destroying the vector bucket, this flag will not work.
   late final pulumi.Output<bool> forceDestroy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of the vector bucket.
   late final pulumi.Output<String> vectorBucketArn;
+
   /// Name of the vector bucket.
   ///
   /// The following arguments are optional:
@@ -293,17 +302,39 @@ class VectorsVectorBucket extends pulumi.CustomResource {
     VectorsVectorBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/vectorsVectorBucket:VectorsVectorBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/vectorsVectorBucket:VectorsVectorBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     creationTime = registerOutput<String>('creationTime');
-    encryptionConfigurations = registerOutput<List<VectorsVectorBucketEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorsVectorBucketEncryptionConfiguration>(guardedValue, (value) => VectorsVectorBucketEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<VectorsVectorBucketEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VectorsVectorBucketEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     forceDestroy = registerOutput<bool>('forceDestroy');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vectorBucketArn = registerOutput<String>('vectorBucketArn');
     vectorBucketName = registerOutput<String>('vectorBucketName');
   }
@@ -327,17 +358,39 @@ class VectorsVectorBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/vectorsVectorBucket:VectorsVectorBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/vectorsVectorBucket:VectorsVectorBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTime = registerOutput<String>('creationTime');
-    encryptionConfigurations = registerOutput<List<VectorsVectorBucketEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorsVectorBucketEncryptionConfiguration>(guardedValue, (value) => VectorsVectorBucketEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<VectorsVectorBucketEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VectorsVectorBucketEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     forceDestroy = registerOutput<bool>('forceDestroy');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vectorBucketArn = registerOutput<String>('vectorBucketArn');
     vectorBucketName = registerOutput<String>('vectorBucketName');
   }
@@ -352,11 +405,33 @@ class VectorsVectorBucket extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     creationTime = registerOutput<String>('creationTime');
-    encryptionConfigurations = registerOutput<List<VectorsVectorBucketEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorsVectorBucketEncryptionConfiguration>(guardedValue, (value) => VectorsVectorBucketEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<VectorsVectorBucketEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VectorsVectorBucketEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     forceDestroy = registerOutput<bool>('forceDestroy');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vectorBucketArn = registerOutput<String>('vectorBucketArn');
     vectorBucketName = registerOutput<String>('vectorBucketName');
   }

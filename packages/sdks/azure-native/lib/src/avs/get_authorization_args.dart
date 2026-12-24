@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorization.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_authorization_args_doc}
-class GetAuthorizationArgs {
+class const GetAuthorizationArgs({
   /// Name of the ExpressRoute Circuit Authorization
-  final pulumi.Input<String> authorizationName;
+  required final pulumi.Input<String> authorizationName,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAuthorizationArgs].
-  /// [authorizationName] Name of the ExpressRoute Circuit Authorization
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAuthorizationArgs({
-    required this.authorizationName,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationName': authorizationName,
@@ -32,11 +24,20 @@ class GetAuthorizationArgs {
     };
   }
 
-  factory GetAuthorizationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizationArgs(
-      authorizationName: pulumi.Input.fromValue(map['authorizationName'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationName: pulumi.decodeInput(
+        map['authorizationName'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

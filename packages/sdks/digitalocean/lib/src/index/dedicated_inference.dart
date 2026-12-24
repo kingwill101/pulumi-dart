@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dedicated_inference_args.dart';
 import 'dedicated_inference_model_deployment.dart';
 import 'dedicated_inference_state.dart';
@@ -806,29 +807,42 @@ import 'dedicated_inference_state.dart';
 class DedicatedInference extends pulumi.CustomResource {
   /// The date and time when the dedicated inference endpoint was created.
   late final pulumi.Output<String> createdAt;
+
   /// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
   late final pulumi.Output<bool?> enablePublicEndpoint;
+
   /// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
   late final pulumi.Output<String?> huggingFaceToken;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
   late final pulumi.Output<String?> huggingFaceTokenWo;
+
   /// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
   late final pulumi.Output<int?> huggingFaceTokenWoVersion;
+
   /// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
-  late final pulumi.Output<List<DedicatedInferenceModelDeployment>> modelDeployments;
+  late final pulumi.Output<List<DedicatedInferenceModelDeployment>>
+  modelDeployments;
+
   /// A human-readable name for the dedicated inference endpoint.
   late final pulumi.Output<String> name;
+
   /// The fully-qualified domain name of the private endpoint.
   late final pulumi.Output<String> privateEndpointFqdn;
+
   /// The fully-qualified domain name of the public endpoint, if enabled.
   late final pulumi.Output<String> publicEndpointFqdn;
+
   /// The region slug where the dedicated inference endpoint will be deployed. Changing this forces a new resource.
   late final pulumi.Output<String> region;
+
   /// The current status of the dedicated inference endpoint.
   late final pulumi.Output<String> status;
+
   /// The date and time when the dedicated inference endpoint was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The UUID of the VPC to deploy the dedicated inference endpoint into. Changing this forces a new resource.
   late final pulumi.Output<String?> vpcUuid;
 
@@ -841,18 +855,38 @@ class DedicatedInference extends pulumi.CustomResource {
     DedicatedInferenceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dedicatedInference:DedicatedInference',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['huggingFaceToken', 'huggingFaceTokenWo'],
-        ) {
+         'digitalocean:index/dedicatedInference:DedicatedInference',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const [
+           'huggingFaceToken',
+           'huggingFaceTokenWo',
+         ],
+       ) {
     createdAt = registerOutput<String>('createdAt');
     enablePublicEndpoint = registerOutput<bool?>('enablePublicEndpoint');
-    huggingFaceToken = registerOutput<String?>('huggingFaceToken', isSecret: true);
-    huggingFaceTokenWo = registerOutput<String?>('huggingFaceTokenWo', isSecret: true);
-    huggingFaceTokenWoVersion = registerOutput<int?>('huggingFaceTokenWoVersion');
-    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>('modelDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DedicatedInferenceModelDeployment>(guardedValue, (value) => DedicatedInferenceModelDeployment.fromMap((value as Map).cast<String, dynamic>())); });
+    huggingFaceToken = registerOutput<String?>(
+      'huggingFaceToken',
+      isSecret: true,
+    );
+    huggingFaceTokenWo = registerOutput<String?>(
+      'huggingFaceTokenWo',
+      isSecret: true,
+    );
+    huggingFaceTokenWoVersion = registerOutput<int?>(
+      'huggingFaceTokenWoVersion',
+    );
+    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>(
+      'modelDeployments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DedicatedInferenceModelDeployment.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     privateEndpointFqdn = registerOutput<String>('privateEndpointFqdn');
     publicEndpointFqdn = registerOutput<String>('publicEndpointFqdn');
@@ -881,17 +915,34 @@ class DedicatedInference extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/dedicatedInference:DedicatedInference',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/dedicatedInference:DedicatedInference',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     enablePublicEndpoint = registerOutput<bool?>('enablePublicEndpoint');
-    huggingFaceToken = registerOutput<String?>('huggingFaceToken', isSecret: true);
-    huggingFaceTokenWo = registerOutput<String?>('huggingFaceTokenWo', isSecret: true);
-    huggingFaceTokenWoVersion = registerOutput<int?>('huggingFaceTokenWoVersion');
-    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>('modelDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DedicatedInferenceModelDeployment>(guardedValue, (value) => DedicatedInferenceModelDeployment.fromMap((value as Map).cast<String, dynamic>())); });
+    huggingFaceToken = registerOutput<String?>(
+      'huggingFaceToken',
+      isSecret: true,
+    );
+    huggingFaceTokenWo = registerOutput<String?>(
+      'huggingFaceTokenWo',
+      isSecret: true,
+    );
+    huggingFaceTokenWoVersion = registerOutput<int?>(
+      'huggingFaceTokenWoVersion',
+    );
+    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>(
+      'modelDeployments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DedicatedInferenceModelDeployment.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     privateEndpointFqdn = registerOutput<String>('privateEndpointFqdn');
     publicEndpointFqdn = registerOutput<String>('publicEndpointFqdn');
@@ -908,16 +959,36 @@ class DedicatedInference extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['huggingFaceToken', 'huggingFaceTokenWo'],
+        additionalSecretOutputs: const [
+          'huggingFaceToken',
+          'huggingFaceTokenWo',
+        ],
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
     enablePublicEndpoint = registerOutput<bool?>('enablePublicEndpoint');
-    huggingFaceToken = registerOutput<String?>('huggingFaceToken', isSecret: true);
-    huggingFaceTokenWo = registerOutput<String?>('huggingFaceTokenWo', isSecret: true);
-    huggingFaceTokenWoVersion = registerOutput<int?>('huggingFaceTokenWoVersion');
-    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>('modelDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DedicatedInferenceModelDeployment>(guardedValue, (value) => DedicatedInferenceModelDeployment.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    huggingFaceToken = registerOutput<String?>(
+      'huggingFaceToken',
+      isSecret: true,
+    );
+    huggingFaceTokenWo = registerOutput<String?>(
+      'huggingFaceTokenWo',
+      isSecret: true,
+    );
+    huggingFaceTokenWoVersion = registerOutput<int?>(
+      'huggingFaceTokenWoVersion',
+    );
+    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>(
+      'modelDeployments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DedicatedInferenceModelDeployment.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     privateEndpointFqdn = registerOutput<String>('privateEndpointFqdn');
     publicEndpointFqdn = registerOutput<String>('publicEndpointFqdn');
     region = registerOutput<String>('region');

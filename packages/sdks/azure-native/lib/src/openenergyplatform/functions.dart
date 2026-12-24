@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_energy_service_args.dart';
 import 'get_energy_service_result.dart';
 import 'list_energy_service_partitions_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetEnergyServiceResult> getEnergyServiceOutput(
   GetEnergyServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:openenergyplatform:getEnergyService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnergyServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:openenergyplatform:getEnergyService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnergyServiceResult.fromMap);
 }
 
 /// Method that gets called when list of partitions is requested.
@@ -51,13 +54,16 @@ Future<ListEnergyServicePartitionsResult> listEnergyServicePartitions(
   return ListEnergyServicePartitionsResult.fromMap(result);
 }
 
-pulumi.Output<ListEnergyServicePartitionsResult> listEnergyServicePartitionsOutput(
+pulumi.Output<ListEnergyServicePartitionsResult>
+listEnergyServicePartitionsOutput(
   ListEnergyServicePartitionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:openenergyplatform:listEnergyServicePartitions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListEnergyServicePartitionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:openenergyplatform:listEnergyServicePartitions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListEnergyServicePartitionsResult.fromMap);
 }

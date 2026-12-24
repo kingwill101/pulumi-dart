@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnterpriseMccCacheNodesOperationCacheNodeInstallDetails.
 /// {@endtemplate}
 /// {@macro pulumi_connectedcache_get_enterprise_mcc_cache_nodes_operation_cache_node_install_details_args_doc}
-class GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs {
+class const GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs({
   /// Name of the ConnectedCache resource
-  final pulumi.Input<String> cacheNodeResourceName;
+  required final pulumi.Input<String> cacheNodeResourceName,
+
   /// Name of the Customer resource
-  final pulumi.Input<String> customerResourceName;
+  required final pulumi.Input<String> customerResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs].
-  /// [cacheNodeResourceName] Name of the ConnectedCache resource
-  /// [customerResourceName] Name of the Customer resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs({
-    required this.cacheNodeResourceName,
-    required this.customerResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheNodeResourceName': cacheNodeResourceName,
@@ -32,11 +24,20 @@ class GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs {
     };
   }
 
-  factory GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs(
-      cacheNodeResourceName: pulumi.Input.fromValue(map['cacheNodeResourceName'] as String),
-      customerResourceName: pulumi.Input.fromValue(map['customerResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheNodeResourceName: pulumi.decodeInput(
+        map['cacheNodeResourceName'],
+        pulumi.decodeString,
+      ),
+      customerResourceName: pulumi.decodeInput(
+        map['customerResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

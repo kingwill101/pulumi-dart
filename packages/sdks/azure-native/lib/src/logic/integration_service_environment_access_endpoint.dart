@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The integration service environment access endpoint.
-class IntegrationServiceEnvironmentAccessEndpoint {
+class const IntegrationServiceEnvironmentAccessEndpoint({
   /// The access endpoint type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [IntegrationServiceEnvironmentAccessEndpoint].
-  /// [type] The access endpoint type.
-  const IntegrationServiceEnvironmentAccessEndpoint({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory IntegrationServiceEnvironmentAccessEndpoint.fromMap(Map<String, dynamic> map) {
-    return IntegrationServiceEnvironmentAccessEndpoint(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

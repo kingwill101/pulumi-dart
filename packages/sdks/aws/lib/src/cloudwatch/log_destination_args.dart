@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LogDestination.
 /// {@endtemplate}
 /// {@macro pulumi_cloudwatch_log_destination_log_destination_args_doc}
-class LogDestinationArgs {
+class const LogDestinationArgs({
   /// A name for the log destination.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARN of an IAM role that grants Amazon CloudWatch Logs permissions to put data into the target.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The ARN of the target Amazon Kinesis stream resource for the destination.
-  final pulumi.Input<String> targetArn;
-
-  /// Creates a new [LogDestinationArgs].
-  /// [name] A name for the log destination.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] The ARN of an IAM role that grants Amazon CloudWatch Logs permissions to put data into the target.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [targetArn] The ARN of the target Amazon Kinesis stream resource for the destination.
-  const LogDestinationArgs({
-    this.name,
-    this.region,
-    required this.roleArn,
-    this.tags,
-    required this.targetArn,
-  });
-
+  required final pulumi.Input<String> targetArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -42,13 +32,16 @@ class LogDestinationArgs {
     };
   }
 
-  factory LogDestinationArgs.fromMap(Map<String, dynamic> map) {
-    return LogDestinationArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetArn: pulumi.Input.fromValue(map['targetArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetArn: pulumi.decodeInput(map['targetArn'], pulumi.decodeString),
     );
   }
 }

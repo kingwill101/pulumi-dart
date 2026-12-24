@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinuxFunctionAppAuthSettingsGoogle {
+class const LinuxFunctionAppAuthSettingsGoogle({
   /// The OpenID Connect Client ID for the Google web application.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The client secret associated with the Google web application. Cannot be specified with `clientSecretSettingName`.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// The app setting name that contains the `clientSecret` value used for Google login. Cannot be specified with `clientSecret`.
-  final pulumi.Input<String?>? clientSecretSettingName;
+  final pulumi.Input<String?>? clientSecretSettingName,
+
   /// Specifies a list of OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. If not specified, `openid`, `profile`, and `email` are used as default scopes.
-  final pulumi.Input<List<String>?>? oauthScopes;
-
-  /// Creates a new [LinuxFunctionAppAuthSettingsGoogle].
-  /// [clientId] The OpenID Connect Client ID for the Google web application.
-  /// [clientSecret] The client secret associated with the Google web application. Cannot be specified with `clientSecretSettingName`.
-  /// [clientSecretSettingName] The app setting name that contains the `clientSecret` value used for Google login. Cannot be specified with `clientSecret`.
-  /// [oauthScopes] Specifies a list of OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. If not specified, `openid`, `profile`, and `email` are used as default scopes.
-  const LinuxFunctionAppAuthSettingsGoogle({
-    required this.clientId,
-    this.clientSecret,
-    this.clientSecretSettingName,
-    this.oauthScopes,
-  });
-
+  final pulumi.Input<List<String>?>? oauthScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -33,12 +24,21 @@ class LinuxFunctionAppAuthSettingsGoogle {
     };
   }
 
-  factory LinuxFunctionAppAuthSettingsGoogle.fromMap(Map<String, dynamic> map) {
-    return LinuxFunctionAppAuthSettingsGoogle(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecretSettingName: (() { final guardedValue = map['clientSecretSettingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oauthScopes: (() { final guardedValue = map['oauthScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      clientSecretSettingName: pulumi.decodeOptionalInput(
+        map['clientSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      oauthScopes: pulumi.decodeOptionalInput(
+        map['oauthScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

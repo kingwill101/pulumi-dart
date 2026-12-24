@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../core/topology_selector_term.dart';
 import '../meta/object_meta.dart';
 import 'storage_class_args.dart';
@@ -9,22 +10,31 @@ import 'storage_class_args.dart';
 class StorageClassStorageK8sIoV1 extends pulumi.CustomResource {
   /// allowVolumeExpansion shows whether the storage class allow volume expand.
   late final pulumi.Output<bool> allowVolumeExpansion;
+
   /// allowedTopologies restrict the node topologies where volumes can be dynamically provisioned. Each volume plugin defines its own supported topology specifications. An empty TopologySelectorTerm list means there is no topology restriction. This field is only honored by servers that enable the VolumeScheduling feature.
   late final pulumi.Output<List<TopologySelectorTerm>> allowedTopologies;
+
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// mountOptions controls the mountOptions for dynamically provisioned PersistentVolumes of this storage class. e.g. ["ro", "soft"]. Not validated - mount of the PVs will simply fail if one is invalid.
   late final pulumi.Output<List<String>> mountOptions;
+
   /// parameters holds the parameters for the provisioner that should create volumes of this storage class.
   late final pulumi.Output<Map<String, String>> parameters;
+
   /// provisioner indicates the type of the provisioner.
   late final pulumi.Output<String> provisioner;
+
   /// reclaimPolicy controls the reclaimPolicy for dynamically provisioned PersistentVolumes of this storage class. Defaults to Delete.
   late final pulumi.Output<String> reclaimPolicy;
+
   /// volumeBindingMode indicates how PersistentVolumeClaims should be provisioned and bound.  When unset, VolumeBindingImmediate is used. This field is only honored by servers that enable the VolumeScheduling feature.
   late final pulumi.Output<String> volumeBindingMode;
 
@@ -37,18 +47,39 @@ class StorageClassStorageK8sIoV1 extends pulumi.CustomResource {
     StorageClassArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:storage.k8s.io/v1:StorageClass',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:storage.k8s.io/v1:StorageClass',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowVolumeExpansion = registerOutput<bool>('allowVolumeExpansion');
-    allowedTopologies = registerOutput<List<TopologySelectorTerm>>('allowedTopologies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopologySelectorTerm>(guardedValue, (value) => TopologySelectorTerm.fromMap((value as Map).cast<String, dynamic>())); });
+    allowedTopologies = registerOutput<List<TopologySelectorTerm>>(
+      'allowedTopologies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopologySelectorTerm.fromMap),
+      ),
+    );
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mountOptions = registerOutput<List<String>>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    mountOptions = registerOutput<List<String>>(
+      'mountOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     provisioner = registerOutput<String>('provisioner');
     reclaimPolicy = registerOutput<String>('reclaimPolicy');
     volumeBindingMode = registerOutput<String>('volumeBindingMode');
@@ -64,12 +95,33 @@ class StorageClassStorageK8sIoV1 extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     allowVolumeExpansion = registerOutput<bool>('allowVolumeExpansion');
-    allowedTopologies = registerOutput<List<TopologySelectorTerm>>('allowedTopologies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopologySelectorTerm>(guardedValue, (value) => TopologySelectorTerm.fromMap((value as Map).cast<String, dynamic>())); });
+    allowedTopologies = registerOutput<List<TopologySelectorTerm>>(
+      'allowedTopologies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopologySelectorTerm.fromMap),
+      ),
+    );
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mountOptions = registerOutput<List<String>>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, String>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    mountOptions = registerOutput<List<String>>(
+      'mountOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, String>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     provisioner = registerOutput<String>('provisioner');
     reclaimPolicy = registerOutput<String>('reclaimPolicy');
     volumeBindingMode = registerOutput<String>('volumeBindingMode');

@@ -1,47 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'execution_parameters.dart';
 
 /// Specify the schedule in which the scheduled action is supposed to follow
-class ScheduledActionsSchedule {
+class const ScheduledActionsSchedule({
   /// The type of deadline the scheduled action is supposed to follow for the schedule. If no value is passed, it will default to InitiateAt.
-  final pulumi.Input<dynamic>? deadlineType;
+  final pulumi.Input<dynamic>? deadlineType,
+
   /// The execution parameters the scheduled action is supposed to follow
-  final pulumi.Input<ExecutionParameters?>? executionParameters;
+  final pulumi.Input<ExecutionParameters?>? executionParameters,
+
   /// The days of the month the scheduled action is supposed to run on. If empty, it means it will run on every day of the month.
-  final pulumi.Input<List<int>> requestedDaysOfTheMonth;
+  required final pulumi.Input<List<int>> requestedDaysOfTheMonth,
+
   /// The months the scheduled action is supposed to run on
-  final pulumi.Input<List<dynamic>> requestedMonths;
+  required final pulumi.Input<List<dynamic>> requestedMonths,
+
   /// The week days the scheduled action is supposed to run on
-  final pulumi.Input<List<dynamic>> requestedWeekDays;
+  required final pulumi.Input<List<dynamic>> requestedWeekDays,
+
   /// The time the scheduled action is supposed to run on
-  final pulumi.Input<String> scheduledTime;
+  required final pulumi.Input<String> scheduledTime,
+
   /// The timezone the scheduled time is specified on
-  final pulumi.Input<String> timeZone;
-
-  /// Creates a new [ScheduledActionsSchedule].
-  /// [deadlineType] The type of deadline the scheduled action is supposed to follow for the schedule. If no value is passed, it will default to InitiateAt.
-  /// [executionParameters] The execution parameters the scheduled action is supposed to follow
-  /// [requestedDaysOfTheMonth] The days of the month the scheduled action is supposed to run on. If empty, it means it will run on every day of the month.
-  /// [requestedMonths] The months the scheduled action is supposed to run on
-  /// [requestedWeekDays] The week days the scheduled action is supposed to run on
-  /// [scheduledTime] The time the scheduled action is supposed to run on
-  /// [timeZone] The timezone the scheduled time is specified on
-  const ScheduledActionsSchedule({
-    this.deadlineType,
-    this.executionParameters,
-    required this.requestedDaysOfTheMonth,
-    required this.requestedMonths,
-    required this.requestedWeekDays,
-    required this.scheduledTime,
-    required this.timeZone,
-  });
-
+  required final pulumi.Input<String> timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deadlineType': ?deadlineType,
-      'executionParameters': ?pulumi.Input.mapOptionalInputValue<ExecutionParameters, Map<String, dynamic>>(executionParameters, (value) => value.toMap()),
+      'executionParameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExecutionParameters,
+            Map<String, dynamic>
+          >(executionParameters, (value) => value.toMap()),
       'requestedDaysOfTheMonth': requestedDaysOfTheMonth,
       'requestedMonths': requestedMonths,
       'requestedWeekDays': requestedWeekDays,
@@ -50,15 +43,33 @@ class ScheduledActionsSchedule {
     };
   }
 
-  factory ScheduledActionsSchedule.fromMap(Map<String, dynamic> map) {
-    return ScheduledActionsSchedule(
-      deadlineType: (() { final guardedValue = map['deadlineType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      executionParameters: (() { final guardedValue = map['executionParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExecutionParameters.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      requestedDaysOfTheMonth: pulumi.Input.fromValue((map['requestedDaysOfTheMonth'] as List).cast<int>()),
-      requestedMonths: pulumi.Input.fromValue((map['requestedMonths'] as List).cast<dynamic>()),
-      requestedWeekDays: pulumi.Input.fromValue((map['requestedWeekDays'] as List).cast<dynamic>()),
-      scheduledTime: pulumi.Input.fromValue(map['scheduledTime'] as String),
-      timeZone: pulumi.Input.fromValue(map['timeZone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deadlineType: pulumi.decodeOptionalInput(
+        map['deadlineType'],
+        (value) => value,
+      ),
+      executionParameters: pulumi.decodeOptionalObjectInput(
+        map['executionParameters'],
+        ExecutionParameters.fromMap,
+      ),
+      requestedDaysOfTheMonth: pulumi.decodeInput(
+        map['requestedDaysOfTheMonth'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      requestedMonths: pulumi.decodeInput(
+        map['requestedMonths'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      requestedWeekDays: pulumi.decodeInput(
+        map['requestedWeekDays'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      scheduledTime: pulumi.decodeInput(
+        map['scheduledTime'],
+        pulumi.decodeString,
+      ),
+      timeZone: pulumi.decodeInput(map['timeZone'], pulumi.decodeString),
     );
   }
 }

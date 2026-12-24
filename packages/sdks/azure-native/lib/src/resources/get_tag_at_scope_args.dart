@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTagAtScope.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_tag_at_scope_args_doc}
-class GetTagAtScopeArgs {
+class const GetTagAtScopeArgs({
   /// The resource scope.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetTagAtScopeArgs].
-  /// [scope] The resource scope.
-  const GetTagAtScopeArgs({
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scope': scope,
-    };
+    return <String, dynamic>{'scope': scope};
   }
 
-  factory GetTagAtScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetTagAtScopeArgs(
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(scope: pulumi.decodeInput(map['scope'], pulumi.decodeString));
   }
 }

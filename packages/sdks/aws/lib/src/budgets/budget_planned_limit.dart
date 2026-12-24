@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BudgetPlannedLimit {
+class const BudgetPlannedLimit({
   /// Amount of cost or usage being measured for a budget.
-  final pulumi.Input<String> amount;
+  required final pulumi.Input<String> amount,
+
   /// Start time of the budget limit. Format: `2017-01-01_12:00`. See [PlannedBudgetLimits](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_Budget.html#awscostmanagement-Type-budgets_Budget-PlannedBudgetLimits) documentation.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Unit of measurement used for the budget forecast, actual spend, or budget threshold, such as dollars or GB. See [Spend](http://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/data-type-spend.html) documentation.
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [BudgetPlannedLimit].
-  /// [amount] Amount of cost or usage being measured for a budget.
-  /// [startTime] Start time of the budget limit. Format: `2017-01-01_12:00`. See [PlannedBudgetLimits](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_Budget.html#awscostmanagement-Type-budgets_Budget-PlannedBudgetLimits) documentation.
-  /// [unit] Unit of measurement used for the budget forecast, actual spend, or budget threshold, such as dollars or GB. See [Spend](http://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/data-type-spend.html) documentation.
-  const BudgetPlannedLimit({
-    required this.amount,
-    required this.startTime,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amount': amount,
@@ -28,11 +20,11 @@ class BudgetPlannedLimit {
     };
   }
 
-  factory BudgetPlannedLimit.fromMap(Map<String, dynamic> map) {
-    return BudgetPlannedLimit(
-      amount: pulumi.Input.fromValue(map['amount'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amount: pulumi.decodeInput(map['amount'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

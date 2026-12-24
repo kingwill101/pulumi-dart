@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlResourceSqlTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_sql_resource_sql_trigger_args_doc}
-class GetSqlResourceSqlTriggerArgs {
+class const GetSqlResourceSqlTriggerArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB container name.
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// Cosmos DB database name.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Cosmos DB trigger name.
-  final pulumi.Input<String> triggerName;
-
-  /// Creates a new [GetSqlResourceSqlTriggerArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [containerName] Cosmos DB container name.
-  /// [databaseName] Cosmos DB database name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [triggerName] Cosmos DB trigger name.
-  const GetSqlResourceSqlTriggerArgs({
-    required this.accountName,
-    required this.containerName,
-    required this.databaseName,
-    required this.resourceGroupName,
-    required this.triggerName,
-  });
-
+  required final pulumi.Input<String> triggerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -42,13 +32,22 @@ class GetSqlResourceSqlTriggerArgs {
     };
   }
 
-  factory GetSqlResourceSqlTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlResourceSqlTriggerArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      triggerName: pulumi.Input.fromValue(map['triggerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      triggerName: pulumi.decodeInput(map['triggerName'], pulumi.decodeString),
     );
   }
 }

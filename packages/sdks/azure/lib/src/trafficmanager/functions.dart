@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_geographical_location_args.dart';
 import 'get_geographical_location_result.dart';
 
@@ -148,9 +149,11 @@ pulumi.Output<GetGeographicalLocationResult> getGeographicalLocationOutput(
   GetGeographicalLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:trafficmanager/getGeographicalLocation:getGeographicalLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGeographicalLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:trafficmanager/getGeographicalLocation:getGeographicalLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGeographicalLocationResult.fromMap);
 }

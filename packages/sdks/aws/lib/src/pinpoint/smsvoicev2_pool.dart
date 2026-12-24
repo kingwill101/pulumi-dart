@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_pool_args.dart';
 import 'smsvoicev2_pool_state.dart';
 import 'smsvoicev2_pool_timeouts.dart';
@@ -615,33 +616,46 @@ import 'smsvoicev2_pool_timeouts.dart';
 class Smsvoicev2Pool extends pulumi.CustomResource {
   /// ARN of the pool.
   late final pulumi.Output<String> arn;
+
   /// Whether deletion protection is enabled. When `true`, the pool cannot be deleted.
   late final pulumi.Output<bool> deletionProtectionEnabled;
+
   /// Two-character code, in ISO 3166-1 alpha-2 format, for the country or region of the pool. Cannot be changed after creation.
   late final pulumi.Output<String?> isoCountryCode;
+
   /// Type of message. Valid values are `TRANSACTIONAL` and `PROMOTIONAL`. Cannot be changed after creation.
   late final pulumi.Output<String> messageType;
+
   /// Name of the opt-out list associated with the pool.
   late final pulumi.Output<String> optOutListName;
+
   /// Set of origination identity ARNs (phone number ARNs or sender ID ARNs) associated with the pool. At least one identity is required at creation.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> originationIdentities;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-region). Defaults to the region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether the pool relies on self-managed opt-out handling. When `false`, AWS auto-replies to HELP/STOP requests and manages the opt-out list.
   late final pulumi.Output<bool> selfManagedOptOutsEnabled;
+
   /// Whether shared routes are enabled for the pool. When `true`, messages may use shared phone numbers or sender IDs in countries that allow it.
   late final pulumi.Output<bool> sharedRoutesEnabled;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<Smsvoicev2PoolTimeouts?> timeouts;
+
   /// Destination for incoming messages. Specify an ARN to receive incoming messages, or `connect.[region].amazonaws.com` (with `[region]` replaced by the AWS Region of the Amazon Connect instance) to set Amazon Connect as the inbound destination.
   late final pulumi.Output<String?> twoWayChannelArn;
+
   /// ARN of the IAM role that End User Messaging SMS assumes to publish inbound messages to the two-way channel.
   late final pulumi.Output<String?> twoWayChannelRole;
+
   /// Whether inbound message reception is enabled for the pool. When `true`, `twoWayChannelArn` must be set.
   late final pulumi.Output<bool> twoWayEnabled;
 
@@ -654,23 +668,49 @@ class Smsvoicev2Pool extends pulumi.CustomResource {
     Smsvoicev2PoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2Pool:Smsvoicev2Pool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2Pool:Smsvoicev2Pool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     isoCountryCode = registerOutput<String?>('isoCountryCode');
     messageType = registerOutput<String>('messageType');
     optOutListName = registerOutput<String>('optOutListName');
-    originationIdentities = registerOutput<List<String>>('originationIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    originationIdentities = registerOutput<List<String>>(
+      'originationIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    selfManagedOptOutsEnabled = registerOutput<bool>('selfManagedOptOutsEnabled');
+    selfManagedOptOutsEnabled = registerOutput<bool>(
+      'selfManagedOptOutsEnabled',
+    );
     sharedRoutesEnabled = registerOutput<bool>('sharedRoutesEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2PoolTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2PoolTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2PoolTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Smsvoicev2PoolTimeouts.fromMap),
+    );
     twoWayChannelArn = registerOutput<String?>('twoWayChannelArn');
     twoWayChannelRole = registerOutput<String?>('twoWayChannelRole');
     twoWayEnabled = registerOutput<bool>('twoWayEnabled');
@@ -695,23 +735,49 @@ class Smsvoicev2Pool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2Pool:Smsvoicev2Pool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2Pool:Smsvoicev2Pool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     isoCountryCode = registerOutput<String?>('isoCountryCode');
     messageType = registerOutput<String>('messageType');
     optOutListName = registerOutput<String>('optOutListName');
-    originationIdentities = registerOutput<List<String>>('originationIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    originationIdentities = registerOutput<List<String>>(
+      'originationIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    selfManagedOptOutsEnabled = registerOutput<bool>('selfManagedOptOutsEnabled');
+    selfManagedOptOutsEnabled = registerOutput<bool>(
+      'selfManagedOptOutsEnabled',
+    );
     sharedRoutesEnabled = registerOutput<bool>('sharedRoutesEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2PoolTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2PoolTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2PoolTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Smsvoicev2PoolTimeouts.fromMap),
+    );
     twoWayChannelArn = registerOutput<String?>('twoWayChannelArn');
     twoWayChannelRole = registerOutput<String?>('twoWayChannelRole');
     twoWayEnabled = registerOutput<bool>('twoWayEnabled');
@@ -727,17 +793,43 @@ class Smsvoicev2Pool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     isoCountryCode = registerOutput<String?>('isoCountryCode');
     messageType = registerOutput<String>('messageType');
     optOutListName = registerOutput<String>('optOutListName');
-    originationIdentities = registerOutput<List<String>>('originationIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    originationIdentities = registerOutput<List<String>>(
+      'originationIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    selfManagedOptOutsEnabled = registerOutput<bool>('selfManagedOptOutsEnabled');
+    selfManagedOptOutsEnabled = registerOutput<bool>(
+      'selfManagedOptOutsEnabled',
+    );
     sharedRoutesEnabled = registerOutput<bool>('sharedRoutesEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2PoolTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2PoolTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2PoolTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Smsvoicev2PoolTimeouts.fromMap),
+    );
     twoWayChannelArn = registerOutput<String?>('twoWayChannelArn');
     twoWayChannelRole = registerOutput<String?>('twoWayChannelRole');
     twoWayEnabled = registerOutput<bool>('twoWayEnabled');

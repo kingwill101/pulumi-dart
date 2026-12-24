@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_logsink_opensearch_args.dart';
 import 'database_logsink_opensearch_state.dart';
 
@@ -751,18 +752,25 @@ import 'database_logsink_opensearch_state.dart';
 class DatabaseLogsinkOpensearch extends pulumi.CustomResource {
   /// CA certificate for TLS verification in PEM format. Can be specified using `file()` function. This field is marked as sensitive.
   late final pulumi.Output<String?> caCert;
+
   /// UUID of the source database cluster that will forward logs.
   late final pulumi.Output<String> clusterId;
+
   /// HTTPS URL to the OpenSearch or Elasticsearch cluster (e.g., `https://host:port`). **Note**: Only HTTPS URLs are supported.
   late final pulumi.Output<String> endpoint;
+
   /// Maximum number of days to retain indices. Must be 1 or greater.
   late final pulumi.Output<int?> indexDaysMax;
+
   /// Prefix for the indices where logs will be stored.
   late final pulumi.Output<String> indexPrefix;
+
   /// The unique identifier for the logsink as returned by the DigitalOcean API.
   late final pulumi.Output<String> logsinkId;
+
   /// Display name for the logsink. **Note**: This is immutable; changing it will force recreation of the resource.
   late final pulumi.Output<String> name;
+
   /// Request timeout for log deliveries in seconds. Must be 1 or greater.
   late final pulumi.Output<int?> timeoutSeconds;
 
@@ -775,12 +783,12 @@ class DatabaseLogsinkOpensearch extends pulumi.CustomResource {
     DatabaseLogsinkOpensearchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseLogsinkOpensearch:DatabaseLogsinkOpensearch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['caCert'],
-        ) {
+         'digitalocean:index/databaseLogsinkOpensearch:DatabaseLogsinkOpensearch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['caCert'],
+       ) {
     caCert = registerOutput<String?>('caCert', isSecret: true);
     clusterId = registerOutput<String>('clusterId');
     endpoint = registerOutput<String>('endpoint');
@@ -810,11 +818,11 @@ class DatabaseLogsinkOpensearch extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseLogsinkOpensearch:DatabaseLogsinkOpensearch',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseLogsinkOpensearch:DatabaseLogsinkOpensearch',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     caCert = registerOutput<String?>('caCert', isSecret: true);
     clusterId = registerOutput<String>('clusterId');
     endpoint = registerOutput<String>('endpoint');
@@ -832,7 +840,7 @@ class DatabaseLogsinkOpensearch extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['caCert'],
+        additionalSecretOutputs: const ['caCert'],
         isResourceReference: true,
       ) {
     caCert = registerOutput<String?>('caCert', isSecret: true);
@@ -841,7 +849,7 @@ class DatabaseLogsinkOpensearch extends pulumi.CustomResource {
     indexDaysMax = registerOutput<int?>('indexDaysMax');
     indexPrefix = registerOutput<String>('indexPrefix');
     logsinkId = registerOutput<String>('logsinkId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     timeoutSeconds = registerOutput<int?>('timeoutSeconds');
   }
 }

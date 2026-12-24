@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVcenterController.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_get_vcenter_controller_args_doc}
-class GetVcenterControllerArgs {
+class const GetVcenterControllerArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String> siteName;
+  required final pulumi.Input<String> siteName,
+
   /// VCenters name
-  final pulumi.Input<String> vcenterName;
-
-  /// Creates a new [GetVcenterControllerArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  /// [vcenterName] VCenters name
-  const GetVcenterControllerArgs({
-    required this.resourceGroupName,
-    required this.siteName,
-    required this.vcenterName,
-  });
-
+  required final pulumi.Input<String> vcenterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,14 @@ class GetVcenterControllerArgs {
     };
   }
 
-  factory GetVcenterControllerArgs.fromMap(Map<String, dynamic> map) {
-    return GetVcenterControllerArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
-      vcenterName: pulumi.Input.fromValue(map['vcenterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
+      vcenterName: pulumi.decodeInput(map['vcenterName'], pulumi.decodeString),
     );
   }
 }

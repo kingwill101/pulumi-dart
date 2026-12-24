@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'participant_profile_property_reference_response.dart';
 import 'relationship_link_args.dart';
 import 'relationship_link_field_mapping_response.dart';
@@ -273,30 +274,46 @@ import 'relationship_link_field_mapping_response.dart';
 class RelationshipLink extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Localized descriptions for the Relationship Link.
   late final pulumi.Output<Map<String, String>?> description;
+
   /// Localized display name for the Relationship Link.
   late final pulumi.Output<Map<String, String>?> displayName;
+
   /// The InteractionType associated with the Relationship Link.
   late final pulumi.Output<String> interactionType;
+
   /// The name of the Relationship Link.
   late final pulumi.Output<String> linkName;
+
   /// The mappings between Interaction and Relationship fields.
-  late final pulumi.Output<List<RelationshipLinkFieldMappingResponse>?> mappings;
+  late final pulumi.Output<List<RelationshipLinkFieldMappingResponse>?>
+  mappings;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The property references for the Profile of the Relationship.
-  late final pulumi.Output<List<ParticipantProfilePropertyReferenceResponse>> profilePropertyReferences;
+  late final pulumi.Output<List<ParticipantProfilePropertyReferenceResponse>>
+  profilePropertyReferences;
+
   /// Provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// The property references for the Related Profile of the Relationship.
-  late final pulumi.Output<List<ParticipantProfilePropertyReferenceResponse>> relatedProfilePropertyReferences;
+  late final pulumi.Output<List<ParticipantProfilePropertyReferenceResponse>>
+  relatedProfilePropertyReferences;
+
   /// The relationship guid id.
   late final pulumi.Output<String> relationshipGuidId;
+
   /// The Relationship associated with the Link.
   late final pulumi.Output<String> relationshipName;
+
   /// The hub name.
   late final pulumi.Output<String> tenantId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -309,21 +326,62 @@ class RelationshipLink extends pulumi.CustomResource {
     RelationshipLinkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:customerinsights:RelationshipLink',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:customerinsights:RelationshipLink',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     interactionType = registerOutput<String>('interactionType');
     linkName = registerOutput<String>('linkName');
-    mappings = registerOutput<List<RelationshipLinkFieldMappingResponse>?>('mappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RelationshipLinkFieldMappingResponse>(guardedValue, (value) => RelationshipLinkFieldMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    mappings = registerOutput<List<RelationshipLinkFieldMappingResponse>?>(
+      'mappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RelationshipLinkFieldMappingResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    profilePropertyReferences = registerOutput<List<ParticipantProfilePropertyReferenceResponse>>('profilePropertyReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParticipantProfilePropertyReferenceResponse>(guardedValue, (value) => ParticipantProfilePropertyReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    profilePropertyReferences =
+        registerOutput<List<ParticipantProfilePropertyReferenceResponse>>(
+          'profilePropertyReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ParticipantProfilePropertyReferenceResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    relatedProfilePropertyReferences = registerOutput<List<ParticipantProfilePropertyReferenceResponse>>('relatedProfilePropertyReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParticipantProfilePropertyReferenceResponse>(guardedValue, (value) => ParticipantProfilePropertyReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    relatedProfilePropertyReferences =
+        registerOutput<List<ParticipantProfilePropertyReferenceResponse>>(
+          'relatedProfilePropertyReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ParticipantProfilePropertyReferenceResponse.fromMap,
+            ),
+          ),
+        );
     relationshipGuidId = registerOutput<String>('relationshipGuidId');
     relationshipName = registerOutput<String>('relationshipName');
     tenantId = registerOutput<String>('tenantId');
@@ -340,15 +398,56 @@ class RelationshipLink extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     interactionType = registerOutput<String>('interactionType');
     linkName = registerOutput<String>('linkName');
-    mappings = registerOutput<List<RelationshipLinkFieldMappingResponse>?>('mappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RelationshipLinkFieldMappingResponse>(guardedValue, (value) => RelationshipLinkFieldMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    profilePropertyReferences = registerOutput<List<ParticipantProfilePropertyReferenceResponse>>('profilePropertyReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParticipantProfilePropertyReferenceResponse>(guardedValue, (value) => ParticipantProfilePropertyReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    mappings = registerOutput<List<RelationshipLinkFieldMappingResponse>?>(
+      'mappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RelationshipLinkFieldMappingResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    profilePropertyReferences =
+        registerOutput<List<ParticipantProfilePropertyReferenceResponse>>(
+          'profilePropertyReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ParticipantProfilePropertyReferenceResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    relatedProfilePropertyReferences = registerOutput<List<ParticipantProfilePropertyReferenceResponse>>('relatedProfilePropertyReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParticipantProfilePropertyReferenceResponse>(guardedValue, (value) => ParticipantProfilePropertyReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    relatedProfilePropertyReferences =
+        registerOutput<List<ParticipantProfilePropertyReferenceResponse>>(
+          'relatedProfilePropertyReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ParticipantProfilePropertyReferenceResponse.fromMap,
+            ),
+          ),
+        );
     relationshipGuidId = registerOutput<String>('relationshipGuidId');
     relationshipName = registerOutput<String>('relationshipName');
     tenantId = registerOutput<String>('tenantId');

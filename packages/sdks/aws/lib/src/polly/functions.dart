@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_voices_args.dart';
 import 'get_voices_result.dart';
 
@@ -219,9 +220,11 @@ pulumi.Output<GetVoicesResult> getVoicesOutput(
   GetVoicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:polly/getVoices:getVoices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVoicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:polly/getVoices:getVoices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVoicesResult.fromMap);
 }

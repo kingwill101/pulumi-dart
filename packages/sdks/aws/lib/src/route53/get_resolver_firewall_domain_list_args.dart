@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResolverFirewallDomainList.
 /// {@endtemplate}
 /// {@macro pulumi_route53_get_resolver_firewall_domain_list_get_resolver_firewall_domain_list_args_doc}
-class GetResolverFirewallDomainListArgs {
+class const GetResolverFirewallDomainListArgs({
   /// The ID of the domain list.
-  final pulumi.Input<String> firewallDomainListId;
+  required final pulumi.Input<String> firewallDomainListId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetResolverFirewallDomainListArgs].
-  /// [firewallDomainListId] The ID of the domain list.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetResolverFirewallDomainListArgs({
-    required this.firewallDomainListId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallDomainListId': firewallDomainListId,
@@ -27,10 +20,13 @@ class GetResolverFirewallDomainListArgs {
     };
   }
 
-  factory GetResolverFirewallDomainListArgs.fromMap(Map<String, dynamic> map) {
-    return GetResolverFirewallDomainListArgs(
-      firewallDomainListId: pulumi.Input.fromValue(map['firewallDomainListId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallDomainListId: pulumi.decodeInput(
+        map['firewallDomainListId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

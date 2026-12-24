@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTaskHub.
 /// {@endtemplate}
 /// {@macro pulumi_durabletask_get_task_hub_args_doc}
-class GetTaskHubArgs {
+class const GetTaskHubArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Scheduler
-  final pulumi.Input<String> schedulerName;
+  required final pulumi.Input<String> schedulerName,
+
   /// The name of the TaskHub
-  final pulumi.Input<String> taskHubName;
-
-  /// Creates a new [GetTaskHubArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schedulerName] The name of the Scheduler
-  /// [taskHubName] The name of the TaskHub
-  const GetTaskHubArgs({
-    required this.resourceGroupName,
-    required this.schedulerName,
-    required this.taskHubName,
-  });
-
+  required final pulumi.Input<String> taskHubName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetTaskHubArgs {
     };
   }
 
-  factory GetTaskHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetTaskHubArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schedulerName: pulumi.Input.fromValue(map['schedulerName'] as String),
-      taskHubName: pulumi.Input.fromValue(map['taskHubName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schedulerName: pulumi.decodeInput(
+        map['schedulerName'],
+        pulumi.decodeString,
+      ),
+      taskHubName: pulumi.decodeInput(map['taskHubName'], pulumi.decodeString),
     );
   }
 }

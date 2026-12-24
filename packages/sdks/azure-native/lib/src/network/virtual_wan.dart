@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sub_resource_response.dart';
 import 'virtual_wan_args.dart';
 
@@ -188,28 +189,40 @@ import 'virtual_wan_args.dart';
 class VirtualWan extends pulumi.CustomResource {
   /// True if branch to branch traffic is allowed.
   late final pulumi.Output<bool?> allowBranchToBranchTraffic;
+
   /// True if Vnet to Vnet traffic is allowed.
   late final pulumi.Output<bool?> allowVnetToVnetTraffic;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Vpn encryption to be disabled or not.
   late final pulumi.Output<bool?> disableVpnEncryption;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Resource location.
   late final pulumi.Output<String> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The office local breakout category.
   late final pulumi.Output<String> office365LocalBreakoutCategory;
+
   /// The provisioning state of the virtual WAN resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// List of VirtualHubs in the VirtualWAN.
   late final pulumi.Output<List<SubResourceResponse>> virtualHubs;
+
   /// List of VpnSites in the VirtualWAN.
   late final pulumi.Output<List<SubResourceResponse>> vpnSites;
 
@@ -222,24 +235,46 @@ class VirtualWan extends pulumi.CustomResource {
     VirtualWanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:VirtualWan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowBranchToBranchTraffic = registerOutput<bool?>('allowBranchToBranchTraffic');
+         'azure-native:network:VirtualWan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowBranchToBranchTraffic = registerOutput<bool?>(
+      'allowBranchToBranchTraffic',
+    );
     allowVnetToVnetTraffic = registerOutput<bool?>('allowVnetToVnetTraffic');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     disableVpnEncryption = registerOutput<bool?>('disableVpnEncryption');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    office365LocalBreakoutCategory = registerOutput<String>('office365LocalBreakoutCategory');
+    office365LocalBreakoutCategory = registerOutput<String>(
+      'office365LocalBreakoutCategory',
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHubs = registerOutput<List<SubResourceResponse>>('virtualHubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    vpnSites = registerOutput<List<SubResourceResponse>>('vpnSites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualHubs = registerOutput<List<SubResourceResponse>>(
+      'virtualHubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    vpnSites = registerOutput<List<SubResourceResponse>>(
+      'vpnSites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VirtualWan] resource.
@@ -251,18 +286,40 @@ class VirtualWan extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowBranchToBranchTraffic = registerOutput<bool?>('allowBranchToBranchTraffic');
+    allowBranchToBranchTraffic = registerOutput<bool?>(
+      'allowBranchToBranchTraffic',
+    );
     allowVnetToVnetTraffic = registerOutput<bool?>('allowVnetToVnetTraffic');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     disableVpnEncryption = registerOutput<bool?>('disableVpnEncryption');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    office365LocalBreakoutCategory = registerOutput<String>('office365LocalBreakoutCategory');
+    name = registerOutput<String>('name');
+    office365LocalBreakoutCategory = registerOutput<String>(
+      'office365LocalBreakoutCategory',
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHubs = registerOutput<List<SubResourceResponse>>('virtualHubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    vpnSites = registerOutput<List<SubResourceResponse>>('vpnSites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualHubs = registerOutput<List<SubResourceResponse>>(
+      'virtualHubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    vpnSites = registerOutput<List<SubResourceResponse>>(
+      'vpnSites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
   }
 }

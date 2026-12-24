@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The RosettaNet ProcessConfiguration business document settings.
-class RosettaNetPipBusinessDocument {
+class const RosettaNetPipBusinessDocument({
   /// The business document description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The business document name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The business document version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [RosettaNetPipBusinessDocument].
-  /// [description] The business document description.
-  /// [name] The business document name.
-  /// [version] The business document version.
-  const RosettaNetPipBusinessDocument({
-    this.description,
-    required this.name,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,14 @@ class RosettaNetPipBusinessDocument {
     };
   }
 
-  factory RosettaNetPipBusinessDocument.fromMap(Map<String, dynamic> map) {
-    return RosettaNetPipBusinessDocument(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

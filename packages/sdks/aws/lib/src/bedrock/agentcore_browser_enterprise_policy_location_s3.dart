@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreBrowserEnterprisePolicyLocationS3 {
+class const AgentcoreBrowserEnterprisePolicyLocationS3({
   /// Name of the S3 bucket.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Prefix for objects in the S3 bucket.
-  final pulumi.Input<String> prefix;
+  required final pulumi.Input<String> prefix,
+
   /// Version ID of the S3 object. If not specified, the latest version is used.
-  final pulumi.Input<String?>? versionId;
-
-  /// Creates a new [AgentcoreBrowserEnterprisePolicyLocationS3].
-  /// [bucket] Name of the S3 bucket.
-  /// [prefix] Prefix for objects in the S3 bucket.
-  /// [versionId] Version ID of the S3 object. If not specified, the latest version is used.
-  const AgentcoreBrowserEnterprisePolicyLocationS3({
-    required this.bucket,
-    required this.prefix,
-    this.versionId,
-  });
-
+  final pulumi.Input<String?>? versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,14 @@ class AgentcoreBrowserEnterprisePolicyLocationS3 {
     };
   }
 
-  factory AgentcoreBrowserEnterprisePolicyLocationS3.fromMap(Map<String, dynamic> map) {
-    return AgentcoreBrowserEnterprisePolicyLocationS3(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
-      versionId: (() { final guardedValue = map['versionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
+      versionId: pulumi.decodeOptionalInput(
+        map['versionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Bgp Communities sent over ExpressRoute with each route corresponding to a prefix in this VNET.
-class VirtualNetworkBgpCommunities {
+class const VirtualNetworkBgpCommunities({
   /// The BGP community associated with the virtual network.
-  final pulumi.Input<String> virtualNetworkCommunity;
-
-  /// Creates a new [VirtualNetworkBgpCommunities].
-  /// [virtualNetworkCommunity] The BGP community associated with the virtual network.
-  const VirtualNetworkBgpCommunities({
-    required this.virtualNetworkCommunity,
-  });
-
+  required final pulumi.Input<String> virtualNetworkCommunity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'virtualNetworkCommunity': virtualNetworkCommunity,
     };
   }
 
-  factory VirtualNetworkBgpCommunities.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkBgpCommunities(
-      virtualNetworkCommunity: pulumi.Input.fromValue(map['virtualNetworkCommunity'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      virtualNetworkCommunity: pulumi.decodeInput(
+        map['virtualNetworkCommunity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

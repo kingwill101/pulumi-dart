@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the SKU name and Azure pricing tier for PowerBI Dedicated capacity resource.
-class CapacitySku {
+class const CapacitySku({
   /// The capacity of the SKU.
-  final pulumi.Input<int?>? capacity;
+  final pulumi.Input<int?>? capacity,
+
   /// Name of the SKU level.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Azure pricing tier to which the SKU applies.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [CapacitySku].
-  /// [capacity] The capacity of the SKU.
-  /// [name] Name of the SKU level.
-  /// [tier] The name of the Azure pricing tier to which the SKU applies.
-  const CapacitySku({
-    this.capacity,
-    required this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': ?capacity,
@@ -29,11 +21,11 @@ class CapacitySku {
     };
   }
 
-  factory CapacitySku.fromMap(Map<String, dynamic> map) {
-    return CapacitySku(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalInput(map['capacity'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

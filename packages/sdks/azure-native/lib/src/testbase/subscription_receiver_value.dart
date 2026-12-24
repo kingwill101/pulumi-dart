@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The subscription role receiver value.
-class SubscriptionReceiverValue {
+class const SubscriptionReceiverValue({
   /// The role of the notification receiver.
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// The subscription id of the notification receiver.
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// The subscription name of the notification receiver.
-  final pulumi.Input<String?>? subscriptionName;
-
-  /// Creates a new [SubscriptionReceiverValue].
-  /// [role] The role of the notification receiver.
-  /// [subscriptionId] The subscription id of the notification receiver.
-  /// [subscriptionName] The subscription name of the notification receiver.
-  const SubscriptionReceiverValue({
-    this.role,
-    this.subscriptionId,
-    this.subscriptionName,
-  });
-
+  final pulumi.Input<String?>? subscriptionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'role': ?role,
@@ -29,11 +21,17 @@ class SubscriptionReceiverValue {
     };
   }
 
-  factory SubscriptionReceiverValue.fromMap(Map<String, dynamic> map) {
-    return SubscriptionReceiverValue(
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionName: (() { final guardedValue = map['subscriptionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      subscriptionName: pulumi.decodeOptionalInput(
+        map['subscriptionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

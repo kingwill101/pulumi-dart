@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_active_receipt_rule_set_args.dart';
 import 'get_active_receipt_rule_set_result.dart';
 import 'get_domain_identity_args.dart';
@@ -118,11 +119,13 @@ pulumi.Output<GetActiveReceiptRuleSetResult> getActiveReceiptRuleSetOutput(
   GetActiveReceiptRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ses/getActiveReceiptRuleSet:getActiveReceiptRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActiveReceiptRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ses/getActiveReceiptRuleSet:getActiveReceiptRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActiveReceiptRuleSetResult.fromMap);
 }
 
 /// Retrieve the SES domain identity
@@ -247,11 +250,13 @@ pulumi.Output<GetDomainIdentityResult> getDomainIdentityOutput(
   GetDomainIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ses/getDomainIdentity:getDomainIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ses/getDomainIdentity:getDomainIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainIdentityResult.fromMap);
 }
 
 /// Retrieve the active SES email identity
@@ -376,9 +381,11 @@ pulumi.Output<GetEmailIdentityResult> getEmailIdentityOutput(
   GetEmailIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ses/getEmailIdentity:getEmailIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ses/getEmailIdentity:getEmailIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailIdentityResult.fromMap);
 }

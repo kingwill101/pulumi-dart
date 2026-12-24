@@ -2,43 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMavenArtifactsMavenArtifact {
+class const GetMavenArtifactsMavenArtifact({
   /// The name of the artifact to fetch.
-  final pulumi.Input<String> artifactId;
+  required final pulumi.Input<String> artifactId,
+
   /// The time the artifact was created.
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// Group ID for the artifact.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// The fully qualified name of the fetched artifact. Format:
   /// ```
   /// projects/{{project}}/locations/{{location}}/repositories/{{repository_id}}/mavenArtifacts/{{group_id}}:{{artifact_id}}:{{version}}
   /// ```
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// URL to access the pom file of the artifact.
-  final pulumi.Input<String> pomUri;
+  required final pulumi.Input<String> pomUri,
+
   /// The time the artifact was last updated.
-  final pulumi.Input<String> updateTime;
+  required final pulumi.Input<String> updateTime,
+
   /// The version of the Maven artifact.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetMavenArtifactsMavenArtifact].
-  /// [artifactId] The name of the artifact to fetch.
-  /// [createTime] The time the artifact was created.
-  /// [groupId] Group ID for the artifact.
-  /// [name] The fully qualified name of the fetched artifact. Format:
-  /// [pomUri] URL to access the pom file of the artifact.
-  /// [updateTime] The time the artifact was last updated.
-  /// [version] The version of the Maven artifact.
-  const GetMavenArtifactsMavenArtifact({
-    required this.artifactId,
-    required this.createTime,
-    required this.groupId,
-    required this.name,
-    required this.pomUri,
-    required this.updateTime,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactId': artifactId,
@@ -51,15 +39,15 @@ class GetMavenArtifactsMavenArtifact {
     };
   }
 
-  factory GetMavenArtifactsMavenArtifact.fromMap(Map<String, dynamic> map) {
-    return GetMavenArtifactsMavenArtifact(
-      artifactId: pulumi.Input.fromValue(map['artifactId'] as String),
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      pomUri: pulumi.Input.fromValue(map['pomUri'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactId: pulumi.decodeInput(map['artifactId'], pulumi.decodeString),
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      pomUri: pulumi.decodeInput(map['pomUri'], pulumi.decodeString),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

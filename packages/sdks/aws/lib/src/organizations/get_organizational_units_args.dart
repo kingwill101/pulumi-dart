@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationalUnits.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_organizational_units_get_organizational_units_args_doc}
-class GetOrganizationalUnitsArgs {
+class const GetOrganizationalUnitsArgs({
   /// Parent ID of the organizational unit.
-  final pulumi.Input<String> parentId;
-
-  /// Creates a new [GetOrganizationalUnitsArgs].
-  /// [parentId] Parent ID of the organizational unit.
-  const GetOrganizationalUnitsArgs({
-    required this.parentId,
-  });
-
+  required final pulumi.Input<String> parentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parentId': parentId,
-    };
+    return <String, dynamic>{'parentId': parentId};
   }
 
-  factory GetOrganizationalUnitsArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationalUnitsArgs(
-      parentId: pulumi.Input.fromValue(map['parentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parentId: pulumi.decodeInput(map['parentId'], pulumi.decodeString),
     );
   }
 }

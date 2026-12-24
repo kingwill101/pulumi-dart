@@ -1,34 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_string_type.dart';
 
 /// Database connection string value to type pair.
-class ConnStringValueTypePair {
+class const ConnStringValueTypePair({
   /// Type of database.
-  final pulumi.Input<ConnectionStringType> type;
+  required final pulumi.Input<ConnectionStringType> type,
+
   /// Value of pair.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ConnStringValueTypePair].
-  /// [type] Type of database.
-  /// [value] Value of pair.
-  const ConnStringValueTypePair({
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'type': pulumi.Input.mapInputValue<ConnectionStringType, String>(type, (value) => value.wireValue),
+      'type': pulumi.Input.mapInputValue<ConnectionStringType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
       'value': value,
     };
   }
 
-  factory ConnStringValueTypePair.fromMap(Map<String, dynamic> map) {
-    return ConnStringValueTypePair(
-      type: pulumi.Input.fromValue(ConnectionStringType.fromValue(map['type']! as String)),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeEnumInput(map['type'], ConnectionStringType.fromValue),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

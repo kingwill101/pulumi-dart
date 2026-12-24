@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'appliance_properties_infrastructure_config.dart';
 import 'identity.dart';
 
@@ -11,20 +12,29 @@ import 'identity.dart';
 class ApplianceArgs {
   /// Represents a supported Fabric/Infra. (AKSEdge etc...).
   final pulumi.Input<dynamic>? distro;
+
   /// Identity for the resource.
   final pulumi.Input<Identity?>? identity;
+
   /// Contains infrastructure information about the Appliance
-  final pulumi.Input<AppliancePropertiesInfrastructureConfig?>? infrastructureConfig;
+  final pulumi.Input<AppliancePropertiesInfrastructureConfig?>?
+  infrastructureConfig;
+
   /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
+
   /// Certificates pair used to download MSI certificate from HIS. Can only be set once.
   final pulumi.Input<String?>? publicKey;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Appliances name.
   final pulumi.Input<String?>? resourceName;
+
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
+
   /// Version of the Appliance
   final pulumi.Input<String?>? version;
 
@@ -38,7 +48,7 @@ class ApplianceArgs {
   /// [resourceName] Appliances name.
   /// [tags] Resource tags.
   /// [version] Version of the Appliance
-  ApplianceArgs({
+  new({
     pulumi.Input<dynamic>? distro,
     this.identity,
     this.infrastructureConfig,
@@ -53,8 +63,16 @@ class ApplianceArgs {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'distro': ?distro,
-      'identity': ?pulumi.Input.mapOptionalInputValue<Identity, Map<String, dynamic>>(identity, (value) => value.toMap()),
-      'infrastructureConfig': ?pulumi.Input.mapOptionalInputValue<AppliancePropertiesInfrastructureConfig, Map<String, dynamic>>(infrastructureConfig, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<Identity, Map<String, dynamic>>(
+            identity,
+            (value) => value.toMap(),
+          ),
+      'infrastructureConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            AppliancePropertiesInfrastructureConfig,
+            Map<String, dynamic>
+          >(infrastructureConfig, (value) => value.toMap()),
       'location': ?location,
       'publicKey': ?publicKey,
       'resourceGroupName': resourceGroupName,
@@ -64,17 +82,38 @@ class ApplianceArgs {
     };
   }
 
-  factory ApplianceArgs.fromMap(Map<String, dynamic> map) {
-    return ApplianceArgs(
-      distro: (() { final guardedValue = map['distro']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Identity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      infrastructureConfig: (() { final guardedValue = map['infrastructureConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AppliancePropertiesInfrastructureConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      distro: pulumi.decodeOptionalInput(map['distro'], (value) => value),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        Identity.fromMap,
+      ),
+      infrastructureConfig: pulumi.decodeOptionalObjectInput(
+        map['infrastructureConfig'],
+        AppliancePropertiesInfrastructureConfig.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

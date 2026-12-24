@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container App Ingress configuration.
-class JavaComponentIngressResponse {
+class const JavaComponentIngressResponse({
   /// Hostname of the Java Component endpoint
-  final pulumi.Input<String> fqdn;
-
-  /// Creates a new [JavaComponentIngressResponse].
-  /// [fqdn] Hostname of the Java Component endpoint
-  const JavaComponentIngressResponse({
-    required this.fqdn,
-  });
-
+  required final pulumi.Input<String> fqdn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fqdn': fqdn,
-    };
+    return <String, dynamic>{'fqdn': fqdn};
   }
 
-  factory JavaComponentIngressResponse.fromMap(Map<String, dynamic> map) {
-    return JavaComponentIngressResponse(
-      fqdn: pulumi.Input.fromValue(map['fqdn'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(fqdn: pulumi.decodeInput(map['fqdn'], pulumi.decodeString));
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Plugin of Grafana
-class GrafanaPluginResponse {
+class const GrafanaPluginResponse({
   /// Grafana plugin id
-  final pulumi.Input<String> pluginId;
-
-  /// Creates a new [GrafanaPluginResponse].
-  /// [pluginId] Grafana plugin id
-  const GrafanaPluginResponse({
-    required this.pluginId,
-  });
-
+  required final pulumi.Input<String> pluginId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pluginId': pluginId,
-    };
+    return <String, dynamic>{'pluginId': pluginId};
   }
 
-  factory GrafanaPluginResponse.fromMap(Map<String, dynamic> map) {
-    return GrafanaPluginResponse(
-      pluginId: pulumi.Input.fromValue(map['pluginId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pluginId: pulumi.decodeInput(map['pluginId'], pulumi.decodeString),
     );
   }
 }

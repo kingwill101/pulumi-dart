@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNotificationChannelFilter {
+class const GetNotificationChannelFilter({
   /// Events to receive notifications for.
-  final pulumi.Input<List<String>> messageTypes;
+  required final pulumi.Input<List<String>> messageTypes,
+
   /// Severity levels to receive notifications for.
-  final pulumi.Input<List<String>> severities;
-
-  /// Creates a new [GetNotificationChannelFilter].
-  /// [messageTypes] Events to receive notifications for.
-  /// [severities] Severity levels to receive notifications for.
-  const GetNotificationChannelFilter({
-    required this.messageTypes,
-    required this.severities,
-  });
-
+  required final pulumi.Input<List<String>> severities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'messageTypes': messageTypes,
@@ -23,10 +16,16 @@ class GetNotificationChannelFilter {
     };
   }
 
-  factory GetNotificationChannelFilter.fromMap(Map<String, dynamic> map) {
-    return GetNotificationChannelFilter(
-      messageTypes: pulumi.Input.fromValue((map['messageTypes'] as List).cast<String>()),
-      severities: pulumi.Input.fromValue((map['severities'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      messageTypes: pulumi.decodeInput(
+        map['messageTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      severities: pulumi.decodeInput(
+        map['severities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

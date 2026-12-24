@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a shared dataset. It is an existing BigQuery dataset with a collection of objects such as tables and views that you want to share with subscribers. When subscriber's subscribe to a listing, Analytics Hub creates a linked dataset in the subscriber's project. A Linked dataset is an opaque, read-only BigQuery dataset that serves as a _symbolic link_ to a shared dataset.
-class BigQueryDatasetSource {
+class const BigQueryDatasetSource({
   /// Resource name of the dataset source for this listing. e.g. `projects/myproject/datasets/123`
-  final pulumi.Input<String?>? dataset;
-
-  /// Creates a new [BigQueryDatasetSource].
-  /// [dataset] Resource name of the dataset source for this listing. e.g. `projects/myproject/datasets/123`
-  const BigQueryDatasetSource({
-    this.dataset,
-  });
-
+  final pulumi.Input<String?>? dataset,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataset': ?dataset,
-    };
+    return <String, dynamic>{'dataset': ?dataset};
   }
 
-  factory BigQueryDatasetSource.fromMap(Map<String, dynamic> map) {
-    return BigQueryDatasetSource(
-      dataset: (() { final guardedValue = map['dataset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeOptionalInput(map['dataset'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/list_meta.dart';
 import 'csistorage_capacity_list_storage_k8s_io_v1beta1_args.dart';
 import 'csistorage_capacity_storage_k8s_io_v1beta1.dart';
@@ -7,10 +8,13 @@ import 'csistorage_capacity_storage_k8s_io_v1beta1.dart';
 class CSIStorageCapacityListResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Items is the list of CSIStorageCapacity objects.
   late final pulumi.Output<List<CSIStorageCapacityStorageK8sIoV1beta1>> items;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard list metadata More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ListMeta> metadata;
 
@@ -23,15 +27,27 @@ class CSIStorageCapacityListResource extends pulumi.CustomResource {
     CSIStorageCapacityListStorageK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:storage.k8s.io/v1beta1:CSIStorageCapacityList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:storage.k8s.io/v1beta1:CSIStorageCapacityList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<CSIStorageCapacityStorageK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CSIStorageCapacityStorageK8sIoV1beta1>(guardedValue, (value) => CSIStorageCapacityStorageK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<CSIStorageCapacityStorageK8sIoV1beta1>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CSIStorageCapacityStorageK8sIoV1beta1.fromMap,
+        ),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CSIStorageCapacityListResource] resource.
@@ -44,8 +60,20 @@ class CSIStorageCapacityListResource extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<CSIStorageCapacityStorageK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CSIStorageCapacityStorageK8sIoV1beta1>(guardedValue, (value) => CSIStorageCapacityStorageK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<CSIStorageCapacityStorageK8sIoV1beta1>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CSIStorageCapacityStorageK8sIoV1beta1.fromMap,
+        ),
+      ),
+    );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 }

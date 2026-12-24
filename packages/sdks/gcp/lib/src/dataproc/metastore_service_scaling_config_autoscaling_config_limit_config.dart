@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetastoreServiceScalingConfigAutoscalingConfigLimitConfig {
+class const MetastoreServiceScalingConfigAutoscalingConfigLimitConfig({
   /// The maximum scaling factor that the service will autoscale to. The default value is 6.0.
-  final pulumi.Input<double?>? maxScalingFactor;
+  final pulumi.Input<double?>? maxScalingFactor,
+
   /// The minimum scaling factor that the service will autoscale to. The default value is 0.1.
-  final pulumi.Input<double?>? minScalingFactor;
-
-  /// Creates a new [MetastoreServiceScalingConfigAutoscalingConfigLimitConfig].
-  /// [maxScalingFactor] The maximum scaling factor that the service will autoscale to. The default value is 6.0.
-  /// [minScalingFactor] The minimum scaling factor that the service will autoscale to. The default value is 0.1.
-  const MetastoreServiceScalingConfigAutoscalingConfigLimitConfig({
-    this.maxScalingFactor,
-    this.minScalingFactor,
-  });
-
+  final pulumi.Input<double?>? minScalingFactor,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxScalingFactor': ?maxScalingFactor,
@@ -23,10 +16,16 @@ class MetastoreServiceScalingConfigAutoscalingConfigLimitConfig {
     };
   }
 
-  factory MetastoreServiceScalingConfigAutoscalingConfigLimitConfig.fromMap(Map<String, dynamic> map) {
-    return MetastoreServiceScalingConfigAutoscalingConfigLimitConfig(
-      maxScalingFactor: (() { final guardedValue = map['maxScalingFactor']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      minScalingFactor: (() { final guardedValue = map['minScalingFactor']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxScalingFactor: pulumi.decodeOptionalInput(
+        map['maxScalingFactor'],
+        pulumi.decodeNumber,
+      ),
+      minScalingFactor: pulumi.decodeOptionalInput(
+        map['minScalingFactor'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

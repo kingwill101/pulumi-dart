@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fulfillment_args.dart';
 import 'fulfillment_feature.dart';
 import 'fulfillment_generic_web_service.dart';
@@ -271,19 +272,25 @@ class Fulfillment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The human-readable name of the fulfillment, unique within the agent.
   late final pulumi.Output<String> displayName;
+
   /// Whether fulfillment is enabled.
   late final pulumi.Output<bool?> enabled;
+
   /// The field defines whether the fulfillment is enabled for certain features.
   /// Structure is documented below.
   late final pulumi.Output<List<FulfillmentFeature>?> features;
+
   /// Represents configuration for a generic web service. Dialogflow supports two mechanisms for authentications: - Basic authentication with username and password. - Authentication with additional authentication headers.
   /// Structure is documented below.
   late final pulumi.Output<FulfillmentGenericWebService?> genericWebService;
+
   /// The unique identifier of the fulfillment.
   /// Format: projects/&lt;Project ID&gt;/agent/fulfillment - projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agent/fulfillment
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -297,16 +304,28 @@ class Fulfillment extends pulumi.CustomResource {
     FulfillmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/fulfillment:Fulfillment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:diagflow/fulfillment:Fulfillment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    features = registerOutput<List<FulfillmentFeature>?>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FulfillmentFeature>(guardedValue, (value) => FulfillmentFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    genericWebService = registerOutput<FulfillmentGenericWebService?>('genericWebService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FulfillmentGenericWebService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    features = registerOutput<List<FulfillmentFeature>?>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FulfillmentFeature.fromMap),
+      ),
+    );
+    genericWebService = registerOutput<FulfillmentGenericWebService?>(
+      'genericWebService',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FulfillmentGenericWebService.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
@@ -330,16 +349,28 @@ class Fulfillment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/fulfillment:Fulfillment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/fulfillment:Fulfillment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    features = registerOutput<List<FulfillmentFeature>?>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FulfillmentFeature>(guardedValue, (value) => FulfillmentFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    genericWebService = registerOutput<FulfillmentGenericWebService?>('genericWebService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FulfillmentGenericWebService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    features = registerOutput<List<FulfillmentFeature>?>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FulfillmentFeature.fromMap),
+      ),
+    );
+    genericWebService = registerOutput<FulfillmentGenericWebService?>(
+      'genericWebService',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FulfillmentGenericWebService.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
@@ -356,9 +387,21 @@ class Fulfillment extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    features = registerOutput<List<FulfillmentFeature>?>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FulfillmentFeature>(guardedValue, (value) => FulfillmentFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    genericWebService = registerOutput<FulfillmentGenericWebService?>('genericWebService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FulfillmentGenericWebService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    features = registerOutput<List<FulfillmentFeature>?>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FulfillmentFeature.fromMap),
+      ),
+    );
+    genericWebService = registerOutput<FulfillmentGenericWebService?>(
+      'genericWebService',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FulfillmentGenericWebService.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

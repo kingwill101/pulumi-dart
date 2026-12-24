@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_tower_control_args.dart';
 import 'control_tower_control_parameter.dart';
 import 'control_tower_control_state.dart';
@@ -125,12 +126,16 @@ import 'control_tower_control_state.dart';
 class ControlTowerControl extends pulumi.CustomResource {
   /// The ARN of the EnabledControl resource.
   late final pulumi.Output<String> arn;
+
   /// The ARN of the control. Only Strongly recommended and Elective controls are permitted, with the exception of the Region deny guardrail.
   late final pulumi.Output<String> controlIdentifier;
+
   /// Parameter values which are specified to configure the control when you enable it. See Parameters for more details.
   late final pulumi.Output<List<ControlTowerControlParameter>?> parameters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ARN of the organizational unit.
   ///
   /// The following arguments are optional:
@@ -145,14 +150,23 @@ class ControlTowerControl extends pulumi.CustomResource {
     ControlTowerControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:controltower/controlTowerControl:ControlTowerControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:controltower/controlTowerControl:ControlTowerControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     controlIdentifier = registerOutput<String>('controlIdentifier');
-    parameters = registerOutput<List<ControlTowerControlParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlTowerControlParameter>(guardedValue, (value) => ControlTowerControlParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<List<ControlTowerControlParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ControlTowerControlParameter.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     targetIdentifier = registerOutput<String>('targetIdentifier');
   }
@@ -176,14 +190,23 @@ class ControlTowerControl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:controltower/controlTowerControl:ControlTowerControl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:controltower/controlTowerControl:ControlTowerControl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     controlIdentifier = registerOutput<String>('controlIdentifier');
-    parameters = registerOutput<List<ControlTowerControlParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlTowerControlParameter>(guardedValue, (value) => ControlTowerControlParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<List<ControlTowerControlParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ControlTowerControlParameter.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     targetIdentifier = registerOutput<String>('targetIdentifier');
   }
@@ -199,7 +222,16 @@ class ControlTowerControl extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     controlIdentifier = registerOutput<String>('controlIdentifier');
-    parameters = registerOutput<List<ControlTowerControlParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlTowerControlParameter>(guardedValue, (value) => ControlTowerControlParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<List<ControlTowerControlParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ControlTowerControlParameter.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     targetIdentifier = registerOutput<String>('targetIdentifier');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_args.dart';
 import 'connector_state.dart';
 import 'connector_subnet.dart';
@@ -376,6 +377,7 @@ import 'connector_subnet.dart';
 class Connector extends pulumi.CustomResource {
   /// List of projects using the connector.
   late final pulumi.Output<List<String>> connectedProjects;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -383,37 +385,50 @@ class Connector extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The range of internal addresses that follows RFC 4632 notation. Example: `10.132.0.0/28`.
   late final pulumi.Output<String?> ipCidrRange;
+
   /// Machine type of VM Instance underlying connector. Default is e2-micro
   late final pulumi.Output<String?> machineType;
+
   /// Maximum value of instances in autoscaling group underlying the connector. Value must be between 3 and 10, inclusive. Must be
   /// higher than the value specified by min_instances. Required alongside `minInstances` if not using `minThroughput`/`maxThroughput`.
   late final pulumi.Output<int> maxInstances;
+
   /// Maximum throughput of the connector in Mbps, must be greater than `minThroughput`. Default is 300. Refers to the expected throughput
   /// when using an e2-micro machine type. Value must be a multiple of 100 from 300 through 1000. Must be higher than the value specified by
   /// min_throughput. Only one of `maxThroughput` and `maxInstances` can be specified. The use of maxThroughput is discouraged in favor of max_instances.
   late final pulumi.Output<int> maxThroughput;
+
   /// Minimum value of instances in autoscaling group underlying the connector. Value must be between 2 and 9, inclusive. Must be
   /// lower than the value specified by max_instances. Required alongside `maxInstances` if not using `minThroughput`/`maxThroughput`.
   late final pulumi.Output<int> minInstances;
+
   /// Minimum throughput of the connector in Mbps. Default and min is 200. Refers to the expected throughput when using an e2-micro machine type.
   /// Value must be a multiple of 100 from 200 through 900. Must be lower than the value specified by max_throughput.
   /// Only one of `minThroughput` and `minInstances` can be specified. The use of minThroughput is discouraged in favor of min_instances.
   late final pulumi.Output<int> minThroughput;
+
   /// The name of the resource (Max 25 characters).
   late final pulumi.Output<String> name;
+
   /// Name or selfLink of the VPC network. Required if `ipCidrRange` is set.
   late final pulumi.Output<String> network;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Region where the VPC Access connector resides. If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// The fully qualified name of this VPC connector
   late final pulumi.Output<String> selfLink;
+
   /// State of the VPC access connector.
   late final pulumi.Output<String> state;
+
   /// The subnet in which to house the connector
   /// Structure is documented below.
   late final pulumi.Output<ConnectorSubnet?> subnet;
@@ -427,12 +442,18 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vpcaccess/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    connectedProjects = registerOutput<List<String>>('connectedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:vpcaccess/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    connectedProjects = registerOutput<List<String>>(
+      'connectedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     ipCidrRange = registerOutput<String?>('ipCidrRange');
     machineType = registerOutput<String?>('machineType');
@@ -446,7 +467,11 @@ class Connector extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     state = registerOutput<String>('state');
-    subnet = registerOutput<ConnectorSubnet?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnet = registerOutput<ConnectorSubnet?>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorSubnet.fromMap),
+    );
   }
 
   /// Gets an existing [Connector] resource's state with the given [name] and [id].
@@ -468,12 +493,18 @@ class Connector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vpcaccess/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connectedProjects = registerOutput<List<String>>('connectedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:vpcaccess/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connectedProjects = registerOutput<List<String>>(
+      'connectedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     ipCidrRange = registerOutput<String?>('ipCidrRange');
     machineType = registerOutput<String?>('machineType');
@@ -487,7 +518,11 @@ class Connector extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     this.state = registerOutput<String>('state');
-    subnet = registerOutput<ConnectorSubnet?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnet = registerOutput<ConnectorSubnet?>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorSubnet.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Connector] resource.
@@ -499,7 +534,13 @@ class Connector extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connectedProjects = registerOutput<List<String>>('connectedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    connectedProjects = registerOutput<List<String>>(
+      'connectedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     ipCidrRange = registerOutput<String?>('ipCidrRange');
     machineType = registerOutput<String?>('machineType');
@@ -507,12 +548,16 @@ class Connector extends pulumi.CustomResource {
     maxThroughput = registerOutput<int>('maxThroughput');
     minInstances = registerOutput<int>('minInstances');
     minThroughput = registerOutput<int>('minThroughput');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     state = registerOutput<String>('state');
-    subnet = registerOutput<ConnectorSubnet?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subnet = registerOutput<ConnectorSubnet?>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorSubnet.fromMap),
+    );
   }
 }

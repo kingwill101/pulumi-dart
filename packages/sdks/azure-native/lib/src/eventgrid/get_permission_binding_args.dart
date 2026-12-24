@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPermissionBinding.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_permission_binding_args_doc}
-class GetPermissionBindingArgs {
+class const GetPermissionBindingArgs({
   /// Name of the namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the permission binding.
-  final pulumi.Input<String> permissionBindingName;
+  required final pulumi.Input<String> permissionBindingName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPermissionBindingArgs].
-  /// [namespaceName] Name of the namespace.
-  /// [permissionBindingName] Name of the permission binding.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetPermissionBindingArgs({
-    required this.namespaceName,
-    required this.permissionBindingName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,20 @@ class GetPermissionBindingArgs {
     };
   }
 
-  factory GetPermissionBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetPermissionBindingArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      permissionBindingName: pulumi.Input.fromValue(map['permissionBindingName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      permissionBindingName: pulumi.decodeInput(
+        map['permissionBindingName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

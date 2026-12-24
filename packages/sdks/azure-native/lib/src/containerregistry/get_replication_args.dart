@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplication.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_get_replication_args_doc}
-class GetReplicationArgs {
+class const GetReplicationArgs({
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the replication.
-  final pulumi.Input<String> replicationName;
+  required final pulumi.Input<String> replicationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetReplicationArgs].
-  /// [registryName] The name of the container registry.
-  /// [replicationName] The name of the replication.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetReplicationArgs({
-    required this.registryName,
-    required this.replicationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': registryName,
@@ -32,11 +24,20 @@ class GetReplicationArgs {
     };
   }
 
-  factory GetReplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationArgs(
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      replicationName: pulumi.Input.fromValue(map['replicationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      replicationName: pulumi.decodeInput(
+        map['replicationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

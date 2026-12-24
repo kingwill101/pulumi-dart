@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prefix_list_association_args.dart';
 import 'prefix_list_association_state.dart';
 
@@ -231,8 +232,10 @@ import 'prefix_list_association_state.dart';
 class PrefixListAssociation extends pulumi.CustomResource {
   /// ID of the core network to associate the prefix list with.
   late final pulumi.Output<String> coreNetworkId;
+
   /// Alias for the prefix list association. This alias can be used to reference the prefix list in the core network policy document. Must start with a letter, be less than 64 characters long, and may only include letters and numbers.
   late final pulumi.Output<String> prefixListAlias;
+
   /// ARN of the EC2 managed prefix list to associate with the core network.
   late final pulumi.Output<String> prefixListArn;
 
@@ -245,11 +248,11 @@ class PrefixListAssociation extends pulumi.CustomResource {
     PrefixListAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/prefixListAssociation:PrefixListAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/prefixListAssociation:PrefixListAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     coreNetworkId = registerOutput<String>('coreNetworkId');
     prefixListAlias = registerOutput<String>('prefixListAlias');
     prefixListArn = registerOutput<String>('prefixListArn');
@@ -274,11 +277,11 @@ class PrefixListAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/prefixListAssociation:PrefixListAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/prefixListAssociation:PrefixListAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     coreNetworkId = registerOutput<String>('coreNetworkId');
     prefixListAlias = registerOutput<String>('prefixListAlias');
     prefixListArn = registerOutput<String>('prefixListArn');

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum InitiatedBy implements pulumi.PulumiEnum<String> {
+enum InitiatedBy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cUSTOMER("CUSTOMER"),
   sERVICE("SERVICE");
 
-  const InitiatedBy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InitiatedBy fromValue(String value) {
-    for (final item in InitiatedBy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InitiatedBy value: $value');
-  }
+  static InitiatedBy fromValue(String value) => switch (value) {
+    "CUSTOMER" => .cUSTOMER,
+    "SERVICE" => .sERVICE,
+    _ => throw ArgumentError('Unknown InitiatedBy value: $value'),
+  };
 }

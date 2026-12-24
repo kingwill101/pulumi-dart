@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_secrets_store_filter.dart';
 
 /// Result data returned by getSecretsStore.
-class GetSecretsStoreResult {
+class const GetSecretsStoreResult({
   /// Account Identifier
-  final String? accountId;
+  final String? accountId,
+
   /// When the secret was created.
-  final String? created;
-  final GetSecretsStoreFilter? filter;
+  final String? created,
+  final GetSecretsStoreFilter? filter,
+
   /// Store Identifier
-  final String? id;
+  final String? id,
+
   /// When the secret was modified.
-  final String? modified;
+  final String? modified,
+
   /// The name of the store.
-  final String? name;
+  final String? name,
+
   /// Store Identifier
-  final String? storeId;
-
-  /// Creates a new [GetSecretsStoreResult].
-  /// [accountId] Account Identifier
-  /// [created] When the secret was created.
-  /// [filter] Optional.
-  /// [id] Store Identifier
-  /// [modified] When the secret was modified.
-  /// [name] The name of the store.
-  /// [storeId] Store Identifier
-  const GetSecretsStoreResult({
-    this.accountId,
-    this.created,
-    this.filter,
-    this.id,
-    this.modified,
-    this.name,
-    this.storeId,
-  });
-
+  final String? storeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -48,15 +37,18 @@ class GetSecretsStoreResult {
     };
   }
 
-  factory GetSecretsStoreResult.fromMap(Map<String, dynamic> map) {
-    return GetSecretsStoreResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetSecretsStoreFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modified: (() { final guardedValue = map['modified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storeId: (() { final guardedValue = map['storeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetSecretsStoreFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      modified: pulumi.decodeOptional(map['modified'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      storeId: pulumi.decodeOptional(map['storeId'], pulumi.decodeString),
     );
   }
 }

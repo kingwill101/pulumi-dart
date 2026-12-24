@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupVariationSsmlMessage {
+class const V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupVariationSsmlMessage({
   /// SSML text that defines the prompt.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupVariationSsmlMessage].
-  /// [value] SSML text that defines the prompt.
-  const V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupVariationSsmlMessage({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupVariationSsmlMessage.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentConfirmationSettingConfirmationResponseMessageGroupVariationSsmlMessage(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

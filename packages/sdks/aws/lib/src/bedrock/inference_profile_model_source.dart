@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InferenceProfileModelSource {
+class const InferenceProfileModelSource({
   /// ARN of the model.
-  final pulumi.Input<String> copyFrom;
-
-  /// Creates a new [InferenceProfileModelSource].
-  /// [copyFrom] ARN of the model.
-  const InferenceProfileModelSource({
-    required this.copyFrom,
-  });
-
+  required final pulumi.Input<String> copyFrom,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'copyFrom': copyFrom,
-    };
+    return <String, dynamic>{'copyFrom': copyFrom};
   }
 
-  factory InferenceProfileModelSource.fromMap(Map<String, dynamic> map) {
-    return InferenceProfileModelSource(
-      copyFrom: pulumi.Input.fromValue(map['copyFrom'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copyFrom: pulumi.decodeInput(map['copyFrom'], pulumi.decodeString),
     );
   }
 }

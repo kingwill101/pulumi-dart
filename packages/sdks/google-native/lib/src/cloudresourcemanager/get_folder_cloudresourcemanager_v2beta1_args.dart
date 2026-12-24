@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFolder.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v2beta1_get_folder_cloudresourcemanager_v2beta1_args_doc}
-class GetFolderCloudresourcemanagerV2beta1Args {
-  final pulumi.Input<String> folderId;
-
-  /// Creates a new [GetFolderCloudresourcemanagerV2beta1Args].
-  /// [folderId] Required.
-  const GetFolderCloudresourcemanagerV2beta1Args({
-    required this.folderId,
-  });
-
+class const GetFolderCloudresourcemanagerV2beta1Args({
+  required final pulumi.Input<String> folderId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'folderId': folderId,
-    };
+    return <String, dynamic>{'folderId': folderId};
   }
 
-  factory GetFolderCloudresourcemanagerV2beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetFolderCloudresourcemanagerV2beta1Args(
-      folderId: pulumi.Input.fromValue(map['folderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      folderId: pulumi.decodeInput(map['folderId'], pulumi.decodeString),
     );
   }
 }

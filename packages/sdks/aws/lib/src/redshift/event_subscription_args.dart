@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EventSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_redshift_event_subscription_event_subscription_args_doc}
-class EventSubscriptionArgs {
+class const EventSubscriptionArgs({
   /// A boolean flag to enable/disable the subscription. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// A list of event categories for a SourceType that you want to subscribe to. See https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-event-notifications.html or run `aws redshift describe-event-categories`.
-  final pulumi.Input<List<String>?>? eventCategories;
+  final pulumi.Input<List<String>?>? eventCategories,
+
   /// The name of the Redshift event subscription.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The event severity to be published by the notification subscription. Valid options are `INFO` or `ERROR`. Default value of `INFO`.
-  final pulumi.Input<String?>? severity;
+  final pulumi.Input<String?>? severity,
+
   /// The ARN of the SNS topic to send events to.
-  final pulumi.Input<String> snsTopicArn;
+  required final pulumi.Input<String> snsTopicArn,
+
   /// A list of identifiers of the event sources for which events will be returned. If not specified, then all sources are included in the response. If specified, a `sourceType` must also be specified.
-  final pulumi.Input<List<String>?>? sourceIds;
+  final pulumi.Input<List<String>?>? sourceIds,
+
   /// The type of source that will be generating the events. Valid options are `cluster`, `cluster-parameter-group`, `cluster-security-group`, `cluster-snapshot`, or `scheduled-action`. If not set, all sources will be subscribed to.
-  final pulumi.Input<String?>? sourceType;
+  final pulumi.Input<String?>? sourceType,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [EventSubscriptionArgs].
-  /// [enabled] A boolean flag to enable/disable the subscription. Defaults to `true`.
-  /// [eventCategories] A list of event categories for a SourceType that you want to subscribe to. See https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-event-notifications.html or run `aws redshift describe-event-categories`.
-  /// [name] The name of the Redshift event subscription.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [severity] The event severity to be published by the notification subscription. Valid options are `INFO` or `ERROR`. Default value of `INFO`.
-  /// [snsTopicArn] The ARN of the SNS topic to send events to.
-  /// [sourceIds] A list of identifiers of the event sources for which events will be returned. If not specified, then all sources are included in the response. If specified, a `sourceType` must also be specified.
-  /// [sourceType] The type of source that will be generating the events. Valid options are `cluster`, `cluster-parameter-group`, `cluster-security-group`, `cluster-snapshot`, or `scheduled-action`. If not set, all sources will be subscribed to.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const EventSubscriptionArgs({
-    this.enabled,
-    this.eventCategories,
-    this.name,
-    this.region,
-    this.severity,
-    required this.snsTopicArn,
-    this.sourceIds,
-    this.sourceType,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -62,17 +48,32 @@ class EventSubscriptionArgs {
     };
   }
 
-  factory EventSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return EventSubscriptionArgs(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      eventCategories: (() { final guardedValue = map['eventCategories']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      severity: (() { final guardedValue = map['severity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snsTopicArn: pulumi.Input.fromValue(map['snsTopicArn'] as String),
-      sourceIds: (() { final guardedValue = map['sourceIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceType: (() { final guardedValue = map['sourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      eventCategories: pulumi.decodeOptionalInput(
+        map['eventCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      severity: pulumi.decodeOptionalInput(
+        map['severity'],
+        pulumi.decodeString,
+      ),
+      snsTopicArn: pulumi.decodeInput(map['snsTopicArn'], pulumi.decodeString),
+      sourceIds: pulumi.decodeOptionalInput(
+        map['sourceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceType: pulumi.decodeOptionalInput(
+        map['sourceType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

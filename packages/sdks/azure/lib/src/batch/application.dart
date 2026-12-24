@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_args.dart';
 import 'application_state.dart';
 
@@ -308,14 +309,19 @@ import 'application_state.dart';
 class Application extends pulumi.CustomResource {
   /// The name of the Batch account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> accountName;
+
   /// A value indicating whether packages within the application may be overwritten using the same version string. Defaults to `true`.
   late final pulumi.Output<bool?> allowUpdates;
+
   /// The package to use if a client requests the application but does not specify a version. This property can only be set to the name of an existing package.
   late final pulumi.Output<String?> defaultVersion;
+
   /// The display name for the application.
   late final pulumi.Output<String?> displayName;
+
   /// The name of the application. This must be unique within the account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group that contains the Batch account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -328,11 +334,11 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:batch/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     accountName = registerOutput<String>('accountName');
     allowUpdates = registerOutput<bool?>('allowUpdates');
     defaultVersion = registerOutput<String?>('defaultVersion');
@@ -360,11 +366,11 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:batch/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:batch/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountName = registerOutput<String>('accountName');
     allowUpdates = registerOutput<bool?>('allowUpdates');
     defaultVersion = registerOutput<String?>('defaultVersion');
@@ -386,7 +392,7 @@ class Application extends pulumi.CustomResource {
     allowUpdates = registerOutput<bool?>('allowUpdates');
     defaultVersion = registerOutput<String?>('defaultVersion');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

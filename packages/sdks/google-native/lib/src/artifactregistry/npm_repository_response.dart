@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for a Npm remote repository.
-class NpmRepositoryResponse {
+class const NpmRepositoryResponse({
   /// One of the publicly available Npm repositories supported by Artifact Registry.
-  final pulumi.Input<String> publicRepository;
-
-  /// Creates a new [NpmRepositoryResponse].
-  /// [publicRepository] One of the publicly available Npm repositories supported by Artifact Registry.
-  const NpmRepositoryResponse({
-    required this.publicRepository,
-  });
-
+  required final pulumi.Input<String> publicRepository,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'publicRepository': publicRepository,
-    };
+    return <String, dynamic>{'publicRepository': publicRepository};
   }
 
-  factory NpmRepositoryResponse.fromMap(Map<String, dynamic> map) {
-    return NpmRepositoryResponse(
-      publicRepository: pulumi.Input.fromValue(map['publicRepository'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicRepository: pulumi.decodeInput(
+        map['publicRepository'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

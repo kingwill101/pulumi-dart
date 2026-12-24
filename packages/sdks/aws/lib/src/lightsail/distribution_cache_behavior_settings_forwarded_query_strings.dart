@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionCacheBehaviorSettingsForwardedQueryStrings {
+class const DistributionCacheBehaviorSettingsForwardedQueryStrings({
   /// Whether the distribution forwards and caches based on query strings.
-  final pulumi.Input<bool?>? option;
+  final pulumi.Input<bool?>? option,
+
   /// Specific query strings that the distribution forwards to the origin.
-  final pulumi.Input<List<String>?>? queryStringsAllowedLists;
-
-  /// Creates a new [DistributionCacheBehaviorSettingsForwardedQueryStrings].
-  /// [option] Whether the distribution forwards and caches based on query strings.
-  /// [queryStringsAllowedLists] Specific query strings that the distribution forwards to the origin.
-  const DistributionCacheBehaviorSettingsForwardedQueryStrings({
-    this.option,
-    this.queryStringsAllowedLists,
-  });
-
+  final pulumi.Input<List<String>?>? queryStringsAllowedLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'option': ?option,
@@ -23,10 +16,13 @@ class DistributionCacheBehaviorSettingsForwardedQueryStrings {
     };
   }
 
-  factory DistributionCacheBehaviorSettingsForwardedQueryStrings.fromMap(Map<String, dynamic> map) {
-    return DistributionCacheBehaviorSettingsForwardedQueryStrings(
-      option: (() { final guardedValue = map['option']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      queryStringsAllowedLists: (() { final guardedValue = map['queryStringsAllowedLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      option: pulumi.decodeOptionalInput(map['option'], pulumi.decodeBool),
+      queryStringsAllowedLists: pulumi.decodeOptionalInput(
+        map['queryStringsAllowedLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

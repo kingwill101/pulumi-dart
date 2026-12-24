@@ -2,49 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolRemoteAgentToolAgentCardSkill {
+class const ToolRemoteAgentToolAgentCardSkill({
   /// (Output)
   /// The description of the system tool.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// (Output)
   /// Example prompts or scenarios that this skill can handle.
-  final pulumi.Input<List<String>?>? examples;
+  final pulumi.Input<List<String>?>? examples,
+
   /// (Output)
   /// A unique identifier for the agent's skill.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// (Output)
   /// The set of supported input media types for this skill, overriding the agent's
   /// defaults.
-  final pulumi.Input<List<String>?>? inputModes;
+  final pulumi.Input<List<String>?>? inputModes,
+
   /// (Output)
   /// The name of the system tool.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// (Output)
   /// The set of supported output media types for this skill, overriding the agent's
   /// defaults.
-  final pulumi.Input<List<String>?>? outputModes;
+  final pulumi.Input<List<String>?>? outputModes,
+
   /// (Output)
   /// A set of keywords describing the skill's capabilities.
-  final pulumi.Input<List<String>?>? tags;
-
-  /// Creates a new [ToolRemoteAgentToolAgentCardSkill].
-  /// [description] (Output)
-  /// [examples] (Output)
-  /// [id] (Output)
-  /// [inputModes] (Output)
-  /// [name] (Output)
-  /// [outputModes] (Output)
-  /// [tags] (Output)
-  const ToolRemoteAgentToolAgentCardSkill({
-    this.description,
-    this.examples,
-    this.id,
-    this.inputModes,
-    this.name,
-    this.outputModes,
-    this.tags,
-  });
-
+  final pulumi.Input<List<String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -57,15 +45,30 @@ class ToolRemoteAgentToolAgentCardSkill {
     };
   }
 
-  factory ToolRemoteAgentToolAgentCardSkill.fromMap(Map<String, dynamic> map) {
-    return ToolRemoteAgentToolAgentCardSkill(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      examples: (() { final guardedValue = map['examples']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inputModes: (() { final guardedValue = map['inputModes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outputModes: (() { final guardedValue = map['outputModes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      examples: pulumi.decodeOptionalInput(
+        map['examples'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      inputModes: pulumi.decodeOptionalInput(
+        map['inputModes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      outputModes: pulumi.decodeOptionalInput(
+        map['outputModes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

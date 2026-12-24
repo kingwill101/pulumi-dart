@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Radius Server Settings.
-class RadiusServerResponse {
+class const RadiusServerResponse({
   /// The address of this radius server.
-  final pulumi.Input<String> radiusServerAddress;
+  required final pulumi.Input<String> radiusServerAddress,
+
   /// The initial score assigned to this radius server.
-  final pulumi.Input<double?>? radiusServerScore;
+  final pulumi.Input<double?>? radiusServerScore,
+
   /// The secret used for this radius server.
-  final pulumi.Input<String?>? radiusServerSecret;
-
-  /// Creates a new [RadiusServerResponse].
-  /// [radiusServerAddress] The address of this radius server.
-  /// [radiusServerScore] The initial score assigned to this radius server.
-  /// [radiusServerSecret] The secret used for this radius server.
-  const RadiusServerResponse({
-    required this.radiusServerAddress,
-    this.radiusServerScore,
-    this.radiusServerSecret,
-  });
-
+  final pulumi.Input<String?>? radiusServerSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'radiusServerAddress': radiusServerAddress,
@@ -29,11 +21,20 @@ class RadiusServerResponse {
     };
   }
 
-  factory RadiusServerResponse.fromMap(Map<String, dynamic> map) {
-    return RadiusServerResponse(
-      radiusServerAddress: pulumi.Input.fromValue(map['radiusServerAddress'] as String),
-      radiusServerScore: (() { final guardedValue = map['radiusServerScore']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      radiusServerSecret: (() { final guardedValue = map['radiusServerSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      radiusServerAddress: pulumi.decodeInput(
+        map['radiusServerAddress'],
+        pulumi.decodeString,
+      ),
+      radiusServerScore: pulumi.decodeOptionalInput(
+        map['radiusServerScore'],
+        pulumi.decodeNumber,
+      ),
+      radiusServerSecret: pulumi.decodeOptionalInput(
+        map['radiusServerSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

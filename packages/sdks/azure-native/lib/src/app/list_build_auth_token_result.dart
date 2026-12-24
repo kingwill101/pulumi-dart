@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listBuildAuthToken.
-class ListBuildAuthTokenResult {
+class const ListBuildAuthTokenResult({
   /// Token expiration date.
-  final String? expires;
+  final String? expires,
+
   /// Authentication token.
-  final String? token;
-
-  /// Creates a new [ListBuildAuthTokenResult].
-  /// [expires] Token expiration date.
-  /// [token] Authentication token.
-  const ListBuildAuthTokenResult({
-    this.expires,
-    this.token,
-  });
-
+  final String? token,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expires': ?expires,
-      'token': ?token,
-    };
+    return <String, dynamic>{'expires': ?expires, 'token': ?token};
   }
 
-  factory ListBuildAuthTokenResult.fromMap(Map<String, dynamic> map) {
-    return ListBuildAuthTokenResult(
-      expires: (() { final guardedValue = map['expires']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expires: pulumi.decodeOptional(map['expires'], pulumi.decodeString),
+      token: pulumi.decodeOptional(map['token'], pulumi.decodeString),
     );
   }
 }

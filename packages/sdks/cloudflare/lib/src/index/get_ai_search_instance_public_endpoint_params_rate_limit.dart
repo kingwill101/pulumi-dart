@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstancePublicEndpointParamsRateLimit {
-  final pulumi.Input<int> periodMs;
-  final pulumi.Input<int> requests;
+class const GetAiSearchInstancePublicEndpointParamsRateLimit({
+  required final pulumi.Input<int> periodMs,
+  required final pulumi.Input<int> requests,
+
   /// Available values: "fixed", "sliding".
-  final pulumi.Input<String> technique;
-
-  /// Creates a new [GetAiSearchInstancePublicEndpointParamsRateLimit].
-  /// [periodMs] Required.
-  /// [requests] Required.
-  /// [technique] Available values: "fixed", "sliding".
-  const GetAiSearchInstancePublicEndpointParamsRateLimit({
-    required this.periodMs,
-    required this.requests,
-    required this.technique,
-  });
-
+  required final pulumi.Input<String> technique,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'periodMs': periodMs,
@@ -26,11 +17,11 @@ class GetAiSearchInstancePublicEndpointParamsRateLimit {
     };
   }
 
-  factory GetAiSearchInstancePublicEndpointParamsRateLimit.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstancePublicEndpointParamsRateLimit(
-      periodMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['periodMs'])),
-      requests: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['requests'])),
-      technique: pulumi.Input.fromValue(map['technique'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      periodMs: pulumi.decodeInput(map['periodMs'], pulumi.decodeInt),
+      requests: pulumi.decodeInput(map['requests'], pulumi.decodeInt),
+      technique: pulumi.decodeInput(map['technique'], pulumi.decodeString),
     );
   }
 }

@@ -1,33 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku_setting_response.dart';
 
-class SkuResourcePropertiesResponse {
+class const SkuResourcePropertiesResponse({
   /// The provisioning state.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The sku settings.
-  final pulumi.Input<List<SkuSettingResponse>> skuSettings;
-
-  /// Creates a new [SkuResourcePropertiesResponse].
-  /// [provisioningState] The provisioning state.
-  /// [skuSettings] The sku settings.
-  const SkuResourcePropertiesResponse({
-    required this.provisioningState,
-    required this.skuSettings,
-  });
-
+  required final pulumi.Input<List<SkuSettingResponse>> skuSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
-      'skuSettings': pulumi.Input.mapInputValue<List<SkuSettingResponse>, List<Map<String, dynamic>>>(skuSettings, (value) => pulumi.Input.encodeList<SkuSettingResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'skuSettings':
+          pulumi.Input.mapInputValue<
+            List<SkuSettingResponse>,
+            List<Map<String, dynamic>>
+          >(
+            skuSettings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SkuSettingResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory SkuResourcePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SkuResourcePropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      skuSettings: pulumi.Input.fromValue(pulumi.Input.decodeList<SkuSettingResponse>(map['skuSettings']!, (value) => SkuSettingResponse.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      skuSettings: pulumi.decodeInput(
+        map['skuSettings'],
+        (value) => pulumi.decodeObjectList(value, SkuSettingResponse.fromMap),
+      ),
     );
   }
 }

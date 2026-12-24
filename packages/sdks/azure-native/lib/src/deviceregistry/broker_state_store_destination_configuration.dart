@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration for a MQTT broker state store destination.
-class BrokerStateStoreDestinationConfiguration {
+class const BrokerStateStoreDestinationConfiguration({
   /// The MQTT broker state store destination key.
-  final pulumi.Input<String> key;
-
-  /// Creates a new [BrokerStateStoreDestinationConfiguration].
-  /// [key] The MQTT broker state store destination key.
-  const BrokerStateStoreDestinationConfiguration({
-    required this.key,
-  });
-
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-    };
+    return <String, dynamic>{'key': key};
   }
 
-  factory BrokerStateStoreDestinationConfiguration.fromMap(Map<String, dynamic> map) {
-    return BrokerStateStoreDestinationConfiguration(
-      key: pulumi.Input.fromValue(map['key'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(key: pulumi.decodeInput(map['key'], pulumi.decodeString));
   }
 }

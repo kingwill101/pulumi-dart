@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// the scale direction. Whether the scaling action increases or decreases the number of instances.
-enum ScaleDirection implements pulumi.PulumiEnum<String> {
+enum ScaleDirection(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueIncrease("Increase"),
   valueDecrease("Decrease");
 
-  const ScaleDirection(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScaleDirection fromValue(String value) {
-    for (final item in ScaleDirection.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScaleDirection value: $value');
-  }
+  static ScaleDirection fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "Increase" => .valueIncrease,
+    "Decrease" => .valueDecrease,
+    _ => throw ArgumentError('Unknown ScaleDirection value: $value'),
+  };
 }

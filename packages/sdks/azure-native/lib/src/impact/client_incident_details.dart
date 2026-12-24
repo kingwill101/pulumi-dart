@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Client incident details ex: incidentId , incident source
-class ClientIncidentDetails {
+class const ClientIncidentDetails({
   /// Client incident id. ex : id of the incident created to investigate and address the impact if any.
-  final pulumi.Input<String?>? clientIncidentId;
+  final pulumi.Input<String?>? clientIncidentId,
+
   /// Client incident source. ex : source system name where the incident is created
-  final pulumi.Input<dynamic>? clientIncidentSource;
-
-  /// Creates a new [ClientIncidentDetails].
-  /// [clientIncidentId] Client incident id. ex : id of the incident created to investigate and address the impact if any.
-  /// [clientIncidentSource] Client incident source. ex : source system name where the incident is created
-  const ClientIncidentDetails({
-    this.clientIncidentId,
-    this.clientIncidentSource,
-  });
-
+  final pulumi.Input<dynamic>? clientIncidentSource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientIncidentId': ?clientIncidentId,
@@ -24,10 +17,16 @@ class ClientIncidentDetails {
     };
   }
 
-  factory ClientIncidentDetails.fromMap(Map<String, dynamic> map) {
-    return ClientIncidentDetails(
-      clientIncidentId: (() { final guardedValue = map['clientIncidentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientIncidentSource: (() { final guardedValue = map['clientIncidentSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientIncidentId: pulumi.decodeOptionalInput(
+        map['clientIncidentId'],
+        pulumi.decodeString,
+      ),
+      clientIncidentSource: pulumi.decodeOptionalInput(
+        map['clientIncidentSource'],
+        (value) => value,
+      ),
     );
   }
 }

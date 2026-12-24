@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_endpoint_association_args.dart';
 import 'vpc_endpoint_association_state.dart';
 import 'vpc_endpoint_association_subnet_mapping.dart';
@@ -175,23 +176,35 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status.dart';
 class VpcEndpointAssociation extends pulumi.CustomResource {
   /// Description of the VPC endpoint association.
   late final pulumi.Output<String?> description;
+
   /// ARN that identifies the firewall.
   late final pulumi.Output<String> firewallArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
   late final pulumi.Output<VpcEndpointAssociationSubnetMapping> subnetMapping;
+
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<VpcEndpointAssociationTimeouts?> timeouts;
+
   /// ARN of the VPC Endpoint Association.
   late final pulumi.Output<String> vpcEndpointAssociationArn;
+
   /// Unique identifier of the VPC endpoint association.
   late final pulumi.Output<String> vpcEndpointAssociationId;
+
   /// Nested list of information about the current status of the VPC Endpoint Association.
-  late final pulumi.Output<List<VpcEndpointAssociationVpcEndpointAssociationStatus>> vpcEndpointAssociationStatuses;
+  late final pulumi.Output<
+    List<VpcEndpointAssociationVpcEndpointAssociationStatus>
+  >
+  vpcEndpointAssociationStatuses;
+
   /// Unique identifier of the VPC for the endpoint association.
   late final pulumi.Output<String> vpcId;
 
@@ -204,21 +217,61 @@ class VpcEndpointAssociation extends pulumi.CustomResource {
     VpcEndpointAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     firewallArn = registerOutput<String>('firewallArn');
     region = registerOutput<String>('region');
-    subnetMapping = registerOutput<VpcEndpointAssociationSubnetMapping>('subnetMapping', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointAssociationSubnetMapping.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcEndpointAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcEndpointAssociationArn = registerOutput<String>('vpcEndpointAssociationArn');
-    vpcEndpointAssociationId = registerOutput<String>('vpcEndpointAssociationId');
-    vpcEndpointAssociationStatuses = registerOutput<List<VpcEndpointAssociationVpcEndpointAssociationStatus>>('vpcEndpointAssociationStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcEndpointAssociationVpcEndpointAssociationStatus>(guardedValue, (value) => VpcEndpointAssociationVpcEndpointAssociationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    subnetMapping = registerOutput<VpcEndpointAssociationSubnetMapping>(
+      'subnetMapping',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEndpointAssociationSubnetMapping.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcEndpointAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEndpointAssociationTimeouts.fromMap,
+      ),
+    );
+    vpcEndpointAssociationArn = registerOutput<String>(
+      'vpcEndpointAssociationArn',
+    );
+    vpcEndpointAssociationId = registerOutput<String>(
+      'vpcEndpointAssociationId',
+    );
+    vpcEndpointAssociationStatuses =
+        registerOutput<
+          List<VpcEndpointAssociationVpcEndpointAssociationStatus>
+        >(
+          'vpcEndpointAssociationStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcEndpointAssociationVpcEndpointAssociationStatus.fromMap,
+            ),
+          ),
+        );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -241,21 +294,61 @@ class VpcEndpointAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     firewallArn = registerOutput<String>('firewallArn');
     region = registerOutput<String>('region');
-    subnetMapping = registerOutput<VpcEndpointAssociationSubnetMapping>('subnetMapping', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointAssociationSubnetMapping.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcEndpointAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcEndpointAssociationArn = registerOutput<String>('vpcEndpointAssociationArn');
-    vpcEndpointAssociationId = registerOutput<String>('vpcEndpointAssociationId');
-    vpcEndpointAssociationStatuses = registerOutput<List<VpcEndpointAssociationVpcEndpointAssociationStatus>>('vpcEndpointAssociationStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcEndpointAssociationVpcEndpointAssociationStatus>(guardedValue, (value) => VpcEndpointAssociationVpcEndpointAssociationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    subnetMapping = registerOutput<VpcEndpointAssociationSubnetMapping>(
+      'subnetMapping',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEndpointAssociationSubnetMapping.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcEndpointAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEndpointAssociationTimeouts.fromMap,
+      ),
+    );
+    vpcEndpointAssociationArn = registerOutput<String>(
+      'vpcEndpointAssociationArn',
+    );
+    vpcEndpointAssociationId = registerOutput<String>(
+      'vpcEndpointAssociationId',
+    );
+    vpcEndpointAssociationStatuses =
+        registerOutput<
+          List<VpcEndpointAssociationVpcEndpointAssociationStatus>
+        >(
+          'vpcEndpointAssociationStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcEndpointAssociationVpcEndpointAssociationStatus.fromMap,
+            ),
+          ),
+        );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -271,13 +364,53 @@ class VpcEndpointAssociation extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     firewallArn = registerOutput<String>('firewallArn');
     region = registerOutput<String>('region');
-    subnetMapping = registerOutput<VpcEndpointAssociationSubnetMapping>('subnetMapping', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointAssociationSubnetMapping.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcEndpointAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcEndpointAssociationArn = registerOutput<String>('vpcEndpointAssociationArn');
-    vpcEndpointAssociationId = registerOutput<String>('vpcEndpointAssociationId');
-    vpcEndpointAssociationStatuses = registerOutput<List<VpcEndpointAssociationVpcEndpointAssociationStatus>>('vpcEndpointAssociationStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcEndpointAssociationVpcEndpointAssociationStatus>(guardedValue, (value) => VpcEndpointAssociationVpcEndpointAssociationStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    subnetMapping = registerOutput<VpcEndpointAssociationSubnetMapping>(
+      'subnetMapping',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEndpointAssociationSubnetMapping.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcEndpointAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcEndpointAssociationTimeouts.fromMap,
+      ),
+    );
+    vpcEndpointAssociationArn = registerOutput<String>(
+      'vpcEndpointAssociationArn',
+    );
+    vpcEndpointAssociationId = registerOutput<String>(
+      'vpcEndpointAssociationId',
+    );
+    vpcEndpointAssociationStatuses =
+        registerOutput<
+          List<VpcEndpointAssociationVpcEndpointAssociationStatus>
+        >(
+          'vpcEndpointAssociationStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcEndpointAssociationVpcEndpointAssociationStatus.fromMap,
+            ),
+          ),
+        );
     vpcId = registerOutput<String>('vpcId');
   }
 }

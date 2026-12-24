@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_args.dart';
 import 'get_cluster_credentials_args.dart';
 import 'get_cluster_credentials_result.dart';
@@ -292,11 +293,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshift/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshift/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Provides redshift cluster temporary credentials.
@@ -428,11 +431,13 @@ pulumi.Output<GetClusterCredentialsResult> getClusterCredentialsOutput(
   GetClusterCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshift/getClusterCredentials:getClusterCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshift/getClusterCredentials:getClusterCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterCredentialsResult.fromMap);
 }
 
 /// Data source for managing AWS Redshift Data Shares.
@@ -549,11 +554,13 @@ pulumi.Output<GetDataSharesResult> getDataSharesOutput(
   GetDataSharesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshift/getDataShares:getDataShares',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSharesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshift/getDataShares:getDataShares',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSharesResult.fromMap);
 }
 
 /// Information about Redshift Orderable Clusters and valid parameter combinations.
@@ -702,11 +709,13 @@ pulumi.Output<GetOrderableClusterResult> getOrderableClusterOutput(
   GetOrderableClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshift/getOrderableCluster:getOrderableCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrderableClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshift/getOrderableCluster:getOrderableCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrderableClusterResult.fromMap);
 }
 
 /// Data source for managing AWS Redshift Producer Data Shares.
@@ -833,11 +842,13 @@ pulumi.Output<GetProducerDataSharesResult> getProducerDataSharesOutput(
   GetProducerDataSharesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshift/getProducerDataShares:getProducerDataShares',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProducerDataSharesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshift/getProducerDataShares:getProducerDataShares',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProducerDataSharesResult.fromMap);
 }
 
 /// Provides details about a specific redshift subnet group.
@@ -962,9 +973,11 @@ pulumi.Output<GetSubnetGroupResult> getSubnetGroupOutput(
   GetSubnetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshift/getSubnetGroup:getSubnetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshift/getSubnetGroup:getSubnetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetGroupResult.fromMap);
 }

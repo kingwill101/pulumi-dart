@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The paths which will be mounted to container task's container.
-enum ContainerHostDataPath implements pulumi.PulumiEnum<String> {
+enum ContainerHostDataPath(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   shared("Shared"),
   startup("Startup"),
   vfsMounts("VfsMounts"),
@@ -9,16 +10,13 @@ enum ContainerHostDataPath implements pulumi.PulumiEnum<String> {
   jobPrep("JobPrep"),
   applications("Applications");
 
-  const ContainerHostDataPath(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContainerHostDataPath fromValue(String value) {
-    for (final item in ContainerHostDataPath.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContainerHostDataPath value: $value');
-  }
+  static ContainerHostDataPath fromValue(String value) => switch (value) {
+    "Shared" => .shared,
+    "Startup" => .startup,
+    "VfsMounts" => .vfsMounts,
+    "Task" => .task,
+    "JobPrep" => .jobPrep,
+    "Applications" => .applications,
+    _ => throw ArgumentError('Unknown ContainerHostDataPath value: $value'),
+  };
 }

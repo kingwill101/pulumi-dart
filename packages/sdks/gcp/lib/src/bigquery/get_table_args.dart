@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTable.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_get_table_get_table_args_doc}
-class GetTableArgs {
+class const GetTableArgs({
   /// The dataset ID.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The table ID.
-  final pulumi.Input<String> tableId;
-
-  /// Creates a new [GetTableArgs].
-  /// [datasetId] The dataset ID.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [tableId] The table ID.
-  const GetTableArgs({
-    required this.datasetId,
-    this.project,
-    required this.tableId,
-  });
-
+  required final pulumi.Input<String> tableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,11 +25,11 @@ class GetTableArgs {
     };
   }
 
-  factory GetTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetTableArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableId: pulumi.Input.fromValue(map['tableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tableId: pulumi.decodeInput(map['tableId'], pulumi.decodeString),
     );
   }
 }

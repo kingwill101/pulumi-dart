@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkRack.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_network_rack_args_doc}
-class NetworkRackArgs {
+class const NetworkRackArgs({
   /// Switch configuration description.
-  final pulumi.Input<String?>? annotation;
+  final pulumi.Input<String?>? annotation,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// ARM resource ID of the Network Fabric.
-  final pulumi.Input<String> networkFabricId;
+  required final pulumi.Input<String> networkFabricId,
+
   /// Name of the Network Rack.
-  final pulumi.Input<String?>? networkRackName;
+  final pulumi.Input<String?>? networkRackName,
+
   /// Network Rack SKU name.
-  final pulumi.Input<dynamic>? networkRackType;
+  final pulumi.Input<dynamic>? networkRackType,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [NetworkRackArgs].
-  /// [annotation] Switch configuration description.
-  /// [location] The geo-location where the resource lives
-  /// [networkFabricId] ARM resource ID of the Network Fabric.
-  /// [networkRackName] Name of the Network Rack.
-  /// [networkRackType] Network Rack SKU name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const NetworkRackArgs({
-    this.annotation,
-    this.location,
-    required this.networkFabricId,
-    this.networkRackName,
-    this.networkRackType,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotation': ?annotation,
@@ -52,15 +40,36 @@ class NetworkRackArgs {
     };
   }
 
-  factory NetworkRackArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkRackArgs(
-      annotation: (() { final guardedValue = map['annotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkFabricId: pulumi.Input.fromValue(map['networkFabricId'] as String),
-      networkRackName: (() { final guardedValue = map['networkRackName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkRackType: (() { final guardedValue = map['networkRackType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotation: pulumi.decodeOptionalInput(
+        map['annotation'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      networkFabricId: pulumi.decodeInput(
+        map['networkFabricId'],
+        pulumi.decodeString,
+      ),
+      networkRackName: pulumi.decodeOptionalInput(
+        map['networkRackName'],
+        pulumi.decodeString,
+      ),
+      networkRackType: pulumi.decodeOptionalInput(
+        map['networkRackType'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PagesProjectCanonicalDeploymentBuildConfig {
+class const PagesProjectCanonicalDeploymentBuildConfig({
   /// Enable build caching for the project.
-  final pulumi.Input<bool?>? buildCaching;
+  final pulumi.Input<bool?>? buildCaching,
+
   /// Command used to build project.
-  final pulumi.Input<String?>? buildCommand;
+  final pulumi.Input<String?>? buildCommand,
+
   /// Assets output directory of the build.
-  final pulumi.Input<String?>? destinationDir;
+  final pulumi.Input<String?>? destinationDir,
+
   /// Directory to run the command.
-  final pulumi.Input<String?>? rootDir;
+  final pulumi.Input<String?>? rootDir,
+
   /// The classifying tag for analytics.
-  final pulumi.Input<String?>? webAnalyticsTag;
+  final pulumi.Input<String?>? webAnalyticsTag,
+
   /// The auth token for analytics.
-  final pulumi.Input<String?>? webAnalyticsToken;
-
-  /// Creates a new [PagesProjectCanonicalDeploymentBuildConfig].
-  /// [buildCaching] Enable build caching for the project.
-  /// [buildCommand] Command used to build project.
-  /// [destinationDir] Assets output directory of the build.
-  /// [rootDir] Directory to run the command.
-  /// [webAnalyticsTag] The classifying tag for analytics.
-  /// [webAnalyticsToken] The auth token for analytics.
-  const PagesProjectCanonicalDeploymentBuildConfig({
-    this.buildCaching,
-    this.buildCommand,
-    this.destinationDir,
-    this.rootDir,
-    this.webAnalyticsTag,
-    this.webAnalyticsToken,
-  });
-
+  final pulumi.Input<String?>? webAnalyticsToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'buildCaching': ?buildCaching,
@@ -43,14 +32,29 @@ class PagesProjectCanonicalDeploymentBuildConfig {
     };
   }
 
-  factory PagesProjectCanonicalDeploymentBuildConfig.fromMap(Map<String, dynamic> map) {
-    return PagesProjectCanonicalDeploymentBuildConfig(
-      buildCaching: (() { final guardedValue = map['buildCaching']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      buildCommand: (() { final guardedValue = map['buildCommand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationDir: (() { final guardedValue = map['destinationDir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rootDir: (() { final guardedValue = map['rootDir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webAnalyticsTag: (() { final guardedValue = map['webAnalyticsTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webAnalyticsToken: (() { final guardedValue = map['webAnalyticsToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildCaching: pulumi.decodeOptionalInput(
+        map['buildCaching'],
+        pulumi.decodeBool,
+      ),
+      buildCommand: pulumi.decodeOptionalInput(
+        map['buildCommand'],
+        pulumi.decodeString,
+      ),
+      destinationDir: pulumi.decodeOptionalInput(
+        map['destinationDir'],
+        pulumi.decodeString,
+      ),
+      rootDir: pulumi.decodeOptionalInput(map['rootDir'], pulumi.decodeString),
+      webAnalyticsTag: pulumi.decodeOptionalInput(
+        map['webAnalyticsTag'],
+        pulumi.decodeString,
+      ),
+      webAnalyticsToken: pulumi.decodeOptionalInput(
+        map['webAnalyticsToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

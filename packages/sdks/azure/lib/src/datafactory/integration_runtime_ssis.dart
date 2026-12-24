@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_ssis_args.dart';
 import 'integration_runtime_ssis_catalog_info.dart';
 import 'integration_runtime_ssis_copy_compute_scale.dart';
@@ -245,44 +246,69 @@ import 'integration_runtime_ssis_vnet_integration.dart';
 class IntegrationRuntimeSsis extends pulumi.CustomResource {
   /// A `catalogInfo` block as defined below.
   late final pulumi.Output<IntegrationRuntimeSsisCatalogInfo?> catalogInfo;
+
   /// One `copyComputeScale` block as defined below.
-  late final pulumi.Output<IntegrationRuntimeSsisCopyComputeScale?> copyComputeScale;
+  late final pulumi.Output<IntegrationRuntimeSsisCopyComputeScale?>
+  copyComputeScale;
+
   /// The name of a Data Factory Credential that the SSIS integration will use to access data sources. For example, `azure.datafactory.CredentialUserManagedIdentity`
   ///
   /// &gt; **Note:** If `credentialName` is omitted, the integration runtime will use the Data Factory assigned identity.
   late final pulumi.Output<String?> credentialName;
+
   /// A `customSetupScript` block as defined below.
-  late final pulumi.Output<IntegrationRuntimeSsisCustomSetupScript?> customSetupScript;
+  late final pulumi.Output<IntegrationRuntimeSsisCustomSetupScript?>
+  customSetupScript;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// Integration runtime description.
   late final pulumi.Output<String?> description;
+
   /// The Azure-SSIS Integration Runtime edition. Valid values are `Standard` and `Enterprise`. Defaults to `Standard`.
   late final pulumi.Output<String?> edition;
+
   /// An `expressCustomSetup` block as defined below.
-  late final pulumi.Output<IntegrationRuntimeSsisExpressCustomSetup?> expressCustomSetup;
+  late final pulumi.Output<IntegrationRuntimeSsisExpressCustomSetup?>
+  expressCustomSetup;
+
   /// A `expressVnetIntegration` block as defined below.
-  late final pulumi.Output<IntegrationRuntimeSsisExpressVnetIntegration?> expressVnetIntegration;
+  late final pulumi.Output<IntegrationRuntimeSsisExpressVnetIntegration?>
+  expressVnetIntegration;
+
   /// The type of the license that is used. Valid values are `LicenseIncluded` and `BasePrice`. Defaults to `LicenseIncluded`.
   late final pulumi.Output<String?> licenseType;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Defines the maximum parallel executions per node. Defaults to `1`. Max is `1`.
   late final pulumi.Output<int?> maxParallelExecutionsPerNode;
+
   /// Specifies the name of the Azure-SSIS Integration Runtime. Changing this forces a new resource to be created. Must be globally unique. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// The size of the nodes on which the Azure-SSIS Integration Runtime runs. Valid values are: `Standard_D2_v3`, `Standard_D4_v3`, `Standard_D8_v3`, `Standard_D16_v3`, `Standard_D32_v3`, `Standard_D64_v3`, `Standard_E2_v3`, `Standard_E4_v3`, `Standard_E8_v3`, `Standard_E16_v3`, `Standard_E32_v3`, `Standard_E64_v3`, `Standard_D1_v2`, `Standard_D2_v2`, `Standard_D3_v2`, `Standard_D4_v2`, `Standard_A4_v2` and `Standard_A8_v2`
   late final pulumi.Output<String> nodeSize;
+
   /// Number of nodes for the Azure-SSIS Integration Runtime. Max is `10`. Defaults to `1`.
   late final pulumi.Output<int?> numberOfNodes;
+
   /// One or more `packageStore` block as defined below.
-  late final pulumi.Output<List<IntegrationRuntimeSsisPackageStore>?> packageStores;
+  late final pulumi.Output<List<IntegrationRuntimeSsisPackageStore>?>
+  packageStores;
+
   /// One `pipelineExternalComputeScale` block as defined below.
-  late final pulumi.Output<IntegrationRuntimeSsisPipelineExternalComputeScale?> pipelineExternalComputeScale;
+  late final pulumi.Output<IntegrationRuntimeSsisPipelineExternalComputeScale?>
+  pipelineExternalComputeScale;
+
   /// A `proxy` block as defined below.
   late final pulumi.Output<IntegrationRuntimeSsisProxy?> proxy;
+
   /// A `vnetIntegration` block as defined below.
-  late final pulumi.Output<IntegrationRuntimeSsisVnetIntegration?> vnetIntegration;
+  late final pulumi.Output<IntegrationRuntimeSsisVnetIntegration?>
+  vnetIntegration;
 
   /// Creates a new [IntegrationRuntimeSsis].
   /// [name] The Pulumi resource name.
@@ -293,30 +319,91 @@ class IntegrationRuntimeSsis extends pulumi.CustomResource {
     IntegrationRuntimeSsisArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/integrationRuntimeSsis:IntegrationRuntimeSsis',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    catalogInfo = registerOutput<IntegrationRuntimeSsisCatalogInfo?>('catalogInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCatalogInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    copyComputeScale = registerOutput<IntegrationRuntimeSsisCopyComputeScale?>('copyComputeScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCopyComputeScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/integrationRuntimeSsis:IntegrationRuntimeSsis',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    catalogInfo = registerOutput<IntegrationRuntimeSsisCatalogInfo?>(
+      'catalogInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisCatalogInfo.fromMap,
+      ),
+    );
+    copyComputeScale = registerOutput<IntegrationRuntimeSsisCopyComputeScale?>(
+      'copyComputeScale',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisCopyComputeScale.fromMap,
+      ),
+    );
     credentialName = registerOutput<String?>('credentialName');
-    customSetupScript = registerOutput<IntegrationRuntimeSsisCustomSetupScript?>('customSetupScript', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCustomSetupScript.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customSetupScript =
+        registerOutput<IntegrationRuntimeSsisCustomSetupScript?>(
+          'customSetupScript',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisCustomSetupScript.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     edition = registerOutput<String?>('edition');
-    expressCustomSetup = registerOutput<IntegrationRuntimeSsisExpressCustomSetup?>('expressCustomSetup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisExpressCustomSetup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    expressVnetIntegration = registerOutput<IntegrationRuntimeSsisExpressVnetIntegration?>('expressVnetIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisExpressVnetIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expressCustomSetup =
+        registerOutput<IntegrationRuntimeSsisExpressCustomSetup?>(
+          'expressCustomSetup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisExpressCustomSetup.fromMap,
+          ),
+        );
+    expressVnetIntegration =
+        registerOutput<IntegrationRuntimeSsisExpressVnetIntegration?>(
+          'expressVnetIntegration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisExpressVnetIntegration.fromMap,
+          ),
+        );
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
-    maxParallelExecutionsPerNode = registerOutput<int?>('maxParallelExecutionsPerNode');
+    maxParallelExecutionsPerNode = registerOutput<int?>(
+      'maxParallelExecutionsPerNode',
+    );
     this.name = registerOutput<String>('name');
     nodeSize = registerOutput<String>('nodeSize');
     numberOfNodes = registerOutput<int?>('numberOfNodes');
-    packageStores = registerOutput<List<IntegrationRuntimeSsisPackageStore>?>('packageStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IntegrationRuntimeSsisPackageStore>(guardedValue, (value) => IntegrationRuntimeSsisPackageStore.fromMap((value as Map).cast<String, dynamic>())); });
-    pipelineExternalComputeScale = registerOutput<IntegrationRuntimeSsisPipelineExternalComputeScale?>('pipelineExternalComputeScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisPipelineExternalComputeScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proxy = registerOutput<IntegrationRuntimeSsisProxy?>('proxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vnetIntegration = registerOutput<IntegrationRuntimeSsisVnetIntegration?>('vnetIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisVnetIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    packageStores = registerOutput<List<IntegrationRuntimeSsisPackageStore>?>(
+      'packageStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          IntegrationRuntimeSsisPackageStore.fromMap,
+        ),
+      ),
+    );
+    pipelineExternalComputeScale =
+        registerOutput<IntegrationRuntimeSsisPipelineExternalComputeScale?>(
+          'pipelineExternalComputeScale',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisPipelineExternalComputeScale.fromMap,
+          ),
+        );
+    proxy = registerOutput<IntegrationRuntimeSsisProxy?>(
+      'proxy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IntegrationRuntimeSsisProxy.fromMap),
+    );
+    vnetIntegration = registerOutput<IntegrationRuntimeSsisVnetIntegration?>(
+      'vnetIntegration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisVnetIntegration.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [IntegrationRuntimeSsis] resource's state with the given [name] and [id].
@@ -338,30 +425,91 @@ class IntegrationRuntimeSsis extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/integrationRuntimeSsis:IntegrationRuntimeSsis',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    catalogInfo = registerOutput<IntegrationRuntimeSsisCatalogInfo?>('catalogInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCatalogInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    copyComputeScale = registerOutput<IntegrationRuntimeSsisCopyComputeScale?>('copyComputeScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCopyComputeScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:datafactory/integrationRuntimeSsis:IntegrationRuntimeSsis',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    catalogInfo = registerOutput<IntegrationRuntimeSsisCatalogInfo?>(
+      'catalogInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisCatalogInfo.fromMap,
+      ),
+    );
+    copyComputeScale = registerOutput<IntegrationRuntimeSsisCopyComputeScale?>(
+      'copyComputeScale',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisCopyComputeScale.fromMap,
+      ),
+    );
     credentialName = registerOutput<String?>('credentialName');
-    customSetupScript = registerOutput<IntegrationRuntimeSsisCustomSetupScript?>('customSetupScript', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCustomSetupScript.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customSetupScript =
+        registerOutput<IntegrationRuntimeSsisCustomSetupScript?>(
+          'customSetupScript',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisCustomSetupScript.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     edition = registerOutput<String?>('edition');
-    expressCustomSetup = registerOutput<IntegrationRuntimeSsisExpressCustomSetup?>('expressCustomSetup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisExpressCustomSetup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    expressVnetIntegration = registerOutput<IntegrationRuntimeSsisExpressVnetIntegration?>('expressVnetIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisExpressVnetIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expressCustomSetup =
+        registerOutput<IntegrationRuntimeSsisExpressCustomSetup?>(
+          'expressCustomSetup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisExpressCustomSetup.fromMap,
+          ),
+        );
+    expressVnetIntegration =
+        registerOutput<IntegrationRuntimeSsisExpressVnetIntegration?>(
+          'expressVnetIntegration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisExpressVnetIntegration.fromMap,
+          ),
+        );
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
-    maxParallelExecutionsPerNode = registerOutput<int?>('maxParallelExecutionsPerNode');
+    maxParallelExecutionsPerNode = registerOutput<int?>(
+      'maxParallelExecutionsPerNode',
+    );
     this.name = registerOutput<String>('name');
     nodeSize = registerOutput<String>('nodeSize');
     numberOfNodes = registerOutput<int?>('numberOfNodes');
-    packageStores = registerOutput<List<IntegrationRuntimeSsisPackageStore>?>('packageStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IntegrationRuntimeSsisPackageStore>(guardedValue, (value) => IntegrationRuntimeSsisPackageStore.fromMap((value as Map).cast<String, dynamic>())); });
-    pipelineExternalComputeScale = registerOutput<IntegrationRuntimeSsisPipelineExternalComputeScale?>('pipelineExternalComputeScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisPipelineExternalComputeScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proxy = registerOutput<IntegrationRuntimeSsisProxy?>('proxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vnetIntegration = registerOutput<IntegrationRuntimeSsisVnetIntegration?>('vnetIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisVnetIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    packageStores = registerOutput<List<IntegrationRuntimeSsisPackageStore>?>(
+      'packageStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          IntegrationRuntimeSsisPackageStore.fromMap,
+        ),
+      ),
+    );
+    pipelineExternalComputeScale =
+        registerOutput<IntegrationRuntimeSsisPipelineExternalComputeScale?>(
+          'pipelineExternalComputeScale',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisPipelineExternalComputeScale.fromMap,
+          ),
+        );
+    proxy = registerOutput<IntegrationRuntimeSsisProxy?>(
+      'proxy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IntegrationRuntimeSsisProxy.fromMap),
+    );
+    vnetIntegration = registerOutput<IntegrationRuntimeSsisVnetIntegration?>(
+      'vnetIntegration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisVnetIntegration.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [IntegrationRuntimeSsis] resource.
@@ -373,24 +521,85 @@ class IntegrationRuntimeSsis extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    catalogInfo = registerOutput<IntegrationRuntimeSsisCatalogInfo?>('catalogInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCatalogInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    copyComputeScale = registerOutput<IntegrationRuntimeSsisCopyComputeScale?>('copyComputeScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCopyComputeScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    catalogInfo = registerOutput<IntegrationRuntimeSsisCatalogInfo?>(
+      'catalogInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisCatalogInfo.fromMap,
+      ),
+    );
+    copyComputeScale = registerOutput<IntegrationRuntimeSsisCopyComputeScale?>(
+      'copyComputeScale',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisCopyComputeScale.fromMap,
+      ),
+    );
     credentialName = registerOutput<String?>('credentialName');
-    customSetupScript = registerOutput<IntegrationRuntimeSsisCustomSetupScript?>('customSetupScript', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisCustomSetupScript.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customSetupScript =
+        registerOutput<IntegrationRuntimeSsisCustomSetupScript?>(
+          'customSetupScript',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisCustomSetupScript.fromMap,
+          ),
+        );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     edition = registerOutput<String?>('edition');
-    expressCustomSetup = registerOutput<IntegrationRuntimeSsisExpressCustomSetup?>('expressCustomSetup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisExpressCustomSetup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    expressVnetIntegration = registerOutput<IntegrationRuntimeSsisExpressVnetIntegration?>('expressVnetIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisExpressVnetIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expressCustomSetup =
+        registerOutput<IntegrationRuntimeSsisExpressCustomSetup?>(
+          'expressCustomSetup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisExpressCustomSetup.fromMap,
+          ),
+        );
+    expressVnetIntegration =
+        registerOutput<IntegrationRuntimeSsisExpressVnetIntegration?>(
+          'expressVnetIntegration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisExpressVnetIntegration.fromMap,
+          ),
+        );
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
-    maxParallelExecutionsPerNode = registerOutput<int?>('maxParallelExecutionsPerNode');
-    this.name = registerOutput<String>('name');
+    maxParallelExecutionsPerNode = registerOutput<int?>(
+      'maxParallelExecutionsPerNode',
+    );
+    name = registerOutput<String>('name');
     nodeSize = registerOutput<String>('nodeSize');
     numberOfNodes = registerOutput<int?>('numberOfNodes');
-    packageStores = registerOutput<List<IntegrationRuntimeSsisPackageStore>?>('packageStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IntegrationRuntimeSsisPackageStore>(guardedValue, (value) => IntegrationRuntimeSsisPackageStore.fromMap((value as Map).cast<String, dynamic>())); });
-    pipelineExternalComputeScale = registerOutput<IntegrationRuntimeSsisPipelineExternalComputeScale?>('pipelineExternalComputeScale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisPipelineExternalComputeScale.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proxy = registerOutput<IntegrationRuntimeSsisProxy?>('proxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vnetIntegration = registerOutput<IntegrationRuntimeSsisVnetIntegration?>('vnetIntegration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationRuntimeSsisVnetIntegration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    packageStores = registerOutput<List<IntegrationRuntimeSsisPackageStore>?>(
+      'packageStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          IntegrationRuntimeSsisPackageStore.fromMap,
+        ),
+      ),
+    );
+    pipelineExternalComputeScale =
+        registerOutput<IntegrationRuntimeSsisPipelineExternalComputeScale?>(
+          'pipelineExternalComputeScale',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntegrationRuntimeSsisPipelineExternalComputeScale.fromMap,
+          ),
+        );
+    proxy = registerOutput<IntegrationRuntimeSsisProxy?>(
+      'proxy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IntegrationRuntimeSsisProxy.fromMap),
+    );
+    vnetIntegration = registerOutput<IntegrationRuntimeSsisVnetIntegration?>(
+      'vnetIntegration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IntegrationRuntimeSsisVnetIntegration.fromMap,
+      ),
+    );
   }
 }

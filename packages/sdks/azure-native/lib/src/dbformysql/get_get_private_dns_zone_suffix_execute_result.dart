@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGetPrivateDnsZoneSuffixExecute.
-class GetGetPrivateDnsZoneSuffixExecuteResult {
+class const GetGetPrivateDnsZoneSuffixExecuteResult({
   /// Represents the private DNS zone suffix.
-  final String? privateDnsZoneSuffix;
-
-  /// Creates a new [GetGetPrivateDnsZoneSuffixExecuteResult].
-  /// [privateDnsZoneSuffix] Represents the private DNS zone suffix.
-  const GetGetPrivateDnsZoneSuffixExecuteResult({
-    this.privateDnsZoneSuffix,
-  });
-
+  final String? privateDnsZoneSuffix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateDnsZoneSuffix': ?privateDnsZoneSuffix,
-    };
+    return <String, dynamic>{'privateDnsZoneSuffix': ?privateDnsZoneSuffix};
   }
 
-  factory GetGetPrivateDnsZoneSuffixExecuteResult.fromMap(Map<String, dynamic> map) {
-    return GetGetPrivateDnsZoneSuffixExecuteResult(
-      privateDnsZoneSuffix: (() { final guardedValue = map['privateDnsZoneSuffix']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateDnsZoneSuffix: pulumi.decodeOptional(
+        map['privateDnsZoneSuffix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

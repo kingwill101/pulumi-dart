@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun {
+class const DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun({
   /// Whether Cloud Deploy should update the traffic stanza in a Cloud Run Service on the user's behalf to facilitate traffic splitting. This is required to be true for CanaryDeployments, but optional for CustomCanaryDeployments.
-  final pulumi.Input<bool?>? automaticTrafficControl;
+  final pulumi.Input<bool?>? automaticTrafficControl,
+
   /// Optional. A list of tags that are added to the canary revision while the canary phase is in progress.
-  final pulumi.Input<List<String>?>? canaryRevisionTags;
+  final pulumi.Input<List<String>?>? canaryRevisionTags,
+
   /// Optional. A list of tags that are added to the prior revision while the canary phase is in progress.
-  final pulumi.Input<List<String>?>? priorRevisionTags;
+  final pulumi.Input<List<String>?>? priorRevisionTags,
+
   /// Optional. A list of tags that are added to the final stable revision when the stable phase is applied.
-  final pulumi.Input<List<String>?>? stableRevisionTags;
-
-  /// Creates a new [DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun].
-  /// [automaticTrafficControl] Whether Cloud Deploy should update the traffic stanza in a Cloud Run Service on the user's behalf to facilitate traffic splitting. This is required to be true for CanaryDeployments, but optional for CustomCanaryDeployments.
-  /// [canaryRevisionTags] Optional. A list of tags that are added to the canary revision while the canary phase is in progress.
-  /// [priorRevisionTags] Optional. A list of tags that are added to the prior revision while the canary phase is in progress.
-  /// [stableRevisionTags] Optional. A list of tags that are added to the final stable revision when the stable phase is applied.
-  const DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun({
-    this.automaticTrafficControl,
-    this.canaryRevisionTags,
-    this.priorRevisionTags,
-    this.stableRevisionTags,
-  });
-
+  final pulumi.Input<List<String>?>? stableRevisionTags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automaticTrafficControl': ?automaticTrafficControl,
@@ -33,12 +24,24 @@ class DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun {
     };
   }
 
-  factory DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun.fromMap(Map<String, dynamic> map) {
-    return DeliveryPipelineSerialPipelineStageStrategyCanaryRuntimeConfigCloudRun(
-      automaticTrafficControl: (() { final guardedValue = map['automaticTrafficControl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      canaryRevisionTags: (() { final guardedValue = map['canaryRevisionTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      priorRevisionTags: (() { final guardedValue = map['priorRevisionTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      stableRevisionTags: (() { final guardedValue = map['stableRevisionTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automaticTrafficControl: pulumi.decodeOptionalInput(
+        map['automaticTrafficControl'],
+        pulumi.decodeBool,
+      ),
+      canaryRevisionTags: pulumi.decodeOptionalInput(
+        map['canaryRevisionTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      priorRevisionTags: pulumi.decodeOptionalInput(
+        map['priorRevisionTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      stableRevisionTags: pulumi.decodeOptionalInput(
+        map['stableRevisionTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

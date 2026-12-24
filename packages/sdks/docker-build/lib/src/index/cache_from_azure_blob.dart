@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CacheFromAzureBlob {
+class const CacheFromAzureBlob({
   /// Base URL of the storage account.
-  final pulumi.Input<String?>? accountUrl;
+  final pulumi.Input<String?>? accountUrl,
+
   /// The name of the cache image.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Blob storage account key.
-  final pulumi.Input<String?>? secretAccessKey;
-
-  /// Creates a new [CacheFromAzureBlob].
-  /// [accountUrl] Base URL of the storage account.
-  /// [name] The name of the cache image.
-  /// [secretAccessKey] Blob storage account key.
-  const CacheFromAzureBlob({
-    this.accountUrl,
-    required this.name,
-    this.secretAccessKey,
-  });
-
+  final pulumi.Input<String?>? secretAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountUrl': ?accountUrl,
@@ -28,11 +20,17 @@ class CacheFromAzureBlob {
     };
   }
 
-  factory CacheFromAzureBlob.fromMap(Map<String, dynamic> map) {
-    return CacheFromAzureBlob(
-      accountUrl: (() { final guardedValue = map['accountUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      secretAccessKey: (() { final guardedValue = map['secretAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountUrl: pulumi.decodeOptionalInput(
+        map['accountUrl'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      secretAccessKey: pulumi.decodeOptionalInput(
+        map['secretAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

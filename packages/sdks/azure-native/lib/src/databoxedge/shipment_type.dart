@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ShipmentType of the order
-enum ShipmentType implements pulumi.PulumiEnum<String> {
+enum ShipmentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotApplicable("NotApplicable"),
   valueShippedToCustomer("ShippedToCustomer"),
   valueSelfPickup("SelfPickup");
 
-  const ShipmentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ShipmentType fromValue(String value) {
-    for (final item in ShipmentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ShipmentType value: $value');
-  }
+  static ShipmentType fromValue(String value) => switch (value) {
+    "NotApplicable" => .valueNotApplicable,
+    "ShippedToCustomer" => .valueShippedToCustomer,
+    "SelfPickup" => .valueSelfPickup,
+    _ => throw ArgumentError('Unknown ShipmentType value: $value'),
+  };
 }

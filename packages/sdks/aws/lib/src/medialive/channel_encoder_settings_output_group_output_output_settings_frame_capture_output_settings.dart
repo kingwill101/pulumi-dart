@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsOutputGroupOutputOutputSettingsFrameCaptureOutputSettings {
+class const ChannelEncoderSettingsOutputGroupOutputOutputSettingsFrameCaptureOutputSettings({
   /// String concatenated to the end of the destination filename.
-  final pulumi.Input<String?>? nameModifier;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputOutputSettingsFrameCaptureOutputSettings].
-  /// [nameModifier] String concatenated to the end of the destination filename.
-  const ChannelEncoderSettingsOutputGroupOutputOutputSettingsFrameCaptureOutputSettings({
-    this.nameModifier,
-  });
-
+  final pulumi.Input<String?>? nameModifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nameModifier': ?nameModifier,
-    };
+    return <String, dynamic>{'nameModifier': ?nameModifier};
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputOutputSettingsFrameCaptureOutputSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputOutputSettingsFrameCaptureOutputSettings(
-      nameModifier: (() { final guardedValue = map['nameModifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nameModifier: pulumi.decodeOptionalInput(
+        map['nameModifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

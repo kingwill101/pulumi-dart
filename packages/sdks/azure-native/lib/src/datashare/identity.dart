@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity of resource
-class Identity {
+class const Identity({
   /// Identity Type
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [Identity].
-  /// [type] Identity Type
-  const Identity({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory Identity.fromMap(Map<String, dynamic> map) {
-    return Identity(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

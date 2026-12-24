@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReportByDepartment.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_report_by_department_args_doc}
-class GetReportByDepartmentArgs {
+class const GetReportByDepartmentArgs({
   /// Department ID
-  final pulumi.Input<String> departmentId;
+  required final pulumi.Input<String> departmentId,
+
   /// Report Name.
-  final pulumi.Input<String> reportName;
-
-  /// Creates a new [GetReportByDepartmentArgs].
-  /// [departmentId] Department ID
-  /// [reportName] Report Name.
-  const GetReportByDepartmentArgs({
-    required this.departmentId,
-    required this.reportName,
-  });
-
+  required final pulumi.Input<String> reportName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'departmentId': departmentId,
@@ -27,10 +20,13 @@ class GetReportByDepartmentArgs {
     };
   }
 
-  factory GetReportByDepartmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetReportByDepartmentArgs(
-      departmentId: pulumi.Input.fromValue(map['departmentId'] as String),
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      departmentId: pulumi.decodeInput(
+        map['departmentId'],
+        pulumi.decodeString,
+      ),
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
     );
   }
 }

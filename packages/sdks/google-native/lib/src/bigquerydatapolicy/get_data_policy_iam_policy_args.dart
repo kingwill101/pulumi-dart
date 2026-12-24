@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataPolicyIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_bigquerydatapolicy_v1_get_data_policy_iam_policy_args_doc}
-class GetDataPolicyIamPolicyArgs {
-  final pulumi.Input<String> dataPolicyId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDataPolicyIamPolicyArgs].
-  /// [dataPolicyId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDataPolicyIamPolicyArgs({
-    required this.dataPolicyId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDataPolicyIamPolicyArgs({
+  required final pulumi.Input<String> dataPolicyId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataPolicyId': dataPolicyId,
@@ -29,11 +19,14 @@ class GetDataPolicyIamPolicyArgs {
     };
   }
 
-  factory GetDataPolicyIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataPolicyIamPolicyArgs(
-      dataPolicyId: pulumi.Input.fromValue(map['dataPolicyId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPolicyId: pulumi.decodeInput(
+        map['dataPolicyId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

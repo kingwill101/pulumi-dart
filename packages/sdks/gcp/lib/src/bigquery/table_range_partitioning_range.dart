@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableRangePartitioningRange {
+class const TableRangePartitioningRange({
   /// End of the range partitioning, exclusive.
-  final pulumi.Input<int> end;
+  required final pulumi.Input<int> end,
+
   /// The width of each range within the partition.
-  final pulumi.Input<int> interval;
+  required final pulumi.Input<int> interval,
+
   /// Start of the range partitioning, inclusive.
-  final pulumi.Input<int> start;
-
-  /// Creates a new [TableRangePartitioningRange].
-  /// [end] End of the range partitioning, exclusive.
-  /// [interval] The width of each range within the partition.
-  /// [start] Start of the range partitioning, inclusive.
-  const TableRangePartitioningRange({
-    required this.end,
-    required this.interval,
-    required this.start,
-  });
-
+  required final pulumi.Input<int> start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'end': end,
-      'interval': interval,
-      'start': start,
-    };
+    return <String, dynamic>{'end': end, 'interval': interval, 'start': start};
   }
 
-  factory TableRangePartitioningRange.fromMap(Map<String, dynamic> map) {
-    return TableRangePartitioningRange(
-      end: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['end'])),
-      interval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['interval'])),
-      start: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['start'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeInput(map['end'], pulumi.decodeInt),
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeInt),
+      start: pulumi.decodeInput(map['start'], pulumi.decodeInt),
     );
   }
 }

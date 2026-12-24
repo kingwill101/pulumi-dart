@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service configuration details
-class ServiceConfigurationResponse {
+class const ServiceConfigurationResponse({
   /// The port on which service is enabled.
-  final pulumi.Input<double> port;
+  required final pulumi.Input<double> port,
+
   /// Name of the service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ServiceConfigurationResponse].
-  /// [port] The port on which service is enabled.
-  /// [serviceName] Name of the service.
-  const ServiceConfigurationResponse({
-    required this.port,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': port,
-      'serviceName': serviceName,
-    };
+    return <String, dynamic>{'port': port, 'serviceName': serviceName};
   }
 
-  factory ServiceConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceConfigurationResponse(
-      port: pulumi.Input.fromValue((map['port'] as num).toDouble()),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeNumber),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

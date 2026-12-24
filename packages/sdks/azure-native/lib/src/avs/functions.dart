@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_addon_args.dart';
 import 'get_addon_result.dart';
 import 'get_authorization_args.dart';
@@ -72,11 +73,13 @@ pulumi.Output<GetAddonResult> getAddonOutput(
   GetAddonArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getAddon',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddonResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getAddon',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddonResult.fromMap);
 }
 
 /// Get a ExpressRouteAuthorization
@@ -103,11 +106,13 @@ pulumi.Output<GetAuthorizationResult> getAuthorizationOutput(
   GetAuthorizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getAuthorization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getAuthorization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationResult.fromMap);
 }
 
 /// Get a CloudLink
@@ -134,11 +139,13 @@ pulumi.Output<GetCloudLinkResult> getCloudLinkOutput(
   GetCloudLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getCloudLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getCloudLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudLinkResult.fromMap);
 }
 
 /// Get a Cluster
@@ -165,11 +172,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Get a Datastore
@@ -196,11 +205,13 @@ pulumi.Output<GetDatastoreResult> getDatastoreOutput(
   GetDatastoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getDatastore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatastoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getDatastore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatastoreResult.fromMap);
 }
 
 /// Get a GlobalReachConnection
@@ -227,11 +238,13 @@ pulumi.Output<GetGlobalReachConnectionResult> getGlobalReachConnectionOutput(
   GetGlobalReachConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getGlobalReachConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalReachConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getGlobalReachConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalReachConnectionResult.fromMap);
 }
 
 /// Get a HcxEnterpriseSite
@@ -258,11 +271,13 @@ pulumi.Output<GetHcxEnterpriseSiteResult> getHcxEnterpriseSiteOutput(
   GetHcxEnterpriseSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getHcxEnterpriseSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHcxEnterpriseSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getHcxEnterpriseSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHcxEnterpriseSiteResult.fromMap);
 }
 
 /// Get a IscsiPath
@@ -289,11 +304,13 @@ pulumi.Output<GetIscsiPathResult> getIscsiPathOutput(
   GetIscsiPathArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getIscsiPath',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIscsiPathResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getIscsiPath',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIscsiPathResult.fromMap);
 }
 
 /// Just like ArmResourceActionSync, but with no request body.
@@ -318,11 +335,13 @@ pulumi.Output<GetLicenseResult> getLicenseOutput(
   GetLicenseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLicenseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLicenseResult.fromMap);
 }
 
 /// Get a PlacementPolicy
@@ -349,11 +368,13 @@ pulumi.Output<GetPlacementPolicyResult> getPlacementPolicyOutput(
   GetPlacementPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getPlacementPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlacementPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getPlacementPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlacementPolicyResult.fromMap);
 }
 
 /// Get a PrivateCloud
@@ -380,11 +401,13 @@ pulumi.Output<GetPrivateCloudResult> getPrivateCloudOutput(
   GetPrivateCloudArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getPrivateCloud',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateCloudResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getPrivateCloud',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateCloudResult.fromMap);
 }
 
 /// Get the license for the private cloud
@@ -409,11 +432,13 @@ pulumi.Output<GetPrivateCloudVcfLicenseResult> getPrivateCloudVcfLicenseOutput(
   GetPrivateCloudVcfLicenseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getPrivateCloudVcfLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateCloudVcfLicenseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getPrivateCloudVcfLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateCloudVcfLicenseResult.fromMap);
 }
 
 /// Get a PureStoragePolicy
@@ -440,11 +465,13 @@ pulumi.Output<GetPureStoragePolicyResult> getPureStoragePolicyOutput(
   GetPureStoragePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getPureStoragePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPureStoragePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getPureStoragePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPureStoragePolicyResult.fromMap);
 }
 
 /// Get a ScriptExecution
@@ -471,11 +498,13 @@ pulumi.Output<GetScriptExecutionResult> getScriptExecutionOutput(
   GetScriptExecutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getScriptExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScriptExecutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getScriptExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScriptExecutionResult.fromMap);
 }
 
 /// Return the logs for a script execution resource
@@ -502,11 +531,13 @@ pulumi.Output<GetScriptExecutionLogsResult> getScriptExecutionLogsOutput(
   GetScriptExecutionLogsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getScriptExecutionLogs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScriptExecutionLogsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getScriptExecutionLogs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScriptExecutionLogsResult.fromMap);
 }
 
 /// Get a WorkloadNetworkDhcp
@@ -533,11 +564,13 @@ pulumi.Output<GetWorkloadNetworkDhcpResult> getWorkloadNetworkDhcpOutput(
   GetWorkloadNetworkDhcpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkDhcp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkDhcpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkDhcp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkDhcpResult.fromMap);
 }
 
 /// Get a WorkloadNetworkDnsService
@@ -560,15 +593,18 @@ Future<GetWorkloadNetworkDnsServiceResult> getWorkloadNetworkDnsService(
   return GetWorkloadNetworkDnsServiceResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadNetworkDnsServiceResult> getWorkloadNetworkDnsServiceOutput(
+pulumi.Output<GetWorkloadNetworkDnsServiceResult>
+getWorkloadNetworkDnsServiceOutput(
   GetWorkloadNetworkDnsServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkDnsService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkDnsServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkDnsService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkDnsServiceResult.fromMap);
 }
 
 /// Get a WorkloadNetworkDnsZone
@@ -595,11 +631,13 @@ pulumi.Output<GetWorkloadNetworkDnsZoneResult> getWorkloadNetworkDnsZoneOutput(
   GetWorkloadNetworkDnsZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkDnsZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkDnsZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkDnsZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkDnsZoneResult.fromMap);
 }
 
 /// Get a WorkloadNetworkPortMirroring
@@ -622,15 +660,18 @@ Future<GetWorkloadNetworkPortMirroringResult> getWorkloadNetworkPortMirroring(
   return GetWorkloadNetworkPortMirroringResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadNetworkPortMirroringResult> getWorkloadNetworkPortMirroringOutput(
+pulumi.Output<GetWorkloadNetworkPortMirroringResult>
+getWorkloadNetworkPortMirroringOutput(
   GetWorkloadNetworkPortMirroringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkPortMirroring',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkPortMirroringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkPortMirroring',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkPortMirroringResult.fromMap);
 }
 
 /// Get a WorkloadNetworkPublicIP
@@ -653,15 +694,18 @@ Future<GetWorkloadNetworkPublicIPResult> getWorkloadNetworkPublicIP(
   return GetWorkloadNetworkPublicIPResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkloadNetworkPublicIPResult> getWorkloadNetworkPublicIPOutput(
+pulumi.Output<GetWorkloadNetworkPublicIPResult>
+getWorkloadNetworkPublicIPOutput(
   GetWorkloadNetworkPublicIPArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkPublicIP',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkPublicIPResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkPublicIP',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkPublicIPResult.fromMap);
 }
 
 /// Get a WorkloadNetworkSegment
@@ -688,11 +732,13 @@ pulumi.Output<GetWorkloadNetworkSegmentResult> getWorkloadNetworkSegmentOutput(
   GetWorkloadNetworkSegmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkSegment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkSegmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkSegment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkSegmentResult.fromMap);
 }
 
 /// Get a WorkloadNetworkVMGroup
@@ -719,11 +765,13 @@ pulumi.Output<GetWorkloadNetworkVMGroupResult> getWorkloadNetworkVMGroupOutput(
   GetWorkloadNetworkVMGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:getWorkloadNetworkVMGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkloadNetworkVMGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:getWorkloadNetworkVMGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkloadNetworkVMGroupResult.fromMap);
 }
 
 /// List hosts by zone in a cluster
@@ -750,11 +798,13 @@ pulumi.Output<ListClusterZonesResult> listClusterZonesOutput(
   ListClusterZonesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:listClusterZones',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListClusterZonesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:listClusterZones',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListClusterZonesResult.fromMap);
 }
 
 /// List the admin credentials for the private cloud
@@ -777,13 +827,16 @@ Future<ListPrivateCloudAdminCredentialsResult> listPrivateCloudAdminCredentials(
   return ListPrivateCloudAdminCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListPrivateCloudAdminCredentialsResult> listPrivateCloudAdminCredentialsOutput(
+pulumi.Output<ListPrivateCloudAdminCredentialsResult>
+listPrivateCloudAdminCredentialsOutput(
   ListPrivateCloudAdminCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:avs:listPrivateCloudAdminCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListPrivateCloudAdminCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:avs:listPrivateCloudAdminCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListPrivateCloudAdminCredentialsResult.fromMap);
 }

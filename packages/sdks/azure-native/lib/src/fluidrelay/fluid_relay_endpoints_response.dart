@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Fluid Relay endpoints for this server
-class FluidRelayEndpointsResponse {
+class const FluidRelayEndpointsResponse({
   /// The Fluid Relay Orderer endpoints.
-  final pulumi.Input<List<String>> ordererEndpoints;
+  required final pulumi.Input<List<String>> ordererEndpoints,
+
   /// The Fluid Relay service endpoints.
-  final pulumi.Input<List<String>> serviceEndpoints;
+  required final pulumi.Input<List<String>> serviceEndpoints,
+
   /// The Fluid Relay storage endpoints.
-  final pulumi.Input<List<String>> storageEndpoints;
-
-  /// Creates a new [FluidRelayEndpointsResponse].
-  /// [ordererEndpoints] The Fluid Relay Orderer endpoints.
-  /// [serviceEndpoints] The Fluid Relay service endpoints.
-  /// [storageEndpoints] The Fluid Relay storage endpoints.
-  const FluidRelayEndpointsResponse({
-    required this.ordererEndpoints,
-    required this.serviceEndpoints,
-    required this.storageEndpoints,
-  });
-
+  required final pulumi.Input<List<String>> storageEndpoints,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ordererEndpoints': ordererEndpoints,
@@ -29,11 +21,20 @@ class FluidRelayEndpointsResponse {
     };
   }
 
-  factory FluidRelayEndpointsResponse.fromMap(Map<String, dynamic> map) {
-    return FluidRelayEndpointsResponse(
-      ordererEndpoints: pulumi.Input.fromValue((map['ordererEndpoints'] as List).cast<String>()),
-      serviceEndpoints: pulumi.Input.fromValue((map['serviceEndpoints'] as List).cast<String>()),
-      storageEndpoints: pulumi.Input.fromValue((map['storageEndpoints'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ordererEndpoints: pulumi.decodeInput(
+        map['ordererEndpoints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceEndpoints: pulumi.decodeInput(
+        map['serviceEndpoints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      storageEndpoints: pulumi.decodeInput(
+        map['storageEndpoints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

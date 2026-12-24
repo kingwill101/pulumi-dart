@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Use to configure this PSC connection in tunneling mode. In tunneling mode traffic from consumer to producer will be encapsulated as it crosses the VPC boundary and traffic from producer to consumer will be decapsulated in the same manner.
-class ServiceAttachmentTunnelingConfigResponse {
+class const ServiceAttachmentTunnelingConfigResponse({
   /// Specify the encapsulation protocol and what metadata to include in incoming encapsulated packet headers.
-  final pulumi.Input<String> encapsulationProfile;
+  required final pulumi.Input<String> encapsulationProfile,
+
   /// How this Service Attachment will treat traffic sent to the tunnel_ip, destined for the consumer network.
-  final pulumi.Input<String> routingMode;
-
-  /// Creates a new [ServiceAttachmentTunnelingConfigResponse].
-  /// [encapsulationProfile] Specify the encapsulation protocol and what metadata to include in incoming encapsulated packet headers.
-  /// [routingMode] How this Service Attachment will treat traffic sent to the tunnel_ip, destined for the consumer network.
-  const ServiceAttachmentTunnelingConfigResponse({
-    required this.encapsulationProfile,
-    required this.routingMode,
-  });
-
+  required final pulumi.Input<String> routingMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encapsulationProfile': encapsulationProfile,
@@ -24,10 +17,13 @@ class ServiceAttachmentTunnelingConfigResponse {
     };
   }
 
-  factory ServiceAttachmentTunnelingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceAttachmentTunnelingConfigResponse(
-      encapsulationProfile: pulumi.Input.fromValue(map['encapsulationProfile'] as String),
-      routingMode: pulumi.Input.fromValue(map['routingMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encapsulationProfile: pulumi.decodeInput(
+        map['encapsulationProfile'],
+        pulumi.decodeString,
+      ),
+      routingMode: pulumi.decodeInput(map['routingMode'], pulumi.decodeString),
     );
   }
 }

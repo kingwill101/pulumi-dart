@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_iam_member_args.dart';
 import 'table_iam_member_condition.dart';
 import 'table_iam_member_state.dart';
@@ -923,10 +924,13 @@ import 'table_iam_member_state.dart';
 /// full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
 class TableIamMember extends pulumi.CustomResource {
   late final pulumi.Output<TableIamMemberCondition?> condition;
+
   /// (Computed) The etag of the tables's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// The name or relative resource id of the instance that owns the table.
   late final pulumi.Output<String> instanceName;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -936,15 +940,18 @@ class TableIamMember extends pulumi.CustomResource {
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
   late final pulumi.Output<String> member;
+
   /// The project in which the table belongs. If it
   /// is not provided, this provider will use the provider default.
   late final pulumi.Output<String> project;
+
   /// The role that should be applied. Only one
   /// `gcp.bigtable.TableIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`. Read more about roles [here](https://cloud.google.com/bigtable/docs/access-control#roles).
   ///
   /// `gcp.bigtable.TableIamPolicy` only:
   late final pulumi.Output<String> role;
+
   /// The name or relative resource id of the table to manage IAM policies for.
   ///
   /// For `gcp.bigtable.TableIamMember` or `gcp.bigtable.TableIamBinding`:
@@ -959,12 +966,16 @@ class TableIamMember extends pulumi.CustomResource {
     TableIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/tableIamMember:TableIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<TableIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigtable/tableIamMember:TableIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<TableIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     instanceName = registerOutput<String>('instanceName');
     member = registerOutput<String>('member');
@@ -992,12 +1003,16 @@ class TableIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/tableIamMember:TableIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<TableIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigtable/tableIamMember:TableIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<TableIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     instanceName = registerOutput<String>('instanceName');
     member = registerOutput<String>('member');
@@ -1015,7 +1030,11 @@ class TableIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<TableIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<TableIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     instanceName = registerOutput<String>('instanceName');
     member = registerOutput<String>('member');

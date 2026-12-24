@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProvisionedProductProvisioningParameter {
+class const ProvisionedProductProvisioningParameter({
   /// Parameter key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Whether to ignore `value` and keep the previous parameter value. Ignored when initially provisioning a product.
-  final pulumi.Input<bool?>? usePreviousValue;
+  final pulumi.Input<bool?>? usePreviousValue,
+
   /// Parameter value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ProvisionedProductProvisioningParameter].
-  /// [key] Parameter key.
-  /// [usePreviousValue] Whether to ignore `value` and keep the previous parameter value. Ignored when initially provisioning a product.
-  /// [value] Parameter value.
-  const ProvisionedProductProvisioningParameter({
-    required this.key,
-    this.usePreviousValue,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -28,11 +20,14 @@ class ProvisionedProductProvisioningParameter {
     };
   }
 
-  factory ProvisionedProductProvisioningParameter.fromMap(Map<String, dynamic> map) {
-    return ProvisionedProductProvisioningParameter(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      usePreviousValue: (() { final guardedValue = map['usePreviousValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      usePreviousValue: pulumi.decodeOptionalInput(
+        map['usePreviousValue'],
+        pulumi.decodeBool,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

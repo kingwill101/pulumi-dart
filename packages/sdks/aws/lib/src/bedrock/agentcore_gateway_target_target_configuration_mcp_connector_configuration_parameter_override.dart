@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParameterOverride {
+class const AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParameterOverride({
   /// Agent-facing description override for this parameter.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// JSON Pointer path identifying the parameter (for example, `/numberOfResults` or `/filter`).
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Whether to make this parameter visible to the agent. If not specified, uses the service default.
-  final pulumi.Input<bool?>? visible;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParameterOverride].
-  /// [description] Agent-facing description override for this parameter.
-  /// [path] JSON Pointer path identifying the parameter (for example, `/numberOfResults` or `/filter`).
-  /// [visible] Whether to make this parameter visible to the agent. If not specified, uses the service default.
-  const AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParameterOverride({
-    this.description,
-    required this.path,
-    this.visible,
-  });
-
+  final pulumi.Input<bool?>? visible,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,14 @@ class AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParamete
     };
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParameterOverride.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationMcpConnectorConfigurationParameterOverride(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      visible: (() { final guardedValue = map['visible']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      visible: pulumi.decodeOptionalInput(map['visible'], pulumi.decodeBool),
     );
   }
 }

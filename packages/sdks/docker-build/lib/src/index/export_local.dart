@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExportLocal {
+class const ExportLocal({
   /// Output path.
-  final pulumi.Input<String> dest;
-
-  /// Creates a new [ExportLocal].
-  /// [dest] Output path.
-  const ExportLocal({
-    required this.dest,
-  });
-
+  required final pulumi.Input<String> dest,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dest': dest,
-    };
+    return <String, dynamic>{'dest': dest};
   }
 
-  factory ExportLocal.fromMap(Map<String, dynamic> map) {
-    return ExportLocal(
-      dest: pulumi.Input.fromValue(map['dest'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dest: pulumi.decodeInput(map['dest'], pulumi.decodeString));
   }
 }

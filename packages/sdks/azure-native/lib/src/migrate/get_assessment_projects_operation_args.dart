@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssessmentProjectsOperation.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_assessment_projects_operation_args_doc}
-class GetAssessmentProjectsOperationArgs {
+class const GetAssessmentProjectsOperationArgs({
   /// Assessment Project Name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAssessmentProjectsOperationArgs].
-  /// [projectName] Assessment Project Name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAssessmentProjectsOperationArgs({
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'projectName': projectName,
@@ -27,10 +20,13 @@ class GetAssessmentProjectsOperationArgs {
     };
   }
 
-  factory GetAssessmentProjectsOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssessmentProjectsOperationArgs(
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

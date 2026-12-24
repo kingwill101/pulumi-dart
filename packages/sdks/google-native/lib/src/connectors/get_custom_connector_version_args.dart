@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomConnectorVersion.
 /// {@endtemplate}
 /// {@macro pulumi_connectors_v1_get_custom_connector_version_args_doc}
-class GetCustomConnectorVersionArgs {
-  final pulumi.Input<String> customConnectorId;
-  final pulumi.Input<String> customConnectorVersionId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCustomConnectorVersionArgs].
-  /// [customConnectorId] Required.
-  /// [customConnectorVersionId] Required.
-  /// [project] Optional.
-  const GetCustomConnectorVersionArgs({
-    required this.customConnectorId,
-    required this.customConnectorVersionId,
-    this.project,
-  });
-
+class const GetCustomConnectorVersionArgs({
+  required final pulumi.Input<String> customConnectorId,
+  required final pulumi.Input<String> customConnectorVersionId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customConnectorId': customConnectorId,
@@ -29,11 +19,17 @@ class GetCustomConnectorVersionArgs {
     };
   }
 
-  factory GetCustomConnectorVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomConnectorVersionArgs(
-      customConnectorId: pulumi.Input.fromValue(map['customConnectorId'] as String),
-      customConnectorVersionId: pulumi.Input.fromValue(map['customConnectorVersionId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customConnectorId: pulumi.decodeInput(
+        map['customConnectorId'],
+        pulumi.decodeString,
+      ),
+      customConnectorVersionId: pulumi.decodeInput(
+        map['customConnectorVersionId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

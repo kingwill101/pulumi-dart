@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ResourceGroup resources.
-class ResourceGroupState {
+class const ResourceGroupState({
   /// The Azure Region where the Resource Group should exist. Changing this forces a new Resource Group to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the resource or application that manages this Resource Group.
-  final pulumi.Input<String?>? managedBy;
+  final pulumi.Input<String?>? managedBy,
+
   /// The Name which should be used for this Resource Group. Changing this forces a new Resource Group to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A mapping of tags which should be assigned to the Resource Group.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ResourceGroupState].
-  /// [location] The Azure Region where the Resource Group should exist. Changing this forces a new Resource Group to be created.
-  /// [managedBy] The ID of the resource or application that manages this Resource Group.
-  /// [name] The Name which should be used for this Resource Group. Changing this forces a new Resource Group to be created.
-  /// [tags] A mapping of tags which should be assigned to the Resource Group.
-  const ResourceGroupState({
-    this.location,
-    this.managedBy,
-    this.name,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -34,12 +25,21 @@ class ResourceGroupState {
     };
   }
 
-  factory ResourceGroupState.fromMap(Map<String, dynamic> map) {
-    return ResourceGroupState(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedBy: (() { final guardedValue = map['managedBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      managedBy: pulumi.decodeOptionalInput(
+        map['managedBy'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

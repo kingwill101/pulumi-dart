@@ -9,19 +9,16 @@ class VersioningConfiguration {
 
   /// Creates a new [VersioningConfiguration].
   /// [status] The versioning state of the bucket.
-  VersioningConfiguration({
-    pulumi.Input<dynamic>? status,
-  }) : status = status ?? pulumi.Input.fromValue('Suspended');
+  new({pulumi.Input<dynamic>? status})
+    : status = status ?? pulumi.Input.fromValue('Suspended');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory VersioningConfiguration.fromMap(Map<String, dynamic> map) {
-    return VersioningConfiguration(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

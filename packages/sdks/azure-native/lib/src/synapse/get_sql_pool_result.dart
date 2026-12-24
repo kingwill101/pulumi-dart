@@ -1,39 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku_response.dart';
 
 /// Result data returned by getSqlPool.
 class GetSqlPoolResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Collation mode
   final String? collation;
+
   /// Date the SQL pool was created
   final String? creationDate;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Maximum size in bytes
   final double? maxSizeBytes;
+
   /// The name of the resource
   final String? name;
+
   /// Resource state
   final String? provisioningState;
+
   /// Backup database to restore from
   final String? recoverableDatabaseId;
+
   /// Snapshot time to restore
   final String? restorePointInTime;
+
   /// SQL pool SKU
   final SkuResponse? sku;
+
   /// Specifies the time that the sql pool was deleted
   final String? sourceDatabaseDeletionDate;
+
   /// Resource status
   final String? status;
+
   /// The storage account type used to store backups for this sql pool.
   final String? storageAccountType;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -54,7 +71,7 @@ class GetSqlPoolResult {
   /// [storageAccountType] The storage account type used to store backups for this sql pool.
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetSqlPoolResult({
+  new({
     this.azureApiVersion,
     String? collation,
     this.creationDate,
@@ -71,7 +88,8 @@ class GetSqlPoolResult {
     String? storageAccountType,
     this.tags,
     this.type,
-  }) : collation = collation ?? '', storageAccountType = storageAccountType ?? 'GRS';
+  }) : collation = collation ?? '',
+       storageAccountType = storageAccountType ?? 'GRS';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -94,24 +112,51 @@ class GetSqlPoolResult {
     };
   }
 
-  factory GetSqlPoolResult.fromMap(Map<String, dynamic> map) {
-    return GetSqlPoolResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      collation: (() { final guardedValue = map['collation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxSizeBytes: (() { final guardedValue = map['maxSizeBytes']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recoverableDatabaseId: (() { final guardedValue = map['recoverableDatabaseId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      restorePointInTime: (() { final guardedValue = map['restorePointInTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      sourceDatabaseDeletionDate: (() { final guardedValue = map['sourceDatabaseDeletionDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountType: (() { final guardedValue = map['storageAccountType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      collation: pulumi.decodeOptional(map['collation'], pulumi.decodeString),
+      creationDate: pulumi.decodeOptional(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      maxSizeBytes: pulumi.decodeOptional(
+        map['maxSizeBytes'],
+        pulumi.decodeNumber,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      recoverableDatabaseId: pulumi.decodeOptional(
+        map['recoverableDatabaseId'],
+        pulumi.decodeString,
+      ),
+      restorePointInTime: pulumi.decodeOptional(
+        map['restorePointInTime'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], SkuResponse.fromMap),
+      sourceDatabaseDeletionDate: pulumi.decodeOptional(
+        map['sourceDatabaseDeletionDate'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      storageAccountType: pulumi.decodeOptional(
+        map['storageAccountType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

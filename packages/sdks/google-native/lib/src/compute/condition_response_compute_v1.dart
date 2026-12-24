@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is deprecated and has no effect. Do not use.
-class ConditionResponseComputeV1 {
+class const ConditionResponseComputeV1({
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> iam;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> op;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> svc;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> sys;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<String>> values;
+  required final pulumi.Input<String> iam,
 
-  /// Creates a new [ConditionResponseComputeV1].
-  /// [iam] This is deprecated and has no effect. Do not use.
-  /// [op] This is deprecated and has no effect. Do not use.
-  /// [svc] This is deprecated and has no effect. Do not use.
-  /// [sys] This is deprecated and has no effect. Do not use.
-  /// [values] This is deprecated and has no effect. Do not use.
-  const ConditionResponseComputeV1({
-    required this.iam,
-    required this.op,
-    required this.svc,
-    required this.sys,
-    required this.values,
-  });
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<String> op,
 
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<String> svc,
+
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<String> sys,
+
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'iam': iam,
@@ -39,13 +29,16 @@ class ConditionResponseComputeV1 {
     };
   }
 
-  factory ConditionResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return ConditionResponseComputeV1(
-      iam: pulumi.Input.fromValue(map['iam'] as String),
-      op: pulumi.Input.fromValue(map['op'] as String),
-      svc: pulumi.Input.fromValue(map['svc'] as String),
-      sys: pulumi.Input.fromValue(map['sys'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      iam: pulumi.decodeInput(map['iam'], pulumi.decodeString),
+      op: pulumi.decodeInput(map['op'], pulumi.decodeString),
+      svc: pulumi.decodeInput(map['svc'], pulumi.decodeString),
+      sys: pulumi.decodeInput(map['sys'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

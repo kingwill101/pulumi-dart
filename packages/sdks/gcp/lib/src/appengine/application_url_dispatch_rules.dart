@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_url_dispatch_rules_args.dart';
 import 'application_url_dispatch_rules_dispatch_rule.dart';
 import 'application_url_dispatch_rules_state.dart';
@@ -450,9 +451,12 @@ class ApplicationUrlDispatchRules extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Rules to match an HTTP request and dispatch that request to a service.
   /// Structure is documented below.
-  late final pulumi.Output<List<ApplicationUrlDispatchRulesDispatchRule>> dispatchRules;
+  late final pulumi.Output<List<ApplicationUrlDispatchRulesDispatchRule>>
+  dispatchRules;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -466,13 +470,23 @@ class ApplicationUrlDispatchRules extends pulumi.CustomResource {
     ApplicationUrlDispatchRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:appengine/applicationUrlDispatchRules:ApplicationUrlDispatchRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:appengine/applicationUrlDispatchRules:ApplicationUrlDispatchRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dispatchRules = registerOutput<List<ApplicationUrlDispatchRulesDispatchRule>>('dispatchRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationUrlDispatchRulesDispatchRule>(guardedValue, (value) => ApplicationUrlDispatchRulesDispatchRule.fromMap((value as Map).cast<String, dynamic>())); });
+    dispatchRules =
+        registerOutput<List<ApplicationUrlDispatchRulesDispatchRule>>(
+          'dispatchRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationUrlDispatchRulesDispatchRule.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
   }
 
@@ -495,13 +509,23 @@ class ApplicationUrlDispatchRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:appengine/applicationUrlDispatchRules:ApplicationUrlDispatchRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:appengine/applicationUrlDispatchRules:ApplicationUrlDispatchRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dispatchRules = registerOutput<List<ApplicationUrlDispatchRulesDispatchRule>>('dispatchRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationUrlDispatchRulesDispatchRule>(guardedValue, (value) => ApplicationUrlDispatchRulesDispatchRule.fromMap((value as Map).cast<String, dynamic>())); });
+    dispatchRules =
+        registerOutput<List<ApplicationUrlDispatchRulesDispatchRule>>(
+          'dispatchRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationUrlDispatchRulesDispatchRule.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
   }
 
@@ -515,7 +539,17 @@ class ApplicationUrlDispatchRules extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dispatchRules = registerOutput<List<ApplicationUrlDispatchRulesDispatchRule>>('dispatchRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationUrlDispatchRulesDispatchRule>(guardedValue, (value) => ApplicationUrlDispatchRulesDispatchRule.fromMap((value as Map).cast<String, dynamic>())); });
+    dispatchRules =
+        registerOutput<List<ApplicationUrlDispatchRulesDispatchRule>>(
+          'dispatchRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationUrlDispatchRulesDispatchRule.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
   }
 }

@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for Provider.prefixed.
 /// {@endtemplate}
 /// {@macro pulumi_providers_provider_prefixed_args_doc}
-class ProviderPrefixedArgs {
-  final pulumi.Input<String> prefix;
-
-  /// Creates a new [ProviderPrefixedArgs].
-  /// [prefix] Required.
-  const ProviderPrefixedArgs({
-    required this.prefix,
-  });
-
+class const ProviderPrefixedArgs({
+  required final pulumi.Input<String> prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'prefix': prefix,
     };
   }
 
-  factory ProviderPrefixedArgs.fromMap(Map<String, dynamic> map) {
-    return ProviderPrefixedArgs(
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

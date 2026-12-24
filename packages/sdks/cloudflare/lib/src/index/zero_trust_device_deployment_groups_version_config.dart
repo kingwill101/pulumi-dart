@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDeviceDeploymentGroupsVersionConfig {
+class const ZeroTrustDeviceDeploymentGroupsVersionConfig({
   /// The target environment for the client version (e.g., windows, macos).
-  final pulumi.Input<String> targetEnvironment;
+  required final pulumi.Input<String> targetEnvironment,
+
   /// The specific client version to deploy.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [ZeroTrustDeviceDeploymentGroupsVersionConfig].
-  /// [targetEnvironment] The target environment for the client version (e.g., windows, macos).
-  /// [version] The specific client version to deploy.
-  const ZeroTrustDeviceDeploymentGroupsVersionConfig({
-    required this.targetEnvironment,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetEnvironment': targetEnvironment,
@@ -23,10 +16,13 @@ class ZeroTrustDeviceDeploymentGroupsVersionConfig {
     };
   }
 
-  factory ZeroTrustDeviceDeploymentGroupsVersionConfig.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDeviceDeploymentGroupsVersionConfig(
-      targetEnvironment: pulumi.Input.fromValue(map['targetEnvironment'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetEnvironment: pulumi.decodeInput(
+        map['targetEnvironment'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

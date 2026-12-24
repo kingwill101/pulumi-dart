@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeBucketFileSystemNfsUser {
+class const VolumeBucketFileSystemNfsUser({
   /// The POSIX group ID used by the bucket when accessing volume data over NFS.
-  final pulumi.Input<int> groupId;
+  required final pulumi.Input<int> groupId,
+
   /// The POSIX user ID used by the bucket when accessing volume data over NFS.
-  final pulumi.Input<int> userId;
-
-  /// Creates a new [VolumeBucketFileSystemNfsUser].
-  /// [groupId] The POSIX group ID used by the bucket when accessing volume data over NFS.
-  /// [userId] The POSIX user ID used by the bucket when accessing volume data over NFS.
-  const VolumeBucketFileSystemNfsUser({
-    required this.groupId,
-    required this.userId,
-  });
-
+  required final pulumi.Input<int> userId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-      'userId': userId,
-    };
+    return <String, dynamic>{'groupId': groupId, 'userId': userId};
   }
 
-  factory VolumeBucketFileSystemNfsUser.fromMap(Map<String, dynamic> map) {
-    return VolumeBucketFileSystemNfsUser(
-      groupId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['groupId'])),
-      userId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['userId'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeInt),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeInt),
     );
   }
 }

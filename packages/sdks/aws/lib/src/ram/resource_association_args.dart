@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResourceAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_ram_resource_association_resource_association_args_doc}
-class ResourceAssociationArgs {
+class const ResourceAssociationArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the resource to associate with the RAM Resource Share.
-  final pulumi.Input<String> resourceArn;
+  required final pulumi.Input<String> resourceArn,
+
   /// ARN of the RAM Resource Share.
-  final pulumi.Input<String> resourceShareArn;
-
-  /// Creates a new [ResourceAssociationArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the resource to associate with the RAM Resource Share.
-  /// [resourceShareArn] ARN of the RAM Resource Share.
-  const ResourceAssociationArgs({
-    this.region,
-    required this.resourceArn,
-    required this.resourceShareArn,
-  });
-
+  required final pulumi.Input<String> resourceShareArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -32,11 +24,14 @@ class ResourceAssociationArgs {
     };
   }
 
-  factory ResourceAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceAssociationArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
-      resourceShareArn: pulumi.Input.fromValue(map['resourceShareArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
+      resourceShareArn: pulumi.decodeInput(
+        map['resourceShareArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

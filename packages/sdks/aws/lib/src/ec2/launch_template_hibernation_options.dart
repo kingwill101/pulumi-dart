@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LaunchTemplateHibernationOptions {
+class const LaunchTemplateHibernationOptions({
   /// If set to `true`, the launched EC2 instance will hibernation enabled.
-  final pulumi.Input<bool> configured;
-
-  /// Creates a new [LaunchTemplateHibernationOptions].
-  /// [configured] If set to `true`, the launched EC2 instance will hibernation enabled.
-  const LaunchTemplateHibernationOptions({
-    required this.configured,
-  });
-
+  required final pulumi.Input<bool> configured,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'configured': configured,
-    };
+    return <String, dynamic>{'configured': configured};
   }
 
-  factory LaunchTemplateHibernationOptions.fromMap(Map<String, dynamic> map) {
-    return LaunchTemplateHibernationOptions(
-      configured: pulumi.Input.fromValue(map['configured'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configured: pulumi.decodeInput(map['configured'], pulumi.decodeBool),
     );
   }
 }

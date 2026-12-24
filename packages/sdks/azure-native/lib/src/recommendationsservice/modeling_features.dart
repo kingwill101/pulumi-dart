@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Modeling features controls the set of supported scenarios\models being computed. This can only be set at Modeling creation.
-enum ModelingFeatures implements pulumi.PulumiEnum<String> {
+enum ModelingFeatures(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBasic("Basic"),
   valueStandard("Standard"),
   valuePremium("Premium");
 
-  const ModelingFeatures(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ModelingFeatures fromValue(String value) {
-    for (final item in ModelingFeatures.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ModelingFeatures value: $value');
-  }
+  static ModelingFeatures fromValue(String value) => switch (value) {
+    "Basic" => .valueBasic,
+    "Standard" => .valueStandard,
+    "Premium" => .valuePremium,
+    _ => throw ArgumentError('Unknown ModelingFeatures value: $value'),
+  };
 }

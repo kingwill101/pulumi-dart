@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExtensionsInstanceRuntimeDataFatalError {
+class const ExtensionsInstanceRuntimeDataFatalError({
   /// The error message. This is set by the extension developer to give
   /// more detail on why the extension is unusable and must be re-installed
   /// or reconfigured.
-  final pulumi.Input<String?>? errorMessage;
-
-  /// Creates a new [ExtensionsInstanceRuntimeDataFatalError].
-  /// [errorMessage] The error message. This is set by the extension developer to give
-  const ExtensionsInstanceRuntimeDataFatalError({
-    this.errorMessage,
-  });
-
+  final pulumi.Input<String?>? errorMessage,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'errorMessage': ?errorMessage,
-    };
+    return <String, dynamic>{'errorMessage': ?errorMessage};
   }
 
-  factory ExtensionsInstanceRuntimeDataFatalError.fromMap(Map<String, dynamic> map) {
-    return ExtensionsInstanceRuntimeDataFatalError(
-      errorMessage: (() { final guardedValue = map['errorMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorMessage: pulumi.decodeOptionalInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

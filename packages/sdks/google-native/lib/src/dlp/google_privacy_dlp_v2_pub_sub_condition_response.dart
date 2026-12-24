@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A condition consisting of a value.
-class GooglePrivacyDlpV2PubSubConditionResponse {
+class const GooglePrivacyDlpV2PubSubConditionResponse({
   /// The minimum data risk score that triggers the condition.
-  final pulumi.Input<String> minimumRiskScore;
+  required final pulumi.Input<String> minimumRiskScore,
+
   /// The minimum sensitivity level that triggers the condition.
-  final pulumi.Input<String> minimumSensitivityScore;
-
-  /// Creates a new [GooglePrivacyDlpV2PubSubConditionResponse].
-  /// [minimumRiskScore] The minimum data risk score that triggers the condition.
-  /// [minimumSensitivityScore] The minimum sensitivity level that triggers the condition.
-  const GooglePrivacyDlpV2PubSubConditionResponse({
-    required this.minimumRiskScore,
-    required this.minimumSensitivityScore,
-  });
-
+  required final pulumi.Input<String> minimumSensitivityScore,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'minimumRiskScore': minimumRiskScore,
@@ -24,10 +17,16 @@ class GooglePrivacyDlpV2PubSubConditionResponse {
     };
   }
 
-  factory GooglePrivacyDlpV2PubSubConditionResponse.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2PubSubConditionResponse(
-      minimumRiskScore: pulumi.Input.fromValue(map['minimumRiskScore'] as String),
-      minimumSensitivityScore: pulumi.Input.fromValue(map['minimumSensitivityScore'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minimumRiskScore: pulumi.decodeInput(
+        map['minimumRiskScore'],
+        pulumi.decodeString,
+      ),
+      minimumSensitivityScore: pulumi.decodeInput(
+        map['minimumSensitivityScore'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

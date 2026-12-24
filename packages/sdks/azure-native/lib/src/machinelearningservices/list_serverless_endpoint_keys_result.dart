@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listServerlessEndpointKeys.
-class ListServerlessEndpointKeysResult {
+class const ListServerlessEndpointKeysResult({
   /// The primary key.
-  final String? primaryKey;
+  final String? primaryKey,
+
   /// The secondary key.
-  final String? secondaryKey;
-
-  /// Creates a new [ListServerlessEndpointKeysResult].
-  /// [primaryKey] The primary key.
-  /// [secondaryKey] The secondary key.
-  const ListServerlessEndpointKeysResult({
-    this.primaryKey,
-    this.secondaryKey,
-  });
-
+  final String? secondaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryKey': ?primaryKey,
@@ -23,10 +17,13 @@ class ListServerlessEndpointKeysResult {
     };
   }
 
-  factory ListServerlessEndpointKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListServerlessEndpointKeysResult(
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryKey: pulumi.decodeOptional(map['primaryKey'], pulumi.decodeString),
+      secondaryKey: pulumi.decodeOptional(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

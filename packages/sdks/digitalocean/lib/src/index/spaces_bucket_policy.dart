@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spaces_bucket_policy_args.dart';
 import 'spaces_bucket_policy_state.dart';
 
@@ -421,8 +422,10 @@ import 'spaces_bucket_policy_state.dart';
 class SpacesBucketPolicy extends pulumi.CustomResource {
   /// The name of the bucket to which to apply the policy.
   late final pulumi.Output<String> bucket;
+
   /// The text of the policy.
   late final pulumi.Output<String> policy;
+
   /// The region where the bucket resides.
   late final pulumi.Output<String> region;
 
@@ -435,11 +438,11 @@ class SpacesBucketPolicy extends pulumi.CustomResource {
     SpacesBucketPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/spacesBucketPolicy:SpacesBucketPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/spacesBucketPolicy:SpacesBucketPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
@@ -464,11 +467,11 @@ class SpacesBucketPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/spacesBucketPolicy:SpacesBucketPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/spacesBucketPolicy:SpacesBucketPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');

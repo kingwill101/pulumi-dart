@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPermissionsDataCellsFilter {
+class const GetPermissionsDataCellsFilter({
   /// The name of the database.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the data cells filter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the Data Catalog.
-  final pulumi.Input<String> tableCatalogId;
+  required final pulumi.Input<String> tableCatalogId,
+
   /// The name of the table.
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [GetPermissionsDataCellsFilter].
-  /// [databaseName] The name of the database.
-  /// [name] The name of the data cells filter.
-  /// [tableCatalogId] The ID of the Data Catalog.
-  /// [tableName] The name of the table.
-  const GetPermissionsDataCellsFilter({
-    required this.databaseName,
-    required this.name,
-    required this.tableCatalogId,
-    required this.tableName,
-  });
-
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
@@ -33,12 +24,18 @@ class GetPermissionsDataCellsFilter {
     };
   }
 
-  factory GetPermissionsDataCellsFilter.fromMap(Map<String, dynamic> map) {
-    return GetPermissionsDataCellsFilter(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tableCatalogId: pulumi.Input.fromValue(map['tableCatalogId'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tableCatalogId: pulumi.decodeInput(
+        map['tableCatalogId'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

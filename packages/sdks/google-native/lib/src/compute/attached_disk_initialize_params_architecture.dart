@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The architecture of the attached disk. Valid values are arm64 or x86_64.
-enum AttachedDiskInitializeParamsArchitecture implements pulumi.PulumiEnum<String> {
+enum AttachedDiskInitializeParamsArchitecture(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   architectureUnspecified("ARCHITECTURE_UNSPECIFIED"),
   arm64("ARM64"),
   x8664("X86_64");
 
-  const AttachedDiskInitializeParamsArchitecture(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AttachedDiskInitializeParamsArchitecture fromValue(String value) {
-    for (final item in AttachedDiskInitializeParamsArchitecture.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AttachedDiskInitializeParamsArchitecture value: $value');
-  }
+  static AttachedDiskInitializeParamsArchitecture fromValue(String value) =>
+      switch (value) {
+        "ARCHITECTURE_UNSPECIFIED" => .architectureUnspecified,
+        "ARM64" => .arm64,
+        "X86_64" => .x8664,
+        _ => throw ArgumentError(
+          'Unknown AttachedDiskInitializeParamsArchitecture value: $value',
+        ),
+      };
 }

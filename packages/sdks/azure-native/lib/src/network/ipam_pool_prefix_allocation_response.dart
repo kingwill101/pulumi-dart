@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IpamPool prefix allocation reference.
-class IpamPoolPrefixAllocationResponse {
+class const IpamPoolPrefixAllocationResponse({
   /// List of assigned IP address prefixes in the IpamPool of the associated resource.
-  final pulumi.Input<List<String>> allocatedAddressPrefixes;
+  required final pulumi.Input<List<String>> allocatedAddressPrefixes,
+
   /// Resource id of the associated Azure IpamPool resource.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Number of IP addresses to allocate.
-  final pulumi.Input<String?>? numberOfIpAddresses;
-
-  /// Creates a new [IpamPoolPrefixAllocationResponse].
-  /// [allocatedAddressPrefixes] List of assigned IP address prefixes in the IpamPool of the associated resource.
-  /// [id] Resource id of the associated Azure IpamPool resource.
-  /// [numberOfIpAddresses] Number of IP addresses to allocate.
-  const IpamPoolPrefixAllocationResponse({
-    required this.allocatedAddressPrefixes,
-    this.id,
-    this.numberOfIpAddresses,
-  });
-
+  final pulumi.Input<String?>? numberOfIpAddresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocatedAddressPrefixes': allocatedAddressPrefixes,
@@ -29,11 +21,17 @@ class IpamPoolPrefixAllocationResponse {
     };
   }
 
-  factory IpamPoolPrefixAllocationResponse.fromMap(Map<String, dynamic> map) {
-    return IpamPoolPrefixAllocationResponse(
-      allocatedAddressPrefixes: pulumi.Input.fromValue((map['allocatedAddressPrefixes'] as List).cast<String>()),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numberOfIpAddresses: (() { final guardedValue = map['numberOfIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocatedAddressPrefixes: pulumi.decodeInput(
+        map['allocatedAddressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      numberOfIpAddresses: pulumi.decodeOptionalInput(
+        map['numberOfIpAddresses'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

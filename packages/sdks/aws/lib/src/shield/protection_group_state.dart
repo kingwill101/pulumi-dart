@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ProtectionGroup resources.
-class ProtectionGroupState {
+class const ProtectionGroupState({
   /// Defines how AWS Shield combines resource data for the group in order to detect, mitigate, and report events.
-  final pulumi.Input<String?>? aggregation;
+  final pulumi.Input<String?>? aggregation,
+
   /// ARNs of the resources to include in the protection group. You must set this when you set `pattern` to ARBITRARY and you must not set it for any other `pattern` setting.
-  final pulumi.Input<List<String>?>? members;
+  final pulumi.Input<List<String>?>? members,
+
   /// The criteria to use to choose the protected resources for inclusion in the group.
-  final pulumi.Input<String?>? pattern;
+  final pulumi.Input<String?>? pattern,
+
   /// ARN of the protection group.
-  final pulumi.Input<String?>? protectionGroupArn;
+  final pulumi.Input<String?>? protectionGroupArn,
+
   /// The name of the protection group.
-  final pulumi.Input<String?>? protectionGroupId;
+  final pulumi.Input<String?>? protectionGroupId,
+
   /// The resource type to include in the protection group. You must set this when you set `pattern` to BY_RESOURCE_TYPE and you must not set it for any other `pattern` setting.
-  final pulumi.Input<String?>? resourceType;
+  final pulumi.Input<String?>? resourceType,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [ProtectionGroupState].
-  /// [aggregation] Defines how AWS Shield combines resource data for the group in order to detect, mitigate, and report events.
-  /// [members] ARNs of the resources to include in the protection group. You must set this when you set `pattern` to ARBITRARY and you must not set it for any other `pattern` setting.
-  /// [pattern] The criteria to use to choose the protected resources for inclusion in the group.
-  /// [protectionGroupArn] ARN of the protection group.
-  /// [protectionGroupId] The name of the protection group.
-  /// [resourceType] The resource type to include in the protection group. You must set this when you set `pattern` to BY_RESOURCE_TYPE and you must not set it for any other `pattern` setting.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const ProtectionGroupState({
-    this.aggregation,
-    this.members,
-    this.pattern,
-    this.protectionGroupArn,
-    this.protectionGroupId,
-    this.resourceType,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aggregation': ?aggregation,
@@ -54,16 +41,37 @@ class ProtectionGroupState {
     };
   }
 
-  factory ProtectionGroupState.fromMap(Map<String, dynamic> map) {
-    return ProtectionGroupState(
-      aggregation: (() { final guardedValue = map['aggregation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectionGroupArn: (() { final guardedValue = map['protectionGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectionGroupId: (() { final guardedValue = map['protectionGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregation: pulumi.decodeOptionalInput(
+        map['aggregation'],
+        pulumi.decodeString,
+      ),
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      pattern: pulumi.decodeOptionalInput(map['pattern'], pulumi.decodeString),
+      protectionGroupArn: pulumi.decodeOptionalInput(
+        map['protectionGroupArn'],
+        pulumi.decodeString,
+      ),
+      protectionGroupId: pulumi.decodeOptionalInput(
+        map['protectionGroupId'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

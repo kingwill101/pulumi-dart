@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Other Management Costs Settings.
-class OtherManagementCostsSettings {
+class const OtherManagementCostsSettings({
   /// Data Protection Cost Per Server Per Year.
-  final pulumi.Input<double> dataProtectionCostPerServerPerYear;
+  required final pulumi.Input<double> dataProtectionCostPerServerPerYear,
+
   /// Monitoring Cost Per Server Per Year.
-  final pulumi.Input<double> monitoringCostPerServerPerYear;
+  required final pulumi.Input<double> monitoringCostPerServerPerYear,
+
   /// Patching Cost Per Server Per Year.
-  final pulumi.Input<double> patchingCostPerServerPerYear;
-
-  /// Creates a new [OtherManagementCostsSettings].
-  /// [dataProtectionCostPerServerPerYear] Data Protection Cost Per Server Per Year.
-  /// [monitoringCostPerServerPerYear] Monitoring Cost Per Server Per Year.
-  /// [patchingCostPerServerPerYear] Patching Cost Per Server Per Year.
-  const OtherManagementCostsSettings({
-    required this.dataProtectionCostPerServerPerYear,
-    required this.monitoringCostPerServerPerYear,
-    required this.patchingCostPerServerPerYear,
-  });
-
+  required final pulumi.Input<double> patchingCostPerServerPerYear,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataProtectionCostPerServerPerYear': dataProtectionCostPerServerPerYear,
@@ -29,11 +21,20 @@ class OtherManagementCostsSettings {
     };
   }
 
-  factory OtherManagementCostsSettings.fromMap(Map<String, dynamic> map) {
-    return OtherManagementCostsSettings(
-      dataProtectionCostPerServerPerYear: pulumi.Input.fromValue((map['dataProtectionCostPerServerPerYear'] as num).toDouble()),
-      monitoringCostPerServerPerYear: pulumi.Input.fromValue((map['monitoringCostPerServerPerYear'] as num).toDouble()),
-      patchingCostPerServerPerYear: pulumi.Input.fromValue((map['patchingCostPerServerPerYear'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataProtectionCostPerServerPerYear: pulumi.decodeInput(
+        map['dataProtectionCostPerServerPerYear'],
+        pulumi.decodeNumber,
+      ),
+      monitoringCostPerServerPerYear: pulumi.decodeInput(
+        map['monitoringCostPerServerPerYear'],
+        pulumi.decodeNumber,
+      ),
+      patchingCostPerServerPerYear: pulumi.decodeInput(
+        map['patchingCostPerServerPerYear'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

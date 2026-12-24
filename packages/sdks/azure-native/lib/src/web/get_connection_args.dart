@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnection.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_connection_args_doc}
-class GetConnectionArgs {
+class const GetConnectionArgs({
   /// Connection name
-  final pulumi.Input<String> connectionName;
+  required final pulumi.Input<String> connectionName,
+
   /// The resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Subscription Id
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [GetConnectionArgs].
-  /// [connectionName] Connection name
-  /// [resourceGroupName] The resource group
-  /// [subscriptionId] Subscription Id
-  const GetConnectionArgs({
-    required this.connectionName,
-    required this.resourceGroupName,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': connectionName,
@@ -32,11 +24,20 @@ class GetConnectionArgs {
     };
   }
 
-  factory GetConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectionArgs(
-      connectionName: pulumi.Input.fromValue(map['connectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

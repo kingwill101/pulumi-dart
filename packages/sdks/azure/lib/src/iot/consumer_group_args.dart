@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ConsumerGroup.
 /// {@endtemplate}
 /// {@macro pulumi_iot_consumer_group_consumer_group_args_doc}
-class ConsumerGroupArgs {
+class const ConsumerGroupArgs({
   /// The name of the Event Hub-compatible endpoint in the IoT hub. Changing this forces a new resource to be created.
-  final pulumi.Input<String> eventhubEndpointName;
+  required final pulumi.Input<String> eventhubEndpointName,
+
   /// The name of the IoT Hub. Changing this forces a new resource to be created.
-  final pulumi.Input<String> iothubName;
+  required final pulumi.Input<String> iothubName,
+
   /// The name of this Consumer Group. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group that contains the IoT hub. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ConsumerGroupArgs].
-  /// [eventhubEndpointName] The name of the Event Hub-compatible endpoint in the IoT hub. Changing this forces a new resource to be created.
-  /// [iothubName] The name of the IoT Hub. Changing this forces a new resource to be created.
-  /// [name] The name of this Consumer Group. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group that contains the IoT hub. Changing this forces a new resource to be created.
-  const ConsumerGroupArgs({
-    required this.eventhubEndpointName,
-    required this.iothubName,
-    this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventhubEndpointName': eventhubEndpointName,
@@ -37,12 +28,18 @@ class ConsumerGroupArgs {
     };
   }
 
-  factory ConsumerGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ConsumerGroupArgs(
-      eventhubEndpointName: pulumi.Input.fromValue(map['eventhubEndpointName'] as String),
-      iothubName: pulumi.Input.fromValue(map['iothubName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventhubEndpointName: pulumi.decodeInput(
+        map['eventhubEndpointName'],
+        pulumi.decodeString,
+      ),
+      iothubName: pulumi.decodeInput(map['iothubName'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

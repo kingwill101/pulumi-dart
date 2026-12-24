@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertProcessingRuleActionGroupScheduleRecurrenceWeekly {
+class const AlertProcessingRuleActionGroupScheduleRecurrenceWeekly({
   /// Specifies a list of dayOfWeek to recurrence. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, and `Saturday`.
-  final pulumi.Input<List<String>> daysOfWeeks;
+  required final pulumi.Input<List<String>> daysOfWeeks,
+
   /// Specifies the recurrence end time (H:M:S).
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Specifies the recurrence start time (H:M:S).
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [AlertProcessingRuleActionGroupScheduleRecurrenceWeekly].
-  /// [daysOfWeeks] Specifies a list of dayOfWeek to recurrence. Possible values are `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, and `Saturday`.
-  /// [endTime] Specifies the recurrence end time (H:M:S).
-  /// [startTime] Specifies the recurrence start time (H:M:S).
-  const AlertProcessingRuleActionGroupScheduleRecurrenceWeekly({
-    required this.daysOfWeeks,
-    this.endTime,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysOfWeeks': daysOfWeeks,
@@ -28,11 +20,17 @@ class AlertProcessingRuleActionGroupScheduleRecurrenceWeekly {
     };
   }
 
-  factory AlertProcessingRuleActionGroupScheduleRecurrenceWeekly.fromMap(Map<String, dynamic> map) {
-    return AlertProcessingRuleActionGroupScheduleRecurrenceWeekly(
-      daysOfWeeks: pulumi.Input.fromValue((map['daysOfWeeks'] as List).cast<String>()),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfWeeks: pulumi.decodeInput(
+        map['daysOfWeeks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

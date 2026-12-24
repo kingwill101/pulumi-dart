@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CrossVersionObjectReference contains enough information to let you identify the referred resource.
-class CrossVersionObjectReferenceAutoscalingV2beta2 {
+class const CrossVersionObjectReferenceAutoscalingV2beta2({
   /// API version of the referent
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Name of the referent; More info: http://kubernetes.io/docs/user-guide/identifiers#names
-  final pulumi.Input<String> name;
-
-  /// Creates a new [CrossVersionObjectReferenceAutoscalingV2beta2].
-  /// [apiVersion] API version of the referent
-  /// [kind] Kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
-  /// [name] Name of the referent; More info: http://kubernetes.io/docs/user-guide/identifiers#names
-  const CrossVersionObjectReferenceAutoscalingV2beta2({
-    this.apiVersion,
-    required this.kind,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
@@ -29,11 +21,14 @@ class CrossVersionObjectReferenceAutoscalingV2beta2 {
     };
   }
 
-  factory CrossVersionObjectReferenceAutoscalingV2beta2.fromMap(Map<String, dynamic> map) {
-    return CrossVersionObjectReferenceAutoscalingV2beta2(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

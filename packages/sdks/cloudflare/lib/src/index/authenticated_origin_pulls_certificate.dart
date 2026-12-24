@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authenticated_origin_pulls_certificate_args.dart';
 import 'authenticated_origin_pulls_certificate_state.dart';
 
@@ -493,25 +494,35 @@ import 'authenticated_origin_pulls_certificate_state.dart';
 class AuthenticatedOriginPullsCertificate extends pulumi.CustomResource {
   /// The zone's leaf certificate.
   late final pulumi.Output<String> certificate;
+
   /// Identifier.
   late final pulumi.Output<String> certificateId;
+
   /// Indicates whether zone-level authenticated origin pulls is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// When the certificate from the authority expires.
   late final pulumi.Output<String> expiresOn;
+
   /// The certificate authority that issued the certificate.
   late final pulumi.Output<String> issuer;
+
   /// The zone's private key.
   late final pulumi.Output<String> privateKey;
+
   /// The serial number on the uploaded certificate.
   late final pulumi.Output<String> serialNumber;
+
   /// The type of hash used for the certificate.
   late final pulumi.Output<String> signature;
+
   /// Status of the certificate activation.
   /// Available values: "initializing", "pending*deployment", "pending*deletion", "active", "deleted", "deployment*timed*out", "deletion*timed*out".
   late final pulumi.Output<String> status;
+
   /// This is the time the certificate was uploaded.
   late final pulumi.Output<String> uploadedOn;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -524,12 +535,12 @@ class AuthenticatedOriginPullsCertificate extends pulumi.CustomResource {
     AuthenticatedOriginPullsCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPullsCertificate:AuthenticatedOriginPullsCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'cloudflare:index/authenticatedOriginPullsCertificate:AuthenticatedOriginPullsCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     certificate = registerOutput<String>('certificate');
     certificateId = registerOutput<String>('certificateId');
     enabled = registerOutput<bool>('enabled');
@@ -562,11 +573,11 @@ class AuthenticatedOriginPullsCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPullsCertificate:AuthenticatedOriginPullsCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/authenticatedOriginPullsCertificate:AuthenticatedOriginPullsCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate');
     certificateId = registerOutput<String>('certificateId');
     enabled = registerOutput<bool>('enabled');
@@ -587,7 +598,7 @@ class AuthenticatedOriginPullsCertificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     certificate = registerOutput<String>('certificate');

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImportDataFile.
 /// {@endtemplate}
 /// {@macro pulumi_migrationcenter_v1_get_import_data_file_args_doc}
-class GetImportDataFileArgs {
-  final pulumi.Input<String> importDataFileId;
-  final pulumi.Input<String> importJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetImportDataFileArgs].
-  /// [importDataFileId] Required.
-  /// [importJobId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetImportDataFileArgs({
-    required this.importDataFileId,
-    required this.importJobId,
-    required this.location,
-    this.project,
-  });
-
+class const GetImportDataFileArgs({
+  required final pulumi.Input<String> importDataFileId,
+  required final pulumi.Input<String> importJobId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'importDataFileId': importDataFileId,
@@ -33,12 +21,15 @@ class GetImportDataFileArgs {
     };
   }
 
-  factory GetImportDataFileArgs.fromMap(Map<String, dynamic> map) {
-    return GetImportDataFileArgs(
-      importDataFileId: pulumi.Input.fromValue(map['importDataFileId'] as String),
-      importJobId: pulumi.Input.fromValue(map['importJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      importDataFileId: pulumi.decodeInput(
+        map['importDataFileId'],
+        pulumi.decodeString,
+      ),
+      importJobId: pulumi.decodeInput(map['importJobId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

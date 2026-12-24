@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VerticalPodAutoscaling contains global, per-cluster information required by Vertical Pod Autoscaler to automatically adjust the resources of pods controlled by it.
-class VerticalPodAutoscalingResponse {
+class const VerticalPodAutoscalingResponse({
   /// Enables vertical pod autoscaling.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [VerticalPodAutoscalingResponse].
-  /// [enabled] Enables vertical pod autoscaling.
-  const VerticalPodAutoscalingResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory VerticalPodAutoscalingResponse.fromMap(Map<String, dynamic> map) {
-    return VerticalPodAutoscalingResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserCredsResourceIdentity {
+class const UserCredsResourceIdentity({
   /// (Output)
   /// The principal identifier string.
   /// See https://cloud.google.com/iam/docs/principal-identifiers.
-  final pulumi.Input<String?>? principal;
-
-  /// Creates a new [UserCredsResourceIdentity].
-  /// [principal] (Output)
-  const UserCredsResourceIdentity({
-    this.principal,
-  });
-
+  final pulumi.Input<String?>? principal,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'principal': ?principal,
-    };
+    return <String, dynamic>{'principal': ?principal};
   }
 
-  factory UserCredsResourceIdentity.fromMap(Map<String, dynamic> map) {
-    return UserCredsResourceIdentity(
-      principal: (() { final guardedValue = map['principal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principal: pulumi.decodeOptionalInput(
+        map['principal'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

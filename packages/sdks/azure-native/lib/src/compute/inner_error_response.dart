@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Inner error details.
-class InnerErrorResponse {
+class const InnerErrorResponse({
   /// The internal error message or exception dump.
-  final pulumi.Input<String?>? errordetail;
+  final pulumi.Input<String?>? errordetail,
+
   /// The exception type.
-  final pulumi.Input<String?>? exceptiontype;
-
-  /// Creates a new [InnerErrorResponse].
-  /// [errordetail] The internal error message or exception dump.
-  /// [exceptiontype] The exception type.
-  const InnerErrorResponse({
-    this.errordetail,
-    this.exceptiontype,
-  });
-
+  final pulumi.Input<String?>? exceptiontype,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errordetail': ?errordetail,
@@ -24,10 +17,16 @@ class InnerErrorResponse {
     };
   }
 
-  factory InnerErrorResponse.fromMap(Map<String, dynamic> map) {
-    return InnerErrorResponse(
-      errordetail: (() { final guardedValue = map['errordetail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exceptiontype: (() { final guardedValue = map['exceptiontype']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errordetail: pulumi.decodeOptionalInput(
+        map['errordetail'],
+        pulumi.decodeString,
+      ),
+      exceptiontype: pulumi.decodeOptionalInput(
+        map['exceptiontype'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

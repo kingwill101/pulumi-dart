@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_args.dart';
 import 'notification_state.dart';
 import 'notification_type.dart';
@@ -263,11 +264,14 @@ import 'notification_type.dart';
 class Notification extends pulumi.CustomResource {
   /// List of Auto Scaling group Names
   late final pulumi.Output<List<String>> groupNames;
+
   /// List of Notification Types that trigger
   /// notifications. Acceptable values are documented [in the AWS documentation here](https://docs.aws.amazon.com/AutoScaling/latest/APIReference/API_NotificationConfiguration.html)
   late final pulumi.Output<List<NotificationType>> notifications;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Topic ARN for notifications to be sent through
   late final pulumi.Output<String> topicArn;
 
@@ -280,13 +284,25 @@ class Notification extends pulumi.CustomResource {
     NotificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:autoscaling/notification:Notification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    groupNames = registerOutput<List<String>>('groupNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    notifications = registerOutput<List<NotificationType>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NotificationType>(guardedValue, (value) => NotificationType.fromValue(value as String)); });
+         'aws:autoscaling/notification:Notification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    groupNames = registerOutput<List<String>>(
+      'groupNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    notifications = registerOutput<List<NotificationType>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumList(value, NotificationType.fromValue),
+      ),
+    );
     region = registerOutput<String>('region');
     topicArn = registerOutput<String>('topicArn');
   }
@@ -310,13 +326,25 @@ class Notification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:autoscaling/notification:Notification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    groupNames = registerOutput<List<String>>('groupNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    notifications = registerOutput<List<NotificationType>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NotificationType>(guardedValue, (value) => NotificationType.fromValue(value as String)); });
+         'aws:autoscaling/notification:Notification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    groupNames = registerOutput<List<String>>(
+      'groupNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    notifications = registerOutput<List<NotificationType>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumList(value, NotificationType.fromValue),
+      ),
+    );
     region = registerOutput<String>('region');
     topicArn = registerOutput<String>('topicArn');
   }
@@ -330,8 +358,20 @@ class Notification extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    groupNames = registerOutput<List<String>>('groupNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    notifications = registerOutput<List<NotificationType>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NotificationType>(guardedValue, (value) => NotificationType.fromValue(value as String)); });
+    groupNames = registerOutput<List<String>>(
+      'groupNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    notifications = registerOutput<List<NotificationType>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumList(value, NotificationType.fromValue),
+      ),
+    );
     region = registerOutput<String>('region');
     topicArn = registerOutput<String>('topicArn');
   }

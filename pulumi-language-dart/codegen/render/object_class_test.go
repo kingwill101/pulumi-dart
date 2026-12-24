@@ -37,24 +37,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for a widget.
 /// {@endtemplate}
 /// {@macro widget_args}
-class WidgetArgs {
+class const WidgetArgs({
   /// The widget name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [WidgetArgs].
-  /// [name] The widget name.
-  const WidgetArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
     };
   }
 
-  factory WidgetArgs.fromMap(Map<String, dynamic> map) {
-    return WidgetArgs(
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
       name: map['name'] as pulumi.Input<String>,
     );
   }

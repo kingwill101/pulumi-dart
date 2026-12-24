@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Dataset reference type.
-class DatasetReference {
+class const DatasetReference({
   /// Arguments for dataset.
-  final pulumi.Input<dynamic>? parameters;
+  final pulumi.Input<dynamic>? parameters,
+
   /// Reference dataset name.
-  final pulumi.Input<String> referenceName;
+  required final pulumi.Input<String> referenceName,
+
   /// Dataset reference type.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [DatasetReference].
-  /// [parameters] Arguments for dataset.
-  /// [referenceName] Reference dataset name.
-  /// [type] Dataset reference type.
-  const DatasetReference({
-    this.parameters,
-    required this.referenceName,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': ?parameters,
@@ -29,11 +21,17 @@ class DatasetReference {
     };
   }
 
-  factory DatasetReference.fromMap(Map<String, dynamic> map) {
-    return DatasetReference(
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      referenceName: pulumi.Input.fromValue(map['referenceName'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => value,
+      ),
+      referenceName: pulumi.decodeInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

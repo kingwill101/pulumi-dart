@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AAD Vpn authentication type related parameters.
-class AadAuthenticationParametersResponse {
+class const AadAuthenticationParametersResponse({
   /// AAD Vpn authentication parameter AAD audience.
-  final pulumi.Input<String?>? aadAudience;
+  final pulumi.Input<String?>? aadAudience,
+
   /// AAD Vpn authentication parameter AAD issuer.
-  final pulumi.Input<String?>? aadIssuer;
+  final pulumi.Input<String?>? aadIssuer,
+
   /// AAD Vpn authentication parameter AAD tenant.
-  final pulumi.Input<String?>? aadTenant;
-
-  /// Creates a new [AadAuthenticationParametersResponse].
-  /// [aadAudience] AAD Vpn authentication parameter AAD audience.
-  /// [aadIssuer] AAD Vpn authentication parameter AAD issuer.
-  /// [aadTenant] AAD Vpn authentication parameter AAD tenant.
-  const AadAuthenticationParametersResponse({
-    this.aadAudience,
-    this.aadIssuer,
-    this.aadTenant,
-  });
-
+  final pulumi.Input<String?>? aadTenant,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadAudience': ?aadAudience,
@@ -29,11 +21,20 @@ class AadAuthenticationParametersResponse {
     };
   }
 
-  factory AadAuthenticationParametersResponse.fromMap(Map<String, dynamic> map) {
-    return AadAuthenticationParametersResponse(
-      aadAudience: (() { final guardedValue = map['aadAudience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aadIssuer: (() { final guardedValue = map['aadIssuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aadTenant: (() { final guardedValue = map['aadTenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadAudience: pulumi.decodeOptionalInput(
+        map['aadAudience'],
+        pulumi.decodeString,
+      ),
+      aadIssuer: pulumi.decodeOptionalInput(
+        map['aadIssuer'],
+        pulumi.decodeString,
+      ),
+      aadTenant: pulumi.decodeOptionalInput(
+        map['aadTenant'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

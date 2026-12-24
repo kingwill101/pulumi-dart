@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Application related details of a job posting.
-class ApplicationInfo {
+class const ApplicationInfo({
   /// Optional but at least one of uris, emails or instruction must be specified. Use this field to specify email address(es) to which resumes or applications can be sent. The maximum number of allowed characters for each entry is 255.
-  final pulumi.Input<List<String>?>? emails;
+  final pulumi.Input<List<String>?>? emails,
+
   /// Optional but at least one of uris, emails or instruction must be specified. Use this field to provide instructions, such as "Mail your application to ...", that a candidate can follow to apply for the job. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 3,000.
-  final pulumi.Input<String?>? instruction;
+  final pulumi.Input<String?>? instruction,
+
   /// Optional but at least one of uris, emails or instruction must be specified. Use this URI field to direct an applicant to a website, for example to link to an online application form. The maximum number of allowed characters for each entry is 2,000.
-  final pulumi.Input<List<String>?>? uris;
-
-  /// Creates a new [ApplicationInfo].
-  /// [emails] Optional but at least one of uris, emails or instruction must be specified. Use this field to specify email address(es) to which resumes or applications can be sent. The maximum number of allowed characters for each entry is 255.
-  /// [instruction] Optional but at least one of uris, emails or instruction must be specified. Use this field to provide instructions, such as "Mail your application to ...", that a candidate can follow to apply for the job. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 3,000.
-  /// [uris] Optional but at least one of uris, emails or instruction must be specified. Use this URI field to direct an applicant to a website, for example to link to an online application form. The maximum number of allowed characters for each entry is 2,000.
-  const ApplicationInfo({
-    this.emails,
-    this.instruction,
-    this.uris,
-  });
-
+  final pulumi.Input<List<String>?>? uris,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emails': ?emails,
@@ -29,11 +21,20 @@ class ApplicationInfo {
     };
   }
 
-  factory ApplicationInfo.fromMap(Map<String, dynamic> map) {
-    return ApplicationInfo(
-      emails: (() { final guardedValue = map['emails']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      instruction: (() { final guardedValue = map['instruction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uris: (() { final guardedValue = map['uris']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emails: pulumi.decodeOptionalInput(
+        map['emails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      instruction: pulumi.decodeOptionalInput(
+        map['instruction'],
+        pulumi.decodeString,
+      ),
+      uris: pulumi.decodeOptionalInput(
+        map['uris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TeamsAccountSettingsBodyScanning {
+class const TeamsAccountSettingsBodyScanning({
   /// Specify the inspection mode as either `deep` or `shallow`.
   /// Available values: "deep", "shallow".
-  final pulumi.Input<String?>? inspectionMode;
-
-  /// Creates a new [TeamsAccountSettingsBodyScanning].
-  /// [inspectionMode] Specify the inspection mode as either `deep` or `shallow`.
-  const TeamsAccountSettingsBodyScanning({
-    this.inspectionMode,
-  });
-
+  final pulumi.Input<String?>? inspectionMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inspectionMode': ?inspectionMode,
-    };
+    return <String, dynamic>{'inspectionMode': ?inspectionMode};
   }
 
-  factory TeamsAccountSettingsBodyScanning.fromMap(Map<String, dynamic> map) {
-    return TeamsAccountSettingsBodyScanning(
-      inspectionMode: (() { final guardedValue = map['inspectionMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inspectionMode: pulumi.decodeOptionalInput(
+        map['inspectionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

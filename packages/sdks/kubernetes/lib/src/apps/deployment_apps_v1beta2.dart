@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'deployment_spec_apps_v1beta2.dart';
 import 'deployment_status_apps_v1beta2.dart';
@@ -28,49 +29,63 @@ import 'deployment_status_apps_v1beta2.dart';
 /// If the Deployment has not reached a Ready state after 10 minutes, it will
 /// time out and mark the resource update as Failed. You can override the default timeout value
 /// by setting the 'customTimeouts' option on the resource.
-class DeploymentAppsV1beta2 {
+class const DeploymentAppsV1beta2({
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Standard object metadata.
-  final pulumi.Input<ObjectMeta?>? metadata;
+  final pulumi.Input<ObjectMeta?>? metadata,
+
   /// Specification of the desired behavior of the Deployment.
-  final pulumi.Input<DeploymentSpecAppsV1beta2?>? spec;
+  final pulumi.Input<DeploymentSpecAppsV1beta2?>? spec,
+
   /// Most recently observed status of the Deployment.
-  final pulumi.Input<DeploymentStatusAppsV1beta2?>? status;
-
-  /// Creates a new [DeploymentAppsV1beta2].
-  /// [apiVersion] APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-  /// [kind] Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-  /// [metadata] Standard object metadata.
-  /// [spec] Specification of the desired behavior of the Deployment.
-  /// [status] Most recently observed status of the Deployment.
-  const DeploymentAppsV1beta2({
-    this.apiVersion,
-    this.kind,
-    this.metadata,
-    this.spec,
-    this.status,
-  });
-
+  final pulumi.Input<DeploymentStatusAppsV1beta2?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
       'kind': ?kind,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(metadata, (value) => value.toMap()),
-      'spec': ?pulumi.Input.mapOptionalInputValue<DeploymentSpecAppsV1beta2, Map<String, dynamic>>(spec, (value) => value.toMap()),
-      'status': ?pulumi.Input.mapOptionalInputValue<DeploymentStatusAppsV1beta2, Map<String, dynamic>>(status, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<ObjectMeta, Map<String, dynamic>>(
+            metadata,
+            (value) => value.toMap(),
+          ),
+      'spec':
+          ?pulumi.Input.mapOptionalInputValue<
+            DeploymentSpecAppsV1beta2,
+            Map<String, dynamic>
+          >(spec, (value) => value.toMap()),
+      'status':
+          ?pulumi.Input.mapOptionalInputValue<
+            DeploymentStatusAppsV1beta2,
+            Map<String, dynamic>
+          >(status, (value) => value.toMap()),
     };
   }
 
-  factory DeploymentAppsV1beta2.fromMap(Map<String, dynamic> map) {
-    return DeploymentAppsV1beta2(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      spec: (() { final guardedValue = map['spec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DeploymentSpecAppsV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DeploymentStatusAppsV1beta2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        ObjectMeta.fromMap,
+      ),
+      spec: pulumi.decodeOptionalObjectInput(
+        map['spec'],
+        DeploymentSpecAppsV1beta2.fromMap,
+      ),
+      status: pulumi.decodeOptionalObjectInput(
+        map['status'],
+        DeploymentStatusAppsV1beta2.fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'collector_properties_response.dart';
 import 'server_collector_args.dart';
 
@@ -259,15 +260,19 @@ class ServerCollector extends pulumi.CustomResource {
     ServerCollectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:migrate:ServerCollector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:migrate:ServerCollector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String?>('eTag');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<CollectorPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<CollectorPropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorPropertiesResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -282,8 +287,12 @@ class ServerCollector extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String?>('eTag');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<CollectorPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<CollectorPropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorPropertiesResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

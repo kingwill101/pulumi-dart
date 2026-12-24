@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesTpmBackendPassthroughDevice {
+class const DomainDevicesTpmBackendPassthroughDevice({
   /// Specifies the path to the TPM device that is being passed through to the guest.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [DomainDevicesTpmBackendPassthroughDevice].
-  /// [path] Specifies the path to the TPM device that is being passed through to the guest.
-  const DomainDevicesTpmBackendPassthroughDevice({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory DomainDevicesTpmBackendPassthroughDevice.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesTpmBackendPassthroughDevice(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

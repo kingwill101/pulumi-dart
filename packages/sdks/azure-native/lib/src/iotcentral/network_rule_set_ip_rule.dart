@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An object for an IP range that will be allowed access.
-class NetworkRuleSetIpRule {
+class const NetworkRuleSetIpRule({
   /// The readable name of the IP rule.
-  final pulumi.Input<String?>? filterName;
+  final pulumi.Input<String?>? filterName,
+
   /// The CIDR block defining the IP range.
-  final pulumi.Input<String?>? ipMask;
-
-  /// Creates a new [NetworkRuleSetIpRule].
-  /// [filterName] The readable name of the IP rule.
-  /// [ipMask] The CIDR block defining the IP range.
-  const NetworkRuleSetIpRule({
-    this.filterName,
-    this.ipMask,
-  });
-
+  final pulumi.Input<String?>? ipMask,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filterName': ?filterName,
-      'ipMask': ?ipMask,
-    };
+    return <String, dynamic>{'filterName': ?filterName, 'ipMask': ?ipMask};
   }
 
-  factory NetworkRuleSetIpRule.fromMap(Map<String, dynamic> map) {
-    return NetworkRuleSetIpRule(
-      filterName: (() { final guardedValue = map['filterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipMask: (() { final guardedValue = map['ipMask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterName: pulumi.decodeOptionalInput(
+        map['filterName'],
+        pulumi.decodeString,
+      ),
+      ipMask: pulumi.decodeOptionalInput(map['ipMask'], pulumi.decodeString),
     );
   }
 }

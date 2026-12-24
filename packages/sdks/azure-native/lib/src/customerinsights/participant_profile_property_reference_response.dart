@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The participant profile property reference.
-class ParticipantProfilePropertyReferenceResponse {
+class const ParticipantProfilePropertyReferenceResponse({
   /// The source interaction property that maps to the target profile property.
-  final pulumi.Input<String> interactionPropertyName;
+  required final pulumi.Input<String> interactionPropertyName,
+
   /// The target profile property that maps to the source interaction property.
-  final pulumi.Input<String> profilePropertyName;
-
-  /// Creates a new [ParticipantProfilePropertyReferenceResponse].
-  /// [interactionPropertyName] The source interaction property that maps to the target profile property.
-  /// [profilePropertyName] The target profile property that maps to the source interaction property.
-  const ParticipantProfilePropertyReferenceResponse({
-    required this.interactionPropertyName,
-    required this.profilePropertyName,
-  });
-
+  required final pulumi.Input<String> profilePropertyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interactionPropertyName': interactionPropertyName,
@@ -24,10 +17,16 @@ class ParticipantProfilePropertyReferenceResponse {
     };
   }
 
-  factory ParticipantProfilePropertyReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return ParticipantProfilePropertyReferenceResponse(
-      interactionPropertyName: pulumi.Input.fromValue(map['interactionPropertyName'] as String),
-      profilePropertyName: pulumi.Input.fromValue(map['profilePropertyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interactionPropertyName: pulumi.decodeInput(
+        map['interactionPropertyName'],
+        pulumi.decodeString,
+      ),
+      profilePropertyName: pulumi.decodeInput(
+        map['profilePropertyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

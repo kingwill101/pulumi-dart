@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorizationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_v1_get_authorization_policy_args_doc}
-class GetAuthorizationPolicyArgs {
-  final pulumi.Input<String> authorizationPolicyId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAuthorizationPolicyArgs].
-  /// [authorizationPolicyId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAuthorizationPolicyArgs({
-    required this.authorizationPolicyId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAuthorizationPolicyArgs({
+  required final pulumi.Input<String> authorizationPolicyId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationPolicyId': authorizationPolicyId,
@@ -29,11 +19,14 @@ class GetAuthorizationPolicyArgs {
     };
   }
 
-  factory GetAuthorizationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizationPolicyArgs(
-      authorizationPolicyId: pulumi.Input.fromValue(map['authorizationPolicyId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationPolicyId: pulumi.decodeInput(
+        map['authorizationPolicyId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

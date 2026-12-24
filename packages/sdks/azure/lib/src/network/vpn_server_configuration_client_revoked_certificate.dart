@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpnServerConfigurationClientRevokedCertificate {
+class const VpnServerConfigurationClientRevokedCertificate({
   /// A name used to uniquely identify this certificate.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Thumbprint of the Certificate.
-  final pulumi.Input<String> thumbprint;
-
-  /// Creates a new [VpnServerConfigurationClientRevokedCertificate].
-  /// [name] A name used to uniquely identify this certificate.
-  /// [thumbprint] The Thumbprint of the Certificate.
-  const VpnServerConfigurationClientRevokedCertificate({
-    required this.name,
-    required this.thumbprint,
-  });
-
+  required final pulumi.Input<String> thumbprint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'thumbprint': thumbprint,
-    };
+    return <String, dynamic>{'name': name, 'thumbprint': thumbprint};
   }
 
-  factory VpnServerConfigurationClientRevokedCertificate.fromMap(Map<String, dynamic> map) {
-    return VpnServerConfigurationClientRevokedCertificate(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

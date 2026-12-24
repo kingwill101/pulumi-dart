@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'permissions_boundary_attachment_args.dart';
 import 'permissions_boundary_attachment_permissions_boundary.dart';
 import 'permissions_boundary_attachment_state.dart';
@@ -493,10 +494,14 @@ import 'permissions_boundary_attachment_state.dart';
 class PermissionsBoundaryAttachment extends pulumi.CustomResource {
   /// ARN of the SSO Instance under which the operation will be executed.
   late final pulumi.Output<String> instanceArn;
+
   /// ARN of the Permission Set.
   late final pulumi.Output<String> permissionSetArn;
+
   /// The permissions boundary policy. See below.
-  late final pulumi.Output<PermissionsBoundaryAttachmentPermissionsBoundary> permissionsBoundary;
+  late final pulumi.Output<PermissionsBoundaryAttachmentPermissionsBoundary>
+  permissionsBoundary;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -509,14 +514,21 @@ class PermissionsBoundaryAttachment extends pulumi.CustomResource {
     PermissionsBoundaryAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/permissionsBoundaryAttachment:PermissionsBoundaryAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssoadmin/permissionsBoundaryAttachment:PermissionsBoundaryAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     permissionSetArn = registerOutput<String>('permissionSetArn');
-    permissionsBoundary = registerOutput<PermissionsBoundaryAttachmentPermissionsBoundary>('permissionsBoundary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PermissionsBoundaryAttachmentPermissionsBoundary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionsBoundary =
+        registerOutput<PermissionsBoundaryAttachmentPermissionsBoundary>(
+          'permissionsBoundary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PermissionsBoundaryAttachmentPermissionsBoundary.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
   }
 
@@ -539,14 +551,21 @@ class PermissionsBoundaryAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/permissionsBoundaryAttachment:PermissionsBoundaryAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssoadmin/permissionsBoundaryAttachment:PermissionsBoundaryAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     permissionSetArn = registerOutput<String>('permissionSetArn');
-    permissionsBoundary = registerOutput<PermissionsBoundaryAttachmentPermissionsBoundary>('permissionsBoundary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PermissionsBoundaryAttachmentPermissionsBoundary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionsBoundary =
+        registerOutput<PermissionsBoundaryAttachmentPermissionsBoundary>(
+          'permissionsBoundary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PermissionsBoundaryAttachmentPermissionsBoundary.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
   }
 
@@ -561,7 +580,14 @@ class PermissionsBoundaryAttachment extends pulumi.CustomResource {
       ) {
     instanceArn = registerOutput<String>('instanceArn');
     permissionSetArn = registerOutput<String>('permissionSetArn');
-    permissionsBoundary = registerOutput<PermissionsBoundaryAttachmentPermissionsBoundary>('permissionsBoundary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PermissionsBoundaryAttachmentPermissionsBoundary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissionsBoundary =
+        registerOutput<PermissionsBoundaryAttachmentPermissionsBoundary>(
+          'permissionsBoundary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PermissionsBoundaryAttachmentPermissionsBoundary.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
   }
 }

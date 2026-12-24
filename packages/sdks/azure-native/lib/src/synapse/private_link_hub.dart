@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_endpoint_connection_for_private_link_hub_basic_response.dart';
 import 'private_link_hub_args.dart';
 
@@ -174,16 +175,25 @@ import 'private_link_hub_args.dart';
 class PrivateLinkHub extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// List of private endpoint connections
-  late final pulumi.Output<List<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>> privateEndpointConnections;
+  late final pulumi.Output<
+    List<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>
+  >
+  privateEndpointConnections;
+
   /// PrivateLinkHub provisioning state
   late final pulumi.Output<String?> provisioningState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -196,17 +206,35 @@ class PrivateLinkHub extends pulumi.CustomResource {
     PrivateLinkHubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:synapse:PrivateLinkHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:synapse:PrivateLinkHub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>(guardedValue, (value) => PrivateEndpointConnectionForPrivateLinkHubBasicResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<
+          List<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>
+        >(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionForPrivateLinkHubBasicResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String?>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -221,10 +249,28 @@ class PrivateLinkHub extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>(guardedValue, (value) => PrivateEndpointConnectionForPrivateLinkHubBasicResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    privateEndpointConnections =
+        registerOutput<
+          List<PrivateEndpointConnectionForPrivateLinkHubBasicResponse>
+        >(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionForPrivateLinkHubBasicResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String?>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

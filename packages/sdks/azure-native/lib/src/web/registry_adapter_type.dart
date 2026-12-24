@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the registry adapter.
-enum RegistryAdapterType implements pulumi.PulumiEnum<String> {
+enum RegistryAdapterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   binary("Binary"),
   string_("String"),
   expandString("Expand_String"),
@@ -9,16 +10,13 @@ enum RegistryAdapterType implements pulumi.PulumiEnum<String> {
   dWord("DWord"),
   qWord("QWord");
 
-  const RegistryAdapterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegistryAdapterType fromValue(String value) {
-    for (final item in RegistryAdapterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegistryAdapterType value: $value');
-  }
+  static RegistryAdapterType fromValue(String value) => switch (value) {
+    "Binary" => .binary,
+    "String" => .string_,
+    "Expand_String" => .expandString,
+    "Multi_String" => .multiString,
+    "DWord" => .dWord,
+    "QWord" => .qWord,
+    _ => throw ArgumentError('Unknown RegistryAdapterType value: $value'),
+  };
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listJobExecutionEnvSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_list_job_execution_env_secrets_args_doc}
-class ListJobExecutionEnvSecretsArgs {
+class const ListJobExecutionEnvSecretsArgs({
   /// The name of the Job execution.
-  final pulumi.Input<String> jobExecutionName;
+  required final pulumi.Input<String> jobExecutionName,
+
   /// The name of the Job resource.
-  final pulumi.Input<String> jobName;
+  required final pulumi.Input<String> jobName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ListJobExecutionEnvSecretsArgs].
-  /// [jobExecutionName] The name of the Job execution.
-  /// [jobName] The name of the Job resource.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const ListJobExecutionEnvSecretsArgs({
-    required this.jobExecutionName,
-    required this.jobName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobExecutionName': jobExecutionName,
@@ -37,12 +28,18 @@ class ListJobExecutionEnvSecretsArgs {
     };
   }
 
-  factory ListJobExecutionEnvSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListJobExecutionEnvSecretsArgs(
-      jobExecutionName: pulumi.Input.fromValue(map['jobExecutionName'] as String),
-      jobName: pulumi.Input.fromValue(map['jobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobExecutionName: pulumi.decodeInput(
+        map['jobExecutionName'],
+        pulumi.decodeString,
+      ),
+      jobName: pulumi.decodeInput(map['jobName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

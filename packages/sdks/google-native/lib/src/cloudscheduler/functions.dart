@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_job_args.dart';
 import 'get_job_cloudscheduler_v1beta1_args.dart';
 import 'get_job_cloudscheduler_v1beta1_result.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudscheduler/v1:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudscheduler/v1:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// Gets a job.
@@ -47,13 +50,16 @@ Future<GetJobCloudschedulerV1beta1Result> getJobCloudschedulerV1beta1(
   return GetJobCloudschedulerV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetJobCloudschedulerV1beta1Result> getJobCloudschedulerV1beta1Output(
+pulumi.Output<GetJobCloudschedulerV1beta1Result>
+getJobCloudschedulerV1beta1Output(
   GetJobCloudschedulerV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudscheduler/v1beta1:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobCloudschedulerV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudscheduler/v1beta1:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobCloudschedulerV1beta1Result.fromMap);
 }

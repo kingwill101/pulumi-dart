@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPageRule.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_page_rule_get_page_rule_args_doc}
-class GetPageRuleArgs {
+class const GetPageRuleArgs({
   /// Identifier.
-  final pulumi.Input<String> pageruleId;
+  required final pulumi.Input<String> pageruleId,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetPageRuleArgs].
-  /// [pageruleId] Identifier.
-  /// [zoneId] Identifier.
-  const GetPageRuleArgs({
-    required this.pageruleId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pageruleId': pageruleId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'pageruleId': pageruleId, 'zoneId': ?zoneId};
   }
 
-  factory GetPageRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetPageRuleArgs(
-      pageruleId: pulumi.Input.fromValue(map['pageruleId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pageruleId: pulumi.decodeInput(map['pageruleId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

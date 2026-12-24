@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters for using BigQuery as the destination of resource usage export.
-class BigQueryDestinationResponse {
+class const BigQueryDestinationResponse({
   /// The ID of a BigQuery Dataset.
-  final pulumi.Input<String> datasetId;
-
-  /// Creates a new [BigQueryDestinationResponse].
-  /// [datasetId] The ID of a BigQuery Dataset.
-  const BigQueryDestinationResponse({
-    required this.datasetId,
-  });
-
+  required final pulumi.Input<String> datasetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasetId': datasetId,
-    };
+    return <String, dynamic>{'datasetId': datasetId};
   }
 
-  factory BigQueryDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return BigQueryDestinationResponse(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
     );
   }
 }

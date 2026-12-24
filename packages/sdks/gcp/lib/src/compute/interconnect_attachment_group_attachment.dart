@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InterconnectAttachmentGroupAttachment {
+class const InterconnectAttachmentGroupAttachment({
   /// (Optional)
-  final pulumi.Input<String?>? attachment;
+  final pulumi.Input<String?>? attachment,
+
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [InterconnectAttachmentGroupAttachment].
-  /// [attachment] (Optional)
-  /// [name] The identifier for this object. Format specified above.
-  const InterconnectAttachmentGroupAttachment({
-    this.attachment,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attachment': ?attachment,
-      'name': name,
-    };
+    return <String, dynamic>{'attachment': ?attachment, 'name': name};
   }
 
-  factory InterconnectAttachmentGroupAttachment.fromMap(Map<String, dynamic> map) {
-    return InterconnectAttachmentGroupAttachment(
-      attachment: (() { final guardedValue = map['attachment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachment: pulumi.decodeOptionalInput(
+        map['attachment'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

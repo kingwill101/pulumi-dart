@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_args.dart';
 import 'key_state.dart';
 
@@ -2309,36 +2310,52 @@ import 'key_state.dart';
 class Key extends pulumi.CustomResource {
   /// ARN of the key.
   late final pulumi.Output<String> arn;
+
   /// Whether to bypass the key policy lockout safety check. Setting this value to true increases the risk that the KMS key becomes unmanageable. Do not set this value to true indiscriminately. For more information, refer to the scenario in the [Default Key Policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default-allow-root-enable-iam) section in the _AWS KMS Developer Guide_. The default value is `false`.
   late final pulumi.Output<bool?> bypassPolicyLockoutSafetyCheck;
+
   /// ID of the KMS [Custom Key Store](https://docs.aws.amazon.com/kms/latest/developerguide/create-cmk-keystore.html) where the key will be stored instead of KMS (eg CloudHSM).
   late final pulumi.Output<String?> customKeyStoreId;
+
   /// Whether the key contains a symmetric key or an asymmetric key pair and the encryption algorithms or signing algorithms that the key supports. Valid values: `SYMMETRIC_DEFAULT`, `RSA_2048`, `RSA_3072`, `RSA_4096`, `HMAC_224`, `HMAC_256`, `HMAC_384`, `HMAC_512`, `ECC_NIST_P256`, `ECC_NIST_P384`, `ECC_NIST_P521`, `ECC_SECG_P256K1`, `ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`, `SM2` (China Regions only), or `ECC_NIST_EDWARDS25519`. Defaults to `SYMMETRIC_DEFAULT`. For help with choosing a key spec, see the [AWS KMS Developer Guide](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose.html).
   late final pulumi.Output<String?> customerMasterKeySpec;
+
   /// Waiting period, specified in number of days. After the waiting period ends, AWS KMS deletes the KMS key. If you specify a value, it must be between `7` and `30`, inclusive. If you do not specify a value, it defaults to `30`. If the KMS key is a multi-Region primary key with replicas, the waiting period begins when the last of its replica keys is deleted. Otherwise, the waiting period begins immediately.
   late final pulumi.Output<int?> deletionWindowInDays;
+
   /// Description of the key as viewed in AWS console.
   late final pulumi.Output<String> description;
+
   /// Whether [key rotation](http://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html) is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> enableKeyRotation;
+
   /// Whether the key is enabled. Defaults to `true`.
   late final pulumi.Output<bool?> isEnabled;
+
   /// Globally unique identifier for the key.
   late final pulumi.Output<String> keyId;
+
   /// Intended use of the key. Valid values: `ENCRYPT_DECRYPT`, `SIGN_VERIFY`, `GENERATE_VERIFY_MAC`, or `KEY_AGREEMENT`. Defaults to `ENCRYPT_DECRYPT`.
   late final pulumi.Output<String?> keyUsage;
+
   /// Whether the KMS key is a multi-Region (`true`) or regional (`false`) key. Defaults to `false`.
   late final pulumi.Output<bool> multiRegion;
+
   /// Valid policy JSON document. Although this is a key policy, not an IAM policy, an `aws.iam.getPolicyDocument`, in the form that designates a principal, can be used. For more information about building policy documents with Terraform, see the AWS IAM Policy Document Guide.
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Custom period of time between each rotation date. Must be a number between 90 and 2560 (inclusive).
   late final pulumi.Output<int> rotationPeriodInDays;
+
   /// Map of tags to assign to the object. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// External key that serves as key material for the KMS key in an external key store.
   ///
   /// &gt; **NOTE:** Note: All KMS keys must have a key policy. If a key policy is not specified, AWS gives the KMS key a [default key policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default) that gives all principals in the owning account unlimited access to all KMS operations for the key. This default key policy effectively delegates all access control to IAM policies and KMS grants.
@@ -2348,18 +2365,17 @@ class Key extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Key]. {@macro pulumi_kms_key_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Key(
-    String name, {
-    KeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:kms/key:Key',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Key(String name, {KeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:kms/key:Key',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     customKeyStoreId = registerOutput<String?>('customKeyStoreId');
     customerMasterKeySpec = registerOutput<String?>('customerMasterKeySpec');
     deletionWindowInDays = registerOutput<int?>('deletionWindowInDays');
@@ -2372,8 +2388,20 @@ class Key extends pulumi.CustomResource {
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
     rotationPeriodInDays = registerOutput<int>('rotationPeriodInDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     xksKeyId = registerOutput<String?>('xksKeyId');
   }
 
@@ -2396,13 +2424,15 @@ class Key extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/key:Key',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kms/key:Key',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     customKeyStoreId = registerOutput<String?>('customKeyStoreId');
     customerMasterKeySpec = registerOutput<String?>('customerMasterKeySpec');
     deletionWindowInDays = registerOutput<int?>('deletionWindowInDays');
@@ -2415,8 +2445,20 @@ class Key extends pulumi.CustomResource {
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
     rotationPeriodInDays = registerOutput<int>('rotationPeriodInDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     xksKeyId = registerOutput<String?>('xksKeyId');
   }
 
@@ -2430,7 +2472,9 @@ class Key extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     customKeyStoreId = registerOutput<String?>('customKeyStoreId');
     customerMasterKeySpec = registerOutput<String?>('customerMasterKeySpec');
     deletionWindowInDays = registerOutput<int?>('deletionWindowInDays');
@@ -2443,8 +2487,20 @@ class Key extends pulumi.CustomResource {
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
     rotationPeriodInDays = registerOutput<int>('rotationPeriodInDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     xksKeyId = registerOutput<String?>('xksKeyId');
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCache.
 /// {@endtemplate}
 /// {@macro pulumi_storagecache_get_cache_args_doc}
-class GetCacheArgs {
+class const GetCacheArgs({
   /// Name of cache. Length of name must not be greater than 80 and chars must be from the [-0-9a-zA-Z_] char class.
-  final pulumi.Input<String> cacheName;
+  required final pulumi.Input<String> cacheName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCacheArgs].
-  /// [cacheName] Name of cache. Length of name must not be greater than 80 and chars must be from the [-0-9a-zA-Z_] char class.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCacheArgs({
-    required this.cacheName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheName': cacheName,
@@ -27,10 +20,13 @@ class GetCacheArgs {
     };
   }
 
-  factory GetCacheArgs.fromMap(Map<String, dynamic> map) {
-    return GetCacheArgs(
-      cacheName: pulumi.Input.fromValue(map['cacheName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheName: pulumi.decodeInput(map['cacheName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

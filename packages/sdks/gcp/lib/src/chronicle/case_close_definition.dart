@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'case_close_definition_args.dart';
 import 'case_close_definition_state.dart';
 
@@ -161,9 +162,11 @@ import 'case_close_definition_state.dart';
 class CaseCloseDefinition extends pulumi.CustomResource {
   /// The ID of the case close definition.
   late final pulumi.Output<String> caseCloseDefinitionId;
+
   /// Specify why the case was closed.
   /// Possible values are: `MALICIOUS`, `NOT_MALICIOUS`, `MAINTENANCE`, `INCONCLUSIVE`.
   late final pulumi.Output<String> closeReason;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -171,17 +174,22 @@ class CaseCloseDefinition extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The unique identifier for the Chronicle instance, which is the same as the customer ID.
   late final pulumi.Output<String> instance;
+
   /// The location of the resource. This is the geographical region where the Chronicle instance resides, such as "us" or "europe-west2".
   late final pulumi.Output<String> location;
+
   /// Identifier. The unique name(ID) of the CaseCloseDefinition.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/caseCloseDefinitions/{case_close_definition}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Provides detailed description about the specific root cause option.
   late final pulumi.Output<String> rootCause;
 
@@ -194,11 +202,11 @@ class CaseCloseDefinition extends pulumi.CustomResource {
     CaseCloseDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/caseCloseDefinition:CaseCloseDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/caseCloseDefinition:CaseCloseDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     caseCloseDefinitionId = registerOutput<String>('caseCloseDefinitionId');
     closeReason = registerOutput<String>('closeReason');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -228,11 +236,11 @@ class CaseCloseDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/caseCloseDefinition:CaseCloseDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/caseCloseDefinition:CaseCloseDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     caseCloseDefinitionId = registerOutput<String>('caseCloseDefinitionId');
     closeReason = registerOutput<String>('closeReason');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -257,7 +265,7 @@ class CaseCloseDefinition extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rootCause = registerOutput<String>('rootCause');
   }

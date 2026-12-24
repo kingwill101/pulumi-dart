@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'catalog_args.dart';
 import 'catalog_catalog_properties.dart';
 import 'catalog_create_database_default_permission.dart';
@@ -822,37 +823,56 @@ import 'catalog_timeouts.dart';
 class Catalog extends pulumi.CustomResource {
   /// Whether third-party engines can access data in Amazon S3 locations that are registered with Lake Formation. Valid values are `True` and `False`.
   late final pulumi.Output<String> allowFullTableExternalDataAccess;
+
   /// ARN of the Glue Catalog.
   late final pulumi.Output<String> arn;
+
   /// ID of the parent catalog.
   late final pulumi.Output<String> catalogId;
+
   /// Configuration block of properties for the catalog. See `catalogProperties` Block below.
   late final pulumi.Output<CatalogCatalogProperties?> catalogProperties;
+
   /// List of default permissions on databases for principals. See `createDatabaseDefaultPermissions` Block below.
-  late final pulumi.Output<List<CatalogCreateDatabaseDefaultPermission>?> createDatabaseDefaultPermissions;
+  late final pulumi.Output<List<CatalogCreateDatabaseDefaultPermission>?>
+  createDatabaseDefaultPermissions;
+
   /// List of default permissions on tables for principals. See `createTableDefaultPermissions` Block below.
-  late final pulumi.Output<List<CatalogCreateTableDefaultPermission>?> createTableDefaultPermissions;
+  late final pulumi.Output<List<CatalogCreateTableDefaultPermission>?>
+  createTableDefaultPermissions;
+
   /// Time at which the catalog was created.
   late final pulumi.Output<String> createTime;
+
   /// Description of the catalog.
   late final pulumi.Output<String?> description;
+
   /// Configuration block for a federated catalog. See `federatedCatalog` Block below.
   late final pulumi.Output<CatalogFederatedCatalog?> federatedCatalog;
+
   /// Name of the catalog.
   late final pulumi.Output<String> name;
+
   /// Whether to overwrite existing Lake Formation permissions on child resources with the default permissions. Valid values are `Accept` and `Deny`.
-  late final pulumi.Output<String?> overwriteChildResourcePermissionsWithDefault;
+  late final pulumi.Output<String?>
+  overwriteChildResourcePermissionsWithDefault;
+
   /// Map of key-value pairs that define parameters and properties of the catalog.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block for a target Redshift catalog. See `targetRedshiftCatalog` Block below.
   late final pulumi.Output<CatalogTargetRedshiftCatalog?> targetRedshiftCatalog;
   late final pulumi.Output<CatalogTimeouts?> timeouts;
+
   /// Time at which the catalog was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -865,28 +885,88 @@ class Catalog extends pulumi.CustomResource {
     CatalogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/catalog:Catalog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    allowFullTableExternalDataAccess = registerOutput<String>('allowFullTableExternalDataAccess');
+         'aws:glue/catalog:Catalog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    allowFullTableExternalDataAccess = registerOutput<String>(
+      'allowFullTableExternalDataAccess',
+    );
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
-    catalogProperties = registerOutput<CatalogCatalogProperties?>('catalogProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogCatalogProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createDatabaseDefaultPermissions = registerOutput<List<CatalogCreateDatabaseDefaultPermission>?>('createDatabaseDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogCreateDatabaseDefaultPermission>(guardedValue, (value) => CatalogCreateDatabaseDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    createTableDefaultPermissions = registerOutput<List<CatalogCreateTableDefaultPermission>?>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogCreateTableDefaultPermission>(guardedValue, (value) => CatalogCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    catalogProperties = registerOutput<CatalogCatalogProperties?>(
+      'catalogProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogCatalogProperties.fromMap),
+    );
+    createDatabaseDefaultPermissions =
+        registerOutput<List<CatalogCreateDatabaseDefaultPermission>?>(
+          'createDatabaseDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogCreateDatabaseDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    createTableDefaultPermissions =
+        registerOutput<List<CatalogCreateTableDefaultPermission>?>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String?>('description');
-    federatedCatalog = registerOutput<CatalogFederatedCatalog?>('federatedCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogFederatedCatalog.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedCatalog = registerOutput<CatalogFederatedCatalog?>(
+      'federatedCatalog',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogFederatedCatalog.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    overwriteChildResourcePermissionsWithDefault = registerOutput<String?>('overwriteChildResourcePermissionsWithDefault');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    overwriteChildResourcePermissionsWithDefault = registerOutput<String?>(
+      'overwriteChildResourcePermissionsWithDefault',
+    );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetRedshiftCatalog = registerOutput<CatalogTargetRedshiftCatalog?>('targetRedshiftCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTargetRedshiftCatalog.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<CatalogTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetRedshiftCatalog = registerOutput<CatalogTargetRedshiftCatalog?>(
+      'targetRedshiftCatalog',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTargetRedshiftCatalog.fromMap,
+      ),
+    );
+    timeouts = registerOutput<CatalogTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTimeouts.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -909,28 +989,88 @@ class Catalog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/catalog:Catalog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowFullTableExternalDataAccess = registerOutput<String>('allowFullTableExternalDataAccess');
+         'aws:glue/catalog:Catalog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowFullTableExternalDataAccess = registerOutput<String>(
+      'allowFullTableExternalDataAccess',
+    );
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
-    catalogProperties = registerOutput<CatalogCatalogProperties?>('catalogProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogCatalogProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createDatabaseDefaultPermissions = registerOutput<List<CatalogCreateDatabaseDefaultPermission>?>('createDatabaseDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogCreateDatabaseDefaultPermission>(guardedValue, (value) => CatalogCreateDatabaseDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    createTableDefaultPermissions = registerOutput<List<CatalogCreateTableDefaultPermission>?>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogCreateTableDefaultPermission>(guardedValue, (value) => CatalogCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    catalogProperties = registerOutput<CatalogCatalogProperties?>(
+      'catalogProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogCatalogProperties.fromMap),
+    );
+    createDatabaseDefaultPermissions =
+        registerOutput<List<CatalogCreateDatabaseDefaultPermission>?>(
+          'createDatabaseDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogCreateDatabaseDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    createTableDefaultPermissions =
+        registerOutput<List<CatalogCreateTableDefaultPermission>?>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String?>('description');
-    federatedCatalog = registerOutput<CatalogFederatedCatalog?>('federatedCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogFederatedCatalog.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedCatalog = registerOutput<CatalogFederatedCatalog?>(
+      'federatedCatalog',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogFederatedCatalog.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    overwriteChildResourcePermissionsWithDefault = registerOutput<String?>('overwriteChildResourcePermissionsWithDefault');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    overwriteChildResourcePermissionsWithDefault = registerOutput<String?>(
+      'overwriteChildResourcePermissionsWithDefault',
+    );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetRedshiftCatalog = registerOutput<CatalogTargetRedshiftCatalog?>('targetRedshiftCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTargetRedshiftCatalog.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<CatalogTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetRedshiftCatalog = registerOutput<CatalogTargetRedshiftCatalog?>(
+      'targetRedshiftCatalog',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTargetRedshiftCatalog.fromMap,
+      ),
+    );
+    timeouts = registerOutput<CatalogTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTimeouts.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -943,23 +1083,83 @@ class Catalog extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowFullTableExternalDataAccess = registerOutput<String>('allowFullTableExternalDataAccess');
+    allowFullTableExternalDataAccess = registerOutput<String>(
+      'allowFullTableExternalDataAccess',
+    );
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
-    catalogProperties = registerOutput<CatalogCatalogProperties?>('catalogProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogCatalogProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createDatabaseDefaultPermissions = registerOutput<List<CatalogCreateDatabaseDefaultPermission>?>('createDatabaseDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogCreateDatabaseDefaultPermission>(guardedValue, (value) => CatalogCreateDatabaseDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
-    createTableDefaultPermissions = registerOutput<List<CatalogCreateTableDefaultPermission>?>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogCreateTableDefaultPermission>(guardedValue, (value) => CatalogCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    catalogProperties = registerOutput<CatalogCatalogProperties?>(
+      'catalogProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogCatalogProperties.fromMap),
+    );
+    createDatabaseDefaultPermissions =
+        registerOutput<List<CatalogCreateDatabaseDefaultPermission>?>(
+          'createDatabaseDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogCreateDatabaseDefaultPermission.fromMap,
+            ),
+          ),
+        );
+    createTableDefaultPermissions =
+        registerOutput<List<CatalogCreateTableDefaultPermission>?>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String?>('description');
-    federatedCatalog = registerOutput<CatalogFederatedCatalog?>('federatedCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogFederatedCatalog.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    overwriteChildResourcePermissionsWithDefault = registerOutput<String?>('overwriteChildResourcePermissionsWithDefault');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    federatedCatalog = registerOutput<CatalogFederatedCatalog?>(
+      'federatedCatalog',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogFederatedCatalog.fromMap),
+    );
+    name = registerOutput<String>('name');
+    overwriteChildResourcePermissionsWithDefault = registerOutput<String?>(
+      'overwriteChildResourcePermissionsWithDefault',
+    );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetRedshiftCatalog = registerOutput<CatalogTargetRedshiftCatalog?>('targetRedshiftCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTargetRedshiftCatalog.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<CatalogTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetRedshiftCatalog = registerOutput<CatalogTargetRedshiftCatalog?>(
+      'targetRedshiftCatalog',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogTargetRedshiftCatalog.fromMap,
+      ),
+    );
+    timeouts = registerOutput<CatalogTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CatalogTimeouts.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LoadTestProfileMapping.
 /// {@endtemplate}
 /// {@macro pulumi_loadtestservice_load_test_profile_mapping_args_doc}
-class LoadTestProfileMappingArgs {
+class const LoadTestProfileMappingArgs({
   /// Mapped Azure Load Test resource Id.
-  final pulumi.Input<String?>? azureLoadTestingResourceId;
+  final pulumi.Input<String?>? azureLoadTestingResourceId,
+
   /// Load Test Profile Mapping name
-  final pulumi.Input<String?>? loadTestProfileMappingName;
+  final pulumi.Input<String?>? loadTestProfileMappingName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// Mapped source resource Id.
-  final pulumi.Input<String?>? sourceResourceId;
+  final pulumi.Input<String?>? sourceResourceId,
+
   /// Mapped Azure Load Test resource test-profile-id.
-  final pulumi.Input<String?>? testProfileId;
-
-  /// Creates a new [LoadTestProfileMappingArgs].
-  /// [azureLoadTestingResourceId] Mapped Azure Load Test resource Id.
-  /// [loadTestProfileMappingName] Load Test Profile Mapping name
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [sourceResourceId] Mapped source resource Id.
-  /// [testProfileId] Mapped Azure Load Test resource test-profile-id.
-  const LoadTestProfileMappingArgs({
-    this.azureLoadTestingResourceId,
-    this.loadTestProfileMappingName,
-    required this.resourceUri,
-    this.sourceResourceId,
-    this.testProfileId,
-  });
-
+  final pulumi.Input<String?>? testProfileId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureLoadTestingResourceId': ?azureLoadTestingResourceId,
@@ -42,13 +32,25 @@ class LoadTestProfileMappingArgs {
     };
   }
 
-  factory LoadTestProfileMappingArgs.fromMap(Map<String, dynamic> map) {
-    return LoadTestProfileMappingArgs(
-      azureLoadTestingResourceId: (() { final guardedValue = map['azureLoadTestingResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadTestProfileMappingName: (() { final guardedValue = map['loadTestProfileMappingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testProfileId: (() { final guardedValue = map['testProfileId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureLoadTestingResourceId: pulumi.decodeOptionalInput(
+        map['azureLoadTestingResourceId'],
+        pulumi.decodeString,
+      ),
+      loadTestProfileMappingName: pulumi.decodeOptionalInput(
+        map['loadTestProfileMappingName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
+      testProfileId: pulumi.decodeOptionalInput(
+        map['testProfileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

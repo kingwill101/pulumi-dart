@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workforce_pool_provider_key_args.dart';
 import 'workforce_pool_provider_key_key_data.dart';
 import 'workforce_pool_provider_key_state.dart';
@@ -329,26 +330,35 @@ class WorkforcePoolProviderKey extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The time after which the key will be permanently deleted and cannot be recovered.
   /// Note that the key may get purged before this time if the total limit of keys per provider is exceeded.
   late final pulumi.Output<String> expireTime;
+
   /// Immutable. Public half of the asymmetric key.
   /// Structure is documented below.
   late final pulumi.Output<WorkforcePoolProviderKeyKeyData> keyData;
+
   /// The ID to use for the key, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters [a-z0-9-].
   late final pulumi.Output<String> keyId;
+
   /// The location for the resource.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the key.
   /// Format: `locations/{location}/workforcePools/{workforcePoolId}/providers/{providerId}/keys/{keyId}`
   late final pulumi.Output<String> name;
+
   /// The ID of the provider.
   late final pulumi.Output<String> providerId;
+
   /// The state of the key.
   late final pulumi.Output<String> state;
+
   /// The purpose of the key.
   /// Possible values are: `ENCRYPTION`.
   late final pulumi.Output<String> use;
+
   /// The ID of the workforce pool.
   late final pulumi.Output<String> workforcePoolId;
 
@@ -361,14 +371,20 @@ class WorkforcePoolProviderKey extends pulumi.CustomResource {
     WorkforcePoolProviderKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/workforcePoolProviderKey:WorkforcePoolProviderKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:iam/workforcePoolProviderKey:WorkforcePoolProviderKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expireTime = registerOutput<String>('expireTime');
-    keyData = registerOutput<WorkforcePoolProviderKeyKeyData>('keyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkforcePoolProviderKeyKeyData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyData = registerOutput<WorkforcePoolProviderKeyKeyData>(
+      'keyData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkforcePoolProviderKeyKeyData.fromMap,
+      ),
+    );
     keyId = registerOutput<String>('keyId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -397,14 +413,20 @@ class WorkforcePoolProviderKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/workforcePoolProviderKey:WorkforcePoolProviderKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:iam/workforcePoolProviderKey:WorkforcePoolProviderKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expireTime = registerOutput<String>('expireTime');
-    keyData = registerOutput<WorkforcePoolProviderKeyKeyData>('keyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkforcePoolProviderKeyKeyData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyData = registerOutput<WorkforcePoolProviderKeyKeyData>(
+      'keyData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkforcePoolProviderKeyKeyData.fromMap,
+      ),
+    );
     keyId = registerOutput<String>('keyId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -425,10 +447,16 @@ class WorkforcePoolProviderKey extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expireTime = registerOutput<String>('expireTime');
-    keyData = registerOutput<WorkforcePoolProviderKeyKeyData>('keyData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkforcePoolProviderKeyKeyData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyData = registerOutput<WorkforcePoolProviderKeyKeyData>(
+      'keyData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkforcePoolProviderKeyKeyData.fromMap,
+      ),
+    );
     keyId = registerOutput<String>('keyId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     providerId = registerOutput<String>('providerId');
     state = registerOutput<String>('state');
     use = registerOutput<String>('use');

@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ComplexResource.
 /// {@endtemplate}
 /// {@macro pulumi_index_complex_resource_args_doc}
-class ComplexResourceArgs {
-  final pulumi.Input<double> value;
-
-  /// Creates a new [ComplexResourceArgs].
-  /// [value] Required.
-  const ComplexResourceArgs({
-    required this.value,
-  });
-
+class const ComplexResourceArgs({
+  required final pulumi.Input<double> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory ComplexResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ComplexResourceArgs(
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

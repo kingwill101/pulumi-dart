@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ResourceClassParametersReference contains enough information to let you locate the parameters for a ResourceClass.
-class ResourceClassParametersReferenceResourceK8sIoV1alpha2 {
+class const ResourceClassParametersReferenceResourceK8sIoV1alpha2({
   /// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
-  final pulumi.Input<String?>? apiGroup;
+  final pulumi.Input<String?>? apiGroup,
+
   /// Kind is the type of resource being referenced. This is the same value as in the parameter object's metadata.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Name is the name of resource being referenced.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Namespace that contains the referenced resource. Must be empty for cluster-scoped resources and non-empty for namespaced resources.
-  final pulumi.Input<String?>? namespace;
-
-  /// Creates a new [ResourceClassParametersReferenceResourceK8sIoV1alpha2].
-  /// [apiGroup] APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
-  /// [kind] Kind is the type of resource being referenced. This is the same value as in the parameter object's metadata.
-  /// [name] Name is the name of resource being referenced.
-  /// [namespace] Namespace that contains the referenced resource. Must be empty for cluster-scoped resources and non-empty for namespaced resources.
-  const ResourceClassParametersReferenceResourceK8sIoV1alpha2({
-    this.apiGroup,
-    required this.kind,
-    required this.name,
-    this.namespace,
-  });
-
+  final pulumi.Input<String?>? namespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiGroup': ?apiGroup,
@@ -34,12 +25,18 @@ class ResourceClassParametersReferenceResourceK8sIoV1alpha2 {
     };
   }
 
-  factory ResourceClassParametersReferenceResourceK8sIoV1alpha2.fromMap(Map<String, dynamic> map) {
-    return ResourceClassParametersReferenceResourceK8sIoV1alpha2(
-      apiGroup: (() { final guardedValue = map['apiGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiGroup: pulumi.decodeOptionalInput(
+        map['apiGroup'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

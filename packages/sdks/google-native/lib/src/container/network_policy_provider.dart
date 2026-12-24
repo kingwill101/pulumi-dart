@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The selected network policy provider.
-enum NetworkPolicyProvider implements pulumi.PulumiEnum<String> {
+enum NetworkPolicyProvider(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   providerUnspecified("PROVIDER_UNSPECIFIED"),
   calico("CALICO");
 
-  const NetworkPolicyProvider(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkPolicyProvider fromValue(String value) {
-    for (final item in NetworkPolicyProvider.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkPolicyProvider value: $value');
-  }
+  static NetworkPolicyProvider fromValue(String value) => switch (value) {
+    "PROVIDER_UNSPECIFIED" => .providerUnspecified,
+    "CALICO" => .calico,
+    _ => throw ArgumentError('Unknown NetworkPolicyProvider value: $value'),
+  };
 }

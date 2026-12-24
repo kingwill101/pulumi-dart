@@ -1,33 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scheduled_query_target_configuration_timestream_configuration_multi_measure_mappings_multi_measure_attribute_mapping.dart';
 
-class ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappings {
+class const ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappings({
   /// Attribute mappings to be used for mapping query results to ingest data for multi-measure attributes. See above.
-  final pulumi.Input<List<ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping>> multiMeasureAttributeMappings;
+  required final pulumi.Input<
+    List<
+      ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping
+    >
+  >
+  multiMeasureAttributeMappings,
+
   /// Name of the target multi-measure name in the derived table. This input is required when `measureNameColumn` is not provided. If `measureNameColumn` is provided, then the value from that column will be used as the multi-measure name.
-  final pulumi.Input<String?>? targetMultiMeasureName;
-
-  /// Creates a new [ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappings].
-  /// [multiMeasureAttributeMappings] Attribute mappings to be used for mapping query results to ingest data for multi-measure attributes. See above.
-  /// [targetMultiMeasureName] Name of the target multi-measure name in the derived table. This input is required when `measureNameColumn` is not provided. If `measureNameColumn` is provided, then the value from that column will be used as the multi-measure name.
-  const ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappings({
-    required this.multiMeasureAttributeMappings,
-    this.targetMultiMeasureName,
-  });
-
+  final pulumi.Input<String?>? targetMultiMeasureName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'multiMeasureAttributeMappings': pulumi.Input.mapInputValue<List<ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping>, List<Map<String, dynamic>>>(multiMeasureAttributeMappings, (value) => pulumi.Input.encodeList<ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'multiMeasureAttributeMappings':
+          pulumi.Input.mapInputValue<
+            List<
+              ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping
+            >,
+            List<Map<String, dynamic>>
+          >(
+            multiMeasureAttributeMappings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'targetMultiMeasureName': ?targetMultiMeasureName,
     };
   }
 
-  factory ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappings.fromMap(Map<String, dynamic> map) {
-    return ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappings(
-      multiMeasureAttributeMappings: pulumi.Input.fromValue(pulumi.Input.decodeList<ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping>(map['multiMeasureAttributeMappings']!, (value) => ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping.fromMap((value as Map).cast<String, dynamic>()))),
-      targetMultiMeasureName: (() { final guardedValue = map['targetMultiMeasureName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      multiMeasureAttributeMappings: pulumi.decodeInput(
+        map['multiMeasureAttributeMappings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryTargetConfigurationTimestreamConfigurationMultiMeasureMappingsMultiMeasureAttributeMapping
+              .fromMap,
+        ),
+      ),
+      targetMultiMeasureName: pulumi.decodeOptionalInput(
+        map['targetMultiMeasureName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_gateway_spec_logging_access_log.dart';
 
-class VirtualGatewaySpecLogging {
+class const VirtualGatewaySpecLogging({
   /// Access log configuration for a virtual gateway. See `accessLog` Block for details.
-  final pulumi.Input<VirtualGatewaySpecLoggingAccessLog?>? accessLog;
-
-  /// Creates a new [VirtualGatewaySpecLogging].
-  /// [accessLog] Access log configuration for a virtual gateway. See `accessLog` Block for details.
-  const VirtualGatewaySpecLogging({
-    this.accessLog,
-  });
-
+  final pulumi.Input<VirtualGatewaySpecLoggingAccessLog?>? accessLog,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessLog': ?pulumi.Input.mapOptionalInputValue<VirtualGatewaySpecLoggingAccessLog, Map<String, dynamic>>(accessLog, (value) => value.toMap()),
+      'accessLog':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualGatewaySpecLoggingAccessLog,
+            Map<String, dynamic>
+          >(accessLog, (value) => value.toMap()),
     };
   }
 
-  factory VirtualGatewaySpecLogging.fromMap(Map<String, dynamic> map) {
-    return VirtualGatewaySpecLogging(
-      accessLog: (() { final guardedValue = map['accessLog']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualGatewaySpecLoggingAccessLog.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessLog: pulumi.decodeOptionalObjectInput(
+        map['accessLog'],
+        VirtualGatewaySpecLoggingAccessLog.fromMap,
+      ),
     );
   }
 }

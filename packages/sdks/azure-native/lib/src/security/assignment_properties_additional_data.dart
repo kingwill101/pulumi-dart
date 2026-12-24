@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional data about the assignment
-class AssignmentPropertiesAdditionalData {
+class const AssignmentPropertiesAdditionalData({
   /// Exemption category of this assignment
-  final pulumi.Input<String?>? exemptionCategory;
-
-  /// Creates a new [AssignmentPropertiesAdditionalData].
-  /// [exemptionCategory] Exemption category of this assignment
-  const AssignmentPropertiesAdditionalData({
-    this.exemptionCategory,
-  });
-
+  final pulumi.Input<String?>? exemptionCategory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exemptionCategory': ?exemptionCategory,
-    };
+    return <String, dynamic>{'exemptionCategory': ?exemptionCategory};
   }
 
-  factory AssignmentPropertiesAdditionalData.fromMap(Map<String, dynamic> map) {
-    return AssignmentPropertiesAdditionalData(
-      exemptionCategory: (() { final guardedValue = map['exemptionCategory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exemptionCategory: pulumi.decodeOptionalInput(
+        map['exemptionCategory'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,74 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_antimalware.dart';
 import 'configuration_azure_security_baseline.dart';
 import 'configuration_backup.dart';
 
 /// Input properties used for looking up and filtering Configuration resources.
-class ConfigurationState {
+class const ConfigurationState({
   /// A `antimalware` block as defined below.
-  final pulumi.Input<ConfigurationAntimalware?>? antimalware;
+  final pulumi.Input<ConfigurationAntimalware?>? antimalware,
+
   /// Whether the automation account is enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? automationAccountEnabled;
+  final pulumi.Input<bool?>? automationAccountEnabled,
+
   /// A `azureSecurityBaseline` block as defined below.
-  final pulumi.Input<ConfigurationAzureSecurityBaseline?>? azureSecurityBaseline;
+  final pulumi.Input<ConfigurationAzureSecurityBaseline?>?
+  azureSecurityBaseline,
+
   /// A `backup` block as defined below.
-  final pulumi.Input<ConfigurationBackup?>? backup;
+  final pulumi.Input<ConfigurationBackup?>? backup,
+
   /// Whether the boot diagnostics are enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? bootDiagnosticsEnabled;
+  final pulumi.Input<bool?>? bootDiagnosticsEnabled,
+
   /// Whether the defender for cloud is enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? defenderForCloudEnabled;
+  final pulumi.Input<bool?>? defenderForCloudEnabled,
+
   /// Whether the guest configuration is enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? guestConfigurationEnabled;
+  final pulumi.Input<bool?>? guestConfigurationEnabled,
+
   /// The Azure Region where the Automanage Configuration should exist. Changing this forces a new Automanage Configuration to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Whether log analytics are enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? logAnalyticsEnabled;
+  final pulumi.Input<bool?>? logAnalyticsEnabled,
+
   /// The name which should be used for this Automanage Configuration. Changing this forces a new Automanage Configuration to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the Resource Group where the Automanage Configuration should exist. Changing this forces a new Automanage Configuration to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// Whether the status change alert is enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? statusChangeAlertEnabled;
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ConfigurationState].
-  /// [antimalware] A `antimalware` block as defined below.
-  /// [automationAccountEnabled] Whether the automation account is enabled. Defaults to `false`.
-  /// [azureSecurityBaseline] A `azureSecurityBaseline` block as defined below.
-  /// [backup] A `backup` block as defined below.
-  /// [bootDiagnosticsEnabled] Whether the boot diagnostics are enabled. Defaults to `false`.
-  /// [defenderForCloudEnabled] Whether the defender for cloud is enabled. Defaults to `false`.
-  /// [guestConfigurationEnabled] Whether the guest configuration is enabled. Defaults to `false`.
-  /// [location] The Azure Region where the Automanage Configuration should exist. Changing this forces a new Automanage Configuration to be created.
-  /// [logAnalyticsEnabled] Whether log analytics are enabled. Defaults to `false`.
-  /// [name] The name which should be used for this Automanage Configuration. Changing this forces a new Automanage Configuration to be created.
-  /// [resourceGroupName] The name of the Resource Group where the Automanage Configuration should exist. Changing this forces a new Automanage Configuration to be created.
-  /// [statusChangeAlertEnabled] Whether the status change alert is enabled. Defaults to `false`.
-  /// [tags] Optional.
-  const ConfigurationState({
-    this.antimalware,
-    this.automationAccountEnabled,
-    this.azureSecurityBaseline,
-    this.backup,
-    this.bootDiagnosticsEnabled,
-    this.defenderForCloudEnabled,
-    this.guestConfigurationEnabled,
-    this.location,
-    this.logAnalyticsEnabled,
-    this.name,
-    this.resourceGroupName,
-    this.statusChangeAlertEnabled,
-    this.tags,
-  });
-
+  final pulumi.Input<bool?>? statusChangeAlertEnabled,
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'antimalware': ?pulumi.Input.mapOptionalInputValue<ConfigurationAntimalware, Map<String, dynamic>>(antimalware, (value) => value.toMap()),
+      'antimalware':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationAntimalware,
+            Map<String, dynamic>
+          >(antimalware, (value) => value.toMap()),
       'automationAccountEnabled': ?automationAccountEnabled,
-      'azureSecurityBaseline': ?pulumi.Input.mapOptionalInputValue<ConfigurationAzureSecurityBaseline, Map<String, dynamic>>(azureSecurityBaseline, (value) => value.toMap()),
-      'backup': ?pulumi.Input.mapOptionalInputValue<ConfigurationBackup, Map<String, dynamic>>(backup, (value) => value.toMap()),
+      'azureSecurityBaseline':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationAzureSecurityBaseline,
+            Map<String, dynamic>
+          >(azureSecurityBaseline, (value) => value.toMap()),
+      'backup':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationBackup,
+            Map<String, dynamic>
+          >(backup, (value) => value.toMap()),
       'bootDiagnosticsEnabled': ?bootDiagnosticsEnabled,
       'defenderForCloudEnabled': ?defenderForCloudEnabled,
       'guestConfigurationEnabled': ?guestConfigurationEnabled,
@@ -81,21 +76,57 @@ class ConfigurationState {
     };
   }
 
-  factory ConfigurationState.fromMap(Map<String, dynamic> map) {
-    return ConfigurationState(
-      antimalware: (() { final guardedValue = map['antimalware']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationAntimalware.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      automationAccountEnabled: (() { final guardedValue = map['automationAccountEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      azureSecurityBaseline: (() { final guardedValue = map['azureSecurityBaseline']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationAzureSecurityBaseline.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      backup: (() { final guardedValue = map['backup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationBackup.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      bootDiagnosticsEnabled: (() { final guardedValue = map['bootDiagnosticsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      defenderForCloudEnabled: (() { final guardedValue = map['defenderForCloudEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      guestConfigurationEnabled: (() { final guardedValue = map['guestConfigurationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logAnalyticsEnabled: (() { final guardedValue = map['logAnalyticsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusChangeAlertEnabled: (() { final guardedValue = map['statusChangeAlertEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      antimalware: pulumi.decodeOptionalObjectInput(
+        map['antimalware'],
+        ConfigurationAntimalware.fromMap,
+      ),
+      automationAccountEnabled: pulumi.decodeOptionalInput(
+        map['automationAccountEnabled'],
+        pulumi.decodeBool,
+      ),
+      azureSecurityBaseline: pulumi.decodeOptionalObjectInput(
+        map['azureSecurityBaseline'],
+        ConfigurationAzureSecurityBaseline.fromMap,
+      ),
+      backup: pulumi.decodeOptionalObjectInput(
+        map['backup'],
+        ConfigurationBackup.fromMap,
+      ),
+      bootDiagnosticsEnabled: pulumi.decodeOptionalInput(
+        map['bootDiagnosticsEnabled'],
+        pulumi.decodeBool,
+      ),
+      defenderForCloudEnabled: pulumi.decodeOptionalInput(
+        map['defenderForCloudEnabled'],
+        pulumi.decodeBool,
+      ),
+      guestConfigurationEnabled: pulumi.decodeOptionalInput(
+        map['guestConfigurationEnabled'],
+        pulumi.decodeBool,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      logAnalyticsEnabled: pulumi.decodeOptionalInput(
+        map['logAnalyticsEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      statusChangeAlertEnabled: pulumi.decodeOptionalInput(
+        map['statusChangeAlertEnabled'],
+        pulumi.decodeBool,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

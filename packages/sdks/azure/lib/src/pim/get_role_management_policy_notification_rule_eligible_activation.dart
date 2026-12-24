@@ -1,41 +1,109 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_role_management_policy_notification_rule_eligible_activation_admin_notification.dart';
 import 'get_role_management_policy_notification_rule_eligible_activation_approver_notification.dart';
 import 'get_role_management_policy_notification_rule_eligible_activation_assignee_notification.dart';
 
-class GetRoleManagementPolicyNotificationRuleEligibleActivation {
+class const GetRoleManagementPolicyNotificationRuleEligibleActivation({
   /// A `notificationSettings` block as defined above.
-  final pulumi.Input<List<GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification>> adminNotifications;
-  /// A `notificationSettings` block as defined above.
-  final pulumi.Input<List<GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification>> approverNotifications;
-  /// A `notificationSettings` block as defined above.
-  final pulumi.Input<List<GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification>> assigneeNotifications;
+  required final pulumi.Input<
+    List<
+      GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification
+    >
+  >
+  adminNotifications,
 
-  /// Creates a new [GetRoleManagementPolicyNotificationRuleEligibleActivation].
-  /// [adminNotifications] A `notificationSettings` block as defined above.
-  /// [approverNotifications] A `notificationSettings` block as defined above.
-  /// [assigneeNotifications] A `notificationSettings` block as defined above.
-  const GetRoleManagementPolicyNotificationRuleEligibleActivation({
-    required this.adminNotifications,
-    required this.approverNotifications,
-    required this.assigneeNotifications,
-  });
+  /// A `notificationSettings` block as defined above.
+  required final pulumi.Input<
+    List<
+      GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification
+    >
+  >
+  approverNotifications,
 
+  /// A `notificationSettings` block as defined above.
+  required final pulumi.Input<
+    List<
+      GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification
+    >
+  >
+  assigneeNotifications,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'adminNotifications': pulumi.Input.mapInputValue<List<GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification>, List<Map<String, dynamic>>>(adminNotifications, (value) => pulumi.Input.encodeList<GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'approverNotifications': pulumi.Input.mapInputValue<List<GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification>, List<Map<String, dynamic>>>(approverNotifications, (value) => pulumi.Input.encodeList<GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'assigneeNotifications': pulumi.Input.mapInputValue<List<GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification>, List<Map<String, dynamic>>>(assigneeNotifications, (value) => pulumi.Input.encodeList<GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'adminNotifications':
+          pulumi.Input.mapInputValue<
+            List<
+              GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification
+            >,
+            List<Map<String, dynamic>>
+          >(
+            adminNotifications,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'approverNotifications':
+          pulumi.Input.mapInputValue<
+            List<
+              GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification
+            >,
+            List<Map<String, dynamic>>
+          >(
+            approverNotifications,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'assigneeNotifications':
+          pulumi.Input.mapInputValue<
+            List<
+              GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification
+            >,
+            List<Map<String, dynamic>>
+          >(
+            assigneeNotifications,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetRoleManagementPolicyNotificationRuleEligibleActivation.fromMap(Map<String, dynamic> map) {
-    return GetRoleManagementPolicyNotificationRuleEligibleActivation(
-      adminNotifications: pulumi.Input.fromValue(pulumi.Input.decodeList<GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification>(map['adminNotifications']!, (value) => GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification.fromMap((value as Map).cast<String, dynamic>()))),
-      approverNotifications: pulumi.Input.fromValue(pulumi.Input.decodeList<GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification>(map['approverNotifications']!, (value) => GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification.fromMap((value as Map).cast<String, dynamic>()))),
-      assigneeNotifications: pulumi.Input.fromValue(pulumi.Input.decodeList<GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification>(map['assigneeNotifications']!, (value) => GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminNotifications: pulumi.decodeInput(
+        map['adminNotifications'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetRoleManagementPolicyNotificationRuleEligibleActivationAdminNotification
+              .fromMap,
+        ),
+      ),
+      approverNotifications: pulumi.decodeInput(
+        map['approverNotifications'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetRoleManagementPolicyNotificationRuleEligibleActivationApproverNotification
+              .fromMap,
+        ),
+      ),
+      assigneeNotifications: pulumi.decodeInput(
+        map['assigneeNotifications'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetRoleManagementPolicyNotificationRuleEligibleActivationAssigneeNotification
+              .fromMap,
+        ),
+      ),
     );
   }
 }

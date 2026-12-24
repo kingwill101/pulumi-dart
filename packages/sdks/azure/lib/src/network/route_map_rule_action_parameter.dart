@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouteMapRuleActionParameter {
+class const RouteMapRuleActionParameter({
   /// A list of AS paths.
-  final pulumi.Input<List<String>?>? asPaths;
+  final pulumi.Input<List<String>?>? asPaths,
+
   /// A list of BGP communities.
-  final pulumi.Input<List<String>?>? communities;
+  final pulumi.Input<List<String>?>? communities,
+
   /// A list of route prefixes.
-  final pulumi.Input<List<String>?>? routePrefixes;
-
-  /// Creates a new [RouteMapRuleActionParameter].
-  /// [asPaths] A list of AS paths.
-  /// [communities] A list of BGP communities.
-  /// [routePrefixes] A list of route prefixes.
-  const RouteMapRuleActionParameter({
-    this.asPaths,
-    this.communities,
-    this.routePrefixes,
-  });
-
+  final pulumi.Input<List<String>?>? routePrefixes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asPaths': ?asPaths,
@@ -28,11 +20,20 @@ class RouteMapRuleActionParameter {
     };
   }
 
-  factory RouteMapRuleActionParameter.fromMap(Map<String, dynamic> map) {
-    return RouteMapRuleActionParameter(
-      asPaths: (() { final guardedValue = map['asPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      communities: (() { final guardedValue = map['communities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      routePrefixes: (() { final guardedValue = map['routePrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asPaths: pulumi.decodeOptionalInput(
+        map['asPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      communities: pulumi.decodeOptionalInput(
+        map['communities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      routePrefixes: pulumi.decodeOptionalInput(
+        map['routePrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

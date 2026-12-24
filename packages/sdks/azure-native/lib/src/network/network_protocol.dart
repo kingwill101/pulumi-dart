@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network protocol this resource applies to.
-enum NetworkProtocol implements pulumi.PulumiEnum<String> {
+enum NetworkProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAny("Any"),
   valueTCP("TCP"),
   valueUDP("UDP"),
   valueICMP("ICMP");
 
-  const NetworkProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkProtocol fromValue(String value) {
-    for (final item in NetworkProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkProtocol value: $value');
-  }
+  static NetworkProtocol fromValue(String value) => switch (value) {
+    "Any" => .valueAny,
+    "TCP" => .valueTCP,
+    "UDP" => .valueUDP,
+    "ICMP" => .valueICMP,
+    _ => throw ArgumentError('Unknown NetworkProtocol value: $value'),
+  };
 }

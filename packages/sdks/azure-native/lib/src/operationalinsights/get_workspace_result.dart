@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_response.dart';
 import 'private_link_scoped_resource_response.dart';
 import 'system_data_response.dart';
@@ -9,106 +10,80 @@ import 'workspace_features_response.dart';
 import 'workspace_sku_response.dart';
 
 /// Result data returned by getWorkspace.
-class GetWorkspaceResult {
+class const GetWorkspaceResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Workspace creation date.
-  final String? createdDate;
+  final String? createdDate,
+
   /// This is a read-only property. Represents the ID associated with the workspace.
-  final String? customerId;
+  final String? customerId,
+
   /// The resource ID of the default Data Collection Rule to use for this workspace. Expected format is - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/dataCollectionRules/{dcrName}.
-  final String? defaultDataCollectionRuleResourceId;
+  final String? defaultDataCollectionRuleResourceId,
+
   /// The etag of the workspace.
-  final String? etag;
+  final String? etag,
+
   /// Workspace features.
-  final WorkspaceFeaturesResponse? features;
+  final WorkspaceFeaturesResponse? features,
+
   /// Indicates whether customer managed storage is mandatory for query management.
-  final bool? forceCmkForQuery;
+  final bool? forceCmkForQuery,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The identity of the resource.
-  final IdentityResponse? identity;
+  final IdentityResponse? identity,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// Workspace modification date.
-  final String? modifiedDate;
+  final String? modifiedDate,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// List of linked private link scope resources.
-  final List<PrivateLinkScopedResourceResponse>? privateLinkScopedResources;
+  final List<PrivateLinkScopedResourceResponse>? privateLinkScopedResources,
+
   /// The provisioning state of the workspace.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The network access type for accessing Log Analytics ingestion.
-  final String? publicNetworkAccessForIngestion;
+  final String? publicNetworkAccessForIngestion,
+
   /// The network access type for accessing Log Analytics query.
-  final String? publicNetworkAccessForQuery;
+  final String? publicNetworkAccessForQuery,
+
   /// The workspace data retention in days. Allowed values are per pricing plan. See pricing tiers documentation for details.
-  final int? retentionInDays;
+  final int? retentionInDays,
+
   /// The SKU of the workspace.
-  final WorkspaceSkuResponse? sku;
+  final WorkspaceSkuResponse? sku,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// The daily volume cap for ingestion.
-  final WorkspaceCappingResponse? workspaceCapping;
-
-  /// Creates a new [GetWorkspaceResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [createdDate] Workspace creation date.
-  /// [customerId] This is a read-only property. Represents the ID associated with the workspace.
-  /// [defaultDataCollectionRuleResourceId] The resource ID of the default Data Collection Rule to use for this workspace. Expected format is - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/dataCollectionRules/{dcrName}.
-  /// [etag] The etag of the workspace.
-  /// [features] Workspace features.
-  /// [forceCmkForQuery] Indicates whether customer managed storage is mandatory for query management.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [identity] The identity of the resource.
-  /// [location] The geo-location where the resource lives
-  /// [modifiedDate] Workspace modification date.
-  /// [name] The name of the resource
-  /// [privateLinkScopedResources] List of linked private link scope resources.
-  /// [provisioningState] The provisioning state of the workspace.
-  /// [publicNetworkAccessForIngestion] The network access type for accessing Log Analytics ingestion.
-  /// [publicNetworkAccessForQuery] The network access type for accessing Log Analytics query.
-  /// [retentionInDays] The workspace data retention in days. Allowed values are per pricing plan. See pricing tiers documentation for details.
-  /// [sku] The SKU of the workspace.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [workspaceCapping] The daily volume cap for ingestion.
-  const GetWorkspaceResult({
-    this.azureApiVersion,
-    this.createdDate,
-    this.customerId,
-    this.defaultDataCollectionRuleResourceId,
-    this.etag,
-    this.features,
-    this.forceCmkForQuery,
-    this.id,
-    this.identity,
-    this.location,
-    this.modifiedDate,
-    this.name,
-    this.privateLinkScopedResources,
-    this.provisioningState,
-    this.publicNetworkAccessForIngestion,
-    this.publicNetworkAccessForQuery,
-    this.retentionInDays,
-    this.sku,
-    this.systemData,
-    this.tags,
-    this.type,
-    this.workspaceCapping,
-  });
-
+  final WorkspaceCappingResponse? workspaceCapping,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'createdDate': ?createdDate,
       'customerId': ?customerId,
-      'defaultDataCollectionRuleResourceId': ?defaultDataCollectionRuleResourceId,
+      'defaultDataCollectionRuleResourceId':
+          ?defaultDataCollectionRuleResourceId,
       'etag': ?etag,
       'features': ?features?.toMap(),
       'forceCmkForQuery': ?forceCmkForQuery,
@@ -117,7 +92,14 @@ class GetWorkspaceResult {
       'location': ?location,
       'modifiedDate': ?modifiedDate,
       'name': ?name,
-      'privateLinkScopedResources': ?(() { final guardedValue = privateLinkScopedResources; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateLinkScopedResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateLinkScopedResources': ?switch (privateLinkScopedResources) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateLinkScopedResourceResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'publicNetworkAccessForIngestion': ?publicNetworkAccessForIngestion,
       'publicNetworkAccessForQuery': ?publicNetworkAccessForQuery,
@@ -130,30 +112,81 @@ class GetWorkspaceResult {
     };
   }
 
-  factory GetWorkspaceResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customerId: (() { final guardedValue = map['customerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultDataCollectionRuleResourceId: (() { final guardedValue = map['defaultDataCollectionRuleResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      features: (() { final guardedValue = map['features']; if (guardedValue == null) return null; return WorkspaceFeaturesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      forceCmkForQuery: (() { final guardedValue = map['forceCmkForQuery']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedDate: (() { final guardedValue = map['modifiedDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateLinkScopedResources: (() { final guardedValue = map['privateLinkScopedResources']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateLinkScopedResourceResponse>(guardedValue, (value) => PrivateLinkScopedResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccessForIngestion: (() { final guardedValue = map['publicNetworkAccessForIngestion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccessForQuery: (() { final guardedValue = map['publicNetworkAccessForQuery']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      retentionInDays: (() { final guardedValue = map['retentionInDays']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return WorkspaceSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workspaceCapping: (() { final guardedValue = map['workspaceCapping']; if (guardedValue == null) return null; return WorkspaceCappingResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      createdDate: pulumi.decodeOptional(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      customerId: pulumi.decodeOptional(map['customerId'], pulumi.decodeString),
+      defaultDataCollectionRuleResourceId: pulumi.decodeOptional(
+        map['defaultDataCollectionRuleResourceId'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      features: pulumi.decodeNullableObject(
+        map['features'],
+        WorkspaceFeaturesResponse.fromMap,
+      ),
+      forceCmkForQuery: pulumi.decodeOptional(
+        map['forceCmkForQuery'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      modifiedDate: pulumi.decodeOptional(
+        map['modifiedDate'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      privateLinkScopedResources: pulumi.decodeOptional(
+        map['privateLinkScopedResources'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateLinkScopedResourceResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccessForIngestion: pulumi.decodeOptional(
+        map['publicNetworkAccessForIngestion'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccessForQuery: pulumi.decodeOptional(
+        map['publicNetworkAccessForQuery'],
+        pulumi.decodeString,
+      ),
+      retentionInDays: pulumi.decodeOptional(
+        map['retentionInDays'],
+        pulumi.decodeInt,
+      ),
+      sku: pulumi.decodeNullableObject(
+        map['sku'],
+        WorkspaceSkuResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      workspaceCapping: pulumi.decodeNullableObject(
+        map['workspaceCapping'],
+        WorkspaceCappingResponse.fromMap,
+      ),
     );
   }
 }

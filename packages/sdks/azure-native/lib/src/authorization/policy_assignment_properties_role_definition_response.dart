@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of role definition
-class PolicyAssignmentPropertiesRoleDefinitionResponse {
+class const PolicyAssignmentPropertiesRoleDefinitionResponse({
   /// Display name of the role definition
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Id of the role definition
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Type of the role definition
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [PolicyAssignmentPropertiesRoleDefinitionResponse].
-  /// [displayName] Display name of the role definition
-  /// [id] Id of the role definition
-  /// [type] Type of the role definition
-  const PolicyAssignmentPropertiesRoleDefinitionResponse({
-    this.displayName,
-    this.id,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,11 +21,14 @@ class PolicyAssignmentPropertiesRoleDefinitionResponse {
     };
   }
 
-  factory PolicyAssignmentPropertiesRoleDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return PolicyAssignmentPropertiesRoleDefinitionResponse(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

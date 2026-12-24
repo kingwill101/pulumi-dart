@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DnsResolverDomainList.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_dns_resolver_domain_list_args_doc}
-class DnsResolverDomainListArgs {
+class const DnsResolverDomainListArgs({
   /// The name of the DNS resolver domain list.
-  final pulumi.Input<String?>? dnsResolverDomainListName;
+  final pulumi.Input<String?>? dnsResolverDomainListName,
+
   /// The domains in the domain list.
-  final pulumi.Input<List<String>> domains;
+  required final pulumi.Input<List<String>> domains,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [DnsResolverDomainListArgs].
-  /// [dnsResolverDomainListName] The name of the DNS resolver domain list.
-  /// [domains] The domains in the domain list.
-  /// [location] The geo-location where the resource lives
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const DnsResolverDomainListArgs({
-    this.dnsResolverDomainListName,
-    required this.domains,
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsResolverDomainListName': ?dnsResolverDomainListName,
@@ -42,13 +32,28 @@ class DnsResolverDomainListArgs {
     };
   }
 
-  factory DnsResolverDomainListArgs.fromMap(Map<String, dynamic> map) {
-    return DnsResolverDomainListArgs(
-      dnsResolverDomainListName: (() { final guardedValue = map['dnsResolverDomainListName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domains: pulumi.Input.fromValue((map['domains'] as List).cast<String>()),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsResolverDomainListName: pulumi.decodeOptionalInput(
+        map['dnsResolverDomainListName'],
+        pulumi.decodeString,
+      ),
+      domains: pulumi.decodeInput(
+        map['domains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

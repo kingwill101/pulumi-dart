@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkForwardDriver {
+class const NetworkForwardDriver({
   /// Specifies the model of the forwarding driver.
-  final pulumi.Input<String?>? model;
+  final pulumi.Input<String?>? model,
+
   /// Sets the name of the forwarding driver.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [NetworkForwardDriver].
-  /// [model] Specifies the model of the forwarding driver.
-  /// [name] Sets the name of the forwarding driver.
-  const NetworkForwardDriver({
-    this.model,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'model': ?model,
-      'name': ?name,
-    };
+    return <String, dynamic>{'model': ?model, 'name': ?name};
   }
 
-  factory NetworkForwardDriver.fromMap(Map<String, dynamic> map) {
-    return NetworkForwardDriver(
-      model: (() { final guardedValue = map['model']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      model: pulumi.decodeOptionalInput(map['model'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

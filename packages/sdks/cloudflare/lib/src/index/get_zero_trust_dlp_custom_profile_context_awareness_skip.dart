@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDlpCustomProfileContextAwarenessSkip {
+class const GetZeroTrustDlpCustomProfileContextAwarenessSkip({
   /// If the content type is a file, skip context analysis and return all matches.
-  final pulumi.Input<bool> files;
-
-  /// Creates a new [GetZeroTrustDlpCustomProfileContextAwarenessSkip].
-  /// [files] If the content type is a file, skip context analysis and return all matches.
-  const GetZeroTrustDlpCustomProfileContextAwarenessSkip({
-    required this.files,
-  });
-
+  required final pulumi.Input<bool> files,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'files': files,
-    };
+    return <String, dynamic>{'files': files};
   }
 
-  factory GetZeroTrustDlpCustomProfileContextAwarenessSkip.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpCustomProfileContextAwarenessSkip(
-      files: pulumi.Input.fromValue(map['files'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(files: pulumi.decodeInput(map['files'], pulumi.decodeBool));
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// See https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_EnableMetricsCollection.html
-enum Metric implements pulumi.PulumiEnum<String> {
+enum Metric(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueGroupMinSize("GroupMinSize"),
   valueGroupMaxSize("GroupMaxSize"),
   valueGroupDesiredCapacity("GroupDesiredCapacity"),
@@ -23,21 +24,42 @@ enum Metric implements pulumi.PulumiEnum<String> {
   valueWarmPoolPendingCapacity("WarmPoolPendingCapacity"),
   valueWarmPoolPendingRetainedCapacity("WarmPoolPendingRetainedCapacity"),
   valueWarmPoolTerminatingCapacity("WarmPoolTerminatingCapacity"),
-  valueWarmPoolTerminatingRetainedCapacity("WarmPoolTerminatingRetainedCapacity"),
+  valueWarmPoolTerminatingRetainedCapacity(
+    "WarmPoolTerminatingRetainedCapacity",
+  ),
   valueWarmPoolTotalCapacity("WarmPoolTotalCapacity"),
   valueGroupAndWarmPoolDesiredCapacity("GroupAndWarmPoolDesiredCapacity"),
   valueGroupAndWarmPoolTotalCapacity("GroupAndWarmPoolTotalCapacity");
 
-  const Metric(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Metric fromValue(String value) {
-    for (final item in Metric.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Metric value: $value');
-  }
+  static Metric fromValue(String value) => switch (value) {
+    "GroupMinSize" => .valueGroupMinSize,
+    "GroupMaxSize" => .valueGroupMaxSize,
+    "GroupDesiredCapacity" => .valueGroupDesiredCapacity,
+    "GroupInServiceInstances" => .valueGroupInServiceInstances,
+    "GroupInServiceCapacity" => .valueGroupInServiceCapacity,
+    "GroupPendingInstances" => .valueGroupPendingInstances,
+    "GroupPendingCapacity" => .valueGroupPendingCapacity,
+    "GroupStandbyInstances" => .valueGroupStandbyInstances,
+    "GroupStandbyCapacity" => .valueGroupStandbyCapacity,
+    "GroupTerminatingInstances" => .valueGroupTerminatingInstances,
+    "GroupTerminatingCapacity" => .valueGroupTerminatingCapacity,
+    "GroupTerminatingRetainedInstances" =>
+      .valueGroupTerminatingRetainedInstances,
+    "GroupTerminatingRetainedCapacity" =>
+      .valueGroupTerminatingRetainedCapacity,
+    "GroupTotalInstances" => .valueGroupTotalInstances,
+    "GroupTotalCapacity" => .valueGroupTotalCapacity,
+    "WarmPoolMinSize" => .valueWarmPoolMinSize,
+    "WarmPoolDesiredCapacity" => .valueWarmPoolDesiredCapacity,
+    "WarmPoolWarmedCapacity" => .valueWarmPoolWarmedCapacity,
+    "WarmPoolPendingCapacity" => .valueWarmPoolPendingCapacity,
+    "WarmPoolPendingRetainedCapacity" => .valueWarmPoolPendingRetainedCapacity,
+    "WarmPoolTerminatingCapacity" => .valueWarmPoolTerminatingCapacity,
+    "WarmPoolTerminatingRetainedCapacity" =>
+      .valueWarmPoolTerminatingRetainedCapacity,
+    "WarmPoolTotalCapacity" => .valueWarmPoolTotalCapacity,
+    "GroupAndWarmPoolDesiredCapacity" => .valueGroupAndWarmPoolDesiredCapacity,
+    "GroupAndWarmPoolTotalCapacity" => .valueGroupAndWarmPoolTotalCapacity,
+    _ => throw ArgumentError('Unknown Metric value: $value'),
+  };
 }

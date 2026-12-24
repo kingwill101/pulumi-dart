@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorSourceNetworkConfig {
+class const DomainDevicesDiskMirrorSourceNetworkConfig({
   /// Specifies a file for loading additional network configuration in the backing store source.
-  final pulumi.Input<String> file;
-
-  /// Creates a new [DomainDevicesDiskMirrorSourceNetworkConfig].
-  /// [file] Specifies a file for loading additional network configuration in the backing store source.
-  const DomainDevicesDiskMirrorSourceNetworkConfig({
-    required this.file,
-  });
-
+  required final pulumi.Input<String> file,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'file': file,
-    };
+    return <String, dynamic>{'file': file};
   }
 
-  factory DomainDevicesDiskMirrorSourceNetworkConfig.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorSourceNetworkConfig(
-      file: pulumi.Input.fromValue(map['file'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(file: pulumi.decodeInput(map['file'], pulumi.decodeString));
   }
 }

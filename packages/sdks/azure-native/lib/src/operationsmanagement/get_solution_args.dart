@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolution.
 /// {@endtemplate}
 /// {@macro pulumi_operationsmanagement_get_solution_args_doc}
-class GetSolutionArgs {
+class const GetSolutionArgs({
   /// The name of the resource group to get. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// User Solution Name.
-  final pulumi.Input<String> solutionName;
-
-  /// Creates a new [GetSolutionArgs].
-  /// [resourceGroupName] The name of the resource group to get. The name is case insensitive.
-  /// [solutionName] User Solution Name.
-  const GetSolutionArgs({
-    required this.resourceGroupName,
-    required this.solutionName,
-  });
-
+  required final pulumi.Input<String> solutionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSolutionArgs {
     };
   }
 
-  factory GetSolutionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionName: pulumi.Input.fromValue(map['solutionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionName: pulumi.decodeInput(
+        map['solutionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

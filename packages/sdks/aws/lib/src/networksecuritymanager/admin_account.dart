@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'admin_account_admin_scope.dart';
 import 'admin_account_args.dart';
 import 'admin_account_state.dart';
@@ -346,14 +347,18 @@ import 'admin_account_timeouts.dart';
 class AdminAccount extends pulumi.CustomResource {
   /// AWS account ID to set as a Network Security Manager administrator account.
   late final pulumi.Output<String> accountId;
+
   /// Scope of what the administrator account can manage. If omitted, AWS applies its default scope. See `adminScope` Block below.
   late final pulumi.Output<AdminAccountAdminScope?> adminScope;
+
   /// Priority of the administrator account, between `1` and `10`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the administrator account. Valid values: `ONBOARDED`, `OFFBOARDED`.
   late final pulumi.Output<String> status;
   late final pulumi.Output<AdminAccountTimeouts?> timeouts;
@@ -367,17 +372,25 @@ class AdminAccount extends pulumi.CustomResource {
     AdminAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networksecuritymanager/adminAccount:AdminAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networksecuritymanager/adminAccount:AdminAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    adminScope = registerOutput<AdminAccountAdminScope?>('adminScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdminAccountAdminScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    adminScope = registerOutput<AdminAccountAdminScope?>(
+      'adminScope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdminAccountAdminScope.fromMap),
+    );
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<AdminAccountTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdminAccountTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AdminAccountTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdminAccountTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AdminAccount] resource's state with the given [name] and [id].
@@ -399,17 +412,25 @@ class AdminAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networksecuritymanager/adminAccount:AdminAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networksecuritymanager/adminAccount:AdminAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    adminScope = registerOutput<AdminAccountAdminScope?>('adminScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdminAccountAdminScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    adminScope = registerOutput<AdminAccountAdminScope?>(
+      'adminScope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdminAccountAdminScope.fromMap),
+    );
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<AdminAccountTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdminAccountTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AdminAccountTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdminAccountTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AdminAccount] resource.
@@ -422,10 +443,18 @@ class AdminAccount extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    adminScope = registerOutput<AdminAccountAdminScope?>('adminScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdminAccountAdminScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    adminScope = registerOutput<AdminAccountAdminScope?>(
+      'adminScope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdminAccountAdminScope.fromMap),
+    );
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<AdminAccountTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AdminAccountTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AdminAccountTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AdminAccountTimeouts.fromMap),
+    );
   }
 }

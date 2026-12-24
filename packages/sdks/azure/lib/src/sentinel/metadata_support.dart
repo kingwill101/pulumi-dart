@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetadataSupport {
+class const MetadataSupport({
   /// The email address of the support contact.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// The link for support help.
-  final pulumi.Input<String?>? link;
+  final pulumi.Input<String?>? link,
+
   /// The name of the support contact.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The type of support for content item. Possible values are `Microsoft`, `Partner` and `Community`.
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [MetadataSupport].
-  /// [email] The email address of the support contact.
-  /// [link] The link for support help.
-  /// [name] The name of the support contact.
-  /// [tier] The type of support for content item. Possible values are `Microsoft`, `Partner` and `Community`.
-  const MetadataSupport({
-    this.email,
-    this.link,
-    this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'email': ?email,
@@ -33,12 +24,12 @@ class MetadataSupport {
     };
   }
 
-  factory MetadataSupport.fromMap(Map<String, dynamic> map) {
-    return MetadataSupport(
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      link: (() { final guardedValue = map['link']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      link: pulumi.decodeOptionalInput(map['link'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

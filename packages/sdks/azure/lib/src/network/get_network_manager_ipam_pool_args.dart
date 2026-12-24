@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkManagerIpamPool.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_manager_ipam_pool_get_network_manager_ipam_pool_args_doc}
-class GetNetworkManagerIpamPoolArgs {
+class const GetNetworkManagerIpamPoolArgs({
   /// The name of this Network Manager IPAM Pool.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the parent Network Manager.
-  final pulumi.Input<String> networkManagerId;
-
-  /// Creates a new [GetNetworkManagerIpamPoolArgs].
-  /// [name] The name of this Network Manager IPAM Pool.
-  /// [networkManagerId] The ID of the parent Network Manager.
-  const GetNetworkManagerIpamPoolArgs({
-    required this.name,
-    required this.networkManagerId,
-  });
-
+  required final pulumi.Input<String> networkManagerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetNetworkManagerIpamPoolArgs {
     };
   }
 
-  factory GetNetworkManagerIpamPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerIpamPoolArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      networkManagerId: pulumi.Input.fromValue(map['networkManagerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      networkManagerId: pulumi.decodeInput(
+        map['networkManagerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

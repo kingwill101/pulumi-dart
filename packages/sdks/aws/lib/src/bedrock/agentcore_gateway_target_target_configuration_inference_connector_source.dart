@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationInferenceConnectorSource {
+class const AgentcoreGatewayTargetTargetConfigurationInferenceConnectorSource({
   /// Identifier for the connector integration (for example, `bedrock-knowledge-bases`).
-  final pulumi.Input<String> connectorId;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationInferenceConnectorSource].
-  /// [connectorId] Identifier for the connector integration (for example, `bedrock-knowledge-bases`).
-  const AgentcoreGatewayTargetTargetConfigurationInferenceConnectorSource({
-    required this.connectorId,
-  });
-
+  required final pulumi.Input<String> connectorId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectorId': connectorId,
-    };
+    return <String, dynamic>{'connectorId': connectorId};
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationInferenceConnectorSource.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationInferenceConnectorSource(
-      connectorId: pulumi.Input.fromValue(map['connectorId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorId: pulumi.decodeInput(map['connectorId'], pulumi.decodeString),
     );
   }
 }

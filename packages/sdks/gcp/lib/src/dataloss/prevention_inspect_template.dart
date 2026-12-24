@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prevention_inspect_template_args.dart';
 import 'prevention_inspect_template_inspect_config.dart';
 import 'prevention_inspect_template_state.dart';
@@ -2445,6 +2446,7 @@ class PreventionInspectTemplate extends pulumi.CustomResource {
   /// Enables the use of [limited-availability built-in infoTypes](https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference#limited-availability-infotypes)
   /// in inspect_config. These infoTypes are supported only in specific regions and can cause scanning errors if used elsewhere.
   late final pulumi.Output<bool?> allowLimitedAvailabilityInfoTypes;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2452,21 +2454,28 @@ class PreventionInspectTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the inspect template.
   late final pulumi.Output<String?> description;
+
   /// User set display name of the inspect template.
   late final pulumi.Output<String?> displayName;
+
   /// The core content of the template.
   /// Structure is documented below.
-  late final pulumi.Output<PreventionInspectTemplateInspectConfig?> inspectConfig;
+  late final pulumi.Output<PreventionInspectTemplateInspectConfig?>
+  inspectConfig;
+
   /// The resource name of the inspect template. Set by the server.
   late final pulumi.Output<String> name;
+
   /// The parent of the inspect template in any of the following formats:
   /// * `projects/{{project}}`
   /// * `projects/{{project}}/locations/{{location}}`
   /// * `organizations/{{organization_id}}`
   /// * `organizations/{{organization_id}}/locations/{{location}}`
   late final pulumi.Output<String> parent;
+
   /// The template id can contain uppercase and lowercase letters, numbers, and hyphens;
   /// that is, it must match the regular expression: [a-zA-Z\d-_]+. The maximum length is
   /// 100 characters. Can be empty to allow the system to generate one.
@@ -2481,16 +2490,24 @@ class PreventionInspectTemplate extends pulumi.CustomResource {
     PreventionInspectTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionInspectTemplate:PreventionInspectTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allowLimitedAvailabilityInfoTypes = registerOutput<bool?>('allowLimitedAvailabilityInfoTypes');
+         'gcp:dataloss/preventionInspectTemplate:PreventionInspectTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    allowLimitedAvailabilityInfoTypes = registerOutput<bool?>(
+      'allowLimitedAvailabilityInfoTypes',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    inspectConfig = registerOutput<PreventionInspectTemplateInspectConfig?>('inspectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionInspectTemplateInspectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inspectConfig = registerOutput<PreventionInspectTemplateInspectConfig?>(
+      'inspectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionInspectTemplateInspectConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     templateId = registerOutput<String>('templateId');
@@ -2515,16 +2532,24 @@ class PreventionInspectTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionInspectTemplate:PreventionInspectTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowLimitedAvailabilityInfoTypes = registerOutput<bool?>('allowLimitedAvailabilityInfoTypes');
+         'gcp:dataloss/preventionInspectTemplate:PreventionInspectTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowLimitedAvailabilityInfoTypes = registerOutput<bool?>(
+      'allowLimitedAvailabilityInfoTypes',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    inspectConfig = registerOutput<PreventionInspectTemplateInspectConfig?>('inspectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionInspectTemplateInspectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inspectConfig = registerOutput<PreventionInspectTemplateInspectConfig?>(
+      'inspectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionInspectTemplateInspectConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     templateId = registerOutput<String>('templateId');
@@ -2539,12 +2564,20 @@ class PreventionInspectTemplate extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowLimitedAvailabilityInfoTypes = registerOutput<bool?>('allowLimitedAvailabilityInfoTypes');
+    allowLimitedAvailabilityInfoTypes = registerOutput<bool?>(
+      'allowLimitedAvailabilityInfoTypes',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    inspectConfig = registerOutput<PreventionInspectTemplateInspectConfig?>('inspectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionInspectTemplateInspectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    inspectConfig = registerOutput<PreventionInspectTemplateInspectConfig?>(
+      'inspectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionInspectTemplateInspectConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     templateId = registerOutput<String>('templateId');
   }

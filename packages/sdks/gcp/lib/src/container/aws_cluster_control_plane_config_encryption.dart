@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AwsClusterControlPlaneConfigEncryption {
+class const AwsClusterControlPlaneConfigEncryption({
   /// The ARN of the AWS KMS key used to encrypt cluster configuration.
-  final pulumi.Input<String> kmsKeyArn;
-
-  /// Creates a new [AwsClusterControlPlaneConfigEncryption].
-  /// [kmsKeyArn] The ARN of the AWS KMS key used to encrypt cluster configuration.
-  const AwsClusterControlPlaneConfigEncryption({
-    required this.kmsKeyArn,
-  });
-
+  required final pulumi.Input<String> kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyArn': kmsKeyArn,
-    };
+    return <String, dynamic>{'kmsKeyArn': kmsKeyArn};
   }
 
-  factory AwsClusterControlPlaneConfigEncryption.fromMap(Map<String, dynamic> map) {
-    return AwsClusterControlPlaneConfigEncryption(
-      kmsKeyArn: pulumi.Input.fromValue(map['kmsKeyArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyArn: pulumi.decodeInput(map['kmsKeyArn'], pulumi.decodeString),
     );
   }
 }

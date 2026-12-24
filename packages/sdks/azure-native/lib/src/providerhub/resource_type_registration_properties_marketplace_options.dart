@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Marketplace options.
-class ResourceTypeRegistrationPropertiesMarketplaceOptions {
+class const ResourceTypeRegistrationPropertiesMarketplaceOptions({
   /// Add-on plan conversion allowed.
-  final pulumi.Input<bool?>? addOnPlanConversionAllowed;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesMarketplaceOptions].
-  /// [addOnPlanConversionAllowed] Add-on plan conversion allowed.
-  const ResourceTypeRegistrationPropertiesMarketplaceOptions({
-    this.addOnPlanConversionAllowed,
-  });
-
+  final pulumi.Input<bool?>? addOnPlanConversionAllowed,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addOnPlanConversionAllowed': ?addOnPlanConversionAllowed,
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesMarketplaceOptions.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesMarketplaceOptions(
-      addOnPlanConversionAllowed: (() { final guardedValue = map['addOnPlanConversionAllowed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addOnPlanConversionAllowed: pulumi.decodeOptionalInput(
+        map['addOnPlanConversionAllowed'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

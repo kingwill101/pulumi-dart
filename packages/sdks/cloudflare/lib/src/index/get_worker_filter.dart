@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerFilter {
+class const GetWorkerFilter({
   /// Sort direction.
   /// Available values: "asc", "desc".
-  final pulumi.Input<String> order;
+  required final pulumi.Input<String> order,
+
   /// Property to sort results by.
   /// Available values: "deployed*on", "updated*on", "createdOn", "name".
-  final pulumi.Input<String> orderBy;
-
-  /// Creates a new [GetWorkerFilter].
-  /// [order] Sort direction.
-  /// [orderBy] Property to sort results by.
-  const GetWorkerFilter({
-    required this.order,
-    required this.orderBy,
-  });
-
+  required final pulumi.Input<String> orderBy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'order': order,
-      'orderBy': orderBy,
-    };
+    return <String, dynamic>{'order': order, 'orderBy': orderBy};
   }
 
-  factory GetWorkerFilter.fromMap(Map<String, dynamic> map) {
-    return GetWorkerFilter(
-      order: pulumi.Input.fromValue(map['order'] as String),
-      orderBy: pulumi.Input.fromValue(map['orderBy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      order: pulumi.decodeInput(map['order'], pulumi.decodeString),
+      orderBy: pulumi.decodeInput(map['orderBy'], pulumi.decodeString),
     );
   }
 }

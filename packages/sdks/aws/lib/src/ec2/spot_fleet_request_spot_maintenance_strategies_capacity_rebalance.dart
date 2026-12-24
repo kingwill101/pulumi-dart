@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpotFleetRequestSpotMaintenanceStrategiesCapacityRebalance {
+class const SpotFleetRequestSpotMaintenanceStrategiesCapacityRebalance({
   /// The replacement strategy to use. Only available for spot fleets with `fleetType` set to `maintain`. Valid values: `launch`.
-  final pulumi.Input<String?>? replacementStrategy;
-
-  /// Creates a new [SpotFleetRequestSpotMaintenanceStrategiesCapacityRebalance].
-  /// [replacementStrategy] The replacement strategy to use. Only available for spot fleets with `fleetType` set to `maintain`. Valid values: `launch`.
-  const SpotFleetRequestSpotMaintenanceStrategiesCapacityRebalance({
-    this.replacementStrategy,
-  });
-
+  final pulumi.Input<String?>? replacementStrategy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'replacementStrategy': ?replacementStrategy,
-    };
+    return <String, dynamic>{'replacementStrategy': ?replacementStrategy};
   }
 
-  factory SpotFleetRequestSpotMaintenanceStrategiesCapacityRebalance.fromMap(Map<String, dynamic> map) {
-    return SpotFleetRequestSpotMaintenanceStrategiesCapacityRebalance(
-      replacementStrategy: (() { final guardedValue = map['replacementStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replacementStrategy: pulumi.decodeOptionalInput(
+        map['replacementStrategy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

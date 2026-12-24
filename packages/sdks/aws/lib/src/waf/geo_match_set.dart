@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'geo_match_set_args.dart';
 import 'geo_match_set_geo_match_constraint.dart';
 import 'geo_match_set_state.dart';
@@ -188,8 +189,11 @@ import 'geo_match_set_state.dart';
 class GeoMatchSet extends pulumi.CustomResource {
   /// ARN.
   late final pulumi.Output<String> arn;
+
   /// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
-  late final pulumi.Output<List<GeoMatchSetGeoMatchConstraint>?> geoMatchConstraints;
+  late final pulumi.Output<List<GeoMatchSetGeoMatchConstraint>?>
+  geoMatchConstraints;
+
   /// Name or description of the GeoMatchSet.
   late final pulumi.Output<String> name;
 
@@ -202,13 +206,22 @@ class GeoMatchSet extends pulumi.CustomResource {
     GeoMatchSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/geoMatchSet:GeoMatchSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:waf/geoMatchSet:GeoMatchSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    geoMatchConstraints = registerOutput<List<GeoMatchSetGeoMatchConstraint>?>('geoMatchConstraints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GeoMatchSetGeoMatchConstraint>(guardedValue, (value) => GeoMatchSetGeoMatchConstraint.fromMap((value as Map).cast<String, dynamic>())); });
+    geoMatchConstraints = registerOutput<List<GeoMatchSetGeoMatchConstraint>?>(
+      'geoMatchConstraints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GeoMatchSetGeoMatchConstraint.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -231,13 +244,22 @@ class GeoMatchSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/geoMatchSet:GeoMatchSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:waf/geoMatchSet:GeoMatchSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    geoMatchConstraints = registerOutput<List<GeoMatchSetGeoMatchConstraint>?>('geoMatchConstraints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GeoMatchSetGeoMatchConstraint>(guardedValue, (value) => GeoMatchSetGeoMatchConstraint.fromMap((value as Map).cast<String, dynamic>())); });
+    geoMatchConstraints = registerOutput<List<GeoMatchSetGeoMatchConstraint>?>(
+      'geoMatchConstraints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GeoMatchSetGeoMatchConstraint.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -251,7 +273,16 @@ class GeoMatchSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    geoMatchConstraints = registerOutput<List<GeoMatchSetGeoMatchConstraint>?>('geoMatchConstraints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GeoMatchSetGeoMatchConstraint>(guardedValue, (value) => GeoMatchSetGeoMatchConstraint.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    geoMatchConstraints = registerOutput<List<GeoMatchSetGeoMatchConstraint>?>(
+      'geoMatchConstraints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GeoMatchSetGeoMatchConstraint.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

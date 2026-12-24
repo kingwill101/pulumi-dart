@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_network_compute_beta_args_doc}
-class GetNetworkComputeBetaArgs {
-  final pulumi.Input<String> network;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetNetworkComputeBetaArgs].
-  /// [network] Required.
-  /// [project] Optional.
-  const GetNetworkComputeBetaArgs({
-    required this.network,
-    this.project,
-  });
-
+class const GetNetworkComputeBetaArgs({
+  required final pulumi.Input<String> network,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'network': network,
-      'project': ?project,
-    };
+    return <String, dynamic>{'network': network, 'project': ?project};
   }
 
-  factory GetNetworkComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkComputeBetaArgs(
-      network: pulumi.Input.fromValue(map['network'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

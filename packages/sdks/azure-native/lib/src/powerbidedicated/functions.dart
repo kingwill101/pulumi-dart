@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_auto_scale_vcore_args.dart';
 import 'get_auto_scale_vcore_result.dart';
 import 'get_capacity_details_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAutoScaleVCoreResult> getAutoScaleVCoreOutput(
   GetAutoScaleVCoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:powerbidedicated:getAutoScaleVCore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoScaleVCoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:powerbidedicated:getAutoScaleVCore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoScaleVCoreResult.fromMap);
 }
 
 /// Gets details about the specified dedicated capacity.
@@ -55,9 +58,11 @@ pulumi.Output<GetCapacityDetailsResult> getCapacityDetailsOutput(
   GetCapacityDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:powerbidedicated:getCapacityDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:powerbidedicated:getCapacityDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityDetailsResult.fromMap);
 }

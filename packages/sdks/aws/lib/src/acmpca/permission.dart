@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'permission_args.dart';
 import 'permission_state.dart';
 
@@ -223,14 +224,19 @@ import 'permission_state.dart';
 class Permission extends pulumi.CustomResource {
   /// Actions that the specified AWS service principal can use. These include `IssueCertificate`, `GetCertificate`, and `ListPermissions`. Note that in order for ACM to automatically rotate certificates issued by a PCA, it must be granted permission on all 3 actions, as per the example above.
   late final pulumi.Output<List<String>> actions;
+
   /// ARN of the CA that grants the permissions.
   late final pulumi.Output<String> certificateAuthorityArn;
+
   /// IAM policy that is associated with the permission.
   late final pulumi.Output<String> policy;
+
   /// AWS service or identity that receives the permission. At this time, the only valid principal is `acm.amazonaws.com`.
   late final pulumi.Output<String> principal;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the calling account
   late final pulumi.Output<String> sourceAccount;
 
@@ -243,12 +249,18 @@ class Permission extends pulumi.CustomResource {
     PermissionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:acmpca/permission:Permission',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    actions = registerOutput<List<String>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:acmpca/permission:Permission',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    actions = registerOutput<List<String>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     certificateAuthorityArn = registerOutput<String>('certificateAuthorityArn');
     policy = registerOutput<String>('policy');
     principal = registerOutput<String>('principal');
@@ -275,12 +287,18 @@ class Permission extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:acmpca/permission:Permission',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<String>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:acmpca/permission:Permission',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<String>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     certificateAuthorityArn = registerOutput<String>('certificateAuthorityArn');
     policy = registerOutput<String>('policy');
     principal = registerOutput<String>('principal');
@@ -297,7 +315,13 @@ class Permission extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<String>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    actions = registerOutput<List<String>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     certificateAuthorityArn = registerOutput<String>('certificateAuthorityArn');
     policy = registerOutput<String>('policy');
     principal = registerOutput<String>('principal');

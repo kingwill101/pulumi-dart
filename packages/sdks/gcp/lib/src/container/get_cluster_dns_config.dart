@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterDnsConfig {
+class const GetClusterDnsConfig({
   /// Enable additive VPC scope DNS in a GKE cluster.
-  final pulumi.Input<String> additiveVpcScopeDnsDomain;
+  required final pulumi.Input<String> additiveVpcScopeDnsDomain,
+
   /// Which in-cluster DNS provider should be used.
-  final pulumi.Input<String> clusterDns;
+  required final pulumi.Input<String> clusterDns,
+
   /// The suffix used for all cluster service records.
-  final pulumi.Input<String> clusterDnsDomain;
+  required final pulumi.Input<String> clusterDnsDomain,
+
   /// The scope of access to cluster DNS records.
-  final pulumi.Input<String> clusterDnsScope;
-
-  /// Creates a new [GetClusterDnsConfig].
-  /// [additiveVpcScopeDnsDomain] Enable additive VPC scope DNS in a GKE cluster.
-  /// [clusterDns] Which in-cluster DNS provider should be used.
-  /// [clusterDnsDomain] The suffix used for all cluster service records.
-  /// [clusterDnsScope] The scope of access to cluster DNS records.
-  const GetClusterDnsConfig({
-    required this.additiveVpcScopeDnsDomain,
-    required this.clusterDns,
-    required this.clusterDnsDomain,
-    required this.clusterDnsScope,
-  });
-
+  required final pulumi.Input<String> clusterDnsScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additiveVpcScopeDnsDomain': additiveVpcScopeDnsDomain,
@@ -33,12 +24,21 @@ class GetClusterDnsConfig {
     };
   }
 
-  factory GetClusterDnsConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterDnsConfig(
-      additiveVpcScopeDnsDomain: pulumi.Input.fromValue(map['additiveVpcScopeDnsDomain'] as String),
-      clusterDns: pulumi.Input.fromValue(map['clusterDns'] as String),
-      clusterDnsDomain: pulumi.Input.fromValue(map['clusterDnsDomain'] as String),
-      clusterDnsScope: pulumi.Input.fromValue(map['clusterDnsScope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additiveVpcScopeDnsDomain: pulumi.decodeInput(
+        map['additiveVpcScopeDnsDomain'],
+        pulumi.decodeString,
+      ),
+      clusterDns: pulumi.decodeInput(map['clusterDns'], pulumi.decodeString),
+      clusterDnsDomain: pulumi.decodeInput(
+        map['clusterDnsDomain'],
+        pulumi.decodeString,
+      ),
+      clusterDnsScope: pulumi.decodeInput(
+        map['clusterDnsScope'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

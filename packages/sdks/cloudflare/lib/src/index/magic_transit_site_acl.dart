@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_transit_site_acl_args.dart';
 import 'magic_transit_site_acl_lan1.dart';
 import 'magic_transit_site_acl_lan2.dart';
@@ -310,17 +311,22 @@ import 'magic_transit_site_acl_state.dart';
 class MagicTransitSiteAcl extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
+
   /// Description for the ACL.
   late final pulumi.Output<String?> description;
+
   /// The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false.
   late final pulumi.Output<bool?> forwardLocally;
   late final pulumi.Output<MagicTransitSiteAclLan1> lan1;
   late final pulumi.Output<MagicTransitSiteAclLan2> lan2;
+
   /// The name of the ACL.
   late final pulumi.Output<String> name;
   late final pulumi.Output<List<String>?> protocols;
+
   /// Identifier
   late final pulumi.Output<String> siteId;
+
   /// The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false.
   late final pulumi.Output<bool?> unidirectional;
 
@@ -333,18 +339,32 @@ class MagicTransitSiteAcl extends pulumi.CustomResource {
     MagicTransitSiteAclArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSiteAcl:MagicTransitSiteAcl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicTransitSiteAcl:MagicTransitSiteAcl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     description = registerOutput<String?>('description');
     forwardLocally = registerOutput<bool?>('forwardLocally');
-    lan1 = registerOutput<MagicTransitSiteAclLan1>('lan1', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteAclLan1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    lan2 = registerOutput<MagicTransitSiteAclLan2>('lan2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteAclLan2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lan1 = registerOutput<MagicTransitSiteAclLan1>(
+      'lan1',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteAclLan1.fromMap),
+    );
+    lan2 = registerOutput<MagicTransitSiteAclLan2>(
+      'lan2',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteAclLan2.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    protocols = registerOutput<List<String>?>('protocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocols = registerOutput<List<String>?>(
+      'protocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     siteId = registerOutput<String>('siteId');
     unidirectional = registerOutput<bool?>('unidirectional');
   }
@@ -368,18 +388,32 @@ class MagicTransitSiteAcl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicTransitSiteAcl:MagicTransitSiteAcl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicTransitSiteAcl:MagicTransitSiteAcl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     description = registerOutput<String?>('description');
     forwardLocally = registerOutput<bool?>('forwardLocally');
-    lan1 = registerOutput<MagicTransitSiteAclLan1>('lan1', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteAclLan1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    lan2 = registerOutput<MagicTransitSiteAclLan2>('lan2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteAclLan2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lan1 = registerOutput<MagicTransitSiteAclLan1>(
+      'lan1',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteAclLan1.fromMap),
+    );
+    lan2 = registerOutput<MagicTransitSiteAclLan2>(
+      'lan2',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteAclLan2.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    protocols = registerOutput<List<String>?>('protocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protocols = registerOutput<List<String>?>(
+      'protocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     siteId = registerOutput<String>('siteId');
     unidirectional = registerOutput<bool?>('unidirectional');
   }
@@ -396,10 +430,24 @@ class MagicTransitSiteAcl extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     description = registerOutput<String?>('description');
     forwardLocally = registerOutput<bool?>('forwardLocally');
-    lan1 = registerOutput<MagicTransitSiteAclLan1>('lan1', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteAclLan1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    lan2 = registerOutput<MagicTransitSiteAclLan2>('lan2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MagicTransitSiteAclLan2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    protocols = registerOutput<List<String>?>('protocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    lan1 = registerOutput<MagicTransitSiteAclLan1>(
+      'lan1',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteAclLan1.fromMap),
+    );
+    lan2 = registerOutput<MagicTransitSiteAclLan2>(
+      'lan2',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MagicTransitSiteAclLan2.fromMap),
+    );
+    name = registerOutput<String>('name');
+    protocols = registerOutput<List<String>?>(
+      'protocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     siteId = registerOutput<String>('siteId');
     unidirectional = registerOutput<bool?>('unidirectional');
   }

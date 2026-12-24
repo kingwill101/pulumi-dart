@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Class for ACR Properties.
-class ACRProperties {
+class const ACRProperties({
   /// Gets or sets the azure container registry name.
-  final pulumi.Input<String?>? registryName;
+  final pulumi.Input<String?>? registryName,
+
   /// Gets or sets the resource group of the resource.
-  final pulumi.Input<String?>? resourceGroup;
+  final pulumi.Input<String?>? resourceGroup,
+
   /// Gets or sets the subscription id of the resource.
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// Gets or sets the tenant id.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [ACRProperties].
-  /// [registryName] Gets or sets the azure container registry name.
-  /// [resourceGroup] Gets or sets the resource group of the resource.
-  /// [subscriptionId] Gets or sets the subscription id of the resource.
-  /// [tenantId] Gets or sets the tenant id.
-  const ACRProperties({
-    this.registryName,
-    this.resourceGroup,
-    this.subscriptionId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': ?registryName,
@@ -34,12 +25,24 @@ class ACRProperties {
     };
   }
 
-  factory ACRProperties.fromMap(Map<String, dynamic> map) {
-    return ACRProperties(
-      registryName: (() { final guardedValue = map['registryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroup: (() { final guardedValue = map['resourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeOptionalInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeOptionalInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

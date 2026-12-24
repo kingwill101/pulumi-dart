@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Font sizes for both the title and content. The title will still be larger relative to the content.
-enum TextStyleFontSize implements pulumi.PulumiEnum<String> {
+enum TextStyleFontSize(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fontSizeUnspecified("FONT_SIZE_UNSPECIFIED"),
   fsExtraSmall("FS_EXTRA_SMALL"),
   fsSmall("FS_SMALL"),
@@ -9,16 +10,13 @@ enum TextStyleFontSize implements pulumi.PulumiEnum<String> {
   fsLarge("FS_LARGE"),
   fsExtraLarge("FS_EXTRA_LARGE");
 
-  const TextStyleFontSize(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TextStyleFontSize fromValue(String value) {
-    for (final item in TextStyleFontSize.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TextStyleFontSize value: $value');
-  }
+  static TextStyleFontSize fromValue(String value) => switch (value) {
+    "FONT_SIZE_UNSPECIFIED" => .fontSizeUnspecified,
+    "FS_EXTRA_SMALL" => .fsExtraSmall,
+    "FS_SMALL" => .fsSmall,
+    "FS_MEDIUM" => .fsMedium,
+    "FS_LARGE" => .fsLarge,
+    "FS_EXTRA_LARGE" => .fsExtraLarge,
+    _ => throw ArgumentError('Unknown TextStyleFontSize value: $value'),
+  };
 }

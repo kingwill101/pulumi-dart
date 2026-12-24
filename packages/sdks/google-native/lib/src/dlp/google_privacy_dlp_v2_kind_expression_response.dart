@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A representation of a Datastore kind.
-class GooglePrivacyDlpV2KindExpressionResponse {
+class const GooglePrivacyDlpV2KindExpressionResponse({
   /// The name of the kind.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GooglePrivacyDlpV2KindExpressionResponse].
-  /// [name] The name of the kind.
-  const GooglePrivacyDlpV2KindExpressionResponse({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GooglePrivacyDlpV2KindExpressionResponse.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2KindExpressionResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

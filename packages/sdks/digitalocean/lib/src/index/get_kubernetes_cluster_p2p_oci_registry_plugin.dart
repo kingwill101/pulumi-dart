@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterP2pOciRegistryPlugin {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetKubernetesClusterP2pOciRegistryPlugin].
-  /// [enabled] Required.
-  const GetKubernetesClusterP2pOciRegistryPlugin({
-    required this.enabled,
-  });
-
+class const GetKubernetesClusterP2pOciRegistryPlugin({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetKubernetesClusterP2pOciRegistryPlugin.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterP2pOciRegistryPlugin(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

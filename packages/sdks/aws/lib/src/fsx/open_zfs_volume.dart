@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'open_zfs_volume_args.dart';
 import 'open_zfs_volume_nfs_exports.dart';
 import 'open_zfs_volume_origin_snapshot.dart';
@@ -131,36 +132,53 @@ import 'open_zfs_volume_user_and_group_quota.dart';
 class OpenZfsVolume extends pulumi.CustomResource {
   /// ARN of the file system.
   late final pulumi.Output<String> arn;
+
   /// Whether tags for the file system should be copied to snapshots. Default is false.
   late final pulumi.Output<bool?> copyTagsToSnapshots;
+
   /// Method used to compress the data on the volume. Valid values are `NONE`, `ZSTD`, or `LZ4`. Child volumes that don't specify compression option will inherit from parent volume. This option on file system applies to the root volume.
   late final pulumi.Output<String?> dataCompressionType;
+
   /// Whether to delete all child volumes and snapshots. Valid values: `DELETE_CHILD_VOLUMES_AND_SNAPSHOTS`. This configuration must be applied separately before attempting to delete the resource to have the desired behavior..
   late final pulumi.Output<String?> deleteVolumeOptions;
+
   /// Name of the volume. You can use a maximum of 203 alphanumeric characters, plus the underscore (_) special character.
   late final pulumi.Output<String> name;
+
   /// NFS export configuration for the root volume. Exactly 1 item. See `nfsExports` Block Below for details.
   late final pulumi.Output<OpenZfsVolumeNfsExports?> nfsExports;
+
   /// Configuration to use when creating the OpenZFS volume. See `originSnapshot` Block below for details.
   late final pulumi.Output<OpenZfsVolumeOriginSnapshot?> originSnapshot;
+
   /// Volume ID of the volume that will be the parent volume for the volume being created, this could be the root volume created from the `aws.fsx.OpenZfsFileSystem` resource with the `rootVolumeId` or the `id` property of another `aws.fsx.OpenZfsVolume`.
   late final pulumi.Output<String> parentVolumeId;
+
   /// Whether the volume is read-only. Default is false.
   late final pulumi.Output<bool> readOnly;
+
   /// Record size of an OpenZFS volume, in kibibytes (KiB). Valid values are `4`, `8`, `16`, `32`, `64`, `128`, `256`, `512`, or `1024` KiB. Default is `128` KiB.
   late final pulumi.Output<int?> recordSizeKib;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Maximum amount of storage in gibibytes (GiB) that the volume can use from its parent.
   late final pulumi.Output<int> storageCapacityQuotaGib;
+
   /// Amount of storage in gibibytes (GiB) to reserve from the parent volume.
   late final pulumi.Output<int> storageCapacityReservationGib;
+
   /// Map of tags to assign to the file system. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Specify how much storage users or groups can use on the volume. Maximum number of items defined by [FSx for OpenZFS Resource quota](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/limits.html#limits-openzfs-resources-file-system). See `userAndGroupQuotas` Block Below.
-  late final pulumi.Output<List<OpenZfsVolumeUserAndGroupQuota>> userAndGroupQuotas;
+  late final pulumi.Output<List<OpenZfsVolumeUserAndGroupQuota>>
+  userAndGroupQuotas;
+
   /// Volume type. Default is `OPENZFS`.
   late final pulumi.Output<String?> volumeType;
 
@@ -173,27 +191,58 @@ class OpenZfsVolume extends pulumi.CustomResource {
     OpenZfsVolumeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/openZfsVolume:OpenZfsVolume',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:fsx/openZfsVolume:OpenZfsVolume',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     copyTagsToSnapshots = registerOutput<bool?>('copyTagsToSnapshots');
     dataCompressionType = registerOutput<String?>('dataCompressionType');
     deleteVolumeOptions = registerOutput<String?>('deleteVolumeOptions');
     this.name = registerOutput<String>('name');
-    nfsExports = registerOutput<OpenZfsVolumeNfsExports?>('nfsExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OpenZfsVolumeNfsExports.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originSnapshot = registerOutput<OpenZfsVolumeOriginSnapshot?>('originSnapshot', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OpenZfsVolumeOriginSnapshot.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nfsExports = registerOutput<OpenZfsVolumeNfsExports?>(
+      'nfsExports',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OpenZfsVolumeNfsExports.fromMap),
+    );
+    originSnapshot = registerOutput<OpenZfsVolumeOriginSnapshot?>(
+      'originSnapshot',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OpenZfsVolumeOriginSnapshot.fromMap),
+    );
     parentVolumeId = registerOutput<String>('parentVolumeId');
     readOnly = registerOutput<bool>('readOnly');
     recordSizeKib = registerOutput<int?>('recordSizeKib');
     region = registerOutput<String>('region');
     storageCapacityQuotaGib = registerOutput<int>('storageCapacityQuotaGib');
-    storageCapacityReservationGib = registerOutput<int>('storageCapacityReservationGib');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userAndGroupQuotas = registerOutput<List<OpenZfsVolumeUserAndGroupQuota>>('userAndGroupQuotas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenZfsVolumeUserAndGroupQuota>(guardedValue, (value) => OpenZfsVolumeUserAndGroupQuota.fromMap((value as Map).cast<String, dynamic>())); });
+    storageCapacityReservationGib = registerOutput<int>(
+      'storageCapacityReservationGib',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userAndGroupQuotas = registerOutput<List<OpenZfsVolumeUserAndGroupQuota>>(
+      'userAndGroupQuotas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OpenZfsVolumeUserAndGroupQuota.fromMap,
+        ),
+      ),
+    );
     volumeType = registerOutput<String?>('volumeType');
   }
 
@@ -216,27 +265,58 @@ class OpenZfsVolume extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/openZfsVolume:OpenZfsVolume',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fsx/openZfsVolume:OpenZfsVolume',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     copyTagsToSnapshots = registerOutput<bool?>('copyTagsToSnapshots');
     dataCompressionType = registerOutput<String?>('dataCompressionType');
     deleteVolumeOptions = registerOutput<String?>('deleteVolumeOptions');
     this.name = registerOutput<String>('name');
-    nfsExports = registerOutput<OpenZfsVolumeNfsExports?>('nfsExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OpenZfsVolumeNfsExports.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originSnapshot = registerOutput<OpenZfsVolumeOriginSnapshot?>('originSnapshot', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OpenZfsVolumeOriginSnapshot.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nfsExports = registerOutput<OpenZfsVolumeNfsExports?>(
+      'nfsExports',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OpenZfsVolumeNfsExports.fromMap),
+    );
+    originSnapshot = registerOutput<OpenZfsVolumeOriginSnapshot?>(
+      'originSnapshot',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OpenZfsVolumeOriginSnapshot.fromMap),
+    );
     parentVolumeId = registerOutput<String>('parentVolumeId');
     readOnly = registerOutput<bool>('readOnly');
     recordSizeKib = registerOutput<int?>('recordSizeKib');
     region = registerOutput<String>('region');
     storageCapacityQuotaGib = registerOutput<int>('storageCapacityQuotaGib');
-    storageCapacityReservationGib = registerOutput<int>('storageCapacityReservationGib');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userAndGroupQuotas = registerOutput<List<OpenZfsVolumeUserAndGroupQuota>>('userAndGroupQuotas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenZfsVolumeUserAndGroupQuota>(guardedValue, (value) => OpenZfsVolumeUserAndGroupQuota.fromMap((value as Map).cast<String, dynamic>())); });
+    storageCapacityReservationGib = registerOutput<int>(
+      'storageCapacityReservationGib',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userAndGroupQuotas = registerOutput<List<OpenZfsVolumeUserAndGroupQuota>>(
+      'userAndGroupQuotas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OpenZfsVolumeUserAndGroupQuota.fromMap,
+        ),
+      ),
+    );
     volumeType = registerOutput<String?>('volumeType');
   }
 
@@ -253,18 +333,49 @@ class OpenZfsVolume extends pulumi.CustomResource {
     copyTagsToSnapshots = registerOutput<bool?>('copyTagsToSnapshots');
     dataCompressionType = registerOutput<String?>('dataCompressionType');
     deleteVolumeOptions = registerOutput<String?>('deleteVolumeOptions');
-    this.name = registerOutput<String>('name');
-    nfsExports = registerOutput<OpenZfsVolumeNfsExports?>('nfsExports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OpenZfsVolumeNfsExports.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originSnapshot = registerOutput<OpenZfsVolumeOriginSnapshot?>('originSnapshot', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OpenZfsVolumeOriginSnapshot.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    nfsExports = registerOutput<OpenZfsVolumeNfsExports?>(
+      'nfsExports',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OpenZfsVolumeNfsExports.fromMap),
+    );
+    originSnapshot = registerOutput<OpenZfsVolumeOriginSnapshot?>(
+      'originSnapshot',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OpenZfsVolumeOriginSnapshot.fromMap),
+    );
     parentVolumeId = registerOutput<String>('parentVolumeId');
     readOnly = registerOutput<bool>('readOnly');
     recordSizeKib = registerOutput<int?>('recordSizeKib');
     region = registerOutput<String>('region');
     storageCapacityQuotaGib = registerOutput<int>('storageCapacityQuotaGib');
-    storageCapacityReservationGib = registerOutput<int>('storageCapacityReservationGib');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userAndGroupQuotas = registerOutput<List<OpenZfsVolumeUserAndGroupQuota>>('userAndGroupQuotas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OpenZfsVolumeUserAndGroupQuota>(guardedValue, (value) => OpenZfsVolumeUserAndGroupQuota.fromMap((value as Map).cast<String, dynamic>())); });
+    storageCapacityReservationGib = registerOutput<int>(
+      'storageCapacityReservationGib',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userAndGroupQuotas = registerOutput<List<OpenZfsVolumeUserAndGroupQuota>>(
+      'userAndGroupQuotas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OpenZfsVolumeUserAndGroupQuota.fromMap,
+        ),
+      ),
+    );
     volumeType = registerOutput<String?>('volumeType');
   }
 }

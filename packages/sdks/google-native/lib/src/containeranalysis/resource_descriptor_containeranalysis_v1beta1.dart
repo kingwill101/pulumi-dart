@@ -2,33 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceDescriptorContaineranalysisV1beta1 {
-  final pulumi.Input<Map<String, String>?>? annotations;
-  final pulumi.Input<String?>? content;
-  final pulumi.Input<Map<String, String>?>? digest;
-  final pulumi.Input<String?>? downloadLocation;
-  final pulumi.Input<String?>? mediaType;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [ResourceDescriptorContaineranalysisV1beta1].
-  /// [annotations] Optional.
-  /// [content] Optional.
-  /// [digest] Optional.
-  /// [downloadLocation] Optional.
-  /// [mediaType] Optional.
-  /// [name] Optional.
-  /// [uri] Optional.
-  const ResourceDescriptorContaineranalysisV1beta1({
-    this.annotations,
-    this.content,
-    this.digest,
-    this.downloadLocation,
-    this.mediaType,
-    this.name,
-    this.uri,
-  });
-
+class const ResourceDescriptorContaineranalysisV1beta1({
+  final pulumi.Input<Map<String, String>?>? annotations,
+  final pulumi.Input<String?>? content,
+  final pulumi.Input<Map<String, String>?>? digest,
+  final pulumi.Input<String?>? downloadLocation,
+  final pulumi.Input<String?>? mediaType,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -41,15 +23,27 @@ class ResourceDescriptorContaineranalysisV1beta1 {
     };
   }
 
-  factory ResourceDescriptorContaineranalysisV1beta1.fromMap(Map<String, dynamic> map) {
-    return ResourceDescriptorContaineranalysisV1beta1(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      downloadLocation: (() { final guardedValue = map['downloadLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mediaType: (() { final guardedValue = map['mediaType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      digest: pulumi.decodeOptionalInput(
+        map['digest'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      downloadLocation: pulumi.decodeOptionalInput(
+        map['downloadLocation'],
+        pulumi.decodeString,
+      ),
+      mediaType: pulumi.decodeOptionalInput(
+        map['mediaType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

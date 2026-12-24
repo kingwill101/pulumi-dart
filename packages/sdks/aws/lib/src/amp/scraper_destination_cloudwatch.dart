@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScraperDestinationCloudwatch {
+class const ScraperDestinationCloudwatch({
   /// ARN of the CloudWatch dataset. Use `arn:aws:cloudwatch:{region}:{account}:dataset/default` for the default dataset.
-  final pulumi.Input<String> datasetArn;
-
-  /// Creates a new [ScraperDestinationCloudwatch].
-  /// [datasetArn] ARN of the CloudWatch dataset. Use `arn:aws:cloudwatch:{region}:{account}:dataset/default` for the default dataset.
-  const ScraperDestinationCloudwatch({
-    required this.datasetArn,
-  });
-
+  required final pulumi.Input<String> datasetArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasetArn': datasetArn,
-    };
+    return <String, dynamic>{'datasetArn': datasetArn};
   }
 
-  factory ScraperDestinationCloudwatch.fromMap(Map<String, dynamic> map) {
-    return ScraperDestinationCloudwatch(
-      datasetArn: pulumi.Input.fromValue(map['datasetArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetArn: pulumi.decodeInput(map['datasetArn'], pulumi.decodeString),
     );
   }
 }

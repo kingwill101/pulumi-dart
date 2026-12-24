@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The action to take.
-class BucketLifecycleRuleItemActionResponse {
+class const BucketLifecycleRuleItemActionResponse({
   /// Target storage class. Required iff the type of the action is SetStorageClass.
-  final pulumi.Input<String> storageClass;
+  required final pulumi.Input<String> storageClass,
+
   /// Type of the action. Currently, only Delete, SetStorageClass, and AbortIncompleteMultipartUpload are supported.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [BucketLifecycleRuleItemActionResponse].
-  /// [storageClass] Target storage class. Required iff the type of the action is SetStorageClass.
-  /// [type] Type of the action. Currently, only Delete, SetStorageClass, and AbortIncompleteMultipartUpload are supported.
-  const BucketLifecycleRuleItemActionResponse({
-    required this.storageClass,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'storageClass': storageClass,
-      'type': type,
-    };
+    return <String, dynamic>{'storageClass': storageClass, 'type': type};
   }
 
-  factory BucketLifecycleRuleItemActionResponse.fromMap(Map<String, dynamic> map) {
-    return BucketLifecycleRuleItemActionResponse(
-      storageClass: pulumi.Input.fromValue(map['storageClass'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      storageClass: pulumi.decodeInput(
+        map['storageClass'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

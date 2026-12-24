@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFailoverGroup.
 /// {@endtemplate}
 /// {@macro pulumi_mssql_get_failover_group_get_failover_group_args_doc}
-class GetFailoverGroupArgs {
+class const GetFailoverGroupArgs({
   /// The name of the Failover Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the primary SQL Server where the Failover Group exists.
-  final pulumi.Input<String> serverId;
-
-  /// Creates a new [GetFailoverGroupArgs].
-  /// [name] The name of the Failover Group.
-  /// [serverId] The ID of the primary SQL Server where the Failover Group exists.
-  const GetFailoverGroupArgs({
-    required this.name,
-    required this.serverId,
-  });
-
+  required final pulumi.Input<String> serverId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'serverId': serverId,
-    };
+    return <String, dynamic>{'name': name, 'serverId': serverId};
   }
 
-  factory GetFailoverGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetFailoverGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInferenceTokenCostCap {
+class const GetInferenceTokenCostCap({
   /// Amount without VAT as a decimal string.
-  final pulumi.Input<String> net;
-
-  /// Creates a new [GetInferenceTokenCostCap].
-  /// [net] Amount without VAT as a decimal string.
-  const GetInferenceTokenCostCap({
-    required this.net,
-  });
-
+  required final pulumi.Input<String> net,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'net': net,
-    };
+    return <String, dynamic>{'net': net};
   }
 
-  factory GetInferenceTokenCostCap.fromMap(Map<String, dynamic> map) {
-    return GetInferenceTokenCostCap(
-      net: pulumi.Input.fromValue(map['net'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(net: pulumi.decodeInput(map['net'], pulumi.decodeString));
   }
 }

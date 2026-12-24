@@ -2,31 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ManagedLoginBrandingAsset {
+class const ManagedLoginBrandingAsset({
   /// Image file, in Base64-encoded binary.
-  final pulumi.Input<String?>? bytes;
+  final pulumi.Input<String?>? bytes,
+
   /// Category that the image corresponds to. See [AWS documentation](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssetType.html#CognitoUserPools-Type-AssetType-Category) for valid values.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// Display-mode target of the asset. Valid values: `LIGHT`, `DARK`, `DYNAMIC`.
-  final pulumi.Input<String> colorMode;
-  final pulumi.Input<String> extension;
+  required final pulumi.Input<String> colorMode,
+  required final pulumi.Input<String> extension,
+
   /// Asset ID.
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [ManagedLoginBrandingAsset].
-  /// [bytes] Image file, in Base64-encoded binary.
-  /// [category] Category that the image corresponds to. See [AWS documentation](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssetType.html#CognitoUserPools-Type-AssetType-Category) for valid values.
-  /// [colorMode] Display-mode target of the asset. Valid values: `LIGHT`, `DARK`, `DYNAMIC`.
-  /// [extension] Required.
-  /// [resourceId] Asset ID.
-  const ManagedLoginBrandingAsset({
-    this.bytes,
-    required this.category,
-    required this.colorMode,
-    required this.extension,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bytes': ?bytes,
@@ -37,13 +26,16 @@ class ManagedLoginBrandingAsset {
     };
   }
 
-  factory ManagedLoginBrandingAsset.fromMap(Map<String, dynamic> map) {
-    return ManagedLoginBrandingAsset(
-      bytes: (() { final guardedValue = map['bytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      category: pulumi.Input.fromValue(map['category'] as String),
-      colorMode: pulumi.Input.fromValue(map['colorMode'] as String),
-      extension: pulumi.Input.fromValue(map['extension'] as String),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytes: pulumi.decodeOptionalInput(map['bytes'], pulumi.decodeString),
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      colorMode: pulumi.decodeInput(map['colorMode'], pulumi.decodeString),
+      extension: pulumi.decodeInput(map['extension'], pulumi.decodeString),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

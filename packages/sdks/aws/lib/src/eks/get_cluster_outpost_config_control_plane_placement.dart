@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterOutpostConfigControlPlanePlacement {
+class const GetClusterOutpostConfigControlPlanePlacement({
   /// The name of the placement group for the Kubernetes control plane instances.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Placement group spread level for etcd instances.
-  final pulumi.Input<String> spreadLevel;
-
-  /// Creates a new [GetClusterOutpostConfigControlPlanePlacement].
-  /// [groupName] The name of the placement group for the Kubernetes control plane instances.
-  /// [spreadLevel] Placement group spread level for etcd instances.
-  const GetClusterOutpostConfigControlPlanePlacement({
-    required this.groupName,
-    required this.spreadLevel,
-  });
-
+  required final pulumi.Input<String> spreadLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': groupName,
@@ -23,10 +16,10 @@ class GetClusterOutpostConfigControlPlanePlacement {
     };
   }
 
-  factory GetClusterOutpostConfigControlPlanePlacement.fromMap(Map<String, dynamic> map) {
-    return GetClusterOutpostConfigControlPlanePlacement(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      spreadLevel: pulumi.Input.fromValue(map['spreadLevel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      spreadLevel: pulumi.decodeInput(map['spreadLevel'], pulumi.decodeString),
     );
   }
 }

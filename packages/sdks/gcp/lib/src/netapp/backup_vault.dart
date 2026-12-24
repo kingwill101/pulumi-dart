@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_vault_args.dart';
 import 'backup_vault_backup_retention_policy.dart';
 import 'backup_vault_state.dart';
@@ -176,18 +177,24 @@ import 'backup_vault_state.dart';
 class BackupVault extends pulumi.CustomResource {
   /// Region in which backup is stored.
   late final pulumi.Output<String?> backupRegion;
+
   /// Backup retention policy defining the retention of the backups.
   /// Structure is documented below.
-  late final pulumi.Output<BackupVaultBackupRetentionPolicy?> backupRetentionPolicy;
+  late final pulumi.Output<BackupVaultBackupRetentionPolicy?>
+  backupRetentionPolicy;
+
   /// Type of the backup vault to be created. Default is IN_REGION.
   /// Possible values are: `BACKUP_VAULT_TYPE_UNSPECIFIED`, `IN_REGION`, `CROSS_REGION`.
   late final pulumi.Output<String> backupVaultType;
+
   /// The crypto key version used to encrypt the backup vault.
   /// Format:
   /// `projects/{{project}}/locations/{{location}}/keyRings/{{key_ring}}/cryptoKeys/{{crypto_key}}/cryptoKeyVersions/{{crypto_key_version}}`
   late final pulumi.Output<String> backupsCryptoKeyVersion;
+
   /// Create time of the backup vault. A timestamp in RFC3339 UTC "Zulu" format. Examples: "2023-06-22T09:13:01.617Z".
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -195,37 +202,50 @@ class BackupVault extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Name of the Backup vault created in backup region.
   late final pulumi.Output<String> destinationBackupVault;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Encryption state of customer-managed encryption keys (CMEK) backups.
   late final pulumi.Output<String> encryptionState;
+
   /// Specifies the Key Management System (KMS) configuration to be used for
   /// backup encryption. Format:
   /// `projects/{{project}}/locations/{{location}}/kmsConfigs/{{kms_config}}`
   late final pulumi.Output<String?> kmsConfig;
+
   /// Labels as key value pairs. Example: `{ "owner": "Bob", "department": "finance", "purpose": "testing" }`.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Location (region) of the backup vault.
   late final pulumi.Output<String> location;
+
   /// The resource name of the backup vault. Needs to be unique per location.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Name of the Backup vault created in source region.
   late final pulumi.Output<String> sourceBackupVault;
+
   /// Region in which the backup vault is created.
   late final pulumi.Output<String> sourceRegion;
+
   /// The state of the Backup Vault.
   late final pulumi.Output<String> state;
 
@@ -238,28 +258,54 @@ class BackupVault extends pulumi.CustomResource {
     BackupVaultArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:netapp/backupVault:BackupVault',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:netapp/backupVault:BackupVault',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     backupRegion = registerOutput<String?>('backupRegion');
-    backupRetentionPolicy = registerOutput<BackupVaultBackupRetentionPolicy?>('backupRetentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupVaultBackupRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backupRetentionPolicy = registerOutput<BackupVaultBackupRetentionPolicy?>(
+      'backupRetentionPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BackupVaultBackupRetentionPolicy.fromMap,
+      ),
+    );
     backupVaultType = registerOutput<String>('backupVaultType');
     backupsCryptoKeyVersion = registerOutput<String>('backupsCryptoKeyVersion');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destinationBackupVault = registerOutput<String>('destinationBackupVault');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     encryptionState = registerOutput<String>('encryptionState');
     kmsConfig = registerOutput<String?>('kmsConfig');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     sourceBackupVault = registerOutput<String>('sourceBackupVault');
     sourceRegion = registerOutput<String>('sourceRegion');
     state = registerOutput<String>('state');
@@ -284,27 +330,53 @@ class BackupVault extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:netapp/backupVault:BackupVault',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:netapp/backupVault:BackupVault',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backupRegion = registerOutput<String?>('backupRegion');
-    backupRetentionPolicy = registerOutput<BackupVaultBackupRetentionPolicy?>('backupRetentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupVaultBackupRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backupRetentionPolicy = registerOutput<BackupVaultBackupRetentionPolicy?>(
+      'backupRetentionPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BackupVaultBackupRetentionPolicy.fromMap,
+      ),
+    );
     backupVaultType = registerOutput<String>('backupVaultType');
     backupsCryptoKeyVersion = registerOutput<String>('backupsCryptoKeyVersion');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destinationBackupVault = registerOutput<String>('destinationBackupVault');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     encryptionState = registerOutput<String>('encryptionState');
     kmsConfig = registerOutput<String?>('kmsConfig');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     sourceBackupVault = registerOutput<String>('sourceBackupVault');
     sourceRegion = registerOutput<String>('sourceRegion');
     this.state = registerOutput<String>('state');
@@ -317,25 +389,51 @@ class BackupVault extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     backupRegion = registerOutput<String?>('backupRegion');
-    backupRetentionPolicy = registerOutput<BackupVaultBackupRetentionPolicy?>('backupRetentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupVaultBackupRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backupRetentionPolicy = registerOutput<BackupVaultBackupRetentionPolicy?>(
+      'backupRetentionPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BackupVaultBackupRetentionPolicy.fromMap,
+      ),
+    );
     backupVaultType = registerOutput<String>('backupVaultType');
     backupsCryptoKeyVersion = registerOutput<String>('backupsCryptoKeyVersion');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destinationBackupVault = registerOutput<String>('destinationBackupVault');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     encryptionState = registerOutput<String>('encryptionState');
     kmsConfig = registerOutput<String?>('kmsConfig');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     sourceBackupVault = registerOutput<String>('sourceBackupVault');
     sourceRegion = registerOutput<String>('sourceRegion');
     state = registerOutput<String>('state');

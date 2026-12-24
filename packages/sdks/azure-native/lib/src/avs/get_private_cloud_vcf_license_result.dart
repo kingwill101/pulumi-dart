@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPrivateCloudVcfLicense.
-class GetPrivateCloudVcfLicenseResult {
+class const GetPrivateCloudVcfLicenseResult({
   /// License kind
-  final String? kind;
+  final String? kind,
+
   /// The state of the license provisioning
-  final String? provisioningState;
-
-  /// Creates a new [GetPrivateCloudVcfLicenseResult].
-  /// [kind] License kind
-  /// [provisioningState] The state of the license provisioning
-  const GetPrivateCloudVcfLicenseResult({
-    this.kind,
-    this.provisioningState,
-  });
-
+  final String? provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': ?kind,
@@ -23,10 +17,13 @@ class GetPrivateCloudVcfLicenseResult {
     };
   }
 
-  factory GetPrivateCloudVcfLicenseResult.fromMap(Map<String, dynamic> map) {
-    return GetPrivateCloudVcfLicenseResult(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

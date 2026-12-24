@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_identity_feedback_attributes_args.dart';
 import 'email_identity_feedback_attributes_state.dart';
 
@@ -159,8 +160,10 @@ import 'email_identity_feedback_attributes_state.dart';
 class EmailIdentityFeedbackAttributes extends pulumi.CustomResource {
   /// Sets the feedback forwarding configuration for the identity.
   late final pulumi.Output<bool?> emailForwardingEnabled;
+
   /// Email identity.
   late final pulumi.Output<String> emailIdentity;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -173,11 +176,11 @@ class EmailIdentityFeedbackAttributes extends pulumi.CustomResource {
     EmailIdentityFeedbackAttributesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/emailIdentityFeedbackAttributes:EmailIdentityFeedbackAttributes',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/emailIdentityFeedbackAttributes:EmailIdentityFeedbackAttributes',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     emailForwardingEnabled = registerOutput<bool?>('emailForwardingEnabled');
     emailIdentity = registerOutput<String>('emailIdentity');
     region = registerOutput<String>('region');
@@ -202,11 +205,11 @@ class EmailIdentityFeedbackAttributes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/emailIdentityFeedbackAttributes:EmailIdentityFeedbackAttributes',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/emailIdentityFeedbackAttributes:EmailIdentityFeedbackAttributes',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     emailForwardingEnabled = registerOutput<bool?>('emailForwardingEnabled');
     emailIdentity = registerOutput<String>('emailIdentity');
     region = registerOutput<String>('region');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_default_network_tier_args.dart';
 import 'project_default_network_tier_state.dart';
 
@@ -130,6 +131,7 @@ class ProjectDefaultNetworkTier extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> networkTier;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -143,11 +145,11 @@ class ProjectDefaultNetworkTier extends pulumi.CustomResource {
     ProjectDefaultNetworkTierArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectDefaultNetworkTier:ProjectDefaultNetworkTier',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/projectDefaultNetworkTier:ProjectDefaultNetworkTier',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     networkTier = registerOutput<String>('networkTier');
     project = registerOutput<String>('project');
   }
@@ -171,11 +173,11 @@ class ProjectDefaultNetworkTier extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/projectDefaultNetworkTier:ProjectDefaultNetworkTier',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/projectDefaultNetworkTier:ProjectDefaultNetworkTier',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     networkTier = registerOutput<String>('networkTier');
     project = registerOutput<String>('project');
   }

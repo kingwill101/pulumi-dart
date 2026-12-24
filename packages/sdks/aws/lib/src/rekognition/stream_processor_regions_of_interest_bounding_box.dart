@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamProcessorRegionsOfInterestBoundingBox {
+class const StreamProcessorRegionsOfInterestBoundingBox({
   /// Height of the bounding box as a ratio of the overall image height.
-  final pulumi.Input<double?>? height;
+  final pulumi.Input<double?>? height,
+
   /// Left coordinate of the bounding box as a ratio of overall image width.
-  final pulumi.Input<double?>? left;
+  final pulumi.Input<double?>? left,
+
   /// Top coordinate of the bounding box as a ratio of overall image height.
-  final pulumi.Input<double?>? top;
+  final pulumi.Input<double?>? top,
+
   /// Width of the bounding box as a ratio of the overall image width.
-  final pulumi.Input<double?>? width;
-
-  /// Creates a new [StreamProcessorRegionsOfInterestBoundingBox].
-  /// [height] Height of the bounding box as a ratio of the overall image height.
-  /// [left] Left coordinate of the bounding box as a ratio of overall image width.
-  /// [top] Top coordinate of the bounding box as a ratio of overall image height.
-  /// [width] Width of the bounding box as a ratio of the overall image width.
-  const StreamProcessorRegionsOfInterestBoundingBox({
-    this.height,
-    this.left,
-    this.top,
-    this.width,
-  });
-
+  final pulumi.Input<double?>? width,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'height': ?height,
@@ -33,12 +24,12 @@ class StreamProcessorRegionsOfInterestBoundingBox {
     };
   }
 
-  factory StreamProcessorRegionsOfInterestBoundingBox.fromMap(Map<String, dynamic> map) {
-    return StreamProcessorRegionsOfInterestBoundingBox(
-      height: (() { final guardedValue = map['height']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      left: (() { final guardedValue = map['left']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      top: (() { final guardedValue = map['top']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      width: (() { final guardedValue = map['width']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      height: pulumi.decodeOptionalInput(map['height'], pulumi.decodeNumber),
+      left: pulumi.decodeOptionalInput(map['left'], pulumi.decodeNumber),
+      top: pulumi.decodeOptionalInput(map['top'], pulumi.decodeNumber),
+      width: pulumi.decodeOptionalInput(map['width'], pulumi.decodeNumber),
     );
   }
 }

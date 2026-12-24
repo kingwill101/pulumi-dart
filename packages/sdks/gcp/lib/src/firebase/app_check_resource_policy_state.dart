@@ -3,14 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AppCheckResourcePolicy resources.
-class AppCheckResourcePolicyState {
+class const AppCheckResourcePolicyState({
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The App Check enforcement mode for a service supported by App Check. This will override the EnforcementMode setting on the service.
   /// Valid values are:
   /// (Unset)
@@ -38,45 +39,31 @@ class AppCheckResourcePolicyState {
   /// If your app has not launched yet, you should enable enforcement immediately, since there are no outdated
   /// clients in use.
   /// Possible values are: `UNENFORCED`, `ENFORCED`.
-  final pulumi.Input<String?>? enforcementMode;
+  final pulumi.Input<String?>? enforcementMode,
+
   /// This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The server-generated UID for the Resource Policy.
-  final pulumi.Input<String?>? resourcePolicyId;
+  final pulumi.Input<String?>? resourcePolicyId,
+
   /// The identifier of the service to configure a Resource Policy for.
   /// Currently, the following service IDs are supported:
   /// * `oauth2.googleapis.com` (Google Identity for iOS)
-  final pulumi.Input<String?>? serviceId;
+  final pulumi.Input<String?>? serviceId,
+
   /// Service specific name of the resource object to which this policy applies, in the format:
   /// * iOS OAuth clients (Google Identity for iOS):
   /// `//oauth2.googleapis.com/projects/{project_number}/oauthClients/{oauthClientId}`
-  final pulumi.Input<String?>? targetResource;
+  final pulumi.Input<String?>? targetResource,
+
   /// Output only. Timestamp when this resource policy configuration object was most recently updated.
-  final pulumi.Input<String?>? updateTime;
-
-  /// Creates a new [AppCheckResourcePolicyState].
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [enforcementMode] The App Check enforcement mode for a service supported by App Check. This will override the EnforcementMode setting on the service.
-  /// [etag] This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [resourcePolicyId] The server-generated UID for the Resource Policy.
-  /// [serviceId] The identifier of the service to configure a Resource Policy for.
-  /// [targetResource] Service specific name of the resource object to which this policy applies, in the format:
-  /// [updateTime] Output only. Timestamp when this resource policy configuration object was most recently updated.
-  const AppCheckResourcePolicyState({
-    this.deletionPolicy,
-    this.enforcementMode,
-    this.etag,
-    this.project,
-    this.resourcePolicyId,
-    this.serviceId,
-    this.targetResource,
-    this.updateTime,
-  });
-
+  final pulumi.Input<String?>? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
@@ -90,16 +77,34 @@ class AppCheckResourcePolicyState {
     };
   }
 
-  factory AppCheckResourcePolicyState.fromMap(Map<String, dynamic> map) {
-    return AppCheckResourcePolicyState(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enforcementMode: (() { final guardedValue = map['enforcementMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourcePolicyId: (() { final guardedValue = map['resourcePolicyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceId: (() { final guardedValue = map['serviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetResource: (() { final guardedValue = map['targetResource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      enforcementMode: pulumi.decodeOptionalInput(
+        map['enforcementMode'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      resourcePolicyId: pulumi.decodeOptionalInput(
+        map['resourcePolicyId'],
+        pulumi.decodeString,
+      ),
+      serviceId: pulumi.decodeOptionalInput(
+        map['serviceId'],
+        pulumi.decodeString,
+      ),
+      targetResource: pulumi.decodeOptionalInput(
+        map['targetResource'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

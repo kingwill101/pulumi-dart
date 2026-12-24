@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_insights_configuration_args.dart';
 import 'security_insights_configuration_state.dart';
 
@@ -127,6 +128,7 @@ import 'security_insights_configuration_state.dart';
 class SecurityInsightsConfiguration extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Enable or disable scans for the account.
   late final pulumi.Output<bool> scansEnabled;
 
@@ -139,11 +141,11 @@ class SecurityInsightsConfiguration extends pulumi.CustomResource {
     SecurityInsightsConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     scansEnabled = registerOutput<bool>('scansEnabled');
   }
@@ -167,11 +169,11 @@ class SecurityInsightsConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/securityInsightsConfiguration:SecurityInsightsConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     scansEnabled = registerOutput<bool>('scansEnabled');
   }

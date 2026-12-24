@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for MulticastGroupSource.
 /// {@endtemplate}
 /// {@macro pulumi_ec2transitgateway_multicast_group_source_multicast_group_source_args_doc}
-class MulticastGroupSourceArgs {
+class const MulticastGroupSourceArgs({
   /// The IP address assigned to the transit gateway multicast group.
-  final pulumi.Input<String> groupIpAddress;
+  required final pulumi.Input<String> groupIpAddress,
+
   /// The group members' network interface ID to register with the transit gateway multicast group.
-  final pulumi.Input<String> networkInterfaceId;
+  required final pulumi.Input<String> networkInterfaceId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ID of the transit gateway multicast domain.
-  final pulumi.Input<String> transitGatewayMulticastDomainId;
-
-  /// Creates a new [MulticastGroupSourceArgs].
-  /// [groupIpAddress] The IP address assigned to the transit gateway multicast group.
-  /// [networkInterfaceId] The group members' network interface ID to register with the transit gateway multicast group.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [transitGatewayMulticastDomainId] The ID of the transit gateway multicast domain.
-  const MulticastGroupSourceArgs({
-    required this.groupIpAddress,
-    required this.networkInterfaceId,
-    this.region,
-    required this.transitGatewayMulticastDomainId,
-  });
-
+  required final pulumi.Input<String> transitGatewayMulticastDomainId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupIpAddress': groupIpAddress,
@@ -37,12 +28,21 @@ class MulticastGroupSourceArgs {
     };
   }
 
-  factory MulticastGroupSourceArgs.fromMap(Map<String, dynamic> map) {
-    return MulticastGroupSourceArgs(
-      groupIpAddress: pulumi.Input.fromValue(map['groupIpAddress'] as String),
-      networkInterfaceId: pulumi.Input.fromValue(map['networkInterfaceId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transitGatewayMulticastDomainId: pulumi.Input.fromValue(map['transitGatewayMulticastDomainId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupIpAddress: pulumi.decodeInput(
+        map['groupIpAddress'],
+        pulumi.decodeString,
+      ),
+      networkInterfaceId: pulumi.decodeInput(
+        map['networkInterfaceId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      transitGatewayMulticastDomainId: pulumi.decodeInput(
+        map['transitGatewayMulticastDomainId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

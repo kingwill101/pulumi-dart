@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Solution builder extension (SBE) partner properties object.
-class SbePartnerProperties {
+class const SbePartnerProperties({
   /// SBE partner property name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// SBE partner property value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [SbePartnerProperties].
-  /// [name] SBE partner property name.
-  /// [value] SBE partner property value.
-  const SbePartnerProperties({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory SbePartnerProperties.fromMap(Map<String, dynamic> map) {
-    return SbePartnerProperties(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

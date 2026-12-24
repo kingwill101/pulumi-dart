@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   metricTypeUnspecified("METRIC_TYPE_UNSPECIFIED"),
   eventErrorRate("EVENT_ERROR_RATE"),
   eventWarningRate("EVENT_WARNING_RATE"),
@@ -13,16 +15,22 @@ enum EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType implements pulumi.P
   taskAverageDuration("TASK_AVERAGE_DURATION"),
   taskPercentileDuration("TASK_PERCENTILE_DURATION");
 
-  const EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType fromValue(String value) {
-    for (final item in EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType value: $value');
-  }
+  static EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType fromValue(
+    String value,
+  ) => switch (value) {
+    "METRIC_TYPE_UNSPECIFIED" => .metricTypeUnspecified,
+    "EVENT_ERROR_RATE" => .eventErrorRate,
+    "EVENT_WARNING_RATE" => .eventWarningRate,
+    "TASK_ERROR_RATE" => .taskErrorRate,
+    "TASK_WARNING_RATE" => .taskWarningRate,
+    "TASK_RATE" => .taskRate,
+    "EVENT_RATE" => .eventRate,
+    "EVENT_AVERAGE_DURATION" => .eventAverageDuration,
+    "EVENT_PERCENTILE_DURATION" => .eventPercentileDuration,
+    "TASK_AVERAGE_DURATION" => .taskAverageDuration,
+    "TASK_PERCENTILE_DURATION" => .taskPercentileDuration,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmEventbusProtoWorkflowAlertConfigMetricType value: $value',
+    ),
+  };
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContainers.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_containers_get_containers_args_doc}
-class GetContainersArgs {
+class const GetContainersArgs({
   /// A prefix match used for the Storage Container `name` field.
-  final pulumi.Input<String?>? namePrefix;
+  final pulumi.Input<String?>? namePrefix,
+
   /// The ID of the Storage Account that the Storage Containers reside in.
-  final pulumi.Input<String> storageAccountId;
-
-  /// Creates a new [GetContainersArgs].
-  /// [namePrefix] A prefix match used for the Storage Container `name` field.
-  /// [storageAccountId] The ID of the Storage Account that the Storage Containers reside in.
-  const GetContainersArgs({
-    this.namePrefix,
-    required this.storageAccountId,
-  });
-
+  required final pulumi.Input<String> storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namePrefix': ?namePrefix,
@@ -27,10 +20,16 @@ class GetContainersArgs {
     };
   }
 
-  factory GetContainersArgs.fromMap(Map<String, dynamic> map) {
-    return GetContainersArgs(
-      namePrefix: (() { final guardedValue = map['namePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namePrefix: pulumi.decodeOptionalInput(
+        map['namePrefix'],
+        pulumi.decodeString,
+      ),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

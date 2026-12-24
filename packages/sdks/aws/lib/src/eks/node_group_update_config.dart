@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeGroupUpdateConfig {
+class const NodeGroupUpdateConfig({
   /// Desired max number of unavailable worker nodes during node group update.
-  final pulumi.Input<int?>? maxUnavailable;
+  final pulumi.Input<int?>? maxUnavailable,
+
   /// Desired max percentage of unavailable worker nodes during node group update.
-  final pulumi.Input<int?>? maxUnavailablePercentage;
+  final pulumi.Input<int?>? maxUnavailablePercentage,
+
   /// Strategy to use for updating the node group. Valid values: `MINIMAL` and `DEFAULT`.
-  final pulumi.Input<String?>? updateStrategy;
-
-  /// Creates a new [NodeGroupUpdateConfig].
-  /// [maxUnavailable] Desired max number of unavailable worker nodes during node group update.
-  /// [maxUnavailablePercentage] Desired max percentage of unavailable worker nodes during node group update.
-  /// [updateStrategy] Strategy to use for updating the node group. Valid values: `MINIMAL` and `DEFAULT`.
-  const NodeGroupUpdateConfig({
-    this.maxUnavailable,
-    this.maxUnavailablePercentage,
-    this.updateStrategy,
-  });
-
+  final pulumi.Input<String?>? updateStrategy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxUnavailable': ?maxUnavailable,
@@ -28,11 +20,20 @@ class NodeGroupUpdateConfig {
     };
   }
 
-  factory NodeGroupUpdateConfig.fromMap(Map<String, dynamic> map) {
-    return NodeGroupUpdateConfig(
-      maxUnavailable: (() { final guardedValue = map['maxUnavailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxUnavailablePercentage: (() { final guardedValue = map['maxUnavailablePercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      updateStrategy: (() { final guardedValue = map['updateStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxUnavailable: pulumi.decodeOptionalInput(
+        map['maxUnavailable'],
+        pulumi.decodeInt,
+      ),
+      maxUnavailablePercentage: pulumi.decodeOptionalInput(
+        map['maxUnavailablePercentage'],
+        pulumi.decodeInt,
+      ),
+      updateStrategy: pulumi.decodeOptionalInput(
+        map['updateStrategy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

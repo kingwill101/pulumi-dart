@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_args.dart';
 import 'get_app_result.dart';
 import 'get_environment_args.dart';
@@ -145,11 +146,13 @@ pulumi.Output<GetAppResult> getAppOutput(
   GetAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerapp/getApp:getApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerapp/getApp:getApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container App Environment.
@@ -292,11 +295,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerapp/getEnvironment:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerapp/getEnvironment:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container App Environment Certificate.
@@ -471,11 +476,13 @@ pulumi.Output<GetEnvironmentCertificateResult> getEnvironmentCertificateOutput(
   GetEnvironmentCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerapp/getEnvironmentCertificate:getEnvironmentCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerapp/getEnvironmentCertificate:getEnvironmentCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentCertificateResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container App Environment Storage.
@@ -650,9 +657,11 @@ pulumi.Output<GetEnvironmentStorageResult> getEnvironmentStorageOutput(
   GetEnvironmentStorageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerapp/getEnvironmentStorage:getEnvironmentStorage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentStorageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerapp/getEnvironmentStorage:getEnvironmentStorage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentStorageResult.fromMap);
 }

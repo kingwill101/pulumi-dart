@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details that are applicable when `sso_mode` == `SAML_SSO`.
-class SamlSsoInfoCloudidentityV1beta1 {
+class const SamlSsoInfoCloudidentityV1beta1({
   /// Name of the `InboundSamlSsoProfile` to use. Must be of the form `inboundSamlSsoProfiles/{inbound_saml_sso_profile}`.
-  final pulumi.Input<String> inboundSamlSsoProfile;
-
-  /// Creates a new [SamlSsoInfoCloudidentityV1beta1].
-  /// [inboundSamlSsoProfile] Name of the `InboundSamlSsoProfile` to use. Must be of the form `inboundSamlSsoProfiles/{inbound_saml_sso_profile}`.
-  const SamlSsoInfoCloudidentityV1beta1({
-    required this.inboundSamlSsoProfile,
-  });
-
+  required final pulumi.Input<String> inboundSamlSsoProfile,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inboundSamlSsoProfile': inboundSamlSsoProfile,
-    };
+    return <String, dynamic>{'inboundSamlSsoProfile': inboundSamlSsoProfile};
   }
 
-  factory SamlSsoInfoCloudidentityV1beta1.fromMap(Map<String, dynamic> map) {
-    return SamlSsoInfoCloudidentityV1beta1(
-      inboundSamlSsoProfile: pulumi.Input.fromValue(map['inboundSamlSsoProfile'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inboundSamlSsoProfile: pulumi.decodeInput(
+        map['inboundSamlSsoProfile'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

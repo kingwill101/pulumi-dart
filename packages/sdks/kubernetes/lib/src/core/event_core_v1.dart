@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'event_args.dart';
 import 'event_series.dart';
@@ -9,36 +10,52 @@ import 'object_reference.dart';
 class EventCoreV1 extends pulumi.CustomResource {
   /// What action was taken/failed regarding to the Regarding object.
   late final pulumi.Output<String> action;
+
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// The number of times this event has occurred.
   late final pulumi.Output<int> count;
+
   /// Time when this Event was first observed.
   late final pulumi.Output<String> eventTime;
+
   /// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
   late final pulumi.Output<String> firstTimestamp;
+
   /// The object that this event is about.
   late final pulumi.Output<ObjectReference> involvedObject;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// The time at which the most recent occurrence of this event was recorded.
   late final pulumi.Output<String> lastTimestamp;
+
   /// A human-readable description of the status of this operation.
   late final pulumi.Output<String> message;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
   late final pulumi.Output<String> reason;
+
   /// Optional secondary object for more complex actions.
   late final pulumi.Output<ObjectReference> related;
+
   /// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
   late final pulumi.Output<String> reportingComponent;
+
   /// ID of the controller instance, e.g. `kubelet-xyzf`.
   late final pulumi.Output<String> reportingInstance;
+
   /// Data about the Event series this event represents or nil if it's a singleton Event.
   late final pulumi.Output<EventSeries> series;
+
   /// The component reporting this event. Should be a short machine understandable string.
   late final pulumi.Output<EventSource> source;
+
   /// Type of this event (Normal, Warning), new types could be added in the future
   late final pulumi.Output<String> type;
 
@@ -51,27 +68,44 @@ class EventCoreV1 extends pulumi.CustomResource {
     EventArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:core/v1:Event',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:core/v1:Event',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     apiVersion = registerOutput<String>('apiVersion');
     count = registerOutput<int>('count');
     eventTime = registerOutput<String>('eventTime');
     firstTimestamp = registerOutput<String>('firstTimestamp');
-    involvedObject = registerOutput<ObjectReference>('involvedObject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    involvedObject = registerOutput<ObjectReference>(
+      'involvedObject',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectReference.fromMap),
+    );
     kind = registerOutput<String>('kind');
     lastTimestamp = registerOutput<String>('lastTimestamp');
     message = registerOutput<String>('message');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
     reason = registerOutput<String>('reason');
-    related = registerOutput<ObjectReference>('related', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    related = registerOutput<ObjectReference>(
+      'related',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectReference.fromMap),
+    );
     reportingComponent = registerOutput<String>('reportingComponent');
     reportingInstance = registerOutput<String>('reportingInstance');
-    series = registerOutput<EventSeries>('series', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSeries.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<EventSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    series = registerOutput<EventSeries>(
+      'series',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, EventSeries.fromMap),
+    );
+    source = registerOutput<EventSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, EventSource.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -89,17 +123,34 @@ class EventCoreV1 extends pulumi.CustomResource {
     count = registerOutput<int>('count');
     eventTime = registerOutput<String>('eventTime');
     firstTimestamp = registerOutput<String>('firstTimestamp');
-    involvedObject = registerOutput<ObjectReference>('involvedObject', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    involvedObject = registerOutput<ObjectReference>(
+      'involvedObject',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectReference.fromMap),
+    );
     kind = registerOutput<String>('kind');
     lastTimestamp = registerOutput<String>('lastTimestamp');
     message = registerOutput<String>('message');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
     reason = registerOutput<String>('reason');
-    related = registerOutput<ObjectReference>('related', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    related = registerOutput<ObjectReference>(
+      'related',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectReference.fromMap),
+    );
     reportingComponent = registerOutput<String>('reportingComponent');
     reportingInstance = registerOutput<String>('reportingInstance');
-    series = registerOutput<EventSeries>('series', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSeries.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<EventSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    series = registerOutput<EventSeries>(
+      'series',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, EventSeries.fromMap),
+    );
+    source = registerOutput<EventSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, EventSource.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

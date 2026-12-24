@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hbase_cluster_args.dart';
 import 'hbase_cluster_component_version.dart';
 import 'hbase_cluster_compute_isolation.dart';
@@ -540,46 +541,68 @@ import 'hbase_cluster_storage_account_gen2.dart';
 class HBaseCluster extends pulumi.CustomResource {
   /// Specifies the Version of HDInsights which should be used for this Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterVersion;
+
   /// A `componentVersion` block as defined below.
   late final pulumi.Output<HBaseClusterComponentVersion> componentVersion;
+
   /// A `computeIsolation` block as defined below.
   late final pulumi.Output<HBaseClusterComputeIsolation?> computeIsolation;
+
   /// One or more `diskEncryption` block as defined below.
   late final pulumi.Output<List<HBaseClusterDiskEncryption>?> diskEncryptions;
+
   /// An `extension` block as defined below.
   late final pulumi.Output<HBaseClusterExtension?> extension;
+
   /// A `gateway` block as defined below.
   late final pulumi.Output<HBaseClusterGateway> gateway;
+
   /// The HTTPS Connectivity Endpoint for this HDInsight HBase Cluster.
   late final pulumi.Output<String> httpsEndpoint;
+
   /// Specifies the Azure Region which this HDInsight HBase Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `metastores` block as defined below.
   late final pulumi.Output<HBaseClusterMetastores?> metastores;
+
   /// A `monitor` block as defined below.
   late final pulumi.Output<HBaseClusterMonitor?> monitor;
+
   /// Specifies the name for this HDInsight HBase Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `network` block as defined below.
   late final pulumi.Output<HBaseClusterNetwork?> network;
+
   /// A `privateLinkConfiguration` block as defined below.
-  late final pulumi.Output<HBaseClusterPrivateLinkConfiguration?> privateLinkConfiguration;
+  late final pulumi.Output<HBaseClusterPrivateLinkConfiguration?>
+  privateLinkConfiguration;
+
   /// Specifies the name of the Resource Group in which this HDInsight HBase Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `roles` block as defined below.
   late final pulumi.Output<HBaseClusterRoles> roles;
+
   /// A `securityProfile` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<HBaseClusterSecurityProfile?> securityProfile;
+
   /// The SSH Connectivity Endpoint for this HDInsight HBase Cluster.
   late final pulumi.Output<String> sshEndpoint;
+
   /// A `storageAccountGen2` block as defined below.
   late final pulumi.Output<HBaseClusterStorageAccountGen2?> storageAccountGen2;
+
   /// One or more `storageAccount` block as defined below.
   late final pulumi.Output<List<HBaseClusterStorageAccount>?> storageAccounts;
+
   /// A map of Tags which should be assigned to this HDInsight HBase Cluster.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Tier which should be used for this HDInsight HBase Cluster. Possible values are `Standard` or `Premium`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> tier;
+
   /// The minimal supported TLS version. Possible values are 1.0, 1.1 or 1.2. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Starting on June 30, 2020, Azure HDInsight will enforce TLS 1.2 or later versions for all HTTPS connections. For more information, see [Azure HDInsight TLS 1.2 Enforcement](https://azure.microsoft.com/en-us/updates/azure-hdinsight-tls-12-enforcement/).
@@ -594,31 +617,104 @@ class HBaseCluster extends pulumi.CustomResource {
     HBaseClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hdinsight/hBaseCluster:HBaseCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:hdinsight/hBaseCluster:HBaseCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<HBaseClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<HBaseClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<HBaseClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HBaseClusterDiskEncryption>(guardedValue, (value) => HBaseClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    extension = registerOutput<HBaseClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<HBaseClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<HBaseClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<HBaseClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<HBaseClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HBaseClusterDiskEncryption.fromMap),
+      ),
+    );
+    extension = registerOutput<HBaseClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterExtension.fromMap),
+    );
+    gateway = registerOutput<HBaseClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<HBaseClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<HBaseClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<HBaseClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<HBaseClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterMonitor.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<HBaseClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<HBaseClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<HBaseClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<HBaseClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HBaseClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    roles = registerOutput<HBaseClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<HBaseClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<HBaseClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<HBaseClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterSecurityProfile.fromMap),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<HBaseClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<HBaseClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HBaseClusterStorageAccount>(guardedValue, (value) => HBaseClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<HBaseClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<HBaseClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HBaseClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }
@@ -642,31 +738,104 @@ class HBaseCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hdinsight/hBaseCluster:HBaseCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:hdinsight/hBaseCluster:HBaseCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<HBaseClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<HBaseClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<HBaseClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HBaseClusterDiskEncryption>(guardedValue, (value) => HBaseClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    extension = registerOutput<HBaseClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<HBaseClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<HBaseClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<HBaseClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<HBaseClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HBaseClusterDiskEncryption.fromMap),
+      ),
+    );
+    extension = registerOutput<HBaseClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterExtension.fromMap),
+    );
+    gateway = registerOutput<HBaseClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<HBaseClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<HBaseClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<HBaseClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<HBaseClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterMonitor.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<HBaseClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<HBaseClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<HBaseClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<HBaseClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HBaseClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    roles = registerOutput<HBaseClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<HBaseClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<HBaseClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<HBaseClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterSecurityProfile.fromMap),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<HBaseClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<HBaseClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HBaseClusterStorageAccount>(guardedValue, (value) => HBaseClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<HBaseClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<HBaseClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HBaseClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }
@@ -681,25 +850,98 @@ class HBaseCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<HBaseClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<HBaseClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<HBaseClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HBaseClusterDiskEncryption>(guardedValue, (value) => HBaseClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    extension = registerOutput<HBaseClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<HBaseClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<HBaseClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<HBaseClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<HBaseClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HBaseClusterDiskEncryption.fromMap),
+      ),
+    );
+    extension = registerOutput<HBaseClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterExtension.fromMap),
+    );
+    gateway = registerOutput<HBaseClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<HBaseClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<HBaseClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    network = registerOutput<HBaseClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<HBaseClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<HBaseClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<HBaseClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterMonitor.fromMap),
+    );
+    name = registerOutput<String>('name');
+    network = registerOutput<HBaseClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<HBaseClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HBaseClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    roles = registerOutput<HBaseClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<HBaseClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    roles = registerOutput<HBaseClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<HBaseClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HBaseClusterSecurityProfile.fromMap),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<HBaseClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HBaseClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<HBaseClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HBaseClusterStorageAccount>(guardedValue, (value) => HBaseClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<HBaseClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HBaseClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<HBaseClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HBaseClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }

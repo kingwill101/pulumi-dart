@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The variable to be scrubbed from the logs.
-enum ScrubbingRuleEntryMatchVariable implements pulumi.PulumiEnum<String> {
+enum ScrubbingRuleEntryMatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   requestIPAddress("RequestIPAddress"),
   requestUri("RequestUri"),
   queryStringArgNames("QueryStringArgNames");
 
-  const ScrubbingRuleEntryMatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScrubbingRuleEntryMatchVariable fromValue(String value) {
-    for (final item in ScrubbingRuleEntryMatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScrubbingRuleEntryMatchVariable value: $value');
-  }
+  static ScrubbingRuleEntryMatchVariable fromValue(String value) =>
+      switch (value) {
+        "RequestIPAddress" => .requestIPAddress,
+        "RequestUri" => .requestUri,
+        "QueryStringArgNames" => .queryStringArgNames,
+        _ => throw ArgumentError(
+          'Unknown ScrubbingRuleEntryMatchVariable value: $value',
+        ),
+      };
 }

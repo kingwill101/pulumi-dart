@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlaybookActionProperties {
+class const PlaybookActionProperties({
   /// The resource id of the playbook resource.
-  final pulumi.Input<String> logicAppResourceId;
+  required final pulumi.Input<String> logicAppResourceId,
+
   /// The tenant id of the playbook resource.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [PlaybookActionProperties].
-  /// [logicAppResourceId] The resource id of the playbook resource.
-  /// [tenantId] The tenant id of the playbook resource.
-  const PlaybookActionProperties({
-    required this.logicAppResourceId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logicAppResourceId': logicAppResourceId,
@@ -23,10 +16,16 @@ class PlaybookActionProperties {
     };
   }
 
-  factory PlaybookActionProperties.fromMap(Map<String, dynamic> map) {
-    return PlaybookActionProperties(
-      logicAppResourceId: pulumi.Input.fromValue(map['logicAppResourceId'] as String),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logicAppResourceId: pulumi.decodeInput(
+        map['logicAppResourceId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

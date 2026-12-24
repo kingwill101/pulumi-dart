@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_args.dart';
 import 'policy_definition.dart';
 import 'policy_state.dart';
@@ -160,12 +161,16 @@ import 'policy_state.dart';
 class Policy extends pulumi.CustomResource {
   /// Date the policy was created.
   late final pulumi.Output<String> createdDate;
+
   /// Definition of the policy. See Definition below.
   late final pulumi.Output<PolicyDefinition> definition;
+
   /// Policy ID of the policy.
   late final pulumi.Output<String> policyId;
+
   /// Policy Store ID of the policy store.
   late final pulumi.Output<String> policyStoreId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -173,18 +178,19 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_verifiedpermissions_policy_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:verifiedpermissions/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:verifiedpermissions/policy:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     createdDate = registerOutput<String>('createdDate');
-    definition = registerOutput<PolicyDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<PolicyDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyDefinition.fromMap),
+    );
     policyId = registerOutput<String>('policyId');
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
@@ -209,13 +215,17 @@ class Policy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedpermissions/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:verifiedpermissions/policy:Policy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdDate = registerOutput<String>('createdDate');
-    definition = registerOutput<PolicyDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<PolicyDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyDefinition.fromMap),
+    );
     policyId = registerOutput<String>('policyId');
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
@@ -231,7 +241,11 @@ class Policy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdDate = registerOutput<String>('createdDate');
-    definition = registerOutput<PolicyDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    definition = registerOutput<PolicyDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyDefinition.fromMap),
+    );
     policyId = registerOutput<String>('policyId');
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');

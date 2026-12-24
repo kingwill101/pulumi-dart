@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure FirstParty Managed Certificate provided by other first party resource providers to enable HTTPS.
-class AzureFirstPartyManagedCertificateParameters {
+class const AzureFirstPartyManagedCertificateParameters({
   /// The list of SANs.
-  final pulumi.Input<List<String>?>? subjectAlternativeNames;
+  final pulumi.Input<List<String>?>? subjectAlternativeNames,
+
   /// The type of the secret resource.
   /// Expected value is 'AzureFirstPartyManagedCertificate'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AzureFirstPartyManagedCertificateParameters].
-  /// [subjectAlternativeNames] The list of SANs.
-  /// [type] The type of the secret resource.
-  const AzureFirstPartyManagedCertificateParameters({
-    this.subjectAlternativeNames,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'subjectAlternativeNames': ?subjectAlternativeNames,
@@ -25,10 +18,13 @@ class AzureFirstPartyManagedCertificateParameters {
     };
   }
 
-  factory AzureFirstPartyManagedCertificateParameters.fromMap(Map<String, dynamic> map) {
-    return AzureFirstPartyManagedCertificateParameters(
-      subjectAlternativeNames: (() { final guardedValue = map['subjectAlternativeNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subjectAlternativeNames: pulumi.decodeOptionalInput(
+        map['subjectAlternativeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

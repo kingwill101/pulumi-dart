@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationFailureConditionalConditionalBranchCondition {
+class const V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationFailureConditionalConditionalBranchCondition({
   /// Expression string that is evaluated.
-  final pulumi.Input<String> expressionString;
-
-  /// Creates a new [V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationFailureConditionalConditionalBranchCondition].
-  /// [expressionString] Expression string that is evaluated.
-  const V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationFailureConditionalConditionalBranchCondition({
-    required this.expressionString,
-  });
-
+  required final pulumi.Input<String> expressionString,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expressionString': expressionString,
-    };
+    return <String, dynamic>{'expressionString': expressionString};
   }
 
-  factory V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationFailureConditionalConditionalBranchCondition.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationFailureConditionalConditionalBranchCondition(
-      expressionString: pulumi.Input.fromValue(map['expressionString'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressionString: pulumi.decodeInput(
+        map['expressionString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

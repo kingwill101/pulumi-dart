@@ -1,28 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bfd_configuration.dart';
 
 /// option A properties object
 class ExternalNetworkPropertiesOptionAProperties {
   /// BFD configuration properties
   final pulumi.Input<BfdConfiguration?>? bfdConfiguration;
+
   /// Egress Acl. ARM resource ID of Access Control Lists.
   final pulumi.Input<String?>? egressAclId;
+
   /// Ingress Acl. ARM resource ID of Access Control Lists.
   final pulumi.Input<String?>? ingressAclId;
+
   /// MTU to use for option A peering.
   final pulumi.Input<int?>? mtu;
+
   /// Peer ASN number.Example : 28
   final pulumi.Input<double> peerASN;
+
   /// IPv4 Address Prefix.
   final pulumi.Input<String?>? primaryIpv4Prefix;
+
   /// IPv6 Address Prefix.
   final pulumi.Input<String?>? primaryIpv6Prefix;
+
   /// Secondary IPv4 Address Prefix.
   final pulumi.Input<String?>? secondaryIpv4Prefix;
+
   /// Secondary IPv6 Address Prefix.
   final pulumi.Input<String?>? secondaryIpv6Prefix;
+
   /// Vlan identifier. Example : 501
   final pulumi.Input<int> vlanId;
 
@@ -37,7 +47,7 @@ class ExternalNetworkPropertiesOptionAProperties {
   /// [secondaryIpv4Prefix] Secondary IPv4 Address Prefix.
   /// [secondaryIpv6Prefix] Secondary IPv6 Address Prefix.
   /// [vlanId] Vlan identifier. Example : 501
-  ExternalNetworkPropertiesOptionAProperties({
+  new({
     this.bfdConfiguration,
     this.egressAclId,
     this.ingressAclId,
@@ -52,7 +62,11 @@ class ExternalNetworkPropertiesOptionAProperties {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'bfdConfiguration': ?pulumi.Input.mapOptionalInputValue<BfdConfiguration, Map<String, dynamic>>(bfdConfiguration, (value) => value.toMap()),
+      'bfdConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            BfdConfiguration,
+            Map<String, dynamic>
+          >(bfdConfiguration, (value) => value.toMap()),
       'egressAclId': ?egressAclId,
       'ingressAclId': ?ingressAclId,
       'mtu': ?mtu,
@@ -65,18 +79,39 @@ class ExternalNetworkPropertiesOptionAProperties {
     };
   }
 
-  factory ExternalNetworkPropertiesOptionAProperties.fromMap(Map<String, dynamic> map) {
-    return ExternalNetworkPropertiesOptionAProperties(
-      bfdConfiguration: (() { final guardedValue = map['bfdConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BfdConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      egressAclId: (() { final guardedValue = map['egressAclId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ingressAclId: (() { final guardedValue = map['ingressAclId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mtu: (() { final guardedValue = map['mtu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      peerASN: pulumi.Input.fromValue((map['peerASN'] as num).toDouble()),
-      primaryIpv4Prefix: (() { final guardedValue = map['primaryIpv4Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryIpv6Prefix: (() { final guardedValue = map['primaryIpv6Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryIpv4Prefix: (() { final guardedValue = map['secondaryIpv4Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryIpv6Prefix: (() { final guardedValue = map['secondaryIpv6Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vlanId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['vlanId'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bfdConfiguration: pulumi.decodeOptionalObjectInput(
+        map['bfdConfiguration'],
+        BfdConfiguration.fromMap,
+      ),
+      egressAclId: pulumi.decodeOptionalInput(
+        map['egressAclId'],
+        pulumi.decodeString,
+      ),
+      ingressAclId: pulumi.decodeOptionalInput(
+        map['ingressAclId'],
+        pulumi.decodeString,
+      ),
+      mtu: pulumi.decodeOptionalInput(map['mtu'], pulumi.decodeInt),
+      peerASN: pulumi.decodeInput(map['peerASN'], pulumi.decodeNumber),
+      primaryIpv4Prefix: pulumi.decodeOptionalInput(
+        map['primaryIpv4Prefix'],
+        pulumi.decodeString,
+      ),
+      primaryIpv6Prefix: pulumi.decodeOptionalInput(
+        map['primaryIpv6Prefix'],
+        pulumi.decodeString,
+      ),
+      secondaryIpv4Prefix: pulumi.decodeOptionalInput(
+        map['secondaryIpv4Prefix'],
+        pulumi.decodeString,
+      ),
+      secondaryIpv6Prefix: pulumi.decodeOptionalInput(
+        map['secondaryIpv6Prefix'],
+        pulumi.decodeString,
+      ),
+      vlanId: pulumi.decodeInput(map['vlanId'], pulumi.decodeInt),
     );
   }
 }

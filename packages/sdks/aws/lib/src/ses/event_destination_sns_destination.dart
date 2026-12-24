@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventDestinationSnsDestination {
+class const EventDestinationSnsDestination({
   /// ARN of the SNS topic
-  final pulumi.Input<String> topicArn;
-
-  /// Creates a new [EventDestinationSnsDestination].
-  /// [topicArn] ARN of the SNS topic
-  const EventDestinationSnsDestination({
-    required this.topicArn,
-  });
-
+  required final pulumi.Input<String> topicArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topicArn': topicArn,
-    };
+    return <String, dynamic>{'topicArn': topicArn};
   }
 
-  factory EventDestinationSnsDestination.fromMap(Map<String, dynamic> map) {
-    return EventDestinationSnsDestination(
-      topicArn: pulumi.Input.fromValue(map['topicArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      topicArn: pulumi.decodeInput(map['topicArn'], pulumi.decodeString),
     );
   }
 }

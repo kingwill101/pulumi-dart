@@ -1,4 +1,7 @@
-enum Method {
+import 'package:pulumi/pulumi.dart' as pulumi;
+
+enum Method(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueANY("ANY"),
   valueGET("GET"),
   valuePUT("PUT"),
@@ -8,15 +11,15 @@ enum Method {
   valueOPTIONS("OPTIONS"),
   valueHEAD("HEAD");
 
-  const Method(this.wireValue);
-  final String wireValue;
-
-  static Method fromValue(String value) {
-    for (final item in Method.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Method value: $value');
-  }
+  static Method fromValue(String value) => switch (value) {
+    "ANY" => .valueANY,
+    "GET" => .valueGET,
+    "PUT" => .valuePUT,
+    "POST" => .valuePOST,
+    "DELETE" => .valueDELETE,
+    "PATCH" => .valuePATCH,
+    "OPTIONS" => .valueOPTIONS,
+    "HEAD" => .valueHEAD,
+    _ => throw ArgumentError('Unknown Method value: $value'),
+  };
 }

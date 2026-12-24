@@ -6,64 +6,46 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RegisteredServer.
 /// {@endtemplate}
 /// {@macro pulumi_storagesync_registered_server_args_doc}
-class RegisteredServerArgs {
+class const RegisteredServerArgs({
   /// Registered Server Agent Version
-  final pulumi.Input<String?>? agentVersion;
+  final pulumi.Input<String?>? agentVersion,
+
   /// Server ServicePrincipal Id
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// Registered Server clusterId
-  final pulumi.Input<String?>? clusterId;
+  final pulumi.Input<String?>? clusterId,
+
   /// Registered Server clusterName
-  final pulumi.Input<String?>? clusterName;
+  final pulumi.Input<String?>? clusterName,
+
   /// Friendly Name
-  final pulumi.Input<String?>? friendlyName;
+  final pulumi.Input<String?>? friendlyName,
+
   /// Apply server with newly discovered ApplicationId if available.
-  final pulumi.Input<bool?>? identity;
+  final pulumi.Input<bool?>? identity,
+
   /// Registered Server last heart beat
-  final pulumi.Input<String?>? lastHeartBeat;
+  final pulumi.Input<String?>? lastHeartBeat,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Registered Server Certificate
-  final pulumi.Input<String?>? serverCertificate;
+  final pulumi.Input<String?>? serverCertificate,
+
   /// Registered Server serverId
-  final pulumi.Input<String?>? serverId;
+  final pulumi.Input<String?>? serverId,
+
   /// Registered Server OS Version
-  final pulumi.Input<String?>? serverOSVersion;
+  final pulumi.Input<String?>? serverOSVersion,
+
   /// Registered Server serverRole
-  final pulumi.Input<String?>? serverRole;
+  final pulumi.Input<String?>? serverRole,
+
   /// Name of Storage Sync Service resource.
-  final pulumi.Input<String> storageSyncServiceName;
-
-  /// Creates a new [RegisteredServerArgs].
-  /// [agentVersion] Registered Server Agent Version
-  /// [applicationId] Server ServicePrincipal Id
-  /// [clusterId] Registered Server clusterId
-  /// [clusterName] Registered Server clusterName
-  /// [friendlyName] Friendly Name
-  /// [identity] Apply server with newly discovered ApplicationId if available.
-  /// [lastHeartBeat] Registered Server last heart beat
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverCertificate] Registered Server Certificate
-  /// [serverId] Registered Server serverId
-  /// [serverOSVersion] Registered Server OS Version
-  /// [serverRole] Registered Server serverRole
-  /// [storageSyncServiceName] Name of Storage Sync Service resource.
-  const RegisteredServerArgs({
-    this.agentVersion,
-    this.applicationId,
-    this.clusterId,
-    this.clusterName,
-    this.friendlyName,
-    this.identity,
-    this.lastHeartBeat,
-    required this.resourceGroupName,
-    this.serverCertificate,
-    this.serverId,
-    this.serverOSVersion,
-    this.serverRole,
-    required this.storageSyncServiceName,
-  });
-
+  required final pulumi.Input<String> storageSyncServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentVersion': ?agentVersion,
@@ -82,21 +64,57 @@ class RegisteredServerArgs {
     };
   }
 
-  factory RegisteredServerArgs.fromMap(Map<String, dynamic> map) {
-    return RegisteredServerArgs(
-      agentVersion: (() { final guardedValue = map['agentVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterName: (() { final guardedValue = map['clusterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lastHeartBeat: (() { final guardedValue = map['lastHeartBeat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverCertificate: (() { final guardedValue = map['serverCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverId: (() { final guardedValue = map['serverId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverOSVersion: (() { final guardedValue = map['serverOSVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverRole: (() { final guardedValue = map['serverRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageSyncServiceName: pulumi.Input.fromValue(map['storageSyncServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentVersion: pulumi.decodeOptionalInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      clusterId: pulumi.decodeOptionalInput(
+        map['clusterId'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeOptionalInput(
+        map['clusterName'],
+        pulumi.decodeString,
+      ),
+      friendlyName: pulumi.decodeOptionalInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeOptionalInput(map['identity'], pulumi.decodeBool),
+      lastHeartBeat: pulumi.decodeOptionalInput(
+        map['lastHeartBeat'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverCertificate: pulumi.decodeOptionalInput(
+        map['serverCertificate'],
+        pulumi.decodeString,
+      ),
+      serverId: pulumi.decodeOptionalInput(
+        map['serverId'],
+        pulumi.decodeString,
+      ),
+      serverOSVersion: pulumi.decodeOptionalInput(
+        map['serverOSVersion'],
+        pulumi.decodeString,
+      ),
+      serverRole: pulumi.decodeOptionalInput(
+        map['serverRole'],
+        pulumi.decodeString,
+      ),
+      storageSyncServiceName: pulumi.decodeInput(
+        map['storageSyncServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

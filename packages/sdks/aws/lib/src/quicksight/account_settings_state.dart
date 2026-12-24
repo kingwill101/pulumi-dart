@@ -1,51 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_settings_timeouts.dart';
 
 /// Input properties used for looking up and filtering AccountSettings resources.
-class AccountSettingsState {
+class const AccountSettingsState({
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// Default namespace for this Amazon Web Services account. Currently, the default is `default`.
-  final pulumi.Input<String?>? defaultNamespace;
+  final pulumi.Input<String?>? defaultNamespace,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Whether to prevent the Amazon QuickSight account from being deleted. If `true`, it does not allow the account to be deleted and results in an error message if a user tries to make a DeleteAccountSubscription request. If `false`, it will allow the account to be deleted.
-  final pulumi.Input<bool?>? terminationProtectionEnabled;
-  final pulumi.Input<AccountSettingsTimeouts?>? timeouts;
-
-  /// Creates a new [AccountSettingsState].
-  /// [awsAccountId] AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  /// [defaultNamespace] Default namespace for this Amazon Web Services account. Currently, the default is `default`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [terminationProtectionEnabled] Whether to prevent the Amazon QuickSight account from being deleted. If `true`, it does not allow the account to be deleted and results in an error message if a user tries to make a DeleteAccountSubscription request. If `false`, it will allow the account to be deleted.
-  /// [timeouts] Optional.
-  const AccountSettingsState({
-    this.awsAccountId,
-    this.defaultNamespace,
-    this.region,
-    this.terminationProtectionEnabled,
-    this.timeouts,
-  });
-
+  final pulumi.Input<bool?>? terminationProtectionEnabled,
+  final pulumi.Input<AccountSettingsTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsAccountId': ?awsAccountId,
       'defaultNamespace': ?defaultNamespace,
       'region': ?region,
       'terminationProtectionEnabled': ?terminationProtectionEnabled,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<AccountSettingsTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountSettingsTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory AccountSettingsState.fromMap(Map<String, dynamic> map) {
-    return AccountSettingsState(
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultNamespace: (() { final guardedValue = map['defaultNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      terminationProtectionEnabled: (() { final guardedValue = map['terminationProtectionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountSettingsTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      defaultNamespace: pulumi.decodeOptionalInput(
+        map['defaultNamespace'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      terminationProtectionEnabled: pulumi.decodeOptionalInput(
+        map['terminationProtectionEnabled'],
+        pulumi.decodeBool,
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        AccountSettingsTimeouts.fromMap,
+      ),
     );
   }
 }

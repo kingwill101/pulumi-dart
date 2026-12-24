@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSource.
 /// {@endtemplate}
 /// {@macro pulumi_vmmigration_v1_get_source_args_doc}
-class GetSourceArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sourceId;
-
-  /// Creates a new [GetSourceArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [sourceId] Required.
-  const GetSourceArgs({
-    required this.location,
-    this.project,
-    required this.sourceId,
-  });
-
+class const GetSourceArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetSourceArgs {
     };
   }
 
-  factory GetSourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSourceArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceId: pulumi.Input.fromValue(map['sourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sourceId: pulumi.decodeInput(map['sourceId'], pulumi.decodeString),
     );
   }
 }

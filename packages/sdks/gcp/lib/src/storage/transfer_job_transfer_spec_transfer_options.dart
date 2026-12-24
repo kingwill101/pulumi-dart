@@ -1,52 +1,65 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'transfer_job_transfer_spec_transfer_options_metadata_options.dart';
 
-class TransferJobTransferSpecTransferOptions {
+class const TransferJobTransferSpecTransferOptions({
   /// Whether objects should be deleted from the source after they are transferred to the sink. Note that this option and `deleteObjectsUniqueInSink` are mutually exclusive.
-  final pulumi.Input<bool?>? deleteObjectsFromSourceAfterTransfer;
+  final pulumi.Input<bool?>? deleteObjectsFromSourceAfterTransfer,
+
   /// Whether objects that exist only in the sink should be deleted. Note that this option and
   /// `deleteObjectsFromSourceAfterTransfer` are mutually exclusive.
-  final pulumi.Input<bool?>? deleteObjectsUniqueInSink;
+  final pulumi.Input<bool?>? deleteObjectsUniqueInSink,
+
   /// Specifies the metadata options for running a transfer. Structure documented below.
-  final pulumi.Input<TransferJobTransferSpecTransferOptionsMetadataOptions?>? metadataOptions;
+  final pulumi.Input<TransferJobTransferSpecTransferOptionsMetadataOptions?>?
+  metadataOptions,
+
   /// Whether overwriting objects that already exist in the sink is allowed.
-  final pulumi.Input<bool?>? overwriteObjectsAlreadyExistingInSink;
+  final pulumi.Input<bool?>? overwriteObjectsAlreadyExistingInSink,
+
   /// When to overwrite objects that already exist in the sink. If not set, overwrite behavior is determined by `overwriteObjectsAlreadyExistingInSink`. Possible values: ALWAYS, DIFFERENT, NEVER.
-  final pulumi.Input<String?>? overwriteWhen;
-
-  /// Creates a new [TransferJobTransferSpecTransferOptions].
-  /// [deleteObjectsFromSourceAfterTransfer] Whether objects should be deleted from the source after they are transferred to the sink. Note that this option and `deleteObjectsUniqueInSink` are mutually exclusive.
-  /// [deleteObjectsUniqueInSink] Whether objects that exist only in the sink should be deleted. Note that this option and
-  /// [metadataOptions] Specifies the metadata options for running a transfer. Structure documented below.
-  /// [overwriteObjectsAlreadyExistingInSink] Whether overwriting objects that already exist in the sink is allowed.
-  /// [overwriteWhen] When to overwrite objects that already exist in the sink. If not set, overwrite behavior is determined by `overwriteObjectsAlreadyExistingInSink`. Possible values: ALWAYS, DIFFERENT, NEVER.
-  const TransferJobTransferSpecTransferOptions({
-    this.deleteObjectsFromSourceAfterTransfer,
-    this.deleteObjectsUniqueInSink,
-    this.metadataOptions,
-    this.overwriteObjectsAlreadyExistingInSink,
-    this.overwriteWhen,
-  });
-
+  final pulumi.Input<String?>? overwriteWhen,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'deleteObjectsFromSourceAfterTransfer': ?deleteObjectsFromSourceAfterTransfer,
+      'deleteObjectsFromSourceAfterTransfer':
+          ?deleteObjectsFromSourceAfterTransfer,
       'deleteObjectsUniqueInSink': ?deleteObjectsUniqueInSink,
-      'metadataOptions': ?pulumi.Input.mapOptionalInputValue<TransferJobTransferSpecTransferOptionsMetadataOptions, Map<String, dynamic>>(metadataOptions, (value) => value.toMap()),
-      'overwriteObjectsAlreadyExistingInSink': ?overwriteObjectsAlreadyExistingInSink,
+      'metadataOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            TransferJobTransferSpecTransferOptionsMetadataOptions,
+            Map<String, dynamic>
+          >(metadataOptions, (value) => value.toMap()),
+      'overwriteObjectsAlreadyExistingInSink':
+          ?overwriteObjectsAlreadyExistingInSink,
       'overwriteWhen': ?overwriteWhen,
     };
   }
 
-  factory TransferJobTransferSpecTransferOptions.fromMap(Map<String, dynamic> map) {
-    return TransferJobTransferSpecTransferOptions(
-      deleteObjectsFromSourceAfterTransfer: (() { final guardedValue = map['deleteObjectsFromSourceAfterTransfer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      deleteObjectsUniqueInSink: (() { final guardedValue = map['deleteObjectsUniqueInSink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      metadataOptions: (() { final guardedValue = map['metadataOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TransferJobTransferSpecTransferOptionsMetadataOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      overwriteObjectsAlreadyExistingInSink: (() { final guardedValue = map['overwriteObjectsAlreadyExistingInSink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      overwriteWhen: (() { final guardedValue = map['overwriteWhen']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteObjectsFromSourceAfterTransfer: pulumi.decodeOptionalInput(
+        map['deleteObjectsFromSourceAfterTransfer'],
+        pulumi.decodeBool,
+      ),
+      deleteObjectsUniqueInSink: pulumi.decodeOptionalInput(
+        map['deleteObjectsUniqueInSink'],
+        pulumi.decodeBool,
+      ),
+      metadataOptions: pulumi.decodeOptionalObjectInput(
+        map['metadataOptions'],
+        TransferJobTransferSpecTransferOptionsMetadataOptions.fromMap,
+      ),
+      overwriteObjectsAlreadyExistingInSink: pulumi.decodeOptionalInput(
+        map['overwriteObjectsAlreadyExistingInSink'],
+        pulumi.decodeBool,
+      ),
+      overwriteWhen: pulumi.decodeOptionalInput(
+        map['overwriteWhen'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

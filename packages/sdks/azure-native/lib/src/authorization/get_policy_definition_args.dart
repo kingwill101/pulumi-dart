@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicyDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_policy_definition_args_doc}
-class GetPolicyDefinitionArgs {
+class const GetPolicyDefinitionArgs({
   /// The name of the policy definition to get.
-  final pulumi.Input<String> policyDefinitionName;
-
-  /// Creates a new [GetPolicyDefinitionArgs].
-  /// [policyDefinitionName] The name of the policy definition to get.
-  const GetPolicyDefinitionArgs({
-    required this.policyDefinitionName,
-  });
-
+  required final pulumi.Input<String> policyDefinitionName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyDefinitionName': policyDefinitionName,
-    };
+    return <String, dynamic>{'policyDefinitionName': policyDefinitionName};
   }
 
-  factory GetPolicyDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyDefinitionArgs(
-      policyDefinitionName: pulumi.Input.fromValue(map['policyDefinitionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyDefinitionName: pulumi.decodeInput(
+        map['policyDefinitionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

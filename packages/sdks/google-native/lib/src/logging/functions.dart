@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_billing_account_bucket_args.dart';
 import 'get_billing_account_bucket_link_args.dart';
 import 'get_billing_account_bucket_link_result.dart';
@@ -62,11 +63,13 @@ pulumi.Output<GetBillingAccountBucketResult> getBillingAccountBucketOutput(
   GetBillingAccountBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBillingAccountBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBillingAccountBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountBucketResult.fromMap);
 }
 
 /// Gets a link.
@@ -85,15 +88,18 @@ Future<GetBillingAccountBucketLinkResult> getBillingAccountBucketLink(
   return GetBillingAccountBucketLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetBillingAccountBucketLinkResult> getBillingAccountBucketLinkOutput(
+pulumi.Output<GetBillingAccountBucketLinkResult>
+getBillingAccountBucketLinkOutput(
   GetBillingAccountBucketLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBillingAccountBucketLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountBucketLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBillingAccountBucketLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountBucketLinkResult.fromMap);
 }
 
 /// Gets a view on a log bucket.
@@ -112,15 +118,18 @@ Future<GetBillingAccountBucketViewResult> getBillingAccountBucketView(
   return GetBillingAccountBucketViewResult.fromMap(result);
 }
 
-pulumi.Output<GetBillingAccountBucketViewResult> getBillingAccountBucketViewOutput(
+pulumi.Output<GetBillingAccountBucketViewResult>
+getBillingAccountBucketViewOutput(
   GetBillingAccountBucketViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBillingAccountBucketView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountBucketViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBillingAccountBucketView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountBucketViewResult.fromMap);
 }
 
 /// Gets the description of an exclusion in the _Default sink.
@@ -139,15 +148,18 @@ Future<GetBillingAccountExclusionResult> getBillingAccountExclusion(
   return GetBillingAccountExclusionResult.fromMap(result);
 }
 
-pulumi.Output<GetBillingAccountExclusionResult> getBillingAccountExclusionOutput(
+pulumi.Output<GetBillingAccountExclusionResult>
+getBillingAccountExclusionOutput(
   GetBillingAccountExclusionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBillingAccountExclusion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountExclusionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBillingAccountExclusion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountExclusionResult.fromMap);
 }
 
 /// Gets a sink.
@@ -170,11 +182,13 @@ pulumi.Output<GetBillingAccountSinkResult> getBillingAccountSinkOutput(
   GetBillingAccountSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBillingAccountSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingAccountSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBillingAccountSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingAccountSinkResult.fromMap);
 }
 
 /// Gets a log bucket.
@@ -197,11 +211,13 @@ pulumi.Output<GetBucketResult> getBucketOutput(
   GetBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketResult.fromMap);
 }
 
 /// Gets a view on a log bucket.
@@ -224,11 +240,13 @@ pulumi.Output<GetBucketViewResult> getBucketViewOutput(
   GetBucketViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getBucketView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBucketViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getBucketView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBucketViewResult.fromMap);
 }
 
 /// Gets the description of an exclusion in the _Default sink.
@@ -251,11 +269,13 @@ pulumi.Output<GetExclusionResult> getExclusionOutput(
   GetExclusionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getExclusion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExclusionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getExclusion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExclusionResult.fromMap);
 }
 
 /// Gets a log bucket.
@@ -278,11 +298,13 @@ pulumi.Output<GetFolderBucketResult> getFolderBucketOutput(
   GetFolderBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getFolderBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getFolderBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderBucketResult.fromMap);
 }
 
 /// Gets a link.
@@ -305,11 +327,13 @@ pulumi.Output<GetFolderBucketLinkResult> getFolderBucketLinkOutput(
   GetFolderBucketLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getFolderBucketLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderBucketLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getFolderBucketLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderBucketLinkResult.fromMap);
 }
 
 /// Gets a view on a log bucket.
@@ -332,11 +356,13 @@ pulumi.Output<GetFolderBucketViewResult> getFolderBucketViewOutput(
   GetFolderBucketViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getFolderBucketView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderBucketViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getFolderBucketView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderBucketViewResult.fromMap);
 }
 
 /// Gets the description of an exclusion in the _Default sink.
@@ -359,11 +385,13 @@ pulumi.Output<GetFolderExclusionResult> getFolderExclusionOutput(
   GetFolderExclusionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getFolderExclusion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderExclusionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getFolderExclusion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderExclusionResult.fromMap);
 }
 
 /// Gets a sink.
@@ -386,11 +414,13 @@ pulumi.Output<GetFolderSinkResult> getFolderSinkOutput(
   GetFolderSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getFolderSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getFolderSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderSinkResult.fromMap);
 }
 
 /// Gets a link.
@@ -413,11 +443,13 @@ pulumi.Output<GetLinkResult> getLinkOutput(
   GetLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkResult.fromMap);
 }
 
 /// Gets a logs-based metric.
@@ -440,11 +472,13 @@ pulumi.Output<GetMetricResult> getMetricOutput(
   GetMetricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getMetric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getMetric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetricResult.fromMap);
 }
 
 /// Gets a log bucket.
@@ -467,11 +501,13 @@ pulumi.Output<GetOrganizationBucketResult> getOrganizationBucketOutput(
   GetOrganizationBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getOrganizationBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getOrganizationBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationBucketResult.fromMap);
 }
 
 /// Gets a link.
@@ -494,11 +530,13 @@ pulumi.Output<GetOrganizationBucketLinkResult> getOrganizationBucketLinkOutput(
   GetOrganizationBucketLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getOrganizationBucketLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationBucketLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getOrganizationBucketLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationBucketLinkResult.fromMap);
 }
 
 /// Gets a view on a log bucket.
@@ -521,11 +559,13 @@ pulumi.Output<GetOrganizationBucketViewResult> getOrganizationBucketViewOutput(
   GetOrganizationBucketViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getOrganizationBucketView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationBucketViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getOrganizationBucketView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationBucketViewResult.fromMap);
 }
 
 /// Gets the description of an exclusion in the _Default sink.
@@ -548,11 +588,13 @@ pulumi.Output<GetOrganizationExclusionResult> getOrganizationExclusionOutput(
   GetOrganizationExclusionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getOrganizationExclusion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationExclusionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getOrganizationExclusion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationExclusionResult.fromMap);
 }
 
 /// Gets a sink.
@@ -575,11 +617,13 @@ pulumi.Output<GetOrganizationSinkResult> getOrganizationSinkOutput(
   GetOrganizationSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getOrganizationSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getOrganizationSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSinkResult.fromMap);
 }
 
 /// Gets a sink.
@@ -602,9 +646,11 @@ pulumi.Output<GetSinkResult> getSinkOutput(
   GetSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:logging/v2:getSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:logging/v2:getSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSinkResult.fromMap);
 }

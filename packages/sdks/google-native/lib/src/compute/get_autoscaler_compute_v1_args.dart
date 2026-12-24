@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutoscaler.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_autoscaler_compute_v1_args_doc}
-class GetAutoscalerComputeV1Args {
-  final pulumi.Input<String> autoscaler;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetAutoscalerComputeV1Args].
-  /// [autoscaler] Required.
-  /// [project] Optional.
-  /// [zone] Required.
-  const GetAutoscalerComputeV1Args({
-    required this.autoscaler,
-    this.project,
-    required this.zone,
-  });
-
+class const GetAutoscalerComputeV1Args({
+  required final pulumi.Input<String> autoscaler,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoscaler': autoscaler,
@@ -29,11 +19,11 @@ class GetAutoscalerComputeV1Args {
     };
   }
 
-  factory GetAutoscalerComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetAutoscalerComputeV1Args(
-      autoscaler: pulumi.Input.fromValue(map['autoscaler'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscaler: pulumi.decodeInput(map['autoscaler'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

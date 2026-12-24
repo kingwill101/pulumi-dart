@@ -1,31 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_launch_template_instance_market_option_spot_option.dart';
 
-class GetLaunchTemplateInstanceMarketOption {
-  final pulumi.Input<String> marketType;
-  final pulumi.Input<List<GetLaunchTemplateInstanceMarketOptionSpotOption>> spotOptions;
-
-  /// Creates a new [GetLaunchTemplateInstanceMarketOption].
-  /// [marketType] Required.
-  /// [spotOptions] Required.
-  const GetLaunchTemplateInstanceMarketOption({
-    required this.marketType,
-    required this.spotOptions,
-  });
-
+class const GetLaunchTemplateInstanceMarketOption({
+  required final pulumi.Input<String> marketType,
+  required final pulumi.Input<
+    List<GetLaunchTemplateInstanceMarketOptionSpotOption>
+  >
+  spotOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'marketType': marketType,
-      'spotOptions': pulumi.Input.mapInputValue<List<GetLaunchTemplateInstanceMarketOptionSpotOption>, List<Map<String, dynamic>>>(spotOptions, (value) => pulumi.Input.encodeList<GetLaunchTemplateInstanceMarketOptionSpotOption, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'spotOptions':
+          pulumi.Input.mapInputValue<
+            List<GetLaunchTemplateInstanceMarketOptionSpotOption>,
+            List<Map<String, dynamic>>
+          >(
+            spotOptions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetLaunchTemplateInstanceMarketOptionSpotOption,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetLaunchTemplateInstanceMarketOption.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplateInstanceMarketOption(
-      marketType: pulumi.Input.fromValue(map['marketType'] as String),
-      spotOptions: pulumi.Input.fromValue(pulumi.Input.decodeList<GetLaunchTemplateInstanceMarketOptionSpotOption>(map['spotOptions']!, (value) => GetLaunchTemplateInstanceMarketOptionSpotOption.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketType: pulumi.decodeInput(map['marketType'], pulumi.decodeString),
+      spotOptions: pulumi.decodeInput(
+        map['spotOptions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetLaunchTemplateInstanceMarketOptionSpotOption.fromMap,
+        ),
+      ),
     );
   }
 }

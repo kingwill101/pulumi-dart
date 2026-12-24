@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_state.dart';
 
@@ -284,16 +285,22 @@ import 'certificate_state.dart';
 class Certificate extends pulumi.CustomResource {
   /// The name of the automation account in which the Certificate is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationAccountName;
+
   /// Base64 encoded value of the certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> base64;
+
   /// The description of this Automation Certificate.
   late final pulumi.Output<String?> description;
+
   /// The is exportable flag of the certificate.
   late final pulumi.Output<bool?> exportable;
+
   /// Specifies the name of the Certificate. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which the Certificate is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The thumbprint for the certificate.
   late final pulumi.Output<String> thumbprint;
 
@@ -306,12 +313,12 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['base64'],
-        ) {
+         'azure:automation/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['base64'],
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     base64 = registerOutput<String>('base64', isSecret: true);
     description = registerOutput<String?>('description');
@@ -340,11 +347,11 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     base64 = registerOutput<String>('base64', isSecret: true);
     description = registerOutput<String?>('description');
@@ -361,14 +368,14 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['base64'],
+        additionalSecretOutputs: const ['base64'],
         isResourceReference: true,
       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     base64 = registerOutput<String>('base64', isSecret: true);
     description = registerOutput<String?>('description');
     exportable = registerOutput<bool?>('exportable');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     thumbprint = registerOutput<String>('thumbprint');
   }

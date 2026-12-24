@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container group log analytics information.
-class LogAnalyticsResponse {
+class const LogAnalyticsResponse({
   /// The log type to be used.
-  final pulumi.Input<String?>? logType;
+  final pulumi.Input<String?>? logType,
+
   /// Metadata for log analytics.
-  final pulumi.Input<Map<String, String>?>? metadata;
+  final pulumi.Input<Map<String, String>?>? metadata,
+
   /// The workspace id for log analytics
-  final pulumi.Input<String> workspaceId;
+  required final pulumi.Input<String> workspaceId,
+
   /// The workspace key for log analytics
-  final pulumi.Input<String> workspaceKey;
+  required final pulumi.Input<String> workspaceKey,
+
   /// The workspace resource id for log analytics
-  final pulumi.Input<String?>? workspaceResourceId;
-
-  /// Creates a new [LogAnalyticsResponse].
-  /// [logType] The log type to be used.
-  /// [metadata] Metadata for log analytics.
-  /// [workspaceId] The workspace id for log analytics
-  /// [workspaceKey] The workspace key for log analytics
-  /// [workspaceResourceId] The workspace resource id for log analytics
-  const LogAnalyticsResponse({
-    this.logType,
-    this.metadata,
-    required this.workspaceId,
-    required this.workspaceKey,
-    this.workspaceResourceId,
-  });
-
+  final pulumi.Input<String?>? workspaceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logType': ?logType,
@@ -39,13 +29,22 @@ class LogAnalyticsResponse {
     };
   }
 
-  factory LogAnalyticsResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsResponse(
-      logType: (() { final guardedValue = map['logType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
-      workspaceKey: pulumi.Input.fromValue(map['workspaceKey'] as String),
-      workspaceResourceId: (() { final guardedValue = map['workspaceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logType: pulumi.decodeOptionalInput(map['logType'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
+      workspaceKey: pulumi.decodeInput(
+        map['workspaceKey'],
+        pulumi.decodeString,
+      ),
+      workspaceResourceId: pulumi.decodeOptionalInput(
+        map['workspaceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

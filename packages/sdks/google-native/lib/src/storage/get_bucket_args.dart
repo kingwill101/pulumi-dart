@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBucket.
 /// {@endtemplate}
 /// {@macro pulumi_storage_v1_get_bucket_args_doc}
-class GetBucketArgs {
-  final pulumi.Input<String> bucket;
-  final pulumi.Input<String?>? ifMetagenerationMatch;
-  final pulumi.Input<String?>? ifMetagenerationNotMatch;
-  final pulumi.Input<String?>? projection;
-  final pulumi.Input<String?>? userProject;
-
-  /// Creates a new [GetBucketArgs].
-  /// [bucket] Required.
-  /// [ifMetagenerationMatch] Optional.
-  /// [ifMetagenerationNotMatch] Optional.
-  /// [projection] Optional.
-  /// [userProject] Optional.
-  const GetBucketArgs({
-    required this.bucket,
-    this.ifMetagenerationMatch,
-    this.ifMetagenerationNotMatch,
-    this.projection,
-    this.userProject,
-  });
-
+class const GetBucketArgs({
+  required final pulumi.Input<String> bucket,
+  final pulumi.Input<String?>? ifMetagenerationMatch,
+  final pulumi.Input<String?>? ifMetagenerationNotMatch,
+  final pulumi.Input<String?>? projection,
+  final pulumi.Input<String?>? userProject,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -37,13 +23,25 @@ class GetBucketArgs {
     };
   }
 
-  factory GetBucketArgs.fromMap(Map<String, dynamic> map) {
-    return GetBucketArgs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      ifMetagenerationMatch: (() { final guardedValue = map['ifMetagenerationMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ifMetagenerationNotMatch: (() { final guardedValue = map['ifMetagenerationNotMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projection: (() { final guardedValue = map['projection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userProject: (() { final guardedValue = map['userProject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      ifMetagenerationMatch: pulumi.decodeOptionalInput(
+        map['ifMetagenerationMatch'],
+        pulumi.decodeString,
+      ),
+      ifMetagenerationNotMatch: pulumi.decodeOptionalInput(
+        map['ifMetagenerationNotMatch'],
+        pulumi.decodeString,
+      ),
+      projection: pulumi.decodeOptionalInput(
+        map['projection'],
+        pulumi.decodeString,
+      ),
+      userProject: pulumi.decodeOptionalInput(
+        map['userProject'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

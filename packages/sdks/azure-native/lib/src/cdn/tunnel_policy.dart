@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'activated_resource_reference_response.dart';
 import 'resource_reference_response.dart';
 import 'system_data_response.dart';
@@ -267,18 +268,25 @@ class TunnelPolicy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
   late final pulumi.Output<String> deploymentStatus;
+
   /// Domains referenced by this tunnel policy.
   late final pulumi.Output<List<ActivatedResourceReferenceResponse>> domains;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Provisioning status
   late final pulumi.Output<String> provisioningState;
+
   /// Read only system data
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Target Groups referenced by this tunnel policy.
   late final pulumi.Output<List<ResourceReferenceResponse>?> targetGroups;
+
   /// Protocol this tunnel will use for allowing traffic to backends.
   late final pulumi.Output<String?> tunnelType;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -291,18 +299,38 @@ class TunnelPolicy extends pulumi.CustomResource {
     TunnelPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cdn:TunnelPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cdn:TunnelPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     deploymentStatus = registerOutput<String>('deploymentStatus');
-    domains = registerOutput<List<ActivatedResourceReferenceResponse>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivatedResourceReferenceResponse>(guardedValue, (value) => ActivatedResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    domains = registerOutput<List<ActivatedResourceReferenceResponse>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActivatedResourceReferenceResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetGroups = registerOutput<List<ResourceReferenceResponse>?>('targetGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceReferenceResponse>(guardedValue, (value) => ResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetGroups = registerOutput<List<ResourceReferenceResponse>?>(
+      'targetGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceReferenceResponse.fromMap),
+      ),
+    );
     tunnelType = registerOutput<String?>('tunnelType');
     type = registerOutput<String>('type');
   }
@@ -318,11 +346,31 @@ class TunnelPolicy extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     deploymentStatus = registerOutput<String>('deploymentStatus');
-    domains = registerOutput<List<ActivatedResourceReferenceResponse>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivatedResourceReferenceResponse>(guardedValue, (value) => ActivatedResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    domains = registerOutput<List<ActivatedResourceReferenceResponse>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActivatedResourceReferenceResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetGroups = registerOutput<List<ResourceReferenceResponse>?>('targetGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceReferenceResponse>(guardedValue, (value) => ResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetGroups = registerOutput<List<ResourceReferenceResponse>?>(
+      'targetGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceReferenceResponse.fromMap),
+      ),
+    );
     tunnelType = registerOutput<String?>('tunnelType');
     type = registerOutput<String>('type');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_link_args.dart';
 import 'get_link_result.dart';
 import 'get_links_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetLinkResult> getLinkOutput(
   GetLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:oam/getLink:getLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:oam/getLink:getLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkResult.fromMap);
 }
 
 /// Data source for managing an AWS CloudWatch Observability Access Manager Links.
@@ -253,11 +256,13 @@ pulumi.Output<GetLinksResult> getLinksOutput(
   GetLinksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:oam/getLinks:getLinks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:oam/getLinks:getLinks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinksResult.fromMap);
 }
 
 /// Data source for managing an AWS CloudWatch Observability Access Manager Sink.
@@ -384,11 +389,13 @@ pulumi.Output<GetSinkResult> getSinkOutput(
   GetSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:oam/getSink:getSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:oam/getSink:getSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSinkResult.fromMap);
 }
 
 /// Data source for managing an AWS CloudWatch Observability Access Manager Sinks.
@@ -505,9 +512,11 @@ pulumi.Output<GetSinksResult> getSinksOutput(
   GetSinksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:oam/getSinks:getSinks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSinksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:oam/getSinks:getSinks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSinksResult.fromMap);
 }

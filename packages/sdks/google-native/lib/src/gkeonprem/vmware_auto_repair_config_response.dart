@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies config to enable/disable auto repair. The cluster-health-controller is deployed only if Enabled is true.
-class VmwareAutoRepairConfigResponse {
+class const VmwareAutoRepairConfigResponse({
   /// Whether auto repair is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [VmwareAutoRepairConfigResponse].
-  /// [enabled] Whether auto repair is enabled.
-  const VmwareAutoRepairConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory VmwareAutoRepairConfigResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareAutoRepairConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

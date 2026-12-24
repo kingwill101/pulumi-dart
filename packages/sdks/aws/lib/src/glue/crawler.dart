@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'crawler_args.dart';
 import 'crawler_catalog_target.dart';
 import 'crawler_delta_target.dart';
@@ -1115,54 +1116,79 @@ import 'crawler_state.dart';
 class Crawler extends pulumi.CustomResource {
   /// ARN of the crawler
   late final pulumi.Output<String> arn;
+
   /// List of nested AWS Glue Data Catalog target arguments. See `catalogTarget` below.
   late final pulumi.Output<List<CrawlerCatalogTarget>?> catalogTargets;
+
   /// List of custom classifiers. By default, all AWS classifiers are included in a crawl, but these custom classifiers always override the default classifiers for a given classification.
   late final pulumi.Output<List<String>?> classifiers;
+
   /// JSON string of configuration information. For more details see [Setting Crawler Configuration Options](https://docs.aws.amazon.com/glue/latest/dg/crawler-configuration.html).
   late final pulumi.Output<String?> configuration;
+
   /// Glue database where results are written.
   late final pulumi.Output<String> databaseName;
+
   /// List of nested Delta Lake target arguments. See `deltaTarget` below.
   late final pulumi.Output<List<CrawlerDeltaTarget>?> deltaTargets;
+
   /// Description of the crawler.
   late final pulumi.Output<String?> description;
+
   /// List of nested DynamoDB target arguments. See `dynamodbTarget` below.
   late final pulumi.Output<List<CrawlerDynamodbTarget>?> dynamodbTargets;
+
   /// List of nested Hudi target arguments. See `hudiTarget` below.
   late final pulumi.Output<List<CrawlerHudiTarget>?> hudiTargets;
+
   /// List of nested Iceberg target arguments. See `icebergTarget` below.
   late final pulumi.Output<List<CrawlerIcebergTarget>?> icebergTargets;
+
   /// List of nested JDBC target arguments. See `jdbcTarget` below.
   late final pulumi.Output<List<CrawlerJdbcTarget>?> jdbcTargets;
+
   /// Lake Formation configuration settings for the crawler. See `lakeFormationConfiguration` below.
-  late final pulumi.Output<CrawlerLakeFormationConfiguration?> lakeFormationConfiguration;
+  late final pulumi.Output<CrawlerLakeFormationConfiguration?>
+  lakeFormationConfiguration;
+
   /// Data lineage configuration settings for the crawler. See `lineageConfiguration` below.
   late final pulumi.Output<CrawlerLineageConfiguration?> lineageConfiguration;
+
   /// List of nested MongoDB target arguments. See `mongodbTarget` below.
   late final pulumi.Output<List<CrawlerMongodbTarget>?> mongodbTargets;
+
   /// Name of the crawler.
   late final pulumi.Output<String> name;
+
   /// Policy that specifies whether to crawl the entire dataset again, or to crawl only folders that were added since the last crawler run. See `recrawlPolicy` below.
   late final pulumi.Output<CrawlerRecrawlPolicy?> recrawlPolicy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IAM role friendly name (including path without leading slash), or ARN of an IAM role, used by the crawler to access other resources.
   late final pulumi.Output<String> role;
+
   /// List of nested Amazon S3 target arguments. See `s3Target` below.
   late final pulumi.Output<List<CrawlerS3Target>?> s3Targets;
+
   /// Cron expression used to specify the schedule. For more information, see [Time-Based Schedules for Jobs and Crawlers](https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html). For example, to run something every day at 12:15 UTC, you would specify: `cron(15 12 * * ? *)`.
   late final pulumi.Output<String?> schedule;
+
   /// Policy for the crawler's update and deletion behavior. See `schemaChangePolicy` below.
   late final pulumi.Output<CrawlerSchemaChangePolicy?> schemaChangePolicy;
+
   /// Name of Security Configuration to be used by the crawler.
   late final pulumi.Output<String?> securityConfiguration;
+
   /// Table prefix used for catalog tables that are created.
   late final pulumi.Output<String?> tablePrefix;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// &gt; **NOTE:** Must specify at least one of `dynamodbTarget`, `jdbcTarget`, `s3Target`, `mongodbTarget` or `catalogTarget`.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1175,36 +1201,122 @@ class Crawler extends pulumi.CustomResource {
     CrawlerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/crawler:Crawler',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:glue/crawler:Crawler',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    catalogTargets = registerOutput<List<CrawlerCatalogTarget>?>('catalogTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerCatalogTarget>(guardedValue, (value) => CrawlerCatalogTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    classifiers = registerOutput<List<String>?>('classifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    catalogTargets = registerOutput<List<CrawlerCatalogTarget>?>(
+      'catalogTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerCatalogTarget.fromMap),
+      ),
+    );
+    classifiers = registerOutput<List<String>?>(
+      'classifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     configuration = registerOutput<String?>('configuration');
     databaseName = registerOutput<String>('databaseName');
-    deltaTargets = registerOutput<List<CrawlerDeltaTarget>?>('deltaTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerDeltaTarget>(guardedValue, (value) => CrawlerDeltaTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    deltaTargets = registerOutput<List<CrawlerDeltaTarget>?>(
+      'deltaTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerDeltaTarget.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    dynamodbTargets = registerOutput<List<CrawlerDynamodbTarget>?>('dynamodbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerDynamodbTarget>(guardedValue, (value) => CrawlerDynamodbTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    hudiTargets = registerOutput<List<CrawlerHudiTarget>?>('hudiTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerHudiTarget>(guardedValue, (value) => CrawlerHudiTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    icebergTargets = registerOutput<List<CrawlerIcebergTarget>?>('icebergTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerIcebergTarget>(guardedValue, (value) => CrawlerIcebergTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    jdbcTargets = registerOutput<List<CrawlerJdbcTarget>?>('jdbcTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerJdbcTarget>(guardedValue, (value) => CrawlerJdbcTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    lakeFormationConfiguration = registerOutput<CrawlerLakeFormationConfiguration?>('lakeFormationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerLakeFormationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    lineageConfiguration = registerOutput<CrawlerLineageConfiguration?>('lineageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerLineageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mongodbTargets = registerOutput<List<CrawlerMongodbTarget>?>('mongodbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerMongodbTarget>(guardedValue, (value) => CrawlerMongodbTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamodbTargets = registerOutput<List<CrawlerDynamodbTarget>?>(
+      'dynamodbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CrawlerDynamodbTarget.fromMap),
+      ),
+    );
+    hudiTargets = registerOutput<List<CrawlerHudiTarget>?>(
+      'hudiTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerHudiTarget.fromMap),
+      ),
+    );
+    icebergTargets = registerOutput<List<CrawlerIcebergTarget>?>(
+      'icebergTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerIcebergTarget.fromMap),
+      ),
+    );
+    jdbcTargets = registerOutput<List<CrawlerJdbcTarget>?>(
+      'jdbcTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerJdbcTarget.fromMap),
+      ),
+    );
+    lakeFormationConfiguration =
+        registerOutput<CrawlerLakeFormationConfiguration?>(
+          'lakeFormationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CrawlerLakeFormationConfiguration.fromMap,
+          ),
+        );
+    lineageConfiguration = registerOutput<CrawlerLineageConfiguration?>(
+      'lineageConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerLineageConfiguration.fromMap),
+    );
+    mongodbTargets = registerOutput<List<CrawlerMongodbTarget>?>(
+      'mongodbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerMongodbTarget.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    recrawlPolicy = registerOutput<CrawlerRecrawlPolicy?>('recrawlPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerRecrawlPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recrawlPolicy = registerOutput<CrawlerRecrawlPolicy?>(
+      'recrawlPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerRecrawlPolicy.fromMap),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    s3Targets = registerOutput<List<CrawlerS3Target>?>('s3Targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerS3Target>(guardedValue, (value) => CrawlerS3Target.fromMap((value as Map).cast<String, dynamic>())); });
+    s3Targets = registerOutput<List<CrawlerS3Target>?>(
+      's3Targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerS3Target.fromMap),
+      ),
+    );
     schedule = registerOutput<String?>('schedule');
-    schemaChangePolicy = registerOutput<CrawlerSchemaChangePolicy?>('schemaChangePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerSchemaChangePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaChangePolicy = registerOutput<CrawlerSchemaChangePolicy?>(
+      'schemaChangePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerSchemaChangePolicy.fromMap),
+    );
     securityConfiguration = registerOutput<String?>('securityConfiguration');
     tablePrefix = registerOutput<String?>('tablePrefix');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Crawler] resource's state with the given [name] and [id].
@@ -1226,36 +1338,122 @@ class Crawler extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/crawler:Crawler',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/crawler:Crawler',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    catalogTargets = registerOutput<List<CrawlerCatalogTarget>?>('catalogTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerCatalogTarget>(guardedValue, (value) => CrawlerCatalogTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    classifiers = registerOutput<List<String>?>('classifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    catalogTargets = registerOutput<List<CrawlerCatalogTarget>?>(
+      'catalogTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerCatalogTarget.fromMap),
+      ),
+    );
+    classifiers = registerOutput<List<String>?>(
+      'classifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     configuration = registerOutput<String?>('configuration');
     databaseName = registerOutput<String>('databaseName');
-    deltaTargets = registerOutput<List<CrawlerDeltaTarget>?>('deltaTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerDeltaTarget>(guardedValue, (value) => CrawlerDeltaTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    deltaTargets = registerOutput<List<CrawlerDeltaTarget>?>(
+      'deltaTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerDeltaTarget.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    dynamodbTargets = registerOutput<List<CrawlerDynamodbTarget>?>('dynamodbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerDynamodbTarget>(guardedValue, (value) => CrawlerDynamodbTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    hudiTargets = registerOutput<List<CrawlerHudiTarget>?>('hudiTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerHudiTarget>(guardedValue, (value) => CrawlerHudiTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    icebergTargets = registerOutput<List<CrawlerIcebergTarget>?>('icebergTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerIcebergTarget>(guardedValue, (value) => CrawlerIcebergTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    jdbcTargets = registerOutput<List<CrawlerJdbcTarget>?>('jdbcTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerJdbcTarget>(guardedValue, (value) => CrawlerJdbcTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    lakeFormationConfiguration = registerOutput<CrawlerLakeFormationConfiguration?>('lakeFormationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerLakeFormationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    lineageConfiguration = registerOutput<CrawlerLineageConfiguration?>('lineageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerLineageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mongodbTargets = registerOutput<List<CrawlerMongodbTarget>?>('mongodbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerMongodbTarget>(guardedValue, (value) => CrawlerMongodbTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamodbTargets = registerOutput<List<CrawlerDynamodbTarget>?>(
+      'dynamodbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CrawlerDynamodbTarget.fromMap),
+      ),
+    );
+    hudiTargets = registerOutput<List<CrawlerHudiTarget>?>(
+      'hudiTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerHudiTarget.fromMap),
+      ),
+    );
+    icebergTargets = registerOutput<List<CrawlerIcebergTarget>?>(
+      'icebergTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerIcebergTarget.fromMap),
+      ),
+    );
+    jdbcTargets = registerOutput<List<CrawlerJdbcTarget>?>(
+      'jdbcTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerJdbcTarget.fromMap),
+      ),
+    );
+    lakeFormationConfiguration =
+        registerOutput<CrawlerLakeFormationConfiguration?>(
+          'lakeFormationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CrawlerLakeFormationConfiguration.fromMap,
+          ),
+        );
+    lineageConfiguration = registerOutput<CrawlerLineageConfiguration?>(
+      'lineageConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerLineageConfiguration.fromMap),
+    );
+    mongodbTargets = registerOutput<List<CrawlerMongodbTarget>?>(
+      'mongodbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerMongodbTarget.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    recrawlPolicy = registerOutput<CrawlerRecrawlPolicy?>('recrawlPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerRecrawlPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recrawlPolicy = registerOutput<CrawlerRecrawlPolicy?>(
+      'recrawlPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerRecrawlPolicy.fromMap),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    s3Targets = registerOutput<List<CrawlerS3Target>?>('s3Targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerS3Target>(guardedValue, (value) => CrawlerS3Target.fromMap((value as Map).cast<String, dynamic>())); });
+    s3Targets = registerOutput<List<CrawlerS3Target>?>(
+      's3Targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerS3Target.fromMap),
+      ),
+    );
     schedule = registerOutput<String?>('schedule');
-    schemaChangePolicy = registerOutput<CrawlerSchemaChangePolicy?>('schemaChangePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerSchemaChangePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaChangePolicy = registerOutput<CrawlerSchemaChangePolicy?>(
+      'schemaChangePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerSchemaChangePolicy.fromMap),
+    );
     securityConfiguration = registerOutput<String?>('securityConfiguration');
     tablePrefix = registerOutput<String?>('tablePrefix');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Crawler] resource.
@@ -1268,29 +1466,115 @@ class Crawler extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    catalogTargets = registerOutput<List<CrawlerCatalogTarget>?>('catalogTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerCatalogTarget>(guardedValue, (value) => CrawlerCatalogTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    classifiers = registerOutput<List<String>?>('classifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    catalogTargets = registerOutput<List<CrawlerCatalogTarget>?>(
+      'catalogTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerCatalogTarget.fromMap),
+      ),
+    );
+    classifiers = registerOutput<List<String>?>(
+      'classifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     configuration = registerOutput<String?>('configuration');
     databaseName = registerOutput<String>('databaseName');
-    deltaTargets = registerOutput<List<CrawlerDeltaTarget>?>('deltaTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerDeltaTarget>(guardedValue, (value) => CrawlerDeltaTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    deltaTargets = registerOutput<List<CrawlerDeltaTarget>?>(
+      'deltaTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerDeltaTarget.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    dynamodbTargets = registerOutput<List<CrawlerDynamodbTarget>?>('dynamodbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerDynamodbTarget>(guardedValue, (value) => CrawlerDynamodbTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    hudiTargets = registerOutput<List<CrawlerHudiTarget>?>('hudiTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerHudiTarget>(guardedValue, (value) => CrawlerHudiTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    icebergTargets = registerOutput<List<CrawlerIcebergTarget>?>('icebergTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerIcebergTarget>(guardedValue, (value) => CrawlerIcebergTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    jdbcTargets = registerOutput<List<CrawlerJdbcTarget>?>('jdbcTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerJdbcTarget>(guardedValue, (value) => CrawlerJdbcTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    lakeFormationConfiguration = registerOutput<CrawlerLakeFormationConfiguration?>('lakeFormationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerLakeFormationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    lineageConfiguration = registerOutput<CrawlerLineageConfiguration?>('lineageConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerLineageConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mongodbTargets = registerOutput<List<CrawlerMongodbTarget>?>('mongodbTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerMongodbTarget>(guardedValue, (value) => CrawlerMongodbTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    recrawlPolicy = registerOutput<CrawlerRecrawlPolicy?>('recrawlPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerRecrawlPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dynamodbTargets = registerOutput<List<CrawlerDynamodbTarget>?>(
+      'dynamodbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CrawlerDynamodbTarget.fromMap),
+      ),
+    );
+    hudiTargets = registerOutput<List<CrawlerHudiTarget>?>(
+      'hudiTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerHudiTarget.fromMap),
+      ),
+    );
+    icebergTargets = registerOutput<List<CrawlerIcebergTarget>?>(
+      'icebergTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerIcebergTarget.fromMap),
+      ),
+    );
+    jdbcTargets = registerOutput<List<CrawlerJdbcTarget>?>(
+      'jdbcTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerJdbcTarget.fromMap),
+      ),
+    );
+    lakeFormationConfiguration =
+        registerOutput<CrawlerLakeFormationConfiguration?>(
+          'lakeFormationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CrawlerLakeFormationConfiguration.fromMap,
+          ),
+        );
+    lineageConfiguration = registerOutput<CrawlerLineageConfiguration?>(
+      'lineageConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerLineageConfiguration.fromMap),
+    );
+    mongodbTargets = registerOutput<List<CrawlerMongodbTarget>?>(
+      'mongodbTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerMongodbTarget.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    recrawlPolicy = registerOutput<CrawlerRecrawlPolicy?>(
+      'recrawlPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerRecrawlPolicy.fromMap),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    s3Targets = registerOutput<List<CrawlerS3Target>?>('s3Targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CrawlerS3Target>(guardedValue, (value) => CrawlerS3Target.fromMap((value as Map).cast<String, dynamic>())); });
+    s3Targets = registerOutput<List<CrawlerS3Target>?>(
+      's3Targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CrawlerS3Target.fromMap),
+      ),
+    );
     schedule = registerOutput<String?>('schedule');
-    schemaChangePolicy = registerOutput<CrawlerSchemaChangePolicy?>('schemaChangePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CrawlerSchemaChangePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaChangePolicy = registerOutput<CrawlerSchemaChangePolicy?>(
+      'schemaChangePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CrawlerSchemaChangePolicy.fromMap),
+    );
     securityConfiguration = registerOutput<String?>('securityConfiguration');
     tablePrefix = registerOutput<String?>('tablePrefix');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

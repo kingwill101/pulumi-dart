@@ -1,49 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVirtualCluster.
-class GetVirtualClusterResult {
+class const GetVirtualClusterResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// List of resources in this virtual cluster.
-  final List<String>? childResources_;
+  final List<String>? childResources_,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Subnet resource ID for the virtual cluster.
-  final String? subnetId;
+  final String? subnetId,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// Virtual cluster version.
-  final String? version;
-
-  /// Creates a new [GetVirtualClusterResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [childResources_] List of resources in this virtual cluster.
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [subnetId] Subnet resource ID for the virtual cluster.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  /// [version] Virtual cluster version.
-  const GetVirtualClusterResult({
-    this.azureApiVersion,
-    this.childResources_,
-    this.id,
-    this.location,
-    this.name,
-    this.subnetId,
-    this.tags,
-    this.type,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -58,17 +45,26 @@ class GetVirtualClusterResult {
     };
   }
 
-  factory GetVirtualClusterResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualClusterResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      childResources_: (() { final guardedValue = map['childResources']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      childResources_: pulumi.decodeOptional(
+        map['childResources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      subnetId: pulumi.decodeOptional(map['subnetId'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

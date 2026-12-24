@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_list_args.dart';
 import 'custom_list_state.dart';
 
@@ -187,8 +188,10 @@ class CustomList extends pulumi.CustomResource {
   /// The value of the custom list.
   /// Maximum length: 1024 characters
   late final pulumi.Output<String> category;
+
   /// Id of the Custom List record.
   late final pulumi.Output<String> customListId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -196,17 +199,23 @@ class CustomList extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The key of the custom list.
   /// Maximum length: 2048 characters
   late final pulumi.Output<String> entityIdentifier;
+
   /// The environments to which the custom list is associated.
   late final pulumi.Output<String> environments;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the custom list.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -220,11 +229,11 @@ class CustomList extends pulumi.CustomResource {
     CustomListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/customList:CustomList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/customList:CustomList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     category = registerOutput<String>('category');
     customListId = registerOutput<String>('customListId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -255,11 +264,11 @@ class CustomList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/customList:CustomList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/customList:CustomList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     category = registerOutput<String>('category');
     customListId = registerOutput<String>('customListId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -287,7 +296,7 @@ class CustomList extends pulumi.CustomResource {
     environments = registerOutput<String>('environments');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedCCF.
 /// {@endtemplate}
 /// {@macro pulumi_confidentialledger_get_managed_ccfargs_doc}
-class GetManagedCCFArgs {
+class const GetManagedCCFArgs({
   /// Name of the Managed CCF
-  final pulumi.Input<String> appName;
+  required final pulumi.Input<String> appName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedCCFArgs].
-  /// [appName] Name of the Managed CCF
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetManagedCCFArgs({
-    required this.appName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appName': appName,
@@ -27,10 +20,13 @@ class GetManagedCCFArgs {
     };
   }
 
-  factory GetManagedCCFArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedCCFArgs(
-      appName: pulumi.Input.fromValue(map['appName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appName: pulumi.decodeInput(map['appName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

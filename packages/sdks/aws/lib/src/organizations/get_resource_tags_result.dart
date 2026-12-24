@@ -1,24 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getResourceTags.
-class GetResourceTagsResult {
+class const GetResourceTagsResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? resourceId;
+  final String? id,
+  final String? resourceId,
+
   /// Map of key=value pairs for each tag set on the resource.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetResourceTagsResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [resourceId] Optional.
-  /// [tags] Map of key=value pairs for each tag set on the resource.
-  const GetResourceTagsResult({
-    this.id,
-    this.resourceId,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -27,11 +19,14 @@ class GetResourceTagsResult {
     };
   }
 
-  factory GetResourceTagsResult.fromMap(Map<String, dynamic> map) {
-    return GetResourceTagsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      resourceId: pulumi.decodeOptional(map['resourceId'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

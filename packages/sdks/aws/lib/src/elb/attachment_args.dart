@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Attachment.
 /// {@endtemplate}
 /// {@macro pulumi_elb_attachment_attachment_args_doc}
-class AttachmentArgs {
+class const AttachmentArgs({
   /// The name of the ELB.
-  final pulumi.Input<String> elb;
+  required final pulumi.Input<String> elb,
+
   /// Instance ID to place in the ELB pool.
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [AttachmentArgs].
-  /// [elb] The name of the ELB.
-  /// [instance] Instance ID to place in the ELB pool.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const AttachmentArgs({
-    required this.elb,
-    required this.instance,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elb': elb,
@@ -32,11 +24,11 @@ class AttachmentArgs {
     };
   }
 
-  factory AttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return AttachmentArgs(
-      elb: pulumi.Input.fromValue(map['elb'] as String),
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elb: pulumi.decodeInput(map['elb'], pulumi.decodeString),
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

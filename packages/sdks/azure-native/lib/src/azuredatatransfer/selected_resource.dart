@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A resource selected from ARM
-class SelectedResource {
+class const SelectedResource({
   /// Id of the connection
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Location of the connection
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Name of the connection
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Name of the subscription with the connection
-  final pulumi.Input<String?>? subscriptionName;
-
-  /// Creates a new [SelectedResource].
-  /// [id] Id of the connection
-  /// [location] Location of the connection
-  /// [name] Name of the connection
-  /// [subscriptionName] Name of the subscription with the connection
-  const SelectedResource({
-    required this.id,
-    this.location,
-    this.name,
-    this.subscriptionName,
-  });
-
+  final pulumi.Input<String?>? subscriptionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -34,12 +25,18 @@ class SelectedResource {
     };
   }
 
-  factory SelectedResource.fromMap(Map<String, dynamic> map) {
-    return SelectedResource(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionName: (() { final guardedValue = map['subscriptionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      subscriptionName: pulumi.decodeOptionalInput(
+        map['subscriptionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

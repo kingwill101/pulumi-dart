@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GraphQLApiAdditionalAuthenticationProviderUserPoolConfig {
+class const GraphQLApiAdditionalAuthenticationProviderUserPoolConfig({
   /// Regular expression for validating the incoming Amazon Cognito User Pool app client ID.
-  final pulumi.Input<String?>? appIdClientRegex;
+  final pulumi.Input<String?>? appIdClientRegex,
+
   /// AWS region in which the user pool was created.
-  final pulumi.Input<String?>? awsRegion;
+  final pulumi.Input<String?>? awsRegion,
+
   /// User pool ID.
-  final pulumi.Input<String> userPoolId;
-
-  /// Creates a new [GraphQLApiAdditionalAuthenticationProviderUserPoolConfig].
-  /// [appIdClientRegex] Regular expression for validating the incoming Amazon Cognito User Pool app client ID.
-  /// [awsRegion] AWS region in which the user pool was created.
-  /// [userPoolId] User pool ID.
-  const GraphQLApiAdditionalAuthenticationProviderUserPoolConfig({
-    this.appIdClientRegex,
-    this.awsRegion,
-    required this.userPoolId,
-  });
-
+  required final pulumi.Input<String> userPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appIdClientRegex': ?appIdClientRegex,
@@ -28,11 +20,17 @@ class GraphQLApiAdditionalAuthenticationProviderUserPoolConfig {
     };
   }
 
-  factory GraphQLApiAdditionalAuthenticationProviderUserPoolConfig.fromMap(Map<String, dynamic> map) {
-    return GraphQLApiAdditionalAuthenticationProviderUserPoolConfig(
-      appIdClientRegex: (() { final guardedValue = map['appIdClientRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsRegion: (() { final guardedValue = map['awsRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userPoolId: pulumi.Input.fromValue(map['userPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appIdClientRegex: pulumi.decodeOptionalInput(
+        map['appIdClientRegex'],
+        pulumi.decodeString,
+      ),
+      awsRegion: pulumi.decodeOptionalInput(
+        map['awsRegion'],
+        pulumi.decodeString,
+      ),
+      userPoolId: pulumi.decodeInput(map['userPoolId'], pulumi.decodeString),
     );
   }
 }

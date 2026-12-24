@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_labservices_get_schedule_args_doc}
-class GetScheduleArgs {
+class const GetScheduleArgs({
   /// The name of the lab that uniquely identifies it within containing lab plan. Used in resource URIs.
-  final pulumi.Input<String> labName;
+  required final pulumi.Input<String> labName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the schedule that uniquely identifies it within containing lab. Used in resource URIs.
-  final pulumi.Input<String> scheduleName;
-
-  /// Creates a new [GetScheduleArgs].
-  /// [labName] The name of the lab that uniquely identifies it within containing lab plan. Used in resource URIs.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scheduleName] The name of the schedule that uniquely identifies it within containing lab. Used in resource URIs.
-  const GetScheduleArgs({
-    required this.labName,
-    required this.resourceGroupName,
-    required this.scheduleName,
-  });
-
+  required final pulumi.Input<String> scheduleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'labName': labName,
@@ -32,11 +24,17 @@ class GetScheduleArgs {
     };
   }
 
-  factory GetScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetScheduleArgs(
-      labName: pulumi.Input.fromValue(map['labName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scheduleName: pulumi.Input.fromValue(map['scheduleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labName: pulumi.decodeInput(map['labName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scheduleName: pulumi.decodeInput(
+        map['scheduleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

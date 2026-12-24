@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multiplex_program_args.dart';
 import 'multiplex_program_multiplex_program_settings.dart';
 import 'multiplex_program_state.dart';
@@ -353,12 +354,16 @@ import 'multiplex_program_timeouts.dart';
 class MultiplexProgram extends pulumi.CustomResource {
   /// Multiplex ID.
   late final pulumi.Output<String> multiplexId;
+
   /// MultiplexProgram settings. See `multiplexProgramSettings` Block for more details.
-  late final pulumi.Output<MultiplexProgramMultiplexProgramSettings?> multiplexProgramSettings;
+  late final pulumi.Output<MultiplexProgramMultiplexProgramSettings?>
+  multiplexProgramSettings;
+
   /// Unique program name.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> programName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<MultiplexProgramTimeouts?> timeouts;
@@ -372,16 +377,27 @@ class MultiplexProgram extends pulumi.CustomResource {
     MultiplexProgramArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:medialive/multiplexProgram:MultiplexProgram',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:medialive/multiplexProgram:MultiplexProgram',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     multiplexId = registerOutput<String>('multiplexId');
-    multiplexProgramSettings = registerOutput<MultiplexProgramMultiplexProgramSettings?>('multiplexProgramSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexProgramMultiplexProgramSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiplexProgramSettings =
+        registerOutput<MultiplexProgramMultiplexProgramSettings?>(
+          'multiplexProgramSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MultiplexProgramMultiplexProgramSettings.fromMap,
+          ),
+        );
     programName = registerOutput<String>('programName');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<MultiplexProgramTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexProgramTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<MultiplexProgramTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiplexProgramTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [MultiplexProgram] resource's state with the given [name] and [id].
@@ -403,16 +419,27 @@ class MultiplexProgram extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:medialive/multiplexProgram:MultiplexProgram',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:medialive/multiplexProgram:MultiplexProgram',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     multiplexId = registerOutput<String>('multiplexId');
-    multiplexProgramSettings = registerOutput<MultiplexProgramMultiplexProgramSettings?>('multiplexProgramSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexProgramMultiplexProgramSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiplexProgramSettings =
+        registerOutput<MultiplexProgramMultiplexProgramSettings?>(
+          'multiplexProgramSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MultiplexProgramMultiplexProgramSettings.fromMap,
+          ),
+        );
     programName = registerOutput<String>('programName');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<MultiplexProgramTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexProgramTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<MultiplexProgramTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiplexProgramTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [MultiplexProgram] resource.
@@ -425,9 +452,20 @@ class MultiplexProgram extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     multiplexId = registerOutput<String>('multiplexId');
-    multiplexProgramSettings = registerOutput<MultiplexProgramMultiplexProgramSettings?>('multiplexProgramSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexProgramMultiplexProgramSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiplexProgramSettings =
+        registerOutput<MultiplexProgramMultiplexProgramSettings?>(
+          'multiplexProgramSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MultiplexProgramMultiplexProgramSettings.fromMap,
+          ),
+        );
     programName = registerOutput<String>('programName');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<MultiplexProgramTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiplexProgramTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<MultiplexProgramTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiplexProgramTimeouts.fromMap),
+    );
   }
 }

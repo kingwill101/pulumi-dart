@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SummaryRules rule type: User.
-enum RuleTypeEnum implements pulumi.PulumiEnum<String> {
+enum RuleTypeEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   user("User");
 
-  const RuleTypeEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RuleTypeEnum fromValue(String value) {
-    for (final item in RuleTypeEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RuleTypeEnum value: $value');
-  }
+  static RuleTypeEnum fromValue(String value) => switch (value) {
+    "User" => .user,
+    _ => throw ArgumentError('Unknown RuleTypeEnum value: $value'),
+  };
 }

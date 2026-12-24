@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// package shipping details
-class PackageShippingDetailsResponse {
+class const PackageShippingDetailsResponse({
   /// Name of the carrier.
-  final pulumi.Input<String> carrierName;
+  required final pulumi.Input<String> carrierName,
+
   /// Tracking Id of shipment.
-  final pulumi.Input<String> trackingId;
+  required final pulumi.Input<String> trackingId,
+
   /// Url where shipment can be tracked.
-  final pulumi.Input<String> trackingUrl;
-
-  /// Creates a new [PackageShippingDetailsResponse].
-  /// [carrierName] Name of the carrier.
-  /// [trackingId] Tracking Id of shipment.
-  /// [trackingUrl] Url where shipment can be tracked.
-  const PackageShippingDetailsResponse({
-    required this.carrierName,
-    required this.trackingId,
-    required this.trackingUrl,
-  });
-
+  required final pulumi.Input<String> trackingUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'carrierName': carrierName,
@@ -29,11 +21,11 @@ class PackageShippingDetailsResponse {
     };
   }
 
-  factory PackageShippingDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return PackageShippingDetailsResponse(
-      carrierName: pulumi.Input.fromValue(map['carrierName'] as String),
-      trackingId: pulumi.Input.fromValue(map['trackingId'] as String),
-      trackingUrl: pulumi.Input.fromValue(map['trackingUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      carrierName: pulumi.decodeInput(map['carrierName'], pulumi.decodeString),
+      trackingId: pulumi.decodeInput(map['trackingId'], pulumi.decodeString),
+      trackingUrl: pulumi.decodeInput(map['trackingUrl'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomizedAccelerator.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_customized_accelerator_args_doc}
-class GetCustomizedAcceleratorArgs {
+class const GetCustomizedAcceleratorArgs({
   /// The name of the application accelerator.
-  final pulumi.Input<String> applicationAcceleratorName;
+  required final pulumi.Input<String> applicationAcceleratorName,
+
   /// The name of the customized accelerator.
-  final pulumi.Input<String> customizedAcceleratorName;
+  required final pulumi.Input<String> customizedAcceleratorName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetCustomizedAcceleratorArgs].
-  /// [applicationAcceleratorName] The name of the application accelerator.
-  /// [customizedAcceleratorName] The name of the customized accelerator.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const GetCustomizedAcceleratorArgs({
-    required this.applicationAcceleratorName,
-    required this.customizedAcceleratorName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationAcceleratorName': applicationAcceleratorName,
@@ -37,12 +28,21 @@ class GetCustomizedAcceleratorArgs {
     };
   }
 
-  factory GetCustomizedAcceleratorArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomizedAcceleratorArgs(
-      applicationAcceleratorName: pulumi.Input.fromValue(map['applicationAcceleratorName'] as String),
-      customizedAcceleratorName: pulumi.Input.fromValue(map['customizedAcceleratorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationAcceleratorName: pulumi.decodeInput(
+        map['applicationAcceleratorName'],
+        pulumi.decodeString,
+      ),
+      customizedAcceleratorName: pulumi.decodeInput(
+        map['customizedAcceleratorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of key vault.
-class ElasticKeyVaultProperties {
+class const ElasticKeyVaultProperties({
   /// The name of KeyVault key.
-  final pulumi.Input<String?>? keyName;
+  final pulumi.Input<String?>? keyName,
+
   /// The resource ID of KeyVault.
-  final pulumi.Input<String?>? keyVaultResourceId;
+  final pulumi.Input<String?>? keyVaultResourceId,
+
   /// The Uri of KeyVault.
-  final pulumi.Input<String?>? keyVaultUri;
-
-  /// Creates a new [ElasticKeyVaultProperties].
-  /// [keyName] The name of KeyVault key.
-  /// [keyVaultResourceId] The resource ID of KeyVault.
-  /// [keyVaultUri] The Uri of KeyVault.
-  const ElasticKeyVaultProperties({
-    this.keyName,
-    this.keyVaultResourceId,
-    this.keyVaultUri,
-  });
-
+  final pulumi.Input<String?>? keyVaultUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': ?keyName,
@@ -29,11 +21,17 @@ class ElasticKeyVaultProperties {
     };
   }
 
-  factory ElasticKeyVaultProperties.fromMap(Map<String, dynamic> map) {
-    return ElasticKeyVaultProperties(
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultResourceId: (() { final guardedValue = map['keyVaultResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      keyVaultResourceId: pulumi.decodeOptionalInput(
+        map['keyVaultResourceId'],
+        pulumi.decodeString,
+      ),
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

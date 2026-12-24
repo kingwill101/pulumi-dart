@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNotificationConfigPubsubFilter {
+class const GetClusterNotificationConfigPubsubFilter({
   /// Can be used to filter what notifications are sent. Valid values include include UPGRADE_AVAILABLE_EVENT, UPGRADE_EVENT, SECURITY_BULLETIN_EVENT, and UPGRADE_INFO_EVENT
-  final pulumi.Input<List<String>> eventTypes;
-
-  /// Creates a new [GetClusterNotificationConfigPubsubFilter].
-  /// [eventTypes] Can be used to filter what notifications are sent. Valid values include include UPGRADE_AVAILABLE_EVENT, UPGRADE_EVENT, SECURITY_BULLETIN_EVENT, and UPGRADE_INFO_EVENT
-  const GetClusterNotificationConfigPubsubFilter({
-    required this.eventTypes,
-  });
-
+  required final pulumi.Input<List<String>> eventTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'eventTypes': eventTypes,
-    };
+    return <String, dynamic>{'eventTypes': eventTypes};
   }
 
-  factory GetClusterNotificationConfigPubsubFilter.fromMap(Map<String, dynamic> map) {
-    return GetClusterNotificationConfigPubsubFilter(
-      eventTypes: pulumi.Input.fromValue((map['eventTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventTypes: pulumi.decodeInput(
+        map['eventTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_webhook_args.dart';
 import 'stream_webhook_state.dart';
 
@@ -128,10 +129,13 @@ import 'stream_webhook_state.dart';
 class StreamWebhook extends pulumi.CustomResource {
   /// The account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// The date and time the webhook was last modified.
   late final pulumi.Output<String> modified;
+
   /// The URL where webhooks will be sent.
   late final pulumi.Output<String?> notificationUrl;
+
   /// The secret used to verify webhook signatures.
   late final pulumi.Output<String> secret;
 
@@ -144,12 +148,12 @@ class StreamWebhook extends pulumi.CustomResource {
     StreamWebhookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamWebhook:StreamWebhook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+         'cloudflare:index/streamWebhook:StreamWebhook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['secret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     modified = registerOutput<String>('modified');
     notificationUrl = registerOutput<String?>('notificationUrl');
@@ -175,11 +179,11 @@ class StreamWebhook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamWebhook:StreamWebhook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/streamWebhook:StreamWebhook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     modified = registerOutput<String>('modified');
     notificationUrl = registerOutput<String?>('notificationUrl');
@@ -193,7 +197,7 @@ class StreamWebhook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');

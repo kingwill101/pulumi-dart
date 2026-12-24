@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DestinationEndpoint {
+class const DestinationEndpoint({
   /// The ASN of the remote IP prefix.
-  final pulumi.Input<String> asn;
+  required final pulumi.Input<String> asn,
+
   /// The CSP of the remote IP prefix.
-  final pulumi.Input<String> csp;
+  required final pulumi.Input<String> csp,
+
   /// (Output)
   /// The state of the DestinationEndpoint resource.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// (Output)
   /// Time when the DestinationEndpoint resource was updated.
-  final pulumi.Input<String?>? updateTime;
-
-  /// Creates a new [DestinationEndpoint].
-  /// [asn] The ASN of the remote IP prefix.
-  /// [csp] The CSP of the remote IP prefix.
-  /// [state] (Output)
-  /// [updateTime] (Output)
-  const DestinationEndpoint({
-    required this.asn,
-    required this.csp,
-    this.state,
-    this.updateTime,
-  });
-
+  final pulumi.Input<String?>? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asn': asn,
@@ -35,12 +26,15 @@ class DestinationEndpoint {
     };
   }
 
-  factory DestinationEndpoint.fromMap(Map<String, dynamic> map) {
-    return DestinationEndpoint(
-      asn: pulumi.Input.fromValue(map['asn'] as String),
-      csp: pulumi.Input.fromValue(map['csp'] as String),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asn: pulumi.decodeInput(map['asn'], pulumi.decodeString),
+      csp: pulumi.decodeInput(map['csp'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

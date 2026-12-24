@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicySecurityServicePolicyDataPolicyOptionThirdPartyFirewallPolicy {
+class const PolicySecurityServicePolicyDataPolicyOptionThirdPartyFirewallPolicy({
   /// Deployment model for the third-party firewall policy. Valid values are `CENTRALIZED` and `DISTRIBUTED`.
-  final pulumi.Input<String?>? firewallDeploymentModel;
-
-  /// Creates a new [PolicySecurityServicePolicyDataPolicyOptionThirdPartyFirewallPolicy].
-  /// [firewallDeploymentModel] Deployment model for the third-party firewall policy. Valid values are `CENTRALIZED` and `DISTRIBUTED`.
-  const PolicySecurityServicePolicyDataPolicyOptionThirdPartyFirewallPolicy({
-    this.firewallDeploymentModel,
-  });
-
+  final pulumi.Input<String?>? firewallDeploymentModel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallDeploymentModel': ?firewallDeploymentModel,
     };
   }
 
-  factory PolicySecurityServicePolicyDataPolicyOptionThirdPartyFirewallPolicy.fromMap(Map<String, dynamic> map) {
-    return PolicySecurityServicePolicyDataPolicyOptionThirdPartyFirewallPolicy(
-      firewallDeploymentModel: (() { final guardedValue = map['firewallDeploymentModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallDeploymentModel: pulumi.decodeOptionalInput(
+        map['firewallDeploymentModel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

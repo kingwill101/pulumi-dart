@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobCopyDestinationEncryptionConfiguration {
+class const JobCopyDestinationEncryptionConfiguration({
   /// Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table.
   /// The BigQuery Service Account associated with your project requires access to this encryption key.
-  final pulumi.Input<String> kmsKeyName;
+  required final pulumi.Input<String> kmsKeyName,
+
   /// (Output)
   /// Describes the Cloud KMS encryption key version used to protect destination BigQuery table.
-  final pulumi.Input<String?>? kmsKeyVersion;
-
-  /// Creates a new [JobCopyDestinationEncryptionConfiguration].
-  /// [kmsKeyName] Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table.
-  /// [kmsKeyVersion] (Output)
-  const JobCopyDestinationEncryptionConfiguration({
-    required this.kmsKeyName,
-    this.kmsKeyVersion,
-  });
-
+  final pulumi.Input<String?>? kmsKeyVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyName': kmsKeyName,
@@ -25,10 +18,13 @@ class JobCopyDestinationEncryptionConfiguration {
     };
   }
 
-  factory JobCopyDestinationEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return JobCopyDestinationEncryptionConfiguration(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
-      kmsKeyVersion: (() { final guardedValue = map['kmsKeyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
+      kmsKeyVersion: pulumi.decodeOptionalInput(
+        map['kmsKeyVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

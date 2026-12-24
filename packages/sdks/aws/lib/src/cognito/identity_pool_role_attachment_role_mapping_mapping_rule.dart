@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IdentityPoolRoleAttachmentRoleMappingMappingRule {
+class const IdentityPoolRoleAttachmentRoleMappingMappingRule({
   /// The claim name that must be present in the token, for example, "isAdmin" or "paid".
-  final pulumi.Input<String> claim;
+  required final pulumi.Input<String> claim,
+
   /// The match condition that specifies how closely the claim value in the IdP token must match Value.
-  final pulumi.Input<String> matchType;
+  required final pulumi.Input<String> matchType,
+
   /// The role ARN.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// A brief string that the claim must match, for example, "paid" or "yes".
-  final pulumi.Input<String> value;
-
-  /// Creates a new [IdentityPoolRoleAttachmentRoleMappingMappingRule].
-  /// [claim] The claim name that must be present in the token, for example, "isAdmin" or "paid".
-  /// [matchType] The match condition that specifies how closely the claim value in the IdP token must match Value.
-  /// [roleArn] The role ARN.
-  /// [value] A brief string that the claim must match, for example, "paid" or "yes".
-  const IdentityPoolRoleAttachmentRoleMappingMappingRule({
-    required this.claim,
-    required this.matchType,
-    required this.roleArn,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'claim': claim,
@@ -33,12 +24,12 @@ class IdentityPoolRoleAttachmentRoleMappingMappingRule {
     };
   }
 
-  factory IdentityPoolRoleAttachmentRoleMappingMappingRule.fromMap(Map<String, dynamic> map) {
-    return IdentityPoolRoleAttachmentRoleMappingMappingRule(
-      claim: pulumi.Input.fromValue(map['claim'] as String),
-      matchType: pulumi.Input.fromValue(map['matchType'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      claim: pulumi.decodeInput(map['claim'], pulumi.decodeString),
+      matchType: pulumi.decodeInput(map['matchType'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycodeOauthRequest {
+class const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycodeOauthRequest({
   /// Code provided by the connector when it has been authenticated via the connected app.
-  final pulumi.Input<String?>? authCode;
+  final pulumi.Input<String?>? authCode,
+
   /// URL to which the authentication server redirects the browser after authorization has been granted.
-  final pulumi.Input<String?>? redirectUri;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycodeOauthRequest].
-  /// [authCode] Code provided by the connector when it has been authenticated via the connected app.
-  /// [redirectUri] URL to which the authentication server redirects the browser after authorization has been granted.
-  const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycodeOauthRequest({
-    this.authCode,
-    this.redirectUri,
-  });
-
+  final pulumi.Input<String?>? redirectUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authCode': ?authCode,
@@ -23,10 +16,16 @@ class ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycode
     };
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycodeOauthRequest.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsHoneycodeOauthRequest(
-      authCode: (() { final guardedValue = map['authCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redirectUri: (() { final guardedValue = map['redirectUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authCode: pulumi.decodeOptionalInput(
+        map['authCode'],
+        pulumi.decodeString,
+      ),
+      redirectUri: pulumi.decodeOptionalInput(
+        map['redirectUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

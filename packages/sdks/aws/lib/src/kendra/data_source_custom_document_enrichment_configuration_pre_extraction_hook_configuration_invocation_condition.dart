@@ -1,39 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_source_custom_document_enrichment_configuration_pre_extraction_hook_configuration_invocation_condition_condition_on_value.dart';
 
-class DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationCondition {
+class const DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationCondition({
   /// Identifier of the document attribute used for the condition. For example, `_source_uri` could be an identifier for the attribute or metadata field that contains source URIs associated with the documents. Amazon Kendra currently does not support `_document_body` as an attribute key used for the condition.
-  final pulumi.Input<String> conditionDocumentAttributeKey;
+  required final pulumi.Input<String> conditionDocumentAttributeKey,
+
   /// Value used by the operator. For example, you can specify the value 'financial' for strings in the `_source_uri` field that partially match or contain this value. See condition_on_value.
-  final pulumi.Input<DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationConditionConditionOnValue?>? conditionOnValue;
+  final pulumi.Input<
+    DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationConditionConditionOnValue?
+  >?
+  conditionOnValue,
+
   /// Condition operator. For example, you can use `Contains` to partially match a string. Valid Values: `GreaterThan` | `GreaterThanOrEquals` | `LessThan` | `LessThanOrEquals` | `Equals` | `NotEquals` | `Contains` | `NotContains` | `Exists` | `NotExists` | `BeginsWith`.
-  final pulumi.Input<String> operator;
-
-  /// Creates a new [DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationCondition].
-  /// [conditionDocumentAttributeKey] Identifier of the document attribute used for the condition. For example, `_source_uri` could be an identifier for the attribute or metadata field that contains source URIs associated with the documents. Amazon Kendra currently does not support `_document_body` as an attribute key used for the condition.
-  /// [conditionOnValue] Value used by the operator. For example, you can specify the value 'financial' for strings in the `_source_uri` field that partially match or contain this value. See condition_on_value.
-  /// [operator] Condition operator. For example, you can use `Contains` to partially match a string. Valid Values: `GreaterThan` | `GreaterThanOrEquals` | `LessThan` | `LessThanOrEquals` | `Equals` | `NotEquals` | `Contains` | `NotContains` | `Exists` | `NotExists` | `BeginsWith`.
-  const DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationCondition({
-    required this.conditionDocumentAttributeKey,
-    this.conditionOnValue,
-    required this.operator,
-  });
-
+  required final pulumi.Input<String> operator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conditionDocumentAttributeKey': conditionDocumentAttributeKey,
-      'conditionOnValue': ?pulumi.Input.mapOptionalInputValue<DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationConditionConditionOnValue, Map<String, dynamic>>(conditionOnValue, (value) => value.toMap()),
+      'conditionOnValue':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationConditionConditionOnValue,
+            Map<String, dynamic>
+          >(conditionOnValue, (value) => value.toMap()),
       'operator': operator,
     };
   }
 
-  factory DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationCondition.fromMap(Map<String, dynamic> map) {
-    return DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationCondition(
-      conditionDocumentAttributeKey: pulumi.Input.fromValue(map['conditionDocumentAttributeKey'] as String),
-      conditionOnValue: (() { final guardedValue = map['conditionOnValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationConditionConditionOnValue.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditionDocumentAttributeKey: pulumi.decodeInput(
+        map['conditionDocumentAttributeKey'],
+        pulumi.decodeString,
+      ),
+      conditionOnValue: pulumi.decodeOptionalObjectInput(
+        map['conditionOnValue'],
+        DataSourceCustomDocumentEnrichmentConfigurationPreExtractionHookConfigurationInvocationConditionConditionOnValue
+            .fromMap,
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
     );
   }
 }

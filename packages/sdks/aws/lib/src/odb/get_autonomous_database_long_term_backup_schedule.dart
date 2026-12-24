@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabaseLongTermBackupSchedule {
+class const GetAutonomousDatabaseLongTermBackupSchedule({
   /// Whether the resource pool is disabled.
-  final pulumi.Input<bool> isDisabled;
+  required final pulumi.Input<bool> isDisabled,
+
   /// Backup cadence.
-  final pulumi.Input<String> repeatCadence;
+  required final pulumi.Input<String> repeatCadence,
+
   /// Backup retention period in days.
-  final pulumi.Input<int> retentionPeriodInDays;
+  required final pulumi.Input<int> retentionPeriodInDays,
+
   /// Backup date and time.
-  final pulumi.Input<String> timeOfBackup;
-
-  /// Creates a new [GetAutonomousDatabaseLongTermBackupSchedule].
-  /// [isDisabled] Whether the resource pool is disabled.
-  /// [repeatCadence] Backup cadence.
-  /// [retentionPeriodInDays] Backup retention period in days.
-  /// [timeOfBackup] Backup date and time.
-  const GetAutonomousDatabaseLongTermBackupSchedule({
-    required this.isDisabled,
-    required this.repeatCadence,
-    required this.retentionPeriodInDays,
-    required this.timeOfBackup,
-  });
-
+  required final pulumi.Input<String> timeOfBackup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isDisabled': isDisabled,
@@ -33,12 +24,21 @@ class GetAutonomousDatabaseLongTermBackupSchedule {
     };
   }
 
-  factory GetAutonomousDatabaseLongTermBackupSchedule.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabaseLongTermBackupSchedule(
-      isDisabled: pulumi.Input.fromValue(map['isDisabled'] as bool),
-      repeatCadence: pulumi.Input.fromValue(map['repeatCadence'] as String),
-      retentionPeriodInDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retentionPeriodInDays'])),
-      timeOfBackup: pulumi.Input.fromValue(map['timeOfBackup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isDisabled: pulumi.decodeInput(map['isDisabled'], pulumi.decodeBool),
+      repeatCadence: pulumi.decodeInput(
+        map['repeatCadence'],
+        pulumi.decodeString,
+      ),
+      retentionPeriodInDays: pulumi.decodeInput(
+        map['retentionPeriodInDays'],
+        pulumi.decodeInt,
+      ),
+      timeOfBackup: pulumi.decodeInput(
+        map['timeOfBackup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

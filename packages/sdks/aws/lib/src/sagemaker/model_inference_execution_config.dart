@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ModelInferenceExecutionConfig {
+class const ModelInferenceExecutionConfig({
   /// How containers in a multi-container are run. Allowed values are: `Serial` and `Direct`.
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [ModelInferenceExecutionConfig].
-  /// [mode] How containers in a multi-container are run. Allowed values are: `Serial` and `Direct`.
-  const ModelInferenceExecutionConfig({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory ModelInferenceExecutionConfig.fromMap(Map<String, dynamic> map) {
-    return ModelInferenceExecutionConfig(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

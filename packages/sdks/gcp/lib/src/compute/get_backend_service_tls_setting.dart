@@ -1,57 +1,70 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backend_service_tls_setting_subject_alt_name.dart';
 
-class GetBackendServiceTlsSetting {
+class const GetBackendServiceTlsSetting({
   /// Reference to the BackendAuthenticationConfig resource from the networksecurity.googleapis.com namespace.
   /// Can be used in authenticating TLS connections to the backend, as specified by the authenticationMode field.
   /// Can only be specified if authenticationMode is not NONE.
-  final pulumi.Input<String> authenticationConfig;
+  required final pulumi.Input<String> authenticationConfig,
+
   /// The fully-specified SPIFFE ID without the spiffe:// scheme. Must be in the format //&lt;trust_domain&gt;/ns/&lt;namespace&gt;/sa/&lt;subject&gt;.
   /// The load balancer uses certificates and roots of trust provisioned by the Managed Workload Identity system for this identity.
   /// The Trust Domain within the identity must refer to a valid Workload Identity Pool, from which the TrustConfig and CertificateIssuanceConfig are inherited.
   /// If set, you cannot configure sni, subjectAltNames, or authenticationConfig manually.
-  final pulumi.Input<String> identity;
+  required final pulumi.Input<String> identity,
+
   /// Server Name Indication - see RFC3546 section 3.1. If set, the load balancer sends this string as the SNI hostname in the
   /// TLS connection to the backend, and requires that this string match a Subject Alternative Name (SAN) in the backend's
   /// server certificate. With a Regional Internet NEG backend, if the SNI is specified here, the load balancer uses it
   /// regardless of whether the Regional Internet NEG is specified with FQDN or IP address and port.
-  final pulumi.Input<String> sni;
+  required final pulumi.Input<String> sni,
+
   /// A list of Subject Alternative Names (SANs) that the Load Balancer verifies during a TLS handshake with the backend.
   /// When the server presents its X.509 certificate to the Load Balancer, the Load Balancer inspects the certificate's SAN field,
   /// and requires that at least one SAN match one of the subjectAltNames in the list. This field is limited to 5 entries.
   /// When both sni and subjectAltNames are specified, the load balancer matches the backend certificate's SAN only to
   /// subjectAltNames.
-  final pulumi.Input<List<GetBackendServiceTlsSettingSubjectAltName>> subjectAltNames;
-
-  /// Creates a new [GetBackendServiceTlsSetting].
-  /// [authenticationConfig] Reference to the BackendAuthenticationConfig resource from the networksecurity.googleapis.com namespace.
-  /// [identity] The fully-specified SPIFFE ID without the spiffe:// scheme. Must be in the format //&lt;trust_domain&gt;/ns/&lt;namespace&gt;/sa/&lt;subject&gt;.
-  /// [sni] Server Name Indication - see RFC3546 section 3.1. If set, the load balancer sends this string as the SNI hostname in the
-  /// [subjectAltNames] A list of Subject Alternative Names (SANs) that the Load Balancer verifies during a TLS handshake with the backend.
-  const GetBackendServiceTlsSetting({
-    required this.authenticationConfig,
-    required this.identity,
-    required this.sni,
-    required this.subjectAltNames,
-  });
-
+  required final pulumi.Input<List<GetBackendServiceTlsSettingSubjectAltName>>
+  subjectAltNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationConfig': authenticationConfig,
       'identity': identity,
       'sni': sni,
-      'subjectAltNames': pulumi.Input.mapInputValue<List<GetBackendServiceTlsSettingSubjectAltName>, List<Map<String, dynamic>>>(subjectAltNames, (value) => pulumi.Input.encodeList<GetBackendServiceTlsSettingSubjectAltName, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'subjectAltNames':
+          pulumi.Input.mapInputValue<
+            List<GetBackendServiceTlsSettingSubjectAltName>,
+            List<Map<String, dynamic>>
+          >(
+            subjectAltNames,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetBackendServiceTlsSettingSubjectAltName,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetBackendServiceTlsSetting.fromMap(Map<String, dynamic> map) {
-    return GetBackendServiceTlsSetting(
-      authenticationConfig: pulumi.Input.fromValue(map['authenticationConfig'] as String),
-      identity: pulumi.Input.fromValue(map['identity'] as String),
-      sni: pulumi.Input.fromValue(map['sni'] as String),
-      subjectAltNames: pulumi.Input.fromValue(pulumi.Input.decodeList<GetBackendServiceTlsSettingSubjectAltName>(map['subjectAltNames']!, (value) => GetBackendServiceTlsSettingSubjectAltName.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationConfig: pulumi.decodeInput(
+        map['authenticationConfig'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeInput(map['identity'], pulumi.decodeString),
+      sni: pulumi.decodeInput(map['sni'], pulumi.decodeString),
+      subjectAltNames: pulumi.decodeInput(
+        map['subjectAltNames'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetBackendServiceTlsSettingSubjectAltName.fromMap,
+        ),
+      ),
     );
   }
 }

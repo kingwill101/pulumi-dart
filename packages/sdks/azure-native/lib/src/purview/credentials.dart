@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Credentials to access the event streaming service attached to the purview account.
-class Credentials {
+class const Credentials({
   /// Identity identifier for UserAssign type.
-  final pulumi.Input<String?>? identityId;
+  final pulumi.Input<String?>? identityId,
+
   /// Identity Type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [Credentials].
-  /// [identityId] Identity identifier for UserAssign type.
-  /// [type] Identity Type.
-  const Credentials({
-    this.identityId,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identityId': ?identityId,
-      'type': ?type,
-    };
+    return <String, dynamic>{'identityId': ?identityId, 'type': ?type};
   }
 
-  factory Credentials.fromMap(Map<String, dynamic> map) {
-    return Credentials(
-      identityId: (() { final guardedValue = map['identityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityId: pulumi.decodeOptionalInput(
+        map['identityId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

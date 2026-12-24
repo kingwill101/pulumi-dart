@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InsightsConfigArtifactConfigGoogleArtifactRegistry {
+class const InsightsConfigArtifactConfigGoogleArtifactRegistry({
   /// The name of the artifact registry package.
-  final pulumi.Input<String> artifactRegistryPackage;
+  required final pulumi.Input<String> artifactRegistryPackage,
+
   /// The host project of Artifact Registry.
-  final pulumi.Input<String> projectId;
-
-  /// Creates a new [InsightsConfigArtifactConfigGoogleArtifactRegistry].
-  /// [artifactRegistryPackage] The name of the artifact registry package.
-  /// [projectId] The host project of Artifact Registry.
-  const InsightsConfigArtifactConfigGoogleArtifactRegistry({
-    required this.artifactRegistryPackage,
-    required this.projectId,
-  });
-
+  required final pulumi.Input<String> projectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactRegistryPackage': artifactRegistryPackage,
@@ -23,10 +16,13 @@ class InsightsConfigArtifactConfigGoogleArtifactRegistry {
     };
   }
 
-  factory InsightsConfigArtifactConfigGoogleArtifactRegistry.fromMap(Map<String, dynamic> map) {
-    return InsightsConfigArtifactConfigGoogleArtifactRegistry(
-      artifactRegistryPackage: pulumi.Input.fromValue(map['artifactRegistryPackage'] as String),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactRegistryPackage: pulumi.decodeInput(
+        map['artifactRegistryPackage'],
+        pulumi.decodeString,
+      ),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
     );
   }
 }

@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironmentIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_get_environment_iam_policy_get_environment_iam_policy_args_doc}
-class GetEnvironmentIamPolicyArgs {
+class const GetEnvironmentIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> envId;
+  required final pulumi.Input<String> envId,
+
   /// The Apigee Organization associated with the Apigee environment,
   /// in the format `organizations/{{org_name}}`.
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> orgId;
-
-  /// Creates a new [GetEnvironmentIamPolicyArgs].
-  /// [envId] Used to find the parent resource to bind the IAM policy to
-  /// [orgId] The Apigee Organization associated with the Apigee environment,
-  const GetEnvironmentIamPolicyArgs({
-    required this.envId,
-    required this.orgId,
-  });
-
+  required final pulumi.Input<String> orgId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'envId': envId,
-      'orgId': orgId,
-    };
+    return <String, dynamic>{'envId': envId, 'orgId': orgId};
   }
 
-  factory GetEnvironmentIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentIamPolicyArgs(
-      envId: pulumi.Input.fromValue(map['envId'] as String),
-      orgId: pulumi.Input.fromValue(map['orgId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      envId: pulumi.decodeInput(map['envId'], pulumi.decodeString),
+      orgId: pulumi.decodeInput(map['orgId'], pulumi.decodeString),
     );
   }
 }

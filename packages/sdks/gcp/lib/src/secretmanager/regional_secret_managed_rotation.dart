@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regional_secret_managed_rotation_args.dart';
 import 'regional_secret_managed_rotation_cloud_sql_single_user_credentials.dart';
 import 'regional_secret_managed_rotation_rotation.dart';
@@ -901,15 +902,23 @@ import 'regional_secret_managed_rotation_state.dart';
 class RegionalSecretManagedRotation extends pulumi.CustomResource {
   /// The Cloud SQL single-user credentials to manage.
   /// Structure is documented below.
-  late final pulumi.Output<RegionalSecretManagedRotationCloudSqlSingleUserCredentials> cloudSqlSingleUserCredentials;
+  late final pulumi.Output<
+    RegionalSecretManagedRotationCloudSqlSingleUserCredentials
+  >
+  cloudSqlSingleUserCredentials;
+
   /// The location of the regional secret. eg us-central1
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The rotation configuration of the regional secret.
   /// Structure is documented below.
-  late final pulumi.Output<List<RegionalSecretManagedRotationRotation>> rotations;
+  late final pulumi.Output<List<RegionalSecretManagedRotationRotation>>
+  rotations;
+
   /// The ID of the regional secret of type `CLOUD_SQL_DB_CREDENTIALS` to enable managed rotation for.
   late final pulumi.Output<String> secretId;
 
@@ -922,15 +931,33 @@ class RegionalSecretManagedRotation extends pulumi.CustomResource {
     RegionalSecretManagedRotationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:secretmanager/regionalSecretManagedRotation:RegionalSecretManagedRotation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    cloudSqlSingleUserCredentials = registerOutput<RegionalSecretManagedRotationCloudSqlSingleUserCredentials>('cloudSqlSingleUserCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionalSecretManagedRotationCloudSqlSingleUserCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:secretmanager/regionalSecretManagedRotation:RegionalSecretManagedRotation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    cloudSqlSingleUserCredentials =
+        registerOutput<
+          RegionalSecretManagedRotationCloudSqlSingleUserCredentials
+        >(
+          'cloudSqlSingleUserCredentials',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionalSecretManagedRotationCloudSqlSingleUserCredentials.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    rotations = registerOutput<List<RegionalSecretManagedRotationRotation>>('rotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionalSecretManagedRotationRotation>(guardedValue, (value) => RegionalSecretManagedRotationRotation.fromMap((value as Map).cast<String, dynamic>())); });
+    rotations = registerOutput<List<RegionalSecretManagedRotationRotation>>(
+      'rotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegionalSecretManagedRotationRotation.fromMap,
+        ),
+      ),
+    );
     secretId = registerOutput<String>('secretId');
   }
 
@@ -953,15 +980,33 @@ class RegionalSecretManagedRotation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:secretmanager/regionalSecretManagedRotation:RegionalSecretManagedRotation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cloudSqlSingleUserCredentials = registerOutput<RegionalSecretManagedRotationCloudSqlSingleUserCredentials>('cloudSqlSingleUserCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionalSecretManagedRotationCloudSqlSingleUserCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:secretmanager/regionalSecretManagedRotation:RegionalSecretManagedRotation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cloudSqlSingleUserCredentials =
+        registerOutput<
+          RegionalSecretManagedRotationCloudSqlSingleUserCredentials
+        >(
+          'cloudSqlSingleUserCredentials',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionalSecretManagedRotationCloudSqlSingleUserCredentials.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    rotations = registerOutput<List<RegionalSecretManagedRotationRotation>>('rotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionalSecretManagedRotationRotation>(guardedValue, (value) => RegionalSecretManagedRotationRotation.fromMap((value as Map).cast<String, dynamic>())); });
+    rotations = registerOutput<List<RegionalSecretManagedRotationRotation>>(
+      'rotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegionalSecretManagedRotationRotation.fromMap,
+        ),
+      ),
+    );
     secretId = registerOutput<String>('secretId');
   }
 
@@ -974,10 +1019,28 @@ class RegionalSecretManagedRotation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cloudSqlSingleUserCredentials = registerOutput<RegionalSecretManagedRotationCloudSqlSingleUserCredentials>('cloudSqlSingleUserCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionalSecretManagedRotationCloudSqlSingleUserCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudSqlSingleUserCredentials =
+        registerOutput<
+          RegionalSecretManagedRotationCloudSqlSingleUserCredentials
+        >(
+          'cloudSqlSingleUserCredentials',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionalSecretManagedRotationCloudSqlSingleUserCredentials.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    rotations = registerOutput<List<RegionalSecretManagedRotationRotation>>('rotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionalSecretManagedRotationRotation>(guardedValue, (value) => RegionalSecretManagedRotationRotation.fromMap((value as Map).cast<String, dynamic>())); });
+    rotations = registerOutput<List<RegionalSecretManagedRotationRotation>>(
+      'rotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegionalSecretManagedRotationRotation.fromMap,
+        ),
+      ),
+    );
     secretId = registerOutput<String>('secretId');
   }
 }

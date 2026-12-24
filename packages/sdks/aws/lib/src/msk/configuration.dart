@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_args.dart';
 import 'configuration_state.dart';
 
@@ -155,16 +156,22 @@ import 'configuration_state.dart';
 class Configuration extends pulumi.CustomResource {
   /// ARN of the configuration.
   late final pulumi.Output<String> arn;
+
   /// Description of the configuration.
   late final pulumi.Output<String?> description;
+
   /// List of Apache Kafka versions which can use this configuration.
   late final pulumi.Output<List<String>?> kafkaVersions;
+
   /// Latest revision of the configuration.
   late final pulumi.Output<int> latestRevision;
+
   /// Name of the configuration.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Contents of the server.properties file. Supported properties are documented in the [MSK Developer Guide](https://docs.aws.amazon.com/msk/latest/developerguide/msk-configuration-properties.html).
   late final pulumi.Output<String> serverProperties;
 
@@ -177,14 +184,20 @@ class Configuration extends pulumi.CustomResource {
     ConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    kafkaVersions = registerOutput<List<String>?>('kafkaVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kafkaVersions = registerOutput<List<String>?>(
+      'kafkaVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     latestRevision = registerOutput<int>('latestRevision');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -210,14 +223,20 @@ class Configuration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    kafkaVersions = registerOutput<List<String>?>('kafkaVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kafkaVersions = registerOutput<List<String>?>(
+      'kafkaVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     latestRevision = registerOutput<int>('latestRevision');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -235,9 +254,15 @@ class Configuration extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    kafkaVersions = registerOutput<List<String>?>('kafkaVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kafkaVersions = registerOutput<List<String>?>(
+      'kafkaVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     latestRevision = registerOutput<int>('latestRevision');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serverProperties = registerOutput<String>('serverProperties');
   }

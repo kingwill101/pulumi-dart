@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates whether root access to the volume is granted to clients affected by this rule
-enum ElasticRootAccess implements pulumi.PulumiEnum<String> {
+enum ElasticRootAccess(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const ElasticRootAccess(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ElasticRootAccess fromValue(String value) {
-    for (final item in ElasticRootAccess.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ElasticRootAccess value: $value');
-  }
+  static ElasticRootAccess fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown ElasticRootAccess value: $value'),
+  };
 }

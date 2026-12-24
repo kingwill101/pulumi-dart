@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A GitSourceContext denotes a particular revision in a third party Git repository (e.g., GitHub).
-class GitSourceContext {
+class const GitSourceContext({
   /// Git commit hash.
-  final pulumi.Input<String?>? revisionId;
+  final pulumi.Input<String?>? revisionId,
+
   /// Git repository URL.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [GitSourceContext].
-  /// [revisionId] Git commit hash.
-  /// [url] Git repository URL.
-  const GitSourceContext({
-    this.revisionId,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'revisionId': ?revisionId,
-      'url': ?url,
-    };
+    return <String, dynamic>{'revisionId': ?revisionId, 'url': ?url};
   }
 
-  factory GitSourceContext.fromMap(Map<String, dynamic> map) {
-    return GitSourceContext(
-      revisionId: (() { final guardedValue = map['revisionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revisionId: pulumi.decodeOptionalInput(
+        map['revisionId'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

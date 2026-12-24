@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'web_app_public_certificate_slot_args.dart';
 
@@ -17,18 +18,25 @@ import 'web_app_public_certificate_slot_args.dart';
 class WebAppPublicCertificateSlot extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Public Certificate byte array
   late final pulumi.Output<String?> blob;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Public Certificate Location
   late final pulumi.Output<String?> publicCertificateLocation;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Certificate Thumbprint
   late final pulumi.Output<String> thumbprint;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -41,17 +49,23 @@ class WebAppPublicCertificateSlot extends pulumi.CustomResource {
     WebAppPublicCertificateSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppPublicCertificateSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppPublicCertificateSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     blob = registerOutput<String?>('blob');
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
-    publicCertificateLocation = registerOutput<String?>('publicCertificateLocation');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicCertificateLocation = registerOutput<String?>(
+      'publicCertificateLocation',
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     thumbprint = registerOutput<String>('thumbprint');
     type = registerOutput<String>('type');
   }
@@ -68,9 +82,15 @@ class WebAppPublicCertificateSlot extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     blob = registerOutput<String?>('blob');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
-    publicCertificateLocation = registerOutput<String?>('publicCertificateLocation');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    publicCertificateLocation = registerOutput<String?>(
+      'publicCertificateLocation',
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     thumbprint = registerOutput<String>('thumbprint');
     type = registerOutput<String>('type');
   }

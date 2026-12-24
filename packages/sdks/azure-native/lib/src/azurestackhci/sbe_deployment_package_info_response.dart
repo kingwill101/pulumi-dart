@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Solution builder extension (SBE) deployment package information.
-class SbeDeploymentPackageInfoResponse {
+class const SbeDeploymentPackageInfoResponse({
   /// SBE deployment validation code.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// A detailed message that explains the SBE package validation result.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// This represents discovered update results for matching updates and store it as SBE manifest.
-  final pulumi.Input<String> sbeManifest;
-
-  /// Creates a new [SbeDeploymentPackageInfoResponse].
-  /// [code] SBE deployment validation code.
-  /// [message] A detailed message that explains the SBE package validation result.
-  /// [sbeManifest] This represents discovered update results for matching updates and store it as SBE manifest.
-  const SbeDeploymentPackageInfoResponse({
-    required this.code,
-    required this.message,
-    required this.sbeManifest,
-  });
-
+  required final pulumi.Input<String> sbeManifest,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': code,
@@ -29,11 +21,11 @@ class SbeDeploymentPackageInfoResponse {
     };
   }
 
-  factory SbeDeploymentPackageInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SbeDeploymentPackageInfoResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      sbeManifest: pulumi.Input.fromValue(map['sbeManifest'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      sbeManifest: pulumi.decodeInput(map['sbeManifest'], pulumi.decodeString),
     );
   }
 }

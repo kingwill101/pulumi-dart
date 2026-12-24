@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DedicatedIpAssignment resources.
-class DedicatedIpAssignmentState {
+class const DedicatedIpAssignmentState({
   /// Dedicated IP address.
-  final pulumi.Input<String?>? destinationPoolName;
+  final pulumi.Input<String?>? destinationPoolName,
+
   /// Dedicated IP address.
-  final pulumi.Input<String?>? ip;
+  final pulumi.Input<String?>? ip,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DedicatedIpAssignmentState].
-  /// [destinationPoolName] Dedicated IP address.
-  /// [ip] Dedicated IP address.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DedicatedIpAssignmentState({
-    this.destinationPoolName,
-    this.ip,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationPoolName': ?destinationPoolName,
@@ -29,11 +21,14 @@ class DedicatedIpAssignmentState {
     };
   }
 
-  factory DedicatedIpAssignmentState.fromMap(Map<String, dynamic> map) {
-    return DedicatedIpAssignmentState(
-      destinationPoolName: (() { final guardedValue = map['destinationPoolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ip: (() { final guardedValue = map['ip']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationPoolName: pulumi.decodeOptionalInput(
+        map['destinationPoolName'],
+        pulumi.decodeString,
+      ),
+      ip: pulumi.decodeOptionalInput(map['ip'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

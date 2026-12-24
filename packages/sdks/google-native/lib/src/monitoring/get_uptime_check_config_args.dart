@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUptimeCheckConfig.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_v3_get_uptime_check_config_args_doc}
-class GetUptimeCheckConfigArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> uptimeCheckConfigId;
-
-  /// Creates a new [GetUptimeCheckConfigArgs].
-  /// [project] Optional.
-  /// [uptimeCheckConfigId] Required.
-  const GetUptimeCheckConfigArgs({
-    this.project,
-    required this.uptimeCheckConfigId,
-  });
-
+class const GetUptimeCheckConfigArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> uptimeCheckConfigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetUptimeCheckConfigArgs {
     };
   }
 
-  factory GetUptimeCheckConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetUptimeCheckConfigArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uptimeCheckConfigId: pulumi.Input.fromValue(map['uptimeCheckConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      uptimeCheckConfigId: pulumi.decodeInput(
+        map['uptimeCheckConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

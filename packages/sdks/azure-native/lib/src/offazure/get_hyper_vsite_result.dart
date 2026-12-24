@@ -1,50 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'site_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getHyperVSite.
-class GetHyperVSiteResult {
+class const GetHyperVSiteResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// eTag for concurrency control.
-  final String? eTag;
+  final String? eTag,
+
   /// Resource Id.
-  final String? id;
+  final String? id,
+
   /// Azure location in which Sites is created.
-  final String? location;
+  final String? location,
+
   /// Name of the Hyper-V site.
-  final String? name;
+  final String? name,
+
   /// Nested properties of Hyper-V site.
-  final SitePropertiesResponse? properties;
+  final SitePropertiesResponse? properties,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
-  final Map<String, String>? tags;
+  final SystemDataResponse? systemData,
+  final Map<String, String>? tags,
+
   /// Type of resource. Type = Microsoft.OffAzure/HyperVSites.
-  final String? type;
-
-  /// Creates a new [GetHyperVSiteResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [eTag] eTag for concurrency control.
-  /// [id] Resource Id.
-  /// [location] Azure location in which Sites is created.
-  /// [name] Name of the Hyper-V site.
-  /// [properties] Nested properties of Hyper-V site.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [tags] Optional.
-  /// [type] Type of resource. Type = Microsoft.OffAzure/HyperVSites.
-  const GetHyperVSiteResult({
-    this.azureApiVersion,
-    this.eTag,
-    this.id,
-    this.location,
-    this.name,
-    this.properties,
-    this.systemData,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -59,17 +46,29 @@ class GetHyperVSiteResult {
     };
   }
 
-  factory GetHyperVSiteResult.fromMap(Map<String, dynamic> map) {
-    return GetHyperVSiteResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eTag: (() { final guardedValue = map['eTag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return SitePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      eTag: pulumi.decodeOptional(map['eTag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        SitePropertiesResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

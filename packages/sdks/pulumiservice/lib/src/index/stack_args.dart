@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Stack.
 /// {@endtemplate}
 /// {@macro pulumi_index_stack_args_doc}
-class StackArgs {
+class const StackArgs({
   /// Optional. Flag indicating whether to delete the stack even if it still contains resources. Defaults to `false`.
-  final pulumi.Input<bool?>? forceDestroy;
+  final pulumi.Input<bool?>? forceDestroy,
+
   /// The name of the organization.
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// The name of the project.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the stack.
-  final pulumi.Input<String> stackName;
-
-  /// Creates a new [StackArgs].
-  /// [forceDestroy] Optional. Flag indicating whether to delete the stack even if it still contains resources. Defaults to `false`.
-  /// [organizationName] The name of the organization.
-  /// [projectName] The name of the project.
-  /// [stackName] The name of the stack.
-  const StackArgs({
-    this.forceDestroy,
-    required this.organizationName,
-    required this.projectName,
-    required this.stackName,
-  });
-
+  required final pulumi.Input<String> stackName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forceDestroy': ?forceDestroy,
@@ -37,12 +28,18 @@ class StackArgs {
     };
   }
 
-  factory StackArgs.fromMap(Map<String, dynamic> map) {
-    return StackArgs(
-      forceDestroy: (() { final guardedValue = map['forceDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      stackName: pulumi.Input.fromValue(map['stackName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forceDestroy: pulumi.decodeOptionalInput(
+        map['forceDestroy'],
+        pulumi.decodeBool,
+      ),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      stackName: pulumi.decodeInput(map['stackName'], pulumi.decodeString),
     );
   }
 }

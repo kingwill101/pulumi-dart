@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FleetVpcConfig {
+class const FleetVpcConfig({
   /// Identifiers of the security groups for the fleet or image builder.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// Identifiers of the subnets to which a network interface is attached from the fleet instance or image builder instance.
-  final pulumi.Input<List<String>?>? subnetIds;
-
-  /// Creates a new [FleetVpcConfig].
-  /// [securityGroupIds] Identifiers of the security groups for the fleet or image builder.
-  /// [subnetIds] Identifiers of the subnets to which a network interface is attached from the fleet instance or image builder instance.
-  const FleetVpcConfig({
-    this.securityGroupIds,
-    this.subnetIds,
-  });
-
+  final pulumi.Input<List<String>?>? subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': ?securityGroupIds,
@@ -23,10 +16,16 @@ class FleetVpcConfig {
     };
   }
 
-  factory FleetVpcConfig.fromMap(Map<String, dynamic> map) {
-    return FleetVpcConfig(
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeOptionalInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

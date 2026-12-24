@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the FirewallPolicyNatRuleCollectionAction.
-class FirewallPolicyNatRuleCollectionAction {
+class const FirewallPolicyNatRuleCollectionAction({
   /// The type of action.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [FirewallPolicyNatRuleCollectionAction].
-  /// [type] The type of action.
-  const FirewallPolicyNatRuleCollectionAction({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory FirewallPolicyNatRuleCollectionAction.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyNatRuleCollectionAction(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

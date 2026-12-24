@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentAtSubscriptionScope.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_at_subscription_scope_args_doc}
-class GetDeploymentAtSubscriptionScopeArgs {
+class const GetDeploymentAtSubscriptionScopeArgs({
   /// The name of the deployment.
-  final pulumi.Input<String> deploymentName;
-
-  /// Creates a new [GetDeploymentAtSubscriptionScopeArgs].
-  /// [deploymentName] The name of the deployment.
-  const GetDeploymentAtSubscriptionScopeArgs({
-    required this.deploymentName,
-  });
-
+  required final pulumi.Input<String> deploymentName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deploymentName': deploymentName,
-    };
+    return <String, dynamic>{'deploymentName': deploymentName};
   }
 
-  factory GetDeploymentAtSubscriptionScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentAtSubscriptionScopeArgs(
-      deploymentName: pulumi.Input.fromValue(map['deploymentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentName: pulumi.decodeInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

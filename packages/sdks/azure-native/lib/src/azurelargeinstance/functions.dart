@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_azure_large_instance_args.dart';
 import 'get_azure_large_instance_result.dart';
 import 'get_azure_large_storage_instance_args.dart';
@@ -27,11 +28,13 @@ pulumi.Output<GetAzureLargeInstanceResult> getAzureLargeInstanceOutput(
   GetAzureLargeInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurelargeinstance:getAzureLargeInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureLargeInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurelargeinstance:getAzureLargeInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureLargeInstanceResult.fromMap);
 }
 
 /// Gets an Azure Large Storage instance for the specified subscription, resource
@@ -53,13 +56,16 @@ Future<GetAzureLargeStorageInstanceResult> getAzureLargeStorageInstance(
   return GetAzureLargeStorageInstanceResult.fromMap(result);
 }
 
-pulumi.Output<GetAzureLargeStorageInstanceResult> getAzureLargeStorageInstanceOutput(
+pulumi.Output<GetAzureLargeStorageInstanceResult>
+getAzureLargeStorageInstanceOutput(
   GetAzureLargeStorageInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurelargeinstance:getAzureLargeStorageInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureLargeStorageInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurelargeinstance:getAzureLargeStorageInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureLargeStorageInstanceResult.fromMap);
 }

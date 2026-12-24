@@ -1,59 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_certificate_response.dart';
 import 'self_managed_certificate_response.dart';
 
 /// Result data returned by getCertificate.
-class GetCertificateResult {
+class const GetCertificateResult({
   /// The creation timestamp of a Certificate.
-  final String? createTime;
+  final String? createTime,
+
   /// One or more paragraphs of text description of a certificate.
-  final String? description;
+  final String? description,
+
   /// The expiry timestamp of a Certificate.
-  final String? expireTime;
+  final String? expireTime,
+
   /// Set of labels associated with a Certificate.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// If set, contains configuration and state of a managed certificate.
-  final ManagedCertificateResponse? managed;
+  final ManagedCertificateResponse? managed,
+
   /// A user-defined name of the certificate. Certificate names must be unique globally and match pattern `projects/*/locations/*/certificates/*`.
-  final String? name;
+  final String? name,
+
   /// The PEM-encoded certificate chain.
-  final String? pemCertificate;
+  final String? pemCertificate,
+
   /// The list of Subject Alternative Names of dnsName type defined in the certificate (see RFC 5280 4.2.1.6). Managed certificates that haven't been provisioned yet have this field populated with a value of the managed.domains field.
-  final List<String>? sanDnsnames;
+  final List<String>? sanDnsnames,
+
   /// Immutable. The scope of the certificate.
-  final String? scope;
+  final String? scope,
+
   /// If set, defines data of a self-managed certificate.
-  final SelfManagedCertificateResponse? selfManaged;
+  final SelfManagedCertificateResponse? selfManaged,
+
   /// The last update timestamp of a Certificate.
-  final String? updateTime;
-
-  /// Creates a new [GetCertificateResult].
-  /// [createTime] The creation timestamp of a Certificate.
-  /// [description] One or more paragraphs of text description of a certificate.
-  /// [expireTime] The expiry timestamp of a Certificate.
-  /// [labels] Set of labels associated with a Certificate.
-  /// [managed] If set, contains configuration and state of a managed certificate.
-  /// [name] A user-defined name of the certificate. Certificate names must be unique globally and match pattern `projects/*/locations/*/certificates/*`.
-  /// [pemCertificate] The PEM-encoded certificate chain.
-  /// [sanDnsnames] The list of Subject Alternative Names of dnsName type defined in the certificate (see RFC 5280 4.2.1.6). Managed certificates that haven't been provisioned yet have this field populated with a value of the managed.domains field.
-  /// [scope] Immutable. The scope of the certificate.
-  /// [selfManaged] If set, defines data of a self-managed certificate.
-  /// [updateTime] The last update timestamp of a Certificate.
-  const GetCertificateResult({
-    this.createTime,
-    this.description,
-    this.expireTime,
-    this.labels,
-    this.managed,
-    this.name,
-    this.pemCertificate,
-    this.sanDnsnames,
-    this.scope,
-    this.selfManaged,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -70,19 +56,37 @@ class GetCertificateResult {
     };
   }
 
-  factory GetCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetCertificateResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expireTime: (() { final guardedValue = map['expireTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      managed: (() { final guardedValue = map['managed']; if (guardedValue == null) return null; return ManagedCertificateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pemCertificate: (() { final guardedValue = map['pemCertificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sanDnsnames: (() { final guardedValue = map['sanDnsnames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      selfManaged: (() { final guardedValue = map['selfManaged']; if (guardedValue == null) return null; return SelfManagedCertificateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expireTime: pulumi.decodeOptional(map['expireTime'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      managed: pulumi.decodeNullableObject(
+        map['managed'],
+        ManagedCertificateResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      pemCertificate: pulumi.decodeOptional(
+        map['pemCertificate'],
+        pulumi.decodeString,
+      ),
+      sanDnsnames: pulumi.decodeOptional(
+        map['sanDnsnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      scope: pulumi.decodeOptional(map['scope'], pulumi.decodeString),
+      selfManaged: pulumi.decodeNullableObject(
+        map['selfManaged'],
+        SelfManagedCertificateResponse.fromMap,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

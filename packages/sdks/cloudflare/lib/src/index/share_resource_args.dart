@@ -6,37 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ShareResource.
 /// {@endtemplate}
 /// {@macro pulumi_index_share_resource_share_resource_args_doc}
-class ShareResourceArgs {
+class const ShareResourceArgs({
   /// Account identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Resource Metadata.
-  final pulumi.Input<String> meta;
+  required final pulumi.Input<String> meta,
+
   /// The account that owns the resource. Must match the `accountId` in the path.
-  final pulumi.Input<String> resourceAccountId;
+  required final pulumi.Input<String> resourceAccountId,
+
   /// Identifier assigned by the service that owns the shared resource.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// Resource Type.
   /// Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", "gateway-block-page-settings", "gateway-extended-email-matching", "idp-federation-grant", "trust-grant".
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// Share identifier tag.
-  final pulumi.Input<String> shareId;
-
-  /// Creates a new [ShareResourceArgs].
-  /// [accountId] Account identifier.
-  /// [meta] Resource Metadata.
-  /// [resourceAccountId] The account that owns the resource. Must match the `accountId` in the path.
-  /// [resourceId] Identifier assigned by the service that owns the shared resource.
-  /// [resourceType] Resource Type.
-  /// [shareId] Share identifier tag.
-  const ShareResourceArgs({
-    required this.accountId,
-    required this.meta,
-    required this.resourceAccountId,
-    required this.resourceId,
-    required this.resourceType,
-    required this.shareId,
-  });
-
+  required final pulumi.Input<String> shareId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -48,14 +37,20 @@ class ShareResourceArgs {
     };
   }
 
-  factory ShareResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ShareResourceArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      meta: pulumi.Input.fromValue(map['meta'] as String),
-      resourceAccountId: pulumi.Input.fromValue(map['resourceAccountId'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      shareId: pulumi.Input.fromValue(map['shareId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      meta: pulumi.decodeInput(map['meta'], pulumi.decodeString),
+      resourceAccountId: pulumi.decodeInput(
+        map['resourceAccountId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      shareId: pulumi.decodeInput(map['shareId'], pulumi.decodeString),
     );
   }
 }

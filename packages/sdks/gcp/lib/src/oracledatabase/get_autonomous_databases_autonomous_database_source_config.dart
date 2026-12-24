@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabasesAutonomousDatabaseSourceConfig {
+class const GetAutonomousDatabasesAutonomousDatabaseSourceConfig({
   /// This field specifies if the replication of automatic backups is enabled when creating a Data Guard.
-  final pulumi.Input<bool> automaticBackupsReplicationEnabled;
+  required final pulumi.Input<bool> automaticBackupsReplicationEnabled,
+
   /// The name of the primary Autonomous Database that is used to create a Peer Autonomous Database from a source.
-  final pulumi.Input<String> autonomousDatabase;
-
-  /// Creates a new [GetAutonomousDatabasesAutonomousDatabaseSourceConfig].
-  /// [automaticBackupsReplicationEnabled] This field specifies if the replication of automatic backups is enabled when creating a Data Guard.
-  /// [autonomousDatabase] The name of the primary Autonomous Database that is used to create a Peer Autonomous Database from a source.
-  const GetAutonomousDatabasesAutonomousDatabaseSourceConfig({
-    required this.automaticBackupsReplicationEnabled,
-    required this.autonomousDatabase,
-  });
-
+  required final pulumi.Input<String> autonomousDatabase,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automaticBackupsReplicationEnabled': automaticBackupsReplicationEnabled,
@@ -23,10 +16,16 @@ class GetAutonomousDatabasesAutonomousDatabaseSourceConfig {
     };
   }
 
-  factory GetAutonomousDatabasesAutonomousDatabaseSourceConfig.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabasesAutonomousDatabaseSourceConfig(
-      automaticBackupsReplicationEnabled: pulumi.Input.fromValue(map['automaticBackupsReplicationEnabled'] as bool),
-      autonomousDatabase: pulumi.Input.fromValue(map['autonomousDatabase'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automaticBackupsReplicationEnabled: pulumi.decodeInput(
+        map['automaticBackupsReplicationEnabled'],
+        pulumi.decodeBool,
+      ),
+      autonomousDatabase: pulumi.decodeInput(
+        map['autonomousDatabase'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

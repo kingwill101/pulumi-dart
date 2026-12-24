@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hybrid_connection_args.dart';
 import 'hybrid_connection_state.dart';
 
@@ -269,12 +270,16 @@ import 'hybrid_connection_state.dart';
 class HybridConnection extends pulumi.CustomResource {
   /// Specifies the name of the Azure Relay Hybrid Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Azure Relay in which to create the Azure Relay Hybrid Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> relayNamespaceName;
+
   /// Specify if client authorization is needed for this hybrid connection. Changing this forces a new resource to be created. Defaults to `true`.
   late final pulumi.Output<bool?> requiresClientAuthorization;
+
   /// The name of the resource group in which to create the Azure Relay Hybrid Connection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The usermetadata is a placeholder to store user-defined string data for the hybrid connection endpoint. For example, it can be used to store descriptive data, such as a list of teams and their contact information. Also, user-defined configuration settings can be stored.
   late final pulumi.Output<String?> userMetadata;
 
@@ -287,14 +292,16 @@ class HybridConnection extends pulumi.CustomResource {
     HybridConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:relay/hybridConnection:HybridConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:relay/hybridConnection:HybridConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     relayNamespaceName = registerOutput<String>('relayNamespaceName');
-    requiresClientAuthorization = registerOutput<bool?>('requiresClientAuthorization');
+    requiresClientAuthorization = registerOutput<bool?>(
+      'requiresClientAuthorization',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     userMetadata = registerOutput<String?>('userMetadata');
   }
@@ -318,14 +325,16 @@ class HybridConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:relay/hybridConnection:HybridConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:relay/hybridConnection:HybridConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     relayNamespaceName = registerOutput<String>('relayNamespaceName');
-    requiresClientAuthorization = registerOutput<bool?>('requiresClientAuthorization');
+    requiresClientAuthorization = registerOutput<bool?>(
+      'requiresClientAuthorization',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     userMetadata = registerOutput<String?>('userMetadata');
   }
@@ -339,9 +348,11 @@ class HybridConnection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     relayNamespaceName = registerOutput<String>('relayNamespaceName');
-    requiresClientAuthorization = registerOutput<bool?>('requiresClientAuthorization');
+    requiresClientAuthorization = registerOutput<bool?>(
+      'requiresClientAuthorization',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     userMetadata = registerOutput<String?>('userMetadata');
   }

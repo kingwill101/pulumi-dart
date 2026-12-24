@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional, external documentation for the API.
-class ExternalDocumentation {
+class const ExternalDocumentation({
   /// Description of the documentation.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Title of the documentation.
-  final pulumi.Input<String?>? title;
+  final pulumi.Input<String?>? title,
+
   /// URL pointing to the documentation.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [ExternalDocumentation].
-  /// [description] Description of the documentation.
-  /// [title] Title of the documentation.
-  /// [url] URL pointing to the documentation.
-  const ExternalDocumentation({
-    this.description,
-    this.title,
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,14 @@ class ExternalDocumentation {
     };
   }
 
-  factory ExternalDocumentation.fromMap(Map<String, dynamic> map) {
-    return ExternalDocumentation(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: pulumi.Input.fromValue(map['url'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
 }

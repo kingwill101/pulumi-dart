@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessPoliciesResultExcludeSaml {
+class const GetZeroTrustAccessPoliciesResultExcludeSaml({
   /// The name of the SAML attribute.
-  final pulumi.Input<String> attributeName;
+  required final pulumi.Input<String> attributeName,
+
   /// The SAML attribute value to look for.
-  final pulumi.Input<String> attributeValue;
+  required final pulumi.Input<String> attributeValue,
+
   /// The ID of your SAML identity provider.
-  final pulumi.Input<String> identityProviderId;
-
-  /// Creates a new [GetZeroTrustAccessPoliciesResultExcludeSaml].
-  /// [attributeName] The name of the SAML attribute.
-  /// [attributeValue] The SAML attribute value to look for.
-  /// [identityProviderId] The ID of your SAML identity provider.
-  const GetZeroTrustAccessPoliciesResultExcludeSaml({
-    required this.attributeName,
-    required this.attributeValue,
-    required this.identityProviderId,
-  });
-
+  required final pulumi.Input<String> identityProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeName': attributeName,
@@ -28,11 +20,20 @@ class GetZeroTrustAccessPoliciesResultExcludeSaml {
     };
   }
 
-  factory GetZeroTrustAccessPoliciesResultExcludeSaml.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessPoliciesResultExcludeSaml(
-      attributeName: pulumi.Input.fromValue(map['attributeName'] as String),
-      attributeValue: pulumi.Input.fromValue(map['attributeValue'] as String),
-      identityProviderId: pulumi.Input.fromValue(map['identityProviderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeName: pulumi.decodeInput(
+        map['attributeName'],
+        pulumi.decodeString,
+      ),
+      attributeValue: pulumi.decodeInput(
+        map['attributeValue'],
+        pulumi.decodeString,
+      ),
+      identityProviderId: pulumi.decodeInput(
+        map['identityProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

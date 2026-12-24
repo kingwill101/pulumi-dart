@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backend_address_pool_args.dart';
 import 'get_backend_address_pool_result.dart';
 import 'get_lbargs.dart';
@@ -184,11 +185,13 @@ pulumi.Output<GetBackendAddressPoolResult> getBackendAddressPoolOutput(
   GetBackendAddressPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:lb/getBackendAddressPool:getBackendAddressPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendAddressPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:lb/getBackendAddressPool:getBackendAddressPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendAddressPoolResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Load Balancer
@@ -342,11 +345,13 @@ pulumi.Output<GetLBResult> getLBOutput(
   GetLBArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:lb/getLB:getLB',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLBResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:lb/getLB:getLB',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLBResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Load Balancer Outbound Rule.
@@ -500,11 +505,13 @@ pulumi.Output<GetLBOutboundRuleResult> getLBOutboundRuleOutput(
   GetLBOutboundRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:lb/getLBOutboundRule:getLBOutboundRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLBOutboundRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:lb/getLBOutboundRule:getLBOutboundRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLBOutboundRuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Load Balancer Rule.
@@ -700,9 +707,11 @@ pulumi.Output<GetLBRuleResult> getLBRuleOutput(
   GetLBRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:lb/getLBRule:getLBRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLBRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:lb/getLBRule:getLBRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLBRuleResult.fromMap);
 }

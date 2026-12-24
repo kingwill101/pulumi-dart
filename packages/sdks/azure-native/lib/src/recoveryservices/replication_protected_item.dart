@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_protected_item_args.dart';
 import 'replication_protected_item_properties_response.dart';
 
@@ -224,12 +225,17 @@ import 'replication_protected_item_properties_response.dart';
 class ReplicationProtectedItem extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource Location
   late final pulumi.Output<String?> location;
+
   /// Resource Name
   late final pulumi.Output<String> name;
+
   /// The custom data.
-  late final pulumi.Output<ReplicationProtectedItemPropertiesResponse> properties;
+  late final pulumi.Output<ReplicationProtectedItemPropertiesResponse>
+  properties;
+
   /// Resource Type
   late final pulumi.Output<String> type;
 
@@ -242,15 +248,21 @@ class ReplicationProtectedItem extends pulumi.CustomResource {
     ReplicationProtectedItemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:recoveryservices:ReplicationProtectedItem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:recoveryservices:ReplicationProtectedItem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<ReplicationProtectedItemPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationProtectedItemPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<ReplicationProtectedItemPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationProtectedItemPropertiesResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -265,8 +277,14 @@ class ReplicationProtectedItem extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<ReplicationProtectedItemPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationProtectedItemPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<ReplicationProtectedItemPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationProtectedItemPropertiesResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

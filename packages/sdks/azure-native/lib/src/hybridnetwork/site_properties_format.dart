@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Site properties.
-class SitePropertiesFormat {
+class const SitePropertiesFormat({
   /// List of NFVIs
-  final pulumi.Input<List<dynamic>?>? nfvis;
-
-  /// Creates a new [SitePropertiesFormat].
-  /// [nfvis] List of NFVIs
-  const SitePropertiesFormat({
-    this.nfvis,
-  });
-
+  final pulumi.Input<List<dynamic>?>? nfvis,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nfvis': ?nfvis,
-    };
+    return <String, dynamic>{'nfvis': ?nfvis};
   }
 
-  factory SitePropertiesFormat.fromMap(Map<String, dynamic> map) {
-    return SitePropertiesFormat(
-      nfvis: (() { final guardedValue = map['nfvis']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nfvis: pulumi.decodeOptionalInput(
+        map['nfvis'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

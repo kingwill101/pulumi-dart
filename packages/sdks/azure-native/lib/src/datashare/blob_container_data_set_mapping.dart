@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'blob_container_data_set_mapping_args.dart';
 import 'system_data_response.dart';
 
@@ -720,27 +721,38 @@ import 'system_data_response.dart';
 class BlobContainerDataSetMapping extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// BLOB Container name.
   late final pulumi.Output<String> containerName;
+
   /// The id of the source data set.
   late final pulumi.Output<String> dataSetId;
+
   /// Gets the status of the data set mapping.
   late final pulumi.Output<String> dataSetMappingStatus;
+
   /// Kind of data set mapping.
   /// Expected value is 'Container'.
   late final pulumi.Output<String> kind;
+
   /// Name of the azure resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the data set mapping.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource group of storage account.
   late final pulumi.Output<String> resourceGroup;
+
   /// Storage account name of the source data set.
   late final pulumi.Output<String> storageAccountName;
+
   /// Subscription id of storage account.
   late final pulumi.Output<String> subscriptionId;
+
   /// System Data of the Azure resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Type of the azure resource
   late final pulumi.Output<String> type;
 
@@ -753,11 +765,11 @@ class BlobContainerDataSetMapping extends pulumi.CustomResource {
     BlobContainerDataSetMappingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datashare:BlobContainerDataSetMapping',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datashare:BlobContainerDataSetMapping',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     containerName = registerOutput<String>('containerName');
     dataSetId = registerOutput<String>('dataSetId');
@@ -768,7 +780,11 @@ class BlobContainerDataSetMapping extends pulumi.CustomResource {
     resourceGroup = registerOutput<String>('resourceGroup');
     storageAccountName = registerOutput<String>('storageAccountName');
     subscriptionId = registerOutput<String>('subscriptionId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -786,12 +802,16 @@ class BlobContainerDataSetMapping extends pulumi.CustomResource {
     dataSetId = registerOutput<String>('dataSetId');
     dataSetMappingStatus = registerOutput<String>('dataSetMappingStatus');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGroup = registerOutput<String>('resourceGroup');
     storageAccountName = registerOutput<String>('storageAccountName');
     subscriptionId = registerOutput<String>('subscriptionId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

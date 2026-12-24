@@ -1,43 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWorkerConfiguration.
-class GetWorkerConfigurationResult {
+class const GetWorkerConfigurationResult({
   /// the ARN of the worker configuration.
-  final String? arn;
+  final String? arn,
+
   /// a summary description of the worker configuration.
-  final String? description;
+  final String? description,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// an ID of the latest successfully created revision of the worker configuration.
-  final int? latestRevision;
-  final String? name;
+  final int? latestRevision,
+  final String? name,
+
   /// contents of connect-distributed.properties file.
-  final String? propertiesFileContent;
-  final String? region;
+  final String? propertiesFileContent,
+  final String? region,
+
   /// Map of tags assigned to the resource.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetWorkerConfigurationResult].
-  /// [arn] the ARN of the worker configuration.
-  /// [description] a summary description of the worker configuration.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [latestRevision] an ID of the latest successfully created revision of the worker configuration.
-  /// [name] Optional.
-  /// [propertiesFileContent] contents of connect-distributed.properties file.
-  /// [region] Optional.
-  /// [tags] Map of tags assigned to the resource.
-  const GetWorkerConfigurationResult({
-    this.arn,
-    this.description,
-    this.id,
-    this.latestRevision,
-    this.name,
-    this.propertiesFileContent,
-    this.region,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -51,16 +37,28 @@ class GetWorkerConfigurationResult {
     };
   }
 
-  factory GetWorkerConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkerConfigurationResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      latestRevision: (() { final guardedValue = map['latestRevision']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      propertiesFileContent: (() { final guardedValue = map['propertiesFileContent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      latestRevision: pulumi.decodeOptional(
+        map['latestRevision'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      propertiesFileContent: pulumi.decodeOptional(
+        map['propertiesFileContent'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

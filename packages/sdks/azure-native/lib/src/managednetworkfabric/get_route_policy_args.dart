@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoutePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_route_policy_args_doc}
-class GetRoutePolicyArgs {
+class const GetRoutePolicyArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Route Policy.
-  final pulumi.Input<String> routePolicyName;
-
-  /// Creates a new [GetRoutePolicyArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [routePolicyName] Name of the Route Policy.
-  const GetRoutePolicyArgs({
-    required this.resourceGroupName,
-    required this.routePolicyName,
-  });
-
+  required final pulumi.Input<String> routePolicyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetRoutePolicyArgs {
     };
   }
 
-  factory GetRoutePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoutePolicyArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routePolicyName: pulumi.Input.fromValue(map['routePolicyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routePolicyName: pulumi.decodeInput(
+        map['routePolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

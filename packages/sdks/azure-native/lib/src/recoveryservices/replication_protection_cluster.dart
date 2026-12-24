@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_protection_cluster_args.dart';
 import 'replication_protection_cluster_properties_response.dart';
 
@@ -219,10 +220,14 @@ import 'replication_protection_cluster_properties_response.dart';
 class ReplicationProtectionCluster extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the protection cluster.
   late final pulumi.Output<String> name;
+
   /// The custom data.
-  late final pulumi.Output<ReplicationProtectionClusterPropertiesResponse> properties;
+  late final pulumi.Output<ReplicationProtectionClusterPropertiesResponse>
+  properties;
+
   /// The Type of the object.
   late final pulumi.Output<String> type;
 
@@ -235,14 +240,20 @@ class ReplicationProtectionCluster extends pulumi.CustomResource {
     ReplicationProtectionClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:recoveryservices:ReplicationProtectionCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:recoveryservices:ReplicationProtectionCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<ReplicationProtectionClusterPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationProtectionClusterPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<ReplicationProtectionClusterPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationProtectionClusterPropertiesResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -256,8 +267,14 @@ class ReplicationProtectionCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<ReplicationProtectionClusterPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationProtectionClusterPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<ReplicationProtectionClusterPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationProtectionClusterPropertiesResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Load balancing algorithm for ramp up period.
-enum SessionHostLoadBalancingAlgorithm implements pulumi.PulumiEnum<String> {
+enum SessionHostLoadBalancingAlgorithm(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBreadthFirst("BreadthFirst"),
   valueDepthFirst("DepthFirst");
 
-  const SessionHostLoadBalancingAlgorithm(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SessionHostLoadBalancingAlgorithm fromValue(String value) {
-    for (final item in SessionHostLoadBalancingAlgorithm.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SessionHostLoadBalancingAlgorithm value: $value');
-  }
+  static SessionHostLoadBalancingAlgorithm fromValue(String value) =>
+      switch (value) {
+        "BreadthFirst" => .valueBreadthFirst,
+        "DepthFirst" => .valueDepthFirst,
+        _ => throw ArgumentError(
+          'Unknown SessionHostLoadBalancingAlgorithm value: $value',
+        ),
+      };
 }

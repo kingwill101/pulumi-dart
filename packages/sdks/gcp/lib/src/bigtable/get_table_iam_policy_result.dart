@@ -1,34 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTableIamPolicy.
-class GetTableIamPolicyResult {
+class const GetTableIamPolicyResult({
   /// (Computed) The etag of the IAM policy.
-  final String? etag;
+  final String? etag,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? instanceName;
+  final String? id,
+  final String? instanceName,
+
   /// (Computed) The policy data
-  final String? policyData;
-  final String? project;
-  final String? table;
-
-  /// Creates a new [GetTableIamPolicyResult].
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instanceName] Optional.
-  /// [policyData] (Computed) The policy data
-  /// [project] Optional.
-  /// [table] Optional.
-  const GetTableIamPolicyResult({
-    this.etag,
-    this.id,
-    this.instanceName,
-    this.policyData,
-    this.project,
-    this.table,
-  });
-
+  final String? policyData,
+  final String? project,
+  final String? table,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': ?etag,
@@ -40,14 +27,17 @@ class GetTableIamPolicyResult {
     };
   }
 
-  factory GetTableIamPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetTableIamPolicyResult(
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceName: (() { final guardedValue = map['instanceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyData: (() { final guardedValue = map['policyData']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      table: (() { final guardedValue = map['table']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceName: pulumi.decodeOptional(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      policyData: pulumi.decodeOptional(map['policyData'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      table: pulumi.decodeOptional(map['table'], pulumi.decodeString),
     );
   }
 }

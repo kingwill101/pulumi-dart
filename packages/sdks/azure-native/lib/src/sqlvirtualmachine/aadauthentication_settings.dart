@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enable AAD authentication for SQL VM.
-class AADAuthenticationSettings {
+class const AADAuthenticationSettings({
   /// The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the system assigned Managed Identity
-  final pulumi.Input<String?>? clientId;
-
-  /// Creates a new [AADAuthenticationSettings].
-  /// [clientId] The client Id of the Managed Identity to query Microsoft Graph API. An empty string must be used for the system assigned Managed Identity
-  const AADAuthenticationSettings({
-    this.clientId,
-  });
-
+  final pulumi.Input<String?>? clientId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': ?clientId,
-    };
+    return <String, dynamic>{'clientId': ?clientId};
   }
 
-  factory AADAuthenticationSettings.fromMap(Map<String, dynamic> map) {
-    return AADAuthenticationSettings(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

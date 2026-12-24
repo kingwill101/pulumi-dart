@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AvailableUpgradeResponse {
+class const AvailableUpgradeResponse({
   /// The version lifecycle indicator.
-  final pulumi.Input<String> availabilityLifecycle;
+  required final pulumi.Input<String> availabilityLifecycle,
+
   /// The version available for upgrading.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [AvailableUpgradeResponse].
-  /// [availabilityLifecycle] The version lifecycle indicator.
-  /// [version] The version available for upgrading.
-  const AvailableUpgradeResponse({
-    required this.availabilityLifecycle,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityLifecycle': availabilityLifecycle,
@@ -23,10 +16,13 @@ class AvailableUpgradeResponse {
     };
   }
 
-  factory AvailableUpgradeResponse.fromMap(Map<String, dynamic> map) {
-    return AvailableUpgradeResponse(
-      availabilityLifecycle: pulumi.Input.fromValue(map['availabilityLifecycle'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityLifecycle: pulumi.decodeInput(
+        map['availabilityLifecycle'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

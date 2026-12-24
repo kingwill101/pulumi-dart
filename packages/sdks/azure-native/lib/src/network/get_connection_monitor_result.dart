@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_monitor_destination_response.dart';
 import 'connection_monitor_endpoint_response.dart';
 import 'connection_monitor_output_response.dart';
@@ -12,42 +13,61 @@ import 'connection_monitor_test_group_response.dart';
 class GetConnectionMonitorResult {
   /// Determines if the connection monitor will start automatically once created.
   final bool? autoStart;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Type of connection monitor.
   final String? connectionMonitorType;
+
   /// Describes the destination of connection monitor.
   final ConnectionMonitorDestinationResponse? destination;
+
   /// List of connection monitor endpoints.
   final List<ConnectionMonitorEndpointResponse>? endpoints;
+
   /// A unique read-only string that changes whenever the resource is updated.
   final String? etag;
+
   /// ID of the connection monitor.
   final String? id;
+
   /// Connection monitor location.
   final String? location;
+
   /// Monitoring interval in seconds.
   final int? monitoringIntervalInSeconds;
+
   /// The monitoring status of the connection monitor.
   final String? monitoringStatus;
+
   /// Name of the connection monitor.
   final String? name;
+
   /// Optional notes to be associated with the connection monitor.
   final String? notes;
+
   /// List of connection monitor outputs.
   final List<ConnectionMonitorOutputResponse>? outputs;
+
   /// The provisioning state of the connection monitor.
   final String? provisioningState;
+
   /// Describes the source of connection monitor.
   final ConnectionMonitorSourceResponse? source;
+
   /// The date and time when the connection monitor was started.
   final String? startTime;
+
   /// Connection monitor tags.
   final Map<String, String>? tags;
+
   /// List of connection monitor test configurations.
   final List<ConnectionMonitorTestConfigurationResponse>? testConfigurations;
+
   /// List of connection monitor test groups.
   final List<ConnectionMonitorTestGroupResponse>? testGroups;
+
   /// Connection monitor type.
   final String? type;
 
@@ -72,7 +92,7 @@ class GetConnectionMonitorResult {
   /// [testConfigurations] List of connection monitor test configurations.
   /// [testGroups] List of connection monitor test groups.
   /// [type] Connection monitor type.
-  GetConnectionMonitorResult({
+  new({
     bool? autoStart,
     this.azureApiVersion,
     this.connectionMonitorType,
@@ -93,7 +113,8 @@ class GetConnectionMonitorResult {
     this.testConfigurations,
     this.testGroups,
     this.type,
-  }) : autoStart = autoStart ?? true, monitoringIntervalInSeconds = monitoringIntervalInSeconds ?? 60;
+  }) : autoStart = autoStart ?? true,
+       monitoringIntervalInSeconds = monitoringIntervalInSeconds ?? 60;
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -101,7 +122,14 @@ class GetConnectionMonitorResult {
       'azureApiVersion': ?azureApiVersion,
       'connectionMonitorType': ?connectionMonitorType,
       'destination': ?destination?.toMap(),
-      'endpoints': ?(() { final guardedValue = endpoints; if (guardedValue == null) return null; return pulumi.Input.encodeList<ConnectionMonitorEndpointResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'endpoints': ?switch (endpoints) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ConnectionMonitorEndpointResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'etag': ?etag,
       'id': ?id,
       'location': ?location,
@@ -109,39 +137,108 @@ class GetConnectionMonitorResult {
       'monitoringStatus': ?monitoringStatus,
       'name': ?name,
       'notes': ?notes,
-      'outputs': ?(() { final guardedValue = outputs; if (guardedValue == null) return null; return pulumi.Input.encodeList<ConnectionMonitorOutputResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'outputs': ?switch (outputs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ConnectionMonitorOutputResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'source': ?source?.toMap(),
       'startTime': ?startTime,
       'tags': ?tags,
-      'testConfigurations': ?(() { final guardedValue = testConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<ConnectionMonitorTestConfigurationResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'testGroups': ?(() { final guardedValue = testGroups; if (guardedValue == null) return null; return pulumi.Input.encodeList<ConnectionMonitorTestGroupResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'testConfigurations': ?switch (testConfigurations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ConnectionMonitorTestConfigurationResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'testGroups': ?switch (testGroups) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ConnectionMonitorTestGroupResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'type': ?type,
     };
   }
 
-  factory GetConnectionMonitorResult.fromMap(Map<String, dynamic> map) {
-    return GetConnectionMonitorResult(
-      autoStart: (() { final guardedValue = map['autoStart']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionMonitorType: (() { final guardedValue = map['connectionMonitorType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return ConnectionMonitorDestinationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      endpoints: (() { final guardedValue = map['endpoints']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionMonitorEndpointResponse>(guardedValue, (value) => ConnectionMonitorEndpointResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      monitoringIntervalInSeconds: (() { final guardedValue = map['monitoringIntervalInSeconds']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      monitoringStatus: (() { final guardedValue = map['monitoringStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notes: (() { final guardedValue = map['notes']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      outputs: (() { final guardedValue = map['outputs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionMonitorOutputResponse>(guardedValue, (value) => ConnectionMonitorOutputResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return ConnectionMonitorSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      testConfigurations: (() { final guardedValue = map['testConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionMonitorTestConfigurationResponse>(guardedValue, (value) => ConnectionMonitorTestConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      testGroups: (() { final guardedValue = map['testGroups']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionMonitorTestGroupResponse>(guardedValue, (value) => ConnectionMonitorTestGroupResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoStart: pulumi.decodeOptional(map['autoStart'], pulumi.decodeBool),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connectionMonitorType: pulumi.decodeOptional(
+        map['connectionMonitorType'],
+        pulumi.decodeString,
+      ),
+      destination: pulumi.decodeNullableObject(
+        map['destination'],
+        ConnectionMonitorDestinationResponse.fromMap,
+      ),
+      endpoints: pulumi.decodeOptional(
+        map['endpoints'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionMonitorEndpointResponse.fromMap,
+        ),
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      monitoringIntervalInSeconds: pulumi.decodeOptional(
+        map['monitoringIntervalInSeconds'],
+        pulumi.decodeInt,
+      ),
+      monitoringStatus: pulumi.decodeOptional(
+        map['monitoringStatus'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      notes: pulumi.decodeOptional(map['notes'], pulumi.decodeString),
+      outputs: pulumi.decodeOptional(
+        map['outputs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionMonitorOutputResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeNullableObject(
+        map['source'],
+        ConnectionMonitorSourceResponse.fromMap,
+      ),
+      startTime: pulumi.decodeOptional(map['startTime'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      testConfigurations: pulumi.decodeOptional(
+        map['testConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionMonitorTestConfigurationResponse.fromMap,
+        ),
+      ),
+      testGroups: pulumi.decodeOptional(
+        map['testGroups'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectionMonitorTestGroupResponse.fromMap,
+        ),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

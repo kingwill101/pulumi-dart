@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listLocalRulestackFirewalls.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_list_local_rulestack_firewalls_args_doc}
-class ListLocalRulestackFirewallsArgs {
+class const ListLocalRulestackFirewallsArgs({
   /// LocalRulestack resource name
-  final pulumi.Input<String> localRulestackName;
+  required final pulumi.Input<String> localRulestackName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListLocalRulestackFirewallsArgs].
-  /// [localRulestackName] LocalRulestack resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListLocalRulestackFirewallsArgs({
-    required this.localRulestackName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'localRulestackName': localRulestackName,
@@ -27,10 +20,16 @@ class ListLocalRulestackFirewallsArgs {
     };
   }
 
-  factory ListLocalRulestackFirewallsArgs.fromMap(Map<String, dynamic> map) {
-    return ListLocalRulestackFirewallsArgs(
-      localRulestackName: pulumi.Input.fromValue(map['localRulestackName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localRulestackName: pulumi.decodeInput(
+        map['localRulestackName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

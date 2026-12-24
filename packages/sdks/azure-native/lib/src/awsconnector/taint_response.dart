@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Taint
-class TaintResponse {
+class const TaintResponse({
   /// Property effect
-  final pulumi.Input<String?>? effect;
+  final pulumi.Input<String?>? effect,
+
   /// Property key
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TaintResponse].
-  /// [effect] Property effect
-  /// [key] Property key
-  /// [value] Property value
-  const TaintResponse({
-    this.effect,
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'effect': ?effect,
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'effect': ?effect, 'key': ?key, 'value': ?value};
   }
 
-  factory TaintResponse.fromMap(Map<String, dynamic> map) {
-    return TaintResponse(
-      effect: (() { final guardedValue = map['effect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effect: pulumi.decodeOptionalInput(map['effect'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

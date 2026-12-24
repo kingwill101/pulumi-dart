@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_api_version_set_args.dart';
 import 'workspace_api_version_set_state.dart';
 
@@ -311,16 +312,22 @@ import 'workspace_api_version_set_state.dart';
 class WorkspaceApiVersionSet extends pulumi.CustomResource {
   /// Specifies the ID of the API Management Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementWorkspaceId;
+
   /// Specifies the description of the API Management Workspace API Version Set.
   late final pulumi.Output<String?> description;
+
   /// Specifies the display name of the API Management Workspace API Version Set.
   late final pulumi.Output<String> displayName;
+
   /// Specifies the name of the API Management Workspace API Version Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the header to read from inbound requests to determine the API version.
   late final pulumi.Output<String?> versionHeaderName;
+
   /// Specifies the name of the query string parameter to read from inbound requests to determine the API version.
   late final pulumi.Output<String?> versionQueryName;
+
   /// Specifies where in a request that the API Version should be read from. Possible values are `Header`, `Query` and `Segment`.
   late final pulumi.Output<String> versioningScheme;
 
@@ -333,12 +340,14 @@ class WorkspaceApiVersionSet extends pulumi.CustomResource {
     WorkspaceApiVersionSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspaceApiVersionSet:WorkspaceApiVersionSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+         'azure:apimanagement/workspaceApiVersionSet:WorkspaceApiVersionSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -366,12 +375,14 @@ class WorkspaceApiVersionSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspaceApiVersionSet:WorkspaceApiVersionSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+         'azure:apimanagement/workspaceApiVersionSet:WorkspaceApiVersionSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -389,10 +400,12 @@ class WorkspaceApiVersionSet extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     versionHeaderName = registerOutput<String?>('versionHeaderName');
     versionQueryName = registerOutput<String?>('versionQueryName');
     versioningScheme = registerOutput<String>('versioningScheme');

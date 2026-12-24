@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'acl_policy_args.dart';
 import 'acl_policy_rule.dart';
 import 'acl_policy_state.dart';
@@ -30,6 +31,7 @@ class AclPolicy extends pulumi.CustomResource {
   /// * Must end with a number or a letter.
   /// * Must be unique within the customer project / location
   late final pulumi.Output<String> aclPolicyId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -37,18 +39,24 @@ class AclPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Etag of the ACL policy.
   late final pulumi.Output<String> etag;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. Full resource path of the ACL policy.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The ACL rules within the ACL policy.
   /// Structure is documented below.
   late final pulumi.Output<List<AclPolicyRule>> rules;
+
   /// The state of the ACL policy.
   /// Possible values:
   /// ACTIVE
@@ -65,18 +73,24 @@ class AclPolicy extends pulumi.CustomResource {
     AclPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memorystore/aclPolicy:AclPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:memorystore/aclPolicy:AclPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     aclPolicyId = registerOutput<String>('aclPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rules = registerOutput<List<AclPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclPolicyRule>(guardedValue, (value) => AclPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<AclPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclPolicyRule.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -99,18 +113,24 @@ class AclPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memorystore/aclPolicy:AclPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:memorystore/aclPolicy:AclPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclPolicyId = registerOutput<String>('aclPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rules = registerOutput<List<AclPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclPolicyRule>(guardedValue, (value) => AclPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<AclPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclPolicyRule.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -127,9 +147,15 @@ class AclPolicy extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rules = registerOutput<List<AclPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclPolicyRule>(guardedValue, (value) => AclPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<AclPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclPolicyRule.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
   }
 }

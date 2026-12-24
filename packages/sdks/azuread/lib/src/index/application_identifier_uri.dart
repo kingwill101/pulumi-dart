@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_identifier_uri_args.dart';
 import 'application_identifier_uri_state.dart';
 
@@ -304,6 +305,7 @@ import 'application_identifier_uri_state.dart';
 class ApplicationIdentifierUri extends pulumi.CustomResource {
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationId;
+
   /// The user-defined URI that uniquely identifies an application within its Azure AD tenant, or within a verified custom domain if the application is multi-tenant. Changing this forces a new resource to be created.
   late final pulumi.Output<String> identifierUri;
 
@@ -316,11 +318,11 @@ class ApplicationIdentifierUri extends pulumi.CustomResource {
     ApplicationIdentifierUriArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/applicationIdentifierUri:ApplicationIdentifierUri',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
+         'azuread:index/applicationIdentifierUri:ApplicationIdentifierUri',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     identifierUri = registerOutput<String>('identifierUri');
   }
@@ -344,11 +346,11 @@ class ApplicationIdentifierUri extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/applicationIdentifierUri:ApplicationIdentifierUri',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azuread:index/applicationIdentifierUri:ApplicationIdentifierUri',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     identifierUri = registerOutput<String>('identifierUri');
   }

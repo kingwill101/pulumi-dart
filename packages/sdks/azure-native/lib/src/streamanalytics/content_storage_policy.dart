@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Valid values are JobStorageAccount and SystemAccount. If set to JobStorageAccount, this requires the user to also specify jobStorageAccount property. .
-enum ContentStoragePolicy implements pulumi.PulumiEnum<String> {
+enum ContentStoragePolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAccount("SystemAccount"),
   valueJobStorageAccount("JobStorageAccount");
 
-  const ContentStoragePolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContentStoragePolicy fromValue(String value) {
-    for (final item in ContentStoragePolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContentStoragePolicy value: $value');
-  }
+  static ContentStoragePolicy fromValue(String value) => switch (value) {
+    "SystemAccount" => .valueSystemAccount,
+    "JobStorageAccount" => .valueJobStorageAccount,
+    _ => throw ArgumentError('Unknown ContentStoragePolicy value: $value'),
+  };
 }

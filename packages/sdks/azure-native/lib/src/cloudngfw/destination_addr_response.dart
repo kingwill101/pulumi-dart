@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// destination address
-class DestinationAddrResponse {
+class const DestinationAddrResponse({
   /// special value 'any'
-  final pulumi.Input<List<String>?>? cidrs;
+  final pulumi.Input<List<String>?>? cidrs,
+
   /// list of countries
-  final pulumi.Input<List<String>?>? countries;
+  final pulumi.Input<List<String>?>? countries,
+
   /// list of feeds
-  final pulumi.Input<List<String>?>? feeds;
+  final pulumi.Input<List<String>?>? feeds,
+
   /// fqdn list
-  final pulumi.Input<List<String>?>? fqdnLists;
+  final pulumi.Input<List<String>?>? fqdnLists,
+
   /// prefix list
-  final pulumi.Input<List<String>?>? prefixLists;
-
-  /// Creates a new [DestinationAddrResponse].
-  /// [cidrs] special value 'any'
-  /// [countries] list of countries
-  /// [feeds] list of feeds
-  /// [fqdnLists] fqdn list
-  /// [prefixLists] prefix list
-  const DestinationAddrResponse({
-    this.cidrs,
-    this.countries,
-    this.feeds,
-    this.fqdnLists,
-    this.prefixLists,
-  });
-
+  final pulumi.Input<List<String>?>? prefixLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrs': ?cidrs,
@@ -39,13 +29,28 @@ class DestinationAddrResponse {
     };
   }
 
-  factory DestinationAddrResponse.fromMap(Map<String, dynamic> map) {
-    return DestinationAddrResponse(
-      cidrs: (() { final guardedValue = map['cidrs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      countries: (() { final guardedValue = map['countries']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      feeds: (() { final guardedValue = map['feeds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      fqdnLists: (() { final guardedValue = map['fqdnLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      prefixLists: (() { final guardedValue = map['prefixLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrs: pulumi.decodeOptionalInput(
+        map['cidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      countries: pulumi.decodeOptionalInput(
+        map['countries'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      feeds: pulumi.decodeOptionalInput(
+        map['feeds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      fqdnLists: pulumi.decodeOptionalInput(
+        map['fqdnLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      prefixLists: pulumi.decodeOptionalInput(
+        map['prefixLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

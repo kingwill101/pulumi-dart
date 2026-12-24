@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseInstanceRestoreBackupContext {
+class const GetDatabaseInstanceRestoreBackupContext({
   /// The ID of the backup run to restore from.
-  final pulumi.Input<int> backupRunId;
+  required final pulumi.Input<int> backupRunId,
+
   /// The ID of the instance that the backup was taken from.
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// The ID of the project in which the resource belongs.
-  final pulumi.Input<String> project;
-
-  /// Creates a new [GetDatabaseInstanceRestoreBackupContext].
-  /// [backupRunId] The ID of the backup run to restore from.
-  /// [instanceId] The ID of the instance that the backup was taken from.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetDatabaseInstanceRestoreBackupContext({
-    required this.backupRunId,
-    required this.instanceId,
-    required this.project,
-  });
-
+  required final pulumi.Input<String> project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupRunId': backupRunId,
@@ -28,11 +20,11 @@ class GetDatabaseInstanceRestoreBackupContext {
     };
   }
 
-  factory GetDatabaseInstanceRestoreBackupContext.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstanceRestoreBackupContext(
-      backupRunId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['backupRunId'])),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupRunId: pulumi.decodeInput(map['backupRunId'], pulumi.decodeInt),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
     );
   }
 }

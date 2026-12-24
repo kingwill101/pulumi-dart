@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata {
+class const GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata({
   /// Where the trigger happened.
-  final pulumi.Input<String> branch;
+  required final pulumi.Input<String> branch,
+
   /// Whether the deployment trigger commit was dirty.
-  final pulumi.Input<bool> commitDirty;
+  required final pulumi.Input<bool> commitDirty,
+
   /// Hash of the deployment trigger commit.
-  final pulumi.Input<String> commitHash;
+  required final pulumi.Input<String> commitHash,
+
   /// Message of the deployment trigger commit.
-  final pulumi.Input<String> commitMessage;
-
-  /// Creates a new [GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata].
-  /// [branch] Where the trigger happened.
-  /// [commitDirty] Whether the deployment trigger commit was dirty.
-  /// [commitHash] Hash of the deployment trigger commit.
-  /// [commitMessage] Message of the deployment trigger commit.
-  const GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata({
-    required this.branch,
-    required this.commitDirty,
-    required this.commitHash,
-    required this.commitMessage,
-  });
-
+  required final pulumi.Input<String> commitMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branch': branch,
@@ -33,12 +24,15 @@ class GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata {
     };
   }
 
-  factory GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectCanonicalDeploymentDeploymentTriggerMetadata(
-      branch: pulumi.Input.fromValue(map['branch'] as String),
-      commitDirty: pulumi.Input.fromValue(map['commitDirty'] as bool),
-      commitHash: pulumi.Input.fromValue(map['commitHash'] as String),
-      commitMessage: pulumi.Input.fromValue(map['commitMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branch: pulumi.decodeInput(map['branch'], pulumi.decodeString),
+      commitDirty: pulumi.decodeInput(map['commitDirty'], pulumi.decodeBool),
+      commitHash: pulumi.decodeInput(map['commitHash'], pulumi.decodeString),
+      commitMessage: pulumi.decodeInput(
+        map['commitMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

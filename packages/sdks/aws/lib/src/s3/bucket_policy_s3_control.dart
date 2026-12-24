@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_policy_s3_control_args.dart';
 import 'bucket_policy_s3_control_state.dart';
 
@@ -230,8 +231,10 @@ import 'bucket_policy_s3_control_state.dart';
 class BucketPolicyS3Control extends pulumi.CustomResource {
   /// ARN of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// JSON string of the resource policy.
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -244,11 +247,11 @@ class BucketPolicyS3Control extends pulumi.CustomResource {
     BucketPolicyS3ControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/bucketPolicy:BucketPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/bucketPolicy:BucketPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
@@ -273,11 +276,11 @@ class BucketPolicyS3Control extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/bucketPolicy:BucketPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/bucketPolicy:BucketPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');

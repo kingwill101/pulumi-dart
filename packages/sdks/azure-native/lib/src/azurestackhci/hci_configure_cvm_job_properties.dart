@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class HciConfigureCvmJobProperties {
   /// Defines the customer's intent for updating confidential VM properties
   final pulumi.Input<dynamic> confidentialVmIntent;
+
   /// Deployment mode to trigger job.
   final pulumi.Input<dynamic>? deploymentMode;
+
   /// ClusterJob Type supported.
   /// Expected value is 'ConfigureCVM'.
   final pulumi.Input<String> jobType;
@@ -16,7 +18,7 @@ class HciConfigureCvmJobProperties {
   /// [confidentialVmIntent] Defines the customer's intent for updating confidential VM properties
   /// [deploymentMode] Deployment mode to trigger job.
   /// [jobType] ClusterJob Type supported.
-  HciConfigureCvmJobProperties({
+  new({
     required this.confidentialVmIntent,
     pulumi.Input<dynamic>? deploymentMode,
     required this.jobType,
@@ -30,11 +32,17 @@ class HciConfigureCvmJobProperties {
     };
   }
 
-  factory HciConfigureCvmJobProperties.fromMap(Map<String, dynamic> map) {
-    return HciConfigureCvmJobProperties(
-      confidentialVmIntent: pulumi.Input.fromValue(map['confidentialVmIntent']),
-      deploymentMode: (() { final guardedValue = map['deploymentMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      jobType: pulumi.Input.fromValue(map['jobType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidentialVmIntent: pulumi.decodeInput(
+        map['confidentialVmIntent'],
+        (value) => value,
+      ),
+      deploymentMode: pulumi.decodeOptionalInput(
+        map['deploymentMode'],
+        (value) => value,
+      ),
+      jobType: pulumi.decodeInput(map['jobType'], pulumi.decodeString),
     );
   }
 }

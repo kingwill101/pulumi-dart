@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listStaticSiteUsers.
 /// {@endtemplate}
 /// {@macro pulumi_web_list_static_site_users_args_doc}
-class ListStaticSiteUsersArgs {
+class const ListStaticSiteUsersArgs({
   /// The auth provider for the users.
-  final pulumi.Input<String> authprovider;
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> authprovider,
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListStaticSiteUsersArgs].
-  /// [authprovider] The auth provider for the users.
-  /// [name] Required.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListStaticSiteUsersArgs({
-    required this.authprovider,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authprovider': authprovider,
@@ -31,11 +22,17 @@ class ListStaticSiteUsersArgs {
     };
   }
 
-  factory ListStaticSiteUsersArgs.fromMap(Map<String, dynamic> map) {
-    return ListStaticSiteUsersArgs(
-      authprovider: pulumi.Input.fromValue(map['authprovider'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authprovider: pulumi.decodeInput(
+        map['authprovider'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

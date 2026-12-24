@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_model_development_cluster_orchestrator_spec_slurm_spec_node_set.dart';
 import 'ai_model_development_cluster_orchestrator_spec_slurm_spec_partition.dart';
 
-class AiModelDevelopmentClusterOrchestratorSpecSlurmSpec {
+class const AiModelDevelopmentClusterOrchestratorSpecSlurmSpec({
   /// Cluster-scoped Slurm settings, emitted as global 'Key=Value' lines in
   /// slurm.conf.
   ///
@@ -29,7 +30,8 @@ class AiModelDevelopmentClusterOrchestratorSpecSlurmSpec {
   /// legal values.
   ///
   /// On update this map is replaced wholesale; supply the complete desired set.
-  final pulumi.Input<Map<String, String>?>? config;
+  final pulumi.Input<Map<String, String>?>? config,
+
   /// Id of the partition that Slurm jobs submitted without an explicit
   /// partition run on, for example 'sbatch' without '--partition'. Must match
   /// the 'id' of one of 'partitions'.
@@ -40,42 +42,34 @@ class AiModelDevelopmentClusterOrchestratorSpecSlurmSpec {
   /// matters because 'partitions' is replaced wholesale on update: reordering
   /// the list, or prepending a partition to it, otherwise moves the default and
   /// silently redirects every job submitted without '--partition'.
-  final pulumi.Input<String?>? defaultPartitionId;
+  final pulumi.Input<String?>? defaultPartitionId,
+
   /// Custom bash scripts executed after each slurm job on every allocated node.
-  final pulumi.Input<List<String>?>? epilogBashScripts;
+  final pulumi.Input<List<String>?>? epilogBashScripts,
+
   /// Full name of the Filestore to be mounted as /home directory on every node.
-  final pulumi.Input<String> homeDirectoryStorage;
+  required final pulumi.Input<String> homeDirectoryStorage,
+
   /// The node pool id to be used as slurm login node.
-  final pulumi.Input<String> loginNodePoolId;
+  required final pulumi.Input<String> loginNodePoolId,
+
   /// Node-scoped Slurm settings, keyed by node pool. At most one entry per node
   /// pool. Node pools without an entry use the settings derived by the cluster's
   /// Slurm controller.
-  final pulumi.Input<List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet>?>? nodeSets;
+  final pulumi.Input<
+    List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet>?
+  >?
+  nodeSets,
+
   /// The Slurm partitions spec.
-  final pulumi.Input<List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition>?>? partitions;
+  final pulumi.Input<
+    List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition>?
+  >?
+  partitions,
+
   /// Custom bash scripts executed before each slurm job on every allocated node.
-  final pulumi.Input<List<String>?>? prologBashScripts;
-
-  /// Creates a new [AiModelDevelopmentClusterOrchestratorSpecSlurmSpec].
-  /// [config] Cluster-scoped Slurm settings, emitted as global 'Key=Value' lines in
-  /// [defaultPartitionId] Id of the partition that Slurm jobs submitted without an explicit
-  /// [epilogBashScripts] Custom bash scripts executed after each slurm job on every allocated node.
-  /// [homeDirectoryStorage] Full name of the Filestore to be mounted as /home directory on every node.
-  /// [loginNodePoolId] The node pool id to be used as slurm login node.
-  /// [nodeSets] Node-scoped Slurm settings, keyed by node pool. At most one entry per node
-  /// [partitions] The Slurm partitions spec.
-  /// [prologBashScripts] Custom bash scripts executed before each slurm job on every allocated node.
-  const AiModelDevelopmentClusterOrchestratorSpecSlurmSpec({
-    this.config,
-    this.defaultPartitionId,
-    this.epilogBashScripts,
-    required this.homeDirectoryStorage,
-    required this.loginNodePoolId,
-    this.nodeSets,
-    this.partitions,
-    this.prologBashScripts,
-  });
-
+  final pulumi.Input<List<String>?>? prologBashScripts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'config': ?config,
@@ -83,22 +77,74 @@ class AiModelDevelopmentClusterOrchestratorSpecSlurmSpec {
       'epilogBashScripts': ?epilogBashScripts,
       'homeDirectoryStorage': homeDirectoryStorage,
       'loginNodePoolId': loginNodePoolId,
-      'nodeSets': ?pulumi.Input.mapOptionalInputValue<List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet>, List<Map<String, dynamic>>>(nodeSets, (value) => pulumi.Input.encodeList<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'partitions': ?pulumi.Input.mapOptionalInputValue<List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition>, List<Map<String, dynamic>>>(partitions, (value) => pulumi.Input.encodeList<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'nodeSets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet>,
+            List<Map<String, dynamic>>
+          >(
+            nodeSets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'partitions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition>,
+            List<Map<String, dynamic>>
+          >(
+            partitions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'prologBashScripts': ?prologBashScripts,
     };
   }
 
-  factory AiModelDevelopmentClusterOrchestratorSpecSlurmSpec.fromMap(Map<String, dynamic> map) {
-    return AiModelDevelopmentClusterOrchestratorSpecSlurmSpec(
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      defaultPartitionId: (() { final guardedValue = map['defaultPartitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      epilogBashScripts: (() { final guardedValue = map['epilogBashScripts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      homeDirectoryStorage: pulumi.Input.fromValue(map['homeDirectoryStorage'] as String),
-      loginNodePoolId: pulumi.Input.fromValue(map['loginNodePoolId'] as String),
-      nodeSets: (() { final guardedValue = map['nodeSets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet>(guardedValue, (value) => AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      partitions: (() { final guardedValue = map['partitions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition>(guardedValue, (value) => AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      prologBashScripts: (() { final guardedValue = map['prologBashScripts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeOptionalInput(
+        map['config'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      defaultPartitionId: pulumi.decodeOptionalInput(
+        map['defaultPartitionId'],
+        pulumi.decodeString,
+      ),
+      epilogBashScripts: pulumi.decodeOptionalInput(
+        map['epilogBashScripts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      homeDirectoryStorage: pulumi.decodeInput(
+        map['homeDirectoryStorage'],
+        pulumi.decodeString,
+      ),
+      loginNodePoolId: pulumi.decodeInput(
+        map['loginNodePoolId'],
+        pulumi.decodeString,
+      ),
+      nodeSets: pulumi.decodeOptionalInput(
+        map['nodeSets'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterOrchestratorSpecSlurmSpecNodeSet.fromMap,
+        ),
+      ),
+      partitions: pulumi.decodeOptionalInput(
+        map['partitions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiModelDevelopmentClusterOrchestratorSpecSlurmSpecPartition.fromMap,
+        ),
+      ),
+      prologBashScripts: pulumi.decodeOptionalInput(
+        map['prologBashScripts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

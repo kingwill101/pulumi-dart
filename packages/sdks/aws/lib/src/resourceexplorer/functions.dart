@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'search_args.dart';
 import 'search_result.dart';
 
@@ -133,9 +134,11 @@ pulumi.Output<SearchResult> searchOutput(
   SearchArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:resourceexplorer/search:Search',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(SearchResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:resourceexplorer/search:Search',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(SearchResult.fromMap);
 }

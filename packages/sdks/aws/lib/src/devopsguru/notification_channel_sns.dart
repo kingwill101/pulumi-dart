@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NotificationChannelSns {
+class const NotificationChannelSns({
   /// ARN of an Amazon Simple Notification Service topic.
-  final pulumi.Input<String> topicArn;
-
-  /// Creates a new [NotificationChannelSns].
-  /// [topicArn] ARN of an Amazon Simple Notification Service topic.
-  const NotificationChannelSns({
-    required this.topicArn,
-  });
-
+  required final pulumi.Input<String> topicArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topicArn': topicArn,
-    };
+    return <String, dynamic>{'topicArn': topicArn};
   }
 
-  factory NotificationChannelSns.fromMap(Map<String, dynamic> map) {
-    return NotificationChannelSns(
-      topicArn: pulumi.Input.fromValue(map['topicArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      topicArn: pulumi.decodeInput(map['topicArn'], pulumi.decodeString),
     );
   }
 }

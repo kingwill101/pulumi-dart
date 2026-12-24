@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AwsNodePoolConfigProxyConfig {
+class const AwsNodePoolConfigProxyConfig({
   /// The ARN of the AWS Secret Manager secret that contains the HTTP(S) proxy configuration.
-  final pulumi.Input<String> secretArn;
+  required final pulumi.Input<String> secretArn,
+
   /// The version string of the AWS Secret Manager secret that contains the HTTP(S) proxy configuration.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [AwsNodePoolConfigProxyConfig].
-  /// [secretArn] The ARN of the AWS Secret Manager secret that contains the HTTP(S) proxy configuration.
-  /// [secretVersion] The version string of the AWS Secret Manager secret that contains the HTTP(S) proxy configuration.
-  const AwsNodePoolConfigProxyConfig({
-    required this.secretArn,
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretArn': secretArn,
@@ -23,10 +16,13 @@ class AwsNodePoolConfigProxyConfig {
     };
   }
 
-  factory AwsNodePoolConfigProxyConfig.fromMap(Map<String, dynamic> map) {
-    return AwsNodePoolConfigProxyConfig(
-      secretArn: pulumi.Input.fromValue(map['secretArn'] as String),
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretArn: pulumi.decodeInput(map['secretArn'], pulumi.decodeString),
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

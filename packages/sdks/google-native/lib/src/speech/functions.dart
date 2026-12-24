@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_custom_class_args.dart';
 import 'get_custom_class_result.dart';
 import 'get_phrase_set_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetCustomClassResult> getCustomClassOutput(
   GetCustomClassArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:speech/v1:getCustomClass',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomClassResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:speech/v1:getCustomClass',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomClassResult.fromMap);
 }
 
 /// Get a phrase set.
@@ -51,9 +54,11 @@ pulumi.Output<GetPhraseSetResult> getPhraseSetOutput(
   GetPhraseSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:speech/v1:getPhraseSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPhraseSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:speech/v1:getPhraseSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPhraseSetResult.fromMap);
 }

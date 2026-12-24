@@ -3,60 +3,43 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VmwareVmDetails describes a VM in vCenter.
-class VmwareVmDetailsResponse {
+class const VmwareVmDetailsResponse({
   /// The VM Boot Option.
-  final pulumi.Input<String> bootOption;
+  required final pulumi.Input<String> bootOption,
+
   /// The total size of the storage allocated to the VM in MB.
-  final pulumi.Input<String> committedStorageMb;
+  required final pulumi.Input<String> committedStorageMb,
+
   /// The number of cpus in the VM.
-  final pulumi.Input<int> cpuCount;
+  required final pulumi.Input<int> cpuCount,
+
   /// The descriptive name of the vCenter's datacenter this VM is contained in.
-  final pulumi.Input<String> datacenterDescription;
+  required final pulumi.Input<String> datacenterDescription,
+
   /// The id of the vCenter's datacenter this VM is contained in.
-  final pulumi.Input<String> datacenterId;
+  required final pulumi.Input<String> datacenterId,
+
   /// The number of disks the VM has.
-  final pulumi.Input<int> diskCount;
+  required final pulumi.Input<int> diskCount,
+
   /// The display name of the VM. Note that this is not necessarily unique.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The VM's OS. See for example https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html for types of strings this might hold.
-  final pulumi.Input<String> guestDescription;
+  required final pulumi.Input<String> guestDescription,
+
   /// The size of the memory of the VM in MB.
-  final pulumi.Input<int> memoryMb;
+  required final pulumi.Input<int> memoryMb,
+
   /// The power state of the VM at the moment list was taken.
-  final pulumi.Input<String> powerState;
+  required final pulumi.Input<String> powerState,
+
   /// The unique identifier of the VM in vCenter.
-  final pulumi.Input<String> uuid;
+  required final pulumi.Input<String> uuid,
+
   /// The VM's id in the source (note that this is not the MigratingVm's id). This is the moref id of the VM.
-  final pulumi.Input<String> vmId;
-
-  /// Creates a new [VmwareVmDetailsResponse].
-  /// [bootOption] The VM Boot Option.
-  /// [committedStorageMb] The total size of the storage allocated to the VM in MB.
-  /// [cpuCount] The number of cpus in the VM.
-  /// [datacenterDescription] The descriptive name of the vCenter's datacenter this VM is contained in.
-  /// [datacenterId] The id of the vCenter's datacenter this VM is contained in.
-  /// [diskCount] The number of disks the VM has.
-  /// [displayName] The display name of the VM. Note that this is not necessarily unique.
-  /// [guestDescription] The VM's OS. See for example https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html for types of strings this might hold.
-  /// [memoryMb] The size of the memory of the VM in MB.
-  /// [powerState] The power state of the VM at the moment list was taken.
-  /// [uuid] The unique identifier of the VM in vCenter.
-  /// [vmId] The VM's id in the source (note that this is not the MigratingVm's id). This is the moref id of the VM.
-  const VmwareVmDetailsResponse({
-    required this.bootOption,
-    required this.committedStorageMb,
-    required this.cpuCount,
-    required this.datacenterDescription,
-    required this.datacenterId,
-    required this.diskCount,
-    required this.displayName,
-    required this.guestDescription,
-    required this.memoryMb,
-    required this.powerState,
-    required this.uuid,
-    required this.vmId,
-  });
-
+  required final pulumi.Input<String> vmId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bootOption': bootOption,
@@ -74,20 +57,32 @@ class VmwareVmDetailsResponse {
     };
   }
 
-  factory VmwareVmDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareVmDetailsResponse(
-      bootOption: pulumi.Input.fromValue(map['bootOption'] as String),
-      committedStorageMb: pulumi.Input.fromValue(map['committedStorageMb'] as String),
-      cpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpuCount'])),
-      datacenterDescription: pulumi.Input.fromValue(map['datacenterDescription'] as String),
-      datacenterId: pulumi.Input.fromValue(map['datacenterId'] as String),
-      diskCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['diskCount'])),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      guestDescription: pulumi.Input.fromValue(map['guestDescription'] as String),
-      memoryMb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memoryMb'])),
-      powerState: pulumi.Input.fromValue(map['powerState'] as String),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
-      vmId: pulumi.Input.fromValue(map['vmId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bootOption: pulumi.decodeInput(map['bootOption'], pulumi.decodeString),
+      committedStorageMb: pulumi.decodeInput(
+        map['committedStorageMb'],
+        pulumi.decodeString,
+      ),
+      cpuCount: pulumi.decodeInput(map['cpuCount'], pulumi.decodeInt),
+      datacenterDescription: pulumi.decodeInput(
+        map['datacenterDescription'],
+        pulumi.decodeString,
+      ),
+      datacenterId: pulumi.decodeInput(
+        map['datacenterId'],
+        pulumi.decodeString,
+      ),
+      diskCount: pulumi.decodeInput(map['diskCount'], pulumi.decodeInt),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      guestDescription: pulumi.decodeInput(
+        map['guestDescription'],
+        pulumi.decodeString,
+      ),
+      memoryMb: pulumi.decodeInput(map['memoryMb'], pulumi.decodeInt),
+      powerState: pulumi.decodeInput(map['powerState'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
+      vmId: pulumi.decodeInput(map['vmId'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentBundle {
+class const FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentBundle({
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> bundle;
+  required final pulumi.Input<String> bundle,
+
   /// The set of namespaces to be exempted from the bundle.
-  final pulumi.Input<List<String>?>? exemptedNamespaces;
-
-  /// Creates a new [FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentBundle].
-  /// [bundle] The identifier for this object. Format specified above.
-  /// [exemptedNamespaces] The set of namespaces to be exempted from the bundle.
-  const FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentBundle({
-    required this.bundle,
-    this.exemptedNamespaces,
-  });
-
+  final pulumi.Input<List<String>?>? exemptedNamespaces,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundle': bundle,
@@ -23,10 +16,13 @@ class FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPo
     };
   }
 
-  factory FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentBundle.fromMap(Map<String, dynamic> map) {
-    return FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigPolicyContentBundle(
-      bundle: pulumi.Input.fromValue(map['bundle'] as String),
-      exemptedNamespaces: (() { final guardedValue = map['exemptedNamespaces']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundle: pulumi.decodeInput(map['bundle'], pulumi.decodeString),
+      exemptedNamespaces: pulumi.decodeOptionalInput(
+        map['exemptedNamespaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ApprovalConfig describes configuration for manual approval of a build.
-class ApprovalConfigResponse {
+class const ApprovalConfigResponse({
   /// Whether or not approval is needed. If this is set on a build, it will become pending when created, and will need to be explicitly approved to start.
-  final pulumi.Input<bool> approvalRequired;
-
-  /// Creates a new [ApprovalConfigResponse].
-  /// [approvalRequired] Whether or not approval is needed. If this is set on a build, it will become pending when created, and will need to be explicitly approved to start.
-  const ApprovalConfigResponse({
-    required this.approvalRequired,
-  });
-
+  required final pulumi.Input<bool> approvalRequired,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'approvalRequired': approvalRequired,
-    };
+    return <String, dynamic>{'approvalRequired': approvalRequired};
   }
 
-  factory ApprovalConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ApprovalConfigResponse(
-      approvalRequired: pulumi.Input.fromValue(map['approvalRequired'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalRequired: pulumi.decodeInput(
+        map['approvalRequired'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

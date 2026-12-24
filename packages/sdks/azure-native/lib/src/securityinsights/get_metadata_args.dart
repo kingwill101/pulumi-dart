@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMetadata.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_metadata_args_doc}
-class GetMetadataArgs {
+class const GetMetadataArgs({
   /// The Metadata name.
-  final pulumi.Input<String> metadataName;
+  required final pulumi.Input<String> metadataName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetMetadataArgs].
-  /// [metadataName] The Metadata name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetMetadataArgs({
-    required this.metadataName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataName': metadataName,
@@ -32,11 +24,20 @@ class GetMetadataArgs {
     };
   }
 
-  factory GetMetadataArgs.fromMap(Map<String, dynamic> map) {
-    return GetMetadataArgs(
-      metadataName: pulumi.Input.fromValue(map['metadataName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataName: pulumi.decodeInput(
+        map['metadataName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

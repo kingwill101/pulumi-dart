@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ManagedNotificationAdditionalChannelAssociation resources.
-class ManagedNotificationAdditionalChannelAssociationState {
+class const ManagedNotificationAdditionalChannelAssociationState({
   /// ARN of the channel to associate with the managed notification.
-  final pulumi.Input<String?>? channelArn;
+  final pulumi.Input<String?>? channelArn,
+
   /// ARN of the managed notification to associate the channel with.
-  final pulumi.Input<String?>? managedNotificationArn;
-
-  /// Creates a new [ManagedNotificationAdditionalChannelAssociationState].
-  /// [channelArn] ARN of the channel to associate with the managed notification.
-  /// [managedNotificationArn] ARN of the managed notification to associate the channel with.
-  const ManagedNotificationAdditionalChannelAssociationState({
-    this.channelArn,
-    this.managedNotificationArn,
-  });
-
+  final pulumi.Input<String?>? managedNotificationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelArn': ?channelArn,
@@ -24,10 +17,16 @@ class ManagedNotificationAdditionalChannelAssociationState {
     };
   }
 
-  factory ManagedNotificationAdditionalChannelAssociationState.fromMap(Map<String, dynamic> map) {
-    return ManagedNotificationAdditionalChannelAssociationState(
-      channelArn: (() { final guardedValue = map['channelArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedNotificationArn: (() { final guardedValue = map['managedNotificationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelArn: pulumi.decodeOptionalInput(
+        map['channelArn'],
+        pulumi.decodeString,
+      ),
+      managedNotificationArn: pulumi.decodeOptionalInput(
+        map['managedNotificationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

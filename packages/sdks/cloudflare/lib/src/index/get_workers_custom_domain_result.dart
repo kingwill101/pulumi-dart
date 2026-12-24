@@ -1,61 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_workers_custom_domain_filter.dart';
 
 /// Result data returned by getWorkersCustomDomain.
-class GetWorkersCustomDomainResult {
+class const GetWorkersCustomDomainResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// ID of the TLS certificate issued for the domain.
-  final String? certId;
+  final String? certId,
+
   /// ID of the domain.
-  final String? domainId;
+  final String? domainId,
+
   /// Whether the configured hostname is routable for the domain. If disabled, then requests to the configured hostname will not be routed to the configured Worker. If disabled, then preview routing must be enabled, and only subdomains of the configured hostname will be routable.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Worker environment associated with the domain.
-  final String? environment;
-  final GetWorkersCustomDomainFilter? filter;
+  final String? environment,
+  final GetWorkersCustomDomainFilter? filter,
+
   /// Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
-  final String? hostname;
+  final String? hostname,
+
   /// ID of the domain.
-  final String? id;
+  final String? id,
+
   /// Whether previews are routable for the domain. If enabled, previews will be routable as subdomains of the configured hostname. For example, if the configured hostname is `app.example.com`, then requests to `my-feature.app.example.com` will be routed to the preview with slug `my-feature`, if such a preview exists. If preview routing is disabled, then hostname routing must be enabled.
-  final bool? previewsEnabled;
+  final bool? previewsEnabled,
+
   /// Name of the Worker associated with the domain. Requests to the configured hostname will be routed to this Worker.
-  final String? service;
+  final String? service,
+
   /// ID of the zone containing the domain hostname.
-  final String? zoneId;
+  final String? zoneId,
+
   /// Name of the zone containing the domain hostname.
-  final String? zoneName;
-
-  /// Creates a new [GetWorkersCustomDomainResult].
-  /// [accountId] Identifier.
-  /// [certId] ID of the TLS certificate issued for the domain.
-  /// [domainId] ID of the domain.
-  /// [enabled] Whether the configured hostname is routable for the domain. If disabled, then requests to the configured hostname will not be routed to the configured Worker. If disabled, then preview routing must be enabled, and only subdomains of the configured hostname will be routable.
-  /// [environment] Worker environment associated with the domain.
-  /// [filter] Optional.
-  /// [hostname] Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
-  /// [id] ID of the domain.
-  /// [previewsEnabled] Whether previews are routable for the domain. If enabled, previews will be routable as subdomains of the configured hostname. For example, if the configured hostname is `app.example.com`, then requests to `my-feature.app.example.com` will be routed to the preview with slug `my-feature`, if such a preview exists. If preview routing is disabled, then hostname routing must be enabled.
-  /// [service] Name of the Worker associated with the domain. Requests to the configured hostname will be routed to this Worker.
-  /// [zoneId] ID of the zone containing the domain hostname.
-  /// [zoneName] Name of the zone containing the domain hostname.
-  const GetWorkersCustomDomainResult({
-    this.accountId,
-    this.certId,
-    this.domainId,
-    this.enabled,
-    this.environment,
-    this.filter,
-    this.hostname,
-    this.id,
-    this.previewsEnabled,
-    this.service,
-    this.zoneId,
-    this.zoneName,
-  });
-
+  final String? zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -73,20 +57,29 @@ class GetWorkersCustomDomainResult {
     };
   }
 
-  factory GetWorkersCustomDomainResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkersCustomDomainResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certId: (() { final guardedValue = map['certId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainId: (() { final guardedValue = map['domainId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetWorkersCustomDomainFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      previewsEnabled: (() { final guardedValue = map['previewsEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneName: (() { final guardedValue = map['zoneName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      certId: pulumi.decodeOptional(map['certId'], pulumi.decodeString),
+      domainId: pulumi.decodeOptional(map['domainId'], pulumi.decodeString),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      environment: pulumi.decodeOptional(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetWorkersCustomDomainFilter.fromMap,
+      ),
+      hostname: pulumi.decodeOptional(map['hostname'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      previewsEnabled: pulumi.decodeOptional(
+        map['previewsEnabled'],
+        pulumi.decodeBool,
+      ),
+      service: pulumi.decodeOptional(map['service'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
+      zoneName: pulumi.decodeOptional(map['zoneName'], pulumi.decodeString),
     );
   }
 }

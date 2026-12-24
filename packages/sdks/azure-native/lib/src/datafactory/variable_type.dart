@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Variable type.
-enum VariableType implements pulumi.PulumiEnum<String> {
+enum VariableType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   string_("String"),
   bool_("Bool"),
   array("Array");
 
-  const VariableType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VariableType fromValue(String value) {
-    for (final item in VariableType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VariableType value: $value');
-  }
+  static VariableType fromValue(String value) => switch (value) {
+    "String" => .string_,
+    "Bool" => .bool_,
+    "Array" => .array,
+    _ => throw ArgumentError('Unknown VariableType value: $value'),
+  };
 }

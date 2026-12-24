@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Empty/none datastore credentials.
-class NoneDatastoreCredentials {
+class const NoneDatastoreCredentials({
   /// Enum to determine the datastore credentials type.
   /// Expected value is 'None'.
-  final pulumi.Input<String> credentialsType;
-
-  /// Creates a new [NoneDatastoreCredentials].
-  /// [credentialsType] Enum to determine the datastore credentials type.
-  const NoneDatastoreCredentials({
-    required this.credentialsType,
-  });
-
+  required final pulumi.Input<String> credentialsType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'credentialsType': credentialsType,
-    };
+    return <String, dynamic>{'credentialsType': credentialsType};
   }
 
-  factory NoneDatastoreCredentials.fromMap(Map<String, dynamic> map) {
-    return NoneDatastoreCredentials(
-      credentialsType: pulumi.Input.fromValue(map['credentialsType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialsType: pulumi.decodeInput(
+        map['credentialsType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

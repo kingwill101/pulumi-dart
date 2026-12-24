@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDnsResolverPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_get_dns_resolver_policy_args_doc}
-class GetDnsResolverPolicyArgs {
+class const GetDnsResolverPolicyArgs({
   /// The name of the DNS resolver policy.
-  final pulumi.Input<String> dnsResolverPolicyName;
+  required final pulumi.Input<String> dnsResolverPolicyName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDnsResolverPolicyArgs].
-  /// [dnsResolverPolicyName] The name of the DNS resolver policy.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDnsResolverPolicyArgs({
-    required this.dnsResolverPolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsResolverPolicyName': dnsResolverPolicyName,
@@ -27,10 +20,16 @@ class GetDnsResolverPolicyArgs {
     };
   }
 
-  factory GetDnsResolverPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDnsResolverPolicyArgs(
-      dnsResolverPolicyName: pulumi.Input.fromValue(map['dnsResolverPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsResolverPolicyName: pulumi.decodeInput(
+        map['dnsResolverPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

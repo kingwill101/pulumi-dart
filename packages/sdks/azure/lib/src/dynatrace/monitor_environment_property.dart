@@ -1,27 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitor_environment_property_environment_info.dart';
 
-class MonitorEnvironmentProperty {
+class const MonitorEnvironmentProperty({
   /// Information about the Dynatrace environment. An `environmentInfo` block as defined below.
-  final pulumi.Input<List<MonitorEnvironmentPropertyEnvironmentInfo>> environmentInfos;
-
-  /// Creates a new [MonitorEnvironmentProperty].
-  /// [environmentInfos] Information about the Dynatrace environment. An `environmentInfo` block as defined below.
-  const MonitorEnvironmentProperty({
-    required this.environmentInfos,
-  });
-
+  required final pulumi.Input<List<MonitorEnvironmentPropertyEnvironmentInfo>>
+  environmentInfos,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'environmentInfos': pulumi.Input.mapInputValue<List<MonitorEnvironmentPropertyEnvironmentInfo>, List<Map<String, dynamic>>>(environmentInfos, (value) => pulumi.Input.encodeList<MonitorEnvironmentPropertyEnvironmentInfo, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'environmentInfos':
+          pulumi.Input.mapInputValue<
+            List<MonitorEnvironmentPropertyEnvironmentInfo>,
+            List<Map<String, dynamic>>
+          >(
+            environmentInfos,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MonitorEnvironmentPropertyEnvironmentInfo,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory MonitorEnvironmentProperty.fromMap(Map<String, dynamic> map) {
-    return MonitorEnvironmentProperty(
-      environmentInfos: pulumi.Input.fromValue(pulumi.Input.decodeList<MonitorEnvironmentPropertyEnvironmentInfo>(map['environmentInfos']!, (value) => MonitorEnvironmentPropertyEnvironmentInfo.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentInfos: pulumi.decodeInput(
+        map['environmentInfos'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          MonitorEnvironmentPropertyEnvironmentInfo.fromMap,
+        ),
+      ),
     );
   }
 }

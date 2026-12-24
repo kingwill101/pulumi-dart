@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationAttachmentsConfiguration {
+class const ApplicationAttachmentsConfiguration({
   /// Status information about whether file upload functionality is activated or deactivated for your end user. Valid values are `ENABLED` and `DISABLED`.
-  final pulumi.Input<String> attachmentsControlMode;
-
-  /// Creates a new [ApplicationAttachmentsConfiguration].
-  /// [attachmentsControlMode] Status information about whether file upload functionality is activated or deactivated for your end user. Valid values are `ENABLED` and `DISABLED`.
-  const ApplicationAttachmentsConfiguration({
-    required this.attachmentsControlMode,
-  });
-
+  required final pulumi.Input<String> attachmentsControlMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attachmentsControlMode': attachmentsControlMode,
-    };
+    return <String, dynamic>{'attachmentsControlMode': attachmentsControlMode};
   }
 
-  factory ApplicationAttachmentsConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationAttachmentsConfiguration(
-      attachmentsControlMode: pulumi.Input.fromValue(map['attachmentsControlMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentsControlMode: pulumi.decodeInput(
+        map['attachmentsControlMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

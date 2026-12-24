@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataCellsFilterTableDataRowFilter {
+class const DataCellsFilterTableDataRowFilter({
   /// (Optional) A wildcard that matches all rows. Required when applying column-level filtering without row-level filtering. Use an empty block: `allRowsWildcard {}`.
-  final pulumi.Input<Map<String, dynamic>?>? allRowsWildcard;
+  final pulumi.Input<Map<String, dynamic>?>? allRowsWildcard,
+
   /// (Optional) A PartiQL predicate expression for row-level filtering.
-  final pulumi.Input<String?>? filterExpression;
-
-  /// Creates a new [DataCellsFilterTableDataRowFilter].
-  /// [allRowsWildcard] (Optional) A wildcard that matches all rows. Required when applying column-level filtering without row-level filtering. Use an empty block: `allRowsWildcard {}`.
-  /// [filterExpression] (Optional) A PartiQL predicate expression for row-level filtering.
-  const DataCellsFilterTableDataRowFilter({
-    this.allRowsWildcard,
-    this.filterExpression,
-  });
-
+  final pulumi.Input<String?>? filterExpression,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allRowsWildcard': ?allRowsWildcard,
@@ -23,10 +16,16 @@ class DataCellsFilterTableDataRowFilter {
     };
   }
 
-  factory DataCellsFilterTableDataRowFilter.fromMap(Map<String, dynamic> map) {
-    return DataCellsFilterTableDataRowFilter(
-      allRowsWildcard: (() { final guardedValue = map['allRowsWildcard']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      filterExpression: (() { final guardedValue = map['filterExpression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allRowsWildcard: pulumi.decodeOptionalInput(
+        map['allRowsWildcard'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      filterExpression: pulumi.decodeOptionalInput(
+        map['filterExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

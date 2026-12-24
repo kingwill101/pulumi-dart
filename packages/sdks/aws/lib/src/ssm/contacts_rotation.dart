@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'contacts_rotation_args.dart';
 import 'contacts_rotation_recurrence.dart';
 import 'contacts_rotation_state.dart';
@@ -935,22 +936,30 @@ import 'contacts_rotation_state.dart';
 class ContactsRotation extends pulumi.CustomResource {
   /// ARN of the rotation.
   late final pulumi.Output<String> arn;
+
   /// ARNs of the contacts to add to the rotation. The order in which you list the contacts is their shift order in the rotation schedule.
   late final pulumi.Output<List<String>> contactIds;
+
   /// The name for the rotation.
   late final pulumi.Output<String> name;
+
   /// Information about when an on-call rotation is in effect and how long the rotation period lasts. Exactly one of either `dailySettings`, `monthlySettings`, or `weeklySettings` must be populated. See Recurrence for more details.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<ContactsRotationRecurrence> recurrence;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The date and time, in RFC 3339 format, that the rotation goes into effect.
   late final pulumi.Output<String?> startTime;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The time zone to base the rotation’s activity on in Internet Assigned Numbers Authority (IANA) format.
   late final pulumi.Output<String> timeZoneId;
 
@@ -963,19 +972,41 @@ class ContactsRotation extends pulumi.CustomResource {
     ContactsRotationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/contactsRotation:ContactsRotation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssm/contactsRotation:ContactsRotation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    contactIds = registerOutput<List<String>>('contactIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    contactIds = registerOutput<List<String>>(
+      'contactIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    recurrence = registerOutput<ContactsRotationRecurrence>('recurrence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContactsRotationRecurrence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recurrence = registerOutput<ContactsRotationRecurrence>(
+      'recurrence',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContactsRotationRecurrence.fromMap),
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String?>('startTime');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZoneId = registerOutput<String>('timeZoneId');
   }
 
@@ -998,19 +1029,41 @@ class ContactsRotation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/contactsRotation:ContactsRotation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/contactsRotation:ContactsRotation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    contactIds = registerOutput<List<String>>('contactIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    contactIds = registerOutput<List<String>>(
+      'contactIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    recurrence = registerOutput<ContactsRotationRecurrence>('recurrence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContactsRotationRecurrence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    recurrence = registerOutput<ContactsRotationRecurrence>(
+      'recurrence',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContactsRotationRecurrence.fromMap),
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String?>('startTime');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZoneId = registerOutput<String>('timeZoneId');
   }
 
@@ -1024,13 +1077,35 @@ class ContactsRotation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    contactIds = registerOutput<List<String>>('contactIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    recurrence = registerOutput<ContactsRotationRecurrence>('recurrence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContactsRotationRecurrence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contactIds = registerOutput<List<String>>(
+      'contactIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    recurrence = registerOutput<ContactsRotationRecurrence>(
+      'recurrence',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContactsRotationRecurrence.fromMap),
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String?>('startTime');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZoneId = registerOutput<String>('timeZoneId');
   }
 }

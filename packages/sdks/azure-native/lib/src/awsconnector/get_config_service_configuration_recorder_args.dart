@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigServiceConfigurationRecorder.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_config_service_configuration_recorder_args_doc}
-class GetConfigServiceConfigurationRecorderArgs {
+class const GetConfigServiceConfigurationRecorderArgs({
   /// Name of ConfigServiceConfigurationRecorder
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConfigServiceConfigurationRecorderArgs].
-  /// [name] Name of ConfigServiceConfigurationRecorder
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConfigServiceConfigurationRecorderArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetConfigServiceConfigurationRecorderArgs {
     };
   }
 
-  factory GetConfigServiceConfigurationRecorderArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigServiceConfigurationRecorderArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_virtual_machine_scale_set_additional_capabilities.dart';
 import 'windows_virtual_machine_scale_set_additional_unattend_content.dart';
 import 'windows_virtual_machine_scale_set_args.dart';
@@ -514,151 +515,228 @@ import 'windows_virtual_machine_scale_set_winrm_listener.dart';
 /// ```
 class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
   /// An `additionalCapabilities` block as defined below.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetAdditionalCapabilities?> additionalCapabilities;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetAdditionalCapabilities?>
+  additionalCapabilities;
+
   /// One or more `additionalUnattendContent` blocks as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?> additionalUnattendContents;
+  late final pulumi.Output<
+    List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?
+  >
+  additionalUnattendContents;
+
   /// The Password which should be used for the local-administrator on this Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<String> adminPassword;
+
   /// The username of the local administrator on each Virtual Machine Scale Set instance. Changing this forces a new resource to be created.
   late final pulumi.Output<String> adminUsername;
+
   /// An `automaticInstanceRepair` block as defined below. To enable the automatic instance repair, this Virtual Machine Scale Set must have a valid `healthProbeId` or an [Application Health Extension](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-health-extension).
   ///
   /// &gt; **Note:** For more information about Automatic Instance Repair, please refer to [this doc](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
-  late final pulumi.Output<WindowsVirtualMachineScaleSetAutomaticInstanceRepair> automaticInstanceRepair;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>
+  automaticInstanceRepair;
+
   /// An `automaticOsUpgradePolicy` block as defined below. This can only be specified when `upgradeMode` is set to either `Automatic` or `Rolling`.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?> automaticOsUpgradePolicy;
+  late final pulumi.Output<
+    WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?
+  >
+  automaticOsUpgradePolicy;
+
   /// A `bootDiagnostics` block as defined below.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetBootDiagnostics?> bootDiagnostics;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetBootDiagnostics?>
+  bootDiagnostics;
+
   /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
   ///
   /// &gt; **Note:** `singlePlacementGroup` must be set to `false` when `capacityReservationGroupId` is specified.
   late final pulumi.Output<String?> capacityReservationGroupId;
+
   /// The prefix which should be used for the name of the Virtual Machines in this Scale Set. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computerNamePrefix`, then you must specify `computerNamePrefix`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> computerNamePrefix;
+
   /// The Base64-Encoded Custom Data which should be used for this Virtual Machine Scale Set.
   ///
   /// &gt; **Note:** When Custom Data has been configured, it's not possible to remove it without tainting the Virtual Machine Scale Set, due to a limitation of the Azure API.
   late final pulumi.Output<String?> customData;
+
   /// One or more `dataDisk` blocks as defined below.
-  late final pulumi.Output<List<WindowsVirtualMachineScaleSetDataDisk>?> dataDisks;
+  late final pulumi.Output<List<WindowsVirtualMachineScaleSetDataDisk>?>
+  dataDisks;
+
   /// Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
   late final pulumi.Output<bool?> doNotRunExtensionsOnOverprovisionedMachines;
+
   /// Specifies the Edge Zone within the Azure Region where this Windows Virtual Machine Scale Set should exist. Changing this forces a new Windows Virtual Machine Scale Set to be created.
   late final pulumi.Output<String?> edgeZone;
+
   /// Are automatic updates enabled for this Virtual Machine? Defaults to `true`.
   late final pulumi.Output<bool?> enableAutomaticUpdates;
+
   /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
   late final pulumi.Output<bool?> encryptionAtHostEnabled;
+
   /// Specifies the eviction policy for Virtual Machines in this Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can only be configured when `priority` is set to `Spot`.
   late final pulumi.Output<String?> evictionPolicy;
+
   /// Should extension operations be allowed on the Virtual Machine Scale Set? Possible values are `true` or `false`. Defaults to `true`. Changing this forces a new Windows Virtual Machine Scale Set to be created.
   ///
   /// &gt; **Note:** `extensionOperationsEnabled` may only be set to `false` if there are no extensions defined in the `extension` field.
   late final pulumi.Output<bool?> extensionOperationsEnabled;
+
   /// One or more `extension` blocks as defined below
-  late final pulumi.Output<List<WindowsVirtualMachineScaleSetExtension>> extensions;
+  late final pulumi.Output<List<WindowsVirtualMachineScaleSetExtension>>
+  extensions;
+
   /// Specifies the duration allocated for all extensions to start. The time duration should be between `15` minutes and `120` minutes (inclusive) and should be specified in ISO 8601 format. Defaults to `PT1H30M`.
   late final pulumi.Output<String?> extensionsTimeBudget;
+
   /// One or more `galleryApplication` blocks as defined below.
-  late final pulumi.Output<List<WindowsVirtualMachineScaleSetGalleryApplication>?> galleryApplications;
+  late final pulumi.Output<
+    List<WindowsVirtualMachineScaleSetGalleryApplication>?
+  >
+  galleryApplications;
+
   /// The ID of a Load Balancer Probe which should be used to determine the health of an instance. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`.
   late final pulumi.Output<String?> healthProbeId;
+
   /// Specifies the ID of the dedicated host group that the virtual machine scale set resides in. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> hostGroupId;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<WindowsVirtualMachineScaleSetIdentity?> identity;
+
   /// The number of Virtual Machines in the Scale Set.
   ///
   /// &gt; **NOTE:** If you're using AutoScaling, you may wish to use [`Ignore Changes` functionality](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) to ignore changes to this field.
   late final pulumi.Output<int> instances;
+
   /// Specifies the type of on-premise license (also known as [Azure Hybrid Use Benefit](https://docs.microsoft.com/en-gb/windows-server/get-started/azure-hybrid-benefit)) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client` and `Windows_Server`.
   late final pulumi.Output<String?> licenseType;
+
   /// The Azure location where the Windows Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the `evictionPolicy`. Defaults to `-1`, which means that each Virtual Machine in the Scale Set should not be evicted for price reasons.
   ///
   /// &gt; **Note:** This can only be configured when `priority` is set to `Spot`.
   late final pulumi.Output<double?> maxBidPrice;
+
   /// The name of the Windows Virtual Machine Scale Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `networkInterface` blocks as defined below.
-  late final pulumi.Output<List<WindowsVirtualMachineScaleSetNetworkInterface>> networkInterfaces;
+  late final pulumi.Output<List<WindowsVirtualMachineScaleSetNetworkInterface>>
+  networkInterfaces;
+
   /// An `osDisk` block as defined below.
   late final pulumi.Output<WindowsVirtualMachineScaleSetOsDisk> osDisk;
+
   /// Should Azure over-provision Virtual Machines in this Scale Set? This means that multiple Virtual Machines will be provisioned and Azure will keep the instances which become available first - which improves provisioning success rates and improves deployment time. You're not billed for these over-provisioned VM's and they don't count towards the Subscription Quota. Defaults to `true`.
   late final pulumi.Output<bool?> overprovision;
+
   /// A `plan` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When using an image from Azure Marketplace a `plan` must be specified.
   late final pulumi.Output<WindowsVirtualMachineScaleSetPlan?> plan;
+
   /// Specifies the number of fault domains that are used by this Linux Virtual Machine Scale Set. Changing this forces a new resource to be created.
   late final pulumi.Output<int> platformFaultDomainCount;
+
   /// The Priority of this Virtual Machine Scale Set. Possible values are `Regular` and `Spot`. Defaults to `Regular`. Changing this value forces a new resource.
   ///
   /// &gt; **Note:** When `priority` is set to `Spot` an `evictionPolicy` must be specified.
   late final pulumi.Output<String?> priority;
+
   /// Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
   late final pulumi.Output<bool?> provisionVmAgent;
+
   /// The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> proximityPlacementGroupId;
+
   /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
   ///
   /// &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
   late final pulumi.Output<bool?> resilientVmCreationEnabled;
+
   /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
   ///
   /// &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
   late final pulumi.Output<bool?> resilientVmDeletionEnabled;
+
   /// The name of the Resource Group in which the Windows Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetRollingUpgradePolicy?> rollingUpgradePolicy;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>
+  rollingUpgradePolicy;
+
   /// A `scaleIn` block as defined below.
   late final pulumi.Output<WindowsVirtualMachineScaleSetScaleIn?> scaleIn;
+
   /// One or more `secret` blocks as defined below.
   late final pulumi.Output<List<WindowsVirtualMachineScaleSetSecret>?> secrets;
+
   /// Specifies if Secure Boot and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> secureBootEnabled;
+
   /// Should this Virtual Machine Scale Set be limited to a Single Placement Group, which means the number of instances will be capped at 100 Virtual Machines. Defaults to `true`.
   late final pulumi.Output<bool?> singlePlacementGroup;
+
   /// The Virtual Machine SKU for the Scale Set, such as `Standard_D4_v5`.
   late final pulumi.Output<String> sku;
+
   /// The ID of an Image which each Virtual Machine in this Scale Set should be based on. Possible Image ID types include `Image ID`, `Shared Image ID`, `Shared Image Version ID`, `Community Gallery Image ID`, `Community Gallery Image Version ID`, `Shared Gallery Image ID` and `Shared Gallery Image Version ID`.
   ///
   /// &gt; **Note:** One of either `sourceImageId` or `sourceImageReference` must be set.
   late final pulumi.Output<String?> sourceImageId;
+
   /// A `sourceImageReference` block as defined below.
   ///
   /// &gt; **Note:** One of either `sourceImageId` or `sourceImageReference` must be set.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetSourceImageReference?> sourceImageReference;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetSourceImageReference?>
+  sourceImageReference;
+
   /// A `spotRestore` block as defined below.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetSpotRestore> spotRestore;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetSpotRestore>
+  spotRestore;
+
   /// A mapping of tags which should be assigned to this Virtual Machine Scale Set.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `terminationNotification` block as defined below.
-  late final pulumi.Output<WindowsVirtualMachineScaleSetTerminationNotification> terminationNotification;
+  late final pulumi.Output<WindowsVirtualMachineScaleSetTerminationNotification>
+  terminationNotification;
+
   /// Specifies the time zone of the virtual machine, [the possible values are defined here](https://jackstromberg.com/2017/01/list-of-time-zones-consumed-by-azure/).
   late final pulumi.Output<String?> timezone;
+
   /// The Unique ID for this Windows Virtual Machine Scale Set.
   late final pulumi.Output<String> uniqueId;
+
   /// Specifies how Upgrades (e.g. changing the Image/SKU) should be performed to Virtual Machine Instances. Possible values are `Automatic`, `Manual` and `Rolling`. Defaults to `Manual`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If rolling upgrades are configured and running on a Linux Virtual Machine Scale Set, they will be cancelled when Terraform tries to destroy the resource.
   late final pulumi.Output<String?> upgradeMode;
+
   /// The Base64-Encoded User Data which should be used for this Virtual Machine Scale Set.
   late final pulumi.Output<String?> userData;
+
   /// Specifies if vTPM (Virtual Trusted Platform Module) and Trusted Launch is enabled for the Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> vtpmEnabled;
+
   /// One or more `winrmListener` blocks as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<WindowsVirtualMachineScaleSetWinrmListener>?> winrmListeners;
+  late final pulumi.Output<List<WindowsVirtualMachineScaleSetWinrmListener>?>
+  winrmListeners;
+
   /// Should the Virtual Machines in this Scale Set be strictly evenly distributed across Availability Zones? Defaults to `false`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can only be set to `true` when one or more `zones` are configured.
   late final pulumi.Output<bool?> zoneBalance;
+
   /// Specifies a list of Availability Zones in which this Windows Virtual Machine Scale Set should be located.
   ///
   /// &gt; **Note:** Updating `zones` to remove an existing zone forces a new Virtual Machine Scale Set to be created.
@@ -673,70 +751,242 @@ class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
     WindowsVirtualMachineScaleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/windowsVirtualMachineScaleSet:WindowsVirtualMachineScaleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['adminPassword', 'customData'],
-        ) {
-    additionalCapabilities = registerOutput<WindowsVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    additionalUnattendContents = registerOutput<List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?>('additionalUnattendContents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetAdditionalUnattendContent>(guardedValue, (value) => WindowsVirtualMachineScaleSetAdditionalUnattendContent.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/windowsVirtualMachineScaleSet:WindowsVirtualMachineScaleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['adminPassword', 'customData'],
+       ) {
+    additionalCapabilities =
+        registerOutput<WindowsVirtualMachineScaleSetAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
+    additionalUnattendContents =
+        registerOutput<
+          List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?
+        >(
+          'additionalUnattendContents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetAdditionalUnattendContent.fromMap,
+            ),
+          ),
+        );
     adminPassword = registerOutput<String>('adminPassword', isSecret: true);
     adminUsername = registerOutput<String>('adminUsername');
-    automaticInstanceRepair = registerOutput<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticOsUpgradePolicy = registerOutput<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?>('automaticOsUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<WindowsVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    automaticInstanceRepair =
+        registerOutput<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    automaticOsUpgradePolicy =
+        registerOutput<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?>(
+          'automaticOsUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<WindowsVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     computerNamePrefix = registerOutput<String>('computerNamePrefix');
     customData = registerOutput<String?>('customData', isSecret: true);
-    dataDisks = registerOutput<List<WindowsVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetDataDisk>(guardedValue, (value) => WindowsVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>('doNotRunExtensionsOnOverprovisionedMachines');
+    dataDisks = registerOutput<List<WindowsVirtualMachineScaleSetDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetDataDisk.fromMap,
+        ),
+      ),
+    );
+    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>(
+      'doNotRunExtensionsOnOverprovisionedMachines',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     enableAutomaticUpdates = registerOutput<bool?>('enableAutomaticUpdates');
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<WindowsVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetExtension>(guardedValue, (value) => WindowsVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions = registerOutput<List<WindowsVirtualMachineScaleSetExtension>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetExtension.fromMap,
+        ),
+      ),
+    );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    galleryApplications = registerOutput<List<WindowsVirtualMachineScaleSetGalleryApplication>?>('galleryApplications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetGalleryApplication>(guardedValue, (value) => WindowsVirtualMachineScaleSetGalleryApplication.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryApplications =
+        registerOutput<List<WindowsVirtualMachineScaleSetGalleryApplication>?>(
+          'galleryApplications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetGalleryApplication.fromMap,
+            ),
+          ),
+        );
     healthProbeId = registerOutput<String?>('healthProbeId');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    identity = registerOutput<WindowsVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WindowsVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int>('instances');
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<WindowsVirtualMachineScaleSetNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => WindowsVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<WindowsVirtualMachineScaleSetOsDisk>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<List<WindowsVirtualMachineScaleSetNetworkInterface>>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<WindowsVirtualMachineScaleSetOsDisk>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
     overprovision = registerOutput<bool?>('overprovision');
-    plan = registerOutput<WindowsVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<WindowsVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
     provisionVmAgent = registerOutput<bool?>('provisionVmAgent');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
-    resilientVmCreationEnabled = registerOutput<bool?>('resilientVmCreationEnabled');
-    resilientVmDeletionEnabled = registerOutput<bool?>('resilientVmDeletionEnabled');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
+    resilientVmCreationEnabled = registerOutput<bool?>(
+      'resilientVmCreationEnabled',
+    );
+    resilientVmDeletionEnabled = registerOutput<bool?>(
+      'resilientVmDeletionEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scaleIn = registerOutput<WindowsVirtualMachineScaleSetScaleIn?>('scaleIn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetScaleIn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<WindowsVirtualMachineScaleSetSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetSecret>(guardedValue, (value) => WindowsVirtualMachineScaleSetSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    rollingUpgradePolicy =
+        registerOutput<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
+    scaleIn = registerOutput<WindowsVirtualMachineScaleSetScaleIn?>(
+      'scaleIn',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetScaleIn.fromMap,
+      ),
+    );
+    secrets = registerOutput<List<WindowsVirtualMachineScaleSetSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetSecret.fromMap,
+        ),
+      ),
+    );
     secureBootEnabled = registerOutput<bool?>('secureBootEnabled');
     singlePlacementGroup = registerOutput<bool?>('singlePlacementGroup');
     sku = registerOutput<String>('sku');
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<WindowsVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spotRestore = registerOutput<WindowsVirtualMachineScaleSetSpotRestore>('spotRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetSpotRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<WindowsVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<WindowsVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    spotRestore = registerOutput<WindowsVirtualMachineScaleSetSpotRestore>(
+      'spotRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetSpotRestore.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<WindowsVirtualMachineScaleSetTerminationNotification>(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     timezone = registerOutput<String?>('timezone');
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userData = registerOutput<String?>('userData');
     vtpmEnabled = registerOutput<bool?>('vtpmEnabled');
-    winrmListeners = registerOutput<List<WindowsVirtualMachineScaleSetWinrmListener>?>('winrmListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetWinrmListener>(guardedValue, (value) => WindowsVirtualMachineScaleSetWinrmListener.fromMap((value as Map).cast<String, dynamic>())); });
+    winrmListeners =
+        registerOutput<List<WindowsVirtualMachineScaleSetWinrmListener>?>(
+          'winrmListeners',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetWinrmListener.fromMap,
+            ),
+          ),
+        );
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [WindowsVirtualMachineScaleSet] resource's state with the given [name] and [id].
@@ -758,69 +1008,241 @@ class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/windowsVirtualMachineScaleSet:WindowsVirtualMachineScaleSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalCapabilities = registerOutput<WindowsVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    additionalUnattendContents = registerOutput<List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?>('additionalUnattendContents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetAdditionalUnattendContent>(guardedValue, (value) => WindowsVirtualMachineScaleSetAdditionalUnattendContent.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/windowsVirtualMachineScaleSet:WindowsVirtualMachineScaleSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalCapabilities =
+        registerOutput<WindowsVirtualMachineScaleSetAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
+    additionalUnattendContents =
+        registerOutput<
+          List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?
+        >(
+          'additionalUnattendContents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetAdditionalUnattendContent.fromMap,
+            ),
+          ),
+        );
     adminPassword = registerOutput<String>('adminPassword', isSecret: true);
     adminUsername = registerOutput<String>('adminUsername');
-    automaticInstanceRepair = registerOutput<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticOsUpgradePolicy = registerOutput<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?>('automaticOsUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<WindowsVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    automaticInstanceRepair =
+        registerOutput<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    automaticOsUpgradePolicy =
+        registerOutput<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?>(
+          'automaticOsUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<WindowsVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     computerNamePrefix = registerOutput<String>('computerNamePrefix');
     customData = registerOutput<String?>('customData', isSecret: true);
-    dataDisks = registerOutput<List<WindowsVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetDataDisk>(guardedValue, (value) => WindowsVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>('doNotRunExtensionsOnOverprovisionedMachines');
+    dataDisks = registerOutput<List<WindowsVirtualMachineScaleSetDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetDataDisk.fromMap,
+        ),
+      ),
+    );
+    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>(
+      'doNotRunExtensionsOnOverprovisionedMachines',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     enableAutomaticUpdates = registerOutput<bool?>('enableAutomaticUpdates');
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<WindowsVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetExtension>(guardedValue, (value) => WindowsVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions = registerOutput<List<WindowsVirtualMachineScaleSetExtension>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetExtension.fromMap,
+        ),
+      ),
+    );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    galleryApplications = registerOutput<List<WindowsVirtualMachineScaleSetGalleryApplication>?>('galleryApplications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetGalleryApplication>(guardedValue, (value) => WindowsVirtualMachineScaleSetGalleryApplication.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryApplications =
+        registerOutput<List<WindowsVirtualMachineScaleSetGalleryApplication>?>(
+          'galleryApplications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetGalleryApplication.fromMap,
+            ),
+          ),
+        );
     healthProbeId = registerOutput<String?>('healthProbeId');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    identity = registerOutput<WindowsVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WindowsVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int>('instances');
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<WindowsVirtualMachineScaleSetNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => WindowsVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<WindowsVirtualMachineScaleSetOsDisk>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<List<WindowsVirtualMachineScaleSetNetworkInterface>>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<WindowsVirtualMachineScaleSetOsDisk>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
     overprovision = registerOutput<bool?>('overprovision');
-    plan = registerOutput<WindowsVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<WindowsVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
     provisionVmAgent = registerOutput<bool?>('provisionVmAgent');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
-    resilientVmCreationEnabled = registerOutput<bool?>('resilientVmCreationEnabled');
-    resilientVmDeletionEnabled = registerOutput<bool?>('resilientVmDeletionEnabled');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
+    resilientVmCreationEnabled = registerOutput<bool?>(
+      'resilientVmCreationEnabled',
+    );
+    resilientVmDeletionEnabled = registerOutput<bool?>(
+      'resilientVmDeletionEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scaleIn = registerOutput<WindowsVirtualMachineScaleSetScaleIn?>('scaleIn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetScaleIn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<WindowsVirtualMachineScaleSetSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetSecret>(guardedValue, (value) => WindowsVirtualMachineScaleSetSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    rollingUpgradePolicy =
+        registerOutput<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
+    scaleIn = registerOutput<WindowsVirtualMachineScaleSetScaleIn?>(
+      'scaleIn',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetScaleIn.fromMap,
+      ),
+    );
+    secrets = registerOutput<List<WindowsVirtualMachineScaleSetSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetSecret.fromMap,
+        ),
+      ),
+    );
     secureBootEnabled = registerOutput<bool?>('secureBootEnabled');
     singlePlacementGroup = registerOutput<bool?>('singlePlacementGroup');
     sku = registerOutput<String>('sku');
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<WindowsVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spotRestore = registerOutput<WindowsVirtualMachineScaleSetSpotRestore>('spotRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetSpotRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<WindowsVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<WindowsVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    spotRestore = registerOutput<WindowsVirtualMachineScaleSetSpotRestore>(
+      'spotRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetSpotRestore.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<WindowsVirtualMachineScaleSetTerminationNotification>(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     timezone = registerOutput<String?>('timezone');
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userData = registerOutput<String?>('userData');
     vtpmEnabled = registerOutput<bool?>('vtpmEnabled');
-    winrmListeners = registerOutput<List<WindowsVirtualMachineScaleSetWinrmListener>?>('winrmListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetWinrmListener>(guardedValue, (value) => WindowsVirtualMachineScaleSetWinrmListener.fromMap((value as Map).cast<String, dynamic>())); });
+    winrmListeners =
+        registerOutput<List<WindowsVirtualMachineScaleSetWinrmListener>?>(
+          'winrmListeners',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetWinrmListener.fromMap,
+            ),
+          ),
+        );
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WindowsVirtualMachineScaleSet] resource.
@@ -830,66 +1252,238 @@ class WindowsVirtualMachineScaleSet extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['adminPassword', 'customData'],
+        additionalSecretOutputs: const ['adminPassword', 'customData'],
         isResourceReference: true,
       ) {
-    additionalCapabilities = registerOutput<WindowsVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    additionalUnattendContents = registerOutput<List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?>('additionalUnattendContents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetAdditionalUnattendContent>(guardedValue, (value) => WindowsVirtualMachineScaleSetAdditionalUnattendContent.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalCapabilities =
+        registerOutput<WindowsVirtualMachineScaleSetAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
+    additionalUnattendContents =
+        registerOutput<
+          List<WindowsVirtualMachineScaleSetAdditionalUnattendContent>?
+        >(
+          'additionalUnattendContents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetAdditionalUnattendContent.fromMap,
+            ),
+          ),
+        );
     adminPassword = registerOutput<String>('adminPassword', isSecret: true);
     adminUsername = registerOutput<String>('adminUsername');
-    automaticInstanceRepair = registerOutput<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticOsUpgradePolicy = registerOutput<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?>('automaticOsUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<WindowsVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    automaticInstanceRepair =
+        registerOutput<WindowsVirtualMachineScaleSetAutomaticInstanceRepair>(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    automaticOsUpgradePolicy =
+        registerOutput<WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy?>(
+          'automaticOsUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<WindowsVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     computerNamePrefix = registerOutput<String>('computerNamePrefix');
     customData = registerOutput<String?>('customData', isSecret: true);
-    dataDisks = registerOutput<List<WindowsVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetDataDisk>(guardedValue, (value) => WindowsVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>('doNotRunExtensionsOnOverprovisionedMachines');
+    dataDisks = registerOutput<List<WindowsVirtualMachineScaleSetDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetDataDisk.fromMap,
+        ),
+      ),
+    );
+    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>(
+      'doNotRunExtensionsOnOverprovisionedMachines',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     enableAutomaticUpdates = registerOutput<bool?>('enableAutomaticUpdates');
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<WindowsVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetExtension>(guardedValue, (value) => WindowsVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions = registerOutput<List<WindowsVirtualMachineScaleSetExtension>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetExtension.fromMap,
+        ),
+      ),
+    );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    galleryApplications = registerOutput<List<WindowsVirtualMachineScaleSetGalleryApplication>?>('galleryApplications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetGalleryApplication>(guardedValue, (value) => WindowsVirtualMachineScaleSetGalleryApplication.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryApplications =
+        registerOutput<List<WindowsVirtualMachineScaleSetGalleryApplication>?>(
+          'galleryApplications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetGalleryApplication.fromMap,
+            ),
+          ),
+        );
     healthProbeId = registerOutput<String?>('healthProbeId');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    identity = registerOutput<WindowsVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WindowsVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int>('instances');
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
-    this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<WindowsVirtualMachineScaleSetNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => WindowsVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<WindowsVirtualMachineScaleSetOsDisk>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkInterfaces =
+        registerOutput<List<WindowsVirtualMachineScaleSetNetworkInterface>>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<WindowsVirtualMachineScaleSetOsDisk>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
     overprovision = registerOutput<bool?>('overprovision');
-    plan = registerOutput<WindowsVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<WindowsVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
     provisionVmAgent = registerOutput<bool?>('provisionVmAgent');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
-    resilientVmCreationEnabled = registerOutput<bool?>('resilientVmCreationEnabled');
-    resilientVmDeletionEnabled = registerOutput<bool?>('resilientVmDeletionEnabled');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
+    resilientVmCreationEnabled = registerOutput<bool?>(
+      'resilientVmCreationEnabled',
+    );
+    resilientVmDeletionEnabled = registerOutput<bool?>(
+      'resilientVmDeletionEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scaleIn = registerOutput<WindowsVirtualMachineScaleSetScaleIn?>('scaleIn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetScaleIn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<WindowsVirtualMachineScaleSetSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetSecret>(guardedValue, (value) => WindowsVirtualMachineScaleSetSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    rollingUpgradePolicy =
+        registerOutput<WindowsVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
+    scaleIn = registerOutput<WindowsVirtualMachineScaleSetScaleIn?>(
+      'scaleIn',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetScaleIn.fromMap,
+      ),
+    );
+    secrets = registerOutput<List<WindowsVirtualMachineScaleSetSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WindowsVirtualMachineScaleSetSecret.fromMap,
+        ),
+      ),
+    );
     secureBootEnabled = registerOutput<bool?>('secureBootEnabled');
     singlePlacementGroup = registerOutput<bool?>('singlePlacementGroup');
     sku = registerOutput<String>('sku');
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<WindowsVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spotRestore = registerOutput<WindowsVirtualMachineScaleSetSpotRestore>('spotRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetSpotRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<WindowsVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<WindowsVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    spotRestore = registerOutput<WindowsVirtualMachineScaleSetSpotRestore>(
+      'spotRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsVirtualMachineScaleSetSpotRestore.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<WindowsVirtualMachineScaleSetTerminationNotification>(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WindowsVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     timezone = registerOutput<String?>('timezone');
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userData = registerOutput<String?>('userData');
     vtpmEnabled = registerOutput<bool?>('vtpmEnabled');
-    winrmListeners = registerOutput<List<WindowsVirtualMachineScaleSetWinrmListener>?>('winrmListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsVirtualMachineScaleSetWinrmListener>(guardedValue, (value) => WindowsVirtualMachineScaleSetWinrmListener.fromMap((value as Map).cast<String, dynamic>())); });
+    winrmListeners =
+        registerOutput<List<WindowsVirtualMachineScaleSetWinrmListener>?>(
+          'winrmListeners',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsVirtualMachineScaleSetWinrmListener.fromMap,
+            ),
+          ),
+        );
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

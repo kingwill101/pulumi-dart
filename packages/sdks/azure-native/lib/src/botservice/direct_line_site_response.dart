@@ -6,40 +6,58 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DirectLineSiteResponse {
   /// DirectLine application id
   final pulumi.Input<String?>? appId;
+
   /// Entity Tag
   final pulumi.Input<String?>? eTag;
+
   /// Whether this site is enabled for block user upload.
   final pulumi.Input<bool?>? isBlockUserUploadEnabled;
+
   /// Whether this site is disabled detailed logging for
   final pulumi.Input<bool?>? isDetailedLoggingEnabled;
+
   /// Whether this site is enabled for DirectLine channel
   final pulumi.Input<bool> isEnabled;
+
   /// Whether this site is EndpointParameters enabled for channel
   final pulumi.Input<bool?>? isEndpointParametersEnabled;
+
   /// Whether this no-storage site is disabled detailed logging for
   final pulumi.Input<bool?>? isNoStorageEnabled;
+
   /// Whether this site is enabled for authentication with Bot Framework.
   final pulumi.Input<bool?>? isSecureSiteEnabled;
+
   /// Whether this site is token enabled for channel
   final pulumi.Input<bool> isTokenEnabled;
+
   /// Whether this site is enabled for Bot Framework V1 protocol.
   final pulumi.Input<bool?>? isV1Enabled;
+
   /// Whether this site is enabled for Bot Framework V3 protocol.
   final pulumi.Input<bool?>? isV3Enabled;
+
   /// Whether this site is enabled for Webchat Speech
   final pulumi.Input<bool?>? isWebChatSpeechEnabled;
+
   /// Whether this site is enabled for preview versions of Webchat
   final pulumi.Input<bool?>? isWebchatPreviewEnabled;
+
   /// Primary key. Value only returned through POST to the action Channel List API, otherwise empty.
   final pulumi.Input<String> key;
+
   /// Secondary key. Value only returned through POST to the action Channel List API, otherwise empty.
   final pulumi.Input<String> key2;
+
   /// Site Id
   final pulumi.Input<String> siteId;
+
   /// Site name
   final pulumi.Input<String> siteName;
+
   /// Tenant Id
   final pulumi.Input<String?>? tenantId;
+
   /// List of Trusted Origin URLs for this site. This field is applicable only if isSecureSiteEnabled is True.
   final pulumi.Input<List<String>?>? trustedOrigins;
 
@@ -63,7 +81,7 @@ class DirectLineSiteResponse {
   /// [siteName] Site name
   /// [tenantId] Tenant Id
   /// [trustedOrigins] List of Trusted Origin URLs for this site. This field is applicable only if isSecureSiteEnabled is True.
-  DirectLineSiteResponse({
+  new({
     this.appId,
     this.eTag,
     this.isBlockUserUploadEnabled,
@@ -83,7 +101,10 @@ class DirectLineSiteResponse {
     required this.siteName,
     this.tenantId,
     this.trustedOrigins,
-  }) : isWebChatSpeechEnabled = isWebChatSpeechEnabled ?? pulumi.Input.fromValue(false), isWebchatPreviewEnabled = isWebchatPreviewEnabled ?? pulumi.Input.fromValue(false);
+  }) : isWebChatSpeechEnabled =
+           isWebChatSpeechEnabled ?? pulumi.Input.fromValue(false),
+       isWebchatPreviewEnabled =
+           isWebchatPreviewEnabled ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -109,27 +130,63 @@ class DirectLineSiteResponse {
     };
   }
 
-  factory DirectLineSiteResponse.fromMap(Map<String, dynamic> map) {
-    return DirectLineSiteResponse(
-      appId: (() { final guardedValue = map['appId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eTag: (() { final guardedValue = map['eTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isBlockUserUploadEnabled: (() { final guardedValue = map['isBlockUserUploadEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isDetailedLoggingEnabled: (() { final guardedValue = map['isDetailedLoggingEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isEnabled: pulumi.Input.fromValue(map['isEnabled'] as bool),
-      isEndpointParametersEnabled: (() { final guardedValue = map['isEndpointParametersEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isNoStorageEnabled: (() { final guardedValue = map['isNoStorageEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isSecureSiteEnabled: (() { final guardedValue = map['isSecureSiteEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isTokenEnabled: pulumi.Input.fromValue(map['isTokenEnabled'] as bool),
-      isV1Enabled: (() { final guardedValue = map['isV1Enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isV3Enabled: (() { final guardedValue = map['isV3Enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isWebChatSpeechEnabled: (() { final guardedValue = map['isWebChatSpeechEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isWebchatPreviewEnabled: (() { final guardedValue = map['isWebchatPreviewEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      key2: pulumi.Input.fromValue(map['key2'] as String),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trustedOrigins: (() { final guardedValue = map['trustedOrigins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeOptionalInput(map['appId'], pulumi.decodeString),
+      eTag: pulumi.decodeOptionalInput(map['eTag'], pulumi.decodeString),
+      isBlockUserUploadEnabled: pulumi.decodeOptionalInput(
+        map['isBlockUserUploadEnabled'],
+        pulumi.decodeBool,
+      ),
+      isDetailedLoggingEnabled: pulumi.decodeOptionalInput(
+        map['isDetailedLoggingEnabled'],
+        pulumi.decodeBool,
+      ),
+      isEnabled: pulumi.decodeInput(map['isEnabled'], pulumi.decodeBool),
+      isEndpointParametersEnabled: pulumi.decodeOptionalInput(
+        map['isEndpointParametersEnabled'],
+        pulumi.decodeBool,
+      ),
+      isNoStorageEnabled: pulumi.decodeOptionalInput(
+        map['isNoStorageEnabled'],
+        pulumi.decodeBool,
+      ),
+      isSecureSiteEnabled: pulumi.decodeOptionalInput(
+        map['isSecureSiteEnabled'],
+        pulumi.decodeBool,
+      ),
+      isTokenEnabled: pulumi.decodeInput(
+        map['isTokenEnabled'],
+        pulumi.decodeBool,
+      ),
+      isV1Enabled: pulumi.decodeOptionalInput(
+        map['isV1Enabled'],
+        pulumi.decodeBool,
+      ),
+      isV3Enabled: pulumi.decodeOptionalInput(
+        map['isV3Enabled'],
+        pulumi.decodeBool,
+      ),
+      isWebChatSpeechEnabled: pulumi.decodeOptionalInput(
+        map['isWebChatSpeechEnabled'],
+        pulumi.decodeBool,
+      ),
+      isWebchatPreviewEnabled: pulumi.decodeOptionalInput(
+        map['isWebchatPreviewEnabled'],
+        pulumi.decodeBool,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      key2: pulumi.decodeInput(map['key2'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      trustedOrigins: pulumi.decodeOptionalInput(
+        map['trustedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,34 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_appliance_network_interface_configuration_properties.dart';
 
 /// Represents a single NIC configuration.
-class VirtualApplianceNetworkInterfaceConfiguration {
+class const VirtualApplianceNetworkInterfaceConfiguration({
   /// NIC type. This should be either PublicNic or PrivateNic.
-  final pulumi.Input<dynamic>? nicType;
+  final pulumi.Input<dynamic>? nicType,
+
   /// Represents a single NIC configuration properties.
-  final pulumi.Input<VirtualApplianceNetworkInterfaceConfigurationProperties?>? properties;
-
-  /// Creates a new [VirtualApplianceNetworkInterfaceConfiguration].
-  /// [nicType] NIC type. This should be either PublicNic or PrivateNic.
-  /// [properties] Represents a single NIC configuration properties.
-  const VirtualApplianceNetworkInterfaceConfiguration({
-    this.nicType,
-    this.properties,
-  });
-
+  final pulumi.Input<VirtualApplianceNetworkInterfaceConfigurationProperties?>?
+  properties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nicType': ?nicType,
-      'properties': ?pulumi.Input.mapOptionalInputValue<VirtualApplianceNetworkInterfaceConfigurationProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualApplianceNetworkInterfaceConfigurationProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
     };
   }
 
-  factory VirtualApplianceNetworkInterfaceConfiguration.fromMap(Map<String, dynamic> map) {
-    return VirtualApplianceNetworkInterfaceConfiguration(
-      nicType: (() { final guardedValue = map['nicType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualApplianceNetworkInterfaceConfigurationProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nicType: pulumi.decodeOptionalInput(map['nicType'], (value) => value),
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        VirtualApplianceNetworkInterfaceConfigurationProperties.fromMap,
+      ),
     );
   }
 }

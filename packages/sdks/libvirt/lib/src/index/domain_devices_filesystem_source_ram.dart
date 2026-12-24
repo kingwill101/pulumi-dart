@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesFilesystemSourceRam {
+class const DomainDevicesFilesystemSourceRam({
   /// Defines the units for the RAM source of the filesystem.
-  final pulumi.Input<String?>? units;
+  final pulumi.Input<String?>? units,
+
   /// Specifies the usage type for the RAM source of the filesystem.
-  final pulumi.Input<double> usage;
-
-  /// Creates a new [DomainDevicesFilesystemSourceRam].
-  /// [units] Defines the units for the RAM source of the filesystem.
-  /// [usage] Specifies the usage type for the RAM source of the filesystem.
-  const DomainDevicesFilesystemSourceRam({
-    this.units,
-    required this.usage,
-  });
-
+  required final pulumi.Input<double> usage,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'units': ?units,
-      'usage': usage,
-    };
+    return <String, dynamic>{'units': ?units, 'usage': usage};
   }
 
-  factory DomainDevicesFilesystemSourceRam.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesFilesystemSourceRam(
-      units: (() { final guardedValue = map['units']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usage: pulumi.Input.fromValue((map['usage'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      units: pulumi.decodeOptionalInput(map['units'], pulumi.decodeString),
+      usage: pulumi.decodeInput(map['usage'], pulumi.decodeNumber),
     );
   }
 }

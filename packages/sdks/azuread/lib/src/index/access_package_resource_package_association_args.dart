@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccessPackageResourcePackageAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_index_access_package_resource_package_association_access_package_resource_package_association_args_doc}
-class AccessPackageResourcePackageAssociationArgs {
+class const AccessPackageResourcePackageAssociationArgs({
   /// The ID of access package this resource association is configured to. Changing this forces a new resource to be created.
-  final pulumi.Input<String> accessPackageId;
+  required final pulumi.Input<String> accessPackageId,
+
   /// The role of access type to the specified resource. Valid values are `Member`, or `Owner` The default is `Member`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? accessType;
+  final pulumi.Input<String?>? accessType,
+
   /// The ID of the catalog association from the `azuread.AccessPackageResourceCatalogAssociation` resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String> catalogResourceAssociationId;
-
-  /// Creates a new [AccessPackageResourcePackageAssociationArgs].
-  /// [accessPackageId] The ID of access package this resource association is configured to. Changing this forces a new resource to be created.
-  /// [accessType] The role of access type to the specified resource. Valid values are `Member`, or `Owner` The default is `Member`. Changing this forces a new resource to be created.
-  /// [catalogResourceAssociationId] The ID of the catalog association from the `azuread.AccessPackageResourceCatalogAssociation` resource. Changing this forces a new resource to be created.
-  const AccessPackageResourcePackageAssociationArgs({
-    required this.accessPackageId,
-    this.accessType,
-    required this.catalogResourceAssociationId,
-  });
-
+  required final pulumi.Input<String> catalogResourceAssociationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPackageId': accessPackageId,
@@ -32,11 +24,20 @@ class AccessPackageResourcePackageAssociationArgs {
     };
   }
 
-  factory AccessPackageResourcePackageAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return AccessPackageResourcePackageAssociationArgs(
-      accessPackageId: pulumi.Input.fromValue(map['accessPackageId'] as String),
-      accessType: (() { final guardedValue = map['accessType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      catalogResourceAssociationId: pulumi.Input.fromValue(map['catalogResourceAssociationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPackageId: pulumi.decodeInput(
+        map['accessPackageId'],
+        pulumi.decodeString,
+      ),
+      accessType: pulumi.decodeOptionalInput(
+        map['accessType'],
+        pulumi.decodeString,
+      ),
+      catalogResourceAssociationId: pulumi.decodeInput(
+        map['catalogResourceAssociationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

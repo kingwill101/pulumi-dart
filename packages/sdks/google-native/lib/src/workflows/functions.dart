@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_workflow_args.dart';
 import 'get_workflow_result.dart';
 import 'get_workflow_workflows_v1beta_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetWorkflowResult> getWorkflowOutput(
   GetWorkflowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:workflows/v1:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:workflows/v1:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowResult.fromMap);
 }
 
 /// Gets details of a single Workflow.
@@ -47,13 +50,16 @@ Future<GetWorkflowWorkflowsV1betaResult> getWorkflowWorkflowsV1beta(
   return GetWorkflowWorkflowsV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkflowWorkflowsV1betaResult> getWorkflowWorkflowsV1betaOutput(
+pulumi.Output<GetWorkflowWorkflowsV1betaResult>
+getWorkflowWorkflowsV1betaOutput(
   GetWorkflowWorkflowsV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:workflows/v1beta:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowWorkflowsV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:workflows/v1beta:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowWorkflowsV1betaResult.fromMap);
 }

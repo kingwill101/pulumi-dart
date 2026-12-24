@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_databricks_get_workspace_get_workspace_args_doc}
-class GetWorkspaceArgs {
+class const GetWorkspaceArgs({
   /// The name of the Databricks Workspace.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Name of the Resource Group where the Databricks Workspace exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A mapping of tags to assign to the Databricks Workspace.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetWorkspaceArgs].
-  /// [name] The name of the Databricks Workspace.
-  /// [resourceGroupName] The Name of the Resource Group where the Databricks Workspace exists.
-  /// [tags] A mapping of tags to assign to the Databricks Workspace.
-  const GetWorkspaceArgs({
-    required this.name,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetWorkspaceArgs {
     };
   }
 
-  factory GetWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

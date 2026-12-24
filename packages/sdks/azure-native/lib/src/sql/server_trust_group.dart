@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_info_response.dart';
 import 'server_trust_group_args.dart';
 
@@ -231,12 +232,16 @@ import 'server_trust_group_args.dart';
 class ServerTrustGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Group members information for the server trust group.
   late final pulumi.Output<List<ServerInfoResponse>> groupMembers;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Trust scope of the server trust group.
   late final pulumi.Output<List<String>> trustScopes;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -249,15 +254,27 @@ class ServerTrustGroup extends pulumi.CustomResource {
     ServerTrustGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:ServerTrustGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:ServerTrustGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    groupMembers = registerOutput<List<ServerInfoResponse>>('groupMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerInfoResponse>(guardedValue, (value) => ServerInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    groupMembers = registerOutput<List<ServerInfoResponse>>(
+      'groupMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerInfoResponse.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    trustScopes = registerOutput<List<String>>('trustScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustScopes = registerOutput<List<String>>(
+      'trustScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -271,9 +288,21 @@ class ServerTrustGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    groupMembers = registerOutput<List<ServerInfoResponse>>('groupMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerInfoResponse>(guardedValue, (value) => ServerInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    trustScopes = registerOutput<List<String>>('trustScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    groupMembers = registerOutput<List<ServerInfoResponse>>(
+      'groupMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerInfoResponse.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    trustScopes = registerOutput<List<String>>(
+      'trustScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

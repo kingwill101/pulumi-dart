@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FieldExtractorRuleField {
-  final pulumi.Input<String> expression;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [FieldExtractorRuleField].
-  /// [expression] Required.
-  /// [name] Required.
-  const FieldExtractorRuleField({
-    required this.expression,
-    required this.name,
-  });
-
+class const FieldExtractorRuleField({
+  required final pulumi.Input<String> expression,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-      'name': name,
-    };
+    return <String, dynamic>{'expression': expression, 'name': name};
   }
 
-  factory FieldExtractorRuleField.fromMap(Map<String, dynamic> map) {
-    return FieldExtractorRuleField(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

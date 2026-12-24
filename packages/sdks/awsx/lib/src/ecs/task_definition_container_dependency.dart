@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionContainerDependency {
-  final pulumi.Input<String?>? condition;
-  final pulumi.Input<String?>? containerName;
-
-  /// Creates a new [TaskDefinitionContainerDependency].
-  /// [condition] Optional.
-  /// [containerName] Optional.
-  const TaskDefinitionContainerDependency({
-    this.condition,
-    this.containerName,
-  });
-
+class const TaskDefinitionContainerDependency({
+  final pulumi.Input<String?>? condition,
+  final pulumi.Input<String?>? containerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'condition': ?condition,
@@ -21,10 +13,16 @@ class TaskDefinitionContainerDependency {
     };
   }
 
-  factory TaskDefinitionContainerDependency.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionContainerDependency(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalInput(
+        map['condition'],
+        pulumi.decodeString,
+      ),
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

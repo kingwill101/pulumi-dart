@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'waiting_room_settings_args.dart';
 import 'waiting_room_settings_state.dart';
 
@@ -131,6 +132,7 @@ class WaitingRoomSettings extends pulumi.CustomResource {
   /// Verified search engine crawlers will not be tracked or counted by the waiting room system,
   /// and will not appear in waiting room analytics.
   late final pulumi.Output<bool> searchEngineCrawlerBypass;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -143,12 +145,14 @@ class WaitingRoomSettings extends pulumi.CustomResource {
     WaitingRoomSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoomSettings:WaitingRoomSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    searchEngineCrawlerBypass = registerOutput<bool>('searchEngineCrawlerBypass');
+         'cloudflare:index/waitingRoomSettings:WaitingRoomSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    searchEngineCrawlerBypass = registerOutput<bool>(
+      'searchEngineCrawlerBypass',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -171,12 +175,14 @@ class WaitingRoomSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoomSettings:WaitingRoomSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    searchEngineCrawlerBypass = registerOutput<bool>('searchEngineCrawlerBypass');
+         'cloudflare:index/waitingRoomSettings:WaitingRoomSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    searchEngineCrawlerBypass = registerOutput<bool>(
+      'searchEngineCrawlerBypass',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -189,7 +195,9 @@ class WaitingRoomSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    searchEngineCrawlerBypass = registerOutput<bool>('searchEngineCrawlerBypass');
+    searchEngineCrawlerBypass = registerOutput<bool>(
+      'searchEngineCrawlerBypass',
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

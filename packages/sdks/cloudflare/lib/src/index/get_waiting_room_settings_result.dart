@@ -1,27 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWaitingRoomSettings.
-class GetWaitingRoomSettingsResult {
+class const GetWaitingRoomSettingsResult({
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone.
   /// Verified search engine crawlers will not be tracked or counted by the waiting room system,
   /// and will not appear in waiting room analytics.
-  final bool? searchEngineCrawlerBypass;
+  final bool? searchEngineCrawlerBypass,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetWaitingRoomSettingsResult].
-  /// [id] Identifier.
-  /// [searchEngineCrawlerBypass] Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone.
-  /// [zoneId] Identifier.
-  const GetWaitingRoomSettingsResult({
-    this.id,
-    this.searchEngineCrawlerBypass,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -30,11 +23,14 @@ class GetWaitingRoomSettingsResult {
     };
   }
 
-  factory GetWaitingRoomSettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetWaitingRoomSettingsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      searchEngineCrawlerBypass: (() { final guardedValue = map['searchEngineCrawlerBypass']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      searchEngineCrawlerBypass: pulumi.decodeOptional(
+        map['searchEngineCrawlerBypass'],
+        pulumi.decodeBool,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

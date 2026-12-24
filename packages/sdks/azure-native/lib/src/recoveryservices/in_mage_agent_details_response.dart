@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The details of the InMage agent.
-class InMageAgentDetailsResponse {
+class const InMageAgentDetailsResponse({
   /// Agent expiry date.
-  final pulumi.Input<String?>? agentExpiryDate;
+  final pulumi.Input<String?>? agentExpiryDate,
+
   /// A value indicating whether installed agent needs to be updated.
-  final pulumi.Input<String?>? agentUpdateStatus;
+  final pulumi.Input<String?>? agentUpdateStatus,
+
   /// The agent version.
-  final pulumi.Input<String?>? agentVersion;
+  final pulumi.Input<String?>? agentVersion,
+
   /// A value indicating whether reboot is required after update is applied.
-  final pulumi.Input<String?>? postUpdateRebootStatus;
-
-  /// Creates a new [InMageAgentDetailsResponse].
-  /// [agentExpiryDate] Agent expiry date.
-  /// [agentUpdateStatus] A value indicating whether installed agent needs to be updated.
-  /// [agentVersion] The agent version.
-  /// [postUpdateRebootStatus] A value indicating whether reboot is required after update is applied.
-  const InMageAgentDetailsResponse({
-    this.agentExpiryDate,
-    this.agentUpdateStatus,
-    this.agentVersion,
-    this.postUpdateRebootStatus,
-  });
-
+  final pulumi.Input<String?>? postUpdateRebootStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentExpiryDate': ?agentExpiryDate,
@@ -34,12 +25,24 @@ class InMageAgentDetailsResponse {
     };
   }
 
-  factory InMageAgentDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMageAgentDetailsResponse(
-      agentExpiryDate: (() { final guardedValue = map['agentExpiryDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentUpdateStatus: (() { final guardedValue = map['agentUpdateStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      agentVersion: (() { final guardedValue = map['agentVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      postUpdateRebootStatus: (() { final guardedValue = map['postUpdateRebootStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentExpiryDate: pulumi.decodeOptionalInput(
+        map['agentExpiryDate'],
+        pulumi.decodeString,
+      ),
+      agentUpdateStatus: pulumi.decodeOptionalInput(
+        map['agentUpdateStatus'],
+        pulumi.decodeString,
+      ),
+      agentVersion: pulumi.decodeOptionalInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
+      postUpdateRebootStatus: pulumi.decodeOptionalInput(
+        map['postUpdateRebootStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_sink_args.dart';
 import 'project_sink_bigquery_options.dart';
 import 'project_sink_exclusion.dart';
@@ -1015,11 +1016,13 @@ import 'project_sink_state.dart';
 class ProjectSink extends pulumi.CustomResource {
   /// Options that affect sinks exporting data to BigQuery. Structure documented below.
   late final pulumi.Output<ProjectSinkBigqueryOptions> bigqueryOptions;
+
   /// A user managed service account that will be used to write
   /// the log entries. The format must be `serviceAccount:some@email`. This field can only be specified if you are
   /// routing logs to a destination outside this sink's project. If not specified, a Logging service account
   /// will automatically be generated.
   late final pulumi.Output<String?> customWriterIdentity;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1027,8 +1030,10 @@ class ProjectSink extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of this sink. The maximum length of the description is 8000 characters.
   late final pulumi.Output<String?> description;
+
   /// The destination of the sink (or, in other words, where logs are written to). Can be a Cloud Storage bucket, a PubSub topic, a BigQuery dataset, a Cloud Logging bucket, or a Google Cloud project. Examples:
   ///
   /// - `storage.googleapis.com/[GCS_BUCKET]`
@@ -1039,19 +1044,25 @@ class ProjectSink extends pulumi.CustomResource {
   ///
   /// The writer associated with the sink must have access to write to the above resource.
   late final pulumi.Output<String> destination;
+
   /// If set to True, then this sink is disabled and it does not export any log entries.
   late final pulumi.Output<bool?> disabled;
+
   /// Log entries that match any of the exclusion filters will not be exported. If a log entry is matched by both `filter` and one of `exclusions.filter`, it will not be exported.  Can be repeated multiple times for multiple exclusions. Structure is documented below.
   late final pulumi.Output<List<ProjectSinkExclusion>?> exclusions;
+
   /// The filter to apply when exporting logs. Only log entries that match the filter are exported.
   /// See [Advanced Log Filters](https://cloud.google.com/logging/docs/view/advanced_filters) for information on how to
   /// write a filter.
   late final pulumi.Output<String?> filter;
+
   /// The name of the logging sink. Logging automatically creates two sinks: `_Required` and `_Default`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project to create the sink in. If omitted, the project associated with the provider is
   /// used.
   late final pulumi.Output<String> project;
+
   /// Whether to use a service agent as the `writerIdentity` for this sink. If `false`,
   /// `writerIdentity` is `serviceAccount:cloud-logs@system.gserviceaccount.com` and the sink's destination must be in the
   /// same project as the sink. If `true` (the default), `writerIdentity` is a service agent shared by sinks with the same
@@ -1059,6 +1070,7 @@ class ProjectSink extends pulumi.CustomResource {
   /// See the [`projects.sinks.create` API documentation](https://cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/create#query-parameters)
   /// for more information.
   late final pulumi.Output<bool?> uniqueWriterIdentity;
+
   /// The identity associated with this sink. This identity must be granted write access to the
   /// configured `destination`.
   late final pulumi.Output<String> writerIdentity;
@@ -1072,18 +1084,28 @@ class ProjectSink extends pulumi.CustomResource {
     ProjectSinkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/projectSink:ProjectSink',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    bigqueryOptions = registerOutput<ProjectSinkBigqueryOptions>('bigqueryOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectSinkBigqueryOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:logging/projectSink:ProjectSink',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    bigqueryOptions = registerOutput<ProjectSinkBigqueryOptions>(
+      'bigqueryOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectSinkBigqueryOptions.fromMap),
+    );
     customWriterIdentity = registerOutput<String?>('customWriterIdentity');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destination = registerOutput<String>('destination');
     disabled = registerOutput<bool?>('disabled');
-    exclusions = registerOutput<List<ProjectSinkExclusion>?>('exclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProjectSinkExclusion>(guardedValue, (value) => ProjectSinkExclusion.fromMap((value as Map).cast<String, dynamic>())); });
+    exclusions = registerOutput<List<ProjectSinkExclusion>?>(
+      'exclusions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProjectSinkExclusion.fromMap),
+      ),
+    );
     filter = registerOutput<String?>('filter');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -1110,18 +1132,28 @@ class ProjectSink extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/projectSink:ProjectSink',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bigqueryOptions = registerOutput<ProjectSinkBigqueryOptions>('bigqueryOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectSinkBigqueryOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:logging/projectSink:ProjectSink',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bigqueryOptions = registerOutput<ProjectSinkBigqueryOptions>(
+      'bigqueryOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectSinkBigqueryOptions.fromMap),
+    );
     customWriterIdentity = registerOutput<String?>('customWriterIdentity');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destination = registerOutput<String>('destination');
     disabled = registerOutput<bool?>('disabled');
-    exclusions = registerOutput<List<ProjectSinkExclusion>?>('exclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProjectSinkExclusion>(guardedValue, (value) => ProjectSinkExclusion.fromMap((value as Map).cast<String, dynamic>())); });
+    exclusions = registerOutput<List<ProjectSinkExclusion>?>(
+      'exclusions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProjectSinkExclusion.fromMap),
+      ),
+    );
     filter = registerOutput<String?>('filter');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -1138,15 +1170,25 @@ class ProjectSink extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bigqueryOptions = registerOutput<ProjectSinkBigqueryOptions>('bigqueryOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectSinkBigqueryOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bigqueryOptions = registerOutput<ProjectSinkBigqueryOptions>(
+      'bigqueryOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectSinkBigqueryOptions.fromMap),
+    );
     customWriterIdentity = registerOutput<String?>('customWriterIdentity');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     destination = registerOutput<String>('destination');
     disabled = registerOutput<bool?>('disabled');
-    exclusions = registerOutput<List<ProjectSinkExclusion>?>('exclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProjectSinkExclusion>(guardedValue, (value) => ProjectSinkExclusion.fromMap((value as Map).cast<String, dynamic>())); });
+    exclusions = registerOutput<List<ProjectSinkExclusion>?>(
+      'exclusions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProjectSinkExclusion.fromMap),
+      ),
+    );
     filter = registerOutput<String?>('filter');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     uniqueWriterIdentity = registerOutput<bool?>('uniqueWriterIdentity');
     writerIdentity = registerOutput<String>('writerIdentity');

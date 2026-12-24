@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_policy_args.dart';
 import 'get_data_policy_iam_policy_args.dart';
 import 'get_data_policy_iam_policy_result.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetDataPolicyResult> getDataPolicyOutput(
   GetDataPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigquerydatapolicy/v1:getDataPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigquerydatapolicy/v1:getDataPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataPolicyResult.fromMap);
 }
 
 /// Gets the IAM policy for the specified data policy.
@@ -51,9 +54,11 @@ pulumi.Output<GetDataPolicyIamPolicyResult> getDataPolicyIamPolicyOutput(
   GetDataPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigquerydatapolicy/v1:getDataPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigquerydatapolicy/v1:getDataPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataPolicyIamPolicyResult.fromMap);
 }

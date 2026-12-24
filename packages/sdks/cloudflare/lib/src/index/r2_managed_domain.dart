@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'r2_managed_domain_args.dart';
 import 'r2_managed_domain_state.dart';
 
@@ -129,14 +130,19 @@ import 'r2_managed_domain_state.dart';
 class R2ManagedDomain extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the R2 resource.
   late final pulumi.Output<String> accountId;
+
   /// Bucket ID.
   late final pulumi.Output<String> bucketId;
+
   /// Name of the bucket.
   late final pulumi.Output<String> bucketName;
+
   /// Domain name of the bucket's r2.dev domain.
   late final pulumi.Output<String> domain;
+
   /// Whether to enable public bucket access at the r2.dev domain.
   late final pulumi.Output<bool> enabled;
+
   /// Jurisdiction of the bucket
   late final pulumi.Output<String> jurisdiction;
 
@@ -149,11 +155,11 @@ class R2ManagedDomain extends pulumi.CustomResource {
     R2ManagedDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2ManagedDomain:R2ManagedDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/r2ManagedDomain:R2ManagedDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketId = registerOutput<String>('bucketId');
     bucketName = registerOutput<String>('bucketName');
@@ -181,11 +187,11 @@ class R2ManagedDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2ManagedDomain:R2ManagedDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/r2ManagedDomain:R2ManagedDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketId = registerOutput<String>('bucketId');
     bucketName = registerOutput<String>('bucketName');

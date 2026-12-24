@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MqttBridgeRoute Shared subscription properties
-class MqttBridgeRouteSharedSubscriptionResponse {
+class const MqttBridgeRouteSharedSubscriptionResponse({
   /// The group shared subscription minimum share number.
-  final pulumi.Input<int> groupMinimumShareNumber;
+  required final pulumi.Input<int> groupMinimumShareNumber,
+
   /// The group name for Shared subscription.
-  final pulumi.Input<String> groupName;
-
-  /// Creates a new [MqttBridgeRouteSharedSubscriptionResponse].
-  /// [groupMinimumShareNumber] The group shared subscription minimum share number.
-  /// [groupName] The group name for Shared subscription.
-  const MqttBridgeRouteSharedSubscriptionResponse({
-    required this.groupMinimumShareNumber,
-    required this.groupName,
-  });
-
+  required final pulumi.Input<String> groupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupMinimumShareNumber': groupMinimumShareNumber,
@@ -24,10 +17,13 @@ class MqttBridgeRouteSharedSubscriptionResponse {
     };
   }
 
-  factory MqttBridgeRouteSharedSubscriptionResponse.fromMap(Map<String, dynamic> map) {
-    return MqttBridgeRouteSharedSubscriptionResponse(
-      groupMinimumShareNumber: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['groupMinimumShareNumber'])),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupMinimumShareNumber: pulumi.decodeInput(
+        map['groupMinimumShareNumber'],
+        pulumi.decodeInt,
+      ),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
     );
   }
 }

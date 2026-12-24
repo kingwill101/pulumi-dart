@@ -1,23 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dns_firewalls_result_attack_mitigation.dart';
 
-class GetDnsFirewallsResult {
+class const GetDnsFirewallsResult({
   /// Attack mitigation settings
-  final pulumi.Input<GetDnsFirewallsResultAttackMitigation> attackMitigation;
+  required final pulumi.Input<GetDnsFirewallsResultAttackMitigation>
+  attackMitigation,
+
   /// Whether to refuse to answer queries for the ANY type
-  final pulumi.Input<bool> deprecateAnyRequests;
-  final pulumi.Input<List<String>> dnsFirewallIps;
+  required final pulumi.Input<bool> deprecateAnyRequests,
+  required final pulumi.Input<List<String>> dnsFirewallIps,
+
   /// Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
-  final pulumi.Input<bool> ecsFallback;
+  required final pulumi.Input<bool> ecsFallback,
+
   /// Identifier.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// By default, Cloudflare attempts to cache responses for as long as
   /// indicated by the TTL received from upstream nameservers. This setting
   /// sets an upper bound on this duration. For caching purposes, higher TTLs
   /// will be decreased to the maximum value defined by this setting.
-  final pulumi.Input<double> maximumCacheTtl;
+  required final pulumi.Input<double> maximumCacheTtl,
+
   /// By default, Cloudflare attempts to cache responses for as long as
   /// indicated by the TTL received from upstream nameservers. This setting
   /// sets a lower bound on this duration. For caching purposes, lower TTLs
@@ -31,57 +38,36 @@ class GetDnsFirewallsResult {
   /// response will be cached for at least the specified duration. Cached
   /// responses may be removed earlier for capacity or other operational
   /// reasons.
-  final pulumi.Input<double> minimumCacheTtl;
+  required final pulumi.Input<double> minimumCacheTtl,
+
   /// Last modification of DNS Firewall cluster
-  final pulumi.Input<String> modifiedOn;
+  required final pulumi.Input<String> modifiedOn,
+
   /// DNS Firewall cluster name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// This setting controls how long DNS Firewall should cache negative
   /// responses (e.g., NXDOMAIN) from the upstream servers.
   ///
   /// This setting does not affect the TTL value in the DNS response
   /// Cloudflare returns to clients. Cloudflare will always forward the TTL
   /// value received from upstream nameservers.
-  final pulumi.Input<double> negativeCacheTtl;
+  required final pulumi.Input<double> negativeCacheTtl,
+
   /// Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
-  final pulumi.Input<double> ratelimit;
+  required final pulumi.Input<double> ratelimit,
+
   /// Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
-  final pulumi.Input<double> retries;
-  final pulumi.Input<List<String>> upstreamIps;
-
-  /// Creates a new [GetDnsFirewallsResult].
-  /// [attackMitigation] Attack mitigation settings
-  /// [deprecateAnyRequests] Whether to refuse to answer queries for the ANY type
-  /// [dnsFirewallIps] Required.
-  /// [ecsFallback] Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
-  /// [id] Identifier.
-  /// [maximumCacheTtl] By default, Cloudflare attempts to cache responses for as long as
-  /// [minimumCacheTtl] By default, Cloudflare attempts to cache responses for as long as
-  /// [modifiedOn] Last modification of DNS Firewall cluster
-  /// [name] DNS Firewall cluster name
-  /// [negativeCacheTtl] This setting controls how long DNS Firewall should cache negative
-  /// [ratelimit] Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
-  /// [retries] Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
-  /// [upstreamIps] Required.
-  const GetDnsFirewallsResult({
-    required this.attackMitigation,
-    required this.deprecateAnyRequests,
-    required this.dnsFirewallIps,
-    required this.ecsFallback,
-    required this.id,
-    required this.maximumCacheTtl,
-    required this.minimumCacheTtl,
-    required this.modifiedOn,
-    required this.name,
-    required this.negativeCacheTtl,
-    required this.ratelimit,
-    required this.retries,
-    required this.upstreamIps,
-  });
-
+  required final pulumi.Input<double> retries,
+  required final pulumi.Input<List<String>> upstreamIps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'attackMitigation': pulumi.Input.mapInputValue<GetDnsFirewallsResultAttackMitigation, Map<String, dynamic>>(attackMitigation, (value) => value.toMap()),
+      'attackMitigation':
+          pulumi.Input.mapInputValue<
+            GetDnsFirewallsResultAttackMitigation,
+            Map<String, dynamic>
+          >(attackMitigation, (value) => value.toMap()),
       'deprecateAnyRequests': deprecateAnyRequests,
       'dnsFirewallIps': dnsFirewallIps,
       'ecsFallback': ecsFallback,
@@ -97,21 +83,42 @@ class GetDnsFirewallsResult {
     };
   }
 
-  factory GetDnsFirewallsResult.fromMap(Map<String, dynamic> map) {
-    return GetDnsFirewallsResult(
-      attackMitigation: pulumi.Input.fromValue(GetDnsFirewallsResultAttackMitigation.fromMap((map['attackMitigation']! as Map).cast<String, dynamic>())),
-      deprecateAnyRequests: pulumi.Input.fromValue(map['deprecateAnyRequests'] as bool),
-      dnsFirewallIps: pulumi.Input.fromValue((map['dnsFirewallIps'] as List).cast<String>()),
-      ecsFallback: pulumi.Input.fromValue(map['ecsFallback'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      maximumCacheTtl: pulumi.Input.fromValue((map['maximumCacheTtl'] as num).toDouble()),
-      minimumCacheTtl: pulumi.Input.fromValue((map['minimumCacheTtl'] as num).toDouble()),
-      modifiedOn: pulumi.Input.fromValue(map['modifiedOn'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      negativeCacheTtl: pulumi.Input.fromValue((map['negativeCacheTtl'] as num).toDouble()),
-      ratelimit: pulumi.Input.fromValue((map['ratelimit'] as num).toDouble()),
-      retries: pulumi.Input.fromValue((map['retries'] as num).toDouble()),
-      upstreamIps: pulumi.Input.fromValue((map['upstreamIps'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attackMitigation: pulumi.decodeObjectInput(
+        map['attackMitigation'],
+        GetDnsFirewallsResultAttackMitigation.fromMap,
+      ),
+      deprecateAnyRequests: pulumi.decodeInput(
+        map['deprecateAnyRequests'],
+        pulumi.decodeBool,
+      ),
+      dnsFirewallIps: pulumi.decodeInput(
+        map['dnsFirewallIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ecsFallback: pulumi.decodeInput(map['ecsFallback'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      maximumCacheTtl: pulumi.decodeInput(
+        map['maximumCacheTtl'],
+        pulumi.decodeNumber,
+      ),
+      minimumCacheTtl: pulumi.decodeInput(
+        map['minimumCacheTtl'],
+        pulumi.decodeNumber,
+      ),
+      modifiedOn: pulumi.decodeInput(map['modifiedOn'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      negativeCacheTtl: pulumi.decodeInput(
+        map['negativeCacheTtl'],
+        pulumi.decodeNumber,
+      ),
+      ratelimit: pulumi.decodeInput(map['ratelimit'], pulumi.decodeNumber),
+      retries: pulumi.decodeInput(map['retries'], pulumi.decodeNumber),
+      upstreamIps: pulumi.decodeInput(
+        map['upstreamIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

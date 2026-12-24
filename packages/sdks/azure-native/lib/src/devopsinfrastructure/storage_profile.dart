@@ -1,34 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_disk.dart';
 
 /// The storage profile of the VMSS.
-class StorageProfile {
+class const StorageProfile({
   /// A list of empty data disks to attach.
-  final pulumi.Input<List<DataDisk>?>? dataDisks;
+  final pulumi.Input<List<DataDisk>?>? dataDisks,
+
   /// The Azure SKU name of the machines in the pool.
-  final pulumi.Input<dynamic>? osDiskStorageAccountType;
-
-  /// Creates a new [StorageProfile].
-  /// [dataDisks] A list of empty data disks to attach.
-  /// [osDiskStorageAccountType] The Azure SKU name of the machines in the pool.
-  const StorageProfile({
-    this.dataDisks,
-    this.osDiskStorageAccountType,
-  });
-
+  final pulumi.Input<dynamic>? osDiskStorageAccountType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataDisks': ?pulumi.Input.mapOptionalInputValue<List<DataDisk>, List<Map<String, dynamic>>>(dataDisks, (value) => pulumi.Input.encodeList<DataDisk, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dataDisks':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DataDisk>,
+            List<Map<String, dynamic>>
+          >(
+            dataDisks,
+            (value) => pulumi.Input.encodeList<DataDisk, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'osDiskStorageAccountType': ?osDiskStorageAccountType,
     };
   }
 
-  factory StorageProfile.fromMap(Map<String, dynamic> map) {
-    return StorageProfile(
-      dataDisks: (() { final guardedValue = map['dataDisks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataDisk>(guardedValue, (value) => DataDisk.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      osDiskStorageAccountType: (() { final guardedValue = map['osDiskStorageAccountType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataDisks: pulumi.decodeOptionalInput(
+        map['dataDisks'],
+        (value) => pulumi.decodeObjectList(value, DataDisk.fromMap),
+      ),
+      osDiskStorageAccountType: pulumi.decodeOptionalInput(
+        map['osDiskStorageAccountType'],
+        (value) => value,
+      ),
     );
   }
 }

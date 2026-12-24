@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A single property entry in the Properties message.
-class GoogleCloudApigeeV1PropertyResponse {
+class const GoogleCloudApigeeV1PropertyResponse({
   /// The property key
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The property value
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GoogleCloudApigeeV1PropertyResponse].
-  /// [name] The property key
-  /// [value] The property value
-  const GoogleCloudApigeeV1PropertyResponse({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory GoogleCloudApigeeV1PropertyResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1PropertyResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

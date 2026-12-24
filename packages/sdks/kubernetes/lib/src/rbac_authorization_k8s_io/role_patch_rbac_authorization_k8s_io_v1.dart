@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'policy_rule_patch.dart';
 import 'role_patch_args.dart';
@@ -13,10 +14,13 @@ import 'role_patch_args.dart';
 class RolePatchRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// metadata is the standard object's metadata.
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// rules holds all the PolicyRules for this Role
   late final pulumi.Output<List<PolicyRulePatch>?> rules;
 
@@ -29,15 +33,25 @@ class RolePatchRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
     RolePatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:rbac.authorization.k8s.io/v1:RolePatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:rbac.authorization.k8s.io/v1:RolePatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<PolicyRulePatch>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyRulePatch>(guardedValue, (value) => PolicyRulePatch.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    rules = registerOutput<List<PolicyRulePatch>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyRulePatch.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RolePatchRbacAuthorizationK8sIoV1] resource.
@@ -51,7 +65,17 @@ class RolePatchRbacAuthorizationK8sIoV1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<PolicyRulePatch>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyRulePatch>(guardedValue, (value) => PolicyRulePatch.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    rules = registerOutput<List<PolicyRulePatch>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PolicyRulePatch.fromMap),
+      ),
+    );
   }
 }

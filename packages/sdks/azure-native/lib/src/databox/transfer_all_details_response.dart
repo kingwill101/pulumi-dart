@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TransferAllDetailsResponse {
   /// Type of the account of data
   final pulumi.Input<String> dataAccountType;
+
   /// To indicate if all Azure blobs have to be transferred
   final pulumi.Input<bool?>? transferAllBlobs;
+
   /// To indicate if all Azure Files have to be transferred
   final pulumi.Input<bool?>? transferAllFiles;
 
@@ -15,11 +17,12 @@ class TransferAllDetailsResponse {
   /// [dataAccountType] Type of the account of data
   /// [transferAllBlobs] To indicate if all Azure blobs have to be transferred
   /// [transferAllFiles] To indicate if all Azure Files have to be transferred
-  TransferAllDetailsResponse({
+  new({
     pulumi.Input<String>? dataAccountType,
     this.transferAllBlobs,
     this.transferAllFiles,
-  }) : dataAccountType = dataAccountType ?? pulumi.Input.fromValue('StorageAccount');
+  }) : dataAccountType =
+           dataAccountType ?? pulumi.Input.fromValue('StorageAccount');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +32,20 @@ class TransferAllDetailsResponse {
     };
   }
 
-  factory TransferAllDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return TransferAllDetailsResponse(
-      dataAccountType: pulumi.Input.fromValue(map['dataAccountType'] as String),
-      transferAllBlobs: (() { final guardedValue = map['transferAllBlobs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      transferAllFiles: (() { final guardedValue = map['transferAllFiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataAccountType: pulumi.decodeInput(
+        map['dataAccountType'],
+        pulumi.decodeString,
+      ),
+      transferAllBlobs: pulumi.decodeOptionalInput(
+        map['transferAllBlobs'],
+        pulumi.decodeBool,
+      ),
+      transferAllFiles: pulumi.decodeOptionalInput(
+        map['transferAllFiles'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

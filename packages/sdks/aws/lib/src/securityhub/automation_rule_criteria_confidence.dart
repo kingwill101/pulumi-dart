@@ -2,30 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomationRuleCriteriaConfidence {
+class const AutomationRuleCriteriaConfidence({
   /// The equal-to condition to be applied to a single field when querying for findings, provided as a String.
-  final pulumi.Input<double?>? eq;
-  final pulumi.Input<double?>? gt;
+  final pulumi.Input<double?>? eq,
+  final pulumi.Input<double?>? gt,
+
   /// The greater-than-equal condition to be applied to a single field when querying for findings, provided as a String.
-  final pulumi.Input<double?>? gte;
-  final pulumi.Input<double?>? lt;
+  final pulumi.Input<double?>? gte,
+  final pulumi.Input<double?>? lt,
+
   /// The less-than-equal condition to be applied to a single field when querying for findings, provided as a String.
-  final pulumi.Input<double?>? lte;
-
-  /// Creates a new [AutomationRuleCriteriaConfidence].
-  /// [eq] The equal-to condition to be applied to a single field when querying for findings, provided as a String.
-  /// [gt] Optional.
-  /// [gte] The greater-than-equal condition to be applied to a single field when querying for findings, provided as a String.
-  /// [lt] Optional.
-  /// [lte] The less-than-equal condition to be applied to a single field when querying for findings, provided as a String.
-  const AutomationRuleCriteriaConfidence({
-    this.eq,
-    this.gt,
-    this.gte,
-    this.lt,
-    this.lte,
-  });
-
+  final pulumi.Input<double?>? lte,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eq': ?eq,
@@ -36,13 +24,13 @@ class AutomationRuleCriteriaConfidence {
     };
   }
 
-  factory AutomationRuleCriteriaConfidence.fromMap(Map<String, dynamic> map) {
-    return AutomationRuleCriteriaConfidence(
-      eq: (() { final guardedValue = map['eq']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      gt: (() { final guardedValue = map['gt']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      gte: (() { final guardedValue = map['gte']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      lt: (() { final guardedValue = map['lt']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      lte: (() { final guardedValue = map['lte']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eq: pulumi.decodeOptionalInput(map['eq'], pulumi.decodeNumber),
+      gt: pulumi.decodeOptionalInput(map['gt'], pulumi.decodeNumber),
+      gte: pulumi.decodeOptionalInput(map['gte'], pulumi.decodeNumber),
+      lt: pulumi.decodeOptionalInput(map['lt'], pulumi.decodeNumber),
+      lte: pulumi.decodeOptionalInput(map['lte'], pulumi.decodeNumber),
     );
   }
 }

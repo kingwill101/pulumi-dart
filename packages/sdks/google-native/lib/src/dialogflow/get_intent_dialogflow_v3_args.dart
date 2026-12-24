@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntent.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v3_get_intent_dialogflow_v3_args_doc}
-class GetIntentDialogflowV3Args {
-  final pulumi.Input<String> agentId;
-  final pulumi.Input<String> intentId;
-  final pulumi.Input<String?>? languageCode;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetIntentDialogflowV3Args].
-  /// [agentId] Required.
-  /// [intentId] Required.
-  /// [languageCode] Optional.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetIntentDialogflowV3Args({
-    required this.agentId,
-    required this.intentId,
-    this.languageCode,
-    required this.location,
-    this.project,
-  });
-
+class const GetIntentDialogflowV3Args({
+  required final pulumi.Input<String> agentId,
+  required final pulumi.Input<String> intentId,
+  final pulumi.Input<String?>? languageCode,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -37,13 +23,16 @@ class GetIntentDialogflowV3Args {
     };
   }
 
-  factory GetIntentDialogflowV3Args.fromMap(Map<String, dynamic> map) {
-    return GetIntentDialogflowV3Args(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      intentId: pulumi.Input.fromValue(map['intentId'] as String),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      intentId: pulumi.decodeInput(map['intentId'], pulumi.decodeString),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

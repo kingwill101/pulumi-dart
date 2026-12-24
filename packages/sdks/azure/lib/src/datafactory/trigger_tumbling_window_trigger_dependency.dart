@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TriggerTumblingWindowTriggerDependency {
+class const TriggerTumblingWindowTriggerDependency({
   /// The offset of the dependency trigger. Must be in Timespan format (±hh:mm:ss) and must be a negative offset for a self dependency.
-  final pulumi.Input<String?>? offset;
+  final pulumi.Input<String?>? offset,
+
   /// The size of the dependency tumbling window. Must be in Timespan format (hh:mm:ss).
-  final pulumi.Input<String?>? size;
+  final pulumi.Input<String?>? size,
+
   /// The dependency trigger name. If not specified, it will use self dependency.
-  final pulumi.Input<String?>? triggerName;
-
-  /// Creates a new [TriggerTumblingWindowTriggerDependency].
-  /// [offset] The offset of the dependency trigger. Must be in Timespan format (±hh:mm:ss) and must be a negative offset for a self dependency.
-  /// [size] The size of the dependency tumbling window. Must be in Timespan format (hh:mm:ss).
-  /// [triggerName] The dependency trigger name. If not specified, it will use self dependency.
-  const TriggerTumblingWindowTriggerDependency({
-    this.offset,
-    this.size,
-    this.triggerName,
-  });
-
+  final pulumi.Input<String?>? triggerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offset': ?offset,
@@ -28,11 +20,14 @@ class TriggerTumblingWindowTriggerDependency {
     };
   }
 
-  factory TriggerTumblingWindowTriggerDependency.fromMap(Map<String, dynamic> map) {
-    return TriggerTumblingWindowTriggerDependency(
-      offset: (() { final guardedValue = map['offset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggerName: (() { final guardedValue = map['triggerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offset: pulumi.decodeOptionalInput(map['offset'], pulumi.decodeString),
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeString),
+      triggerName: pulumi.decodeOptionalInput(
+        map['triggerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

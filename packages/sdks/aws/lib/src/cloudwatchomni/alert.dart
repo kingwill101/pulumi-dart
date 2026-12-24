@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alert_args.dart';
 import 'alert_notification_rule.dart';
 import 'alert_rule.dart';
@@ -856,28 +857,39 @@ import 'alert_state.dart';
 class Alert extends pulumi.CustomResource {
   /// Unique identifier of the alert.
   late final pulumi.Output<String> alertId;
+
   /// ARN of the alert.
   late final pulumi.Output<String> arn;
+
   /// Description of the alert. Removing the description replaces the alert, because the service does not support clearing it.
   late final pulumi.Output<String?> description;
+
   /// Name of the alert. Must be 1-256 characters. Names don't have to be unique within a space.
   late final pulumi.Output<String> name;
+
   /// One or more rules that determine when and where notifications are sent. See below.
   late final pulumi.Output<List<AlertNotificationRule>?> notificationRules;
+
   /// Whether notifications are enabled for the alert. Defaults to `true`.
   late final pulumi.Output<bool> notificationsEnabled;
+
   /// ID of the access profile the alert uses to evaluate its query and send notifications. The access profile must have an access grant that lets alerts assume it: principal type `ALERT` with the custom action `cloudwatch:AssumeAccessProfile` (see `aws.cloudwatchomni.AccessGrant`).
   late final pulumi.Output<String> profileId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Rule that defines how the alert is evaluated. See below.
   late final pulumi.Output<AlertRule> rule;
+
   /// ID of the space that contains the alert.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> spaceId;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -885,28 +897,47 @@ class Alert extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Alert]. {@macro pulumi_cloudwatchomni_alert_alert_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Alert(
-    String name, {
-    AlertArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:cloudwatchomni/alert:Alert',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Alert(String name, {AlertArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:cloudwatchomni/alert:Alert',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     alertId = registerOutput<String>('alertId');
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    notificationRules = registerOutput<List<AlertNotificationRule>?>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertNotificationRule>(guardedValue, (value) => AlertNotificationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    notificationRules = registerOutput<List<AlertNotificationRule>?>(
+      'notificationRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AlertNotificationRule.fromMap),
+      ),
+    );
     notificationsEnabled = registerOutput<bool>('notificationsEnabled');
     profileId = registerOutput<String>('profileId');
     region = registerOutput<String>('region');
-    rule = registerOutput<AlertRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlertRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AlertRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AlertRule.fromMap),
+    );
     spaceId = registerOutput<String>('spaceId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Alert] resource's state with the given [name] and [id].
@@ -928,23 +959,45 @@ class Alert extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/alert:Alert',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatchomni/alert:Alert',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alertId = registerOutput<String>('alertId');
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    notificationRules = registerOutput<List<AlertNotificationRule>?>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertNotificationRule>(guardedValue, (value) => AlertNotificationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    notificationRules = registerOutput<List<AlertNotificationRule>?>(
+      'notificationRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AlertNotificationRule.fromMap),
+      ),
+    );
     notificationsEnabled = registerOutput<bool>('notificationsEnabled');
     profileId = registerOutput<String>('profileId');
     region = registerOutput<String>('region');
-    rule = registerOutput<AlertRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlertRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AlertRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AlertRule.fromMap),
+    );
     spaceId = registerOutput<String>('spaceId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Alert] resource.
@@ -959,14 +1012,36 @@ class Alert extends pulumi.CustomResource {
     alertId = registerOutput<String>('alertId');
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    notificationRules = registerOutput<List<AlertNotificationRule>?>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertNotificationRule>(guardedValue, (value) => AlertNotificationRule.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    notificationRules = registerOutput<List<AlertNotificationRule>?>(
+      'notificationRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AlertNotificationRule.fromMap),
+      ),
+    );
     notificationsEnabled = registerOutput<bool>('notificationsEnabled');
     profileId = registerOutput<String>('profileId');
     region = registerOutput<String>('region');
-    rule = registerOutput<AlertRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlertRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AlertRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AlertRule.fromMap),
+    );
     spaceId = registerOutput<String>('spaceId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

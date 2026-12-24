@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceNetworkAclPrivateEndpoint {
+class const ServiceNetworkAclPrivateEndpoint({
   /// The allowed request types for the Private Endpoint Connection. Possible values are `ClientConnection`, `ServerConnection`, `RESTAPI` and `Trace`.
   ///
   /// &gt; **Note:** When `defaultAction` is `Allow`, `allowedRequestTypes`cannot be set.
-  final pulumi.Input<List<String>?>? allowedRequestTypes;
+  final pulumi.Input<List<String>?>? allowedRequestTypes,
+
   /// The denied request types for the Private Endpoint Connection. Possible values are `ClientConnection`, `ServerConnection`, `RESTAPI` and `Trace`.
   ///
   /// &gt; **Note:** When `defaultAction` is `Deny`, `deniedRequestTypes`cannot be set.
   ///
   /// &gt; **Note:** `allowedRequestTypes` - (Optional) and `deniedRequestTypes` cannot be set together.
-  final pulumi.Input<List<String>?>? deniedRequestTypes;
+  final pulumi.Input<List<String>?>? deniedRequestTypes,
+
   /// The ID of the Private Endpoint which is based on the SignalR service.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [ServiceNetworkAclPrivateEndpoint].
-  /// [allowedRequestTypes] The allowed request types for the Private Endpoint Connection. Possible values are `ClientConnection`, `ServerConnection`, `RESTAPI` and `Trace`.
-  /// [deniedRequestTypes] The denied request types for the Private Endpoint Connection. Possible values are `ClientConnection`, `ServerConnection`, `RESTAPI` and `Trace`.
-  /// [id] The ID of the Private Endpoint which is based on the SignalR service.
-  const ServiceNetworkAclPrivateEndpoint({
-    this.allowedRequestTypes,
-    this.deniedRequestTypes,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedRequestTypes': ?allowedRequestTypes,
@@ -34,11 +26,17 @@ class ServiceNetworkAclPrivateEndpoint {
     };
   }
 
-  factory ServiceNetworkAclPrivateEndpoint.fromMap(Map<String, dynamic> map) {
-    return ServiceNetworkAclPrivateEndpoint(
-      allowedRequestTypes: (() { final guardedValue = map['allowedRequestTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      deniedRequestTypes: (() { final guardedValue = map['deniedRequestTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedRequestTypes: pulumi.decodeOptionalInput(
+        map['allowedRequestTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      deniedRequestTypes: pulumi.decodeOptionalInput(
+        map['deniedRequestTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

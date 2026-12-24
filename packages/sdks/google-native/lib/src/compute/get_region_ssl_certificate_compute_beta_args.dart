@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionSslCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_region_ssl_certificate_compute_beta_args_doc}
-class GetRegionSslCertificateComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> sslCertificate;
-
-  /// Creates a new [GetRegionSslCertificateComputeBetaArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [sslCertificate] Required.
-  const GetRegionSslCertificateComputeBetaArgs({
-    this.project,
-    required this.region,
-    required this.sslCertificate,
-  });
-
+class const GetRegionSslCertificateComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> sslCertificate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetRegionSslCertificateComputeBetaArgs {
     };
   }
 
-  factory GetRegionSslCertificateComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionSslCertificateComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      sslCertificate: pulumi.Input.fromValue(map['sslCertificate'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      sslCertificate: pulumi.decodeInput(
+        map['sslCertificate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

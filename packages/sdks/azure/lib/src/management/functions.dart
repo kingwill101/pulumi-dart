@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_group_args.dart';
 import 'get_group_result.dart';
 import 'get_group_template_deployment_args.dart';
@@ -148,11 +149,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:management/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:management/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Management Group Template Deployment.
@@ -326,13 +329,16 @@ Future<GetGroupTemplateDeploymentResult> getGroupTemplateDeployment(
   return GetGroupTemplateDeploymentResult.fromMap(result);
 }
 
-pulumi.Output<GetGroupTemplateDeploymentResult> getGroupTemplateDeploymentOutput(
+pulumi.Output<GetGroupTemplateDeploymentResult>
+getGroupTemplateDeploymentOutput(
   GetGroupTemplateDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:management/getGroupTemplateDeployment:getGroupTemplateDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupTemplateDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:management/getGroupTemplateDeployment:getGroupTemplateDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupTemplateDeploymentResult.fromMap);
 }

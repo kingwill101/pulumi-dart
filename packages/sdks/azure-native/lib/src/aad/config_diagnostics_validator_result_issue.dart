@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specific issue for a particular config diagnostics validator
-class ConfigDiagnosticsValidatorResultIssue {
+class const ConfigDiagnosticsValidatorResultIssue({
   /// List of domain resource property name or values used to compose a rich description.
-  final pulumi.Input<List<String>?>? descriptionParams;
+  final pulumi.Input<List<String>?>? descriptionParams,
+
   /// Validation issue identifier.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ConfigDiagnosticsValidatorResultIssue].
-  /// [descriptionParams] List of domain resource property name or values used to compose a rich description.
-  /// [id] Validation issue identifier.
-  const ConfigDiagnosticsValidatorResultIssue({
-    this.descriptionParams,
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'descriptionParams': ?descriptionParams,
@@ -24,10 +17,13 @@ class ConfigDiagnosticsValidatorResultIssue {
     };
   }
 
-  factory ConfigDiagnosticsValidatorResultIssue.fromMap(Map<String, dynamic> map) {
-    return ConfigDiagnosticsValidatorResultIssue(
-      descriptionParams: (() { final guardedValue = map['descriptionParams']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      descriptionParams: pulumi.decodeOptionalInput(
+        map['descriptionParams'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
     );
   }
 }

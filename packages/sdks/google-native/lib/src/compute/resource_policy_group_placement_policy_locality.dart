@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies network locality
-enum ResourcePolicyGroupPlacementPolicyLocality implements pulumi.PulumiEnum<String> {
+enum ResourcePolicyGroupPlacementPolicyLocality(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   bestEffort("BEST_EFFORT"),
   strict("STRICT"),
   unspecifiedLocality("UNSPECIFIED_LOCALITY");
 
-  const ResourcePolicyGroupPlacementPolicyLocality(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourcePolicyGroupPlacementPolicyLocality fromValue(String value) {
-    for (final item in ResourcePolicyGroupPlacementPolicyLocality.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourcePolicyGroupPlacementPolicyLocality value: $value');
-  }
+  static ResourcePolicyGroupPlacementPolicyLocality fromValue(String value) =>
+      switch (value) {
+        "BEST_EFFORT" => .bestEffort,
+        "STRICT" => .strict,
+        "UNSPECIFIED_LOCALITY" => .unspecifiedLocality,
+        _ => throw ArgumentError(
+          'Unknown ResourcePolicyGroupPlacementPolicyLocality value: $value',
+        ),
+      };
 }

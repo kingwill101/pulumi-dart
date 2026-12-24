@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCapacityDetails.
 /// {@endtemplate}
 /// {@macro pulumi_powerbidedicated_get_capacity_details_args_doc}
-class GetCapacityDetailsArgs {
+class const GetCapacityDetailsArgs({
   /// The name of the dedicated capacity. It must be a minimum of 3 characters, and a maximum of 63.
-  final pulumi.Input<String> dedicatedCapacityName;
+  required final pulumi.Input<String> dedicatedCapacityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCapacityDetailsArgs].
-  /// [dedicatedCapacityName] The name of the dedicated capacity. It must be a minimum of 3 characters, and a maximum of 63.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCapacityDetailsArgs({
-    required this.dedicatedCapacityName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dedicatedCapacityName': dedicatedCapacityName,
@@ -27,10 +20,16 @@ class GetCapacityDetailsArgs {
     };
   }
 
-  factory GetCapacityDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return GetCapacityDetailsArgs(
-      dedicatedCapacityName: pulumi.Input.fromValue(map['dedicatedCapacityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dedicatedCapacityName: pulumi.decodeInput(
+        map['dedicatedCapacityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'device_ref_response.dart';
 import 'extended_location_response.dart';
 import 'management_group_response.dart';
@@ -1521,80 +1522,118 @@ import 'system_data_response.dart';
 class NamespaceAsset extends pulumi.CustomResource {
   /// URIs or type definition IDs.
   late final pulumi.Output<List<String>?> assetTypeRefs;
+
   /// A set of key-value pairs that contain custom attributes set by the customer.
   late final pulumi.Output<dynamic> attributes;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Array of datasets that are part of the asset. Each dataset describes the data points that make up the set.
   late final pulumi.Output<List<NamespaceDatasetResponse>?> datasets;
+
   /// Stringified JSON that contains connector-specific default configuration for all datasets. Each dataset can have its own configuration that overrides the default settings here.
   late final pulumi.Output<String?> defaultDatasetsConfiguration;
+
   /// Default destinations for a dataset.
   late final pulumi.Output<List<dynamic>?> defaultDatasetsDestinations;
+
   /// Stringified JSON that contains connector-specific default configuration for all events. Each event can have its own configuration that overrides the default settings here.
   late final pulumi.Output<String?> defaultEventsConfiguration;
+
   /// Default destinations for an event.
   late final pulumi.Output<List<dynamic>?> defaultEventsDestinations;
+
   /// Stringified JSON that contains connector-specific default configuration for all management groups. Each management group can have its own configuration that overrides the default settings here.
   late final pulumi.Output<String?> defaultManagementGroupsConfiguration;
+
   /// Stringified JSON that contains connector-specific default configuration for all streams. Each stream can have its own configuration that overrides the default settings here.
   late final pulumi.Output<String?> defaultStreamsConfiguration;
+
   /// Default destinations for a stream.
   late final pulumi.Output<List<dynamic>?> defaultStreamsDestinations;
+
   /// Human-readable description of the asset.
   late final pulumi.Output<String?> description;
+
   /// Reference to the device that provides data for this asset. Must provide device name & endpoint on the device to use.
   late final pulumi.Output<DeviceRefResponse> deviceRef;
+
   /// Reference to a list of discovered assets. Populated only if the asset has been created from discovery flow. Discovered asset names must be provided.
   late final pulumi.Output<List<String>?> discoveredAssetRefs;
+
   /// Human-readable display name.
   late final pulumi.Output<String?> displayName;
+
   /// Asset documentation reference.
   late final pulumi.Output<String?> documentationUri;
+
   /// Enabled/disabled status of the asset.
   late final pulumi.Output<bool?> enabled;
+
   /// Array of events that are part of the asset. Each event can have per-event configuration.
   late final pulumi.Output<List<NamespaceEventResponse>?> events;
+
   /// The extended location.
   late final pulumi.Output<ExtendedLocationResponse> extendedLocation;
+
   /// Asset ID provided by the customer.
   late final pulumi.Output<String?> externalAssetId;
+
   /// Asset hardware revision number.
   late final pulumi.Output<String?> hardwareRevision;
+
   /// A timestamp (in UTC) that is updated each time the resource is modified.
   late final pulumi.Output<String> lastTransitionTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Array of management groups that are part of the asset. Each management group can have a per-group configuration.
   late final pulumi.Output<List<ManagementGroupResponse>?> managementGroups;
+
   /// Asset manufacturer.
   late final pulumi.Output<String?> manufacturer;
+
   /// Asset manufacturer URI.
   late final pulumi.Output<String?> manufacturerUri;
+
   /// Asset model.
   late final pulumi.Output<String?> model;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Asset product code.
   late final pulumi.Output<String?> productCode;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Asset serial number.
   late final pulumi.Output<String?> serialNumber;
+
   /// Asset software revision number.
   late final pulumi.Output<String?> softwareRevision;
+
   /// Read only object to reflect changes that have occurred on the Edge. Similar to Kubernetes status property for custom resources.
   late final pulumi.Output<NamespaceAssetStatusResponse> status;
+
   /// Array of streams that are part of the asset. Each stream can have a per-stream configuration.
   late final pulumi.Output<List<NamespaceStreamResponse>?> streams;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Globally unique, immutable, non-reusable ID.
   late final pulumi.Output<String> uuid;
+
   /// An integer that is incremented each time the resource is modified.
   late final pulumi.Output<double> version;
 
@@ -1607,35 +1646,102 @@ class NamespaceAsset extends pulumi.CustomResource {
     NamespaceAssetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:deviceregistry:NamespaceAsset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assetTypeRefs = registerOutput<List<String>?>('assetTypeRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:deviceregistry:NamespaceAsset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assetTypeRefs = registerOutput<List<String>?>(
+      'assetTypeRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     attributes = registerOutput<dynamic>('attributes');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    datasets = registerOutput<List<NamespaceDatasetResponse>?>('datasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceDatasetResponse>(guardedValue, (value) => NamespaceDatasetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    defaultDatasetsConfiguration = registerOutput<String?>('defaultDatasetsConfiguration');
-    defaultDatasetsDestinations = registerOutput<List<dynamic>?>('defaultDatasetsDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    defaultEventsConfiguration = registerOutput<String?>('defaultEventsConfiguration');
-    defaultEventsDestinations = registerOutput<List<dynamic>?>('defaultEventsDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    defaultManagementGroupsConfiguration = registerOutput<String?>('defaultManagementGroupsConfiguration');
-    defaultStreamsConfiguration = registerOutput<String?>('defaultStreamsConfiguration');
-    defaultStreamsDestinations = registerOutput<List<dynamic>?>('defaultStreamsDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    datasets = registerOutput<List<NamespaceDatasetResponse>?>(
+      'datasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceDatasetResponse.fromMap),
+      ),
+    );
+    defaultDatasetsConfiguration = registerOutput<String?>(
+      'defaultDatasetsConfiguration',
+    );
+    defaultDatasetsDestinations = registerOutput<List<dynamic>?>(
+      'defaultDatasetsDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    defaultEventsConfiguration = registerOutput<String?>(
+      'defaultEventsConfiguration',
+    );
+    defaultEventsDestinations = registerOutput<List<dynamic>?>(
+      'defaultEventsDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    defaultManagementGroupsConfiguration = registerOutput<String?>(
+      'defaultManagementGroupsConfiguration',
+    );
+    defaultStreamsConfiguration = registerOutput<String?>(
+      'defaultStreamsConfiguration',
+    );
+    defaultStreamsDestinations = registerOutput<List<dynamic>?>(
+      'defaultStreamsDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     description = registerOutput<String?>('description');
-    deviceRef = registerOutput<DeviceRefResponse>('deviceRef', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceRefResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    discoveredAssetRefs = registerOutput<List<String>?>('discoveredAssetRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deviceRef = registerOutput<DeviceRefResponse>(
+      'deviceRef',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceRefResponse.fromMap),
+    );
+    discoveredAssetRefs = registerOutput<List<String>?>(
+      'discoveredAssetRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
     documentationUri = registerOutput<String?>('documentationUri');
     enabled = registerOutput<bool?>('enabled');
-    events = registerOutput<List<NamespaceEventResponse>?>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceEventResponse>(guardedValue, (value) => NamespaceEventResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    events = registerOutput<List<NamespaceEventResponse>?>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceEventResponse.fromMap),
+      ),
+    );
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     externalAssetId = registerOutput<String?>('externalAssetId');
     hardwareRevision = registerOutput<String?>('hardwareRevision');
     lastTransitionTime = registerOutput<String>('lastTransitionTime');
     location = registerOutput<String>('location');
-    managementGroups = registerOutput<List<ManagementGroupResponse>?>('managementGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementGroupResponse>(guardedValue, (value) => ManagementGroupResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managementGroups = registerOutput<List<ManagementGroupResponse>?>(
+      'managementGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementGroupResponse.fromMap),
+      ),
+    );
     manufacturer = registerOutput<String?>('manufacturer');
     manufacturerUri = registerOutput<String?>('manufacturerUri');
     model = registerOutput<String?>('model');
@@ -1644,10 +1750,33 @@ class NamespaceAsset extends pulumi.CustomResource {
     provisioningState = registerOutput<String>('provisioningState');
     serialNumber = registerOutput<String?>('serialNumber');
     softwareRevision = registerOutput<String?>('softwareRevision');
-    status = registerOutput<NamespaceAssetStatusResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceAssetStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    streams = registerOutput<List<NamespaceStreamResponse>?>('streams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceStreamResponse>(guardedValue, (value) => NamespaceStreamResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    status = registerOutput<NamespaceAssetStatusResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NamespaceAssetStatusResponse.fromMap,
+      ),
+    );
+    streams = registerOutput<List<NamespaceStreamResponse>?>(
+      'streams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceStreamResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uuid = registerOutput<String>('uuid');
     version = registerOutput<double>('version');
@@ -1662,42 +1791,132 @@ class NamespaceAsset extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assetTypeRefs = registerOutput<List<String>?>('assetTypeRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    assetTypeRefs = registerOutput<List<String>?>(
+      'assetTypeRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     attributes = registerOutput<dynamic>('attributes');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    datasets = registerOutput<List<NamespaceDatasetResponse>?>('datasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceDatasetResponse>(guardedValue, (value) => NamespaceDatasetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    defaultDatasetsConfiguration = registerOutput<String?>('defaultDatasetsConfiguration');
-    defaultDatasetsDestinations = registerOutput<List<dynamic>?>('defaultDatasetsDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    defaultEventsConfiguration = registerOutput<String?>('defaultEventsConfiguration');
-    defaultEventsDestinations = registerOutput<List<dynamic>?>('defaultEventsDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
-    defaultManagementGroupsConfiguration = registerOutput<String?>('defaultManagementGroupsConfiguration');
-    defaultStreamsConfiguration = registerOutput<String?>('defaultStreamsConfiguration');
-    defaultStreamsDestinations = registerOutput<List<dynamic>?>('defaultStreamsDestinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    datasets = registerOutput<List<NamespaceDatasetResponse>?>(
+      'datasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceDatasetResponse.fromMap),
+      ),
+    );
+    defaultDatasetsConfiguration = registerOutput<String?>(
+      'defaultDatasetsConfiguration',
+    );
+    defaultDatasetsDestinations = registerOutput<List<dynamic>?>(
+      'defaultDatasetsDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    defaultEventsConfiguration = registerOutput<String?>(
+      'defaultEventsConfiguration',
+    );
+    defaultEventsDestinations = registerOutput<List<dynamic>?>(
+      'defaultEventsDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
+    defaultManagementGroupsConfiguration = registerOutput<String?>(
+      'defaultManagementGroupsConfiguration',
+    );
+    defaultStreamsConfiguration = registerOutput<String?>(
+      'defaultStreamsConfiguration',
+    );
+    defaultStreamsDestinations = registerOutput<List<dynamic>?>(
+      'defaultStreamsDestinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     description = registerOutput<String?>('description');
-    deviceRef = registerOutput<DeviceRefResponse>('deviceRef', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceRefResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    discoveredAssetRefs = registerOutput<List<String>?>('discoveredAssetRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deviceRef = registerOutput<DeviceRefResponse>(
+      'deviceRef',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceRefResponse.fromMap),
+    );
+    discoveredAssetRefs = registerOutput<List<String>?>(
+      'discoveredAssetRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String?>('displayName');
     documentationUri = registerOutput<String?>('documentationUri');
     enabled = registerOutput<bool?>('enabled');
-    events = registerOutput<List<NamespaceEventResponse>?>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceEventResponse>(guardedValue, (value) => NamespaceEventResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    events = registerOutput<List<NamespaceEventResponse>?>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceEventResponse.fromMap),
+      ),
+    );
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     externalAssetId = registerOutput<String?>('externalAssetId');
     hardwareRevision = registerOutput<String?>('hardwareRevision');
     lastTransitionTime = registerOutput<String>('lastTransitionTime');
     location = registerOutput<String>('location');
-    managementGroups = registerOutput<List<ManagementGroupResponse>?>('managementGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementGroupResponse>(guardedValue, (value) => ManagementGroupResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managementGroups = registerOutput<List<ManagementGroupResponse>?>(
+      'managementGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementGroupResponse.fromMap),
+      ),
+    );
     manufacturer = registerOutput<String?>('manufacturer');
     manufacturerUri = registerOutput<String?>('manufacturerUri');
     model = registerOutput<String?>('model');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     productCode = registerOutput<String?>('productCode');
     provisioningState = registerOutput<String>('provisioningState');
     serialNumber = registerOutput<String?>('serialNumber');
     softwareRevision = registerOutput<String?>('softwareRevision');
-    status = registerOutput<NamespaceAssetStatusResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceAssetStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    streams = registerOutput<List<NamespaceStreamResponse>?>('streams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceStreamResponse>(guardedValue, (value) => NamespaceStreamResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    status = registerOutput<NamespaceAssetStatusResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NamespaceAssetStatusResponse.fromMap,
+      ),
+    );
+    streams = registerOutput<List<NamespaceStreamResponse>?>(
+      'streams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceStreamResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uuid = registerOutput<String>('uuid');
     version = registerOutput<double>('version');

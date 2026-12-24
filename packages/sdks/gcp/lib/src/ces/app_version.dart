@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_version_args.dart';
 import 'app_version_snapshot.dart';
 import 'app_version_state.dart';
@@ -232,15 +233,19 @@ import 'app_version_state.dart';
 class AppVersion extends pulumi.CustomResource {
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> app;
+
   /// The ID to use for the app version, which will become the final component
   /// of the app version's resource name. If not provided, a unique ID will be
   /// automatically assigned for the app version.
   late final pulumi.Output<String> appVersionId;
+
   /// (Output)
   /// Timestamp when the toolset was created.
   late final pulumi.Output<String> createTime;
+
   /// Email of the user who created the app version.
   late final pulumi.Output<String> creator;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -248,25 +253,32 @@ class AppVersion extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the app version.
   late final pulumi.Output<String?> description;
+
   /// The display name of the app version.
   late final pulumi.Output<String?> displayName;
+
   /// (Output)
   /// ETag used to ensure the object hasn't changed during a read-modify-write
   /// operation. If the etag is empty, the update will overwrite any concurrent
   /// changes.
   late final pulumi.Output<String> etag;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// (Output)
   /// Identifier. The unique identifier of the toolset.
   /// Format:
   /// `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A snapshot of the app.
   /// Structure is documented below.
   late final pulumi.Output<List<AppVersionSnapshot>> snapshots;
@@ -280,11 +292,11 @@ class AppVersion extends pulumi.CustomResource {
     AppVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/appVersion:AppVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:ces/appVersion:AppVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     app = registerOutput<String>('app');
     appVersionId = registerOutput<String>('appVersionId');
     createTime = registerOutput<String>('createTime');
@@ -296,7 +308,13 @@ class AppVersion extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    snapshots = registerOutput<List<AppVersionSnapshot>>('snapshots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppVersionSnapshot>(guardedValue, (value) => AppVersionSnapshot.fromMap((value as Map).cast<String, dynamic>())); });
+    snapshots = registerOutput<List<AppVersionSnapshot>>(
+      'snapshots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AppVersionSnapshot.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [AppVersion] resource's state with the given [name] and [id].
@@ -318,11 +336,11 @@ class AppVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/appVersion:AppVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/appVersion:AppVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     app = registerOutput<String>('app');
     appVersionId = registerOutput<String>('appVersionId');
     createTime = registerOutput<String>('createTime');
@@ -334,7 +352,13 @@ class AppVersion extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    snapshots = registerOutput<List<AppVersionSnapshot>>('snapshots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppVersionSnapshot>(guardedValue, (value) => AppVersionSnapshot.fromMap((value as Map).cast<String, dynamic>())); });
+    snapshots = registerOutput<List<AppVersionSnapshot>>(
+      'snapshots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AppVersionSnapshot.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AppVersion] resource.
@@ -355,8 +379,14 @@ class AppVersion extends pulumi.CustomResource {
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    snapshots = registerOutput<List<AppVersionSnapshot>>('snapshots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppVersionSnapshot>(guardedValue, (value) => AppVersionSnapshot.fromMap((value as Map).cast<String, dynamic>())); });
+    snapshots = registerOutput<List<AppVersionSnapshot>>(
+      'snapshots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AppVersionSnapshot.fromMap),
+      ),
+    );
   }
 }

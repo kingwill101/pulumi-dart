@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A UEFI key signature.
-class UefiKey {
+class const UefiKey({
   /// The type of key signature.
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// The value of the key signature.
-  final pulumi.Input<List<String>?>? value;
-
-  /// Creates a new [UefiKey].
-  /// [type] The type of key signature.
-  /// [value] The value of the key signature.
-  const UefiKey({
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<List<String>?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'type': ?type, 'value': ?value};
   }
 
-  factory UefiKey.fromMap(Map<String, dynamic> map) {
-    return UefiKey(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      value: pulumi.decodeOptionalInput(
+        map['value'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

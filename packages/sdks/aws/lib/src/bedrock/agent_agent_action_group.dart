@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_action_group_action_group_executor.dart';
 import 'agent_agent_action_group_api_schema.dart';
 import 'agent_agent_action_group_args.dart';
@@ -914,31 +915,44 @@ import 'agent_agent_action_group_timeouts.dart';
 /// ```
 class AgentAgentActionGroup extends pulumi.CustomResource {
   /// ARN of the Lambda function containing the business logic that is carried out upon invoking the action or custom control method for handling the information elicited from the user. See `actionGroupExecutor` Block for details.
-  late final pulumi.Output<AgentAgentActionGroupActionGroupExecutor?> actionGroupExecutor;
+  late final pulumi.Output<AgentAgentActionGroupActionGroupExecutor?>
+  actionGroupExecutor;
+
   /// Unique identifier of the action group.
   late final pulumi.Output<String> actionGroupId;
+
   /// Name of the action group.
   late final pulumi.Output<String> actionGroupName;
+
   /// Whether the action group is available for the agent to invoke or not when sending an [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html) request. Valid values: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String> actionGroupState;
+
   /// Unique identifier of the agent for which to create the action group.
   late final pulumi.Output<String> agentId;
+
   /// Version of the agent for which to create the action group. Valid values: `DRAFT`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> agentVersion;
+
   /// Either details about the S3 object containing the OpenAPI schema for the action group or the JSON or YAML-formatted payload defining the schema. For more information, see [Action group OpenAPI schemas](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html). See `apiSchema` Block for details.
   late final pulumi.Output<AgentAgentActionGroupApiSchema?> apiSchema;
+
   /// Description of the action group.
   late final pulumi.Output<String?> description;
+
   /// Function schema for the action group. Each function represents an action in an action group. See `functionSchema` Block for details.
   late final pulumi.Output<AgentAgentActionGroupFunctionSchema?> functionSchema;
+
   /// To allow your agent to request the user for additional information when trying to complete a task, set this argument to `AMAZON.UserInput`. You must leave the `description`, `apiSchema`, and `actionGroupExecutor` arguments blank for this action group. Valid values: `AMAZON.UserInput`.
   late final pulumi.Output<String?> parentActionGroupSignature;
+
   /// Whether to prepare the agent after creation or modification. Defaults to `true`.
   late final pulumi.Output<bool> prepareAgent;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to skip the in-use check when deleting the action group. Defaults to `false`.
   late final pulumi.Output<bool> skipResourceInUseCheck;
   late final pulumi.Output<AgentAgentActionGroupTimeouts?> timeouts;
@@ -952,25 +966,52 @@ class AgentAgentActionGroup extends pulumi.CustomResource {
     AgentAgentActionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentActionGroup:AgentAgentActionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    actionGroupExecutor = registerOutput<AgentAgentActionGroupActionGroupExecutor?>('actionGroupExecutor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupActionGroupExecutor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentAgentActionGroup:AgentAgentActionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    actionGroupExecutor =
+        registerOutput<AgentAgentActionGroupActionGroupExecutor?>(
+          'actionGroupExecutor',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentAgentActionGroupActionGroupExecutor.fromMap,
+          ),
+        );
     actionGroupId = registerOutput<String>('actionGroupId');
     actionGroupName = registerOutput<String>('actionGroupName');
     actionGroupState = registerOutput<String>('actionGroupState');
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
-    apiSchema = registerOutput<AgentAgentActionGroupApiSchema?>('apiSchema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupApiSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiSchema = registerOutput<AgentAgentActionGroupApiSchema?>(
+      'apiSchema',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupApiSchema.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    functionSchema = registerOutput<AgentAgentActionGroupFunctionSchema?>('functionSchema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupFunctionSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parentActionGroupSignature = registerOutput<String?>('parentActionGroupSignature');
+    functionSchema = registerOutput<AgentAgentActionGroupFunctionSchema?>(
+      'functionSchema',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupFunctionSchema.fromMap,
+      ),
+    );
+    parentActionGroupSignature = registerOutput<String?>(
+      'parentActionGroupSignature',
+    );
     prepareAgent = registerOutput<bool>('prepareAgent');
     region = registerOutput<String>('region');
     skipResourceInUseCheck = registerOutput<bool>('skipResourceInUseCheck');
-    timeouts = registerOutput<AgentAgentActionGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentAgentActionGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentAgentActionGroup] resource's state with the given [name] and [id].
@@ -992,25 +1033,52 @@ class AgentAgentActionGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentActionGroup:AgentAgentActionGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actionGroupExecutor = registerOutput<AgentAgentActionGroupActionGroupExecutor?>('actionGroupExecutor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupActionGroupExecutor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentAgentActionGroup:AgentAgentActionGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actionGroupExecutor =
+        registerOutput<AgentAgentActionGroupActionGroupExecutor?>(
+          'actionGroupExecutor',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentAgentActionGroupActionGroupExecutor.fromMap,
+          ),
+        );
     actionGroupId = registerOutput<String>('actionGroupId');
     actionGroupName = registerOutput<String>('actionGroupName');
     actionGroupState = registerOutput<String>('actionGroupState');
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
-    apiSchema = registerOutput<AgentAgentActionGroupApiSchema?>('apiSchema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupApiSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiSchema = registerOutput<AgentAgentActionGroupApiSchema?>(
+      'apiSchema',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupApiSchema.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    functionSchema = registerOutput<AgentAgentActionGroupFunctionSchema?>('functionSchema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupFunctionSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parentActionGroupSignature = registerOutput<String?>('parentActionGroupSignature');
+    functionSchema = registerOutput<AgentAgentActionGroupFunctionSchema?>(
+      'functionSchema',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupFunctionSchema.fromMap,
+      ),
+    );
+    parentActionGroupSignature = registerOutput<String?>(
+      'parentActionGroupSignature',
+    );
     prepareAgent = registerOutput<bool>('prepareAgent');
     region = registerOutput<String>('region');
     skipResourceInUseCheck = registerOutput<bool>('skipResourceInUseCheck');
-    timeouts = registerOutput<AgentAgentActionGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentAgentActionGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentAgentActionGroup] resource.
@@ -1022,19 +1090,46 @@ class AgentAgentActionGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actionGroupExecutor = registerOutput<AgentAgentActionGroupActionGroupExecutor?>('actionGroupExecutor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupActionGroupExecutor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actionGroupExecutor =
+        registerOutput<AgentAgentActionGroupActionGroupExecutor?>(
+          'actionGroupExecutor',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentAgentActionGroupActionGroupExecutor.fromMap,
+          ),
+        );
     actionGroupId = registerOutput<String>('actionGroupId');
     actionGroupName = registerOutput<String>('actionGroupName');
     actionGroupState = registerOutput<String>('actionGroupState');
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
-    apiSchema = registerOutput<AgentAgentActionGroupApiSchema?>('apiSchema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupApiSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiSchema = registerOutput<AgentAgentActionGroupApiSchema?>(
+      'apiSchema',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupApiSchema.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    functionSchema = registerOutput<AgentAgentActionGroupFunctionSchema?>('functionSchema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupFunctionSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parentActionGroupSignature = registerOutput<String?>('parentActionGroupSignature');
+    functionSchema = registerOutput<AgentAgentActionGroupFunctionSchema?>(
+      'functionSchema',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupFunctionSchema.fromMap,
+      ),
+    );
+    parentActionGroupSignature = registerOutput<String?>(
+      'parentActionGroupSignature',
+    );
     prepareAgent = registerOutput<bool>('prepareAgent');
     region = registerOutput<String>('region');
     skipResourceInUseCheck = registerOutput<bool>('skipResourceInUseCheck');
-    timeouts = registerOutput<AgentAgentActionGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentActionGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentAgentActionGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentActionGroupTimeouts.fromMap,
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'active_role_assignment_args.dart';
 import 'active_role_assignment_schedule.dart';
 import 'active_role_assignment_state.dart';
@@ -636,16 +637,22 @@ import 'active_role_assignment_ticket.dart';
 class ActiveRoleAssignment extends pulumi.CustomResource {
   /// The justification for the role assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> justification;
+
   /// Object ID of the principal for this role assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> principalId;
+
   /// Type of principal to which the role will be assigned.
   late final pulumi.Output<String> principalType;
+
   /// The role definition ID for this role assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> roleDefinitionId;
+
   /// A `schedule` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<ActiveRoleAssignmentSchedule> schedule;
+
   /// The scope for this role assignment, should be a valid resource ID. Changing this forces a new resource to be created.
   late final pulumi.Output<String> scope;
+
   /// A `ticket` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<ActiveRoleAssignmentTicket> ticket;
 
@@ -658,18 +665,28 @@ class ActiveRoleAssignment extends pulumi.CustomResource {
     ActiveRoleAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:pim/activeRoleAssignment:ActiveRoleAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:pim/activeRoleAssignment:ActiveRoleAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     justification = registerOutput<String>('justification');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    schedule = registerOutput<ActiveRoleAssignmentSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActiveRoleAssignmentSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<ActiveRoleAssignmentSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActiveRoleAssignmentSchedule.fromMap,
+      ),
+    );
     scope = registerOutput<String>('scope');
-    ticket = registerOutput<ActiveRoleAssignmentTicket>('ticket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActiveRoleAssignmentTicket.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ticket = registerOutput<ActiveRoleAssignmentTicket>(
+      'ticket',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActiveRoleAssignmentTicket.fromMap),
+    );
   }
 
   /// Gets an existing [ActiveRoleAssignment] resource's state with the given [name] and [id].
@@ -691,18 +708,28 @@ class ActiveRoleAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:pim/activeRoleAssignment:ActiveRoleAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:pim/activeRoleAssignment:ActiveRoleAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     justification = registerOutput<String>('justification');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    schedule = registerOutput<ActiveRoleAssignmentSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActiveRoleAssignmentSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<ActiveRoleAssignmentSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActiveRoleAssignmentSchedule.fromMap,
+      ),
+    );
     scope = registerOutput<String>('scope');
-    ticket = registerOutput<ActiveRoleAssignmentTicket>('ticket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActiveRoleAssignmentTicket.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ticket = registerOutput<ActiveRoleAssignmentTicket>(
+      'ticket',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActiveRoleAssignmentTicket.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ActiveRoleAssignment] resource.
@@ -718,8 +745,18 @@ class ActiveRoleAssignment extends pulumi.CustomResource {
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    schedule = registerOutput<ActiveRoleAssignmentSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActiveRoleAssignmentSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<ActiveRoleAssignmentSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ActiveRoleAssignmentSchedule.fromMap,
+      ),
+    );
     scope = registerOutput<String>('scope');
-    ticket = registerOutput<ActiveRoleAssignmentTicket>('ticket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActiveRoleAssignmentTicket.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ticket = registerOutput<ActiveRoleAssignmentTicket>(
+      'ticket',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActiveRoleAssignmentTicket.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_args.dart';
 import 'project_custom_output_configuration.dart';
 import 'project_data_automation_library_configuration.dart';
@@ -563,37 +564,56 @@ import 'project_timeouts.dart';
 class Project extends pulumi.CustomResource {
   /// ARN of the project.
   late final pulumi.Output<String> arn;
+
   /// Time the project was created, in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// Blueprints used for custom output. See `customOutputConfiguration` Block below.
-  late final pulumi.Output<ProjectCustomOutputConfiguration?> customOutputConfiguration;
+  late final pulumi.Output<ProjectCustomOutputConfiguration?>
+  customOutputConfiguration;
+
   /// Data automation libraries used by the project. See `dataAutomationLibraryConfiguration` Block below.
-  late final pulumi.Output<ProjectDataAutomationLibraryConfiguration?> dataAutomationLibraryConfiguration;
+  late final pulumi.Output<ProjectDataAutomationLibraryConfiguration?>
+  dataAutomationLibraryConfiguration;
+
   /// Description of the project.
   late final pulumi.Output<String?> description;
+
   /// Encryption settings for the project. See `encryptionConfiguration` Block below.
-  late final pulumi.Output<ProjectEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<ProjectEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Time the project was last modified, in RFC3339 format.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Name of the project. Changing this value forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Processing overrides for each modality. See `overrideConfiguration` Block below.
   late final pulumi.Output<ProjectOverrideConfiguration?> overrideConfiguration;
+
   /// Stage of the project.
   late final pulumi.Output<String> projectStage;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Standard output to extract for each modality. See `standardOutputConfiguration` Block below.
-  late final pulumi.Output<ProjectStandardOutputConfiguration?> standardOutputConfiguration;
+  late final pulumi.Output<ProjectStandardOutputConfiguration?>
+  standardOutputConfiguration;
+
   /// Status of the project.
   late final pulumi.Output<String> status;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ProjectTimeouts?> timeouts;
+
   /// Type of API the project works with. Valid values: `ASYNC`, `SYNC`. Defaults to `ASYNC`. Changing this value forces a new resource.
   late final pulumi.Output<String> type;
 
@@ -606,27 +626,76 @@ class Project extends pulumi.CustomResource {
     ProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockdataautomation/project:Project',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrockdataautomation/project:Project',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    customOutputConfiguration = registerOutput<ProjectCustomOutputConfiguration?>('customOutputConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectCustomOutputConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataAutomationLibraryConfiguration = registerOutput<ProjectDataAutomationLibraryConfiguration?>('dataAutomationLibraryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectDataAutomationLibraryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customOutputConfiguration =
+        registerOutput<ProjectCustomOutputConfiguration?>(
+          'customOutputConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectCustomOutputConfiguration.fromMap,
+          ),
+        );
+    dataAutomationLibraryConfiguration =
+        registerOutput<ProjectDataAutomationLibraryConfiguration?>(
+          'dataAutomationLibraryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectDataAutomationLibraryConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<ProjectEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<ProjectEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
-    overrideConfiguration = registerOutput<ProjectOverrideConfiguration?>('overrideConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectOverrideConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    overrideConfiguration = registerOutput<ProjectOverrideConfiguration?>(
+      'overrideConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectOverrideConfiguration.fromMap,
+      ),
+    );
     projectStage = registerOutput<String>('projectStage');
     region = registerOutput<String>('region');
-    standardOutputConfiguration = registerOutput<ProjectStandardOutputConfiguration?>('standardOutputConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectStandardOutputConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    standardOutputConfiguration =
+        registerOutput<ProjectStandardOutputConfiguration?>(
+          'standardOutputConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectStandardOutputConfiguration.fromMap,
+          ),
+        );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ProjectTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ProjectTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -649,27 +718,76 @@ class Project extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockdataautomation/project:Project',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrockdataautomation/project:Project',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    customOutputConfiguration = registerOutput<ProjectCustomOutputConfiguration?>('customOutputConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectCustomOutputConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataAutomationLibraryConfiguration = registerOutput<ProjectDataAutomationLibraryConfiguration?>('dataAutomationLibraryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectDataAutomationLibraryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customOutputConfiguration =
+        registerOutput<ProjectCustomOutputConfiguration?>(
+          'customOutputConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectCustomOutputConfiguration.fromMap,
+          ),
+        );
+    dataAutomationLibraryConfiguration =
+        registerOutput<ProjectDataAutomationLibraryConfiguration?>(
+          'dataAutomationLibraryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectDataAutomationLibraryConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<ProjectEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<ProjectEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
-    overrideConfiguration = registerOutput<ProjectOverrideConfiguration?>('overrideConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectOverrideConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    overrideConfiguration = registerOutput<ProjectOverrideConfiguration?>(
+      'overrideConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectOverrideConfiguration.fromMap,
+      ),
+    );
     projectStage = registerOutput<String>('projectStage');
     region = registerOutput<String>('region');
-    standardOutputConfiguration = registerOutput<ProjectStandardOutputConfiguration?>('standardOutputConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectStandardOutputConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    standardOutputConfiguration =
+        registerOutput<ProjectStandardOutputConfiguration?>(
+          'standardOutputConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectStandardOutputConfiguration.fromMap,
+          ),
+        );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ProjectTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ProjectTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -684,20 +802,69 @@ class Project extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    customOutputConfiguration = registerOutput<ProjectCustomOutputConfiguration?>('customOutputConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectCustomOutputConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataAutomationLibraryConfiguration = registerOutput<ProjectDataAutomationLibraryConfiguration?>('dataAutomationLibraryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectDataAutomationLibraryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customOutputConfiguration =
+        registerOutput<ProjectCustomOutputConfiguration?>(
+          'customOutputConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectCustomOutputConfiguration.fromMap,
+          ),
+        );
+    dataAutomationLibraryConfiguration =
+        registerOutput<ProjectDataAutomationLibraryConfiguration?>(
+          'dataAutomationLibraryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectDataAutomationLibraryConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<ProjectEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<ProjectEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectEncryptionConfiguration.fromMap,
+      ),
+    );
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
-    overrideConfiguration = registerOutput<ProjectOverrideConfiguration?>('overrideConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectOverrideConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    overrideConfiguration = registerOutput<ProjectOverrideConfiguration?>(
+      'overrideConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProjectOverrideConfiguration.fromMap,
+      ),
+    );
     projectStage = registerOutput<String>('projectStage');
     region = registerOutput<String>('region');
-    standardOutputConfiguration = registerOutput<ProjectStandardOutputConfiguration?>('standardOutputConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectStandardOutputConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    standardOutputConfiguration =
+        registerOutput<ProjectStandardOutputConfiguration?>(
+          'standardOutputConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectStandardOutputConfiguration.fromMap,
+          ),
+        );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ProjectTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ProjectTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

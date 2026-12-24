@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ReplicaSetCondition describes the state of a replica set at a certain point.
-class ReplicaSetCondition {
+class const ReplicaSetCondition({
   /// The last time the condition transitioned from one status to another.
-  final pulumi.Input<String?>? lastTransitionTime;
+  final pulumi.Input<String?>? lastTransitionTime,
+
   /// A human readable message indicating details about the transition.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// The reason for the condition's last transition.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// Status of the condition, one of True, False, Unknown.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Type of replica set condition.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ReplicaSetCondition].
-  /// [lastTransitionTime] The last time the condition transitioned from one status to another.
-  /// [message] A human readable message indicating details about the transition.
-  /// [reason] The reason for the condition's last transition.
-  /// [status] Status of the condition, one of True, False, Unknown.
-  /// [type] Type of replica set condition.
-  const ReplicaSetCondition({
-    this.lastTransitionTime,
-    this.message,
-    this.reason,
-    required this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastTransitionTime': ?lastTransitionTime,
@@ -39,13 +29,16 @@ class ReplicaSetCondition {
     };
   }
 
-  factory ReplicaSetCondition.fromMap(Map<String, dynamic> map) {
-    return ReplicaSetCondition(
-      lastTransitionTime: (() { final guardedValue = map['lastTransitionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastTransitionTime: pulumi.decodeOptionalInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

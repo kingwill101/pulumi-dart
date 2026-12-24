@@ -2,129 +2,47 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointS3Setting {
-  final pulumi.Input<bool> addColumnName;
-  final pulumi.Input<String> bucketFolder;
-  final pulumi.Input<String> bucketName;
-  final pulumi.Input<String> cannedAclForObjects;
-  final pulumi.Input<bool> cdcInsertsAndUpdates;
-  final pulumi.Input<bool> cdcInsertsOnly;
-  final pulumi.Input<int> cdcMaxBatchInterval;
-  final pulumi.Input<int> cdcMinFileSize;
-  final pulumi.Input<String> cdcPath;
-  final pulumi.Input<String> compressionType;
-  final pulumi.Input<String> csvDelimiter;
-  final pulumi.Input<String> csvNoSupValue;
-  final pulumi.Input<String> csvNullValue;
-  final pulumi.Input<String> csvRowDelimiter;
-  final pulumi.Input<String> dataFormat;
-  final pulumi.Input<int> dataPageSize;
-  final pulumi.Input<String> datePartitionDelimiter;
-  final pulumi.Input<bool> datePartitionEnabled;
-  final pulumi.Input<String> datePartitionSequence;
-  final pulumi.Input<int> dictPageSizeLimit;
-  final pulumi.Input<bool> enableStatistics;
-  final pulumi.Input<String> encodingType;
-  final pulumi.Input<String> encryptionMode;
-  final pulumi.Input<String> externalTableDefinition;
-  final pulumi.Input<bool> glueCatalogGeneration;
-  final pulumi.Input<int> ignoreHeaderRows;
-  final pulumi.Input<int> ignoreHeadersRow;
-  final pulumi.Input<bool> includeOpForFullLoad;
-  final pulumi.Input<int> maxFileSize;
-  final pulumi.Input<bool> parquetTimestampInMillisecond;
-  final pulumi.Input<String> parquetVersion;
-  final pulumi.Input<bool> preserveTransactions;
-  final pulumi.Input<bool> rfc4180;
-  final pulumi.Input<int> rowGroupLength;
-  final pulumi.Input<String> serverSideEncryptionKmsKeyId;
-  final pulumi.Input<String> serviceAccessRoleArn;
-  final pulumi.Input<String> timestampColumnName;
-  final pulumi.Input<bool> useCsvNoSupValue;
-  final pulumi.Input<bool> useTaskStartTimeForFullLoadTimestamp;
-
-  /// Creates a new [GetEndpointS3Setting].
-  /// [addColumnName] Required.
-  /// [bucketFolder] Required.
-  /// [bucketName] Required.
-  /// [cannedAclForObjects] Required.
-  /// [cdcInsertsAndUpdates] Required.
-  /// [cdcInsertsOnly] Required.
-  /// [cdcMaxBatchInterval] Required.
-  /// [cdcMinFileSize] Required.
-  /// [cdcPath] Required.
-  /// [compressionType] Required.
-  /// [csvDelimiter] Required.
-  /// [csvNoSupValue] Required.
-  /// [csvNullValue] Required.
-  /// [csvRowDelimiter] Required.
-  /// [dataFormat] Required.
-  /// [dataPageSize] Required.
-  /// [datePartitionDelimiter] Required.
-  /// [datePartitionEnabled] Required.
-  /// [datePartitionSequence] Required.
-  /// [dictPageSizeLimit] Required.
-  /// [enableStatistics] Required.
-  /// [encodingType] Required.
-  /// [encryptionMode] Required.
-  /// [externalTableDefinition] Required.
-  /// [glueCatalogGeneration] Required.
-  /// [ignoreHeaderRows] Required.
-  /// [ignoreHeadersRow] Required.
-  /// [includeOpForFullLoad] Required.
-  /// [maxFileSize] Required.
-  /// [parquetTimestampInMillisecond] Required.
-  /// [parquetVersion] Required.
-  /// [preserveTransactions] Required.
-  /// [rfc4180] Required.
-  /// [rowGroupLength] Required.
-  /// [serverSideEncryptionKmsKeyId] Required.
-  /// [serviceAccessRoleArn] Required.
-  /// [timestampColumnName] Required.
-  /// [useCsvNoSupValue] Required.
-  /// [useTaskStartTimeForFullLoadTimestamp] Required.
-  const GetEndpointS3Setting({
-    required this.addColumnName,
-    required this.bucketFolder,
-    required this.bucketName,
-    required this.cannedAclForObjects,
-    required this.cdcInsertsAndUpdates,
-    required this.cdcInsertsOnly,
-    required this.cdcMaxBatchInterval,
-    required this.cdcMinFileSize,
-    required this.cdcPath,
-    required this.compressionType,
-    required this.csvDelimiter,
-    required this.csvNoSupValue,
-    required this.csvNullValue,
-    required this.csvRowDelimiter,
-    required this.dataFormat,
-    required this.dataPageSize,
-    required this.datePartitionDelimiter,
-    required this.datePartitionEnabled,
-    required this.datePartitionSequence,
-    required this.dictPageSizeLimit,
-    required this.enableStatistics,
-    required this.encodingType,
-    required this.encryptionMode,
-    required this.externalTableDefinition,
-    required this.glueCatalogGeneration,
-    required this.ignoreHeaderRows,
-    required this.ignoreHeadersRow,
-    required this.includeOpForFullLoad,
-    required this.maxFileSize,
-    required this.parquetTimestampInMillisecond,
-    required this.parquetVersion,
-    required this.preserveTransactions,
-    required this.rfc4180,
-    required this.rowGroupLength,
-    required this.serverSideEncryptionKmsKeyId,
-    required this.serviceAccessRoleArn,
-    required this.timestampColumnName,
-    required this.useCsvNoSupValue,
-    required this.useTaskStartTimeForFullLoadTimestamp,
-  });
-
+class const GetEndpointS3Setting({
+  required final pulumi.Input<bool> addColumnName,
+  required final pulumi.Input<String> bucketFolder,
+  required final pulumi.Input<String> bucketName,
+  required final pulumi.Input<String> cannedAclForObjects,
+  required final pulumi.Input<bool> cdcInsertsAndUpdates,
+  required final pulumi.Input<bool> cdcInsertsOnly,
+  required final pulumi.Input<int> cdcMaxBatchInterval,
+  required final pulumi.Input<int> cdcMinFileSize,
+  required final pulumi.Input<String> cdcPath,
+  required final pulumi.Input<String> compressionType,
+  required final pulumi.Input<String> csvDelimiter,
+  required final pulumi.Input<String> csvNoSupValue,
+  required final pulumi.Input<String> csvNullValue,
+  required final pulumi.Input<String> csvRowDelimiter,
+  required final pulumi.Input<String> dataFormat,
+  required final pulumi.Input<int> dataPageSize,
+  required final pulumi.Input<String> datePartitionDelimiter,
+  required final pulumi.Input<bool> datePartitionEnabled,
+  required final pulumi.Input<String> datePartitionSequence,
+  required final pulumi.Input<int> dictPageSizeLimit,
+  required final pulumi.Input<bool> enableStatistics,
+  required final pulumi.Input<String> encodingType,
+  required final pulumi.Input<String> encryptionMode,
+  required final pulumi.Input<String> externalTableDefinition,
+  required final pulumi.Input<bool> glueCatalogGeneration,
+  required final pulumi.Input<int> ignoreHeaderRows,
+  required final pulumi.Input<int> ignoreHeadersRow,
+  required final pulumi.Input<bool> includeOpForFullLoad,
+  required final pulumi.Input<int> maxFileSize,
+  required final pulumi.Input<bool> parquetTimestampInMillisecond,
+  required final pulumi.Input<String> parquetVersion,
+  required final pulumi.Input<bool> preserveTransactions,
+  required final pulumi.Input<bool> rfc4180,
+  required final pulumi.Input<int> rowGroupLength,
+  required final pulumi.Input<String> serverSideEncryptionKmsKeyId,
+  required final pulumi.Input<String> serviceAccessRoleArn,
+  required final pulumi.Input<String> timestampColumnName,
+  required final pulumi.Input<bool> useCsvNoSupValue,
+  required final pulumi.Input<bool> useTaskStartTimeForFullLoadTimestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addColumnName': addColumnName,
@@ -165,51 +83,151 @@ class GetEndpointS3Setting {
       'serviceAccessRoleArn': serviceAccessRoleArn,
       'timestampColumnName': timestampColumnName,
       'useCsvNoSupValue': useCsvNoSupValue,
-      'useTaskStartTimeForFullLoadTimestamp': useTaskStartTimeForFullLoadTimestamp,
+      'useTaskStartTimeForFullLoadTimestamp':
+          useTaskStartTimeForFullLoadTimestamp,
     };
   }
 
-  factory GetEndpointS3Setting.fromMap(Map<String, dynamic> map) {
-    return GetEndpointS3Setting(
-      addColumnName: pulumi.Input.fromValue(map['addColumnName'] as bool),
-      bucketFolder: pulumi.Input.fromValue(map['bucketFolder'] as String),
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      cannedAclForObjects: pulumi.Input.fromValue(map['cannedAclForObjects'] as String),
-      cdcInsertsAndUpdates: pulumi.Input.fromValue(map['cdcInsertsAndUpdates'] as bool),
-      cdcInsertsOnly: pulumi.Input.fromValue(map['cdcInsertsOnly'] as bool),
-      cdcMaxBatchInterval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cdcMaxBatchInterval'])),
-      cdcMinFileSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cdcMinFileSize'])),
-      cdcPath: pulumi.Input.fromValue(map['cdcPath'] as String),
-      compressionType: pulumi.Input.fromValue(map['compressionType'] as String),
-      csvDelimiter: pulumi.Input.fromValue(map['csvDelimiter'] as String),
-      csvNoSupValue: pulumi.Input.fromValue(map['csvNoSupValue'] as String),
-      csvNullValue: pulumi.Input.fromValue(map['csvNullValue'] as String),
-      csvRowDelimiter: pulumi.Input.fromValue(map['csvRowDelimiter'] as String),
-      dataFormat: pulumi.Input.fromValue(map['dataFormat'] as String),
-      dataPageSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dataPageSize'])),
-      datePartitionDelimiter: pulumi.Input.fromValue(map['datePartitionDelimiter'] as String),
-      datePartitionEnabled: pulumi.Input.fromValue(map['datePartitionEnabled'] as bool),
-      datePartitionSequence: pulumi.Input.fromValue(map['datePartitionSequence'] as String),
-      dictPageSizeLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dictPageSizeLimit'])),
-      enableStatistics: pulumi.Input.fromValue(map['enableStatistics'] as bool),
-      encodingType: pulumi.Input.fromValue(map['encodingType'] as String),
-      encryptionMode: pulumi.Input.fromValue(map['encryptionMode'] as String),
-      externalTableDefinition: pulumi.Input.fromValue(map['externalTableDefinition'] as String),
-      glueCatalogGeneration: pulumi.Input.fromValue(map['glueCatalogGeneration'] as bool),
-      ignoreHeaderRows: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ignoreHeaderRows'])),
-      ignoreHeadersRow: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ignoreHeadersRow'])),
-      includeOpForFullLoad: pulumi.Input.fromValue(map['includeOpForFullLoad'] as bool),
-      maxFileSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxFileSize'])),
-      parquetTimestampInMillisecond: pulumi.Input.fromValue(map['parquetTimestampInMillisecond'] as bool),
-      parquetVersion: pulumi.Input.fromValue(map['parquetVersion'] as String),
-      preserveTransactions: pulumi.Input.fromValue(map['preserveTransactions'] as bool),
-      rfc4180: pulumi.Input.fromValue(map['rfc4180'] as bool),
-      rowGroupLength: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['rowGroupLength'])),
-      serverSideEncryptionKmsKeyId: pulumi.Input.fromValue(map['serverSideEncryptionKmsKeyId'] as String),
-      serviceAccessRoleArn: pulumi.Input.fromValue(map['serviceAccessRoleArn'] as String),
-      timestampColumnName: pulumi.Input.fromValue(map['timestampColumnName'] as String),
-      useCsvNoSupValue: pulumi.Input.fromValue(map['useCsvNoSupValue'] as bool),
-      useTaskStartTimeForFullLoadTimestamp: pulumi.Input.fromValue(map['useTaskStartTimeForFullLoadTimestamp'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addColumnName: pulumi.decodeInput(
+        map['addColumnName'],
+        pulumi.decodeBool,
+      ),
+      bucketFolder: pulumi.decodeInput(
+        map['bucketFolder'],
+        pulumi.decodeString,
+      ),
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      cannedAclForObjects: pulumi.decodeInput(
+        map['cannedAclForObjects'],
+        pulumi.decodeString,
+      ),
+      cdcInsertsAndUpdates: pulumi.decodeInput(
+        map['cdcInsertsAndUpdates'],
+        pulumi.decodeBool,
+      ),
+      cdcInsertsOnly: pulumi.decodeInput(
+        map['cdcInsertsOnly'],
+        pulumi.decodeBool,
+      ),
+      cdcMaxBatchInterval: pulumi.decodeInput(
+        map['cdcMaxBatchInterval'],
+        pulumi.decodeInt,
+      ),
+      cdcMinFileSize: pulumi.decodeInput(
+        map['cdcMinFileSize'],
+        pulumi.decodeInt,
+      ),
+      cdcPath: pulumi.decodeInput(map['cdcPath'], pulumi.decodeString),
+      compressionType: pulumi.decodeInput(
+        map['compressionType'],
+        pulumi.decodeString,
+      ),
+      csvDelimiter: pulumi.decodeInput(
+        map['csvDelimiter'],
+        pulumi.decodeString,
+      ),
+      csvNoSupValue: pulumi.decodeInput(
+        map['csvNoSupValue'],
+        pulumi.decodeString,
+      ),
+      csvNullValue: pulumi.decodeInput(
+        map['csvNullValue'],
+        pulumi.decodeString,
+      ),
+      csvRowDelimiter: pulumi.decodeInput(
+        map['csvRowDelimiter'],
+        pulumi.decodeString,
+      ),
+      dataFormat: pulumi.decodeInput(map['dataFormat'], pulumi.decodeString),
+      dataPageSize: pulumi.decodeInput(map['dataPageSize'], pulumi.decodeInt),
+      datePartitionDelimiter: pulumi.decodeInput(
+        map['datePartitionDelimiter'],
+        pulumi.decodeString,
+      ),
+      datePartitionEnabled: pulumi.decodeInput(
+        map['datePartitionEnabled'],
+        pulumi.decodeBool,
+      ),
+      datePartitionSequence: pulumi.decodeInput(
+        map['datePartitionSequence'],
+        pulumi.decodeString,
+      ),
+      dictPageSizeLimit: pulumi.decodeInput(
+        map['dictPageSizeLimit'],
+        pulumi.decodeInt,
+      ),
+      enableStatistics: pulumi.decodeInput(
+        map['enableStatistics'],
+        pulumi.decodeBool,
+      ),
+      encodingType: pulumi.decodeInput(
+        map['encodingType'],
+        pulumi.decodeString,
+      ),
+      encryptionMode: pulumi.decodeInput(
+        map['encryptionMode'],
+        pulumi.decodeString,
+      ),
+      externalTableDefinition: pulumi.decodeInput(
+        map['externalTableDefinition'],
+        pulumi.decodeString,
+      ),
+      glueCatalogGeneration: pulumi.decodeInput(
+        map['glueCatalogGeneration'],
+        pulumi.decodeBool,
+      ),
+      ignoreHeaderRows: pulumi.decodeInput(
+        map['ignoreHeaderRows'],
+        pulumi.decodeInt,
+      ),
+      ignoreHeadersRow: pulumi.decodeInput(
+        map['ignoreHeadersRow'],
+        pulumi.decodeInt,
+      ),
+      includeOpForFullLoad: pulumi.decodeInput(
+        map['includeOpForFullLoad'],
+        pulumi.decodeBool,
+      ),
+      maxFileSize: pulumi.decodeInput(map['maxFileSize'], pulumi.decodeInt),
+      parquetTimestampInMillisecond: pulumi.decodeInput(
+        map['parquetTimestampInMillisecond'],
+        pulumi.decodeBool,
+      ),
+      parquetVersion: pulumi.decodeInput(
+        map['parquetVersion'],
+        pulumi.decodeString,
+      ),
+      preserveTransactions: pulumi.decodeInput(
+        map['preserveTransactions'],
+        pulumi.decodeBool,
+      ),
+      rfc4180: pulumi.decodeInput(map['rfc4180'], pulumi.decodeBool),
+      rowGroupLength: pulumi.decodeInput(
+        map['rowGroupLength'],
+        pulumi.decodeInt,
+      ),
+      serverSideEncryptionKmsKeyId: pulumi.decodeInput(
+        map['serverSideEncryptionKmsKeyId'],
+        pulumi.decodeString,
+      ),
+      serviceAccessRoleArn: pulumi.decodeInput(
+        map['serviceAccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      timestampColumnName: pulumi.decodeInput(
+        map['timestampColumnName'],
+        pulumi.decodeString,
+      ),
+      useCsvNoSupValue: pulumi.decodeInput(
+        map['useCsvNoSupValue'],
+        pulumi.decodeBool,
+      ),
+      useTaskStartTimeForFullLoadTimestamp: pulumi.decodeInput(
+        map['useTaskStartTimeForFullLoadTimestamp'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

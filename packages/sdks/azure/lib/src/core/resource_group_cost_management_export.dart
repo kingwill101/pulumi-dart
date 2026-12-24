@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_group_cost_management_export_args.dart';
 import 'resource_group_cost_management_export_export_data_options.dart';
 import 'resource_group_cost_management_export_export_data_storage_location.dart';
@@ -364,20 +365,32 @@ import 'resource_group_cost_management_export_state.dart';
 class ResourceGroupCostManagementExport extends pulumi.CustomResource {
   /// Is the cost management export active? Default is `true`.
   late final pulumi.Output<bool?> active;
+
   /// A `exportDataOptions` block as defined below.
-  late final pulumi.Output<ResourceGroupCostManagementExportExportDataOptions> exportDataOptions;
+  late final pulumi.Output<ResourceGroupCostManagementExportExportDataOptions>
+  exportDataOptions;
+
   /// A `exportDataStorageLocation` block as defined below.
-  late final pulumi.Output<ResourceGroupCostManagementExportExportDataStorageLocation> exportDataStorageLocation;
+  late final pulumi.Output<
+    ResourceGroupCostManagementExportExportDataStorageLocation
+  >
+  exportDataStorageLocation;
+
   /// Format for export. Valid values are `Csv` only. Default is `Csv`.
   late final pulumi.Output<String?> fileFormat;
+
   /// Specifies the name of the Cost Management Export. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The date the export will stop capturing information.
   late final pulumi.Output<String> recurrencePeriodEndDate;
+
   /// The date the export will start capturing information.
   late final pulumi.Output<String> recurrencePeriodStartDate;
+
   /// How often the requested information will be exported. Valid values include `Annually`, `Daily`, `Monthly`, `Weekly`.
   late final pulumi.Output<String> recurrenceType;
+
   /// The id of the resource group on which to create an export. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupId;
 
@@ -390,18 +403,36 @@ class ResourceGroupCostManagementExport extends pulumi.CustomResource {
     ResourceGroupCostManagementExportArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceGroupCostManagementExport:ResourceGroupCostManagementExport',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:core/resourceGroupCostManagementExport:ResourceGroupCostManagementExport',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     active = registerOutput<bool?>('active');
-    exportDataOptions = registerOutput<ResourceGroupCostManagementExportExportDataOptions>('exportDataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceGroupCostManagementExportExportDataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exportDataStorageLocation = registerOutput<ResourceGroupCostManagementExportExportDataStorageLocation>('exportDataStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceGroupCostManagementExportExportDataStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    exportDataOptions =
+        registerOutput<ResourceGroupCostManagementExportExportDataOptions>(
+          'exportDataOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceGroupCostManagementExportExportDataOptions.fromMap,
+          ),
+        );
+    exportDataStorageLocation =
+        registerOutput<
+          ResourceGroupCostManagementExportExportDataStorageLocation
+        >(
+          'exportDataStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceGroupCostManagementExportExportDataStorageLocation.fromMap,
+          ),
+        );
     fileFormat = registerOutput<String?>('fileFormat');
     this.name = registerOutput<String>('name');
     recurrencePeriodEndDate = registerOutput<String>('recurrencePeriodEndDate');
-    recurrencePeriodStartDate = registerOutput<String>('recurrencePeriodStartDate');
+    recurrencePeriodStartDate = registerOutput<String>(
+      'recurrencePeriodStartDate',
+    );
     recurrenceType = registerOutput<String>('recurrenceType');
     resourceGroupId = registerOutput<String>('resourceGroupId');
   }
@@ -425,18 +456,36 @@ class ResourceGroupCostManagementExport extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceGroupCostManagementExport:ResourceGroupCostManagementExport',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:core/resourceGroupCostManagementExport:ResourceGroupCostManagementExport',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     active = registerOutput<bool?>('active');
-    exportDataOptions = registerOutput<ResourceGroupCostManagementExportExportDataOptions>('exportDataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceGroupCostManagementExportExportDataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exportDataStorageLocation = registerOutput<ResourceGroupCostManagementExportExportDataStorageLocation>('exportDataStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceGroupCostManagementExportExportDataStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    exportDataOptions =
+        registerOutput<ResourceGroupCostManagementExportExportDataOptions>(
+          'exportDataOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceGroupCostManagementExportExportDataOptions.fromMap,
+          ),
+        );
+    exportDataStorageLocation =
+        registerOutput<
+          ResourceGroupCostManagementExportExportDataStorageLocation
+        >(
+          'exportDataStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceGroupCostManagementExportExportDataStorageLocation.fromMap,
+          ),
+        );
     fileFormat = registerOutput<String?>('fileFormat');
     this.name = registerOutput<String>('name');
     recurrencePeriodEndDate = registerOutput<String>('recurrencePeriodEndDate');
-    recurrencePeriodStartDate = registerOutput<String>('recurrencePeriodStartDate');
+    recurrencePeriodStartDate = registerOutput<String>(
+      'recurrencePeriodStartDate',
+    );
     recurrenceType = registerOutput<String>('recurrenceType');
     resourceGroupId = registerOutput<String>('resourceGroupId');
   }
@@ -451,12 +500,30 @@ class ResourceGroupCostManagementExport extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     active = registerOutput<bool?>('active');
-    exportDataOptions = registerOutput<ResourceGroupCostManagementExportExportDataOptions>('exportDataOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceGroupCostManagementExportExportDataOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    exportDataStorageLocation = registerOutput<ResourceGroupCostManagementExportExportDataStorageLocation>('exportDataStorageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceGroupCostManagementExportExportDataStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    exportDataOptions =
+        registerOutput<ResourceGroupCostManagementExportExportDataOptions>(
+          'exportDataOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceGroupCostManagementExportExportDataOptions.fromMap,
+          ),
+        );
+    exportDataStorageLocation =
+        registerOutput<
+          ResourceGroupCostManagementExportExportDataStorageLocation
+        >(
+          'exportDataStorageLocation',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceGroupCostManagementExportExportDataStorageLocation.fromMap,
+          ),
+        );
     fileFormat = registerOutput<String?>('fileFormat');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     recurrencePeriodEndDate = registerOutput<String>('recurrencePeriodEndDate');
-    recurrencePeriodStartDate = registerOutput<String>('recurrencePeriodStartDate');
+    recurrencePeriodStartDate = registerOutput<String>(
+      'recurrencePeriodStartDate',
+    );
     recurrenceType = registerOutput<String>('recurrenceType');
     resourceGroupId = registerOutput<String>('resourceGroupId');
   }

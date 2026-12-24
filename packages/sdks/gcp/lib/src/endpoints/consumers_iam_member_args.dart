@@ -1,16 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'consumers_iam_member_condition.dart';
 
 /// {@template pulumi_endpoints_consumers_iam_member_consumers_iam_member_args_doc}
 /// The set of arguments for ConsumersIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_endpoints_consumers_iam_member_consumers_iam_member_args_doc}
-class ConsumersIamMemberArgs {
-  final pulumi.Input<ConsumersIamMemberCondition?>? condition;
+class const ConsumersIamMemberArgs({
+  final pulumi.Input<ConsumersIamMemberCondition?>? condition,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> consumerProject;
+  required final pulumi.Input<String> consumerProject,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -23,31 +26,23 @@ class ConsumersIamMemberArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The role that should be applied. Only one
   /// `gcp.endpoints.ConsumersIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// The name of the service. Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ConsumersIamMemberArgs].
-  /// [condition] Optional.
-  /// [consumerProject] Used to find the parent resource to bind the IAM policy to
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  /// [serviceName] The name of the service. Used to find the parent resource to bind the IAM policy to
-  const ConsumersIamMemberArgs({
-    this.condition,
-    required this.consumerProject,
-    required this.member,
-    required this.role,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<ConsumersIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConsumersIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'consumerProject': consumerProject,
       'member': member,
       'role': role,
@@ -55,13 +50,19 @@ class ConsumersIamMemberArgs {
     };
   }
 
-  factory ConsumersIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return ConsumersIamMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConsumersIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      consumerProject: pulumi.Input.fromValue(map['consumerProject'] as String),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        ConsumersIamMemberCondition.fromMap,
+      ),
+      consumerProject: pulumi.decodeInput(
+        map['consumerProject'],
+        pulumi.decodeString,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetOriginCaCertificateFilter {
+class const GetOriginCaCertificateFilter({
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetOriginCaCertificateFilter].
-  /// [zoneId] Identifier.
-  const GetOriginCaCertificateFilter({
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'zoneId': zoneId};
   }
 
-  factory GetOriginCaCertificateFilter.fromMap(Map<String, dynamic> map) {
-    return GetOriginCaCertificateFilter(
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString));
   }
 }

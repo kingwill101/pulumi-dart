@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationSaasAppCustomClaimSource {
+class const GetZeroTrustAccessApplicationSaasAppCustomClaimSource({
   /// The name of the IdP claim.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A mapping from IdP ID to claim name.
-  final pulumi.Input<Map<String, String>> nameByIdp;
-
-  /// Creates a new [GetZeroTrustAccessApplicationSaasAppCustomClaimSource].
-  /// [name] The name of the IdP claim.
-  /// [nameByIdp] A mapping from IdP ID to claim name.
-  const GetZeroTrustAccessApplicationSaasAppCustomClaimSource({
-    required this.name,
-    required this.nameByIdp,
-  });
-
+  required final pulumi.Input<Map<String, String>> nameByIdp,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'nameByIdp': nameByIdp,
-    };
+    return <String, dynamic>{'name': name, 'nameByIdp': nameByIdp};
   }
 
-  factory GetZeroTrustAccessApplicationSaasAppCustomClaimSource.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationSaasAppCustomClaimSource(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nameByIdp: pulumi.Input.fromValue((map['nameByIdp'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nameByIdp: pulumi.decodeInput(
+        map['nameByIdp'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

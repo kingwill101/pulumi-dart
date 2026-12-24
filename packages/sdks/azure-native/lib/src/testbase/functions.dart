@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_action_request_args.dart';
 import 'get_action_request_result.dart';
 import 'get_billing_hub_service_free_hour_balance_args.dart';
@@ -56,11 +57,13 @@ pulumi.Output<GetActionRequestResult> getActionRequestOutput(
   GetActionRequestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getActionRequest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionRequestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getActionRequest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionRequestResult.fromMap);
 }
 
 /// Uses Azure REST API version 2023-11-01-preview.
@@ -68,7 +71,8 @@ pulumi.Output<GetActionRequestResult> getActionRequestOutput(
 /// Other available API versions: 2022-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native testbase [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_testbase_get_billing_hub_service_free_hour_balance_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBillingHubServiceFreeHourBalanceResult> getBillingHubServiceFreeHourBalance(
+Future<GetBillingHubServiceFreeHourBalanceResult>
+getBillingHubServiceFreeHourBalance(
   GetBillingHubServiceFreeHourBalanceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -81,15 +85,18 @@ Future<GetBillingHubServiceFreeHourBalanceResult> getBillingHubServiceFreeHourBa
   return GetBillingHubServiceFreeHourBalanceResult.fromMap(result);
 }
 
-pulumi.Output<GetBillingHubServiceFreeHourBalanceResult> getBillingHubServiceFreeHourBalanceOutput(
+pulumi.Output<GetBillingHubServiceFreeHourBalanceResult>
+getBillingHubServiceFreeHourBalanceOutput(
   GetBillingHubServiceFreeHourBalanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getBillingHubServiceFreeHourBalance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingHubServiceFreeHourBalanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getBillingHubServiceFreeHourBalance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingHubServiceFreeHourBalanceResult.fromMap);
 }
 
 /// Uses Azure REST API version 2023-11-01-preview.
@@ -114,11 +121,13 @@ pulumi.Output<GetBillingHubServiceUsageResult> getBillingHubServiceUsageOutput(
   GetBillingHubServiceUsageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getBillingHubServiceUsage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBillingHubServiceUsageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getBillingHubServiceUsage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBillingHubServiceUsageResult.fromMap);
 }
 
 /// Gets a test base credential Resource
@@ -143,11 +152,13 @@ pulumi.Output<GetCredentialResult> getCredentialOutput(
   GetCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCredentialResult.fromMap);
 }
 
 /// Gets a test base custom image.
@@ -172,11 +183,13 @@ pulumi.Output<GetCustomImageResult> getCustomImageOutput(
   GetCustomImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getCustomImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getCustomImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomImageResult.fromMap);
 }
 
 /// Gets a Test Base CustomerEvent.
@@ -203,11 +216,13 @@ pulumi.Output<GetCustomerEventResult> getCustomerEventOutput(
   GetCustomerEventArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getCustomerEvent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomerEventResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getCustomerEvent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomerEventResult.fromMap);
 }
 
 /// Gets a Test Base Draft Package.
@@ -232,11 +247,13 @@ pulumi.Output<GetDraftPackageResult> getDraftPackageOutput(
   GetDraftPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getDraftPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDraftPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getDraftPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDraftPackageResult.fromMap);
 }
 
 /// Gets draft package path and temp working path with SAS.
@@ -261,11 +278,13 @@ pulumi.Output<GetDraftPackagePathResult> getDraftPackagePathOutput(
   GetDraftPackagePathArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getDraftPackagePath',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDraftPackagePathResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getDraftPackagePath',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDraftPackagePathResult.fromMap);
 }
 
 /// Gets a favorite process for a Test Base Package.
@@ -292,11 +311,13 @@ pulumi.Output<GetFavoriteProcessResult> getFavoriteProcessOutput(
   GetFavoriteProcessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getFavoriteProcess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFavoriteProcessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getFavoriteProcess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFavoriteProcessResult.fromMap);
 }
 
 /// Get image properties under the image definition name created by test base custom image which derived from 'VHD' source.
@@ -321,11 +342,13 @@ pulumi.Output<GetImageDefinitionResult> getImageDefinitionOutput(
   GetImageDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getImageDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getImageDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageDefinitionResult.fromMap);
 }
 
 /// Gets a Test Base Package.
@@ -352,11 +375,13 @@ pulumi.Output<GetPackageResult> getPackageOutput(
   GetPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPackageResult.fromMap);
 }
 
 /// Gets the download URL of a package.
@@ -383,11 +408,13 @@ pulumi.Output<GetPackageDownloadURLResult> getPackageDownloadURLOutput(
   GetPackageDownloadURLArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getPackageDownloadURL',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPackageDownloadURLResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getPackageDownloadURL',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPackageDownloadURLResult.fromMap);
 }
 
 /// Gets a Test Base Account.
@@ -414,11 +441,13 @@ pulumi.Output<GetTestBaseAccountResult> getTestBaseAccountOutput(
   GetTestBaseAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getTestBaseAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestBaseAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getTestBaseAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestBaseAccountResult.fromMap);
 }
 
 /// Gets the file upload URL of a Test Base Account.
@@ -441,15 +470,18 @@ Future<GetTestBaseAccountFileUploadUrlResult> getTestBaseAccountFileUploadUrl(
   return GetTestBaseAccountFileUploadUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetTestBaseAccountFileUploadUrlResult> getTestBaseAccountFileUploadUrlOutput(
+pulumi.Output<GetTestBaseAccountFileUploadUrlResult>
+getTestBaseAccountFileUploadUrlOutput(
   GetTestBaseAccountFileUploadUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getTestBaseAccountFileUploadUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestBaseAccountFileUploadUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getTestBaseAccountFileUploadUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestBaseAccountFileUploadUrlResult.fromMap);
 }
 
 /// Gets the download URL of the test execution console log file.
@@ -459,7 +491,8 @@ pulumi.Output<GetTestBaseAccountFileUploadUrlResult> getTestBaseAccountFileUploa
 /// Other available API versions: 2022-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native testbase [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_testbase_get_test_result_console_log_download_urlargs_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTestResultConsoleLogDownloadURLResult> getTestResultConsoleLogDownloadURL(
+Future<GetTestResultConsoleLogDownloadURLResult>
+getTestResultConsoleLogDownloadURL(
   GetTestResultConsoleLogDownloadURLArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -472,15 +505,18 @@ Future<GetTestResultConsoleLogDownloadURLResult> getTestResultConsoleLogDownload
   return GetTestResultConsoleLogDownloadURLResult.fromMap(result);
 }
 
-pulumi.Output<GetTestResultConsoleLogDownloadURLResult> getTestResultConsoleLogDownloadURLOutput(
+pulumi.Output<GetTestResultConsoleLogDownloadURLResult>
+getTestResultConsoleLogDownloadURLOutput(
   GetTestResultConsoleLogDownloadURLArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getTestResultConsoleLogDownloadURL',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestResultConsoleLogDownloadURLResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getTestResultConsoleLogDownloadURL',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestResultConsoleLogDownloadURLResult.fromMap);
 }
 
 /// Gets the download URL of the test result.
@@ -507,11 +543,13 @@ pulumi.Output<GetTestResultDownloadURLResult> getTestResultDownloadURLOutput(
   GetTestResultDownloadURLArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getTestResultDownloadURL',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestResultDownloadURLResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getTestResultDownloadURL',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestResultDownloadURLResult.fromMap);
 }
 
 /// Gets the download URL of the test execution screen recording.
@@ -534,13 +572,16 @@ Future<GetTestResultVideoDownloadURLResult> getTestResultVideoDownloadURL(
   return GetTestResultVideoDownloadURLResult.fromMap(result);
 }
 
-pulumi.Output<GetTestResultVideoDownloadURLResult> getTestResultVideoDownloadURLOutput(
+pulumi.Output<GetTestResultVideoDownloadURLResult>
+getTestResultVideoDownloadURLOutput(
   GetTestResultVideoDownloadURLArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:testbase:getTestResultVideoDownloadURL',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestResultVideoDownloadURLResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:testbase:getTestResultVideoDownloadURL',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestResultVideoDownloadURLResult.fromMap);
 }

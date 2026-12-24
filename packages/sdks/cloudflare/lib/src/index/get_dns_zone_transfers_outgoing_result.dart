@@ -1,44 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDnsZoneTransfersOutgoing.
-class GetDnsZoneTransfersOutgoingResult {
+class const GetDnsZoneTransfersOutgoingResult({
   /// The time for a specific event.
-  final String? checkedTime;
+  final String? checkedTime,
+
   /// The time for a specific event.
-  final String? createdTime;
+  final String? createdTime,
+
   /// The ID of this resource.
-  final String? id;
+  final String? id,
+
   /// The time for a specific event.
-  final String? lastTransferredTime;
+  final String? lastTransferredTime,
+
   /// Zone name.
-  final String? name;
+  final String? name,
+
   /// A list of peer tags.
-  final List<String>? peers;
+  final List<String>? peers,
+
   /// The serial number of the SOA for the given zone.
-  final double? soaSerial;
-  final String? zoneId;
-
-  /// Creates a new [GetDnsZoneTransfersOutgoingResult].
-  /// [checkedTime] The time for a specific event.
-  /// [createdTime] The time for a specific event.
-  /// [id] The ID of this resource.
-  /// [lastTransferredTime] The time for a specific event.
-  /// [name] Zone name.
-  /// [peers] A list of peer tags.
-  /// [soaSerial] The serial number of the SOA for the given zone.
-  /// [zoneId] Optional.
-  const GetDnsZoneTransfersOutgoingResult({
-    this.checkedTime,
-    this.createdTime,
-    this.id,
-    this.lastTransferredTime,
-    this.name,
-    this.peers,
-    this.soaSerial,
-    this.zoneId,
-  });
-
+  final double? soaSerial,
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'checkedTime': ?checkedTime,
@@ -52,16 +39,28 @@ class GetDnsZoneTransfersOutgoingResult {
     };
   }
 
-  factory GetDnsZoneTransfersOutgoingResult.fromMap(Map<String, dynamic> map) {
-    return GetDnsZoneTransfersOutgoingResult(
-      checkedTime: (() { final guardedValue = map['checkedTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTime: (() { final guardedValue = map['createdTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastTransferredTime: (() { final guardedValue = map['lastTransferredTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peers: (() { final guardedValue = map['peers']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      soaSerial: (() { final guardedValue = map['soaSerial']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkedTime: pulumi.decodeOptional(
+        map['checkedTime'],
+        pulumi.decodeString,
+      ),
+      createdTime: pulumi.decodeOptional(
+        map['createdTime'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastTransferredTime: pulumi.decodeOptional(
+        map['lastTransferredTime'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      peers: pulumi.decodeOptional(
+        map['peers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      soaSerial: pulumi.decodeOptional(map['soaSerial'], pulumi.decodeNumber),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

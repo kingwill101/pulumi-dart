@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'entry_args.dart';
 import 'entry_bigquery_date_sharded_spec.dart';
 import 'entry_bigquery_table_spec.dart';
@@ -821,10 +822,13 @@ class Entry extends pulumi.CustomResource {
   /// Specification for a group of BigQuery tables with name pattern [prefix]YYYYMMDD.
   /// Context: https://cloud.google.com/bigquery/docs/partitioned-tables#partitioning_versus_sharding.
   /// Structure is documented below.
-  late final pulumi.Output<List<EntryBigqueryDateShardedSpec>> bigqueryDateShardedSpecs;
+  late final pulumi.Output<List<EntryBigqueryDateShardedSpec>>
+  bigqueryDateShardedSpecs;
+
   /// Specification that applies to a BigQuery table. This is only valid on entries of type TABLE.
   /// Structure is documented below.
   late final pulumi.Output<List<EntryBigqueryTableSpec>> bigqueryTableSpecs;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -832,20 +836,27 @@ class Entry extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Entry description, which can consist of several sentences or paragraphs that describe entry contents.
   late final pulumi.Output<String?> description;
+
   /// Display information such as title and description. A short name to identify the entry,
   /// for example, "Analytics Data - Jan 2011".
   late final pulumi.Output<String?> displayName;
+
   /// The name of the entry group this entry is in.
   late final pulumi.Output<String> entryGroup;
+
   /// The id of the entry to create.
   late final pulumi.Output<String> entryId;
+
   /// Specification that applies to a Cloud Storage fileset. This is only valid on entries of type FILESET.
   /// Structure is documented below.
   late final pulumi.Output<EntryGcsFilesetSpec?> gcsFilesetSpec;
+
   /// This field indicates the entry's source system that Data Catalog integrates with, such as BigQuery or Pub/Sub.
   late final pulumi.Output<String> integratedSystem;
+
   /// The resource this metadata entry refers to.
   /// For Google Cloud Platform resources, linkedResource is the full name of the resource.
   /// For example, the linkedResource for a table resource from BigQuery is:
@@ -853,23 +864,28 @@ class Entry extends pulumi.CustomResource {
   /// Output only when Entry is of type in the EntryType enum. For entries with userSpecifiedType,
   /// this field is optional and defaults to an empty string.
   late final pulumi.Output<String> linkedResource;
+
   /// The Data Catalog resource name of the entry in URL format.
   /// Example: projects/{project_id}/locations/{location}/entryGroups/{entryGroupId}/entries/{entryId}.
   /// Note that this Entry and its child resources may not actually be stored in the location in this name.
   late final pulumi.Output<String> name;
+
   /// Schema of the entry (e.g. BigQuery, GoogleSQL, Avro schema), as a json string. An entry might not have any schema
   /// attached to it. See
   /// https://cloud.google.com/data-catalog/docs/reference/rest/v1/projects.locations.entryGroups.entries#schema
   /// for what fields this schema can contain.
   late final pulumi.Output<String?> schema;
+
   /// The type of the entry. Only used for Entries with types in the EntryType enum.
   /// Currently, only FILESET enum value is allowed. All other entries created through Data Catalog must use userSpecifiedType.
   /// Possible values are: `FILESET`.
   late final pulumi.Output<String?> type;
+
   /// This field indicates the entry's source system that Data Catalog does not integrate with.
   /// userSpecifiedSystem strings must begin with a letter or underscore and can only contain letters, numbers,
   /// and underscores; are case insensitive; must be at least 1 character and at most 64 characters long.
   late final pulumi.Output<String?> userSpecifiedSystem;
+
   /// Entry type if it does not fit any of the input-allowed values listed in EntryType enum above.
   /// When creating an entry, users should check the enum values first, if nothing matches the entry
   /// to be created, then provide a custom value, for example "mySpecialType".
@@ -881,24 +897,42 @@ class Entry extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Entry]. {@macro pulumi_datacatalog_entry_entry_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Entry(
-    String name, {
-    EntryArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:datacatalog/entry:Entry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    bigqueryDateShardedSpecs = registerOutput<List<EntryBigqueryDateShardedSpec>>('bigqueryDateShardedSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryBigqueryDateShardedSpec>(guardedValue, (value) => EntryBigqueryDateShardedSpec.fromMap((value as Map).cast<String, dynamic>())); });
-    bigqueryTableSpecs = registerOutput<List<EntryBigqueryTableSpec>>('bigqueryTableSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryBigqueryTableSpec>(guardedValue, (value) => EntryBigqueryTableSpec.fromMap((value as Map).cast<String, dynamic>())); });
+  Entry(String name, {EntryArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:datacatalog/entry:Entry',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    bigqueryDateShardedSpecs =
+        registerOutput<List<EntryBigqueryDateShardedSpec>>(
+          'bigqueryDateShardedSpecs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EntryBigqueryDateShardedSpec.fromMap,
+            ),
+          ),
+        );
+    bigqueryTableSpecs = registerOutput<List<EntryBigqueryTableSpec>>(
+      'bigqueryTableSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntryBigqueryTableSpec.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     entryGroup = registerOutput<String>('entryGroup');
     entryId = registerOutput<String>('entryId');
-    gcsFilesetSpec = registerOutput<EntryGcsFilesetSpec?>('gcsFilesetSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntryGcsFilesetSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsFilesetSpec = registerOutput<EntryGcsFilesetSpec?>(
+      'gcsFilesetSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntryGcsFilesetSpec.fromMap),
+    );
     integratedSystem = registerOutput<String>('integratedSystem');
     linkedResource = registerOutput<String>('linkedResource');
     this.name = registerOutput<String>('name');
@@ -927,19 +961,40 @@ class Entry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/entry:Entry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bigqueryDateShardedSpecs = registerOutput<List<EntryBigqueryDateShardedSpec>>('bigqueryDateShardedSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryBigqueryDateShardedSpec>(guardedValue, (value) => EntryBigqueryDateShardedSpec.fromMap((value as Map).cast<String, dynamic>())); });
-    bigqueryTableSpecs = registerOutput<List<EntryBigqueryTableSpec>>('bigqueryTableSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryBigqueryTableSpec>(guardedValue, (value) => EntryBigqueryTableSpec.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:datacatalog/entry:Entry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bigqueryDateShardedSpecs =
+        registerOutput<List<EntryBigqueryDateShardedSpec>>(
+          'bigqueryDateShardedSpecs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EntryBigqueryDateShardedSpec.fromMap,
+            ),
+          ),
+        );
+    bigqueryTableSpecs = registerOutput<List<EntryBigqueryTableSpec>>(
+      'bigqueryTableSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntryBigqueryTableSpec.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     entryGroup = registerOutput<String>('entryGroup');
     entryId = registerOutput<String>('entryId');
-    gcsFilesetSpec = registerOutput<EntryGcsFilesetSpec?>('gcsFilesetSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntryGcsFilesetSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsFilesetSpec = registerOutput<EntryGcsFilesetSpec?>(
+      'gcsFilesetSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntryGcsFilesetSpec.fromMap),
+    );
     integratedSystem = registerOutput<String>('integratedSystem');
     linkedResource = registerOutput<String>('linkedResource');
     this.name = registerOutput<String>('name');
@@ -958,17 +1013,38 @@ class Entry extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bigqueryDateShardedSpecs = registerOutput<List<EntryBigqueryDateShardedSpec>>('bigqueryDateShardedSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryBigqueryDateShardedSpec>(guardedValue, (value) => EntryBigqueryDateShardedSpec.fromMap((value as Map).cast<String, dynamic>())); });
-    bigqueryTableSpecs = registerOutput<List<EntryBigqueryTableSpec>>('bigqueryTableSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EntryBigqueryTableSpec>(guardedValue, (value) => EntryBigqueryTableSpec.fromMap((value as Map).cast<String, dynamic>())); });
+    bigqueryDateShardedSpecs =
+        registerOutput<List<EntryBigqueryDateShardedSpec>>(
+          'bigqueryDateShardedSpecs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EntryBigqueryDateShardedSpec.fromMap,
+            ),
+          ),
+        );
+    bigqueryTableSpecs = registerOutput<List<EntryBigqueryTableSpec>>(
+      'bigqueryTableSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EntryBigqueryTableSpec.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     entryGroup = registerOutput<String>('entryGroup');
     entryId = registerOutput<String>('entryId');
-    gcsFilesetSpec = registerOutput<EntryGcsFilesetSpec?>('gcsFilesetSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntryGcsFilesetSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    gcsFilesetSpec = registerOutput<EntryGcsFilesetSpec?>(
+      'gcsFilesetSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntryGcsFilesetSpec.fromMap),
+    );
     integratedSystem = registerOutput<String>('integratedSystem');
     linkedResource = registerOutput<String>('linkedResource');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     schema = registerOutput<String?>('schema');
     type = registerOutput<String?>('type');
     userSpecifiedSystem = registerOutput<String?>('userSpecifiedSystem');

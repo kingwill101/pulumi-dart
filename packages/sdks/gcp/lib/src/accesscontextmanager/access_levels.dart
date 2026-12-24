@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_levels_access_level.dart';
 import 'access_levels_args.dart';
 import 'access_levels_state.dart';
@@ -485,6 +486,7 @@ class AccessLevels extends pulumi.CustomResource {
   /// The desired Access Levels that should replace all existing Access Levels in the Access Policy.
   /// Structure is documented below.
   late final pulumi.Output<List<AccessLevelsAccessLevel>?> accessLevels;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -492,6 +494,7 @@ class AccessLevels extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The AccessPolicy this AccessLevel lives in.
   /// Format: accessPolicies/{policy_id}
   late final pulumi.Output<String> parent;
@@ -505,12 +508,19 @@ class AccessLevels extends pulumi.CustomResource {
     AccessLevelsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/accessLevels:AccessLevels',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    accessLevels = registerOutput<List<AccessLevelsAccessLevel>?>('accessLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessLevelsAccessLevel>(guardedValue, (value) => AccessLevelsAccessLevel.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:accesscontextmanager/accessLevels:AccessLevels',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    accessLevels = registerOutput<List<AccessLevelsAccessLevel>?>(
+      'accessLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessLevelsAccessLevel.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     parent = registerOutput<String>('parent');
   }
@@ -534,12 +544,19 @@ class AccessLevels extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/accessLevels:AccessLevels',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessLevels = registerOutput<List<AccessLevelsAccessLevel>?>('accessLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessLevelsAccessLevel>(guardedValue, (value) => AccessLevelsAccessLevel.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:accesscontextmanager/accessLevels:AccessLevels',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessLevels = registerOutput<List<AccessLevelsAccessLevel>?>(
+      'accessLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessLevelsAccessLevel.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     parent = registerOutput<String>('parent');
   }
@@ -553,7 +570,14 @@ class AccessLevels extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessLevels = registerOutput<List<AccessLevelsAccessLevel>?>('accessLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessLevelsAccessLevel>(guardedValue, (value) => AccessLevelsAccessLevel.fromMap((value as Map).cast<String, dynamic>())); });
+    accessLevels = registerOutput<List<AccessLevelsAccessLevel>?>(
+      'accessLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessLevelsAccessLevel.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     parent = registerOutput<String>('parent');
   }

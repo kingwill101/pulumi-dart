@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ModuleModuleLinkHash {
+class const ModuleModuleLinkHash({
   /// Specifies the algorithm used for the hash content.
-  final pulumi.Input<String> algorithm;
+  required final pulumi.Input<String> algorithm,
+
   /// The hash value of the content.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ModuleModuleLinkHash].
-  /// [algorithm] Specifies the algorithm used for the hash content.
-  /// [value] The hash value of the content.
-  const ModuleModuleLinkHash({
-    required this.algorithm,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'algorithm': algorithm,
-      'value': value,
-    };
+    return <String, dynamic>{'algorithm': algorithm, 'value': value};
   }
 
-  factory ModuleModuleLinkHash.fromMap(Map<String, dynamic> map) {
-    return ModuleModuleLinkHash(
-      algorithm: pulumi.Input.fromValue(map['algorithm'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeInput(map['algorithm'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

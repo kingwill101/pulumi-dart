@@ -2,36 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BigQueryExportIocMatchesSettings {
+class const BigQueryExportIocMatchesSettings({
   /// (Output)
   /// The data freshness of the given export which represents the time bucket at
   /// which the latest event was exported.
-  final pulumi.Input<String?>? dataFreshnessTime;
+  final pulumi.Input<String?>? dataFreshnessTime,
+
   /// (Output)
   /// The stored data volume of all the exports.
-  final pulumi.Input<String?>? dataVolume;
+  final pulumi.Input<String?>? dataVolume,
+
   /// Whether the data source is enabled for export.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// (Output)
   /// The latest export job state.
-  final pulumi.Input<String?>? latestExportJobState;
+  final pulumi.Input<String?>? latestExportJobState,
+
   /// The retention period for the data source in days.
-  final pulumi.Input<int> retentionDays;
-
-  /// Creates a new [BigQueryExportIocMatchesSettings].
-  /// [dataFreshnessTime] (Output)
-  /// [dataVolume] (Output)
-  /// [enabled] Whether the data source is enabled for export.
-  /// [latestExportJobState] (Output)
-  /// [retentionDays] The retention period for the data source in days.
-  const BigQueryExportIocMatchesSettings({
-    this.dataFreshnessTime,
-    this.dataVolume,
-    required this.enabled,
-    this.latestExportJobState,
-    required this.retentionDays,
-  });
-
+  required final pulumi.Input<int> retentionDays,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataFreshnessTime': ?dataFreshnessTime,
@@ -42,13 +32,22 @@ class BigQueryExportIocMatchesSettings {
     };
   }
 
-  factory BigQueryExportIocMatchesSettings.fromMap(Map<String, dynamic> map) {
-    return BigQueryExportIocMatchesSettings(
-      dataFreshnessTime: (() { final guardedValue = map['dataFreshnessTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataVolume: (() { final guardedValue = map['dataVolume']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      latestExportJobState: (() { final guardedValue = map['latestExportJobState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retentionDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retentionDays'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataFreshnessTime: pulumi.decodeOptionalInput(
+        map['dataFreshnessTime'],
+        pulumi.decodeString,
+      ),
+      dataVolume: pulumi.decodeOptionalInput(
+        map['dataVolume'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      latestExportJobState: pulumi.decodeOptionalInput(
+        map['latestExportJobState'],
+        pulumi.decodeString,
+      ),
+      retentionDays: pulumi.decodeInput(map['retentionDays'], pulumi.decodeInt),
     );
   }
 }

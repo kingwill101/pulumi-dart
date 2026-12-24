@@ -1,40 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_recurrence_period.dart';
 
 /// The schedule associated with a report.
-class ReportSchedule {
+class const ReportSchedule({
   /// The schedule recurrence.
-  final pulumi.Input<dynamic> recurrence;
+  required final pulumi.Input<dynamic> recurrence,
+
   /// Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date.
-  final pulumi.Input<ReportRecurrencePeriod?>? recurrencePeriod;
+  final pulumi.Input<ReportRecurrencePeriod?>? recurrencePeriod,
+
   /// The status of the schedule. Whether active or not. If inactive, the report's scheduled execution is paused.
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [ReportSchedule].
-  /// [recurrence] The schedule recurrence.
-  /// [recurrencePeriod] Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date.
-  /// [status] The status of the schedule. Whether active or not. If inactive, the report's scheduled execution is paused.
-  const ReportSchedule({
-    required this.recurrence,
-    this.recurrencePeriod,
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'recurrence': recurrence,
-      'recurrencePeriod': ?pulumi.Input.mapOptionalInputValue<ReportRecurrencePeriod, Map<String, dynamic>>(recurrencePeriod, (value) => value.toMap()),
+      'recurrencePeriod':
+          ?pulumi.Input.mapOptionalInputValue<
+            ReportRecurrencePeriod,
+            Map<String, dynamic>
+          >(recurrencePeriod, (value) => value.toMap()),
       'status': ?status,
     };
   }
 
-  factory ReportSchedule.fromMap(Map<String, dynamic> map) {
-    return ReportSchedule(
-      recurrence: pulumi.Input.fromValue(map['recurrence']),
-      recurrencePeriod: (() { final guardedValue = map['recurrencePeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ReportRecurrencePeriod.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recurrence: pulumi.decodeInput(map['recurrence'], (value) => value),
+      recurrencePeriod: pulumi.decodeOptionalObjectInput(
+        map['recurrencePeriod'],
+        ReportRecurrencePeriod.fromMap,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The download status of the virtual hard disk
-class VirtualHardDiskDownloadStatusResponse {
+class const VirtualHardDiskDownloadStatusResponse({
   /// The downloaded sized of the virtual hard disk in MB
-  final pulumi.Input<double?>? downloadedSizeInMB;
+  final pulumi.Input<double?>? downloadedSizeInMB,
+
   /// The progress of the operation in percentage
-  final pulumi.Input<double?>? progressPercentage;
+  final pulumi.Input<double?>? progressPercentage,
+
   /// The status of Uploading virtual hard disk [Succeeded, Failed, InProgress]
-  final pulumi.Input<String> status;
-
-  /// Creates a new [VirtualHardDiskDownloadStatusResponse].
-  /// [downloadedSizeInMB] The downloaded sized of the virtual hard disk in MB
-  /// [progressPercentage] The progress of the operation in percentage
-  /// [status] The status of Uploading virtual hard disk [Succeeded, Failed, InProgress]
-  const VirtualHardDiskDownloadStatusResponse({
-    this.downloadedSizeInMB,
-    this.progressPercentage,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'downloadedSizeInMB': ?downloadedSizeInMB,
@@ -29,11 +21,17 @@ class VirtualHardDiskDownloadStatusResponse {
     };
   }
 
-  factory VirtualHardDiskDownloadStatusResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualHardDiskDownloadStatusResponse(
-      downloadedSizeInMB: (() { final guardedValue = map['downloadedSizeInMB']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      progressPercentage: (() { final guardedValue = map['progressPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      downloadedSizeInMB: pulumi.decodeOptionalInput(
+        map['downloadedSizeInMB'],
+        pulumi.decodeNumber,
+      ),
+      progressPercentage: pulumi.decodeOptionalInput(
+        map['progressPercentage'],
+        pulumi.decodeNumber,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

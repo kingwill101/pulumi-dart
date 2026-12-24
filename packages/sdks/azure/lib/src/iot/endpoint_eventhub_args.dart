@@ -6,52 +6,38 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EndpointEventhub.
 /// {@endtemplate}
 /// {@macro pulumi_iot_endpoint_eventhub_endpoint_eventhub_args_doc}
-class EndpointEventhubArgs {
+class const EndpointEventhubArgs({
   /// Type used to authenticate against the Event Hub endpoint. Possible values are `keyBased` and `identityBased`. Defaults to `keyBased`.
-  final pulumi.Input<String?>? authenticationType;
+  final pulumi.Input<String?>? authenticationType,
+
   /// The connection string for the endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `keyBased`.
-  final pulumi.Input<String?>? connectionString;
+  final pulumi.Input<String?>? connectionString,
+
   /// URI of the Event Hubs Namespace endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  final pulumi.Input<String?>? endpointUri;
+  final pulumi.Input<String?>? endpointUri,
+
   /// Name of the Event Hub. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  final pulumi.Input<String?>? entityPath;
+  final pulumi.Input<String?>? entityPath,
+
   /// ID of the User Managed Identity used to authenticate against the Event Hub endpoint.
   ///
   /// &gt; **Note:** `identityId` can only be specified when `authenticationType` is `identityBased`. It must be one of the `identityIds` of the Iot Hub. If not specified when `authenticationType` is `identityBased`, System Assigned Managed Identity of the Iot Hub will be used.
-  final pulumi.Input<String?>? identityId;
+  final pulumi.Input<String?>? identityId,
+
   /// The IoTHub ID for the endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String> iothubId;
+  required final pulumi.Input<String> iothubId,
+
   /// The name of the endpoint. The name must be unique across endpoint types. The following names are reserved: `events`, `operationsMonitoringEvents`, `fileNotifications` and `$default`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group under which the Event Hub has been created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The subscription ID for the endpoint.
   ///
   /// &gt; **Note:** When `subscriptionId` isn't specified it will be set to the subscription ID of the IoT Hub resource.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [EndpointEventhubArgs].
-  /// [authenticationType] Type used to authenticate against the Event Hub endpoint. Possible values are `keyBased` and `identityBased`. Defaults to `keyBased`.
-  /// [connectionString] The connection string for the endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `keyBased`.
-  /// [endpointUri] URI of the Event Hubs Namespace endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  /// [entityPath] Name of the Event Hub. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  /// [identityId] ID of the User Managed Identity used to authenticate against the Event Hub endpoint.
-  /// [iothubId] The IoTHub ID for the endpoint. Changing this forces a new resource to be created.
-  /// [name] The name of the endpoint. The name must be unique across endpoint types. The following names are reserved: `events`, `operationsMonitoringEvents`, `fileNotifications` and `$default`. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group under which the Event Hub has been created. Changing this forces a new resource to be created.
-  /// [subscriptionId] The subscription ID for the endpoint.
-  const EndpointEventhubArgs({
-    this.authenticationType,
-    this.connectionString,
-    this.endpointUri,
-    this.entityPath,
-    this.identityId,
-    required this.iothubId,
-    this.name,
-    required this.resourceGroupName,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationType': ?authenticationType,
@@ -66,17 +52,38 @@ class EndpointEventhubArgs {
     };
   }
 
-  factory EndpointEventhubArgs.fromMap(Map<String, dynamic> map) {
-    return EndpointEventhubArgs(
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointUri: (() { final guardedValue = map['endpointUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityPath: (() { final guardedValue = map['entityPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityId: (() { final guardedValue = map['identityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iothubId: pulumi.Input.fromValue(map['iothubId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      endpointUri: pulumi.decodeOptionalInput(
+        map['endpointUri'],
+        pulumi.decodeString,
+      ),
+      entityPath: pulumi.decodeOptionalInput(
+        map['entityPath'],
+        pulumi.decodeString,
+      ),
+      identityId: pulumi.decodeOptionalInput(
+        map['identityId'],
+        pulumi.decodeString,
+      ),
+      iothubId: pulumi.decodeInput(map['iothubId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

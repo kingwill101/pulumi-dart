@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHttpHealthCheck.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_http_health_check_compute_v1_args_doc}
-class GetHttpHealthCheckComputeV1Args {
-  final pulumi.Input<String> httpHealthCheck;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHttpHealthCheckComputeV1Args].
-  /// [httpHealthCheck] Required.
-  /// [project] Optional.
-  const GetHttpHealthCheckComputeV1Args({
-    required this.httpHealthCheck,
-    this.project,
-  });
-
+class const GetHttpHealthCheckComputeV1Args({
+  required final pulumi.Input<String> httpHealthCheck,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpHealthCheck': httpHealthCheck,
@@ -25,10 +17,13 @@ class GetHttpHealthCheckComputeV1Args {
     };
   }
 
-  factory GetHttpHealthCheckComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetHttpHealthCheckComputeV1Args(
-      httpHealthCheck: pulumi.Input.fromValue(map['httpHealthCheck'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpHealthCheck: pulumi.decodeInput(
+        map['httpHealthCheck'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

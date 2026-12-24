@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ID of the config module.
-enum EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unspecifiedTaskModule("UNSPECIFIED_TASK_MODULE"),
   label("LABEL"),
   errorHandling("ERROR_HANDLING"),
@@ -23,16 +25,31 @@ enum EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId implements pulumi.Pulu
   cloudSql("CLOUD_SQL"),
   genericConnectorTask("GENERIC_CONNECTOR_TASK");
 
-  const EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId fromValue(String value) {
-    for (final item in EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId value: $value');
-  }
+  static EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId fromValue(
+    String value,
+  ) => switch (value) {
+    "UNSPECIFIED_TASK_MODULE" => .unspecifiedTaskModule,
+    "LABEL" => .label,
+    "ERROR_HANDLING" => .errorHandling,
+    "TASK_PARAM_TABLE" => .taskParamTable,
+    "TASK_PARAM_FORM" => .taskParamForm,
+    "PRECONDITION" => .precondition,
+    "SCRIPT_EDITOR" => .scriptEditor,
+    "RPC" => .rpc,
+    "TASK_SUMMARY" => .taskSummary,
+    "SUSPENSION" => .suspension,
+    "RPC_TYPED" => .rpcTyped,
+    "SUB_WORKFLOW" => .subWorkflow,
+    "APPS_SCRIPT_NAVIGATOR" => .appsScriptNavigator,
+    "SUB_WORKFLOW_FOR_EACH_LOOP" => .subWorkflowForEachLoop,
+    "FIELD_MAPPING" => .fieldMapping,
+    "README" => .readme,
+    "REST_CALLER" => .restCaller,
+    "SUB_WORKFLOW_SCATTER_GATHER" => .subWorkflowScatterGather,
+    "CLOUD_SQL" => .cloudSql,
+    "GENERIC_CONNECTOR_TASK" => .genericConnectorTask,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmEventbusProtoTaskUiModuleConfigModuleId value: $value',
+    ),
+  };
 }

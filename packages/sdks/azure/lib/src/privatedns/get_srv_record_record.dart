@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSrvRecordRecord {
+class const GetSrvRecordRecord({
   /// Port the service is listening on.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Priority of the SRV record.
-  final pulumi.Input<int> priority;
+  required final pulumi.Input<int> priority,
+
   /// FQDN of the service.
-  final pulumi.Input<String> target;
+  required final pulumi.Input<String> target,
+
   /// Weight of the SRV record.
-  final pulumi.Input<int> weight;
-
-  /// Creates a new [GetSrvRecordRecord].
-  /// [port] Port the service is listening on.
-  /// [priority] Priority of the SRV record.
-  /// [target] FQDN of the service.
-  /// [weight] Weight of the SRV record.
-  const GetSrvRecordRecord({
-    required this.port,
-    required this.priority,
-    required this.target,
-    required this.weight,
-  });
-
+  required final pulumi.Input<int> weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'port': port,
@@ -33,12 +24,12 @@ class GetSrvRecordRecord {
     };
   }
 
-  factory GetSrvRecordRecord.fromMap(Map<String, dynamic> map) {
-    return GetSrvRecordRecord(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      priority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['priority'])),
-      target: pulumi.Input.fromValue(map['target'] as String),
-      weight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeInt),
+      target: pulumi.decodeInput(map['target'], pulumi.decodeString),
+      weight: pulumi.decodeInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

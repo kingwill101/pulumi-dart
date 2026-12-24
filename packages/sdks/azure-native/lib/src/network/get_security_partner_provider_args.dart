@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityPartnerProvider.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_security_partner_provider_args_doc}
-class GetSecurityPartnerProviderArgs {
+class const GetSecurityPartnerProviderArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Security Partner Provider.
-  final pulumi.Input<String> securityPartnerProviderName;
-
-  /// Creates a new [GetSecurityPartnerProviderArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [securityPartnerProviderName] The name of the Security Partner Provider.
-  const GetSecurityPartnerProviderArgs({
-    required this.resourceGroupName,
-    required this.securityPartnerProviderName,
-  });
-
+  required final pulumi.Input<String> securityPartnerProviderName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSecurityPartnerProviderArgs {
     };
   }
 
-  factory GetSecurityPartnerProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityPartnerProviderArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityPartnerProviderName: pulumi.Input.fromValue(map['securityPartnerProviderName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityPartnerProviderName: pulumi.decodeInput(
+        map['securityPartnerProviderName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -7,24 +7,18 @@ import 'custom.dart';
 /// Arguments for providerValue.
 /// {@endtemplate}
 /// {@macro pulumi_index_provider_value_args_doc}
-class ProviderValueArgs {
-  final pulumi.Input<Custom> self;
-
-  /// Creates a new [ProviderValueArgs].
-  /// [self] Required.
-  const ProviderValueArgs({
-    required this.self,
-  });
-
+class const ProviderValueArgs({
+  required final pulumi.Input<Custom> self,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '__self__': self,
     };
   }
 
-  factory ProviderValueArgs.fromMap(Map<String, dynamic> map) {
-    return ProviderValueArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as Custom),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(map['__self__'], (value) => value as Custom),
     );
   }
 }

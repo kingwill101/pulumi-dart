@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRole.
 /// {@endtemplate}
 /// {@macro pulumi_iam_v1_get_role_args_doc}
-class GetRoleArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> roleId;
-
-  /// Creates a new [GetRoleArgs].
-  /// [project] Optional.
-  /// [roleId] Required.
-  const GetRoleArgs({
-    this.project,
-    required this.roleId,
-  });
-
+class const GetRoleArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> roleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'roleId': roleId,
-    };
+    return <String, dynamic>{'project': ?project, 'roleId': roleId};
   }
 
-  factory GetRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoleArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
     );
   }
 }

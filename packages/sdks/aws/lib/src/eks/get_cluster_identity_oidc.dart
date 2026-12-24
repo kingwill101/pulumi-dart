@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterIdentityOidc {
+class const GetClusterIdentityOidc({
   /// Issuer URL for the OpenID Connect identity provider.
-  final pulumi.Input<String> issuer;
-
-  /// Creates a new [GetClusterIdentityOidc].
-  /// [issuer] Issuer URL for the OpenID Connect identity provider.
-  const GetClusterIdentityOidc({
-    required this.issuer,
-  });
-
+  required final pulumi.Input<String> issuer,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'issuer': issuer,
-    };
+    return <String, dynamic>{'issuer': issuer};
   }
 
-  factory GetClusterIdentityOidc.fromMap(Map<String, dynamic> map) {
-    return GetClusterIdentityOidc(
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString));
   }
 }

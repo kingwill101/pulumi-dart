@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates whether to setup logical replication on source server, if needed.
-enum LogicalReplicationOnSourceServer implements pulumi.PulumiEnum<String> {
+enum LogicalReplicationOnSourceServer(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   true_("True"),
   false_("False");
 
-  const LogicalReplicationOnSourceServer(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LogicalReplicationOnSourceServer fromValue(String value) {
-    for (final item in LogicalReplicationOnSourceServer.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LogicalReplicationOnSourceServer value: $value');
-  }
+  static LogicalReplicationOnSourceServer fromValue(String value) =>
+      switch (value) {
+        "True" => .true_,
+        "False" => .false_,
+        _ => throw ArgumentError(
+          'Unknown LogicalReplicationOnSourceServer value: $value',
+        ),
+      };
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a namespaced resource in Kubernetes.
-class NamespacedNameResponse {
+class const NamespacedNameResponse({
   /// Optional. The name of the Kubernetes resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Optional. The Namespace of the Kubernetes resource.
-  final pulumi.Input<String> namespace;
-
-  /// Creates a new [NamespacedNameResponse].
-  /// [name] Optional. The name of the Kubernetes resource.
-  /// [namespace] Optional. The Namespace of the Kubernetes resource.
-  const NamespacedNameResponse({
-    required this.name,
-    required this.namespace,
-  });
-
+  required final pulumi.Input<String> namespace,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'namespace': namespace,
-    };
+    return <String, dynamic>{'name': name, 'namespace': namespace};
   }
 
-  factory NamespacedNameResponse.fromMap(Map<String, dynamic> map) {
-    return NamespacedNameResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
     );
   }
 }

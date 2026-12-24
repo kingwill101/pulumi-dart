@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'link_args.dart';
 import 'link_link_configuration.dart';
 import 'link_state.dart';
@@ -593,24 +594,33 @@ import 'link_state.dart';
 class Link extends pulumi.CustomResource {
   /// ARN of the link.
   late final pulumi.Output<String> arn;
+
   /// Label that is assigned to this link.
   late final pulumi.Output<String> label;
+
   /// Human-readable name to use to identify this source account when you are viewing data from it in the monitoring account.
   late final pulumi.Output<String> labelTemplate;
+
   /// Configuration for creating filters that specify that only some metric namespaces or log groups are to be shared from the source account to the monitoring account. See `linkConfiguration` Block for details.
   late final pulumi.Output<LinkLinkConfiguration?> linkConfiguration;
+
   /// ID string that AWS generated as part of the link ARN.
   late final pulumi.Output<String> linkId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Types of data that the source account shares with the monitoring account.
   late final pulumi.Output<List<String>> resourceTypes;
+
   /// ARN of the sink that is used for this link.
   late final pulumi.Output<String> sinkArn;
+
   /// Identifier of the sink to use to create this link.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> sinkIdentifier;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -619,27 +629,46 @@ class Link extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Link]. {@macro pulumi_oam_link_link_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Link(
-    String name, {
-    LinkArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:oam/link:Link',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Link(String name, {LinkArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:oam/link:Link',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     label = registerOutput<String>('label');
     labelTemplate = registerOutput<String>('labelTemplate');
-    linkConfiguration = registerOutput<LinkLinkConfiguration?>('linkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linkConfiguration = registerOutput<LinkLinkConfiguration?>(
+      'linkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinkLinkConfiguration.fromMap),
+    );
     linkId = registerOutput<String>('linkId');
     region = registerOutput<String>('region');
-    resourceTypes = registerOutput<List<String>>('resourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceTypes = registerOutput<List<String>>(
+      'resourceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sinkArn = registerOutput<String>('sinkArn');
     sinkIdentifier = registerOutput<String>('sinkIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Link] resource's state with the given [name] and [id].
@@ -661,22 +690,44 @@ class Link extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:oam/link:Link',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:oam/link:Link',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     label = registerOutput<String>('label');
     labelTemplate = registerOutput<String>('labelTemplate');
-    linkConfiguration = registerOutput<LinkLinkConfiguration?>('linkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linkConfiguration = registerOutput<LinkLinkConfiguration?>(
+      'linkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinkLinkConfiguration.fromMap),
+    );
     linkId = registerOutput<String>('linkId');
     region = registerOutput<String>('region');
-    resourceTypes = registerOutput<List<String>>('resourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceTypes = registerOutput<List<String>>(
+      'resourceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sinkArn = registerOutput<String>('sinkArn');
     sinkIdentifier = registerOutput<String>('sinkIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Link] resource.
@@ -691,13 +742,35 @@ class Link extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     label = registerOutput<String>('label');
     labelTemplate = registerOutput<String>('labelTemplate');
-    linkConfiguration = registerOutput<LinkLinkConfiguration?>('linkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linkConfiguration = registerOutput<LinkLinkConfiguration?>(
+      'linkConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LinkLinkConfiguration.fromMap),
+    );
     linkId = registerOutput<String>('linkId');
     region = registerOutput<String>('region');
-    resourceTypes = registerOutput<List<String>>('resourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceTypes = registerOutput<List<String>>(
+      'resourceTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sinkArn = registerOutput<String>('sinkArn');
     sinkIdentifier = registerOutput<String>('sinkIdentifier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

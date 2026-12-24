@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering FirewallRule resources.
-class FirewallRuleState {
+class const FirewallRuleState({
   /// The end IP address of the Mongo Cluster Firewall Rule.
-  final pulumi.Input<String?>? endIpAddress;
+  final pulumi.Input<String?>? endIpAddress,
+
   /// The ID of the Mongo Cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? mongoClusterId;
+  final pulumi.Input<String?>? mongoClusterId,
+
   /// The name of the Mongo Cluster Firewall Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The start IP address of the Mongo Cluster Firewall Rule.
-  final pulumi.Input<String?>? startIpAddress;
-
-  /// Creates a new [FirewallRuleState].
-  /// [endIpAddress] The end IP address of the Mongo Cluster Firewall Rule.
-  /// [mongoClusterId] The ID of the Mongo Cluster. Changing this forces a new resource to be created.
-  /// [name] The name of the Mongo Cluster Firewall Rule. Changing this forces a new resource to be created.
-  /// [startIpAddress] The start IP address of the Mongo Cluster Firewall Rule.
-  const FirewallRuleState({
-    this.endIpAddress,
-    this.mongoClusterId,
-    this.name,
-    this.startIpAddress,
-  });
-
+  final pulumi.Input<String?>? startIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endIpAddress': ?endIpAddress,
@@ -34,12 +25,21 @@ class FirewallRuleState {
     };
   }
 
-  factory FirewallRuleState.fromMap(Map<String, dynamic> map) {
-    return FirewallRuleState(
-      endIpAddress: (() { final guardedValue = map['endIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mongoClusterId: (() { final guardedValue = map['mongoClusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startIpAddress: (() { final guardedValue = map['startIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endIpAddress: pulumi.decodeOptionalInput(
+        map['endIpAddress'],
+        pulumi.decodeString,
+      ),
+      mongoClusterId: pulumi.decodeOptionalInput(
+        map['mongoClusterId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      startIpAddress: pulumi.decodeOptionalInput(
+        map['startIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

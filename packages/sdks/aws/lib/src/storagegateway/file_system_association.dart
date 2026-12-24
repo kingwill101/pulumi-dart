@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'file_system_association_args.dart';
 import 'file_system_association_cache_attributes.dart';
 import 'file_system_association_state.dart';
@@ -606,22 +607,32 @@ import 'file_system_association_state.dart';
 class FileSystemAssociation extends pulumi.CustomResource {
   /// ARN of the newly created file system association.
   late final pulumi.Output<String> arn;
+
   /// ARN of the storage used for the audit logs.
   late final pulumi.Output<String?> auditDestinationArn;
+
   /// Refresh cache information. see Cache Attributes for more details.
-  late final pulumi.Output<FileSystemAssociationCacheAttributes?> cacheAttributes;
+  late final pulumi.Output<FileSystemAssociationCacheAttributes?>
+  cacheAttributes;
+
   /// ARN of the gateway.
   late final pulumi.Output<String> gatewayArn;
+
   /// ARN of the Amazon FSx file system to associate with the FSx File Gateway.
   late final pulumi.Output<String> locationArn;
+
   /// The password of the user credential.
   late final pulumi.Output<String> password;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The user name of the user credential that has permission to access the root share of the Amazon FSx file system. The user account must belong to the Amazon FSx delegated admin user group.
   late final pulumi.Output<String> username;
 
@@ -634,21 +645,39 @@ class FileSystemAssociation extends pulumi.CustomResource {
     FileSystemAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/fileSystemAssociation:FileSystemAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'aws:storagegateway/fileSystemAssociation:FileSystemAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     arn = registerOutput<String>('arn');
     auditDestinationArn = registerOutput<String?>('auditDestinationArn');
-    cacheAttributes = registerOutput<FileSystemAssociationCacheAttributes?>('cacheAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemAssociationCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheAttributes = registerOutput<FileSystemAssociationCacheAttributes?>(
+      'cacheAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FileSystemAssociationCacheAttributes.fromMap,
+      ),
+    );
     gatewayArn = registerOutput<String>('gatewayArn');
     locationArn = registerOutput<String>('locationArn');
     password = registerOutput<String>('password', isSecret: true);
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     username = registerOutput<String>('username');
   }
 
@@ -671,20 +700,38 @@ class FileSystemAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:storagegateway/fileSystemAssociation:FileSystemAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:storagegateway/fileSystemAssociation:FileSystemAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     auditDestinationArn = registerOutput<String?>('auditDestinationArn');
-    cacheAttributes = registerOutput<FileSystemAssociationCacheAttributes?>('cacheAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemAssociationCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheAttributes = registerOutput<FileSystemAssociationCacheAttributes?>(
+      'cacheAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FileSystemAssociationCacheAttributes.fromMap,
+      ),
+    );
     gatewayArn = registerOutput<String>('gatewayArn');
     locationArn = registerOutput<String>('locationArn');
     password = registerOutput<String>('password', isSecret: true);
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     username = registerOutput<String>('username');
   }
 
@@ -695,18 +742,36 @@ class FileSystemAssociation extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
     auditDestinationArn = registerOutput<String?>('auditDestinationArn');
-    cacheAttributes = registerOutput<FileSystemAssociationCacheAttributes?>('cacheAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FileSystemAssociationCacheAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheAttributes = registerOutput<FileSystemAssociationCacheAttributes?>(
+      'cacheAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FileSystemAssociationCacheAttributes.fromMap,
+      ),
+    );
     gatewayArn = registerOutput<String>('gatewayArn');
     locationArn = registerOutput<String>('locationArn');
     password = registerOutput<String>('password', isSecret: true);
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     username = registerOutput<String>('username');
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AllFeaturesResponse {
+class const AllFeaturesResponse({
   /// Expected value is 'AllFeatures'.
-  final pulumi.Input<String> filterType;
-
-  /// Creates a new [AllFeaturesResponse].
-  /// [filterType] Expected value is 'AllFeatures'.
-  const AllFeaturesResponse({
-    required this.filterType,
-  });
-
+  required final pulumi.Input<String> filterType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filterType': filterType,
-    };
+    return <String, dynamic>{'filterType': filterType};
   }
 
-  factory AllFeaturesResponse.fromMap(Map<String, dynamic> map) {
-    return AllFeaturesResponse(
-      filterType: pulumi.Input.fromValue(map['filterType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterType: pulumi.decodeInput(map['filterType'], pulumi.decodeString),
     );
   }
 }

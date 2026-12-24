@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_args.dart';
 import 'endpoint_cidr_options.dart';
 import 'endpoint_load_balancer_options.dart';
@@ -440,43 +441,62 @@ import 'endpoint_state.dart';
 class Endpoint extends pulumi.CustomResource {
   /// DNS name for users to reach your application. This parameter is required if the endpoint type is `load-balancer` or `network-interface`.
   late final pulumi.Output<String?> applicationDomain;
+
   /// Type of attachment. Currently, only `vpc` is supported.
   late final pulumi.Output<String> attachmentType;
+
   /// CIDR block details. This parameter is required if the endpoint type is `cidr`. See below.
   late final pulumi.Output<EndpointCidrOptions?> cidrOptions;
+
   /// Description for the Verified Access endpoint.
   late final pulumi.Output<String?> description;
+
   /// Returned if endpoint has a device trust provider attached.
   late final pulumi.Output<String> deviceValidationDomain;
+
   /// ARN of the public TLS/SSL certificate in AWS Certificate Manager to associate with the endpoint. The CN in the certificate must match the DNS name your end users will use to reach your application. This parameter is required if the endpoint type is `load-balancer` or `network-interface`.
   late final pulumi.Output<String?> domainCertificateArn;
+
   /// DNS name that is generated for the endpoint.
   late final pulumi.Output<String> endpointDomain;
+
   /// Custom identifier that is prepended to the DNS name that is generated for the endpoint.
   late final pulumi.Output<String?> endpointDomainPrefix;
+
   /// Type of Verified Access endpoint to create. Valid values are `load-balancer`, `network-interface`, `cidr`, and `rds`.
   late final pulumi.Output<String> endpointType;
+
   /// Load balancer details. This parameter is required if the endpoint type is `load-balancer`. See below.
   late final pulumi.Output<EndpointLoadBalancerOptions?> loadBalancerOptions;
+
   /// Network interface details. This parameter is required if the endpoint type is `network-interface`. See below.
-  late final pulumi.Output<EndpointNetworkInterfaceOptions?> networkInterfaceOptions;
+  late final pulumi.Output<EndpointNetworkInterfaceOptions?>
+  networkInterfaceOptions;
+
   /// Policy document that is associated with this resource.
   late final pulumi.Output<String?> policyDocument;
+
   /// RDS details. This parameter is required if the endpoint type is `rds`. See below.
   late final pulumi.Output<EndpointRdsOptions?> rdsOptions;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of the security groups IDs to associate with the Verified Access endpoint.
   late final pulumi.Output<List<String>?> securityGroupIds;
+
   /// Options in use for server side encryption. See below.
   late final pulumi.Output<EndpointSseSpecification> sseSpecification;
+
   /// Key-value tags for the Verified Access Endpoint. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ID of the Verified Access group to associate the endpoint with.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> verifiedAccessGroupId;
+
   /// ID of the Verified Access instance.
   late final pulumi.Output<String> verifiedAccessInstanceId;
 
@@ -489,31 +509,73 @@ class Endpoint extends pulumi.CustomResource {
     EndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:verifiedaccess/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationDomain = registerOutput<String?>('applicationDomain');
     attachmentType = registerOutput<String>('attachmentType');
-    cidrOptions = registerOutput<EndpointCidrOptions?>('cidrOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointCidrOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cidrOptions = registerOutput<EndpointCidrOptions?>(
+      'cidrOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointCidrOptions.fromMap),
+    );
     description = registerOutput<String?>('description');
     deviceValidationDomain = registerOutput<String>('deviceValidationDomain');
     domainCertificateArn = registerOutput<String?>('domainCertificateArn');
     endpointDomain = registerOutput<String>('endpointDomain');
     endpointDomainPrefix = registerOutput<String?>('endpointDomainPrefix');
     endpointType = registerOutput<String>('endpointType');
-    loadBalancerOptions = registerOutput<EndpointLoadBalancerOptions?>('loadBalancerOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointLoadBalancerOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkInterfaceOptions = registerOutput<EndpointNetworkInterfaceOptions?>('networkInterfaceOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointNetworkInterfaceOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadBalancerOptions = registerOutput<EndpointLoadBalancerOptions?>(
+      'loadBalancerOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointLoadBalancerOptions.fromMap),
+    );
+    networkInterfaceOptions = registerOutput<EndpointNetworkInterfaceOptions?>(
+      'networkInterfaceOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointNetworkInterfaceOptions.fromMap,
+      ),
+    );
     policyDocument = registerOutput<String?>('policyDocument');
-    rdsOptions = registerOutput<EndpointRdsOptions?>('rdsOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointRdsOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rdsOptions = registerOutput<EndpointRdsOptions?>(
+      'rdsOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointRdsOptions.fromMap),
+    );
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sseSpecification = registerOutput<EndpointSseSpecification>('sseSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointSseSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sseSpecification = registerOutput<EndpointSseSpecification>(
+      'sseSpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointSseSpecification.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verifiedAccessGroupId = registerOutput<String>('verifiedAccessGroupId');
-    verifiedAccessInstanceId = registerOutput<String>('verifiedAccessInstanceId');
+    verifiedAccessInstanceId = registerOutput<String>(
+      'verifiedAccessInstanceId',
+    );
   }
 
   /// Gets an existing [Endpoint] resource's state with the given [name] and [id].
@@ -535,31 +597,73 @@ class Endpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:verifiedaccess/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationDomain = registerOutput<String?>('applicationDomain');
     attachmentType = registerOutput<String>('attachmentType');
-    cidrOptions = registerOutput<EndpointCidrOptions?>('cidrOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointCidrOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cidrOptions = registerOutput<EndpointCidrOptions?>(
+      'cidrOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointCidrOptions.fromMap),
+    );
     description = registerOutput<String?>('description');
     deviceValidationDomain = registerOutput<String>('deviceValidationDomain');
     domainCertificateArn = registerOutput<String?>('domainCertificateArn');
     endpointDomain = registerOutput<String>('endpointDomain');
     endpointDomainPrefix = registerOutput<String?>('endpointDomainPrefix');
     endpointType = registerOutput<String>('endpointType');
-    loadBalancerOptions = registerOutput<EndpointLoadBalancerOptions?>('loadBalancerOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointLoadBalancerOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkInterfaceOptions = registerOutput<EndpointNetworkInterfaceOptions?>('networkInterfaceOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointNetworkInterfaceOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadBalancerOptions = registerOutput<EndpointLoadBalancerOptions?>(
+      'loadBalancerOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointLoadBalancerOptions.fromMap),
+    );
+    networkInterfaceOptions = registerOutput<EndpointNetworkInterfaceOptions?>(
+      'networkInterfaceOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointNetworkInterfaceOptions.fromMap,
+      ),
+    );
     policyDocument = registerOutput<String?>('policyDocument');
-    rdsOptions = registerOutput<EndpointRdsOptions?>('rdsOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointRdsOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rdsOptions = registerOutput<EndpointRdsOptions?>(
+      'rdsOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointRdsOptions.fromMap),
+    );
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sseSpecification = registerOutput<EndpointSseSpecification>('sseSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointSseSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sseSpecification = registerOutput<EndpointSseSpecification>(
+      'sseSpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointSseSpecification.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verifiedAccessGroupId = registerOutput<String>('verifiedAccessGroupId');
-    verifiedAccessInstanceId = registerOutput<String>('verifiedAccessInstanceId');
+    verifiedAccessInstanceId = registerOutput<String>(
+      'verifiedAccessInstanceId',
+    );
   }
 
   /// Creates a typed reference to an existing [Endpoint] resource.
@@ -573,23 +677,65 @@ class Endpoint extends pulumi.CustomResource {
       ) {
     applicationDomain = registerOutput<String?>('applicationDomain');
     attachmentType = registerOutput<String>('attachmentType');
-    cidrOptions = registerOutput<EndpointCidrOptions?>('cidrOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointCidrOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cidrOptions = registerOutput<EndpointCidrOptions?>(
+      'cidrOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointCidrOptions.fromMap),
+    );
     description = registerOutput<String?>('description');
     deviceValidationDomain = registerOutput<String>('deviceValidationDomain');
     domainCertificateArn = registerOutput<String?>('domainCertificateArn');
     endpointDomain = registerOutput<String>('endpointDomain');
     endpointDomainPrefix = registerOutput<String?>('endpointDomainPrefix');
     endpointType = registerOutput<String>('endpointType');
-    loadBalancerOptions = registerOutput<EndpointLoadBalancerOptions?>('loadBalancerOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointLoadBalancerOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    networkInterfaceOptions = registerOutput<EndpointNetworkInterfaceOptions?>('networkInterfaceOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointNetworkInterfaceOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadBalancerOptions = registerOutput<EndpointLoadBalancerOptions?>(
+      'loadBalancerOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointLoadBalancerOptions.fromMap),
+    );
+    networkInterfaceOptions = registerOutput<EndpointNetworkInterfaceOptions?>(
+      'networkInterfaceOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointNetworkInterfaceOptions.fromMap,
+      ),
+    );
     policyDocument = registerOutput<String?>('policyDocument');
-    rdsOptions = registerOutput<EndpointRdsOptions?>('rdsOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointRdsOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rdsOptions = registerOutput<EndpointRdsOptions?>(
+      'rdsOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointRdsOptions.fromMap),
+    );
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sseSpecification = registerOutput<EndpointSseSpecification>('sseSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointSseSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sseSpecification = registerOutput<EndpointSseSpecification>(
+      'sseSpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointSseSpecification.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verifiedAccessGroupId = registerOutput<String>('verifiedAccessGroupId');
-    verifiedAccessInstanceId = registerOutput<String>('verifiedAccessInstanceId');
+    verifiedAccessInstanceId = registerOutput<String>(
+      'verifiedAccessInstanceId',
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'additional_workspaces_properties_response.dart';
 import 'iot_security_solution_args.dart';
 import 'recommendation_configuration_properties_response.dart';
@@ -321,37 +322,56 @@ import 'user_defined_resources_properties_response.dart';
 /// ```
 class IotSecuritySolution extends pulumi.CustomResource {
   /// List of additional workspaces
-  late final pulumi.Output<List<AdditionalWorkspacesPropertiesResponse>?> additionalWorkspaces;
+  late final pulumi.Output<List<AdditionalWorkspacesPropertiesResponse>?>
+  additionalWorkspaces;
+
   /// List of resources that were automatically discovered as relevant to the security solution.
   late final pulumi.Output<List<String>> autoDiscoveredResources;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Disabled data sources. Disabling these data sources compromises the system.
   late final pulumi.Output<List<String>?> disabledDataSources;
+
   /// Resource display name.
   late final pulumi.Output<String> displayName;
+
   /// List of additional options for exporting to workspace data.
   late final pulumi.Output<List<String>?> export;
+
   /// IoT Hub resource IDs
   late final pulumi.Output<List<String>> iotHubs;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// List of the configuration status for each recommendation type.
-  late final pulumi.Output<List<RecommendationConfigurationPropertiesResponse>?> recommendationsConfiguration;
+  late final pulumi.Output<List<RecommendationConfigurationPropertiesResponse>?>
+  recommendationsConfiguration;
+
   /// Status of the IoT Security solution.
   late final pulumi.Output<String?> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Unmasked IP address logging status
   late final pulumi.Output<String?> unmaskedIpLoggingStatus;
+
   /// Properties of the IoT Security solution's user defined resources.
-  late final pulumi.Output<UserDefinedResourcesPropertiesResponse?> userDefinedResources;
+  late final pulumi.Output<UserDefinedResourcesPropertiesResponse?>
+  userDefinedResources;
+
   /// Workspace resource ID
   late final pulumi.Output<String?> workspace;
 
@@ -364,27 +384,90 @@ class IotSecuritySolution extends pulumi.CustomResource {
     IotSecuritySolutionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:IotSecuritySolution',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalWorkspaces = registerOutput<List<AdditionalWorkspacesPropertiesResponse>?>('additionalWorkspaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AdditionalWorkspacesPropertiesResponse>(guardedValue, (value) => AdditionalWorkspacesPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    autoDiscoveredResources = registerOutput<List<String>>('autoDiscoveredResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:security:IotSecuritySolution',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalWorkspaces =
+        registerOutput<List<AdditionalWorkspacesPropertiesResponse>?>(
+          'additionalWorkspaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AdditionalWorkspacesPropertiesResponse.fromMap,
+            ),
+          ),
+        );
+    autoDiscoveredResources = registerOutput<List<String>>(
+      'autoDiscoveredResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    disabledDataSources = registerOutput<List<String>?>('disabledDataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disabledDataSources = registerOutput<List<String>?>(
+      'disabledDataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String>('displayName');
-    export = registerOutput<List<String>?>('export', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    iotHubs = registerOutput<List<String>>('iotHubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    export = registerOutput<List<String>?>(
+      'export',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    iotHubs = registerOutput<List<String>>(
+      'iotHubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    recommendationsConfiguration = registerOutput<List<RecommendationConfigurationPropertiesResponse>?>('recommendationsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecommendationConfigurationPropertiesResponse>(guardedValue, (value) => RecommendationConfigurationPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    recommendationsConfiguration =
+        registerOutput<List<RecommendationConfigurationPropertiesResponse>?>(
+          'recommendationsConfiguration',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecommendationConfigurationPropertiesResponse.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    unmaskedIpLoggingStatus = registerOutput<String?>('unmaskedIpLoggingStatus');
-    userDefinedResources = registerOutput<UserDefinedResourcesPropertiesResponse?>('userDefinedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserDefinedResourcesPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    unmaskedIpLoggingStatus = registerOutput<String?>(
+      'unmaskedIpLoggingStatus',
+    );
+    userDefinedResources =
+        registerOutput<UserDefinedResourcesPropertiesResponse?>(
+          'userDefinedResources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserDefinedResourcesPropertiesResponse.fromMap,
+          ),
+        );
     workspace = registerOutput<String?>('workspace');
   }
 
@@ -397,22 +480,85 @@ class IotSecuritySolution extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalWorkspaces = registerOutput<List<AdditionalWorkspacesPropertiesResponse>?>('additionalWorkspaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AdditionalWorkspacesPropertiesResponse>(guardedValue, (value) => AdditionalWorkspacesPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    autoDiscoveredResources = registerOutput<List<String>>('autoDiscoveredResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalWorkspaces =
+        registerOutput<List<AdditionalWorkspacesPropertiesResponse>?>(
+          'additionalWorkspaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AdditionalWorkspacesPropertiesResponse.fromMap,
+            ),
+          ),
+        );
+    autoDiscoveredResources = registerOutput<List<String>>(
+      'autoDiscoveredResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    disabledDataSources = registerOutput<List<String>?>('disabledDataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disabledDataSources = registerOutput<List<String>?>(
+      'disabledDataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String>('displayName');
-    export = registerOutput<List<String>?>('export', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    iotHubs = registerOutput<List<String>>('iotHubs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    export = registerOutput<List<String>?>(
+      'export',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    iotHubs = registerOutput<List<String>>(
+      'iotHubs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    recommendationsConfiguration = registerOutput<List<RecommendationConfigurationPropertiesResponse>?>('recommendationsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecommendationConfigurationPropertiesResponse>(guardedValue, (value) => RecommendationConfigurationPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    recommendationsConfiguration =
+        registerOutput<List<RecommendationConfigurationPropertiesResponse>?>(
+          'recommendationsConfiguration',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecommendationConfigurationPropertiesResponse.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    unmaskedIpLoggingStatus = registerOutput<String?>('unmaskedIpLoggingStatus');
-    userDefinedResources = registerOutput<UserDefinedResourcesPropertiesResponse?>('userDefinedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserDefinedResourcesPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    unmaskedIpLoggingStatus = registerOutput<String?>(
+      'unmaskedIpLoggingStatus',
+    );
+    userDefinedResources =
+        registerOutput<UserDefinedResourcesPropertiesResponse?>(
+          'userDefinedResources',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserDefinedResourcesPropertiesResponse.fromMap,
+          ),
+        );
     workspace = registerOutput<String?>('workspace');
   }
 }

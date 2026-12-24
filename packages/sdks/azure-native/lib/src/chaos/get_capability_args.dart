@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCapability.
 /// {@endtemplate}
 /// {@macro pulumi_chaos_get_capability_args_doc}
-class GetCapabilityArgs {
+class const GetCapabilityArgs({
   /// String that represents a Capability resource name.
-  final pulumi.Input<String> capabilityName;
+  required final pulumi.Input<String> capabilityName,
+
   /// String that represents a resource provider namespace.
-  final pulumi.Input<String> parentProviderNamespace;
+  required final pulumi.Input<String> parentProviderNamespace,
+
   /// String that represents a resource name.
-  final pulumi.Input<String> parentResourceName;
+  required final pulumi.Input<String> parentResourceName,
+
   /// String that represents a resource type.
-  final pulumi.Input<String> parentResourceType;
+  required final pulumi.Input<String> parentResourceType,
+
   /// String that represents an Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// String that represents a Target resource name.
-  final pulumi.Input<String> targetName;
-
-  /// Creates a new [GetCapabilityArgs].
-  /// [capabilityName] String that represents a Capability resource name.
-  /// [parentProviderNamespace] String that represents a resource provider namespace.
-  /// [parentResourceName] String that represents a resource name.
-  /// [parentResourceType] String that represents a resource type.
-  /// [resourceGroupName] String that represents an Azure resource group.
-  /// [targetName] String that represents a Target resource name.
-  const GetCapabilityArgs({
-    required this.capabilityName,
-    required this.parentProviderNamespace,
-    required this.parentResourceName,
-    required this.parentResourceType,
-    required this.resourceGroupName,
-    required this.targetName,
-  });
-
+  required final pulumi.Input<String> targetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilityName': capabilityName,
@@ -47,14 +36,29 @@ class GetCapabilityArgs {
     };
   }
 
-  factory GetCapabilityArgs.fromMap(Map<String, dynamic> map) {
-    return GetCapabilityArgs(
-      capabilityName: pulumi.Input.fromValue(map['capabilityName'] as String),
-      parentProviderNamespace: pulumi.Input.fromValue(map['parentProviderNamespace'] as String),
-      parentResourceName: pulumi.Input.fromValue(map['parentResourceName'] as String),
-      parentResourceType: pulumi.Input.fromValue(map['parentResourceType'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      targetName: pulumi.Input.fromValue(map['targetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilityName: pulumi.decodeInput(
+        map['capabilityName'],
+        pulumi.decodeString,
+      ),
+      parentProviderNamespace: pulumi.decodeInput(
+        map['parentProviderNamespace'],
+        pulumi.decodeString,
+      ),
+      parentResourceName: pulumi.decodeInput(
+        map['parentResourceName'],
+        pulumi.decodeString,
+      ),
+      parentResourceType: pulumi.decodeInput(
+        map['parentResourceType'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      targetName: pulumi.decodeInput(map['targetName'], pulumi.decodeString),
     );
   }
 }

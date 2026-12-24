@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeName {
+class const GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeName({
   /// A list of alternative DNS names (FQDNs) identified by the Certificate.
-  final pulumi.Input<List<String>> dnsNames;
+  required final pulumi.Input<List<String>> dnsNames,
+
   /// A list of email addresses identified by this Certificate.
-  final pulumi.Input<List<String>> emails;
+  required final pulumi.Input<List<String>> emails,
+
   /// A list of User Principal Names identified by the Certificate.
-  final pulumi.Input<List<String>> upns;
-
-  /// Creates a new [GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeName].
-  /// [dnsNames] A list of alternative DNS names (FQDNs) identified by the Certificate.
-  /// [emails] A list of email addresses identified by this Certificate.
-  /// [upns] A list of User Principal Names identified by the Certificate.
-  const GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeName({
-    required this.dnsNames,
-    required this.emails,
-    required this.upns,
-  });
-
+  required final pulumi.Input<List<String>> upns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsNames': dnsNames,
@@ -28,11 +20,20 @@ class GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeNa
     };
   }
 
-  factory GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeName.fromMap(Map<String, dynamic> map) {
-    return GetCertificateCertificatePolicyX509CertificatePropertySubjectAlternativeName(
-      dnsNames: pulumi.Input.fromValue((map['dnsNames'] as List).cast<String>()),
-      emails: pulumi.Input.fromValue((map['emails'] as List).cast<String>()),
-      upns: pulumi.Input.fromValue((map['upns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsNames: pulumi.decodeInput(
+        map['dnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      emails: pulumi.decodeInput(
+        map['emails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      upns: pulumi.decodeInput(
+        map['upns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

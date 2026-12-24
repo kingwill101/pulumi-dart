@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppSiteConfigCor {
+class const GetWindowsWebAppSiteConfigCor({
   /// A `allowedOrigins` block as defined above.
-  final pulumi.Input<List<String>> allowedOrigins;
+  required final pulumi.Input<List<String>> allowedOrigins,
+
   /// Whether CORS requests with credentials are allowed.
-  final pulumi.Input<bool> supportCredentials;
-
-  /// Creates a new [GetWindowsWebAppSiteConfigCor].
-  /// [allowedOrigins] A `allowedOrigins` block as defined above.
-  /// [supportCredentials] Whether CORS requests with credentials are allowed.
-  const GetWindowsWebAppSiteConfigCor({
-    required this.allowedOrigins,
-    required this.supportCredentials,
-  });
-
+  required final pulumi.Input<bool> supportCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOrigins': allowedOrigins,
@@ -23,10 +16,16 @@ class GetWindowsWebAppSiteConfigCor {
     };
   }
 
-  factory GetWindowsWebAppSiteConfigCor.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppSiteConfigCor(
-      allowedOrigins: pulumi.Input.fromValue((map['allowedOrigins'] as List).cast<String>()),
-      supportCredentials: pulumi.Input.fromValue(map['supportCredentials'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      supportCredentials: pulumi.decodeInput(
+        map['supportCredentials'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

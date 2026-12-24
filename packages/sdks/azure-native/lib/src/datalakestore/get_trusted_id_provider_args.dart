@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTrustedIdProvider.
 /// {@endtemplate}
 /// {@macro pulumi_datalakestore_get_trusted_id_provider_args_doc}
-class GetTrustedIdProviderArgs {
+class const GetTrustedIdProviderArgs({
   /// The name of the Data Lake Store account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the trusted identity provider to retrieve.
-  final pulumi.Input<String> trustedIdProviderName;
-
-  /// Creates a new [GetTrustedIdProviderArgs].
-  /// [accountName] The name of the Data Lake Store account.
-  /// [resourceGroupName] The name of the Azure resource group.
-  /// [trustedIdProviderName] The name of the trusted identity provider to retrieve.
-  const GetTrustedIdProviderArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-    required this.trustedIdProviderName,
-  });
-
+  required final pulumi.Input<String> trustedIdProviderName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetTrustedIdProviderArgs {
     };
   }
 
-  factory GetTrustedIdProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetTrustedIdProviderArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      trustedIdProviderName: pulumi.Input.fromValue(map['trustedIdProviderName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      trustedIdProviderName: pulumi.decodeInput(
+        map['trustedIdProviderName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

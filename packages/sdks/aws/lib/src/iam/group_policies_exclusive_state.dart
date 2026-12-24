@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering GroupPoliciesExclusive resources.
-class GroupPoliciesExclusiveState {
+class const GroupPoliciesExclusiveState({
   /// IAM group name.
-  final pulumi.Input<String?>? groupName;
+  final pulumi.Input<String?>? groupName,
+
   /// A list of inline policy names to be assigned to the group. Policies attached to this group but not configured in this argument will be removed.
-  final pulumi.Input<List<String>?>? policyNames;
-
-  /// Creates a new [GroupPoliciesExclusiveState].
-  /// [groupName] IAM group name.
-  /// [policyNames] A list of inline policy names to be assigned to the group. Policies attached to this group but not configured in this argument will be removed.
-  const GroupPoliciesExclusiveState({
-    this.groupName,
-    this.policyNames,
-  });
-
+  final pulumi.Input<List<String>?>? policyNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': ?groupName,
@@ -24,10 +17,16 @@ class GroupPoliciesExclusiveState {
     };
   }
 
-  factory GroupPoliciesExclusiveState.fromMap(Map<String, dynamic> map) {
-    return GroupPoliciesExclusiveState(
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyNames: (() { final guardedValue = map['policyNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
+      policyNames: pulumi.decodeOptionalInput(
+        map['policyNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

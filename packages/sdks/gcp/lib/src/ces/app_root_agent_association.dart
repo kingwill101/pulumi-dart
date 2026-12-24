@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_root_agent_association_args.dart';
 import 'app_root_agent_association_state.dart';
 
@@ -340,8 +341,10 @@ class AppRootAgentAssociation extends pulumi.CustomResource {
   /// The ID or fully qualified resource name of the agent to associate as the
   /// root agent of the app.
   late final pulumi.Output<String> agentId;
+
   /// The ID of the App. Used to construct the app resource name.
   late final pulumi.Output<String> appId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -349,8 +352,10 @@ class AppRootAgentAssociation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location of the App.
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -364,11 +369,11 @@ class AppRootAgentAssociation extends pulumi.CustomResource {
     AppRootAgentAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/appRootAgentAssociation:AppRootAgentAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:ces/appRootAgentAssociation:AppRootAgentAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     agentId = registerOutput<String>('agentId');
     appId = registerOutput<String>('appId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -395,11 +400,11 @@ class AppRootAgentAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/appRootAgentAssociation:AppRootAgentAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/appRootAgentAssociation:AppRootAgentAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentId = registerOutput<String>('agentId');
     appId = registerOutput<String>('appId');
     deletionPolicy = registerOutput<String>('deletionPolicy');

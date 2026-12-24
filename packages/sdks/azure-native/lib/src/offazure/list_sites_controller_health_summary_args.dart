@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listSitesControllerHealthSummary.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_list_sites_controller_health_summary_args_doc}
-class ListSitesControllerHealthSummaryArgs {
+class const ListSitesControllerHealthSummaryArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [ListSitesControllerHealthSummaryArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  const ListSitesControllerHealthSummaryArgs({
-    required this.resourceGroupName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class ListSitesControllerHealthSummaryArgs {
     };
   }
 
-  factory ListSitesControllerHealthSummaryArgs.fromMap(Map<String, dynamic> map) {
-    return ListSitesControllerHealthSummaryArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

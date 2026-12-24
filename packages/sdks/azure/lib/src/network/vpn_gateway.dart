@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpn_gateway_args.dart';
 import 'vpn_gateway_bgp_settings.dart';
 import 'vpn_gateway_ip_configuration.dart';
@@ -359,22 +360,31 @@ import 'vpn_gateway_state.dart';
 class VpnGateway extends pulumi.CustomResource {
   /// Is BGP route translation for NAT on this VPN Gateway enabled? Defaults to `false`.
   late final pulumi.Output<bool?> bgpRouteTranslationForNatEnabled;
+
   /// A `bgpSettings` block as defined below.
   late final pulumi.Output<VpnGatewayBgpSettings> bgpSettings;
+
   /// An `ipConfiguration` block as defined below.
   late final pulumi.Output<List<VpnGatewayIpConfiguration>> ipConfigurations;
+
   /// The Azure location where this VPN Gateway should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The Name which should be used for this VPN Gateway. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Name of the Resource Group in which this VPN Gateway should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Azure routing preference lets you to choose how your traffic routes between Azure and the internet. You can choose to route traffic either via the Microsoft network (default value, `Microsoft Network`), or via the ISP network (public internet, set to `Internet`). More context of the configuration can be found in the [Microsoft Docs](https://docs.microsoft.com/azure/virtual-wan/virtual-wan-site-to-site-portal#gateway) to create a VPN Gateway. Defaults to `Microsoft Network`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> routingPreference;
+
   /// The Scale Unit for this VPN Gateway. Defaults to `1`.
   late final pulumi.Output<int?> scaleUnit;
+
   /// A mapping of tags to assign to the VPN Gateway.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The ID of the Virtual Hub within which this VPN Gateway should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualHubId;
 
@@ -387,20 +397,39 @@ class VpnGateway extends pulumi.CustomResource {
     VpnGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/vpnGateway:VpnGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    bgpRouteTranslationForNatEnabled = registerOutput<bool?>('bgpRouteTranslationForNatEnabled');
-    bgpSettings = registerOutput<VpnGatewayBgpSettings>('bgpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnGatewayBgpSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipConfigurations = registerOutput<List<VpnGatewayIpConfiguration>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayIpConfiguration>(guardedValue, (value) => VpnGatewayIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/vpnGateway:VpnGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    bgpRouteTranslationForNatEnabled = registerOutput<bool?>(
+      'bgpRouteTranslationForNatEnabled',
+    );
+    bgpSettings = registerOutput<VpnGatewayBgpSettings>(
+      'bgpSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnGatewayBgpSettings.fromMap),
+    );
+    ipConfigurations = registerOutput<List<VpnGatewayIpConfiguration>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnGatewayIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     routingPreference = registerOutput<String?>('routingPreference');
     scaleUnit = registerOutput<int?>('scaleUnit');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -423,20 +452,39 @@ class VpnGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/vpnGateway:VpnGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bgpRouteTranslationForNatEnabled = registerOutput<bool?>('bgpRouteTranslationForNatEnabled');
-    bgpSettings = registerOutput<VpnGatewayBgpSettings>('bgpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnGatewayBgpSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipConfigurations = registerOutput<List<VpnGatewayIpConfiguration>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayIpConfiguration>(guardedValue, (value) => VpnGatewayIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/vpnGateway:VpnGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bgpRouteTranslationForNatEnabled = registerOutput<bool?>(
+      'bgpRouteTranslationForNatEnabled',
+    );
+    bgpSettings = registerOutput<VpnGatewayBgpSettings>(
+      'bgpSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnGatewayBgpSettings.fromMap),
+    );
+    ipConfigurations = registerOutput<List<VpnGatewayIpConfiguration>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnGatewayIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     routingPreference = registerOutput<String?>('routingPreference');
     scaleUnit = registerOutput<int?>('scaleUnit');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -449,15 +497,34 @@ class VpnGateway extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bgpRouteTranslationForNatEnabled = registerOutput<bool?>('bgpRouteTranslationForNatEnabled');
-    bgpSettings = registerOutput<VpnGatewayBgpSettings>('bgpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnGatewayBgpSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipConfigurations = registerOutput<List<VpnGatewayIpConfiguration>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayIpConfiguration>(guardedValue, (value) => VpnGatewayIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    bgpRouteTranslationForNatEnabled = registerOutput<bool?>(
+      'bgpRouteTranslationForNatEnabled',
+    );
+    bgpSettings = registerOutput<VpnGatewayBgpSettings>(
+      'bgpSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnGatewayBgpSettings.fromMap),
+    );
+    ipConfigurations = registerOutput<List<VpnGatewayIpConfiguration>>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnGatewayIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     routingPreference = registerOutput<String?>('routingPreference');
     scaleUnit = registerOutput<int?>('scaleUnit');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 }

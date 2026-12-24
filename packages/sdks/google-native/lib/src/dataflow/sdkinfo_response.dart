@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SDK Information.
-class SDKInfoResponse {
+class const SDKInfoResponse({
   /// The SDK Language.
-  final pulumi.Input<String> language;
+  required final pulumi.Input<String> language,
+
   /// Optional. The SDK version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SDKInfoResponse].
-  /// [language] The SDK Language.
-  /// [version] Optional. The SDK version.
-  const SDKInfoResponse({
-    required this.language,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'language': language,
-      'version': version,
-    };
+    return <String, dynamic>{'language': language, 'version': version};
   }
 
-  factory SDKInfoResponse.fromMap(Map<String, dynamic> map) {
-    return SDKInfoResponse(
-      language: pulumi.Input.fromValue(map['language'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      language: pulumi.decodeInput(map['language'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

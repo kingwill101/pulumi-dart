@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_node_device_info_capability.dart';
 
 /// Result data returned by getNodeDeviceInfo.
-class GetNodeDeviceInfoResult {
+class const GetNodeDeviceInfoResult({
   /// Device capability details. Fields populated depend on the device type.
-  final GetNodeDeviceInfoCapability? capability;
+  final GetNodeDeviceInfoCapability? capability,
+
   /// Internal identifier for this data source.
-  final String? id;
+  final String? id,
+
   /// Device name from `libvirt.getNodeDevices` data source (e.g., `pci_0000_00_1f_2`).
-  final String? name;
+  final String? name,
+
   /// Parent device name in the device hierarchy.
-  final String? parent;
+  final String? parent,
+
   /// Sysfs path to the device.
-  final String? path;
-
-  /// Creates a new [GetNodeDeviceInfoResult].
-  /// [capability] Device capability details. Fields populated depend on the device type.
-  /// [id] Internal identifier for this data source.
-  /// [name] Device name from `libvirt.getNodeDevices` data source (e.g., `pci_0000_00_1f_2`).
-  /// [parent] Parent device name in the device hierarchy.
-  /// [path] Sysfs path to the device.
-  const GetNodeDeviceInfoResult({
-    this.capability,
-    this.id,
-    this.name,
-    this.parent,
-    this.path,
-  });
-
+  final String? path,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capability': ?capability?.toMap(),
@@ -39,13 +31,16 @@ class GetNodeDeviceInfoResult {
     };
   }
 
-  factory GetNodeDeviceInfoResult.fromMap(Map<String, dynamic> map) {
-    return GetNodeDeviceInfoResult(
-      capability: (() { final guardedValue = map['capability']; if (guardedValue == null) return null; return GetNodeDeviceInfoCapability.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capability: pulumi.decodeNullableObject(
+        map['capability'],
+        GetNodeDeviceInfoCapability.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      parent: pulumi.decodeOptional(map['parent'], pulumi.decodeString),
+      path: pulumi.decodeOptional(map['path'], pulumi.decodeString),
     );
   }
 }

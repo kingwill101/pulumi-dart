@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_metastore_v1alpha_get_service_metastore_v1alpha_args_doc}
-class GetServiceMetastoreV1alphaArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serviceId;
-
-  /// Creates a new [GetServiceMetastoreV1alphaArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [serviceId] Required.
-  const GetServiceMetastoreV1alphaArgs({
-    required this.location,
-    this.project,
-    required this.serviceId,
-  });
-
+class const GetServiceMetastoreV1alphaArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serviceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetServiceMetastoreV1alphaArgs {
     };
   }
 
-  factory GetServiceMetastoreV1alphaArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceMetastoreV1alphaArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceId: pulumi.Input.fromValue(map['serviceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceId: pulumi.decodeInput(map['serviceId'], pulumi.decodeString),
     );
   }
 }

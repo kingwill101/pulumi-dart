@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThrottlingMetric {
+class const ThrottlingMetric({
   /// The interval.
-  final pulumi.Input<String?>? interval;
+  final pulumi.Input<String?>? interval,
+
   /// The limit.
-  final pulumi.Input<double> limit;
+  required final pulumi.Input<double> limit,
+
   /// The throttling metric type
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [ThrottlingMetric].
-  /// [interval] The interval.
-  /// [limit] The limit.
-  /// [type] The throttling metric type
-  const ThrottlingMetric({
-    this.interval,
-    required this.limit,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interval': ?interval,
@@ -28,11 +20,14 @@ class ThrottlingMetric {
     };
   }
 
-  factory ThrottlingMetric.fromMap(Map<String, dynamic> map) {
-    return ThrottlingMetric(
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      limit: pulumi.Input.fromValue((map['limit'] as num).toDouble()),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interval: pulumi.decodeOptionalInput(
+        map['interval'],
+        pulumi.decodeString,
+      ),
+      limit: pulumi.decodeInput(map['limit'], pulumi.decodeNumber),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

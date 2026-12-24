@@ -1,64 +1,77 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_load_distribution_target_response.dart';
 
 /// Load Distribution Policy of an application gateway.
-class ApplicationGatewayLoadDistributionPolicyResponse {
+class const ApplicationGatewayLoadDistributionPolicyResponse({
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Load Distribution Targets resource of an application gateway.
-  final pulumi.Input<String?>? loadDistributionAlgorithm;
+  final pulumi.Input<String?>? loadDistributionAlgorithm,
+
   /// Load Distribution Targets resource of an application gateway.
-  final pulumi.Input<List<ApplicationGatewayLoadDistributionTargetResponse>?>? loadDistributionTargets;
+  final pulumi.Input<List<ApplicationGatewayLoadDistributionTargetResponse>?>?
+  loadDistributionTargets,
+
   /// Name of the load distribution policy that is unique within an Application Gateway.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The provisioning state of the Load Distribution Policy resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Type of the resource.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ApplicationGatewayLoadDistributionPolicyResponse].
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [loadDistributionAlgorithm] Load Distribution Targets resource of an application gateway.
-  /// [loadDistributionTargets] Load Distribution Targets resource of an application gateway.
-  /// [name] Name of the load distribution policy that is unique within an Application Gateway.
-  /// [provisioningState] The provisioning state of the Load Distribution Policy resource.
-  /// [type] Type of the resource.
-  const ApplicationGatewayLoadDistributionPolicyResponse({
-    required this.etag,
-    this.id,
-    this.loadDistributionAlgorithm,
-    this.loadDistributionTargets,
-    this.name,
-    required this.provisioningState,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': etag,
       'id': ?id,
       'loadDistributionAlgorithm': ?loadDistributionAlgorithm,
-      'loadDistributionTargets': ?pulumi.Input.mapOptionalInputValue<List<ApplicationGatewayLoadDistributionTargetResponse>, List<Map<String, dynamic>>>(loadDistributionTargets, (value) => pulumi.Input.encodeList<ApplicationGatewayLoadDistributionTargetResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'loadDistributionTargets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ApplicationGatewayLoadDistributionTargetResponse>,
+            List<Map<String, dynamic>>
+          >(
+            loadDistributionTargets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApplicationGatewayLoadDistributionTargetResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'provisioningState': provisioningState,
       'type': type,
     };
   }
 
-  factory ApplicationGatewayLoadDistributionPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayLoadDistributionPolicyResponse(
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadDistributionAlgorithm: (() { final guardedValue = map['loadDistributionAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadDistributionTargets: (() { final guardedValue = map['loadDistributionTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ApplicationGatewayLoadDistributionTargetResponse>(guardedValue, (value) => ApplicationGatewayLoadDistributionTargetResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      loadDistributionAlgorithm: pulumi.decodeOptionalInput(
+        map['loadDistributionAlgorithm'],
+        pulumi.decodeString,
+      ),
+      loadDistributionTargets: pulumi.decodeOptionalInput(
+        map['loadDistributionTargets'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayLoadDistributionTargetResponse.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

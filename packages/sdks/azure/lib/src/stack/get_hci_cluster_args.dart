@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHciCluster.
 /// {@endtemplate}
 /// {@macro pulumi_stack_get_hci_cluster_get_hci_cluster_args_doc}
-class GetHciClusterArgs {
+class const GetHciClusterArgs({
   /// The name of the Azure Stack HCI Cluster.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Azure Stack HCI Cluster exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHciClusterArgs].
-  /// [name] The name of the Azure Stack HCI Cluster.
-  /// [resourceGroupName] The name of the Resource Group where the Azure Stack HCI Cluster exists.
-  const GetHciClusterArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetHciClusterArgs {
     };
   }
 
-  factory GetHciClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetHciClusterArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

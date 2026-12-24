@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'webhook_args.dart';
 import 'webhook_filter_group.dart';
 import 'webhook_pull_request_build_policy.dart';
@@ -615,24 +616,35 @@ import 'webhook_state.dart';
 class Webhook extends pulumi.CustomResource {
   /// A regular expression used to determine which branches get built. Default is all branches are built. We recommend using `filterGroup` over `branchFilter`.
   late final pulumi.Output<String?> branchFilter;
+
   /// Type of build this webhook triggers. Valid values: `BUILD`, `BUILD_BATCH`, `RUNNER_BUILDKITE_BUILD`. `RUNNER_BUILDKITE_BUILD` is available only for `NO_SOURCE` projects configured for Buildkite runner builds.
   late final pulumi.Output<String?> buildType;
+
   /// Information about the webhook's trigger. See filterGroup for details.
   late final pulumi.Output<List<WebhookFilterGroup>?> filterGroups;
+
   /// If true, CodeBuild doesn't create a webhook in GitHub and instead returns `payloadUrl` and `secret` values for the webhook. The `payloadUrl` and `secret` values in the output can be used to manually create a webhook within GitHub.
   late final pulumi.Output<bool?> manualCreation;
+
   /// The CodeBuild endpoint where webhook events are sent.
   late final pulumi.Output<String> payloadUrl;
+
   /// The name of the build project.
   late final pulumi.Output<String> projectName;
+
   /// Defines comment-based approval requirements for triggering builds on pull requests. See pullRequestBuildPolicy for details.
-  late final pulumi.Output<WebhookPullRequestBuildPolicy> pullRequestBuildPolicy;
+  late final pulumi.Output<WebhookPullRequestBuildPolicy>
+  pullRequestBuildPolicy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Scope configuration for global or organization webhooks. See scopeConfiguration for details.
   late final pulumi.Output<WebhookScopeConfiguration?> scopeConfiguration;
+
   /// The secret token of the associated repository. Not returned by the CodeBuild API for all source types.
   late final pulumi.Output<String> secret;
+
   /// The URL to the webhook.
   late final pulumi.Output<String> url;
 
@@ -645,21 +657,37 @@ class Webhook extends pulumi.CustomResource {
     WebhookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codebuild/webhook:Webhook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+         'aws:codebuild/webhook:Webhook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['secret'],
+       ) {
     branchFilter = registerOutput<String?>('branchFilter');
     buildType = registerOutput<String?>('buildType');
-    filterGroups = registerOutput<List<WebhookFilterGroup>?>('filterGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebhookFilterGroup>(guardedValue, (value) => WebhookFilterGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    filterGroups = registerOutput<List<WebhookFilterGroup>?>(
+      'filterGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebhookFilterGroup.fromMap),
+      ),
+    );
     manualCreation = registerOutput<bool?>('manualCreation');
     payloadUrl = registerOutput<String>('payloadUrl');
     projectName = registerOutput<String>('projectName');
-    pullRequestBuildPolicy = registerOutput<WebhookPullRequestBuildPolicy>('pullRequestBuildPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebhookPullRequestBuildPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pullRequestBuildPolicy = registerOutput<WebhookPullRequestBuildPolicy>(
+      'pullRequestBuildPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebhookPullRequestBuildPolicy.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    scopeConfiguration = registerOutput<WebhookScopeConfiguration?>('scopeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebhookScopeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scopeConfiguration = registerOutput<WebhookScopeConfiguration?>(
+      'scopeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebhookScopeConfiguration.fromMap),
+    );
     secret = registerOutput<String>('secret', isSecret: true);
     url = registerOutput<String>('url');
   }
@@ -683,20 +711,36 @@ class Webhook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codebuild/webhook:Webhook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codebuild/webhook:Webhook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     branchFilter = registerOutput<String?>('branchFilter');
     buildType = registerOutput<String?>('buildType');
-    filterGroups = registerOutput<List<WebhookFilterGroup>?>('filterGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebhookFilterGroup>(guardedValue, (value) => WebhookFilterGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    filterGroups = registerOutput<List<WebhookFilterGroup>?>(
+      'filterGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebhookFilterGroup.fromMap),
+      ),
+    );
     manualCreation = registerOutput<bool?>('manualCreation');
     payloadUrl = registerOutput<String>('payloadUrl');
     projectName = registerOutput<String>('projectName');
-    pullRequestBuildPolicy = registerOutput<WebhookPullRequestBuildPolicy>('pullRequestBuildPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebhookPullRequestBuildPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pullRequestBuildPolicy = registerOutput<WebhookPullRequestBuildPolicy>(
+      'pullRequestBuildPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebhookPullRequestBuildPolicy.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    scopeConfiguration = registerOutput<WebhookScopeConfiguration?>('scopeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebhookScopeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scopeConfiguration = registerOutput<WebhookScopeConfiguration?>(
+      'scopeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebhookScopeConfiguration.fromMap),
+    );
     secret = registerOutput<String>('secret', isSecret: true);
     url = registerOutput<String>('url');
   }
@@ -708,18 +752,34 @@ class Webhook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     branchFilter = registerOutput<String?>('branchFilter');
     buildType = registerOutput<String?>('buildType');
-    filterGroups = registerOutput<List<WebhookFilterGroup>?>('filterGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebhookFilterGroup>(guardedValue, (value) => WebhookFilterGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    filterGroups = registerOutput<List<WebhookFilterGroup>?>(
+      'filterGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebhookFilterGroup.fromMap),
+      ),
+    );
     manualCreation = registerOutput<bool?>('manualCreation');
     payloadUrl = registerOutput<String>('payloadUrl');
     projectName = registerOutput<String>('projectName');
-    pullRequestBuildPolicy = registerOutput<WebhookPullRequestBuildPolicy>('pullRequestBuildPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebhookPullRequestBuildPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pullRequestBuildPolicy = registerOutput<WebhookPullRequestBuildPolicy>(
+      'pullRequestBuildPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebhookPullRequestBuildPolicy.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    scopeConfiguration = registerOutput<WebhookScopeConfiguration?>('scopeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebhookScopeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scopeConfiguration = registerOutput<WebhookScopeConfiguration?>(
+      'scopeConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebhookScopeConfiguration.fromMap),
+    );
     secret = registerOutput<String>('secret', isSecret: true);
     url = registerOutput<String>('url');
   }

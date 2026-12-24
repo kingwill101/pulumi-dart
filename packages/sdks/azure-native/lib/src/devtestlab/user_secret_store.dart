@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a user's secret store.
-class UserSecretStore {
+class const UserSecretStore({
   /// The ID of the user's Key vault.
-  final pulumi.Input<String?>? keyVaultId;
+  final pulumi.Input<String?>? keyVaultId,
+
   /// The URI of the user's Key vault.
-  final pulumi.Input<String?>? keyVaultUri;
-
-  /// Creates a new [UserSecretStore].
-  /// [keyVaultId] The ID of the user's Key vault.
-  /// [keyVaultUri] The URI of the user's Key vault.
-  const UserSecretStore({
-    this.keyVaultId,
-    this.keyVaultUri,
-  });
-
+  final pulumi.Input<String?>? keyVaultUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultId': ?keyVaultId,
@@ -24,10 +17,16 @@ class UserSecretStore {
     };
   }
 
-  factory UserSecretStore.fromMap(Map<String, dynamic> map) {
-    return UserSecretStore(
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultId: pulumi.decodeOptionalInput(
+        map['keyVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

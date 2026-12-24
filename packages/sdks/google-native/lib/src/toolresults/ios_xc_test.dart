@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A test of an iOS application that uses the XCTest framework.
-class IosXcTest {
+class const IosXcTest({
   /// Bundle ID of the app.
-  final pulumi.Input<String?>? bundleId;
+  final pulumi.Input<String?>? bundleId,
+
   /// Xcode version that the test was run with.
-  final pulumi.Input<String?>? xcodeVersion;
-
-  /// Creates a new [IosXcTest].
-  /// [bundleId] Bundle ID of the app.
-  /// [xcodeVersion] Xcode version that the test was run with.
-  const IosXcTest({
-    this.bundleId,
-    this.xcodeVersion,
-  });
-
+  final pulumi.Input<String?>? xcodeVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundleId': ?bundleId,
@@ -24,10 +17,16 @@ class IosXcTest {
     };
   }
 
-  factory IosXcTest.fromMap(Map<String, dynamic> map) {
-    return IosXcTest(
-      bundleId: (() { final guardedValue = map['bundleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      xcodeVersion: (() { final guardedValue = map['xcodeVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundleId: pulumi.decodeOptionalInput(
+        map['bundleId'],
+        pulumi.decodeString,
+      ),
+      xcodeVersion: pulumi.decodeOptionalInput(
+        map['xcodeVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

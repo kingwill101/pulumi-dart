@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An Open Container Initiative (OCI) artifact.
-class ServiceOciArtifactEntryResponse {
+class const ServiceOciArtifactEntryResponse({
   /// The artifact digest.
-  final pulumi.Input<String?>? digest;
+  final pulumi.Input<String?>? digest,
+
   /// The artifact name.
-  final pulumi.Input<String?>? imageName;
+  final pulumi.Input<String?>? imageName,
+
   /// The Azure Container Registry login server.
-  final pulumi.Input<String?>? loginServer;
-
-  /// Creates a new [ServiceOciArtifactEntryResponse].
-  /// [digest] The artifact digest.
-  /// [imageName] The artifact name.
-  /// [loginServer] The Azure Container Registry login server.
-  const ServiceOciArtifactEntryResponse({
-    this.digest,
-    this.imageName,
-    this.loginServer,
-  });
-
+  final pulumi.Input<String?>? loginServer,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'digest': ?digest,
@@ -29,11 +21,17 @@ class ServiceOciArtifactEntryResponse {
     };
   }
 
-  factory ServiceOciArtifactEntryResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceOciArtifactEntryResponse(
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageName: (() { final guardedValue = map['imageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loginServer: (() { final guardedValue = map['loginServer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      digest: pulumi.decodeOptionalInput(map['digest'], pulumi.decodeString),
+      imageName: pulumi.decodeOptionalInput(
+        map['imageName'],
+        pulumi.decodeString,
+      ),
+      loginServer: pulumi.decodeOptionalInput(
+        map['loginServer'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

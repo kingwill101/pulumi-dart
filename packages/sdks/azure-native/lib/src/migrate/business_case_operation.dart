@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'business_case_operation_args.dart';
 import 'report_details_response.dart';
 import 'settings_response.dart';
@@ -888,18 +889,25 @@ import 'system_data_response.dart';
 class BusinessCaseOperation extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The status of the last operation.
   late final pulumi.Output<String> provisioningState;
+
   /// Gets the state of business case reports.
   late final pulumi.Output<List<ReportDetailsResponse>> reportStatusDetails;
+
   /// Business case settings.
   late final pulumi.Output<SettingsResponse?> settings;
+
   /// Business case state.
   late final pulumi.Output<String> state;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -912,18 +920,33 @@ class BusinessCaseOperation extends pulumi.CustomResource {
     BusinessCaseOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:migrate:BusinessCaseOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:migrate:BusinessCaseOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    reportStatusDetails = registerOutput<List<ReportDetailsResponse>>('reportStatusDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportDetailsResponse>(guardedValue, (value) => ReportDetailsResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    settings = registerOutput<SettingsResponse?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reportStatusDetails = registerOutput<List<ReportDetailsResponse>>(
+      'reportStatusDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReportDetailsResponse.fromMap),
+      ),
+    );
+    settings = registerOutput<SettingsResponse?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsResponse.fromMap),
+    );
     state = registerOutput<String>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -937,12 +960,27 @@ class BusinessCaseOperation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    reportStatusDetails = registerOutput<List<ReportDetailsResponse>>('reportStatusDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportDetailsResponse>(guardedValue, (value) => ReportDetailsResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    settings = registerOutput<SettingsResponse?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reportStatusDetails = registerOutput<List<ReportDetailsResponse>>(
+      'reportStatusDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReportDetailsResponse.fromMap),
+      ),
+    );
+    settings = registerOutput<SettingsResponse?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsResponse.fromMap),
+    );
     state = registerOutput<String>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

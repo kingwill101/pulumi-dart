@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolume.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabricmesh_get_volume_args_doc}
-class GetVolumeArgs {
+class const GetVolumeArgs({
   /// Azure resource group name
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The identity of the volume.
-  final pulumi.Input<String> volumeResourceName;
-
-  /// Creates a new [GetVolumeArgs].
-  /// [resourceGroupName] Azure resource group name
-  /// [volumeResourceName] The identity of the volume.
-  const GetVolumeArgs({
-    required this.resourceGroupName,
-    required this.volumeResourceName,
-  });
-
+  required final pulumi.Input<String> volumeResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVolumeArgs {
     };
   }
 
-  factory GetVolumeArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      volumeResourceName: pulumi.Input.fromValue(map['volumeResourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      volumeResourceName: pulumi.decodeInput(
+        map['volumeResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

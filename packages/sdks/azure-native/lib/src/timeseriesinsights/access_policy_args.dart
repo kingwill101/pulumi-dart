@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_timeseriesinsights_access_policy_args_doc}
-class AccessPolicyArgs {
+class const AccessPolicyArgs({
   /// Name of the access policy.
-  final pulumi.Input<String?>? accessPolicyName;
+  final pulumi.Input<String?>? accessPolicyName,
+
   /// An description of the access policy.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of the Time Series Insights environment associated with the specified resource group.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// The objectId of the principal in Azure Active Directory.
-  final pulumi.Input<String?>? principalObjectId;
+  final pulumi.Input<String?>? principalObjectId,
+
   /// Name of an Azure Resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The list of roles the principal is assigned on the environment.
-  final pulumi.Input<List<dynamic>?>? roles;
-
-  /// Creates a new [AccessPolicyArgs].
-  /// [accessPolicyName] Name of the access policy.
-  /// [description] An description of the access policy.
-  /// [environmentName] The name of the Time Series Insights environment associated with the specified resource group.
-  /// [principalObjectId] The objectId of the principal in Azure Active Directory.
-  /// [resourceGroupName] Name of an Azure Resource group.
-  /// [roles] The list of roles the principal is assigned on the environment.
-  const AccessPolicyArgs({
-    this.accessPolicyName,
-    this.description,
-    required this.environmentName,
-    this.principalObjectId,
-    required this.resourceGroupName,
-    this.roles,
-  });
-
+  final pulumi.Input<List<dynamic>?>? roles,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicyName': ?accessPolicyName,
@@ -47,14 +36,32 @@ class AccessPolicyArgs {
     };
   }
 
-  factory AccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyArgs(
-      accessPolicyName: (() { final guardedValue = map['accessPolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      principalObjectId: (() { final guardedValue = map['principalObjectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roles: (() { final guardedValue = map['roles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyName: pulumi.decodeOptionalInput(
+        map['accessPolicyName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      principalObjectId: pulumi.decodeOptionalInput(
+        map['principalObjectId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roles: pulumi.decodeOptionalInput(
+        map['roles'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

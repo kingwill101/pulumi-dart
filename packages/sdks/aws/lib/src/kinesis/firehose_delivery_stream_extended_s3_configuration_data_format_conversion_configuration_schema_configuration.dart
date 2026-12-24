@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigurationSchemaConfiguration {
+class const FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigurationSchemaConfiguration({
   /// ID of the AWS Glue Data Catalog. If you don't supply this, the AWS account ID is used by default.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Name of the AWS Glue database that contains the schema for the output data.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// If you don't specify an AWS Region, the default is the current region.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Role that Kinesis Data Firehose can use to access AWS Glue. This role must be in the same account you use for Kinesis Data Firehose. Cross-account roles aren't allowed.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// AWS Glue table that contains the column information that constitutes your data schema.
-  final pulumi.Input<String> tableName;
+  required final pulumi.Input<String> tableName,
+
   /// Table version for the output data schema. Defaults to `LATEST`.
-  final pulumi.Input<String?>? versionId;
-
-  /// Creates a new [FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigurationSchemaConfiguration].
-  /// [catalogId] ID of the AWS Glue Data Catalog. If you don't supply this, the AWS account ID is used by default.
-  /// [databaseName] Name of the AWS Glue database that contains the schema for the output data.
-  /// [region] If you don't specify an AWS Region, the default is the current region.
-  /// [roleArn] Role that Kinesis Data Firehose can use to access AWS Glue. This role must be in the same account you use for Kinesis Data Firehose. Cross-account roles aren't allowed.
-  /// [tableName] AWS Glue table that contains the column information that constitutes your data schema.
-  /// [versionId] Table version for the output data schema. Defaults to `LATEST`.
-  const FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigurationSchemaConfiguration({
-    this.catalogId,
-    required this.databaseName,
-    this.region,
-    required this.roleArn,
-    required this.tableName,
-    this.versionId,
-  });
-
+  final pulumi.Input<String?>? versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -43,14 +32,23 @@ class FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigura
     };
   }
 
-  factory FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigurationSchemaConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamExtendedS3ConfigurationDataFormatConversionConfigurationSchemaConfiguration(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
-      versionId: (() { final guardedValue = map['versionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
+      versionId: pulumi.decodeOptionalInput(
+        map['versionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

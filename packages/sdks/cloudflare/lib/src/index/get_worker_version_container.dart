@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerVersionContainer {
+class const GetWorkerVersionContainer({
   /// Select which Durable Object class should get this container attached.
-  final pulumi.Input<String> className;
-
-  /// Creates a new [GetWorkerVersionContainer].
-  /// [className] Select which Durable Object class should get this container attached.
-  const GetWorkerVersionContainer({
-    required this.className,
-  });
-
+  required final pulumi.Input<String> className,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'className': className,
-    };
+    return <String, dynamic>{'className': className};
   }
 
-  factory GetWorkerVersionContainer.fromMap(Map<String, dynamic> map) {
-    return GetWorkerVersionContainer(
-      className: pulumi.Input.fromValue(map['className'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      className: pulumi.decodeInput(map['className'], pulumi.decodeString),
     );
   }
 }

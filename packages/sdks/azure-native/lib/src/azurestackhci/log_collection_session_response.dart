@@ -1,56 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_collection_error_response.dart';
 
 /// Log Collection Session details of the cluster.
-class LogCollectionSessionResponse {
+class const LogCollectionSessionResponse({
   /// CorrelationId of the log collection
-  final pulumi.Input<String> correlationId;
+  required final pulumi.Input<String> correlationId,
+
   /// End Time of the logs when it was collected
-  final pulumi.Input<String> endTimeCollected;
+  required final pulumi.Input<String> endTimeCollected,
+
   /// Log Collection Error details of the cluster.
-  final pulumi.Input<LogCollectionErrorResponse> logCollectionError;
+  required final pulumi.Input<LogCollectionErrorResponse> logCollectionError,
+
   /// LogCollection job type
-  final pulumi.Input<String> logCollectionJobType;
+  required final pulumi.Input<String> logCollectionJobType,
+
   /// LogCollection status
-  final pulumi.Input<String> logCollectionStatus;
+  required final pulumi.Input<String> logCollectionStatus,
+
   /// End Time of the logs when it was collected
-  final pulumi.Input<String> logEndTime;
+  required final pulumi.Input<String> logEndTime,
+
   /// Size of the logs collected
-  final pulumi.Input<double> logSize;
+  required final pulumi.Input<double> logSize,
+
   /// Start Time of the logs when it was collected
-  final pulumi.Input<String> logStartTime;
+  required final pulumi.Input<String> logStartTime,
+
   /// Duration of logs collected
-  final pulumi.Input<String> timeCollected;
-
-  /// Creates a new [LogCollectionSessionResponse].
-  /// [correlationId] CorrelationId of the log collection
-  /// [endTimeCollected] End Time of the logs when it was collected
-  /// [logCollectionError] Log Collection Error details of the cluster.
-  /// [logCollectionJobType] LogCollection job type
-  /// [logCollectionStatus] LogCollection status
-  /// [logEndTime] End Time of the logs when it was collected
-  /// [logSize] Size of the logs collected
-  /// [logStartTime] Start Time of the logs when it was collected
-  /// [timeCollected] Duration of logs collected
-  const LogCollectionSessionResponse({
-    required this.correlationId,
-    required this.endTimeCollected,
-    required this.logCollectionError,
-    required this.logCollectionJobType,
-    required this.logCollectionStatus,
-    required this.logEndTime,
-    required this.logSize,
-    required this.logStartTime,
-    required this.timeCollected,
-  });
-
+  required final pulumi.Input<String> timeCollected,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'correlationId': correlationId,
       'endTimeCollected': endTimeCollected,
-      'logCollectionError': pulumi.Input.mapInputValue<LogCollectionErrorResponse, Map<String, dynamic>>(logCollectionError, (value) => value.toMap()),
+      'logCollectionError':
+          pulumi.Input.mapInputValue<
+            LogCollectionErrorResponse,
+            Map<String, dynamic>
+          >(logCollectionError, (value) => value.toMap()),
       'logCollectionJobType': logCollectionJobType,
       'logCollectionStatus': logCollectionStatus,
       'logEndTime': logEndTime,
@@ -60,17 +51,38 @@ class LogCollectionSessionResponse {
     };
   }
 
-  factory LogCollectionSessionResponse.fromMap(Map<String, dynamic> map) {
-    return LogCollectionSessionResponse(
-      correlationId: pulumi.Input.fromValue(map['correlationId'] as String),
-      endTimeCollected: pulumi.Input.fromValue(map['endTimeCollected'] as String),
-      logCollectionError: pulumi.Input.fromValue(LogCollectionErrorResponse.fromMap((map['logCollectionError']! as Map).cast<String, dynamic>())),
-      logCollectionJobType: pulumi.Input.fromValue(map['logCollectionJobType'] as String),
-      logCollectionStatus: pulumi.Input.fromValue(map['logCollectionStatus'] as String),
-      logEndTime: pulumi.Input.fromValue(map['logEndTime'] as String),
-      logSize: pulumi.Input.fromValue((map['logSize'] as num).toDouble()),
-      logStartTime: pulumi.Input.fromValue(map['logStartTime'] as String),
-      timeCollected: pulumi.Input.fromValue(map['timeCollected'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      correlationId: pulumi.decodeInput(
+        map['correlationId'],
+        pulumi.decodeString,
+      ),
+      endTimeCollected: pulumi.decodeInput(
+        map['endTimeCollected'],
+        pulumi.decodeString,
+      ),
+      logCollectionError: pulumi.decodeObjectInput(
+        map['logCollectionError'],
+        LogCollectionErrorResponse.fromMap,
+      ),
+      logCollectionJobType: pulumi.decodeInput(
+        map['logCollectionJobType'],
+        pulumi.decodeString,
+      ),
+      logCollectionStatus: pulumi.decodeInput(
+        map['logCollectionStatus'],
+        pulumi.decodeString,
+      ),
+      logEndTime: pulumi.decodeInput(map['logEndTime'], pulumi.decodeString),
+      logSize: pulumi.decodeInput(map['logSize'], pulumi.decodeNumber),
+      logStartTime: pulumi.decodeInput(
+        map['logStartTime'],
+        pulumi.decodeString,
+      ),
+      timeCollected: pulumi.decodeInput(
+        map['timeCollected'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

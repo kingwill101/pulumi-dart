@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'framework_deployment_args.dart';
 import 'framework_deployment_cloud_control_deployment_reference.dart';
 import 'framework_deployment_cloud_control_metadata.dart';
@@ -4778,18 +4779,26 @@ class FrameworkDeployment extends pulumi.CustomResource {
   /// "organizations/{organization}/locations/{location}/cloudControlDeployments/cc-deployment-2"
   /// }
   /// Structure is documented below.
-  late final pulumi.Output<List<FrameworkDeploymentCloudControlDeploymentReference>> cloudControlDeploymentReferences;
+  late final pulumi.Output<
+    List<FrameworkDeploymentCloudControlDeploymentReference>
+  >
+  cloudControlDeploymentReferences;
+
   /// Deployment mode and parameters for each of the Cloud Controls in
   /// the framework. Every Cloud Control in the framework must have a
   /// CloudControlMetadata.
   /// Structure is documented below.
-  late final pulumi.Output<List<FrameworkDeploymentCloudControlMetadata>> cloudControlMetadatas;
+  late final pulumi.Output<List<FrameworkDeploymentCloudControlMetadata>>
+  cloudControlMetadatas;
+
   /// The resource on which the Framework is deployed based on the provided
   /// TargetResourceConfig in the following format:
   /// organizations/{organization}, folders/{folder} or projects/{project}
   late final pulumi.Output<String> computedTargetResource;
+
   /// The time at which the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -4797,6 +4806,7 @@ class FrameworkDeployment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The deployment state of the framework.
   /// Possible values:
   /// DEPLOYMENT_STATE_VALIDATING
@@ -4807,41 +4817,53 @@ class FrameworkDeployment extends pulumi.CustomResource {
   /// DEPLOYMENT_STATE_PARTIALLY_DEPLOYED
   /// DEPLOYMENT_STATE_PARTIALLY_DELETED
   late final pulumi.Output<String> deploymentState;
+
   /// User provided description of the Framework deployment
   late final pulumi.Output<String?> description;
+
   /// To prevent concurrent updates from overwriting each other, always provide
   /// the `etag` when you update a FrameworkDeployment. You can also
   /// provide the `etag` when you delete a FrameworkDeployment, to help
   /// ensure that you're deleting the intended version of the
   /// FrameworkDeployment.
   late final pulumi.Output<String> etag;
+
   /// FrameworkReference contains the reference of a framework.
   /// Structure is documented below.
   late final pulumi.Output<FrameworkDeploymentFramework> framework;
+
   /// User provided identifier. It should be unique in scope of a parent.
   /// This is optional and if not provided, a random UUID will be generated.
   late final pulumi.Output<String> frameworkDeploymentId;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String?> location;
+
   /// Identifier. FrameworkDeployment name in the following format:
   /// {parent}/locations/{location}/frameworkDeployments/{framework_deployment_id}
   late final pulumi.Output<String> name;
+
   /// (Optional, Deprecated)
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   ///
   /// &gt; **Warning:** Use `parent` instead.
   late final pulumi.Output<String> organization;
+
   /// The parent resource in which to create the resource.
   /// Must be in one of the following formats:
   /// * `projects/{{project}}`
   /// * `organizations/{{organization}}`
   late final pulumi.Output<String> parent;
+
   /// TargetResourceConfig contains either the name of the targetResource or
   /// contains the config to create a new target_resource.
   /// Structure is documented below.
-  late final pulumi.Output<FrameworkDeploymentTargetResourceConfig> targetResourceConfig;
+  late final pulumi.Output<FrameworkDeploymentTargetResourceConfig>
+  targetResourceConfig;
+
   /// The display name of the target resource.
   late final pulumi.Output<String> targetResourceDisplayName;
+
   /// The time at which the resource last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -4854,27 +4876,64 @@ class FrameworkDeployment extends pulumi.CustomResource {
     FrameworkDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudsecuritycompliance/frameworkDeployment:FrameworkDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    cloudControlDeploymentReferences = registerOutput<List<FrameworkDeploymentCloudControlDeploymentReference>>('cloudControlDeploymentReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkDeploymentCloudControlDeploymentReference>(guardedValue, (value) => FrameworkDeploymentCloudControlDeploymentReference.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudControlMetadatas = registerOutput<List<FrameworkDeploymentCloudControlMetadata>>('cloudControlMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkDeploymentCloudControlMetadata>(guardedValue, (value) => FrameworkDeploymentCloudControlMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:cloudsecuritycompliance/frameworkDeployment:FrameworkDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    cloudControlDeploymentReferences =
+        registerOutput<
+          List<FrameworkDeploymentCloudControlDeploymentReference>
+        >(
+          'cloudControlDeploymentReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrameworkDeploymentCloudControlDeploymentReference.fromMap,
+            ),
+          ),
+        );
+    cloudControlMetadatas =
+        registerOutput<List<FrameworkDeploymentCloudControlMetadata>>(
+          'cloudControlMetadatas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrameworkDeploymentCloudControlMetadata.fromMap,
+            ),
+          ),
+        );
     computedTargetResource = registerOutput<String>('computedTargetResource');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentState = registerOutput<String>('deploymentState');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
-    framework = registerOutput<FrameworkDeploymentFramework>('framework', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrameworkDeploymentFramework.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    framework = registerOutput<FrameworkDeploymentFramework>(
+      'framework',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrameworkDeploymentFramework.fromMap,
+      ),
+    );
     frameworkDeploymentId = registerOutput<String>('frameworkDeploymentId');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     parent = registerOutput<String>('parent');
-    targetResourceConfig = registerOutput<FrameworkDeploymentTargetResourceConfig>('targetResourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrameworkDeploymentTargetResourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetResourceDisplayName = registerOutput<String>('targetResourceDisplayName');
+    targetResourceConfig =
+        registerOutput<FrameworkDeploymentTargetResourceConfig>(
+          'targetResourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FrameworkDeploymentTargetResourceConfig.fromMap,
+          ),
+        );
+    targetResourceDisplayName = registerOutput<String>(
+      'targetResourceDisplayName',
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -4897,27 +4956,64 @@ class FrameworkDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudsecuritycompliance/frameworkDeployment:FrameworkDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cloudControlDeploymentReferences = registerOutput<List<FrameworkDeploymentCloudControlDeploymentReference>>('cloudControlDeploymentReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkDeploymentCloudControlDeploymentReference>(guardedValue, (value) => FrameworkDeploymentCloudControlDeploymentReference.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudControlMetadatas = registerOutput<List<FrameworkDeploymentCloudControlMetadata>>('cloudControlMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkDeploymentCloudControlMetadata>(guardedValue, (value) => FrameworkDeploymentCloudControlMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:cloudsecuritycompliance/frameworkDeployment:FrameworkDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cloudControlDeploymentReferences =
+        registerOutput<
+          List<FrameworkDeploymentCloudControlDeploymentReference>
+        >(
+          'cloudControlDeploymentReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrameworkDeploymentCloudControlDeploymentReference.fromMap,
+            ),
+          ),
+        );
+    cloudControlMetadatas =
+        registerOutput<List<FrameworkDeploymentCloudControlMetadata>>(
+          'cloudControlMetadatas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrameworkDeploymentCloudControlMetadata.fromMap,
+            ),
+          ),
+        );
     computedTargetResource = registerOutput<String>('computedTargetResource');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentState = registerOutput<String>('deploymentState');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
-    framework = registerOutput<FrameworkDeploymentFramework>('framework', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrameworkDeploymentFramework.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    framework = registerOutput<FrameworkDeploymentFramework>(
+      'framework',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrameworkDeploymentFramework.fromMap,
+      ),
+    );
     frameworkDeploymentId = registerOutput<String>('frameworkDeploymentId');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     parent = registerOutput<String>('parent');
-    targetResourceConfig = registerOutput<FrameworkDeploymentTargetResourceConfig>('targetResourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrameworkDeploymentTargetResourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetResourceDisplayName = registerOutput<String>('targetResourceDisplayName');
+    targetResourceConfig =
+        registerOutput<FrameworkDeploymentTargetResourceConfig>(
+          'targetResourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FrameworkDeploymentTargetResourceConfig.fromMap,
+          ),
+        );
+    targetResourceDisplayName = registerOutput<String>(
+      'targetResourceDisplayName',
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -4930,22 +5026,59 @@ class FrameworkDeployment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cloudControlDeploymentReferences = registerOutput<List<FrameworkDeploymentCloudControlDeploymentReference>>('cloudControlDeploymentReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkDeploymentCloudControlDeploymentReference>(guardedValue, (value) => FrameworkDeploymentCloudControlDeploymentReference.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudControlMetadatas = registerOutput<List<FrameworkDeploymentCloudControlMetadata>>('cloudControlMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrameworkDeploymentCloudControlMetadata>(guardedValue, (value) => FrameworkDeploymentCloudControlMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudControlDeploymentReferences =
+        registerOutput<
+          List<FrameworkDeploymentCloudControlDeploymentReference>
+        >(
+          'cloudControlDeploymentReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrameworkDeploymentCloudControlDeploymentReference.fromMap,
+            ),
+          ),
+        );
+    cloudControlMetadatas =
+        registerOutput<List<FrameworkDeploymentCloudControlMetadata>>(
+          'cloudControlMetadatas',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrameworkDeploymentCloudControlMetadata.fromMap,
+            ),
+          ),
+        );
     computedTargetResource = registerOutput<String>('computedTargetResource');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentState = registerOutput<String>('deploymentState');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
-    framework = registerOutput<FrameworkDeploymentFramework>('framework', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrameworkDeploymentFramework.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    framework = registerOutput<FrameworkDeploymentFramework>(
+      'framework',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrameworkDeploymentFramework.fromMap,
+      ),
+    );
     frameworkDeploymentId = registerOutput<String>('frameworkDeploymentId');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     parent = registerOutput<String>('parent');
-    targetResourceConfig = registerOutput<FrameworkDeploymentTargetResourceConfig>('targetResourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrameworkDeploymentTargetResourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetResourceDisplayName = registerOutput<String>('targetResourceDisplayName');
+    targetResourceConfig =
+        registerOutput<FrameworkDeploymentTargetResourceConfig>(
+          'targetResourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FrameworkDeploymentTargetResourceConfig.fromMap,
+          ),
+        );
+    targetResourceDisplayName = registerOutput<String>(
+      'targetResourceDisplayName',
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

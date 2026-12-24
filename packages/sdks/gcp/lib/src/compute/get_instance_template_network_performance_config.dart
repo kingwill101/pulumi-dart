@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceTemplateNetworkPerformanceConfig {
+class const GetInstanceTemplateNetworkPerformanceConfig({
   /// The egress bandwidth tier for the instance.
-  final pulumi.Input<String> totalEgressBandwidthTier;
-
-  /// Creates a new [GetInstanceTemplateNetworkPerformanceConfig].
-  /// [totalEgressBandwidthTier] The egress bandwidth tier for the instance.
-  const GetInstanceTemplateNetworkPerformanceConfig({
-    required this.totalEgressBandwidthTier,
-  });
-
+  required final pulumi.Input<String> totalEgressBandwidthTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'totalEgressBandwidthTier': totalEgressBandwidthTier,
     };
   }
 
-  factory GetInstanceTemplateNetworkPerformanceConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstanceTemplateNetworkPerformanceConfig(
-      totalEgressBandwidthTier: pulumi.Input.fromValue(map['totalEgressBandwidthTier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      totalEgressBandwidthTier: pulumi.decodeInput(
+        map['totalEgressBandwidthTier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

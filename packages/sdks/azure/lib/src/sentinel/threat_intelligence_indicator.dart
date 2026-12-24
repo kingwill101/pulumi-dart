@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'threat_intelligence_indicator_args.dart';
 import 'threat_intelligence_indicator_external_reference.dart';
 import 'threat_intelligence_indicator_granular_marking.dart';
@@ -292,58 +293,89 @@ import 'threat_intelligence_indicator_state.dart';
 class ThreatIntelligenceIndicator extends pulumi.CustomResource {
   /// Confidence levels of the Threat Intelligence Indicator.
   late final pulumi.Output<int?> confidence;
+
   /// The creator of the Threat Intelligence Indicator.
   late final pulumi.Output<String?> createdBy;
+
   /// The date of this Threat Intelligence Indicator created.
   late final pulumi.Output<String> createdOn;
+
   /// Whether the Threat Intelligence entity is defanged?
   late final pulumi.Output<bool> defanged;
+
   /// The description of the Threat Intelligence Indicator.
   late final pulumi.Output<String?> description;
+
   /// The display name of the Threat Intelligence Indicator.
   late final pulumi.Output<String> displayName;
+
   /// The extension config of the Threat Intelligence Indicator in JSON format.
   late final pulumi.Output<String> extension;
+
   /// The external ID of the Threat Intelligence Indicator.
   late final pulumi.Output<String> externalId;
+
   /// the External last updated time in UTC.
   late final pulumi.Output<String> externalLastUpdatedTimeUtc;
+
   /// One or more `externalReference` blocks as defined below.
-  late final pulumi.Output<List<ThreatIntelligenceIndicatorExternalReference>?> externalReferences;
+  late final pulumi.Output<List<ThreatIntelligenceIndicatorExternalReference>?>
+  externalReferences;
+
   /// One or more `granularMarking` blocks as defined below.
-  late final pulumi.Output<List<ThreatIntelligenceIndicatorGranularMarking>?> granularMarkings;
+  late final pulumi.Output<List<ThreatIntelligenceIndicatorGranularMarking>?>
+  granularMarkings;
+
   /// The guid of this Sentinel Threat Intelligence Indicator.
   late final pulumi.Output<String> guid;
+
   /// A list of indicator types of this Threat Intelligence Indicator.
   late final pulumi.Output<List<String>> indicatorTypes;
+
   /// One or more `killChainPhase` blocks as defined below.
-  late final pulumi.Output<List<ThreatIntelligenceIndicatorKillChainPhase>?> killChainPhases;
+  late final pulumi.Output<List<ThreatIntelligenceIndicatorKillChainPhase>?>
+  killChainPhases;
+
   /// The language of the Threat Intelligence Indicator.
   late final pulumi.Output<String?> language;
+
   /// The last updated time of the Threat Intelligence Indicator in UTC.
   late final pulumi.Output<String> lastUpdatedTimeUtc;
+
   /// Specifies a list of Threat Intelligence marking references.
   late final pulumi.Output<List<String>?> objectMarkingRefs;
+
   /// A `parsedPattern` block as defined below.
-  late final pulumi.Output<List<ThreatIntelligenceIndicatorParsedPattern>> parsedPatterns;
+  late final pulumi.Output<List<ThreatIntelligenceIndicatorParsedPattern>>
+  parsedPatterns;
+
   /// The pattern used by the Threat Intelligence Indicator. When `patternType` set to `file`, `pattern` must be specified with `&lt;HashName&gt;:&lt;Value&gt;` format, such as `MD5:78ecc5c05cd8b79af480df2f8fba0b9d`.
   late final pulumi.Output<String> pattern;
+
   /// The type of pattern used by the Threat Intelligence Indicator. Possible values are `domain-name`, `file`, `ipv4-addr`, `ipv6-addr` and `url`.
   late final pulumi.Output<String> patternType;
+
   /// The version of a Threat Intelligence entity.
   late final pulumi.Output<String?> patternVersion;
+
   /// Whether the Threat Intelligence entity revoked.
   late final pulumi.Output<bool?> revoked;
+
   /// Source of the Threat Intelligence Indicator. Changing this forces a new resource to be created.
   late final pulumi.Output<String> source;
+
   /// Specifies a list of tags of the Threat Intelligence Indicator.
   late final pulumi.Output<List<String>?> tags;
+
   /// Specifies a list of threat types of this Threat Intelligence Indicator.
   late final pulumi.Output<List<String>?> threatTypes;
+
   /// The start of validate date in RFC3339.
   late final pulumi.Output<String> validateFromUtc;
+
   /// The end of validate date of the Threat Intelligence Indicator in RFC3339 format.
   late final pulumi.Output<String?> validateUntilUtc;
+
   /// The ID of the Log Analytics Workspace. Changing this forces a new Sentinel Threat Intelligence Indicator to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -356,11 +388,11 @@ class ThreatIntelligenceIndicator extends pulumi.CustomResource {
     ThreatIntelligenceIndicatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/threatIntelligenceIndicator:ThreatIntelligenceIndicator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:sentinel/threatIntelligenceIndicator:ThreatIntelligenceIndicator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     confidence = registerOutput<int?>('confidence');
     createdBy = registerOutput<String?>('createdBy');
     createdOn = registerOutput<String>('createdOn');
@@ -369,23 +401,89 @@ class ThreatIntelligenceIndicator extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     extension = registerOutput<String>('extension');
     externalId = registerOutput<String>('externalId');
-    externalLastUpdatedTimeUtc = registerOutput<String>('externalLastUpdatedTimeUtc');
-    externalReferences = registerOutput<List<ThreatIntelligenceIndicatorExternalReference>?>('externalReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorExternalReference>(guardedValue, (value) => ThreatIntelligenceIndicatorExternalReference.fromMap((value as Map).cast<String, dynamic>())); });
-    granularMarkings = registerOutput<List<ThreatIntelligenceIndicatorGranularMarking>?>('granularMarkings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorGranularMarking>(guardedValue, (value) => ThreatIntelligenceIndicatorGranularMarking.fromMap((value as Map).cast<String, dynamic>())); });
+    externalLastUpdatedTimeUtc = registerOutput<String>(
+      'externalLastUpdatedTimeUtc',
+    );
+    externalReferences =
+        registerOutput<List<ThreatIntelligenceIndicatorExternalReference>?>(
+          'externalReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorExternalReference.fromMap,
+            ),
+          ),
+        );
+    granularMarkings =
+        registerOutput<List<ThreatIntelligenceIndicatorGranularMarking>?>(
+          'granularMarkings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorGranularMarking.fromMap,
+            ),
+          ),
+        );
     guid = registerOutput<String>('guid');
-    indicatorTypes = registerOutput<List<String>>('indicatorTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    killChainPhases = registerOutput<List<ThreatIntelligenceIndicatorKillChainPhase>?>('killChainPhases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorKillChainPhase>(guardedValue, (value) => ThreatIntelligenceIndicatorKillChainPhase.fromMap((value as Map).cast<String, dynamic>())); });
+    indicatorTypes = registerOutput<List<String>>(
+      'indicatorTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    killChainPhases =
+        registerOutput<List<ThreatIntelligenceIndicatorKillChainPhase>?>(
+          'killChainPhases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorKillChainPhase.fromMap,
+            ),
+          ),
+        );
     language = registerOutput<String?>('language');
     lastUpdatedTimeUtc = registerOutput<String>('lastUpdatedTimeUtc');
-    objectMarkingRefs = registerOutput<List<String>?>('objectMarkingRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parsedPatterns = registerOutput<List<ThreatIntelligenceIndicatorParsedPattern>>('parsedPatterns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorParsedPattern>(guardedValue, (value) => ThreatIntelligenceIndicatorParsedPattern.fromMap((value as Map).cast<String, dynamic>())); });
+    objectMarkingRefs = registerOutput<List<String>?>(
+      'objectMarkingRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parsedPatterns =
+        registerOutput<List<ThreatIntelligenceIndicatorParsedPattern>>(
+          'parsedPatterns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorParsedPattern.fromMap,
+            ),
+          ),
+        );
     pattern = registerOutput<String>('pattern');
     patternType = registerOutput<String>('patternType');
     patternVersion = registerOutput<String?>('patternVersion');
     revoked = registerOutput<bool?>('revoked');
     source = registerOutput<String>('source');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    threatTypes = registerOutput<List<String>?>('threatTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    threatTypes = registerOutput<List<String>?>(
+      'threatTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     validateFromUtc = registerOutput<String>('validateFromUtc');
     validateUntilUtc = registerOutput<String?>('validateUntilUtc');
     workspaceId = registerOutput<String>('workspaceId');
@@ -410,11 +508,11 @@ class ThreatIntelligenceIndicator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/threatIntelligenceIndicator:ThreatIntelligenceIndicator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:sentinel/threatIntelligenceIndicator:ThreatIntelligenceIndicator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     confidence = registerOutput<int?>('confidence');
     createdBy = registerOutput<String?>('createdBy');
     createdOn = registerOutput<String>('createdOn');
@@ -423,23 +521,89 @@ class ThreatIntelligenceIndicator extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     extension = registerOutput<String>('extension');
     externalId = registerOutput<String>('externalId');
-    externalLastUpdatedTimeUtc = registerOutput<String>('externalLastUpdatedTimeUtc');
-    externalReferences = registerOutput<List<ThreatIntelligenceIndicatorExternalReference>?>('externalReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorExternalReference>(guardedValue, (value) => ThreatIntelligenceIndicatorExternalReference.fromMap((value as Map).cast<String, dynamic>())); });
-    granularMarkings = registerOutput<List<ThreatIntelligenceIndicatorGranularMarking>?>('granularMarkings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorGranularMarking>(guardedValue, (value) => ThreatIntelligenceIndicatorGranularMarking.fromMap((value as Map).cast<String, dynamic>())); });
+    externalLastUpdatedTimeUtc = registerOutput<String>(
+      'externalLastUpdatedTimeUtc',
+    );
+    externalReferences =
+        registerOutput<List<ThreatIntelligenceIndicatorExternalReference>?>(
+          'externalReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorExternalReference.fromMap,
+            ),
+          ),
+        );
+    granularMarkings =
+        registerOutput<List<ThreatIntelligenceIndicatorGranularMarking>?>(
+          'granularMarkings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorGranularMarking.fromMap,
+            ),
+          ),
+        );
     guid = registerOutput<String>('guid');
-    indicatorTypes = registerOutput<List<String>>('indicatorTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    killChainPhases = registerOutput<List<ThreatIntelligenceIndicatorKillChainPhase>?>('killChainPhases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorKillChainPhase>(guardedValue, (value) => ThreatIntelligenceIndicatorKillChainPhase.fromMap((value as Map).cast<String, dynamic>())); });
+    indicatorTypes = registerOutput<List<String>>(
+      'indicatorTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    killChainPhases =
+        registerOutput<List<ThreatIntelligenceIndicatorKillChainPhase>?>(
+          'killChainPhases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorKillChainPhase.fromMap,
+            ),
+          ),
+        );
     language = registerOutput<String?>('language');
     lastUpdatedTimeUtc = registerOutput<String>('lastUpdatedTimeUtc');
-    objectMarkingRefs = registerOutput<List<String>?>('objectMarkingRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parsedPatterns = registerOutput<List<ThreatIntelligenceIndicatorParsedPattern>>('parsedPatterns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorParsedPattern>(guardedValue, (value) => ThreatIntelligenceIndicatorParsedPattern.fromMap((value as Map).cast<String, dynamic>())); });
+    objectMarkingRefs = registerOutput<List<String>?>(
+      'objectMarkingRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parsedPatterns =
+        registerOutput<List<ThreatIntelligenceIndicatorParsedPattern>>(
+          'parsedPatterns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorParsedPattern.fromMap,
+            ),
+          ),
+        );
     pattern = registerOutput<String>('pattern');
     patternType = registerOutput<String>('patternType');
     patternVersion = registerOutput<String?>('patternVersion');
     revoked = registerOutput<bool?>('revoked');
     source = registerOutput<String>('source');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    threatTypes = registerOutput<List<String>?>('threatTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    threatTypes = registerOutput<List<String>?>(
+      'threatTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     validateFromUtc = registerOutput<String>('validateFromUtc');
     validateUntilUtc = registerOutput<String?>('validateUntilUtc');
     workspaceId = registerOutput<String>('workspaceId');
@@ -462,23 +626,89 @@ class ThreatIntelligenceIndicator extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     extension = registerOutput<String>('extension');
     externalId = registerOutput<String>('externalId');
-    externalLastUpdatedTimeUtc = registerOutput<String>('externalLastUpdatedTimeUtc');
-    externalReferences = registerOutput<List<ThreatIntelligenceIndicatorExternalReference>?>('externalReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorExternalReference>(guardedValue, (value) => ThreatIntelligenceIndicatorExternalReference.fromMap((value as Map).cast<String, dynamic>())); });
-    granularMarkings = registerOutput<List<ThreatIntelligenceIndicatorGranularMarking>?>('granularMarkings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorGranularMarking>(guardedValue, (value) => ThreatIntelligenceIndicatorGranularMarking.fromMap((value as Map).cast<String, dynamic>())); });
+    externalLastUpdatedTimeUtc = registerOutput<String>(
+      'externalLastUpdatedTimeUtc',
+    );
+    externalReferences =
+        registerOutput<List<ThreatIntelligenceIndicatorExternalReference>?>(
+          'externalReferences',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorExternalReference.fromMap,
+            ),
+          ),
+        );
+    granularMarkings =
+        registerOutput<List<ThreatIntelligenceIndicatorGranularMarking>?>(
+          'granularMarkings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorGranularMarking.fromMap,
+            ),
+          ),
+        );
     guid = registerOutput<String>('guid');
-    indicatorTypes = registerOutput<List<String>>('indicatorTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    killChainPhases = registerOutput<List<ThreatIntelligenceIndicatorKillChainPhase>?>('killChainPhases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorKillChainPhase>(guardedValue, (value) => ThreatIntelligenceIndicatorKillChainPhase.fromMap((value as Map).cast<String, dynamic>())); });
+    indicatorTypes = registerOutput<List<String>>(
+      'indicatorTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    killChainPhases =
+        registerOutput<List<ThreatIntelligenceIndicatorKillChainPhase>?>(
+          'killChainPhases',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorKillChainPhase.fromMap,
+            ),
+          ),
+        );
     language = registerOutput<String?>('language');
     lastUpdatedTimeUtc = registerOutput<String>('lastUpdatedTimeUtc');
-    objectMarkingRefs = registerOutput<List<String>?>('objectMarkingRefs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parsedPatterns = registerOutput<List<ThreatIntelligenceIndicatorParsedPattern>>('parsedPatterns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ThreatIntelligenceIndicatorParsedPattern>(guardedValue, (value) => ThreatIntelligenceIndicatorParsedPattern.fromMap((value as Map).cast<String, dynamic>())); });
+    objectMarkingRefs = registerOutput<List<String>?>(
+      'objectMarkingRefs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parsedPatterns =
+        registerOutput<List<ThreatIntelligenceIndicatorParsedPattern>>(
+          'parsedPatterns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ThreatIntelligenceIndicatorParsedPattern.fromMap,
+            ),
+          ),
+        );
     pattern = registerOutput<String>('pattern');
     patternType = registerOutput<String>('patternType');
     patternVersion = registerOutput<String?>('patternVersion');
     revoked = registerOutput<bool?>('revoked');
     source = registerOutput<String>('source');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    threatTypes = registerOutput<List<String>?>('threatTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    threatTypes = registerOutput<List<String>?>(
+      'threatTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     validateFromUtc = registerOutput<String>('validateFromUtc');
     validateUntilUtc = registerOutput<String?>('validateUntilUtc');
     workspaceId = registerOutput<String>('workspaceId');

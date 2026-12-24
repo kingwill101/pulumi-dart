@@ -1,30 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_monitor_selected_configurations_response.dart';
 
 /// Result data returned by getExtensionAzureMonitorAgentStatus.
-class GetExtensionAzureMonitorAgentStatusResult {
+class const GetExtensionAzureMonitorAgentStatusResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The status of the monitor on the HDInsight cluster.
-  final bool? clusterMonitoringEnabled;
+  final bool? clusterMonitoringEnabled,
+
   /// The selected configurations.
-  final AzureMonitorSelectedConfigurationsResponse? selectedConfigurations;
+  final AzureMonitorSelectedConfigurationsResponse? selectedConfigurations,
+
   /// The workspace ID of the monitor on the HDInsight cluster.
-  final String? workspaceId;
-
-  /// Creates a new [GetExtensionAzureMonitorAgentStatusResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [clusterMonitoringEnabled] The status of the monitor on the HDInsight cluster.
-  /// [selectedConfigurations] The selected configurations.
-  /// [workspaceId] The workspace ID of the monitor on the HDInsight cluster.
-  const GetExtensionAzureMonitorAgentStatusResult({
-    this.azureApiVersion,
-    this.clusterMonitoringEnabled,
-    this.selectedConfigurations,
-    this.workspaceId,
-  });
-
+  final String? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -34,12 +27,24 @@ class GetExtensionAzureMonitorAgentStatusResult {
     };
   }
 
-  factory GetExtensionAzureMonitorAgentStatusResult.fromMap(Map<String, dynamic> map) {
-    return GetExtensionAzureMonitorAgentStatusResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterMonitoringEnabled: (() { final guardedValue = map['clusterMonitoringEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      selectedConfigurations: (() { final guardedValue = map['selectedConfigurations']; if (guardedValue == null) return null; return AzureMonitorSelectedConfigurationsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clusterMonitoringEnabled: pulumi.decodeOptional(
+        map['clusterMonitoringEnabled'],
+        pulumi.decodeBool,
+      ),
+      selectedConfigurations: pulumi.decodeNullableObject(
+        map['selectedConfigurations'],
+        AzureMonitorSelectedConfigurationsResponse.fromMap,
+      ),
+      workspaceId: pulumi.decodeOptional(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

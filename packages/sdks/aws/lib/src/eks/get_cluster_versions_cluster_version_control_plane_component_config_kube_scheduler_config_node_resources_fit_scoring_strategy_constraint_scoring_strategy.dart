@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterVersionsClusterVersionControlPlaneComponentConfigKubeSchedulerConfigNodeResourcesFitScoringStrategyConstraintScoringStrategy {
-  final pulumi.Input<List<String>> allowedValues;
-
-  /// Creates a new [GetClusterVersionsClusterVersionControlPlaneComponentConfigKubeSchedulerConfigNodeResourcesFitScoringStrategyConstraintScoringStrategy].
-  /// [allowedValues] Required.
-  const GetClusterVersionsClusterVersionControlPlaneComponentConfigKubeSchedulerConfigNodeResourcesFitScoringStrategyConstraintScoringStrategy({
-    required this.allowedValues,
-  });
-
+class const GetClusterVersionsClusterVersionControlPlaneComponentConfigKubeSchedulerConfigNodeResourcesFitScoringStrategyConstraintScoringStrategy({
+  required final pulumi.Input<List<String>> allowedValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedValues': allowedValues,
-    };
+    return <String, dynamic>{'allowedValues': allowedValues};
   }
 
-  factory GetClusterVersionsClusterVersionControlPlaneComponentConfigKubeSchedulerConfigNodeResourcesFitScoringStrategyConstraintScoringStrategy.fromMap(Map<String, dynamic> map) {
-    return GetClusterVersionsClusterVersionControlPlaneComponentConfigKubeSchedulerConfigNodeResourcesFitScoringStrategyConstraintScoringStrategy(
-      allowedValues: pulumi.Input.fromValue((map['allowedValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeInput(
+        map['allowedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

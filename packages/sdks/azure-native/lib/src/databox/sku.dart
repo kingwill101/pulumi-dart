@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Sku.
-class Sku {
+class const Sku({
   /// The display name of the sku.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The sku family.
-  final pulumi.Input<String?>? family;
+  final pulumi.Input<String?>? family,
+
   /// The sku name.
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [Sku].
-  /// [displayName] The display name of the sku.
-  /// [family] The sku family.
-  /// [name] The sku name.
-  const Sku({
-    this.displayName,
-    this.family,
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,11 +21,14 @@ class Sku {
     };
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      family: (() { final guardedValue = map['family']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      family: pulumi.decodeOptionalInput(map['family'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], (value) => value),
     );
   }
 }

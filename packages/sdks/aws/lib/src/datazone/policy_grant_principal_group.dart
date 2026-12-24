@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyGrantPrincipalGroup {
+class const PolicyGrantPrincipalGroup({
   /// Identifier of the group principal.
-  final pulumi.Input<String> groupIdentifier;
-
-  /// Creates a new [PolicyGrantPrincipalGroup].
-  /// [groupIdentifier] Identifier of the group principal.
-  const PolicyGrantPrincipalGroup({
-    required this.groupIdentifier,
-  });
-
+  required final pulumi.Input<String> groupIdentifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupIdentifier': groupIdentifier,
-    };
+    return <String, dynamic>{'groupIdentifier': groupIdentifier};
   }
 
-  factory PolicyGrantPrincipalGroup.fromMap(Map<String, dynamic> map) {
-    return PolicyGrantPrincipalGroup(
-      groupIdentifier: pulumi.Input.fromValue(map['groupIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupIdentifier: pulumi.decodeInput(
+        map['groupIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeSourceParametersFilterCriteriaFilter {
+class const PipeSourceParametersFilterCriteriaFilter({
   /// Event pattern. At most 4096 characters.
-  final pulumi.Input<String> pattern;
-
-  /// Creates a new [PipeSourceParametersFilterCriteriaFilter].
-  /// [pattern] Event pattern. At most 4096 characters.
-  const PipeSourceParametersFilterCriteriaFilter({
-    required this.pattern,
-  });
-
+  required final pulumi.Input<String> pattern,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pattern': pattern,
-    };
+    return <String, dynamic>{'pattern': pattern};
   }
 
-  factory PipeSourceParametersFilterCriteriaFilter.fromMap(Map<String, dynamic> map) {
-    return PipeSourceParametersFilterCriteriaFilter(
-      pattern: pulumi.Input.fromValue(map['pattern'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pattern: pulumi.decodeInput(map['pattern'], pulumi.decodeString),
     );
   }
 }

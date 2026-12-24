@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_properties_response.dart';
 import 'principal_response.dart';
 import 'role_management_policy_args.dart';
@@ -2870,28 +2871,40 @@ import 'system_data_response.dart';
 class RoleManagementPolicy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The role management policy description.
   late final pulumi.Output<String?> description;
+
   /// The role management policy display name.
   late final pulumi.Output<String?> displayName;
+
   /// The readonly computed rule applied to the policy.
   late final pulumi.Output<List<dynamic>> effectiveRules;
+
   /// The role management policy is default policy.
   late final pulumi.Output<bool?> isOrganizationDefault;
+
   /// The name of the entity last modified it
   late final pulumi.Output<PrincipalResponse> lastModifiedBy;
+
   /// The last modified date time.
   late final pulumi.Output<String> lastModifiedDateTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Additional properties of scope
   late final pulumi.Output<PolicyPropertiesResponse> policyProperties;
+
   /// The rule applied to the policy.
   late final pulumi.Output<List<dynamic>?> rules;
+
   /// The role management policy scope.
   late final pulumi.Output<String?> scope;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -2904,23 +2917,47 @@ class RoleManagementPolicy extends pulumi.CustomResource {
     RoleManagementPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:RoleManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:authorization:RoleManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveRules = registerOutput<List<dynamic>>('effectiveRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    effectiveRules = registerOutput<List<dynamic>>(
+      'effectiveRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     isOrganizationDefault = registerOutput<bool?>('isOrganizationDefault');
-    lastModifiedBy = registerOutput<PrincipalResponse>('lastModifiedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrincipalResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastModifiedBy = registerOutput<PrincipalResponse>(
+      'lastModifiedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrincipalResponse.fromMap),
+    );
     lastModifiedDateTime = registerOutput<String>('lastModifiedDateTime');
     this.name = registerOutput<String>('name');
-    policyProperties = registerOutput<PolicyPropertiesResponse>('policyProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<dynamic>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    policyProperties = registerOutput<PolicyPropertiesResponse>(
+      'policyProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPropertiesResponse.fromMap),
+    );
+    rules = registerOutput<List<dynamic>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     scope = registerOutput<String?>('scope');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -2936,15 +2973,39 @@ class RoleManagementPolicy extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveRules = registerOutput<List<dynamic>>('effectiveRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    effectiveRules = registerOutput<List<dynamic>>(
+      'effectiveRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     isOrganizationDefault = registerOutput<bool?>('isOrganizationDefault');
-    lastModifiedBy = registerOutput<PrincipalResponse>('lastModifiedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrincipalResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastModifiedBy = registerOutput<PrincipalResponse>(
+      'lastModifiedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrincipalResponse.fromMap),
+    );
     lastModifiedDateTime = registerOutput<String>('lastModifiedDateTime');
-    this.name = registerOutput<String>('name');
-    policyProperties = registerOutput<PolicyPropertiesResponse>('policyProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<List<dynamic>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    name = registerOutput<String>('name');
+    policyProperties = registerOutput<PolicyPropertiesResponse>(
+      'policyProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPropertiesResponse.fromMap),
+    );
+    rules = registerOutput<List<dynamic>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     scope = registerOutput<String?>('scope');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

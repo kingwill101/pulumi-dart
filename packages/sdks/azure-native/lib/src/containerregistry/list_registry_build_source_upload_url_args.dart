@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listRegistryBuildSourceUploadUrl.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_list_registry_build_source_upload_url_args_doc}
-class ListRegistryBuildSourceUploadUrlArgs {
+class const ListRegistryBuildSourceUploadUrlArgs({
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListRegistryBuildSourceUploadUrlArgs].
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  const ListRegistryBuildSourceUploadUrlArgs({
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': registryName,
@@ -27,10 +20,16 @@ class ListRegistryBuildSourceUploadUrlArgs {
     };
   }
 
-  factory ListRegistryBuildSourceUploadUrlArgs.fromMap(Map<String, dynamic> map) {
-    return ListRegistryBuildSourceUploadUrlArgs(
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

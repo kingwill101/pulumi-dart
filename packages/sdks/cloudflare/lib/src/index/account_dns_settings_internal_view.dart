@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_dns_settings_internal_view_args.dart';
 import 'account_dns_settings_internal_view_state.dart';
 
@@ -142,12 +143,16 @@ import 'account_dns_settings_internal_view_state.dart';
 class AccountDnsSettingsInternalView extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// When the view was created.
   late final pulumi.Output<String> createdTime;
+
   /// When the view was last modified.
   late final pulumi.Output<String> modifiedTime;
+
   /// The name of the view.
   late final pulumi.Output<String> name;
+
   /// The list of zones linked to this view.
   late final pulumi.Output<List<String>> zones;
 
@@ -160,16 +165,22 @@ class AccountDnsSettingsInternalView extends pulumi.CustomResource {
     AccountDnsSettingsInternalViewArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountDnsSettingsInternalView:AccountDnsSettingsInternalView',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accountDnsSettingsInternalView:AccountDnsSettingsInternalView',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdTime = registerOutput<String>('createdTime');
     modifiedTime = registerOutput<String>('modifiedTime');
     this.name = registerOutput<String>('name');
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountDnsSettingsInternalView] resource's state with the given [name] and [id].
@@ -191,16 +202,22 @@ class AccountDnsSettingsInternalView extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountDnsSettingsInternalView:AccountDnsSettingsInternalView',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accountDnsSettingsInternalView:AccountDnsSettingsInternalView',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdTime = registerOutput<String>('createdTime');
     modifiedTime = registerOutput<String>('modifiedTime');
     this.name = registerOutput<String>('name');
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountDnsSettingsInternalView] resource.
@@ -215,7 +232,13 @@ class AccountDnsSettingsInternalView extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdTime = registerOutput<String>('createdTime');
     modifiedTime = registerOutput<String>('modifiedTime');
-    this.name = registerOutput<String>('name');
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

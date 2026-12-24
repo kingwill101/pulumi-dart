@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBareMetalMachine.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_bare_metal_machine_args_doc}
-class GetBareMetalMachineArgs {
+class const GetBareMetalMachineArgs({
   /// The name of the bare metal machine.
-  final pulumi.Input<String> bareMetalMachineName;
+  required final pulumi.Input<String> bareMetalMachineName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBareMetalMachineArgs].
-  /// [bareMetalMachineName] The name of the bare metal machine.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBareMetalMachineArgs({
-    required this.bareMetalMachineName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bareMetalMachineName': bareMetalMachineName,
@@ -27,10 +20,16 @@ class GetBareMetalMachineArgs {
     };
   }
 
-  factory GetBareMetalMachineArgs.fromMap(Map<String, dynamic> map) {
-    return GetBareMetalMachineArgs(
-      bareMetalMachineName: pulumi.Input.fromValue(map['bareMetalMachineName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bareMetalMachineName: pulumi.decodeInput(
+        map['bareMetalMachineName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

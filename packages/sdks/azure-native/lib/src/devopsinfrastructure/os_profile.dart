@@ -1,34 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secrets_management_settings.dart';
 
 /// The OS profile of the machines in the pool.
-class OsProfile {
+class const OsProfile({
   /// Determines how the service should be run. By default, this will be set to Service.
-  final pulumi.Input<dynamic>? logonType;
+  final pulumi.Input<dynamic>? logonType,
+
   /// The secret management settings of the machines in the pool.
-  final pulumi.Input<SecretsManagementSettings?>? secretsManagementSettings;
-
-  /// Creates a new [OsProfile].
-  /// [logonType] Determines how the service should be run. By default, this will be set to Service.
-  /// [secretsManagementSettings] The secret management settings of the machines in the pool.
-  const OsProfile({
-    this.logonType,
-    this.secretsManagementSettings,
-  });
-
+  final pulumi.Input<SecretsManagementSettings?>? secretsManagementSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logonType': ?logonType,
-      'secretsManagementSettings': ?pulumi.Input.mapOptionalInputValue<SecretsManagementSettings, Map<String, dynamic>>(secretsManagementSettings, (value) => value.toMap()),
+      'secretsManagementSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SecretsManagementSettings,
+            Map<String, dynamic>
+          >(secretsManagementSettings, (value) => value.toMap()),
     };
   }
 
-  factory OsProfile.fromMap(Map<String, dynamic> map) {
-    return OsProfile(
-      logonType: (() { final guardedValue = map['logonType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      secretsManagementSettings: (() { final guardedValue = map['secretsManagementSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SecretsManagementSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logonType: pulumi.decodeOptionalInput(map['logonType'], (value) => value),
+      secretsManagementSettings: pulumi.decodeOptionalObjectInput(
+        map['secretsManagementSettings'],
+        SecretsManagementSettings.fromMap,
+      ),
     );
   }
 }

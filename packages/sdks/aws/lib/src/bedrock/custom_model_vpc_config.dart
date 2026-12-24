@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomModelVpcConfig {
+class const CustomModelVpcConfig({
   /// VPC configuration security group IDs.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// VPC configuration subnets.
-  final pulumi.Input<List<String>> subnetIds;
-
-  /// Creates a new [CustomModelVpcConfig].
-  /// [securityGroupIds] VPC configuration security group IDs.
-  /// [subnetIds] VPC configuration subnets.
-  const CustomModelVpcConfig({
-    required this.securityGroupIds,
-    required this.subnetIds,
-  });
-
+  required final pulumi.Input<List<String>> subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -23,10 +16,16 @@ class CustomModelVpcConfig {
     };
   }
 
-  factory CustomModelVpcConfig.fromMap(Map<String, dynamic> map) {
-    return CustomModelVpcConfig(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

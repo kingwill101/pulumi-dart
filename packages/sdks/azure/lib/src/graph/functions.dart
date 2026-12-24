@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_services_account_args.dart';
 import 'get_services_account_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetServicesAccountResult> getServicesAccountOutput(
   GetServicesAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:graph/getServicesAccount:getServicesAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicesAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:graph/getServicesAccount:getServicesAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicesAccountResult.fromMap);
 }

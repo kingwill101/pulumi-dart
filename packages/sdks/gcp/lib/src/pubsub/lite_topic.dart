@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lite_topic_args.dart';
 import 'lite_topic_partition_config.dart';
 import 'lite_topic_reservation_config.dart';
@@ -323,22 +324,29 @@ class LiteTopic extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name of the topic.
   late final pulumi.Output<String> name;
+
   /// The settings for this topic's partitions.
   /// Structure is documented below.
   late final pulumi.Output<LiteTopicPartitionConfig?> partitionConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the pubsub lite topic.
   late final pulumi.Output<String?> region;
+
   /// The settings for this topic's Reservation usage.
   /// Structure is documented below.
   late final pulumi.Output<LiteTopicReservationConfig?> reservationConfig;
+
   /// The settings for a topic's message retention.
   /// Structure is documented below.
   late final pulumi.Output<LiteTopicRetentionConfig?> retentionConfig;
+
   /// The zone of the pubsub lite topic.
   late final pulumi.Output<String> zone;
 
@@ -351,18 +359,30 @@ class LiteTopic extends pulumi.CustomResource {
     LiteTopicArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/liteTopic:LiteTopic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:pubsub/liteTopic:LiteTopic',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
-    partitionConfig = registerOutput<LiteTopicPartitionConfig?>('partitionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicPartitionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partitionConfig = registerOutput<LiteTopicPartitionConfig?>(
+      'partitionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicPartitionConfig.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
-    reservationConfig = registerOutput<LiteTopicReservationConfig?>('reservationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicReservationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionConfig = registerOutput<LiteTopicRetentionConfig?>('retentionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicRetentionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reservationConfig = registerOutput<LiteTopicReservationConfig?>(
+      'reservationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicReservationConfig.fromMap),
+    );
+    retentionConfig = registerOutput<LiteTopicRetentionConfig?>(
+      'retentionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicRetentionConfig.fromMap),
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -385,18 +405,30 @@ class LiteTopic extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/liteTopic:LiteTopic',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:pubsub/liteTopic:LiteTopic',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
-    partitionConfig = registerOutput<LiteTopicPartitionConfig?>('partitionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicPartitionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partitionConfig = registerOutput<LiteTopicPartitionConfig?>(
+      'partitionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicPartitionConfig.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
-    reservationConfig = registerOutput<LiteTopicReservationConfig?>('reservationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicReservationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionConfig = registerOutput<LiteTopicRetentionConfig?>('retentionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicRetentionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reservationConfig = registerOutput<LiteTopicReservationConfig?>(
+      'reservationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicReservationConfig.fromMap),
+    );
+    retentionConfig = registerOutput<LiteTopicRetentionConfig?>(
+      'retentionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicRetentionConfig.fromMap),
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -410,12 +442,24 @@ class LiteTopic extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
-    partitionConfig = registerOutput<LiteTopicPartitionConfig?>('partitionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicPartitionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    partitionConfig = registerOutput<LiteTopicPartitionConfig?>(
+      'partitionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicPartitionConfig.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
-    reservationConfig = registerOutput<LiteTopicReservationConfig?>('reservationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicReservationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionConfig = registerOutput<LiteTopicRetentionConfig?>('retentionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteTopicRetentionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    reservationConfig = registerOutput<LiteTopicReservationConfig?>(
+      'reservationConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicReservationConfig.fromMap),
+    );
+    retentionConfig = registerOutput<LiteTopicRetentionConfig?>(
+      'retentionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LiteTopicRetentionConfig.fromMap),
+    );
     zone = registerOutput<String>('zone');
   }
 }

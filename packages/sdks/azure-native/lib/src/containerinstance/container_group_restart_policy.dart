@@ -4,21 +4,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// - `Always` Always restart
 /// - `OnFailure` Restart on failure
 /// - `Never` Never restart
-enum ContainerGroupRestartPolicy implements pulumi.PulumiEnum<String> {
+enum ContainerGroupRestartPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAlways("Always"),
   valueOnFailure("OnFailure"),
   valueNever("Never");
 
-  const ContainerGroupRestartPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContainerGroupRestartPolicy fromValue(String value) {
-    for (final item in ContainerGroupRestartPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContainerGroupRestartPolicy value: $value');
-  }
+  static ContainerGroupRestartPolicy fromValue(String value) => switch (value) {
+    "Always" => .valueAlways,
+    "OnFailure" => .valueOnFailure,
+    "Never" => .valueNever,
+    _ => throw ArgumentError(
+      'Unknown ContainerGroupRestartPolicy value: $value',
+    ),
+  };
 }

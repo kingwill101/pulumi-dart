@@ -1,51 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_insights_analysis_explanation_acl_rule_port_range.dart';
 
-class NetworkInsightsAnalysisExplanationAclRule {
-  final pulumi.Input<String?>? cidr;
-  final pulumi.Input<bool?>? egress;
-  final pulumi.Input<List<NetworkInsightsAnalysisExplanationAclRulePortRange>?>? portRanges;
-  final pulumi.Input<String?>? protocol;
-  final pulumi.Input<String?>? ruleAction;
-  final pulumi.Input<int?>? ruleNumber;
-
-  /// Creates a new [NetworkInsightsAnalysisExplanationAclRule].
-  /// [cidr] Optional.
-  /// [egress] Optional.
-  /// [portRanges] Optional.
-  /// [protocol] Optional.
-  /// [ruleAction] Optional.
-  /// [ruleNumber] Optional.
-  const NetworkInsightsAnalysisExplanationAclRule({
-    this.cidr,
-    this.egress,
-    this.portRanges,
-    this.protocol,
-    this.ruleAction,
-    this.ruleNumber,
-  });
-
+class const NetworkInsightsAnalysisExplanationAclRule({
+  final pulumi.Input<String?>? cidr,
+  final pulumi.Input<bool?>? egress,
+  final pulumi.Input<List<NetworkInsightsAnalysisExplanationAclRulePortRange>?>?
+  portRanges,
+  final pulumi.Input<String?>? protocol,
+  final pulumi.Input<String?>? ruleAction,
+  final pulumi.Input<int?>? ruleNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidr': ?cidr,
       'egress': ?egress,
-      'portRanges': ?pulumi.Input.mapOptionalInputValue<List<NetworkInsightsAnalysisExplanationAclRulePortRange>, List<Map<String, dynamic>>>(portRanges, (value) => pulumi.Input.encodeList<NetworkInsightsAnalysisExplanationAclRulePortRange, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'portRanges':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NetworkInsightsAnalysisExplanationAclRulePortRange>,
+            List<Map<String, dynamic>>
+          >(
+            portRanges,
+            (value) =>
+                pulumi.Input.encodeList<
+                  NetworkInsightsAnalysisExplanationAclRulePortRange,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'protocol': ?protocol,
       'ruleAction': ?ruleAction,
       'ruleNumber': ?ruleNumber,
     };
   }
 
-  factory NetworkInsightsAnalysisExplanationAclRule.fromMap(Map<String, dynamic> map) {
-    return NetworkInsightsAnalysisExplanationAclRule(
-      cidr: (() { final guardedValue = map['cidr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      egress: (() { final guardedValue = map['egress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      portRanges: (() { final guardedValue = map['portRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NetworkInsightsAnalysisExplanationAclRulePortRange>(guardedValue, (value) => NetworkInsightsAnalysisExplanationAclRulePortRange.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleAction: (() { final guardedValue = map['ruleAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleNumber: (() { final guardedValue = map['ruleNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidr: pulumi.decodeOptionalInput(map['cidr'], pulumi.decodeString),
+      egress: pulumi.decodeOptionalInput(map['egress'], pulumi.decodeBool),
+      portRanges: pulumi.decodeOptionalInput(
+        map['portRanges'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAnalysisExplanationAclRulePortRange.fromMap,
+        ),
+      ),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
+      ruleAction: pulumi.decodeOptionalInput(
+        map['ruleAction'],
+        pulumi.decodeString,
+      ),
+      ruleNumber: pulumi.decodeOptionalInput(
+        map['ruleNumber'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

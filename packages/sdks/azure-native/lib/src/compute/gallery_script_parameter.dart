@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The definition of a parameter that can be passed to a script of a Gallery Script Version.
-class GalleryScriptParameter {
+class const GalleryScriptParameter({
   /// The default value of the parameter, only applies to string types.
-  final pulumi.Input<String?>? defaultValue;
+  final pulumi.Input<String?>? defaultValue,
+
   /// A description to help users understand what this parameter means
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A list of permissible values. Only applicable values are from 'enum' values defined in 'GalleryScriptParameter'.
-  final pulumi.Input<List<String>?>? enumValues;
+  final pulumi.Input<List<String>?>? enumValues,
+
   /// The minimum value of parameter.
-  final pulumi.Input<String?>? maxValue;
+  final pulumi.Input<String?>? maxValue,
+
   /// The minimum value of parameter.
-  final pulumi.Input<String?>? minValue;
+  final pulumi.Input<String?>? minValue,
+
   /// The name of the parameter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Indicates whether this parameter must be passed.
-  final pulumi.Input<bool?>? required;
+  final pulumi.Input<bool?>? required,
+
   /// Specifies the type of the Gallery Script parameter. Possible values are: String, Int, Double, Boolean, Enum
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [GalleryScriptParameter].
-  /// [defaultValue] The default value of the parameter, only applies to string types.
-  /// [description] A description to help users understand what this parameter means
-  /// [enumValues] A list of permissible values. Only applicable values are from 'enum' values defined in 'GalleryScriptParameter'.
-  /// [maxValue] The minimum value of parameter.
-  /// [minValue] The minimum value of parameter.
-  /// [name] The name of the parameter.
-  /// [required] Indicates whether this parameter must be passed.
-  /// [type] Specifies the type of the Gallery Script parameter. Possible values are: String, Int, Double, Boolean, Enum
-  const GalleryScriptParameter({
-    this.defaultValue,
-    this.description,
-    this.enumValues,
-    this.maxValue,
-    this.minValue,
-    required this.name,
-    this.required,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultValue': ?defaultValue,
@@ -54,16 +41,31 @@ class GalleryScriptParameter {
     };
   }
 
-  factory GalleryScriptParameter.fromMap(Map<String, dynamic> map) {
-    return GalleryScriptParameter(
-      defaultValue: (() { final guardedValue = map['defaultValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enumValues: (() { final guardedValue = map['enumValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maxValue: (() { final guardedValue = map['maxValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minValue: (() { final guardedValue = map['minValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      required: (() { final guardedValue = map['required']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultValue: pulumi.decodeOptionalInput(
+        map['defaultValue'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enumValues: pulumi.decodeOptionalInput(
+        map['enumValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxValue: pulumi.decodeOptionalInput(
+        map['maxValue'],
+        pulumi.decodeString,
+      ),
+      minValue: pulumi.decodeOptionalInput(
+        map['minValue'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      required: pulumi.decodeOptionalInput(map['required'], pulumi.decodeBool),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

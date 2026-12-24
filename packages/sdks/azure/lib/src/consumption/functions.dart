@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_budget_resource_group_args.dart';
 import 'get_budget_resource_group_result.dart';
 import 'get_budget_subscription_args.dart';
@@ -155,11 +156,13 @@ pulumi.Output<GetBudgetResourceGroupResult> getBudgetResourceGroupOutput(
   GetBudgetResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:consumption/getBudgetResourceGroup:getBudgetResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBudgetResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:consumption/getBudgetResourceGroup:getBudgetResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBudgetResourceGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Consumption Budget for a specific subscription.
@@ -313,9 +316,11 @@ pulumi.Output<GetBudgetSubscriptionResult> getBudgetSubscriptionOutput(
   GetBudgetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:consumption/getBudgetSubscription:getBudgetSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBudgetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:consumption/getBudgetSubscription:getBudgetSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBudgetSubscriptionResult.fromMap);
 }

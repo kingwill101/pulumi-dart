@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKeyMultiRegionConfigurationReplicaKey {
+class const GetKeyMultiRegionConfigurationReplicaKey({
   /// Key ARN of a primary or replica key of a multi-Region key.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetKeyMultiRegionConfigurationReplicaKey].
-  /// [arn] Key ARN of a primary or replica key of a multi-Region key.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetKeyMultiRegionConfigurationReplicaKey({
-    required this.arn,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'region': region,
-    };
+    return <String, dynamic>{'arn': arn, 'region': region};
   }
 
-  factory GetKeyMultiRegionConfigurationReplicaKey.fromMap(Map<String, dynamic> map) {
-    return GetKeyMultiRegionConfigurationReplicaKey(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

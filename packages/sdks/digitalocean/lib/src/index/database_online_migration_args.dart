@@ -1,49 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_online_migration_source.dart';
 
 /// {@template pulumi_index_database_online_migration_database_online_migration_args_doc}
 /// The set of arguments for DatabaseOnlineMigration.
 /// {@endtemplate}
 /// {@macro pulumi_index_database_online_migration_database_online_migration_args_doc}
-class DatabaseOnlineMigrationArgs {
+class const DatabaseOnlineMigrationArgs({
   /// The ID of the target MySQL cluster.
-  final pulumi.Input<String> clusterId;
+  required final pulumi.Input<String> clusterId,
+
   /// When set to true, enables SSL encryption when connecting to the source database.
-  final pulumi.Input<bool?>? disableSsl;
+  final pulumi.Input<bool?>? disableSsl,
+
   /// A list of databases that should be ignored during migration.
-  final pulumi.Input<List<String>?>? ignoreDbs;
+  final pulumi.Input<List<String>?>? ignoreDbs,
+
   /// Configuration for migration
-  final pulumi.Input<DatabaseOnlineMigrationSource> source;
-
-  /// Creates a new [DatabaseOnlineMigrationArgs].
-  /// [clusterId] The ID of the target MySQL cluster.
-  /// [disableSsl] When set to true, enables SSL encryption when connecting to the source database.
-  /// [ignoreDbs] A list of databases that should be ignored during migration.
-  /// [source] Configuration for migration
-  const DatabaseOnlineMigrationArgs({
-    required this.clusterId,
-    this.disableSsl,
-    this.ignoreDbs,
-    required this.source,
-  });
-
+  required final pulumi.Input<DatabaseOnlineMigrationSource> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
       'disableSsl': ?disableSsl,
       'ignoreDbs': ?ignoreDbs,
-      'source': pulumi.Input.mapInputValue<DatabaseOnlineMigrationSource, Map<String, dynamic>>(source, (value) => value.toMap()),
+      'source':
+          pulumi.Input.mapInputValue<
+            DatabaseOnlineMigrationSource,
+            Map<String, dynamic>
+          >(source, (value) => value.toMap()),
     };
   }
 
-  factory DatabaseOnlineMigrationArgs.fromMap(Map<String, dynamic> map) {
-    return DatabaseOnlineMigrationArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      disableSsl: (() { final guardedValue = map['disableSsl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ignoreDbs: (() { final guardedValue = map['ignoreDbs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      source: pulumi.Input.fromValue(DatabaseOnlineMigrationSource.fromMap((map['source']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      disableSsl: pulumi.decodeOptionalInput(
+        map['disableSsl'],
+        pulumi.decodeBool,
+      ),
+      ignoreDbs: pulumi.decodeOptionalInput(
+        map['ignoreDbs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      source: pulumi.decodeObjectInput(
+        map['source'],
+        DatabaseOnlineMigrationSource.fromMap,
+      ),
     );
   }
 }

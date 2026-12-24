@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_application_group_association_args.dart';
 import 'workspace_application_group_association_state.dart';
 
@@ -342,6 +343,7 @@ import 'workspace_application_group_association_state.dart';
 class WorkspaceApplicationGroupAssociation extends pulumi.CustomResource {
   /// The resource ID for the Virtual Desktop Application Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationGroupId;
+
   /// The resource ID for the Virtual Desktop Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -354,11 +356,11 @@ class WorkspaceApplicationGroupAssociation extends pulumi.CustomResource {
     WorkspaceApplicationGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:desktopvirtualization/workspaceApplicationGroupAssociation:WorkspaceApplicationGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:desktopvirtualization/workspaceApplicationGroupAssociation:WorkspaceApplicationGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     applicationGroupId = registerOutput<String>('applicationGroupId');
     workspaceId = registerOutput<String>('workspaceId');
   }
@@ -382,11 +384,11 @@ class WorkspaceApplicationGroupAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:desktopvirtualization/workspaceApplicationGroupAssociation:WorkspaceApplicationGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:desktopvirtualization/workspaceApplicationGroupAssociation:WorkspaceApplicationGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationGroupId = registerOutput<String>('applicationGroupId');
     workspaceId = registerOutput<String>('workspaceId');
   }

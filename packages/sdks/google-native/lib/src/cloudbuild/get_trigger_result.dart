@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'approval_config_response.dart';
 import 'bitbucket_server_trigger_config_response.dart';
 import 'build_response.dart';
@@ -13,116 +15,85 @@ import 'repository_event_config_response.dart';
 import 'webhook_config_response.dart';
 
 /// Result data returned by getTrigger.
-class GetTriggerResult {
+class const GetTriggerResult({
   /// Configuration for manual approval to start a build invocation of this BuildTrigger.
-  final ApprovalConfigResponse? approvalConfig;
+  final ApprovalConfigResponse? approvalConfig,
+
   /// Autodetect build configuration. The following precedence is used (case insensitive): 1. cloudbuild.yaml 2. cloudbuild.yml 3. cloudbuild.json 4. Dockerfile Currently only available for GitHub App Triggers.
-  final bool? autodetect;
+  final bool? autodetect,
+
   /// BitbucketServerTriggerConfig describes the configuration of a trigger that creates a build whenever a Bitbucket Server event is received.
-  final BitbucketServerTriggerConfigResponse? bitbucketServerTriggerConfig;
+  final BitbucketServerTriggerConfigResponse? bitbucketServerTriggerConfig,
+
   /// Contents of the build template.
-  final BuildResponse? build;
+  final BuildResponse? build,
+
   /// Time when the trigger was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Human-readable description of this trigger.
-  final String? description;
+  final String? description,
+
   /// If true, the trigger will never automatically execute a build.
-  final bool? disabled;
+  final bool? disabled,
+
   /// EventType allows the user to explicitly set the type of event to which this BuildTrigger should respond. This field will be validated against the rest of the configuration if it is set.
-  final String? eventType;
+  final String? eventType,
+
   /// Path, from the source root, to the build configuration file (i.e. cloudbuild.yaml).
-  final String? filename;
+  final String? filename,
+
   /// A Common Expression Language string.
-  final String? filter;
+  final String? filter,
+
   /// The file source describing the local or remote Build template.
-  final GitFileSourceResponse? gitFileSource;
+  final GitFileSourceResponse? gitFileSource,
+
   /// GitHubEventsConfig describes the configuration of a trigger that creates a build whenever a GitHub event is received. Mutually exclusive with `trigger_template`.
-  final GitHubEventsConfigResponse? github;
+  final GitHubEventsConfigResponse? github,
+
   /// GitLabEnterpriseEventsConfig describes the configuration of a trigger that creates a build whenever a GitLab Enterprise event is received.
-  final GitLabEventsConfigResponse? gitlabEnterpriseEventsConfig;
+  final GitLabEventsConfigResponse? gitlabEnterpriseEventsConfig,
+
   /// ignored_files and included_files are file glob matches using https://golang.org/pkg/path/filepath/#Match extended with support for "**". If ignored_files and changed files are both empty, then they are not used to determine whether or not to trigger a build. If ignored_files is not empty, then we ignore any files that match any of the ignored_file globs. If the change has no files that are outside of the ignored_files globs, then we do not trigger a build.
-  final List<String>? ignoredFiles;
+  final List<String>? ignoredFiles,
+
   /// If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub page when build status is final. Setting this field to INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in INVALID_ARGUMENT error.
-  final String? includeBuildLogs;
+  final String? includeBuildLogs,
+
   /// If any of the files altered in the commit pass the ignored_files filter and included_files is empty, then as far as this filter is concerned, we should trigger the build. If any of the files altered in the commit pass the ignored_files filter and included_files is not empty, then we make sure that at least one of those files matches a included_files glob. If not, then we do not trigger a build.
-  final List<String>? includedFiles;
+  final List<String>? includedFiles,
+
   /// User-assigned name of the trigger. Must be unique within the project. Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.
-  final String? name;
+  final String? name,
+
   /// PubsubConfig describes the configuration of a trigger that creates a build whenever a Pub/Sub message is published.
-  final PubsubConfigResponse? pubsubConfig;
+  final PubsubConfigResponse? pubsubConfig,
+
   /// The configuration of a trigger that creates a build whenever an event from Repo API is received.
-  final RepositoryEventConfigResponse? repositoryEventConfig;
+  final RepositoryEventConfigResponse? repositoryEventConfig,
+
   /// The `Trigger` name with format: `projects/{project}/locations/{location}/triggers/{trigger}`, where {trigger} is a unique identifier generated by the service.
-  final String? resourceName;
+  final String? resourceName,
+
   /// The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. If no service account is set, then the standard Cloud Build service account ([PROJECT_NUM]@system.gserviceaccount.com) will be used instead. Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
-  final String? serviceAccount;
+  final String? serviceAccount,
+
   /// The repo and ref of the repository from which to build. This field is used only for those triggers that do not respond to SCM events. Triggers that respond to such events build source at whatever commit caused the event. This field is currently only used by Webhook, Pub/Sub, Manual, and Cron triggers.
-  final GitRepoSourceResponse? sourceToBuild;
+  final GitRepoSourceResponse? sourceToBuild,
+
   /// Substitutions for Build resource. The keys must match the following regular expression: `^_[A-Z0-9_]+$`.
-  final Map<String, String>? substitutions;
+  final Map<String, String>? substitutions,
+
   /// Tags for annotation of a `BuildTrigger`
-  final List<String>? tags;
+  final List<String>? tags,
+
   /// Template describing the types of source changes to trigger a build. Branch and tag names in trigger templates are interpreted as regular expressions. Any branch or tag change that matches that regular expression will trigger a build. Mutually exclusive with `github`.
-  final RepoSourceResponse? triggerTemplate;
+  final RepoSourceResponse? triggerTemplate,
+
   /// WebhookConfig describes the configuration of a trigger that creates a build whenever a webhook is sent to a trigger's webhook URL.
-  final WebhookConfigResponse? webhookConfig;
-
-  /// Creates a new [GetTriggerResult].
-  /// [approvalConfig] Configuration for manual approval to start a build invocation of this BuildTrigger.
-  /// [autodetect] Autodetect build configuration. The following precedence is used (case insensitive): 1. cloudbuild.yaml 2. cloudbuild.yml 3. cloudbuild.json 4. Dockerfile Currently only available for GitHub App Triggers.
-  /// [bitbucketServerTriggerConfig] BitbucketServerTriggerConfig describes the configuration of a trigger that creates a build whenever a Bitbucket Server event is received.
-  /// [build] Contents of the build template.
-  /// [createTime] Time when the trigger was created.
-  /// [description] Human-readable description of this trigger.
-  /// [disabled] If true, the trigger will never automatically execute a build.
-  /// [eventType] EventType allows the user to explicitly set the type of event to which this BuildTrigger should respond. This field will be validated against the rest of the configuration if it is set.
-  /// [filename] Path, from the source root, to the build configuration file (i.e. cloudbuild.yaml).
-  /// [filter] A Common Expression Language string.
-  /// [gitFileSource] The file source describing the local or remote Build template.
-  /// [github] GitHubEventsConfig describes the configuration of a trigger that creates a build whenever a GitHub event is received. Mutually exclusive with `trigger_template`.
-  /// [gitlabEnterpriseEventsConfig] GitLabEnterpriseEventsConfig describes the configuration of a trigger that creates a build whenever a GitLab Enterprise event is received.
-  /// [ignoredFiles] ignored_files and included_files are file glob matches using https://golang.org/pkg/path/filepath/#Match extended with support for "**". If ignored_files and changed files are both empty, then they are not used to determine whether or not to trigger a build. If ignored_files is not empty, then we ignore any files that match any of the ignored_file globs. If the change has no files that are outside of the ignored_files globs, then we do not trigger a build.
-  /// [includeBuildLogs] If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub page when build status is final. Setting this field to INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in INVALID_ARGUMENT error.
-  /// [includedFiles] If any of the files altered in the commit pass the ignored_files filter and included_files is empty, then as far as this filter is concerned, we should trigger the build. If any of the files altered in the commit pass the ignored_files filter and included_files is not empty, then we make sure that at least one of those files matches a included_files glob. If not, then we do not trigger a build.
-  /// [name] User-assigned name of the trigger. Must be unique within the project. Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.
-  /// [pubsubConfig] PubsubConfig describes the configuration of a trigger that creates a build whenever a Pub/Sub message is published.
-  /// [repositoryEventConfig] The configuration of a trigger that creates a build whenever an event from Repo API is received.
-  /// [resourceName] The `Trigger` name with format: `projects/{project}/locations/{location}/triggers/{trigger}`, where {trigger} is a unique identifier generated by the service.
-  /// [serviceAccount] The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. If no service account is set, then the standard Cloud Build service account ([PROJECT_NUM]@system.gserviceaccount.com) will be used instead. Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
-  /// [sourceToBuild] The repo and ref of the repository from which to build. This field is used only for those triggers that do not respond to SCM events. Triggers that respond to such events build source at whatever commit caused the event. This field is currently only used by Webhook, Pub/Sub, Manual, and Cron triggers.
-  /// [substitutions] Substitutions for Build resource. The keys must match the following regular expression: `^_[A-Z0-9_]+$`.
-  /// [tags] Tags for annotation of a `BuildTrigger`
-  /// [triggerTemplate] Template describing the types of source changes to trigger a build. Branch and tag names in trigger templates are interpreted as regular expressions. Any branch or tag change that matches that regular expression will trigger a build. Mutually exclusive with `github`.
-  /// [webhookConfig] WebhookConfig describes the configuration of a trigger that creates a build whenever a webhook is sent to a trigger's webhook URL.
-  const GetTriggerResult({
-    this.approvalConfig,
-    this.autodetect,
-    this.bitbucketServerTriggerConfig,
-    this.build,
-    this.createTime,
-    this.description,
-    this.disabled,
-    this.eventType,
-    this.filename,
-    this.filter,
-    this.gitFileSource,
-    this.github,
-    this.gitlabEnterpriseEventsConfig,
-    this.ignoredFiles,
-    this.includeBuildLogs,
-    this.includedFiles,
-    this.name,
-    this.pubsubConfig,
-    this.repositoryEventConfig,
-    this.resourceName,
-    this.serviceAccount,
-    this.sourceToBuild,
-    this.substitutions,
-    this.tags,
-    this.triggerTemplate,
-    this.webhookConfig,
-  });
-
+  final WebhookConfigResponse? webhookConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'approvalConfig': ?approvalConfig?.toMap(),
@@ -154,34 +125,88 @@ class GetTriggerResult {
     };
   }
 
-  factory GetTriggerResult.fromMap(Map<String, dynamic> map) {
-    return GetTriggerResult(
-      approvalConfig: (() { final guardedValue = map['approvalConfig']; if (guardedValue == null) return null; return ApprovalConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      autodetect: (() { final guardedValue = map['autodetect']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      bitbucketServerTriggerConfig: (() { final guardedValue = map['bitbucketServerTriggerConfig']; if (guardedValue == null) return null; return BitbucketServerTriggerConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      build: (() { final guardedValue = map['build']; if (guardedValue == null) return null; return BuildResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      eventType: (() { final guardedValue = map['eventType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filename: (() { final guardedValue = map['filename']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      gitFileSource: (() { final guardedValue = map['gitFileSource']; if (guardedValue == null) return null; return GitFileSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      github: (() { final guardedValue = map['github']; if (guardedValue == null) return null; return GitHubEventsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      gitlabEnterpriseEventsConfig: (() { final guardedValue = map['gitlabEnterpriseEventsConfig']; if (guardedValue == null) return null; return GitLabEventsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      ignoredFiles: (() { final guardedValue = map['ignoredFiles']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      includeBuildLogs: (() { final guardedValue = map['includeBuildLogs']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includedFiles: (() { final guardedValue = map['includedFiles']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pubsubConfig: (() { final guardedValue = map['pubsubConfig']; if (guardedValue == null) return null; return PubsubConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      repositoryEventConfig: (() { final guardedValue = map['repositoryEventConfig']; if (guardedValue == null) return null; return RepositoryEventConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceToBuild: (() { final guardedValue = map['sourceToBuild']; if (guardedValue == null) return null; return GitRepoSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      substitutions: (() { final guardedValue = map['substitutions']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      triggerTemplate: (() { final guardedValue = map['triggerTemplate']; if (guardedValue == null) return null; return RepoSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      webhookConfig: (() { final guardedValue = map['webhookConfig']; if (guardedValue == null) return null; return WebhookConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalConfig: pulumi.decodeNullableObject(
+        map['approvalConfig'],
+        ApprovalConfigResponse.fromMap,
+      ),
+      autodetect: pulumi.decodeOptional(map['autodetect'], pulumi.decodeBool),
+      bitbucketServerTriggerConfig: pulumi.decodeNullableObject(
+        map['bitbucketServerTriggerConfig'],
+        BitbucketServerTriggerConfigResponse.fromMap,
+      ),
+      build: pulumi.decodeNullableObject(map['build'], BuildResponse.fromMap),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptional(map['disabled'], pulumi.decodeBool),
+      eventType: pulumi.decodeOptional(map['eventType'], pulumi.decodeString),
+      filename: pulumi.decodeOptional(map['filename'], pulumi.decodeString),
+      filter: pulumi.decodeOptional(map['filter'], pulumi.decodeString),
+      gitFileSource: pulumi.decodeNullableObject(
+        map['gitFileSource'],
+        GitFileSourceResponse.fromMap,
+      ),
+      github: pulumi.decodeNullableObject(
+        map['github'],
+        GitHubEventsConfigResponse.fromMap,
+      ),
+      gitlabEnterpriseEventsConfig: pulumi.decodeNullableObject(
+        map['gitlabEnterpriseEventsConfig'],
+        GitLabEventsConfigResponse.fromMap,
+      ),
+      ignoredFiles: pulumi.decodeOptional(
+        map['ignoredFiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includeBuildLogs: pulumi.decodeOptional(
+        map['includeBuildLogs'],
+        pulumi.decodeString,
+      ),
+      includedFiles: pulumi.decodeOptional(
+        map['includedFiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      pubsubConfig: pulumi.decodeNullableObject(
+        map['pubsubConfig'],
+        PubsubConfigResponse.fromMap,
+      ),
+      repositoryEventConfig: pulumi.decodeNullableObject(
+        map['repositoryEventConfig'],
+        RepositoryEventConfigResponse.fromMap,
+      ),
+      resourceName: pulumi.decodeOptional(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      serviceAccount: pulumi.decodeOptional(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
+      sourceToBuild: pulumi.decodeNullableObject(
+        map['sourceToBuild'],
+        GitRepoSourceResponse.fromMap,
+      ),
+      substitutions: pulumi.decodeOptional(
+        map['substitutions'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      triggerTemplate: pulumi.decodeNullableObject(
+        map['triggerTemplate'],
+        RepoSourceResponse.fromMap,
+      ),
+      webhookConfig: pulumi.decodeNullableObject(
+        map['webhookConfig'],
+        WebhookConfigResponse.fromMap,
+      ),
     );
   }
 }

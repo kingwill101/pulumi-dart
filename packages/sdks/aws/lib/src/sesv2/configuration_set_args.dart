@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_set_delivery_options.dart';
 import 'configuration_set_reputation_options.dart';
 import 'configuration_set_sending_options.dart';
@@ -12,73 +13,107 @@ import 'configuration_set_vdm_options.dart';
 /// The set of arguments for ConfigurationSet.
 /// {@endtemplate}
 /// {@macro pulumi_sesv2_configuration_set_configuration_set_args_doc}
-class ConfigurationSetArgs {
+class const ConfigurationSetArgs({
   /// Name of the configuration set.
-  final pulumi.Input<String> configurationSetName;
+  required final pulumi.Input<String> configurationSetName,
+
   /// Object that defines the dedicated IP pool that is used to send emails that you send using the configuration set. See `deliveryOptions` Block for details.
-  final pulumi.Input<ConfigurationSetDeliveryOptions?>? deliveryOptions;
+  final pulumi.Input<ConfigurationSetDeliveryOptions?>? deliveryOptions,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set. See `reputationOptions` Block for details.
-  final pulumi.Input<ConfigurationSetReputationOptions?>? reputationOptions;
+  final pulumi.Input<ConfigurationSetReputationOptions?>? reputationOptions,
+
   /// Object that defines whether or not Amazon SES can send email that you send using the configuration set. See `sendingOptions` Block for details.
-  final pulumi.Input<ConfigurationSetSendingOptions?>? sendingOptions;
+  final pulumi.Input<ConfigurationSetSendingOptions?>? sendingOptions,
+
   /// Object that contains information about the suppression list preferences for your account. See `suppressionOptions` Block for details.
-  final pulumi.Input<ConfigurationSetSuppressionOptions?>? suppressionOptions;
+  final pulumi.Input<ConfigurationSetSuppressionOptions?>? suppressionOptions,
+
   /// Map of tags to assign to the service. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Object that defines the open and click tracking options for emails that you send using the configuration set. See `trackingOptions` Block for details.
-  final pulumi.Input<ConfigurationSetTrackingOptions?>? trackingOptions;
+  final pulumi.Input<ConfigurationSetTrackingOptions?>? trackingOptions,
+
   /// Object that defines the VDM settings that apply to emails that you send using the configuration set. See `vdmOptions` Block for details.
-  final pulumi.Input<ConfigurationSetVdmOptions?>? vdmOptions;
-
-  /// Creates a new [ConfigurationSetArgs].
-  /// [configurationSetName] Name of the configuration set.
-  /// [deliveryOptions] Object that defines the dedicated IP pool that is used to send emails that you send using the configuration set. See `deliveryOptions` Block for details.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [reputationOptions] Object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set. See `reputationOptions` Block for details.
-  /// [sendingOptions] Object that defines whether or not Amazon SES can send email that you send using the configuration set. See `sendingOptions` Block for details.
-  /// [suppressionOptions] Object that contains information about the suppression list preferences for your account. See `suppressionOptions` Block for details.
-  /// [tags] Map of tags to assign to the service. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [trackingOptions] Object that defines the open and click tracking options for emails that you send using the configuration set. See `trackingOptions` Block for details.
-  /// [vdmOptions] Object that defines the VDM settings that apply to emails that you send using the configuration set. See `vdmOptions` Block for details.
-  const ConfigurationSetArgs({
-    required this.configurationSetName,
-    this.deliveryOptions,
-    this.region,
-    this.reputationOptions,
-    this.sendingOptions,
-    this.suppressionOptions,
-    this.tags,
-    this.trackingOptions,
-    this.vdmOptions,
-  });
-
+  final pulumi.Input<ConfigurationSetVdmOptions?>? vdmOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationSetName': configurationSetName,
-      'deliveryOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetDeliveryOptions, Map<String, dynamic>>(deliveryOptions, (value) => value.toMap()),
+      'deliveryOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetDeliveryOptions,
+            Map<String, dynamic>
+          >(deliveryOptions, (value) => value.toMap()),
       'region': ?region,
-      'reputationOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetReputationOptions, Map<String, dynamic>>(reputationOptions, (value) => value.toMap()),
-      'sendingOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetSendingOptions, Map<String, dynamic>>(sendingOptions, (value) => value.toMap()),
-      'suppressionOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetSuppressionOptions, Map<String, dynamic>>(suppressionOptions, (value) => value.toMap()),
+      'reputationOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetReputationOptions,
+            Map<String, dynamic>
+          >(reputationOptions, (value) => value.toMap()),
+      'sendingOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetSendingOptions,
+            Map<String, dynamic>
+          >(sendingOptions, (value) => value.toMap()),
+      'suppressionOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetSuppressionOptions,
+            Map<String, dynamic>
+          >(suppressionOptions, (value) => value.toMap()),
       'tags': ?tags,
-      'trackingOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetTrackingOptions, Map<String, dynamic>>(trackingOptions, (value) => value.toMap()),
-      'vdmOptions': ?pulumi.Input.mapOptionalInputValue<ConfigurationSetVdmOptions, Map<String, dynamic>>(vdmOptions, (value) => value.toMap()),
+      'trackingOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetTrackingOptions,
+            Map<String, dynamic>
+          >(trackingOptions, (value) => value.toMap()),
+      'vdmOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationSetVdmOptions,
+            Map<String, dynamic>
+          >(vdmOptions, (value) => value.toMap()),
     };
   }
 
-  factory ConfigurationSetArgs.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetArgs(
-      configurationSetName: pulumi.Input.fromValue(map['configurationSetName'] as String),
-      deliveryOptions: (() { final guardedValue = map['deliveryOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetDeliveryOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reputationOptions: (() { final guardedValue = map['reputationOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetReputationOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sendingOptions: (() { final guardedValue = map['sendingOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetSendingOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      suppressionOptions: (() { final guardedValue = map['suppressionOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetSuppressionOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      trackingOptions: (() { final guardedValue = map['trackingOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetTrackingOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      vdmOptions: (() { final guardedValue = map['vdmOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationSetVdmOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationSetName: pulumi.decodeInput(
+        map['configurationSetName'],
+        pulumi.decodeString,
+      ),
+      deliveryOptions: pulumi.decodeOptionalObjectInput(
+        map['deliveryOptions'],
+        ConfigurationSetDeliveryOptions.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      reputationOptions: pulumi.decodeOptionalObjectInput(
+        map['reputationOptions'],
+        ConfigurationSetReputationOptions.fromMap,
+      ),
+      sendingOptions: pulumi.decodeOptionalObjectInput(
+        map['sendingOptions'],
+        ConfigurationSetSendingOptions.fromMap,
+      ),
+      suppressionOptions: pulumi.decodeOptionalObjectInput(
+        map['suppressionOptions'],
+        ConfigurationSetSuppressionOptions.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      trackingOptions: pulumi.decodeOptionalObjectInput(
+        map['trackingOptions'],
+        ConfigurationSetTrackingOptions.fromMap,
+      ),
+      vdmOptions: pulumi.decodeOptionalObjectInput(
+        map['vdmOptions'],
+        ConfigurationSetVdmOptions.fromMap,
+      ),
     );
   }
 }

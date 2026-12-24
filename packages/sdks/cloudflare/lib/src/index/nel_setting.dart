@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nel_setting_args.dart';
 import 'nel_setting_state.dart';
 import 'nel_setting_value.dart';
@@ -145,10 +146,13 @@ import 'nel_setting_value.dart';
 class NelSetting extends pulumi.CustomResource {
   /// Whether the setting is editable. This is false when the zone's plan does not include NEL or the NEL product feature is not enabled.
   late final pulumi.Output<bool> editable;
+
   /// When the setting was last modified. A zero value (0001-01-01T00:00:00Z) indicates the setting has never been explicitly set and is using the default value.
   late final pulumi.Output<String> modifiedOn;
+
   /// The NEL configuration value.
   late final pulumi.Output<NelSettingValue> value;
+
   /// Identifier of the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -161,14 +165,18 @@ class NelSetting extends pulumi.CustomResource {
     NelSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/nelSetting:NelSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/nelSetting:NelSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    value = registerOutput<NelSettingValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NelSettingValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<NelSettingValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NelSettingValue.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -191,14 +199,18 @@ class NelSetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/nelSetting:NelSetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/nelSetting:NelSetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    value = registerOutput<NelSettingValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NelSettingValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<NelSettingValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NelSettingValue.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -213,7 +225,11 @@ class NelSetting extends pulumi.CustomResource {
       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    value = registerOutput<NelSettingValue>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NelSettingValue.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    value = registerOutput<NelSettingValue>(
+      'value',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NelSettingValue.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

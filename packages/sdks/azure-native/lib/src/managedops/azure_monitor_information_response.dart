@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Monitor Insights service information.
-class AzureMonitorInformationResponse {
+class const AzureMonitorInformationResponse({
   /// ID of Data Collection Rule (DCR) associated with this service.
-  final pulumi.Input<String> dcrId;
+  required final pulumi.Input<String> dcrId,
+
   /// Indicates whether the service is enabled.
-  final pulumi.Input<String> enablementStatus;
-
-  /// Creates a new [AzureMonitorInformationResponse].
-  /// [dcrId] ID of Data Collection Rule (DCR) associated with this service.
-  /// [enablementStatus] Indicates whether the service is enabled.
-  const AzureMonitorInformationResponse({
-    required this.dcrId,
-    required this.enablementStatus,
-  });
-
+  required final pulumi.Input<String> enablementStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dcrId': dcrId,
@@ -24,10 +17,13 @@ class AzureMonitorInformationResponse {
     };
   }
 
-  factory AzureMonitorInformationResponse.fromMap(Map<String, dynamic> map) {
-    return AzureMonitorInformationResponse(
-      dcrId: pulumi.Input.fromValue(map['dcrId'] as String),
-      enablementStatus: pulumi.Input.fromValue(map['enablementStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dcrId: pulumi.decodeInput(map['dcrId'], pulumi.decodeString),
+      enablementStatus: pulumi.decodeInput(
+        map['enablementStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

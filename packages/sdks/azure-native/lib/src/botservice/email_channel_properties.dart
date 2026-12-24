@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The parameters to provide for the Email channel.
-class EmailChannelProperties {
+class const EmailChannelProperties({
   /// Email channel auth method. 0 Password (Default); 1 Graph.
-  final pulumi.Input<double?>? authMethod;
+  final pulumi.Input<double?>? authMethod,
+
   /// The email address
-  final pulumi.Input<String> emailAddress;
+  required final pulumi.Input<String> emailAddress,
+
   /// Whether this channel is enabled for the bot
-  final pulumi.Input<bool> isEnabled;
+  required final pulumi.Input<bool> isEnabled,
+
   /// The magic code for setting up the modern authentication.
-  final pulumi.Input<String?>? magicCode;
+  final pulumi.Input<String?>? magicCode,
+
   /// The password for the email address. Value only returned through POST to the action Channel List API, otherwise empty.
-  final pulumi.Input<String?>? password;
-
-  /// Creates a new [EmailChannelProperties].
-  /// [authMethod] Email channel auth method. 0 Password (Default); 1 Graph.
-  /// [emailAddress] The email address
-  /// [isEnabled] Whether this channel is enabled for the bot
-  /// [magicCode] The magic code for setting up the modern authentication.
-  /// [password] The password for the email address. Value only returned through POST to the action Channel List API, otherwise empty.
-  const EmailChannelProperties({
-    this.authMethod,
-    required this.emailAddress,
-    required this.isEnabled,
-    this.magicCode,
-    this.password,
-  });
-
+  final pulumi.Input<String?>? password,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authMethod': ?authMethod,
@@ -39,13 +29,25 @@ class EmailChannelProperties {
     };
   }
 
-  factory EmailChannelProperties.fromMap(Map<String, dynamic> map) {
-    return EmailChannelProperties(
-      authMethod: (() { final guardedValue = map['authMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      emailAddress: pulumi.Input.fromValue(map['emailAddress'] as String),
-      isEnabled: pulumi.Input.fromValue(map['isEnabled'] as bool),
-      magicCode: (() { final guardedValue = map['magicCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authMethod: pulumi.decodeOptionalInput(
+        map['authMethod'],
+        pulumi.decodeNumber,
+      ),
+      emailAddress: pulumi.decodeInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      isEnabled: pulumi.decodeInput(map['isEnabled'], pulumi.decodeBool),
+      magicCode: pulumi.decodeOptionalInput(
+        map['magicCode'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

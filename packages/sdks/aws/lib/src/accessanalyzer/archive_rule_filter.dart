@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ArchiveRuleFilter {
+class const ArchiveRuleFilter({
   /// Contains comparator.
-  final pulumi.Input<List<String>?>? contains;
+  final pulumi.Input<List<String>?>? contains,
+
   /// Filter criteria.
-  final pulumi.Input<String> criteria;
+  required final pulumi.Input<String> criteria,
+
   /// Equals comparator.
-  final pulumi.Input<List<String>?>? eqs;
+  final pulumi.Input<List<String>?>? eqs,
+
   /// Boolean comparator.
-  final pulumi.Input<String?>? exists;
+  final pulumi.Input<String?>? exists,
+
   /// Not Equals comparator.
-  final pulumi.Input<List<String>?>? neqs;
-
-  /// Creates a new [ArchiveRuleFilter].
-  /// [contains] Contains comparator.
-  /// [criteria] Filter criteria.
-  /// [eqs] Equals comparator.
-  /// [exists] Boolean comparator.
-  /// [neqs] Not Equals comparator.
-  const ArchiveRuleFilter({
-    this.contains,
-    required this.criteria,
-    this.eqs,
-    this.exists,
-    this.neqs,
-  });
-
+  final pulumi.Input<List<String>?>? neqs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contains': ?contains,
@@ -38,13 +28,22 @@ class ArchiveRuleFilter {
     };
   }
 
-  factory ArchiveRuleFilter.fromMap(Map<String, dynamic> map) {
-    return ArchiveRuleFilter(
-      contains: (() { final guardedValue = map['contains']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      criteria: pulumi.Input.fromValue(map['criteria'] as String),
-      eqs: (() { final guardedValue = map['eqs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      exists: (() { final guardedValue = map['exists']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      neqs: (() { final guardedValue = map['neqs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contains: pulumi.decodeOptionalInput(
+        map['contains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      criteria: pulumi.decodeInput(map['criteria'], pulumi.decodeString),
+      eqs: pulumi.decodeOptionalInput(
+        map['eqs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      exists: pulumi.decodeOptionalInput(map['exists'], pulumi.decodeString),
+      neqs: pulumi.decodeOptionalInput(
+        map['neqs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

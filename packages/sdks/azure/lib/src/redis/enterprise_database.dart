@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enterprise_database_args.dart';
 import 'enterprise_database_module.dart';
 import 'enterprise_database_state.dart';
@@ -348,28 +349,38 @@ import 'enterprise_database_state.dart';
 class EnterpriseDatabase extends pulumi.CustomResource {
   /// Specifies whether redis clients can connect using TLS-encrypted or plaintext redis protocols. Possible values are `Encrypted` and `Plaintext`. Defaults to `Encrypted`. Changing this forces a new Redis Enterprise Database to be created.
   late final pulumi.Output<String?> clientProtocol;
+
   /// The resource id of the Redis Enterprise Cluster to deploy this Redis Enterprise Database. Changing this forces a new Redis Enterprise Database to be created.
   late final pulumi.Output<String> clusterId;
+
   /// Clustering policy Specified at create time. Possible values are `EnterpriseCluster` and `OSSCluster`. Defaults to `OSSCluster`. Changing this forces a new Redis Enterprise Database to be created.
   late final pulumi.Output<String?> clusteringPolicy;
+
   /// Redis eviction policy possible values are `AllKeysLFU`, `AllKeysLRU`, `AllKeysRandom`, `VolatileLRU`, `VolatileLFU`, `VolatileTTL`, `VolatileRandom` and `NoEviction`. Changing this forces a new Redis Enterprise Database to be created. Defaults to `VolatileLRU`.
   late final pulumi.Output<String?> evictionPolicy;
+
   /// Nickname of the group of linked databases. Changing this force a new Redis Enterprise Geo Database to be created.
   late final pulumi.Output<String?> linkedDatabaseGroupNickname;
+
   /// A list of database resources to link with this database with a maximum of 5.
   ///
   /// &gt; **Note:** Only the newly created databases can be added to an existing geo-replication group. Existing regular databases or recreated databases cannot be added to the existing geo-replication group. Any linked database removed from the list will be forcefully unlinked. The only recommended operation is to delete after force-unlink and the recommended scenario of force-unlink is region outage. The database cannot be linked again after force-unlink.
   late final pulumi.Output<List<String>?> linkedDatabaseIds;
+
   /// A `module` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Only `RediSearch` and `RedisJSON` modules are allowed with geo-replication
   late final pulumi.Output<List<EnterpriseDatabaseModule>?> modules;
+
   /// The name which should be used for this Redis Enterprise Database. Currently the acceptable value for this argument is `default`. Defaults to `default`. Changing this forces a new Redis Enterprise Database to be created.
   late final pulumi.Output<String> name;
+
   /// TCP port of the database endpoint. Specified at create time. Defaults to an available port. Changing this forces a new Redis Enterprise Database to be created. Defaults to `10000`.
   late final pulumi.Output<int?> port;
+
   /// The Primary Access Key for the Redis Enterprise Database Instance.
   late final pulumi.Output<String> primaryAccessKey;
+
   /// The Secondary Access Key for the Redis Enterprise Database Instance.
   late final pulumi.Output<String> secondaryAccessKey;
 
@@ -382,23 +393,47 @@ class EnterpriseDatabase extends pulumi.CustomResource {
     EnterpriseDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:redis/enterpriseDatabase:EnterpriseDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
-        ) {
+         'azure:redis/enterpriseDatabase:EnterpriseDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryAccessKey',
+           'secondaryAccessKey',
+         ],
+       ) {
     clientProtocol = registerOutput<String?>('clientProtocol');
     clusterId = registerOutput<String>('clusterId');
     clusteringPolicy = registerOutput<String?>('clusteringPolicy');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    linkedDatabaseGroupNickname = registerOutput<String?>('linkedDatabaseGroupNickname');
-    linkedDatabaseIds = registerOutput<List<String>?>('linkedDatabaseIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    modules = registerOutput<List<EnterpriseDatabaseModule>?>('modules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnterpriseDatabaseModule>(guardedValue, (value) => EnterpriseDatabaseModule.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatabaseGroupNickname = registerOutput<String?>(
+      'linkedDatabaseGroupNickname',
+    );
+    linkedDatabaseIds = registerOutput<List<String>?>(
+      'linkedDatabaseIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    modules = registerOutput<List<EnterpriseDatabaseModule>?>(
+      'modules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnterpriseDatabaseModule.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
   }
 
   /// Gets an existing [EnterpriseDatabase] resource's state with the given [name] and [id].
@@ -420,22 +455,43 @@ class EnterpriseDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:redis/enterpriseDatabase:EnterpriseDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:redis/enterpriseDatabase:EnterpriseDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clientProtocol = registerOutput<String?>('clientProtocol');
     clusterId = registerOutput<String>('clusterId');
     clusteringPolicy = registerOutput<String?>('clusteringPolicy');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    linkedDatabaseGroupNickname = registerOutput<String?>('linkedDatabaseGroupNickname');
-    linkedDatabaseIds = registerOutput<List<String>?>('linkedDatabaseIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    modules = registerOutput<List<EnterpriseDatabaseModule>?>('modules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnterpriseDatabaseModule>(guardedValue, (value) => EnterpriseDatabaseModule.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatabaseGroupNickname = registerOutput<String?>(
+      'linkedDatabaseGroupNickname',
+    );
+    linkedDatabaseIds = registerOutput<List<String>?>(
+      'linkedDatabaseIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    modules = registerOutput<List<EnterpriseDatabaseModule>?>(
+      'modules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnterpriseDatabaseModule.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
   }
 
   /// Creates a typed reference to an existing [EnterpriseDatabase] resource.
@@ -445,19 +501,43 @@ class EnterpriseDatabase extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'secondaryAccessKey',
+        ],
         isResourceReference: true,
       ) {
     clientProtocol = registerOutput<String?>('clientProtocol');
     clusterId = registerOutput<String>('clusterId');
     clusteringPolicy = registerOutput<String?>('clusteringPolicy');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    linkedDatabaseGroupNickname = registerOutput<String?>('linkedDatabaseGroupNickname');
-    linkedDatabaseIds = registerOutput<List<String>?>('linkedDatabaseIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    modules = registerOutput<List<EnterpriseDatabaseModule>?>('modules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnterpriseDatabaseModule>(guardedValue, (value) => EnterpriseDatabaseModule.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    linkedDatabaseGroupNickname = registerOutput<String?>(
+      'linkedDatabaseGroupNickname',
+    );
+    linkedDatabaseIds = registerOutput<List<String>?>(
+      'linkedDatabaseIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    modules = registerOutput<List<EnterpriseDatabaseModule>?>(
+      'modules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnterpriseDatabaseModule.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
   }
 }

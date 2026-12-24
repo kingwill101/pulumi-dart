@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getElasticPool.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_elastic_pool_args_doc}
-class GetElasticPoolArgs {
+class const GetElasticPoolArgs({
   /// The name of the elastic pool.
-  final pulumi.Input<String> elasticPoolName;
+  required final pulumi.Input<String> elasticPoolName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetElasticPoolArgs].
-  /// [elasticPoolName] The name of the elastic pool.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverName] The name of the server.
-  const GetElasticPoolArgs({
-    required this.elasticPoolName,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticPoolName': elasticPoolName,
@@ -32,11 +24,17 @@ class GetElasticPoolArgs {
     };
   }
 
-  factory GetElasticPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetElasticPoolArgs(
-      elasticPoolName: pulumi.Input.fromValue(map['elasticPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticPoolName: pulumi.decodeInput(
+        map['elasticPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

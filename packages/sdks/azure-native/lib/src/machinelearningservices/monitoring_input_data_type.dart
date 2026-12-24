@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the type of signal to monitor.
-enum MonitoringInputDataType implements pulumi.PulumiEnum<String> {
+enum MonitoringInputDataType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   static("Static"),
   rolling("Rolling"),
   fixed("Fixed");
 
-  const MonitoringInputDataType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MonitoringInputDataType fromValue(String value) {
-    for (final item in MonitoringInputDataType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MonitoringInputDataType value: $value');
-  }
+  static MonitoringInputDataType fromValue(String value) => switch (value) {
+    "Static" => .static,
+    "Rolling" => .rolling,
+    "Fixed" => .fixed,
+    _ => throw ArgumentError('Unknown MonitoringInputDataType value: $value'),
+  };
 }

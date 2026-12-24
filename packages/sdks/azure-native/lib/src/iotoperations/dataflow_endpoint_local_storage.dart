@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Local persistent volume endpoint properties
-class DataflowEndpointLocalStorage {
+class const DataflowEndpointLocalStorage({
   /// Persistent volume claim name.
-  final pulumi.Input<String> persistentVolumeClaimRef;
-
-  /// Creates a new [DataflowEndpointLocalStorage].
-  /// [persistentVolumeClaimRef] Persistent volume claim name.
-  const DataflowEndpointLocalStorage({
-    required this.persistentVolumeClaimRef,
-  });
-
+  required final pulumi.Input<String> persistentVolumeClaimRef,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'persistentVolumeClaimRef': persistentVolumeClaimRef,
     };
   }
 
-  factory DataflowEndpointLocalStorage.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointLocalStorage(
-      persistentVolumeClaimRef: pulumi.Input.fromValue(map['persistentVolumeClaimRef'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      persistentVolumeClaimRef: pulumi.decodeInput(
+        map['persistentVolumeClaimRef'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

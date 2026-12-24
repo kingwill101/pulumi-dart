@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionStatusCode {
+class const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionStatusCode({
   /// Status codes in the response that indicate a failed login attempt.
-  final pulumi.Input<List<int>> failureCodes;
+  required final pulumi.Input<List<int>> failureCodes,
+
   /// Status codes in the response that indicate a successful login attempt.
-  final pulumi.Input<List<int>> successCodes;
-
-  /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionStatusCode].
-  /// [failureCodes] Status codes in the response that indicate a failed login attempt.
-  /// [successCodes] Status codes in the response that indicate a successful login attempt.
-  const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionStatusCode({
-    required this.failureCodes,
-    required this.successCodes,
-  });
-
+  required final pulumi.Input<List<int>> successCodes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureCodes': failureCodes,
@@ -23,10 +16,16 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     };
   }
 
-  factory WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionStatusCode.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionStatusCode(
-      failureCodes: pulumi.Input.fromValue((map['failureCodes'] as List).cast<int>()),
-      successCodes: pulumi.Input.fromValue((map['successCodes'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failureCodes: pulumi.decodeInput(
+        map['failureCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      successCodes: pulumi.decodeInput(
+        map['successCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

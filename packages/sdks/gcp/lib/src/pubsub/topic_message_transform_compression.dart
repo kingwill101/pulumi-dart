@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicMessageTransformCompression {
+class const TopicMessageTransformCompression({
   /// Specifies the compression algorithm to use.
   /// Possible values include `ZLIB`.
   /// See [CompressionAlgorithm](https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.topics#CompressionAlgorithm) for allowed values.
-  final pulumi.Input<String> compressionAlgorithm;
+  required final pulumi.Input<String> compressionAlgorithm,
+
   /// Specifies whether to compress or decompress the message.
   /// Possible values are: `COMPRESS`, `DECOMPRESS`.
-  final pulumi.Input<String> compressionMode;
-
-  /// Creates a new [TopicMessageTransformCompression].
-  /// [compressionAlgorithm] Specifies the compression algorithm to use.
-  /// [compressionMode] Specifies whether to compress or decompress the message.
-  const TopicMessageTransformCompression({
-    required this.compressionAlgorithm,
-    required this.compressionMode,
-  });
-
+  required final pulumi.Input<String> compressionMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionAlgorithm': compressionAlgorithm,
@@ -26,10 +19,16 @@ class TopicMessageTransformCompression {
     };
   }
 
-  factory TopicMessageTransformCompression.fromMap(Map<String, dynamic> map) {
-    return TopicMessageTransformCompression(
-      compressionAlgorithm: pulumi.Input.fromValue(map['compressionAlgorithm'] as String),
-      compressionMode: pulumi.Input.fromValue(map['compressionMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compressionAlgorithm: pulumi.decodeInput(
+        map['compressionAlgorithm'],
+        pulumi.decodeString,
+      ),
+      compressionMode: pulumi.decodeInput(
+        map['compressionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

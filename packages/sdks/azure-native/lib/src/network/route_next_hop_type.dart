@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of Azure hop the packet should be sent to.
-enum RouteNextHopType implements pulumi.PulumiEnum<String> {
+enum RouteNextHopType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueVirtualNetworkGateway("VirtualNetworkGateway"),
   valueVnetLocal("VnetLocal"),
   valueInternet("Internet"),
   valueVirtualAppliance("VirtualAppliance"),
   valueNone("None");
 
-  const RouteNextHopType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RouteNextHopType fromValue(String value) {
-    for (final item in RouteNextHopType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RouteNextHopType value: $value');
-  }
+  static RouteNextHopType fromValue(String value) => switch (value) {
+    "VirtualNetworkGateway" => .valueVirtualNetworkGateway,
+    "VnetLocal" => .valueVnetLocal,
+    "Internet" => .valueInternet,
+    "VirtualAppliance" => .valueVirtualAppliance,
+    "None" => .valueNone,
+    _ => throw ArgumentError('Unknown RouteNextHopType value: $value'),
+  };
 }

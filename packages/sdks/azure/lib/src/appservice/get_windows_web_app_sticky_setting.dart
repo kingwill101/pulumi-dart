@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppStickySetting {
+class const GetWindowsWebAppStickySetting({
   /// A list of `appSetting` names that the Windows Web App will not swap between Slots when a swap operation is triggered.
-  final pulumi.Input<List<String>> appSettingNames;
+  required final pulumi.Input<List<String>> appSettingNames,
+
   /// A list of `connectionString` names that the Windows Web App will not swap between Slots when a swap operation is triggered.
-  final pulumi.Input<List<String>> connectionStringNames;
-
-  /// Creates a new [GetWindowsWebAppStickySetting].
-  /// [appSettingNames] A list of `appSetting` names that the Windows Web App will not swap between Slots when a swap operation is triggered.
-  /// [connectionStringNames] A list of `connectionString` names that the Windows Web App will not swap between Slots when a swap operation is triggered.
-  const GetWindowsWebAppStickySetting({
-    required this.appSettingNames,
-    required this.connectionStringNames,
-  });
-
+  required final pulumi.Input<List<String>> connectionStringNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appSettingNames': appSettingNames,
@@ -23,10 +16,16 @@ class GetWindowsWebAppStickySetting {
     };
   }
 
-  factory GetWindowsWebAppStickySetting.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppStickySetting(
-      appSettingNames: pulumi.Input.fromValue((map['appSettingNames'] as List).cast<String>()),
-      connectionStringNames: pulumi.Input.fromValue((map['connectionStringNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSettingNames: pulumi.decodeInput(
+        map['appSettingNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionStringNames: pulumi.decodeInput(
+        map['connectionStringNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

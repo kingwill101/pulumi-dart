@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet {
+class const FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet({
   /// Set of IPv4 or IPv6 addresses in CIDR notation to use for the Suricata `HOME_NET` variable.
-  final pulumi.Input<List<String>> definitions;
-
-  /// Creates a new [FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet].
-  /// [definitions] Set of IPv4 or IPv6 addresses in CIDR notation to use for the Suricata `HOME_NET` variable.
-  const FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet({
-    required this.definitions,
-  });
-
+  required final pulumi.Input<List<String>> definitions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'definitions': definitions,
-    };
+    return <String, dynamic>{'definitions': definitions};
   }
 
-  factory FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet(
-      definitions: pulumi.Input.fromValue((map['definitions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definitions: pulumi.decodeInput(
+        map['definitions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

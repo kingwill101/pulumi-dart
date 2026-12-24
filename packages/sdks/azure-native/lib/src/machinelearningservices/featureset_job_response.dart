@@ -1,26 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_window_response.dart';
 
 /// Dto object representing the feature set job
 class FeaturesetJobResponse {
   /// Specifies the created date
   final pulumi.Input<String?>? createdDate;
+
   /// Specifies the display name
   final pulumi.Input<String?>? displayName;
+
   /// Specifies the duration
   final pulumi.Input<String?>? duration;
+
   /// Specifies the experiment id
   final pulumi.Input<String?>? experimentId;
+
   /// Specifies the backfill feature window to be materialized
   final pulumi.Input<FeatureWindowResponse?>? featureWindow;
+
   /// Specifies the job id
   final pulumi.Input<String?>? jobId;
+
   /// Specifies the job status
   final pulumi.Input<String?>? status;
+
   /// Specifies the tags if any
   final pulumi.Input<Map<String, String>?>? tags;
+
   /// Specifies the feature store job type
   final pulumi.Input<String?>? type;
 
@@ -34,7 +43,7 @@ class FeaturesetJobResponse {
   /// [status] Specifies the job status
   /// [tags] Specifies the tags if any
   /// [type] Specifies the feature store job type
-  FeaturesetJobResponse({
+  new({
     this.createdDate,
     this.displayName,
     this.duration,
@@ -44,7 +53,8 @@ class FeaturesetJobResponse {
     pulumi.Input<String?>? status,
     this.tags,
     pulumi.Input<String?>? type,
-  }) : status = status ?? pulumi.Input.fromValue('Unknown'), type = type ?? pulumi.Input.fromValue('RecurrentMaterialization');
+  }) : status = status ?? pulumi.Input.fromValue('Unknown'),
+       type = type ?? pulumi.Input.fromValue('RecurrentMaterialization');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -52,7 +62,11 @@ class FeaturesetJobResponse {
       'displayName': ?displayName,
       'duration': ?duration,
       'experimentId': ?experimentId,
-      'featureWindow': ?pulumi.Input.mapOptionalInputValue<FeatureWindowResponse, Map<String, dynamic>>(featureWindow, (value) => value.toMap()),
+      'featureWindow':
+          ?pulumi.Input.mapOptionalInputValue<
+            FeatureWindowResponse,
+            Map<String, dynamic>
+          >(featureWindow, (value) => value.toMap()),
       'jobId': ?jobId,
       'status': ?status,
       'tags': ?tags,
@@ -60,17 +74,35 @@ class FeaturesetJobResponse {
     };
   }
 
-  factory FeaturesetJobResponse.fromMap(Map<String, dynamic> map) {
-    return FeaturesetJobResponse(
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      experimentId: (() { final guardedValue = map['experimentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      featureWindow: (() { final guardedValue = map['featureWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FeatureWindowResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      jobId: (() { final guardedValue = map['jobId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdDate: pulumi.decodeOptionalInput(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeOptionalInput(
+        map['duration'],
+        pulumi.decodeString,
+      ),
+      experimentId: pulumi.decodeOptionalInput(
+        map['experimentId'],
+        pulumi.decodeString,
+      ),
+      featureWindow: pulumi.decodeOptionalObjectInput(
+        map['featureWindow'],
+        FeatureWindowResponse.fromMap,
+      ),
+      jobId: pulumi.decodeOptionalInput(map['jobId'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

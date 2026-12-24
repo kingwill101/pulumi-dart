@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'federated_identity_credential_args.dart';
 import 'federated_identity_credential_state.dart';
 
@@ -244,14 +245,18 @@ import 'federated_identity_credential_state.dart';
 class FederatedIdentityCredential extends pulumi.CustomResource {
   /// Specifies the audience for this Federated Identity Credential.
   late final pulumi.Output<String> audience;
+
   /// Specifies the issuer of this Federated Identity Credential.
   late final pulumi.Output<String> issuer;
+
   /// Specifies the name of this Federated Identity Credential. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> parentId;
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies the subject for this Federated Identity Credential.
   late final pulumi.Output<String> subject;
+
   /// Specifies the ID of the User Assigned Identity for this Federated Identity Credential. Changing this forces a new Federated Identity Credential to be created.
   late final pulumi.Output<String> userAssignedIdentityId;
 
@@ -264,11 +269,11 @@ class FederatedIdentityCredential extends pulumi.CustomResource {
     FederatedIdentityCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:armmsi/federatedIdentityCredential:FederatedIdentityCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:armmsi/federatedIdentityCredential:FederatedIdentityCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     audience = registerOutput<String>('audience');
     issuer = registerOutput<String>('issuer');
     this.name = registerOutput<String>('name');
@@ -297,11 +302,11 @@ class FederatedIdentityCredential extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:armmsi/federatedIdentityCredential:FederatedIdentityCredential',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:armmsi/federatedIdentityCredential:FederatedIdentityCredential',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     audience = registerOutput<String>('audience');
     issuer = registerOutput<String>('issuer');
     this.name = registerOutput<String>('name');
@@ -322,7 +327,7 @@ class FederatedIdentityCredential extends pulumi.CustomResource {
       ) {
     audience = registerOutput<String>('audience');
     issuer = registerOutput<String>('issuer');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parentId = registerOutput<String>('parentId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subject = registerOutput<String>('subject');

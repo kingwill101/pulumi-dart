@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceServiceRegistry {
+class const GetServiceServiceRegistry({
   /// Name of the container to associate with the load balancer.
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// Port on the container to associate with the load balancer.
-  final pulumi.Input<int> containerPort;
+  required final pulumi.Input<int> containerPort,
+
   /// Port value for service discovery
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// ARN of the service registry
-  final pulumi.Input<String> registryArn;
-
-  /// Creates a new [GetServiceServiceRegistry].
-  /// [containerName] Name of the container to associate with the load balancer.
-  /// [containerPort] Port on the container to associate with the load balancer.
-  /// [port] Port value for service discovery
-  /// [registryArn] ARN of the service registry
-  const GetServiceServiceRegistry({
-    required this.containerName,
-    required this.containerPort,
-    required this.port,
-    required this.registryArn,
-  });
-
+  required final pulumi.Input<String> registryArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': containerName,
@@ -33,12 +24,15 @@ class GetServiceServiceRegistry {
     };
   }
 
-  factory GetServiceServiceRegistry.fromMap(Map<String, dynamic> map) {
-    return GetServiceServiceRegistry(
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      containerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['containerPort'])),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      registryArn: pulumi.Input.fromValue(map['registryArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      containerPort: pulumi.decodeInput(map['containerPort'], pulumi.decodeInt),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      registryArn: pulumi.decodeInput(map['registryArn'], pulumi.decodeString),
     );
   }
 }

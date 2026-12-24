@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentProfileUserParameter {
+class const EnvironmentProfileUserParameter({
   /// Name of the environment profile parameter.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Value of the environment profile parameter.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [EnvironmentProfileUserParameter].
-  /// [name] Name of the environment profile parameter.
-  /// [value] Value of the environment profile parameter.
-  const EnvironmentProfileUserParameter({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory EnvironmentProfileUserParameter.fromMap(Map<String, dynamic> map) {
-    return EnvironmentProfileUserParameter(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

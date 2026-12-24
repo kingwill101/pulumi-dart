@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppAuthSettingTwitter {
+class const GetWindowsWebAppAuthSettingTwitter({
   /// The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-  final pulumi.Input<String> consumerKey;
+  required final pulumi.Input<String> consumerKey,
+
   /// The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-  final pulumi.Input<String> consumerSecret;
+  required final pulumi.Input<String> consumerSecret,
+
   /// The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-  final pulumi.Input<String> consumerSecretSettingName;
-
-  /// Creates a new [GetWindowsWebAppAuthSettingTwitter].
-  /// [consumerKey] The OAuth 1.0a consumer key of the Twitter application used for sign-in.
-  /// [consumerSecret] The OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-  /// [consumerSecretSettingName] The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in.
-  const GetWindowsWebAppAuthSettingTwitter({
-    required this.consumerKey,
-    required this.consumerSecret,
-    required this.consumerSecretSettingName,
-  });
-
+  required final pulumi.Input<String> consumerSecretSettingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerKey': consumerKey,
@@ -28,11 +20,17 @@ class GetWindowsWebAppAuthSettingTwitter {
     };
   }
 
-  factory GetWindowsWebAppAuthSettingTwitter.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppAuthSettingTwitter(
-      consumerKey: pulumi.Input.fromValue(map['consumerKey'] as String),
-      consumerSecret: pulumi.Input.fromValue(map['consumerSecret'] as String),
-      consumerSecretSettingName: pulumi.Input.fromValue(map['consumerSecretSettingName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerKey: pulumi.decodeInput(map['consumerKey'], pulumi.decodeString),
+      consumerSecret: pulumi.decodeInput(
+        map['consumerSecret'],
+        pulumi.decodeString,
+      ),
+      consumerSecretSettingName: pulumi.decodeInput(
+        map['consumerSecretSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

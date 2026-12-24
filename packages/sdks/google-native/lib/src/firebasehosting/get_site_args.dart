@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSite.
 /// {@endtemplate}
 /// {@macro pulumi_firebasehosting_v1beta1_get_site_args_doc}
-class GetSiteArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetSiteArgs].
-  /// [project] Optional.
-  /// [siteId] Required.
-  const GetSiteArgs({
-    this.project,
-    required this.siteId,
-  });
-
+class const GetSiteArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'siteId': siteId,
-    };
+    return <String, dynamic>{'project': ?project, 'siteId': siteId};
   }
 
-  factory GetSiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetSiteArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorization_args.dart';
 import 'authorization_error_response.dart';
 
@@ -358,18 +359,25 @@ import 'authorization_error_response.dart';
 class Authorization extends pulumi.CustomResource {
   /// Authorization type options
   late final pulumi.Output<String?> authorizationType;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Authorization error details.
   late final pulumi.Output<AuthorizationErrorResponse?> error;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// OAuth2 grant type options
   late final pulumi.Output<String?> oAuth2GrantType;
+
   /// Authorization parameters
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// Status of the Authorization
   late final pulumi.Output<String?> status;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -382,17 +390,27 @@ class Authorization extends pulumi.CustomResource {
     AuthorizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:Authorization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:Authorization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authorizationType = registerOutput<String?>('authorizationType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    error = registerOutput<AuthorizationErrorResponse?>('error', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorizationErrorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    error = registerOutput<AuthorizationErrorResponse?>(
+      'error',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorizationErrorResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
     oAuth2GrantType = registerOutput<String?>('oAuth2GrantType');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String?>('status');
     type = registerOutput<String>('type');
   }
@@ -408,10 +426,20 @@ class Authorization extends pulumi.CustomResource {
       ) {
     authorizationType = registerOutput<String?>('authorizationType');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    error = registerOutput<AuthorizationErrorResponse?>('error', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorizationErrorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    error = registerOutput<AuthorizationErrorResponse?>(
+      'error',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorizationErrorResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
     oAuth2GrantType = registerOutput<String?>('oAuth2GrantType');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String?>('status');
     type = registerOutput<String>('type');
   }

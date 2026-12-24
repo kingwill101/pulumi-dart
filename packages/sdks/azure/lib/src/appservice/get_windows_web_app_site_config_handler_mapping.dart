@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppSiteConfigHandlerMapping {
+class const GetWindowsWebAppSiteConfigHandlerMapping({
   /// The command-line arguments to be passed to the script processor.
-  final pulumi.Input<String> arguments;
+  required final pulumi.Input<String> arguments,
+
   /// The extension to be handled by the specified FastCGI application.
-  final pulumi.Input<String> extension;
+  required final pulumi.Input<String> extension,
+
   /// The absolute path to the FastCGI application.
-  final pulumi.Input<String> scriptProcessorPath;
-
-  /// Creates a new [GetWindowsWebAppSiteConfigHandlerMapping].
-  /// [arguments] The command-line arguments to be passed to the script processor.
-  /// [extension] The extension to be handled by the specified FastCGI application.
-  /// [scriptProcessorPath] The absolute path to the FastCGI application.
-  const GetWindowsWebAppSiteConfigHandlerMapping({
-    required this.arguments,
-    required this.extension,
-    required this.scriptProcessorPath,
-  });
-
+  required final pulumi.Input<String> scriptProcessorPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arguments': arguments,
@@ -28,11 +20,14 @@ class GetWindowsWebAppSiteConfigHandlerMapping {
     };
   }
 
-  factory GetWindowsWebAppSiteConfigHandlerMapping.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppSiteConfigHandlerMapping(
-      arguments: pulumi.Input.fromValue(map['arguments'] as String),
-      extension: pulumi.Input.fromValue(map['extension'] as String),
-      scriptProcessorPath: pulumi.Input.fromValue(map['scriptProcessorPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arguments: pulumi.decodeInput(map['arguments'], pulumi.decodeString),
+      extension: pulumi.decodeInput(map['extension'], pulumi.decodeString),
+      scriptProcessorPath: pulumi.decodeInput(
+        map['scriptProcessorPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_service_instance_response.dart';
 import 'configuration_service_resource_requests_response.dart';
 import 'configuration_service_settings_response.dart';
@@ -9,12 +10,17 @@ import 'configuration_service_settings_response.dart';
 class ConfigurationServicePropertiesResponse {
   /// The generation of the Application Configuration Service.
   final pulumi.Input<String?>? generation;
+
   /// Collection of instances belong to Application Configuration Service.
   final pulumi.Input<List<ConfigurationServiceInstanceResponse>> instances;
+
   /// State of the Application Configuration Service.
   final pulumi.Input<String> provisioningState;
+
   /// The requested resource quantity for required CPU and Memory.
-  final pulumi.Input<ConfigurationServiceResourceRequestsResponse> resourceRequests;
+  final pulumi.Input<ConfigurationServiceResourceRequestsResponse>
+  resourceRequests;
+
   /// The settings of Application Configuration Service.
   final pulumi.Input<ConfigurationServiceSettingsResponse?>? settings;
 
@@ -24,7 +30,7 @@ class ConfigurationServicePropertiesResponse {
   /// [provisioningState] State of the Application Configuration Service.
   /// [resourceRequests] The requested resource quantity for required CPU and Memory.
   /// [settings] The settings of Application Configuration Service.
-  ConfigurationServicePropertiesResponse({
+  new({
     pulumi.Input<String?>? generation,
     required this.instances,
     required this.provisioningState,
@@ -35,20 +41,57 @@ class ConfigurationServicePropertiesResponse {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'generation': ?generation,
-      'instances': pulumi.Input.mapInputValue<List<ConfigurationServiceInstanceResponse>, List<Map<String, dynamic>>>(instances, (value) => pulumi.Input.encodeList<ConfigurationServiceInstanceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'instances':
+          pulumi.Input.mapInputValue<
+            List<ConfigurationServiceInstanceResponse>,
+            List<Map<String, dynamic>>
+          >(
+            instances,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ConfigurationServiceInstanceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'provisioningState': provisioningState,
-      'resourceRequests': pulumi.Input.mapInputValue<ConfigurationServiceResourceRequestsResponse, Map<String, dynamic>>(resourceRequests, (value) => value.toMap()),
-      'settings': ?pulumi.Input.mapOptionalInputValue<ConfigurationServiceSettingsResponse, Map<String, dynamic>>(settings, (value) => value.toMap()),
+      'resourceRequests':
+          pulumi.Input.mapInputValue<
+            ConfigurationServiceResourceRequestsResponse,
+            Map<String, dynamic>
+          >(resourceRequests, (value) => value.toMap()),
+      'settings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationServiceSettingsResponse,
+            Map<String, dynamic>
+          >(settings, (value) => value.toMap()),
     };
   }
 
-  factory ConfigurationServicePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ConfigurationServicePropertiesResponse(
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instances: pulumi.Input.fromValue(pulumi.Input.decodeList<ConfigurationServiceInstanceResponse>(map['instances']!, (value) => ConfigurationServiceInstanceResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      resourceRequests: pulumi.Input.fromValue(ConfigurationServiceResourceRequestsResponse.fromMap((map['resourceRequests']! as Map).cast<String, dynamic>())),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationServiceSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      generation: pulumi.decodeOptionalInput(
+        map['generation'],
+        pulumi.decodeString,
+      ),
+      instances: pulumi.decodeInput(
+        map['instances'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConfigurationServiceInstanceResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceRequests: pulumi.decodeObjectInput(
+        map['resourceRequests'],
+        ConfigurationServiceResourceRequestsResponse.fromMap,
+      ),
+      settings: pulumi.decodeOptionalObjectInput(
+        map['settings'],
+        ConfigurationServiceSettingsResponse.fromMap,
+      ),
     );
   }
 }

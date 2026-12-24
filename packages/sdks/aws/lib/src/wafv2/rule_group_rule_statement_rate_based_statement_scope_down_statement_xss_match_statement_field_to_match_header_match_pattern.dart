@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchHeaderMatchPattern {
+class const RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchHeaderMatchPattern({
   /// Empty configuration block that is used for inspecting all headers.
-  final pulumi.Input<Map<String, dynamic>?>? all;
+  final pulumi.Input<Map<String, dynamic>?>? all,
+
   /// Array of strings that will be used for inspecting headers that do not have a key that matches one of the provided values.
-  final pulumi.Input<List<String>?>? excludedHeaders;
+  final pulumi.Input<List<String>?>? excludedHeaders,
+
   /// Array of strings that will be used for inspecting headers that have a key that matches one of the provided values.
-  final pulumi.Input<List<String>?>? includedHeaders;
-
-  /// Creates a new [RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchHeaderMatchPattern].
-  /// [all] Empty configuration block that is used for inspecting all headers.
-  /// [excludedHeaders] Array of strings that will be used for inspecting headers that do not have a key that matches one of the provided values.
-  /// [includedHeaders] Array of strings that will be used for inspecting headers that have a key that matches one of the provided values.
-  const RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchHeaderMatchPattern({
-    this.all,
-    this.excludedHeaders,
-    this.includedHeaders,
-  });
-
+  final pulumi.Input<List<String>?>? includedHeaders,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'all': ?all,
@@ -28,11 +20,20 @@ class RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatemen
     };
   }
 
-  factory RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchHeaderMatchPattern.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRateBasedStatementScopeDownStatementXssMatchStatementFieldToMatchHeaderMatchPattern(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      excludedHeaders: (() { final guardedValue = map['excludedHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includedHeaders: (() { final guardedValue = map['includedHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(
+        map['all'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      excludedHeaders: pulumi.decodeOptionalInput(
+        map['excludedHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includedHeaders: pulumi.decodeOptionalInput(
+        map['includedHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

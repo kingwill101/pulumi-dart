@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConnectorSftpConfig {
+class const GetConnectorSftpConfig({
   /// List of the public portions of the host keys that are used to identify the servers the connector is connected to.
-  final pulumi.Input<List<String>> trustedHostKeys;
+  required final pulumi.Input<List<String>> trustedHostKeys,
+
   /// Identifier for the secret in AWS Secrets Manager that contains the SFTP user's private key, and/or password.
-  final pulumi.Input<String> userSecretId;
-
-  /// Creates a new [GetConnectorSftpConfig].
-  /// [trustedHostKeys] List of the public portions of the host keys that are used to identify the servers the connector is connected to.
-  /// [userSecretId] Identifier for the secret in AWS Secrets Manager that contains the SFTP user's private key, and/or password.
-  const GetConnectorSftpConfig({
-    required this.trustedHostKeys,
-    required this.userSecretId,
-  });
-
+  required final pulumi.Input<String> userSecretId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'trustedHostKeys': trustedHostKeys,
@@ -23,10 +16,16 @@ class GetConnectorSftpConfig {
     };
   }
 
-  factory GetConnectorSftpConfig.fromMap(Map<String, dynamic> map) {
-    return GetConnectorSftpConfig(
-      trustedHostKeys: pulumi.Input.fromValue((map['trustedHostKeys'] as List).cast<String>()),
-      userSecretId: pulumi.Input.fromValue(map['userSecretId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trustedHostKeys: pulumi.decodeInput(
+        map['trustedHostKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      userSecretId: pulumi.decodeInput(
+        map['userSecretId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KafkaClusterRestProxy {
+class const KafkaClusterRestProxy({
   /// The Azure Active Directory Security Group ID. Changing this forces a new resource to be created.
-  final pulumi.Input<String> securityGroupId;
+  required final pulumi.Input<String> securityGroupId,
+
   /// The Azure Active Directory Security Group name. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The `securityGroupName` property will be Required in version 3.0 of the AzureRM Provider.
-  final pulumi.Input<String> securityGroupName;
-
-  /// Creates a new [KafkaClusterRestProxy].
-  /// [securityGroupId] The Azure Active Directory Security Group ID. Changing this forces a new resource to be created.
-  /// [securityGroupName] The Azure Active Directory Security Group name. Changing this forces a new resource to be created.
-  const KafkaClusterRestProxy({
-    required this.securityGroupId,
-    required this.securityGroupName,
-  });
-
+  required final pulumi.Input<String> securityGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupId': securityGroupId,
@@ -25,10 +18,16 @@ class KafkaClusterRestProxy {
     };
   }
 
-  factory KafkaClusterRestProxy.fromMap(Map<String, dynamic> map) {
-    return KafkaClusterRestProxy(
-      securityGroupId: pulumi.Input.fromValue(map['securityGroupId'] as String),
-      securityGroupName: pulumi.Input.fromValue(map['securityGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupId: pulumi.decodeInput(
+        map['securityGroupId'],
+        pulumi.decodeString,
+      ),
+      securityGroupName: pulumi.decodeInput(
+        map['securityGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

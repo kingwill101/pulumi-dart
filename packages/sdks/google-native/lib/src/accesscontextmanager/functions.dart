@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_level_accesscontextmanager_v1beta_args.dart';
 import 'get_access_level_accesscontextmanager_v1beta_result.dart';
 import 'get_access_level_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetAccessLevelResult> getAccessLevelOutput(
   GetAccessLevelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1:getAccessLevel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessLevelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1:getAccessLevel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessLevelResult.fromMap);
 }
 
 /// Returns an access policy based on the name.
@@ -65,11 +68,13 @@ pulumi.Output<GetAccessPolicyResult> getAccessPolicyOutput(
   GetAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1:getAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1:getAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyResult.fromMap);
 }
 
 /// Gets the IAM policy for the specified Access Context Manager access policy.
@@ -92,11 +97,13 @@ pulumi.Output<GetAccessPolicyIamPolicyResult> getAccessPolicyIamPolicyOutput(
   GetAccessPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1:getAccessPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1:getAccessPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyIamPolicyResult.fromMap);
 }
 
 /// Gets an authorized orgs desc based on the resource name.
@@ -119,11 +126,13 @@ pulumi.Output<GetAuthorizedOrgsDescResult> getAuthorizedOrgsDescOutput(
   GetAuthorizedOrgsDescArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1:getAuthorizedOrgsDesc',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizedOrgsDescResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1:getAuthorizedOrgsDesc',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizedOrgsDescResult.fromMap);
 }
 
 /// Gets the GcpUserAccessBinding with the given name.
@@ -146,11 +155,13 @@ pulumi.Output<GetGcpUserAccessBindingResult> getGcpUserAccessBindingOutput(
   GetGcpUserAccessBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1:getGcpUserAccessBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGcpUserAccessBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1:getGcpUserAccessBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGcpUserAccessBindingResult.fromMap);
 }
 
 /// Gets a service perimeter based on the resource name.
@@ -173,17 +184,20 @@ pulumi.Output<GetServicePerimeterResult> getServicePerimeterOutput(
   GetServicePerimeterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1:getServicePerimeter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicePerimeterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1:getServicePerimeter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicePerimeterResult.fromMap);
 }
 
 /// Get an Access Level by resource name.
 /// [args] Arguments passed to this invoke. {@macro pulumi_accesscontextmanager_v1beta_get_access_level_accesscontextmanager_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccessLevelAccesscontextmanagerV1betaResult> getAccessLevelAccesscontextmanagerV1beta(
+Future<GetAccessLevelAccesscontextmanagerV1betaResult>
+getAccessLevelAccesscontextmanagerV1beta(
   GetAccessLevelAccesscontextmanagerV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -196,21 +210,25 @@ Future<GetAccessLevelAccesscontextmanagerV1betaResult> getAccessLevelAccessconte
   return GetAccessLevelAccesscontextmanagerV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetAccessLevelAccesscontextmanagerV1betaResult> getAccessLevelAccesscontextmanagerV1betaOutput(
+pulumi.Output<GetAccessLevelAccesscontextmanagerV1betaResult>
+getAccessLevelAccesscontextmanagerV1betaOutput(
   GetAccessLevelAccesscontextmanagerV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1beta:getAccessLevel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessLevelAccesscontextmanagerV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1beta:getAccessLevel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessLevelAccesscontextmanagerV1betaResult.fromMap);
 }
 
 /// Get an AccessPolicy by name.
 /// [args] Arguments passed to this invoke. {@macro pulumi_accesscontextmanager_v1beta_get_access_policy_accesscontextmanager_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccessPolicyAccesscontextmanagerV1betaResult> getAccessPolicyAccesscontextmanagerV1beta(
+Future<GetAccessPolicyAccesscontextmanagerV1betaResult>
+getAccessPolicyAccesscontextmanagerV1beta(
   GetAccessPolicyAccesscontextmanagerV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -223,21 +241,25 @@ Future<GetAccessPolicyAccesscontextmanagerV1betaResult> getAccessPolicyAccesscon
   return GetAccessPolicyAccesscontextmanagerV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetAccessPolicyAccesscontextmanagerV1betaResult> getAccessPolicyAccesscontextmanagerV1betaOutput(
+pulumi.Output<GetAccessPolicyAccesscontextmanagerV1betaResult>
+getAccessPolicyAccesscontextmanagerV1betaOutput(
   GetAccessPolicyAccesscontextmanagerV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1beta:getAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyAccesscontextmanagerV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1beta:getAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyAccesscontextmanagerV1betaResult.fromMap);
 }
 
 /// Get a Service Perimeter by resource name.
 /// [args] Arguments passed to this invoke. {@macro pulumi_accesscontextmanager_v1beta_get_service_perimeter_accesscontextmanager_v1beta_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServicePerimeterAccesscontextmanagerV1betaResult> getServicePerimeterAccesscontextmanagerV1beta(
+Future<GetServicePerimeterAccesscontextmanagerV1betaResult>
+getServicePerimeterAccesscontextmanagerV1beta(
   GetServicePerimeterAccesscontextmanagerV1betaArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -250,13 +272,16 @@ Future<GetServicePerimeterAccesscontextmanagerV1betaResult> getServicePerimeterA
   return GetServicePerimeterAccesscontextmanagerV1betaResult.fromMap(result);
 }
 
-pulumi.Output<GetServicePerimeterAccesscontextmanagerV1betaResult> getServicePerimeterAccesscontextmanagerV1betaOutput(
+pulumi.Output<GetServicePerimeterAccesscontextmanagerV1betaResult>
+getServicePerimeterAccesscontextmanagerV1betaOutput(
   GetServicePerimeterAccesscontextmanagerV1betaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:accesscontextmanager/v1beta:getServicePerimeter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServicePerimeterAccesscontextmanagerV1betaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:accesscontextmanager/v1beta:getServicePerimeter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServicePerimeterAccesscontextmanagerV1betaResult.fromMap);
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// High availability properties of a server
-class HighAvailability {
+class const HighAvailability({
   /// High availability mode for a server.
-  final pulumi.Input<dynamic>? mode;
+  final pulumi.Input<dynamic>? mode,
+
   /// Availability zone of the standby server.
-  final pulumi.Input<String?>? standbyAvailabilityZone;
-
-  /// Creates a new [HighAvailability].
-  /// [mode] High availability mode for a server.
-  /// [standbyAvailabilityZone] Availability zone of the standby server.
-  const HighAvailability({
-    this.mode,
-    this.standbyAvailabilityZone,
-  });
-
+  final pulumi.Input<String?>? standbyAvailabilityZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': ?mode,
@@ -24,10 +17,13 @@ class HighAvailability {
     };
   }
 
-  factory HighAvailability.fromMap(Map<String, dynamic> map) {
-    return HighAvailability(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      standbyAvailabilityZone: (() { final guardedValue = map['standbyAvailabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
+      standbyAvailabilityZone: pulumi.decodeOptionalInput(
+        map['standbyAvailabilityZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

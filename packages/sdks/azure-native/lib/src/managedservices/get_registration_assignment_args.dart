@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistrationAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_managedservices_get_registration_assignment_args_doc}
-class GetRegistrationAssignmentArgs {
+class const GetRegistrationAssignmentArgs({
   /// The flag indicating whether to return the registration definition details along with the registration assignment details.
-  final pulumi.Input<bool?>? expandRegistrationDefinition;
+  final pulumi.Input<bool?>? expandRegistrationDefinition,
+
   /// The GUID of the registration assignment.
-  final pulumi.Input<String> registrationAssignmentId;
+  required final pulumi.Input<String> registrationAssignmentId,
+
   /// The scope of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetRegistrationAssignmentArgs].
-  /// [expandRegistrationDefinition] The flag indicating whether to return the registration definition details along with the registration assignment details.
-  /// [registrationAssignmentId] The GUID of the registration assignment.
-  /// [scope] The scope of the resource.
-  const GetRegistrationAssignmentArgs({
-    this.expandRegistrationDefinition,
-    required this.registrationAssignmentId,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expandRegistrationDefinition': ?expandRegistrationDefinition,
@@ -32,11 +24,17 @@ class GetRegistrationAssignmentArgs {
     };
   }
 
-  factory GetRegistrationAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistrationAssignmentArgs(
-      expandRegistrationDefinition: (() { final guardedValue = map['expandRegistrationDefinition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      registrationAssignmentId: pulumi.Input.fromValue(map['registrationAssignmentId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expandRegistrationDefinition: pulumi.decodeOptionalInput(
+        map['expandRegistrationDefinition'],
+        pulumi.decodeBool,
+      ),
+      registrationAssignmentId: pulumi.decodeInput(
+        map['registrationAssignmentId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

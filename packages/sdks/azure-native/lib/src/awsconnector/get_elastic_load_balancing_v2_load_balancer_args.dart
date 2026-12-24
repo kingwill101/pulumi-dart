@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getElasticLoadBalancingV2LoadBalancer.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_elastic_load_balancing_v2_load_balancer_args_doc}
-class GetElasticLoadBalancingV2LoadBalancerArgs {
+class const GetElasticLoadBalancingV2LoadBalancerArgs({
   /// Name of ElasticLoadBalancingV2LoadBalancer
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetElasticLoadBalancingV2LoadBalancerArgs].
-  /// [name] Name of ElasticLoadBalancingV2LoadBalancer
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetElasticLoadBalancingV2LoadBalancerArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetElasticLoadBalancingV2LoadBalancerArgs {
     };
   }
 
-  factory GetElasticLoadBalancingV2LoadBalancerArgs.fromMap(Map<String, dynamic> map) {
-    return GetElasticLoadBalancingV2LoadBalancerArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

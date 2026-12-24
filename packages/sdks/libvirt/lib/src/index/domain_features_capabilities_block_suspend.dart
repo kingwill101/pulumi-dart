@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesCapabilitiesBlockSuspend {
+class const DomainFeaturesCapabilitiesBlockSuspend({
   /// Sets the state of the capability to wake from an alarm.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DomainFeaturesCapabilitiesBlockSuspend].
-  /// [state] Sets the state of the capability to wake from an alarm.
-  const DomainFeaturesCapabilitiesBlockSuspend({
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory DomainFeaturesCapabilitiesBlockSuspend.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesCapabilitiesBlockSuspend(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

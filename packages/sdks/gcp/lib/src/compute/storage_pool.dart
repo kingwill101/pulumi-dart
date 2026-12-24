@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_pool_args.dart';
 import 'storage_pool_params.dart';
 import 'storage_pool_resource_status.dart';
@@ -517,8 +518,10 @@ class StoragePool extends pulumi.CustomResource {
   /// Provisioning type of the byte capacity of the pool.
   /// Possible values are: `STANDARD`, `ADVANCED`.
   late final pulumi.Output<String> capacityProvisioningType;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -526,25 +529,32 @@ class StoragePool extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the StoragePool.
   /// When the field is set to true or unset in Terraform state, a `pulumi up`
   /// or `terraform destroy` that would delete the StoragePool will fail.
   /// When the field is set to false, deleting the StoragePool is allowed.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// A description of this resource. Provide this property when you create the resource.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Type of the resource.
   late final pulumi.Output<String> kind;
+
   /// The fingerprint used for optimistic locking of this resource.
   /// Used internally during updates.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels to apply to this storage pool. These can be later modified by the setLabels method.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Name of the resource. Provided by the client when the resource is created.
   /// The name must be 1-63 characters long, and comply with RFC1035.
   /// Specifically, the name must be 1-63 characters long and match
@@ -553,38 +563,49 @@ class StoragePool extends pulumi.CustomResource {
   /// and all following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<StoragePoolParams?> params;
+
   /// Provisioning type of the performance-related parameters of the pool, such as throughput and IOPS.
   /// Possible values are: `STANDARD`, `ADVANCED`.
   late final pulumi.Output<String> performanceProvisioningType;
+
   /// Size, in GiB, of the storage pool. For more information about the size limits,
   /// see https://cloud.google.com/compute/docs/disks/storage-pools.
   late final pulumi.Output<String> poolProvisionedCapacityGb;
+
   /// Provisioned IOPS of the storage pool.
   /// Only relevant if the storage pool type is `hyperdisk-balanced`.
   late final pulumi.Output<String?> poolProvisionedIops;
+
   /// Provisioned throughput, in MB/s, of the storage pool.
   /// Only relevant if the storage pool type is `hyperdisk-balanced` or `hyperdisk-throughput`.
   late final pulumi.Output<String> poolProvisionedThroughput;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Status information for the storage pool resource.
   /// Structure is documented below.
   late final pulumi.Output<List<StoragePoolResourceStatus>> resourceStatuses;
+
   /// Status information for the storage pool resource.
   /// Structure is documented below.
   late final pulumi.Output<List<StoragePoolStatus>> statuses;
+
   /// Type of the storage pool. For example, the
   /// following are valid values:
   /// * `https://www.googleapis.com/compute/v1/projects/{project_id}/zones/{zone}/storagePoolTypes/hyperdisk-balanced`
   /// * `hyperdisk-throughput`
   late final pulumi.Output<String> storagePoolType;
+
   /// A reference to the zone where the storage pool resides.
   late final pulumi.Output<String> zone;
 
@@ -597,31 +618,76 @@ class StoragePool extends pulumi.CustomResource {
     StoragePoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/storagePool:StoragePool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    capacityProvisioningType = registerOutput<String>('capacityProvisioningType');
+         'gcp:compute/storagePool:StoragePool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    capacityProvisioningType = registerOutput<String>(
+      'capacityProvisioningType',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     kind = registerOutput<String>('kind');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<StoragePoolParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StoragePoolParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    performanceProvisioningType = registerOutput<String>('performanceProvisioningType');
-    poolProvisionedCapacityGb = registerOutput<String>('poolProvisionedCapacityGb');
+    params = registerOutput<StoragePoolParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StoragePoolParams.fromMap),
+    );
+    performanceProvisioningType = registerOutput<String>(
+      'performanceProvisioningType',
+    );
+    poolProvisionedCapacityGb = registerOutput<String>(
+      'poolProvisionedCapacityGb',
+    );
     poolProvisionedIops = registerOutput<String?>('poolProvisionedIops');
-    poolProvisionedThroughput = registerOutput<String>('poolProvisionedThroughput');
+    poolProvisionedThroughput = registerOutput<String>(
+      'poolProvisionedThroughput',
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceStatuses = registerOutput<List<StoragePoolResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StoragePoolResourceStatus>(guardedValue, (value) => StoragePoolResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    statuses = registerOutput<List<StoragePoolStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StoragePoolStatus>(guardedValue, (value) => StoragePoolStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceStatuses = registerOutput<List<StoragePoolResourceStatus>>(
+      'resourceStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StoragePoolResourceStatus.fromMap),
+      ),
+    );
+    statuses = registerOutput<List<StoragePoolStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StoragePoolStatus.fromMap),
+      ),
+    );
     storagePoolType = registerOutput<String>('storagePoolType');
     zone = registerOutput<String>('zone');
   }
@@ -645,30 +711,75 @@ class StoragePool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/storagePool:StoragePool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    capacityProvisioningType = registerOutput<String>('capacityProvisioningType');
+         'gcp:compute/storagePool:StoragePool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    capacityProvisioningType = registerOutput<String>(
+      'capacityProvisioningType',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     kind = registerOutput<String>('kind');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<StoragePoolParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StoragePoolParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    performanceProvisioningType = registerOutput<String>('performanceProvisioningType');
-    poolProvisionedCapacityGb = registerOutput<String>('poolProvisionedCapacityGb');
+    params = registerOutput<StoragePoolParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StoragePoolParams.fromMap),
+    );
+    performanceProvisioningType = registerOutput<String>(
+      'performanceProvisioningType',
+    );
+    poolProvisionedCapacityGb = registerOutput<String>(
+      'poolProvisionedCapacityGb',
+    );
     poolProvisionedIops = registerOutput<String?>('poolProvisionedIops');
-    poolProvisionedThroughput = registerOutput<String>('poolProvisionedThroughput');
+    poolProvisionedThroughput = registerOutput<String>(
+      'poolProvisionedThroughput',
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceStatuses = registerOutput<List<StoragePoolResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StoragePoolResourceStatus>(guardedValue, (value) => StoragePoolResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    statuses = registerOutput<List<StoragePoolStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StoragePoolStatus>(guardedValue, (value) => StoragePoolStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceStatuses = registerOutput<List<StoragePoolResourceStatus>>(
+      'resourceStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StoragePoolResourceStatus.fromMap),
+      ),
+    );
+    statuses = registerOutput<List<StoragePoolStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StoragePoolStatus.fromMap),
+      ),
+    );
     storagePoolType = registerOutput<String>('storagePoolType');
     zone = registerOutput<String>('zone');
   }
@@ -680,28 +791,73 @@ class StoragePool extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    capacityProvisioningType = registerOutput<String>('capacityProvisioningType');
+    capacityProvisioningType = registerOutput<String>(
+      'capacityProvisioningType',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     kind = registerOutput<String>('kind');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    params = registerOutput<StoragePoolParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StoragePoolParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    performanceProvisioningType = registerOutput<String>('performanceProvisioningType');
-    poolProvisionedCapacityGb = registerOutput<String>('poolProvisionedCapacityGb');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    params = registerOutput<StoragePoolParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StoragePoolParams.fromMap),
+    );
+    performanceProvisioningType = registerOutput<String>(
+      'performanceProvisioningType',
+    );
+    poolProvisionedCapacityGb = registerOutput<String>(
+      'poolProvisionedCapacityGb',
+    );
     poolProvisionedIops = registerOutput<String?>('poolProvisionedIops');
-    poolProvisionedThroughput = registerOutput<String>('poolProvisionedThroughput');
+    poolProvisionedThroughput = registerOutput<String>(
+      'poolProvisionedThroughput',
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceStatuses = registerOutput<List<StoragePoolResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StoragePoolResourceStatus>(guardedValue, (value) => StoragePoolResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    statuses = registerOutput<List<StoragePoolStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StoragePoolStatus>(guardedValue, (value) => StoragePoolStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceStatuses = registerOutput<List<StoragePoolResourceStatus>>(
+      'resourceStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StoragePoolResourceStatus.fromMap),
+      ),
+    );
+    statuses = registerOutput<List<StoragePoolStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StoragePoolStatus.fromMap),
+      ),
+    );
     storagePoolType = registerOutput<String>('storagePoolType');
     zone = registerOutput<String>('zone');
   }

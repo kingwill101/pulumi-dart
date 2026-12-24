@@ -1,40 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_cloud_sql_credential.dart';
 
-class ConnectionCloudSql {
+class const ConnectionCloudSql({
   /// Cloud SQL properties.
   /// Structure is documented below.
-  final pulumi.Input<ConnectionCloudSqlCredential> credential;
+  required final pulumi.Input<ConnectionCloudSqlCredential> credential,
+
   /// Database name.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// Cloud SQL instance ID in the form project:location:instance.
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// (Output)
   /// When the connection is used in the context of an operation in BigQuery, this service account will serve as the identity being used for connecting to the CloudSQL instance specified in this connection.
-  final pulumi.Input<String?>? serviceAccountId;
+  final pulumi.Input<String?>? serviceAccountId,
+
   /// Type of the Cloud SQL database.
   /// Possible values are: `DATABASE_TYPE_UNSPECIFIED`, `POSTGRES`, `MYSQL`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ConnectionCloudSql].
-  /// [credential] Cloud SQL properties.
-  /// [database] Database name.
-  /// [instanceId] Cloud SQL instance ID in the form project:location:instance.
-  /// [serviceAccountId] (Output)
-  /// [type] Type of the Cloud SQL database.
-  const ConnectionCloudSql({
-    required this.credential,
-    required this.database,
-    required this.instanceId,
-    this.serviceAccountId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'credential': pulumi.Input.mapInputValue<ConnectionCloudSqlCredential, Map<String, dynamic>>(credential, (value) => value.toMap()),
+      'credential':
+          pulumi.Input.mapInputValue<
+            ConnectionCloudSqlCredential,
+            Map<String, dynamic>
+          >(credential, (value) => value.toMap()),
       'database': database,
       'instanceId': instanceId,
       'serviceAccountId': ?serviceAccountId,
@@ -42,13 +37,19 @@ class ConnectionCloudSql {
     };
   }
 
-  factory ConnectionCloudSql.fromMap(Map<String, dynamic> map) {
-    return ConnectionCloudSql(
-      credential: pulumi.Input.fromValue(ConnectionCloudSqlCredential.fromMap((map['credential']! as Map).cast<String, dynamic>())),
-      database: pulumi.Input.fromValue(map['database'] as String),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      serviceAccountId: (() { final guardedValue = map['serviceAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credential: pulumi.decodeObjectInput(
+        map['credential'],
+        ConnectionCloudSqlCredential.fromMap,
+      ),
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      serviceAccountId: pulumi.decodeOptionalInput(
+        map['serviceAccountId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

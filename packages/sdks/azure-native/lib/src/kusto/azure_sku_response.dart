@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure SKU definition.
-class AzureSkuResponse {
+class const AzureSkuResponse({
   /// The number of instances of the cluster.
-  final pulumi.Input<int?>? capacity;
+  final pulumi.Input<int?>? capacity,
+
   /// SKU name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// SKU tier.
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [AzureSkuResponse].
-  /// [capacity] The number of instances of the cluster.
-  /// [name] SKU name.
-  /// [tier] SKU tier.
-  const AzureSkuResponse({
-    this.capacity,
-    required this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacity': ?capacity,
-      'name': name,
-      'tier': tier,
-    };
+    return <String, dynamic>{'capacity': ?capacity, 'name': name, 'tier': tier};
   }
 
-  factory AzureSkuResponse.fromMap(Map<String, dynamic> map) {
-    return AzureSkuResponse(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalInput(map['capacity'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

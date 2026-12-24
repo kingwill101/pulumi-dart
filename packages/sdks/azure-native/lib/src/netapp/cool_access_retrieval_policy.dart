@@ -4,21 +4,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
 /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
 /// Never - No client-driven data is pulled from cool tier to standard storage.
-enum CoolAccessRetrievalPolicy implements pulumi.PulumiEnum<String> {
+enum CoolAccessRetrievalPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDefault("Default"),
   valueOnRead("OnRead"),
   valueNever("Never");
 
-  const CoolAccessRetrievalPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CoolAccessRetrievalPolicy fromValue(String value) {
-    for (final item in CoolAccessRetrievalPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CoolAccessRetrievalPolicy value: $value');
-  }
+  static CoolAccessRetrievalPolicy fromValue(String value) => switch (value) {
+    "Default" => .valueDefault,
+    "OnRead" => .valueOnRead,
+    "Never" => .valueNever,
+    _ => throw ArgumentError('Unknown CoolAccessRetrievalPolicy value: $value'),
+  };
 }

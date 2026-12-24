@@ -6,28 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DnsZoneTransfersIncoming.
 /// {@endtemplate}
 /// {@macro pulumi_index_dns_zone_transfers_incoming_dns_zone_transfers_incoming_args_doc}
-class DnsZoneTransfersIncomingArgs {
+class const DnsZoneTransfersIncomingArgs({
   /// How often should a secondary zone auto refresh regardless of DNS NOTIFY.
   /// Not applicable for primary zones.
-  final pulumi.Input<double?>? autoRefreshSeconds;
+  final pulumi.Input<double?>? autoRefreshSeconds,
+
   /// Zone name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A list of peer tags.
-  final pulumi.Input<List<String>> peers;
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [DnsZoneTransfersIncomingArgs].
-  /// [autoRefreshSeconds] How often should a secondary zone auto refresh regardless of DNS NOTIFY.
-  /// [name] Zone name.
-  /// [peers] A list of peer tags.
-  /// [zoneId] Required.
-  const DnsZoneTransfersIncomingArgs({
-    this.autoRefreshSeconds,
-    required this.name,
-    required this.peers,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<List<String>> peers,
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRefreshSeconds': ?autoRefreshSeconds,
@@ -37,12 +27,18 @@ class DnsZoneTransfersIncomingArgs {
     };
   }
 
-  factory DnsZoneTransfersIncomingArgs.fromMap(Map<String, dynamic> map) {
-    return DnsZoneTransfersIncomingArgs(
-      autoRefreshSeconds: (() { final guardedValue = map['autoRefreshSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      peers: pulumi.Input.fromValue((map['peers'] as List).cast<String>()),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRefreshSeconds: pulumi.decodeOptionalInput(
+        map['autoRefreshSeconds'],
+        pulumi.decodeNumber,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      peers: pulumi.decodeInput(
+        map['peers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

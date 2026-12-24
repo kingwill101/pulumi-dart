@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listener_args.dart';
 import 'listener_port_range.dart';
 import 'listener_state.dart';
@@ -259,12 +260,16 @@ import 'listener_state.dart';
 class Listener extends pulumi.CustomResource {
   /// ARN of your accelerator.
   late final pulumi.Output<String> acceleratorArn;
+
   /// ARN of the listener.
   late final pulumi.Output<String> arn;
+
   /// Direct all requests from a user to the same endpoint. Valid values are `NONE`, `SOURCE_IP`. Default: `NONE`. If `NONE`, Global Accelerator uses the "five-tuple" properties of source IP address, source port, destination IP address, destination port, and protocol to select the hash value. If `SOURCE_IP`, Global Accelerator uses the "two-tuple" properties of source (client) IP address and destination IP address to select the hash value.
   late final pulumi.Output<String?> clientAffinity;
+
   /// Port ranges for the connections from clients to the accelerator. See `portRange` below.
   late final pulumi.Output<List<ListenerPortRange>> portRanges;
+
   /// Protocol for the connections from clients to the accelerator. Valid values are `TCP`, `UDP`.
   late final pulumi.Output<String> protocol;
 
@@ -277,15 +282,21 @@ class Listener extends pulumi.CustomResource {
     ListenerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/listener:Listener',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:globalaccelerator/listener:Listener',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceleratorArn = registerOutput<String>('acceleratorArn');
     arn = registerOutput<String>('arn');
     clientAffinity = registerOutput<String?>('clientAffinity');
-    portRanges = registerOutput<List<ListenerPortRange>>('portRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListenerPortRange>(guardedValue, (value) => ListenerPortRange.fromMap((value as Map).cast<String, dynamic>())); });
+    portRanges = registerOutput<List<ListenerPortRange>>(
+      'portRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ListenerPortRange.fromMap),
+      ),
+    );
     protocol = registerOutput<String>('protocol');
   }
 
@@ -308,15 +319,21 @@ class Listener extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/listener:Listener',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:globalaccelerator/listener:Listener',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceleratorArn = registerOutput<String>('acceleratorArn');
     arn = registerOutput<String>('arn');
     clientAffinity = registerOutput<String?>('clientAffinity');
-    portRanges = registerOutput<List<ListenerPortRange>>('portRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListenerPortRange>(guardedValue, (value) => ListenerPortRange.fromMap((value as Map).cast<String, dynamic>())); });
+    portRanges = registerOutput<List<ListenerPortRange>>(
+      'portRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ListenerPortRange.fromMap),
+      ),
+    );
     protocol = registerOutput<String>('protocol');
   }
 
@@ -332,7 +349,13 @@ class Listener extends pulumi.CustomResource {
     acceleratorArn = registerOutput<String>('acceleratorArn');
     arn = registerOutput<String>('arn');
     clientAffinity = registerOutput<String?>('clientAffinity');
-    portRanges = registerOutput<List<ListenerPortRange>>('portRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListenerPortRange>(guardedValue, (value) => ListenerPortRange.fromMap((value as Map).cast<String, dynamic>())); });
+    portRanges = registerOutput<List<ListenerPortRange>>(
+      'portRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ListenerPortRange.fromMap),
+      ),
+    );
     protocol = registerOutput<String>('protocol');
   }
 }

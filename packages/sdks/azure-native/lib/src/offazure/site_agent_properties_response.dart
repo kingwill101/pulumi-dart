@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Class for site agent properties.
-class SiteAgentPropertiesResponse {
+class const SiteAgentPropertiesResponse({
   /// Gets the ID of the agent.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Gets or sets the key vault ARM Id.
-  final pulumi.Input<String?>? keyVaultId;
+  final pulumi.Input<String?>? keyVaultId,
+
   /// Gets or sets the key vault URI.
-  final pulumi.Input<String?>? keyVaultUri;
+  final pulumi.Input<String?>? keyVaultUri,
+
   /// Gets the last heartbeat time of the agent in UTC.
-  final pulumi.Input<String> lastHeartBeatUtc;
+  required final pulumi.Input<String> lastHeartBeatUtc,
+
   /// Gets the version of the agent.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SiteAgentPropertiesResponse].
-  /// [id] Gets the ID of the agent.
-  /// [keyVaultId] Gets or sets the key vault ARM Id.
-  /// [keyVaultUri] Gets or sets the key vault URI.
-  /// [lastHeartBeatUtc] Gets the last heartbeat time of the agent in UTC.
-  /// [version] Gets the version of the agent.
-  const SiteAgentPropertiesResponse({
-    required this.id,
-    this.keyVaultId,
-    this.keyVaultUri,
-    required this.lastHeartBeatUtc,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -39,13 +29,22 @@ class SiteAgentPropertiesResponse {
     };
   }
 
-  factory SiteAgentPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SiteAgentPropertiesResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastHeartBeatUtc: pulumi.Input.fromValue(map['lastHeartBeatUtc'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      keyVaultId: pulumi.decodeOptionalInput(
+        map['keyVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
+      lastHeartBeatUtc: pulumi.decodeInput(
+        map['lastHeartBeatUtc'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

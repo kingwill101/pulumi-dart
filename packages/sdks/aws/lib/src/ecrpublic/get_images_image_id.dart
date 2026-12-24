@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImagesImageId {
+class const GetImagesImageId({
   /// Digest of the image manifest.
-  final pulumi.Input<String?>? imageDigest;
+  final pulumi.Input<String?>? imageDigest,
+
   /// Tag used for the image.
-  final pulumi.Input<String?>? imageTag;
-
-  /// Creates a new [GetImagesImageId].
-  /// [imageDigest] Digest of the image manifest.
-  /// [imageTag] Tag used for the image.
-  const GetImagesImageId({
-    this.imageDigest,
-    this.imageTag,
-  });
-
+  final pulumi.Input<String?>? imageTag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageDigest': ?imageDigest,
@@ -23,10 +16,16 @@ class GetImagesImageId {
     };
   }
 
-  factory GetImagesImageId.fromMap(Map<String, dynamic> map) {
-    return GetImagesImageId(
-      imageDigest: (() { final guardedValue = map['imageDigest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageTag: (() { final guardedValue = map['imageTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageDigest: pulumi.decodeOptionalInput(
+        map['imageDigest'],
+        pulumi.decodeString,
+      ),
+      imageTag: pulumi.decodeOptionalInput(
+        map['imageTag'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

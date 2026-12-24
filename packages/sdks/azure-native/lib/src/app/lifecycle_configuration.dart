@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The lifecycle configuration properties of a session in the dynamic session pool
-class LifecycleConfiguration {
+class const LifecycleConfiguration({
   /// The cooldown period of a session in seconds when the lifecycle type is 'Timed'.
-  final pulumi.Input<int?>? cooldownPeriodInSeconds;
+  final pulumi.Input<int?>? cooldownPeriodInSeconds,
+
   /// The lifecycle type of the session pool.
-  final pulumi.Input<dynamic>? lifecycleType;
+  final pulumi.Input<dynamic>? lifecycleType,
+
   /// The maximum alive period of a session in seconds when the lifecycle type is 'OnContainerExit'.
-  final pulumi.Input<int?>? maxAlivePeriodInSeconds;
-
-  /// Creates a new [LifecycleConfiguration].
-  /// [cooldownPeriodInSeconds] The cooldown period of a session in seconds when the lifecycle type is 'Timed'.
-  /// [lifecycleType] The lifecycle type of the session pool.
-  /// [maxAlivePeriodInSeconds] The maximum alive period of a session in seconds when the lifecycle type is 'OnContainerExit'.
-  const LifecycleConfiguration({
-    this.cooldownPeriodInSeconds,
-    this.lifecycleType,
-    this.maxAlivePeriodInSeconds,
-  });
-
+  final pulumi.Input<int?>? maxAlivePeriodInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cooldownPeriodInSeconds': ?cooldownPeriodInSeconds,
@@ -29,11 +21,20 @@ class LifecycleConfiguration {
     };
   }
 
-  factory LifecycleConfiguration.fromMap(Map<String, dynamic> map) {
-    return LifecycleConfiguration(
-      cooldownPeriodInSeconds: (() { final guardedValue = map['cooldownPeriodInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      lifecycleType: (() { final guardedValue = map['lifecycleType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxAlivePeriodInSeconds: (() { final guardedValue = map['maxAlivePeriodInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cooldownPeriodInSeconds: pulumi.decodeOptionalInput(
+        map['cooldownPeriodInSeconds'],
+        pulumi.decodeInt,
+      ),
+      lifecycleType: pulumi.decodeOptionalInput(
+        map['lifecycleType'],
+        (value) => value,
+      ),
+      maxAlivePeriodInSeconds: pulumi.decodeOptionalInput(
+        map['maxAlivePeriodInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

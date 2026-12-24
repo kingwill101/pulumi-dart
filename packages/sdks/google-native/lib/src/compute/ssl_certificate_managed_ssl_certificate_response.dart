@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration and status of a managed SSL certificate.
-class SslCertificateManagedSslCertificateResponse {
+class const SslCertificateManagedSslCertificateResponse({
   /// [Output only] Detailed statuses of the domains specified for managed certificate resource.
-  final pulumi.Input<Map<String, String>> domainStatus;
+  required final pulumi.Input<Map<String, String>> domainStatus,
+
   /// The domains for which a managed SSL certificate will be generated. Each Google-managed SSL certificate supports up to the [maximum number of domains per Google-managed SSL certificate](/load-balancing/docs/quotas#ssl_certificates).
-  final pulumi.Input<List<String>> domains;
+  required final pulumi.Input<List<String>> domains,
+
   /// [Output only] Status of the managed certificate resource.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [SslCertificateManagedSslCertificateResponse].
-  /// [domainStatus] [Output only] Detailed statuses of the domains specified for managed certificate resource.
-  /// [domains] The domains for which a managed SSL certificate will be generated. Each Google-managed SSL certificate supports up to the [maximum number of domains per Google-managed SSL certificate](/load-balancing/docs/quotas#ssl_certificates).
-  /// [status] [Output only] Status of the managed certificate resource.
-  const SslCertificateManagedSslCertificateResponse({
-    required this.domainStatus,
-    required this.domains,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainStatus': domainStatus,
@@ -29,11 +21,17 @@ class SslCertificateManagedSslCertificateResponse {
     };
   }
 
-  factory SslCertificateManagedSslCertificateResponse.fromMap(Map<String, dynamic> map) {
-    return SslCertificateManagedSslCertificateResponse(
-      domainStatus: pulumi.Input.fromValue((map['domainStatus'] as Map).cast<String, String>()),
-      domains: pulumi.Input.fromValue((map['domains'] as List).cast<String>()),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainStatus: pulumi.decodeInput(
+        map['domainStatus'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      domains: pulumi.decodeInput(
+        map['domains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

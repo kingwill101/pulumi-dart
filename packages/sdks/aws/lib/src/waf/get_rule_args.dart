@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRule.
 /// {@endtemplate}
 /// {@macro pulumi_waf_get_rule_get_rule_args_doc}
-class GetRuleArgs {
+class const GetRuleArgs({
   /// Name of the WAF rule.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetRuleArgs].
-  /// [name] Name of the WAF rule.
-  const GetRuleArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetRuleArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

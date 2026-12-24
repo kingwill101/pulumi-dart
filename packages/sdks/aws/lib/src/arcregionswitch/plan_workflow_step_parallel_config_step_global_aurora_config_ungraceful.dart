@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepGlobalAuroraConfigUngraceful {
-  final pulumi.Input<String> ungraceful;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepGlobalAuroraConfigUngraceful].
-  /// [ungraceful] Required.
-  const PlanWorkflowStepParallelConfigStepGlobalAuroraConfigUngraceful({
-    required this.ungraceful,
-  });
-
+class const PlanWorkflowStepParallelConfigStepGlobalAuroraConfigUngraceful({
+  required final pulumi.Input<String> ungraceful,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ungraceful': ungraceful,
-    };
+    return <String, dynamic>{'ungraceful': ungraceful};
   }
 
-  factory PlanWorkflowStepParallelConfigStepGlobalAuroraConfigUngraceful.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepGlobalAuroraConfigUngraceful(
-      ungraceful: pulumi.Input.fromValue(map['ungraceful'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ungraceful: pulumi.decodeInput(map['ungraceful'], pulumi.decodeString),
     );
   }
 }

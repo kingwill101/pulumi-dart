@@ -1,91 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSavingsPlan.
-class GetSavingsPlanResult {
+class const GetSavingsPlanResult({
   /// The hourly commitment amount.
-  final String? commitment;
+  final String? commitment,
+
   /// The currency of the Savings Plan.
-  final String? currency;
-  final String? description;
+  final String? currency,
+  final String? description,
+
   /// The EC2 instance family for the Savings Plan.
-  final String? ec2InstanceFamily;
+  final String? ec2InstanceFamily,
+
   /// The end time of the Savings Plan.
-  final String? end;
+  final String? end,
+
   /// The ID of the offering.
-  final String? offeringId;
+  final String? offeringId,
+
   /// The payment option for the Savings Plan.
-  final String? paymentOption;
-  final List<String>? productTypes;
-  final String? purchaseTime;
+  final String? paymentOption,
+  final List<String>? productTypes,
+  final String? purchaseTime,
+
   /// The recurring payment amount.
-  final String? recurringPaymentAmount;
+  final String? recurringPaymentAmount,
+
   /// The AWS Region.
-  final String? region;
-  final String? returnableUntil;
+  final String? region,
+  final String? returnableUntil,
+
   /// The ARN of the Savings Plan.
-  final String? savingsPlanArn;
-  final String? savingsPlanId;
-  final String? savingsPlanOfferingId;
+  final String? savingsPlanArn,
+  final String? savingsPlanId,
+  final String? savingsPlanOfferingId,
+
   /// The type of Savings Plan.
-  final String? savingsPlanType;
+  final String? savingsPlanType,
+
   /// The start time of the Savings Plan.
-  final String? start;
+  final String? start,
+
   /// The current state of the Savings Plan.
-  final String? state;
+  final String? state,
+
   /// A map of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The duration of the term, in seconds.
-  final int? termDurationInSeconds;
+  final int? termDurationInSeconds,
+
   /// The up-front payment amount.
-  final String? upfrontPaymentAmount;
-
-  /// Creates a new [GetSavingsPlanResult].
-  /// [commitment] The hourly commitment amount.
-  /// [currency] The currency of the Savings Plan.
-  /// [description] Optional.
-  /// [ec2InstanceFamily] The EC2 instance family for the Savings Plan.
-  /// [end] The end time of the Savings Plan.
-  /// [offeringId] The ID of the offering.
-  /// [paymentOption] The payment option for the Savings Plan.
-  /// [productTypes] Optional.
-  /// [purchaseTime] Optional.
-  /// [recurringPaymentAmount] The recurring payment amount.
-  /// [region] The AWS Region.
-  /// [returnableUntil] Optional.
-  /// [savingsPlanArn] The ARN of the Savings Plan.
-  /// [savingsPlanId] Optional.
-  /// [savingsPlanOfferingId] Optional.
-  /// [savingsPlanType] The type of Savings Plan.
-  /// [start] The start time of the Savings Plan.
-  /// [state] The current state of the Savings Plan.
-  /// [tags] A map of tags assigned to the resource.
-  /// [termDurationInSeconds] The duration of the term, in seconds.
-  /// [upfrontPaymentAmount] The up-front payment amount.
-  const GetSavingsPlanResult({
-    this.commitment,
-    this.currency,
-    this.description,
-    this.ec2InstanceFamily,
-    this.end,
-    this.offeringId,
-    this.paymentOption,
-    this.productTypes,
-    this.purchaseTime,
-    this.recurringPaymentAmount,
-    this.region,
-    this.returnableUntil,
-    this.savingsPlanArn,
-    this.savingsPlanId,
-    this.savingsPlanOfferingId,
-    this.savingsPlanType,
-    this.start,
-    this.state,
-    this.tags,
-    this.termDurationInSeconds,
-    this.upfrontPaymentAmount,
-  });
-
+  final String? upfrontPaymentAmount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitment': ?commitment,
@@ -112,29 +81,71 @@ class GetSavingsPlanResult {
     };
   }
 
-  factory GetSavingsPlanResult.fromMap(Map<String, dynamic> map) {
-    return GetSavingsPlanResult(
-      commitment: (() { final guardedValue = map['commitment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      currency: (() { final guardedValue = map['currency']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ec2InstanceFamily: (() { final guardedValue = map['ec2InstanceFamily']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      end: (() { final guardedValue = map['end']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offeringId: (() { final guardedValue = map['offeringId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      paymentOption: (() { final guardedValue = map['paymentOption']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      productTypes: (() { final guardedValue = map['productTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      purchaseTime: (() { final guardedValue = map['purchaseTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recurringPaymentAmount: (() { final guardedValue = map['recurringPaymentAmount']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      returnableUntil: (() { final guardedValue = map['returnableUntil']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      savingsPlanArn: (() { final guardedValue = map['savingsPlanArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      savingsPlanId: (() { final guardedValue = map['savingsPlanId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      savingsPlanOfferingId: (() { final guardedValue = map['savingsPlanOfferingId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      savingsPlanType: (() { final guardedValue = map['savingsPlanType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      termDurationInSeconds: (() { final guardedValue = map['termDurationInSeconds']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      upfrontPaymentAmount: (() { final guardedValue = map['upfrontPaymentAmount']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitment: pulumi.decodeOptional(map['commitment'], pulumi.decodeString),
+      currency: pulumi.decodeOptional(map['currency'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      ec2InstanceFamily: pulumi.decodeOptional(
+        map['ec2InstanceFamily'],
+        pulumi.decodeString,
+      ),
+      end: pulumi.decodeOptional(map['end'], pulumi.decodeString),
+      offeringId: pulumi.decodeOptional(map['offeringId'], pulumi.decodeString),
+      paymentOption: pulumi.decodeOptional(
+        map['paymentOption'],
+        pulumi.decodeString,
+      ),
+      productTypes: pulumi.decodeOptional(
+        map['productTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      purchaseTime: pulumi.decodeOptional(
+        map['purchaseTime'],
+        pulumi.decodeString,
+      ),
+      recurringPaymentAmount: pulumi.decodeOptional(
+        map['recurringPaymentAmount'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      returnableUntil: pulumi.decodeOptional(
+        map['returnableUntil'],
+        pulumi.decodeString,
+      ),
+      savingsPlanArn: pulumi.decodeOptional(
+        map['savingsPlanArn'],
+        pulumi.decodeString,
+      ),
+      savingsPlanId: pulumi.decodeOptional(
+        map['savingsPlanId'],
+        pulumi.decodeString,
+      ),
+      savingsPlanOfferingId: pulumi.decodeOptional(
+        map['savingsPlanOfferingId'],
+        pulumi.decodeString,
+      ),
+      savingsPlanType: pulumi.decodeOptional(
+        map['savingsPlanType'],
+        pulumi.decodeString,
+      ),
+      start: pulumi.decodeOptional(map['start'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      termDurationInSeconds: pulumi.decodeOptional(
+        map['termDurationInSeconds'],
+        pulumi.decodeInt,
+      ),
+      upfrontPaymentAmount: pulumi.decodeOptional(
+        map['upfrontPaymentAmount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

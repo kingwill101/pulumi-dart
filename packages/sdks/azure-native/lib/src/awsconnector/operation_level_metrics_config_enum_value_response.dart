@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of OperationLevelMetricsConfigEnumValue
-class OperationLevelMetricsConfigEnumValueResponse {
+class const OperationLevelMetricsConfigEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [OperationLevelMetricsConfigEnumValueResponse].
-  /// [value] Property value
-  const OperationLevelMetricsConfigEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory OperationLevelMetricsConfigEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return OperationLevelMetricsConfigEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

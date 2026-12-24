@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ZeroTrustAccessShortLivedCertificate resources.
-class ZeroTrustAccessShortLivedCertificateState {
+class const ZeroTrustAccessShortLivedCertificateState({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// UUID.
-  final pulumi.Input<String?>? appId;
+  final pulumi.Input<String?>? appId,
+
   /// The Application Audience (AUD) tag. Identifies the application associated with the CA.
-  final pulumi.Input<String?>? aud;
+  final pulumi.Input<String?>? aud,
+
   /// The public key to add to your SSH server configuration.
-  final pulumi.Input<String?>? publicKey;
+  final pulumi.Input<String?>? publicKey,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [ZeroTrustAccessShortLivedCertificateState].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [appId] UUID.
-  /// [aud] The Application Audience (AUD) tag. Identifies the application associated with the CA.
-  /// [publicKey] The public key to add to your SSH server configuration.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const ZeroTrustAccessShortLivedCertificateState({
-    this.accountId,
-    this.appId,
-    this.aud,
-    this.publicKey,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -39,13 +29,19 @@ class ZeroTrustAccessShortLivedCertificateState {
     };
   }
 
-  factory ZeroTrustAccessShortLivedCertificateState.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessShortLivedCertificateState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appId: (() { final guardedValue = map['appId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aud: (() { final guardedValue = map['aud']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      appId: pulumi.decodeOptionalInput(map['appId'], pulumi.decodeString),
+      aud: pulumi.decodeOptionalInput(map['aud'], pulumi.decodeString),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

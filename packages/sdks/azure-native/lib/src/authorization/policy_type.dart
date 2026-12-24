@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of policy definition. Possible values are NotSpecified, BuiltIn, Custom, and Static.
-enum PolicyType implements pulumi.PulumiEnum<String> {
+enum PolicyType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueBuiltIn("BuiltIn"),
   valueCustom("Custom"),
   valueStatic("Static");
 
-  const PolicyType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PolicyType fromValue(String value) {
-    for (final item in PolicyType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PolicyType value: $value');
-  }
+  static PolicyType fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "BuiltIn" => .valueBuiltIn,
+    "Custom" => .valueCustom,
+    "Static" => .valueStatic,
+    _ => throw ArgumentError('Unknown PolicyType value: $value'),
+  };
 }

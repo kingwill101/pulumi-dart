@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional delivery info.
-class JobDeliveryInfo {
+class const JobDeliveryInfo({
   /// Scheduled date time.
-  final pulumi.Input<String?>? scheduledDateTime;
-
-  /// Creates a new [JobDeliveryInfo].
-  /// [scheduledDateTime] Scheduled date time.
-  const JobDeliveryInfo({
-    this.scheduledDateTime,
-  });
-
+  final pulumi.Input<String?>? scheduledDateTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scheduledDateTime': ?scheduledDateTime,
-    };
+    return <String, dynamic>{'scheduledDateTime': ?scheduledDateTime};
   }
 
-  factory JobDeliveryInfo.fromMap(Map<String, dynamic> map) {
-    return JobDeliveryInfo(
-      scheduledDateTime: (() { final guardedValue = map['scheduledDateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scheduledDateTime: pulumi.decodeOptionalInput(
+        map['scheduledDateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

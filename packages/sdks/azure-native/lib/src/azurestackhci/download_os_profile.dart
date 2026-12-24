@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Operating system profile.
-class DownloadOsProfile {
+class const DownloadOsProfile({
   /// GPG Public Key used for package verification
-  final pulumi.Input<String?>? gpgPubKey;
+  final pulumi.Input<String?>? gpgPubKey,
+
   /// Hash of the OS package downloaded
-  final pulumi.Input<String?>? imageHash;
+  final pulumi.Input<String?>? imageHash,
+
   /// Location of the operating system image.
-  final pulumi.Input<String?>? osImageLocation;
+  final pulumi.Input<String?>? osImageLocation,
+
   /// Name of the operating system.
-  final pulumi.Input<String?>? osName;
+  final pulumi.Input<String?>? osName,
+
   /// Type of the operating system.
-  final pulumi.Input<String?>? osType;
+  final pulumi.Input<String?>? osType,
+
   /// Version of the operating system.
-  final pulumi.Input<String?>? osVersion;
+  final pulumi.Input<String?>? osVersion,
+
   /// Validated Solution Recipe version to be used for the job
-  final pulumi.Input<String?>? vsrVersion;
-
-  /// Creates a new [DownloadOsProfile].
-  /// [gpgPubKey] GPG Public Key used for package verification
-  /// [imageHash] Hash of the OS package downloaded
-  /// [osImageLocation] Location of the operating system image.
-  /// [osName] Name of the operating system.
-  /// [osType] Type of the operating system.
-  /// [osVersion] Version of the operating system.
-  /// [vsrVersion] Validated Solution Recipe version to be used for the job
-  const DownloadOsProfile({
-    this.gpgPubKey,
-    this.imageHash,
-    this.osImageLocation,
-    this.osName,
-    this.osType,
-    this.osVersion,
-    this.vsrVersion,
-  });
-
+  final pulumi.Input<String?>? vsrVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gpgPubKey': ?gpgPubKey,
@@ -49,15 +37,30 @@ class DownloadOsProfile {
     };
   }
 
-  factory DownloadOsProfile.fromMap(Map<String, dynamic> map) {
-    return DownloadOsProfile(
-      gpgPubKey: (() { final guardedValue = map['gpgPubKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageHash: (() { final guardedValue = map['imageHash']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osImageLocation: (() { final guardedValue = map['osImageLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osName: (() { final guardedValue = map['osName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osVersion: (() { final guardedValue = map['osVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vsrVersion: (() { final guardedValue = map['vsrVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gpgPubKey: pulumi.decodeOptionalInput(
+        map['gpgPubKey'],
+        pulumi.decodeString,
+      ),
+      imageHash: pulumi.decodeOptionalInput(
+        map['imageHash'],
+        pulumi.decodeString,
+      ),
+      osImageLocation: pulumi.decodeOptionalInput(
+        map['osImageLocation'],
+        pulumi.decodeString,
+      ),
+      osName: pulumi.decodeOptionalInput(map['osName'], pulumi.decodeString),
+      osType: pulumi.decodeOptionalInput(map['osType'], pulumi.decodeString),
+      osVersion: pulumi.decodeOptionalInput(
+        map['osVersion'],
+        pulumi.decodeString,
+      ),
+      vsrVersion: pulumi.decodeOptionalInput(
+        map['vsrVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

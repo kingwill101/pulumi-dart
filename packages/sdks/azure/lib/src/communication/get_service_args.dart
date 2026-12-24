@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_communication_get_service_get_service_args_doc}
-class GetServiceArgs {
+class const GetServiceArgs({
   /// The name of this Communication Service.
   /// *
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Communication Service exists.
   /// *
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetServiceArgs].
-  /// [name] The name of this Communication Service.
-  /// [resourceGroupName] The name of the Resource Group where the Communication Service exists.
-  const GetServiceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,10 +22,13 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterStateInfoUpdateInfo {
+class const GetClusterStateInfoUpdateInfo({
   /// Target number of replica nodes per shard.
-  final pulumi.Input<int> targetReplicaCount;
+  required final pulumi.Input<int> targetReplicaCount,
+
   /// Target number of shards for redis cluster.
-  final pulumi.Input<int> targetShardCount;
-
-  /// Creates a new [GetClusterStateInfoUpdateInfo].
-  /// [targetReplicaCount] Target number of replica nodes per shard.
-  /// [targetShardCount] Target number of shards for redis cluster.
-  const GetClusterStateInfoUpdateInfo({
-    required this.targetReplicaCount,
-    required this.targetShardCount,
-  });
-
+  required final pulumi.Input<int> targetShardCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetReplicaCount': targetReplicaCount,
@@ -23,10 +16,16 @@ class GetClusterStateInfoUpdateInfo {
     };
   }
 
-  factory GetClusterStateInfoUpdateInfo.fromMap(Map<String, dynamic> map) {
-    return GetClusterStateInfoUpdateInfo(
-      targetReplicaCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetReplicaCount'])),
-      targetShardCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetShardCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetReplicaCount: pulumi.decodeInput(
+        map['targetReplicaCount'],
+        pulumi.decodeInt,
+      ),
+      targetShardCount: pulumi.decodeInput(
+        map['targetShardCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

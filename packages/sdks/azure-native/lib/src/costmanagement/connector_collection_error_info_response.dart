@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of any error encountered on last collection attempt
-class ConnectorCollectionErrorInfoResponse {
+class const ConnectorCollectionErrorInfoResponse({
   /// Short error code
-  final pulumi.Input<String> errorCode;
+  required final pulumi.Input<String> errorCode,
+
   /// External Provider error message
-  final pulumi.Input<String> errorInnerMessage;
+  required final pulumi.Input<String> errorInnerMessage,
+
   /// Detailed error message
-  final pulumi.Input<String> errorMessage;
+  required final pulumi.Input<String> errorMessage,
+
   /// Time the error started occurring (Last time error occurred in lastChecked)
-  final pulumi.Input<String> errorStartTime;
-
-  /// Creates a new [ConnectorCollectionErrorInfoResponse].
-  /// [errorCode] Short error code
-  /// [errorInnerMessage] External Provider error message
-  /// [errorMessage] Detailed error message
-  /// [errorStartTime] Time the error started occurring (Last time error occurred in lastChecked)
-  const ConnectorCollectionErrorInfoResponse({
-    required this.errorCode,
-    required this.errorInnerMessage,
-    required this.errorMessage,
-    required this.errorStartTime,
-  });
-
+  required final pulumi.Input<String> errorStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': errorCode,
@@ -34,12 +25,21 @@ class ConnectorCollectionErrorInfoResponse {
     };
   }
 
-  factory ConnectorCollectionErrorInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectorCollectionErrorInfoResponse(
-      errorCode: pulumi.Input.fromValue(map['errorCode'] as String),
-      errorInnerMessage: pulumi.Input.fromValue(map['errorInnerMessage'] as String),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      errorStartTime: pulumi.Input.fromValue(map['errorStartTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeInput(map['errorCode'], pulumi.decodeString),
+      errorInnerMessage: pulumi.decodeInput(
+        map['errorInnerMessage'],
+        pulumi.decodeString,
+      ),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      errorStartTime: pulumi.decodeInput(
+        map['errorStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

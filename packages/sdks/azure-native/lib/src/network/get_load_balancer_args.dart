@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLoadBalancer.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_load_balancer_args_doc}
-class GetLoadBalancerArgs {
+class const GetLoadBalancerArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the load balancer.
-  final pulumi.Input<String> loadBalancerName;
+  required final pulumi.Input<String> loadBalancerName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLoadBalancerArgs].
-  /// [expand] Expands referenced resources.
-  /// [loadBalancerName] The name of the load balancer.
-  /// [resourceGroupName] The name of the resource group.
-  const GetLoadBalancerArgs({
-    this.expand,
-    required this.loadBalancerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetLoadBalancerArgs {
     };
   }
 
-  factory GetLoadBalancerArgs.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancerName: pulumi.Input.fromValue(map['loadBalancerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      loadBalancerName: pulumi.decodeInput(
+        map['loadBalancerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

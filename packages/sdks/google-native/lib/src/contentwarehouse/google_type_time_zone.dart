@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones).
-class GoogleTypeTimeZone {
+class const GoogleTypeTimeZone({
   /// IANA Time Zone Database time zone, e.g. "America/New_York".
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Optional. IANA Time Zone Database version number, e.g. "2019a".
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GoogleTypeTimeZone].
-  /// [id] IANA Time Zone Database time zone, e.g. "America/New_York".
-  /// [version] Optional. IANA Time Zone Database version number, e.g. "2019a".
-  const GoogleTypeTimeZone({
-    this.id,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'version': ?version,
-    };
+    return <String, dynamic>{'id': ?id, 'version': ?version};
   }
 
-  factory GoogleTypeTimeZone.fromMap(Map<String, dynamic> map) {
-    return GoogleTypeTimeZone(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketHierarchicalNamespace {
+class const BucketHierarchicalNamespace({
   /// Enables hierarchical namespace for the bucket.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [BucketHierarchicalNamespace].
-  /// [enabled] Enables hierarchical namespace for the bucket.
-  const BucketHierarchicalNamespace({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory BucketHierarchicalNamespace.fromMap(Map<String, dynamic> map) {
-    return BucketHierarchicalNamespace(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

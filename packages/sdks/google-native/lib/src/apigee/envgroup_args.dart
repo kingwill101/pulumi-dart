@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Envgroup.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_envgroup_args_doc}
-class EnvgroupArgs {
+class const EnvgroupArgs({
   /// Host names for this environment group.
-  final pulumi.Input<List<String>> hostnames;
+  required final pulumi.Input<List<String>> hostnames,
+
   /// ID of the environment group.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [EnvgroupArgs].
-  /// [hostnames] Host names for this environment group.
-  /// [name] ID of the environment group.
-  /// [organizationId] Required.
-  const EnvgroupArgs({
-    required this.hostnames,
-    this.name,
-    required this.organizationId,
-  });
-
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostnames': hostnames,
@@ -31,11 +22,17 @@ class EnvgroupArgs {
     };
   }
 
-  factory EnvgroupArgs.fromMap(Map<String, dynamic> map) {
-    return EnvgroupArgs(
-      hostnames: pulumi.Input.fromValue((map['hostnames'] as List).cast<String>()),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostnames: pulumi.decodeInput(
+        map['hostnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

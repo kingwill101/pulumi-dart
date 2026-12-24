@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Restricted export config, used to configure restricted export on linked dataset.
-class RestrictedExportConfigAnalyticshubV1beta1 {
+class const RestrictedExportConfigAnalyticshubV1beta1({
   /// Optional. If true, enable restricted export.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Optional. If true, restrict export of query result derived from restricted linked dataset table.
-  final pulumi.Input<bool?>? restrictQueryResult;
-
-  /// Creates a new [RestrictedExportConfigAnalyticshubV1beta1].
-  /// [enabled] Optional. If true, enable restricted export.
-  /// [restrictQueryResult] Optional. If true, restrict export of query result derived from restricted linked dataset table.
-  const RestrictedExportConfigAnalyticshubV1beta1({
-    this.enabled,
-    this.restrictQueryResult,
-  });
-
+  final pulumi.Input<bool?>? restrictQueryResult,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -24,10 +17,13 @@ class RestrictedExportConfigAnalyticshubV1beta1 {
     };
   }
 
-  factory RestrictedExportConfigAnalyticshubV1beta1.fromMap(Map<String, dynamic> map) {
-    return RestrictedExportConfigAnalyticshubV1beta1(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      restrictQueryResult: (() { final guardedValue = map['restrictQueryResult']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      restrictQueryResult: pulumi.decodeOptionalInput(
+        map['restrictQueryResult'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

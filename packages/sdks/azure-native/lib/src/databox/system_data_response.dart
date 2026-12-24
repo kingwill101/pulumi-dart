@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provides details about resource creation and update time
-class SystemDataResponse {
+class const SystemDataResponse({
   /// The timestamp of resource creation (UTC)
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// A string identifier for the identity that created the resource
-  final pulumi.Input<String> createdBy;
+  required final pulumi.Input<String> createdBy,
+
   /// The type of identity that created the resource: user, application, managedIdentity
-  final pulumi.Input<String> createdByType;
+  required final pulumi.Input<String> createdByType,
+
   /// The timestamp of resource last modification (UTC)
-  final pulumi.Input<String> lastModifiedAt;
+  required final pulumi.Input<String> lastModifiedAt,
+
   /// A string identifier for the identity that last modified the resource
-  final pulumi.Input<String> lastModifiedBy;
+  required final pulumi.Input<String> lastModifiedBy,
+
   /// The type of identity that last modified the resource: user, application, managedIdentity
-  final pulumi.Input<String> lastModifiedByType;
-
-  /// Creates a new [SystemDataResponse].
-  /// [createdAt] The timestamp of resource creation (UTC)
-  /// [createdBy] A string identifier for the identity that created the resource
-  /// [createdByType] The type of identity that created the resource: user, application, managedIdentity
-  /// [lastModifiedAt] The timestamp of resource last modification (UTC)
-  /// [lastModifiedBy] A string identifier for the identity that last modified the resource
-  /// [lastModifiedByType] The type of identity that last modified the resource: user, application, managedIdentity
-  const SystemDataResponse({
-    required this.createdAt,
-    required this.createdBy,
-    required this.createdByType,
-    required this.lastModifiedAt,
-    required this.lastModifiedBy,
-    required this.lastModifiedByType,
-  });
-
+  required final pulumi.Input<String> lastModifiedByType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -44,14 +33,26 @@ class SystemDataResponse {
     };
   }
 
-  factory SystemDataResponse.fromMap(Map<String, dynamic> map) {
-    return SystemDataResponse(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      createdBy: pulumi.Input.fromValue(map['createdBy'] as String),
-      createdByType: pulumi.Input.fromValue(map['createdByType'] as String),
-      lastModifiedAt: pulumi.Input.fromValue(map['lastModifiedAt'] as String),
-      lastModifiedBy: pulumi.Input.fromValue(map['lastModifiedBy'] as String),
-      lastModifiedByType: pulumi.Input.fromValue(map['lastModifiedByType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      createdBy: pulumi.decodeInput(map['createdBy'], pulumi.decodeString),
+      createdByType: pulumi.decodeInput(
+        map['createdByType'],
+        pulumi.decodeString,
+      ),
+      lastModifiedAt: pulumi.decodeInput(
+        map['lastModifiedAt'],
+        pulumi.decodeString,
+      ),
+      lastModifiedBy: pulumi.decodeInput(
+        map['lastModifiedBy'],
+        pulumi.decodeString,
+      ),
+      lastModifiedByType: pulumi.decodeInput(
+        map['lastModifiedByType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStandardAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_standard_assignment_args_doc}
-class GetStandardAssignmentArgs {
+class const GetStandardAssignmentArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// The standard assignments assignment key - unique key for the standard assignment
-  final pulumi.Input<String> standardAssignmentName;
-
-  /// Creates a new [GetStandardAssignmentArgs].
-  /// [resourceId] The fully qualified Azure Resource manager identifier of the resource.
-  /// [standardAssignmentName] The standard assignments assignment key - unique key for the standard assignment
-  const GetStandardAssignmentArgs({
-    required this.resourceId,
-    required this.standardAssignmentName,
-  });
-
+  required final pulumi.Input<String> standardAssignmentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceId': resourceId,
@@ -27,10 +20,13 @@ class GetStandardAssignmentArgs {
     };
   }
 
-  factory GetStandardAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetStandardAssignmentArgs(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      standardAssignmentName: pulumi.Input.fromValue(map['standardAssignmentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      standardAssignmentName: pulumi.decodeInput(
+        map['standardAssignmentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

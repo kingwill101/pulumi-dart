@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCertificatePackValidationError {
+class const GetCertificatePackValidationError({
   /// A domain validation error.
-  final pulumi.Input<String> message;
-
-  /// Creates a new [GetCertificatePackValidationError].
-  /// [message] A domain validation error.
-  const GetCertificatePackValidationError({
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': message,
-    };
+    return <String, dynamic>{'message': message};
   }
 
-  factory GetCertificatePackValidationError.fromMap(Map<String, dynamic> map) {
-    return GetCertificatePackValidationError(
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

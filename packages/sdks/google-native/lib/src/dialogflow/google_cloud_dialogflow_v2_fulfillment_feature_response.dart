@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether fulfillment is enabled for the specific feature.
-class GoogleCloudDialogflowV2FulfillmentFeatureResponse {
+class const GoogleCloudDialogflowV2FulfillmentFeatureResponse({
   /// The type of the feature that enabled for fulfillment.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GoogleCloudDialogflowV2FulfillmentFeatureResponse].
-  /// [type] The type of the feature that enabled for fulfillment.
-  const GoogleCloudDialogflowV2FulfillmentFeatureResponse({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GoogleCloudDialogflowV2FulfillmentFeatureResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2FulfillmentFeatureResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

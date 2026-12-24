@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'library_args.dart';
 import 'library_encryption_configuration.dart';
 import 'library_entity_type.dart';
@@ -312,24 +313,34 @@ import 'library_timeouts.dart';
 class Library extends pulumi.CustomResource {
   /// ARN of the library.
   late final pulumi.Output<String> arn;
+
   /// Time the library was created, in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// Description of the library. Removing the description forces a new resource, because the service can't remove a description from an existing library.
   late final pulumi.Output<String?> description;
+
   /// Encryption settings for the library. Changing this block forces a new resource. See `encryptionConfiguration` Block below.
-  late final pulumi.Output<LibraryEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<LibraryEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Entity types in the library. See `entityTypes` Block below.
   late final pulumi.Output<List<LibraryEntityType>> entityTypes;
+
   /// Name of the library. Changing this value forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the library.
   late final pulumi.Output<String> status;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<LibraryTimeouts?> timeouts;
@@ -343,22 +354,50 @@ class Library extends pulumi.CustomResource {
     LibraryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockdataautomation/library:Library',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrockdataautomation/library:Library',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<LibraryEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LibraryEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    entityTypes = registerOutput<List<LibraryEntityType>>('entityTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LibraryEntityType>(guardedValue, (value) => LibraryEntityType.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfiguration = registerOutput<LibraryEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LibraryEncryptionConfiguration.fromMap,
+      ),
+    );
+    entityTypes = registerOutput<List<LibraryEntityType>>(
+      'entityTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LibraryEntityType.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<LibraryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LibraryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<LibraryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LibraryTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Library] resource's state with the given [name] and [id].
@@ -380,22 +419,50 @@ class Library extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockdataautomation/library:Library',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrockdataautomation/library:Library',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<LibraryEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LibraryEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    entityTypes = registerOutput<List<LibraryEntityType>>('entityTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LibraryEntityType>(guardedValue, (value) => LibraryEntityType.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfiguration = registerOutput<LibraryEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LibraryEncryptionConfiguration.fromMap,
+      ),
+    );
+    entityTypes = registerOutput<List<LibraryEntityType>>(
+      'entityTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LibraryEntityType.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<LibraryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LibraryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<LibraryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LibraryTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Library] resource.
@@ -410,13 +477,41 @@ class Library extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<LibraryEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LibraryEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    entityTypes = registerOutput<List<LibraryEntityType>>('entityTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LibraryEntityType>(guardedValue, (value) => LibraryEntityType.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    encryptionConfiguration = registerOutput<LibraryEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LibraryEncryptionConfiguration.fromMap,
+      ),
+    );
+    entityTypes = registerOutput<List<LibraryEntityType>>(
+      'entityTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LibraryEntityType.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<LibraryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LibraryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<LibraryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LibraryTimeouts.fromMap),
+    );
   }
 }

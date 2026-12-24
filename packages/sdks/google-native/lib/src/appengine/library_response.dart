@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Third-party Python runtime library that is required by the application.
-class LibraryResponse {
+class const LibraryResponse({
   /// Name of the library. Example: "django".
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Version of the library to select, or "latest".
-  final pulumi.Input<String> version;
-
-  /// Creates a new [LibraryResponse].
-  /// [name] Name of the library. Example: "django".
-  /// [version] Version of the library to select, or "latest".
-  const LibraryResponse({
-    required this.name,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'version': version,
-    };
+    return <String, dynamic>{'name': name, 'version': version};
   }
 
-  factory LibraryResponse.fromMap(Map<String, dynamic> map) {
-    return LibraryResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

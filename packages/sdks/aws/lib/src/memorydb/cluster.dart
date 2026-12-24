@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_cluster_endpoint.dart';
 import 'cluster_shard.dart';
@@ -186,71 +187,103 @@ import 'cluster_state.dart';
 class Cluster extends pulumi.CustomResource {
   /// Name of the Access Control List to associate with the cluster.
   late final pulumi.Output<String> aclName;
+
   /// ARN of the cluster.
   late final pulumi.Output<String> arn;
+
   /// When set to `true`, the cluster will automatically receive minor engine version upgrades after launch. Defaults to `true`.
   late final pulumi.Output<bool?> autoMinorVersionUpgrade;
   late final pulumi.Output<List<ClusterClusterEndpoint>> clusterEndpoints;
+
   /// Enables data tiering. This option is not supported by all instance types. For more information, see [Data tiering](https://docs.aws.amazon.com/memorydb/latest/devguide/data-tiering.html).
   late final pulumi.Output<bool?> dataTiering;
+
   /// Description for the cluster. Defaults to `"Managed by Pulumi"`.
   late final pulumi.Output<String?> description;
+
   /// Engine that will run on your nodes. Supported values are `redis` and `valkey`.
   late final pulumi.Output<String> engine;
+
   /// Patch version number of the engine used by the cluster.
   late final pulumi.Output<String> enginePatchVersion;
+
   /// Version number of the engine to be used for the cluster. Downgrades are not supported.
   late final pulumi.Output<String> engineVersion;
+
   /// Name of the final cluster snapshot to be created when this resource is deleted. If omitted, no final snapshot will be made.
   late final pulumi.Output<String?> finalSnapshotName;
+
   /// Mechanism that the cluster uses to discover IP addresses. Valid values are `ipv4` and `ipv6`. Defaults to `ipv4`. To specify `ipv6`, `networkType` must be `ipv6` or `dualStack`.
   late final pulumi.Output<String> ipDiscovery;
+
   /// ARN of the KMS key used to encrypt the cluster at rest.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Weekly time range during which maintenance on the cluster is performed. Specify as a range in the format `ddd:hh24:mi-ddd:hh24:mi` (24H Clock UTC). The minimum maintenance window is a 60 minute period. Example: `sun:23:00-mon:01:30`.
   late final pulumi.Output<String> maintenanceWindow;
+
   /// Multi region cluster identifier specified on `aws.memorydb.MultiRegionCluster`.
   late final pulumi.Output<String?> multiRegionClusterName;
+
   /// Name of the cluster. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// IP address type for the cluster. Valid values are `ipv4`, `ipv6` and `dualStack`. Defaults to `ipv4`.
   late final pulumi.Output<String> networkType;
+
   /// Compute and memory capacity of the nodes in the cluster. See AWS documentation on [supported node types](https://docs.aws.amazon.com/memorydb/latest/devguide/nodes.supportedtypes.html) as well as [vertical scaling](https://docs.aws.amazon.com/memorydb/latest/devguide/cluster-vertical-scaling.html).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> nodeType;
+
   /// Number of replicas to apply to each shard, up to a maximum of 5. Defaults to `1` (i.e. 2 nodes per shard).
   late final pulumi.Output<int?> numReplicasPerShard;
+
   /// Number of shards in the cluster. Defaults to `1`.
   late final pulumi.Output<int?> numShards;
+
   /// Name of the parameter group associated with the cluster.
   late final pulumi.Output<String> parameterGroupName;
+
   /// Port number on which each of the nodes accepts connections. Defaults to `6379`.
   late final pulumi.Output<int> port;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Set of VPC Security Group ID-s to associate with this cluster.
   late final pulumi.Output<List<String>?> securityGroupIds;
+
   /// Set of shards in this cluster.
   late final pulumi.Output<List<ClusterShard>> shards;
+
   /// List of ARN-s that uniquely identify RDB snapshot files stored in S3. The snapshot files will be used to populate the new cluster. Object names in the ARN-s cannot contain any commas.
   late final pulumi.Output<List<String>?> snapshotArns;
+
   /// Name of a snapshot from which to restore data into the new cluster.
   late final pulumi.Output<String?> snapshotName;
+
   /// Number of days for which MemoryDB retains automatic snapshots before deleting them. When set to `0`, automatic backups are disabled. Defaults to `0`.
   late final pulumi.Output<int> snapshotRetentionLimit;
+
   /// Daily time range (in UTC) during which MemoryDB begins taking a daily snapshot of your shard. Example: `05:00-09:00`.
   late final pulumi.Output<String> snapshotWindow;
+
   /// ARN of the SNS topic to which cluster notifications are sent.
   late final pulumi.Output<String?> snsTopicArn;
+
   /// Name of the subnet group to be used for the cluster. Defaults to a subnet group consisting of default VPC subnets.
   late final pulumi.Output<String> subnetGroupName;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether to enable in-transit encryption on the cluster. When set to `false`, the `aclName` must be `open-access`. Defaults to `true`.
   late final pulumi.Output<bool?> tlsEnabled;
 
@@ -263,15 +296,22 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:memorydb/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:memorydb/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     aclName = registerOutput<String>('aclName');
     arn = registerOutput<String>('arn');
     autoMinorVersionUpgrade = registerOutput<bool?>('autoMinorVersionUpgrade');
-    clusterEndpoints = registerOutput<List<ClusterClusterEndpoint>>('clusterEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClusterEndpoint>(guardedValue, (value) => ClusterClusterEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterEndpoints = registerOutput<List<ClusterClusterEndpoint>>(
+      'clusterEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterClusterEndpoint.fromMap),
+      ),
+    );
     dataTiering = registerOutput<bool?>('dataTiering');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
@@ -291,16 +331,46 @@ class Cluster extends pulumi.CustomResource {
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    shards = registerOutput<List<ClusterShard>>('shards', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterShard>(guardedValue, (value) => ClusterShard.fromMap((value as Map).cast<String, dynamic>())); });
-    snapshotArns = registerOutput<List<String>?>('snapshotArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    shards = registerOutput<List<ClusterShard>>(
+      'shards',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterShard.fromMap),
+      ),
+    );
+    snapshotArns = registerOutput<List<String>?>(
+      'snapshotArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotName = registerOutput<String?>('snapshotName');
     snapshotRetentionLimit = registerOutput<int>('snapshotRetentionLimit');
     snapshotWindow = registerOutput<String>('snapshotWindow');
     snsTopicArn = registerOutput<String?>('snsTopicArn');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tlsEnabled = registerOutput<bool?>('tlsEnabled');
   }
 
@@ -323,15 +393,22 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:memorydb/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:memorydb/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclName = registerOutput<String>('aclName');
     arn = registerOutput<String>('arn');
     autoMinorVersionUpgrade = registerOutput<bool?>('autoMinorVersionUpgrade');
-    clusterEndpoints = registerOutput<List<ClusterClusterEndpoint>>('clusterEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClusterEndpoint>(guardedValue, (value) => ClusterClusterEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterEndpoints = registerOutput<List<ClusterClusterEndpoint>>(
+      'clusterEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterClusterEndpoint.fromMap),
+      ),
+    );
     dataTiering = registerOutput<bool?>('dataTiering');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
@@ -351,16 +428,46 @@ class Cluster extends pulumi.CustomResource {
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    shards = registerOutput<List<ClusterShard>>('shards', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterShard>(guardedValue, (value) => ClusterShard.fromMap((value as Map).cast<String, dynamic>())); });
-    snapshotArns = registerOutput<List<String>?>('snapshotArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    shards = registerOutput<List<ClusterShard>>(
+      'shards',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterShard.fromMap),
+      ),
+    );
+    snapshotArns = registerOutput<List<String>?>(
+      'snapshotArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotName = registerOutput<String?>('snapshotName');
     snapshotRetentionLimit = registerOutput<int>('snapshotRetentionLimit');
     snapshotWindow = registerOutput<String>('snapshotWindow');
     snsTopicArn = registerOutput<String?>('snsTopicArn');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tlsEnabled = registerOutput<bool?>('tlsEnabled');
   }
 
@@ -376,7 +483,14 @@ class Cluster extends pulumi.CustomResource {
     aclName = registerOutput<String>('aclName');
     arn = registerOutput<String>('arn');
     autoMinorVersionUpgrade = registerOutput<bool?>('autoMinorVersionUpgrade');
-    clusterEndpoints = registerOutput<List<ClusterClusterEndpoint>>('clusterEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClusterEndpoint>(guardedValue, (value) => ClusterClusterEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterEndpoints = registerOutput<List<ClusterClusterEndpoint>>(
+      'clusterEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterClusterEndpoint.fromMap),
+      ),
+    );
     dataTiering = registerOutput<bool?>('dataTiering');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
@@ -387,7 +501,7 @@ class Cluster extends pulumi.CustomResource {
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
     multiRegionClusterName = registerOutput<String?>('multiRegionClusterName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     networkType = registerOutput<String>('networkType');
     nodeType = registerOutput<String>('nodeType');
@@ -396,16 +510,46 @@ class Cluster extends pulumi.CustomResource {
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    shards = registerOutput<List<ClusterShard>>('shards', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterShard>(guardedValue, (value) => ClusterShard.fromMap((value as Map).cast<String, dynamic>())); });
-    snapshotArns = registerOutput<List<String>?>('snapshotArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    shards = registerOutput<List<ClusterShard>>(
+      'shards',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterShard.fromMap),
+      ),
+    );
+    snapshotArns = registerOutput<List<String>?>(
+      'snapshotArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotName = registerOutput<String?>('snapshotName');
     snapshotRetentionLimit = registerOutput<int>('snapshotRetentionLimit');
     snapshotWindow = registerOutput<String>('snapshotWindow');
     snsTopicArn = registerOutput<String?>('snsTopicArn');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tlsEnabled = registerOutput<bool?>('tlsEnabled');
   }
 }

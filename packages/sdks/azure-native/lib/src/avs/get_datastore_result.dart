@@ -1,57 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'disk_pool_volume_response.dart';
 import 'elastic_san_volume_response.dart';
 import 'net_app_volume_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getDatastore.
-class GetDatastoreResult {
+class const GetDatastoreResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// An iSCSI volume
-  final DiskPoolVolumeResponse? diskPoolVolume;
+  final DiskPoolVolumeResponse? diskPoolVolume,
+
   /// An Elastic SAN volume
-  final ElasticSanVolumeResponse? elasticSanVolume;
+  final ElasticSanVolumeResponse? elasticSanVolume,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// An Azure NetApp Files volume
-  final NetAppVolumeResponse? netAppVolume;
+  final NetAppVolumeResponse? netAppVolume,
+
   /// The state of the datastore provisioning
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The operational status of the datastore
-  final String? status;
+  final String? status,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetDatastoreResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [diskPoolVolume] An iSCSI volume
-  /// [elasticSanVolume] An Elastic SAN volume
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [name] The name of the resource
-  /// [netAppVolume] An Azure NetApp Files volume
-  /// [provisioningState] The state of the datastore provisioning
-  /// [status] The operational status of the datastore
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetDatastoreResult({
-    this.azureApiVersion,
-    this.diskPoolVolume,
-    this.elasticSanVolume,
-    this.id,
-    this.name,
-    this.netAppVolume,
-    this.provisioningState,
-    this.status,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -67,18 +54,36 @@ class GetDatastoreResult {
     };
   }
 
-  factory GetDatastoreResult.fromMap(Map<String, dynamic> map) {
-    return GetDatastoreResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      diskPoolVolume: (() { final guardedValue = map['diskPoolVolume']; if (guardedValue == null) return null; return DiskPoolVolumeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      elasticSanVolume: (() { final guardedValue = map['elasticSanVolume']; if (guardedValue == null) return null; return ElasticSanVolumeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      netAppVolume: (() { final guardedValue = map['netAppVolume']; if (guardedValue == null) return null; return NetAppVolumeResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      diskPoolVolume: pulumi.decodeNullableObject(
+        map['diskPoolVolume'],
+        DiskPoolVolumeResponse.fromMap,
+      ),
+      elasticSanVolume: pulumi.decodeNullableObject(
+        map['elasticSanVolume'],
+        ElasticSanVolumeResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      netAppVolume: pulumi.decodeNullableObject(
+        map['netAppVolume'],
+        NetAppVolumeResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

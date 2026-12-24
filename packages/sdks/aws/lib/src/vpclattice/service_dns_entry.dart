@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceDnsEntry {
+class const ServiceDnsEntry({
   /// Domain name of the service.
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// ID of the hosted zone.
-  final pulumi.Input<String?>? hostedZoneId;
-
-  /// Creates a new [ServiceDnsEntry].
-  /// [domainName] Domain name of the service.
-  /// [hostedZoneId] ID of the hosted zone.
-  const ServiceDnsEntry({
-    this.domainName,
-    this.hostedZoneId,
-  });
-
+  final pulumi.Input<String?>? hostedZoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': ?domainName,
@@ -23,10 +16,16 @@ class ServiceDnsEntry {
     };
   }
 
-  factory ServiceDnsEntry.fromMap(Map<String, dynamic> map) {
-    return ServiceDnsEntry(
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostedZoneId: (() { final guardedValue = map['hostedZoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      hostedZoneId: pulumi.decodeOptionalInput(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

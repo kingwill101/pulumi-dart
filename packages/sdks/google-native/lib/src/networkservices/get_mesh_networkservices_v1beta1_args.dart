@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMesh.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1beta1_get_mesh_networkservices_v1beta1_args_doc}
-class GetMeshNetworkservicesV1beta1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> meshId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMeshNetworkservicesV1beta1Args].
-  /// [location] Required.
-  /// [meshId] Required.
-  /// [project] Optional.
-  const GetMeshNetworkservicesV1beta1Args({
-    required this.location,
-    required this.meshId,
-    this.project,
-  });
-
+class const GetMeshNetworkservicesV1beta1Args({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> meshId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetMeshNetworkservicesV1beta1Args {
     };
   }
 
-  factory GetMeshNetworkservicesV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetMeshNetworkservicesV1beta1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      meshId: pulumi.Input.fromValue(map['meshId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      meshId: pulumi.decodeInput(map['meshId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

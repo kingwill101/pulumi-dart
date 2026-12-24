@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of MonthlyTransfer
-class MonthlyTransferResponse {
+class const MonthlyTransferResponse({
   /// GbPerMonthAllocated of the Instance.
-  final pulumi.Input<String?>? gbPerMonthAllocated;
-
-  /// Creates a new [MonthlyTransferResponse].
-  /// [gbPerMonthAllocated] GbPerMonthAllocated of the Instance.
-  const MonthlyTransferResponse({
-    this.gbPerMonthAllocated,
-  });
-
+  final pulumi.Input<String?>? gbPerMonthAllocated,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gbPerMonthAllocated': ?gbPerMonthAllocated,
-    };
+    return <String, dynamic>{'gbPerMonthAllocated': ?gbPerMonthAllocated};
   }
 
-  factory MonthlyTransferResponse.fromMap(Map<String, dynamic> map) {
-    return MonthlyTransferResponse(
-      gbPerMonthAllocated: (() { final guardedValue = map['gbPerMonthAllocated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gbPerMonthAllocated: pulumi.decodeOptionalInput(
+        map['gbPerMonthAllocated'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

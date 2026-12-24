@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_args.dart';
 import 'capacity_sku.dart';
 import 'capacity_state.dart';
@@ -265,14 +266,19 @@ class Capacity extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** If the member is an Entra user, use user principal name (UPN) format. If the user is a service principal, use object ID.
   late final pulumi.Output<List<String>?> administrationMembers;
+
   /// The supported Azure location where the Fabric Capacity exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for the Fabric Capacity. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group in which to create the Fabric Capacity. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `sku` block as defined below.
   late final pulumi.Output<CapacitySku> sku;
+
   /// A mapping of tags to assign to the Fabric Capacity.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -285,17 +291,32 @@ class Capacity extends pulumi.CustomResource {
     CapacityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:fabric/capacity:Capacity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    administrationMembers = registerOutput<List<String>?>('administrationMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:fabric/capacity:Capacity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    administrationMembers = registerOutput<List<String>?>(
+      'administrationMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sku = registerOutput<CapacitySku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacitySku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<CapacitySku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, CapacitySku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Capacity] resource's state with the given [name] and [id].
@@ -317,17 +338,32 @@ class Capacity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:fabric/capacity:Capacity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    administrationMembers = registerOutput<List<String>?>('administrationMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:fabric/capacity:Capacity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    administrationMembers = registerOutput<List<String>?>(
+      'administrationMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sku = registerOutput<CapacitySku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacitySku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<CapacitySku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, CapacitySku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Capacity] resource.
@@ -339,11 +375,26 @@ class Capacity extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    administrationMembers = registerOutput<List<String>?>('administrationMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    administrationMembers = registerOutput<List<String>?>(
+      'administrationMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sku = registerOutput<CapacitySku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacitySku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<CapacitySku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, CapacitySku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

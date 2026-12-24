@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSlackWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_chatbot_get_slack_workspace_get_slack_workspace_args_doc}
-class GetSlackWorkspaceArgs {
+class const GetSlackWorkspaceArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Slack workspace name configured with AWS Chatbot.
-  final pulumi.Input<String> slackTeamName;
-
-  /// Creates a new [GetSlackWorkspaceArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [slackTeamName] Slack workspace name configured with AWS Chatbot.
-  const GetSlackWorkspaceArgs({
-    this.region,
-    required this.slackTeamName,
-  });
-
+  required final pulumi.Input<String> slackTeamName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-      'slackTeamName': slackTeamName,
-    };
+    return <String, dynamic>{'region': ?region, 'slackTeamName': slackTeamName};
   }
 
-  factory GetSlackWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSlackWorkspaceArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slackTeamName: pulumi.Input.fromValue(map['slackTeamName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      slackTeamName: pulumi.decodeInput(
+        map['slackTeamName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

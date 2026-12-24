@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings concerning lockbox.
-class PropertiesLockbox {
+class const PropertiesLockbox({
   /// lockbox configuration
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [PropertiesLockbox].
-  /// [state] lockbox configuration
-  const PropertiesLockbox({
-    this.state,
-  });
-
+  final pulumi.Input<dynamic>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory PropertiesLockbox.fromMap(Map<String, dynamic> map) {
-    return PropertiesLockbox(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

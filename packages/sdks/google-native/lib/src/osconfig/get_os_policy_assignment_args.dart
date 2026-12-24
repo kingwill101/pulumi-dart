@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOsPolicyAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_osconfig_v1_get_os_policy_assignment_args_doc}
-class GetOsPolicyAssignmentArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> osPolicyAssignmentId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetOsPolicyAssignmentArgs].
-  /// [location] Required.
-  /// [osPolicyAssignmentId] Required.
-  /// [project] Optional.
-  const GetOsPolicyAssignmentArgs({
-    required this.location,
-    required this.osPolicyAssignmentId,
-    this.project,
-  });
-
+class const GetOsPolicyAssignmentArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> osPolicyAssignmentId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetOsPolicyAssignmentArgs {
     };
   }
 
-  factory GetOsPolicyAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetOsPolicyAssignmentArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      osPolicyAssignmentId: pulumi.Input.fromValue(map['osPolicyAssignmentId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      osPolicyAssignmentId: pulumi.decodeInput(
+        map['osPolicyAssignmentId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

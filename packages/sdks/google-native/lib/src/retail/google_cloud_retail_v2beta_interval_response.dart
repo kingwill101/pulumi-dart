@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A floating point interval.
-class GoogleCloudRetailV2betaIntervalResponse {
+class const GoogleCloudRetailV2betaIntervalResponse({
   /// Exclusive upper bound.
-  final pulumi.Input<double> exclusiveMaximum;
+  required final pulumi.Input<double> exclusiveMaximum,
+
   /// Exclusive lower bound.
-  final pulumi.Input<double> exclusiveMinimum;
+  required final pulumi.Input<double> exclusiveMinimum,
+
   /// Inclusive upper bound.
-  final pulumi.Input<double> maximum;
+  required final pulumi.Input<double> maximum,
+
   /// Inclusive lower bound.
-  final pulumi.Input<double> minimum;
-
-  /// Creates a new [GoogleCloudRetailV2betaIntervalResponse].
-  /// [exclusiveMaximum] Exclusive upper bound.
-  /// [exclusiveMinimum] Exclusive lower bound.
-  /// [maximum] Inclusive upper bound.
-  /// [minimum] Inclusive lower bound.
-  const GoogleCloudRetailV2betaIntervalResponse({
-    required this.exclusiveMaximum,
-    required this.exclusiveMinimum,
-    required this.maximum,
-    required this.minimum,
-  });
-
+  required final pulumi.Input<double> minimum,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exclusiveMaximum': exclusiveMaximum,
@@ -34,12 +25,18 @@ class GoogleCloudRetailV2betaIntervalResponse {
     };
   }
 
-  factory GoogleCloudRetailV2betaIntervalResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRetailV2betaIntervalResponse(
-      exclusiveMaximum: pulumi.Input.fromValue((map['exclusiveMaximum'] as num).toDouble()),
-      exclusiveMinimum: pulumi.Input.fromValue((map['exclusiveMinimum'] as num).toDouble()),
-      maximum: pulumi.Input.fromValue((map['maximum'] as num).toDouble()),
-      minimum: pulumi.Input.fromValue((map['minimum'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exclusiveMaximum: pulumi.decodeInput(
+        map['exclusiveMaximum'],
+        pulumi.decodeNumber,
+      ),
+      exclusiveMinimum: pulumi.decodeInput(
+        map['exclusiveMinimum'],
+        pulumi.decodeNumber,
+      ),
+      maximum: pulumi.decodeInput(map['maximum'], pulumi.decodeNumber),
+      minimum: pulumi.decodeInput(map['minimum'], pulumi.decodeNumber),
     );
   }
 }

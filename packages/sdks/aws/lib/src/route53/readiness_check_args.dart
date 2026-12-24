@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ReadinessCheck.
 /// {@endtemplate}
 /// {@macro pulumi_route53_recovery_readiness_readiness_check_readiness_check_args_doc}
-class ReadinessCheckArgs {
+class const ReadinessCheckArgs({
   /// Unique name describing the readiness check.
-  final pulumi.Input<String> readinessCheckName;
+  required final pulumi.Input<String> readinessCheckName,
+
   /// Name describing the resource set that will be monitored for readiness.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> resourceSetName;
+  required final pulumi.Input<String> resourceSetName,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ReadinessCheckArgs].
-  /// [readinessCheckName] Unique name describing the readiness check.
-  /// [resourceSetName] Name describing the resource set that will be monitored for readiness.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  const ReadinessCheckArgs({
-    required this.readinessCheckName,
-    required this.resourceSetName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'readinessCheckName': readinessCheckName,
@@ -34,11 +26,20 @@ class ReadinessCheckArgs {
     };
   }
 
-  factory ReadinessCheckArgs.fromMap(Map<String, dynamic> map) {
-    return ReadinessCheckArgs(
-      readinessCheckName: pulumi.Input.fromValue(map['readinessCheckName'] as String),
-      resourceSetName: pulumi.Input.fromValue(map['resourceSetName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      readinessCheckName: pulumi.decodeInput(
+        map['readinessCheckName'],
+        pulumi.decodeString,
+      ),
+      resourceSetName: pulumi.decodeInput(
+        map['resourceSetName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

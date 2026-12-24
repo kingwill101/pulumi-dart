@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDedicatedInference.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_dedicated_inference_get_dedicated_inference_args_doc}
-class GetDedicatedInferenceArgs {
+class const GetDedicatedInferenceArgs({
   /// The ID of the dedicated inference endpoint.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetDedicatedInferenceArgs].
-  /// [id] The ID of the dedicated inference endpoint.
-  const GetDedicatedInferenceArgs({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetDedicatedInferenceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedInferenceArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_v3_args.dart';
 import 'environment_v3_cluster_setting.dart';
 import 'environment_v3_inbound_network_dependency.dart';
@@ -567,46 +568,65 @@ import 'environment_v3_state.dart';
 class EnvironmentV3 extends pulumi.CustomResource {
   /// Should new Private Endpoint Connections be allowed. Defaults to `true`.
   late final pulumi.Output<bool?> allowNewPrivateEndpointConnections;
+
   /// Zero or more `clusterSetting` blocks as defined below.
   late final pulumi.Output<List<EnvironmentV3ClusterSetting>> clusterSettings;
+
   /// This ASEv3 should use dedicated Hosts. Possible values are `2`. Changing this forces a new resource to be created.
   late final pulumi.Output<int?> dedicatedHostCount;
+
   /// the DNS suffix for this App Service Environment V3.
   late final pulumi.Output<String> dnsSuffix;
+
   /// The external inbound IP addresses of the App Service Environment V3.
   late final pulumi.Output<List<String>> externalInboundIpAddresses;
+
   /// An `inboundNetworkDependencies` block as defined below.
-  late final pulumi.Output<List<EnvironmentV3InboundNetworkDependency>> inboundNetworkDependencies;
+  late final pulumi.Output<List<EnvironmentV3InboundNetworkDependency>>
+  inboundNetworkDependencies;
+
   /// The internal inbound IP addresses of the App Service Environment V3.
   late final pulumi.Output<List<String>> internalInboundIpAddresses;
+
   /// Specifies which endpoints to serve internally in the Virtual Network for the App Service Environment. Possible values are `None` (for an External VIP Type), and `"Web, Publishing"` (for an Internal VIP Type). Defaults to `None`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> internalLoadBalancingMode;
+
   /// The number of IP SSL addresses reserved for the App Service Environment V3.
   late final pulumi.Output<int> ipSslAddressCount;
+
   /// Outbound addresses of Linux based Apps in this App Service Environment V3
   late final pulumi.Output<List<String>> linuxOutboundIpAddresses;
+
   /// The location where the App Service Environment exists.
   late final pulumi.Output<String> location;
+
   /// The name of the App Service Environment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Pricing tier for the front end instances.
   late final pulumi.Output<String> pricingTier;
+
   /// Whether to enable remote debug. Defaults to `false`.
   late final pulumi.Output<bool?> remoteDebuggingEnabled;
+
   /// The name of the Resource Group where the App Service Environment exists. Defaults to the Resource Group of the Subnet (specified by `subnetId`). Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the Subnet which the App Service Environment should be connected to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** a /24 or larger CIDR is required. Once associated with an ASE, this size cannot be changed.
   ///
   /// &gt; **Note:** This Subnet requires a delegation to `Microsoft.Web/hostingEnvironments` as detailed in the example above.
   late final pulumi.Output<String> subnetId;
+
   /// A mapping of tags to assign to the resource.
   ///
   /// &gt; **Note:** The underlying API does not currently support changing Tags on this resource. Making changes in the portal for tags will cause Terraform to detect a change that will force a recreation of the ASEV3 unless `ignoreChanges` lifecycle meta-argument is used.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Outbound addresses of Windows based Apps in this App Service Environment V3.
   late final pulumi.Output<List<String>> windowsOutboundIpAddresses;
+
   /// Set to `true` to deploy the ASEv3 with availability zones supported. Zonal ASEs can be deployed in some regions, you can refer to [Availability Zone support for App Service Environments](https://docs.microsoft.com/azure/app-service/environment/zone-redundancy). You can only set either `dedicatedHostCount` or `zoneRedundant` but not both. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Setting this value will provision 2 Physical Hosts for your App Service Environment V3, this is done at additional cost, please be aware of the pricing commitment in the [General Availability Notes](https://techcommunity.microsoft.com/t5/apps-on-azure/announcing-app-service-environment-v3-ga/ba-p/2517990)
@@ -621,29 +641,80 @@ class EnvironmentV3 extends pulumi.CustomResource {
     EnvironmentV3Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/environmentV3:EnvironmentV3',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    allowNewPrivateEndpointConnections = registerOutput<bool?>('allowNewPrivateEndpointConnections');
-    clusterSettings = registerOutput<List<EnvironmentV3ClusterSetting>>('clusterSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentV3ClusterSetting>(guardedValue, (value) => EnvironmentV3ClusterSetting.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:appservice/environmentV3:EnvironmentV3',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    allowNewPrivateEndpointConnections = registerOutput<bool?>(
+      'allowNewPrivateEndpointConnections',
+    );
+    clusterSettings = registerOutput<List<EnvironmentV3ClusterSetting>>(
+      'clusterSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentV3ClusterSetting.fromMap),
+      ),
+    );
     dedicatedHostCount = registerOutput<int?>('dedicatedHostCount');
     dnsSuffix = registerOutput<String>('dnsSuffix');
-    externalInboundIpAddresses = registerOutput<List<String>>('externalInboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inboundNetworkDependencies = registerOutput<List<EnvironmentV3InboundNetworkDependency>>('inboundNetworkDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentV3InboundNetworkDependency>(guardedValue, (value) => EnvironmentV3InboundNetworkDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    internalInboundIpAddresses = registerOutput<List<String>>('internalInboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    internalLoadBalancingMode = registerOutput<String?>('internalLoadBalancingMode');
+    externalInboundIpAddresses = registerOutput<List<String>>(
+      'externalInboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inboundNetworkDependencies =
+        registerOutput<List<EnvironmentV3InboundNetworkDependency>>(
+          'inboundNetworkDependencies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EnvironmentV3InboundNetworkDependency.fromMap,
+            ),
+          ),
+        );
+    internalInboundIpAddresses = registerOutput<List<String>>(
+      'internalInboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    internalLoadBalancingMode = registerOutput<String?>(
+      'internalLoadBalancingMode',
+    );
     ipSslAddressCount = registerOutput<int>('ipSslAddressCount');
-    linuxOutboundIpAddresses = registerOutput<List<String>>('linuxOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    linuxOutboundIpAddresses = registerOutput<List<String>>(
+      'linuxOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     pricingTier = registerOutput<String>('pricingTier');
     remoteDebuggingEnabled = registerOutput<bool?>('remoteDebuggingEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    windowsOutboundIpAddresses = registerOutput<List<String>>('windowsOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    windowsOutboundIpAddresses = registerOutput<List<String>>(
+      'windowsOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
   }
 
@@ -666,29 +737,80 @@ class EnvironmentV3 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/environmentV3:EnvironmentV3',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowNewPrivateEndpointConnections = registerOutput<bool?>('allowNewPrivateEndpointConnections');
-    clusterSettings = registerOutput<List<EnvironmentV3ClusterSetting>>('clusterSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentV3ClusterSetting>(guardedValue, (value) => EnvironmentV3ClusterSetting.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:appservice/environmentV3:EnvironmentV3',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowNewPrivateEndpointConnections = registerOutput<bool?>(
+      'allowNewPrivateEndpointConnections',
+    );
+    clusterSettings = registerOutput<List<EnvironmentV3ClusterSetting>>(
+      'clusterSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentV3ClusterSetting.fromMap),
+      ),
+    );
     dedicatedHostCount = registerOutput<int?>('dedicatedHostCount');
     dnsSuffix = registerOutput<String>('dnsSuffix');
-    externalInboundIpAddresses = registerOutput<List<String>>('externalInboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inboundNetworkDependencies = registerOutput<List<EnvironmentV3InboundNetworkDependency>>('inboundNetworkDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentV3InboundNetworkDependency>(guardedValue, (value) => EnvironmentV3InboundNetworkDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    internalInboundIpAddresses = registerOutput<List<String>>('internalInboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    internalLoadBalancingMode = registerOutput<String?>('internalLoadBalancingMode');
+    externalInboundIpAddresses = registerOutput<List<String>>(
+      'externalInboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inboundNetworkDependencies =
+        registerOutput<List<EnvironmentV3InboundNetworkDependency>>(
+          'inboundNetworkDependencies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EnvironmentV3InboundNetworkDependency.fromMap,
+            ),
+          ),
+        );
+    internalInboundIpAddresses = registerOutput<List<String>>(
+      'internalInboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    internalLoadBalancingMode = registerOutput<String?>(
+      'internalLoadBalancingMode',
+    );
     ipSslAddressCount = registerOutput<int>('ipSslAddressCount');
-    linuxOutboundIpAddresses = registerOutput<List<String>>('linuxOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    linuxOutboundIpAddresses = registerOutput<List<String>>(
+      'linuxOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     pricingTier = registerOutput<String>('pricingTier');
     remoteDebuggingEnabled = registerOutput<bool?>('remoteDebuggingEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    windowsOutboundIpAddresses = registerOutput<List<String>>('windowsOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    windowsOutboundIpAddresses = registerOutput<List<String>>(
+      'windowsOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
   }
 
@@ -701,24 +823,75 @@ class EnvironmentV3 extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowNewPrivateEndpointConnections = registerOutput<bool?>('allowNewPrivateEndpointConnections');
-    clusterSettings = registerOutput<List<EnvironmentV3ClusterSetting>>('clusterSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentV3ClusterSetting>(guardedValue, (value) => EnvironmentV3ClusterSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    allowNewPrivateEndpointConnections = registerOutput<bool?>(
+      'allowNewPrivateEndpointConnections',
+    );
+    clusterSettings = registerOutput<List<EnvironmentV3ClusterSetting>>(
+      'clusterSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentV3ClusterSetting.fromMap),
+      ),
+    );
     dedicatedHostCount = registerOutput<int?>('dedicatedHostCount');
     dnsSuffix = registerOutput<String>('dnsSuffix');
-    externalInboundIpAddresses = registerOutput<List<String>>('externalInboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    inboundNetworkDependencies = registerOutput<List<EnvironmentV3InboundNetworkDependency>>('inboundNetworkDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentV3InboundNetworkDependency>(guardedValue, (value) => EnvironmentV3InboundNetworkDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    internalInboundIpAddresses = registerOutput<List<String>>('internalInboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    internalLoadBalancingMode = registerOutput<String?>('internalLoadBalancingMode');
+    externalInboundIpAddresses = registerOutput<List<String>>(
+      'externalInboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    inboundNetworkDependencies =
+        registerOutput<List<EnvironmentV3InboundNetworkDependency>>(
+          'inboundNetworkDependencies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              EnvironmentV3InboundNetworkDependency.fromMap,
+            ),
+          ),
+        );
+    internalInboundIpAddresses = registerOutput<List<String>>(
+      'internalInboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    internalLoadBalancingMode = registerOutput<String?>(
+      'internalLoadBalancingMode',
+    );
     ipSslAddressCount = registerOutput<int>('ipSslAddressCount');
-    linuxOutboundIpAddresses = registerOutput<List<String>>('linuxOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    linuxOutboundIpAddresses = registerOutput<List<String>>(
+      'linuxOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     pricingTier = registerOutput<String>('pricingTier');
     remoteDebuggingEnabled = registerOutput<bool?>('remoteDebuggingEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    windowsOutboundIpAddresses = registerOutput<List<String>>('windowsOutboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    windowsOutboundIpAddresses = registerOutput<List<String>>(
+      'windowsOutboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
   }
 }

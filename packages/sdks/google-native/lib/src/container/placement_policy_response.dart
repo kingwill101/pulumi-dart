@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PlacementPolicy defines the placement policy used by the node pool.
-class PlacementPolicyResponse {
+class const PlacementPolicyResponse({
   /// If set, refers to the name of a custom resource policy supplied by the user. The resource policy must be in the same project and region as the node pool. If not found, InvalidArgument error is returned.
-  final pulumi.Input<String> policyName;
+  required final pulumi.Input<String> policyName,
+
   /// Optional. TPU placement topology for pod slice node pool. https://cloud.google.com/tpu/docs/types-topologies#tpu_topologies
-  final pulumi.Input<String> tpuTopology;
+  required final pulumi.Input<String> tpuTopology,
+
   /// The type of placement.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PlacementPolicyResponse].
-  /// [policyName] If set, refers to the name of a custom resource policy supplied by the user. The resource policy must be in the same project and region as the node pool. If not found, InvalidArgument error is returned.
-  /// [tpuTopology] Optional. TPU placement topology for pod slice node pool. https://cloud.google.com/tpu/docs/types-topologies#tpu_topologies
-  /// [type] The type of placement.
-  const PlacementPolicyResponse({
-    required this.policyName,
-    required this.tpuTopology,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyName': policyName,
@@ -29,11 +21,11 @@ class PlacementPolicyResponse {
     };
   }
 
-  factory PlacementPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return PlacementPolicyResponse(
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
-      tpuTopology: pulumi.Input.fromValue(map['tpuTopology'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
+      tpuTopology: pulumi.decodeInput(map['tpuTopology'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

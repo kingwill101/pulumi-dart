@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum KnownExtensionDataSourceStreams implements pulumi.PulumiEnum<String> {
+enum KnownExtensionDataSourceStreams(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMicrosoftEvent("Microsoft-Event"),
   valueMicrosoftInsightsMetrics("Microsoft-InsightsMetrics"),
   valueMicrosoftPerf("Microsoft-Perf"),
   valueMicrosoftSyslog("Microsoft-Syslog"),
   valueMicrosoftWindowsEvent("Microsoft-WindowsEvent");
 
-  const KnownExtensionDataSourceStreams(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KnownExtensionDataSourceStreams fromValue(String value) {
-    for (final item in KnownExtensionDataSourceStreams.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KnownExtensionDataSourceStreams value: $value');
-  }
+  static KnownExtensionDataSourceStreams fromValue(String value) =>
+      switch (value) {
+        "Microsoft-Event" => .valueMicrosoftEvent,
+        "Microsoft-InsightsMetrics" => .valueMicrosoftInsightsMetrics,
+        "Microsoft-Perf" => .valueMicrosoftPerf,
+        "Microsoft-Syslog" => .valueMicrosoftSyslog,
+        "Microsoft-WindowsEvent" => .valueMicrosoftWindowsEvent,
+        _ => throw ArgumentError(
+          'Unknown KnownExtensionDataSourceStreams value: $value',
+        ),
+      };
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLambdaFunctionCodeLocation.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_lambda_function_code_location_args_doc}
-class GetLambdaFunctionCodeLocationArgs {
+class const GetLambdaFunctionCodeLocationArgs({
   /// Name of LambdaFunctionCodeLocation
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLambdaFunctionCodeLocationArgs].
-  /// [name] Name of LambdaFunctionCodeLocation
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLambdaFunctionCodeLocationArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetLambdaFunctionCodeLocationArgs {
     };
   }
 
-  factory GetLambdaFunctionCodeLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetLambdaFunctionCodeLocationArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

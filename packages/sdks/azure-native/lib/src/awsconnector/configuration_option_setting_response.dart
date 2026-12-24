@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ConfigurationOptionSetting
-class ConfigurationOptionSettingResponse {
+class const ConfigurationOptionSettingResponse({
   /// A unique namespace that identifies the option's associated AWS resource.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// The name of the configuration option.
-  final pulumi.Input<String?>? optionName;
+  final pulumi.Input<String?>? optionName,
+
   /// A unique resource name for the option setting. Use it for a time–based scaling configuration option.
-  final pulumi.Input<String?>? resourceName;
+  final pulumi.Input<String?>? resourceName,
+
   /// The current value for the configuration option.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ConfigurationOptionSettingResponse].
-  /// [namespace] A unique namespace that identifies the option's associated AWS resource.
-  /// [optionName] The name of the configuration option.
-  /// [resourceName] A unique resource name for the option setting. Use it for a time–based scaling configuration option.
-  /// [value] The current value for the configuration option.
-  const ConfigurationOptionSettingResponse({
-    this.namespace,
-    this.optionName,
-    this.resourceName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespace': ?namespace,
@@ -34,12 +25,21 @@ class ConfigurationOptionSettingResponse {
     };
   }
 
-  factory ConfigurationOptionSettingResponse.fromMap(Map<String, dynamic> map) {
-    return ConfigurationOptionSettingResponse(
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      optionName: (() { final guardedValue = map['optionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      optionName: pulumi.decodeOptionalInput(
+        map['optionName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

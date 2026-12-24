@@ -6,34 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionInstanceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_region_instance_group_get_region_instance_group_args_doc}
-class GetRegionInstanceGroupArgs {
+class const GetRegionInstanceGroupArgs({
   /// The name of the instance group.  One of `name` or `selfLink` must be provided.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the project in which the resource belongs.
   /// If `selfLink` is provided, this value is ignored.  If neither `selfLink`
   /// nor `project` are provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the resource belongs.  If `selfLink`
   /// is provided, this value is ignored.  If neither `selfLink` nor `region` are
   /// provided, the provider region is used.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The link to the instance group.  One of `name` or `selfLink` must be provided.
   ///
   /// - - -
-  final pulumi.Input<String?>? selfLink;
-
-  /// Creates a new [GetRegionInstanceGroupArgs].
-  /// [name] The name of the instance group.  One of `name` or `selfLink` must be provided.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] The region in which the resource belongs.  If `selfLink`
-  /// [selfLink] The link to the instance group.  One of `name` or `selfLink` must be provided.
-  const GetRegionInstanceGroupArgs({
-    this.name,
-    this.project,
-    this.region,
-    this.selfLink,
-  });
-
+  final pulumi.Input<String?>? selfLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -43,12 +34,15 @@ class GetRegionInstanceGroupArgs {
     };
   }
 
-  factory GetRegionInstanceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceGroupArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      selfLink: pulumi.decodeOptionalInput(
+        map['selfLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

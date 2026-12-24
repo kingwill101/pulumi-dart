@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a change made to a configuration.
-class MutationRecordResponse {
+class const MutationRecordResponse({
   /// When the change occurred.
-  final pulumi.Input<String> mutateTime;
+  required final pulumi.Input<String> mutateTime,
+
   /// The email address of the user making the change.
-  final pulumi.Input<String> mutatedBy;
-
-  /// Creates a new [MutationRecordResponse].
-  /// [mutateTime] When the change occurred.
-  /// [mutatedBy] The email address of the user making the change.
-  const MutationRecordResponse({
-    required this.mutateTime,
-    required this.mutatedBy,
-  });
-
+  required final pulumi.Input<String> mutatedBy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mutateTime': mutateTime,
-      'mutatedBy': mutatedBy,
-    };
+    return <String, dynamic>{'mutateTime': mutateTime, 'mutatedBy': mutatedBy};
   }
 
-  factory MutationRecordResponse.fromMap(Map<String, dynamic> map) {
-    return MutationRecordResponse(
-      mutateTime: pulumi.Input.fromValue(map['mutateTime'] as String),
-      mutatedBy: pulumi.Input.fromValue(map['mutatedBy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mutateTime: pulumi.decodeInput(map['mutateTime'], pulumi.decodeString),
+      mutatedBy: pulumi.decodeInput(map['mutatedBy'], pulumi.decodeString),
     );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering BaiduChannel resources.
-class BaiduChannelState {
+class const BaiduChannelState({
   /// Platform credential API key from Baidu.
-  final pulumi.Input<String?>? apiKey;
+  final pulumi.Input<String?>? apiKey,
+
   /// Application ID.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// Whether to enable the channel. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Platform credential Secret key from Baidu.
-  final pulumi.Input<String?>? secretKey;
-
-  /// Creates a new [BaiduChannelState].
-  /// [apiKey] Platform credential API key from Baidu.
-  /// [applicationId] Application ID.
-  /// [enabled] Whether to enable the channel. Defaults to `true`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [secretKey] Platform credential Secret key from Baidu.
-  const BaiduChannelState({
-    this.apiKey,
-    this.applicationId,
-    this.enabled,
-    this.region,
-    this.secretKey,
-  });
-
+  final pulumi.Input<String?>? secretKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiKey': ?apiKey,
@@ -39,13 +29,19 @@ class BaiduChannelState {
     };
   }
 
-  factory BaiduChannelState.fromMap(Map<String, dynamic> map) {
-    return BaiduChannelState(
-      apiKey: (() { final guardedValue = map['apiKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretKey: (() { final guardedValue = map['secretKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeOptionalInput(map['apiKey'], pulumi.decodeString),
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      secretKey: pulumi.decodeOptionalInput(
+        map['secretKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

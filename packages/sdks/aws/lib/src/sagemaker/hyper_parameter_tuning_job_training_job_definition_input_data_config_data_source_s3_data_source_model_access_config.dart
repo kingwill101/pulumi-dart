@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HyperParameterTuningJobTrainingJobDefinitionInputDataConfigDataSourceS3DataSourceModelAccessConfig {
+class const HyperParameterTuningJobTrainingJobDefinitionInputDataConfigDataSourceS3DataSourceModelAccessConfig({
   /// Whether to accept model EULA. Value must be `true`.
-  final pulumi.Input<bool> acceptEula;
-
-  /// Creates a new [HyperParameterTuningJobTrainingJobDefinitionInputDataConfigDataSourceS3DataSourceModelAccessConfig].
-  /// [acceptEula] Whether to accept model EULA. Value must be `true`.
-  const HyperParameterTuningJobTrainingJobDefinitionInputDataConfigDataSourceS3DataSourceModelAccessConfig({
-    required this.acceptEula,
-  });
-
+  required final pulumi.Input<bool> acceptEula,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'acceptEula': acceptEula,
-    };
+    return <String, dynamic>{'acceptEula': acceptEula};
   }
 
-  factory HyperParameterTuningJobTrainingJobDefinitionInputDataConfigDataSourceS3DataSourceModelAccessConfig.fromMap(Map<String, dynamic> map) {
-    return HyperParameterTuningJobTrainingJobDefinitionInputDataConfigDataSourceS3DataSourceModelAccessConfig(
-      acceptEula: pulumi.Input.fromValue(map['acceptEula'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptEula: pulumi.decodeInput(map['acceptEula'], pulumi.decodeBool),
     );
   }
 }

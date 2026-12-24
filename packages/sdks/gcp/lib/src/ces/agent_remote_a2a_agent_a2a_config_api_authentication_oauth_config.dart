@@ -2,39 +2,29 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig {
+class const AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig({
   /// The client ID from the OAuth provider.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The name of the SecretManager secret version resource storing the
   /// client secret.
   /// Format: `projects/{project}/secrets/{secret}/versions/{version}`
   /// Note: You should grant `roles/secretmanager.secretAccessor` role to the CES
   /// service agent
   /// `service-@gcp-sa-ces.iam.gserviceaccount.com`.
-  final pulumi.Input<String> clientSecretVersion;
+  required final pulumi.Input<String> clientSecretVersion,
+
   /// OAuth grant types.
   /// Possible values:
   /// CLIENT_CREDENTIAL
-  final pulumi.Input<String> oauthGrantType;
+  required final pulumi.Input<String> oauthGrantType,
+
   /// The OAuth scopes to grant.
-  final pulumi.Input<List<String>?>? scopes;
+  final pulumi.Input<List<String>?>? scopes,
+
   /// The token endpoint in the OAuth provider to exchange for an access token.
-  final pulumi.Input<String> tokenEndpoint;
-
-  /// Creates a new [AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig].
-  /// [clientId] The client ID from the OAuth provider.
-  /// [clientSecretVersion] The name of the SecretManager secret version resource storing the
-  /// [oauthGrantType] OAuth grant types.
-  /// [scopes] The OAuth scopes to grant.
-  /// [tokenEndpoint] The token endpoint in the OAuth provider to exchange for an access token.
-  const AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig({
-    required this.clientId,
-    required this.clientSecretVersion,
-    required this.oauthGrantType,
-    this.scopes,
-    required this.tokenEndpoint,
-  });
-
+  required final pulumi.Input<String> tokenEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -45,13 +35,25 @@ class AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig {
     };
   }
 
-  factory AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig.fromMap(Map<String, dynamic> map) {
-    return AgentRemoteA2aAgentA2aConfigApiAuthenticationOauthConfig(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecretVersion: pulumi.Input.fromValue(map['clientSecretVersion'] as String),
-      oauthGrantType: pulumi.Input.fromValue(map['oauthGrantType'] as String),
-      scopes: (() { final guardedValue = map['scopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tokenEndpoint: pulumi.Input.fromValue(map['tokenEndpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecretVersion: pulumi.decodeInput(
+        map['clientSecretVersion'],
+        pulumi.decodeString,
+      ),
+      oauthGrantType: pulumi.decodeInput(
+        map['oauthGrantType'],
+        pulumi.decodeString,
+      ),
+      scopes: pulumi.decodeOptionalInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tokenEndpoint: pulumi.decodeInput(
+        map['tokenEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

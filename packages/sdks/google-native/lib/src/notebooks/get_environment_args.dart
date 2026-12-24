@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironment.
 /// {@endtemplate}
 /// {@macro pulumi_notebooks_v1_get_environment_args_doc}
-class GetEnvironmentArgs {
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetEnvironmentArgs].
-  /// [environmentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetEnvironmentArgs({
-    required this.environmentId,
-    required this.location,
-    this.project,
-  });
-
+class const GetEnvironmentArgs({
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -29,11 +19,14 @@ class GetEnvironmentArgs {
     };
   }
 
-  factory GetEnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallFirewallStatusSyncStateAttachment {
+class const GetFirewallFirewallStatusSyncStateAttachment({
   /// Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-  final pulumi.Input<String> endpointId;
+  required final pulumi.Input<String> endpointId,
+
   /// Current status of the firewall endpoint instantiation in the subnet.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Message providing additional information about the current status.
-  final pulumi.Input<String> statusMessage;
+  required final pulumi.Input<String> statusMessage,
+
   /// Unique identifier for the subnet.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [GetFirewallFirewallStatusSyncStateAttachment].
-  /// [endpointId] Identifier of the firewall endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-  /// [status] Current status of the firewall endpoint instantiation in the subnet.
-  /// [statusMessage] Message providing additional information about the current status.
-  /// [subnetId] Unique identifier for the subnet.
-  const GetFirewallFirewallStatusSyncStateAttachment({
-    required this.endpointId,
-    required this.status,
-    required this.statusMessage,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointId': endpointId,
@@ -33,12 +24,15 @@ class GetFirewallFirewallStatusSyncStateAttachment {
     };
   }
 
-  factory GetFirewallFirewallStatusSyncStateAttachment.fromMap(Map<String, dynamic> map) {
-    return GetFirewallFirewallStatusSyncStateAttachment(
-      endpointId: pulumi.Input.fromValue(map['endpointId'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointId: pulumi.decodeInput(map['endpointId'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Ssis environment reference.
-class SsisEnvironmentReferenceResponse {
+class const SsisEnvironmentReferenceResponse({
   /// Environment folder name.
-  final pulumi.Input<String?>? environmentFolderName;
+  final pulumi.Input<String?>? environmentFolderName,
+
   /// Environment name.
-  final pulumi.Input<String?>? environmentName;
+  final pulumi.Input<String?>? environmentName,
+
   /// Environment reference id.
-  final pulumi.Input<double?>? id;
+  final pulumi.Input<double?>? id,
+
   /// Reference type
-  final pulumi.Input<String?>? referenceType;
-
-  /// Creates a new [SsisEnvironmentReferenceResponse].
-  /// [environmentFolderName] Environment folder name.
-  /// [environmentName] Environment name.
-  /// [id] Environment reference id.
-  /// [referenceType] Reference type
-  const SsisEnvironmentReferenceResponse({
-    this.environmentFolderName,
-    this.environmentName,
-    this.id,
-    this.referenceType,
-  });
-
+  final pulumi.Input<String?>? referenceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentFolderName': ?environmentFolderName,
@@ -34,12 +25,21 @@ class SsisEnvironmentReferenceResponse {
     };
   }
 
-  factory SsisEnvironmentReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return SsisEnvironmentReferenceResponse(
-      environmentFolderName: (() { final guardedValue = map['environmentFolderName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentName: (() { final guardedValue = map['environmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      referenceType: (() { final guardedValue = map['referenceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentFolderName: pulumi.decodeOptionalInput(
+        map['environmentFolderName'],
+        pulumi.decodeString,
+      ),
+      environmentName: pulumi.decodeOptionalInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeNumber),
+      referenceType: pulumi.decodeOptionalInput(
+        map['referenceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

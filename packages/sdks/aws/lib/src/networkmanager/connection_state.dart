@@ -3,50 +3,36 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Connection resources.
-class ConnectionState {
+class const ConnectionState({
   /// ARN of the connection.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// ID of the second device in the connection.
-  final pulumi.Input<String?>? connectedDeviceId;
+  final pulumi.Input<String?>? connectedDeviceId,
+
   /// ID of the link for the second device.
-  final pulumi.Input<String?>? connectedLinkId;
+  final pulumi.Input<String?>? connectedLinkId,
+
   /// Description of the connection.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// ID of the first device in the connection.
-  final pulumi.Input<String?>? deviceId;
+  final pulumi.Input<String?>? deviceId,
+
   /// ID of the global network.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? globalNetworkId;
+  final pulumi.Input<String?>? globalNetworkId,
+
   /// ID of the link for the first device.
-  final pulumi.Input<String?>? linkId;
+  final pulumi.Input<String?>? linkId,
+
   /// Key-value tags for the connection. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [ConnectionState].
-  /// [arn] ARN of the connection.
-  /// [connectedDeviceId] ID of the second device in the connection.
-  /// [connectedLinkId] ID of the link for the second device.
-  /// [description] Description of the connection.
-  /// [deviceId] ID of the first device in the connection.
-  /// [globalNetworkId] ID of the global network.
-  /// [linkId] ID of the link for the first device.
-  /// [tags] Key-value tags for the connection. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const ConnectionState({
-    this.arn,
-    this.connectedDeviceId,
-    this.connectedLinkId,
-    this.description,
-    this.deviceId,
-    this.globalNetworkId,
-    this.linkId,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -61,17 +47,38 @@ class ConnectionState {
     };
   }
 
-  factory ConnectionState.fromMap(Map<String, dynamic> map) {
-    return ConnectionState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectedDeviceId: (() { final guardedValue = map['connectedDeviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectedLinkId: (() { final guardedValue = map['connectedLinkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceId: (() { final guardedValue = map['deviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalNetworkId: (() { final guardedValue = map['globalNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkId: (() { final guardedValue = map['linkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      connectedDeviceId: pulumi.decodeOptionalInput(
+        map['connectedDeviceId'],
+        pulumi.decodeString,
+      ),
+      connectedLinkId: pulumi.decodeOptionalInput(
+        map['connectedLinkId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      deviceId: pulumi.decodeOptionalInput(
+        map['deviceId'],
+        pulumi.decodeString,
+      ),
+      globalNetworkId: pulumi.decodeOptionalInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      linkId: pulumi.decodeOptionalInput(map['linkId'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

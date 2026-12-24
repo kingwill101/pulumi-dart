@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiGatewayDynamicRoutingElementOutputsTrue {
-  final pulumi.Input<String> elementId;
-
-  /// Creates a new [AiGatewayDynamicRoutingElementOutputsTrue].
-  /// [elementId] Required.
-  const AiGatewayDynamicRoutingElementOutputsTrue({
-    required this.elementId,
-  });
-
+class const AiGatewayDynamicRoutingElementOutputsTrue({
+  required final pulumi.Input<String> elementId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'elementId': elementId,
-    };
+    return <String, dynamic>{'elementId': elementId};
   }
 
-  factory AiGatewayDynamicRoutingElementOutputsTrue.fromMap(Map<String, dynamic> map) {
-    return AiGatewayDynamicRoutingElementOutputsTrue(
-      elementId: pulumi.Input.fromValue(map['elementId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elementId: pulumi.decodeInput(map['elementId'], pulumi.decodeString),
     );
   }
 }

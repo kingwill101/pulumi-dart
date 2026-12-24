@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A full, namespace-isolated deployment target for an existing GKE cluster.
-class NamespacedGkeDeploymentTargetDataprocV1beta2 {
+class const NamespacedGkeDeploymentTargetDataprocV1beta2({
   /// Optional. A namespace within the GKE cluster to deploy into.
-  final pulumi.Input<String?>? clusterNamespace;
+  final pulumi.Input<String?>? clusterNamespace,
+
   /// Optional. The target GKE cluster to deploy to. Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}'
-  final pulumi.Input<String?>? targetGkeCluster;
-
-  /// Creates a new [NamespacedGkeDeploymentTargetDataprocV1beta2].
-  /// [clusterNamespace] Optional. A namespace within the GKE cluster to deploy into.
-  /// [targetGkeCluster] Optional. The target GKE cluster to deploy to. Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}'
-  const NamespacedGkeDeploymentTargetDataprocV1beta2({
-    this.clusterNamespace,
-    this.targetGkeCluster,
-  });
-
+  final pulumi.Input<String?>? targetGkeCluster,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterNamespace': ?clusterNamespace,
@@ -24,10 +17,16 @@ class NamespacedGkeDeploymentTargetDataprocV1beta2 {
     };
   }
 
-  factory NamespacedGkeDeploymentTargetDataprocV1beta2.fromMap(Map<String, dynamic> map) {
-    return NamespacedGkeDeploymentTargetDataprocV1beta2(
-      clusterNamespace: (() { final guardedValue = map['clusterNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetGkeCluster: (() { final guardedValue = map['targetGkeCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterNamespace: pulumi.decodeOptionalInput(
+        map['clusterNamespace'],
+        pulumi.decodeString,
+      ),
+      targetGkeCluster: pulumi.decodeOptionalInput(
+        map['targetGkeCluster'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,30 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustDeviceDefaultProfileCertificates.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_device_default_profile_certificates_zero_trust_device_default_profile_certificates_args_doc}
-class ZeroTrustDeviceDefaultProfileCertificatesArgs {
+class const ZeroTrustDeviceDefaultProfileCertificatesArgs({
   /// The current status of the device policy certificate provisioning feature for WARP clients.
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [ZeroTrustDeviceDefaultProfileCertificatesArgs].
-  /// [enabled] The current status of the device policy certificate provisioning feature for WARP clients.
-  /// [zoneId] Required.
-  const ZeroTrustDeviceDefaultProfileCertificatesArgs({
-    required this.enabled,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'enabled': enabled, 'zoneId': zoneId};
   }
 
-  factory ZeroTrustDeviceDefaultProfileCertificatesArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDeviceDefaultProfileCertificatesArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

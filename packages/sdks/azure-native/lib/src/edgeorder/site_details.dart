@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents Site Related Details.
-class SiteDetails {
+class const SiteDetails({
   /// Unique Id, Identifying A Site.
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [SiteDetails].
-  /// [siteId] Unique Id, Identifying A Site.
-  const SiteDetails({
-    required this.siteId,
-  });
-
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'siteId': siteId,
-    };
+    return <String, dynamic>{'siteId': siteId};
   }
 
-  factory SiteDetails.fromMap(Map<String, dynamic> map) {
-    return SiteDetails(
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString));
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kind of data set mapping.
-enum DataSetMappingKind implements pulumi.PulumiEnum<String> {
+enum DataSetMappingKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBlob("Blob"),
   valueContainer("Container"),
   valueBlobFolder("BlobFolder"),
@@ -15,16 +16,19 @@ enum DataSetMappingKind implements pulumi.PulumiEnum<String> {
   valueSqlDWTable("SqlDWTable"),
   valueSynapseWorkspaceSqlPoolTable("SynapseWorkspaceSqlPoolTable");
 
-  const DataSetMappingKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataSetMappingKind fromValue(String value) {
-    for (final item in DataSetMappingKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataSetMappingKind value: $value');
-  }
+  static DataSetMappingKind fromValue(String value) => switch (value) {
+    "Blob" => .valueBlob,
+    "Container" => .valueContainer,
+    "BlobFolder" => .valueBlobFolder,
+    "AdlsGen2FileSystem" => .valueAdlsGen2FileSystem,
+    "AdlsGen2Folder" => .valueAdlsGen2Folder,
+    "AdlsGen2File" => .valueAdlsGen2File,
+    "KustoCluster" => .valueKustoCluster,
+    "KustoDatabase" => .valueKustoDatabase,
+    "KustoTable" => .valueKustoTable,
+    "SqlDBTable" => .valueSqlDBTable,
+    "SqlDWTable" => .valueSqlDWTable,
+    "SynapseWorkspaceSqlPoolTable" => .valueSynapseWorkspaceSqlPoolTable,
+    _ => throw ArgumentError('Unknown DataSetMappingKind value: $value'),
+  };
 }

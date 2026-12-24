@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetControlProjectIntelligenceFindingsFindingObservationPeriod {
+class const GetControlProjectIntelligenceFindingsFindingObservationPeriod({
   /// The end time of the observation period.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// The start time of the observation period.
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [GetControlProjectIntelligenceFindingsFindingObservationPeriod].
-  /// [endTime] The end time of the observation period.
-  /// [startTime] The start time of the observation period.
-  const GetControlProjectIntelligenceFindingsFindingObservationPeriod({
-    required this.endTime,
-    required this.startTime,
-  });
-
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endTime': endTime,
-      'startTime': startTime,
-    };
+    return <String, dynamic>{'endTime': endTime, 'startTime': startTime};
   }
 
-  factory GetControlProjectIntelligenceFindingsFindingObservationPeriod.fromMap(Map<String, dynamic> map) {
-    return GetControlProjectIntelligenceFindingsFindingObservationPeriod(
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

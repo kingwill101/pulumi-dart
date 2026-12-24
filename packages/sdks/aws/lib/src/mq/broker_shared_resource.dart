@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BrokerSharedResource {
+class const BrokerSharedResource({
   /// DNS names through which the broker reaches the shared resource.
-  final pulumi.Input<List<String>?>? dnsNames;
+  final pulumi.Input<List<String>?>? dnsNames,
+
   /// ARN of the shared resource.
-  final pulumi.Input<String?>? resourceArn;
+  final pulumi.Input<String?>? resourceArn,
+
   /// Status of the shared resource.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Type of the shared resource, either `RESOURCE_SHARE` or `RESOURCE`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [BrokerSharedResource].
-  /// [dnsNames] DNS names through which the broker reaches the shared resource.
-  /// [resourceArn] ARN of the shared resource.
-  /// [status] Status of the shared resource.
-  /// [type] Type of the shared resource, either `RESOURCE_SHARE` or `RESOURCE`.
-  const BrokerSharedResource({
-    this.dnsNames,
-    this.resourceArn,
-    this.status,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsNames': ?dnsNames,
@@ -33,12 +24,18 @@ class BrokerSharedResource {
     };
   }
 
-  factory BrokerSharedResource.fromMap(Map<String, dynamic> map) {
-    return BrokerSharedResource(
-      dnsNames: (() { final guardedValue = map['dnsNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsNames: pulumi.decodeOptionalInput(
+        map['dnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

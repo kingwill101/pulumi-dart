@@ -3,46 +3,33 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DataShareConsumerAssociation resources.
-class DataShareConsumerAssociationState {
+class const DataShareConsumerAssociationState({
   /// Whether to allow write operations for a datashare.
-  final pulumi.Input<bool?>? allowWrites;
+  final pulumi.Input<bool?>? allowWrites,
+
   /// Whether the datashare is associated with the entire account. Conflicts with `consumerArn` and `consumerRegion`.
-  final pulumi.Input<bool?>? associateEntireAccount;
+  final pulumi.Input<bool?>? associateEntireAccount,
+
   /// ARN of the consumer that is associated with the datashare. Conflicts with `associateEntireAccount` and `consumerRegion`.
-  final pulumi.Input<String?>? consumerArn;
+  final pulumi.Input<String?>? consumerArn,
+
   /// From a datashare consumer account, associates a datashare with all existing and future namespaces in the specified AWS Region. Conflicts with `associateEntireAccount` and `consumerArn`.
-  final pulumi.Input<String?>? consumerRegion;
+  final pulumi.Input<String?>? consumerRegion,
+
   /// ARN of the datashare that the consumer is to use with the account or the namespace.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? dataShareArn;
+  final pulumi.Input<String?>? dataShareArn,
+
   /// Identifier of a datashare to show its managing entity.
-  final pulumi.Input<String?>? managedBy;
+  final pulumi.Input<String?>? managedBy,
+
   /// ARN of the producer.
-  final pulumi.Input<String?>? producerArn;
+  final pulumi.Input<String?>? producerArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DataShareConsumerAssociationState].
-  /// [allowWrites] Whether to allow write operations for a datashare.
-  /// [associateEntireAccount] Whether the datashare is associated with the entire account. Conflicts with `consumerArn` and `consumerRegion`.
-  /// [consumerArn] ARN of the consumer that is associated with the datashare. Conflicts with `associateEntireAccount` and `consumerRegion`.
-  /// [consumerRegion] From a datashare consumer account, associates a datashare with all existing and future namespaces in the specified AWS Region. Conflicts with `associateEntireAccount` and `consumerArn`.
-  /// [dataShareArn] ARN of the datashare that the consumer is to use with the account or the namespace.
-  /// [managedBy] Identifier of a datashare to show its managing entity.
-  /// [producerArn] ARN of the producer.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DataShareConsumerAssociationState({
-    this.allowWrites,
-    this.associateEntireAccount,
-    this.consumerArn,
-    this.consumerRegion,
-    this.dataShareArn,
-    this.managedBy,
-    this.producerArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowWrites': ?allowWrites,
@@ -56,16 +43,37 @@ class DataShareConsumerAssociationState {
     };
   }
 
-  factory DataShareConsumerAssociationState.fromMap(Map<String, dynamic> map) {
-    return DataShareConsumerAssociationState(
-      allowWrites: (() { final guardedValue = map['allowWrites']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      associateEntireAccount: (() { final guardedValue = map['associateEntireAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      consumerArn: (() { final guardedValue = map['consumerArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      consumerRegion: (() { final guardedValue = map['consumerRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataShareArn: (() { final guardedValue = map['dataShareArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedBy: (() { final guardedValue = map['managedBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      producerArn: (() { final guardedValue = map['producerArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowWrites: pulumi.decodeOptionalInput(
+        map['allowWrites'],
+        pulumi.decodeBool,
+      ),
+      associateEntireAccount: pulumi.decodeOptionalInput(
+        map['associateEntireAccount'],
+        pulumi.decodeBool,
+      ),
+      consumerArn: pulumi.decodeOptionalInput(
+        map['consumerArn'],
+        pulumi.decodeString,
+      ),
+      consumerRegion: pulumi.decodeOptionalInput(
+        map['consumerRegion'],
+        pulumi.decodeString,
+      ),
+      dataShareArn: pulumi.decodeOptionalInput(
+        map['dataShareArn'],
+        pulumi.decodeString,
+      ),
+      managedBy: pulumi.decodeOptionalInput(
+        map['managedBy'],
+        pulumi.decodeString,
+      ),
+      producerArn: pulumi.decodeOptionalInput(
+        map['producerArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

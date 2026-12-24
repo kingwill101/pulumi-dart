@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FhirServiceOciArtifact {
+class const FhirServiceOciArtifact({
   /// A digest of an image within Azure container registry used for export operations of the service instance to narrow the artifacts down.
-  final pulumi.Input<String?>? digest;
+  final pulumi.Input<String?>? digest,
+
   /// An image within Azure container registry used for export operations of the service instance.
-  final pulumi.Input<String?>? imageName;
+  final pulumi.Input<String?>? imageName,
+
   /// An Azure container registry used for export operations of the service instance.
-  final pulumi.Input<String> loginServer;
-
-  /// Creates a new [FhirServiceOciArtifact].
-  /// [digest] A digest of an image within Azure container registry used for export operations of the service instance to narrow the artifacts down.
-  /// [imageName] An image within Azure container registry used for export operations of the service instance.
-  /// [loginServer] An Azure container registry used for export operations of the service instance.
-  const FhirServiceOciArtifact({
-    this.digest,
-    this.imageName,
-    required this.loginServer,
-  });
-
+  required final pulumi.Input<String> loginServer,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'digest': ?digest,
@@ -28,11 +20,14 @@ class FhirServiceOciArtifact {
     };
   }
 
-  factory FhirServiceOciArtifact.fromMap(Map<String, dynamic> map) {
-    return FhirServiceOciArtifact(
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageName: (() { final guardedValue = map['imageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loginServer: pulumi.Input.fromValue(map['loginServer'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      digest: pulumi.decodeOptionalInput(map['digest'], pulumi.decodeString),
+      imageName: pulumi.decodeOptionalInput(
+        map['imageName'],
+        pulumi.decodeString,
+      ),
+      loginServer: pulumi.decodeInput(map['loginServer'], pulumi.decodeString),
     );
   }
 }

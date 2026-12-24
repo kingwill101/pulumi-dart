@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metric_args.dart';
 import 'metric_bucket_options.dart';
 import 'metric_metric_descriptor.dart';
@@ -1027,10 +1028,12 @@ class Metric extends pulumi.CustomResource {
   /// The resource name of the Log Bucket that owns the Log Metric. Only Log Buckets in projects
   /// are supported. The bucket has to be in the same project as the metric.
   late final pulumi.Output<String?> bucketName;
+
   /// The bucketOptions are required when the logs-based metric is using a DISTRIBUTION value type and it
   /// describes the bucket boundaries used to create a histogram of the extracted values.
   /// Structure is documented below.
   late final pulumi.Output<MetricBucketOptions?> bucketOptions;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1038,34 +1041,42 @@ class Metric extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of this metric, which is used in documentation. The maximum length of the
   /// description is 8000 characters.
   late final pulumi.Output<String?> description;
+
   /// If set to True, then this metric is disabled and it does not generate any points.
   late final pulumi.Output<bool?> disabled;
+
   /// An advanced logs filter (https://cloud.google.com/logging/docs/view/advanced-filters) which
   /// is used to match log entries.
   late final pulumi.Output<String> filter;
+
   /// A map from a label key string to an extractor expression which is used to extract data from a log
   /// entry field and assign as the label value. Each label key specified in the LabelDescriptor must
   /// have an associated extractor expression in this map. The syntax of the extractor expression is
   /// the same as for the valueExtractor field.
   late final pulumi.Output<Map<String, String>?> labelExtractors;
+
   /// The optional metric descriptor associated with the logs-based metric.
   /// If unspecified, it uses a default metric descriptor with a DELTA metric kind,
   /// INT64 value type, with no labels and a unit of "1". Such a metric counts the
   /// number of log entries matching the filter expression.
   /// Structure is documented below.
   late final pulumi.Output<MetricMetricDescriptor> metricDescriptor;
+
   /// The client-assigned metric identifier. Examples - "errorCount", "nginx/requests".
   /// Metric identifiers are limited to 100 characters and can include only the following
   /// characters A-Z, a-z, 0-9, and the special characters _-.,+!*',()%/. The forward-slash
   /// character (/) denotes a hierarchy of name pieces, and it cannot be the first character
   /// of the name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A valueExtractor is required when using a distribution logs-based metric to extract the values to
   /// record from a log entry. Two functions are supported for value extraction - EXTRACT(field) or
   /// REGEXP_EXTRACT(field, regex). The argument are 1. field - The name of the log entry field from which
@@ -1079,24 +1090,35 @@ class Metric extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Metric]. {@macro pulumi_logging_metric_metric_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Metric(
-    String name, {
-    MetricArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:logging/metric:Metric',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Metric(String name, {MetricArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:logging/metric:Metric',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     bucketName = registerOutput<String?>('bucketName');
-    bucketOptions = registerOutput<MetricBucketOptions?>('bucketOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricBucketOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bucketOptions = registerOutput<MetricBucketOptions?>(
+      'bucketOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricBucketOptions.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     filter = registerOutput<String>('filter');
-    labelExtractors = registerOutput<Map<String, String>?>('labelExtractors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    metricDescriptor = registerOutput<MetricMetricDescriptor>('metricDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricMetricDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labelExtractors = registerOutput<Map<String, String>?>(
+      'labelExtractors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    metricDescriptor = registerOutput<MetricMetricDescriptor>(
+      'metricDescriptor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricMetricDescriptor.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     valueExtractor = registerOutput<String?>('valueExtractor');
@@ -1121,19 +1143,33 @@ class Metric extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/metric:Metric',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:logging/metric:Metric',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucketName = registerOutput<String?>('bucketName');
-    bucketOptions = registerOutput<MetricBucketOptions?>('bucketOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricBucketOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bucketOptions = registerOutput<MetricBucketOptions?>(
+      'bucketOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricBucketOptions.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     filter = registerOutput<String>('filter');
-    labelExtractors = registerOutput<Map<String, String>?>('labelExtractors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    metricDescriptor = registerOutput<MetricMetricDescriptor>('metricDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricMetricDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labelExtractors = registerOutput<Map<String, String>?>(
+      'labelExtractors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    metricDescriptor = registerOutput<MetricMetricDescriptor>(
+      'metricDescriptor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricMetricDescriptor.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     valueExtractor = registerOutput<String?>('valueExtractor');
@@ -1149,14 +1185,28 @@ class Metric extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bucketName = registerOutput<String?>('bucketName');
-    bucketOptions = registerOutput<MetricBucketOptions?>('bucketOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricBucketOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bucketOptions = registerOutput<MetricBucketOptions?>(
+      'bucketOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricBucketOptions.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disabled = registerOutput<bool?>('disabled');
     filter = registerOutput<String>('filter');
-    labelExtractors = registerOutput<Map<String, String>?>('labelExtractors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    metricDescriptor = registerOutput<MetricMetricDescriptor>('metricDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricMetricDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    labelExtractors = registerOutput<Map<String, String>?>(
+      'labelExtractors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    metricDescriptor = registerOutput<MetricMetricDescriptor>(
+      'metricDescriptor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricMetricDescriptor.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     valueExtractor = registerOutput<String?>('valueExtractor');
   }

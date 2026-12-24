@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NGroups application gateway backend address pool
-class ApplicationGatewayBackendAddressPoolResponse {
+class const ApplicationGatewayBackendAddressPoolResponse({
   /// The application gateway backend address pool ARM resource Id.
-  final pulumi.Input<String?>? resource;
-
-  /// Creates a new [ApplicationGatewayBackendAddressPoolResponse].
-  /// [resource] The application gateway backend address pool ARM resource Id.
-  const ApplicationGatewayBackendAddressPoolResponse({
-    this.resource,
-  });
-
+  final pulumi.Input<String?>? resource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resource': ?resource,
-    };
+    return <String, dynamic>{'resource': ?resource};
   }
 
-  factory ApplicationGatewayBackendAddressPoolResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayBackendAddressPoolResponse(
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resource: pulumi.decodeOptionalInput(
+        map['resource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

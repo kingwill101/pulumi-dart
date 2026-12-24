@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// network service design group properties.
-class NetworkServiceDesignGroupPropertiesFormatResponse {
+class const NetworkServiceDesignGroupPropertiesFormatResponse({
   /// The network service design group description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The provisioning state of the network service design groups resource.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [NetworkServiceDesignGroupPropertiesFormatResponse].
-  /// [description] The network service design group description.
-  /// [provisioningState] The provisioning state of the network service design groups resource.
-  const NetworkServiceDesignGroupPropertiesFormatResponse({
-    this.description,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -24,10 +17,16 @@ class NetworkServiceDesignGroupPropertiesFormatResponse {
     };
   }
 
-  factory NetworkServiceDesignGroupPropertiesFormatResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkServiceDesignGroupPropertiesFormatResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

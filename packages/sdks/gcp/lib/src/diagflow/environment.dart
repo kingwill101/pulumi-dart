@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_args.dart';
 import 'environment_fulfillment.dart';
 import 'environment_state.dart';
@@ -487,6 +488,7 @@ class Environment extends pulumi.CustomResource {
   /// - projects/&lt;Project ID&gt;/agent/versions/&lt;Version ID&gt;
   /// - projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agent/versions/&lt;Version ID&gt;
   late final pulumi.Output<String?> agentVersion;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -494,25 +496,34 @@ class Environment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The developer-provided description for this environment.
   late final pulumi.Output<String?> description;
+
   /// (Required)
   late final pulumi.Output<String> environmentid;
+
   /// desc
   /// Structure is documented below.
   late final pulumi.Output<EnvironmentFulfillment?> fulfillment;
+
   /// (Optional)
   late final pulumi.Output<String?> location;
+
   /// The unique identifier of this agent environment.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The state of this environment.
   late final pulumi.Output<String> state;
+
   /// Text to speech settings for this environment.
   /// Structure is documented below.
-  late final pulumi.Output<EnvironmentTextToSpeechSettings?> textToSpeechSettings;
+  late final pulumi.Output<EnvironmentTextToSpeechSettings?>
+  textToSpeechSettings;
 
   /// Creates a new [Environment].
   /// [name] The Pulumi resource name.
@@ -523,21 +534,31 @@ class Environment extends pulumi.CustomResource {
     EnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:diagflow/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     agentVersion = registerOutput<String?>('agentVersion');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     environmentid = registerOutput<String>('environmentid');
-    fulfillment = registerOutput<EnvironmentFulfillment?>('fulfillment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentFulfillment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fulfillment = registerOutput<EnvironmentFulfillment?>(
+      'fulfillment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentFulfillment.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    textToSpeechSettings = registerOutput<EnvironmentTextToSpeechSettings?>('textToSpeechSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTextToSpeechSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    textToSpeechSettings = registerOutput<EnvironmentTextToSpeechSettings?>(
+      'textToSpeechSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentTextToSpeechSettings.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Environment] resource's state with the given [name] and [id].
@@ -559,21 +580,31 @@ class Environment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentVersion = registerOutput<String?>('agentVersion');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     environmentid = registerOutput<String>('environmentid');
-    fulfillment = registerOutput<EnvironmentFulfillment?>('fulfillment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentFulfillment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fulfillment = registerOutput<EnvironmentFulfillment?>(
+      'fulfillment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentFulfillment.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
-    textToSpeechSettings = registerOutput<EnvironmentTextToSpeechSettings?>('textToSpeechSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTextToSpeechSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    textToSpeechSettings = registerOutput<EnvironmentTextToSpeechSettings?>(
+      'textToSpeechSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentTextToSpeechSettings.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Environment] resource.
@@ -589,11 +620,21 @@ class Environment extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     environmentid = registerOutput<String>('environmentid');
-    fulfillment = registerOutput<EnvironmentFulfillment?>('fulfillment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentFulfillment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fulfillment = registerOutput<EnvironmentFulfillment?>(
+      'fulfillment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnvironmentFulfillment.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    textToSpeechSettings = registerOutput<EnvironmentTextToSpeechSettings?>('textToSpeechSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentTextToSpeechSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    textToSpeechSettings = registerOutput<EnvironmentTextToSpeechSettings?>(
+      'textToSpeechSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentTextToSpeechSettings.fromMap,
+      ),
+    );
   }
 }

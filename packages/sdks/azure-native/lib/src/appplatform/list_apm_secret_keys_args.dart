@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listApmSecretKeys.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_list_apm_secret_keys_args_doc}
-class ListApmSecretKeysArgs {
+class const ListApmSecretKeysArgs({
   /// The name of the APM
-  final pulumi.Input<String> apmName;
+  required final pulumi.Input<String> apmName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ListApmSecretKeysArgs].
-  /// [apmName] The name of the APM
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const ListApmSecretKeysArgs({
-    required this.apmName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apmName': apmName,
@@ -32,11 +24,14 @@ class ListApmSecretKeysArgs {
     };
   }
 
-  factory ListApmSecretKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListApmSecretKeysArgs(
-      apmName: pulumi.Input.fromValue(map['apmName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apmName: pulumi.decodeInput(map['apmName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTagValue.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v3_get_tag_value_args_doc}
-class GetTagValueArgs {
-  final pulumi.Input<String> tagValueId;
-
-  /// Creates a new [GetTagValueArgs].
-  /// [tagValueId] Required.
-  const GetTagValueArgs({
-    required this.tagValueId,
-  });
-
+class const GetTagValueArgs({required final pulumi.Input<String> tagValueId}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tagValueId': tagValueId,
-    };
+    return <String, dynamic>{'tagValueId': tagValueId};
   }
 
-  factory GetTagValueArgs.fromMap(Map<String, dynamic> map) {
-    return GetTagValueArgs(
-      tagValueId: pulumi.Input.fromValue(map['tagValueId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tagValueId: pulumi.decodeInput(map['tagValueId'], pulumi.decodeString),
     );
   }
 }

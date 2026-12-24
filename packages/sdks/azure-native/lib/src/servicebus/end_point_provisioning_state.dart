@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provisioning state of the Private Endpoint Connection.
-enum EndPointProvisioningState implements pulumi.PulumiEnum<String> {
+enum EndPointProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   creating("Creating"),
   updating("Updating"),
   deleting("Deleting"),
@@ -9,16 +10,13 @@ enum EndPointProvisioningState implements pulumi.PulumiEnum<String> {
   canceled("Canceled"),
   failed("Failed");
 
-  const EndPointProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndPointProvisioningState fromValue(String value) {
-    for (final item in EndPointProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndPointProvisioningState value: $value');
-  }
+  static EndPointProvisioningState fromValue(String value) => switch (value) {
+    "Creating" => .creating,
+    "Updating" => .updating,
+    "Deleting" => .deleting,
+    "Succeeded" => .succeeded,
+    "Canceled" => .canceled,
+    "Failed" => .failed,
+    _ => throw ArgumentError('Unknown EndPointProvisioningState value: $value'),
+  };
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Notebook parameter.
-class NotebookParameter {
+class const NotebookParameter({
   /// Notebook parameter type.
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// Notebook parameter value. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [NotebookParameter].
-  /// [type] Notebook parameter type.
-  /// [value] Notebook parameter value. Type: string (or Expression with resultType string).
-  const NotebookParameter({
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'type': ?type, 'value': ?value};
   }
 
-  factory NotebookParameter.fromMap(Map<String, dynamic> map) {
-    return NotebookParameter(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

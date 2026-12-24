@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTableServerSideEncryption {
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> kmsKeyArn;
-
-  /// Creates a new [GetTableServerSideEncryption].
-  /// [enabled] Required.
-  /// [kmsKeyArn] Required.
-  const GetTableServerSideEncryption({
-    required this.enabled,
-    required this.kmsKeyArn,
-  });
-
+class const GetTableServerSideEncryption({
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'kmsKeyArn': kmsKeyArn,
-    };
+    return <String, dynamic>{'enabled': enabled, 'kmsKeyArn': kmsKeyArn};
   }
 
-  factory GetTableServerSideEncryption.fromMap(Map<String, dynamic> map) {
-    return GetTableServerSideEncryption(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      kmsKeyArn: pulumi.Input.fromValue(map['kmsKeyArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      kmsKeyArn: pulumi.decodeInput(map['kmsKeyArn'], pulumi.decodeString),
     );
   }
 }

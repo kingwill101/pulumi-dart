@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_download_args.dart';
 import 'stream_download_audio.dart';
 import 'stream_download_default.dart';
@@ -131,10 +132,13 @@ import 'stream_download_state.dart';
 class StreamDownload extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The audio-only download. Only present if this download type has been created.
   late final pulumi.Output<StreamDownloadAudio> audio;
+
   /// The default video download. Only present if this download type has been created.
   late final pulumi.Output<StreamDownloadDefault> default_;
+
   /// A Cloudflare-generated unique identifier for a media item.
   late final pulumi.Output<String> identifier;
 
@@ -147,14 +151,22 @@ class StreamDownload extends pulumi.CustomResource {
     StreamDownloadArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamDownload:StreamDownload',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/streamDownload:StreamDownload',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    audio = registerOutput<StreamDownloadAudio>('audio', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDownloadAudio.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    default_ = registerOutput<StreamDownloadDefault>('default', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDownloadDefault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audio = registerOutput<StreamDownloadAudio>(
+      'audio',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDownloadAudio.fromMap),
+    );
+    default_ = registerOutput<StreamDownloadDefault>(
+      'default',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDownloadDefault.fromMap),
+    );
     identifier = registerOutput<String>('identifier');
   }
 
@@ -177,14 +189,22 @@ class StreamDownload extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamDownload:StreamDownload',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/streamDownload:StreamDownload',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    audio = registerOutput<StreamDownloadAudio>('audio', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDownloadAudio.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    default_ = registerOutput<StreamDownloadDefault>('default', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDownloadDefault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audio = registerOutput<StreamDownloadAudio>(
+      'audio',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDownloadAudio.fromMap),
+    );
+    default_ = registerOutput<StreamDownloadDefault>(
+      'default',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDownloadDefault.fromMap),
+    );
     identifier = registerOutput<String>('identifier');
   }
 
@@ -198,8 +218,16 @@ class StreamDownload extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    audio = registerOutput<StreamDownloadAudio>('audio', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDownloadAudio.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    default_ = registerOutput<StreamDownloadDefault>('default', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamDownloadDefault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    audio = registerOutput<StreamDownloadAudio>(
+      'audio',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDownloadAudio.fromMap),
+    );
+    default_ = registerOutput<StreamDownloadDefault>(
+      'default',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamDownloadDefault.fromMap),
+    );
     identifier = registerOutput<String>('identifier');
   }
 }

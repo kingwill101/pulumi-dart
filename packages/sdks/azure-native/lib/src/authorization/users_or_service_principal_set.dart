@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The detail of a subject.
-class UsersOrServicePrincipalSet {
+class const UsersOrServicePrincipalSet({
   /// The display Name of the entity.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The object id of the entity.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The type of user.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [UsersOrServicePrincipalSet].
-  /// [displayName] The display Name of the entity.
-  /// [id] The object id of the entity.
-  /// [type] The type of user.
-  const UsersOrServicePrincipalSet({
-    this.displayName,
-    this.id,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,11 +21,14 @@ class UsersOrServicePrincipalSet {
     };
   }
 
-  factory UsersOrServicePrincipalSet.fromMap(Map<String, dynamic> map) {
-    return UsersOrServicePrincipalSet(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

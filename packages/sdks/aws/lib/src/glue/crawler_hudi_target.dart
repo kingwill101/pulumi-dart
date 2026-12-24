@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CrawlerHudiTarget {
+class const CrawlerHudiTarget({
   /// Name of the connection to use to connect to the Hudi target.
-  final pulumi.Input<String?>? connectionName;
+  final pulumi.Input<String?>? connectionName,
+
   /// List of glob patterns used to exclude from the crawl.
-  final pulumi.Input<List<String>?>? exclusions;
+  final pulumi.Input<List<String>?>? exclusions,
+
   /// Maximum depth of Amazon S3 paths that the crawler can traverse to discover the Hudi metadata folder in your Amazon S3 path. Used to limit the crawler run time. Valid values are between `1` and `20`.
-  final pulumi.Input<int> maximumTraversalDepth;
+  required final pulumi.Input<int> maximumTraversalDepth,
+
   /// One or more Amazon S3 paths that contains Hudi metadata folders as s3://bucket/prefix.
-  final pulumi.Input<List<String>> paths;
-
-  /// Creates a new [CrawlerHudiTarget].
-  /// [connectionName] Name of the connection to use to connect to the Hudi target.
-  /// [exclusions] List of glob patterns used to exclude from the crawl.
-  /// [maximumTraversalDepth] Maximum depth of Amazon S3 paths that the crawler can traverse to discover the Hudi metadata folder in your Amazon S3 path. Used to limit the crawler run time. Valid values are between `1` and `20`.
-  /// [paths] One or more Amazon S3 paths that contains Hudi metadata folders as s3://bucket/prefix.
-  const CrawlerHudiTarget({
-    this.connectionName,
-    this.exclusions,
-    required this.maximumTraversalDepth,
-    required this.paths,
-  });
-
+  required final pulumi.Input<List<String>> paths,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': ?connectionName,
@@ -33,12 +24,24 @@ class CrawlerHudiTarget {
     };
   }
 
-  factory CrawlerHudiTarget.fromMap(Map<String, dynamic> map) {
-    return CrawlerHudiTarget(
-      connectionName: (() { final guardedValue = map['connectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exclusions: (() { final guardedValue = map['exclusions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maximumTraversalDepth: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maximumTraversalDepth'])),
-      paths: pulumi.Input.fromValue((map['paths'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeOptionalInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      exclusions: pulumi.decodeOptionalInput(
+        map['exclusions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maximumTraversalDepth: pulumi.decodeInput(
+        map['maximumTraversalDepth'],
+        pulumi.decodeInt,
+      ),
+      paths: pulumi.decodeInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

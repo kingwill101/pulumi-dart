@@ -9,19 +9,16 @@ class DeploymentSettingsCacheOptions {
 
   /// Creates a new [DeploymentSettingsCacheOptions].
   /// [enable] Enable dependency caching
-  DeploymentSettingsCacheOptions({
-    pulumi.Input<bool?>? enable,
-  }) : enable = enable ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool?>? enable})
+    : enable = enable ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enable': ?enable,
-    };
+    return <String, dynamic>{'enable': ?enable};
   }
 
-  factory DeploymentSettingsCacheOptions.fromMap(Map<String, dynamic> map) {
-    return DeploymentSettingsCacheOptions(
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
     );
   }
 }

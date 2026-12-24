@@ -2,33 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigMasterFlexibleConfig {
+class const ClusterClusterConfigMasterFlexibleConfig({
   /// The boot disk size in GB.
   /// Changing this forces a new resource to be created.
   /// - - -
-  final pulumi.Input<int?>? bootDiskSizeGb;
+  final pulumi.Input<int?>? bootDiskSizeGb,
+
   /// The number of vCPUs per instance. Must be a power of 2
   /// (2, 4, 8, 16, or 32). Changing this forces a new resource to be created.
-  final pulumi.Input<int> coreCount;
+  required final pulumi.Input<int> coreCount,
+
   /// Controls the hardware class for the flexible instance group.
   /// Allowed values are `"STANDARD"` and `"PERFORMANCE"`. Defaults to `"STANDARD"`.
   /// Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? hardwareClass;
+  final pulumi.Input<String?>? hardwareClass,
+
   /// Must be `1`. Defaults to `1`. Changing this forces a new resource to be created.
-  final pulumi.Input<int?>? numInstances;
-
-  /// Creates a new [ClusterClusterConfigMasterFlexibleConfig].
-  /// [bootDiskSizeGb] The boot disk size in GB.
-  /// [coreCount] The number of vCPUs per instance. Must be a power of 2
-  /// [hardwareClass] Controls the hardware class for the flexible instance group.
-  /// [numInstances] Must be `1`. Defaults to `1`. Changing this forces a new resource to be created.
-  const ClusterClusterConfigMasterFlexibleConfig({
-    this.bootDiskSizeGb,
-    required this.coreCount,
-    this.hardwareClass,
-    this.numInstances,
-  });
-
+  final pulumi.Input<int?>? numInstances,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bootDiskSizeGb': ?bootDiskSizeGb,
@@ -38,12 +29,21 @@ class ClusterClusterConfigMasterFlexibleConfig {
     };
   }
 
-  factory ClusterClusterConfigMasterFlexibleConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigMasterFlexibleConfig(
-      bootDiskSizeGb: (() { final guardedValue = map['bootDiskSizeGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      coreCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['coreCount'])),
-      hardwareClass: (() { final guardedValue = map['hardwareClass']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numInstances: (() { final guardedValue = map['numInstances']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bootDiskSizeGb: pulumi.decodeOptionalInput(
+        map['bootDiskSizeGb'],
+        pulumi.decodeInt,
+      ),
+      coreCount: pulumi.decodeInput(map['coreCount'], pulumi.decodeInt),
+      hardwareClass: pulumi.decodeOptionalInput(
+        map['hardwareClass'],
+        pulumi.decodeString,
+      ),
+      numInstances: pulumi.decodeOptionalInput(
+        map['numInstances'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

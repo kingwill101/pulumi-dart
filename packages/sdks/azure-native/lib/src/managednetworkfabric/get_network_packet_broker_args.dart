@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkPacketBroker.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_network_packet_broker_args_doc}
-class GetNetworkPacketBrokerArgs {
+class const GetNetworkPacketBrokerArgs({
   /// Name of the Network Packet Broker.
-  final pulumi.Input<String> networkPacketBrokerName;
+  required final pulumi.Input<String> networkPacketBrokerName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkPacketBrokerArgs].
-  /// [networkPacketBrokerName] Name of the Network Packet Broker.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkPacketBrokerArgs({
-    required this.networkPacketBrokerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkPacketBrokerName': networkPacketBrokerName,
@@ -27,10 +20,16 @@ class GetNetworkPacketBrokerArgs {
     };
   }
 
-  factory GetNetworkPacketBrokerArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkPacketBrokerArgs(
-      networkPacketBrokerName: pulumi.Input.fromValue(map['networkPacketBrokerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkPacketBrokerName: pulumi.decodeInput(
+        map['networkPacketBrokerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

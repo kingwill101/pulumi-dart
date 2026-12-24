@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// mode configures the logs routing mode.
-enum FleetObservabilityRoutingConfigMode implements pulumi.PulumiEnum<String> {
+enum FleetObservabilityRoutingConfigMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   modeUnspecified("MODE_UNSPECIFIED"),
   copy("COPY"),
   move("MOVE");
 
-  const FleetObservabilityRoutingConfigMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FleetObservabilityRoutingConfigMode fromValue(String value) {
-    for (final item in FleetObservabilityRoutingConfigMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FleetObservabilityRoutingConfigMode value: $value');
-  }
+  static FleetObservabilityRoutingConfigMode fromValue(String value) =>
+      switch (value) {
+        "MODE_UNSPECIFIED" => .modeUnspecified,
+        "COPY" => .copy,
+        "MOVE" => .move,
+        _ => throw ArgumentError(
+          'Unknown FleetObservabilityRoutingConfigMode value: $value',
+        ),
+      };
 }

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNotificationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_notification_policy_get_notification_policy_args_doc}
-class GetNotificationPolicyArgs {
+class const GetNotificationPolicyArgs({
   /// The account id
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The unique identifier of a notification policy
-  final pulumi.Input<String> policyId;
-
-  /// Creates a new [GetNotificationPolicyArgs].
-  /// [accountId] The account id
-  /// [policyId] The unique identifier of a notification policy
-  const GetNotificationPolicyArgs({
-    this.accountId,
-    required this.policyId,
-  });
-
+  required final pulumi.Input<String> policyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'policyId': policyId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'policyId': policyId};
   }
 
-  factory GetNotificationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetNotificationPolicyArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_iam_member_args.dart';
 import 'namespace_iam_member_condition.dart';
 import 'namespace_iam_member_state.dart';
@@ -920,8 +921,10 @@ import 'namespace_iam_member_state.dart';
 /// full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
 class NamespaceIamMember extends pulumi.CustomResource {
   late final pulumi.Output<NamespaceIamMemberCondition?> condition;
+
   /// (Computed) The etag of the IAM policy.
   late final pulumi.Output<String> etag;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -935,8 +938,10 @@ class NamespaceIamMember extends pulumi.CustomResource {
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
   late final pulumi.Output<String> member;
+
   /// Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> name;
+
   /// The role that should be applied. Only one
   /// `gcp.servicedirectory.NamespaceIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
@@ -951,12 +956,16 @@ class NamespaceIamMember extends pulumi.CustomResource {
     NamespaceIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicedirectory/namespaceIamMember:NamespaceIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<NamespaceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:servicedirectory/namespaceIamMember:NamespaceIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<NamespaceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamespaceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     this.name = registerOutput<String>('name');
@@ -982,12 +991,16 @@ class NamespaceIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicedirectory/namespaceIamMember:NamespaceIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<NamespaceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:servicedirectory/namespaceIamMember:NamespaceIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<NamespaceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamespaceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
     this.name = registerOutput<String>('name');
@@ -1003,10 +1016,14 @@ class NamespaceIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<NamespaceIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<NamespaceIamMemberCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamespaceIamMemberCondition.fromMap),
+    );
     etag = registerOutput<String>('etag');
     member = registerOutput<String>('member');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     role = registerOutput<String>('role');
   }
 }

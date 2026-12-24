@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authentication_strength_policy_x509_combination_configuration_args.dart';
 import 'authentication_strength_policy_x509_combination_configuration_state.dart';
 
@@ -274,13 +275,17 @@ import 'authentication_strength_policy_x509_combination_configuration_state.dart
 /// ```sh
 /// $ pulumi import azuread:index/authenticationStrengthPolicyX509CombinationConfiguration:AuthenticationStrengthPolicyX509CombinationConfiguration example /policies/authenticationStrengthPolicies/00000000-0000-0000-0000-000000000000/combinationConfigurations/11111111-1111-1111-1111-111111111111
 /// ```
-class AuthenticationStrengthPolicyX509CombinationConfiguration extends pulumi.CustomResource {
+class AuthenticationStrengthPolicyX509CombinationConfiguration
+    extends pulumi.CustomResource {
   /// A set of allowed certificate issuer subject key identifier (SKI) values. At least one of `allowedIssuerSkis` or `allowedPolicyOids` must be specified.
   late final pulumi.Output<List<String>?> allowedIssuerSkis;
+
   /// A set of allowed certificate policy OIDs. At least one of `allowedIssuerSkis` or `allowedPolicyOids` must be specified.
   late final pulumi.Output<List<String>?> allowedPolicyOids;
+
   /// A set of x509 certificate authentication method combinations this configuration applies to. Possible values are `x509CertificateSingleFactor` and `x509CertificateMultiFactor`.
   late final pulumi.Output<List<String>> appliesToCombinations;
+
   /// The object ID of the authentication strength policy to which this combination configuration applies. Changing this field forces a new resource to be created.
   ///
   /// &gt; Each combination specified in `appliesToCombinations` must also be specified in the `allowedCombinations` of the associated authentication strength policy, otherwise the API rejects the combination configuration.
@@ -295,15 +300,35 @@ class AuthenticationStrengthPolicyX509CombinationConfiguration extends pulumi.Cu
     AuthenticationStrengthPolicyX509CombinationConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/authenticationStrengthPolicyX509CombinationConfiguration:AuthenticationStrengthPolicyX509CombinationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    allowedIssuerSkis = registerOutput<List<String>?>('allowedIssuerSkis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedPolicyOids = registerOutput<List<String>?>('allowedPolicyOids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    appliesToCombinations = registerOutput<List<String>>('appliesToCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');
+         'azuread:index/authenticationStrengthPolicyX509CombinationConfiguration:AuthenticationStrengthPolicyX509CombinationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    allowedIssuerSkis = registerOutput<List<String>?>(
+      'allowedIssuerSkis',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedPolicyOids = registerOutput<List<String>?>(
+      'allowedPolicyOids',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    appliesToCombinations = registerOutput<List<String>>(
+      'appliesToCombinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationStrengthPolicyId = registerOutput<String>(
+      'authenticationStrengthPolicyId',
+    );
   }
 
   /// Gets an existing [AuthenticationStrengthPolicyX509CombinationConfiguration] resource's state with the given [name] and [id].
@@ -325,15 +350,35 @@ class AuthenticationStrengthPolicyX509CombinationConfiguration extends pulumi.Cu
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/authenticationStrengthPolicyX509CombinationConfiguration:AuthenticationStrengthPolicyX509CombinationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedIssuerSkis = registerOutput<List<String>?>('allowedIssuerSkis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedPolicyOids = registerOutput<List<String>?>('allowedPolicyOids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    appliesToCombinations = registerOutput<List<String>>('appliesToCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');
+         'azuread:index/authenticationStrengthPolicyX509CombinationConfiguration:AuthenticationStrengthPolicyX509CombinationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedIssuerSkis = registerOutput<List<String>?>(
+      'allowedIssuerSkis',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedPolicyOids = registerOutput<List<String>?>(
+      'allowedPolicyOids',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    appliesToCombinations = registerOutput<List<String>>(
+      'appliesToCombinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationStrengthPolicyId = registerOutput<String>(
+      'authenticationStrengthPolicyId',
+    );
   }
 
   /// Creates a typed reference to an existing [AuthenticationStrengthPolicyX509CombinationConfiguration] resource.
@@ -345,9 +390,29 @@ class AuthenticationStrengthPolicyX509CombinationConfiguration extends pulumi.Cu
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowedIssuerSkis = registerOutput<List<String>?>('allowedIssuerSkis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedPolicyOids = registerOutput<List<String>?>('allowedPolicyOids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    appliesToCombinations = registerOutput<List<String>>('appliesToCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');
+    allowedIssuerSkis = registerOutput<List<String>?>(
+      'allowedIssuerSkis',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedPolicyOids = registerOutput<List<String>?>(
+      'allowedPolicyOids',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    appliesToCombinations = registerOutput<List<String>>(
+      'appliesToCombinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    authenticationStrengthPolicyId = registerOutput<String>(
+      'authenticationStrengthPolicyId',
+    );
   }
 }

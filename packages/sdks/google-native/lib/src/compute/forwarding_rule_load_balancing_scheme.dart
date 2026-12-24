@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the forwarding rule type. For more information about forwarding rules, refer to Forwarding rule concepts.
-enum ForwardingRuleLoadBalancingScheme implements pulumi.PulumiEnum<String> {
+enum ForwardingRuleLoadBalancingScheme(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   external("EXTERNAL"),
   externalManaged("EXTERNAL_MANAGED"),
   internal("INTERNAL"),
@@ -9,16 +10,16 @@ enum ForwardingRuleLoadBalancingScheme implements pulumi.PulumiEnum<String> {
   internalSelfManaged("INTERNAL_SELF_MANAGED"),
   invalid("INVALID");
 
-  const ForwardingRuleLoadBalancingScheme(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ForwardingRuleLoadBalancingScheme fromValue(String value) {
-    for (final item in ForwardingRuleLoadBalancingScheme.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ForwardingRuleLoadBalancingScheme value: $value');
-  }
+  static ForwardingRuleLoadBalancingScheme fromValue(String value) =>
+      switch (value) {
+        "EXTERNAL" => .external,
+        "EXTERNAL_MANAGED" => .externalManaged,
+        "INTERNAL" => .internal,
+        "INTERNAL_MANAGED" => .internalManaged,
+        "INTERNAL_SELF_MANAGED" => .internalSelfManaged,
+        "INVALID" => .invalid,
+        _ => throw ArgumentError(
+          'Unknown ForwardingRuleLoadBalancingScheme value: $value',
+        ),
+      };
 }

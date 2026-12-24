@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_capability_host_args.dart';
 import 'get_account_capability_host_result.dart';
@@ -74,11 +75,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Azure Resource Manager resource envelope.
@@ -105,11 +108,13 @@ pulumi.Output<GetAccountCapabilityHostResult> getAccountCapabilityHostOutput(
   GetAccountCapabilityHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getAccountCapabilityHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountCapabilityHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getAccountCapabilityHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountCapabilityHostResult.fromMap);
 }
 
 /// Connection base resource schema.
@@ -136,11 +141,13 @@ pulumi.Output<GetAccountConnectionResult> getAccountConnectionOutput(
   GetAccountConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getAccountConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getAccountConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountConnectionResult.fromMap);
 }
 
 /// Gets an Agent Application by name.
@@ -167,11 +174,13 @@ pulumi.Output<GetAgentApplicationResult> getAgentApplicationOutput(
   GetAgentApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getAgentApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getAgentApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentApplicationResult.fromMap);
 }
 
 /// Gets an Agent Deployment by name.
@@ -198,11 +207,13 @@ pulumi.Output<GetAgentDeploymentResult> getAgentDeploymentOutput(
   GetAgentDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getAgentDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getAgentDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentDeploymentResult.fromMap);
 }
 
 /// Gets the specified commitmentPlans associated with the Cognitive Services account.
@@ -229,11 +240,13 @@ pulumi.Output<GetCommitmentPlanResult> getCommitmentPlanOutput(
   GetCommitmentPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getCommitmentPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommitmentPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getCommitmentPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommitmentPlanResult.fromMap);
 }
 
 /// Gets the association of the Cognitive Services commitment plan.
@@ -256,15 +269,18 @@ Future<GetCommitmentPlanAssociationResult> getCommitmentPlanAssociation(
   return GetCommitmentPlanAssociationResult.fromMap(result);
 }
 
-pulumi.Output<GetCommitmentPlanAssociationResult> getCommitmentPlanAssociationOutput(
+pulumi.Output<GetCommitmentPlanAssociationResult>
+getCommitmentPlanAssociationOutput(
   GetCommitmentPlanAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getCommitmentPlanAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCommitmentPlanAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getCommitmentPlanAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCommitmentPlanAssociationResult.fromMap);
 }
 
 /// Gets the specified deployments associated with the Cognitive Services account.
@@ -291,11 +307,13 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
   GetDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResult.fromMap);
 }
 
 /// Gets the specified EncryptionScope associated with the Cognitive Services account.
@@ -322,11 +340,13 @@ pulumi.Output<GetEncryptionScopeResult> getEncryptionScopeOutput(
   GetEncryptionScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getEncryptionScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEncryptionScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getEncryptionScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEncryptionScopeResult.fromMap);
 }
 
 /// Get API for managed network settings of a cognitive services account.
@@ -353,11 +373,13 @@ pulumi.Output<GetManagedNetworkSettingResult> getManagedNetworkSettingOutput(
   GetManagedNetworkSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getManagedNetworkSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedNetworkSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getManagedNetworkSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedNetworkSettingResult.fromMap);
 }
 
 /// The GET API for retrieving a single outbound rule of the managed network associated with the cognitive services account.
@@ -384,11 +406,13 @@ pulumi.Output<GetOutboundRuleResult> getOutboundRuleOutput(
   GetOutboundRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getOutboundRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutboundRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getOutboundRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutboundRuleResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the Cognitive Services account.
@@ -411,15 +435,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Returns a Cognitive Services project specified by the parameters.
@@ -446,11 +473,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Azure Resource Manager resource envelope for Project CapabilityHost.
@@ -477,11 +506,13 @@ pulumi.Output<GetProjectCapabilityHostResult> getProjectCapabilityHostOutput(
   GetProjectCapabilityHostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getProjectCapabilityHost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCapabilityHostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getProjectCapabilityHost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCapabilityHostResult.fromMap);
 }
 
 /// Connection base resource schema.
@@ -508,11 +539,13 @@ pulumi.Output<GetProjectConnectionResult> getProjectConnectionOutput(
   GetProjectConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getProjectConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getProjectConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectConnectionResult.fromMap);
 }
 
 /// Gets the specified custom blocklist associated with the Azure OpenAI account.
@@ -539,11 +572,13 @@ pulumi.Output<GetRaiBlocklistResult> getRaiBlocklistOutput(
   GetRaiBlocklistArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getRaiBlocklist',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRaiBlocklistResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getRaiBlocklist',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRaiBlocklistResult.fromMap);
 }
 
 /// Gets the specified custom blocklist Item associated with the custom blocklist.
@@ -570,11 +605,13 @@ pulumi.Output<GetRaiBlocklistItemResult> getRaiBlocklistItemOutput(
   GetRaiBlocklistItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getRaiBlocklistItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRaiBlocklistItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getRaiBlocklistItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRaiBlocklistItemResult.fromMap);
 }
 
 /// Gets the specified external safety provider associated with the Subscription
@@ -597,15 +634,18 @@ Future<GetRaiExternalSafetyProviderResult> getRaiExternalSafetyProvider(
   return GetRaiExternalSafetyProviderResult.fromMap(result);
 }
 
-pulumi.Output<GetRaiExternalSafetyProviderResult> getRaiExternalSafetyProviderOutput(
+pulumi.Output<GetRaiExternalSafetyProviderResult>
+getRaiExternalSafetyProviderOutput(
   GetRaiExternalSafetyProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getRaiExternalSafetyProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRaiExternalSafetyProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getRaiExternalSafetyProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRaiExternalSafetyProviderResult.fromMap);
 }
 
 /// Gets the specified Content Filters associated with the Azure OpenAI account.
@@ -632,11 +672,13 @@ pulumi.Output<GetRaiPolicyResult> getRaiPolicyOutput(
   GetRaiPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getRaiPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRaiPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getRaiPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRaiPolicyResult.fromMap);
 }
 
 /// Gets the specified RAI Tool Label associated with the Azure OpenAI account.
@@ -663,11 +705,13 @@ pulumi.Output<GetRaiToolLabelResult> getRaiToolLabelOutput(
   GetRaiToolLabelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getRaiToolLabel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRaiToolLabelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getRaiToolLabel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRaiToolLabelResult.fromMap);
 }
 
 /// Gets the specified custom topic associated with the Azure OpenAI account.
@@ -694,11 +738,13 @@ pulumi.Output<GetRaiTopicResult> getRaiTopicOutput(
   GetRaiTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getRaiTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRaiTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getRaiTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRaiTopicResult.fromMap);
 }
 
 /// Returns a Cognitive Services commitment plan specified by the parameters.
@@ -725,11 +771,13 @@ pulumi.Output<GetSharedCommitmentPlanResult> getSharedCommitmentPlanOutput(
   GetSharedCommitmentPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getSharedCommitmentPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedCommitmentPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getSharedCommitmentPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedCommitmentPlanResult.fromMap);
 }
 
 /// Gets the specified Content Filters associated with the Subscription.
@@ -756,11 +804,13 @@ pulumi.Output<GetSubscriptionRaiPolicyResult> getSubscriptionRaiPolicyOutput(
   GetSubscriptionRaiPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:getSubscriptionRaiPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionRaiPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:getSubscriptionRaiPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionRaiPolicyResult.fromMap);
 }
 
 /// Lists the account keys for the specified Cognitive Services account.
@@ -787,11 +837,13 @@ pulumi.Output<ListAccountKeysResult> listAccountKeysOutput(
   ListAccountKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:listAccountKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAccountKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:listAccountKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAccountKeysResult.fromMap);
 }
 
 /// Lists agents for an Agent Application.
@@ -814,13 +866,16 @@ Future<ListAgentApplicationAgentsResult> listAgentApplicationAgents(
   return ListAgentApplicationAgentsResult.fromMap(result);
 }
 
-pulumi.Output<ListAgentApplicationAgentsResult> listAgentApplicationAgentsOutput(
+pulumi.Output<ListAgentApplicationAgentsResult>
+listAgentApplicationAgentsOutput(
   ListAgentApplicationAgentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cognitiveservices:listAgentApplicationAgents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAgentApplicationAgentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cognitiveservices:listAgentApplicationAgents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAgentApplicationAgentsResult.fromMap);
 }

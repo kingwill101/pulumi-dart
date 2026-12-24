@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_service_args.dart';
 import 'app_service_auth_settings.dart';
 import 'app_service_backup.dart';
@@ -362,56 +363,82 @@ import 'app_service_storage_account.dart';
 class AppService extends pulumi.CustomResource {
   /// The ID of the App Service Plan within which to create this App Service.
   late final pulumi.Output<String> appServicePlanId;
+
   /// A key-value pair of App Settings.
   late final pulumi.Output<Map<String, String>> appSettings;
+
   /// A `authSettings` block as defined below.
   late final pulumi.Output<AppServiceAuthSettings> authSettings;
+
   /// A `backup` block as defined below.
   late final pulumi.Output<AppServiceBackup?> backup;
+
   /// Should the App Service send session affinity cookies, which route client requests in the same session to the same instance?
   late final pulumi.Output<bool?> clientAffinityEnabled;
+
   /// Does the App Service require client certificates for incoming requests? Defaults to `false`.
   late final pulumi.Output<bool?> clientCertEnabled;
+
   /// Mode of client certificates for this App Service. Possible values are `Required`, `Optional` and `OptionalInteractiveUser`. If this parameter is set, `clientCertEnabled` must be set to `true`, otherwise this parameter is ignored.
   late final pulumi.Output<String> clientCertMode;
+
   /// One or more `connectionString` blocks as defined below.
   late final pulumi.Output<List<AppServiceConnectionString>> connectionStrings;
+
   /// An identifier used by App Service to perform domain ownership verification via DNS TXT record.
   late final pulumi.Output<String> customDomainVerificationId;
+
   /// The Default Hostname associated with the App Service - such as `mysite.azurewebsites.net`
   late final pulumi.Output<String> defaultSiteHostname;
+
   /// Is the App Service Enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Can the App Service only be accessed via HTTPS? Defaults to `false`.
   late final pulumi.Output<bool?> httpsOnly;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AppServiceIdentity?> identity;
+
   /// The User Assigned Identity Id used for looking up KeyVault secrets. The identity must be assigned to the application. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity)
   late final pulumi.Output<String> keyVaultReferenceIdentityId;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `logs` block as defined below.
   late final pulumi.Output<AppServiceLogs> logs;
+
   /// Specifies the name of the App Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of outbound IP addresses - such as `["52.23.25.3", "52.143.43.12"]`
   late final pulumi.Output<List<String>> outboundIpAddressLists;
+
   /// A comma separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12`
   late final pulumi.Output<String> outboundIpAddresses;
+
   /// A list of outbound IP addresses - such as `["52.23.25.3", "52.143.43.12", "52.143.43.17"]` - not all of which are necessarily in use. Superset of `outboundIpAddressList`.
   late final pulumi.Output<List<String>> possibleOutboundIpAddressLists;
+
   /// A comma separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12,52.143.43.17` - not all of which are necessarily in use. Superset of `outboundIpAddresses`.
   late final pulumi.Output<String> possibleOutboundIpAddresses;
+
   /// The name of the resource group in which to create the App Service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `siteConfig` block as defined below.
   late final pulumi.Output<AppServiceSiteConfig> siteConfig;
+
   /// A `siteCredential` block as defined below, which contains the site-level credentials used to publish to this App Service.
   late final pulumi.Output<List<AppServiceSiteCredential>> siteCredentials;
+
   /// A `sourceControl` block as defined below.
   late final pulumi.Output<AppServiceSourceControl> sourceControl;
+
   /// One or more `storageAccount` blocks as defined below.
   late final pulumi.Output<List<AppServiceStorageAccount>> storageAccounts;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -424,38 +451,113 @@ class AppService extends pulumi.CustomResource {
     AppServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/appService:AppService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appservice/appService:AppService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     appServicePlanId = registerOutput<String>('appServicePlanId');
-    appSettings = registerOutput<Map<String, String>>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<AppServiceAuthSettings>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<AppServiceBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<AppServiceAuthSettings>(
+      'authSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceAuthSettings.fromMap),
+    );
+    backup = registerOutput<AppServiceBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceBackup.fromMap),
+    );
     clientAffinityEnabled = registerOutput<bool?>('clientAffinityEnabled');
     clientCertEnabled = registerOutput<bool?>('clientCertEnabled');
     clientCertMode = registerOutput<String>('clientCertMode');
-    connectionStrings = registerOutput<List<AppServiceConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceConnectionString>(guardedValue, (value) => AppServiceConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId');
+    connectionStrings = registerOutput<List<AppServiceConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceConnectionString.fromMap),
+      ),
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+    );
     defaultSiteHostname = registerOutput<String>('defaultSiteHostname');
     enabled = registerOutput<bool?>('enabled');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<AppServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<AppServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     location = registerOutput<String>('location');
-    logs = registerOutput<AppServiceLogs>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceLogs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logs = registerOutput<AppServiceLogs>(
+      'logs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceLogs.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    siteConfig = registerOutput<AppServiceSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<AppServiceSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceSiteCredential>(guardedValue, (value) => AppServiceSiteCredential.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceControl = registerOutput<AppServiceSourceControl>('sourceControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceSourceControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<AppServiceStorageAccount>>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceStorageAccount>(guardedValue, (value) => AppServiceStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    siteConfig = registerOutput<AppServiceSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<AppServiceSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceSiteCredential.fromMap),
+      ),
+    );
+    sourceControl = registerOutput<AppServiceSourceControl>(
+      'sourceControl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceSourceControl.fromMap),
+    );
+    storageAccounts = registerOutput<List<AppServiceStorageAccount>>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AppService] resource's state with the given [name] and [id].
@@ -477,38 +579,113 @@ class AppService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/appService:AppService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/appService:AppService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appServicePlanId = registerOutput<String>('appServicePlanId');
-    appSettings = registerOutput<Map<String, String>>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<AppServiceAuthSettings>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<AppServiceBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<AppServiceAuthSettings>(
+      'authSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceAuthSettings.fromMap),
+    );
+    backup = registerOutput<AppServiceBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceBackup.fromMap),
+    );
     clientAffinityEnabled = registerOutput<bool?>('clientAffinityEnabled');
     clientCertEnabled = registerOutput<bool?>('clientCertEnabled');
     clientCertMode = registerOutput<String>('clientCertMode');
-    connectionStrings = registerOutput<List<AppServiceConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceConnectionString>(guardedValue, (value) => AppServiceConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId');
+    connectionStrings = registerOutput<List<AppServiceConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceConnectionString.fromMap),
+      ),
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+    );
     defaultSiteHostname = registerOutput<String>('defaultSiteHostname');
     enabled = registerOutput<bool?>('enabled');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<AppServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<AppServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     location = registerOutput<String>('location');
-    logs = registerOutput<AppServiceLogs>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceLogs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logs = registerOutput<AppServiceLogs>(
+      'logs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceLogs.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    siteConfig = registerOutput<AppServiceSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<AppServiceSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceSiteCredential>(guardedValue, (value) => AppServiceSiteCredential.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceControl = registerOutput<AppServiceSourceControl>('sourceControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceSourceControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<AppServiceStorageAccount>>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceStorageAccount>(guardedValue, (value) => AppServiceStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    siteConfig = registerOutput<AppServiceSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<AppServiceSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceSiteCredential.fromMap),
+      ),
+    );
+    sourceControl = registerOutput<AppServiceSourceControl>(
+      'sourceControl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceSourceControl.fromMap),
+    );
+    storageAccounts = registerOutput<List<AppServiceStorageAccount>>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AppService] resource.
@@ -521,31 +698,106 @@ class AppService extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     appServicePlanId = registerOutput<String>('appServicePlanId');
-    appSettings = registerOutput<Map<String, String>>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<AppServiceAuthSettings>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<AppServiceBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<AppServiceAuthSettings>(
+      'authSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceAuthSettings.fromMap),
+    );
+    backup = registerOutput<AppServiceBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceBackup.fromMap),
+    );
     clientAffinityEnabled = registerOutput<bool?>('clientAffinityEnabled');
     clientCertEnabled = registerOutput<bool?>('clientCertEnabled');
     clientCertMode = registerOutput<String>('clientCertMode');
-    connectionStrings = registerOutput<List<AppServiceConnectionString>>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceConnectionString>(guardedValue, (value) => AppServiceConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId');
+    connectionStrings = registerOutput<List<AppServiceConnectionString>>(
+      'connectionStrings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceConnectionString.fromMap),
+      ),
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+    );
     defaultSiteHostname = registerOutput<String>('defaultSiteHostname');
     enabled = registerOutput<bool?>('enabled');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<AppServiceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<AppServiceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceIdentity.fromMap),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     location = registerOutput<String>('location');
-    logs = registerOutput<AppServiceLogs>('logs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceLogs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logs = registerOutput<AppServiceLogs>(
+      'logs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceLogs.fromMap),
+    );
+    name = registerOutput<String>('name');
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    siteConfig = registerOutput<AppServiceSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<AppServiceSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceSiteCredential>(guardedValue, (value) => AppServiceSiteCredential.fromMap((value as Map).cast<String, dynamic>())); });
-    sourceControl = registerOutput<AppServiceSourceControl>('sourceControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppServiceSourceControl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<AppServiceStorageAccount>>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppServiceStorageAccount>(guardedValue, (value) => AppServiceStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    siteConfig = registerOutput<AppServiceSiteConfig>(
+      'siteConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceSiteConfig.fromMap),
+    );
+    siteCredentials = registerOutput<List<AppServiceSiteCredential>>(
+      'siteCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceSiteCredential.fromMap),
+      ),
+    );
+    sourceControl = registerOutput<AppServiceSourceControl>(
+      'sourceControl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppServiceSourceControl.fromMap),
+    );
+    storageAccounts = registerOutput<List<AppServiceStorageAccount>>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppServiceStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

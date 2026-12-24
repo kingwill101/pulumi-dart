@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication info when authType is EasyAuth Microsoft Entra ID
-class EasyAuthMicrosoftEntraIDAuthInfo {
+class const EasyAuthMicrosoftEntraIDAuthInfo({
   /// Optional. Indicates how to configure authentication. If optInAllAuth, service linker configures authentication such as enabling identity on source resource and granting RBAC roles. If optOutAllAuth, opt out authentication setup. Default is optInAllAuth.
-  final pulumi.Input<dynamic>? authMode;
+  final pulumi.Input<dynamic>? authMode,
+
   /// The authentication type.
   /// Expected value is 'easyAuthMicrosoftEntraID'.
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// Application clientId for EasyAuth Microsoft Entra ID.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Indicates whether to clean up previous operation when Linker is updating or deleting
-  final pulumi.Input<dynamic>? deleteOrUpdateBehavior;
+  final pulumi.Input<dynamic>? deleteOrUpdateBehavior,
+
   /// Application Secret for EasyAuth Microsoft Entra ID.
-  final pulumi.Input<String?>? secret;
-
-  /// Creates a new [EasyAuthMicrosoftEntraIDAuthInfo].
-  /// [authMode] Optional. Indicates how to configure authentication. If optInAllAuth, service linker configures authentication such as enabling identity on source resource and granting RBAC roles. If optOutAllAuth, opt out authentication setup. Default is optInAllAuth.
-  /// [authType] The authentication type.
-  /// [clientId] Application clientId for EasyAuth Microsoft Entra ID.
-  /// [deleteOrUpdateBehavior] Indicates whether to clean up previous operation when Linker is updating or deleting
-  /// [secret] Application Secret for EasyAuth Microsoft Entra ID.
-  const EasyAuthMicrosoftEntraIDAuthInfo({
-    this.authMode,
-    required this.authType,
-    this.clientId,
-    this.deleteOrUpdateBehavior,
-    this.secret,
-  });
-
+  final pulumi.Input<String?>? secret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authMode': ?authMode,
@@ -40,13 +30,19 @@ class EasyAuthMicrosoftEntraIDAuthInfo {
     };
   }
 
-  factory EasyAuthMicrosoftEntraIDAuthInfo.fromMap(Map<String, dynamic> map) {
-    return EasyAuthMicrosoftEntraIDAuthInfo(
-      authMode: (() { final guardedValue = map['authMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deleteOrUpdateBehavior: (() { final guardedValue = map['deleteOrUpdateBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      secret: (() { final guardedValue = map['secret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authMode: pulumi.decodeOptionalInput(map['authMode'], (value) => value),
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      deleteOrUpdateBehavior: pulumi.decodeOptionalInput(
+        map['deleteOrUpdateBehavior'],
+        (value) => value,
+      ),
+      secret: pulumi.decodeOptionalInput(map['secret'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connected Partner Resource Properties
-class ConnectedPartnerResourcePropertiesResponse {
+class const ConnectedPartnerResourcePropertiesResponse({
   /// The azure resource Id of the deployment.
-  final pulumi.Input<String?>? azureResourceId;
+  final pulumi.Input<String?>? azureResourceId,
+
   /// The location of the deployment.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Elastic deployment name
-  final pulumi.Input<String?>? partnerDeploymentName;
+  final pulumi.Input<String?>? partnerDeploymentName,
+
   /// Deployment URL of the elasticsearch in Elastic cloud deployment.
-  final pulumi.Input<String?>? partnerDeploymentUri;
-
-  /// Creates a new [ConnectedPartnerResourcePropertiesResponse].
-  /// [azureResourceId] The azure resource Id of the deployment.
-  /// [location] The location of the deployment.
-  /// [partnerDeploymentName] Elastic deployment name
-  /// [partnerDeploymentUri] Deployment URL of the elasticsearch in Elastic cloud deployment.
-  const ConnectedPartnerResourcePropertiesResponse({
-    this.azureResourceId,
-    this.location,
-    this.partnerDeploymentName,
-    this.partnerDeploymentUri,
-  });
-
+  final pulumi.Input<String?>? partnerDeploymentUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureResourceId': ?azureResourceId,
@@ -34,12 +25,24 @@ class ConnectedPartnerResourcePropertiesResponse {
     };
   }
 
-  factory ConnectedPartnerResourcePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectedPartnerResourcePropertiesResponse(
-      azureResourceId: (() { final guardedValue = map['azureResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerDeploymentName: (() { final guardedValue = map['partnerDeploymentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerDeploymentUri: (() { final guardedValue = map['partnerDeploymentUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureResourceId: pulumi.decodeOptionalInput(
+        map['azureResourceId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      partnerDeploymentName: pulumi.decodeOptionalInput(
+        map['partnerDeploymentName'],
+        pulumi.decodeString,
+      ),
+      partnerDeploymentUri: pulumi.decodeOptionalInput(
+        map['partnerDeploymentUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

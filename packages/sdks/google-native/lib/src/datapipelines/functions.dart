@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_pipeline_args.dart';
 import 'get_pipeline_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<GetPipelineResult> getPipelineOutput(
   GetPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:datapipelines/v1:getPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:datapipelines/v1:getPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineResult.fromMap);
 }

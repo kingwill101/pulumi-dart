@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatabaseClusterBackupRestore {
+class const DatabaseClusterBackupRestore({
   /// The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-  final pulumi.Input<String?>? backupCreatedAt;
+  final pulumi.Input<String?>? backupCreatedAt,
+
   /// The name of an existing database cluster from which the backup will be restored.
-  final pulumi.Input<String> databaseName;
-
-  /// Creates a new [DatabaseClusterBackupRestore].
-  /// [backupCreatedAt] The timestamp of an existing database cluster backup in ISO8601 combined date and time format. The most recent backup will be used if excluded.
-  /// [databaseName] The name of an existing database cluster from which the backup will be restored.
-  const DatabaseClusterBackupRestore({
-    this.backupCreatedAt,
-    required this.databaseName,
-  });
-
+  required final pulumi.Input<String> databaseName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupCreatedAt': ?backupCreatedAt,
@@ -23,10 +16,16 @@ class DatabaseClusterBackupRestore {
     };
   }
 
-  factory DatabaseClusterBackupRestore.fromMap(Map<String, dynamic> map) {
-    return DatabaseClusterBackupRestore(
-      backupCreatedAt: (() { final guardedValue = map['backupCreatedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupCreatedAt: pulumi.decodeOptionalInput(
+        map['backupCreatedAt'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

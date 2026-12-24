@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ServerDnsAlias.
 /// {@endtemplate}
 /// {@macro pulumi_mssql_server_dns_alias_server_dns_alias_args_doc}
-class ServerDnsAliasArgs {
+class const ServerDnsAliasArgs({
   /// The ID of the mssql server. Changing this forces a new MSSQL Server DNS Alias to be created.
-  final pulumi.Input<String> mssqlServerId;
+  required final pulumi.Input<String> mssqlServerId,
+
   /// The name which should be used for this MSSQL Server DNS Alias. Changing this forces a new MSSQL Server DNS Alias to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ServerDnsAliasArgs].
-  /// [mssqlServerId] The ID of the mssql server. Changing this forces a new MSSQL Server DNS Alias to be created.
-  /// [name] The name which should be used for this MSSQL Server DNS Alias. Changing this forces a new MSSQL Server DNS Alias to be created.
-  const ServerDnsAliasArgs({
-    required this.mssqlServerId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mssqlServerId': mssqlServerId,
-      'name': ?name,
-    };
+    return <String, dynamic>{'mssqlServerId': mssqlServerId, 'name': ?name};
   }
 
-  factory ServerDnsAliasArgs.fromMap(Map<String, dynamic> map) {
-    return ServerDnsAliasArgs(
-      mssqlServerId: pulumi.Input.fromValue(map['mssqlServerId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mssqlServerId: pulumi.decodeInput(
+        map['mssqlServerId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

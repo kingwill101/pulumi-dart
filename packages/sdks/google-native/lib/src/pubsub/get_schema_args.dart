@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchema.
 /// {@endtemplate}
 /// {@macro pulumi_pubsub_v1_get_schema_args_doc}
-class GetSchemaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> schemaId;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetSchemaArgs].
-  /// [project] Optional.
-  /// [schemaId] Required.
-  /// [view] Optional.
-  const GetSchemaArgs({
-    this.project,
-    required this.schemaId,
-    this.view,
-  });
-
+class const GetSchemaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> schemaId,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,11 @@ class GetSchemaArgs {
     };
   }
 
-  factory GetSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetSchemaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

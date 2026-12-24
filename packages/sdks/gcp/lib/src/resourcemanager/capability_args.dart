@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Capability.
 /// {@endtemplate}
 /// {@macro pulumi_resourcemanager_capability_capability_args_doc}
-class CapabilityArgs {
+class const CapabilityArgs({
   /// Capability name that should be updated on the folder.
-  final pulumi.Input<String> capabilityName;
+  required final pulumi.Input<String> capabilityName,
+
   /// Folder on which Capability needs to be updated in the format folders/folder_id.
-  final pulumi.Input<String> parent;
+  required final pulumi.Input<String> parent,
+
   /// Capability Value.
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [CapabilityArgs].
-  /// [capabilityName] Capability name that should be updated on the folder.
-  /// [parent] Folder on which Capability needs to be updated in the format folders/folder_id.
-  /// [value] Capability Value.
-  const CapabilityArgs({
-    required this.capabilityName,
-    required this.parent,
-    required this.value,
-  });
-
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilityName': capabilityName,
@@ -32,11 +24,14 @@ class CapabilityArgs {
     };
   }
 
-  factory CapabilityArgs.fromMap(Map<String, dynamic> map) {
-    return CapabilityArgs(
-      capabilityName: pulumi.Input.fromValue(map['capabilityName'] as String),
-      parent: pulumi.Input.fromValue(map['parent'] as String),
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilityName: pulumi.decodeInput(
+        map['capabilityName'],
+        pulumi.decodeString,
+      ),
+      parent: pulumi.decodeInput(map['parent'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

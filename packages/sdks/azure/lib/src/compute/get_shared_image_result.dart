@@ -1,101 +1,72 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_shared_image_identifier.dart';
 import 'get_shared_image_purchase_plan.dart';
 
 /// Result data returned by getSharedImage.
-class GetSharedImageResult {
+class const GetSharedImageResult({
   /// Specifies if the Shared Image supports Accelerated Network.
-  final bool? acceleratedNetworkSupportEnabled;
-  final String? architecture;
+  final bool? acceleratedNetworkSupportEnabled,
+  final String? architecture,
+
   /// Specifies if Confidential Virtual Machines enabled. It will enable all the features of trusted, with higher confidentiality features for isolate machines or encrypted data. Available for Gen2 machines.
-  final bool? confidentialVmEnabled;
+  final bool? confidentialVmEnabled,
+
   /// Specifies if supports creation of both Confidential virtual machines and Gen2 virtual machines with standard security from a compatible Gen2 OS disk VHD or Gen2 Managed image.
-  final bool? confidentialVmSupported;
+  final bool? confidentialVmSupported,
+
   /// The description of this Shared Image.
-  final String? description;
+  final String? description,
+
   /// The End User Licence Agreement for the Shared Image.
-  final String? eula;
-  final String? galleryName;
+  final String? eula,
+  final String? galleryName,
+
   /// Specifies if the Shared Image supports hibernation.
-  final bool? hibernationEnabled;
+  final bool? hibernationEnabled,
+
   /// The generation of HyperV that the Virtual Machine used to create the Shared Image is based on.
-  final String? hyperVGeneration;
+  final String? hyperVGeneration,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// An `identifier` block as defined below.
-  final List<GetSharedImageIdentifier>? identifiers;
+  final List<GetSharedImageIdentifier>? identifiers,
+
   /// The supported Azure location where the Shared Image Gallery exists.
-  final String? location;
+  final String? location,
+
   /// (Required) The Purchase Plan Name for this Shared Image.
-  final String? name;
+  final String? name,
+
   /// The type of Operating System present in this Shared Image.
-  final String? osType;
+  final String? osType,
+
   /// The URI containing the Privacy Statement for this Shared Image.
-  final String? privacyStatementUri;
+  final String? privacyStatementUri,
+
   /// (Optional) A `purchasePlan` block as defined below.
-  final List<GetSharedImagePurchasePlan>? purchasePlans;
+  final List<GetSharedImagePurchasePlan>? purchasePlans,
+
   /// The URI containing the Release Notes for this Shared Image.
-  final String? releaseNoteUri;
-  final String? resourceGroupName;
+  final String? releaseNoteUri,
+  final String? resourceGroupName,
+
   /// Specifies that the Operating System used inside this Image has not been Generalized (for example, `sysprep` on Windows has not been run).
-  final bool? specialized;
+  final bool? specialized,
+
   /// A mapping of tags assigned to the Shared Image.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Specifies if Trusted Launch has to be enabled for the Virtual Machine created from the Shared Image.
-  final bool? trustedLaunchEnabled;
+  final bool? trustedLaunchEnabled,
+
   /// Specifies if supports creation of both Trusted Launch virtual machines and Gen2 virtual machines with standard security created from the Shared Image.
-  final bool? trustedLaunchSupported;
-
-  /// Creates a new [GetSharedImageResult].
-  /// [acceleratedNetworkSupportEnabled] Specifies if the Shared Image supports Accelerated Network.
-  /// [architecture] Optional.
-  /// [confidentialVmEnabled] Specifies if Confidential Virtual Machines enabled. It will enable all the features of trusted, with higher confidentiality features for isolate machines or encrypted data. Available for Gen2 machines.
-  /// [confidentialVmSupported] Specifies if supports creation of both Confidential virtual machines and Gen2 virtual machines with standard security from a compatible Gen2 OS disk VHD or Gen2 Managed image.
-  /// [description] The description of this Shared Image.
-  /// [eula] The End User Licence Agreement for the Shared Image.
-  /// [galleryName] Optional.
-  /// [hibernationEnabled] Specifies if the Shared Image supports hibernation.
-  /// [hyperVGeneration] The generation of HyperV that the Virtual Machine used to create the Shared Image is based on.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [identifiers] An `identifier` block as defined below.
-  /// [location] The supported Azure location where the Shared Image Gallery exists.
-  /// [name] (Required) The Purchase Plan Name for this Shared Image.
-  /// [osType] The type of Operating System present in this Shared Image.
-  /// [privacyStatementUri] The URI containing the Privacy Statement for this Shared Image.
-  /// [purchasePlans] (Optional) A `purchasePlan` block as defined below.
-  /// [releaseNoteUri] The URI containing the Release Notes for this Shared Image.
-  /// [resourceGroupName] Optional.
-  /// [specialized] Specifies that the Operating System used inside this Image has not been Generalized (for example, `sysprep` on Windows has not been run).
-  /// [tags] A mapping of tags assigned to the Shared Image.
-  /// [trustedLaunchEnabled] Specifies if Trusted Launch has to be enabled for the Virtual Machine created from the Shared Image.
-  /// [trustedLaunchSupported] Specifies if supports creation of both Trusted Launch virtual machines and Gen2 virtual machines with standard security created from the Shared Image.
-  const GetSharedImageResult({
-    this.acceleratedNetworkSupportEnabled,
-    this.architecture,
-    this.confidentialVmEnabled,
-    this.confidentialVmSupported,
-    this.description,
-    this.eula,
-    this.galleryName,
-    this.hibernationEnabled,
-    this.hyperVGeneration,
-    this.id,
-    this.identifiers,
-    this.location,
-    this.name,
-    this.osType,
-    this.privacyStatementUri,
-    this.purchasePlans,
-    this.releaseNoteUri,
-    this.resourceGroupName,
-    this.specialized,
-    this.tags,
-    this.trustedLaunchEnabled,
-    this.trustedLaunchSupported,
-  });
-
+  final bool? trustedLaunchSupported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratedNetworkSupportEnabled': ?acceleratedNetworkSupportEnabled,
@@ -108,12 +79,26 @@ class GetSharedImageResult {
       'hibernationEnabled': ?hibernationEnabled,
       'hyperVGeneration': ?hyperVGeneration,
       'id': ?id,
-      'identifiers': ?(() { final guardedValue = identifiers; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSharedImageIdentifier, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'identifiers': ?switch (identifiers) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetSharedImageIdentifier,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'location': ?location,
       'name': ?name,
       'osType': ?osType,
       'privacyStatementUri': ?privacyStatementUri,
-      'purchasePlans': ?(() { final guardedValue = purchasePlans; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSharedImagePurchasePlan, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'purchasePlans': ?switch (purchasePlans) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetSharedImagePurchasePlan,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'releaseNoteUri': ?releaseNoteUri,
       'resourceGroupName': ?resourceGroupName,
       'specialized': ?specialized,
@@ -123,30 +108,80 @@ class GetSharedImageResult {
     };
   }
 
-  factory GetSharedImageResult.fromMap(Map<String, dynamic> map) {
-    return GetSharedImageResult(
-      acceleratedNetworkSupportEnabled: (() { final guardedValue = map['acceleratedNetworkSupportEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      architecture: (() { final guardedValue = map['architecture']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      confidentialVmEnabled: (() { final guardedValue = map['confidentialVmEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      confidentialVmSupported: (() { final guardedValue = map['confidentialVmSupported']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eula: (() { final guardedValue = map['eula']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      galleryName: (() { final guardedValue = map['galleryName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hibernationEnabled: (() { final guardedValue = map['hibernationEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      hyperVGeneration: (() { final guardedValue = map['hyperVGeneration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identifiers: (() { final guardedValue = map['identifiers']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSharedImageIdentifier>(guardedValue, (value) => GetSharedImageIdentifier.fromMap((value as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privacyStatementUri: (() { final guardedValue = map['privacyStatementUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      purchasePlans: (() { final guardedValue = map['purchasePlans']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSharedImagePurchasePlan>(guardedValue, (value) => GetSharedImagePurchasePlan.fromMap((value as Map).cast<String, dynamic>())); })(),
-      releaseNoteUri: (() { final guardedValue = map['releaseNoteUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      specialized: (() { final guardedValue = map['specialized']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      trustedLaunchEnabled: (() { final guardedValue = map['trustedLaunchEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      trustedLaunchSupported: (() { final guardedValue = map['trustedLaunchSupported']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratedNetworkSupportEnabled: pulumi.decodeOptional(
+        map['acceleratedNetworkSupportEnabled'],
+        pulumi.decodeBool,
+      ),
+      architecture: pulumi.decodeOptional(
+        map['architecture'],
+        pulumi.decodeString,
+      ),
+      confidentialVmEnabled: pulumi.decodeOptional(
+        map['confidentialVmEnabled'],
+        pulumi.decodeBool,
+      ),
+      confidentialVmSupported: pulumi.decodeOptional(
+        map['confidentialVmSupported'],
+        pulumi.decodeBool,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      eula: pulumi.decodeOptional(map['eula'], pulumi.decodeString),
+      galleryName: pulumi.decodeOptional(
+        map['galleryName'],
+        pulumi.decodeString,
+      ),
+      hibernationEnabled: pulumi.decodeOptional(
+        map['hibernationEnabled'],
+        pulumi.decodeBool,
+      ),
+      hyperVGeneration: pulumi.decodeOptional(
+        map['hyperVGeneration'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identifiers: pulumi.decodeOptional(
+        map['identifiers'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetSharedImageIdentifier.fromMap),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      osType: pulumi.decodeOptional(map['osType'], pulumi.decodeString),
+      privacyStatementUri: pulumi.decodeOptional(
+        map['privacyStatementUri'],
+        pulumi.decodeString,
+      ),
+      purchasePlans: pulumi.decodeOptional(
+        map['purchasePlans'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetSharedImagePurchasePlan.fromMap),
+      ),
+      releaseNoteUri: pulumi.decodeOptional(
+        map['releaseNoteUri'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      specialized: pulumi.decodeOptional(map['specialized'], pulumi.decodeBool),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      trustedLaunchEnabled: pulumi.decodeOptional(
+        map['trustedLaunchEnabled'],
+        pulumi.decodeBool,
+      ),
+      trustedLaunchSupported: pulumi.decodeOptional(
+        map['trustedLaunchSupported'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

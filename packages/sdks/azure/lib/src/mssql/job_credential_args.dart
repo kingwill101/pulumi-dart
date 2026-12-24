@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for JobCredential.
 /// {@endtemplate}
 /// {@macro pulumi_mssql_job_credential_job_credential_args_doc}
-class JobCredentialArgs {
+class const JobCredentialArgs({
   /// The ID of the Elastic Job Agent. Changing this forces a new Elastic Job Credential to be created.
-  final pulumi.Input<String> jobAgentId;
+  required final pulumi.Input<String> jobAgentId,
+
   /// The name which should be used for this Elastic Job Credential. Changing this forces a new Elastic Job Credential to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The password to use for this Elastic Job credential.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// An integer value used to trigger an update for `passwordWo`. This property should be incremented when updating `passwordWo`.
-  final pulumi.Input<int?>? passwordWoVersion;
+  final pulumi.Input<int?>? passwordWoVersion,
+
   /// The username to use for this Elastic Job credential.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [JobCredentialArgs].
-  /// [jobAgentId] The ID of the Elastic Job Agent. Changing this forces a new Elastic Job Credential to be created.
-  /// [name] The name which should be used for this Elastic Job Credential. Changing this forces a new Elastic Job Credential to be created.
-  /// [password] The password to use for this Elastic Job credential.
-  /// [passwordWoVersion] An integer value used to trigger an update for `passwordWo`. This property should be incremented when updating `passwordWo`.
-  /// [username] The username to use for this Elastic Job credential.
-  const JobCredentialArgs({
-    required this.jobAgentId,
-    this.name,
-    this.password,
-    this.passwordWoVersion,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobAgentId': jobAgentId,
@@ -42,13 +32,19 @@ class JobCredentialArgs {
     };
   }
 
-  factory JobCredentialArgs.fromMap(Map<String, dynamic> map) {
-    return JobCredentialArgs(
-      jobAgentId: pulumi.Input.fromValue(map['jobAgentId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      passwordWoVersion: (() { final guardedValue = map['passwordWoVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobAgentId: pulumi.decodeInput(map['jobAgentId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      passwordWoVersion: pulumi.decodeOptionalInput(
+        map['passwordWoVersion'],
+        pulumi.decodeInt,
+      ),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

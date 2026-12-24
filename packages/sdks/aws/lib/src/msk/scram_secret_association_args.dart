@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ScramSecretAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_msk_scram_secret_association_scram_secret_association_args_doc}
-class ScramSecretAssociationArgs {
+class const ScramSecretAssociationArgs({
   /// ARN of the MSK cluster.
-  final pulumi.Input<String> clusterArn;
+  required final pulumi.Input<String> clusterArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of AWS Secrets Manager secret ARNs.
-  final pulumi.Input<List<String>> secretArnLists;
-
-  /// Creates a new [ScramSecretAssociationArgs].
-  /// [clusterArn] ARN of the MSK cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [secretArnLists] List of AWS Secrets Manager secret ARNs.
-  const ScramSecretAssociationArgs({
-    required this.clusterArn,
-    this.region,
-    required this.secretArnLists,
-  });
-
+  required final pulumi.Input<List<String>> secretArnLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterArn': clusterArn,
@@ -32,11 +24,14 @@ class ScramSecretAssociationArgs {
     };
   }
 
-  factory ScramSecretAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return ScramSecretAssociationArgs(
-      clusterArn: pulumi.Input.fromValue(map['clusterArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretArnLists: pulumi.Input.fromValue((map['secretArnLists'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterArn: pulumi.decodeInput(map['clusterArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      secretArnLists: pulumi.decodeInput(
+        map['secretArnLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

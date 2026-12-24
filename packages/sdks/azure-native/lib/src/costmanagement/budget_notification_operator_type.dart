@@ -10,22 +10,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 ///
 /// Supported operators for **CategoryType: ReservationUtilization**
 /// - LessThan
-enum BudgetNotificationOperatorType implements pulumi.PulumiEnum<String> {
+enum BudgetNotificationOperatorType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   equalTo("EqualTo"),
   greaterThan("GreaterThan"),
   greaterThanOrEqualTo("GreaterThanOrEqualTo"),
   lessThan("LessThan");
 
-  const BudgetNotificationOperatorType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BudgetNotificationOperatorType fromValue(String value) {
-    for (final item in BudgetNotificationOperatorType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BudgetNotificationOperatorType value: $value');
-  }
+  static BudgetNotificationOperatorType fromValue(String value) =>
+      switch (value) {
+        "EqualTo" => .equalTo,
+        "GreaterThan" => .greaterThan,
+        "GreaterThanOrEqualTo" => .greaterThanOrEqualTo,
+        "LessThan" => .lessThan,
+        _ => throw ArgumentError(
+          'Unknown BudgetNotificationOperatorType value: $value',
+        ),
+      };
 }

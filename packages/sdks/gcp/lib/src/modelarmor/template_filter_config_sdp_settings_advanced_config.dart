@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TemplateFilterConfigSdpSettingsAdvancedConfig {
+class const TemplateFilterConfigSdpSettingsAdvancedConfig({
   /// Optional Sensitive Data Protection Deidentify template resource name.
   /// If provided then DeidentifyContent action is performed during Sanitization
   /// using this template and inspect template. The De-identified data will
@@ -11,7 +11,8 @@ class TemplateFilterConfigSdpSettingsAdvancedConfig {
   /// in inspect template.
   /// e.g.
   /// `projects/{project}/locations/{location}/deidentifyTemplates/{deidentify_template}`
-  final pulumi.Input<String?>? deidentifyTemplate;
+  final pulumi.Input<String?>? deidentifyTemplate,
+
   /// Sensitive Data Protection inspect template resource name
   /// If only inspect template is provided (de-identify template not provided),
   /// then Sensitive Data Protection InspectContent action is performed during
@@ -19,16 +20,8 @@ class TemplateFilterConfigSdpSettingsAdvancedConfig {
   /// inspection will be returned as SdpFinding in SdpInsepctionResult.
   /// e.g:-
   /// `projects/{project}/locations/{location}/inspectTemplates/{inspect_template}`
-  final pulumi.Input<String?>? inspectTemplate;
-
-  /// Creates a new [TemplateFilterConfigSdpSettingsAdvancedConfig].
-  /// [deidentifyTemplate] Optional Sensitive Data Protection Deidentify template resource name.
-  /// [inspectTemplate] Sensitive Data Protection inspect template resource name
-  const TemplateFilterConfigSdpSettingsAdvancedConfig({
-    this.deidentifyTemplate,
-    this.inspectTemplate,
-  });
-
+  final pulumi.Input<String?>? inspectTemplate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deidentifyTemplate': ?deidentifyTemplate,
@@ -36,10 +29,16 @@ class TemplateFilterConfigSdpSettingsAdvancedConfig {
     };
   }
 
-  factory TemplateFilterConfigSdpSettingsAdvancedConfig.fromMap(Map<String, dynamic> map) {
-    return TemplateFilterConfigSdpSettingsAdvancedConfig(
-      deidentifyTemplate: (() { final guardedValue = map['deidentifyTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inspectTemplate: (() { final guardedValue = map['inspectTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deidentifyTemplate: pulumi.decodeOptionalInput(
+        map['deidentifyTemplate'],
+        pulumi.decodeString,
+      ),
+      inspectTemplate: pulumi.decodeOptionalInput(
+        map['inspectTemplate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

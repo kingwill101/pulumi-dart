@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_level_condition_args.dart';
 import 'access_level_condition_device_policy.dart';
 import 'access_level_condition_state.dart';
@@ -516,8 +517,10 @@ import 'access_level_condition_vpc_network_source.dart';
 class AccessLevelCondition extends pulumi.CustomResource {
   /// The name of the Access Level to add this condition to.
   late final pulumi.Output<String> accessLevel;
+
   /// The name of the Access Policy this resource belongs to.
   late final pulumi.Output<String> accessPolicyId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -525,11 +528,13 @@ class AccessLevelCondition extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Device specific restrictions, all restrictions must hold for
   /// the Condition to be true. If not specified, all devices are
   /// allowed.
   /// Structure is documented below.
   late final pulumi.Output<AccessLevelConditionDevicePolicy?> devicePolicy;
+
   /// A list of CIDR block IP subnetwork specification. May be IPv4
   /// or IPv6.
   /// Note that for a CIDR IP address block, the specified IP address
@@ -541,6 +546,7 @@ class AccessLevelCondition extends pulumi.CustomResource {
   /// listed subnets in order for this Condition to be true.
   /// If empty, all IP addresses are allowed.
   late final pulumi.Output<List<String>?> ipSubnetworks;
+
   /// An allowed list of members (users, service accounts).
   /// Using groups is not supported yet.
   /// The signed-in user originating the request must be a part of one
@@ -549,23 +555,28 @@ class AccessLevelCondition extends pulumi.CustomResource {
   /// groups, etc.).
   /// Formats: `user:{emailid}`, `serviceAccount:{emailid}`
   late final pulumi.Output<List<String>?> members;
+
   /// Whether to negate the Condition. If true, the Condition becomes
   /// a NAND over its non-empty fields, each field must be false for
   /// the Condition overall to be satisfied. Defaults to false.
   late final pulumi.Output<bool?> negate;
+
   /// The request must originate from one of the provided
   /// countries/regions.
   /// Format: A valid ISO 3166-1 alpha-2 code.
   late final pulumi.Output<List<String>?> regions;
+
   /// A list of other access levels defined in the same Policy,
   /// referenced by resource name. Referencing an AccessLevel which
   /// does not exist is an error. All access levels listed must be
   /// granted for the Condition to be true.
   /// Format: accessPolicies/{policy_id}/accessLevels/{short_name}
   late final pulumi.Output<List<String>?> requiredAccessLevels;
+
   /// The request must originate from one of the provided VPC networks in Google Cloud. Cannot specify this field together with `ipSubnetworks`.
   /// Structure is documented below.
-  late final pulumi.Output<List<AccessLevelConditionVpcNetworkSource>?> vpcNetworkSources;
+  late final pulumi.Output<List<AccessLevelConditionVpcNetworkSource>?>
+  vpcNetworkSources;
 
   /// Creates a new [AccessLevelCondition].
   /// [name] The Pulumi resource name.
@@ -576,21 +587,61 @@ class AccessLevelCondition extends pulumi.CustomResource {
     AccessLevelConditionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/accessLevelCondition:AccessLevelCondition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:accesscontextmanager/accessLevelCondition:AccessLevelCondition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     accessLevel = registerOutput<String>('accessLevel');
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    devicePolicy = registerOutput<AccessLevelConditionDevicePolicy?>('devicePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelConditionDevicePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipSubnetworks = registerOutput<List<String>?>('ipSubnetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    members = registerOutput<List<String>?>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    devicePolicy = registerOutput<AccessLevelConditionDevicePolicy?>(
+      'devicePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessLevelConditionDevicePolicy.fromMap,
+      ),
+    );
+    ipSubnetworks = registerOutput<List<String>?>(
+      'ipSubnetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    members = registerOutput<List<String>?>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     negate = registerOutput<bool?>('negate');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    requiredAccessLevels = registerOutput<List<String>?>('requiredAccessLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcNetworkSources = registerOutput<List<AccessLevelConditionVpcNetworkSource>?>('vpcNetworkSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessLevelConditionVpcNetworkSource>(guardedValue, (value) => AccessLevelConditionVpcNetworkSource.fromMap((value as Map).cast<String, dynamic>())); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    requiredAccessLevels = registerOutput<List<String>?>(
+      'requiredAccessLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcNetworkSources =
+        registerOutput<List<AccessLevelConditionVpcNetworkSource>?>(
+          'vpcNetworkSources',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessLevelConditionVpcNetworkSource.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [AccessLevelCondition] resource's state with the given [name] and [id].
@@ -612,21 +663,61 @@ class AccessLevelCondition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/accessLevelCondition:AccessLevelCondition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:accesscontextmanager/accessLevelCondition:AccessLevelCondition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessLevel = registerOutput<String>('accessLevel');
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    devicePolicy = registerOutput<AccessLevelConditionDevicePolicy?>('devicePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelConditionDevicePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipSubnetworks = registerOutput<List<String>?>('ipSubnetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    members = registerOutput<List<String>?>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    devicePolicy = registerOutput<AccessLevelConditionDevicePolicy?>(
+      'devicePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessLevelConditionDevicePolicy.fromMap,
+      ),
+    );
+    ipSubnetworks = registerOutput<List<String>?>(
+      'ipSubnetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    members = registerOutput<List<String>?>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     negate = registerOutput<bool?>('negate');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    requiredAccessLevels = registerOutput<List<String>?>('requiredAccessLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcNetworkSources = registerOutput<List<AccessLevelConditionVpcNetworkSource>?>('vpcNetworkSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessLevelConditionVpcNetworkSource>(guardedValue, (value) => AccessLevelConditionVpcNetworkSource.fromMap((value as Map).cast<String, dynamic>())); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    requiredAccessLevels = registerOutput<List<String>?>(
+      'requiredAccessLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcNetworkSources =
+        registerOutput<List<AccessLevelConditionVpcNetworkSource>?>(
+          'vpcNetworkSources',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessLevelConditionVpcNetworkSource.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AccessLevelCondition] resource.
@@ -641,12 +732,52 @@ class AccessLevelCondition extends pulumi.CustomResource {
     accessLevel = registerOutput<String>('accessLevel');
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    devicePolicy = registerOutput<AccessLevelConditionDevicePolicy?>('devicePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelConditionDevicePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipSubnetworks = registerOutput<List<String>?>('ipSubnetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    members = registerOutput<List<String>?>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    devicePolicy = registerOutput<AccessLevelConditionDevicePolicy?>(
+      'devicePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccessLevelConditionDevicePolicy.fromMap,
+      ),
+    );
+    ipSubnetworks = registerOutput<List<String>?>(
+      'ipSubnetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    members = registerOutput<List<String>?>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     negate = registerOutput<bool?>('negate');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    requiredAccessLevels = registerOutput<List<String>?>('requiredAccessLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    vpcNetworkSources = registerOutput<List<AccessLevelConditionVpcNetworkSource>?>('vpcNetworkSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessLevelConditionVpcNetworkSource>(guardedValue, (value) => AccessLevelConditionVpcNetworkSource.fromMap((value as Map).cast<String, dynamic>())); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    requiredAccessLevels = registerOutput<List<String>?>(
+      'requiredAccessLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    vpcNetworkSources =
+        registerOutput<List<AccessLevelConditionVpcNetworkSource>?>(
+          'vpcNetworkSources',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessLevelConditionVpcNetworkSource.fromMap,
+            ),
+          ),
+        );
   }
 }

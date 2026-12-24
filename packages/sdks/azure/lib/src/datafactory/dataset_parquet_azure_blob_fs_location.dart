@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatasetParquetAzureBlobFsLocation {
+class const DatasetParquetAzureBlobFsLocation({
   /// Is the `fileSystem` using dynamic expression, function or system variables? Defaults to `false`.
-  final pulumi.Input<bool?>? dynamicFileSystemEnabled;
+  final pulumi.Input<bool?>? dynamicFileSystemEnabled,
+
   /// Is the `filename` using dynamic expression, function or system variables? Defaults to `false`.
-  final pulumi.Input<bool?>? dynamicFilenameEnabled;
+  final pulumi.Input<bool?>? dynamicFilenameEnabled,
+
   /// Is the `path` using dynamic expression, function or system variables? Defaults to `false`.
-  final pulumi.Input<bool?>? dynamicPathEnabled;
+  final pulumi.Input<bool?>? dynamicPathEnabled,
+
   /// The container on the Azure Data Lake Storage Account hosting the file.
-  final pulumi.Input<String?>? fileSystem;
+  final pulumi.Input<String?>? fileSystem,
+
   /// The filename of the file on the Azure Data Lake Storage Account.
-  final pulumi.Input<String?>? filename;
+  final pulumi.Input<String?>? filename,
+
   /// The folder path to the file on the Azure Data Lake Storage Account.
-  final pulumi.Input<String?>? path;
-
-  /// Creates a new [DatasetParquetAzureBlobFsLocation].
-  /// [dynamicFileSystemEnabled] Is the `fileSystem` using dynamic expression, function or system variables? Defaults to `false`.
-  /// [dynamicFilenameEnabled] Is the `filename` using dynamic expression, function or system variables? Defaults to `false`.
-  /// [dynamicPathEnabled] Is the `path` using dynamic expression, function or system variables? Defaults to `false`.
-  /// [fileSystem] The container on the Azure Data Lake Storage Account hosting the file.
-  /// [filename] The filename of the file on the Azure Data Lake Storage Account.
-  /// [path] The folder path to the file on the Azure Data Lake Storage Account.
-  const DatasetParquetAzureBlobFsLocation({
-    this.dynamicFileSystemEnabled,
-    this.dynamicFilenameEnabled,
-    this.dynamicPathEnabled,
-    this.fileSystem,
-    this.filename,
-    this.path,
-  });
-
+  final pulumi.Input<String?>? path,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dynamicFileSystemEnabled': ?dynamicFileSystemEnabled,
@@ -43,14 +32,29 @@ class DatasetParquetAzureBlobFsLocation {
     };
   }
 
-  factory DatasetParquetAzureBlobFsLocation.fromMap(Map<String, dynamic> map) {
-    return DatasetParquetAzureBlobFsLocation(
-      dynamicFileSystemEnabled: (() { final guardedValue = map['dynamicFileSystemEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dynamicFilenameEnabled: (() { final guardedValue = map['dynamicFilenameEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dynamicPathEnabled: (() { final guardedValue = map['dynamicPathEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      fileSystem: (() { final guardedValue = map['fileSystem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filename: (() { final guardedValue = map['filename']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dynamicFileSystemEnabled: pulumi.decodeOptionalInput(
+        map['dynamicFileSystemEnabled'],
+        pulumi.decodeBool,
+      ),
+      dynamicFilenameEnabled: pulumi.decodeOptionalInput(
+        map['dynamicFilenameEnabled'],
+        pulumi.decodeBool,
+      ),
+      dynamicPathEnabled: pulumi.decodeOptionalInput(
+        map['dynamicPathEnabled'],
+        pulumi.decodeBool,
+      ),
+      fileSystem: pulumi.decodeOptionalInput(
+        map['fileSystem'],
+        pulumi.decodeString,
+      ),
+      filename: pulumi.decodeOptionalInput(
+        map['filename'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
     );
   }
 }

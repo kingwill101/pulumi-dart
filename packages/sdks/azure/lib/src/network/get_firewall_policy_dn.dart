@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFirewallPolicyDn {
-  final pulumi.Input<bool> networkRuleFqdnEnabled;
-  final pulumi.Input<bool> proxyEnabled;
-  final pulumi.Input<List<String>> servers;
-
-  /// Creates a new [GetFirewallPolicyDn].
-  /// [networkRuleFqdnEnabled] Required.
-  /// [proxyEnabled] Required.
-  /// [servers] Required.
-  const GetFirewallPolicyDn({
-    required this.networkRuleFqdnEnabled,
-    required this.proxyEnabled,
-    required this.servers,
-  });
-
+class const GetFirewallPolicyDn({
+  required final pulumi.Input<bool> networkRuleFqdnEnabled,
+  required final pulumi.Input<bool> proxyEnabled,
+  required final pulumi.Input<List<String>> servers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkRuleFqdnEnabled': networkRuleFqdnEnabled,
@@ -25,11 +15,17 @@ class GetFirewallPolicyDn {
     };
   }
 
-  factory GetFirewallPolicyDn.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyDn(
-      networkRuleFqdnEnabled: pulumi.Input.fromValue(map['networkRuleFqdnEnabled'] as bool),
-      proxyEnabled: pulumi.Input.fromValue(map['proxyEnabled'] as bool),
-      servers: pulumi.Input.fromValue((map['servers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkRuleFqdnEnabled: pulumi.decodeInput(
+        map['networkRuleFqdnEnabled'],
+        pulumi.decodeBool,
+      ),
+      proxyEnabled: pulumi.decodeInput(map['proxyEnabled'], pulumi.decodeBool),
+      servers: pulumi.decodeInput(
+        map['servers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

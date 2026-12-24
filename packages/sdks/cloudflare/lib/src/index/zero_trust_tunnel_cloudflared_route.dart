@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_tunnel_cloudflared_route_args.dart';
 import 'zero_trust_tunnel_cloudflared_route_state.dart';
 
@@ -150,16 +151,22 @@ import 'zero_trust_tunnel_cloudflared_route_state.dart';
 class ZeroTrustTunnelCloudflaredRoute extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
+
   /// Optional remark describing the route.
   late final pulumi.Output<String> comment;
+
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
   late final pulumi.Output<String> deletedAt;
+
   /// The private IPv4 or IPv6 range connected by the route, in CIDR notation.
   late final pulumi.Output<String> network;
+
   /// UUID of the tunnel.
   late final pulumi.Output<String> tunnelId;
+
   /// UUID of the virtual network.
   late final pulumi.Output<String> virtualNetworkId;
 
@@ -172,11 +179,11 @@ class ZeroTrustTunnelCloudflaredRoute extends pulumi.CustomResource {
     ZeroTrustTunnelCloudflaredRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelCloudflaredRoute:ZeroTrustTunnelCloudflaredRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustTunnelCloudflaredRoute:ZeroTrustTunnelCloudflaredRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
@@ -205,11 +212,11 @@ class ZeroTrustTunnelCloudflaredRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelCloudflaredRoute:ZeroTrustTunnelCloudflaredRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustTunnelCloudflaredRoute:ZeroTrustTunnelCloudflaredRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');

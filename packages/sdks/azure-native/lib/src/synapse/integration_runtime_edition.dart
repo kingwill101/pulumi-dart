@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The edition for the SSIS Integration Runtime
-enum IntegrationRuntimeEdition implements pulumi.PulumiEnum<String> {
+enum IntegrationRuntimeEdition(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("Standard"),
   valueEnterprise("Enterprise");
 
-  const IntegrationRuntimeEdition(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IntegrationRuntimeEdition fromValue(String value) {
-    for (final item in IntegrationRuntimeEdition.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IntegrationRuntimeEdition value: $value');
-  }
+  static IntegrationRuntimeEdition fromValue(String value) => switch (value) {
+    "Standard" => .valueStandard,
+    "Enterprise" => .valueEnterprise,
+    _ => throw ArgumentError('Unknown IntegrationRuntimeEdition value: $value'),
+  };
 }

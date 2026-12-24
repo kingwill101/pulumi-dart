@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigContainerdConfigRegistryHostHostHeader {
+class const GetClusterNodeConfigContainerdConfigRegistryHostHostHeader({
   /// Configures the header key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Configures the header value.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetClusterNodeConfigContainerdConfigRegistryHostHostHeader].
-  /// [key] Configures the header key.
-  /// [values] Configures the header value.
-  const GetClusterNodeConfigContainerdConfigRegistryHostHostHeader({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory GetClusterNodeConfigContainerdConfigRegistryHostHostHeader.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigContainerdConfigRegistryHostHostHeader(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

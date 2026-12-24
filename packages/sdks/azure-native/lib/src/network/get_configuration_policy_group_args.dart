@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationPolicyGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_configuration_policy_group_args_doc}
-class GetConfigurationPolicyGroupArgs {
+class const GetConfigurationPolicyGroupArgs({
   /// The name of the ConfigurationPolicyGroup being retrieved.
-  final pulumi.Input<String> configurationPolicyGroupName;
+  required final pulumi.Input<String> configurationPolicyGroupName,
+
   /// The resource group name of the VpnServerConfiguration.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VpnServerConfiguration.
-  final pulumi.Input<String> vpnServerConfigurationName;
-
-  /// Creates a new [GetConfigurationPolicyGroupArgs].
-  /// [configurationPolicyGroupName] The name of the ConfigurationPolicyGroup being retrieved.
-  /// [resourceGroupName] The resource group name of the VpnServerConfiguration.
-  /// [vpnServerConfigurationName] The name of the VpnServerConfiguration.
-  const GetConfigurationPolicyGroupArgs({
-    required this.configurationPolicyGroupName,
-    required this.resourceGroupName,
-    required this.vpnServerConfigurationName,
-  });
-
+  required final pulumi.Input<String> vpnServerConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationPolicyGroupName': configurationPolicyGroupName,
@@ -32,11 +24,20 @@ class GetConfigurationPolicyGroupArgs {
     };
   }
 
-  factory GetConfigurationPolicyGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationPolicyGroupArgs(
-      configurationPolicyGroupName: pulumi.Input.fromValue(map['configurationPolicyGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vpnServerConfigurationName: pulumi.Input.fromValue(map['vpnServerConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationPolicyGroupName: pulumi.decodeInput(
+        map['configurationPolicyGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vpnServerConfigurationName: pulumi.decodeInput(
+        map['vpnServerConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,54 +1,72 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_details_response.dart';
 import 'scope_response.dart';
 import 'sql_assessment_settings_response.dart';
 
 /// SQL assessment properties class.
-class SqlAssessmentV3PropertiesResponse {
+class const SqlAssessmentV3PropertiesResponse({
   /// Gets or sets the details of the assessment.
-  final pulumi.Input<AssessmentDetailsResponse?>? details;
+  final pulumi.Input<AssessmentDetailsResponse?>? details,
+
   /// Gets or sets the machine assessment ARM ID for VM fallback.
-  final pulumi.Input<String?>? fallbackMachineAssessmentArmId;
+  final pulumi.Input<String?>? fallbackMachineAssessmentArmId,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Gets or sets the scope of assessment.
-  final pulumi.Input<ScopeResponse?>? scope;
+  final pulumi.Input<ScopeResponse?>? scope,
+
   /// Gets or sets the settings for the assessment.
-  final pulumi.Input<SqlAssessmentSettingsResponse?>? settings;
-
-  /// Creates a new [SqlAssessmentV3PropertiesResponse].
-  /// [details] Gets or sets the details of the assessment.
-  /// [fallbackMachineAssessmentArmId] Gets or sets the machine assessment ARM ID for VM fallback.
-  /// [provisioningState] The status of the last operation.
-  /// [scope] Gets or sets the scope of assessment.
-  /// [settings] Gets or sets the settings for the assessment.
-  const SqlAssessmentV3PropertiesResponse({
-    this.details,
-    this.fallbackMachineAssessmentArmId,
-    required this.provisioningState,
-    this.scope,
-    this.settings,
-  });
-
+  final pulumi.Input<SqlAssessmentSettingsResponse?>? settings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'details': ?pulumi.Input.mapOptionalInputValue<AssessmentDetailsResponse, Map<String, dynamic>>(details, (value) => value.toMap()),
+      'details':
+          ?pulumi.Input.mapOptionalInputValue<
+            AssessmentDetailsResponse,
+            Map<String, dynamic>
+          >(details, (value) => value.toMap()),
       'fallbackMachineAssessmentArmId': ?fallbackMachineAssessmentArmId,
       'provisioningState': provisioningState,
-      'scope': ?pulumi.Input.mapOptionalInputValue<ScopeResponse, Map<String, dynamic>>(scope, (value) => value.toMap()),
-      'settings': ?pulumi.Input.mapOptionalInputValue<SqlAssessmentSettingsResponse, Map<String, dynamic>>(settings, (value) => value.toMap()),
+      'scope':
+          ?pulumi.Input.mapOptionalInputValue<
+            ScopeResponse,
+            Map<String, dynamic>
+          >(scope, (value) => value.toMap()),
+      'settings':
+          ?pulumi.Input.mapOptionalInputValue<
+            SqlAssessmentSettingsResponse,
+            Map<String, dynamic>
+          >(settings, (value) => value.toMap()),
     };
   }
 
-  factory SqlAssessmentV3PropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SqlAssessmentV3PropertiesResponse(
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AssessmentDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      fallbackMachineAssessmentArmId: (() { final guardedValue = map['fallbackMachineAssessmentArmId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ScopeResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SqlAssessmentSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      details: pulumi.decodeOptionalObjectInput(
+        map['details'],
+        AssessmentDetailsResponse.fromMap,
+      ),
+      fallbackMachineAssessmentArmId: pulumi.decodeOptionalInput(
+        map['fallbackMachineAssessmentArmId'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalObjectInput(
+        map['scope'],
+        ScopeResponse.fromMap,
+      ),
+      settings: pulumi.decodeOptionalObjectInput(
+        map['settings'],
+        SqlAssessmentSettingsResponse.fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_group_args.dart';
 
 /// ConfigGroup creates a set of Kubernetes resources from Kubernetes YAML text. The YAML text
@@ -461,12 +462,18 @@ class ConfigGroup extends pulumi.ComponentResource {
     ConfigGroupArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'kubernetes:yaml/v2:ConfigGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.ComponentResourceOptions(),
-          remote: true,
-        ) {
-    resources = registerOutput<List<dynamic>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+         'kubernetes:yaml/v2:ConfigGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.ComponentResourceOptions(),
+         remote: true,
+       ) {
+    resources = registerOutput<List<dynamic>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
   }
 }

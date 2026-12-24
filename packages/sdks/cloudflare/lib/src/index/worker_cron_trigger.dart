@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_cron_trigger_args.dart';
 import 'worker_cron_trigger_schedule.dart';
 import 'worker_cron_trigger_state.dart';
@@ -166,6 +167,7 @@ class WorkerCronTrigger extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<List<WorkerCronTriggerSchedule>> schedules;
+
   /// Name of the script.
   late final pulumi.Output<String> scriptName;
 
@@ -178,13 +180,20 @@ class WorkerCronTrigger extends pulumi.CustomResource {
     WorkerCronTriggerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workerCronTrigger:WorkerCronTrigger',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workerCronTrigger:WorkerCronTrigger',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    schedules = registerOutput<List<WorkerCronTriggerSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerCronTriggerSchedule>(guardedValue, (value) => WorkerCronTriggerSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    schedules = registerOutput<List<WorkerCronTriggerSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerCronTriggerSchedule.fromMap),
+      ),
+    );
     scriptName = registerOutput<String>('scriptName');
   }
 
@@ -207,13 +216,20 @@ class WorkerCronTrigger extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workerCronTrigger:WorkerCronTrigger',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workerCronTrigger:WorkerCronTrigger',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    schedules = registerOutput<List<WorkerCronTriggerSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerCronTriggerSchedule>(guardedValue, (value) => WorkerCronTriggerSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    schedules = registerOutput<List<WorkerCronTriggerSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerCronTriggerSchedule.fromMap),
+      ),
+    );
     scriptName = registerOutput<String>('scriptName');
   }
 
@@ -227,7 +243,14 @@ class WorkerCronTrigger extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    schedules = registerOutput<List<WorkerCronTriggerSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerCronTriggerSchedule>(guardedValue, (value) => WorkerCronTriggerSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    schedules = registerOutput<List<WorkerCronTriggerSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerCronTriggerSchedule.fromMap),
+      ),
+    );
     scriptName = registerOutput<String>('scriptName');
   }
 }

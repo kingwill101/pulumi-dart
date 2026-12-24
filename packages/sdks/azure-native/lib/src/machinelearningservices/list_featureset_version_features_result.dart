@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_response.dart';
 
 /// Result data returned by listFeaturesetVersionFeatures.
-class ListFeaturesetVersionFeaturesResult {
+class const ListFeaturesetVersionFeaturesResult({
   /// The link to the next page of Feature objects. If null, there are no additional pages.
-  final String? nextLink;
+  final String? nextLink,
+
   /// An array of objects of type Feature.
-  final List<FeatureResponse>? value;
-
-  /// Creates a new [ListFeaturesetVersionFeaturesResult].
-  /// [nextLink] The link to the next page of Feature objects. If null, there are no additional pages.
-  /// [value] An array of objects of type Feature.
-  const ListFeaturesetVersionFeaturesResult({
-    this.nextLink,
-    this.value,
-  });
-
+  final List<FeatureResponse>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextLink': ?nextLink,
-      'value': ?(() { final guardedValue = value; if (guardedValue == null) return null; return pulumi.Input.encodeList<FeatureResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'value': ?switch (value) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<FeatureResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory ListFeaturesetVersionFeaturesResult.fromMap(Map<String, dynamic> map) {
-    return ListFeaturesetVersionFeaturesResult(
-      nextLink: (() { final guardedValue = map['nextLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureResponse>(guardedValue, (value) => FeatureResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextLink: pulumi.decodeOptional(map['nextLink'], pulumi.decodeString),
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeObjectList(value, FeatureResponse.fromMap),
+      ),
     );
   }
 }

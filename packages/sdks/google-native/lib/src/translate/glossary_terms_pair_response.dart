@@ -1,34 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'glossary_term_response.dart';
 
 /// Represents a single entry for an unidirectional glossary.
-class GlossaryTermsPairResponse {
+class const GlossaryTermsPairResponse({
   /// The source term is the term that will get match in the text,
-  final pulumi.Input<GlossaryTermResponse> sourceTerm;
+  required final pulumi.Input<GlossaryTermResponse> sourceTerm,
+
   /// The term that will replace the match source term.
-  final pulumi.Input<GlossaryTermResponse> targetTerm;
-
-  /// Creates a new [GlossaryTermsPairResponse].
-  /// [sourceTerm] The source term is the term that will get match in the text,
-  /// [targetTerm] The term that will replace the match source term.
-  const GlossaryTermsPairResponse({
-    required this.sourceTerm,
-    required this.targetTerm,
-  });
-
+  required final pulumi.Input<GlossaryTermResponse> targetTerm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'sourceTerm': pulumi.Input.mapInputValue<GlossaryTermResponse, Map<String, dynamic>>(sourceTerm, (value) => value.toMap()),
-      'targetTerm': pulumi.Input.mapInputValue<GlossaryTermResponse, Map<String, dynamic>>(targetTerm, (value) => value.toMap()),
+      'sourceTerm':
+          pulumi.Input.mapInputValue<
+            GlossaryTermResponse,
+            Map<String, dynamic>
+          >(sourceTerm, (value) => value.toMap()),
+      'targetTerm':
+          pulumi.Input.mapInputValue<
+            GlossaryTermResponse,
+            Map<String, dynamic>
+          >(targetTerm, (value) => value.toMap()),
     };
   }
 
-  factory GlossaryTermsPairResponse.fromMap(Map<String, dynamic> map) {
-    return GlossaryTermsPairResponse(
-      sourceTerm: pulumi.Input.fromValue(GlossaryTermResponse.fromMap((map['sourceTerm']! as Map).cast<String, dynamic>())),
-      targetTerm: pulumi.Input.fromValue(GlossaryTermResponse.fromMap((map['targetTerm']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceTerm: pulumi.decodeObjectInput(
+        map['sourceTerm'],
+        GlossaryTermResponse.fromMap,
+      ),
+      targetTerm: pulumi.decodeObjectInput(
+        map['targetTerm'],
+        GlossaryTermResponse.fromMap,
+      ),
     );
   }
 }

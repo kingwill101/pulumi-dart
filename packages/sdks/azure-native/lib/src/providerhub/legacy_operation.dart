@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum LegacyOperation implements pulumi.PulumiEnum<String> {
+enum LegacyOperation(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   create("Create"),
   delete("Delete"),
@@ -12,16 +13,17 @@ enum LegacyOperation implements pulumi.PulumiEnum<String> {
   evaluateDeploymentOutput("EvaluateDeploymentOutput"),
   deploymentCleanup("DeploymentCleanup");
 
-  const LegacyOperation(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LegacyOperation fromValue(String value) {
-    for (final item in LegacyOperation.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LegacyOperation value: $value');
-  }
+  static LegacyOperation fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "Create" => .create,
+    "Delete" => .delete,
+    "Waiting" => .waiting,
+    "AzureAsyncOperationWaiting" => .azureAsyncOperationWaiting,
+    "ResourceCacheWaiting" => .resourceCacheWaiting,
+    "Action" => .action,
+    "Read" => .read,
+    "EvaluateDeploymentOutput" => .evaluateDeploymentOutput,
+    "DeploymentCleanup" => .deploymentCleanup,
+    _ => throw ArgumentError('Unknown LegacyOperation value: $value'),
+  };
 }

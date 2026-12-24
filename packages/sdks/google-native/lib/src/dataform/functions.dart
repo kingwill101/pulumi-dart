@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_collection_iam_policy_args.dart';
 import 'get_collection_iam_policy_result.dart';
 import 'get_compilation_result_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetCollectionIamPolicyResult> getCollectionIamPolicyOutput(
   GetCollectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getCollectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCollectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getCollectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCollectionIamPolicyResult.fromMap);
 }
 
 /// Fetches a single CompilationResult.
@@ -65,11 +68,13 @@ pulumi.Output<GetCompilationResultResult> getCompilationResultOutput(
   GetCompilationResultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getCompilationResult',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCompilationResultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getCompilationResult',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCompilationResultResult.fromMap);
 }
 
 /// Fetches a single ReleaseConfig.
@@ -92,11 +97,13 @@ pulumi.Output<GetReleaseConfigResult> getReleaseConfigOutput(
   GetReleaseConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getReleaseConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReleaseConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getReleaseConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReleaseConfigResult.fromMap);
 }
 
 /// Fetches a single Repository.
@@ -119,11 +126,13 @@ pulumi.Output<GetRepositoryResult> getRepositoryOutput(
   GetRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -146,11 +155,13 @@ pulumi.Output<GetRepositoryIamPolicyResult> getRepositoryIamPolicyOutput(
   GetRepositoryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getRepositoryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getRepositoryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -169,15 +180,18 @@ Future<GetRepositoryWorkspaceIamPolicyResult> getRepositoryWorkspaceIamPolicy(
   return GetRepositoryWorkspaceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRepositoryWorkspaceIamPolicyResult> getRepositoryWorkspaceIamPolicyOutput(
+pulumi.Output<GetRepositoryWorkspaceIamPolicyResult>
+getRepositoryWorkspaceIamPolicyOutput(
   GetRepositoryWorkspaceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getRepositoryWorkspaceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryWorkspaceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getRepositoryWorkspaceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryWorkspaceIamPolicyResult.fromMap);
 }
 
 /// Fetches a single WorkflowConfig.
@@ -200,11 +214,13 @@ pulumi.Output<GetWorkflowConfigResult> getWorkflowConfigOutput(
   GetWorkflowConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getWorkflowConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getWorkflowConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowConfigResult.fromMap);
 }
 
 /// Fetches a single WorkflowInvocation.
@@ -227,11 +243,13 @@ pulumi.Output<GetWorkflowInvocationResult> getWorkflowInvocationOutput(
   GetWorkflowInvocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getWorkflowInvocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowInvocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getWorkflowInvocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowInvocationResult.fromMap);
 }
 
 /// Fetches a single Workspace.
@@ -254,9 +272,11 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataform/v1beta1:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataform/v1beta1:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }

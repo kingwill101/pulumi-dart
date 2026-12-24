@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOperatorApiConnection.
 /// {@endtemplate}
 /// {@macro pulumi_programmableconnectivity_get_operator_api_connection_args_doc}
-class GetOperatorApiConnectionArgs {
+class const GetOperatorApiConnectionArgs({
   /// Azure Programmable Connectivity (APC) Operator API Connection Name.
-  final pulumi.Input<String> operatorApiConnectionName;
+  required final pulumi.Input<String> operatorApiConnectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOperatorApiConnectionArgs].
-  /// [operatorApiConnectionName] Azure Programmable Connectivity (APC) Operator API Connection Name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetOperatorApiConnectionArgs({
-    required this.operatorApiConnectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operatorApiConnectionName': operatorApiConnectionName,
@@ -27,10 +20,16 @@ class GetOperatorApiConnectionArgs {
     };
   }
 
-  factory GetOperatorApiConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetOperatorApiConnectionArgs(
-      operatorApiConnectionName: pulumi.Input.fromValue(map['operatorApiConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operatorApiConnectionName: pulumi.decodeInput(
+        map['operatorApiConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

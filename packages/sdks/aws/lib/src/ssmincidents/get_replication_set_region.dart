@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReplicationSetRegion {
+class const GetReplicationSetRegion({
   /// ARN of the KMS encryption key.
-  final pulumi.Input<String> kmsKeyArn;
+  required final pulumi.Input<String> kmsKeyArn,
+
   /// The name of the Region.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The current status of the Region.
   /// * Valid Values: `ACTIVE` | `CREATING` | `UPDATING` | `DELETING` | `FAILED`
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// More information about the status of a Region.
-  final pulumi.Input<String> statusMessage;
-
-  /// Creates a new [GetReplicationSetRegion].
-  /// [kmsKeyArn] ARN of the KMS encryption key.
-  /// [name] The name of the Region.
-  /// [status] The current status of the Region.
-  /// [statusMessage] More information about the status of a Region.
-  const GetReplicationSetRegion({
-    required this.kmsKeyArn,
-    required this.name,
-    required this.status,
-    required this.statusMessage,
-  });
-
+  required final pulumi.Input<String> statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyArn': kmsKeyArn,
@@ -34,12 +25,15 @@ class GetReplicationSetRegion {
     };
   }
 
-  factory GetReplicationSetRegion.fromMap(Map<String, dynamic> map) {
-    return GetReplicationSetRegion(
-      kmsKeyArn: pulumi.Input.fromValue(map['kmsKeyArn'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyArn: pulumi.decodeInput(map['kmsKeyArn'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

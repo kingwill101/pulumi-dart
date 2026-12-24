@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A collection of object level retention parameters.
-class BucketObjectRetentionResponse {
+class const BucketObjectRetentionResponse({
   /// The bucket's object retention mode, can only be Unlocked or Locked.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// A time in RFC 3339 format until which object retention protects this object.
-  final pulumi.Input<String> retainUntilTime;
-
-  /// Creates a new [BucketObjectRetentionResponse].
-  /// [mode] The bucket's object retention mode, can only be Unlocked or Locked.
-  /// [retainUntilTime] A time in RFC 3339 format until which object retention protects this object.
-  const BucketObjectRetentionResponse({
-    required this.mode,
-    required this.retainUntilTime,
-  });
-
+  required final pulumi.Input<String> retainUntilTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-      'retainUntilTime': retainUntilTime,
-    };
+    return <String, dynamic>{'mode': mode, 'retainUntilTime': retainUntilTime};
   }
 
-  factory BucketObjectRetentionResponse.fromMap(Map<String, dynamic> map) {
-    return BucketObjectRetentionResponse(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      retainUntilTime: pulumi.Input.fromValue(map['retainUntilTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      retainUntilTime: pulumi.decodeInput(
+        map['retainUntilTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// network profile for managed cluster snapshot, these properties are read only.
-class NetworkProfileForSnapshotResponse {
+class const NetworkProfileForSnapshotResponse({
   /// loadBalancerSku for managed cluster snapshot.
-  final pulumi.Input<String?>? loadBalancerSku;
+  final pulumi.Input<String?>? loadBalancerSku,
+
   /// networkMode for managed cluster snapshot.
-  final pulumi.Input<String?>? networkMode;
+  final pulumi.Input<String?>? networkMode,
+
   /// networkPlugin for managed cluster snapshot.
-  final pulumi.Input<String?>? networkPlugin;
+  final pulumi.Input<String?>? networkPlugin,
+
   /// NetworkPluginMode for managed cluster snapshot.
-  final pulumi.Input<String?>? networkPluginMode;
+  final pulumi.Input<String?>? networkPluginMode,
+
   /// networkPolicy for managed cluster snapshot.
-  final pulumi.Input<String?>? networkPolicy;
-
-  /// Creates a new [NetworkProfileForSnapshotResponse].
-  /// [loadBalancerSku] loadBalancerSku for managed cluster snapshot.
-  /// [networkMode] networkMode for managed cluster snapshot.
-  /// [networkPlugin] networkPlugin for managed cluster snapshot.
-  /// [networkPluginMode] NetworkPluginMode for managed cluster snapshot.
-  /// [networkPolicy] networkPolicy for managed cluster snapshot.
-  const NetworkProfileForSnapshotResponse({
-    this.loadBalancerSku,
-    this.networkMode,
-    this.networkPlugin,
-    this.networkPluginMode,
-    this.networkPolicy,
-  });
-
+  final pulumi.Input<String?>? networkPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loadBalancerSku': ?loadBalancerSku,
@@ -39,13 +29,28 @@ class NetworkProfileForSnapshotResponse {
     };
   }
 
-  factory NetworkProfileForSnapshotResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkProfileForSnapshotResponse(
-      loadBalancerSku: (() { final guardedValue = map['loadBalancerSku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkMode: (() { final guardedValue = map['networkMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkPlugin: (() { final guardedValue = map['networkPlugin']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkPluginMode: (() { final guardedValue = map['networkPluginMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkPolicy: (() { final guardedValue = map['networkPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loadBalancerSku: pulumi.decodeOptionalInput(
+        map['loadBalancerSku'],
+        pulumi.decodeString,
+      ),
+      networkMode: pulumi.decodeOptionalInput(
+        map['networkMode'],
+        pulumi.decodeString,
+      ),
+      networkPlugin: pulumi.decodeOptionalInput(
+        map['networkPlugin'],
+        pulumi.decodeString,
+      ),
+      networkPluginMode: pulumi.decodeOptionalInput(
+        map['networkPluginMode'],
+        pulumi.decodeString,
+      ),
+      networkPolicy: pulumi.decodeOptionalInput(
+        map['networkPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

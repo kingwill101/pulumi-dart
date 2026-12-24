@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User identity configuration.
-class UserIdentityResponse {
+class const UserIdentityResponse({
   /// Enum to determine identity framework.
   /// Expected value is 'UserIdentity'.
-  final pulumi.Input<String> identityType;
-
-  /// Creates a new [UserIdentityResponse].
-  /// [identityType] Enum to determine identity framework.
-  const UserIdentityResponse({
-    required this.identityType,
-  });
-
+  required final pulumi.Input<String> identityType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identityType': identityType,
-    };
+    return <String, dynamic>{'identityType': identityType};
   }
 
-  factory UserIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return UserIdentityResponse(
-      identityType: pulumi.Input.fromValue(map['identityType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityType: pulumi.decodeInput(
+        map['identityType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

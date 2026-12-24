@@ -1,33 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_gateway_target_target_configuration_mcp_lambda_tool_schema.dart';
 
-class AgentcoreGatewayTargetTargetConfigurationMcpLambda {
+class const AgentcoreGatewayTargetTargetConfigurationMcpLambda({
   /// ARN of the Lambda function to invoke.
-  final pulumi.Input<String> lambdaArn;
+  required final pulumi.Input<String> lambdaArn,
+
   /// Schema definition for the tool. See `toolSchema` Block below.
-  final pulumi.Input<AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchema> toolSchema;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationMcpLambda].
-  /// [lambdaArn] ARN of the Lambda function to invoke.
-  /// [toolSchema] Schema definition for the tool. See `toolSchema` Block below.
-  const AgentcoreGatewayTargetTargetConfigurationMcpLambda({
-    required this.lambdaArn,
-    required this.toolSchema,
-  });
-
+  required final pulumi.Input<
+    AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchema
+  >
+  toolSchema,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lambdaArn': lambdaArn,
-      'toolSchema': pulumi.Input.mapInputValue<AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchema, Map<String, dynamic>>(toolSchema, (value) => value.toMap()),
+      'toolSchema':
+          pulumi.Input.mapInputValue<
+            AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchema,
+            Map<String, dynamic>
+          >(toolSchema, (value) => value.toMap()),
     };
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationMcpLambda.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationMcpLambda(
-      lambdaArn: pulumi.Input.fromValue(map['lambdaArn'] as String),
-      toolSchema: pulumi.Input.fromValue(AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchema.fromMap((map['toolSchema']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lambdaArn: pulumi.decodeInput(map['lambdaArn'], pulumi.decodeString),
+      toolSchema: pulumi.decodeObjectInput(
+        map['toolSchema'],
+        AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchema.fromMap,
+      ),
     );
   }
 }

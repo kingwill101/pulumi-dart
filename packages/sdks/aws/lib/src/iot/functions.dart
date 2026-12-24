@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_endpoint_args.dart';
 import 'get_endpoint_result.dart';
 import 'get_registration_code_args.dart';
@@ -257,11 +258,13 @@ pulumi.Output<GetEndpointResult> getEndpointOutput(
   GetEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iot/getEndpoint:getEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iot/getEndpoint:getEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointResult.fromMap);
 }
 
 /// Gets a registration code used to register a CA certificate with AWS IoT.
@@ -480,9 +483,11 @@ pulumi.Output<GetRegistrationCodeResult> getRegistrationCodeOutput(
   GetRegistrationCodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iot/getRegistrationCode:getRegistrationCode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistrationCodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iot/getRegistrationCode:getRegistrationCode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistrationCodeResult.fromMap);
 }

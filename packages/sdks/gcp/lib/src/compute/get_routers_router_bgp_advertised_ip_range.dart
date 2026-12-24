@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoutersRouterBgpAdvertisedIpRange {
-  final pulumi.Input<String> description;
-  final pulumi.Input<String> range;
-
-  /// Creates a new [GetRoutersRouterBgpAdvertisedIpRange].
-  /// [description] Required.
-  /// [range] Required.
-  const GetRoutersRouterBgpAdvertisedIpRange({
-    required this.description,
-    required this.range,
-  });
-
+class const GetRoutersRouterBgpAdvertisedIpRange({
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<String> range,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': description,
-      'range': range,
-    };
+    return <String, dynamic>{'description': description, 'range': range};
   }
 
-  factory GetRoutersRouterBgpAdvertisedIpRange.fromMap(Map<String, dynamic> map) {
-    return GetRoutersRouterBgpAdvertisedIpRange(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      range: pulumi.Input.fromValue(map['range'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      range: pulumi.decodeInput(map['range'], pulumi.decodeString),
     );
   }
 }

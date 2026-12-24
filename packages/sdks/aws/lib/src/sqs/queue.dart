@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'queue_args.dart';
 import 'queue_state.dart';
 
@@ -952,46 +953,67 @@ import 'queue_state.dart';
 class Queue extends pulumi.CustomResource {
   /// ARN of the SQS queue.
   late final pulumi.Output<String> arn;
+
   /// Enables content-based deduplication for FIFO queues. For more information, see the [related documentation](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html#FIFO-queues-exactly-once-processing).
   late final pulumi.Output<bool?> contentBasedDeduplication;
+
   /// Specifies whether message deduplication occurs at the message group or queue level. Valid values are `messageGroup` and `queue` (default).
   late final pulumi.Output<String> deduplicationScope;
+
   /// Time in seconds that the delivery of all messages in the queue will be delayed. An integer from 0 to 900 (15 minutes). The default for this attribute is 0 seconds.
   late final pulumi.Output<int?> delaySeconds;
+
   /// Boolean designating a FIFO queue. If not set, it defaults to `false` making it standard.
   late final pulumi.Output<bool?> fifoQueue;
+
   /// Specifies whether the FIFO queue throughput quota applies to the entire queue or per message group. Valid values are `perQueue` (default) and `perMessageGroupId`.
   late final pulumi.Output<String> fifoThroughputLimit;
+
   /// Length of time, in seconds, for which Amazon SQS can reuse a data key to encrypt or decrypt messages before calling AWS KMS again. An integer representing seconds, between 60 seconds (1 minute) and 86,400 seconds (24 hours). The default is 300 (5 minutes).
   late final pulumi.Output<int> kmsDataKeyReusePeriodSeconds;
+
   /// ID of an AWS-managed customer master key (CMK) for Amazon SQS or a custom CMK. For more information, see [Key Terms](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-sse-key-terms).
   late final pulumi.Output<String?> kmsMasterKeyId;
+
   /// Limit of how many bytes a message can contain before Amazon SQS rejects it. An integer from 1024 bytes (1 KiB) up to 1048576 bytes (1024 KiB). The default for this attribute is 262144 (256 KiB).
   late final pulumi.Output<int?> maxMessageSize;
+
   /// Number of seconds Amazon SQS retains a message. Integer representing seconds, from 60 (1 minute) to 1209600 (14 days). The default for this attribute is 345600 (4 days).
   late final pulumi.Output<int?> messageRetentionSeconds;
+
   /// Name of the queue. Queue names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, and hyphens, and must be between 1 and 80 characters long. For a FIFO (first-in-first-out) queue, the name must end with the `.fifo` suffix. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// JSON policy for the SQS queue. For more information about building AWS IAM policy documents see the AWS IAM Policy Document Guide. The provider will only perform drift detection of its value when present in a configuration. It is preferred to use the `aws.sqs.QueuePolicy` resource instead.
   late final pulumi.Output<String> policy;
+
   /// Time for which a ReceiveMessage call will wait for a message to arrive (long polling) before returning. An integer from 0 to 20 (seconds). The default for this attribute is 0, meaning that the call will return immediately.
   late final pulumi.Output<int?> receiveWaitTimeSeconds;
+
   /// JSON policy to set up the Dead Letter Queue redrive permission, see [AWS docs](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/SQSDeadLetterQueue.html). The provider will only perform drift detection of its value when present in a configuration. It is preferred to use the `aws.sqs.RedriveAllowPolicy` resource instead.
   late final pulumi.Output<String> redriveAllowPolicy;
+
   /// JSON policy to set up the Dead Letter Queue, see [AWS docs](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/SQSDeadLetterQueue.html). The provider will only perform drift detection of its value when present in a configuration. It is preferred to use the `aws.sqs.RedrivePolicy` resource instead. **Note:** when specifying `maxReceiveCount`, you must specify it as an integer (`5`), and not a string (`"5"`).
   late final pulumi.Output<String> redrivePolicy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Boolean to enable server-side encryption (SSE) of message content with SQS-owned encryption keys. See [Encryption at rest](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html). The provider will only perform drift detection of its value when present in a configuration.
   late final pulumi.Output<bool> sqsManagedSseEnabled;
+
   /// Map of tags to assign to the queue. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Same as `id`: The URL for the created Amazon SQS queue.
   late final pulumi.Output<String> url;
+
   /// Visibility timeout for the queue. An integer from 0 to 43200 (12 hours). The default for this attribute is 30. For more information about visibility timeout, see [AWS docs](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
   late final pulumi.Output<int?> visibilityTimeoutSeconds;
 
@@ -999,23 +1021,24 @@ class Queue extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Queue]. {@macro pulumi_sqs_queue_queue_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Queue(
-    String name, {
-    QueueArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sqs/queue:Queue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Queue(String name, {QueueArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sqs/queue:Queue',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    contentBasedDeduplication = registerOutput<bool?>('contentBasedDeduplication');
+    contentBasedDeduplication = registerOutput<bool?>(
+      'contentBasedDeduplication',
+    );
     deduplicationScope = registerOutput<String>('deduplicationScope');
     delaySeconds = registerOutput<int?>('delaySeconds');
     fifoQueue = registerOutput<bool?>('fifoQueue');
     fifoThroughputLimit = registerOutput<String>('fifoThroughputLimit');
-    kmsDataKeyReusePeriodSeconds = registerOutput<int>('kmsDataKeyReusePeriodSeconds');
+    kmsDataKeyReusePeriodSeconds = registerOutput<int>(
+      'kmsDataKeyReusePeriodSeconds',
+    );
     kmsMasterKeyId = registerOutput<String?>('kmsMasterKeyId');
     maxMessageSize = registerOutput<int?>('maxMessageSize');
     messageRetentionSeconds = registerOutput<int?>('messageRetentionSeconds');
@@ -1027,8 +1050,20 @@ class Queue extends pulumi.CustomResource {
     redrivePolicy = registerOutput<String>('redrivePolicy');
     region = registerOutput<String>('region');
     sqsManagedSseEnabled = registerOutput<bool>('sqsManagedSseEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     visibilityTimeoutSeconds = registerOutput<int?>('visibilityTimeoutSeconds');
   }
@@ -1052,18 +1087,22 @@ class Queue extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sqs/queue:Queue',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sqs/queue:Queue',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    contentBasedDeduplication = registerOutput<bool?>('contentBasedDeduplication');
+    contentBasedDeduplication = registerOutput<bool?>(
+      'contentBasedDeduplication',
+    );
     deduplicationScope = registerOutput<String>('deduplicationScope');
     delaySeconds = registerOutput<int?>('delaySeconds');
     fifoQueue = registerOutput<bool?>('fifoQueue');
     fifoThroughputLimit = registerOutput<String>('fifoThroughputLimit');
-    kmsDataKeyReusePeriodSeconds = registerOutput<int>('kmsDataKeyReusePeriodSeconds');
+    kmsDataKeyReusePeriodSeconds = registerOutput<int>(
+      'kmsDataKeyReusePeriodSeconds',
+    );
     kmsMasterKeyId = registerOutput<String?>('kmsMasterKeyId');
     maxMessageSize = registerOutput<int?>('maxMessageSize');
     messageRetentionSeconds = registerOutput<int?>('messageRetentionSeconds');
@@ -1075,8 +1114,20 @@ class Queue extends pulumi.CustomResource {
     redrivePolicy = registerOutput<String>('redrivePolicy');
     region = registerOutput<String>('region');
     sqsManagedSseEnabled = registerOutput<bool>('sqsManagedSseEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     visibilityTimeoutSeconds = registerOutput<int?>('visibilityTimeoutSeconds');
   }
@@ -1091,16 +1142,20 @@ class Queue extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    contentBasedDeduplication = registerOutput<bool?>('contentBasedDeduplication');
+    contentBasedDeduplication = registerOutput<bool?>(
+      'contentBasedDeduplication',
+    );
     deduplicationScope = registerOutput<String>('deduplicationScope');
     delaySeconds = registerOutput<int?>('delaySeconds');
     fifoQueue = registerOutput<bool?>('fifoQueue');
     fifoThroughputLimit = registerOutput<String>('fifoThroughputLimit');
-    kmsDataKeyReusePeriodSeconds = registerOutput<int>('kmsDataKeyReusePeriodSeconds');
+    kmsDataKeyReusePeriodSeconds = registerOutput<int>(
+      'kmsDataKeyReusePeriodSeconds',
+    );
     kmsMasterKeyId = registerOutput<String?>('kmsMasterKeyId');
     maxMessageSize = registerOutput<int?>('maxMessageSize');
     messageRetentionSeconds = registerOutput<int?>('messageRetentionSeconds');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     policy = registerOutput<String>('policy');
     receiveWaitTimeSeconds = registerOutput<int?>('receiveWaitTimeSeconds');
@@ -1108,8 +1163,20 @@ class Queue extends pulumi.CustomResource {
     redrivePolicy = registerOutput<String>('redrivePolicy');
     region = registerOutput<String>('region');
     sqsManagedSseEnabled = registerOutput<bool>('sqsManagedSseEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     url = registerOutput<String>('url');
     visibilityTimeoutSeconds = registerOutput<int?>('visibilityTimeoutSeconds');
   }

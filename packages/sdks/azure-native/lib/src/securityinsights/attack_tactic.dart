@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The severity for alerts created by this alert rule.
-enum AttackTactic implements pulumi.PulumiEnum<String> {
+enum AttackTactic(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueReconnaissance("Reconnaissance"),
   valueResourceDevelopment("ResourceDevelopment"),
   valueInitialAccess("InitialAccess"),
@@ -20,16 +21,24 @@ enum AttackTactic implements pulumi.PulumiEnum<String> {
   valueImpairProcessControl("ImpairProcessControl"),
   valueInhibitResponseFunction("InhibitResponseFunction");
 
-  const AttackTactic(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AttackTactic fromValue(String value) {
-    for (final item in AttackTactic.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AttackTactic value: $value');
-  }
+  static AttackTactic fromValue(String value) => switch (value) {
+    "Reconnaissance" => .valueReconnaissance,
+    "ResourceDevelopment" => .valueResourceDevelopment,
+    "InitialAccess" => .valueInitialAccess,
+    "Execution" => .valueExecution,
+    "Persistence" => .valuePersistence,
+    "PrivilegeEscalation" => .valuePrivilegeEscalation,
+    "DefenseEvasion" => .valueDefenseEvasion,
+    "CredentialAccess" => .valueCredentialAccess,
+    "Discovery" => .valueDiscovery,
+    "LateralMovement" => .valueLateralMovement,
+    "Collection" => .valueCollection,
+    "Exfiltration" => .valueExfiltration,
+    "CommandAndControl" => .valueCommandAndControl,
+    "Impact" => .valueImpact,
+    "PreAttack" => .valuePreAttack,
+    "ImpairProcessControl" => .valueImpairProcessControl,
+    "InhibitResponseFunction" => .valueInhibitResponseFunction,
+    _ => throw ArgumentError('Unknown AttackTactic value: $value'),
+  };
 }

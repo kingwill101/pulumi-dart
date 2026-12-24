@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The tracing mode.
-enum TracingConfigMode implements pulumi.PulumiEnum<String> {
+enum TracingConfigMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   active("Active"),
   passThrough("PassThrough");
 
-  const TracingConfigMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TracingConfigMode fromValue(String value) {
-    for (final item in TracingConfigMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TracingConfigMode value: $value');
-  }
+  static TracingConfigMode fromValue(String value) => switch (value) {
+    "Active" => .active,
+    "PassThrough" => .passThrough,
+    _ => throw ArgumentError('Unknown TracingConfigMode value: $value'),
+  };
 }

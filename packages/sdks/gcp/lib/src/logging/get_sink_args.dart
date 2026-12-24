@@ -6,7 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSink.
 /// {@endtemplate}
 /// {@macro pulumi_logging_get_sink_get_sink_args_doc}
-class GetSinkArgs {
+class const GetSinkArgs({
   /// The identifier for the resource.
   /// Examples:
   ///
@@ -14,23 +14,13 @@ class GetSinkArgs {
   /// - `organizations/[ORGANIZATION_ID]/sinks/[SINK_NAME]`
   /// -  `billingAccounts/[BILLING_ACCOUNT_ID]/sinks/[SINK_NAME]`
   /// - `folders/[FOLDER_ID]/sinks/[SINK_NAME]`
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetSinkArgs].
-  /// [id] The identifier for the resource.
-  const GetSinkArgs({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetSinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetSinkArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

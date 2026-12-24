@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_endpoint_service_args.dart';
 import 'vpc_endpoint_service_private_dns_name_configuration.dart';
 import 'vpc_endpoint_service_state.dart';
@@ -262,38 +263,56 @@ import 'vpc_endpoint_service_state.dart';
 class VpcEndpointService extends pulumi.CustomResource {
   /// Whether or not VPC endpoint connection requests to the service must be accepted by the service owner - `true` or `false`.
   late final pulumi.Output<bool> acceptanceRequired;
+
   /// ARNs of one or more principals allowed to discover the endpoint service.
   late final pulumi.Output<List<String>> allowedPrincipals;
+
   /// ARN of the VPC endpoint service.
   late final pulumi.Output<String> arn;
+
   /// Set of Availability Zones in which the service is available.
   late final pulumi.Output<List<String>> availabilityZones;
+
   /// Set of DNS names for the service.
   late final pulumi.Output<List<String>> baseEndpointDnsNames;
+
   /// ARNs of one or more Gateway Load Balancers for the endpoint service.
   late final pulumi.Output<List<String>?> gatewayLoadBalancerArns;
+
   /// Whether or not the service manages its VPC endpoints - `true` or `false`.
   late final pulumi.Output<bool> managesVpcEndpoints;
+
   /// ARNs of one or more Network Load Balancers for the endpoint service.
   late final pulumi.Output<List<String>?> networkLoadBalancerArns;
+
   /// Private DNS name for the service.
   late final pulumi.Output<String> privateDnsName;
+
   /// List of objects containing information about the endpoint service private DNS name configuration.
-  late final pulumi.Output<List<VpcEndpointServicePrivateDnsNameConfiguration>> privateDnsNameConfigurations;
+  late final pulumi.Output<List<VpcEndpointServicePrivateDnsNameConfiguration>>
+  privateDnsNameConfigurations;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Service name.
   late final pulumi.Output<String> serviceName;
+
   /// Service type, `Gateway` or `Interface`.
   late final pulumi.Output<String> serviceType;
+
   /// State of the VPC endpoint service.
   late final pulumi.Output<String> state;
+
   /// Supported IP address types. The possible values are `ipv4` and `ipv6`.
   late final pulumi.Output<List<String>> supportedIpAddressTypes;
+
   /// Set of regions from which service consumers can access the service.
   late final pulumi.Output<List<String>> supportedRegions;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -306,29 +325,93 @@ class VpcEndpointService extends pulumi.CustomResource {
     VpcEndpointServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEndpointService:VpcEndpointService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcEndpointService:VpcEndpointService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceptanceRequired = registerOutput<bool>('acceptanceRequired');
-    allowedPrincipals = registerOutput<List<String>>('allowedPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedPrincipals = registerOutput<List<String>>(
+      'allowedPrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    baseEndpointDnsNames = registerOutput<List<String>>('baseEndpointDnsNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    gatewayLoadBalancerArns = registerOutput<List<String>?>('gatewayLoadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    baseEndpointDnsNames = registerOutput<List<String>>(
+      'baseEndpointDnsNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    gatewayLoadBalancerArns = registerOutput<List<String>?>(
+      'gatewayLoadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     managesVpcEndpoints = registerOutput<bool>('managesVpcEndpoints');
-    networkLoadBalancerArns = registerOutput<List<String>?>('networkLoadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkLoadBalancerArns = registerOutput<List<String>?>(
+      'networkLoadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     privateDnsName = registerOutput<String>('privateDnsName');
-    privateDnsNameConfigurations = registerOutput<List<VpcEndpointServicePrivateDnsNameConfiguration>>('privateDnsNameConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcEndpointServicePrivateDnsNameConfiguration>(guardedValue, (value) => VpcEndpointServicePrivateDnsNameConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    privateDnsNameConfigurations =
+        registerOutput<List<VpcEndpointServicePrivateDnsNameConfiguration>>(
+          'privateDnsNameConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcEndpointServicePrivateDnsNameConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     serviceName = registerOutput<String>('serviceName');
     serviceType = registerOutput<String>('serviceType');
     state = registerOutput<String>('state');
-    supportedIpAddressTypes = registerOutput<List<String>>('supportedIpAddressTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedRegions = registerOutput<List<String>>('supportedRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    supportedIpAddressTypes = registerOutput<List<String>>(
+      'supportedIpAddressTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedRegions = registerOutput<List<String>>(
+      'supportedRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [VpcEndpointService] resource's state with the given [name] and [id].
@@ -350,29 +433,93 @@ class VpcEndpointService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEndpointService:VpcEndpointService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcEndpointService:VpcEndpointService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceptanceRequired = registerOutput<bool>('acceptanceRequired');
-    allowedPrincipals = registerOutput<List<String>>('allowedPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedPrincipals = registerOutput<List<String>>(
+      'allowedPrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    baseEndpointDnsNames = registerOutput<List<String>>('baseEndpointDnsNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    gatewayLoadBalancerArns = registerOutput<List<String>?>('gatewayLoadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    baseEndpointDnsNames = registerOutput<List<String>>(
+      'baseEndpointDnsNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    gatewayLoadBalancerArns = registerOutput<List<String>?>(
+      'gatewayLoadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     managesVpcEndpoints = registerOutput<bool>('managesVpcEndpoints');
-    networkLoadBalancerArns = registerOutput<List<String>?>('networkLoadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkLoadBalancerArns = registerOutput<List<String>?>(
+      'networkLoadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     privateDnsName = registerOutput<String>('privateDnsName');
-    privateDnsNameConfigurations = registerOutput<List<VpcEndpointServicePrivateDnsNameConfiguration>>('privateDnsNameConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcEndpointServicePrivateDnsNameConfiguration>(guardedValue, (value) => VpcEndpointServicePrivateDnsNameConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    privateDnsNameConfigurations =
+        registerOutput<List<VpcEndpointServicePrivateDnsNameConfiguration>>(
+          'privateDnsNameConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcEndpointServicePrivateDnsNameConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     serviceName = registerOutput<String>('serviceName');
     serviceType = registerOutput<String>('serviceType');
     this.state = registerOutput<String>('state');
-    supportedIpAddressTypes = registerOutput<List<String>>('supportedIpAddressTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedRegions = registerOutput<List<String>>('supportedRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    supportedIpAddressTypes = registerOutput<List<String>>(
+      'supportedIpAddressTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedRegions = registerOutput<List<String>>(
+      'supportedRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpcEndpointService] resource.
@@ -385,22 +532,86 @@ class VpcEndpointService extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     acceptanceRequired = registerOutput<bool>('acceptanceRequired');
-    allowedPrincipals = registerOutput<List<String>>('allowedPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedPrincipals = registerOutput<List<String>>(
+      'allowedPrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    baseEndpointDnsNames = registerOutput<List<String>>('baseEndpointDnsNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    gatewayLoadBalancerArns = registerOutput<List<String>?>('gatewayLoadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    availabilityZones = registerOutput<List<String>>(
+      'availabilityZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    baseEndpointDnsNames = registerOutput<List<String>>(
+      'baseEndpointDnsNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    gatewayLoadBalancerArns = registerOutput<List<String>?>(
+      'gatewayLoadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     managesVpcEndpoints = registerOutput<bool>('managesVpcEndpoints');
-    networkLoadBalancerArns = registerOutput<List<String>?>('networkLoadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkLoadBalancerArns = registerOutput<List<String>?>(
+      'networkLoadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     privateDnsName = registerOutput<String>('privateDnsName');
-    privateDnsNameConfigurations = registerOutput<List<VpcEndpointServicePrivateDnsNameConfiguration>>('privateDnsNameConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcEndpointServicePrivateDnsNameConfiguration>(guardedValue, (value) => VpcEndpointServicePrivateDnsNameConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    privateDnsNameConfigurations =
+        registerOutput<List<VpcEndpointServicePrivateDnsNameConfiguration>>(
+          'privateDnsNameConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcEndpointServicePrivateDnsNameConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     serviceName = registerOutput<String>('serviceName');
     serviceType = registerOutput<String>('serviceType');
     state = registerOutput<String>('state');
-    supportedIpAddressTypes = registerOutput<List<String>>('supportedIpAddressTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedRegions = registerOutput<List<String>>('supportedRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    supportedIpAddressTypes = registerOutput<List<String>>(
+      'supportedIpAddressTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedRegions = registerOutput<List<String>>(
+      'supportedRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

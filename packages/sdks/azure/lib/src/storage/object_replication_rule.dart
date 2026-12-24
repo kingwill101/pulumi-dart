@@ -2,31 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ObjectReplicationRule {
+class const ObjectReplicationRule({
   /// The time after which the Block Blobs created will be copies to the destination. Possible values are `OnlyNewObjects`, `Everything` and time in RFC3339 format: `2006-01-02T15:04:00Z`. Defaults to `OnlyNewObjects`.
-  final pulumi.Input<String?>? copyBlobsCreatedAfter;
+  final pulumi.Input<String?>? copyBlobsCreatedAfter,
+
   /// The destination storage container name.
-  final pulumi.Input<String> destinationContainerName;
+  required final pulumi.Input<String> destinationContainerName,
+
   /// Specifies a list of filters prefixes, the blobs whose names begin with which will be replicated.
-  final pulumi.Input<List<String>?>? filterOutBlobsWithPrefixes;
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<List<String>?>? filterOutBlobsWithPrefixes,
+  final pulumi.Input<String?>? name,
+
   /// The source storage container name.
-  final pulumi.Input<String> sourceContainerName;
-
-  /// Creates a new [ObjectReplicationRule].
-  /// [copyBlobsCreatedAfter] The time after which the Block Blobs created will be copies to the destination. Possible values are `OnlyNewObjects`, `Everything` and time in RFC3339 format: `2006-01-02T15:04:00Z`. Defaults to `OnlyNewObjects`.
-  /// [destinationContainerName] The destination storage container name.
-  /// [filterOutBlobsWithPrefixes] Specifies a list of filters prefixes, the blobs whose names begin with which will be replicated.
-  /// [name] Optional.
-  /// [sourceContainerName] The source storage container name.
-  const ObjectReplicationRule({
-    this.copyBlobsCreatedAfter,
-    required this.destinationContainerName,
-    this.filterOutBlobsWithPrefixes,
-    this.name,
-    required this.sourceContainerName,
-  });
-
+  required final pulumi.Input<String> sourceContainerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'copyBlobsCreatedAfter': ?copyBlobsCreatedAfter,
@@ -37,13 +26,25 @@ class ObjectReplicationRule {
     };
   }
 
-  factory ObjectReplicationRule.fromMap(Map<String, dynamic> map) {
-    return ObjectReplicationRule(
-      copyBlobsCreatedAfter: (() { final guardedValue = map['copyBlobsCreatedAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationContainerName: pulumi.Input.fromValue(map['destinationContainerName'] as String),
-      filterOutBlobsWithPrefixes: (() { final guardedValue = map['filterOutBlobsWithPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceContainerName: pulumi.Input.fromValue(map['sourceContainerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copyBlobsCreatedAfter: pulumi.decodeOptionalInput(
+        map['copyBlobsCreatedAfter'],
+        pulumi.decodeString,
+      ),
+      destinationContainerName: pulumi.decodeInput(
+        map['destinationContainerName'],
+        pulumi.decodeString,
+      ),
+      filterOutBlobsWithPrefixes: pulumi.decodeOptionalInput(
+        map['filterOutBlobsWithPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      sourceContainerName: pulumi.decodeInput(
+        map['sourceContainerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

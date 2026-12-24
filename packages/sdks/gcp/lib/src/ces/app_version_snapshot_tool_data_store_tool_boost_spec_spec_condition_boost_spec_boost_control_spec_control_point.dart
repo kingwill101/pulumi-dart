@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostControlSpecControlPoint {
+class const AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostControlSpecControlPoint({
   /// (Output)
   /// Can be one of:
   /// 1. The numerical field value.
@@ -10,20 +10,13 @@ class AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostCon
   /// The value must be formatted as an XSD `dayTimeDuration` value (a
   /// restricted subset of an ISO 8601 duration value). The pattern for
   /// this is: `nDnM]`.
-  final pulumi.Input<String?>? attributeValue;
+  final pulumi.Input<String?>? attributeValue,
+
   /// (Output)
   /// The value between -1 to 1 by which to boost the score if the
   /// attributeValue evaluates to the value specified above.
-  final pulumi.Input<double?>? boostAmount;
-
-  /// Creates a new [AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostControlSpecControlPoint].
-  /// [attributeValue] (Output)
-  /// [boostAmount] (Output)
-  const AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostControlSpecControlPoint({
-    this.attributeValue,
-    this.boostAmount,
-  });
-
+  final pulumi.Input<double?>? boostAmount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeValue': ?attributeValue,
@@ -31,10 +24,16 @@ class AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostCon
     };
   }
 
-  factory AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostControlSpecControlPoint.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotToolDataStoreToolBoostSpecSpecConditionBoostSpecBoostControlSpecControlPoint(
-      attributeValue: (() { final guardedValue = map['attributeValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      boostAmount: (() { final guardedValue = map['boostAmount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeValue: pulumi.decodeOptionalInput(
+        map['attributeValue'],
+        pulumi.decodeString,
+      ),
+      boostAmount: pulumi.decodeOptionalInput(
+        map['boostAmount'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

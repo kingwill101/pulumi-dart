@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listIotHubResourceKeysForKeyName.
-class ListIotHubResourceKeysForKeyNameResult {
+class const ListIotHubResourceKeysForKeyNameResult({
   /// The name of the shared access policy.
-  final String? keyName;
+  final String? keyName,
+
   /// The primary key.
-  final String? primaryKey;
+  final String? primaryKey,
+
   /// The permissions assigned to the shared access policy.
-  final String? rights;
+  final String? rights,
+
   /// The secondary key.
-  final String? secondaryKey;
-
-  /// Creates a new [ListIotHubResourceKeysForKeyNameResult].
-  /// [keyName] The name of the shared access policy.
-  /// [primaryKey] The primary key.
-  /// [rights] The permissions assigned to the shared access policy.
-  /// [secondaryKey] The secondary key.
-  const ListIotHubResourceKeysForKeyNameResult({
-    this.keyName,
-    this.primaryKey,
-    this.rights,
-    this.secondaryKey,
-  });
-
+  final String? secondaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': ?keyName,
@@ -33,12 +25,15 @@ class ListIotHubResourceKeysForKeyNameResult {
     };
   }
 
-  factory ListIotHubResourceKeysForKeyNameResult.fromMap(Map<String, dynamic> map) {
-    return ListIotHubResourceKeysForKeyNameResult(
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      rights: (() { final guardedValue = map['rights']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeOptional(map['keyName'], pulumi.decodeString),
+      primaryKey: pulumi.decodeOptional(map['primaryKey'], pulumi.decodeString),
+      rights: pulumi.decodeOptional(map['rights'], pulumi.decodeString),
+      secondaryKey: pulumi.decodeOptional(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

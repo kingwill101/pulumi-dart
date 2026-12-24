@@ -3,31 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies particular host endpoint settings.
-class HostEndpointSettings {
+class const HostEndpointSettings({
   /// Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}
-  final pulumi.Input<String?>? inVMAccessControlProfileReferenceId;
+  final pulumi.Input<String?>? inVMAccessControlProfileReferenceId,
+
   /// Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation.
-  final pulumi.Input<dynamic>? mode;
-
-  /// Creates a new [HostEndpointSettings].
-  /// [inVMAccessControlProfileReferenceId] Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}
-  /// [mode] Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation.
-  const HostEndpointSettings({
-    this.inVMAccessControlProfileReferenceId,
-    this.mode,
-  });
-
+  final pulumi.Input<dynamic>? mode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'inVMAccessControlProfileReferenceId': ?inVMAccessControlProfileReferenceId,
+      'inVMAccessControlProfileReferenceId':
+          ?inVMAccessControlProfileReferenceId,
       'mode': ?mode,
     };
   }
 
-  factory HostEndpointSettings.fromMap(Map<String, dynamic> map) {
-    return HostEndpointSettings(
-      inVMAccessControlProfileReferenceId: (() { final guardedValue = map['inVMAccessControlProfileReferenceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inVMAccessControlProfileReferenceId: pulumi.decodeOptionalInput(
+        map['inVMAccessControlProfileReferenceId'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
     );
   }
 }

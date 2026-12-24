@@ -2,25 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolCertificate {
+class const PoolCertificate({
   /// The ID of the Batch Pool.
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> storeLocation;
-  final pulumi.Input<String?>? storeName;
-  final pulumi.Input<List<String>?>? visibilities;
-
-  /// Creates a new [PoolCertificate].
-  /// [id] The ID of the Batch Pool.
-  /// [storeLocation] Required.
-  /// [storeName] Optional.
-  /// [visibilities] Optional.
-  const PoolCertificate({
-    required this.id,
-    required this.storeLocation,
-    this.storeName,
-    this.visibilities,
-  });
-
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> storeLocation,
+  final pulumi.Input<String?>? storeName,
+  final pulumi.Input<List<String>?>? visibilities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -30,12 +18,21 @@ class PoolCertificate {
     };
   }
 
-  factory PoolCertificate.fromMap(Map<String, dynamic> map) {
-    return PoolCertificate(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      storeLocation: pulumi.Input.fromValue(map['storeLocation'] as String),
-      storeName: (() { final guardedValue = map['storeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visibilities: (() { final guardedValue = map['visibilities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      storeLocation: pulumi.decodeInput(
+        map['storeLocation'],
+        pulumi.decodeString,
+      ),
+      storeName: pulumi.decodeOptionalInput(
+        map['storeName'],
+        pulumi.decodeString,
+      ),
+      visibilities: pulumi.decodeOptionalInput(
+        map['visibilities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hosting_site_args.dart';
 import 'hosting_site_state.dart';
 
@@ -426,8 +427,10 @@ class HostingSite extends pulumi.CustomResource {
   /// Optional. The [ID of a Web App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.webApps#WebApp.FIELDS.app_id)
   /// associated with the Hosting site.
   late final pulumi.Output<String?> appId;
+
   /// The default URL for the site in the form of https://{name}.web.app
   late final pulumi.Output<String> defaultUrl;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -435,6 +438,7 @@ class HostingSite extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Output only. The fully-qualified resource name of the Hosting site, in
   /// the format: projects/PROJECT_IDENTIFIER/sites/SITE_ID PROJECT_IDENTIFIER: the
   /// Firebase project's
@@ -443,13 +447,16 @@ class HostingSite extends pulumi.CustomResource {
   /// Learn more about using project identifiers in Google's
   /// [AIP 2510 standard](https://google.aip.dev/cloud/2510).
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Required. Immutable. A globally unique identifier for the Hosting site. This identifier is
   /// used to construct the Firebase-provisioned subdomains for the site, so it must also be a valid
   /// domain name label.
   late final pulumi.Output<String?> siteId;
+
   /// The type of Hosting site, either 'DEFAULT_SITE' or `USER_SITE`
   late final pulumi.Output<String> type;
 
@@ -462,11 +469,11 @@ class HostingSite extends pulumi.CustomResource {
     HostingSiteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/hostingSite:HostingSite',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/hostingSite:HostingSite',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     appId = registerOutput<String?>('appId');
     defaultUrl = registerOutput<String>('defaultUrl');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -495,11 +502,11 @@ class HostingSite extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/hostingSite:HostingSite',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/hostingSite:HostingSite',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appId = registerOutput<String?>('appId');
     defaultUrl = registerOutput<String>('defaultUrl');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -521,7 +528,7 @@ class HostingSite extends pulumi.CustomResource {
     appId = registerOutput<String?>('appId');
     defaultUrl = registerOutput<String>('defaultUrl');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     siteId = registerOutput<String?>('siteId');
     type = registerOutput<String>('type');

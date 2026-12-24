@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'orchestrated_virtual_machine_scale_set_additional_capabilities.dart';
 import 'orchestrated_virtual_machine_scale_set_args.dart';
 import 'orchestrated_virtual_machine_scale_set_automatic_instance_repair.dart';
@@ -229,107 +230,170 @@ import 'orchestrated_virtual_machine_scale_set_termination_notification.dart';
 /// ```
 class OrchestratedVirtualMachineScaleSet extends pulumi.CustomResource {
   /// An `additionalCapabilities` block as defined below.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetAdditionalCapabilities?> additionalCapabilities;
+  late final pulumi.Output<
+    OrchestratedVirtualMachineScaleSetAdditionalCapabilities?
+  >
+  additionalCapabilities;
+
   /// An `automaticInstanceRepair` block as defined below.
   ///
   /// &gt; **Note:** To enable the `automaticInstanceRepair`, the Orchestrated Virtual Machine Scale Set must have a valid [Application Health Extension](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-health-extension).
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair> automaticInstanceRepair;
+  late final pulumi.Output<
+    OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair
+  >
+  automaticInstanceRepair;
+
   /// A `bootDiagnostics` block as defined below.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetBootDiagnostics?> bootDiagnostics;
+  late final pulumi.Output<OrchestratedVirtualMachineScaleSetBootDiagnostics?>
+  bootDiagnostics;
+
   /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `capacityReservationGroupId` cannot be specified with `proximityPlacementGroupId`.
   ///
   /// &gt; **Note:** If `capacityReservationGroupId` is specified, `singlePlacementGroup` must be set to `false`.
   late final pulumi.Output<String?> capacityReservationGroupId;
+
   /// One or more `dataDisk` blocks as defined below.
-  late final pulumi.Output<List<OrchestratedVirtualMachineScaleSetDataDisk>?> dataDisks;
+  late final pulumi.Output<List<OrchestratedVirtualMachineScaleSetDataDisk>?>
+  dataDisks;
+
   /// Should disks attached to this Virtual Machine Scale Set be encrypted by enabling Encryption at Host?
   late final pulumi.Output<bool?> encryptionAtHostEnabled;
+
   /// The Policy which should be used by Spot Virtual Machines that are Evicted from the Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> evictionPolicy;
+
   /// Should extension operations be allowed on the Virtual Machine Scale Set? Possible values are `true` or `false`. Defaults to `true`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `extensionOperationsEnabled` may only be set to `false` if there are no extensions defined in the `extension` field.
   late final pulumi.Output<bool?> extensionOperationsEnabled;
+
   /// One or more `extension` blocks as defined below
-  late final pulumi.Output<List<OrchestratedVirtualMachineScaleSetExtension>> extensions;
+  late final pulumi.Output<List<OrchestratedVirtualMachineScaleSetExtension>>
+  extensions;
+
   /// Specifies the time allotted for all extensions to start. The time duration should be between 15 minutes and 120 minutes (inclusive) and should be specified in ISO 8601 format. Defaults to `PT1H30M`.
   late final pulumi.Output<String?> extensionsTimeBudget;
+
   /// An `identity` block as defined below.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetIdentity?> identity;
+  late final pulumi.Output<OrchestratedVirtualMachineScaleSetIdentity?>
+  identity;
+
   /// The number of Virtual Machines in the Virtual Machine Scale Set.
   late final pulumi.Output<int> instances;
+
   /// Specifies the type of on-premise license (also known as Azure Hybrid Use Benefit) which should be used for this Virtual Machine Scale Set. Possible values are `None`, `Windows_Client`, and `Windows_Server`.
   late final pulumi.Output<String?> licenseType;
+
   /// The Azure location where the Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the eviction_policy. Defaults to `-1`, which means that each Virtual Machine in the Scale Set should not be evicted for price reasons.
   late final pulumi.Output<double?> maxBidPrice;
+
   /// The name of the Virtual Machine Scale Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the Microsoft.Network API version used when creating networking resources in the Network Interface Configurations for Virtual Machine Scale Set. Possible values are `2020-11-01` and `2022-11-01`. Defaults to `2020-11-01`.
   late final pulumi.Output<String?> networkApiVersion;
+
   /// One or more `networkInterface` blocks as defined below.
-  late final pulumi.Output<List<OrchestratedVirtualMachineScaleSetNetworkInterface>?> networkInterfaces;
+  late final pulumi.Output<
+    List<OrchestratedVirtualMachineScaleSetNetworkInterface>?
+  >
+  networkInterfaces;
+
   /// An `osDisk` block as defined below.
   late final pulumi.Output<OrchestratedVirtualMachineScaleSetOsDisk?> osDisk;
+
   /// An `osProfile` block as defined below.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetOsProfile?> osProfile;
+  late final pulumi.Output<OrchestratedVirtualMachineScaleSetOsProfile?>
+  osProfile;
+
   /// A `plan` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<OrchestratedVirtualMachineScaleSetPlan?> plan;
+
   /// Specifies the number of fault domains that are used by this Virtual Machine Scale Set. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The number of Fault Domains varies depending on which Azure Region you're using. More information about update and fault domains and how they work can be found [here](https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview).
   late final pulumi.Output<int> platformFaultDomainCount;
+
   /// The Priority of this Virtual Machine Scale Set. Possible values are `Regular` and `Spot`. Defaults to `Regular`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> priority;
+
   /// A `priorityMix` block as defined below.
   ///
   /// &gt; **Note:** `priorityMix` can only be specified when `priority` is set to `Spot`.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetPriorityMix?> priorityMix;
+  late final pulumi.Output<OrchestratedVirtualMachineScaleSetPriorityMix?>
+  priorityMix;
+
   /// The ID of the Proximity Placement Group which the Virtual Machine should be assigned to. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> proximityPlacementGroupId;
+
   /// The name of the Resource Group in which the Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `rollingUpgradePolicy` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `rollingUpgradePolicy` is required when `upgradeMode` is set to `Rolling`, cannot be specified when `upgradeMode` is set to `Manual`, and requires a valid application health extension when `upgradeMode` is set to `Rolling`.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?> rollingUpgradePolicy;
+  late final pulumi.Output<
+    OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?
+  >
+  rollingUpgradePolicy;
+
   /// Should this Virtual Machine Scale Set be limited to a Single Placement Group, which means the number of instances will be capped at 100 Virtual Machines. Possible values are `true` or `false`.
   ///
   /// &gt; **Note:** `singlePlacementGroup` behaves differently for Flexible orchestration Virtual Machine Scale Sets than it does for Uniform orchestration Virtual Machine Scale Sets. It is recommended that you do not define the `singlePlacementGroup` field in your configuration file as the service will determine what this value should be based off of the value contained within the `skuName` field of your configuration file. You may set the `singlePlacementGroup` field to `true`, however once you set it to `false` you will not be able to revert it back to `true`.
   late final pulumi.Output<bool> singlePlacementGroup;
+
   /// The name of the SKU to be used by this Virtual Machine Scale Set.
   ///
   /// &gt; **Note:** `skuName` can be set to any of the [General purpose](https://docs.microsoft.com/azure/virtual-machines/sizes-general), [Compute optimized](https://docs.microsoft.com/azure/virtual-machines/sizes-compute), [Memory optimized](https://docs.microsoft.com/azure/virtual-machines/sizes-memory), [Storage optimized](https://docs.microsoft.com/azure/virtual-machines/sizes-storage), [GPU optimized](https://docs.microsoft.com/azure/virtual-machines/sizes-gpu), [FPGA optimized](https://docs.microsoft.com/azure/virtual-machines/sizes-field-programmable-gate-arrays), [High performance](https://docs.microsoft.com/azure/virtual-machines/sizes-hpc), or [Previous generation](https://docs.microsoft.com/azure/virtual-machines/sizes-previous-gen) virtual machine SKUs.
   late final pulumi.Output<String?> skuName;
+
   /// A `skuProfile` block as defined below.
   ///
   /// &gt; **Note:** `skuProfile` can only be specified when `skuName` is set to `Mix`, and `skuProfile` must be configured when `skuName` is set to `Mix`.
   ///
   /// &gt; **Note:** The `skuProfile` feature may be subject to Azure service limitations for particular regions and VM size combinations. While `skuProfile` can be updated after deployment, it cannot be removed. Removing `skuProfile` from the configuration after deployment triggers the creation of a new resource. Additionally, modifying `skuProfile` settings may result in instance disruption, as changes to allocation strategies or VM sizes can require Azure to redistribute or recreate instances.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetSkuProfile?> skuProfile;
+  late final pulumi.Output<OrchestratedVirtualMachineScaleSetSkuProfile?>
+  skuProfile;
+
   /// The ID of an Image which each Virtual Machine in this Scale Set should be based on. Possible Image ID types include `Image ID`s, `Shared Image ID`s, `Shared Image Version ID`s, `Community Gallery Image ID`s, `Community Gallery Image Version ID`s, `Shared Gallery Image ID`s and `Shared Gallery Image Version ID`s.
   late final pulumi.Output<String?> sourceImageId;
+
   /// A `sourceImageReference` block as defined below.
   ///
   /// &gt; **Note:** `sourceImageId` and `sourceImageReference` are mutually exclusive and only one of them may be specified.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetSourceImageReference?> sourceImageReference;
+  late final pulumi.Output<
+    OrchestratedVirtualMachineScaleSetSourceImageReference?
+  >
+  sourceImageReference;
+
   /// A mapping of tags which should be assigned to this Virtual Machine Scale Set.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `terminationNotification` block as defined below.
-  late final pulumi.Output<OrchestratedVirtualMachineScaleSetTerminationNotification> terminationNotification;
+  late final pulumi.Output<
+    OrchestratedVirtualMachineScaleSetTerminationNotification
+  >
+  terminationNotification;
+
   /// The Unique ID for the Orchestrated Virtual Machine Scale Set.
   late final pulumi.Output<String> uniqueId;
+
   /// Specifies how upgrades (e.g. changing the Image/SKU) should be performed to Virtual Machine Instances. Possible values are `Automatic`, `Manual`, and `Rolling`. Defaults to `Manual`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> upgradeMode;
+
   /// The Base64-Encoded User Data which should be used for this Virtual Machine Scale Set.
   late final pulumi.Output<String?> userDataBase64;
+
   /// Should the Virtual Machines in this Scale Set be strictly evenly distributed across Availability Zones? Defaults to `false`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can only be set to `true` when one or more `zones` are configured.
   late final pulumi.Output<bool?> zoneBalance;
+
   /// Specifies a list of Availability Zones across which the Virtual Machine Scale Set will create instances.
   ///
   /// &gt; **Note:** Updating `zones` to remove an existing zone forces a new Virtual Machine Scale Set to be created.
@@ -346,51 +410,186 @@ class OrchestratedVirtualMachineScaleSet extends pulumi.CustomResource {
     OrchestratedVirtualMachineScaleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/orchestratedVirtualMachineScaleSet:OrchestratedVirtualMachineScaleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['userDataBase64'],
-        ) {
-    additionalCapabilities = registerOutput<OrchestratedVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticInstanceRepair = registerOutput<OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<OrchestratedVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
-    dataDisks = registerOutput<List<OrchestratedVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetDataDisk>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/orchestratedVirtualMachineScaleSet:OrchestratedVirtualMachineScaleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['userDataBase64'],
+       ) {
+    additionalCapabilities =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetAdditionalCapabilities?
+        >(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
+    automaticInstanceRepair =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair
+        >(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<OrchestratedVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
+    dataDisks =
+        registerOutput<List<OrchestratedVirtualMachineScaleSetDataDisk>?>(
+          'dataDisks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetDataDisk.fromMap,
+            ),
+          ),
+        );
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<OrchestratedVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetExtension>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions =
+        registerOutput<List<OrchestratedVirtualMachineScaleSetExtension>>(
+          'extensions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetExtension.fromMap,
+            ),
+          ),
+        );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    identity = registerOutput<OrchestratedVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<OrchestratedVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int>('instances');
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
     this.name = registerOutput<String>('name');
     networkApiVersion = registerOutput<String?>('networkApiVersion');
-    networkInterfaces = registerOutput<List<OrchestratedVirtualMachineScaleSetNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<OrchestratedVirtualMachineScaleSetOsDisk?>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OrchestratedVirtualMachineScaleSetOsProfile?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    plan = registerOutput<OrchestratedVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<
+          List<OrchestratedVirtualMachineScaleSetNetworkInterface>?
+        >(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<OrchestratedVirtualMachineScaleSetOsDisk?>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
+    osProfile = registerOutput<OrchestratedVirtualMachineScaleSetOsProfile?>(
+      'osProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetOsProfile.fromMap,
+      ),
+    );
+    plan = registerOutput<OrchestratedVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
-    priorityMix = registerOutput<OrchestratedVirtualMachineScaleSetPriorityMix?>('priorityMix', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetPriorityMix.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    priorityMix =
+        registerOutput<OrchestratedVirtualMachineScaleSetPriorityMix?>(
+          'priorityMix',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetPriorityMix.fromMap,
+          ),
+        );
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rollingUpgradePolicy =
+        registerOutput<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
     singlePlacementGroup = registerOutput<bool>('singlePlacementGroup');
     skuName = registerOutput<String?>('skuName');
-    skuProfile = registerOutput<OrchestratedVirtualMachineScaleSetSkuProfile?>('skuProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetSkuProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    skuProfile = registerOutput<OrchestratedVirtualMachineScaleSetSkuProfile?>(
+      'skuProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetSkuProfile.fromMap,
+      ),
+    );
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<OrchestratedVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<OrchestratedVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<OrchestratedVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetTerminationNotification
+        >(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userDataBase64 = registerOutput<String?>('userDataBase64', isSecret: true);
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [OrchestratedVirtualMachineScaleSet] resource's state with the given [name] and [id].
@@ -412,50 +611,185 @@ class OrchestratedVirtualMachineScaleSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/orchestratedVirtualMachineScaleSet:OrchestratedVirtualMachineScaleSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalCapabilities = registerOutput<OrchestratedVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticInstanceRepair = registerOutput<OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<OrchestratedVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
-    dataDisks = registerOutput<List<OrchestratedVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetDataDisk>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:compute/orchestratedVirtualMachineScaleSet:OrchestratedVirtualMachineScaleSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalCapabilities =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetAdditionalCapabilities?
+        >(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
+    automaticInstanceRepair =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair
+        >(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<OrchestratedVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
+    dataDisks =
+        registerOutput<List<OrchestratedVirtualMachineScaleSetDataDisk>?>(
+          'dataDisks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetDataDisk.fromMap,
+            ),
+          ),
+        );
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<OrchestratedVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetExtension>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions =
+        registerOutput<List<OrchestratedVirtualMachineScaleSetExtension>>(
+          'extensions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetExtension.fromMap,
+            ),
+          ),
+        );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    identity = registerOutput<OrchestratedVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<OrchestratedVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int>('instances');
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
     this.name = registerOutput<String>('name');
     networkApiVersion = registerOutput<String?>('networkApiVersion');
-    networkInterfaces = registerOutput<List<OrchestratedVirtualMachineScaleSetNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<OrchestratedVirtualMachineScaleSetOsDisk?>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OrchestratedVirtualMachineScaleSetOsProfile?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    plan = registerOutput<OrchestratedVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<
+          List<OrchestratedVirtualMachineScaleSetNetworkInterface>?
+        >(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<OrchestratedVirtualMachineScaleSetOsDisk?>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
+    osProfile = registerOutput<OrchestratedVirtualMachineScaleSetOsProfile?>(
+      'osProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetOsProfile.fromMap,
+      ),
+    );
+    plan = registerOutput<OrchestratedVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
-    priorityMix = registerOutput<OrchestratedVirtualMachineScaleSetPriorityMix?>('priorityMix', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetPriorityMix.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    priorityMix =
+        registerOutput<OrchestratedVirtualMachineScaleSetPriorityMix?>(
+          'priorityMix',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetPriorityMix.fromMap,
+          ),
+        );
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rollingUpgradePolicy =
+        registerOutput<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
     singlePlacementGroup = registerOutput<bool>('singlePlacementGroup');
     skuName = registerOutput<String?>('skuName');
-    skuProfile = registerOutput<OrchestratedVirtualMachineScaleSetSkuProfile?>('skuProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetSkuProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    skuProfile = registerOutput<OrchestratedVirtualMachineScaleSetSkuProfile?>(
+      'skuProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetSkuProfile.fromMap,
+      ),
+    );
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<OrchestratedVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<OrchestratedVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<OrchestratedVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetTerminationNotification
+        >(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userDataBase64 = registerOutput<String?>('userDataBase64', isSecret: true);
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OrchestratedVirtualMachineScaleSet] resource.
@@ -465,47 +799,182 @@ class OrchestratedVirtualMachineScaleSet extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['userDataBase64'],
+        additionalSecretOutputs: const ['userDataBase64'],
         isResourceReference: true,
       ) {
-    additionalCapabilities = registerOutput<OrchestratedVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticInstanceRepair = registerOutput<OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<OrchestratedVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
-    dataDisks = registerOutput<List<OrchestratedVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetDataDisk>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalCapabilities =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetAdditionalCapabilities?
+        >(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
+    automaticInstanceRepair =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair
+        >(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<OrchestratedVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
+    dataDisks =
+        registerOutput<List<OrchestratedVirtualMachineScaleSetDataDisk>?>(
+          'dataDisks',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetDataDisk.fromMap,
+            ),
+          ),
+        );
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<OrchestratedVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetExtension>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions =
+        registerOutput<List<OrchestratedVirtualMachineScaleSetExtension>>(
+          'extensions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetExtension.fromMap,
+            ),
+          ),
+        );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    identity = registerOutput<OrchestratedVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<OrchestratedVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int>('instances');
     licenseType = registerOutput<String?>('licenseType');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkApiVersion = registerOutput<String?>('networkApiVersion');
-    networkInterfaces = registerOutput<List<OrchestratedVirtualMachineScaleSetNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrchestratedVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => OrchestratedVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<OrchestratedVirtualMachineScaleSetOsDisk?>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OrchestratedVirtualMachineScaleSetOsProfile?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    plan = registerOutput<OrchestratedVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<
+          List<OrchestratedVirtualMachineScaleSetNetworkInterface>?
+        >(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrchestratedVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<OrchestratedVirtualMachineScaleSetOsDisk?>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
+    osProfile = registerOutput<OrchestratedVirtualMachineScaleSetOsProfile?>(
+      'osProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetOsProfile.fromMap,
+      ),
+    );
+    plan = registerOutput<OrchestratedVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
-    priorityMix = registerOutput<OrchestratedVirtualMachineScaleSetPriorityMix?>('priorityMix', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetPriorityMix.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    priorityMix =
+        registerOutput<OrchestratedVirtualMachineScaleSetPriorityMix?>(
+          'priorityMix',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetPriorityMix.fromMap,
+          ),
+        );
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rollingUpgradePolicy =
+        registerOutput<OrchestratedVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
     singlePlacementGroup = registerOutput<bool>('singlePlacementGroup');
     skuName = registerOutput<String?>('skuName');
-    skuProfile = registerOutput<OrchestratedVirtualMachineScaleSetSkuProfile?>('skuProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetSkuProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    skuProfile = registerOutput<OrchestratedVirtualMachineScaleSetSkuProfile?>(
+      'skuProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrchestratedVirtualMachineScaleSetSkuProfile.fromMap,
+      ),
+    );
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<OrchestratedVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<OrchestratedVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrchestratedVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<OrchestratedVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<
+          OrchestratedVirtualMachineScaleSetTerminationNotification
+        >(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrchestratedVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userDataBase64 = registerOutput<String?>('userDataBase64', isSecret: true);
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

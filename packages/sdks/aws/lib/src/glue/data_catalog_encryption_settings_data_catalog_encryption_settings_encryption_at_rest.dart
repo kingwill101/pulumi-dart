@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest {
+class const DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest({
   /// Encryption-at-rest mode for encrypting Data Catalog data. Valid values: `DISABLED`, `SSE-KMS`, `SSE-KMS-WITH-SERVICE-ROLE`.
-  final pulumi.Input<String> catalogEncryptionMode;
+  required final pulumi.Input<String> catalogEncryptionMode,
+
   /// ARN of the AWS IAM role used for accessing encrypted Data Catalog data.
-  final pulumi.Input<String?>? catalogEncryptionServiceRole;
+  final pulumi.Input<String?>? catalogEncryptionServiceRole,
+
   /// ARN of the AWS KMS key to use for encryption at rest.
-  final pulumi.Input<String?>? sseAwsKmsKeyId;
-
-  /// Creates a new [DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest].
-  /// [catalogEncryptionMode] Encryption-at-rest mode for encrypting Data Catalog data. Valid values: `DISABLED`, `SSE-KMS`, `SSE-KMS-WITH-SERVICE-ROLE`.
-  /// [catalogEncryptionServiceRole] ARN of the AWS IAM role used for accessing encrypted Data Catalog data.
-  /// [sseAwsKmsKeyId] ARN of the AWS KMS key to use for encryption at rest.
-  const DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest({
-    required this.catalogEncryptionMode,
-    this.catalogEncryptionServiceRole,
-    this.sseAwsKmsKeyId,
-  });
-
+  final pulumi.Input<String?>? sseAwsKmsKeyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogEncryptionMode': catalogEncryptionMode,
@@ -28,11 +20,20 @@ class DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest
     };
   }
 
-  factory DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest.fromMap(Map<String, dynamic> map) {
-    return DataCatalogEncryptionSettingsDataCatalogEncryptionSettingsEncryptionAtRest(
-      catalogEncryptionMode: pulumi.Input.fromValue(map['catalogEncryptionMode'] as String),
-      catalogEncryptionServiceRole: (() { final guardedValue = map['catalogEncryptionServiceRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sseAwsKmsKeyId: (() { final guardedValue = map['sseAwsKmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogEncryptionMode: pulumi.decodeInput(
+        map['catalogEncryptionMode'],
+        pulumi.decodeString,
+      ),
+      catalogEncryptionServiceRole: pulumi.decodeOptionalInput(
+        map['catalogEncryptionServiceRole'],
+        pulumi.decodeString,
+      ),
+      sseAwsKmsKeyId: pulumi.decodeOptionalInput(
+        map['sseAwsKmsKeyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

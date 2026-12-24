@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_vdm_attributes_dashboard_attributes.dart';
 import 'account_vdm_attributes_guardian_attributes.dart';
 
@@ -8,45 +9,52 @@ import 'account_vdm_attributes_guardian_attributes.dart';
 /// The set of arguments for AccountVdmAttributes.
 /// {@endtemplate}
 /// {@macro pulumi_sesv2_account_vdm_attributes_account_vdm_attributes_args_doc}
-class AccountVdmAttributesArgs {
+class const AccountVdmAttributesArgs({
   /// Additional settings for your VDM configuration as applicable to the Dashboard.
-  final pulumi.Input<AccountVdmAttributesDashboardAttributes?>? dashboardAttributes;
+  final pulumi.Input<AccountVdmAttributesDashboardAttributes?>?
+  dashboardAttributes,
+
   /// Additional settings for your VDM configuration as applicable to the Guardian.
-  final pulumi.Input<AccountVdmAttributesGuardianAttributes?>? guardianAttributes;
+  final pulumi.Input<AccountVdmAttributesGuardianAttributes?>?
+  guardianAttributes,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Status of your VDM configuration. Valid values: `ENABLED`, `DISABLED`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> vdmEnabled;
-
-  /// Creates a new [AccountVdmAttributesArgs].
-  /// [dashboardAttributes] Additional settings for your VDM configuration as applicable to the Dashboard.
-  /// [guardianAttributes] Additional settings for your VDM configuration as applicable to the Guardian.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vdmEnabled] Status of your VDM configuration. Valid values: `ENABLED`, `DISABLED`.
-  const AccountVdmAttributesArgs({
-    this.dashboardAttributes,
-    this.guardianAttributes,
-    this.region,
-    required this.vdmEnabled,
-  });
-
+  required final pulumi.Input<String> vdmEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dashboardAttributes': ?pulumi.Input.mapOptionalInputValue<AccountVdmAttributesDashboardAttributes, Map<String, dynamic>>(dashboardAttributes, (value) => value.toMap()),
-      'guardianAttributes': ?pulumi.Input.mapOptionalInputValue<AccountVdmAttributesGuardianAttributes, Map<String, dynamic>>(guardianAttributes, (value) => value.toMap()),
+      'dashboardAttributes':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountVdmAttributesDashboardAttributes,
+            Map<String, dynamic>
+          >(dashboardAttributes, (value) => value.toMap()),
+      'guardianAttributes':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountVdmAttributesGuardianAttributes,
+            Map<String, dynamic>
+          >(guardianAttributes, (value) => value.toMap()),
       'region': ?region,
       'vdmEnabled': vdmEnabled,
     };
   }
 
-  factory AccountVdmAttributesArgs.fromMap(Map<String, dynamic> map) {
-    return AccountVdmAttributesArgs(
-      dashboardAttributes: (() { final guardedValue = map['dashboardAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountVdmAttributesDashboardAttributes.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      guardianAttributes: (() { final guardedValue = map['guardianAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountVdmAttributesGuardianAttributes.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vdmEnabled: pulumi.Input.fromValue(map['vdmEnabled'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dashboardAttributes: pulumi.decodeOptionalObjectInput(
+        map['dashboardAttributes'],
+        AccountVdmAttributesDashboardAttributes.fromMap,
+      ),
+      guardianAttributes: pulumi.decodeOptionalObjectInput(
+        map['guardianAttributes'],
+        AccountVdmAttributesGuardianAttributes.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vdmEnabled: pulumi.decodeInput(map['vdmEnabled'], pulumi.decodeString),
     );
   }
 }

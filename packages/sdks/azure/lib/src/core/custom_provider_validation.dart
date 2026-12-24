@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomProviderValidation {
+class const CustomProviderValidation({
   /// The endpoint where the validation specification is located.
-  final pulumi.Input<String> specification;
-
-  /// Creates a new [CustomProviderValidation].
-  /// [specification] The endpoint where the validation specification is located.
-  const CustomProviderValidation({
-    required this.specification,
-  });
-
+  required final pulumi.Input<String> specification,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'specification': specification,
-    };
+    return <String, dynamic>{'specification': specification};
   }
 
-  factory CustomProviderValidation.fromMap(Map<String, dynamic> map) {
-    return CustomProviderValidation(
-      specification: pulumi.Input.fromValue(map['specification'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      specification: pulumi.decodeInput(
+        map['specification'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

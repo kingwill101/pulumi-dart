@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assignment_virtual_machine_args.dart';
 import 'assignment_virtual_machine_state.dart';
 
@@ -653,8 +654,10 @@ import 'assignment_virtual_machine_state.dart';
 class AssignmentVirtualMachine extends pulumi.CustomResource {
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the ID of the Maintenance Configuration Resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> maintenanceConfigurationId;
+
   /// Specifies the Virtual Machine ID to which the Maintenance Configuration will be assigned. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualMachineId;
 
@@ -667,13 +670,15 @@ class AssignmentVirtualMachine extends pulumi.CustomResource {
     AssignmentVirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maintenance/assignmentVirtualMachine:AssignmentVirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:maintenance/assignmentVirtualMachine:AssignmentVirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
-    maintenanceConfigurationId = registerOutput<String>('maintenanceConfigurationId');
+    maintenanceConfigurationId = registerOutput<String>(
+      'maintenanceConfigurationId',
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -696,13 +701,15 @@ class AssignmentVirtualMachine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maintenance/assignmentVirtualMachine:AssignmentVirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:maintenance/assignmentVirtualMachine:AssignmentVirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
-    maintenanceConfigurationId = registerOutput<String>('maintenanceConfigurationId');
+    maintenanceConfigurationId = registerOutput<String>(
+      'maintenanceConfigurationId',
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -716,7 +723,9 @@ class AssignmentVirtualMachine extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    maintenanceConfigurationId = registerOutput<String>('maintenanceConfigurationId');
+    maintenanceConfigurationId = registerOutput<String>(
+      'maintenanceConfigurationId',
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 }

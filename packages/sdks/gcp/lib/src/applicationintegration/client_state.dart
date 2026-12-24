@@ -1,45 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'client_cloud_kms_config.dart';
 
 /// Input properties used for looking up and filtering Client resources.
-class ClientState {
+class const ClientState({
   /// Cloud KMS config for AuthModule to encrypt/decrypt credentials.
   /// Structure is documented below.
-  final pulumi.Input<ClientCloudKmsConfig?>? cloudKmsConfig;
+  final pulumi.Input<ClientCloudKmsConfig?>? cloudKmsConfig,
+
   /// Indicates if sample integrations should be created along with provisioning.
-  final pulumi.Input<bool?>? createSampleIntegrations;
+  final pulumi.Input<bool?>? createSampleIntegrations,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Location in which client needs to be provisioned.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [ClientState].
-  /// [cloudKmsConfig] Cloud KMS config for AuthModule to encrypt/decrypt credentials.
-  /// [createSampleIntegrations] Indicates if sample integrations should be created along with provisioning.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [location] Location in which client needs to be provisioned.
-  /// [project] The ID of the project in which the resource belongs.
-  const ClientState({
-    this.cloudKmsConfig,
-    this.createSampleIntegrations,
-    this.deletionPolicy,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'cloudKmsConfig': ?pulumi.Input.mapOptionalInputValue<ClientCloudKmsConfig, Map<String, dynamic>>(cloudKmsConfig, (value) => value.toMap()),
+      'cloudKmsConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClientCloudKmsConfig,
+            Map<String, dynamic>
+          >(cloudKmsConfig, (value) => value.toMap()),
       'createSampleIntegrations': ?createSampleIntegrations,
       'deletionPolicy': ?deletionPolicy,
       'location': ?location,
@@ -47,13 +42,25 @@ class ClientState {
     };
   }
 
-  factory ClientState.fromMap(Map<String, dynamic> map) {
-    return ClientState(
-      cloudKmsConfig: (() { final guardedValue = map['cloudKmsConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClientCloudKmsConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      createSampleIntegrations: (() { final guardedValue = map['createSampleIntegrations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudKmsConfig: pulumi.decodeOptionalObjectInput(
+        map['cloudKmsConfig'],
+        ClientCloudKmsConfig.fromMap,
+      ),
+      createSampleIntegrations: pulumi.decodeOptionalInput(
+        map['createSampleIntegrations'],
+        pulumi.decodeBool,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

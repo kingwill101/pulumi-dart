@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Representation of the months available selection in a gregorian calendar
-enum Month implements pulumi.PulumiEnum<String> {
+enum Month(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   january("January"),
   february("February"),
   march("March"),
@@ -16,16 +17,20 @@ enum Month implements pulumi.PulumiEnum<String> {
   december("December"),
   all("All");
 
-  const Month(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Month fromValue(String value) {
-    for (final item in Month.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Month value: $value');
-  }
+  static Month fromValue(String value) => switch (value) {
+    "January" => .january,
+    "February" => .february,
+    "March" => .march,
+    "April" => .april,
+    "May" => .may,
+    "June" => .june,
+    "July" => .july,
+    "August" => .august,
+    "September" => .september,
+    "October" => .october,
+    "November" => .november,
+    "December" => .december,
+    "All" => .all,
+    _ => throw ArgumentError('Unknown Month value: $value'),
+  };
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_git_remote_settings.dart';
 import 'repository_workspace_compilation_overrides.dart';
 
@@ -8,7 +9,7 @@ import 'repository_workspace_compilation_overrides.dart';
 /// The set of arguments for Repository.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_repository_repository_args_doc}
-class RepositoryArgs {
+class const RepositoryArgs({
   /// Policy to control how the repository and its child resources are deleted.
   /// When set to `FORCE`, any child resources of this repository will also be deleted.
   ///
@@ -18,91 +19,109 @@ class RepositoryArgs {
   /// management without updating or deleting the resource in the API.
   ///
   /// Possible values: `DELETE`, `FORCE`, 'PREVENT', 'ABANDON'. Defaults to `DELETE`.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Optional. The repository's user-friendly name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Optional. If set, configures this repository to be linked to a Git remote.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryGitRemoteSettings?>? gitRemoteSettings;
+  final pulumi.Input<RepositoryGitRemoteSettings?>? gitRemoteSettings,
+
   /// Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources.
   /// It is not possible to add or update the encryption key after the repository is created. Example projects/[kmsProjectId]/locations/[region]/keyRings/[keyRegion]/cryptoKeys/[key]
-  final pulumi.Input<String?>? kmsKeyName;
+  final pulumi.Input<String?>? kmsKeyName,
+
   /// Optional. Repository user labels.
   /// An object containing a list of "key": value pairs. Example: { "name": "wrench", "mass": "1.3kg", "count": "3" }.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// The repository's name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format projects/*/secrets/*/versions/*. The file itself must be in a JSON format.
-  final pulumi.Input<String?>? npmrcEnvironmentVariablesSecretVersion;
+  final pulumi.Input<String?>? npmrcEnvironmentVariablesSecretVersion,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// A reference to the region
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The service account to run workflow invocations under.
-  final pulumi.Input<String?>? serviceAccount;
+  final pulumi.Input<String?>? serviceAccount,
+
   /// If set, fields of workspaceCompilationOverrides override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryWorkspaceCompilationOverrides?>? workspaceCompilationOverrides;
-
-  /// Creates a new [RepositoryArgs].
-  /// [deletionPolicy] Policy to control how the repository and its child resources are deleted.
-  /// [displayName] Optional. The repository's user-friendly name.
-  /// [gitRemoteSettings] Optional. If set, configures this repository to be linked to a Git remote.
-  /// [kmsKeyName] Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources.
-  /// [labels] Optional. Repository user labels.
-  /// [name] The repository's name.
-  /// [npmrcEnvironmentVariablesSecretVersion] Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format projects/*/secrets/*/versions/*. The file itself must be in a JSON format.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] A reference to the region
-  /// [serviceAccount] The service account to run workflow invocations under.
-  /// [workspaceCompilationOverrides] If set, fields of workspaceCompilationOverrides override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results.
-  const RepositoryArgs({
-    this.deletionPolicy,
-    this.displayName,
-    this.gitRemoteSettings,
-    this.kmsKeyName,
-    this.labels,
-    this.name,
-    this.npmrcEnvironmentVariablesSecretVersion,
-    this.project,
-    this.region,
-    this.serviceAccount,
-    this.workspaceCompilationOverrides,
-  });
-
+  final pulumi.Input<RepositoryWorkspaceCompilationOverrides?>?
+  workspaceCompilationOverrides,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
       'displayName': ?displayName,
-      'gitRemoteSettings': ?pulumi.Input.mapOptionalInputValue<RepositoryGitRemoteSettings, Map<String, dynamic>>(gitRemoteSettings, (value) => value.toMap()),
+      'gitRemoteSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryGitRemoteSettings,
+            Map<String, dynamic>
+          >(gitRemoteSettings, (value) => value.toMap()),
       'kmsKeyName': ?kmsKeyName,
       'labels': ?labels,
       'name': ?name,
-      'npmrcEnvironmentVariablesSecretVersion': ?npmrcEnvironmentVariablesSecretVersion,
+      'npmrcEnvironmentVariablesSecretVersion':
+          ?npmrcEnvironmentVariablesSecretVersion,
       'project': ?project,
       'region': ?region,
       'serviceAccount': ?serviceAccount,
-      'workspaceCompilationOverrides': ?pulumi.Input.mapOptionalInputValue<RepositoryWorkspaceCompilationOverrides, Map<String, dynamic>>(workspaceCompilationOverrides, (value) => value.toMap()),
+      'workspaceCompilationOverrides':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryWorkspaceCompilationOverrides,
+            Map<String, dynamic>
+          >(workspaceCompilationOverrides, (value) => value.toMap()),
     };
   }
 
-  factory RepositoryArgs.fromMap(Map<String, dynamic> map) {
-    return RepositoryArgs(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gitRemoteSettings: (() { final guardedValue = map['gitRemoteSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryGitRemoteSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      npmrcEnvironmentVariablesSecretVersion: (() { final guardedValue = map['npmrcEnvironmentVariablesSecretVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceCompilationOverrides: (() { final guardedValue = map['workspaceCompilationOverrides']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryWorkspaceCompilationOverrides.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      gitRemoteSettings: pulumi.decodeOptionalObjectInput(
+        map['gitRemoteSettings'],
+        RepositoryGitRemoteSettings.fromMap,
+      ),
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      npmrcEnvironmentVariablesSecretVersion: pulumi.decodeOptionalInput(
+        map['npmrcEnvironmentVariablesSecretVersion'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
+      workspaceCompilationOverrides: pulumi.decodeOptionalObjectInput(
+        map['workspaceCompilationOverrides'],
+        RepositoryWorkspaceCompilationOverrides.fromMap,
+      ),
     );
   }
 }

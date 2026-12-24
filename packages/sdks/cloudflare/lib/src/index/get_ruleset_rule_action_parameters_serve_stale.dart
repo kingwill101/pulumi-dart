@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersServeStale {
+class const GetRulesetRuleActionParametersServeStale({
   /// Whether Cloudflare should disable serving stale content while getting the latest content from the origin.
-  final pulumi.Input<bool> disableStaleWhileUpdating;
-
-  /// Creates a new [GetRulesetRuleActionParametersServeStale].
-  /// [disableStaleWhileUpdating] Whether Cloudflare should disable serving stale content while getting the latest content from the origin.
-  const GetRulesetRuleActionParametersServeStale({
-    required this.disableStaleWhileUpdating,
-  });
-
+  required final pulumi.Input<bool> disableStaleWhileUpdating,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableStaleWhileUpdating': disableStaleWhileUpdating,
     };
   }
 
-  factory GetRulesetRuleActionParametersServeStale.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersServeStale(
-      disableStaleWhileUpdating: pulumi.Input.fromValue(map['disableStaleWhileUpdating'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableStaleWhileUpdating: pulumi.decodeInput(
+        map['disableStaleWhileUpdating'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

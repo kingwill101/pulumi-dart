@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'team_access_token_args.dart';
 
 /// Creates a team access token in Pulumi Cloud. The token isn't tied to a user, and it has the permissions granted to its team.
@@ -24,18 +25,23 @@ import 'team_access_token_args.dart';
 class TeamAccessToken extends pulumi.CustomResource {
   /// A description of the token.
   late final pulumi.Output<String?> description;
+
   /// When the token expires, as an RFC 3339 date-time such as `2027-06-30T17:00:00Z`. Omit it for a token that never expires. Pulumi Cloud rejects an expiry that is in the past, more than two years away, or beyond the organization's maximum token lifetime.
   late final pulumi.Output<String?> expires;
+
   /// The name for the token, up to 40 characters. Organization and team tokens share one set of names per organization, and Pulumi Cloud never frees a deleted token's name, so the name must not have been used by any other token in the organization.
   ///
   /// If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). A replacement gets a new name. Removing `name` from an existing token keeps its current name until the next replacement.
   ///
   /// Every input on this resource triggers a replacement, so when `name` is set explicitly, changing any other input fails with `409 Conflict: token name already exists`. Omit `name`, or change it along with the other input.
   late final pulumi.Output<String> name;
+
   /// The organization's name.
   late final pulumi.Output<String> organizationName;
+
   /// The team name.
   late final pulumi.Output<String> teamName;
+
   /// The token's value.
   late final pulumi.Output<String> value;
 
@@ -48,12 +54,20 @@ class TeamAccessToken extends pulumi.CustomResource {
     TeamAccessTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:TeamAccessToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['description', 'expires', 'name', 'organizationName', 'teamName']).merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
+         'pulumiservice:index:TeamAccessToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: [
+             'description',
+             'expires',
+             'name',
+             'organizationName',
+             'teamName',
+           ],
+         ).merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
     description = registerOutput<String?>('description');
     expires = registerOutput<String?>('expires');
     this.name = registerOutput<String>('name');
@@ -69,12 +83,12 @@ class TeamAccessToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
     description = registerOutput<String?>('description');
     expires = registerOutput<String?>('expires');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
     teamName = registerOutput<String>('teamName');
     value = registerOutput<String>('value', isSecret: true);

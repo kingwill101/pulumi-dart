@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. A day of the week.
-enum WeekDayOfMonthDayOfWeekOsconfigV1beta implements pulumi.PulumiEnum<String> {
+enum WeekDayOfMonthDayOfWeekOsconfigV1beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dayOfWeekUnspecified("DAY_OF_WEEK_UNSPECIFIED"),
   monday("MONDAY"),
   tuesday("TUESDAY"),
@@ -11,16 +12,18 @@ enum WeekDayOfMonthDayOfWeekOsconfigV1beta implements pulumi.PulumiEnum<String> 
   saturday("SATURDAY"),
   sunday("SUNDAY");
 
-  const WeekDayOfMonthDayOfWeekOsconfigV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WeekDayOfMonthDayOfWeekOsconfigV1beta fromValue(String value) {
-    for (final item in WeekDayOfMonthDayOfWeekOsconfigV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WeekDayOfMonthDayOfWeekOsconfigV1beta value: $value');
-  }
+  static WeekDayOfMonthDayOfWeekOsconfigV1beta fromValue(String value) =>
+      switch (value) {
+        "DAY_OF_WEEK_UNSPECIFIED" => .dayOfWeekUnspecified,
+        "MONDAY" => .monday,
+        "TUESDAY" => .tuesday,
+        "WEDNESDAY" => .wednesday,
+        "THURSDAY" => .thursday,
+        "FRIDAY" => .friday,
+        "SATURDAY" => .saturday,
+        "SUNDAY" => .sunday,
+        _ => throw ArgumentError(
+          'Unknown WeekDayOfMonthDayOfWeekOsconfigV1beta value: $value',
+        ),
+      };
 }

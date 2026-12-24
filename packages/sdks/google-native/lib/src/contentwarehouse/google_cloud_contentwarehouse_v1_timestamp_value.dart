@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Timestamp value type.
-class GoogleCloudContentwarehouseV1TimestampValue {
+class const GoogleCloudContentwarehouseV1TimestampValue({
   /// The string must represent a valid instant in UTC and is parsed using java.time.format.DateTimeFormatter.ISO_INSTANT. e.g. "2013-09-29T18:46:19Z"
-  final pulumi.Input<String?>? textValue;
+  final pulumi.Input<String?>? textValue,
+
   /// Timestamp value
-  final pulumi.Input<String?>? timestampValue;
-
-  /// Creates a new [GoogleCloudContentwarehouseV1TimestampValue].
-  /// [textValue] The string must represent a valid instant in UTC and is parsed using java.time.format.DateTimeFormatter.ISO_INSTANT. e.g. "2013-09-29T18:46:19Z"
-  /// [timestampValue] Timestamp value
-  const GoogleCloudContentwarehouseV1TimestampValue({
-    this.textValue,
-    this.timestampValue,
-  });
-
+  final pulumi.Input<String?>? timestampValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'textValue': ?textValue,
@@ -24,10 +17,16 @@ class GoogleCloudContentwarehouseV1TimestampValue {
     };
   }
 
-  factory GoogleCloudContentwarehouseV1TimestampValue.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContentwarehouseV1TimestampValue(
-      textValue: (() { final guardedValue = map['textValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timestampValue: (() { final guardedValue = map['timestampValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      textValue: pulumi.decodeOptionalInput(
+        map['textValue'],
+        pulumi.decodeString,
+      ),
+      timestampValue: pulumi.decodeOptionalInput(
+        map['timestampValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

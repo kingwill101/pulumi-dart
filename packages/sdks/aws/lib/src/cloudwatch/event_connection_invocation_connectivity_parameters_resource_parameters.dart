@@ -2,19 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventConnectionInvocationConnectivityParametersResourceParameters {
-  final pulumi.Input<String?>? resourceAssociationArn;
+class const EventConnectionInvocationConnectivityParametersResourceParameters({
+  final pulumi.Input<String?>? resourceAssociationArn,
+
   /// ARN of the Amazon VPC Lattice resource configuration for the resource endpoint.
-  final pulumi.Input<String> resourceConfigurationArn;
-
-  /// Creates a new [EventConnectionInvocationConnectivityParametersResourceParameters].
-  /// [resourceAssociationArn] Optional.
-  /// [resourceConfigurationArn] ARN of the Amazon VPC Lattice resource configuration for the resource endpoint.
-  const EventConnectionInvocationConnectivityParametersResourceParameters({
-    this.resourceAssociationArn,
-    required this.resourceConfigurationArn,
-  });
-
+  required final pulumi.Input<String> resourceConfigurationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceAssociationArn': ?resourceAssociationArn,
@@ -22,10 +15,16 @@ class EventConnectionInvocationConnectivityParametersResourceParameters {
     };
   }
 
-  factory EventConnectionInvocationConnectivityParametersResourceParameters.fromMap(Map<String, dynamic> map) {
-    return EventConnectionInvocationConnectivityParametersResourceParameters(
-      resourceAssociationArn: (() { final guardedValue = map['resourceAssociationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceConfigurationArn: pulumi.Input.fromValue(map['resourceConfigurationArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceAssociationArn: pulumi.decodeOptionalInput(
+        map['resourceAssociationArn'],
+        pulumi.decodeString,
+      ),
+      resourceConfigurationArn: pulumi.decodeInput(
+        map['resourceConfigurationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

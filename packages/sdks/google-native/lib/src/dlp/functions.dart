@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_deidentify_template_args.dart';
 import 'get_deidentify_template_result.dart';
 import 'get_discovery_config_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetDeidentifyTemplateResult> getDeidentifyTemplateOutput(
   GetDeidentifyTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getDeidentifyTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeidentifyTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getDeidentifyTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeidentifyTemplateResult.fromMap);
 }
 
 /// Gets a discovery configuration.
@@ -67,11 +70,13 @@ pulumi.Output<GetDiscoveryConfigResult> getDiscoveryConfigOutput(
   GetDiscoveryConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getDiscoveryConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoveryConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getDiscoveryConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoveryConfigResult.fromMap);
 }
 
 /// Gets the latest state of a long-running DlpJob. See https://cloud.google.com/dlp/docs/inspecting-storage and https://cloud.google.com/dlp/docs/compute-risk-analysis to learn more.
@@ -94,11 +99,13 @@ pulumi.Output<GetDlpJobResult> getDlpJobOutput(
   GetDlpJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getDlpJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDlpJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getDlpJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDlpJobResult.fromMap);
 }
 
 /// Gets an InspectTemplate. See https://cloud.google.com/dlp/docs/creating-templates to learn more.
@@ -121,11 +128,13 @@ pulumi.Output<GetInspectTemplateResult> getInspectTemplateOutput(
   GetInspectTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getInspectTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInspectTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getInspectTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInspectTemplateResult.fromMap);
 }
 
 /// Gets a job trigger. See https://cloud.google.com/dlp/docs/creating-job-triggers to learn more.
@@ -148,11 +157,13 @@ pulumi.Output<GetJobTriggerResult> getJobTriggerOutput(
   GetJobTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getJobTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getJobTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobTriggerResult.fromMap);
 }
 
 /// Gets a discovery configuration.
@@ -171,15 +182,18 @@ Future<GetOrganizationDiscoveryConfigResult> getOrganizationDiscoveryConfig(
   return GetOrganizationDiscoveryConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationDiscoveryConfigResult> getOrganizationDiscoveryConfigOutput(
+pulumi.Output<GetOrganizationDiscoveryConfigResult>
+getOrganizationDiscoveryConfigOutput(
   GetOrganizationDiscoveryConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getOrganizationDiscoveryConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationDiscoveryConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getOrganizationDiscoveryConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationDiscoveryConfigResult.fromMap);
 }
 
 /// Gets an InspectTemplate. See https://cloud.google.com/dlp/docs/creating-templates to learn more.
@@ -198,15 +212,18 @@ Future<GetOrganizationInspectTemplateResult> getOrganizationInspectTemplate(
   return GetOrganizationInspectTemplateResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationInspectTemplateResult> getOrganizationInspectTemplateOutput(
+pulumi.Output<GetOrganizationInspectTemplateResult>
+getOrganizationInspectTemplateOutput(
   GetOrganizationInspectTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getOrganizationInspectTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationInspectTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getOrganizationInspectTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationInspectTemplateResult.fromMap);
 }
 
 /// Gets a job trigger. See https://cloud.google.com/dlp/docs/creating-job-triggers to learn more.
@@ -229,17 +246,20 @@ pulumi.Output<GetOrganizationJobTriggerResult> getOrganizationJobTriggerOutput(
   GetOrganizationJobTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getOrganizationJobTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationJobTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getOrganizationJobTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationJobTriggerResult.fromMap);
 }
 
 /// Gets a DeidentifyTemplate. See https://cloud.google.com/dlp/docs/creating-templates-deid to learn more.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dlp_v2_get_organizations_deidentify_template_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationsDeidentifyTemplateResult> getOrganizationsDeidentifyTemplate(
+Future<GetOrganizationsDeidentifyTemplateResult>
+getOrganizationsDeidentifyTemplate(
   GetOrganizationsDeidentifyTemplateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -252,15 +272,18 @@ Future<GetOrganizationsDeidentifyTemplateResult> getOrganizationsDeidentifyTempl
   return GetOrganizationsDeidentifyTemplateResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationsDeidentifyTemplateResult> getOrganizationsDeidentifyTemplateOutput(
+pulumi.Output<GetOrganizationsDeidentifyTemplateResult>
+getOrganizationsDeidentifyTemplateOutput(
   GetOrganizationsDeidentifyTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getOrganizationsDeidentifyTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationsDeidentifyTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getOrganizationsDeidentifyTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationsDeidentifyTemplateResult.fromMap);
 }
 
 /// Gets a stored infoType. See https://cloud.google.com/dlp/docs/creating-stored-infotypes to learn more.
@@ -283,9 +306,11 @@ pulumi.Output<GetStoredInfoTypeResult> getStoredInfoTypeOutput(
   GetStoredInfoTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dlp/v2:getStoredInfoType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStoredInfoTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dlp/v2:getStoredInfoType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStoredInfoTypeResult.fromMap);
 }

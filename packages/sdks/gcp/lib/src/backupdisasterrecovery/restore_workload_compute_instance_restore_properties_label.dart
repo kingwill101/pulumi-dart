@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesLabel {
+class const RestoreWorkloadComputeInstanceRestorePropertiesLabel({
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// (Optional)
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesLabel].
-  /// [key] The identifier for this object. Format specified above.
-  /// [value] (Optional)
-  const RestoreWorkloadComputeInstanceRestorePropertiesLabel({
-    required this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': key, 'value': ?value};
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesLabel.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesLabel(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

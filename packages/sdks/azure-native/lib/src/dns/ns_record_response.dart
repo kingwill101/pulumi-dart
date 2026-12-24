@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An NS record.
-class NsRecordResponse {
+class const NsRecordResponse({
   /// The name server name for this NS record.
-  final pulumi.Input<String?>? nsdname;
-
-  /// Creates a new [NsRecordResponse].
-  /// [nsdname] The name server name for this NS record.
-  const NsRecordResponse({
-    this.nsdname,
-  });
-
+  final pulumi.Input<String?>? nsdname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nsdname': ?nsdname,
-    };
+    return <String, dynamic>{'nsdname': ?nsdname};
   }
 
-  factory NsRecordResponse.fromMap(Map<String, dynamic> map) {
-    return NsRecordResponse(
-      nsdname: (() { final guardedValue = map['nsdname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nsdname: pulumi.decodeOptionalInput(map['nsdname'], pulumi.decodeString),
     );
   }
 }

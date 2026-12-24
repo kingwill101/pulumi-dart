@@ -2,19 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WeeklyScheduleResponse {
-  final pulumi.Input<List<String>?>? scheduleRunDays;
+class const WeeklyScheduleResponse({
+  final pulumi.Input<List<String>?>? scheduleRunDays,
+
   /// List of times of day this schedule has to be run.
-  final pulumi.Input<List<String>?>? scheduleRunTimes;
-
-  /// Creates a new [WeeklyScheduleResponse].
-  /// [scheduleRunDays] Optional.
-  /// [scheduleRunTimes] List of times of day this schedule has to be run.
-  const WeeklyScheduleResponse({
-    this.scheduleRunDays,
-    this.scheduleRunTimes,
-  });
-
+  final pulumi.Input<List<String>?>? scheduleRunTimes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scheduleRunDays': ?scheduleRunDays,
@@ -22,10 +15,16 @@ class WeeklyScheduleResponse {
     };
   }
 
-  factory WeeklyScheduleResponse.fromMap(Map<String, dynamic> map) {
-    return WeeklyScheduleResponse(
-      scheduleRunDays: (() { final guardedValue = map['scheduleRunDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      scheduleRunTimes: (() { final guardedValue = map['scheduleRunTimes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scheduleRunDays: pulumi.decodeOptionalInput(
+        map['scheduleRunDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      scheduleRunTimes: pulumi.decodeOptionalInput(
+        map['scheduleRunTimes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort {
+class const URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort({
   /// The HTTP status code used to abort the request.
   /// The value must be between 200 and 599 inclusive.
-  final pulumi.Input<int?>? httpStatus;
+  final pulumi.Input<int?>? httpStatus,
+
   /// The percentage of traffic (connections/operations/requests) which will be aborted as part of fault injection.
   /// The value must be between 0.0 and 100.0 inclusive.
-  final pulumi.Input<double?>? percentage;
-
-  /// Creates a new [URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort].
-  /// [httpStatus] The HTTP status code used to abort the request.
-  /// [percentage] The percentage of traffic (connections/operations/requests) which will be aborted as part of fault injection.
-  const URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort({
-    this.httpStatus,
-    this.percentage,
-  });
-
+  final pulumi.Input<double?>? percentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpStatus': ?httpStatus,
@@ -25,10 +18,16 @@ class URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort {
     };
   }
 
-  factory URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort.fromMap(Map<String, dynamic> map) {
-    return URLMapPathMatcherRouteRuleRouteActionFaultInjectionPolicyAbort(
-      httpStatus: (() { final guardedValue = map['httpStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      percentage: (() { final guardedValue = map['percentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpStatus: pulumi.decodeOptionalInput(
+        map['httpStatus'],
+        pulumi.decodeInt,
+      ),
+      percentage: pulumi.decodeOptionalInput(
+        map['percentage'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

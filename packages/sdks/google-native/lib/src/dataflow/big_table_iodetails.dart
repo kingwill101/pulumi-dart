@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for a Cloud Bigtable connector used by the job.
-class BigTableIODetails {
+class const BigTableIODetails({
   /// InstanceId accessed in the connection.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// ProjectId accessed in the connection.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// TableId accessed in the connection.
-  final pulumi.Input<String?>? tableId;
-
-  /// Creates a new [BigTableIODetails].
-  /// [instanceId] InstanceId accessed in the connection.
-  /// [project] ProjectId accessed in the connection.
-  /// [tableId] TableId accessed in the connection.
-  const BigTableIODetails({
-    this.instanceId,
-    this.project,
-    this.tableId,
-  });
-
+  final pulumi.Input<String?>? tableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': ?instanceId,
@@ -29,11 +21,14 @@ class BigTableIODetails {
     };
   }
 
-  factory BigTableIODetails.fromMap(Map<String, dynamic> map) {
-    return BigTableIODetails(
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableId: (() { final guardedValue = map['tableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tableId: pulumi.decodeOptionalInput(map['tableId'], pulumi.decodeString),
     );
   }
 }

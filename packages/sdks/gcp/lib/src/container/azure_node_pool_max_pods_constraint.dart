@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureNodePoolMaxPodsConstraint {
+class const AzureNodePoolMaxPodsConstraint({
   /// The maximum number of pods to schedule on a single node.
   ///
   /// - - -
-  final pulumi.Input<int> maxPodsPerNode;
-
-  /// Creates a new [AzureNodePoolMaxPodsConstraint].
-  /// [maxPodsPerNode] The maximum number of pods to schedule on a single node.
-  const AzureNodePoolMaxPodsConstraint({
-    required this.maxPodsPerNode,
-  });
-
+  required final pulumi.Input<int> maxPodsPerNode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxPodsPerNode': maxPodsPerNode,
-    };
+    return <String, dynamic>{'maxPodsPerNode': maxPodsPerNode};
   }
 
-  factory AzureNodePoolMaxPodsConstraint.fromMap(Map<String, dynamic> map) {
-    return AzureNodePoolMaxPodsConstraint(
-      maxPodsPerNode: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxPodsPerNode'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPodsPerNode: pulumi.decodeInput(
+        map['maxPodsPerNode'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

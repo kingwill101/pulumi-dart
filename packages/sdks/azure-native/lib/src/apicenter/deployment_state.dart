@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of API deployment.
-enum DeploymentState implements pulumi.PulumiEnum<String> {
+enum DeploymentState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   active("active"),
   inactive("inactive");
 
-  const DeploymentState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DeploymentState fromValue(String value) {
-    for (final item in DeploymentState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DeploymentState value: $value');
-  }
+  static DeploymentState fromValue(String value) => switch (value) {
+    "active" => .active,
+    "inactive" => .inactive,
+    _ => throw ArgumentError('Unknown DeploymentState value: $value'),
+  };
 }

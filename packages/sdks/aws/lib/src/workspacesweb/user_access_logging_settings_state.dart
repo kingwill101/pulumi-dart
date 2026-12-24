@@ -3,38 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UserAccessLoggingSettings resources.
-class UserAccessLoggingSettingsState {
+class const UserAccessLoggingSettingsState({
   /// List of web portal ARNs that this user access logging settings resource is associated with.
-  final pulumi.Input<List<String>?>? associatedPortalArns;
+  final pulumi.Input<List<String>?>? associatedPortalArns,
+
   /// ARN of the Kinesis stream.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? kinesisStreamArn;
+  final pulumi.Input<String?>? kinesisStreamArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// ARN of the user access logging settings resource.
-  final pulumi.Input<String?>? userAccessLoggingSettingsArn;
-
-  /// Creates a new [UserAccessLoggingSettingsState].
-  /// [associatedPortalArns] List of web portal ARNs that this user access logging settings resource is associated with.
-  /// [kinesisStreamArn] ARN of the Kinesis stream.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [userAccessLoggingSettingsArn] ARN of the user access logging settings resource.
-  const UserAccessLoggingSettingsState({
-    this.associatedPortalArns,
-    this.kinesisStreamArn,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.userAccessLoggingSettingsArn,
-  });
-
+  final pulumi.Input<String?>? userAccessLoggingSettingsArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associatedPortalArns': ?associatedPortalArns,
@@ -46,14 +35,29 @@ class UserAccessLoggingSettingsState {
     };
   }
 
-  factory UserAccessLoggingSettingsState.fromMap(Map<String, dynamic> map) {
-    return UserAccessLoggingSettingsState(
-      associatedPortalArns: (() { final guardedValue = map['associatedPortalArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kinesisStreamArn: (() { final guardedValue = map['kinesisStreamArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      userAccessLoggingSettingsArn: (() { final guardedValue = map['userAccessLoggingSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associatedPortalArns: pulumi.decodeOptionalInput(
+        map['associatedPortalArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kinesisStreamArn: pulumi.decodeOptionalInput(
+        map['kinesisStreamArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      userAccessLoggingSettingsArn: pulumi.decodeOptionalInput(
+        map['userAccessLoggingSettingsArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedCluster.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_get_managed_cluster_args_doc}
-class GetManagedClusterArgs {
+class const GetManagedClusterArgs({
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedClusterArgs].
-  /// [clusterName] The name of the cluster resource.
-  /// [resourceGroupName] The name of the resource group.
-  const GetManagedClusterArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class GetManagedClusterArgs {
     };
   }
 
-  factory GetManagedClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedClusterArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

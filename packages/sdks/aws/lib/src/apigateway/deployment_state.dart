@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Deployment resources.
-class DeploymentState {
+class const DeploymentState({
   /// Creation date of the deployment
-  final pulumi.Input<String?>? createdDate;
+  final pulumi.Input<String?>? createdDate,
+
   /// Description of the deployment.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// REST API identifier.
-  final pulumi.Input<dynamic>? restApi;
+  final pulumi.Input<dynamic>? restApi,
+
   /// Map of arbitrary keys and values that, when changed, will trigger a redeployment.
-  final pulumi.Input<Map<String, String>?>? triggers;
+  final pulumi.Input<Map<String, String>?>? triggers,
+
   /// Map to set on the related stage.
-  final pulumi.Input<Map<String, String>?>? variables;
-
-  /// Creates a new [DeploymentState].
-  /// [createdDate] Creation date of the deployment
-  /// [description] Description of the deployment.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApi] REST API identifier.
-  /// [triggers] Map of arbitrary keys and values that, when changed, will trigger a redeployment.
-  /// [variables] Map to set on the related stage.
-  const DeploymentState({
-    this.createdDate,
-    this.description,
-    this.region,
-    this.restApi,
-    this.triggers,
-    this.variables,
-  });
-
+  final pulumi.Input<Map<String, String>?>? variables,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdDate': ?createdDate,
@@ -44,14 +33,26 @@ class DeploymentState {
     };
   }
 
-  factory DeploymentState.fromMap(Map<String, dynamic> map) {
-    return DeploymentState(
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApi: (() { final guardedValue = map['restApi']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      triggers: (() { final guardedValue = map['triggers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      variables: (() { final guardedValue = map['variables']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdDate: pulumi.decodeOptionalInput(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApi: pulumi.decodeOptionalInput(map['restApi'], (value) => value),
+      triggers: pulumi.decodeOptionalInput(
+        map['triggers'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      variables: pulumi.decodeOptionalInput(
+        map['variables'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

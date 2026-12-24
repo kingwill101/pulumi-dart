@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayPolicyRuleSettingsEgress {
+class const ZeroTrustGatewayPolicyRuleSettingsEgress({
   /// Specify the IPv4 address to use for egress.
-  final pulumi.Input<String?>? ipv4;
+  final pulumi.Input<String?>? ipv4,
+
   /// Specify the fallback IPv4 address to use for egress when the primary IPv4 fails. Set '0.0.0.0' to indicate local egress via WARP IPs.
-  final pulumi.Input<String?>? ipv4Fallback;
+  final pulumi.Input<String?>? ipv4Fallback,
+
   /// Specify the IPv6 range to use for egress.
-  final pulumi.Input<String?>? ipv6;
-
-  /// Creates a new [ZeroTrustGatewayPolicyRuleSettingsEgress].
-  /// [ipv4] Specify the IPv4 address to use for egress.
-  /// [ipv4Fallback] Specify the fallback IPv4 address to use for egress when the primary IPv4 fails. Set '0.0.0.0' to indicate local egress via WARP IPs.
-  /// [ipv6] Specify the IPv6 range to use for egress.
-  const ZeroTrustGatewayPolicyRuleSettingsEgress({
-    this.ipv4,
-    this.ipv4Fallback,
-    this.ipv6,
-  });
-
+  final pulumi.Input<String?>? ipv6,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipv4': ?ipv4,
@@ -28,11 +20,14 @@ class ZeroTrustGatewayPolicyRuleSettingsEgress {
     };
   }
 
-  factory ZeroTrustGatewayPolicyRuleSettingsEgress.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPolicyRuleSettingsEgress(
-      ipv4: (() { final guardedValue = map['ipv4']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv4Fallback: (() { final guardedValue = map['ipv4Fallback']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv6: (() { final guardedValue = map['ipv6']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv4: pulumi.decodeOptionalInput(map['ipv4'], pulumi.decodeString),
+      ipv4Fallback: pulumi.decodeOptionalInput(
+        map['ipv4Fallback'],
+        pulumi.decodeString,
+      ),
+      ipv6: pulumi.decodeOptionalInput(map['ipv6'], pulumi.decodeString),
     );
   }
 }

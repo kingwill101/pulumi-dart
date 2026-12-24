@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDiscoveryConfigTargetOtherCloudTargetDataSourceType {
+class const PreventionDiscoveryConfigTargetOtherCloudTargetDataSourceType({
   /// (Optional)
-  final pulumi.Input<String?>? dataSource;
-
-  /// Creates a new [PreventionDiscoveryConfigTargetOtherCloudTargetDataSourceType].
-  /// [dataSource] (Optional)
-  const PreventionDiscoveryConfigTargetOtherCloudTargetDataSourceType({
-    this.dataSource,
-  });
-
+  final pulumi.Input<String?>? dataSource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataSource': ?dataSource,
-    };
+    return <String, dynamic>{'dataSource': ?dataSource};
   }
 
-  factory PreventionDiscoveryConfigTargetOtherCloudTargetDataSourceType.fromMap(Map<String, dynamic> map) {
-    return PreventionDiscoveryConfigTargetOtherCloudTargetDataSourceType(
-      dataSource: (() { final guardedValue = map['dataSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSource: pulumi.decodeOptionalInput(
+        map['dataSource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,37 +6,39 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDnsResolverPolicyVirtualNetworkLink.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_get_dns_resolver_policy_virtual_network_link_args_doc}
-class GetDnsResolverPolicyVirtualNetworkLinkArgs {
+class const GetDnsResolverPolicyVirtualNetworkLinkArgs({
   /// The name of the DNS resolver policy.
-  final pulumi.Input<String> dnsResolverPolicyName;
+  required final pulumi.Input<String> dnsResolverPolicyName,
+
   /// The name of the DNS resolver policy virtual network link for the DNS resolver policy.
-  final pulumi.Input<String> dnsResolverPolicyVirtualNetworkLinkName;
+  required final pulumi.Input<String> dnsResolverPolicyVirtualNetworkLinkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDnsResolverPolicyVirtualNetworkLinkArgs].
-  /// [dnsResolverPolicyName] The name of the DNS resolver policy.
-  /// [dnsResolverPolicyVirtualNetworkLinkName] The name of the DNS resolver policy virtual network link for the DNS resolver policy.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDnsResolverPolicyVirtualNetworkLinkArgs({
-    required this.dnsResolverPolicyName,
-    required this.dnsResolverPolicyVirtualNetworkLinkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsResolverPolicyName': dnsResolverPolicyName,
-      'dnsResolverPolicyVirtualNetworkLinkName': dnsResolverPolicyVirtualNetworkLinkName,
+      'dnsResolverPolicyVirtualNetworkLinkName':
+          dnsResolverPolicyVirtualNetworkLinkName,
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory GetDnsResolverPolicyVirtualNetworkLinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetDnsResolverPolicyVirtualNetworkLinkArgs(
-      dnsResolverPolicyName: pulumi.Input.fromValue(map['dnsResolverPolicyName'] as String),
-      dnsResolverPolicyVirtualNetworkLinkName: pulumi.Input.fromValue(map['dnsResolverPolicyVirtualNetworkLinkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsResolverPolicyName: pulumi.decodeInput(
+        map['dnsResolverPolicyName'],
+        pulumi.decodeString,
+      ),
+      dnsResolverPolicyVirtualNetworkLinkName: pulumi.decodeInput(
+        map['dnsResolverPolicyVirtualNetworkLinkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

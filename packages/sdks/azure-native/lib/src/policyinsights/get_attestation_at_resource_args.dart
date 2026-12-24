@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttestationAtResource.
 /// {@endtemplate}
 /// {@macro pulumi_policyinsights_get_attestation_at_resource_args_doc}
-class GetAttestationAtResourceArgs {
+class const GetAttestationAtResourceArgs({
   /// The name of the attestation.
-  final pulumi.Input<String> attestationName;
+  required final pulumi.Input<String> attestationName,
+
   /// Resource ID.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [GetAttestationAtResourceArgs].
-  /// [attestationName] The name of the attestation.
-  /// [resourceId] Resource ID.
-  const GetAttestationAtResourceArgs({
-    required this.attestationName,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attestationName': attestationName,
@@ -27,10 +20,13 @@ class GetAttestationAtResourceArgs {
     };
   }
 
-  factory GetAttestationAtResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttestationAtResourceArgs(
-      attestationName: pulumi.Input.fromValue(map['attestationName'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestationName: pulumi.decodeInput(
+        map['attestationName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountDataStore {
+class const AccountDataStore({
   /// The ID of the Storage Account that should be linked to this Azure Maps Account.
-  final pulumi.Input<String?>? storageAccountId;
+  final pulumi.Input<String?>? storageAccountId,
+
   /// The name given to the linked Storage Account.
-  final pulumi.Input<String> uniqueName;
-
-  /// Creates a new [AccountDataStore].
-  /// [storageAccountId] The ID of the Storage Account that should be linked to this Azure Maps Account.
-  /// [uniqueName] The name given to the linked Storage Account.
-  const AccountDataStore({
-    this.storageAccountId,
-    required this.uniqueName,
-  });
-
+  required final pulumi.Input<String> uniqueName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'storageAccountId': ?storageAccountId,
@@ -23,10 +16,13 @@ class AccountDataStore {
     };
   }
 
-  factory AccountDataStore.fromMap(Map<String, dynamic> map) {
-    return AccountDataStore(
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uniqueName: pulumi.Input.fromValue(map['uniqueName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      storageAccountId: pulumi.decodeOptionalInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      uniqueName: pulumi.decodeInput(map['uniqueName'], pulumi.decodeString),
     );
   }
 }

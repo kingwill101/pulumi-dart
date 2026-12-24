@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource reference.
-class ResourceReferenceResponse {
+class const ResourceReferenceResponse({
   /// The resource id.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Gets the resource name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Gets the resource type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ResourceReferenceResponse].
-  /// [id] The resource id.
-  /// [name] Gets the resource name.
-  /// [type] Gets the resource type.
-  const ResourceReferenceResponse({
-    this.id,
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': name,
-      'type': type,
-    };
+    return <String, dynamic>{'id': ?id, 'name': name, 'type': type};
   }
 
-  factory ResourceReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceReferenceResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

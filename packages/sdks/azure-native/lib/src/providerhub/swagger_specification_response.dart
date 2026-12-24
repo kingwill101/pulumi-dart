@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SwaggerSpecificationResponse {
+class const SwaggerSpecificationResponse({
   /// The api versions.
-  final pulumi.Input<List<String>?>? apiVersions;
+  final pulumi.Input<List<String>?>? apiVersions,
+
   /// The swagger spec folder uri.
-  final pulumi.Input<String?>? swaggerSpecFolderUri;
-
-  /// Creates a new [SwaggerSpecificationResponse].
-  /// [apiVersions] The api versions.
-  /// [swaggerSpecFolderUri] The swagger spec folder uri.
-  const SwaggerSpecificationResponse({
-    this.apiVersions,
-    this.swaggerSpecFolderUri,
-  });
-
+  final pulumi.Input<String?>? swaggerSpecFolderUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersions': ?apiVersions,
@@ -23,10 +16,16 @@ class SwaggerSpecificationResponse {
     };
   }
 
-  factory SwaggerSpecificationResponse.fromMap(Map<String, dynamic> map) {
-    return SwaggerSpecificationResponse(
-      apiVersions: (() { final guardedValue = map['apiVersions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      swaggerSpecFolderUri: (() { final guardedValue = map['swaggerSpecFolderUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersions: pulumi.decodeOptionalInput(
+        map['apiVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      swaggerSpecFolderUri: pulumi.decodeOptionalInput(
+        map['swaggerSpecFolderUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

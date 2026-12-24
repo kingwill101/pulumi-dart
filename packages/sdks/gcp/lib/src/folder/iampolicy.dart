@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iampolicy_args.dart';
 import 'iampolicy_state.dart';
 
@@ -1911,8 +1912,10 @@ import 'iampolicy_state.dart';
 class IAMPolicy extends pulumi.CustomResource {
   /// (Computed) The etag of the folder's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// The resource name of the folder the policy is attached to. Its format is folders/{folder_id}.
   late final pulumi.Output<String> folder;
+
   /// The `gcp.organizations.getIAMPolicy` data source that represents
   /// the IAM policy that will be applied to the folder. The policy will be
   /// merged with any existing policy applied to the folder.
@@ -1932,11 +1935,11 @@ class IAMPolicy extends pulumi.CustomResource {
     IAMPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:folder/iAMPolicy:IAMPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:folder/iAMPolicy:IAMPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     policyData = registerOutput<String>('policyData');
@@ -1961,11 +1964,11 @@ class IAMPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:folder/iAMPolicy:IAMPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:folder/iAMPolicy:IAMPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     policyData = registerOutput<String>('policyData');

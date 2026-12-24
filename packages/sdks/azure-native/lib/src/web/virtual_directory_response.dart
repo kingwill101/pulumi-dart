@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Directory for virtual application.
-class VirtualDirectoryResponse {
+class const VirtualDirectoryResponse({
   /// Physical path.
-  final pulumi.Input<String?>? physicalPath;
+  final pulumi.Input<String?>? physicalPath,
+
   /// Path to virtual application.
-  final pulumi.Input<String?>? virtualPath;
-
-  /// Creates a new [VirtualDirectoryResponse].
-  /// [physicalPath] Physical path.
-  /// [virtualPath] Path to virtual application.
-  const VirtualDirectoryResponse({
-    this.physicalPath,
-    this.virtualPath,
-  });
-
+  final pulumi.Input<String?>? virtualPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'physicalPath': ?physicalPath,
@@ -24,10 +17,16 @@ class VirtualDirectoryResponse {
     };
   }
 
-  factory VirtualDirectoryResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualDirectoryResponse(
-      physicalPath: (() { final guardedValue = map['physicalPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualPath: (() { final guardedValue = map['virtualPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      physicalPath: pulumi.decodeOptionalInput(
+        map['physicalPath'],
+        pulumi.decodeString,
+      ),
+      virtualPath: pulumi.decodeOptionalInput(
+        map['virtualPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

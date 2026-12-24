@@ -1,97 +1,89 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_initial_replica_set.dart';
 import 'service_notifications.dart';
 import 'service_secure_ldap.dart';
 import 'service_security.dart';
 
 /// Input properties used for looking up and filtering Service resources.
-class ServiceState {
+class const ServiceState({
   /// A unique ID for the managed domain deployment.
-  final pulumi.Input<String?>? deploymentId;
+  final pulumi.Input<String?>? deploymentId,
+
   /// The configuration type of this Active Directory Domain. Possible values are `FullySynced` and `ResourceTrusting`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? domainConfigurationType;
+  final pulumi.Input<String?>? domainConfigurationType,
+
   /// The Active Directory domain to use. See [official documentation](https://docs.microsoft.com/azure/active-directory-domain-services/tutorial-create-instance#create-a-managed-domain) for constraints and recommendations. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// Whether to enable group-based filtered sync (also called scoped synchronisation). Defaults to `false`.
-  final pulumi.Input<bool?>? filteredSyncEnabled;
+  final pulumi.Input<bool?>? filteredSyncEnabled,
+
   /// An `initialReplicaSet` block as defined below. The initial replica set inherits the same location as the Domain Service resource.
-  final pulumi.Input<ServiceInitialReplicaSet?>? initialReplicaSet;
+  final pulumi.Input<ServiceInitialReplicaSet?>? initialReplicaSet,
+
   /// The Azure location where the Domain Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The display name for your managed Active Directory Domain Service resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A `notifications` block as defined below.
-  final pulumi.Input<ServiceNotifications?>? notifications;
+  final pulumi.Input<ServiceNotifications?>? notifications,
+
   /// The name of the Resource Group in which the Domain Service should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// The Azure resource ID for the domain service.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// A `secureLdap` block as defined below.
-  final pulumi.Input<ServiceSecureLdap?>? secureLdap;
+  final pulumi.Input<ServiceSecureLdap?>? secureLdap,
+
   /// A `security` block as defined below.
-  final pulumi.Input<ServiceSecurity?>? security;
+  final pulumi.Input<ServiceSecurity?>? security,
+
   /// The SKU to use when provisioning the Domain Service resource. One of `Standard`, `Enterprise` or `Premium`.
-  final pulumi.Input<String?>? sku;
-  final pulumi.Input<String?>? syncOwner;
+  final pulumi.Input<String?>? sku,
+  final pulumi.Input<String?>? syncOwner,
+
   /// A mapping of tags assigned to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<String?>? tenantId;
-  final pulumi.Input<int?>? version;
-
-  /// Creates a new [ServiceState].
-  /// [deploymentId] A unique ID for the managed domain deployment.
-  /// [domainConfigurationType] The configuration type of this Active Directory Domain. Possible values are `FullySynced` and `ResourceTrusting`. Changing this forces a new resource to be created.
-  /// [domainName] The Active Directory domain to use. See [official documentation](https://docs.microsoft.com/azure/active-directory-domain-services/tutorial-create-instance#create-a-managed-domain) for constraints and recommendations. Changing this forces a new resource to be created.
-  /// [filteredSyncEnabled] Whether to enable group-based filtered sync (also called scoped synchronisation). Defaults to `false`.
-  /// [initialReplicaSet] An `initialReplicaSet` block as defined below. The initial replica set inherits the same location as the Domain Service resource.
-  /// [location] The Azure location where the Domain Service exists. Changing this forces a new resource to be created.
-  /// [name] The display name for your managed Active Directory Domain Service resource. Changing this forces a new resource to be created.
-  /// [notifications] A `notifications` block as defined below.
-  /// [resourceGroupName] The name of the Resource Group in which the Domain Service should exist. Changing this forces a new resource to be created.
-  /// [resourceId] The Azure resource ID for the domain service.
-  /// [secureLdap] A `secureLdap` block as defined below.
-  /// [security] A `security` block as defined below.
-  /// [sku] The SKU to use when provisioning the Domain Service resource. One of `Standard`, `Enterprise` or `Premium`.
-  /// [syncOwner] Optional.
-  /// [tags] A mapping of tags assigned to the resource.
-  /// [tenantId] Optional.
-  /// [version] Optional.
-  const ServiceState({
-    this.deploymentId,
-    this.domainConfigurationType,
-    this.domainName,
-    this.filteredSyncEnabled,
-    this.initialReplicaSet,
-    this.location,
-    this.name,
-    this.notifications,
-    this.resourceGroupName,
-    this.resourceId,
-    this.secureLdap,
-    this.security,
-    this.sku,
-    this.syncOwner,
-    this.tags,
-    this.tenantId,
-    this.version,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<String?>? tenantId,
+  final pulumi.Input<int?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentId': ?deploymentId,
       'domainConfigurationType': ?domainConfigurationType,
       'domainName': ?domainName,
       'filteredSyncEnabled': ?filteredSyncEnabled,
-      'initialReplicaSet': ?pulumi.Input.mapOptionalInputValue<ServiceInitialReplicaSet, Map<String, dynamic>>(initialReplicaSet, (value) => value.toMap()),
+      'initialReplicaSet':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceInitialReplicaSet,
+            Map<String, dynamic>
+          >(initialReplicaSet, (value) => value.toMap()),
       'location': ?location,
       'name': ?name,
-      'notifications': ?pulumi.Input.mapOptionalInputValue<ServiceNotifications, Map<String, dynamic>>(notifications, (value) => value.toMap()),
+      'notifications':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceNotifications,
+            Map<String, dynamic>
+          >(notifications, (value) => value.toMap()),
       'resourceGroupName': ?resourceGroupName,
       'resourceId': ?resourceId,
-      'secureLdap': ?pulumi.Input.mapOptionalInputValue<ServiceSecureLdap, Map<String, dynamic>>(secureLdap, (value) => value.toMap()),
-      'security': ?pulumi.Input.mapOptionalInputValue<ServiceSecurity, Map<String, dynamic>>(security, (value) => value.toMap()),
+      'secureLdap':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceSecureLdap,
+            Map<String, dynamic>
+          >(secureLdap, (value) => value.toMap()),
+      'security':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceSecurity,
+            Map<String, dynamic>
+          >(security, (value) => value.toMap()),
       'sku': ?sku,
       'syncOwner': ?syncOwner,
       'tags': ?tags,
@@ -100,25 +92,67 @@ class ServiceState {
     };
   }
 
-  factory ServiceState.fromMap(Map<String, dynamic> map) {
-    return ServiceState(
-      deploymentId: (() { final guardedValue = map['deploymentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainConfigurationType: (() { final guardedValue = map['domainConfigurationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filteredSyncEnabled: (() { final guardedValue = map['filteredSyncEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      initialReplicaSet: (() { final guardedValue = map['initialReplicaSet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceInitialReplicaSet.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notifications: (() { final guardedValue = map['notifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceNotifications.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secureLdap: (() { final guardedValue = map['secureLdap']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceSecureLdap.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      security: (() { final guardedValue = map['security']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceSecurity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      syncOwner: (() { final guardedValue = map['syncOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentId: pulumi.decodeOptionalInput(
+        map['deploymentId'],
+        pulumi.decodeString,
+      ),
+      domainConfigurationType: pulumi.decodeOptionalInput(
+        map['domainConfigurationType'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      filteredSyncEnabled: pulumi.decodeOptionalInput(
+        map['filteredSyncEnabled'],
+        pulumi.decodeBool,
+      ),
+      initialReplicaSet: pulumi.decodeOptionalObjectInput(
+        map['initialReplicaSet'],
+        ServiceInitialReplicaSet.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      notifications: pulumi.decodeOptionalObjectInput(
+        map['notifications'],
+        ServiceNotifications.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      secureLdap: pulumi.decodeOptionalObjectInput(
+        map['secureLdap'],
+        ServiceSecureLdap.fromMap,
+      ),
+      security: pulumi.decodeOptionalObjectInput(
+        map['security'],
+        ServiceSecurity.fromMap,
+      ),
+      sku: pulumi.decodeOptionalInput(map['sku'], pulumi.decodeString),
+      syncOwner: pulumi.decodeOptionalInput(
+        map['syncOwner'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeInt),
     );
   }
 }

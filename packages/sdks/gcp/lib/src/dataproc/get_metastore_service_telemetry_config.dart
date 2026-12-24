@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMetastoreServiceTelemetryConfig {
+class const GetMetastoreServiceTelemetryConfig({
   /// The output format of the Dataproc Metastore service's logs. Default value: "JSON" Possible values: ["LEGACY", "JSON"]
-  final pulumi.Input<String> logFormat;
-
-  /// Creates a new [GetMetastoreServiceTelemetryConfig].
-  /// [logFormat] The output format of the Dataproc Metastore service's logs. Default value: "JSON" Possible values: ["LEGACY", "JSON"]
-  const GetMetastoreServiceTelemetryConfig({
-    required this.logFormat,
-  });
-
+  required final pulumi.Input<String> logFormat,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logFormat': logFormat,
-    };
+    return <String, dynamic>{'logFormat': logFormat};
   }
 
-  factory GetMetastoreServiceTelemetryConfig.fromMap(Map<String, dynamic> map) {
-    return GetMetastoreServiceTelemetryConfig(
-      logFormat: pulumi.Input.fromValue(map['logFormat'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logFormat: pulumi.decodeInput(map['logFormat'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatadogInstallMethodResponse {
+class const DatadogInstallMethodResponse({
   /// The installer version.
-  final pulumi.Input<String?>? installerVersion;
+  final pulumi.Input<String?>? installerVersion,
+
   /// The tool.
-  final pulumi.Input<String?>? tool;
+  final pulumi.Input<String?>? tool,
+
   /// The tool version.
-  final pulumi.Input<String?>? toolVersion;
-
-  /// Creates a new [DatadogInstallMethodResponse].
-  /// [installerVersion] The installer version.
-  /// [tool] The tool.
-  /// [toolVersion] The tool version.
-  const DatadogInstallMethodResponse({
-    this.installerVersion,
-    this.tool,
-    this.toolVersion,
-  });
-
+  final pulumi.Input<String?>? toolVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'installerVersion': ?installerVersion,
@@ -28,11 +20,17 @@ class DatadogInstallMethodResponse {
     };
   }
 
-  factory DatadogInstallMethodResponse.fromMap(Map<String, dynamic> map) {
-    return DatadogInstallMethodResponse(
-      installerVersion: (() { final guardedValue = map['installerVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tool: (() { final guardedValue = map['tool']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      toolVersion: (() { final guardedValue = map['toolVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      installerVersion: pulumi.decodeOptionalInput(
+        map['installerVersion'],
+        pulumi.decodeString,
+      ),
+      tool: pulumi.decodeOptionalInput(map['tool'], pulumi.decodeString),
+      toolVersion: pulumi.decodeOptionalInput(
+        map['toolVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

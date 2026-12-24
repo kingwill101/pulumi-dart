@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SqlServer.
 /// {@endtemplate}
 /// {@macro pulumi_azuredata_sql_server_args_doc}
-class SqlServerArgs {
+class const SqlServerArgs({
   /// Cores of the Sql Server.
-  final pulumi.Input<int?>? cores;
+  final pulumi.Input<int?>? cores,
+
   /// Sql Server Edition.
-  final pulumi.Input<String?>? edition;
+  final pulumi.Input<String?>? edition,
+
   /// Sql Server Json Property Bag.
-  final pulumi.Input<String?>? propertyBag;
+  final pulumi.Input<String?>? propertyBag,
+
   /// ID for Parent Sql Server Registration.
-  final pulumi.Input<String?>? registrationID;
+  final pulumi.Input<String?>? registrationID,
+
   /// Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the SQL Server.
-  final pulumi.Input<String?>? sqlServerName;
+  final pulumi.Input<String?>? sqlServerName,
+
   /// Name of the SQL Server registration.
-  final pulumi.Input<String> sqlServerRegistrationName;
+  required final pulumi.Input<String> sqlServerRegistrationName,
+
   /// Version of the Sql Server.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [SqlServerArgs].
-  /// [cores] Cores of the Sql Server.
-  /// [edition] Sql Server Edition.
-  /// [propertyBag] Sql Server Json Property Bag.
-  /// [registrationID] ID for Parent Sql Server Registration.
-  /// [resourceGroupName] Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [sqlServerName] Name of the SQL Server.
-  /// [sqlServerRegistrationName] Name of the SQL Server registration.
-  /// [version] Version of the Sql Server.
-  const SqlServerArgs({
-    this.cores,
-    this.edition,
-    this.propertyBag,
-    this.registrationID,
-    required this.resourceGroupName,
-    this.sqlServerName,
-    required this.sqlServerRegistrationName,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cores': ?cores,
@@ -57,16 +44,31 @@ class SqlServerArgs {
     };
   }
 
-  factory SqlServerArgs.fromMap(Map<String, dynamic> map) {
-    return SqlServerArgs(
-      cores: (() { final guardedValue = map['cores']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      edition: (() { final guardedValue = map['edition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      propertyBag: (() { final guardedValue = map['propertyBag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registrationID: (() { final guardedValue = map['registrationID']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlServerName: (() { final guardedValue = map['sqlServerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlServerRegistrationName: pulumi.Input.fromValue(map['sqlServerRegistrationName'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cores: pulumi.decodeOptionalInput(map['cores'], pulumi.decodeInt),
+      edition: pulumi.decodeOptionalInput(map['edition'], pulumi.decodeString),
+      propertyBag: pulumi.decodeOptionalInput(
+        map['propertyBag'],
+        pulumi.decodeString,
+      ),
+      registrationID: pulumi.decodeOptionalInput(
+        map['registrationID'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlServerName: pulumi.decodeOptionalInput(
+        map['sqlServerName'],
+        pulumi.decodeString,
+      ),
+      sqlServerRegistrationName: pulumi.decodeInput(
+        map['sqlServerRegistrationName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

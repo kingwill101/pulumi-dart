@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The hidden property paths.
-class LoggingRuleHiddenPropertyPathsResponse {
+class const LoggingRuleHiddenPropertyPathsResponse({
   /// The hidden paths on request.
-  final pulumi.Input<List<String>?>? hiddenPathsOnRequest;
+  final pulumi.Input<List<String>?>? hiddenPathsOnRequest,
+
   /// The hidden paths on response.
-  final pulumi.Input<List<String>?>? hiddenPathsOnResponse;
-
-  /// Creates a new [LoggingRuleHiddenPropertyPathsResponse].
-  /// [hiddenPathsOnRequest] The hidden paths on request.
-  /// [hiddenPathsOnResponse] The hidden paths on response.
-  const LoggingRuleHiddenPropertyPathsResponse({
-    this.hiddenPathsOnRequest,
-    this.hiddenPathsOnResponse,
-  });
-
+  final pulumi.Input<List<String>?>? hiddenPathsOnResponse,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hiddenPathsOnRequest': ?hiddenPathsOnRequest,
@@ -24,10 +17,16 @@ class LoggingRuleHiddenPropertyPathsResponse {
     };
   }
 
-  factory LoggingRuleHiddenPropertyPathsResponse.fromMap(Map<String, dynamic> map) {
-    return LoggingRuleHiddenPropertyPathsResponse(
-      hiddenPathsOnRequest: (() { final guardedValue = map['hiddenPathsOnRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      hiddenPathsOnResponse: (() { final guardedValue = map['hiddenPathsOnResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hiddenPathsOnRequest: pulumi.decodeOptionalInput(
+        map['hiddenPathsOnRequest'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      hiddenPathsOnResponse: pulumi.decodeOptionalInput(
+        map['hiddenPathsOnResponse'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

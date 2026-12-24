@@ -2,62 +2,45 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudforceOneRequestsResult {
+class const GetCloudforceOneRequestsResult({
   /// Request completion time.
-  final pulumi.Input<String> completed;
+  required final pulumi.Input<String> completed,
+
   /// Request creation time.
-  final pulumi.Input<String> created;
+  required final pulumi.Input<String> created,
+
   /// UUID.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Tokens for the request messages.
-  final pulumi.Input<int> messageTokens;
+  required final pulumi.Input<int> messageTokens,
+
   /// Available values: "routine", "high", "urgent".
-  final pulumi.Input<String> priority;
+  required final pulumi.Input<String> priority,
+
   /// Readable Request ID.
-  final pulumi.Input<String> readableId;
+  required final pulumi.Input<String> readableId,
+
   /// Requested information from request.
-  final pulumi.Input<String> request;
+  required final pulumi.Input<String> request,
+
   /// Request Status.
   /// Available values: "open", "accepted", "reported", "approved", "completed", "declined".
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Brief description of the request.
-  final pulumi.Input<String> summary;
+  required final pulumi.Input<String> summary,
+
   /// The CISA defined Traffic Light Protocol (TLP).
   /// Available values: "clear", "amber", "amber-strict", "green", "red".
-  final pulumi.Input<String> tlp;
+  required final pulumi.Input<String> tlp,
+
   /// Tokens for the request.
-  final pulumi.Input<int> tokens;
+  required final pulumi.Input<int> tokens,
+
   /// Request last updated time.
-  final pulumi.Input<String> updated;
-
-  /// Creates a new [GetCloudforceOneRequestsResult].
-  /// [completed] Request completion time.
-  /// [created] Request creation time.
-  /// [id] UUID.
-  /// [messageTokens] Tokens for the request messages.
-  /// [priority] Available values: "routine", "high", "urgent".
-  /// [readableId] Readable Request ID.
-  /// [request] Requested information from request.
-  /// [status] Request Status.
-  /// [summary] Brief description of the request.
-  /// [tlp] The CISA defined Traffic Light Protocol (TLP).
-  /// [tokens] Tokens for the request.
-  /// [updated] Request last updated time.
-  const GetCloudforceOneRequestsResult({
-    required this.completed,
-    required this.created,
-    required this.id,
-    required this.messageTokens,
-    required this.priority,
-    required this.readableId,
-    required this.request,
-    required this.status,
-    required this.summary,
-    required this.tlp,
-    required this.tokens,
-    required this.updated,
-  });
-
+  required final pulumi.Input<String> updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completed': completed,
@@ -75,20 +58,20 @@ class GetCloudforceOneRequestsResult {
     };
   }
 
-  factory GetCloudforceOneRequestsResult.fromMap(Map<String, dynamic> map) {
-    return GetCloudforceOneRequestsResult(
-      completed: pulumi.Input.fromValue(map['completed'] as String),
-      created: pulumi.Input.fromValue(map['created'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      messageTokens: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['messageTokens'])),
-      priority: pulumi.Input.fromValue(map['priority'] as String),
-      readableId: pulumi.Input.fromValue(map['readableId'] as String),
-      request: pulumi.Input.fromValue(map['request'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      summary: pulumi.Input.fromValue(map['summary'] as String),
-      tlp: pulumi.Input.fromValue(map['tlp'] as String),
-      tokens: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['tokens'])),
-      updated: pulumi.Input.fromValue(map['updated'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completed: pulumi.decodeInput(map['completed'], pulumi.decodeString),
+      created: pulumi.decodeInput(map['created'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      messageTokens: pulumi.decodeInput(map['messageTokens'], pulumi.decodeInt),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeString),
+      readableId: pulumi.decodeInput(map['readableId'], pulumi.decodeString),
+      request: pulumi.decodeInput(map['request'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      summary: pulumi.decodeInput(map['summary'], pulumi.decodeString),
+      tlp: pulumi.decodeInput(map['tlp'], pulumi.decodeString),
+      tokens: pulumi.decodeInput(map['tokens'], pulumi.decodeInt),
+      updated: pulumi.decodeInput(map['updated'], pulumi.decodeString),
     );
   }
 }

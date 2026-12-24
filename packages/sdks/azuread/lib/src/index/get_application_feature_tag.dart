@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationFeatureTag {
+class const GetApplicationFeatureTag({
   /// Whether this application represents a custom SAML application for linked service principals.
-  final pulumi.Input<bool?>? customSingleSignOn;
+  final pulumi.Input<bool?>? customSingleSignOn,
+
   /// Whether this application represents an Enterprise Application for linked service principals.
-  final pulumi.Input<bool?>? enterprise;
+  final pulumi.Input<bool?>? enterprise,
+
   /// Whether this application represents a gallery application for linked service principals.
-  final pulumi.Input<bool?>? gallery;
+  final pulumi.Input<bool?>? gallery,
+
   /// Whether this app is visible to users in My Apps and Office 365 Launcher.
-  final pulumi.Input<bool?>? hide;
-
-  /// Creates a new [GetApplicationFeatureTag].
-  /// [customSingleSignOn] Whether this application represents a custom SAML application for linked service principals.
-  /// [enterprise] Whether this application represents an Enterprise Application for linked service principals.
-  /// [gallery] Whether this application represents a gallery application for linked service principals.
-  /// [hide] Whether this app is visible to users in My Apps and Office 365 Launcher.
-  const GetApplicationFeatureTag({
-    this.customSingleSignOn,
-    this.enterprise,
-    this.gallery,
-    this.hide,
-  });
-
+  final pulumi.Input<bool?>? hide,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customSingleSignOn': ?customSingleSignOn,
@@ -33,12 +24,18 @@ class GetApplicationFeatureTag {
     };
   }
 
-  factory GetApplicationFeatureTag.fromMap(Map<String, dynamic> map) {
-    return GetApplicationFeatureTag(
-      customSingleSignOn: (() { final guardedValue = map['customSingleSignOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enterprise: (() { final guardedValue = map['enterprise']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      gallery: (() { final guardedValue = map['gallery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      hide: (() { final guardedValue = map['hide']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customSingleSignOn: pulumi.decodeOptionalInput(
+        map['customSingleSignOn'],
+        pulumi.decodeBool,
+      ),
+      enterprise: pulumi.decodeOptionalInput(
+        map['enterprise'],
+        pulumi.decodeBool,
+      ),
+      gallery: pulumi.decodeOptionalInput(map['gallery'], pulumi.decodeBool),
+      hide: pulumi.decodeOptionalInput(map['hide'], pulumi.decodeBool),
     );
   }
 }

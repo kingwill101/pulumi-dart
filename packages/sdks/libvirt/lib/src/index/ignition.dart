@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ignition_args.dart';
 import 'ignition_state.dart';
 import '../internal/package_registration.dart' as package_registration;
@@ -35,10 +36,13 @@ import '../internal/package_registration.dart' as package_registration;
 class Ignition extends pulumi.CustomResource {
   /// Ignition configuration content (JSON)
   late final pulumi.Output<String> content;
+
   /// Name for this ignition resource
   late final pulumi.Output<String> name;
+
   /// Full path to the generated ignition file
   late final pulumi.Output<String> path;
+
   /// Size of the file in bytes
   late final pulumi.Output<double> size;
 
@@ -51,12 +55,12 @@ class Ignition extends pulumi.CustomResource {
     IgnitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'libvirt:index/ignition:Ignition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-          registerPackageRequest: package_registration.registerPackageRequest,
-        ) {
+         'libvirt:index/ignition:Ignition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+         registerPackageRequest: package_registration.registerPackageRequest,
+       ) {
     content = registerOutput<String>('content');
     this.name = registerOutput<String>('name');
     path = registerOutput<String>('path');
@@ -82,11 +86,11 @@ class Ignition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'libvirt:index/ignition:Ignition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'libvirt:index/ignition:Ignition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     content = registerOutput<String>('content');
     this.name = registerOutput<String>('name');
     path = registerOutput<String>('path');
@@ -100,11 +104,11 @@ class Ignition extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          registerPackageRequest: package_registration.registerPackageRequest,
+        registerPackageRequest: package_registration.registerPackageRequest,
         isResourceReference: true,
       ) {
     content = registerOutput<String>('content');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     path = registerOutput<String>('path');
     size = registerOutput<double>('size');
   }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
-class RollingUpdateStatefulSetStrategyAppsV1beta1 {
+class const RollingUpdateStatefulSetStrategyAppsV1beta1({
   /// Partition indicates the ordinal at which the StatefulSet should be partitioned.
-  final pulumi.Input<int?>? partition;
-
-  /// Creates a new [RollingUpdateStatefulSetStrategyAppsV1beta1].
-  /// [partition] Partition indicates the ordinal at which the StatefulSet should be partitioned.
-  const RollingUpdateStatefulSetStrategyAppsV1beta1({
-    this.partition,
-  });
-
+  final pulumi.Input<int?>? partition,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partition': ?partition,
-    };
+    return <String, dynamic>{'partition': ?partition};
   }
 
-  factory RollingUpdateStatefulSetStrategyAppsV1beta1.fromMap(Map<String, dynamic> map) {
-    return RollingUpdateStatefulSetStrategyAppsV1beta1(
-      partition: (() { final guardedValue = map['partition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partition: pulumi.decodeOptionalInput(map['partition'], pulumi.decodeInt),
     );
   }
 }

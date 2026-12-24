@@ -1,20 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'datapolicyv2_data_policy_iam_binding_condition.dart';
 
 /// {@template pulumi_bigquery_datapolicyv2_data_policy_iam_binding_datapolicyv2_data_policy_iam_binding_args_doc}
 /// The set of arguments for Datapolicyv2DataPolicyIamBinding.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_datapolicyv2_data_policy_iam_binding_datapolicyv2_data_policy_iam_binding_args_doc}
-class Datapolicyv2DataPolicyIamBindingArgs {
-  final pulumi.Input<Datapolicyv2DataPolicyIamBindingCondition?>? condition;
+class const Datapolicyv2DataPolicyIamBindingArgs({
+  final pulumi.Input<Datapolicyv2DataPolicyIamBindingCondition?>? condition,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> dataPolicyId;
+  required final pulumi.Input<String> dataPolicyId,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122. Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no location is provided in the parent identifier and no
   /// location is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -27,34 +31,24 @@ class Datapolicyv2DataPolicyIamBindingArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<List<String>> members;
+  required final pulumi.Input<List<String>> members,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.bigquery.Datapolicyv2DataPolicyIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [Datapolicyv2DataPolicyIamBindingArgs].
-  /// [condition] Optional.
-  /// [dataPolicyId] Used to find the parent resource to bind the IAM policy to
-  /// [location] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122. Used to find the parent resource to bind the IAM policy to. If not specified,
-  /// [members] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const Datapolicyv2DataPolicyIamBindingArgs({
-    this.condition,
-    required this.dataPolicyId,
-    this.location,
-    required this.members,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<Datapolicyv2DataPolicyIamBindingCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            Datapolicyv2DataPolicyIamBindingCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'dataPolicyId': dataPolicyId,
       'location': ?location,
       'members': members,
@@ -63,14 +57,26 @@ class Datapolicyv2DataPolicyIamBindingArgs {
     };
   }
 
-  factory Datapolicyv2DataPolicyIamBindingArgs.fromMap(Map<String, dynamic> map) {
-    return Datapolicyv2DataPolicyIamBindingArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Datapolicyv2DataPolicyIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      dataPolicyId: pulumi.Input.fromValue(map['dataPolicyId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      members: pulumi.Input.fromValue((map['members'] as List).cast<String>()),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        Datapolicyv2DataPolicyIamBindingCondition.fromMap,
+      ),
+      dataPolicyId: pulumi.decodeInput(
+        map['dataPolicyId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      members: pulumi.decodeInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

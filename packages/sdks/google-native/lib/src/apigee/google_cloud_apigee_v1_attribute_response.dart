@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Key-value pair to store extra metadata.
-class GoogleCloudApigeeV1AttributeResponse {
+class const GoogleCloudApigeeV1AttributeResponse({
   /// API key of the attribute.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Value of the attribute.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GoogleCloudApigeeV1AttributeResponse].
-  /// [name] API key of the attribute.
-  /// [value] Value of the attribute.
-  const GoogleCloudApigeeV1AttributeResponse({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory GoogleCloudApigeeV1AttributeResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1AttributeResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

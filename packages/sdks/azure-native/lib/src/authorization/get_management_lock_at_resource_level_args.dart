@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementLockAtResourceLevel.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_management_lock_at_resource_level_args_doc}
-class GetManagementLockAtResourceLevelArgs {
+class const GetManagementLockAtResourceLevelArgs({
   /// The API version to use for this operation.
-  final pulumi.Input<String> apiVersion;
+  required final pulumi.Input<String> apiVersion,
+
   /// The name of lock.
-  final pulumi.Input<String> lockName;
+  required final pulumi.Input<String> lockName,
+
   /// An extra path parameter needed in some services, like SQL Databases.
-  final pulumi.Input<String> parentResourcePath;
+  required final pulumi.Input<String> parentResourcePath,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the resource.
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// The namespace of the resource provider.
-  final pulumi.Input<String> resourceProviderNamespace;
+  required final pulumi.Input<String> resourceProviderNamespace,
+
   /// The type of the resource.
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [GetManagementLockAtResourceLevelArgs].
-  /// [apiVersion] The API version to use for this operation.
-  /// [lockName] The name of lock.
-  /// [parentResourcePath] An extra path parameter needed in some services, like SQL Databases.
-  /// [resourceGroupName] The name of the resource group.
-  /// [resourceName] The name of the resource.
-  /// [resourceProviderNamespace] The namespace of the resource provider.
-  /// [resourceType] The type of the resource.
-  const GetManagementLockAtResourceLevelArgs({
-    required this.apiVersion,
-    required this.lockName,
-    required this.parentResourcePath,
-    required this.resourceGroupName,
-    required this.resourceName,
-    required this.resourceProviderNamespace,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': apiVersion,
@@ -52,15 +40,30 @@ class GetManagementLockAtResourceLevelArgs {
     };
   }
 
-  factory GetManagementLockAtResourceLevelArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementLockAtResourceLevelArgs(
-      apiVersion: pulumi.Input.fromValue(map['apiVersion'] as String),
-      lockName: pulumi.Input.fromValue(map['lockName'] as String),
-      parentResourcePath: pulumi.Input.fromValue(map['parentResourcePath'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      resourceProviderNamespace: pulumi.Input.fromValue(map['resourceProviderNamespace'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeInput(map['apiVersion'], pulumi.decodeString),
+      lockName: pulumi.decodeInput(map['lockName'], pulumi.decodeString),
+      parentResourcePath: pulumi.decodeInput(
+        map['parentResourcePath'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      resourceProviderNamespace: pulumi.decodeInput(
+        map['resourceProviderNamespace'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

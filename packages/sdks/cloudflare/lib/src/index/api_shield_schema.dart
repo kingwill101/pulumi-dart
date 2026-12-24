@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_shield_schema_args.dart';
 import 'api_shield_schema_schema.dart';
 import 'api_shield_schema_state.dart';
@@ -149,23 +150,30 @@ import 'api_shield_schema_upload_details.dart';
 /// ```
 class ApiShieldSchema extends pulumi.CustomResource {
   late final pulumi.Output<String> createdAt;
+
   /// Schema file bytes
   late final pulumi.Output<String> file;
+
   /// Kind of schema
   /// Available values: "openapiV3".
   late final pulumi.Output<String> kind;
+
   /// Name of the schema
   late final pulumi.Output<String?> name;
+
   /// Omit the source-files of schemas and only retrieve their meta-data.
   late final pulumi.Output<bool> omitSource;
   late final pulumi.Output<ApiShieldSchemaSchema> schema;
   late final pulumi.Output<String?> schemaId;
+
   /// Source of the schema
   late final pulumi.Output<String> source;
   late final pulumi.Output<ApiShieldSchemaUploadDetails> uploadDetails;
+
   /// Flag whether schema is enabled for validation.
   /// Available values: "true", "false".
   late final pulumi.Output<String?> validationEnabled;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -178,20 +186,30 @@ class ApiShieldSchema extends pulumi.CustomResource {
     ApiShieldSchemaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldSchema:ApiShieldSchema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/apiShieldSchema:ApiShieldSchema',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     file = registerOutput<String>('file');
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String?>('name');
     omitSource = registerOutput<bool>('omitSource');
-    schema = registerOutput<ApiShieldSchemaSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldSchemaSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<ApiShieldSchemaSchema>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldSchemaSchema.fromMap),
+    );
     schemaId = registerOutput<String?>('schemaId');
     source = registerOutput<String>('source');
-    uploadDetails = registerOutput<ApiShieldSchemaUploadDetails>('uploadDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldSchemaUploadDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    uploadDetails = registerOutput<ApiShieldSchemaUploadDetails>(
+      'uploadDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApiShieldSchemaUploadDetails.fromMap,
+      ),
+    );
     validationEnabled = registerOutput<String?>('validationEnabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -215,20 +233,30 @@ class ApiShieldSchema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldSchema:ApiShieldSchema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/apiShieldSchema:ApiShieldSchema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     file = registerOutput<String>('file');
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String?>('name');
     omitSource = registerOutput<bool>('omitSource');
-    schema = registerOutput<ApiShieldSchemaSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldSchemaSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<ApiShieldSchemaSchema>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldSchemaSchema.fromMap),
+    );
     schemaId = registerOutput<String?>('schemaId');
     source = registerOutput<String>('source');
-    uploadDetails = registerOutput<ApiShieldSchemaUploadDetails>('uploadDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldSchemaUploadDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    uploadDetails = registerOutput<ApiShieldSchemaUploadDetails>(
+      'uploadDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApiShieldSchemaUploadDetails.fromMap,
+      ),
+    );
     validationEnabled = registerOutput<String?>('validationEnabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -245,12 +273,22 @@ class ApiShieldSchema extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     file = registerOutput<String>('file');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     omitSource = registerOutput<bool>('omitSource');
-    schema = registerOutput<ApiShieldSchemaSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldSchemaSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<ApiShieldSchemaSchema>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldSchemaSchema.fromMap),
+    );
     schemaId = registerOutput<String?>('schemaId');
     source = registerOutput<String>('source');
-    uploadDetails = registerOutput<ApiShieldSchemaUploadDetails>('uploadDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldSchemaUploadDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    uploadDetails = registerOutput<ApiShieldSchemaUploadDetails>(
+      'uploadDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApiShieldSchemaUploadDetails.fromMap,
+      ),
+    );
     validationEnabled = registerOutput<String?>('validationEnabled');
     zoneId = registerOutput<String>('zoneId');
   }

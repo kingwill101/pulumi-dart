@@ -1,50 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getWebAppSlotConfigurationNames.
-class GetWebAppSlotConfigurationNamesResult {
+class const GetWebAppSlotConfigurationNamesResult({
   /// List of application settings names.
-  final List<String>? appSettingNames;
+  final List<String>? appSettingNames,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// List of external Azure storage account identifiers.
-  final List<String>? azureStorageConfigNames;
+  final List<String>? azureStorageConfigNames,
+
   /// List of connection string names.
-  final List<String>? connectionStringNames;
+  final List<String>? connectionStringNames,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetWebAppSlotConfigurationNamesResult].
-  /// [appSettingNames] List of application settings names.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [azureStorageConfigNames] List of external Azure storage account identifiers.
-  /// [connectionStringNames] List of connection string names.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [kind] Kind of resource.
-  /// [name] The name of the resource
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetWebAppSlotConfigurationNamesResult({
-    this.appSettingNames,
-    this.azureApiVersion,
-    this.azureStorageConfigNames,
-    this.connectionStringNames,
-    this.id,
-    this.kind,
-    this.name,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appSettingNames': ?appSettingNames,
@@ -59,17 +47,32 @@ class GetWebAppSlotConfigurationNamesResult {
     };
   }
 
-  factory GetWebAppSlotConfigurationNamesResult.fromMap(Map<String, dynamic> map) {
-    return GetWebAppSlotConfigurationNamesResult(
-      appSettingNames: (() { final guardedValue = map['appSettingNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureStorageConfigNames: (() { final guardedValue = map['azureStorageConfigNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      connectionStringNames: (() { final guardedValue = map['connectionStringNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSettingNames: pulumi.decodeOptional(
+        map['appSettingNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      azureStorageConfigNames: pulumi.decodeOptional(
+        map['azureStorageConfigNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionStringNames: pulumi.decodeOptional(
+        map['connectionStringNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

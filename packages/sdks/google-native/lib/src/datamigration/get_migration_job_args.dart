@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMigrationJob.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_v1_get_migration_job_args_doc}
-class GetMigrationJobArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> migrationJobId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMigrationJobArgs].
-  /// [location] Required.
-  /// [migrationJobId] Required.
-  /// [project] Optional.
-  const GetMigrationJobArgs({
-    required this.location,
-    required this.migrationJobId,
-    this.project,
-  });
-
+class const GetMigrationJobArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> migrationJobId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetMigrationJobArgs {
     };
   }
 
-  factory GetMigrationJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetMigrationJobArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      migrationJobId: pulumi.Input.fromValue(map['migrationJobId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      migrationJobId: pulumi.decodeInput(
+        map['migrationJobId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

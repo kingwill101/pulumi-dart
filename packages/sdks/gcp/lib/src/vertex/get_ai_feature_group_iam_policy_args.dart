@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAiFeatureGroupIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_vertex_get_ai_feature_group_iam_policy_get_ai_feature_group_iam_policy_args_doc}
-class GetAiFeatureGroupIamPolicyArgs {
+class const GetAiFeatureGroupIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> featureGroup;
+  required final pulumi.Input<String> featureGroup,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region of feature group. eg us-central1 Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no region is provided in the parent identifier and no
   /// region is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetAiFeatureGroupIamPolicyArgs].
-  /// [featureGroup] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] The region of feature group. eg us-central1 Used to find the parent resource to bind the IAM policy to. If not specified,
-  const GetAiFeatureGroupIamPolicyArgs({
-    required this.featureGroup,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureGroup': featureGroup,
@@ -35,11 +27,14 @@ class GetAiFeatureGroupIamPolicyArgs {
     };
   }
 
-  factory GetAiFeatureGroupIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAiFeatureGroupIamPolicyArgs(
-      featureGroup: pulumi.Input.fromValue(map['featureGroup'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureGroup: pulumi.decodeInput(
+        map['featureGroup'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The source system of the Taxonomy.
-class GoogleCloudDatacatalogV1TaxonomyServiceResponse {
+class const GoogleCloudDatacatalogV1TaxonomyServiceResponse({
   /// The service agent for the service.
-  final pulumi.Input<String> identity;
+  required final pulumi.Input<String> identity,
+
   /// The Google Cloud service name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GoogleCloudDatacatalogV1TaxonomyServiceResponse].
-  /// [identity] The service agent for the service.
-  /// [name] The Google Cloud service name.
-  const GoogleCloudDatacatalogV1TaxonomyServiceResponse({
-    required this.identity,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identity': identity,
-      'name': name,
-    };
+    return <String, dynamic>{'identity': identity, 'name': name};
   }
 
-  factory GoogleCloudDatacatalogV1TaxonomyServiceResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1TaxonomyServiceResponse(
-      identity: pulumi.Input.fromValue(map['identity'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeInput(map['identity'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of awsLogsLogStream
-class AwsLogsLogStreamProperties {
+class const AwsLogsLogStreamProperties({
   /// The name of the log group where the log stream is created.
-  final pulumi.Input<String?>? logGroupName;
+  final pulumi.Input<String?>? logGroupName,
+
   /// The name of the log stream. The name must be unique wihtin the log group.
-  final pulumi.Input<String?>? logStreamName;
-
-  /// Creates a new [AwsLogsLogStreamProperties].
-  /// [logGroupName] The name of the log group where the log stream is created.
-  /// [logStreamName] The name of the log stream. The name must be unique wihtin the log group.
-  const AwsLogsLogStreamProperties({
-    this.logGroupName,
-    this.logStreamName,
-  });
-
+  final pulumi.Input<String?>? logStreamName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logGroupName': ?logGroupName,
@@ -24,10 +17,16 @@ class AwsLogsLogStreamProperties {
     };
   }
 
-  factory AwsLogsLogStreamProperties.fromMap(Map<String, dynamic> map) {
-    return AwsLogsLogStreamProperties(
-      logGroupName: (() { final guardedValue = map['logGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logStreamName: (() { final guardedValue = map['logStreamName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupName: pulumi.decodeOptionalInput(
+        map['logGroupName'],
+        pulumi.decodeString,
+      ),
+      logStreamName: pulumi.decodeOptionalInput(
+        map['logStreamName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

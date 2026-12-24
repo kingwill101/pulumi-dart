@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The request paging configuration.
-class RestApiPollerRequestPagingConfigResponse {
+class const RestApiPollerRequestPagingConfigResponse({
   /// Page size
-  final pulumi.Input<int?>? pageSize;
+  final pulumi.Input<int?>? pageSize,
+
   /// Page size parameter name
-  final pulumi.Input<String?>? pageSizeParameterName;
+  final pulumi.Input<String?>? pageSizeParameterName,
+
   /// Type of paging
-  final pulumi.Input<String> pagingType;
-
-  /// Creates a new [RestApiPollerRequestPagingConfigResponse].
-  /// [pageSize] Page size
-  /// [pageSizeParameterName] Page size parameter name
-  /// [pagingType] Type of paging
-  const RestApiPollerRequestPagingConfigResponse({
-    this.pageSize,
-    this.pageSizeParameterName,
-    required this.pagingType,
-  });
-
+  required final pulumi.Input<String> pagingType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pageSize': ?pageSize,
@@ -29,11 +21,14 @@ class RestApiPollerRequestPagingConfigResponse {
     };
   }
 
-  factory RestApiPollerRequestPagingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return RestApiPollerRequestPagingConfigResponse(
-      pageSize: (() { final guardedValue = map['pageSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      pageSizeParameterName: (() { final guardedValue = map['pageSizeParameterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pagingType: pulumi.Input.fromValue(map['pagingType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pageSize: pulumi.decodeOptionalInput(map['pageSize'], pulumi.decodeInt),
+      pageSizeParameterName: pulumi.decodeOptionalInput(
+        map['pageSizeParameterName'],
+        pulumi.decodeString,
+      ),
+      pagingType: pulumi.decodeInput(map['pagingType'], pulumi.decodeString),
     );
   }
 }

@@ -1,66 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schedule_monthly_occurrence.dart';
 
 /// {@template pulumi_automation_schedule_schedule_args_doc}
 /// The set of arguments for Schedule.
 /// {@endtemplate}
 /// {@macro pulumi_automation_schedule_schedule_args_doc}
-class ScheduleArgs {
+class const ScheduleArgs({
   /// The name of the automation account in which the Schedule is created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// A description for this Schedule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The end time of the schedule.
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
-  final pulumi.Input<String> frequency;
+  required final pulumi.Input<String> frequency,
+
   /// The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
-  final pulumi.Input<int?>? interval;
+  final pulumi.Input<int?>? interval,
+
   /// List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
-  final pulumi.Input<List<int>?>? monthDays;
+  final pulumi.Input<List<int>?>? monthDays,
+
   /// One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
-  final pulumi.Input<ScheduleMonthlyOccurrence?>? monthlyOccurrence;
+  final pulumi.Input<ScheduleMonthlyOccurrence?>? monthlyOccurrence,
+
   /// Specifies the name of the Schedule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group in which the Schedule is created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: &lt;https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows&gt;
-  final pulumi.Input<String?>? timezone;
+  final pulumi.Input<String?>? timezone,
+
   /// List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
-  final pulumi.Input<List<String>?>? weekDays;
-
-  /// Creates a new [ScheduleArgs].
-  /// [automationAccountName] The name of the automation account in which the Schedule is created. Changing this forces a new resource to be created.
-  /// [description] A description for this Schedule.
-  /// [expiryTime] The end time of the schedule.
-  /// [frequency] The frequency of the schedule. - can be either `OneTime`, `Day`, `Hour`, `Week`, or `Month`.
-  /// [interval] The number of `frequency`s between runs. Only valid when frequency is `Day`, `Hour`, `Week`, or `Month` and defaults to `1`.
-  /// [monthDays] List of days of the month that the job should execute on. Must be between `1` and `31`. `-1` for last day of the month. Only valid when frequency is `Month`.
-  /// [monthlyOccurrence] One `monthlyOccurrence` blocks as defined below to specifies occurrences of days within a month. Only valid when frequency is `Month`. The `monthlyOccurrence` block supports fields documented below.
-  /// [name] Specifies the name of the Schedule. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which the Schedule is created. Changing this forces a new resource to be created.
-  /// [startTime] Start time of the schedule. Must be at least five minutes in the future. Defaults to seven minutes in the future from the time the resource is created.
-  /// [timezone] The timezone of the start time. Defaults to `Etc/UTC`. For possible values see: &lt;https://docs.microsoft.com/en-us/rest/api/maps/timezone/gettimezoneenumwindows&gt;
-  /// [weekDays] List of days of the week that the job should execute on. Only valid when frequency is `Week`. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
-  const ScheduleArgs({
-    required this.automationAccountName,
-    this.description,
-    this.expiryTime,
-    required this.frequency,
-    this.interval,
-    this.monthDays,
-    this.monthlyOccurrence,
-    this.name,
-    required this.resourceGroupName,
-    this.startTime,
-    this.timezone,
-    this.weekDays,
-  });
-
+  final pulumi.Input<List<String>?>? weekDays,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -69,7 +53,11 @@ class ScheduleArgs {
       'frequency': frequency,
       'interval': ?interval,
       'monthDays': ?monthDays,
-      'monthlyOccurrence': ?pulumi.Input.mapOptionalInputValue<ScheduleMonthlyOccurrence, Map<String, dynamic>>(monthlyOccurrence, (value) => value.toMap()),
+      'monthlyOccurrence':
+          ?pulumi.Input.mapOptionalInputValue<
+            ScheduleMonthlyOccurrence,
+            Map<String, dynamic>
+          >(monthlyOccurrence, (value) => value.toMap()),
       'name': ?name,
       'resourceGroupName': resourceGroupName,
       'startTime': ?startTime,
@@ -78,20 +66,47 @@ class ScheduleArgs {
     };
   }
 
-  factory ScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return ScheduleArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      frequency: pulumi.Input.fromValue(map['frequency'] as String),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      monthDays: (() { final guardedValue = map['monthDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      monthlyOccurrence: (() { final guardedValue = map['monthlyOccurrence']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ScheduleMonthlyOccurrence.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timezone: (() { final guardedValue = map['timezone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      weekDays: (() { final guardedValue = map['weekDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      frequency: pulumi.decodeInput(map['frequency'], pulumi.decodeString),
+      interval: pulumi.decodeOptionalInput(map['interval'], pulumi.decodeInt),
+      monthDays: pulumi.decodeOptionalInput(
+        map['monthDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      monthlyOccurrence: pulumi.decodeOptionalObjectInput(
+        map['monthlyOccurrence'],
+        ScheduleMonthlyOccurrence.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      timezone: pulumi.decodeOptionalInput(
+        map['timezone'],
+        pulumi.decodeString,
+      ),
+      weekDays: pulumi.decodeOptionalInput(
+        map['weekDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

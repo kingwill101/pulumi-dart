@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connection_monitor_test_args.dart';
 import 'get_connection_monitor_test_result.dart';
 import 'get_peer_asn_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetConnectionMonitorTestResult> getConnectionMonitorTestOutput(
   GetConnectionMonitorTestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getConnectionMonitorTest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionMonitorTestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getConnectionMonitorTest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionMonitorTestResult.fromMap);
 }
 
 /// Gets the peer ASN with the specified name under the given subscription.
@@ -69,11 +72,13 @@ pulumi.Output<GetPeerAsnResult> getPeerAsnOutput(
   GetPeerAsnArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getPeerAsn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPeerAsnResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getPeerAsn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPeerAsnResult.fromMap);
 }
 
 /// Gets an existing peering with the specified name under the given subscription and resource group.
@@ -100,11 +105,13 @@ pulumi.Output<GetPeeringResult> getPeeringOutput(
   GetPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPeeringResult.fromMap);
 }
 
 /// Gets an existing peering service with the specified name under the given subscription and resource group.
@@ -131,11 +138,13 @@ pulumi.Output<GetPeeringServiceResult> getPeeringServiceOutput(
   GetPeeringServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getPeeringService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPeeringServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getPeeringService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPeeringServiceResult.fromMap);
 }
 
 /// Gets an existing prefix with the specified name under the given subscription, resource group and peering service.
@@ -162,11 +171,13 @@ pulumi.Output<GetPrefixResult> getPrefixOutput(
   GetPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrefixResult.fromMap);
 }
 
 /// Gets an existing registered ASN with the specified name under the given subscription, resource group and peering.
@@ -193,11 +204,13 @@ pulumi.Output<GetRegisteredAsnResult> getRegisteredAsnOutput(
   GetRegisteredAsnArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getRegisteredAsn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegisteredAsnResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getRegisteredAsn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegisteredAsnResult.fromMap);
 }
 
 /// Gets an existing registered prefix with the specified name under the given subscription, resource group and peering.
@@ -224,9 +237,11 @@ pulumi.Output<GetRegisteredPrefixResult> getRegisteredPrefixOutput(
   GetRegisteredPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:peering:getRegisteredPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegisteredPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:peering:getRegisteredPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegisteredPrefixResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_identity_pool_args.dart';
 import 'get_identity_pool_result.dart';
 import 'get_user_group_args.dart';
@@ -140,11 +141,13 @@ pulumi.Output<GetIdentityPoolResult> getIdentityPoolOutput(
   GetIdentityPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getIdentityPool:getIdentityPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIdentityPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getIdentityPool:getIdentityPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIdentityPoolResult.fromMap);
 }
 
 /// Data source for managing an AWS Cognito IDP (Identity Provider) User Group.
@@ -278,11 +281,13 @@ pulumi.Output<GetUserGroupResult> getUserGroupOutput(
   GetUserGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserGroup:getUserGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserGroup:getUserGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserGroupResult.fromMap);
 }
 
 /// Data source for managing AWS Cognito IDP (Identity Provider) User Groups.
@@ -409,11 +414,13 @@ pulumi.Output<GetUserGroupsResult> getUserGroupsOutput(
   GetUserGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserGroups:getUserGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserGroups:getUserGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserGroupsResult.fromMap);
 }
 
 /// Data source for managing an AWS Cognito User Pool.
@@ -540,11 +547,13 @@ pulumi.Output<GetUserPoolResult> getUserPoolOutput(
   GetUserPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserPool:getUserPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserPool:getUserPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserPoolResult.fromMap);
 }
 
 /// Provides a Cognito User Pool Client resource.
@@ -676,11 +685,13 @@ pulumi.Output<GetUserPoolClientResult> getUserPoolClientOutput(
   GetUserPoolClientArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserPoolClient:getUserPoolClient',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserPoolClientResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserPoolClient:getUserPoolClient',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserPoolClientResult.fromMap);
 }
 
 /// Use this data source to get a list of Cognito user pools clients for a Cognito IdP user pool.
@@ -805,11 +816,13 @@ pulumi.Output<GetUserPoolClientsResult> getUserPoolClientsOutput(
   GetUserPoolClientsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserPoolClients:getUserPoolClients',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserPoolClientsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserPoolClients:getUserPoolClients',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserPoolClientsResult.fromMap);
 }
 
 /// Use this data source to get the signing certificate for a Cognito IdP user pool.
@@ -930,15 +943,18 @@ Future<GetUserPoolSigningCertificateResult> getUserPoolSigningCertificate(
   return GetUserPoolSigningCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetUserPoolSigningCertificateResult> getUserPoolSigningCertificateOutput(
+pulumi.Output<GetUserPoolSigningCertificateResult>
+getUserPoolSigningCertificateOutput(
   GetUserPoolSigningCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserPoolSigningCertificate:getUserPoolSigningCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserPoolSigningCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserPoolSigningCertificate:getUserPoolSigningCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserPoolSigningCertificateResult.fromMap);
 }
 
 /// Use this data source to get a list of cognito user pools.
@@ -1155,9 +1171,11 @@ pulumi.Output<GetUserPoolsResult> getUserPoolsOutput(
   GetUserPoolsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cognito/getUserPools:getUserPools',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserPoolsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cognito/getUserPools:getUserPools',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserPoolsResult.fromMap);
 }

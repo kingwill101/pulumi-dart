@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayWafConfigurationExclusion {
+class const GetApplicationGatewayWafConfigurationExclusion({
   /// Match variable of the exclusion rule.
-  final pulumi.Input<String> matchVariable;
+  required final pulumi.Input<String> matchVariable,
+
   /// String value which will be used for the filter operation.
-  final pulumi.Input<String> selector;
+  required final pulumi.Input<String> selector,
+
   /// Operator which will be used to search in the variable content.
-  final pulumi.Input<String> selectorMatchOperator;
-
-  /// Creates a new [GetApplicationGatewayWafConfigurationExclusion].
-  /// [matchVariable] Match variable of the exclusion rule.
-  /// [selector] String value which will be used for the filter operation.
-  /// [selectorMatchOperator] Operator which will be used to search in the variable content.
-  const GetApplicationGatewayWafConfigurationExclusion({
-    required this.matchVariable,
-    required this.selector,
-    required this.selectorMatchOperator,
-  });
-
+  required final pulumi.Input<String> selectorMatchOperator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchVariable': matchVariable,
@@ -28,11 +20,17 @@ class GetApplicationGatewayWafConfigurationExclusion {
     };
   }
 
-  factory GetApplicationGatewayWafConfigurationExclusion.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayWafConfigurationExclusion(
-      matchVariable: pulumi.Input.fromValue(map['matchVariable'] as String),
-      selector: pulumi.Input.fromValue(map['selector'] as String),
-      selectorMatchOperator: pulumi.Input.fromValue(map['selectorMatchOperator'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchVariable: pulumi.decodeInput(
+        map['matchVariable'],
+        pulumi.decodeString,
+      ),
+      selector: pulumi.decodeInput(map['selector'], pulumi.decodeString),
+      selectorMatchOperator: pulumi.decodeInput(
+        map['selectorMatchOperator'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

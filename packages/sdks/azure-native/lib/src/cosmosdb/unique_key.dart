@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The unique key on that enforces uniqueness constraint on documents in the collection in the Azure Cosmos DB service.
-class UniqueKey {
+class const UniqueKey({
   /// List of paths must be unique for each document in the Azure Cosmos DB service
-  final pulumi.Input<List<String>?>? paths;
-
-  /// Creates a new [UniqueKey].
-  /// [paths] List of paths must be unique for each document in the Azure Cosmos DB service
-  const UniqueKey({
-    this.paths,
-  });
-
+  final pulumi.Input<List<String>?>? paths,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'paths': ?paths,
-    };
+    return <String, dynamic>{'paths': ?paths};
   }
 
-  factory UniqueKey.fromMap(Map<String, dynamic> map) {
-    return UniqueKey(
-      paths: (() { final guardedValue = map['paths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      paths: pulumi.decodeOptionalInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

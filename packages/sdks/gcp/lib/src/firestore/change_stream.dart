@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'change_stream_args.dart';
 import 'change_stream_collection_group_scope.dart';
 import 'change_stream_state.dart';
@@ -606,13 +607,18 @@ import 'change_stream_state.dart';
 class ChangeStream extends pulumi.CustomResource {
   /// Tracks changes for a specific collection group.
   /// Structure is documented below.
-  late final pulumi.Output<ChangeStreamCollectionGroupScope?> collectionGroupScope;
+  late final pulumi.Output<ChangeStreamCollectionGroupScope?>
+  collectionGroupScope;
+
   /// The creation timestamp of the change stream.
   late final pulumi.Output<String> createTime;
+
   /// The Firestore database ID. Defaults to `"(default)"`.
   late final pulumi.Output<String?> database;
+
   /// Tracks changes across all collections in the database.
   late final pulumi.Output<Map<String, dynamic>?> databaseScope;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -620,21 +626,27 @@ class ChangeStream extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Output only. This checksum is computed by the server based on the value of other fields,
   /// and may be sent on delete request to ensure the client has an
   /// up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The ID to use for the change stream, which will become the final component
   /// of the change stream's resource name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The duration for which change stream data is retained.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "86400s".
   late final pulumi.Output<String> retentionPeriod;
+
   /// The time the Change Stream started recording events.
   late final pulumi.Output<String> startTime;
+
   /// The last update timestamp of the change stream.
   late final pulumi.Output<String> updateTime;
 
@@ -647,12 +659,18 @@ class ChangeStream extends pulumi.CustomResource {
     ChangeStreamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/changeStream:ChangeStream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    collectionGroupScope = registerOutput<ChangeStreamCollectionGroupScope?>('collectionGroupScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChangeStreamCollectionGroupScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:firestore/changeStream:ChangeStream',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    collectionGroupScope = registerOutput<ChangeStreamCollectionGroupScope?>(
+      'collectionGroupScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChangeStreamCollectionGroupScope.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
     databaseScope = registerOutput<Map<String, dynamic>?>('databaseScope');
@@ -684,12 +702,18 @@ class ChangeStream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/changeStream:ChangeStream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    collectionGroupScope = registerOutput<ChangeStreamCollectionGroupScope?>('collectionGroupScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChangeStreamCollectionGroupScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:firestore/changeStream:ChangeStream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    collectionGroupScope = registerOutput<ChangeStreamCollectionGroupScope?>(
+      'collectionGroupScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChangeStreamCollectionGroupScope.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
     databaseScope = registerOutput<Map<String, dynamic>?>('databaseScope');
@@ -711,13 +735,19 @@ class ChangeStream extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    collectionGroupScope = registerOutput<ChangeStreamCollectionGroupScope?>('collectionGroupScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChangeStreamCollectionGroupScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    collectionGroupScope = registerOutput<ChangeStreamCollectionGroupScope?>(
+      'collectionGroupScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChangeStreamCollectionGroupScope.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String?>('database');
     databaseScope = registerOutput<Map<String, dynamic>?>('databaseScope');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     retentionPeriod = registerOutput<String>('retentionPeriod');
     startTime = registerOutput<String>('startTime');

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Transforms applied before matching.
-enum WebApplicationFirewallTransform implements pulumi.PulumiEnum<String> {
+enum WebApplicationFirewallTransform(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUppercase("Uppercase"),
   valueLowercase("Lowercase"),
   valueTrim("Trim"),
@@ -10,16 +11,17 @@ enum WebApplicationFirewallTransform implements pulumi.PulumiEnum<String> {
   valueRemoveNulls("RemoveNulls"),
   valueHtmlEntityDecode("HtmlEntityDecode");
 
-  const WebApplicationFirewallTransform(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebApplicationFirewallTransform fromValue(String value) {
-    for (final item in WebApplicationFirewallTransform.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebApplicationFirewallTransform value: $value');
-  }
+  static WebApplicationFirewallTransform fromValue(String value) =>
+      switch (value) {
+        "Uppercase" => .valueUppercase,
+        "Lowercase" => .valueLowercase,
+        "Trim" => .valueTrim,
+        "UrlDecode" => .valueUrlDecode,
+        "UrlEncode" => .valueUrlEncode,
+        "RemoveNulls" => .valueRemoveNulls,
+        "HtmlEntityDecode" => .valueHtmlEntityDecode,
+        _ => throw ArgumentError(
+          'Unknown WebApplicationFirewallTransform value: $value',
+        ),
+      };
 }

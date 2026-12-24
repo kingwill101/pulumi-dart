@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementRateBasedStatementScopeDownStatementSqliMatchStatementFieldToMatchUriFragment {
+class const WebAclRuleStatementRateBasedStatementScopeDownStatementSqliMatchStatementFieldToMatchUriFragment({
   /// How to handle requests with a URI fragment that is too large to inspect. Valid values: `MATCH`, `NO_MATCH`.
-  final pulumi.Input<String?>? fallbackBehavior;
-
-  /// Creates a new [WebAclRuleStatementRateBasedStatementScopeDownStatementSqliMatchStatementFieldToMatchUriFragment].
-  /// [fallbackBehavior] How to handle requests with a URI fragment that is too large to inspect. Valid values: `MATCH`, `NO_MATCH`.
-  const WebAclRuleStatementRateBasedStatementScopeDownStatementSqliMatchStatementFieldToMatchUriFragment({
-    this.fallbackBehavior,
-  });
-
+  final pulumi.Input<String?>? fallbackBehavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fallbackBehavior': ?fallbackBehavior,
-    };
+    return <String, dynamic>{'fallbackBehavior': ?fallbackBehavior};
   }
 
-  factory WebAclRuleStatementRateBasedStatementScopeDownStatementSqliMatchStatementFieldToMatchUriFragment.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementRateBasedStatementScopeDownStatementSqliMatchStatementFieldToMatchUriFragment(
-      fallbackBehavior: (() { final guardedValue = map['fallbackBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fallbackBehavior: pulumi.decodeOptionalInput(
+        map['fallbackBehavior'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

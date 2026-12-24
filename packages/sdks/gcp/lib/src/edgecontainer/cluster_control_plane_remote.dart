@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterControlPlaneRemote {
+class const ClusterControlPlaneRemote({
   /// Name of the Google Distributed Cloud Edge zones where this node pool
   /// will be created. For example: `us-central1-edge-customer-a`.
-  final pulumi.Input<String?>? nodeLocation;
-
-  /// Creates a new [ClusterControlPlaneRemote].
-  /// [nodeLocation] Name of the Google Distributed Cloud Edge zones where this node pool
-  const ClusterControlPlaneRemote({
-    this.nodeLocation,
-  });
-
+  final pulumi.Input<String?>? nodeLocation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nodeLocation': ?nodeLocation,
-    };
+    return <String, dynamic>{'nodeLocation': ?nodeLocation};
   }
 
-  factory ClusterControlPlaneRemote.fromMap(Map<String, dynamic> map) {
-    return ClusterControlPlaneRemote(
-      nodeLocation: (() { final guardedValue = map['nodeLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeLocation: pulumi.decodeOptionalInput(
+        map['nodeLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

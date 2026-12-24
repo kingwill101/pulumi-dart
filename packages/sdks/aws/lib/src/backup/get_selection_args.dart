@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSelection.
 /// {@endtemplate}
 /// {@macro pulumi_backup_get_selection_get_selection_args_doc}
-class GetSelectionArgs {
+class const GetSelectionArgs({
   /// Backup plan ID associated with the selection of resources.
-  final pulumi.Input<String> planId;
+  required final pulumi.Input<String> planId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Backup selection ID.
-  final pulumi.Input<String> selectionId;
-
-  /// Creates a new [GetSelectionArgs].
-  /// [planId] Backup plan ID associated with the selection of resources.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [selectionId] Backup selection ID.
-  const GetSelectionArgs({
-    required this.planId,
-    this.region,
-    required this.selectionId,
-  });
-
+  required final pulumi.Input<String> selectionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'planId': planId,
@@ -32,11 +24,11 @@ class GetSelectionArgs {
     };
   }
 
-  factory GetSelectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSelectionArgs(
-      planId: pulumi.Input.fromValue(map['planId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      selectionId: pulumi.Input.fromValue(map['selectionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      planId: pulumi.decodeInput(map['planId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      selectionId: pulumi.decodeInput(map['selectionId'], pulumi.decodeString),
     );
   }
 }

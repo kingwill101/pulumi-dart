@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RegistryCacheRule.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_registry_cache_rule_registry_cache_rule_args_doc}
-class RegistryCacheRuleArgs {
+class const RegistryCacheRuleArgs({
   /// The ID of the Container Registry where the Cache Rule should apply. Changing this forces a new resource to be created.
-  final pulumi.Input<String> containerRegistryId;
+  required final pulumi.Input<String> containerRegistryId,
+
   /// The ARM resource ID of the Credential Store which is associated with the Cache Rule.
-  final pulumi.Input<String?>? credentialSetId;
+  final pulumi.Input<String?>? credentialSetId,
+
   /// Specifies the name of the Container Registry Cache Rule. Only Alphanumeric characters allowed. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the source repository path. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sourceRepo;
+  required final pulumi.Input<String> sourceRepo,
+
   /// The name of the new repository path to store artifacts. Changing this forces a new resource to be created.
-  final pulumi.Input<String> targetRepo;
-
-  /// Creates a new [RegistryCacheRuleArgs].
-  /// [containerRegistryId] The ID of the Container Registry where the Cache Rule should apply. Changing this forces a new resource to be created.
-  /// [credentialSetId] The ARM resource ID of the Credential Store which is associated with the Cache Rule.
-  /// [name] Specifies the name of the Container Registry Cache Rule. Only Alphanumeric characters allowed. Changing this forces a new resource to be created.
-  /// [sourceRepo] The name of the source repository path. Changing this forces a new resource to be created.
-  /// [targetRepo] The name of the new repository path to store artifacts. Changing this forces a new resource to be created.
-  const RegistryCacheRuleArgs({
-    required this.containerRegistryId,
-    this.credentialSetId,
-    this.name,
-    required this.sourceRepo,
-    required this.targetRepo,
-  });
-
+  required final pulumi.Input<String> targetRepo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerRegistryId': containerRegistryId,
@@ -42,13 +32,19 @@ class RegistryCacheRuleArgs {
     };
   }
 
-  factory RegistryCacheRuleArgs.fromMap(Map<String, dynamic> map) {
-    return RegistryCacheRuleArgs(
-      containerRegistryId: pulumi.Input.fromValue(map['containerRegistryId'] as String),
-      credentialSetId: (() { final guardedValue = map['credentialSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceRepo: pulumi.Input.fromValue(map['sourceRepo'] as String),
-      targetRepo: pulumi.Input.fromValue(map['targetRepo'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerRegistryId: pulumi.decodeInput(
+        map['containerRegistryId'],
+        pulumi.decodeString,
+      ),
+      credentialSetId: pulumi.decodeOptionalInput(
+        map['credentialSetId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      sourceRepo: pulumi.decodeInput(map['sourceRepo'], pulumi.decodeString),
+      targetRepo: pulumi.decodeInput(map['targetRepo'], pulumi.decodeString),
     );
   }
 }

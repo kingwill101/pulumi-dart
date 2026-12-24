@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Effect for taint.
-enum NodeTaintEffect implements pulumi.PulumiEnum<String> {
+enum NodeTaintEffect(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   effectUnspecified("EFFECT_UNSPECIFIED"),
   noSchedule("NO_SCHEDULE"),
   preferNoSchedule("PREFER_NO_SCHEDULE"),
   noExecute("NO_EXECUTE");
 
-  const NodeTaintEffect(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeTaintEffect fromValue(String value) {
-    for (final item in NodeTaintEffect.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeTaintEffect value: $value');
-  }
+  static NodeTaintEffect fromValue(String value) => switch (value) {
+    "EFFECT_UNSPECIFIED" => .effectUnspecified,
+    "NO_SCHEDULE" => .noSchedule,
+    "PREFER_NO_SCHEDULE" => .preferNoSchedule,
+    "NO_EXECUTE" => .noExecute,
+    _ => throw ArgumentError('Unknown NodeTaintEffect value: $value'),
+  };
 }

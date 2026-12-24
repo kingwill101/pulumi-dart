@@ -3,57 +3,41 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rule of type nat.
-class NatRule {
+class const NatRule({
   /// Description of the rule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// List of destination IP addresses or Service Tags.
-  final pulumi.Input<List<String>?>? destinationAddresses;
+  final pulumi.Input<List<String>?>? destinationAddresses,
+
   /// List of destination ports.
-  final pulumi.Input<List<String>?>? destinationPorts;
+  final pulumi.Input<List<String>?>? destinationPorts,
+
   /// Array of FirewallPolicyRuleNetworkProtocols.
-  final pulumi.Input<List<dynamic>?>? ipProtocols;
+  final pulumi.Input<List<dynamic>?>? ipProtocols,
+
   /// Name of the rule.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Rule Type.
   /// Expected value is 'NatRule'.
-  final pulumi.Input<String> ruleType;
+  required final pulumi.Input<String> ruleType,
+
   /// List of source IP addresses for this rule.
-  final pulumi.Input<List<String>?>? sourceAddresses;
+  final pulumi.Input<List<String>?>? sourceAddresses,
+
   /// List of source IpGroups for this rule.
-  final pulumi.Input<List<String>?>? sourceIpGroups;
+  final pulumi.Input<List<String>?>? sourceIpGroups,
+
   /// The translated address for this NAT rule.
-  final pulumi.Input<String?>? translatedAddress;
+  final pulumi.Input<String?>? translatedAddress,
+
   /// The translated FQDN for this NAT rule.
-  final pulumi.Input<String?>? translatedFqdn;
+  final pulumi.Input<String?>? translatedFqdn,
+
   /// The translated port for this NAT rule.
-  final pulumi.Input<String?>? translatedPort;
-
-  /// Creates a new [NatRule].
-  /// [description] Description of the rule.
-  /// [destinationAddresses] List of destination IP addresses or Service Tags.
-  /// [destinationPorts] List of destination ports.
-  /// [ipProtocols] Array of FirewallPolicyRuleNetworkProtocols.
-  /// [name] Name of the rule.
-  /// [ruleType] Rule Type.
-  /// [sourceAddresses] List of source IP addresses for this rule.
-  /// [sourceIpGroups] List of source IpGroups for this rule.
-  /// [translatedAddress] The translated address for this NAT rule.
-  /// [translatedFqdn] The translated FQDN for this NAT rule.
-  /// [translatedPort] The translated port for this NAT rule.
-  const NatRule({
-    this.description,
-    this.destinationAddresses,
-    this.destinationPorts,
-    this.ipProtocols,
-    this.name,
-    required this.ruleType,
-    this.sourceAddresses,
-    this.sourceIpGroups,
-    this.translatedAddress,
-    this.translatedFqdn,
-    this.translatedPort,
-  });
-
+  final pulumi.Input<String?>? translatedPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -70,19 +54,46 @@ class NatRule {
     };
   }
 
-  factory NatRule.fromMap(Map<String, dynamic> map) {
-    return NatRule(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationAddresses: (() { final guardedValue = map['destinationAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinationPorts: (() { final guardedValue = map['destinationPorts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipProtocols: (() { final guardedValue = map['ipProtocols']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleType: pulumi.Input.fromValue(map['ruleType'] as String),
-      sourceAddresses: (() { final guardedValue = map['sourceAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceIpGroups: (() { final guardedValue = map['sourceIpGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      translatedAddress: (() { final guardedValue = map['translatedAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      translatedFqdn: (() { final guardedValue = map['translatedFqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      translatedPort: (() { final guardedValue = map['translatedPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destinationAddresses: pulumi.decodeOptionalInput(
+        map['destinationAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationPorts: pulumi.decodeOptionalInput(
+        map['destinationPorts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipProtocols: pulumi.decodeOptionalInput(
+        map['ipProtocols'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ruleType: pulumi.decodeInput(map['ruleType'], pulumi.decodeString),
+      sourceAddresses: pulumi.decodeOptionalInput(
+        map['sourceAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceIpGroups: pulumi.decodeOptionalInput(
+        map['sourceIpGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      translatedAddress: pulumi.decodeOptionalInput(
+        map['translatedAddress'],
+        pulumi.decodeString,
+      ),
+      translatedFqdn: pulumi.decodeOptionalInput(
+        map['translatedFqdn'],
+        pulumi.decodeString,
+      ),
+      translatedPort: pulumi.decodeOptionalInput(
+        map['translatedPort'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

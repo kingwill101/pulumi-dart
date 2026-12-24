@@ -1,46 +1,65 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'source_control_slot_github_action_configuration_code_configuration.dart';
 import 'source_control_slot_github_action_configuration_container_configuration.dart';
 
-class SourceControlSlotGithubActionConfiguration {
+class const SourceControlSlotGithubActionConfiguration({
   /// A `codeConfiguration` block as detailed below. Changing this forces a new resource to be created.
-  final pulumi.Input<SourceControlSlotGithubActionConfigurationCodeConfiguration?>? codeConfiguration;
+  final pulumi.Input<
+    SourceControlSlotGithubActionConfigurationCodeConfiguration?
+  >?
+  codeConfiguration,
+
   /// A `containerConfiguration` block as detailed below.
-  final pulumi.Input<SourceControlSlotGithubActionConfigurationContainerConfiguration?>? containerConfiguration;
+  final pulumi.Input<
+    SourceControlSlotGithubActionConfigurationContainerConfiguration?
+  >?
+  containerConfiguration,
+
   /// Should the service generate the GitHub Action Workflow file. Defaults to `true` Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? generateWorkflowFile;
+  final pulumi.Input<bool?>? generateWorkflowFile,
+
   /// Denotes this action uses a Linux base image.
-  final pulumi.Input<bool?>? linuxAction;
-
-  /// Creates a new [SourceControlSlotGithubActionConfiguration].
-  /// [codeConfiguration] A `codeConfiguration` block as detailed below. Changing this forces a new resource to be created.
-  /// [containerConfiguration] A `containerConfiguration` block as detailed below.
-  /// [generateWorkflowFile] Should the service generate the GitHub Action Workflow file. Defaults to `true` Changing this forces a new resource to be created.
-  /// [linuxAction] Denotes this action uses a Linux base image.
-  const SourceControlSlotGithubActionConfiguration({
-    this.codeConfiguration,
-    this.containerConfiguration,
-    this.generateWorkflowFile,
-    this.linuxAction,
-  });
-
+  final pulumi.Input<bool?>? linuxAction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'codeConfiguration': ?pulumi.Input.mapOptionalInputValue<SourceControlSlotGithubActionConfigurationCodeConfiguration, Map<String, dynamic>>(codeConfiguration, (value) => value.toMap()),
-      'containerConfiguration': ?pulumi.Input.mapOptionalInputValue<SourceControlSlotGithubActionConfigurationContainerConfiguration, Map<String, dynamic>>(containerConfiguration, (value) => value.toMap()),
+      'codeConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            SourceControlSlotGithubActionConfigurationCodeConfiguration,
+            Map<String, dynamic>
+          >(codeConfiguration, (value) => value.toMap()),
+      'containerConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            SourceControlSlotGithubActionConfigurationContainerConfiguration,
+            Map<String, dynamic>
+          >(containerConfiguration, (value) => value.toMap()),
       'generateWorkflowFile': ?generateWorkflowFile,
       'linuxAction': ?linuxAction,
     };
   }
 
-  factory SourceControlSlotGithubActionConfiguration.fromMap(Map<String, dynamic> map) {
-    return SourceControlSlotGithubActionConfiguration(
-      codeConfiguration: (() { final guardedValue = map['codeConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SourceControlSlotGithubActionConfigurationCodeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      containerConfiguration: (() { final guardedValue = map['containerConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SourceControlSlotGithubActionConfigurationContainerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      generateWorkflowFile: (() { final guardedValue = map['generateWorkflowFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      linuxAction: (() { final guardedValue = map['linuxAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codeConfiguration: pulumi.decodeOptionalObjectInput(
+        map['codeConfiguration'],
+        SourceControlSlotGithubActionConfigurationCodeConfiguration.fromMap,
+      ),
+      containerConfiguration: pulumi.decodeOptionalObjectInput(
+        map['containerConfiguration'],
+        SourceControlSlotGithubActionConfigurationContainerConfiguration
+            .fromMap,
+      ),
+      generateWorkflowFile: pulumi.decodeOptionalInput(
+        map['generateWorkflowFile'],
+        pulumi.decodeBool,
+      ),
+      linuxAction: pulumi.decodeOptionalInput(
+        map['linuxAction'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketLifecycleConfigurationRuleExpirationS3Control {
+class const BucketLifecycleConfigurationRuleExpirationS3Control({
   /// Date the object is to be deleted. Should be in `YYYY-MM-DD` date format, e.g., `2020-09-30`.
-  final pulumi.Input<String?>? date;
+  final pulumi.Input<String?>? date,
+
   /// Number of days before the object is to be deleted.
-  final pulumi.Input<int?>? days;
+  final pulumi.Input<int?>? days,
+
   /// Enable to remove a delete marker with no noncurrent versions. Cannot be specified with `date` or `days`.
-  final pulumi.Input<bool?>? expiredObjectDeleteMarker;
-
-  /// Creates a new [BucketLifecycleConfigurationRuleExpirationS3Control].
-  /// [date] Date the object is to be deleted. Should be in `YYYY-MM-DD` date format, e.g., `2020-09-30`.
-  /// [days] Number of days before the object is to be deleted.
-  /// [expiredObjectDeleteMarker] Enable to remove a delete marker with no noncurrent versions. Cannot be specified with `date` or `days`.
-  const BucketLifecycleConfigurationRuleExpirationS3Control({
-    this.date,
-    this.days,
-    this.expiredObjectDeleteMarker,
-  });
-
+  final pulumi.Input<bool?>? expiredObjectDeleteMarker,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'date': ?date,
@@ -28,11 +20,14 @@ class BucketLifecycleConfigurationRuleExpirationS3Control {
     };
   }
 
-  factory BucketLifecycleConfigurationRuleExpirationS3Control.fromMap(Map<String, dynamic> map) {
-    return BucketLifecycleConfigurationRuleExpirationS3Control(
-      date: (() { final guardedValue = map['date']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      days: (() { final guardedValue = map['days']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      expiredObjectDeleteMarker: (() { final guardedValue = map['expiredObjectDeleteMarker']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      date: pulumi.decodeOptionalInput(map['date'], pulumi.decodeString),
+      days: pulumi.decodeOptionalInput(map['days'], pulumi.decodeInt),
+      expiredObjectDeleteMarker: pulumi.decodeOptionalInput(
+        map['expiredObjectDeleteMarker'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

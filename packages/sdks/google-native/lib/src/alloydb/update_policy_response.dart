@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Policy to be used while updating the instance.
-class UpdatePolicyResponse {
+class const UpdatePolicyResponse({
   /// Mode for updating the instance.
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [UpdatePolicyResponse].
-  /// [mode] Mode for updating the instance.
-  const UpdatePolicyResponse({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory UpdatePolicyResponse.fromMap(Map<String, dynamic> map) {
-    return UpdatePolicyResponse(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

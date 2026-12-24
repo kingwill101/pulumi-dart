@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SqlContainerIndexingPolicySpatialIndex {
+class const SqlContainerIndexingPolicySpatialIndex({
   /// Path for which the indexing behaviour applies to. According to the service design, all spatial types including `LineString`, `MultiPolygon`, `Point`, and `Polygon` will be applied to the path.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// A set of spatial types of the path.
-  final pulumi.Input<List<String>?>? types;
-
-  /// Creates a new [SqlContainerIndexingPolicySpatialIndex].
-  /// [path] Path for which the indexing behaviour applies to. According to the service design, all spatial types including `LineString`, `MultiPolygon`, `Point`, and `Polygon` will be applied to the path.
-  /// [types] A set of spatial types of the path.
-  const SqlContainerIndexingPolicySpatialIndex({
-    required this.path,
-    this.types,
-  });
-
+  final pulumi.Input<List<String>?>? types,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-      'types': ?types,
-    };
+    return <String, dynamic>{'path': path, 'types': ?types};
   }
 
-  factory SqlContainerIndexingPolicySpatialIndex.fromMap(Map<String, dynamic> map) {
-    return SqlContainerIndexingPolicySpatialIndex(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      types: (() { final guardedValue = map['types']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      types: pulumi.decodeOptionalInput(
+        map['types'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

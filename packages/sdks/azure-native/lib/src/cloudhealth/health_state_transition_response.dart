@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A health state transition record
-class HealthStateTransitionResponse {
+class const HealthStateTransitionResponse({
   /// New health state after the transition
-  final pulumi.Input<String> newState;
+  required final pulumi.Input<String> newState,
+
   /// Timestamp when the transition occurred
-  final pulumi.Input<String> occurredAt;
+  required final pulumi.Input<String> occurredAt,
+
   /// Previous health state before the transition
-  final pulumi.Input<String> previousState;
+  required final pulumi.Input<String> previousState,
+
   /// Reason of the transition
-  final pulumi.Input<String?>? reason;
-
-  /// Creates a new [HealthStateTransitionResponse].
-  /// [newState] New health state after the transition
-  /// [occurredAt] Timestamp when the transition occurred
-  /// [previousState] Previous health state before the transition
-  /// [reason] Reason of the transition
-  const HealthStateTransitionResponse({
-    required this.newState,
-    required this.occurredAt,
-    required this.previousState,
-    this.reason,
-  });
-
+  final pulumi.Input<String?>? reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'newState': newState,
@@ -34,12 +25,15 @@ class HealthStateTransitionResponse {
     };
   }
 
-  factory HealthStateTransitionResponse.fromMap(Map<String, dynamic> map) {
-    return HealthStateTransitionResponse(
-      newState: pulumi.Input.fromValue(map['newState'] as String),
-      occurredAt: pulumi.Input.fromValue(map['occurredAt'] as String),
-      previousState: pulumi.Input.fromValue(map['previousState'] as String),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      newState: pulumi.decodeInput(map['newState'], pulumi.decodeString),
+      occurredAt: pulumi.decodeInput(map['occurredAt'], pulumi.decodeString),
+      previousState: pulumi.decodeInput(
+        map['previousState'],
+        pulumi.decodeString,
+      ),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
     );
   }
 }

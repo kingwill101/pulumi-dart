@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Azure SKU of the machines in the pool.
-class DevOpsAzureSku {
+class const DevOpsAzureSku({
   /// The Azure SKU name of the machines in the pool.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [DevOpsAzureSku].
-  /// [name] The Azure SKU name of the machines in the pool.
-  const DevOpsAzureSku({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory DevOpsAzureSku.fromMap(Map<String, dynamic> map) {
-    return DevOpsAzureSku(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIngressRule.
 /// {@endtemplate}
 /// {@macro pulumi_appengine_v1_get_ingress_rule_args_doc}
-class GetIngressRuleArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String> ingressRuleId;
-
-  /// Creates a new [GetIngressRuleArgs].
-  /// [appId] Required.
-  /// [ingressRuleId] Required.
-  const GetIngressRuleArgs({
-    required this.appId,
-    required this.ingressRuleId,
-  });
-
+class const GetIngressRuleArgs({
+  required final pulumi.Input<String> appId,
+  required final pulumi.Input<String> ingressRuleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appId': appId,
-      'ingressRuleId': ingressRuleId,
-    };
+    return <String, dynamic>{'appId': appId, 'ingressRuleId': ingressRuleId};
   }
 
-  factory GetIngressRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetIngressRuleArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      ingressRuleId: pulumi.Input.fromValue(map['ingressRuleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      ingressRuleId: pulumi.decodeInput(
+        map['ingressRuleId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

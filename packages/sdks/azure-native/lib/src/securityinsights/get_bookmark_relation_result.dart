@@ -1,54 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getBookmarkRelation.
-class GetBookmarkRelationResult {
+class const GetBookmarkRelationResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Etag of the azure resource
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The resource ID of the related resource
-  final String? relatedResourceId;
+  final String? relatedResourceId,
+
   /// The resource kind of the related resource
-  final String? relatedResourceKind;
+  final String? relatedResourceKind,
+
   /// The name of the related resource
-  final String? relatedResourceName;
+  final String? relatedResourceName,
+
   /// The resource type of the related resource
-  final String? relatedResourceType;
+  final String? relatedResourceType,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetBookmarkRelationResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [etag] Etag of the azure resource
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [name] The name of the resource
-  /// [relatedResourceId] The resource ID of the related resource
-  /// [relatedResourceKind] The resource kind of the related resource
-  /// [relatedResourceName] The name of the related resource
-  /// [relatedResourceType] The resource type of the related resource
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetBookmarkRelationResult({
-    this.azureApiVersion,
-    this.etag,
-    this.id,
-    this.name,
-    this.relatedResourceId,
-    this.relatedResourceKind,
-    this.relatedResourceName,
-    this.relatedResourceType,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -64,18 +51,36 @@ class GetBookmarkRelationResult {
     };
   }
 
-  factory GetBookmarkRelationResult.fromMap(Map<String, dynamic> map) {
-    return GetBookmarkRelationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      relatedResourceId: (() { final guardedValue = map['relatedResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      relatedResourceKind: (() { final guardedValue = map['relatedResourceKind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      relatedResourceName: (() { final guardedValue = map['relatedResourceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      relatedResourceType: (() { final guardedValue = map['relatedResourceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      relatedResourceId: pulumi.decodeOptional(
+        map['relatedResourceId'],
+        pulumi.decodeString,
+      ),
+      relatedResourceKind: pulumi.decodeOptional(
+        map['relatedResourceKind'],
+        pulumi.decodeString,
+      ),
+      relatedResourceName: pulumi.decodeOptional(
+        map['relatedResourceName'],
+        pulumi.decodeString,
+      ),
+      relatedResourceType: pulumi.decodeOptional(
+        map['relatedResourceType'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

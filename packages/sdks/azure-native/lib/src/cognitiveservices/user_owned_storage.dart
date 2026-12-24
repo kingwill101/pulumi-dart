@@ -3,19 +3,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user owned storage for Cognitive Services account.
-class UserOwnedStorage {
-  final pulumi.Input<String?>? identityClientId;
+class const UserOwnedStorage({
+  final pulumi.Input<String?>? identityClientId,
+
   /// Full resource id of a Microsoft.Storage resource.
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [UserOwnedStorage].
-  /// [identityClientId] Optional.
-  /// [resourceId] Full resource id of a Microsoft.Storage resource.
-  const UserOwnedStorage({
-    this.identityClientId,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': ?identityClientId,
@@ -23,10 +16,16 @@ class UserOwnedStorage {
     };
   }
 
-  factory UserOwnedStorage.fromMap(Map<String, dynamic> map) {
-    return UserOwnedStorage(
-      identityClientId: (() { final guardedValue = map['identityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeOptionalInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

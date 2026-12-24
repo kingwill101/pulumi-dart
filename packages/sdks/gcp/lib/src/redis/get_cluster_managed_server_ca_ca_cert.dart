@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterManagedServerCaCaCert {
+class const GetClusterManagedServerCaCaCert({
   /// The certificates that form the CA chain, from leaf to root order
-  final pulumi.Input<List<String>> certificates;
-
-  /// Creates a new [GetClusterManagedServerCaCaCert].
-  /// [certificates] The certificates that form the CA chain, from leaf to root order
-  const GetClusterManagedServerCaCaCert({
-    required this.certificates,
-  });
-
+  required final pulumi.Input<List<String>> certificates,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificates': certificates,
-    };
+    return <String, dynamic>{'certificates': certificates};
   }
 
-  factory GetClusterManagedServerCaCaCert.fromMap(Map<String, dynamic> map) {
-    return GetClusterManagedServerCaCaCert(
-      certificates: pulumi.Input.fromValue((map['certificates'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificates: pulumi.decodeInput(
+        map['certificates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApi.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_api_args_doc}
-class GetApiArgs {
-  final pulumi.Input<String> apiId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetApiArgs].
-  /// [apiId] Required.
-  /// [organizationId] Required.
-  const GetApiArgs({
-    required this.apiId,
-    required this.organizationId,
-  });
-
+class const GetApiArgs({
+  required final pulumi.Input<String> apiId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiId': apiId,
-      'organizationId': organizationId,
-    };
+    return <String, dynamic>{'apiId': apiId, 'organizationId': organizationId};
   }
 
-  factory GetApiArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

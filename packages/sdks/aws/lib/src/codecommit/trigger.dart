@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trigger_args.dart';
 import 'trigger_state.dart';
 import 'trigger_trigger.dart';
@@ -191,10 +192,13 @@ import 'trigger_trigger.dart';
 class Trigger extends pulumi.CustomResource {
   /// System-generated unique identifier.
   late final pulumi.Output<String> configurationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The name for the repository. This needs to be less than 100 characters.
   late final pulumi.Output<String> repositoryName;
+
   /// The name of the trigger.
   late final pulumi.Output<List<TriggerTrigger>> triggers;
 
@@ -207,15 +211,21 @@ class Trigger extends pulumi.CustomResource {
     TriggerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codecommit/trigger:Trigger',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:codecommit/trigger:Trigger',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     configurationId = registerOutput<String>('configurationId');
     region = registerOutput<String>('region');
     repositoryName = registerOutput<String>('repositoryName');
-    triggers = registerOutput<List<TriggerTrigger>>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerTrigger>(guardedValue, (value) => TriggerTrigger.fromMap((value as Map).cast<String, dynamic>())); });
+    triggers = registerOutput<List<TriggerTrigger>>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TriggerTrigger.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Trigger] resource's state with the given [name] and [id].
@@ -237,15 +247,21 @@ class Trigger extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codecommit/trigger:Trigger',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codecommit/trigger:Trigger',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configurationId = registerOutput<String>('configurationId');
     region = registerOutput<String>('region');
     repositoryName = registerOutput<String>('repositoryName');
-    triggers = registerOutput<List<TriggerTrigger>>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerTrigger>(guardedValue, (value) => TriggerTrigger.fromMap((value as Map).cast<String, dynamic>())); });
+    triggers = registerOutput<List<TriggerTrigger>>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TriggerTrigger.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Trigger] resource.
@@ -260,6 +276,12 @@ class Trigger extends pulumi.CustomResource {
     configurationId = registerOutput<String>('configurationId');
     region = registerOutput<String>('region');
     repositoryName = registerOutput<String>('repositoryName');
-    triggers = registerOutput<List<TriggerTrigger>>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerTrigger>(guardedValue, (value) => TriggerTrigger.fromMap((value as Map).cast<String, dynamic>())); });
+    triggers = registerOutput<List<TriggerTrigger>>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TriggerTrigger.fromMap),
+      ),
+    );
   }
 }

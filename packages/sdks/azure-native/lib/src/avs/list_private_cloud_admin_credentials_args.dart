@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listPrivateCloudAdminCredentials.
 /// {@endtemplate}
 /// {@macro pulumi_avs_list_private_cloud_admin_credentials_args_doc}
-class ListPrivateCloudAdminCredentialsArgs {
+class const ListPrivateCloudAdminCredentialsArgs({
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListPrivateCloudAdminCredentialsArgs].
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListPrivateCloudAdminCredentialsArgs({
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateCloudName': privateCloudName,
@@ -27,10 +20,16 @@ class ListPrivateCloudAdminCredentialsArgs {
     };
   }
 
-  factory ListPrivateCloudAdminCredentialsArgs.fromMap(Map<String, dynamic> map) {
-    return ListPrivateCloudAdminCredentialsArgs(
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

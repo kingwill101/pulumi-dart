@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Log Collection Error details of the cluster.
-class LogCollectionErrorResponse {
+class const LogCollectionErrorResponse({
   /// Error Code of the log collection
-  final pulumi.Input<String> errorCode;
+  required final pulumi.Input<String> errorCode,
+
   /// Error Message of the log collection
-  final pulumi.Input<String> errorMessage;
-
-  /// Creates a new [LogCollectionErrorResponse].
-  /// [errorCode] Error Code of the log collection
-  /// [errorMessage] Error Message of the log collection
-  const LogCollectionErrorResponse({
-    required this.errorCode,
-    required this.errorMessage,
-  });
-
+  required final pulumi.Input<String> errorMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': errorCode,
@@ -24,10 +17,13 @@ class LogCollectionErrorResponse {
     };
   }
 
-  factory LogCollectionErrorResponse.fromMap(Map<String, dynamic> map) {
-    return LogCollectionErrorResponse(
-      errorCode: pulumi.Input.fromValue(map['errorCode'] as String),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeInput(map['errorCode'], pulumi.decodeString),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

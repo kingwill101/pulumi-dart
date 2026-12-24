@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstanceClusterBackupIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_bigtableadmin_v2_get_instance_cluster_backup_iam_policy_args_doc}
-class GetInstanceClusterBackupIamPolicyArgs {
-  final pulumi.Input<String> backupId;
-  final pulumi.Input<String> clusterId;
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInstanceClusterBackupIamPolicyArgs].
-  /// [backupId] Required.
-  /// [clusterId] Required.
-  /// [instanceId] Required.
-  /// [project] Optional.
-  const GetInstanceClusterBackupIamPolicyArgs({
-    required this.backupId,
-    required this.clusterId,
-    required this.instanceId,
-    this.project,
-  });
-
+class const GetInstanceClusterBackupIamPolicyArgs({
+  required final pulumi.Input<String> backupId,
+  required final pulumi.Input<String> clusterId,
+  required final pulumi.Input<String> instanceId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupId': backupId,
@@ -33,12 +21,12 @@ class GetInstanceClusterBackupIamPolicyArgs {
     };
   }
 
-  factory GetInstanceClusterBackupIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceClusterBackupIamPolicyArgs(
-      backupId: pulumi.Input.fromValue(map['backupId'] as String),
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupId: pulumi.decodeInput(map['backupId'], pulumi.decodeString),
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

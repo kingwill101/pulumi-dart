@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupConfigurationParameter {
+class const GroupConfigurationParameter({
   /// The name of the group configuration parameter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The value or values to be used for the specified parameter.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GroupConfigurationParameter].
-  /// [name] The name of the group configuration parameter.
-  /// [values] The value or values to be used for the specified parameter.
-  const GroupConfigurationParameter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory GroupConfigurationParameter.fromMap(Map<String, dynamic> map) {
-    return GroupConfigurationParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

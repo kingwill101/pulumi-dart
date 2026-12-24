@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpnConnectionTunnel1LogOptionsCloudwatchLogOptions {
+class const VpnConnectionTunnel1LogOptionsCloudwatchLogOptions({
   /// Whether to enable the BGP logging feature. The default is `false`.
-  final pulumi.Input<bool?>? bgpLogEnabled;
+  final pulumi.Input<bool?>? bgpLogEnabled,
+
   /// ARN of the CloudWatch log group to send BGP logs to.
-  final pulumi.Input<String?>? bgpLogGroupArn;
+  final pulumi.Input<String?>? bgpLogGroupArn,
+
   /// Set BGP log format. Default format is JSON. Possible values are: `json` and `text`. The default is `json`.
-  final pulumi.Input<String?>? bgpLogOutputFormat;
+  final pulumi.Input<String?>? bgpLogOutputFormat,
+
   /// Whether to enable the VPN tunnel logging feature. The default is `false`.
-  final pulumi.Input<bool?>? logEnabled;
+  final pulumi.Input<bool?>? logEnabled,
+
   /// ARN of the CloudWatch log group to send logs to.
-  final pulumi.Input<String?>? logGroupArn;
+  final pulumi.Input<String?>? logGroupArn,
+
   /// Set log format. Default format is JSON. Possible values are: `json` and `text`. The default is `json`.
-  final pulumi.Input<String?>? logOutputFormat;
-
-  /// Creates a new [VpnConnectionTunnel1LogOptionsCloudwatchLogOptions].
-  /// [bgpLogEnabled] Whether to enable the BGP logging feature. The default is `false`.
-  /// [bgpLogGroupArn] ARN of the CloudWatch log group to send BGP logs to.
-  /// [bgpLogOutputFormat] Set BGP log format. Default format is JSON. Possible values are: `json` and `text`. The default is `json`.
-  /// [logEnabled] Whether to enable the VPN tunnel logging feature. The default is `false`.
-  /// [logGroupArn] ARN of the CloudWatch log group to send logs to.
-  /// [logOutputFormat] Set log format. Default format is JSON. Possible values are: `json` and `text`. The default is `json`.
-  const VpnConnectionTunnel1LogOptionsCloudwatchLogOptions({
-    this.bgpLogEnabled,
-    this.bgpLogGroupArn,
-    this.bgpLogOutputFormat,
-    this.logEnabled,
-    this.logGroupArn,
-    this.logOutputFormat,
-  });
-
+  final pulumi.Input<String?>? logOutputFormat,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bgpLogEnabled': ?bgpLogEnabled,
@@ -43,14 +32,32 @@ class VpnConnectionTunnel1LogOptionsCloudwatchLogOptions {
     };
   }
 
-  factory VpnConnectionTunnel1LogOptionsCloudwatchLogOptions.fromMap(Map<String, dynamic> map) {
-    return VpnConnectionTunnel1LogOptionsCloudwatchLogOptions(
-      bgpLogEnabled: (() { final guardedValue = map['bgpLogEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      bgpLogGroupArn: (() { final guardedValue = map['bgpLogGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bgpLogOutputFormat: (() { final guardedValue = map['bgpLogOutputFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logEnabled: (() { final guardedValue = map['logEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logGroupArn: (() { final guardedValue = map['logGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logOutputFormat: (() { final guardedValue = map['logOutputFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bgpLogEnabled: pulumi.decodeOptionalInput(
+        map['bgpLogEnabled'],
+        pulumi.decodeBool,
+      ),
+      bgpLogGroupArn: pulumi.decodeOptionalInput(
+        map['bgpLogGroupArn'],
+        pulumi.decodeString,
+      ),
+      bgpLogOutputFormat: pulumi.decodeOptionalInput(
+        map['bgpLogOutputFormat'],
+        pulumi.decodeString,
+      ),
+      logEnabled: pulumi.decodeOptionalInput(
+        map['logEnabled'],
+        pulumi.decodeBool,
+      ),
+      logGroupArn: pulumi.decodeOptionalInput(
+        map['logGroupArn'],
+        pulumi.decodeString,
+      ),
+      logOutputFormat: pulumi.decodeOptionalInput(
+        map['logOutputFormat'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

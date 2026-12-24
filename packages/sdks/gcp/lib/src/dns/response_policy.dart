@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'response_policy_args.dart';
 import 'response_policy_gke_cluster.dart';
 import 'response_policy_network.dart';
@@ -622,17 +623,22 @@ class ResponsePolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the response policy, such as `My new response policy`.
   late final pulumi.Output<String?> description;
+
   /// The list of Google Kubernetes Engine clusters that can see this zone.
   /// Structure is documented below.
   late final pulumi.Output<List<ResponsePolicyGkeCluster>?> gkeClusters;
+
   /// The list of network names specifying networks to which this policy is applied.
   /// Structure is documented below.
   late final pulumi.Output<List<ResponsePolicyNetwork>?> networks;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The user assigned name for this Response Policy, such as `myresponsepolicy`.
   late final pulumi.Output<String> responsePolicyName;
 
@@ -645,15 +651,29 @@ class ResponsePolicy extends pulumi.CustomResource {
     ResponsePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/responsePolicy:ResponsePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dns/responsePolicy:ResponsePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    gkeClusters = registerOutput<List<ResponsePolicyGkeCluster>?>('gkeClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResponsePolicyGkeCluster>(guardedValue, (value) => ResponsePolicyGkeCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    networks = registerOutput<List<ResponsePolicyNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResponsePolicyNetwork>(guardedValue, (value) => ResponsePolicyNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    gkeClusters = registerOutput<List<ResponsePolicyGkeCluster>?>(
+      'gkeClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResponsePolicyGkeCluster.fromMap),
+      ),
+    );
+    networks = registerOutput<List<ResponsePolicyNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResponsePolicyNetwork.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
     responsePolicyName = registerOutput<String>('responsePolicyName');
   }
@@ -677,15 +697,29 @@ class ResponsePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/responsePolicy:ResponsePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dns/responsePolicy:ResponsePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    gkeClusters = registerOutput<List<ResponsePolicyGkeCluster>?>('gkeClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResponsePolicyGkeCluster>(guardedValue, (value) => ResponsePolicyGkeCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    networks = registerOutput<List<ResponsePolicyNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResponsePolicyNetwork>(guardedValue, (value) => ResponsePolicyNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    gkeClusters = registerOutput<List<ResponsePolicyGkeCluster>?>(
+      'gkeClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResponsePolicyGkeCluster.fromMap),
+      ),
+    );
+    networks = registerOutput<List<ResponsePolicyNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResponsePolicyNetwork.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
     responsePolicyName = registerOutput<String>('responsePolicyName');
   }
@@ -701,8 +735,22 @@ class ResponsePolicy extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    gkeClusters = registerOutput<List<ResponsePolicyGkeCluster>?>('gkeClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResponsePolicyGkeCluster>(guardedValue, (value) => ResponsePolicyGkeCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    networks = registerOutput<List<ResponsePolicyNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResponsePolicyNetwork>(guardedValue, (value) => ResponsePolicyNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    gkeClusters = registerOutput<List<ResponsePolicyGkeCluster>?>(
+      'gkeClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResponsePolicyGkeCluster.fromMap),
+      ),
+    );
+    networks = registerOutput<List<ResponsePolicyNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResponsePolicyNetwork.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
     responsePolicyName = registerOutput<String>('responsePolicyName');
   }

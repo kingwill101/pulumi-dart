@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustConnectivitySettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_connectivity_settings_zero_trust_connectivity_settings_args_doc}
-class ZeroTrustConnectivitySettingsArgs {
+class const ZeroTrustConnectivitySettingsArgs({
   /// Cloudflare account ID
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// A flag to enable the ICMP proxy for the account network.
-  final pulumi.Input<bool?>? icmpProxyEnabled;
+  final pulumi.Input<bool?>? icmpProxyEnabled,
+
   /// A flag to enable WARP to WARP traffic.
-  final pulumi.Input<bool?>? offrampWarpEnabled;
-
-  /// Creates a new [ZeroTrustConnectivitySettingsArgs].
-  /// [accountId] Cloudflare account ID
-  /// [icmpProxyEnabled] A flag to enable the ICMP proxy for the account network.
-  /// [offrampWarpEnabled] A flag to enable WARP to WARP traffic.
-  const ZeroTrustConnectivitySettingsArgs({
-    required this.accountId,
-    this.icmpProxyEnabled,
-    this.offrampWarpEnabled,
-  });
-
+  final pulumi.Input<bool?>? offrampWarpEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -32,11 +24,17 @@ class ZeroTrustConnectivitySettingsArgs {
     };
   }
 
-  factory ZeroTrustConnectivitySettingsArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustConnectivitySettingsArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      icmpProxyEnabled: (() { final guardedValue = map['icmpProxyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      offrampWarpEnabled: (() { final guardedValue = map['offrampWarpEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      icmpProxyEnabled: pulumi.decodeOptionalInput(
+        map['icmpProxyEnabled'],
+        pulumi.decodeBool,
+      ),
+      offrampWarpEnabled: pulumi.decodeOptionalInput(
+        map['offrampWarpEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

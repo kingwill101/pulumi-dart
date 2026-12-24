@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_subscription_advanced_filter.dart';
 import 'event_subscription_azure_function_endpoint.dart';
 import 'event_subscription_dead_letter_identity.dart';
@@ -16,108 +17,113 @@ import 'event_subscription_webhook_endpoint.dart';
 /// The set of arguments for EventSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_event_subscription_event_subscription_args_doc}
-class EventSubscriptionArgs {
+class const EventSubscriptionArgs({
   /// A `advancedFilter` block as defined below.
-  final pulumi.Input<EventSubscriptionAdvancedFilter?>? advancedFilter;
+  final pulumi.Input<EventSubscriptionAdvancedFilter?>? advancedFilter,
+
   /// Specifies whether advanced filters should be evaluated against an array of values instead of expecting a singular value. Defaults to `false`.
-  final pulumi.Input<bool?>? advancedFilteringOnArraysEnabled;
+  final pulumi.Input<bool?>? advancedFilteringOnArraysEnabled,
+
   /// An `azureFunctionEndpoint` block as defined below.
-  final pulumi.Input<EventSubscriptionAzureFunctionEndpoint?>? azureFunctionEndpoint;
+  final pulumi.Input<EventSubscriptionAzureFunctionEndpoint?>?
+  azureFunctionEndpoint,
+
   /// A `deadLetterIdentity` block as defined below.
   ///
   /// &gt; **Note:** `storageBlobDeadLetterDestination` must be specified when a `deadLetterIdentity` is specified
-  final pulumi.Input<EventSubscriptionDeadLetterIdentity?>? deadLetterIdentity;
+  final pulumi.Input<EventSubscriptionDeadLetterIdentity?>? deadLetterIdentity,
+
   /// A `deliveryIdentity` block as defined below.
-  final pulumi.Input<EventSubscriptionDeliveryIdentity?>? deliveryIdentity;
+  final pulumi.Input<EventSubscriptionDeliveryIdentity?>? deliveryIdentity,
+
   /// One or more `deliveryProperty` blocks as defined below.
-  final pulumi.Input<List<EventSubscriptionDeliveryProperty>?>? deliveryProperties;
+  final pulumi.Input<List<EventSubscriptionDeliveryProperty>?>?
+  deliveryProperties,
+
   /// Specifies the event delivery schema for the event subscription. Possible values include: `EventGridSchema`, `CloudEventSchemaV1_0`, `CustomInputSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? eventDeliverySchema;
+  final pulumi.Input<String?>? eventDeliverySchema,
+
   /// Specifies the id where the Event Hub is located.
-  final pulumi.Input<String?>? eventhubEndpointId;
+  final pulumi.Input<String?>? eventhubEndpointId,
+
   /// Specifies the expiration time of the event subscription (Datetime Format `RFC 3339`).
-  final pulumi.Input<String?>? expirationTimeUtc;
+  final pulumi.Input<String?>? expirationTimeUtc,
+
   /// Specifies the id where the Hybrid Connection is located.
-  final pulumi.Input<String?>? hybridConnectionEndpointId;
+  final pulumi.Input<String?>? hybridConnectionEndpointId,
+
   /// A list of applicable event types that need to be part of the event subscription.
-  final pulumi.Input<List<String>?>? includedEventTypes;
+  final pulumi.Input<List<String>?>? includedEventTypes,
+
   /// A list of labels to assign to the event subscription.
-  final pulumi.Input<List<String>?>? labels;
+  final pulumi.Input<List<String>?>? labels,
+
   /// Specifies the name of the EventGrid Event Subscription resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A `retryPolicy` block as defined below.
-  final pulumi.Input<EventSubscriptionRetryPolicy?>? retryPolicy;
+  final pulumi.Input<EventSubscriptionRetryPolicy?>? retryPolicy,
+
   /// Specifies the scope at which the EventGrid Event Subscription should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> scope;
+  required final pulumi.Input<String> scope,
+
   /// Specifies the id where the Service Bus Queue is located.
-  final pulumi.Input<String?>? serviceBusQueueEndpointId;
+  final pulumi.Input<String?>? serviceBusQueueEndpointId,
+
   /// Specifies the id where the Service Bus Topic is located.
-  final pulumi.Input<String?>? serviceBusTopicEndpointId;
+  final pulumi.Input<String?>? serviceBusTopicEndpointId,
+
   /// A `storageBlobDeadLetterDestination` block as defined below.
-  final pulumi.Input<EventSubscriptionStorageBlobDeadLetterDestination?>? storageBlobDeadLetterDestination;
+  final pulumi.Input<EventSubscriptionStorageBlobDeadLetterDestination?>?
+  storageBlobDeadLetterDestination,
+
   /// A `storageQueueEndpoint` block as defined below.
-  final pulumi.Input<EventSubscriptionStorageQueueEndpoint?>? storageQueueEndpoint;
+  final pulumi.Input<EventSubscriptionStorageQueueEndpoint?>?
+  storageQueueEndpoint,
+
   /// A `subjectFilter` block as defined below.
-  final pulumi.Input<EventSubscriptionSubjectFilter?>? subjectFilter;
+  final pulumi.Input<EventSubscriptionSubjectFilter?>? subjectFilter,
+
   /// A `webhookEndpoint` block as defined below.
   ///
   /// &gt; **Note:** One of `eventhubEndpointId`, `hybridConnectionEndpointId`, `serviceBusQueueEndpointId`, `serviceBusTopicEndpointId`, `storageQueueEndpoint`, `webhookEndpoint` or `azureFunctionEndpoint` must be specified.
-  final pulumi.Input<EventSubscriptionWebhookEndpoint?>? webhookEndpoint;
-
-  /// Creates a new [EventSubscriptionArgs].
-  /// [advancedFilter] A `advancedFilter` block as defined below.
-  /// [advancedFilteringOnArraysEnabled] Specifies whether advanced filters should be evaluated against an array of values instead of expecting a singular value. Defaults to `false`.
-  /// [azureFunctionEndpoint] An `azureFunctionEndpoint` block as defined below.
-  /// [deadLetterIdentity] A `deadLetterIdentity` block as defined below.
-  /// [deliveryIdentity] A `deliveryIdentity` block as defined below.
-  /// [deliveryProperties] One or more `deliveryProperty` blocks as defined below.
-  /// [eventDeliverySchema] Specifies the event delivery schema for the event subscription. Possible values include: `EventGridSchema`, `CloudEventSchemaV1_0`, `CustomInputSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
-  /// [eventhubEndpointId] Specifies the id where the Event Hub is located.
-  /// [expirationTimeUtc] Specifies the expiration time of the event subscription (Datetime Format `RFC 3339`).
-  /// [hybridConnectionEndpointId] Specifies the id where the Hybrid Connection is located.
-  /// [includedEventTypes] A list of applicable event types that need to be part of the event subscription.
-  /// [labels] A list of labels to assign to the event subscription.
-  /// [name] Specifies the name of the EventGrid Event Subscription resource. Changing this forces a new resource to be created.
-  /// [retryPolicy] A `retryPolicy` block as defined below.
-  /// [scope] Specifies the scope at which the EventGrid Event Subscription should be created. Changing this forces a new resource to be created.
-  /// [serviceBusQueueEndpointId] Specifies the id where the Service Bus Queue is located.
-  /// [serviceBusTopicEndpointId] Specifies the id where the Service Bus Topic is located.
-  /// [storageBlobDeadLetterDestination] A `storageBlobDeadLetterDestination` block as defined below.
-  /// [storageQueueEndpoint] A `storageQueueEndpoint` block as defined below.
-  /// [subjectFilter] A `subjectFilter` block as defined below.
-  /// [webhookEndpoint] A `webhookEndpoint` block as defined below.
-  const EventSubscriptionArgs({
-    this.advancedFilter,
-    this.advancedFilteringOnArraysEnabled,
-    this.azureFunctionEndpoint,
-    this.deadLetterIdentity,
-    this.deliveryIdentity,
-    this.deliveryProperties,
-    this.eventDeliverySchema,
-    this.eventhubEndpointId,
-    this.expirationTimeUtc,
-    this.hybridConnectionEndpointId,
-    this.includedEventTypes,
-    this.labels,
-    this.name,
-    this.retryPolicy,
-    required this.scope,
-    this.serviceBusQueueEndpointId,
-    this.serviceBusTopicEndpointId,
-    this.storageBlobDeadLetterDestination,
-    this.storageQueueEndpoint,
-    this.subjectFilter,
-    this.webhookEndpoint,
-  });
-
+  final pulumi.Input<EventSubscriptionWebhookEndpoint?>? webhookEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'advancedFilter': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionAdvancedFilter, Map<String, dynamic>>(advancedFilter, (value) => value.toMap()),
+      'advancedFilter':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionAdvancedFilter,
+            Map<String, dynamic>
+          >(advancedFilter, (value) => value.toMap()),
       'advancedFilteringOnArraysEnabled': ?advancedFilteringOnArraysEnabled,
-      'azureFunctionEndpoint': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionAzureFunctionEndpoint, Map<String, dynamic>>(azureFunctionEndpoint, (value) => value.toMap()),
-      'deadLetterIdentity': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionDeadLetterIdentity, Map<String, dynamic>>(deadLetterIdentity, (value) => value.toMap()),
-      'deliveryIdentity': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionDeliveryIdentity, Map<String, dynamic>>(deliveryIdentity, (value) => value.toMap()),
-      'deliveryProperties': ?pulumi.Input.mapOptionalInputValue<List<EventSubscriptionDeliveryProperty>, List<Map<String, dynamic>>>(deliveryProperties, (value) => pulumi.Input.encodeList<EventSubscriptionDeliveryProperty, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'azureFunctionEndpoint':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionAzureFunctionEndpoint,
+            Map<String, dynamic>
+          >(azureFunctionEndpoint, (value) => value.toMap()),
+      'deadLetterIdentity':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionDeadLetterIdentity,
+            Map<String, dynamic>
+          >(deadLetterIdentity, (value) => value.toMap()),
+      'deliveryIdentity':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionDeliveryIdentity,
+            Map<String, dynamic>
+          >(deliveryIdentity, (value) => value.toMap()),
+      'deliveryProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<EventSubscriptionDeliveryProperty>,
+            List<Map<String, dynamic>>
+          >(
+            deliveryProperties,
+            (value) =>
+                pulumi.Input.encodeList<
+                  EventSubscriptionDeliveryProperty,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'eventDeliverySchema': ?eventDeliverySchema,
       'eventhubEndpointId': ?eventhubEndpointId,
       'expirationTimeUtc': ?expirationTimeUtc,
@@ -125,40 +131,120 @@ class EventSubscriptionArgs {
       'includedEventTypes': ?includedEventTypes,
       'labels': ?labels,
       'name': ?name,
-      'retryPolicy': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionRetryPolicy, Map<String, dynamic>>(retryPolicy, (value) => value.toMap()),
+      'retryPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionRetryPolicy,
+            Map<String, dynamic>
+          >(retryPolicy, (value) => value.toMap()),
       'scope': scope,
       'serviceBusQueueEndpointId': ?serviceBusQueueEndpointId,
       'serviceBusTopicEndpointId': ?serviceBusTopicEndpointId,
-      'storageBlobDeadLetterDestination': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionStorageBlobDeadLetterDestination, Map<String, dynamic>>(storageBlobDeadLetterDestination, (value) => value.toMap()),
-      'storageQueueEndpoint': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionStorageQueueEndpoint, Map<String, dynamic>>(storageQueueEndpoint, (value) => value.toMap()),
-      'subjectFilter': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionSubjectFilter, Map<String, dynamic>>(subjectFilter, (value) => value.toMap()),
-      'webhookEndpoint': ?pulumi.Input.mapOptionalInputValue<EventSubscriptionWebhookEndpoint, Map<String, dynamic>>(webhookEndpoint, (value) => value.toMap()),
+      'storageBlobDeadLetterDestination':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionStorageBlobDeadLetterDestination,
+            Map<String, dynamic>
+          >(storageBlobDeadLetterDestination, (value) => value.toMap()),
+      'storageQueueEndpoint':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionStorageQueueEndpoint,
+            Map<String, dynamic>
+          >(storageQueueEndpoint, (value) => value.toMap()),
+      'subjectFilter':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionSubjectFilter,
+            Map<String, dynamic>
+          >(subjectFilter, (value) => value.toMap()),
+      'webhookEndpoint':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventSubscriptionWebhookEndpoint,
+            Map<String, dynamic>
+          >(webhookEndpoint, (value) => value.toMap()),
     };
   }
 
-  factory EventSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return EventSubscriptionArgs(
-      advancedFilter: (() { final guardedValue = map['advancedFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionAdvancedFilter.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      advancedFilteringOnArraysEnabled: (() { final guardedValue = map['advancedFilteringOnArraysEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      azureFunctionEndpoint: (() { final guardedValue = map['azureFunctionEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionAzureFunctionEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deadLetterIdentity: (() { final guardedValue = map['deadLetterIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionDeadLetterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deliveryIdentity: (() { final guardedValue = map['deliveryIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionDeliveryIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deliveryProperties: (() { final guardedValue = map['deliveryProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<EventSubscriptionDeliveryProperty>(guardedValue, (value) => EventSubscriptionDeliveryProperty.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      eventDeliverySchema: (() { final guardedValue = map['eventDeliverySchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventhubEndpointId: (() { final guardedValue = map['eventhubEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expirationTimeUtc: (() { final guardedValue = map['expirationTimeUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hybridConnectionEndpointId: (() { final guardedValue = map['hybridConnectionEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      includedEventTypes: (() { final guardedValue = map['includedEventTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retryPolicy: (() { final guardedValue = map['retryPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-      serviceBusQueueEndpointId: (() { final guardedValue = map['serviceBusQueueEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusTopicEndpointId: (() { final guardedValue = map['serviceBusTopicEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageBlobDeadLetterDestination: (() { final guardedValue = map['storageBlobDeadLetterDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionStorageBlobDeadLetterDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      storageQueueEndpoint: (() { final guardedValue = map['storageQueueEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionStorageQueueEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      subjectFilter: (() { final guardedValue = map['subjectFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionSubjectFilter.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      webhookEndpoint: (() { final guardedValue = map['webhookEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventSubscriptionWebhookEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedFilter: pulumi.decodeOptionalObjectInput(
+        map['advancedFilter'],
+        EventSubscriptionAdvancedFilter.fromMap,
+      ),
+      advancedFilteringOnArraysEnabled: pulumi.decodeOptionalInput(
+        map['advancedFilteringOnArraysEnabled'],
+        pulumi.decodeBool,
+      ),
+      azureFunctionEndpoint: pulumi.decodeOptionalObjectInput(
+        map['azureFunctionEndpoint'],
+        EventSubscriptionAzureFunctionEndpoint.fromMap,
+      ),
+      deadLetterIdentity: pulumi.decodeOptionalObjectInput(
+        map['deadLetterIdentity'],
+        EventSubscriptionDeadLetterIdentity.fromMap,
+      ),
+      deliveryIdentity: pulumi.decodeOptionalObjectInput(
+        map['deliveryIdentity'],
+        EventSubscriptionDeliveryIdentity.fromMap,
+      ),
+      deliveryProperties: pulumi.decodeOptionalInput(
+        map['deliveryProperties'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          EventSubscriptionDeliveryProperty.fromMap,
+        ),
+      ),
+      eventDeliverySchema: pulumi.decodeOptionalInput(
+        map['eventDeliverySchema'],
+        pulumi.decodeString,
+      ),
+      eventhubEndpointId: pulumi.decodeOptionalInput(
+        map['eventhubEndpointId'],
+        pulumi.decodeString,
+      ),
+      expirationTimeUtc: pulumi.decodeOptionalInput(
+        map['expirationTimeUtc'],
+        pulumi.decodeString,
+      ),
+      hybridConnectionEndpointId: pulumi.decodeOptionalInput(
+        map['hybridConnectionEndpointId'],
+        pulumi.decodeString,
+      ),
+      includedEventTypes: pulumi.decodeOptionalInput(
+        map['includedEventTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      retryPolicy: pulumi.decodeOptionalObjectInput(
+        map['retryPolicy'],
+        EventSubscriptionRetryPolicy.fromMap,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
+      serviceBusQueueEndpointId: pulumi.decodeOptionalInput(
+        map['serviceBusQueueEndpointId'],
+        pulumi.decodeString,
+      ),
+      serviceBusTopicEndpointId: pulumi.decodeOptionalInput(
+        map['serviceBusTopicEndpointId'],
+        pulumi.decodeString,
+      ),
+      storageBlobDeadLetterDestination: pulumi.decodeOptionalObjectInput(
+        map['storageBlobDeadLetterDestination'],
+        EventSubscriptionStorageBlobDeadLetterDestination.fromMap,
+      ),
+      storageQueueEndpoint: pulumi.decodeOptionalObjectInput(
+        map['storageQueueEndpoint'],
+        EventSubscriptionStorageQueueEndpoint.fromMap,
+      ),
+      subjectFilter: pulumi.decodeOptionalObjectInput(
+        map['subjectFilter'],
+        EventSubscriptionSubjectFilter.fromMap,
+      ),
+      webhookEndpoint: pulumi.decodeOptionalObjectInput(
+        map['webhookEndpoint'],
+        EventSubscriptionWebhookEndpoint.fromMap,
+      ),
     );
   }
 }

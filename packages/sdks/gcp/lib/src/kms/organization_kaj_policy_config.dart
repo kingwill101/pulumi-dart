@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_kaj_policy_config_args.dart';
 import 'organization_kaj_policy_config_default_key_access_justification_policy.dart';
 import 'organization_kaj_policy_config_state.dart';
@@ -187,7 +188,11 @@ class OrganizationKajPolicyConfig extends pulumi.CustomResource {
   /// created in this organization. This is only used when a Key Access Justifications
   /// policy is not provided in the CreateCryptoKeyRequest.
   /// Structure is documented below.
-  late final pulumi.Output<OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?> defaultKeyAccessJustificationPolicy;
+  late final pulumi.Output<
+    OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?
+  >
+  defaultKeyAccessJustificationPolicy;
+
   /// The organization number for which to retrieve config.
   late final pulumi.Output<String> organization;
 
@@ -200,12 +205,22 @@ class OrganizationKajPolicyConfig extends pulumi.CustomResource {
     OrganizationKajPolicyConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/organizationKajPolicyConfig:OrganizationKajPolicyConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    defaultKeyAccessJustificationPolicy = registerOutput<OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?>('defaultKeyAccessJustificationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:kms/organizationKajPolicyConfig:OrganizationKajPolicyConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    defaultKeyAccessJustificationPolicy =
+        registerOutput<
+          OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?
+        >(
+          'defaultKeyAccessJustificationPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy
+                .fromMap,
+          ),
+        );
     organization = registerOutput<String>('organization');
   }
 
@@ -228,12 +243,22 @@ class OrganizationKajPolicyConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/organizationKajPolicyConfig:OrganizationKajPolicyConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    defaultKeyAccessJustificationPolicy = registerOutput<OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?>('defaultKeyAccessJustificationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:kms/organizationKajPolicyConfig:OrganizationKajPolicyConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    defaultKeyAccessJustificationPolicy =
+        registerOutput<
+          OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?
+        >(
+          'defaultKeyAccessJustificationPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy
+                .fromMap,
+          ),
+        );
     organization = registerOutput<String>('organization');
   }
 
@@ -246,7 +271,17 @@ class OrganizationKajPolicyConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    defaultKeyAccessJustificationPolicy = registerOutput<OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?>('defaultKeyAccessJustificationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultKeyAccessJustificationPolicy =
+        registerOutput<
+          OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy?
+        >(
+          'defaultKeyAccessJustificationPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy
+                .fromMap,
+          ),
+        );
     organization = registerOutput<String>('organization');
   }
 }

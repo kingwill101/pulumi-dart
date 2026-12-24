@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An MX record.
-class MxRecord {
+class const MxRecord({
   /// The domain name of the mail host for this MX record.
-  final pulumi.Input<String?>? exchange;
+  final pulumi.Input<String?>? exchange,
+
   /// The preference value for this MX record.
-  final pulumi.Input<int?>? preference;
-
-  /// Creates a new [MxRecord].
-  /// [exchange] The domain name of the mail host for this MX record.
-  /// [preference] The preference value for this MX record.
-  const MxRecord({
-    this.exchange,
-    this.preference,
-  });
-
+  final pulumi.Input<int?>? preference,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exchange': ?exchange,
-      'preference': ?preference,
-    };
+    return <String, dynamic>{'exchange': ?exchange, 'preference': ?preference};
   }
 
-  factory MxRecord.fromMap(Map<String, dynamic> map) {
-    return MxRecord(
-      exchange: (() { final guardedValue = map['exchange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      preference: (() { final guardedValue = map['preference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exchange: pulumi.decodeOptionalInput(
+        map['exchange'],
+        pulumi.decodeString,
+      ),
+      preference: pulumi.decodeOptionalInput(
+        map['preference'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dependency_of_relationship_args.dart';
 import 'get_dependency_of_relationship_result.dart';
 import 'get_service_group_member_relationship_args.dart';
@@ -22,15 +23,18 @@ Future<GetDependencyOfRelationshipResult> getDependencyOfRelationship(
   return GetDependencyOfRelationshipResult.fromMap(result);
 }
 
-pulumi.Output<GetDependencyOfRelationshipResult> getDependencyOfRelationshipOutput(
+pulumi.Output<GetDependencyOfRelationshipResult>
+getDependencyOfRelationshipOutput(
   GetDependencyOfRelationshipArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relationships:getDependencyOfRelationship',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDependencyOfRelationshipResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relationships:getDependencyOfRelationship',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDependencyOfRelationshipResult.fromMap);
 }
 
 /// Get a ServiceGroupMemberRelationship
@@ -38,7 +42,8 @@ pulumi.Output<GetDependencyOfRelationshipResult> getDependencyOfRelationshipOutp
 /// Uses Azure REST API version 2023-09-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_relationships_get_service_group_member_relationship_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServiceGroupMemberRelationshipResult> getServiceGroupMemberRelationship(
+Future<GetServiceGroupMemberRelationshipResult>
+getServiceGroupMemberRelationship(
   GetServiceGroupMemberRelationshipArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51,13 +56,16 @@ Future<GetServiceGroupMemberRelationshipResult> getServiceGroupMemberRelationshi
   return GetServiceGroupMemberRelationshipResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceGroupMemberRelationshipResult> getServiceGroupMemberRelationshipOutput(
+pulumi.Output<GetServiceGroupMemberRelationshipResult>
+getServiceGroupMemberRelationshipOutput(
   GetServiceGroupMemberRelationshipArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relationships:getServiceGroupMemberRelationship',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceGroupMemberRelationshipResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relationships:getServiceGroupMemberRelationship',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceGroupMemberRelationshipResult.fromMap);
 }

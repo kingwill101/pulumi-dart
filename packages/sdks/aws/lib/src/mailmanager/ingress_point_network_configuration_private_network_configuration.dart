@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IngressPointNetworkConfigurationPrivateNetworkConfiguration {
+class const IngressPointNetworkConfigurationPrivateNetworkConfiguration({
   /// Identifier of the VPC endpoint to associate with the ingress point.
-  final pulumi.Input<String> vpcEndpointId;
-
-  /// Creates a new [IngressPointNetworkConfigurationPrivateNetworkConfiguration].
-  /// [vpcEndpointId] Identifier of the VPC endpoint to associate with the ingress point.
-  const IngressPointNetworkConfigurationPrivateNetworkConfiguration({
-    required this.vpcEndpointId,
-  });
-
+  required final pulumi.Input<String> vpcEndpointId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vpcEndpointId': vpcEndpointId,
-    };
+    return <String, dynamic>{'vpcEndpointId': vpcEndpointId};
   }
 
-  factory IngressPointNetworkConfigurationPrivateNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return IngressPointNetworkConfigurationPrivateNetworkConfiguration(
-      vpcEndpointId: pulumi.Input.fromValue(map['vpcEndpointId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vpcEndpointId: pulumi.decodeInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

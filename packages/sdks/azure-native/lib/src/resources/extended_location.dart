@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource extended location.
-class ExtendedLocation {
+class const ExtendedLocation({
   /// The extended location name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The extended location type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [ExtendedLocation].
-  /// [name] The extended location name.
-  /// [type] The extended location type.
-  const ExtendedLocation({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory ExtendedLocation.fromMap(Map<String, dynamic> map) {
-    return ExtendedLocation(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

@@ -6,64 +6,46 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PrimaryContact.
 /// {@endtemplate}
 /// {@macro pulumi_account_primary_contact_primary_contact_args_doc}
-class PrimaryContactArgs {
+class const PrimaryContactArgs({
   /// The ID of the target account when managing member accounts. Will manage current user's account by default if omitted.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The first line of the primary contact address.
-  final pulumi.Input<String> addressLine1;
+  required final pulumi.Input<String> addressLine1,
+
   /// The second line of the primary contact address, if any.
-  final pulumi.Input<String?>? addressLine2;
+  final pulumi.Input<String?>? addressLine2,
+
   /// The third line of the primary contact address, if any.
-  final pulumi.Input<String?>? addressLine3;
+  final pulumi.Input<String?>? addressLine3,
+
   /// The city of the primary contact address.
-  final pulumi.Input<String> city;
+  required final pulumi.Input<String> city,
+
   /// The name of the company associated with the primary contact information, if any.
-  final pulumi.Input<String?>? companyName;
+  final pulumi.Input<String?>? companyName,
+
   /// The ISO-3166 two-letter country code for the primary contact address.
-  final pulumi.Input<String> countryCode;
+  required final pulumi.Input<String> countryCode,
+
   /// The district or county of the primary contact address, if any.
-  final pulumi.Input<String?>? districtOrCounty;
+  final pulumi.Input<String?>? districtOrCounty,
+
   /// The full name of the primary contact address.
-  final pulumi.Input<String> fullName;
+  required final pulumi.Input<String> fullName,
+
   /// The phone number of the primary contact information. The number will be validated and, in some countries, checked for activation.
-  final pulumi.Input<String> phoneNumber;
+  required final pulumi.Input<String> phoneNumber,
+
   /// The postal code of the primary contact address.
-  final pulumi.Input<String> postalCode;
+  required final pulumi.Input<String> postalCode,
+
   /// The state or region of the primary contact address. This field is required in selected countries.
-  final pulumi.Input<String?>? stateOrRegion;
+  final pulumi.Input<String?>? stateOrRegion,
+
   /// The URL of the website associated with the primary contact information, if any.
-  final pulumi.Input<String?>? websiteUrl;
-
-  /// Creates a new [PrimaryContactArgs].
-  /// [accountId] The ID of the target account when managing member accounts. Will manage current user's account by default if omitted.
-  /// [addressLine1] The first line of the primary contact address.
-  /// [addressLine2] The second line of the primary contact address, if any.
-  /// [addressLine3] The third line of the primary contact address, if any.
-  /// [city] The city of the primary contact address.
-  /// [companyName] The name of the company associated with the primary contact information, if any.
-  /// [countryCode] The ISO-3166 two-letter country code for the primary contact address.
-  /// [districtOrCounty] The district or county of the primary contact address, if any.
-  /// [fullName] The full name of the primary contact address.
-  /// [phoneNumber] The phone number of the primary contact information. The number will be validated and, in some countries, checked for activation.
-  /// [postalCode] The postal code of the primary contact address.
-  /// [stateOrRegion] The state or region of the primary contact address. This field is required in selected countries.
-  /// [websiteUrl] The URL of the website associated with the primary contact information, if any.
-  const PrimaryContactArgs({
-    this.accountId,
-    required this.addressLine1,
-    this.addressLine2,
-    this.addressLine3,
-    required this.city,
-    this.companyName,
-    required this.countryCode,
-    this.districtOrCounty,
-    required this.fullName,
-    required this.phoneNumber,
-    required this.postalCode,
-    this.stateOrRegion,
-    this.websiteUrl,
-  });
-
+  final pulumi.Input<String?>? websiteUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -82,21 +64,45 @@ class PrimaryContactArgs {
     };
   }
 
-  factory PrimaryContactArgs.fromMap(Map<String, dynamic> map) {
-    return PrimaryContactArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      addressLine1: pulumi.Input.fromValue(map['addressLine1'] as String),
-      addressLine2: (() { final guardedValue = map['addressLine2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      addressLine3: (() { final guardedValue = map['addressLine3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      city: pulumi.Input.fromValue(map['city'] as String),
-      companyName: (() { final guardedValue = map['companyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      countryCode: pulumi.Input.fromValue(map['countryCode'] as String),
-      districtOrCounty: (() { final guardedValue = map['districtOrCounty']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fullName: pulumi.Input.fromValue(map['fullName'] as String),
-      phoneNumber: pulumi.Input.fromValue(map['phoneNumber'] as String),
-      postalCode: pulumi.Input.fromValue(map['postalCode'] as String),
-      stateOrRegion: (() { final guardedValue = map['stateOrRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      websiteUrl: (() { final guardedValue = map['websiteUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      addressLine1: pulumi.decodeInput(
+        map['addressLine1'],
+        pulumi.decodeString,
+      ),
+      addressLine2: pulumi.decodeOptionalInput(
+        map['addressLine2'],
+        pulumi.decodeString,
+      ),
+      addressLine3: pulumi.decodeOptionalInput(
+        map['addressLine3'],
+        pulumi.decodeString,
+      ),
+      city: pulumi.decodeInput(map['city'], pulumi.decodeString),
+      companyName: pulumi.decodeOptionalInput(
+        map['companyName'],
+        pulumi.decodeString,
+      ),
+      countryCode: pulumi.decodeInput(map['countryCode'], pulumi.decodeString),
+      districtOrCounty: pulumi.decodeOptionalInput(
+        map['districtOrCounty'],
+        pulumi.decodeString,
+      ),
+      fullName: pulumi.decodeInput(map['fullName'], pulumi.decodeString),
+      phoneNumber: pulumi.decodeInput(map['phoneNumber'], pulumi.decodeString),
+      postalCode: pulumi.decodeInput(map['postalCode'], pulumi.decodeString),
+      stateOrRegion: pulumi.decodeOptionalInput(
+        map['stateOrRegion'],
+        pulumi.decodeString,
+      ),
+      websiteUrl: pulumi.decodeOptionalInput(
+        map['websiteUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

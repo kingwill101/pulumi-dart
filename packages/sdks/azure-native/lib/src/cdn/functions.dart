@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_afdcustom_domain_args.dart';
 import 'get_afdcustom_domain_result.dart';
 import 'get_afdendpoint_args.dart';
@@ -76,11 +77,13 @@ pulumi.Output<GetAFDCustomDomainResult> getAFDCustomDomainOutput(
   GetAFDCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getAFDCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAFDCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getAFDCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAFDCustomDomainResult.fromMap);
 }
 
 /// Gets an existing AzureFrontDoor endpoint with the specified endpoint name under the specified subscription, resource group and profile.
@@ -107,11 +110,13 @@ pulumi.Output<GetAFDEndpointResult> getAFDEndpointOutput(
   GetAFDEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getAFDEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAFDEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getAFDEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAFDEndpointResult.fromMap);
 }
 
 /// Gets an existing origin within an origin group.
@@ -138,11 +143,13 @@ pulumi.Output<GetAFDOriginResult> getAFDOriginOutput(
   GetAFDOriginArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getAFDOrigin',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAFDOriginResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getAFDOrigin',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAFDOriginResult.fromMap);
 }
 
 /// Gets an existing origin group within a profile.
@@ -169,11 +176,13 @@ pulumi.Output<GetAFDOriginGroupResult> getAFDOriginGroupOutput(
   GetAFDOriginGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getAFDOriginGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAFDOriginGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getAFDOriginGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAFDOriginGroupResult.fromMap);
 }
 
 /// Gets an existing target group within a profile.
@@ -198,11 +207,13 @@ pulumi.Output<GetAFDTargetGroupResult> getAFDTargetGroupOutput(
   GetAFDTargetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getAFDTargetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAFDTargetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getAFDTargetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAFDTargetGroupResult.fromMap);
 }
 
 /// Gets an existing custom domain within an endpoint.
@@ -229,11 +240,13 @@ pulumi.Output<GetCustomDomainResult> getCustomDomainOutput(
   GetCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomDomainResult.fromMap);
 }
 
 /// Get a EdgeAction
@@ -260,11 +273,13 @@ pulumi.Output<GetEdgeActionResult> getEdgeActionOutput(
   GetEdgeActionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getEdgeAction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeActionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getEdgeAction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeActionResult.fromMap);
 }
 
 /// Get a EdgeActionExecutionFilter
@@ -287,15 +302,18 @@ Future<GetEdgeActionExecutionFilterResult> getEdgeActionExecutionFilter(
   return GetEdgeActionExecutionFilterResult.fromMap(result);
 }
 
-pulumi.Output<GetEdgeActionExecutionFilterResult> getEdgeActionExecutionFilterOutput(
+pulumi.Output<GetEdgeActionExecutionFilterResult>
+getEdgeActionExecutionFilterOutput(
   GetEdgeActionExecutionFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getEdgeActionExecutionFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeActionExecutionFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getEdgeActionExecutionFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeActionExecutionFilterResult.fromMap);
 }
 
 /// Get a EdgeActionVersion
@@ -322,11 +340,13 @@ pulumi.Output<GetEdgeActionVersionResult> getEdgeActionVersionOutput(
   GetEdgeActionVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getEdgeActionVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeActionVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getEdgeActionVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeActionVersionResult.fromMap);
 }
 
 /// Get the version code for the edge action version.
@@ -353,11 +373,13 @@ pulumi.Output<GetEdgeActionVersionCodeResult> getEdgeActionVersionCodeOutput(
   GetEdgeActionVersionCodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getEdgeActionVersionCode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeActionVersionCodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getEdgeActionVersionCode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeActionVersionCodeResult.fromMap);
 }
 
 /// Gets an existing CDN endpoint with the specified endpoint name under the specified subscription, resource group and profile.
@@ -384,11 +406,13 @@ pulumi.Output<GetEndpointResult> getEndpointOutput(
   GetEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointResult.fromMap);
 }
 
 /// Gets an existing KeyGroup within a profile.
@@ -415,11 +439,13 @@ pulumi.Output<GetKeyGroupResult> getKeyGroupOutput(
   GetKeyGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getKeyGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getKeyGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyGroupResult.fromMap);
 }
 
 /// Gets a knowledge source with the specified name within a web agent.
@@ -444,11 +470,13 @@ pulumi.Output<GetKnowledgeSourceResult> getKnowledgeSourceOutput(
   GetKnowledgeSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getKnowledgeSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKnowledgeSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getKnowledgeSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKnowledgeSourceResult.fromMap);
 }
 
 /// Gets an existing origin within an endpoint.
@@ -475,11 +503,13 @@ pulumi.Output<GetOriginResult> getOriginOutput(
   GetOriginArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getOrigin',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getOrigin',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginResult.fromMap);
 }
 
 /// Gets an existing origin group within an endpoint.
@@ -506,11 +536,13 @@ pulumi.Output<GetOriginGroupResult> getOriginGroupOutput(
   GetOriginGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getOriginGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getOriginGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginGroupResult.fromMap);
 }
 
 /// Retrieve protection policy with specified name within a resource group.
@@ -537,11 +569,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Gets an Azure Front Door Standard or Azure Front Door Premium or CDN profile with the specified profile name under the specified subscription and resource group.
@@ -568,11 +602,13 @@ pulumi.Output<GetProfileResult> getProfileOutput(
   GetProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfileResult.fromMap);
 }
 
 /// Gets an agent link (web agent association) within a CDN profile.
@@ -597,11 +633,13 @@ pulumi.Output<GetProfileAgentResult> getProfileAgentOutput(
   GetProfileAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getProfileAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfileAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getProfileAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfileAgentResult.fromMap);
 }
 
 /// Gets the supported optimization types for the current profile. A user can create an endpoint with an optimization type from the listed values.
@@ -611,7 +649,8 @@ pulumi.Output<GetProfileAgentResult> getProfileAgentOutput(
 /// Other available API versions: 2023-05-01, 2023-07-01-preview, 2024-02-01, 2024-05-01-preview, 2024-06-01-preview, 2024-09-01, 2025-01-01-preview, 2025-04-15, 2025-07-01-preview, 2025-09-01-preview, 2025-12-01, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cdn [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cdn_get_profile_supported_optimization_types_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProfileSupportedOptimizationTypesResult> getProfileSupportedOptimizationTypes(
+Future<GetProfileSupportedOptimizationTypesResult>
+getProfileSupportedOptimizationTypes(
   GetProfileSupportedOptimizationTypesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -624,15 +663,18 @@ Future<GetProfileSupportedOptimizationTypesResult> getProfileSupportedOptimizati
   return GetProfileSupportedOptimizationTypesResult.fromMap(result);
 }
 
-pulumi.Output<GetProfileSupportedOptimizationTypesResult> getProfileSupportedOptimizationTypesOutput(
+pulumi.Output<GetProfileSupportedOptimizationTypesResult>
+getProfileSupportedOptimizationTypesOutput(
   GetProfileSupportedOptimizationTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getProfileSupportedOptimizationTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfileSupportedOptimizationTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getProfileSupportedOptimizationTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfileSupportedOptimizationTypesResult.fromMap);
 }
 
 /// Gets an existing route with the specified route name under the specified subscription, resource group, profile, and AzureFrontDoor endpoint.
@@ -659,11 +701,13 @@ pulumi.Output<GetRouteResult> getRouteOutput(
   GetRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteResult.fromMap);
 }
 
 /// Gets an existing delivery rule within a rule set.
@@ -690,11 +734,13 @@ pulumi.Output<GetRuleResult> getRuleOutput(
   GetRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleResult.fromMap);
 }
 
 /// Gets an existing AzureFrontDoor rule set with the specified rule set name under the specified subscription, resource group and profile.
@@ -721,11 +767,13 @@ pulumi.Output<GetRuleSetResult> getRuleSetOutput(
   GetRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleSetResult.fromMap);
 }
 
 /// Gets an existing Secret within a profile.
@@ -752,11 +800,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Gets an existing security policy within a profile.
@@ -783,11 +833,13 @@ pulumi.Output<GetSecurityPolicyResult> getSecurityPolicyOutput(
   GetSecurityPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityPolicyResult.fromMap);
 }
 
 /// Gets an existing tunnel policy within a profile.
@@ -812,11 +864,13 @@ pulumi.Output<GetTunnelPolicyResult> getTunnelPolicyOutput(
   GetTunnelPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getTunnelPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTunnelPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getTunnelPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTunnelPolicyResult.fromMap);
 }
 
 /// Gets a web agent with the specified name within a resource group.
@@ -841,9 +895,11 @@ pulumi.Output<GetWebAgentResult> getWebAgentOutput(
   GetWebAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cdn:getWebAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cdn:getWebAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAgentResult.fromMap);
 }

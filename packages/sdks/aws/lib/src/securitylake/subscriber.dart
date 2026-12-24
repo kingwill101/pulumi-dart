@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscriber_args.dart';
 import 'subscriber_source.dart';
 import 'subscriber_state.dart';
@@ -485,32 +486,46 @@ import 'subscriber_timeouts.dart';
 class Subscriber extends pulumi.CustomResource {
   /// The Amazon S3 or Lake Formation access type.
   late final pulumi.Output<String> accessType;
+
   /// The ARN of the subscriber.
   late final pulumi.Output<String> arn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN which uniquely defines the AWS RAM resource share. Before accepting the RAM resource share invitation, you can view details related to the RAM resource share.
   late final pulumi.Output<String> resourceShareArn;
+
   /// The name of the resource share.
   late final pulumi.Output<String> resourceShareName;
+
   /// The ARN of the IAM role to be used by the entity putting logs into your custom source partition.
   late final pulumi.Output<String> roleArn;
+
   /// The ARN for the Amazon Security Lake Amazon S3 bucket.
   late final pulumi.Output<String> s3BucketArn;
+
   /// The supported AWS services from which logs and events are collected. Security Lake supports log and event collection for natively supported AWS services. See `source` Blocks below.
   late final pulumi.Output<List<SubscriberSource>> sources;
+
   /// The description for your subscriber account in Security Lake.
   late final pulumi.Output<String?> subscriberDescription;
+
   /// The subscriber endpoint to which exception messages are posted.
   late final pulumi.Output<String> subscriberEndpoint;
+
   /// The AWS identity used to access your data. See `subscriberIdentity` Block below.
   late final pulumi.Output<SubscriberSubscriberIdentity> subscriberIdentity;
+
   /// The name of your Security Lake subscriber account.
   late final pulumi.Output<String?> subscriberName;
+
   /// The subscriber status of the Amazon Security Lake subscriber account.
   late final pulumi.Output<String> subscriberStatus;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<SubscriberTimeouts?> timeouts;
@@ -524,11 +539,11 @@ class Subscriber extends pulumi.CustomResource {
     SubscriberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securitylake/subscriber:Subscriber',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:securitylake/subscriber:Subscriber',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accessType = registerOutput<String>('accessType');
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
@@ -536,15 +551,43 @@ class Subscriber extends pulumi.CustomResource {
     resourceShareName = registerOutput<String>('resourceShareName');
     roleArn = registerOutput<String>('roleArn');
     s3BucketArn = registerOutput<String>('s3BucketArn');
-    sources = registerOutput<List<SubscriberSource>>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriberSource>(guardedValue, (value) => SubscriberSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sources = registerOutput<List<SubscriberSource>>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubscriberSource.fromMap),
+      ),
+    );
     subscriberDescription = registerOutput<String?>('subscriberDescription');
     subscriberEndpoint = registerOutput<String>('subscriberEndpoint');
-    subscriberIdentity = registerOutput<SubscriberSubscriberIdentity>('subscriberIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriberSubscriberIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subscriberIdentity = registerOutput<SubscriberSubscriberIdentity>(
+      'subscriberIdentity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriberSubscriberIdentity.fromMap,
+      ),
+    );
     subscriberName = registerOutput<String?>('subscriberName');
     subscriberStatus = registerOutput<String>('subscriberStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<SubscriberTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriberTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<SubscriberTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriberTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Subscriber] resource's state with the given [name] and [id].
@@ -566,11 +609,11 @@ class Subscriber extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:securitylake/subscriber:Subscriber',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:securitylake/subscriber:Subscriber',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessType = registerOutput<String>('accessType');
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
@@ -578,15 +621,43 @@ class Subscriber extends pulumi.CustomResource {
     resourceShareName = registerOutput<String>('resourceShareName');
     roleArn = registerOutput<String>('roleArn');
     s3BucketArn = registerOutput<String>('s3BucketArn');
-    sources = registerOutput<List<SubscriberSource>>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriberSource>(guardedValue, (value) => SubscriberSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sources = registerOutput<List<SubscriberSource>>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubscriberSource.fromMap),
+      ),
+    );
     subscriberDescription = registerOutput<String?>('subscriberDescription');
     subscriberEndpoint = registerOutput<String>('subscriberEndpoint');
-    subscriberIdentity = registerOutput<SubscriberSubscriberIdentity>('subscriberIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriberSubscriberIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subscriberIdentity = registerOutput<SubscriberSubscriberIdentity>(
+      'subscriberIdentity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriberSubscriberIdentity.fromMap,
+      ),
+    );
     subscriberName = registerOutput<String?>('subscriberName');
     subscriberStatus = registerOutput<String>('subscriberStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<SubscriberTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriberTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<SubscriberTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriberTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Subscriber] resource.
@@ -605,14 +676,42 @@ class Subscriber extends pulumi.CustomResource {
     resourceShareName = registerOutput<String>('resourceShareName');
     roleArn = registerOutput<String>('roleArn');
     s3BucketArn = registerOutput<String>('s3BucketArn');
-    sources = registerOutput<List<SubscriberSource>>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriberSource>(guardedValue, (value) => SubscriberSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sources = registerOutput<List<SubscriberSource>>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubscriberSource.fromMap),
+      ),
+    );
     subscriberDescription = registerOutput<String?>('subscriberDescription');
     subscriberEndpoint = registerOutput<String>('subscriberEndpoint');
-    subscriberIdentity = registerOutput<SubscriberSubscriberIdentity>('subscriberIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriberSubscriberIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subscriberIdentity = registerOutput<SubscriberSubscriberIdentity>(
+      'subscriberIdentity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriberSubscriberIdentity.fromMap,
+      ),
+    );
     subscriberName = registerOutput<String?>('subscriberName');
     subscriberStatus = registerOutput<String>('subscriberStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<SubscriberTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriberTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<SubscriberTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriberTimeouts.fromMap),
+    );
   }
 }

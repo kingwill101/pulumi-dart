@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Weight report mode. used for weighted Load Balancing.
-enum HTTPSHealthCheckWeightReportMode implements pulumi.PulumiEnum<String> {
+enum HTTPSHealthCheckWeightReportMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disable("DISABLE"),
   dryRun("DRY_RUN"),
   enable("ENABLE");
 
-  const HTTPSHealthCheckWeightReportMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HTTPSHealthCheckWeightReportMode fromValue(String value) {
-    for (final item in HTTPSHealthCheckWeightReportMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HTTPSHealthCheckWeightReportMode value: $value');
-  }
+  static HTTPSHealthCheckWeightReportMode fromValue(String value) =>
+      switch (value) {
+        "DISABLE" => .disable,
+        "DRY_RUN" => .dryRun,
+        "ENABLE" => .enable,
+        _ => throw ArgumentError(
+          'Unknown HTTPSHealthCheckWeightReportMode value: $value',
+        ),
+      };
 }

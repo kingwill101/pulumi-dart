@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'datastore_args.dart';
 import 'datastore_datastore_config.dart';
 import 'datastore_state.dart';
@@ -894,9 +895,11 @@ import 'datastore_state.dart';
 class Datastore extends pulumi.CustomResource {
   /// The time at which the datastore was created in milliseconds since the epoch.
   late final pulumi.Output<String> createTime;
+
   /// Configuration of the datastore target.
   /// Structure is documented below.
   late final pulumi.Output<DatastoreDatastoreConfig> datastoreConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -904,20 +907,27 @@ class Datastore extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name for the datastore.
   late final pulumi.Output<String> displayName;
+
   /// The time at which the datastore was last updated in milliseconds since the epoch.
   late final pulumi.Output<String> lastUpdateTime;
+
   /// The server-assigned UUID identifier for the datastore. Extracted
   /// from the `self` field in the API response.
   late final pulumi.Output<String> name;
+
   /// The Apigee organization name.
   late final pulumi.Output<String> org;
+
   /// The Apigee Organization associated with the Apigee datastore,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// The resource link for the datastore, including the full API path.
   late final pulumi.Output<String> self;
+
   /// The type of target for the datastore. Must be `gcs` for Google
   /// Cloud Storage or `bigquery` for BigQuery.
   late final pulumi.Output<String> targetType;
@@ -931,13 +941,17 @@ class Datastore extends pulumi.CustomResource {
     DatastoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/datastore:Datastore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/datastore:Datastore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    datastoreConfig = registerOutput<DatastoreDatastoreConfig>('datastoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatastoreDatastoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datastoreConfig = registerOutput<DatastoreDatastoreConfig>(
+      'datastoreConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatastoreDatastoreConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     lastUpdateTime = registerOutput<String>('lastUpdateTime');
@@ -967,13 +981,17 @@ class Datastore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/datastore:Datastore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/datastore:Datastore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    datastoreConfig = registerOutput<DatastoreDatastoreConfig>('datastoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatastoreDatastoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datastoreConfig = registerOutput<DatastoreDatastoreConfig>(
+      'datastoreConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatastoreDatastoreConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     lastUpdateTime = registerOutput<String>('lastUpdateTime');
@@ -994,11 +1012,15 @@ class Datastore extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    datastoreConfig = registerOutput<DatastoreDatastoreConfig>('datastoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatastoreDatastoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    datastoreConfig = registerOutput<DatastoreDatastoreConfig>(
+      'datastoreConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatastoreDatastoreConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     lastUpdateTime = registerOutput<String>('lastUpdateTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     org = registerOutput<String>('org');
     orgId = registerOutput<String>('orgId');
     self = registerOutput<String>('self');

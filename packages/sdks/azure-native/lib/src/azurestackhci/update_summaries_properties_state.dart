@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Overall update state of the stamp.
-enum UpdateSummariesPropertiesState implements pulumi.PulumiEnum<String> {
+enum UpdateSummariesPropertiesState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueAppliedSuccessfully("AppliedSuccessfully"),
   valueUpdateAvailable("UpdateAvailable"),
@@ -11,16 +12,18 @@ enum UpdateSummariesPropertiesState implements pulumi.PulumiEnum<String> {
   valuePreparationInProgress("PreparationInProgress"),
   valuePreparationFailed("PreparationFailed");
 
-  const UpdateSummariesPropertiesState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UpdateSummariesPropertiesState fromValue(String value) {
-    for (final item in UpdateSummariesPropertiesState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UpdateSummariesPropertiesState value: $value');
-  }
+  static UpdateSummariesPropertiesState fromValue(String value) =>
+      switch (value) {
+        "Unknown" => .valueUnknown,
+        "AppliedSuccessfully" => .valueAppliedSuccessfully,
+        "UpdateAvailable" => .valueUpdateAvailable,
+        "UpdateInProgress" => .valueUpdateInProgress,
+        "UpdateFailed" => .valueUpdateFailed,
+        "NeedsAttention" => .valueNeedsAttention,
+        "PreparationInProgress" => .valuePreparationInProgress,
+        "PreparationFailed" => .valuePreparationFailed,
+        _ => throw ArgumentError(
+          'Unknown UpdateSummariesPropertiesState value: $value',
+        ),
+      };
 }

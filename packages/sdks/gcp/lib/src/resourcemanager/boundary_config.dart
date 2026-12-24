@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'boundary_config_args.dart';
 import 'boundary_config_state.dart';
 
@@ -378,17 +379,21 @@ class BoundaryConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A checksum computed by the server based on the value of other fields. May
   /// be sent on update requests to ensure the client has an up-to-date value
   /// before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The unique resource name of the BoundaryConfig, in the form
   /// `organizations/{organization_id}/boundaryConfig` or
   /// `folders/{folder_id}/boundaryConfig`.
   late final pulumi.Output<String> name;
+
   /// The parent resource whose BoundaryConfig this is. Must be of the form
   /// `organizations/{organization_id}` or `folders/{folder_id}`.
   late final pulumi.Output<String> parent;
+
   /// The namespaced name of the partitioning tag key, in the form
   /// `{parent_id}/{tag_key_short_name}`, for example `123456789012/env`.
   /// Boundaries under this parent filter projects on this tag key.
@@ -399,6 +404,7 @@ class BoundaryConfig extends pulumi.CustomResource {
   /// use the namespaced form, for example
   /// `google_tags_tag_key.example.namespaced_name`.
   late final pulumi.Output<String> tagKey;
+
   /// The most recent time this BoundaryConfig was modified.
   late final pulumi.Output<String> updateTime;
 
@@ -411,11 +417,11 @@ class BoundaryConfig extends pulumi.CustomResource {
     BoundaryConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/boundaryConfig:BoundaryConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:resourcemanager/boundaryConfig:BoundaryConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
@@ -443,11 +449,11 @@ class BoundaryConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/boundaryConfig:BoundaryConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:resourcemanager/boundaryConfig:BoundaryConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
@@ -467,7 +473,7 @@ class BoundaryConfig extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     tagKey = registerOutput<String>('tagKey');
     updateTime = registerOutput<String>('updateTime');

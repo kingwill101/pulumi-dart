@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listSessionHostSingleRegistrationTokens.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_list_session_host_single_registration_tokens_args_doc}
-class ListSessionHostSingleRegistrationTokensArgs {
+class const ListSessionHostSingleRegistrationTokensArgs({
   /// Expiration time of the registration token in UTC.
-  final pulumi.Input<String> expirationTimeInUtc;
+  required final pulumi.Input<String> expirationTimeInUtc,
+
   /// The name of the host pool within the specified resource group
-  final pulumi.Input<String> hostPoolName;
+  required final pulumi.Input<String> hostPoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the session host within the specified host pool
-  final pulumi.Input<String> sessionHostName;
-
-  /// Creates a new [ListSessionHostSingleRegistrationTokensArgs].
-  /// [expirationTimeInUtc] Expiration time of the registration token in UTC.
-  /// [hostPoolName] The name of the host pool within the specified resource group
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sessionHostName] The name of the session host within the specified host pool
-  const ListSessionHostSingleRegistrationTokensArgs({
-    required this.expirationTimeInUtc,
-    required this.hostPoolName,
-    required this.resourceGroupName,
-    required this.sessionHostName,
-  });
-
+  required final pulumi.Input<String> sessionHostName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationTimeInUtc': expirationTimeInUtc,
@@ -37,12 +28,24 @@ class ListSessionHostSingleRegistrationTokensArgs {
     };
   }
 
-  factory ListSessionHostSingleRegistrationTokensArgs.fromMap(Map<String, dynamic> map) {
-    return ListSessionHostSingleRegistrationTokensArgs(
-      expirationTimeInUtc: pulumi.Input.fromValue(map['expirationTimeInUtc'] as String),
-      hostPoolName: pulumi.Input.fromValue(map['hostPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sessionHostName: pulumi.Input.fromValue(map['sessionHostName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationTimeInUtc: pulumi.decodeInput(
+        map['expirationTimeInUtc'],
+        pulumi.decodeString,
+      ),
+      hostPoolName: pulumi.decodeInput(
+        map['hostPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sessionHostName: pulumi.decodeInput(
+        map['sessionHostName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

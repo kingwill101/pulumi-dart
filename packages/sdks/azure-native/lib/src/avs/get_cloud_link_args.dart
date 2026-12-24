@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudLink.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_cloud_link_args_doc}
-class GetCloudLinkArgs {
+class const GetCloudLinkArgs({
   /// Name of the cloud link.
-  final pulumi.Input<String> cloudLinkName;
+  required final pulumi.Input<String> cloudLinkName,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudLinkArgs].
-  /// [cloudLinkName] Name of the cloud link.
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCloudLinkArgs({
-    required this.cloudLinkName,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudLinkName': cloudLinkName,
@@ -32,11 +24,20 @@ class GetCloudLinkArgs {
     };
   }
 
-  factory GetCloudLinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudLinkArgs(
-      cloudLinkName: pulumi.Input.fromValue(map['cloudLinkName'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudLinkName: pulumi.decodeInput(
+        map['cloudLinkName'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

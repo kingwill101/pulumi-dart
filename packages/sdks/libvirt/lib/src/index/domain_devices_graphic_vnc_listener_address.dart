@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesGraphicVncListenerAddress {
+class const DomainDevicesGraphicVncListenerAddress({
   /// Sets the actual network address where the Spice listener will accept connections.
-  final pulumi.Input<String?>? address;
-
-  /// Creates a new [DomainDevicesGraphicVncListenerAddress].
-  /// [address] Sets the actual network address where the Spice listener will accept connections.
-  const DomainDevicesGraphicVncListenerAddress({
-    this.address,
-  });
-
+  final pulumi.Input<String?>? address,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-    };
+    return <String, dynamic>{'address': ?address};
   }
 
-  factory DomainDevicesGraphicVncListenerAddress.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesGraphicVncListenerAddress(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
     );
   }
 }

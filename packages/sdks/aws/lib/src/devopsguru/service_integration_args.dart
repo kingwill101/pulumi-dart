@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_integration_kms_server_side_encryption.dart';
 import 'service_integration_logs_anomaly_detection.dart';
 import 'service_integration_ops_center.dart';
@@ -9,43 +10,57 @@ import 'service_integration_ops_center.dart';
 /// The set of arguments for ServiceIntegration.
 /// {@endtemplate}
 /// {@macro pulumi_devopsguru_service_integration_service_integration_args_doc}
-class ServiceIntegrationArgs {
+class const ServiceIntegrationArgs({
   /// Information about whether DevOps Guru is configured to encrypt server-side data using KMS. See `kmsServerSideEncryption` below.
-  final pulumi.Input<ServiceIntegrationKmsServerSideEncryption> kmsServerSideEncryption;
+  required final pulumi.Input<ServiceIntegrationKmsServerSideEncryption>
+  kmsServerSideEncryption,
+
   /// Information about whether DevOps Guru is configured to perform log anomaly detection on Amazon CloudWatch log groups. See `logsAnomalyDetection` below.
-  final pulumi.Input<ServiceIntegrationLogsAnomalyDetection> logsAnomalyDetection;
+  required final pulumi.Input<ServiceIntegrationLogsAnomalyDetection>
+  logsAnomalyDetection,
+
   /// Information about whether DevOps Guru is configured to create an OpsItem in AWS Systems Manager OpsCenter for each created insight. See `opsCenter` below.
-  final pulumi.Input<ServiceIntegrationOpsCenter> opsCenter;
+  required final pulumi.Input<ServiceIntegrationOpsCenter> opsCenter,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ServiceIntegrationArgs].
-  /// [kmsServerSideEncryption] Information about whether DevOps Guru is configured to encrypt server-side data using KMS. See `kmsServerSideEncryption` below.
-  /// [logsAnomalyDetection] Information about whether DevOps Guru is configured to perform log anomaly detection on Amazon CloudWatch log groups. See `logsAnomalyDetection` below.
-  /// [opsCenter] Information about whether DevOps Guru is configured to create an OpsItem in AWS Systems Manager OpsCenter for each created insight. See `opsCenter` below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ServiceIntegrationArgs({
-    required this.kmsServerSideEncryption,
-    required this.logsAnomalyDetection,
-    required this.opsCenter,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'kmsServerSideEncryption': pulumi.Input.mapInputValue<ServiceIntegrationKmsServerSideEncryption, Map<String, dynamic>>(kmsServerSideEncryption, (value) => value.toMap()),
-      'logsAnomalyDetection': pulumi.Input.mapInputValue<ServiceIntegrationLogsAnomalyDetection, Map<String, dynamic>>(logsAnomalyDetection, (value) => value.toMap()),
-      'opsCenter': pulumi.Input.mapInputValue<ServiceIntegrationOpsCenter, Map<String, dynamic>>(opsCenter, (value) => value.toMap()),
+      'kmsServerSideEncryption':
+          pulumi.Input.mapInputValue<
+            ServiceIntegrationKmsServerSideEncryption,
+            Map<String, dynamic>
+          >(kmsServerSideEncryption, (value) => value.toMap()),
+      'logsAnomalyDetection':
+          pulumi.Input.mapInputValue<
+            ServiceIntegrationLogsAnomalyDetection,
+            Map<String, dynamic>
+          >(logsAnomalyDetection, (value) => value.toMap()),
+      'opsCenter':
+          pulumi.Input.mapInputValue<
+            ServiceIntegrationOpsCenter,
+            Map<String, dynamic>
+          >(opsCenter, (value) => value.toMap()),
       'region': ?region,
     };
   }
 
-  factory ServiceIntegrationArgs.fromMap(Map<String, dynamic> map) {
-    return ServiceIntegrationArgs(
-      kmsServerSideEncryption: pulumi.Input.fromValue(ServiceIntegrationKmsServerSideEncryption.fromMap((map['kmsServerSideEncryption']! as Map).cast<String, dynamic>())),
-      logsAnomalyDetection: pulumi.Input.fromValue(ServiceIntegrationLogsAnomalyDetection.fromMap((map['logsAnomalyDetection']! as Map).cast<String, dynamic>())),
-      opsCenter: pulumi.Input.fromValue(ServiceIntegrationOpsCenter.fromMap((map['opsCenter']! as Map).cast<String, dynamic>())),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsServerSideEncryption: pulumi.decodeObjectInput(
+        map['kmsServerSideEncryption'],
+        ServiceIntegrationKmsServerSideEncryption.fromMap,
+      ),
+      logsAnomalyDetection: pulumi.decodeObjectInput(
+        map['logsAnomalyDetection'],
+        ServiceIntegrationLogsAnomalyDetection.fromMap,
+      ),
+      opsCenter: pulumi.decodeObjectInput(
+        map['opsCenter'],
+        ServiceIntegrationOpsCenter.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

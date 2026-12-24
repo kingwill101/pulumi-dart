@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublishedVersion.
 /// {@endtemplate}
 /// {@macro pulumi_blueprint_get_published_version_get_published_version_args_doc}
-class GetPublishedVersionArgs {
+class const GetPublishedVersionArgs({
   /// The name of the Blueprint Definition
-  final pulumi.Input<String> blueprintName;
+  required final pulumi.Input<String> blueprintName,
+
   /// The ID of the Management Group / Subscription where this Blueprint Definition is stored.
-  final pulumi.Input<String> scopeId;
+  required final pulumi.Input<String> scopeId,
+
   /// The Version name of the Published Version of the Blueprint Definition
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetPublishedVersionArgs].
-  /// [blueprintName] The name of the Blueprint Definition
-  /// [scopeId] The ID of the Management Group / Subscription where this Blueprint Definition is stored.
-  /// [version] The Version name of the Published Version of the Blueprint Definition
-  const GetPublishedVersionArgs({
-    required this.blueprintName,
-    required this.scopeId,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blueprintName': blueprintName,
@@ -32,11 +24,14 @@ class GetPublishedVersionArgs {
     };
   }
 
-  factory GetPublishedVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublishedVersionArgs(
-      blueprintName: pulumi.Input.fromValue(map['blueprintName'] as String),
-      scopeId: pulumi.Input.fromValue(map['scopeId'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blueprintName: pulumi.decodeInput(
+        map['blueprintName'],
+        pulumi.decodeString,
+      ),
+      scopeId: pulumi.decodeInput(map['scopeId'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

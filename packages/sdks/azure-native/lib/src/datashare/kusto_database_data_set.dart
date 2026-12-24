@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kusto_database_data_set_args.dart';
 import 'system_data_response.dart';
 
@@ -1013,21 +1014,29 @@ import 'system_data_response.dart';
 class KustoDatabaseDataSet extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Unique id for identifying a data set resource
   late final pulumi.Output<String> dataSetId;
+
   /// Kind of data set.
   /// Expected value is 'KustoDatabase'.
   late final pulumi.Output<String> kind;
+
   /// Resource id of the kusto database.
   late final pulumi.Output<String> kustoDatabaseResourceId;
+
   /// Location of the kusto cluster.
   late final pulumi.Output<String> location;
+
   /// Name of the azure resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the kusto database data set.
   late final pulumi.Output<String> provisioningState;
+
   /// System Data of the Azure resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Type of the azure resource
   late final pulumi.Output<String> type;
 
@@ -1040,11 +1049,11 @@ class KustoDatabaseDataSet extends pulumi.CustomResource {
     KustoDatabaseDataSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datashare:KustoDatabaseDataSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datashare:KustoDatabaseDataSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     dataSetId = registerOutput<String>('dataSetId');
     kind = registerOutput<String>('kind');
@@ -1052,7 +1061,11 @@ class KustoDatabaseDataSet extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1070,9 +1083,13 @@ class KustoDatabaseDataSet extends pulumi.CustomResource {
     kind = registerOutput<String>('kind');
     kustoDatabaseResourceId = registerOutput<String>('kustoDatabaseResourceId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'keyvaluestore_keys_exclusive_args.dart';
 import 'keyvaluestore_keys_exclusive_resource_key_value_pair.dart';
 import 'keyvaluestore_keys_exclusive_state.dart';
@@ -310,11 +311,17 @@ class KeyvaluestoreKeysExclusive extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> keyValueStoreArn;
+
   /// Maximum resource key values pairs that will update in a single API request. AWS has a default quota of 50 keys or a 3 MB payload, whichever is reached first. Defaults to `50`.
   late final pulumi.Output<int> maxBatchSize;
+
   /// A list of all resource key value pairs associated with the KeyValueStore.
   /// See `resourceKeyValuePair` below.
-  late final pulumi.Output<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?> resourceKeyValuePairs;
+  late final pulumi.Output<
+    List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?
+  >
+  resourceKeyValuePairs;
+
   /// Total size of the Key Value Store in bytes.
   late final pulumi.Output<int> totalSizeInBytes;
 
@@ -327,14 +334,24 @@ class KeyvaluestoreKeysExclusive extends pulumi.CustomResource {
     KeyvaluestoreKeysExclusiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/keyvaluestoreKeysExclusive:KeyvaluestoreKeysExclusive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/keyvaluestoreKeysExclusive:KeyvaluestoreKeysExclusive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     keyValueStoreArn = registerOutput<String>('keyValueStoreArn');
     maxBatchSize = registerOutput<int>('maxBatchSize');
-    resourceKeyValuePairs = registerOutput<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?>('resourceKeyValuePairs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyvaluestoreKeysExclusiveResourceKeyValuePair>(guardedValue, (value) => KeyvaluestoreKeysExclusiveResourceKeyValuePair.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceKeyValuePairs =
+        registerOutput<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?>(
+          'resourceKeyValuePairs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KeyvaluestoreKeysExclusiveResourceKeyValuePair.fromMap,
+            ),
+          ),
+        );
     totalSizeInBytes = registerOutput<int>('totalSizeInBytes');
   }
 
@@ -357,14 +374,24 @@ class KeyvaluestoreKeysExclusive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/keyvaluestoreKeysExclusive:KeyvaluestoreKeysExclusive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/keyvaluestoreKeysExclusive:KeyvaluestoreKeysExclusive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     keyValueStoreArn = registerOutput<String>('keyValueStoreArn');
     maxBatchSize = registerOutput<int>('maxBatchSize');
-    resourceKeyValuePairs = registerOutput<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?>('resourceKeyValuePairs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyvaluestoreKeysExclusiveResourceKeyValuePair>(guardedValue, (value) => KeyvaluestoreKeysExclusiveResourceKeyValuePair.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceKeyValuePairs =
+        registerOutput<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?>(
+          'resourceKeyValuePairs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KeyvaluestoreKeysExclusiveResourceKeyValuePair.fromMap,
+            ),
+          ),
+        );
     totalSizeInBytes = registerOutput<int>('totalSizeInBytes');
   }
 
@@ -379,7 +406,17 @@ class KeyvaluestoreKeysExclusive extends pulumi.CustomResource {
       ) {
     keyValueStoreArn = registerOutput<String>('keyValueStoreArn');
     maxBatchSize = registerOutput<int>('maxBatchSize');
-    resourceKeyValuePairs = registerOutput<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?>('resourceKeyValuePairs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyvaluestoreKeysExclusiveResourceKeyValuePair>(guardedValue, (value) => KeyvaluestoreKeysExclusiveResourceKeyValuePair.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceKeyValuePairs =
+        registerOutput<List<KeyvaluestoreKeysExclusiveResourceKeyValuePair>?>(
+          'resourceKeyValuePairs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KeyvaluestoreKeysExclusiveResourceKeyValuePair.fromMap,
+            ),
+          ),
+        );
     totalSizeInBytes = registerOutput<int>('totalSizeInBytes');
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ClusterPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_msk_cluster_policy_cluster_policy_args_doc}
-class ClusterPolicyArgs {
+class const ClusterPolicyArgs({
   /// ARN that uniquely identifies the cluster.
-  final pulumi.Input<String> clusterArn;
+  required final pulumi.Input<String> clusterArn,
+
   /// Resource policy for cluster.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ClusterPolicyArgs].
-  /// [clusterArn] ARN that uniquely identifies the cluster.
-  /// [policy] Resource policy for cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ClusterPolicyArgs({
-    required this.clusterArn,
-    required this.policy,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterArn': clusterArn,
@@ -32,11 +24,11 @@ class ClusterPolicyArgs {
     };
   }
 
-  factory ClusterPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterPolicyArgs(
-      clusterArn: pulumi.Input.fromValue(map['clusterArn'] as String),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterArn: pulumi.decodeInput(map['clusterArn'], pulumi.decodeString),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

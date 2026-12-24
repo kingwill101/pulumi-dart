@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiPersistentResourceResourceRuntime {
+class const AiPersistentResourceResourceRuntime({
   /// (Output)
   /// URIs for user to connect to the Cluster.
   /// Example:
@@ -10,23 +10,18 @@ class AiPersistentResourceResourceRuntime {
   /// "RAY_HEAD_NODE_INTERNAL_IP": "head-node-IP:10001"
   /// "RAY_DASHBOARD_URI": "ray-dashboard-address:8888"
   /// }
-  final pulumi.Input<Map<String, String>?>? accessUris;
-
-  /// Creates a new [AiPersistentResourceResourceRuntime].
-  /// [accessUris] (Output)
-  const AiPersistentResourceResourceRuntime({
-    this.accessUris,
-  });
-
+  final pulumi.Input<Map<String, String>?>? accessUris,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accessUris': ?accessUris,
-    };
+    return <String, dynamic>{'accessUris': ?accessUris};
   }
 
-  factory AiPersistentResourceResourceRuntime.fromMap(Map<String, dynamic> map) {
-    return AiPersistentResourceResourceRuntime(
-      accessUris: (() { final guardedValue = map['accessUris']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessUris: pulumi.decodeOptionalInput(
+        map['accessUris'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

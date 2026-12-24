@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTransferJob.
 /// {@endtemplate}
 /// {@macro pulumi_storagetransfer_v1_get_transfer_job_args_doc}
-class GetTransferJobArgs {
-  final pulumi.Input<String> projectId;
-  final pulumi.Input<String> transferJobId;
-
-  /// Creates a new [GetTransferJobArgs].
-  /// [projectId] Required.
-  /// [transferJobId] Required.
-  const GetTransferJobArgs({
-    required this.projectId,
-    required this.transferJobId,
-  });
-
+class const GetTransferJobArgs({
+  required final pulumi.Input<String> projectId,
+  required final pulumi.Input<String> transferJobId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'projectId': projectId,
@@ -25,10 +17,13 @@ class GetTransferJobArgs {
     };
   }
 
-  factory GetTransferJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetTransferJobArgs(
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      transferJobId: pulumi.Input.fromValue(map['transferJobId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      transferJobId: pulumi.decodeInput(
+        map['transferJobId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

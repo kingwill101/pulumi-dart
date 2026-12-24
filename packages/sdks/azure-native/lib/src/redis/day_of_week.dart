@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Day of the week when a cache can be patched.
-enum DayOfWeek implements pulumi.PulumiEnum<String> {
+enum DayOfWeek(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   monday("Monday"),
   tuesday("Tuesday"),
   wednesday("Wednesday"),
@@ -12,16 +13,16 @@ enum DayOfWeek implements pulumi.PulumiEnum<String> {
   everyday("Everyday"),
   weekend("Weekend");
 
-  const DayOfWeek(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DayOfWeek fromValue(String value) {
-    for (final item in DayOfWeek.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DayOfWeek value: $value');
-  }
+  static DayOfWeek fromValue(String value) => switch (value) {
+    "Monday" => .monday,
+    "Tuesday" => .tuesday,
+    "Wednesday" => .wednesday,
+    "Thursday" => .thursday,
+    "Friday" => .friday,
+    "Saturday" => .saturday,
+    "Sunday" => .sunday,
+    "Everyday" => .everyday,
+    "Weekend" => .weekend,
+    _ => throw ArgumentError('Unknown DayOfWeek value: $value'),
+  };
 }

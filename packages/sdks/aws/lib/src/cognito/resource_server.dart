@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_server_args.dart';
 import 'resource_server_scope.dart';
 import 'resource_server_state.dart';
@@ -349,14 +350,19 @@ import 'resource_server_state.dart';
 class ResourceServer extends pulumi.CustomResource {
   /// An identifier for the resource server.
   late final pulumi.Output<String> identifier;
+
   /// A name for the resource server.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A list of all scopes configured for this resource server in the format identifier/scope_name.
   late final pulumi.Output<List<String>> scopeIdentifiers;
+
   /// A list of Authorization Scope.
   late final pulumi.Output<List<ResourceServerScope>?> scopes;
+
   /// User pool the client belongs to.
   late final pulumi.Output<String> userPoolId;
 
@@ -369,16 +375,28 @@ class ResourceServer extends pulumi.CustomResource {
     ResourceServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/resourceServer:ResourceServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cognito/resourceServer:ResourceServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     identifier = registerOutput<String>('identifier');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scopeIdentifiers = registerOutput<List<String>>('scopeIdentifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopes = registerOutput<List<ResourceServerScope>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceServerScope>(guardedValue, (value) => ResourceServerScope.fromMap((value as Map).cast<String, dynamic>())); });
+    scopeIdentifiers = registerOutput<List<String>>(
+      'scopeIdentifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopes = registerOutput<List<ResourceServerScope>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceServerScope.fromMap),
+      ),
+    );
     userPoolId = registerOutput<String>('userPoolId');
   }
 
@@ -401,16 +419,28 @@ class ResourceServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/resourceServer:ResourceServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cognito/resourceServer:ResourceServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     identifier = registerOutput<String>('identifier');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scopeIdentifiers = registerOutput<List<String>>('scopeIdentifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopes = registerOutput<List<ResourceServerScope>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceServerScope>(guardedValue, (value) => ResourceServerScope.fromMap((value as Map).cast<String, dynamic>())); });
+    scopeIdentifiers = registerOutput<List<String>>(
+      'scopeIdentifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopes = registerOutput<List<ResourceServerScope>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceServerScope.fromMap),
+      ),
+    );
     userPoolId = registerOutput<String>('userPoolId');
   }
 
@@ -424,10 +454,22 @@ class ResourceServer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     identifier = registerOutput<String>('identifier');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scopeIdentifiers = registerOutput<List<String>>('scopeIdentifiers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopes = registerOutput<List<ResourceServerScope>?>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceServerScope>(guardedValue, (value) => ResourceServerScope.fromMap((value as Map).cast<String, dynamic>())); });
+    scopeIdentifiers = registerOutput<List<String>>(
+      'scopeIdentifiers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopes = registerOutput<List<ResourceServerScope>?>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResourceServerScope.fromMap),
+      ),
+    );
     userPoolId = registerOutput<String>('userPoolId');
   }
 }

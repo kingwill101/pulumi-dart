@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSynonymSet.
 /// {@endtemplate}
 /// {@macro pulumi_contentwarehouse_v1_get_synonym_set_args_doc}
-class GetSynonymSetArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> synonymSetId;
-
-  /// Creates a new [GetSynonymSetArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [synonymSetId] Required.
-  const GetSynonymSetArgs({
-    required this.location,
-    this.project,
-    required this.synonymSetId,
-  });
-
+class const GetSynonymSetArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> synonymSetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetSynonymSetArgs {
     };
   }
 
-  factory GetSynonymSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetSynonymSetArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synonymSetId: pulumi.Input.fromValue(map['synonymSetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      synonymSetId: pulumi.decodeInput(
+        map['synonymSetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

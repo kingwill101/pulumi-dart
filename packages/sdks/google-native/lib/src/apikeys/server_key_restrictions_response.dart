@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The IP addresses of callers that are allowed to use the key.
-class ServerKeyRestrictionsResponse {
+class const ServerKeyRestrictionsResponse({
   /// A list of the caller IP addresses that are allowed to make API calls with this key.
-  final pulumi.Input<List<String>> allowedIps;
-
-  /// Creates a new [ServerKeyRestrictionsResponse].
-  /// [allowedIps] A list of the caller IP addresses that are allowed to make API calls with this key.
-  const ServerKeyRestrictionsResponse({
-    required this.allowedIps,
-  });
-
+  required final pulumi.Input<List<String>> allowedIps,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedIps': allowedIps,
-    };
+    return <String, dynamic>{'allowedIps': allowedIps};
   }
 
-  factory ServerKeyRestrictionsResponse.fromMap(Map<String, dynamic> map) {
-    return ServerKeyRestrictionsResponse(
-      allowedIps: pulumi.Input.fromValue((map['allowedIps'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedIps: pulumi.decodeInput(
+        map['allowedIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

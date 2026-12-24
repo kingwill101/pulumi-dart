@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name object for a server.
-class ServerNameItemResponse {
+class const ServerNameItemResponse({
   /// The fully qualified domain name of a server.
-  final pulumi.Input<String> fullyQualifiedDomainName;
+  required final pulumi.Input<String> fullyQualifiedDomainName,
+
   /// The name of a server.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ServerNameItemResponse].
-  /// [fullyQualifiedDomainName] The fully qualified domain name of a server.
-  /// [name] The name of a server.
-  const ServerNameItemResponse({
-    required this.fullyQualifiedDomainName,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fullyQualifiedDomainName': fullyQualifiedDomainName,
@@ -24,10 +17,13 @@ class ServerNameItemResponse {
     };
   }
 
-  factory ServerNameItemResponse.fromMap(Map<String, dynamic> map) {
-    return ServerNameItemResponse(
-      fullyQualifiedDomainName: pulumi.Input.fromValue(map['fullyQualifiedDomainName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fullyQualifiedDomainName: pulumi.decodeInput(
+        map['fullyQualifiedDomainName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

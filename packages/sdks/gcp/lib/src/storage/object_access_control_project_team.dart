@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ObjectAccessControlProjectTeam {
+class const ObjectAccessControlProjectTeam({
   /// The project team associated with the entity
-  final pulumi.Input<String?>? projectNumber;
+  final pulumi.Input<String?>? projectNumber,
+
   /// The team.
   /// Possible values are: `editors`, `owners`, `viewers`.
-  final pulumi.Input<String?>? team;
-
-  /// Creates a new [ObjectAccessControlProjectTeam].
-  /// [projectNumber] The project team associated with the entity
-  /// [team] The team.
-  const ObjectAccessControlProjectTeam({
-    this.projectNumber,
-    this.team,
-  });
-
+  final pulumi.Input<String?>? team,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectNumber': ?projectNumber,
-      'team': ?team,
-    };
+    return <String, dynamic>{'projectNumber': ?projectNumber, 'team': ?team};
   }
 
-  factory ObjectAccessControlProjectTeam.fromMap(Map<String, dynamic> map) {
-    return ObjectAccessControlProjectTeam(
-      projectNumber: (() { final guardedValue = map['projectNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      team: (() { final guardedValue = map['team']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectNumber: pulumi.decodeOptionalInput(
+        map['projectNumber'],
+        pulumi.decodeString,
+      ),
+      team: pulumi.decodeOptionalInput(map['team'], pulumi.decodeString),
     );
   }
 }

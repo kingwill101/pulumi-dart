@@ -1,41 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_crypto_key_versions_version_public_key.dart';
 
-class GetCryptoKeyVersionsVersion {
+class const GetCryptoKeyVersionsVersion({
   /// The CryptoKeyVersionAlgorithm that this CryptoKeyVersion supports.
-  final pulumi.Input<String> algorithm;
+  required final pulumi.Input<String> algorithm,
+
   /// The `id` of the Google Cloud Platform CryptoKey to which the key version belongs. This is also the `id` field of the
   /// `gcp.kms.CryptoKey` resource/datasource.
-  final pulumi.Input<String> cryptoKey;
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> protectionLevel;
-  final pulumi.Input<List<GetCryptoKeyVersionsVersionPublicKey>> publicKeys;
-  final pulumi.Input<String> state;
-  final pulumi.Input<int> version;
-
-  /// Creates a new [GetCryptoKeyVersionsVersion].
-  /// [algorithm] The CryptoKeyVersionAlgorithm that this CryptoKeyVersion supports.
-  /// [cryptoKey] The `id` of the Google Cloud Platform CryptoKey to which the key version belongs. This is also the `id` field of the
-  /// [id] Required.
-  /// [name] Required.
-  /// [protectionLevel] Required.
-  /// [publicKeys] Required.
-  /// [state] Required.
-  /// [version] Required.
-  const GetCryptoKeyVersionsVersion({
-    required this.algorithm,
-    required this.cryptoKey,
-    required this.id,
-    required this.name,
-    required this.protectionLevel,
-    required this.publicKeys,
-    required this.state,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> cryptoKey,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> protectionLevel,
+  required final pulumi.Input<List<GetCryptoKeyVersionsVersionPublicKey>>
+  publicKeys,
+  required final pulumi.Input<String> state,
+  required final pulumi.Input<int> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'algorithm': algorithm,
@@ -43,22 +26,42 @@ class GetCryptoKeyVersionsVersion {
       'id': id,
       'name': name,
       'protectionLevel': protectionLevel,
-      'publicKeys': pulumi.Input.mapInputValue<List<GetCryptoKeyVersionsVersionPublicKey>, List<Map<String, dynamic>>>(publicKeys, (value) => pulumi.Input.encodeList<GetCryptoKeyVersionsVersionPublicKey, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'publicKeys':
+          pulumi.Input.mapInputValue<
+            List<GetCryptoKeyVersionsVersionPublicKey>,
+            List<Map<String, dynamic>>
+          >(
+            publicKeys,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetCryptoKeyVersionsVersionPublicKey,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'state': state,
       'version': version,
     };
   }
 
-  factory GetCryptoKeyVersionsVersion.fromMap(Map<String, dynamic> map) {
-    return GetCryptoKeyVersionsVersion(
-      algorithm: pulumi.Input.fromValue(map['algorithm'] as String),
-      cryptoKey: pulumi.Input.fromValue(map['cryptoKey'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      protectionLevel: pulumi.Input.fromValue(map['protectionLevel'] as String),
-      publicKeys: pulumi.Input.fromValue(pulumi.Input.decodeList<GetCryptoKeyVersionsVersionPublicKey>(map['publicKeys']!, (value) => GetCryptoKeyVersionsVersionPublicKey.fromMap((value as Map).cast<String, dynamic>()))),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      version: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['version'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeInput(map['algorithm'], pulumi.decodeString),
+      cryptoKey: pulumi.decodeInput(map['cryptoKey'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      protectionLevel: pulumi.decodeInput(
+        map['protectionLevel'],
+        pulumi.decodeString,
+      ),
+      publicKeys: pulumi.decodeInput(
+        map['publicKeys'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetCryptoKeyVersionsVersionPublicKey.fromMap,
+        ),
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeInt),
     );
   }
 }

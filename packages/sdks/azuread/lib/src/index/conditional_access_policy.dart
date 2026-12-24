@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'conditional_access_policy_args.dart';
 import 'conditional_access_policy_conditions.dart';
 import 'conditional_access_policy_grant_controls.dart';
@@ -1063,16 +1064,22 @@ import 'conditional_access_policy_state.dart';
 class ConditionalAccessPolicy extends pulumi.CustomResource {
   /// A `conditions` block as documented below, which specifies the rules that must be met for the policy to apply.
   late final pulumi.Output<ConditionalAccessPolicyConditions> conditions;
+
   /// The friendly name for this Conditional Access Policy.
   late final pulumi.Output<String> displayName;
+
   /// A `grantControls` block as documented below, which specifies the grant controls that must be fulfilled to pass the policy.
   late final pulumi.Output<ConditionalAccessPolicyGrantControls?> grantControls;
+
   /// The object ID of the policy
   late final pulumi.Output<String> objectId;
+
   /// A `sessionControls` block as documented below, which specifies the session controls that are enforced after sign-in.
   ///
   /// &gt; Note: At least one of `grantControls` and/or `sessionControls` blocks must be specified.
-  late final pulumi.Output<ConditionalAccessPolicySessionControls?> sessionControls;
+  late final pulumi.Output<ConditionalAccessPolicySessionControls?>
+  sessionControls;
+
   /// Specifies the state of the policy object. Possible values are: `enabled`, `disabled` and `enabledForReportingButNotEnforced`
   late final pulumi.Output<String> state;
 
@@ -1085,16 +1092,34 @@ class ConditionalAccessPolicy extends pulumi.CustomResource {
     ConditionalAccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/conditionalAccessPolicy:ConditionalAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    conditions = registerOutput<ConditionalAccessPolicyConditions>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azuread:index/conditionalAccessPolicy:ConditionalAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    conditions = registerOutput<ConditionalAccessPolicyConditions>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicyConditions.fromMap,
+      ),
+    );
     displayName = registerOutput<String>('displayName');
-    grantControls = registerOutput<ConditionalAccessPolicyGrantControls?>('grantControls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyGrantControls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    grantControls = registerOutput<ConditionalAccessPolicyGrantControls?>(
+      'grantControls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicyGrantControls.fromMap,
+      ),
+    );
     objectId = registerOutput<String>('objectId');
-    sessionControls = registerOutput<ConditionalAccessPolicySessionControls?>('sessionControls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicySessionControls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sessionControls = registerOutput<ConditionalAccessPolicySessionControls?>(
+      'sessionControls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicySessionControls.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -1117,16 +1142,34 @@ class ConditionalAccessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/conditionalAccessPolicy:ConditionalAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    conditions = registerOutput<ConditionalAccessPolicyConditions>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azuread:index/conditionalAccessPolicy:ConditionalAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    conditions = registerOutput<ConditionalAccessPolicyConditions>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicyConditions.fromMap,
+      ),
+    );
     displayName = registerOutput<String>('displayName');
-    grantControls = registerOutput<ConditionalAccessPolicyGrantControls?>('grantControls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyGrantControls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    grantControls = registerOutput<ConditionalAccessPolicyGrantControls?>(
+      'grantControls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicyGrantControls.fromMap,
+      ),
+    );
     objectId = registerOutput<String>('objectId');
-    sessionControls = registerOutput<ConditionalAccessPolicySessionControls?>('sessionControls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicySessionControls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sessionControls = registerOutput<ConditionalAccessPolicySessionControls?>(
+      'sessionControls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicySessionControls.fromMap,
+      ),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -1139,11 +1182,29 @@ class ConditionalAccessPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    conditions = registerOutput<ConditionalAccessPolicyConditions>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    conditions = registerOutput<ConditionalAccessPolicyConditions>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicyConditions.fromMap,
+      ),
+    );
     displayName = registerOutput<String>('displayName');
-    grantControls = registerOutput<ConditionalAccessPolicyGrantControls?>('grantControls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyGrantControls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    grantControls = registerOutput<ConditionalAccessPolicyGrantControls?>(
+      'grantControls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicyGrantControls.fromMap,
+      ),
+    );
     objectId = registerOutput<String>('objectId');
-    sessionControls = registerOutput<ConditionalAccessPolicySessionControls?>('sessionControls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicySessionControls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sessionControls = registerOutput<ConditionalAccessPolicySessionControls?>(
+      'sessionControls',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConditionalAccessPolicySessionControls.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
   }
 }

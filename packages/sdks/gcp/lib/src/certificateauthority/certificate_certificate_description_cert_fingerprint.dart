@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateCertificateDescriptionCertFingerprint {
+class const CertificateCertificateDescriptionCertFingerprint({
   /// (Output)
   /// The SHA 256 hash, encoded in hexadecimal, of the DER x509 certificate.
-  final pulumi.Input<String?>? sha256Hash;
-
-  /// Creates a new [CertificateCertificateDescriptionCertFingerprint].
-  /// [sha256Hash] (Output)
-  const CertificateCertificateDescriptionCertFingerprint({
-    this.sha256Hash,
-  });
-
+  final pulumi.Input<String?>? sha256Hash,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sha256Hash': ?sha256Hash,
-    };
+    return <String, dynamic>{'sha256Hash': ?sha256Hash};
   }
 
-  factory CertificateCertificateDescriptionCertFingerprint.fromMap(Map<String, dynamic> map) {
-    return CertificateCertificateDescriptionCertFingerprint(
-      sha256Hash: (() { final guardedValue = map['sha256Hash']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sha256Hash: pulumi.decodeOptionalInput(
+        map['sha256Hash'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

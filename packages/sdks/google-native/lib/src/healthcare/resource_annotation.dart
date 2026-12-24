@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource level annotation.
-class ResourceAnnotation {
+class const ResourceAnnotation({
   /// A description of the annotation record.
-  final pulumi.Input<String?>? label;
-
-  /// Creates a new [ResourceAnnotation].
-  /// [label] A description of the annotation record.
-  const ResourceAnnotation({
-    this.label,
-  });
-
+  final pulumi.Input<String?>? label,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'label': ?label,
-    };
+    return <String, dynamic>{'label': ?label};
   }
 
-  factory ResourceAnnotation.fromMap(Map<String, dynamic> map) {
-    return ResourceAnnotation(
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
     );
   }
 }

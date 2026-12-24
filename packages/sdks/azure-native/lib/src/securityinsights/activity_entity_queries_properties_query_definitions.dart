@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Activity query definitions
-class ActivityEntityQueriesPropertiesQueryDefinitions {
+class const ActivityEntityQueriesPropertiesQueryDefinitions({
   /// The Activity query to run on a given entity
-  final pulumi.Input<String?>? query;
-
-  /// Creates a new [ActivityEntityQueriesPropertiesQueryDefinitions].
-  /// [query] The Activity query to run on a given entity
-  const ActivityEntityQueriesPropertiesQueryDefinitions({
-    this.query,
-  });
-
+  final pulumi.Input<String?>? query,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'query': ?query,
-    };
+    return <String, dynamic>{'query': ?query};
   }
 
-  factory ActivityEntityQueriesPropertiesQueryDefinitions.fromMap(Map<String, dynamic> map) {
-    return ActivityEntityQueriesPropertiesQueryDefinitions(
-      query: (() { final guardedValue = map['query']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      query: pulumi.decodeOptionalInput(map['query'], pulumi.decodeString),
     );
   }
 }

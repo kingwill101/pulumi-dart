@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties for patching a Windows machine.
-class InputWindowsParameters {
+class const InputWindowsParameters({
   /// Classification category of patches to be patched. Allowed values are 'Critical', 'Security', 'UpdateRollup', 'FeaturePack', 'ServicePack', 'Definition', 'Tools', and 'Updates'.
-  final pulumi.Input<List<String>?>? classificationsToInclude;
+  final pulumi.Input<List<String>?>? classificationsToInclude,
+
   /// Exclude patches which need reboot
-  final pulumi.Input<bool?>? excludeKbsRequiringReboot;
+  final pulumi.Input<bool?>? excludeKbsRequiringReboot,
+
   /// Windows KBID to be excluded for patching.
-  final pulumi.Input<List<String>?>? kbNumbersToExclude;
+  final pulumi.Input<List<String>?>? kbNumbersToExclude,
+
   /// Windows KBID to be included for patching.
-  final pulumi.Input<List<String>?>? kbNumbersToInclude;
-
-  /// Creates a new [InputWindowsParameters].
-  /// [classificationsToInclude] Classification category of patches to be patched. Allowed values are 'Critical', 'Security', 'UpdateRollup', 'FeaturePack', 'ServicePack', 'Definition', 'Tools', and 'Updates'.
-  /// [excludeKbsRequiringReboot] Exclude patches which need reboot
-  /// [kbNumbersToExclude] Windows KBID to be excluded for patching.
-  /// [kbNumbersToInclude] Windows KBID to be included for patching.
-  const InputWindowsParameters({
-    this.classificationsToInclude,
-    this.excludeKbsRequiringReboot,
-    this.kbNumbersToExclude,
-    this.kbNumbersToInclude,
-  });
-
+  final pulumi.Input<List<String>?>? kbNumbersToInclude,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'classificationsToInclude': ?classificationsToInclude,
@@ -34,12 +25,24 @@ class InputWindowsParameters {
     };
   }
 
-  factory InputWindowsParameters.fromMap(Map<String, dynamic> map) {
-    return InputWindowsParameters(
-      classificationsToInclude: (() { final guardedValue = map['classificationsToInclude']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      excludeKbsRequiringReboot: (() { final guardedValue = map['excludeKbsRequiringReboot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kbNumbersToExclude: (() { final guardedValue = map['kbNumbersToExclude']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kbNumbersToInclude: (() { final guardedValue = map['kbNumbersToInclude']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      classificationsToInclude: pulumi.decodeOptionalInput(
+        map['classificationsToInclude'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludeKbsRequiringReboot: pulumi.decodeOptionalInput(
+        map['excludeKbsRequiringReboot'],
+        pulumi.decodeBool,
+      ),
+      kbNumbersToExclude: pulumi.decodeOptionalInput(
+        map['kbNumbersToExclude'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kbNumbersToInclude: pulumi.decodeOptionalInput(
+        map['kbNumbersToInclude'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,47 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDefinition.
-class GetDefinitionResult {
+class const GetDefinitionResult({
   /// The description of the Blueprint Definition.
-  final String? description;
+  final String? description,
+
   /// The display name of the Blueprint Definition.
-  final String? displayName;
+  final String? displayName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The timestamp of when this last modification was saved to the Blueprint Definition.
-  final String? lastModified;
-  final String? name;
-  final String? scopeId;
+  final String? lastModified,
+  final String? name,
+  final String? scopeId,
+
   /// The target scope.
-  final String? targetScope;
+  final String? targetScope,
+
   /// The timestamp of when this Blueprint Definition was created.
-  final String? timeCreated;
+  final String? timeCreated,
+
   /// A list of versions published for this Blueprint Definition.
-  final List<String>? versions;
-
-  /// Creates a new [GetDefinitionResult].
-  /// [description] The description of the Blueprint Definition.
-  /// [displayName] The display name of the Blueprint Definition.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [lastModified] The timestamp of when this last modification was saved to the Blueprint Definition.
-  /// [name] Optional.
-  /// [scopeId] Optional.
-  /// [targetScope] The target scope.
-  /// [timeCreated] The timestamp of when this Blueprint Definition was created.
-  /// [versions] A list of versions published for this Blueprint Definition.
-  const GetDefinitionResult({
-    this.description,
-    this.displayName,
-    this.id,
-    this.lastModified,
-    this.name,
-    this.scopeId,
-    this.targetScope,
-    this.timeCreated,
-    this.versions,
-  });
-
+  final List<String>? versions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -56,17 +41,35 @@ class GetDefinitionResult {
     };
   }
 
-  factory GetDefinitionResult.fromMap(Map<String, dynamic> map) {
-    return GetDefinitionResult(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scopeId: (() { final guardedValue = map['scopeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      targetScope: (() { final guardedValue = map['targetScope']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      timeCreated: (() { final guardedValue = map['timeCreated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      versions: (() { final guardedValue = map['versions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastModified: pulumi.decodeOptional(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      scopeId: pulumi.decodeOptional(map['scopeId'], pulumi.decodeString),
+      targetScope: pulumi.decodeOptional(
+        map['targetScope'],
+        pulumi.decodeString,
+      ),
+      timeCreated: pulumi.decodeOptional(
+        map['timeCreated'],
+        pulumi.decodeString,
+      ),
+      versions: pulumi.decodeOptional(
+        map['versions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

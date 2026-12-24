@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_mapping_args.dart';
 import 'domain_mapping_metadata.dart';
 import 'domain_mapping_spec.dart';
@@ -318,19 +319,25 @@ class DomainMapping extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location of the cloud run instance. eg us-central1
   late final pulumi.Output<String> location;
+
   /// Metadata associated with this DomainMapping.
   /// Structure is documented below.
   late final pulumi.Output<DomainMappingMetadata> metadata;
+
   /// Name should be a [verified](https://support.google.com/webmasters/answer/9008080) domain
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The spec for this DomainMapping.
   /// Structure is documented below.
   late final pulumi.Output<DomainMappingSpec> spec;
+
   /// (Output)
   /// Status of the condition, one of True, False, Unknown.
   late final pulumi.Output<List<DomainMappingStatus>> statuses;
@@ -344,18 +351,32 @@ class DomainMapping extends pulumi.CustomResource {
     DomainMappingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrun/domainMapping:DomainMapping',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:cloudrun/domainMapping:DomainMapping',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    metadata = registerOutput<DomainMappingMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMappingMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<DomainMappingMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMappingMetadata.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    spec = registerOutput<DomainMappingSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMappingSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<DomainMappingStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainMappingStatus>(guardedValue, (value) => DomainMappingStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    spec = registerOutput<DomainMappingSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMappingSpec.fromMap),
+    );
+    statuses = registerOutput<List<DomainMappingStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainMappingStatus.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [DomainMapping] resource's state with the given [name] and [id].
@@ -377,18 +398,32 @@ class DomainMapping extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrun/domainMapping:DomainMapping',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:cloudrun/domainMapping:DomainMapping',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    metadata = registerOutput<DomainMappingMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMappingMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<DomainMappingMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMappingMetadata.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    spec = registerOutput<DomainMappingSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMappingSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<DomainMappingStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainMappingStatus>(guardedValue, (value) => DomainMappingStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    spec = registerOutput<DomainMappingSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMappingSpec.fromMap),
+    );
+    statuses = registerOutput<List<DomainMappingStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainMappingStatus.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DomainMapping] resource.
@@ -402,10 +437,24 @@ class DomainMapping extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    metadata = registerOutput<DomainMappingMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMappingMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<DomainMappingMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMappingMetadata.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    spec = registerOutput<DomainMappingSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainMappingSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statuses = registerOutput<List<DomainMappingStatus>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainMappingStatus>(guardedValue, (value) => DomainMappingStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    spec = registerOutput<DomainMappingSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainMappingSpec.fromMap),
+    );
+    statuses = registerOutput<List<DomainMappingStatus>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainMappingStatus.fromMap),
+      ),
+    );
   }
 }

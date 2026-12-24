@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property to select authentication type to access the selected storage account. Available options: SystemAssignedIdentity, UserAssignedIdentity, StorageAccountConnectionString.
-enum AuthenticationType implements pulumi.PulumiEnum<String> {
+enum AuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   systemAssignedIdentity("SystemAssignedIdentity"),
   userAssignedIdentity("UserAssignedIdentity"),
   storageAccountConnectionString("StorageAccountConnectionString");
 
-  const AuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthenticationType fromValue(String value) {
-    for (final item in AuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthenticationType value: $value');
-  }
+  static AuthenticationType fromValue(String value) => switch (value) {
+    "SystemAssignedIdentity" => .systemAssignedIdentity,
+    "UserAssignedIdentity" => .userAssignedIdentity,
+    "StorageAccountConnectionString" => .storageAccountConnectionString,
+    _ => throw ArgumentError('Unknown AuthenticationType value: $value'),
+  };
 }

@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TemplateFilterConfigFilterRuleSettingsRuleSetRuleExclusionRuleDictionaryWordList {
+class const TemplateFilterConfigFilterRuleSettingsRuleSetRuleExclusionRuleDictionaryWordList({
   /// Words or phrases defining the dictionary. The dictionary must contain at
   /// least one phrase and every phrase must contain at least two characters that
   /// are letters or digits.
-  final pulumi.Input<List<String>> words;
-
-  /// Creates a new [TemplateFilterConfigFilterRuleSettingsRuleSetRuleExclusionRuleDictionaryWordList].
-  /// [words] Words or phrases defining the dictionary. The dictionary must contain at
-  const TemplateFilterConfigFilterRuleSettingsRuleSetRuleExclusionRuleDictionaryWordList({
-    required this.words,
-  });
-
+  required final pulumi.Input<List<String>> words,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'words': words,
-    };
+    return <String, dynamic>{'words': words};
   }
 
-  factory TemplateFilterConfigFilterRuleSettingsRuleSetRuleExclusionRuleDictionaryWordList.fromMap(Map<String, dynamic> map) {
-    return TemplateFilterConfigFilterRuleSettingsRuleSetRuleExclusionRuleDictionaryWordList(
-      words: pulumi.Input.fromValue((map['words'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      words: pulumi.decodeInput(
+        map['words'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

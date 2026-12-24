@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances. Only applicable for instances in App Engine flexible environment.
-class HealthCheckResponse {
+class const HealthCheckResponse({
   /// Interval between health checks.
-  final pulumi.Input<String> checkInterval;
+  required final pulumi.Input<String> checkInterval,
+
   /// Whether to explicitly disable health checks for this instance.
-  final pulumi.Input<bool> disableHealthCheck;
+  required final pulumi.Input<bool> disableHealthCheck,
+
   /// Number of consecutive successful health checks required before receiving traffic.
-  final pulumi.Input<int> healthyThreshold;
+  required final pulumi.Input<int> healthyThreshold,
+
   /// Host header to send when performing an HTTP health check. Example: "myapp.appspot.com"
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// Number of consecutive failed health checks required before an instance is restarted.
-  final pulumi.Input<int> restartThreshold;
+  required final pulumi.Input<int> restartThreshold,
+
   /// Time before the health check is considered failed.
-  final pulumi.Input<String> timeout;
+  required final pulumi.Input<String> timeout,
+
   /// Number of consecutive failed health checks required before removing traffic.
-  final pulumi.Input<int> unhealthyThreshold;
-
-  /// Creates a new [HealthCheckResponse].
-  /// [checkInterval] Interval between health checks.
-  /// [disableHealthCheck] Whether to explicitly disable health checks for this instance.
-  /// [healthyThreshold] Number of consecutive successful health checks required before receiving traffic.
-  /// [host] Host header to send when performing an HTTP health check. Example: "myapp.appspot.com"
-  /// [restartThreshold] Number of consecutive failed health checks required before an instance is restarted.
-  /// [timeout] Time before the health check is considered failed.
-  /// [unhealthyThreshold] Number of consecutive failed health checks required before removing traffic.
-  const HealthCheckResponse({
-    required this.checkInterval,
-    required this.disableHealthCheck,
-    required this.healthyThreshold,
-    required this.host,
-    required this.restartThreshold,
-    required this.timeout,
-    required this.unhealthyThreshold,
-  });
-
+  required final pulumi.Input<int> unhealthyThreshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'checkInterval': checkInterval,
@@ -49,15 +37,30 @@ class HealthCheckResponse {
     };
   }
 
-  factory HealthCheckResponse.fromMap(Map<String, dynamic> map) {
-    return HealthCheckResponse(
-      checkInterval: pulumi.Input.fromValue(map['checkInterval'] as String),
-      disableHealthCheck: pulumi.Input.fromValue(map['disableHealthCheck'] as bool),
-      healthyThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['healthyThreshold'])),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      restartThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['restartThreshold'])),
-      timeout: pulumi.Input.fromValue(map['timeout'] as String),
-      unhealthyThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['unhealthyThreshold'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkInterval: pulumi.decodeInput(
+        map['checkInterval'],
+        pulumi.decodeString,
+      ),
+      disableHealthCheck: pulumi.decodeInput(
+        map['disableHealthCheck'],
+        pulumi.decodeBool,
+      ),
+      healthyThreshold: pulumi.decodeInput(
+        map['healthyThreshold'],
+        pulumi.decodeInt,
+      ),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      restartThreshold: pulumi.decodeInput(
+        map['restartThreshold'],
+        pulumi.decodeInt,
+      ),
+      timeout: pulumi.decodeInput(map['timeout'], pulumi.decodeString),
+      unhealthyThreshold: pulumi.decodeInput(
+        map['unhealthyThreshold'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

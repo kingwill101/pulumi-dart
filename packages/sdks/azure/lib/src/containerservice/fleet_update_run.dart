@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fleet_update_run_args.dart';
 import 'fleet_update_run_managed_cluster_update.dart';
 import 'fleet_update_run_stage.dart';
@@ -517,12 +518,17 @@ import 'fleet_update_run_state.dart';
 class FleetUpdateRun extends pulumi.CustomResource {
   /// The ID of the Fleet Update Strategy. Only one of `fleetUpdateStrategyId` or `stage` can be specified.
   late final pulumi.Output<String?> fleetUpdateStrategyId;
+
   /// The ID of the Fleet Manager. Changing this forces a new Kubernetes Fleet Update Run to be created.
   late final pulumi.Output<String> kubernetesFleetManagerId;
+
   /// A `managedClusterUpdate` block as defined below.
-  late final pulumi.Output<FleetUpdateRunManagedClusterUpdate> managedClusterUpdate;
+  late final pulumi.Output<FleetUpdateRunManagedClusterUpdate>
+  managedClusterUpdate;
+
   /// The name which should be used for this Kubernetes Fleet Update Run. Changing this forces a new Kubernetes Fleet Update Run to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `stage` blocks as defined below. Only one of `stage` or `fleetUpdateStrategyId` can be specified.
   late final pulumi.Output<List<FleetUpdateRunStage>?> stages;
 
@@ -535,16 +541,30 @@ class FleetUpdateRun extends pulumi.CustomResource {
     FleetUpdateRunArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/fleetUpdateRun:FleetUpdateRun',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/fleetUpdateRun:FleetUpdateRun',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     fleetUpdateStrategyId = registerOutput<String?>('fleetUpdateStrategyId');
-    kubernetesFleetManagerId = registerOutput<String>('kubernetesFleetManagerId');
-    managedClusterUpdate = registerOutput<FleetUpdateRunManagedClusterUpdate>('managedClusterUpdate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetUpdateRunManagedClusterUpdate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubernetesFleetManagerId = registerOutput<String>(
+      'kubernetesFleetManagerId',
+    );
+    managedClusterUpdate = registerOutput<FleetUpdateRunManagedClusterUpdate>(
+      'managedClusterUpdate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FleetUpdateRunManagedClusterUpdate.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    stages = registerOutput<List<FleetUpdateRunStage>?>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FleetUpdateRunStage>(guardedValue, (value) => FleetUpdateRunStage.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<FleetUpdateRunStage>?>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FleetUpdateRunStage.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [FleetUpdateRun] resource's state with the given [name] and [id].
@@ -566,16 +586,30 @@ class FleetUpdateRun extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/fleetUpdateRun:FleetUpdateRun',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/fleetUpdateRun:FleetUpdateRun',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fleetUpdateStrategyId = registerOutput<String?>('fleetUpdateStrategyId');
-    kubernetesFleetManagerId = registerOutput<String>('kubernetesFleetManagerId');
-    managedClusterUpdate = registerOutput<FleetUpdateRunManagedClusterUpdate>('managedClusterUpdate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetUpdateRunManagedClusterUpdate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubernetesFleetManagerId = registerOutput<String>(
+      'kubernetesFleetManagerId',
+    );
+    managedClusterUpdate = registerOutput<FleetUpdateRunManagedClusterUpdate>(
+      'managedClusterUpdate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FleetUpdateRunManagedClusterUpdate.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    stages = registerOutput<List<FleetUpdateRunStage>?>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FleetUpdateRunStage>(guardedValue, (value) => FleetUpdateRunStage.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<FleetUpdateRunStage>?>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FleetUpdateRunStage.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FleetUpdateRun] resource.
@@ -588,9 +622,23 @@ class FleetUpdateRun extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     fleetUpdateStrategyId = registerOutput<String?>('fleetUpdateStrategyId');
-    kubernetesFleetManagerId = registerOutput<String>('kubernetesFleetManagerId');
-    managedClusterUpdate = registerOutput<FleetUpdateRunManagedClusterUpdate>('managedClusterUpdate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetUpdateRunManagedClusterUpdate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    stages = registerOutput<List<FleetUpdateRunStage>?>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FleetUpdateRunStage>(guardedValue, (value) => FleetUpdateRunStage.fromMap((value as Map).cast<String, dynamic>())); });
+    kubernetesFleetManagerId = registerOutput<String>(
+      'kubernetesFleetManagerId',
+    );
+    managedClusterUpdate = registerOutput<FleetUpdateRunManagedClusterUpdate>(
+      'managedClusterUpdate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FleetUpdateRunManagedClusterUpdate.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    stages = registerOutput<List<FleetUpdateRunStage>?>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FleetUpdateRunStage.fromMap),
+      ),
+    );
   }
 }

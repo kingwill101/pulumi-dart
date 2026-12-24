@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'snapshot_args.dart';
 import 'snapshot_state.dart';
 
@@ -222,48 +223,70 @@ import 'snapshot_state.dart';
 class Snapshot extends pulumi.CustomResource {
   /// Allocated storage size in gigabytes (GB).
   late final pulumi.Output<int> allocatedStorage;
+
   /// Name of the Availability Zone the DB instance was located in at the time of the DB snapshot.
   late final pulumi.Output<String> availabilityZone;
+
   /// DB instance identifier from which to take the snapshot.
   late final pulumi.Output<String> dbInstanceIdentifier;
+
   /// ARN for the DB snapshot.
   late final pulumi.Output<String> dbSnapshotArn;
+
   /// Identifier for the snapshot.
   late final pulumi.Output<String> dbSnapshotIdentifier;
+
   /// Whether the DB snapshot is encrypted.
   late final pulumi.Output<bool> encrypted;
+
   /// Name of the database engine.
   late final pulumi.Output<String> engine;
+
   /// Version of the database engine.
   late final pulumi.Output<String> engineVersion;
+
   /// Provisioned IOPS (I/O operations per second) value of the DB instance at the time of the snapshot.
   late final pulumi.Output<int> iops;
+
   /// ARN for the KMS encryption key.
   late final pulumi.Output<String> kmsKeyId;
+
   /// License model information for the restored DB instance.
   late final pulumi.Output<String> licenseModel;
+
   /// Provides the option group name for the DB snapshot.
   late final pulumi.Output<String> optionGroupName;
+
   /// Port that the DB snapshot listens on.
   late final pulumi.Output<int> port;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS Account IDs to share the snapshot with. Use `all` to make the snapshot public.
   late final pulumi.Output<List<String>?> sharedAccounts;
+
   /// Type of the DB snapshot.
   late final pulumi.Output<String> snapshotType;
+
   /// DB snapshot ARN that the DB snapshot was copied from. It only has value in case of cross customer or cross region copy.
   late final pulumi.Output<String> sourceDbSnapshotIdentifier;
+
   /// Region that the DB snapshot was created in or copied from.
   late final pulumi.Output<String> sourceRegion;
+
   /// Status of this DB snapshot.
   late final pulumi.Output<String> status;
+
   /// Storage type associated with DB snapshot.
   late final pulumi.Output<String> storageType;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Provides the VPC ID associated with the DB snapshot.
   late final pulumi.Output<String> vpcId;
 
@@ -276,11 +299,11 @@ class Snapshot extends pulumi.CustomResource {
     SnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/snapshot:Snapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/snapshot:Snapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     availabilityZone = registerOutput<String>('availabilityZone');
     dbInstanceIdentifier = registerOutput<String>('dbInstanceIdentifier');
@@ -295,14 +318,34 @@ class Snapshot extends pulumi.CustomResource {
     optionGroupName = registerOutput<String>('optionGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbSnapshotIdentifier = registerOutput<String>('sourceDbSnapshotIdentifier');
+    sourceDbSnapshotIdentifier = registerOutput<String>(
+      'sourceDbSnapshotIdentifier',
+    );
     sourceRegion = registerOutput<String>('sourceRegion');
     status = registerOutput<String>('status');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -325,11 +368,11 @@ class Snapshot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/snapshot:Snapshot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/snapshot:Snapshot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     availabilityZone = registerOutput<String>('availabilityZone');
     dbInstanceIdentifier = registerOutput<String>('dbInstanceIdentifier');
@@ -344,14 +387,34 @@ class Snapshot extends pulumi.CustomResource {
     optionGroupName = registerOutput<String>('optionGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbSnapshotIdentifier = registerOutput<String>('sourceDbSnapshotIdentifier');
+    sourceDbSnapshotIdentifier = registerOutput<String>(
+      'sourceDbSnapshotIdentifier',
+    );
     sourceRegion = registerOutput<String>('sourceRegion');
     status = registerOutput<String>('status');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -378,14 +441,34 @@ class Snapshot extends pulumi.CustomResource {
     optionGroupName = registerOutput<String>('optionGroupName');
     port = registerOutput<int>('port');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbSnapshotIdentifier = registerOutput<String>('sourceDbSnapshotIdentifier');
+    sourceDbSnapshotIdentifier = registerOutput<String>(
+      'sourceDbSnapshotIdentifier',
+    );
     sourceRegion = registerOutput<String>('sourceRegion');
     status = registerOutput<String>('status');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'basic_perf_sample_series_response.dart';
 import 'perf_sample_series_args.dart';
 
@@ -12,6 +13,7 @@ class PerfSampleSeries extends pulumi.CustomResource {
   late final pulumi.Output<String> executionId;
   late final pulumi.Output<String> historyId;
   late final pulumi.Output<String> project;
+
   /// A sample series id
   late final pulumi.Output<String> sampleSeriesId;
   late final pulumi.Output<String> stepId;
@@ -25,12 +27,21 @@ class PerfSampleSeries extends pulumi.CustomResource {
     PerfSampleSeriesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:toolresults/v1beta3:PerfSampleSeries',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['executionId', 'historyId', 'project', 'stepId']).merge(options),
-        ) {
-    basicPerfSampleSeries = registerOutput<BasicPerfSampleSeriesResponse>('basicPerfSampleSeries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BasicPerfSampleSeriesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'google-native:toolresults/v1beta3:PerfSampleSeries',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['executionId', 'historyId', 'project', 'stepId'],
+         ).merge(options),
+       ) {
+    basicPerfSampleSeries = registerOutput<BasicPerfSampleSeriesResponse>(
+      'basicPerfSampleSeries',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BasicPerfSampleSeriesResponse.fromMap,
+      ),
+    );
     executionId = registerOutput<String>('executionId');
     historyId = registerOutput<String>('historyId');
     project = registerOutput<String>('project');
@@ -47,7 +58,13 @@ class PerfSampleSeries extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    basicPerfSampleSeries = registerOutput<BasicPerfSampleSeriesResponse>('basicPerfSampleSeries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BasicPerfSampleSeriesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    basicPerfSampleSeries = registerOutput<BasicPerfSampleSeriesResponse>(
+      'basicPerfSampleSeries',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BasicPerfSampleSeriesResponse.fromMap,
+      ),
+    );
     executionId = registerOutput<String>('executionId');
     historyId = registerOutput<String>('historyId');
     project = registerOutput<String>('project');

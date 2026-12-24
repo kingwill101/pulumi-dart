@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of peering set for this internal range.
-enum InternalRangePeering implements pulumi.PulumiEnum<String> {
+enum InternalRangePeering(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   peeringUnspecified("PEERING_UNSPECIFIED"),
   forSelf("FOR_SELF"),
   forPeer("FOR_PEER"),
   notShared("NOT_SHARED");
 
-  const InternalRangePeering(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InternalRangePeering fromValue(String value) {
-    for (final item in InternalRangePeering.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InternalRangePeering value: $value');
-  }
+  static InternalRangePeering fromValue(String value) => switch (value) {
+    "PEERING_UNSPECIFIED" => .peeringUnspecified,
+    "FOR_SELF" => .forSelf,
+    "FOR_PEER" => .forPeer,
+    "NOT_SHARED" => .notShared,
+    _ => throw ArgumentError('Unknown InternalRangePeering value: $value'),
+  };
 }

@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCryptoKeyVersion.
 /// {@endtemplate}
 /// {@macro pulumi_cloudkms_v1_get_crypto_key_version_args_doc}
-class GetCryptoKeyVersionArgs {
-  final pulumi.Input<String> cryptoKeyId;
-  final pulumi.Input<String> cryptoKeyVersionId;
-  final pulumi.Input<String> keyRingId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCryptoKeyVersionArgs].
-  /// [cryptoKeyId] Required.
-  /// [cryptoKeyVersionId] Required.
-  /// [keyRingId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetCryptoKeyVersionArgs({
-    required this.cryptoKeyId,
-    required this.cryptoKeyVersionId,
-    required this.keyRingId,
-    required this.location,
-    this.project,
-  });
-
+class const GetCryptoKeyVersionArgs({
+  required final pulumi.Input<String> cryptoKeyId,
+  required final pulumi.Input<String> cryptoKeyVersionId,
+  required final pulumi.Input<String> keyRingId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cryptoKeyId': cryptoKeyId,
@@ -37,13 +23,16 @@ class GetCryptoKeyVersionArgs {
     };
   }
 
-  factory GetCryptoKeyVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetCryptoKeyVersionArgs(
-      cryptoKeyId: pulumi.Input.fromValue(map['cryptoKeyId'] as String),
-      cryptoKeyVersionId: pulumi.Input.fromValue(map['cryptoKeyVersionId'] as String),
-      keyRingId: pulumi.Input.fromValue(map['keyRingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cryptoKeyId: pulumi.decodeInput(map['cryptoKeyId'], pulumi.decodeString),
+      cryptoKeyVersionId: pulumi.decodeInput(
+        map['cryptoKeyVersionId'],
+        pulumi.decodeString,
+      ),
+      keyRingId: pulumi.decodeInput(map['keyRingId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

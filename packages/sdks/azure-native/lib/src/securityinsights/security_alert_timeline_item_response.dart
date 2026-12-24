@@ -3,61 +3,44 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents security alert timeline item.
-class SecurityAlertTimelineItemResponse {
+class const SecurityAlertTimelineItemResponse({
   /// The name of the alert type.
-  final pulumi.Input<String> alertType;
+  required final pulumi.Input<String> alertType,
+
   /// The alert azure resource id.
-  final pulumi.Input<String> azureResourceId;
+  required final pulumi.Input<String> azureResourceId,
+
   /// The alert description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The alert name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The alert end time.
-  final pulumi.Input<String> endTimeUtc;
+  required final pulumi.Input<String> endTimeUtc,
+
   /// The intent of the alert.
-  final pulumi.Input<String> intent;
+  required final pulumi.Input<String> intent,
+
   /// The entity query kind
   /// Expected value is 'SecurityAlert'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// The alert product name.
-  final pulumi.Input<String?>? productName;
+  final pulumi.Input<String?>? productName,
+
   /// The alert severity.
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// The alert start time.
-  final pulumi.Input<String> startTimeUtc;
+  required final pulumi.Input<String> startTimeUtc,
+
   /// The techniques of the alert.
-  final pulumi.Input<List<String>?>? techniques;
+  final pulumi.Input<List<String>?>? techniques,
+
   /// The alert generated time.
-  final pulumi.Input<String> timeGenerated;
-
-  /// Creates a new [SecurityAlertTimelineItemResponse].
-  /// [alertType] The name of the alert type.
-  /// [azureResourceId] The alert azure resource id.
-  /// [description] The alert description.
-  /// [displayName] The alert name.
-  /// [endTimeUtc] The alert end time.
-  /// [intent] The intent of the alert.
-  /// [kind] The entity query kind
-  /// [productName] The alert product name.
-  /// [severity] The alert severity.
-  /// [startTimeUtc] The alert start time.
-  /// [techniques] The techniques of the alert.
-  /// [timeGenerated] The alert generated time.
-  const SecurityAlertTimelineItemResponse({
-    required this.alertType,
-    required this.azureResourceId,
-    this.description,
-    required this.displayName,
-    required this.endTimeUtc,
-    required this.intent,
-    required this.kind,
-    this.productName,
-    required this.severity,
-    required this.startTimeUtc,
-    this.techniques,
-    required this.timeGenerated,
-  });
-
+  required final pulumi.Input<String> timeGenerated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertType': alertType,
@@ -75,20 +58,38 @@ class SecurityAlertTimelineItemResponse {
     };
   }
 
-  factory SecurityAlertTimelineItemResponse.fromMap(Map<String, dynamic> map) {
-    return SecurityAlertTimelineItemResponse(
-      alertType: pulumi.Input.fromValue(map['alertType'] as String),
-      azureResourceId: pulumi.Input.fromValue(map['azureResourceId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      endTimeUtc: pulumi.Input.fromValue(map['endTimeUtc'] as String),
-      intent: pulumi.Input.fromValue(map['intent'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      productName: (() { final guardedValue = map['productName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      startTimeUtc: pulumi.Input.fromValue(map['startTimeUtc'] as String),
-      techniques: (() { final guardedValue = map['techniques']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      timeGenerated: pulumi.Input.fromValue(map['timeGenerated'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertType: pulumi.decodeInput(map['alertType'], pulumi.decodeString),
+      azureResourceId: pulumi.decodeInput(
+        map['azureResourceId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      endTimeUtc: pulumi.decodeInput(map['endTimeUtc'], pulumi.decodeString),
+      intent: pulumi.decodeInput(map['intent'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      productName: pulumi.decodeOptionalInput(
+        map['productName'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      startTimeUtc: pulumi.decodeInput(
+        map['startTimeUtc'],
+        pulumi.decodeString,
+      ),
+      techniques: pulumi.decodeOptionalInput(
+        map['techniques'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      timeGenerated: pulumi.decodeInput(
+        map['timeGenerated'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

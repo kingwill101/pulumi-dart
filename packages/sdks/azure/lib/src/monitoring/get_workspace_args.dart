@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_get_workspace_get_workspace_args_doc}
-class GetWorkspaceArgs {
+class const GetWorkspaceArgs({
   /// Specifies the name of the Workspace.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Workspace is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWorkspaceArgs].
-  /// [name] Specifies the name of the Workspace.
-  /// [resourceGroupName] Specifies the name of the resource group the Workspace is located in.
-  const GetWorkspaceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetWorkspaceArgs {
     };
   }
 
-  factory GetWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

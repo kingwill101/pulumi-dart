@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The notification level.
-enum NotificationLevel implements pulumi.PulumiEnum<String> {
+enum NotificationLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   critical("Critical"),
   all("All");
 
-  const NotificationLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NotificationLevel fromValue(String value) {
-    for (final item in NotificationLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NotificationLevel value: $value');
-  }
+  static NotificationLevel fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Critical" => .critical,
+    "All" => .all,
+    _ => throw ArgumentError('Unknown NotificationLevel value: $value'),
+  };
 }

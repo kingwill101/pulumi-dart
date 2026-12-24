@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Task type for AutoMLJob.
-enum TaskType implements pulumi.PulumiEnum<String> {
+enum TaskType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   classification("Classification"),
   regression("Regression"),
   forecasting("Forecasting"),
@@ -13,16 +14,17 @@ enum TaskType implements pulumi.PulumiEnum<String> {
   textClassificationMultilabel("TextClassificationMultilabel"),
   textNER("TextNER");
 
-  const TaskType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TaskType fromValue(String value) {
-    for (final item in TaskType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TaskType value: $value');
-  }
+  static TaskType fromValue(String value) => switch (value) {
+    "Classification" => .classification,
+    "Regression" => .regression,
+    "Forecasting" => .forecasting,
+    "ImageClassification" => .imageClassification,
+    "ImageClassificationMultilabel" => .imageClassificationMultilabel,
+    "ImageObjectDetection" => .imageObjectDetection,
+    "ImageInstanceSegmentation" => .imageInstanceSegmentation,
+    "TextClassification" => .textClassification,
+    "TextClassificationMultilabel" => .textClassificationMultilabel,
+    "TextNER" => .textNER,
+    _ => throw ArgumentError('Unknown TaskType value: $value'),
+  };
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A TPU accelerator configuration.
-class AcceleratorConfigResponseTpuV2alpha1 {
+class const AcceleratorConfigResponseTpuV2alpha1({
   /// Topology of TPU in chips.
-  final pulumi.Input<String> topology;
+  required final pulumi.Input<String> topology,
+
   /// Type of TPU.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AcceleratorConfigResponseTpuV2alpha1].
-  /// [topology] Topology of TPU in chips.
-  /// [type] Type of TPU.
-  const AcceleratorConfigResponseTpuV2alpha1({
-    required this.topology,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topology': topology,
-      'type': type,
-    };
+    return <String, dynamic>{'topology': topology, 'type': type};
   }
 
-  factory AcceleratorConfigResponseTpuV2alpha1.fromMap(Map<String, dynamic> map) {
-    return AcceleratorConfigResponseTpuV2alpha1(
-      topology: pulumi.Input.fromValue(map['topology'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      topology: pulumi.decodeInput(map['topology'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

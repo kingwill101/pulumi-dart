@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResourcePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_lambda_resource_policy_resource_policy_args_doc}
-class ResourcePolicyArgs {
+class const ResourcePolicyArgs({
   /// JSON-formatted resource-based policy document to attach to the Lambda resource. This replaces the entire policy on the resource. Maximum 20,480 characters.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the Lambda function, function version, or function alias to attach the policy to. Can be a qualified or unqualified ARN.
-  final pulumi.Input<String> resourceArn;
-
-  /// Creates a new [ResourcePolicyArgs].
-  /// [policy] JSON-formatted resource-based policy document to attach to the Lambda resource. This replaces the entire policy on the resource. Maximum 20,480 characters.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the Lambda function, function version, or function alias to attach the policy to. Can be a qualified or unqualified ARN.
-  const ResourcePolicyArgs({
-    required this.policy,
-    this.region,
-    required this.resourceArn,
-  });
-
+  required final pulumi.Input<String> resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,
@@ -32,11 +24,11 @@ class ResourcePolicyArgs {
     };
   }
 
-  factory ResourcePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyArgs(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
     );
   }
 }

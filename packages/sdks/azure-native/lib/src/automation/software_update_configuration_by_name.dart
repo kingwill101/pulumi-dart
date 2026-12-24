@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'automation_error_response_response.dart';
 import 'software_update_configuration_by_name_args.dart';
 import 'software_update_configuration_tasks_response.dart';
@@ -705,28 +706,40 @@ import 'update_configuration_response.dart';
 class SoftwareUpdateConfigurationByName extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// CreatedBy property, which only appears in the response.
   late final pulumi.Output<String> createdBy;
+
   /// Creation time of the resource, which only appears in the response.
   late final pulumi.Output<String> creationTime;
+
   /// Details of provisioning error
   late final pulumi.Output<AutomationErrorResponseResponse?> error;
+
   /// LastModifiedBy property, which only appears in the response.
   late final pulumi.Output<String> lastModifiedBy;
+
   /// Last time resource was modified, which only appears in the response.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state for the software update configuration, which only appears in the response.
   late final pulumi.Output<String> provisioningState;
+
   /// Schedule information for the Software update configuration
   late final pulumi.Output<SUCSchedulePropertiesResponse> scheduleInfo;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Tasks information for the Software update configuration.
   late final pulumi.Output<SoftwareUpdateConfigurationTasksResponse?> tasks;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// update specific properties for the Software update configuration
   late final pulumi.Output<UpdateConfigurationResponse> updateConfiguration;
 
@@ -739,24 +752,50 @@ class SoftwareUpdateConfigurationByName extends pulumi.CustomResource {
     SoftwareUpdateConfigurationByNameArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:SoftwareUpdateConfigurationByName',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:automation:SoftwareUpdateConfigurationByName',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdBy = registerOutput<String>('createdBy');
     creationTime = registerOutput<String>('creationTime');
-    error = registerOutput<AutomationErrorResponseResponse?>('error', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationErrorResponseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    error = registerOutput<AutomationErrorResponseResponse?>(
+      'error',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomationErrorResponseResponse.fromMap,
+      ),
+    );
     lastModifiedBy = registerOutput<String>('lastModifiedBy');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    scheduleInfo = registerOutput<SUCSchedulePropertiesResponse>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SUCSchedulePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tasks = registerOutput<SoftwareUpdateConfigurationTasksResponse?>('tasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationTasksResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleInfo = registerOutput<SUCSchedulePropertiesResponse>(
+      'scheduleInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SUCSchedulePropertiesResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tasks = registerOutput<SoftwareUpdateConfigurationTasksResponse?>(
+      'tasks',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationTasksResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
-    updateConfiguration = registerOutput<UpdateConfigurationResponse>('updateConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UpdateConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updateConfiguration = registerOutput<UpdateConfigurationResponse>(
+      'updateConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UpdateConfigurationResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SoftwareUpdateConfigurationByName] resource.
@@ -771,15 +810,41 @@ class SoftwareUpdateConfigurationByName extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdBy = registerOutput<String>('createdBy');
     creationTime = registerOutput<String>('creationTime');
-    error = registerOutput<AutomationErrorResponseResponse?>('error', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutomationErrorResponseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    error = registerOutput<AutomationErrorResponseResponse?>(
+      'error',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AutomationErrorResponseResponse.fromMap,
+      ),
+    );
     lastModifiedBy = registerOutput<String>('lastModifiedBy');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    scheduleInfo = registerOutput<SUCSchedulePropertiesResponse>('scheduleInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SUCSchedulePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tasks = registerOutput<SoftwareUpdateConfigurationTasksResponse?>('tasks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationTasksResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleInfo = registerOutput<SUCSchedulePropertiesResponse>(
+      'scheduleInfo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SUCSchedulePropertiesResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tasks = registerOutput<SoftwareUpdateConfigurationTasksResponse?>(
+      'tasks',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationTasksResponse.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
-    updateConfiguration = registerOutput<UpdateConfigurationResponse>('updateConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UpdateConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updateConfiguration = registerOutput<UpdateConfigurationResponse>(
+      'updateConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UpdateConfigurationResponse.fromMap),
+    );
   }
 }

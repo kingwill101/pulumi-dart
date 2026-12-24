@@ -1,43 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_instance_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getBackupInstance.
-class GetBackupInstanceResult {
+class const GetBackupInstanceResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Proxy Resource Id represents the complete path to the resource.
-  final String? id;
+  final String? id,
+
   /// Proxy Resource name associated with the resource.
-  final String? name;
+  final String? name,
+
   /// BackupInstanceResource properties
-  final BackupInstanceResponse? properties;
+  final BackupInstanceResponse? properties,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Proxy Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Proxy Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
-  final String? type;
-
-  /// Creates a new [GetBackupInstanceResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Proxy Resource Id represents the complete path to the resource.
-  /// [name] Proxy Resource name associated with the resource.
-  /// [properties] BackupInstanceResource properties
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [tags] Proxy Resource tags.
-  /// [type] Proxy Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
-  const GetBackupInstanceResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.systemData,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -50,15 +40,27 @@ class GetBackupInstanceResult {
     };
   }
 
-  factory GetBackupInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupInstanceResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return BackupInstanceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        BackupInstanceResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

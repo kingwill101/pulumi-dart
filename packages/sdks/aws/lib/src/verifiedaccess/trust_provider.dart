@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trust_provider_args.dart';
 import 'trust_provider_device_options.dart';
 import 'trust_provider_native_application_oidc_options.dart';
@@ -138,27 +139,38 @@ import 'trust_provider_state.dart';
 class TrustProvider extends pulumi.CustomResource {
   /// Description for the AWS Verified Access trust provider.
   late final pulumi.Output<String?> description;
+
   /// Block of options for device identity based trust providers. See below.
   late final pulumi.Output<TrustProviderDeviceOptions?> deviceOptions;
+
   /// Type of device-based trust provider.
   late final pulumi.Output<String?> deviceTrustProviderType;
+
   /// OpenID Connect details for a Native Application OIDC, user-identity based trust provider. See below.
-  late final pulumi.Output<TrustProviderNativeApplicationOidcOptions?> nativeApplicationOidcOptions;
+  late final pulumi.Output<TrustProviderNativeApplicationOidcOptions?>
+  nativeApplicationOidcOptions;
+
   /// OpenID Connect details for an oidc-type, user-identity based trust provider. See below.
   late final pulumi.Output<TrustProviderOidcOptions?> oidcOptions;
+
   /// Identifier to be used when working with policy rules.
   late final pulumi.Output<String> policyReferenceName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Block of options in use for server side encryption. See below.
   late final pulumi.Output<TrustProviderSseSpecification> sseSpecification;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of trust provider can be either user or device-based.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> trustProviderType;
+
   /// Type of user-based trust provider.
   late final pulumi.Output<String?> userTrustProviderType;
 
@@ -171,21 +183,56 @@ class TrustProvider extends pulumi.CustomResource {
     TrustProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/trustProvider:TrustProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:verifiedaccess/trustProvider:TrustProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
-    deviceOptions = registerOutput<TrustProviderDeviceOptions?>('deviceOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderDeviceOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deviceTrustProviderType = registerOutput<String?>('deviceTrustProviderType');
-    nativeApplicationOidcOptions = registerOutput<TrustProviderNativeApplicationOidcOptions?>('nativeApplicationOidcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderNativeApplicationOidcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    oidcOptions = registerOutput<TrustProviderOidcOptions?>('oidcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderOidcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deviceOptions = registerOutput<TrustProviderDeviceOptions?>(
+      'deviceOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustProviderDeviceOptions.fromMap),
+    );
+    deviceTrustProviderType = registerOutput<String?>(
+      'deviceTrustProviderType',
+    );
+    nativeApplicationOidcOptions =
+        registerOutput<TrustProviderNativeApplicationOidcOptions?>(
+          'nativeApplicationOidcOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrustProviderNativeApplicationOidcOptions.fromMap,
+          ),
+        );
+    oidcOptions = registerOutput<TrustProviderOidcOptions?>(
+      'oidcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustProviderOidcOptions.fromMap),
+    );
     policyReferenceName = registerOutput<String>('policyReferenceName');
     region = registerOutput<String>('region');
-    sseSpecification = registerOutput<TrustProviderSseSpecification>('sseSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderSseSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sseSpecification = registerOutput<TrustProviderSseSpecification>(
+      'sseSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrustProviderSseSpecification.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trustProviderType = registerOutput<String>('trustProviderType');
     userTrustProviderType = registerOutput<String?>('userTrustProviderType');
   }
@@ -209,21 +256,56 @@ class TrustProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/trustProvider:TrustProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:verifiedaccess/trustProvider:TrustProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
-    deviceOptions = registerOutput<TrustProviderDeviceOptions?>('deviceOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderDeviceOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deviceTrustProviderType = registerOutput<String?>('deviceTrustProviderType');
-    nativeApplicationOidcOptions = registerOutput<TrustProviderNativeApplicationOidcOptions?>('nativeApplicationOidcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderNativeApplicationOidcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    oidcOptions = registerOutput<TrustProviderOidcOptions?>('oidcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderOidcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deviceOptions = registerOutput<TrustProviderDeviceOptions?>(
+      'deviceOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustProviderDeviceOptions.fromMap),
+    );
+    deviceTrustProviderType = registerOutput<String?>(
+      'deviceTrustProviderType',
+    );
+    nativeApplicationOidcOptions =
+        registerOutput<TrustProviderNativeApplicationOidcOptions?>(
+          'nativeApplicationOidcOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrustProviderNativeApplicationOidcOptions.fromMap,
+          ),
+        );
+    oidcOptions = registerOutput<TrustProviderOidcOptions?>(
+      'oidcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustProviderOidcOptions.fromMap),
+    );
     policyReferenceName = registerOutput<String>('policyReferenceName');
     region = registerOutput<String>('region');
-    sseSpecification = registerOutput<TrustProviderSseSpecification>('sseSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderSseSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sseSpecification = registerOutput<TrustProviderSseSpecification>(
+      'sseSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrustProviderSseSpecification.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trustProviderType = registerOutput<String>('trustProviderType');
     userTrustProviderType = registerOutput<String?>('userTrustProviderType');
   }
@@ -238,15 +320,50 @@ class TrustProvider extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     description = registerOutput<String?>('description');
-    deviceOptions = registerOutput<TrustProviderDeviceOptions?>('deviceOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderDeviceOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deviceTrustProviderType = registerOutput<String?>('deviceTrustProviderType');
-    nativeApplicationOidcOptions = registerOutput<TrustProviderNativeApplicationOidcOptions?>('nativeApplicationOidcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderNativeApplicationOidcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    oidcOptions = registerOutput<TrustProviderOidcOptions?>('oidcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderOidcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deviceOptions = registerOutput<TrustProviderDeviceOptions?>(
+      'deviceOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustProviderDeviceOptions.fromMap),
+    );
+    deviceTrustProviderType = registerOutput<String?>(
+      'deviceTrustProviderType',
+    );
+    nativeApplicationOidcOptions =
+        registerOutput<TrustProviderNativeApplicationOidcOptions?>(
+          'nativeApplicationOidcOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TrustProviderNativeApplicationOidcOptions.fromMap,
+          ),
+        );
+    oidcOptions = registerOutput<TrustProviderOidcOptions?>(
+      'oidcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustProviderOidcOptions.fromMap),
+    );
     policyReferenceName = registerOutput<String>('policyReferenceName');
     region = registerOutput<String>('region');
-    sseSpecification = registerOutput<TrustProviderSseSpecification>('sseSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustProviderSseSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sseSpecification = registerOutput<TrustProviderSseSpecification>(
+      'sseSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TrustProviderSseSpecification.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trustProviderType = registerOutput<String>('trustProviderType');
     userTrustProviderType = registerOutput<String?>('userTrustProviderType');
   }

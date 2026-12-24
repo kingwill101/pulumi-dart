@@ -1,40 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'on_prem_cluster_cluster_type_gkehub_v1beta1.dart';
 
 /// OnPremCluster contains information specific to GKE On-Prem clusters.
-class OnPremClusterGkehubV1beta1 {
+class const OnPremClusterGkehubV1beta1({
   /// Immutable. Whether the cluster is an admin cluster.
-  final pulumi.Input<bool?>? adminCluster;
+  final pulumi.Input<bool?>? adminCluster,
+
   /// Immutable. The on prem cluster's type.
-  final pulumi.Input<OnPremClusterClusterTypeGkehubV1beta1?>? clusterType;
+  final pulumi.Input<OnPremClusterClusterTypeGkehubV1beta1?>? clusterType,
+
   /// Immutable. Self-link of the GCP resource for the GKE On-Prem cluster. For example: //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/vmwareClusters/my-cluster //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/bareMetalClusters/my-cluster
-  final pulumi.Input<String?>? resourceLink;
-
-  /// Creates a new [OnPremClusterGkehubV1beta1].
-  /// [adminCluster] Immutable. Whether the cluster is an admin cluster.
-  /// [clusterType] Immutable. The on prem cluster's type.
-  /// [resourceLink] Immutable. Self-link of the GCP resource for the GKE On-Prem cluster. For example: //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/vmwareClusters/my-cluster //gkeonprem.googleapis.com/projects/my-project/locations/us-west1-a/bareMetalClusters/my-cluster
-  const OnPremClusterGkehubV1beta1({
-    this.adminCluster,
-    this.clusterType,
-    this.resourceLink,
-  });
-
+  final pulumi.Input<String?>? resourceLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminCluster': ?adminCluster,
-      'clusterType': ?pulumi.Input.mapOptionalInputValue<OnPremClusterClusterTypeGkehubV1beta1, String>(clusterType, (value) => value.wireValue),
+      'clusterType':
+          ?pulumi.Input.mapOptionalInputValue<
+            OnPremClusterClusterTypeGkehubV1beta1,
+            String
+          >(clusterType, (value) => value.wireValue),
       'resourceLink': ?resourceLink,
     };
   }
 
-  factory OnPremClusterGkehubV1beta1.fromMap(Map<String, dynamic> map) {
-    return OnPremClusterGkehubV1beta1(
-      adminCluster: (() { final guardedValue = map['adminCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      clusterType: (() { final guardedValue = map['clusterType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(OnPremClusterClusterTypeGkehubV1beta1.fromValue(guardedValue as String)); })(),
-      resourceLink: (() { final guardedValue = map['resourceLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminCluster: pulumi.decodeOptionalInput(
+        map['adminCluster'],
+        pulumi.decodeBool,
+      ),
+      clusterType: pulumi.decodeEnumOptionalInput(
+        map['clusterType'],
+        OnPremClusterClusterTypeGkehubV1beta1.fromValue,
+      ),
+      resourceLink: pulumi.decodeOptionalInput(
+        map['resourceLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

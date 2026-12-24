@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model for API authentication with no authentication method - public API.
-class NoneAuthModel {
+class const NoneAuthModel({
   /// Type of paging
   /// Expected value is 'None'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [NoneAuthModel].
-  /// [type] Type of paging
-  const NoneAuthModel({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory NoneAuthModel.fromMap(Map<String, dynamic> map) {
-    return NoneAuthModel(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

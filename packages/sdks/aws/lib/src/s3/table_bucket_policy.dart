@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_bucket_policy_args.dart';
 import 'table_bucket_policy_state.dart';
 
@@ -208,8 +209,10 @@ import 'table_bucket_policy_state.dart';
 class TableBucketPolicy extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Amazon Web Services resource-based policy document in JSON format.
   late final pulumi.Output<String> resourcePolicy;
+
   /// ARN referencing the Table Bucket that owns this policy.
   late final pulumi.Output<String> tableBucketArn;
 
@@ -222,11 +225,11 @@ class TableBucketPolicy extends pulumi.CustomResource {
     TableBucketPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3tables/tableBucketPolicy:TableBucketPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3tables/tableBucketPolicy:TableBucketPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     resourcePolicy = registerOutput<String>('resourcePolicy');
     tableBucketArn = registerOutput<String>('tableBucketArn');
@@ -251,11 +254,11 @@ class TableBucketPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3tables/tableBucketPolicy:TableBucketPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3tables/tableBucketPolicy:TableBucketPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     resourcePolicy = registerOutput<String>('resourcePolicy');
     tableBucketArn = registerOutput<String>('tableBucketArn');

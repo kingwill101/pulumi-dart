@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_settings_association_args.dart';
 import 'user_settings_association_state.dart';
 
@@ -211,8 +212,10 @@ import 'user_settings_association_state.dart';
 class UserSettingsAssociation extends pulumi.CustomResource {
   /// ARN of the portal to associate with the user settings. Forces replacement if changed.
   late final pulumi.Output<String> portalArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the user settings to associate with the portal. Forces replacement if changed.
   ///
   /// The following arguments are optional:
@@ -227,11 +230,11 @@ class UserSettingsAssociation extends pulumi.CustomResource {
     UserSettingsAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/userSettingsAssociation:UserSettingsAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:workspacesweb/userSettingsAssociation:UserSettingsAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     portalArn = registerOutput<String>('portalArn');
     region = registerOutput<String>('region');
     userSettingsArn = registerOutput<String>('userSettingsArn');
@@ -256,11 +259,11 @@ class UserSettingsAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/userSettingsAssociation:UserSettingsAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workspacesweb/userSettingsAssociation:UserSettingsAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     portalArn = registerOutput<String>('portalArn');
     region = registerOutput<String>('region');
     userSettingsArn = registerOutput<String>('userSettingsArn');

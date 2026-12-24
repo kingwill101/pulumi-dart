@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'customer_gateway_association_args.dart';
 import 'customer_gateway_association_state.dart';
 
@@ -433,12 +434,15 @@ import 'customer_gateway_association_state.dart';
 class CustomerGatewayAssociation extends pulumi.CustomResource {
   /// ARN of the customer gateway.
   late final pulumi.Output<String> customerGatewayArn;
+
   /// ID of the device.
   late final pulumi.Output<String> deviceId;
+
   /// ID of the global network.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> globalNetworkId;
+
   /// ID of the link.
   late final pulumi.Output<String?> linkId;
 
@@ -451,11 +455,11 @@ class CustomerGatewayAssociation extends pulumi.CustomResource {
     CustomerGatewayAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/customerGatewayAssociation:CustomerGatewayAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/customerGatewayAssociation:CustomerGatewayAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     customerGatewayArn = registerOutput<String>('customerGatewayArn');
     deviceId = registerOutput<String>('deviceId');
     globalNetworkId = registerOutput<String>('globalNetworkId');
@@ -481,11 +485,11 @@ class CustomerGatewayAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/customerGatewayAssociation:CustomerGatewayAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/customerGatewayAssociation:CustomerGatewayAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customerGatewayArn = registerOutput<String>('customerGatewayArn');
     deviceId = registerOutput<String>('deviceId');
     globalNetworkId = registerOutput<String>('globalNetworkId');

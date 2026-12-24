@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_runtime_version_args.dart';
 import 'get_runtime_version_result.dart';
 import 'get_runtime_versions_args.dart';
@@ -245,11 +246,13 @@ pulumi.Output<GetRuntimeVersionResult> getRuntimeVersionOutput(
   GetRuntimeVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:synthetics/getRuntimeVersion:getRuntimeVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuntimeVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:synthetics/getRuntimeVersion:getRuntimeVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuntimeVersionResult.fromMap);
 }
 
 /// Data source for managing an AWS CloudWatch Synthetics Runtime Versions.
@@ -366,9 +369,11 @@ pulumi.Output<GetRuntimeVersionsResult> getRuntimeVersionsOutput(
   GetRuntimeVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:synthetics/getRuntimeVersions:getRuntimeVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuntimeVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:synthetics/getRuntimeVersions:getRuntimeVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuntimeVersionsResult.fromMap);
 }

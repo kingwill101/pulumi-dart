@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification {
+class const GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification({
   /// ID of the launch template.
-  final pulumi.Input<String> launchTemplateId;
+  required final pulumi.Input<String> launchTemplateId,
+
   /// Name of the launch template.
-  final pulumi.Input<String> launchTemplateName;
+  required final pulumi.Input<String> launchTemplateName,
+
   /// Template version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification].
-  /// [launchTemplateId] ID of the launch template.
-  /// [launchTemplateName] Name of the launch template.
-  /// [version] Template version.
-  const GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification({
-    required this.launchTemplateId,
-    required this.launchTemplateName,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'launchTemplateId': launchTemplateId,
@@ -28,11 +20,17 @@ class GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification {
     };
   }
 
-  factory GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification.fromMap(Map<String, dynamic> map) {
-    return GetGroupMixedInstancesPolicyLaunchTemplateLaunchTemplateSpecification(
-      launchTemplateId: pulumi.Input.fromValue(map['launchTemplateId'] as String),
-      launchTemplateName: pulumi.Input.fromValue(map['launchTemplateName'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      launchTemplateId: pulumi.decodeInput(
+        map['launchTemplateId'],
+        pulumi.decodeString,
+      ),
+      launchTemplateName: pulumi.decodeInput(
+        map['launchTemplateName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity information with the event subscription.
-class EventSubscriptionIdentityResponse {
+class const EventSubscriptionIdentityResponse({
   /// The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// The user identity associated with the resource.
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [EventSubscriptionIdentityResponse].
-  /// [type] The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
-  /// [userAssignedIdentity] The user identity associated with the resource.
-  const EventSubscriptionIdentityResponse({
-    this.type,
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': ?type,
@@ -24,10 +17,13 @@ class EventSubscriptionIdentityResponse {
     };
   }
 
-  factory EventSubscriptionIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return EventSubscriptionIdentityResponse(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

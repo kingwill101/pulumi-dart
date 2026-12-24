@@ -2,50 +2,38 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReplicatedVMNetworkInterface {
+class const ReplicatedVMNetworkInterface({
   /// Id of the public IP object to use when a test failover is done.
-  final pulumi.Input<String?>? failoverTestPublicIpAddressId;
+  final pulumi.Input<String?>? failoverTestPublicIpAddressId,
+
   /// Static IP to assign when a test failover is done.
-  final pulumi.Input<String?>? failoverTestStaticIp;
+  final pulumi.Input<String?>? failoverTestStaticIp,
+
   /// Name of the subnet to use when a test failover is done.
-  final pulumi.Input<String?>? failoverTestSubnetName;
+  final pulumi.Input<String?>? failoverTestSubnetName,
+
   /// A list of IDs of Load Balancer Backend Address Pools to use when a failover is done.
-  final pulumi.Input<List<String>?>? recoveryLoadBalancerBackendAddressPoolIds;
+  final pulumi.Input<List<String>?>? recoveryLoadBalancerBackendAddressPoolIds,
+
   /// Id of the public IP object to use when a failover is done.
-  final pulumi.Input<String?>? recoveryPublicIpAddressId;
+  final pulumi.Input<String?>? recoveryPublicIpAddressId,
+
   /// (Required if the networkInterface block is specified) Id source network interface.
-  final pulumi.Input<String?>? sourceNetworkInterfaceId;
+  final pulumi.Input<String?>? sourceNetworkInterfaceId,
+
   /// Static IP to assign when a failover is done.
-  final pulumi.Input<String?>? targetStaticIp;
+  final pulumi.Input<String?>? targetStaticIp,
+
   /// Name of the subnet to use when a failover is done.
-  final pulumi.Input<String?>? targetSubnetName;
-
-  /// Creates a new [ReplicatedVMNetworkInterface].
-  /// [failoverTestPublicIpAddressId] Id of the public IP object to use when a test failover is done.
-  /// [failoverTestStaticIp] Static IP to assign when a test failover is done.
-  /// [failoverTestSubnetName] Name of the subnet to use when a test failover is done.
-  /// [recoveryLoadBalancerBackendAddressPoolIds] A list of IDs of Load Balancer Backend Address Pools to use when a failover is done.
-  /// [recoveryPublicIpAddressId] Id of the public IP object to use when a failover is done.
-  /// [sourceNetworkInterfaceId] (Required if the networkInterface block is specified) Id source network interface.
-  /// [targetStaticIp] Static IP to assign when a failover is done.
-  /// [targetSubnetName] Name of the subnet to use when a failover is done.
-  const ReplicatedVMNetworkInterface({
-    this.failoverTestPublicIpAddressId,
-    this.failoverTestStaticIp,
-    this.failoverTestSubnetName,
-    this.recoveryLoadBalancerBackendAddressPoolIds,
-    this.recoveryPublicIpAddressId,
-    this.sourceNetworkInterfaceId,
-    this.targetStaticIp,
-    this.targetSubnetName,
-  });
-
+  final pulumi.Input<String?>? targetSubnetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failoverTestPublicIpAddressId': ?failoverTestPublicIpAddressId,
       'failoverTestStaticIp': ?failoverTestStaticIp,
       'failoverTestSubnetName': ?failoverTestSubnetName,
-      'recoveryLoadBalancerBackendAddressPoolIds': ?recoveryLoadBalancerBackendAddressPoolIds,
+      'recoveryLoadBalancerBackendAddressPoolIds':
+          ?recoveryLoadBalancerBackendAddressPoolIds,
       'recoveryPublicIpAddressId': ?recoveryPublicIpAddressId,
       'sourceNetworkInterfaceId': ?sourceNetworkInterfaceId,
       'targetStaticIp': ?targetStaticIp,
@@ -53,16 +41,40 @@ class ReplicatedVMNetworkInterface {
     };
   }
 
-  factory ReplicatedVMNetworkInterface.fromMap(Map<String, dynamic> map) {
-    return ReplicatedVMNetworkInterface(
-      failoverTestPublicIpAddressId: (() { final guardedValue = map['failoverTestPublicIpAddressId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      failoverTestStaticIp: (() { final guardedValue = map['failoverTestStaticIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      failoverTestSubnetName: (() { final guardedValue = map['failoverTestSubnetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryLoadBalancerBackendAddressPoolIds: (() { final guardedValue = map['recoveryLoadBalancerBackendAddressPoolIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      recoveryPublicIpAddressId: (() { final guardedValue = map['recoveryPublicIpAddressId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceNetworkInterfaceId: (() { final guardedValue = map['sourceNetworkInterfaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetStaticIp: (() { final guardedValue = map['targetStaticIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetSubnetName: (() { final guardedValue = map['targetSubnetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failoverTestPublicIpAddressId: pulumi.decodeOptionalInput(
+        map['failoverTestPublicIpAddressId'],
+        pulumi.decodeString,
+      ),
+      failoverTestStaticIp: pulumi.decodeOptionalInput(
+        map['failoverTestStaticIp'],
+        pulumi.decodeString,
+      ),
+      failoverTestSubnetName: pulumi.decodeOptionalInput(
+        map['failoverTestSubnetName'],
+        pulumi.decodeString,
+      ),
+      recoveryLoadBalancerBackendAddressPoolIds: pulumi.decodeOptionalInput(
+        map['recoveryLoadBalancerBackendAddressPoolIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      recoveryPublicIpAddressId: pulumi.decodeOptionalInput(
+        map['recoveryPublicIpAddressId'],
+        pulumi.decodeString,
+      ),
+      sourceNetworkInterfaceId: pulumi.decodeOptionalInput(
+        map['sourceNetworkInterfaceId'],
+        pulumi.decodeString,
+      ),
+      targetStaticIp: pulumi.decodeOptionalInput(
+        map['targetStaticIp'],
+        pulumi.decodeString,
+      ),
+      targetSubnetName: pulumi.decodeOptionalInput(
+        map['targetSubnetName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

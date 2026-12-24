@@ -17,7 +17,7 @@ func buildGeneratedPubspec(
 		Description: "Generated Pulumi Dart project.",
 		Version:     "0.0.1",
 		Environment: map[string]string{
-			"sdk": ">=3.11.0 <4.0.0",
+			"sdk": ">=3.13.0 <4.0.0",
 		},
 		Dependencies: map[string]interface{}{},
 	}

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_args.dart';
 import 'budget_auto_adjust_data.dart';
 import 'budget_cost_filter.dart';
@@ -2837,42 +2838,61 @@ import 'budget_state.dart';
 class Budget extends pulumi.CustomResource {
   /// ID of the target account for budget. Uses the current user's account ID by default if omitted.
   late final pulumi.Output<String> accountId;
+
   /// ARN of the budget.
   late final pulumi.Output<String> arn;
+
   /// Object containing AutoAdjustData which determines the budget amount for an auto-adjusting budget.
   late final pulumi.Output<BudgetAutoAdjustData?> autoAdjustData;
+
   /// ARN of the billing view.
   late final pulumi.Output<String?> billingViewArn;
+
   /// Whether this budget tracks monetary cost or usage.
   late final pulumi.Output<String> budgetType;
+
   /// List of CostFilter name/values pair to apply to budget. Conflicts with `filterExpression`.
   late final pulumi.Output<List<BudgetCostFilter>> costFilters;
+
   /// Object containing CostTypes that defines the types of cost included in a budget, such as tax and subscriptions.
   late final pulumi.Output<BudgetCostTypes> costTypes;
+
   /// Object containing Filter Expression to apply to budget. Conflicts with `costFilter` and requires `metrics`.
   late final pulumi.Output<BudgetFilterExpression?> filterExpression;
+
   /// Amount of cost or usage being measured for a budget.
   late final pulumi.Output<String> limitAmount;
+
   /// Unit of measurement used for the budget forecast, actual spend, or budget threshold, such as dollars or GB. See [Spend](http://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/data-type-spend.html) documentation.
   late final pulumi.Output<String> limitUnit;
+
   /// List containing definition for how the budget data is aggregated. Valid values are `UnblendedCost`, `BlendedCost`, `AmortizedCost`, `NetUnblendedCost`, `NetAmortizedCost`, `UsageQuantity`, `NormalizedUsageAmount`, and `Hours`. Conflicts with `costTypes` and requires `filterExpression`.
   late final pulumi.Output<String?> metrics;
+
   /// Name of a budget. Unique within accounts.
   late final pulumi.Output<String> name;
+
   /// Prefix of the name of a budget. Unique within accounts.
   late final pulumi.Output<String> namePrefix;
+
   /// Object containing Budget Notifications. Can be used multiple times to define more than one budget notification.
   late final pulumi.Output<List<BudgetNotification>?> notifications;
+
   /// Object containing Planned Budget Limits. Can be used multiple times to plan more than one budget limit. See [PlannedBudgetLimits](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_Budget.html#awscostmanagement-Type-budgets_Budget-PlannedBudgetLimits) documentation.
   late final pulumi.Output<List<BudgetPlannedLimit>?> plannedLimits;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// End of the time period covered by the budget. There are no restrictions on the end date. Format: `2017-01-01_12:00`.
   late final pulumi.Output<String?> timePeriodEnd;
+
   /// Start of the time period covered by the budget. If you don't specify a start date, AWS defaults to the start of your chosen time period. The start date must come before the end date. Format: `2017-01-01_12:00`.
   late final pulumi.Output<String> timePeriodStart;
+
   /// Length of time until a budget resets the actual and forecasted spend. Valid values: `MONTHLY`, `QUARTERLY`, `ANNUALLY`, and `DAILY`.
   ///
   /// The following arguments are optional:
@@ -2882,33 +2902,72 @@ class Budget extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Budget]. {@macro pulumi_budgets_budget_budget_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Budget(
-    String name, {
-    BudgetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:budgets/budget:Budget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Budget(String name, {BudgetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:budgets/budget:Budget',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
-    autoAdjustData = registerOutput<BudgetAutoAdjustData?>('autoAdjustData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAutoAdjustData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoAdjustData = registerOutput<BudgetAutoAdjustData?>(
+      'autoAdjustData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetAutoAdjustData.fromMap),
+    );
     billingViewArn = registerOutput<String?>('billingViewArn');
     budgetType = registerOutput<String>('budgetType');
-    costFilters = registerOutput<List<BudgetCostFilter>>('costFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetCostFilter>(guardedValue, (value) => BudgetCostFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    costTypes = registerOutput<BudgetCostTypes>('costTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetCostTypes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filterExpression = registerOutput<BudgetFilterExpression?>('filterExpression', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetFilterExpression.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    costFilters = registerOutput<List<BudgetCostFilter>>(
+      'costFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetCostFilter.fromMap),
+      ),
+    );
+    costTypes = registerOutput<BudgetCostTypes>(
+      'costTypes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetCostTypes.fromMap),
+    );
+    filterExpression = registerOutput<BudgetFilterExpression?>(
+      'filterExpression',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetFilterExpression.fromMap),
+    );
     limitAmount = registerOutput<String>('limitAmount');
     limitUnit = registerOutput<String>('limitUnit');
     metrics = registerOutput<String?>('metrics');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
-    notifications = registerOutput<List<BudgetNotification>?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetNotification>(guardedValue, (value) => BudgetNotification.fromMap((value as Map).cast<String, dynamic>())); });
-    plannedLimits = registerOutput<List<BudgetPlannedLimit>?>('plannedLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetPlannedLimit>(guardedValue, (value) => BudgetPlannedLimit.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notifications = registerOutput<List<BudgetNotification>?>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetNotification.fromMap),
+      ),
+    );
+    plannedLimits = registerOutput<List<BudgetPlannedLimit>?>(
+      'plannedLimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetPlannedLimit.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timePeriodEnd = registerOutput<String?>('timePeriodEnd');
     timePeriodStart = registerOutput<String>('timePeriodStart');
     timeUnit = registerOutput<String>('timeUnit');
@@ -2933,28 +2992,70 @@ class Budget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:budgets/budget:Budget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:budgets/budget:Budget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
-    autoAdjustData = registerOutput<BudgetAutoAdjustData?>('autoAdjustData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAutoAdjustData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoAdjustData = registerOutput<BudgetAutoAdjustData?>(
+      'autoAdjustData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetAutoAdjustData.fromMap),
+    );
     billingViewArn = registerOutput<String?>('billingViewArn');
     budgetType = registerOutput<String>('budgetType');
-    costFilters = registerOutput<List<BudgetCostFilter>>('costFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetCostFilter>(guardedValue, (value) => BudgetCostFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    costTypes = registerOutput<BudgetCostTypes>('costTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetCostTypes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filterExpression = registerOutput<BudgetFilterExpression?>('filterExpression', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetFilterExpression.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    costFilters = registerOutput<List<BudgetCostFilter>>(
+      'costFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetCostFilter.fromMap),
+      ),
+    );
+    costTypes = registerOutput<BudgetCostTypes>(
+      'costTypes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetCostTypes.fromMap),
+    );
+    filterExpression = registerOutput<BudgetFilterExpression?>(
+      'filterExpression',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetFilterExpression.fromMap),
+    );
     limitAmount = registerOutput<String>('limitAmount');
     limitUnit = registerOutput<String>('limitUnit');
     metrics = registerOutput<String?>('metrics');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
-    notifications = registerOutput<List<BudgetNotification>?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetNotification>(guardedValue, (value) => BudgetNotification.fromMap((value as Map).cast<String, dynamic>())); });
-    plannedLimits = registerOutput<List<BudgetPlannedLimit>?>('plannedLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetPlannedLimit>(guardedValue, (value) => BudgetPlannedLimit.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notifications = registerOutput<List<BudgetNotification>?>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetNotification.fromMap),
+      ),
+    );
+    plannedLimits = registerOutput<List<BudgetPlannedLimit>?>(
+      'plannedLimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetPlannedLimit.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timePeriodEnd = registerOutput<String?>('timePeriodEnd');
     timePeriodStart = registerOutput<String>('timePeriodStart');
     timeUnit = registerOutput<String>('timeUnit');
@@ -2971,21 +3072,63 @@ class Budget extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
-    autoAdjustData = registerOutput<BudgetAutoAdjustData?>('autoAdjustData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAutoAdjustData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoAdjustData = registerOutput<BudgetAutoAdjustData?>(
+      'autoAdjustData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetAutoAdjustData.fromMap),
+    );
     billingViewArn = registerOutput<String?>('billingViewArn');
     budgetType = registerOutput<String>('budgetType');
-    costFilters = registerOutput<List<BudgetCostFilter>>('costFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetCostFilter>(guardedValue, (value) => BudgetCostFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    costTypes = registerOutput<BudgetCostTypes>('costTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetCostTypes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filterExpression = registerOutput<BudgetFilterExpression?>('filterExpression', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetFilterExpression.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    costFilters = registerOutput<List<BudgetCostFilter>>(
+      'costFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetCostFilter.fromMap),
+      ),
+    );
+    costTypes = registerOutput<BudgetCostTypes>(
+      'costTypes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetCostTypes.fromMap),
+    );
+    filterExpression = registerOutput<BudgetFilterExpression?>(
+      'filterExpression',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetFilterExpression.fromMap),
+    );
     limitAmount = registerOutput<String>('limitAmount');
     limitUnit = registerOutput<String>('limitUnit');
     metrics = registerOutput<String?>('metrics');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
-    notifications = registerOutput<List<BudgetNotification>?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetNotification>(guardedValue, (value) => BudgetNotification.fromMap((value as Map).cast<String, dynamic>())); });
-    plannedLimits = registerOutput<List<BudgetPlannedLimit>?>('plannedLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetPlannedLimit>(guardedValue, (value) => BudgetPlannedLimit.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notifications = registerOutput<List<BudgetNotification>?>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetNotification.fromMap),
+      ),
+    );
+    plannedLimits = registerOutput<List<BudgetPlannedLimit>?>(
+      'plannedLimits',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetPlannedLimit.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timePeriodEnd = registerOutput<String?>('timePeriodEnd');
     timePeriodStart = registerOutput<String>('timePeriodStart');
     timeUnit = registerOutput<String>('timeUnit');

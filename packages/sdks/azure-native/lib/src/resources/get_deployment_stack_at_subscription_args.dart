@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentStackAtSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_stack_at_subscription_args_doc}
-class GetDeploymentStackAtSubscriptionArgs {
+class const GetDeploymentStackAtSubscriptionArgs({
   /// Name of the deployment stack.
-  final pulumi.Input<String> deploymentStackName;
-
-  /// Creates a new [GetDeploymentStackAtSubscriptionArgs].
-  /// [deploymentStackName] Name of the deployment stack.
-  const GetDeploymentStackAtSubscriptionArgs({
-    required this.deploymentStackName,
-  });
-
+  required final pulumi.Input<String> deploymentStackName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deploymentStackName': deploymentStackName,
-    };
+    return <String, dynamic>{'deploymentStackName': deploymentStackName};
   }
 
-  factory GetDeploymentStackAtSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentStackAtSubscriptionArgs(
-      deploymentStackName: pulumi.Input.fromValue(map['deploymentStackName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentStackName: pulumi.decodeInput(
+        map['deploymentStackName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

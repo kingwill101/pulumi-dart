@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJobCollection.
 /// {@endtemplate}
 /// {@macro pulumi_scheduler_get_job_collection_args_doc}
-class GetJobCollectionArgs {
+class const GetJobCollectionArgs({
   /// The job collection name.
-  final pulumi.Input<String> jobCollectionName;
+  required final pulumi.Input<String> jobCollectionName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetJobCollectionArgs].
-  /// [jobCollectionName] The job collection name.
-  /// [resourceGroupName] The resource group name.
-  const GetJobCollectionArgs({
-    required this.jobCollectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobCollectionName': jobCollectionName,
@@ -27,10 +20,16 @@ class GetJobCollectionArgs {
     };
   }
 
-  factory GetJobCollectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetJobCollectionArgs(
-      jobCollectionName: pulumi.Input.fromValue(map['jobCollectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobCollectionName: pulumi.decodeInput(
+        map['jobCollectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

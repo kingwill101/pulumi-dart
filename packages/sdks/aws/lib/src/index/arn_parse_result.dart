@@ -1,28 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by arnParse.
-class ArnParseResult {
-  final String? accountId;
-  final String? partition;
-  final String? region;
-  final String? resource;
-  final String? service;
-
-  /// Creates a new [ArnParseResult].
-  /// [accountId] Optional.
-  /// [partition] Optional.
-  /// [region] Optional.
-  /// [resource] Optional.
-  /// [service] Optional.
-  const ArnParseResult({
-    this.accountId,
-    this.partition,
-    this.region,
-    this.resource,
-    this.service,
-  });
-
+class const ArnParseResult({
+  final String? accountId,
+  final String? partition,
+  final String? region,
+  final String? resource,
+  final String? service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -33,13 +20,13 @@ class ArnParseResult {
     };
   }
 
-  factory ArnParseResult.fromMap(Map<String, dynamic> map) {
-    return ArnParseResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      partition: (() { final guardedValue = map['partition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      partition: pulumi.decodeOptional(map['partition'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      resource: pulumi.decodeOptional(map['resource'], pulumi.decodeString),
+      service: pulumi.decodeOptional(map['service'], pulumi.decodeString),
     );
   }
 }

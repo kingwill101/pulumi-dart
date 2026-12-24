@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attestor_args.dart';
 import 'get_attestor_binaryauthorization_v1beta1_args.dart';
 import 'get_attestor_binaryauthorization_v1beta1_result.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetAttestorResult> getAttestorOutput(
   GetAttestorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1:getAttestor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1:getAttestor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestorResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -61,11 +64,13 @@ pulumi.Output<GetAttestorIamPolicyResult> getAttestorIamPolicyOutput(
   GetAttestorIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1:getAttestorIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestorIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1:getAttestorIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestorIamPolicyResult.fromMap);
 }
 
 /// Gets a platform policy. Returns `NOT_FOUND` if the policy doesn't exist.
@@ -88,11 +93,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -115,17 +122,20 @@ pulumi.Output<GetPolicyIamPolicyResult> getPolicyIamPolicyOutput(
   GetPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1:getPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1:getPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyIamPolicyResult.fromMap);
 }
 
 /// Gets an attestor. Returns NOT_FOUND if the attestor does not exist.
 /// [args] Arguments passed to this invoke. {@macro pulumi_binaryauthorization_v1beta1_get_attestor_binaryauthorization_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAttestorBinaryauthorizationV1beta1Result> getAttestorBinaryauthorizationV1beta1(
+Future<GetAttestorBinaryauthorizationV1beta1Result>
+getAttestorBinaryauthorizationV1beta1(
   GetAttestorBinaryauthorizationV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -138,21 +148,25 @@ Future<GetAttestorBinaryauthorizationV1beta1Result> getAttestorBinaryauthorizati
   return GetAttestorBinaryauthorizationV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetAttestorBinaryauthorizationV1beta1Result> getAttestorBinaryauthorizationV1beta1Output(
+pulumi.Output<GetAttestorBinaryauthorizationV1beta1Result>
+getAttestorBinaryauthorizationV1beta1Output(
   GetAttestorBinaryauthorizationV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1beta1:getAttestor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestorBinaryauthorizationV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1beta1:getAttestor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestorBinaryauthorizationV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_binaryauthorization_v1beta1_get_attestor_iam_policy_binaryauthorization_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAttestorIamPolicyBinaryauthorizationV1beta1Result> getAttestorIamPolicyBinaryauthorizationV1beta1(
+Future<GetAttestorIamPolicyBinaryauthorizationV1beta1Result>
+getAttestorIamPolicyBinaryauthorizationV1beta1(
   GetAttestorIamPolicyBinaryauthorizationV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -165,21 +179,25 @@ Future<GetAttestorIamPolicyBinaryauthorizationV1beta1Result> getAttestorIamPolic
   return GetAttestorIamPolicyBinaryauthorizationV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetAttestorIamPolicyBinaryauthorizationV1beta1Result> getAttestorIamPolicyBinaryauthorizationV1beta1Output(
+pulumi.Output<GetAttestorIamPolicyBinaryauthorizationV1beta1Result>
+getAttestorIamPolicyBinaryauthorizationV1beta1Output(
   GetAttestorIamPolicyBinaryauthorizationV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1beta1:getAttestorIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestorIamPolicyBinaryauthorizationV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1beta1:getAttestorIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestorIamPolicyBinaryauthorizationV1beta1Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_binaryauthorization_v1beta1_get_policy_iam_policy_binaryauthorization_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPolicyIamPolicyBinaryauthorizationV1beta1Result> getPolicyIamPolicyBinaryauthorizationV1beta1(
+Future<GetPolicyIamPolicyBinaryauthorizationV1beta1Result>
+getPolicyIamPolicyBinaryauthorizationV1beta1(
   GetPolicyIamPolicyBinaryauthorizationV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -192,13 +210,16 @@ Future<GetPolicyIamPolicyBinaryauthorizationV1beta1Result> getPolicyIamPolicyBin
   return GetPolicyIamPolicyBinaryauthorizationV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetPolicyIamPolicyBinaryauthorizationV1beta1Result> getPolicyIamPolicyBinaryauthorizationV1beta1Output(
+pulumi.Output<GetPolicyIamPolicyBinaryauthorizationV1beta1Result>
+getPolicyIamPolicyBinaryauthorizationV1beta1Output(
   GetPolicyIamPolicyBinaryauthorizationV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:binaryauthorization/v1beta1:getPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyIamPolicyBinaryauthorizationV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:binaryauthorization/v1beta1:getPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyIamPolicyBinaryauthorizationV1beta1Result.fromMap);
 }

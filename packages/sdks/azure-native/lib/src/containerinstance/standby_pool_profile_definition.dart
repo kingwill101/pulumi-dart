@@ -3,31 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The standby pool profile reference.
-class StandbyPoolProfileDefinition {
+class const StandbyPoolProfileDefinition({
   /// The flag to determine whether ACI should fail the create request if the container group can not be obtained from standby pool.
-  final pulumi.Input<bool?>? failContainerGroupCreateOnReuseFailure;
+  final pulumi.Input<bool?>? failContainerGroupCreateOnReuseFailure,
+
   /// The standby pool profile reference id.This will be an ARM resource id in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyPoolName}'.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [StandbyPoolProfileDefinition].
-  /// [failContainerGroupCreateOnReuseFailure] The flag to determine whether ACI should fail the create request if the container group can not be obtained from standby pool.
-  /// [id] The standby pool profile reference id.This will be an ARM resource id in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyPoolName}'.
-  const StandbyPoolProfileDefinition({
-    this.failContainerGroupCreateOnReuseFailure,
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'failContainerGroupCreateOnReuseFailure': ?failContainerGroupCreateOnReuseFailure,
+      'failContainerGroupCreateOnReuseFailure':
+          ?failContainerGroupCreateOnReuseFailure,
       'id': ?id,
     };
   }
 
-  factory StandbyPoolProfileDefinition.fromMap(Map<String, dynamic> map) {
-    return StandbyPoolProfileDefinition(
-      failContainerGroupCreateOnReuseFailure: (() { final guardedValue = map['failContainerGroupCreateOnReuseFailure']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failContainerGroupCreateOnReuseFailure: pulumi.decodeOptionalInput(
+        map['failContainerGroupCreateOnReuseFailure'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
     );
   }
 }

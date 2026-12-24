@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetOriginRequestPolicyQueryStringsConfigQueryString {
-  final pulumi.Input<List<String>> items;
-
-  /// Creates a new [GetOriginRequestPolicyQueryStringsConfigQueryString].
-  /// [items] Required.
-  const GetOriginRequestPolicyQueryStringsConfigQueryString({
-    required this.items,
-  });
-
+class const GetOriginRequestPolicyQueryStringsConfigQueryString({
+  required final pulumi.Input<List<String>> items,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'items': items,
-    };
+    return <String, dynamic>{'items': items};
   }
 
-  factory GetOriginRequestPolicyQueryStringsConfigQueryString.fromMap(Map<String, dynamic> map) {
-    return GetOriginRequestPolicyQueryStringsConfigQueryString(
-      items: pulumi.Input.fromValue((map['items'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      items: pulumi.decodeInput(
+        map['items'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

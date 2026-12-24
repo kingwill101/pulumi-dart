@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DeploymentSafeguard.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_deployment_safeguard_args_doc}
-class DeploymentSafeguardArgs {
+class const DeploymentSafeguardArgs({
   /// User defined list of namespaces to exclude from Deployment Safeguards. Deployments in these namespaces will not be checked against any safeguards
-  final pulumi.Input<List<String>?>? excludedNamespaces;
+  final pulumi.Input<List<String>?>? excludedNamespaces,
+
   /// The deployment safeguards level. Possible values are Warn and Enforce
-  final pulumi.Input<dynamic> level;
+  required final pulumi.Input<dynamic> level,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [DeploymentSafeguardArgs].
-  /// [excludedNamespaces] User defined list of namespaces to exclude from Deployment Safeguards. Deployments in these namespaces will not be checked against any safeguards
-  /// [level] The deployment safeguards level. Possible values are Warn and Enforce
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const DeploymentSafeguardArgs({
-    this.excludedNamespaces,
-    required this.level,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludedNamespaces': ?excludedNamespaces,
@@ -32,11 +24,14 @@ class DeploymentSafeguardArgs {
     };
   }
 
-  factory DeploymentSafeguardArgs.fromMap(Map<String, dynamic> map) {
-    return DeploymentSafeguardArgs(
-      excludedNamespaces: (() { final guardedValue = map['excludedNamespaces']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      level: pulumi.Input.fromValue(map['level']),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludedNamespaces: pulumi.decodeOptionalInput(
+        map['excludedNamespaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      level: pulumi.decodeInput(map['level'], (value) => value),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

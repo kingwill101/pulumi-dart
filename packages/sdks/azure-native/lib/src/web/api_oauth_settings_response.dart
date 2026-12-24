@@ -1,48 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_oauth_settings_parameter_response.dart';
 
 /// OAuth settings for the connection provider
-class ApiOAuthSettingsResponse {
+class const ApiOAuthSettingsResponse({
   /// Resource provider client id
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Client Secret needed for OAuth
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// OAuth parameters key is the name of parameter
-  final pulumi.Input<Map<String, ApiOAuthSettingsParameterResponse>?>? customParameters;
+  final pulumi.Input<Map<String, ApiOAuthSettingsParameterResponse>?>?
+  customParameters,
+
   /// Identity provider
-  final pulumi.Input<String?>? identityProvider;
+  final pulumi.Input<String?>? identityProvider,
+
   /// Read only properties for this oauth setting.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// Url
-  final pulumi.Input<String?>? redirectUrl;
+  final pulumi.Input<String?>? redirectUrl,
+
   /// OAuth scopes
-  final pulumi.Input<List<String>?>? scopes;
-
-  /// Creates a new [ApiOAuthSettingsResponse].
-  /// [clientId] Resource provider client id
-  /// [clientSecret] Client Secret needed for OAuth
-  /// [customParameters] OAuth parameters key is the name of parameter
-  /// [identityProvider] Identity provider
-  /// [properties] Read only properties for this oauth setting.
-  /// [redirectUrl] Url
-  /// [scopes] OAuth scopes
-  const ApiOAuthSettingsResponse({
-    this.clientId,
-    this.clientSecret,
-    this.customParameters,
-    this.identityProvider,
-    this.properties,
-    this.redirectUrl,
-    this.scopes,
-  });
-
+  final pulumi.Input<List<String>?>? scopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
       'clientSecret': ?clientSecret,
-      'customParameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ApiOAuthSettingsParameterResponse>, Map<String, Map<String, dynamic>>>(customParameters, (value) => pulumi.Input.encodeMapValues<ApiOAuthSettingsParameterResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customParameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ApiOAuthSettingsParameterResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            customParameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ApiOAuthSettingsParameterResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'identityProvider': ?identityProvider,
       'properties': ?properties,
       'redirectUrl': ?redirectUrl,
@@ -50,15 +51,39 @@ class ApiOAuthSettingsResponse {
     };
   }
 
-  factory ApiOAuthSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ApiOAuthSettingsResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customParameters: (() { final guardedValue = map['customParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ApiOAuthSettingsParameterResponse>(guardedValue, (value) => ApiOAuthSettingsParameterResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      identityProvider: (() { final guardedValue = map['identityProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      redirectUrl: (() { final guardedValue = map['redirectUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scopes: (() { final guardedValue = map['scopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      customParameters: pulumi.decodeOptionalInput(
+        map['customParameters'],
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ApiOAuthSettingsParameterResponse.fromMap,
+        ),
+      ),
+      identityProvider: pulumi.decodeOptionalInput(
+        map['identityProvider'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      redirectUrl: pulumi.decodeOptionalInput(
+        map['redirectUrl'],
+        pulumi.decodeString,
+      ),
+      scopes: pulumi.decodeOptionalInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

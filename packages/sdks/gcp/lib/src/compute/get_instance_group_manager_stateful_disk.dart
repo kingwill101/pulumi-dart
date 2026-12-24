@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceGroupManagerStatefulDisk {
+class const GetInstanceGroupManagerStatefulDisk({
   /// A value that prescribes what should happen to the stateful disk when the VM instance is deleted. The available options are NEVER and ON_PERMANENT_INSTANCE_DELETION. NEVER - detach the disk when the VM is deleted, but do not delete the disk. ON_PERMANENT_INSTANCE_DELETION will delete the stateful disk when the VM is permanently deleted from the instance group. The default is NEVER.
-  final pulumi.Input<String> deleteRule;
+  required final pulumi.Input<String> deleteRule,
+
   /// The device name of the disk to be attached.
-  final pulumi.Input<String> deviceName;
-
-  /// Creates a new [GetInstanceGroupManagerStatefulDisk].
-  /// [deleteRule] A value that prescribes what should happen to the stateful disk when the VM instance is deleted. The available options are NEVER and ON_PERMANENT_INSTANCE_DELETION. NEVER - detach the disk when the VM is deleted, but do not delete the disk. ON_PERMANENT_INSTANCE_DELETION will delete the stateful disk when the VM is permanently deleted from the instance group. The default is NEVER.
-  /// [deviceName] The device name of the disk to be attached.
-  const GetInstanceGroupManagerStatefulDisk({
-    required this.deleteRule,
-    required this.deviceName,
-  });
-
+  required final pulumi.Input<String> deviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteRule': deleteRule,
@@ -23,10 +16,10 @@ class GetInstanceGroupManagerStatefulDisk {
     };
   }
 
-  factory GetInstanceGroupManagerStatefulDisk.fromMap(Map<String, dynamic> map) {
-    return GetInstanceGroupManagerStatefulDisk(
-      deleteRule: pulumi.Input.fromValue(map['deleteRule'] as String),
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteRule: pulumi.decodeInput(map['deleteRule'], pulumi.decodeString),
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
     );
   }
 }

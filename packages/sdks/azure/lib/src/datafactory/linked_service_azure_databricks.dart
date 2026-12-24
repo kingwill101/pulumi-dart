@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_azure_databricks_args.dart';
 import 'linked_service_azure_databricks_instance_pool.dart';
 import 'linked_service_azure_databricks_key_vault_password.dart';
@@ -804,31 +805,47 @@ import 'linked_service_azure_databricks_state.dart';
 class LinkedServiceAzureDatabricks extends pulumi.CustomResource {
   /// Authenticate to ADB via an access token.
   late final pulumi.Output<String?> accessToken;
+
   /// The domain URL of the databricks instance.
   late final pulumi.Output<String> adbDomain;
+
   /// A map of additional properties to associate with the Data Factory Linked Service.
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Linked Service.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Linked Service.
   late final pulumi.Output<String?> description;
+
   /// The clusterId of an existing cluster within the linked ADB instance.
   late final pulumi.Output<String?> existingClusterId;
+
   /// Leverages an instance pool within the linked ADB instance as one `instancePool` block defined below.
-  late final pulumi.Output<LinkedServiceAzureDatabricksInstancePool?> instancePool;
+  late final pulumi.Output<LinkedServiceAzureDatabricksInstancePool?>
+  instancePool;
+
   /// The integration runtime reference to associate with the Data Factory Linked Service.
   late final pulumi.Output<String?> integrationRuntimeName;
+
   /// Authenticate to ADB via Azure Key Vault Linked Service as defined in the `keyVaultPassword` block below.
-  late final pulumi.Output<LinkedServiceAzureDatabricksKeyVaultPassword?> keyVaultPassword;
+  late final pulumi.Output<LinkedServiceAzureDatabricksKeyVaultPassword?>
+  keyVaultPassword;
   late final pulumi.Output<String> msiWorkSpaceResourceId;
+
   /// Authenticate to ADB via managed service identity.
   late final pulumi.Output<String> msiWorkspaceId;
+
   /// Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
   late final pulumi.Output<String> name;
+
   /// Creates new clusters within the linked ADB instance as defined in the `newClusterConfig` block below.
-  late final pulumi.Output<LinkedServiceAzureDatabricksNewClusterConfig?> newClusterConfig;
+  late final pulumi.Output<LinkedServiceAzureDatabricksNewClusterConfig?>
+  newClusterConfig;
+
   /// A map of parameters to associate with the Data Factory Linked Service.
   late final pulumi.Output<Map<String, String>?> parameters;
 
@@ -841,27 +858,65 @@ class LinkedServiceAzureDatabricks extends pulumi.CustomResource {
     LinkedServiceAzureDatabricksArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceAzureDatabricks:LinkedServiceAzureDatabricks',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['accessToken'],
-        ) {
+         'azure:datafactory/linkedServiceAzureDatabricks:LinkedServiceAzureDatabricks',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['accessToken'],
+       ) {
     accessToken = registerOutput<String?>('accessToken', isSecret: true);
     adbDomain = registerOutput<String>('adbDomain');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     existingClusterId = registerOutput<String?>('existingClusterId');
-    instancePool = registerOutput<LinkedServiceAzureDatabricksInstancePool?>('instancePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksInstancePool.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instancePool = registerOutput<LinkedServiceAzureDatabricksInstancePool?>(
+      'instancePool',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinkedServiceAzureDatabricksInstancePool.fromMap,
+      ),
+    );
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultPassword = registerOutput<LinkedServiceAzureDatabricksKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultPassword =
+        registerOutput<LinkedServiceAzureDatabricksKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureDatabricksKeyVaultPassword.fromMap,
+          ),
+        );
     msiWorkSpaceResourceId = registerOutput<String>('msiWorkSpaceResourceId');
     msiWorkspaceId = registerOutput<String>('msiWorkspaceId');
     this.name = registerOutput<String>('name');
-    newClusterConfig = registerOutput<LinkedServiceAzureDatabricksNewClusterConfig?>('newClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksNewClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    newClusterConfig =
+        registerOutput<LinkedServiceAzureDatabricksNewClusterConfig?>(
+          'newClusterConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureDatabricksNewClusterConfig.fromMap,
+          ),
+        );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LinkedServiceAzureDatabricks] resource's state with the given [name] and [id].
@@ -883,26 +938,64 @@ class LinkedServiceAzureDatabricks extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/linkedServiceAzureDatabricks:LinkedServiceAzureDatabricks',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:datafactory/linkedServiceAzureDatabricks:LinkedServiceAzureDatabricks',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessToken = registerOutput<String?>('accessToken', isSecret: true);
     adbDomain = registerOutput<String>('adbDomain');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     existingClusterId = registerOutput<String?>('existingClusterId');
-    instancePool = registerOutput<LinkedServiceAzureDatabricksInstancePool?>('instancePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksInstancePool.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instancePool = registerOutput<LinkedServiceAzureDatabricksInstancePool?>(
+      'instancePool',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinkedServiceAzureDatabricksInstancePool.fromMap,
+      ),
+    );
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultPassword = registerOutput<LinkedServiceAzureDatabricksKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultPassword =
+        registerOutput<LinkedServiceAzureDatabricksKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureDatabricksKeyVaultPassword.fromMap,
+          ),
+        );
     msiWorkSpaceResourceId = registerOutput<String>('msiWorkSpaceResourceId');
     msiWorkspaceId = registerOutput<String>('msiWorkspaceId');
     this.name = registerOutput<String>('name');
-    newClusterConfig = registerOutput<LinkedServiceAzureDatabricksNewClusterConfig?>('newClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksNewClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    newClusterConfig =
+        registerOutput<LinkedServiceAzureDatabricksNewClusterConfig?>(
+          'newClusterConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureDatabricksNewClusterConfig.fromMap,
+          ),
+        );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LinkedServiceAzureDatabricks] resource.
@@ -912,23 +1005,61 @@ class LinkedServiceAzureDatabricks extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['accessToken'],
+        additionalSecretOutputs: const ['accessToken'],
         isResourceReference: true,
       ) {
     accessToken = registerOutput<String?>('accessToken', isSecret: true);
     adbDomain = registerOutput<String>('adbDomain');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     existingClusterId = registerOutput<String?>('existingClusterId');
-    instancePool = registerOutput<LinkedServiceAzureDatabricksInstancePool?>('instancePool', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksInstancePool.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instancePool = registerOutput<LinkedServiceAzureDatabricksInstancePool?>(
+      'instancePool',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinkedServiceAzureDatabricksInstancePool.fromMap,
+      ),
+    );
     integrationRuntimeName = registerOutput<String?>('integrationRuntimeName');
-    keyVaultPassword = registerOutput<LinkedServiceAzureDatabricksKeyVaultPassword?>('keyVaultPassword', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksKeyVaultPassword.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyVaultPassword =
+        registerOutput<LinkedServiceAzureDatabricksKeyVaultPassword?>(
+          'keyVaultPassword',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureDatabricksKeyVaultPassword.fromMap,
+          ),
+        );
     msiWorkSpaceResourceId = registerOutput<String>('msiWorkSpaceResourceId');
     msiWorkspaceId = registerOutput<String>('msiWorkspaceId');
-    this.name = registerOutput<String>('name');
-    newClusterConfig = registerOutput<LinkedServiceAzureDatabricksNewClusterConfig?>('newClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkedServiceAzureDatabricksNewClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    newClusterConfig =
+        registerOutput<LinkedServiceAzureDatabricksNewClusterConfig?>(
+          'newClusterConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinkedServiceAzureDatabricksNewClusterConfig.fromMap,
+          ),
+        );
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'permission_timeouts.dart';
 
 /// {@template pulumi_ram_permission_permission_args_doc}
 /// The set of arguments for Permission.
 /// {@endtemplate}
 /// {@macro pulumi_ram_permission_permission_args_doc}
-class PermissionArgs {
+class const PermissionArgs({
   /// Name of the customer managed permission. The name must be unique within the AWS Region.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// String in JSON format string that contains the following elements of a resource-based policy: Effect, Action and Condition.
-  final pulumi.Input<String> policyTemplate;
+  required final pulumi.Input<String> policyTemplate,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the resource type that this customer managed permission applies to. The format is `&lt;service-code&gt;:&lt;resource-type&gt;` and is not case sensitive.
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// Map of tags to assign to the resource share. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<PermissionTimeouts?>? timeouts;
-
-  /// Creates a new [PermissionArgs].
-  /// [name] Name of the customer managed permission. The name must be unique within the AWS Region.
-  /// [policyTemplate] String in JSON format string that contains the following elements of a resource-based policy: Effect, Action and Condition.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceType] Name of the resource type that this customer managed permission applies to. The format is `&lt;service-code&gt;:&lt;resource-type&gt;` and is not case sensitive.
-  /// [tags] Map of tags to assign to the resource share. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [timeouts] Optional.
-  const PermissionArgs({
-    this.name,
-    required this.policyTemplate,
-    this.region,
-    required this.resourceType,
-    this.tags,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<PermissionTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -43,18 +32,34 @@ class PermissionArgs {
       'region': ?region,
       'resourceType': resourceType,
       'tags': ?tags,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<PermissionTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            PermissionTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory PermissionArgs.fromMap(Map<String, dynamic> map) {
-    return PermissionArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyTemplate: pulumi.Input.fromValue(map['policyTemplate'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PermissionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      policyTemplate: pulumi.decodeInput(
+        map['policyTemplate'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        PermissionTimeouts.fromMap,
+      ),
     );
   }
 }

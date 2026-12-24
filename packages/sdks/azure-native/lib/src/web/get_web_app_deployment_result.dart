@@ -1,74 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getWebAppDeployment.
-class GetWebAppDeploymentResult {
+class const GetWebAppDeploymentResult({
   /// True if deployment is currently active, false if completed and null if not started.
-  final bool? active;
+  final bool? active,
+
   /// Who authored the deployment.
-  final String? author;
+  final String? author,
+
   /// Author email.
-  final String? authorEmail;
+  final String? authorEmail,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Who performed the deployment.
-  final String? deployer;
+  final String? deployer,
+
   /// Details on deployment.
-  final String? details;
+  final String? details,
+
   /// End time.
-  final String? endTime;
+  final String? endTime,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// Details about deployment status.
-  final String? message;
+  final String? message,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Start time.
-  final String? startTime;
+  final String? startTime,
+
   /// Deployment status.
-  final int? status;
+  final int? status,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetWebAppDeploymentResult].
-  /// [active] True if deployment is currently active, false if completed and null if not started.
-  /// [author] Who authored the deployment.
-  /// [authorEmail] Author email.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [deployer] Who performed the deployment.
-  /// [details] Details on deployment.
-  /// [endTime] End time.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [kind] Kind of resource.
-  /// [message] Details about deployment status.
-  /// [name] The name of the resource
-  /// [startTime] Start time.
-  /// [status] Deployment status.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetWebAppDeploymentResult({
-    this.active,
-    this.author,
-    this.authorEmail,
-    this.azureApiVersion,
-    this.deployer,
-    this.details,
-    this.endTime,
-    this.id,
-    this.kind,
-    this.message,
-    this.name,
-    this.startTime,
-    this.status,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': ?active,
@@ -89,23 +71,32 @@ class GetWebAppDeploymentResult {
     };
   }
 
-  factory GetWebAppDeploymentResult.fromMap(Map<String, dynamic> map) {
-    return GetWebAppDeploymentResult(
-      active: (() { final guardedValue = map['active']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      author: (() { final guardedValue = map['author']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authorEmail: (() { final guardedValue = map['authorEmail']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deployer: (() { final guardedValue = map['deployer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      active: pulumi.decodeOptional(map['active'], pulumi.decodeBool),
+      author: pulumi.decodeOptional(map['author'], pulumi.decodeString),
+      authorEmail: pulumi.decodeOptional(
+        map['authorEmail'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      deployer: pulumi.decodeOptional(map['deployer'], pulumi.decodeString),
+      details: pulumi.decodeOptional(map['details'], pulumi.decodeString),
+      endTime: pulumi.decodeOptional(map['endTime'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      message: pulumi.decodeOptional(map['message'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      startTime: pulumi.decodeOptional(map['startTime'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeInt),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_settings_args.dart';
 import 'deployment_settings_cache_options.dart';
 import 'deployment_settings_executor_context.dart';
@@ -680,22 +681,32 @@ import 'deployment_settings_vcs.dart';
 class DeploymentSettings extends pulumi.CustomResource {
   /// The agent pool identifier to use for the deployment.
   late final pulumi.Output<String?> agentPoolId;
+
   /// Dependency cache settings for the deployment
   late final pulumi.Output<DeploymentSettingsCacheOptions?> cacheOptions;
+
   /// Settings related to the deployment executor.
   late final pulumi.Output<DeploymentSettingsExecutorContext?> executorContext;
+
   /// GitHub settings for the deployment.
   late final pulumi.Output<DeploymentSettingsGithub?> github;
+
   /// Settings related to the Pulumi operation environment during the deployment.
-  late final pulumi.Output<DeploymentSettingsOperationContext?> operationContext;
+  late final pulumi.Output<DeploymentSettingsOperationContext?>
+  operationContext;
+
   /// Organization name.
   late final pulumi.Output<String> organization;
+
   /// Project name.
   late final pulumi.Output<String> project;
+
   /// Settings related to the source of the deployment.
   late final pulumi.Output<DeploymentSettingsSourceContext?> sourceContext;
+
   /// Stack name.
   late final pulumi.Output<String> stack;
+
   /// VCS settings for the deployment. Supports Azure DevOps and GitHub via the 'provider' discriminator field.
   late final pulumi.Output<DeploymentSettingsVcs?> vcs;
 
@@ -708,21 +719,53 @@ class DeploymentSettings extends pulumi.CustomResource {
     DeploymentSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:DeploymentSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:index:DeploymentSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentPoolId = registerOutput<String?>('agentPoolId');
-    cacheOptions = registerOutput<DeploymentSettingsCacheOptions?>('cacheOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsCacheOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executorContext = registerOutput<DeploymentSettingsExecutorContext?>('executorContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsExecutorContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    github = registerOutput<DeploymentSettingsGithub?>('github', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsGithub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    operationContext = registerOutput<DeploymentSettingsOperationContext?>('operationContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsOperationContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheOptions = registerOutput<DeploymentSettingsCacheOptions?>(
+      'cacheOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsCacheOptions.fromMap,
+      ),
+    );
+    executorContext = registerOutput<DeploymentSettingsExecutorContext?>(
+      'executorContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsExecutorContext.fromMap,
+      ),
+    );
+    github = registerOutput<DeploymentSettingsGithub?>(
+      'github',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentSettingsGithub.fromMap),
+    );
+    operationContext = registerOutput<DeploymentSettingsOperationContext?>(
+      'operationContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsOperationContext.fromMap,
+      ),
+    );
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');
-    sourceContext = registerOutput<DeploymentSettingsSourceContext?>('sourceContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsSourceContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceContext = registerOutput<DeploymentSettingsSourceContext?>(
+      'sourceContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsSourceContext.fromMap,
+      ),
+    );
     stack = registerOutput<String>('stack');
-    vcs = registerOutput<DeploymentSettingsVcs?>('vcs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsVcs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vcs = registerOutput<DeploymentSettingsVcs?>(
+      'vcs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentSettingsVcs.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentSettings] resource.
@@ -735,14 +778,46 @@ class DeploymentSettings extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     agentPoolId = registerOutput<String?>('agentPoolId');
-    cacheOptions = registerOutput<DeploymentSettingsCacheOptions?>('cacheOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsCacheOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executorContext = registerOutput<DeploymentSettingsExecutorContext?>('executorContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsExecutorContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    github = registerOutput<DeploymentSettingsGithub?>('github', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsGithub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    operationContext = registerOutput<DeploymentSettingsOperationContext?>('operationContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsOperationContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheOptions = registerOutput<DeploymentSettingsCacheOptions?>(
+      'cacheOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsCacheOptions.fromMap,
+      ),
+    );
+    executorContext = registerOutput<DeploymentSettingsExecutorContext?>(
+      'executorContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsExecutorContext.fromMap,
+      ),
+    );
+    github = registerOutput<DeploymentSettingsGithub?>(
+      'github',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentSettingsGithub.fromMap),
+    );
+    operationContext = registerOutput<DeploymentSettingsOperationContext?>(
+      'operationContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsOperationContext.fromMap,
+      ),
+    );
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');
-    sourceContext = registerOutput<DeploymentSettingsSourceContext?>('sourceContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsSourceContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceContext = registerOutput<DeploymentSettingsSourceContext?>(
+      'sourceContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentSettingsSourceContext.fromMap,
+      ),
+    );
     stack = registerOutput<String>('stack');
-    vcs = registerOutput<DeploymentSettingsVcs?>('vcs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSettingsVcs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vcs = registerOutput<DeploymentSettingsVcs?>(
+      'vcs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentSettingsVcs.fromMap),
+    );
   }
 }

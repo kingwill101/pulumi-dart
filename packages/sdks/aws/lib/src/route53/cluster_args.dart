@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Cluster.
 /// {@endtemplate}
 /// {@macro pulumi_route53_recovery_control_cluster_cluster_args_doc}
-class ClusterArgs {
+class const ClusterArgs({
   /// Unique name describing the cluster.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Network type of cluster. Valid values are `IPV4` and `DUALSTACK`. Defaults to `IPV4`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? networkType;
+  final pulumi.Input<String?>? networkType,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ClusterArgs].
-  /// [name] Unique name describing the cluster.
-  /// [networkType] Network type of cluster. Valid values are `IPV4` and `DUALSTACK`. Defaults to `IPV4`.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const ClusterArgs({
-    this.name,
-    this.networkType,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -34,11 +26,17 @@ class ClusterArgs {
     };
   }
 
-  factory ClusterArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkType: pulumi.decodeOptionalInput(
+        map['networkType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

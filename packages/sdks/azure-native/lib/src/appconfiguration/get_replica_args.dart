@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplica.
 /// {@endtemplate}
 /// {@macro pulumi_appconfiguration_get_replica_args_doc}
-class GetReplicaArgs {
+class const GetReplicaArgs({
   /// The name of the configuration store.
-  final pulumi.Input<String> configStoreName;
+  required final pulumi.Input<String> configStoreName,
+
   /// The name of the replica.
-  final pulumi.Input<String> replicaName;
+  required final pulumi.Input<String> replicaName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetReplicaArgs].
-  /// [configStoreName] The name of the configuration store.
-  /// [replicaName] The name of the replica.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  const GetReplicaArgs({
-    required this.configStoreName,
-    required this.replicaName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configStoreName': configStoreName,
@@ -32,11 +24,17 @@ class GetReplicaArgs {
     };
   }
 
-  factory GetReplicaArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicaArgs(
-      configStoreName: pulumi.Input.fromValue(map['configStoreName'] as String),
-      replicaName: pulumi.Input.fromValue(map['replicaName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configStoreName: pulumi.decodeInput(
+        map['configStoreName'],
+        pulumi.decodeString,
+      ),
+      replicaName: pulumi.decodeInput(map['replicaName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

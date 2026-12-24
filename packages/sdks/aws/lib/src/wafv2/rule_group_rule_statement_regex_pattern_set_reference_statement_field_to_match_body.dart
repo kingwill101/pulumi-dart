@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchBody {
-  final pulumi.Input<String?>? oversizeHandling;
-
-  /// Creates a new [RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchBody].
-  /// [oversizeHandling] Optional.
-  const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchBody({
-    this.oversizeHandling,
-  });
-
+class const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchBody({
+  final pulumi.Input<String?>? oversizeHandling,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'oversizeHandling': ?oversizeHandling,
-    };
+    return <String, dynamic>{'oversizeHandling': ?oversizeHandling};
   }
 
-  factory RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchBody.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchBody(
-      oversizeHandling: (() { final guardedValue = map['oversizeHandling']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      oversizeHandling: pulumi.decodeOptionalInput(
+        map['oversizeHandling'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

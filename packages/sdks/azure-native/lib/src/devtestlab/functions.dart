@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_artifact_source_args.dart';
 import 'get_artifact_source_result.dart';
 import 'get_custom_image_args.dart';
@@ -68,11 +69,13 @@ pulumi.Output<GetArtifactSourceResult> getArtifactSourceOutput(
   GetArtifactSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getArtifactSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArtifactSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getArtifactSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArtifactSourceResult.fromMap);
 }
 
 /// Get custom image.
@@ -97,11 +100,13 @@ pulumi.Output<GetCustomImageResult> getCustomImageOutput(
   GetCustomImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getCustomImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getCustomImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomImageResult.fromMap);
 }
 
 /// Get disk.
@@ -126,11 +131,13 @@ pulumi.Output<GetDiskResult> getDiskOutput(
   GetDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiskResult.fromMap);
 }
 
 /// Get environment.
@@ -155,11 +162,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Get formula.
@@ -184,11 +193,13 @@ pulumi.Output<GetFormulaResult> getFormulaOutput(
   GetFormulaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getFormula',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFormulaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getFormula',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFormulaResult.fromMap);
 }
 
 /// Get schedule.
@@ -213,11 +224,13 @@ pulumi.Output<GetGlobalScheduleResult> getGlobalScheduleOutput(
   GetGlobalScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getGlobalSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getGlobalSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalScheduleResult.fromMap);
 }
 
 /// Get lab.
@@ -242,11 +255,13 @@ pulumi.Output<GetLabResult> getLabOutput(
   GetLabArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getLab',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLabResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getLab',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLabResult.fromMap);
 }
 
 /// Get notification channel.
@@ -271,11 +286,13 @@ pulumi.Output<GetNotificationChannelResult> getNotificationChannelOutput(
   GetNotificationChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getNotificationChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getNotificationChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationChannelResult.fromMap);
 }
 
 /// Get policy.
@@ -300,11 +317,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Get schedule.
@@ -329,11 +348,13 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
   GetScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleResult.fromMap);
 }
 
 /// Get secret.
@@ -358,11 +379,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Get service fabric.
@@ -387,11 +410,13 @@ pulumi.Output<GetServiceFabricResult> getServiceFabricOutput(
   GetServiceFabricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getServiceFabric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceFabricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getServiceFabric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceFabricResult.fromMap);
 }
 
 /// Get schedule.
@@ -416,11 +441,13 @@ pulumi.Output<GetServiceFabricScheduleResult> getServiceFabricScheduleOutput(
   GetServiceFabricScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getServiceFabricSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceFabricScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getServiceFabricSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceFabricScheduleResult.fromMap);
 }
 
 /// Get service runner.
@@ -445,11 +472,13 @@ pulumi.Output<GetServiceRunnerResult> getServiceRunnerOutput(
   GetServiceRunnerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getServiceRunner',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceRunnerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getServiceRunner',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceRunnerResult.fromMap);
 }
 
 /// Get user profile.
@@ -474,11 +503,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Get virtual machine.
@@ -503,11 +534,13 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }
 
 /// Gets a string that represents the contents of the RDP file for the virtual machine
@@ -528,15 +561,18 @@ Future<GetVirtualMachineRdpFileContentsResult> getVirtualMachineRdpFileContents(
   return GetVirtualMachineRdpFileContentsResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineRdpFileContentsResult> getVirtualMachineRdpFileContentsOutput(
+pulumi.Output<GetVirtualMachineRdpFileContentsResult>
+getVirtualMachineRdpFileContentsOutput(
   GetVirtualMachineRdpFileContentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getVirtualMachineRdpFileContents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineRdpFileContentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getVirtualMachineRdpFileContents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineRdpFileContentsResult.fromMap);
 }
 
 /// Get schedule.
@@ -561,11 +597,13 @@ pulumi.Output<GetVirtualMachineScheduleResult> getVirtualMachineScheduleOutput(
   GetVirtualMachineScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getVirtualMachineSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getVirtualMachineSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineScheduleResult.fromMap);
 }
 
 /// Get virtual network.
@@ -590,11 +628,13 @@ pulumi.Output<GetVirtualNetworkResult> getVirtualNetworkOutput(
   GetVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:getVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:getVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkResult.fromMap);
 }
 
 /// List disk images available for custom image creation.
@@ -619,11 +659,13 @@ pulumi.Output<ListLabVhdsResult> listLabVhdsOutput(
   ListLabVhdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:listLabVhds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLabVhdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:listLabVhds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLabVhdsResult.fromMap);
 }
 
 /// Lists all applicable schedules
@@ -648,11 +690,13 @@ pulumi.Output<ListScheduleApplicableResult> listScheduleApplicableOutput(
   ListScheduleApplicableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:listScheduleApplicable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListScheduleApplicableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:listScheduleApplicable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListScheduleApplicableResult.fromMap);
 }
 
 /// Lists the applicable start/stop schedules, if any.
@@ -660,7 +704,8 @@ pulumi.Output<ListScheduleApplicableResult> listScheduleApplicableOutput(
 /// Uses Azure REST API version 2018-09-15.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devtestlab_list_service_fabric_applicable_schedules_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListServiceFabricApplicableSchedulesResult> listServiceFabricApplicableSchedules(
+Future<ListServiceFabricApplicableSchedulesResult>
+listServiceFabricApplicableSchedules(
   ListServiceFabricApplicableSchedulesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -673,15 +718,18 @@ Future<ListServiceFabricApplicableSchedulesResult> listServiceFabricApplicableSc
   return ListServiceFabricApplicableSchedulesResult.fromMap(result);
 }
 
-pulumi.Output<ListServiceFabricApplicableSchedulesResult> listServiceFabricApplicableSchedulesOutput(
+pulumi.Output<ListServiceFabricApplicableSchedulesResult>
+listServiceFabricApplicableSchedulesOutput(
   ListServiceFabricApplicableSchedulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:listServiceFabricApplicableSchedules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListServiceFabricApplicableSchedulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:listServiceFabricApplicableSchedules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListServiceFabricApplicableSchedulesResult.fromMap);
 }
 
 /// Lists the applicable start/stop schedules, if any.
@@ -689,7 +737,8 @@ pulumi.Output<ListServiceFabricApplicableSchedulesResult> listServiceFabricAppli
 /// Uses Azure REST API version 2018-09-15.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devtestlab_list_virtual_machine_applicable_schedules_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListVirtualMachineApplicableSchedulesResult> listVirtualMachineApplicableSchedules(
+Future<ListVirtualMachineApplicableSchedulesResult>
+listVirtualMachineApplicableSchedules(
   ListVirtualMachineApplicableSchedulesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -702,13 +751,16 @@ Future<ListVirtualMachineApplicableSchedulesResult> listVirtualMachineApplicable
   return ListVirtualMachineApplicableSchedulesResult.fromMap(result);
 }
 
-pulumi.Output<ListVirtualMachineApplicableSchedulesResult> listVirtualMachineApplicableSchedulesOutput(
+pulumi.Output<ListVirtualMachineApplicableSchedulesResult>
+listVirtualMachineApplicableSchedulesOutput(
   ListVirtualMachineApplicableSchedulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devtestlab:listVirtualMachineApplicableSchedules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListVirtualMachineApplicableSchedulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devtestlab:listVirtualMachineApplicableSchedules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListVirtualMachineApplicableSchedulesResult.fromMap);
 }

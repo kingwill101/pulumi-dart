@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_folder_mute_config_args.dart';
 import 'v2_folder_mute_config_state.dart';
 
@@ -215,6 +216,7 @@ class V2FolderMuteConfig extends pulumi.CustomResource {
   /// The time at which the mute config was created. This field is set by
   /// the server and will be ignored if provided on config creation.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -222,32 +224,41 @@ class V2FolderMuteConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the mute config.
   late final pulumi.Output<String?> description;
+
   /// An expression that defines the filter to apply across create/update
   /// events of findings. While creating a filter string, be mindful of
   /// the scope in which the mute configuration is being created. E.g.,
   /// If a filter contains project = X but is created under the
   /// project = Y scope, it might not match any findings.
   late final pulumi.Output<String> filter;
+
   /// The folder whose Cloud Security Command Center the Mute
   /// Config lives in.
   late final pulumi.Output<String> folder;
+
   /// location Id is provided by folder. If not provided, Use global as default.
   late final pulumi.Output<String?> location;
+
   /// Email address of the user who last edited the mute config. This
   /// field is set by the server and will be ignored if provided on
   /// config creation or update.
   late final pulumi.Output<String> mostRecentEditor;
+
   /// Unique identifier provided by the client within the parent scope.
   late final pulumi.Output<String> muteConfigId;
+
   /// Name of the mute config. Its format is
   /// organizations/{organization}/locations/global/muteConfigs/{configId},
   /// folders/{folder}/locations/global/muteConfigs/{configId},
   /// or projects/{project}/locations/global/muteConfigs/{configId}
   late final pulumi.Output<String> name;
+
   /// The type of the mute config.
   late final pulumi.Output<String> type;
+
   /// Output only. The most recent time at which the mute config was
   /// updated. This field is set by the server and will be ignored if
   /// provided on config creation or update.
@@ -262,11 +273,11 @@ class V2FolderMuteConfig extends pulumi.CustomResource {
     V2FolderMuteConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/v2FolderMuteConfig:V2FolderMuteConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/v2FolderMuteConfig:V2FolderMuteConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -299,11 +310,11 @@ class V2FolderMuteConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/v2FolderMuteConfig:V2FolderMuteConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/v2FolderMuteConfig:V2FolderMuteConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -334,7 +345,7 @@ class V2FolderMuteConfig extends pulumi.CustomResource {
     location = registerOutput<String?>('location');
     mostRecentEditor = registerOutput<String>('mostRecentEditor');
     muteConfigId = registerOutput<String>('muteConfigId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
   }

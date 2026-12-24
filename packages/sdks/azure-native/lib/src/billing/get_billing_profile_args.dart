@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingProfile.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_billing_profile_args_doc}
-class GetBillingProfileArgs {
+class const GetBillingProfileArgs({
   /// The ID that uniquely identifies a billing account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The ID that uniquely identifies a billing profile.
-  final pulumi.Input<String> billingProfileName;
-
-  /// Creates a new [GetBillingProfileArgs].
-  /// [billingAccountName] The ID that uniquely identifies a billing account.
-  /// [billingProfileName] The ID that uniquely identifies a billing profile.
-  const GetBillingProfileArgs({
-    required this.billingAccountName,
-    required this.billingProfileName,
-  });
-
+  required final pulumi.Input<String> billingProfileName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -27,10 +20,16 @@ class GetBillingProfileArgs {
     };
   }
 
-  factory GetBillingProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingProfileArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      billingProfileName: pulumi.Input.fromValue(map['billingProfileName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingProfileName: pulumi.decodeInput(
+        map['billingProfileName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

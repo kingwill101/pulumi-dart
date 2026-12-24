@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auth_type.dart';
 import 'environment_variable.dart';
 import 'volume_mount.dart';
@@ -9,79 +10,74 @@ import 'volume_mount.dart';
 /// The set of arguments for WebAppSiteContainer.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_site_container_args_doc}
-class WebAppSiteContainerArgs {
+class const WebAppSiteContainerArgs({
   /// Auth Type
-  final pulumi.Input<AuthType?>? authType;
+  final pulumi.Input<AuthType?>? authType,
+
   /// Site Container Name
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// List of environment variables
-  final pulumi.Input<List<EnvironmentVariable>?>? environmentVariables;
+  final pulumi.Input<List<EnvironmentVariable>?>? environmentVariables,
+
   /// Image Name
-  final pulumi.Input<String> image;
+  required final pulumi.Input<String> image,
+
   /// &lt;code&gt;true&lt;/code&gt; if all AppSettings and ConnectionStrings have to be passed to the container as environment variables; &lt;code&gt;false&lt;/code&gt; otherwise.
-  final pulumi.Input<bool?>? inheritAppSettingsAndConnectionStrings;
+  final pulumi.Input<bool?>? inheritAppSettingsAndConnectionStrings,
+
   /// &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise.
-  final pulumi.Input<bool> isMain;
+  required final pulumi.Input<bool> isMain,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Password Secret
-  final pulumi.Input<String?>? passwordSecret;
+  final pulumi.Input<String?>? passwordSecret,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// StartUp Command
-  final pulumi.Input<String?>? startUpCommand;
+  final pulumi.Input<String?>? startUpCommand,
+
   /// Target Port
-  final pulumi.Input<String?>? targetPort;
+  final pulumi.Input<String?>? targetPort,
+
   /// UserManagedIdentity ClientId
-  final pulumi.Input<String?>? userManagedIdentityClientId;
+  final pulumi.Input<String?>? userManagedIdentityClientId,
+
   /// User Name
-  final pulumi.Input<String?>? userName;
+  final pulumi.Input<String?>? userName,
+
   /// List of volume mounts
-  final pulumi.Input<List<VolumeMount>?>? volumeMounts;
-
-  /// Creates a new [WebAppSiteContainerArgs].
-  /// [authType] Auth Type
-  /// [containerName] Site Container Name
-  /// [environmentVariables] List of environment variables
-  /// [image] Image Name
-  /// [inheritAppSettingsAndConnectionStrings] &lt;code&gt;true&lt;/code&gt; if all AppSettings and ConnectionStrings have to be passed to the container as environment variables; &lt;code&gt;false&lt;/code&gt; otherwise.
-  /// [isMain] &lt;code&gt;true&lt;/code&gt; if the container is the main site container; &lt;code&gt;false&lt;/code&gt; otherwise.
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [passwordSecret] Password Secret
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [startUpCommand] StartUp Command
-  /// [targetPort] Target Port
-  /// [userManagedIdentityClientId] UserManagedIdentity ClientId
-  /// [userName] User Name
-  /// [volumeMounts] List of volume mounts
-  const WebAppSiteContainerArgs({
-    this.authType,
-    this.containerName,
-    this.environmentVariables,
-    required this.image,
-    this.inheritAppSettingsAndConnectionStrings,
-    required this.isMain,
-    this.kind,
-    required this.name,
-    this.passwordSecret,
-    required this.resourceGroupName,
-    this.startUpCommand,
-    this.targetPort,
-    this.userManagedIdentityClientId,
-    this.userName,
-    this.volumeMounts,
-  });
-
+  final pulumi.Input<List<VolumeMount>?>? volumeMounts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authType': ?pulumi.Input.mapOptionalInputValue<AuthType, String>(authType, (value) => value.wireValue),
+      'authType': ?pulumi.Input.mapOptionalInputValue<AuthType, String>(
+        authType,
+        (value) => value.wireValue,
+      ),
       'containerName': ?containerName,
-      'environmentVariables': ?pulumi.Input.mapOptionalInputValue<List<EnvironmentVariable>, List<Map<String, dynamic>>>(environmentVariables, (value) => pulumi.Input.encodeList<EnvironmentVariable, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'environmentVariables':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<EnvironmentVariable>,
+            List<Map<String, dynamic>>
+          >(
+            environmentVariables,
+            (value) =>
+                pulumi.Input.encodeList<
+                  EnvironmentVariable,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'image': image,
-      'inheritAppSettingsAndConnectionStrings': ?inheritAppSettingsAndConnectionStrings,
+      'inheritAppSettingsAndConnectionStrings':
+          ?inheritAppSettingsAndConnectionStrings,
       'isMain': isMain,
       'kind': ?kind,
       'name': name,
@@ -91,27 +87,71 @@ class WebAppSiteContainerArgs {
       'targetPort': ?targetPort,
       'userManagedIdentityClientId': ?userManagedIdentityClientId,
       'userName': ?userName,
-      'volumeMounts': ?pulumi.Input.mapOptionalInputValue<List<VolumeMount>, List<Map<String, dynamic>>>(volumeMounts, (value) => pulumi.Input.encodeList<VolumeMount, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'volumeMounts':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VolumeMount>,
+            List<Map<String, dynamic>>
+          >(
+            volumeMounts,
+            (value) =>
+                pulumi.Input.encodeList<VolumeMount, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory WebAppSiteContainerArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppSiteContainerArgs(
-      authType: (() { final guardedValue = map['authType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AuthType.fromValue(guardedValue as String)); })(),
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentVariables: (() { final guardedValue = map['environmentVariables']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<EnvironmentVariable>(guardedValue, (value) => EnvironmentVariable.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      image: pulumi.Input.fromValue(map['image'] as String),
-      inheritAppSettingsAndConnectionStrings: (() { final guardedValue = map['inheritAppSettingsAndConnectionStrings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isMain: pulumi.Input.fromValue(map['isMain'] as bool),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      passwordSecret: (() { final guardedValue = map['passwordSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      startUpCommand: (() { final guardedValue = map['startUpCommand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetPort: (() { final guardedValue = map['targetPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userManagedIdentityClientId: (() { final guardedValue = map['userManagedIdentityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      volumeMounts: (() { final guardedValue = map['volumeMounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VolumeMount>(guardedValue, (value) => VolumeMount.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authType: pulumi.decodeEnumOptionalInput(
+        map['authType'],
+        AuthType.fromValue,
+      ),
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      environmentVariables: pulumi.decodeOptionalInput(
+        map['environmentVariables'],
+        (value) => pulumi.decodeObjectList(value, EnvironmentVariable.fromMap),
+      ),
+      image: pulumi.decodeInput(map['image'], pulumi.decodeString),
+      inheritAppSettingsAndConnectionStrings: pulumi.decodeOptionalInput(
+        map['inheritAppSettingsAndConnectionStrings'],
+        pulumi.decodeBool,
+      ),
+      isMain: pulumi.decodeInput(map['isMain'], pulumi.decodeBool),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      passwordSecret: pulumi.decodeOptionalInput(
+        map['passwordSecret'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      startUpCommand: pulumi.decodeOptionalInput(
+        map['startUpCommand'],
+        pulumi.decodeString,
+      ),
+      targetPort: pulumi.decodeOptionalInput(
+        map['targetPort'],
+        pulumi.decodeString,
+      ),
+      userManagedIdentityClientId: pulumi.decodeOptionalInput(
+        map['userManagedIdentityClientId'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
+      volumeMounts: pulumi.decodeOptionalInput(
+        map['volumeMounts'],
+        (value) => pulumi.decodeObjectList(value, VolumeMount.fromMap),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_policy_approval_group.dart';
 import 'zero_trust_access_policy_args.dart';
 import 'zero_trust_access_policy_connection_rules.dart';
@@ -527,35 +528,51 @@ import 'zero_trust_access_policy_state.dart';
 class ZeroTrustAccessPolicy extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Administrators who can approve a temporary authentication request.
-  late final pulumi.Output<List<ZeroTrustAccessPolicyApprovalGroup>?> approvalGroups;
+  late final pulumi.Output<List<ZeroTrustAccessPolicyApprovalGroup>?>
+  approvalGroups;
+
   /// Requires the user to request access from an administrator at the start of each session.
   late final pulumi.Output<bool?> approvalRequired;
+
   /// The rules that define how users may connect to targets secured by your application.
-  late final pulumi.Output<ZeroTrustAccessPolicyConnectionRules?> connectionRules;
+  late final pulumi.Output<ZeroTrustAccessPolicyConnectionRules?>
+  connectionRules;
   late final pulumi.Output<String> createdAt;
+
   /// The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
   /// Available values: "allow", "deny", "nonIdentity", "bypass".
   late final pulumi.Output<String> decision;
+
   /// Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules.
   late final pulumi.Output<List<ZeroTrustAccessPolicyExclude>> excludes;
+
   /// Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
   late final pulumi.Output<List<ZeroTrustAccessPolicyInclude>> includes;
+
   /// Require this application to be served in an isolated browser for users matching this policy. 'Client Web Isolation' must be on for the account in order to use this feature.
   late final pulumi.Output<bool?> isolationRequired;
+
   /// Configures multi-factor authentication (MFA) settings.
   late final pulumi.Output<ZeroTrustAccessPolicyMfaConfig?> mfaConfig;
+
   /// The name of the Access policy.
   late final pulumi.Output<String> name;
+
   /// The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy.
   late final pulumi.Output<String?> policyResolutionAccountId;
+
   /// A custom message that will appear on the purpose justification screen.
   late final pulumi.Output<String?> purposeJustificationPrompt;
+
   /// Require users to enter a justification when they log in to the application.
   late final pulumi.Output<bool?> purposeJustificationRequired;
+
   /// Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
   late final pulumi.Output<List<ZeroTrustAccessPolicyRequire>> requires;
   late final pulumi.Output<bool> reusable;
+
   /// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h.
   late final pulumi.Output<String?> sessionDuration;
   late final pulumi.Output<String> updatedAt;
@@ -569,26 +586,80 @@ class ZeroTrustAccessPolicy extends pulumi.CustomResource {
     ZeroTrustAccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessPolicy:ZeroTrustAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustAccessPolicy:ZeroTrustAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    approvalGroups = registerOutput<List<ZeroTrustAccessPolicyApprovalGroup>?>('approvalGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyApprovalGroup>(guardedValue, (value) => ZeroTrustAccessPolicyApprovalGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    approvalGroups = registerOutput<List<ZeroTrustAccessPolicyApprovalGroup>?>(
+      'approvalGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyApprovalGroup.fromMap,
+        ),
+      ),
+    );
     approvalRequired = registerOutput<bool?>('approvalRequired');
-    connectionRules = registerOutput<ZeroTrustAccessPolicyConnectionRules?>('connectionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessPolicyConnectionRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionRules = registerOutput<ZeroTrustAccessPolicyConnectionRules?>(
+      'connectionRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessPolicyConnectionRules.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     decision = registerOutput<String>('decision');
-    excludes = registerOutput<List<ZeroTrustAccessPolicyExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyExclude>(guardedValue, (value) => ZeroTrustAccessPolicyExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<ZeroTrustAccessPolicyInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyInclude>(guardedValue, (value) => ZeroTrustAccessPolicyInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustAccessPolicyExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyExclude.fromMap,
+        ),
+      ),
+    );
+    includes = registerOutput<List<ZeroTrustAccessPolicyInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyInclude.fromMap,
+        ),
+      ),
+    );
     isolationRequired = registerOutput<bool?>('isolationRequired');
-    mfaConfig = registerOutput<ZeroTrustAccessPolicyMfaConfig?>('mfaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessPolicyMfaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mfaConfig = registerOutput<ZeroTrustAccessPolicyMfaConfig?>(
+      'mfaConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessPolicyMfaConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    policyResolutionAccountId = registerOutput<String?>('policyResolutionAccountId');
-    purposeJustificationPrompt = registerOutput<String?>('purposeJustificationPrompt');
-    purposeJustificationRequired = registerOutput<bool?>('purposeJustificationRequired');
-    requires = registerOutput<List<ZeroTrustAccessPolicyRequire>>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyRequire>(guardedValue, (value) => ZeroTrustAccessPolicyRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    policyResolutionAccountId = registerOutput<String?>(
+      'policyResolutionAccountId',
+    );
+    purposeJustificationPrompt = registerOutput<String?>(
+      'purposeJustificationPrompt',
+    );
+    purposeJustificationRequired = registerOutput<bool?>(
+      'purposeJustificationRequired',
+    );
+    requires = registerOutput<List<ZeroTrustAccessPolicyRequire>>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyRequire.fromMap,
+        ),
+      ),
+    );
     reusable = registerOutput<bool>('reusable');
     sessionDuration = registerOutput<String?>('sessionDuration');
     updatedAt = registerOutput<String>('updatedAt');
@@ -613,26 +684,80 @@ class ZeroTrustAccessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessPolicy:ZeroTrustAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessPolicy:ZeroTrustAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    approvalGroups = registerOutput<List<ZeroTrustAccessPolicyApprovalGroup>?>('approvalGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyApprovalGroup>(guardedValue, (value) => ZeroTrustAccessPolicyApprovalGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    approvalGroups = registerOutput<List<ZeroTrustAccessPolicyApprovalGroup>?>(
+      'approvalGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyApprovalGroup.fromMap,
+        ),
+      ),
+    );
     approvalRequired = registerOutput<bool?>('approvalRequired');
-    connectionRules = registerOutput<ZeroTrustAccessPolicyConnectionRules?>('connectionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessPolicyConnectionRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionRules = registerOutput<ZeroTrustAccessPolicyConnectionRules?>(
+      'connectionRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessPolicyConnectionRules.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     decision = registerOutput<String>('decision');
-    excludes = registerOutput<List<ZeroTrustAccessPolicyExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyExclude>(guardedValue, (value) => ZeroTrustAccessPolicyExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<ZeroTrustAccessPolicyInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyInclude>(guardedValue, (value) => ZeroTrustAccessPolicyInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustAccessPolicyExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyExclude.fromMap,
+        ),
+      ),
+    );
+    includes = registerOutput<List<ZeroTrustAccessPolicyInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyInclude.fromMap,
+        ),
+      ),
+    );
     isolationRequired = registerOutput<bool?>('isolationRequired');
-    mfaConfig = registerOutput<ZeroTrustAccessPolicyMfaConfig?>('mfaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessPolicyMfaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mfaConfig = registerOutput<ZeroTrustAccessPolicyMfaConfig?>(
+      'mfaConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessPolicyMfaConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    policyResolutionAccountId = registerOutput<String?>('policyResolutionAccountId');
-    purposeJustificationPrompt = registerOutput<String?>('purposeJustificationPrompt');
-    purposeJustificationRequired = registerOutput<bool?>('purposeJustificationRequired');
-    requires = registerOutput<List<ZeroTrustAccessPolicyRequire>>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyRequire>(guardedValue, (value) => ZeroTrustAccessPolicyRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    policyResolutionAccountId = registerOutput<String?>(
+      'policyResolutionAccountId',
+    );
+    purposeJustificationPrompt = registerOutput<String?>(
+      'purposeJustificationPrompt',
+    );
+    purposeJustificationRequired = registerOutput<bool?>(
+      'purposeJustificationRequired',
+    );
+    requires = registerOutput<List<ZeroTrustAccessPolicyRequire>>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyRequire.fromMap,
+        ),
+      ),
+    );
     reusable = registerOutput<bool>('reusable');
     sessionDuration = registerOutput<String?>('sessionDuration');
     updatedAt = registerOutput<String>('updatedAt');
@@ -648,20 +773,74 @@ class ZeroTrustAccessPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    approvalGroups = registerOutput<List<ZeroTrustAccessPolicyApprovalGroup>?>('approvalGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyApprovalGroup>(guardedValue, (value) => ZeroTrustAccessPolicyApprovalGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    approvalGroups = registerOutput<List<ZeroTrustAccessPolicyApprovalGroup>?>(
+      'approvalGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyApprovalGroup.fromMap,
+        ),
+      ),
+    );
     approvalRequired = registerOutput<bool?>('approvalRequired');
-    connectionRules = registerOutput<ZeroTrustAccessPolicyConnectionRules?>('connectionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessPolicyConnectionRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionRules = registerOutput<ZeroTrustAccessPolicyConnectionRules?>(
+      'connectionRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessPolicyConnectionRules.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     decision = registerOutput<String>('decision');
-    excludes = registerOutput<List<ZeroTrustAccessPolicyExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyExclude>(guardedValue, (value) => ZeroTrustAccessPolicyExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<ZeroTrustAccessPolicyInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyInclude>(guardedValue, (value) => ZeroTrustAccessPolicyInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustAccessPolicyExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyExclude.fromMap,
+        ),
+      ),
+    );
+    includes = registerOutput<List<ZeroTrustAccessPolicyInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyInclude.fromMap,
+        ),
+      ),
+    );
     isolationRequired = registerOutput<bool?>('isolationRequired');
-    mfaConfig = registerOutput<ZeroTrustAccessPolicyMfaConfig?>('mfaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessPolicyMfaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    policyResolutionAccountId = registerOutput<String?>('policyResolutionAccountId');
-    purposeJustificationPrompt = registerOutput<String?>('purposeJustificationPrompt');
-    purposeJustificationRequired = registerOutput<bool?>('purposeJustificationRequired');
-    requires = registerOutput<List<ZeroTrustAccessPolicyRequire>>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessPolicyRequire>(guardedValue, (value) => ZeroTrustAccessPolicyRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    mfaConfig = registerOutput<ZeroTrustAccessPolicyMfaConfig?>(
+      'mfaConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustAccessPolicyMfaConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    policyResolutionAccountId = registerOutput<String?>(
+      'policyResolutionAccountId',
+    );
+    purposeJustificationPrompt = registerOutput<String?>(
+      'purposeJustificationPrompt',
+    );
+    purposeJustificationRequired = registerOutput<bool?>(
+      'purposeJustificationRequired',
+    );
+    requires = registerOutput<List<ZeroTrustAccessPolicyRequire>>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustAccessPolicyRequire.fromMap,
+        ),
+      ),
+    );
     reusable = registerOutput<bool>('reusable');
     sessionDuration = registerOutput<String?>('sessionDuration');
     updatedAt = registerOutput<String>('updatedAt');

@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUser.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_user_get_user_args_doc}
-class GetUserArgs {
+class const GetUserArgs({
   /// Map of key-value pairs associated with the user.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Friendly IAM user name to match.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [GetUserArgs].
-  /// [tags] Map of key-value pairs associated with the user.
-  /// [userName] Friendly IAM user name to match.
-  const GetUserArgs({
-    this.tags,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tags': ?tags,
-      'userName': userName,
-    };
+    return <String, dynamic>{'tags': ?tags, 'userName': userName};
   }
 
-  factory GetUserArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserArgs(
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

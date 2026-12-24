@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The X12 message filter for odata query.
-class X12MessageFilterResponse {
+class const X12MessageFilterResponse({
   /// The message filter type.
-  final pulumi.Input<String> messageFilterType;
-
-  /// Creates a new [X12MessageFilterResponse].
-  /// [messageFilterType] The message filter type.
-  const X12MessageFilterResponse({
-    required this.messageFilterType,
-  });
-
+  required final pulumi.Input<String> messageFilterType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'messageFilterType': messageFilterType,
-    };
+    return <String, dynamic>{'messageFilterType': messageFilterType};
   }
 
-  factory X12MessageFilterResponse.fromMap(Map<String, dynamic> map) {
-    return X12MessageFilterResponse(
-      messageFilterType: pulumi.Input.fromValue(map['messageFilterType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      messageFilterType: pulumi.decodeInput(
+        map['messageFilterType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

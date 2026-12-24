@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig {
+class const GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig({
   /// Whether the user may disable the browser extension proxy.
   /// Available values: "unlocked", "locked".
-  final pulumi.Input<String> proxyControl;
+  required final pulumi.Input<String> proxyControl,
+
   /// Whether the browser extension proxy is active.
-  final pulumi.Input<bool> proxyEnabled;
-
-  /// Creates a new [GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig].
-  /// [proxyControl] Whether the user may disable the browser extension proxy.
-  /// [proxyEnabled] Whether the browser extension proxy is active.
-  const GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig({
-    required this.proxyControl,
-    required this.proxyEnabled,
-  });
-
+  required final pulumi.Input<bool> proxyEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'proxyControl': proxyControl,
@@ -24,10 +17,13 @@ class GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig {
     };
   }
 
-  factory GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDeviceCustomProfilesResultBrowserExtensionConfig(
-      proxyControl: pulumi.Input.fromValue(map['proxyControl'] as String),
-      proxyEnabled: pulumi.Input.fromValue(map['proxyEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      proxyControl: pulumi.decodeInput(
+        map['proxyControl'],
+        pulumi.decodeString,
+      ),
+      proxyEnabled: pulumi.decodeInput(map['proxyEnabled'], pulumi.decodeBool),
     );
   }
 }

@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains information used to connect to a Kubernetes cluster
-class KubernetesConnectionDetailsResponse {
+class const KubernetesConnectionDetailsResponse({
   /// Gets the Instance type.
   /// Expected value is 'Kubernetes'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// Gets the kubeconfig for the cluster.
-  final pulumi.Input<String?>? kubeConfig;
-
-  /// Creates a new [KubernetesConnectionDetailsResponse].
-  /// [instanceType] Gets the Instance type.
-  /// [kubeConfig] Gets the kubeconfig for the cluster.
-  const KubernetesConnectionDetailsResponse({
-    required this.instanceType,
-    this.kubeConfig,
-  });
-
+  final pulumi.Input<String?>? kubeConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': instanceType,
@@ -25,10 +18,16 @@ class KubernetesConnectionDetailsResponse {
     };
   }
 
-  factory KubernetesConnectionDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return KubernetesConnectionDetailsResponse(
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      kubeConfig: (() { final guardedValue = map['kubeConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      kubeConfig: pulumi.decodeOptionalInput(
+        map['kubeConfig'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

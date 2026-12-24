@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustCasbIntegrationAuthorizationLink {
-  final pulumi.Input<Map<String, String>> components;
-  final pulumi.Input<String> link;
-
-  /// Creates a new [GetZeroTrustCasbIntegrationAuthorizationLink].
-  /// [components] Required.
-  /// [link] Required.
-  const GetZeroTrustCasbIntegrationAuthorizationLink({
-    required this.components,
-    required this.link,
-  });
-
+class const GetZeroTrustCasbIntegrationAuthorizationLink({
+  required final pulumi.Input<Map<String, String>> components,
+  required final pulumi.Input<String> link,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'components': components,
-      'link': link,
-    };
+    return <String, dynamic>{'components': components, 'link': link};
   }
 
-  factory GetZeroTrustCasbIntegrationAuthorizationLink.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCasbIntegrationAuthorizationLink(
-      components: pulumi.Input.fromValue((map['components'] as Map).cast<String, String>()),
-      link: pulumi.Input.fromValue(map['link'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      components: pulumi.decodeInput(
+        map['components'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      link: pulumi.decodeInput(map['link'], pulumi.decodeString),
     );
   }
 }

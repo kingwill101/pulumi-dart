@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGuestSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_computelimit_get_guest_subscription_args_doc}
-class GetGuestSubscriptionArgs {
+class const GetGuestSubscriptionArgs({
   /// The name of the GuestSubscription
-  final pulumi.Input<String> guestSubscriptionId;
+  required final pulumi.Input<String> guestSubscriptionId,
+
   /// The name of the Azure region.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetGuestSubscriptionArgs].
-  /// [guestSubscriptionId] The name of the GuestSubscription
-  /// [location] The name of the Azure region.
-  const GetGuestSubscriptionArgs({
-    required this.guestSubscriptionId,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'guestSubscriptionId': guestSubscriptionId,
@@ -27,10 +20,13 @@ class GetGuestSubscriptionArgs {
     };
   }
 
-  factory GetGuestSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetGuestSubscriptionArgs(
-      guestSubscriptionId: pulumi.Input.fromValue(map['guestSubscriptionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guestSubscriptionId: pulumi.decodeInput(
+        map['guestSubscriptionId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

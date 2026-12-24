@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for direct-path (via ALTS) with workload identity.
-class WorkloadALTSConfig {
+class const WorkloadALTSConfig({
   /// enable_alts controls whether the alts handshaker should be enabled or not for direct-path. Requires Workload Identity (workload_pool must be non-empty).
-  final pulumi.Input<bool?>? enableAlts;
-
-  /// Creates a new [WorkloadALTSConfig].
-  /// [enableAlts] enable_alts controls whether the alts handshaker should be enabled or not for direct-path. Requires Workload Identity (workload_pool must be non-empty).
-  const WorkloadALTSConfig({
-    this.enableAlts,
-  });
-
+  final pulumi.Input<bool?>? enableAlts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableAlts': ?enableAlts,
-    };
+    return <String, dynamic>{'enableAlts': ?enableAlts};
   }
 
-  factory WorkloadALTSConfig.fromMap(Map<String, dynamic> map) {
-    return WorkloadALTSConfig(
-      enableAlts: (() { final guardedValue = map['enableAlts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableAlts: pulumi.decodeOptionalInput(
+        map['enableAlts'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

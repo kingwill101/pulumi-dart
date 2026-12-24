@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetOsProfileWindowPatch {
+class const GetOsProfileWindowPatch({
   /// Specifies the assessment mode.
-  final pulumi.Input<String> assessmentMode;
+  required final pulumi.Input<String> assessmentMode,
+
   /// Specifies the patch mode.
-  final pulumi.Input<String> patchMode;
-
-  /// Creates a new [GetOsProfileWindowPatch].
-  /// [assessmentMode] Specifies the assessment mode.
-  /// [patchMode] Specifies the patch mode.
-  const GetOsProfileWindowPatch({
-    required this.assessmentMode,
-    required this.patchMode,
-  });
-
+  required final pulumi.Input<String> patchMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentMode': assessmentMode,
@@ -23,10 +16,13 @@ class GetOsProfileWindowPatch {
     };
   }
 
-  factory GetOsProfileWindowPatch.fromMap(Map<String, dynamic> map) {
-    return GetOsProfileWindowPatch(
-      assessmentMode: pulumi.Input.fromValue(map['assessmentMode'] as String),
-      patchMode: pulumi.Input.fromValue(map['patchMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentMode: pulumi.decodeInput(
+        map['assessmentMode'],
+        pulumi.decodeString,
+      ),
+      patchMode: pulumi.decodeInput(map['patchMode'], pulumi.decodeString),
     );
   }
 }

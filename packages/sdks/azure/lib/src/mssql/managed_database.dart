@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_database_args.dart';
 import 'managed_database_long_term_retention_policy.dart';
 import 'managed_database_point_in_time_restore.dart';
@@ -395,15 +396,22 @@ import 'managed_database_state.dart';
 /// ```
 class ManagedDatabase extends pulumi.CustomResource {
   /// A `longTermRetentionPolicy` block as defined below.
-  late final pulumi.Output<ManagedDatabaseLongTermRetentionPolicy> longTermRetentionPolicy;
+  late final pulumi.Output<ManagedDatabaseLongTermRetentionPolicy>
+  longTermRetentionPolicy;
+
   /// The ID of the Azure SQL Managed Instance on which to create this Managed Database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> managedInstanceId;
+
   /// The name of the Managed Database to create. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `pointInTimeRestore` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<ManagedDatabasePointInTimeRestore?> pointInTimeRestore;
+  late final pulumi.Output<ManagedDatabasePointInTimeRestore?>
+  pointInTimeRestore;
+
   /// The backup retention period in days. This is how many days Point-in-Time Restore will be supported.
   late final pulumi.Output<int?> shortTermRetentionDays;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -416,17 +424,36 @@ class ManagedDatabase extends pulumi.CustomResource {
     ManagedDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/managedDatabase:ManagedDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    longTermRetentionPolicy = registerOutput<ManagedDatabaseLongTermRetentionPolicy>('longTermRetentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDatabaseLongTermRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:mssql/managedDatabase:ManagedDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    longTermRetentionPolicy =
+        registerOutput<ManagedDatabaseLongTermRetentionPolicy>(
+          'longTermRetentionPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDatabaseLongTermRetentionPolicy.fromMap,
+          ),
+        );
     managedInstanceId = registerOutput<String>('managedInstanceId');
     this.name = registerOutput<String>('name');
-    pointInTimeRestore = registerOutput<ManagedDatabasePointInTimeRestore?>('pointInTimeRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDatabasePointInTimeRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pointInTimeRestore = registerOutput<ManagedDatabasePointInTimeRestore?>(
+      'pointInTimeRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDatabasePointInTimeRestore.fromMap,
+      ),
+    );
     shortTermRetentionDays = registerOutput<int?>('shortTermRetentionDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ManagedDatabase] resource's state with the given [name] and [id].
@@ -448,17 +475,36 @@ class ManagedDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/managedDatabase:ManagedDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    longTermRetentionPolicy = registerOutput<ManagedDatabaseLongTermRetentionPolicy>('longTermRetentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDatabaseLongTermRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:mssql/managedDatabase:ManagedDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    longTermRetentionPolicy =
+        registerOutput<ManagedDatabaseLongTermRetentionPolicy>(
+          'longTermRetentionPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDatabaseLongTermRetentionPolicy.fromMap,
+          ),
+        );
     managedInstanceId = registerOutput<String>('managedInstanceId');
     this.name = registerOutput<String>('name');
-    pointInTimeRestore = registerOutput<ManagedDatabasePointInTimeRestore?>('pointInTimeRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDatabasePointInTimeRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pointInTimeRestore = registerOutput<ManagedDatabasePointInTimeRestore?>(
+      'pointInTimeRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDatabasePointInTimeRestore.fromMap,
+      ),
+    );
     shortTermRetentionDays = registerOutput<int?>('shortTermRetentionDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ManagedDatabase] resource.
@@ -470,11 +516,30 @@ class ManagedDatabase extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    longTermRetentionPolicy = registerOutput<ManagedDatabaseLongTermRetentionPolicy>('longTermRetentionPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDatabaseLongTermRetentionPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    longTermRetentionPolicy =
+        registerOutput<ManagedDatabaseLongTermRetentionPolicy>(
+          'longTermRetentionPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDatabaseLongTermRetentionPolicy.fromMap,
+          ),
+        );
     managedInstanceId = registerOutput<String>('managedInstanceId');
-    this.name = registerOutput<String>('name');
-    pointInTimeRestore = registerOutput<ManagedDatabasePointInTimeRestore?>('pointInTimeRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDatabasePointInTimeRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    pointInTimeRestore = registerOutput<ManagedDatabasePointInTimeRestore?>(
+      'pointInTimeRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDatabasePointInTimeRestore.fromMap,
+      ),
+    );
     shortTermRetentionDays = registerOutput<int?>('shortTermRetentionDays');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

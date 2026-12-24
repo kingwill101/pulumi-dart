@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AccessPackageResourcePackageAssociation resources.
-class AccessPackageResourcePackageAssociationState {
+class const AccessPackageResourcePackageAssociationState({
   /// The ID of access package this resource association is configured to. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? accessPackageId;
+  final pulumi.Input<String?>? accessPackageId,
+
   /// The role of access type to the specified resource. Valid values are `Member`, or `Owner` The default is `Member`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? accessType;
+  final pulumi.Input<String?>? accessType,
+
   /// The ID of the catalog association from the `azuread.AccessPackageResourceCatalogAssociation` resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? catalogResourceAssociationId;
-
-  /// Creates a new [AccessPackageResourcePackageAssociationState].
-  /// [accessPackageId] The ID of access package this resource association is configured to. Changing this forces a new resource to be created.
-  /// [accessType] The role of access type to the specified resource. Valid values are `Member`, or `Owner` The default is `Member`. Changing this forces a new resource to be created.
-  /// [catalogResourceAssociationId] The ID of the catalog association from the `azuread.AccessPackageResourceCatalogAssociation` resource. Changing this forces a new resource to be created.
-  const AccessPackageResourcePackageAssociationState({
-    this.accessPackageId,
-    this.accessType,
-    this.catalogResourceAssociationId,
-  });
-
+  final pulumi.Input<String?>? catalogResourceAssociationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPackageId': ?accessPackageId,
@@ -29,11 +21,20 @@ class AccessPackageResourcePackageAssociationState {
     };
   }
 
-  factory AccessPackageResourcePackageAssociationState.fromMap(Map<String, dynamic> map) {
-    return AccessPackageResourcePackageAssociationState(
-      accessPackageId: (() { final guardedValue = map['accessPackageId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accessType: (() { final guardedValue = map['accessType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      catalogResourceAssociationId: (() { final guardedValue = map['catalogResourceAssociationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPackageId: pulumi.decodeOptionalInput(
+        map['accessPackageId'],
+        pulumi.decodeString,
+      ),
+      accessType: pulumi.decodeOptionalInput(
+        map['accessType'],
+        pulumi.decodeString,
+      ),
+      catalogResourceAssociationId: pulumi.decodeOptionalInput(
+        map['catalogResourceAssociationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

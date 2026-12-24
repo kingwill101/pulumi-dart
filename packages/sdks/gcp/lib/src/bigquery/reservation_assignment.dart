@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reservation_assignment_args.dart';
 import 'reservation_assignment_scheduling_policy.dart';
 import 'reservation_assignment_state.dart';
@@ -215,6 +216,7 @@ import 'reservation_assignment_state.dart';
 class ReservationAssignment extends pulumi.CustomResource {
   /// The resource which will use the reservation. E.g. projects/myproject, folders/123, organizations/456.
   late final pulumi.Output<String> assignee;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -222,29 +224,38 @@ class ReservationAssignment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Types of job, which could be specified when using the reservation. Possible values: JOB_TYPE_UNSPECIFIED, PIPELINE, QUERY, CONTINUOUS
   late final pulumi.Output<String?> jobType;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// Output only. The resource name of the assignment.
   late final pulumi.Output<String> name;
+
   /// Optional. Represents the principal for this assignment. If not empty, jobs run by this principal will utilize the associated reservation. Otherwise, jobs will fall back to using the reservation assigned to the project, folder, or organization (in that order). If no reservation is assigned at any of these levels, on-demand capacity will be used. The supported formats are:
   /// * `principal://goog/subject/USER_EMAIL_ADDRESS` for users,
   /// * `principal://iam.googleapis.com/projects/-/serviceAccounts/SA_EMAIL_ADDRESS` for service accounts,
   /// * `principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/SUBJECT_ID` for workload identity pool identities.
   /// * The special value `unknownOrDeletedUser` represents principals which cannot be read from the user info service, for example deleted users.
   late final pulumi.Output<String?> principal;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The reservation for the resource
   late final pulumi.Output<String> reservation;
+
   /// The scheduling policy to use for jobs and queries of this assignee when
   /// running under the associated reservation. The scheduling policy controls
   /// how the reservation's resources are distributed. This overrides the default
   /// scheduling policy specified on the reservation.
   /// Structure is documented below.
-  late final pulumi.Output<ReservationAssignmentSchedulingPolicy?> schedulingPolicy;
+  late final pulumi.Output<ReservationAssignmentSchedulingPolicy?>
+  schedulingPolicy;
+
   /// Assignment will remain in PENDING state if no active capacity commitment is present. It will become ACTIVE when some capacity commitment becomes active.
   /// Possible values: STATE_UNSPECIFIED, PENDING, ACTIVE
   late final pulumi.Output<String> state;
@@ -258,11 +269,11 @@ class ReservationAssignment extends pulumi.CustomResource {
     ReservationAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/reservationAssignment:ReservationAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigquery/reservationAssignment:ReservationAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     assignee = registerOutput<String>('assignee');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     jobType = registerOutput<String?>('jobType');
@@ -271,7 +282,13 @@ class ReservationAssignment extends pulumi.CustomResource {
     principal = registerOutput<String?>('principal');
     project = registerOutput<String>('project');
     reservation = registerOutput<String>('reservation');
-    schedulingPolicy = registerOutput<ReservationAssignmentSchedulingPolicy?>('schedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationAssignmentSchedulingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedulingPolicy = registerOutput<ReservationAssignmentSchedulingPolicy?>(
+      'schedulingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReservationAssignmentSchedulingPolicy.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
   }
 
@@ -294,11 +311,11 @@ class ReservationAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/reservationAssignment:ReservationAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigquery/reservationAssignment:ReservationAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assignee = registerOutput<String>('assignee');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     jobType = registerOutput<String?>('jobType');
@@ -307,7 +324,13 @@ class ReservationAssignment extends pulumi.CustomResource {
     principal = registerOutput<String?>('principal');
     project = registerOutput<String>('project');
     reservation = registerOutput<String>('reservation');
-    schedulingPolicy = registerOutput<ReservationAssignmentSchedulingPolicy?>('schedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationAssignmentSchedulingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedulingPolicy = registerOutput<ReservationAssignmentSchedulingPolicy?>(
+      'schedulingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReservationAssignmentSchedulingPolicy.fromMap,
+      ),
+    );
     this.state = registerOutput<String>('state');
   }
 
@@ -324,11 +347,17 @@ class ReservationAssignment extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     jobType = registerOutput<String?>('jobType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     principal = registerOutput<String?>('principal');
     project = registerOutput<String>('project');
     reservation = registerOutput<String>('reservation');
-    schedulingPolicy = registerOutput<ReservationAssignmentSchedulingPolicy?>('schedulingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservationAssignmentSchedulingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedulingPolicy = registerOutput<ReservationAssignmentSchedulingPolicy?>(
+      'schedulingPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReservationAssignmentSchedulingPolicy.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
   }
 }

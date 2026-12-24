@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDynamoDbContinuousBackupsDescription.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_dynamo_db_continuous_backups_description_args_doc}
-class GetDynamoDbContinuousBackupsDescriptionArgs {
+class const GetDynamoDbContinuousBackupsDescriptionArgs({
   /// Name of DynamoDBContinuousBackupsDescription
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDynamoDbContinuousBackupsDescriptionArgs].
-  /// [name] Name of DynamoDBContinuousBackupsDescription
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDynamoDbContinuousBackupsDescriptionArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetDynamoDbContinuousBackupsDescriptionArgs {
     };
   }
 
-  factory GetDynamoDbContinuousBackupsDescriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetDynamoDbContinuousBackupsDescriptionArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_tenant_structure_node_args.dart';
 import 'zero_trust_cws_tenant_structure_node_state.dart';
 
@@ -153,14 +154,19 @@ class ZeroTrustCwsTenantStructureNode extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Display name (e.g. an OU or account name), mutable. Optional; empty by default.
   late final pulumi.Output<String?> name;
+
   /// Cloud-native identifier of this node, unique within the structure; the parent-reference target. Shape depends on the structure's application. Immutable after create.
   late final pulumi.Output<String> nativeId;
+
   /// Position in the tree. Legal values depend on the structure's application (aws: root/ou/account; cloudflare: org/account/zone). At most one root per structure. Immutable after create.
   late final pulumi.Output<String> nodeKind;
+
   /// Native ID of this node's parent. Required for non-root nodes and omitted for the root. The parent must be in the same structure and able to contain this node kind.
   late final pulumi.Output<String?> parent;
+
   /// ID of the parent tenant structure
   late final pulumi.Output<String> structureId;
   late final pulumi.Output<String> updatedAt;
@@ -174,11 +180,11 @@ class ZeroTrustCwsTenantStructureNode extends pulumi.CustomResource {
     ZeroTrustCwsTenantStructureNodeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsTenantStructureNode:ZeroTrustCwsTenantStructureNode',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsTenantStructureNode:ZeroTrustCwsTenantStructureNode',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String?>('name');
@@ -208,11 +214,11 @@ class ZeroTrustCwsTenantStructureNode extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsTenantStructureNode:ZeroTrustCwsTenantStructureNode',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsTenantStructureNode:ZeroTrustCwsTenantStructureNode',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String?>('name');
@@ -234,7 +240,7 @@ class ZeroTrustCwsTenantStructureNode extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     nativeId = registerOutput<String>('nativeId');
     nodeKind = registerOutput<String>('nodeKind');
     parent = registerOutput<String?>('parent');

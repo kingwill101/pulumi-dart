@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryWorkspaceCompilationOverrides {
+class const RepositoryWorkspaceCompilationOverrides({
   /// The default database (Google Cloud project ID).
-  final pulumi.Input<String?>? defaultDatabase;
+  final pulumi.Input<String?>? defaultDatabase,
+
   /// The suffix that should be appended to all schema (BigQuery dataset ID) names.
-  final pulumi.Input<String?>? schemaSuffix;
+  final pulumi.Input<String?>? schemaSuffix,
+
   /// The prefix that should be prepended to all table names.
-  final pulumi.Input<String?>? tablePrefix;
-
-  /// Creates a new [RepositoryWorkspaceCompilationOverrides].
-  /// [defaultDatabase] The default database (Google Cloud project ID).
-  /// [schemaSuffix] The suffix that should be appended to all schema (BigQuery dataset ID) names.
-  /// [tablePrefix] The prefix that should be prepended to all table names.
-  const RepositoryWorkspaceCompilationOverrides({
-    this.defaultDatabase,
-    this.schemaSuffix,
-    this.tablePrefix,
-  });
-
+  final pulumi.Input<String?>? tablePrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultDatabase': ?defaultDatabase,
@@ -28,11 +20,20 @@ class RepositoryWorkspaceCompilationOverrides {
     };
   }
 
-  factory RepositoryWorkspaceCompilationOverrides.fromMap(Map<String, dynamic> map) {
-    return RepositoryWorkspaceCompilationOverrides(
-      defaultDatabase: (() { final guardedValue = map['defaultDatabase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaSuffix: (() { final guardedValue = map['schemaSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tablePrefix: (() { final guardedValue = map['tablePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultDatabase: pulumi.decodeOptionalInput(
+        map['defaultDatabase'],
+        pulumi.decodeString,
+      ),
+      schemaSuffix: pulumi.decodeOptionalInput(
+        map['schemaSuffix'],
+        pulumi.decodeString,
+      ),
+      tablePrefix: pulumi.decodeOptionalInput(
+        map['tablePrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

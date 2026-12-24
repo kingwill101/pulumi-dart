@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_vmargs.dart';
 import 'policy_vmbackup.dart';
 import 'policy_vminstant_restore_resource_group.dart';
@@ -484,34 +485,48 @@ import 'policy_vmtiering_policy.dart';
 class PolicyVM extends pulumi.CustomResource {
   /// Configures the Policy backup frequency, times & days as documented in the `backup` block below.
   late final pulumi.Output<PolicyVMBackup> backup;
+
   /// The consistency type for the backup policy. The only possible value is `OnlyCrashConsistent`.
   ///
   /// &gt; **Note:** `consistencyType` can only be specified when `policyType` is `V2`.
   late final pulumi.Output<String?> consistencyType;
+
   /// Specifies the instant restore resource group name as documented in the `instantRestoreResourceGroup` block below.
-  late final pulumi.Output<PolicyVMInstantRestoreResourceGroup?> instantRestoreResourceGroup;
+  late final pulumi.Output<PolicyVMInstantRestoreResourceGroup?>
+  instantRestoreResourceGroup;
+
   /// Specifies the instant restore retention range in days. Possible values are between `1` and `5` when `policyType` is `V1`, and `1` to `30` when `policyType` is `V2`.
   ///
   /// &gt; **Note:** `instantRestoreRetentionDays` **must** be set to `5` if the backup frequency is set to `Weekly`.
   late final pulumi.Output<int> instantRestoreRetentionDays;
+
   /// Specifies the name of the Backup Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Type of the Backup Policy. Possible values are `V1` and `V2` where `V2` stands for the Enhanced Policy. Defaults to `V1`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> policyType;
+
   /// Specifies the name of the Recovery Services Vault to use. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryVaultName;
+
   /// The name of the resource group in which to create the policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Configures the policy daily retention as documented in the `retentionDaily` block below. Required when backup frequency is `Daily`.
   late final pulumi.Output<PolicyVMRetentionDaily?> retentionDaily;
+
   /// Configures the policy monthly retention as documented in the `retentionMonthly` block below.
   late final pulumi.Output<PolicyVMRetentionMonthly?> retentionMonthly;
+
   /// Configures the policy weekly retention as documented in the `retentionWeekly` block below. Required when backup frequency is `Weekly`.
   late final pulumi.Output<PolicyVMRetentionWeekly?> retentionWeekly;
+
   /// Configures the policy yearly retention as documented in the `retentionYearly` block below.
   late final pulumi.Output<PolicyVMRetentionYearly?> retentionYearly;
+
   /// A `tieringPolicy` block as defined below.
   late final pulumi.Output<PolicyVMTieringPolicy?> tieringPolicy;
+
   /// Specifies the timezone. [the possible values are defined here](https://jackstromberg.com/2017/01/list-of-time-zones-consumed-by-azure/). Defaults to `UTC`
   late final pulumi.Output<String?> timezone;
 
@@ -524,24 +539,57 @@ class PolicyVM extends pulumi.CustomResource {
     PolicyVMArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:backup/policyVM:PolicyVM',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backup = registerOutput<PolicyVMBackup>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:backup/policyVM:PolicyVM',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backup = registerOutput<PolicyVMBackup>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMBackup.fromMap),
+    );
     consistencyType = registerOutput<String?>('consistencyType');
-    instantRestoreResourceGroup = registerOutput<PolicyVMInstantRestoreResourceGroup?>('instantRestoreResourceGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMInstantRestoreResourceGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instantRestoreRetentionDays = registerOutput<int>('instantRestoreRetentionDays');
+    instantRestoreResourceGroup =
+        registerOutput<PolicyVMInstantRestoreResourceGroup?>(
+          'instantRestoreResourceGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PolicyVMInstantRestoreResourceGroup.fromMap,
+          ),
+        );
+    instantRestoreRetentionDays = registerOutput<int>(
+      'instantRestoreRetentionDays',
+    );
     this.name = registerOutput<String>('name');
     policyType = registerOutput<String?>('policyType');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retentionDaily = registerOutput<PolicyVMRetentionDaily?>('retentionDaily', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionDaily.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionMonthly = registerOutput<PolicyVMRetentionMonthly?>('retentionMonthly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionMonthly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionWeekly = registerOutput<PolicyVMRetentionWeekly?>('retentionWeekly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionWeekly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionYearly = registerOutput<PolicyVMRetentionYearly?>('retentionYearly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionYearly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tieringPolicy = registerOutput<PolicyVMTieringPolicy?>('tieringPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMTieringPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionDaily = registerOutput<PolicyVMRetentionDaily?>(
+      'retentionDaily',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionDaily.fromMap),
+    );
+    retentionMonthly = registerOutput<PolicyVMRetentionMonthly?>(
+      'retentionMonthly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionMonthly.fromMap),
+    );
+    retentionWeekly = registerOutput<PolicyVMRetentionWeekly?>(
+      'retentionWeekly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionWeekly.fromMap),
+    );
+    retentionYearly = registerOutput<PolicyVMRetentionYearly?>(
+      'retentionYearly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionYearly.fromMap),
+    );
+    tieringPolicy = registerOutput<PolicyVMTieringPolicy?>(
+      'tieringPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMTieringPolicy.fromMap),
+    );
     timezone = registerOutput<String?>('timezone');
   }
 
@@ -564,24 +612,57 @@ class PolicyVM extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:backup/policyVM:PolicyVM',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backup = registerOutput<PolicyVMBackup>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:backup/policyVM:PolicyVM',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backup = registerOutput<PolicyVMBackup>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMBackup.fromMap),
+    );
     consistencyType = registerOutput<String?>('consistencyType');
-    instantRestoreResourceGroup = registerOutput<PolicyVMInstantRestoreResourceGroup?>('instantRestoreResourceGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMInstantRestoreResourceGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instantRestoreRetentionDays = registerOutput<int>('instantRestoreRetentionDays');
+    instantRestoreResourceGroup =
+        registerOutput<PolicyVMInstantRestoreResourceGroup?>(
+          'instantRestoreResourceGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PolicyVMInstantRestoreResourceGroup.fromMap,
+          ),
+        );
+    instantRestoreRetentionDays = registerOutput<int>(
+      'instantRestoreRetentionDays',
+    );
     this.name = registerOutput<String>('name');
     policyType = registerOutput<String?>('policyType');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retentionDaily = registerOutput<PolicyVMRetentionDaily?>('retentionDaily', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionDaily.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionMonthly = registerOutput<PolicyVMRetentionMonthly?>('retentionMonthly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionMonthly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionWeekly = registerOutput<PolicyVMRetentionWeekly?>('retentionWeekly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionWeekly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionYearly = registerOutput<PolicyVMRetentionYearly?>('retentionYearly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionYearly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tieringPolicy = registerOutput<PolicyVMTieringPolicy?>('tieringPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMTieringPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionDaily = registerOutput<PolicyVMRetentionDaily?>(
+      'retentionDaily',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionDaily.fromMap),
+    );
+    retentionMonthly = registerOutput<PolicyVMRetentionMonthly?>(
+      'retentionMonthly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionMonthly.fromMap),
+    );
+    retentionWeekly = registerOutput<PolicyVMRetentionWeekly?>(
+      'retentionWeekly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionWeekly.fromMap),
+    );
+    retentionYearly = registerOutput<PolicyVMRetentionYearly?>(
+      'retentionYearly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionYearly.fromMap),
+    );
+    tieringPolicy = registerOutput<PolicyVMTieringPolicy?>(
+      'tieringPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMTieringPolicy.fromMap),
+    );
     timezone = registerOutput<String?>('timezone');
   }
 
@@ -594,19 +675,52 @@ class PolicyVM extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backup = registerOutput<PolicyVMBackup>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backup = registerOutput<PolicyVMBackup>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMBackup.fromMap),
+    );
     consistencyType = registerOutput<String?>('consistencyType');
-    instantRestoreResourceGroup = registerOutput<PolicyVMInstantRestoreResourceGroup?>('instantRestoreResourceGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMInstantRestoreResourceGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instantRestoreRetentionDays = registerOutput<int>('instantRestoreRetentionDays');
-    this.name = registerOutput<String>('name');
+    instantRestoreResourceGroup =
+        registerOutput<PolicyVMInstantRestoreResourceGroup?>(
+          'instantRestoreResourceGroup',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PolicyVMInstantRestoreResourceGroup.fromMap,
+          ),
+        );
+    instantRestoreRetentionDays = registerOutput<int>(
+      'instantRestoreRetentionDays',
+    );
+    name = registerOutput<String>('name');
     policyType = registerOutput<String?>('policyType');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retentionDaily = registerOutput<PolicyVMRetentionDaily?>('retentionDaily', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionDaily.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionMonthly = registerOutput<PolicyVMRetentionMonthly?>('retentionMonthly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionMonthly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionWeekly = registerOutput<PolicyVMRetentionWeekly?>('retentionWeekly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionWeekly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionYearly = registerOutput<PolicyVMRetentionYearly?>('retentionYearly', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMRetentionYearly.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tieringPolicy = registerOutput<PolicyVMTieringPolicy?>('tieringPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMTieringPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionDaily = registerOutput<PolicyVMRetentionDaily?>(
+      'retentionDaily',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionDaily.fromMap),
+    );
+    retentionMonthly = registerOutput<PolicyVMRetentionMonthly?>(
+      'retentionMonthly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionMonthly.fromMap),
+    );
+    retentionWeekly = registerOutput<PolicyVMRetentionWeekly?>(
+      'retentionWeekly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionWeekly.fromMap),
+    );
+    retentionYearly = registerOutput<PolicyVMRetentionYearly?>(
+      'retentionYearly',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMRetentionYearly.fromMap),
+    );
+    tieringPolicy = registerOutput<PolicyVMTieringPolicy?>(
+      'tieringPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMTieringPolicy.fromMap),
+    );
     timezone = registerOutput<String?>('timezone');
   }
 }

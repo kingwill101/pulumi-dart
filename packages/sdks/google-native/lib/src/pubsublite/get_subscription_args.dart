@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_pubsublite_v1_get_subscription_args_doc}
-class GetSubscriptionArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [GetSubscriptionArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [subscriptionId] Required.
-  const GetSubscriptionArgs({
-    required this.location,
-    this.project,
-    required this.subscriptionId,
-  });
-
+class const GetSubscriptionArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetSubscriptionArgs {
     };
   }
 
-  factory GetSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

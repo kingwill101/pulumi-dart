@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for a BigQuery connector used by the job.
-class BigQueryIODetailsResponse {
+class const BigQueryIODetailsResponse({
   /// Dataset accessed in the connection.
-  final pulumi.Input<String> dataset;
+  required final pulumi.Input<String> dataset,
+
   /// Project accessed in the connection.
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// Query used to access data in the connection.
-  final pulumi.Input<String> query;
+  required final pulumi.Input<String> query,
+
   /// Table accessed in the connection.
-  final pulumi.Input<String> table;
-
-  /// Creates a new [BigQueryIODetailsResponse].
-  /// [dataset] Dataset accessed in the connection.
-  /// [project] Project accessed in the connection.
-  /// [query] Query used to access data in the connection.
-  /// [table] Table accessed in the connection.
-  const BigQueryIODetailsResponse({
-    required this.dataset,
-    required this.project,
-    required this.query,
-    required this.table,
-  });
-
+  required final pulumi.Input<String> table,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataset': dataset,
@@ -34,12 +25,12 @@ class BigQueryIODetailsResponse {
     };
   }
 
-  factory BigQueryIODetailsResponse.fromMap(Map<String, dynamic> map) {
-    return BigQueryIODetailsResponse(
-      dataset: pulumi.Input.fromValue(map['dataset'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      query: pulumi.Input.fromValue(map['query'] as String),
-      table: pulumi.Input.fromValue(map['table'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeInput(map['dataset'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      query: pulumi.decodeInput(map['query'], pulumi.decodeString),
+      table: pulumi.decodeInput(map['table'], pulumi.decodeString),
     );
   }
 }

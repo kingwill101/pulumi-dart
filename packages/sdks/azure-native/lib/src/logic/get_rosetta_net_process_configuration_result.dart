@@ -1,79 +1,60 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rosetta_net_pip_activity_settings_response.dart';
 import 'rosetta_net_pip_role_settings_response.dart';
 
 /// Result data returned by getRosettaNetProcessConfiguration.
-class GetRosettaNetProcessConfigurationResult {
+class const GetRosettaNetProcessConfigurationResult({
   /// The RosettaNet process configuration activity settings.
-  final RosettaNetPipActivitySettingsResponse? activitySettings;
+  final RosettaNetPipActivitySettingsResponse? activitySettings,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The changed time.
-  final String? changedTime;
+  final String? changedTime,
+
   /// The created time.
-  final String? createdTime;
+  final String? createdTime,
+
   /// The integration account RosettaNet ProcessConfiguration properties.
-  final String? description;
+  final String? description,
+
   /// The resource id.
-  final String? id;
+  final String? id,
+
   /// The RosettaNet initiator role settings.
-  final RosettaNetPipRoleSettingsResponse? initiatorRoleSettings;
+  final RosettaNetPipRoleSettingsResponse? initiatorRoleSettings,
+
   /// The resource location.
-  final String? location;
+  final String? location,
+
   /// The metadata.
-  final Map<String, String>? metadata;
+  final Map<String, String>? metadata,
+
   /// Gets the resource name.
-  final String? name;
+  final String? name,
+
   /// The integration account RosettaNet process code.
-  final String? processCode;
+  final String? processCode,
+
   /// The integration account RosettaNet process name.
-  final String? processName;
+  final String? processName,
+
   /// The integration account RosettaNet process version.
-  final String? processVersion;
+  final String? processVersion,
+
   /// The RosettaNet responder role settings.
-  final RosettaNetPipRoleSettingsResponse? responderRoleSettings;
+  final RosettaNetPipRoleSettingsResponse? responderRoleSettings,
+
   /// The resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Gets the resource type.
-  final String? type;
-
-  /// Creates a new [GetRosettaNetProcessConfigurationResult].
-  /// [activitySettings] The RosettaNet process configuration activity settings.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [changedTime] The changed time.
-  /// [createdTime] The created time.
-  /// [description] The integration account RosettaNet ProcessConfiguration properties.
-  /// [id] The resource id.
-  /// [initiatorRoleSettings] The RosettaNet initiator role settings.
-  /// [location] The resource location.
-  /// [metadata] The metadata.
-  /// [name] Gets the resource name.
-  /// [processCode] The integration account RosettaNet process code.
-  /// [processName] The integration account RosettaNet process name.
-  /// [processVersion] The integration account RosettaNet process version.
-  /// [responderRoleSettings] The RosettaNet responder role settings.
-  /// [tags] The resource tags.
-  /// [type] Gets the resource type.
-  const GetRosettaNetProcessConfigurationResult({
-    this.activitySettings,
-    this.azureApiVersion,
-    this.changedTime,
-    this.createdTime,
-    this.description,
-    this.id,
-    this.initiatorRoleSettings,
-    this.location,
-    this.metadata,
-    this.name,
-    this.processCode,
-    this.processName,
-    this.processVersion,
-    this.responderRoleSettings,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activitySettings': ?activitySettings?.toMap(),
@@ -95,24 +76,60 @@ class GetRosettaNetProcessConfigurationResult {
     };
   }
 
-  factory GetRosettaNetProcessConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetRosettaNetProcessConfigurationResult(
-      activitySettings: (() { final guardedValue = map['activitySettings']; if (guardedValue == null) return null; return RosettaNetPipActivitySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      changedTime: (() { final guardedValue = map['changedTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTime: (() { final guardedValue = map['createdTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      initiatorRoleSettings: (() { final guardedValue = map['initiatorRoleSettings']; if (guardedValue == null) return null; return RosettaNetPipRoleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      processCode: (() { final guardedValue = map['processCode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      processName: (() { final guardedValue = map['processName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      processVersion: (() { final guardedValue = map['processVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      responderRoleSettings: (() { final guardedValue = map['responderRoleSettings']; if (guardedValue == null) return null; return RosettaNetPipRoleSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activitySettings: pulumi.decodeNullableObject(
+        map['activitySettings'],
+        RosettaNetPipActivitySettingsResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      changedTime: pulumi.decodeOptional(
+        map['changedTime'],
+        pulumi.decodeString,
+      ),
+      createdTime: pulumi.decodeOptional(
+        map['createdTime'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      initiatorRoleSettings: pulumi.decodeNullableObject(
+        map['initiatorRoleSettings'],
+        RosettaNetPipRoleSettingsResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      metadata: pulumi.decodeOptional(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      processCode: pulumi.decodeOptional(
+        map['processCode'],
+        pulumi.decodeString,
+      ),
+      processName: pulumi.decodeOptional(
+        map['processName'],
+        pulumi.decodeString,
+      ),
+      processVersion: pulumi.decodeOptional(
+        map['processVersion'],
+        pulumi.decodeString,
+      ),
+      responderRoleSettings: pulumi.decodeNullableObject(
+        map['responderRoleSettings'],
+        RosettaNetPipRoleSettingsResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

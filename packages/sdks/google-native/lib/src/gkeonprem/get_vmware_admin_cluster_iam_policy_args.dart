@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVmwareAdminClusterIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_gkeonprem_v1_get_vmware_admin_cluster_iam_policy_args_doc}
-class GetVmwareAdminClusterIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> vmwareAdminClusterId;
-
-  /// Creates a new [GetVmwareAdminClusterIamPolicyArgs].
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [vmwareAdminClusterId] Required.
-  const GetVmwareAdminClusterIamPolicyArgs({
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.vmwareAdminClusterId,
-  });
-
+class const GetVmwareAdminClusterIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> vmwareAdminClusterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetVmwareAdminClusterIamPolicyArgs {
     };
   }
 
-  factory GetVmwareAdminClusterIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetVmwareAdminClusterIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vmwareAdminClusterId: pulumi.Input.fromValue(map['vmwareAdminClusterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      vmwareAdminClusterId: pulumi.decodeInput(
+        map['vmwareAdminClusterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

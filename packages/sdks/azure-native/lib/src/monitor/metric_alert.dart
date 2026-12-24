@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metric_alert_action_response.dart';
 import 'metric_alert_args.dart';
 
@@ -2975,38 +2976,55 @@ import 'metric_alert_args.dart';
 class MetricAlert extends pulumi.CustomResource {
   /// the array of actions that are performed when the alert rule becomes active, and when an alert condition is resolved.
   late final pulumi.Output<List<MetricAlertActionResponse>?> actions;
+
   /// the flag that indicates whether the alert should be auto resolved or not. The default is true.
   late final pulumi.Output<bool?> autoMitigate;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// defines the specific alert criteria information.
   late final pulumi.Output<dynamic> criteria;
+
   /// the description of the metric alert that will be included in the alert email.
   late final pulumi.Output<String?> description;
+
   /// the flag that indicates whether the metric alert is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// how often the metric alert is evaluated represented in ISO 8601 duration format.
   late final pulumi.Output<String> evaluationFrequency;
+
   /// the value indicating whether this alert rule is migrated.
   late final pulumi.Output<bool> isMigrated;
+
   /// Last time the rule was updated in ISO8601 format.
   late final pulumi.Output<String> lastUpdatedTime;
+
   /// Resource location
   late final pulumi.Output<String> location;
+
   /// Azure resource name
   late final pulumi.Output<String> name;
+
   /// the list of resource id's that this metric alert is scoped to. You cannot change the scope of a metric rule based on logs.
   late final pulumi.Output<List<String>> scopes;
+
   /// Alert severity {0, 1, 2, 3, 4}
   late final pulumi.Output<int> severity;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// the region of the target resource(s) on which the alert is created/updated. Mandatory if the scope contains a subscription, resource group, or more than one resource.
   late final pulumi.Output<String?> targetResourceRegion;
+
   /// the resource type of the target resource(s) on which the alert is created/updated. Mandatory if the scope contains a subscription, resource group, or more than one resource.
   late final pulumi.Output<String?> targetResourceType;
+
   /// Azure resource type
   late final pulumi.Output<String> type;
+
   /// the period of time (in ISO 8601 duration format) that is used to monitor alert activity based on the threshold.
   late final pulumi.Output<String> windowSize;
 
@@ -3019,12 +3037,19 @@ class MetricAlert extends pulumi.CustomResource {
     MetricAlertArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:monitor:MetricAlert',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<MetricAlertActionResponse>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricAlertActionResponse>(guardedValue, (value) => MetricAlertActionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:monitor:MetricAlert',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<MetricAlertActionResponse>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricAlertActionResponse.fromMap),
+      ),
+    );
     autoMitigate = registerOutput<bool?>('autoMitigate');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     criteria = registerOutput<dynamic>('criteria');
@@ -3035,9 +3060,21 @@ class MetricAlert extends pulumi.CustomResource {
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     severity = registerOutput<int>('severity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceRegion = registerOutput<String?>('targetResourceRegion');
     targetResourceType = registerOutput<String?>('targetResourceType');
     type = registerOutput<String>('type');
@@ -3053,7 +3090,14 @@ class MetricAlert extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<MetricAlertActionResponse>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricAlertActionResponse>(guardedValue, (value) => MetricAlertActionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<MetricAlertActionResponse>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricAlertActionResponse.fromMap),
+      ),
+    );
     autoMitigate = registerOutput<bool?>('autoMitigate');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     criteria = registerOutput<dynamic>('criteria');
@@ -3063,10 +3107,22 @@ class MetricAlert extends pulumi.CustomResource {
     isMigrated = registerOutput<bool>('isMigrated');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     severity = registerOutput<int>('severity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetResourceRegion = registerOutput<String?>('targetResourceRegion');
     targetResourceType = registerOutput<String?>('targetResourceType');
     type = registerOutput<String>('type');

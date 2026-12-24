@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_default_profile_args.dart';
 import 'zero_trust_device_default_profile_dns_search_suffix.dart';
 import 'zero_trust_device_default_profile_exclude.dart';
@@ -561,69 +562,103 @@ import 'zero_trust_device_default_profile_virtual_networks.dart';
 /// ```
 class ZeroTrustDeviceDefaultProfile extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Whether to allow the user to switch WARP between modes.
   late final pulumi.Output<bool> allowModeSwitch;
+
   /// Whether to receive update notifications when a new version of the client is available.
   late final pulumi.Output<bool> allowUpdates;
+
   /// Whether to allow devices to leave the organization.
   late final pulumi.Output<bool> allowedToLeave;
+
   /// Deprecated and unused. This field is ignored by the server.
   late final pulumi.Output<List<Map<String, String>>?> alwaysExcludes;
+
   /// Deprecated and unused. This field is ignored by the server.
   late final pulumi.Output<List<Map<String, String>>?> alwaysIncludes;
+
   /// The amount of time in seconds to reconnect after having been disabled.
   late final pulumi.Output<double> autoConnect;
+
   /// Turn on the captive portal after the specified amount of time.
   late final pulumi.Output<double> captivePortal;
+
   /// Whether the policy will be applied to matching devices.
   late final pulumi.Output<bool> default_;
+
   /// A description of the profile. Set to null to unset.
   late final pulumi.Output<String?> description;
+
   /// If the `dnsServer` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
   late final pulumi.Output<bool> disableAutoFallback;
+
   /// List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear.
-  late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>> dnsSearchSuffixes;
+  late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>
+  dnsSearchSuffixes;
+
   /// Determines whether the WARP client can silently reauthenticate the user with device credentials (Microsoft Entra) instead of prompting for browser-based reauthentication.
   late final pulumi.Output<bool> enableDeviceCredentialAuthentication;
+
   /// Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel interface. (Windows only). NetBT is disabled by default for security reasons.
   late final pulumi.Output<bool> enableNetbt;
+
   /// Whether the policy will be applied to matching devices.
   late final pulumi.Output<bool> enabled;
+
   /// Whether to add Microsoft IPs to Split Tunnel exclusions.
   late final pulumi.Output<bool> excludeOfficeIps;
+
   /// List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
   late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileExclude>> excludes;
-  late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileFallbackDomain>> fallbackDomains;
+  late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>
+  fallbackDomains;
   late final pulumi.Output<String> gatewayUniqueId;
+
   /// Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
-  late final pulumi.Output<ZeroTrustDeviceDefaultProfileGlobalAcceleration?> globalAcceleration;
+  late final pulumi.Output<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>
+  globalAcceleration;
+
   /// List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
   late final pulumi.Output<List<ZeroTrustDeviceDefaultProfileInclude>> includes;
+
   /// The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
   late final pulumi.Output<double?> lanAllowMinutes;
+
   /// The size of the subnet for the local access network. Set to null to unset.
   late final pulumi.Output<double?> lanAllowSubnetSize;
   late final pulumi.Output<String> policyId;
+
   /// The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
   /// Available values: "warp", "browserExtension".
   late final pulumi.Output<String> profileType;
+
   /// Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
   late final pulumi.Output<bool> registerInterfaceIpWithDns;
+
   /// Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only).
   late final pulumi.Output<bool> sccmVpnBoundarySupport;
-  late final pulumi.Output<ZeroTrustDeviceDefaultProfileServiceModeV2> serviceModeV2;
+  late final pulumi.Output<ZeroTrustDeviceDefaultProfileServiceModeV2>
+  serviceModeV2;
+
   /// Deprecated and unused. This field is ignored by the server.
   late final pulumi.Output<Map<String, String>?> speedTestSettings;
+
   /// The URL to launch when the Send Feedback button is clicked.
   late final pulumi.Output<String> supportUrl;
+
   /// Whether to allow the user to turn off the WARP switch and disconnect the client.
   late final pulumi.Output<bool> switchLocked;
+
   /// Determines which tunnel protocol to use.
   late final pulumi.Output<String> tunnelProtocol;
+
   /// Determines whether uninstalling the WARP client requires an override code. (Windows only).
   late final pulumi.Output<bool> uninstallProtection;
+
   /// Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtualNetworks` for the first time; either may be omitted when updating an existing configuration.
-  late final pulumi.Output<ZeroTrustDeviceDefaultProfileVirtualNetworks?> virtualNetworks;
+  late final pulumi.Output<ZeroTrustDeviceDefaultProfileVirtualNetworks?>
+  virtualNetworks;
 
   /// Creates a new [ZeroTrustDeviceDefaultProfile].
   /// [name] The Pulumi resource name.
@@ -634,45 +669,131 @@ class ZeroTrustDeviceDefaultProfile extends pulumi.CustomResource {
     ZeroTrustDeviceDefaultProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceDefaultProfile:ZeroTrustDeviceDefaultProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceDefaultProfile:ZeroTrustDeviceDefaultProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowModeSwitch = registerOutput<bool>('allowModeSwitch');
     allowUpdates = registerOutput<bool>('allowUpdates');
     allowedToLeave = registerOutput<bool>('allowedToLeave');
-    alwaysExcludes = registerOutput<List<Map<String, String>>?>('alwaysExcludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    alwaysIncludes = registerOutput<List<Map<String, String>>?>('alwaysIncludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    alwaysExcludes = registerOutput<List<Map<String, String>>?>(
+      'alwaysExcludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    alwaysIncludes = registerOutput<List<Map<String, String>>?>(
+      'alwaysIncludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     autoConnect = registerOutput<double>('autoConnect');
     captivePortal = registerOutput<double>('captivePortal');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     disableAutoFallback = registerOutput<bool>('disableAutoFallback');
-    dnsSearchSuffixes = registerOutput<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>('dnsSearchSuffixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileDnsSearchSuffix.fromMap((value as Map).cast<String, dynamic>())); });
-    enableDeviceCredentialAuthentication = registerOutput<bool>('enableDeviceCredentialAuthentication');
+    dnsSearchSuffixes =
+        registerOutput<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>(
+          'dnsSearchSuffixes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileDnsSearchSuffix.fromMap,
+            ),
+          ),
+        );
+    enableDeviceCredentialAuthentication = registerOutput<bool>(
+      'enableDeviceCredentialAuthentication',
+    );
     enableNetbt = registerOutput<bool>('enableNetbt');
     enabled = registerOutput<bool>('enabled');
     excludeOfficeIps = registerOutput<bool>('excludeOfficeIps');
-    excludes = registerOutput<List<ZeroTrustDeviceDefaultProfileExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileExclude>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    fallbackDomains = registerOutput<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>('fallbackDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileFallbackDomain>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileFallbackDomain.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustDeviceDefaultProfileExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDeviceDefaultProfileExclude.fromMap,
+        ),
+      ),
+    );
+    fallbackDomains =
+        registerOutput<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>(
+          'fallbackDomains',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileFallbackDomain.fromMap,
+            ),
+          ),
+        );
     gatewayUniqueId = registerOutput<String>('gatewayUniqueId');
-    globalAcceleration = registerOutput<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>('globalAcceleration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileGlobalAcceleration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    includes = registerOutput<List<ZeroTrustDeviceDefaultProfileInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileInclude>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    globalAcceleration =
+        registerOutput<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>(
+          'globalAcceleration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustDeviceDefaultProfileGlobalAcceleration.fromMap,
+          ),
+        );
+    includes = registerOutput<List<ZeroTrustDeviceDefaultProfileInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDeviceDefaultProfileInclude.fromMap,
+        ),
+      ),
+    );
     lanAllowMinutes = registerOutput<double?>('lanAllowMinutes');
     lanAllowSubnetSize = registerOutput<double?>('lanAllowSubnetSize');
     policyId = registerOutput<String>('policyId');
     profileType = registerOutput<String>('profileType');
-    registerInterfaceIpWithDns = registerOutput<bool>('registerInterfaceIpWithDns');
+    registerInterfaceIpWithDns = registerOutput<bool>(
+      'registerInterfaceIpWithDns',
+    );
     sccmVpnBoundarySupport = registerOutput<bool>('sccmVpnBoundarySupport');
-    serviceModeV2 = registerOutput<ZeroTrustDeviceDefaultProfileServiceModeV2>('serviceModeV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileServiceModeV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    speedTestSettings = registerOutput<Map<String, String>?>('speedTestSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceModeV2 = registerOutput<ZeroTrustDeviceDefaultProfileServiceModeV2>(
+      'serviceModeV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceDefaultProfileServiceModeV2.fromMap,
+      ),
+    );
+    speedTestSettings = registerOutput<Map<String, String>?>(
+      'speedTestSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     supportUrl = registerOutput<String>('supportUrl');
     switchLocked = registerOutput<bool>('switchLocked');
     tunnelProtocol = registerOutput<String>('tunnelProtocol');
     uninstallProtection = registerOutput<bool>('uninstallProtection');
-    virtualNetworks = registerOutput<ZeroTrustDeviceDefaultProfileVirtualNetworks?>('virtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileVirtualNetworks.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetworks =
+        registerOutput<ZeroTrustDeviceDefaultProfileVirtualNetworks?>(
+          'virtualNetworks',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustDeviceDefaultProfileVirtualNetworks.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [ZeroTrustDeviceDefaultProfile] resource's state with the given [name] and [id].
@@ -694,45 +815,131 @@ class ZeroTrustDeviceDefaultProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceDefaultProfile:ZeroTrustDeviceDefaultProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceDefaultProfile:ZeroTrustDeviceDefaultProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     allowModeSwitch = registerOutput<bool>('allowModeSwitch');
     allowUpdates = registerOutput<bool>('allowUpdates');
     allowedToLeave = registerOutput<bool>('allowedToLeave');
-    alwaysExcludes = registerOutput<List<Map<String, String>>?>('alwaysExcludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    alwaysIncludes = registerOutput<List<Map<String, String>>?>('alwaysIncludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    alwaysExcludes = registerOutput<List<Map<String, String>>?>(
+      'alwaysExcludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    alwaysIncludes = registerOutput<List<Map<String, String>>?>(
+      'alwaysIncludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     autoConnect = registerOutput<double>('autoConnect');
     captivePortal = registerOutput<double>('captivePortal');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     disableAutoFallback = registerOutput<bool>('disableAutoFallback');
-    dnsSearchSuffixes = registerOutput<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>('dnsSearchSuffixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileDnsSearchSuffix.fromMap((value as Map).cast<String, dynamic>())); });
-    enableDeviceCredentialAuthentication = registerOutput<bool>('enableDeviceCredentialAuthentication');
+    dnsSearchSuffixes =
+        registerOutput<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>(
+          'dnsSearchSuffixes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileDnsSearchSuffix.fromMap,
+            ),
+          ),
+        );
+    enableDeviceCredentialAuthentication = registerOutput<bool>(
+      'enableDeviceCredentialAuthentication',
+    );
     enableNetbt = registerOutput<bool>('enableNetbt');
     enabled = registerOutput<bool>('enabled');
     excludeOfficeIps = registerOutput<bool>('excludeOfficeIps');
-    excludes = registerOutput<List<ZeroTrustDeviceDefaultProfileExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileExclude>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    fallbackDomains = registerOutput<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>('fallbackDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileFallbackDomain>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileFallbackDomain.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustDeviceDefaultProfileExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDeviceDefaultProfileExclude.fromMap,
+        ),
+      ),
+    );
+    fallbackDomains =
+        registerOutput<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>(
+          'fallbackDomains',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileFallbackDomain.fromMap,
+            ),
+          ),
+        );
     gatewayUniqueId = registerOutput<String>('gatewayUniqueId');
-    globalAcceleration = registerOutput<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>('globalAcceleration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileGlobalAcceleration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    includes = registerOutput<List<ZeroTrustDeviceDefaultProfileInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileInclude>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    globalAcceleration =
+        registerOutput<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>(
+          'globalAcceleration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustDeviceDefaultProfileGlobalAcceleration.fromMap,
+          ),
+        );
+    includes = registerOutput<List<ZeroTrustDeviceDefaultProfileInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDeviceDefaultProfileInclude.fromMap,
+        ),
+      ),
+    );
     lanAllowMinutes = registerOutput<double?>('lanAllowMinutes');
     lanAllowSubnetSize = registerOutput<double?>('lanAllowSubnetSize');
     policyId = registerOutput<String>('policyId');
     profileType = registerOutput<String>('profileType');
-    registerInterfaceIpWithDns = registerOutput<bool>('registerInterfaceIpWithDns');
+    registerInterfaceIpWithDns = registerOutput<bool>(
+      'registerInterfaceIpWithDns',
+    );
     sccmVpnBoundarySupport = registerOutput<bool>('sccmVpnBoundarySupport');
-    serviceModeV2 = registerOutput<ZeroTrustDeviceDefaultProfileServiceModeV2>('serviceModeV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileServiceModeV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    speedTestSettings = registerOutput<Map<String, String>?>('speedTestSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceModeV2 = registerOutput<ZeroTrustDeviceDefaultProfileServiceModeV2>(
+      'serviceModeV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceDefaultProfileServiceModeV2.fromMap,
+      ),
+    );
+    speedTestSettings = registerOutput<Map<String, String>?>(
+      'speedTestSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     supportUrl = registerOutput<String>('supportUrl');
     switchLocked = registerOutput<bool>('switchLocked');
     tunnelProtocol = registerOutput<String>('tunnelProtocol');
     uninstallProtection = registerOutput<bool>('uninstallProtection');
-    virtualNetworks = registerOutput<ZeroTrustDeviceDefaultProfileVirtualNetworks?>('virtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileVirtualNetworks.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetworks =
+        registerOutput<ZeroTrustDeviceDefaultProfileVirtualNetworks?>(
+          'virtualNetworks',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustDeviceDefaultProfileVirtualNetworks.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustDeviceDefaultProfile] resource.
@@ -748,35 +955,121 @@ class ZeroTrustDeviceDefaultProfile extends pulumi.CustomResource {
     allowModeSwitch = registerOutput<bool>('allowModeSwitch');
     allowUpdates = registerOutput<bool>('allowUpdates');
     allowedToLeave = registerOutput<bool>('allowedToLeave');
-    alwaysExcludes = registerOutput<List<Map<String, String>>?>('alwaysExcludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    alwaysIncludes = registerOutput<List<Map<String, String>>?>('alwaysIncludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    alwaysExcludes = registerOutput<List<Map<String, String>>?>(
+      'alwaysExcludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    alwaysIncludes = registerOutput<List<Map<String, String>>?>(
+      'alwaysIncludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     autoConnect = registerOutput<double>('autoConnect');
     captivePortal = registerOutput<double>('captivePortal');
     default_ = registerOutput<bool>('default');
     description = registerOutput<String?>('description');
     disableAutoFallback = registerOutput<bool>('disableAutoFallback');
-    dnsSearchSuffixes = registerOutput<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>('dnsSearchSuffixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileDnsSearchSuffix.fromMap((value as Map).cast<String, dynamic>())); });
-    enableDeviceCredentialAuthentication = registerOutput<bool>('enableDeviceCredentialAuthentication');
+    dnsSearchSuffixes =
+        registerOutput<List<ZeroTrustDeviceDefaultProfileDnsSearchSuffix>>(
+          'dnsSearchSuffixes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileDnsSearchSuffix.fromMap,
+            ),
+          ),
+        );
+    enableDeviceCredentialAuthentication = registerOutput<bool>(
+      'enableDeviceCredentialAuthentication',
+    );
     enableNetbt = registerOutput<bool>('enableNetbt');
     enabled = registerOutput<bool>('enabled');
     excludeOfficeIps = registerOutput<bool>('excludeOfficeIps');
-    excludes = registerOutput<List<ZeroTrustDeviceDefaultProfileExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileExclude>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    fallbackDomains = registerOutput<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>('fallbackDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileFallbackDomain>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileFallbackDomain.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<ZeroTrustDeviceDefaultProfileExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDeviceDefaultProfileExclude.fromMap,
+        ),
+      ),
+    );
+    fallbackDomains =
+        registerOutput<List<ZeroTrustDeviceDefaultProfileFallbackDomain>>(
+          'fallbackDomains',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustDeviceDefaultProfileFallbackDomain.fromMap,
+            ),
+          ),
+        );
     gatewayUniqueId = registerOutput<String>('gatewayUniqueId');
-    globalAcceleration = registerOutput<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>('globalAcceleration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileGlobalAcceleration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    includes = registerOutput<List<ZeroTrustDeviceDefaultProfileInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDeviceDefaultProfileInclude>(guardedValue, (value) => ZeroTrustDeviceDefaultProfileInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    globalAcceleration =
+        registerOutput<ZeroTrustDeviceDefaultProfileGlobalAcceleration?>(
+          'globalAcceleration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustDeviceDefaultProfileGlobalAcceleration.fromMap,
+          ),
+        );
+    includes = registerOutput<List<ZeroTrustDeviceDefaultProfileInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDeviceDefaultProfileInclude.fromMap,
+        ),
+      ),
+    );
     lanAllowMinutes = registerOutput<double?>('lanAllowMinutes');
     lanAllowSubnetSize = registerOutput<double?>('lanAllowSubnetSize');
     policyId = registerOutput<String>('policyId');
     profileType = registerOutput<String>('profileType');
-    registerInterfaceIpWithDns = registerOutput<bool>('registerInterfaceIpWithDns');
+    registerInterfaceIpWithDns = registerOutput<bool>(
+      'registerInterfaceIpWithDns',
+    );
     sccmVpnBoundarySupport = registerOutput<bool>('sccmVpnBoundarySupport');
-    serviceModeV2 = registerOutput<ZeroTrustDeviceDefaultProfileServiceModeV2>('serviceModeV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileServiceModeV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    speedTestSettings = registerOutput<Map<String, String>?>('speedTestSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceModeV2 = registerOutput<ZeroTrustDeviceDefaultProfileServiceModeV2>(
+      'serviceModeV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDeviceDefaultProfileServiceModeV2.fromMap,
+      ),
+    );
+    speedTestSettings = registerOutput<Map<String, String>?>(
+      'speedTestSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     supportUrl = registerOutput<String>('supportUrl');
     switchLocked = registerOutput<bool>('switchLocked');
     tunnelProtocol = registerOutput<String>('tunnelProtocol');
     uninstallProtection = registerOutput<bool>('uninstallProtection');
-    virtualNetworks = registerOutput<ZeroTrustDeviceDefaultProfileVirtualNetworks?>('virtualNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDeviceDefaultProfileVirtualNetworks.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetworks =
+        registerOutput<ZeroTrustDeviceDefaultProfileVirtualNetworks?>(
+          'virtualNetworks',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustDeviceDefaultProfileVirtualNetworks.fromMap,
+          ),
+        );
   }
 }

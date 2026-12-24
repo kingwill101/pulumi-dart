@@ -1,46 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'run_command_managed_identity.dart';
 
 /// Describes the script sources for run command. Use only one of these script sources: script, scriptUri, commandId, galleryScriptReferenceId.
-class VirtualMachineRunCommandScriptSource {
+class const VirtualMachineRunCommandScriptSource({
   /// Specifies a commandId of predefined built-in script. Command IDs available for Linux are listed at https://aka.ms/RunCommandManagedLinux#available-commands, Windows at https://aka.ms/RunCommandManagedWindows#available-commands.
-  final pulumi.Input<String?>? commandId;
+  final pulumi.Input<String?>? commandId,
+
   /// Specifies the script content to be executed on the VM.
-  final pulumi.Input<String?>? script;
+  final pulumi.Input<String?>? script,
+
   /// Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or public URI.
-  final pulumi.Input<String?>? scriptUri;
+  final pulumi.Input<String?>? scriptUri,
+
   /// User-assigned managed identity that has access to scriptUri in case of Azure storage blob. Use an empty object in case of system-assigned identity. Make sure the Azure storage blob exists, and managed identity has been given access to blob's container with 'Storage Blob Data Reader' role assignment. In case of user-assigned identity, make sure you add it under VM's identity. For more info on managed identity and Run Command, refer https://aka.ms/ManagedIdentity and https://aka.ms/RunCommandManaged.
-  final pulumi.Input<RunCommandManagedIdentity?>? scriptUriManagedIdentity;
-
-  /// Creates a new [VirtualMachineRunCommandScriptSource].
-  /// [commandId] Specifies a commandId of predefined built-in script. Command IDs available for Linux are listed at https://aka.ms/RunCommandManagedLinux#available-commands, Windows at https://aka.ms/RunCommandManagedWindows#available-commands.
-  /// [script] Specifies the script content to be executed on the VM.
-  /// [scriptUri] Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or public URI.
-  /// [scriptUriManagedIdentity] User-assigned managed identity that has access to scriptUri in case of Azure storage blob. Use an empty object in case of system-assigned identity. Make sure the Azure storage blob exists, and managed identity has been given access to blob's container with 'Storage Blob Data Reader' role assignment. In case of user-assigned identity, make sure you add it under VM's identity. For more info on managed identity and Run Command, refer https://aka.ms/ManagedIdentity and https://aka.ms/RunCommandManaged.
-  const VirtualMachineRunCommandScriptSource({
-    this.commandId,
-    this.script,
-    this.scriptUri,
-    this.scriptUriManagedIdentity,
-  });
-
+  final pulumi.Input<RunCommandManagedIdentity?>? scriptUriManagedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commandId': ?commandId,
       'script': ?script,
       'scriptUri': ?scriptUri,
-      'scriptUriManagedIdentity': ?pulumi.Input.mapOptionalInputValue<RunCommandManagedIdentity, Map<String, dynamic>>(scriptUriManagedIdentity, (value) => value.toMap()),
+      'scriptUriManagedIdentity':
+          ?pulumi.Input.mapOptionalInputValue<
+            RunCommandManagedIdentity,
+            Map<String, dynamic>
+          >(scriptUriManagedIdentity, (value) => value.toMap()),
     };
   }
 
-  factory VirtualMachineRunCommandScriptSource.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineRunCommandScriptSource(
-      commandId: (() { final guardedValue = map['commandId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      script: (() { final guardedValue = map['script']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scriptUri: (() { final guardedValue = map['scriptUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scriptUriManagedIdentity: (() { final guardedValue = map['scriptUriManagedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RunCommandManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commandId: pulumi.decodeOptionalInput(
+        map['commandId'],
+        pulumi.decodeString,
+      ),
+      script: pulumi.decodeOptionalInput(map['script'], pulumi.decodeString),
+      scriptUri: pulumi.decodeOptionalInput(
+        map['scriptUri'],
+        pulumi.decodeString,
+      ),
+      scriptUriManagedIdentity: pulumi.decodeOptionalObjectInput(
+        map['scriptUriManagedIdentity'],
+        RunCommandManagedIdentity.fromMap,
+      ),
     );
   }
 }

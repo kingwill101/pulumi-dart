@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionOriginGroupMember {
-  final pulumi.Input<String> originId;
-
-  /// Creates a new [DistributionOriginGroupMember].
-  /// [originId] Required.
-  const DistributionOriginGroupMember({
-    required this.originId,
-  });
-
+class const DistributionOriginGroupMember({
+  required final pulumi.Input<String> originId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'originId': originId,
-    };
+    return <String, dynamic>{'originId': originId};
   }
 
-  factory DistributionOriginGroupMember.fromMap(Map<String, dynamic> map) {
-    return DistributionOriginGroupMember(
-      originId: pulumi.Input.fromValue(map['originId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      originId: pulumi.decodeInput(map['originId'], pulumi.decodeString),
     );
   }
 }

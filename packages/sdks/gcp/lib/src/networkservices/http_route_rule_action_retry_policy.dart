@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HttpRouteRuleActionRetryPolicy {
+class const HttpRouteRuleActionRetryPolicy({
   /// Specifies the allowed number of retries.
-  final pulumi.Input<int?>? numRetries;
+  final pulumi.Input<int?>? numRetries,
+
   /// Specifies a non-zero timeout per retry attempt. A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
-  final pulumi.Input<String?>? perTryTimeout;
+  final pulumi.Input<String?>? perTryTimeout,
+
   /// Specifies one or more conditions when this retry policy applies.
-  final pulumi.Input<List<String>?>? retryConditions;
-
-  /// Creates a new [HttpRouteRuleActionRetryPolicy].
-  /// [numRetries] Specifies the allowed number of retries.
-  /// [perTryTimeout] Specifies a non-zero timeout per retry attempt. A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
-  /// [retryConditions] Specifies one or more conditions when this retry policy applies.
-  const HttpRouteRuleActionRetryPolicy({
-    this.numRetries,
-    this.perTryTimeout,
-    this.retryConditions,
-  });
-
+  final pulumi.Input<List<String>?>? retryConditions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'numRetries': ?numRetries,
@@ -28,11 +20,20 @@ class HttpRouteRuleActionRetryPolicy {
     };
   }
 
-  factory HttpRouteRuleActionRetryPolicy.fromMap(Map<String, dynamic> map) {
-    return HttpRouteRuleActionRetryPolicy(
-      numRetries: (() { final guardedValue = map['numRetries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      perTryTimeout: (() { final guardedValue = map['perTryTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retryConditions: (() { final guardedValue = map['retryConditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      numRetries: pulumi.decodeOptionalInput(
+        map['numRetries'],
+        pulumi.decodeInt,
+      ),
+      perTryTimeout: pulumi.decodeOptionalInput(
+        map['perTryTimeout'],
+        pulumi.decodeString,
+      ),
+      retryConditions: pulumi.decodeOptionalInput(
+        map['retryConditions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StaticSiteUserProvidedFunctionAppForStaticSiteBuild.
 /// {@endtemplate}
 /// {@macro pulumi_web_static_site_user_provided_function_app_for_static_site_build_args_doc}
-class StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs {
+class const StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs({
   /// The stage site identifier.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// Name of the function app registered with the static site build.
-  final pulumi.Input<String?>? functionAppName;
+  final pulumi.Input<String?>? functionAppName,
+
   /// The region of the function app registered with the static site
-  final pulumi.Input<String?>? functionAppRegion;
+  final pulumi.Input<String?>? functionAppRegion,
+
   /// The resource id of the function app registered with the static site
-  final pulumi.Input<String?>? functionAppResourceId;
+  final pulumi.Input<String?>? functionAppResourceId,
+
   /// Specify &lt;code&gt;true&lt;/code&gt; to force the update of the auth configuration on the function app even if an AzureStaticWebApps provider is already configured on the function app. The default is &lt;code&gt;false&lt;/code&gt;.
-  final pulumi.Input<bool?>? isForced;
+  final pulumi.Input<bool?>? isForced,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the static site.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs].
-  /// [environmentName] The stage site identifier.
-  /// [functionAppName] Name of the function app registered with the static site build.
-  /// [functionAppRegion] The region of the function app registered with the static site
-  /// [functionAppResourceId] The resource id of the function app registered with the static site
-  /// [isForced] Specify &lt;code&gt;true&lt;/code&gt; to force the update of the auth configuration on the function app even if an AzureStaticWebApps provider is already configured on the function app. The default is &lt;code&gt;false&lt;/code&gt;.
-  /// [kind] Kind of resource.
-  /// [name] Name of the static site.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs({
-    required this.environmentName,
-    this.functionAppName,
-    this.functionAppRegion,
-    this.functionAppResourceId,
-    this.isForced,
-    this.kind,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -57,16 +44,31 @@ class StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs {
     };
   }
 
-  factory StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs.fromMap(Map<String, dynamic> map) {
-    return StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      functionAppName: (() { final guardedValue = map['functionAppName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      functionAppRegion: (() { final guardedValue = map['functionAppRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      functionAppResourceId: (() { final guardedValue = map['functionAppResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isForced: (() { final guardedValue = map['isForced']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      functionAppName: pulumi.decodeOptionalInput(
+        map['functionAppName'],
+        pulumi.decodeString,
+      ),
+      functionAppRegion: pulumi.decodeOptionalInput(
+        map['functionAppRegion'],
+        pulumi.decodeString,
+      ),
+      functionAppResourceId: pulumi.decodeOptionalInput(
+        map['functionAppResourceId'],
+        pulumi.decodeString,
+      ),
+      isForced: pulumi.decodeOptionalInput(map['isForced'], pulumi.decodeBool),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

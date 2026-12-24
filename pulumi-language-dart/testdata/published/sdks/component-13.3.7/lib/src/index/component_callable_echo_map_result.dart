@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by ComponentCallable.echoMap.
-class ComponentCallableEchoMapResult {
-  final Map<String, String> stringMap;
-
-  /// Creates a new [ComponentCallableEchoMapResult].
-  /// [stringMap] Required.
-  const ComponentCallableEchoMapResult({
-    required this.stringMap,
-  });
-
+class const ComponentCallableEchoMapResult({
+  required final Map<String, String> stringMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'stringMap': stringMap,
     };
   }
 
-  factory ComponentCallableEchoMapResult.fromMap(Map<String, dynamic> map) {
-    return ComponentCallableEchoMapResult(
-      stringMap: (map['stringMap'] as Map).cast<String, String>(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      stringMap: pulumi.decodeMap(map['stringMap'], pulumi.decodeString),
     );
   }
 }

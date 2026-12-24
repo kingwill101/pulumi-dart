@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalAddress.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_global_address_compute_v1_args_doc}
-class GetGlobalAddressComputeV1Args {
-  final pulumi.Input<String> address;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGlobalAddressComputeV1Args].
-  /// [address] Required.
-  /// [project] Optional.
-  const GetGlobalAddressComputeV1Args({
-    required this.address,
-    this.project,
-  });
-
+class const GetGlobalAddressComputeV1Args({
+  required final pulumi.Input<String> address,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': address,
-      'project': ?project,
-    };
+    return <String, dynamic>{'address': address, 'project': ?project};
   }
 
-  factory GetGlobalAddressComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetGlobalAddressComputeV1Args(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

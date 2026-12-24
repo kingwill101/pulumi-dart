@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReservationReservationSharingPolicy {
+class const GetReservationReservationSharingPolicy({
   /// Sharing config for all Google Cloud services. Possible values: ["ALLOW_ALL", "DISALLOW_ALL"]
-  final pulumi.Input<String> serviceShareType;
-
-  /// Creates a new [GetReservationReservationSharingPolicy].
-  /// [serviceShareType] Sharing config for all Google Cloud services. Possible values: ["ALLOW_ALL", "DISALLOW_ALL"]
-  const GetReservationReservationSharingPolicy({
-    required this.serviceShareType,
-  });
-
+  required final pulumi.Input<String> serviceShareType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceShareType': serviceShareType,
-    };
+    return <String, dynamic>{'serviceShareType': serviceShareType};
   }
 
-  factory GetReservationReservationSharingPolicy.fromMap(Map<String, dynamic> map) {
-    return GetReservationReservationSharingPolicy(
-      serviceShareType: pulumi.Input.fromValue(map['serviceShareType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceShareType: pulumi.decodeInput(
+        map['serviceShareType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

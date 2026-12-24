@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_engine_version_args.dart';
 import 'get_engine_version_result.dart';
 import 'get_orderable_db_instance_args.dart';
@@ -151,11 +152,13 @@ pulumi.Output<GetEngineVersionResult> getEngineVersionOutput(
   GetEngineVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:neptune/getEngineVersion:getEngineVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEngineVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:neptune/getEngineVersion:getEngineVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEngineVersionResult.fromMap);
 }
 
 /// Information about Neptune orderable DB instances.
@@ -310,9 +313,11 @@ pulumi.Output<GetOrderableDbInstanceResult> getOrderableDbInstanceOutput(
   GetOrderableDbInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:neptune/getOrderableDbInstance:getOrderableDbInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrderableDbInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:neptune/getOrderableDbInstance:getOrderableDbInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrderableDbInstanceResult.fromMap);
 }

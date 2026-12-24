@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GradientaiFunction.
 /// {@endtemplate}
 /// {@macro pulumi_index_gradientai_function_gradientai_function_args_doc}
-class GradientaiFunctionArgs {
+class const GradientaiFunctionArgs({
   /// The name of the Agent Platform resource.
-  final pulumi.Input<String> agentId;
+  required final pulumi.Input<String> agentId,
+
   /// The region where the Agent Platform resource will be created.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The model to use for the Agent Platform resource.
-  final pulumi.Input<String?>? faasName;
+  final pulumi.Input<String?>? faasName,
+
   /// The current status of the Agent Platform resource.
-  final pulumi.Input<String> faasNamespace;
+  required final pulumi.Input<String> faasNamespace,
+
   /// The creation timestamp of the Agent Platform resource.
-  final pulumi.Input<String> functionName;
+  required final pulumi.Input<String> functionName,
+
   /// The input schema of the Agent Platform resource.
-  final pulumi.Input<String> inputSchema;
+  required final pulumi.Input<String> inputSchema,
+
   /// The output schema of the Agent Platform resource.
-  final pulumi.Input<String?>? outputSchema;
-
-  /// Creates a new [GradientaiFunctionArgs].
-  /// [agentId] The name of the Agent Platform resource.
-  /// [description] The region where the Agent Platform resource will be created.
-  /// [faasName] The model to use for the Agent Platform resource.
-  /// [faasNamespace] The current status of the Agent Platform resource.
-  /// [functionName] The creation timestamp of the Agent Platform resource.
-  /// [inputSchema] The input schema of the Agent Platform resource.
-  /// [outputSchema] The output schema of the Agent Platform resource.
-  const GradientaiFunctionArgs({
-    required this.agentId,
-    required this.description,
-    this.faasName,
-    required this.faasNamespace,
-    required this.functionName,
-    required this.inputSchema,
-    this.outputSchema,
-  });
-
+  final pulumi.Input<String?>? outputSchema,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -52,15 +40,27 @@ class GradientaiFunctionArgs {
     };
   }
 
-  factory GradientaiFunctionArgs.fromMap(Map<String, dynamic> map) {
-    return GradientaiFunctionArgs(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      faasName: (() { final guardedValue = map['faasName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      faasNamespace: pulumi.Input.fromValue(map['faasNamespace'] as String),
-      functionName: pulumi.Input.fromValue(map['functionName'] as String),
-      inputSchema: pulumi.Input.fromValue(map['inputSchema'] as String),
-      outputSchema: (() { final guardedValue = map['outputSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      faasName: pulumi.decodeOptionalInput(
+        map['faasName'],
+        pulumi.decodeString,
+      ),
+      faasNamespace: pulumi.decodeInput(
+        map['faasNamespace'],
+        pulumi.decodeString,
+      ),
+      functionName: pulumi.decodeInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      inputSchema: pulumi.decodeInput(map['inputSchema'], pulumi.decodeString),
+      outputSchema: pulumi.decodeOptionalInput(
+        map['outputSchema'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

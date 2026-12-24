@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_offerings_args.dart';
 import 'get_offerings_result.dart';
 import 'get_savings_plan_args.dart';
@@ -168,11 +169,13 @@ pulumi.Output<GetOfferingsResult> getOfferingsOutput(
   GetOfferingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:savingsplans/getOfferings:getOfferings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOfferingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:savingsplans/getOfferings:getOfferings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOfferingsResult.fromMap);
 }
 
 /// Use this data source to get information on an existing AWS Savings Plan.
@@ -311,9 +314,11 @@ pulumi.Output<GetSavingsPlanResult> getSavingsPlanOutput(
   GetSavingsPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:savingsplans/getSavingsPlan:getSavingsPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSavingsPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:savingsplans/getSavingsPlan:getSavingsPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSavingsPlanResult.fromMap);
 }

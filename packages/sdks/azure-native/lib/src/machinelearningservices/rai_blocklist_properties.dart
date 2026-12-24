@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RAI Custom Blocklist properties.
-class RaiBlocklistProperties {
+class const RaiBlocklistProperties({
   /// Description of the block list.
-  final pulumi.Input<String?>? description;
-
-  /// Creates a new [RaiBlocklistProperties].
-  /// [description] Description of the block list.
-  const RaiBlocklistProperties({
-    this.description,
-  });
-
+  final pulumi.Input<String?>? description,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-    };
+    return <String, dynamic>{'description': ?description};
   }
 
-  factory RaiBlocklistProperties.fromMap(Map<String, dynamic> map) {
-    return RaiBlocklistProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

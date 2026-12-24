@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Zypper patching is performed by running `zypper patch`. See also https://en.opensuse.org/SDB:Zypper_manual.
-class ZypperSettingsResponseOsconfigV1beta {
+class const ZypperSettingsResponseOsconfigV1beta({
   /// Install only patches with these categories. Common categories include security, recommended, and feature.
-  final pulumi.Input<List<String>> categories;
+  required final pulumi.Input<List<String>> categories,
+
   /// List of patches to exclude from update.
-  final pulumi.Input<List<String>> excludes;
+  required final pulumi.Input<List<String>> excludes,
+
   /// An exclusive list of patches to be updated. These are the only patches that will be installed using 'zypper patch patch:' command. This field must not be used with any other patch configuration fields.
-  final pulumi.Input<List<String>> exclusivePatches;
+  required final pulumi.Input<List<String>> exclusivePatches,
+
   /// Install only patches with these severities. Common severities include critical, important, moderate, and low.
-  final pulumi.Input<List<String>> severities;
+  required final pulumi.Input<List<String>> severities,
+
   /// Adds the `--with-optional` flag to `zypper patch`.
-  final pulumi.Input<bool> withOptional;
+  required final pulumi.Input<bool> withOptional,
+
   /// Adds the `--with-update` flag, to `zypper patch`.
-  final pulumi.Input<bool> withUpdate;
-
-  /// Creates a new [ZypperSettingsResponseOsconfigV1beta].
-  /// [categories] Install only patches with these categories. Common categories include security, recommended, and feature.
-  /// [excludes] List of patches to exclude from update.
-  /// [exclusivePatches] An exclusive list of patches to be updated. These are the only patches that will be installed using 'zypper patch patch:' command. This field must not be used with any other patch configuration fields.
-  /// [severities] Install only patches with these severities. Common severities include critical, important, moderate, and low.
-  /// [withOptional] Adds the `--with-optional` flag to `zypper patch`.
-  /// [withUpdate] Adds the `--with-update` flag, to `zypper patch`.
-  const ZypperSettingsResponseOsconfigV1beta({
-    required this.categories,
-    required this.excludes,
-    required this.exclusivePatches,
-    required this.severities,
-    required this.withOptional,
-    required this.withUpdate,
-  });
-
+  required final pulumi.Input<bool> withUpdate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'categories': categories,
@@ -44,14 +33,26 @@ class ZypperSettingsResponseOsconfigV1beta {
     };
   }
 
-  factory ZypperSettingsResponseOsconfigV1beta.fromMap(Map<String, dynamic> map) {
-    return ZypperSettingsResponseOsconfigV1beta(
-      categories: pulumi.Input.fromValue((map['categories'] as List).cast<String>()),
-      excludes: pulumi.Input.fromValue((map['excludes'] as List).cast<String>()),
-      exclusivePatches: pulumi.Input.fromValue((map['exclusivePatches'] as List).cast<String>()),
-      severities: pulumi.Input.fromValue((map['severities'] as List).cast<String>()),
-      withOptional: pulumi.Input.fromValue(map['withOptional'] as bool),
-      withUpdate: pulumi.Input.fromValue(map['withUpdate'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      categories: pulumi.decodeInput(
+        map['categories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludes: pulumi.decodeInput(
+        map['excludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      exclusivePatches: pulumi.decodeInput(
+        map['exclusivePatches'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      severities: pulumi.decodeInput(
+        map['severities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      withOptional: pulumi.decodeInput(map['withOptional'], pulumi.decodeBool),
+      withUpdate: pulumi.decodeInput(map['withUpdate'], pulumi.decodeBool),
     );
   }
 }

@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTenant.
 /// {@endtemplate}
 /// {@macro pulumi_jobs_v4_get_tenant_args_doc}
-class GetTenantArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetTenantArgs].
-  /// [project] Optional.
-  /// [tenantId] Required.
-  const GetTenantArgs({
-    this.project,
-    required this.tenantId,
-  });
-
+class const GetTenantArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'tenantId': tenantId,
-    };
+    return <String, dynamic>{'project': ?project, 'tenantId': tenantId};
   }
 
-  factory GetTenantArgs.fromMap(Map<String, dynamic> map) {
-    return GetTenantArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

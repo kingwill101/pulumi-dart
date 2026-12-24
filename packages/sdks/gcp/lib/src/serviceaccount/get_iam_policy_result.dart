@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getIamPolicy.
-class GetIamPolicyResult {
+class const GetIamPolicyResult({
   /// (Computed) The etag of the IAM policy.
-  final String? etag;
+  final String? etag,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// (Computed) The policy data
-  final String? policyData;
-  final String? serviceAccountId;
-
-  /// Creates a new [GetIamPolicyResult].
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [policyData] (Computed) The policy data
-  /// [serviceAccountId] Optional.
-  const GetIamPolicyResult({
-    this.etag,
-    this.id,
-    this.policyData,
-    this.serviceAccountId,
-  });
-
+  final String? policyData,
+  final String? serviceAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': ?etag,
@@ -32,12 +23,15 @@ class GetIamPolicyResult {
     };
   }
 
-  factory GetIamPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetIamPolicyResult(
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyData: (() { final guardedValue = map['policyData']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceAccountId: (() { final guardedValue = map['serviceAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      policyData: pulumi.decodeOptional(map['policyData'], pulumi.decodeString),
+      serviceAccountId: pulumi.decodeOptional(
+        map['serviceAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

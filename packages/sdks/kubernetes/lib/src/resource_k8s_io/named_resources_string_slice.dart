@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NamedResourcesStringSlice contains a slice of strings.
-class NamedResourcesStringSlice {
+class const NamedResourcesStringSlice({
   /// Strings is the slice of strings.
-  final pulumi.Input<List<String>> strings;
-
-  /// Creates a new [NamedResourcesStringSlice].
-  /// [strings] Strings is the slice of strings.
-  const NamedResourcesStringSlice({
-    required this.strings,
-  });
-
+  required final pulumi.Input<List<String>> strings,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'strings': strings,
-    };
+    return <String, dynamic>{'strings': strings};
   }
 
-  factory NamedResourcesStringSlice.fromMap(Map<String, dynamic> map) {
-    return NamedResourcesStringSlice(
-      strings: pulumi.Input.fromValue((map['strings'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      strings: pulumi.decodeInput(
+        map['strings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

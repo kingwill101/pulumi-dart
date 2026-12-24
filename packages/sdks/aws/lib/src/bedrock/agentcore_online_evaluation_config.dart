@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_online_evaluation_config_args.dart';
 import 'agentcore_online_evaluation_config_data_source_config.dart';
 import 'agentcore_online_evaluation_config_evaluator.dart';
@@ -776,33 +777,49 @@ import 'agentcore_online_evaluation_config_timeouts.dart';
 /// ```
 class AgentcoreOnlineEvaluationConfig extends pulumi.CustomResource {
   /// Data source configuration specifying where to read agent traces. See `dataSourceConfig` Block below.
-  late final pulumi.Output<AgentcoreOnlineEvaluationConfigDataSourceConfig> dataSourceConfig;
+  late final pulumi.Output<AgentcoreOnlineEvaluationConfigDataSourceConfig>
+  dataSourceConfig;
+
   /// Description of the online evaluation configuration.
   late final pulumi.Output<String?> description;
+
   /// Whether to enable the online evaluation configuration immediately upon creation.
   late final pulumi.Output<bool> enableOnCreate;
+
   /// ARN of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation.
   late final pulumi.Output<String> evaluationExecutionRoleArn;
+
   /// List of evaluators to apply during online evaluation. Minimum 1, maximum 10. See `evaluator` Block below.
-  late final pulumi.Output<List<AgentcoreOnlineEvaluationConfigEvaluator>> evaluators;
+  late final pulumi.Output<List<AgentcoreOnlineEvaluationConfigEvaluator>>
+  evaluators;
+
   /// Execution status to enable or disable the online evaluation. Valid values: `ENABLED`, `DISABLED`. Computed on create based on `enableOnCreate`.
   late final pulumi.Output<String> executionStatus;
+
   /// ARN of the online evaluation configuration.
   late final pulumi.Output<String> onlineEvaluationConfigArn;
+
   /// Unique identifier of the online evaluation configuration.
   late final pulumi.Output<String> onlineEvaluationConfigId;
+
   /// Name of the online evaluation configuration. Must start with a letter and contain only alphanumeric characters and underscores, up to 48 characters.
   late final pulumi.Output<String> onlineEvaluationConfigName;
+
   /// Configuration specifying where evaluation results are written. See `outputConfig` Block below.
-  late final pulumi.Output<List<AgentcoreOnlineEvaluationConfigOutputConfig>> outputConfigs;
+  late final pulumi.Output<List<AgentcoreOnlineEvaluationConfigOutputConfig>>
+  outputConfigs;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Evaluation rule defining sampling configuration, filters, and session detection settings. See `rule` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<AgentcoreOnlineEvaluationConfigRule> rule;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreOnlineEvaluationConfigTimeouts?> timeouts;
@@ -816,26 +833,84 @@ class AgentcoreOnlineEvaluationConfig extends pulumi.CustomResource {
     AgentcoreOnlineEvaluationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreOnlineEvaluationConfig:AgentcoreOnlineEvaluationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    dataSourceConfig = registerOutput<AgentcoreOnlineEvaluationConfigDataSourceConfig>('dataSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigDataSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreOnlineEvaluationConfig:AgentcoreOnlineEvaluationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    dataSourceConfig =
+        registerOutput<AgentcoreOnlineEvaluationConfigDataSourceConfig>(
+          'dataSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreOnlineEvaluationConfigDataSourceConfig.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     enableOnCreate = registerOutput<bool>('enableOnCreate');
-    evaluationExecutionRoleArn = registerOutput<String>('evaluationExecutionRoleArn');
-    evaluators = registerOutput<List<AgentcoreOnlineEvaluationConfigEvaluator>>('evaluators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOnlineEvaluationConfigEvaluator>(guardedValue, (value) => AgentcoreOnlineEvaluationConfigEvaluator.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationExecutionRoleArn = registerOutput<String>(
+      'evaluationExecutionRoleArn',
+    );
+    evaluators = registerOutput<List<AgentcoreOnlineEvaluationConfigEvaluator>>(
+      'evaluators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreOnlineEvaluationConfigEvaluator.fromMap,
+        ),
+      ),
+    );
     executionStatus = registerOutput<String>('executionStatus');
-    onlineEvaluationConfigArn = registerOutput<String>('onlineEvaluationConfigArn');
-    onlineEvaluationConfigId = registerOutput<String>('onlineEvaluationConfigId');
-    onlineEvaluationConfigName = registerOutput<String>('onlineEvaluationConfigName');
-    outputConfigs = registerOutput<List<AgentcoreOnlineEvaluationConfigOutputConfig>>('outputConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOnlineEvaluationConfigOutputConfig>(guardedValue, (value) => AgentcoreOnlineEvaluationConfigOutputConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    onlineEvaluationConfigArn = registerOutput<String>(
+      'onlineEvaluationConfigArn',
+    );
+    onlineEvaluationConfigId = registerOutput<String>(
+      'onlineEvaluationConfigId',
+    );
+    onlineEvaluationConfigName = registerOutput<String>(
+      'onlineEvaluationConfigName',
+    );
+    outputConfigs =
+        registerOutput<List<AgentcoreOnlineEvaluationConfigOutputConfig>>(
+          'outputConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreOnlineEvaluationConfigOutputConfig.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
-    rule = registerOutput<AgentcoreOnlineEvaluationConfigRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreOnlineEvaluationConfigTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AgentcoreOnlineEvaluationConfigRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOnlineEvaluationConfigRule.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreOnlineEvaluationConfigTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOnlineEvaluationConfigTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreOnlineEvaluationConfig] resource's state with the given [name] and [id].
@@ -857,26 +932,84 @@ class AgentcoreOnlineEvaluationConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreOnlineEvaluationConfig:AgentcoreOnlineEvaluationConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dataSourceConfig = registerOutput<AgentcoreOnlineEvaluationConfigDataSourceConfig>('dataSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigDataSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreOnlineEvaluationConfig:AgentcoreOnlineEvaluationConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dataSourceConfig =
+        registerOutput<AgentcoreOnlineEvaluationConfigDataSourceConfig>(
+          'dataSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreOnlineEvaluationConfigDataSourceConfig.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     enableOnCreate = registerOutput<bool>('enableOnCreate');
-    evaluationExecutionRoleArn = registerOutput<String>('evaluationExecutionRoleArn');
-    evaluators = registerOutput<List<AgentcoreOnlineEvaluationConfigEvaluator>>('evaluators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOnlineEvaluationConfigEvaluator>(guardedValue, (value) => AgentcoreOnlineEvaluationConfigEvaluator.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationExecutionRoleArn = registerOutput<String>(
+      'evaluationExecutionRoleArn',
+    );
+    evaluators = registerOutput<List<AgentcoreOnlineEvaluationConfigEvaluator>>(
+      'evaluators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreOnlineEvaluationConfigEvaluator.fromMap,
+        ),
+      ),
+    );
     executionStatus = registerOutput<String>('executionStatus');
-    onlineEvaluationConfigArn = registerOutput<String>('onlineEvaluationConfigArn');
-    onlineEvaluationConfigId = registerOutput<String>('onlineEvaluationConfigId');
-    onlineEvaluationConfigName = registerOutput<String>('onlineEvaluationConfigName');
-    outputConfigs = registerOutput<List<AgentcoreOnlineEvaluationConfigOutputConfig>>('outputConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOnlineEvaluationConfigOutputConfig>(guardedValue, (value) => AgentcoreOnlineEvaluationConfigOutputConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    onlineEvaluationConfigArn = registerOutput<String>(
+      'onlineEvaluationConfigArn',
+    );
+    onlineEvaluationConfigId = registerOutput<String>(
+      'onlineEvaluationConfigId',
+    );
+    onlineEvaluationConfigName = registerOutput<String>(
+      'onlineEvaluationConfigName',
+    );
+    outputConfigs =
+        registerOutput<List<AgentcoreOnlineEvaluationConfigOutputConfig>>(
+          'outputConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreOnlineEvaluationConfigOutputConfig.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
-    rule = registerOutput<AgentcoreOnlineEvaluationConfigRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreOnlineEvaluationConfigTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AgentcoreOnlineEvaluationConfigRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOnlineEvaluationConfigRule.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreOnlineEvaluationConfigTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOnlineEvaluationConfigTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreOnlineEvaluationConfig] resource.
@@ -888,20 +1021,78 @@ class AgentcoreOnlineEvaluationConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dataSourceConfig = registerOutput<AgentcoreOnlineEvaluationConfigDataSourceConfig>('dataSourceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigDataSourceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSourceConfig =
+        registerOutput<AgentcoreOnlineEvaluationConfigDataSourceConfig>(
+          'dataSourceConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreOnlineEvaluationConfigDataSourceConfig.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     enableOnCreate = registerOutput<bool>('enableOnCreate');
-    evaluationExecutionRoleArn = registerOutput<String>('evaluationExecutionRoleArn');
-    evaluators = registerOutput<List<AgentcoreOnlineEvaluationConfigEvaluator>>('evaluators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOnlineEvaluationConfigEvaluator>(guardedValue, (value) => AgentcoreOnlineEvaluationConfigEvaluator.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationExecutionRoleArn = registerOutput<String>(
+      'evaluationExecutionRoleArn',
+    );
+    evaluators = registerOutput<List<AgentcoreOnlineEvaluationConfigEvaluator>>(
+      'evaluators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AgentcoreOnlineEvaluationConfigEvaluator.fromMap,
+        ),
+      ),
+    );
     executionStatus = registerOutput<String>('executionStatus');
-    onlineEvaluationConfigArn = registerOutput<String>('onlineEvaluationConfigArn');
-    onlineEvaluationConfigId = registerOutput<String>('onlineEvaluationConfigId');
-    onlineEvaluationConfigName = registerOutput<String>('onlineEvaluationConfigName');
-    outputConfigs = registerOutput<List<AgentcoreOnlineEvaluationConfigOutputConfig>>('outputConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreOnlineEvaluationConfigOutputConfig>(guardedValue, (value) => AgentcoreOnlineEvaluationConfigOutputConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    onlineEvaluationConfigArn = registerOutput<String>(
+      'onlineEvaluationConfigArn',
+    );
+    onlineEvaluationConfigId = registerOutput<String>(
+      'onlineEvaluationConfigId',
+    );
+    onlineEvaluationConfigName = registerOutput<String>(
+      'onlineEvaluationConfigName',
+    );
+    outputConfigs =
+        registerOutput<List<AgentcoreOnlineEvaluationConfigOutputConfig>>(
+          'outputConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreOnlineEvaluationConfigOutputConfig.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
-    rule = registerOutput<AgentcoreOnlineEvaluationConfigRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreOnlineEvaluationConfigTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreOnlineEvaluationConfigTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rule = registerOutput<AgentcoreOnlineEvaluationConfigRule>(
+      'rule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOnlineEvaluationConfigRule.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreOnlineEvaluationConfigTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreOnlineEvaluationConfigTimeouts.fromMap,
+      ),
+    );
   }
 }

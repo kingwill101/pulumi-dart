@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of RepoUpgradeOnBootEnumValue
-class RepoUpgradeOnBootEnumValue {
+class const RepoUpgradeOnBootEnumValue({
   /// Property value
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [RepoUpgradeOnBootEnumValue].
-  /// [value] Property value
-  const RepoUpgradeOnBootEnumValue({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory RepoUpgradeOnBootEnumValue.fromMap(Map<String, dynamic> map) {
-    return RepoUpgradeOnBootEnumValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

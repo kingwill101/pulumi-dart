@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Canonical code of the condition.
-enum StatusConditionCanonicalCode implements pulumi.PulumiEnum<String> {
+enum StatusConditionCanonicalCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   ok("OK"),
   cancelled("CANCELLED"),
   unknown("UNKNOWN"),
@@ -20,16 +21,27 @@ enum StatusConditionCanonicalCode implements pulumi.PulumiEnum<String> {
   unavailable("UNAVAILABLE"),
   dataLoss("DATA_LOSS");
 
-  const StatusConditionCanonicalCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StatusConditionCanonicalCode fromValue(String value) {
-    for (final item in StatusConditionCanonicalCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StatusConditionCanonicalCode value: $value');
-  }
+  static StatusConditionCanonicalCode fromValue(String value) =>
+      switch (value) {
+        "OK" => .ok,
+        "CANCELLED" => .cancelled,
+        "UNKNOWN" => .unknown,
+        "INVALID_ARGUMENT" => .invalidArgument,
+        "DEADLINE_EXCEEDED" => .deadlineExceeded,
+        "NOT_FOUND" => .notFound,
+        "ALREADY_EXISTS" => .alreadyExists,
+        "PERMISSION_DENIED" => .permissionDenied,
+        "UNAUTHENTICATED" => .unauthenticated,
+        "RESOURCE_EXHAUSTED" => .resourceExhausted,
+        "FAILED_PRECONDITION" => .failedPrecondition,
+        "ABORTED" => .aborted,
+        "OUT_OF_RANGE" => .outOfRange,
+        "UNIMPLEMENTED" => .unimplemented,
+        "INTERNAL" => .internal,
+        "UNAVAILABLE" => .unavailable,
+        "DATA_LOSS" => .dataLoss,
+        _ => throw ArgumentError(
+          'Unknown StatusConditionCanonicalCode value: $value',
+        ),
+      };
 }

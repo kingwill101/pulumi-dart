@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloud.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_get_cloud_args_doc}
-class GetCloudArgs {
+class const GetCloudArgs({
   /// Name of the Cloud.
-  final pulumi.Input<String> cloudName;
+  required final pulumi.Input<String> cloudName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudArgs].
-  /// [cloudName] Name of the Cloud.
-  /// [resourceGroupName] The name of the resource group.
-  const GetCloudArgs({
-    required this.cloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudName': cloudName,
@@ -27,10 +20,13 @@ class GetCloudArgs {
     };
   }
 
-  factory GetCloudArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudArgs(
-      cloudName: pulumi.Input.fromValue(map['cloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudName: pulumi.decodeInput(map['cloudName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

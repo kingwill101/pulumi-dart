@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBudget.
 /// {@endtemplate}
 /// {@macro pulumi_billingbudgets_v1beta1_get_budget_billingbudgets_v1beta1_args_doc}
-class GetBudgetBillingbudgetsV1beta1Args {
-  final pulumi.Input<String> billingAccountId;
-  final pulumi.Input<String> budgetId;
-
-  /// Creates a new [GetBudgetBillingbudgetsV1beta1Args].
-  /// [billingAccountId] Required.
-  /// [budgetId] Required.
-  const GetBudgetBillingbudgetsV1beta1Args({
-    required this.billingAccountId,
-    required this.budgetId,
-  });
-
+class const GetBudgetBillingbudgetsV1beta1Args({
+  required final pulumi.Input<String> billingAccountId,
+  required final pulumi.Input<String> budgetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -25,10 +17,13 @@ class GetBudgetBillingbudgetsV1beta1Args {
     };
   }
 
-  factory GetBudgetBillingbudgetsV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetBudgetBillingbudgetsV1beta1Args(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      budgetId: pulumi.Input.fromValue(map['budgetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      budgetId: pulumi.decodeInput(map['budgetId'], pulumi.decodeString),
     );
   }
 }

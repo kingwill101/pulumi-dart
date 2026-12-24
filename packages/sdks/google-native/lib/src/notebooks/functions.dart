@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_environment_args.dart';
 import 'get_environment_result.dart';
 import 'get_execution_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Gets details of executions
@@ -65,11 +68,13 @@ pulumi.Output<GetExecutionResult> getExecutionOutput(
   GetExecutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionResult.fromMap);
 }
 
 /// Gets details of a single Instance.
@@ -92,11 +97,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -119,11 +126,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single Runtime. The location must be a regional endpoint rather than zonal.
@@ -146,11 +155,13 @@ pulumi.Output<GetRuntimeResult> getRuntimeOutput(
   GetRuntimeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getRuntime',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuntimeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getRuntime',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuntimeResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -173,11 +184,13 @@ pulumi.Output<GetRuntimeIamPolicyResult> getRuntimeIamPolicyOutput(
   GetRuntimeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getRuntimeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuntimeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getRuntimeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuntimeIamPolicyResult.fromMap);
 }
 
 /// Gets details of schedule
@@ -200,11 +213,13 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
   GetScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v1:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v1:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleResult.fromMap);
 }
 
 /// Gets details of a single Instance.
@@ -227,11 +242,13 @@ pulumi.Output<GetInstanceNotebooksV2Result> getInstanceNotebooksV2Output(
   GetInstanceNotebooksV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v2:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceNotebooksV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v2:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceNotebooksV2Result.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -250,13 +267,16 @@ Future<GetInstanceIamPolicyNotebooksV2Result> getInstanceIamPolicyNotebooksV2(
   return GetInstanceIamPolicyNotebooksV2Result.fromMap(result);
 }
 
-pulumi.Output<GetInstanceIamPolicyNotebooksV2Result> getInstanceIamPolicyNotebooksV2Output(
+pulumi.Output<GetInstanceIamPolicyNotebooksV2Result>
+getInstanceIamPolicyNotebooksV2Output(
   GetInstanceIamPolicyNotebooksV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:notebooks/v2:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyNotebooksV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:notebooks/v2:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyNotebooksV2Result.fromMap);
 }

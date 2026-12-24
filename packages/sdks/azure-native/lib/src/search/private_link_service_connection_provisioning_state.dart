@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The provisioning state of the private link service connection. Valid values are Updating, Deleting, Failed, Succeeded, Incomplete, or Canceled.
-enum PrivateLinkServiceConnectionProvisioningState implements pulumi.PulumiEnum<String> {
+enum PrivateLinkServiceConnectionProvisioningState(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   updating("Updating"),
   deleting("Deleting"),
   failed("Failed"),
@@ -9,16 +11,17 @@ enum PrivateLinkServiceConnectionProvisioningState implements pulumi.PulumiEnum<
   incomplete("Incomplete"),
   canceled("Canceled");
 
-  const PrivateLinkServiceConnectionProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PrivateLinkServiceConnectionProvisioningState fromValue(String value) {
-    for (final item in PrivateLinkServiceConnectionProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PrivateLinkServiceConnectionProvisioningState value: $value');
-  }
+  static PrivateLinkServiceConnectionProvisioningState fromValue(
+    String value,
+  ) => switch (value) {
+    "Updating" => .updating,
+    "Deleting" => .deleting,
+    "Failed" => .failed,
+    "Succeeded" => .succeeded,
+    "Incomplete" => .incomplete,
+    "Canceled" => .canceled,
+    _ => throw ArgumentError(
+      'Unknown PrivateLinkServiceConnectionProvisioningState value: $value',
+    ),
+  };
 }

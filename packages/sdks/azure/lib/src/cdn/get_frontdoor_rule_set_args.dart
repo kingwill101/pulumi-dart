@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFrontdoorRuleSet.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_get_frontdoor_rule_set_get_frontdoor_rule_set_args_doc}
-class GetFrontdoorRuleSetArgs {
+class const GetFrontdoorRuleSetArgs({
   /// Specifies the name of the Front Door Rule Set to retrieve.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the Front Door Profile where this Front Door Rule Set exists.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// Specifies the name of the Resource Group where the Front Door Profile exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFrontdoorRuleSetArgs].
-  /// [name] Specifies the name of the Front Door Rule Set to retrieve.
-  /// [profileName] Specifies the name of the Front Door Profile where this Front Door Rule Set exists.
-  /// [resourceGroupName] Specifies the name of the Resource Group where the Front Door Profile exists.
-  const GetFrontdoorRuleSetArgs({
-    required this.name,
-    required this.profileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,14 @@ class GetFrontdoorRuleSetArgs {
     };
   }
 
-  factory GetFrontdoorRuleSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorRuleSetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

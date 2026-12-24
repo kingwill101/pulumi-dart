@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the SKU
-enum SchedulerSkuName implements pulumi.PulumiEnum<String> {
+enum SchedulerSkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dedicated("Dedicated"),
   consumption("Consumption");
 
-  const SchedulerSkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SchedulerSkuName fromValue(String value) {
-    for (final item in SchedulerSkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SchedulerSkuName value: $value');
-  }
+  static SchedulerSkuName fromValue(String value) => switch (value) {
+    "Dedicated" => .dedicated,
+    "Consumption" => .consumption,
+    _ => throw ArgumentError('Unknown SchedulerSkuName value: $value'),
+  };
 }

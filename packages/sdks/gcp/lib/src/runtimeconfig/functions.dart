@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_config_args.dart';
 import 'get_config_iam_policy_args.dart';
 import 'get_config_iam_policy_result.dart';
@@ -135,11 +136,13 @@ pulumi.Output<GetConfigResult> getConfigOutput(
   GetConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:runtimeconfig/getConfig:getConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:runtimeconfig/getConfig:getConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for config
@@ -274,11 +277,13 @@ pulumi.Output<GetConfigIamPolicyResult> getConfigIamPolicyOutput(
   GetConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:runtimeconfig/getConfigIamPolicy:getConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:runtimeconfig/getConfigIamPolicy:getConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigIamPolicyResult.fromMap);
 }
 
 /// To get more information about RuntimeConfigs, see:
@@ -417,9 +422,11 @@ pulumi.Output<GetVariableResult> getVariableOutput(
   GetVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:runtimeconfig/getVariable:getVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:runtimeconfig/getVariable:getVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableResult.fromMap);
 }

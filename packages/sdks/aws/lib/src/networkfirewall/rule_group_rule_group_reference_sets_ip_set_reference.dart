@@ -1,33 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_rule_group_reference_sets_ip_set_reference_ip_set_reference.dart';
 
-class RuleGroupRuleGroupReferenceSetsIpSetReference {
+class const RuleGroupRuleGroupReferenceSetsIpSetReference({
   /// Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
-  final pulumi.Input<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference>> ipSetReferences;
+  required final pulumi.Input<
+    List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference>
+  >
+  ipSetReferences,
+
   /// Unique alphanumeric string to identify the `ipSet`.
-  final pulumi.Input<String> key;
-
-  /// Creates a new [RuleGroupRuleGroupReferenceSetsIpSetReference].
-  /// [ipSetReferences] Configuration block that defines the IP Reference information. See `ipSetReference` below for details.
-  /// [key] Unique alphanumeric string to identify the `ipSet`.
-  const RuleGroupRuleGroupReferenceSetsIpSetReference({
-    required this.ipSetReferences,
-    required this.key,
-  });
-
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'ipSetReferences': pulumi.Input.mapInputValue<List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference>, List<Map<String, dynamic>>>(ipSetReferences, (value) => pulumi.Input.encodeList<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipSetReferences':
+          pulumi.Input.mapInputValue<
+            List<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference>,
+            List<Map<String, dynamic>>
+          >(
+            ipSetReferences,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'key': key,
     };
   }
 
-  factory RuleGroupRuleGroupReferenceSetsIpSetReference.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleGroupReferenceSetsIpSetReference(
-      ipSetReferences: pulumi.Input.fromValue(pulumi.Input.decodeList<RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference>(map['ipSetReferences']!, (value) => RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference.fromMap((value as Map).cast<String, dynamic>()))),
-      key: pulumi.Input.fromValue(map['key'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipSetReferences: pulumi.decodeInput(
+        map['ipSetReferences'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RuleGroupRuleGroupReferenceSetsIpSetReferenceIpSetReference.fromMap,
+        ),
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
     );
   }
 }

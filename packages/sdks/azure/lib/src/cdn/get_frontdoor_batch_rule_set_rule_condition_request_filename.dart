@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleConditionRequestFilename {
+class const GetFrontdoorBatchRuleSetRuleConditionRequestFilename({
   /// The operator for this condition.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// The transforms associated with this condition.
-  final pulumi.Input<List<String>> transforms;
+  required final pulumi.Input<List<String>> transforms,
+
   /// The SSL protocol values associated with this condition.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleConditionRequestFilename].
-  /// [operator] The operator for this condition.
-  /// [transforms] The transforms associated with this condition.
-  /// [values] The SSL protocol values associated with this condition.
-  const GetFrontdoorBatchRuleSetRuleConditionRequestFilename({
-    required this.operator,
-    required this.transforms,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operator': operator,
@@ -28,11 +20,17 @@ class GetFrontdoorBatchRuleSetRuleConditionRequestFilename {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetRuleConditionRequestFilename.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleConditionRequestFilename(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      transforms: pulumi.Input.fromValue((map['transforms'] as List).cast<String>()),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      transforms: pulumi.decodeInput(
+        map['transforms'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

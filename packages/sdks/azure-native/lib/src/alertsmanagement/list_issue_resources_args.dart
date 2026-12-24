@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listIssueResources.
 /// {@endtemplate}
 /// {@macro pulumi_alertsmanagement_list_issue_resources_args_doc}
-class ListIssueResourcesArgs {
+class const ListIssueResourcesArgs({
   /// The filter to apply on the operation. For example, to filter by relevance, use "$filter=relevance eq 'Relevant'"
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The name of the IssueResource
-  final pulumi.Input<String> issueName;
+  required final pulumi.Input<String> issueName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [ListIssueResourcesArgs].
-  /// [filter] The filter to apply on the operation. For example, to filter by relevance, use "$filter=relevance eq 'Relevant'"
-  /// [issueName] The name of the IssueResource
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const ListIssueResourcesArgs({
-    this.filter,
-    required this.issueName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -32,11 +24,11 @@ class ListIssueResourcesArgs {
     };
   }
 
-  factory ListIssueResourcesArgs.fromMap(Map<String, dynamic> map) {
-    return ListIssueResourcesArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issueName: pulumi.Input.fromValue(map['issueName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      issueName: pulumi.decodeInput(map['issueName'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

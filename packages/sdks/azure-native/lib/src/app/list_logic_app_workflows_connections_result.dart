@@ -1,38 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workflow_envelope_response_properties.dart';
 
 /// Result data returned by listLogicAppWorkflowsConnections.
-class ListLogicAppWorkflowsConnectionsResult {
+class const ListLogicAppWorkflowsConnectionsResult({
   /// The resource id.
-  final String? id;
+  final String? id,
+
   /// The resource kind.
-  final String? kind;
+  final String? kind,
+
   /// The resource location.
-  final String? location;
+  final String? location,
+
   /// Gets the resource name.
-  final String? name;
+  final String? name,
+
   /// Additional workflow properties.
-  final WorkflowEnvelopeResponseProperties? properties;
+  final WorkflowEnvelopeResponseProperties? properties,
+
   /// Gets the resource type.
-  final String? type;
-
-  /// Creates a new [ListLogicAppWorkflowsConnectionsResult].
-  /// [id] The resource id.
-  /// [kind] The resource kind.
-  /// [location] The resource location.
-  /// [name] Gets the resource name.
-  /// [properties] Additional workflow properties.
-  /// [type] Gets the resource type.
-  const ListLogicAppWorkflowsConnectionsResult({
-    this.id,
-    this.kind,
-    this.location,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -44,14 +35,17 @@ class ListLogicAppWorkflowsConnectionsResult {
     };
   }
 
-  factory ListLogicAppWorkflowsConnectionsResult.fromMap(Map<String, dynamic> map) {
-    return ListLogicAppWorkflowsConnectionsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return WorkflowEnvelopeResponseProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        WorkflowEnvelopeResponseProperties.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

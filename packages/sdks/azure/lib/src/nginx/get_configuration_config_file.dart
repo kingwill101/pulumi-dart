@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigurationConfigFile {
+class const GetConfigurationConfigFile({
   /// The base-64 encoded contents of this configuration file.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// The path of this configuration file.
-  final pulumi.Input<String> virtualPath;
-
-  /// Creates a new [GetConfigurationConfigFile].
-  /// [content] The base-64 encoded contents of this configuration file.
-  /// [virtualPath] The path of this configuration file.
-  const GetConfigurationConfigFile({
-    required this.content,
-    required this.virtualPath,
-  });
-
+  required final pulumi.Input<String> virtualPath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': content,
-      'virtualPath': virtualPath,
-    };
+    return <String, dynamic>{'content': content, 'virtualPath': virtualPath};
   }
 
-  factory GetConfigurationConfigFile.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationConfigFile(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      virtualPath: pulumi.Input.fromValue(map['virtualPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      virtualPath: pulumi.decodeInput(map['virtualPath'], pulumi.decodeString),
     );
   }
 }

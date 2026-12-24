@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties specific to the NFS protocol.
-class NfsProtocolProperties {
+class const NfsProtocolProperties({
   /// Root squash defines how root users on clients are mapped to the NFS share.
-  final pulumi.Input<dynamic>? rootSquash;
-
-  /// Creates a new [NfsProtocolProperties].
-  /// [rootSquash] Root squash defines how root users on clients are mapped to the NFS share.
-  const NfsProtocolProperties({
-    this.rootSquash,
-  });
-
+  final pulumi.Input<dynamic>? rootSquash,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rootSquash': ?rootSquash,
-    };
+    return <String, dynamic>{'rootSquash': ?rootSquash};
   }
 
-  factory NfsProtocolProperties.fromMap(Map<String, dynamic> map) {
-    return NfsProtocolProperties(
-      rootSquash: (() { final guardedValue = map['rootSquash']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rootSquash: pulumi.decodeOptionalInput(
+        map['rootSquash'],
+        (value) => value,
+      ),
     );
   }
 }

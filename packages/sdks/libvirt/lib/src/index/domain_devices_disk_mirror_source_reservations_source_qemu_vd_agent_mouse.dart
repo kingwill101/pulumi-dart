@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorSourceReservationsSourceQemuVdAgentMouse {
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [DomainDevicesDiskMirrorSourceReservationsSourceQemuVdAgentMouse].
-  /// [mode] Required.
-  const DomainDevicesDiskMirrorSourceReservationsSourceQemuVdAgentMouse({
-    required this.mode,
-  });
-
+class const DomainDevicesDiskMirrorSourceReservationsSourceQemuVdAgentMouse({
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory DomainDevicesDiskMirrorSourceReservationsSourceQemuVdAgentMouse.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorSourceReservationsSourceQemuVdAgentMouse(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

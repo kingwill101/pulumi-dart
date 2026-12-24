@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attestor_iam_policy_args.dart';
 import 'get_attestor_iam_policy_result.dart';
 
@@ -132,9 +133,11 @@ pulumi.Output<GetAttestorIamPolicyResult> getAttestorIamPolicyOutput(
   GetAttestorIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:binaryauthorization/getAttestorIamPolicy:getAttestorIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttestorIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:binaryauthorization/getAttestorIamPolicy:getAttestorIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttestorIamPolicyResult.fromMap);
 }

@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceTypeOnBehalfOfTokenResponse {
+class const ResourceTypeOnBehalfOfTokenResponse({
   /// The action name.
-  final pulumi.Input<String?>? actionName;
+  final pulumi.Input<String?>? actionName,
+
   /// This is a TimeSpan property.
-  final pulumi.Input<String?>? lifeTime;
-
-  /// Creates a new [ResourceTypeOnBehalfOfTokenResponse].
-  /// [actionName] The action name.
-  /// [lifeTime] This is a TimeSpan property.
-  const ResourceTypeOnBehalfOfTokenResponse({
-    this.actionName,
-    this.lifeTime,
-  });
-
+  final pulumi.Input<String?>? lifeTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actionName': ?actionName,
-      'lifeTime': ?lifeTime,
-    };
+    return <String, dynamic>{'actionName': ?actionName, 'lifeTime': ?lifeTime};
   }
 
-  factory ResourceTypeOnBehalfOfTokenResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeOnBehalfOfTokenResponse(
-      actionName: (() { final guardedValue = map['actionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lifeTime: (() { final guardedValue = map['lifeTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionName: pulumi.decodeOptionalInput(
+        map['actionName'],
+        pulumi.decodeString,
+      ),
+      lifeTime: pulumi.decodeOptionalInput(
+        map['lifeTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

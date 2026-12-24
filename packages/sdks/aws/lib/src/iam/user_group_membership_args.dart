@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for UserGroupMembership.
 /// {@endtemplate}
 /// {@macro pulumi_iam_user_group_membership_user_group_membership_args_doc}
-class UserGroupMembershipArgs {
+class const UserGroupMembershipArgs({
   /// A list of IAM Groups to add the user to
-  final pulumi.Input<List<String>> groups;
+  required final pulumi.Input<List<String>> groups,
+
   /// The name of the IAM User to add to groups
-  final pulumi.Input<String> user;
-
-  /// Creates a new [UserGroupMembershipArgs].
-  /// [groups] A list of IAM Groups to add the user to
-  /// [user] The name of the IAM User to add to groups
-  const UserGroupMembershipArgs({
-    required this.groups,
-    required this.user,
-  });
-
+  required final pulumi.Input<String> user,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groups': groups,
-      'user': user,
-    };
+    return <String, dynamic>{'groups': groups, 'user': user};
   }
 
-  factory UserGroupMembershipArgs.fromMap(Map<String, dynamic> map) {
-    return UserGroupMembershipArgs(
-      groups: pulumi.Input.fromValue((map['groups'] as List).cast<String>()),
-      user: pulumi.Input.fromValue(map['user'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groups: pulumi.decodeInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      user: pulumi.decodeInput(map['user'], pulumi.decodeString),
     );
   }
 }

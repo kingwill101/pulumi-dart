@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificates.
 /// {@endtemplate}
 /// {@macro pulumi_certificatemanager_get_certificates_get_certificates_args_doc}
-class GetCertificatesArgs {
+class const GetCertificatesArgs({
   /// Filter expression to restrict the certificates returned.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The region in which the resource belongs. If it is not provided, `GLOBAL` is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetCertificatesArgs].
-  /// [filter] Filter expression to restrict the certificates returned.
-  /// [region] The region in which the resource belongs. If it is not provided, `GLOBAL` is used.
-  const GetCertificatesArgs({
-    this.filter,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': ?filter,
-      'region': ?region,
-    };
+    return <String, dynamic>{'filter': ?filter, 'region': ?region};
   }
 
-  factory GetCertificatesArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificatesArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

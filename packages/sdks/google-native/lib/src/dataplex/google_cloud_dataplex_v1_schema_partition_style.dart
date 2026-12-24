@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The structure of paths containing partition data within the entity.
-enum GoogleCloudDataplexV1SchemaPartitionStyle implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDataplexV1SchemaPartitionStyle(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   partitionStyleUnspecified("PARTITION_STYLE_UNSPECIFIED"),
   hiveCompatible("HIVE_COMPATIBLE");
 
-  const GoogleCloudDataplexV1SchemaPartitionStyle(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDataplexV1SchemaPartitionStyle fromValue(String value) {
-    for (final item in GoogleCloudDataplexV1SchemaPartitionStyle.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDataplexV1SchemaPartitionStyle value: $value');
-  }
+  static GoogleCloudDataplexV1SchemaPartitionStyle fromValue(String value) =>
+      switch (value) {
+        "PARTITION_STYLE_UNSPECIFIED" => .partitionStyleUnspecified,
+        "HIVE_COMPATIBLE" => .hiveCompatible,
+        _ => throw ArgumentError(
+          'Unknown GoogleCloudDataplexV1SchemaPartitionStyle value: $value',
+        ),
+      };
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCertificateOrderCertificate {
+class const GetCertificateOrderCertificate({
   /// The name of the App Service Certificate.
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// Key Vault resource Id.
-  final pulumi.Input<String> keyVaultId;
+  required final pulumi.Input<String> keyVaultId,
+
   /// Key Vault secret name.
-  final pulumi.Input<String> keyVaultSecretName;
+  required final pulumi.Input<String> keyVaultSecretName,
+
   /// Status of the Key Vault secret.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [GetCertificateOrderCertificate].
-  /// [certificateName] The name of the App Service Certificate.
-  /// [keyVaultId] Key Vault resource Id.
-  /// [keyVaultSecretName] Key Vault secret name.
-  /// [provisioningState] Status of the Key Vault secret.
-  const GetCertificateOrderCertificate({
-    required this.certificateName,
-    required this.keyVaultId,
-    required this.keyVaultSecretName,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -33,12 +24,21 @@ class GetCertificateOrderCertificate {
     };
   }
 
-  factory GetCertificateOrderCertificate.fromMap(Map<String, dynamic> map) {
-    return GetCertificateOrderCertificate(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      keyVaultId: pulumi.Input.fromValue(map['keyVaultId'] as String),
-      keyVaultSecretName: pulumi.Input.fromValue(map['keyVaultSecretName'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      keyVaultId: pulumi.decodeInput(map['keyVaultId'], pulumi.decodeString),
+      keyVaultSecretName: pulumi.decodeInput(
+        map['keyVaultSecretName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

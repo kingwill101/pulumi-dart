@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSenderUsername.
 /// {@endtemplate}
 /// {@macro pulumi_communication_get_sender_username_args_doc}
-class GetSenderUsernameArgs {
+class const GetSenderUsernameArgs({
   /// The name of the Domains resource.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The name of the EmailService resource.
-  final pulumi.Input<String> emailServiceName;
+  required final pulumi.Input<String> emailServiceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The valid sender Username.
-  final pulumi.Input<String> senderUsername;
-
-  /// Creates a new [GetSenderUsernameArgs].
-  /// [domainName] The name of the Domains resource.
-  /// [emailServiceName] The name of the EmailService resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [senderUsername] The valid sender Username.
-  const GetSenderUsernameArgs({
-    required this.domainName,
-    required this.emailServiceName,
-    required this.resourceGroupName,
-    required this.senderUsername,
-  });
-
+  required final pulumi.Input<String> senderUsername,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -37,12 +28,21 @@ class GetSenderUsernameArgs {
     };
   }
 
-  factory GetSenderUsernameArgs.fromMap(Map<String, dynamic> map) {
-    return GetSenderUsernameArgs(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      emailServiceName: pulumi.Input.fromValue(map['emailServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      senderUsername: pulumi.Input.fromValue(map['senderUsername'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      emailServiceName: pulumi.decodeInput(
+        map['emailServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      senderUsername: pulumi.decodeInput(
+        map['senderUsername'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

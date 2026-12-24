@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The appliance package support URLs.
-class ApplicationPackageSupportUrlsResponse {
+class const ApplicationPackageSupportUrlsResponse({
   /// The government cloud support URL.
-  final pulumi.Input<String?>? governmentCloud;
+  final pulumi.Input<String?>? governmentCloud,
+
   /// The public azure support URL.
-  final pulumi.Input<String?>? publicAzure;
-
-  /// Creates a new [ApplicationPackageSupportUrlsResponse].
-  /// [governmentCloud] The government cloud support URL.
-  /// [publicAzure] The public azure support URL.
-  const ApplicationPackageSupportUrlsResponse({
-    this.governmentCloud,
-    this.publicAzure,
-  });
-
+  final pulumi.Input<String?>? publicAzure,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'governmentCloud': ?governmentCloud,
@@ -24,10 +17,16 @@ class ApplicationPackageSupportUrlsResponse {
     };
   }
 
-  factory ApplicationPackageSupportUrlsResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationPackageSupportUrlsResponse(
-      governmentCloud: (() { final guardedValue = map['governmentCloud']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicAzure: (() { final guardedValue = map['publicAzure']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      governmentCloud: pulumi.decodeOptionalInput(
+        map['governmentCloud'],
+        pulumi.decodeString,
+      ),
+      publicAzure: pulumi.decodeOptionalInput(
+        map['publicAzure'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

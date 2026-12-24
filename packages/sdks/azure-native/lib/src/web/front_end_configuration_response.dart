@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrontEndConfigurationResponse {
-  final pulumi.Input<String?>? kind;
-
-  /// Creates a new [FrontEndConfigurationResponse].
-  /// [kind] Optional.
-  const FrontEndConfigurationResponse({
-    this.kind,
-  });
-
+class const FrontEndConfigurationResponse({final pulumi.Input<String?>? kind}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kind': ?kind,
-    };
+    return <String, dynamic>{'kind': ?kind};
   }
 
-  factory FrontEndConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return FrontEndConfigurationResponse(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
     );
   }
 }

@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSharedflow.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_sharedflow_args_doc}
-class GetSharedflowArgs {
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> sharedflowId;
-
-  /// Creates a new [GetSharedflowArgs].
-  /// [organizationId] Required.
-  /// [sharedflowId] Required.
-  const GetSharedflowArgs({
-    required this.organizationId,
-    required this.sharedflowId,
-  });
-
+class const GetSharedflowArgs({
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> sharedflowId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationId': organizationId,
@@ -25,10 +17,16 @@ class GetSharedflowArgs {
     };
   }
 
-  factory GetSharedflowArgs.fromMap(Map<String, dynamic> map) {
-    return GetSharedflowArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      sharedflowId: pulumi.Input.fromValue(map['sharedflowId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      sharedflowId: pulumi.decodeInput(
+        map['sharedflowId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

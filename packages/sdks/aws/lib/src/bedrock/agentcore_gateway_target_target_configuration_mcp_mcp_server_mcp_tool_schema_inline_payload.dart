@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationMcpMcpServerMcpToolSchemaInlinePayload {
+class const AgentcoreGatewayTargetTargetConfigurationMcpMcpServerMcpToolSchemaInlinePayload({
   /// Inline schema payload content.
-  final pulumi.Input<String> payload;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationMcpMcpServerMcpToolSchemaInlinePayload].
-  /// [payload] Inline schema payload content.
-  const AgentcoreGatewayTargetTargetConfigurationMcpMcpServerMcpToolSchemaInlinePayload({
-    required this.payload,
-  });
-
+  required final pulumi.Input<String> payload,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'payload': payload,
-    };
+    return <String, dynamic>{'payload': payload};
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationMcpMcpServerMcpToolSchemaInlinePayload.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationMcpMcpServerMcpToolSchemaInlinePayload(
-      payload: pulumi.Input.fromValue(map['payload'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      payload: pulumi.decodeInput(map['payload'], pulumi.decodeString),
     );
   }
 }

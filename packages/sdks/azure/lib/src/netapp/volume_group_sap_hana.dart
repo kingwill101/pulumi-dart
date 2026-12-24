@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_group_sap_hana_args.dart';
 import 'volume_group_sap_hana_state.dart';
 import 'volume_group_sap_hana_volume.dart';
@@ -3312,16 +3313,22 @@ import 'volume_group_sap_hana_volume.dart';
 class VolumeGroupSapHana extends pulumi.CustomResource {
   /// Name of the account where the application volume group belong to. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> accountName;
+
   /// The SAP System ID, maximum 3 characters, e.g. `SH9`. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> applicationIdentifier;
+
   /// Volume group description. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> groupDescription;
+
   /// The Azure Region where the Application Volume Group should exist. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Application Volume Group. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Application Volume Group should exist. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `volume` blocks as defined below.
   late final pulumi.Output<List<VolumeGroupSapHanaVolume>> volumes;
 
@@ -3334,18 +3341,25 @@ class VolumeGroupSapHana extends pulumi.CustomResource {
     VolumeGroupSapHanaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/volumeGroupSapHana:VolumeGroupSapHana',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:netapp/volumeGroupSapHana:VolumeGroupSapHana',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     accountName = registerOutput<String>('accountName');
     applicationIdentifier = registerOutput<String>('applicationIdentifier');
     groupDescription = registerOutput<String>('groupDescription');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    volumes = registerOutput<List<VolumeGroupSapHanaVolume>>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupSapHanaVolume>(guardedValue, (value) => VolumeGroupSapHanaVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupSapHanaVolume>>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VolumeGroupSapHanaVolume.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [VolumeGroupSapHana] resource's state with the given [name] and [id].
@@ -3367,18 +3381,25 @@ class VolumeGroupSapHana extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/volumeGroupSapHana:VolumeGroupSapHana',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:netapp/volumeGroupSapHana:VolumeGroupSapHana',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountName = registerOutput<String>('accountName');
     applicationIdentifier = registerOutput<String>('applicationIdentifier');
     groupDescription = registerOutput<String>('groupDescription');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    volumes = registerOutput<List<VolumeGroupSapHanaVolume>>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupSapHanaVolume>(guardedValue, (value) => VolumeGroupSapHanaVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupSapHanaVolume>>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VolumeGroupSapHanaVolume.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VolumeGroupSapHana] resource.
@@ -3394,8 +3415,15 @@ class VolumeGroupSapHana extends pulumi.CustomResource {
     applicationIdentifier = registerOutput<String>('applicationIdentifier');
     groupDescription = registerOutput<String>('groupDescription');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    volumes = registerOutput<List<VolumeGroupSapHanaVolume>>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupSapHanaVolume>(guardedValue, (value) => VolumeGroupSapHanaVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupSapHanaVolume>>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VolumeGroupSapHanaVolume.fromMap),
+      ),
+    );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkFabricController.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_network_fabric_controller_args_doc}
-class GetNetworkFabricControllerArgs {
+class const GetNetworkFabricControllerArgs({
   /// Name of the Network Fabric Controller.
-  final pulumi.Input<String> networkFabricControllerName;
+  required final pulumi.Input<String> networkFabricControllerName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkFabricControllerArgs].
-  /// [networkFabricControllerName] Name of the Network Fabric Controller.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkFabricControllerArgs({
-    required this.networkFabricControllerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkFabricControllerName': networkFabricControllerName,
@@ -27,10 +20,16 @@ class GetNetworkFabricControllerArgs {
     };
   }
 
-  factory GetNetworkFabricControllerArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkFabricControllerArgs(
-      networkFabricControllerName: pulumi.Input.fromValue(map['networkFabricControllerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkFabricControllerName: pulumi.decodeInput(
+        map['networkFabricControllerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

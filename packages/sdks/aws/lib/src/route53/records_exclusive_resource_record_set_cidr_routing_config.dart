@@ -2,24 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RecordsExclusiveResourceRecordSetCidrRoutingConfig {
+class const RecordsExclusiveResourceRecordSetCidrRoutingConfig({
   /// CIDR collection ID.
   /// See the `aws.route53.CidrCollection` resource for more details.
-  final pulumi.Input<String> collectionId;
+  required final pulumi.Input<String> collectionId,
+
   /// CIDR collection location name.
   /// See the `aws.route53.CidrLocation` resource for more details.
   /// A `locationName` with an asterisk `"*"` can be used to create a default CIDR record.
   /// `collectionId` is still required for a default record.
-  final pulumi.Input<String> locationName;
-
-  /// Creates a new [RecordsExclusiveResourceRecordSetCidrRoutingConfig].
-  /// [collectionId] CIDR collection ID.
-  /// [locationName] CIDR collection location name.
-  const RecordsExclusiveResourceRecordSetCidrRoutingConfig({
-    required this.collectionId,
-    required this.locationName,
-  });
-
+  required final pulumi.Input<String> locationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionId': collectionId,
@@ -27,10 +20,16 @@ class RecordsExclusiveResourceRecordSetCidrRoutingConfig {
     };
   }
 
-  factory RecordsExclusiveResourceRecordSetCidrRoutingConfig.fromMap(Map<String, dynamic> map) {
-    return RecordsExclusiveResourceRecordSetCidrRoutingConfig(
-      collectionId: pulumi.Input.fromValue(map['collectionId'] as String),
-      locationName: pulumi.Input.fromValue(map['locationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionId: pulumi.decodeInput(
+        map['collectionId'],
+        pulumi.decodeString,
+      ),
+      locationName: pulumi.decodeInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

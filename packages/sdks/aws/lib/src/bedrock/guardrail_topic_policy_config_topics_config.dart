@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailTopicPolicyConfigTopicsConfig {
+class const GuardrailTopicPolicyConfigTopicsConfig({
   /// Definition of topic in topic policy.
-  final pulumi.Input<String> definition;
+  required final pulumi.Input<String> definition,
+
   /// List of text examples.
-  final pulumi.Input<List<String>?>? examples;
+  final pulumi.Input<List<String>?>? examples,
+
   /// Name of topic in topic policy.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Type of topic in a policy.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GuardrailTopicPolicyConfigTopicsConfig].
-  /// [definition] Definition of topic in topic policy.
-  /// [examples] List of text examples.
-  /// [name] Name of topic in topic policy.
-  /// [type] Type of topic in a policy.
-  const GuardrailTopicPolicyConfigTopicsConfig({
-    required this.definition,
-    this.examples,
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'definition': definition,
@@ -33,12 +24,15 @@ class GuardrailTopicPolicyConfigTopicsConfig {
     };
   }
 
-  factory GuardrailTopicPolicyConfigTopicsConfig.fromMap(Map<String, dynamic> map) {
-    return GuardrailTopicPolicyConfigTopicsConfig(
-      definition: pulumi.Input.fromValue(map['definition'] as String),
-      examples: (() { final guardedValue = map['examples']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definition: pulumi.decodeInput(map['definition'], pulumi.decodeString),
+      examples: pulumi.decodeOptionalInput(
+        map['examples'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

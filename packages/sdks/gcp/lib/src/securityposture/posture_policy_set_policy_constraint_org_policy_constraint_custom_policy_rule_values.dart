@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues {
+class const PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues({
   /// List of values allowed at this resource.
-  final pulumi.Input<List<String>?>? allowedValues;
+  final pulumi.Input<List<String>?>? allowedValues,
+
   /// List of values denied at this resource.
-  final pulumi.Input<List<String>?>? deniedValues;
-
-  /// Creates a new [PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues].
-  /// [allowedValues] List of values allowed at this resource.
-  /// [deniedValues] List of values denied at this resource.
-  const PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues({
-    this.allowedValues,
-    this.deniedValues,
-  });
-
+  final pulumi.Input<List<String>?>? deniedValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedValues': ?allowedValues,
@@ -23,10 +16,16 @@ class PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues 
     };
   }
 
-  factory PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues.fromMap(Map<String, dynamic> map) {
-    return PosturePolicySetPolicyConstraintOrgPolicyConstraintCustomPolicyRuleValues(
-      allowedValues: (() { final guardedValue = map['allowedValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      deniedValues: (() { final guardedValue = map['deniedValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeOptionalInput(
+        map['allowedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      deniedValues: pulumi.decodeOptionalInput(
+        map['deniedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

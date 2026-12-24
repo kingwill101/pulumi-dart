@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateLinkServicePrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_private_link_service_private_endpoint_connection_args_doc}
-class GetPrivateLinkServicePrivateEndpointConnectionArgs {
+class const GetPrivateLinkServicePrivateEndpointConnectionArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the private end point connection.
-  final pulumi.Input<String> peConnectionName;
+  required final pulumi.Input<String> peConnectionName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the private link service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetPrivateLinkServicePrivateEndpointConnectionArgs].
-  /// [expand] Expands referenced resources.
-  /// [peConnectionName] The name of the private end point connection.
-  /// [resourceGroupName] The name of the resource group.
-  /// [serviceName] The name of the private link service.
-  const GetPrivateLinkServicePrivateEndpointConnectionArgs({
-    this.expand,
-    required this.peConnectionName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -37,12 +28,18 @@ class GetPrivateLinkServicePrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetPrivateLinkServicePrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkServicePrivateEndpointConnectionArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peConnectionName: pulumi.Input.fromValue(map['peConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      peConnectionName: pulumi.decodeInput(
+        map['peConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schedule info describing when the server should be started or stopped.
-class ScheduleItem {
+class const ScheduleItem({
   /// Start day.
-  final pulumi.Input<dynamic> startDay;
+  required final pulumi.Input<dynamic> startDay,
+
   /// Start time.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Stop day.
-  final pulumi.Input<dynamic> stopDay;
+  required final pulumi.Input<dynamic> stopDay,
+
   /// Stop time.
-  final pulumi.Input<String> stopTime;
-
-  /// Creates a new [ScheduleItem].
-  /// [startDay] Start day.
-  /// [startTime] Start time.
-  /// [stopDay] Stop day.
-  /// [stopTime] Stop time.
-  const ScheduleItem({
-    required this.startDay,
-    required this.startTime,
-    required this.stopDay,
-    required this.stopTime,
-  });
-
+  required final pulumi.Input<String> stopTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'startDay': startDay,
@@ -34,12 +25,12 @@ class ScheduleItem {
     };
   }
 
-  factory ScheduleItem.fromMap(Map<String, dynamic> map) {
-    return ScheduleItem(
-      startDay: pulumi.Input.fromValue(map['startDay']),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      stopDay: pulumi.Input.fromValue(map['stopDay']),
-      stopTime: pulumi.Input.fromValue(map['stopTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      startDay: pulumi.decodeInput(map['startDay'], (value) => value),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      stopDay: pulumi.decodeInput(map['stopDay'], (value) => value),
+      stopTime: pulumi.decodeInput(map['stopTime'], pulumi.decodeString),
     );
   }
 }

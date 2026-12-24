@@ -6,31 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GlobalNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_global_network_global_network_args_doc}
-class GlobalNetworkArgs {
+class const GlobalNetworkArgs({
   /// Description of the Global Network.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Key-value tags for the Global Network. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GlobalNetworkArgs].
-  /// [description] Description of the Global Network.
-  /// [tags] Key-value tags for the Global Network. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const GlobalNetworkArgs({
-    this.description,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'description': ?description, 'tags': ?tags};
   }
 
-  factory GlobalNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GlobalNetworkArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

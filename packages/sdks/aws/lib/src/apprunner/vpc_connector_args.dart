@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcConnector.
 /// {@endtemplate}
 /// {@macro pulumi_apprunner_vpc_connector_vpc_connector_args_doc}
-class VpcConnectorArgs {
+class const VpcConnectorArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of IDs of security groups that App Runner should use for access to AWS resources under the specified subnets. If not specified, App Runner uses the default security group of the Amazon VPC. The default security group allows all outbound traffic.
-  final pulumi.Input<List<String>> securityGroups;
+  required final pulumi.Input<List<String>> securityGroups,
+
   /// List of IDs of subnets that App Runner should use when it associates your service with a custom Amazon VPC. Specify IDs of subnets of a single Amazon VPC. App Runner determines the Amazon VPC from the subnets you specify.
-  final pulumi.Input<List<String>> subnets;
+  required final pulumi.Input<List<String>> subnets,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Name for the VPC connector.
-  final pulumi.Input<String> vpcConnectorName;
-
-  /// Creates a new [VpcConnectorArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroups] List of IDs of security groups that App Runner should use for access to AWS resources under the specified subnets. If not specified, App Runner uses the default security group of the Amazon VPC. The default security group allows all outbound traffic.
-  /// [subnets] List of IDs of subnets that App Runner should use when it associates your service with a custom Amazon VPC. Specify IDs of subnets of a single Amazon VPC. App Runner determines the Amazon VPC from the subnets you specify.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [vpcConnectorName] Name for the VPC connector.
-  const VpcConnectorArgs({
-    this.region,
-    required this.securityGroups,
-    required this.subnets,
-    this.tags,
-    required this.vpcConnectorName,
-  });
-
+  required final pulumi.Input<String> vpcConnectorName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -42,13 +32,25 @@ class VpcConnectorArgs {
     };
   }
 
-  factory VpcConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return VpcConnectorArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroups: pulumi.Input.fromValue((map['securityGroups'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcConnectorName: pulumi.Input.fromValue(map['vpcConnectorName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroups: pulumi.decodeInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcConnectorName: pulumi.decodeInput(
+        map['vpcConnectorName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

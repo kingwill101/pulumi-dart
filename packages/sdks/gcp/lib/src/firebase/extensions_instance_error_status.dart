@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExtensionsInstanceErrorStatus {
+class const ExtensionsInstanceErrorStatus({
   /// The status code, which should be an enum value of google.rpc.Code.
-  final pulumi.Input<int?>? code;
+  final pulumi.Input<int?>? code,
+
   /// A list of messages that carry the error details.
-  final pulumi.Input<List<Map<String, String>>?>? details;
+  final pulumi.Input<List<Map<String, String>>?>? details,
+
   /// A developer-facing error message, which should be in English.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [ExtensionsInstanceErrorStatus].
-  /// [code] The status code, which should be an enum value of google.rpc.Code.
-  /// [details] A list of messages that carry the error details.
-  /// [message] A developer-facing error message, which should be in English.
-  const ExtensionsInstanceErrorStatus({
-    this.code,
-    this.details,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
@@ -28,11 +20,17 @@ class ExtensionsInstanceErrorStatus {
     };
   }
 
-  factory ExtensionsInstanceErrorStatus.fromMap(Map<String, dynamic> map) {
-    return ExtensionsInstanceErrorStatus(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>())); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeInt),
+      details: pulumi.decodeOptionalInput(
+        map['details'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

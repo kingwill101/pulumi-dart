@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Uses Google Cloud Endpoints to handle requests.
-class ApiEndpointHandlerResponse {
+class const ApiEndpointHandlerResponse({
   /// Path to the script from the application root directory.
-  final pulumi.Input<String> scriptPath;
-
-  /// Creates a new [ApiEndpointHandlerResponse].
-  /// [scriptPath] Path to the script from the application root directory.
-  const ApiEndpointHandlerResponse({
-    required this.scriptPath,
-  });
-
+  required final pulumi.Input<String> scriptPath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scriptPath': scriptPath,
-    };
+    return <String, dynamic>{'scriptPath': scriptPath};
   }
 
-  factory ApiEndpointHandlerResponse.fromMap(Map<String, dynamic> map) {
-    return ApiEndpointHandlerResponse(
-      scriptPath: pulumi.Input.fromValue(map['scriptPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scriptPath: pulumi.decodeInput(map['scriptPath'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_group_args.dart';
 import 'get_group_memberships_args.dart';
 import 'get_group_memberships_result.dart';
@@ -210,11 +211,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:identitystore/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:identitystore/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Use this data source to get a list of members in an Identity Store Group.
@@ -440,11 +443,13 @@ pulumi.Output<GetGroupMembershipsResult> getGroupMembershipsOutput(
   GetGroupMembershipsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:identitystore/getGroupMemberships:getGroupMemberships',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupMembershipsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:identitystore/getGroupMemberships:getGroupMemberships',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupMembershipsResult.fromMap);
 }
 
 /// Data source for managing an AWS SSO Identity Store Groups.
@@ -591,11 +596,13 @@ pulumi.Output<GetGroupsResult> getGroupsOutput(
   GetGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:identitystore/getGroups:getGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:identitystore/getGroups:getGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupsResult.fromMap);
 }
 
 /// Use this data source to get an Identity Store User.
@@ -798,11 +805,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:identitystore/getUser:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:identitystore/getUser:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Use this data source to get a list of users in an Identity Store instance.
@@ -949,9 +958,11 @@ pulumi.Output<GetUsersResult> getUsersOutput(
   GetUsersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:identitystore/getUsers:getUsers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUsersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:identitystore/getUsers:getUsers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUsersResult.fromMap);
 }

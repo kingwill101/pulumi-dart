@@ -1,61 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPartner.
-class GetPartnerResult {
+class const GetPartnerResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// This is the DateTime when the partner was created.
-  final String? createdTime;
+  final String? createdTime,
+
   /// Type of the partner
-  final int? etag;
+  final int? etag,
+
   /// Identifier of the partner
-  final String? id;
+  final String? id,
+
   /// Name of the partner
-  final String? name;
+  final String? name,
+
   /// This is the object id.
-  final String? objectId;
+  final String? objectId,
+
   /// This is the partner id
-  final String? partnerId;
+  final String? partnerId,
+
   /// This is the partner name
-  final String? partnerName;
+  final String? partnerName,
+
   /// This is the tenant id.
-  final String? tenantId;
+  final String? tenantId,
+
   /// Type of resource. "Microsoft.ManagementPartner/partners"
-  final String? type;
+  final String? type,
+
   /// This is the DateTime when the partner was updated.
-  final String? updatedTime;
+  final String? updatedTime,
+
   /// This is the version.
-  final int? version;
-
-  /// Creates a new [GetPartnerResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [createdTime] This is the DateTime when the partner was created.
-  /// [etag] Type of the partner
-  /// [id] Identifier of the partner
-  /// [name] Name of the partner
-  /// [objectId] This is the object id.
-  /// [partnerId] This is the partner id
-  /// [partnerName] This is the partner name
-  /// [tenantId] This is the tenant id.
-  /// [type] Type of resource. "Microsoft.ManagementPartner/partners"
-  /// [updatedTime] This is the DateTime when the partner was updated.
-  /// [version] This is the version.
-  const GetPartnerResult({
-    this.azureApiVersion,
-    this.createdTime,
-    this.etag,
-    this.id,
-    this.name,
-    this.objectId,
-    this.partnerId,
-    this.partnerName,
-    this.tenantId,
-    this.type,
-    this.updatedTime,
-    this.version,
-  });
-
+  final int? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -73,20 +57,32 @@ class GetPartnerResult {
     };
   }
 
-  factory GetPartnerResult.fromMap(Map<String, dynamic> map) {
-    return GetPartnerResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdTime: (() { final guardedValue = map['createdTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      partnerId: (() { final guardedValue = map['partnerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      partnerName: (() { final guardedValue = map['partnerName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedTime: (() { final guardedValue = map['updatedTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      createdTime: pulumi.decodeOptional(
+        map['createdTime'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeInt),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      objectId: pulumi.decodeOptional(map['objectId'], pulumi.decodeString),
+      partnerId: pulumi.decodeOptional(map['partnerId'], pulumi.decodeString),
+      partnerName: pulumi.decodeOptional(
+        map['partnerName'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      updatedTime: pulumi.decodeOptional(
+        map['updatedTime'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeInt),
     );
   }
 }

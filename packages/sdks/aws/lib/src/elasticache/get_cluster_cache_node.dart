@@ -2,30 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterCacheNode {
-  final pulumi.Input<String> address;
+class const GetClusterCacheNode({
+  required final pulumi.Input<String> address,
+
   /// Availability Zone for the cache cluster.
-  final pulumi.Input<String> availabilityZone;
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> outpostArn;
+  required final pulumi.Input<String> availabilityZone,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> outpostArn,
+
   /// The port number on which each of the cache nodes will
   /// accept connections.
-  final pulumi.Input<int> port;
-
-  /// Creates a new [GetClusterCacheNode].
-  /// [address] Required.
-  /// [availabilityZone] Availability Zone for the cache cluster.
-  /// [id] Required.
-  /// [outpostArn] Required.
-  /// [port] The port number on which each of the cache nodes will
-  const GetClusterCacheNode({
-    required this.address,
-    required this.availabilityZone,
-    required this.id,
-    required this.outpostArn,
-    required this.port,
-  });
-
+  required final pulumi.Input<int> port,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': address,
@@ -36,13 +24,16 @@ class GetClusterCacheNode {
     };
   }
 
-  factory GetClusterCacheNode.fromMap(Map<String, dynamic> map) {
-    return GetClusterCacheNode(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      availabilityZone: pulumi.Input.fromValue(map['availabilityZone'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      outpostArn: pulumi.Input.fromValue(map['outpostArn'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      availabilityZone: pulumi.decodeInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      outpostArn: pulumi.decodeInput(map['outpostArn'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
     );
   }
 }

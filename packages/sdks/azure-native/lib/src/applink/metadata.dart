@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AppLinkMember metadata
-class Metadata {
+class const Metadata({
   /// Resource ID
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [Metadata].
-  /// [resourceId] Resource ID
-  const Metadata({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory Metadata.fromMap(Map<String, dynamic> map) {
-    return Metadata(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

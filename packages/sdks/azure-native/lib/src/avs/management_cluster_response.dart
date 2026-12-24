@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a management cluster
-class ManagementClusterResponse {
+class const ManagementClusterResponse({
   /// The identity
-  final pulumi.Input<int> clusterId;
+  required final pulumi.Input<int> clusterId,
+
   /// The cluster size
-  final pulumi.Input<int?>? clusterSize;
+  final pulumi.Input<int?>? clusterSize,
+
   /// The hosts
-  final pulumi.Input<List<String>?>? hosts;
+  final pulumi.Input<List<String>?>? hosts,
+
   /// The state of the cluster provisioning
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Name of the vsan datastore associated with the cluster
-  final pulumi.Input<String?>? vsanDatastoreName;
-
-  /// Creates a new [ManagementClusterResponse].
-  /// [clusterId] The identity
-  /// [clusterSize] The cluster size
-  /// [hosts] The hosts
-  /// [provisioningState] The state of the cluster provisioning
-  /// [vsanDatastoreName] Name of the vsan datastore associated with the cluster
-  const ManagementClusterResponse({
-    required this.clusterId,
-    this.clusterSize,
-    this.hosts,
-    required this.provisioningState,
-    this.vsanDatastoreName,
-  });
-
+  final pulumi.Input<String?>? vsanDatastoreName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -39,13 +29,25 @@ class ManagementClusterResponse {
     };
   }
 
-  factory ManagementClusterResponse.fromMap(Map<String, dynamic> map) {
-    return ManagementClusterResponse(
-      clusterId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['clusterId'])),
-      clusterSize: (() { final guardedValue = map['clusterSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      hosts: (() { final guardedValue = map['hosts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      vsanDatastoreName: (() { final guardedValue = map['vsanDatastoreName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeInt),
+      clusterSize: pulumi.decodeOptionalInput(
+        map['clusterSize'],
+        pulumi.decodeInt,
+      ),
+      hosts: pulumi.decodeOptionalInput(
+        map['hosts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      vsanDatastoreName: pulumi.decodeOptionalInput(
+        map['vsanDatastoreName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

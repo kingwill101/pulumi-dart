@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEngine.
 /// {@endtemplate}
 /// {@macro pulumi_discoveryengine_v1alpha_get_engine_args_doc}
-class GetEngineArgs {
-  final pulumi.Input<String> collectionId;
-  final pulumi.Input<String> engineId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetEngineArgs].
-  /// [collectionId] Required.
-  /// [engineId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetEngineArgs({
-    required this.collectionId,
-    required this.engineId,
-    required this.location,
-    this.project,
-  });
-
+class const GetEngineArgs({
+  required final pulumi.Input<String> collectionId,
+  required final pulumi.Input<String> engineId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionId': collectionId,
@@ -33,12 +21,15 @@ class GetEngineArgs {
     };
   }
 
-  factory GetEngineArgs.fromMap(Map<String, dynamic> map) {
-    return GetEngineArgs(
-      collectionId: pulumi.Input.fromValue(map['collectionId'] as String),
-      engineId: pulumi.Input.fromValue(map['engineId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionId: pulumi.decodeInput(
+        map['collectionId'],
+        pulumi.decodeString,
+      ),
+      engineId: pulumi.decodeInput(map['engineId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

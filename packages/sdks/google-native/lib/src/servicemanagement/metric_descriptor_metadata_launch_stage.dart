@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Deprecated. Must use the MetricDescriptor.launch_stage instead.
-enum MetricDescriptorMetadataLaunchStage implements pulumi.PulumiEnum<String> {
+enum MetricDescriptorMetadataLaunchStage(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   launchStageUnspecified("LAUNCH_STAGE_UNSPECIFIED"),
   unimplemented("UNIMPLEMENTED"),
   prelaunch("PRELAUNCH"),
@@ -11,16 +12,18 @@ enum MetricDescriptorMetadataLaunchStage implements pulumi.PulumiEnum<String> {
   ga("GA"),
   deprecated("DEPRECATED");
 
-  const MetricDescriptorMetadataLaunchStage(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MetricDescriptorMetadataLaunchStage fromValue(String value) {
-    for (final item in MetricDescriptorMetadataLaunchStage.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MetricDescriptorMetadataLaunchStage value: $value');
-  }
+  static MetricDescriptorMetadataLaunchStage fromValue(String value) =>
+      switch (value) {
+        "LAUNCH_STAGE_UNSPECIFIED" => .launchStageUnspecified,
+        "UNIMPLEMENTED" => .unimplemented,
+        "PRELAUNCH" => .prelaunch,
+        "EARLY_ACCESS" => .earlyAccess,
+        "ALPHA" => .alpha,
+        "BETA" => .beta,
+        "GA" => .ga,
+        "DEPRECATED" => .deprecated,
+        _ => throw ArgumentError(
+          'Unknown MetricDescriptorMetadataLaunchStage value: $value',
+        ),
+      };
 }

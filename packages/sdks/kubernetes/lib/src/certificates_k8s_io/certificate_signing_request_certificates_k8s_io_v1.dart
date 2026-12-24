@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'certificate_signing_request_args.dart';
 import 'certificate_signing_request_spec.dart';
@@ -11,14 +12,18 @@ import 'certificate_signing_request_status.dart';
 /// 2. serving certificates for TLS endpoints kube-apiserver can connect to securely (with the "kubernetes.io/kubelet-serving" signerName).
 ///
 /// This API can be used to request client certificates to authenticate to kube-apiserver (with the "kubernetes.io/kube-apiserver-client" signerName), or to obtain certificates from custom non-Kubernetes signers.
-class CertificateSigningRequestCertificatesK8sIoV1 extends pulumi.CustomResource {
+class CertificateSigningRequestCertificatesK8sIoV1
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
   late final pulumi.Output<CertificateSigningRequestSpec> spec;
+
   /// status contains information about whether the request is approved or denied, and the certificate issued by the signer, or the failure condition indicating signer failure.
   late final pulumi.Output<CertificateSigningRequestStatus?> status;
 
@@ -31,16 +36,31 @@ class CertificateSigningRequestCertificatesK8sIoV1 extends pulumi.CustomResource
     CertificateSigningRequestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:certificates.k8s.io/v1:CertificateSigningRequest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:certificates.k8s.io/v1:CertificateSigningRequest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<CertificateSigningRequestSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateSigningRequestSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<CertificateSigningRequestStatus?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateSigningRequestStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<CertificateSigningRequestSpec>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CertificateSigningRequestSpec.fromMap,
+      ),
+    );
+    status = registerOutput<CertificateSigningRequestStatus?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CertificateSigningRequestStatus.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CertificateSigningRequestCertificatesK8sIoV1] resource.
@@ -54,8 +74,23 @@ class CertificateSigningRequestCertificatesK8sIoV1 extends pulumi.CustomResource
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<CertificateSigningRequestSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateSigningRequestSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<CertificateSigningRequestStatus?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateSigningRequestStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<CertificateSigningRequestSpec>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CertificateSigningRequestSpec.fromMap,
+      ),
+    );
+    status = registerOutput<CertificateSigningRequestStatus?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CertificateSigningRequestStatus.fromMap,
+      ),
+    );
   }
 }

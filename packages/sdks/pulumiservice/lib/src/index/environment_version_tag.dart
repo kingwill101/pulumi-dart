@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_version_tag_args.dart';
 
 /// A tag on a specific revision of an environment.
@@ -15,12 +16,16 @@ import 'environment_version_tag_args.dart';
 class EnvironmentVersionTag extends pulumi.CustomResource {
   /// Environment name.
   late final pulumi.Output<String> environment;
+
   /// Organization name.
   late final pulumi.Output<String> organization;
+
   /// Project name.
   late final pulumi.Output<String> project;
+
   /// Revision number.
   late final pulumi.Output<int> revision;
+
   /// Tag name.
   late final pulumi.Output<String> tagName;
 
@@ -33,11 +38,18 @@ class EnvironmentVersionTag extends pulumi.CustomResource {
     EnvironmentVersionTagArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:EnvironmentVersionTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['environment', 'organization', 'project', 'tagName']).merge(options),
-        ) {
+         'pulumiservice:index:EnvironmentVersionTag',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: [
+             'environment',
+             'organization',
+             'project',
+             'tagName',
+           ],
+         ).merge(options),
+       ) {
     environment = registerOutput<String>('environment');
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');

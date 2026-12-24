@@ -1,37 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'analytics_application_inputs_schema_record_column.dart';
 import 'analytics_application_inputs_schema_record_format.dart';
 
-class AnalyticsApplicationInputsSchema {
-  final pulumi.Input<List<AnalyticsApplicationInputsSchemaRecordColumn>> recordColumns;
-  final pulumi.Input<String?>? recordEncoding;
-  final pulumi.Input<AnalyticsApplicationInputsSchemaRecordFormat> recordFormat;
-
-  /// Creates a new [AnalyticsApplicationInputsSchema].
-  /// [recordColumns] Required.
-  /// [recordEncoding] Optional.
-  /// [recordFormat] Required.
-  const AnalyticsApplicationInputsSchema({
-    required this.recordColumns,
-    this.recordEncoding,
-    required this.recordFormat,
-  });
-
+class const AnalyticsApplicationInputsSchema({
+  required final pulumi.Input<
+    List<AnalyticsApplicationInputsSchemaRecordColumn>
+  >
+  recordColumns,
+  final pulumi.Input<String?>? recordEncoding,
+  required final pulumi.Input<AnalyticsApplicationInputsSchemaRecordFormat>
+  recordFormat,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'recordColumns': pulumi.Input.mapInputValue<List<AnalyticsApplicationInputsSchemaRecordColumn>, List<Map<String, dynamic>>>(recordColumns, (value) => pulumi.Input.encodeList<AnalyticsApplicationInputsSchemaRecordColumn, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'recordColumns':
+          pulumi.Input.mapInputValue<
+            List<AnalyticsApplicationInputsSchemaRecordColumn>,
+            List<Map<String, dynamic>>
+          >(
+            recordColumns,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AnalyticsApplicationInputsSchemaRecordColumn,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'recordEncoding': ?recordEncoding,
-      'recordFormat': pulumi.Input.mapInputValue<AnalyticsApplicationInputsSchemaRecordFormat, Map<String, dynamic>>(recordFormat, (value) => value.toMap()),
+      'recordFormat':
+          pulumi.Input.mapInputValue<
+            AnalyticsApplicationInputsSchemaRecordFormat,
+            Map<String, dynamic>
+          >(recordFormat, (value) => value.toMap()),
     };
   }
 
-  factory AnalyticsApplicationInputsSchema.fromMap(Map<String, dynamic> map) {
-    return AnalyticsApplicationInputsSchema(
-      recordColumns: pulumi.Input.fromValue(pulumi.Input.decodeList<AnalyticsApplicationInputsSchemaRecordColumn>(map['recordColumns']!, (value) => AnalyticsApplicationInputsSchemaRecordColumn.fromMap((value as Map).cast<String, dynamic>()))),
-      recordEncoding: (() { final guardedValue = map['recordEncoding']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recordFormat: pulumi.Input.fromValue(AnalyticsApplicationInputsSchemaRecordFormat.fromMap((map['recordFormat']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recordColumns: pulumi.decodeInput(
+        map['recordColumns'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AnalyticsApplicationInputsSchemaRecordColumn.fromMap,
+        ),
+      ),
+      recordEncoding: pulumi.decodeOptionalInput(
+        map['recordEncoding'],
+        pulumi.decodeString,
+      ),
+      recordFormat: pulumi.decodeObjectInput(
+        map['recordFormat'],
+        AnalyticsApplicationInputsSchemaRecordFormat.fromMap,
+      ),
     );
   }
 }

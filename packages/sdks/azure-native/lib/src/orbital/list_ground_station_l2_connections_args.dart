@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listGroundStationL2Connections.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_list_ground_station_l2_connections_args_doc}
-class ListGroundStationL2ConnectionsArgs {
+class const ListGroundStationL2ConnectionsArgs({
   /// Ground Station name.
-  final pulumi.Input<String> groundStationName;
+  required final pulumi.Input<String> groundStationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListGroundStationL2ConnectionsArgs].
-  /// [groundStationName] Ground Station name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListGroundStationL2ConnectionsArgs({
-    required this.groundStationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groundStationName': groundStationName,
@@ -27,10 +20,16 @@ class ListGroundStationL2ConnectionsArgs {
     };
   }
 
-  factory ListGroundStationL2ConnectionsArgs.fromMap(Map<String, dynamic> map) {
-    return ListGroundStationL2ConnectionsArgs(
-      groundStationName: pulumi.Input.fromValue(map['groundStationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groundStationName: pulumi.decodeInput(
+        map['groundStationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

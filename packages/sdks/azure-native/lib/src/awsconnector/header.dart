@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Header
-class Header {
+class const Header({
   /// Property destination
-  final pulumi.Input<String?>? destination;
+  final pulumi.Input<String?>? destination,
+
   /// Property destinationPort
-  final pulumi.Input<String?>? destinationPort;
+  final pulumi.Input<String?>? destinationPort,
+
   /// Property direction
-  final pulumi.Input<dynamic>? direction;
+  final pulumi.Input<dynamic>? direction,
+
   /// Property protocol
-  final pulumi.Input<dynamic>? protocol;
+  final pulumi.Input<dynamic>? protocol,
+
   /// Property source
-  final pulumi.Input<String?>? source;
+  final pulumi.Input<String?>? source,
+
   /// Property sourcePort
-  final pulumi.Input<String?>? sourcePort;
-
-  /// Creates a new [Header].
-  /// [destination] Property destination
-  /// [destinationPort] Property destinationPort
-  /// [direction] Property direction
-  /// [protocol] Property protocol
-  /// [source] Property source
-  /// [sourcePort] Property sourcePort
-  const Header({
-    this.destination,
-    this.destinationPort,
-    this.direction,
-    this.protocol,
-    this.source,
-    this.sourcePort,
-  });
-
+  final pulumi.Input<String?>? sourcePort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destination': ?destination,
@@ -44,14 +33,23 @@ class Header {
     };
   }
 
-  factory Header.fromMap(Map<String, dynamic> map) {
-    return Header(
-      destination: (() { final guardedValue = map['destination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationPort: (() { final guardedValue = map['destinationPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourcePort: (() { final guardedValue = map['sourcePort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeOptionalInput(
+        map['destination'],
+        pulumi.decodeString,
+      ),
+      destinationPort: pulumi.decodeOptionalInput(
+        map['destinationPort'],
+        pulumi.decodeString,
+      ),
+      direction: pulumi.decodeOptionalInput(map['direction'], (value) => value),
+      protocol: pulumi.decodeOptionalInput(map['protocol'], (value) => value),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
+      sourcePort: pulumi.decodeOptionalInput(
+        map['sourcePort'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

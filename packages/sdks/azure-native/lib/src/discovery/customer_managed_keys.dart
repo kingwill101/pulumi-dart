@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether or not to use a customer managed key when encrypting data at rest
-enum CustomerManagedKeys implements pulumi.PulumiEnum<String> {
+enum CustomerManagedKeys(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const CustomerManagedKeys(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CustomerManagedKeys fromValue(String value) {
-    for (final item in CustomerManagedKeys.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CustomerManagedKeys value: $value');
-  }
+  static CustomerManagedKeys fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown CustomerManagedKeys value: $value'),
+  };
 }

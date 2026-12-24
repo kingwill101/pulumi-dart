@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_binary_authorization.dart';
 import 'service_build_config.dart';
@@ -6866,30 +6867,41 @@ class Service extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Settings for the Binary Authorization feature.
   /// Structure is documented below.
   late final pulumi.Output<ServiceBinaryAuthorization?> binaryAuthorization;
+
   /// Configuration for building a Cloud Run function.
   /// Structure is documented below.
   late final pulumi.Output<ServiceBuildConfig?> buildConfig;
+
   /// Arbitrary identifier for the API client.
   late final pulumi.Output<String?> client;
+
   /// Arbitrary version identifier for the API client.
   late final pulumi.Output<String?> clientVersion;
+
   /// The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Service does not reach its Serving state. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceCondition>> conditions;
+
   /// The creation time.
   late final pulumi.Output<String> createTime;
+
   /// Email address of the authenticated creator.
   late final pulumi.Output<String> creator;
+
   /// One or more custom audiences that you want this service to support. Specify each custom audience as the full URL in a string. The custom audiences are encoded in the token and used to authenticate requests.
   /// For more information, see https://cloud.google.com/run/docs/configuring/custom-audiences.
   late final pulumi.Output<List<String>?> customAudiences;
+
   /// Disables public resolution of the default URI of this service.
   late final pulumi.Output<bool?> defaultUriDisabled;
+
   /// The deletion time.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -6897,6 +6909,7 @@ class Service extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the service. Defaults to true.
   /// When a`terraform destroy` or `pulumi up` would delete the service,
   /// the command will fail if this field is not set to false in Terraform state.
@@ -6904,16 +6917,22 @@ class Service extends pulumi.CustomResource {
   /// or `terraform destroy` that would delete the service will fail.
   /// When the field is set to false, deleting the service is allowed.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// User-provided description of the Service. This field currently has a 512-character limit.
   late final pulumi.Output<String?> description;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates.
   late final pulumi.Output<String> etag;
+
   /// For a deleted resource, the time after which it will be permanently deleted.
   late final pulumi.Output<String> expireTime;
+
   /// (Optional, Beta)
   /// The functional type of the Service. Declares the primary purpose of the workload so that it can be
   /// registered with [Agent Platform](https://cloud.google.com/run/docs/ai/agent-platform-features).
@@ -6922,15 +6941,20 @@ class Service extends pulumi.CustomResource {
   /// to `IDENTITY_TYPE_AGENT_IDENTITY`.
   /// Possible values are: `FUNCTIONAL_TYPE_AGENT`, `FUNCTIONAL_TYPE_MCP_SERVER`.
   late final pulumi.Output<String> functionalType;
+
   /// A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
   late final pulumi.Output<String> generation;
+
   /// Used to enable/disable IAP for the cloud-run service.
   late final pulumi.Output<bool?> iapEnabled;
+
   /// Provides the ingress settings for this Service. On output, returns the currently observed ingress settings, or INGRESS_TRAFFIC_UNSPECIFIED if no revision is active.
   /// Possible values are: `INGRESS_TRAFFIC_ALL`, `INGRESS_TRAFFIC_INTERNAL_ONLY`, `INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER`.
   late final pulumi.Output<String> ingress;
+
   /// Disables IAM permission check for run.routes.invoke for callers of this service. For more information, visit https://cloud.google.com/run/docs/securing/managing-access#invoker_check.
   late final pulumi.Output<bool?> invokerIamDisabled;
+
   /// Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component,
   /// environment, state, etc. For more information, visit https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels.
   /// Cloud Run API v2 does not support labels with  `run.googleapis.com`, `cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev` namespaces, and they will be rejected.
@@ -6938,65 +6962,87 @@ class Service extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Email address of the last authenticated modifier.
   late final pulumi.Output<String> lastModifier;
+
   /// Name of the last created revision. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   late final pulumi.Output<String> latestCreatedRevision;
+
   /// Name of the latest revision that is serving traffic. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   late final pulumi.Output<String> latestReadyRevision;
+
   /// The launch stage as defined by [Google Cloud Platform Launch Stages](https://cloud.google.com/products#product-launch-stages). Cloud Run supports ALPHA, BETA, and GA.
   /// If no value is specified, GA is assumed. Set the launch stage to a preview stage on input to allow use of preview features in that stage. On read (or output), describes whether the resource uses preview features.
   /// For example, if ALPHA is provided as input, but only BETA and GA-level features are used, this field will be BETA on output.
   /// Possible values are: `UNIMPLEMENTED`, `PRELAUNCH`, `EARLY_ACCESS`, `ALPHA`, `BETA`, `GA`, `DEPRECATED`.
   late final pulumi.Output<String> launchStage;
+
   /// The location of the cloud run service
   late final pulumi.Output<String> location;
+
   /// Settings for creating a Multi-Region Service. Make sure to use region = 'global' when using them. For more information, visit https://cloud.google.com/run/docs/multiple-regions#deploy
   /// Structure is documented below.
   late final pulumi.Output<ServiceMultiRegionSettings?> multiRegionSettings;
+
   /// Name of the Service.
   late final pulumi.Output<String> name;
+
   /// The generation of this Service currently serving traffic. See comments in reconciling for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
   late final pulumi.Output<String> observedGeneration;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Returns true if the Service is currently being acted upon by the system to bring it into the desired state.
   /// When a new Service is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Service to the desired serving state. This process is called reconciliation. While reconciliation is in process, observedGeneration, latest_ready_revison, trafficStatuses, and uri will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the serving state matches the Service, or there was an error, and reconciliation failed. This state can be found in terminalCondition.state.
   /// If reconciliation succeeded, the following fields will match: traffic and trafficStatuses, observedGeneration and generation, latestReadyRevision and latestCreatedRevision.
   /// If reconciliation failed, trafficStatuses, observedGeneration, and latestReadyRevision will have the state of the last serving revision, or empty for newly created Services. Additional information on the failure can be found in terminalCondition and conditions.
   late final pulumi.Output<bool> reconciling;
+
   /// Scaling settings that apply to the whole service
   /// Structure is documented below.
   late final pulumi.Output<ServiceScaling> scaling;
+
   /// Enables SSH access to the Service.
   late final pulumi.Output<bool?> sshEnabled;
+
   /// A map of resource manager tags.
   /// Resource manager tag keys and values have the same definition as resource manager tags.
   /// Keys must be in the format tagKeys/{tag_key_id}, and values are in the format tagValues/{tag_value_id}.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The template used to create revisions for this Service.
   /// Structure is documented below.
   late final pulumi.Output<ServiceTemplate> template;
+
   /// The Condition of this Service, containing its readiness status, and detailed error information in case it did not reach a serving state. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceTerminalCondition>> terminalConditions;
+
   /// Detailed status information for corresponding traffic targets. See comments in reconciling for additional information on reconciliation process in Cloud Run.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceTrafficStatus>> trafficStatuses;
+
   /// Specifies how to distribute traffic over a collection of Revisions belonging to the Service. If traffic is empty or not provided, defaults to 100% traffic to the latest Ready Revision.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceTraffic>> traffics;
+
   /// Server assigned unique identifier for the trigger. The value is a UUID4 string and guaranteed to remain unchanged until the resource is deleted.
   late final pulumi.Output<String> uid;
+
   /// The last-modified time.
   late final pulumi.Output<String> updateTime;
+
   /// (Output)
   /// Displays the target URI.
   late final pulumi.Output<String> uri;
+
   /// All URLs serving traffic for this Service.
   late final pulumi.Output<List<String>> urls;
 
@@ -7009,28 +7055,67 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrunv2/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    binaryAuthorization = registerOutput<ServiceBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    buildConfig = registerOutput<ServiceBuildConfig?>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:cloudrunv2/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<ServiceBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceBinaryAuthorization.fromMap),
+    );
+    buildConfig = registerOutput<ServiceBuildConfig?>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceBuildConfig.fromMap),
+    );
     client = registerOutput<String?>('client');
     clientVersion = registerOutput<String?>('clientVersion');
-    conditions = registerOutput<List<ServiceCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCondition>(guardedValue, (value) => ServiceCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<ServiceCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
-    customAudiences = registerOutput<List<String>?>('customAudiences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customAudiences = registerOutput<List<String>?>(
+      'customAudiences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultUriDisabled = registerOutput<bool?>('defaultUriDisabled');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
     functionalType = registerOutput<String>('functionalType');
@@ -7038,29 +7123,85 @@ class Service extends pulumi.CustomResource {
     iapEnabled = registerOutput<bool?>('iapEnabled');
     ingress = registerOutput<String>('ingress');
     invokerIamDisabled = registerOutput<bool?>('invokerIamDisabled');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifier = registerOutput<String>('lastModifier');
     latestCreatedRevision = registerOutput<String>('latestCreatedRevision');
     latestReadyRevision = registerOutput<String>('latestReadyRevision');
     launchStage = registerOutput<String>('launchStage');
     location = registerOutput<String>('location');
-    multiRegionSettings = registerOutput<ServiceMultiRegionSettings?>('multiRegionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMultiRegionSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiRegionSettings = registerOutput<ServiceMultiRegionSettings?>(
+      'multiRegionSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMultiRegionSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     observedGeneration = registerOutput<String>('observedGeneration');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    scaling = registerOutput<ServiceScaling>('scaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scaling = registerOutput<ServiceScaling>(
+      'scaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceScaling.fromMap),
+    );
     sshEnabled = registerOutput<bool?>('sshEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    template = registerOutput<ServiceTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    terminalConditions = registerOutput<List<ServiceTerminalCondition>>('terminalConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTerminalCondition>(guardedValue, (value) => ServiceTerminalCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    trafficStatuses = registerOutput<List<ServiceTrafficStatus>>('trafficStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTrafficStatus>(guardedValue, (value) => ServiceTrafficStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    traffics = registerOutput<List<ServiceTraffic>>('traffics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTraffic>(guardedValue, (value) => ServiceTraffic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    template = registerOutput<ServiceTemplate>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceTemplate.fromMap),
+    );
+    terminalConditions = registerOutput<List<ServiceTerminalCondition>>(
+      'terminalConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceTerminalCondition.fromMap),
+      ),
+    );
+    trafficStatuses = registerOutput<List<ServiceTrafficStatus>>(
+      'trafficStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTrafficStatus.fromMap),
+      ),
+    );
+    traffics = registerOutput<List<ServiceTraffic>>(
+      'traffics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTraffic.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     uri = registerOutput<String>('uri');
-    urls = registerOutput<List<String>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    urls = registerOutput<List<String>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Service] resource's state with the given [name] and [id].
@@ -7082,27 +7223,66 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudrunv2/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    binaryAuthorization = registerOutput<ServiceBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    buildConfig = registerOutput<ServiceBuildConfig?>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:cloudrunv2/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<ServiceBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceBinaryAuthorization.fromMap),
+    );
+    buildConfig = registerOutput<ServiceBuildConfig?>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceBuildConfig.fromMap),
+    );
     client = registerOutput<String?>('client');
     clientVersion = registerOutput<String?>('clientVersion');
-    conditions = registerOutput<List<ServiceCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCondition>(guardedValue, (value) => ServiceCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<ServiceCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
-    customAudiences = registerOutput<List<String>?>('customAudiences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customAudiences = registerOutput<List<String>?>(
+      'customAudiences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultUriDisabled = registerOutput<bool?>('defaultUriDisabled');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
     functionalType = registerOutput<String>('functionalType');
@@ -7110,29 +7290,85 @@ class Service extends pulumi.CustomResource {
     iapEnabled = registerOutput<bool?>('iapEnabled');
     ingress = registerOutput<String>('ingress');
     invokerIamDisabled = registerOutput<bool?>('invokerIamDisabled');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifier = registerOutput<String>('lastModifier');
     latestCreatedRevision = registerOutput<String>('latestCreatedRevision');
     latestReadyRevision = registerOutput<String>('latestReadyRevision');
     launchStage = registerOutput<String>('launchStage');
     location = registerOutput<String>('location');
-    multiRegionSettings = registerOutput<ServiceMultiRegionSettings?>('multiRegionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMultiRegionSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiRegionSettings = registerOutput<ServiceMultiRegionSettings?>(
+      'multiRegionSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMultiRegionSettings.fromMap),
+    );
     this.name = registerOutput<String>('name');
     observedGeneration = registerOutput<String>('observedGeneration');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    scaling = registerOutput<ServiceScaling>('scaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scaling = registerOutput<ServiceScaling>(
+      'scaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceScaling.fromMap),
+    );
     sshEnabled = registerOutput<bool?>('sshEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    template = registerOutput<ServiceTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    terminalConditions = registerOutput<List<ServiceTerminalCondition>>('terminalConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTerminalCondition>(guardedValue, (value) => ServiceTerminalCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    trafficStatuses = registerOutput<List<ServiceTrafficStatus>>('trafficStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTrafficStatus>(guardedValue, (value) => ServiceTrafficStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    traffics = registerOutput<List<ServiceTraffic>>('traffics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTraffic>(guardedValue, (value) => ServiceTraffic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    template = registerOutput<ServiceTemplate>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceTemplate.fromMap),
+    );
+    terminalConditions = registerOutput<List<ServiceTerminalCondition>>(
+      'terminalConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceTerminalCondition.fromMap),
+      ),
+    );
+    trafficStatuses = registerOutput<List<ServiceTrafficStatus>>(
+      'trafficStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTrafficStatus.fromMap),
+      ),
+    );
+    traffics = registerOutput<List<ServiceTraffic>>(
+      'traffics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTraffic.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     uri = registerOutput<String>('uri');
-    urls = registerOutput<List<String>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    urls = registerOutput<List<String>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Service] resource.
@@ -7142,25 +7378,64 @@ class Service extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    binaryAuthorization = registerOutput<ServiceBinaryAuthorization?>('binaryAuthorization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceBinaryAuthorization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    buildConfig = registerOutput<ServiceBuildConfig?>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    binaryAuthorization = registerOutput<ServiceBinaryAuthorization?>(
+      'binaryAuthorization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceBinaryAuthorization.fromMap),
+    );
+    buildConfig = registerOutput<ServiceBuildConfig?>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceBuildConfig.fromMap),
+    );
     client = registerOutput<String?>('client');
     clientVersion = registerOutput<String?>('clientVersion');
-    conditions = registerOutput<List<ServiceCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceCondition>(guardedValue, (value) => ServiceCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<ServiceCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceCondition.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
-    customAudiences = registerOutput<List<String>?>('customAudiences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customAudiences = registerOutput<List<String>?>(
+      'customAudiences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultUriDisabled = registerOutput<bool?>('defaultUriDisabled');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     description = registerOutput<String?>('description');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
     expireTime = registerOutput<String>('expireTime');
     functionalType = registerOutput<String>('functionalType');
@@ -7168,28 +7443,84 @@ class Service extends pulumi.CustomResource {
     iapEnabled = registerOutput<bool?>('iapEnabled');
     ingress = registerOutput<String>('ingress');
     invokerIamDisabled = registerOutput<bool?>('invokerIamDisabled');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lastModifier = registerOutput<String>('lastModifier');
     latestCreatedRevision = registerOutput<String>('latestCreatedRevision');
     latestReadyRevision = registerOutput<String>('latestReadyRevision');
     launchStage = registerOutput<String>('launchStage');
     location = registerOutput<String>('location');
-    multiRegionSettings = registerOutput<ServiceMultiRegionSettings?>('multiRegionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMultiRegionSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    multiRegionSettings = registerOutput<ServiceMultiRegionSettings?>(
+      'multiRegionSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMultiRegionSettings.fromMap),
+    );
+    name = registerOutput<String>('name');
     observedGeneration = registerOutput<String>('observedGeneration');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    scaling = registerOutput<ServiceScaling>('scaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scaling = registerOutput<ServiceScaling>(
+      'scaling',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceScaling.fromMap),
+    );
     sshEnabled = registerOutput<bool?>('sshEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    template = registerOutput<ServiceTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    terminalConditions = registerOutput<List<ServiceTerminalCondition>>('terminalConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTerminalCondition>(guardedValue, (value) => ServiceTerminalCondition.fromMap((value as Map).cast<String, dynamic>())); });
-    trafficStatuses = registerOutput<List<ServiceTrafficStatus>>('trafficStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTrafficStatus>(guardedValue, (value) => ServiceTrafficStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    traffics = registerOutput<List<ServiceTraffic>>('traffics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceTraffic>(guardedValue, (value) => ServiceTraffic.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    template = registerOutput<ServiceTemplate>(
+      'template',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceTemplate.fromMap),
+    );
+    terminalConditions = registerOutput<List<ServiceTerminalCondition>>(
+      'terminalConditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceTerminalCondition.fromMap),
+      ),
+    );
+    trafficStatuses = registerOutput<List<ServiceTrafficStatus>>(
+      'trafficStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTrafficStatus.fromMap),
+      ),
+    );
+    traffics = registerOutput<List<ServiceTraffic>>(
+      'traffics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceTraffic.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     uri = registerOutput<String>('uri');
-    urls = registerOutput<List<String>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    urls = registerOutput<List<String>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

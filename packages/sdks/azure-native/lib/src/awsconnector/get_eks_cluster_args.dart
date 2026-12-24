@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEksCluster.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_eks_cluster_args_doc}
-class GetEksClusterArgs {
+class const GetEksClusterArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetEksClusterArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetEksClusterArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory GetEksClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetEksClusterArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

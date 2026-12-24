@@ -1,20 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   externalTaskTypeUnspecified("EXTERNAL_TASK_TYPE_UNSPECIFIED"),
   normalTask("NORMAL_TASK"),
   errorTask("ERROR_TASK");
 
-  const EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType fromValue(String value) {
-    for (final item in EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType value: $value');
-  }
+  static EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType
+  fromValue(String value) => switch (value) {
+    "EXTERNAL_TASK_TYPE_UNSPECIFIED" => .externalTaskTypeUnspecified,
+    "NORMAL_TASK" => .normalTask,
+    "ERROR_TASK" => .errorTask,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmFrontendsEventbusProtoTaskConfigExternalTaskType value: $value',
+    ),
+  };
 }

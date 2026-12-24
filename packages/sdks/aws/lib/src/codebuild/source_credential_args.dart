@@ -6,37 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SourceCredential.
 /// {@endtemplate}
 /// {@macro pulumi_codebuild_source_credential_source_credential_args_doc}
-class SourceCredentialArgs {
+class const SourceCredentialArgs({
   /// The type of authentication used to connect to a GitHub, GitHub Enterprise, or Bitbucket
   /// repository. Valid values are `BASIC_AUTH`,
   /// `PERSONAL_ACCESS_TOKEN`, `CODECONNECTIONS`, and `SECRETS_MANAGER`. An OAuth connection is not supported by the API.
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The source provider used for this project.
-  final pulumi.Input<String> serverType;
+  required final pulumi.Input<String> serverType,
+
   /// For a GitHub and GitHub Enterprise, this is the personal access token. For Bitbucket, this is the
   /// app password. When using an AWS CodeStar connection (`authType = "CODECONNECTIONS")`, this is an AWS CodeStar
   /// Connection ARN.
-  final pulumi.Input<String> token;
+  required final pulumi.Input<String> token,
+
   /// The Bitbucket username when the authType is `BASIC_AUTH`. This parameter is not valid for
   /// other types of source providers or connections.
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [SourceCredentialArgs].
-  /// [authType] The type of authentication used to connect to a GitHub, GitHub Enterprise, or Bitbucket
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serverType] The source provider used for this project.
-  /// [token] For a GitHub and GitHub Enterprise, this is the personal access token. For Bitbucket, this is the
-  /// [userName] The Bitbucket username when the authType is `BASIC_AUTH`. This parameter is not valid for
-  const SourceCredentialArgs({
-    required this.authType,
-    this.region,
-    required this.serverType,
-    required this.token,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authType': authType,
@@ -47,13 +37,16 @@ class SourceCredentialArgs {
     };
   }
 
-  factory SourceCredentialArgs.fromMap(Map<String, dynamic> map) {
-    return SourceCredentialArgs(
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverType: pulumi.Input.fromValue(map['serverType'] as String),
-      token: pulumi.Input.fromValue(map['token'] as String),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serverType: pulumi.decodeInput(map['serverType'], pulumi.decodeString),
+      token: pulumi.decodeInput(map['token'], pulumi.decodeString),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

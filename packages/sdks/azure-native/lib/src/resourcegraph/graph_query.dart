@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'graph_query_args.dart';
 import 'system_data_response.dart';
 
@@ -170,24 +171,34 @@ import 'system_data_response.dart';
 class GraphQuery extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The description of a graph query.
   late final pulumi.Output<String?> description;
+
   /// This will be used to handle Optimistic Concurrency. If not present, it will always overwrite the existing resource without checking conflict.
   late final pulumi.Output<String?> etag;
+
   /// The location of the resource
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// KQL query that will be graph.
   late final pulumi.Output<String> query;
+
   /// Enum indicating a type of graph query.
   late final pulumi.Output<String> resultKind;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Date and time in UTC of the last modification that was made to this graph query definition.
   late final pulumi.Output<String> timeModified;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -200,11 +211,11 @@ class GraphQuery extends pulumi.CustomResource {
     GraphQueryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:resourcegraph:GraphQuery',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:resourcegraph:GraphQuery',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
@@ -212,8 +223,18 @@ class GraphQuery extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     query = registerOutput<String>('query');
     resultKind = registerOutput<String>('resultKind');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeModified = registerOutput<String>('timeModified');
     type = registerOutput<String>('type');
   }
@@ -231,11 +252,21 @@ class GraphQuery extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     etag = registerOutput<String?>('etag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     query = registerOutput<String>('query');
     resultKind = registerOutput<String>('resultKind');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeModified = registerOutput<String>('timeModified');
     type = registerOutput<String>('type');
   }

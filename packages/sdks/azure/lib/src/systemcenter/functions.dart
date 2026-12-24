@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_virtual_machine_manager_inventory_items_args.dart';
 import 'get_virtual_machine_manager_inventory_items_result.dart';
 
@@ -122,7 +123,8 @@ import 'get_virtual_machine_manager_inventory_items_result.dart';
 /// * `Microsoft.ScVmm` - 2023-10-07
 /// [args] Arguments passed to this invoke. {@macro pulumi_systemcenter_get_virtual_machine_manager_inventory_items_get_virtual_machine_manager_inventory_items_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVirtualMachineManagerInventoryItemsResult> getVirtualMachineManagerInventoryItems(
+Future<GetVirtualMachineManagerInventoryItemsResult>
+getVirtualMachineManagerInventoryItems(
   GetVirtualMachineManagerInventoryItemsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -135,13 +137,16 @@ Future<GetVirtualMachineManagerInventoryItemsResult> getVirtualMachineManagerInv
   return GetVirtualMachineManagerInventoryItemsResult.fromMap(result);
 }
 
-pulumi.Output<GetVirtualMachineManagerInventoryItemsResult> getVirtualMachineManagerInventoryItemsOutput(
+pulumi.Output<GetVirtualMachineManagerInventoryItemsResult>
+getVirtualMachineManagerInventoryItemsOutput(
   GetVirtualMachineManagerInventoryItemsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:systemcenter/getVirtualMachineManagerInventoryItems:getVirtualMachineManagerInventoryItems',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineManagerInventoryItemsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:systemcenter/getVirtualMachineManagerInventoryItems:getVirtualMachineManagerInventoryItems',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineManagerInventoryItemsResult.fromMap);
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContainerGroupProfile.
 /// {@endtemplate}
 /// {@macro pulumi_containerinstance_get_container_group_profile_args_doc}
-class GetContainerGroupProfileArgs {
+class const GetContainerGroupProfileArgs({
   /// The name of the container group profile.
-  final pulumi.Input<String> containerGroupProfileName;
+  required final pulumi.Input<String> containerGroupProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetContainerGroupProfileArgs].
-  /// [containerGroupProfileName] The name of the container group profile.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetContainerGroupProfileArgs({
-    required this.containerGroupProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerGroupProfileName': containerGroupProfileName,
@@ -27,10 +20,16 @@ class GetContainerGroupProfileArgs {
     };
   }
 
-  factory GetContainerGroupProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetContainerGroupProfileArgs(
-      containerGroupProfileName: pulumi.Input.fromValue(map['containerGroupProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerGroupProfileName: pulumi.decodeInput(
+        map['containerGroupProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

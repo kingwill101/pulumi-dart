@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_insights_analysis_alternate_path_hint.dart';
 import 'network_insights_analysis_args.dart';
 import 'network_insights_analysis_explanation.dart';
@@ -166,37 +167,56 @@ import 'network_insights_analysis_state.dart';
 /// ```
 class NetworkInsightsAnalysis extends pulumi.CustomResource {
   /// Potential intermediate components of a feasible path. Described below.
-  late final pulumi.Output<List<NetworkInsightsAnalysisAlternatePathHint>> alternatePathHints;
+  late final pulumi.Output<List<NetworkInsightsAnalysisAlternatePathHint>>
+  alternatePathHints;
+
   /// ARN of the Network Insights Analysis.
   late final pulumi.Output<String> arn;
+
   /// Explanation codes for an unreachable path. See the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Explanation.html) for details.
-  late final pulumi.Output<List<NetworkInsightsAnalysisExplanation>> explanations;
+  late final pulumi.Output<List<NetworkInsightsAnalysisExplanation>>
+  explanations;
+
   /// A list of ARNs for resources the path must traverse.
   late final pulumi.Output<List<String>?> filterInArns;
+
   /// The components in the path from source to destination. See the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_PathComponent.html) for details.
-  late final pulumi.Output<List<NetworkInsightsAnalysisForwardPathComponent>> forwardPathComponents;
+  late final pulumi.Output<List<NetworkInsightsAnalysisForwardPathComponent>>
+  forwardPathComponents;
+
   /// ID of the Network Insights Path to run an analysis on.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> networkInsightsPathId;
+
   /// Set to `true` if the destination was reachable.
   late final pulumi.Output<bool> pathFound;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The components in the path from destination to source. See the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_PathComponent.html) for details.
-  late final pulumi.Output<List<NetworkInsightsAnalysisReturnPathComponent>> returnPathComponents;
+  late final pulumi.Output<List<NetworkInsightsAnalysisReturnPathComponent>>
+  returnPathComponents;
+
   /// The date/time the analysis was started.
   late final pulumi.Output<String> startDate;
+
   /// The status of the analysis. `succeeded` means the analysis was completed, not that a path was found, for that see `pathFound`.
   late final pulumi.Output<String> status;
+
   /// A message to provide more context when the `status` is `failed`.
   late final pulumi.Output<String> statusMessage;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// If enabled, the resource will wait for the Network Insights Analysis status to change to `succeeded` or `failed`. Setting this to `false` will skip the process. Default: `true`.
   late final pulumi.Output<bool?> waitForCompletion;
+
   /// The warning message.
   late final pulumi.Output<String> warningMessage;
 
@@ -209,25 +229,82 @@ class NetworkInsightsAnalysis extends pulumi.CustomResource {
     NetworkInsightsAnalysisArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInsightsAnalysis:NetworkInsightsAnalysis',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    alternatePathHints = registerOutput<List<NetworkInsightsAnalysisAlternatePathHint>>('alternatePathHints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisAlternatePathHint>(guardedValue, (value) => NetworkInsightsAnalysisAlternatePathHint.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ec2/networkInsightsAnalysis:NetworkInsightsAnalysis',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    alternatePathHints =
+        registerOutput<List<NetworkInsightsAnalysisAlternatePathHint>>(
+          'alternatePathHints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisAlternatePathHint.fromMap,
+            ),
+          ),
+        );
     arn = registerOutput<String>('arn');
-    explanations = registerOutput<List<NetworkInsightsAnalysisExplanation>>('explanations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisExplanation>(guardedValue, (value) => NetworkInsightsAnalysisExplanation.fromMap((value as Map).cast<String, dynamic>())); });
-    filterInArns = registerOutput<List<String>?>('filterInArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    forwardPathComponents = registerOutput<List<NetworkInsightsAnalysisForwardPathComponent>>('forwardPathComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisForwardPathComponent>(guardedValue, (value) => NetworkInsightsAnalysisForwardPathComponent.fromMap((value as Map).cast<String, dynamic>())); });
+    explanations = registerOutput<List<NetworkInsightsAnalysisExplanation>>(
+      'explanations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAnalysisExplanation.fromMap,
+        ),
+      ),
+    );
+    filterInArns = registerOutput<List<String>?>(
+      'filterInArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    forwardPathComponents =
+        registerOutput<List<NetworkInsightsAnalysisForwardPathComponent>>(
+          'forwardPathComponents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisForwardPathComponent.fromMap,
+            ),
+          ),
+        );
     networkInsightsPathId = registerOutput<String>('networkInsightsPathId');
     pathFound = registerOutput<bool>('pathFound');
     region = registerOutput<String>('region');
-    returnPathComponents = registerOutput<List<NetworkInsightsAnalysisReturnPathComponent>>('returnPathComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisReturnPathComponent>(guardedValue, (value) => NetworkInsightsAnalysisReturnPathComponent.fromMap((value as Map).cast<String, dynamic>())); });
+    returnPathComponents =
+        registerOutput<List<NetworkInsightsAnalysisReturnPathComponent>>(
+          'returnPathComponents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisReturnPathComponent.fromMap,
+            ),
+          ),
+        );
     startDate = registerOutput<String>('startDate');
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     waitForCompletion = registerOutput<bool?>('waitForCompletion');
     warningMessage = registerOutput<String>('warningMessage');
   }
@@ -251,25 +328,82 @@ class NetworkInsightsAnalysis extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/networkInsightsAnalysis:NetworkInsightsAnalysis',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    alternatePathHints = registerOutput<List<NetworkInsightsAnalysisAlternatePathHint>>('alternatePathHints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisAlternatePathHint>(guardedValue, (value) => NetworkInsightsAnalysisAlternatePathHint.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ec2/networkInsightsAnalysis:NetworkInsightsAnalysis',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    alternatePathHints =
+        registerOutput<List<NetworkInsightsAnalysisAlternatePathHint>>(
+          'alternatePathHints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisAlternatePathHint.fromMap,
+            ),
+          ),
+        );
     arn = registerOutput<String>('arn');
-    explanations = registerOutput<List<NetworkInsightsAnalysisExplanation>>('explanations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisExplanation>(guardedValue, (value) => NetworkInsightsAnalysisExplanation.fromMap((value as Map).cast<String, dynamic>())); });
-    filterInArns = registerOutput<List<String>?>('filterInArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    forwardPathComponents = registerOutput<List<NetworkInsightsAnalysisForwardPathComponent>>('forwardPathComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisForwardPathComponent>(guardedValue, (value) => NetworkInsightsAnalysisForwardPathComponent.fromMap((value as Map).cast<String, dynamic>())); });
+    explanations = registerOutput<List<NetworkInsightsAnalysisExplanation>>(
+      'explanations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAnalysisExplanation.fromMap,
+        ),
+      ),
+    );
+    filterInArns = registerOutput<List<String>?>(
+      'filterInArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    forwardPathComponents =
+        registerOutput<List<NetworkInsightsAnalysisForwardPathComponent>>(
+          'forwardPathComponents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisForwardPathComponent.fromMap,
+            ),
+          ),
+        );
     networkInsightsPathId = registerOutput<String>('networkInsightsPathId');
     pathFound = registerOutput<bool>('pathFound');
     region = registerOutput<String>('region');
-    returnPathComponents = registerOutput<List<NetworkInsightsAnalysisReturnPathComponent>>('returnPathComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisReturnPathComponent>(guardedValue, (value) => NetworkInsightsAnalysisReturnPathComponent.fromMap((value as Map).cast<String, dynamic>())); });
+    returnPathComponents =
+        registerOutput<List<NetworkInsightsAnalysisReturnPathComponent>>(
+          'returnPathComponents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisReturnPathComponent.fromMap,
+            ),
+          ),
+        );
     startDate = registerOutput<String>('startDate');
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     waitForCompletion = registerOutput<bool?>('waitForCompletion');
     warningMessage = registerOutput<String>('warningMessage');
   }
@@ -283,20 +417,77 @@ class NetworkInsightsAnalysis extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    alternatePathHints = registerOutput<List<NetworkInsightsAnalysisAlternatePathHint>>('alternatePathHints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisAlternatePathHint>(guardedValue, (value) => NetworkInsightsAnalysisAlternatePathHint.fromMap((value as Map).cast<String, dynamic>())); });
+    alternatePathHints =
+        registerOutput<List<NetworkInsightsAnalysisAlternatePathHint>>(
+          'alternatePathHints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisAlternatePathHint.fromMap,
+            ),
+          ),
+        );
     arn = registerOutput<String>('arn');
-    explanations = registerOutput<List<NetworkInsightsAnalysisExplanation>>('explanations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisExplanation>(guardedValue, (value) => NetworkInsightsAnalysisExplanation.fromMap((value as Map).cast<String, dynamic>())); });
-    filterInArns = registerOutput<List<String>?>('filterInArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    forwardPathComponents = registerOutput<List<NetworkInsightsAnalysisForwardPathComponent>>('forwardPathComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisForwardPathComponent>(guardedValue, (value) => NetworkInsightsAnalysisForwardPathComponent.fromMap((value as Map).cast<String, dynamic>())); });
+    explanations = registerOutput<List<NetworkInsightsAnalysisExplanation>>(
+      'explanations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkInsightsAnalysisExplanation.fromMap,
+        ),
+      ),
+    );
+    filterInArns = registerOutput<List<String>?>(
+      'filterInArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    forwardPathComponents =
+        registerOutput<List<NetworkInsightsAnalysisForwardPathComponent>>(
+          'forwardPathComponents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisForwardPathComponent.fromMap,
+            ),
+          ),
+        );
     networkInsightsPathId = registerOutput<String>('networkInsightsPathId');
     pathFound = registerOutput<bool>('pathFound');
     region = registerOutput<String>('region');
-    returnPathComponents = registerOutput<List<NetworkInsightsAnalysisReturnPathComponent>>('returnPathComponents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInsightsAnalysisReturnPathComponent>(guardedValue, (value) => NetworkInsightsAnalysisReturnPathComponent.fromMap((value as Map).cast<String, dynamic>())); });
+    returnPathComponents =
+        registerOutput<List<NetworkInsightsAnalysisReturnPathComponent>>(
+          'returnPathComponents',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInsightsAnalysisReturnPathComponent.fromMap,
+            ),
+          ),
+        );
     startDate = registerOutput<String>('startDate');
     status = registerOutput<String>('status');
     statusMessage = registerOutput<String>('statusMessage');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     waitForCompletion = registerOutput<bool?>('waitForCompletion');
     warningMessage = registerOutput<String>('warningMessage');
   }

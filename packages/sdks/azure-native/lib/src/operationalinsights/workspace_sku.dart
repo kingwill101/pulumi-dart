@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU (tier) of a workspace.
-class WorkspaceSku {
+class const WorkspaceSku({
   /// The capacity reservation level in GB for this workspace, when CapacityReservation sku is selected.
-  final pulumi.Input<int?>? capacityReservationLevel;
+  final pulumi.Input<int?>? capacityReservationLevel,
+
   /// The name of the SKU.
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [WorkspaceSku].
-  /// [capacityReservationLevel] The capacity reservation level in GB for this workspace, when CapacityReservation sku is selected.
-  /// [name] The name of the SKU.
-  const WorkspaceSku({
-    this.capacityReservationLevel,
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityReservationLevel': ?capacityReservationLevel,
@@ -24,10 +17,13 @@ class WorkspaceSku {
     };
   }
 
-  factory WorkspaceSku.fromMap(Map<String, dynamic> map) {
-    return WorkspaceSku(
-      capacityReservationLevel: (() { final guardedValue = map['capacityReservationLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityReservationLevel: pulumi.decodeOptionalInput(
+        map['capacityReservationLevel'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeInput(map['name'], (value) => value),
     );
   }
 }

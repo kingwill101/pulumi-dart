@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentAgentGuardrailConfiguration {
+class const AgentAgentGuardrailConfiguration({
   /// Unique identifier of the guardrail.
-  final pulumi.Input<String> guardrailIdentifier;
+  required final pulumi.Input<String> guardrailIdentifier,
+
   /// Version of the guardrail.
-  final pulumi.Input<String> guardrailVersion;
-
-  /// Creates a new [AgentAgentGuardrailConfiguration].
-  /// [guardrailIdentifier] Unique identifier of the guardrail.
-  /// [guardrailVersion] Version of the guardrail.
-  const AgentAgentGuardrailConfiguration({
-    required this.guardrailIdentifier,
-    required this.guardrailVersion,
-  });
-
+  required final pulumi.Input<String> guardrailVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'guardrailIdentifier': guardrailIdentifier,
@@ -23,10 +16,16 @@ class AgentAgentGuardrailConfiguration {
     };
   }
 
-  factory AgentAgentGuardrailConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentAgentGuardrailConfiguration(
-      guardrailIdentifier: pulumi.Input.fromValue(map['guardrailIdentifier'] as String),
-      guardrailVersion: pulumi.Input.fromValue(map['guardrailVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guardrailIdentifier: pulumi.decodeInput(
+        map['guardrailIdentifier'],
+        pulumi.decodeString,
+      ),
+      guardrailVersion: pulumi.decodeInput(
+        map['guardrailVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

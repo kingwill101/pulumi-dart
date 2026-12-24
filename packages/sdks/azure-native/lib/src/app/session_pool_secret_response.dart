@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Secret definition.
-class SessionPoolSecretResponse {
+class const SessionPoolSecretResponse({
   /// Secret Name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SessionPoolSecretResponse].
-  /// [name] Secret Name.
-  const SessionPoolSecretResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory SessionPoolSecretResponse.fromMap(Map<String, dynamic> map) {
-    return SessionPoolSecretResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

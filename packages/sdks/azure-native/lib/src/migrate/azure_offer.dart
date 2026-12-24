@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the Azure offer code.
-enum AzureOffer implements pulumi.PulumiEnum<String> {
+enum AzureOffer(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   msazr0003P("MSAZR0003P"),
   msazr0023P("MSAZR0023P"),
@@ -14,16 +15,18 @@ enum AzureOffer implements pulumi.PulumiEnum<String> {
   savingsPlan1Year("SavingsPlan1Year"),
   savingsPlan3Year("SavingsPlan3Year");
 
-  const AzureOffer(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureOffer fromValue(String value) {
-    for (final item in AzureOffer.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureOffer value: $value');
-  }
+  static AzureOffer fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "MSAZR0003P" => .msazr0003P,
+    "MSAZR0023P" => .msazr0023P,
+    "MSMCAZR0044P" => .msmcazr0044P,
+    "MSMCAZR0059P" => .msmcazr0059P,
+    "MSMCAZR0060P" => .msmcazr0060P,
+    "MSMCAZR0063P" => .msmcazr0063P,
+    "MSAZRUSGOV0003P" => .msazrusgov0003P,
+    "EA" => .eA,
+    "SavingsPlan1Year" => .savingsPlan1Year,
+    "SavingsPlan3Year" => .savingsPlan3Year,
+    _ => throw ArgumentError('Unknown AzureOffer value: $value'),
+  };
 }

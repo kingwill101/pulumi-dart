@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Stage configuration for Pipeline input stage.
-class PipelineInput {
+class const PipelineInput({
   /// Description for stage.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Next stage in the pipeline.
-  final pulumi.Input<List<String>> next;
+  required final pulumi.Input<List<String>> next,
+
   /// ARM resource type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PipelineInput].
-  /// [description] Description for stage.
-  /// [next] Next stage in the pipeline.
-  /// [type] ARM resource type.
-  const PipelineInput({
-    this.description,
-    required this.next,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,17 @@ class PipelineInput {
     };
   }
 
-  factory PipelineInput.fromMap(Map<String, dynamic> map) {
-    return PipelineInput(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      next: pulumi.Input.fromValue((map['next'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      next: pulumi.decodeInput(
+        map['next'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

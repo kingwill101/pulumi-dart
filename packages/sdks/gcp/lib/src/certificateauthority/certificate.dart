@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_certificate_description.dart';
 import 'certificate_config.dart';
@@ -5637,21 +5638,27 @@ class Certificate extends pulumi.CustomResource {
   /// argument `pool` should be set to `projects/my-project/locations/us-central1/caPools/my-pool`, argument `certificateAuthority`
   /// should be set to `my-ca`.
   late final pulumi.Output<String?> certificateAuthority;
+
   /// Output only. Details regarding the revocation of this Certificate. This Certificate is considered revoked if and only if this field is present.
   /// Structure is documented below.
-  late final pulumi.Output<List<CertificateCertificateDescription>> certificateDescriptions;
+  late final pulumi.Output<List<CertificateCertificateDescription>>
+  certificateDescriptions;
+
   /// The resource name for a CertificateTemplate used to issue this certificate,
   /// in the format `projects/*/locations/*/certificateTemplates/*`. If this is specified,
   /// the caller must have the necessary permission to use this template. If this is
   /// omitted, no template will be used. This template must be in the same location
   /// as the Certificate.
   late final pulumi.Output<String?> certificateTemplate;
+
   /// The config used to create a self-signed X.509 certificate or CSR.
   /// Structure is documented below.
   late final pulumi.Output<CertificateConfig?> config;
+
   /// The time that this resource was created on the server.
   /// This is in RFC3339 text format.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -5659,46 +5666,61 @@ class Certificate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The resource name of the issuing CertificateAuthority in the format `projects/*/locations/*/caPools/*/certificateAuthorities/*`.
   late final pulumi.Output<String> issuerCertificateAuthority;
+
   /// Labels with user-defined metadata to apply to this resource.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The desired lifetime of the CA certificate. Used to create the "notBeforeTime" and
   /// "notAfterTime" fields inside an X.509 certificate. A duration in seconds with up to nine
   /// fractional digits, terminated by 's'. Example: "3.5s".
   late final pulumi.Output<String?> lifetime;
+
   /// Location of the Certificate. A full list of valid locations can be found by
   /// running `gcloud privateca locations list`.
   late final pulumi.Output<String> location;
+
   /// The name for this Certificate.
   late final pulumi.Output<String> name;
+
   /// Output only. The pem-encoded, signed X.509 certificate.
   late final pulumi.Output<String> pemCertificate;
+
   /// The chain that may be used to verify the X.509 certificate. Expected to be in issuer-to-root order according to RFC 5246.
   late final pulumi.Output<List<String>> pemCertificateChains;
+
   /// Immutable. A pem-encoded X.509 certificate signing request (CSR).
   late final pulumi.Output<String?> pemCsr;
+
   /// The name of the CaPool this Certificate belongs to.
   late final pulumi.Output<String> pool;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The requested notBeforeTime of this Certificate. This field may only be set
   /// if the allowRequesterSpecifiedNotBeforeTime field is set to true for the
   /// issuing CaPool.
   late final pulumi.Output<String?> requestedNotBeforeTime;
+
   /// Output only. Details regarding the revocation of this Certificate. This Certificate is
   /// considered revoked if and only if this field is present.
   /// Structure is documented below.
   late final pulumi.Output<List<CertificateRevocationDetail>> revocationDetails;
+
   /// Output only. The time at which this CertificateAuthority was updated.
   /// This is in RFC3339 text format.
   late final pulumi.Output<String> updateTime;
@@ -5712,32 +5734,81 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:certificateauthority/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:certificateauthority/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     certificateAuthority = registerOutput<String?>('certificateAuthority');
-    certificateDescriptions = registerOutput<List<CertificateCertificateDescription>>('certificateDescriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateCertificateDescription>(guardedValue, (value) => CertificateCertificateDescription.fromMap((value as Map).cast<String, dynamic>())); });
+    certificateDescriptions =
+        registerOutput<List<CertificateCertificateDescription>>(
+          'certificateDescriptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificateCertificateDescription.fromMap,
+            ),
+          ),
+        );
     certificateTemplate = registerOutput<String?>('certificateTemplate');
-    config = registerOutput<CertificateConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<CertificateConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CertificateConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    issuerCertificateAuthority = registerOutput<String>('issuerCertificateAuthority');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    issuerCertificateAuthority = registerOutput<String>(
+      'issuerCertificateAuthority',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lifetime = registerOutput<String?>('lifetime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     pemCertificate = registerOutput<String>('pemCertificate');
-    pemCertificateChains = registerOutput<List<String>>('pemCertificateChains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pemCertificateChains = registerOutput<List<String>>(
+      'pemCertificateChains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     pemCsr = registerOutput<String?>('pemCsr');
     pool = registerOutput<String>('pool');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requestedNotBeforeTime = registerOutput<String?>('requestedNotBeforeTime');
-    revocationDetails = registerOutput<List<CertificateRevocationDetail>>('revocationDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateRevocationDetail>(guardedValue, (value) => CertificateRevocationDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    revocationDetails = registerOutput<List<CertificateRevocationDetail>>(
+      'revocationDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRevocationDetail.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -5760,31 +5831,80 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:certificateauthority/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:certificateauthority/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateAuthority = registerOutput<String?>('certificateAuthority');
-    certificateDescriptions = registerOutput<List<CertificateCertificateDescription>>('certificateDescriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateCertificateDescription>(guardedValue, (value) => CertificateCertificateDescription.fromMap((value as Map).cast<String, dynamic>())); });
+    certificateDescriptions =
+        registerOutput<List<CertificateCertificateDescription>>(
+          'certificateDescriptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificateCertificateDescription.fromMap,
+            ),
+          ),
+        );
     certificateTemplate = registerOutput<String?>('certificateTemplate');
-    config = registerOutput<CertificateConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<CertificateConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CertificateConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    issuerCertificateAuthority = registerOutput<String>('issuerCertificateAuthority');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    issuerCertificateAuthority = registerOutput<String>(
+      'issuerCertificateAuthority',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lifetime = registerOutput<String?>('lifetime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     pemCertificate = registerOutput<String>('pemCertificate');
-    pemCertificateChains = registerOutput<List<String>>('pemCertificateChains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pemCertificateChains = registerOutput<List<String>>(
+      'pemCertificateChains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     pemCsr = registerOutput<String?>('pemCsr');
     pool = registerOutput<String>('pool');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requestedNotBeforeTime = registerOutput<String?>('requestedNotBeforeTime');
-    revocationDetails = registerOutput<List<CertificateRevocationDetail>>('revocationDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateRevocationDetail>(guardedValue, (value) => CertificateRevocationDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    revocationDetails = registerOutput<List<CertificateRevocationDetail>>(
+      'revocationDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRevocationDetail.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -5795,29 +5915,78 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     certificateAuthority = registerOutput<String?>('certificateAuthority');
-    certificateDescriptions = registerOutput<List<CertificateCertificateDescription>>('certificateDescriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateCertificateDescription>(guardedValue, (value) => CertificateCertificateDescription.fromMap((value as Map).cast<String, dynamic>())); });
+    certificateDescriptions =
+        registerOutput<List<CertificateCertificateDescription>>(
+          'certificateDescriptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificateCertificateDescription.fromMap,
+            ),
+          ),
+        );
     certificateTemplate = registerOutput<String?>('certificateTemplate');
-    config = registerOutput<CertificateConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CertificateConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<CertificateConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CertificateConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    issuerCertificateAuthority = registerOutput<String>('issuerCertificateAuthority');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    issuerCertificateAuthority = registerOutput<String>(
+      'issuerCertificateAuthority',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     lifetime = registerOutput<String?>('lifetime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     pemCertificate = registerOutput<String>('pemCertificate');
-    pemCertificateChains = registerOutput<List<String>>('pemCertificateChains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pemCertificateChains = registerOutput<List<String>>(
+      'pemCertificateChains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     pemCsr = registerOutput<String?>('pemCsr');
     pool = registerOutput<String>('pool');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requestedNotBeforeTime = registerOutput<String?>('requestedNotBeforeTime');
-    revocationDetails = registerOutput<List<CertificateRevocationDetail>>('revocationDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateRevocationDetail>(guardedValue, (value) => CertificateRevocationDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    revocationDetails = registerOutput<List<CertificateRevocationDetail>>(
+      'revocationDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateRevocationDetail.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

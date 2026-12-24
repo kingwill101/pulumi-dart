@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionBackendService.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_region_backend_service_compute_beta_args_doc}
-class GetRegionBackendServiceComputeBetaArgs {
-  final pulumi.Input<String> backendService;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionBackendServiceComputeBetaArgs].
-  /// [backendService] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionBackendServiceComputeBetaArgs({
-    required this.backendService,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionBackendServiceComputeBetaArgs({
+  required final pulumi.Input<String> backendService,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendService': backendService,
@@ -29,11 +19,14 @@ class GetRegionBackendServiceComputeBetaArgs {
     };
   }
 
-  factory GetRegionBackendServiceComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionBackendServiceComputeBetaArgs(
-      backendService: pulumi.Input.fromValue(map['backendService'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendService: pulumi.decodeInput(
+        map['backendService'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

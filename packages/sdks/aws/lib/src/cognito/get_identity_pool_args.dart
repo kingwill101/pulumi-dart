@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIdentityPool.
 /// {@endtemplate}
 /// {@macro pulumi_cognito_get_identity_pool_get_identity_pool_args_doc}
-class GetIdentityPoolArgs {
+class const GetIdentityPoolArgs({
   /// The Cognito Identity Pool name.
-  final pulumi.Input<String> identityPoolName;
+  required final pulumi.Input<String> identityPoolName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assigned to the Identity Pool.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetIdentityPoolArgs].
-  /// [identityPoolName] The Cognito Identity Pool name.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assigned to the Identity Pool.
-  const GetIdentityPoolArgs({
-    required this.identityPoolName,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityPoolName': identityPoolName,
@@ -32,11 +24,17 @@ class GetIdentityPoolArgs {
     };
   }
 
-  factory GetIdentityPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetIdentityPoolArgs(
-      identityPoolName: pulumi.Input.fromValue(map['identityPoolName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityPoolName: pulumi.decodeInput(
+        map['identityPoolName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

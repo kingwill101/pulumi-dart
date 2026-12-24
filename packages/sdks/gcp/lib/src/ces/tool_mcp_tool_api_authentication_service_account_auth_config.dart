@@ -2,11 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolMcpToolApiAuthenticationServiceAccountAuthConfig {
+class const ToolMcpToolApiAuthenticationServiceAccountAuthConfig({
   /// (Output)
   /// The OAuth scopes to grant. If not specified, the default scope
   /// `https://www.googleapis.com/auth/cloud-platform` is used.
-  final pulumi.Input<List<String>?>? scopes;
+  final pulumi.Input<List<String>?>? scopes,
+
   /// (Output)
   /// The email address of the service account used for authenticatation. CES
   /// uses this service account to exchange an access token and the access token
@@ -15,16 +16,8 @@ class ToolMcpToolApiAuthenticationServiceAccountAuthConfig {
   /// `roles/iam.serviceAccountTokenCreator` role granted to the
   /// CES service agent
   /// `service-&lt;PROJECT-NUMBER&gt;@gcp-sa-ces.iam.gserviceaccount.com`.
-  final pulumi.Input<String?>? serviceAccount;
-
-  /// Creates a new [ToolMcpToolApiAuthenticationServiceAccountAuthConfig].
-  /// [scopes] (Output)
-  /// [serviceAccount] (Output)
-  const ToolMcpToolApiAuthenticationServiceAccountAuthConfig({
-    this.scopes,
-    this.serviceAccount,
-  });
-
+  final pulumi.Input<String?>? serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scopes': ?scopes,
@@ -32,10 +25,16 @@ class ToolMcpToolApiAuthenticationServiceAccountAuthConfig {
     };
   }
 
-  factory ToolMcpToolApiAuthenticationServiceAccountAuthConfig.fromMap(Map<String, dynamic> map) {
-    return ToolMcpToolApiAuthenticationServiceAccountAuthConfig(
-      scopes: (() { final guardedValue = map['scopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scopes: pulumi.decodeOptionalInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

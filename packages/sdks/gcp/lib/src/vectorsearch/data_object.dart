@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_object_args.dart';
 import 'data_object_state.dart';
 import 'data_object_vector.dart';
@@ -1181,18 +1182,22 @@ import 'data_object_vector.dart';
 class DataObject extends pulumi.CustomResource {
   /// The ID of the parent Collection.
   late final pulumi.Output<String> collectionId;
+
   /// [Output only] Create time stamp
   late final pulumi.Output<String> createTime;
+
   /// The JSON data of the DataObject. Must be a JSON object whose field
   /// names match the fields defined in the parent Collection's
   /// `dataSchema`.
   late final pulumi.Output<String?> data;
+
   /// ID of the DataObject to create.
   /// The id must be 1-63 characters long, and comply with
   /// [RFC1035](https://www.ietf.org/rfc/rfc1035.txt).
   /// Specifically, it must be 1-63 characters long and match the regular
   /// expression `a-z?`.
   late final pulumi.Output<String> dataObjectId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1200,18 +1205,24 @@ class DataObject extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The etag of the DataObject, used for optimistic concurrency
   /// control on updates and deletes.
   late final pulumi.Output<String> etag;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. name of resource
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// [Output only] Update time stamp
   late final pulumi.Output<String> updateTime;
+
   /// The vectors of the DataObject, keyed by the vector field name as
   /// defined in the parent Collection's `vectorSchema`.
   /// If a vector field is configured with a `vertexEmbeddingConfig` on
@@ -1230,11 +1241,11 @@ class DataObject extends pulumi.CustomResource {
     DataObjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vectorsearch/dataObject:DataObject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vectorsearch/dataObject:DataObject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     collectionId = registerOutput<String>('collectionId');
     createTime = registerOutput<String>('createTime');
     data = registerOutput<String?>('data');
@@ -1245,7 +1256,13 @@ class DataObject extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    vectors = registerOutput<List<DataObjectVector>>('vectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataObjectVector>(guardedValue, (value) => DataObjectVector.fromMap((value as Map).cast<String, dynamic>())); });
+    vectors = registerOutput<List<DataObjectVector>>(
+      'vectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataObjectVector.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [DataObject] resource's state with the given [name] and [id].
@@ -1267,11 +1284,11 @@ class DataObject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vectorsearch/dataObject:DataObject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vectorsearch/dataObject:DataObject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     collectionId = registerOutput<String>('collectionId');
     createTime = registerOutput<String>('createTime');
     data = registerOutput<String?>('data');
@@ -1282,7 +1299,13 @@ class DataObject extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    vectors = registerOutput<List<DataObjectVector>>('vectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataObjectVector>(guardedValue, (value) => DataObjectVector.fromMap((value as Map).cast<String, dynamic>())); });
+    vectors = registerOutput<List<DataObjectVector>>(
+      'vectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataObjectVector.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DataObject] resource.
@@ -1301,9 +1324,15 @@ class DataObject extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    vectors = registerOutput<List<DataObjectVector>>('vectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataObjectVector>(guardedValue, (value) => DataObjectVector.fromMap((value as Map).cast<String, dynamic>())); });
+    vectors = registerOutput<List<DataObjectVector>>(
+      'vectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataObjectVector.fromMap),
+      ),
+    );
   }
 }

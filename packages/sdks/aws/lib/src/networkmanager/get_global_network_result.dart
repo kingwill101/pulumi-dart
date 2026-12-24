@@ -1,32 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGlobalNetwork.
-class GetGlobalNetworkResult {
+class const GetGlobalNetworkResult({
   /// ARN of the global network.
-  final String? arn;
+  final String? arn,
+
   /// Description of the global network.
-  final String? description;
-  final String? globalNetworkId;
+  final String? description,
+  final String? globalNetworkId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Map of resource tags.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetGlobalNetworkResult].
-  /// [arn] ARN of the global network.
-  /// [description] Description of the global network.
-  /// [globalNetworkId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [tags] Map of resource tags.
-  const GetGlobalNetworkResult({
-    this.arn,
-    this.description,
-    this.globalNetworkId,
-    this.id,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -37,13 +27,22 @@ class GetGlobalNetworkResult {
     };
   }
 
-  factory GetGlobalNetworkResult.fromMap(Map<String, dynamic> map) {
-    return GetGlobalNetworkResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      globalNetworkId: (() { final guardedValue = map['globalNetworkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      globalNetworkId: pulumi.decodeOptional(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_gateway_provider_credential_args.dart';
 import 'action_gateway_provider_credential_state.dart';
 
@@ -791,42 +792,60 @@ import 'action_gateway_provider_credential_state.dart';
 class ActionGatewayProviderCredential extends pulumi.CustomResource {
   /// The key or token sent to the tool provider. For `kind = "apiKey"`, either this or `apiKeyWo` is required; neither is accepted otherwise. Changing it rotates the key in place: the credential keeps its ID, and its connections use the new key on their next call. Stored in state; conflicts with `apiKeyWo`.
   late final pulumi.Output<String?> apiKey;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// The key or token sent to the tool provider, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `apiKeyWoVersion`.
   late final pulumi.Output<String?> apiKeyWo;
+
   /// The version of `apiKeyWo`. Changing it rotates the key in place.
   late final pulumi.Output<int?> apiKeyWoVersion;
+
   /// The HTTPS origin of the tool provider's API, such as `https://api.example.com`. Accepted only by tool providers that allow one. Conflicts with `credentialParameters`. Removing it from the configuration leaves the stored origin in place.
   late final pulumi.Output<String> baseUrl;
+
   /// The client ID of your OAuth client. Required for `kind = "oauthClient"` and not accepted otherwise. A credential is bound to the client ID it was registered with, so changing this replaces the credential.
   late final pulumi.Output<String?> clientId;
+
   /// The client secret of your OAuth client. For `kind = "oauthClient"`, either this or `clientSecretWo` is required; neither is accepted otherwise. Changing it rotates the secret in place. Stored in state; conflicts with `clientSecretWo`.
   late final pulumi.Output<String?> clientSecret;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// The client secret of your OAuth client, as a write-only argument that is never stored in state. Requires Terraform 1.11 or later and `clientSecretWoVersion`.
   late final pulumi.Output<String?> clientSecretWo;
+
   /// The version of `clientSecretWo`. Changing it rotates the secret in place.
   late final pulumi.Output<int?> clientSecretWoVersion;
+
   /// When the credential was created.
   late final pulumi.Output<String> createdAt;
+
   /// A map of values for the credential parameters the tool provider declares, which the [providers API](https://docs.digitalocean.com/reference/api/) lists as `credentialParameters`. The API validates them and derives `baseUrl` from them. Accepted only for `kind = "apiKey"`. Conflicts with `baseUrl`.
   late final pulumi.Output<Map<String, String>?> credentialParameters;
+
   /// A label of 1 to 255 characters, unique among your team's credentials for the tool provider, ignoring case.
   late final pulumi.Output<String> displayName;
+
   /// The kind of credential: `oauthClient` for an OAuth client you created at the tool provider, or `apiKey` for a key or token. Changing this replaces the credential.
   late final pulumi.Output<String> kind;
+
   /// The DigitalOcean user ID of the credential's creator. Empty for a credential shared with the team.
   late final pulumi.Output<String> owningUserId;
+
   /// The HTTPS redirect URI registered with your OAuth client, for `kind = "oauthClient"` only. Custom OAuth redirects must be enabled for your account. Omit it to use DigitalOcean's callback. Changing this replaces the credential.
   late final pulumi.Output<String?> redirectUrl;
+
   /// Whether everyone on your team can see and use the credential instead of only the DigitalOcean user who owns Terraform's API token. Defaults to `false`. Sharing a credential may require the team owner role. Sharing cannot be undone, so changing this from `true` to `false` replaces the credential.
   late final pulumi.Output<bool?> reusableByTeam;
+
   /// Who can use the credential: `user` for only its creator, or `team`.
   late final pulumi.Output<String> scope;
+
   /// The status of the credential: `active` or `disabled`. Connections cannot use a disabled credential.
   late final pulumi.Output<String> status;
+
   /// The slug of the tool provider the credential is for, such as `github` or `jira`. The `digitalocean.getActionGatewayProviders` data source lists the available providers and, in `authTypes`, the kinds of credential each accepts. Changing this replaces the credential.
   late final pulumi.Output<String> toolProvider;
+
   /// When the credential was last modified.
   late final pulumi.Output<String> updatedAt;
 
@@ -839,12 +858,17 @@ class ActionGatewayProviderCredential extends pulumi.CustomResource {
     ActionGatewayProviderCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayProviderCredential:ActionGatewayProviderCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'apiKeyWo', 'clientSecret', 'clientSecretWo'],
-        ) {
+         'digitalocean:index/actionGatewayProviderCredential:ActionGatewayProviderCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const [
+           'apiKey',
+           'apiKeyWo',
+           'clientSecret',
+           'clientSecretWo',
+         ],
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
@@ -854,7 +878,13 @@ class ActionGatewayProviderCredential extends pulumi.CustomResource {
     clientSecretWo = registerOutput<String?>('clientSecretWo', isSecret: true);
     clientSecretWoVersion = registerOutput<int?>('clientSecretWoVersion');
     createdAt = registerOutput<String>('createdAt');
-    credentialParameters = registerOutput<Map<String, String>?>('credentialParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    credentialParameters = registerOutput<Map<String, String>?>(
+      'credentialParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String>('displayName');
     kind = registerOutput<String>('kind');
     owningUserId = registerOutput<String>('owningUserId');
@@ -885,11 +915,11 @@ class ActionGatewayProviderCredential extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayProviderCredential:ActionGatewayProviderCredential',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/actionGatewayProviderCredential:ActionGatewayProviderCredential',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     apiKeyWo = registerOutput<String?>('apiKeyWo', isSecret: true);
     apiKeyWoVersion = registerOutput<int?>('apiKeyWoVersion');
@@ -899,7 +929,13 @@ class ActionGatewayProviderCredential extends pulumi.CustomResource {
     clientSecretWo = registerOutput<String?>('clientSecretWo', isSecret: true);
     clientSecretWoVersion = registerOutput<int?>('clientSecretWoVersion');
     createdAt = registerOutput<String>('createdAt');
-    credentialParameters = registerOutput<Map<String, String>?>('credentialParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    credentialParameters = registerOutput<Map<String, String>?>(
+      'credentialParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String>('displayName');
     kind = registerOutput<String>('kind');
     owningUserId = registerOutput<String>('owningUserId');
@@ -918,7 +954,12 @@ class ActionGatewayProviderCredential extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey', 'apiKeyWo', 'clientSecret', 'clientSecretWo'],
+        additionalSecretOutputs: const [
+          'apiKey',
+          'apiKeyWo',
+          'clientSecret',
+          'clientSecretWo',
+        ],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
@@ -930,7 +971,13 @@ class ActionGatewayProviderCredential extends pulumi.CustomResource {
     clientSecretWo = registerOutput<String?>('clientSecretWo', isSecret: true);
     clientSecretWoVersion = registerOutput<int?>('clientSecretWoVersion');
     createdAt = registerOutput<String>('createdAt');
-    credentialParameters = registerOutput<Map<String, String>?>('credentialParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    credentialParameters = registerOutput<Map<String, String>?>(
+      'credentialParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     displayName = registerOutput<String>('displayName');
     kind = registerOutput<String>('kind');
     owningUserId = registerOutput<String>('owningUserId');

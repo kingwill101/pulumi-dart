@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiProduct.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_api_product_args_doc}
-class GetApiProductArgs {
-  final pulumi.Input<String> apiproductId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetApiProductArgs].
-  /// [apiproductId] Required.
-  /// [organizationId] Required.
-  const GetApiProductArgs({
-    required this.apiproductId,
-    required this.organizationId,
-  });
-
+class const GetApiProductArgs({
+  required final pulumi.Input<String> apiproductId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiproductId': apiproductId,
@@ -25,10 +17,16 @@ class GetApiProductArgs {
     };
   }
 
-  factory GetApiProductArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiProductArgs(
-      apiproductId: pulumi.Input.fromValue(map['apiproductId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiproductId: pulumi.decodeInput(
+        map['apiproductId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

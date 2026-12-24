@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_args.dart';
 import 'user_state.dart';
 
@@ -994,8 +995,10 @@ class User extends pulumi.CustomResource {
   /// Identifies the alloydb cluster. Must be in the format
   /// 'projects/{project}/locations/{location}/clusters/{cluster_id}'
   late final pulumi.Output<String> cluster;
+
   /// List of database roles this database user has.
   late final pulumi.Output<List<String>?> databaseRoles;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1003,11 +1006,14 @@ class User extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name of the resource in the form of projects/{project}/locations/{location}/clusters/{cluster}/users/{user}.
   late final pulumi.Output<String> name;
+
   /// Password for this database user.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String?> password;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// (Optional, Write-Only)
   /// Password for this database user.
@@ -1015,10 +1021,13 @@ class User extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** One of `password` or `passwordWo` can only be set.
   late final pulumi.Output<String?> passwordWo;
+
   /// Triggers update of `passwordWo` write-only. Increment this value when an update to `passwordWo` is needed. For more info see [updating write-only arguments](https://www.terraform.io/docs/providers/google/guides/using_write_only_arguments.html#updating-write-only-arguments)
   late final pulumi.Output<String?> passwordWoVersion;
+
   /// The database role name of the user.
   late final pulumi.Output<String> userId;
+
   /// The type of this user. Note that 'ALLOYDB_IAM_GROUP' is currently only supported by
   /// the google-beta provider (which uses the v1beta alloydb API). Only new or Google-whitelisted
   /// AlloyDB clusters support IAM group authentication. See
@@ -1030,19 +1039,22 @@ class User extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [User]. {@macro pulumi_alloydb_user_user_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  User(
-    String name, {
-    UserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:alloydb/user:User',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['password', 'passwordWo'],
-        ) {
+  User(String name, {UserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:alloydb/user:User',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['password', 'passwordWo'],
+      ) {
     cluster = registerOutput<String>('cluster');
-    databaseRoles = registerOutput<List<String>?>('databaseRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    databaseRoles = registerOutput<List<String>?>(
+      'databaseRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
@@ -1071,13 +1083,19 @@ class User extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:alloydb/user:User',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:alloydb/user:User',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cluster = registerOutput<String>('cluster');
-    databaseRoles = registerOutput<List<String>?>('databaseRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    databaseRoles = registerOutput<List<String>?>(
+      'databaseRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
@@ -1094,13 +1112,19 @@ class User extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password', 'passwordWo'],
+        additionalSecretOutputs: const ['password', 'passwordWo'],
         isResourceReference: true,
       ) {
     cluster = registerOutput<String>('cluster');
-    databaseRoles = registerOutput<List<String>?>('databaseRoles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    databaseRoles = registerOutput<List<String>?>(
+      'databaseRoles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password', isSecret: true);
     passwordWo = registerOutput<String?>('passwordWo', isSecret: true);
     passwordWoVersion = registerOutput<String?>('passwordWoVersion');

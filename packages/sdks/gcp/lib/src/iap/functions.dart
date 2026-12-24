@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_registry_agent_iam_policy_args.dart';
 import 'get_agent_registry_agent_iam_policy_result.dart';
 import 'get_agent_registry_endpoint_iam_policy_args.dart';
@@ -169,15 +170,18 @@ Future<GetAgentRegistryAgentIamPolicyResult> getAgentRegistryAgentIamPolicy(
   return GetAgentRegistryAgentIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentRegistryAgentIamPolicyResult> getAgentRegistryAgentIamPolicyOutput(
+pulumi.Output<GetAgentRegistryAgentIamPolicyResult>
+getAgentRegistryAgentIamPolicyOutput(
   GetAgentRegistryAgentIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getAgentRegistryAgentIamPolicy:getAgentRegistryAgentIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentRegistryAgentIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getAgentRegistryAgentIamPolicy:getAgentRegistryAgentIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentRegistryAgentIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for agentregistryendpoint
@@ -300,7 +304,8 @@ pulumi.Output<GetAgentRegistryAgentIamPolicyResult> getAgentRegistryAgentIamPoli
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_iap_get_agent_registry_endpoint_iam_policy_get_agent_registry_endpoint_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAgentRegistryEndpointIamPolicyResult> getAgentRegistryEndpointIamPolicy(
+Future<GetAgentRegistryEndpointIamPolicyResult>
+getAgentRegistryEndpointIamPolicy(
   GetAgentRegistryEndpointIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -313,15 +318,18 @@ Future<GetAgentRegistryEndpointIamPolicyResult> getAgentRegistryEndpointIamPolic
   return GetAgentRegistryEndpointIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentRegistryEndpointIamPolicyResult> getAgentRegistryEndpointIamPolicyOutput(
+pulumi.Output<GetAgentRegistryEndpointIamPolicyResult>
+getAgentRegistryEndpointIamPolicyOutput(
   GetAgentRegistryEndpointIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getAgentRegistryEndpointIamPolicy:getAgentRegistryEndpointIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentRegistryEndpointIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getAgentRegistryEndpointIamPolicy:getAgentRegistryEndpointIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentRegistryEndpointIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for agentregistry
@@ -454,11 +462,13 @@ pulumi.Output<GetAgentRegistryIamPolicyResult> getAgentRegistryIamPolicyOutput(
   GetAgentRegistryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getAgentRegistryIamPolicy:getAgentRegistryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentRegistryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getAgentRegistryIamPolicy:getAgentRegistryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentRegistryIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for agentregistrymcpserver
@@ -581,7 +591,8 @@ pulumi.Output<GetAgentRegistryIamPolicyResult> getAgentRegistryIamPolicyOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_iap_get_agent_registry_mcp_server_iam_policy_get_agent_registry_mcp_server_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAgentRegistryMcpServerIamPolicyResult> getAgentRegistryMcpServerIamPolicy(
+Future<GetAgentRegistryMcpServerIamPolicyResult>
+getAgentRegistryMcpServerIamPolicy(
   GetAgentRegistryMcpServerIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -594,15 +605,18 @@ Future<GetAgentRegistryMcpServerIamPolicyResult> getAgentRegistryMcpServerIamPol
   return GetAgentRegistryMcpServerIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentRegistryMcpServerIamPolicyResult> getAgentRegistryMcpServerIamPolicyOutput(
+pulumi.Output<GetAgentRegistryMcpServerIamPolicyResult>
+getAgentRegistryMcpServerIamPolicyOutput(
   GetAgentRegistryMcpServerIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getAgentRegistryMcpServerIamPolicy:getAgentRegistryMcpServerIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentRegistryMcpServerIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getAgentRegistryMcpServerIamPolicy:getAgentRegistryMcpServerIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentRegistryMcpServerIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for appengineservice
@@ -738,15 +752,18 @@ Future<GetAppEngineServiceIamPolicyResult> getAppEngineServiceIamPolicy(
   return GetAppEngineServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAppEngineServiceIamPolicyResult> getAppEngineServiceIamPolicyOutput(
+pulumi.Output<GetAppEngineServiceIamPolicyResult>
+getAppEngineServiceIamPolicyOutput(
   GetAppEngineServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getAppEngineServiceIamPolicy:getAppEngineServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppEngineServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getAppEngineServiceIamPolicy:getAppEngineServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppEngineServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for appengineversion
@@ -889,15 +906,18 @@ Future<GetAppEngineVersionIamPolicyResult> getAppEngineVersionIamPolicy(
   return GetAppEngineVersionIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAppEngineVersionIamPolicyResult> getAppEngineVersionIamPolicyOutput(
+pulumi.Output<GetAppEngineVersionIamPolicyResult>
+getAppEngineVersionIamPolicyOutput(
   GetAppEngineVersionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getAppEngineVersionIamPolicy:getAppEngineVersionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppEngineVersionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getAppEngineVersionIamPolicy:getAppEngineVersionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppEngineVersionIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for locationweb
@@ -1030,11 +1050,13 @@ pulumi.Output<GetLocationWebIamPolicyResult> getLocationWebIamPolicyOutput(
   GetLocationWebIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getLocationWebIamPolicy:getLocationWebIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocationWebIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getLocationWebIamPolicy:getLocationWebIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocationWebIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for tunneldestgroup
@@ -1170,15 +1192,18 @@ Future<GetTunnelDestGroupIamPolicyResult> getTunnelDestGroupIamPolicy(
   return GetTunnelDestGroupIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetTunnelDestGroupIamPolicyResult> getTunnelDestGroupIamPolicyOutput(
+pulumi.Output<GetTunnelDestGroupIamPolicyResult>
+getTunnelDestGroupIamPolicyOutput(
   GetTunnelDestGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getTunnelDestGroupIamPolicy:getTunnelDestGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTunnelDestGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getTunnelDestGroupIamPolicy:getTunnelDestGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTunnelDestGroupIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for tunnel
@@ -1304,11 +1329,13 @@ pulumi.Output<GetTunnelIamPolicyResult> getTunnelIamPolicyOutput(
   GetTunnelIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getTunnelIamPolicy:getTunnelIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTunnelIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getTunnelIamPolicy:getTunnelIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTunnelIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for tunnelinstance
@@ -1444,15 +1471,18 @@ Future<GetTunnelInstanceIamPolicyResult> getTunnelInstanceIamPolicy(
   return GetTunnelInstanceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetTunnelInstanceIamPolicyResult> getTunnelInstanceIamPolicyOutput(
+pulumi.Output<GetTunnelInstanceIamPolicyResult>
+getTunnelInstanceIamPolicyOutput(
   GetTunnelInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getTunnelInstanceIamPolicy:getTunnelInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTunnelInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getTunnelInstanceIamPolicy:getTunnelInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTunnelInstanceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webbackendservice
@@ -1581,15 +1611,18 @@ Future<GetWebBackendServiceIamPolicyResult> getWebBackendServiceIamPolicy(
   return GetWebBackendServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebBackendServiceIamPolicyResult> getWebBackendServiceIamPolicyOutput(
+pulumi.Output<GetWebBackendServiceIamPolicyResult>
+getWebBackendServiceIamPolicyOutput(
   GetWebBackendServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebBackendServiceIamPolicy:getWebBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebBackendServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebBackendServiceIamPolicy:getWebBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebBackendServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webcloudrunservice
@@ -1725,15 +1758,18 @@ Future<GetWebCloudRunServiceIamPolicyResult> getWebCloudRunServiceIamPolicy(
   return GetWebCloudRunServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebCloudRunServiceIamPolicyResult> getWebCloudRunServiceIamPolicyOutput(
+pulumi.Output<GetWebCloudRunServiceIamPolicyResult>
+getWebCloudRunServiceIamPolicyOutput(
   GetWebCloudRunServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebCloudRunServiceIamPolicy:getWebCloudRunServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebCloudRunServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebCloudRunServiceIamPolicy:getWebCloudRunServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebCloudRunServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webforwardingruleservice
@@ -1849,7 +1885,8 @@ pulumi.Output<GetWebCloudRunServiceIamPolicyResult> getWebCloudRunServiceIamPoli
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_iap_get_web_forwarding_rule_service_iam_policy_get_web_forwarding_rule_service_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWebForwardingRuleServiceIamPolicyResult> getWebForwardingRuleServiceIamPolicy(
+Future<GetWebForwardingRuleServiceIamPolicyResult>
+getWebForwardingRuleServiceIamPolicy(
   GetWebForwardingRuleServiceIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1862,15 +1899,18 @@ Future<GetWebForwardingRuleServiceIamPolicyResult> getWebForwardingRuleServiceIa
   return GetWebForwardingRuleServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebForwardingRuleServiceIamPolicyResult> getWebForwardingRuleServiceIamPolicyOutput(
+pulumi.Output<GetWebForwardingRuleServiceIamPolicyResult>
+getWebForwardingRuleServiceIamPolicyOutput(
   GetWebForwardingRuleServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebForwardingRuleServiceIamPolicy:getWebForwardingRuleServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebForwardingRuleServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebForwardingRuleServiceIamPolicy:getWebForwardingRuleServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebForwardingRuleServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for web
@@ -1996,11 +2036,13 @@ pulumi.Output<GetWebIamPolicyResult> getWebIamPolicyOutput(
   GetWebIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebIamPolicy:getWebIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebIamPolicy:getWebIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webregionbackendservice
@@ -2123,7 +2165,8 @@ pulumi.Output<GetWebIamPolicyResult> getWebIamPolicyOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_iap_get_web_region_backend_service_iam_policy_get_web_region_backend_service_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWebRegionBackendServiceIamPolicyResult> getWebRegionBackendServiceIamPolicy(
+Future<GetWebRegionBackendServiceIamPolicyResult>
+getWebRegionBackendServiceIamPolicy(
   GetWebRegionBackendServiceIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2136,15 +2179,18 @@ Future<GetWebRegionBackendServiceIamPolicyResult> getWebRegionBackendServiceIamP
   return GetWebRegionBackendServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebRegionBackendServiceIamPolicyResult> getWebRegionBackendServiceIamPolicyOutput(
+pulumi.Output<GetWebRegionBackendServiceIamPolicyResult>
+getWebRegionBackendServiceIamPolicyOutput(
   GetWebRegionBackendServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebRegionBackendServiceIamPolicy:getWebRegionBackendServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebRegionBackendServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebRegionBackendServiceIamPolicy:getWebRegionBackendServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebRegionBackendServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webregionforwardingruleservice
@@ -2267,7 +2313,8 @@ pulumi.Output<GetWebRegionBackendServiceIamPolicyResult> getWebRegionBackendServ
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_iap_get_web_region_forwarding_rule_service_iam_policy_get_web_region_forwarding_rule_service_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWebRegionForwardingRuleServiceIamPolicyResult> getWebRegionForwardingRuleServiceIamPolicy(
+Future<GetWebRegionForwardingRuleServiceIamPolicyResult>
+getWebRegionForwardingRuleServiceIamPolicy(
   GetWebRegionForwardingRuleServiceIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2280,15 +2327,18 @@ Future<GetWebRegionForwardingRuleServiceIamPolicyResult> getWebRegionForwardingR
   return GetWebRegionForwardingRuleServiceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebRegionForwardingRuleServiceIamPolicyResult> getWebRegionForwardingRuleServiceIamPolicyOutput(
+pulumi.Output<GetWebRegionForwardingRuleServiceIamPolicyResult>
+getWebRegionForwardingRuleServiceIamPolicyOutput(
   GetWebRegionForwardingRuleServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebRegionForwardingRuleServiceIamPolicy:getWebRegionForwardingRuleServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebRegionForwardingRuleServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebRegionForwardingRuleServiceIamPolicy:getWebRegionForwardingRuleServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebRegionForwardingRuleServiceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webtypeappengine
@@ -2417,15 +2467,18 @@ Future<GetWebTypeAppEngineIamPolicyResult> getWebTypeAppEngineIamPolicy(
   return GetWebTypeAppEngineIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebTypeAppEngineIamPolicyResult> getWebTypeAppEngineIamPolicyOutput(
+pulumi.Output<GetWebTypeAppEngineIamPolicyResult>
+getWebTypeAppEngineIamPolicyOutput(
   GetWebTypeAppEngineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebTypeAppEngineIamPolicy:getWebTypeAppEngineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebTypeAppEngineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebTypeAppEngineIamPolicy:getWebTypeAppEngineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebTypeAppEngineIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for webtypecompute
@@ -2547,13 +2600,16 @@ Future<GetWebTypeComputeIamPolicyResult> getWebTypeComputeIamPolicy(
   return GetWebTypeComputeIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWebTypeComputeIamPolicyResult> getWebTypeComputeIamPolicyOutput(
+pulumi.Output<GetWebTypeComputeIamPolicyResult>
+getWebTypeComputeIamPolicyOutput(
   GetWebTypeComputeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:iap/getWebTypeComputeIamPolicy:getWebTypeComputeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebTypeComputeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:iap/getWebTypeComputeIamPolicy:getWebTypeComputeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebTypeComputeIamPolicyResult.fromMap);
 }

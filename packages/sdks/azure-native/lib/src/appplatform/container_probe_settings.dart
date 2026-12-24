@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container liveness and readiness probe settings
-class ContainerProbeSettings {
+class const ContainerProbeSettings({
   /// Indicates whether disable the liveness and readiness probe
-  final pulumi.Input<bool?>? disableProbe;
-
-  /// Creates a new [ContainerProbeSettings].
-  /// [disableProbe] Indicates whether disable the liveness and readiness probe
-  const ContainerProbeSettings({
-    this.disableProbe,
-  });
-
+  final pulumi.Input<bool?>? disableProbe,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disableProbe': ?disableProbe,
-    };
+    return <String, dynamic>{'disableProbe': ?disableProbe};
   }
 
-  factory ContainerProbeSettings.fromMap(Map<String, dynamic> map) {
-    return ContainerProbeSettings(
-      disableProbe: (() { final guardedValue = map['disableProbe']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableProbe: pulumi.decodeOptionalInput(
+        map['disableProbe'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

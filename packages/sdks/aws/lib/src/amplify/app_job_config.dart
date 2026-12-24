@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppJobConfig {
+class const AppJobConfig({
   /// Size of the build instance. Valid values: `STANDARD_8GB`, `LARGE_16GB`, and `XLARGE_72GB`. Default: `STANDARD_8GB`.
-  final pulumi.Input<String?>? buildComputeType;
-
-  /// Creates a new [AppJobConfig].
-  /// [buildComputeType] Size of the build instance. Valid values: `STANDARD_8GB`, `LARGE_16GB`, and `XLARGE_72GB`. Default: `STANDARD_8GB`.
-  const AppJobConfig({
-    this.buildComputeType,
-  });
-
+  final pulumi.Input<String?>? buildComputeType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'buildComputeType': ?buildComputeType,
-    };
+    return <String, dynamic>{'buildComputeType': ?buildComputeType};
   }
 
-  factory AppJobConfig.fromMap(Map<String, dynamic> map) {
-    return AppJobConfig(
-      buildComputeType: (() { final guardedValue = map['buildComputeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildComputeType: pulumi.decodeOptionalInput(
+        map['buildComputeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

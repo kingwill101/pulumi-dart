@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayProtocolConfigurationMcpStreamingConfiguration {
+class const AgentcoreGatewayProtocolConfigurationMcpStreamingConfiguration({
   /// Whether to enable response streaming for the gateway.
-  final pulumi.Input<bool?>? enableResponseStreaming;
-
-  /// Creates a new [AgentcoreGatewayProtocolConfigurationMcpStreamingConfiguration].
-  /// [enableResponseStreaming] Whether to enable response streaming for the gateway.
-  const AgentcoreGatewayProtocolConfigurationMcpStreamingConfiguration({
-    this.enableResponseStreaming,
-  });
-
+  final pulumi.Input<bool?>? enableResponseStreaming,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableResponseStreaming': ?enableResponseStreaming,
     };
   }
 
-  factory AgentcoreGatewayProtocolConfigurationMcpStreamingConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayProtocolConfigurationMcpStreamingConfiguration(
-      enableResponseStreaming: (() { final guardedValue = map['enableResponseStreaming']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableResponseStreaming: pulumi.decodeOptionalInput(
+        map['enableResponseStreaming'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

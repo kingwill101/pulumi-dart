@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_analytics_site_args.dart';
 import 'web_analytics_site_rule.dart';
 import 'web_analytics_site_ruleset.dart';
@@ -145,24 +146,33 @@ import 'web_analytics_site_state.dart';
 class WebAnalyticsSite extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// If enabled, the JavaScript snippet is automatically injected for orange-clouded sites.
   late final pulumi.Output<bool?> autoInstall;
   late final pulumi.Output<String> created;
+
   /// Enables or disables RUM. This option can be used only when autoInstall is set to true.
   late final pulumi.Output<bool?> enabled;
+
   /// The hostname to use for gray-clouded sites.
   late final pulumi.Output<String?> host;
+
   /// If enabled, the JavaScript snippet will not be injected for visitors from the EU.
   late final pulumi.Output<bool?> lite;
+
   /// A list of rules.
   late final pulumi.Output<List<WebAnalyticsSiteRule>> rules;
   late final pulumi.Output<WebAnalyticsSiteRuleset> ruleset;
+
   /// The Web Analytics site identifier.
   late final pulumi.Output<String> siteTag;
+
   /// The Web Analytics site token.
   late final pulumi.Output<String> siteToken;
+
   /// Encoded JavaScript snippet.
   late final pulumi.Output<String> snippet;
+
   /// The zone identifier.
   late final pulumi.Output<String?> zoneTag;
 
@@ -175,19 +185,29 @@ class WebAnalyticsSite extends pulumi.CustomResource {
     WebAnalyticsSiteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/webAnalyticsSite:WebAnalyticsSite',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/webAnalyticsSite:WebAnalyticsSite',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     autoInstall = registerOutput<bool?>('autoInstall');
     created = registerOutput<String>('created');
     enabled = registerOutput<bool?>('enabled');
     host = registerOutput<String?>('host');
     lite = registerOutput<bool?>('lite');
-    rules = registerOutput<List<WebAnalyticsSiteRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAnalyticsSiteRule>(guardedValue, (value) => WebAnalyticsSiteRule.fromMap((value as Map).cast<String, dynamic>())); });
-    ruleset = registerOutput<WebAnalyticsSiteRuleset>('ruleset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAnalyticsSiteRuleset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<WebAnalyticsSiteRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAnalyticsSiteRule.fromMap),
+      ),
+    );
+    ruleset = registerOutput<WebAnalyticsSiteRuleset>(
+      'ruleset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAnalyticsSiteRuleset.fromMap),
+    );
     siteTag = registerOutput<String>('siteTag');
     siteToken = registerOutput<String>('siteToken');
     snippet = registerOutput<String>('snippet');
@@ -213,19 +233,29 @@ class WebAnalyticsSite extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/webAnalyticsSite:WebAnalyticsSite',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/webAnalyticsSite:WebAnalyticsSite',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     autoInstall = registerOutput<bool?>('autoInstall');
     created = registerOutput<String>('created');
     enabled = registerOutput<bool?>('enabled');
     host = registerOutput<String?>('host');
     lite = registerOutput<bool?>('lite');
-    rules = registerOutput<List<WebAnalyticsSiteRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAnalyticsSiteRule>(guardedValue, (value) => WebAnalyticsSiteRule.fromMap((value as Map).cast<String, dynamic>())); });
-    ruleset = registerOutput<WebAnalyticsSiteRuleset>('ruleset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAnalyticsSiteRuleset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<WebAnalyticsSiteRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAnalyticsSiteRule.fromMap),
+      ),
+    );
+    ruleset = registerOutput<WebAnalyticsSiteRuleset>(
+      'ruleset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAnalyticsSiteRuleset.fromMap),
+    );
     siteTag = registerOutput<String>('siteTag');
     siteToken = registerOutput<String>('siteToken');
     snippet = registerOutput<String>('snippet');
@@ -247,8 +277,18 @@ class WebAnalyticsSite extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     host = registerOutput<String?>('host');
     lite = registerOutput<bool?>('lite');
-    rules = registerOutput<List<WebAnalyticsSiteRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAnalyticsSiteRule>(guardedValue, (value) => WebAnalyticsSiteRule.fromMap((value as Map).cast<String, dynamic>())); });
-    ruleset = registerOutput<WebAnalyticsSiteRuleset>('ruleset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAnalyticsSiteRuleset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<WebAnalyticsSiteRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAnalyticsSiteRule.fromMap),
+      ),
+    );
+    ruleset = registerOutput<WebAnalyticsSiteRuleset>(
+      'ruleset',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAnalyticsSiteRuleset.fromMap),
+    );
     siteTag = registerOutput<String>('siteTag');
     siteToken = registerOutput<String>('siteToken');
     snippet = registerOutput<String>('snippet');

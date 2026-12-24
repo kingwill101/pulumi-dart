@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PolicyAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_policy_attachment_policy_attachment_args_doc}
-class PolicyAttachmentArgs {
+class const PolicyAttachmentArgs({
   /// Unique identifier (ID) of the policy that you want to attach to the target.
-  final pulumi.Input<String> policyId;
+  required final pulumi.Input<String> policyId,
+
   /// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
-  final pulumi.Input<bool?>? skipDestroy;
+  final pulumi.Input<bool?>? skipDestroy,
+
   /// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
-  final pulumi.Input<String> targetId;
-
-  /// Creates a new [PolicyAttachmentArgs].
-  /// [policyId] Unique identifier (ID) of the policy that you want to attach to the target.
-  /// [skipDestroy] If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
-  /// [targetId] Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
-  const PolicyAttachmentArgs({
-    required this.policyId,
-    this.skipDestroy,
-    required this.targetId,
-  });
-
+  required final pulumi.Input<String> targetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyId': policyId,
@@ -32,11 +24,14 @@ class PolicyAttachmentArgs {
     };
   }
 
-  factory PolicyAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyAttachmentArgs(
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
-      skipDestroy: (() { final guardedValue = map['skipDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      targetId: pulumi.Input.fromValue(map['targetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
+      skipDestroy: pulumi.decodeOptionalInput(
+        map['skipDestroy'],
+        pulumi.decodeBool,
+      ),
+      targetId: pulumi.decodeInput(map['targetId'], pulumi.decodeString),
     );
   }
 }

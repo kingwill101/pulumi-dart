@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_function_args.dart';
 import 'get_function_endpoint_args.dart';
 import 'get_function_endpoint_result.dart';
@@ -129,11 +130,13 @@ pulumi.Output<GetFunctionResult> getFunctionOutput(
   GetFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambdaweb/getFunction:getFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambdaweb/getFunction:getFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionResult.fromMap);
 }
 
 /// &lt;!-- Copyright IBM Corp. 2014, 2026 --&gt;
@@ -268,9 +271,11 @@ pulumi.Output<GetFunctionEndpointResult> getFunctionEndpointOutput(
   GetFunctionEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambdaweb/getFunctionEndpoint:getFunctionEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambdaweb/getFunctionEndpoint:getFunctionEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionEndpointResult.fromMap);
 }

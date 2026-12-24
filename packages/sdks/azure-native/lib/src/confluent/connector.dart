@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_args.dart';
 import 'connector_info_base_response.dart';
 import 'system_data_response.dart';
@@ -353,16 +354,22 @@ import 'system_data_response.dart';
 class Connector extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Connector Info Base
   late final pulumi.Output<ConnectorInfoBaseResponse?> connectorBasicInfo;
+
   /// Connector Service type info base properties.
   late final pulumi.Output<dynamic> connectorServiceTypeInfo;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The connection information consumed by applications.
   late final pulumi.Output<dynamic> partnerConnectorInfo;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -375,17 +382,27 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:confluent:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:confluent:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    connectorBasicInfo = registerOutput<ConnectorInfoBaseResponse?>('connectorBasicInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorInfoBaseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorServiceTypeInfo = registerOutput<dynamic>('connectorServiceTypeInfo');
+    connectorBasicInfo = registerOutput<ConnectorInfoBaseResponse?>(
+      'connectorBasicInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorInfoBaseResponse.fromMap),
+    );
+    connectorServiceTypeInfo = registerOutput<dynamic>(
+      'connectorServiceTypeInfo',
+    );
     this.name = registerOutput<String>('name');
     partnerConnectorInfo = registerOutput<dynamic>('partnerConnectorInfo');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -399,11 +416,21 @@ class Connector extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    connectorBasicInfo = registerOutput<ConnectorInfoBaseResponse?>('connectorBasicInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorInfoBaseResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorServiceTypeInfo = registerOutput<dynamic>('connectorServiceTypeInfo');
-    this.name = registerOutput<String>('name');
+    connectorBasicInfo = registerOutput<ConnectorInfoBaseResponse?>(
+      'connectorBasicInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorInfoBaseResponse.fromMap),
+    );
+    connectorServiceTypeInfo = registerOutput<dynamic>(
+      'connectorServiceTypeInfo',
+    );
+    name = registerOutput<String>('name');
     partnerConnectorInfo = registerOutput<dynamic>('partnerConnectorInfo');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

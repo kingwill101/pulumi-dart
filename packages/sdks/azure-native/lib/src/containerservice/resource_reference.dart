@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to an Azure resource.
-class ResourceReference {
+class const ResourceReference({
   /// The fully qualified Azure resource id.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ResourceReference].
-  /// [id] The fully qualified Azure resource id.
-  const ResourceReference({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory ResourceReference.fromMap(Map<String, dynamic> map) {
-    return ResourceReference(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

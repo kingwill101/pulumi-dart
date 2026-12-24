@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'jit_network_access_policy_args.dart';
 import 'jit_network_access_policy_virtual_machine_response.dart';
 import 'jit_network_access_request_response.dart';
@@ -399,21 +400,29 @@ import 'system_data_response.dart';
 class JitNetworkAccessPolicy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Kind of the resource
   late final pulumi.Output<String?> kind;
+
   /// Location where the resource is stored
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets the provisioning state of the Just-in-Time policy.
   late final pulumi.Output<String> provisioningState;
   late final pulumi.Output<List<JitNetworkAccessRequestResponse>?> requests;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Configurations for Microsoft.Compute/virtualMachines resource type.
-  late final pulumi.Output<List<JitNetworkAccessPolicyVirtualMachineResponse>> virtualMachines;
+  late final pulumi.Output<List<JitNetworkAccessPolicyVirtualMachineResponse>>
+  virtualMachines;
 
   /// Creates a new [JitNetworkAccessPolicy].
   /// [name] The Pulumi resource name.
@@ -424,20 +433,43 @@ class JitNetworkAccessPolicy extends pulumi.CustomResource {
     JitNetworkAccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:JitNetworkAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:JitNetworkAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    requests = registerOutput<List<JitNetworkAccessRequestResponse>?>('requests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JitNetworkAccessRequestResponse>(guardedValue, (value) => JitNetworkAccessRequestResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requests = registerOutput<List<JitNetworkAccessRequestResponse>?>(
+      'requests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          JitNetworkAccessRequestResponse.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
-    virtualMachines = registerOutput<List<JitNetworkAccessPolicyVirtualMachineResponse>>('virtualMachines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JitNetworkAccessPolicyVirtualMachineResponse>(guardedValue, (value) => JitNetworkAccessPolicyVirtualMachineResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualMachines =
+        registerOutput<List<JitNetworkAccessPolicyVirtualMachineResponse>>(
+          'virtualMachines',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JitNetworkAccessPolicyVirtualMachineResponse.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [JitNetworkAccessPolicy] resource.
@@ -452,11 +484,34 @@ class JitNetworkAccessPolicy extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    requests = registerOutput<List<JitNetworkAccessRequestResponse>?>('requests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JitNetworkAccessRequestResponse>(guardedValue, (value) => JitNetworkAccessRequestResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requests = registerOutput<List<JitNetworkAccessRequestResponse>?>(
+      'requests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          JitNetworkAccessRequestResponse.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
-    virtualMachines = registerOutput<List<JitNetworkAccessPolicyVirtualMachineResponse>>('virtualMachines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JitNetworkAccessPolicyVirtualMachineResponse>(guardedValue, (value) => JitNetworkAccessPolicyVirtualMachineResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    virtualMachines =
+        registerOutput<List<JitNetworkAccessPolicyVirtualMachineResponse>>(
+          'virtualMachines',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              JitNetworkAccessPolicyVirtualMachineResponse.fromMap,
+            ),
+          ),
+        );
   }
 }

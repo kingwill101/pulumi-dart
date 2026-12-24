@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GangSchedulingPolicy defines the parameters for gang scheduling.
-class GangSchedulingPolicy {
+class const GangSchedulingPolicy({
   /// MinCount is the minimum number of pods that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
-  final pulumi.Input<int> minCount;
-
-  /// Creates a new [GangSchedulingPolicy].
-  /// [minCount] MinCount is the minimum number of pods that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
-  const GangSchedulingPolicy({
-    required this.minCount,
-  });
-
+  required final pulumi.Input<int> minCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'minCount': minCount,
-    };
+    return <String, dynamic>{'minCount': minCount};
   }
 
-  factory GangSchedulingPolicy.fromMap(Map<String, dynamic> map) {
-    return GangSchedulingPolicy(
-      minCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minCount: pulumi.decodeInput(map['minCount'], pulumi.decodeInt),
     );
   }
 }

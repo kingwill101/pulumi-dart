@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkRack.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_network_rack_args_doc}
-class GetNetworkRackArgs {
+class const GetNetworkRackArgs({
   /// Name of the Network Rack.
-  final pulumi.Input<String> networkRackName;
+  required final pulumi.Input<String> networkRackName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkRackArgs].
-  /// [networkRackName] Name of the Network Rack.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkRackArgs({
-    required this.networkRackName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkRackName': networkRackName,
@@ -27,10 +20,16 @@ class GetNetworkRackArgs {
     };
   }
 
-  factory GetNetworkRackArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkRackArgs(
-      networkRackName: pulumi.Input.fromValue(map['networkRackName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkRackName: pulumi.decodeInput(
+        map['networkRackName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

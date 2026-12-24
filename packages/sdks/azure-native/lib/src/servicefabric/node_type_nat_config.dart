@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Provides information about NAT configuration on the default public Load Balancer for the node type.
-class NodeTypeNatConfig {
+class const NodeTypeNatConfig({
   /// The internal port for the NAT configuration.
-  final pulumi.Input<int?>? backendPort;
+  final pulumi.Input<int?>? backendPort,
+
   /// The port range end for the external endpoint.
-  final pulumi.Input<int?>? frontendPortRangeEnd;
+  final pulumi.Input<int?>? frontendPortRangeEnd,
+
   /// The port range start for the external endpoint.
-  final pulumi.Input<int?>? frontendPortRangeStart;
-
-  /// Creates a new [NodeTypeNatConfig].
-  /// [backendPort] The internal port for the NAT configuration.
-  /// [frontendPortRangeEnd] The port range end for the external endpoint.
-  /// [frontendPortRangeStart] The port range start for the external endpoint.
-  const NodeTypeNatConfig({
-    this.backendPort,
-    this.frontendPortRangeEnd,
-    this.frontendPortRangeStart,
-  });
-
+  final pulumi.Input<int?>? frontendPortRangeStart,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendPort': ?backendPort,
@@ -29,11 +21,20 @@ class NodeTypeNatConfig {
     };
   }
 
-  factory NodeTypeNatConfig.fromMap(Map<String, dynamic> map) {
-    return NodeTypeNatConfig(
-      backendPort: (() { final guardedValue = map['backendPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      frontendPortRangeEnd: (() { final guardedValue = map['frontendPortRangeEnd']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      frontendPortRangeStart: (() { final guardedValue = map['frontendPortRangeStart']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendPort: pulumi.decodeOptionalInput(
+        map['backendPort'],
+        pulumi.decodeInt,
+      ),
+      frontendPortRangeEnd: pulumi.decodeOptionalInput(
+        map['frontendPortRangeEnd'],
+        pulumi.decodeInt,
+      ),
+      frontendPortRangeStart: pulumi.decodeOptionalInput(
+        map['frontendPortRangeStart'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

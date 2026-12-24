@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the parameter of customer managed disk encryption set resource id that can be specified for disk. **Note:** The disk encryption set resource id can only be specified for managed disk. Please refer https://aka.ms/mdssewithcmkoverview for more details.
-class DiskEncryptionSetParametersResponse {
+class const DiskEncryptionSetParametersResponse({
   /// Resource Id
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [DiskEncryptionSetParametersResponse].
-  /// [id] Resource Id
-  const DiskEncryptionSetParametersResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory DiskEncryptionSetParametersResponse.fromMap(Map<String, dynamic> map) {
-    return DiskEncryptionSetParametersResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

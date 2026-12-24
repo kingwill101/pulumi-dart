@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'medtech_service_fhir_destination_args.dart';
 import 'medtech_service_fhir_destination_state.dart';
 
@@ -790,14 +791,19 @@ import 'medtech_service_fhir_destination_state.dart';
 class MedtechServiceFhirDestination extends pulumi.CustomResource {
   /// Specifies the destination Fhir mappings of the Med Tech Service Fhir Destination.
   late final pulumi.Output<String> destinationFhirMappingJson;
+
   /// Specifies the destination fhir service id of the Med Tech Service Fhir Destination.
   late final pulumi.Output<String> destinationFhirServiceId;
+
   /// Specifies the destination identity resolution type where the Healthcare Med Tech Service Fhir Destination should be created. Possible values are `Create`, `Lookup`.
   late final pulumi.Output<String> destinationIdentityResolutionType;
+
   /// Specifies the Azure Region where the Healthcare Med Tech Service Fhir Destination should be created. Changing this forces a new Healthcare Med Tech Service Fhir Destination to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Healthcare Med Tech Service where the Healthcare Med Tech Service Fhir Destination should exist. Changing this forces a new Healthcare Med Tech Service Fhir Destination to be created.
   late final pulumi.Output<String> medtechServiceId;
+
   /// Specifies the name of the Healthcare Med Tech Service Fhir Destination. Changing this forces a new Healthcare Med Tech Service Fhir Destination to be created.
   late final pulumi.Output<String> name;
 
@@ -810,14 +816,20 @@ class MedtechServiceFhirDestination extends pulumi.CustomResource {
     MedtechServiceFhirDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:healthcare/medtechServiceFhirDestination:MedtechServiceFhirDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    destinationFhirMappingJson = registerOutput<String>('destinationFhirMappingJson');
-    destinationFhirServiceId = registerOutput<String>('destinationFhirServiceId');
-    destinationIdentityResolutionType = registerOutput<String>('destinationIdentityResolutionType');
+         'azure:healthcare/medtechServiceFhirDestination:MedtechServiceFhirDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    destinationFhirMappingJson = registerOutput<String>(
+      'destinationFhirMappingJson',
+    );
+    destinationFhirServiceId = registerOutput<String>(
+      'destinationFhirServiceId',
+    );
+    destinationIdentityResolutionType = registerOutput<String>(
+      'destinationIdentityResolutionType',
+    );
     location = registerOutput<String>('location');
     medtechServiceId = registerOutput<String>('medtechServiceId');
     this.name = registerOutput<String>('name');
@@ -842,14 +854,20 @@ class MedtechServiceFhirDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:healthcare/medtechServiceFhirDestination:MedtechServiceFhirDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    destinationFhirMappingJson = registerOutput<String>('destinationFhirMappingJson');
-    destinationFhirServiceId = registerOutput<String>('destinationFhirServiceId');
-    destinationIdentityResolutionType = registerOutput<String>('destinationIdentityResolutionType');
+         'azure:healthcare/medtechServiceFhirDestination:MedtechServiceFhirDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    destinationFhirMappingJson = registerOutput<String>(
+      'destinationFhirMappingJson',
+    );
+    destinationFhirServiceId = registerOutput<String>(
+      'destinationFhirServiceId',
+    );
+    destinationIdentityResolutionType = registerOutput<String>(
+      'destinationIdentityResolutionType',
+    );
     location = registerOutput<String>('location');
     medtechServiceId = registerOutput<String>('medtechServiceId');
     this.name = registerOutput<String>('name');
@@ -864,11 +882,17 @@ class MedtechServiceFhirDestination extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    destinationFhirMappingJson = registerOutput<String>('destinationFhirMappingJson');
-    destinationFhirServiceId = registerOutput<String>('destinationFhirServiceId');
-    destinationIdentityResolutionType = registerOutput<String>('destinationIdentityResolutionType');
+    destinationFhirMappingJson = registerOutput<String>(
+      'destinationFhirMappingJson',
+    );
+    destinationFhirServiceId = registerOutput<String>(
+      'destinationFhirServiceId',
+    );
+    destinationIdentityResolutionType = registerOutput<String>(
+      'destinationIdentityResolutionType',
+    );
     location = registerOutput<String>('location');
     medtechServiceId = registerOutput<String>('medtechServiceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

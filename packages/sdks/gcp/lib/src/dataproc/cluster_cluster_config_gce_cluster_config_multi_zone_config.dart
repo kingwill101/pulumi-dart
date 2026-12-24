@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigGceClusterConfigMultiZoneConfig {
+class const ClusterClusterConfigGceClusterConfigMultiZoneConfig({
   /// The distribution shape of the nodes in the multi-zonal cluster. Valid values are `"ANY"`.
   ///
   /// - - -
-  final pulumi.Input<String> targetShape;
-
-  /// Creates a new [ClusterClusterConfigGceClusterConfigMultiZoneConfig].
-  /// [targetShape] The distribution shape of the nodes in the multi-zonal cluster. Valid values are `"ANY"`.
-  const ClusterClusterConfigGceClusterConfigMultiZoneConfig({
-    required this.targetShape,
-  });
-
+  required final pulumi.Input<String> targetShape,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetShape': targetShape,
-    };
+    return <String, dynamic>{'targetShape': targetShape};
   }
 
-  factory ClusterClusterConfigGceClusterConfigMultiZoneConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigGceClusterConfigMultiZoneConfig(
-      targetShape: pulumi.Input.fromValue(map['targetShape'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetShape: pulumi.decodeInput(map['targetShape'], pulumi.decodeString),
     );
   }
 }

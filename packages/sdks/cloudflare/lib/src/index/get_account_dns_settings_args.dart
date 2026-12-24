@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountDnsSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_account_dns_settings_get_account_dns_settings_args_doc}
-class GetAccountDnsSettingsArgs {
+class const GetAccountDnsSettingsArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [GetAccountDnsSettingsArgs].
-  /// [accountId] Identifier.
-  const GetAccountDnsSettingsArgs({
-    this.accountId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory GetAccountDnsSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountDnsSettingsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

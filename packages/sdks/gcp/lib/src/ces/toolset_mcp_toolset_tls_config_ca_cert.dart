@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolsetMcpToolsetTlsConfigCaCert {
+class const ToolsetMcpToolsetTlsConfigCaCert({
   /// The allowed custom CA certificates (in DER format) for
   /// HTTPS verification. This overrides the default SSL trust store. If this
   /// is empty or unspecified, CES will use Google's default trust
@@ -13,30 +13,20 @@ class ToolsetMcpToolsetTlsConfigCaCert {
   /// -signkey example.com.key \
   /// -out example.com.crt \
   /// -extfile &lt;(printf "\nsubjectAltName='DNS:www.example.com'")
-  final pulumi.Input<String> cert;
+  required final pulumi.Input<String> cert,
+
   /// The name of the allowed custom CA certificates. This
   /// can be used to disambiguate the custom CA certificates.
-  final pulumi.Input<String> displayName;
-
-  /// Creates a new [ToolsetMcpToolsetTlsConfigCaCert].
-  /// [cert] The allowed custom CA certificates (in DER format) for
-  /// [displayName] The name of the allowed custom CA certificates. This
-  const ToolsetMcpToolsetTlsConfigCaCert({
-    required this.cert,
-    required this.displayName,
-  });
-
+  required final pulumi.Input<String> displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cert': cert,
-      'displayName': displayName,
-    };
+    return <String, dynamic>{'cert': cert, 'displayName': displayName};
   }
 
-  factory ToolsetMcpToolsetTlsConfigCaCert.fromMap(Map<String, dynamic> map) {
-    return ToolsetMcpToolsetTlsConfigCaCert(
-      cert: pulumi.Input.fromValue(map['cert'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cert: pulumi.decodeInput(map['cert'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
     );
   }
 }

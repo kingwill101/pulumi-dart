@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainNameEndpointConfiguration {
+class const GetDomainNameEndpointConfiguration({
   /// IP address types that can invoke a DomainName.
-  final pulumi.Input<String> ipAddressType;
+  required final pulumi.Input<String> ipAddressType,
+
   /// List of endpoint types.
-  final pulumi.Input<List<String>> types;
-
-  /// Creates a new [GetDomainNameEndpointConfiguration].
-  /// [ipAddressType] IP address types that can invoke a DomainName.
-  /// [types] List of endpoint types.
-  const GetDomainNameEndpointConfiguration({
-    required this.ipAddressType,
-    required this.types,
-  });
-
+  required final pulumi.Input<List<String>> types,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddressType': ipAddressType,
-      'types': types,
-    };
+    return <String, dynamic>{'ipAddressType': ipAddressType, 'types': types};
   }
 
-  factory GetDomainNameEndpointConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetDomainNameEndpointConfiguration(
-      ipAddressType: pulumi.Input.fromValue(map['ipAddressType'] as String),
-      types: pulumi.Input.fromValue((map['types'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddressType: pulumi.decodeInput(
+        map['ipAddressType'],
+        pulumi.decodeString,
+      ),
+      types: pulumi.decodeInput(
+        map['types'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

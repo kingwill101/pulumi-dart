@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_registry_args.dart';
 import 'get_registry_result.dart';
 
@@ -229,9 +230,11 @@ pulumi.Output<GetRegistryResult> getRegistryOutput(
   GetRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:agentregistry/getRegistry:getRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:agentregistry/getRegistry:getRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryResult.fromMap);
 }

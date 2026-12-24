@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DNS Service log level.
-enum DnsServiceLogLevelEnum implements pulumi.PulumiEnum<String> {
+enum DnsServiceLogLevelEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dEBUG("DEBUG"),
   iNFO("INFO"),
   wARNING("WARNING"),
   eRROR("ERROR"),
   fATAL("FATAL");
 
-  const DnsServiceLogLevelEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DnsServiceLogLevelEnum fromValue(String value) {
-    for (final item in DnsServiceLogLevelEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DnsServiceLogLevelEnum value: $value');
-  }
+  static DnsServiceLogLevelEnum fromValue(String value) => switch (value) {
+    "DEBUG" => .dEBUG,
+    "INFO" => .iNFO,
+    "WARNING" => .wARNING,
+    "ERROR" => .eRROR,
+    "FATAL" => .fATAL,
+    _ => throw ArgumentError('Unknown DnsServiceLogLevelEnum value: $value'),
+  };
 }

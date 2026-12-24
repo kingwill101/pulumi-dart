@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Machine-friendly representation of the condition Deprecated. Use canonical_code instead.
-enum StatusConditionCode implements pulumi.PulumiEnum<String> {
+enum StatusConditionCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   gceStockout("GCE_STOCKOUT"),
   gkeServiceAccountDeleted("GKE_SERVICE_ACCOUNT_DELETED"),
@@ -10,16 +11,14 @@ enum StatusConditionCode implements pulumi.PulumiEnum<String> {
   cloudKmsKeyError("CLOUD_KMS_KEY_ERROR"),
   caExpiring("CA_EXPIRING");
 
-  const StatusConditionCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StatusConditionCode fromValue(String value) {
-    for (final item in StatusConditionCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StatusConditionCode value: $value');
-  }
+  static StatusConditionCode fromValue(String value) => switch (value) {
+    "UNKNOWN" => .unknown,
+    "GCE_STOCKOUT" => .gceStockout,
+    "GKE_SERVICE_ACCOUNT_DELETED" => .gkeServiceAccountDeleted,
+    "GCE_QUOTA_EXCEEDED" => .gceQuotaExceeded,
+    "SET_BY_OPERATOR" => .setByOperator,
+    "CLOUD_KMS_KEY_ERROR" => .cloudKmsKeyError,
+    "CA_EXPIRING" => .caExpiring,
+    _ => throw ArgumentError('Unknown StatusConditionCode value: $value'),
+  };
 }

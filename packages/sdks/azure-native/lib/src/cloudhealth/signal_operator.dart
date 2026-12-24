@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Operator how to compare the signal value with the threshold
-enum SignalOperator implements pulumi.PulumiEnum<String> {
+enum SignalOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   lowerThan("LowerThan"),
   lowerOrEquals("LowerOrEquals"),
   greaterThan("GreaterThan"),
   greaterOrEquals("GreaterOrEquals"),
   equals("Equals");
 
-  const SignalOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SignalOperator fromValue(String value) {
-    for (final item in SignalOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SignalOperator value: $value');
-  }
+  static SignalOperator fromValue(String value) => switch (value) {
+    "LowerThan" => .lowerThan,
+    "LowerOrEquals" => .lowerOrEquals,
+    "GreaterThan" => .greaterThan,
+    "GreaterOrEquals" => .greaterOrEquals,
+    "Equals" => .equals,
+    _ => throw ArgumentError('Unknown SignalOperator value: $value'),
+  };
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GameServerGroupAutoScalingPolicyTargetTrackingConfiguration {
+class const GameServerGroupAutoScalingPolicyTargetTrackingConfiguration({
   /// Desired value to use with a game server group target-based scaling policy.
-  final pulumi.Input<double> targetValue;
-
-  /// Creates a new [GameServerGroupAutoScalingPolicyTargetTrackingConfiguration].
-  /// [targetValue] Desired value to use with a game server group target-based scaling policy.
-  const GameServerGroupAutoScalingPolicyTargetTrackingConfiguration({
-    required this.targetValue,
-  });
-
+  required final pulumi.Input<double> targetValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetValue': targetValue,
-    };
+    return <String, dynamic>{'targetValue': targetValue};
   }
 
-  factory GameServerGroupAutoScalingPolicyTargetTrackingConfiguration.fromMap(Map<String, dynamic> map) {
-    return GameServerGroupAutoScalingPolicyTargetTrackingConfiguration(
-      targetValue: pulumi.Input.fromValue((map['targetValue'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetValue: pulumi.decodeInput(map['targetValue'], pulumi.decodeNumber),
     );
   }
 }

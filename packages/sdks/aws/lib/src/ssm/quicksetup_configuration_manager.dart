@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'quicksetup_configuration_manager_args.dart';
 import 'quicksetup_configuration_manager_configuration_definition.dart';
 import 'quicksetup_configuration_manager_state.dart';
@@ -233,21 +234,32 @@ import 'quicksetup_configuration_manager_timeouts.dart';
 /// ```
 class QuicksetupConfigurationManager extends pulumi.CustomResource {
   /// Definition of the Quick Setup configuration that the configuration manager deploys. See `configurationDefinition` below.
-  late final pulumi.Output<QuicksetupConfigurationManagerConfigurationDefinition> configurationDefinition;
+  late final pulumi.Output<
+    QuicksetupConfigurationManagerConfigurationDefinition
+  >
+  configurationDefinition;
+
   /// Description of the configuration manager.
   late final pulumi.Output<String> description;
+
   /// ARN of the Configuration Manager.
   late final pulumi.Output<String> managerArn;
+
   /// Configuration manager name.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A summary of the state of the configuration manager. This includes deployment statuses, association statuses, drift statuses, health checks, and more. See `statusSummaries` below.
-  late final pulumi.Output<List<QuicksetupConfigurationManagerStatusSummary>> statusSummaries;
+  late final pulumi.Output<List<QuicksetupConfigurationManagerStatusSummary>>
+  statusSummaries;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<QuicksetupConfigurationManagerTimeouts?> timeouts;
@@ -261,20 +273,55 @@ class QuicksetupConfigurationManager extends pulumi.CustomResource {
     QuicksetupConfigurationManagerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/quicksetupConfigurationManager:QuicksetupConfigurationManager',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    configurationDefinition = registerOutput<QuicksetupConfigurationManagerConfigurationDefinition>('configurationDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuicksetupConfigurationManagerConfigurationDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:ssm/quicksetupConfigurationManager:QuicksetupConfigurationManager',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    configurationDefinition =
+        registerOutput<QuicksetupConfigurationManagerConfigurationDefinition>(
+          'configurationDefinition',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            QuicksetupConfigurationManagerConfigurationDefinition.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     managerArn = registerOutput<String>('managerArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    statusSummaries = registerOutput<List<QuicksetupConfigurationManagerStatusSummary>>('statusSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QuicksetupConfigurationManagerStatusSummary>(guardedValue, (value) => QuicksetupConfigurationManagerStatusSummary.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<QuicksetupConfigurationManagerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuicksetupConfigurationManagerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statusSummaries =
+        registerOutput<List<QuicksetupConfigurationManagerStatusSummary>>(
+          'statusSummaries',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              QuicksetupConfigurationManagerStatusSummary.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<QuicksetupConfigurationManagerTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuicksetupConfigurationManagerTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [QuicksetupConfigurationManager] resource's state with the given [name] and [id].
@@ -296,20 +343,55 @@ class QuicksetupConfigurationManager extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/quicksetupConfigurationManager:QuicksetupConfigurationManager',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configurationDefinition = registerOutput<QuicksetupConfigurationManagerConfigurationDefinition>('configurationDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuicksetupConfigurationManagerConfigurationDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:ssm/quicksetupConfigurationManager:QuicksetupConfigurationManager',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configurationDefinition =
+        registerOutput<QuicksetupConfigurationManagerConfigurationDefinition>(
+          'configurationDefinition',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            QuicksetupConfigurationManagerConfigurationDefinition.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     managerArn = registerOutput<String>('managerArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    statusSummaries = registerOutput<List<QuicksetupConfigurationManagerStatusSummary>>('statusSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QuicksetupConfigurationManagerStatusSummary>(guardedValue, (value) => QuicksetupConfigurationManagerStatusSummary.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<QuicksetupConfigurationManagerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuicksetupConfigurationManagerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statusSummaries =
+        registerOutput<List<QuicksetupConfigurationManagerStatusSummary>>(
+          'statusSummaries',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              QuicksetupConfigurationManagerStatusSummary.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<QuicksetupConfigurationManagerTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuicksetupConfigurationManagerTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [QuicksetupConfigurationManager] resource.
@@ -321,14 +403,49 @@ class QuicksetupConfigurationManager extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configurationDefinition = registerOutput<QuicksetupConfigurationManagerConfigurationDefinition>('configurationDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuicksetupConfigurationManagerConfigurationDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationDefinition =
+        registerOutput<QuicksetupConfigurationManagerConfigurationDefinition>(
+          'configurationDefinition',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            QuicksetupConfigurationManagerConfigurationDefinition.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     managerArn = registerOutput<String>('managerArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    statusSummaries = registerOutput<List<QuicksetupConfigurationManagerStatusSummary>>('statusSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QuicksetupConfigurationManagerStatusSummary>(guardedValue, (value) => QuicksetupConfigurationManagerStatusSummary.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<QuicksetupConfigurationManagerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return QuicksetupConfigurationManagerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statusSummaries =
+        registerOutput<List<QuicksetupConfigurationManagerStatusSummary>>(
+          'statusSummaries',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              QuicksetupConfigurationManagerStatusSummary.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<QuicksetupConfigurationManagerTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        QuicksetupConfigurationManagerTimeouts.fromMap,
+      ),
+    );
   }
 }

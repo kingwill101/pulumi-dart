@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optimization objective.
-class Objective {
+class const Objective({
   /// [Required] Defines supported metric goals for hyperparameter tuning
-  final pulumi.Input<dynamic> goal;
+  required final pulumi.Input<dynamic> goal,
+
   /// [Required] Name of the metric to optimize.
-  final pulumi.Input<String> primaryMetric;
-
-  /// Creates a new [Objective].
-  /// [goal] [Required] Defines supported metric goals for hyperparameter tuning
-  /// [primaryMetric] [Required] Name of the metric to optimize.
-  const Objective({
-    required this.goal,
-    required this.primaryMetric,
-  });
-
+  required final pulumi.Input<String> primaryMetric,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'goal': goal,
-      'primaryMetric': primaryMetric,
-    };
+    return <String, dynamic>{'goal': goal, 'primaryMetric': primaryMetric};
   }
 
-  factory Objective.fromMap(Map<String, dynamic> map) {
-    return Objective(
-      goal: pulumi.Input.fromValue(map['goal']),
-      primaryMetric: pulumi.Input.fromValue(map['primaryMetric'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      goal: pulumi.decodeInput(map['goal'], (value) => value),
+      primaryMetric: pulumi.decodeInput(
+        map['primaryMetric'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

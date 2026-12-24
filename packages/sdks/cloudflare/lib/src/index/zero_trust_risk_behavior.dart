@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_risk_behavior_args.dart';
 import 'zero_trust_risk_behavior_behaviors.dart';
 import 'zero_trust_risk_behavior_state.dart';
@@ -168,8 +169,10 @@ import 'zero_trust_risk_behavior_state.dart';
 /// &gt; This resource does not currently support `pulumi import`.
 class ZeroTrustRiskBehavior extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Settings for each behavior to update, keyed by behavior ID.
-  late final pulumi.Output<Map<String, ZeroTrustRiskBehaviorBehaviors>> behaviors;
+  late final pulumi.Output<Map<String, ZeroTrustRiskBehaviorBehaviors>>
+  behaviors;
 
   /// Creates a new [ZeroTrustRiskBehavior].
   /// [name] The Pulumi resource name.
@@ -180,13 +183,22 @@ class ZeroTrustRiskBehavior extends pulumi.CustomResource {
     ZeroTrustRiskBehaviorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustRiskBehavior:ZeroTrustRiskBehavior',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustRiskBehavior:ZeroTrustRiskBehavior',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<ZeroTrustRiskBehaviorBehaviors>(guardedValue, (value) => ZeroTrustRiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });
+    behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>(
+      'behaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ZeroTrustRiskBehaviorBehaviors.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustRiskBehavior] resource's state with the given [name] and [id].
@@ -208,13 +220,22 @@ class ZeroTrustRiskBehavior extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustRiskBehavior:ZeroTrustRiskBehavior',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustRiskBehavior:ZeroTrustRiskBehavior',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<ZeroTrustRiskBehaviorBehaviors>(guardedValue, (value) => ZeroTrustRiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });
+    behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>(
+      'behaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ZeroTrustRiskBehaviorBehaviors.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustRiskBehavior] resource.
@@ -227,6 +248,15 @@ class ZeroTrustRiskBehavior extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<ZeroTrustRiskBehaviorBehaviors>(guardedValue, (value) => ZeroTrustRiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });
+    behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>(
+      'behaviors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ZeroTrustRiskBehaviorBehaviors.fromMap,
+        ),
+      ),
+    );
   }
 }

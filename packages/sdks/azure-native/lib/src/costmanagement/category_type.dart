@@ -3,20 +3,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The category of the budget.
 /// - 'Cost' defines a Budget.
 /// - 'ReservationUtilization' defines a Reservation Utilization Alert Rule.
-enum CategoryType implements pulumi.PulumiEnum<String> {
+enum CategoryType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cost("Cost"),
   valueReservationUtilization("ReservationUtilization");
 
-  const CategoryType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CategoryType fromValue(String value) {
-    for (final item in CategoryType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CategoryType value: $value');
-  }
+  static CategoryType fromValue(String value) => switch (value) {
+    "Cost" => .cost,
+    "ReservationUtilization" => .valueReservationUtilization,
+    _ => throw ArgumentError('Unknown CategoryType value: $value'),
+  };
 }

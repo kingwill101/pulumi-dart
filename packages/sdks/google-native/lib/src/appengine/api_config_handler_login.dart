@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Level of login required to access this resource. Defaults to optional.
-enum ApiConfigHandlerLogin implements pulumi.PulumiEnum<String> {
+enum ApiConfigHandlerLogin(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   loginUnspecified("LOGIN_UNSPECIFIED"),
   loginOptional("LOGIN_OPTIONAL"),
   loginAdmin("LOGIN_ADMIN"),
   loginRequired("LOGIN_REQUIRED");
 
-  const ApiConfigHandlerLogin(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApiConfigHandlerLogin fromValue(String value) {
-    for (final item in ApiConfigHandlerLogin.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApiConfigHandlerLogin value: $value');
-  }
+  static ApiConfigHandlerLogin fromValue(String value) => switch (value) {
+    "LOGIN_UNSPECIFIED" => .loginUnspecified,
+    "LOGIN_OPTIONAL" => .loginOptional,
+    "LOGIN_ADMIN" => .loginAdmin,
+    "LOGIN_REQUIRED" => .loginRequired,
+    _ => throw ArgumentError('Unknown ApiConfigHandlerLogin value: $value'),
+  };
 }

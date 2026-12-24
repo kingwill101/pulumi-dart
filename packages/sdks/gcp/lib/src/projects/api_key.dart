@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_key_args.dart';
 import 'api_key_restrictions.dart';
 import 'api_key_state.dart';
@@ -1166,6 +1167,7 @@ import 'api_key_state.dart';
 class ApiKey extends pulumi.CustomResource {
   /// Defines the behavior for checking existing usage when updating a key. Possible values: `SKIP`, `CHECK`.
   late final pulumi.Output<String?> checkExistingUsage;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1174,22 +1176,29 @@ class ApiKey extends pulumi.CustomResource {
   /// When set to "DELETE", deleting the resource is allowed, and existing traffic usage will be checked. If active usage was detected in the last 7 days, the request fails.
   /// When set to "FORCE", deleting the resource will bypass the active traffic usage check.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable display name of this API key. Modifiable by user.
   late final pulumi.Output<String?> displayName;
+
   /// Output only. An encrypted and signed value held by this key. This field can be accessed only through the `GetKeyString` method.
   late final pulumi.Output<String> keyString;
+
   /// The resource name of the key. The name must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. In another word, the name must match the regular expression: `a-z?`.
   ///
   ///
   ///
   /// - - -
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// Key restrictions.
   late final pulumi.Output<ApiKeyRestrictions?> restrictions;
+
   /// The email of the service account the key is bound to. If this field is specified, the key is a service account bound key and auth enabled. See [Documentation](https://cloud.google.com/docs/authentication/api-keys?#api-keys-bound-sa) for more details.
   late final pulumi.Output<String?> serviceAccountEmail;
+
   /// Output only. Unique id in UUID4 format.
   late final pulumi.Output<String> uid;
 
@@ -1197,24 +1206,25 @@ class ApiKey extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [ApiKey]. {@macro pulumi_projects_api_key_api_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  ApiKey(
-    String name, {
-    ApiKeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:projects/apiKey:ApiKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['keyString'],
-        ) {
+  ApiKey(String name, {ApiKeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:projects/apiKey:ApiKey',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['keyString'],
+      ) {
     checkExistingUsage = registerOutput<String?>('checkExistingUsage');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     keyString = registerOutput<String>('keyString', isSecret: true);
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    restrictions = registerOutput<ApiKeyRestrictions?>('restrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiKeyRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictions = registerOutput<ApiKeyRestrictions?>(
+      'restrictions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiKeyRestrictions.fromMap),
+    );
     serviceAccountEmail = registerOutput<String?>('serviceAccountEmail');
     uid = registerOutput<String>('uid');
   }
@@ -1238,18 +1248,22 @@ class ApiKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/apiKey:ApiKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:projects/apiKey:ApiKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     checkExistingUsage = registerOutput<String?>('checkExistingUsage');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     keyString = registerOutput<String>('keyString', isSecret: true);
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    restrictions = registerOutput<ApiKeyRestrictions?>('restrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiKeyRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictions = registerOutput<ApiKeyRestrictions?>(
+      'restrictions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiKeyRestrictions.fromMap),
+    );
     serviceAccountEmail = registerOutput<String?>('serviceAccountEmail');
     uid = registerOutput<String>('uid');
   }
@@ -1261,16 +1275,20 @@ class ApiKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['keyString'],
+        additionalSecretOutputs: const ['keyString'],
         isResourceReference: true,
       ) {
     checkExistingUsage = registerOutput<String?>('checkExistingUsage');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     keyString = registerOutput<String>('keyString', isSecret: true);
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    restrictions = registerOutput<ApiKeyRestrictions?>('restrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiKeyRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictions = registerOutput<ApiKeyRestrictions?>(
+      'restrictions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiKeyRestrictions.fromMap),
+    );
     serviceAccountEmail = registerOutput<String?>('serviceAccountEmail');
     uid = registerOutput<String>('uid');
   }

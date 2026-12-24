@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a mount configuration for Network File System (NFS) to mount.
-class GoogleCloudAiplatformV1NfsMountResponse {
+class const GoogleCloudAiplatformV1NfsMountResponse({
   /// Destination mount path. The NFS will be mounted for the user under /mnt/nfs/
-  final pulumi.Input<String> mountPoint;
+  required final pulumi.Input<String> mountPoint,
+
   /// Source path exported from NFS server. Has to start with '/', and combined with the ip address, it indicates the source mount path in the form of `server:path`
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// IP address of the NFS server.
-  final pulumi.Input<String> server;
-
-  /// Creates a new [GoogleCloudAiplatformV1NfsMountResponse].
-  /// [mountPoint] Destination mount path. The NFS will be mounted for the user under /mnt/nfs/
-  /// [path] Source path exported from NFS server. Has to start with '/', and combined with the ip address, it indicates the source mount path in the form of `server:path`
-  /// [server] IP address of the NFS server.
-  const GoogleCloudAiplatformV1NfsMountResponse({
-    required this.mountPoint,
-    required this.path,
-    required this.server,
-  });
-
+  required final pulumi.Input<String> server,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mountPoint': mountPoint,
@@ -29,11 +21,11 @@ class GoogleCloudAiplatformV1NfsMountResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1NfsMountResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1NfsMountResponse(
-      mountPoint: pulumi.Input.fromValue(map['mountPoint'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      server: pulumi.Input.fromValue(map['server'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mountPoint: pulumi.decodeInput(map['mountPoint'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      server: pulumi.decodeInput(map['server'], pulumi.decodeString),
     );
   }
 }

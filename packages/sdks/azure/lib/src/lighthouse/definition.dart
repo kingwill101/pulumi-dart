@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'definition_args.dart';
 import 'definition_authorization.dart';
 import 'definition_eligible_authorization.dart';
@@ -224,18 +225,26 @@ import 'definition_state.dart';
 class Definition extends pulumi.CustomResource {
   /// An `authorization` block as defined below.
   late final pulumi.Output<List<DefinitionAuthorization>> authorizations;
+
   /// A description of the Lighthouse Definition.
   late final pulumi.Output<String?> description;
+
   /// An `eligibleAuthorization` block as defined below.
-  late final pulumi.Output<List<DefinitionEligibleAuthorization>?> eligibleAuthorizations;
+  late final pulumi.Output<List<DefinitionEligibleAuthorization>?>
+  eligibleAuthorizations;
+
   /// A unique UUID/GUID which identifies this lighthouse definition - one will be generated if not specified. Changing this forces a new resource to be created.
   late final pulumi.Output<String> lighthouseDefinitionId;
+
   /// The ID of the managing tenant. Changing this forces a new resource to be created.
   late final pulumi.Output<String> managingTenantId;
+
   /// The name of the Lighthouse Definition. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `plan` block as defined below.
   late final pulumi.Output<DefinitionPlan?> plan;
+
   /// The ID of the managed subscription. Changing this forces a new resource to be created.
   late final pulumi.Output<String> scope;
 
@@ -248,18 +257,39 @@ class Definition extends pulumi.CustomResource {
     DefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lighthouse/definition:Definition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    authorizations = registerOutput<List<DefinitionAuthorization>>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionAuthorization>(guardedValue, (value) => DefinitionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:lighthouse/definition:Definition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    authorizations = registerOutput<List<DefinitionAuthorization>>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefinitionAuthorization.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    eligibleAuthorizations = registerOutput<List<DefinitionEligibleAuthorization>?>('eligibleAuthorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionEligibleAuthorization>(guardedValue, (value) => DefinitionEligibleAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+    eligibleAuthorizations =
+        registerOutput<List<DefinitionEligibleAuthorization>?>(
+          'eligibleAuthorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DefinitionEligibleAuthorization.fromMap,
+            ),
+          ),
+        );
     lighthouseDefinitionId = registerOutput<String>('lighthouseDefinitionId');
     managingTenantId = registerOutput<String>('managingTenantId');
     this.name = registerOutput<String>('name');
-    plan = registerOutput<DefinitionPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefinitionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<DefinitionPlan?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DefinitionPlan.fromMap),
+    );
     scope = registerOutput<String>('scope');
   }
 
@@ -282,18 +312,39 @@ class Definition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lighthouse/definition:Definition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authorizations = registerOutput<List<DefinitionAuthorization>>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionAuthorization>(guardedValue, (value) => DefinitionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:lighthouse/definition:Definition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authorizations = registerOutput<List<DefinitionAuthorization>>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefinitionAuthorization.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    eligibleAuthorizations = registerOutput<List<DefinitionEligibleAuthorization>?>('eligibleAuthorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionEligibleAuthorization>(guardedValue, (value) => DefinitionEligibleAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+    eligibleAuthorizations =
+        registerOutput<List<DefinitionEligibleAuthorization>?>(
+          'eligibleAuthorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DefinitionEligibleAuthorization.fromMap,
+            ),
+          ),
+        );
     lighthouseDefinitionId = registerOutput<String>('lighthouseDefinitionId');
     managingTenantId = registerOutput<String>('managingTenantId');
     this.name = registerOutput<String>('name');
-    plan = registerOutput<DefinitionPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefinitionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<DefinitionPlan?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DefinitionPlan.fromMap),
+    );
     scope = registerOutput<String>('scope');
   }
 
@@ -306,13 +357,34 @@ class Definition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authorizations = registerOutput<List<DefinitionAuthorization>>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionAuthorization>(guardedValue, (value) => DefinitionAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+    authorizations = registerOutput<List<DefinitionAuthorization>>(
+      'authorizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DefinitionAuthorization.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    eligibleAuthorizations = registerOutput<List<DefinitionEligibleAuthorization>?>('eligibleAuthorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionEligibleAuthorization>(guardedValue, (value) => DefinitionEligibleAuthorization.fromMap((value as Map).cast<String, dynamic>())); });
+    eligibleAuthorizations =
+        registerOutput<List<DefinitionEligibleAuthorization>?>(
+          'eligibleAuthorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DefinitionEligibleAuthorization.fromMap,
+            ),
+          ),
+        );
     lighthouseDefinitionId = registerOutput<String>('lighthouseDefinitionId');
     managingTenantId = registerOutput<String>('managingTenantId');
-    this.name = registerOutput<String>('name');
-    plan = registerOutput<DefinitionPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefinitionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    plan = registerOutput<DefinitionPlan?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DefinitionPlan.fromMap),
+    );
     scope = registerOutput<String>('scope');
   }
 }

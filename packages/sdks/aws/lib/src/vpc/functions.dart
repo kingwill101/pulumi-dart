@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_endpoint_associations_args.dart';
 import 'get_endpoint_associations_result.dart';
 import 'get_security_group_rule_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetEndpointAssociationsResult> getEndpointAssociationsOutput(
   GetEndpointAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpc/getEndpointAssociations:getEndpointAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpc/getEndpointAssociations:getEndpointAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointAssociationsResult.fromMap);
 }
 
 /// `aws.vpc.getSecurityGroupRule` provides details about a specific security group rule.
@@ -261,11 +264,13 @@ pulumi.Output<GetSecurityGroupRuleResult> getSecurityGroupRuleOutput(
   GetSecurityGroupRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpc/getSecurityGroupRule:getSecurityGroupRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGroupRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpc/getSecurityGroupRule:getSecurityGroupRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGroupRuleResult.fromMap);
 }
 
 /// This resource can be useful for getting back a set of security group rule IDs.
@@ -423,9 +428,11 @@ pulumi.Output<GetSecurityGroupRulesResult> getSecurityGroupRulesOutput(
   GetSecurityGroupRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpc/getSecurityGroupRules:getSecurityGroupRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGroupRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpc/getSecurityGroupRules:getSecurityGroupRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGroupRulesResult.fromMap);
 }

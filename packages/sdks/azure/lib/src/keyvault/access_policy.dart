@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_policy_args.dart';
 import 'access_policy_state.dart';
 
@@ -34,18 +35,25 @@ import 'access_policy_state.dart';
 class AccessPolicy extends pulumi.CustomResource {
   /// The object ID of an Application in Azure Active Directory. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> applicationId;
+
   /// List of certificate permissions, must be one or more from the following: `Backup`, `Create`, `Delete`, `DeleteIssuers`, `Get`, `GetIssuers`, `Import`, `List`, `ListIssuers`, `ManageContacts`, `ManageIssuers`, `Purge`, `Recover`, `Restore`, `SetIssuers` and `Update`.
   late final pulumi.Output<List<String>?> certificatePermissions;
+
   /// List of key permissions, must be one or more from the following: `Backup`, `Create`, `Decrypt`, `Delete`, `Encrypt`, `Get`, `Import`, `List`, `Purge`, `Recover`, `Restore`, `Sign`, `UnwrapKey`, `Update`, `Verify`, `WrapKey`, `Release`, `Rotate`, `GetRotationPolicy` and `SetRotationPolicy`.
   late final pulumi.Output<List<String>?> keyPermissions;
+
   /// Specifies the id of the Key Vault resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> keyVaultId;
+
   /// The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID of a service principal can be fetched from `azuread_service_principal.object_id`. The object ID must be unique for the list of access policies. Changing this forces a new resource to be created.
   late final pulumi.Output<String> objectId;
+
   /// List of secret permissions, must be one or more from the following: `Backup`, `Delete`, `Get`, `List`, `Purge`, `Recover`, `Restore` and `Set`.
   late final pulumi.Output<List<String>?> secretPermissions;
+
   /// List of storage permissions, must be one or more from the following: `Backup`, `Delete`, `DeleteSAS`, `Get`, `GetSAS`, `List`, `ListSAS`, `Purge`, `Recover`, `RegenerateKey`, `Restore`, `Set`, `SetSAS` and `Update`.
   late final pulumi.Output<List<String>?> storagePermissions;
+
   /// The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. Changing this forces a new resource to be created.
   late final pulumi.Output<String> tenantId;
 
@@ -58,18 +66,42 @@ class AccessPolicy extends pulumi.CustomResource {
     AccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/accessPolicy:AccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:keyvault/accessPolicy:AccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     applicationId = registerOutput<String?>('applicationId');
-    certificatePermissions = registerOutput<List<String>?>('certificatePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    keyPermissions = registerOutput<List<String>?>('keyPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    certificatePermissions = registerOutput<List<String>?>(
+      'certificatePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    keyPermissions = registerOutput<List<String>?>(
+      'keyPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
     objectId = registerOutput<String>('objectId');
-    secretPermissions = registerOutput<List<String>?>('secretPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storagePermissions = registerOutput<List<String>?>('storagePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secretPermissions = registerOutput<List<String>?>(
+      'secretPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storagePermissions = registerOutput<List<String>?>(
+      'storagePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
   }
 
@@ -92,18 +124,42 @@ class AccessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/accessPolicy:AccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:keyvault/accessPolicy:AccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String?>('applicationId');
-    certificatePermissions = registerOutput<List<String>?>('certificatePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    keyPermissions = registerOutput<List<String>?>('keyPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    certificatePermissions = registerOutput<List<String>?>(
+      'certificatePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    keyPermissions = registerOutput<List<String>?>(
+      'keyPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
     objectId = registerOutput<String>('objectId');
-    secretPermissions = registerOutput<List<String>?>('secretPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storagePermissions = registerOutput<List<String>?>('storagePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secretPermissions = registerOutput<List<String>?>(
+      'secretPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storagePermissions = registerOutput<List<String>?>(
+      'storagePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
   }
 
@@ -117,12 +173,36 @@ class AccessPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationId = registerOutput<String?>('applicationId');
-    certificatePermissions = registerOutput<List<String>?>('certificatePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    keyPermissions = registerOutput<List<String>?>('keyPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    certificatePermissions = registerOutput<List<String>?>(
+      'certificatePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    keyPermissions = registerOutput<List<String>?>(
+      'keyPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
     objectId = registerOutput<String>('objectId');
-    secretPermissions = registerOutput<List<String>?>('secretPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storagePermissions = registerOutput<List<String>?>('storagePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secretPermissions = registerOutput<List<String>?>(
+      'secretPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storagePermissions = registerOutput<List<String>?>(
+      'storagePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
   }
 }

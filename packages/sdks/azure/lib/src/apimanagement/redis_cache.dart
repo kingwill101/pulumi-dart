@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'redis_cache_args.dart';
 import 'redis_cache_state.dart';
 
@@ -363,14 +364,19 @@ import 'redis_cache_state.dart';
 class RedisCache extends pulumi.CustomResource {
   /// The resource ID of the API Management Service from which to create this external cache. Changing this forces a new API Management Redis Cache to be created.
   late final pulumi.Output<String> apiManagementId;
+
   /// The location where to use cache from. Possible values are `default` and valid Azure regions. Defaults to `default`.
   late final pulumi.Output<String?> cacheLocation;
+
   /// The connection string to the Cache for Redis.
   late final pulumi.Output<String> connectionString;
+
   /// The description of the API Management Redis Cache.
   late final pulumi.Output<String?> description;
+
   /// The name which should be used for this API Management Redis Cache. Changing this forces a new API Management Redis Cache to be created.
   late final pulumi.Output<String> name;
+
   /// The resource ID of the Cache for Redis.
   late final pulumi.Output<String?> redisCacheId;
 
@@ -383,15 +389,18 @@ class RedisCache extends pulumi.CustomResource {
     RedisCacheArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/redisCache:RedisCache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['connectionString'],
-        ) {
+         'azure:apimanagement/redisCache:RedisCache',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['connectionString'],
+       ) {
     apiManagementId = registerOutput<String>('apiManagementId');
     cacheLocation = registerOutput<String?>('cacheLocation');
-    connectionString = registerOutput<String>('connectionString', isSecret: true);
+    connectionString = registerOutput<String>(
+      'connectionString',
+      isSecret: true,
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     redisCacheId = registerOutput<String?>('redisCacheId');
@@ -416,14 +425,17 @@ class RedisCache extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/redisCache:RedisCache',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/redisCache:RedisCache',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementId = registerOutput<String>('apiManagementId');
     cacheLocation = registerOutput<String?>('cacheLocation');
-    connectionString = registerOutput<String>('connectionString', isSecret: true);
+    connectionString = registerOutput<String>(
+      'connectionString',
+      isSecret: true,
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     redisCacheId = registerOutput<String?>('redisCacheId');
@@ -436,14 +448,17 @@ class RedisCache extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['connectionString'],
+        additionalSecretOutputs: const ['connectionString'],
         isResourceReference: true,
       ) {
     apiManagementId = registerOutput<String>('apiManagementId');
     cacheLocation = registerOutput<String?>('cacheLocation');
-    connectionString = registerOutput<String>('connectionString', isSecret: true);
+    connectionString = registerOutput<String>(
+      'connectionString',
+      isSecret: true,
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     redisCacheId = registerOutput<String?>('redisCacheId');
   }
 }

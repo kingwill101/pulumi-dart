@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_role_management_policy_activation_rules.dart';
 import 'group_role_management_policy_active_assignment_rules.dart';
 import 'group_role_management_policy_args.dart';
@@ -354,19 +355,30 @@ import 'group_role_management_policy_state.dart';
 /// Because these policies are created automatically by Entra ID, they will auto-import on first use.
 class GroupRoleManagementPolicy extends pulumi.CustomResource {
   /// An `activationRules` block as defined below.
-  late final pulumi.Output<GroupRoleManagementPolicyActivationRules> activationRules;
+  late final pulumi.Output<GroupRoleManagementPolicyActivationRules>
+  activationRules;
+
   /// An `activeAssignmentRules` block as defined below.
-  late final pulumi.Output<GroupRoleManagementPolicyActiveAssignmentRules> activeAssignmentRules;
+  late final pulumi.Output<GroupRoleManagementPolicyActiveAssignmentRules>
+  activeAssignmentRules;
+
   /// (String) The description of this policy.
   late final pulumi.Output<String> description;
+
   /// (String) The display name of this policy.
   late final pulumi.Output<String> displayName;
+
   /// An `eligibleAssignmentRules` block as defined below.
-  late final pulumi.Output<GroupRoleManagementPolicyEligibleAssignmentRules> eligibleAssignmentRules;
+  late final pulumi.Output<GroupRoleManagementPolicyEligibleAssignmentRules>
+  eligibleAssignmentRules;
+
   /// The ID of the Azure AD group for which the policy applies.
   late final pulumi.Output<String> groupId;
+
   /// A `notificationRules` block as defined below.
-  late final pulumi.Output<GroupRoleManagementPolicyNotificationRules> notificationRules;
+  late final pulumi.Output<GroupRoleManagementPolicyNotificationRules>
+  notificationRules;
+
   /// The type of assignment this policy covers. Can be either `member` or `owner`.
   late final pulumi.Output<String> roleId;
 
@@ -379,18 +391,45 @@ class GroupRoleManagementPolicy extends pulumi.CustomResource {
     GroupRoleManagementPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/groupRoleManagementPolicy:GroupRoleManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    activeAssignmentRules = registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azuread:index/groupRoleManagementPolicy:GroupRoleManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>(
+      'activationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GroupRoleManagementPolicyActivationRules.fromMap,
+      ),
+    );
+    activeAssignmentRules =
+        registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>(
+          'activeAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyActiveAssignmentRules.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    eligibleAssignmentRules = registerOutput<GroupRoleManagementPolicyEligibleAssignmentRules>('eligibleAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eligibleAssignmentRules =
+        registerOutput<GroupRoleManagementPolicyEligibleAssignmentRules>(
+          'eligibleAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyEligibleAssignmentRules.fromMap,
+          ),
+        );
     groupId = registerOutput<String>('groupId');
-    notificationRules = registerOutput<GroupRoleManagementPolicyNotificationRules>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationRules =
+        registerOutput<GroupRoleManagementPolicyNotificationRules>(
+          'notificationRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyNotificationRules.fromMap,
+          ),
+        );
     roleId = registerOutput<String>('roleId');
   }
 
@@ -413,18 +452,45 @@ class GroupRoleManagementPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/groupRoleManagementPolicy:GroupRoleManagementPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    activeAssignmentRules = registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azuread:index/groupRoleManagementPolicy:GroupRoleManagementPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>(
+      'activationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GroupRoleManagementPolicyActivationRules.fromMap,
+      ),
+    );
+    activeAssignmentRules =
+        registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>(
+          'activeAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyActiveAssignmentRules.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    eligibleAssignmentRules = registerOutput<GroupRoleManagementPolicyEligibleAssignmentRules>('eligibleAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eligibleAssignmentRules =
+        registerOutput<GroupRoleManagementPolicyEligibleAssignmentRules>(
+          'eligibleAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyEligibleAssignmentRules.fromMap,
+          ),
+        );
     groupId = registerOutput<String>('groupId');
-    notificationRules = registerOutput<GroupRoleManagementPolicyNotificationRules>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationRules =
+        registerOutput<GroupRoleManagementPolicyNotificationRules>(
+          'notificationRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyNotificationRules.fromMap,
+          ),
+        );
     roleId = registerOutput<String>('roleId');
   }
 
@@ -437,13 +503,40 @@ class GroupRoleManagementPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    activeAssignmentRules = registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>(
+      'activationRules',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GroupRoleManagementPolicyActivationRules.fromMap,
+      ),
+    );
+    activeAssignmentRules =
+        registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>(
+          'activeAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyActiveAssignmentRules.fromMap,
+          ),
+        );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    eligibleAssignmentRules = registerOutput<GroupRoleManagementPolicyEligibleAssignmentRules>('eligibleAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyEligibleAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eligibleAssignmentRules =
+        registerOutput<GroupRoleManagementPolicyEligibleAssignmentRules>(
+          'eligibleAssignmentRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyEligibleAssignmentRules.fromMap,
+          ),
+        );
     groupId = registerOutput<String>('groupId');
-    notificationRules = registerOutput<GroupRoleManagementPolicyNotificationRules>('notificationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyNotificationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationRules =
+        registerOutput<GroupRoleManagementPolicyNotificationRules>(
+          'notificationRules',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GroupRoleManagementPolicyNotificationRules.fromMap,
+          ),
+        );
     roleId = registerOutput<String>('roleId');
   }
 }

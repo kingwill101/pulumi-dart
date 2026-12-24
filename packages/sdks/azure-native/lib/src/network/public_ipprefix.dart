@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'ip_tag_response.dart';
 import 'nat_gateway_response.dart';
@@ -365,40 +366,60 @@ import 'sub_resource_response.dart';
 class PublicIPPrefix extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The customIpPrefix that this prefix is associated with.
   late final pulumi.Output<SubResourceResponse?> customIPPrefix;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The extended location of the public ip address.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// The allocated Prefix.
   late final pulumi.Output<String> ipPrefix;
+
   /// The list of tags associated with the public IP prefix.
   late final pulumi.Output<List<IpTagResponse>?> ipTags;
+
   /// The reference to load balancer frontend IP configuration associated with the public IP prefix.
-  late final pulumi.Output<SubResourceResponse> loadBalancerFrontendIpConfiguration;
+  late final pulumi.Output<SubResourceResponse>
+  loadBalancerFrontendIpConfiguration;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// NatGateway of Public IP Prefix.
   late final pulumi.Output<NatGatewayResponse?> natGateway;
+
   /// The Length of the Public IP Prefix.
   late final pulumi.Output<int?> prefixLength;
+
   /// The provisioning state of the public IP prefix resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The public IP address version.
   late final pulumi.Output<String?> publicIPAddressVersion;
+
   /// The list of all referenced PublicIPAddresses.
-  late final pulumi.Output<List<ReferencedPublicIpAddressResponse>> publicIPAddresses;
+  late final pulumi.Output<List<ReferencedPublicIpAddressResponse>>
+  publicIPAddresses;
+
   /// The resource GUID property of the public IP prefix resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// The public IP prefix SKU.
   late final pulumi.Output<PublicIPPrefixSkuResponse?> sku;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// A list of availability zones denoting the IP allocated for the resource needs to come from.
   late final pulumi.Output<List<String>?> zones;
 
@@ -411,30 +432,77 @@ class PublicIPPrefix extends pulumi.CustomResource {
     PublicIPPrefixArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:PublicIPPrefix',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:PublicIPPrefix',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customIPPrefix = registerOutput<SubResourceResponse?>('customIPPrefix', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customIPPrefix = registerOutput<SubResourceResponse?>(
+      'customIPPrefix',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     ipPrefix = registerOutput<String>('ipPrefix');
-    ipTags = registerOutput<List<IpTagResponse>?>('ipTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpTagResponse>(guardedValue, (value) => IpTagResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancerFrontendIpConfiguration = registerOutput<SubResourceResponse>('loadBalancerFrontendIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipTags = registerOutput<List<IpTagResponse>?>(
+      'ipTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpTagResponse.fromMap),
+      ),
+    );
+    loadBalancerFrontendIpConfiguration = registerOutput<SubResourceResponse>(
+      'loadBalancerFrontendIpConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    natGateway = registerOutput<NatGatewayResponse?>('natGateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    natGateway = registerOutput<NatGatewayResponse?>(
+      'natGateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NatGatewayResponse.fromMap),
+    );
     prefixLength = registerOutput<int?>('prefixLength');
     provisioningState = registerOutput<String>('provisioningState');
     publicIPAddressVersion = registerOutput<String?>('publicIPAddressVersion');
-    publicIPAddresses = registerOutput<List<ReferencedPublicIpAddressResponse>>('publicIPAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReferencedPublicIpAddressResponse>(guardedValue, (value) => ReferencedPublicIpAddressResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    publicIPAddresses = registerOutput<List<ReferencedPublicIpAddressResponse>>(
+      'publicIPAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReferencedPublicIpAddressResponse.fromMap,
+        ),
+      ),
+    );
     resourceGuid = registerOutput<String>('resourceGuid');
-    sku = registerOutput<PublicIPPrefixSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PublicIPPrefixSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<PublicIPPrefixSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PublicIPPrefixSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PublicIPPrefix] resource.
@@ -447,23 +515,70 @@ class PublicIPPrefix extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customIPPrefix = registerOutput<SubResourceResponse?>('customIPPrefix', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customIPPrefix = registerOutput<SubResourceResponse?>(
+      'customIPPrefix',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     ipPrefix = registerOutput<String>('ipPrefix');
-    ipTags = registerOutput<List<IpTagResponse>?>('ipTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpTagResponse>(guardedValue, (value) => IpTagResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancerFrontendIpConfiguration = registerOutput<SubResourceResponse>('loadBalancerFrontendIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipTags = registerOutput<List<IpTagResponse>?>(
+      'ipTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpTagResponse.fromMap),
+      ),
+    );
+    loadBalancerFrontendIpConfiguration = registerOutput<SubResourceResponse>(
+      'loadBalancerFrontendIpConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    natGateway = registerOutput<NatGatewayResponse?>('natGateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NatGatewayResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    natGateway = registerOutput<NatGatewayResponse?>(
+      'natGateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NatGatewayResponse.fromMap),
+    );
     prefixLength = registerOutput<int?>('prefixLength');
     provisioningState = registerOutput<String>('provisioningState');
     publicIPAddressVersion = registerOutput<String?>('publicIPAddressVersion');
-    publicIPAddresses = registerOutput<List<ReferencedPublicIpAddressResponse>>('publicIPAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReferencedPublicIpAddressResponse>(guardedValue, (value) => ReferencedPublicIpAddressResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    publicIPAddresses = registerOutput<List<ReferencedPublicIpAddressResponse>>(
+      'publicIPAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReferencedPublicIpAddressResponse.fromMap,
+        ),
+      ),
+    );
     resourceGuid = registerOutput<String>('resourceGuid');
-    sku = registerOutput<PublicIPPrefixSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PublicIPPrefixSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<PublicIPPrefixSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PublicIPPrefixSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

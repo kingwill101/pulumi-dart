@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dlp_custom_profile_args.dart';
 import 'dlp_custom_profile_context_awareness.dart';
 import 'dlp_custom_profile_entry.dart';
@@ -306,33 +307,46 @@ import 'dlp_custom_profile_state.dart';
 class DlpCustomProfile extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<bool> aiContextEnabled;
+
   /// Related DLP policies will trigger when the match count exceeds the number set.
   late final pulumi.Output<int> allowedMatchCount;
   late final pulumi.Output<String> confidenceThreshold;
+
   /// Scan the context of predefined entries to only return matches surrounded by keywords.
   late final pulumi.Output<DlpCustomProfileContextAwareness> contextAwareness;
+
   /// For `type: custom`: When the profile was created.
   late final pulumi.Output<String> createdAt;
+
   /// Data class IDs to associate with the profile.
   late final pulumi.Output<List<String>?> dataClasses;
+
   /// Data tag IDs to associate with the profile.
   late final pulumi.Output<List<String>?> dataTags;
+
   /// The description of the profile.
   late final pulumi.Output<String?> description;
+
   /// Custom entries from this profile.
   /// If this field is omitted, entries owned by this profile will not be changed.
   late final pulumi.Output<List<DlpCustomProfileEntry>?> entries;
   late final pulumi.Output<String> integrationId;
   late final pulumi.Output<String> name;
   late final pulumi.Output<bool> ocrEnabled;
+
   /// For `type: predefined`: Whether this profile can be accessed by anyone.
   late final pulumi.Output<bool> openAccess;
+
   /// Sensitivity levels to associate with the profile.
-  late final pulumi.Output<List<DlpCustomProfileSensitivityLevel>?> sensitivityLevels;
+  late final pulumi.Output<List<DlpCustomProfileSensitivityLevel>?>
+  sensitivityLevels;
+
   /// Entries from other profiles (e.g. pre-defined Cloudflare profiles, or your Microsoft Information Protection profiles).
   late final pulumi.Output<List<DlpCustomProfileSharedEntry>?> sharedEntries;
+
   /// Available values: "custom", "predefined", "integration".
   late final pulumi.Output<String> type;
+
   /// For `type: custom`: When the profile was lasted updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -345,27 +359,68 @@ class DlpCustomProfile extends pulumi.CustomResource {
     DlpCustomProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dlpCustomProfile:DlpCustomProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dlpCustomProfile:DlpCustomProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiContextEnabled = registerOutput<bool>('aiContextEnabled');
     allowedMatchCount = registerOutput<int>('allowedMatchCount');
     confidenceThreshold = registerOutput<String>('confidenceThreshold');
-    contextAwareness = registerOutput<DlpCustomProfileContextAwareness>('contextAwareness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DlpCustomProfileContextAwareness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contextAwareness = registerOutput<DlpCustomProfileContextAwareness>(
+      'contextAwareness',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DlpCustomProfileContextAwareness.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    dataClasses = registerOutput<List<String>?>('dataClasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dataTags = registerOutput<List<String>?>('dataTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataClasses = registerOutput<List<String>?>(
+      'dataClasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dataTags = registerOutput<List<String>?>(
+      'dataTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    entries = registerOutput<List<DlpCustomProfileEntry>?>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileEntry>(guardedValue, (value) => DlpCustomProfileEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<DlpCustomProfileEntry>?>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DlpCustomProfileEntry.fromMap),
+      ),
+    );
     integrationId = registerOutput<String>('integrationId');
     this.name = registerOutput<String>('name');
     ocrEnabled = registerOutput<bool>('ocrEnabled');
     openAccess = registerOutput<bool>('openAccess');
-    sensitivityLevels = registerOutput<List<DlpCustomProfileSensitivityLevel>?>('sensitivityLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileSensitivityLevel>(guardedValue, (value) => DlpCustomProfileSensitivityLevel.fromMap((value as Map).cast<String, dynamic>())); });
-    sharedEntries = registerOutput<List<DlpCustomProfileSharedEntry>?>('sharedEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileSharedEntry>(guardedValue, (value) => DlpCustomProfileSharedEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    sensitivityLevels = registerOutput<List<DlpCustomProfileSensitivityLevel>?>(
+      'sensitivityLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DlpCustomProfileSensitivityLevel.fromMap,
+        ),
+      ),
+    );
+    sharedEntries = registerOutput<List<DlpCustomProfileSharedEntry>?>(
+      'sharedEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DlpCustomProfileSharedEntry.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -389,27 +444,68 @@ class DlpCustomProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dlpCustomProfile:DlpCustomProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dlpCustomProfile:DlpCustomProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     aiContextEnabled = registerOutput<bool>('aiContextEnabled');
     allowedMatchCount = registerOutput<int>('allowedMatchCount');
     confidenceThreshold = registerOutput<String>('confidenceThreshold');
-    contextAwareness = registerOutput<DlpCustomProfileContextAwareness>('contextAwareness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DlpCustomProfileContextAwareness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contextAwareness = registerOutput<DlpCustomProfileContextAwareness>(
+      'contextAwareness',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DlpCustomProfileContextAwareness.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    dataClasses = registerOutput<List<String>?>('dataClasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dataTags = registerOutput<List<String>?>('dataTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataClasses = registerOutput<List<String>?>(
+      'dataClasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dataTags = registerOutput<List<String>?>(
+      'dataTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    entries = registerOutput<List<DlpCustomProfileEntry>?>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileEntry>(guardedValue, (value) => DlpCustomProfileEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<DlpCustomProfileEntry>?>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DlpCustomProfileEntry.fromMap),
+      ),
+    );
     integrationId = registerOutput<String>('integrationId');
     this.name = registerOutput<String>('name');
     ocrEnabled = registerOutput<bool>('ocrEnabled');
     openAccess = registerOutput<bool>('openAccess');
-    sensitivityLevels = registerOutput<List<DlpCustomProfileSensitivityLevel>?>('sensitivityLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileSensitivityLevel>(guardedValue, (value) => DlpCustomProfileSensitivityLevel.fromMap((value as Map).cast<String, dynamic>())); });
-    sharedEntries = registerOutput<List<DlpCustomProfileSharedEntry>?>('sharedEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileSharedEntry>(guardedValue, (value) => DlpCustomProfileSharedEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    sensitivityLevels = registerOutput<List<DlpCustomProfileSensitivityLevel>?>(
+      'sensitivityLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DlpCustomProfileSensitivityLevel.fromMap,
+        ),
+      ),
+    );
+    sharedEntries = registerOutput<List<DlpCustomProfileSharedEntry>?>(
+      'sharedEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DlpCustomProfileSharedEntry.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -427,18 +523,59 @@ class DlpCustomProfile extends pulumi.CustomResource {
     aiContextEnabled = registerOutput<bool>('aiContextEnabled');
     allowedMatchCount = registerOutput<int>('allowedMatchCount');
     confidenceThreshold = registerOutput<String>('confidenceThreshold');
-    contextAwareness = registerOutput<DlpCustomProfileContextAwareness>('contextAwareness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DlpCustomProfileContextAwareness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contextAwareness = registerOutput<DlpCustomProfileContextAwareness>(
+      'contextAwareness',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DlpCustomProfileContextAwareness.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
-    dataClasses = registerOutput<List<String>?>('dataClasses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dataTags = registerOutput<List<String>?>('dataTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataClasses = registerOutput<List<String>?>(
+      'dataClasses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dataTags = registerOutput<List<String>?>(
+      'dataTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    entries = registerOutput<List<DlpCustomProfileEntry>?>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileEntry>(guardedValue, (value) => DlpCustomProfileEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<DlpCustomProfileEntry>?>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DlpCustomProfileEntry.fromMap),
+      ),
+    );
     integrationId = registerOutput<String>('integrationId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ocrEnabled = registerOutput<bool>('ocrEnabled');
     openAccess = registerOutput<bool>('openAccess');
-    sensitivityLevels = registerOutput<List<DlpCustomProfileSensitivityLevel>?>('sensitivityLevels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileSensitivityLevel>(guardedValue, (value) => DlpCustomProfileSensitivityLevel.fromMap((value as Map).cast<String, dynamic>())); });
-    sharedEntries = registerOutput<List<DlpCustomProfileSharedEntry>?>('sharedEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DlpCustomProfileSharedEntry>(guardedValue, (value) => DlpCustomProfileSharedEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    sensitivityLevels = registerOutput<List<DlpCustomProfileSensitivityLevel>?>(
+      'sensitivityLevels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DlpCustomProfileSensitivityLevel.fromMap,
+        ),
+      ),
+    );
+    sharedEntries = registerOutput<List<DlpCustomProfileSharedEntry>?>(
+      'sharedEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DlpCustomProfileSharedEntry.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }

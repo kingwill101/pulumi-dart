@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a path configuration for a web agent.
-class AgentPath {
+class const AgentPath({
   /// The actual path value.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// The type of the path.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [AgentPath].
-  /// [path] The actual path value.
-  /// [type] The type of the path.
-  const AgentPath({
-    required this.path,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-      'type': type,
-    };
+    return <String, dynamic>{'path': path, 'type': type};
   }
 
-  factory AgentPath.fromMap(Map<String, dynamic> map) {
-    return AgentPath(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

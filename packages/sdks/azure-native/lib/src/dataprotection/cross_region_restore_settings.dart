@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CrossRegionRestoreSettings {
+class const CrossRegionRestoreSettings({
   /// CrossRegionRestore state
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [CrossRegionRestoreSettings].
-  /// [state] CrossRegionRestore state
-  const CrossRegionRestoreSettings({
-    this.state,
-  });
-
+  final pulumi.Input<dynamic>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory CrossRegionRestoreSettings.fromMap(Map<String, dynamic> map) {
-    return CrossRegionRestoreSettings(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

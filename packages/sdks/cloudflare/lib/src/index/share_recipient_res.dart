@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'share_recipient_args.dart';
 import 'share_recipient_resource.dart';
 import 'share_recipient_state.dart';
@@ -132,20 +133,26 @@ import 'share_recipient_state.dart';
 class ShareRecipientRes extends pulumi.CustomResource {
   /// Account identifier.
   late final pulumi.Output<String> accountId;
+
   /// The current state of the recipient relative to the share. The
   /// `desiredAssociationStatus` (not exposed in the response) tracks the
   /// target state set by the API; the background reconciliation workflow
   /// drives `currentAssociationStatus` toward it.
   late final pulumi.Output<String> associationStatus;
+
   /// When the object was created.
   late final pulumi.Output<String> created;
+
   /// Include resources in the response.
   late final pulumi.Output<bool?> includeResources;
+
   /// When the object was last modified.
   late final pulumi.Output<String> modified;
+
   /// The account that will receive the share.
   late final pulumi.Output<String?> recipientAccountId;
   late final pulumi.Output<List<ShareRecipientResource>> resources;
+
   /// Share identifier tag.
   late final pulumi.Output<String> shareId;
 
@@ -158,18 +165,25 @@ class ShareRecipientRes extends pulumi.CustomResource {
     ShareRecipientArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/shareRecipient:ShareRecipient',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/shareRecipient:ShareRecipient',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     associationStatus = registerOutput<String>('associationStatus');
     created = registerOutput<String>('created');
     includeResources = registerOutput<bool?>('includeResources');
     modified = registerOutput<String>('modified');
     recipientAccountId = registerOutput<String?>('recipientAccountId');
-    resources = registerOutput<List<ShareRecipientResource>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareRecipientResource>(guardedValue, (value) => ShareRecipientResource.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<ShareRecipientResource>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ShareRecipientResource.fromMap),
+      ),
+    );
     shareId = registerOutput<String>('shareId');
   }
 
@@ -192,18 +206,25 @@ class ShareRecipientRes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/shareRecipient:ShareRecipient',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/shareRecipient:ShareRecipient',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     associationStatus = registerOutput<String>('associationStatus');
     created = registerOutput<String>('created');
     includeResources = registerOutput<bool?>('includeResources');
     modified = registerOutput<String>('modified');
     recipientAccountId = registerOutput<String?>('recipientAccountId');
-    resources = registerOutput<List<ShareRecipientResource>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareRecipientResource>(guardedValue, (value) => ShareRecipientResource.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<ShareRecipientResource>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ShareRecipientResource.fromMap),
+      ),
+    );
     shareId = registerOutput<String>('shareId');
   }
 
@@ -222,7 +243,14 @@ class ShareRecipientRes extends pulumi.CustomResource {
     includeResources = registerOutput<bool?>('includeResources');
     modified = registerOutput<String>('modified');
     recipientAccountId = registerOutput<String?>('recipientAccountId');
-    resources = registerOutput<List<ShareRecipientResource>>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareRecipientResource>(guardedValue, (value) => ShareRecipientResource.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<ShareRecipientResource>>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ShareRecipientResource.fromMap),
+      ),
+    );
     shareId = registerOutput<String>('shareId');
   }
 }

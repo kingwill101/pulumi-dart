@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'synchronization_job_provision_on_demand_args.dart';
 import 'synchronization_job_provision_on_demand_parameter.dart';
 import 'synchronization_job_provision_on_demand_state.dart';
@@ -504,11 +505,15 @@ import 'synchronization_job_provision_on_demand_state.dart';
 /// This resource does not support importing.
 class SynchronizationJobProvisionOnDemand extends pulumi.CustomResource {
   /// One or more `parameter` blocks as documented below.
-  late final pulumi.Output<List<SynchronizationJobProvisionOnDemandParameter>> parameters;
+  late final pulumi.Output<List<SynchronizationJobProvisionOnDemandParameter>>
+  parameters;
+
   /// The ID of the service principal for the synchronization job.
   late final pulumi.Output<String> servicePrincipalId;
+
   /// The ID of the synchronization job.
   late final pulumi.Output<String> synchronizationJobId;
+
   /// Map of arbitrary keys and values that, when changed, will trigger a re-invocation. To force a re-invocation without changing these keys/values, use the `terraform taint` command.
   late final pulumi.Output<Map<String, String>?> triggers;
 
@@ -521,15 +526,31 @@ class SynchronizationJobProvisionOnDemand extends pulumi.CustomResource {
     SynchronizationJobProvisionOnDemandArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/synchronizationJobProvisionOnDemand:SynchronizationJobProvisionOnDemand',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    parameters = registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobProvisionOnDemandParameter>(guardedValue, (value) => SynchronizationJobProvisionOnDemandParameter.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/synchronizationJobProvisionOnDemand:SynchronizationJobProvisionOnDemand',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    parameters =
+        registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>(
+          'parameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SynchronizationJobProvisionOnDemandParameter.fromMap,
+            ),
+          ),
+        );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
     synchronizationJobId = registerOutput<String>('synchronizationJobId');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SynchronizationJobProvisionOnDemand] resource's state with the given [name] and [id].
@@ -551,15 +572,31 @@ class SynchronizationJobProvisionOnDemand extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/synchronizationJobProvisionOnDemand:SynchronizationJobProvisionOnDemand',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    parameters = registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobProvisionOnDemandParameter>(guardedValue, (value) => SynchronizationJobProvisionOnDemandParameter.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/synchronizationJobProvisionOnDemand:SynchronizationJobProvisionOnDemand',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    parameters =
+        registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>(
+          'parameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SynchronizationJobProvisionOnDemandParameter.fromMap,
+            ),
+          ),
+        );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
     synchronizationJobId = registerOutput<String>('synchronizationJobId');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SynchronizationJobProvisionOnDemand] resource.
@@ -571,9 +608,25 @@ class SynchronizationJobProvisionOnDemand extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    parameters = registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobProvisionOnDemandParameter>(guardedValue, (value) => SynchronizationJobProvisionOnDemandParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters =
+        registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>(
+          'parameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SynchronizationJobProvisionOnDemandParameter.fromMap,
+            ),
+          ),
+        );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
     synchronizationJobId = registerOutput<String>('synchronizationJobId');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,30 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesDomainVerificationData {
-  final pulumi.Input<String> errorMessage;
+class const GetPagesDomainVerificationData({
+  required final pulumi.Input<String> errorMessage,
+
   /// Available values: "pending", "active", "deactivated", "blocked", "error".
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetPagesDomainVerificationData].
-  /// [errorMessage] Required.
-  /// [status] Available values: "pending", "active", "deactivated", "blocked", "error".
-  const GetPagesDomainVerificationData({
-    required this.errorMessage,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'errorMessage': errorMessage,
-      'status': status,
-    };
+    return <String, dynamic>{'errorMessage': errorMessage, 'status': status};
   }
 
-  factory GetPagesDomainVerificationData.fromMap(Map<String, dynamic> map) {
-    return GetPagesDomainVerificationData(
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

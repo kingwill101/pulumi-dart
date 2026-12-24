@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Links relevant to the assessment
-class AssessmentLinksResponse {
+class const AssessmentLinksResponse({
   /// Link to assessment in Azure Portal
-  final pulumi.Input<String> azurePortalUri;
-
-  /// Creates a new [AssessmentLinksResponse].
-  /// [azurePortalUri] Link to assessment in Azure Portal
-  const AssessmentLinksResponse({
-    required this.azurePortalUri,
-  });
-
+  required final pulumi.Input<String> azurePortalUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'azurePortalUri': azurePortalUri,
-    };
+    return <String, dynamic>{'azurePortalUri': azurePortalUri};
   }
 
-  factory AssessmentLinksResponse.fromMap(Map<String, dynamic> map) {
-    return AssessmentLinksResponse(
-      azurePortalUri: pulumi.Input.fromValue(map['azurePortalUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azurePortalUri: pulumi.decodeInput(
+        map['azurePortalUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

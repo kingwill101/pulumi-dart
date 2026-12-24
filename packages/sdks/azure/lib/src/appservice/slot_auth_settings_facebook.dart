@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SlotAuthSettingsFacebook {
+class const SlotAuthSettingsFacebook({
   /// The App ID of the Facebook app used for login
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The App Secret of the Facebook app used for Facebook login.
-  final pulumi.Input<String> appSecret;
+  required final pulumi.Input<String> appSecret,
+
   /// The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. &lt;https://developers.facebook.com/docs/facebook-login&gt;
-  final pulumi.Input<List<String>?>? oauthScopes;
-
-  /// Creates a new [SlotAuthSettingsFacebook].
-  /// [appId] The App ID of the Facebook app used for login
-  /// [appSecret] The App Secret of the Facebook app used for Facebook login.
-  /// [oauthScopes] The OAuth 2.0 scopes that will be requested as part of Facebook login authentication. &lt;https://developers.facebook.com/docs/facebook-login&gt;
-  const SlotAuthSettingsFacebook({
-    required this.appId,
-    required this.appSecret,
-    this.oauthScopes,
-  });
-
+  final pulumi.Input<List<String>?>? oauthScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -28,11 +20,14 @@ class SlotAuthSettingsFacebook {
     };
   }
 
-  factory SlotAuthSettingsFacebook.fromMap(Map<String, dynamic> map) {
-    return SlotAuthSettingsFacebook(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      appSecret: pulumi.Input.fromValue(map['appSecret'] as String),
-      oauthScopes: (() { final guardedValue = map['oauthScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      appSecret: pulumi.decodeInput(map['appSecret'], pulumi.decodeString),
+      oauthScopes: pulumi.decodeOptionalInput(
+        map['oauthScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

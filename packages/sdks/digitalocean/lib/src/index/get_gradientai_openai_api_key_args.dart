@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGradientaiOpenaiApiKey.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_gradientai_openai_api_key_get_gradientai_openai_api_key_args_doc}
-class GetGradientaiOpenaiApiKeyArgs {
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetGradientaiOpenaiApiKeyArgs].
-  /// [uuid] Required.
-  const GetGradientaiOpenaiApiKeyArgs({
-    required this.uuid,
-  });
-
+class const GetGradientaiOpenaiApiKeyArgs({
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uuid': uuid,
-    };
+    return <String, dynamic>{'uuid': uuid};
   }
 
-  factory GetGradientaiOpenaiApiKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiOpenaiApiKeyArgs(
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString));
   }
 }

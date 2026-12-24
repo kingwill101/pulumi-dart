@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_config_template_args_doc}
-class GetConfigTemplateArgs {
+class const GetConfigTemplateArgs({
   /// The name of the ConfigTemplate
-  final pulumi.Input<String> configTemplateName;
+  required final pulumi.Input<String> configTemplateName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConfigTemplateArgs].
-  /// [configTemplateName] The name of the ConfigTemplate
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConfigTemplateArgs({
-    required this.configTemplateName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configTemplateName': configTemplateName,
@@ -27,10 +20,16 @@ class GetConfigTemplateArgs {
     };
   }
 
-  factory GetConfigTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigTemplateArgs(
-      configTemplateName: pulumi.Input.fromValue(map['configTemplateName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configTemplateName: pulumi.decodeInput(
+        map['configTemplateName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

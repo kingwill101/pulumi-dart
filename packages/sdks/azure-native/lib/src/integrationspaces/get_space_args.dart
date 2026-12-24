@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpace.
 /// {@endtemplate}
 /// {@macro pulumi_integrationspaces_get_space_args_doc}
-class GetSpaceArgs {
+class const GetSpaceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the space
-  final pulumi.Input<String> spaceName;
-
-  /// Creates a new [GetSpaceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [spaceName] The name of the space
-  const GetSpaceArgs({
-    required this.resourceGroupName,
-    required this.spaceName,
-  });
-
+  required final pulumi.Input<String> spaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetSpaceArgs {
     };
   }
 
-  factory GetSpaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpaceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      spaceName: pulumi.Input.fromValue(map['spaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      spaceName: pulumi.decodeInput(map['spaceName'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessGroupsResultRequireCloudflareAccountMember {
+class const GetZeroTrustAccessGroupsResultRequireCloudflareAccountMember({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [GetZeroTrustAccessGroupsResultRequireCloudflareAccountMember].
-  /// [accountId] Identifier.
-  const GetZeroTrustAccessGroupsResultRequireCloudflareAccountMember({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory GetZeroTrustAccessGroupsResultRequireCloudflareAccountMember.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessGroupsResultRequireCloudflareAccountMember(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

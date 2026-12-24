@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountAnalyticalStorage {
+class const AccountAnalyticalStorage({
   /// The schema type of the Analytical Storage for this Cosmos DB account. Possible values are `FullFidelity` and `WellDefined`.
-  final pulumi.Input<String> schemaType;
-
-  /// Creates a new [AccountAnalyticalStorage].
-  /// [schemaType] The schema type of the Analytical Storage for this Cosmos DB account. Possible values are `FullFidelity` and `WellDefined`.
-  const AccountAnalyticalStorage({
-    required this.schemaType,
-  });
-
+  required final pulumi.Input<String> schemaType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'schemaType': schemaType,
-    };
+    return <String, dynamic>{'schemaType': schemaType};
   }
 
-  factory AccountAnalyticalStorage.fromMap(Map<String, dynamic> map) {
-    return AccountAnalyticalStorage(
-      schemaType: pulumi.Input.fromValue(map['schemaType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schemaType: pulumi.decodeInput(map['schemaType'], pulumi.decodeString),
     );
   }
 }

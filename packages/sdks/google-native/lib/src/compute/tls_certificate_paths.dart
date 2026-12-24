@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Deprecated] The paths to the mounted TLS Certificates and private key. The paths to the mounted TLS Certificates and private key.
-class TlsCertificatePaths {
+class const TlsCertificatePaths({
   /// The path to the file holding the client or server TLS certificate to use.
-  final pulumi.Input<String?>? certificatePath;
+  final pulumi.Input<String?>? certificatePath,
+
   /// The path to the file holding the client or server private key.
-  final pulumi.Input<String?>? privateKeyPath;
-
-  /// Creates a new [TlsCertificatePaths].
-  /// [certificatePath] The path to the file holding the client or server TLS certificate to use.
-  /// [privateKeyPath] The path to the file holding the client or server private key.
-  const TlsCertificatePaths({
-    this.certificatePath,
-    this.privateKeyPath,
-  });
-
+  final pulumi.Input<String?>? privateKeyPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificatePath': ?certificatePath,
@@ -24,10 +17,16 @@ class TlsCertificatePaths {
     };
   }
 
-  factory TlsCertificatePaths.fromMap(Map<String, dynamic> map) {
-    return TlsCertificatePaths(
-      certificatePath: (() { final guardedValue = map['certificatePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateKeyPath: (() { final guardedValue = map['privateKeyPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificatePath: pulumi.decodeOptionalInput(
+        map['certificatePath'],
+        pulumi.decodeString,
+      ),
+      privateKeyPath: pulumi.decodeOptionalInput(
+        map['privateKeyPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,42 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getExport.
-class GetExportResult {
-  final String? apiId;
+class const GetExportResult({
+  final String? apiId,
+
   /// ID of the API.
-  final String? body;
-  final String? exportVersion;
+  final String? body,
+  final String? exportVersion,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final bool? includeExtensions;
-  final String? outputType;
-  final String? region;
-  final String? specification;
-  final String? stageName;
-
-  /// Creates a new [GetExportResult].
-  /// [apiId] Optional.
-  /// [body] ID of the API.
-  /// [exportVersion] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [includeExtensions] Optional.
-  /// [outputType] Optional.
-  /// [region] Optional.
-  /// [specification] Optional.
-  /// [stageName] Optional.
-  const GetExportResult({
-    this.apiId,
-    this.body,
-    this.exportVersion,
-    this.id,
-    this.includeExtensions,
-    this.outputType,
-    this.region,
-    this.specification,
-    this.stageName,
-  });
-
+  final String? id,
+  final bool? includeExtensions,
+  final String? outputType,
+  final String? region,
+  final String? specification,
+  final String? stageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': ?apiId,
@@ -51,17 +32,26 @@ class GetExportResult {
     };
   }
 
-  factory GetExportResult.fromMap(Map<String, dynamic> map) {
-    return GetExportResult(
-      apiId: (() { final guardedValue = map['apiId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      exportVersion: (() { final guardedValue = map['exportVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includeExtensions: (() { final guardedValue = map['includeExtensions']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      outputType: (() { final guardedValue = map['outputType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      specification: (() { final guardedValue = map['specification']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stageName: (() { final guardedValue = map['stageName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeOptional(map['apiId'], pulumi.decodeString),
+      body: pulumi.decodeOptional(map['body'], pulumi.decodeString),
+      exportVersion: pulumi.decodeOptional(
+        map['exportVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      includeExtensions: pulumi.decodeOptional(
+        map['includeExtensions'],
+        pulumi.decodeBool,
+      ),
+      outputType: pulumi.decodeOptional(map['outputType'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      specification: pulumi.decodeOptional(
+        map['specification'],
+        pulumi.decodeString,
+      ),
+      stageName: pulumi.decodeOptional(map['stageName'], pulumi.decodeString),
     );
   }
 }

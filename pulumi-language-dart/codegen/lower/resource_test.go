@@ -41,6 +41,11 @@ func TestResourceClassLowersOutputsMethodsAndGet(t *testing.T) {
 				FieldName: "value",
 				Comment:   "The value.",
 				TypeSpec:  schemair.Type{Kind: "scalar", DartType: "String"},
+			}, {
+				Name:      "name",
+				FieldName: "name",
+				Comment:   "The name.",
+				TypeSpec:  schemair.Type{Kind: "scalar", DartType: "String"},
 			}},
 		},
 	})
@@ -52,4 +57,9 @@ func TestResourceClassLowersOutputsMethodsAndGet(t *testing.T) {
 	require.Equal(t, `'example:index:Thing/lookup'`, actual.Members.Methods[0].TokenLiteral)
 	require.NotNil(t, actual.Members.Get)
 	require.True(t, actual.HasPackageRegistration)
+	// The main constructor shadows `name` with its parameter, but the
+	// `.reference` constructor (whose only parameter is `urn`) does not.
+	require.Equal(t, "this.name", actual.ConstructorAssignments[1].Target)
+	require.Equal(t, "name", actual.ReferenceAssignments[1].Target)
+	require.Equal(t, "value", actual.ReferenceAssignments[0].Target)
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Activity dependency information.
-class ActivityDependencyResponse {
+class const ActivityDependencyResponse({
   /// Activity name.
-  final pulumi.Input<String> activity;
+  required final pulumi.Input<String> activity,
+
   /// Match-Condition for the dependency.
-  final pulumi.Input<List<String>> dependencyConditions;
-
-  /// Creates a new [ActivityDependencyResponse].
-  /// [activity] Activity name.
-  /// [dependencyConditions] Match-Condition for the dependency.
-  const ActivityDependencyResponse({
-    required this.activity,
-    required this.dependencyConditions,
-  });
-
+  required final pulumi.Input<List<String>> dependencyConditions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activity': activity,
@@ -24,10 +17,13 @@ class ActivityDependencyResponse {
     };
   }
 
-  factory ActivityDependencyResponse.fromMap(Map<String, dynamic> map) {
-    return ActivityDependencyResponse(
-      activity: pulumi.Input.fromValue(map['activity'] as String),
-      dependencyConditions: pulumi.Input.fromValue((map['dependencyConditions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activity: pulumi.decodeInput(map['activity'], pulumi.decodeString),
+      dependencyConditions: pulumi.decodeInput(
+        map['dependencyConditions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

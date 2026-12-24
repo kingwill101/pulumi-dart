@@ -3,51 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcIpamScope resources.
-class VpcIpamScopeState {
+class const VpcIpamScopeState({
   /// ARN of the scope.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Description for the scope you're creating.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// ARN of the IPAM for which you're creating this scope.
-  final pulumi.Input<String?>? ipamArn;
+  final pulumi.Input<String?>? ipamArn,
+
   /// ID of the IPAM for which you're creating this scope.
-  final pulumi.Input<String?>? ipamId;
+  final pulumi.Input<String?>? ipamId,
+
   /// Type of the scope.
-  final pulumi.Input<String?>? ipamScopeType;
+  final pulumi.Input<String?>? ipamScopeType,
+
   /// Whether the scope is the default scope.
-  final pulumi.Input<bool?>? isDefault;
+  final pulumi.Input<bool?>? isDefault,
+
   /// Number of pools in the scope.
-  final pulumi.Input<int?>? poolCount;
+  final pulumi.Input<int?>? poolCount,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [VpcIpamScopeState].
-  /// [arn] ARN of the scope.
-  /// [description] Description for the scope you're creating.
-  /// [ipamArn] ARN of the IPAM for which you're creating this scope.
-  /// [ipamId] ID of the IPAM for which you're creating this scope.
-  /// [ipamScopeType] Type of the scope.
-  /// [isDefault] Whether the scope is the default scope.
-  /// [poolCount] Number of pools in the scope.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Optional.
-  const VpcIpamScopeState({
-    this.arn,
-    this.description,
-    this.ipamArn,
-    this.ipamId,
-    this.ipamScopeType,
-    this.isDefault,
-    this.poolCount,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -63,18 +47,33 @@ class VpcIpamScopeState {
     };
   }
 
-  factory VpcIpamScopeState.fromMap(Map<String, dynamic> map) {
-    return VpcIpamScopeState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamArn: (() { final guardedValue = map['ipamArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamId: (() { final guardedValue = map['ipamId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamScopeType: (() { final guardedValue = map['ipamScopeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDefault: (() { final guardedValue = map['isDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      poolCount: (() { final guardedValue = map['poolCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      ipamArn: pulumi.decodeOptionalInput(map['ipamArn'], pulumi.decodeString),
+      ipamId: pulumi.decodeOptionalInput(map['ipamId'], pulumi.decodeString),
+      ipamScopeType: pulumi.decodeOptionalInput(
+        map['ipamScopeType'],
+        pulumi.decodeString,
+      ),
+      isDefault: pulumi.decodeOptionalInput(
+        map['isDefault'],
+        pulumi.decodeBool,
+      ),
+      poolCount: pulumi.decodeOptionalInput(map['poolCount'], pulumi.decodeInt),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

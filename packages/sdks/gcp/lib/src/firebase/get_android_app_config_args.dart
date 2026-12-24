@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAndroidAppConfig.
 /// {@endtemplate}
 /// {@macro pulumi_firebase_get_android_app_config_get_android_app_config_args_doc}
-class GetAndroidAppConfigArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAndroidAppConfigArgs].
-  /// [appId] Required.
-  /// [project] Optional.
-  const GetAndroidAppConfigArgs({
-    required this.appId,
-    this.project,
-  });
-
+class const GetAndroidAppConfigArgs({
+  required final pulumi.Input<String> appId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appId': appId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'appId': appId, 'project': ?project};
   }
 
-  factory GetAndroidAppConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetAndroidAppConfigArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

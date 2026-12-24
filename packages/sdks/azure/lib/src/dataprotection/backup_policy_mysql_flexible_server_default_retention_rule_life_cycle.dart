@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle {
+class const BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle({
   /// The type of data store. The only possible value is `VaultStore`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> dataStoreType;
+  required final pulumi.Input<String> dataStoreType,
+
   /// The retention duration up to which the backups are to be retained in the data stores. It should follow `ISO 8601` duration format. Changing this forces a new resource to be created.
-  final pulumi.Input<String> duration;
-
-  /// Creates a new [BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle].
-  /// [dataStoreType] The type of data store. The only possible value is `VaultStore`. Changing this forces a new resource to be created.
-  /// [duration] The retention duration up to which the backups are to be retained in the data stores. It should follow `ISO 8601` duration format. Changing this forces a new resource to be created.
-  const BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle({
-    required this.dataStoreType,
-    required this.duration,
-  });
-
+  required final pulumi.Input<String> duration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataStoreType': dataStoreType,
@@ -23,10 +16,13 @@ class BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle {
     };
   }
 
-  factory BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle.fromMap(Map<String, dynamic> map) {
-    return BackupPolicyMysqlFlexibleServerDefaultRetentionRuleLifeCycle(
-      dataStoreType: pulumi.Input.fromValue(map['dataStoreType'] as String),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataStoreType: pulumi.decodeInput(
+        map['dataStoreType'],
+        pulumi.decodeString,
+      ),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
     );
   }
 }

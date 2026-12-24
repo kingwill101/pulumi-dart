@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getS3Reference.
-class GetS3ReferenceResult {
+class const GetS3ReferenceResult({
   /// The outputs displayed from Terraform state.
-  final Map<String, dynamic>? outputs;
-
-  /// Creates a new [GetS3ReferenceResult].
-  /// [outputs] The outputs displayed from Terraform state.
-  const GetS3ReferenceResult({
-    this.outputs,
-  });
-
+  final Map<String, dynamic>? outputs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'outputs': ?outputs,
-    };
+    return <String, dynamic>{'outputs': ?outputs};
   }
 
-  factory GetS3ReferenceResult.fromMap(Map<String, dynamic> map) {
-    return GetS3ReferenceResult(
-      outputs: (() { final guardedValue = map['outputs']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      outputs: pulumi.decodeOptional(
+        map['outputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
     );
   }
 }

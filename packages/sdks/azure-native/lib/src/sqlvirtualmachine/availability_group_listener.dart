@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ag_configuration_response.dart';
 import 'availability_group_listener_args.dart';
 import 'load_balancer_configuration_response.dart';
@@ -514,25 +515,38 @@ import 'system_data_response.dart';
 /// ```
 class AvailabilityGroupListener extends pulumi.CustomResource {
   /// Availability Group configuration.
-  late final pulumi.Output<AgConfigurationResponse?> availabilityGroupConfiguration;
+  late final pulumi.Output<AgConfigurationResponse?>
+  availabilityGroupConfiguration;
+
   /// Name of the availability group.
   late final pulumi.Output<String?> availabilityGroupName;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Create a default availability group if it does not exist.
   late final pulumi.Output<bool?> createDefaultAvailabilityGroupIfNotExist;
+
   /// List of load balancer configurations for an availability group listener.
-  late final pulumi.Output<List<LoadBalancerConfigurationResponse>?> loadBalancerConfigurations;
+  late final pulumi.Output<List<LoadBalancerConfigurationResponse>?>
+  loadBalancerConfigurations;
+
   /// List of multi subnet IP configurations for an AG listener.
-  late final pulumi.Output<List<MultiSubnetIpConfigurationResponse>?> multiSubnetIpConfigurations;
+  late final pulumi.Output<List<MultiSubnetIpConfigurationResponse>?>
+  multiSubnetIpConfigurations;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Listener port.
   late final pulumi.Output<int?> port;
+
   /// Provisioning state to track the async operation status.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -545,21 +559,51 @@ class AvailabilityGroupListener extends pulumi.CustomResource {
     AvailabilityGroupListenerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sqlvirtualmachine:AvailabilityGroupListener',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    availabilityGroupConfiguration = registerOutput<AgConfigurationResponse?>('availabilityGroupConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:sqlvirtualmachine:AvailabilityGroupListener',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    availabilityGroupConfiguration = registerOutput<AgConfigurationResponse?>(
+      'availabilityGroupConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgConfigurationResponse.fromMap),
+    );
     availabilityGroupName = registerOutput<String?>('availabilityGroupName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    createDefaultAvailabilityGroupIfNotExist = registerOutput<bool?>('createDefaultAvailabilityGroupIfNotExist');
-    loadBalancerConfigurations = registerOutput<List<LoadBalancerConfigurationResponse>?>('loadBalancerConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerConfigurationResponse>(guardedValue, (value) => LoadBalancerConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    multiSubnetIpConfigurations = registerOutput<List<MultiSubnetIpConfigurationResponse>?>('multiSubnetIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiSubnetIpConfigurationResponse>(guardedValue, (value) => MultiSubnetIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    createDefaultAvailabilityGroupIfNotExist = registerOutput<bool?>(
+      'createDefaultAvailabilityGroupIfNotExist',
+    );
+    loadBalancerConfigurations =
+        registerOutput<List<LoadBalancerConfigurationResponse>?>(
+          'loadBalancerConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LoadBalancerConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    multiSubnetIpConfigurations =
+        registerOutput<List<MultiSubnetIpConfigurationResponse>?>(
+          'multiSubnetIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MultiSubnetIpConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -572,16 +616,46 @@ class AvailabilityGroupListener extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    availabilityGroupConfiguration = registerOutput<AgConfigurationResponse?>('availabilityGroupConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    availabilityGroupConfiguration = registerOutput<AgConfigurationResponse?>(
+      'availabilityGroupConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgConfigurationResponse.fromMap),
+    );
     availabilityGroupName = registerOutput<String?>('availabilityGroupName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    createDefaultAvailabilityGroupIfNotExist = registerOutput<bool?>('createDefaultAvailabilityGroupIfNotExist');
-    loadBalancerConfigurations = registerOutput<List<LoadBalancerConfigurationResponse>?>('loadBalancerConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerConfigurationResponse>(guardedValue, (value) => LoadBalancerConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    multiSubnetIpConfigurations = registerOutput<List<MultiSubnetIpConfigurationResponse>?>('multiSubnetIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiSubnetIpConfigurationResponse>(guardedValue, (value) => MultiSubnetIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    createDefaultAvailabilityGroupIfNotExist = registerOutput<bool?>(
+      'createDefaultAvailabilityGroupIfNotExist',
+    );
+    loadBalancerConfigurations =
+        registerOutput<List<LoadBalancerConfigurationResponse>?>(
+          'loadBalancerConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LoadBalancerConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    multiSubnetIpConfigurations =
+        registerOutput<List<MultiSubnetIpConfigurationResponse>?>(
+          'multiSubnetIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MultiSubnetIpConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

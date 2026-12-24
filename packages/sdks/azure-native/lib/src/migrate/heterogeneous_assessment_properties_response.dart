@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of an assessment.
-class HeterogeneousAssessmentPropertiesResponse {
+class const HeterogeneousAssessmentPropertiesResponse({
   /// Arm id of partner assessments.
-  final pulumi.Input<List<String>?>? assessmentArmIds;
+  final pulumi.Input<List<String>?>? assessmentArmIds,
+
   /// Azure location for assessment.
-  final pulumi.Input<String> azureLocation;
+  required final pulumi.Input<String> azureLocation,
+
   /// Confidence rating in percentage.
-  final pulumi.Input<double> confidenceRatingInPercentage;
+  required final pulumi.Input<double> confidenceRatingInPercentage,
+
   /// Timestamp for the last successfully calculated summary for the assessment.
-  final pulumi.Input<String> lastCalculatedOn;
+  required final pulumi.Input<String> lastCalculatedOn,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Schema version.
-  final pulumi.Input<String> schemaVersion;
+  required final pulumi.Input<String> schemaVersion,
+
   /// Sizing criterion for assessment.
-  final pulumi.Input<String> sizingCriterion;
+  required final pulumi.Input<String> sizingCriterion,
+
   /// Whether assessment is in valid state and all machines have been assessed.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [HeterogeneousAssessmentPropertiesResponse].
-  /// [assessmentArmIds] Arm id of partner assessments.
-  /// [azureLocation] Azure location for assessment.
-  /// [confidenceRatingInPercentage] Confidence rating in percentage.
-  /// [lastCalculatedOn] Timestamp for the last successfully calculated summary for the assessment.
-  /// [provisioningState] The status of the last operation.
-  /// [schemaVersion] Schema version.
-  /// [sizingCriterion] Sizing criterion for assessment.
-  /// [status] Whether assessment is in valid state and all machines have been assessed.
-  const HeterogeneousAssessmentPropertiesResponse({
-    this.assessmentArmIds,
-    required this.azureLocation,
-    required this.confidenceRatingInPercentage,
-    required this.lastCalculatedOn,
-    required this.provisioningState,
-    required this.schemaVersion,
-    required this.sizingCriterion,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentArmIds': ?assessmentArmIds,
@@ -54,16 +41,37 @@ class HeterogeneousAssessmentPropertiesResponse {
     };
   }
 
-  factory HeterogeneousAssessmentPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return HeterogeneousAssessmentPropertiesResponse(
-      assessmentArmIds: (() { final guardedValue = map['assessmentArmIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      azureLocation: pulumi.Input.fromValue(map['azureLocation'] as String),
-      confidenceRatingInPercentage: pulumi.Input.fromValue((map['confidenceRatingInPercentage'] as num).toDouble()),
-      lastCalculatedOn: pulumi.Input.fromValue(map['lastCalculatedOn'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      schemaVersion: pulumi.Input.fromValue(map['schemaVersion'] as String),
-      sizingCriterion: pulumi.Input.fromValue(map['sizingCriterion'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentArmIds: pulumi.decodeOptionalInput(
+        map['assessmentArmIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureLocation: pulumi.decodeInput(
+        map['azureLocation'],
+        pulumi.decodeString,
+      ),
+      confidenceRatingInPercentage: pulumi.decodeInput(
+        map['confidenceRatingInPercentage'],
+        pulumi.decodeNumber,
+      ),
+      lastCalculatedOn: pulumi.decodeInput(
+        map['lastCalculatedOn'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      schemaVersion: pulumi.decodeInput(
+        map['schemaVersion'],
+        pulumi.decodeString,
+      ),
+      sizingCriterion: pulumi.decodeInput(
+        map['sizingCriterion'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

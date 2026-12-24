@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'annotation_args.dart';
 
 /// Creates an Annotation
@@ -7,16 +8,21 @@ import 'annotation_args.dart';
 class Annotation extends pulumi.CustomResource {
   /// Create time stamp.
   late final pulumi.Output<String> createTime;
+
   /// Labels as key value pairs.
   late final pulumi.Output<Map<String, String>> labels;
   late final pulumi.Output<String> location;
+
   /// name of resource.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// Optional. An optional request ID to identify requests.
   late final pulumi.Output<String?> requestId;
+
   /// Type of an annotation.
   late final pulumi.Output<String> type;
+
   /// Update time stamp.
   late final pulumi.Output<String> updateTime;
 
@@ -29,13 +35,22 @@ class Annotation extends pulumi.CustomResource {
     AnnotationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:rapidmigrationassessment/v1:Annotation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
+         'google-native:rapidmigrationassessment/v1:Annotation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -54,9 +69,15 @@ class Annotation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     requestId = registerOutput<String?>('requestId');
     type = registerOutput<String>('type');

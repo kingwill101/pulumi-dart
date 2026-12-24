@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketV2ReplicationConfigurationRuleSourceSelectionCriteriaSseKmsEncryptedObject {
+class const BucketV2ReplicationConfigurationRuleSourceSelectionCriteriaSseKmsEncryptedObject({
   /// Boolean which indicates if this criteria is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [BucketV2ReplicationConfigurationRuleSourceSelectionCriteriaSseKmsEncryptedObject].
-  /// [enabled] Boolean which indicates if this criteria is enabled.
-  const BucketV2ReplicationConfigurationRuleSourceSelectionCriteriaSseKmsEncryptedObject({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory BucketV2ReplicationConfigurationRuleSourceSelectionCriteriaSseKmsEncryptedObject.fromMap(Map<String, dynamic> map) {
-    return BucketV2ReplicationConfigurationRuleSourceSelectionCriteriaSseKmsEncryptedObject(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

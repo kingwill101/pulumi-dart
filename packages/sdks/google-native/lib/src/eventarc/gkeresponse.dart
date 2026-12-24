@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a GKE destination.
-class GKEResponse {
+class const GKEResponse({
   /// The name of the cluster the GKE service is running in. The cluster must be running in the same project as the trigger being created.
-  final pulumi.Input<String> cluster;
+  required final pulumi.Input<String> cluster,
+
   /// The name of the Google Compute Engine in which the cluster resides, which can either be compute zone (for example, us-central1-a) for the zonal clusters or region (for example, us-central1) for regional clusters.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The namespace the GKE service is running in.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// Optional. The relative path on the GKE service the events should be sent to. The value must conform to the definition of a URI path segment (section 3.3 of RFC2396). Examples: "/route", "route", "route/subroute".
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Name of the GKE service.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [GKEResponse].
-  /// [cluster] The name of the cluster the GKE service is running in. The cluster must be running in the same project as the trigger being created.
-  /// [location] The name of the Google Compute Engine in which the cluster resides, which can either be compute zone (for example, us-central1-a) for the zonal clusters or region (for example, us-central1) for regional clusters.
-  /// [namespace] The namespace the GKE service is running in.
-  /// [path] Optional. The relative path on the GKE service the events should be sent to. The value must conform to the definition of a URI path segment (section 3.3 of RFC2396). Examples: "/route", "route", "route/subroute".
-  /// [service] Name of the GKE service.
-  const GKEResponse({
-    required this.cluster,
-    required this.location,
-    required this.namespace,
-    required this.path,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cluster': cluster,
@@ -39,13 +29,13 @@ class GKEResponse {
     };
   }
 
-  factory GKEResponse.fromMap(Map<String, dynamic> map) {
-    return GKEResponse(
-      cluster: pulumi.Input.fromValue(map['cluster'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cluster: pulumi.decodeInput(map['cluster'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity_response.dart';
 import 'storage_services_for_put_request_response.dart';
 import 'system_data_response.dart';
@@ -8,30 +10,43 @@ import 'system_data_response.dart';
 class GetAccountResult {
   /// The account's data-plane ID. This can be set only when connecting an existing classic account
   final String? accountId;
+
   /// The account's name
   final String? accountName;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// Managed service identity (system assigned and/or user assigned identities)
   final ManagedServiceIdentityResponse? identity;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// The name of the resource
   final String? name;
+
   /// Gets the status of the account at the time the operation was called.
   final String? provisioningState;
+
   /// The storage services details
   final StorageServicesForPutRequestResponse? storageServices;
+
   /// The system meta data relating to this resource.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The account's tenant id
   final String? tenantId;
+
   /// An integer representing the total seconds that have been indexed on the account
   final int? totalSecondsIndexed;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -50,7 +65,7 @@ class GetAccountResult {
   /// [tenantId] The account's tenant id
   /// [totalSecondsIndexed] An integer representing the total seconds that have been indexed on the account
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetAccountResult({
+  new({
     String? accountId,
     this.accountName,
     this.azureApiVersion,
@@ -86,22 +101,46 @@ class GetAccountResult {
     };
   }
 
-  factory GetAccountResult.fromMap(Map<String, dynamic> map) {
-    return GetAccountResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      accountName: (() { final guardedValue = map['accountName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageServices: (() { final guardedValue = map['storageServices']; if (guardedValue == null) return null; return StorageServicesForPutRequestResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      totalSecondsIndexed: (() { final guardedValue = map['totalSecondsIndexed']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      accountName: pulumi.decodeOptional(
+        map['accountName'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      storageServices: pulumi.decodeNullableObject(
+        map['storageServices'],
+        StorageServicesForPutRequestResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      totalSecondsIndexed: pulumi.decodeOptional(
+        map['totalSecondsIndexed'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

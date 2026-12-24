@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lab_args.dart';
 import 'lab_state.dart';
 
@@ -201,22 +202,31 @@ import 'lab_state.dart';
 class Lab extends pulumi.CustomResource {
   /// The ID of the Storage Account used for Artifact Storage.
   late final pulumi.Output<String> artifactsStorageAccountId;
+
   /// The ID of the Default Premium Storage Account for this Dev Test Lab.
   late final pulumi.Output<String> defaultPremiumStorageAccountId;
+
   /// The ID of the Default Storage Account for this Dev Test Lab.
   late final pulumi.Output<String> defaultStorageAccountId;
+
   /// The ID of the Key used for this Dev Test Lab.
   late final pulumi.Output<String> keyVaultId;
+
   /// Specifies the supported Azure location where the Dev Test Lab should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Dev Test Lab. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Storage Account used for Storage of Premium Data Disk.
   late final pulumi.Output<String> premiumDataDiskStorageAccountId;
+
   /// The name of the resource group under which the Dev Test Lab resource has to be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The unique immutable identifier of the Dev Test Lab.
   late final pulumi.Output<String> uniqueIdentifier;
 
@@ -224,25 +234,34 @@ class Lab extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Lab]. {@macro pulumi_devtest_lab_lab_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Lab(
-    String name, {
-    LabArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:devtest/lab:Lab',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    artifactsStorageAccountId = registerOutput<String>('artifactsStorageAccountId');
-    defaultPremiumStorageAccountId = registerOutput<String>('defaultPremiumStorageAccountId');
+  Lab(String name, {LabArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:devtest/lab:Lab',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    artifactsStorageAccountId = registerOutput<String>(
+      'artifactsStorageAccountId',
+    );
+    defaultPremiumStorageAccountId = registerOutput<String>(
+      'defaultPremiumStorageAccountId',
+    );
     defaultStorageAccountId = registerOutput<String>('defaultStorageAccountId');
     keyVaultId = registerOutput<String>('keyVaultId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    premiumDataDiskStorageAccountId = registerOutput<String>('premiumDataDiskStorageAccountId');
+    premiumDataDiskStorageAccountId = registerOutput<String>(
+      'premiumDataDiskStorageAccountId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
 
@@ -265,20 +284,32 @@ class Lab extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devtest/lab:Lab',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    artifactsStorageAccountId = registerOutput<String>('artifactsStorageAccountId');
-    defaultPremiumStorageAccountId = registerOutput<String>('defaultPremiumStorageAccountId');
+         'azure:devtest/lab:Lab',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    artifactsStorageAccountId = registerOutput<String>(
+      'artifactsStorageAccountId',
+    );
+    defaultPremiumStorageAccountId = registerOutput<String>(
+      'defaultPremiumStorageAccountId',
+    );
     defaultStorageAccountId = registerOutput<String>('defaultStorageAccountId');
     keyVaultId = registerOutput<String>('keyVaultId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    premiumDataDiskStorageAccountId = registerOutput<String>('premiumDataDiskStorageAccountId');
+    premiumDataDiskStorageAccountId = registerOutput<String>(
+      'premiumDataDiskStorageAccountId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
 
@@ -291,15 +322,27 @@ class Lab extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    artifactsStorageAccountId = registerOutput<String>('artifactsStorageAccountId');
-    defaultPremiumStorageAccountId = registerOutput<String>('defaultPremiumStorageAccountId');
+    artifactsStorageAccountId = registerOutput<String>(
+      'artifactsStorageAccountId',
+    );
+    defaultPremiumStorageAccountId = registerOutput<String>(
+      'defaultPremiumStorageAccountId',
+    );
     defaultStorageAccountId = registerOutput<String>('defaultStorageAccountId');
     keyVaultId = registerOutput<String>('keyVaultId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    premiumDataDiskStorageAccountId = registerOutput<String>('premiumDataDiskStorageAccountId');
+    name = registerOutput<String>('name');
+    premiumDataDiskStorageAccountId = registerOutput<String>(
+      'premiumDataDiskStorageAccountId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
 }

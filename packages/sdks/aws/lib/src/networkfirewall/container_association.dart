@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_association_args.dart';
 import 'container_association_container_monitoring_configuration.dart';
 import 'container_association_state.dart';
@@ -374,23 +375,35 @@ import 'container_association_timeouts.dart';
 class ContainerAssociation extends pulumi.CustomResource {
   /// ARN of the container association.
   late final pulumi.Output<String> containerAssociationArn;
+
   /// Name of the container association. You can't change the name after creation. Must be between 1 and 128 characters and contain only alphanumeric characters and hyphens.
   late final pulumi.Output<String> containerAssociationName;
+
   /// One or more monitoring configurations, up to 5. See `containerMonitoringConfiguration` Block below.
-  late final pulumi.Output<List<ContainerAssociationContainerMonitoringConfiguration>> containerMonitoringConfigurations;
+  late final pulumi.Output<
+    List<ContainerAssociationContainerMonitoringConfiguration>
+  >
+  containerMonitoringConfigurations;
+
   /// Description of the container association.
   late final pulumi.Output<String?> description;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Number of CIDR blocks resolved from the monitored containers for this container association.
   late final pulumi.Output<int> resolvedCidrCount;
+
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ContainerAssociationTimeouts?> timeouts;
+
   /// Container orchestration platform for the clusters in this association. Valid values: `ECS`, `EKS`. You can't change the type after creation.
   late final pulumi.Output<String> type;
+
   /// Token used for optimistic locking.
   late final pulumi.Output<String> updateToken;
 
@@ -403,20 +416,52 @@ class ContainerAssociation extends pulumi.CustomResource {
     ContainerAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/containerAssociation:ContainerAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkfirewall/containerAssociation:ContainerAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     containerAssociationArn = registerOutput<String>('containerAssociationArn');
-    containerAssociationName = registerOutput<String>('containerAssociationName');
-    containerMonitoringConfigurations = registerOutput<List<ContainerAssociationContainerMonitoringConfiguration>>('containerMonitoringConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerAssociationContainerMonitoringConfiguration>(guardedValue, (value) => ContainerAssociationContainerMonitoringConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    containerAssociationName = registerOutput<String>(
+      'containerAssociationName',
+    );
+    containerMonitoringConfigurations =
+        registerOutput<
+          List<ContainerAssociationContainerMonitoringConfiguration>
+        >(
+          'containerMonitoringConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerAssociationContainerMonitoringConfiguration.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     region = registerOutput<String>('region');
     resolvedCidrCount = registerOutput<int>('resolvedCidrCount');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ContainerAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ContainerAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ContainerAssociationTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     updateToken = registerOutput<String>('updateToken');
   }
@@ -440,20 +485,52 @@ class ContainerAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/containerAssociation:ContainerAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkfirewall/containerAssociation:ContainerAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containerAssociationArn = registerOutput<String>('containerAssociationArn');
-    containerAssociationName = registerOutput<String>('containerAssociationName');
-    containerMonitoringConfigurations = registerOutput<List<ContainerAssociationContainerMonitoringConfiguration>>('containerMonitoringConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerAssociationContainerMonitoringConfiguration>(guardedValue, (value) => ContainerAssociationContainerMonitoringConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    containerAssociationName = registerOutput<String>(
+      'containerAssociationName',
+    );
+    containerMonitoringConfigurations =
+        registerOutput<
+          List<ContainerAssociationContainerMonitoringConfiguration>
+        >(
+          'containerMonitoringConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerAssociationContainerMonitoringConfiguration.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     region = registerOutput<String>('region');
     resolvedCidrCount = registerOutput<int>('resolvedCidrCount');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ContainerAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ContainerAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ContainerAssociationTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     updateToken = registerOutput<String>('updateToken');
   }
@@ -468,14 +545,46 @@ class ContainerAssociation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     containerAssociationArn = registerOutput<String>('containerAssociationArn');
-    containerAssociationName = registerOutput<String>('containerAssociationName');
-    containerMonitoringConfigurations = registerOutput<List<ContainerAssociationContainerMonitoringConfiguration>>('containerMonitoringConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContainerAssociationContainerMonitoringConfiguration>(guardedValue, (value) => ContainerAssociationContainerMonitoringConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    containerAssociationName = registerOutput<String>(
+      'containerAssociationName',
+    );
+    containerMonitoringConfigurations =
+        registerOutput<
+          List<ContainerAssociationContainerMonitoringConfiguration>
+        >(
+          'containerMonitoringConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ContainerAssociationContainerMonitoringConfiguration.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     region = registerOutput<String>('region');
     resolvedCidrCount = registerOutput<int>('resolvedCidrCount');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ContainerAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContainerAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ContainerAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ContainerAssociationTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
     updateToken = registerOutput<String>('updateToken');
   }

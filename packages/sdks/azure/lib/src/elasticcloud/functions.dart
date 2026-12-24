@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_elasticsearch_args.dart';
 import 'get_elasticsearch_result.dart';
 
@@ -162,9 +163,11 @@ pulumi.Output<GetElasticsearchResult> getElasticsearchOutput(
   GetElasticsearchArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:elasticcloud/getElasticsearch:getElasticsearch',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticsearchResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:elasticcloud/getElasticsearch:getElasticsearch',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticsearchResult.fromMap);
 }

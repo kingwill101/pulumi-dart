@@ -2,23 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountGeoLocation {
-  final pulumi.Input<int> failoverPriority;
+class const GetAccountGeoLocation({
+  required final pulumi.Input<int> failoverPriority,
+
   /// The ID of the virtual network subnet.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the Azure region hosting replicated data.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetAccountGeoLocation].
-  /// [failoverPriority] Required.
-  /// [id] The ID of the virtual network subnet.
-  /// [location] The name of the Azure region hosting replicated data.
-  const GetAccountGeoLocation({
-    required this.failoverPriority,
-    required this.id,
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failoverPriority': failoverPriority,
@@ -27,11 +19,14 @@ class GetAccountGeoLocation {
     };
   }
 
-  factory GetAccountGeoLocation.fromMap(Map<String, dynamic> map) {
-    return GetAccountGeoLocation(
-      failoverPriority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['failoverPriority'])),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failoverPriority: pulumi.decodeInput(
+        map['failoverPriority'],
+        pulumi.decodeInt,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

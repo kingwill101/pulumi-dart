@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listUpgradableVersionDetails.
 /// {@endtemplate}
 /// {@macro pulumi_elastic_list_upgradable_version_details_args_doc}
-class ListUpgradableVersionDetailsArgs {
+class const ListUpgradableVersionDetailsArgs({
   /// Monitor resource name
-  final pulumi.Input<String> monitorName;
+  required final pulumi.Input<String> monitorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListUpgradableVersionDetailsArgs].
-  /// [monitorName] Monitor resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListUpgradableVersionDetailsArgs({
-    required this.monitorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'monitorName': monitorName,
@@ -27,10 +20,13 @@ class ListUpgradableVersionDetailsArgs {
     };
   }
 
-  factory ListUpgradableVersionDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return ListUpgradableVersionDetailsArgs(
-      monitorName: pulumi.Input.fromValue(map['monitorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monitorName: pulumi.decodeInput(map['monitorName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

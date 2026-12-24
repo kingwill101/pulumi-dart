@@ -6,27 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustDexRule.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_dex_rule_zero_trust_dex_rule_args_doc}
-class ZeroTrustDexRuleArgs {
+class const ZeroTrustDexRuleArgs({
   /// Unique identifier linked to an account.
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String?>? description;
+  required final pulumi.Input<String> accountId,
+  final pulumi.Input<String?>? description,
+
   /// The wirefilter expression to match.
-  final pulumi.Input<String> match;
+  required final pulumi.Input<String> match,
+
   /// The name of the Rule.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ZeroTrustDexRuleArgs].
-  /// [accountId] Unique identifier linked to an account.
-  /// [description] Optional.
-  /// [match] The wirefilter expression to match.
-  /// [name] The name of the Rule.
-  const ZeroTrustDexRuleArgs({
-    required this.accountId,
-    this.description,
-    required this.match,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -36,12 +26,15 @@ class ZeroTrustDexRuleArgs {
     };
   }
 
-  factory ZeroTrustDexRuleArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDexRuleArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      match: pulumi.Input.fromValue(map['match'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      match: pulumi.decodeInput(map['match'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

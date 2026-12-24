@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsQuery {
+class const DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsQuery({
   /// (Required)
-  final pulumi.Input<String> query;
-
-  /// Creates a new [DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsQuery].
-  /// [query] (Required)
-  const DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsQuery({
-    required this.query,
-  });
-
+  required final pulumi.Input<String> query,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'query': query,
-    };
+    return <String, dynamic>{'query': query};
   }
 
-  factory DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsQuery.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartDrillDownConfigRightDrillDownCustomSettingsQuery(
-      query: pulumi.Input.fromValue(map['query'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(query: pulumi.decodeInput(map['query'], pulumi.decodeString));
   }
 }

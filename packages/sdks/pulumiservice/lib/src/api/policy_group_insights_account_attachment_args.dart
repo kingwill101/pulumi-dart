@@ -6,23 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PolicyGroupInsightsAccountAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_api_policy_group_insights_account_attachment_args_doc}
-class PolicyGroupInsightsAccountAttachmentArgs {
-  final pulumi.Input<String> name;
+class const PolicyGroupInsightsAccountAttachmentArgs({
+  required final pulumi.Input<String> name,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
+  required final pulumi.Input<String> orgName,
+
   /// The policy group name
-  final pulumi.Input<String> policyGroup;
-
-  /// Creates a new [PolicyGroupInsightsAccountAttachmentArgs].
-  /// [name] Required.
-  /// [orgName] The organization name
-  /// [policyGroup] The policy group name
-  const PolicyGroupInsightsAccountAttachmentArgs({
-    required this.name,
-    required this.orgName,
-    required this.policyGroup,
-  });
-
+  required final pulumi.Input<String> policyGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -31,11 +23,11 @@ class PolicyGroupInsightsAccountAttachmentArgs {
     };
   }
 
-  factory PolicyGroupInsightsAccountAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyGroupInsightsAccountAttachmentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
-      policyGroup: pulumi.Input.fromValue(map['policyGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
+      policyGroup: pulumi.decodeInput(map['policyGroup'], pulumi.decodeString),
     );
   }
 }

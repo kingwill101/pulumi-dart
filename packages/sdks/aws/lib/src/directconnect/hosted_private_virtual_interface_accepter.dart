@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hosted_private_virtual_interface_accepter_args.dart';
 import 'hosted_private_virtual_interface_accepter_state.dart';
 
@@ -290,20 +291,28 @@ import 'hosted_private_virtual_interface_accepter_state.dart';
 class HostedPrivateVirtualInterfaceAccepter extends pulumi.CustomResource {
   /// The ARN of the virtual interface.
   late final pulumi.Output<String> arn;
+
   /// The ID of the Direct Connect gateway to which to connect the virtual interface.
   late final pulumi.Output<String?> dxGatewayId;
+
   /// The number of inbound IPv4 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
   late final pulumi.Output<int> prefixPoolAllocatedCountIpv4;
+
   /// The number of inbound IPv6 route prefixes to allocate to the virtual interface. Must be at least `0`. If not specified, AWS applies the default allocation of `100`.
   late final pulumi.Output<int> prefixPoolAllocatedCountIpv6;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The ID of the Direct Connect virtual interface to accept.
   late final pulumi.Output<String> virtualInterfaceId;
+
   /// The ID of the virtual private gateway to which to connect the virtual interface.
   late final pulumi.Output<String?> vpnGatewayId;
 
@@ -316,18 +325,34 @@ class HostedPrivateVirtualInterfaceAccepter extends pulumi.CustomResource {
     HostedPrivateVirtualInterfaceAccepterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/hostedPrivateVirtualInterfaceAccepter:HostedPrivateVirtualInterfaceAccepter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directconnect/hostedPrivateVirtualInterfaceAccepter:HostedPrivateVirtualInterfaceAccepter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     dxGatewayId = registerOutput<String?>('dxGatewayId');
-    prefixPoolAllocatedCountIpv4 = registerOutput<int>('prefixPoolAllocatedCountIpv4');
-    prefixPoolAllocatedCountIpv6 = registerOutput<int>('prefixPoolAllocatedCountIpv6');
+    prefixPoolAllocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv4',
+    );
+    prefixPoolAllocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv6',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualInterfaceId = registerOutput<String>('virtualInterfaceId');
     vpnGatewayId = registerOutput<String?>('vpnGatewayId');
   }
@@ -351,18 +376,34 @@ class HostedPrivateVirtualInterfaceAccepter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directconnect/hostedPrivateVirtualInterfaceAccepter:HostedPrivateVirtualInterfaceAccepter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directconnect/hostedPrivateVirtualInterfaceAccepter:HostedPrivateVirtualInterfaceAccepter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     dxGatewayId = registerOutput<String?>('dxGatewayId');
-    prefixPoolAllocatedCountIpv4 = registerOutput<int>('prefixPoolAllocatedCountIpv4');
-    prefixPoolAllocatedCountIpv6 = registerOutput<int>('prefixPoolAllocatedCountIpv6');
+    prefixPoolAllocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv4',
+    );
+    prefixPoolAllocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv6',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualInterfaceId = registerOutput<String>('virtualInterfaceId');
     vpnGatewayId = registerOutput<String?>('vpnGatewayId');
   }
@@ -378,11 +419,27 @@ class HostedPrivateVirtualInterfaceAccepter extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     dxGatewayId = registerOutput<String?>('dxGatewayId');
-    prefixPoolAllocatedCountIpv4 = registerOutput<int>('prefixPoolAllocatedCountIpv4');
-    prefixPoolAllocatedCountIpv6 = registerOutput<int>('prefixPoolAllocatedCountIpv6');
+    prefixPoolAllocatedCountIpv4 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv4',
+    );
+    prefixPoolAllocatedCountIpv6 = registerOutput<int>(
+      'prefixPoolAllocatedCountIpv6',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualInterfaceId = registerOutput<String>('virtualInterfaceId');
     vpnGatewayId = registerOutput<String?>('vpnGatewayId');
   }

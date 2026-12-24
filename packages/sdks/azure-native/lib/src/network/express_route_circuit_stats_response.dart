@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains stats associated with the peering.
-class ExpressRouteCircuitStatsResponse {
+class const ExpressRouteCircuitStatsResponse({
   /// The Primary BytesIn of the peering.
-  final pulumi.Input<double?>? primarybytesIn;
+  final pulumi.Input<double?>? primarybytesIn,
+
   /// The primary BytesOut of the peering.
-  final pulumi.Input<double?>? primarybytesOut;
+  final pulumi.Input<double?>? primarybytesOut,
+
   /// The secondary BytesIn of the peering.
-  final pulumi.Input<double?>? secondarybytesIn;
+  final pulumi.Input<double?>? secondarybytesIn,
+
   /// The secondary BytesOut of the peering.
-  final pulumi.Input<double?>? secondarybytesOut;
-
-  /// Creates a new [ExpressRouteCircuitStatsResponse].
-  /// [primarybytesIn] The Primary BytesIn of the peering.
-  /// [primarybytesOut] The primary BytesOut of the peering.
-  /// [secondarybytesIn] The secondary BytesIn of the peering.
-  /// [secondarybytesOut] The secondary BytesOut of the peering.
-  const ExpressRouteCircuitStatsResponse({
-    this.primarybytesIn,
-    this.primarybytesOut,
-    this.secondarybytesIn,
-    this.secondarybytesOut,
-  });
-
+  final pulumi.Input<double?>? secondarybytesOut,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primarybytesIn': ?primarybytesIn,
@@ -34,12 +25,24 @@ class ExpressRouteCircuitStatsResponse {
     };
   }
 
-  factory ExpressRouteCircuitStatsResponse.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteCircuitStatsResponse(
-      primarybytesIn: (() { final guardedValue = map['primarybytesIn']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      primarybytesOut: (() { final guardedValue = map['primarybytesOut']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      secondarybytesIn: (() { final guardedValue = map['secondarybytesIn']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      secondarybytesOut: (() { final guardedValue = map['secondarybytesOut']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primarybytesIn: pulumi.decodeOptionalInput(
+        map['primarybytesIn'],
+        pulumi.decodeNumber,
+      ),
+      primarybytesOut: pulumi.decodeOptionalInput(
+        map['primarybytesOut'],
+        pulumi.decodeNumber,
+      ),
+      secondarybytesIn: pulumi.decodeOptionalInput(
+        map['secondarybytesIn'],
+        pulumi.decodeNumber,
+      ),
+      secondarybytesOut: pulumi.decodeOptionalInput(
+        map['secondarybytesOut'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustTunnelCloudflaredRoute.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_tunnel_cloudflared_route_zero_trust_tunnel_cloudflared_route_args_doc}
-class ZeroTrustTunnelCloudflaredRouteArgs {
+class const ZeroTrustTunnelCloudflaredRouteArgs({
   /// Cloudflare account ID
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Optional remark describing the route.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// The private IPv4 or IPv6 range connected by the route, in CIDR notation.
-  final pulumi.Input<String> network;
+  required final pulumi.Input<String> network,
+
   /// UUID of the tunnel.
-  final pulumi.Input<String> tunnelId;
+  required final pulumi.Input<String> tunnelId,
+
   /// UUID of the virtual network.
-  final pulumi.Input<String?>? virtualNetworkId;
-
-  /// Creates a new [ZeroTrustTunnelCloudflaredRouteArgs].
-  /// [accountId] Cloudflare account ID
-  /// [comment] Optional remark describing the route.
-  /// [network] The private IPv4 or IPv6 range connected by the route, in CIDR notation.
-  /// [tunnelId] UUID of the tunnel.
-  /// [virtualNetworkId] UUID of the virtual network.
-  const ZeroTrustTunnelCloudflaredRouteArgs({
-    required this.accountId,
-    this.comment,
-    required this.network,
-    required this.tunnelId,
-    this.virtualNetworkId,
-  });
-
+  final pulumi.Input<String?>? virtualNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -42,13 +32,16 @@ class ZeroTrustTunnelCloudflaredRouteArgs {
     };
   }
 
-  factory ZeroTrustTunnelCloudflaredRouteArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustTunnelCloudflaredRouteArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      network: pulumi.Input.fromValue(map['network'] as String),
-      tunnelId: pulumi.Input.fromValue(map['tunnelId'] as String),
-      virtualNetworkId: (() { final guardedValue = map['virtualNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
+      tunnelId: pulumi.decodeInput(map['tunnelId'], pulumi.decodeString),
+      virtualNetworkId: pulumi.decodeOptionalInput(
+        map['virtualNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

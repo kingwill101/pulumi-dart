@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Managed Identity details for storage account.
-class ManagedIdentityConfigurationResponse {
+class const ManagedIdentityConfigurationResponse({
   /// The objectId of the Managed Identity that is linked to the Managed Storage account.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The tenant Id where the Managed Identity is created.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The type of Identity created. It can be either SystemAssigned or UserAssigned.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ManagedIdentityConfigurationResponse].
-  /// [principalId] The objectId of the Managed Identity that is linked to the Managed Storage account.
-  /// [tenantId] The tenant Id where the Managed Identity is created.
-  /// [type] The type of Identity created. It can be either SystemAssigned or UserAssigned.
-  const ManagedIdentityConfigurationResponse({
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -29,11 +21,11 @@ class ManagedIdentityConfigurationResponse {
     };
   }
 
-  factory ManagedIdentityConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityConfigurationResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

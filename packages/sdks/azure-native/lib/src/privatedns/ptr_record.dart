@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A PTR record.
-class PtrRecord {
+class const PtrRecord({
   /// The PTR target domain name for this PTR record.
-  final pulumi.Input<String?>? ptrdname;
-
-  /// Creates a new [PtrRecord].
-  /// [ptrdname] The PTR target domain name for this PTR record.
-  const PtrRecord({
-    this.ptrdname,
-  });
-
+  final pulumi.Input<String?>? ptrdname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ptrdname': ?ptrdname,
-    };
+    return <String, dynamic>{'ptrdname': ?ptrdname};
   }
 
-  factory PtrRecord.fromMap(Map<String, dynamic> map) {
-    return PtrRecord(
-      ptrdname: (() { final guardedValue = map['ptrdname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ptrdname: pulumi.decodeOptionalInput(
+        map['ptrdname'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

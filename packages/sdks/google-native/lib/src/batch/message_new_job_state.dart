@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The new job state.
-enum MessageNewJobState implements pulumi.PulumiEnum<String> {
+enum MessageNewJobState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   queued("QUEUED"),
   scheduled("SCHEDULED"),
@@ -10,16 +11,14 @@ enum MessageNewJobState implements pulumi.PulumiEnum<String> {
   failed("FAILED"),
   deletionInProgress("DELETION_IN_PROGRESS");
 
-  const MessageNewJobState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MessageNewJobState fromValue(String value) {
-    for (final item in MessageNewJobState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MessageNewJobState value: $value');
-  }
+  static MessageNewJobState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "QUEUED" => .queued,
+    "SCHEDULED" => .scheduled,
+    "RUNNING" => .running,
+    "SUCCEEDED" => .succeeded,
+    "FAILED" => .failed,
+    "DELETION_IN_PROGRESS" => .deletionInProgress,
+    _ => throw ArgumentError('Unknown MessageNewJobState value: $value'),
+  };
 }

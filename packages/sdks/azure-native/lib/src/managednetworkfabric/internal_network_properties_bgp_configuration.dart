@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bfd_configuration.dart';
 import 'neighbor_address.dart';
 
@@ -8,22 +9,31 @@ import 'neighbor_address.dart';
 class InternalNetworkPropertiesBgpConfiguration {
   /// Allows for routes to be received and processed even if the router detects its own ASN in the AS-Path. 0 is disable, Possible values are 1-10, default is 2.
   final pulumi.Input<int?>? allowAS;
+
   /// Enable Or Disable state.
   final pulumi.Input<dynamic>? allowASOverride;
+
   /// Switch configuration description.
   final pulumi.Input<String?>? annotation;
+
   /// BFD configuration properties
   final pulumi.Input<BfdConfiguration?>? bfdConfiguration;
+
   /// Originate a defaultRoute. Ex: "True" | "False".
   final pulumi.Input<dynamic>? defaultRouteOriginate;
+
   /// List of BGP IPv4 Listen Range prefixes.
   final pulumi.Input<List<String>?>? ipv4ListenRangePrefixes;
+
   /// List with stringified IPv4 Neighbor Addresses.
   final pulumi.Input<List<NeighborAddress>?>? ipv4NeighborAddress;
+
   /// List of BGP IPv6 Listen Ranges prefixes.
   final pulumi.Input<List<String>?>? ipv6ListenRangePrefixes;
+
   /// List with stringified IPv6 Neighbor Address.
   final pulumi.Input<List<NeighborAddress>?>? ipv6NeighborAddress;
+
   /// Peer ASN. Example: 65047.
   final pulumi.Input<double> peerASN;
 
@@ -38,7 +48,7 @@ class InternalNetworkPropertiesBgpConfiguration {
   /// [ipv6ListenRangePrefixes] List of BGP IPv6 Listen Ranges prefixes.
   /// [ipv6NeighborAddress] List with stringified IPv6 Neighbor Address.
   /// [peerASN] Peer ASN. Example: 65047.
-  InternalNetworkPropertiesBgpConfiguration({
+  new({
     pulumi.Input<int?>? allowAS,
     this.allowASOverride,
     this.annotation,
@@ -56,28 +66,78 @@ class InternalNetworkPropertiesBgpConfiguration {
       'allowAS': ?allowAS,
       'allowASOverride': ?allowASOverride,
       'annotation': ?annotation,
-      'bfdConfiguration': ?pulumi.Input.mapOptionalInputValue<BfdConfiguration, Map<String, dynamic>>(bfdConfiguration, (value) => value.toMap()),
+      'bfdConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            BfdConfiguration,
+            Map<String, dynamic>
+          >(bfdConfiguration, (value) => value.toMap()),
       'defaultRouteOriginate': ?defaultRouteOriginate,
       'ipv4ListenRangePrefixes': ?ipv4ListenRangePrefixes,
-      'ipv4NeighborAddress': ?pulumi.Input.mapOptionalInputValue<List<NeighborAddress>, List<Map<String, dynamic>>>(ipv4NeighborAddress, (value) => pulumi.Input.encodeList<NeighborAddress, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipv4NeighborAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NeighborAddress>,
+            List<Map<String, dynamic>>
+          >(
+            ipv4NeighborAddress,
+            (value) =>
+                pulumi.Input.encodeList<NeighborAddress, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'ipv6ListenRangePrefixes': ?ipv6ListenRangePrefixes,
-      'ipv6NeighborAddress': ?pulumi.Input.mapOptionalInputValue<List<NeighborAddress>, List<Map<String, dynamic>>>(ipv6NeighborAddress, (value) => pulumi.Input.encodeList<NeighborAddress, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipv6NeighborAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<NeighborAddress>,
+            List<Map<String, dynamic>>
+          >(
+            ipv6NeighborAddress,
+            (value) =>
+                pulumi.Input.encodeList<NeighborAddress, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'peerASN': peerASN,
     };
   }
 
-  factory InternalNetworkPropertiesBgpConfiguration.fromMap(Map<String, dynamic> map) {
-    return InternalNetworkPropertiesBgpConfiguration(
-      allowAS: (() { final guardedValue = map['allowAS']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      allowASOverride: (() { final guardedValue = map['allowASOverride']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      annotation: (() { final guardedValue = map['annotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      bfdConfiguration: (() { final guardedValue = map['bfdConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BfdConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      defaultRouteOriginate: (() { final guardedValue = map['defaultRouteOriginate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ipv4ListenRangePrefixes: (() { final guardedValue = map['ipv4ListenRangePrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipv4NeighborAddress: (() { final guardedValue = map['ipv4NeighborAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NeighborAddress>(guardedValue, (value) => NeighborAddress.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ipv6ListenRangePrefixes: (() { final guardedValue = map['ipv6ListenRangePrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipv6NeighborAddress: (() { final guardedValue = map['ipv6NeighborAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<NeighborAddress>(guardedValue, (value) => NeighborAddress.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      peerASN: pulumi.Input.fromValue((map['peerASN'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowAS: pulumi.decodeOptionalInput(map['allowAS'], pulumi.decodeInt),
+      allowASOverride: pulumi.decodeOptionalInput(
+        map['allowASOverride'],
+        (value) => value,
+      ),
+      annotation: pulumi.decodeOptionalInput(
+        map['annotation'],
+        pulumi.decodeString,
+      ),
+      bfdConfiguration: pulumi.decodeOptionalObjectInput(
+        map['bfdConfiguration'],
+        BfdConfiguration.fromMap,
+      ),
+      defaultRouteOriginate: pulumi.decodeOptionalInput(
+        map['defaultRouteOriginate'],
+        (value) => value,
+      ),
+      ipv4ListenRangePrefixes: pulumi.decodeOptionalInput(
+        map['ipv4ListenRangePrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipv4NeighborAddress: pulumi.decodeOptionalInput(
+        map['ipv4NeighborAddress'],
+        (value) => pulumi.decodeObjectList(value, NeighborAddress.fromMap),
+      ),
+      ipv6ListenRangePrefixes: pulumi.decodeOptionalInput(
+        map['ipv6ListenRangePrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipv6NeighborAddress: pulumi.decodeOptionalInput(
+        map['ipv6NeighborAddress'],
+        (value) => pulumi.decodeObjectList(value, NeighborAddress.fromMap),
+      ),
+      peerASN: pulumi.decodeInput(map['peerASN'], pulumi.decodeNumber),
     );
   }
 }

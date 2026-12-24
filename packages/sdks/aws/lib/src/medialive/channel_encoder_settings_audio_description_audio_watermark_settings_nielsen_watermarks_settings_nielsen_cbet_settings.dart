@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWatermarksSettingsNielsenCbetSettings {
+class const ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWatermarksSettingsNielsenCbetSettings({
   /// CBET check digits to use for the watermark.
-  final pulumi.Input<String> cbetCheckDigitString;
+  required final pulumi.Input<String> cbetCheckDigitString,
+
   /// Method of CBET insertion mode when prior encoding is detected on the same layer.
-  final pulumi.Input<String> cbetStepaside;
+  required final pulumi.Input<String> cbetStepaside,
+
   /// CBET source ID to use in the watermark.
-  final pulumi.Input<String> csid;
-
-  /// Creates a new [ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWatermarksSettingsNielsenCbetSettings].
-  /// [cbetCheckDigitString] CBET check digits to use for the watermark.
-  /// [cbetStepaside] Method of CBET insertion mode when prior encoding is detected on the same layer.
-  /// [csid] CBET source ID to use in the watermark.
-  const ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWatermarksSettingsNielsenCbetSettings({
-    required this.cbetCheckDigitString,
-    required this.cbetStepaside,
-    required this.csid,
-  });
-
+  required final pulumi.Input<String> csid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cbetCheckDigitString': cbetCheckDigitString,
@@ -28,11 +20,17 @@ class ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWaterma
     };
   }
 
-  factory ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWatermarksSettingsNielsenCbetSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsAudioDescriptionAudioWatermarkSettingsNielsenWatermarksSettingsNielsenCbetSettings(
-      cbetCheckDigitString: pulumi.Input.fromValue(map['cbetCheckDigitString'] as String),
-      cbetStepaside: pulumi.Input.fromValue(map['cbetStepaside'] as String),
-      csid: pulumi.Input.fromValue(map['csid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cbetCheckDigitString: pulumi.decodeInput(
+        map['cbetCheckDigitString'],
+        pulumi.decodeString,
+      ),
+      cbetStepaside: pulumi.decodeInput(
+        map['cbetStepaside'],
+        pulumi.decodeString,
+      ),
+      csid: pulumi.decodeInput(map['csid'], pulumi.decodeString),
     );
   }
 }

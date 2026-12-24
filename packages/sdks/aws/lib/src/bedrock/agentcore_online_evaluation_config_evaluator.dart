@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreOnlineEvaluationConfigEvaluator {
+class const AgentcoreOnlineEvaluationConfigEvaluator({
   /// Unique identifier of the evaluator. Can reference builtin evaluators (e.g., `Builtin.Helpfulness`, `Builtin.GoalSuccessRate`) or custom evaluator IDs.
-  final pulumi.Input<String> evaluatorId;
-
-  /// Creates a new [AgentcoreOnlineEvaluationConfigEvaluator].
-  /// [evaluatorId] Unique identifier of the evaluator. Can reference builtin evaluators (e.g., `Builtin.Helpfulness`, `Builtin.GoalSuccessRate`) or custom evaluator IDs.
-  const AgentcoreOnlineEvaluationConfigEvaluator({
-    required this.evaluatorId,
-  });
-
+  required final pulumi.Input<String> evaluatorId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'evaluatorId': evaluatorId,
-    };
+    return <String, dynamic>{'evaluatorId': evaluatorId};
   }
 
-  factory AgentcoreOnlineEvaluationConfigEvaluator.fromMap(Map<String, dynamic> map) {
-    return AgentcoreOnlineEvaluationConfigEvaluator(
-      evaluatorId: pulumi.Input.fromValue(map['evaluatorId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      evaluatorId: pulumi.decodeInput(map['evaluatorId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'apicollection_args.dart';
 
 /// An API collection as represented by Defender for APIs.
@@ -152,12 +153,16 @@ import 'apicollection_args.dart';
 class APICollection extends pulumi.CustomResource {
   /// Additional data regarding the API collection.
   late final pulumi.Output<Map<String, String>?> additionalData;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The display name of the Azure API Management API.
   late final pulumi.Output<String?> displayName;
+
   /// Resource name
   late final pulumi.Output<String> name;
+
   /// Resource type
   late final pulumi.Output<String> type;
 
@@ -170,12 +175,18 @@ class APICollection extends pulumi.CustomResource {
     APICollectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:APICollection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure-native:security:APICollection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
@@ -191,10 +202,16 @@ class APICollection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

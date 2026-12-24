@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU for the resource.
-class Sku {
+class const Sku({
   /// The SKU capacity.
-  final pulumi.Input<int?>? capacity;
+  final pulumi.Input<int?>? capacity,
+
   /// The SKU family.
-  final pulumi.Input<String?>? family;
+  final pulumi.Input<String?>? family,
+
   /// The SKU model.
-  final pulumi.Input<String?>? model;
+  final pulumi.Input<String?>? model,
+
   /// The SKU name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The SKU size.
-  final pulumi.Input<String?>? size;
+  final pulumi.Input<String?>? size,
+
   /// The SKU tier.
-  final pulumi.Input<String?>? tier;
-
-  /// Creates a new [Sku].
-  /// [capacity] The SKU capacity.
-  /// [family] The SKU family.
-  /// [model] The SKU model.
-  /// [name] The SKU name.
-  /// [size] The SKU size.
-  /// [tier] The SKU tier.
-  const Sku({
-    this.capacity,
-    this.family,
-    this.model,
-    this.name,
-    this.size,
-    this.tier,
-  });
-
+  final pulumi.Input<String?>? tier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': ?capacity,
@@ -44,14 +33,14 @@ class Sku {
     };
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      family: (() { final guardedValue = map['family']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      model: (() { final guardedValue = map['model']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalInput(map['capacity'], pulumi.decodeInt),
+      family: pulumi.decodeOptionalInput(map['family'], pulumi.decodeString),
+      model: pulumi.decodeOptionalInput(map['model'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeString),
+      tier: pulumi.decodeOptionalInput(map['tier'], pulumi.decodeString),
     );
   }
 }

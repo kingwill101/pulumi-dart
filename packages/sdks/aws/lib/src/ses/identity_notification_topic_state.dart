@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering IdentityNotificationTopic resources.
-class IdentityNotificationTopicState {
+class const IdentityNotificationTopicState({
   /// Identity for which the Amazon SNS topic will be set. You can specify an identity by using its name or by using its ARN.
-  final pulumi.Input<String?>? identity;
+  final pulumi.Input<String?>? identity,
+
   /// Whether SES should include original email headers in SNS notifications of this type. `false` by default.
-  final pulumi.Input<bool?>? includeOriginalHeaders;
+  final pulumi.Input<bool?>? includeOriginalHeaders,
+
   /// Type of notifications that will be published to the specified Amazon SNS topic. Valid Values: `Bounce`, `Complaint` or `Delivery`.
-  final pulumi.Input<String?>? notificationType;
+  final pulumi.Input<String?>? notificationType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the Amazon SNS topic. Can be set to `""` (an empty string) to disable publishing.
-  final pulumi.Input<String?>? topicArn;
-
-  /// Creates a new [IdentityNotificationTopicState].
-  /// [identity] Identity for which the Amazon SNS topic will be set. You can specify an identity by using its name or by using its ARN.
-  /// [includeOriginalHeaders] Whether SES should include original email headers in SNS notifications of this type. `false` by default.
-  /// [notificationType] Type of notifications that will be published to the specified Amazon SNS topic. Valid Values: `Bounce`, `Complaint` or `Delivery`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [topicArn] ARN of the Amazon SNS topic. Can be set to `""` (an empty string) to disable publishing.
-  const IdentityNotificationTopicState({
-    this.identity,
-    this.includeOriginalHeaders,
-    this.notificationType,
-    this.region,
-    this.topicArn,
-  });
-
+  final pulumi.Input<String?>? topicArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity': ?identity,
@@ -39,13 +29,25 @@ class IdentityNotificationTopicState {
     };
   }
 
-  factory IdentityNotificationTopicState.fromMap(Map<String, dynamic> map) {
-    return IdentityNotificationTopicState(
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      includeOriginalHeaders: (() { final guardedValue = map['includeOriginalHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      notificationType: (() { final guardedValue = map['notificationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topicArn: (() { final guardedValue = map['topicArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeOptionalInput(
+        map['identity'],
+        pulumi.decodeString,
+      ),
+      includeOriginalHeaders: pulumi.decodeOptionalInput(
+        map['includeOriginalHeaders'],
+        pulumi.decodeBool,
+      ),
+      notificationType: pulumi.decodeOptionalInput(
+        map['notificationType'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      topicArn: pulumi.decodeOptionalInput(
+        map['topicArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

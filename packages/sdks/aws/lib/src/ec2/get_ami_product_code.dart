@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAmiProductCode {
+class const GetAmiProductCode({
   /// The product code.
-  final pulumi.Input<String> productCodeId;
+  required final pulumi.Input<String> productCodeId,
+
   /// The type of product code.
-  final pulumi.Input<String> productCodeType;
-
-  /// Creates a new [GetAmiProductCode].
-  /// [productCodeId] The product code.
-  /// [productCodeType] The type of product code.
-  const GetAmiProductCode({
-    required this.productCodeId,
-    required this.productCodeType,
-  });
-
+  required final pulumi.Input<String> productCodeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'productCodeId': productCodeId,
@@ -23,10 +16,16 @@ class GetAmiProductCode {
     };
   }
 
-  factory GetAmiProductCode.fromMap(Map<String, dynamic> map) {
-    return GetAmiProductCode(
-      productCodeId: pulumi.Input.fromValue(map['productCodeId'] as String),
-      productCodeType: pulumi.Input.fromValue(map['productCodeType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      productCodeId: pulumi.decodeInput(
+        map['productCodeId'],
+        pulumi.decodeString,
+      ),
+      productCodeType: pulumi.decodeInput(
+        map['productCodeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

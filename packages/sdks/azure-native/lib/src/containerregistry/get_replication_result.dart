@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'status_response.dart';
 import 'system_data_response.dart';
 
@@ -7,24 +9,34 @@ import 'system_data_response.dart';
 class GetReplicationResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The resource ID.
   final String? id;
+
   /// The location of the resource. This cannot be changed after the resource is created.
   final String? location;
+
   /// The name of the resource.
   final String? name;
+
   /// The provisioning state of the replication at the time the operation was called.
   final String? provisioningState;
+
   /// Specifies whether the replication's regional endpoint is enabled. Requests will not be routed to a replication whose regional endpoint is disabled, however its data will continue to be synced with other replications.
   final bool? regionEndpointEnabled;
+
   /// The status of the replication at the time the operation was called.
   final StatusResponse? status;
+
   /// Metadata pertaining to creation and last modification of the resource.
   final SystemDataResponse? systemData;
+
   /// The tags of the resource.
   final Map<String, String>? tags;
+
   /// The type of the resource.
   final String? type;
+
   /// Whether or not zone redundancy is enabled for this container registry replication
   final String? zoneRedundancy;
 
@@ -40,7 +52,7 @@ class GetReplicationResult {
   /// [tags] The tags of the resource.
   /// [type] The type of the resource.
   /// [zoneRedundancy] Whether or not zone redundancy is enabled for this container registry replication
-  GetReplicationResult({
+  new({
     this.azureApiVersion,
     this.id,
     this.location,
@@ -52,7 +64,8 @@ class GetReplicationResult {
     this.tags,
     this.type,
     String? zoneRedundancy,
-  }) : regionEndpointEnabled = regionEndpointEnabled ?? true, zoneRedundancy = zoneRedundancy ?? 'Disabled';
+  }) : regionEndpointEnabled = regionEndpointEnabled ?? true,
+       zoneRedundancy = zoneRedundancy ?? 'Disabled';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -70,19 +83,40 @@ class GetReplicationResult {
     };
   }
 
-  factory GetReplicationResult.fromMap(Map<String, dynamic> map) {
-    return GetReplicationResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      regionEndpointEnabled: (() { final guardedValue = map['regionEndpointEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return StatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneRedundancy: (() { final guardedValue = map['zoneRedundancy']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      regionEndpointEnabled: pulumi.decodeOptional(
+        map['regionEndpointEnabled'],
+        pulumi.decodeBool,
+      ),
+      status: pulumi.decodeNullableObject(
+        map['status'],
+        StatusResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      zoneRedundancy: pulumi.decodeOptional(
+        map['zoneRedundancy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBucket.
 /// {@endtemplate}
 /// {@macro pulumi_s3_get_bucket_get_bucket_args_doc}
-class GetBucketArgs {
+class const GetBucketArgs({
   /// Name of the bucket
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetBucketArgs].
-  /// [bucket] Name of the bucket
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetBucketArgs({
-    required this.bucket,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucket': bucket,
-      'region': ?region,
-    };
+    return <String, dynamic>{'bucket': bucket, 'region': ?region};
   }
 
-  factory GetBucketArgs.fromMap(Map<String, dynamic> map) {
-    return GetBucketArgs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

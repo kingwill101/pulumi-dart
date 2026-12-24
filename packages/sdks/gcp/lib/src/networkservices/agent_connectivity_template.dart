@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_connectivity_template_args.dart';
 import 'agent_connectivity_template_egress_network_config.dart';
 import 'agent_connectivity_template_state.dart';
@@ -917,18 +918,23 @@ class AgentConnectivityTemplate extends pulumi.CustomResource {
   /// The path is immutable once set. Exactly one path can be set.
   /// Possible values are: `CLIENT_TO_AGENT`, `AGENT_TO_ANYWHERE`.
   late final pulumi.Output<String> accessPath;
+
   /// The types of network access provided to the gateway.
   /// Both PUBLIC and PRIVATE can be configured.
   /// Each value may be one of: `PUBLIC`, `PRIVATE`.
   late final pulumi.Output<List<String>> accessTypes;
+
   /// The compute environment where the agent is hosted.
   /// Exactly one type of compute must be chosen.
   /// Possible values are: `GKE`, `CLOUD_RUN`.
   late final pulumi.Output<String?> agentCompute;
+
   /// Short name of the AgentConnectivityTemplate resource.
   late final pulumi.Output<String> agentConnectivityTemplateId;
+
   /// The timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -936,36 +942,48 @@ class AgentConnectivityTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The deployment model for the gateway.
   /// Possible values are: `CENTRALIZED`, `AMBIENT`.
   late final pulumi.Output<String?> deploymentModel;
+
   /// A free-text description of the resource. Max length 1024 characters.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Configuration for egress network traffic.
   /// Structure is documented below.
-  late final pulumi.Output<AgentConnectivityTemplateEgressNetworkConfig?> egressNetworkConfig;
+  late final pulumi.Output<AgentConnectivityTemplateEgressNetworkConfig?>
+  egressNetworkConfig;
+
   /// Etag of the resource.
   /// If this is provided, it must match the server's etag. If the provided etag
   /// does not match the server's etag, the request will fail with a 409 ABORTED
   /// error.
   late final pulumi.Output<String> etag;
+
   /// Set of label tags associated with the AgentConnectivityTemplate resource.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the AgentConnectivityTemplate.
   late final pulumi.Output<String> location;
+
   /// Identifier. Name of the resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The timestamp when the resource was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -978,28 +996,63 @@ class AgentConnectivityTemplate extends pulumi.CustomResource {
     AgentConnectivityTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/agentConnectivityTemplate:AgentConnectivityTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networkservices/agentConnectivityTemplate:AgentConnectivityTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     accessPath = registerOutput<String>('accessPath');
-    accessTypes = registerOutput<List<String>>('accessTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    accessTypes = registerOutput<List<String>>(
+      'accessTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     agentCompute = registerOutput<String?>('agentCompute');
-    agentConnectivityTemplateId = registerOutput<String>('agentConnectivityTemplateId');
+    agentConnectivityTemplateId = registerOutput<String>(
+      'agentConnectivityTemplateId',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentModel = registerOutput<String?>('deploymentModel');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    egressNetworkConfig = registerOutput<AgentConnectivityTemplateEgressNetworkConfig?>('egressNetworkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentConnectivityTemplateEgressNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    egressNetworkConfig =
+        registerOutput<AgentConnectivityTemplateEgressNetworkConfig?>(
+          'egressNetworkConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentConnectivityTemplateEgressNetworkConfig.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1022,27 +1075,62 @@ class AgentConnectivityTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/agentConnectivityTemplate:AgentConnectivityTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkservices/agentConnectivityTemplate:AgentConnectivityTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPath = registerOutput<String>('accessPath');
-    accessTypes = registerOutput<List<String>>('accessTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    accessTypes = registerOutput<List<String>>(
+      'accessTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     agentCompute = registerOutput<String?>('agentCompute');
-    agentConnectivityTemplateId = registerOutput<String>('agentConnectivityTemplateId');
+    agentConnectivityTemplateId = registerOutput<String>(
+      'agentConnectivityTemplateId',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentModel = registerOutput<String?>('deploymentModel');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    egressNetworkConfig = registerOutput<AgentConnectivityTemplateEgressNetworkConfig?>('egressNetworkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentConnectivityTemplateEgressNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    egressNetworkConfig =
+        registerOutput<AgentConnectivityTemplateEgressNetworkConfig?>(
+          'egressNetworkConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentConnectivityTemplateEgressNetworkConfig.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1053,25 +1141,60 @@ class AgentConnectivityTemplate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     accessPath = registerOutput<String>('accessPath');
-    accessTypes = registerOutput<List<String>>('accessTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    accessTypes = registerOutput<List<String>>(
+      'accessTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     agentCompute = registerOutput<String?>('agentCompute');
-    agentConnectivityTemplateId = registerOutput<String>('agentConnectivityTemplateId');
+    agentConnectivityTemplateId = registerOutput<String>(
+      'agentConnectivityTemplateId',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deploymentModel = registerOutput<String?>('deploymentModel');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    egressNetworkConfig = registerOutput<AgentConnectivityTemplateEgressNetworkConfig?>('egressNetworkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentConnectivityTemplateEgressNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    egressNetworkConfig =
+        registerOutput<AgentConnectivityTemplateEgressNetworkConfig?>(
+          'egressNetworkConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentConnectivityTemplateEgressNetworkConfig.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

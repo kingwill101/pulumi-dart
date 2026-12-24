@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Profile which tells what the primitive action should be.
-enum RuleBasicProfile implements pulumi.PulumiEnum<String> {
+enum RuleBasicProfile(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   basicProfileUnspecified("BASIC_PROFILE_UNSPECIFIED"),
   allow("ALLOW"),
   deny("DENY");
 
-  const RuleBasicProfile(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RuleBasicProfile fromValue(String value) {
-    for (final item in RuleBasicProfile.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RuleBasicProfile value: $value');
-  }
+  static RuleBasicProfile fromValue(String value) => switch (value) {
+    "BASIC_PROFILE_UNSPECIFIED" => .basicProfileUnspecified,
+    "ALLOW" => .allow,
+    "DENY" => .deny,
+    _ => throw ArgumentError('Unknown RuleBasicProfile value: $value'),
+  };
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMarketplaceGalleryImage.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_marketplace_gallery_image_args_doc}
-class GetMarketplaceGalleryImageArgs {
+class const GetMarketplaceGalleryImageArgs({
   /// Name of the marketplace gallery image
-  final pulumi.Input<String> marketplaceGalleryImageName;
+  required final pulumi.Input<String> marketplaceGalleryImageName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMarketplaceGalleryImageArgs].
-  /// [marketplaceGalleryImageName] Name of the marketplace gallery image
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMarketplaceGalleryImageArgs({
-    required this.marketplaceGalleryImageName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'marketplaceGalleryImageName': marketplaceGalleryImageName,
@@ -27,10 +20,16 @@ class GetMarketplaceGalleryImageArgs {
     };
   }
 
-  factory GetMarketplaceGalleryImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetMarketplaceGalleryImageArgs(
-      marketplaceGalleryImageName: pulumi.Input.fromValue(map['marketplaceGalleryImageName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketplaceGalleryImageName: pulumi.decodeInput(
+        map['marketplaceGalleryImageName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

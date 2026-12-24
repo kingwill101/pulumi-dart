@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The current amount of cost which is being tracked for a budget.
-class CurrentSpendResponse {
+class const CurrentSpendResponse({
   /// The total amount of cost which is being tracked by the budget.
-  final pulumi.Input<double> amount;
+  required final pulumi.Input<double> amount,
+
   /// The unit of measure for the budget amount.
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [CurrentSpendResponse].
-  /// [amount] The total amount of cost which is being tracked by the budget.
-  /// [unit] The unit of measure for the budget amount.
-  const CurrentSpendResponse({
-    required this.amount,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'amount': amount,
-      'unit': unit,
-    };
+    return <String, dynamic>{'amount': amount, 'unit': unit};
   }
 
-  factory CurrentSpendResponse.fromMap(Map<String, dynamic> map) {
-    return CurrentSpendResponse(
-      amount: pulumi.Input.fromValue((map['amount'] as num).toDouble()),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amount: pulumi.decodeInput(map['amount'], pulumi.decodeNumber),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

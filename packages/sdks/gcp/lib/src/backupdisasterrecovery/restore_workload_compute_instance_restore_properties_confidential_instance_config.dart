@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesConfidentialInstanceConfig {
+class const RestoreWorkloadComputeInstanceRestorePropertiesConfidentialInstanceConfig({
   /// Optional. Defines whether the instance should have confidential compute enabled.
-  final pulumi.Input<bool?>? enableConfidentialCompute;
-
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesConfidentialInstanceConfig].
-  /// [enableConfidentialCompute] Optional. Defines whether the instance should have confidential compute enabled.
-  const RestoreWorkloadComputeInstanceRestorePropertiesConfidentialInstanceConfig({
-    this.enableConfidentialCompute,
-  });
-
+  final pulumi.Input<bool?>? enableConfidentialCompute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableConfidentialCompute': ?enableConfidentialCompute,
     };
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesConfidentialInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesConfidentialInstanceConfig(
-      enableConfidentialCompute: (() { final guardedValue = map['enableConfidentialCompute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableConfidentialCompute: pulumi.decodeOptionalInput(
+        map['enableConfidentialCompute'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

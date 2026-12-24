@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For use with `Date`, `Timestamp`, and `TimeOfDay`, extract or preserve a portion of the value.
-class GooglePrivacyDlpV2TimePartConfigResponse {
+class const GooglePrivacyDlpV2TimePartConfigResponse({
   /// The part of the time to keep.
-  final pulumi.Input<String> partToExtract;
-
-  /// Creates a new [GooglePrivacyDlpV2TimePartConfigResponse].
-  /// [partToExtract] The part of the time to keep.
-  const GooglePrivacyDlpV2TimePartConfigResponse({
-    required this.partToExtract,
-  });
-
+  required final pulumi.Input<String> partToExtract,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partToExtract': partToExtract,
-    };
+    return <String, dynamic>{'partToExtract': partToExtract};
   }
 
-  factory GooglePrivacyDlpV2TimePartConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2TimePartConfigResponse(
-      partToExtract: pulumi.Input.fromValue(map['partToExtract'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partToExtract: pulumi.decodeInput(
+        map['partToExtract'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

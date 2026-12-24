@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CVSSIntegrityImpact implements pulumi.PulumiEnum<String> {
+enum CVSSIntegrityImpact(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   impactUnspecified("IMPACT_UNSPECIFIED"),
   impactHigh("IMPACT_HIGH"),
   impactLow("IMPACT_LOW"),
@@ -8,16 +9,13 @@ enum CVSSIntegrityImpact implements pulumi.PulumiEnum<String> {
   impactPartial("IMPACT_PARTIAL"),
   impactComplete("IMPACT_COMPLETE");
 
-  const CVSSIntegrityImpact(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CVSSIntegrityImpact fromValue(String value) {
-    for (final item in CVSSIntegrityImpact.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CVSSIntegrityImpact value: $value');
-  }
+  static CVSSIntegrityImpact fromValue(String value) => switch (value) {
+    "IMPACT_UNSPECIFIED" => .impactUnspecified,
+    "IMPACT_HIGH" => .impactHigh,
+    "IMPACT_LOW" => .impactLow,
+    "IMPACT_NONE" => .impactNone,
+    "IMPACT_PARTIAL" => .impactPartial,
+    "IMPACT_COMPLETE" => .impactComplete,
+    _ => throw ArgumentError('Unknown CVSSIntegrityImpact value: $value'),
+  };
 }

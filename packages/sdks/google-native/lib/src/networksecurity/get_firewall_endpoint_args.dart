@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_v1beta1_get_firewall_endpoint_args_doc}
-class GetFirewallEndpointArgs {
-  final pulumi.Input<String> firewallEndpointId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetFirewallEndpointArgs].
-  /// [firewallEndpointId] Required.
-  /// [location] Required.
-  /// [organizationId] Required.
-  const GetFirewallEndpointArgs({
-    required this.firewallEndpointId,
-    required this.location,
-    required this.organizationId,
-  });
-
+class const GetFirewallEndpointArgs({
+  required final pulumi.Input<String> firewallEndpointId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallEndpointId': firewallEndpointId,
@@ -29,11 +19,17 @@ class GetFirewallEndpointArgs {
     };
   }
 
-  factory GetFirewallEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallEndpointArgs(
-      firewallEndpointId: pulumi.Input.fromValue(map['firewallEndpointId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallEndpointId: pulumi.decodeInput(
+        map['firewallEndpointId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

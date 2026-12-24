@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_service_private_dns_verification_args.dart';
 import 'endpoint_service_private_dns_verification_state.dart';
 import 'endpoint_service_private_dns_verification_timeouts.dart';
@@ -122,11 +123,14 @@ import 'endpoint_service_private_dns_verification_timeouts.dart';
 class EndpointServicePrivateDnsVerification extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the endpoint service.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> serviceId;
-  late final pulumi.Output<EndpointServicePrivateDnsVerificationTimeouts?> timeouts;
+  late final pulumi.Output<EndpointServicePrivateDnsVerificationTimeouts?>
+  timeouts;
+
   /// Whether to wait until the endpoint service returns a `Verified` status for the configured private DNS name.
   late final pulumi.Output<bool?> waitForVerification;
 
@@ -139,14 +143,20 @@ class EndpointServicePrivateDnsVerification extends pulumi.CustomResource {
     EndpointServicePrivateDnsVerificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/endpointServicePrivateDnsVerification:EndpointServicePrivateDnsVerification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpc/endpointServicePrivateDnsVerification:EndpointServicePrivateDnsVerification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     serviceId = registerOutput<String>('serviceId');
-    timeouts = registerOutput<EndpointServicePrivateDnsVerificationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointServicePrivateDnsVerificationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<EndpointServicePrivateDnsVerificationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointServicePrivateDnsVerificationTimeouts.fromMap,
+      ),
+    );
     waitForVerification = registerOutput<bool?>('waitForVerification');
   }
 
@@ -169,14 +179,20 @@ class EndpointServicePrivateDnsVerification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/endpointServicePrivateDnsVerification:EndpointServicePrivateDnsVerification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpc/endpointServicePrivateDnsVerification:EndpointServicePrivateDnsVerification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     serviceId = registerOutput<String>('serviceId');
-    timeouts = registerOutput<EndpointServicePrivateDnsVerificationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointServicePrivateDnsVerificationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<EndpointServicePrivateDnsVerificationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointServicePrivateDnsVerificationTimeouts.fromMap,
+      ),
+    );
     waitForVerification = registerOutput<bool?>('waitForVerification');
   }
 
@@ -191,7 +207,13 @@ class EndpointServicePrivateDnsVerification extends pulumi.CustomResource {
       ) {
     region = registerOutput<String>('region');
     serviceId = registerOutput<String>('serviceId');
-    timeouts = registerOutput<EndpointServicePrivateDnsVerificationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointServicePrivateDnsVerificationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<EndpointServicePrivateDnsVerificationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointServicePrivateDnsVerificationTimeouts.fromMap,
+      ),
+    );
     waitForVerification = registerOutput<bool?>('waitForVerification');
   }
 }

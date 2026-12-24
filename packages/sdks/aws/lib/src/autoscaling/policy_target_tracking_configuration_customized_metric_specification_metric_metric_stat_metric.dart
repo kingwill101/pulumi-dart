@@ -1,39 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_target_tracking_configuration_customized_metric_specification_metric_metric_stat_metric_dimension.dart';
 
-class PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetric {
+class const PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetric({
   /// Dimensions of the metric.
-  final pulumi.Input<List<PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension>?>? dimensions;
+  final pulumi.Input<
+    List<
+      PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension
+    >?
+  >?
+  dimensions,
+
   /// Name of the metric.
-  final pulumi.Input<String> metricName;
+  required final pulumi.Input<String> metricName,
+
   /// Namespace of the metric.
-  final pulumi.Input<String> namespace;
-
-  /// Creates a new [PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetric].
-  /// [dimensions] Dimensions of the metric.
-  /// [metricName] Name of the metric.
-  /// [namespace] Namespace of the metric.
-  const PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetric({
-    this.dimensions,
-    required this.metricName,
-    required this.namespace,
-  });
-
+  required final pulumi.Input<String> namespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dimensions': ?pulumi.Input.mapOptionalInputValue<List<PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension>, List<Map<String, dynamic>>>(dimensions, (value) => pulumi.Input.encodeList<PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dimensions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension
+            >,
+            List<Map<String, dynamic>>
+          >(
+            dimensions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'metricName': metricName,
       'namespace': namespace,
     };
   }
 
-  factory PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetric.fromMap(Map<String, dynamic> map) {
-    return PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetric(
-      dimensions: (() { final guardedValue = map['dimensions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension>(guardedValue, (value) => PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensions: pulumi.decodeOptionalInput(
+        map['dimensions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyTargetTrackingConfigurationCustomizedMetricSpecificationMetricMetricStatMetricDimension
+              .fromMap,
+        ),
+      ),
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
     );
   }
 }

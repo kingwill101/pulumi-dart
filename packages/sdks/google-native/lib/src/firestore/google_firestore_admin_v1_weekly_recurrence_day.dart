@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The day of week to run. DAY_OF_WEEK_UNSPECIFIED is not allowed.
-enum GoogleFirestoreAdminV1WeeklyRecurrenceDay implements pulumi.PulumiEnum<String> {
+enum GoogleFirestoreAdminV1WeeklyRecurrenceDay(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dayOfWeekUnspecified("DAY_OF_WEEK_UNSPECIFIED"),
   monday("MONDAY"),
   tuesday("TUESDAY"),
@@ -11,16 +12,18 @@ enum GoogleFirestoreAdminV1WeeklyRecurrenceDay implements pulumi.PulumiEnum<Stri
   saturday("SATURDAY"),
   sunday("SUNDAY");
 
-  const GoogleFirestoreAdminV1WeeklyRecurrenceDay(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleFirestoreAdminV1WeeklyRecurrenceDay fromValue(String value) {
-    for (final item in GoogleFirestoreAdminV1WeeklyRecurrenceDay.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleFirestoreAdminV1WeeklyRecurrenceDay value: $value');
-  }
+  static GoogleFirestoreAdminV1WeeklyRecurrenceDay fromValue(String value) =>
+      switch (value) {
+        "DAY_OF_WEEK_UNSPECIFIED" => .dayOfWeekUnspecified,
+        "MONDAY" => .monday,
+        "TUESDAY" => .tuesday,
+        "WEDNESDAY" => .wednesday,
+        "THURSDAY" => .thursday,
+        "FRIDAY" => .friday,
+        "SATURDAY" => .saturday,
+        "SUNDAY" => .sunday,
+        _ => throw ArgumentError(
+          'Unknown GoogleFirestoreAdminV1WeeklyRecurrenceDay value: $value',
+        ),
+      };
 }

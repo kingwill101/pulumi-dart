@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_managed_rule_args.dart';
 import 'organization_managed_rule_state.dart';
 
@@ -208,26 +209,37 @@ import 'organization_managed_rule_state.dart';
 class OrganizationManagedRule extends pulumi.CustomResource {
   /// ARN of the rule
   late final pulumi.Output<String> arn;
+
   /// Description of the rule
   late final pulumi.Output<String?> description;
+
   /// List of AWS account identifiers to exclude from the rule
   late final pulumi.Output<List<String>?> excludedAccounts;
+
   /// A string in JSON format that is passed to the AWS Config Rule Lambda Function
   late final pulumi.Output<String?> inputParameters;
+
   /// The maximum frequency with which AWS Config runs evaluations for a rule, if the rule is triggered at a periodic frequency. Defaults to `TwentyFour_Hours` for periodic frequency triggered rules. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, or `TwentyFour_Hours`.
   late final pulumi.Output<String?> maximumExecutionFrequency;
+
   /// The name of the rule
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Identifier of the AWS resource to evaluate
   late final pulumi.Output<String?> resourceIdScope;
+
   /// List of types of AWS resources to evaluate
   late final pulumi.Output<List<String>?> resourceTypesScopes;
+
   /// Identifier of an available AWS Config Managed Rule to call. For available values, see the [List of AWS Config Managed Rules](https://docs.aws.amazon.com/config/latest/developerguide/managed-rules-by-aws-config.html) documentation
   late final pulumi.Output<String> ruleIdentifier;
+
   /// Tag key of AWS resources to evaluate
   late final pulumi.Output<String?> tagKeyScope;
+
   /// Tag value of AWS resources to evaluate
   late final pulumi.Output<String?> tagValueScope;
 
@@ -240,20 +252,34 @@ class OrganizationManagedRule extends pulumi.CustomResource {
     OrganizationManagedRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/organizationManagedRule:OrganizationManagedRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cfg/organizationManagedRule:OrganizationManagedRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    excludedAccounts = registerOutput<List<String>?>('excludedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedAccounts = registerOutput<List<String>?>(
+      'excludedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     inputParameters = registerOutput<String?>('inputParameters');
-    maximumExecutionFrequency = registerOutput<String?>('maximumExecutionFrequency');
+    maximumExecutionFrequency = registerOutput<String?>(
+      'maximumExecutionFrequency',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resourceIdScope = registerOutput<String?>('resourceIdScope');
-    resourceTypesScopes = registerOutput<List<String>?>('resourceTypesScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceTypesScopes = registerOutput<List<String>?>(
+      'resourceTypesScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ruleIdentifier = registerOutput<String>('ruleIdentifier');
     tagKeyScope = registerOutput<String?>('tagKeyScope');
     tagValueScope = registerOutput<String?>('tagValueScope');
@@ -278,20 +304,34 @@ class OrganizationManagedRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/organizationManagedRule:OrganizationManagedRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cfg/organizationManagedRule:OrganizationManagedRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    excludedAccounts = registerOutput<List<String>?>('excludedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedAccounts = registerOutput<List<String>?>(
+      'excludedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     inputParameters = registerOutput<String?>('inputParameters');
-    maximumExecutionFrequency = registerOutput<String?>('maximumExecutionFrequency');
+    maximumExecutionFrequency = registerOutput<String?>(
+      'maximumExecutionFrequency',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resourceIdScope = registerOutput<String?>('resourceIdScope');
-    resourceTypesScopes = registerOutput<List<String>?>('resourceTypesScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceTypesScopes = registerOutput<List<String>?>(
+      'resourceTypesScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ruleIdentifier = registerOutput<String>('ruleIdentifier');
     tagKeyScope = registerOutput<String?>('tagKeyScope');
     tagValueScope = registerOutput<String?>('tagValueScope');
@@ -308,13 +348,27 @@ class OrganizationManagedRule extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    excludedAccounts = registerOutput<List<String>?>('excludedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedAccounts = registerOutput<List<String>?>(
+      'excludedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     inputParameters = registerOutput<String?>('inputParameters');
-    maximumExecutionFrequency = registerOutput<String?>('maximumExecutionFrequency');
-    this.name = registerOutput<String>('name');
+    maximumExecutionFrequency = registerOutput<String?>(
+      'maximumExecutionFrequency',
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resourceIdScope = registerOutput<String?>('resourceIdScope');
-    resourceTypesScopes = registerOutput<List<String>?>('resourceTypesScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    resourceTypesScopes = registerOutput<List<String>?>(
+      'resourceTypesScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ruleIdentifier = registerOutput<String>('ruleIdentifier');
     tagKeyScope = registerOutput<String?>('tagKeyScope');
     tagValueScope = registerOutput<String?>('tagValueScope');

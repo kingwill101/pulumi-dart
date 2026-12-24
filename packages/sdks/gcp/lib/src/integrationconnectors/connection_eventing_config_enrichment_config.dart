@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionEventingConfigEnrichmentConfig {
+class const ConnectionEventingConfigEnrichmentConfig({
   /// Append ACL to the event.
-  final pulumi.Input<bool?>? appendAcl;
-
-  /// Creates a new [ConnectionEventingConfigEnrichmentConfig].
-  /// [appendAcl] Append ACL to the event.
-  const ConnectionEventingConfigEnrichmentConfig({
-    this.appendAcl,
-  });
-
+  final pulumi.Input<bool?>? appendAcl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appendAcl': ?appendAcl,
-    };
+    return <String, dynamic>{'appendAcl': ?appendAcl};
   }
 
-  factory ConnectionEventingConfigEnrichmentConfig.fromMap(Map<String, dynamic> map) {
-    return ConnectionEventingConfigEnrichmentConfig(
-      appendAcl: (() { final guardedValue = map['appendAcl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appendAcl: pulumi.decodeOptionalInput(
+        map['appendAcl'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

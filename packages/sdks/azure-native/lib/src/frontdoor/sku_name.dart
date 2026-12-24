@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Name of the pricing tier.
-enum SkuName implements pulumi.PulumiEnum<String> {
+enum SkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   classicAzureFrontDoor("Classic_AzureFrontDoor"),
   standardAzureFrontDoor("Standard_AzureFrontDoor"),
   premiumAzureFrontDoor("Premium_AzureFrontDoor");
 
-  const SkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SkuName fromValue(String value) {
-    for (final item in SkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SkuName value: $value');
-  }
+  static SkuName fromValue(String value) => switch (value) {
+    "Classic_AzureFrontDoor" => .classicAzureFrontDoor,
+    "Standard_AzureFrontDoor" => .standardAzureFrontDoor,
+    "Premium_AzureFrontDoor" => .premiumAzureFrontDoor,
+    _ => throw ArgumentError('Unknown SkuName value: $value'),
+  };
 }

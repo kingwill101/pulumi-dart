@@ -3,22 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Soft delete Settings of vault
-class SoftDeleteSettings {
-  final pulumi.Input<dynamic>? enhancedSecurityState;
+class const SoftDeleteSettings({
+  final pulumi.Input<dynamic>? enhancedSecurityState,
+
   /// Soft delete retention period in days
-  final pulumi.Input<int?>? softDeleteRetentionPeriodInDays;
-  final pulumi.Input<dynamic>? softDeleteState;
-
-  /// Creates a new [SoftDeleteSettings].
-  /// [enhancedSecurityState] Optional.
-  /// [softDeleteRetentionPeriodInDays] Soft delete retention period in days
-  /// [softDeleteState] Optional.
-  const SoftDeleteSettings({
-    this.enhancedSecurityState,
-    this.softDeleteRetentionPeriodInDays,
-    this.softDeleteState,
-  });
-
+  final pulumi.Input<int?>? softDeleteRetentionPeriodInDays,
+  final pulumi.Input<dynamic>? softDeleteState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enhancedSecurityState': ?enhancedSecurityState,
@@ -27,11 +18,20 @@ class SoftDeleteSettings {
     };
   }
 
-  factory SoftDeleteSettings.fromMap(Map<String, dynamic> map) {
-    return SoftDeleteSettings(
-      enhancedSecurityState: (() { final guardedValue = map['enhancedSecurityState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      softDeleteRetentionPeriodInDays: (() { final guardedValue = map['softDeleteRetentionPeriodInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      softDeleteState: (() { final guardedValue = map['softDeleteState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enhancedSecurityState: pulumi.decodeOptionalInput(
+        map['enhancedSecurityState'],
+        (value) => value,
+      ),
+      softDeleteRetentionPeriodInDays: pulumi.decodeOptionalInput(
+        map['softDeleteRetentionPeriodInDays'],
+        pulumi.decodeInt,
+      ),
+      softDeleteState: pulumi.decodeOptionalInput(
+        map['softDeleteState'],
+        (value) => value,
+      ),
     );
   }
 }

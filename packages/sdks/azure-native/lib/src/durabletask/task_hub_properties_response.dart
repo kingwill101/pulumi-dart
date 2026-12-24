@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of Task Hub
-class TaskHubPropertiesResponse {
+class const TaskHubPropertiesResponse({
   /// URL of the durable task scheduler dashboard
-  final pulumi.Input<String> dashboardUrl;
+  required final pulumi.Input<String> dashboardUrl,
+
   /// The status of the last operation
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [TaskHubPropertiesResponse].
-  /// [dashboardUrl] URL of the durable task scheduler dashboard
-  /// [provisioningState] The status of the last operation
-  const TaskHubPropertiesResponse({
-    required this.dashboardUrl,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dashboardUrl': dashboardUrl,
@@ -24,10 +17,16 @@ class TaskHubPropertiesResponse {
     };
   }
 
-  factory TaskHubPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return TaskHubPropertiesResponse(
-      dashboardUrl: pulumi.Input.fromValue(map['dashboardUrl'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dashboardUrl: pulumi.decodeInput(
+        map['dashboardUrl'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

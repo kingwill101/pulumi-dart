@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_all_updates_rule.dart';
 import 'budget_amount.dart';
 import 'budget_args.dart';
@@ -1909,15 +1910,19 @@ class Budget extends pulumi.CustomResource {
   /// using threshold rules.
   /// Structure is documented below.
   late final pulumi.Output<BudgetAllUpdatesRule?> allUpdatesRule;
+
   /// The budgeted amount for each usage period.
   /// Structure is documented below.
   late final pulumi.Output<BudgetAmount> amount;
+
   /// ID of the billing account to set a budget on.
   late final pulumi.Output<String> billingAccount;
+
   /// Filters that define which resources are used to compute the actual
   /// spend against the budget.
   /// Structure is documented below.
   late final pulumi.Output<BudgetBudgetFilter> budgetFilter;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1925,16 +1930,20 @@ class Budget extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User data for display name in UI. Must be &lt;= 60 chars.
   late final pulumi.Output<String?> displayName;
+
   /// Resource name of the budget. The resource name
   /// implies the scope of a budget. Values are of the form
   /// billingAccounts/{billingAccountId}/budgets/{budgetId}.
   late final pulumi.Output<String> name;
+
   /// The ownership scope of the budget. The ownership scope and users'
   /// IAM permissions determine who has full access to the budget's data.
   /// Possible values are: `OWNERSHIP_SCOPE_UNSPECIFIED`, `ALL_USERS`, `BILLING_ACCOUNT`.
   late final pulumi.Output<String?> ownershipScope;
+
   /// Rules that trigger alerts (notifications of thresholds being
   /// crossed) when spend exceeds the specified percentages of the
   /// budget.
@@ -1945,25 +1954,39 @@ class Budget extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Budget]. {@macro pulumi_billing_budget_budget_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Budget(
-    String name, {
-    BudgetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:billing/budget:Budget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allUpdatesRule = registerOutput<BudgetAllUpdatesRule?>('allUpdatesRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAllUpdatesRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amount = registerOutput<BudgetAmount>('amount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAmount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Budget(String name, {BudgetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:billing/budget:Budget',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    allUpdatesRule = registerOutput<BudgetAllUpdatesRule?>(
+      'allUpdatesRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetAllUpdatesRule.fromMap),
+    );
+    amount = registerOutput<BudgetAmount>(
+      'amount',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BudgetAmount.fromMap),
+    );
     billingAccount = registerOutput<String>('billingAccount');
-    budgetFilter = registerOutput<BudgetBudgetFilter>('budgetFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetBudgetFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    budgetFilter = registerOutput<BudgetBudgetFilter>(
+      'budgetFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetBudgetFilter.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     ownershipScope = registerOutput<String?>('ownershipScope');
-    thresholdRules = registerOutput<List<BudgetThresholdRule>?>('thresholdRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetThresholdRule>(guardedValue, (value) => BudgetThresholdRule.fromMap((value as Map).cast<String, dynamic>())); });
+    thresholdRules = registerOutput<List<BudgetThresholdRule>?>(
+      'thresholdRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetThresholdRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Budget] resource's state with the given [name] and [id].
@@ -1985,20 +2008,37 @@ class Budget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:billing/budget:Budget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allUpdatesRule = registerOutput<BudgetAllUpdatesRule?>('allUpdatesRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAllUpdatesRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amount = registerOutput<BudgetAmount>('amount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAmount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:billing/budget:Budget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allUpdatesRule = registerOutput<BudgetAllUpdatesRule?>(
+      'allUpdatesRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetAllUpdatesRule.fromMap),
+    );
+    amount = registerOutput<BudgetAmount>(
+      'amount',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BudgetAmount.fromMap),
+    );
     billingAccount = registerOutput<String>('billingAccount');
-    budgetFilter = registerOutput<BudgetBudgetFilter>('budgetFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetBudgetFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    budgetFilter = registerOutput<BudgetBudgetFilter>(
+      'budgetFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetBudgetFilter.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     ownershipScope = registerOutput<String?>('ownershipScope');
-    thresholdRules = registerOutput<List<BudgetThresholdRule>?>('thresholdRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetThresholdRule>(guardedValue, (value) => BudgetThresholdRule.fromMap((value as Map).cast<String, dynamic>())); });
+    thresholdRules = registerOutput<List<BudgetThresholdRule>?>(
+      'thresholdRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetThresholdRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Budget] resource.
@@ -2010,14 +2050,31 @@ class Budget extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allUpdatesRule = registerOutput<BudgetAllUpdatesRule?>('allUpdatesRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAllUpdatesRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    amount = registerOutput<BudgetAmount>('amount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetAmount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allUpdatesRule = registerOutput<BudgetAllUpdatesRule?>(
+      'allUpdatesRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetAllUpdatesRule.fromMap),
+    );
+    amount = registerOutput<BudgetAmount>(
+      'amount',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BudgetAmount.fromMap),
+    );
     billingAccount = registerOutput<String>('billingAccount');
-    budgetFilter = registerOutput<BudgetBudgetFilter>('budgetFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetBudgetFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    budgetFilter = registerOutput<BudgetBudgetFilter>(
+      'budgetFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetBudgetFilter.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownershipScope = registerOutput<String?>('ownershipScope');
-    thresholdRules = registerOutput<List<BudgetThresholdRule>?>('thresholdRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetThresholdRule>(guardedValue, (value) => BudgetThresholdRule.fromMap((value as Map).cast<String, dynamic>())); });
+    thresholdRules = registerOutput<List<BudgetThresholdRule>?>(
+      'thresholdRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BudgetThresholdRule.fromMap),
+      ),
+    );
   }
 }

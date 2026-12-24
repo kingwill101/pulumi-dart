@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TextMatchResponse {
   /// Specifies the text matching conditions based on casing. For more detail please refer to the Casing model.
   final pulumi.Input<String> caseSensitivity;
+
   /// Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model.
   final pulumi.Input<String> matchType;
+
   /// The word or phrase to match against replicated content. A phrase with spaces will be considered a single substring.
   final pulumi.Input<String> text;
 
@@ -15,11 +17,13 @@ class TextMatchResponse {
   /// [caseSensitivity] Specifies the text matching conditions based on casing. For more detail please refer to the Casing model.
   /// [matchType] Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model.
   /// [text] The word or phrase to match against replicated content. A phrase with spaces will be considered a single substring.
-  TextMatchResponse({
+  new({
     pulumi.Input<String>? caseSensitivity,
     pulumi.Input<String>? matchType,
     required this.text,
-  }) : caseSensitivity = caseSensitivity ?? pulumi.Input.fromValue('Insensitive'), matchType = matchType ?? pulumi.Input.fromValue('Partial');
+  }) : caseSensitivity =
+           caseSensitivity ?? pulumi.Input.fromValue('Insensitive'),
+       matchType = matchType ?? pulumi.Input.fromValue('Partial');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +33,14 @@ class TextMatchResponse {
     };
   }
 
-  factory TextMatchResponse.fromMap(Map<String, dynamic> map) {
-    return TextMatchResponse(
-      caseSensitivity: pulumi.Input.fromValue(map['caseSensitivity'] as String),
-      matchType: pulumi.Input.fromValue(map['matchType'] as String),
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caseSensitivity: pulumi.decodeInput(
+        map['caseSensitivity'],
+        pulumi.decodeString,
+      ),
+      matchType: pulumi.decodeInput(map['matchType'], pulumi.decodeString),
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

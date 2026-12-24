@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The data type of the parameter.
-enum EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   dataTypeUnspecified("DATA_TYPE_UNSPECIFIED"),
   stringValue("STRING_VALUE"),
   intValue("INT_VALUE"),
@@ -21,16 +23,28 @@ enum EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType implement
   nonSerializableObject("NON_SERIALIZABLE_OBJECT"),
   jsonValue("JSON_VALUE");
 
-  const EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType fromValue(String value) {
-    for (final item in EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType value: $value');
-  }
+  static EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType
+  fromValue(String value) => switch (value) {
+    "DATA_TYPE_UNSPECIFIED" => .dataTypeUnspecified,
+    "STRING_VALUE" => .stringValue,
+    "INT_VALUE" => .intValue,
+    "DOUBLE_VALUE" => .doubleValue,
+    "BOOLEAN_VALUE" => .booleanValue,
+    "PROTO_VALUE" => .protoValue,
+    "SERIALIZED_OBJECT_VALUE" => .serializedObjectValue,
+    "STRING_ARRAY" => .stringArray,
+    "INT_ARRAY" => .intArray,
+    "DOUBLE_ARRAY" => .doubleArray,
+    "PROTO_ARRAY" => .protoArray,
+    "PROTO_ENUM" => .protoEnum,
+    "BOOLEAN_ARRAY" => .booleanArray,
+    "PROTO_ENUM_ARRAY" => .protoEnumArray,
+    "BYTES" => .bytes,
+    "BYTES_ARRAY" => .bytesArray,
+    "NON_SERIALIZABLE_OBJECT" => .nonSerializableObject,
+    "JSON_VALUE" => .jsonValue,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmFrontendsEventbusProtoWorkflowParameterEntryDataType value: $value',
+    ),
+  };
 }

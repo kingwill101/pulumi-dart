@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The frequency to update.
-enum FrequencyTypes implements pulumi.PulumiEnum<String> {
+enum FrequencyTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMinute("Minute"),
   valueHour("Hour"),
   valueDay("Day"),
   valueWeek("Week"),
   valueMonth("Month");
 
-  const FrequencyTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FrequencyTypes fromValue(String value) {
-    for (final item in FrequencyTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FrequencyTypes value: $value');
-  }
+  static FrequencyTypes fromValue(String value) => switch (value) {
+    "Minute" => .valueMinute,
+    "Hour" => .valueHour,
+    "Day" => .valueDay,
+    "Week" => .valueWeek,
+    "Month" => .valueMonth,
+    _ => throw ArgumentError('Unknown FrequencyTypes value: $value'),
+  };
 }

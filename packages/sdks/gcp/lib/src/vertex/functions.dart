@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ai_endpoint_iam_policy_args.dart';
 import 'get_ai_endpoint_iam_policy_result.dart';
 import 'get_ai_feature_group_iam_policy_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetAiEndpointIamPolicyResult> getAiEndpointIamPolicyOutput(
   GetAiEndpointIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiEndpointIamPolicy:getAiEndpointIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiEndpointIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiEndpointIamPolicy:getAiEndpointIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiEndpointIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for featuregroup
@@ -292,15 +295,18 @@ Future<GetAiFeatureGroupIamPolicyResult> getAiFeatureGroupIamPolicy(
   return GetAiFeatureGroupIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAiFeatureGroupIamPolicyResult> getAiFeatureGroupIamPolicyOutput(
+pulumi.Output<GetAiFeatureGroupIamPolicyResult>
+getAiFeatureGroupIamPolicyOutput(
   GetAiFeatureGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiFeatureGroupIamPolicy:getAiFeatureGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiFeatureGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiFeatureGroupIamPolicy:getAiFeatureGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiFeatureGroupIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for featureonlinestorefeatureview
@@ -425,7 +431,8 @@ pulumi.Output<GetAiFeatureGroupIamPolicyResult> getAiFeatureGroupIamPolicyOutput
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_vertex_get_ai_feature_online_store_featureview_iam_policy_get_ai_feature_online_store_featureview_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAiFeatureOnlineStoreFeatureviewIamPolicyResult> getAiFeatureOnlineStoreFeatureviewIamPolicy(
+Future<GetAiFeatureOnlineStoreFeatureviewIamPolicyResult>
+getAiFeatureOnlineStoreFeatureviewIamPolicy(
   GetAiFeatureOnlineStoreFeatureviewIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -438,15 +445,18 @@ Future<GetAiFeatureOnlineStoreFeatureviewIamPolicyResult> getAiFeatureOnlineStor
   return GetAiFeatureOnlineStoreFeatureviewIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAiFeatureOnlineStoreFeatureviewIamPolicyResult> getAiFeatureOnlineStoreFeatureviewIamPolicyOutput(
+pulumi.Output<GetAiFeatureOnlineStoreFeatureviewIamPolicyResult>
+getAiFeatureOnlineStoreFeatureviewIamPolicyOutput(
   GetAiFeatureOnlineStoreFeatureviewIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiFeatureOnlineStoreFeatureviewIamPolicy:getAiFeatureOnlineStoreFeatureviewIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiFeatureOnlineStoreFeatureviewIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiFeatureOnlineStoreFeatureviewIamPolicy:getAiFeatureOnlineStoreFeatureviewIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiFeatureOnlineStoreFeatureviewIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for featureonlinestore
@@ -577,15 +587,18 @@ Future<GetAiFeatureOnlineStoreIamPolicyResult> getAiFeatureOnlineStoreIamPolicy(
   return GetAiFeatureOnlineStoreIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAiFeatureOnlineStoreIamPolicyResult> getAiFeatureOnlineStoreIamPolicyOutput(
+pulumi.Output<GetAiFeatureOnlineStoreIamPolicyResult>
+getAiFeatureOnlineStoreIamPolicyOutput(
   GetAiFeatureOnlineStoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiFeatureOnlineStoreIamPolicy:getAiFeatureOnlineStoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiFeatureOnlineStoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiFeatureOnlineStoreIamPolicy:getAiFeatureOnlineStoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiFeatureOnlineStoreIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for featurestoreentitytype
@@ -703,7 +716,8 @@ pulumi.Output<GetAiFeatureOnlineStoreIamPolicyResult> getAiFeatureOnlineStoreIam
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_vertex_get_ai_featurestore_entitytype_iam_policy_get_ai_featurestore_entitytype_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAiFeaturestoreEntitytypeIamPolicyResult> getAiFeaturestoreEntitytypeIamPolicy(
+Future<GetAiFeaturestoreEntitytypeIamPolicyResult>
+getAiFeaturestoreEntitytypeIamPolicy(
   GetAiFeaturestoreEntitytypeIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -716,15 +730,18 @@ Future<GetAiFeaturestoreEntitytypeIamPolicyResult> getAiFeaturestoreEntitytypeIa
   return GetAiFeaturestoreEntitytypeIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAiFeaturestoreEntitytypeIamPolicyResult> getAiFeaturestoreEntitytypeIamPolicyOutput(
+pulumi.Output<GetAiFeaturestoreEntitytypeIamPolicyResult>
+getAiFeaturestoreEntitytypeIamPolicyOutput(
   GetAiFeaturestoreEntitytypeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiFeaturestoreEntitytypeIamPolicy:getAiFeaturestoreEntitytypeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiFeaturestoreEntitytypeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiFeaturestoreEntitytypeIamPolicy:getAiFeaturestoreEntitytypeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiFeaturestoreEntitytypeIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for featurestore
@@ -862,15 +879,18 @@ Future<GetAiFeaturestoreIamPolicyResult> getAiFeaturestoreIamPolicy(
   return GetAiFeaturestoreIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAiFeaturestoreIamPolicyResult> getAiFeaturestoreIamPolicyOutput(
+pulumi.Output<GetAiFeaturestoreIamPolicyResult>
+getAiFeaturestoreIamPolicyOutput(
   GetAiFeaturestoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiFeaturestoreIamPolicy:getAiFeaturestoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiFeaturestoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiFeaturestoreIamPolicy:getAiFeaturestoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiFeaturestoreIamPolicyResult.fromMap);
 }
 
 /// A representation of a collection of database items organized in a way that allows for approximate nearest neighbor (a.k.a ANN) algorithms search.
@@ -893,11 +913,13 @@ pulumi.Output<GetAiIndexResult> getAiIndexOutput(
   GetAiIndexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiIndex:getAiIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiIndexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiIndex:getAiIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiIndexResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for reasoningengine
@@ -1033,15 +1055,18 @@ Future<GetAiReasoningEngineIamPolicyResult> getAiReasoningEngineIamPolicy(
   return GetAiReasoningEngineIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAiReasoningEngineIamPolicyResult> getAiReasoningEngineIamPolicyOutput(
+pulumi.Output<GetAiReasoningEngineIamPolicyResult>
+getAiReasoningEngineIamPolicyOutput(
   GetAiReasoningEngineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiReasoningEngineIamPolicy:getAiReasoningEngineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiReasoningEngineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiReasoningEngineIamPolicy:getAiReasoningEngineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiReasoningEngineIamPolicyResult.fromMap);
 }
 
 /// Get the output of a query sent to a Vertex AI Reasoning Engine agent.
@@ -1334,9 +1359,11 @@ pulumi.Output<GetAiReasoningEngineQueryResult> getAiReasoningEngineQueryOutput(
   GetAiReasoningEngineQueryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:vertex/getAiReasoningEngineQuery:getAiReasoningEngineQuery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiReasoningEngineQueryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:vertex/getAiReasoningEngineQuery:getAiReasoningEngineQuery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiReasoningEngineQueryResult.fromMap);
 }

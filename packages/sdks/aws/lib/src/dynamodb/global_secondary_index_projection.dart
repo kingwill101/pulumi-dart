@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GlobalSecondaryIndexProjection {
+class const GlobalSecondaryIndexProjection({
   /// Specifies which additional attributes to include in the index.
   /// Only valid when `projectionType` is `INCLUDE`.`
-  final pulumi.Input<List<String>?>? nonKeyAttributes;
+  final pulumi.Input<List<String>?>? nonKeyAttributes,
+
   /// The set of attributes represented in the index.
   /// One of `ALL`, `INCLUDE`, or `KEYS_ONLY`.
-  final pulumi.Input<String> projectionType;
-
-  /// Creates a new [GlobalSecondaryIndexProjection].
-  /// [nonKeyAttributes] Specifies which additional attributes to include in the index.
-  /// [projectionType] The set of attributes represented in the index.
-  const GlobalSecondaryIndexProjection({
-    this.nonKeyAttributes,
-    required this.projectionType,
-  });
-
+  required final pulumi.Input<String> projectionType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nonKeyAttributes': ?nonKeyAttributes,
@@ -25,10 +18,16 @@ class GlobalSecondaryIndexProjection {
     };
   }
 
-  factory GlobalSecondaryIndexProjection.fromMap(Map<String, dynamic> map) {
-    return GlobalSecondaryIndexProjection(
-      nonKeyAttributes: (() { final guardedValue = map['nonKeyAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      projectionType: pulumi.Input.fromValue(map['projectionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nonKeyAttributes: pulumi.decodeOptionalInput(
+        map['nonKeyAttributes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      projectionType: pulumi.decodeInput(
+        map['projectionType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

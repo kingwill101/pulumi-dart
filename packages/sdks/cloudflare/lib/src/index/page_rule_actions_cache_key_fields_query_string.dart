@@ -2,29 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PageRuleActionsCacheKeyFieldsQueryString {
-  final pulumi.Input<List<String>?>? excludes;
-  final pulumi.Input<List<String>?>? includes;
-
-  /// Creates a new [PageRuleActionsCacheKeyFieldsQueryString].
-  /// [excludes] Optional.
-  /// [includes] Optional.
-  const PageRuleActionsCacheKeyFieldsQueryString({
-    this.excludes,
-    this.includes,
-  });
-
+class const PageRuleActionsCacheKeyFieldsQueryString({
+  final pulumi.Input<List<String>?>? excludes,
+  final pulumi.Input<List<String>?>? includes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'excludes': ?excludes,
-      'includes': ?includes,
-    };
+    return <String, dynamic>{'excludes': ?excludes, 'includes': ?includes};
   }
 
-  factory PageRuleActionsCacheKeyFieldsQueryString.fromMap(Map<String, dynamic> map) {
-    return PageRuleActionsCacheKeyFieldsQueryString(
-      excludes: (() { final guardedValue = map['excludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includes: (() { final guardedValue = map['includes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludes: pulumi.decodeOptionalInput(
+        map['excludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includes: pulumi.decodeOptionalInput(
+        map['includes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

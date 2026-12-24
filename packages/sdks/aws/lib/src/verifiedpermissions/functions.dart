@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_policy_store_args.dart';
 import 'get_policy_store_result.dart';
 
@@ -126,9 +127,11 @@ pulumi.Output<GetPolicyStoreResult> getPolicyStoreOutput(
   GetPolicyStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:verifiedpermissions/getPolicyStore:getPolicyStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:verifiedpermissions/getPolicyStore:getPolicyStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyStoreResult.fromMap);
 }

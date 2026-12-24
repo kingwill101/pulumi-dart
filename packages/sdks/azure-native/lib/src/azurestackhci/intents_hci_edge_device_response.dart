@@ -1,88 +1,75 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'adapter_property_overrides_hci_edge_device_response.dart';
 import 'qos_policy_overrides_response.dart';
 import 'virtual_switch_configuration_overrides_hci_edge_device_response.dart';
 
 /// The Intents of a cluster.
-class IntentsHciEdgeDeviceResponse {
+class const IntentsHciEdgeDeviceResponse({
   /// Set Adapter PropertyOverrides for cluster.
-  final pulumi.Input<AdapterPropertyOverridesHciEdgeDeviceResponse> adapterPropertyOverrides;
+  required final pulumi.Input<AdapterPropertyOverridesHciEdgeDeviceResponse>
+  adapterPropertyOverrides,
+
   /// Array of adapters used for the network intent.
-  final pulumi.Input<List<String>> intentAdapters;
+  required final pulumi.Input<List<String>> intentAdapters,
+
   /// Name of the network intent you wish to create.
-  final pulumi.Input<String> intentName;
+  required final pulumi.Input<String> intentName,
+
   /// IntentType for host network intent.
-  final pulumi.Input<double> intentType;
+  required final pulumi.Input<double> intentType,
+
   /// IsComputeIntentSet for host network intent.
-  final pulumi.Input<bool> isComputeIntentSet;
+  required final pulumi.Input<bool> isComputeIntentSet,
+
   /// IsManagementIntentSet for host network intent.
-  final pulumi.Input<bool> isManagementIntentSet;
+  required final pulumi.Input<bool> isManagementIntentSet,
+
   /// IsNetworkIntentType for host network intent.
-  final pulumi.Input<bool> isNetworkIntentType;
+  required final pulumi.Input<bool> isNetworkIntentType,
+
   /// IntentType for host network intent.
-  final pulumi.Input<bool> isOnlyStorage;
+  required final pulumi.Input<bool> isOnlyStorage,
+
   /// IsOnlyStretch for host network intent.
-  final pulumi.Input<bool> isOnlyStretch;
+  required final pulumi.Input<bool> isOnlyStretch,
+
   /// IsStorageIntentSet for host network intent.
-  final pulumi.Input<bool> isStorageIntentSet;
+  required final pulumi.Input<bool> isStorageIntentSet,
+
   /// IsStretchIntentSet for host network intent.
-  final pulumi.Input<bool> isStretchIntentSet;
+  required final pulumi.Input<bool> isStretchIntentSet,
+
   /// This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
-  final pulumi.Input<bool> overrideAdapterProperty;
+  required final pulumi.Input<bool> overrideAdapterProperty,
+
   /// This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
-  final pulumi.Input<bool> overrideQosPolicy;
+  required final pulumi.Input<bool> overrideQosPolicy,
+
   /// This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
-  final pulumi.Input<bool> overrideVirtualSwitchConfiguration;
+  required final pulumi.Input<bool> overrideVirtualSwitchConfiguration,
+
   /// Set QoS PolicyOverrides for cluster.
-  final pulumi.Input<QosPolicyOverridesResponse> qosPolicyOverrides;
+  required final pulumi.Input<QosPolicyOverridesResponse> qosPolicyOverrides,
+
   /// Scope for host network intent.
-  final pulumi.Input<double> scope;
+  required final pulumi.Input<double> scope,
+
   /// Set virtualSwitch ConfigurationOverrides for cluster.
-  final pulumi.Input<VirtualSwitchConfigurationOverridesHciEdgeDeviceResponse> virtualSwitchConfigurationOverrides;
-
-  /// Creates a new [IntentsHciEdgeDeviceResponse].
-  /// [adapterPropertyOverrides] Set Adapter PropertyOverrides for cluster.
-  /// [intentAdapters] Array of adapters used for the network intent.
-  /// [intentName] Name of the network intent you wish to create.
-  /// [intentType] IntentType for host network intent.
-  /// [isComputeIntentSet] IsComputeIntentSet for host network intent.
-  /// [isManagementIntentSet] IsManagementIntentSet for host network intent.
-  /// [isNetworkIntentType] IsNetworkIntentType for host network intent.
-  /// [isOnlyStorage] IntentType for host network intent.
-  /// [isOnlyStretch] IsOnlyStretch for host network intent.
-  /// [isStorageIntentSet] IsStorageIntentSet for host network intent.
-  /// [isStretchIntentSet] IsStretchIntentSet for host network intent.
-  /// [overrideAdapterProperty] This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
-  /// [overrideQosPolicy] This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
-  /// [overrideVirtualSwitchConfiguration] This parameter should only be modified based on your OEM guidance. Do not modify this parameter without OEM validation.
-  /// [qosPolicyOverrides] Set QoS PolicyOverrides for cluster.
-  /// [scope] Scope for host network intent.
-  /// [virtualSwitchConfigurationOverrides] Set virtualSwitch ConfigurationOverrides for cluster.
-  const IntentsHciEdgeDeviceResponse({
-    required this.adapterPropertyOverrides,
-    required this.intentAdapters,
-    required this.intentName,
-    required this.intentType,
-    required this.isComputeIntentSet,
-    required this.isManagementIntentSet,
-    required this.isNetworkIntentType,
-    required this.isOnlyStorage,
-    required this.isOnlyStretch,
-    required this.isStorageIntentSet,
-    required this.isStretchIntentSet,
-    required this.overrideAdapterProperty,
-    required this.overrideQosPolicy,
-    required this.overrideVirtualSwitchConfiguration,
-    required this.qosPolicyOverrides,
-    required this.scope,
-    required this.virtualSwitchConfigurationOverrides,
-  });
-
+  required final pulumi.Input<
+    VirtualSwitchConfigurationOverridesHciEdgeDeviceResponse
+  >
+  virtualSwitchConfigurationOverrides,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'adapterPropertyOverrides': pulumi.Input.mapInputValue<AdapterPropertyOverridesHciEdgeDeviceResponse, Map<String, dynamic>>(adapterPropertyOverrides, (value) => value.toMap()),
+      'adapterPropertyOverrides':
+          pulumi.Input.mapInputValue<
+            AdapterPropertyOverridesHciEdgeDeviceResponse,
+            Map<String, dynamic>
+          >(adapterPropertyOverrides, (value) => value.toMap()),
       'intentAdapters': intentAdapters,
       'intentName': intentName,
       'intentType': intentType,
@@ -96,31 +83,81 @@ class IntentsHciEdgeDeviceResponse {
       'overrideAdapterProperty': overrideAdapterProperty,
       'overrideQosPolicy': overrideQosPolicy,
       'overrideVirtualSwitchConfiguration': overrideVirtualSwitchConfiguration,
-      'qosPolicyOverrides': pulumi.Input.mapInputValue<QosPolicyOverridesResponse, Map<String, dynamic>>(qosPolicyOverrides, (value) => value.toMap()),
+      'qosPolicyOverrides':
+          pulumi.Input.mapInputValue<
+            QosPolicyOverridesResponse,
+            Map<String, dynamic>
+          >(qosPolicyOverrides, (value) => value.toMap()),
       'scope': scope,
-      'virtualSwitchConfigurationOverrides': pulumi.Input.mapInputValue<VirtualSwitchConfigurationOverridesHciEdgeDeviceResponse, Map<String, dynamic>>(virtualSwitchConfigurationOverrides, (value) => value.toMap()),
+      'virtualSwitchConfigurationOverrides':
+          pulumi.Input.mapInputValue<
+            VirtualSwitchConfigurationOverridesHciEdgeDeviceResponse,
+            Map<String, dynamic>
+          >(virtualSwitchConfigurationOverrides, (value) => value.toMap()),
     };
   }
 
-  factory IntentsHciEdgeDeviceResponse.fromMap(Map<String, dynamic> map) {
-    return IntentsHciEdgeDeviceResponse(
-      adapterPropertyOverrides: pulumi.Input.fromValue(AdapterPropertyOverridesHciEdgeDeviceResponse.fromMap((map['adapterPropertyOverrides']! as Map).cast<String, dynamic>())),
-      intentAdapters: pulumi.Input.fromValue((map['intentAdapters'] as List).cast<String>()),
-      intentName: pulumi.Input.fromValue(map['intentName'] as String),
-      intentType: pulumi.Input.fromValue((map['intentType'] as num).toDouble()),
-      isComputeIntentSet: pulumi.Input.fromValue(map['isComputeIntentSet'] as bool),
-      isManagementIntentSet: pulumi.Input.fromValue(map['isManagementIntentSet'] as bool),
-      isNetworkIntentType: pulumi.Input.fromValue(map['isNetworkIntentType'] as bool),
-      isOnlyStorage: pulumi.Input.fromValue(map['isOnlyStorage'] as bool),
-      isOnlyStretch: pulumi.Input.fromValue(map['isOnlyStretch'] as bool),
-      isStorageIntentSet: pulumi.Input.fromValue(map['isStorageIntentSet'] as bool),
-      isStretchIntentSet: pulumi.Input.fromValue(map['isStretchIntentSet'] as bool),
-      overrideAdapterProperty: pulumi.Input.fromValue(map['overrideAdapterProperty'] as bool),
-      overrideQosPolicy: pulumi.Input.fromValue(map['overrideQosPolicy'] as bool),
-      overrideVirtualSwitchConfiguration: pulumi.Input.fromValue(map['overrideVirtualSwitchConfiguration'] as bool),
-      qosPolicyOverrides: pulumi.Input.fromValue(QosPolicyOverridesResponse.fromMap((map['qosPolicyOverrides']! as Map).cast<String, dynamic>())),
-      scope: pulumi.Input.fromValue((map['scope'] as num).toDouble()),
-      virtualSwitchConfigurationOverrides: pulumi.Input.fromValue(VirtualSwitchConfigurationOverridesHciEdgeDeviceResponse.fromMap((map['virtualSwitchConfigurationOverrides']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adapterPropertyOverrides: pulumi.decodeObjectInput(
+        map['adapterPropertyOverrides'],
+        AdapterPropertyOverridesHciEdgeDeviceResponse.fromMap,
+      ),
+      intentAdapters: pulumi.decodeInput(
+        map['intentAdapters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      intentName: pulumi.decodeInput(map['intentName'], pulumi.decodeString),
+      intentType: pulumi.decodeInput(map['intentType'], pulumi.decodeNumber),
+      isComputeIntentSet: pulumi.decodeInput(
+        map['isComputeIntentSet'],
+        pulumi.decodeBool,
+      ),
+      isManagementIntentSet: pulumi.decodeInput(
+        map['isManagementIntentSet'],
+        pulumi.decodeBool,
+      ),
+      isNetworkIntentType: pulumi.decodeInput(
+        map['isNetworkIntentType'],
+        pulumi.decodeBool,
+      ),
+      isOnlyStorage: pulumi.decodeInput(
+        map['isOnlyStorage'],
+        pulumi.decodeBool,
+      ),
+      isOnlyStretch: pulumi.decodeInput(
+        map['isOnlyStretch'],
+        pulumi.decodeBool,
+      ),
+      isStorageIntentSet: pulumi.decodeInput(
+        map['isStorageIntentSet'],
+        pulumi.decodeBool,
+      ),
+      isStretchIntentSet: pulumi.decodeInput(
+        map['isStretchIntentSet'],
+        pulumi.decodeBool,
+      ),
+      overrideAdapterProperty: pulumi.decodeInput(
+        map['overrideAdapterProperty'],
+        pulumi.decodeBool,
+      ),
+      overrideQosPolicy: pulumi.decodeInput(
+        map['overrideQosPolicy'],
+        pulumi.decodeBool,
+      ),
+      overrideVirtualSwitchConfiguration: pulumi.decodeInput(
+        map['overrideVirtualSwitchConfiguration'],
+        pulumi.decodeBool,
+      ),
+      qosPolicyOverrides: pulumi.decodeObjectInput(
+        map['qosPolicyOverrides'],
+        QosPolicyOverridesResponse.fromMap,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeNumber),
+      virtualSwitchConfigurationOverrides: pulumi.decodeObjectInput(
+        map['virtualSwitchConfigurationOverrides'],
+        VirtualSwitchConfigurationOverridesHciEdgeDeviceResponse.fromMap,
+      ),
     );
   }
 }

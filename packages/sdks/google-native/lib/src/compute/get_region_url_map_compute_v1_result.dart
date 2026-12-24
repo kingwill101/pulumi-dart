@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'host_rule_response_compute_v1.dart';
 import 'http_header_action_response_compute_v1.dart';
 import 'http_redirect_action_response_compute_v1.dart';
@@ -9,68 +10,49 @@ import 'path_matcher_response_compute_v1.dart';
 import 'url_map_test_response_compute_v1.dart';
 
 /// Result data returned by getRegionUrlMap.
-class GetRegionUrlMapComputeV1Result {
+class const GetRegionUrlMapComputeV1Result({
   /// Creation timestamp in RFC3339 text format.
-  final String? creationTimestamp;
+  final String? creationTimestamp,
+
   /// defaultRouteAction takes effect when none of the hostRules match. The load balancer performs advanced routing actions, such as URL rewrites and header transformations, before forwarding the request to the selected backend. If defaultRouteAction specifies any weightedBackendServices, defaultService must not be set. Conversely if defaultService is set, defaultRouteAction cannot contain any weightedBackendServices. Only one of defaultRouteAction or defaultUrlRedirect must be set. URL maps for classic Application Load Balancers only support the urlRewrite action within defaultRouteAction. defaultRouteAction has no effect when the URL map is bound to a target gRPC proxy that has the validateForProxyless field set to true.
-  final HttpRouteActionResponseComputeV1? defaultRouteAction;
+  final HttpRouteActionResponseComputeV1? defaultRouteAction,
+
   /// The full or partial URL of the defaultService resource to which traffic is directed if none of the hostRules match. If defaultRouteAction is also specified, advanced routing actions, such as URL rewrites, take effect before sending the request to the backend. However, if defaultService is specified, defaultRouteAction cannot contain any weightedBackendServices. Conversely, if routeAction specifies any weightedBackendServices, service must not be specified. Only one of defaultService, defaultUrlRedirect , or defaultRouteAction.weightedBackendService must be set. defaultService has no effect when the URL map is bound to a target gRPC proxy that has the validateForProxyless field set to true.
-  final String? defaultService;
+  final String? defaultService,
+
   /// When none of the specified hostRules match, the request is redirected to a URL specified by defaultUrlRedirect. If defaultUrlRedirect is specified, defaultService or defaultRouteAction must not be set. Not supported when the URL map is bound to a target gRPC proxy.
-  final HttpRedirectActionResponseComputeV1? defaultUrlRedirect;
+  final HttpRedirectActionResponseComputeV1? defaultUrlRedirect,
+
   /// An optional description of this resource. Provide this property when you create the resource.
-  final String? description;
+  final String? description,
+
   /// Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field is ignored when inserting a UrlMap. An up-to-date fingerprint must be provided in order to update the UrlMap, otherwise the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve a UrlMap.
-  final String? fingerprint;
+  final String? fingerprint,
+
   /// Specifies changes to request and response headers that need to take effect for the selected backendService. The headerAction specified here take effect after headerAction specified under pathMatcher. headerAction is not supported for load balancers that have their loadBalancingScheme set to EXTERNAL. Not supported when the URL map is bound to a target gRPC proxy that has validateForProxyless field set to true.
-  final HttpHeaderActionResponseComputeV1? headerAction;
+  final HttpHeaderActionResponseComputeV1? headerAction,
+
   /// The list of host rules to use against the URL.
-  final List<HostRuleResponseComputeV1>? hostRules;
+  final List<HostRuleResponseComputeV1>? hostRules,
+
   /// Type of the resource. Always compute#urlMaps for url maps.
-  final String? kind;
+  final String? kind,
+
   /// Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
-  final String? name;
+  final String? name,
+
   /// The list of named PathMatchers to use against the URL.
-  final List<PathMatcherResponseComputeV1>? pathMatchers;
+  final List<PathMatcherResponseComputeV1>? pathMatchers,
+
   /// URL of the region where the regional URL map resides. This field is not applicable to global URL maps. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body.
-  final String? region;
+  final String? region,
+
   /// Server-defined URL for the resource.
-  final String? selfLink;
+  final String? selfLink,
+
   /// The list of expected URL mapping tests. Request to update the UrlMap succeeds only if all test cases pass. You can specify a maximum of 100 tests per UrlMap. Not supported when the URL map is bound to a target gRPC proxy that has validateForProxyless field set to true.
-  final List<UrlMapTestResponseComputeV1>? tests;
-
-  /// Creates a new [GetRegionUrlMapComputeV1Result].
-  /// [creationTimestamp] Creation timestamp in RFC3339 text format.
-  /// [defaultRouteAction] defaultRouteAction takes effect when none of the hostRules match. The load balancer performs advanced routing actions, such as URL rewrites and header transformations, before forwarding the request to the selected backend. If defaultRouteAction specifies any weightedBackendServices, defaultService must not be set. Conversely if defaultService is set, defaultRouteAction cannot contain any weightedBackendServices. Only one of defaultRouteAction or defaultUrlRedirect must be set. URL maps for classic Application Load Balancers only support the urlRewrite action within defaultRouteAction. defaultRouteAction has no effect when the URL map is bound to a target gRPC proxy that has the validateForProxyless field set to true.
-  /// [defaultService] The full or partial URL of the defaultService resource to which traffic is directed if none of the hostRules match. If defaultRouteAction is also specified, advanced routing actions, such as URL rewrites, take effect before sending the request to the backend. However, if defaultService is specified, defaultRouteAction cannot contain any weightedBackendServices. Conversely, if routeAction specifies any weightedBackendServices, service must not be specified. Only one of defaultService, defaultUrlRedirect , or defaultRouteAction.weightedBackendService must be set. defaultService has no effect when the URL map is bound to a target gRPC proxy that has the validateForProxyless field set to true.
-  /// [defaultUrlRedirect] When none of the specified hostRules match, the request is redirected to a URL specified by defaultUrlRedirect. If defaultUrlRedirect is specified, defaultService or defaultRouteAction must not be set. Not supported when the URL map is bound to a target gRPC proxy.
-  /// [description] An optional description of this resource. Provide this property when you create the resource.
-  /// [fingerprint] Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field is ignored when inserting a UrlMap. An up-to-date fingerprint must be provided in order to update the UrlMap, otherwise the request will fail with error 412 conditionNotMet. To see the latest fingerprint, make a get() request to retrieve a UrlMap.
-  /// [headerAction] Specifies changes to request and response headers that need to take effect for the selected backendService. The headerAction specified here take effect after headerAction specified under pathMatcher. headerAction is not supported for load balancers that have their loadBalancingScheme set to EXTERNAL. Not supported when the URL map is bound to a target gRPC proxy that has validateForProxyless field set to true.
-  /// [hostRules] The list of host rules to use against the URL.
-  /// [kind] Type of the resource. Always compute#urlMaps for url maps.
-  /// [name] Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply with RFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash.
-  /// [pathMatchers] The list of named PathMatchers to use against the URL.
-  /// [region] URL of the region where the regional URL map resides. This field is not applicable to global URL maps. You must specify this field as part of the HTTP request URL. It is not settable as a field in the request body.
-  /// [selfLink] Server-defined URL for the resource.
-  /// [tests] The list of expected URL mapping tests. Request to update the UrlMap succeeds only if all test cases pass. You can specify a maximum of 100 tests per UrlMap. Not supported when the URL map is bound to a target gRPC proxy that has validateForProxyless field set to true.
-  const GetRegionUrlMapComputeV1Result({
-    this.creationTimestamp,
-    this.defaultRouteAction,
-    this.defaultService,
-    this.defaultUrlRedirect,
-    this.description,
-    this.fingerprint,
-    this.headerAction,
-    this.hostRules,
-    this.kind,
-    this.name,
-    this.pathMatchers,
-    this.region,
-    this.selfLink,
-    this.tests,
-  });
-
+  final List<UrlMapTestResponseComputeV1>? tests,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creationTimestamp': ?creationTimestamp,
@@ -80,32 +62,88 @@ class GetRegionUrlMapComputeV1Result {
       'description': ?description,
       'fingerprint': ?fingerprint,
       'headerAction': ?headerAction?.toMap(),
-      'hostRules': ?(() { final guardedValue = hostRules; if (guardedValue == null) return null; return pulumi.Input.encodeList<HostRuleResponseComputeV1, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'hostRules': ?switch (hostRules) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            HostRuleResponseComputeV1,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'kind': ?kind,
       'name': ?name,
-      'pathMatchers': ?(() { final guardedValue = pathMatchers; if (guardedValue == null) return null; return pulumi.Input.encodeList<PathMatcherResponseComputeV1, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'pathMatchers': ?switch (pathMatchers) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PathMatcherResponseComputeV1,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'region': ?region,
       'selfLink': ?selfLink,
-      'tests': ?(() { final guardedValue = tests; if (guardedValue == null) return null; return pulumi.Input.encodeList<UrlMapTestResponseComputeV1, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'tests': ?switch (tests) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            UrlMapTestResponseComputeV1,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetRegionUrlMapComputeV1Result.fromMap(Map<String, dynamic> map) {
-    return GetRegionUrlMapComputeV1Result(
-      creationTimestamp: (() { final guardedValue = map['creationTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultRouteAction: (() { final guardedValue = map['defaultRouteAction']; if (guardedValue == null) return null; return HttpRouteActionResponseComputeV1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      defaultService: (() { final guardedValue = map['defaultService']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultUrlRedirect: (() { final guardedValue = map['defaultUrlRedirect']; if (guardedValue == null) return null; return HttpRedirectActionResponseComputeV1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fingerprint: (() { final guardedValue = map['fingerprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      headerAction: (() { final guardedValue = map['headerAction']; if (guardedValue == null) return null; return HttpHeaderActionResponseComputeV1.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      hostRules: (() { final guardedValue = map['hostRules']; if (guardedValue == null) return null; return pulumi.Input.decodeList<HostRuleResponseComputeV1>(guardedValue, (value) => HostRuleResponseComputeV1.fromMap((value as Map).cast<String, dynamic>())); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pathMatchers: (() { final guardedValue = map['pathMatchers']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PathMatcherResponseComputeV1>(guardedValue, (value) => PathMatcherResponseComputeV1.fromMap((value as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tests: (() { final guardedValue = map['tests']; if (guardedValue == null) return null; return pulumi.Input.decodeList<UrlMapTestResponseComputeV1>(guardedValue, (value) => UrlMapTestResponseComputeV1.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationTimestamp: pulumi.decodeOptional(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      defaultRouteAction: pulumi.decodeNullableObject(
+        map['defaultRouteAction'],
+        HttpRouteActionResponseComputeV1.fromMap,
+      ),
+      defaultService: pulumi.decodeOptional(
+        map['defaultService'],
+        pulumi.decodeString,
+      ),
+      defaultUrlRedirect: pulumi.decodeNullableObject(
+        map['defaultUrlRedirect'],
+        HttpRedirectActionResponseComputeV1.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      fingerprint: pulumi.decodeOptional(
+        map['fingerprint'],
+        pulumi.decodeString,
+      ),
+      headerAction: pulumi.decodeNullableObject(
+        map['headerAction'],
+        HttpHeaderActionResponseComputeV1.fromMap,
+      ),
+      hostRules: pulumi.decodeOptional(
+        map['hostRules'],
+        (value) =>
+            pulumi.decodeObjectList(value, HostRuleResponseComputeV1.fromMap),
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      pathMatchers: pulumi.decodeOptional(
+        map['pathMatchers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PathMatcherResponseComputeV1.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
+      tests: pulumi.decodeOptional(
+        map['tests'],
+        (value) =>
+            pulumi.decodeObjectList(value, UrlMapTestResponseComputeV1.fromMap),
+      ),
     );
   }
 }

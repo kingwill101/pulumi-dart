@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LocalRulestackOutboundUntrustCertificateAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_paloalto_local_rulestack_outbound_untrust_certificate_association_local_rulestack_outbound_untrust_certificate_association_args_doc}
-class LocalRulestackOutboundUntrustCertificateAssociationArgs {
+class const LocalRulestackOutboundUntrustCertificateAssociationArgs({
   /// The ID of the Certificate to use as the Outbound Untrust Certificate. Changing this forces a new Palo Alto Networks Rulestack Outbound Untrust Certificate Association to be created.
-  final pulumi.Input<String> certificateId;
-
-  /// Creates a new [LocalRulestackOutboundUntrustCertificateAssociationArgs].
-  /// [certificateId] The ID of the Certificate to use as the Outbound Untrust Certificate. Changing this forces a new Palo Alto Networks Rulestack Outbound Untrust Certificate Association to be created.
-  const LocalRulestackOutboundUntrustCertificateAssociationArgs({
-    required this.certificateId,
-  });
-
+  required final pulumi.Input<String> certificateId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateId': certificateId,
-    };
+    return <String, dynamic>{'certificateId': certificateId};
   }
 
-  factory LocalRulestackOutboundUntrustCertificateAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return LocalRulestackOutboundUntrustCertificateAssociationArgs(
-      certificateId: pulumi.Input.fromValue(map['certificateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateId: pulumi.decodeInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

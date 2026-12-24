@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_access_rules_options.dart';
 import 'instance_args.dart';
 import 'instance_dynamic_tier_options.dart';
@@ -295,17 +296,21 @@ class Instance extends pulumi.CustomResource {
   /// define the root user squash configuration.
   /// Structure is documented below.
   late final pulumi.Output<InstanceAccessRulesOptions?> accessRulesOptions;
+
   /// The version this instance can be upgraded to, if one is available. Empty
   /// when the instance is already running the newest release.
   late final pulumi.Output<String> availableVersion;
+
   /// The storage capacity of the instance in gibibytes (GiB). Allowed values
   /// are from `9000` to `7632000`, depending on the `perUnitStorageThroughput`.
   /// See [Performance tiers and maximum storage
   /// capacities](https://cloud.google.com/managed-lustre/docs/create-instance#performance-tiers)
   /// for specific minimums, maximums, and step sizes for each performance tier.
   late final pulumi.Output<String> capacityGib;
+
   /// Timestamp when the instance was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -313,29 +318,37 @@ class Instance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-readable description of the instance.
   late final pulumi.Output<String?> description;
+
   /// Dynamic tier options for a Managed Lustre instance.
   /// Structure is documented below.
   late final pulumi.Output<InstanceDynamicTierOptions?> dynamicTierOptions;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The version of Managed Lustre software that this instance is currently
   /// running.
   late final pulumi.Output<String> effectiveVersion;
+
   /// The filesystem name for this instance. This name is used by client-side
   /// tools, including when mounting the instance. Must be eight characters or
   /// less and can only contain letters and numbers.
   late final pulumi.Output<String> filesystem;
+
   /// Indicates whether you want to enable support for GKE clients. By default,
   /// GKE clients are not supported.
   late final pulumi.Output<bool?> gkeSupportEnabled;
+
   /// The name of the Managed Lustre instance.
   /// * Must contain only lowercase letters, numbers, and hyphens.
   /// * Must start with a letter.
   /// * Must be between 1-63 characters.
   /// * Must end with a number or a letter.
   late final pulumi.Output<String> instanceId;
+
   /// The Cloud KMS key name to use for data encryption.
   /// If not set, the instance will use Google-managed encryption keys.
   /// If set, the instance will use customer-managed encryption keys.
@@ -343,23 +356,30 @@ class Instance extends pulumi.CustomResource {
   /// The key format is:
   /// projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}
   late final pulumi.Output<String?> kmsKey;
+
   /// Labels as key value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Defines a maintenance policy for a resource.
   /// Structure is documented below.
   late final pulumi.Output<InstanceMaintenancePolicy?> maintenancePolicy;
+
   /// Mount point of the instance in the format `IP_ADDRESS@tcp:/FILESYSTEM`.
   late final pulumi.Output<String> mountPoint;
+
   /// Identifier. The name of the instance.
   late final pulumi.Output<String> name;
+
   /// The full name of the VPC network to which the instance is connected.
   /// Must be in the format
   /// `projects/{project_id}/global/networks/{network_name}`.
   late final pulumi.Output<String> network;
+
   /// The throughput of the instance in MBps per TiB. Valid values are 125, 250,
   /// 500, 1000.
   /// See [Performance tiers and maximum storage
@@ -368,15 +388,19 @@ class Instance extends pulumi.CustomResource {
   /// If the instance is using the Dynamic tier, this field must not be set or
   /// must be set to zero.
   late final pulumi.Output<String?> perUnitStorageThroughput;
+
   /// The placement policy name for the instance in the format of
   /// projects/{project}/locations/{location}/resourcePolicies/{resource_policy}
   late final pulumi.Output<String?> placementPolicy;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The state of the instance.
   /// Possible values:
   /// ACTIVE
@@ -388,8 +412,10 @@ class Instance extends pulumi.CustomResource {
   /// UPDATING
   /// SUSPENDED
   late final pulumi.Output<String> state;
+
   /// The reason why the instance is in a certain state (e.g. SUSPENDED).
   late final pulumi.Output<String> stateReason;
+
   /// The version to upgrade this instance to. Set this to the value reported in
   /// `availableVersion`, or to `latest` to move to the newest version available
   /// at the time of the upgrade.
@@ -401,13 +427,17 @@ class Instance extends pulumi.CustomResource {
   /// The API clears this field once the upgrade finishes, so it always reads
   /// back as empty on an idle instance.
   late final pulumi.Output<String?> targetVersion;
+
   /// Unique ID of the resource.
   /// This is unrelated to the access rules which allow specifying the root
   /// squash uid.
   late final pulumi.Output<String> uid;
+
   /// Represents a scheduled maintenance event.
   /// Structure is documented below.
-  late final pulumi.Output<List<InstanceUpcomingMaintenanceSchedule>> upcomingMaintenanceSchedules;
+  late final pulumi.Output<List<InstanceUpcomingMaintenanceSchedule>>
+  upcomingMaintenanceSchedules;
+
   /// Timestamp when the instance was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -420,40 +450,84 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:lustre/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    accessRulesOptions = registerOutput<InstanceAccessRulesOptions?>('accessRulesOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceAccessRulesOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:lustre/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    accessRulesOptions = registerOutput<InstanceAccessRulesOptions?>(
+      'accessRulesOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceAccessRulesOptions.fromMap),
+    );
     availableVersion = registerOutput<String>('availableVersion');
     capacityGib = registerOutput<String>('capacityGib');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    dynamicTierOptions = registerOutput<InstanceDynamicTierOptions?>('dynamicTierOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceDynamicTierOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dynamicTierOptions = registerOutput<InstanceDynamicTierOptions?>(
+      'dynamicTierOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceDynamicTierOptions.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     effectiveVersion = registerOutput<String>('effectiveVersion');
     filesystem = registerOutput<String>('filesystem');
     gkeSupportEnabled = registerOutput<bool?>('gkeSupportEnabled');
     instanceId = registerOutput<String>('instanceId');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
     mountPoint = registerOutput<String>('mountPoint');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    perUnitStorageThroughput = registerOutput<String?>('perUnitStorageThroughput');
+    perUnitStorageThroughput = registerOutput<String?>(
+      'perUnitStorageThroughput',
+    );
     placementPolicy = registerOutput<String?>('placementPolicy');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
     targetVersion = registerOutput<String?>('targetVersion');
     uid = registerOutput<String>('uid');
-    upcomingMaintenanceSchedules = registerOutput<List<InstanceUpcomingMaintenanceSchedule>>('upcomingMaintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceUpcomingMaintenanceSchedule>(guardedValue, (value) => InstanceUpcomingMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    upcomingMaintenanceSchedules =
+        registerOutput<List<InstanceUpcomingMaintenanceSchedule>>(
+          'upcomingMaintenanceSchedules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceUpcomingMaintenanceSchedule.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -476,39 +550,83 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:lustre/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessRulesOptions = registerOutput<InstanceAccessRulesOptions?>('accessRulesOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceAccessRulesOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:lustre/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessRulesOptions = registerOutput<InstanceAccessRulesOptions?>(
+      'accessRulesOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceAccessRulesOptions.fromMap),
+    );
     availableVersion = registerOutput<String>('availableVersion');
     capacityGib = registerOutput<String>('capacityGib');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    dynamicTierOptions = registerOutput<InstanceDynamicTierOptions?>('dynamicTierOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceDynamicTierOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dynamicTierOptions = registerOutput<InstanceDynamicTierOptions?>(
+      'dynamicTierOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceDynamicTierOptions.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     effectiveVersion = registerOutput<String>('effectiveVersion');
     filesystem = registerOutput<String>('filesystem');
     gkeSupportEnabled = registerOutput<bool?>('gkeSupportEnabled');
     instanceId = registerOutput<String>('instanceId');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
     mountPoint = registerOutput<String>('mountPoint');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    perUnitStorageThroughput = registerOutput<String?>('perUnitStorageThroughput');
+    perUnitStorageThroughput = registerOutput<String?>(
+      'perUnitStorageThroughput',
+    );
     placementPolicy = registerOutput<String?>('placementPolicy');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     this.state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
     targetVersion = registerOutput<String?>('targetVersion');
     uid = registerOutput<String>('uid');
-    upcomingMaintenanceSchedules = registerOutput<List<InstanceUpcomingMaintenanceSchedule>>('upcomingMaintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceUpcomingMaintenanceSchedule>(guardedValue, (value) => InstanceUpcomingMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    upcomingMaintenanceSchedules =
+        registerOutput<List<InstanceUpcomingMaintenanceSchedule>>(
+          'upcomingMaintenanceSchedules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceUpcomingMaintenanceSchedule.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -519,37 +637,81 @@ class Instance extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    accessRulesOptions = registerOutput<InstanceAccessRulesOptions?>('accessRulesOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceAccessRulesOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessRulesOptions = registerOutput<InstanceAccessRulesOptions?>(
+      'accessRulesOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceAccessRulesOptions.fromMap),
+    );
     availableVersion = registerOutput<String>('availableVersion');
     capacityGib = registerOutput<String>('capacityGib');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    dynamicTierOptions = registerOutput<InstanceDynamicTierOptions?>('dynamicTierOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceDynamicTierOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dynamicTierOptions = registerOutput<InstanceDynamicTierOptions?>(
+      'dynamicTierOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceDynamicTierOptions.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     effectiveVersion = registerOutput<String>('effectiveVersion');
     filesystem = registerOutput<String>('filesystem');
     gkeSupportEnabled = registerOutput<bool?>('gkeSupportEnabled');
     instanceId = registerOutput<String>('instanceId');
     kmsKey = registerOutput<String?>('kmsKey');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>('maintenancePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceMaintenancePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenancePolicy = registerOutput<InstanceMaintenancePolicy?>(
+      'maintenancePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceMaintenancePolicy.fromMap),
+    );
     mountPoint = registerOutput<String>('mountPoint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    perUnitStorageThroughput = registerOutput<String?>('perUnitStorageThroughput');
+    perUnitStorageThroughput = registerOutput<String?>(
+      'perUnitStorageThroughput',
+    );
     placementPolicy = registerOutput<String?>('placementPolicy');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
     targetVersion = registerOutput<String?>('targetVersion');
     uid = registerOutput<String>('uid');
-    upcomingMaintenanceSchedules = registerOutput<List<InstanceUpcomingMaintenanceSchedule>>('upcomingMaintenanceSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceUpcomingMaintenanceSchedule>(guardedValue, (value) => InstanceUpcomingMaintenanceSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    upcomingMaintenanceSchedules =
+        registerOutput<List<InstanceUpcomingMaintenanceSchedule>>(
+          'upcomingMaintenanceSchedules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceUpcomingMaintenanceSchedule.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 }

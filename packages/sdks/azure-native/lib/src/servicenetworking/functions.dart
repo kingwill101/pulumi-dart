@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_associations_interface_args.dart';
 import 'get_associations_interface_result.dart';
 import 'get_frontends_interface_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetAssociationsInterfaceResult> getAssociationsInterfaceOutput(
   GetAssociationsInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicenetworking:getAssociationsInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssociationsInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicenetworking:getAssociationsInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssociationsInterfaceResult.fromMap);
 }
 
 /// Get a Frontend
@@ -63,11 +66,13 @@ pulumi.Output<GetFrontendsInterfaceResult> getFrontendsInterfaceOutput(
   GetFrontendsInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicenetworking:getFrontendsInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontendsInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicenetworking:getFrontendsInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontendsInterfaceResult.fromMap);
 }
 
 /// Get a SecurityPolicy
@@ -90,15 +95,18 @@ Future<GetSecurityPoliciesInterfaceResult> getSecurityPoliciesInterface(
   return GetSecurityPoliciesInterfaceResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityPoliciesInterfaceResult> getSecurityPoliciesInterfaceOutput(
+pulumi.Output<GetSecurityPoliciesInterfaceResult>
+getSecurityPoliciesInterfaceOutput(
   GetSecurityPoliciesInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicenetworking:getSecurityPoliciesInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityPoliciesInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicenetworking:getSecurityPoliciesInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityPoliciesInterfaceResult.fromMap);
 }
 
 /// Get a TrafficController
@@ -121,13 +129,16 @@ Future<GetTrafficControllerInterfaceResult> getTrafficControllerInterface(
   return GetTrafficControllerInterfaceResult.fromMap(result);
 }
 
-pulumi.Output<GetTrafficControllerInterfaceResult> getTrafficControllerInterfaceOutput(
+pulumi.Output<GetTrafficControllerInterfaceResult>
+getTrafficControllerInterfaceOutput(
   GetTrafficControllerInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicenetworking:getTrafficControllerInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrafficControllerInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicenetworking:getTrafficControllerInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrafficControllerInterfaceResult.fromMap);
 }

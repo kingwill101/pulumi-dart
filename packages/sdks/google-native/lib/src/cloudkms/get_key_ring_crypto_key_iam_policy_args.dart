@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKeyRingCryptoKeyIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudkms_v1_get_key_ring_crypto_key_iam_policy_args_doc}
-class GetKeyRingCryptoKeyIamPolicyArgs {
-  final pulumi.Input<String> cryptoKeyId;
-  final pulumi.Input<String> keyRingId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetKeyRingCryptoKeyIamPolicyArgs].
-  /// [cryptoKeyId] Required.
-  /// [keyRingId] Required.
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetKeyRingCryptoKeyIamPolicyArgs({
-    required this.cryptoKeyId,
-    required this.keyRingId,
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetKeyRingCryptoKeyIamPolicyArgs({
+  required final pulumi.Input<String> cryptoKeyId,
+  required final pulumi.Input<String> keyRingId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cryptoKeyId': cryptoKeyId,
@@ -37,13 +23,16 @@ class GetKeyRingCryptoKeyIamPolicyArgs {
     };
   }
 
-  factory GetKeyRingCryptoKeyIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetKeyRingCryptoKeyIamPolicyArgs(
-      cryptoKeyId: pulumi.Input.fromValue(map['cryptoKeyId'] as String),
-      keyRingId: pulumi.Input.fromValue(map['keyRingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cryptoKeyId: pulumi.decodeInput(map['cryptoKeyId'], pulumi.decodeString),
+      keyRingId: pulumi.decodeInput(map['keyRingId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

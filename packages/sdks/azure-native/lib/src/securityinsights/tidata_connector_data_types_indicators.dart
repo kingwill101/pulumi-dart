@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data type for indicators connection.
-class TIDataConnectorDataTypesIndicators {
+class const TIDataConnectorDataTypesIndicators({
   /// Describe whether this data type connection is enabled or not.
-  final pulumi.Input<dynamic> state;
-
-  /// Creates a new [TIDataConnectorDataTypesIndicators].
-  /// [state] Describe whether this data type connection is enabled or not.
-  const TIDataConnectorDataTypesIndicators({
-    required this.state,
-  });
-
+  required final pulumi.Input<dynamic> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory TIDataConnectorDataTypesIndicators.fromMap(Map<String, dynamic> map) {
-    return TIDataConnectorDataTypesIndicators(
-      state: pulumi.Input.fromValue(map['state']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], (value) => value));
   }
 }

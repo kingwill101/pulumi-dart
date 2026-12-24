@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleActionCaptchaCustomRequestHandlingInsertHeader {
+class const WebAclRuleActionCaptchaCustomRequestHandlingInsertHeader({
   /// Header name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Header value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [WebAclRuleActionCaptchaCustomRequestHandlingInsertHeader].
-  /// [name] Header name.
-  /// [value] Header value.
-  const WebAclRuleActionCaptchaCustomRequestHandlingInsertHeader({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory WebAclRuleActionCaptchaCustomRequestHandlingInsertHeader.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleActionCaptchaCustomRequestHandlingInsertHeader(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

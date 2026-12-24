@@ -1,92 +1,98 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_item_migration_summary_result_response.dart';
 import 'reportable_exception_response.dart';
 
-class MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse {
+class const MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse({
   /// Name of the item
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Migration end time
-  final pulumi.Input<String> endedOn;
+  required final pulumi.Input<String> endedOn,
+
   /// Number of database/object errors.
-  final pulumi.Input<double> errorCount;
+  required final pulumi.Input<double> errorCount,
+
   /// Wildcard string prefix to use for querying all errors of the item
-  final pulumi.Input<String> errorPrefix;
+  required final pulumi.Input<String> errorPrefix,
+
   /// Migration exceptions and warnings.
-  final pulumi.Input<List<ReportableExceptionResponse>> exceptionsAndWarnings;
+  required final pulumi.Input<List<ReportableExceptionResponse>>
+  exceptionsAndWarnings,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Migration progress message
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Number of objects
-  final pulumi.Input<double> numberOfObjects;
+  required final pulumi.Input<double> numberOfObjects,
+
   /// Number of successfully completed objects
-  final pulumi.Input<double> numberOfObjectsCompleted;
+  required final pulumi.Input<double> numberOfObjectsCompleted,
+
   /// Summary of object results in the migration
-  final pulumi.Input<Map<String, DataItemMigrationSummaryResultResponse>> objectSummary;
+  required final pulumi.Input<
+    Map<String, DataItemMigrationSummaryResultResponse>
+  >
+  objectSummary,
+
   /// Wildcard string prefix to use for querying all sub-tem results of the item
-  final pulumi.Input<String> resultPrefix;
+  required final pulumi.Input<String> resultPrefix,
+
   /// Result type
   /// Expected value is 'DatabaseLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Migration stage that this database is in
-  final pulumi.Input<String> stage;
+  required final pulumi.Input<String> stage,
+
   /// Migration start time
-  final pulumi.Input<String> startedOn;
+  required final pulumi.Input<String> startedOn,
+
   /// Current state of migration
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Status message
-  final pulumi.Input<String> statusMessage;
-
-  /// Creates a new [MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse].
-  /// [databaseName] Name of the item
-  /// [endedOn] Migration end time
-  /// [errorCount] Number of database/object errors.
-  /// [errorPrefix] Wildcard string prefix to use for querying all errors of the item
-  /// [exceptionsAndWarnings] Migration exceptions and warnings.
-  /// [id] Result identifier
-  /// [message] Migration progress message
-  /// [numberOfObjects] Number of objects
-  /// [numberOfObjectsCompleted] Number of successfully completed objects
-  /// [objectSummary] Summary of object results in the migration
-  /// [resultPrefix] Wildcard string prefix to use for querying all sub-tem results of the item
-  /// [resultType] Result type
-  /// [stage] Migration stage that this database is in
-  /// [startedOn] Migration start time
-  /// [state] Current state of migration
-  /// [statusMessage] Status message
-  const MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse({
-    required this.databaseName,
-    required this.endedOn,
-    required this.errorCount,
-    required this.errorPrefix,
-    required this.exceptionsAndWarnings,
-    required this.id,
-    required this.message,
-    required this.numberOfObjects,
-    required this.numberOfObjectsCompleted,
-    required this.objectSummary,
-    required this.resultPrefix,
-    required this.resultType,
-    required this.stage,
-    required this.startedOn,
-    required this.state,
-    required this.statusMessage,
-  });
-
+  required final pulumi.Input<String> statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
       'endedOn': endedOn,
       'errorCount': errorCount,
       'errorPrefix': errorPrefix,
-      'exceptionsAndWarnings': pulumi.Input.mapInputValue<List<ReportableExceptionResponse>, List<Map<String, dynamic>>>(exceptionsAndWarnings, (value) => pulumi.Input.encodeList<ReportableExceptionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'exceptionsAndWarnings':
+          pulumi.Input.mapInputValue<
+            List<ReportableExceptionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            exceptionsAndWarnings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ReportableExceptionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'id': id,
       'message': message,
       'numberOfObjects': numberOfObjects,
       'numberOfObjectsCompleted': numberOfObjectsCompleted,
-      'objectSummary': pulumi.Input.mapInputValue<Map<String, DataItemMigrationSummaryResultResponse>, Map<String, Map<String, dynamic>>>(objectSummary, (value) => pulumi.Input.encodeMapValues<DataItemMigrationSummaryResultResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'objectSummary':
+          pulumi.Input.mapInputValue<
+            Map<String, DataItemMigrationSummaryResultResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            objectSummary,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  DataItemMigrationSummaryResultResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'resultPrefix': resultPrefix,
       'resultType': resultType,
       'stage': stage,
@@ -96,24 +102,49 @@ class MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse {
     };
   }
 
-  factory MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateSqlServerSqlDbTaskOutputDatabaseLevelResponse(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      endedOn: pulumi.Input.fromValue(map['endedOn'] as String),
-      errorCount: pulumi.Input.fromValue((map['errorCount'] as num).toDouble()),
-      errorPrefix: pulumi.Input.fromValue(map['errorPrefix'] as String),
-      exceptionsAndWarnings: pulumi.Input.fromValue(pulumi.Input.decodeList<ReportableExceptionResponse>(map['exceptionsAndWarnings']!, (value) => ReportableExceptionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      numberOfObjects: pulumi.Input.fromValue((map['numberOfObjects'] as num).toDouble()),
-      numberOfObjectsCompleted: pulumi.Input.fromValue((map['numberOfObjectsCompleted'] as num).toDouble()),
-      objectSummary: pulumi.Input.fromValue(pulumi.Input.decodeMapValues<DataItemMigrationSummaryResultResponse>(map['objectSummary']!, (value) => DataItemMigrationSummaryResultResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      resultPrefix: pulumi.Input.fromValue(map['resultPrefix'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      stage: pulumi.Input.fromValue(map['stage'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      endedOn: pulumi.decodeInput(map['endedOn'], pulumi.decodeString),
+      errorCount: pulumi.decodeInput(map['errorCount'], pulumi.decodeNumber),
+      errorPrefix: pulumi.decodeInput(map['errorPrefix'], pulumi.decodeString),
+      exceptionsAndWarnings: pulumi.decodeInput(
+        map['exceptionsAndWarnings'],
+        (value) =>
+            pulumi.decodeObjectList(value, ReportableExceptionResponse.fromMap),
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      numberOfObjects: pulumi.decodeInput(
+        map['numberOfObjects'],
+        pulumi.decodeNumber,
+      ),
+      numberOfObjectsCompleted: pulumi.decodeInput(
+        map['numberOfObjectsCompleted'],
+        pulumi.decodeNumber,
+      ),
+      objectSummary: pulumi.decodeInput(
+        map['objectSummary'],
+        (value) => pulumi.decodeObjectMap(
+          value,
+          DataItemMigrationSummaryResultResponse.fromMap,
+        ),
+      ),
+      resultPrefix: pulumi.decodeInput(
+        map['resultPrefix'],
+        pulumi.decodeString,
+      ),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      stage: pulumi.decodeInput(map['stage'], pulumi.decodeString),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

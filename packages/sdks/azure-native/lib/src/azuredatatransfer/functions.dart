@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connection_args.dart';
 import 'get_connection_result.dart';
 import 'get_flow_args.dart';
@@ -52,11 +53,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Gets flow resource.
@@ -83,11 +86,13 @@ pulumi.Output<GetFlowResult> getFlowOutput(
   GetFlowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getFlow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getFlow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowResult.fromMap);
 }
 
 /// Get the destination endpoint ports for the specified flow and stream ID.
@@ -110,15 +115,18 @@ Future<GetFlowDestinationEndpointPortsResult> getFlowDestinationEndpointPorts(
   return GetFlowDestinationEndpointPortsResult.fromMap(result);
 }
 
-pulumi.Output<GetFlowDestinationEndpointPortsResult> getFlowDestinationEndpointPortsOutput(
+pulumi.Output<GetFlowDestinationEndpointPortsResult>
+getFlowDestinationEndpointPortsOutput(
   GetFlowDestinationEndpointPortsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getFlowDestinationEndpointPorts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowDestinationEndpointPortsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getFlowDestinationEndpointPorts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowDestinationEndpointPortsResult.fromMap);
 }
 
 /// Get the destination endpoints for the specified flow and stream ID.
@@ -141,15 +149,18 @@ Future<GetFlowDestinationEndpointsResult> getFlowDestinationEndpoints(
   return GetFlowDestinationEndpointsResult.fromMap(result);
 }
 
-pulumi.Output<GetFlowDestinationEndpointsResult> getFlowDestinationEndpointsOutput(
+pulumi.Output<GetFlowDestinationEndpointsResult>
+getFlowDestinationEndpointsOutput(
   GetFlowDestinationEndpointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getFlowDestinationEndpoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowDestinationEndpointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getFlowDestinationEndpoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowDestinationEndpointsResult.fromMap);
 }
 
 /// Retrieves the specified FlowProfile resource.
@@ -176,11 +187,13 @@ pulumi.Output<GetFlowProfileResult> getFlowProfileOutput(
   GetFlowProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getFlowProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getFlowProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowProfileResult.fromMap);
 }
 
 /// Get the source addresses for the specified flow.
@@ -207,11 +220,13 @@ pulumi.Output<GetFlowSourceAddressesResult> getFlowSourceAddressesOutput(
   GetFlowSourceAddressesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getFlowSourceAddresses',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowSourceAddressesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getFlowSourceAddresses',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowSourceAddressesResult.fromMap);
 }
 
 /// Get the connection string for the specified flow.
@@ -234,15 +249,18 @@ Future<GetFlowStreamConnectionStringResult> getFlowStreamConnectionString(
   return GetFlowStreamConnectionStringResult.fromMap(result);
 }
 
-pulumi.Output<GetFlowStreamConnectionStringResult> getFlowStreamConnectionStringOutput(
+pulumi.Output<GetFlowStreamConnectionStringResult>
+getFlowStreamConnectionStringOutput(
   GetFlowStreamConnectionStringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getFlowStreamConnectionString',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowStreamConnectionStringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getFlowStreamConnectionString',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowStreamConnectionStringResult.fromMap);
 }
 
 /// Gets pipeline resource.
@@ -269,11 +287,13 @@ pulumi.Output<GetPipelineResult> getPipelineOutput(
   GetPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:getPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:getPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineResult.fromMap);
 }
 
 /// Lists approved schemas for Azure Data Transfer.
@@ -283,7 +303,8 @@ pulumi.Output<GetPipelineResult> getPipelineOutput(
 /// Other available API versions: 2023-10-11-preview, 2024-01-25, 2024-05-07, 2024-09-11, 2025-03-01-preview, 2025-04-11-preview, 2025-05-21, 2025-05-30-preview, 2025-10-10-preview, 2026-02-06-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native azuredatatransfer [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_azuredatatransfer_list_azure_data_transfer_approved_schemas_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListAzureDataTransferApprovedSchemasResult> listAzureDataTransferApprovedSchemas(
+Future<ListAzureDataTransferApprovedSchemasResult>
+listAzureDataTransferApprovedSchemas(
   ListAzureDataTransferApprovedSchemasArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -296,15 +317,18 @@ Future<ListAzureDataTransferApprovedSchemasResult> listAzureDataTransferApproved
   return ListAzureDataTransferApprovedSchemasResult.fromMap(result);
 }
 
-pulumi.Output<ListAzureDataTransferApprovedSchemasResult> listAzureDataTransferApprovedSchemasOutput(
+pulumi.Output<ListAzureDataTransferApprovedSchemasResult>
+listAzureDataTransferApprovedSchemasOutput(
   ListAzureDataTransferApprovedSchemasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:listAzureDataTransferApprovedSchemas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAzureDataTransferApprovedSchemasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:listAzureDataTransferApprovedSchemas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAzureDataTransferApprovedSchemasResult.fromMap);
 }
 
 /// Retrieves a list of FlowProfile resources associated with a specified pipeline.
@@ -314,7 +338,8 @@ pulumi.Output<ListAzureDataTransferApprovedSchemasResult> listAzureDataTransferA
 /// Other available API versions: 2025-10-10-preview, 2026-02-06-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native azuredatatransfer [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_azuredatatransfer_list_azure_data_transfer_flow_profiles_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListAzureDataTransferFlowProfilesResult> listAzureDataTransferFlowProfiles(
+Future<ListAzureDataTransferFlowProfilesResult>
+listAzureDataTransferFlowProfiles(
   ListAzureDataTransferFlowProfilesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -327,15 +352,18 @@ Future<ListAzureDataTransferFlowProfilesResult> listAzureDataTransferFlowProfile
   return ListAzureDataTransferFlowProfilesResult.fromMap(result);
 }
 
-pulumi.Output<ListAzureDataTransferFlowProfilesResult> listAzureDataTransferFlowProfilesOutput(
+pulumi.Output<ListAzureDataTransferFlowProfilesResult>
+listAzureDataTransferFlowProfilesOutput(
   ListAzureDataTransferFlowProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:listAzureDataTransferFlowProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAzureDataTransferFlowProfilesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:listAzureDataTransferFlowProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAzureDataTransferFlowProfilesResult.fromMap);
 }
 
 /// Lists all Flows associated with the specified Pipeline.
@@ -362,11 +390,13 @@ pulumi.Output<ListListFlowsByPipelineResult> listListFlowsByPipelineOutput(
   ListListFlowsByPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:listListFlowsByPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListListFlowsByPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:listListFlowsByPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListListFlowsByPipelineResult.fromMap);
 }
 
 /// Lists all pending connections for a connection.
@@ -393,11 +423,13 @@ pulumi.Output<ListListPendingConnectionResult> listListPendingConnectionOutput(
   ListListPendingConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:listListPendingConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListListPendingConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:listListPendingConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListListPendingConnectionResult.fromMap);
 }
 
 /// Lists all pending flows for a connection.
@@ -424,11 +456,13 @@ pulumi.Output<ListListPendingFlowResult> listListPendingFlowOutput(
   ListListPendingFlowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:listListPendingFlow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListListPendingFlowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:listListPendingFlow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListListPendingFlowResult.fromMap);
 }
 
 /// Lists the schemas for the specified connection in a pipeline.
@@ -455,9 +489,11 @@ pulumi.Output<ListListSchemaResult> listListSchemaOutput(
   ListListSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredatatransfer:listListSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListListSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredatatransfer:listListSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListListSchemaResult.fromMap);
 }

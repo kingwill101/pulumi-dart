@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3 {
+class const AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3({
   /// Account ID of the S3 bucket owner.
-  final pulumi.Input<String?>? bucketOwnerAccountId;
+  final pulumi.Input<String?>? bucketOwnerAccountId,
+
   /// S3 URI where the schema is stored.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3].
-  /// [bucketOwnerAccountId] Account ID of the S3 bucket owner.
-  /// [uri] S3 URI where the schema is stored.
-  const AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3({
-    this.bucketOwnerAccountId,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketOwnerAccountId': ?bucketOwnerAccountId,
@@ -23,10 +16,13 @@ class AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3 {
     };
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceS3(
-      bucketOwnerAccountId: (() { final guardedValue = map['bucketOwnerAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketOwnerAccountId: pulumi.decodeOptionalInput(
+        map['bucketOwnerAccountId'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

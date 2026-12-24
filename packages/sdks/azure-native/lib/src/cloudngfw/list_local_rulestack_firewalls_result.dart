@@ -1,32 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listLocalRulestackFirewalls.
-class ListLocalRulestackFirewallsResult {
+class const ListLocalRulestackFirewallsResult({
   /// next link
-  final String? nextLink;
+  final String? nextLink,
+
   /// firewalls list
-  final List<String>? value;
-
-  /// Creates a new [ListLocalRulestackFirewallsResult].
-  /// [nextLink] next link
-  /// [value] firewalls list
-  const ListLocalRulestackFirewallsResult({
-    this.nextLink,
-    this.value,
-  });
-
+  final List<String>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nextLink': ?nextLink,
-      'value': ?value,
-    };
+    return <String, dynamic>{'nextLink': ?nextLink, 'value': ?value};
   }
 
-  factory ListLocalRulestackFirewallsResult.fromMap(Map<String, dynamic> map) {
-    return ListLocalRulestackFirewallsResult(
-      nextLink: (() { final guardedValue = map['nextLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextLink: pulumi.decodeOptional(map['nextLink'], pulumi.decodeString),
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

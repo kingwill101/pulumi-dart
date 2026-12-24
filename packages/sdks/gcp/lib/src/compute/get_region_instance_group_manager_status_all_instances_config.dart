@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionInstanceGroupManagerStatusAllInstancesConfig {
+class const GetRegionInstanceGroupManagerStatusAllInstancesConfig({
   /// Current all-instances configuration revision. This value is in RFC3339 text format.
-  final pulumi.Input<String> currentRevision;
+  required final pulumi.Input<String> currentRevision,
+
   /// A bit indicating whether this configuration has been applied to all managed instances in the group.
-  final pulumi.Input<bool> effective;
-
-  /// Creates a new [GetRegionInstanceGroupManagerStatusAllInstancesConfig].
-  /// [currentRevision] Current all-instances configuration revision. This value is in RFC3339 text format.
-  /// [effective] A bit indicating whether this configuration has been applied to all managed instances in the group.
-  const GetRegionInstanceGroupManagerStatusAllInstancesConfig({
-    required this.currentRevision,
-    required this.effective,
-  });
-
+  required final pulumi.Input<bool> effective,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentRevision': currentRevision,
@@ -23,10 +16,13 @@ class GetRegionInstanceGroupManagerStatusAllInstancesConfig {
     };
   }
 
-  factory GetRegionInstanceGroupManagerStatusAllInstancesConfig.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceGroupManagerStatusAllInstancesConfig(
-      currentRevision: pulumi.Input.fromValue(map['currentRevision'] as String),
-      effective: pulumi.Input.fromValue(map['effective'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentRevision: pulumi.decodeInput(
+        map['currentRevision'],
+        pulumi.decodeString,
+      ),
+      effective: pulumi.decodeInput(map['effective'], pulumi.decodeBool),
     );
   }
 }

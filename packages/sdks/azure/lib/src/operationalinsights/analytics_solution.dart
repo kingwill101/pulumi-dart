@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'analytics_solution_args.dart';
 import 'analytics_solution_plan.dart';
 import 'analytics_solution_state.dart';
@@ -338,16 +339,22 @@ import 'analytics_solution_state.dart';
 class AnalyticsSolution extends pulumi.CustomResource {
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `plan` block as documented below.
   late final pulumi.Output<AnalyticsSolutionPlan> plan;
+
   /// The name of the resource group in which the Log Analytics solution is created. Changing this forces a new resource to be created. Note: The solution and its related workspace can only exist in the same resource group.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies the name of the solution to be deployed. See [here for options](https://docs.microsoft.com/azure/log-analytics/log-analytics-add-solutions).Changing this forces a new resource to be created.
   late final pulumi.Output<String> solutionName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The full name of the Log Analytics workspace with which the solution will be linked. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workspaceName;
+
   /// The full resource ID of the Log Analytics workspace with which the solution will be linked. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workspaceResourceId;
 
@@ -360,16 +367,26 @@ class AnalyticsSolution extends pulumi.CustomResource {
     AnalyticsSolutionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:operationalinsights/analyticsSolution:AnalyticsSolution',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:operationalinsights/analyticsSolution:AnalyticsSolution',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
-    plan = registerOutput<AnalyticsSolutionPlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsSolutionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<AnalyticsSolutionPlan>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnalyticsSolutionPlan.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     solutionName = registerOutput<String>('solutionName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workspaceName = registerOutput<String>('workspaceName');
     workspaceResourceId = registerOutput<String>('workspaceResourceId');
   }
@@ -393,16 +410,26 @@ class AnalyticsSolution extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:operationalinsights/analyticsSolution:AnalyticsSolution',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:operationalinsights/analyticsSolution:AnalyticsSolution',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
-    plan = registerOutput<AnalyticsSolutionPlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsSolutionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<AnalyticsSolutionPlan>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnalyticsSolutionPlan.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     solutionName = registerOutput<String>('solutionName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workspaceName = registerOutput<String>('workspaceName');
     workspaceResourceId = registerOutput<String>('workspaceResourceId');
   }
@@ -417,10 +444,20 @@ class AnalyticsSolution extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    plan = registerOutput<AnalyticsSolutionPlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AnalyticsSolutionPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<AnalyticsSolutionPlan>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AnalyticsSolutionPlan.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     solutionName = registerOutput<String>('solutionName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workspaceName = registerOutput<String>('workspaceName');
     workspaceResourceId = registerOutput<String>('workspaceResourceId');
   }

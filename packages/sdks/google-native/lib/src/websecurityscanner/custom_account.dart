@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes authentication configuration that uses a custom account.
-class CustomAccount {
+class const CustomAccount({
   /// The login form URL of the website.
-  final pulumi.Input<String> loginUrl;
+  required final pulumi.Input<String> loginUrl,
+
   /// Input only. The password of the custom account. The credential is stored encrypted and not returned in any response nor included in audit logs.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// The user name of the custom account.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [CustomAccount].
-  /// [loginUrl] The login form URL of the website.
-  /// [password] Input only. The password of the custom account. The credential is stored encrypted and not returned in any response nor included in audit logs.
-  /// [username] The user name of the custom account.
-  const CustomAccount({
-    required this.loginUrl,
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loginUrl': loginUrl,
@@ -29,11 +21,11 @@ class CustomAccount {
     };
   }
 
-  factory CustomAccount.fromMap(Map<String, dynamic> map) {
-    return CustomAccount(
-      loginUrl: pulumi.Input.fromValue(map['loginUrl'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loginUrl: pulumi.decodeInput(map['loginUrl'], pulumi.decodeString),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

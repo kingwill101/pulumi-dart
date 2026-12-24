@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'total_tls_args.dart';
 import 'total_tls_state.dart';
 
@@ -137,11 +138,14 @@ class TotalTls extends pulumi.CustomResource {
   /// The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled.
   /// Available values: "google", "lets*encrypt", "ssl*com".
   late final pulumi.Output<String?> certificateAuthority;
+
   /// If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone.
   late final pulumi.Output<bool> enabled;
+
   /// The validity period in days for the certificates ordered via Total TLS. Not returned when Total TLS is disabled.
   /// Available values: 90.
   late final pulumi.Output<int> validityPeriod;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -154,11 +158,11 @@ class TotalTls extends pulumi.CustomResource {
     TotalTlsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/totalTls:TotalTls',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/totalTls:TotalTls',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     certificateAuthority = registerOutput<String?>('certificateAuthority');
     enabled = registerOutput<bool>('enabled');
     validityPeriod = registerOutput<int>('validityPeriod');
@@ -184,11 +188,11 @@ class TotalTls extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/totalTls:TotalTls',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/totalTls:TotalTls',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateAuthority = registerOutput<String?>('certificateAuthority');
     enabled = registerOutput<bool>('enabled');
     validityPeriod = registerOutput<int>('validityPeriod');

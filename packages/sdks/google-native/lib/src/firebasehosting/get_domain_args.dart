@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomain.
 /// {@endtemplate}
 /// {@macro pulumi_firebasehosting_v1beta1_get_domain_args_doc}
-class GetDomainArgs {
-  final pulumi.Input<String> domainId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetDomainArgs].
-  /// [domainId] Required.
-  /// [project] Optional.
-  /// [siteId] Required.
-  const GetDomainArgs({
-    required this.domainId,
-    this.project,
-    required this.siteId,
-  });
-
+class const GetDomainArgs({
+  required final pulumi.Input<String> domainId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainId': domainId,
@@ -29,11 +19,11 @@ class GetDomainArgs {
     };
   }
 
-  factory GetDomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainArgs(
-      domainId: pulumi.Input.fromValue(map['domainId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainId: pulumi.decodeInput(map['domainId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

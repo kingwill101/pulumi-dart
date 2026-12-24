@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FlexibleServerActiveDirectoryAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_postgresql_flexible_server_active_directory_administrator_flexible_server_active_directory_administrator_args_doc}
-class FlexibleServerActiveDirectoryAdministratorArgs {
+class const FlexibleServerActiveDirectoryAdministratorArgs({
   /// The object ID of a user, service principal or security group in the Azure Active Directory tenant set as the Flexible Server Admin. Changing this forces a new resource to be created.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The name of Azure Active Directory principal. Changing this forces a new resource to be created.
-  final pulumi.Input<String> principalName;
+  required final pulumi.Input<String> principalName,
+
   /// The type of Azure Active Directory principal. Possible values are `Group`, `ServicePrincipal` and `User`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> principalType;
+  required final pulumi.Input<String> principalType,
+
   /// The name of the resource group for the PostgreSQL Server. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the PostgreSQL Flexible Server on which to set the administrator. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The Azure Tenant ID. Changing this forces a new resource to be created.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [FlexibleServerActiveDirectoryAdministratorArgs].
-  /// [objectId] The object ID of a user, service principal or security group in the Azure Active Directory tenant set as the Flexible Server Admin. Changing this forces a new resource to be created.
-  /// [principalName] The name of Azure Active Directory principal. Changing this forces a new resource to be created.
-  /// [principalType] The type of Azure Active Directory principal. Possible values are `Group`, `ServicePrincipal` and `User`. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group for the PostgreSQL Server. Changing this forces a new resource to be created.
-  /// [serverName] The name of the PostgreSQL Flexible Server on which to set the administrator. Changing this forces a new resource to be created.
-  /// [tenantId] The Azure Tenant ID. Changing this forces a new resource to be created.
-  const FlexibleServerActiveDirectoryAdministratorArgs({
-    required this.objectId,
-    required this.principalName,
-    required this.principalType,
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'objectId': objectId,
@@ -47,14 +36,23 @@ class FlexibleServerActiveDirectoryAdministratorArgs {
     };
   }
 
-  factory FlexibleServerActiveDirectoryAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return FlexibleServerActiveDirectoryAdministratorArgs(
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      principalName: pulumi.Input.fromValue(map['principalName'] as String),
-      principalType: pulumi.Input.fromValue(map['principalType'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      principalName: pulumi.decodeInput(
+        map['principalName'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeInput(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

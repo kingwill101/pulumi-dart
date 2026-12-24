@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionEndpointRevisionWeight {
+class const GetFunctionEndpointRevisionWeight({
   /// ID of the revision traffic is routed to.
-  final pulumi.Input<String> revisionId;
+  required final pulumi.Input<String> revisionId,
+
   /// Percentage of traffic served by that revision.
-  final pulumi.Input<int> weight;
-
-  /// Creates a new [GetFunctionEndpointRevisionWeight].
-  /// [revisionId] ID of the revision traffic is routed to.
-  /// [weight] Percentage of traffic served by that revision.
-  const GetFunctionEndpointRevisionWeight({
-    required this.revisionId,
-    required this.weight,
-  });
-
+  required final pulumi.Input<int> weight,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'revisionId': revisionId,
-      'weight': weight,
-    };
+    return <String, dynamic>{'revisionId': revisionId, 'weight': weight};
   }
 
-  factory GetFunctionEndpointRevisionWeight.fromMap(Map<String, dynamic> map) {
-    return GetFunctionEndpointRevisionWeight(
-      revisionId: pulumi.Input.fromValue(map['revisionId'] as String),
-      weight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revisionId: pulumi.decodeInput(map['revisionId'], pulumi.decodeString),
+      weight: pulumi.decodeInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

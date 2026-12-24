@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The `MembershipRole` expiry details.
-class ExpiryDetailResponse {
+class const ExpiryDetailResponse({
   /// The time at which the `MembershipRole` will expire.
-  final pulumi.Input<String> expireTime;
-
-  /// Creates a new [ExpiryDetailResponse].
-  /// [expireTime] The time at which the `MembershipRole` will expire.
-  const ExpiryDetailResponse({
-    required this.expireTime,
-  });
-
+  required final pulumi.Input<String> expireTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expireTime': expireTime,
-    };
+    return <String, dynamic>{'expireTime': expireTime};
   }
 
-  factory ExpiryDetailResponse.fromMap(Map<String, dynamic> map) {
-    return ExpiryDetailResponse(
-      expireTime: pulumi.Input.fromValue(map['expireTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expireTime: pulumi.decodeInput(map['expireTime'], pulumi.decodeString),
     );
   }
 }

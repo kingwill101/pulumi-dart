@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_notification_account_contact_association_args.dart';
 import 'managed_notification_account_contact_association_state.dart';
 
@@ -126,9 +127,11 @@ import 'managed_notification_account_contact_association_state.dart';
 /// ```sh
 /// $ pulumi import aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation example arn:aws:notifications::123456789012:managed-notification-configuration/category/AWS-Health/sub-category/Security,ACCOUNT_PRIMARY
 /// ```
-class ManagedNotificationAccountContactAssociation extends pulumi.CustomResource {
+class ManagedNotificationAccountContactAssociation
+    extends pulumi.CustomResource {
   /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
   late final pulumi.Output<String> contactIdentifier;
+
   /// ARN of the managed notification configuration to associate the account contact with.
   late final pulumi.Output<String> managedNotificationConfigurationArn;
 
@@ -141,13 +144,15 @@ class ManagedNotificationAccountContactAssociation extends pulumi.CustomResource
     ManagedNotificationAccountContactAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     contactIdentifier = registerOutput<String>('contactIdentifier');
-    managedNotificationConfigurationArn = registerOutput<String>('managedNotificationConfigurationArn');
+    managedNotificationConfigurationArn = registerOutput<String>(
+      'managedNotificationConfigurationArn',
+    );
   }
 
   /// Gets an existing [ManagedNotificationAccountContactAssociation] resource's state with the given [name] and [id].
@@ -169,13 +174,15 @@ class ManagedNotificationAccountContactAssociation extends pulumi.CustomResource
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     contactIdentifier = registerOutput<String>('contactIdentifier');
-    managedNotificationConfigurationArn = registerOutput<String>('managedNotificationConfigurationArn');
+    managedNotificationConfigurationArn = registerOutput<String>(
+      'managedNotificationConfigurationArn',
+    );
   }
 
   /// Creates a typed reference to an existing [ManagedNotificationAccountContactAssociation] resource.
@@ -188,6 +195,8 @@ class ManagedNotificationAccountContactAssociation extends pulumi.CustomResource
         isResourceReference: true,
       ) {
     contactIdentifier = registerOutput<String>('contactIdentifier');
-    managedNotificationConfigurationArn = registerOutput<String>('managedNotificationConfigurationArn');
+    managedNotificationConfigurationArn = registerOutput<String>(
+      'managedNotificationConfigurationArn',
+    );
   }
 }

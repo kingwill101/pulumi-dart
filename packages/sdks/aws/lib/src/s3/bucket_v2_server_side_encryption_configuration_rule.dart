@@ -1,33 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_v2_server_side_encryption_configuration_rule_apply_server_side_encryption_by_default.dart';
 
-class BucketV2ServerSideEncryptionConfigurationRule {
+class const BucketV2ServerSideEncryptionConfigurationRule({
   /// Single object for setting server-side encryption by default. See `applyServerSideEncryptionByDefault` Block below for details.
-  final pulumi.Input<List<BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault>> applyServerSideEncryptionByDefaults;
+  required final pulumi.Input<
+    List<
+      BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault
+    >
+  >
+  applyServerSideEncryptionByDefaults,
+
   /// Whether or not to use [Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html) for SSE-KMS.
-  final pulumi.Input<bool?>? bucketKeyEnabled;
-
-  /// Creates a new [BucketV2ServerSideEncryptionConfigurationRule].
-  /// [applyServerSideEncryptionByDefaults] Single object for setting server-side encryption by default. See `applyServerSideEncryptionByDefault` Block below for details.
-  /// [bucketKeyEnabled] Whether or not to use [Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html) for SSE-KMS.
-  const BucketV2ServerSideEncryptionConfigurationRule({
-    required this.applyServerSideEncryptionByDefaults,
-    this.bucketKeyEnabled,
-  });
-
+  final pulumi.Input<bool?>? bucketKeyEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'applyServerSideEncryptionByDefaults': pulumi.Input.mapInputValue<List<BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault>, List<Map<String, dynamic>>>(applyServerSideEncryptionByDefaults, (value) => pulumi.Input.encodeList<BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'applyServerSideEncryptionByDefaults':
+          pulumi.Input.mapInputValue<
+            List<
+              BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault
+            >,
+            List<Map<String, dynamic>>
+          >(
+            applyServerSideEncryptionByDefaults,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'bucketKeyEnabled': ?bucketKeyEnabled,
     };
   }
 
-  factory BucketV2ServerSideEncryptionConfigurationRule.fromMap(Map<String, dynamic> map) {
-    return BucketV2ServerSideEncryptionConfigurationRule(
-      applyServerSideEncryptionByDefaults: pulumi.Input.fromValue(pulumi.Input.decodeList<BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault>(map['applyServerSideEncryptionByDefaults']!, (value) => BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault.fromMap((value as Map).cast<String, dynamic>()))),
-      bucketKeyEnabled: (() { final guardedValue = map['bucketKeyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applyServerSideEncryptionByDefaults: pulumi.decodeInput(
+        map['applyServerSideEncryptionByDefaults'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketV2ServerSideEncryptionConfigurationRuleApplyServerSideEncryptionByDefault
+              .fromMap,
+        ),
+      ),
+      bucketKeyEnabled: pulumi.decodeOptionalInput(
+        map['bucketKeyEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

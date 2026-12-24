@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of database instance
-class DatabaseInstancePropertiesResponse {
+class const DatabaseInstancePropertiesResponse({
   /// Fully qualified domain name of existing database instance
-  final pulumi.Input<String> databaseFqdn;
+  required final pulumi.Input<String> databaseFqdn,
+
   /// Resource Id of existing database instance
-  final pulumi.Input<String?>? databaseInstanceId;
+  final pulumi.Input<String?>? databaseInstanceId,
+
   /// Resource Id of warehouse database on database instance
-  final pulumi.Input<String> dwDatabaseId;
+  required final pulumi.Input<String> dwDatabaseId,
+
   /// Name of warehouse database on database instance
-  final pulumi.Input<String> dwDatabaseName;
+  required final pulumi.Input<String> dwDatabaseName,
+
   /// Resource Id of operational database on database instance
-  final pulumi.Input<String> operationalDatabaseId;
-
-  /// Creates a new [DatabaseInstancePropertiesResponse].
-  /// [databaseFqdn] Fully qualified domain name of existing database instance
-  /// [databaseInstanceId] Resource Id of existing database instance
-  /// [dwDatabaseId] Resource Id of warehouse database on database instance
-  /// [dwDatabaseName] Name of warehouse database on database instance
-  /// [operationalDatabaseId] Resource Id of operational database on database instance
-  const DatabaseInstancePropertiesResponse({
-    required this.databaseFqdn,
-    this.databaseInstanceId,
-    required this.dwDatabaseId,
-    required this.dwDatabaseName,
-    required this.operationalDatabaseId,
-  });
-
+  required final pulumi.Input<String> operationalDatabaseId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseFqdn': databaseFqdn,
@@ -39,13 +29,28 @@ class DatabaseInstancePropertiesResponse {
     };
   }
 
-  factory DatabaseInstancePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseInstancePropertiesResponse(
-      databaseFqdn: pulumi.Input.fromValue(map['databaseFqdn'] as String),
-      databaseInstanceId: (() { final guardedValue = map['databaseInstanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dwDatabaseId: pulumi.Input.fromValue(map['dwDatabaseId'] as String),
-      dwDatabaseName: pulumi.Input.fromValue(map['dwDatabaseName'] as String),
-      operationalDatabaseId: pulumi.Input.fromValue(map['operationalDatabaseId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseFqdn: pulumi.decodeInput(
+        map['databaseFqdn'],
+        pulumi.decodeString,
+      ),
+      databaseInstanceId: pulumi.decodeOptionalInput(
+        map['databaseInstanceId'],
+        pulumi.decodeString,
+      ),
+      dwDatabaseId: pulumi.decodeInput(
+        map['dwDatabaseId'],
+        pulumi.decodeString,
+      ),
+      dwDatabaseName: pulumi.decodeInput(
+        map['dwDatabaseName'],
+        pulumi.decodeString,
+      ),
+      operationalDatabaseId: pulumi.decodeInput(
+        map['operationalDatabaseId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

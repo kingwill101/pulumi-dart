@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CaCertificateValidity {
+class const CaCertificateValidity({
   /// The certificate is not valid after this date.
-  final pulumi.Input<String?>? notAfter;
+  final pulumi.Input<String?>? notAfter,
+
   /// The certificate is not valid before this date.
-  final pulumi.Input<String?>? notBefore;
-
-  /// Creates a new [CaCertificateValidity].
-  /// [notAfter] The certificate is not valid after this date.
-  /// [notBefore] The certificate is not valid before this date.
-  const CaCertificateValidity({
-    this.notAfter,
-    this.notBefore,
-  });
-
+  final pulumi.Input<String?>? notBefore,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'notAfter': ?notAfter,
-      'notBefore': ?notBefore,
-    };
+    return <String, dynamic>{'notAfter': ?notAfter, 'notBefore': ?notBefore};
   }
 
-  factory CaCertificateValidity.fromMap(Map<String, dynamic> map) {
-    return CaCertificateValidity(
-      notAfter: (() { final guardedValue = map['notAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notBefore: (() { final guardedValue = map['notBefore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notAfter: pulumi.decodeOptionalInput(
+        map['notAfter'],
+        pulumi.decodeString,
+      ),
+      notBefore: pulumi.decodeOptionalInput(
+        map['notBefore'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

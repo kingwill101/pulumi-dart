@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSupportedService.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_get_supported_service_get_supported_service_args_doc}
-class GetSupportedServiceArgs {
+class const GetSupportedServiceArgs({
   /// The name of the service to get information about. The names must be in the same format as used in defining a service perimeter, for example, `storage.googleapis.com`.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetSupportedServiceArgs].
-  /// [serviceName] The name of the service to get information about. The names must be in the same format as used in defining a service perimeter, for example, `storage.googleapis.com`.
-  const GetSupportedServiceArgs({
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceName': serviceName,
-    };
+    return <String, dynamic>{'serviceName': serviceName};
   }
 
-  factory GetSupportedServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSupportedServiceArgs(
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

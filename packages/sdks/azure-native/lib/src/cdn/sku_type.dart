@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU type for the edge action
-class SkuType {
+class const SkuType({
   /// The name of the SKU
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The tier of the SKU
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [SkuType].
-  /// [name] The name of the SKU
-  /// [tier] The tier of the SKU
-  const SkuType({
-    required this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': tier};
   }
 
-  factory SkuType.fromMap(Map<String, dynamic> map) {
-    return SkuType(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

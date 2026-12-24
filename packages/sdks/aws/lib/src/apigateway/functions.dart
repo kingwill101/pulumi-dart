@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_keys_args.dart';
 import 'get_api_keys_result.dart';
 import 'get_authorizer_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetApiKeysResult> getApiKeysOutput(
   GetApiKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getApiKeys:getApiKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getApiKeys:getApiKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiKeysResult.fromMap);
 }
 
 /// Provides details about a specific API Gateway Authorizer.
@@ -268,11 +271,13 @@ pulumi.Output<GetAuthorizerResult> getAuthorizerOutput(
   GetAuthorizerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getAuthorizer:getAuthorizer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getAuthorizer:getAuthorizer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizerResult.fromMap);
 }
 
 /// Provides details about multiple API Gateway Authorizers.
@@ -397,11 +402,13 @@ pulumi.Output<GetAuthorizersResult> getAuthorizersOutput(
   GetAuthorizersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getAuthorizers:getAuthorizers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getAuthorizers:getAuthorizers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizersResult.fromMap);
 }
 
 /// Use this data source to get the custom domain name for use with AWS API Gateway.
@@ -526,11 +533,13 @@ pulumi.Output<GetDomainNameResult> getDomainNameOutput(
   GetDomainNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getDomainName:getDomainName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getDomainName:getDomainName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainNameResult.fromMap);
 }
 
 /// ## Example Usage
@@ -667,11 +676,13 @@ pulumi.Output<GetExportResult> getExportOutput(
   GetExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getExport:getExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getExport:getExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExportResult.fromMap);
 }
 
 /// Use this data source to get the name and value of a pre-existing API Key, for
@@ -797,11 +808,13 @@ pulumi.Output<GetKeyResult> getKeyOutput(
   GetKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getKey:getKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getKey:getKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyResult.fromMap);
 }
 
 /// Use this data source to get the ID of a Resource in API Gateway.
@@ -962,11 +975,13 @@ pulumi.Output<GetResourceResult> getResourceOutput(
   GetResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getResource:getResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getResource:getResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceResult.fromMap);
 }
 
 /// Use this data source to get the ID and rootResourceId of a REST API in
@@ -1094,11 +1109,13 @@ pulumi.Output<GetRestApiResult> getRestApiOutput(
   GetRestApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getRestApi:getRestApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getRestApi:getRestApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestApiResult.fromMap);
 }
 
 /// ## Example Usage
@@ -1277,11 +1294,13 @@ pulumi.Output<GetSdkResult> getSdkOutput(
   GetSdkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getSdk:getSdk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSdkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getSdk:getSdk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSdkResult.fromMap);
 }
 
 /// Use this data source to get the ID of a VPC Link in
@@ -1409,9 +1428,11 @@ pulumi.Output<GetVpcLinkResult> getVpcLinkOutput(
   GetVpcLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:apigateway/getVpcLink:getVpcLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:apigateway/getVpcLink:getVpcLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcLinkResult.fromMap);
 }

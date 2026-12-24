@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The metadata of the cloud environment (Azure/GCP/AWS/OCI...).
-class CloudMetadataResponse {
+class const CloudMetadataResponse({
   /// Specifies the cloud provider (Azure/AWS/GCP...).
-  final pulumi.Input<String> provider;
-
-  /// Creates a new [CloudMetadataResponse].
-  /// [provider] Specifies the cloud provider (Azure/AWS/GCP...).
-  const CloudMetadataResponse({
-    required this.provider,
-  });
-
+  required final pulumi.Input<String> provider,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'provider': provider,
-    };
+    return <String, dynamic>{'provider': provider};
   }
 
-  factory CloudMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return CloudMetadataResponse(
-      provider: pulumi.Input.fromValue(map['provider'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provider: pulumi.decodeInput(map['provider'], pulumi.decodeString),
     );
   }
 }

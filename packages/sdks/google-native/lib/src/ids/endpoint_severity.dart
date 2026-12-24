@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Lowest threat severity that this endpoint will alert on.
-enum EndpointSeverity implements pulumi.PulumiEnum<String> {
+enum EndpointSeverity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   severityUnspecified("SEVERITY_UNSPECIFIED"),
   informational("INFORMATIONAL"),
   low("LOW"),
@@ -9,16 +10,13 @@ enum EndpointSeverity implements pulumi.PulumiEnum<String> {
   high("HIGH"),
   critical("CRITICAL");
 
-  const EndpointSeverity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointSeverity fromValue(String value) {
-    for (final item in EndpointSeverity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointSeverity value: $value');
-  }
+  static EndpointSeverity fromValue(String value) => switch (value) {
+    "SEVERITY_UNSPECIFIED" => .severityUnspecified,
+    "INFORMATIONAL" => .informational,
+    "LOW" => .low,
+    "MEDIUM" => .medium,
+    "HIGH" => .high,
+    "CRITICAL" => .critical,
+    _ => throw ArgumentError('Unknown EndpointSeverity value: $value'),
+  };
 }

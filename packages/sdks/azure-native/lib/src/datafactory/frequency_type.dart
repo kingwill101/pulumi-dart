@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Frequency of period in terms of 'Hour', 'Minute' or 'Second'.
-enum FrequencyType implements pulumi.PulumiEnum<String> {
+enum FrequencyType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   hour("Hour"),
   minute("Minute"),
   second("Second");
 
-  const FrequencyType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FrequencyType fromValue(String value) {
-    for (final item in FrequencyType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FrequencyType value: $value');
-  }
+  static FrequencyType fromValue(String value) => switch (value) {
+    "Hour" => .hour,
+    "Minute" => .minute,
+    "Second" => .second,
+    _ => throw ArgumentError('Unknown FrequencyType value: $value'),
+  };
 }

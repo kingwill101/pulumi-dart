@@ -1,59 +1,70 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'distribution_architecture_containeranalysis_v1beta1.dart';
 import 'version_containeranalysis_v1beta1.dart';
 
 /// This represents a particular channel of distribution for a given package. E.g., Debian's jessie-backports dpkg mirror.
-class DistributionContaineranalysisV1beta1 {
+class const DistributionContaineranalysisV1beta1({
   /// The CPU architecture for which packages in this distribution channel were built.
-  final pulumi.Input<DistributionArchitectureContaineranalysisV1beta1?>? architecture;
+  final pulumi.Input<DistributionArchitectureContaineranalysisV1beta1?>?
+  architecture,
+
   /// The cpe_uri in [CPE format](https://cpe.mitre.org/specification/) denoting the package manager version distributing a package.
-  final pulumi.Input<String> cpeUri;
+  required final pulumi.Input<String> cpeUri,
+
   /// The distribution channel-specific description of this package.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The latest available version of this package in this distribution channel.
-  final pulumi.Input<VersionContaineranalysisV1beta1?>? latestVersion;
+  final pulumi.Input<VersionContaineranalysisV1beta1?>? latestVersion,
+
   /// A freeform string denoting the maintainer of this package.
-  final pulumi.Input<String?>? maintainer;
+  final pulumi.Input<String?>? maintainer,
+
   /// The distribution channel-specific homepage for this package.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [DistributionContaineranalysisV1beta1].
-  /// [architecture] The CPU architecture for which packages in this distribution channel were built.
-  /// [cpeUri] The cpe_uri in [CPE format](https://cpe.mitre.org/specification/) denoting the package manager version distributing a package.
-  /// [description] The distribution channel-specific description of this package.
-  /// [latestVersion] The latest available version of this package in this distribution channel.
-  /// [maintainer] A freeform string denoting the maintainer of this package.
-  /// [url] The distribution channel-specific homepage for this package.
-  const DistributionContaineranalysisV1beta1({
-    this.architecture,
-    required this.cpeUri,
-    this.description,
-    this.latestVersion,
-    this.maintainer,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'architecture': ?pulumi.Input.mapOptionalInputValue<DistributionArchitectureContaineranalysisV1beta1, String>(architecture, (value) => value.wireValue),
+      'architecture':
+          ?pulumi.Input.mapOptionalInputValue<
+            DistributionArchitectureContaineranalysisV1beta1,
+            String
+          >(architecture, (value) => value.wireValue),
       'cpeUri': cpeUri,
       'description': ?description,
-      'latestVersion': ?pulumi.Input.mapOptionalInputValue<VersionContaineranalysisV1beta1, Map<String, dynamic>>(latestVersion, (value) => value.toMap()),
+      'latestVersion':
+          ?pulumi.Input.mapOptionalInputValue<
+            VersionContaineranalysisV1beta1,
+            Map<String, dynamic>
+          >(latestVersion, (value) => value.toMap()),
       'maintainer': ?maintainer,
       'url': ?url,
     };
   }
 
-  factory DistributionContaineranalysisV1beta1.fromMap(Map<String, dynamic> map) {
-    return DistributionContaineranalysisV1beta1(
-      architecture: (() { final guardedValue = map['architecture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DistributionArchitectureContaineranalysisV1beta1.fromValue(guardedValue as String)); })(),
-      cpeUri: pulumi.Input.fromValue(map['cpeUri'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      latestVersion: (() { final guardedValue = map['latestVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VersionContaineranalysisV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      maintainer: (() { final guardedValue = map['maintainer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      architecture: pulumi.decodeEnumOptionalInput(
+        map['architecture'],
+        DistributionArchitectureContaineranalysisV1beta1.fromValue,
+      ),
+      cpeUri: pulumi.decodeInput(map['cpeUri'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      latestVersion: pulumi.decodeOptionalObjectInput(
+        map['latestVersion'],
+        VersionContaineranalysisV1beta1.fromMap,
+      ),
+      maintainer: pulumi.decodeOptionalInput(
+        map['maintainer'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

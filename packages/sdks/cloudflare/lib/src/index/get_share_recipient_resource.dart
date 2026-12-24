@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetShareRecipientResource {
+class const GetShareRecipientResource({
   /// Error from the most recent attempt to apply the resource to the recipient. Empty string when no error has been recorded.
-  final pulumi.Input<String> error;
+  required final pulumi.Input<String> error,
+
   /// Identifier assigned by the service that owns the shared resource.
-  final pulumi.Input<String> resourceId;
+  required final pulumi.Input<String> resourceId,
+
   /// Resource version applied to the recipient, if reconciliation has occurred.
-  final pulumi.Input<int> resourceVersion;
+  required final pulumi.Input<int> resourceVersion,
+
   /// Whether the error is terminal or will be continually retried.
-  final pulumi.Input<bool> terminal;
-
-  /// Creates a new [GetShareRecipientResource].
-  /// [error] Error from the most recent attempt to apply the resource to the recipient. Empty string when no error has been recorded.
-  /// [resourceId] Identifier assigned by the service that owns the shared resource.
-  /// [resourceVersion] Resource version applied to the recipient, if reconciliation has occurred.
-  /// [terminal] Whether the error is terminal or will be continually retried.
-  const GetShareRecipientResource({
-    required this.error,
-    required this.resourceId,
-    required this.resourceVersion,
-    required this.terminal,
-  });
-
+  required final pulumi.Input<bool> terminal,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'error': error,
@@ -33,12 +24,15 @@ class GetShareRecipientResource {
     };
   }
 
-  factory GetShareRecipientResource.fromMap(Map<String, dynamic> map) {
-    return GetShareRecipientResource(
-      error: pulumi.Input.fromValue(map['error'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
-      resourceVersion: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['resourceVersion'])),
-      terminal: pulumi.Input.fromValue(map['terminal'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error: pulumi.decodeInput(map['error'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
+      resourceVersion: pulumi.decodeInput(
+        map['resourceVersion'],
+        pulumi.decodeInt,
+      ),
+      terminal: pulumi.decodeInput(map['terminal'], pulumi.decodeBool),
     );
   }
 }

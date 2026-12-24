@@ -1,114 +1,84 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'portal_timeouts.dart';
 
 /// Input properties used for looking up and filtering Portal resources.
-class PortalState {
+class const PortalState({
   /// Additional encryption context for the customer managed key. Forces replacement if changed.
-  final pulumi.Input<Map<String, String>?>? additionalEncryptionContext;
+  final pulumi.Input<Map<String, String>?>? additionalEncryptionContext,
+
   /// Authentication type for the portal. Valid values: `Standard`, `IAM_Identity_Center`.
-  final pulumi.Input<String?>? authenticationType;
+  final pulumi.Input<String?>? authenticationType,
+
   /// ARN of the browser settings to use for the portal.
-  final pulumi.Input<String?>? browserSettingsArn;
+  final pulumi.Input<String?>? browserSettingsArn,
+
   /// Browser type of the portal.
-  final pulumi.Input<String?>? browserType;
+  final pulumi.Input<String?>? browserType,
+
   /// Creation date of the portal.
-  final pulumi.Input<String?>? creationDate;
+  final pulumi.Input<String?>? creationDate,
+
   /// ARN of the customer managed key. Forces replacement if changed.
-  final pulumi.Input<String?>? customerManagedKey;
+  final pulumi.Input<String?>? customerManagedKey,
+
   /// ARN of the data protection settings associated with the portal.
-  final pulumi.Input<String?>? dataProtectionSettingsArn;
+  final pulumi.Input<String?>? dataProtectionSettingsArn,
+
   /// Display name of the portal.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Instance type for the portal. Valid values: `standard.regular`, `standard.large`.
-  final pulumi.Input<String?>? instanceType;
+  final pulumi.Input<String?>? instanceType,
+
   /// ARN of the IP access settings associated with the portal.
-  final pulumi.Input<String?>? ipAccessSettingsArn;
+  final pulumi.Input<String?>? ipAccessSettingsArn,
+
   /// Maximum number of concurrent sessions for the portal.
-  final pulumi.Input<int?>? maxConcurrentSessions;
+  final pulumi.Input<int?>? maxConcurrentSessions,
+
   /// ARN of the network settings associated with the portal.
-  final pulumi.Input<String?>? networkSettingsArn;
+  final pulumi.Input<String?>? networkSettingsArn,
+
   /// ARN of the portal.
-  final pulumi.Input<String?>? portalArn;
+  final pulumi.Input<String?>? portalArn,
+
   /// Endpoint URL of the portal.
-  final pulumi.Input<String?>? portalEndpoint;
+  final pulumi.Input<String?>? portalEndpoint,
+
   /// Status of the portal.
-  final pulumi.Input<String?>? portalStatus;
+  final pulumi.Input<String?>? portalStatus,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Renderer type of the portal.
-  final pulumi.Input<String?>? rendererType;
+  final pulumi.Input<String?>? rendererType,
+
   /// ARN of the session logger associated with the portal.
-  final pulumi.Input<String?>? sessionLoggerArn;
+  final pulumi.Input<String?>? sessionLoggerArn,
+
   /// Reason for the current status of the portal.
-  final pulumi.Input<String?>? statusReason;
+  final pulumi.Input<String?>? statusReason,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<PortalTimeouts?>? timeouts;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<PortalTimeouts?>? timeouts,
+
   /// ARN of the trust store associated with the portal.
-  final pulumi.Input<String?>? trustStoreArn;
+  final pulumi.Input<String?>? trustStoreArn,
+
   /// ARN of the user access logging settings associated with the portal.
-  final pulumi.Input<String?>? userAccessLoggingSettingsArn;
+  final pulumi.Input<String?>? userAccessLoggingSettingsArn,
+
   /// ARN of the user settings associated with the portal.
-  final pulumi.Input<String?>? userSettingsArn;
-
-  /// Creates a new [PortalState].
-  /// [additionalEncryptionContext] Additional encryption context for the customer managed key. Forces replacement if changed.
-  /// [authenticationType] Authentication type for the portal. Valid values: `Standard`, `IAM_Identity_Center`.
-  /// [browserSettingsArn] ARN of the browser settings to use for the portal.
-  /// [browserType] Browser type of the portal.
-  /// [creationDate] Creation date of the portal.
-  /// [customerManagedKey] ARN of the customer managed key. Forces replacement if changed.
-  /// [dataProtectionSettingsArn] ARN of the data protection settings associated with the portal.
-  /// [displayName] Display name of the portal.
-  /// [instanceType] Instance type for the portal. Valid values: `standard.regular`, `standard.large`.
-  /// [ipAccessSettingsArn] ARN of the IP access settings associated with the portal.
-  /// [maxConcurrentSessions] Maximum number of concurrent sessions for the portal.
-  /// [networkSettingsArn] ARN of the network settings associated with the portal.
-  /// [portalArn] ARN of the portal.
-  /// [portalEndpoint] Endpoint URL of the portal.
-  /// [portalStatus] Status of the portal.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [rendererType] Renderer type of the portal.
-  /// [sessionLoggerArn] ARN of the session logger associated with the portal.
-  /// [statusReason] Reason for the current status of the portal.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  /// [trustStoreArn] ARN of the trust store associated with the portal.
-  /// [userAccessLoggingSettingsArn] ARN of the user access logging settings associated with the portal.
-  /// [userSettingsArn] ARN of the user settings associated with the portal.
-  const PortalState({
-    this.additionalEncryptionContext,
-    this.authenticationType,
-    this.browserSettingsArn,
-    this.browserType,
-    this.creationDate,
-    this.customerManagedKey,
-    this.dataProtectionSettingsArn,
-    this.displayName,
-    this.instanceType,
-    this.ipAccessSettingsArn,
-    this.maxConcurrentSessions,
-    this.networkSettingsArn,
-    this.portalArn,
-    this.portalEndpoint,
-    this.portalStatus,
-    this.region,
-    this.rendererType,
-    this.sessionLoggerArn,
-    this.statusReason,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-    this.trustStoreArn,
-    this.userAccessLoggingSettingsArn,
-    this.userSettingsArn,
-  });
-
+  final pulumi.Input<String?>? userSettingsArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalEncryptionContext': ?additionalEncryptionContext,
@@ -132,40 +102,116 @@ class PortalState {
       'statusReason': ?statusReason,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<PortalTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            PortalTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
       'trustStoreArn': ?trustStoreArn,
       'userAccessLoggingSettingsArn': ?userAccessLoggingSettingsArn,
       'userSettingsArn': ?userSettingsArn,
     };
   }
 
-  factory PortalState.fromMap(Map<String, dynamic> map) {
-    return PortalState(
-      additionalEncryptionContext: (() { final guardedValue = map['additionalEncryptionContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      browserSettingsArn: (() { final guardedValue = map['browserSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      browserType: (() { final guardedValue = map['browserType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customerManagedKey: (() { final guardedValue = map['customerManagedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataProtectionSettingsArn: (() { final guardedValue = map['dataProtectionSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAccessSettingsArn: (() { final guardedValue = map['ipAccessSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxConcurrentSessions: (() { final guardedValue = map['maxConcurrentSessions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      networkSettingsArn: (() { final guardedValue = map['networkSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      portalArn: (() { final guardedValue = map['portalArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      portalEndpoint: (() { final guardedValue = map['portalEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      portalStatus: (() { final guardedValue = map['portalStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rendererType: (() { final guardedValue = map['rendererType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionLoggerArn: (() { final guardedValue = map['sessionLoggerArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusReason: (() { final guardedValue = map['statusReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PortalTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      trustStoreArn: (() { final guardedValue = map['trustStoreArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userAccessLoggingSettingsArn: (() { final guardedValue = map['userAccessLoggingSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userSettingsArn: (() { final guardedValue = map['userSettingsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalEncryptionContext: pulumi.decodeOptionalInput(
+        map['additionalEncryptionContext'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      browserSettingsArn: pulumi.decodeOptionalInput(
+        map['browserSettingsArn'],
+        pulumi.decodeString,
+      ),
+      browserType: pulumi.decodeOptionalInput(
+        map['browserType'],
+        pulumi.decodeString,
+      ),
+      creationDate: pulumi.decodeOptionalInput(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      customerManagedKey: pulumi.decodeOptionalInput(
+        map['customerManagedKey'],
+        pulumi.decodeString,
+      ),
+      dataProtectionSettingsArn: pulumi.decodeOptionalInput(
+        map['dataProtectionSettingsArn'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      ipAccessSettingsArn: pulumi.decodeOptionalInput(
+        map['ipAccessSettingsArn'],
+        pulumi.decodeString,
+      ),
+      maxConcurrentSessions: pulumi.decodeOptionalInput(
+        map['maxConcurrentSessions'],
+        pulumi.decodeInt,
+      ),
+      networkSettingsArn: pulumi.decodeOptionalInput(
+        map['networkSettingsArn'],
+        pulumi.decodeString,
+      ),
+      portalArn: pulumi.decodeOptionalInput(
+        map['portalArn'],
+        pulumi.decodeString,
+      ),
+      portalEndpoint: pulumi.decodeOptionalInput(
+        map['portalEndpoint'],
+        pulumi.decodeString,
+      ),
+      portalStatus: pulumi.decodeOptionalInput(
+        map['portalStatus'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      rendererType: pulumi.decodeOptionalInput(
+        map['rendererType'],
+        pulumi.decodeString,
+      ),
+      sessionLoggerArn: pulumi.decodeOptionalInput(
+        map['sessionLoggerArn'],
+        pulumi.decodeString,
+      ),
+      statusReason: pulumi.decodeOptionalInput(
+        map['statusReason'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        PortalTimeouts.fromMap,
+      ),
+      trustStoreArn: pulumi.decodeOptionalInput(
+        map['trustStoreArn'],
+        pulumi.decodeString,
+      ),
+      userAccessLoggingSettingsArn: pulumi.decodeOptionalInput(
+        map['userAccessLoggingSettingsArn'],
+        pulumi.decodeString,
+      ),
+      userSettingsArn: pulumi.decodeOptionalInput(
+        map['userSettingsArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

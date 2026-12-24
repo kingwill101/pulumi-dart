@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBrokerEngineTypesBrokerEngineTypeEngineVersion {
+class const GetBrokerEngineTypesBrokerEngineTypeEngineVersion({
   /// Name of the engine version.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetBrokerEngineTypesBrokerEngineTypeEngineVersion].
-  /// [name] Name of the engine version.
-  const GetBrokerEngineTypesBrokerEngineTypeEngineVersion({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetBrokerEngineTypesBrokerEngineTypeEngineVersion.fromMap(Map<String, dynamic> map) {
-    return GetBrokerEngineTypesBrokerEngineTypeEngineVersion(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

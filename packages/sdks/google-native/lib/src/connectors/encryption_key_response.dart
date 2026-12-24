@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption Key value.
-class EncryptionKeyResponse {
+class const EncryptionKeyResponse({
   /// The [KMS key name] with which the content of the Operation is encrypted. The expected format: `projects/*/locations/*/keyRings/*/cryptoKeys/*`. Will be empty string if google managed.
-  final pulumi.Input<String> kmsKeyName;
+  required final pulumi.Input<String> kmsKeyName,
+
   /// Type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [EncryptionKeyResponse].
-  /// [kmsKeyName] The [KMS key name] with which the content of the Operation is encrypted. The expected format: `projects/*/locations/*/keyRings/*/cryptoKeys/*`. Will be empty string if google managed.
-  /// [type] Type.
-  const EncryptionKeyResponse({
-    required this.kmsKeyName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-      'type': type,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName, 'type': type};
   }
 
-  factory EncryptionKeyResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionKeyResponse(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

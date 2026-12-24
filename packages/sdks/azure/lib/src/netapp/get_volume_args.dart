@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolume.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_volume_get_volume_args_doc}
-class GetVolumeArgs {
+class const GetVolumeArgs({
   /// The name of the NetApp account where the NetApp pool exists.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the NetApp Volume.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the NetApp pool where the NetApp volume exists.
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The Name of the Resource Group where the NetApp Volume exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Volume security style
-  final pulumi.Input<String?>? securityStyle;
-
-  /// Creates a new [GetVolumeArgs].
-  /// [accountName] The name of the NetApp account where the NetApp pool exists.
-  /// [name] The name of the NetApp Volume.
-  /// [poolName] The name of the NetApp pool where the NetApp volume exists.
-  /// [resourceGroupName] The Name of the Resource Group where the NetApp Volume exists.
-  /// [securityStyle] Volume security style
-  const GetVolumeArgs({
-    required this.accountName,
-    required this.name,
-    required this.poolName,
-    required this.resourceGroupName,
-    this.securityStyle,
-  });
-
+  final pulumi.Input<String?>? securityStyle,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -42,13 +32,19 @@ class GetVolumeArgs {
     };
   }
 
-  factory GetVolumeArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityStyle: (() { final guardedValue = map['securityStyle']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityStyle: pulumi.decodeOptionalInput(
+        map['securityStyle'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_pack_args.dart';
 import 'certificate_pack_certificate.dart';
 import 'certificate_pack_dcv_delegation_record.dart';
@@ -201,32 +202,47 @@ class CertificatePack extends pulumi.CustomResource {
   /// Certificate Authority selected for the order.  For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities).
   /// Available values: "google", "lets*encrypt", "ssl*com".
   late final pulumi.Output<String> certificateAuthority;
+
   /// Array of certificates in this pack.
   late final pulumi.Output<List<CertificatePackCertificate>> certificates;
+
   /// Whether or not to add Cloudflare Branding for the order.  This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true.
   late final pulumi.Output<bool?> cloudflareBranding;
+
   /// DCV Delegation records for domain validation.
-  late final pulumi.Output<List<CertificatePackDcvDelegationRecord>> dcvDelegationRecords;
+  late final pulumi.Output<List<CertificatePackDcvDelegationRecord>>
+  dcvDelegationRecords;
+
   /// Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
   late final pulumi.Output<List<String>> hosts;
+
   /// Identifier of the primary certificate in a pack.
   late final pulumi.Output<String> primaryCertificate;
+
   /// Status of certificate pack.
   /// Available values: "initializing", "pending*validation", "deleted", "pending*issuance", "pending*deployment", "pending*deletion", "pending*expiration", "expired", "active", "initializing*timed*out", "validation*timed*out", "issuance*timed*out", "deployment*timed*out", "deletion*timed*out", "pending*cleanup", "staging*deployment", "staging*active", "deactivating", "inactive", "backup*issued", "holding*deployment".
   late final pulumi.Output<String> status;
+
   /// Type of certificate pack.
   /// Available values: "advanced".
   late final pulumi.Output<String> type;
+
   /// Domain validation errors that have been received by the certificate authority (CA).
-  late final pulumi.Output<List<CertificatePackValidationError>> validationErrors;
+  late final pulumi.Output<List<CertificatePackValidationError>>
+  validationErrors;
+
   /// Validation Method selected for the order.
   /// Available values: "txt", "http", "email".
   late final pulumi.Output<String> validationMethod;
+
   /// Certificates' validation records.
-  late final pulumi.Output<List<CertificatePackValidationRecord>> validationRecords;
+  late final pulumi.Output<List<CertificatePackValidationRecord>>
+  validationRecords;
+
   /// Validity Days selected for the order.
   /// Available values: 14, 30, 90, 365.
   late final pulumi.Output<int> validityDays;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -239,22 +255,63 @@ class CertificatePack extends pulumi.CustomResource {
     CertificatePackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/certificatePack:CertificatePack',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/certificatePack:CertificatePack',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     certificateAuthority = registerOutput<String>('certificateAuthority');
-    certificates = registerOutput<List<CertificatePackCertificate>>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackCertificate>(guardedValue, (value) => CertificatePackCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificates = registerOutput<List<CertificatePackCertificate>>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificatePackCertificate.fromMap),
+      ),
+    );
     cloudflareBranding = registerOutput<bool?>('cloudflareBranding');
-    dcvDelegationRecords = registerOutput<List<CertificatePackDcvDelegationRecord>>('dcvDelegationRecords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackDcvDelegationRecord>(guardedValue, (value) => CertificatePackDcvDelegationRecord.fromMap((value as Map).cast<String, dynamic>())); });
-    hosts = registerOutput<List<String>>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dcvDelegationRecords =
+        registerOutput<List<CertificatePackDcvDelegationRecord>>(
+          'dcvDelegationRecords',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificatePackDcvDelegationRecord.fromMap,
+            ),
+          ),
+        );
+    hosts = registerOutput<List<String>>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryCertificate = registerOutput<String>('primaryCertificate');
     status = registerOutput<String>('status');
     type = registerOutput<String>('type');
-    validationErrors = registerOutput<List<CertificatePackValidationError>>('validationErrors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackValidationError>(guardedValue, (value) => CertificatePackValidationError.fromMap((value as Map).cast<String, dynamic>())); });
+    validationErrors = registerOutput<List<CertificatePackValidationError>>(
+      'validationErrors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificatePackValidationError.fromMap,
+        ),
+      ),
+    );
     validationMethod = registerOutput<String>('validationMethod');
-    validationRecords = registerOutput<List<CertificatePackValidationRecord>>('validationRecords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackValidationRecord>(guardedValue, (value) => CertificatePackValidationRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    validationRecords = registerOutput<List<CertificatePackValidationRecord>>(
+      'validationRecords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificatePackValidationRecord.fromMap,
+        ),
+      ),
+    );
     validityDays = registerOutput<int>('validityDays');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -278,22 +335,63 @@ class CertificatePack extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/certificatePack:CertificatePack',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/certificatePack:CertificatePack',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateAuthority = registerOutput<String>('certificateAuthority');
-    certificates = registerOutput<List<CertificatePackCertificate>>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackCertificate>(guardedValue, (value) => CertificatePackCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificates = registerOutput<List<CertificatePackCertificate>>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificatePackCertificate.fromMap),
+      ),
+    );
     cloudflareBranding = registerOutput<bool?>('cloudflareBranding');
-    dcvDelegationRecords = registerOutput<List<CertificatePackDcvDelegationRecord>>('dcvDelegationRecords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackDcvDelegationRecord>(guardedValue, (value) => CertificatePackDcvDelegationRecord.fromMap((value as Map).cast<String, dynamic>())); });
-    hosts = registerOutput<List<String>>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dcvDelegationRecords =
+        registerOutput<List<CertificatePackDcvDelegationRecord>>(
+          'dcvDelegationRecords',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificatePackDcvDelegationRecord.fromMap,
+            ),
+          ),
+        );
+    hosts = registerOutput<List<String>>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryCertificate = registerOutput<String>('primaryCertificate');
     status = registerOutput<String>('status');
     type = registerOutput<String>('type');
-    validationErrors = registerOutput<List<CertificatePackValidationError>>('validationErrors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackValidationError>(guardedValue, (value) => CertificatePackValidationError.fromMap((value as Map).cast<String, dynamic>())); });
+    validationErrors = registerOutput<List<CertificatePackValidationError>>(
+      'validationErrors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificatePackValidationError.fromMap,
+        ),
+      ),
+    );
     validationMethod = registerOutput<String>('validationMethod');
-    validationRecords = registerOutput<List<CertificatePackValidationRecord>>('validationRecords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackValidationRecord>(guardedValue, (value) => CertificatePackValidationRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    validationRecords = registerOutput<List<CertificatePackValidationRecord>>(
+      'validationRecords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificatePackValidationRecord.fromMap,
+        ),
+      ),
+    );
     validityDays = registerOutput<int>('validityDays');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -308,16 +406,57 @@ class CertificatePack extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     certificateAuthority = registerOutput<String>('certificateAuthority');
-    certificates = registerOutput<List<CertificatePackCertificate>>('certificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackCertificate>(guardedValue, (value) => CertificatePackCertificate.fromMap((value as Map).cast<String, dynamic>())); });
+    certificates = registerOutput<List<CertificatePackCertificate>>(
+      'certificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificatePackCertificate.fromMap),
+      ),
+    );
     cloudflareBranding = registerOutput<bool?>('cloudflareBranding');
-    dcvDelegationRecords = registerOutput<List<CertificatePackDcvDelegationRecord>>('dcvDelegationRecords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackDcvDelegationRecord>(guardedValue, (value) => CertificatePackDcvDelegationRecord.fromMap((value as Map).cast<String, dynamic>())); });
-    hosts = registerOutput<List<String>>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dcvDelegationRecords =
+        registerOutput<List<CertificatePackDcvDelegationRecord>>(
+          'dcvDelegationRecords',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CertificatePackDcvDelegationRecord.fromMap,
+            ),
+          ),
+        );
+    hosts = registerOutput<List<String>>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryCertificate = registerOutput<String>('primaryCertificate');
     status = registerOutput<String>('status');
     type = registerOutput<String>('type');
-    validationErrors = registerOutput<List<CertificatePackValidationError>>('validationErrors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackValidationError>(guardedValue, (value) => CertificatePackValidationError.fromMap((value as Map).cast<String, dynamic>())); });
+    validationErrors = registerOutput<List<CertificatePackValidationError>>(
+      'validationErrors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificatePackValidationError.fromMap,
+        ),
+      ),
+    );
     validationMethod = registerOutput<String>('validationMethod');
-    validationRecords = registerOutput<List<CertificatePackValidationRecord>>('validationRecords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificatePackValidationRecord>(guardedValue, (value) => CertificatePackValidationRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    validationRecords = registerOutput<List<CertificatePackValidationRecord>>(
+      'validationRecords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CertificatePackValidationRecord.fromMap,
+        ),
+      ),
+    );
     validityDays = registerOutput<int>('validityDays');
     zoneId = registerOutput<String>('zoneId');
   }

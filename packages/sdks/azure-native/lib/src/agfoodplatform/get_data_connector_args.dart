@@ -6,37 +6,39 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataConnector.
 /// {@endtemplate}
 /// {@macro pulumi_agfoodplatform_get_data_connector_args_doc}
-class GetDataConnectorArgs {
+class const GetDataConnectorArgs({
   /// Connector name.
-  final pulumi.Input<String> dataConnectorName;
+  required final pulumi.Input<String> dataConnectorName,
+
   /// DataManagerForAgriculture resource name.
-  final pulumi.Input<String> dataManagerForAgricultureResourceName;
+  required final pulumi.Input<String> dataManagerForAgricultureResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataConnectorArgs].
-  /// [dataConnectorName] Connector name.
-  /// [dataManagerForAgricultureResourceName] DataManagerForAgriculture resource name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDataConnectorArgs({
-    required this.dataConnectorName,
-    required this.dataManagerForAgricultureResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataConnectorName': dataConnectorName,
-      'dataManagerForAgricultureResourceName': dataManagerForAgricultureResourceName,
+      'dataManagerForAgricultureResourceName':
+          dataManagerForAgricultureResourceName,
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory GetDataConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataConnectorArgs(
-      dataConnectorName: pulumi.Input.fromValue(map['dataConnectorName'] as String),
-      dataManagerForAgricultureResourceName: pulumi.Input.fromValue(map['dataManagerForAgricultureResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataConnectorName: pulumi.decodeInput(
+        map['dataConnectorName'],
+        pulumi.decodeString,
+      ),
+      dataManagerForAgricultureResourceName: pulumi.decodeInput(
+        map['dataManagerForAgricultureResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

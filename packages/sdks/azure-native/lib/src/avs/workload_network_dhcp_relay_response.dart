@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NSX DHCP Relay
-class WorkloadNetworkDhcpRelayResponse {
+class const WorkloadNetworkDhcpRelayResponse({
   /// Type of DHCP: SERVER or RELAY.
   /// Expected value is 'RELAY'.
-  final pulumi.Input<String> dhcpType;
+  required final pulumi.Input<String> dhcpType,
+
   /// Display name of the DHCP entity.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The provisioning state
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// NSX revision number.
-  final pulumi.Input<double?>? revision;
+  final pulumi.Input<double?>? revision,
+
   /// NSX Segments consuming DHCP.
-  final pulumi.Input<List<String>> segments;
+  required final pulumi.Input<List<String>> segments,
+
   /// DHCP Relay Addresses. Max 3.
-  final pulumi.Input<List<String>?>? serverAddresses;
-
-  /// Creates a new [WorkloadNetworkDhcpRelayResponse].
-  /// [dhcpType] Type of DHCP: SERVER or RELAY.
-  /// [displayName] Display name of the DHCP entity.
-  /// [provisioningState] The provisioning state
-  /// [revision] NSX revision number.
-  /// [segments] NSX Segments consuming DHCP.
-  /// [serverAddresses] DHCP Relay Addresses. Max 3.
-  const WorkloadNetworkDhcpRelayResponse({
-    required this.dhcpType,
-    this.displayName,
-    required this.provisioningState,
-    this.revision,
-    required this.segments,
-    this.serverAddresses,
-  });
-
+  final pulumi.Input<List<String>?>? serverAddresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dhcpType': dhcpType,
@@ -45,14 +34,29 @@ class WorkloadNetworkDhcpRelayResponse {
     };
   }
 
-  factory WorkloadNetworkDhcpRelayResponse.fromMap(Map<String, dynamic> map) {
-    return WorkloadNetworkDhcpRelayResponse(
-      dhcpType: pulumi.Input.fromValue(map['dhcpType'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      segments: pulumi.Input.fromValue((map['segments'] as List).cast<String>()),
-      serverAddresses: (() { final guardedValue = map['serverAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dhcpType: pulumi.decodeInput(map['dhcpType'], pulumi.decodeString),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      revision: pulumi.decodeOptionalInput(
+        map['revision'],
+        pulumi.decodeNumber,
+      ),
+      segments: pulumi.decodeInput(
+        map['segments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serverAddresses: pulumi.decodeOptionalInput(
+        map['serverAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

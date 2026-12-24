@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppTemplateInitContainerEnv {
+class const AppTemplateInitContainerEnv({
   /// The name of the environment variable for the container.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the secret that contains the value for this environment variable.
-  final pulumi.Input<String?>? secretName;
+  final pulumi.Input<String?>? secretName,
+
   /// The value for this environment variable.
   ///
   /// &gt; **Note:** This value is ignored if `secretName` is used
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [AppTemplateInitContainerEnv].
-  /// [name] The name of the environment variable for the container.
-  /// [secretName] The name of the secret that contains the value for this environment variable.
-  /// [value] The value for this environment variable.
-  const AppTemplateInitContainerEnv({
-    required this.name,
-    this.secretName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -30,11 +22,14 @@ class AppTemplateInitContainerEnv {
     };
   }
 
-  factory AppTemplateInitContainerEnv.fromMap(Map<String, dynamic> map) {
-    return AppTemplateInitContainerEnv(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      secretName: (() { final guardedValue = map['secretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      secretName: pulumi.decodeOptionalInput(
+        map['secretName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

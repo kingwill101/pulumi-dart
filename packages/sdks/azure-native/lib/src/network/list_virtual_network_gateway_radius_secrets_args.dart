@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listVirtualNetworkGatewayRadiusSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_network_list_virtual_network_gateway_radius_secrets_args_doc}
-class ListVirtualNetworkGatewayRadiusSecretsArgs {
+class const ListVirtualNetworkGatewayRadiusSecretsArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network gateway.
-  final pulumi.Input<String> virtualNetworkGatewayName;
-
-  /// Creates a new [ListVirtualNetworkGatewayRadiusSecretsArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualNetworkGatewayName] The name of the virtual network gateway.
-  const ListVirtualNetworkGatewayRadiusSecretsArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkGatewayName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkGatewayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListVirtualNetworkGatewayRadiusSecretsArgs {
     };
   }
 
-  factory ListVirtualNetworkGatewayRadiusSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListVirtualNetworkGatewayRadiusSecretsArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkGatewayName: pulumi.Input.fromValue(map['virtualNetworkGatewayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkGatewayName: pulumi.decodeInput(
+        map['virtualNetworkGatewayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

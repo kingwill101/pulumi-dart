@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enumerates the possible values for the status of a messaging entity.
-enum EntityStatus implements pulumi.PulumiEnum<String> {
+enum EntityStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueActive("Active"),
   valueDisabled("Disabled"),
   valueRestoring("Restoring"),
@@ -12,16 +13,16 @@ enum EntityStatus implements pulumi.PulumiEnum<String> {
   valueRenaming("Renaming"),
   valueUnknown("Unknown");
 
-  const EntityStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EntityStatus fromValue(String value) {
-    for (final item in EntityStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EntityStatus value: $value');
-  }
+  static EntityStatus fromValue(String value) => switch (value) {
+    "Active" => .valueActive,
+    "Disabled" => .valueDisabled,
+    "Restoring" => .valueRestoring,
+    "SendDisabled" => .valueSendDisabled,
+    "ReceiveDisabled" => .valueReceiveDisabled,
+    "Creating" => .valueCreating,
+    "Deleting" => .valueDeleting,
+    "Renaming" => .valueRenaming,
+    "Unknown" => .valueUnknown,
+    _ => throw ArgumentError('Unknown EntityStatus value: $value'),
+  };
 }

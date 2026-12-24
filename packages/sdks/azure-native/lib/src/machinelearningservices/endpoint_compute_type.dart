@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] The compute type of the endpoint.
-enum EndpointComputeType implements pulumi.PulumiEnum<String> {
+enum EndpointComputeType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   managed("Managed"),
   kubernetes("Kubernetes"),
   azureMLCompute("AzureMLCompute");
 
-  const EndpointComputeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointComputeType fromValue(String value) {
-    for (final item in EndpointComputeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointComputeType value: $value');
-  }
+  static EndpointComputeType fromValue(String value) => switch (value) {
+    "Managed" => .managed,
+    "Kubernetes" => .kubernetes,
+    "AzureMLCompute" => .azureMLCompute,
+    _ => throw ArgumentError('Unknown EndpointComputeType value: $value'),
+  };
 }

@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeEnrichmentParametersHttpParameters {
-  final pulumi.Input<Map<String, String>?>? headerParameters;
-  final pulumi.Input<String?>? pathParameterValues;
-  final pulumi.Input<Map<String, String>?>? queryStringParameters;
-
-  /// Creates a new [PipeEnrichmentParametersHttpParameters].
-  /// [headerParameters] Optional.
-  /// [pathParameterValues] Optional.
-  /// [queryStringParameters] Optional.
-  const PipeEnrichmentParametersHttpParameters({
-    this.headerParameters,
-    this.pathParameterValues,
-    this.queryStringParameters,
-  });
-
+class const PipeEnrichmentParametersHttpParameters({
+  final pulumi.Input<Map<String, String>?>? headerParameters,
+  final pulumi.Input<String?>? pathParameterValues,
+  final pulumi.Input<Map<String, String>?>? queryStringParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerParameters': ?headerParameters,
@@ -25,11 +15,20 @@ class PipeEnrichmentParametersHttpParameters {
     };
   }
 
-  factory PipeEnrichmentParametersHttpParameters.fromMap(Map<String, dynamic> map) {
-    return PipeEnrichmentParametersHttpParameters(
-      headerParameters: (() { final guardedValue = map['headerParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      pathParameterValues: (() { final guardedValue = map['pathParameterValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryStringParameters: (() { final guardedValue = map['queryStringParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerParameters: pulumi.decodeOptionalInput(
+        map['headerParameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      pathParameterValues: pulumi.decodeOptionalInput(
+        map['pathParameterValues'],
+        pulumi.decodeString,
+      ),
+      queryStringParameters: pulumi.decodeOptionalInput(
+        map['queryStringParameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

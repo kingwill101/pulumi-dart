@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyFileShareRetentionDaily {
+class const PolicyFileShareRetentionDaily({
   /// The number of daily backups to keep. Must be between `1` and `200` (inclusive)
-  final pulumi.Input<int> count;
-
-  /// Creates a new [PolicyFileShareRetentionDaily].
-  /// [count] The number of daily backups to keep. Must be between `1` and `200` (inclusive)
-  const PolicyFileShareRetentionDaily({
-    required this.count,
-  });
-
+  required final pulumi.Input<int> count,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-    };
+    return <String, dynamic>{'count': count};
   }
 
-  factory PolicyFileShareRetentionDaily.fromMap(Map<String, dynamic> map) {
-    return PolicyFileShareRetentionDaily(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(count: pulumi.decodeInput(map['count'], pulumi.decodeInt));
   }
 }

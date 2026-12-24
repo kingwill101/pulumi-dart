@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicies.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_policies_get_policies_args_doc}
-class GetPoliciesArgs {
+class const GetPoliciesArgs({
   /// Type of policies to be returned in the response. Valid values are `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
-  final pulumi.Input<String> filter;
-
-  /// Creates a new [GetPoliciesArgs].
-  /// [filter] Type of policies to be returned in the response. Valid values are `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
-  const GetPoliciesArgs({
-    required this.filter,
-  });
-
+  required final pulumi.Input<String> filter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': filter,
-    };
+    return <String, dynamic>{'filter': filter};
   }
 
-  factory GetPoliciesArgs.fromMap(Map<String, dynamic> map) {
-    return GetPoliciesArgs(
-      filter: pulumi.Input.fromValue(map['filter'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(filter: pulumi.decodeInput(map['filter'], pulumi.decodeString));
   }
 }

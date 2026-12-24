@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the Change Tracking and Inventory service.
-class ChangeTrackingConfigurationResponse {
+class const ChangeTrackingConfigurationResponse({
   /// Log analytics workspace resource ID used by the service.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
-
-  /// Creates a new [ChangeTrackingConfigurationResponse].
-  /// [logAnalyticsWorkspaceId] Log analytics workspace resource ID used by the service.
-  const ChangeTrackingConfigurationResponse({
-    required this.logAnalyticsWorkspaceId,
-  });
-
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logAnalyticsWorkspaceId': logAnalyticsWorkspaceId,
     };
   }
 
-  factory ChangeTrackingConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ChangeTrackingConfigurationResponse(
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

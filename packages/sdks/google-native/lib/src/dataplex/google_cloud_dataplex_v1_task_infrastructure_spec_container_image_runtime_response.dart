@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container Image Runtime Configuration used with Batch execution.
-class GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse {
+class const GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse({
   /// Optional. Container image to use.
-  final pulumi.Input<String> image;
+  required final pulumi.Input<String> image,
+
   /// Optional. A list of Java JARS to add to the classpath. Valid input includes Cloud Storage URIs to Jar binaries. For example, gs://bucket-name/my/path/to/file.jar
-  final pulumi.Input<List<String>> javaJars;
+  required final pulumi.Input<List<String>> javaJars,
+
   /// Optional. Override to common configuration of open source components installed on the Dataproc cluster. The properties to set on daemon config files. Property keys are specified in prefix:property format, for example core:hadoop.tmp.dir. For more information, see Cluster properties (https://cloud.google.com/dataproc/docs/concepts/cluster-properties).
-  final pulumi.Input<Map<String, String>> properties;
+  required final pulumi.Input<Map<String, String>> properties,
+
   /// Optional. A list of python packages to be installed. Valid formats include Cloud Storage URI to a PIP installable library. For example, gs://bucket-name/my/path/to/lib.tar.gz
-  final pulumi.Input<List<String>> pythonPackages;
-
-  /// Creates a new [GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse].
-  /// [image] Optional. Container image to use.
-  /// [javaJars] Optional. A list of Java JARS to add to the classpath. Valid input includes Cloud Storage URIs to Jar binaries. For example, gs://bucket-name/my/path/to/file.jar
-  /// [properties] Optional. Override to common configuration of open source components installed on the Dataproc cluster. The properties to set on daemon config files. Property keys are specified in prefix:property format, for example core:hadoop.tmp.dir. For more information, see Cluster properties (https://cloud.google.com/dataproc/docs/concepts/cluster-properties).
-  /// [pythonPackages] Optional. A list of python packages to be installed. Valid formats include Cloud Storage URI to a PIP installable library. For example, gs://bucket-name/my/path/to/lib.tar.gz
-  const GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse({
-    required this.image,
-    required this.javaJars,
-    required this.properties,
-    required this.pythonPackages,
-  });
-
+  required final pulumi.Input<List<String>> pythonPackages,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'image': image,
@@ -34,12 +25,21 @@ class GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse {
     };
   }
 
-  factory GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDataplexV1TaskInfrastructureSpecContainerImageRuntimeResponse(
-      image: pulumi.Input.fromValue(map['image'] as String),
-      javaJars: pulumi.Input.fromValue((map['javaJars'] as List).cast<String>()),
-      properties: pulumi.Input.fromValue((map['properties'] as Map).cast<String, String>()),
-      pythonPackages: pulumi.Input.fromValue((map['pythonPackages'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      image: pulumi.decodeInput(map['image'], pulumi.decodeString),
+      javaJars: pulumi.decodeInput(
+        map['javaJars'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      properties: pulumi.decodeInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      pythonPackages: pulumi.decodeInput(
+        map['pythonPackages'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

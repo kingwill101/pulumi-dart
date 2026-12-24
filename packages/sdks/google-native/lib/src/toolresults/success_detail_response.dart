@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details for an outcome with a SUCCESS outcome summary. LINT.IfChange
-class SuccessDetailResponse {
+class const SuccessDetailResponse({
   /// If a native process other than the app crashed.
-  final pulumi.Input<bool> otherNativeCrash;
-
-  /// Creates a new [SuccessDetailResponse].
-  /// [otherNativeCrash] If a native process other than the app crashed.
-  const SuccessDetailResponse({
-    required this.otherNativeCrash,
-  });
-
+  required final pulumi.Input<bool> otherNativeCrash,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'otherNativeCrash': otherNativeCrash,
-    };
+    return <String, dynamic>{'otherNativeCrash': otherNativeCrash};
   }
 
-  factory SuccessDetailResponse.fromMap(Map<String, dynamic> map) {
-    return SuccessDetailResponse(
-      otherNativeCrash: pulumi.Input.fromValue(map['otherNativeCrash'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      otherNativeCrash: pulumi.decodeInput(
+        map['otherNativeCrash'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

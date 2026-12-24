@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkGatewayAdvertisedRoutes.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_gateway_advertised_routes_args_doc}
-class GetVirtualNetworkGatewayAdvertisedRoutesArgs {
+class const GetVirtualNetworkGatewayAdvertisedRoutesArgs({
   /// The IP address of the peer.
-  final pulumi.Input<String> peer;
+  required final pulumi.Input<String> peer,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network gateway.
-  final pulumi.Input<String> virtualNetworkGatewayName;
-
-  /// Creates a new [GetVirtualNetworkGatewayAdvertisedRoutesArgs].
-  /// [peer] The IP address of the peer.
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualNetworkGatewayName] The name of the virtual network gateway.
-  const GetVirtualNetworkGatewayAdvertisedRoutesArgs({
-    required this.peer,
-    required this.resourceGroupName,
-    required this.virtualNetworkGatewayName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkGatewayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peer': peer,
@@ -32,11 +24,17 @@ class GetVirtualNetworkGatewayAdvertisedRoutesArgs {
     };
   }
 
-  factory GetVirtualNetworkGatewayAdvertisedRoutesArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayAdvertisedRoutesArgs(
-      peer: pulumi.Input.fromValue(map['peer'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkGatewayName: pulumi.Input.fromValue(map['virtualNetworkGatewayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peer: pulumi.decodeInput(map['peer'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkGatewayName: pulumi.decodeInput(
+        map['virtualNetworkGatewayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

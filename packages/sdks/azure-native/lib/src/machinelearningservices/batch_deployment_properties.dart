@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'batch_pipeline_component_deployment_configuration.dart';
 import 'batch_retry_settings.dart';
 import 'code_configuration.dart';
@@ -10,43 +11,59 @@ import 'deployment_resource_configuration.dart';
 class BatchDeploymentProperties {
   /// Code configuration for the endpoint deployment.
   final pulumi.Input<CodeConfiguration?>? codeConfiguration;
+
   /// Compute target for batch inference operation.
   final pulumi.Input<String?>? compute;
+
   /// Properties relevant to different deployment types.
-  final pulumi.Input<BatchPipelineComponentDeploymentConfiguration?>? deploymentConfiguration;
+  final pulumi.Input<BatchPipelineComponentDeploymentConfiguration?>?
+  deploymentConfiguration;
+
   /// Description of the endpoint deployment.
   final pulumi.Input<String?>? description;
+
   /// ARM resource ID or AssetId of the environment specification for the endpoint deployment.
   final pulumi.Input<String?>? environmentId;
+
   /// Environment variables configuration for the deployment.
   final pulumi.Input<Map<String, String>?>? environmentVariables;
+
   /// Error threshold, if the error count for the entire input goes above this value,
   /// the batch inference will be aborted. Range is [-1, int.MaxValue].
   /// For FileDataset, this value is the count of file failures.
   /// For TabularDataset, this value is the count of record failures.
   /// If set to -1 (the lower bound), all failures during batch inference will be ignored.
   final pulumi.Input<int?>? errorThreshold;
+
   /// Log verbosity for batch inferencing.
   /// Increasing verbosity order for logging is : Warning, Info and Debug.
   /// The default value is Info.
   final pulumi.Input<dynamic>? loggingLevel;
+
   /// Indicates maximum number of parallelism per instance.
   final pulumi.Input<int?>? maxConcurrencyPerInstance;
+
   /// Size of the mini-batch passed to each batch invocation.
   /// For FileDataset, this is the number of files per mini-batch.
   /// For TabularDataset, this is the size of the records in bytes, per mini-batch.
   final pulumi.Input<double?>? miniBatchSize;
+
   /// Reference to the model asset for the endpoint deployment.
   final pulumi.Input<dynamic>? model;
+
   /// Enum to determine how batch inferencing will handle output
   final pulumi.Input<dynamic>? outputAction;
+
   /// Customized output file name for append_row output action.
   final pulumi.Input<String?>? outputFileName;
+
   /// Property dictionary. Properties can be added, but not removed or altered.
   final pulumi.Input<Map<String, String>?>? properties;
+
   /// Indicates compute configuration for the job.
   /// If not provided, will default to the defaults defined in ResourceConfiguration.
   final pulumi.Input<DeploymentResourceConfiguration?>? resources;
+
   /// Retry Settings for the batch inference operation.
   /// If not provided, will default to the defaults defined in BatchRetrySettings.
   final pulumi.Input<BatchRetrySettings?>? retrySettings;
@@ -68,7 +85,7 @@ class BatchDeploymentProperties {
   /// [properties] Property dictionary. Properties can be added, but not removed or altered.
   /// [resources] Indicates compute configuration for the job.
   /// [retrySettings] Retry Settings for the batch inference operation.
-  BatchDeploymentProperties({
+  new({
     this.codeConfiguration,
     this.compute,
     this.deploymentConfiguration,
@@ -85,13 +102,28 @@ class BatchDeploymentProperties {
     this.properties,
     this.resources,
     this.retrySettings,
-  }) : errorThreshold = errorThreshold ?? pulumi.Input.fromValue(-1), loggingLevel = loggingLevel ?? pulumi.Input.fromValue('Info'), maxConcurrencyPerInstance = maxConcurrencyPerInstance ?? pulumi.Input.fromValue(1), miniBatchSize = miniBatchSize ?? pulumi.Input.fromValue(10), outputAction = outputAction ?? pulumi.Input.fromValue('AppendRow'), outputFileName = outputFileName ?? pulumi.Input.fromValue('predictions.csv');
+  }) : errorThreshold = errorThreshold ?? pulumi.Input.fromValue(-1),
+       loggingLevel = loggingLevel ?? pulumi.Input.fromValue('Info'),
+       maxConcurrencyPerInstance =
+           maxConcurrencyPerInstance ?? pulumi.Input.fromValue(1),
+       miniBatchSize = miniBatchSize ?? pulumi.Input.fromValue(10),
+       outputAction = outputAction ?? pulumi.Input.fromValue('AppendRow'),
+       outputFileName =
+           outputFileName ?? pulumi.Input.fromValue('predictions.csv');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'codeConfiguration': ?pulumi.Input.mapOptionalInputValue<CodeConfiguration, Map<String, dynamic>>(codeConfiguration, (value) => value.toMap()),
+      'codeConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            CodeConfiguration,
+            Map<String, dynamic>
+          >(codeConfiguration, (value) => value.toMap()),
       'compute': ?compute,
-      'deploymentConfiguration': ?pulumi.Input.mapOptionalInputValue<BatchPipelineComponentDeploymentConfiguration, Map<String, dynamic>>(deploymentConfiguration, (value) => value.toMap()),
+      'deploymentConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            BatchPipelineComponentDeploymentConfiguration,
+            Map<String, dynamic>
+          >(deploymentConfiguration, (value) => value.toMap()),
       'description': ?description,
       'environmentId': ?environmentId,
       'environmentVariables': ?environmentVariables,
@@ -103,29 +135,79 @@ class BatchDeploymentProperties {
       'outputAction': ?outputAction,
       'outputFileName': ?outputFileName,
       'properties': ?properties,
-      'resources': ?pulumi.Input.mapOptionalInputValue<DeploymentResourceConfiguration, Map<String, dynamic>>(resources, (value) => value.toMap()),
-      'retrySettings': ?pulumi.Input.mapOptionalInputValue<BatchRetrySettings, Map<String, dynamic>>(retrySettings, (value) => value.toMap()),
+      'resources':
+          ?pulumi.Input.mapOptionalInputValue<
+            DeploymentResourceConfiguration,
+            Map<String, dynamic>
+          >(resources, (value) => value.toMap()),
+      'retrySettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            BatchRetrySettings,
+            Map<String, dynamic>
+          >(retrySettings, (value) => value.toMap()),
     };
   }
 
-  factory BatchDeploymentProperties.fromMap(Map<String, dynamic> map) {
-    return BatchDeploymentProperties(
-      codeConfiguration: (() { final guardedValue = map['codeConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CodeConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      compute: (() { final guardedValue = map['compute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentConfiguration: (() { final guardedValue = map['deploymentConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BatchPipelineComponentDeploymentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentId: (() { final guardedValue = map['environmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentVariables: (() { final guardedValue = map['environmentVariables']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      errorThreshold: (() { final guardedValue = map['errorThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      loggingLevel: (() { final guardedValue = map['loggingLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxConcurrencyPerInstance: (() { final guardedValue = map['maxConcurrencyPerInstance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      miniBatchSize: (() { final guardedValue = map['miniBatchSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      model: (() { final guardedValue = map['model']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      outputAction: (() { final guardedValue = map['outputAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      outputFileName: (() { final guardedValue = map['outputFileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DeploymentResourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      retrySettings: (() { final guardedValue = map['retrySettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BatchRetrySettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codeConfiguration: pulumi.decodeOptionalObjectInput(
+        map['codeConfiguration'],
+        CodeConfiguration.fromMap,
+      ),
+      compute: pulumi.decodeOptionalInput(map['compute'], pulumi.decodeString),
+      deploymentConfiguration: pulumi.decodeOptionalObjectInput(
+        map['deploymentConfiguration'],
+        BatchPipelineComponentDeploymentConfiguration.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      environmentId: pulumi.decodeOptionalInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      environmentVariables: pulumi.decodeOptionalInput(
+        map['environmentVariables'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      errorThreshold: pulumi.decodeOptionalInput(
+        map['errorThreshold'],
+        pulumi.decodeInt,
+      ),
+      loggingLevel: pulumi.decodeOptionalInput(
+        map['loggingLevel'],
+        (value) => value,
+      ),
+      maxConcurrencyPerInstance: pulumi.decodeOptionalInput(
+        map['maxConcurrencyPerInstance'],
+        pulumi.decodeInt,
+      ),
+      miniBatchSize: pulumi.decodeOptionalInput(
+        map['miniBatchSize'],
+        pulumi.decodeNumber,
+      ),
+      model: pulumi.decodeOptionalInput(map['model'], (value) => value),
+      outputAction: pulumi.decodeOptionalInput(
+        map['outputAction'],
+        (value) => value,
+      ),
+      outputFileName: pulumi.decodeOptionalInput(
+        map['outputFileName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      resources: pulumi.decodeOptionalObjectInput(
+        map['resources'],
+        DeploymentResourceConfiguration.fromMap,
+      ),
+      retrySettings: pulumi.decodeOptionalObjectInput(
+        map['retrySettings'],
+        BatchRetrySettings.fromMap,
+      ),
     );
   }
 }

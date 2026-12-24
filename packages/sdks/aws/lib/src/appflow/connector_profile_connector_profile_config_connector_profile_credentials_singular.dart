@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsSingular {
+class const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsSingular({
   /// Unique alphanumeric identifier used to authenticate a user, developer, or calling program to your API.
-  final pulumi.Input<String> apiKey;
-
-  /// Creates a new [ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsSingular].
-  /// [apiKey] Unique alphanumeric identifier used to authenticate a user, developer, or calling program to your API.
-  const ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsSingular({
-    required this.apiKey,
-  });
-
+  required final pulumi.Input<String> apiKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiKey': apiKey,
-    };
+    return <String, dynamic>{'apiKey': apiKey};
   }
 
-  factory ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsSingular.fromMap(Map<String, dynamic> map) {
-    return ConnectorProfileConnectorProfileConfigConnectorProfileCredentialsSingular(
-      apiKey: pulumi.Input.fromValue(map['apiKey'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(apiKey: pulumi.decodeInput(map['apiKey'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'turnstile_widget_args.dart';
 import 'turnstile_widget_state.dart';
 
@@ -203,15 +204,19 @@ import 'turnstile_widget_state.dart';
 class TurnstileWidget extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
+
   /// If bot*fight*mode is set to `true`, Cloudflare issues computationally
   /// expensive challenges in response to malicious bots (ENT only).
   late final pulumi.Output<bool> botFightMode;
+
   /// If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance,
   /// this setting can determine the clearance level to be set
   /// Available values: "noClearance", "jschallenge", "managed", "interactive".
   late final pulumi.Output<String> clearanceLevel;
+
   /// When the widget was created.
   late final pulumi.Output<String> createdOn;
+
   /// Origin that created this widget, recorded at creation time and
   /// immutable afterward. Server-derived from the create request; not
   /// client-settable. Omitted from the response for widgets created
@@ -219,29 +224,38 @@ class TurnstileWidget extends pulumi.CustomResource {
   /// Available values: "wrangler", "dashboard", "spin", "api", "unknown".
   late final pulumi.Output<String> deployedVia;
   late final pulumi.Output<List<String>> domains;
+
   /// Return the Ephemeral ID in /siteverify (ENT only).
   late final pulumi.Output<bool> ephemeralId;
+
   /// Origin of the most recent mutation (create, update, delete, or
   /// secret rotation). Server-derived; not client-settable. Omitted for
   /// widgets last mutated before this field existed.
   /// Available values: "wrangler", "dashboard", "spin", "api", "unknown".
   late final pulumi.Output<String> lastModifiedVia;
+
   /// Widget Mode
   /// Available values: "non-interactive", "invisible", "managed".
   late final pulumi.Output<String> mode;
+
   /// When the widget was modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Human readable widget name. Not unique. Cloudflare suggests that you
   /// set this to a meaningful string to make it easier to identify your
   /// widget, and where it is used.
   late final pulumi.Output<String> name;
+
   /// Do not show any Cloudflare branding on the widget (ENT only).
   late final pulumi.Output<bool> offlabel;
+
   /// Region where this widget can be used. This cannot be changed after creation.
   /// Available values: "world", "china".
   late final pulumi.Output<String> region;
+
   /// Secret key for this widget.
   late final pulumi.Output<String> secret;
+
   /// Widget item identifier tag.
   late final pulumi.Output<String> sitekey;
 
@@ -254,18 +268,24 @@ class TurnstileWidget extends pulumi.CustomResource {
     TurnstileWidgetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/turnstileWidget:TurnstileWidget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+         'cloudflare:index/turnstileWidget:TurnstileWidget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['secret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     botFightMode = registerOutput<bool>('botFightMode');
     clearanceLevel = registerOutput<String>('clearanceLevel');
     createdOn = registerOutput<String>('createdOn');
     deployedVia = registerOutput<String>('deployedVia');
-    domains = registerOutput<List<String>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domains = registerOutput<List<String>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ephemeralId = registerOutput<bool>('ephemeralId');
     lastModifiedVia = registerOutput<String>('lastModifiedVia');
     mode = registerOutput<String>('mode');
@@ -296,17 +316,23 @@ class TurnstileWidget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/turnstileWidget:TurnstileWidget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/turnstileWidget:TurnstileWidget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     botFightMode = registerOutput<bool>('botFightMode');
     clearanceLevel = registerOutput<String>('clearanceLevel');
     createdOn = registerOutput<String>('createdOn');
     deployedVia = registerOutput<String>('deployedVia');
-    domains = registerOutput<List<String>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domains = registerOutput<List<String>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ephemeralId = registerOutput<bool>('ephemeralId');
     lastModifiedVia = registerOutput<String>('lastModifiedVia');
     mode = registerOutput<String>('mode');
@@ -325,7 +351,7 @@ class TurnstileWidget extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
@@ -333,12 +359,18 @@ class TurnstileWidget extends pulumi.CustomResource {
     clearanceLevel = registerOutput<String>('clearanceLevel');
     createdOn = registerOutput<String>('createdOn');
     deployedVia = registerOutput<String>('deployedVia');
-    domains = registerOutput<List<String>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domains = registerOutput<List<String>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ephemeralId = registerOutput<bool>('ephemeralId');
     lastModifiedVia = registerOutput<String>('lastModifiedVia');
     mode = registerOutput<String>('mode');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     offlabel = registerOutput<bool>('offlabel');
     region = registerOutput<String>('region');
     secret = registerOutput<String>('secret', isSecret: true);

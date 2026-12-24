@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_integration_account_agreement_args.dart';
 import 'get_integration_account_agreement_result.dart';
 import 'get_integration_account_args.dart';
@@ -80,11 +81,13 @@ pulumi.Output<GetIntegrationAccountResult> getIntegrationAccountOutput(
   GetIntegrationAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountResult.fromMap);
 }
 
 /// Gets an integration account agreement.
@@ -107,15 +110,18 @@ Future<GetIntegrationAccountAgreementResult> getIntegrationAccountAgreement(
   return GetIntegrationAccountAgreementResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountAgreementResult> getIntegrationAccountAgreementOutput(
+pulumi.Output<GetIntegrationAccountAgreementResult>
+getIntegrationAccountAgreementOutput(
   GetIntegrationAccountAgreementArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountAgreement',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountAgreementResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountAgreement',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountAgreementResult.fromMap);
 }
 
 /// Get an assembly for an integration account.
@@ -138,15 +144,18 @@ Future<GetIntegrationAccountAssemblyResult> getIntegrationAccountAssembly(
   return GetIntegrationAccountAssemblyResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountAssemblyResult> getIntegrationAccountAssemblyOutput(
+pulumi.Output<GetIntegrationAccountAssemblyResult>
+getIntegrationAccountAssemblyOutput(
   GetIntegrationAccountAssemblyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountAssembly',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountAssemblyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountAssembly',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountAssemblyResult.fromMap);
 }
 
 /// Get a batch configuration for an integration account.
@@ -156,7 +165,8 @@ pulumi.Output<GetIntegrationAccountAssemblyResult> getIntegrationAccountAssembly
 /// Other available API versions: 2016-06-01, 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_get_integration_account_batch_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIntegrationAccountBatchConfigurationResult> getIntegrationAccountBatchConfiguration(
+Future<GetIntegrationAccountBatchConfigurationResult>
+getIntegrationAccountBatchConfiguration(
   GetIntegrationAccountBatchConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -169,15 +179,18 @@ Future<GetIntegrationAccountBatchConfigurationResult> getIntegrationAccountBatch
   return GetIntegrationAccountBatchConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountBatchConfigurationResult> getIntegrationAccountBatchConfigurationOutput(
+pulumi.Output<GetIntegrationAccountBatchConfigurationResult>
+getIntegrationAccountBatchConfigurationOutput(
   GetIntegrationAccountBatchConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountBatchConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountBatchConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountBatchConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountBatchConfigurationResult.fromMap);
 }
 
 /// Gets an integration account certificate.
@@ -200,15 +213,18 @@ Future<GetIntegrationAccountCertificateResult> getIntegrationAccountCertificate(
   return GetIntegrationAccountCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountCertificateResult> getIntegrationAccountCertificateOutput(
+pulumi.Output<GetIntegrationAccountCertificateResult>
+getIntegrationAccountCertificateOutput(
   GetIntegrationAccountCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountCertificateResult.fromMap);
 }
 
 /// Gets an integration account map.
@@ -235,11 +251,13 @@ pulumi.Output<GetIntegrationAccountMapResult> getIntegrationAccountMapOutput(
   GetIntegrationAccountMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountMapResult.fromMap);
 }
 
 /// Gets an integration account partner.
@@ -262,15 +280,18 @@ Future<GetIntegrationAccountPartnerResult> getIntegrationAccountPartner(
   return GetIntegrationAccountPartnerResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountPartnerResult> getIntegrationAccountPartnerOutput(
+pulumi.Output<GetIntegrationAccountPartnerResult>
+getIntegrationAccountPartnerOutput(
   GetIntegrationAccountPartnerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountPartner',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountPartnerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountPartner',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountPartnerResult.fromMap);
 }
 
 /// Gets an integration account schema.
@@ -293,15 +314,18 @@ Future<GetIntegrationAccountSchemaResult> getIntegrationAccountSchema(
   return GetIntegrationAccountSchemaResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountSchemaResult> getIntegrationAccountSchemaOutput(
+pulumi.Output<GetIntegrationAccountSchemaResult>
+getIntegrationAccountSchemaOutput(
   GetIntegrationAccountSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountSchemaResult.fromMap);
 }
 
 /// Gets an integration account session.
@@ -324,15 +348,18 @@ Future<GetIntegrationAccountSessionResult> getIntegrationAccountSession(
   return GetIntegrationAccountSessionResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationAccountSessionResult> getIntegrationAccountSessionOutput(
+pulumi.Output<GetIntegrationAccountSessionResult>
+getIntegrationAccountSessionOutput(
   GetIntegrationAccountSessionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationAccountSession',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationAccountSessionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationAccountSession',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationAccountSessionResult.fromMap);
 }
 
 /// Gets an integration service environment.
@@ -353,15 +380,18 @@ Future<GetIntegrationServiceEnvironmentResult> getIntegrationServiceEnvironment(
   return GetIntegrationServiceEnvironmentResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationServiceEnvironmentResult> getIntegrationServiceEnvironmentOutput(
+pulumi.Output<GetIntegrationServiceEnvironmentResult>
+getIntegrationServiceEnvironmentOutput(
   GetIntegrationServiceEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationServiceEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationServiceEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationServiceEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationServiceEnvironmentResult.fromMap);
 }
 
 /// Gets the integration service environment managed Api.
@@ -369,7 +399,8 @@ pulumi.Output<GetIntegrationServiceEnvironmentResult> getIntegrationServiceEnvir
 /// Uses Azure REST API version 2019-05-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_get_integration_service_environment_managed_api_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIntegrationServiceEnvironmentManagedApiResult> getIntegrationServiceEnvironmentManagedApi(
+Future<GetIntegrationServiceEnvironmentManagedApiResult>
+getIntegrationServiceEnvironmentManagedApi(
   GetIntegrationServiceEnvironmentManagedApiArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -382,15 +413,18 @@ Future<GetIntegrationServiceEnvironmentManagedApiResult> getIntegrationServiceEn
   return GetIntegrationServiceEnvironmentManagedApiResult.fromMap(result);
 }
 
-pulumi.Output<GetIntegrationServiceEnvironmentManagedApiResult> getIntegrationServiceEnvironmentManagedApiOutput(
+pulumi.Output<GetIntegrationServiceEnvironmentManagedApiResult>
+getIntegrationServiceEnvironmentManagedApiOutput(
   GetIntegrationServiceEnvironmentManagedApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getIntegrationServiceEnvironmentManagedApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntegrationServiceEnvironmentManagedApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getIntegrationServiceEnvironmentManagedApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntegrationServiceEnvironmentManagedApiResult.fromMap);
 }
 
 /// Gets an integration account RosettaNetProcessConfiguration.
@@ -398,7 +432,8 @@ pulumi.Output<GetIntegrationServiceEnvironmentManagedApiResult> getIntegrationSe
 /// Uses Azure REST API version 2016-06-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_get_rosetta_net_process_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRosettaNetProcessConfigurationResult> getRosettaNetProcessConfiguration(
+Future<GetRosettaNetProcessConfigurationResult>
+getRosettaNetProcessConfiguration(
   GetRosettaNetProcessConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -411,15 +446,18 @@ Future<GetRosettaNetProcessConfigurationResult> getRosettaNetProcessConfiguratio
   return GetRosettaNetProcessConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetRosettaNetProcessConfigurationResult> getRosettaNetProcessConfigurationOutput(
+pulumi.Output<GetRosettaNetProcessConfigurationResult>
+getRosettaNetProcessConfigurationOutput(
   GetRosettaNetProcessConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getRosettaNetProcessConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRosettaNetProcessConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getRosettaNetProcessConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRosettaNetProcessConfigurationResult.fromMap);
 }
 
 /// Gets a workflow.
@@ -446,11 +484,13 @@ pulumi.Output<GetWorkflowResult> getWorkflowOutput(
   GetWorkflowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowResult.fromMap);
 }
 
 /// Gets a workflow access key.
@@ -475,11 +515,13 @@ pulumi.Output<GetWorkflowAccessKeyResult> getWorkflowAccessKeyOutput(
   GetWorkflowAccessKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:getWorkflowAccessKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowAccessKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:getWorkflowAccessKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowAccessKeyResult.fromMap);
 }
 
 /// Get the content callback url.
@@ -489,7 +531,8 @@ pulumi.Output<GetWorkflowAccessKeyResult> getWorkflowAccessKeyOutput(
 /// Other available API versions: 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_agreement_content_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountAgreementContentCallbackUrlResult> listIntegrationAccountAgreementContentCallbackUrl(
+Future<ListIntegrationAccountAgreementContentCallbackUrlResult>
+listIntegrationAccountAgreementContentCallbackUrl(
   ListIntegrationAccountAgreementContentCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -499,18 +542,23 @@ Future<ListIntegrationAccountAgreementContentCallbackUrlResult> listIntegrationA
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListIntegrationAccountAgreementContentCallbackUrlResult.fromMap(result);
+  return ListIntegrationAccountAgreementContentCallbackUrlResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListIntegrationAccountAgreementContentCallbackUrlResult> listIntegrationAccountAgreementContentCallbackUrlOutput(
+pulumi.Output<ListIntegrationAccountAgreementContentCallbackUrlResult>
+listIntegrationAccountAgreementContentCallbackUrlOutput(
   ListIntegrationAccountAgreementContentCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountAgreementContentCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountAgreementContentCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountAgreementContentCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountAgreementContentCallbackUrlResult.fromMap);
 }
 
 /// Get the content callback url for an integration account assembly.
@@ -520,7 +568,8 @@ pulumi.Output<ListIntegrationAccountAgreementContentCallbackUrlResult> listInteg
 /// Other available API versions: 2016-06-01, 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_assembly_content_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountAssemblyContentCallbackUrlResult> listIntegrationAccountAssemblyContentCallbackUrl(
+Future<ListIntegrationAccountAssemblyContentCallbackUrlResult>
+listIntegrationAccountAssemblyContentCallbackUrl(
   ListIntegrationAccountAssemblyContentCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -533,15 +582,18 @@ Future<ListIntegrationAccountAssemblyContentCallbackUrlResult> listIntegrationAc
   return ListIntegrationAccountAssemblyContentCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListIntegrationAccountAssemblyContentCallbackUrlResult> listIntegrationAccountAssemblyContentCallbackUrlOutput(
+pulumi.Output<ListIntegrationAccountAssemblyContentCallbackUrlResult>
+listIntegrationAccountAssemblyContentCallbackUrlOutput(
   ListIntegrationAccountAssemblyContentCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountAssemblyContentCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountAssemblyContentCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountAssemblyContentCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountAssemblyContentCallbackUrlResult.fromMap);
 }
 
 /// Gets the integration account callback URL.
@@ -551,7 +603,8 @@ pulumi.Output<ListIntegrationAccountAssemblyContentCallbackUrlResult> listIntegr
 /// Other available API versions: 2015-08-01-preview, 2016-06-01, 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountCallbackUrlResult> listIntegrationAccountCallbackUrl(
+Future<ListIntegrationAccountCallbackUrlResult>
+listIntegrationAccountCallbackUrl(
   ListIntegrationAccountCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -564,15 +617,18 @@ Future<ListIntegrationAccountCallbackUrlResult> listIntegrationAccountCallbackUr
   return ListIntegrationAccountCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListIntegrationAccountCallbackUrlResult> listIntegrationAccountCallbackUrlOutput(
+pulumi.Output<ListIntegrationAccountCallbackUrlResult>
+listIntegrationAccountCallbackUrlOutput(
   ListIntegrationAccountCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountCallbackUrlResult.fromMap);
 }
 
 /// Gets the integration account's Key Vault keys.
@@ -582,7 +638,8 @@ pulumi.Output<ListIntegrationAccountCallbackUrlResult> listIntegrationAccountCal
 /// Other available API versions: 2016-06-01, 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_key_vault_keys_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountKeyVaultKeysResult> listIntegrationAccountKeyVaultKeys(
+Future<ListIntegrationAccountKeyVaultKeysResult>
+listIntegrationAccountKeyVaultKeys(
   ListIntegrationAccountKeyVaultKeysArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -595,15 +652,18 @@ Future<ListIntegrationAccountKeyVaultKeysResult> listIntegrationAccountKeyVaultK
   return ListIntegrationAccountKeyVaultKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListIntegrationAccountKeyVaultKeysResult> listIntegrationAccountKeyVaultKeysOutput(
+pulumi.Output<ListIntegrationAccountKeyVaultKeysResult>
+listIntegrationAccountKeyVaultKeysOutput(
   ListIntegrationAccountKeyVaultKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountKeyVaultKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountKeyVaultKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountKeyVaultKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountKeyVaultKeysResult.fromMap);
 }
 
 /// Get the content callback url.
@@ -613,7 +673,8 @@ pulumi.Output<ListIntegrationAccountKeyVaultKeysResult> listIntegrationAccountKe
 /// Other available API versions: 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_map_content_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountMapContentCallbackUrlResult> listIntegrationAccountMapContentCallbackUrl(
+Future<ListIntegrationAccountMapContentCallbackUrlResult>
+listIntegrationAccountMapContentCallbackUrl(
   ListIntegrationAccountMapContentCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -626,15 +687,18 @@ Future<ListIntegrationAccountMapContentCallbackUrlResult> listIntegrationAccount
   return ListIntegrationAccountMapContentCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListIntegrationAccountMapContentCallbackUrlResult> listIntegrationAccountMapContentCallbackUrlOutput(
+pulumi.Output<ListIntegrationAccountMapContentCallbackUrlResult>
+listIntegrationAccountMapContentCallbackUrlOutput(
   ListIntegrationAccountMapContentCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountMapContentCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountMapContentCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountMapContentCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountMapContentCallbackUrlResult.fromMap);
 }
 
 /// Get the content callback url.
@@ -644,7 +708,8 @@ pulumi.Output<ListIntegrationAccountMapContentCallbackUrlResult> listIntegration
 /// Other available API versions: 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_partner_content_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountPartnerContentCallbackUrlResult> listIntegrationAccountPartnerContentCallbackUrl(
+Future<ListIntegrationAccountPartnerContentCallbackUrlResult>
+listIntegrationAccountPartnerContentCallbackUrl(
   ListIntegrationAccountPartnerContentCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -657,15 +722,18 @@ Future<ListIntegrationAccountPartnerContentCallbackUrlResult> listIntegrationAcc
   return ListIntegrationAccountPartnerContentCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListIntegrationAccountPartnerContentCallbackUrlResult> listIntegrationAccountPartnerContentCallbackUrlOutput(
+pulumi.Output<ListIntegrationAccountPartnerContentCallbackUrlResult>
+listIntegrationAccountPartnerContentCallbackUrlOutput(
   ListIntegrationAccountPartnerContentCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountPartnerContentCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountPartnerContentCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountPartnerContentCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountPartnerContentCallbackUrlResult.fromMap);
 }
 
 /// Get the content callback url.
@@ -675,7 +743,8 @@ pulumi.Output<ListIntegrationAccountPartnerContentCallbackUrlResult> listIntegra
 /// Other available API versions: 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_integration_account_schema_content_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListIntegrationAccountSchemaContentCallbackUrlResult> listIntegrationAccountSchemaContentCallbackUrl(
+Future<ListIntegrationAccountSchemaContentCallbackUrlResult>
+listIntegrationAccountSchemaContentCallbackUrl(
   ListIntegrationAccountSchemaContentCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -688,15 +757,18 @@ Future<ListIntegrationAccountSchemaContentCallbackUrlResult> listIntegrationAcco
   return ListIntegrationAccountSchemaContentCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListIntegrationAccountSchemaContentCallbackUrlResult> listIntegrationAccountSchemaContentCallbackUrlOutput(
+pulumi.Output<ListIntegrationAccountSchemaContentCallbackUrlResult>
+listIntegrationAccountSchemaContentCallbackUrlOutput(
   ListIntegrationAccountSchemaContentCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listIntegrationAccountSchemaContentCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIntegrationAccountSchemaContentCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listIntegrationAccountSchemaContentCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIntegrationAccountSchemaContentCallbackUrlResult.fromMap);
 }
 
 /// Lists secret keys.
@@ -717,15 +789,18 @@ Future<ListWorkflowAccessKeySecretKeysResult> listWorkflowAccessKeySecretKeys(
   return ListWorkflowAccessKeySecretKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkflowAccessKeySecretKeysResult> listWorkflowAccessKeySecretKeysOutput(
+pulumi.Output<ListWorkflowAccessKeySecretKeysResult>
+listWorkflowAccessKeySecretKeysOutput(
   ListWorkflowAccessKeySecretKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowAccessKeySecretKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowAccessKeySecretKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowAccessKeySecretKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowAccessKeySecretKeysResult.fromMap);
 }
 
 /// Get the workflow callback Url.
@@ -752,11 +827,13 @@ pulumi.Output<ListWorkflowCallbackUrlResult> listWorkflowCallbackUrlOutput(
   ListWorkflowCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowCallbackUrlResult.fromMap);
 }
 
 /// Lists a workflow run expression trace.
@@ -766,7 +843,8 @@ pulumi.Output<ListWorkflowCallbackUrlResult> listWorkflowCallbackUrlOutput(
 /// Other available API versions: 2016-06-01, 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_workflow_run_action_expression_traces_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListWorkflowRunActionExpressionTracesResult> listWorkflowRunActionExpressionTraces(
+Future<ListWorkflowRunActionExpressionTracesResult>
+listWorkflowRunActionExpressionTraces(
   ListWorkflowRunActionExpressionTracesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -779,15 +857,18 @@ Future<ListWorkflowRunActionExpressionTracesResult> listWorkflowRunActionExpress
   return ListWorkflowRunActionExpressionTracesResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkflowRunActionExpressionTracesResult> listWorkflowRunActionExpressionTracesOutput(
+pulumi.Output<ListWorkflowRunActionExpressionTracesResult>
+listWorkflowRunActionExpressionTracesOutput(
   ListWorkflowRunActionExpressionTracesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowRunActionExpressionTraces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowRunActionExpressionTracesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowRunActionExpressionTraces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowRunActionExpressionTracesResult.fromMap);
 }
 
 /// Lists a workflow run expression trace.
@@ -797,7 +878,8 @@ pulumi.Output<ListWorkflowRunActionExpressionTracesResult> listWorkflowRunAction
 /// Other available API versions: 2016-06-01, 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_workflow_run_action_repetition_expression_traces_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListWorkflowRunActionRepetitionExpressionTracesResult> listWorkflowRunActionRepetitionExpressionTraces(
+Future<ListWorkflowRunActionRepetitionExpressionTracesResult>
+listWorkflowRunActionRepetitionExpressionTraces(
   ListWorkflowRunActionRepetitionExpressionTracesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -810,15 +892,18 @@ Future<ListWorkflowRunActionRepetitionExpressionTracesResult> listWorkflowRunAct
   return ListWorkflowRunActionRepetitionExpressionTracesResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkflowRunActionRepetitionExpressionTracesResult> listWorkflowRunActionRepetitionExpressionTracesOutput(
+pulumi.Output<ListWorkflowRunActionRepetitionExpressionTracesResult>
+listWorkflowRunActionRepetitionExpressionTracesOutput(
   ListWorkflowRunActionRepetitionExpressionTracesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowRunActionRepetitionExpressionTraces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowRunActionRepetitionExpressionTracesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowRunActionRepetitionExpressionTraces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowRunActionRepetitionExpressionTracesResult.fromMap);
 }
 
 /// Get the callback URL for a workflow trigger.
@@ -841,15 +926,18 @@ Future<ListWorkflowTriggerCallbackUrlResult> listWorkflowTriggerCallbackUrl(
   return ListWorkflowTriggerCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkflowTriggerCallbackUrlResult> listWorkflowTriggerCallbackUrlOutput(
+pulumi.Output<ListWorkflowTriggerCallbackUrlResult>
+listWorkflowTriggerCallbackUrlOutput(
   ListWorkflowTriggerCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowTriggerCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowTriggerCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowTriggerCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowTriggerCallbackUrlResult.fromMap);
 }
 
 /// Get the callback url for a trigger of a workflow version.
@@ -870,15 +958,18 @@ Future<ListWorkflowVersionCallbackUrlResult> listWorkflowVersionCallbackUrl(
   return ListWorkflowVersionCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkflowVersionCallbackUrlResult> listWorkflowVersionCallbackUrlOutput(
+pulumi.Output<ListWorkflowVersionCallbackUrlResult>
+listWorkflowVersionCallbackUrlOutput(
   ListWorkflowVersionCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowVersionCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowVersionCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowVersionCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowVersionCallbackUrlResult.fromMap);
 }
 
 /// Get the callback url for a trigger of a workflow version.
@@ -888,7 +979,8 @@ pulumi.Output<ListWorkflowVersionCallbackUrlResult> listWorkflowVersionCallbackU
 /// Other available API versions: 2018-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native logic [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_logic_list_workflow_version_trigger_callback_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListWorkflowVersionTriggerCallbackUrlResult> listWorkflowVersionTriggerCallbackUrl(
+Future<ListWorkflowVersionTriggerCallbackUrlResult>
+listWorkflowVersionTriggerCallbackUrl(
   ListWorkflowVersionTriggerCallbackUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -901,13 +993,16 @@ Future<ListWorkflowVersionTriggerCallbackUrlResult> listWorkflowVersionTriggerCa
   return ListWorkflowVersionTriggerCallbackUrlResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkflowVersionTriggerCallbackUrlResult> listWorkflowVersionTriggerCallbackUrlOutput(
+pulumi.Output<ListWorkflowVersionTriggerCallbackUrlResult>
+listWorkflowVersionTriggerCallbackUrlOutput(
   ListWorkflowVersionTriggerCallbackUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:logic:listWorkflowVersionTriggerCallbackUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkflowVersionTriggerCallbackUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:logic:listWorkflowVersionTriggerCallbackUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkflowVersionTriggerCallbackUrlResult.fromMap);
 }

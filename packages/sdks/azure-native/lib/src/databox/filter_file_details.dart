@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the filter files to be used for data transfer.
-class FilterFileDetails {
+class const FilterFileDetails({
   /// Path of the file that contains the details of all items to transfer.
-  final pulumi.Input<String> filterFilePath;
+  required final pulumi.Input<String> filterFilePath,
+
   /// Type of the filter file.
-  final pulumi.Input<dynamic> filterFileType;
-
-  /// Creates a new [FilterFileDetails].
-  /// [filterFilePath] Path of the file that contains the details of all items to transfer.
-  /// [filterFileType] Type of the filter file.
-  const FilterFileDetails({
-    required this.filterFilePath,
-    required this.filterFileType,
-  });
-
+  required final pulumi.Input<dynamic> filterFileType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filterFilePath': filterFilePath,
@@ -24,10 +17,16 @@ class FilterFileDetails {
     };
   }
 
-  factory FilterFileDetails.fromMap(Map<String, dynamic> map) {
-    return FilterFileDetails(
-      filterFilePath: pulumi.Input.fromValue(map['filterFilePath'] as String),
-      filterFileType: pulumi.Input.fromValue(map['filterFileType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterFilePath: pulumi.decodeInput(
+        map['filterFilePath'],
+        pulumi.decodeString,
+      ),
+      filterFileType: pulumi.decodeInput(
+        map['filterFileType'],
+        (value) => value,
+      ),
     );
   }
 }

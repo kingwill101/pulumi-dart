@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL image sku.
-enum SqlVmGroupImageSku implements pulumi.PulumiEnum<String> {
+enum SqlVmGroupImageSku(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   developer("Developer"),
   enterprise("Enterprise");
 
-  const SqlVmGroupImageSku(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SqlVmGroupImageSku fromValue(String value) {
-    for (final item in SqlVmGroupImageSku.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SqlVmGroupImageSku value: $value');
-  }
+  static SqlVmGroupImageSku fromValue(String value) => switch (value) {
+    "Developer" => .developer,
+    "Enterprise" => .enterprise,
+    _ => throw ArgumentError('Unknown SqlVmGroupImageSku value: $value'),
+  };
 }

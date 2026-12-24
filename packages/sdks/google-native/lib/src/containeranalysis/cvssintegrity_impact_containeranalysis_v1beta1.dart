@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defined in CVSS v3, CVSS v2
-enum CVSSIntegrityImpactContaineranalysisV1beta1 implements pulumi.PulumiEnum<String> {
+enum CVSSIntegrityImpactContaineranalysisV1beta1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   impactUnspecified("IMPACT_UNSPECIFIED"),
   impactHigh("IMPACT_HIGH"),
   impactLow("IMPACT_LOW"),
@@ -9,16 +11,16 @@ enum CVSSIntegrityImpactContaineranalysisV1beta1 implements pulumi.PulumiEnum<St
   impactPartial("IMPACT_PARTIAL"),
   impactComplete("IMPACT_COMPLETE");
 
-  const CVSSIntegrityImpactContaineranalysisV1beta1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CVSSIntegrityImpactContaineranalysisV1beta1 fromValue(String value) {
-    for (final item in CVSSIntegrityImpactContaineranalysisV1beta1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CVSSIntegrityImpactContaineranalysisV1beta1 value: $value');
-  }
+  static CVSSIntegrityImpactContaineranalysisV1beta1 fromValue(String value) =>
+      switch (value) {
+        "IMPACT_UNSPECIFIED" => .impactUnspecified,
+        "IMPACT_HIGH" => .impactHigh,
+        "IMPACT_LOW" => .impactLow,
+        "IMPACT_NONE" => .impactNone,
+        "IMPACT_PARTIAL" => .impactPartial,
+        "IMPACT_COMPLETE" => .impactComplete,
+        _ => throw ArgumentError(
+          'Unknown CVSSIntegrityImpactContaineranalysisV1beta1 value: $value',
+        ),
+      };
 }

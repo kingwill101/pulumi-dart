@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Next hop.
-class RoutingRuleNextHop {
+class const RoutingRuleNextHop({
   /// Next hop address. Only required if the next hop type is VirtualAppliance.
-  final pulumi.Input<String?>? nextHopAddress;
+  final pulumi.Input<String?>? nextHopAddress,
+
   /// Next hop type.
-  final pulumi.Input<dynamic> nextHopType;
-
-  /// Creates a new [RoutingRuleNextHop].
-  /// [nextHopAddress] Next hop address. Only required if the next hop type is VirtualAppliance.
-  /// [nextHopType] Next hop type.
-  const RoutingRuleNextHop({
-    this.nextHopAddress,
-    required this.nextHopType,
-  });
-
+  required final pulumi.Input<dynamic> nextHopType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextHopAddress': ?nextHopAddress,
@@ -24,10 +17,13 @@ class RoutingRuleNextHop {
     };
   }
 
-  factory RoutingRuleNextHop.fromMap(Map<String, dynamic> map) {
-    return RoutingRuleNextHop(
-      nextHopAddress: (() { final guardedValue = map['nextHopAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextHopType: pulumi.Input.fromValue(map['nextHopType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextHopAddress: pulumi.decodeOptionalInput(
+        map['nextHopAddress'],
+        pulumi.decodeString,
+      ),
+      nextHopType: pulumi.decodeInput(map['nextHopType'], (value) => value),
     );
   }
 }

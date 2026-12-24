@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional details for quota exceeded error for resource quota.
-class QuotaExceededInfoResponse {
+class const QuotaExceededInfoResponse({
   /// The map holding related quota dimensions.
-  final pulumi.Input<Map<String, String>> dimensions;
+  required final pulumi.Input<Map<String, String>> dimensions,
+
   /// Future quota limit being rolled out. The limit's unit depends on the quota type or metric.
-  final pulumi.Input<double> futureLimit;
+  required final pulumi.Input<double> futureLimit,
+
   /// Current effective quota limit. The limit's unit depends on the quota type or metric.
-  final pulumi.Input<double> limit;
+  required final pulumi.Input<double> limit,
+
   /// The name of the quota limit.
-  final pulumi.Input<String> limitName;
+  required final pulumi.Input<String> limitName,
+
   /// The Compute Engine quota metric name.
-  final pulumi.Input<String> metricName;
+  required final pulumi.Input<String> metricName,
+
   /// Rollout status of the future quota limit.
-  final pulumi.Input<String> rolloutStatus;
-
-  /// Creates a new [QuotaExceededInfoResponse].
-  /// [dimensions] The map holding related quota dimensions.
-  /// [futureLimit] Future quota limit being rolled out. The limit's unit depends on the quota type or metric.
-  /// [limit] Current effective quota limit. The limit's unit depends on the quota type or metric.
-  /// [limitName] The name of the quota limit.
-  /// [metricName] The Compute Engine quota metric name.
-  /// [rolloutStatus] Rollout status of the future quota limit.
-  const QuotaExceededInfoResponse({
-    required this.dimensions,
-    required this.futureLimit,
-    required this.limit,
-    required this.limitName,
-    required this.metricName,
-    required this.rolloutStatus,
-  });
-
+  required final pulumi.Input<String> rolloutStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dimensions': dimensions,
@@ -44,14 +33,20 @@ class QuotaExceededInfoResponse {
     };
   }
 
-  factory QuotaExceededInfoResponse.fromMap(Map<String, dynamic> map) {
-    return QuotaExceededInfoResponse(
-      dimensions: pulumi.Input.fromValue((map['dimensions'] as Map).cast<String, String>()),
-      futureLimit: pulumi.Input.fromValue((map['futureLimit'] as num).toDouble()),
-      limit: pulumi.Input.fromValue((map['limit'] as num).toDouble()),
-      limitName: pulumi.Input.fromValue(map['limitName'] as String),
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
-      rolloutStatus: pulumi.Input.fromValue(map['rolloutStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensions: pulumi.decodeInput(
+        map['dimensions'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      futureLimit: pulumi.decodeInput(map['futureLimit'], pulumi.decodeNumber),
+      limit: pulumi.decodeInput(map['limit'], pulumi.decodeNumber),
+      limitName: pulumi.decodeInput(map['limitName'], pulumi.decodeString),
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
+      rolloutStatus: pulumi.decodeInput(
+        map['rolloutStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_aiplatform_v1_encryption_spec.dart';
 import 'index_index_update_method.dart';
 
@@ -8,57 +9,48 @@ import 'index_index_update_method.dart';
 /// The set of arguments for Index.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_index_args_doc}
-class IndexArgs {
+class const IndexArgs({
   /// The description of the Index.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of the Index. The name can be up to 128 characters long and can consist of any UTF-8 characters.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Immutable. Customer-managed encryption key spec for an Index. If set, this Index and all sub-resources of this Index will be secured by this key.
-  final pulumi.Input<GoogleCloudAiplatformV1EncryptionSpec?>? encryptionSpec;
+  final pulumi.Input<GoogleCloudAiplatformV1EncryptionSpec?>? encryptionSpec,
+
   /// Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Immutable. The update method to use with this Index. If not set, BATCH_UPDATE will be used by default.
-  final pulumi.Input<IndexIndexUpdateMethod?>? indexUpdateMethod;
+  final pulumi.Input<IndexIndexUpdateMethod?>? indexUpdateMethod,
+
   /// The labels with user-defined metadata to organize your Indexes. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels.
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? location,
+
   /// An additional information about the Index; the schema of the metadata can be found in metadata_schema.
-  final pulumi.Input<dynamic>? metadata;
+  final pulumi.Input<dynamic>? metadata,
+
   /// Immutable. Points to a YAML file stored on Google Cloud Storage describing additional information about the Index, that is specific to it. Unset if the Index does not have any additional information. The schema is defined as an OpenAPI 3.0.2 [Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.2.md#schemaObject). Note: The URI given on output will be immutable and probably different, including the URI scheme, than the one given on input. The output URI will point to a location where the user only has a read access.
-  final pulumi.Input<String?>? metadataSchemaUri;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [IndexArgs].
-  /// [description] The description of the Index.
-  /// [displayName] The display name of the Index. The name can be up to 128 characters long and can consist of any UTF-8 characters.
-  /// [encryptionSpec] Immutable. Customer-managed encryption key spec for an Index. If set, this Index and all sub-resources of this Index will be secured by this key.
-  /// [etag] Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.
-  /// [indexUpdateMethod] Immutable. The update method to use with this Index. If not set, BATCH_UPDATE will be used by default.
-  /// [labels] The labels with user-defined metadata to organize your Indexes. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels.
-  /// [location] Optional.
-  /// [metadata] An additional information about the Index; the schema of the metadata can be found in metadata_schema.
-  /// [metadataSchemaUri] Immutable. Points to a YAML file stored on Google Cloud Storage describing additional information about the Index, that is specific to it. Unset if the Index does not have any additional information. The schema is defined as an OpenAPI 3.0.2 [Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.0.2.md#schemaObject). Note: The URI given on output will be immutable and probably different, including the URI scheme, than the one given on input. The output URI will point to a location where the user only has a read access.
-  /// [project] Optional.
-  const IndexArgs({
-    this.description,
-    required this.displayName,
-    this.encryptionSpec,
-    this.etag,
-    this.indexUpdateMethod,
-    this.labels,
-    this.location,
-    this.metadata,
-    this.metadataSchemaUri,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? metadataSchemaUri,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
       'displayName': displayName,
-      'encryptionSpec': ?pulumi.Input.mapOptionalInputValue<GoogleCloudAiplatformV1EncryptionSpec, Map<String, dynamic>>(encryptionSpec, (value) => value.toMap()),
+      'encryptionSpec':
+          ?pulumi.Input.mapOptionalInputValue<
+            GoogleCloudAiplatformV1EncryptionSpec,
+            Map<String, dynamic>
+          >(encryptionSpec, (value) => value.toMap()),
       'etag': ?etag,
-      'indexUpdateMethod': ?pulumi.Input.mapOptionalInputValue<IndexIndexUpdateMethod, String>(indexUpdateMethod, (value) => value.wireValue),
+      'indexUpdateMethod':
+          ?pulumi.Input.mapOptionalInputValue<IndexIndexUpdateMethod, String>(
+            indexUpdateMethod,
+            (value) => value.wireValue,
+          ),
       'labels': ?labels,
       'location': ?location,
       'metadata': ?metadata,
@@ -67,18 +59,36 @@ class IndexArgs {
     };
   }
 
-  factory IndexArgs.fromMap(Map<String, dynamic> map) {
-    return IndexArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      encryptionSpec: (() { final guardedValue = map['encryptionSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GoogleCloudAiplatformV1EncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      indexUpdateMethod: (() { final guardedValue = map['indexUpdateMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IndexIndexUpdateMethod.fromValue(guardedValue as String)); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      metadataSchemaUri: (() { final guardedValue = map['metadataSchemaUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      encryptionSpec: pulumi.decodeOptionalObjectInput(
+        map['encryptionSpec'],
+        GoogleCloudAiplatformV1EncryptionSpec.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      indexUpdateMethod: pulumi.decodeEnumOptionalInput(
+        map['indexUpdateMethod'],
+        IndexIndexUpdateMethod.fromValue,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(map['metadata'], (value) => value),
+      metadataSchemaUri: pulumi.decodeOptionalInput(
+        map['metadataSchemaUri'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

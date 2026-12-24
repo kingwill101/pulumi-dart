@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for resources used by Airflow schedulers.
-class SchedulerResourceResponse {
+class const SchedulerResourceResponse({
   /// Optional. The number of schedulers.
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// Optional. CPU request and limit for a single Airflow scheduler replica.
-  final pulumi.Input<double> cpu;
+  required final pulumi.Input<double> cpu,
+
   /// Optional. Memory (GB) request and limit for a single Airflow scheduler replica.
-  final pulumi.Input<double> memoryGb;
+  required final pulumi.Input<double> memoryGb,
+
   /// Optional. Storage (GB) request and limit for a single Airflow scheduler replica.
-  final pulumi.Input<double> storageGb;
-
-  /// Creates a new [SchedulerResourceResponse].
-  /// [count] Optional. The number of schedulers.
-  /// [cpu] Optional. CPU request and limit for a single Airflow scheduler replica.
-  /// [memoryGb] Optional. Memory (GB) request and limit for a single Airflow scheduler replica.
-  /// [storageGb] Optional. Storage (GB) request and limit for a single Airflow scheduler replica.
-  const SchedulerResourceResponse({
-    required this.count,
-    required this.cpu,
-    required this.memoryGb,
-    required this.storageGb,
-  });
-
+  required final pulumi.Input<double> storageGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'count': count,
@@ -34,12 +25,12 @@ class SchedulerResourceResponse {
     };
   }
 
-  factory SchedulerResourceResponse.fromMap(Map<String, dynamic> map) {
-    return SchedulerResourceResponse(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      cpu: pulumi.Input.fromValue((map['cpu'] as num).toDouble()),
-      memoryGb: pulumi.Input.fromValue((map['memoryGb'] as num).toDouble()),
-      storageGb: pulumi.Input.fromValue((map['storageGb'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeNumber),
+      memoryGb: pulumi.decodeInput(map['memoryGb'], pulumi.decodeNumber),
+      storageGb: pulumi.decodeInput(map['storageGb'], pulumi.decodeNumber),
     );
   }
 }

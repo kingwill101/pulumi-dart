@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSharedPrivateLinkResource.
 /// {@endtemplate}
 /// {@macro pulumi_search_get_shared_private_link_resource_args_doc}
-class GetSharedPrivateLinkResourceArgs {
+class const GetSharedPrivateLinkResourceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Azure AI Search service associated with the specified resource group.
-  final pulumi.Input<String> searchServiceName;
+  required final pulumi.Input<String> searchServiceName,
+
   /// The name of the shared private link resource managed by the Azure AI Search service within the specified resource group.
-  final pulumi.Input<String> sharedPrivateLinkResourceName;
-
-  /// Creates a new [GetSharedPrivateLinkResourceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [searchServiceName] The name of the Azure AI Search service associated with the specified resource group.
-  /// [sharedPrivateLinkResourceName] The name of the shared private link resource managed by the Azure AI Search service within the specified resource group.
-  const GetSharedPrivateLinkResourceArgs({
-    required this.resourceGroupName,
-    required this.searchServiceName,
-    required this.sharedPrivateLinkResourceName,
-  });
-
+  required final pulumi.Input<String> sharedPrivateLinkResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetSharedPrivateLinkResourceArgs {
     };
   }
 
-  factory GetSharedPrivateLinkResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSharedPrivateLinkResourceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      searchServiceName: pulumi.Input.fromValue(map['searchServiceName'] as String),
-      sharedPrivateLinkResourceName: pulumi.Input.fromValue(map['sharedPrivateLinkResourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      searchServiceName: pulumi.decodeInput(
+        map['searchServiceName'],
+        pulumi.decodeString,
+      ),
+      sharedPrivateLinkResourceName: pulumi.decodeInput(
+        map['sharedPrivateLinkResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

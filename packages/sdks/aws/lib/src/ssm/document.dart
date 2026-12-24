@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'document_args.dart';
 import 'document_attachments_source.dart';
 import 'document_parameter.dart';
@@ -638,50 +639,73 @@ import 'document_state.dart';
 class Document extends pulumi.CustomResource {
   /// ARN of the document.
   late final pulumi.Output<String> arn;
+
   /// One or more configuration blocks describing attachments sources to a version of a document. See `attachmentsSource` block below for details.
   late final pulumi.Output<List<DocumentAttachmentsSource>?> attachmentsSources;
+
   /// The content for the SSM document in JSON or YAML format. The content of the document must not exceed 64KB. This quota also includes the content specified for input parameters at runtime. We recommend storing the contents for your new document in an external JSON or YAML file and referencing the file in a command.
   late final pulumi.Output<String> content;
+
   /// The date the document was created.
   late final pulumi.Output<String> createdDate;
+
   /// The default version of the document.
   late final pulumi.Output<String> defaultVersion;
+
   /// A description of what the parameter does, how to use it, the default value, and whether or not the parameter is optional.
   late final pulumi.Output<String> description;
+
   /// The format of the document. Valid values: `JSON`, `TEXT`, `YAML`.
   late final pulumi.Output<String?> documentFormat;
+
   /// The type of the document. For a list of valid values, see the [API Reference](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateDocument.html#systemsmanager-CreateDocument-request-DocumentType).
   late final pulumi.Output<String> documentType;
+
   /// The document version.
   late final pulumi.Output<String> documentVersion;
+
   /// The Sha256 or Sha1 hash created by the system when the document was created.
   late final pulumi.Output<String> hash;
+
   /// The hash type of the document. Valid values: `Sha256`, `Sha1`.
   late final pulumi.Output<String> hashType;
+
   /// The latest version of the document.
   late final pulumi.Output<String> latestVersion;
+
   /// The name of the document.
   late final pulumi.Output<String> name;
+
   /// The Amazon Web Services user that created the document.
   late final pulumi.Output<String> owner;
+
   /// One or more configuration blocks describing the parameters for the document. See `parameter` block below for details.
   late final pulumi.Output<List<DocumentParameter>> parameters;
+
   /// Additional permissions to attach to the document. See Permissions below for details.
   late final pulumi.Output<Map<String, String>?> permissions;
+
   /// The list of operating system (OS) platforms compatible with this SSM document. Valid values: `Windows`, `Linux`, `MacOS`.
   late final pulumi.Output<List<String>> platformTypes;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The schema version of the document.
   late final pulumi.Output<String> schemaVersion;
+
   /// The status of the SSM document. Valid values: `Creating`, `Active`, `Updating`, `Deleting`, `Failed`.
   late final pulumi.Output<String> status;
+
   /// A map of tags to assign to the object. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The target type which defines the kinds of resources the document can run on. For example, `/AWS::EC2::Instance`. For a list of valid resource types, see [AWS resource and property types reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html).
   late final pulumi.Output<String?> targetType;
+
   /// The version of the artifact associated with the document. For example, `12.6`. This value is unique across all versions of a document, and can't be changed.
   late final pulumi.Output<String?> versionName;
 
@@ -694,13 +718,20 @@ class Document extends pulumi.CustomResource {
     DocumentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/document:Document',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssm/document:Document',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentsSources = registerOutput<List<DocumentAttachmentsSource>?>('attachmentsSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentAttachmentsSource>(guardedValue, (value) => DocumentAttachmentsSource.fromMap((value as Map).cast<String, dynamic>())); });
+    attachmentsSources = registerOutput<List<DocumentAttachmentsSource>?>(
+      'attachmentsSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DocumentAttachmentsSource.fromMap),
+      ),
+    );
     content = registerOutput<String>('content');
     createdDate = registerOutput<String>('createdDate');
     defaultVersion = registerOutput<String>('defaultVersion');
@@ -713,14 +744,44 @@ class Document extends pulumi.CustomResource {
     latestVersion = registerOutput<String>('latestVersion');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    parameters = registerOutput<List<DocumentParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentParameter>(guardedValue, (value) => DocumentParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    permissions = registerOutput<Map<String, String>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    platformTypes = registerOutput<List<String>>('platformTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    parameters = registerOutput<List<DocumentParameter>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DocumentParameter.fromMap),
+      ),
+    );
+    permissions = registerOutput<Map<String, String>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    platformTypes = registerOutput<List<String>>(
+      'platformTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     schemaVersion = registerOutput<String>('schemaVersion');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetType = registerOutput<String?>('targetType');
     versionName = registerOutput<String?>('versionName');
   }
@@ -744,13 +805,20 @@ class Document extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/document:Document',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/document:Document',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentsSources = registerOutput<List<DocumentAttachmentsSource>?>('attachmentsSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentAttachmentsSource>(guardedValue, (value) => DocumentAttachmentsSource.fromMap((value as Map).cast<String, dynamic>())); });
+    attachmentsSources = registerOutput<List<DocumentAttachmentsSource>?>(
+      'attachmentsSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DocumentAttachmentsSource.fromMap),
+      ),
+    );
     content = registerOutput<String>('content');
     createdDate = registerOutput<String>('createdDate');
     defaultVersion = registerOutput<String>('defaultVersion');
@@ -763,14 +831,44 @@ class Document extends pulumi.CustomResource {
     latestVersion = registerOutput<String>('latestVersion');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    parameters = registerOutput<List<DocumentParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentParameter>(guardedValue, (value) => DocumentParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    permissions = registerOutput<Map<String, String>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    platformTypes = registerOutput<List<String>>('platformTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    parameters = registerOutput<List<DocumentParameter>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DocumentParameter.fromMap),
+      ),
+    );
+    permissions = registerOutput<Map<String, String>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    platformTypes = registerOutput<List<String>>(
+      'platformTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     schemaVersion = registerOutput<String>('schemaVersion');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetType = registerOutput<String?>('targetType');
     versionName = registerOutput<String?>('versionName');
   }
@@ -785,7 +883,14 @@ class Document extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attachmentsSources = registerOutput<List<DocumentAttachmentsSource>?>('attachmentsSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentAttachmentsSource>(guardedValue, (value) => DocumentAttachmentsSource.fromMap((value as Map).cast<String, dynamic>())); });
+    attachmentsSources = registerOutput<List<DocumentAttachmentsSource>?>(
+      'attachmentsSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DocumentAttachmentsSource.fromMap),
+      ),
+    );
     content = registerOutput<String>('content');
     createdDate = registerOutput<String>('createdDate');
     defaultVersion = registerOutput<String>('defaultVersion');
@@ -796,16 +901,46 @@ class Document extends pulumi.CustomResource {
     hash = registerOutput<String>('hash');
     hashType = registerOutput<String>('hashType');
     latestVersion = registerOutput<String>('latestVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    parameters = registerOutput<List<DocumentParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentParameter>(guardedValue, (value) => DocumentParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    permissions = registerOutput<Map<String, String>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    platformTypes = registerOutput<List<String>>('platformTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    parameters = registerOutput<List<DocumentParameter>>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DocumentParameter.fromMap),
+      ),
+    );
+    permissions = registerOutput<Map<String, String>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    platformTypes = registerOutput<List<String>>(
+      'platformTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     schemaVersion = registerOutput<String>('schemaVersion');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetType = registerOutput<String?>('targetType');
     versionName = registerOutput<String?>('versionName');
   }

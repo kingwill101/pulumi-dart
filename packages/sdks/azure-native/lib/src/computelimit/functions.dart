@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_guest_subscription_args.dart';
 import 'get_guest_subscription_result.dart';
 import 'get_shared_limit_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetGuestSubscriptionResult> getGuestSubscriptionOutput(
   GetGuestSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:computelimit:getGuestSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:computelimit:getGuestSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestSubscriptionResult.fromMap);
 }
 
 /// Gets the properties of a compute limit shared by the host subscription with its guest subscriptions.
@@ -59,9 +62,11 @@ pulumi.Output<GetSharedLimitResult> getSharedLimitOutput(
   GetSharedLimitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:computelimit:getSharedLimit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedLimitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:computelimit:getSharedLimit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedLimitResult.fromMap);
 }

@@ -3,34 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering FolderMembership resources.
-class FolderMembershipState {
+class const FolderMembershipState({
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// Identifier for the folder.
-  final pulumi.Input<String?>? folderId;
+  final pulumi.Input<String?>? folderId,
+
   /// ID of the asset (the dashboard, analysis, or dataset).
-  final pulumi.Input<String?>? memberId;
+  final pulumi.Input<String?>? memberId,
+
   /// Type of the member. Valid values are `ANALYSIS`, `DASHBOARD`, and `DATASET`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? memberType;
+  final pulumi.Input<String?>? memberType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [FolderMembershipState].
-  /// [awsAccountId] AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  /// [folderId] Identifier for the folder.
-  /// [memberId] ID of the asset (the dashboard, analysis, or dataset).
-  /// [memberType] Type of the member. Valid values are `ANALYSIS`, `DASHBOARD`, and `DATASET`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const FolderMembershipState({
-    this.awsAccountId,
-    this.folderId,
-    this.memberId,
-    this.memberType,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsAccountId': ?awsAccountId,
@@ -41,13 +31,25 @@ class FolderMembershipState {
     };
   }
 
-  factory FolderMembershipState.fromMap(Map<String, dynamic> map) {
-    return FolderMembershipState(
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folderId: (() { final guardedValue = map['folderId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memberId: (() { final guardedValue = map['memberId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memberType: (() { final guardedValue = map['memberType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      folderId: pulumi.decodeOptionalInput(
+        map['folderId'],
+        pulumi.decodeString,
+      ),
+      memberId: pulumi.decodeOptionalInput(
+        map['memberId'],
+        pulumi.decodeString,
+      ),
+      memberType: pulumi.decodeOptionalInput(
+        map['memberType'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

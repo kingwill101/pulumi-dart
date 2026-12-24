@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification determining how headers are added to requests or responses.
-class HttpHeaderOptionComputeBeta {
+class const HttpHeaderOptionComputeBeta({
   /// The name of the header.
-  final pulumi.Input<String?>? headerName;
+  final pulumi.Input<String?>? headerName,
+
   /// The value of the header to add.
-  final pulumi.Input<String?>? headerValue;
+  final pulumi.Input<String?>? headerValue,
+
   /// If false, headerValue is appended to any values that already exist for the header. If true, headerValue is set for the header, discarding any values that were set for that header. The default value is false.
-  final pulumi.Input<bool?>? replace;
-
-  /// Creates a new [HttpHeaderOptionComputeBeta].
-  /// [headerName] The name of the header.
-  /// [headerValue] The value of the header to add.
-  /// [replace] If false, headerValue is appended to any values that already exist for the header. If true, headerValue is set for the header, discarding any values that were set for that header. The default value is false.
-  const HttpHeaderOptionComputeBeta({
-    this.headerName,
-    this.headerValue,
-    this.replace,
-  });
-
+  final pulumi.Input<bool?>? replace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': ?headerName,
@@ -29,11 +21,17 @@ class HttpHeaderOptionComputeBeta {
     };
   }
 
-  factory HttpHeaderOptionComputeBeta.fromMap(Map<String, dynamic> map) {
-    return HttpHeaderOptionComputeBeta(
-      headerName: (() { final guardedValue = map['headerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerValue: (() { final guardedValue = map['headerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replace: (() { final guardedValue = map['replace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeOptionalInput(
+        map['headerName'],
+        pulumi.decodeString,
+      ),
+      headerValue: pulumi.decodeOptionalInput(
+        map['headerValue'],
+        pulumi.decodeString,
+      ),
+      replace: pulumi.decodeOptionalInput(map['replace'], pulumi.decodeBool),
     );
   }
 }

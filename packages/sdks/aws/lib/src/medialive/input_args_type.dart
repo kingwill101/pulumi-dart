@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'input_destination.dart';
 import 'input_input_device.dart';
 import 'input_media_connect_flow.dart';
@@ -8,87 +9,138 @@ import 'input_source.dart';
 import 'input_vpc.dart';
 
 /// The set of arguments for Input.
-class InputArgsType {
+class const InputArgsType({
   /// Destination settings for PUSH type inputs. See `destinations` Block for more details.
-  final pulumi.Input<List<InputDestination>?>? destinations;
+  final pulumi.Input<List<InputDestination>?>? destinations,
+
   /// Settings for the devices. See `inputDevices` Block for more details.
-  final pulumi.Input<List<InputInputDevice>?>? inputDevices;
+  final pulumi.Input<List<InputInputDevice>?>? inputDevices,
+
   /// List of input security groups.
-  final pulumi.Input<List<String>?>? inputSecurityGroups;
+  final pulumi.Input<List<String>?>? inputSecurityGroups,
+
   /// MediaConnect Flows. See `mediaConnectFlows` Block for more details.
-  final pulumi.Input<List<InputMediaConnectFlow>?>? mediaConnectFlows;
+  final pulumi.Input<List<InputMediaConnectFlow>?>? mediaConnectFlows,
+
   /// Name of the input.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the role this input assumes during and after creation.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Source URLs for a PULL-type input. See `sources` Block for more details.
-  final pulumi.Input<List<InputSource>?>? sources;
+  final pulumi.Input<List<InputSource>?>? sources,
+
   /// Map of tags to assign to the Input. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Type of input that AWS Elemental MediaLive supports.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Settings for a private VPC Input. See `vpc` Block for more details.
-  final pulumi.Input<InputVpc?>? vpc;
-
-  /// Creates a new [InputArgsType].
-  /// [destinations] Destination settings for PUSH type inputs. See `destinations` Block for more details.
-  /// [inputDevices] Settings for the devices. See `inputDevices` Block for more details.
-  /// [inputSecurityGroups] List of input security groups.
-  /// [mediaConnectFlows] MediaConnect Flows. See `mediaConnectFlows` Block for more details.
-  /// [name] Name of the input.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of the role this input assumes during and after creation.
-  /// [sources] Source URLs for a PULL-type input. See `sources` Block for more details.
-  /// [tags] Map of tags to assign to the Input. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [type] Type of input that AWS Elemental MediaLive supports.
-  /// [vpc] Settings for a private VPC Input. See `vpc` Block for more details.
-  const InputArgsType({
-    this.destinations,
-    this.inputDevices,
-    this.inputSecurityGroups,
-    this.mediaConnectFlows,
-    this.name,
-    this.region,
-    this.roleArn,
-    this.sources,
-    this.tags,
-    required this.type,
-    this.vpc,
-  });
-
+  final pulumi.Input<InputVpc?>? vpc,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'destinations': ?pulumi.Input.mapOptionalInputValue<List<InputDestination>, List<Map<String, dynamic>>>(destinations, (value) => pulumi.Input.encodeList<InputDestination, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'inputDevices': ?pulumi.Input.mapOptionalInputValue<List<InputInputDevice>, List<Map<String, dynamic>>>(inputDevices, (value) => pulumi.Input.encodeList<InputInputDevice, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'destinations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InputDestination>,
+            List<Map<String, dynamic>>
+          >(
+            destinations,
+            (value) =>
+                pulumi.Input.encodeList<InputDestination, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'inputDevices':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InputInputDevice>,
+            List<Map<String, dynamic>>
+          >(
+            inputDevices,
+            (value) =>
+                pulumi.Input.encodeList<InputInputDevice, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'inputSecurityGroups': ?inputSecurityGroups,
-      'mediaConnectFlows': ?pulumi.Input.mapOptionalInputValue<List<InputMediaConnectFlow>, List<Map<String, dynamic>>>(mediaConnectFlows, (value) => pulumi.Input.encodeList<InputMediaConnectFlow, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'mediaConnectFlows':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InputMediaConnectFlow>,
+            List<Map<String, dynamic>>
+          >(
+            mediaConnectFlows,
+            (value) =>
+                pulumi.Input.encodeList<
+                  InputMediaConnectFlow,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'region': ?region,
       'roleArn': ?roleArn,
-      'sources': ?pulumi.Input.mapOptionalInputValue<List<InputSource>, List<Map<String, dynamic>>>(sources, (value) => pulumi.Input.encodeList<InputSource, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sources':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InputSource>,
+            List<Map<String, dynamic>>
+          >(
+            sources,
+            (value) =>
+                pulumi.Input.encodeList<InputSource, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'tags': ?tags,
       'type': type,
-      'vpc': ?pulumi.Input.mapOptionalInputValue<InputVpc, Map<String, dynamic>>(vpc, (value) => value.toMap()),
+      'vpc':
+          ?pulumi.Input.mapOptionalInputValue<InputVpc, Map<String, dynamic>>(
+            vpc,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory InputArgsType.fromMap(Map<String, dynamic> map) {
-    return InputArgsType(
-      destinations: (() { final guardedValue = map['destinations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InputDestination>(guardedValue, (value) => InputDestination.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      inputDevices: (() { final guardedValue = map['inputDevices']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InputInputDevice>(guardedValue, (value) => InputInputDevice.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      inputSecurityGroups: (() { final guardedValue = map['inputSecurityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      mediaConnectFlows: (() { final guardedValue = map['mediaConnectFlows']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InputMediaConnectFlow>(guardedValue, (value) => InputMediaConnectFlow.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sources: (() { final guardedValue = map['sources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InputSource>(guardedValue, (value) => InputSource.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      vpc: (() { final guardedValue = map['vpc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InputVpc.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinations: pulumi.decodeOptionalInput(
+        map['destinations'],
+        (value) => pulumi.decodeObjectList(value, InputDestination.fromMap),
+      ),
+      inputDevices: pulumi.decodeOptionalInput(
+        map['inputDevices'],
+        (value) => pulumi.decodeObjectList(value, InputInputDevice.fromMap),
+      ),
+      inputSecurityGroups: pulumi.decodeOptionalInput(
+        map['inputSecurityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      mediaConnectFlows: pulumi.decodeOptionalInput(
+        map['mediaConnectFlows'],
+        (value) =>
+            pulumi.decodeObjectList(value, InputMediaConnectFlow.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      sources: pulumi.decodeOptionalInput(
+        map['sources'],
+        (value) => pulumi.decodeObjectList(value, InputSource.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      vpc: pulumi.decodeOptionalObjectInput(map['vpc'], InputVpc.fromMap),
     );
   }
 }

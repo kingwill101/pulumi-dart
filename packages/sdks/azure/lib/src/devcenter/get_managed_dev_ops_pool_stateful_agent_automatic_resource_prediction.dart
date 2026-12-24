@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedDevOpsPoolStatefulAgentAutomaticResourcePrediction {
+class const GetManagedDevOpsPoolStatefulAgentAutomaticResourcePrediction({
   /// The desired balance between cost and performance.
-  final pulumi.Input<String> predictionPreference;
-
-  /// Creates a new [GetManagedDevOpsPoolStatefulAgentAutomaticResourcePrediction].
-  /// [predictionPreference] The desired balance between cost and performance.
-  const GetManagedDevOpsPoolStatefulAgentAutomaticResourcePrediction({
-    required this.predictionPreference,
-  });
-
+  required final pulumi.Input<String> predictionPreference,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'predictionPreference': predictionPreference,
-    };
+    return <String, dynamic>{'predictionPreference': predictionPreference};
   }
 
-  factory GetManagedDevOpsPoolStatefulAgentAutomaticResourcePrediction.fromMap(Map<String, dynamic> map) {
-    return GetManagedDevOpsPoolStatefulAgentAutomaticResourcePrediction(
-      predictionPreference: pulumi.Input.fromValue(map['predictionPreference'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      predictionPreference: pulumi.decodeInput(
+        map['predictionPreference'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

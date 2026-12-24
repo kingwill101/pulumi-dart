@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeliveryPipelineConditionTargetsPresentCondition {
+class const DeliveryPipelineConditionTargetsPresentCondition({
   /// The list of Target names that are missing. For example, projects/{project_id}/locations/{location_name}/targets/{target_name}.
-  final pulumi.Input<List<String>?>? missingTargets;
+  final pulumi.Input<List<String>?>? missingTargets,
+
   /// True if there aren't any missing Targets.
-  final pulumi.Input<bool?>? status;
+  final pulumi.Input<bool?>? status,
+
   /// Output only. Most recent time at which the pipeline was updated.
-  final pulumi.Input<String?>? updateTime;
-
-  /// Creates a new [DeliveryPipelineConditionTargetsPresentCondition].
-  /// [missingTargets] The list of Target names that are missing. For example, projects/{project_id}/locations/{location_name}/targets/{target_name}.
-  /// [status] True if there aren't any missing Targets.
-  /// [updateTime] Output only. Most recent time at which the pipeline was updated.
-  const DeliveryPipelineConditionTargetsPresentCondition({
-    this.missingTargets,
-    this.status,
-    this.updateTime,
-  });
-
+  final pulumi.Input<String?>? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'missingTargets': ?missingTargets,
@@ -28,11 +20,17 @@ class DeliveryPipelineConditionTargetsPresentCondition {
     };
   }
 
-  factory DeliveryPipelineConditionTargetsPresentCondition.fromMap(Map<String, dynamic> map) {
-    return DeliveryPipelineConditionTargetsPresentCondition(
-      missingTargets: (() { final guardedValue = map['missingTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      missingTargets: pulumi.decodeOptionalInput(
+        map['missingTargets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeBool),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

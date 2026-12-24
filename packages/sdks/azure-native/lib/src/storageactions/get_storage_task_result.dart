@@ -1,72 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity_response.dart';
 import 'storage_task_action_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getStorageTask.
-class GetStorageTaskResult {
+class const GetStorageTaskResult({
   /// The storage task action that is executed
-  final StorageTaskActionResponse? action;
+  final StorageTaskActionResponse? action,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The creation date and time of the storage task in UTC.
-  final String? creationTimeInUtc;
+  final String? creationTimeInUtc,
+
   /// Text that describes the purpose of the storage task
-  final String? description;
+  final String? description,
+
   /// Storage Task is enabled when set to true and disabled when set to false
-  final bool? enabled;
+  final bool? enabled,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The managed service identity of the resource.
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Represents the provisioning state of the storage task.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Storage task version.
-  final double? taskVersion;
+  final double? taskVersion,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetStorageTaskResult].
-  /// [action] The storage task action that is executed
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [creationTimeInUtc] The creation date and time of the storage task in UTC.
-  /// [description] Text that describes the purpose of the storage task
-  /// [enabled] Storage Task is enabled when set to true and disabled when set to false
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [identity] The managed service identity of the resource.
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [provisioningState] Represents the provisioning state of the storage task.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [taskVersion] Storage task version.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetStorageTaskResult({
-    this.action,
-    this.azureApiVersion,
-    this.creationTimeInUtc,
-    this.description,
-    this.enabled,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.systemData,
-    this.tags,
-    this.taskVersion,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action?.toMap(),
@@ -86,22 +69,49 @@ class GetStorageTaskResult {
     };
   }
 
-  factory GetStorageTaskResult.fromMap(Map<String, dynamic> map) {
-    return GetStorageTaskResult(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return StorageTaskActionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationTimeInUtc: (() { final guardedValue = map['creationTimeInUtc']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      taskVersion: (() { final guardedValue = map['taskVersion']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeNullableObject(
+        map['action'],
+        StorageTaskActionResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      creationTimeInUtc: pulumi.decodeOptional(
+        map['creationTimeInUtc'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      taskVersion: pulumi.decodeOptional(
+        map['taskVersion'],
+        pulumi.decodeNumber,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

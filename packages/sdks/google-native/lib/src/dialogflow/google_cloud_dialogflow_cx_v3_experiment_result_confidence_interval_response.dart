@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A confidence interval is a range of possible values for the experiment objective you are trying to measure.
-class GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse {
+class const GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse({
   /// The confidence level used to construct the interval, i.e. there is X% chance that the true value is within this interval.
-  final pulumi.Input<double> confidenceLevel;
+  required final pulumi.Input<double> confidenceLevel,
+
   /// Lower bound of the interval.
-  final pulumi.Input<double> lowerBound;
+  required final pulumi.Input<double> lowerBound,
+
   /// The percent change between an experiment metric's value and the value for its control.
-  final pulumi.Input<double> ratio;
+  required final pulumi.Input<double> ratio,
+
   /// Upper bound of the interval.
-  final pulumi.Input<double> upperBound;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse].
-  /// [confidenceLevel] The confidence level used to construct the interval, i.e. there is X% chance that the true value is within this interval.
-  /// [lowerBound] Lower bound of the interval.
-  /// [ratio] The percent change between an experiment metric's value and the value for its control.
-  /// [upperBound] Upper bound of the interval.
-  const GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse({
-    required this.confidenceLevel,
-    required this.lowerBound,
-    required this.ratio,
-    required this.upperBound,
-  });
-
+  required final pulumi.Input<double> upperBound,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidenceLevel': confidenceLevel,
@@ -34,12 +25,15 @@ class GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse {
     };
   }
 
-  factory GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3ExperimentResultConfidenceIntervalResponse(
-      confidenceLevel: pulumi.Input.fromValue((map['confidenceLevel'] as num).toDouble()),
-      lowerBound: pulumi.Input.fromValue((map['lowerBound'] as num).toDouble()),
-      ratio: pulumi.Input.fromValue((map['ratio'] as num).toDouble()),
-      upperBound: pulumi.Input.fromValue((map['upperBound'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidenceLevel: pulumi.decodeInput(
+        map['confidenceLevel'],
+        pulumi.decodeNumber,
+      ),
+      lowerBound: pulumi.decodeInput(map['lowerBound'], pulumi.decodeNumber),
+      ratio: pulumi.decodeInput(map['ratio'], pulumi.decodeNumber),
+      upperBound: pulumi.decodeInput(map['upperBound'], pulumi.decodeNumber),
     );
   }
 }

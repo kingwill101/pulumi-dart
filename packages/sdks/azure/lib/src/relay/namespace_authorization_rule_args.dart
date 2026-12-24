@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NamespaceAuthorizationRule.
 /// {@endtemplate}
 /// {@macro pulumi_relay_namespace_authorization_rule_namespace_authorization_rule_args_doc}
-class NamespaceAuthorizationRuleArgs {
+class const NamespaceAuthorizationRuleArgs({
   /// Grants listen access to this Authorization Rule. Defaults to `false`.
-  final pulumi.Input<bool?>? listen;
+  final pulumi.Input<bool?>? listen,
+
   /// Grants manage access to this Authorization Rule. When this property is `true` - both `listen` and `send` must be set to `true` too. Defaults to `false`.
-  final pulumi.Input<bool?>? manage;
+  final pulumi.Input<bool?>? manage,
+
   /// The name which should be used for this Azure Relay Namespace Authorization Rule. Changing this forces a new Azure Relay Namespace Authorization Rule to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Name of the Azure Relay Namespace for which this Azure Relay Namespace Authorization Rule will be created. Changing this forces a new Azure Relay Namespace Authorization Rule to be created.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The name of the Resource Group where the Azure Relay Namespace Authorization Rule should exist. Changing this forces a new Azure Relay Namespace Authorization Rule to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Grants send access to this Authorization Rule. Defaults to `false`.
-  final pulumi.Input<bool?>? send;
-
-  /// Creates a new [NamespaceAuthorizationRuleArgs].
-  /// [listen] Grants listen access to this Authorization Rule. Defaults to `false`.
-  /// [manage] Grants manage access to this Authorization Rule. When this property is `true` - both `listen` and `send` must be set to `true` too. Defaults to `false`.
-  /// [name] The name which should be used for this Azure Relay Namespace Authorization Rule. Changing this forces a new Azure Relay Namespace Authorization Rule to be created.
-  /// [namespaceName] Name of the Azure Relay Namespace for which this Azure Relay Namespace Authorization Rule will be created. Changing this forces a new Azure Relay Namespace Authorization Rule to be created.
-  /// [resourceGroupName] The name of the Resource Group where the Azure Relay Namespace Authorization Rule should exist. Changing this forces a new Azure Relay Namespace Authorization Rule to be created.
-  /// [send] Grants send access to this Authorization Rule. Defaults to `false`.
-  const NamespaceAuthorizationRuleArgs({
-    this.listen,
-    this.manage,
-    this.name,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    this.send,
-  });
-
+  final pulumi.Input<bool?>? send,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'listen': ?listen,
@@ -47,14 +36,20 @@ class NamespaceAuthorizationRuleArgs {
     };
   }
 
-  factory NamespaceAuthorizationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceAuthorizationRuleArgs(
-      listen: (() { final guardedValue = map['listen']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      manage: (() { final guardedValue = map['manage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      send: (() { final guardedValue = map['send']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      listen: pulumi.decodeOptionalInput(map['listen'], pulumi.decodeBool),
+      manage: pulumi.decodeOptionalInput(map['manage'], pulumi.decodeBool),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      send: pulumi.decodeOptionalInput(map['send'], pulumi.decodeBool),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the type of the runbook.
-enum RunbookTypeEnum implements pulumi.PulumiEnum<String> {
+enum RunbookTypeEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   script("Script"),
   graph("Graph"),
   powerShellWorkflow("PowerShellWorkflow"),
@@ -13,16 +14,17 @@ enum RunbookTypeEnum implements pulumi.PulumiEnum<String> {
   python("Python"),
   powerShell72("PowerShell72");
 
-  const RunbookTypeEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RunbookTypeEnum fromValue(String value) {
-    for (final item in RunbookTypeEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RunbookTypeEnum value: $value');
-  }
+  static RunbookTypeEnum fromValue(String value) => switch (value) {
+    "Script" => .script,
+    "Graph" => .graph,
+    "PowerShellWorkflow" => .powerShellWorkflow,
+    "PowerShell" => .powerShell,
+    "GraphPowerShellWorkflow" => .graphPowerShellWorkflow,
+    "GraphPowerShell" => .graphPowerShell,
+    "Python2" => .python2,
+    "Python3" => .python3,
+    "Python" => .python,
+    "PowerShell72" => .powerShell72,
+    _ => throw ArgumentError('Unknown RunbookTypeEnum value: $value'),
+  };
 }

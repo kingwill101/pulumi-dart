@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A ShareSubscriptionSynchronization data transfer object.
-class ShareSubscriptionSynchronizationResponse {
+class const ShareSubscriptionSynchronizationResponse({
   /// Synchronization duration
-  final pulumi.Input<int> durationMs;
+  required final pulumi.Input<int> durationMs,
+
   /// End time of synchronization
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// message of Synchronization
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// start time of synchronization
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Raw Status
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Synchronization id
-  final pulumi.Input<String> synchronizationId;
+  required final pulumi.Input<String> synchronizationId,
+
   /// Synchronization Mode
-  final pulumi.Input<String> synchronizationMode;
-
-  /// Creates a new [ShareSubscriptionSynchronizationResponse].
-  /// [durationMs] Synchronization duration
-  /// [endTime] End time of synchronization
-  /// [message] message of Synchronization
-  /// [startTime] start time of synchronization
-  /// [status] Raw Status
-  /// [synchronizationId] Synchronization id
-  /// [synchronizationMode] Synchronization Mode
-  const ShareSubscriptionSynchronizationResponse({
-    required this.durationMs,
-    required this.endTime,
-    required this.message,
-    required this.startTime,
-    required this.status,
-    required this.synchronizationId,
-    required this.synchronizationMode,
-  });
-
+  required final pulumi.Input<String> synchronizationMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'durationMs': durationMs,
@@ -49,15 +37,21 @@ class ShareSubscriptionSynchronizationResponse {
     };
   }
 
-  factory ShareSubscriptionSynchronizationResponse.fromMap(Map<String, dynamic> map) {
-    return ShareSubscriptionSynchronizationResponse(
-      durationMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['durationMs'])),
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      synchronizationId: pulumi.Input.fromValue(map['synchronizationId'] as String),
-      synchronizationMode: pulumi.Input.fromValue(map['synchronizationMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      durationMs: pulumi.decodeInput(map['durationMs'], pulumi.decodeInt),
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      synchronizationId: pulumi.decodeInput(
+        map['synchronizationId'],
+        pulumi.decodeString,
+      ),
+      synchronizationMode: pulumi.decodeInput(
+        map['synchronizationMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

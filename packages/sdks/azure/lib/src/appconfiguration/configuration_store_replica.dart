@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationStoreReplica {
+class const ConfigurationStoreReplica({
   /// The URL of the App Configuration Replica.
-  final pulumi.Input<String?>? endpoint;
+  final pulumi.Input<String?>? endpoint,
+
   /// The ID of the Access Key.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Specifies the supported Azure location where the replica exists.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Specifies the name of the replica.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ConfigurationStoreReplica].
-  /// [endpoint] The URL of the App Configuration Replica.
-  /// [id] The ID of the Access Key.
-  /// [location] Specifies the supported Azure location where the replica exists.
-  /// [name] Specifies the name of the replica.
-  const ConfigurationStoreReplica({
-    this.endpoint,
-    this.id,
-    required this.location,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': ?endpoint,
@@ -33,12 +24,15 @@ class ConfigurationStoreReplica {
     };
   }
 
-  factory ConfigurationStoreReplica.fromMap(Map<String, dynamic> map) {
-    return ConfigurationStoreReplica(
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

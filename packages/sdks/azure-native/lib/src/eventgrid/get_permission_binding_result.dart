@@ -1,56 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getPermissionBinding.
-class GetPermissionBindingResult {
+class const GetPermissionBindingResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The name of the client group resource that the permission is bound to.
   /// The client group needs to be a resource under the same namespace the permission binding is a part of.
-  final String? clientGroupName;
+  final String? clientGroupName,
+
   /// Description for the Permission Binding resource.
-  final String? description;
+  final String? description,
+
   /// Fully qualified identifier of the resource.
-  final String? id;
+  final String? id,
+
   /// Name of the resource.
-  final String? name;
+  final String? name,
+
   /// The allowed permission.
-  final String? permission;
+  final String? permission,
+
   /// Provisioning state of the PermissionBinding resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The system metadata relating to the Event Grid resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The name of the Topic Space resource that the permission is bound to.
   /// The Topic space needs to be a resource under the same namespace the permission binding is a part of.
-  final String? topicSpaceName;
+  final String? topicSpaceName,
+
   /// Type of the resource.
-  final String? type;
-
-  /// Creates a new [GetPermissionBindingResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [clientGroupName] The name of the client group resource that the permission is bound to.
-  /// [description] Description for the Permission Binding resource.
-  /// [id] Fully qualified identifier of the resource.
-  /// [name] Name of the resource.
-  /// [permission] The allowed permission.
-  /// [provisioningState] Provisioning state of the PermissionBinding resource.
-  /// [systemData] The system metadata relating to the Event Grid resource.
-  /// [topicSpaceName] The name of the Topic Space resource that the permission is bound to.
-  /// [type] Type of the resource.
-  const GetPermissionBindingResult({
-    this.azureApiVersion,
-    this.clientGroupName,
-    this.description,
-    this.id,
-    this.name,
-    this.permission,
-    this.provisioningState,
-    this.systemData,
-    this.topicSpaceName,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -66,18 +53,36 @@ class GetPermissionBindingResult {
     };
   }
 
-  factory GetPermissionBindingResult.fromMap(Map<String, dynamic> map) {
-    return GetPermissionBindingResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clientGroupName: (() { final guardedValue = map['clientGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      permission: (() { final guardedValue = map['permission']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      topicSpaceName: (() { final guardedValue = map['topicSpaceName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clientGroupName: pulumi.decodeOptional(
+        map['clientGroupName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      permission: pulumi.decodeOptional(map['permission'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      topicSpaceName: pulumi.decodeOptional(
+        map['topicSpaceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

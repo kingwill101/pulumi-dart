@@ -6,16 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DefaultCatalogProperties {
   /// Specifies the initial Name of default catalog. If not specified, the name of the workspace will be used.
   final pulumi.Input<String?>? initialName;
+
   /// Defines the initial type of the default catalog. Possible values (case-insensitive):  HiveMetastore, UnityCatalog
   final pulumi.Input<dynamic>? initialType;
 
   /// Creates a new [DefaultCatalogProperties].
   /// [initialName] Specifies the initial Name of default catalog. If not specified, the name of the workspace will be used.
   /// [initialType] Defines the initial type of the default catalog. Possible values (case-insensitive):  HiveMetastore, UnityCatalog
-  DefaultCatalogProperties({
-    this.initialName,
-    pulumi.Input<dynamic>? initialType,
-  }) : initialType = initialType ?? pulumi.Input.fromValue('HiveMetastore');
+  new({this.initialName, pulumi.Input<dynamic>? initialType})
+    : initialType = initialType ?? pulumi.Input.fromValue('HiveMetastore');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +23,16 @@ class DefaultCatalogProperties {
     };
   }
 
-  factory DefaultCatalogProperties.fromMap(Map<String, dynamic> map) {
-    return DefaultCatalogProperties(
-      initialName: (() { final guardedValue = map['initialName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      initialType: (() { final guardedValue = map['initialType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      initialName: pulumi.decodeOptionalInput(
+        map['initialName'],
+        pulumi.decodeString,
+      ),
+      initialType: pulumi.decodeOptionalInput(
+        map['initialType'],
+        (value) => value,
+      ),
     );
   }
 }

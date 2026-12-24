@@ -1,30 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tool_data_store_tool_data_store_source_data_store_connector_config.dart';
 
-class ToolDataStoreToolDataStoreSourceDataStore {
+class const ToolDataStoreToolDataStoreSourceDataStore({
   /// (Output)
   /// The connector config for the data store connection.
   /// Structure is documented below.
-  final pulumi.Input<List<ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig>?>? connectorConfigs;
+  final pulumi.Input<
+    List<ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig>?
+  >?
+  connectorConfigs,
+
   /// (Output)
   /// Timestamp when the data store was created.
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// (Output)
   /// The display name of the data store.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// (Output)
   /// The document processing mode for the data store connection.
   /// Only set for PUBLIC_WEB and UNSTRUCTURED data stores.
   /// Possible values:
   /// DOCUMENTS
   /// CHUNKS
-  final pulumi.Input<String?>? documentProcessingMode;
+  final pulumi.Input<String?>? documentProcessingMode,
+
   /// Full resource name of the DataStore.
   /// Format:
   /// `projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}`
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// (Output)
   /// The type of the data store. This field is readonly and populated by the
   /// server.
@@ -36,27 +45,22 @@ class ToolDataStoreToolDataStoreSourceDataStore {
   ///
   ///
   /// &lt;a name="nestedDataStoreToolEngineSourceDataStoreSourcesDataStoreConnectorConfig"&gt;&lt;/a&gt;The `connectorConfig` block contains:
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ToolDataStoreToolDataStoreSourceDataStore].
-  /// [connectorConfigs] (Output)
-  /// [createTime] (Output)
-  /// [displayName] (Output)
-  /// [documentProcessingMode] (Output)
-  /// [name] Full resource name of the DataStore.
-  /// [type] (Output)
-  const ToolDataStoreToolDataStoreSourceDataStore({
-    this.connectorConfigs,
-    this.createTime,
-    this.displayName,
-    this.documentProcessingMode,
-    required this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'connectorConfigs': ?pulumi.Input.mapOptionalInputValue<List<ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig>, List<Map<String, dynamic>>>(connectorConfigs, (value) => pulumi.Input.encodeList<ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'connectorConfigs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig>,
+            List<Map<String, dynamic>>
+          >(
+            connectorConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'createTime': ?createTime,
       'displayName': ?displayName,
       'documentProcessingMode': ?documentProcessingMode,
@@ -65,14 +69,29 @@ class ToolDataStoreToolDataStoreSourceDataStore {
     };
   }
 
-  factory ToolDataStoreToolDataStoreSourceDataStore.fromMap(Map<String, dynamic> map) {
-    return ToolDataStoreToolDataStoreSourceDataStore(
-      connectorConfigs: (() { final guardedValue = map['connectorConfigs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig>(guardedValue, (value) => ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      documentProcessingMode: (() { final guardedValue = map['documentProcessingMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorConfigs: pulumi.decodeOptionalInput(
+        map['connectorConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ToolDataStoreToolDataStoreSourceDataStoreConnectorConfig.fromMap,
+        ),
+      ),
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      documentProcessingMode: pulumi.decodeOptionalInput(
+        map['documentProcessingMode'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

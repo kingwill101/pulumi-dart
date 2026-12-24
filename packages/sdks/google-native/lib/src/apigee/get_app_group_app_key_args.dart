@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAppGroupAppKey.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_app_group_app_key_args_doc}
-class GetAppGroupAppKeyArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String> appgroupId;
-  final pulumi.Input<String> keyId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetAppGroupAppKeyArgs].
-  /// [appId] Required.
-  /// [appgroupId] Required.
-  /// [keyId] Required.
-  /// [organizationId] Required.
-  const GetAppGroupAppKeyArgs({
-    required this.appId,
-    required this.appgroupId,
-    required this.keyId,
-    required this.organizationId,
-  });
-
+class const GetAppGroupAppKeyArgs({
+  required final pulumi.Input<String> appId,
+  required final pulumi.Input<String> appgroupId,
+  required final pulumi.Input<String> keyId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -33,12 +21,15 @@ class GetAppGroupAppKeyArgs {
     };
   }
 
-  factory GetAppGroupAppKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAppGroupAppKeyArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      appgroupId: pulumi.Input.fromValue(map['appgroupId'] as String),
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      appgroupId: pulumi.decodeInput(map['appgroupId'], pulumi.decodeString),
+      keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties for Helm operator.
-class HelmOperatorProperties {
+class const HelmOperatorProperties({
   /// Values override for the operator Helm chart.
-  final pulumi.Input<String?>? chartValues;
+  final pulumi.Input<String?>? chartValues,
+
   /// Version of the operator Helm chart.
-  final pulumi.Input<String?>? chartVersion;
-
-  /// Creates a new [HelmOperatorProperties].
-  /// [chartValues] Values override for the operator Helm chart.
-  /// [chartVersion] Version of the operator Helm chart.
-  const HelmOperatorProperties({
-    this.chartValues,
-    this.chartVersion,
-  });
-
+  final pulumi.Input<String?>? chartVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'chartValues': ?chartValues,
@@ -24,10 +17,16 @@ class HelmOperatorProperties {
     };
   }
 
-  factory HelmOperatorProperties.fromMap(Map<String, dynamic> map) {
-    return HelmOperatorProperties(
-      chartValues: (() { final guardedValue = map['chartValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      chartVersion: (() { final guardedValue = map['chartVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chartValues: pulumi.decodeOptionalInput(
+        map['chartValues'],
+        pulumi.decodeString,
+      ),
+      chartVersion: pulumi.decodeOptionalInput(
+        map['chartVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJob.
 /// {@endtemplate}
 /// {@macro pulumi_streamanalytics_get_job_get_job_args_doc}
-class GetJobArgs {
+class const GetJobArgs({
   /// Specifies the name of the Stream Analytics Job.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Stream Analytics Job is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetJobArgs].
-  /// [name] Specifies the name of the Stream Analytics Job.
-  /// [resourceGroupName] Specifies the name of the resource group the Stream Analytics Job is located in.
-  const GetJobArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetJobArgs {
     };
   }
 
-  factory GetJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetJobArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

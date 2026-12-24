@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Batch provisioning support.
-class ResourceTypeRegistrationPropertiesResourceManagementOptionsBatchProvisioningSupport {
+class const ResourceTypeRegistrationPropertiesResourceManagementOptionsBatchProvisioningSupport({
   /// Supported operations.
-  final pulumi.Input<dynamic>? supportedOperations;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesResourceManagementOptionsBatchProvisioningSupport].
-  /// [supportedOperations] Supported operations.
-  const ResourceTypeRegistrationPropertiesResourceManagementOptionsBatchProvisioningSupport({
-    this.supportedOperations,
-  });
-
+  final pulumi.Input<dynamic>? supportedOperations,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'supportedOperations': ?supportedOperations,
-    };
+    return <String, dynamic>{'supportedOperations': ?supportedOperations};
   }
 
-  factory ResourceTypeRegistrationPropertiesResourceManagementOptionsBatchProvisioningSupport.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesResourceManagementOptionsBatchProvisioningSupport(
-      supportedOperations: (() { final guardedValue = map['supportedOperations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      supportedOperations: pulumi.decodeOptionalInput(
+        map['supportedOperations'],
+        (value) => value,
+      ),
     );
   }
 }

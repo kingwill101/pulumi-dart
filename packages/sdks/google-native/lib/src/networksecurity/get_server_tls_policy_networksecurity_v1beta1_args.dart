@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerTlsPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_v1beta1_get_server_tls_policy_networksecurity_v1beta1_args_doc}
-class GetServerTlsPolicyNetworksecurityV1beta1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serverTlsPolicyId;
-
-  /// Creates a new [GetServerTlsPolicyNetworksecurityV1beta1Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [serverTlsPolicyId] Required.
-  const GetServerTlsPolicyNetworksecurityV1beta1Args({
-    required this.location,
-    this.project,
-    required this.serverTlsPolicyId,
-  });
-
+class const GetServerTlsPolicyNetworksecurityV1beta1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serverTlsPolicyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetServerTlsPolicyNetworksecurityV1beta1Args {
     };
   }
 
-  factory GetServerTlsPolicyNetworksecurityV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetServerTlsPolicyNetworksecurityV1beta1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverTlsPolicyId: pulumi.Input.fromValue(map['serverTlsPolicyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serverTlsPolicyId: pulumi.decodeInput(
+        map['serverTlsPolicyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

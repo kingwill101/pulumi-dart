@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouteTable.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_route_table_get_route_table_args_doc}
-class GetRouteTableArgs {
+class const GetRouteTableArgs({
   /// The name of the Route Table.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group in which the Route Table exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRouteTableArgs].
-  /// [name] The name of the Route Table.
-  /// [resourceGroupName] The name of the Resource Group in which the Route Table exists.
-  const GetRouteTableArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetRouteTableArgs {
     };
   }
 
-  factory GetRouteTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouteTableArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

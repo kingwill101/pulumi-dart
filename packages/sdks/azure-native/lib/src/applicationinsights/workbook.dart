@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'workbook_args.dart';
 import 'workbook_resource_identity_response.dart';
@@ -226,40 +227,58 @@ import 'workbook_resource_identity_response.dart';
 class Workbook extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Workbook category, as defined by the user at creation time.
   late final pulumi.Output<String> category;
+
   /// The description of the workbook.
   late final pulumi.Output<String?> description;
+
   /// The user-defined name (display name) of the workbook.
   late final pulumi.Output<String> displayName;
+
   /// Resource etag
   late final pulumi.Output<String?> etag;
+
   /// Identity used for BYOS
   late final pulumi.Output<WorkbookResourceIdentityResponse?> identity;
+
   /// The kind of workbook. Only valid value is shared.
   late final pulumi.Output<String?> kind;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The unique revision id for this workbook definition
   late final pulumi.Output<String> revision;
+
   /// Configuration of this particular workbook. Configuration data is a string containing valid JSON
   late final pulumi.Output<String> serializedData;
+
   /// ResourceId for a source resource.
   late final pulumi.Output<String?> sourceId;
+
   /// The resourceId to the storage account when bring your own storage is used
   late final pulumi.Output<String?> storageUri;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Date and time in UTC of the last modification that was made to this workbook definition.
   late final pulumi.Output<String> timeModified;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Unique user id of the specific user that owns this workbook.
   late final pulumi.Output<String> userId;
+
   /// Workbook schema version format, like 'Notebook/1.0', which should match the workbook in serializedData
   late final pulumi.Output<String?> version;
 
@@ -272,17 +291,23 @@ class Workbook extends pulumi.CustomResource {
     WorkbookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:applicationinsights:Workbook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:applicationinsights:Workbook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     category = registerOutput<String>('category');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String?>('etag');
-    identity = registerOutput<WorkbookResourceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkbookResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WorkbookResourceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkbookResourceIdentityResponse.fromMap,
+      ),
+    );
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -290,8 +315,18 @@ class Workbook extends pulumi.CustomResource {
     serializedData = registerOutput<String>('serializedData');
     sourceId = registerOutput<String?>('sourceId');
     storageUri = registerOutput<String?>('storageUri');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeModified = registerOutput<String>('timeModified');
     type = registerOutput<String>('type');
     userId = registerOutput<String>('userId');
@@ -312,16 +347,32 @@ class Workbook extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String?>('etag');
-    identity = registerOutput<WorkbookResourceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkbookResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<WorkbookResourceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkbookResourceIdentityResponse.fromMap,
+      ),
+    );
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     revision = registerOutput<String>('revision');
     serializedData = registerOutput<String>('serializedData');
     sourceId = registerOutput<String?>('sourceId');
     storageUri = registerOutput<String?>('storageUri');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeModified = registerOutput<String>('timeModified');
     type = registerOutput<String>('type');
     userId = registerOutput<String>('userId');

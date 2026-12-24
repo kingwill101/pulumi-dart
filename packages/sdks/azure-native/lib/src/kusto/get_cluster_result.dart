@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'accepted_audiences_response.dart';
 import 'azure_sku_response.dart';
 import 'callout_policy_response.dart';
@@ -18,76 +19,112 @@ import 'virtual_network_configuration_response.dart';
 class GetClusterResult {
   /// The cluster's accepted audiences.
   final List<AcceptedAudiencesResponse>? acceptedAudiences;
+
   /// List of allowed FQDNs(Fully Qualified Domain Name) for egress from Cluster.
   final List<String>? allowedFqdnList;
+
   /// The list of ips in the format of CIDR allowed to connect to the cluster.
   final List<String>? allowedIpRangeList;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// List of callout policies for egress from Cluster.
   final List<CalloutPolicyResponse>? calloutPolicies;
+
   /// The cluster data ingestion URI.
   final String? dataIngestionUri;
+
   /// A boolean value that indicates if the cluster could be automatically stopped (due to lack of data or no activity for many days).
   final bool? enableAutoStop;
+
   /// A boolean value that indicates if the cluster's disks are encrypted.
   final bool? enableDiskEncryption;
+
   /// A boolean value that indicates if double encryption is enabled.
   final bool? enableDoubleEncryption;
+
   /// A boolean value that indicates if the purge operations are enabled.
   final bool? enablePurge;
+
   /// A boolean value that indicates if the streaming ingest is enabled.
   final bool? enableStreamingIngest;
+
   /// The engine type
   final String? engineType;
+
   /// A unique read-only string that changes whenever the resource is updated.
   final String? etag;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The identity of the cluster, if configured.
   final IdentityResponse? identity;
+
   /// KeyVault properties for the cluster encryption.
   final KeyVaultPropertiesResponse? keyVaultProperties;
+
   /// List of the cluster's language extensions.
   final LanguageExtensionsListResponse? languageExtensions;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Properties of the peer cluster involved in a migration to/from this cluster.
   final MigrationClusterPropertiesResponse? migrationCluster;
+
   /// The name of the resource
   final String? name;
+
   /// Optimized auto scale definition.
   final OptimizedAutoscaleResponse? optimizedAutoscale;
+
   /// A list of private endpoint connections.
   final List<PrivateEndpointConnectionResponse>? privateEndpointConnections;
+
   /// The provisioned state of the resource.
   final String? provisioningState;
+
   /// Indicates what public IP type to create - IPv4 (default), or DualStack (both IPv4 and IPv6)
   final String? publicIPType;
+
   /// Public network access to the cluster is enabled by default. When disabled, only private endpoint connection to the cluster is allowed
   final String? publicNetworkAccess;
+
   /// Whether or not to restrict outbound network access.  Value is optional but if passed in, must be 'Enabled' or 'Disabled'
   final String? restrictOutboundNetworkAccess;
+
   /// The SKU of the cluster.
   final AzureSkuResponse? sku;
+
   /// The state of the resource.
   final String? state;
+
   /// The reason for the cluster's current state.
   final String? stateReason;
+
   /// Metadata pertaining to creation and last modification of the resource.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The cluster's external tenants.
   final List<TrustedExternalTenantResponse>? trustedExternalTenants;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// The cluster URI.
   final String? uri;
+
   /// Virtual network definition.
   final VirtualNetworkConfigurationResponse? virtualNetworkConfiguration;
+
   /// Indicates whether the cluster is zonal or non-zonal.
   final String? zoneStatus;
+
   /// The availability zones of the cluster.
   final List<String>? zones;
 
@@ -129,7 +166,7 @@ class GetClusterResult {
   /// [virtualNetworkConfiguration] Virtual network definition.
   /// [zoneStatus] Indicates whether the cluster is zonal or non-zonal.
   /// [zones] The availability zones of the cluster.
-  GetClusterResult({
+  new({
     this.acceptedAudiences,
     this.allowedFqdnList,
     this.allowedIpRangeList,
@@ -167,15 +204,38 @@ class GetClusterResult {
     this.virtualNetworkConfiguration,
     this.zoneStatus,
     this.zones,
-  }) : enableAutoStop = enableAutoStop ?? true, enableDiskEncryption = enableDiskEncryption ?? false, enableDoubleEncryption = enableDoubleEncryption ?? false, enablePurge = enablePurge ?? false, enableStreamingIngest = enableStreamingIngest ?? false, engineType = engineType ?? 'V3', publicIPType = publicIPType ?? 'IPv4', publicNetworkAccess = publicNetworkAccess ?? 'Enabled', restrictOutboundNetworkAccess = restrictOutboundNetworkAccess ?? 'Disabled';
+  }) : enableAutoStop = enableAutoStop ?? true,
+       enableDiskEncryption = enableDiskEncryption ?? false,
+       enableDoubleEncryption = enableDoubleEncryption ?? false,
+       enablePurge = enablePurge ?? false,
+       enableStreamingIngest = enableStreamingIngest ?? false,
+       engineType = engineType ?? 'V3',
+       publicIPType = publicIPType ?? 'IPv4',
+       publicNetworkAccess = publicNetworkAccess ?? 'Enabled',
+       restrictOutboundNetworkAccess =
+           restrictOutboundNetworkAccess ?? 'Disabled';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'acceptedAudiences': ?(() { final guardedValue = acceptedAudiences; if (guardedValue == null) return null; return pulumi.Input.encodeList<AcceptedAudiencesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'acceptedAudiences': ?switch (acceptedAudiences) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            AcceptedAudiencesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'allowedFqdnList': ?allowedFqdnList,
       'allowedIpRangeList': ?allowedIpRangeList,
       'azureApiVersion': ?azureApiVersion,
-      'calloutPolicies': ?(() { final guardedValue = calloutPolicies; if (guardedValue == null) return null; return pulumi.Input.encodeList<CalloutPolicyResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'calloutPolicies': ?switch (calloutPolicies) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<CalloutPolicyResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'dataIngestionUri': ?dataIngestionUri,
       'enableAutoStop': ?enableAutoStop,
       'enableDiskEncryption': ?enableDiskEncryption,
@@ -192,7 +252,14 @@ class GetClusterResult {
       'migrationCluster': ?migrationCluster?.toMap(),
       'name': ?name,
       'optimizedAutoscale': ?optimizedAutoscale?.toMap(),
-      'privateEndpointConnections': ?(() { final guardedValue = privateEndpointConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateEndpointConnectionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateEndpointConnections': ?switch (privateEndpointConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateEndpointConnectionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'publicIPType': ?publicIPType,
       'publicNetworkAccess': ?publicNetworkAccess,
@@ -202,7 +269,14 @@ class GetClusterResult {
       'stateReason': ?stateReason,
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
-      'trustedExternalTenants': ?(() { final guardedValue = trustedExternalTenants; if (guardedValue == null) return null; return pulumi.Input.encodeList<TrustedExternalTenantResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'trustedExternalTenants': ?switch (trustedExternalTenants) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            TrustedExternalTenantResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'type': ?type,
       'uri': ?uri,
       'virtualNetworkConfiguration': ?virtualNetworkConfiguration?.toMap(),
@@ -211,45 +285,131 @@ class GetClusterResult {
     };
   }
 
-  factory GetClusterResult.fromMap(Map<String, dynamic> map) {
-    return GetClusterResult(
-      acceptedAudiences: (() { final guardedValue = map['acceptedAudiences']; if (guardedValue == null) return null; return pulumi.Input.decodeList<AcceptedAudiencesResponse>(guardedValue, (value) => AcceptedAudiencesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      allowedFqdnList: (() { final guardedValue = map['allowedFqdnList']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      allowedIpRangeList: (() { final guardedValue = map['allowedIpRangeList']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      calloutPolicies: (() { final guardedValue = map['calloutPolicies']; if (guardedValue == null) return null; return pulumi.Input.decodeList<CalloutPolicyResponse>(guardedValue, (value) => CalloutPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      dataIngestionUri: (() { final guardedValue = map['dataIngestionUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enableAutoStop: (() { final guardedValue = map['enableAutoStop']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enableDiskEncryption: (() { final guardedValue = map['enableDiskEncryption']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enableDoubleEncryption: (() { final guardedValue = map['enableDoubleEncryption']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enablePurge: (() { final guardedValue = map['enablePurge']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enableStreamingIngest: (() { final guardedValue = map['enableStreamingIngest']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      engineType: (() { final guardedValue = map['engineType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      keyVaultProperties: (() { final guardedValue = map['keyVaultProperties']; if (guardedValue == null) return null; return KeyVaultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      languageExtensions: (() { final guardedValue = map['languageExtensions']; if (guardedValue == null) return null; return LanguageExtensionsListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      migrationCluster: (() { final guardedValue = map['migrationCluster']; if (guardedValue == null) return null; return MigrationClusterPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      optimizedAutoscale: (() { final guardedValue = map['optimizedAutoscale']; if (guardedValue == null) return null; return OptimizedAutoscaleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicIPType: (() { final guardedValue = map['publicIPType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      restrictOutboundNetworkAccess: (() { final guardedValue = map['restrictOutboundNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return AzureSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stateReason: (() { final guardedValue = map['stateReason']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      trustedExternalTenants: (() { final guardedValue = map['trustedExternalTenants']; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrustedExternalTenantResponse>(guardedValue, (value) => TrustedExternalTenantResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualNetworkConfiguration: (() { final guardedValue = map['virtualNetworkConfiguration']; if (guardedValue == null) return null; return VirtualNetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      zoneStatus: (() { final guardedValue = map['zoneStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zones: (() { final guardedValue = map['zones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptedAudiences: pulumi.decodeOptional(
+        map['acceptedAudiences'],
+        (value) =>
+            pulumi.decodeObjectList(value, AcceptedAudiencesResponse.fromMap),
+      ),
+      allowedFqdnList: pulumi.decodeOptional(
+        map['allowedFqdnList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedIpRangeList: pulumi.decodeOptional(
+        map['allowedIpRangeList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      calloutPolicies: pulumi.decodeOptional(
+        map['calloutPolicies'],
+        (value) =>
+            pulumi.decodeObjectList(value, CalloutPolicyResponse.fromMap),
+      ),
+      dataIngestionUri: pulumi.decodeOptional(
+        map['dataIngestionUri'],
+        pulumi.decodeString,
+      ),
+      enableAutoStop: pulumi.decodeOptional(
+        map['enableAutoStop'],
+        pulumi.decodeBool,
+      ),
+      enableDiskEncryption: pulumi.decodeOptional(
+        map['enableDiskEncryption'],
+        pulumi.decodeBool,
+      ),
+      enableDoubleEncryption: pulumi.decodeOptional(
+        map['enableDoubleEncryption'],
+        pulumi.decodeBool,
+      ),
+      enablePurge: pulumi.decodeOptional(map['enablePurge'], pulumi.decodeBool),
+      enableStreamingIngest: pulumi.decodeOptional(
+        map['enableStreamingIngest'],
+        pulumi.decodeBool,
+      ),
+      engineType: pulumi.decodeOptional(map['engineType'], pulumi.decodeString),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityResponse.fromMap,
+      ),
+      keyVaultProperties: pulumi.decodeNullableObject(
+        map['keyVaultProperties'],
+        KeyVaultPropertiesResponse.fromMap,
+      ),
+      languageExtensions: pulumi.decodeNullableObject(
+        map['languageExtensions'],
+        LanguageExtensionsListResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      migrationCluster: pulumi.decodeNullableObject(
+        map['migrationCluster'],
+        MigrationClusterPropertiesResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      optimizedAutoscale: pulumi.decodeNullableObject(
+        map['optimizedAutoscale'],
+        OptimizedAutoscaleResponse.fromMap,
+      ),
+      privateEndpointConnections: pulumi.decodeOptional(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicIPType: pulumi.decodeOptional(
+        map['publicIPType'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      restrictOutboundNetworkAccess: pulumi.decodeOptional(
+        map['restrictOutboundNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], AzureSkuResponse.fromMap),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      stateReason: pulumi.decodeOptional(
+        map['stateReason'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      trustedExternalTenants: pulumi.decodeOptional(
+        map['trustedExternalTenants'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrustedExternalTenantResponse.fromMap,
+        ),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      uri: pulumi.decodeOptional(map['uri'], pulumi.decodeString),
+      virtualNetworkConfiguration: pulumi.decodeNullableObject(
+        map['virtualNetworkConfiguration'],
+        VirtualNetworkConfigurationResponse.fromMap,
+      ),
+      zoneStatus: pulumi.decodeOptional(map['zoneStatus'], pulumi.decodeString),
+      zones: pulumi.decodeOptional(
+        map['zones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

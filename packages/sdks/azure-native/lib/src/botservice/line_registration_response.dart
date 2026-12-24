@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties corresponding to a line channel registration
-class LineRegistrationResponse {
+class const LineRegistrationResponse({
   /// Access token for the line channel registration
-  final pulumi.Input<String?>? channelAccessToken;
+  final pulumi.Input<String?>? channelAccessToken,
+
   /// Secret for the line channel registration
-  final pulumi.Input<String?>? channelSecret;
+  final pulumi.Input<String?>? channelSecret,
+
   /// Id generated for the line channel registration
-  final pulumi.Input<String> generatedId;
-
-  /// Creates a new [LineRegistrationResponse].
-  /// [channelAccessToken] Access token for the line channel registration
-  /// [channelSecret] Secret for the line channel registration
-  /// [generatedId] Id generated for the line channel registration
-  const LineRegistrationResponse({
-    this.channelAccessToken,
-    this.channelSecret,
-    required this.generatedId,
-  });
-
+  required final pulumi.Input<String> generatedId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelAccessToken': ?channelAccessToken,
@@ -29,11 +21,17 @@ class LineRegistrationResponse {
     };
   }
 
-  factory LineRegistrationResponse.fromMap(Map<String, dynamic> map) {
-    return LineRegistrationResponse(
-      channelAccessToken: (() { final guardedValue = map['channelAccessToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      channelSecret: (() { final guardedValue = map['channelSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      generatedId: pulumi.Input.fromValue(map['generatedId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelAccessToken: pulumi.decodeOptionalInput(
+        map['channelAccessToken'],
+        pulumi.decodeString,
+      ),
+      channelSecret: pulumi.decodeOptionalInput(
+        map['channelSecret'],
+        pulumi.decodeString,
+      ),
+      generatedId: pulumi.decodeInput(map['generatedId'], pulumi.decodeString),
     );
   }
 }

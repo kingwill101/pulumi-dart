@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImageVersions.
 /// {@endtemplate}
 /// {@macro pulumi_composer_get_image_versions_get_image_versions_args_doc}
-class GetImageVersionsArgs {
+class const GetImageVersionsArgs({
   /// The ID of the project to list versions in.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The location to list versions in.
   /// If it is not provider, the provider region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetImageVersionsArgs].
-  /// [project] The ID of the project to list versions in.
-  /// [region] The location to list versions in.
-  const GetImageVersionsArgs({
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'region': ?region,
-    };
+    return <String, dynamic>{'project': ?project, 'region': ?region};
   }
 
-  factory GetImageVersionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionsArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

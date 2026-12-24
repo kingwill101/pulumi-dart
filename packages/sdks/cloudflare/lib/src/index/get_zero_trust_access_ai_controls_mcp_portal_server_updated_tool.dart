@@ -2,39 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool {
+class const GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool({
   /// Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> portalAlias;
-  final pulumi.Input<String> portalDescription;
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> portalAlias,
+  required final pulumi.Input<String> portalDescription,
+
   /// Availability set on this portal. Absent when the portal does not set it.
-  final pulumi.Input<bool> portalEnabled;
-  final pulumi.Input<String> serverAlias;
-  final pulumi.Input<String> serverDescription;
+  required final pulumi.Input<bool> portalEnabled,
+  required final pulumi.Input<String> serverAlias,
+  required final pulumi.Input<String> serverDescription,
+
   /// Availability set on the MCP server. Absent when the server does not set it.
-  final pulumi.Input<bool> serverEnabled;
-
-  /// Creates a new [GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool].
-  /// [enabled] Effective availability of the capability: the portal-level value when set, otherwise the server-level value.
-  /// [name] Required.
-  /// [portalAlias] Required.
-  /// [portalDescription] Required.
-  /// [portalEnabled] Availability set on this portal. Absent when the portal does not set it.
-  /// [serverAlias] Required.
-  /// [serverDescription] Required.
-  /// [serverEnabled] Availability set on the MCP server. Absent when the server does not set it.
-  const GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool({
-    required this.enabled,
-    required this.name,
-    required this.portalAlias,
-    required this.portalDescription,
-    required this.portalEnabled,
-    required this.serverAlias,
-    required this.serverDescription,
-    required this.serverEnabled,
-  });
-
+  required final pulumi.Input<bool> serverEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -48,16 +30,28 @@ class GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool {
     };
   }
 
-  factory GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      portalAlias: pulumi.Input.fromValue(map['portalAlias'] as String),
-      portalDescription: pulumi.Input.fromValue(map['portalDescription'] as String),
-      portalEnabled: pulumi.Input.fromValue(map['portalEnabled'] as bool),
-      serverAlias: pulumi.Input.fromValue(map['serverAlias'] as String),
-      serverDescription: pulumi.Input.fromValue(map['serverDescription'] as String),
-      serverEnabled: pulumi.Input.fromValue(map['serverEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      portalAlias: pulumi.decodeInput(map['portalAlias'], pulumi.decodeString),
+      portalDescription: pulumi.decodeInput(
+        map['portalDescription'],
+        pulumi.decodeString,
+      ),
+      portalEnabled: pulumi.decodeInput(
+        map['portalEnabled'],
+        pulumi.decodeBool,
+      ),
+      serverAlias: pulumi.decodeInput(map['serverAlias'], pulumi.decodeString),
+      serverDescription: pulumi.decodeInput(
+        map['serverDescription'],
+        pulumi.decodeString,
+      ),
+      serverEnabled: pulumi.decodeInput(
+        map['serverEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

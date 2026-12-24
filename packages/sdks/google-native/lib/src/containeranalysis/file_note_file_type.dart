@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This field provides information about the type of file identified
-enum FileNoteFileType implements pulumi.PulumiEnum<String> {
+enum FileNoteFileType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fileTypeUnspecified("FILE_TYPE_UNSPECIFIED"),
   source("SOURCE"),
   binary("BINARY"),
@@ -15,16 +16,19 @@ enum FileNoteFileType implements pulumi.PulumiEnum<String> {
   spdx("SPDX"),
   other("OTHER");
 
-  const FileNoteFileType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FileNoteFileType fromValue(String value) {
-    for (final item in FileNoteFileType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FileNoteFileType value: $value');
-  }
+  static FileNoteFileType fromValue(String value) => switch (value) {
+    "FILE_TYPE_UNSPECIFIED" => .fileTypeUnspecified,
+    "SOURCE" => .source,
+    "BINARY" => .binary,
+    "ARCHIVE" => .archive,
+    "APPLICATION" => .application,
+    "AUDIO" => .audio,
+    "IMAGE" => .image,
+    "TEXT" => .text,
+    "VIDEO" => .video,
+    "DOCUMENTATION" => .documentation,
+    "SPDX" => .spdx,
+    "OTHER" => .other,
+    _ => throw ArgumentError('Unknown FileNoteFileType value: $value'),
+  };
 }

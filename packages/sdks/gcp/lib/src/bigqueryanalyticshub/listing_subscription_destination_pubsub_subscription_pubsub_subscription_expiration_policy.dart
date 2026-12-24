@@ -2,28 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionExpirationPolicy {
+class const ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionExpirationPolicy({
   /// Specifies the "time-to-live" duration for an associated resource. The resource expires if it
   /// is not active for a period of `ttl`. The definition of "activity" depends on the type of the
   /// associated resource. The minimum and maximum allowed values for `ttl` depend on the type of
   /// the associated resource, as well. If `ttl` is not set, the associated resource never expires.
-  final pulumi.Input<String?>? ttl;
-
-  /// Creates a new [ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionExpirationPolicy].
-  /// [ttl] Specifies the "time-to-live" duration for an associated resource. The resource expires if it
-  const ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionExpirationPolicy({
-    this.ttl,
-  });
-
+  final pulumi.Input<String?>? ttl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ttl': ?ttl,
-    };
+    return <String, dynamic>{'ttl': ?ttl};
   }
 
-  factory ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionExpirationPolicy.fromMap(Map<String, dynamic> map) {
-    return ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionExpirationPolicy(
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeString),
     );
   }
 }

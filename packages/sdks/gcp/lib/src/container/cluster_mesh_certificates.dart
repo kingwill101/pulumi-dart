@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMeshCertificates {
+class const ClusterMeshCertificates({
   /// Controls the issuance of workload mTLS certificates. It is enabled by default. Workload Identity is required, see workload_config.
-  final pulumi.Input<bool> enableCertificates;
-
-  /// Creates a new [ClusterMeshCertificates].
-  /// [enableCertificates] Controls the issuance of workload mTLS certificates. It is enabled by default. Workload Identity is required, see workload_config.
-  const ClusterMeshCertificates({
-    required this.enableCertificates,
-  });
-
+  required final pulumi.Input<bool> enableCertificates,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableCertificates': enableCertificates,
-    };
+    return <String, dynamic>{'enableCertificates': enableCertificates};
   }
 
-  factory ClusterMeshCertificates.fromMap(Map<String, dynamic> map) {
-    return ClusterMeshCertificates(
-      enableCertificates: pulumi.Input.fromValue(map['enableCertificates'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableCertificates: pulumi.decodeInput(
+        map['enableCertificates'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,38 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PermissionsTableWithColumns {
+class const PermissionsTableWithColumns({
   /// Identifier for the Data Catalog. By default, it is the account ID of the caller.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Set of column names for the table.
-  final pulumi.Input<List<String>?>? columnNames;
+  final pulumi.Input<List<String>?>? columnNames,
+
   /// Name of the database for the table with columns resource. Unique to the Data Catalog.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Set of column names for the table to exclude. If `excludedColumnNames` is included, `wildcard` must be set to `true` to avoid the provider reporting a difference.
-  final pulumi.Input<List<String>?>? excludedColumnNames;
+  final pulumi.Input<List<String>?>? excludedColumnNames,
+
   /// Name of the table resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Whether to use a column wildcard. If `excludedColumnNames` is included, `wildcard` must be set to `true` to avoid the provider reporting a difference.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<bool?>? wildcard;
-
-  /// Creates a new [PermissionsTableWithColumns].
-  /// [catalogId] Identifier for the Data Catalog. By default, it is the account ID of the caller.
-  /// [columnNames] Set of column names for the table.
-  /// [databaseName] Name of the database for the table with columns resource. Unique to the Data Catalog.
-  /// [excludedColumnNames] Set of column names for the table to exclude. If `excludedColumnNames` is included, `wildcard` must be set to `true` to avoid the provider reporting a difference.
-  /// [name] Name of the table resource.
-  /// [wildcard] Whether to use a column wildcard. If `excludedColumnNames` is included, `wildcard` must be set to `true` to avoid the provider reporting a difference.
-  const PermissionsTableWithColumns({
-    this.catalogId,
-    this.columnNames,
-    required this.databaseName,
-    this.excludedColumnNames,
-    required this.name,
-    this.wildcard,
-  });
-
+  final pulumi.Input<bool?>? wildcard,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -45,14 +34,26 @@ class PermissionsTableWithColumns {
     };
   }
 
-  factory PermissionsTableWithColumns.fromMap(Map<String, dynamic> map) {
-    return PermissionsTableWithColumns(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      columnNames: (() { final guardedValue = map['columnNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      excludedColumnNames: (() { final guardedValue = map['excludedColumnNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      wildcard: (() { final guardedValue = map['wildcard']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      columnNames: pulumi.decodeOptionalInput(
+        map['columnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      excludedColumnNames: pulumi.decodeOptionalInput(
+        map['excludedColumnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      wildcard: pulumi.decodeOptionalInput(map['wildcard'], pulumi.decodeBool),
     );
   }
 }

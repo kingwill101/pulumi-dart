@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'alert_rule_fusion_args.dart';
 import 'alert_rule_fusion_source.dart';
 import 'alert_rule_fusion_state.dart';
@@ -261,11 +262,14 @@ import 'alert_rule_fusion_state.dart';
 class AlertRuleFusion extends pulumi.CustomResource {
   /// The GUID of the alert rule template which is used for this Sentinel Fusion Alert Rule. Changing this forces a new Sentinel Fusion Alert Rule to be created.
   late final pulumi.Output<String> alertRuleTemplateGuid;
+
   /// Should this Sentinel Fusion Alert Rule be enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The ID of the Log Analytics Workspace this Sentinel Fusion Alert Rule belongs to. Changing this forces a new Sentinel Fusion Alert Rule to be created.
   late final pulumi.Output<String> logAnalyticsWorkspaceId;
   late final pulumi.Output<String> name;
+
   /// One or more `source` blocks as defined below.
   late final pulumi.Output<List<AlertRuleFusionSource>> sources;
 
@@ -278,16 +282,23 @@ class AlertRuleFusion extends pulumi.CustomResource {
     AlertRuleFusionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/alertRuleFusion:AlertRuleFusion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:sentinel/alertRuleFusion:AlertRuleFusion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     alertRuleTemplateGuid = registerOutput<String>('alertRuleTemplateGuid');
     enabled = registerOutput<bool?>('enabled');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     this.name = registerOutput<String>('name');
-    sources = registerOutput<List<AlertRuleFusionSource>>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleFusionSource>(guardedValue, (value) => AlertRuleFusionSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sources = registerOutput<List<AlertRuleFusionSource>>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AlertRuleFusionSource.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [AlertRuleFusion] resource's state with the given [name] and [id].
@@ -309,16 +320,23 @@ class AlertRuleFusion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/alertRuleFusion:AlertRuleFusion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:sentinel/alertRuleFusion:AlertRuleFusion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alertRuleTemplateGuid = registerOutput<String>('alertRuleTemplateGuid');
     enabled = registerOutput<bool?>('enabled');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
     this.name = registerOutput<String>('name');
-    sources = registerOutput<List<AlertRuleFusionSource>>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleFusionSource>(guardedValue, (value) => AlertRuleFusionSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sources = registerOutput<List<AlertRuleFusionSource>>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AlertRuleFusionSource.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AlertRuleFusion] resource.
@@ -333,7 +351,14 @@ class AlertRuleFusion extends pulumi.CustomResource {
     alertRuleTemplateGuid = registerOutput<String>('alertRuleTemplateGuid');
     enabled = registerOutput<bool?>('enabled');
     logAnalyticsWorkspaceId = registerOutput<String>('logAnalyticsWorkspaceId');
-    this.name = registerOutput<String>('name');
-    sources = registerOutput<List<AlertRuleFusionSource>>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AlertRuleFusionSource>(guardedValue, (value) => AlertRuleFusionSource.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    sources = registerOutput<List<AlertRuleFusionSource>>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AlertRuleFusionSource.fromMap),
+      ),
+    );
   }
 }

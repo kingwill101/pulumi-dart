@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthzPolicyNetworkRuleFromSourceIpBlock {
+class const AuthzPolicyNetworkRuleFromSourceIpBlock({
   /// The length of the address range.
-  final pulumi.Input<int> length;
+  required final pulumi.Input<int> length,
+
   /// The address prefix.
-  final pulumi.Input<String> prefix;
-
-  /// Creates a new [AuthzPolicyNetworkRuleFromSourceIpBlock].
-  /// [length] The length of the address range.
-  /// [prefix] The address prefix.
-  const AuthzPolicyNetworkRuleFromSourceIpBlock({
-    required this.length,
-    required this.prefix,
-  });
-
+  required final pulumi.Input<String> prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'length': length,
-      'prefix': prefix,
-    };
+    return <String, dynamic>{'length': length, 'prefix': prefix};
   }
 
-  factory AuthzPolicyNetworkRuleFromSourceIpBlock.fromMap(Map<String, dynamic> map) {
-    return AuthzPolicyNetworkRuleFromSourceIpBlock(
-      length: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['length'])),
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      length: pulumi.decodeInput(map['length'], pulumi.decodeInt),
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

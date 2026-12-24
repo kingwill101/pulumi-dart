@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_frontdoor_batch_rule_set_args.dart';
 import 'get_frontdoor_batch_rule_set_result.dart';
 import 'get_frontdoor_custom_domain_args.dart';
@@ -166,11 +167,13 @@ pulumi.Output<GetFrontdoorBatchRuleSetResult> getFrontdoorBatchRuleSetOutput(
   GetFrontdoorBatchRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorBatchRuleSet:getFrontdoorBatchRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorBatchRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorBatchRuleSet:getFrontdoorBatchRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorBatchRuleSetResult.fromMap);
 }
 
 /// Gets information about an existing Front Door (standard/premium) Custom Domain.
@@ -317,11 +320,13 @@ pulumi.Output<GetFrontdoorCustomDomainResult> getFrontdoorCustomDomainOutput(
   GetFrontdoorCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorCustomDomain:getFrontdoorCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorCustomDomain:getFrontdoorCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorCustomDomainResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Front Door (standard/premium) Endpoint.
@@ -468,11 +473,13 @@ pulumi.Output<GetFrontdoorEndpointResult> getFrontdoorEndpointOutput(
   GetFrontdoorEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorEndpoint:getFrontdoorEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorEndpoint:getFrontdoorEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorEndpointResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Front Door (standard/premium) Firewall Policy.
@@ -600,15 +607,18 @@ Future<GetFrontdoorFirewallPolicyResult> getFrontdoorFirewallPolicy(
   return GetFrontdoorFirewallPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetFrontdoorFirewallPolicyResult> getFrontdoorFirewallPolicyOutput(
+pulumi.Output<GetFrontdoorFirewallPolicyResult>
+getFrontdoorFirewallPolicyOutput(
   GetFrontdoorFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorFirewallPolicy:getFrontdoorFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorFirewallPolicy:getFrontdoorFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorFirewallPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Front Door (standard/premium) Origin Group.
@@ -747,11 +757,13 @@ pulumi.Output<GetFrontdoorOriginGroupResult> getFrontdoorOriginGroupOutput(
   GetFrontdoorOriginGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorOriginGroup:getFrontdoorOriginGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorOriginGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorOriginGroup:getFrontdoorOriginGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorOriginGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Front Door (standard/premium) Profile.
@@ -914,11 +926,13 @@ pulumi.Output<GetFrontdoorProfileResult> getFrontdoorProfileOutput(
   GetFrontdoorProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorProfile:getFrontdoorProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorProfile:getFrontdoorProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorProfileResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Front Door (standard/premium) Rule Set.
@@ -1067,11 +1081,13 @@ pulumi.Output<GetFrontdoorRuleSetResult> getFrontdoorRuleSetOutput(
   GetFrontdoorRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorRuleSet:getFrontdoorRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorRuleSet:getFrontdoorRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorRuleSetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Front Door (standard/premium) Secret.
@@ -1210,11 +1226,13 @@ pulumi.Output<GetFrontdoorSecretResult> getFrontdoorSecretOutput(
   GetFrontdoorSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorSecret:getFrontdoorSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorSecret:getFrontdoorSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorSecretResult.fromMap);
 }
 
 /// Gets information about an existing Front Door (standard/premium) Security Policy.
@@ -1885,15 +1903,18 @@ Future<GetFrontdoorSecurityPolicyResult> getFrontdoorSecurityPolicy(
   return GetFrontdoorSecurityPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetFrontdoorSecurityPolicyResult> getFrontdoorSecurityPolicyOutput(
+pulumi.Output<GetFrontdoorSecurityPolicyResult>
+getFrontdoorSecurityPolicyOutput(
   GetFrontdoorSecurityPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getFrontdoorSecurityPolicy:getFrontdoorSecurityPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrontdoorSecurityPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getFrontdoorSecurityPolicy:getFrontdoorSecurityPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrontdoorSecurityPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing CDN Profile.
@@ -2039,9 +2060,11 @@ pulumi.Output<GetProfileResult> getProfileOutput(
   GetProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cdn/getProfile:getProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cdn/getProfile:getProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProfileResult.fromMap);
 }

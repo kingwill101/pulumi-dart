@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration properties Dapr component
-class DaprConfigurationResponse {
+class const DaprConfigurationResponse({
   /// The version of Dapr
-  final pulumi.Input<String> version;
-
-  /// Creates a new [DaprConfigurationResponse].
-  /// [version] The version of Dapr
-  const DaprConfigurationResponse({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory DaprConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return DaprConfigurationResponse(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

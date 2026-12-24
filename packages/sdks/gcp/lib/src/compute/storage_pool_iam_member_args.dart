@@ -1,16 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_pool_iam_member_condition.dart';
 
 /// {@template pulumi_compute_storage_pool_iam_member_storage_pool_iam_member_args_doc}
 /// The set of arguments for StoragePoolIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_compute_storage_pool_iam_member_storage_pool_iam_member_args_doc}
-class StoragePoolIamMemberArgs {
+class const StoragePoolIamMemberArgs({
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
-  final pulumi.Input<StoragePoolIamMemberCondition?>? condition;
+  final pulumi.Input<StoragePoolIamMemberCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -23,40 +25,32 @@ class StoragePoolIamMemberArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.compute.StoragePoolIamBinding` can be used per role and condition combination. Multiple bindings for the same role are allowed if each has a different `condition` block (or one has no condition). Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// A reference to the zone where the storage pool resides. Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no zone is provided in the parent identifier and no
   /// zone is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [StoragePoolIamMemberArgs].
-  /// [condition] An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [name] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  /// [zone] A reference to the zone where the storage pool resides. Used to find the parent resource to bind the IAM policy to. If not specified,
-  const StoragePoolIamMemberArgs({
-    this.condition,
-    required this.member,
-    this.name,
-    this.project,
-    required this.role,
-    this.zone,
-  });
-
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<StoragePoolIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            StoragePoolIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'member': member,
       'name': ?name,
       'project': ?project,
@@ -65,14 +59,17 @@ class StoragePoolIamMemberArgs {
     };
   }
 
-  factory StoragePoolIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return StoragePoolIamMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StoragePoolIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        StoragePoolIamMemberCondition.fromMap,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

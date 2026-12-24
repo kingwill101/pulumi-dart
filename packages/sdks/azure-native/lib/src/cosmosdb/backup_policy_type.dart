@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the mode of backups.
-enum BackupPolicyType implements pulumi.PulumiEnum<String> {
+enum BackupPolicyType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePeriodic("Periodic"),
   valueContinuous("Continuous");
 
-  const BackupPolicyType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackupPolicyType fromValue(String value) {
-    for (final item in BackupPolicyType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackupPolicyType value: $value');
-  }
+  static BackupPolicyType fromValue(String value) => switch (value) {
+    "Periodic" => .valuePeriodic,
+    "Continuous" => .valueContinuous,
+    _ => throw ArgumentError('Unknown BackupPolicyType value: $value'),
+  };
 }

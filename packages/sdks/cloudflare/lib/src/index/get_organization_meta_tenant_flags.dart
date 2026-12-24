@@ -2,40 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetOrganizationMetaTenantFlags {
-  final pulumi.Input<String> accountCreation;
-  final pulumi.Input<String> accountCreationAppliesTenantDefaults;
-  final pulumi.Input<String> accountDeletion;
-  final pulumi.Input<String> accountMigration;
-  final pulumi.Input<String> accountMobility;
-  final pulumi.Input<String> enterpriseCapability;
-  final pulumi.Input<String> memberManagement;
-  final pulumi.Input<String> subOrgCreation;
-
-  /// Creates a new [GetOrganizationMetaTenantFlags].
-  /// [accountCreation] Required.
-  /// [accountCreationAppliesTenantDefaults] Required.
-  /// [accountDeletion] Required.
-  /// [accountMigration] Required.
-  /// [accountMobility] Required.
-  /// [enterpriseCapability] Required.
-  /// [memberManagement] Required.
-  /// [subOrgCreation] Required.
-  const GetOrganizationMetaTenantFlags({
-    required this.accountCreation,
-    required this.accountCreationAppliesTenantDefaults,
-    required this.accountDeletion,
-    required this.accountMigration,
-    required this.accountMobility,
-    required this.enterpriseCapability,
-    required this.memberManagement,
-    required this.subOrgCreation,
-  });
-
+class const GetOrganizationMetaTenantFlags({
+  required final pulumi.Input<String> accountCreation,
+  required final pulumi.Input<String> accountCreationAppliesTenantDefaults,
+  required final pulumi.Input<String> accountDeletion,
+  required final pulumi.Input<String> accountMigration,
+  required final pulumi.Input<String> accountMobility,
+  required final pulumi.Input<String> enterpriseCapability,
+  required final pulumi.Input<String> memberManagement,
+  required final pulumi.Input<String> subOrgCreation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountCreation': accountCreation,
-      'accountCreationAppliesTenantDefaults': accountCreationAppliesTenantDefaults,
+      'accountCreationAppliesTenantDefaults':
+          accountCreationAppliesTenantDefaults,
       'accountDeletion': accountDeletion,
       'accountMigration': accountMigration,
       'accountMobility': accountMobility,
@@ -45,16 +26,40 @@ class GetOrganizationMetaTenantFlags {
     };
   }
 
-  factory GetOrganizationMetaTenantFlags.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationMetaTenantFlags(
-      accountCreation: pulumi.Input.fromValue(map['accountCreation'] as String),
-      accountCreationAppliesTenantDefaults: pulumi.Input.fromValue(map['accountCreationAppliesTenantDefaults'] as String),
-      accountDeletion: pulumi.Input.fromValue(map['accountDeletion'] as String),
-      accountMigration: pulumi.Input.fromValue(map['accountMigration'] as String),
-      accountMobility: pulumi.Input.fromValue(map['accountMobility'] as String),
-      enterpriseCapability: pulumi.Input.fromValue(map['enterpriseCapability'] as String),
-      memberManagement: pulumi.Input.fromValue(map['memberManagement'] as String),
-      subOrgCreation: pulumi.Input.fromValue(map['subOrgCreation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountCreation: pulumi.decodeInput(
+        map['accountCreation'],
+        pulumi.decodeString,
+      ),
+      accountCreationAppliesTenantDefaults: pulumi.decodeInput(
+        map['accountCreationAppliesTenantDefaults'],
+        pulumi.decodeString,
+      ),
+      accountDeletion: pulumi.decodeInput(
+        map['accountDeletion'],
+        pulumi.decodeString,
+      ),
+      accountMigration: pulumi.decodeInput(
+        map['accountMigration'],
+        pulumi.decodeString,
+      ),
+      accountMobility: pulumi.decodeInput(
+        map['accountMobility'],
+        pulumi.decodeString,
+      ),
+      enterpriseCapability: pulumi.decodeInput(
+        map['enterpriseCapability'],
+        pulumi.decodeString,
+      ),
+      memberManagement: pulumi.decodeInput(
+        map['memberManagement'],
+        pulumi.decodeString,
+      ),
+      subOrgCreation: pulumi.decodeInput(
+        map['subOrgCreation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

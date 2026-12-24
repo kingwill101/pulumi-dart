@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message representing a set of files in Cloud Storage.
-class GooglePrivacyDlpV2CloudStorageFileSet {
+class const GooglePrivacyDlpV2CloudStorageFileSet({
   /// The url, in the format `gs:///`. Trailing wildcard in the path is allowed.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [GooglePrivacyDlpV2CloudStorageFileSet].
-  /// [url] The url, in the format `gs:///`. Trailing wildcard in the path is allowed.
-  const GooglePrivacyDlpV2CloudStorageFileSet({
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': ?url,
-    };
+    return <String, dynamic>{'url': ?url};
   }
 
-  factory GooglePrivacyDlpV2CloudStorageFileSet.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2CloudStorageFileSet(
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

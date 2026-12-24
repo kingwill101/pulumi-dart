@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AutomanageConfigurationAssignment resources.
-class AutomanageConfigurationAssignmentState {
+class const AutomanageConfigurationAssignmentState({
   /// The ARM resource ID of the Automanage Configuration to assign to the Virtual Machine. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? configurationId;
+  final pulumi.Input<String?>? configurationId,
+
   /// The ARM resource ID of the Virtual Machine to assign the Automanage Configuration to. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? virtualMachineId;
-
-  /// Creates a new [AutomanageConfigurationAssignmentState].
-  /// [configurationId] The ARM resource ID of the Automanage Configuration to assign to the Virtual Machine. Changing this forces a new resource to be created.
-  /// [virtualMachineId] The ARM resource ID of the Virtual Machine to assign the Automanage Configuration to. Changing this forces a new resource to be created.
-  const AutomanageConfigurationAssignmentState({
-    this.configurationId,
-    this.virtualMachineId,
-  });
-
+  final pulumi.Input<String?>? virtualMachineId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationId': ?configurationId,
@@ -24,10 +17,16 @@ class AutomanageConfigurationAssignmentState {
     };
   }
 
-  factory AutomanageConfigurationAssignmentState.fromMap(Map<String, dynamic> map) {
-    return AutomanageConfigurationAssignmentState(
-      configurationId: (() { final guardedValue = map['configurationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualMachineId: (() { final guardedValue = map['virtualMachineId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationId: pulumi.decodeOptionalInput(
+        map['configurationId'],
+        pulumi.decodeString,
+      ),
+      virtualMachineId: pulumi.decodeOptionalInput(
+        map['virtualMachineId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

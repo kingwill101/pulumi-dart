@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getByoipPrefix.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_byoip_prefix_get_byoip_prefix_args_doc}
-class GetByoipPrefixArgs {
+class const GetByoipPrefixArgs({
   /// The UUID of the BYOIP prefix.
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetByoipPrefixArgs].
-  /// [uuid] The UUID of the BYOIP prefix.
-  const GetByoipPrefixArgs({
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uuid': uuid,
-    };
+    return <String, dynamic>{'uuid': uuid};
   }
 
-  factory GetByoipPrefixArgs.fromMap(Map<String, dynamic> map) {
-    return GetByoipPrefixArgs(
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString));
   }
 }

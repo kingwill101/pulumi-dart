@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Basic autoscaling configurations for Spark Standalone.
-class SparkStandaloneAutoscalingConfigResponse {
+class const SparkStandaloneAutoscalingConfigResponse({
   /// Timeout for Spark graceful decommissioning of spark workers. Specifies the duration to wait for spark worker to complete spark decommissioning tasks before forcefully removing workers. Only applicable to downscaling operations.Bounds: 0s, 1d.
-  final pulumi.Input<String> gracefulDecommissionTimeout;
+  required final pulumi.Input<String> gracefulDecommissionTimeout,
+
   /// Optional. Remove only idle workers when scaling down cluster
-  final pulumi.Input<bool> removeOnlyIdleWorkers;
+  required final pulumi.Input<bool> removeOnlyIdleWorkers,
+
   /// Fraction of required executors to remove from Spark Serverless clusters. A scale-down factor of 1.0 will result in scaling down so that there are no more executors for the Spark Job.(more aggressive scaling). A scale-down factor closer to 0 will result in a smaller magnitude of scaling donw (less aggressive scaling).Bounds: 0.0, 1.0.
-  final pulumi.Input<double> scaleDownFactor;
+  required final pulumi.Input<double> scaleDownFactor,
+
   /// Optional. Minimum scale-down threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2 worker scale-down for the cluster to scale. A threshold of 0 means the autoscaler will scale down on any recommended change.Bounds: 0.0, 1.0. Default: 0.0.
-  final pulumi.Input<double> scaleDownMinWorkerFraction;
+  required final pulumi.Input<double> scaleDownMinWorkerFraction,
+
   /// Fraction of required workers to add to Spark Standalone clusters. A scale-up factor of 1.0 will result in scaling up so that there are no more required workers for the Spark Job (more aggressive scaling). A scale-up factor closer to 0 will result in a smaller magnitude of scaling up (less aggressive scaling).Bounds: 0.0, 1.0.
-  final pulumi.Input<double> scaleUpFactor;
+  required final pulumi.Input<double> scaleUpFactor,
+
   /// Optional. Minimum scale-up threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2-worker scale-up for the cluster to scale. A threshold of 0 means the autoscaler will scale up on any recommended change.Bounds: 0.0, 1.0. Default: 0.0.
-  final pulumi.Input<double> scaleUpMinWorkerFraction;
-
-  /// Creates a new [SparkStandaloneAutoscalingConfigResponse].
-  /// [gracefulDecommissionTimeout] Timeout for Spark graceful decommissioning of spark workers. Specifies the duration to wait for spark worker to complete spark decommissioning tasks before forcefully removing workers. Only applicable to downscaling operations.Bounds: 0s, 1d.
-  /// [removeOnlyIdleWorkers] Optional. Remove only idle workers when scaling down cluster
-  /// [scaleDownFactor] Fraction of required executors to remove from Spark Serverless clusters. A scale-down factor of 1.0 will result in scaling down so that there are no more executors for the Spark Job.(more aggressive scaling). A scale-down factor closer to 0 will result in a smaller magnitude of scaling donw (less aggressive scaling).Bounds: 0.0, 1.0.
-  /// [scaleDownMinWorkerFraction] Optional. Minimum scale-down threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2 worker scale-down for the cluster to scale. A threshold of 0 means the autoscaler will scale down on any recommended change.Bounds: 0.0, 1.0. Default: 0.0.
-  /// [scaleUpFactor] Fraction of required workers to add to Spark Standalone clusters. A scale-up factor of 1.0 will result in scaling up so that there are no more required workers for the Spark Job (more aggressive scaling). A scale-up factor closer to 0 will result in a smaller magnitude of scaling up (less aggressive scaling).Bounds: 0.0, 1.0.
-  /// [scaleUpMinWorkerFraction] Optional. Minimum scale-up threshold as a fraction of total cluster size before scaling occurs. For example, in a 20-worker cluster, a threshold of 0.1 means the autoscaler must recommend at least a 2-worker scale-up for the cluster to scale. A threshold of 0 means the autoscaler will scale up on any recommended change.Bounds: 0.0, 1.0. Default: 0.0.
-  const SparkStandaloneAutoscalingConfigResponse({
-    required this.gracefulDecommissionTimeout,
-    required this.removeOnlyIdleWorkers,
-    required this.scaleDownFactor,
-    required this.scaleDownMinWorkerFraction,
-    required this.scaleUpFactor,
-    required this.scaleUpMinWorkerFraction,
-  });
-
+  required final pulumi.Input<double> scaleUpMinWorkerFraction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gracefulDecommissionTimeout': gracefulDecommissionTimeout,
@@ -44,14 +33,32 @@ class SparkStandaloneAutoscalingConfigResponse {
     };
   }
 
-  factory SparkStandaloneAutoscalingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return SparkStandaloneAutoscalingConfigResponse(
-      gracefulDecommissionTimeout: pulumi.Input.fromValue(map['gracefulDecommissionTimeout'] as String),
-      removeOnlyIdleWorkers: pulumi.Input.fromValue(map['removeOnlyIdleWorkers'] as bool),
-      scaleDownFactor: pulumi.Input.fromValue((map['scaleDownFactor'] as num).toDouble()),
-      scaleDownMinWorkerFraction: pulumi.Input.fromValue((map['scaleDownMinWorkerFraction'] as num).toDouble()),
-      scaleUpFactor: pulumi.Input.fromValue((map['scaleUpFactor'] as num).toDouble()),
-      scaleUpMinWorkerFraction: pulumi.Input.fromValue((map['scaleUpMinWorkerFraction'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gracefulDecommissionTimeout: pulumi.decodeInput(
+        map['gracefulDecommissionTimeout'],
+        pulumi.decodeString,
+      ),
+      removeOnlyIdleWorkers: pulumi.decodeInput(
+        map['removeOnlyIdleWorkers'],
+        pulumi.decodeBool,
+      ),
+      scaleDownFactor: pulumi.decodeInput(
+        map['scaleDownFactor'],
+        pulumi.decodeNumber,
+      ),
+      scaleDownMinWorkerFraction: pulumi.decodeInput(
+        map['scaleDownMinWorkerFraction'],
+        pulumi.decodeNumber,
+      ),
+      scaleUpFactor: pulumi.decodeInput(
+        map['scaleUpFactor'],
+        pulumi.decodeNumber,
+      ),
+      scaleUpMinWorkerFraction: pulumi.decodeInput(
+        map['scaleUpMinWorkerFraction'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

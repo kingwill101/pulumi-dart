@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NfsLocationOnPremConfig {
+class const NfsLocationOnPremConfig({
   /// List of ARNs of the DataSync Agents used to connect to the NFS server.
-  final pulumi.Input<List<String>> agentArns;
-
-  /// Creates a new [NfsLocationOnPremConfig].
-  /// [agentArns] List of ARNs of the DataSync Agents used to connect to the NFS server.
-  const NfsLocationOnPremConfig({
-    required this.agentArns,
-  });
-
+  required final pulumi.Input<List<String>> agentArns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'agentArns': agentArns,
-    };
+    return <String, dynamic>{'agentArns': agentArns};
   }
 
-  factory NfsLocationOnPremConfig.fromMap(Map<String, dynamic> map) {
-    return NfsLocationOnPremConfig(
-      agentArns: pulumi.Input.fromValue((map['agentArns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentArns: pulumi.decodeInput(
+        map['agentArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

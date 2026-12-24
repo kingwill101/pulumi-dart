@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] The numerical data drift metric to calculate.
-enum NumericalDataDriftMetric implements pulumi.PulumiEnum<String> {
+enum NumericalDataDriftMetric(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   jensenShannonDistance("JensenShannonDistance"),
   populationStabilityIndex("PopulationStabilityIndex"),
   normalizedWassersteinDistance("NormalizedWassersteinDistance"),
   twoSampleKolmogorovSmirnovTest("TwoSampleKolmogorovSmirnovTest");
 
-  const NumericalDataDriftMetric(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NumericalDataDriftMetric fromValue(String value) {
-    for (final item in NumericalDataDriftMetric.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NumericalDataDriftMetric value: $value');
-  }
+  static NumericalDataDriftMetric fromValue(String value) => switch (value) {
+    "JensenShannonDistance" => .jensenShannonDistance,
+    "PopulationStabilityIndex" => .populationStabilityIndex,
+    "NormalizedWassersteinDistance" => .normalizedWassersteinDistance,
+    "TwoSampleKolmogorovSmirnovTest" => .twoSampleKolmogorovSmirnovTest,
+    _ => throw ArgumentError('Unknown NumericalDataDriftMetric value: $value'),
+  };
 }

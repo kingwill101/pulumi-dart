@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Apply a hash function on the value.
-class ApplyHash {
+class const ApplyHash({
   /// Optional. Generate UUID from the data's byte array
-  final pulumi.Input<Map<String, dynamic>?>? uuidFromBytes;
-
-  /// Creates a new [ApplyHash].
-  /// [uuidFromBytes] Optional. Generate UUID from the data's byte array
-  const ApplyHash({
-    this.uuidFromBytes,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? uuidFromBytes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uuidFromBytes': ?uuidFromBytes,
-    };
+    return <String, dynamic>{'uuidFromBytes': ?uuidFromBytes};
   }
 
-  factory ApplyHash.fromMap(Map<String, dynamic> map) {
-    return ApplyHash(
-      uuidFromBytes: (() { final guardedValue = map['uuidFromBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uuidFromBytes: pulumi.decodeOptionalInput(
+        map['uuidFromBytes'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

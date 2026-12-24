@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_args.dart';
 import 'database_state.dart';
 
@@ -277,6 +278,7 @@ class Database extends pulumi.CustomResource {
   /// database. The default is `true`, allowing connections (except as restricted by
   /// other mechanisms, such as `GRANT` or `REVOKE CONNECT`).
   late final pulumi.Output<bool?> allowConnections;
+
   /// If `true`, the change of the database
   /// `owner` will also include a reassignment of the ownership of preexisting
   /// objects like tables or sequences from the previous owner to the new one.
@@ -285,9 +287,11 @@ class Database extends pulumi.CustomResource {
   /// the database, you must be a direct or indirect member of the specified role, or
   /// the username in the provider must be superuser.
   late final pulumi.Output<bool?> alterObjectOwnership;
+
   /// How many concurrent connections can be
   /// established to this database. `-1` (the default) means no limit.
   late final pulumi.Output<int?> connectionLimit;
+
   /// Character set encoding to use in the database.
   /// Specify a string constant (e.g. `UTF8` or `SQL_ASCII`), or an integer encoding
   /// number.  If unset or set to an empty string the default encoding is set to
@@ -295,10 +299,12 @@ class Database extends pulumi.CustomResource {
   /// template database.  Changing this value will force the creation of a new
   /// resource as this value can only be changed when a database is created.
   late final pulumi.Output<String> encoding;
+
   /// If `true`, then this database can be cloned by any
   /// user with `CREATEDB` privileges; if `false` (the default), then only
   /// superusers or the owner of the database can clone it.
   late final pulumi.Output<bool> isTemplate;
+
   /// Collation order (`LC_COLLATE`) to use in the
   /// database.  This affects the sort order applied to strings, e.g. in queries
   /// with `ORDER BY`, as well as the order used in indexes on text columns. If
@@ -307,6 +313,7 @@ class Database extends pulumi.CustomResource {
   /// `template` database.  Changing this value will force the creation of a new
   /// resource as this value can only be changed when a database is created.
   late final pulumi.Output<String> lcCollate;
+
   /// Character classification (`LC_CTYPE`) to use in the
   /// database. This affects the categorization of characters, e.g. lower, upper and
   /// digit. If unset or set to an empty string the default character classification
@@ -315,20 +322,24 @@ class Database extends pulumi.CustomResource {
   /// force the creation of a new resource as this value can only be changed when a
   /// database is created.
   late final pulumi.Output<String> lcCtype;
+
   /// The name of the database. Must be unique on the PostgreSQL
   /// server instance where it is configured.
   late final pulumi.Output<String> name;
+
   /// The role name of the user who will own the database, or
   /// `DEFAULT` to use the default (namely, the user executing the command). To
   /// create a database owned by another role or to change the owner of an existing
   /// database, you must be a direct or indirect member of the specified role, or
   /// the username in the provider is a superuser.
   late final pulumi.Output<String> owner;
+
   /// The name of the tablespace that will be
   /// associated with the database, or `DEFAULT` to use the template database's
   /// tablespace.  This tablespace will be the default tablespace used for objects
   /// created in this database.
   late final pulumi.Output<String> tablespaceName;
+
   /// The name of the template database from which to create
   /// the database, or `DEFAULT` to use the default template (`template0`).  NOTE:
   /// the default in Terraform is `template0`, not `template1`.  Changing this value
@@ -345,11 +356,11 @@ class Database extends pulumi.CustomResource {
     DatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/database:Database',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
-        ) {
+         'postgresql:index/database:Database',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
+       ) {
     allowConnections = registerOutput<bool?>('allowConnections');
     alterObjectOwnership = registerOutput<bool?>('alterObjectOwnership');
     connectionLimit = registerOutput<int?>('connectionLimit');
@@ -382,11 +393,11 @@ class Database extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/database:Database',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'postgresql:index/database:Database',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowConnections = registerOutput<bool?>('allowConnections');
     alterObjectOwnership = registerOutput<bool?>('alterObjectOwnership');
     connectionLimit = registerOutput<int?>('connectionLimit');
@@ -416,7 +427,7 @@ class Database extends pulumi.CustomResource {
     isTemplate = registerOutput<bool>('isTemplate');
     lcCollate = registerOutput<String>('lcCollate');
     lcCtype = registerOutput<String>('lcCtype');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     tablespaceName = registerOutput<String>('tablespaceName');
     template = registerOutput<String>('template');

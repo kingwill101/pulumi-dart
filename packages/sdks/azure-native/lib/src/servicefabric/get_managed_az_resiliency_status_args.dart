@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedAzResiliencyStatus.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_get_managed_az_resiliency_status_args_doc}
-class GetManagedAzResiliencyStatusArgs {
+class const GetManagedAzResiliencyStatusArgs({
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedAzResiliencyStatusArgs].
-  /// [clusterName] The name of the cluster resource.
-  /// [resourceGroupName] The name of the resource group.
-  const GetManagedAzResiliencyStatusArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class GetManagedAzResiliencyStatusArgs {
     };
   }
 
-  factory GetManagedAzResiliencyStatusArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedAzResiliencyStatusArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

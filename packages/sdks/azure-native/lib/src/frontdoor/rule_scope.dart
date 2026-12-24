@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the scope of the rule.
-class RuleScope {
+class const RuleScope({
   /// Defines the rule id.
-  final pulumi.Input<String> ruleId;
-
-  /// Creates a new [RuleScope].
-  /// [ruleId] Defines the rule id.
-  const RuleScope({
-    required this.ruleId,
-  });
-
+  required final pulumi.Input<String> ruleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ruleId': ruleId,
-    };
+    return <String, dynamic>{'ruleId': ruleId};
   }
 
-  factory RuleScope.fromMap(Map<String, dynamic> map) {
-    return RuleScope(
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString));
   }
 }

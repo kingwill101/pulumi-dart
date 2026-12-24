@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network Virtual Appliance NIC properties.
-class VirtualApplianceNicPropertiesResponse {
+class const VirtualApplianceNicPropertiesResponse({
   /// Instance on which nic is attached.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// NIC name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// NIC type - PublicNic, PrivateNic, or AdditionalNic.
-  final pulumi.Input<String> nicType;
+  required final pulumi.Input<String> nicType,
+
   /// Private IP address.
-  final pulumi.Input<String> privateIpAddress;
+  required final pulumi.Input<String> privateIpAddress,
+
   /// Public IP address.
-  final pulumi.Input<String> publicIpAddress;
-
-  /// Creates a new [VirtualApplianceNicPropertiesResponse].
-  /// [instanceName] Instance on which nic is attached.
-  /// [name] NIC name.
-  /// [nicType] NIC type - PublicNic, PrivateNic, or AdditionalNic.
-  /// [privateIpAddress] Private IP address.
-  /// [publicIpAddress] Public IP address.
-  const VirtualApplianceNicPropertiesResponse({
-    required this.instanceName,
-    required this.name,
-    required this.nicType,
-    required this.privateIpAddress,
-    required this.publicIpAddress,
-  });
-
+  required final pulumi.Input<String> publicIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceName': instanceName,
@@ -39,13 +29,22 @@ class VirtualApplianceNicPropertiesResponse {
     };
   }
 
-  factory VirtualApplianceNicPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualApplianceNicPropertiesResponse(
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nicType: pulumi.Input.fromValue(map['nicType'] as String),
-      privateIpAddress: pulumi.Input.fromValue(map['privateIpAddress'] as String),
-      publicIpAddress: pulumi.Input.fromValue(map['publicIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nicType: pulumi.decodeInput(map['nicType'], pulumi.decodeString),
+      privateIpAddress: pulumi.decodeInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      publicIpAddress: pulumi.decodeInput(
+        map['publicIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

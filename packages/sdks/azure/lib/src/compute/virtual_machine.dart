@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_additional_capabilities.dart';
 import 'virtual_machine_args.dart';
 import 'virtual_machine_boot_diagnostics.dart';
@@ -618,57 +619,86 @@ import 'virtual_machine_storage_os_disk.dart';
 /// ```
 class VirtualMachine extends pulumi.CustomResource {
   /// An `additionalCapabilities` block as defined below.
-  late final pulumi.Output<VirtualMachineAdditionalCapabilities?> additionalCapabilities;
+  late final pulumi.Output<VirtualMachineAdditionalCapabilities?>
+  additionalCapabilities;
+
   /// The ID of the Availability Set in which the Virtual Machine should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> availabilitySetId;
+
   /// A `bootDiagnostics` block as defined below.
   late final pulumi.Output<VirtualMachineBootDiagnostics?> bootDiagnostics;
+
   /// Should the Data Disks (either the Managed Disks / VHD Blobs) be deleted when the Virtual Machine is destroyed? Defaults to `false`.
   ///
   /// &gt; **Note:** This setting works when instance is deleted via the provider only and don't forget to delete disks manually if you deleted VM manually. It can increase spending.
   late final pulumi.Output<bool?> deleteDataDisksOnTermination;
+
   /// Should the OS Disk (either the Managed Disk / VHD Blob) be deleted when the Virtual Machine is destroyed? Defaults to `false`.
   ///
   /// &gt; **Note:** This setting works when instance is deleted via the provider only and don't forget to delete disks manually if you deleted VM manually. It can increase spending.
   late final pulumi.Output<bool?> deleteOsDiskOnTermination;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<VirtualMachineIdentity?> identity;
+
   /// Specifies the BYOL Type for this Virtual Machine. This is only applicable to Windows Virtual Machines. Possible values are `Windows_Client` and `Windows_Server`.
   late final pulumi.Output<String> licenseType;
+
   /// Specifies the Azure Region where the Virtual Machine exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of Network Interface IDs which should be associated with the Virtual Machine.
   late final pulumi.Output<List<String>> networkInterfaceIds;
+
   /// An `osProfile` block as defined below. Required when `createOption` in the `storageOsDisk` block is set to `FromImage`.
   late final pulumi.Output<VirtualMachineOsProfile?> osProfile;
+
   /// (Required, when a Linux machine) An `osProfileLinuxConfig` block as defined below.
-  late final pulumi.Output<VirtualMachineOsProfileLinuxConfig?> osProfileLinuxConfig;
+  late final pulumi.Output<VirtualMachineOsProfileLinuxConfig?>
+  osProfileLinuxConfig;
+
   /// One or more `osProfileSecrets` blocks as defined below.
-  late final pulumi.Output<List<VirtualMachineOsProfileSecret>?> osProfileSecrets;
+  late final pulumi.Output<List<VirtualMachineOsProfileSecret>?>
+  osProfileSecrets;
+
   /// (Required, when a Windows machine) An `osProfileWindowsConfig` block as defined below.
-  late final pulumi.Output<VirtualMachineOsProfileWindowsConfig?> osProfileWindowsConfig;
+  late final pulumi.Output<VirtualMachineOsProfileWindowsConfig?>
+  osProfileWindowsConfig;
+
   /// A `plan` block as defined below.
   late final pulumi.Output<VirtualMachinePlan?> plan;
+
   /// The ID of the Network Interface (which must be attached to the Virtual Machine) which should be the Primary Network Interface for this Virtual Machine.
   late final pulumi.Output<String?> primaryNetworkInterfaceId;
+
   /// The ID of the Proximity Placement Group to which this Virtual Machine should be assigned. Changing this forces a new resource to be created
   late final pulumi.Output<String?> proximityPlacementGroupId;
+
   /// Specifies the name of the Resource Group in which the Virtual Machine should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `storageDataDisk` blocks as defined below.
   ///
   /// &gt; **Please Note:** Data Disks can also be attached either using this block or the `azure.compute.DataDiskAttachment` resource - but not both.
-  late final pulumi.Output<List<VirtualMachineStorageDataDisk>> storageDataDisks;
+  late final pulumi.Output<List<VirtualMachineStorageDataDisk>>
+  storageDataDisks;
+
   /// A `storageImageReference` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<VirtualMachineStorageImageReference> storageImageReference;
+  late final pulumi.Output<VirtualMachineStorageImageReference>
+  storageImageReference;
+
   /// A `storageOsDisk` block as defined below.
   late final pulumi.Output<VirtualMachineStorageOsDisk> storageOsDisk;
+
   /// A mapping of tags to assign to the Virtual Machine.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the [size of the Virtual Machine](https://docs.microsoft.com/azure/virtual-machines/sizes-general). See also [Azure VM Naming Conventions](https://docs.microsoft.com/azure/virtual-machines/vm-naming-conventions).
   late final pulumi.Output<String> vmSize;
+
   /// A list of a single item of the Availability Zone which the Virtual Machine should be allocated in. Changing this forces a new resource to be created.
   ///
   /// &gt; **Please Note:** Availability Zones are [only supported in several regions at this time](https://docs.microsoft.com/azure/availability-zones/az-overview).
@@ -685,33 +715,119 @@ class VirtualMachine extends pulumi.CustomResource {
     VirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/virtualMachine:VirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalCapabilities = registerOutput<VirtualMachineAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:compute/virtualMachine:VirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalCapabilities =
+        registerOutput<VirtualMachineAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineAdditionalCapabilities.fromMap,
+          ),
+        );
     availabilitySetId = registerOutput<String>('availabilitySetId');
-    bootDiagnostics = registerOutput<VirtualMachineBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deleteDataDisksOnTermination = registerOutput<bool?>('deleteDataDisksOnTermination');
-    deleteOsDiskOnTermination = registerOutput<bool?>('deleteOsDiskOnTermination');
-    identity = registerOutput<VirtualMachineIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bootDiagnostics = registerOutput<VirtualMachineBootDiagnostics?>(
+      'bootDiagnostics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineBootDiagnostics.fromMap,
+      ),
+    );
+    deleteDataDisksOnTermination = registerOutput<bool?>(
+      'deleteDataDisksOnTermination',
+    );
+    deleteOsDiskOnTermination = registerOutput<bool?>(
+      'deleteOsDiskOnTermination',
+    );
+    identity = registerOutput<VirtualMachineIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineIdentity.fromMap),
+    );
     licenseType = registerOutput<String>('licenseType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    osProfile = registerOutput<VirtualMachineOsProfile?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfileLinuxConfig = registerOutput<VirtualMachineOsProfileLinuxConfig?>('osProfileLinuxConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfileLinuxConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfileSecrets = registerOutput<List<VirtualMachineOsProfileSecret>?>('osProfileSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineOsProfileSecret>(guardedValue, (value) => VirtualMachineOsProfileSecret.fromMap((value as Map).cast<String, dynamic>())); });
-    osProfileWindowsConfig = registerOutput<VirtualMachineOsProfileWindowsConfig?>('osProfileWindowsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfileWindowsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    plan = registerOutput<VirtualMachinePlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachinePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    primaryNetworkInterfaceId = registerOutput<String?>('primaryNetworkInterfaceId');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    osProfile = registerOutput<VirtualMachineOsProfile?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineOsProfile.fromMap),
+    );
+    osProfileLinuxConfig = registerOutput<VirtualMachineOsProfileLinuxConfig?>(
+      'osProfileLinuxConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineOsProfileLinuxConfig.fromMap,
+      ),
+    );
+    osProfileSecrets = registerOutput<List<VirtualMachineOsProfileSecret>?>(
+      'osProfileSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineOsProfileSecret.fromMap,
+        ),
+      ),
+    );
+    osProfileWindowsConfig =
+        registerOutput<VirtualMachineOsProfileWindowsConfig?>(
+          'osProfileWindowsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineOsProfileWindowsConfig.fromMap,
+          ),
+        );
+    plan = registerOutput<VirtualMachinePlan?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachinePlan.fromMap),
+    );
+    primaryNetworkInterfaceId = registerOutput<String?>(
+      'primaryNetworkInterfaceId',
+    );
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    storageDataDisks = registerOutput<List<VirtualMachineStorageDataDisk>>('storageDataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineStorageDataDisk>(guardedValue, (value) => VirtualMachineStorageDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    storageImageReference = registerOutput<VirtualMachineStorageImageReference>('storageImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageOsDisk = registerOutput<VirtualMachineStorageOsDisk>('storageOsDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageDataDisks = registerOutput<List<VirtualMachineStorageDataDisk>>(
+      'storageDataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineStorageDataDisk.fromMap,
+        ),
+      ),
+    );
+    storageImageReference = registerOutput<VirtualMachineStorageImageReference>(
+      'storageImageReference',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineStorageImageReference.fromMap,
+      ),
+    );
+    storageOsDisk = registerOutput<VirtualMachineStorageOsDisk>(
+      'storageOsDisk',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineStorageOsDisk.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
     zones = registerOutput<String?>('zones');
   }
@@ -735,33 +851,119 @@ class VirtualMachine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/virtualMachine:VirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalCapabilities = registerOutput<VirtualMachineAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:compute/virtualMachine:VirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalCapabilities =
+        registerOutput<VirtualMachineAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineAdditionalCapabilities.fromMap,
+          ),
+        );
     availabilitySetId = registerOutput<String>('availabilitySetId');
-    bootDiagnostics = registerOutput<VirtualMachineBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deleteDataDisksOnTermination = registerOutput<bool?>('deleteDataDisksOnTermination');
-    deleteOsDiskOnTermination = registerOutput<bool?>('deleteOsDiskOnTermination');
-    identity = registerOutput<VirtualMachineIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bootDiagnostics = registerOutput<VirtualMachineBootDiagnostics?>(
+      'bootDiagnostics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineBootDiagnostics.fromMap,
+      ),
+    );
+    deleteDataDisksOnTermination = registerOutput<bool?>(
+      'deleteDataDisksOnTermination',
+    );
+    deleteOsDiskOnTermination = registerOutput<bool?>(
+      'deleteOsDiskOnTermination',
+    );
+    identity = registerOutput<VirtualMachineIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineIdentity.fromMap),
+    );
     licenseType = registerOutput<String>('licenseType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    osProfile = registerOutput<VirtualMachineOsProfile?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfileLinuxConfig = registerOutput<VirtualMachineOsProfileLinuxConfig?>('osProfileLinuxConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfileLinuxConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfileSecrets = registerOutput<List<VirtualMachineOsProfileSecret>?>('osProfileSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineOsProfileSecret>(guardedValue, (value) => VirtualMachineOsProfileSecret.fromMap((value as Map).cast<String, dynamic>())); });
-    osProfileWindowsConfig = registerOutput<VirtualMachineOsProfileWindowsConfig?>('osProfileWindowsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfileWindowsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    plan = registerOutput<VirtualMachinePlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachinePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    primaryNetworkInterfaceId = registerOutput<String?>('primaryNetworkInterfaceId');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    osProfile = registerOutput<VirtualMachineOsProfile?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineOsProfile.fromMap),
+    );
+    osProfileLinuxConfig = registerOutput<VirtualMachineOsProfileLinuxConfig?>(
+      'osProfileLinuxConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineOsProfileLinuxConfig.fromMap,
+      ),
+    );
+    osProfileSecrets = registerOutput<List<VirtualMachineOsProfileSecret>?>(
+      'osProfileSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineOsProfileSecret.fromMap,
+        ),
+      ),
+    );
+    osProfileWindowsConfig =
+        registerOutput<VirtualMachineOsProfileWindowsConfig?>(
+          'osProfileWindowsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineOsProfileWindowsConfig.fromMap,
+          ),
+        );
+    plan = registerOutput<VirtualMachinePlan?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachinePlan.fromMap),
+    );
+    primaryNetworkInterfaceId = registerOutput<String?>(
+      'primaryNetworkInterfaceId',
+    );
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    storageDataDisks = registerOutput<List<VirtualMachineStorageDataDisk>>('storageDataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineStorageDataDisk>(guardedValue, (value) => VirtualMachineStorageDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    storageImageReference = registerOutput<VirtualMachineStorageImageReference>('storageImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageOsDisk = registerOutput<VirtualMachineStorageOsDisk>('storageOsDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageDataDisks = registerOutput<List<VirtualMachineStorageDataDisk>>(
+      'storageDataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineStorageDataDisk.fromMap,
+        ),
+      ),
+    );
+    storageImageReference = registerOutput<VirtualMachineStorageImageReference>(
+      'storageImageReference',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineStorageImageReference.fromMap,
+      ),
+    );
+    storageOsDisk = registerOutput<VirtualMachineStorageOsDisk>(
+      'storageOsDisk',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineStorageOsDisk.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
     zones = registerOutput<String?>('zones');
   }
@@ -775,28 +977,114 @@ class VirtualMachine extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalCapabilities = registerOutput<VirtualMachineAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalCapabilities =
+        registerOutput<VirtualMachineAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineAdditionalCapabilities.fromMap,
+          ),
+        );
     availabilitySetId = registerOutput<String>('availabilitySetId');
-    bootDiagnostics = registerOutput<VirtualMachineBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deleteDataDisksOnTermination = registerOutput<bool?>('deleteDataDisksOnTermination');
-    deleteOsDiskOnTermination = registerOutput<bool?>('deleteOsDiskOnTermination');
-    identity = registerOutput<VirtualMachineIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bootDiagnostics = registerOutput<VirtualMachineBootDiagnostics?>(
+      'bootDiagnostics',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineBootDiagnostics.fromMap,
+      ),
+    );
+    deleteDataDisksOnTermination = registerOutput<bool?>(
+      'deleteDataDisksOnTermination',
+    );
+    deleteOsDiskOnTermination = registerOutput<bool?>(
+      'deleteOsDiskOnTermination',
+    );
+    identity = registerOutput<VirtualMachineIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineIdentity.fromMap),
+    );
     licenseType = registerOutput<String>('licenseType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    osProfile = registerOutput<VirtualMachineOsProfile?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfileLinuxConfig = registerOutput<VirtualMachineOsProfileLinuxConfig?>('osProfileLinuxConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfileLinuxConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfileSecrets = registerOutput<List<VirtualMachineOsProfileSecret>?>('osProfileSecrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineOsProfileSecret>(guardedValue, (value) => VirtualMachineOsProfileSecret.fromMap((value as Map).cast<String, dynamic>())); });
-    osProfileWindowsConfig = registerOutput<VirtualMachineOsProfileWindowsConfig?>('osProfileWindowsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineOsProfileWindowsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    plan = registerOutput<VirtualMachinePlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachinePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    primaryNetworkInterfaceId = registerOutput<String?>('primaryNetworkInterfaceId');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
+    name = registerOutput<String>('name');
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    osProfile = registerOutput<VirtualMachineOsProfile?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineOsProfile.fromMap),
+    );
+    osProfileLinuxConfig = registerOutput<VirtualMachineOsProfileLinuxConfig?>(
+      'osProfileLinuxConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineOsProfileLinuxConfig.fromMap,
+      ),
+    );
+    osProfileSecrets = registerOutput<List<VirtualMachineOsProfileSecret>?>(
+      'osProfileSecrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineOsProfileSecret.fromMap,
+        ),
+      ),
+    );
+    osProfileWindowsConfig =
+        registerOutput<VirtualMachineOsProfileWindowsConfig?>(
+          'osProfileWindowsConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualMachineOsProfileWindowsConfig.fromMap,
+          ),
+        );
+    plan = registerOutput<VirtualMachinePlan?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachinePlan.fromMap),
+    );
+    primaryNetworkInterfaceId = registerOutput<String?>(
+      'primaryNetworkInterfaceId',
+    );
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    storageDataDisks = registerOutput<List<VirtualMachineStorageDataDisk>>('storageDataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachineStorageDataDisk>(guardedValue, (value) => VirtualMachineStorageDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    storageImageReference = registerOutput<VirtualMachineStorageImageReference>('storageImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageOsDisk = registerOutput<VirtualMachineStorageOsDisk>('storageOsDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualMachineStorageOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageDataDisks = registerOutput<List<VirtualMachineStorageDataDisk>>(
+      'storageDataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VirtualMachineStorageDataDisk.fromMap,
+        ),
+      ),
+    );
+    storageImageReference = registerOutput<VirtualMachineStorageImageReference>(
+      'storageImageReference',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualMachineStorageImageReference.fromMap,
+      ),
+    );
+    storageOsDisk = registerOutput<VirtualMachineStorageOsDisk>(
+      'storageOsDisk',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualMachineStorageOsDisk.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vmSize = registerOutput<String>('vmSize');
     zones = registerOutput<String?>('zones');
   }

@@ -1,12 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'plugin_instance_auth_config_api_key_config_api_key.dart';
 
-class PluginInstanceAuthConfigApiKeyConfig {
+class const PluginInstanceAuthConfigApiKeyConfig({
   /// Secret provides a reference to entries in Secret Manager.
   /// Structure is documented below.
-  final pulumi.Input<PluginInstanceAuthConfigApiKeyConfigApiKey> apiKey;
+  required final pulumi.Input<PluginInstanceAuthConfigApiKeyConfigApiKey>
+  apiKey,
+
   /// The location of the API key.
   /// The default value is QUERY.
   /// Possible values:
@@ -16,35 +19,36 @@ class PluginInstanceAuthConfigApiKeyConfig {
   /// PATH
   /// BODY
   /// COOKIE
-  final pulumi.Input<String> httpElementLocation;
+  required final pulumi.Input<String> httpElementLocation,
+
   /// The parameter name of the API key.
   /// E.g. If the API request is "https://example.com/act?api_key=",
   /// "apiKey" would be the parameter name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [PluginInstanceAuthConfigApiKeyConfig].
-  /// [apiKey] Secret provides a reference to entries in Secret Manager.
-  /// [httpElementLocation] The location of the API key.
-  /// [name] The parameter name of the API key.
-  const PluginInstanceAuthConfigApiKeyConfig({
-    required this.apiKey,
-    required this.httpElementLocation,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'apiKey': pulumi.Input.mapInputValue<PluginInstanceAuthConfigApiKeyConfigApiKey, Map<String, dynamic>>(apiKey, (value) => value.toMap()),
+      'apiKey':
+          pulumi.Input.mapInputValue<
+            PluginInstanceAuthConfigApiKeyConfigApiKey,
+            Map<String, dynamic>
+          >(apiKey, (value) => value.toMap()),
       'httpElementLocation': httpElementLocation,
       'name': name,
     };
   }
 
-  factory PluginInstanceAuthConfigApiKeyConfig.fromMap(Map<String, dynamic> map) {
-    return PluginInstanceAuthConfigApiKeyConfig(
-      apiKey: pulumi.Input.fromValue(PluginInstanceAuthConfigApiKeyConfigApiKey.fromMap((map['apiKey']! as Map).cast<String, dynamic>())),
-      httpElementLocation: pulumi.Input.fromValue(map['httpElementLocation'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeObjectInput(
+        map['apiKey'],
+        PluginInstanceAuthConfigApiKeyConfigApiKey.fromMap,
+      ),
+      httpElementLocation: pulumi.decodeInput(
+        map['httpElementLocation'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

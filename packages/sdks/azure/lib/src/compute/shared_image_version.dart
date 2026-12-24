@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shared_image_version_args.dart';
 import 'shared_image_version_state.dart';
 import 'shared_image_version_target_region.dart';
@@ -288,40 +289,54 @@ class SharedImageVersion extends pulumi.CustomResource {
   ///
   /// &gt; **NOTE:** `blobUri` and `storageAccountId` must be specified together
   late final pulumi.Output<String?> blobUri;
+
   /// Specifies whether this Shared Image Version can be deleted from the Azure Regions this is replicated to. Defaults to `false`. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> deletionOfReplicatedLocationsEnabled;
+
   /// The end of life date in RFC3339 format of the Image Version.
   late final pulumi.Output<String?> endOfLifeDate;
+
   /// Should this Image Version be excluded from the `latest` filter? If set to `true` this Image Version won't be returned for the `latest` version. Defaults to `false`.
   late final pulumi.Output<bool?> excludeFromLatest;
+
   /// The name of the Shared Image Gallery in which the Shared Image exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> galleryName;
+
   /// The name of the Shared Image within the Shared Image Gallery in which this Version should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> imageName;
+
   /// The Azure Region in which the Shared Image Gallery exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The ID of the Managed Image or Virtual Machine ID which should be used for this Shared Image Version. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** The ID can be sourced from the `azure.compute.Image` data source or resource
   ///
   /// &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
   late final pulumi.Output<String?> managedImageId;
+
   /// The version number for this Image Version, such as `1.0.0`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the OS disk snapshot which should be used for this Shared Image Version. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** You must specify exact one of `blobUri`, `managedImageId` and `osDiskSnapshotId`.
   late final pulumi.Output<String?> osDiskSnapshotId;
+
   /// Mode to be used for replication. Possible values are `Full` and `Shallow`. Defaults to `Full`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> replicationMode;
+
   /// The name of the Resource Group in which the Shared Image Gallery exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the Storage Account where the Blob exists. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** `blobUri` and `storageAccountId` must be specified together
   late final pulumi.Output<String?> storageAccountId;
+
   /// A collection of tags which should be applied to this resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// One or more `targetRegion` blocks as documented below.
   late final pulumi.Output<List<SharedImageVersionTargetRegion>> targetRegions;
 
@@ -334,13 +349,15 @@ class SharedImageVersion extends pulumi.CustomResource {
     SharedImageVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/sharedImageVersion:SharedImageVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:compute/sharedImageVersion:SharedImageVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     blobUri = registerOutput<String?>('blobUri');
-    deletionOfReplicatedLocationsEnabled = registerOutput<bool?>('deletionOfReplicatedLocationsEnabled');
+    deletionOfReplicatedLocationsEnabled = registerOutput<bool?>(
+      'deletionOfReplicatedLocationsEnabled',
+    );
     endOfLifeDate = registerOutput<String?>('endOfLifeDate');
     excludeFromLatest = registerOutput<bool?>('excludeFromLatest');
     galleryName = registerOutput<String>('galleryName');
@@ -352,8 +369,23 @@ class SharedImageVersion extends pulumi.CustomResource {
     replicationMode = registerOutput<String?>('replicationMode');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageAccountId = registerOutput<String?>('storageAccountId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetRegions = registerOutput<List<SharedImageVersionTargetRegion>>('targetRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedImageVersionTargetRegion>(guardedValue, (value) => SharedImageVersionTargetRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetRegions = registerOutput<List<SharedImageVersionTargetRegion>>(
+      'targetRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SharedImageVersionTargetRegion.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [SharedImageVersion] resource's state with the given [name] and [id].
@@ -375,13 +407,15 @@ class SharedImageVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/sharedImageVersion:SharedImageVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:compute/sharedImageVersion:SharedImageVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     blobUri = registerOutput<String?>('blobUri');
-    deletionOfReplicatedLocationsEnabled = registerOutput<bool?>('deletionOfReplicatedLocationsEnabled');
+    deletionOfReplicatedLocationsEnabled = registerOutput<bool?>(
+      'deletionOfReplicatedLocationsEnabled',
+    );
     endOfLifeDate = registerOutput<String?>('endOfLifeDate');
     excludeFromLatest = registerOutput<bool?>('excludeFromLatest');
     galleryName = registerOutput<String>('galleryName');
@@ -393,8 +427,23 @@ class SharedImageVersion extends pulumi.CustomResource {
     replicationMode = registerOutput<String?>('replicationMode');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageAccountId = registerOutput<String?>('storageAccountId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetRegions = registerOutput<List<SharedImageVersionTargetRegion>>('targetRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedImageVersionTargetRegion>(guardedValue, (value) => SharedImageVersionTargetRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetRegions = registerOutput<List<SharedImageVersionTargetRegion>>(
+      'targetRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SharedImageVersionTargetRegion.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SharedImageVersion] resource.
@@ -407,19 +456,36 @@ class SharedImageVersion extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     blobUri = registerOutput<String?>('blobUri');
-    deletionOfReplicatedLocationsEnabled = registerOutput<bool?>('deletionOfReplicatedLocationsEnabled');
+    deletionOfReplicatedLocationsEnabled = registerOutput<bool?>(
+      'deletionOfReplicatedLocationsEnabled',
+    );
     endOfLifeDate = registerOutput<String?>('endOfLifeDate');
     excludeFromLatest = registerOutput<bool?>('excludeFromLatest');
     galleryName = registerOutput<String>('galleryName');
     imageName = registerOutput<String>('imageName');
     location = registerOutput<String>('location');
     managedImageId = registerOutput<String?>('managedImageId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     osDiskSnapshotId = registerOutput<String?>('osDiskSnapshotId');
     replicationMode = registerOutput<String?>('replicationMode');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     storageAccountId = registerOutput<String?>('storageAccountId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetRegions = registerOutput<List<SharedImageVersionTargetRegion>>('targetRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedImageVersionTargetRegion>(guardedValue, (value) => SharedImageVersionTargetRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetRegions = registerOutput<List<SharedImageVersionTargetRegion>>(
+      'targetRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SharedImageVersionTargetRegion.fromMap,
+        ),
+      ),
+    );
   }
 }

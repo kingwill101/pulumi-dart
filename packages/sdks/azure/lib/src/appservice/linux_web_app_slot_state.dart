@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linux_web_app_slot_auth_settings.dart';
 import 'linux_web_app_slot_auth_settings_v2.dart';
 import 'linux_web_app_slot_backup.dart';
@@ -12,199 +13,189 @@ import 'linux_web_app_slot_site_credential.dart';
 import 'linux_web_app_slot_storage_account.dart';
 
 /// Input properties used for looking up and filtering LinuxWebAppSlot resources.
-class LinuxWebAppSlotState {
+class const LinuxWebAppSlotState({
   /// A `appMetadata`.
-  final pulumi.Input<Map<String, String>?>? appMetadata;
+  final pulumi.Input<Map<String, String>?>? appMetadata,
+
   /// The ID of the Linux Web App this Deployment Slot will be part of.
-  final pulumi.Input<String?>? appServiceId;
+  final pulumi.Input<String?>? appServiceId,
+
   /// A map of key-value pairs of App Settings.
-  final pulumi.Input<Map<String, String>?>? appSettings;
+  final pulumi.Input<Map<String, String>?>? appSettings,
+
   /// An `authSettings` block as defined below.
-  final pulumi.Input<LinuxWebAppSlotAuthSettings?>? authSettings;
+  final pulumi.Input<LinuxWebAppSlotAuthSettings?>? authSettings,
+
   /// An `authSettingsV2` block as defined below.
-  final pulumi.Input<LinuxWebAppSlotAuthSettingsV2?>? authSettingsV2;
+  final pulumi.Input<LinuxWebAppSlotAuthSettingsV2?>? authSettingsV2,
+
   /// A `backup` block as defined below.
-  final pulumi.Input<LinuxWebAppSlotBackup?>? backup;
+  final pulumi.Input<LinuxWebAppSlotBackup?>? backup,
+
   /// Should Client Affinity be enabled?
-  final pulumi.Input<bool?>? clientAffinityEnabled;
+  final pulumi.Input<bool?>? clientAffinityEnabled,
+
   /// Should Client Certificates be enabled?
-  final pulumi.Input<bool?>? clientCertificateEnabled;
+  final pulumi.Input<bool?>? clientCertificateEnabled,
+
   /// Paths to exclude when using client certificates, separated by ;
   ///
   /// &gt; **Note:** TLS 1.3 and HTTP 2.0 don't support TLS renegotiation. These protocols will not work if your app is configured with client certificate settings that use TLS renegotiation. Either set `clientCertificateEnabled` to `false`, or set `clientCertificateMode` to `Optional` or `Required` and remove all `clientCertificateExclusionPaths`.
-  final pulumi.Input<String?>? clientCertificateExclusionPaths;
+  final pulumi.Input<String?>? clientCertificateExclusionPaths,
+
   /// The Client Certificate mode. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. This property has no effect when `clientCertEnabled` is `false`. Defaults to `Required`.
-  final pulumi.Input<String?>? clientCertificateMode;
+  final pulumi.Input<String?>? clientCertificateMode,
+
   /// One or more `connectionString` blocks as defined below.
-  final pulumi.Input<List<LinuxWebAppSlotConnectionString>?>? connectionStrings;
+  final pulumi.Input<List<LinuxWebAppSlotConnectionString>?>? connectionStrings,
+
   /// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
-  final pulumi.Input<String?>? customDomainVerificationId;
+  final pulumi.Input<String?>? customDomainVerificationId,
+
   /// The default hostname of the Linux Web App.
-  final pulumi.Input<String?>? defaultHostname;
+  final pulumi.Input<String?>? defaultHostname,
+
   /// Should the Linux Web App be enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
-  final pulumi.Input<bool?>? ftpPublishBasicAuthenticationEnabled;
+  final pulumi.Input<bool?>? ftpPublishBasicAuthenticationEnabled,
+
   /// The ID of the App Service Environment used by App Service Slot.
-  final pulumi.Input<String?>? hostingEnvironmentId;
+  final pulumi.Input<String?>? hostingEnvironmentId,
+
   /// Should the Linux Web App require HTTPS connections. Defaults to `false`.
-  final pulumi.Input<bool?>? httpsOnly;
+  final pulumi.Input<bool?>? httpsOnly,
+
   /// An `identity` block as defined below.
-  final pulumi.Input<LinuxWebAppSlotIdentity?>? identity;
+  final pulumi.Input<LinuxWebAppSlotIdentity?>? identity,
+
   /// The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
-  final pulumi.Input<String?>? keyVaultReferenceIdentityId;
+  final pulumi.Input<String?>? keyVaultReferenceIdentityId,
+
   /// The Kind value for this Linux Web App.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// A `logs` block as defined below.
-  final pulumi.Input<LinuxWebAppSlotLogs?>? logs;
+  final pulumi.Input<LinuxWebAppSlotLogs?>? logs,
+
   /// The name which should be used for this Linux Web App Slot. Changing this forces a new Linux Web App Slot to be created.
   ///
   /// &gt; **Note:** Terraform will perform a name availability check as part of the creation progress, if this Web App is part of an App Service Environment terraform will require Read permission on the ASE for this to complete reliably.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A list of outbound IP addresses - such as `["52.23.25.3", "52.143.43.12"]`
-  final pulumi.Input<List<String>?>? outboundIpAddressLists;
+  final pulumi.Input<List<String>?>? outboundIpAddressLists,
+
   /// A comma-separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12`.
-  final pulumi.Input<String?>? outboundIpAddresses;
+  final pulumi.Input<String?>? outboundIpAddresses,
+
   /// A `possibleOutboundIpAddressList`.
-  final pulumi.Input<List<String>?>? possibleOutboundIpAddressLists;
+  final pulumi.Input<List<String>?>? possibleOutboundIpAddressLists,
+
   /// A comma-separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12,52.143.43.17` - not all of which are necessarily in use. Superset of `outboundIpAddresses`.
-  final pulumi.Input<String?>? possibleOutboundIpAddresses;
+  final pulumi.Input<String?>? possibleOutboundIpAddresses,
+
   /// Should public network access be enabled for the Web App. Defaults to `true`.
-  final pulumi.Input<bool?>? publicNetworkAccessEnabled;
+  final pulumi.Input<bool?>? publicNetworkAccessEnabled,
+
   /// The ID of the Service Plan in which to run this slot. If not specified the same Service Plan as the Linux Web App will be used.
   ///
   /// &gt; **Note:** `servicePlanId` should only be specified if it differs from the Service Plan of the associated Linux Web App.
-  final pulumi.Input<String?>? servicePlanId;
+  final pulumi.Input<String?>? servicePlanId,
+
   /// A `siteConfig` block as defined below.
-  final pulumi.Input<LinuxWebAppSlotSiteConfig?>? siteConfig;
+  final pulumi.Input<LinuxWebAppSlotSiteConfig?>? siteConfig,
+
   /// A `siteCredential` block as defined below.
-  final pulumi.Input<List<LinuxWebAppSlotSiteCredential>?>? siteCredentials;
+  final pulumi.Input<List<LinuxWebAppSlotSiteCredential>?>? siteCredentials,
+
   /// One or more `storageAccount` blocks as defined below.
-  final pulumi.Input<List<LinuxWebAppSlotStorageAccount>?>? storageAccounts;
+  final pulumi.Input<List<LinuxWebAppSlotStorageAccount>?>? storageAccounts,
+
   /// A mapping of tags that should be assigned to the Linux Web App.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
-  final pulumi.Input<bool?>? virtualNetworkBackupRestoreEnabled;
+  final pulumi.Input<bool?>? virtualNetworkBackupRestoreEnabled,
+
   /// The subnet id which will be used by this Web App Slot for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
   ///
   /// &gt; **Note:** The AzureRM Terraform provider provides regional virtual network integration via the standalone resource appServiceVirtualNetworkSwiftConnection and in-line within this resource using the `virtualNetworkSubnetId` property. You cannot use both methods simultaneously. If the virtual network is set via the resource `appServiceVirtualNetworkSwiftConnection` then `ignoreChanges` should be used in the web app slot configuration.
   ///
   /// &gt; **Note:** Assigning the `virtualNetworkSubnetId` property requires [RBAC permissions on the subnet](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#permissions)
-  final pulumi.Input<String?>? virtualNetworkSubnetId;
+  final pulumi.Input<String?>? virtualNetworkSubnetId,
+
   /// Should the traffic for the image pull be routed over virtual network enabled. Defaults to `false`.
   ///
   /// &gt; **Note:** The feature can also be enabled via the app setting `WEBSITE_PULL_IMAGE_OVER_VNET`. Must be set to `true` when running in an App Service Environment.
-  final pulumi.Input<bool?>? vnetImagePullEnabled;
+  final pulumi.Input<bool?>? vnetImagePullEnabled,
+
   /// Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
   ///
   /// &gt; **Note:** Setting this value to true will disable the ability to use `zipDeployFile` which currently relies on the default publishing profile.
-  final pulumi.Input<bool?>? webdeployPublishBasicAuthenticationEnabled;
+  final pulumi.Input<bool?>? webdeployPublishBasicAuthenticationEnabled,
+
   /// The local path and filename of the Zip packaged application to deploy to this Linux Web App.
   ///
   /// &gt; **Note:** Using this value requires `WEBSITE_RUN_FROM_PACKAGE=1` to be set on the App in `appSettings`. Refer to the [Azure docs](https://docs.microsoft.com/en-us/azure/app-service/deploy-run-package) for further details.
-  final pulumi.Input<String?>? zipDeployFile;
-
-  /// Creates a new [LinuxWebAppSlotState].
-  /// [appMetadata] A `appMetadata`.
-  /// [appServiceId] The ID of the Linux Web App this Deployment Slot will be part of.
-  /// [appSettings] A map of key-value pairs of App Settings.
-  /// [authSettings] An `authSettings` block as defined below.
-  /// [authSettingsV2] An `authSettingsV2` block as defined below.
-  /// [backup] A `backup` block as defined below.
-  /// [clientAffinityEnabled] Should Client Affinity be enabled?
-  /// [clientCertificateEnabled] Should Client Certificates be enabled?
-  /// [clientCertificateExclusionPaths] Paths to exclude when using client certificates, separated by ;
-  /// [clientCertificateMode] The Client Certificate mode. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. This property has no effect when `clientCertEnabled` is `false`. Defaults to `Required`.
-  /// [connectionStrings] One or more `connectionString` blocks as defined below.
-  /// [customDomainVerificationId] The identifier used by App Service to perform domain ownership verification via DNS TXT record.
-  /// [defaultHostname] The default hostname of the Linux Web App.
-  /// [enabled] Should the Linux Web App be enabled? Defaults to `true`.
-  /// [ftpPublishBasicAuthenticationEnabled] Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
-  /// [hostingEnvironmentId] The ID of the App Service Environment used by App Service Slot.
-  /// [httpsOnly] Should the Linux Web App require HTTPS connections. Defaults to `false`.
-  /// [identity] An `identity` block as defined below.
-  /// [keyVaultReferenceIdentityId] The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
-  /// [kind] The Kind value for this Linux Web App.
-  /// [logs] A `logs` block as defined below.
-  /// [name] The name which should be used for this Linux Web App Slot. Changing this forces a new Linux Web App Slot to be created.
-  /// [outboundIpAddressLists] A list of outbound IP addresses - such as `["52.23.25.3", "52.143.43.12"]`
-  /// [outboundIpAddresses] A comma-separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12`.
-  /// [possibleOutboundIpAddressLists] A `possibleOutboundIpAddressList`.
-  /// [possibleOutboundIpAddresses] A comma-separated list of outbound IP addresses - such as `52.23.25.3,52.143.43.12,52.143.43.17` - not all of which are necessarily in use. Superset of `outboundIpAddresses`.
-  /// [publicNetworkAccessEnabled] Should public network access be enabled for the Web App. Defaults to `true`.
-  /// [servicePlanId] The ID of the Service Plan in which to run this slot. If not specified the same Service Plan as the Linux Web App will be used.
-  /// [siteConfig] A `siteConfig` block as defined below.
-  /// [siteCredentials] A `siteCredential` block as defined below.
-  /// [storageAccounts] One or more `storageAccount` blocks as defined below.
-  /// [tags] A mapping of tags that should be assigned to the Linux Web App.
-  /// [virtualNetworkBackupRestoreEnabled] Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
-  /// [virtualNetworkSubnetId] The subnet id which will be used by this Web App Slot for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
-  /// [vnetImagePullEnabled] Should the traffic for the image pull be routed over virtual network enabled. Defaults to `false`.
-  /// [webdeployPublishBasicAuthenticationEnabled] Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
-  /// [zipDeployFile] The local path and filename of the Zip packaged application to deploy to this Linux Web App.
-  const LinuxWebAppSlotState({
-    this.appMetadata,
-    this.appServiceId,
-    this.appSettings,
-    this.authSettings,
-    this.authSettingsV2,
-    this.backup,
-    this.clientAffinityEnabled,
-    this.clientCertificateEnabled,
-    this.clientCertificateExclusionPaths,
-    this.clientCertificateMode,
-    this.connectionStrings,
-    this.customDomainVerificationId,
-    this.defaultHostname,
-    this.enabled,
-    this.ftpPublishBasicAuthenticationEnabled,
-    this.hostingEnvironmentId,
-    this.httpsOnly,
-    this.identity,
-    this.keyVaultReferenceIdentityId,
-    this.kind,
-    this.logs,
-    this.name,
-    this.outboundIpAddressLists,
-    this.outboundIpAddresses,
-    this.possibleOutboundIpAddressLists,
-    this.possibleOutboundIpAddresses,
-    this.publicNetworkAccessEnabled,
-    this.servicePlanId,
-    this.siteConfig,
-    this.siteCredentials,
-    this.storageAccounts,
-    this.tags,
-    this.virtualNetworkBackupRestoreEnabled,
-    this.virtualNetworkSubnetId,
-    this.vnetImagePullEnabled,
-    this.webdeployPublishBasicAuthenticationEnabled,
-    this.zipDeployFile,
-  });
-
+  final pulumi.Input<String?>? zipDeployFile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appMetadata': ?appMetadata,
       'appServiceId': ?appServiceId,
       'appSettings': ?appSettings,
-      'authSettings': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSlotAuthSettings, Map<String, dynamic>>(authSettings, (value) => value.toMap()),
-      'authSettingsV2': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSlotAuthSettingsV2, Map<String, dynamic>>(authSettingsV2, (value) => value.toMap()),
-      'backup': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSlotBackup, Map<String, dynamic>>(backup, (value) => value.toMap()),
+      'authSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSlotAuthSettings,
+            Map<String, dynamic>
+          >(authSettings, (value) => value.toMap()),
+      'authSettingsV2':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSlotAuthSettingsV2,
+            Map<String, dynamic>
+          >(authSettingsV2, (value) => value.toMap()),
+      'backup':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSlotBackup,
+            Map<String, dynamic>
+          >(backup, (value) => value.toMap()),
       'clientAffinityEnabled': ?clientAffinityEnabled,
       'clientCertificateEnabled': ?clientCertificateEnabled,
       'clientCertificateExclusionPaths': ?clientCertificateExclusionPaths,
       'clientCertificateMode': ?clientCertificateMode,
-      'connectionStrings': ?pulumi.Input.mapOptionalInputValue<List<LinuxWebAppSlotConnectionString>, List<Map<String, dynamic>>>(connectionStrings, (value) => pulumi.Input.encodeList<LinuxWebAppSlotConnectionString, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'connectionStrings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LinuxWebAppSlotConnectionString>,
+            List<Map<String, dynamic>>
+          >(
+            connectionStrings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LinuxWebAppSlotConnectionString,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'customDomainVerificationId': ?customDomainVerificationId,
       'defaultHostname': ?defaultHostname,
       'enabled': ?enabled,
-      'ftpPublishBasicAuthenticationEnabled': ?ftpPublishBasicAuthenticationEnabled,
+      'ftpPublishBasicAuthenticationEnabled':
+          ?ftpPublishBasicAuthenticationEnabled,
       'hostingEnvironmentId': ?hostingEnvironmentId,
       'httpsOnly': ?httpsOnly,
-      'identity': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSlotIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSlotIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'keyVaultReferenceIdentityId': ?keyVaultReferenceIdentityId,
       'kind': ?kind,
-      'logs': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSlotLogs, Map<String, dynamic>>(logs, (value) => value.toMap()),
+      'logs':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSlotLogs,
+            Map<String, dynamic>
+          >(logs, (value) => value.toMap()),
       'name': ?name,
       'outboundIpAddressLists': ?outboundIpAddressLists,
       'outboundIpAddresses': ?outboundIpAddresses,
@@ -212,57 +203,195 @@ class LinuxWebAppSlotState {
       'possibleOutboundIpAddresses': ?possibleOutboundIpAddresses,
       'publicNetworkAccessEnabled': ?publicNetworkAccessEnabled,
       'servicePlanId': ?servicePlanId,
-      'siteConfig': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSlotSiteConfig, Map<String, dynamic>>(siteConfig, (value) => value.toMap()),
-      'siteCredentials': ?pulumi.Input.mapOptionalInputValue<List<LinuxWebAppSlotSiteCredential>, List<Map<String, dynamic>>>(siteCredentials, (value) => pulumi.Input.encodeList<LinuxWebAppSlotSiteCredential, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'storageAccounts': ?pulumi.Input.mapOptionalInputValue<List<LinuxWebAppSlotStorageAccount>, List<Map<String, dynamic>>>(storageAccounts, (value) => pulumi.Input.encodeList<LinuxWebAppSlotStorageAccount, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'siteConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSlotSiteConfig,
+            Map<String, dynamic>
+          >(siteConfig, (value) => value.toMap()),
+      'siteCredentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LinuxWebAppSlotSiteCredential>,
+            List<Map<String, dynamic>>
+          >(
+            siteCredentials,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LinuxWebAppSlotSiteCredential,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'storageAccounts':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LinuxWebAppSlotStorageAccount>,
+            List<Map<String, dynamic>>
+          >(
+            storageAccounts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LinuxWebAppSlotStorageAccount,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
       'virtualNetworkBackupRestoreEnabled': ?virtualNetworkBackupRestoreEnabled,
       'virtualNetworkSubnetId': ?virtualNetworkSubnetId,
       'vnetImagePullEnabled': ?vnetImagePullEnabled,
-      'webdeployPublishBasicAuthenticationEnabled': ?webdeployPublishBasicAuthenticationEnabled,
+      'webdeployPublishBasicAuthenticationEnabled':
+          ?webdeployPublishBasicAuthenticationEnabled,
       'zipDeployFile': ?zipDeployFile,
     };
   }
 
-  factory LinuxWebAppSlotState.fromMap(Map<String, dynamic> map) {
-    return LinuxWebAppSlotState(
-      appMetadata: (() { final guardedValue = map['appMetadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      appServiceId: (() { final guardedValue = map['appServiceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      appSettings: (() { final guardedValue = map['appSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      authSettings: (() { final guardedValue = map['authSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      authSettingsV2: (() { final guardedValue = map['authSettingsV2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSlotAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      backup: (() { final guardedValue = map['backup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSlotBackup.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      clientAffinityEnabled: (() { final guardedValue = map['clientAffinityEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      clientCertificateEnabled: (() { final guardedValue = map['clientCertificateEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      clientCertificateExclusionPaths: (() { final guardedValue = map['clientCertificateExclusionPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientCertificateMode: (() { final guardedValue = map['clientCertificateMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionStrings: (() { final guardedValue = map['connectionStrings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LinuxWebAppSlotConnectionString>(guardedValue, (value) => LinuxWebAppSlotConnectionString.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      customDomainVerificationId: (() { final guardedValue = map['customDomainVerificationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultHostname: (() { final guardedValue = map['defaultHostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ftpPublishBasicAuthenticationEnabled: (() { final guardedValue = map['ftpPublishBasicAuthenticationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      hostingEnvironmentId: (() { final guardedValue = map['hostingEnvironmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      httpsOnly: (() { final guardedValue = map['httpsOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      keyVaultReferenceIdentityId: (() { final guardedValue = map['keyVaultReferenceIdentityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logs: (() { final guardedValue = map['logs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSlotLogs.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundIpAddressLists: (() { final guardedValue = map['outboundIpAddressLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      outboundIpAddresses: (() { final guardedValue = map['outboundIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      possibleOutboundIpAddressLists: (() { final guardedValue = map['possibleOutboundIpAddressLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      possibleOutboundIpAddresses: (() { final guardedValue = map['possibleOutboundIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccessEnabled: (() { final guardedValue = map['publicNetworkAccessEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      servicePlanId: (() { final guardedValue = map['servicePlanId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      siteConfig: (() { final guardedValue = map['siteConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      siteCredentials: (() { final guardedValue = map['siteCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LinuxWebAppSlotSiteCredential>(guardedValue, (value) => LinuxWebAppSlotSiteCredential.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      storageAccounts: (() { final guardedValue = map['storageAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LinuxWebAppSlotStorageAccount>(guardedValue, (value) => LinuxWebAppSlotStorageAccount.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      virtualNetworkBackupRestoreEnabled: (() { final guardedValue = map['virtualNetworkBackupRestoreEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      virtualNetworkSubnetId: (() { final guardedValue = map['virtualNetworkSubnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vnetImagePullEnabled: (() { final guardedValue = map['vnetImagePullEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      webdeployPublishBasicAuthenticationEnabled: (() { final guardedValue = map['webdeployPublishBasicAuthenticationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zipDeployFile: (() { final guardedValue = map['zipDeployFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appMetadata: pulumi.decodeOptionalInput(
+        map['appMetadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      appServiceId: pulumi.decodeOptionalInput(
+        map['appServiceId'],
+        pulumi.decodeString,
+      ),
+      appSettings: pulumi.decodeOptionalInput(
+        map['appSettings'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      authSettings: pulumi.decodeOptionalObjectInput(
+        map['authSettings'],
+        LinuxWebAppSlotAuthSettings.fromMap,
+      ),
+      authSettingsV2: pulumi.decodeOptionalObjectInput(
+        map['authSettingsV2'],
+        LinuxWebAppSlotAuthSettingsV2.fromMap,
+      ),
+      backup: pulumi.decodeOptionalObjectInput(
+        map['backup'],
+        LinuxWebAppSlotBackup.fromMap,
+      ),
+      clientAffinityEnabled: pulumi.decodeOptionalInput(
+        map['clientAffinityEnabled'],
+        pulumi.decodeBool,
+      ),
+      clientCertificateEnabled: pulumi.decodeOptionalInput(
+        map['clientCertificateEnabled'],
+        pulumi.decodeBool,
+      ),
+      clientCertificateExclusionPaths: pulumi.decodeOptionalInput(
+        map['clientCertificateExclusionPaths'],
+        pulumi.decodeString,
+      ),
+      clientCertificateMode: pulumi.decodeOptionalInput(
+        map['clientCertificateMode'],
+        pulumi.decodeString,
+      ),
+      connectionStrings: pulumi.decodeOptionalInput(
+        map['connectionStrings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxWebAppSlotConnectionString.fromMap,
+        ),
+      ),
+      customDomainVerificationId: pulumi.decodeOptionalInput(
+        map['customDomainVerificationId'],
+        pulumi.decodeString,
+      ),
+      defaultHostname: pulumi.decodeOptionalInput(
+        map['defaultHostname'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      ftpPublishBasicAuthenticationEnabled: pulumi.decodeOptionalInput(
+        map['ftpPublishBasicAuthenticationEnabled'],
+        pulumi.decodeBool,
+      ),
+      hostingEnvironmentId: pulumi.decodeOptionalInput(
+        map['hostingEnvironmentId'],
+        pulumi.decodeString,
+      ),
+      httpsOnly: pulumi.decodeOptionalInput(
+        map['httpsOnly'],
+        pulumi.decodeBool,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        LinuxWebAppSlotIdentity.fromMap,
+      ),
+      keyVaultReferenceIdentityId: pulumi.decodeOptionalInput(
+        map['keyVaultReferenceIdentityId'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      logs: pulumi.decodeOptionalObjectInput(
+        map['logs'],
+        LinuxWebAppSlotLogs.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      outboundIpAddressLists: pulumi.decodeOptionalInput(
+        map['outboundIpAddressLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      outboundIpAddresses: pulumi.decodeOptionalInput(
+        map['outboundIpAddresses'],
+        pulumi.decodeString,
+      ),
+      possibleOutboundIpAddressLists: pulumi.decodeOptionalInput(
+        map['possibleOutboundIpAddressLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      possibleOutboundIpAddresses: pulumi.decodeOptionalInput(
+        map['possibleOutboundIpAddresses'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccessEnabled: pulumi.decodeOptionalInput(
+        map['publicNetworkAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      servicePlanId: pulumi.decodeOptionalInput(
+        map['servicePlanId'],
+        pulumi.decodeString,
+      ),
+      siteConfig: pulumi.decodeOptionalObjectInput(
+        map['siteConfig'],
+        LinuxWebAppSlotSiteConfig.fromMap,
+      ),
+      siteCredentials: pulumi.decodeOptionalInput(
+        map['siteCredentials'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxWebAppSlotSiteCredential.fromMap,
+        ),
+      ),
+      storageAccounts: pulumi.decodeOptionalInput(
+        map['storageAccounts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxWebAppSlotStorageAccount.fromMap,
+        ),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      virtualNetworkBackupRestoreEnabled: pulumi.decodeOptionalInput(
+        map['virtualNetworkBackupRestoreEnabled'],
+        pulumi.decodeBool,
+      ),
+      virtualNetworkSubnetId: pulumi.decodeOptionalInput(
+        map['virtualNetworkSubnetId'],
+        pulumi.decodeString,
+      ),
+      vnetImagePullEnabled: pulumi.decodeOptionalInput(
+        map['vnetImagePullEnabled'],
+        pulumi.decodeBool,
+      ),
+      webdeployPublishBasicAuthenticationEnabled: pulumi.decodeOptionalInput(
+        map['webdeployPublishBasicAuthenticationEnabled'],
+        pulumi.decodeBool,
+      ),
+      zipDeployFile: pulumi.decodeOptionalInput(
+        map['zipDeployFile'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IntentRejectionStatementMessage {
+class const IntentRejectionStatementMessage({
   /// The text of the message. Must be less than or equal to 1000 characters in length.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// The content type of the message string.
-  final pulumi.Input<String> contentType;
+  required final pulumi.Input<String> contentType,
+
   /// Identifies the message group that the message belongs to. When a group
   /// is assigned to a message, Amazon Lex returns one message from each group in the response. Must be a number between 1 and 5 (inclusive).
-  final pulumi.Input<int?>? groupNumber;
-
-  /// Creates a new [IntentRejectionStatementMessage].
-  /// [content] The text of the message. Must be less than or equal to 1000 characters in length.
-  /// [contentType] The content type of the message string.
-  /// [groupNumber] Identifies the message group that the message belongs to. When a group
-  const IntentRejectionStatementMessage({
-    required this.content,
-    required this.contentType,
-    this.groupNumber,
-  });
-
+  final pulumi.Input<int?>? groupNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'content': content,
@@ -29,11 +21,14 @@ class IntentRejectionStatementMessage {
     };
   }
 
-  factory IntentRejectionStatementMessage.fromMap(Map<String, dynamic> map) {
-    return IntentRejectionStatementMessage(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      contentType: pulumi.Input.fromValue(map['contentType'] as String),
-      groupNumber: (() { final guardedValue = map['groupNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      contentType: pulumi.decodeInput(map['contentType'], pulumi.decodeString),
+      groupNumber: pulumi.decodeOptionalInput(
+        map['groupNumber'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

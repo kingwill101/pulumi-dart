@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_gateway_service_args.dart';
 import 'express_gateway_service_ingress_path.dart';
 import 'express_gateway_service_network_configuration.dart';
@@ -684,44 +685,65 @@ import 'express_gateway_service_timeouts.dart';
 class ExpressGatewayService extends pulumi.CustomResource {
   /// Name or ARN of the ECS cluster. Defaults to `default`.
   late final pulumi.Output<String> cluster;
+
   /// Number of CPU units used by the task. Valid values are powers of 2 between 256 and 4096. Defaults to `1024`.
   late final pulumi.Output<String> cpu;
+
   /// CPU architecture of the tasks. Valid values are `X86_64` and `ARM64`. Defaults to `X86_64`.
   late final pulumi.Output<String> cpuArchitecture;
+
   /// (**Deprecated**) ARN of the current deployment.
   late final pulumi.Output<String> currentDeployment;
+
   /// ARN of the IAM role that allows ECS to pull container images and publish container logs to Amazon CloudWatch.
   late final pulumi.Output<String> executionRoleArn;
+
   /// Path for health check requests. Defaults to `/`.
   late final pulumi.Output<String> healthCheckPath;
+
   /// ARN of the IAM role that allows ECS to manage AWS infrastructure on your behalf. **Important:** The infrastructure role cannot be modified after the service is created. Changing this forces a new resource to be created.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> infrastructureRoleArn;
+
   /// List of ingress paths for the service. See `ingressPaths` Block below.
   late final pulumi.Output<List<ExpressGatewayServiceIngressPath>> ingressPaths;
+
   /// Amount of memory (in MiB) used by the task. Valid values are between 512 and 8192. Defaults to `2048`.
   late final pulumi.Output<String> memory;
+
   /// Network configuration for the service. See `networkConfiguration` Block below.
-  late final pulumi.Output<List<ExpressGatewayServiceNetworkConfiguration>> networkConfigurations;
-  late final pulumi.Output<ExpressGatewayServicePrimaryContainer> primaryContainer;
+  late final pulumi.Output<List<ExpressGatewayServiceNetworkConfiguration>>
+  networkConfigurations;
+  late final pulumi.Output<ExpressGatewayServicePrimaryContainer>
+  primaryContainer;
+
   /// AWS region where the service will be created. If not specified, the region configured in the provider will be used.
   late final pulumi.Output<String> region;
+
   /// Auto-scaling configuration for the service. See `scalingTarget` Block below.
-  late final pulumi.Output<List<ExpressGatewayServiceScalingTarget>> scalingTargets;
+  late final pulumi.Output<List<ExpressGatewayServiceScalingTarget>>
+  scalingTargets;
+
   /// ARN of the Express Gateway Service.
   late final pulumi.Output<String> serviceArn;
+
   /// Name of the service. If not specified, a name will be generated. Changing this forces a new resource to be created.
   late final pulumi.Output<String> serviceName;
+
   /// ARN of the service revision.
   late final pulumi.Output<String> serviceRevisionArn;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of the IAM role that allows your Amazon ECS container task to make calls to other AWS services.
   late final pulumi.Output<String?> taskRoleArn;
   late final pulumi.Output<ExpressGatewayServiceTimeouts?> timeouts;
+
   /// Whether to wait for the service to reach a steady state before considering the operation complete. Defaults to `false`.
   late final pulumi.Output<bool> waitForSteadyState;
 
@@ -734,11 +756,11 @@ class ExpressGatewayService extends pulumi.CustomResource {
     ExpressGatewayServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/expressGatewayService:ExpressGatewayService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecs/expressGatewayService:ExpressGatewayService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cluster = registerOutput<String>('cluster');
     cpu = registerOutput<String>('cpu');
     cpuArchitecture = registerOutput<String>('cpuArchitecture');
@@ -746,19 +768,71 @@ class ExpressGatewayService extends pulumi.CustomResource {
     executionRoleArn = registerOutput<String>('executionRoleArn');
     healthCheckPath = registerOutput<String>('healthCheckPath');
     infrastructureRoleArn = registerOutput<String>('infrastructureRoleArn');
-    ingressPaths = registerOutput<List<ExpressGatewayServiceIngressPath>>('ingressPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceIngressPath>(guardedValue, (value) => ExpressGatewayServiceIngressPath.fromMap((value as Map).cast<String, dynamic>())); });
+    ingressPaths = registerOutput<List<ExpressGatewayServiceIngressPath>>(
+      'ingressPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressGatewayServiceIngressPath.fromMap,
+        ),
+      ),
+    );
     memory = registerOutput<String>('memory');
-    networkConfigurations = registerOutput<List<ExpressGatewayServiceNetworkConfiguration>>('networkConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceNetworkConfiguration>(guardedValue, (value) => ExpressGatewayServiceNetworkConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    primaryContainer = registerOutput<ExpressGatewayServicePrimaryContainer>('primaryContainer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressGatewayServicePrimaryContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfigurations =
+        registerOutput<List<ExpressGatewayServiceNetworkConfiguration>>(
+          'networkConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExpressGatewayServiceNetworkConfiguration.fromMap,
+            ),
+          ),
+        );
+    primaryContainer = registerOutput<ExpressGatewayServicePrimaryContainer>(
+      'primaryContainer',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExpressGatewayServicePrimaryContainer.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    scalingTargets = registerOutput<List<ExpressGatewayServiceScalingTarget>>('scalingTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceScalingTarget>(guardedValue, (value) => ExpressGatewayServiceScalingTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingTargets = registerOutput<List<ExpressGatewayServiceScalingTarget>>(
+      'scalingTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressGatewayServiceScalingTarget.fromMap,
+        ),
+      ),
+    );
     serviceArn = registerOutput<String>('serviceArn');
     serviceName = registerOutput<String>('serviceName');
     serviceRevisionArn = registerOutput<String>('serviceRevisionArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskRoleArn = registerOutput<String?>('taskRoleArn');
-    timeouts = registerOutput<ExpressGatewayServiceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressGatewayServiceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ExpressGatewayServiceTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExpressGatewayServiceTimeouts.fromMap,
+      ),
+    );
     waitForSteadyState = registerOutput<bool>('waitForSteadyState');
   }
 
@@ -781,11 +855,11 @@ class ExpressGatewayService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/expressGatewayService:ExpressGatewayService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/expressGatewayService:ExpressGatewayService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cluster = registerOutput<String>('cluster');
     cpu = registerOutput<String>('cpu');
     cpuArchitecture = registerOutput<String>('cpuArchitecture');
@@ -793,19 +867,71 @@ class ExpressGatewayService extends pulumi.CustomResource {
     executionRoleArn = registerOutput<String>('executionRoleArn');
     healthCheckPath = registerOutput<String>('healthCheckPath');
     infrastructureRoleArn = registerOutput<String>('infrastructureRoleArn');
-    ingressPaths = registerOutput<List<ExpressGatewayServiceIngressPath>>('ingressPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceIngressPath>(guardedValue, (value) => ExpressGatewayServiceIngressPath.fromMap((value as Map).cast<String, dynamic>())); });
+    ingressPaths = registerOutput<List<ExpressGatewayServiceIngressPath>>(
+      'ingressPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressGatewayServiceIngressPath.fromMap,
+        ),
+      ),
+    );
     memory = registerOutput<String>('memory');
-    networkConfigurations = registerOutput<List<ExpressGatewayServiceNetworkConfiguration>>('networkConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceNetworkConfiguration>(guardedValue, (value) => ExpressGatewayServiceNetworkConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    primaryContainer = registerOutput<ExpressGatewayServicePrimaryContainer>('primaryContainer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressGatewayServicePrimaryContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfigurations =
+        registerOutput<List<ExpressGatewayServiceNetworkConfiguration>>(
+          'networkConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExpressGatewayServiceNetworkConfiguration.fromMap,
+            ),
+          ),
+        );
+    primaryContainer = registerOutput<ExpressGatewayServicePrimaryContainer>(
+      'primaryContainer',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExpressGatewayServicePrimaryContainer.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    scalingTargets = registerOutput<List<ExpressGatewayServiceScalingTarget>>('scalingTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceScalingTarget>(guardedValue, (value) => ExpressGatewayServiceScalingTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingTargets = registerOutput<List<ExpressGatewayServiceScalingTarget>>(
+      'scalingTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressGatewayServiceScalingTarget.fromMap,
+        ),
+      ),
+    );
     serviceArn = registerOutput<String>('serviceArn');
     serviceName = registerOutput<String>('serviceName');
     serviceRevisionArn = registerOutput<String>('serviceRevisionArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskRoleArn = registerOutput<String?>('taskRoleArn');
-    timeouts = registerOutput<ExpressGatewayServiceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressGatewayServiceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ExpressGatewayServiceTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExpressGatewayServiceTimeouts.fromMap,
+      ),
+    );
     waitForSteadyState = registerOutput<bool>('waitForSteadyState');
   }
 
@@ -825,19 +951,71 @@ class ExpressGatewayService extends pulumi.CustomResource {
     executionRoleArn = registerOutput<String>('executionRoleArn');
     healthCheckPath = registerOutput<String>('healthCheckPath');
     infrastructureRoleArn = registerOutput<String>('infrastructureRoleArn');
-    ingressPaths = registerOutput<List<ExpressGatewayServiceIngressPath>>('ingressPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceIngressPath>(guardedValue, (value) => ExpressGatewayServiceIngressPath.fromMap((value as Map).cast<String, dynamic>())); });
+    ingressPaths = registerOutput<List<ExpressGatewayServiceIngressPath>>(
+      'ingressPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressGatewayServiceIngressPath.fromMap,
+        ),
+      ),
+    );
     memory = registerOutput<String>('memory');
-    networkConfigurations = registerOutput<List<ExpressGatewayServiceNetworkConfiguration>>('networkConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceNetworkConfiguration>(guardedValue, (value) => ExpressGatewayServiceNetworkConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    primaryContainer = registerOutput<ExpressGatewayServicePrimaryContainer>('primaryContainer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressGatewayServicePrimaryContainer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfigurations =
+        registerOutput<List<ExpressGatewayServiceNetworkConfiguration>>(
+          'networkConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExpressGatewayServiceNetworkConfiguration.fromMap,
+            ),
+          ),
+        );
+    primaryContainer = registerOutput<ExpressGatewayServicePrimaryContainer>(
+      'primaryContainer',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExpressGatewayServicePrimaryContainer.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    scalingTargets = registerOutput<List<ExpressGatewayServiceScalingTarget>>('scalingTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressGatewayServiceScalingTarget>(guardedValue, (value) => ExpressGatewayServiceScalingTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    scalingTargets = registerOutput<List<ExpressGatewayServiceScalingTarget>>(
+      'scalingTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressGatewayServiceScalingTarget.fromMap,
+        ),
+      ),
+    );
     serviceArn = registerOutput<String>('serviceArn');
     serviceName = registerOutput<String>('serviceName');
     serviceRevisionArn = registerOutput<String>('serviceRevisionArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskRoleArn = registerOutput<String?>('taskRoleArn');
-    timeouts = registerOutput<ExpressGatewayServiceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressGatewayServiceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ExpressGatewayServiceTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ExpressGatewayServiceTimeouts.fromMap,
+      ),
+    );
     waitForSteadyState = registerOutput<bool>('waitForSteadyState');
   }
 }

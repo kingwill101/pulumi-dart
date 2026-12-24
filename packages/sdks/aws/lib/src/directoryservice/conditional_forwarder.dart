@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'conditional_forwarder_args.dart';
 import 'conditional_forwarder_state.dart';
 
@@ -151,10 +152,13 @@ import 'conditional_forwarder_state.dart';
 class ConditionalForwarder extends pulumi.CustomResource {
   /// ID of directory.
   late final pulumi.Output<String> directoryId;
+
   /// A list of forwarder IP addresses.
   late final pulumi.Output<List<String>> dnsIps;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The fully qualified domain name of the remote domain for which forwarders will be used.
   late final pulumi.Output<String> remoteDomainName;
 
@@ -167,13 +171,19 @@ class ConditionalForwarder extends pulumi.CustomResource {
     ConditionalForwarderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/conditionalForwarder:ConditionalForwarder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:directoryservice/conditionalForwarder:ConditionalForwarder',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     directoryId = registerOutput<String>('directoryId');
-    dnsIps = registerOutput<List<String>>('dnsIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsIps = registerOutput<List<String>>(
+      'dnsIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     remoteDomainName = registerOutput<String>('remoteDomainName');
   }
@@ -197,13 +207,19 @@ class ConditionalForwarder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservice/conditionalForwarder:ConditionalForwarder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directoryservice/conditionalForwarder:ConditionalForwarder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     directoryId = registerOutput<String>('directoryId');
-    dnsIps = registerOutput<List<String>>('dnsIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsIps = registerOutput<List<String>>(
+      'dnsIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     remoteDomainName = registerOutput<String>('remoteDomainName');
   }
@@ -218,7 +234,13 @@ class ConditionalForwarder extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     directoryId = registerOutput<String>('directoryId');
-    dnsIps = registerOutput<List<String>>('dnsIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsIps = registerOutput<List<String>>(
+      'dnsIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     remoteDomainName = registerOutput<String>('remoteDomainName');
   }

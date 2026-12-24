@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueryPack.
 /// {@endtemplate}
 /// {@macro pulumi_operationalinsights_get_query_pack_args_doc}
-class GetQueryPackArgs {
+class const GetQueryPackArgs({
   /// The name of the Log Analytics QueryPack resource.
-  final pulumi.Input<String> queryPackName;
+  required final pulumi.Input<String> queryPackName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetQueryPackArgs].
-  /// [queryPackName] The name of the Log Analytics QueryPack resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetQueryPackArgs({
-    required this.queryPackName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'queryPackName': queryPackName,
@@ -27,10 +20,16 @@ class GetQueryPackArgs {
     };
   }
 
-  factory GetQueryPackArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueryPackArgs(
-      queryPackName: pulumi.Input.fromValue(map['queryPackName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queryPackName: pulumi.decodeInput(
+        map['queryPackName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

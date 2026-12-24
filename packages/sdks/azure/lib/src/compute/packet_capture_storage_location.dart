@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PacketCaptureStorageLocation {
+class const PacketCaptureStorageLocation({
   /// A valid local path on the target Virtual Machine. Must include the name of the capture file (*.cap). For Linux Virtual Machines it must start with `/var/captures`.
-  final pulumi.Input<String?>? filePath;
+  final pulumi.Input<String?>? filePath,
+
   /// The ID of the storage account where the packet capture sessions should be saved to.
   ///
   /// &gt; **Note:** At least one of `filePath` or `storageAccountId` must be specified.
-  final pulumi.Input<String?>? storageAccountId;
+  final pulumi.Input<String?>? storageAccountId,
+
   /// The URI of the storage path where the packet capture sessions are saved to.
-  final pulumi.Input<String?>? storagePath;
-
-  /// Creates a new [PacketCaptureStorageLocation].
-  /// [filePath] A valid local path on the target Virtual Machine. Must include the name of the capture file (*.cap). For Linux Virtual Machines it must start with `/var/captures`.
-  /// [storageAccountId] The ID of the storage account where the packet capture sessions should be saved to.
-  /// [storagePath] The URI of the storage path where the packet capture sessions are saved to.
-  const PacketCaptureStorageLocation({
-    this.filePath,
-    this.storageAccountId,
-    this.storagePath,
-  });
-
+  final pulumi.Input<String?>? storagePath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filePath': ?filePath,
@@ -30,11 +22,20 @@ class PacketCaptureStorageLocation {
     };
   }
 
-  factory PacketCaptureStorageLocation.fromMap(Map<String, dynamic> map) {
-    return PacketCaptureStorageLocation(
-      filePath: (() { final guardedValue = map['filePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storagePath: (() { final guardedValue = map['storagePath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filePath: pulumi.decodeOptionalInput(
+        map['filePath'],
+        pulumi.decodeString,
+      ),
+      storageAccountId: pulumi.decodeOptionalInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      storagePath: pulumi.decodeOptionalInput(
+        map['storagePath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

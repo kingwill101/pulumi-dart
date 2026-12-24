@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMasterAuthClientCertificateConfig {
+class const ClusterMasterAuthClientCertificateConfig({
   /// Whether client certificate authorization is enabled for this cluster.
-  final pulumi.Input<bool> issueClientCertificate;
-
-  /// Creates a new [ClusterMasterAuthClientCertificateConfig].
-  /// [issueClientCertificate] Whether client certificate authorization is enabled for this cluster.
-  const ClusterMasterAuthClientCertificateConfig({
-    required this.issueClientCertificate,
-  });
-
+  required final pulumi.Input<bool> issueClientCertificate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'issueClientCertificate': issueClientCertificate,
-    };
+    return <String, dynamic>{'issueClientCertificate': issueClientCertificate};
   }
 
-  factory ClusterMasterAuthClientCertificateConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterMasterAuthClientCertificateConfig(
-      issueClientCertificate: pulumi.Input.fromValue(map['issueClientCertificate'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issueClientCertificate: pulumi.decodeInput(
+        map['issueClientCertificate'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

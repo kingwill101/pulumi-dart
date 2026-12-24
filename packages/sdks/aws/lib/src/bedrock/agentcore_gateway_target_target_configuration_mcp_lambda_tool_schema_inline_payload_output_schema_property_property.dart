@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadOutputSchemaPropertyProperty {
+class const AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadOutputSchemaPropertyProperty({
   /// Description of the property.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// JSON-encoded schema definition for array items. Used for complex nested structures. Cannot be used with `propertiesJson`.
-  final pulumi.Input<String?>? itemsJson;
+  final pulumi.Input<String?>? itemsJson,
+
   /// Name of the property.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// JSON-encoded schema definition for object properties. Used for complex nested structures. Cannot be used with `itemsJson`.
-  final pulumi.Input<String?>? propertiesJson;
+  final pulumi.Input<String?>? propertiesJson,
+
   /// Whether to mark this property as required. Defaults to `false`.
-  final pulumi.Input<bool?>? required;
+  final pulumi.Input<bool?>? required,
+
   /// Data type of the property.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadOutputSchemaPropertyProperty].
-  /// [description] Description of the property.
-  /// [itemsJson] JSON-encoded schema definition for array items. Used for complex nested structures. Cannot be used with `propertiesJson`.
-  /// [name] Name of the property.
-  /// [propertiesJson] JSON-encoded schema definition for object properties. Used for complex nested structures. Cannot be used with `itemsJson`.
-  /// [required] Whether to mark this property as required. Defaults to `false`.
-  /// [type] Data type of the property.
-  const AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadOutputSchemaPropertyProperty({
-    this.description,
-    this.itemsJson,
-    required this.name,
-    this.propertiesJson,
-    this.required,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -43,14 +32,23 @@ class AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadO
     };
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadOutputSchemaPropertyProperty.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationMcpLambdaToolSchemaInlinePayloadOutputSchemaPropertyProperty(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      itemsJson: (() { final guardedValue = map['itemsJson']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      propertiesJson: (() { final guardedValue = map['propertiesJson']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      required: (() { final guardedValue = map['required']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      itemsJson: pulumi.decodeOptionalInput(
+        map['itemsJson'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      propertiesJson: pulumi.decodeOptionalInput(
+        map['propertiesJson'],
+        pulumi.decodeString,
+      ),
+      required: pulumi.decodeOptionalInput(map['required'], pulumi.decodeBool),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

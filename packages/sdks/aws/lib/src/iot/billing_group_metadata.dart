@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BillingGroupMetadata {
-  final pulumi.Input<String> creationDate;
-
-  /// Creates a new [BillingGroupMetadata].
-  /// [creationDate] Required.
-  const BillingGroupMetadata({
-    required this.creationDate,
-  });
-
+class const BillingGroupMetadata({
+  required final pulumi.Input<String> creationDate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'creationDate': creationDate,
-    };
+    return <String, dynamic>{'creationDate': creationDate};
   }
 
-  factory BillingGroupMetadata.fromMap(Map<String, dynamic> map) {
-    return BillingGroupMetadata(
-      creationDate: pulumi.Input.fromValue(map['creationDate'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationDate: pulumi.decodeInput(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

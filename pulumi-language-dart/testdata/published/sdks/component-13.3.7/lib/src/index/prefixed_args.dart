@@ -7,18 +7,10 @@ import 'component_callable.dart';
 /// Arguments for prefixed.
 /// {@endtemplate}
 /// {@macro pulumi_index_prefixed_args_doc}
-class PrefixedArgs {
-  final pulumi.Input<ComponentCallable> self;
-  final pulumi.Input<String> prefix;
-
-  /// Creates a new [PrefixedArgs].
-  /// [self] Required.
-  /// [prefix] Required.
-  const PrefixedArgs({
-    required this.self,
-    required this.prefix,
-  });
-
+class const PrefixedArgs({
+  required final pulumi.Input<ComponentCallable> self,
+  required final pulumi.Input<String> prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '__self__': self,
@@ -26,10 +18,10 @@ class PrefixedArgs {
     };
   }
 
-  factory PrefixedArgs.fromMap(Map<String, dynamic> map) {
-    return PrefixedArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as ComponentCallable),
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(map['__self__'], (value) => value as ComponentCallable),
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

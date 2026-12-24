@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_group_args.dart';
 import 'get_application_group_result.dart';
 import 'get_host_pool_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetApplicationGroupResult> getApplicationGroupOutput(
   GetApplicationGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:desktopvirtualization/getApplicationGroup:getApplicationGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:desktopvirtualization/getApplicationGroup:getApplicationGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Desktop Host Pool.
@@ -301,11 +304,13 @@ pulumi.Output<GetHostPoolResult> getHostPoolOutput(
   GetHostPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:desktopvirtualization/getHostPool:getHostPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:desktopvirtualization/getHostPool:getHostPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostPoolResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Desktop Workspace.
@@ -459,9 +464,11 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:desktopvirtualization/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:desktopvirtualization/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }

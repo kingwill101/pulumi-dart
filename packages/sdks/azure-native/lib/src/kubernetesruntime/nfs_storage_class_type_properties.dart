@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of NFS StorageClass
-class NfsStorageClassTypeProperties {
+class const NfsStorageClassTypeProperties({
   /// Mounted folder permissions. Default is 0. If set as non-zero, driver will perform `chmod` after mount
-  final pulumi.Input<String?>? mountPermissions;
+  final pulumi.Input<String?>? mountPermissions,
+
   /// The action to take when a NFS volume is deleted. Default is Delete
-  final pulumi.Input<dynamic>? onDelete;
+  final pulumi.Input<dynamic>? onDelete,
+
   /// NFS Server
-  final pulumi.Input<String> server;
+  required final pulumi.Input<String> server,
+
   /// NFS share
-  final pulumi.Input<String> share;
+  required final pulumi.Input<String> share,
+
   /// Sub directory under share. If the sub directory doesn't exist, driver will create it
-  final pulumi.Input<String?>? subDir;
+  final pulumi.Input<String?>? subDir,
+
   /// Type of a storage class
   /// Expected value is 'NFS'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [NfsStorageClassTypeProperties].
-  /// [mountPermissions] Mounted folder permissions. Default is 0. If set as non-zero, driver will perform `chmod` after mount
-  /// [onDelete] The action to take when a NFS volume is deleted. Default is Delete
-  /// [server] NFS Server
-  /// [share] NFS share
-  /// [subDir] Sub directory under share. If the sub directory doesn't exist, driver will create it
-  /// [type] Type of a storage class
-  const NfsStorageClassTypeProperties({
-    this.mountPermissions,
-    this.onDelete,
-    required this.server,
-    required this.share,
-    this.subDir,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mountPermissions': ?mountPermissions,
@@ -45,14 +34,17 @@ class NfsStorageClassTypeProperties {
     };
   }
 
-  factory NfsStorageClassTypeProperties.fromMap(Map<String, dynamic> map) {
-    return NfsStorageClassTypeProperties(
-      mountPermissions: (() { final guardedValue = map['mountPermissions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      onDelete: (() { final guardedValue = map['onDelete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      server: pulumi.Input.fromValue(map['server'] as String),
-      share: pulumi.Input.fromValue(map['share'] as String),
-      subDir: (() { final guardedValue = map['subDir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mountPermissions: pulumi.decodeOptionalInput(
+        map['mountPermissions'],
+        pulumi.decodeString,
+      ),
+      onDelete: pulumi.decodeOptionalInput(map['onDelete'], (value) => value),
+      server: pulumi.decodeInput(map['server'], pulumi.decodeString),
+      share: pulumi.decodeInput(map['share'], pulumi.decodeString),
+      subDir: pulumi.decodeOptionalInput(map['subDir'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,27 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_log_delivery_configuration.dart';
 
 /// {@template pulumi_elasticache_cluster_cluster_args_doc}
 /// The set of arguments for Cluster.
 /// {@endtemplate}
 /// {@macro pulumi_elasticache_cluster_cluster_args_doc}
-class ClusterArgs {
+class const ClusterArgs({
   /// Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon ElastiCache Documentation for more information](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyCacheCluster.html).
-  final pulumi.Input<bool?>? applyImmediately;
+  final pulumi.Input<bool?>? applyImmediately,
+
   /// Specifies whether minor version engine upgrades will be applied automatically to the underlying Cache Cluster instances during the maintenance window.
   /// Only supported for engine type `"redis"` and if the engine version is 6 or higher.
   /// Defaults to `true`.
-  final pulumi.Input<String?>? autoMinorVersionUpgrade;
+  final pulumi.Input<String?>? autoMinorVersionUpgrade,
+
   /// Availability Zone for the cache cluster. If you want to create cache nodes in multi-az, use `preferredAvailabilityZones` instead. Default: System chosen Availability Zone. Changing this value will re-create the resource.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// Whether the nodes in this Memcached node group are created in a single Availability Zone or created across multiple Availability Zones in the cluster's region. Valid values for this parameter are `single-az` or `cross-az`, default is `single-az`. If you want to choose `cross-az`, `numCacheNodes` must be greater than `1`.
-  final pulumi.Input<String?>? azMode;
+  final pulumi.Input<String?>? azMode,
+
   /// Group identifier. ElastiCache converts this name to lowercase. Changing this value will re-create the resource.
-  final pulumi.Input<String?>? clusterId;
+  final pulumi.Input<String?>? clusterId,
+
   /// Name of the cache engine to be used for this cache cluster. Valid values are `memcached`, `redis`.
-  final pulumi.Input<String?>? engine;
+  final pulumi.Input<String?>? engine,
+
   /// Version number of the cache engine to be used.
   /// If not set, defaults to the latest version.
   /// See [Describe Cache Engine Versions](https://docs.aws.amazon.com/cli/latest/reference/elasticache/describe-cache-engine-versions.html) in the AWS Documentation for supported versions.
@@ -30,123 +37,83 @@ class ClusterArgs {
   /// or the minor version can be unspecified which will use the latest version at creation time, e.g., `6.x`.
   /// Otherwise, specify the full version desired, e.g., `5.0.6`.
   /// The actual engine version used is returned in the attribute `engineVersionActual`, see Attribute Reference below. Cannot be provided with `replication_group_id.`
-  final pulumi.Input<String?>? engineVersion;
+  final pulumi.Input<String?>? engineVersion,
+
   /// Name of your final cluster snapshot. If omitted, no final snapshot will be made.
-  final pulumi.Input<String?>? finalSnapshotIdentifier;
+  final pulumi.Input<String?>? finalSnapshotIdentifier,
+
   /// The IP version to advertise in the discovery protocol. Valid values are `ipv4` or `ipv6`.
-  final pulumi.Input<String?>? ipDiscovery;
+  final pulumi.Input<String?>? ipDiscovery,
+
   /// Specifies the destination and format of Redis [SLOWLOG](https://redis.io/commands/slowlog) or Redis [Engine Log](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Log_Delivery.html#Log_contents-engine-log). See the documentation on [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Log_Delivery.html). See Log Delivery Configuration below for more details.
-  final pulumi.Input<List<ClusterLogDeliveryConfiguration>?>? logDeliveryConfigurations;
+  final pulumi.Input<List<ClusterLogDeliveryConfiguration>?>?
+  logDeliveryConfigurations,
+
   /// Specifies the weekly time range for when maintenance
   /// on the cache cluster is performed. The format is `ddd:hh24:mi-ddd:hh24:mi` (24H Clock UTC).
   /// The minimum maintenance window is a 60 minute period. Example: `sun:05:00-sun:09:00`.
-  final pulumi.Input<String?>? maintenanceWindow;
+  final pulumi.Input<String?>? maintenanceWindow,
+
   /// The IP versions for cache cluster connections. IPv6 is supported with Redis engine `6.2` onword or Memcached version `1.6.6` for all [Nitro system](https://aws.amazon.com/ec2/nitro/) instances. Valid values are `ipv4`, `ipv6` or `dualStack`.
-  final pulumi.Input<String?>? networkType;
+  final pulumi.Input<String?>? networkType,
+
   /// The instance class used.
   /// See AWS documentation for information on [supported node types for Redis OSS](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.CurrentGen) and [guidance on selecting node types for Redis OSS](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SelectSize.html#CacheNodes.SelectSize.redis).
   /// See AWS documentation for information on [supported node types for Memcached](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.CurrentGen-Memcached) and [guidance on selecting node types for Memcached](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SelectSize.html#CacheNodes.SelectSize.Mem).
   /// For Memcached, changing this value will re-create the resource.
-  final pulumi.Input<String?>? nodeType;
+  final pulumi.Input<String?>? nodeType,
+
   /// ARN of an SNS topic to send ElastiCache notifications to. Example: `arn:aws:sns:us-east-1:012345678999:my_sns_topic`.
-  final pulumi.Input<String?>? notificationTopicArn;
+  final pulumi.Input<String?>? notificationTopicArn,
+
   /// The initial number of cache nodes that the cache cluster will have. For Redis, this value must be 1. For Memcached, this value must be between 1 and 40. If this number is reduced on subsequent runs, the highest numbered nodes will be removed.
-  final pulumi.Input<int?>? numCacheNodes;
+  final pulumi.Input<int?>? numCacheNodes,
+
   /// Specify the outpost mode that will apply to the cache cluster creation. Valid values are `"single-outpost"` and `"cross-outpost"`, however AWS currently only supports `"single-outpost"` mode.
-  final pulumi.Input<String?>? outpostMode;
+  final pulumi.Input<String?>? outpostMode,
+
   /// The name of the parameter group to associate with this cache cluster.
-  final pulumi.Input<String?>? parameterGroupName;
+  final pulumi.Input<String?>? parameterGroupName,
+
   /// The port number on which each of the cache nodes will accept connections. For Memcached the default is 11211, and for Redis the default port is 6379. Cannot be provided with `replicationGroupId`. Changing this value will re-create the resource.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// List of the Availability Zones in which cache nodes are created. If you are creating your cluster in an Amazon VPC you can only locate nodes in Availability Zones that are associated with the subnets in the selected subnet group. The number of Availability Zones listed must equal the value of `numCacheNodes`. If you want all the nodes in the same Availability Zone, use `availabilityZone` instead, or repeat the Availability Zone multiple times in the list. Default: System chosen Availability Zones. Detecting drift of existing node availability zone is not currently supported. Updating this argument by itself to migrate existing node availability zones is not currently supported and will show a perpetual difference.
-  final pulumi.Input<List<String>?>? preferredAvailabilityZones;
+  final pulumi.Input<List<String>?>? preferredAvailabilityZones,
+
   /// The outpost ARN in which the cache cluster will be created.
-  final pulumi.Input<String?>? preferredOutpostArn;
+  final pulumi.Input<String?>? preferredOutpostArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the replication group to which this cluster should belong. If this parameter is specified, the cluster is added to the specified replication group as a read replica; otherwise, the cluster is a standalone primary that is not part of any replication group.
-  final pulumi.Input<String?>? replicationGroupId;
+  final pulumi.Input<String?>? replicationGroupId,
+
   /// One or more VPC security groups associated with the cache cluster. Cannot be provided with `replication_group_id.`
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// Single-element string list containing an ARN of a Redis RDB snapshot file stored in Amazon S3. The object name cannot contain any commas. Changing `snapshotArns` forces a new resource.
-  final pulumi.Input<String?>? snapshotArns;
+  final pulumi.Input<String?>? snapshotArns,
+
   /// Name of a snapshot from which to restore data into the new node group. Changing `snapshotName` forces a new resource.
-  final pulumi.Input<String?>? snapshotName;
+  final pulumi.Input<String?>? snapshotName,
+
   /// Number of days for which ElastiCache will retain automatic cache cluster snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, then a snapshot that was taken today will be retained for 5 days before being deleted. If the value of SnapshotRetentionLimit is set to zero (0), backups are turned off. Please note that setting a `snapshotRetentionLimit` is not supported on cache.t1.micro cache nodes
-  final pulumi.Input<int?>? snapshotRetentionLimit;
+  final pulumi.Input<int?>? snapshotRetentionLimit,
+
   /// Daily time range (in UTC) during which ElastiCache will begin taking a daily snapshot of your cache cluster. Example: 05:00-09:00
-  final pulumi.Input<String?>? snapshotWindow;
+  final pulumi.Input<String?>? snapshotWindow,
+
   /// Name of the subnet group to be used for the cache cluster. Changing this value will re-create the resource. Cannot be provided with `replication_group_id.`
-  final pulumi.Input<String?>? subnetGroupName;
+  final pulumi.Input<String?>? subnetGroupName,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Enable encryption in-transit. Supported only with Memcached versions `1.6.12` and later, running in a VPC. For Redis or Valkey transit encryption, use `aws.elasticache.ReplicationGroup` instead. See the [ElastiCache in-transit encryption documentation](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html#in-transit-encryption-constraints) for more details.
-  final pulumi.Input<bool?>? transitEncryptionEnabled;
-
-  /// Creates a new [ClusterArgs].
-  /// [applyImmediately] Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon ElastiCache Documentation for more information](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyCacheCluster.html).
-  /// [autoMinorVersionUpgrade] Specifies whether minor version engine upgrades will be applied automatically to the underlying Cache Cluster instances during the maintenance window.
-  /// [availabilityZone] Availability Zone for the cache cluster. If you want to create cache nodes in multi-az, use `preferredAvailabilityZones` instead. Default: System chosen Availability Zone. Changing this value will re-create the resource.
-  /// [azMode] Whether the nodes in this Memcached node group are created in a single Availability Zone or created across multiple Availability Zones in the cluster's region. Valid values for this parameter are `single-az` or `cross-az`, default is `single-az`. If you want to choose `cross-az`, `numCacheNodes` must be greater than `1`.
-  /// [clusterId] Group identifier. ElastiCache converts this name to lowercase. Changing this value will re-create the resource.
-  /// [engine] Name of the cache engine to be used for this cache cluster. Valid values are `memcached`, `redis`.
-  /// [engineVersion] Version number of the cache engine to be used.
-  /// [finalSnapshotIdentifier] Name of your final cluster snapshot. If omitted, no final snapshot will be made.
-  /// [ipDiscovery] The IP version to advertise in the discovery protocol. Valid values are `ipv4` or `ipv6`.
-  /// [logDeliveryConfigurations] Specifies the destination and format of Redis [SLOWLOG](https://redis.io/commands/slowlog) or Redis [Engine Log](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Log_Delivery.html#Log_contents-engine-log). See the documentation on [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Log_Delivery.html). See Log Delivery Configuration below for more details.
-  /// [maintenanceWindow] Specifies the weekly time range for when maintenance
-  /// [networkType] The IP versions for cache cluster connections. IPv6 is supported with Redis engine `6.2` onword or Memcached version `1.6.6` for all [Nitro system](https://aws.amazon.com/ec2/nitro/) instances. Valid values are `ipv4`, `ipv6` or `dualStack`.
-  /// [nodeType] The instance class used.
-  /// [notificationTopicArn] ARN of an SNS topic to send ElastiCache notifications to. Example: `arn:aws:sns:us-east-1:012345678999:my_sns_topic`.
-  /// [numCacheNodes] The initial number of cache nodes that the cache cluster will have. For Redis, this value must be 1. For Memcached, this value must be between 1 and 40. If this number is reduced on subsequent runs, the highest numbered nodes will be removed.
-  /// [outpostMode] Specify the outpost mode that will apply to the cache cluster creation. Valid values are `"single-outpost"` and `"cross-outpost"`, however AWS currently only supports `"single-outpost"` mode.
-  /// [parameterGroupName] The name of the parameter group to associate with this cache cluster.
-  /// [port] The port number on which each of the cache nodes will accept connections. For Memcached the default is 11211, and for Redis the default port is 6379. Cannot be provided with `replicationGroupId`. Changing this value will re-create the resource.
-  /// [preferredAvailabilityZones] List of the Availability Zones in which cache nodes are created. If you are creating your cluster in an Amazon VPC you can only locate nodes in Availability Zones that are associated with the subnets in the selected subnet group. The number of Availability Zones listed must equal the value of `numCacheNodes`. If you want all the nodes in the same Availability Zone, use `availabilityZone` instead, or repeat the Availability Zone multiple times in the list. Default: System chosen Availability Zones. Detecting drift of existing node availability zone is not currently supported. Updating this argument by itself to migrate existing node availability zones is not currently supported and will show a perpetual difference.
-  /// [preferredOutpostArn] The outpost ARN in which the cache cluster will be created.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replicationGroupId] ID of the replication group to which this cluster should belong. If this parameter is specified, the cluster is added to the specified replication group as a read replica; otherwise, the cluster is a standalone primary that is not part of any replication group.
-  /// [securityGroupIds] One or more VPC security groups associated with the cache cluster. Cannot be provided with `replication_group_id.`
-  /// [snapshotArns] Single-element string list containing an ARN of a Redis RDB snapshot file stored in Amazon S3. The object name cannot contain any commas. Changing `snapshotArns` forces a new resource.
-  /// [snapshotName] Name of a snapshot from which to restore data into the new node group. Changing `snapshotName` forces a new resource.
-  /// [snapshotRetentionLimit] Number of days for which ElastiCache will retain automatic cache cluster snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, then a snapshot that was taken today will be retained for 5 days before being deleted. If the value of SnapshotRetentionLimit is set to zero (0), backups are turned off. Please note that setting a `snapshotRetentionLimit` is not supported on cache.t1.micro cache nodes
-  /// [snapshotWindow] Daily time range (in UTC) during which ElastiCache will begin taking a daily snapshot of your cache cluster. Example: 05:00-09:00
-  /// [subnetGroupName] Name of the subnet group to be used for the cache cluster. Changing this value will re-create the resource. Cannot be provided with `replication_group_id.`
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [transitEncryptionEnabled] Enable encryption in-transit. Supported only with Memcached versions `1.6.12` and later, running in a VPC. For Redis or Valkey transit encryption, use `aws.elasticache.ReplicationGroup` instead. See the [ElastiCache in-transit encryption documentation](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html#in-transit-encryption-constraints) for more details.
-  const ClusterArgs({
-    this.applyImmediately,
-    this.autoMinorVersionUpgrade,
-    this.availabilityZone,
-    this.azMode,
-    this.clusterId,
-    this.engine,
-    this.engineVersion,
-    this.finalSnapshotIdentifier,
-    this.ipDiscovery,
-    this.logDeliveryConfigurations,
-    this.maintenanceWindow,
-    this.networkType,
-    this.nodeType,
-    this.notificationTopicArn,
-    this.numCacheNodes,
-    this.outpostMode,
-    this.parameterGroupName,
-    this.port,
-    this.preferredAvailabilityZones,
-    this.preferredOutpostArn,
-    this.region,
-    this.replicationGroupId,
-    this.securityGroupIds,
-    this.snapshotArns,
-    this.snapshotName,
-    this.snapshotRetentionLimit,
-    this.snapshotWindow,
-    this.subnetGroupName,
-    this.tags,
-    this.transitEncryptionEnabled,
-  });
-
+  final pulumi.Input<bool?>? transitEncryptionEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applyImmediately': ?applyImmediately,
@@ -158,7 +125,18 @@ class ClusterArgs {
       'engineVersion': ?engineVersion,
       'finalSnapshotIdentifier': ?finalSnapshotIdentifier,
       'ipDiscovery': ?ipDiscovery,
-      'logDeliveryConfigurations': ?pulumi.Input.mapOptionalInputValue<List<ClusterLogDeliveryConfiguration>, List<Map<String, dynamic>>>(logDeliveryConfigurations, (value) => pulumi.Input.encodeList<ClusterLogDeliveryConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'logDeliveryConfigurations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ClusterLogDeliveryConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            logDeliveryConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ClusterLogDeliveryConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'maintenanceWindow': ?maintenanceWindow,
       'networkType': ?networkType,
       'nodeType': ?nodeType,
@@ -182,38 +160,119 @@ class ClusterArgs {
     };
   }
 
-  factory ClusterArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterArgs(
-      applyImmediately: (() { final guardedValue = map['applyImmediately']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      autoMinorVersionUpgrade: (() { final guardedValue = map['autoMinorVersionUpgrade']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azMode: (() { final guardedValue = map['azMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      engineVersion: (() { final guardedValue = map['engineVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      finalSnapshotIdentifier: (() { final guardedValue = map['finalSnapshotIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipDiscovery: (() { final guardedValue = map['ipDiscovery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logDeliveryConfigurations: (() { final guardedValue = map['logDeliveryConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ClusterLogDeliveryConfiguration>(guardedValue, (value) => ClusterLogDeliveryConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      maintenanceWindow: (() { final guardedValue = map['maintenanceWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodeType: (() { final guardedValue = map['nodeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notificationTopicArn: (() { final guardedValue = map['notificationTopicArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numCacheNodes: (() { final guardedValue = map['numCacheNodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      outpostMode: (() { final guardedValue = map['outpostMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameterGroupName: (() { final guardedValue = map['parameterGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      preferredAvailabilityZones: (() { final guardedValue = map['preferredAvailabilityZones']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      preferredOutpostArn: (() { final guardedValue = map['preferredOutpostArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationGroupId: (() { final guardedValue = map['replicationGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      snapshotArns: (() { final guardedValue = map['snapshotArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotName: (() { final guardedValue = map['snapshotName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotRetentionLimit: (() { final guardedValue = map['snapshotRetentionLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotWindow: (() { final guardedValue = map['snapshotWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetGroupName: (() { final guardedValue = map['subnetGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      transitEncryptionEnabled: (() { final guardedValue = map['transitEncryptionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applyImmediately: pulumi.decodeOptionalInput(
+        map['applyImmediately'],
+        pulumi.decodeBool,
+      ),
+      autoMinorVersionUpgrade: pulumi.decodeOptionalInput(
+        map['autoMinorVersionUpgrade'],
+        pulumi.decodeString,
+      ),
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      azMode: pulumi.decodeOptionalInput(map['azMode'], pulumi.decodeString),
+      clusterId: pulumi.decodeOptionalInput(
+        map['clusterId'],
+        pulumi.decodeString,
+      ),
+      engine: pulumi.decodeOptionalInput(map['engine'], pulumi.decodeString),
+      engineVersion: pulumi.decodeOptionalInput(
+        map['engineVersion'],
+        pulumi.decodeString,
+      ),
+      finalSnapshotIdentifier: pulumi.decodeOptionalInput(
+        map['finalSnapshotIdentifier'],
+        pulumi.decodeString,
+      ),
+      ipDiscovery: pulumi.decodeOptionalInput(
+        map['ipDiscovery'],
+        pulumi.decodeString,
+      ),
+      logDeliveryConfigurations: pulumi.decodeOptionalInput(
+        map['logDeliveryConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ClusterLogDeliveryConfiguration.fromMap,
+        ),
+      ),
+      maintenanceWindow: pulumi.decodeOptionalInput(
+        map['maintenanceWindow'],
+        pulumi.decodeString,
+      ),
+      networkType: pulumi.decodeOptionalInput(
+        map['networkType'],
+        pulumi.decodeString,
+      ),
+      nodeType: pulumi.decodeOptionalInput(
+        map['nodeType'],
+        pulumi.decodeString,
+      ),
+      notificationTopicArn: pulumi.decodeOptionalInput(
+        map['notificationTopicArn'],
+        pulumi.decodeString,
+      ),
+      numCacheNodes: pulumi.decodeOptionalInput(
+        map['numCacheNodes'],
+        pulumi.decodeInt,
+      ),
+      outpostMode: pulumi.decodeOptionalInput(
+        map['outpostMode'],
+        pulumi.decodeString,
+      ),
+      parameterGroupName: pulumi.decodeOptionalInput(
+        map['parameterGroupName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      preferredAvailabilityZones: pulumi.decodeOptionalInput(
+        map['preferredAvailabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      preferredOutpostArn: pulumi.decodeOptionalInput(
+        map['preferredOutpostArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replicationGroupId: pulumi.decodeOptionalInput(
+        map['replicationGroupId'],
+        pulumi.decodeString,
+      ),
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      snapshotArns: pulumi.decodeOptionalInput(
+        map['snapshotArns'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeOptionalInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
+      snapshotRetentionLimit: pulumi.decodeOptionalInput(
+        map['snapshotRetentionLimit'],
+        pulumi.decodeInt,
+      ),
+      snapshotWindow: pulumi.decodeOptionalInput(
+        map['snapshotWindow'],
+        pulumi.decodeString,
+      ),
+      subnetGroupName: pulumi.decodeOptionalInput(
+        map['subnetGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      transitEncryptionEnabled: pulumi.decodeOptionalInput(
+        map['transitEncryptionEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

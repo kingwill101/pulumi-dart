@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a Compute Engine instance.
-class InstanceReferenceResponse {
+class const InstanceReferenceResponse({
   /// The unique identifier of the Compute Engine instance.
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// The user-friendly name of the Compute Engine instance.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// The public ECIES key used for sharing data with this instance.
-  final pulumi.Input<String> publicEciesKey;
+  required final pulumi.Input<String> publicEciesKey,
+
   /// The public RSA key used for sharing data with this instance.
-  final pulumi.Input<String> publicKey;
-
-  /// Creates a new [InstanceReferenceResponse].
-  /// [instanceId] The unique identifier of the Compute Engine instance.
-  /// [instanceName] The user-friendly name of the Compute Engine instance.
-  /// [publicEciesKey] The public ECIES key used for sharing data with this instance.
-  /// [publicKey] The public RSA key used for sharing data with this instance.
-  const InstanceReferenceResponse({
-    required this.instanceId,
-    required this.instanceName,
-    required this.publicEciesKey,
-    required this.publicKey,
-  });
-
+  required final pulumi.Input<String> publicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -34,12 +25,18 @@ class InstanceReferenceResponse {
     };
   }
 
-  factory InstanceReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return InstanceReferenceResponse(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      publicEciesKey: pulumi.Input.fromValue(map['publicEciesKey'] as String),
-      publicKey: pulumi.Input.fromValue(map['publicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      publicEciesKey: pulumi.decodeInput(
+        map['publicEciesKey'],
+        pulumi.decodeString,
+      ),
+      publicKey: pulumi.decodeInput(map['publicKey'], pulumi.decodeString),
     );
   }
 }

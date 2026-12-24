@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_configuration_service_args.dart';
 import 'spring_cloud_configuration_service_repository.dart';
 import 'spring_cloud_configuration_service_state.dart';
@@ -333,12 +334,17 @@ import 'spring_cloud_configuration_service_state.dart';
 class SpringCloudConfigurationService extends pulumi.CustomResource {
   /// The generation of the Spring Cloud Configuration Service. Possible values are `Gen1` and `Gen2`.
   late final pulumi.Output<String?> generation;
+
   /// The name which should be used for this Spring Cloud Configuration Service. The only possible value is `default`. Changing this forces a new Spring Cloud Configuration Service to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies how often to check repository updates. Minimum value is 0.
   late final pulumi.Output<int?> refreshIntervalInSeconds;
+
   /// One or more `repository` blocks as defined below.
-  late final pulumi.Output<List<SpringCloudConfigurationServiceRepository>?> repositories;
+  late final pulumi.Output<List<SpringCloudConfigurationServiceRepository>?>
+  repositories;
+
   /// The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud Configuration Service to be created.
   late final pulumi.Output<String> springCloudServiceId;
 
@@ -351,15 +357,25 @@ class SpringCloudConfigurationService extends pulumi.CustomResource {
     SpringCloudConfigurationServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudConfigurationService:SpringCloudConfigurationService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appplatform/springCloudConfigurationService:SpringCloudConfigurationService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     generation = registerOutput<String?>('generation');
     this.name = registerOutput<String>('name');
     refreshIntervalInSeconds = registerOutput<int?>('refreshIntervalInSeconds');
-    repositories = registerOutput<List<SpringCloudConfigurationServiceRepository>?>('repositories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpringCloudConfigurationServiceRepository>(guardedValue, (value) => SpringCloudConfigurationServiceRepository.fromMap((value as Map).cast<String, dynamic>())); });
+    repositories =
+        registerOutput<List<SpringCloudConfigurationServiceRepository>?>(
+          'repositories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SpringCloudConfigurationServiceRepository.fromMap,
+            ),
+          ),
+        );
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
   }
 
@@ -382,15 +398,25 @@ class SpringCloudConfigurationService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudConfigurationService:SpringCloudConfigurationService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appplatform/springCloudConfigurationService:SpringCloudConfigurationService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     generation = registerOutput<String?>('generation');
     this.name = registerOutput<String>('name');
     refreshIntervalInSeconds = registerOutput<int?>('refreshIntervalInSeconds');
-    repositories = registerOutput<List<SpringCloudConfigurationServiceRepository>?>('repositories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpringCloudConfigurationServiceRepository>(guardedValue, (value) => SpringCloudConfigurationServiceRepository.fromMap((value as Map).cast<String, dynamic>())); });
+    repositories =
+        registerOutput<List<SpringCloudConfigurationServiceRepository>?>(
+          'repositories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SpringCloudConfigurationServiceRepository.fromMap,
+            ),
+          ),
+        );
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
   }
 
@@ -404,9 +430,19 @@ class SpringCloudConfigurationService extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     generation = registerOutput<String?>('generation');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     refreshIntervalInSeconds = registerOutput<int?>('refreshIntervalInSeconds');
-    repositories = registerOutput<List<SpringCloudConfigurationServiceRepository>?>('repositories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpringCloudConfigurationServiceRepository>(guardedValue, (value) => SpringCloudConfigurationServiceRepository.fromMap((value as Map).cast<String, dynamic>())); });
+    repositories =
+        registerOutput<List<SpringCloudConfigurationServiceRepository>?>(
+          'repositories',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SpringCloudConfigurationServiceRepository.fromMap,
+            ),
+          ),
+        );
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
   }
 }

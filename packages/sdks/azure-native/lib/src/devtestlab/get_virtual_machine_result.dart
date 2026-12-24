@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'applicable_schedule_response.dart';
 import 'artifact_deployment_status_properties_response.dart';
 import 'artifact_install_properties_response.dart';
@@ -15,86 +16,127 @@ import 'system_data_response.dart';
 class GetVirtualMachineResult {
   /// Indicates whether another user can take ownership of the virtual machine
   final bool? allowClaim;
+
   /// The applicable schedule for the virtual machine.
   final ApplicableScheduleResponse? applicableSchedule;
+
   /// The artifact deployment status for the virtual machine.
   final ArtifactDeploymentStatusPropertiesResponse? artifactDeploymentStatus;
+
   /// The artifacts to be installed on the virtual machine.
   final List<ArtifactInstallPropertiesResponse>? artifacts;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The resource identifier (Microsoft.Compute) of the virtual machine.
   final String? computeId;
+
   /// The compute virtual machine properties.
   final ComputeVmPropertiesResponse? computeVm;
+
   /// The email address of creator of the virtual machine.
   final String? createdByUser;
+
   /// The object identifier of the creator of the virtual machine.
   final String? createdByUserId;
+
   /// The creation date of the virtual machine.
   final String? createdDate;
+
   /// The custom image identifier of the virtual machine.
   final String? customImageId;
+
   /// New or existing data disks to attach to the virtual machine after creation
   final List<DataDiskPropertiesResponse>? dataDiskParameters;
+
   /// Indicates whether the virtual machine is to be created without a public IP address.
   final bool? disallowPublicIpAddress;
+
   /// The resource ID of the environment that contains this virtual machine, if any.
   final String? environmentId;
+
   /// The expiration date for VM.
   final String? expirationDate;
+
   /// The fully-qualified domain name of the virtual machine.
   final String? fqdn;
+
   /// The Microsoft Azure Marketplace image reference of the virtual machine.
   final GalleryImageReferenceResponse? galleryImageReference;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// Indicates whether this virtual machine uses an SSH key for authentication.
   final bool? isAuthenticationWithSshKey;
+
   /// The lab subnet name of the virtual machine.
   final String? labSubnetName;
+
   /// The lab virtual network identifier of the virtual machine.
   final String? labVirtualNetworkId;
+
   /// Last known compute power state captured in DTL
   final String? lastKnownPowerState;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// The name of the resource
   final String? name;
+
   /// The network interface properties.
   final NetworkInterfacePropertiesResponse? networkInterface;
+
   /// The notes of the virtual machine.
   final String? notes;
+
   /// The OS type of the virtual machine.
   final String? osType;
+
   /// The object identifier of the owner of the virtual machine.
   final String? ownerObjectId;
+
   /// The user principal name of the virtual machine owner.
   final String? ownerUserPrincipalName;
+
   /// The password of the virtual machine administrator.
   final String? password;
+
   /// The id of the plan associated with the virtual machine image
   final String? planId;
+
   /// The provisioning status of the resource.
   final String? provisioningState;
+
   /// Virtual Machine schedules to be created
   final List<ScheduleCreationParameterResponse>? scheduleParameters;
+
   /// The size of the virtual machine.
   final String? size;
+
   /// The SSH key of the virtual machine administrator.
   final String? sshKey;
+
   /// Storage type to use for virtual machine (i.e. Standard, Premium).
   final String? storageType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// The unique immutable identifier of a resource (Guid).
   final String? uniqueIdentifier;
+
   /// The user name of the virtual machine.
   final String? userName;
+
   /// Tells source of creation of lab virtual machine. Output property only.
   final String? virtualMachineCreationSource;
 
@@ -141,7 +183,7 @@ class GetVirtualMachineResult {
   /// [uniqueIdentifier] The unique immutable identifier of a resource (Guid).
   /// [userName] The user name of the virtual machine.
   /// [virtualMachineCreationSource] Tells source of creation of lab virtual machine. Output property only.
-  GetVirtualMachineResult({
+  new({
     bool? allowClaim,
     this.applicableSchedule,
     this.artifactDeploymentStatus,
@@ -184,14 +226,24 @@ class GetVirtualMachineResult {
     this.uniqueIdentifier,
     this.userName,
     this.virtualMachineCreationSource,
-  }) : allowClaim = allowClaim ?? false, disallowPublicIpAddress = disallowPublicIpAddress ?? false, ownerObjectId = ownerObjectId ?? 'dynamicValue', storageType = storageType ?? 'labStorageType';
+  }) : allowClaim = allowClaim ?? false,
+       disallowPublicIpAddress = disallowPublicIpAddress ?? false,
+       ownerObjectId = ownerObjectId ?? 'dynamicValue',
+       storageType = storageType ?? 'labStorageType';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowClaim': ?allowClaim,
       'applicableSchedule': ?applicableSchedule?.toMap(),
       'artifactDeploymentStatus': ?artifactDeploymentStatus?.toMap(),
-      'artifacts': ?(() { final guardedValue = artifacts; if (guardedValue == null) return null; return pulumi.Input.encodeList<ArtifactInstallPropertiesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'artifacts': ?switch (artifacts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ArtifactInstallPropertiesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'azureApiVersion': ?azureApiVersion,
       'computeId': ?computeId,
       'computeVm': ?computeVm?.toMap(),
@@ -199,7 +251,14 @@ class GetVirtualMachineResult {
       'createdByUserId': ?createdByUserId,
       'createdDate': ?createdDate,
       'customImageId': ?customImageId,
-      'dataDiskParameters': ?(() { final guardedValue = dataDiskParameters; if (guardedValue == null) return null; return pulumi.Input.encodeList<DataDiskPropertiesResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'dataDiskParameters': ?switch (dataDiskParameters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            DataDiskPropertiesResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'disallowPublicIpAddress': ?disallowPublicIpAddress,
       'environmentId': ?environmentId,
       'expirationDate': ?expirationDate,
@@ -220,7 +279,14 @@ class GetVirtualMachineResult {
       'password': ?password,
       'planId': ?planId,
       'provisioningState': ?provisioningState,
-      'scheduleParameters': ?(() { final guardedValue = scheduleParameters; if (guardedValue == null) return null; return pulumi.Input.encodeList<ScheduleCreationParameterResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'scheduleParameters': ?switch (scheduleParameters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ScheduleCreationParameterResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'size': ?size,
       'sshKey': ?sshKey,
       'storageType': ?storageType,
@@ -233,50 +299,141 @@ class GetVirtualMachineResult {
     };
   }
 
-  factory GetVirtualMachineResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineResult(
-      allowClaim: (() { final guardedValue = map['allowClaim']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      applicableSchedule: (() { final guardedValue = map['applicableSchedule']; if (guardedValue == null) return null; return ApplicableScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      artifactDeploymentStatus: (() { final guardedValue = map['artifactDeploymentStatus']; if (guardedValue == null) return null; return ArtifactDeploymentStatusPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      artifacts: (() { final guardedValue = map['artifacts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArtifactInstallPropertiesResponse>(guardedValue, (value) => ArtifactInstallPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      computeId: (() { final guardedValue = map['computeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      computeVm: (() { final guardedValue = map['computeVm']; if (guardedValue == null) return null; return ComputeVmPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      createdByUser: (() { final guardedValue = map['createdByUser']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdByUserId: (() { final guardedValue = map['createdByUserId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      customImageId: (() { final guardedValue = map['customImageId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataDiskParameters: (() { final guardedValue = map['dataDiskParameters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataDiskPropertiesResponse>(guardedValue, (value) => DataDiskPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      disallowPublicIpAddress: (() { final guardedValue = map['disallowPublicIpAddress']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      environmentId: (() { final guardedValue = map['environmentId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expirationDate: (() { final guardedValue = map['expirationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      galleryImageReference: (() { final guardedValue = map['galleryImageReference']; if (guardedValue == null) return null; return GalleryImageReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isAuthenticationWithSshKey: (() { final guardedValue = map['isAuthenticationWithSshKey']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      labSubnetName: (() { final guardedValue = map['labSubnetName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labVirtualNetworkId: (() { final guardedValue = map['labVirtualNetworkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastKnownPowerState: (() { final guardedValue = map['lastKnownPowerState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkInterface: (() { final guardedValue = map['networkInterface']; if (guardedValue == null) return null; return NetworkInterfacePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      notes: (() { final guardedValue = map['notes']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ownerObjectId: (() { final guardedValue = map['ownerObjectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ownerUserPrincipalName: (() { final guardedValue = map['ownerUserPrincipalName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      planId: (() { final guardedValue = map['planId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scheduleParameters: (() { final guardedValue = map['scheduleParameters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduleCreationParameterResponse>(guardedValue, (value) => ScheduleCreationParameterResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sshKey: (() { final guardedValue = map['sshKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageType: (() { final guardedValue = map['storageType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uniqueIdentifier: (() { final guardedValue = map['uniqueIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualMachineCreationSource: (() { final guardedValue = map['virtualMachineCreationSource']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowClaim: pulumi.decodeOptional(map['allowClaim'], pulumi.decodeBool),
+      applicableSchedule: pulumi.decodeNullableObject(
+        map['applicableSchedule'],
+        ApplicableScheduleResponse.fromMap,
+      ),
+      artifactDeploymentStatus: pulumi.decodeNullableObject(
+        map['artifactDeploymentStatus'],
+        ArtifactDeploymentStatusPropertiesResponse.fromMap,
+      ),
+      artifacts: pulumi.decodeOptional(
+        map['artifacts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ArtifactInstallPropertiesResponse.fromMap,
+        ),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      computeId: pulumi.decodeOptional(map['computeId'], pulumi.decodeString),
+      computeVm: pulumi.decodeNullableObject(
+        map['computeVm'],
+        ComputeVmPropertiesResponse.fromMap,
+      ),
+      createdByUser: pulumi.decodeOptional(
+        map['createdByUser'],
+        pulumi.decodeString,
+      ),
+      createdByUserId: pulumi.decodeOptional(
+        map['createdByUserId'],
+        pulumi.decodeString,
+      ),
+      createdDate: pulumi.decodeOptional(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      customImageId: pulumi.decodeOptional(
+        map['customImageId'],
+        pulumi.decodeString,
+      ),
+      dataDiskParameters: pulumi.decodeOptional(
+        map['dataDiskParameters'],
+        (value) =>
+            pulumi.decodeObjectList(value, DataDiskPropertiesResponse.fromMap),
+      ),
+      disallowPublicIpAddress: pulumi.decodeOptional(
+        map['disallowPublicIpAddress'],
+        pulumi.decodeBool,
+      ),
+      environmentId: pulumi.decodeOptional(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      expirationDate: pulumi.decodeOptional(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      fqdn: pulumi.decodeOptional(map['fqdn'], pulumi.decodeString),
+      galleryImageReference: pulumi.decodeNullableObject(
+        map['galleryImageReference'],
+        GalleryImageReferenceResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isAuthenticationWithSshKey: pulumi.decodeOptional(
+        map['isAuthenticationWithSshKey'],
+        pulumi.decodeBool,
+      ),
+      labSubnetName: pulumi.decodeOptional(
+        map['labSubnetName'],
+        pulumi.decodeString,
+      ),
+      labVirtualNetworkId: pulumi.decodeOptional(
+        map['labVirtualNetworkId'],
+        pulumi.decodeString,
+      ),
+      lastKnownPowerState: pulumi.decodeOptional(
+        map['lastKnownPowerState'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkInterface: pulumi.decodeNullableObject(
+        map['networkInterface'],
+        NetworkInterfacePropertiesResponse.fromMap,
+      ),
+      notes: pulumi.decodeOptional(map['notes'], pulumi.decodeString),
+      osType: pulumi.decodeOptional(map['osType'], pulumi.decodeString),
+      ownerObjectId: pulumi.decodeOptional(
+        map['ownerObjectId'],
+        pulumi.decodeString,
+      ),
+      ownerUserPrincipalName: pulumi.decodeOptional(
+        map['ownerUserPrincipalName'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptional(map['password'], pulumi.decodeString),
+      planId: pulumi.decodeOptional(map['planId'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      scheduleParameters: pulumi.decodeOptional(
+        map['scheduleParameters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduleCreationParameterResponse.fromMap,
+        ),
+      ),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeString),
+      sshKey: pulumi.decodeOptional(map['sshKey'], pulumi.decodeString),
+      storageType: pulumi.decodeOptional(
+        map['storageType'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      uniqueIdentifier: pulumi.decodeOptional(
+        map['uniqueIdentifier'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeOptional(map['userName'], pulumi.decodeString),
+      virtualMachineCreationSource: pulumi.decodeOptional(
+        map['virtualMachineCreationSource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

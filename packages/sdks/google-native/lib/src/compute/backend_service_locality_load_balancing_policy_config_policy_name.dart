@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of a locality load-balancing policy. Valid values include ROUND_ROBIN and, for Java clients, LEAST_REQUEST. For information about these values, see the description of localityLbPolicy. Do not specify the same policy more than once for a backend. If you do, the configuration is rejected.
-enum BackendServiceLocalityLoadBalancingPolicyConfigPolicyName implements pulumi.PulumiEnum<String> {
+enum BackendServiceLocalityLoadBalancingPolicyConfigPolicyName(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   invalidLbPolicy("INVALID_LB_POLICY"),
   leastRequest("LEAST_REQUEST"),
   maglev("MAGLEV"),
@@ -11,16 +13,19 @@ enum BackendServiceLocalityLoadBalancingPolicyConfigPolicyName implements pulumi
   roundRobin("ROUND_ROBIN"),
   weightedMaglev("WEIGHTED_MAGLEV");
 
-  const BackendServiceLocalityLoadBalancingPolicyConfigPolicyName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackendServiceLocalityLoadBalancingPolicyConfigPolicyName fromValue(String value) {
-    for (final item in BackendServiceLocalityLoadBalancingPolicyConfigPolicyName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackendServiceLocalityLoadBalancingPolicyConfigPolicyName value: $value');
-  }
+  static BackendServiceLocalityLoadBalancingPolicyConfigPolicyName fromValue(
+    String value,
+  ) => switch (value) {
+    "INVALID_LB_POLICY" => .invalidLbPolicy,
+    "LEAST_REQUEST" => .leastRequest,
+    "MAGLEV" => .maglev,
+    "ORIGINAL_DESTINATION" => .originalDestination,
+    "RANDOM" => .random,
+    "RING_HASH" => .ringHash,
+    "ROUND_ROBIN" => .roundRobin,
+    "WEIGHTED_MAGLEV" => .weightedMaglev,
+    _ => throw ArgumentError(
+      'Unknown BackendServiceLocalityLoadBalancingPolicyConfigPolicyName value: $value',
+    ),
+  };
 }

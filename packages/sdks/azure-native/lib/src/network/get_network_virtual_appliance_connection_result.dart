@@ -1,30 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_virtual_appliance_connection_properties_response.dart';
 
 /// Result data returned by getNetworkVirtualApplianceConnection.
-class GetNetworkVirtualApplianceConnectionResult {
+class const GetNetworkVirtualApplianceConnectionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// Properties of the express route connection.
-  final NetworkVirtualApplianceConnectionPropertiesResponse? properties;
-
-  /// Creates a new [GetNetworkVirtualApplianceConnectionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [name] The name of the resource.
-  /// [properties] Properties of the express route connection.
-  const GetNetworkVirtualApplianceConnectionResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-  });
-
+  final NetworkVirtualApplianceConnectionPropertiesResponse? properties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -34,12 +27,18 @@ class GetNetworkVirtualApplianceConnectionResult {
     };
   }
 
-  factory GetNetworkVirtualApplianceConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkVirtualApplianceConnectionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return NetworkVirtualApplianceConnectionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        NetworkVirtualApplianceConnectionPropertiesResponse.fromMap,
+      ),
     );
   }
 }

@@ -1,72 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_properties_response.dart';
 import 'principal_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getRoleManagementPolicy.
-class GetRoleManagementPolicyResult {
+class const GetRoleManagementPolicyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The role management policy description.
-  final String? description;
+  final String? description,
+
   /// The role management policy display name.
-  final String? displayName;
+  final String? displayName,
+
   /// The readonly computed rule applied to the policy.
-  final List<dynamic>? effectiveRules;
+  final List<dynamic>? effectiveRules,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The role management policy is default policy.
-  final bool? isOrganizationDefault;
+  final bool? isOrganizationDefault,
+
   /// The name of the entity last modified it
-  final PrincipalResponse? lastModifiedBy;
+  final PrincipalResponse? lastModifiedBy,
+
   /// The last modified date time.
-  final String? lastModifiedDateTime;
+  final String? lastModifiedDateTime,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Additional properties of scope
-  final PolicyPropertiesResponse? policyProperties;
+  final PolicyPropertiesResponse? policyProperties,
+
   /// The rule applied to the policy.
-  final List<dynamic>? rules;
+  final List<dynamic>? rules,
+
   /// The role management policy scope.
-  final String? scope;
+  final String? scope,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetRoleManagementPolicyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [description] The role management policy description.
-  /// [displayName] The role management policy display name.
-  /// [effectiveRules] The readonly computed rule applied to the policy.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [isOrganizationDefault] The role management policy is default policy.
-  /// [lastModifiedBy] The name of the entity last modified it
-  /// [lastModifiedDateTime] The last modified date time.
-  /// [name] The name of the resource
-  /// [policyProperties] Additional properties of scope
-  /// [rules] The rule applied to the policy.
-  /// [scope] The role management policy scope.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetRoleManagementPolicyResult({
-    this.azureApiVersion,
-    this.description,
-    this.displayName,
-    this.effectiveRules,
-    this.id,
-    this.isOrganizationDefault,
-    this.lastModifiedBy,
-    this.lastModifiedDateTime,
-    this.name,
-    this.policyProperties,
-    this.rules,
-    this.scope,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -86,22 +69,52 @@ class GetRoleManagementPolicyResult {
     };
   }
 
-  factory GetRoleManagementPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetRoleManagementPolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      effectiveRules: (() { final guardedValue = map['effectiveRules']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isOrganizationDefault: (() { final guardedValue = map['isOrganizationDefault']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      lastModifiedBy: (() { final guardedValue = map['lastModifiedBy']; if (guardedValue == null) return null; return PrincipalResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      lastModifiedDateTime: (() { final guardedValue = map['lastModifiedDateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyProperties: (() { final guardedValue = map['policyProperties']; if (guardedValue == null) return null; return PolicyPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      rules: (() { final guardedValue = map['rules']; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      effectiveRules: pulumi.decodeOptional(
+        map['effectiveRules'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isOrganizationDefault: pulumi.decodeOptional(
+        map['isOrganizationDefault'],
+        pulumi.decodeBool,
+      ),
+      lastModifiedBy: pulumi.decodeNullableObject(
+        map['lastModifiedBy'],
+        PrincipalResponse.fromMap,
+      ),
+      lastModifiedDateTime: pulumi.decodeOptional(
+        map['lastModifiedDateTime'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      policyProperties: pulumi.decodeNullableObject(
+        map['policyProperties'],
+        PolicyPropertiesResponse.fromMap,
+      ),
+      rules: pulumi.decodeOptional(
+        map['rules'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      scope: pulumi.decodeOptional(map['scope'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listOpenIdConnectProviderSecrets.
-class ListOpenIdConnectProviderSecretsResult {
+class const ListOpenIdConnectProviderSecretsResult({
   /// Client or app secret used in IdentityProviders, Aad, OpenID or OAuth.
-  final String? clientSecret;
-
-  /// Creates a new [ListOpenIdConnectProviderSecretsResult].
-  /// [clientSecret] Client or app secret used in IdentityProviders, Aad, OpenID or OAuth.
-  const ListOpenIdConnectProviderSecretsResult({
-    this.clientSecret,
-  });
-
+  final String? clientSecret,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientSecret': ?clientSecret,
-    };
+    return <String, dynamic>{'clientSecret': ?clientSecret};
   }
 
-  factory ListOpenIdConnectProviderSecretsResult.fromMap(Map<String, dynamic> map) {
-    return ListOpenIdConnectProviderSecretsResult(
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientSecret: pulumi.decodeOptional(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

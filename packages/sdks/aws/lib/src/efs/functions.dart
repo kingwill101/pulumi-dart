@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_point_args.dart';
 import 'get_access_point_result.dart';
 import 'get_access_points_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetAccessPointResult> getAccessPointOutput(
   GetAccessPointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:efs/getAccessPoint:getAccessPoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:efs/getAccessPoint:getAccessPoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPointResult.fromMap);
 }
 
 /// Provides information about multiple Elastic File System (EFS) Access Points.
@@ -259,11 +262,13 @@ pulumi.Output<GetAccessPointsResult> getAccessPointsOutput(
   GetAccessPointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:efs/getAccessPoints:getAccessPoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:efs/getAccessPoints:getAccessPoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPointsResult.fromMap);
 }
 
 /// Provides information about an Elastic File System (EFS) File System.
@@ -452,11 +457,13 @@ pulumi.Output<GetFileSystemResult> getFileSystemOutput(
   GetFileSystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:efs/getFileSystem:getFileSystem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFileSystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:efs/getFileSystem:getFileSystem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFileSystemResult.fromMap);
 }
 
 /// Provides information about an Elastic File System Mount Target (EFS).
@@ -606,9 +613,11 @@ pulumi.Output<GetMountTargetResult> getMountTargetOutput(
   GetMountTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:efs/getMountTarget:getMountTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMountTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:efs/getMountTarget:getMountTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMountTargetResult.fromMap);
 }

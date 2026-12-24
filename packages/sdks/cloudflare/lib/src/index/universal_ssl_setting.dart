@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'universal_ssl_setting_args.dart';
 import 'universal_ssl_setting_state.dart';
 
@@ -129,6 +130,7 @@ import 'universal_ssl_setting_state.dart';
 class UniversalSslSetting extends pulumi.CustomResource {
   /// Disabling Universal SSL removes any currently active Universal SSL certificates for your zone from the edge and prevents any future Universal SSL certificates from being ordered. If there are no advanced certificates or custom certificates uploaded for the domain, visitors will be unable to access the domain over HTTPS.
   late final pulumi.Output<bool?> enabled;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -141,11 +143,11 @@ class UniversalSslSetting extends pulumi.CustomResource {
     UniversalSslSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/universalSslSetting:UniversalSslSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/universalSslSetting:UniversalSslSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     enabled = registerOutput<bool?>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -169,11 +171,11 @@ class UniversalSslSetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/universalSslSetting:UniversalSslSetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/universalSslSetting:UniversalSslSetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool?>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }

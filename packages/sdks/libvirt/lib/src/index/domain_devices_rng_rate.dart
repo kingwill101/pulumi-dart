@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesRngRate {
+class const DomainDevicesRngRate({
   /// Sets the rate of bytes per time unit for the random number generator.
-  final pulumi.Input<double> bytes;
+  required final pulumi.Input<double> bytes,
+
   /// Defines the period duration for the rate settings of the random number generator.
-  final pulumi.Input<double?>? period;
-
-  /// Creates a new [DomainDevicesRngRate].
-  /// [bytes] Sets the rate of bytes per time unit for the random number generator.
-  /// [period] Defines the period duration for the rate settings of the random number generator.
-  const DomainDevicesRngRate({
-    required this.bytes,
-    this.period,
-  });
-
+  final pulumi.Input<double?>? period,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bytes': bytes,
-      'period': ?period,
-    };
+    return <String, dynamic>{'bytes': bytes, 'period': ?period};
   }
 
-  factory DomainDevicesRngRate.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesRngRate(
-      bytes: pulumi.Input.fromValue((map['bytes'] as num).toDouble()),
-      period: (() { final guardedValue = map['period']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytes: pulumi.decodeInput(map['bytes'], pulumi.decodeNumber),
+      period: pulumi.decodeOptionalInput(map['period'], pulumi.decodeNumber),
     );
   }
 }

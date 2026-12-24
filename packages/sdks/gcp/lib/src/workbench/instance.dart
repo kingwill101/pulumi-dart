@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_args.dart';
 import 'instance_gce_setup.dart';
 import 'instance_state.dart';
@@ -2587,8 +2588,10 @@ class Instance extends pulumi.CustomResource {
   /// An RFC3339 timestamp in UTC time. This in the format of yyyy-MM-ddTHH:mm:ss.SSSZ.
   /// The milliseconds portion (".SSS") is optional.
   late final pulumi.Output<String> createTime;
+
   /// Output only. Email address of entity that sent original CreateInstance request.
   late final pulumi.Output<String> creator;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2596,60 +2599,80 @@ class Instance extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Desired state of the Workbench Instance. Set this field to `ACTIVE` to start the Instance, and `STOPPED` to stop the Instance.
   late final pulumi.Output<String?> desiredState;
+
   /// Optional. If true, the workbench instance will not register with the proxy.
   late final pulumi.Output<bool?> disableProxyAccess;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. If true, deletion protection will be enabled for this Workbench Instance.
   late final pulumi.Output<bool> enableDeletionProtection;
+
   /// Flag to enable managed end user credentials for the instance.
   late final pulumi.Output<bool?> enableManagedEuc;
+
   /// Flag that specifies that a notebook can be accessed with third party
   /// identity provider.
   late final pulumi.Output<bool?> enableThirdPartyIdentity;
+
   /// The definition of how to configure a VM instance outside of Resources and Identity.
   /// Structure is documented below.
   late final pulumi.Output<InstanceGceSetup> gceSetup;
+
   /// 'Output only. Additional information about instance health. Example:
   /// healthInfo": { "dockerProxyAgentStatus": "1", "dockerStatus": "1", "jupyterlabApiStatus":
   /// "-1", "jupyterlabStatus": "-1", "updated": "2020-10-18 09:40:03.573409" }'
   late final pulumi.Output<List<Map<String, dynamic>>> healthInfos;
+
   /// Output only. Instance health_state.
   late final pulumi.Output<String> healthState;
+
   /// Required. User-defined unique ID of this instance.
   late final pulumi.Output<String?> instanceId;
+
   /// 'Optional. Input only. The owner of this instance after creation. Format:
   /// `alias@example.com` Currently supports one owner only. If not specified, all of
   /// the service account users of your VM instance''s service account can use the instance.
   /// If specified, sets the access mode to `Single user`. For more details, see
   /// https://cloud.google.com/vertex-ai/docs/workbench/instances/manage-access-jupyterlab'
   late final pulumi.Output<List<String>?> instanceOwners;
+
   /// Optional. Labels to apply to this instance. These can be later modified
   /// by the UpdateInstance method.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Part of `parent`. See documentation of `projectsId`.
   late final pulumi.Output<String> location;
+
   /// The name of this workbench instance. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The proxy endpoint that is used to access the Jupyter notebook.
   late final pulumi.Output<String> proxyUri;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// (Output)
   /// Output only. The state of this instance upgrade history entry.
   late final pulumi.Output<String> state;
+
   /// An RFC3339 timestamp in UTC time. This in the format of yyyy-MM-ddTHH:mm:ss.SSSZ.
   /// The milliseconds portion (".SSS") is optional.
   late final pulumi.Output<String> updateTime;
+
   /// Output only. The upgrade history of this instance.
   /// Structure is documented below.
   late final pulumi.Output<List<InstanceUpgradeHistory>> upgradeHistories;
@@ -2663,35 +2686,83 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:workbench/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:workbench/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
     disableProxyAccess = registerOutput<bool?>('disableProxyAccess');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableDeletionProtection = registerOutput<bool>('enableDeletionProtection');
     enableManagedEuc = registerOutput<bool?>('enableManagedEuc');
-    enableThirdPartyIdentity = registerOutput<bool?>('enableThirdPartyIdentity');
-    gceSetup = registerOutput<InstanceGceSetup>('gceSetup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGceSetup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthInfos = registerOutput<List<Map<String, dynamic>>>('healthInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
+    enableThirdPartyIdentity = registerOutput<bool?>(
+      'enableThirdPartyIdentity',
+    );
+    gceSetup = registerOutput<InstanceGceSetup>(
+      'gceSetup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGceSetup.fromMap),
+    );
+    healthInfos = registerOutput<List<Map<String, dynamic>>>(
+      'healthInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
     healthState = registerOutput<String>('healthState');
     instanceId = registerOutput<String?>('instanceId');
-    instanceOwners = registerOutput<List<String>?>('instanceOwners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    instanceOwners = registerOutput<List<String>?>(
+      'instanceOwners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     proxyUri = registerOutput<String>('proxyUri');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    upgradeHistories = registerOutput<List<InstanceUpgradeHistory>>('upgradeHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceUpgradeHistory>(guardedValue, (value) => InstanceUpgradeHistory.fromMap((value as Map).cast<String, dynamic>())); });
+    upgradeHistories = registerOutput<List<InstanceUpgradeHistory>>(
+      'upgradeHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceUpgradeHistory.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Instance] resource's state with the given [name] and [id].
@@ -2713,34 +2784,82 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:workbench/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:workbench/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
     disableProxyAccess = registerOutput<bool?>('disableProxyAccess');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableDeletionProtection = registerOutput<bool>('enableDeletionProtection');
     enableManagedEuc = registerOutput<bool?>('enableManagedEuc');
-    enableThirdPartyIdentity = registerOutput<bool?>('enableThirdPartyIdentity');
-    gceSetup = registerOutput<InstanceGceSetup>('gceSetup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGceSetup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthInfos = registerOutput<List<Map<String, dynamic>>>('healthInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
+    enableThirdPartyIdentity = registerOutput<bool?>(
+      'enableThirdPartyIdentity',
+    );
+    gceSetup = registerOutput<InstanceGceSetup>(
+      'gceSetup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGceSetup.fromMap),
+    );
+    healthInfos = registerOutput<List<Map<String, dynamic>>>(
+      'healthInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
     healthState = registerOutput<String>('healthState');
     instanceId = registerOutput<String?>('instanceId');
-    instanceOwners = registerOutput<List<String>?>('instanceOwners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    instanceOwners = registerOutput<List<String>?>(
+      'instanceOwners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     proxyUri = registerOutput<String>('proxyUri');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    upgradeHistories = registerOutput<List<InstanceUpgradeHistory>>('upgradeHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceUpgradeHistory>(guardedValue, (value) => InstanceUpgradeHistory.fromMap((value as Map).cast<String, dynamic>())); });
+    upgradeHistories = registerOutput<List<InstanceUpgradeHistory>>(
+      'upgradeHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceUpgradeHistory.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Instance] resource.
@@ -2750,7 +2869,7 @@ class Instance extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
@@ -2758,23 +2877,71 @@ class Instance extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     desiredState = registerOutput<String?>('desiredState');
     disableProxyAccess = registerOutput<bool?>('disableProxyAccess');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     enableDeletionProtection = registerOutput<bool>('enableDeletionProtection');
     enableManagedEuc = registerOutput<bool?>('enableManagedEuc');
-    enableThirdPartyIdentity = registerOutput<bool?>('enableThirdPartyIdentity');
-    gceSetup = registerOutput<InstanceGceSetup>('gceSetup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceGceSetup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    healthInfos = registerOutput<List<Map<String, dynamic>>>('healthInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<Map<String, dynamic>>(); });
+    enableThirdPartyIdentity = registerOutput<bool?>(
+      'enableThirdPartyIdentity',
+    );
+    gceSetup = registerOutput<InstanceGceSetup>(
+      'gceSetup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InstanceGceSetup.fromMap),
+    );
+    healthInfos = registerOutput<List<Map<String, dynamic>>>(
+      'healthInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => (value as Map).cast<String, dynamic>(),
+        ),
+      ),
+    );
     healthState = registerOutput<String>('healthState');
     instanceId = registerOutput<String?>('instanceId');
-    instanceOwners = registerOutput<List<String>?>('instanceOwners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    instanceOwners = registerOutput<List<String>?>(
+      'instanceOwners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     proxyUri = registerOutput<String>('proxyUri');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    upgradeHistories = registerOutput<List<InstanceUpgradeHistory>>('upgradeHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceUpgradeHistory>(guardedValue, (value) => InstanceUpgradeHistory.fromMap((value as Map).cast<String, dynamic>())); });
+    upgradeHistories = registerOutput<List<InstanceUpgradeHistory>>(
+      'upgradeHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstanceUpgradeHistory.fromMap),
+      ),
+    );
   }
 }

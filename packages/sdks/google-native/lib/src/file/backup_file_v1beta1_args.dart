@@ -6,42 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Backup.
 /// {@endtemplate}
 /// {@macro pulumi_file_v1beta1_backup_file_v1beta1_args_doc}
-class BackupFileV1beta1Args {
+class const BackupFileV1beta1Args({
   /// Required. The ID to use for the backup. The ID must be unique within the specified project and location. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.
-  final pulumi.Input<String> backupId;
+  required final pulumi.Input<String> backupId,
+
   /// A description of the backup with 2048 characters or less. Requests with longer descriptions will be rejected.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Immutable. KMS key name used for data encryption.
-  final pulumi.Input<String?>? kmsKeyName;
+  final pulumi.Input<String?>? kmsKeyName,
+
   /// Resource labels to represent user provided metadata.
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+
   /// Name of the file share in the source Filestore instance that the backup is created from.
-  final pulumi.Input<String?>? sourceFileShare;
+  final pulumi.Input<String?>? sourceFileShare,
+
   /// The resource name of the source Filestore instance, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}`, used to create this backup.
-  final pulumi.Input<String?>? sourceInstance;
-
-  /// Creates a new [BackupFileV1beta1Args].
-  /// [backupId] Required. The ID to use for the backup. The ID must be unique within the specified project and location. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen.
-  /// [description] A description of the backup with 2048 characters or less. Requests with longer descriptions will be rejected.
-  /// [kmsKeyName] Immutable. KMS key name used for data encryption.
-  /// [labels] Resource labels to represent user provided metadata.
-  /// [location] Optional.
-  /// [project] Optional.
-  /// [sourceFileShare] Name of the file share in the source Filestore instance that the backup is created from.
-  /// [sourceInstance] The resource name of the source Filestore instance, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}`, used to create this backup.
-  const BackupFileV1beta1Args({
-    required this.backupId,
-    this.description,
-    this.kmsKeyName,
-    this.labels,
-    this.location,
-    this.project,
-    this.sourceFileShare,
-    this.sourceInstance,
-  });
-
+  final pulumi.Input<String?>? sourceInstance,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupId': backupId,
@@ -55,16 +40,34 @@ class BackupFileV1beta1Args {
     };
   }
 
-  factory BackupFileV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return BackupFileV1beta1Args(
-      backupId: pulumi.Input.fromValue(map['backupId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceFileShare: (() { final guardedValue = map['sourceFileShare']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceInstance: (() { final guardedValue = map['sourceInstance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupId: pulumi.decodeInput(map['backupId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sourceFileShare: pulumi.decodeOptionalInput(
+        map['sourceFileShare'],
+        pulumi.decodeString,
+      ),
+      sourceInstance: pulumi.decodeOptionalInput(
+        map['sourceInstance'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,12 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'usage_cap_args.dart';
 
 /// Creates or replaces the monthly Neo usage cap for an organization. The cap must be at least $10/month. To remove the cap, call DeleteNeoUsageCap.
 class UsageCap extends pulumi.CustomResource {
   /// Monthly cap in US-dollar cents. Always strictly positive; "no cap" is the absence of a row (GetNeoUsageCap returns 204).
   late final pulumi.Output<int> capCents;
+
   /// Whether threshold-warning emails (50/80/95/100% of the cap) are sent to billing admins. True unless the admin has turned them off.
   late final pulumi.Output<bool> notificationsEnabled;
+
   /// Time when the cap was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -19,11 +22,11 @@ class UsageCap extends pulumi.CustomResource {
     UsageCapArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/neo:UsageCap',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:api/neo:UsageCap',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     capCents = registerOutput<int>('capCents');
     notificationsEnabled = registerOutput<bool>('notificationsEnabled');
     updatedAt = registerOutput<String>('updatedAt');

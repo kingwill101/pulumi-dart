@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UptimeCheckConfigSyntheticMonitorCloudFunctionV2 {
+class const UptimeCheckConfigSyntheticMonitorCloudFunctionV2({
   /// A unique resource name for this UptimeCheckConfig. The format is `projects/[PROJECT_ID]/uptimeCheckConfigs/[UPTIME_CHECK_ID]`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [UptimeCheckConfigSyntheticMonitorCloudFunctionV2].
-  /// [name] A unique resource name for this UptimeCheckConfig. The format is `projects/[PROJECT_ID]/uptimeCheckConfigs/[UPTIME_CHECK_ID]`.
-  const UptimeCheckConfigSyntheticMonitorCloudFunctionV2({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory UptimeCheckConfigSyntheticMonitorCloudFunctionV2.fromMap(Map<String, dynamic> map) {
-    return UptimeCheckConfigSyntheticMonitorCloudFunctionV2(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

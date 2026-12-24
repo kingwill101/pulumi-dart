@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DhcpOptions contains an array of DNS servers available to VMs deployed in the virtual network. Standard DHCP option for a subnet overrides VNET DHCP options.
-class VirtualNetworkPropertiesDhcpOptions {
+class const VirtualNetworkPropertiesDhcpOptions({
   /// The list of DNS servers IP addresses.
-  final pulumi.Input<List<String>?>? dnsServers;
-
-  /// Creates a new [VirtualNetworkPropertiesDhcpOptions].
-  /// [dnsServers] The list of DNS servers IP addresses.
-  const VirtualNetworkPropertiesDhcpOptions({
-    this.dnsServers,
-  });
-
+  final pulumi.Input<List<String>?>? dnsServers,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dnsServers': ?dnsServers,
-    };
+    return <String, dynamic>{'dnsServers': ?dnsServers};
   }
 
-  factory VirtualNetworkPropertiesDhcpOptions.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkPropertiesDhcpOptions(
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZoneDnsSettingsInternalDns {
+class const GetZoneDnsSettingsInternalDns({
   /// The ID of the zone to fallback to.
-  final pulumi.Input<String> referenceZoneId;
-
-  /// Creates a new [GetZoneDnsSettingsInternalDns].
-  /// [referenceZoneId] The ID of the zone to fallback to.
-  const GetZoneDnsSettingsInternalDns({
-    required this.referenceZoneId,
-  });
-
+  required final pulumi.Input<String> referenceZoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'referenceZoneId': referenceZoneId,
-    };
+    return <String, dynamic>{'referenceZoneId': referenceZoneId};
   }
 
-  factory GetZoneDnsSettingsInternalDns.fromMap(Map<String, dynamic> map) {
-    return GetZoneDnsSettingsInternalDns(
-      referenceZoneId: pulumi.Input.fromValue(map['referenceZoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referenceZoneId: pulumi.decodeInput(
+        map['referenceZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

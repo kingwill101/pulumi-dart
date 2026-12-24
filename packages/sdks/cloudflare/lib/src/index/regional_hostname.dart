@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regional_hostname_args.dart';
 import 'regional_hostname_state.dart';
 
@@ -145,12 +146,16 @@ import 'regional_hostname_state.dart';
 class RegionalHostname extends pulumi.CustomResource {
   /// When the regional hostname was created
   late final pulumi.Output<String> createdOn;
+
   /// DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com`
   late final pulumi.Output<String> hostname;
+
   /// Identifying key for the region
   late final pulumi.Output<String> regionKey;
+
   /// Configure which routing method to use for the regional hostname
   late final pulumi.Output<String> routing;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -163,11 +168,11 @@ class RegionalHostname extends pulumi.CustomResource {
     RegionalHostnameArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/regionalHostname:RegionalHostname',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/regionalHostname:RegionalHostname',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdOn = registerOutput<String>('createdOn');
     hostname = registerOutput<String>('hostname');
     regionKey = registerOutput<String>('regionKey');
@@ -194,11 +199,11 @@ class RegionalHostname extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/regionalHostname:RegionalHostname',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/regionalHostname:RegionalHostname',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdOn = registerOutput<String>('createdOn');
     hostname = registerOutput<String>('hostname');
     regionKey = registerOutput<String>('regionKey');

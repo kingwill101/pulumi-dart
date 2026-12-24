@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCommunicationService.
 /// {@endtemplate}
 /// {@macro pulumi_communication_get_communication_service_args_doc}
-class GetCommunicationServiceArgs {
+class const GetCommunicationServiceArgs({
   /// The name of the CommunicationService resource.
-  final pulumi.Input<String> communicationServiceName;
+  required final pulumi.Input<String> communicationServiceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCommunicationServiceArgs].
-  /// [communicationServiceName] The name of the CommunicationService resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCommunicationServiceArgs({
-    required this.communicationServiceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'communicationServiceName': communicationServiceName,
@@ -27,10 +20,16 @@ class GetCommunicationServiceArgs {
     };
   }
 
-  factory GetCommunicationServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetCommunicationServiceArgs(
-      communicationServiceName: pulumi.Input.fromValue(map['communicationServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      communicationServiceName: pulumi.decodeInput(
+        map['communicationServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

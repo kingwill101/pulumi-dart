@@ -2,37 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig {
+class const GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig({
   /// ARN of the Capacity Provider.
-  final pulumi.Input<String> capacityProviderArn;
+  required final pulumi.Input<String> capacityProviderArn,
+
   /// Memory GiB per vCPU for the execution environment.
-  final pulumi.Input<double> executionEnvironmentMemoryGibPerVcpu;
+  required final pulumi.Input<double> executionEnvironmentMemoryGibPerVcpu,
+
   /// Maximum concurrency per execution environment.
-  final pulumi.Input<int> perExecutionEnvironmentMaxConcurrency;
-
-  /// Creates a new [GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig].
-  /// [capacityProviderArn] ARN of the Capacity Provider.
-  /// [executionEnvironmentMemoryGibPerVcpu] Memory GiB per vCPU for the execution environment.
-  /// [perExecutionEnvironmentMaxConcurrency] Maximum concurrency per execution environment.
-  const GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig({
-    required this.capacityProviderArn,
-    required this.executionEnvironmentMemoryGibPerVcpu,
-    required this.perExecutionEnvironmentMaxConcurrency,
-  });
-
+  required final pulumi.Input<int> perExecutionEnvironmentMaxConcurrency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityProviderArn': capacityProviderArn,
-      'executionEnvironmentMemoryGibPerVcpu': executionEnvironmentMemoryGibPerVcpu,
-      'perExecutionEnvironmentMaxConcurrency': perExecutionEnvironmentMaxConcurrency,
+      'executionEnvironmentMemoryGibPerVcpu':
+          executionEnvironmentMemoryGibPerVcpu,
+      'perExecutionEnvironmentMaxConcurrency':
+          perExecutionEnvironmentMaxConcurrency,
     };
   }
 
-  factory GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig.fromMap(Map<String, dynamic> map) {
-    return GetFunctionCapacityProviderConfigLambdaManagedInstancesCapacityProviderConfig(
-      capacityProviderArn: pulumi.Input.fromValue(map['capacityProviderArn'] as String),
-      executionEnvironmentMemoryGibPerVcpu: pulumi.Input.fromValue((map['executionEnvironmentMemoryGibPerVcpu'] as num).toDouble()),
-      perExecutionEnvironmentMaxConcurrency: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['perExecutionEnvironmentMaxConcurrency'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityProviderArn: pulumi.decodeInput(
+        map['capacityProviderArn'],
+        pulumi.decodeString,
+      ),
+      executionEnvironmentMemoryGibPerVcpu: pulumi.decodeInput(
+        map['executionEnvironmentMemoryGibPerVcpu'],
+        pulumi.decodeNumber,
+      ),
+      perExecutionEnvironmentMaxConcurrency: pulumi.decodeInput(
+        map['perExecutionEnvironmentMaxConcurrency'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

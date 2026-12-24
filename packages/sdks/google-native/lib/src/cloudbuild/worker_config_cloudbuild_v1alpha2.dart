@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkerConfig defines the configuration to be used for a creating workers in the pool.
-class WorkerConfigCloudbuildV1alpha2 {
+class const WorkerConfigCloudbuildV1alpha2({
   /// Size of the disk attached to the worker, in GB. See https://cloud.google.com/compute/docs/disks/ If `0` is specified, Cloud Build will use a standard disk size.
-  final pulumi.Input<String?>? diskSizeGb;
+  final pulumi.Input<String?>? diskSizeGb,
+
   /// Machine Type of the worker, such as n1-standard-1. See https://cloud.google.com/compute/docs/machine-types. If left blank, Cloud Build will use a standard unspecified machine to create the worker pool.
-  final pulumi.Input<String?>? machineType;
-
-  /// Creates a new [WorkerConfigCloudbuildV1alpha2].
-  /// [diskSizeGb] Size of the disk attached to the worker, in GB. See https://cloud.google.com/compute/docs/disks/ If `0` is specified, Cloud Build will use a standard disk size.
-  /// [machineType] Machine Type of the worker, such as n1-standard-1. See https://cloud.google.com/compute/docs/machine-types. If left blank, Cloud Build will use a standard unspecified machine to create the worker pool.
-  const WorkerConfigCloudbuildV1alpha2({
-    this.diskSizeGb,
-    this.machineType,
-  });
-
+  final pulumi.Input<String?>? machineType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskSizeGb': ?diskSizeGb,
@@ -24,10 +17,16 @@ class WorkerConfigCloudbuildV1alpha2 {
     };
   }
 
-  factory WorkerConfigCloudbuildV1alpha2.fromMap(Map<String, dynamic> map) {
-    return WorkerConfigCloudbuildV1alpha2(
-      diskSizeGb: (() { final guardedValue = map['diskSizeGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      machineType: (() { final guardedValue = map['machineType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskSizeGb: pulumi.decodeOptionalInput(
+        map['diskSizeGb'],
+        pulumi.decodeString,
+      ),
+      machineType: pulumi.decodeOptionalInput(
+        map['machineType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

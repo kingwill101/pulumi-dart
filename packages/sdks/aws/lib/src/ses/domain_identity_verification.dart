@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_identity_verification_args.dart';
 import 'domain_identity_verification_state.dart';
 
@@ -234,8 +235,10 @@ import 'domain_identity_verification_state.dart';
 class DomainIdentityVerification extends pulumi.CustomResource {
   /// ARN of the domain identity.
   late final pulumi.Output<String> arn;
+
   /// Domain name of the SES domain identity to verify.
   late final pulumi.Output<String> domain;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -248,11 +251,11 @@ class DomainIdentityVerification extends pulumi.CustomResource {
     DomainIdentityVerificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/domainIdentityVerification:DomainIdentityVerification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ses/domainIdentityVerification:DomainIdentityVerification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     domain = registerOutput<String>('domain');
     region = registerOutput<String>('region');
@@ -277,11 +280,11 @@ class DomainIdentityVerification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/domainIdentityVerification:DomainIdentityVerification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ses/domainIdentityVerification:DomainIdentityVerification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     domain = registerOutput<String>('domain');
     region = registerOutput<String>('region');

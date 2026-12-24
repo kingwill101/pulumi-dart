@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZeroTrustDlpDataTag.
 /// {@endtemplate}
 /// {@macro pulumi_index_zero_trust_dlp_data_tag_zero_trust_dlp_data_tag_args_doc}
-class ZeroTrustDlpDataTagArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String> categoryId;
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ZeroTrustDlpDataTagArgs].
-  /// [accountId] Required.
-  /// [categoryId] Required.
-  /// [description] Optional.
-  /// [name] Required.
-  const ZeroTrustDlpDataTagArgs({
-    required this.accountId,
-    required this.categoryId,
-    this.description,
-    required this.name,
-  });
-
+class const ZeroTrustDlpDataTagArgs({
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<String> categoryId,
+  final pulumi.Input<String?>? description,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -33,12 +21,15 @@ class ZeroTrustDlpDataTagArgs {
     };
   }
 
-  factory ZeroTrustDlpDataTagArgs.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpDataTagArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      categoryId: pulumi.Input.fromValue(map['categoryId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      categoryId: pulumi.decodeInput(map['categoryId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description about the errors happen while performing migration validation
-class ValidationErrorResponse {
+class const ValidationErrorResponse({
   /// Severity of the error
-  final pulumi.Input<String?>? severity;
+  final pulumi.Input<String?>? severity,
+
   /// Error Text
-  final pulumi.Input<String?>? text;
-
-  /// Creates a new [ValidationErrorResponse].
-  /// [severity] Severity of the error
-  /// [text] Error Text
-  const ValidationErrorResponse({
-    this.severity,
-    this.text,
-  });
-
+  final pulumi.Input<String?>? text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'severity': ?severity,
-      'text': ?text,
-    };
+    return <String, dynamic>{'severity': ?severity, 'text': ?text};
   }
 
-  factory ValidationErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ValidationErrorResponse(
-      severity: (() { final guardedValue = map['severity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      text: (() { final guardedValue = map['text']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      severity: pulumi.decodeOptionalInput(
+        map['severity'],
+        pulumi.decodeString,
+      ),
+      text: pulumi.decodeOptionalInput(map['text'], pulumi.decodeString),
     );
   }
 }

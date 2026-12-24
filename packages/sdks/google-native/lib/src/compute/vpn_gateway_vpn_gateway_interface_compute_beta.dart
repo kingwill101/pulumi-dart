@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A VPN gateway interface.
-class VpnGatewayVpnGatewayInterfaceComputeBeta {
+class const VpnGatewayVpnGatewayInterfaceComputeBeta({
   /// URL of the VLAN attachment (interconnectAttachment) resource for this VPN gateway interface. When the value of this field is present, the VPN gateway is used for HA VPN over Cloud Interconnect; all egress or ingress traffic for this VPN gateway interface goes through the specified VLAN attachment resource.
-  final pulumi.Input<String?>? interconnectAttachment;
-
-  /// Creates a new [VpnGatewayVpnGatewayInterfaceComputeBeta].
-  /// [interconnectAttachment] URL of the VLAN attachment (interconnectAttachment) resource for this VPN gateway interface. When the value of this field is present, the VPN gateway is used for HA VPN over Cloud Interconnect; all egress or ingress traffic for this VPN gateway interface goes through the specified VLAN attachment resource.
-  const VpnGatewayVpnGatewayInterfaceComputeBeta({
-    this.interconnectAttachment,
-  });
-
+  final pulumi.Input<String?>? interconnectAttachment,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'interconnectAttachment': ?interconnectAttachment,
-    };
+    return <String, dynamic>{'interconnectAttachment': ?interconnectAttachment};
   }
 
-  factory VpnGatewayVpnGatewayInterfaceComputeBeta.fromMap(Map<String, dynamic> map) {
-    return VpnGatewayVpnGatewayInterfaceComputeBeta(
-      interconnectAttachment: (() { final guardedValue = map['interconnectAttachment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interconnectAttachment: pulumi.decodeOptionalInput(
+        map['interconnectAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

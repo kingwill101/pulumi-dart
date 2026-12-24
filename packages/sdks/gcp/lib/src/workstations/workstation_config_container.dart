@@ -2,37 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkstationConfigContainer {
+class const WorkstationConfigContainer({
   /// Arguments passed to the entrypoint.
-  final pulumi.Input<List<String>?>? args;
+  final pulumi.Input<List<String>?>? args,
+
   /// If set, overrides the default ENTRYPOINT specified by the image.
-  final pulumi.Input<List<String>?>? commands;
+  final pulumi.Input<List<String>?>? commands,
+
   /// Environment variables passed to the container.
   /// The elements are of the form "KEY=VALUE" for the environment variable "KEY" being given the value "VALUE".
-  final pulumi.Input<Map<String, String>?>? env;
+  final pulumi.Input<Map<String, String>?>? env,
+
   /// Docker image defining the container. This image must be accessible by the config's service account.
-  final pulumi.Input<String?>? image;
+  final pulumi.Input<String?>? image,
+
   /// If set, overrides the USER specified in the image with the given uid.
-  final pulumi.Input<int?>? runAsUser;
+  final pulumi.Input<int?>? runAsUser,
+
   /// If set, overrides the default DIR specified by the image.
-  final pulumi.Input<String?>? workingDir;
-
-  /// Creates a new [WorkstationConfigContainer].
-  /// [args] Arguments passed to the entrypoint.
-  /// [commands] If set, overrides the default ENTRYPOINT specified by the image.
-  /// [env] Environment variables passed to the container.
-  /// [image] Docker image defining the container. This image must be accessible by the config's service account.
-  /// [runAsUser] If set, overrides the USER specified in the image with the given uid.
-  /// [workingDir] If set, overrides the default DIR specified by the image.
-  const WorkstationConfigContainer({
-    this.args,
-    this.commands,
-    this.env,
-    this.image,
-    this.runAsUser,
-    this.workingDir,
-  });
-
+  final pulumi.Input<String?>? workingDir,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'args': ?args,
@@ -44,14 +33,26 @@ class WorkstationConfigContainer {
     };
   }
 
-  factory WorkstationConfigContainer.fromMap(Map<String, dynamic> map) {
-    return WorkstationConfigContainer(
-      args: (() { final guardedValue = map['args']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      commands: (() { final guardedValue = map['commands']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      env: (() { final guardedValue = map['env']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      image: (() { final guardedValue = map['image']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runAsUser: (() { final guardedValue = map['runAsUser']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      workingDir: (() { final guardedValue = map['workingDir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      args: pulumi.decodeOptionalInput(
+        map['args'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      commands: pulumi.decodeOptionalInput(
+        map['commands'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      env: pulumi.decodeOptionalInput(
+        map['env'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      image: pulumi.decodeOptionalInput(map['image'], pulumi.decodeString),
+      runAsUser: pulumi.decodeOptionalInput(map['runAsUser'], pulumi.decodeInt),
+      workingDir: pulumi.decodeOptionalInput(
+        map['workingDir'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

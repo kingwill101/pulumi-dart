@@ -1,53 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linux_web_app_site_config_ip_restriction_headers.dart';
 
-class LinuxWebAppSiteConfigIpRestriction {
+class const LinuxWebAppSiteConfigIpRestriction({
   /// The action to take. Possible values are `Allow` or `Deny`. Defaults to `Allow`.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// The Description of this IP Restriction.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A `headers` block as defined above.
-  final pulumi.Input<LinuxWebAppSiteConfigIpRestrictionHeaders?>? headers;
+  final pulumi.Input<LinuxWebAppSiteConfigIpRestrictionHeaders?>? headers,
+
   /// The CIDR notation of the IP or IP Range to match. For example: `10.0.0.0/24` or `192.168.10.1/32`
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// The name which should be used for this `ipRestriction`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The priority value of this `ipRestriction`. Defaults to `65000`.
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// The Service Tag used for this IP Restriction.
-  final pulumi.Input<String?>? serviceTag;
+  final pulumi.Input<String?>? serviceTag,
+
   /// The Virtual Network Subnet ID used for this IP Restriction.
   ///
   /// &gt; **Note:** One and only one of `ipAddress`, `serviceTag` or `virtualNetworkSubnetId` must be specified.
-  final pulumi.Input<String?>? virtualNetworkSubnetId;
-
-  /// Creates a new [LinuxWebAppSiteConfigIpRestriction].
-  /// [action] The action to take. Possible values are `Allow` or `Deny`. Defaults to `Allow`.
-  /// [description] The Description of this IP Restriction.
-  /// [headers] A `headers` block as defined above.
-  /// [ipAddress] The CIDR notation of the IP or IP Range to match. For example: `10.0.0.0/24` or `192.168.10.1/32`
-  /// [name] The name which should be used for this `ipRestriction`.
-  /// [priority] The priority value of this `ipRestriction`. Defaults to `65000`.
-  /// [serviceTag] The Service Tag used for this IP Restriction.
-  /// [virtualNetworkSubnetId] The Virtual Network Subnet ID used for this IP Restriction.
-  const LinuxWebAppSiteConfigIpRestriction({
-    this.action,
-    this.description,
-    this.headers,
-    this.ipAddress,
-    this.name,
-    this.priority,
-    this.serviceTag,
-    this.virtualNetworkSubnetId,
-  });
-
+  final pulumi.Input<String?>? virtualNetworkSubnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
       'description': ?description,
-      'headers': ?pulumi.Input.mapOptionalInputValue<LinuxWebAppSiteConfigIpRestrictionHeaders, Map<String, dynamic>>(headers, (value) => value.toMap()),
+      'headers':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinuxWebAppSiteConfigIpRestrictionHeaders,
+            Map<String, dynamic>
+          >(headers, (value) => value.toMap()),
       'ipAddress': ?ipAddress,
       'name': ?name,
       'priority': ?priority,
@@ -56,16 +48,31 @@ class LinuxWebAppSiteConfigIpRestriction {
     };
   }
 
-  factory LinuxWebAppSiteConfigIpRestriction.fromMap(Map<String, dynamic> map) {
-    return LinuxWebAppSiteConfigIpRestriction(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinuxWebAppSiteConfigIpRestrictionHeaders.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      serviceTag: (() { final guardedValue = map['serviceTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkSubnetId: (() { final guardedValue = map['virtualNetworkSubnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      headers: pulumi.decodeOptionalObjectInput(
+        map['headers'],
+        LinuxWebAppSiteConfigIpRestrictionHeaders.fromMap,
+      ),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      serviceTag: pulumi.decodeOptionalInput(
+        map['serviceTag'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkSubnetId: pulumi.decodeOptionalInput(
+        map['virtualNetworkSubnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

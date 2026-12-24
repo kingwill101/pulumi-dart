@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_known_clients_args.dart';
 import 'application_known_clients_state.dart';
 
@@ -202,6 +203,7 @@ import 'application_known_clients_state.dart';
 class ApplicationKnownClients extends pulumi.CustomResource {
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationId;
+
   /// A set of client IDs for the known applications.
   late final pulumi.Output<List<String>> knownClientIds;
 
@@ -214,13 +216,19 @@ class ApplicationKnownClients extends pulumi.CustomResource {
     ApplicationKnownClientsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/applicationKnownClients:ApplicationKnownClients',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
+         'azuread:index/applicationKnownClients:ApplicationKnownClients',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    knownClientIds = registerOutput<List<String>>('knownClientIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    knownClientIds = registerOutput<List<String>>(
+      'knownClientIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ApplicationKnownClients] resource's state with the given [name] and [id].
@@ -242,13 +250,19 @@ class ApplicationKnownClients extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/applicationKnownClients:ApplicationKnownClients',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azuread:index/applicationKnownClients:ApplicationKnownClients',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    knownClientIds = registerOutput<List<String>>('knownClientIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    knownClientIds = registerOutput<List<String>>(
+      'knownClientIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApplicationKnownClients] resource.
@@ -261,6 +275,12 @@ class ApplicationKnownClients extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationId = registerOutput<String>('applicationId');
-    knownClientIds = registerOutput<List<String>>('knownClientIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    knownClientIds = registerOutput<List<String>>(
+      'knownClientIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

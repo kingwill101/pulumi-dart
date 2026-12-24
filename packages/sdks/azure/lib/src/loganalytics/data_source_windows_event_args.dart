@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DataSourceWindowsEvent.
 /// {@endtemplate}
 /// {@macro pulumi_loganalytics_data_source_windows_event_data_source_windows_event_args_doc}
-class DataSourceWindowsEventArgs {
+class const DataSourceWindowsEventArgs({
   /// Specifies the name of the Windows Event Log to collect events from.
-  final pulumi.Input<String> eventLogName;
+  required final pulumi.Input<String> eventLogName,
+
   /// Specifies an array of event types applied to the specified event log. Possible values include `Error`, `Warning` and `Information`.
-  final pulumi.Input<List<String>> eventTypes;
+  required final pulumi.Input<List<String>> eventTypes,
+
   /// The name which should be used for this Log Analytics Windows Event DataSource. Changing this forces a new Log Analytics Windows Event DataSource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the Resource Group where the Log Analytics Windows Event DataSource should exist. Changing this forces a new Log Analytics Windows Event DataSource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Log Analytics Workspace where the Log Analytics Windows Event DataSource should exist. Changing this forces a new Log Analytics Windows Event DataSource to be created.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [DataSourceWindowsEventArgs].
-  /// [eventLogName] Specifies the name of the Windows Event Log to collect events from.
-  /// [eventTypes] Specifies an array of event types applied to the specified event log. Possible values include `Error`, `Warning` and `Information`.
-  /// [name] The name which should be used for this Log Analytics Windows Event DataSource. Changing this forces a new Log Analytics Windows Event DataSource to be created.
-  /// [resourceGroupName] The name of the Resource Group where the Log Analytics Windows Event DataSource should exist. Changing this forces a new Log Analytics Windows Event DataSource to be created.
-  /// [workspaceName] The name of the Log Analytics Workspace where the Log Analytics Windows Event DataSource should exist. Changing this forces a new Log Analytics Windows Event DataSource to be created.
-  const DataSourceWindowsEventArgs({
-    required this.eventLogName,
-    required this.eventTypes,
-    this.name,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventLogName': eventLogName,
@@ -42,13 +32,25 @@ class DataSourceWindowsEventArgs {
     };
   }
 
-  factory DataSourceWindowsEventArgs.fromMap(Map<String, dynamic> map) {
-    return DataSourceWindowsEventArgs(
-      eventLogName: pulumi.Input.fromValue(map['eventLogName'] as String),
-      eventTypes: pulumi.Input.fromValue((map['eventTypes'] as List).cast<String>()),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventLogName: pulumi.decodeInput(
+        map['eventLogName'],
+        pulumi.decodeString,
+      ),
+      eventTypes: pulumi.decodeInput(
+        map['eventTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

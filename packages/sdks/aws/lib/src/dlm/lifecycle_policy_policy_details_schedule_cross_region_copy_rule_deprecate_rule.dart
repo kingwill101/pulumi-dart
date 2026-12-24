@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule {
-  final pulumi.Input<int> interval;
-  final pulumi.Input<String> intervalUnit;
-
-  /// Creates a new [LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule].
-  /// [interval] Required.
-  /// [intervalUnit] Required.
-  const LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule({
-    required this.interval,
-    required this.intervalUnit,
-  });
-
+class const LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule({
+  required final pulumi.Input<int> interval,
+  required final pulumi.Input<String> intervalUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interval': interval,
@@ -21,10 +13,13 @@ class LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule {
     };
   }
 
-  factory LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyPolicyDetailsScheduleCrossRegionCopyRuleDeprecateRule(
-      interval: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['interval'])),
-      intervalUnit: pulumi.Input.fromValue(map['intervalUnit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeInt),
+      intervalUnit: pulumi.decodeInput(
+        map['intervalUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

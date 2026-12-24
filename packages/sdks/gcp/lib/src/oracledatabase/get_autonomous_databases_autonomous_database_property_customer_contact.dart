@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabasesAutonomousDatabasePropertyCustomerContact {
+class const GetAutonomousDatabasesAutonomousDatabasePropertyCustomerContact({
   /// The email address used by Oracle to send notifications regarding databases
   /// and infrastructure.
-  final pulumi.Input<String> email;
-
-  /// Creates a new [GetAutonomousDatabasesAutonomousDatabasePropertyCustomerContact].
-  /// [email] The email address used by Oracle to send notifications regarding databases
-  const GetAutonomousDatabasesAutonomousDatabasePropertyCustomerContact({
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-    };
+    return <String, dynamic>{'email': email};
   }
 
-  factory GetAutonomousDatabasesAutonomousDatabasePropertyCustomerContact.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabasesAutonomousDatabasePropertyCustomerContact(
-      email: pulumi.Input.fromValue(map['email'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(email: pulumi.decodeInput(map['email'], pulumi.decodeString));
   }
 }

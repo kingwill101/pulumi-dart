@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_package_resource_package_association_args.dart';
 import 'access_package_resource_package_association_state.dart';
 
@@ -311,8 +312,10 @@ import 'access_package_resource_package_association_state.dart';
 class AccessPackageResourcePackageAssociation extends pulumi.CustomResource {
   /// The ID of access package this resource association is configured to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> accessPackageId;
+
   /// The role of access type to the specified resource. Valid values are `Member`, or `Owner` The default is `Member`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> accessType;
+
   /// The ID of the catalog association from the `azuread.AccessPackageResourceCatalogAssociation` resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> catalogResourceAssociationId;
 
@@ -325,14 +328,16 @@ class AccessPackageResourcePackageAssociation extends pulumi.CustomResource {
     AccessPackageResourcePackageAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/accessPackageResourcePackageAssociation:AccessPackageResourcePackageAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
+         'azuread:index/accessPackageResourcePackageAssociation:AccessPackageResourcePackageAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
     accessPackageId = registerOutput<String>('accessPackageId');
     accessType = registerOutput<String?>('accessType');
-    catalogResourceAssociationId = registerOutput<String>('catalogResourceAssociationId');
+    catalogResourceAssociationId = registerOutput<String>(
+      'catalogResourceAssociationId',
+    );
   }
 
   /// Gets an existing [AccessPackageResourcePackageAssociation] resource's state with the given [name] and [id].
@@ -354,14 +359,16 @@ class AccessPackageResourcePackageAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/accessPackageResourcePackageAssociation:AccessPackageResourcePackageAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azuread:index/accessPackageResourcePackageAssociation:AccessPackageResourcePackageAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPackageId = registerOutput<String>('accessPackageId');
     accessType = registerOutput<String?>('accessType');
-    catalogResourceAssociationId = registerOutput<String>('catalogResourceAssociationId');
+    catalogResourceAssociationId = registerOutput<String>(
+      'catalogResourceAssociationId',
+    );
   }
 
   /// Creates a typed reference to an existing [AccessPackageResourcePackageAssociation] resource.
@@ -375,6 +382,8 @@ class AccessPackageResourcePackageAssociation extends pulumi.CustomResource {
       ) {
     accessPackageId = registerOutput<String>('accessPackageId');
     accessType = registerOutput<String?>('accessType');
-    catalogResourceAssociationId = registerOutput<String>('catalogResourceAssociationId');
+    catalogResourceAssociationId = registerOutput<String>(
+      'catalogResourceAssociationId',
+    );
   }
 }

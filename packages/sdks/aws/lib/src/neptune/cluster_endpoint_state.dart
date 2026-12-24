@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ClusterEndpoint resources.
-class ClusterEndpointState {
+class const ClusterEndpointState({
   /// Neptune Cluster Endpoint ARN.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Identifier of the endpoint.
-  final pulumi.Input<String?>? clusterEndpointIdentifier;
+  final pulumi.Input<String?>? clusterEndpointIdentifier,
+
   /// DB cluster identifier of the DB cluster associated with the endpoint.
-  final pulumi.Input<String?>? clusterIdentifier;
+  final pulumi.Input<String?>? clusterIdentifier,
+
   /// DNS address of the endpoint.
-  final pulumi.Input<String?>? endpoint;
+  final pulumi.Input<String?>? endpoint,
+
   /// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
-  final pulumi.Input<String?>? endpointType;
+  final pulumi.Input<String?>? endpointType,
+
   /// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
-  final pulumi.Input<List<String>?>? excludedMembers;
+  final pulumi.Input<List<String>?>? excludedMembers,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of DB instance identifiers that are part of the custom endpoint group.
-  final pulumi.Input<List<String>?>? staticMembers;
+  final pulumi.Input<List<String>?>? staticMembers,
+
   /// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [ClusterEndpointState].
-  /// [arn] Neptune Cluster Endpoint ARN.
-  /// [clusterEndpointIdentifier] Identifier of the endpoint.
-  /// [clusterIdentifier] DB cluster identifier of the DB cluster associated with the endpoint.
-  /// [endpoint] DNS address of the endpoint.
-  /// [endpointType] Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
-  /// [excludedMembers] List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [staticMembers] List of DB instance identifiers that are part of the custom endpoint group.
-  /// [tags] Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const ClusterEndpointState({
-    this.arn,
-    this.clusterEndpointIdentifier,
-    this.clusterIdentifier,
-    this.endpoint,
-    this.endpointType,
-    this.excludedMembers,
-    this.region,
-    this.staticMembers,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -64,18 +49,42 @@ class ClusterEndpointState {
     };
   }
 
-  factory ClusterEndpointState.fromMap(Map<String, dynamic> map) {
-    return ClusterEndpointState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterEndpointIdentifier: (() { final guardedValue = map['clusterEndpointIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterIdentifier: (() { final guardedValue = map['clusterIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointType: (() { final guardedValue = map['endpointType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      excludedMembers: (() { final guardedValue = map['excludedMembers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      staticMembers: (() { final guardedValue = map['staticMembers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      clusterEndpointIdentifier: pulumi.decodeOptionalInput(
+        map['clusterEndpointIdentifier'],
+        pulumi.decodeString,
+      ),
+      clusterIdentifier: pulumi.decodeOptionalInput(
+        map['clusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      endpointType: pulumi.decodeOptionalInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      excludedMembers: pulumi.decodeOptionalInput(
+        map['excludedMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      staticMembers: pulumi.decodeOptionalInput(
+        map['staticMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

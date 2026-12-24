@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The multi cloud resource's cloud name.
-enum CloudName implements pulumi.PulumiEnum<String> {
+enum CloudName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   azure("Azure"),
   aWS("AWS"),
   gCP("GCP"),
@@ -11,16 +12,15 @@ enum CloudName implements pulumi.PulumiEnum<String> {
   dockerHub("DockerHub"),
   jFrog("JFrog");
 
-  const CloudName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CloudName fromValue(String value) {
-    for (final item in CloudName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CloudName value: $value');
-  }
+  static CloudName fromValue(String value) => switch (value) {
+    "Azure" => .azure,
+    "AWS" => .aWS,
+    "GCP" => .gCP,
+    "Github" => .github,
+    "AzureDevOps" => .azureDevOps,
+    "GitLab" => .gitLab,
+    "DockerHub" => .dockerHub,
+    "JFrog" => .jFrog,
+    _ => throw ArgumentError('Unknown CloudName value: $value'),
+  };
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ManagedZoneReverseLookupConfigDnsV1beta2 {
-  final pulumi.Input<String?>? kind;
-
-  /// Creates a new [ManagedZoneReverseLookupConfigDnsV1beta2].
-  /// [kind] Optional.
-  const ManagedZoneReverseLookupConfigDnsV1beta2({
-    this.kind,
-  });
-
+class const ManagedZoneReverseLookupConfigDnsV1beta2({
+  final pulumi.Input<String?>? kind,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kind': ?kind,
-    };
+    return <String, dynamic>{'kind': ?kind};
   }
 
-  factory ManagedZoneReverseLookupConfigDnsV1beta2.fromMap(Map<String, dynamic> map) {
-    return ManagedZoneReverseLookupConfigDnsV1beta2(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
     );
   }
 }

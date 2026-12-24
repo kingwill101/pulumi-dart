@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_metrics_configuration_args.dart';
 import 'resource_metrics_configuration_metric_selection.dart';
 import 'resource_metrics_configuration_state.dart';
@@ -339,9 +340,12 @@ import 'resource_metrics_configuration_state.dart';
 /// ```
 class ResourceMetricsConfiguration extends pulumi.CustomResource {
   /// Configuration block that limits which metrics CloudWatch collects. At most one block is supported. When omitted, CloudWatch collects all available detailed metrics for the resource. See `metricSelection` below.
-  late final pulumi.Output<ResourceMetricsConfigurationMetricSelection?> metricSelection;
+  late final pulumi.Output<ResourceMetricsConfigurationMetricSelection?>
+  metricSelection;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the AWS resource to enable detailed monitoring for. Changing this forces a new resource to be created.
   ///
   /// The following arguments are optional:
@@ -356,12 +360,19 @@ class ResourceMetricsConfiguration extends pulumi.CustomResource {
     ResourceMetricsConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/resourceMetricsConfiguration:ResourceMetricsConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    metricSelection = registerOutput<ResourceMetricsConfigurationMetricSelection?>('metricSelection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceMetricsConfigurationMetricSelection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cloudwatch/resourceMetricsConfiguration:ResourceMetricsConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    metricSelection =
+        registerOutput<ResourceMetricsConfigurationMetricSelection?>(
+          'metricSelection',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceMetricsConfigurationMetricSelection.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
   }
@@ -385,12 +396,19 @@ class ResourceMetricsConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/resourceMetricsConfiguration:ResourceMetricsConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    metricSelection = registerOutput<ResourceMetricsConfigurationMetricSelection?>('metricSelection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceMetricsConfigurationMetricSelection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cloudwatch/resourceMetricsConfiguration:ResourceMetricsConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    metricSelection =
+        registerOutput<ResourceMetricsConfigurationMetricSelection?>(
+          'metricSelection',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceMetricsConfigurationMetricSelection.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
   }
@@ -404,7 +422,14 @@ class ResourceMetricsConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    metricSelection = registerOutput<ResourceMetricsConfigurationMetricSelection?>('metricSelection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceMetricsConfigurationMetricSelection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricSelection =
+        registerOutput<ResourceMetricsConfigurationMetricSelection?>(
+          'metricSelection',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceMetricsConfigurationMetricSelection.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
   }

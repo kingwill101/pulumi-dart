@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'checkpoint_response.dart';
 import 'extended_location_response.dart';
 import 'guest_agent_profile_response.dart';
@@ -242,55 +243,83 @@ import 'virtual_machine_properties_response_availability_sets.dart';
 /// ```
 class VirtualMachine extends pulumi.CustomResource {
   /// Availability Sets in vm.
-  late final pulumi.Output<List<VirtualMachinePropertiesResponseAvailabilitySets>?> availabilitySets;
+  late final pulumi.Output<
+    List<VirtualMachinePropertiesResponseAvailabilitySets>?
+  >
+  availabilitySets;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Type of checkpoint supported for the vm.
   late final pulumi.Output<String?> checkpointType;
+
   /// Checkpoints in the vm.
   late final pulumi.Output<List<CheckpointResponse>?> checkpoints;
+
   /// ARM Id of the cloud resource to use for deploying the vm.
   late final pulumi.Output<String?> cloudId;
+
   /// The extended location.
   late final pulumi.Output<ExtendedLocationResponse> extendedLocation;
+
   /// Gets or sets the generation for the vm.
   late final pulumi.Output<int?> generation;
+
   /// Guest agent status properties.
   late final pulumi.Output<GuestAgentProfileResponse?> guestAgentProfile;
+
   /// Hardware properties.
   late final pulumi.Output<HardwareProfileResponse?> hardwareProfile;
+
   /// The identity of the resource.
   late final pulumi.Output<IdentityResponse?> identity;
+
   /// Gets or sets the inventory Item ID for the resource.
   late final pulumi.Output<String?> inventoryItemId;
+
   /// Last restored checkpoint in the vm.
   late final pulumi.Output<CheckpointResponse> lastRestoredVMCheckpoint;
+
   /// Gets or sets the location.
   late final pulumi.Output<String> location;
+
   /// Resource Name
   late final pulumi.Output<String> name;
+
   /// Network properties.
   late final pulumi.Output<NetworkProfileResponse?> networkProfile;
+
   /// OS properties.
   late final pulumi.Output<OsProfileResponse?> osProfile;
+
   /// Gets the power state of the virtual machine.
   late final pulumi.Output<String> powerState;
+
   /// Gets or sets the provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// Storage properties.
   late final pulumi.Output<StorageProfileResponse?> storageProfile;
+
   /// The system data.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// ARM Id of the template resource to use for deploying the vm.
   late final pulumi.Output<String?> templateId;
+
   /// Resource Type
   late final pulumi.Output<String> type;
+
   /// Unique ID of the virtual machine.
   late final pulumi.Output<String?> uuid;
+
   /// VMName is the name of VM on the SCVMM server.
   late final pulumi.Output<String?> vmName;
+
   /// ARM Id of the vmmServer resource in which this resource resides.
   late final pulumi.Output<String?> vmmServerId;
 
@@ -303,32 +332,90 @@ class VirtualMachine extends pulumi.CustomResource {
     VirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:scvmm:VirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    availabilitySets = registerOutput<List<VirtualMachinePropertiesResponseAvailabilitySets>?>('availabilitySets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachinePropertiesResponseAvailabilitySets>(guardedValue, (value) => VirtualMachinePropertiesResponseAvailabilitySets.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:scvmm:VirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    availabilitySets =
+        registerOutput<List<VirtualMachinePropertiesResponseAvailabilitySets>?>(
+          'availabilitySets',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachinePropertiesResponseAvailabilitySets.fromMap,
+            ),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     checkpointType = registerOutput<String?>('checkpointType');
-    checkpoints = registerOutput<List<CheckpointResponse>?>('checkpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CheckpointResponse>(guardedValue, (value) => CheckpointResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    checkpoints = registerOutput<List<CheckpointResponse>?>(
+      'checkpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CheckpointResponse.fromMap),
+      ),
+    );
     cloudId = registerOutput<String?>('cloudId');
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     generation = registerOutput<int?>('generation');
-    guestAgentProfile = registerOutput<GuestAgentProfileResponse?>('guestAgentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestAgentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hardwareProfile = registerOutput<HardwareProfileResponse?>('hardwareProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HardwareProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guestAgentProfile = registerOutput<GuestAgentProfileResponse?>(
+      'guestAgentProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuestAgentProfileResponse.fromMap),
+    );
+    hardwareProfile = registerOutput<HardwareProfileResponse?>(
+      'hardwareProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HardwareProfileResponse.fromMap),
+    );
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
     inventoryItemId = registerOutput<String?>('inventoryItemId');
-    lastRestoredVMCheckpoint = registerOutput<CheckpointResponse>('lastRestoredVMCheckpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CheckpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastRestoredVMCheckpoint = registerOutput<CheckpointResponse>(
+      'lastRestoredVMCheckpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CheckpointResponse.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OsProfileResponse?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OsProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
+    osProfile = registerOutput<OsProfileResponse?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OsProfileResponse.fromMap),
+    );
     powerState = registerOutput<String>('powerState');
     provisioningState = registerOutput<String>('provisioningState');
-    storageProfile = registerOutput<StorageProfileResponse?>('storageProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageProfile = registerOutput<StorageProfileResponse?>(
+      'storageProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageProfileResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String?>('templateId');
     type = registerOutput<String>('type');
     uuid = registerOutput<String?>('uuid');
@@ -345,27 +432,85 @@ class VirtualMachine extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    availabilitySets = registerOutput<List<VirtualMachinePropertiesResponseAvailabilitySets>?>('availabilitySets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualMachinePropertiesResponseAvailabilitySets>(guardedValue, (value) => VirtualMachinePropertiesResponseAvailabilitySets.fromMap((value as Map).cast<String, dynamic>())); });
+    availabilitySets =
+        registerOutput<List<VirtualMachinePropertiesResponseAvailabilitySets>?>(
+          'availabilitySets',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualMachinePropertiesResponseAvailabilitySets.fromMap,
+            ),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     checkpointType = registerOutput<String?>('checkpointType');
-    checkpoints = registerOutput<List<CheckpointResponse>?>('checkpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CheckpointResponse>(guardedValue, (value) => CheckpointResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    checkpoints = registerOutput<List<CheckpointResponse>?>(
+      'checkpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CheckpointResponse.fromMap),
+      ),
+    );
     cloudId = registerOutput<String?>('cloudId');
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     generation = registerOutput<int?>('generation');
-    guestAgentProfile = registerOutput<GuestAgentProfileResponse?>('guestAgentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestAgentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hardwareProfile = registerOutput<HardwareProfileResponse?>('hardwareProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HardwareProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guestAgentProfile = registerOutput<GuestAgentProfileResponse?>(
+      'guestAgentProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuestAgentProfileResponse.fromMap),
+    );
+    hardwareProfile = registerOutput<HardwareProfileResponse?>(
+      'hardwareProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HardwareProfileResponse.fromMap),
+    );
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
     inventoryItemId = registerOutput<String?>('inventoryItemId');
-    lastRestoredVMCheckpoint = registerOutput<CheckpointResponse>('lastRestoredVMCheckpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CheckpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastRestoredVMCheckpoint = registerOutput<CheckpointResponse>(
+      'lastRestoredVMCheckpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CheckpointResponse.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    osProfile = registerOutput<OsProfileResponse?>('osProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OsProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
+    osProfile = registerOutput<OsProfileResponse?>(
+      'osProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OsProfileResponse.fromMap),
+    );
     powerState = registerOutput<String>('powerState');
     provisioningState = registerOutput<String>('provisioningState');
-    storageProfile = registerOutput<StorageProfileResponse?>('storageProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageProfile = registerOutput<StorageProfileResponse?>(
+      'storageProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageProfileResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateId = registerOutput<String?>('templateId');
     type = registerOutput<String>('type');
     uuid = registerOutput<String?>('uuid');

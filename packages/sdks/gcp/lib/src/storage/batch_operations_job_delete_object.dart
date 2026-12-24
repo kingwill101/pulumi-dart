@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BatchOperationsJobDeleteObject {
+class const BatchOperationsJobDeleteObject({
   /// enable flag to permanently delete object and all object versions if versioning is enabled on bucket.
-  final pulumi.Input<bool> permanentObjectDeletionEnabled;
-
-  /// Creates a new [BatchOperationsJobDeleteObject].
-  /// [permanentObjectDeletionEnabled] enable flag to permanently delete object and all object versions if versioning is enabled on bucket.
-  const BatchOperationsJobDeleteObject({
-    required this.permanentObjectDeletionEnabled,
-  });
-
+  required final pulumi.Input<bool> permanentObjectDeletionEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'permanentObjectDeletionEnabled': permanentObjectDeletionEnabled,
     };
   }
 
-  factory BatchOperationsJobDeleteObject.fromMap(Map<String, dynamic> map) {
-    return BatchOperationsJobDeleteObject(
-      permanentObjectDeletionEnabled: pulumi.Input.fromValue(map['permanentObjectDeletionEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      permanentObjectDeletionEnabled: pulumi.decodeInput(
+        map['permanentObjectDeletionEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

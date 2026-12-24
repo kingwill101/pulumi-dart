@@ -2,24 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProviderFeaturesPostgresqlFlexibleServer {
-  final pulumi.Input<bool?>? restartServerOnConfigurationValueChange;
-
-  /// Creates a new [ProviderFeaturesPostgresqlFlexibleServer].
-  /// [restartServerOnConfigurationValueChange] Optional.
-  const ProviderFeaturesPostgresqlFlexibleServer({
-    this.restartServerOnConfigurationValueChange,
-  });
-
+class const ProviderFeaturesPostgresqlFlexibleServer({
+  final pulumi.Input<bool?>? restartServerOnConfigurationValueChange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'restartServerOnConfigurationValueChange': ?restartServerOnConfigurationValueChange,
+      'restartServerOnConfigurationValueChange':
+          ?restartServerOnConfigurationValueChange,
     };
   }
 
-  factory ProviderFeaturesPostgresqlFlexibleServer.fromMap(Map<String, dynamic> map) {
-    return ProviderFeaturesPostgresqlFlexibleServer(
-      restartServerOnConfigurationValueChange: (() { final guardedValue = map['restartServerOnConfigurationValueChange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      restartServerOnConfigurationValueChange: pulumi.decodeOptionalInput(
+        map['restartServerOnConfigurationValueChange'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

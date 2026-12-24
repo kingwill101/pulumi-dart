@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NotebookWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_notebook_workspace_args_doc}
-class NotebookWorkspaceArgs {
+class const NotebookWorkspaceArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the notebook workspace resource.
-  final pulumi.Input<String?>? notebookWorkspaceName;
+  final pulumi.Input<String?>? notebookWorkspaceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [NotebookWorkspaceArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [notebookWorkspaceName] The name of the notebook workspace resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const NotebookWorkspaceArgs({
-    required this.accountName,
-    this.notebookWorkspaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class NotebookWorkspaceArgs {
     };
   }
 
-  factory NotebookWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return NotebookWorkspaceArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      notebookWorkspaceName: (() { final guardedValue = map['notebookWorkspaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      notebookWorkspaceName: pulumi.decodeOptionalInput(
+        map['notebookWorkspaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

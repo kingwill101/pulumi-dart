@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for a Ruleset.
-class MetadataResponse {
+class const MetadataResponse({
   /// Services that this ruleset has declarations for (e.g., "cloud.firestore"). There may be 0+ of these.
-  final pulumi.Input<List<String>> services;
-
-  /// Creates a new [MetadataResponse].
-  /// [services] Services that this ruleset has declarations for (e.g., "cloud.firestore"). There may be 0+ of these.
-  const MetadataResponse({
-    required this.services,
-  });
-
+  required final pulumi.Input<List<String>> services,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'services': services,
-    };
+    return <String, dynamic>{'services': services};
   }
 
-  factory MetadataResponse.fromMap(Map<String, dynamic> map) {
-    return MetadataResponse(
-      services: pulumi.Input.fromValue((map['services'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      services: pulumi.decodeInput(
+        map['services'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

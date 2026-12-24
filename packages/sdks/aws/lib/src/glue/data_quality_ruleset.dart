@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_quality_ruleset_args.dart';
 import 'data_quality_ruleset_state.dart';
 import 'data_quality_ruleset_target_table.dart';
@@ -524,24 +525,34 @@ import 'data_quality_ruleset_target_table.dart';
 class DataQualityRuleset extends pulumi.CustomResource {
   /// ARN of the Glue Data Quality Ruleset.
   late final pulumi.Output<String> arn;
+
   /// Time and date that this data quality ruleset was created.
   late final pulumi.Output<String> createdOn;
+
   /// Description of the data quality ruleset.
   late final pulumi.Output<String?> description;
+
   /// Time and date that this data quality ruleset was created.
   late final pulumi.Output<String> lastModifiedOn;
+
   /// Name of the data quality ruleset.
   late final pulumi.Output<String> name;
+
   /// When a ruleset was created from a recommendation run, this run ID is generated to link the two together.
   late final pulumi.Output<String> recommendationRunId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Data Quality Definition Language (DQDL) ruleset. For more information, see the AWS Glue developer guide.
   late final pulumi.Output<String> ruleset;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block specifying a target table associated with the data quality ruleset. See `targetTable` Block below.
   late final pulumi.Output<DataQualityRulesetTargetTable?> targetTable;
 
@@ -554,11 +565,11 @@ class DataQualityRuleset extends pulumi.CustomResource {
     DataQualityRulesetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/dataQualityRuleset:DataQualityRuleset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:glue/dataQualityRuleset:DataQualityRuleset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
@@ -567,9 +578,27 @@ class DataQualityRuleset extends pulumi.CustomResource {
     recommendationRunId = registerOutput<String>('recommendationRunId');
     region = registerOutput<String>('region');
     ruleset = registerOutput<String>('ruleset');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetTable = registerOutput<DataQualityRulesetTargetTable?>('targetTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataQualityRulesetTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetTable = registerOutput<DataQualityRulesetTargetTable?>(
+      'targetTable',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataQualityRulesetTargetTable.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DataQualityRuleset] resource's state with the given [name] and [id].
@@ -591,11 +620,11 @@ class DataQualityRuleset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/dataQualityRuleset:DataQualityRuleset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/dataQualityRuleset:DataQualityRuleset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
@@ -604,9 +633,27 @@ class DataQualityRuleset extends pulumi.CustomResource {
     recommendationRunId = registerOutput<String>('recommendationRunId');
     region = registerOutput<String>('region');
     ruleset = registerOutput<String>('ruleset');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetTable = registerOutput<DataQualityRulesetTargetTable?>('targetTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataQualityRulesetTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetTable = registerOutput<DataQualityRulesetTargetTable?>(
+      'targetTable',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataQualityRulesetTargetTable.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DataQualityRuleset] resource.
@@ -622,12 +669,30 @@ class DataQualityRuleset extends pulumi.CustomResource {
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     lastModifiedOn = registerOutput<String>('lastModifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     recommendationRunId = registerOutput<String>('recommendationRunId');
     region = registerOutput<String>('region');
     ruleset = registerOutput<String>('ruleset');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetTable = registerOutput<DataQualityRulesetTargetTable?>('targetTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataQualityRulesetTargetTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetTable = registerOutput<DataQualityRulesetTargetTable?>(
+      'targetTable',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataQualityRulesetTargetTable.fromMap,
+      ),
+    );
   }
 }

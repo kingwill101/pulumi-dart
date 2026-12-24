@@ -6,60 +6,43 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for IntegrationAccountSchema.
 /// {@endtemplate}
 /// {@macro pulumi_logic_integration_account_schema_args_doc}
-class IntegrationAccountSchemaArgs {
+class const IntegrationAccountSchemaArgs({
   /// The content.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// The content type.
-  final pulumi.Input<String?>? contentType;
+  final pulumi.Input<String?>? contentType,
+
   /// The document name.
-  final pulumi.Input<String?>? documentName;
+  final pulumi.Input<String?>? documentName,
+
   /// The file name.
-  final pulumi.Input<String?>? fileName;
+  final pulumi.Input<String?>? fileName,
+
   /// The integration account name.
-  final pulumi.Input<String> integrationAccountName;
+  required final pulumi.Input<String> integrationAccountName,
+
   /// The resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The metadata.
-  final pulumi.Input<dynamic>? metadata;
+  final pulumi.Input<dynamic>? metadata,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The integration account schema name.
-  final pulumi.Input<String?>? schemaName;
+  final pulumi.Input<String?>? schemaName,
+
   /// The schema type.
-  final pulumi.Input<dynamic> schemaType;
+  required final pulumi.Input<dynamic> schemaType,
+
   /// The resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The target namespace of the schema.
-  final pulumi.Input<String?>? targetNamespace;
-
-  /// Creates a new [IntegrationAccountSchemaArgs].
-  /// [content] The content.
-  /// [contentType] The content type.
-  /// [documentName] The document name.
-  /// [fileName] The file name.
-  /// [integrationAccountName] The integration account name.
-  /// [location] The resource location.
-  /// [metadata] The metadata.
-  /// [resourceGroupName] The resource group name.
-  /// [schemaName] The integration account schema name.
-  /// [schemaType] The schema type.
-  /// [tags] The resource tags.
-  /// [targetNamespace] The target namespace of the schema.
-  const IntegrationAccountSchemaArgs({
-    this.content,
-    this.contentType,
-    this.documentName,
-    this.fileName,
-    required this.integrationAccountName,
-    this.location,
-    this.metadata,
-    required this.resourceGroupName,
-    this.schemaName,
-    required this.schemaType,
-    this.tags,
-    this.targetNamespace,
-  });
-
+  final pulumi.Input<String?>? targetNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'content': ?content,
@@ -77,20 +60,47 @@ class IntegrationAccountSchemaArgs {
     };
   }
 
-  factory IntegrationAccountSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return IntegrationAccountSchemaArgs(
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      documentName: (() { final guardedValue = map['documentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileName: (() { final guardedValue = map['fileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationAccountName: pulumi.Input.fromValue(map['integrationAccountName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaName: (() { final guardedValue = map['schemaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaType: pulumi.Input.fromValue(map['schemaType']),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetNamespace: (() { final guardedValue = map['targetNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      documentName: pulumi.decodeOptionalInput(
+        map['documentName'],
+        pulumi.decodeString,
+      ),
+      fileName: pulumi.decodeOptionalInput(
+        map['fileName'],
+        pulumi.decodeString,
+      ),
+      integrationAccountName: pulumi.decodeInput(
+        map['integrationAccountName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(map['metadata'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeOptionalInput(
+        map['schemaName'],
+        pulumi.decodeString,
+      ),
+      schemaType: pulumi.decodeInput(map['schemaType'], (value) => value),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetNamespace: pulumi.decodeOptionalInput(
+        map['targetNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

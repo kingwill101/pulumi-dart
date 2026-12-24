@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_listener_args.dart';
 import 'get_listener_result.dart';
 import 'get_load_balancer_args.dart';
@@ -221,11 +222,13 @@ pulumi.Output<GetListenerResult> getListenerOutput(
   GetListenerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:alb/getListener:getListener',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListenerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:alb/getListener:getListener',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListenerResult.fromMap);
 }
 
 /// &gt; **Note:** `aws.alb.LoadBalancer` is known as `aws.lb.LoadBalancer`. The functionality is identical.
@@ -405,11 +408,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:alb/getLoadBalancer:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:alb/getLoadBalancer:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// &gt; **Note:** `aws.alb.TargetGroup` is known as `aws.lb.TargetGroup`. The functionality is identical.
@@ -589,9 +594,11 @@ pulumi.Output<GetTargetGroupResult> getTargetGroupOutput(
   GetTargetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:alb/getTargetGroup:getTargetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:alb/getTargetGroup:getTargetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetGroupResult.fromMap);
 }

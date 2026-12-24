@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_gateway_settings_args.dart';
 import 'zero_trust_gateway_settings_settings.dart';
 import 'zero_trust_gateway_settings_state.dart';
@@ -680,6 +681,7 @@ class ZeroTrustGatewaySettings extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Specify account settings.
   late final pulumi.Output<ZeroTrustGatewaySettingsSettings?> settings;
   late final pulumi.Output<String> updatedAt;
@@ -693,14 +695,20 @@ class ZeroTrustGatewaySettings extends pulumi.CustomResource {
     ZeroTrustGatewaySettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewaySettings:ZeroTrustGatewaySettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustGatewaySettings:ZeroTrustGatewaySettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    settings = registerOutput<ZeroTrustGatewaySettingsSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewaySettingsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<ZeroTrustGatewaySettingsSettings?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewaySettingsSettings.fromMap,
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -723,14 +731,20 @@ class ZeroTrustGatewaySettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewaySettings:ZeroTrustGatewaySettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustGatewaySettings:ZeroTrustGatewaySettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    settings = registerOutput<ZeroTrustGatewaySettingsSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewaySettingsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<ZeroTrustGatewaySettingsSettings?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewaySettingsSettings.fromMap,
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -745,7 +759,13 @@ class ZeroTrustGatewaySettings extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    settings = registerOutput<ZeroTrustGatewaySettingsSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewaySettingsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<ZeroTrustGatewaySettingsSettings?>(
+      'settings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewaySettingsSettings.fromMap,
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_args.dart';
 import 'virtual_network_state.dart';
 import 'virtual_network_subnet.dart';
@@ -278,16 +279,22 @@ import 'virtual_network_subnet.dart';
 class VirtualNetwork extends pulumi.CustomResource {
   /// A description for the Virtual Network.
   late final pulumi.Output<String?> description;
+
   /// Specifies the name of the Dev Test Lab in which the Virtual Network should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> labName;
+
   /// Specifies the name of the Dev Test Virtual Network. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which the Dev Test Lab resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `subnet` block as defined below.
   late final pulumi.Output<VirtualNetworkSubnet> subnet;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The unique immutable identifier of the Dev Test Virtual Network.
   late final pulumi.Output<String> uniqueIdentifier;
 
@@ -300,17 +307,27 @@ class VirtualNetwork extends pulumi.CustomResource {
     VirtualNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devtest/virtualNetwork:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:devtest/virtualNetwork:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     labName = registerOutput<String>('labName');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnet = registerOutput<VirtualNetworkSubnet>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<VirtualNetworkSubnet>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualNetworkSubnet.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
 
@@ -333,17 +350,27 @@ class VirtualNetwork extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devtest/virtualNetwork:VirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:devtest/virtualNetwork:VirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     labName = registerOutput<String>('labName');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnet = registerOutput<VirtualNetworkSubnet>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<VirtualNetworkSubnet>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualNetworkSubnet.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
 
@@ -358,10 +385,20 @@ class VirtualNetwork extends pulumi.CustomResource {
       ) {
     description = registerOutput<String?>('description');
     labName = registerOutput<String>('labName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    subnet = registerOutput<VirtualNetworkSubnet>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkSubnet.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<VirtualNetworkSubnet>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualNetworkSubnet.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
   }
 }

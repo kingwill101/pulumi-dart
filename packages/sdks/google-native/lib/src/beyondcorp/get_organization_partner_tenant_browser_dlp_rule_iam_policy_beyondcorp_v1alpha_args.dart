@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationPartnerTenantBrowserDlpRuleIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_beyondcorp_v1alpha_get_organization_partner_tenant_browser_dlp_rule_iam_policy_beyondcorp_v1alpha_args_doc}
-class GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs {
-  final pulumi.Input<String> browserDlpRuleId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> partnerTenantId;
-
-  /// Creates a new [GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs].
-  /// [browserDlpRuleId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [organizationId] Required.
-  /// [partnerTenantId] Required.
-  const GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs({
-    required this.browserDlpRuleId,
-    this.optionsRequestedPolicyVersion,
-    required this.organizationId,
-    required this.partnerTenantId,
-  });
-
+class const GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs({
+  required final pulumi.Input<String> browserDlpRuleId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> partnerTenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'browserDlpRuleId': browserDlpRuleId,
@@ -33,12 +21,24 @@ class GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs {
     };
   }
 
-  factory GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationPartnerTenantBrowserDlpRuleIamPolicyBeyondcorpV1alphaArgs(
-      browserDlpRuleId: pulumi.Input.fromValue(map['browserDlpRuleId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      partnerTenantId: pulumi.Input.fromValue(map['partnerTenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      browserDlpRuleId: pulumi.decodeInput(
+        map['browserDlpRuleId'],
+        pulumi.decodeString,
+      ),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      partnerTenantId: pulumi.decodeInput(
+        map['partnerTenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

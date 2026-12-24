@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The unit of measure for the target size.
-enum RegionInstanceGroupManagerTargetSizeUnit implements pulumi.PulumiEnum<String> {
+enum RegionInstanceGroupManagerTargetSizeUnit(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   instance("INSTANCE"),
   vcpu("VCPU");
 
-  const RegionInstanceGroupManagerTargetSizeUnit(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegionInstanceGroupManagerTargetSizeUnit fromValue(String value) {
-    for (final item in RegionInstanceGroupManagerTargetSizeUnit.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegionInstanceGroupManagerTargetSizeUnit value: $value');
-  }
+  static RegionInstanceGroupManagerTargetSizeUnit fromValue(String value) =>
+      switch (value) {
+        "INSTANCE" => .instance,
+        "VCPU" => .vcpu,
+        _ => throw ArgumentError(
+          'Unknown RegionInstanceGroupManagerTargetSizeUnit value: $value',
+        ),
+      };
 }

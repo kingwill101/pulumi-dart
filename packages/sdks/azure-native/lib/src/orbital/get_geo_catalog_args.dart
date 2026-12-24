@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGeoCatalog.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_get_geo_catalog_args_doc}
-class GetGeoCatalogArgs {
+class const GetGeoCatalogArgs({
   /// The name of the catalog
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGeoCatalogArgs].
-  /// [catalogName] The name of the catalog
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetGeoCatalogArgs({
-    required this.catalogName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -27,10 +20,13 @@ class GetGeoCatalogArgs {
     };
   }
 
-  factory GetGeoCatalogArgs.fromMap(Map<String, dynamic> map) {
-    return GetGeoCatalogArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

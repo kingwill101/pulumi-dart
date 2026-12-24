@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FlagshipApp.
 /// {@endtemplate}
 /// {@macro pulumi_index_flagship_app_flagship_app_args_doc}
-class FlagshipAppArgs {
+class const FlagshipAppArgs({
   /// Cloudflare account ID that owns the Flagship app.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Name of the Flagship app (1–64 letters, numbers, hyphens, or underscores).
-  final pulumi.Input<String> name;
-
-  /// Creates a new [FlagshipAppArgs].
-  /// [accountId] Cloudflare account ID that owns the Flagship app.
-  /// [name] Name of the Flagship app (1–64 letters, numbers, hyphens, or underscores).
-  const FlagshipAppArgs({
-    required this.accountId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'name': name,
-    };
+    return <String, dynamic>{'accountId': accountId, 'name': name};
   }
 
-  factory FlagshipAppArgs.fromMap(Map<String, dynamic> map) {
-    return FlagshipAppArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

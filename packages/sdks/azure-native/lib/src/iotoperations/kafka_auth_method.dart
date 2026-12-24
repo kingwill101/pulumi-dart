@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Mode of Authentication.
-enum KafkaAuthMethod implements pulumi.PulumiEnum<String> {
+enum KafkaAuthMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   systemAssignedManagedIdentity("SystemAssignedManagedIdentity"),
   userAssignedManagedIdentity("UserAssignedManagedIdentity"),
   sasl("Sasl"),
   x509Certificate("X509Certificate"),
   anonymous("Anonymous");
 
-  const KafkaAuthMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KafkaAuthMethod fromValue(String value) {
-    for (final item in KafkaAuthMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KafkaAuthMethod value: $value');
-  }
+  static KafkaAuthMethod fromValue(String value) => switch (value) {
+    "SystemAssignedManagedIdentity" => .systemAssignedManagedIdentity,
+    "UserAssignedManagedIdentity" => .userAssignedManagedIdentity,
+    "Sasl" => .sasl,
+    "X509Certificate" => .x509Certificate,
+    "Anonymous" => .anonymous,
+    _ => throw ArgumentError('Unknown KafkaAuthMethod value: $value'),
+  };
 }

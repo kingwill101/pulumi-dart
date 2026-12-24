@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TeamsLocationMaxTtl {
+class const TeamsLocationMaxTtl({
   /// `inherit` uses the account `maxTtlSecs`. `override` uses this location's `ttlSecs`. `disabled` leaves returned TTLs unchanged.
   /// Available values: "inherit", "override", "disabled".
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
-  final pulumi.Input<int?>? ttlSecs;
-
-  /// Creates a new [TeamsLocationMaxTtl].
-  /// [mode] `inherit` uses the account `maxTtlSecs`. `override` uses this location's `ttlSecs`. `disabled` leaves returned TTLs unchanged.
-  /// [ttlSecs] Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
-  const TeamsLocationMaxTtl({
-    required this.mode,
-    this.ttlSecs,
-  });
-
+  final pulumi.Input<int?>? ttlSecs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-      'ttlSecs': ?ttlSecs,
-    };
+    return <String, dynamic>{'mode': mode, 'ttlSecs': ?ttlSecs};
   }
 
-  factory TeamsLocationMaxTtl.fromMap(Map<String, dynamic> map) {
-    return TeamsLocationMaxTtl(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      ttlSecs: (() { final guardedValue = map['ttlSecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      ttlSecs: pulumi.decodeOptionalInput(map['ttlSecs'], pulumi.decodeInt),
     );
   }
 }

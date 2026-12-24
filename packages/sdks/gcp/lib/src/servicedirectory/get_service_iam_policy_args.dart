@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_servicedirectory_get_service_iam_policy_get_service_iam_policy_args_doc}
-class GetServiceIamPolicyArgs {
+class const GetServiceIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetServiceIamPolicyArgs].
-  /// [name] Used to find the parent resource to bind the IAM policy to
-  const GetServiceIamPolicyArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetServiceIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceIamPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

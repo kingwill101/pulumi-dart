@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetIndexIndexStatisticFaqStatistic {
+class const GetIndexIndexStatisticFaqStatistic({
   /// Total number of FAQ questions and answers contained in the index.
-  final pulumi.Input<int> indexedQuestionAnswersCount;
-
-  /// Creates a new [GetIndexIndexStatisticFaqStatistic].
-  /// [indexedQuestionAnswersCount] Total number of FAQ questions and answers contained in the index.
-  const GetIndexIndexStatisticFaqStatistic({
-    required this.indexedQuestionAnswersCount,
-  });
-
+  required final pulumi.Input<int> indexedQuestionAnswersCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'indexedQuestionAnswersCount': indexedQuestionAnswersCount,
     };
   }
 
-  factory GetIndexIndexStatisticFaqStatistic.fromMap(Map<String, dynamic> map) {
-    return GetIndexIndexStatisticFaqStatistic(
-      indexedQuestionAnswersCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['indexedQuestionAnswersCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexedQuestionAnswersCount: pulumi.decodeInput(
+        map['indexedQuestionAnswersCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

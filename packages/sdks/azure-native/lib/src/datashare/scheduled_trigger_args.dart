@@ -6,45 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ScheduledTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_scheduled_trigger_args_doc}
-class ScheduledTriggerArgs {
+class const ScheduledTriggerArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Kind of synchronization on trigger.
   /// Expected value is 'ScheduleBased'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Recurrence Interval
-  final pulumi.Input<dynamic> recurrenceInterval;
+  required final pulumi.Input<dynamic> recurrenceInterval,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the share subscription which will hold the data set sink.
-  final pulumi.Input<String> shareSubscriptionName;
+  required final pulumi.Input<String> shareSubscriptionName,
+
   /// Synchronization mode
-  final pulumi.Input<dynamic>? synchronizationMode;
+  final pulumi.Input<dynamic>? synchronizationMode,
+
   /// Synchronization time
-  final pulumi.Input<String> synchronizationTime;
+  required final pulumi.Input<String> synchronizationTime,
+
   /// The name of the trigger.
-  final pulumi.Input<String?>? triggerName;
-
-  /// Creates a new [ScheduledTriggerArgs].
-  /// [accountName] The name of the share account.
-  /// [kind] Kind of synchronization on trigger.
-  /// [recurrenceInterval] Recurrence Interval
-  /// [resourceGroupName] The resource group name.
-  /// [shareSubscriptionName] The name of the share subscription which will hold the data set sink.
-  /// [synchronizationMode] Synchronization mode
-  /// [synchronizationTime] Synchronization time
-  /// [triggerName] The name of the trigger.
-  const ScheduledTriggerArgs({
-    required this.accountName,
-    required this.kind,
-    required this.recurrenceInterval,
-    required this.resourceGroupName,
-    required this.shareSubscriptionName,
-    this.synchronizationMode,
-    required this.synchronizationTime,
-    this.triggerName,
-  });
-
+  final pulumi.Input<String?>? triggerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -58,16 +45,34 @@ class ScheduledTriggerArgs {
     };
   }
 
-  factory ScheduledTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return ScheduledTriggerArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      recurrenceInterval: pulumi.Input.fromValue(map['recurrenceInterval']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareSubscriptionName: pulumi.Input.fromValue(map['shareSubscriptionName'] as String),
-      synchronizationMode: (() { final guardedValue = map['synchronizationMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      synchronizationTime: pulumi.Input.fromValue(map['synchronizationTime'] as String),
-      triggerName: (() { final guardedValue = map['triggerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      recurrenceInterval: pulumi.decodeInput(
+        map['recurrenceInterval'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareSubscriptionName: pulumi.decodeInput(
+        map['shareSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      synchronizationMode: pulumi.decodeOptionalInput(
+        map['synchronizationMode'],
+        (value) => value,
+      ),
+      synchronizationTime: pulumi.decodeInput(
+        map['synchronizationTime'],
+        pulumi.decodeString,
+      ),
+      triggerName: pulumi.decodeOptionalInput(
+        map['triggerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

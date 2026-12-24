@@ -6,33 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// and Screenshot to diagnose VM status. You can easily view the output of your
 /// console log. Azure also enables you to see a screenshot of the VM from the
 /// hypervisor.
-class BootDiagnostics {
+class const BootDiagnostics({
   /// Whether boot diagnostics should be enabled on the Virtual Machine.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Uri of the storage account to use for placing the console output and
   /// screenshot. If storageUri is not specified while enabling boot diagnostics,
   /// managed storage will be used.
-  final pulumi.Input<String?>? storageUri;
-
-  /// Creates a new [BootDiagnostics].
-  /// [enabled] Whether boot diagnostics should be enabled on the Virtual Machine.
-  /// [storageUri] Uri of the storage account to use for placing the console output and
-  const BootDiagnostics({
-    this.enabled,
-    this.storageUri,
-  });
-
+  final pulumi.Input<String?>? storageUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-      'storageUri': ?storageUri,
-    };
+    return <String, dynamic>{'enabled': ?enabled, 'storageUri': ?storageUri};
   }
 
-  factory BootDiagnostics.fromMap(Map<String, dynamic> map) {
-    return BootDiagnostics(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      storageUri: (() { final guardedValue = map['storageUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      storageUri: pulumi.decodeOptionalInput(
+        map['storageUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

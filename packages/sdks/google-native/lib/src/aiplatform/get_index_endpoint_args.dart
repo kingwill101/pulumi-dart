@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIndexEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_index_endpoint_args_doc}
-class GetIndexEndpointArgs {
-  final pulumi.Input<String> indexEndpointId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetIndexEndpointArgs].
-  /// [indexEndpointId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetIndexEndpointArgs({
-    required this.indexEndpointId,
-    required this.location,
-    this.project,
-  });
-
+class const GetIndexEndpointArgs({
+  required final pulumi.Input<String> indexEndpointId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'indexEndpointId': indexEndpointId,
@@ -29,11 +19,14 @@ class GetIndexEndpointArgs {
     };
   }
 
-  factory GetIndexEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetIndexEndpointArgs(
-      indexEndpointId: pulumi.Input.fromValue(map['indexEndpointId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexEndpointId: pulumi.decodeInput(
+        map['indexEndpointId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

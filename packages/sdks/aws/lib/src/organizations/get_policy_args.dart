@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_policy_get_policy_args_doc}
-class GetPolicyArgs {
+class const GetPolicyArgs({
   /// Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
-  final pulumi.Input<String> policyId;
-
-  /// Creates a new [GetPolicyArgs].
-  /// [policyId] Unique identifier (ID) of the policy that you want more details on. Policy ID starts with a "p-" followed by 8-28 lowercase or uppercase letters, digits, and underscores.
-  const GetPolicyArgs({
-    required this.policyId,
-  });
-
+  required final pulumi.Input<String> policyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyId': policyId,
-    };
+    return <String, dynamic>{'policyId': policyId};
   }
 
-  factory GetPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyArgs(
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
     );
   }
 }

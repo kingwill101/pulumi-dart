@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connection protocol used for this connection.
-enum VirtualNetworkGatewayConnectionProtocol implements pulumi.PulumiEnum<String> {
+enum VirtualNetworkGatewayConnectionProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIKEv2("IKEv2"),
   valueIKEv1("IKEv1");
 
-  const VirtualNetworkGatewayConnectionProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VirtualNetworkGatewayConnectionProtocol fromValue(String value) {
-    for (final item in VirtualNetworkGatewayConnectionProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VirtualNetworkGatewayConnectionProtocol value: $value');
-  }
+  static VirtualNetworkGatewayConnectionProtocol fromValue(String value) =>
+      switch (value) {
+        "IKEv2" => .valueIKEv2,
+        "IKEv1" => .valueIKEv1,
+        _ => throw ArgumentError(
+          'Unknown VirtualNetworkGatewayConnectionProtocol value: $value',
+        ),
+      };
 }

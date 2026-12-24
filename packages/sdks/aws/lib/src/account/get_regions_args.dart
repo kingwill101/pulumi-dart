@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegions.
 /// {@endtemplate}
 /// {@macro pulumi_account_get_regions_get_regions_args_doc}
-class GetRegionsArgs {
+class const GetRegionsArgs({
   /// AWS account ID. Must be a member account in the same organization.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// A list of region opt-in statuses to filter the results. Valid values are `ENABLED`, `ENABLING`, `DISABLING`, `DISABLED`, and `ENABLED_BY_DEFAULT`.
-  final pulumi.Input<List<String>?>? regionOptStatusContains;
-
-  /// Creates a new [GetRegionsArgs].
-  /// [accountId] AWS account ID. Must be a member account in the same organization.
-  /// [regionOptStatusContains] A list of region opt-in statuses to filter the results. Valid values are `ENABLED`, `ENABLING`, `DISABLING`, `DISABLED`, and `ENABLED_BY_DEFAULT`.
-  const GetRegionsArgs({
-    this.accountId,
-    this.regionOptStatusContains,
-  });
-
+  final pulumi.Input<List<String>?>? regionOptStatusContains,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -27,10 +20,16 @@ class GetRegionsArgs {
     };
   }
 
-  factory GetRegionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionOptStatusContains: (() { final guardedValue = map['regionOptStatusContains']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      regionOptStatusContains: pulumi.decodeOptionalInput(
+        map['regionOptStatusContains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

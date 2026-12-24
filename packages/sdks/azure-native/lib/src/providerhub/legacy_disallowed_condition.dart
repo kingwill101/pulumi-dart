@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LegacyDisallowedCondition {
+class const LegacyDisallowedCondition({
   /// The disallowed legacy operations.
-  final pulumi.Input<List<dynamic>?>? disallowedLegacyOperations;
+  final pulumi.Input<List<dynamic>?>? disallowedLegacyOperations,
+
   /// Feature string.
-  final pulumi.Input<String?>? feature;
-
-  /// Creates a new [LegacyDisallowedCondition].
-  /// [disallowedLegacyOperations] The disallowed legacy operations.
-  /// [feature] Feature string.
-  const LegacyDisallowedCondition({
-    this.disallowedLegacyOperations,
-    this.feature,
-  });
-
+  final pulumi.Input<String?>? feature,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disallowedLegacyOperations': ?disallowedLegacyOperations,
@@ -23,10 +16,13 @@ class LegacyDisallowedCondition {
     };
   }
 
-  factory LegacyDisallowedCondition.fromMap(Map<String, dynamic> map) {
-    return LegacyDisallowedCondition(
-      disallowedLegacyOperations: (() { final guardedValue = map['disallowedLegacyOperations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      feature: (() { final guardedValue = map['feature']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disallowedLegacyOperations: pulumi.decodeOptionalInput(
+        map['disallowedLegacyOperations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      feature: pulumi.decodeOptionalInput(map['feature'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vectors_index_args.dart';
 import 'vectors_index_encryption_configuration.dart';
 import 'vectors_index_metadata_configuration.dart';
@@ -159,26 +160,39 @@ import 'vectors_index_state.dart';
 class VectorsIndex extends pulumi.CustomResource {
   /// Date and time when the vector index was created.
   late final pulumi.Output<String> creationTime;
+
   /// Data type of the vectors to be inserted into the vector index. Valid values: `float32`.
   late final pulumi.Output<String> dataType;
+
   /// Dimensions of the vectors to be inserted into the vector index.
   late final pulumi.Output<int> dimension;
+
   /// Distance metric to be used for similarity search. Valid values: `cosine`, `euclidean`.
   late final pulumi.Output<String> distanceMetric;
+
   /// Block for encryption configuration for the vector index. See `encryptionConfiguration` Block below.
-  late final pulumi.Output<List<VectorsIndexEncryptionConfiguration>> encryptionConfigurations;
+  late final pulumi.Output<List<VectorsIndexEncryptionConfiguration>>
+  encryptionConfigurations;
+
   /// ARN of the vector index.
   late final pulumi.Output<String> indexArn;
+
   /// Name of the vector index.
   late final pulumi.Output<String> indexName;
+
   /// Block for metadata configuration for the vector index. See `metadataConfiguration` Block below.
-  late final pulumi.Output<VectorsIndexMetadataConfiguration?> metadataConfiguration;
+  late final pulumi.Output<VectorsIndexMetadataConfiguration?>
+  metadataConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Name of the vector bucket for the vector index.
   ///
   /// The following arguments are optional:
@@ -193,22 +207,50 @@ class VectorsIndex extends pulumi.CustomResource {
     VectorsIndexArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/vectorsIndex:VectorsIndex',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/vectorsIndex:VectorsIndex',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     dataType = registerOutput<String>('dataType');
     dimension = registerOutput<int>('dimension');
     distanceMetric = registerOutput<String>('distanceMetric');
-    encryptionConfigurations = registerOutput<List<VectorsIndexEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorsIndexEncryptionConfiguration>(guardedValue, (value) => VectorsIndexEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<VectorsIndexEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VectorsIndexEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     indexArn = registerOutput<String>('indexArn');
     indexName = registerOutput<String>('indexName');
-    metadataConfiguration = registerOutput<VectorsIndexMetadataConfiguration?>('metadataConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VectorsIndexMetadataConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataConfiguration = registerOutput<VectorsIndexMetadataConfiguration?>(
+      'metadataConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VectorsIndexMetadataConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vectorBucketName = registerOutput<String>('vectorBucketName');
   }
 
@@ -231,22 +273,50 @@ class VectorsIndex extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/vectorsIndex:VectorsIndex',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/vectorsIndex:VectorsIndex',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     dataType = registerOutput<String>('dataType');
     dimension = registerOutput<int>('dimension');
     distanceMetric = registerOutput<String>('distanceMetric');
-    encryptionConfigurations = registerOutput<List<VectorsIndexEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorsIndexEncryptionConfiguration>(guardedValue, (value) => VectorsIndexEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<VectorsIndexEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VectorsIndexEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     indexArn = registerOutput<String>('indexArn');
     indexName = registerOutput<String>('indexName');
-    metadataConfiguration = registerOutput<VectorsIndexMetadataConfiguration?>('metadataConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VectorsIndexMetadataConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataConfiguration = registerOutput<VectorsIndexMetadataConfiguration?>(
+      'metadataConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VectorsIndexMetadataConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vectorBucketName = registerOutput<String>('vectorBucketName');
   }
 
@@ -263,13 +333,41 @@ class VectorsIndex extends pulumi.CustomResource {
     dataType = registerOutput<String>('dataType');
     dimension = registerOutput<int>('dimension');
     distanceMetric = registerOutput<String>('distanceMetric');
-    encryptionConfigurations = registerOutput<List<VectorsIndexEncryptionConfiguration>>('encryptionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VectorsIndexEncryptionConfiguration>(guardedValue, (value) => VectorsIndexEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    encryptionConfigurations =
+        registerOutput<List<VectorsIndexEncryptionConfiguration>>(
+          'encryptionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VectorsIndexEncryptionConfiguration.fromMap,
+            ),
+          ),
+        );
     indexArn = registerOutput<String>('indexArn');
     indexName = registerOutput<String>('indexName');
-    metadataConfiguration = registerOutput<VectorsIndexMetadataConfiguration?>('metadataConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VectorsIndexMetadataConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataConfiguration = registerOutput<VectorsIndexMetadataConfiguration?>(
+      'metadataConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VectorsIndexMetadataConfiguration.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vectorBucketName = registerOutput<String>('vectorBucketName');
   }
 }

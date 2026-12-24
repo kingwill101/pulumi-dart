@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_agent_versions_args.dart';
 import 'get_agent_agent_versions_result.dart';
 import 'get_custom_model_args.dart';
@@ -135,11 +136,13 @@ pulumi.Output<GetAgentAgentVersionsResult> getAgentAgentVersionsOutput(
   GetAgentAgentVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrock/getAgentAgentVersions:getAgentAgentVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentAgentVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrock/getAgentAgentVersions:getAgentAgentVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentAgentVersionsResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Bedrock custom model.
@@ -264,11 +267,13 @@ pulumi.Output<GetCustomModelResult> getCustomModelOutput(
   GetCustomModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrock/getCustomModel:getCustomModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrock/getCustomModel:getCustomModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomModelResult.fromMap);
 }
 
 /// Provides details about Amazon Bedrock custom models.
@@ -383,11 +388,13 @@ pulumi.Output<GetCustomModelsResult> getCustomModelsOutput(
   GetCustomModelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrock/getCustomModels:getCustomModels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomModelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrock/getCustomModels:getCustomModels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomModelsResult.fromMap);
 }
 
 /// Provides details about an AWS Bedrock Inference Profile.
@@ -532,11 +539,13 @@ pulumi.Output<GetInferenceProfileResult> getInferenceProfileOutput(
   GetInferenceProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrock/getInferenceProfile:getInferenceProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInferenceProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrock/getInferenceProfile:getInferenceProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInferenceProfileResult.fromMap);
 }
 
 /// Provides details about AWS Bedrock Inference Profiles.
@@ -756,11 +765,13 @@ pulumi.Output<GetInferenceProfilesResult> getInferenceProfilesOutput(
   GetInferenceProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrock/getInferenceProfiles:getInferenceProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInferenceProfilesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrock/getInferenceProfiles:getInferenceProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInferenceProfilesResult.fromMap);
 }
 
 /// Provides details about an AWS Bedrock Use Case For Model Access.
@@ -857,8 +868,7 @@ pulumi.Output<GetInferenceProfilesResult> getInferenceProfilesOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetUseCaseForModelAccessResult> getUseCaseForModelAccess(
-  {
+Future<GetUseCaseForModelAccessResult> getUseCaseForModelAccess({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -870,13 +880,14 @@ Future<GetUseCaseForModelAccessResult> getUseCaseForModelAccess(
   return GetUseCaseForModelAccessResult.fromMap(result);
 }
 
-pulumi.Output<GetUseCaseForModelAccessResult> getUseCaseForModelAccessOutput(
-  {
+pulumi.Output<GetUseCaseForModelAccessResult> getUseCaseForModelAccessOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrock/getUseCaseForModelAccess:getUseCaseForModelAccess',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetUseCaseForModelAccessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrock/getUseCaseForModelAccess:getUseCaseForModelAccess',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetUseCaseForModelAccessResult.fromMap);
 }

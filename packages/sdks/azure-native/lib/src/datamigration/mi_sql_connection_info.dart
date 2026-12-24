@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties required to create a connection to Azure SQL database Managed instance
-class MiSqlConnectionInfo {
+class const MiSqlConnectionInfo({
   /// Resource id for Azure SQL database Managed instance
-  final pulumi.Input<String> managedInstanceResourceId;
+  required final pulumi.Input<String> managedInstanceResourceId,
+
   /// Password credential.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Type of connection info
   /// Expected value is 'MiSqlConnectionInfo'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// User name
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [MiSqlConnectionInfo].
-  /// [managedInstanceResourceId] Resource id for Azure SQL database Managed instance
-  /// [password] Password credential.
-  /// [type] Type of connection info
-  /// [userName] User name
-  const MiSqlConnectionInfo({
-    required this.managedInstanceResourceId,
-    this.password,
-    required this.type,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedInstanceResourceId': managedInstanceResourceId,
@@ -35,12 +26,21 @@ class MiSqlConnectionInfo {
     };
   }
 
-  factory MiSqlConnectionInfo.fromMap(Map<String, dynamic> map) {
-    return MiSqlConnectionInfo(
-      managedInstanceResourceId: pulumi.Input.fromValue(map['managedInstanceResourceId'] as String),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedInstanceResourceId: pulumi.decodeInput(
+        map['managedInstanceResourceId'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

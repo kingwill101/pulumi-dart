@@ -2,24 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplateLicenseSpecification {
-  final pulumi.Input<String> licenseConfigurationArn;
-
-  /// Creates a new [GetLaunchTemplateLicenseSpecification].
-  /// [licenseConfigurationArn] Required.
-  const GetLaunchTemplateLicenseSpecification({
-    required this.licenseConfigurationArn,
-  });
-
+class const GetLaunchTemplateLicenseSpecification({
+  required final pulumi.Input<String> licenseConfigurationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'licenseConfigurationArn': licenseConfigurationArn,
     };
   }
 
-  factory GetLaunchTemplateLicenseSpecification.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplateLicenseSpecification(
-      licenseConfigurationArn: pulumi.Input.fromValue(map['licenseConfigurationArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseConfigurationArn: pulumi.decodeInput(
+        map['licenseConfigurationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

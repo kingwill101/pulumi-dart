@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_shield_operation_args.dart';
 import 'api_shield_operation_features.dart';
 import 'api_shield_operation_schemas.dart';
@@ -148,16 +149,21 @@ class ApiShieldOperation extends pulumi.CustomResource {
   /// The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/.
   late final pulumi.Output<String> endpoint;
   late final pulumi.Output<ApiShieldOperationFeatures> features;
+
   /// RFC3986-compliant host.
   late final pulumi.Output<String> host;
   late final pulumi.Output<String> lastUpdated;
+
   /// The HTTP method used to access the endpoint.
   /// Available values: "GET", "POST", "HEAD", "OPTIONS", "PUT", "DELETE", "CONNECT", "PATCH", "TRACE".
   late final pulumi.Output<String> method;
+
   /// UUID.
   late final pulumi.Output<String> operationId;
+
   /// OpenAPI JSON schemas for an operation, including both user-uploaded and Cloudflare-learned schemas.
   late final pulumi.Output<ApiShieldOperationSchemas> schemas;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -170,18 +176,26 @@ class ApiShieldOperation extends pulumi.CustomResource {
     ApiShieldOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldOperation:ApiShieldOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/apiShieldOperation:ApiShieldOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     endpoint = registerOutput<String>('endpoint');
-    features = registerOutput<ApiShieldOperationFeatures>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldOperationFeatures.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    features = registerOutput<ApiShieldOperationFeatures>(
+      'features',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldOperationFeatures.fromMap),
+    );
     host = registerOutput<String>('host');
     lastUpdated = registerOutput<String>('lastUpdated');
     method = registerOutput<String>('method');
     operationId = registerOutput<String>('operationId');
-    schemas = registerOutput<ApiShieldOperationSchemas>('schemas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldOperationSchemas.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemas = registerOutput<ApiShieldOperationSchemas>(
+      'schemas',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldOperationSchemas.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -204,18 +218,26 @@ class ApiShieldOperation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldOperation:ApiShieldOperation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/apiShieldOperation:ApiShieldOperation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     endpoint = registerOutput<String>('endpoint');
-    features = registerOutput<ApiShieldOperationFeatures>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldOperationFeatures.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    features = registerOutput<ApiShieldOperationFeatures>(
+      'features',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldOperationFeatures.fromMap),
+    );
     host = registerOutput<String>('host');
     lastUpdated = registerOutput<String>('lastUpdated');
     method = registerOutput<String>('method');
     operationId = registerOutput<String>('operationId');
-    schemas = registerOutput<ApiShieldOperationSchemas>('schemas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldOperationSchemas.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemas = registerOutput<ApiShieldOperationSchemas>(
+      'schemas',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldOperationSchemas.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -229,12 +251,20 @@ class ApiShieldOperation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     endpoint = registerOutput<String>('endpoint');
-    features = registerOutput<ApiShieldOperationFeatures>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldOperationFeatures.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    features = registerOutput<ApiShieldOperationFeatures>(
+      'features',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldOperationFeatures.fromMap),
+    );
     host = registerOutput<String>('host');
     lastUpdated = registerOutput<String>('lastUpdated');
     method = registerOutput<String>('method');
     operationId = registerOutput<String>('operationId');
-    schemas = registerOutput<ApiShieldOperationSchemas>('schemas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiShieldOperationSchemas.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemas = registerOutput<ApiShieldOperationSchemas>(
+      'schemas',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiShieldOperationSchemas.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

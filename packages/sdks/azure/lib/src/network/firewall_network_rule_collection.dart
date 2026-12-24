@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_network_rule_collection_args.dart';
 import 'firewall_network_rule_collection_rule.dart';
 import 'firewall_network_rule_collection_state.dart';
@@ -581,14 +582,19 @@ import 'firewall_network_rule_collection_state.dart';
 class FirewallNetworkRuleCollection extends pulumi.CustomResource {
   /// Specifies the action the rule will apply to matching traffic. Possible values are `Allow` and `Deny`.
   late final pulumi.Output<String> action;
+
   /// Specifies the name of the Firewall in which the Network Rule Collection should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> azureFirewallName;
+
   /// Specifies the name of the Network Rule Collection which must be unique within the Firewall. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the priority of the rule collection. Possible values are between `100` - `65000`.
   late final pulumi.Output<int> priority;
+
   /// Specifies the name of the Resource Group in which the Firewall exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `rule` blocks as defined below.
   late final pulumi.Output<List<FirewallNetworkRuleCollectionRule>> rules;
 
@@ -601,17 +607,26 @@ class FirewallNetworkRuleCollection extends pulumi.CustomResource {
     FirewallNetworkRuleCollectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewallNetworkRuleCollection:FirewallNetworkRuleCollection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/firewallNetworkRuleCollection:FirewallNetworkRuleCollection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     action = registerOutput<String>('action');
     azureFirewallName = registerOutput<String>('azureFirewallName');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rules = registerOutput<List<FirewallNetworkRuleCollectionRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallNetworkRuleCollectionRule>(guardedValue, (value) => FirewallNetworkRuleCollectionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallNetworkRuleCollectionRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirewallNetworkRuleCollectionRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [FirewallNetworkRuleCollection] resource's state with the given [name] and [id].
@@ -633,17 +648,26 @@ class FirewallNetworkRuleCollection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewallNetworkRuleCollection:FirewallNetworkRuleCollection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/firewallNetworkRuleCollection:FirewallNetworkRuleCollection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     azureFirewallName = registerOutput<String>('azureFirewallName');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rules = registerOutput<List<FirewallNetworkRuleCollectionRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallNetworkRuleCollectionRule>(guardedValue, (value) => FirewallNetworkRuleCollectionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallNetworkRuleCollectionRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirewallNetworkRuleCollectionRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FirewallNetworkRuleCollection] resource.
@@ -657,9 +681,18 @@ class FirewallNetworkRuleCollection extends pulumi.CustomResource {
       ) {
     action = registerOutput<String>('action');
     azureFirewallName = registerOutput<String>('azureFirewallName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rules = registerOutput<List<FirewallNetworkRuleCollectionRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallNetworkRuleCollectionRule>(guardedValue, (value) => FirewallNetworkRuleCollectionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallNetworkRuleCollectionRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirewallNetworkRuleCollectionRule.fromMap,
+        ),
+      ),
+    );
   }
 }

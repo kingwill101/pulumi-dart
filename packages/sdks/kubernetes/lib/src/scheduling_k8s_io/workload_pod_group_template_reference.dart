@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkloadPodGroupTemplateReference references the PodGroupTemplate within the Workload object.
-class WorkloadPodGroupTemplateReference {
+class const WorkloadPodGroupTemplateReference({
   /// PodGroupTemplateName defines the PodGroupTemplate name within the Workload object.
-  final pulumi.Input<String> podGroupTemplateName;
+  required final pulumi.Input<String> podGroupTemplateName,
+
   /// WorkloadName defines the name of the Workload object.
-  final pulumi.Input<String> workloadName;
-
-  /// Creates a new [WorkloadPodGroupTemplateReference].
-  /// [podGroupTemplateName] PodGroupTemplateName defines the PodGroupTemplate name within the Workload object.
-  /// [workloadName] WorkloadName defines the name of the Workload object.
-  const WorkloadPodGroupTemplateReference({
-    required this.podGroupTemplateName,
-    required this.workloadName,
-  });
-
+  required final pulumi.Input<String> workloadName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'podGroupTemplateName': podGroupTemplateName,
@@ -24,10 +17,16 @@ class WorkloadPodGroupTemplateReference {
     };
   }
 
-  factory WorkloadPodGroupTemplateReference.fromMap(Map<String, dynamic> map) {
-    return WorkloadPodGroupTemplateReference(
-      podGroupTemplateName: pulumi.Input.fromValue(map['podGroupTemplateName'] as String),
-      workloadName: pulumi.Input.fromValue(map['workloadName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      podGroupTemplateName: pulumi.decodeInput(
+        map['podGroupTemplateName'],
+        pulumi.decodeString,
+      ),
+      workloadName: pulumi.decodeInput(
+        map['workloadName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

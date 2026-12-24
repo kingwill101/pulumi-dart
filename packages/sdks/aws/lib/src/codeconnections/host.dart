@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'host_args.dart';
 import 'host_state.dart';
 import 'host_timeouts.dart';
@@ -147,17 +148,22 @@ import 'host_vpc_configuration.dart';
 class Host extends pulumi.CustomResource {
   /// The CodeConnections Host ARN.
   late final pulumi.Output<String> arn;
+
   /// The name of the host to be created. The name must be unique in the calling AWS account.
   late final pulumi.Output<String> name;
+
   /// The endpoint of the infrastructure to be represented by the host after it is created.
   late final pulumi.Output<String> providerEndpoint;
+
   /// The name of the external provider where your third-party code repository is configured.
   late final pulumi.Output<String> providerType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<HostTimeouts?> timeouts;
+
   /// The VPC configuration to be provisioned for the host. A VPC must be configured, and the infrastructure to be represented by the host must already be connected to the VPC.
   late final pulumi.Output<HostVpcConfiguration?> vpcConfiguration;
 
@@ -165,25 +171,41 @@ class Host extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Host]. {@macro pulumi_codeconnections_host_host_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Host(
-    String name, {
-    HostArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:codeconnections/host:Host',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Host(String name, {HostArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:codeconnections/host:Host',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
     providerEndpoint = registerOutput<String>('providerEndpoint');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HostTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcConfiguration = registerOutput<HostVpcConfiguration?>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HostTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, HostTimeouts.fromMap),
+    );
+    vpcConfiguration = registerOutput<HostVpcConfiguration?>(
+      'vpcConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HostVpcConfiguration.fromMap),
+    );
   }
 
   /// Gets an existing [Host] resource's state with the given [name] and [id].
@@ -205,20 +227,39 @@ class Host extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codeconnections/host:Host',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codeconnections/host:Host',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
     providerEndpoint = registerOutput<String>('providerEndpoint');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HostTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcConfiguration = registerOutput<HostVpcConfiguration?>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HostTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, HostTimeouts.fromMap),
+    );
+    vpcConfiguration = registerOutput<HostVpcConfiguration?>(
+      'vpcConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HostVpcConfiguration.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Host] resource.
@@ -231,13 +272,32 @@ class Host extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     providerEndpoint = registerOutput<String>('providerEndpoint');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HostTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcConfiguration = registerOutput<HostVpcConfiguration?>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HostTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, HostTimeouts.fromMap),
+    );
+    vpcConfiguration = registerOutput<HostVpcConfiguration?>(
+      'vpcConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HostVpcConfiguration.fromMap),
+    );
   }
 }

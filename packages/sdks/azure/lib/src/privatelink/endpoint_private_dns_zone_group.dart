@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointPrivateDnsZoneGroup {
+class const EndpointPrivateDnsZoneGroup({
   /// The ID of the Private DNS Zone Config.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Specifies the Name of the Private DNS Zone Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the list of Private DNS Zones to include within the `privateDnsZoneGroup`.
-  final pulumi.Input<List<String>> privateDnsZoneIds;
-
-  /// Creates a new [EndpointPrivateDnsZoneGroup].
-  /// [id] The ID of the Private DNS Zone Config.
-  /// [name] Specifies the Name of the Private DNS Zone Group.
-  /// [privateDnsZoneIds] Specifies the list of Private DNS Zones to include within the `privateDnsZoneGroup`.
-  const EndpointPrivateDnsZoneGroup({
-    this.id,
-    required this.name,
-    required this.privateDnsZoneIds,
-  });
-
+  required final pulumi.Input<List<String>> privateDnsZoneIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -28,11 +20,14 @@ class EndpointPrivateDnsZoneGroup {
     };
   }
 
-  factory EndpointPrivateDnsZoneGroup.fromMap(Map<String, dynamic> map) {
-    return EndpointPrivateDnsZoneGroup(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      privateDnsZoneIds: pulumi.Input.fromValue((map['privateDnsZoneIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      privateDnsZoneIds: pulumi.decodeInput(
+        map['privateDnsZoneIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

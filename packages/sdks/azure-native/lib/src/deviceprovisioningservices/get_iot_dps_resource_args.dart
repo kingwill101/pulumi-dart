@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIotDpsResource.
 /// {@endtemplate}
 /// {@macro pulumi_deviceprovisioningservices_get_iot_dps_resource_args_doc}
-class GetIotDpsResourceArgs {
+class const GetIotDpsResourceArgs({
   /// Name of the provisioning service to retrieve.
-  final pulumi.Input<String> provisioningServiceName;
+  required final pulumi.Input<String> provisioningServiceName,
+
   /// Resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIotDpsResourceArgs].
-  /// [provisioningServiceName] Name of the provisioning service to retrieve.
-  /// [resourceGroupName] Resource group name.
-  const GetIotDpsResourceArgs({
-    required this.provisioningServiceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningServiceName': provisioningServiceName,
@@ -27,10 +20,16 @@ class GetIotDpsResourceArgs {
     };
   }
 
-  factory GetIotDpsResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetIotDpsResourceArgs(
-      provisioningServiceName: pulumi.Input.fromValue(map['provisioningServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningServiceName: pulumi.decodeInput(
+        map['provisioningServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

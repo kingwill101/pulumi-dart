@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccountAlias.
 /// {@endtemplate}
 /// {@macro pulumi_iam_account_alias_account_alias_args_doc}
-class AccountAliasArgs {
+class const AccountAliasArgs({
   /// The account alias
-  final pulumi.Input<String> accountAlias;
-
-  /// Creates a new [AccountAliasArgs].
-  /// [accountAlias] The account alias
-  const AccountAliasArgs({
-    required this.accountAlias,
-  });
-
+  required final pulumi.Input<String> accountAlias,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountAlias': accountAlias,
-    };
+    return <String, dynamic>{'accountAlias': accountAlias};
   }
 
-  factory AccountAliasArgs.fromMap(Map<String, dynamic> map) {
-    return AccountAliasArgs(
-      accountAlias: pulumi.Input.fromValue(map['accountAlias'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountAlias: pulumi.decodeInput(
+        map['accountAlias'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

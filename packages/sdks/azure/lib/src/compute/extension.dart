@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extension_args.dart';
 import 'extension_protected_settings_from_key_vault.dart';
 import 'extension_state.dart';
@@ -665,32 +666,43 @@ import 'extension_state.dart';
 class Extension extends pulumi.CustomResource {
   /// Specifies if the platform deploys the latest minor version update to the `typeHandlerVersion` specified.
   late final pulumi.Output<bool?> autoUpgradeMinorVersion;
+
   /// Should the Extension be automatically updated whenever the Publisher releases a new version of this VM Extension?
   late final pulumi.Output<bool?> automaticUpgradeEnabled;
+
   /// Should failures from the extension be suppressed? Possible values are `true` or `false`. Defaults to `false`.
   ///
   /// &gt; **Note:** Operational failures such as not connecting to the VM will not be suppressed regardless of the `failureSuppressionEnabled` value.
   late final pulumi.Output<bool?> failureSuppressionEnabled;
+
   /// The name of the virtual machine extension peering. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The protectedSettings passed to the extension, like settings, these are specified as a JSON object in a string.
   ///
   /// &gt; **Note:** Certain VM Extensions require that the keys in the `protectedSettings` block are case sensitive. If you're seeing unhelpful errors, please ensure the keys are consistent with how Azure is expecting them (for instance, for the `JsonADDomainExtension` extension, the keys are expected to be in `TitleCase`.)
   late final pulumi.Output<String?> protectedSettings;
+
   /// A `protectedSettingsFromKeyVault` block as defined below.
   ///
   /// &gt; **Note:** `protectedSettingsFromKeyVault` cannot be used with `protectedSettings`
-  late final pulumi.Output<ExtensionProtectedSettingsFromKeyVault?> protectedSettingsFromKeyVault;
+  late final pulumi.Output<ExtensionProtectedSettingsFromKeyVault?>
+  protectedSettingsFromKeyVault;
+
   /// Specifies the collection of extension names after which this extension needs to be provisioned.
   late final pulumi.Output<List<String>?> provisionAfterExtensions;
+
   /// The publisher of the extension, available publishers can be found by using the Azure CLI. Changing this forces a new resource to be created.
   late final pulumi.Output<String> publisher;
+
   /// The settings passed to the extension, these are specified as a JSON object in a string.
   ///
   /// &gt; **Note:** Certain VM Extensions require that the keys in the `settings` block are case sensitive. If you're seeing unhelpful errors, please ensure the keys are consistent with how Azure is expecting them (for instance, for the `JsonADDomainExtension` extension, the keys are expected to be in `TitleCase`.)
   late final pulumi.Output<String?> settings;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of extension, available types for a publisher can be found using the Azure CLI.
   ///
   /// &gt; **Note:** The `Publisher` and `Type` of Virtual Machine Extensions can be found using the Azure CLI, via:
@@ -699,8 +711,10 @@ class Extension extends pulumi.CustomResource {
   /// az vm extension image list --location westus -o table
   /// ```
   late final pulumi.Output<String> type;
+
   /// Specifies the version of the extension to use, available versions can be found using the Azure CLI.
   late final pulumi.Output<String> typeHandlerVersion;
+
   /// The ID of the Virtual Machine. Changing this forces a new resource to be created
   late final pulumi.Output<String> virtualMachineId;
 
@@ -713,22 +727,46 @@ class Extension extends pulumi.CustomResource {
     ExtensionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/extension:Extension',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['protectedSettings'],
-        ) {
+         'azure:compute/extension:Extension',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['protectedSettings'],
+       ) {
     autoUpgradeMinorVersion = registerOutput<bool?>('autoUpgradeMinorVersion');
     automaticUpgradeEnabled = registerOutput<bool?>('automaticUpgradeEnabled');
-    failureSuppressionEnabled = registerOutput<bool?>('failureSuppressionEnabled');
+    failureSuppressionEnabled = registerOutput<bool?>(
+      'failureSuppressionEnabled',
+    );
     this.name = registerOutput<String>('name');
-    protectedSettings = registerOutput<String?>('protectedSettings', isSecret: true);
-    protectedSettingsFromKeyVault = registerOutput<ExtensionProtectedSettingsFromKeyVault?>('protectedSettingsFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtensionProtectedSettingsFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    provisionAfterExtensions = registerOutput<List<String>?>('provisionAfterExtensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protectedSettings = registerOutput<String?>(
+      'protectedSettings',
+      isSecret: true,
+    );
+    protectedSettingsFromKeyVault =
+        registerOutput<ExtensionProtectedSettingsFromKeyVault?>(
+          'protectedSettingsFromKeyVault',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExtensionProtectedSettingsFromKeyVault.fromMap,
+          ),
+        );
+    provisionAfterExtensions = registerOutput<List<String>?>(
+      'provisionAfterExtensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     publisher = registerOutput<String>('publisher');
     settings = registerOutput<String?>('settings');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     typeHandlerVersion = registerOutput<String>('typeHandlerVersion');
     virtualMachineId = registerOutput<String>('virtualMachineId');
@@ -753,21 +791,45 @@ class Extension extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/extension:Extension',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:compute/extension:Extension',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoUpgradeMinorVersion = registerOutput<bool?>('autoUpgradeMinorVersion');
     automaticUpgradeEnabled = registerOutput<bool?>('automaticUpgradeEnabled');
-    failureSuppressionEnabled = registerOutput<bool?>('failureSuppressionEnabled');
+    failureSuppressionEnabled = registerOutput<bool?>(
+      'failureSuppressionEnabled',
+    );
     this.name = registerOutput<String>('name');
-    protectedSettings = registerOutput<String?>('protectedSettings', isSecret: true);
-    protectedSettingsFromKeyVault = registerOutput<ExtensionProtectedSettingsFromKeyVault?>('protectedSettingsFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtensionProtectedSettingsFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    provisionAfterExtensions = registerOutput<List<String>?>('provisionAfterExtensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    protectedSettings = registerOutput<String?>(
+      'protectedSettings',
+      isSecret: true,
+    );
+    protectedSettingsFromKeyVault =
+        registerOutput<ExtensionProtectedSettingsFromKeyVault?>(
+          'protectedSettingsFromKeyVault',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExtensionProtectedSettingsFromKeyVault.fromMap,
+          ),
+        );
+    provisionAfterExtensions = registerOutput<List<String>?>(
+      'provisionAfterExtensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     publisher = registerOutput<String>('publisher');
     settings = registerOutput<String?>('settings');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     typeHandlerVersion = registerOutput<String>('typeHandlerVersion');
     virtualMachineId = registerOutput<String>('virtualMachineId');
@@ -780,19 +842,43 @@ class Extension extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['protectedSettings'],
+        additionalSecretOutputs: const ['protectedSettings'],
         isResourceReference: true,
       ) {
     autoUpgradeMinorVersion = registerOutput<bool?>('autoUpgradeMinorVersion');
     automaticUpgradeEnabled = registerOutput<bool?>('automaticUpgradeEnabled');
-    failureSuppressionEnabled = registerOutput<bool?>('failureSuppressionEnabled');
-    this.name = registerOutput<String>('name');
-    protectedSettings = registerOutput<String?>('protectedSettings', isSecret: true);
-    protectedSettingsFromKeyVault = registerOutput<ExtensionProtectedSettingsFromKeyVault?>('protectedSettingsFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtensionProtectedSettingsFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    provisionAfterExtensions = registerOutput<List<String>?>('provisionAfterExtensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    failureSuppressionEnabled = registerOutput<bool?>(
+      'failureSuppressionEnabled',
+    );
+    name = registerOutput<String>('name');
+    protectedSettings = registerOutput<String?>(
+      'protectedSettings',
+      isSecret: true,
+    );
+    protectedSettingsFromKeyVault =
+        registerOutput<ExtensionProtectedSettingsFromKeyVault?>(
+          'protectedSettingsFromKeyVault',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExtensionProtectedSettingsFromKeyVault.fromMap,
+          ),
+        );
+    provisionAfterExtensions = registerOutput<List<String>?>(
+      'provisionAfterExtensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     publisher = registerOutput<String>('publisher');
     settings = registerOutput<String?>('settings');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     typeHandlerVersion = registerOutput<String>('typeHandlerVersion');
     virtualMachineId = registerOutput<String>('virtualMachineId');

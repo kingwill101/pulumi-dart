@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMagicTransitSiteLan.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_magic_transit_site_lan_get_magic_transit_site_lan_args_doc}
-class GetMagicTransitSiteLanArgs {
+class const GetMagicTransitSiteLanArgs({
   /// Identifier
-  final pulumi.Input<String> accountId;
-  /// Identifier
-  final pulumi.Input<String> lanId;
-  /// Identifier
-  final pulumi.Input<String> siteId;
+  required final pulumi.Input<String> accountId,
 
-  /// Creates a new [GetMagicTransitSiteLanArgs].
-  /// [accountId] Identifier
-  /// [lanId] Identifier
-  /// [siteId] Identifier
-  const GetMagicTransitSiteLanArgs({
-    required this.accountId,
-    required this.lanId,
-    required this.siteId,
-  });
+  /// Identifier
+  required final pulumi.Input<String> lanId,
 
+  /// Identifier
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -32,11 +24,11 @@ class GetMagicTransitSiteLanArgs {
     };
   }
 
-  factory GetMagicTransitSiteLanArgs.fromMap(Map<String, dynamic> map) {
-    return GetMagicTransitSiteLanArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      lanId: pulumi.Input.fromValue(map['lanId'] as String),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      lanId: pulumi.decodeInput(map['lanId'], pulumi.decodeString),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

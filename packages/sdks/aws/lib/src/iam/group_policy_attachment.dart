@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_policy_attachment_args.dart';
 import 'group_policy_attachment_state.dart';
 
@@ -216,6 +217,7 @@ import 'group_policy_attachment_state.dart';
 class GroupPolicyAttachment extends pulumi.CustomResource {
   /// The group the policy should be applied to
   late final pulumi.Output<String> group;
+
   /// The ARN of the policy you want to apply
   late final pulumi.Output<String> policyArn;
 
@@ -228,11 +230,11 @@ class GroupPolicyAttachment extends pulumi.CustomResource {
     GroupPolicyAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupPolicyAttachment:GroupPolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/groupPolicyAttachment:GroupPolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     group = registerOutput<String>('group');
     policyArn = registerOutput<String>('policyArn');
   }
@@ -256,11 +258,11 @@ class GroupPolicyAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupPolicyAttachment:GroupPolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/groupPolicyAttachment:GroupPolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     group = registerOutput<String>('group');
     policyArn = registerOutput<String>('policyArn');
   }

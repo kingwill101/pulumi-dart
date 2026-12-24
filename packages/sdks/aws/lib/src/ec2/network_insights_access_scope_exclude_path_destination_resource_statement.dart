@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkInsightsAccessScopeExcludePathDestinationResourceStatement {
+class const NetworkInsightsAccessScopeExcludePathDestinationResourceStatement({
   /// List of resource types.
   /// Cannot be specified together with `resources`.
-  final pulumi.Input<List<String>?>? resourceTypes;
+  final pulumi.Input<List<String>?>? resourceTypes,
+
   /// List of resource ARNs.
   /// Cannot be specified together with `resourceTypes`.
-  final pulumi.Input<List<String>?>? resources;
-
-  /// Creates a new [NetworkInsightsAccessScopeExcludePathDestinationResourceStatement].
-  /// [resourceTypes] List of resource types.
-  /// [resources] List of resource ARNs.
-  const NetworkInsightsAccessScopeExcludePathDestinationResourceStatement({
-    this.resourceTypes,
-    this.resources,
-  });
-
+  final pulumi.Input<List<String>?>? resources,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceTypes': ?resourceTypes,
@@ -25,10 +18,16 @@ class NetworkInsightsAccessScopeExcludePathDestinationResourceStatement {
     };
   }
 
-  factory NetworkInsightsAccessScopeExcludePathDestinationResourceStatement.fromMap(Map<String, dynamic> map) {
-    return NetworkInsightsAccessScopeExcludePathDestinationResourceStatement(
-      resourceTypes: (() { final guardedValue = map['resourceTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceTypes: pulumi.decodeOptionalInput(
+        map['resourceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resources: pulumi.decodeOptionalInput(
+        map['resources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EvaluationGoldenTurnStepExpectationAgentTransfer {
+class const EvaluationGoldenTurnStepExpectationAgentTransfer({
   /// (Output)
   /// Display name of the agent.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The agent to which the conversation is being transferred.
-  final pulumi.Input<String?>? targetAgent;
-
-  /// Creates a new [EvaluationGoldenTurnStepExpectationAgentTransfer].
-  /// [displayName] (Output)
-  /// [targetAgent] The agent to which the conversation is being transferred.
-  const EvaluationGoldenTurnStepExpectationAgentTransfer({
-    this.displayName,
-    this.targetAgent,
-  });
-
+  final pulumi.Input<String?>? targetAgent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -24,10 +17,16 @@ class EvaluationGoldenTurnStepExpectationAgentTransfer {
     };
   }
 
-  factory EvaluationGoldenTurnStepExpectationAgentTransfer.fromMap(Map<String, dynamic> map) {
-    return EvaluationGoldenTurnStepExpectationAgentTransfer(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetAgent: (() { final guardedValue = map['targetAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      targetAgent: pulumi.decodeOptionalInput(
+        map['targetAgent'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

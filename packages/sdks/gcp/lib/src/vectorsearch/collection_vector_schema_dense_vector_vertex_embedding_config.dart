@@ -2,11 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CollectionVectorSchemaDenseVectorVertexEmbeddingConfig {
+class const CollectionVectorSchemaDenseVectorVertexEmbeddingConfig({
   /// Required: ID of the embedding model to use. See
   /// https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models#embeddings-models
   /// for the list of supported models.
-  final pulumi.Input<String> modelId;
+  required final pulumi.Input<String> modelId,
+
   /// Possible values:
   /// RETRIEVAL_QUERY
   /// RETRIEVAL_DOCUMENT
@@ -16,22 +17,13 @@ class CollectionVectorSchemaDenseVectorVertexEmbeddingConfig {
   /// QUESTION_ANSWERING
   /// FACT_VERIFICATION
   /// CODE_RETRIEVAL_QUERY
-  final pulumi.Input<String> taskType;
+  required final pulumi.Input<String> taskType,
+
   /// Required: Text template for the input to the model. The template must
   /// contain one or more references to fields in the DataObject, e.g.:
   /// "Movie Title: {title} ---- Movie Plot: {plot}".
-  final pulumi.Input<String> textTemplate;
-
-  /// Creates a new [CollectionVectorSchemaDenseVectorVertexEmbeddingConfig].
-  /// [modelId] Required: ID of the embedding model to use. See
-  /// [taskType] Possible values:
-  /// [textTemplate] Required: Text template for the input to the model. The template must
-  const CollectionVectorSchemaDenseVectorVertexEmbeddingConfig({
-    required this.modelId,
-    required this.taskType,
-    required this.textTemplate,
-  });
-
+  required final pulumi.Input<String> textTemplate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modelId': modelId,
@@ -40,11 +32,14 @@ class CollectionVectorSchemaDenseVectorVertexEmbeddingConfig {
     };
   }
 
-  factory CollectionVectorSchemaDenseVectorVertexEmbeddingConfig.fromMap(Map<String, dynamic> map) {
-    return CollectionVectorSchemaDenseVectorVertexEmbeddingConfig(
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
-      taskType: pulumi.Input.fromValue(map['taskType'] as String),
-      textTemplate: pulumi.Input.fromValue(map['textTemplate'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
+      taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
+      textTemplate: pulumi.decodeInput(
+        map['textTemplate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

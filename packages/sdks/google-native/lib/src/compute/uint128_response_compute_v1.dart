@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Uint128ResponseComputeV1 {
-  final pulumi.Input<String> high;
-  final pulumi.Input<String> low;
-
-  /// Creates a new [Uint128ResponseComputeV1].
-  /// [high] Required.
-  /// [low] Required.
-  const Uint128ResponseComputeV1({
-    required this.high,
-    required this.low,
-  });
-
+class const Uint128ResponseComputeV1({
+  required final pulumi.Input<String> high,
+  required final pulumi.Input<String> low,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'high': high,
-      'low': low,
-    };
+    return <String, dynamic>{'high': high, 'low': low};
   }
 
-  factory Uint128ResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return Uint128ResponseComputeV1(
-      high: pulumi.Input.fromValue(map['high'] as String),
-      low: pulumi.Input.fromValue(map['low'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      high: pulumi.decodeInput(map['high'], pulumi.decodeString),
+      low: pulumi.decodeInput(map['low'], pulumi.decodeString),
     );
   }
 }

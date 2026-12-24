@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Marketplace Subscription Status
-enum MarketplaceSubscriptionStatus implements pulumi.PulumiEnum<String> {
+enum MarketplaceSubscriptionStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePendingFulfillmentStart("PendingFulfillmentStart"),
   valueSubscribed("Subscribed"),
   valueSuspended("Suspended"),
@@ -9,16 +10,16 @@ enum MarketplaceSubscriptionStatus implements pulumi.PulumiEnum<String> {
   valueNotStarted("NotStarted"),
   valueFulfillmentRequested("FulfillmentRequested");
 
-  const MarketplaceSubscriptionStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MarketplaceSubscriptionStatus fromValue(String value) {
-    for (final item in MarketplaceSubscriptionStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MarketplaceSubscriptionStatus value: $value');
-  }
+  static MarketplaceSubscriptionStatus fromValue(String value) =>
+      switch (value) {
+        "PendingFulfillmentStart" => .valuePendingFulfillmentStart,
+        "Subscribed" => .valueSubscribed,
+        "Suspended" => .valueSuspended,
+        "Unsubscribed" => .valueUnsubscribed,
+        "NotStarted" => .valueNotStarted,
+        "FulfillmentRequested" => .valueFulfillmentRequested,
+        _ => throw ArgumentError(
+          'Unknown MarketplaceSubscriptionStatus value: $value',
+        ),
+      };
 }

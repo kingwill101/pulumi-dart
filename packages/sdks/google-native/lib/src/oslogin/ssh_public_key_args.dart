@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SshPublicKey.
 /// {@endtemplate}
 /// {@macro pulumi_oslogin_v1_ssh_public_key_args_doc}
-class SshPublicKeyArgs {
+class const SshPublicKeyArgs({
   /// An expiration time in microseconds since epoch.
-  final pulumi.Input<String?>? expirationTimeUsec;
+  final pulumi.Input<String?>? expirationTimeUsec,
+
   /// Public key text in SSH format, defined by RFC4253 section 6.6.
-  final pulumi.Input<String?>? key;
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [SshPublicKeyArgs].
-  /// [expirationTimeUsec] An expiration time in microseconds since epoch.
-  /// [key] Public key text in SSH format, defined by RFC4253 section 6.6.
-  /// [userId] Required.
-  const SshPublicKeyArgs({
-    this.expirationTimeUsec,
-    this.key,
-    required this.userId,
-  });
-
+  final pulumi.Input<String?>? key,
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationTimeUsec': ?expirationTimeUsec,
@@ -31,11 +22,14 @@ class SshPublicKeyArgs {
     };
   }
 
-  factory SshPublicKeyArgs.fromMap(Map<String, dynamic> map) {
-    return SshPublicKeyArgs(
-      expirationTimeUsec: (() { final guardedValue = map['expirationTimeUsec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationTimeUsec: pulumi.decodeOptionalInput(
+        map['expirationTimeUsec'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

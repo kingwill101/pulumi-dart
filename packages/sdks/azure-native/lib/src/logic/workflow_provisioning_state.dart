@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The provisioning state.
-enum WorkflowProvisioningState implements pulumi.PulumiEnum<String> {
+enum WorkflowProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueAccepted("Accepted"),
   valueRunning("Running"),
@@ -25,16 +26,29 @@ enum WorkflowProvisioningState implements pulumi.PulumiEnum<String> {
   valueWaiting("Waiting"),
   valueInProgress("InProgress");
 
-  const WorkflowProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkflowProvisioningState fromValue(String value) {
-    for (final item in WorkflowProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkflowProvisioningState value: $value');
-  }
+  static WorkflowProvisioningState fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "Accepted" => .valueAccepted,
+    "Running" => .valueRunning,
+    "Ready" => .valueReady,
+    "Creating" => .valueCreating,
+    "Created" => .valueCreated,
+    "Deleting" => .valueDeleting,
+    "Deleted" => .valueDeleted,
+    "Canceled" => .valueCanceled,
+    "Failed" => .valueFailed,
+    "Succeeded" => .valueSucceeded,
+    "Moving" => .valueMoving,
+    "Updating" => .valueUpdating,
+    "Registering" => .valueRegistering,
+    "Registered" => .valueRegistered,
+    "Unregistering" => .valueUnregistering,
+    "Unregistered" => .valueUnregistered,
+    "Completed" => .valueCompleted,
+    "Renewing" => .valueRenewing,
+    "Pending" => .valuePending,
+    "Waiting" => .valueWaiting,
+    "InProgress" => .valueInProgress,
+    _ => throw ArgumentError('Unknown WorkflowProvisioningState value: $value'),
+  };
 }

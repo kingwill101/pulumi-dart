@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDbNodesDbNodeProperty {
+class const GetDbNodesDbNodeProperty({
   /// Output only
-  final pulumi.Input<int> dbNodeStorageSizeGb;
-  /// Output only
-  final pulumi.Input<String> dbServerOcid;
-  /// Output only
-  final pulumi.Input<String> hostname;
-  /// Output only
-  final pulumi.Input<int> memorySizeGb;
-  /// Output only
-  final pulumi.Input<String> ocid;
-  /// Output only
-  final pulumi.Input<int> ocpuCount;
-  /// Output only
-  final pulumi.Input<String> state;
-  /// Output only
-  final pulumi.Input<int> totalCpuCoreCount;
+  required final pulumi.Input<int> dbNodeStorageSizeGb,
 
-  /// Creates a new [GetDbNodesDbNodeProperty].
-  /// [dbNodeStorageSizeGb] Output only
-  /// [dbServerOcid] Output only
-  /// [hostname] Output only
-  /// [memorySizeGb] Output only
-  /// [ocid] Output only
-  /// [ocpuCount] Output only
-  /// [state] Output only
-  /// [totalCpuCoreCount] Output only
-  const GetDbNodesDbNodeProperty({
-    required this.dbNodeStorageSizeGb,
-    required this.dbServerOcid,
-    required this.hostname,
-    required this.memorySizeGb,
-    required this.ocid,
-    required this.ocpuCount,
-    required this.state,
-    required this.totalCpuCoreCount,
-  });
+  /// Output only
+  required final pulumi.Input<String> dbServerOcid,
 
+  /// Output only
+  required final pulumi.Input<String> hostname,
+
+  /// Output only
+  required final pulumi.Input<int> memorySizeGb,
+
+  /// Output only
+  required final pulumi.Input<String> ocid,
+
+  /// Output only
+  required final pulumi.Input<int> ocpuCount,
+
+  /// Output only
+  required final pulumi.Input<String> state,
+
+  /// Output only
+  required final pulumi.Input<int> totalCpuCoreCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbNodeStorageSizeGb': dbNodeStorageSizeGb,
@@ -53,16 +40,25 @@ class GetDbNodesDbNodeProperty {
     };
   }
 
-  factory GetDbNodesDbNodeProperty.fromMap(Map<String, dynamic> map) {
-    return GetDbNodesDbNodeProperty(
-      dbNodeStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dbNodeStorageSizeGb'])),
-      dbServerOcid: pulumi.Input.fromValue(map['dbServerOcid'] as String),
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      memorySizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memorySizeGb'])),
-      ocid: pulumi.Input.fromValue(map['ocid'] as String),
-      ocpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ocpuCount'])),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      totalCpuCoreCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['totalCpuCoreCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbNodeStorageSizeGb: pulumi.decodeInput(
+        map['dbNodeStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      dbServerOcid: pulumi.decodeInput(
+        map['dbServerOcid'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      memorySizeGb: pulumi.decodeInput(map['memorySizeGb'], pulumi.decodeInt),
+      ocid: pulumi.decodeInput(map['ocid'], pulumi.decodeString),
+      ocpuCount: pulumi.decodeInput(map['ocpuCount'], pulumi.decodeInt),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      totalCpuCoreCount: pulumi.decodeInput(
+        map['totalCpuCoreCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

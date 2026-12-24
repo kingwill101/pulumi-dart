@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enclave Endpoint Protocol Enum
-enum EnclaveEndpointProtocol implements pulumi.PulumiEnum<String> {
+enum EnclaveEndpointProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aNY("ANY"),
   tCP("TCP"),
   uDP("UDP"),
@@ -9,16 +10,13 @@ enum EnclaveEndpointProtocol implements pulumi.PulumiEnum<String> {
   eSP("ESP"),
   aH("AH");
 
-  const EnclaveEndpointProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnclaveEndpointProtocol fromValue(String value) {
-    for (final item in EnclaveEndpointProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnclaveEndpointProtocol value: $value');
-  }
+  static EnclaveEndpointProtocol fromValue(String value) => switch (value) {
+    "ANY" => .aNY,
+    "TCP" => .tCP,
+    "UDP" => .uDP,
+    "ICMP" => .iCMP,
+    "ESP" => .eSP,
+    "AH" => .aH,
+    _ => throw ArgumentError('Unknown EnclaveEndpointProtocol value: $value'),
+  };
 }

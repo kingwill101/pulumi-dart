@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching {
+class const GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching({
   /// The cache behaviour applied to this action.
-  final pulumi.Input<String> behaviour;
+  required final pulumi.Input<String> behaviour,
+
   /// Whether compression is enabled.
-  final pulumi.Input<bool> compressionEnabled;
+  required final pulumi.Input<bool> compressionEnabled,
+
   /// The cache duration applied to this action.
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// The query string caching behaviour applied to this action.
-  final pulumi.Input<String> queryStringBehaviour;
+  required final pulumi.Input<String> queryStringBehaviour,
+
   /// The query string parameters associated with this action.
-  final pulumi.Input<List<String>> queryStringParameters;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching].
-  /// [behaviour] The cache behaviour applied to this action.
-  /// [compressionEnabled] Whether compression is enabled.
-  /// [duration] The cache duration applied to this action.
-  /// [queryStringBehaviour] The query string caching behaviour applied to this action.
-  /// [queryStringParameters] The query string parameters associated with this action.
-  const GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching({
-    required this.behaviour,
-    required this.compressionEnabled,
-    required this.duration,
-    required this.queryStringBehaviour,
-    required this.queryStringParameters,
-  });
-
+  required final pulumi.Input<List<String>> queryStringParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'behaviour': behaviour,
@@ -38,13 +28,22 @@ class GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleActionRouteConfigurationOverrideCaching(
-      behaviour: pulumi.Input.fromValue(map['behaviour'] as String),
-      compressionEnabled: pulumi.Input.fromValue(map['compressionEnabled'] as bool),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      queryStringBehaviour: pulumi.Input.fromValue(map['queryStringBehaviour'] as String),
-      queryStringParameters: pulumi.Input.fromValue((map['queryStringParameters'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      behaviour: pulumi.decodeInput(map['behaviour'], pulumi.decodeString),
+      compressionEnabled: pulumi.decodeInput(
+        map['compressionEnabled'],
+        pulumi.decodeBool,
+      ),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      queryStringBehaviour: pulumi.decodeInput(
+        map['queryStringBehaviour'],
+        pulumi.decodeString,
+      ),
+      queryStringParameters: pulumi.decodeInput(
+        map['queryStringParameters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vault_resource_guard_association_args.dart';
 import 'vault_resource_guard_association_state.dart';
 
@@ -275,6 +276,7 @@ import 'vault_resource_guard_association_state.dart';
 class VaultResourceGuardAssociation extends pulumi.CustomResource {
   /// ID of the Resource Guard which should be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGuardId;
+
   /// ID of the Recovery Services Vault which should be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> vaultId;
 
@@ -287,11 +289,11 @@ class VaultResourceGuardAssociation extends pulumi.CustomResource {
     VaultResourceGuardAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:recoveryservices/vaultResourceGuardAssociation:VaultResourceGuardAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:recoveryservices/vaultResourceGuardAssociation:VaultResourceGuardAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     resourceGuardId = registerOutput<String>('resourceGuardId');
     vaultId = registerOutput<String>('vaultId');
   }
@@ -315,11 +317,11 @@ class VaultResourceGuardAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:recoveryservices/vaultResourceGuardAssociation:VaultResourceGuardAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:recoveryservices/vaultResourceGuardAssociation:VaultResourceGuardAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     resourceGuardId = registerOutput<String>('resourceGuardId');
     vaultId = registerOutput<String>('vaultId');
   }

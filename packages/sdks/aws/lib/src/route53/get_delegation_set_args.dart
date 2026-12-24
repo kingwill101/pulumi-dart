@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDelegationSet.
 /// {@endtemplate}
 /// {@macro pulumi_route53_get_delegation_set_get_delegation_set_args_doc}
-class GetDelegationSetArgs {
+class const GetDelegationSetArgs({
   /// Delegation set ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GetDelegationSetArgs].
-  /// [id] Delegation set ID.
-  const GetDelegationSetArgs({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GetDelegationSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetDelegationSetArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

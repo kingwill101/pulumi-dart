@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSshKey.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_ssh_key_get_ssh_key_args_doc}
-class GetSshKeyArgs {
+class const GetSshKeyArgs({
   /// The name of the ssh key.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetSshKeyArgs].
-  /// [name] The name of the ssh key.
-  const GetSshKeyArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetSshKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSshKeyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

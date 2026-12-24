@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ActiveDirectoryAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_postgresql_active_directory_administrator_active_directory_administrator_args_doc}
-class ActiveDirectoryAdministratorArgs {
+class const ActiveDirectoryAdministratorArgs({
   /// The login name of the principal to set as the server administrator
-  final pulumi.Input<String> login;
+  required final pulumi.Input<String> login,
+
   /// The ID of the principal to set as the server administrator. For a managed identity this should be the Client ID of the identity.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The name of the resource group for the PostgreSQL server. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the PostgreSQL Server on which to set the administrator. Changing this forces a new resource to be created.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The Azure Tenant ID
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [ActiveDirectoryAdministratorArgs].
-  /// [login] The login name of the principal to set as the server administrator
-  /// [objectId] The ID of the principal to set as the server administrator. For a managed identity this should be the Client ID of the identity.
-  /// [resourceGroupName] The name of the resource group for the PostgreSQL server. Changing this forces a new resource to be created.
-  /// [serverName] The name of the PostgreSQL Server on which to set the administrator. Changing this forces a new resource to be created.
-  /// [tenantId] The Azure Tenant ID
-  const ActiveDirectoryAdministratorArgs({
-    required this.login,
-    required this.objectId,
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'login': login,
@@ -42,13 +32,16 @@ class ActiveDirectoryAdministratorArgs {
     };
   }
 
-  factory ActiveDirectoryAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return ActiveDirectoryAdministratorArgs(
-      login: pulumi.Input.fromValue(map['login'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      login: pulumi.decodeInput(map['login'], pulumi.decodeString),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

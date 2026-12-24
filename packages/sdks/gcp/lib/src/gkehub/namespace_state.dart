@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NamespaceState {
+class const NamespaceState({
   /// (Output)
   /// Code describes the state of a Namespace resource.
-  final pulumi.Input<String?>? code;
-
-  /// Creates a new [NamespaceState].
-  /// [code] (Output)
-  const NamespaceState({
-    this.code,
-  });
-
+  final pulumi.Input<String?>? code,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': ?code,
-    };
+    return <String, dynamic>{'code': ?code};
   }
 
-  factory NamespaceState.fromMap(Map<String, dynamic> map) {
-    return NamespaceState(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
     );
   }
 }

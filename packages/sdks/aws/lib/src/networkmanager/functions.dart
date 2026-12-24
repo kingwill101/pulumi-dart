@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connection_args.dart';
 import 'get_connection_result.dart';
 import 'get_connections_args.dart';
@@ -153,11 +154,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getConnection:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getConnection:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Provides details about existing Network Manager connections.
@@ -301,11 +304,13 @@ pulumi.Output<GetConnectionsResult> getConnectionsOutput(
   GetConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getConnections:getConnections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getConnections:getConnections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionsResult.fromMap);
 }
 
 /// Provides details about an AWS Network Manager Core Network.
@@ -432,11 +437,13 @@ pulumi.Output<GetCoreNetworkResult> getCoreNetworkOutput(
   GetCoreNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getCoreNetwork:getCoreNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCoreNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getCoreNetwork:getCoreNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCoreNetworkResult.fromMap);
 }
 
 /// Generates a Core Network policy document in JSON format for use with resources that expect core network policy documents such as `awsccNetworkmanagerCoreNetwork`. It follows the API definition from the [core-network-policy documentation](https://docs.aws.amazon.com/vpc/latest/cloudwan/cloudwan-policies-json.html).
@@ -1093,15 +1100,18 @@ Future<GetCoreNetworkPolicyDocumentResult> getCoreNetworkPolicyDocument(
   return GetCoreNetworkPolicyDocumentResult.fromMap(result);
 }
 
-pulumi.Output<GetCoreNetworkPolicyDocumentResult> getCoreNetworkPolicyDocumentOutput(
+pulumi.Output<GetCoreNetworkPolicyDocumentResult>
+getCoreNetworkPolicyDocumentOutput(
   GetCoreNetworkPolicyDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getCoreNetworkPolicyDocument:getCoreNetworkPolicyDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCoreNetworkPolicyDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getCoreNetworkPolicyDocument:getCoreNetworkPolicyDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCoreNetworkPolicyDocumentResult.fromMap);
 }
 
 /// Provides details about an existing Network Manager device.
@@ -1233,11 +1243,13 @@ pulumi.Output<GetDeviceResult> getDeviceOutput(
   GetDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getDevice:getDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getDevice:getDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceResult.fromMap);
 }
 
 /// Provides details about existing Network Manager devices.
@@ -1381,11 +1393,13 @@ pulumi.Output<GetDevicesResult> getDevicesOutput(
   GetDevicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getDevices:getDevices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getDevices:getDevices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevicesResult.fromMap);
 }
 
 /// Provides details about an existing Network Manager global network.
@@ -1510,11 +1524,13 @@ pulumi.Output<GetGlobalNetworkResult> getGlobalNetworkOutput(
   GetGlobalNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getGlobalNetwork:getGlobalNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getGlobalNetwork:getGlobalNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalNetworkResult.fromMap);
 }
 
 /// Provides details about existing Network Manager global networks.
@@ -1651,11 +1667,13 @@ pulumi.Output<GetGlobalNetworksResult> getGlobalNetworksOutput(
   GetGlobalNetworksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getGlobalNetworks:getGlobalNetworks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalNetworksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getGlobalNetworks:getGlobalNetworks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalNetworksResult.fromMap);
 }
 
 /// Provides details about an existing Network Manager link.
@@ -1787,11 +1805,13 @@ pulumi.Output<GetLinkResult> getLinkOutput(
   GetLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getLink:getLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getLink:getLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinkResult.fromMap);
 }
 
 /// Provides details about existing Network Manager links.
@@ -1935,11 +1955,13 @@ pulumi.Output<GetLinksResult> getLinksOutput(
   GetLinksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getLinks:getLinks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLinksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getLinks:getLinks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLinksResult.fromMap);
 }
 
 /// Provides details about an existing Network Manager site.
@@ -2071,11 +2093,13 @@ pulumi.Output<GetSiteResult> getSiteOutput(
   GetSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getSite:getSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getSite:getSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteResult.fromMap);
 }
 
 /// Provides details about existing Network Manager sites.
@@ -2219,9 +2243,11 @@ pulumi.Output<GetSitesResult> getSitesOutput(
   GetSitesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkmanager/getSites:getSites',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSitesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkmanager/getSites:getSites',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSitesResult.fromMap);
 }

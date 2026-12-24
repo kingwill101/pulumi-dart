@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the Radius client root certificate of VpnServerConfiguration.
-class VpnServerConfigRadiusClientRootCertificate {
+class const VpnServerConfigRadiusClientRootCertificate({
   /// The certificate name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Radius client root certificate thumbprint.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [VpnServerConfigRadiusClientRootCertificate].
-  /// [name] The certificate name.
-  /// [thumbprint] The Radius client root certificate thumbprint.
-  const VpnServerConfigRadiusClientRootCertificate({
-    this.name,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'thumbprint': ?thumbprint,
-    };
+    return <String, dynamic>{'name': ?name, 'thumbprint': ?thumbprint};
   }
 
-  factory VpnServerConfigRadiusClientRootCertificate.fromMap(Map<String, dynamic> map) {
-    return VpnServerConfigRadiusClientRootCertificate(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

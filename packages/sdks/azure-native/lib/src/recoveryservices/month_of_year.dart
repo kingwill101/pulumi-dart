@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum MonthOfYear implements pulumi.PulumiEnum<String> {
+enum MonthOfYear(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueJanuary("January"),
   valueFebruary("February"),
@@ -15,16 +16,20 @@ enum MonthOfYear implements pulumi.PulumiEnum<String> {
   valueNovember("November"),
   valueDecember("December");
 
-  const MonthOfYear(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MonthOfYear fromValue(String value) {
-    for (final item in MonthOfYear.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MonthOfYear value: $value');
-  }
+  static MonthOfYear fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "January" => .valueJanuary,
+    "February" => .valueFebruary,
+    "March" => .valueMarch,
+    "April" => .valueApril,
+    "May" => .valueMay,
+    "June" => .valueJune,
+    "July" => .valueJuly,
+    "August" => .valueAugust,
+    "September" => .valueSeptember,
+    "October" => .valueOctober,
+    "November" => .valueNovember,
+    "December" => .valueDecember,
+    _ => throw ArgumentError('Unknown MonthOfYear value: $value'),
+  };
 }

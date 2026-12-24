@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectedRegistryNotification {
+class const ConnectedRegistryNotification({
   /// The action of the artifact that wants to be subscribed for the Connected Registry. Possible values are `push`, `delete` and `*` (i.e. any).
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// The digest of the artifact that wants to be subscribed for the Connected Registry.
   ///
   /// &gt; **Note:** One of either `tag` or `digest` can be specified.
-  final pulumi.Input<String?>? digest;
+  final pulumi.Input<String?>? digest,
+
   /// The name of the artifact that wants to be subscribed for the Connected Registry.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The tag of the artifact that wants to be subscribed for the Connected Registry.
-  final pulumi.Input<String?>? tag;
-
-  /// Creates a new [ConnectedRegistryNotification].
-  /// [action] The action of the artifact that wants to be subscribed for the Connected Registry. Possible values are `push`, `delete` and `*` (i.e. any).
-  /// [digest] The digest of the artifact that wants to be subscribed for the Connected Registry.
-  /// [name] The name of the artifact that wants to be subscribed for the Connected Registry.
-  /// [tag] The tag of the artifact that wants to be subscribed for the Connected Registry.
-  const ConnectedRegistryNotification({
-    required this.action,
-    this.digest,
-    required this.name,
-    this.tag,
-  });
-
+  final pulumi.Input<String?>? tag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -35,12 +26,12 @@ class ConnectedRegistryNotification {
     };
   }
 
-  factory ConnectedRegistryNotification.fromMap(Map<String, dynamic> map) {
-    return ConnectedRegistryNotification(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      digest: pulumi.decodeOptionalInput(map['digest'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tag: pulumi.decodeOptionalInput(map['tag'], pulumi.decodeString),
     );
   }
 }

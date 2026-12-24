@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_args.dart';
 import 'user_state.dart';
 
@@ -165,26 +166,36 @@ import 'user_state.dart';
 class User extends pulumi.CustomResource {
   /// ID of the Directory that's associated with the user.
   late final pulumi.Output<String> directoryId;
+
   /// Distinguished name of the user.
   late final pulumi.Output<String> distinguishedName;
+
   /// Email address of the user.
   late final pulumi.Output<String?> emailAddress;
+
   /// Whether the user is active.
   late final pulumi.Output<bool> enabled;
+
   /// First name of the user.
   late final pulumi.Output<String?> givenName;
+
   /// Realm of the user.
   late final pulumi.Output<String> realm;
+
   /// Region where the user is managed. Defaults to the provider region.
   late final pulumi.Output<String> region;
+
   /// SAM account name of the user. Must contain only word characters, hyphens, and periods.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> samAccountName;
+
   /// Unique Security identifier (SID) of the user.
   late final pulumi.Output<String> sid;
+
   /// Last name of the user.
   late final pulumi.Output<String?> surname;
+
   /// User principal name of the user.
   late final pulumi.Output<String> userPrincipalName;
 
@@ -192,16 +203,13 @@ class User extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [User]. {@macro pulumi_directoryservicedata_user_user_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  User(
-    String name, {
-    UserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:directoryservicedata/user:User',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  User(String name, {UserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:directoryservicedata/user:User',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     directoryId = registerOutput<String>('directoryId');
     distinguishedName = registerOutput<String>('distinguishedName');
     emailAddress = registerOutput<String?>('emailAddress');
@@ -234,11 +242,11 @@ class User extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservicedata/user:User',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directoryservicedata/user:User',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     directoryId = registerOutput<String>('directoryId');
     distinguishedName = registerOutput<String>('distinguishedName');
     emailAddress = registerOutput<String?>('emailAddress');

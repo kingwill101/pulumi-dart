@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The quick replies response message.
-class GoogleCloudDialogflowV2IntentMessageQuickRepliesResponse {
+class const GoogleCloudDialogflowV2IntentMessageQuickRepliesResponse({
   /// Optional. The collection of quick replies.
-  final pulumi.Input<List<String>> quickReplies;
+  required final pulumi.Input<List<String>> quickReplies,
+
   /// Optional. The title of the collection of quick replies.
-  final pulumi.Input<String> title;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageQuickRepliesResponse].
-  /// [quickReplies] Optional. The collection of quick replies.
-  /// [title] Optional. The title of the collection of quick replies.
-  const GoogleCloudDialogflowV2IntentMessageQuickRepliesResponse({
-    required this.quickReplies,
-    required this.title,
-  });
-
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'quickReplies': quickReplies,
-      'title': title,
-    };
+    return <String, dynamic>{'quickReplies': quickReplies, 'title': title};
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageQuickRepliesResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageQuickRepliesResponse(
-      quickReplies: pulumi.Input.fromValue((map['quickReplies'] as List).cast<String>()),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      quickReplies: pulumi.decodeInput(
+        map['quickReplies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

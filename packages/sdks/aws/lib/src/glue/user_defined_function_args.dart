@@ -1,50 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_defined_function_resource_uri.dart';
 
 /// {@template pulumi_glue_user_defined_function_user_defined_function_args_doc}
 /// The set of arguments for UserDefinedFunction.
 /// {@endtemplate}
 /// {@macro pulumi_glue_user_defined_function_user_defined_function_args_doc}
-class UserDefinedFunctionArgs {
+class const UserDefinedFunctionArgs({
   /// ID of the Glue Catalog to create the function in. If omitted, this defaults to the AWS Account ID.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Java class that contains the function code.
-  final pulumi.Input<String> className;
+  required final pulumi.Input<String> className,
+
   /// Name of the Database to create the Function.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Name of the function.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Owner of the function.
-  final pulumi.Input<String> ownerName;
+  required final pulumi.Input<String> ownerName,
+
   /// Owner type. can be one of `USER`, `ROLE`, and `GROUP`.
-  final pulumi.Input<String> ownerType;
+  required final pulumi.Input<String> ownerType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Configuration block for Resource URIs. See `resourceUris` Block below for more details.
-  final pulumi.Input<List<UserDefinedFunctionResourceUri>?>? resourceUris;
-
-  /// Creates a new [UserDefinedFunctionArgs].
-  /// [catalogId] ID of the Glue Catalog to create the function in. If omitted, this defaults to the AWS Account ID.
-  /// [className] Java class that contains the function code.
-  /// [databaseName] Name of the Database to create the Function.
-  /// [name] Name of the function.
-  /// [ownerName] Owner of the function.
-  /// [ownerType] Owner type. can be one of `USER`, `ROLE`, and `GROUP`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceUris] Configuration block for Resource URIs. See `resourceUris` Block below for more details.
-  const UserDefinedFunctionArgs({
-    this.catalogId,
-    required this.className,
-    required this.databaseName,
-    this.name,
-    required this.ownerName,
-    required this.ownerType,
-    this.region,
-    this.resourceUris,
-  });
-
+  final pulumi.Input<List<UserDefinedFunctionResourceUri>?>? resourceUris,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -54,20 +42,43 @@ class UserDefinedFunctionArgs {
       'ownerName': ownerName,
       'ownerType': ownerType,
       'region': ?region,
-      'resourceUris': ?pulumi.Input.mapOptionalInputValue<List<UserDefinedFunctionResourceUri>, List<Map<String, dynamic>>>(resourceUris, (value) => pulumi.Input.encodeList<UserDefinedFunctionResourceUri, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'resourceUris':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<UserDefinedFunctionResourceUri>,
+            List<Map<String, dynamic>>
+          >(
+            resourceUris,
+            (value) =>
+                pulumi.Input.encodeList<
+                  UserDefinedFunctionResourceUri,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory UserDefinedFunctionArgs.fromMap(Map<String, dynamic> map) {
-    return UserDefinedFunctionArgs(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      className: pulumi.Input.fromValue(map['className'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerName: pulumi.Input.fromValue(map['ownerName'] as String),
-      ownerType: pulumi.Input.fromValue(map['ownerType'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUris: (() { final guardedValue = map['resourceUris']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<UserDefinedFunctionResourceUri>(guardedValue, (value) => UserDefinedFunctionResourceUri.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      className: pulumi.decodeInput(map['className'], pulumi.decodeString),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ownerName: pulumi.decodeInput(map['ownerName'], pulumi.decodeString),
+      ownerType: pulumi.decodeInput(map['ownerType'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceUris: pulumi.decodeOptionalInput(
+        map['resourceUris'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserDefinedFunctionResourceUri.fromMap,
+        ),
+      ),
     );
   }
 }

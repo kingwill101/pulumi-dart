@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_cache_rule_args.dart';
 import 'registry_cache_rule_state.dart';
 
@@ -256,12 +257,16 @@ import 'registry_cache_rule_state.dart';
 class RegistryCacheRule extends pulumi.CustomResource {
   /// The ID of the Container Registry where the Cache Rule should apply. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerRegistryId;
+
   /// The ARM resource ID of the Credential Store which is associated with the Cache Rule.
   late final pulumi.Output<String?> credentialSetId;
+
   /// Specifies the name of the Container Registry Cache Rule. Only Alphanumeric characters allowed. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the source repository path. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sourceRepo;
+
   /// The name of the new repository path to store artifacts. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetRepo;
 
@@ -274,11 +279,11 @@ class RegistryCacheRule extends pulumi.CustomResource {
     RegistryCacheRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryCacheRule:RegistryCacheRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/registryCacheRule:RegistryCacheRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     containerRegistryId = registerOutput<String>('containerRegistryId');
     credentialSetId = registerOutput<String?>('credentialSetId');
     this.name = registerOutput<String>('name');
@@ -305,11 +310,11 @@ class RegistryCacheRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryCacheRule:RegistryCacheRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/registryCacheRule:RegistryCacheRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containerRegistryId = registerOutput<String>('containerRegistryId');
     credentialSetId = registerOutput<String?>('credentialSetId');
     this.name = registerOutput<String>('name');
@@ -328,7 +333,7 @@ class RegistryCacheRule extends pulumi.CustomResource {
       ) {
     containerRegistryId = registerOutput<String>('containerRegistryId');
     credentialSetId = registerOutput<String?>('credentialSetId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sourceRepo = registerOutput<String>('sourceRepo');
     targetRepo = registerOutput<String>('targetRepo');
   }

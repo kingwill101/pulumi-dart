@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFhirStoreIamPolicy.
-class GetFhirStoreIamPolicyResult {
+class const GetFhirStoreIamPolicyResult({
   /// (Computed) The etag of the IAM policy.
-  final String? etag;
-  final String? fhirStoreId;
+  final String? etag,
+  final String? fhirStoreId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// (Computed) The policy data
-  final String? policyData;
-
-  /// Creates a new [GetFhirStoreIamPolicyResult].
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [fhirStoreId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [policyData] (Computed) The policy data
-  const GetFhirStoreIamPolicyResult({
-    this.etag,
-    this.fhirStoreId,
-    this.id,
-    this.policyData,
-  });
-
+  final String? policyData,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': ?etag,
@@ -32,12 +23,15 @@ class GetFhirStoreIamPolicyResult {
     };
   }
 
-  factory GetFhirStoreIamPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetFhirStoreIamPolicyResult(
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fhirStoreId: (() { final guardedValue = map['fhirStoreId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyData: (() { final guardedValue = map['policyData']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      fhirStoreId: pulumi.decodeOptional(
+        map['fhirStoreId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      policyData: pulumi.decodeOptional(map['policyData'], pulumi.decodeString),
     );
   }
 }

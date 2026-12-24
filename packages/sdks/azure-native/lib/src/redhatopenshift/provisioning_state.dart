@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The cluster provisioning state.
-enum ProvisioningState implements pulumi.PulumiEnum<String> {
+enum ProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAdminUpdating("AdminUpdating"),
   valueCanceled("Canceled"),
   valueCreating("Creating"),
@@ -10,16 +11,14 @@ enum ProvisioningState implements pulumi.PulumiEnum<String> {
   valueSucceeded("Succeeded"),
   valueUpdating("Updating");
 
-  const ProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProvisioningState fromValue(String value) {
-    for (final item in ProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProvisioningState value: $value');
-  }
+  static ProvisioningState fromValue(String value) => switch (value) {
+    "AdminUpdating" => .valueAdminUpdating,
+    "Canceled" => .valueCanceled,
+    "Creating" => .valueCreating,
+    "Deleting" => .valueDeleting,
+    "Failed" => .valueFailed,
+    "Succeeded" => .valueSucceeded,
+    "Updating" => .valueUpdating,
+    _ => throw ArgumentError('Unknown ProvisioningState value: $value'),
+  };
 }

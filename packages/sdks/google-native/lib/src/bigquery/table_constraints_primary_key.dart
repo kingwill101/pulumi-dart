@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Optional] The primary key of the table.
-class TableConstraintsPrimaryKey {
-  final pulumi.Input<List<String>?>? columns;
-
-  /// Creates a new [TableConstraintsPrimaryKey].
-  /// [columns] Optional.
-  const TableConstraintsPrimaryKey({
-    this.columns,
-  });
-
+class const TableConstraintsPrimaryKey({
+  final pulumi.Input<List<String>?>? columns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'columns': ?columns,
-    };
+    return <String, dynamic>{'columns': ?columns};
   }
 
-  factory TableConstraintsPrimaryKey.fromMap(Map<String, dynamic> map) {
-    return TableConstraintsPrimaryKey(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

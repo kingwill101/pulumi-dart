@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listBuildAuthToken.
 /// {@endtemplate}
 /// {@macro pulumi_app_list_build_auth_token_args_doc}
-class ListBuildAuthTokenArgs {
+class const ListBuildAuthTokenArgs({
   /// The name of a build.
-  final pulumi.Input<String> buildName;
+  required final pulumi.Input<String> buildName,
+
   /// The name of the builder.
-  final pulumi.Input<String> builderName;
+  required final pulumi.Input<String> builderName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListBuildAuthTokenArgs].
-  /// [buildName] The name of a build.
-  /// [builderName] The name of the builder.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListBuildAuthTokenArgs({
-    required this.buildName,
-    required this.builderName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'buildName': buildName,
@@ -32,11 +24,14 @@ class ListBuildAuthTokenArgs {
     };
   }
 
-  factory ListBuildAuthTokenArgs.fromMap(Map<String, dynamic> map) {
-    return ListBuildAuthTokenArgs(
-      buildName: pulumi.Input.fromValue(map['buildName'] as String),
-      builderName: pulumi.Input.fromValue(map['builderName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildName: pulumi.decodeInput(map['buildName'], pulumi.decodeString),
+      builderName: pulumi.decodeInput(map['builderName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

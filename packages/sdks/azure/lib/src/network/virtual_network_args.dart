@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_ddos_protection_plan.dart';
 import 'virtual_network_encryption.dart';
 import 'virtual_network_ip_address_pool.dart';
@@ -10,113 +11,164 @@ import 'virtual_network_subnet.dart';
 /// The set of arguments for VirtualNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_network_virtual_network_virtual_network_args_doc}
-class VirtualNetworkArgs {
+class const VirtualNetworkArgs({
   /// The address space that is used the virtual network. You can supply more than one address space.
   ///
   /// &gt; **Note:** Exactly one of `addressSpace` or `ipAddressPool` must be specified.
-  final pulumi.Input<List<String>?>? addressSpaces;
+  final pulumi.Input<List<String>?>? addressSpaces,
+
   /// The BGP community attribute in format `&lt;as-number&gt;:&lt;community-value&gt;`.
   ///
   /// &gt; **NOTE** The `as-number` segment is the Microsoft ASN, which is always `12076` for now.
-  final pulumi.Input<String?>? bgpCommunity;
+  final pulumi.Input<String?>? bgpCommunity,
+
   /// A `ddosProtectionPlan` block as documented below.
-  final pulumi.Input<VirtualNetworkDdosProtectionPlan?>? ddosProtectionPlan;
+  final pulumi.Input<VirtualNetworkDdosProtectionPlan?>? ddosProtectionPlan,
+
   /// List of IP addresses of DNS servers
   ///
   /// &gt; **NOTE** Since `dnsServers` can be configured both inline and via the separate `azure.network.VirtualNetworkDnsServers` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
-  final pulumi.Input<List<String>?>? dnsServers;
+  final pulumi.Input<List<String>?>? dnsServers,
+
   /// Specifies the Edge Zone within the Azure Region where this Virtual Network should exist. Changing this forces a new Virtual Network to be created.
-  final pulumi.Input<String?>? edgeZone;
+  final pulumi.Input<String?>? edgeZone,
+
   /// A `encryption` block as defined below.
-  final pulumi.Input<VirtualNetworkEncryption?>? encryption;
+  final pulumi.Input<VirtualNetworkEncryption?>? encryption,
+
   /// The flow timeout in minutes for the Virtual Network, which is used to enable connection tracking for intra-VM flows. Possible values are between `4` and `30` minutes.
-  final pulumi.Input<int?>? flowTimeoutInMinutes;
+  final pulumi.Input<int?>? flowTimeoutInMinutes,
+
   /// One or more `ipAddressPool` blocks as defined below. Only one association of each IP type(IPv4 or IPv6) is allowed.
   ///
   /// &gt; **Note:** Exactly one of `addressSpace` or `ipAddressPool` must be specified.
-  final pulumi.Input<List<VirtualNetworkIpAddressPool>?>? ipAddressPools;
+  final pulumi.Input<List<VirtualNetworkIpAddressPool>?>? ipAddressPools,
+
   /// The location/region where the virtual network is created. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the virtual network. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Private Endpoint VNet Policies for the Virtual Network. Possible values are `Disabled` and `Basic`. Defaults to `Disabled`.
-  final pulumi.Input<String?>? privateEndpointVnetPolicies;
+  final pulumi.Input<String?>? privateEndpointVnetPolicies,
+
   /// The name of the resource group in which to create the virtual network. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Can be specified multiple times to define multiple subnets. Each `subnet` block supports fields documented below.
   ///
   /// &gt; **NOTE** Since `subnet` can be configured both inline and via the separate `azure.network.Subnet` resource, we have to explicitly set it to empty slice (`[]`) to remove it.
-  final pulumi.Input<List<VirtualNetworkSubnet>?>? subnets;
+  final pulumi.Input<List<VirtualNetworkSubnet>?>? subnets,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [VirtualNetworkArgs].
-  /// [addressSpaces] The address space that is used the virtual network. You can supply more than one address space.
-  /// [bgpCommunity] The BGP community attribute in format `&lt;as-number&gt;:&lt;community-value&gt;`.
-  /// [ddosProtectionPlan] A `ddosProtectionPlan` block as documented below.
-  /// [dnsServers] List of IP addresses of DNS servers
-  /// [edgeZone] Specifies the Edge Zone within the Azure Region where this Virtual Network should exist. Changing this forces a new Virtual Network to be created.
-  /// [encryption] A `encryption` block as defined below.
-  /// [flowTimeoutInMinutes] The flow timeout in minutes for the Virtual Network, which is used to enable connection tracking for intra-VM flows. Possible values are between `4` and `30` minutes.
-  /// [ipAddressPools] One or more `ipAddressPool` blocks as defined below. Only one association of each IP type(IPv4 or IPv6) is allowed.
-  /// [location] The location/region where the virtual network is created. Changing this forces a new resource to be created.
-  /// [name] The name of the virtual network. Changing this forces a new resource to be created.
-  /// [privateEndpointVnetPolicies] The Private Endpoint VNet Policies for the Virtual Network. Possible values are `Disabled` and `Basic`. Defaults to `Disabled`.
-  /// [resourceGroupName] The name of the resource group in which to create the virtual network. Changing this forces a new resource to be created.
-  /// [subnets] Can be specified multiple times to define multiple subnets. Each `subnet` block supports fields documented below.
-  /// [tags] A mapping of tags to assign to the resource.
-  const VirtualNetworkArgs({
-    this.addressSpaces,
-    this.bgpCommunity,
-    this.ddosProtectionPlan,
-    this.dnsServers,
-    this.edgeZone,
-    this.encryption,
-    this.flowTimeoutInMinutes,
-    this.ipAddressPools,
-    this.location,
-    this.name,
-    this.privateEndpointVnetPolicies,
-    required this.resourceGroupName,
-    this.subnets,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressSpaces': ?addressSpaces,
       'bgpCommunity': ?bgpCommunity,
-      'ddosProtectionPlan': ?pulumi.Input.mapOptionalInputValue<VirtualNetworkDdosProtectionPlan, Map<String, dynamic>>(ddosProtectionPlan, (value) => value.toMap()),
+      'ddosProtectionPlan':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualNetworkDdosProtectionPlan,
+            Map<String, dynamic>
+          >(ddosProtectionPlan, (value) => value.toMap()),
       'dnsServers': ?dnsServers,
       'edgeZone': ?edgeZone,
-      'encryption': ?pulumi.Input.mapOptionalInputValue<VirtualNetworkEncryption, Map<String, dynamic>>(encryption, (value) => value.toMap()),
+      'encryption':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualNetworkEncryption,
+            Map<String, dynamic>
+          >(encryption, (value) => value.toMap()),
       'flowTimeoutInMinutes': ?flowTimeoutInMinutes,
-      'ipAddressPools': ?pulumi.Input.mapOptionalInputValue<List<VirtualNetworkIpAddressPool>, List<Map<String, dynamic>>>(ipAddressPools, (value) => pulumi.Input.encodeList<VirtualNetworkIpAddressPool, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipAddressPools':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VirtualNetworkIpAddressPool>,
+            List<Map<String, dynamic>>
+          >(
+            ipAddressPools,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VirtualNetworkIpAddressPool,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'location': ?location,
       'name': ?name,
       'privateEndpointVnetPolicies': ?privateEndpointVnetPolicies,
       'resourceGroupName': resourceGroupName,
-      'subnets': ?pulumi.Input.mapOptionalInputValue<List<VirtualNetworkSubnet>, List<Map<String, dynamic>>>(subnets, (value) => pulumi.Input.encodeList<VirtualNetworkSubnet, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'subnets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VirtualNetworkSubnet>,
+            List<Map<String, dynamic>>
+          >(
+            subnets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VirtualNetworkSubnet,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
     };
   }
 
-  factory VirtualNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkArgs(
-      addressSpaces: (() { final guardedValue = map['addressSpaces']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      bgpCommunity: (() { final guardedValue = map['bgpCommunity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ddosProtectionPlan: (() { final guardedValue = map['ddosProtectionPlan']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualNetworkDdosProtectionPlan.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      edgeZone: (() { final guardedValue = map['edgeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryption: (() { final guardedValue = map['encryption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualNetworkEncryption.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      flowTimeoutInMinutes: (() { final guardedValue = map['flowTimeoutInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      ipAddressPools: (() { final guardedValue = map['ipAddressPools']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VirtualNetworkIpAddressPool>(guardedValue, (value) => VirtualNetworkIpAddressPool.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateEndpointVnetPolicies: (() { final guardedValue = map['privateEndpointVnetPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subnets: (() { final guardedValue = map['subnets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VirtualNetworkSubnet>(guardedValue, (value) => VirtualNetworkSubnet.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressSpaces: pulumi.decodeOptionalInput(
+        map['addressSpaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      bgpCommunity: pulumi.decodeOptionalInput(
+        map['bgpCommunity'],
+        pulumi.decodeString,
+      ),
+      ddosProtectionPlan: pulumi.decodeOptionalObjectInput(
+        map['ddosProtectionPlan'],
+        VirtualNetworkDdosProtectionPlan.fromMap,
+      ),
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      edgeZone: pulumi.decodeOptionalInput(
+        map['edgeZone'],
+        pulumi.decodeString,
+      ),
+      encryption: pulumi.decodeOptionalObjectInput(
+        map['encryption'],
+        VirtualNetworkEncryption.fromMap,
+      ),
+      flowTimeoutInMinutes: pulumi.decodeOptionalInput(
+        map['flowTimeoutInMinutes'],
+        pulumi.decodeInt,
+      ),
+      ipAddressPools: pulumi.decodeOptionalInput(
+        map['ipAddressPools'],
+        (value) =>
+            pulumi.decodeObjectList(value, VirtualNetworkIpAddressPool.fromMap),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      privateEndpointVnetPolicies: pulumi.decodeOptionalInput(
+        map['privateEndpointVnetPolicies'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subnets: pulumi.decodeOptionalInput(
+        map['subnets'],
+        (value) => pulumi.decodeObjectList(value, VirtualNetworkSubnet.fromMap),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

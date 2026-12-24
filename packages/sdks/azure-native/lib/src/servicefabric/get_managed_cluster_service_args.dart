@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedClusterService.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_get_managed_cluster_service_args_doc}
-class GetManagedClusterServiceArgs {
+class const GetManagedClusterServiceArgs({
   /// The name of the application resource.
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the service resource in the format of {applicationName}~{serviceName}.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetManagedClusterServiceArgs].
-  /// [applicationName] The name of the application resource.
-  /// [clusterName] The name of the cluster resource.
-  /// [resourceGroupName] The name of the resource group.
-  /// [serviceName] The name of the service resource in the format of {applicationName}~{serviceName}.
-  const GetManagedClusterServiceArgs({
-    required this.applicationName,
-    required this.clusterName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -37,12 +28,18 @@ class GetManagedClusterServiceArgs {
     };
   }
 
-  factory GetManagedClusterServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedClusterServiceArgs(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

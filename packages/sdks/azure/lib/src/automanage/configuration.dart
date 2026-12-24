@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_antimalware.dart';
 import 'configuration_args.dart';
 import 'configuration_azure_security_baseline.dart';
@@ -592,26 +593,38 @@ import 'configuration_state.dart';
 class Configuration extends pulumi.CustomResource {
   /// A `antimalware` block as defined below.
   late final pulumi.Output<ConfigurationAntimalware?> antimalware;
+
   /// Whether the automation account is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> automationAccountEnabled;
+
   /// A `azureSecurityBaseline` block as defined below.
-  late final pulumi.Output<ConfigurationAzureSecurityBaseline?> azureSecurityBaseline;
+  late final pulumi.Output<ConfigurationAzureSecurityBaseline?>
+  azureSecurityBaseline;
+
   /// A `backup` block as defined below.
   late final pulumi.Output<ConfigurationBackup?> backup;
+
   /// Whether the boot diagnostics are enabled. Defaults to `false`.
   late final pulumi.Output<bool?> bootDiagnosticsEnabled;
+
   /// Whether the defender for cloud is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> defenderForCloudEnabled;
+
   /// Whether the guest configuration is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> guestConfigurationEnabled;
+
   /// The Azure Region where the Automanage Configuration should exist. Changing this forces a new Automanage Configuration to be created.
   late final pulumi.Output<String> location;
+
   /// Whether log analytics are enabled. Defaults to `false`.
   late final pulumi.Output<bool?> logAnalyticsEnabled;
+
   /// The name which should be used for this Automanage Configuration. Changing this forces a new Automanage Configuration to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Automanage Configuration should exist. Changing this forces a new Automanage Configuration to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Whether the status change alert is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> statusChangeAlertEnabled;
   late final pulumi.Output<Map<String, String>?> tags;
@@ -625,24 +638,50 @@ class Configuration extends pulumi.CustomResource {
     ConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automanage/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    antimalware = registerOutput<ConfigurationAntimalware?>('antimalware', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAntimalware.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automationAccountEnabled = registerOutput<bool?>('automationAccountEnabled');
-    azureSecurityBaseline = registerOutput<ConfigurationAzureSecurityBaseline?>('azureSecurityBaseline', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAzureSecurityBaseline.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<ConfigurationBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:automanage/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    antimalware = registerOutput<ConfigurationAntimalware?>(
+      'antimalware',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationAntimalware.fromMap),
+    );
+    automationAccountEnabled = registerOutput<bool?>(
+      'automationAccountEnabled',
+    );
+    azureSecurityBaseline = registerOutput<ConfigurationAzureSecurityBaseline?>(
+      'azureSecurityBaseline',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationAzureSecurityBaseline.fromMap,
+      ),
+    );
+    backup = registerOutput<ConfigurationBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationBackup.fromMap),
+    );
     bootDiagnosticsEnabled = registerOutput<bool?>('bootDiagnosticsEnabled');
     defenderForCloudEnabled = registerOutput<bool?>('defenderForCloudEnabled');
-    guestConfigurationEnabled = registerOutput<bool?>('guestConfigurationEnabled');
+    guestConfigurationEnabled = registerOutput<bool?>(
+      'guestConfigurationEnabled',
+    );
     location = registerOutput<String>('location');
     logAnalyticsEnabled = registerOutput<bool?>('logAnalyticsEnabled');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    statusChangeAlertEnabled = registerOutput<bool?>('statusChangeAlertEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statusChangeAlertEnabled = registerOutput<bool?>(
+      'statusChangeAlertEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Configuration] resource's state with the given [name] and [id].
@@ -664,24 +703,50 @@ class Configuration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automanage/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    antimalware = registerOutput<ConfigurationAntimalware?>('antimalware', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAntimalware.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automationAccountEnabled = registerOutput<bool?>('automationAccountEnabled');
-    azureSecurityBaseline = registerOutput<ConfigurationAzureSecurityBaseline?>('azureSecurityBaseline', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAzureSecurityBaseline.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<ConfigurationBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:automanage/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    antimalware = registerOutput<ConfigurationAntimalware?>(
+      'antimalware',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationAntimalware.fromMap),
+    );
+    automationAccountEnabled = registerOutput<bool?>(
+      'automationAccountEnabled',
+    );
+    azureSecurityBaseline = registerOutput<ConfigurationAzureSecurityBaseline?>(
+      'azureSecurityBaseline',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationAzureSecurityBaseline.fromMap,
+      ),
+    );
+    backup = registerOutput<ConfigurationBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationBackup.fromMap),
+    );
     bootDiagnosticsEnabled = registerOutput<bool?>('bootDiagnosticsEnabled');
     defenderForCloudEnabled = registerOutput<bool?>('defenderForCloudEnabled');
-    guestConfigurationEnabled = registerOutput<bool?>('guestConfigurationEnabled');
+    guestConfigurationEnabled = registerOutput<bool?>(
+      'guestConfigurationEnabled',
+    );
     location = registerOutput<String>('location');
     logAnalyticsEnabled = registerOutput<bool?>('logAnalyticsEnabled');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    statusChangeAlertEnabled = registerOutput<bool?>('statusChangeAlertEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statusChangeAlertEnabled = registerOutput<bool?>(
+      'statusChangeAlertEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Configuration] resource.
@@ -693,18 +758,44 @@ class Configuration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    antimalware = registerOutput<ConfigurationAntimalware?>('antimalware', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAntimalware.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automationAccountEnabled = registerOutput<bool?>('automationAccountEnabled');
-    azureSecurityBaseline = registerOutput<ConfigurationAzureSecurityBaseline?>('azureSecurityBaseline', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationAzureSecurityBaseline.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<ConfigurationBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    antimalware = registerOutput<ConfigurationAntimalware?>(
+      'antimalware',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationAntimalware.fromMap),
+    );
+    automationAccountEnabled = registerOutput<bool?>(
+      'automationAccountEnabled',
+    );
+    azureSecurityBaseline = registerOutput<ConfigurationAzureSecurityBaseline?>(
+      'azureSecurityBaseline',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConfigurationAzureSecurityBaseline.fromMap,
+      ),
+    );
+    backup = registerOutput<ConfigurationBackup?>(
+      'backup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationBackup.fromMap),
+    );
     bootDiagnosticsEnabled = registerOutput<bool?>('bootDiagnosticsEnabled');
     defenderForCloudEnabled = registerOutput<bool?>('defenderForCloudEnabled');
-    guestConfigurationEnabled = registerOutput<bool?>('guestConfigurationEnabled');
+    guestConfigurationEnabled = registerOutput<bool?>(
+      'guestConfigurationEnabled',
+    );
     location = registerOutput<String>('location');
     logAnalyticsEnabled = registerOutput<bool?>('logAnalyticsEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    statusChangeAlertEnabled = registerOutput<bool?>('statusChangeAlertEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statusChangeAlertEnabled = registerOutput<bool?>(
+      'statusChangeAlertEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

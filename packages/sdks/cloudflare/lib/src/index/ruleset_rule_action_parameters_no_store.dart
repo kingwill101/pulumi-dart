@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersNoStore {
+class const RulesetRuleActionParametersNoStore({
   /// Whether to apply the directive only to Cloudflare's cache.
-  final pulumi.Input<bool?>? cloudflareOnly;
+  final pulumi.Input<bool?>? cloudflareOnly,
+
   /// The operation to perform.
   /// Available values: "set", "remove".
-  final pulumi.Input<String> operation;
-
-  /// Creates a new [RulesetRuleActionParametersNoStore].
-  /// [cloudflareOnly] Whether to apply the directive only to Cloudflare's cache.
-  /// [operation] The operation to perform.
-  const RulesetRuleActionParametersNoStore({
-    this.cloudflareOnly,
-    required this.operation,
-  });
-
+  required final pulumi.Input<String> operation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudflareOnly': ?cloudflareOnly,
@@ -24,10 +17,13 @@ class RulesetRuleActionParametersNoStore {
     };
   }
 
-  factory RulesetRuleActionParametersNoStore.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersNoStore(
-      cloudflareOnly: (() { final guardedValue = map['cloudflareOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      operation: pulumi.Input.fromValue(map['operation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudflareOnly: pulumi.decodeOptionalInput(
+        map['cloudflareOnly'],
+        pulumi.decodeBool,
+      ),
+      operation: pulumi.decodeInput(map['operation'], pulumi.decodeString),
     );
   }
 }

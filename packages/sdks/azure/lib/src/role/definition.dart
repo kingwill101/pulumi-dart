@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'definition_args.dart';
 import 'definition_permission.dart';
 import 'definition_state.dart';
@@ -463,16 +464,22 @@ class Definition extends pulumi.CustomResource {
   ///
   /// &gt; **NOTE:** The value for `scope` is automatically included in this list if no other values supplied.
   late final pulumi.Output<List<String>> assignableScopes;
+
   /// A description of the Role Definition.
   late final pulumi.Output<String?> description;
+
   /// The name of the Role Definition.
   late final pulumi.Output<String> name;
+
   /// A `permissions` block as defined below.
   late final pulumi.Output<List<DefinitionPermission>?> permissions;
+
   /// A unique UUID/GUID which identifies this role - one will be generated if not specified. Changing this forces a new resource to be created.
   late final pulumi.Output<String> roleDefinitionId;
+
   /// The Azure Resource Manager ID for the resource.
   late final pulumi.Output<String> roleDefinitionResourceId;
+
   /// The scope at which the Role Definition applies to, such as `/subscriptions/0b1f6471-1bf0-4dda-aec3-111122223333`, `/subscriptions/0b1f6471-1bf0-4dda-aec3-111122223333/resourceGroups/myGroup`, `/providers/Microsoft.Management/managementGroups/0b1f6471-1bf0-4dda-aec3-111122223333`, or `/subscriptions/0b1f6471-1bf0-4dda-aec3-111122223333/resourceGroups/myGroup/providers/Microsoft.Compute/virtualMachines/myVM`. It is recommended to use the first entry of the `assignableScopes`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> scope;
 
@@ -485,17 +492,31 @@ class Definition extends pulumi.CustomResource {
     DefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:role/definition:Definition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    assignableScopes = registerOutput<List<String>>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:role/definition:Definition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    assignableScopes = registerOutput<List<String>>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<DefinitionPermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionPermission>(guardedValue, (value) => DefinitionPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions = registerOutput<List<DefinitionPermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DefinitionPermission.fromMap),
+      ),
+    );
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    roleDefinitionResourceId = registerOutput<String>('roleDefinitionResourceId');
+    roleDefinitionResourceId = registerOutput<String>(
+      'roleDefinitionResourceId',
+    );
     scope = registerOutput<String>('scope');
   }
 
@@ -518,17 +539,31 @@ class Definition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:role/definition:Definition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assignableScopes = registerOutput<List<String>>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:role/definition:Definition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assignableScopes = registerOutput<List<String>>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<DefinitionPermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionPermission>(guardedValue, (value) => DefinitionPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions = registerOutput<List<DefinitionPermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DefinitionPermission.fromMap),
+      ),
+    );
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    roleDefinitionResourceId = registerOutput<String>('roleDefinitionResourceId');
+    roleDefinitionResourceId = registerOutput<String>(
+      'roleDefinitionResourceId',
+    );
     scope = registerOutput<String>('scope');
   }
 
@@ -541,12 +576,26 @@ class Definition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assignableScopes = registerOutput<List<String>>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    assignableScopes = registerOutput<List<String>>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<DefinitionPermission>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefinitionPermission>(guardedValue, (value) => DefinitionPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    permissions = registerOutput<List<DefinitionPermission>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DefinitionPermission.fromMap),
+      ),
+    );
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    roleDefinitionResourceId = registerOutput<String>('roleDefinitionResourceId');
+    roleDefinitionResourceId = registerOutput<String>(
+      'roleDefinitionResourceId',
+    );
     scope = registerOutput<String>('scope');
   }
 }

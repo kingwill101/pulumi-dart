@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_defender_args.dart';
 import 'storage_defender_state.dart';
 
@@ -227,14 +228,19 @@ import 'storage_defender_state.dart';
 class StorageDefender extends pulumi.CustomResource {
   /// The max GB to be scanned per Month. Must be `-1` or above `0`. Omit this property or set to `-1` if no capping is needed. Defaults to `-1`.
   late final pulumi.Output<int?> malwareScanningOnUploadCapGbPerMonth;
+
   /// Whether On Upload malware scanning should be enabled. Defaults to `false`.
   late final pulumi.Output<bool?> malwareScanningOnUploadEnabled;
+
   /// Whether the settings defined for this storage account should override the settings defined for the subscription. Defaults to `false`.
   late final pulumi.Output<bool?> overrideSubscriptionSettingsEnabled;
+
   /// The Event Grid Topic where every scan result will be sent to. When you set an Event Grid custom topic, you must set `overrideSubscriptionSettingsEnabled` to `true` to override the subscription-level settings.
   late final pulumi.Output<String?> scanResultsEventGridTopicId;
+
   /// Whether Sensitive Data Discovery should be enabled. Defaults to `false`.
   late final pulumi.Output<bool?> sensitiveDataDiscoveryEnabled;
+
   /// The ID of the storage account the defender applied to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageAccountId;
 
@@ -247,16 +253,26 @@ class StorageDefender extends pulumi.CustomResource {
     StorageDefenderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/storageDefender:StorageDefender',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    malwareScanningOnUploadCapGbPerMonth = registerOutput<int?>('malwareScanningOnUploadCapGbPerMonth');
-    malwareScanningOnUploadEnabled = registerOutput<bool?>('malwareScanningOnUploadEnabled');
-    overrideSubscriptionSettingsEnabled = registerOutput<bool?>('overrideSubscriptionSettingsEnabled');
-    scanResultsEventGridTopicId = registerOutput<String?>('scanResultsEventGridTopicId');
-    sensitiveDataDiscoveryEnabled = registerOutput<bool?>('sensitiveDataDiscoveryEnabled');
+         'azure:securitycenter/storageDefender:StorageDefender',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    malwareScanningOnUploadCapGbPerMonth = registerOutput<int?>(
+      'malwareScanningOnUploadCapGbPerMonth',
+    );
+    malwareScanningOnUploadEnabled = registerOutput<bool?>(
+      'malwareScanningOnUploadEnabled',
+    );
+    overrideSubscriptionSettingsEnabled = registerOutput<bool?>(
+      'overrideSubscriptionSettingsEnabled',
+    );
+    scanResultsEventGridTopicId = registerOutput<String?>(
+      'scanResultsEventGridTopicId',
+    );
+    sensitiveDataDiscoveryEnabled = registerOutput<bool?>(
+      'sensitiveDataDiscoveryEnabled',
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -279,16 +295,26 @@ class StorageDefender extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/storageDefender:StorageDefender',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    malwareScanningOnUploadCapGbPerMonth = registerOutput<int?>('malwareScanningOnUploadCapGbPerMonth');
-    malwareScanningOnUploadEnabled = registerOutput<bool?>('malwareScanningOnUploadEnabled');
-    overrideSubscriptionSettingsEnabled = registerOutput<bool?>('overrideSubscriptionSettingsEnabled');
-    scanResultsEventGridTopicId = registerOutput<String?>('scanResultsEventGridTopicId');
-    sensitiveDataDiscoveryEnabled = registerOutput<bool?>('sensitiveDataDiscoveryEnabled');
+         'azure:securitycenter/storageDefender:StorageDefender',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    malwareScanningOnUploadCapGbPerMonth = registerOutput<int?>(
+      'malwareScanningOnUploadCapGbPerMonth',
+    );
+    malwareScanningOnUploadEnabled = registerOutput<bool?>(
+      'malwareScanningOnUploadEnabled',
+    );
+    overrideSubscriptionSettingsEnabled = registerOutput<bool?>(
+      'overrideSubscriptionSettingsEnabled',
+    );
+    scanResultsEventGridTopicId = registerOutput<String?>(
+      'scanResultsEventGridTopicId',
+    );
+    sensitiveDataDiscoveryEnabled = registerOutput<bool?>(
+      'sensitiveDataDiscoveryEnabled',
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 
@@ -301,11 +327,21 @@ class StorageDefender extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    malwareScanningOnUploadCapGbPerMonth = registerOutput<int?>('malwareScanningOnUploadCapGbPerMonth');
-    malwareScanningOnUploadEnabled = registerOutput<bool?>('malwareScanningOnUploadEnabled');
-    overrideSubscriptionSettingsEnabled = registerOutput<bool?>('overrideSubscriptionSettingsEnabled');
-    scanResultsEventGridTopicId = registerOutput<String?>('scanResultsEventGridTopicId');
-    sensitiveDataDiscoveryEnabled = registerOutput<bool?>('sensitiveDataDiscoveryEnabled');
+    malwareScanningOnUploadCapGbPerMonth = registerOutput<int?>(
+      'malwareScanningOnUploadCapGbPerMonth',
+    );
+    malwareScanningOnUploadEnabled = registerOutput<bool?>(
+      'malwareScanningOnUploadEnabled',
+    );
+    overrideSubscriptionSettingsEnabled = registerOutput<bool?>(
+      'overrideSubscriptionSettingsEnabled',
+    );
+    scanResultsEventGridTopicId = registerOutput<String?>(
+      'scanResultsEventGridTopicId',
+    );
+    sensitiveDataDiscoveryEnabled = registerOutput<bool?>(
+      'sensitiveDataDiscoveryEnabled',
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
   }
 }

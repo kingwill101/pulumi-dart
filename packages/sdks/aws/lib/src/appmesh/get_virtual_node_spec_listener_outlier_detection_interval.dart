@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecListenerOutlierDetectionInterval {
+class const GetVirtualNodeSpecListenerOutlierDetectionInterval({
   /// Unit of time.
-  final pulumi.Input<String> unit;
+  required final pulumi.Input<String> unit,
+
   /// Value for the JSON.
-  final pulumi.Input<int> value;
-
-  /// Creates a new [GetVirtualNodeSpecListenerOutlierDetectionInterval].
-  /// [unit] Unit of time.
-  /// [value] Value for the JSON.
-  const GetVirtualNodeSpecListenerOutlierDetectionInterval({
-    required this.unit,
-    required this.value,
-  });
-
+  required final pulumi.Input<int> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'unit': unit,
-      'value': value,
-    };
+    return <String, dynamic>{'unit': unit, 'value': value};
   }
 
-  factory GetVirtualNodeSpecListenerOutlierDetectionInterval.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecListenerOutlierDetectionInterval(
-      unit: pulumi.Input.fromValue(map['unit'] as String),
-      value: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['value'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeInt),
     );
   }
 }

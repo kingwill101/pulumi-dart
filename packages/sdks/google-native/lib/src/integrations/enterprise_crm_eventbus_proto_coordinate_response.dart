@@ -3,29 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents two-dimensional positions.
-class EnterpriseCrmEventbusProtoCoordinateResponse {
-  final pulumi.Input<int> x;
-  final pulumi.Input<int> y;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoCoordinateResponse].
-  /// [x] Required.
-  /// [y] Required.
-  const EnterpriseCrmEventbusProtoCoordinateResponse({
-    required this.x,
-    required this.y,
-  });
-
+class const EnterpriseCrmEventbusProtoCoordinateResponse({
+  required final pulumi.Input<int> x,
+  required final pulumi.Input<int> y,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'x': x,
-      'y': y,
-    };
+    return <String, dynamic>{'x': x, 'y': y};
   }
 
-  factory EnterpriseCrmEventbusProtoCoordinateResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoCoordinateResponse(
-      x: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['x'])),
-      y: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['y'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      x: pulumi.decodeInput(map['x'], pulumi.decodeInt),
+      y: pulumi.decodeInput(map['y'], pulumi.decodeInt),
     );
   }
 }

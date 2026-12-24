@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ThingPrincipalAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_iot_thing_principal_attachment_thing_principal_attachment_args_doc}
-class ThingPrincipalAttachmentArgs {
+class const ThingPrincipalAttachmentArgs({
   /// The AWS IoT Certificate ARN or Amazon Cognito Identity ID.
-  final pulumi.Input<String> principal;
+  required final pulumi.Input<String> principal,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The name of the thing.
-  final pulumi.Input<String> thing;
+  required final pulumi.Input<String> thing,
+
   /// The type of relationship to specify when attaching a principal to a thing. Valid values are `EXCLUSIVE_THING` (the thing will be the only one attached to the principal) or `NON_EXCLUSIVE_THING` (multiple things can be attached to the principal). Defaults to `NON_EXCLUSIVE_THING`.
-  final pulumi.Input<String?>? thingPrincipalType;
-
-  /// Creates a new [ThingPrincipalAttachmentArgs].
-  /// [principal] The AWS IoT Certificate ARN or Amazon Cognito Identity ID.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [thing] The name of the thing.
-  /// [thingPrincipalType] The type of relationship to specify when attaching a principal to a thing. Valid values are `EXCLUSIVE_THING` (the thing will be the only one attached to the principal) or `NON_EXCLUSIVE_THING` (multiple things can be attached to the principal). Defaults to `NON_EXCLUSIVE_THING`.
-  const ThingPrincipalAttachmentArgs({
-    required this.principal,
-    this.region,
-    required this.thing,
-    this.thingPrincipalType,
-  });
-
+  final pulumi.Input<String?>? thingPrincipalType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principal': principal,
@@ -37,12 +28,15 @@ class ThingPrincipalAttachmentArgs {
     };
   }
 
-  factory ThingPrincipalAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return ThingPrincipalAttachmentArgs(
-      principal: pulumi.Input.fromValue(map['principal'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thing: pulumi.Input.fromValue(map['thing'] as String),
-      thingPrincipalType: (() { final guardedValue = map['thingPrincipalType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principal: pulumi.decodeInput(map['principal'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      thing: pulumi.decodeInput(map['thing'], pulumi.decodeString),
+      thingPrincipalType: pulumi.decodeOptionalInput(
+        map['thingPrincipalType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

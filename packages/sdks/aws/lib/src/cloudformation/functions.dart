@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cloud_formation_type_args.dart';
 import 'get_cloud_formation_type_result.dart';
 import 'get_export_args.dart';
@@ -135,11 +136,13 @@ pulumi.Output<GetCloudFormationTypeResult> getCloudFormationTypeOutput(
   GetCloudFormationTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudformation/getCloudFormationType:getCloudFormationType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudFormationTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudformation/getCloudFormationType:getCloudFormationType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudFormationTypeResult.fromMap);
 }
 
 /// The CloudFormation Export data source allows access to stack
@@ -316,11 +319,13 @@ pulumi.Output<GetExportResult> getExportOutput(
   GetExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudformation/getExport:getExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudformation/getExport:getExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExportResult.fromMap);
 }
 
 /// The CloudFormation Stack data source allows access to stack
@@ -514,9 +519,11 @@ pulumi.Output<GetStackResult> getStackOutput(
   GetStackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudformation/getStack:getStack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudformation/getStack:getStack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStackResult.fromMap);
 }

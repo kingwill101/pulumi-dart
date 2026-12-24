@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the tags.
-class MigrateProjectResponseTags {
-  final pulumi.Input<String?>? additionalProperties;
-
-  /// Creates a new [MigrateProjectResponseTags].
-  /// [additionalProperties] Optional.
-  const MigrateProjectResponseTags({
-    this.additionalProperties,
-  });
-
+class const MigrateProjectResponseTags({
+  final pulumi.Input<String?>? additionalProperties,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'additionalProperties': ?additionalProperties,
-    };
+    return <String, dynamic>{'additionalProperties': ?additionalProperties};
   }
 
-  factory MigrateProjectResponseTags.fromMap(Map<String, dynamic> map) {
-    return MigrateProjectResponseTags(
-      additionalProperties: (() { final guardedValue = map['additionalProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalProperties: pulumi.decodeOptionalInput(
+        map['additionalProperties'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

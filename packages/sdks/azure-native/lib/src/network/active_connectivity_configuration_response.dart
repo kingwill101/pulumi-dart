@@ -1,75 +1,97 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_group_response.dart';
 import 'connectivity_group_itemlist_active_connectivity_configuration_response.dart';
 import 'hub_response.dart';
 
 /// Active connectivity configuration.
-class ActiveConnectivityConfigurationResponse {
+class const ActiveConnectivityConfigurationResponse({
   /// Groups for configuration
-  final pulumi.Input<List<ConnectivityGroupItemlistActiveConnectivityConfigurationResponse>?>? appliesToGroups;
+  final pulumi.Input<
+    List<ConnectivityGroupItemlistActiveConnectivityConfigurationResponse>?
+  >?
+  appliesToGroups,
+
   /// Deployment time string.
-  final pulumi.Input<String?>? commitTime;
+  final pulumi.Input<String?>? commitTime,
+
   /// Effective configuration groups.
-  final pulumi.Input<List<ConfigurationGroupResponse>?>? configurationGroups;
+  final pulumi.Input<List<ConfigurationGroupResponse>?>? configurationGroups,
+
   /// Connectivity topology type.
-  final pulumi.Input<String> connectivityTopology;
+  required final pulumi.Input<String> connectivityTopology,
+
   /// Flag if need to remove current existing peerings.
-  final pulumi.Input<String?>? deleteExistingPeering;
+  final pulumi.Input<String?>? deleteExistingPeering,
+
   /// A description of the connectivity configuration.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A friendly name for the resource.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// List of hubItems
-  final pulumi.Input<List<HubResponse>?>? hubs;
+  final pulumi.Input<List<HubResponse>?>? hubs,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Flag if global mesh is supported.
-  final pulumi.Input<String?>? isGlobal;
+  final pulumi.Input<String?>? isGlobal,
+
   /// The provisioning state of the connectivity configuration resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Deployment region.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ActiveConnectivityConfigurationResponse].
-  /// [appliesToGroups] Groups for configuration
-  /// [commitTime] Deployment time string.
-  /// [configurationGroups] Effective configuration groups.
-  /// [connectivityTopology] Connectivity topology type.
-  /// [deleteExistingPeering] Flag if need to remove current existing peerings.
-  /// [description] A description of the connectivity configuration.
-  /// [displayName] A friendly name for the resource.
-  /// [hubs] List of hubItems
-  /// [id] Resource ID.
-  /// [isGlobal] Flag if global mesh is supported.
-  /// [provisioningState] The provisioning state of the connectivity configuration resource.
-  /// [region] Deployment region.
-  const ActiveConnectivityConfigurationResponse({
-    this.appliesToGroups,
-    this.commitTime,
-    this.configurationGroups,
-    required this.connectivityTopology,
-    this.deleteExistingPeering,
-    this.description,
-    this.displayName,
-    this.hubs,
-    this.id,
-    this.isGlobal,
-    required this.provisioningState,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'appliesToGroups': ?pulumi.Input.mapOptionalInputValue<List<ConnectivityGroupItemlistActiveConnectivityConfigurationResponse>, List<Map<String, dynamic>>>(appliesToGroups, (value) => pulumi.Input.encodeList<ConnectivityGroupItemlistActiveConnectivityConfigurationResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'appliesToGroups':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              ConnectivityGroupItemlistActiveConnectivityConfigurationResponse
+            >,
+            List<Map<String, dynamic>>
+          >(
+            appliesToGroups,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ConnectivityGroupItemlistActiveConnectivityConfigurationResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'commitTime': ?commitTime,
-      'configurationGroups': ?pulumi.Input.mapOptionalInputValue<List<ConfigurationGroupResponse>, List<Map<String, dynamic>>>(configurationGroups, (value) => pulumi.Input.encodeList<ConfigurationGroupResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'configurationGroups':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ConfigurationGroupResponse>,
+            List<Map<String, dynamic>>
+          >(
+            configurationGroups,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ConfigurationGroupResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'connectivityTopology': connectivityTopology,
       'deleteExistingPeering': ?deleteExistingPeering,
       'description': ?description,
       'displayName': ?displayName,
-      'hubs': ?pulumi.Input.mapOptionalInputValue<List<HubResponse>, List<Map<String, dynamic>>>(hubs, (value) => pulumi.Input.encodeList<HubResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'hubs':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<HubResponse>,
+            List<Map<String, dynamic>>
+          >(
+            hubs,
+            (value) =>
+                pulumi.Input.encodeList<HubResponse, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'id': ?id,
       'isGlobal': ?isGlobal,
       'provisioningState': provisioningState,
@@ -77,20 +99,55 @@ class ActiveConnectivityConfigurationResponse {
     };
   }
 
-  factory ActiveConnectivityConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ActiveConnectivityConfigurationResponse(
-      appliesToGroups: (() { final guardedValue = map['appliesToGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ConnectivityGroupItemlistActiveConnectivityConfigurationResponse>(guardedValue, (value) => ConnectivityGroupItemlistActiveConnectivityConfigurationResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      commitTime: (() { final guardedValue = map['commitTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      configurationGroups: (() { final guardedValue = map['configurationGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ConfigurationGroupResponse>(guardedValue, (value) => ConfigurationGroupResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      connectivityTopology: pulumi.Input.fromValue(map['connectivityTopology'] as String),
-      deleteExistingPeering: (() { final guardedValue = map['deleteExistingPeering']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hubs: (() { final guardedValue = map['hubs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<HubResponse>(guardedValue, (value) => HubResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isGlobal: (() { final guardedValue = map['isGlobal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appliesToGroups: pulumi.decodeOptionalInput(
+        map['appliesToGroups'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ConnectivityGroupItemlistActiveConnectivityConfigurationResponse
+              .fromMap,
+        ),
+      ),
+      commitTime: pulumi.decodeOptionalInput(
+        map['commitTime'],
+        pulumi.decodeString,
+      ),
+      configurationGroups: pulumi.decodeOptionalInput(
+        map['configurationGroups'],
+        (value) =>
+            pulumi.decodeObjectList(value, ConfigurationGroupResponse.fromMap),
+      ),
+      connectivityTopology: pulumi.decodeInput(
+        map['connectivityTopology'],
+        pulumi.decodeString,
+      ),
+      deleteExistingPeering: pulumi.decodeOptionalInput(
+        map['deleteExistingPeering'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      hubs: pulumi.decodeOptionalInput(
+        map['hubs'],
+        (value) => pulumi.decodeObjectList(value, HubResponse.fromMap),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      isGlobal: pulumi.decodeOptionalInput(
+        map['isGlobal'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

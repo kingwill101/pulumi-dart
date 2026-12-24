@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_instance_args_doc}
-class GetInstanceArgs {
+class const GetInstanceArgs({
   /// Name of the instance
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the solution
-  final pulumi.Input<String> solutionName;
+  required final pulumi.Input<String> solutionName,
+
   /// Name of the target
-  final pulumi.Input<String> targetName;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [instanceName] Name of the instance
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [solutionName] Name of the solution
-  /// [targetName] Name of the target
-  const GetInstanceArgs({
-    required this.instanceName,
-    required this.resourceGroupName,
-    required this.solutionName,
-    required this.targetName,
-  });
-
+  required final pulumi.Input<String> targetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceName': instanceName,
@@ -37,12 +28,21 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionName: pulumi.Input.fromValue(map['solutionName'] as String),
-      targetName: pulumi.Input.fromValue(map['targetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionName: pulumi.decodeInput(
+        map['solutionName'],
+        pulumi.decodeString,
+      ),
+      targetName: pulumi.decodeInput(map['targetName'], pulumi.decodeString),
     );
   }
 }

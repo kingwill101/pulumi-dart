@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_table_args.dart';
 import 'data_table_column_info.dart';
 import 'data_table_scope_info.dart';
@@ -663,19 +664,24 @@ import 'data_table_state.dart';
 class DataTable extends pulumi.CustomResource {
   /// The count of rows in the data table.
   late final pulumi.Output<int> approximateRowCount;
+
   /// Details of all the columns in the table
   /// Structure is documented below.
   late final pulumi.Output<List<DataTableColumnInfo>?> columnInfos;
+
   /// Table create time
   late final pulumi.Output<String> createTime;
+
   /// The ID to use for the data table. This is also the display name for
   /// the data table. It must satisfy the following requirements:
   /// - Starts with letter.
   /// - Contains only letters, numbers and underscore.
   /// - Must be unique and has length &lt; 256.
   late final pulumi.Output<String> dataTableId;
+
   /// Data table unique id
   late final pulumi.Output<String> dataTableUuid;
+
   /// The policy governing the deletion of the data table.
   /// If set to `FORCE`, allows the deletion of the data table even if it contains rows.
   /// If set to `DEFAULT`,or if the field is omitted, the data table must be empty before it can be deleted.
@@ -688,40 +694,53 @@ class DataTable extends pulumi.CustomResource {
   ///
   /// Possible values: DEFAULT, FORCE, PREVENT, ABANDON, DELETE
   late final pulumi.Output<String> deletionPolicy;
+
   /// A user-provided description of the data table.
   late final pulumi.Output<String> description;
+
   /// The unique display name of the data table.
   late final pulumi.Output<String> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the data table
   /// Format:
   /// "{project}/locations/{region}/instances/{instance}/dataTables/{data_table}"
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// User-provided TTL of the data table.
   late final pulumi.Output<String?> rowTimeToLive;
+
   /// Last update time of the TTL of the data table.
   late final pulumi.Output<String> rowTimeToLiveUpdateTime;
+
   /// The count of rules using the data table.
   late final pulumi.Output<int> ruleAssociationsCount;
+
   /// The resource names for the associated Rules that use this
   /// data table. Format:
   /// projects/{project}/locations/{location}/instances/{instance}/rules/{rule}.
   /// {rule} here refers to the rule id.
   late final pulumi.Output<List<String>> rules;
+
   /// DataTableScopeInfo specifies the scope info of the data table.
   /// Structure is documented below.
   late final pulumi.Output<DataTableScopeInfo?> scopeInfo;
+
   /// Possible values:
   /// USER
   /// RULE
   /// SEARCH
   late final pulumi.Output<String> updateSource;
+
   /// Table update time
   late final pulumi.Output<String> updateTime;
 
@@ -734,13 +753,19 @@ class DataTable extends pulumi.CustomResource {
     DataTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataTable:DataTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/dataTable:DataTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     approximateRowCount = registerOutput<int>('approximateRowCount');
-    columnInfos = registerOutput<List<DataTableColumnInfo>?>('columnInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataTableColumnInfo>(guardedValue, (value) => DataTableColumnInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    columnInfos = registerOutput<List<DataTableColumnInfo>?>(
+      'columnInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataTableColumnInfo.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     dataTableId = registerOutput<String>('dataTableId');
     dataTableUuid = registerOutput<String>('dataTableUuid');
@@ -754,8 +779,18 @@ class DataTable extends pulumi.CustomResource {
     rowTimeToLive = registerOutput<String?>('rowTimeToLive');
     rowTimeToLiveUpdateTime = registerOutput<String>('rowTimeToLiveUpdateTime');
     ruleAssociationsCount = registerOutput<int>('ruleAssociationsCount');
-    rules = registerOutput<List<String>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopeInfo = registerOutput<DataTableScopeInfo?>('scopeInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTableScopeInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<String>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopeInfo = registerOutput<DataTableScopeInfo?>(
+      'scopeInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataTableScopeInfo.fromMap),
+    );
     updateSource = registerOutput<String>('updateSource');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -779,13 +814,19 @@ class DataTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dataTable:DataTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/dataTable:DataTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     approximateRowCount = registerOutput<int>('approximateRowCount');
-    columnInfos = registerOutput<List<DataTableColumnInfo>?>('columnInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataTableColumnInfo>(guardedValue, (value) => DataTableColumnInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    columnInfos = registerOutput<List<DataTableColumnInfo>?>(
+      'columnInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataTableColumnInfo.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     dataTableId = registerOutput<String>('dataTableId');
     dataTableUuid = registerOutput<String>('dataTableUuid');
@@ -799,8 +840,18 @@ class DataTable extends pulumi.CustomResource {
     rowTimeToLive = registerOutput<String?>('rowTimeToLive');
     rowTimeToLiveUpdateTime = registerOutput<String>('rowTimeToLiveUpdateTime');
     ruleAssociationsCount = registerOutput<int>('ruleAssociationsCount');
-    rules = registerOutput<List<String>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopeInfo = registerOutput<DataTableScopeInfo?>('scopeInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTableScopeInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<String>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopeInfo = registerOutput<DataTableScopeInfo?>(
+      'scopeInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataTableScopeInfo.fromMap),
+    );
     updateSource = registerOutput<String>('updateSource');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -815,7 +866,13 @@ class DataTable extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     approximateRowCount = registerOutput<int>('approximateRowCount');
-    columnInfos = registerOutput<List<DataTableColumnInfo>?>('columnInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataTableColumnInfo>(guardedValue, (value) => DataTableColumnInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    columnInfos = registerOutput<List<DataTableColumnInfo>?>(
+      'columnInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DataTableColumnInfo.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     dataTableId = registerOutput<String>('dataTableId');
     dataTableUuid = registerOutput<String>('dataTableUuid');
@@ -824,13 +881,23 @@ class DataTable extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rowTimeToLive = registerOutput<String?>('rowTimeToLive');
     rowTimeToLiveUpdateTime = registerOutput<String>('rowTimeToLiveUpdateTime');
     ruleAssociationsCount = registerOutput<int>('ruleAssociationsCount');
-    rules = registerOutput<List<String>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    scopeInfo = registerOutput<DataTableScopeInfo?>('scopeInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataTableScopeInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<String>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    scopeInfo = registerOutput<DataTableScopeInfo?>(
+      'scopeInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataTableScopeInfo.fromMap),
+    );
     updateSource = registerOutput<String>('updateSource');
     updateTime = registerOutput<String>('updateTime');
   }

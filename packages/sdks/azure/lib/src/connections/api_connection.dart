@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_connection_args.dart';
 import 'api_connection_state.dart';
 
@@ -318,16 +319,21 @@ import 'api_connection_state.dart';
 class ApiConnection extends pulumi.CustomResource {
   /// A display name for this API Connection.
   late final pulumi.Output<String> displayName;
+
   /// The ID of the Managed API which this API Connection is linked to. Changing this forces a new API Connection to be created.
   late final pulumi.Output<String> managedApiId;
+
   /// The Name which should be used for this API Connection. Changing this forces a new API Connection to be created.
   late final pulumi.Output<String> name;
+
   /// A map of parameter values associated with this API Connection.
   ///
   /// &gt; **Note:** The Azure API doesn't return sensitive parameters in the API response which can lead to a diff, as such you may need to use Terraform's `ignoreChanges` functionality on this field as shown in the Example Usage above.
   late final pulumi.Output<Map<String, String>?> parameterValues;
+
   /// The name of the Resource Group where this API Connection should exist. Changing this forces a new API Connection to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the API Connection.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -340,17 +346,29 @@ class ApiConnection extends pulumi.CustomResource {
     ApiConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:connections/apiConnection:ApiConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:connections/apiConnection:ApiConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     displayName = registerOutput<String>('displayName');
     managedApiId = registerOutput<String>('managedApiId');
     this.name = registerOutput<String>('name');
-    parameterValues = registerOutput<Map<String, String>?>('parameterValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameterValues = registerOutput<Map<String, String>?>(
+      'parameterValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ApiConnection] resource's state with the given [name] and [id].
@@ -372,17 +390,29 @@ class ApiConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:connections/apiConnection:ApiConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:connections/apiConnection:ApiConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     displayName = registerOutput<String>('displayName');
     managedApiId = registerOutput<String>('managedApiId');
     this.name = registerOutput<String>('name');
-    parameterValues = registerOutput<Map<String, String>?>('parameterValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameterValues = registerOutput<Map<String, String>?>(
+      'parameterValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApiConnection] resource.
@@ -396,9 +426,21 @@ class ApiConnection extends pulumi.CustomResource {
       ) {
     displayName = registerOutput<String>('displayName');
     managedApiId = registerOutput<String>('managedApiId');
-    this.name = registerOutput<String>('name');
-    parameterValues = registerOutput<Map<String, String>?>('parameterValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameterValues = registerOutput<Map<String, String>?>(
+      'parameterValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dns_location_args.dart';
 import 'zero_trust_dns_location_endpoints.dart';
 import 'zero_trust_dns_location_max_ttl.dart';
@@ -408,31 +409,44 @@ import 'zero_trust_dns_location_state.dart';
 class ZeroTrustDnsLocation extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Indicate whether this location is the default location.
   late final pulumi.Output<bool> clientDefault;
   late final pulumi.Output<String> createdAt;
+
   /// Enable DNS64 synthesis for DNS queries matched to this location. When updating a location, omitting this field resets it to false.
   late final pulumi.Output<bool> dns64Enabled;
+
   /// Specify the identifier of the pair of IPv4 addresses assigned to this location. When creating a location, if this field is absent or set to null, the pair of shared IPv4 addresses (0e4a32c6-6fb8-4858-9296-98f51631e8e6) is auto-assigned. When updating a location, if this field is absent or set to null, the pre-assigned pair remains unchanged.
   late final pulumi.Output<String> dnsDestinationIpsId;
+
   /// Specify the UUID of the IPv6 block brought to the gateway so that this location's IPv6 address is allocated from the Bring Your Own IPv6 (BYOIPv6) block rather than the standard Cloudflare IPv6 block.
   late final pulumi.Output<String> dnsDestinationIpv6BlockId;
+
   /// Specify the DNS over HTTPS domain that receives DNS requests. Gateway automatically generates this value.
   late final pulumi.Output<String> dohSubdomain;
+
   /// Indicate whether the location must resolve EDNS queries.
   late final pulumi.Output<bool> ecsSupport;
+
   /// Configure the destination endpoints for this location.
   late final pulumi.Output<ZeroTrustDnsLocationEndpoints?> endpoints;
+
   /// Defines the automatically generated IPv6 destination IP assigned to this location. Gateway counts all DNS requests sent to this IP as requests under this location.
   late final pulumi.Output<String> ip;
+
   /// Show the primary destination IPv4 address from the pair identified dns*destination*ips_id. This field read-only.
   late final pulumi.Output<String> ipv4Destination;
+
   /// Show the backup destination IPv4 address from the pair identified dns*destination*ips_id. This field read-only.
   late final pulumi.Output<String> ipv4DestinationBackup;
+
   /// Controls how DNS response TTLs are capped for this location relative to the account `maxTtlSecs` setting. Omitting `maxTtl` on update resets it to `inherit`.
   late final pulumi.Output<ZeroTrustDnsLocationMaxTtl> maxTtl;
+
   /// Specify the location name.
   late final pulumi.Output<String> name;
+
   /// Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location.
   late final pulumi.Output<List<ZeroTrustDnsLocationNetwork>> networks;
   late final pulumi.Output<String> updatedAt;
@@ -446,26 +460,45 @@ class ZeroTrustDnsLocation extends pulumi.CustomResource {
     ZeroTrustDnsLocationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDnsLocation:ZeroTrustDnsLocation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDnsLocation:ZeroTrustDnsLocation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     clientDefault = registerOutput<bool>('clientDefault');
     createdAt = registerOutput<String>('createdAt');
     dns64Enabled = registerOutput<bool>('dns64Enabled');
     dnsDestinationIpsId = registerOutput<String>('dnsDestinationIpsId');
-    dnsDestinationIpv6BlockId = registerOutput<String>('dnsDestinationIpv6BlockId');
+    dnsDestinationIpv6BlockId = registerOutput<String>(
+      'dnsDestinationIpv6BlockId',
+    );
     dohSubdomain = registerOutput<String>('dohSubdomain');
     ecsSupport = registerOutput<bool>('ecsSupport');
-    endpoints = registerOutput<ZeroTrustDnsLocationEndpoints?>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDnsLocationEndpoints.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<ZeroTrustDnsLocationEndpoints?>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDnsLocationEndpoints.fromMap,
+      ),
+    );
     ip = registerOutput<String>('ip');
     ipv4Destination = registerOutput<String>('ipv4Destination');
     ipv4DestinationBackup = registerOutput<String>('ipv4DestinationBackup');
-    maxTtl = registerOutput<ZeroTrustDnsLocationMaxTtl>('maxTtl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDnsLocationMaxTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maxTtl = registerOutput<ZeroTrustDnsLocationMaxTtl>(
+      'maxTtl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDnsLocationMaxTtl.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ZeroTrustDnsLocationNetwork>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDnsLocationNetwork>(guardedValue, (value) => ZeroTrustDnsLocationNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    networks = registerOutput<List<ZeroTrustDnsLocationNetwork>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDnsLocationNetwork.fromMap),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -488,26 +521,45 @@ class ZeroTrustDnsLocation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDnsLocation:ZeroTrustDnsLocation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDnsLocation:ZeroTrustDnsLocation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     clientDefault = registerOutput<bool>('clientDefault');
     createdAt = registerOutput<String>('createdAt');
     dns64Enabled = registerOutput<bool>('dns64Enabled');
     dnsDestinationIpsId = registerOutput<String>('dnsDestinationIpsId');
-    dnsDestinationIpv6BlockId = registerOutput<String>('dnsDestinationIpv6BlockId');
+    dnsDestinationIpv6BlockId = registerOutput<String>(
+      'dnsDestinationIpv6BlockId',
+    );
     dohSubdomain = registerOutput<String>('dohSubdomain');
     ecsSupport = registerOutput<bool>('ecsSupport');
-    endpoints = registerOutput<ZeroTrustDnsLocationEndpoints?>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDnsLocationEndpoints.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<ZeroTrustDnsLocationEndpoints?>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDnsLocationEndpoints.fromMap,
+      ),
+    );
     ip = registerOutput<String>('ip');
     ipv4Destination = registerOutput<String>('ipv4Destination');
     ipv4DestinationBackup = registerOutput<String>('ipv4DestinationBackup');
-    maxTtl = registerOutput<ZeroTrustDnsLocationMaxTtl>('maxTtl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDnsLocationMaxTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maxTtl = registerOutput<ZeroTrustDnsLocationMaxTtl>(
+      'maxTtl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDnsLocationMaxTtl.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ZeroTrustDnsLocationNetwork>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDnsLocationNetwork>(guardedValue, (value) => ZeroTrustDnsLocationNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    networks = registerOutput<List<ZeroTrustDnsLocationNetwork>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDnsLocationNetwork.fromMap),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -525,16 +577,35 @@ class ZeroTrustDnsLocation extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     dns64Enabled = registerOutput<bool>('dns64Enabled');
     dnsDestinationIpsId = registerOutput<String>('dnsDestinationIpsId');
-    dnsDestinationIpv6BlockId = registerOutput<String>('dnsDestinationIpv6BlockId');
+    dnsDestinationIpv6BlockId = registerOutput<String>(
+      'dnsDestinationIpv6BlockId',
+    );
     dohSubdomain = registerOutput<String>('dohSubdomain');
     ecsSupport = registerOutput<bool>('ecsSupport');
-    endpoints = registerOutput<ZeroTrustDnsLocationEndpoints?>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDnsLocationEndpoints.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<ZeroTrustDnsLocationEndpoints?>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDnsLocationEndpoints.fromMap,
+      ),
+    );
     ip = registerOutput<String>('ip');
     ipv4Destination = registerOutput<String>('ipv4Destination');
     ipv4DestinationBackup = registerOutput<String>('ipv4DestinationBackup');
-    maxTtl = registerOutput<ZeroTrustDnsLocationMaxTtl>('maxTtl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDnsLocationMaxTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ZeroTrustDnsLocationNetwork>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDnsLocationNetwork>(guardedValue, (value) => ZeroTrustDnsLocationNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    maxTtl = registerOutput<ZeroTrustDnsLocationMaxTtl>(
+      'maxTtl',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustDnsLocationMaxTtl.fromMap),
+    );
+    name = registerOutput<String>('name');
+    networks = registerOutput<List<ZeroTrustDnsLocationNetwork>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustDnsLocationNetwork.fromMap),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

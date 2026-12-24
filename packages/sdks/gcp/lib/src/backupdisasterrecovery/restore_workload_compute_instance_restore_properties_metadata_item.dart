@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesMetadataItem {
+class const RestoreWorkloadComputeInstanceRestorePropertiesMetadataItem({
   /// (Optional)
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// (Optional)
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesMetadataItem].
-  /// [key] (Optional)
-  /// [value] (Optional)
-  const RestoreWorkloadComputeInstanceRestorePropertiesMetadataItem({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesMetadataItem.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesMetadataItem(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

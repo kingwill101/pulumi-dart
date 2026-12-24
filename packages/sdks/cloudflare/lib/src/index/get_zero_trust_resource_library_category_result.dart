@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getZeroTrustResourceLibraryCategory.
-class GetZeroTrustResourceLibraryCategoryResult {
-  final String? accountId;
+class const GetZeroTrustResourceLibraryCategoryResult({
+  final String? accountId,
+
   /// Returns the category creation time.
-  final String? createdAt;
+  final String? createdAt,
+
   /// Returns the category description.
-  final String? description;
+  final String? description,
+
   /// Numeric identifier for an application category.
-  final int? id;
+  final int? id,
+
   /// Returns the category name.
-  final String? name;
-
-  /// Creates a new [GetZeroTrustResourceLibraryCategoryResult].
-  /// [accountId] Optional.
-  /// [createdAt] Returns the category creation time.
-  /// [description] Returns the category description.
-  /// [id] Numeric identifier for an application category.
-  /// [name] Returns the category name.
-  const GetZeroTrustResourceLibraryCategoryResult({
-    this.accountId,
-    this.createdAt,
-    this.description,
-    this.id,
-    this.name,
-  });
-
+  final String? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -37,13 +28,16 @@ class GetZeroTrustResourceLibraryCategoryResult {
     };
   }
 
-  factory GetZeroTrustResourceLibraryCategoryResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustResourceLibraryCategoryResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceAccelerator {
+class const InstanceAccelerator({
   /// The type of an accelator for a CDF instance.
   /// Possible values are: `CDC`, `HEALTHCARE`, `CCAI_INSIGHTS`.
-  final pulumi.Input<String> acceleratorType;
+  required final pulumi.Input<String> acceleratorType,
+
   /// The type of an accelator for a CDF instance.
   /// Possible values are: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [InstanceAccelerator].
-  /// [acceleratorType] The type of an accelator for a CDF instance.
-  /// [state] The type of an accelator for a CDF instance.
-  const InstanceAccelerator({
-    required this.acceleratorType,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorType': acceleratorType,
@@ -25,10 +18,13 @@ class InstanceAccelerator {
     };
   }
 
-  factory InstanceAccelerator.fromMap(Map<String, dynamic> map) {
-    return InstanceAccelerator(
-      acceleratorType: pulumi.Input.fromValue(map['acceleratorType'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceleratorType: pulumi.decodeInput(
+        map['acceleratorType'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

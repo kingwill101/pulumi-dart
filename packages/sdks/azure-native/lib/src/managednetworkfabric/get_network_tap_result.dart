@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_tap_properties_response_destinations.dart';
 import 'system_data_response.dart';
 
@@ -8,32 +9,46 @@ import 'system_data_response.dart';
 class GetNetworkTapResult {
   /// Administrative state of the resource. Example -Enabled/Disabled
   final String? administrativeState;
+
   /// Switch configuration description.
   final String? annotation;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Gets the configurations state of the resource.
   final String? configurationState;
+
   /// List of destinations to send the filter traffic.
   final List<NetworkTapPropertiesResponseDestinations>? destinations;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// The name of the resource
   final String? name;
+
   /// ARM resource ID of the Network Packet Broker.
   final String? networkPacketBrokerId;
+
   /// Polling type.
   final String? pollingType;
+
   /// Provides you the latest status of the NFC service, whether it is Accepted, updating, Succeeded or Failed. During this process, the states keep changing based on the status of Network Tap provisioning.
   final String? provisioningState;
+
   /// Source Tap Rule Id. ARM Resource ID of the Network Tap Rule.
   final String? sourceTapRuleId;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -53,7 +68,7 @@ class GetNetworkTapResult {
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetNetworkTapResult({
+  new({
     this.administrativeState,
     this.annotation,
     this.azureApiVersion,
@@ -77,7 +92,14 @@ class GetNetworkTapResult {
       'annotation': ?annotation,
       'azureApiVersion': ?azureApiVersion,
       'configurationState': ?configurationState,
-      'destinations': ?(() { final guardedValue = destinations; if (guardedValue == null) return null; return pulumi.Input.encodeList<NetworkTapPropertiesResponseDestinations, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'destinations': ?switch (destinations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            NetworkTapPropertiesResponseDestinations,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'location': ?location,
       'name': ?name,
@@ -91,23 +113,56 @@ class GetNetworkTapResult {
     };
   }
 
-  factory GetNetworkTapResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkTapResult(
-      administrativeState: (() { final guardedValue = map['administrativeState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      annotation: (() { final guardedValue = map['annotation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      configurationState: (() { final guardedValue = map['configurationState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      destinations: (() { final guardedValue = map['destinations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkTapPropertiesResponseDestinations>(guardedValue, (value) => NetworkTapPropertiesResponseDestinations.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkPacketBrokerId: (() { final guardedValue = map['networkPacketBrokerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pollingType: (() { final guardedValue = map['pollingType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceTapRuleId: (() { final guardedValue = map['sourceTapRuleId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administrativeState: pulumi.decodeOptional(
+        map['administrativeState'],
+        pulumi.decodeString,
+      ),
+      annotation: pulumi.decodeOptional(map['annotation'], pulumi.decodeString),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      configurationState: pulumi.decodeOptional(
+        map['configurationState'],
+        pulumi.decodeString,
+      ),
+      destinations: pulumi.decodeOptional(
+        map['destinations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkTapPropertiesResponseDestinations.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkPacketBrokerId: pulumi.decodeOptional(
+        map['networkPacketBrokerId'],
+        pulumi.decodeString,
+      ),
+      pollingType: pulumi.decodeOptional(
+        map['pollingType'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      sourceTapRuleId: pulumi.decodeOptional(
+        map['sourceTapRuleId'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

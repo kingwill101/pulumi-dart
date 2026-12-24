@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_perimeter_spec.dart';
 import 'service_perimeter_status.dart';
 
@@ -8,24 +9,28 @@ import 'service_perimeter_status.dart';
 /// The set of arguments for ServicePerimeter.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_service_perimeter_service_perimeter_args_doc}
-class ServicePerimeterArgs {
+class const ServicePerimeterArgs({
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Description of the ServicePerimeter and its use. Does not affect
   /// behavior.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Resource name for the ServicePerimeter. The shortName component must
   /// begin with a letter and only include alphanumeric and '_'.
   /// Format: accessPolicies/{policy_id}/servicePerimeters/{short_name}
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The AccessPolicy this ServicePerimeter lives in.
   /// Format: accessPolicies/{policy_id}
-  final pulumi.Input<String> parent;
+  required final pulumi.Input<String> parent,
+
   /// Specifies the type of the Perimeter. There are two types: regular and
   /// bridge. Regular Service Perimeter contains resources, access levels,
   /// and restricted services. Every resource can be in at most
@@ -42,20 +47,24 @@ class ServicePerimeterArgs {
   /// themselves.
   /// Default value is `PERIMETER_TYPE_REGULAR`.
   /// Possible values are: `PERIMETER_TYPE_REGULAR`, `PERIMETER_TYPE_BRIDGE`.
-  final pulumi.Input<String?>? perimeterType;
+  final pulumi.Input<String?>? perimeterType,
+
   /// Proposed (or dry run) ServicePerimeter configuration.
   /// This configuration allows to specify and test ServicePerimeter configuration
   /// without enforcing actual access restrictions. Only allowed to be set when
   /// the `useExplicitDryRunSpec` flag is set.
   /// Structure is documented below.
-  final pulumi.Input<ServicePerimeterSpec?>? spec;
+  final pulumi.Input<ServicePerimeterSpec?>? spec,
+
   /// ServicePerimeter configuration. Specifies sets of resources,
   /// restricted services and access levels that determine
   /// perimeter content and boundaries.
   /// Structure is documented below.
-  final pulumi.Input<ServicePerimeterStatus?>? status;
+  final pulumi.Input<ServicePerimeterStatus?>? status,
+
   /// Human readable title. Must be unique within the Policy.
-  final pulumi.Input<String> title;
+  required final pulumi.Input<String> title,
+
   /// Use explicit dry run spec flag. Ordinarily, a dry-run spec implicitly exists
   /// for all Service Perimeters, and that spec is identical to the status for those
   /// Service Perimeters. When this flag is set, it inhibits the generation of the
@@ -65,30 +74,8 @@ class ServicePerimeterArgs {
   /// actually enforcing them. This testing is done through analyzing the differences
   /// between currently enforced and suggested restrictions. useExplicitDryRunSpec must
   /// bet set to True if any of the fields in the spec are set to non-default values.
-  final pulumi.Input<bool?>? useExplicitDryRunSpec;
-
-  /// Creates a new [ServicePerimeterArgs].
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] Description of the ServicePerimeter and its use. Does not affect
-  /// [name] Resource name for the ServicePerimeter. The shortName component must
-  /// [parent] The AccessPolicy this ServicePerimeter lives in.
-  /// [perimeterType] Specifies the type of the Perimeter. There are two types: regular and
-  /// [spec] Proposed (or dry run) ServicePerimeter configuration.
-  /// [status] ServicePerimeter configuration. Specifies sets of resources,
-  /// [title] Human readable title. Must be unique within the Policy.
-  /// [useExplicitDryRunSpec] Use explicit dry run spec flag. Ordinarily, a dry-run spec implicitly exists
-  const ServicePerimeterArgs({
-    this.deletionPolicy,
-    this.description,
-    this.name,
-    required this.parent,
-    this.perimeterType,
-    this.spec,
-    this.status,
-    required this.title,
-    this.useExplicitDryRunSpec,
-  });
-
+  final pulumi.Input<bool?>? useExplicitDryRunSpec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
@@ -96,24 +83,50 @@ class ServicePerimeterArgs {
       'name': ?name,
       'parent': parent,
       'perimeterType': ?perimeterType,
-      'spec': ?pulumi.Input.mapOptionalInputValue<ServicePerimeterSpec, Map<String, dynamic>>(spec, (value) => value.toMap()),
-      'status': ?pulumi.Input.mapOptionalInputValue<ServicePerimeterStatus, Map<String, dynamic>>(status, (value) => value.toMap()),
+      'spec':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServicePerimeterSpec,
+            Map<String, dynamic>
+          >(spec, (value) => value.toMap()),
+      'status':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServicePerimeterStatus,
+            Map<String, dynamic>
+          >(status, (value) => value.toMap()),
       'title': title,
       'useExplicitDryRunSpec': ?useExplicitDryRunSpec,
     };
   }
 
-  factory ServicePerimeterArgs.fromMap(Map<String, dynamic> map) {
-    return ServicePerimeterArgs(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parent: pulumi.Input.fromValue(map['parent'] as String),
-      perimeterType: (() { final guardedValue = map['perimeterType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      spec: (() { final guardedValue = map['spec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServicePerimeterSpec.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServicePerimeterStatus.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      title: pulumi.Input.fromValue(map['title'] as String),
-      useExplicitDryRunSpec: (() { final guardedValue = map['useExplicitDryRunSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      parent: pulumi.decodeInput(map['parent'], pulumi.decodeString),
+      perimeterType: pulumi.decodeOptionalInput(
+        map['perimeterType'],
+        pulumi.decodeString,
+      ),
+      spec: pulumi.decodeOptionalObjectInput(
+        map['spec'],
+        ServicePerimeterSpec.fromMap,
+      ),
+      status: pulumi.decodeOptionalObjectInput(
+        map['status'],
+        ServicePerimeterStatus.fromMap,
+      ),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
+      useExplicitDryRunSpec: pulumi.decodeOptionalInput(
+        map['useExplicitDryRunSpec'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

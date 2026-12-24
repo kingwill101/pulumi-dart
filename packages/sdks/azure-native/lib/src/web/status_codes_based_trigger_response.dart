@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Trigger based on status code.
-class StatusCodesBasedTriggerResponse {
+class const StatusCodesBasedTriggerResponse({
   /// Request Count.
-  final pulumi.Input<int?>? count;
+  final pulumi.Input<int?>? count,
+
   /// Request Path
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// HTTP status code.
-  final pulumi.Input<int?>? status;
+  final pulumi.Input<int?>? status,
+
   /// Request Sub Status.
-  final pulumi.Input<int?>? subStatus;
+  final pulumi.Input<int?>? subStatus,
+
   /// Time interval.
-  final pulumi.Input<String?>? timeInterval;
+  final pulumi.Input<String?>? timeInterval,
+
   /// Win32 error code.
-  final pulumi.Input<int?>? win32Status;
-
-  /// Creates a new [StatusCodesBasedTriggerResponse].
-  /// [count] Request Count.
-  /// [path] Request Path
-  /// [status] HTTP status code.
-  /// [subStatus] Request Sub Status.
-  /// [timeInterval] Time interval.
-  /// [win32Status] Win32 error code.
-  const StatusCodesBasedTriggerResponse({
-    this.count,
-    this.path,
-    this.status,
-    this.subStatus,
-    this.timeInterval,
-    this.win32Status,
-  });
-
+  final pulumi.Input<int?>? win32Status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'count': ?count,
@@ -44,14 +33,20 @@ class StatusCodesBasedTriggerResponse {
     };
   }
 
-  factory StatusCodesBasedTriggerResponse.fromMap(Map<String, dynamic> map) {
-    return StatusCodesBasedTriggerResponse(
-      count: (() { final guardedValue = map['count']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      subStatus: (() { final guardedValue = map['subStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      timeInterval: (() { final guardedValue = map['timeInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      win32Status: (() { final guardedValue = map['win32Status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeOptionalInput(map['count'], pulumi.decodeInt),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeInt),
+      subStatus: pulumi.decodeOptionalInput(map['subStatus'], pulumi.decodeInt),
+      timeInterval: pulumi.decodeOptionalInput(
+        map['timeInterval'],
+        pulumi.decodeString,
+      ),
+      win32Status: pulumi.decodeOptionalInput(
+        map['win32Status'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

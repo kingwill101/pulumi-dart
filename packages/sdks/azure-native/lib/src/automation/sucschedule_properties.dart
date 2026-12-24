@@ -1,70 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'advanced_schedule.dart';
 
 /// Definition of schedule parameters.
-class SUCScheduleProperties {
+class const SUCScheduleProperties({
   /// Gets or sets the advanced schedule.
-  final pulumi.Input<AdvancedSchedule?>? advancedSchedule;
+  final pulumi.Input<AdvancedSchedule?>? advancedSchedule,
+
   /// Gets or sets the creation time.
-  final pulumi.Input<String?>? creationTime;
+  final pulumi.Input<String?>? creationTime,
+
   /// Gets or sets the description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Gets or sets the end time of the schedule.
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// Gets or sets the expiry time's offset in minutes.
-  final pulumi.Input<double?>? expiryTimeOffsetMinutes;
+  final pulumi.Input<double?>? expiryTimeOffsetMinutes,
+
   /// Gets or sets the frequency of the schedule.
-  final pulumi.Input<dynamic>? frequency;
+  final pulumi.Input<dynamic>? frequency,
+
   /// Gets or sets the interval of the schedule.
-  final pulumi.Input<double?>? interval;
+  final pulumi.Input<double?>? interval,
+
   /// Gets or sets a value indicating whether this schedule is enabled.
-  final pulumi.Input<bool?>? isEnabled;
+  final pulumi.Input<bool?>? isEnabled,
+
   /// Gets or sets the last modified time.
-  final pulumi.Input<String?>? lastModifiedTime;
+  final pulumi.Input<String?>? lastModifiedTime,
+
   /// Gets or sets the next run time of the schedule.
-  final pulumi.Input<String?>? nextRun;
+  final pulumi.Input<String?>? nextRun,
+
   /// Gets or sets the next run time's offset in minutes.
-  final pulumi.Input<double?>? nextRunOffsetMinutes;
+  final pulumi.Input<double?>? nextRunOffsetMinutes,
+
   /// Gets or sets the start time of the schedule.
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// Gets or sets the time zone of the schedule.
-  final pulumi.Input<String?>? timeZone;
-
-  /// Creates a new [SUCScheduleProperties].
-  /// [advancedSchedule] Gets or sets the advanced schedule.
-  /// [creationTime] Gets or sets the creation time.
-  /// [description] Gets or sets the description.
-  /// [expiryTime] Gets or sets the end time of the schedule.
-  /// [expiryTimeOffsetMinutes] Gets or sets the expiry time's offset in minutes.
-  /// [frequency] Gets or sets the frequency of the schedule.
-  /// [interval] Gets or sets the interval of the schedule.
-  /// [isEnabled] Gets or sets a value indicating whether this schedule is enabled.
-  /// [lastModifiedTime] Gets or sets the last modified time.
-  /// [nextRun] Gets or sets the next run time of the schedule.
-  /// [nextRunOffsetMinutes] Gets or sets the next run time's offset in minutes.
-  /// [startTime] Gets or sets the start time of the schedule.
-  /// [timeZone] Gets or sets the time zone of the schedule.
-  const SUCScheduleProperties({
-    this.advancedSchedule,
-    this.creationTime,
-    this.description,
-    this.expiryTime,
-    this.expiryTimeOffsetMinutes,
-    this.frequency,
-    this.interval,
-    this.isEnabled,
-    this.lastModifiedTime,
-    this.nextRun,
-    this.nextRunOffsetMinutes,
-    this.startTime,
-    this.timeZone,
-  });
-
+  final pulumi.Input<String?>? timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'advancedSchedule': ?pulumi.Input.mapOptionalInputValue<AdvancedSchedule, Map<String, dynamic>>(advancedSchedule, (value) => value.toMap()),
+      'advancedSchedule':
+          ?pulumi.Input.mapOptionalInputValue<
+            AdvancedSchedule,
+            Map<String, dynamic>
+          >(advancedSchedule, (value) => value.toMap()),
       'creationTime': ?creationTime,
       'description': ?description,
       'expiryTime': ?expiryTime,
@@ -80,21 +67,54 @@ class SUCScheduleProperties {
     };
   }
 
-  factory SUCScheduleProperties.fromMap(Map<String, dynamic> map) {
-    return SUCScheduleProperties(
-      advancedSchedule: (() { final guardedValue = map['advancedSchedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AdvancedSchedule.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      creationTime: (() { final guardedValue = map['creationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiryTimeOffsetMinutes: (() { final guardedValue = map['expiryTimeOffsetMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lastModifiedTime: (() { final guardedValue = map['lastModifiedTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextRun: (() { final guardedValue = map['nextRun']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextRunOffsetMinutes: (() { final guardedValue = map['nextRunOffsetMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedSchedule: pulumi.decodeOptionalObjectInput(
+        map['advancedSchedule'],
+        AdvancedSchedule.fromMap,
+      ),
+      creationTime: pulumi.decodeOptionalInput(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      expiryTimeOffsetMinutes: pulumi.decodeOptionalInput(
+        map['expiryTimeOffsetMinutes'],
+        pulumi.decodeNumber,
+      ),
+      frequency: pulumi.decodeOptionalInput(map['frequency'], (value) => value),
+      interval: pulumi.decodeOptionalInput(
+        map['interval'],
+        pulumi.decodeNumber,
+      ),
+      isEnabled: pulumi.decodeOptionalInput(
+        map['isEnabled'],
+        pulumi.decodeBool,
+      ),
+      lastModifiedTime: pulumi.decodeOptionalInput(
+        map['lastModifiedTime'],
+        pulumi.decodeString,
+      ),
+      nextRun: pulumi.decodeOptionalInput(map['nextRun'], pulumi.decodeString),
+      nextRunOffsetMinutes: pulumi.decodeOptionalInput(
+        map['nextRunOffsetMinutes'],
+        pulumi.decodeNumber,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

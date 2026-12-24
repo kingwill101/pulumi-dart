@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum JobStatus implements pulumi.PulumiEnum<String> {
+enum JobStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cANCELLED("CANCELLED"),
   cOMPLETE("COMPLETE"),
   iDLE("IDLE"),
@@ -9,16 +10,13 @@ enum JobStatus implements pulumi.PulumiEnum<String> {
   rUNNING("RUNNING"),
   uSERPAUSED("USER_PAUSED");
 
-  const JobStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobStatus fromValue(String value) {
-    for (final item in JobStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobStatus value: $value');
-  }
+  static JobStatus fromValue(String value) => switch (value) {
+    "CANCELLED" => .cANCELLED,
+    "COMPLETE" => .cOMPLETE,
+    "IDLE" => .iDLE,
+    "PAUSED" => .pAUSED,
+    "RUNNING" => .rUNNING,
+    "USER_PAUSED" => .uSERPAUSED,
+    _ => throw ArgumentError('Unknown JobStatus value: $value'),
+  };
 }

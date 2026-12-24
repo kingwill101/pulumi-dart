@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_control_list_args.dart';
 import 'access_control_list_match_configuration_response.dart';
 import 'common_dynamic_match_configuration_response.dart';
@@ -701,34 +702,51 @@ import 'system_data_response.dart';
 class AccessControlList extends pulumi.CustomResource {
   /// Access Control List file URL.
   late final pulumi.Output<String?> aclsUrl;
+
   /// Administrative state of the resource.
   late final pulumi.Output<String> administrativeState;
+
   /// Switch configuration description.
   late final pulumi.Output<String?> annotation;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Configuration state of the resource.
   late final pulumi.Output<String> configurationState;
+
   /// Input method to configure Access Control List.
   late final pulumi.Output<String> configurationType;
+
   /// Default action that needs to be applied when no condition is matched. Example: Permit | Deny.
   late final pulumi.Output<String?> defaultAction;
+
   /// List of dynamic match configurations.
-  late final pulumi.Output<List<CommonDynamicMatchConfigurationResponse>?> dynamicMatchConfigurations;
+  late final pulumi.Output<List<CommonDynamicMatchConfigurationResponse>?>
+  dynamicMatchConfigurations;
+
   /// The last synced timestamp.
   late final pulumi.Output<String> lastSyncedTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// List of match configurations.
-  late final pulumi.Output<List<AccessControlListMatchConfigurationResponse>?> matchConfigurations;
+  late final pulumi.Output<List<AccessControlListMatchConfigurationResponse>?>
+  matchConfigurations;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -741,11 +759,11 @@ class AccessControlList extends pulumi.CustomResource {
     AccessControlListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:managednetworkfabric:AccessControlList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:managednetworkfabric:AccessControlList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclsUrl = registerOutput<String?>('aclsUrl');
     administrativeState = registerOutput<String>('administrativeState');
     annotation = registerOutput<String?>('annotation');
@@ -753,14 +771,44 @@ class AccessControlList extends pulumi.CustomResource {
     configurationState = registerOutput<String>('configurationState');
     configurationType = registerOutput<String>('configurationType');
     defaultAction = registerOutput<String?>('defaultAction');
-    dynamicMatchConfigurations = registerOutput<List<CommonDynamicMatchConfigurationResponse>?>('dynamicMatchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CommonDynamicMatchConfigurationResponse>(guardedValue, (value) => CommonDynamicMatchConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamicMatchConfigurations =
+        registerOutput<List<CommonDynamicMatchConfigurationResponse>?>(
+          'dynamicMatchConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CommonDynamicMatchConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     lastSyncedTime = registerOutput<String>('lastSyncedTime');
     location = registerOutput<String>('location');
-    matchConfigurations = registerOutput<List<AccessControlListMatchConfigurationResponse>?>('matchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessControlListMatchConfigurationResponse>(guardedValue, (value) => AccessControlListMatchConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    matchConfigurations =
+        registerOutput<List<AccessControlListMatchConfigurationResponse>?>(
+          'matchConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessControlListMatchConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -780,14 +828,44 @@ class AccessControlList extends pulumi.CustomResource {
     configurationState = registerOutput<String>('configurationState');
     configurationType = registerOutput<String>('configurationType');
     defaultAction = registerOutput<String?>('defaultAction');
-    dynamicMatchConfigurations = registerOutput<List<CommonDynamicMatchConfigurationResponse>?>('dynamicMatchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CommonDynamicMatchConfigurationResponse>(guardedValue, (value) => CommonDynamicMatchConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamicMatchConfigurations =
+        registerOutput<List<CommonDynamicMatchConfigurationResponse>?>(
+          'dynamicMatchConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CommonDynamicMatchConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     lastSyncedTime = registerOutput<String>('lastSyncedTime');
     location = registerOutput<String>('location');
-    matchConfigurations = registerOutput<List<AccessControlListMatchConfigurationResponse>?>('matchConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessControlListMatchConfigurationResponse>(guardedValue, (value) => AccessControlListMatchConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    matchConfigurations =
+        registerOutput<List<AccessControlListMatchConfigurationResponse>?>(
+          'matchConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessControlListMatchConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

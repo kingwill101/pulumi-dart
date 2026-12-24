@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTenantAccess {
+class const ServiceTenantAccess({
   /// Should the access to the management API be enabled?
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Primary access key for the tenant access information contract.
-  final pulumi.Input<String?>? primaryKey;
+  final pulumi.Input<String?>? primaryKey,
+
   /// Secondary access key for the tenant access information contract.
-  final pulumi.Input<String?>? secondaryKey;
+  final pulumi.Input<String?>? secondaryKey,
+
   /// The identifier for the tenant access information contract.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [ServiceTenantAccess].
-  /// [enabled] Should the access to the management API be enabled?
-  /// [primaryKey] Primary access key for the tenant access information contract.
-  /// [secondaryKey] Secondary access key for the tenant access information contract.
-  /// [tenantId] The identifier for the tenant access information contract.
-  const ServiceTenantAccess({
-    required this.enabled,
-    this.primaryKey,
-    this.secondaryKey,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -33,12 +24,21 @@ class ServiceTenantAccess {
     };
   }
 
-  factory ServiceTenantAccess.fromMap(Map<String, dynamic> map) {
-    return ServiceTenantAccess(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      primaryKey: pulumi.decodeOptionalInput(
+        map['primaryKey'],
+        pulumi.decodeString,
+      ),
+      secondaryKey: pulumi.decodeOptionalInput(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

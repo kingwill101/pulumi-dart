@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCapacityBlockReservationInterruptionInfo {
+class const GetCapacityBlockReservationInterruptionInfo({
   /// Type of interruption that occurred. Either `spot-interruption` or `capacity-block-interruption`.
-  final pulumi.Input<String> interruptionType;
+  required final pulumi.Input<String> interruptionType,
+
   /// ID of the source Capacity Reservation that originally held the capacity, if the reservation was created as a result of an interruption.
-  final pulumi.Input<String> sourceCapacityReservationId;
-
-  /// Creates a new [GetCapacityBlockReservationInterruptionInfo].
-  /// [interruptionType] Type of interruption that occurred. Either `spot-interruption` or `capacity-block-interruption`.
-  /// [sourceCapacityReservationId] ID of the source Capacity Reservation that originally held the capacity, if the reservation was created as a result of an interruption.
-  const GetCapacityBlockReservationInterruptionInfo({
-    required this.interruptionType,
-    required this.sourceCapacityReservationId,
-  });
-
+  required final pulumi.Input<String> sourceCapacityReservationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interruptionType': interruptionType,
@@ -23,10 +16,16 @@ class GetCapacityBlockReservationInterruptionInfo {
     };
   }
 
-  factory GetCapacityBlockReservationInterruptionInfo.fromMap(Map<String, dynamic> map) {
-    return GetCapacityBlockReservationInterruptionInfo(
-      interruptionType: pulumi.Input.fromValue(map['interruptionType'] as String),
-      sourceCapacityReservationId: pulumi.Input.fromValue(map['sourceCapacityReservationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interruptionType: pulumi.decodeInput(
+        map['interruptionType'],
+        pulumi.decodeString,
+      ),
+      sourceCapacityReservationId: pulumi.decodeInput(
+        map['sourceCapacityReservationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,31 +6,44 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class KeyVaultCertificatePropertiesResponse {
   /// The activate date of certificate.
   final pulumi.Input<String> activateDate;
+
   /// Indicates whether to automatically synchronize certificate from key vault or not.
   final pulumi.Input<String?>? autoSync;
+
   /// The certificate version of key vault.
   final pulumi.Input<String?>? certVersion;
+
   /// The domain list of certificate.
   final pulumi.Input<List<String>> dnsNames;
+
   /// Optional. If set to true, it will not import private key from key vault.
   final pulumi.Input<bool?>? excludePrivateKey;
+
   /// The expiration date of certificate.
   final pulumi.Input<String> expirationDate;
+
   /// The issue date of certificate.
   final pulumi.Input<String> issuedDate;
+
   /// The issuer of certificate.
   final pulumi.Input<String> issuer;
+
   /// The certificate name of key vault.
   final pulumi.Input<String> keyVaultCertName;
+
   /// Provisioning state of the Certificate
   final pulumi.Input<String> provisioningState;
+
   /// The subject name of certificate.
   final pulumi.Input<String> subjectName;
+
   /// The thumbprint of certificate.
   final pulumi.Input<String> thumbprint;
+
   /// The type of the certificate source.
   /// Expected value is 'KeyVaultCertificate'.
   final pulumi.Input<String> type;
+
   /// The vault uri of user key vault.
   final pulumi.Input<String> vaultUri;
 
@@ -49,7 +62,7 @@ class KeyVaultCertificatePropertiesResponse {
   /// [thumbprint] The thumbprint of certificate.
   /// [type] The type of the certificate source.
   /// [vaultUri] The vault uri of user key vault.
-  KeyVaultCertificatePropertiesResponse({
+  new({
     required this.activateDate,
     pulumi.Input<String?>? autoSync,
     this.certVersion,
@@ -64,7 +77,8 @@ class KeyVaultCertificatePropertiesResponse {
     required this.thumbprint,
     required this.type,
     required this.vaultUri,
-  }) : autoSync = autoSync ?? pulumi.Input.fromValue('Disabled'), excludePrivateKey = excludePrivateKey ?? pulumi.Input.fromValue(false);
+  }) : autoSync = autoSync ?? pulumi.Input.fromValue('Disabled'),
+       excludePrivateKey = excludePrivateKey ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -85,22 +99,46 @@ class KeyVaultCertificatePropertiesResponse {
     };
   }
 
-  factory KeyVaultCertificatePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultCertificatePropertiesResponse(
-      activateDate: pulumi.Input.fromValue(map['activateDate'] as String),
-      autoSync: (() { final guardedValue = map['autoSync']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certVersion: (() { final guardedValue = map['certVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsNames: pulumi.Input.fromValue((map['dnsNames'] as List).cast<String>()),
-      excludePrivateKey: (() { final guardedValue = map['excludePrivateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      expirationDate: pulumi.Input.fromValue(map['expirationDate'] as String),
-      issuedDate: pulumi.Input.fromValue(map['issuedDate'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      keyVaultCertName: pulumi.Input.fromValue(map['keyVaultCertName'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      subjectName: pulumi.Input.fromValue(map['subjectName'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      vaultUri: pulumi.Input.fromValue(map['vaultUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activateDate: pulumi.decodeInput(
+        map['activateDate'],
+        pulumi.decodeString,
+      ),
+      autoSync: pulumi.decodeOptionalInput(
+        map['autoSync'],
+        pulumi.decodeString,
+      ),
+      certVersion: pulumi.decodeOptionalInput(
+        map['certVersion'],
+        pulumi.decodeString,
+      ),
+      dnsNames: pulumi.decodeInput(
+        map['dnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludePrivateKey: pulumi.decodeOptionalInput(
+        map['excludePrivateKey'],
+        pulumi.decodeBool,
+      ),
+      expirationDate: pulumi.decodeInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      issuedDate: pulumi.decodeInput(map['issuedDate'], pulumi.decodeString),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      keyVaultCertName: pulumi.decodeInput(
+        map['keyVaultCertName'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      subjectName: pulumi.decodeInput(map['subjectName'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      vaultUri: pulumi.decodeInput(map['vaultUri'], pulumi.decodeString),
     );
   }
 }

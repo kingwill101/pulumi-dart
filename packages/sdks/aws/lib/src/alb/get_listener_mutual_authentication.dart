@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerMutualAuthentication {
-  final pulumi.Input<String> advertiseTrustStoreCaNames;
-  final pulumi.Input<bool> ignoreClientCertificateExpiry;
-  final pulumi.Input<String> mode;
-  final pulumi.Input<String> trustStoreArn;
-
-  /// Creates a new [GetListenerMutualAuthentication].
-  /// [advertiseTrustStoreCaNames] Required.
-  /// [ignoreClientCertificateExpiry] Required.
-  /// [mode] Required.
-  /// [trustStoreArn] Required.
-  const GetListenerMutualAuthentication({
-    required this.advertiseTrustStoreCaNames,
-    required this.ignoreClientCertificateExpiry,
-    required this.mode,
-    required this.trustStoreArn,
-  });
-
+class const GetListenerMutualAuthentication({
+  required final pulumi.Input<String> advertiseTrustStoreCaNames,
+  required final pulumi.Input<bool> ignoreClientCertificateExpiry,
+  required final pulumi.Input<String> mode,
+  required final pulumi.Input<String> trustStoreArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advertiseTrustStoreCaNames': advertiseTrustStoreCaNames,
@@ -29,12 +17,21 @@ class GetListenerMutualAuthentication {
     };
   }
 
-  factory GetListenerMutualAuthentication.fromMap(Map<String, dynamic> map) {
-    return GetListenerMutualAuthentication(
-      advertiseTrustStoreCaNames: pulumi.Input.fromValue(map['advertiseTrustStoreCaNames'] as String),
-      ignoreClientCertificateExpiry: pulumi.Input.fromValue(map['ignoreClientCertificateExpiry'] as bool),
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      trustStoreArn: pulumi.Input.fromValue(map['trustStoreArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advertiseTrustStoreCaNames: pulumi.decodeInput(
+        map['advertiseTrustStoreCaNames'],
+        pulumi.decodeString,
+      ),
+      ignoreClientCertificateExpiry: pulumi.decodeInput(
+        map['ignoreClientCertificateExpiry'],
+        pulumi.decodeBool,
+      ),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      trustStoreArn: pulumi.decodeInput(
+        map['trustStoreArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

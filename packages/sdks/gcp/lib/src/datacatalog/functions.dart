@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_entry_group_iam_policy_args.dart';
 import 'get_entry_group_iam_policy_result.dart';
 import 'get_policy_tag_iam_policy_args.dart';
@@ -135,11 +136,13 @@ pulumi.Output<GetEntryGroupIamPolicyResult> getEntryGroupIamPolicyOutput(
   GetEntryGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:datacatalog/getEntryGroupIamPolicy:getEntryGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntryGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:datacatalog/getEntryGroupIamPolicy:getEntryGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntryGroupIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for policytag
@@ -265,11 +268,13 @@ pulumi.Output<GetPolicyTagIamPolicyResult> getPolicyTagIamPolicyOutput(
   GetPolicyTagIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:datacatalog/getPolicyTagIamPolicy:getPolicyTagIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyTagIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:datacatalog/getPolicyTagIamPolicy:getPolicyTagIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyTagIamPolicyResult.fromMap);
 }
 
 /// &gt; **Warning:** The parent resource has been deprecated: `gcp.datacatalog.TagTemplate` is deprecated and will be removed in a future major release. Use `gcp.dataplex.AspectType` instead. For steps to transition your Data Catalog users, workloads, and content to Dataplex Catalog, see https://cloud.google.com/dataplex/docs/transition-to-dataplex-catalog.
@@ -397,11 +402,13 @@ pulumi.Output<GetTagTemplateIamPolicyResult> getTagTemplateIamPolicyOutput(
   GetTagTemplateIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:datacatalog/getTagTemplateIamPolicy:getTagTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagTemplateIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:datacatalog/getTagTemplateIamPolicy:getTagTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagTemplateIamPolicyResult.fromMap);
 }
 
 /// Get information about a Google Data Catalog Taxonomy. For more information see
@@ -585,11 +592,13 @@ pulumi.Output<GetTaxonomyResult> getTaxonomyOutput(
   GetTaxonomyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:datacatalog/getTaxonomy:getTaxonomy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTaxonomyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:datacatalog/getTaxonomy:getTaxonomy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTaxonomyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for taxonomy
@@ -715,9 +724,11 @@ pulumi.Output<GetTaxonomyIamPolicyResult> getTaxonomyIamPolicyOutput(
   GetTaxonomyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:datacatalog/getTaxonomyIamPolicy:getTaxonomyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTaxonomyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:datacatalog/getTaxonomyIamPolicy:getTaxonomyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTaxonomyIamPolicyResult.fromMap);
 }

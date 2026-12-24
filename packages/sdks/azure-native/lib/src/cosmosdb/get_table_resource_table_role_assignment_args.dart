@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTableResourceTableRoleAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_table_resource_table_role_assignment_args_doc}
-class GetTableResourceTableRoleAssignmentArgs {
+class const GetTableResourceTableRoleAssignmentArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The GUID for the Role Assignment.
-  final pulumi.Input<String> roleAssignmentId;
-
-  /// Creates a new [GetTableResourceTableRoleAssignmentArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [roleAssignmentId] The GUID for the Role Assignment.
-  const GetTableResourceTableRoleAssignmentArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-    required this.roleAssignmentId,
-  });
-
+  required final pulumi.Input<String> roleAssignmentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetTableResourceTableRoleAssignmentArgs {
     };
   }
 
-  factory GetTableResourceTableRoleAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetTableResourceTableRoleAssignmentArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleAssignmentId: pulumi.Input.fromValue(map['roleAssignmentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleAssignmentId: pulumi.decodeInput(
+        map['roleAssignmentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The linked integration runtime information.
-class LinkedIntegrationRuntimeResponse {
+class const LinkedIntegrationRuntimeResponse({
   /// The creating time of the linked integration runtime.
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// The location of the data factory for which the linked integration runtime belong to.
-  final pulumi.Input<String> dataFactoryLocation;
+  required final pulumi.Input<String> dataFactoryLocation,
+
   /// The name of the data factory for which the linked integration runtime belong to.
-  final pulumi.Input<String> dataFactoryName;
+  required final pulumi.Input<String> dataFactoryName,
+
   /// The name of the linked integration runtime.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The subscription ID for which the linked integration runtime belong to.
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [LinkedIntegrationRuntimeResponse].
-  /// [createTime] The creating time of the linked integration runtime.
-  /// [dataFactoryLocation] The location of the data factory for which the linked integration runtime belong to.
-  /// [dataFactoryName] The name of the data factory for which the linked integration runtime belong to.
-  /// [name] The name of the linked integration runtime.
-  /// [subscriptionId] The subscription ID for which the linked integration runtime belong to.
-  const LinkedIntegrationRuntimeResponse({
-    required this.createTime,
-    required this.dataFactoryLocation,
-    required this.dataFactoryName,
-    required this.name,
-    required this.subscriptionId,
-  });
-
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': createTime,
@@ -39,13 +29,22 @@ class LinkedIntegrationRuntimeResponse {
     };
   }
 
-  factory LinkedIntegrationRuntimeResponse.fromMap(Map<String, dynamic> map) {
-    return LinkedIntegrationRuntimeResponse(
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      dataFactoryLocation: pulumi.Input.fromValue(map['dataFactoryLocation'] as String),
-      dataFactoryName: pulumi.Input.fromValue(map['dataFactoryName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      dataFactoryLocation: pulumi.decodeInput(
+        map['dataFactoryLocation'],
+        pulumi.decodeString,
+      ),
+      dataFactoryName: pulumi.decodeInput(
+        map['dataFactoryName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

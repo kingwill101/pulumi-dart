@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNetworkGatewayNatRuleInternalMapping {
+class const VirtualNetworkGatewayNatRuleInternalMapping({
   /// The string CIDR representing the address space for the Virtual Network Gateway Nat Rule internal mapping.
-  final pulumi.Input<String> addressSpace;
+  required final pulumi.Input<String> addressSpace,
+
   /// The single port range for the Virtual Network Gateway Nat Rule internal mapping.
-  final pulumi.Input<String?>? portRange;
-
-  /// Creates a new [VirtualNetworkGatewayNatRuleInternalMapping].
-  /// [addressSpace] The string CIDR representing the address space for the Virtual Network Gateway Nat Rule internal mapping.
-  /// [portRange] The single port range for the Virtual Network Gateway Nat Rule internal mapping.
-  const VirtualNetworkGatewayNatRuleInternalMapping({
-    required this.addressSpace,
-    this.portRange,
-  });
-
+  final pulumi.Input<String?>? portRange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressSpace': addressSpace,
@@ -23,10 +16,16 @@ class VirtualNetworkGatewayNatRuleInternalMapping {
     };
   }
 
-  factory VirtualNetworkGatewayNatRuleInternalMapping.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkGatewayNatRuleInternalMapping(
-      addressSpace: pulumi.Input.fromValue(map['addressSpace'] as String),
-      portRange: (() { final guardedValue = map['portRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressSpace: pulumi.decodeInput(
+        map['addressSpace'],
+        pulumi.decodeString,
+      ),
+      portRange: pulumi.decodeOptionalInput(
+        map['portRange'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_function_endpoint_args.dart';
 
 /// # Web function endpoints
@@ -709,8 +710,10 @@ class WebFunctionEndpoint extends pulumi.ComponentResource {
   /// Hostname for a HomeRegion or MultiRegion endpoint, without `https://`. For PerRegion use
   /// regionalDomainNames.
   late final pulumi.Output<String?> domainName;
+
   /// ARN of the endpoint. Use it to scope IAM invocation permissions.
   late final pulumi.Output<String?> endpointArn;
+
   /// Hostnames without `https://` for individual serving Regions, keyed by Region code.
   late final pulumi.Output<Map<String, String>?> regionalDomainNames;
 
@@ -723,14 +726,20 @@ class WebFunctionEndpoint extends pulumi.ComponentResource {
     WebFunctionEndpointArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:lambda:WebFunctionEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:lambda:WebFunctionEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     domainName = registerOutput<String?>('domainName');
     endpointArn = registerOutput<String?>('endpointArn');
-    regionalDomainNames = registerOutput<Map<String, String>?>('regionalDomainNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    regionalDomainNames = registerOutput<Map<String, String>?>(
+      'regionalDomainNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

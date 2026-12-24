@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_ssl_args.dart';
 import 'custom_ssl_geo_restrictions.dart';
 import 'custom_ssl_keyless_server.dart';
@@ -561,44 +562,60 @@ class CustomSsl extends pulumi.CustomResource {
   /// A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it.
   /// Available values: "ubiquitous", "optimal", "force".
   late final pulumi.Output<String> bundleMethod;
+
   /// The zone's SSL certificate or certificate and the intermediate(s).
   late final pulumi.Output<String> certificate;
+
   /// The identifier for the Custom CSR that was used.
   late final pulumi.Output<String?> customCsrId;
+
   /// The environment to deploy the certificate to.
   /// Available values: "staging", "production".
   late final pulumi.Output<String?> deploy;
+
   /// When the certificate from the authority expires.
   late final pulumi.Output<String> expiresOn;
+
   /// Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance.
   late final pulumi.Output<CustomSslGeoRestrictions?> geoRestrictions;
   late final pulumi.Output<List<String>> hosts;
+
   /// The certificate authority that issued the certificate.
   late final pulumi.Output<String> issuer;
   late final pulumi.Output<CustomSslKeylessServer> keylessServer;
+
   /// When the certificate was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO*3166-1*alpha-2#Officially*assigned*code*elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected.
   /// Note: The API accepts this field as either "policy" or "policy*restrictions" in requests. Responses return this field as "policyRestrictions".
   late final pulumi.Output<String?> policy;
+
   /// The policy restrictions returned by the API. This field is returned in responses
   /// when a policy has been set. The API accepts the "policy" field in requests but
   /// returns this field as "policyRestrictions" in responses.
   late final pulumi.Output<String> policyRestrictions;
+
   /// The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates.
   late final pulumi.Output<double> priority;
+
   /// The zone's private key. Not required if custom*csr*id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare.
   late final pulumi.Output<String?> privateKey;
+
   /// The type of hash used for the certificate.
   late final pulumi.Output<String> signature;
+
   /// Status of the zone's custom SSL.
   /// Available values: "active", "expired", "deleted", "pending", "initializing".
   late final pulumi.Output<String> status;
+
   /// The type 'legacy*custom' enables support for legacy clients which do not include SNI in the TLS handshake.
   /// Available values: "legacy*custom", "sniCustom".
   late final pulumi.Output<String> type;
+
   /// When the certificate was uploaded to Cloudflare.
   late final pulumi.Output<String> uploadedOn;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -611,21 +628,35 @@ class CustomSsl extends pulumi.CustomResource {
     CustomSslArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customSsl:CustomSsl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'cloudflare:index/customSsl:CustomSsl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     bundleMethod = registerOutput<String>('bundleMethod');
     certificate = registerOutput<String>('certificate');
     customCsrId = registerOutput<String?>('customCsrId');
     deploy = registerOutput<String?>('deploy');
     expiresOn = registerOutput<String>('expiresOn');
-    geoRestrictions = registerOutput<CustomSslGeoRestrictions?>('geoRestrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomSslGeoRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hosts = registerOutput<List<String>>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoRestrictions = registerOutput<CustomSslGeoRestrictions?>(
+      'geoRestrictions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomSslGeoRestrictions.fromMap),
+    );
+    hosts = registerOutput<List<String>>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     issuer = registerOutput<String>('issuer');
-    keylessServer = registerOutput<CustomSslKeylessServer>('keylessServer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomSslKeylessServer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keylessServer = registerOutput<CustomSslKeylessServer>(
+      'keylessServer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomSslKeylessServer.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     policy = registerOutput<String?>('policy');
     policyRestrictions = registerOutput<String>('policyRestrictions');
@@ -657,20 +688,34 @@ class CustomSsl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customSsl:CustomSsl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/customSsl:CustomSsl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bundleMethod = registerOutput<String>('bundleMethod');
     certificate = registerOutput<String>('certificate');
     customCsrId = registerOutput<String?>('customCsrId');
     deploy = registerOutput<String?>('deploy');
     expiresOn = registerOutput<String>('expiresOn');
-    geoRestrictions = registerOutput<CustomSslGeoRestrictions?>('geoRestrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomSslGeoRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hosts = registerOutput<List<String>>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoRestrictions = registerOutput<CustomSslGeoRestrictions?>(
+      'geoRestrictions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomSslGeoRestrictions.fromMap),
+    );
+    hosts = registerOutput<List<String>>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     issuer = registerOutput<String>('issuer');
-    keylessServer = registerOutput<CustomSslKeylessServer>('keylessServer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomSslKeylessServer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keylessServer = registerOutput<CustomSslKeylessServer>(
+      'keylessServer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomSslKeylessServer.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     policy = registerOutput<String?>('policy');
     policyRestrictions = registerOutput<String>('policyRestrictions');
@@ -690,7 +735,7 @@ class CustomSsl extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     bundleMethod = registerOutput<String>('bundleMethod');
@@ -698,10 +743,24 @@ class CustomSsl extends pulumi.CustomResource {
     customCsrId = registerOutput<String?>('customCsrId');
     deploy = registerOutput<String?>('deploy');
     expiresOn = registerOutput<String>('expiresOn');
-    geoRestrictions = registerOutput<CustomSslGeoRestrictions?>('geoRestrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomSslGeoRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hosts = registerOutput<List<String>>('hosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoRestrictions = registerOutput<CustomSslGeoRestrictions?>(
+      'geoRestrictions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomSslGeoRestrictions.fromMap),
+    );
+    hosts = registerOutput<List<String>>(
+      'hosts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     issuer = registerOutput<String>('issuer');
-    keylessServer = registerOutput<CustomSslKeylessServer>('keylessServer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomSslKeylessServer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keylessServer = registerOutput<CustomSslKeylessServer>(
+      'keylessServer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomSslKeylessServer.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     policy = registerOutput<String?>('policy');
     policyRestrictions = registerOutput<String>('policyRestrictions');

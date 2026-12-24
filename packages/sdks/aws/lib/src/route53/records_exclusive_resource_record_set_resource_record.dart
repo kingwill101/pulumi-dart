@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RecordsExclusiveResourceRecordSetResourceRecord {
+class const RecordsExclusiveResourceRecordSetResourceRecord({
   /// DNS record value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [RecordsExclusiveResourceRecordSetResourceRecord].
-  /// [value] DNS record value.
-  const RecordsExclusiveResourceRecordSetResourceRecord({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory RecordsExclusiveResourceRecordSetResourceRecord.fromMap(Map<String, dynamic> map) {
-    return RecordsExclusiveResourceRecordSetResourceRecord(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Snapshot.
 /// {@endtemplate}
 /// {@macro pulumi_index_snapshot_snapshot_args_doc}
-class SnapshotArgs {
+class const SnapshotArgs({
   /// Description of the snapshot.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// User-defined labels (key-value pairs) should be created with.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Server to the snapshot should be created from.
-  final pulumi.Input<int> serverId;
-
-  /// Creates a new [SnapshotArgs].
-  /// [description] Description of the snapshot.
-  /// [labels] User-defined labels (key-value pairs) should be created with.
-  /// [serverId] Server to the snapshot should be created from.
-  const SnapshotArgs({
-    this.description,
-    this.labels,
-    required this.serverId,
-  });
-
+  required final pulumi.Input<int> serverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -32,11 +24,17 @@ class SnapshotArgs {
     };
   }
 
-  factory SnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return SnapshotArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      serverId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['serverId'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeInt),
     );
   }
 }

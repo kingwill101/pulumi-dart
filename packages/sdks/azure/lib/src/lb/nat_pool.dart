@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nat_pool_args.dart';
 import 'nat_pool_state.dart';
 
@@ -357,25 +358,35 @@ import 'nat_pool_state.dart';
 class NatPool extends pulumi.CustomResource {
   /// The port used for the internal endpoint. Possible values range between 1 and 65535, inclusive.
   late final pulumi.Output<int> backendPort;
+
   /// Are the floating IPs enabled for this Load Balancer Rule? A floating IP is reassigned to a secondary server in case the primary server fails. Required to configure a SQL AlwaysOn Availability Group.
   late final pulumi.Output<bool?> floatingIpEnabled;
   late final pulumi.Output<String> frontendIpConfigurationId;
+
   /// The name of the frontend IP configuration exposing this rule.
   late final pulumi.Output<String> frontendIpConfigurationName;
+
   /// The last port number in the range of external ports that will be used to provide Inbound NAT to NICs associated with this Load Balancer. Possible values range between 1 and 65534, inclusive.
   late final pulumi.Output<int> frontendPortEnd;
+
   /// The first port number in the range of external ports that will be used to provide Inbound NAT to NICs associated with this Load Balancer. Possible values range between 1 and 65534, inclusive.
   late final pulumi.Output<int> frontendPortStart;
+
   /// Specifies the idle timeout in minutes for TCP connections. Valid values are between `4` and `30`. Defaults to `4`.
   late final pulumi.Output<int?> idleTimeoutInMinutes;
+
   /// The ID of the Load Balancer in which to create the NAT pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> loadbalancerId;
+
   /// Specifies the name of the NAT pool. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The transport protocol for the external endpoint. Possible values are `All`, `Tcp` and `Udp`.
   late final pulumi.Output<String> protocol;
+
   /// The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Is TCP Reset enabled for this Load Balancer Rule?
   late final pulumi.Output<bool?> tcpResetEnabled;
 
@@ -388,15 +399,19 @@ class NatPool extends pulumi.CustomResource {
     NatPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lb/natPool:NatPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:lb/natPool:NatPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     backendPort = registerOutput<int>('backendPort');
     floatingIpEnabled = registerOutput<bool?>('floatingIpEnabled');
-    frontendIpConfigurationId = registerOutput<String>('frontendIpConfigurationId');
-    frontendIpConfigurationName = registerOutput<String>('frontendIpConfigurationName');
+    frontendIpConfigurationId = registerOutput<String>(
+      'frontendIpConfigurationId',
+    );
+    frontendIpConfigurationName = registerOutput<String>(
+      'frontendIpConfigurationName',
+    );
     frontendPortEnd = registerOutput<int>('frontendPortEnd');
     frontendPortStart = registerOutput<int>('frontendPortStart');
     idleTimeoutInMinutes = registerOutput<int?>('idleTimeoutInMinutes');
@@ -426,15 +441,19 @@ class NatPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lb/natPool:NatPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:lb/natPool:NatPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backendPort = registerOutput<int>('backendPort');
     floatingIpEnabled = registerOutput<bool?>('floatingIpEnabled');
-    frontendIpConfigurationId = registerOutput<String>('frontendIpConfigurationId');
-    frontendIpConfigurationName = registerOutput<String>('frontendIpConfigurationName');
+    frontendIpConfigurationId = registerOutput<String>(
+      'frontendIpConfigurationId',
+    );
+    frontendIpConfigurationName = registerOutput<String>(
+      'frontendIpConfigurationName',
+    );
     frontendPortEnd = registerOutput<int>('frontendPortEnd');
     frontendPortStart = registerOutput<int>('frontendPortStart');
     idleTimeoutInMinutes = registerOutput<int?>('idleTimeoutInMinutes');
@@ -456,13 +475,17 @@ class NatPool extends pulumi.CustomResource {
       ) {
     backendPort = registerOutput<int>('backendPort');
     floatingIpEnabled = registerOutput<bool?>('floatingIpEnabled');
-    frontendIpConfigurationId = registerOutput<String>('frontendIpConfigurationId');
-    frontendIpConfigurationName = registerOutput<String>('frontendIpConfigurationName');
+    frontendIpConfigurationId = registerOutput<String>(
+      'frontendIpConfigurationId',
+    );
+    frontendIpConfigurationName = registerOutput<String>(
+      'frontendIpConfigurationName',
+    );
     frontendPortEnd = registerOutput<int>('frontendPortEnd');
     frontendPortStart = registerOutput<int>('frontendPortStart');
     idleTimeoutInMinutes = registerOutput<int?>('idleTimeoutInMinutes');
     loadbalancerId = registerOutput<String>('loadbalancerId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     protocol = registerOutput<String>('protocol');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     tcpResetEnabled = registerOutput<bool?>('tcpResetEnabled');

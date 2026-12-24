@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigurationInstallPatchWindow {
+class const GetConfigurationInstallPatchWindow({
   /// List of Classification category of patches to be patched.
-  final pulumi.Input<List<String>> classificationsToIncludes;
+  required final pulumi.Input<List<String>> classificationsToIncludes,
+
   /// List of KB numbers to be excluded from patching.
-  final pulumi.Input<List<String>> kbNumbersToExcludes;
+  required final pulumi.Input<List<String>> kbNumbersToExcludes,
+
   /// List of KB numbers to be included for patching.
-  final pulumi.Input<List<String>> kbNumbersToIncludes;
-
-  /// Creates a new [GetConfigurationInstallPatchWindow].
-  /// [classificationsToIncludes] List of Classification category of patches to be patched.
-  /// [kbNumbersToExcludes] List of KB numbers to be excluded from patching.
-  /// [kbNumbersToIncludes] List of KB numbers to be included for patching.
-  const GetConfigurationInstallPatchWindow({
-    required this.classificationsToIncludes,
-    required this.kbNumbersToExcludes,
-    required this.kbNumbersToIncludes,
-  });
-
+  required final pulumi.Input<List<String>> kbNumbersToIncludes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'classificationsToIncludes': classificationsToIncludes,
@@ -28,11 +20,20 @@ class GetConfigurationInstallPatchWindow {
     };
   }
 
-  factory GetConfigurationInstallPatchWindow.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationInstallPatchWindow(
-      classificationsToIncludes: pulumi.Input.fromValue((map['classificationsToIncludes'] as List).cast<String>()),
-      kbNumbersToExcludes: pulumi.Input.fromValue((map['kbNumbersToExcludes'] as List).cast<String>()),
-      kbNumbersToIncludes: pulumi.Input.fromValue((map['kbNumbersToIncludes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      classificationsToIncludes: pulumi.decodeInput(
+        map['classificationsToIncludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kbNumbersToExcludes: pulumi.decodeInput(
+        map['kbNumbersToExcludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kbNumbersToIncludes: pulumi.decodeInput(
+        map['kbNumbersToIncludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_replication_config_args.dart';
 import 'bucket_replication_config_rule.dart';
 import 'bucket_replication_config_state.dart';
@@ -2302,12 +2303,16 @@ import 'bucket_replication_config_state.dart';
 class BucketReplicationConfig extends pulumi.CustomResource {
   /// Name of the source S3 bucket you want Amazon S3 to monitor.
   late final pulumi.Output<String> bucket;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role for Amazon S3 to assume when replicating the objects.
   late final pulumi.Output<String> role;
+
   /// List of configuration blocks describing the rules managing the replication. See below.
   late final pulumi.Output<List<BucketReplicationConfigRule>> rules;
+
   /// Token to allow replication to be enabled on an Object Lock-enabled bucket. You must contact AWS support for the bucket's "Object Lock token". For more details, see [Using S3 Object Lock with replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-managing-replication).
   late final pulumi.Output<String?> token;
 
@@ -2320,16 +2325,23 @@ class BucketReplicationConfig extends pulumi.CustomResource {
     BucketReplicationConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketReplicationConfig:BucketReplicationConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['token'],
-        ) {
+         'aws:s3/bucketReplicationConfig:BucketReplicationConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['token'],
+       ) {
     bucket = registerOutput<String>('bucket');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    rules = registerOutput<List<BucketReplicationConfigRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketReplicationConfigRule>(guardedValue, (value) => BucketReplicationConfigRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketReplicationConfigRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketReplicationConfigRule.fromMap),
+      ),
+    );
     token = registerOutput<String?>('token', isSecret: true);
   }
 
@@ -2352,15 +2364,22 @@ class BucketReplicationConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketReplicationConfig:BucketReplicationConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketReplicationConfig:BucketReplicationConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    rules = registerOutput<List<BucketReplicationConfigRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketReplicationConfigRule>(guardedValue, (value) => BucketReplicationConfigRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketReplicationConfigRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketReplicationConfigRule.fromMap),
+      ),
+    );
     token = registerOutput<String?>('token', isSecret: true);
   }
 
@@ -2371,13 +2390,20 @@ class BucketReplicationConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['token'],
+        additionalSecretOutputs: const ['token'],
         isResourceReference: true,
       ) {
     bucket = registerOutput<String>('bucket');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    rules = registerOutput<List<BucketReplicationConfigRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketReplicationConfigRule>(guardedValue, (value) => BucketReplicationConfigRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketReplicationConfigRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BucketReplicationConfigRule.fromMap),
+      ),
+    );
     token = registerOutput<String?>('token', isSecret: true);
   }
 }

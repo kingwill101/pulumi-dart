@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Persistence-related configuration for the Redis Enterprise database
-class Persistence {
+class const Persistence({
   /// Sets whether AOF is enabled. Note that at most one of AOF or RDB persistence may be enabled.
-  final pulumi.Input<bool?>? aofEnabled;
+  final pulumi.Input<bool?>? aofEnabled,
+
   /// Sets the frequency at which data is written to disk. Defaults to '1s', meaning 'every second'. Note that the 'always' setting is deprecated, because of its performance impact.
-  final pulumi.Input<dynamic>? aofFrequency;
+  final pulumi.Input<dynamic>? aofFrequency,
+
   /// Sets whether RDB is enabled. Note that at most one of AOF or RDB persistence may be enabled.
-  final pulumi.Input<bool?>? rdbEnabled;
+  final pulumi.Input<bool?>? rdbEnabled,
+
   /// Sets the frequency at which a snapshot of the database is created.
-  final pulumi.Input<dynamic>? rdbFrequency;
-
-  /// Creates a new [Persistence].
-  /// [aofEnabled] Sets whether AOF is enabled. Note that at most one of AOF or RDB persistence may be enabled.
-  /// [aofFrequency] Sets the frequency at which data is written to disk. Defaults to '1s', meaning 'every second'. Note that the 'always' setting is deprecated, because of its performance impact.
-  /// [rdbEnabled] Sets whether RDB is enabled. Note that at most one of AOF or RDB persistence may be enabled.
-  /// [rdbFrequency] Sets the frequency at which a snapshot of the database is created.
-  const Persistence({
-    this.aofEnabled,
-    this.aofFrequency,
-    this.rdbEnabled,
-    this.rdbFrequency,
-  });
-
+  final pulumi.Input<dynamic>? rdbFrequency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aofEnabled': ?aofEnabled,
@@ -34,12 +25,24 @@ class Persistence {
     };
   }
 
-  factory Persistence.fromMap(Map<String, dynamic> map) {
-    return Persistence(
-      aofEnabled: (() { final guardedValue = map['aofEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      aofFrequency: (() { final guardedValue = map['aofFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      rdbEnabled: (() { final guardedValue = map['rdbEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      rdbFrequency: (() { final guardedValue = map['rdbFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aofEnabled: pulumi.decodeOptionalInput(
+        map['aofEnabled'],
+        pulumi.decodeBool,
+      ),
+      aofFrequency: pulumi.decodeOptionalInput(
+        map['aofFrequency'],
+        (value) => value,
+      ),
+      rdbEnabled: pulumi.decodeOptionalInput(
+        map['rdbEnabled'],
+        pulumi.decodeBool,
+      ),
+      rdbFrequency: pulumi.decodeOptionalInput(
+        map['rdbFrequency'],
+        (value) => value,
+      ),
     );
   }
 }

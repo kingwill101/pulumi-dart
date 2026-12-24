@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetProfilingGroupAgentOrchestrationConfig {
-  final pulumi.Input<bool> profilingEnabled;
-
-  /// Creates a new [GetProfilingGroupAgentOrchestrationConfig].
-  /// [profilingEnabled] Required.
-  const GetProfilingGroupAgentOrchestrationConfig({
-    required this.profilingEnabled,
-  });
-
+class const GetProfilingGroupAgentOrchestrationConfig({
+  required final pulumi.Input<bool> profilingEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'profilingEnabled': profilingEnabled,
-    };
+    return <String, dynamic>{'profilingEnabled': profilingEnabled};
   }
 
-  factory GetProfilingGroupAgentOrchestrationConfig.fromMap(Map<String, dynamic> map) {
-    return GetProfilingGroupAgentOrchestrationConfig(
-      profilingEnabled: pulumi.Input.fromValue(map['profilingEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      profilingEnabled: pulumi.decodeInput(
+        map['profilingEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

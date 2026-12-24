@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StackStorageConnector {
+class const StackStorageConnector({
   /// Type of storage connector. Valid values are `HOMEFOLDERS`, `GOOGLE_DRIVE`, or `ONE_DRIVE`.
-  final pulumi.Input<String> connectorType;
+  required final pulumi.Input<String> connectorType,
+
   /// Names of the domains for the account.
-  final pulumi.Input<List<String>?>? domains;
+  final pulumi.Input<List<String>?>? domains,
+
   /// ARN of the storage connector.
-  final pulumi.Input<String?>? resourceIdentifier;
-
-  /// Creates a new [StackStorageConnector].
-  /// [connectorType] Type of storage connector. Valid values are `HOMEFOLDERS`, `GOOGLE_DRIVE`, or `ONE_DRIVE`.
-  /// [domains] Names of the domains for the account.
-  /// [resourceIdentifier] ARN of the storage connector.
-  const StackStorageConnector({
-    required this.connectorType,
-    this.domains,
-    this.resourceIdentifier,
-  });
-
+  final pulumi.Input<String?>? resourceIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorType': connectorType,
@@ -28,11 +20,20 @@ class StackStorageConnector {
     };
   }
 
-  factory StackStorageConnector.fromMap(Map<String, dynamic> map) {
-    return StackStorageConnector(
-      connectorType: pulumi.Input.fromValue(map['connectorType'] as String),
-      domains: (() { final guardedValue = map['domains']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      resourceIdentifier: (() { final guardedValue = map['resourceIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorType: pulumi.decodeInput(
+        map['connectorType'],
+        pulumi.decodeString,
+      ),
+      domains: pulumi.decodeOptionalInput(
+        map['domains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceIdentifier: pulumi.decodeOptionalInput(
+        map['resourceIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

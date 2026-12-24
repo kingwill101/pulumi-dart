@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'receipt_filter_args.dart';
 import 'receipt_filter_state.dart';
 
@@ -134,12 +135,16 @@ import 'receipt_filter_state.dart';
 class ReceiptFilter extends pulumi.CustomResource {
   /// SES receipt filter ARN.
   late final pulumi.Output<String> arn;
+
   /// IP address or address range to filter, in CIDR notation
   late final pulumi.Output<String> cidr;
+
   /// Name of the filter
   late final pulumi.Output<String> name;
+
   /// Block or Allow
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -152,11 +157,11 @@ class ReceiptFilter extends pulumi.CustomResource {
     ReceiptFilterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/receiptFilter:ReceiptFilter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ses/receiptFilter:ReceiptFilter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     cidr = registerOutput<String>('cidr');
     this.name = registerOutput<String>('name');
@@ -183,11 +188,11 @@ class ReceiptFilter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/receiptFilter:ReceiptFilter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ses/receiptFilter:ReceiptFilter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     cidr = registerOutput<String>('cidr');
     this.name = registerOutput<String>('name');
@@ -206,7 +211,7 @@ class ReceiptFilter extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     cidr = registerOutput<String>('cidr');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
   }

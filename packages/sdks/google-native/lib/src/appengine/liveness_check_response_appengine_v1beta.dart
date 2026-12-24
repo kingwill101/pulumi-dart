@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances.
-class LivenessCheckResponseAppengineV1beta {
+class const LivenessCheckResponseAppengineV1beta({
   /// Interval between health checks.
-  final pulumi.Input<String> checkInterval;
+  required final pulumi.Input<String> checkInterval,
+
   /// Number of consecutive failed checks required before considering the VM unhealthy.
-  final pulumi.Input<int> failureThreshold;
+  required final pulumi.Input<int> failureThreshold,
+
   /// Host header to send when performing a HTTP Liveness check. Example: "myapp.appspot.com"
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// The initial delay before starting to execute the checks.
-  final pulumi.Input<String> initialDelay;
+  required final pulumi.Input<String> initialDelay,
+
   /// The request path.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Number of consecutive successful checks required before considering the VM healthy.
-  final pulumi.Input<int> successThreshold;
+  required final pulumi.Input<int> successThreshold,
+
   /// Time before the check is considered failed.
-  final pulumi.Input<String> timeout;
-
-  /// Creates a new [LivenessCheckResponseAppengineV1beta].
-  /// [checkInterval] Interval between health checks.
-  /// [failureThreshold] Number of consecutive failed checks required before considering the VM unhealthy.
-  /// [host] Host header to send when performing a HTTP Liveness check. Example: "myapp.appspot.com"
-  /// [initialDelay] The initial delay before starting to execute the checks.
-  /// [path] The request path.
-  /// [successThreshold] Number of consecutive successful checks required before considering the VM healthy.
-  /// [timeout] Time before the check is considered failed.
-  const LivenessCheckResponseAppengineV1beta({
-    required this.checkInterval,
-    required this.failureThreshold,
-    required this.host,
-    required this.initialDelay,
-    required this.path,
-    required this.successThreshold,
-    required this.timeout,
-  });
-
+  required final pulumi.Input<String> timeout,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'checkInterval': checkInterval,
@@ -49,15 +37,27 @@ class LivenessCheckResponseAppengineV1beta {
     };
   }
 
-  factory LivenessCheckResponseAppengineV1beta.fromMap(Map<String, dynamic> map) {
-    return LivenessCheckResponseAppengineV1beta(
-      checkInterval: pulumi.Input.fromValue(map['checkInterval'] as String),
-      failureThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['failureThreshold'])),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      initialDelay: pulumi.Input.fromValue(map['initialDelay'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      successThreshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['successThreshold'])),
-      timeout: pulumi.Input.fromValue(map['timeout'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkInterval: pulumi.decodeInput(
+        map['checkInterval'],
+        pulumi.decodeString,
+      ),
+      failureThreshold: pulumi.decodeInput(
+        map['failureThreshold'],
+        pulumi.decodeInt,
+      ),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      initialDelay: pulumi.decodeInput(
+        map['initialDelay'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      successThreshold: pulumi.decodeInput(
+        map['successThreshold'],
+        pulumi.decodeInt,
+      ),
+      timeout: pulumi.decodeInput(map['timeout'], pulumi.decodeString),
     );
   }
 }

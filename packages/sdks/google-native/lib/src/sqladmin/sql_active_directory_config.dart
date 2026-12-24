@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Active Directory configuration, relevant only for Cloud SQL for SQL Server.
-class SqlActiveDirectoryConfig {
+class const SqlActiveDirectoryConfig({
   /// The name of the domain (e.g., mydomain.com).
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// This is always sql#activeDirectoryConfig.
-  final pulumi.Input<String?>? kind;
-
-  /// Creates a new [SqlActiveDirectoryConfig].
-  /// [domain] The name of the domain (e.g., mydomain.com).
-  /// [kind] This is always sql#activeDirectoryConfig.
-  const SqlActiveDirectoryConfig({
-    this.domain,
-    this.kind,
-  });
-
+  final pulumi.Input<String?>? kind,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': ?domain,
-      'kind': ?kind,
-    };
+    return <String, dynamic>{'domain': ?domain, 'kind': ?kind};
   }
 
-  factory SqlActiveDirectoryConfig.fromMap(Map<String, dynamic> map) {
-    return SqlActiveDirectoryConfig(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
     );
   }
 }

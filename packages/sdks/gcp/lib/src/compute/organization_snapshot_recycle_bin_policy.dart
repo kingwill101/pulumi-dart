@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_snapshot_recycle_bin_policy_args.dart';
 import 'organization_snapshot_recycle_bin_policy_rule.dart';
 import 'organization_snapshot_recycle_bin_policy_state.dart';
@@ -397,6 +398,7 @@ import 'organization_snapshot_recycle_bin_policy_system_rule.dart';
 class OrganizationSnapshotRecycleBinPolicy extends pulumi.CustomResource {
   /// The organization ID for this request (e.g., "organizations/1234").
   late final pulumi.Output<String> organization;
+
   /// The rules for the snapshot recycle bin policy. The key name is either 'default'
   /// or namespaced name of the tag value which can be in the format:
   /// {organization_id}/{tag_key_short_name}/{tag_value_short_name} or
@@ -404,11 +406,14 @@ class OrganizationSnapshotRecycleBinPolicy extends pulumi.CustomResource {
   /// {project_number}/{tag_key_short_name}/{tag_value_short_name}. The default rule is
   /// applied if snapshots do not have any of these tags. The value is the rule for the key.
   /// Structure is documented below.
-  late final pulumi.Output<List<OrganizationSnapshotRecycleBinPolicyRule>?> rules;
+  late final pulumi.Output<List<OrganizationSnapshotRecycleBinPolicyRule>?>
+  rules;
+
   /// The system rules for snapshot recycle bin policy. Defines the default rule that applies if no customer-defined
   /// rule matches.
   /// Structure is documented below.
-  late final pulumi.Output<List<OrganizationSnapshotRecycleBinPolicySystemRule>> systemRules;
+  late final pulumi.Output<List<OrganizationSnapshotRecycleBinPolicySystemRule>>
+  systemRules;
 
   /// Creates a new [OrganizationSnapshotRecycleBinPolicy].
   /// [name] The Pulumi resource name.
@@ -419,14 +424,33 @@ class OrganizationSnapshotRecycleBinPolicy extends pulumi.CustomResource {
     OrganizationSnapshotRecycleBinPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSnapshotRecycleBinPolicy:OrganizationSnapshotRecycleBinPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/organizationSnapshotRecycleBinPolicy:OrganizationSnapshotRecycleBinPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     organization = registerOutput<String>('organization');
-    rules = registerOutput<List<OrganizationSnapshotRecycleBinPolicyRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationSnapshotRecycleBinPolicyRule>(guardedValue, (value) => OrganizationSnapshotRecycleBinPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
-    systemRules = registerOutput<List<OrganizationSnapshotRecycleBinPolicySystemRule>>('systemRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationSnapshotRecycleBinPolicySystemRule>(guardedValue, (value) => OrganizationSnapshotRecycleBinPolicySystemRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<OrganizationSnapshotRecycleBinPolicyRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OrganizationSnapshotRecycleBinPolicyRule.fromMap,
+        ),
+      ),
+    );
+    systemRules =
+        registerOutput<List<OrganizationSnapshotRecycleBinPolicySystemRule>>(
+          'systemRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrganizationSnapshotRecycleBinPolicySystemRule.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [OrganizationSnapshotRecycleBinPolicy] resource's state with the given [name] and [id].
@@ -448,14 +472,33 @@ class OrganizationSnapshotRecycleBinPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSnapshotRecycleBinPolicy:OrganizationSnapshotRecycleBinPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/organizationSnapshotRecycleBinPolicy:OrganizationSnapshotRecycleBinPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     organization = registerOutput<String>('organization');
-    rules = registerOutput<List<OrganizationSnapshotRecycleBinPolicyRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationSnapshotRecycleBinPolicyRule>(guardedValue, (value) => OrganizationSnapshotRecycleBinPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
-    systemRules = registerOutput<List<OrganizationSnapshotRecycleBinPolicySystemRule>>('systemRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationSnapshotRecycleBinPolicySystemRule>(guardedValue, (value) => OrganizationSnapshotRecycleBinPolicySystemRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<OrganizationSnapshotRecycleBinPolicyRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OrganizationSnapshotRecycleBinPolicyRule.fromMap,
+        ),
+      ),
+    );
+    systemRules =
+        registerOutput<List<OrganizationSnapshotRecycleBinPolicySystemRule>>(
+          'systemRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrganizationSnapshotRecycleBinPolicySystemRule.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [OrganizationSnapshotRecycleBinPolicy] resource.
@@ -468,7 +511,26 @@ class OrganizationSnapshotRecycleBinPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     organization = registerOutput<String>('organization');
-    rules = registerOutput<List<OrganizationSnapshotRecycleBinPolicyRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationSnapshotRecycleBinPolicyRule>(guardedValue, (value) => OrganizationSnapshotRecycleBinPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
-    systemRules = registerOutput<List<OrganizationSnapshotRecycleBinPolicySystemRule>>('systemRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationSnapshotRecycleBinPolicySystemRule>(guardedValue, (value) => OrganizationSnapshotRecycleBinPolicySystemRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<OrganizationSnapshotRecycleBinPolicyRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OrganizationSnapshotRecycleBinPolicyRule.fromMap,
+        ),
+      ),
+    );
+    systemRules =
+        registerOutput<List<OrganizationSnapshotRecycleBinPolicySystemRule>>(
+          'systemRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              OrganizationSnapshotRecycleBinPolicySystemRule.fromMap,
+            ),
+          ),
+        );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_statement_byte_match_statement_field_to_match_body.dart';
 import 'web_acl_rule_statement_byte_match_statement_field_to_match_cookies.dart';
 import 'web_acl_rule_statement_byte_match_statement_field_to_match_header.dart';
@@ -12,103 +13,213 @@ import 'web_acl_rule_statement_byte_match_statement_field_to_match_single_header
 import 'web_acl_rule_statement_byte_match_statement_field_to_match_single_query_argument.dart';
 import 'web_acl_rule_statement_byte_match_statement_field_to_match_uri_fragment.dart';
 
-class WebAclRuleStatementByteMatchStatementFieldToMatch {
+class const WebAclRuleStatementByteMatchStatementFieldToMatch({
   /// Inspect all query arguments.
-  final pulumi.Input<Map<String, dynamic>?>? allQueryArguments;
+  final pulumi.Input<Map<String, dynamic>?>? allQueryArguments,
+
   /// Inspect the request body as plain text. See Body below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchBody?>? body;
+  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchBody?>?
+  body,
+
   /// Inspect the request cookies. See Cookies below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchCookies?>? cookies;
+  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchCookies?>?
+  cookies,
+
   /// Inspect a string containing the list of the request's header names, ordered as they appear in the web request. See Header Order below.
-  final pulumi.Input<List<WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder>?>? headerOrders;
+  final pulumi.Input<
+    List<WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder>?
+  >?
+  headerOrders,
+
   /// Inspect the request headers. See Headers below.
-  final pulumi.Input<List<WebAclRuleStatementByteMatchStatementFieldToMatchHeader>?>? headers;
+  final pulumi.Input<
+    List<WebAclRuleStatementByteMatchStatementFieldToMatchHeader>?
+  >?
+  headers,
+
   /// Match against the request's JA3 fingerprint (CloudFront and ALB only). See JA3 Fingerprint below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint?>? ja3Fingerprint;
+  final pulumi.Input<
+    WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint?
+  >?
+  ja3Fingerprint,
+
   /// Match against the request's JA4 fingerprint (CloudFront and ALB only). See JA4 Fingerprint below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchJa4Fingerprint?>? ja4Fingerprint;
+  final pulumi.Input<
+    WebAclRuleStatementByteMatchStatementFieldToMatchJa4Fingerprint?
+  >?
+  ja4Fingerprint,
+
   /// Inspect the request body as JSON. See JSON Body below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchJsonBody?>? jsonBody;
+  final pulumi.Input<
+    WebAclRuleStatementByteMatchStatementFieldToMatchJsonBody?
+  >?
+  jsonBody,
+
   /// Inspect the HTTP method.
-  final pulumi.Input<Map<String, dynamic>?>? method;
+  final pulumi.Input<Map<String, dynamic>?>? method,
+
   /// Inspect the query string.
-  final pulumi.Input<Map<String, dynamic>?>? queryString;
+  final pulumi.Input<Map<String, dynamic>?>? queryString,
+
   /// Inspect a single header. See Single Header below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchSingleHeader?>? singleHeader;
+  final pulumi.Input<
+    WebAclRuleStatementByteMatchStatementFieldToMatchSingleHeader?
+  >?
+  singleHeader,
+
   /// Inspect a single query argument. See Single Query Argument below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchSingleQueryArgument?>? singleQueryArgument;
+  final pulumi.Input<
+    WebAclRuleStatementByteMatchStatementFieldToMatchSingleQueryArgument?
+  >?
+  singleQueryArgument,
+
   /// Inspect fragments of the request URI. See URI Fragment below.
-  final pulumi.Input<WebAclRuleStatementByteMatchStatementFieldToMatchUriFragment?>? uriFragment;
+  final pulumi.Input<
+    WebAclRuleStatementByteMatchStatementFieldToMatchUriFragment?
+  >?
+  uriFragment,
+
   /// Inspect the request URI path.
-  final pulumi.Input<Map<String, dynamic>?>? uriPath;
-
-  /// Creates a new [WebAclRuleStatementByteMatchStatementFieldToMatch].
-  /// [allQueryArguments] Inspect all query arguments.
-  /// [body] Inspect the request body as plain text. See Body below.
-  /// [cookies] Inspect the request cookies. See Cookies below.
-  /// [headerOrders] Inspect a string containing the list of the request's header names, ordered as they appear in the web request. See Header Order below.
-  /// [headers] Inspect the request headers. See Headers below.
-  /// [ja3Fingerprint] Match against the request's JA3 fingerprint (CloudFront and ALB only). See JA3 Fingerprint below.
-  /// [ja4Fingerprint] Match against the request's JA4 fingerprint (CloudFront and ALB only). See JA4 Fingerprint below.
-  /// [jsonBody] Inspect the request body as JSON. See JSON Body below.
-  /// [method] Inspect the HTTP method.
-  /// [queryString] Inspect the query string.
-  /// [singleHeader] Inspect a single header. See Single Header below.
-  /// [singleQueryArgument] Inspect a single query argument. See Single Query Argument below.
-  /// [uriFragment] Inspect fragments of the request URI. See URI Fragment below.
-  /// [uriPath] Inspect the request URI path.
-  const WebAclRuleStatementByteMatchStatementFieldToMatch({
-    this.allQueryArguments,
-    this.body,
-    this.cookies,
-    this.headerOrders,
-    this.headers,
-    this.ja3Fingerprint,
-    this.ja4Fingerprint,
-    this.jsonBody,
-    this.method,
-    this.queryString,
-    this.singleHeader,
-    this.singleQueryArgument,
-    this.uriFragment,
-    this.uriPath,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? uriPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allQueryArguments': ?allQueryArguments,
-      'body': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchBody, Map<String, dynamic>>(body, (value) => value.toMap()),
-      'cookies': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchCookies, Map<String, dynamic>>(cookies, (value) => value.toMap()),
-      'headerOrders': ?pulumi.Input.mapOptionalInputValue<List<WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder>, List<Map<String, dynamic>>>(headerOrders, (value) => pulumi.Input.encodeList<WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'headers': ?pulumi.Input.mapOptionalInputValue<List<WebAclRuleStatementByteMatchStatementFieldToMatchHeader>, List<Map<String, dynamic>>>(headers, (value) => pulumi.Input.encodeList<WebAclRuleStatementByteMatchStatementFieldToMatchHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'ja3Fingerprint': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint, Map<String, dynamic>>(ja3Fingerprint, (value) => value.toMap()),
-      'ja4Fingerprint': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchJa4Fingerprint, Map<String, dynamic>>(ja4Fingerprint, (value) => value.toMap()),
-      'jsonBody': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchJsonBody, Map<String, dynamic>>(jsonBody, (value) => value.toMap()),
+      'body':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchBody,
+            Map<String, dynamic>
+          >(body, (value) => value.toMap()),
+      'cookies':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchCookies,
+            Map<String, dynamic>
+          >(cookies, (value) => value.toMap()),
+      'headerOrders':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder>,
+            List<Map<String, dynamic>>
+          >(
+            headerOrders,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'headers':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WebAclRuleStatementByteMatchStatementFieldToMatchHeader>,
+            List<Map<String, dynamic>>
+          >(
+            headers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WebAclRuleStatementByteMatchStatementFieldToMatchHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'ja3Fingerprint':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint,
+            Map<String, dynamic>
+          >(ja3Fingerprint, (value) => value.toMap()),
+      'ja4Fingerprint':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchJa4Fingerprint,
+            Map<String, dynamic>
+          >(ja4Fingerprint, (value) => value.toMap()),
+      'jsonBody':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchJsonBody,
+            Map<String, dynamic>
+          >(jsonBody, (value) => value.toMap()),
       'method': ?method,
       'queryString': ?queryString,
-      'singleHeader': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchSingleHeader, Map<String, dynamic>>(singleHeader, (value) => value.toMap()),
-      'singleQueryArgument': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchSingleQueryArgument, Map<String, dynamic>>(singleQueryArgument, (value) => value.toMap()),
-      'uriFragment': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementByteMatchStatementFieldToMatchUriFragment, Map<String, dynamic>>(uriFragment, (value) => value.toMap()),
+      'singleHeader':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchSingleHeader,
+            Map<String, dynamic>
+          >(singleHeader, (value) => value.toMap()),
+      'singleQueryArgument':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchSingleQueryArgument,
+            Map<String, dynamic>
+          >(singleQueryArgument, (value) => value.toMap()),
+      'uriFragment':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementByteMatchStatementFieldToMatchUriFragment,
+            Map<String, dynamic>
+          >(uriFragment, (value) => value.toMap()),
       'uriPath': ?uriPath,
     };
   }
 
-  factory WebAclRuleStatementByteMatchStatementFieldToMatch.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementByteMatchStatementFieldToMatch(
-      allQueryArguments: (() { final guardedValue = map['allQueryArguments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchBody.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      cookies: (() { final guardedValue = map['cookies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchCookies.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      headerOrders: (() { final guardedValue = map['headerOrders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder>(guardedValue, (value) => WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebAclRuleStatementByteMatchStatementFieldToMatchHeader>(guardedValue, (value) => WebAclRuleStatementByteMatchStatementFieldToMatchHeader.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ja3Fingerprint: (() { final guardedValue = map['ja3Fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ja4Fingerprint: (() { final guardedValue = map['ja4Fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchJa4Fingerprint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      jsonBody: (() { final guardedValue = map['jsonBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchJsonBody.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      method: (() { final guardedValue = map['method']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      queryString: (() { final guardedValue = map['queryString']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      singleHeader: (() { final guardedValue = map['singleHeader']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchSingleHeader.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      singleQueryArgument: (() { final guardedValue = map['singleQueryArgument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchSingleQueryArgument.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uriFragment: (() { final guardedValue = map['uriFragment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementByteMatchStatementFieldToMatchUriFragment.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uriPath: (() { final guardedValue = map['uriPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allQueryArguments: pulumi.decodeOptionalInput(
+        map['allQueryArguments'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      body: pulumi.decodeOptionalObjectInput(
+        map['body'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchBody.fromMap,
+      ),
+      cookies: pulumi.decodeOptionalObjectInput(
+        map['cookies'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchCookies.fromMap,
+      ),
+      headerOrders: pulumi.decodeOptionalInput(
+        map['headerOrders'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WebAclRuleStatementByteMatchStatementFieldToMatchHeaderOrder.fromMap,
+        ),
+      ),
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WebAclRuleStatementByteMatchStatementFieldToMatchHeader.fromMap,
+        ),
+      ),
+      ja3Fingerprint: pulumi.decodeOptionalObjectInput(
+        map['ja3Fingerprint'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchJa3Fingerprint.fromMap,
+      ),
+      ja4Fingerprint: pulumi.decodeOptionalObjectInput(
+        map['ja4Fingerprint'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchJa4Fingerprint.fromMap,
+      ),
+      jsonBody: pulumi.decodeOptionalObjectInput(
+        map['jsonBody'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchJsonBody.fromMap,
+      ),
+      method: pulumi.decodeOptionalInput(
+        map['method'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      queryString: pulumi.decodeOptionalInput(
+        map['queryString'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      singleHeader: pulumi.decodeOptionalObjectInput(
+        map['singleHeader'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchSingleHeader.fromMap,
+      ),
+      singleQueryArgument: pulumi.decodeOptionalObjectInput(
+        map['singleQueryArgument'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchSingleQueryArgument
+            .fromMap,
+      ),
+      uriFragment: pulumi.decodeOptionalObjectInput(
+        map['uriFragment'],
+        WebAclRuleStatementByteMatchStatementFieldToMatchUriFragment.fromMap,
+      ),
+      uriPath: pulumi.decodeOptionalInput(
+        map['uriPath'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

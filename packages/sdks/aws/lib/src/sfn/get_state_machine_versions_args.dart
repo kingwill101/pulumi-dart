@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStateMachineVersions.
 /// {@endtemplate}
 /// {@macro pulumi_sfn_get_state_machine_versions_get_state_machine_versions_args_doc}
-class GetStateMachineVersionsArgs {
+class const GetStateMachineVersionsArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the State Machine.
-  final pulumi.Input<String> statemachineArn;
-
-  /// Creates a new [GetStateMachineVersionsArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [statemachineArn] ARN of the State Machine.
-  const GetStateMachineVersionsArgs({
-    this.region,
-    required this.statemachineArn,
-  });
-
+  required final pulumi.Input<String> statemachineArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -27,10 +20,13 @@ class GetStateMachineVersionsArgs {
     };
   }
 
-  factory GetStateMachineVersionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetStateMachineVersionsArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statemachineArn: pulumi.Input.fromValue(map['statemachineArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      statemachineArn: pulumi.decodeInput(
+        map['statemachineArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

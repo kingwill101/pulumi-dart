@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a Docker container registry
-class Registry {
+class const Registry({
   /// The password to authenticate to the registry. Does not cause image rebuild when changed.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The URL of the Docker registry server
-  final pulumi.Input<String?>? server;
+  final pulumi.Input<String?>? server,
+
   /// The username to authenticate to the registry. Does not cause image rebuild when changed.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [Registry].
-  /// [password] The password to authenticate to the registry. Does not cause image rebuild when changed.
-  /// [server] The URL of the Docker registry server
-  /// [username] The username to authenticate to the registry. Does not cause image rebuild when changed.
-  const Registry({
-    this.password,
-    this.server,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -29,11 +21,17 @@ class Registry {
     };
   }
 
-  factory Registry.fromMap(Map<String, dynamic> map) {
-    return Registry(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      server: (() { final guardedValue = map['server']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      server: pulumi.decodeOptionalInput(map['server'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

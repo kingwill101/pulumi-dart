@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTargetSslProxy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_target_ssl_proxy_args_doc}
-class GetTargetSslProxyArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> targetSslProxy;
-
-  /// Creates a new [GetTargetSslProxyArgs].
-  /// [project] Optional.
-  /// [targetSslProxy] Required.
-  const GetTargetSslProxyArgs({
-    this.project,
-    required this.targetSslProxy,
-  });
-
+class const GetTargetSslProxyArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> targetSslProxy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetTargetSslProxyArgs {
     };
   }
 
-  factory GetTargetSslProxyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTargetSslProxyArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetSslProxy: pulumi.Input.fromValue(map['targetSslProxy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      targetSslProxy: pulumi.decodeInput(
+        map['targetSslProxy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

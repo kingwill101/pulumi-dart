@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The application package contact information.
-class ApplicationPackageContactResponse {
+class const ApplicationPackageContactResponse({
   /// The contact name.
-  final pulumi.Input<String?>? contactName;
+  final pulumi.Input<String?>? contactName,
+
   /// The contact email.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// The contact phone number.
-  final pulumi.Input<String> phone;
-
-  /// Creates a new [ApplicationPackageContactResponse].
-  /// [contactName] The contact name.
-  /// [email] The contact email.
-  /// [phone] The contact phone number.
-  const ApplicationPackageContactResponse({
-    this.contactName,
-    required this.email,
-    required this.phone,
-  });
-
+  required final pulumi.Input<String> phone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactName': ?contactName,
@@ -29,11 +21,14 @@ class ApplicationPackageContactResponse {
     };
   }
 
-  factory ApplicationPackageContactResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationPackageContactResponse(
-      contactName: (() { final guardedValue = map['contactName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: pulumi.Input.fromValue(map['email'] as String),
-      phone: pulumi.Input.fromValue(map['phone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactName: pulumi.decodeOptionalInput(
+        map['contactName'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      phone: pulumi.decodeInput(map['phone'], pulumi.decodeString),
     );
   }
 }

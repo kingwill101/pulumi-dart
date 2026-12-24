@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPermissionSets.
 /// {@endtemplate}
 /// {@macro pulumi_ssoadmin_get_permission_sets_get_permission_sets_args_doc}
-class GetPermissionSetsArgs {
+class const GetPermissionSetsArgs({
   /// ARN of the SSO Instance associated with the permission set.
-  final pulumi.Input<String> instanceArn;
+  required final pulumi.Input<String> instanceArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetPermissionSetsArgs].
-  /// [instanceArn] ARN of the SSO Instance associated with the permission set.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetPermissionSetsArgs({
-    required this.instanceArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceArn': instanceArn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'instanceArn': instanceArn, 'region': ?region};
   }
 
-  factory GetPermissionSetsArgs.fromMap(Map<String, dynamic> map) {
-    return GetPermissionSetsArgs(
-      instanceArn: pulumi.Input.fromValue(map['instanceArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceArn: pulumi.decodeInput(map['instanceArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

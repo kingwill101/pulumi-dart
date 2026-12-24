@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'droplet_args.dart';
 import 'droplet_backup_policy.dart';
 import 'droplet_state.dart';
@@ -194,12 +195,15 @@ import 'droplet_state.dart';
 class Droplet extends pulumi.CustomResource {
   /// An object specifying the backup policy for the Droplet. If omitted and `backups` is `true`, the backup plan will default to daily.
   late final pulumi.Output<DropletBackupPolicy?> backupPolicy;
+
   /// Boolean controlling if backups are made. Defaults to
   /// false.
   late final pulumi.Output<bool?> backups;
   late final pulumi.Output<String> createdAt;
+
   /// The size of the instance's disk in GB
   late final pulumi.Output<int> disk;
+
   /// A boolean indicating whether to install the
   /// DigitalOcean agent used for providing access to the Droplet web console in
   /// the control panel. By default, the agent is installed on new Droplets but
@@ -207,8 +211,10 @@ class Droplet extends pulumi.CustomResource {
   /// being installed, set to `false`. To make installation errors fatal, explicitly
   /// set it to `true`.
   late final pulumi.Output<bool?> dropletAgent;
+
   /// The uniform resource name of the Droplet
   late final pulumi.Output<String> dropletUrn;
+
   /// The partition mode for a GPU Droplet. Omit to
   /// create a full GPU (equivalent to `PARTITION_MODE_SPX_NPS1`). Valid values are
   /// `PARTITION_MODE_SPX_NPS1` and `PARTITION_MODE_DPX_NPS2`. Only supported on GPU
@@ -220,51 +226,68 @@ class Droplet extends pulumi.CustomResource {
   ///
   /// &gt; **NOTE:** Read-back of `gpuPartitionMode` on an existing Droplet is not yet available from the DigitalOcean API. The value is only returned when the Droplet is created, so this provider preserves the configured value rather than refreshing it.
   late final pulumi.Output<String?> gpuPartitionMode;
+
   /// A boolean indicating whether the droplet
   /// should be gracefully shut down before it is deleted.
   late final pulumi.Output<bool?> gracefulShutdown;
+
   /// The Droplet image ID or slug. This could be either image ID or droplet snapshot ID. You can find image IDs and slugs using the [DigitalOcean API](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Images).
   late final pulumi.Output<String> image;
+
   /// The IPv4 address
   late final pulumi.Output<String> ipv4Address;
+
   /// The private networking IPv4 address
   late final pulumi.Output<String> ipv4AddressPrivate;
+
   /// Boolean controlling if IPv6 is enabled. Defaults to false.
   /// Once enabled for a Droplet, IPv6 can not be disabled. When enabling IPv6 on
   /// an existing Droplet, [additional OS-level configuration](https://docs.digitalocean.com/products/networking/ipv6/how-to/enable/#on-existing-droplets)
   /// is required.
   late final pulumi.Output<bool?> ipv6;
+
   /// The IPv6 address
   late final pulumi.Output<String> ipv6Address;
+
   /// Is the Droplet locked
   late final pulumi.Output<bool> locked;
   late final pulumi.Output<int> memory;
+
   /// Boolean controlling whether monitoring agent is installed.
   /// Defaults to false. If set to `true`, you can configure monitor alert policies
   /// [monitor alert resource](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/monitor_alert)
   late final pulumi.Output<bool?> monitoring;
+
   /// The Droplet name.
   late final pulumi.Output<String> name;
+
   /// Droplet hourly price
   late final pulumi.Output<double> priceHourly;
+
   /// Droplet monthly price
   late final pulumi.Output<double> priceMonthly;
+
   /// **Deprecated** Boolean controlling if private networking
   /// is enabled. This parameter has been deprecated. Use `vpcUuid` instead to specify a VPC network for the Droplet. If no `vpcUuid` is provided, the Droplet will be placed in your account's default VPC for the region.
   late final pulumi.Output<bool> privateNetworking;
+
   /// A boolean indicating whether to enables public networking for the Droplet or not.
   /// By default, this is always enabled on new droplets.
   /// But, by explicitly setting it to false, you can create a droplet with public networking entirely disabled.
   late final pulumi.Output<bool> publicNetworking;
+
   /// The region where the Droplet will be created.
   late final pulumi.Output<String> region;
+
   /// Boolean controlling whether to increase the disk
   /// size when resizing a Droplet. It defaults to `true`. When set to `false`,
   /// only the Droplet's RAM and CPU will be resized. **Increasing a Droplet's disk
   /// size is a permanent change**. Increasing only RAM and CPU is reversible.
   late final pulumi.Output<bool?> resizeDisk;
+
   /// The unique slug that identifies the type of Droplet. You may list the available slugs using the [DigitalOcean API](https://docs.digitalocean.com/reference/api/digitalocean/#tag/Sizes).
   late final pulumi.Output<String> size;
+
   /// A list of SSH key IDs or fingerprints to enable in
   /// the format `[12345, 123456]`. To retrieve this info, use the
   /// [DigitalOcean API](https://docs.digitalocean.com/reference/api/digitalocean/#tag/SSH-Keys)
@@ -272,16 +295,22 @@ class Droplet extends pulumi.CustomResource {
   /// be added or removed via this provider. Modifying this field will prompt you
   /// to destroy and recreate the Droplet.
   late final pulumi.Output<List<String>?> sshKeys;
+
   /// The status of the Droplet
   late final pulumi.Output<String> status;
+
   /// A list of the tags to be applied to this Droplet.
   late final pulumi.Output<List<String>?> tags;
+
   /// A string of the desired User Data provided [during Droplet creation](https://docs.digitalocean.com/products/droplets/how-to/provide-user-data/). Changing this forces a new resource to be created.
   late final pulumi.Output<String?> userData;
+
   /// The number of the instance's virtual CPUs
   late final pulumi.Output<int> vcpus;
+
   /// A list of the IDs of each [block storage volume](https://www.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/volume) to be attached to the Droplet.
   late final pulumi.Output<List<String>> volumeIds;
+
   /// The ID of the VPC where the Droplet will be located.
   late final pulumi.Output<String> vpcUuid;
 
@@ -294,12 +323,16 @@ class Droplet extends pulumi.CustomResource {
     DropletArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/droplet:Droplet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
-    backupPolicy = registerOutput<DropletBackupPolicy?>('backupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/droplet:Droplet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
+    backupPolicy = registerOutput<DropletBackupPolicy?>(
+      'backupPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DropletBackupPolicy.fromMap),
+    );
     backups = registerOutput<bool?>('backups');
     createdAt = registerOutput<String>('createdAt');
     disk = registerOutput<int>('disk');
@@ -323,12 +356,30 @@ class Droplet extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     resizeDisk = registerOutput<bool?>('resizeDisk');
     size = registerOutput<String>('size');
-    sshKeys = registerOutput<List<String>?>('sshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshKeys = registerOutput<List<String>?>(
+      'sshKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     userData = registerOutput<String?>('userData');
     vcpus = registerOutput<int>('vcpus');
-    volumeIds = registerOutput<List<String>>('volumeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    volumeIds = registerOutput<List<String>>(
+      'volumeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vpcUuid = registerOutput<String>('vpcUuid');
   }
 
@@ -351,12 +402,16 @@ class Droplet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/droplet:Droplet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backupPolicy = registerOutput<DropletBackupPolicy?>('backupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'digitalocean:index/droplet:Droplet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backupPolicy = registerOutput<DropletBackupPolicy?>(
+      'backupPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DropletBackupPolicy.fromMap),
+    );
     backups = registerOutput<bool?>('backups');
     createdAt = registerOutput<String>('createdAt');
     disk = registerOutput<int>('disk');
@@ -380,12 +435,30 @@ class Droplet extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     resizeDisk = registerOutput<bool?>('resizeDisk');
     size = registerOutput<String>('size');
-    sshKeys = registerOutput<List<String>?>('sshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshKeys = registerOutput<List<String>?>(
+      'sshKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     userData = registerOutput<String?>('userData');
     vcpus = registerOutput<int>('vcpus');
-    volumeIds = registerOutput<List<String>>('volumeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    volumeIds = registerOutput<List<String>>(
+      'volumeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vpcUuid = registerOutput<String>('vpcUuid');
   }
 
@@ -398,7 +471,11 @@ class Droplet extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backupPolicy = registerOutput<DropletBackupPolicy?>('backupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DropletBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    backupPolicy = registerOutput<DropletBackupPolicy?>(
+      'backupPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DropletBackupPolicy.fromMap),
+    );
     backups = registerOutput<bool?>('backups');
     createdAt = registerOutput<String>('createdAt');
     disk = registerOutput<int>('disk');
@@ -414,7 +491,7 @@ class Droplet extends pulumi.CustomResource {
     locked = registerOutput<bool>('locked');
     memory = registerOutput<int>('memory');
     monitoring = registerOutput<bool?>('monitoring');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priceHourly = registerOutput<double>('priceHourly');
     priceMonthly = registerOutput<double>('priceMonthly');
     privateNetworking = registerOutput<bool>('privateNetworking');
@@ -422,12 +499,30 @@ class Droplet extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     resizeDisk = registerOutput<bool?>('resizeDisk');
     size = registerOutput<String>('size');
-    sshKeys = registerOutput<List<String>?>('sshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshKeys = registerOutput<List<String>?>(
+      'sshKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     userData = registerOutput<String?>('userData');
     vcpus = registerOutput<int>('vcpus');
-    volumeIds = registerOutput<List<String>>('volumeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    volumeIds = registerOutput<List<String>>(
+      'volumeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     vpcUuid = registerOutput<String>('vpcUuid');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'search_engine_args.dart';
 import 'search_engine_common_config.dart';
 import 'search_engine_knowledge_graph_config.dart';
@@ -598,15 +599,20 @@ class SearchEngine extends pulumi.CustomResource {
   /// This is the application type this engine resource represents.
   /// The supported values: 'APP_TYPE_UNSPECIFIED', 'APP_TYPE_INTRANET'.
   late final pulumi.Output<String?> appType;
+
   /// The collection ID.
   late final pulumi.Output<String> collectionId;
+
   /// Common config spec that specifies the metadata of the engine.
   /// Structure is documented below.
   late final pulumi.Output<SearchEngineCommonConfig?> commonConfig;
+
   /// Timestamp the Engine was created at.
   late final pulumi.Output<String> createTime;
+
   /// The data stores associated with this engine. For SOLUTION_TYPE_SEARCH type of engines, they can only associate with at most one data store.
   late final pulumi.Output<List<String>> dataStoreIds;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -614,29 +620,39 @@ class SearchEngine extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether to disable analytics for searches performed on this engine.
   late final pulumi.Output<bool?> disableAnalytics;
+
   /// Required. The display name of the engine. Should be human readable. UTF-8 encoded string with limit of 1024 characters.
   late final pulumi.Output<String> displayName;
+
   /// Unique ID to use for Search Engine App.
   late final pulumi.Output<String> engineId;
+
   /// A map of the feature config for the engine to opt in or opt out of features.
   late final pulumi.Output<Map<String, String>> features;
+
   /// The industry vertical that the engine registers. The restriction of the Engine industry vertical is based on DataStore: If unspecified, default to GENERIC. Vertical on Engine has to match vertical of the DataStore liniked to the engine.
   /// Default value is `GENERIC`.
   /// Possible values are: `GENERIC`, `MEDIA`, `HEALTHCARE_FHIR`.
   late final pulumi.Output<String?> industryVertical;
+
   /// The KMS key to be used to protect this Engine at creation time.
   /// Must be set for requests that need to comply with CMEK Org Policy
   /// protections.
   /// If this field is set and processed successfully, the Engine will be
   /// protected by the KMS key, as indicated in the cmekConfig field.
   late final pulumi.Output<String?> kmsKeyName;
+
   /// Configurations for the Knowledge Graph.
   /// Structure is documented below.
-  late final pulumi.Output<SearchEngineKnowledgeGraphConfig> knowledgeGraphConfig;
+  late final pulumi.Output<SearchEngineKnowledgeGraphConfig>
+  knowledgeGraphConfig;
+
   /// Location.
   late final pulumi.Output<String> location;
+
   /// Maps a model name to its specific configuration for this engine. This
   /// allows admin users to turn on/off individual models. This only stores
   /// models whose states are overridden by the admin. When the state is
@@ -647,19 +663,24 @@ class SearchEngine extends pulumi.CustomResource {
   /// `MODEL_ENABLED`, or `MODEL_DISABLED`; see the [ModelState API reference](https://cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/projects.locations.collections.engines#modelstate)
   /// for details.
   late final pulumi.Output<Map<String, String>> modelConfigs;
+
   /// The unique full resource name of the search engine. Values are of the format
   /// `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`.
   /// This field must be a UTF-8 encoded string with a length limit of 1024
   /// characters.
   late final pulumi.Output<String> name;
+
   /// The emails of the procurement contacts.
   late final pulumi.Output<List<String>?> procurementContactEmails;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configurations for a Search Engine.
   /// Structure is documented below.
   late final pulumi.Output<SearchEngineSearchEngineConfig> searchEngineConfig;
+
   /// Timestamp the Engine was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -672,30 +693,70 @@ class SearchEngine extends pulumi.CustomResource {
     SearchEngineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/searchEngine:SearchEngine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:discoveryengine/searchEngine:SearchEngine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     appType = registerOutput<String?>('appType');
     collectionId = registerOutput<String>('collectionId');
-    commonConfig = registerOutput<SearchEngineCommonConfig?>('commonConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineCommonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    commonConfig = registerOutput<SearchEngineCommonConfig?>(
+      'commonConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SearchEngineCommonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreIds = registerOutput<List<String>>('dataStoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataStoreIds = registerOutput<List<String>>(
+      'dataStoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableAnalytics = registerOutput<bool?>('disableAnalytics');
     displayName = registerOutput<String>('displayName');
     engineId = registerOutput<String>('engineId');
-    features = registerOutput<Map<String, String>>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    features = registerOutput<Map<String, String>>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     industryVertical = registerOutput<String?>('industryVertical');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    knowledgeGraphConfig = registerOutput<SearchEngineKnowledgeGraphConfig>('knowledgeGraphConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineKnowledgeGraphConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    knowledgeGraphConfig = registerOutput<SearchEngineKnowledgeGraphConfig>(
+      'knowledgeGraphConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SearchEngineKnowledgeGraphConfig.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    modelConfigs = registerOutput<Map<String, String>>('modelConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    modelConfigs = registerOutput<Map<String, String>>(
+      'modelConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    procurementContactEmails = registerOutput<List<String>?>('procurementContactEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    procurementContactEmails = registerOutput<List<String>?>(
+      'procurementContactEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    searchEngineConfig = registerOutput<SearchEngineSearchEngineConfig>('searchEngineConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineSearchEngineConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    searchEngineConfig = registerOutput<SearchEngineSearchEngineConfig>(
+      'searchEngineConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SearchEngineSearchEngineConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -718,30 +779,70 @@ class SearchEngine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/searchEngine:SearchEngine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:discoveryengine/searchEngine:SearchEngine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appType = registerOutput<String?>('appType');
     collectionId = registerOutput<String>('collectionId');
-    commonConfig = registerOutput<SearchEngineCommonConfig?>('commonConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineCommonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    commonConfig = registerOutput<SearchEngineCommonConfig?>(
+      'commonConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SearchEngineCommonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreIds = registerOutput<List<String>>('dataStoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataStoreIds = registerOutput<List<String>>(
+      'dataStoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableAnalytics = registerOutput<bool?>('disableAnalytics');
     displayName = registerOutput<String>('displayName');
     engineId = registerOutput<String>('engineId');
-    features = registerOutput<Map<String, String>>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    features = registerOutput<Map<String, String>>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     industryVertical = registerOutput<String?>('industryVertical');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    knowledgeGraphConfig = registerOutput<SearchEngineKnowledgeGraphConfig>('knowledgeGraphConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineKnowledgeGraphConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    knowledgeGraphConfig = registerOutput<SearchEngineKnowledgeGraphConfig>(
+      'knowledgeGraphConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SearchEngineKnowledgeGraphConfig.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    modelConfigs = registerOutput<Map<String, String>>('modelConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    modelConfigs = registerOutput<Map<String, String>>(
+      'modelConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    procurementContactEmails = registerOutput<List<String>?>('procurementContactEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    procurementContactEmails = registerOutput<List<String>?>(
+      'procurementContactEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    searchEngineConfig = registerOutput<SearchEngineSearchEngineConfig>('searchEngineConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineSearchEngineConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    searchEngineConfig = registerOutput<SearchEngineSearchEngineConfig>(
+      'searchEngineConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SearchEngineSearchEngineConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -756,23 +857,63 @@ class SearchEngine extends pulumi.CustomResource {
       ) {
     appType = registerOutput<String?>('appType');
     collectionId = registerOutput<String>('collectionId');
-    commonConfig = registerOutput<SearchEngineCommonConfig?>('commonConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineCommonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    commonConfig = registerOutput<SearchEngineCommonConfig?>(
+      'commonConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SearchEngineCommonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreIds = registerOutput<List<String>>('dataStoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataStoreIds = registerOutput<List<String>>(
+      'dataStoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disableAnalytics = registerOutput<bool?>('disableAnalytics');
     displayName = registerOutput<String>('displayName');
     engineId = registerOutput<String>('engineId');
-    features = registerOutput<Map<String, String>>('features', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    features = registerOutput<Map<String, String>>(
+      'features',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     industryVertical = registerOutput<String?>('industryVertical');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    knowledgeGraphConfig = registerOutput<SearchEngineKnowledgeGraphConfig>('knowledgeGraphConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineKnowledgeGraphConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    knowledgeGraphConfig = registerOutput<SearchEngineKnowledgeGraphConfig>(
+      'knowledgeGraphConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SearchEngineKnowledgeGraphConfig.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    modelConfigs = registerOutput<Map<String, String>>('modelConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    procurementContactEmails = registerOutput<List<String>?>('procurementContactEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    modelConfigs = registerOutput<Map<String, String>>(
+      'modelConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    procurementContactEmails = registerOutput<List<String>?>(
+      'procurementContactEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
-    searchEngineConfig = registerOutput<SearchEngineSearchEngineConfig>('searchEngineConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SearchEngineSearchEngineConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    searchEngineConfig = registerOutput<SearchEngineSearchEngineConfig>(
+      'searchEngineConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SearchEngineSearchEngineConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

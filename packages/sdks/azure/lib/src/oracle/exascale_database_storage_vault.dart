@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'exascale_database_storage_vault_args.dart';
 import 'exascale_database_storage_vault_high_capacity_database_storage.dart';
 import 'exascale_database_storage_vault_state.dart';
@@ -246,22 +247,34 @@ import 'exascale_database_storage_vault_state.dart';
 class ExascaleDatabaseStorageVault extends pulumi.CustomResource {
   /// The size of additional Flash Cache in percentage of High Capacity database storage. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<int> additionalFlashCachePercentage;
+
   /// Exadata Database Storage Vault description. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<String> description;
+
   /// The user-friendly name for the Exadata Database Storage Vault resource. The name does not need to be unique. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<String> displayName;
+
   /// A `highCapacityDatabaseStorage` block as defined below. Changing this forces a new Exadata Database Storage Vault to be created.
-  late final pulumi.Output<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage> highCapacityDatabaseStorage;
+  late final pulumi.Output<
+    ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage
+  >
+  highCapacityDatabaseStorage;
+
   /// The Azure Region where the Exadata Database Storage Vault should exist. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Exadata Database Storage Vault. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Exadata Database Storage Vault should exist. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Exadata Database Storage Vault.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The time zone that you want to use for the Exadata Database Storage Vault. Changing this forces a new Exadata Database Storage Vault to be created. For details, see [Time Zones](https://docs.oracle.com/en/cloud/paas/base-database/time-zone/).
   late final pulumi.Output<String?> timeZone;
+
   /// Exadata Database Storage Vault zones. Changing this forces a new Exadata Database Storage Vault to be created.
   late final pulumi.Output<List<String>> zones;
 
@@ -274,21 +287,42 @@ class ExascaleDatabaseStorageVault extends pulumi.CustomResource {
     ExascaleDatabaseStorageVaultArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:oracle/exascaleDatabaseStorageVault:ExascaleDatabaseStorageVault',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalFlashCachePercentage = registerOutput<int>('additionalFlashCachePercentage');
+         'azure:oracle/exascaleDatabaseStorageVault:ExascaleDatabaseStorageVault',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalFlashCachePercentage = registerOutput<int>(
+      'additionalFlashCachePercentage',
+    );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    highCapacityDatabaseStorage = registerOutput<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage>('highCapacityDatabaseStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    highCapacityDatabaseStorage =
+        registerOutput<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage>(
+          'highCapacityDatabaseStorage',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ExascaleDatabaseStorageVault] resource's state with the given [name] and [id].
@@ -310,21 +344,42 @@ class ExascaleDatabaseStorageVault extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:oracle/exascaleDatabaseStorageVault:ExascaleDatabaseStorageVault',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalFlashCachePercentage = registerOutput<int>('additionalFlashCachePercentage');
+         'azure:oracle/exascaleDatabaseStorageVault:ExascaleDatabaseStorageVault',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalFlashCachePercentage = registerOutput<int>(
+      'additionalFlashCachePercentage',
+    );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    highCapacityDatabaseStorage = registerOutput<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage>('highCapacityDatabaseStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    highCapacityDatabaseStorage =
+        registerOutput<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage>(
+          'highCapacityDatabaseStorage',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ExascaleDatabaseStorageVault] resource.
@@ -336,15 +391,36 @@ class ExascaleDatabaseStorageVault extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalFlashCachePercentage = registerOutput<int>('additionalFlashCachePercentage');
+    additionalFlashCachePercentage = registerOutput<int>(
+      'additionalFlashCachePercentage',
+    );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    highCapacityDatabaseStorage = registerOutput<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage>('highCapacityDatabaseStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    highCapacityDatabaseStorage =
+        registerOutput<ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage>(
+          'highCapacityDatabaseStorage',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExascaleDatabaseStorageVaultHighCapacityDatabaseStorage.fromMap,
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String?>('timeZone');
-    zones = registerOutput<List<String>>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

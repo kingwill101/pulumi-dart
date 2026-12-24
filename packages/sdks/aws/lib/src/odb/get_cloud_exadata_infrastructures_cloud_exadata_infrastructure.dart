@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudExadataInfrastructuresCloudExadataInfrastructure {
+class const GetCloudExadataInfrastructuresCloudExadataInfrastructure({
   /// ARN for the Exadata infrastructure.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Display name of the Exadata infrastructure.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Unique identifier of the Exadata infrastructure.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Name of the OCI resource anchor for the Exadata infrastructure.
-  final pulumi.Input<String> ociResourceAnchorName;
+  required final pulumi.Input<String> ociResourceAnchorName,
+
   /// HTTPS link to the Exadata infrastructure in OCI.
-  final pulumi.Input<String> ociUrl;
+  required final pulumi.Input<String> ociUrl,
+
   /// OCID of the Exadata infrastructure in OCI.
-  final pulumi.Input<String> ocid;
-
-  /// Creates a new [GetCloudExadataInfrastructuresCloudExadataInfrastructure].
-  /// [arn] ARN for the Exadata infrastructure.
-  /// [displayName] Display name of the Exadata infrastructure.
-  /// [id] Unique identifier of the Exadata infrastructure.
-  /// [ociResourceAnchorName] Name of the OCI resource anchor for the Exadata infrastructure.
-  /// [ociUrl] HTTPS link to the Exadata infrastructure in OCI.
-  /// [ocid] OCID of the Exadata infrastructure in OCI.
-  const GetCloudExadataInfrastructuresCloudExadataInfrastructure({
-    required this.arn,
-    required this.displayName,
-    required this.id,
-    required this.ociResourceAnchorName,
-    required this.ociUrl,
-    required this.ocid,
-  });
-
+  required final pulumi.Input<String> ocid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -43,14 +32,17 @@ class GetCloudExadataInfrastructuresCloudExadataInfrastructure {
     };
   }
 
-  factory GetCloudExadataInfrastructuresCloudExadataInfrastructure.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructuresCloudExadataInfrastructure(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      ociResourceAnchorName: pulumi.Input.fromValue(map['ociResourceAnchorName'] as String),
-      ociUrl: pulumi.Input.fromValue(map['ociUrl'] as String),
-      ocid: pulumi.Input.fromValue(map['ocid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      ociResourceAnchorName: pulumi.decodeInput(
+        map['ociResourceAnchorName'],
+        pulumi.decodeString,
+      ),
+      ociUrl: pulumi.decodeInput(map['ociUrl'], pulumi.decodeString),
+      ocid: pulumi.decodeInput(map['ocid'], pulumi.decodeString),
     );
   }
 }

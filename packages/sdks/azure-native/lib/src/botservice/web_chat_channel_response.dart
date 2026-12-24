@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_chat_channel_properties_response.dart';
 
 /// Web Chat channel definition
@@ -8,12 +9,16 @@ class WebChatChannelResponse {
   /// The channel name
   /// Expected value is 'WebChatChannel'.
   final pulumi.Input<String> channelName;
+
   /// Entity Tag of the resource
   final pulumi.Input<String?>? etag;
+
   /// Specifies the location of the resource.
   final pulumi.Input<String?>? location;
+
   /// The set of properties specific to Web Chat channel resource
   final pulumi.Input<WebChatChannelPropertiesResponse?>? properties;
+
   /// Provisioning state of the resource
   final pulumi.Input<String> provisioningState;
 
@@ -23,7 +28,7 @@ class WebChatChannelResponse {
   /// [location] Specifies the location of the resource.
   /// [properties] The set of properties specific to Web Chat channel resource
   /// [provisioningState] Provisioning state of the resource
-  WebChatChannelResponse({
+  new({
     required this.channelName,
     this.etag,
     pulumi.Input<String?>? location,
@@ -36,18 +41,31 @@ class WebChatChannelResponse {
       'channelName': channelName,
       'etag': ?etag,
       'location': ?location,
-      'properties': ?pulumi.Input.mapOptionalInputValue<WebChatChannelPropertiesResponse, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebChatChannelPropertiesResponse,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'provisioningState': provisioningState,
     };
   }
 
-  factory WebChatChannelResponse.fromMap(Map<String, dynamic> map) {
-    return WebChatChannelResponse(
-      channelName: pulumi.Input.fromValue(map['channelName'] as String),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebChatChannelPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelName: pulumi.decodeInput(map['channelName'], pulumi.decodeString),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        WebChatChannelPropertiesResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

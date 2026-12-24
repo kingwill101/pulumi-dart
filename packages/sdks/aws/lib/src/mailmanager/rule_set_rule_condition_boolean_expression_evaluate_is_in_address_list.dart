@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList {
+class const RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList({
   /// List containing exactly one address list ARN or identifier.
-  final pulumi.Input<List<String>> addressLists;
+  required final pulumi.Input<List<String>> addressLists,
+
   /// Email authentication attribute to evaluate. Valid values are `SPF` and `DKIM`.
-  final pulumi.Input<String> attribute;
-
-  /// Creates a new [RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList].
-  /// [addressLists] List containing exactly one address list ARN or identifier.
-  /// [attribute] Email authentication attribute to evaluate. Valid values are `SPF` and `DKIM`.
-  const RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList({
-    required this.addressLists,
-    required this.attribute,
-  });
-
+  required final pulumi.Input<String> attribute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressLists': addressLists,
@@ -23,10 +16,13 @@ class RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList {
     };
   }
 
-  factory RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList.fromMap(Map<String, dynamic> map) {
-    return RuleSetRuleConditionBooleanExpressionEvaluateIsInAddressList(
-      addressLists: pulumi.Input.fromValue((map['addressLists'] as List).cast<String>()),
-      attribute: pulumi.Input.fromValue(map['attribute'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressLists: pulumi.decodeInput(
+        map['addressLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      attribute: pulumi.decodeInput(map['attribute'], pulumi.decodeString),
     );
   }
 }

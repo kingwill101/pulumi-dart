@@ -1,66 +1,88 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hpaconfig_response.dart';
 import 'resource_limits_response.dart';
 import 'resource_requests_response.dart';
 
 /// This cofiguration provides infra configs like rate limit threshold which need to be configurable for every connector version
-class ConnectorVersionInfraConfigResponse {
+class const ConnectorVersionInfraConfigResponse({
   /// The window used for ratelimiting runtime requests to connections.
-  final pulumi.Input<String> connectionRatelimitWindowSeconds;
+  required final pulumi.Input<String> connectionRatelimitWindowSeconds,
+
   /// HPA autoscaling config.
-  final pulumi.Input<HPAConfigResponse> hpaConfig;
+  required final pulumi.Input<HPAConfigResponse> hpaConfig,
+
   /// Max QPS supported for internal requests originating from Connd.
-  final pulumi.Input<String> internalclientRatelimitThreshold;
+  required final pulumi.Input<String> internalclientRatelimitThreshold,
+
   /// Max QPS supported by the connector version before throttling of requests.
-  final pulumi.Input<String> ratelimitThreshold;
+  required final pulumi.Input<String> ratelimitThreshold,
+
   /// System resource limits.
-  final pulumi.Input<ResourceLimitsResponse> resourceLimits;
+  required final pulumi.Input<ResourceLimitsResponse> resourceLimits,
+
   /// System resource requests.
-  final pulumi.Input<ResourceRequestsResponse> resourceRequests;
+  required final pulumi.Input<ResourceRequestsResponse> resourceRequests,
+
   /// The name of shared connector deployment.
-  final pulumi.Input<String> sharedDeployment;
-
-  /// Creates a new [ConnectorVersionInfraConfigResponse].
-  /// [connectionRatelimitWindowSeconds] The window used for ratelimiting runtime requests to connections.
-  /// [hpaConfig] HPA autoscaling config.
-  /// [internalclientRatelimitThreshold] Max QPS supported for internal requests originating from Connd.
-  /// [ratelimitThreshold] Max QPS supported by the connector version before throttling of requests.
-  /// [resourceLimits] System resource limits.
-  /// [resourceRequests] System resource requests.
-  /// [sharedDeployment] The name of shared connector deployment.
-  const ConnectorVersionInfraConfigResponse({
-    required this.connectionRatelimitWindowSeconds,
-    required this.hpaConfig,
-    required this.internalclientRatelimitThreshold,
-    required this.ratelimitThreshold,
-    required this.resourceLimits,
-    required this.resourceRequests,
-    required this.sharedDeployment,
-  });
-
+  required final pulumi.Input<String> sharedDeployment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionRatelimitWindowSeconds': connectionRatelimitWindowSeconds,
-      'hpaConfig': pulumi.Input.mapInputValue<HPAConfigResponse, Map<String, dynamic>>(hpaConfig, (value) => value.toMap()),
+      'hpaConfig':
+          pulumi.Input.mapInputValue<HPAConfigResponse, Map<String, dynamic>>(
+            hpaConfig,
+            (value) => value.toMap(),
+          ),
       'internalclientRatelimitThreshold': internalclientRatelimitThreshold,
       'ratelimitThreshold': ratelimitThreshold,
-      'resourceLimits': pulumi.Input.mapInputValue<ResourceLimitsResponse, Map<String, dynamic>>(resourceLimits, (value) => value.toMap()),
-      'resourceRequests': pulumi.Input.mapInputValue<ResourceRequestsResponse, Map<String, dynamic>>(resourceRequests, (value) => value.toMap()),
+      'resourceLimits':
+          pulumi.Input.mapInputValue<
+            ResourceLimitsResponse,
+            Map<String, dynamic>
+          >(resourceLimits, (value) => value.toMap()),
+      'resourceRequests':
+          pulumi.Input.mapInputValue<
+            ResourceRequestsResponse,
+            Map<String, dynamic>
+          >(resourceRequests, (value) => value.toMap()),
       'sharedDeployment': sharedDeployment,
     };
   }
 
-  factory ConnectorVersionInfraConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectorVersionInfraConfigResponse(
-      connectionRatelimitWindowSeconds: pulumi.Input.fromValue(map['connectionRatelimitWindowSeconds'] as String),
-      hpaConfig: pulumi.Input.fromValue(HPAConfigResponse.fromMap((map['hpaConfig']! as Map).cast<String, dynamic>())),
-      internalclientRatelimitThreshold: pulumi.Input.fromValue(map['internalclientRatelimitThreshold'] as String),
-      ratelimitThreshold: pulumi.Input.fromValue(map['ratelimitThreshold'] as String),
-      resourceLimits: pulumi.Input.fromValue(ResourceLimitsResponse.fromMap((map['resourceLimits']! as Map).cast<String, dynamic>())),
-      resourceRequests: pulumi.Input.fromValue(ResourceRequestsResponse.fromMap((map['resourceRequests']! as Map).cast<String, dynamic>())),
-      sharedDeployment: pulumi.Input.fromValue(map['sharedDeployment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionRatelimitWindowSeconds: pulumi.decodeInput(
+        map['connectionRatelimitWindowSeconds'],
+        pulumi.decodeString,
+      ),
+      hpaConfig: pulumi.decodeObjectInput(
+        map['hpaConfig'],
+        HPAConfigResponse.fromMap,
+      ),
+      internalclientRatelimitThreshold: pulumi.decodeInput(
+        map['internalclientRatelimitThreshold'],
+        pulumi.decodeString,
+      ),
+      ratelimitThreshold: pulumi.decodeInput(
+        map['ratelimitThreshold'],
+        pulumi.decodeString,
+      ),
+      resourceLimits: pulumi.decodeObjectInput(
+        map['resourceLimits'],
+        ResourceLimitsResponse.fromMap,
+      ),
+      resourceRequests: pulumi.decodeObjectInput(
+        map['resourceRequests'],
+        ResourceRequestsResponse.fromMap,
+      ),
+      sharedDeployment: pulumi.decodeInput(
+        map['sharedDeployment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

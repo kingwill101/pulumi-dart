@@ -1,45 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_encoder_settings_video_description_codec_settings.dart';
 
-class ChannelEncoderSettingsVideoDescription {
+class const ChannelEncoderSettingsVideoDescription({
   /// Video codec settings. See `video_descriptions.codec_settings` Block for details.
-  final pulumi.Input<ChannelEncoderSettingsVideoDescriptionCodecSettings?>? codecSettings;
+  final pulumi.Input<ChannelEncoderSettingsVideoDescriptionCodecSettings?>?
+  codecSettings,
+
   /// Output video height, in pixels.
-  final pulumi.Input<int?>? height;
+  final pulumi.Input<int?>? height,
+
   /// Name of the video description.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// How to respond to the AFD values that might be in the input video.
-  final pulumi.Input<String?>? respondToAfd;
+  final pulumi.Input<String?>? respondToAfd,
+
   /// Behavior on how to scale.
-  final pulumi.Input<String?>? scalingBehavior;
+  final pulumi.Input<String?>? scalingBehavior,
+
   /// Strength of the anti-alias filter used for scaling.
-  final pulumi.Input<int?>? sharpness;
+  final pulumi.Input<int?>? sharpness,
+
   /// Output video width, in pixels.
-  final pulumi.Input<int?>? width;
-
-  /// Creates a new [ChannelEncoderSettingsVideoDescription].
-  /// [codecSettings] Video codec settings. See `video_descriptions.codec_settings` Block for details.
-  /// [height] Output video height, in pixels.
-  /// [name] Name of the video description.
-  /// [respondToAfd] How to respond to the AFD values that might be in the input video.
-  /// [scalingBehavior] Behavior on how to scale.
-  /// [sharpness] Strength of the anti-alias filter used for scaling.
-  /// [width] Output video width, in pixels.
-  const ChannelEncoderSettingsVideoDescription({
-    this.codecSettings,
-    this.height,
-    required this.name,
-    this.respondToAfd,
-    this.scalingBehavior,
-    this.sharpness,
-    this.width,
-  });
-
+  final pulumi.Input<int?>? width,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'codecSettings': ?pulumi.Input.mapOptionalInputValue<ChannelEncoderSettingsVideoDescriptionCodecSettings, Map<String, dynamic>>(codecSettings, (value) => value.toMap()),
+      'codecSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ChannelEncoderSettingsVideoDescriptionCodecSettings,
+            Map<String, dynamic>
+          >(codecSettings, (value) => value.toMap()),
       'height': ?height,
       'name': name,
       'respondToAfd': ?respondToAfd,
@@ -49,15 +43,24 @@ class ChannelEncoderSettingsVideoDescription {
     };
   }
 
-  factory ChannelEncoderSettingsVideoDescription.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsVideoDescription(
-      codecSettings: (() { final guardedValue = map['codecSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ChannelEncoderSettingsVideoDescriptionCodecSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      height: (() { final guardedValue = map['height']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      respondToAfd: (() { final guardedValue = map['respondToAfd']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scalingBehavior: (() { final guardedValue = map['scalingBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharpness: (() { final guardedValue = map['sharpness']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      width: (() { final guardedValue = map['width']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codecSettings: pulumi.decodeOptionalObjectInput(
+        map['codecSettings'],
+        ChannelEncoderSettingsVideoDescriptionCodecSettings.fromMap,
+      ),
+      height: pulumi.decodeOptionalInput(map['height'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      respondToAfd: pulumi.decodeOptionalInput(
+        map['respondToAfd'],
+        pulumi.decodeString,
+      ),
+      scalingBehavior: pulumi.decodeOptionalInput(
+        map['scalingBehavior'],
+        pulumi.decodeString,
+      ),
+      sharpness: pulumi.decodeOptionalInput(map['sharpness'], pulumi.decodeInt),
+      width: pulumi.decodeOptionalInput(map['width'], pulumi.decodeInt),
     );
   }
 }

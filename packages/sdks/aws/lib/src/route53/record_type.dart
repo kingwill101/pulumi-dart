@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RecordType implements pulumi.PulumiEnum<String> {
+enum RecordType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueA("A"),
   valueAAAA("AAAA"),
   valueCNAME("CNAME"),
@@ -14,16 +15,19 @@ enum RecordType implements pulumi.PulumiEnum<String> {
   valueSRV("SRV"),
   valueTXT("TXT");
 
-  const RecordType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RecordType fromValue(String value) {
-    for (final item in RecordType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RecordType value: $value');
-  }
+  static RecordType fromValue(String value) => switch (value) {
+    "A" => .valueA,
+    "AAAA" => .valueAAAA,
+    "CNAME" => .valueCNAME,
+    "CAA" => .valueCAA,
+    "MX" => .valueMX,
+    "NAPTR" => .valueNAPTR,
+    "NS" => .valueNS,
+    "PTR" => .valuePTR,
+    "SOA" => .valueSOA,
+    "SPF" => .valueSPF,
+    "SRV" => .valueSRV,
+    "TXT" => .valueTXT,
+    _ => throw ArgumentError('Unknown RecordType value: $value'),
+  };
 }

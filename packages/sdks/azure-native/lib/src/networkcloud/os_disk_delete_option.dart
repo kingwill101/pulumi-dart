@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The strategy for deleting the OS disk.
-enum OsDiskDeleteOption implements pulumi.PulumiEnum<String> {
+enum OsDiskDeleteOption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDelete("Delete");
 
-  const OsDiskDeleteOption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OsDiskDeleteOption fromValue(String value) {
-    for (final item in OsDiskDeleteOption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OsDiskDeleteOption value: $value');
-  }
+  static OsDiskDeleteOption fromValue(String value) => switch (value) {
+    "Delete" => .valueDelete,
+    _ => throw ArgumentError('Unknown OsDiskDeleteOption value: $value'),
+  };
 }

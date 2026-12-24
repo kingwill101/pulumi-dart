@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_args.dart';
 import 'agent_state.dart';
 
@@ -414,24 +415,34 @@ import 'agent_state.dart';
 class Agent extends pulumi.CustomResource {
   /// DataSync Agent activation key during resource creation. Conflicts with `ipAddress`. If an `ipAddress` is provided instead, the provider will retrieve the `activationKey` as part of the resource creation.
   late final pulumi.Output<String> activationKey;
+
   /// ARN of the DataSync Agent.
   late final pulumi.Output<String> arn;
+
   /// DataSync Agent IP address to retrieve activation key during resource creation. Conflicts with `activationKey`. DataSync Agent must be accessible on port 80 from where the provider is running.
   late final pulumi.Output<String> ipAddress;
+
   /// Name of the DataSync Agent.
   late final pulumi.Output<String> name;
+
   /// The IP address of the VPC endpoint the agent should connect to when retrieving an activation key during resource creation. Conflicts with `activationKey`.
   late final pulumi.Output<String> privateLinkEndpoint;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ARNs of the security groups used to protect your data transfer task subnets.
   late final pulumi.Output<List<String>?> securityGroupArns;
+
   /// ARNs of the subnets in which DataSync will create elastic network interfaces for each data transfer task.
   late final pulumi.Output<List<String>?> subnetArns;
+
   /// Key-value pairs of resource tags to assign to the DataSync Agent. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ID of the VPC endpoint that the agent has access to.
   late final pulumi.Output<String?> vpcEndpointId;
 
@@ -439,26 +450,47 @@ class Agent extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Agent]. {@macro pulumi_datasync_agent_agent_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Agent(
-    String name, {
-    AgentArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:datasync/agent:Agent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Agent(String name, {AgentArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:datasync/agent:Agent',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     activationKey = registerOutput<String>('activationKey');
     arn = registerOutput<String>('arn');
     ipAddress = registerOutput<String>('ipAddress');
     this.name = registerOutput<String>('name');
     privateLinkEndpoint = registerOutput<String>('privateLinkEndpoint');
     region = registerOutput<String>('region');
-    securityGroupArns = registerOutput<List<String>?>('securityGroupArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subnetArns = registerOutput<List<String>?>('subnetArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityGroupArns = registerOutput<List<String>?>(
+      'securityGroupArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subnetArns = registerOutput<List<String>?>(
+      'subnetArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcEndpointId = registerOutput<String?>('vpcEndpointId');
   }
 
@@ -481,21 +513,45 @@ class Agent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/agent:Agent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datasync/agent:Agent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activationKey = registerOutput<String>('activationKey');
     arn = registerOutput<String>('arn');
     ipAddress = registerOutput<String>('ipAddress');
     this.name = registerOutput<String>('name');
     privateLinkEndpoint = registerOutput<String>('privateLinkEndpoint');
     region = registerOutput<String>('region');
-    securityGroupArns = registerOutput<List<String>?>('securityGroupArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subnetArns = registerOutput<List<String>?>('subnetArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityGroupArns = registerOutput<List<String>?>(
+      'securityGroupArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subnetArns = registerOutput<List<String>?>(
+      'subnetArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcEndpointId = registerOutput<String?>('vpcEndpointId');
   }
 
@@ -511,13 +567,37 @@ class Agent extends pulumi.CustomResource {
     activationKey = registerOutput<String>('activationKey');
     arn = registerOutput<String>('arn');
     ipAddress = registerOutput<String>('ipAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateLinkEndpoint = registerOutput<String>('privateLinkEndpoint');
     region = registerOutput<String>('region');
-    securityGroupArns = registerOutput<List<String>?>('securityGroupArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subnetArns = registerOutput<List<String>?>('subnetArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    securityGroupArns = registerOutput<List<String>?>(
+      'securityGroupArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subnetArns = registerOutput<List<String>?>(
+      'subnetArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcEndpointId = registerOutput<String?>('vpcEndpointId');
   }
 }

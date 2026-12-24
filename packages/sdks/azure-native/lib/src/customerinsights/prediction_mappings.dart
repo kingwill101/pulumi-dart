@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of the link mapping of prediction.
-class PredictionMappings {
+class const PredictionMappings({
   /// The grade of the link mapping.
-  final pulumi.Input<String> grade;
+  required final pulumi.Input<String> grade,
+
   /// The reason of the link mapping.
-  final pulumi.Input<String> reason;
+  required final pulumi.Input<String> reason,
+
   /// The score of the link mapping.
-  final pulumi.Input<String> score;
-
-  /// Creates a new [PredictionMappings].
-  /// [grade] The grade of the link mapping.
-  /// [reason] The reason of the link mapping.
-  /// [score] The score of the link mapping.
-  const PredictionMappings({
-    required this.grade,
-    required this.reason,
-    required this.score,
-  });
-
+  required final pulumi.Input<String> score,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'grade': grade,
-      'reason': reason,
-      'score': score,
-    };
+    return <String, dynamic>{'grade': grade, 'reason': reason, 'score': score};
   }
 
-  factory PredictionMappings.fromMap(Map<String, dynamic> map) {
-    return PredictionMappings(
-      grade: pulumi.Input.fromValue(map['grade'] as String),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
-      score: pulumi.Input.fromValue(map['score'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grade: pulumi.decodeInput(map['grade'], pulumi.decodeString),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
+      score: pulumi.decodeInput(map['score'], pulumi.decodeString),
     );
   }
 }

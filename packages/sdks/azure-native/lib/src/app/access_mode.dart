@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Access mode for storage
-enum AccessMode implements pulumi.PulumiEnum<String> {
+enum AccessMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueReadOnly("ReadOnly"),
   valueReadWrite("ReadWrite");
 
-  const AccessMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AccessMode fromValue(String value) {
-    for (final item in AccessMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AccessMode value: $value');
-  }
+  static AccessMode fromValue(String value) => switch (value) {
+    "ReadOnly" => .valueReadOnly,
+    "ReadWrite" => .valueReadWrite,
+    _ => throw ArgumentError('Unknown AccessMode value: $value'),
+  };
 }

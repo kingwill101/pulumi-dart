@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImage.
 /// {@endtemplate}
 /// {@macro pulumi_ecr_get_image_get_image_args_doc}
-class GetImageArgs {
+class const GetImageArgs({
   /// Sha256 digest of the image manifest. At least one of `imageDigest`, `imageTag`, or `mostRecent` must be specified.
-  final pulumi.Input<String?>? imageDigest;
+  final pulumi.Input<String?>? imageDigest,
+
   /// Tag associated with this image. At least one of `imageDigest`, `imageTag`, or `mostRecent` must be specified.
-  final pulumi.Input<String?>? imageTag;
+  final pulumi.Input<String?>? imageTag,
+
   /// Return the most recently pushed image. At least one of `imageDigest`, `imageTag`, or `mostRecent` must be specified.
-  final pulumi.Input<bool?>? mostRecent;
+  final pulumi.Input<bool?>? mostRecent,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the Registry where the repository resides.
-  final pulumi.Input<String?>? registryId;
+  final pulumi.Input<String?>? registryId,
+
   /// Name of the ECR Repository.
-  final pulumi.Input<String> repositoryName;
-
-  /// Creates a new [GetImageArgs].
-  /// [imageDigest] Sha256 digest of the image manifest. At least one of `imageDigest`, `imageTag`, or `mostRecent` must be specified.
-  /// [imageTag] Tag associated with this image. At least one of `imageDigest`, `imageTag`, or `mostRecent` must be specified.
-  /// [mostRecent] Return the most recently pushed image. At least one of `imageDigest`, `imageTag`, or `mostRecent` must be specified.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [registryId] ID of the Registry where the repository resides.
-  /// [repositoryName] Name of the ECR Repository.
-  const GetImageArgs({
-    this.imageDigest,
-    this.imageTag,
-    this.mostRecent,
-    this.region,
-    this.registryId,
-    required this.repositoryName,
-  });
-
+  required final pulumi.Input<String> repositoryName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageDigest': ?imageDigest,
@@ -47,14 +36,29 @@ class GetImageArgs {
     };
   }
 
-  factory GetImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageArgs(
-      imageDigest: (() { final guardedValue = map['imageDigest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageTag: (() { final guardedValue = map['imageTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mostRecent: (() { final guardedValue = map['mostRecent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryId: (() { final guardedValue = map['registryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageDigest: pulumi.decodeOptionalInput(
+        map['imageDigest'],
+        pulumi.decodeString,
+      ),
+      imageTag: pulumi.decodeOptionalInput(
+        map['imageTag'],
+        pulumi.decodeString,
+      ),
+      mostRecent: pulumi.decodeOptionalInput(
+        map['mostRecent'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      registryId: pulumi.decodeOptionalInput(
+        map['registryId'],
+        pulumi.decodeString,
+      ),
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

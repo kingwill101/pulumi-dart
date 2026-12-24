@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum Tenancy implements pulumi.PulumiEnum<String> {
+enum Tenancy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   default_("default"),
   dedicated("dedicated");
 
-  const Tenancy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Tenancy fromValue(String value) {
-    for (final item in Tenancy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Tenancy value: $value');
-  }
+  static Tenancy fromValue(String value) => switch (value) {
+    "default" => .default_,
+    "dedicated" => .dedicated,
+    _ => throw ArgumentError('Unknown Tenancy value: $value'),
+  };
 }

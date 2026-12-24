@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_args.dart';
 import 'table_attribute.dart';
 import 'table_global_secondary_index.dart';
@@ -2234,72 +2235,105 @@ class Table extends pulumi.CustomResource {
   /// * `replica.*.stream_arn` - ARN of the replica Table Stream. Only available when `streamEnabled = true`.
   /// * `replica.*.stream_label` - Timestamp, in ISO 8601 format, for the replica stream. Note that this timestamp is not a unique identifier for the stream on its own. However, the combination of AWS customer ID, table name and this field is guaranteed to be unique. It can be used for creating CloudWatch Alarms. Only available when `streamEnabled = true`.
   late final pulumi.Output<String> arn;
+
   /// Set of nested attribute definitions. Only required for `hashKey` and `rangeKey` attributes. See below.
   late final pulumi.Output<List<TableAttribute>> attributes;
+
   /// Controls how you are charged for read and write throughput and how you manage capacity. The valid values are `PROVISIONED` and `PAY_PER_REQUEST`. Defaults to `PROVISIONED`.
   late final pulumi.Output<String?> billingMode;
+
   /// Enables deletion protection for table. Defaults to `false`.
   late final pulumi.Output<bool?> deletionProtectionEnabled;
+
   /// Describe a GSI for the table; subject to the normal limits on the number of GSIs, projected attributes, etc. See below.
-  late final pulumi.Output<List<TableGlobalSecondaryIndex>> globalSecondaryIndexes;
+  late final pulumi.Output<List<TableGlobalSecondaryIndex>>
+  globalSecondaryIndexes;
+
   /// Witness Region in a Multi-Region Strong Consistency deployment. **Note** This must be used alongside a single `replica` with `consistencyMode` set to `STRONG`. Other combinations will fail to provision. See below.
   late final pulumi.Output<TableGlobalTableWitness> globalTableWitness;
+
   /// Attribute to use as the hash (partition) key. Must also be defined as an `attribute`. See below.
   late final pulumi.Output<String> hashKey;
+
   /// Import Amazon S3 data into a new table. See below.
   late final pulumi.Output<TableImportTable?> importTable;
+
   /// Describe an LSI on the table; these can only be allocated _at creation_ so you cannot change this definition after you have created the resource. See below.
-  late final pulumi.Output<List<TableLocalSecondaryIndex>?> localSecondaryIndexes;
+  late final pulumi.Output<List<TableLocalSecondaryIndex>?>
+  localSecondaryIndexes;
+
   /// Unique within a region name of the table.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Sets the maximum number of read and write units for the specified on-demand table. See below.
   late final pulumi.Output<TableOnDemandThroughput?> onDemandThroughput;
+
   /// Enable point-in-time recovery options. See below.
   late final pulumi.Output<TablePointInTimeRecovery> pointInTimeRecovery;
+
   /// Attribute to use as the range (sort) key. Must also be defined as an `attribute`, see below.
   late final pulumi.Output<String?> rangeKey;
+
   /// Number of read units for this table. If the `billingMode` is `PROVISIONED`, this field is required.
   late final pulumi.Output<int> readCapacity;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block(s) with [DynamoDB Global Tables V2 (version 2019.11.21)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.V2.html) replication configurations. See below.
   late final pulumi.Output<List<TableReplica>?> replicas;
+
   /// ARN of backup to restore.
   late final pulumi.Output<String?> restoreBackupArn;
+
   /// Time of the point-in-time recovery point to restore.
   late final pulumi.Output<String?> restoreDateTime;
+
   /// Name of the table to restore. Must match the name of an existing table.
   late final pulumi.Output<String?> restoreSourceName;
+
   /// ARN of the source table to restore. Must be supplied for cross-region restores.
   late final pulumi.Output<String?> restoreSourceTableArn;
+
   /// If set, restores table to the most recent point-in-time recovery point.
   late final pulumi.Output<bool?> restoreToLatestTime;
+
   /// Encryption at rest options. AWS DynamoDB tables are automatically encrypted at rest with an AWS-owned Customer Master Key if this argument isn't specified. Must be supplied for cross-region restores. See below.
   late final pulumi.Output<TableServerSideEncryption> serverSideEncryption;
+
   /// ARN of the Table Stream. Only available when `streamEnabled = true`
   late final pulumi.Output<String> streamArn;
+
   /// Whether Streams are enabled.
   late final pulumi.Output<bool?> streamEnabled;
+
   /// Timestamp, in ISO 8601 format, for this stream. Note that this timestamp is not a unique identifier for the stream on its own. However, the combination of AWS customer ID, table name and this field is guaranteed to be unique. It can be used for creating CloudWatch Alarms. Only available when `streamEnabled = true`.
   late final pulumi.Output<String> streamLabel;
+
   /// When an item in the table is modified, StreamViewType determines what information is written to the table's stream.
   /// Valid values are `KEYS_ONLY`, `NEW_IMAGE`, `OLD_IMAGE`, `NEW_AND_OLD_IMAGES`.
   /// Only valid when `streamEnabled` is true.
   late final pulumi.Output<String> streamViewType;
+
   /// Storage class of the table.
   /// Valid values are `STANDARD` and `STANDARD_INFREQUENT_ACCESS`.
   /// Default value is `STANDARD`.
   late final pulumi.Output<String?> tableClass;
+
   /// A map of tags to populate on the created table. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block for TTL. See below.
   late final pulumi.Output<TableTtl> ttl;
+
   /// Sets the number of warm read and write units for the specified table. See below.
   late final pulumi.Output<TableWarmThroughput> warmThroughput;
+
   /// Number of write units for this table. If the `billingMode` is `PROVISIONED`, this field is required.
   late final pulumi.Output<int> writeCapacity;
 
@@ -2307,47 +2341,111 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_dynamodb_table_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:dynamodb/table:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:dynamodb/table:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<List<TableAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableAttribute>(guardedValue, (value) => TableAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<TableAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableAttribute.fromMap),
+      ),
+    );
     billingMode = registerOutput<String?>('billingMode');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    globalSecondaryIndexes = registerOutput<List<TableGlobalSecondaryIndex>>('globalSecondaryIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableGlobalSecondaryIndex>(guardedValue, (value) => TableGlobalSecondaryIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    globalTableWitness = registerOutput<TableGlobalTableWitness>('globalTableWitness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableGlobalTableWitness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    globalSecondaryIndexes = registerOutput<List<TableGlobalSecondaryIndex>>(
+      'globalSecondaryIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TableGlobalSecondaryIndex.fromMap),
+      ),
+    );
+    globalTableWitness = registerOutput<TableGlobalTableWitness>(
+      'globalTableWitness',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableGlobalTableWitness.fromMap),
+    );
     hashKey = registerOutput<String>('hashKey');
-    importTable = registerOutput<TableImportTable?>('importTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableImportTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localSecondaryIndexes = registerOutput<List<TableLocalSecondaryIndex>?>('localSecondaryIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableLocalSecondaryIndex>(guardedValue, (value) => TableLocalSecondaryIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    importTable = registerOutput<TableImportTable?>(
+      'importTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableImportTable.fromMap),
+    );
+    localSecondaryIndexes = registerOutput<List<TableLocalSecondaryIndex>?>(
+      'localSecondaryIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TableLocalSecondaryIndex.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    onDemandThroughput = registerOutput<TableOnDemandThroughput?>('onDemandThroughput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableOnDemandThroughput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>('pointInTimeRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TablePointInTimeRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    onDemandThroughput = registerOutput<TableOnDemandThroughput?>(
+      'onDemandThroughput',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableOnDemandThroughput.fromMap),
+    );
+    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>(
+      'pointInTimeRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TablePointInTimeRecovery.fromMap),
+    );
     rangeKey = registerOutput<String?>('rangeKey');
     readCapacity = registerOutput<int>('readCapacity');
     region = registerOutput<String>('region');
-    replicas = registerOutput<List<TableReplica>?>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableReplica>(guardedValue, (value) => TableReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<TableReplica>?>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableReplica.fromMap),
+      ),
+    );
     restoreBackupArn = registerOutput<String?>('restoreBackupArn');
     restoreDateTime = registerOutput<String?>('restoreDateTime');
     restoreSourceName = registerOutput<String?>('restoreSourceName');
     restoreSourceTableArn = registerOutput<String?>('restoreSourceTableArn');
     restoreToLatestTime = registerOutput<bool?>('restoreToLatestTime');
-    serverSideEncryption = registerOutput<TableServerSideEncryption>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverSideEncryption = registerOutput<TableServerSideEncryption>(
+      'serverSideEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableServerSideEncryption.fromMap),
+    );
     streamArn = registerOutput<String>('streamArn');
     streamEnabled = registerOutput<bool?>('streamEnabled');
     streamLabel = registerOutput<String>('streamLabel');
     streamViewType = registerOutput<String>('streamViewType');
     tableClass = registerOutput<String?>('tableClass');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    ttl = registerOutput<TableTtl>('ttl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    warmThroughput = registerOutput<TableWarmThroughput>('warmThroughput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableWarmThroughput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    ttl = registerOutput<TableTtl>(
+      'ttl',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableTtl.fromMap),
+    );
+    warmThroughput = registerOutput<TableWarmThroughput>(
+      'warmThroughput',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableWarmThroughput.fromMap),
+    );
     writeCapacity = registerOutput<int>('writeCapacity');
   }
 
@@ -2370,42 +2468,109 @@ class Table extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dynamodb/table:Table',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dynamodb/table:Table',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<List<TableAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableAttribute>(guardedValue, (value) => TableAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<TableAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableAttribute.fromMap),
+      ),
+    );
     billingMode = registerOutput<String?>('billingMode');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    globalSecondaryIndexes = registerOutput<List<TableGlobalSecondaryIndex>>('globalSecondaryIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableGlobalSecondaryIndex>(guardedValue, (value) => TableGlobalSecondaryIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    globalTableWitness = registerOutput<TableGlobalTableWitness>('globalTableWitness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableGlobalTableWitness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    globalSecondaryIndexes = registerOutput<List<TableGlobalSecondaryIndex>>(
+      'globalSecondaryIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TableGlobalSecondaryIndex.fromMap),
+      ),
+    );
+    globalTableWitness = registerOutput<TableGlobalTableWitness>(
+      'globalTableWitness',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableGlobalTableWitness.fromMap),
+    );
     hashKey = registerOutput<String>('hashKey');
-    importTable = registerOutput<TableImportTable?>('importTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableImportTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localSecondaryIndexes = registerOutput<List<TableLocalSecondaryIndex>?>('localSecondaryIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableLocalSecondaryIndex>(guardedValue, (value) => TableLocalSecondaryIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    importTable = registerOutput<TableImportTable?>(
+      'importTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableImportTable.fromMap),
+    );
+    localSecondaryIndexes = registerOutput<List<TableLocalSecondaryIndex>?>(
+      'localSecondaryIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TableLocalSecondaryIndex.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    onDemandThroughput = registerOutput<TableOnDemandThroughput?>('onDemandThroughput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableOnDemandThroughput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>('pointInTimeRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TablePointInTimeRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    onDemandThroughput = registerOutput<TableOnDemandThroughput?>(
+      'onDemandThroughput',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableOnDemandThroughput.fromMap),
+    );
+    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>(
+      'pointInTimeRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TablePointInTimeRecovery.fromMap),
+    );
     rangeKey = registerOutput<String?>('rangeKey');
     readCapacity = registerOutput<int>('readCapacity');
     region = registerOutput<String>('region');
-    replicas = registerOutput<List<TableReplica>?>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableReplica>(guardedValue, (value) => TableReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<TableReplica>?>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableReplica.fromMap),
+      ),
+    );
     restoreBackupArn = registerOutput<String?>('restoreBackupArn');
     restoreDateTime = registerOutput<String?>('restoreDateTime');
     restoreSourceName = registerOutput<String?>('restoreSourceName');
     restoreSourceTableArn = registerOutput<String?>('restoreSourceTableArn');
     restoreToLatestTime = registerOutput<bool?>('restoreToLatestTime');
-    serverSideEncryption = registerOutput<TableServerSideEncryption>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverSideEncryption = registerOutput<TableServerSideEncryption>(
+      'serverSideEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableServerSideEncryption.fromMap),
+    );
     streamArn = registerOutput<String>('streamArn');
     streamEnabled = registerOutput<bool?>('streamEnabled');
     streamLabel = registerOutput<String>('streamLabel');
     streamViewType = registerOutput<String>('streamViewType');
     tableClass = registerOutput<String?>('tableClass');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    ttl = registerOutput<TableTtl>('ttl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    warmThroughput = registerOutput<TableWarmThroughput>('warmThroughput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableWarmThroughput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    ttl = registerOutput<TableTtl>(
+      'ttl',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableTtl.fromMap),
+    );
+    warmThroughput = registerOutput<TableWarmThroughput>(
+      'warmThroughput',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableWarmThroughput.fromMap),
+    );
     writeCapacity = registerOutput<int>('writeCapacity');
   }
 
@@ -2419,36 +2584,103 @@ class Table extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<List<TableAttribute>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableAttribute>(guardedValue, (value) => TableAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<TableAttribute>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableAttribute.fromMap),
+      ),
+    );
     billingMode = registerOutput<String?>('billingMode');
-    deletionProtectionEnabled = registerOutput<bool?>('deletionProtectionEnabled');
-    globalSecondaryIndexes = registerOutput<List<TableGlobalSecondaryIndex>>('globalSecondaryIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableGlobalSecondaryIndex>(guardedValue, (value) => TableGlobalSecondaryIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    globalTableWitness = registerOutput<TableGlobalTableWitness>('globalTableWitness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableGlobalTableWitness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deletionProtectionEnabled = registerOutput<bool?>(
+      'deletionProtectionEnabled',
+    );
+    globalSecondaryIndexes = registerOutput<List<TableGlobalSecondaryIndex>>(
+      'globalSecondaryIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TableGlobalSecondaryIndex.fromMap),
+      ),
+    );
+    globalTableWitness = registerOutput<TableGlobalTableWitness>(
+      'globalTableWitness',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableGlobalTableWitness.fromMap),
+    );
     hashKey = registerOutput<String>('hashKey');
-    importTable = registerOutput<TableImportTable?>('importTable', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableImportTable.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localSecondaryIndexes = registerOutput<List<TableLocalSecondaryIndex>?>('localSecondaryIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableLocalSecondaryIndex>(guardedValue, (value) => TableLocalSecondaryIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    onDemandThroughput = registerOutput<TableOnDemandThroughput?>('onDemandThroughput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableOnDemandThroughput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>('pointInTimeRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TablePointInTimeRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    importTable = registerOutput<TableImportTable?>(
+      'importTable',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableImportTable.fromMap),
+    );
+    localSecondaryIndexes = registerOutput<List<TableLocalSecondaryIndex>?>(
+      'localSecondaryIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TableLocalSecondaryIndex.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    onDemandThroughput = registerOutput<TableOnDemandThroughput?>(
+      'onDemandThroughput',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableOnDemandThroughput.fromMap),
+    );
+    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>(
+      'pointInTimeRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TablePointInTimeRecovery.fromMap),
+    );
     rangeKey = registerOutput<String?>('rangeKey');
     readCapacity = registerOutput<int>('readCapacity');
     region = registerOutput<String>('region');
-    replicas = registerOutput<List<TableReplica>?>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableReplica>(guardedValue, (value) => TableReplica.fromMap((value as Map).cast<String, dynamic>())); });
+    replicas = registerOutput<List<TableReplica>?>(
+      'replicas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableReplica.fromMap),
+      ),
+    );
     restoreBackupArn = registerOutput<String?>('restoreBackupArn');
     restoreDateTime = registerOutput<String?>('restoreDateTime');
     restoreSourceName = registerOutput<String?>('restoreSourceName');
     restoreSourceTableArn = registerOutput<String?>('restoreSourceTableArn');
     restoreToLatestTime = registerOutput<bool?>('restoreToLatestTime');
-    serverSideEncryption = registerOutput<TableServerSideEncryption>('serverSideEncryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableServerSideEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverSideEncryption = registerOutput<TableServerSideEncryption>(
+      'serverSideEncryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableServerSideEncryption.fromMap),
+    );
     streamArn = registerOutput<String>('streamArn');
     streamEnabled = registerOutput<bool?>('streamEnabled');
     streamLabel = registerOutput<String>('streamLabel');
     streamViewType = registerOutput<String>('streamViewType');
     tableClass = registerOutput<String?>('tableClass');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    ttl = registerOutput<TableTtl>('ttl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    warmThroughput = registerOutput<TableWarmThroughput>('warmThroughput', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableWarmThroughput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    ttl = registerOutput<TableTtl>(
+      'ttl',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableTtl.fromMap),
+    );
+    warmThroughput = registerOutput<TableWarmThroughput>(
+      'warmThroughput',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableWarmThroughput.fromMap),
+    );
     writeCapacity = registerOutput<int>('writeCapacity');
   }
 }

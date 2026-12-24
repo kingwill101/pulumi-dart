@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_token_args.dart';
 import 'registry_token_state.dart';
 
@@ -373,12 +374,16 @@ import 'registry_token_state.dart';
 class RegistryToken extends pulumi.CustomResource {
   /// The name of the Container Registry. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerRegistryName;
+
   /// Should the Container Registry token be enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Specifies the name of the token. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the Container Registry token. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the Container Registry Scope Map associated with the token.
   late final pulumi.Output<String> scopeMapId;
 
@@ -391,11 +396,11 @@ class RegistryToken extends pulumi.CustomResource {
     RegistryTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryToken:RegistryToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/registryToken:RegistryToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     containerRegistryName = registerOutput<String>('containerRegistryName');
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
@@ -422,11 +427,11 @@ class RegistryToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryToken:RegistryToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/registryToken:RegistryToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containerRegistryName = registerOutput<String>('containerRegistryName');
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
@@ -445,7 +450,7 @@ class RegistryToken extends pulumi.CustomResource {
       ) {
     containerRegistryName = registerOutput<String>('containerRegistryName');
     enabled = registerOutput<bool?>('enabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scopeMapId = registerOutput<String>('scopeMapId');
   }

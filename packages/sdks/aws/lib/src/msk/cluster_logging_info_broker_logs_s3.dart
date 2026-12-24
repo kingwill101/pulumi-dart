@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterLoggingInfoBrokerLogsS3 {
+class const ClusterLoggingInfoBrokerLogsS3({
   /// Name of the S3 bucket to deliver logs to.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Whether to enable or disable streaming broker logs to S3.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Prefix to append to the folder name.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [ClusterLoggingInfoBrokerLogsS3].
-  /// [bucket] Name of the S3 bucket to deliver logs to.
-  /// [enabled] Whether to enable or disable streaming broker logs to S3.
-  /// [prefix] Prefix to append to the folder name.
-  const ClusterLoggingInfoBrokerLogsS3({
-    this.bucket,
-    required this.enabled,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -28,11 +20,11 @@ class ClusterLoggingInfoBrokerLogsS3 {
     };
   }
 
-  factory ClusterLoggingInfoBrokerLogsS3.fromMap(Map<String, dynamic> map) {
-    return ClusterLoggingInfoBrokerLogsS3(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

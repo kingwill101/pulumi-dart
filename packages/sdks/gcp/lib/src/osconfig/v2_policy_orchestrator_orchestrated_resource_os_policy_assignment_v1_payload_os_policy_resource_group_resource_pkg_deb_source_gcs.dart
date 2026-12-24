@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgDebSourceGcs {
+class const V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgDebSourceGcs({
   /// Required. Bucket of the Cloud Storage object.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Generation number of the Cloud Storage object.
-  final pulumi.Input<String?>? generation;
+  final pulumi.Input<String?>? generation,
+
   /// Required. Name of the Cloud Storage object.
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgDebSourceGcs].
-  /// [bucket] Required. Bucket of the Cloud Storage object.
-  /// [generation] Generation number of the Cloud Storage object.
-  /// [object_] Required. Name of the Cloud Storage object.
-  const V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgDebSourceGcs({
-    required this.bucket,
-    this.generation,
-    required this.object_,
-  });
-
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,14 @@ class V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolic
     };
   }
 
-  factory V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgDebSourceGcs.fromMap(Map<String, dynamic> map) {
-    return V2PolicyOrchestratorOrchestratedResourceOsPolicyAssignmentV1PayloadOsPolicyResourceGroupResourcePkgDebSourceGcs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      generation: pulumi.decodeOptionalInput(
+        map['generation'],
+        pulumi.decodeString,
+      ),
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

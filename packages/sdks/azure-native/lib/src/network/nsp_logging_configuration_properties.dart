@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The NSP logging configuration properties.
-class NspLoggingConfigurationProperties {
+class const NspLoggingConfigurationProperties({
   /// The log categories to enable in the NSP logging configuration.
-  final pulumi.Input<List<String>?>? enabledLogCategories;
+  final pulumi.Input<List<String>?>? enabledLogCategories,
+
   /// The version of the NSP logging configuration.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [NspLoggingConfigurationProperties].
-  /// [enabledLogCategories] The log categories to enable in the NSP logging configuration.
-  /// [version] The version of the NSP logging configuration.
-  const NspLoggingConfigurationProperties({
-    this.enabledLogCategories,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabledLogCategories': ?enabledLogCategories,
@@ -24,10 +17,13 @@ class NspLoggingConfigurationProperties {
     };
   }
 
-  factory NspLoggingConfigurationProperties.fromMap(Map<String, dynamic> map) {
-    return NspLoggingConfigurationProperties(
-      enabledLogCategories: (() { final guardedValue = map['enabledLogCategories']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledLogCategories: pulumi.decodeOptionalInput(
+        map['enabledLogCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

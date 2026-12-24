@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiRegionsSort {
-  final pulumi.Input<String?>? direction;
-  final pulumi.Input<String> key;
-
-  /// Creates a new [GetGradientaiRegionsSort].
-  /// [direction] Optional.
-  /// [key] Required.
-  const GetGradientaiRegionsSort({
-    this.direction,
-    required this.key,
-  });
-
+class const GetGradientaiRegionsSort({
+  final pulumi.Input<String?>? direction,
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'direction': ?direction,
-      'key': key,
-    };
+    return <String, dynamic>{'direction': ?direction, 'key': key};
   }
 
-  factory GetGradientaiRegionsSort.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiRegionsSort(
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeOptionalInput(
+        map['direction'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
     );
   }
 }

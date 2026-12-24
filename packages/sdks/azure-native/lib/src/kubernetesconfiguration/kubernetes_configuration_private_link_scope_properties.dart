@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties that define a Azure Arc PrivateLinkScope resource.
-class KubernetesConfigurationPrivateLinkScopeProperties {
+class const KubernetesConfigurationPrivateLinkScopeProperties({
   /// Managed Cluster ARM ID for the private link scope  (Required)
-  final pulumi.Input<String> clusterResourceId;
+  required final pulumi.Input<String> clusterResourceId,
+
   /// Indicates whether machines associated with the private link scope can also use public Azure Arc service endpoints.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
-
-  /// Creates a new [KubernetesConfigurationPrivateLinkScopeProperties].
-  /// [clusterResourceId] Managed Cluster ARM ID for the private link scope  (Required)
-  /// [publicNetworkAccess] Indicates whether machines associated with the private link scope can also use public Azure Arc service endpoints.
-  const KubernetesConfigurationPrivateLinkScopeProperties({
-    required this.clusterResourceId,
-    this.publicNetworkAccess,
-  });
-
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterResourceId': clusterResourceId,
@@ -24,10 +17,16 @@ class KubernetesConfigurationPrivateLinkScopeProperties {
     };
   }
 
-  factory KubernetesConfigurationPrivateLinkScopeProperties.fromMap(Map<String, dynamic> map) {
-    return KubernetesConfigurationPrivateLinkScopeProperties(
-      clusterResourceId: pulumi.Input.fromValue(map['clusterResourceId'] as String),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterResourceId: pulumi.decodeInput(
+        map['clusterResourceId'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_network_monitoring_configuration_args.dart';
 import 'magic_network_monitoring_configuration_state.dart';
 import 'magic_network_monitoring_configuration_warp_device.dart';
@@ -10,12 +11,15 @@ import 'magic_network_monitoring_configuration_warp_device.dart';
 /// - `Magic Network Monitoring Config Write`
 class MagicNetworkMonitoringConfiguration extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router.
   late final pulumi.Output<double> defaultSampling;
+
   /// The account name.
   late final pulumi.Output<String> name;
   late final pulumi.Output<List<String>?> routerIps;
-  late final pulumi.Output<List<MagicNetworkMonitoringConfigurationWarpDevice>?> warpDevices;
+  late final pulumi.Output<List<MagicNetworkMonitoringConfigurationWarpDevice>?>
+  warpDevices;
 
   /// Creates a new [MagicNetworkMonitoringConfiguration].
   /// [name] The Pulumi resource name.
@@ -26,16 +30,32 @@ class MagicNetworkMonitoringConfiguration extends pulumi.CustomResource {
     MagicNetworkMonitoringConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicNetworkMonitoringConfiguration:MagicNetworkMonitoringConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicNetworkMonitoringConfiguration:MagicNetworkMonitoringConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     defaultSampling = registerOutput<double>('defaultSampling');
     this.name = registerOutput<String>('name');
-    routerIps = registerOutput<List<String>?>('routerIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    warpDevices = registerOutput<List<MagicNetworkMonitoringConfigurationWarpDevice>?>('warpDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicNetworkMonitoringConfigurationWarpDevice>(guardedValue, (value) => MagicNetworkMonitoringConfigurationWarpDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    routerIps = registerOutput<List<String>?>(
+      'routerIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    warpDevices =
+        registerOutput<List<MagicNetworkMonitoringConfigurationWarpDevice>?>(
+          'warpDevices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MagicNetworkMonitoringConfigurationWarpDevice.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [MagicNetworkMonitoringConfiguration] resource's state with the given [name] and [id].
@@ -57,16 +77,32 @@ class MagicNetworkMonitoringConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicNetworkMonitoringConfiguration:MagicNetworkMonitoringConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicNetworkMonitoringConfiguration:MagicNetworkMonitoringConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     defaultSampling = registerOutput<double>('defaultSampling');
     this.name = registerOutput<String>('name');
-    routerIps = registerOutput<List<String>?>('routerIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    warpDevices = registerOutput<List<MagicNetworkMonitoringConfigurationWarpDevice>?>('warpDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicNetworkMonitoringConfigurationWarpDevice>(guardedValue, (value) => MagicNetworkMonitoringConfigurationWarpDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    routerIps = registerOutput<List<String>?>(
+      'routerIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    warpDevices =
+        registerOutput<List<MagicNetworkMonitoringConfigurationWarpDevice>?>(
+          'warpDevices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MagicNetworkMonitoringConfigurationWarpDevice.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [MagicNetworkMonitoringConfiguration] resource.
@@ -80,8 +116,24 @@ class MagicNetworkMonitoringConfiguration extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     defaultSampling = registerOutput<double>('defaultSampling');
-    this.name = registerOutput<String>('name');
-    routerIps = registerOutput<List<String>?>('routerIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    warpDevices = registerOutput<List<MagicNetworkMonitoringConfigurationWarpDevice>?>('warpDevices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MagicNetworkMonitoringConfigurationWarpDevice>(guardedValue, (value) => MagicNetworkMonitoringConfigurationWarpDevice.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    routerIps = registerOutput<List<String>?>(
+      'routerIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    warpDevices =
+        registerOutput<List<MagicNetworkMonitoringConfigurationWarpDevice>?>(
+          'warpDevices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MagicNetworkMonitoringConfigurationWarpDevice.fromMap,
+            ),
+          ),
+        );
   }
 }

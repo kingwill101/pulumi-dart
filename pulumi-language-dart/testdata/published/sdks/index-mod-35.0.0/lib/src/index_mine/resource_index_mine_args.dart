@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_index_mine_resource_index_mine_args_doc}
-class ResourceIndexMineArgs {
-  final pulumi.Input<String> text;
-
-  /// Creates a new [ResourceIndexMineArgs].
-  /// [text] Required.
-  const ResourceIndexMineArgs({
-    required this.text,
-  });
-
+class const ResourceIndexMineArgs({
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'text': text,
     };
   }
 
-  factory ResourceIndexMineArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceIndexMineArgs(
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

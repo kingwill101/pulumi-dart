@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBrokerEncryptionOption {
+class const GetBrokerEncryptionOption({
   /// ARN of KMS Customer Master Key (CMK) to use for encryption at rest.
-  final pulumi.Input<String> kmsKeyId;
+  required final pulumi.Input<String> kmsKeyId,
+
   /// Whether to enable an AWS-owned KMS CMK that is not in your account.
-  final pulumi.Input<bool> useAwsOwnedKey;
-
-  /// Creates a new [GetBrokerEncryptionOption].
-  /// [kmsKeyId] ARN of KMS Customer Master Key (CMK) to use for encryption at rest.
-  /// [useAwsOwnedKey] Whether to enable an AWS-owned KMS CMK that is not in your account.
-  const GetBrokerEncryptionOption({
-    required this.kmsKeyId,
-    required this.useAwsOwnedKey,
-  });
-
+  required final pulumi.Input<bool> useAwsOwnedKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyId': kmsKeyId,
@@ -23,10 +16,13 @@ class GetBrokerEncryptionOption {
     };
   }
 
-  factory GetBrokerEncryptionOption.fromMap(Map<String, dynamic> map) {
-    return GetBrokerEncryptionOption(
-      kmsKeyId: pulumi.Input.fromValue(map['kmsKeyId'] as String),
-      useAwsOwnedKey: pulumi.Input.fromValue(map['useAwsOwnedKey'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyId: pulumi.decodeInput(map['kmsKeyId'], pulumi.decodeString),
+      useAwsOwnedKey: pulumi.decodeInput(
+        map['useAwsOwnedKey'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

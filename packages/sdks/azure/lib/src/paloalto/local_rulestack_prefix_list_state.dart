@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LocalRulestackPrefixList resources.
-class LocalRulestackPrefixListState {
+class const LocalRulestackPrefixListState({
   /// The comment for Audit purposes.
-  final pulumi.Input<String?>? auditComment;
+  final pulumi.Input<String?>? auditComment,
+
   /// The description for the Prefix List.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name which should be used for this Palo Alto Local Rulestack Prefix List.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies a list of Prefixes.
-  final pulumi.Input<List<String>?>? prefixLists;
+  final pulumi.Input<List<String>?>? prefixLists,
+
   /// The ID of the Local Rulestack on which to create this Prefix List. Changing this forces a new Palo Alto Local Rulestack Prefix List to be created.
-  final pulumi.Input<String?>? rulestackId;
-
-  /// Creates a new [LocalRulestackPrefixListState].
-  /// [auditComment] The comment for Audit purposes.
-  /// [description] The description for the Prefix List.
-  /// [name] The name which should be used for this Palo Alto Local Rulestack Prefix List.
-  /// [prefixLists] Specifies a list of Prefixes.
-  /// [rulestackId] The ID of the Local Rulestack on which to create this Prefix List. Changing this forces a new Palo Alto Local Rulestack Prefix List to be created.
-  const LocalRulestackPrefixListState({
-    this.auditComment,
-    this.description,
-    this.name,
-    this.prefixLists,
-    this.rulestackId,
-  });
-
+  final pulumi.Input<String?>? rulestackId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auditComment': ?auditComment,
@@ -39,13 +29,25 @@ class LocalRulestackPrefixListState {
     };
   }
 
-  factory LocalRulestackPrefixListState.fromMap(Map<String, dynamic> map) {
-    return LocalRulestackPrefixListState(
-      auditComment: (() { final guardedValue = map['auditComment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefixLists: (() { final guardedValue = map['prefixLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      rulestackId: (() { final guardedValue = map['rulestackId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auditComment: pulumi.decodeOptionalInput(
+        map['auditComment'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      prefixLists: pulumi.decodeOptionalInput(
+        map['prefixLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      rulestackId: pulumi.decodeOptionalInput(
+        map['rulestackId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

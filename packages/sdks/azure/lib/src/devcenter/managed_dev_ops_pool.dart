@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_dev_ops_pool_args.dart';
 import 'managed_dev_ops_pool_azure_devops_organization.dart';
 import 'managed_dev_ops_pool_identity.dart';
@@ -408,29 +409,42 @@ import 'managed_dev_ops_pool_virtual_machine_scale_set_fabric.dart';
 /// ```
 class ManagedDevOpsPool extends pulumi.CustomResource {
   /// An `azureDevopsOrganization` block as defined below.
-  late final pulumi.Output<ManagedDevOpsPoolAzureDevopsOrganization> azureDevopsOrganization;
+  late final pulumi.Output<ManagedDevOpsPoolAzureDevopsOrganization>
+  azureDevopsOrganization;
+
   /// The ID of the Dev Center project.
   late final pulumi.Output<String> devCenterProjectId;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<ManagedDevOpsPoolIdentity?> identity;
+
   /// The Azure Region where the Managed DevOps Pool should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Defines how many resources can there be created at any given time. Possible values range between `1` and `10000`.
   late final pulumi.Output<int> maximumConcurrency;
+
   /// The name which should be used for this Managed DevOps Pool. The name must be between 3 and 44 characters, can only include alphanumeric characters, periods (`.`) and hyphens (`-`), must start with an alphanumeric character and cannot end with a period (`.`). Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Managed DevOps Pool should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `statefulAgent` block as defined below.
   late final pulumi.Output<ManagedDevOpsPoolStatefulAgent?> statefulAgent;
+
   /// A `statelessAgent` block as defined below.
   ///
   /// &gt; **Note:** Exactly one of `statefulAgent` or `statelessAgent` must be specified.
   late final pulumi.Output<ManagedDevOpsPoolStatelessAgent?> statelessAgent;
+
   /// A mapping of tags which should be assigned to the Managed DevOps Pool.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `virtualMachineScaleSetFabric` block as defined below.
-  late final pulumi.Output<ManagedDevOpsPoolVirtualMachineScaleSetFabric> virtualMachineScaleSetFabric;
+  late final pulumi.Output<ManagedDevOpsPoolVirtualMachineScaleSetFabric>
+  virtualMachineScaleSetFabric;
+
   /// Specifies the work folder for every agent in the pool.
   late final pulumi.Output<String?> workFolder;
 
@@ -443,22 +457,58 @@ class ManagedDevOpsPool extends pulumi.CustomResource {
     ManagedDevOpsPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devcenter/managedDevOpsPool:ManagedDevOpsPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    azureDevopsOrganization = registerOutput<ManagedDevOpsPoolAzureDevopsOrganization>('azureDevopsOrganization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolAzureDevopsOrganization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:devcenter/managedDevOpsPool:ManagedDevOpsPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    azureDevopsOrganization =
+        registerOutput<ManagedDevOpsPoolAzureDevopsOrganization>(
+          'azureDevopsOrganization',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDevOpsPoolAzureDevopsOrganization.fromMap,
+          ),
+        );
     devCenterProjectId = registerOutput<String>('devCenterProjectId');
-    identity = registerOutput<ManagedDevOpsPoolIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedDevOpsPoolIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedDevOpsPoolIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     maximumConcurrency = registerOutput<int>('maximumConcurrency');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    statefulAgent = registerOutput<ManagedDevOpsPoolStatefulAgent?>('statefulAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolStatefulAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statelessAgent = registerOutput<ManagedDevOpsPoolStatelessAgent?>('statelessAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolStatelessAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualMachineScaleSetFabric = registerOutput<ManagedDevOpsPoolVirtualMachineScaleSetFabric>('virtualMachineScaleSetFabric', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolVirtualMachineScaleSetFabric.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statefulAgent = registerOutput<ManagedDevOpsPoolStatefulAgent?>(
+      'statefulAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDevOpsPoolStatefulAgent.fromMap,
+      ),
+    );
+    statelessAgent = registerOutput<ManagedDevOpsPoolStatelessAgent?>(
+      'statelessAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDevOpsPoolStatelessAgent.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualMachineScaleSetFabric =
+        registerOutput<ManagedDevOpsPoolVirtualMachineScaleSetFabric>(
+          'virtualMachineScaleSetFabric',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDevOpsPoolVirtualMachineScaleSetFabric.fromMap,
+          ),
+        );
     workFolder = registerOutput<String?>('workFolder');
   }
 
@@ -481,22 +531,58 @@ class ManagedDevOpsPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:devcenter/managedDevOpsPool:ManagedDevOpsPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    azureDevopsOrganization = registerOutput<ManagedDevOpsPoolAzureDevopsOrganization>('azureDevopsOrganization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolAzureDevopsOrganization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:devcenter/managedDevOpsPool:ManagedDevOpsPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    azureDevopsOrganization =
+        registerOutput<ManagedDevOpsPoolAzureDevopsOrganization>(
+          'azureDevopsOrganization',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDevOpsPoolAzureDevopsOrganization.fromMap,
+          ),
+        );
     devCenterProjectId = registerOutput<String>('devCenterProjectId');
-    identity = registerOutput<ManagedDevOpsPoolIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedDevOpsPoolIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedDevOpsPoolIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     maximumConcurrency = registerOutput<int>('maximumConcurrency');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    statefulAgent = registerOutput<ManagedDevOpsPoolStatefulAgent?>('statefulAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolStatefulAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statelessAgent = registerOutput<ManagedDevOpsPoolStatelessAgent?>('statelessAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolStatelessAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualMachineScaleSetFabric = registerOutput<ManagedDevOpsPoolVirtualMachineScaleSetFabric>('virtualMachineScaleSetFabric', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolVirtualMachineScaleSetFabric.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statefulAgent = registerOutput<ManagedDevOpsPoolStatefulAgent?>(
+      'statefulAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDevOpsPoolStatefulAgent.fromMap,
+      ),
+    );
+    statelessAgent = registerOutput<ManagedDevOpsPoolStatelessAgent?>(
+      'statelessAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDevOpsPoolStatelessAgent.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualMachineScaleSetFabric =
+        registerOutput<ManagedDevOpsPoolVirtualMachineScaleSetFabric>(
+          'virtualMachineScaleSetFabric',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDevOpsPoolVirtualMachineScaleSetFabric.fromMap,
+          ),
+        );
     workFolder = registerOutput<String?>('workFolder');
   }
 
@@ -509,17 +595,53 @@ class ManagedDevOpsPool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    azureDevopsOrganization = registerOutput<ManagedDevOpsPoolAzureDevopsOrganization>('azureDevopsOrganization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolAzureDevopsOrganization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureDevopsOrganization =
+        registerOutput<ManagedDevOpsPoolAzureDevopsOrganization>(
+          'azureDevopsOrganization',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDevOpsPoolAzureDevopsOrganization.fromMap,
+          ),
+        );
     devCenterProjectId = registerOutput<String>('devCenterProjectId');
-    identity = registerOutput<ManagedDevOpsPoolIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedDevOpsPoolIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedDevOpsPoolIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     maximumConcurrency = registerOutput<int>('maximumConcurrency');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    statefulAgent = registerOutput<ManagedDevOpsPoolStatefulAgent?>('statefulAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolStatefulAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    statelessAgent = registerOutput<ManagedDevOpsPoolStatelessAgent?>('statelessAgent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolStatelessAgent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualMachineScaleSetFabric = registerOutput<ManagedDevOpsPoolVirtualMachineScaleSetFabric>('virtualMachineScaleSetFabric', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedDevOpsPoolVirtualMachineScaleSetFabric.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statefulAgent = registerOutput<ManagedDevOpsPoolStatefulAgent?>(
+      'statefulAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDevOpsPoolStatefulAgent.fromMap,
+      ),
+    );
+    statelessAgent = registerOutput<ManagedDevOpsPoolStatelessAgent?>(
+      'statelessAgent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedDevOpsPoolStatelessAgent.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualMachineScaleSetFabric =
+        registerOutput<ManagedDevOpsPoolVirtualMachineScaleSetFabric>(
+          'virtualMachineScaleSetFabric',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedDevOpsPoolVirtualMachineScaleSetFabric.fromMap,
+          ),
+        );
     workFolder = registerOutput<String?>('workFolder');
   }
 }

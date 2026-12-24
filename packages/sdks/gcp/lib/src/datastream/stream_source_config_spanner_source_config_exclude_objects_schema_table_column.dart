@@ -2,32 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn {
+class const StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn({
   /// Column name.
-  final pulumi.Input<String?>? column;
+  final pulumi.Input<String?>? column,
+
   /// (Output)
   /// The Spanner data type. Full data types list can be found here:
   /// https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types
-  final pulumi.Input<String?>? dataType;
+  final pulumi.Input<String?>? dataType,
+
   /// (Output)
   /// Whether the column is a primary key.
-  final pulumi.Input<bool?>? isPrimaryKey;
+  final pulumi.Input<bool?>? isPrimaryKey,
+
   /// (Output)
   /// The ordinal position of the column in the table.
-  final pulumi.Input<int?>? ordinalPosition;
-
-  /// Creates a new [StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn].
-  /// [column] Column name.
-  /// [dataType] (Output)
-  /// [isPrimaryKey] (Output)
-  /// [ordinalPosition] (Output)
-  const StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn({
-    this.column,
-    this.dataType,
-    this.isPrimaryKey,
-    this.ordinalPosition,
-  });
-
+  final pulumi.Input<int?>? ordinalPosition,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'column': ?column,
@@ -37,12 +28,21 @@ class StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn {
     };
   }
 
-  factory StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn.fromMap(Map<String, dynamic> map) {
-    return StreamSourceConfigSpannerSourceConfigExcludeObjectsSchemaTableColumn(
-      column: (() { final guardedValue = map['column']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isPrimaryKey: (() { final guardedValue = map['isPrimaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ordinalPosition: (() { final guardedValue = map['ordinalPosition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      column: pulumi.decodeOptionalInput(map['column'], pulumi.decodeString),
+      dataType: pulumi.decodeOptionalInput(
+        map['dataType'],
+        pulumi.decodeString,
+      ),
+      isPrimaryKey: pulumi.decodeOptionalInput(
+        map['isPrimaryKey'],
+        pulumi.decodeBool,
+      ),
+      ordinalPosition: pulumi.decodeOptionalInput(
+        map['ordinalPosition'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

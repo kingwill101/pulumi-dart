@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMasterUserSecret {
+class const ClusterMasterUserSecret({
   /// ARN for the KMS encryption key. When specifying `kmsKeyId`, `storageEncrypted` needs to be set to true.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// ARN of the secret.
-  final pulumi.Input<String?>? secretArn;
+  final pulumi.Input<String?>? secretArn,
+
   /// Status of the secret. Valid Values: `creating` | `active` | `rotating` | `impaired`.
-  final pulumi.Input<String?>? secretStatus;
-
-  /// Creates a new [ClusterMasterUserSecret].
-  /// [kmsKeyId] ARN for the KMS encryption key. When specifying `kmsKeyId`, `storageEncrypted` needs to be set to true.
-  /// [secretArn] ARN of the secret.
-  /// [secretStatus] Status of the secret. Valid Values: `creating` | `active` | `rotating` | `impaired`.
-  const ClusterMasterUserSecret({
-    this.kmsKeyId,
-    this.secretArn,
-    this.secretStatus,
-  });
-
+  final pulumi.Input<String?>? secretStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyId': ?kmsKeyId,
@@ -28,11 +20,20 @@ class ClusterMasterUserSecret {
     };
   }
 
-  factory ClusterMasterUserSecret.fromMap(Map<String, dynamic> map) {
-    return ClusterMasterUserSecret(
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretArn: (() { final guardedValue = map['secretArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretStatus: (() { final guardedValue = map['secretStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      secretArn: pulumi.decodeOptionalInput(
+        map['secretArn'],
+        pulumi.decodeString,
+      ),
+      secretStatus: pulumi.decodeOptionalInput(
+        map['secretStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_acls.dart';
 import 'pns_credentials.dart';
 import 'sku.dart';
@@ -12,32 +13,46 @@ import 'sku.dart';
 class NamespaceArgs {
   /// Deprecated.
   final pulumi.Input<String?>? dataCenter;
+
   /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
+
   /// Namespace name
   final pulumi.Input<String?>? namespaceName;
+
   /// Defines values for NamespaceType.
   final pulumi.Input<dynamic>? namespaceType;
+
   /// A collection of network authorization rules.
   final pulumi.Input<NetworkAcls?>? networkAcls;
+
   /// Collection of Notification Hub or Notification Hub Namespace PNS credentials.
   final pulumi.Input<PnsCredentials?>? pnsCredentials;
+
   /// Defines values for OperationProvisioningState.
   final pulumi.Input<dynamic>? provisioningState;
+
   /// Type of public network access.
   final pulumi.Input<dynamic>? publicNetworkAccess;
+
   /// Allowed replication region
   final pulumi.Input<dynamic>? replicationRegion;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Gets or sets scaleUnit where the namespace gets created
   final pulumi.Input<String?>? scaleUnit;
+
   /// The Sku description for a namespace
   final pulumi.Input<Sku> sku;
+
   /// Namespace status.
   final pulumi.Input<dynamic>? status;
+
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
+
   /// Namespace SKU name.
   final pulumi.Input<dynamic>? zoneRedundancy;
 
@@ -57,7 +72,7 @@ class NamespaceArgs {
   /// [status] Namespace status.
   /// [tags] Resource tags.
   /// [zoneRedundancy] Namespace SKU name.
-  NamespaceArgs({
+  new({
     this.dataCenter,
     this.location,
     this.namespaceName,
@@ -73,7 +88,9 @@ class NamespaceArgs {
     this.status,
     this.tags,
     pulumi.Input<dynamic>? zoneRedundancy,
-  }) : publicNetworkAccess = publicNetworkAccess ?? pulumi.Input.fromValue('Enabled'), zoneRedundancy = zoneRedundancy ?? pulumi.Input.fromValue('Disabled');
+  }) : publicNetworkAccess =
+           publicNetworkAccess ?? pulumi.Input.fromValue('Enabled'),
+       zoneRedundancy = zoneRedundancy ?? pulumi.Input.fromValue('Disabled');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -81,37 +98,87 @@ class NamespaceArgs {
       'location': ?location,
       'namespaceName': ?namespaceName,
       'namespaceType': ?namespaceType,
-      'networkAcls': ?pulumi.Input.mapOptionalInputValue<NetworkAcls, Map<String, dynamic>>(networkAcls, (value) => value.toMap()),
-      'pnsCredentials': ?pulumi.Input.mapOptionalInputValue<PnsCredentials, Map<String, dynamic>>(pnsCredentials, (value) => value.toMap()),
+      'networkAcls':
+          ?pulumi.Input.mapOptionalInputValue<
+            NetworkAcls,
+            Map<String, dynamic>
+          >(networkAcls, (value) => value.toMap()),
+      'pnsCredentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            PnsCredentials,
+            Map<String, dynamic>
+          >(pnsCredentials, (value) => value.toMap()),
       'provisioningState': ?provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
       'replicationRegion': ?replicationRegion,
       'resourceGroupName': resourceGroupName,
       'scaleUnit': ?scaleUnit,
-      'sku': pulumi.Input.mapInputValue<Sku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': pulumi.Input.mapInputValue<Sku, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'status': ?status,
       'tags': ?tags,
       'zoneRedundancy': ?zoneRedundancy,
     };
   }
 
-  factory NamespaceArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceArgs(
-      dataCenter: (() { final guardedValue = map['dataCenter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: (() { final guardedValue = map['namespaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceType: (() { final guardedValue = map['namespaceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      networkAcls: (() { final guardedValue = map['networkAcls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NetworkAcls.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pnsCredentials: (() { final guardedValue = map['pnsCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PnsCredentials.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      replicationRegion: (() { final guardedValue = map['replicationRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scaleUnit: (() { final guardedValue = map['scaleUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sku: pulumi.Input.fromValue(Sku.fromMap((map['sku']! as Map).cast<String, dynamic>())),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      zoneRedundancy: (() { final guardedValue = map['zoneRedundancy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataCenter: pulumi.decodeOptionalInput(
+        map['dataCenter'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeOptionalInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      namespaceType: pulumi.decodeOptionalInput(
+        map['namespaceType'],
+        (value) => value,
+      ),
+      networkAcls: pulumi.decodeOptionalObjectInput(
+        map['networkAcls'],
+        NetworkAcls.fromMap,
+      ),
+      pnsCredentials: pulumi.decodeOptionalObjectInput(
+        map['pnsCredentials'],
+        PnsCredentials.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        (value) => value,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
+      replicationRegion: pulumi.decodeOptionalInput(
+        map['replicationRegion'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scaleUnit: pulumi.decodeOptionalInput(
+        map['scaleUnit'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeObjectInput(map['sku'], Sku.fromMap),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      zoneRedundancy: pulumi.decodeOptionalInput(
+        map['zoneRedundancy'],
+        (value) => value,
+      ),
     );
   }
 }

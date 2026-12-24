@@ -6,37 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getComponent.
 /// {@endtemplate}
 /// {@macro pulumi_imagebuilder_get_component_get_component_args_doc}
-class GetComponentArgs {
+class const GetComponentArgs({
   /// ARN of the component.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags for the component.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetComponentArgs].
-  /// [arn] ARN of the component.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags for the component.
-  const GetComponentArgs({
-    required this.arn,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'region': ?region,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'arn': arn, 'region': ?region, 'tags': ?tags};
   }
 
-  factory GetComponentArgs.fromMap(Map<String, dynamic> map) {
-    return GetComponentArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolSourceDir {
+class const PoolSourceDir({
   /// Provides the path to the directory that serves as a source for the storage pool.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [PoolSourceDir].
-  /// [path] Provides the path to the directory that serves as a source for the storage pool.
-  const PoolSourceDir({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory PoolSourceDir.fromMap(Map<String, dynamic> map) {
-    return PoolSourceDir(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

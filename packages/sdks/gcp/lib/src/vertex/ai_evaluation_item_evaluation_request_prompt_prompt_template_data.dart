@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiEvaluationItemEvaluationRequestPromptPromptTemplateData {
+class const AiEvaluationItemEvaluationRequestPromptPromptTemplateData({
   /// The values for fields in the prompt template, as a JSON string mapping
   /// field names to Content objects.
-  final pulumi.Input<String?>? values;
-
-  /// Creates a new [AiEvaluationItemEvaluationRequestPromptPromptTemplateData].
-  /// [values] The values for fields in the prompt template, as a JSON string mapping
-  const AiEvaluationItemEvaluationRequestPromptPromptTemplateData({
-    this.values,
-  });
-
+  final pulumi.Input<String?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': ?values,
-    };
+    return <String, dynamic>{'values': ?values};
   }
 
-  factory AiEvaluationItemEvaluationRequestPromptPromptTemplateData.fromMap(Map<String, dynamic> map) {
-    return AiEvaluationItemEvaluationRequestPromptPromptTemplateData(
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeOptionalInput(map['values'], pulumi.decodeString),
     );
   }
 }

@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NamespaceSchemaGroup.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_namespace_schema_group_namespace_schema_group_args_doc}
-class NamespaceSchemaGroupArgs {
+class const NamespaceSchemaGroupArgs({
   /// Specifies the name of this schema group. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the EventHub Namespace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> namespaceId;
+  required final pulumi.Input<String> namespaceId,
+
   /// Specifies the compatibility of this schema group. Possible values are `None`, `Backward`, `Forward`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> schemaCompatibility;
+  required final pulumi.Input<String> schemaCompatibility,
+
   /// Specifies the Type of this schema group. Possible values are `Avro`, `Unknown` and `Json`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When `schemaType` is specified as `Json`, `schemaCompatibility` must be set to `None`.
-  final pulumi.Input<String> schemaType;
-
-  /// Creates a new [NamespaceSchemaGroupArgs].
-  /// [name] Specifies the name of this schema group. Changing this forces a new resource to be created.
-  /// [namespaceId] Specifies the ID of the EventHub Namespace. Changing this forces a new resource to be created.
-  /// [schemaCompatibility] Specifies the compatibility of this schema group. Possible values are `None`, `Backward`, `Forward`. Changing this forces a new resource to be created.
-  /// [schemaType] Specifies the Type of this schema group. Possible values are `Avro`, `Unknown` and `Json`. Changing this forces a new resource to be created.
-  const NamespaceSchemaGroupArgs({
-    this.name,
-    required this.namespaceId,
-    required this.schemaCompatibility,
-    required this.schemaType,
-  });
-
+  required final pulumi.Input<String> schemaType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -39,12 +30,15 @@ class NamespaceSchemaGroupArgs {
     };
   }
 
-  factory NamespaceSchemaGroupArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceSchemaGroupArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceId: pulumi.Input.fromValue(map['namespaceId'] as String),
-      schemaCompatibility: pulumi.Input.fromValue(map['schemaCompatibility'] as String),
-      schemaType: pulumi.Input.fromValue(map['schemaType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namespaceId: pulumi.decodeInput(map['namespaceId'], pulumi.decodeString),
+      schemaCompatibility: pulumi.decodeInput(
+        map['schemaCompatibility'],
+        pulumi.decodeString,
+      ),
+      schemaType: pulumi.decodeInput(map['schemaType'], pulumi.decodeString),
     );
   }
 }

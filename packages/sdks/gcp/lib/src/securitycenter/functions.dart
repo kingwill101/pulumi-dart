@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_source_iam_policy_args.dart';
 import 'get_source_iam_policy_result.dart';
 import 'get_v2_organization_source_iam_policy_args.dart';
@@ -127,11 +128,13 @@ pulumi.Output<GetSourceIamPolicyResult> getSourceIamPolicyOutput(
   GetSourceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:securitycenter/getSourceIamPolicy:getSourceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:securitycenter/getSourceIamPolicy:getSourceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for organizationsource
@@ -253,13 +256,16 @@ Future<GetV2OrganizationSourceIamPolicyResult> getV2OrganizationSourceIamPolicy(
   return GetV2OrganizationSourceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetV2OrganizationSourceIamPolicyResult> getV2OrganizationSourceIamPolicyOutput(
+pulumi.Output<GetV2OrganizationSourceIamPolicyResult>
+getV2OrganizationSourceIamPolicyOutput(
   GetV2OrganizationSourceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:securitycenter/getV2OrganizationSourceIamPolicy:getV2OrganizationSourceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV2OrganizationSourceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:securitycenter/getV2OrganizationSourceIamPolicy:getV2OrganizationSourceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV2OrganizationSourceIamPolicyResult.fromMap);
 }

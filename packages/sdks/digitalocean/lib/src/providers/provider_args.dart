@@ -9,20 +9,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ProviderArgs {
   /// The URL to use for the DigitalOcean API.
   final pulumi.Input<String?>? apiEndpoint;
+
   /// The maximum number of retries on a failed API request.
   final pulumi.Input<int?>? httpRetryMax;
+
   /// The maximum wait time (in seconds) between failed API requests.
   final pulumi.Input<double?>? httpRetryWaitMax;
+
   /// The minimum wait time (in seconds) between failed API requests.
   final pulumi.Input<double?>? httpRetryWaitMin;
+
   /// The rate of requests per second to limit the HTTP client.
   final pulumi.Input<double?>? requestsPerSecond;
+
   /// The access key ID for Spaces API operations.
   final pulumi.Input<String?>? spacesAccessId;
+
   /// The URL to use for the DigitalOcean Spaces API.
   final pulumi.Input<String?>? spacesEndpoint;
+
   /// The secret access key for Spaces API operations.
   final pulumi.Input<String?>? spacesSecretKey;
+
   /// The token key for API operations.
   final pulumi.Input<String?>? token;
 
@@ -36,7 +44,7 @@ class ProviderArgs {
   /// [spacesEndpoint] The URL to use for the DigitalOcean Spaces API.
   /// [spacesSecretKey] The secret access key for Spaces API operations.
   /// [token] The token key for API operations.
-  ProviderArgs({
+  new({
     pulumi.Input<String?>? apiEndpoint,
     this.httpRetryMax,
     this.httpRetryWaitMax,
@@ -46,7 +54,9 @@ class ProviderArgs {
     this.spacesEndpoint,
     this.spacesSecretKey,
     this.token,
-  }) : apiEndpoint = apiEndpoint ?? pulumi.Input.fromValue('https://api.digitalocean.com');
+  }) : apiEndpoint =
+           apiEndpoint ??
+           pulumi.Input.fromValue('https://api.digitalocean.com');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -62,17 +72,41 @@ class ProviderArgs {
     };
   }
 
-  factory ProviderArgs.fromMap(Map<String, dynamic> map) {
-    return ProviderArgs(
-      apiEndpoint: (() { final guardedValue = map['apiEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      httpRetryMax: (() { final guardedValue = map['httpRetryMax']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      httpRetryWaitMax: (() { final guardedValue = map['httpRetryWaitMax']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      httpRetryWaitMin: (() { final guardedValue = map['httpRetryWaitMin']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      requestsPerSecond: (() { final guardedValue = map['requestsPerSecond']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      spacesAccessId: (() { final guardedValue = map['spacesAccessId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      spacesEndpoint: (() { final guardedValue = map['spacesEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      spacesSecretKey: (() { final guardedValue = map['spacesSecretKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiEndpoint: pulumi.decodeOptionalInput(
+        map['apiEndpoint'],
+        pulumi.decodeString,
+      ),
+      httpRetryMax: pulumi.decodeOptionalInput(
+        map['httpRetryMax'],
+        pulumi.decodeInt,
+      ),
+      httpRetryWaitMax: pulumi.decodeOptionalInput(
+        map['httpRetryWaitMax'],
+        pulumi.decodeNumber,
+      ),
+      httpRetryWaitMin: pulumi.decodeOptionalInput(
+        map['httpRetryWaitMin'],
+        pulumi.decodeNumber,
+      ),
+      requestsPerSecond: pulumi.decodeOptionalInput(
+        map['requestsPerSecond'],
+        pulumi.decodeNumber,
+      ),
+      spacesAccessId: pulumi.decodeOptionalInput(
+        map['spacesAccessId'],
+        pulumi.decodeString,
+      ),
+      spacesEndpoint: pulumi.decodeOptionalInput(
+        map['spacesEndpoint'],
+        pulumi.decodeString,
+      ),
+      spacesSecretKey: pulumi.decodeOptionalInput(
+        map['spacesSecretKey'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptionalInput(map['token'], pulumi.decodeString),
     );
   }
 }

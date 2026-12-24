@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkspaceExtendedAuditingPolicy resources.
-class WorkspaceExtendedAuditingPolicyState {
+class const WorkspaceExtendedAuditingPolicyState({
   /// Enable audit events to Azure Monitor? To enable server audit events to Azure Monitor, please enable its master database audit events to Azure Monitor. Defaults to `true`.
-  final pulumi.Input<bool?>? logMonitoringEnabled;
+  final pulumi.Input<bool?>? logMonitoringEnabled,
+
   /// The number of days to retain logs for in the storage account. Defaults to `0`.
-  final pulumi.Input<int?>? retentionInDays;
+  final pulumi.Input<int?>? retentionInDays,
+
   /// The access key to use for the auditing storage account.
-  final pulumi.Input<String?>? storageAccountAccessKey;
+  final pulumi.Input<String?>? storageAccountAccessKey,
+
   /// Is `storageAccountAccessKey` value the storage's secondary key?
-  final pulumi.Input<bool?>? storageAccountAccessKeyIsSecondary;
+  final pulumi.Input<bool?>? storageAccountAccessKeyIsSecondary,
+
   /// The blob storage endpoint (e.g. &lt;https://example.blob.core.windows.net&gt;). This blob storage will hold all extended auditing logs.
-  final pulumi.Input<String?>? storageEndpoint;
+  final pulumi.Input<String?>? storageEndpoint,
+
   /// The ID of the Synapse workspace to set the extended auditing policy. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? synapseWorkspaceId;
-
-  /// Creates a new [WorkspaceExtendedAuditingPolicyState].
-  /// [logMonitoringEnabled] Enable audit events to Azure Monitor? To enable server audit events to Azure Monitor, please enable its master database audit events to Azure Monitor. Defaults to `true`.
-  /// [retentionInDays] The number of days to retain logs for in the storage account. Defaults to `0`.
-  /// [storageAccountAccessKey] The access key to use for the auditing storage account.
-  /// [storageAccountAccessKeyIsSecondary] Is `storageAccountAccessKey` value the storage's secondary key?
-  /// [storageEndpoint] The blob storage endpoint (e.g. &lt;https://example.blob.core.windows.net&gt;). This blob storage will hold all extended auditing logs.
-  /// [synapseWorkspaceId] The ID of the Synapse workspace to set the extended auditing policy. Changing this forces a new resource to be created.
-  const WorkspaceExtendedAuditingPolicyState({
-    this.logMonitoringEnabled,
-    this.retentionInDays,
-    this.storageAccountAccessKey,
-    this.storageAccountAccessKeyIsSecondary,
-    this.storageEndpoint,
-    this.synapseWorkspaceId,
-  });
-
+  final pulumi.Input<String?>? synapseWorkspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logMonitoringEnabled': ?logMonitoringEnabled,
@@ -44,14 +33,32 @@ class WorkspaceExtendedAuditingPolicyState {
     };
   }
 
-  factory WorkspaceExtendedAuditingPolicyState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceExtendedAuditingPolicyState(
-      logMonitoringEnabled: (() { final guardedValue = map['logMonitoringEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      retentionInDays: (() { final guardedValue = map['retentionInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      storageAccountAccessKey: (() { final guardedValue = map['storageAccountAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountAccessKeyIsSecondary: (() { final guardedValue = map['storageAccountAccessKeyIsSecondary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      storageEndpoint: (() { final guardedValue = map['storageEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synapseWorkspaceId: (() { final guardedValue = map['synapseWorkspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logMonitoringEnabled: pulumi.decodeOptionalInput(
+        map['logMonitoringEnabled'],
+        pulumi.decodeBool,
+      ),
+      retentionInDays: pulumi.decodeOptionalInput(
+        map['retentionInDays'],
+        pulumi.decodeInt,
+      ),
+      storageAccountAccessKey: pulumi.decodeOptionalInput(
+        map['storageAccountAccessKey'],
+        pulumi.decodeString,
+      ),
+      storageAccountAccessKeyIsSecondary: pulumi.decodeOptionalInput(
+        map['storageAccountAccessKeyIsSecondary'],
+        pulumi.decodeBool,
+      ),
+      storageEndpoint: pulumi.decodeOptionalInput(
+        map['storageEndpoint'],
+        pulumi.decodeString,
+      ),
+      synapseWorkspaceId: pulumi.decodeOptionalInput(
+        map['synapseWorkspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

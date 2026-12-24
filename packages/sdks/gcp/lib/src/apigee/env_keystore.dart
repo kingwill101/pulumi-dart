@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'env_keystore_args.dart';
 import 'env_keystore_state.dart';
 
@@ -28,6 +29,7 @@ import 'env_keystore_state.dart';
 class EnvKeystore extends pulumi.CustomResource {
   /// Aliases in this keystore.
   late final pulumi.Output<List<String>> aliases;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -35,9 +37,11 @@ class EnvKeystore extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Apigee environment group associated with the Apigee environment,
   /// in the format `organizations/{{org_name}}/environments/{{env_name}}`.
   late final pulumi.Output<String> envId;
+
   /// The name of the newly created keystore.
   late final pulumi.Output<String> name;
 
@@ -50,12 +54,18 @@ class EnvKeystore extends pulumi.CustomResource {
     EnvKeystoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/envKeystore:EnvKeystore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    aliases = registerOutput<List<String>>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:apigee/envKeystore:EnvKeystore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    aliases = registerOutput<List<String>>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envId = registerOutput<String>('envId');
     this.name = registerOutput<String>('name');
@@ -80,12 +90,18 @@ class EnvKeystore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/envKeystore:EnvKeystore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aliases = registerOutput<List<String>>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:apigee/envKeystore:EnvKeystore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aliases = registerOutput<List<String>>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envId = registerOutput<String>('envId');
     this.name = registerOutput<String>('name');
@@ -100,9 +116,15 @@ class EnvKeystore extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aliases = registerOutput<List<String>>('aliases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    aliases = registerOutput<List<String>>(
+      'aliases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envId = registerOutput<String>('envId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

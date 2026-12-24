@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_protect_configuration_args.dart';
 import 'smsvoicev2_protect_configuration_state.dart';
 
@@ -440,32 +441,46 @@ import 'smsvoicev2_protect_configuration_state.dart';
 class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
   /// Whether the protect configuration is the account default.
   late final pulumi.Output<bool> accountDefault;
+
   /// ARN of the protect configuration.
   late final pulumi.Output<String> arn;
+
   /// Time when the protect configuration was created, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
   late final pulumi.Output<String> createdTimestamp;
+
   /// Whether deletion protection is enabled. When `true`, the protect configuration can't be deleted.
   late final pulumi.Output<bool> deletionProtectionEnabled;
+
   /// Map of two-character ISO 3166-1 alpha-2 country codes to protect status for MMS messages. Overrides `mmsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
   late final pulumi.Output<Map<String, String>?> mmsCountryRules;
+
   /// Protect status for every country not listed in `mmsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
   late final pulumi.Output<String?> mmsDefaultStatus;
+
   /// Map of two-character ISO 3166-1 alpha-2 country codes to protect status for RCS messages. Overrides `rcsDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
   late final pulumi.Output<Map<String, String>?> rcsCountryRules;
+
   /// Protect status for every country not listed in `rcsCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
   late final pulumi.Output<String?> rcsDefaultStatus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of two-character ISO 3166-1 alpha-2 country codes to protect status for SMS messages. Overrides `smsDefaultStatus` for the listed countries. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`.
   late final pulumi.Output<Map<String, String>?> smsCountryRules;
+
   /// Protect status for every country not listed in `smsCountryRules`. Valid values are `ALLOW`, `BLOCK`, `FILTER`, and `MONITOR`. Defaults to `ALLOW`.
   late final pulumi.Output<String?> smsDefaultStatus;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Map of two-character ISO 3166-1 alpha-2 country codes to protect status for voice messages. Overrides `voiceDefaultStatus` for the listed countries. Valid values are `ALLOW` and `BLOCK`.
   late final pulumi.Output<Map<String, String>?> voiceCountryRules;
+
   /// Protect status for every country not listed in `voiceCountryRules`. Valid values are `ALLOW` and `BLOCK`. Defaults to `ALLOW`.
   ///
   /// &gt; **Note:** Terraform manages the status of every country. Each `*_country_rules` map lists only the countries whose status differs from the default status, so a status equal to the default is not valid. Removing a country from a map resets it to the default status.
@@ -482,25 +497,63 @@ class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
     Smsvoicev2ProtectConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountDefault = registerOutput<bool>('accountDefault');
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
-    mmsCountryRules = registerOutput<Map<String, String>?>('mmsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
+    mmsCountryRules = registerOutput<Map<String, String>?>(
+      'mmsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     mmsDefaultStatus = registerOutput<String?>('mmsDefaultStatus');
-    rcsCountryRules = registerOutput<Map<String, String>?>('rcsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rcsCountryRules = registerOutput<Map<String, String>?>(
+      'rcsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     rcsDefaultStatus = registerOutput<String?>('rcsDefaultStatus');
     region = registerOutput<String>('region');
-    smsCountryRules = registerOutput<Map<String, String>?>('smsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    smsCountryRules = registerOutput<Map<String, String>?>(
+      'smsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     smsDefaultStatus = registerOutput<String?>('smsDefaultStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    voiceCountryRules = registerOutput<Map<String, String>?>('voiceCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    voiceCountryRules = registerOutput<Map<String, String>?>(
+      'voiceCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     voiceDefaultStatus = registerOutput<String?>('voiceDefaultStatus');
   }
 
@@ -523,25 +576,63 @@ class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2ProtectConfiguration:Smsvoicev2ProtectConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountDefault = registerOutput<bool>('accountDefault');
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
-    mmsCountryRules = registerOutput<Map<String, String>?>('mmsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
+    mmsCountryRules = registerOutput<Map<String, String>?>(
+      'mmsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     mmsDefaultStatus = registerOutput<String?>('mmsDefaultStatus');
-    rcsCountryRules = registerOutput<Map<String, String>?>('rcsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rcsCountryRules = registerOutput<Map<String, String>?>(
+      'rcsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     rcsDefaultStatus = registerOutput<String?>('rcsDefaultStatus');
     region = registerOutput<String>('region');
-    smsCountryRules = registerOutput<Map<String, String>?>('smsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    smsCountryRules = registerOutput<Map<String, String>?>(
+      'smsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     smsDefaultStatus = registerOutput<String?>('smsDefaultStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    voiceCountryRules = registerOutput<Map<String, String>?>('voiceCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    voiceCountryRules = registerOutput<Map<String, String>?>(
+      'voiceCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     voiceDefaultStatus = registerOutput<String?>('voiceDefaultStatus');
   }
 
@@ -557,17 +648,55 @@ class Smsvoicev2ProtectConfiguration extends pulumi.CustomResource {
     accountDefault = registerOutput<bool>('accountDefault');
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
-    mmsCountryRules = registerOutput<Map<String, String>?>('mmsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
+    mmsCountryRules = registerOutput<Map<String, String>?>(
+      'mmsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     mmsDefaultStatus = registerOutput<String?>('mmsDefaultStatus');
-    rcsCountryRules = registerOutput<Map<String, String>?>('rcsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rcsCountryRules = registerOutput<Map<String, String>?>(
+      'rcsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     rcsDefaultStatus = registerOutput<String?>('rcsDefaultStatus');
     region = registerOutput<String>('region');
-    smsCountryRules = registerOutput<Map<String, String>?>('smsCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    smsCountryRules = registerOutput<Map<String, String>?>(
+      'smsCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     smsDefaultStatus = registerOutput<String?>('smsDefaultStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    voiceCountryRules = registerOutput<Map<String, String>?>('voiceCountryRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    voiceCountryRules = registerOutput<Map<String, String>?>(
+      'voiceCountryRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     voiceDefaultStatus = registerOutput<String?>('voiceDefaultStatus');
   }
 }

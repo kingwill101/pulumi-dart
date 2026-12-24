@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EmailIdentityFeedbackAttributes.
 /// {@endtemplate}
 /// {@macro pulumi_sesv2_email_identity_feedback_attributes_email_identity_feedback_attributes_args_doc}
-class EmailIdentityFeedbackAttributesArgs {
+class const EmailIdentityFeedbackAttributesArgs({
   /// Sets the feedback forwarding configuration for the identity.
-  final pulumi.Input<bool?>? emailForwardingEnabled;
+  final pulumi.Input<bool?>? emailForwardingEnabled,
+
   /// Email identity.
-  final pulumi.Input<String> emailIdentity;
+  required final pulumi.Input<String> emailIdentity,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [EmailIdentityFeedbackAttributesArgs].
-  /// [emailForwardingEnabled] Sets the feedback forwarding configuration for the identity.
-  /// [emailIdentity] Email identity.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const EmailIdentityFeedbackAttributesArgs({
-    this.emailForwardingEnabled,
-    required this.emailIdentity,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emailForwardingEnabled': ?emailForwardingEnabled,
@@ -32,11 +24,17 @@ class EmailIdentityFeedbackAttributesArgs {
     };
   }
 
-  factory EmailIdentityFeedbackAttributesArgs.fromMap(Map<String, dynamic> map) {
-    return EmailIdentityFeedbackAttributesArgs(
-      emailForwardingEnabled: (() { final guardedValue = map['emailForwardingEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      emailIdentity: pulumi.Input.fromValue(map['emailIdentity'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailForwardingEnabled: pulumi.decodeOptionalInput(
+        map['emailForwardingEnabled'],
+        pulumi.decodeBool,
+      ),
+      emailIdentity: pulumi.decodeInput(
+        map['emailIdentity'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

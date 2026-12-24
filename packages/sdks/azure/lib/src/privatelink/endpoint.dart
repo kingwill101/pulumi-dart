@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_args.dart';
 import 'endpoint_custom_dns_config.dart';
 import 'endpoint_ip_configuration.dart';
@@ -1501,28 +1502,42 @@ import 'endpoint_state.dart';
 class Endpoint extends pulumi.CustomResource {
   /// A `customDnsConfigs` block as defined below.
   late final pulumi.Output<List<EndpointCustomDnsConfig>> customDnsConfigs;
+
   /// The custom name of the network interface attached to the private endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> customNetworkInterfaceName;
+
   /// Specifies the Edge Zone within the Azure Region where this Private Endpoint should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> edgeZone;
+
   /// One or more `ipConfiguration` blocks as defined below. This allows a static IP address to be set for this Private Endpoint, otherwise an address is dynamically allocated from the Subnet.
   late final pulumi.Output<List<EndpointIpConfiguration>?> ipConfigurations;
+
   /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the Name of the Private Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkInterface` block as defined below.
   late final pulumi.Output<List<EndpointNetworkInterface>> networkInterfaces;
+
   /// A `privateDnsZoneConfigs` block as defined below.
-  late final pulumi.Output<List<EndpointPrivateDnsZoneConfig>> privateDnsZoneConfigs;
+  late final pulumi.Output<List<EndpointPrivateDnsZoneConfig>>
+  privateDnsZoneConfigs;
+
   /// A `privateDnsZoneGroup` block as defined below.
   late final pulumi.Output<EndpointPrivateDnsZoneGroup?> privateDnsZoneGroup;
+
   /// A `privateServiceConnection` block as defined below.
-  late final pulumi.Output<EndpointPrivateServiceConnection> privateServiceConnection;
+  late final pulumi.Output<EndpointPrivateServiceConnection>
+  privateServiceConnection;
+
   /// Specifies the Name of the Resource Group within which the Private Endpoint should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the Subnet from which Private IP Addresses will be allocated for this Private Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subnetId;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -1535,24 +1550,72 @@ class Endpoint extends pulumi.CustomResource {
     EndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatelink/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    customDnsConfigs = registerOutput<List<EndpointCustomDnsConfig>>('customDnsConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointCustomDnsConfig>(guardedValue, (value) => EndpointCustomDnsConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    customNetworkInterfaceName = registerOutput<String?>('customNetworkInterfaceName');
+         'azure:privatelink/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    customDnsConfigs = registerOutput<List<EndpointCustomDnsConfig>>(
+      'customDnsConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointCustomDnsConfig.fromMap),
+      ),
+    );
+    customNetworkInterfaceName = registerOutput<String?>(
+      'customNetworkInterfaceName',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
-    ipConfigurations = registerOutput<List<EndpointIpConfiguration>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointIpConfiguration>(guardedValue, (value) => EndpointIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations = registerOutput<List<EndpointIpConfiguration>?>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<EndpointNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointNetworkInterface>(guardedValue, (value) => EndpointNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    privateDnsZoneConfigs = registerOutput<List<EndpointPrivateDnsZoneConfig>>('privateDnsZoneConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointPrivateDnsZoneConfig>(guardedValue, (value) => EndpointPrivateDnsZoneConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    privateDnsZoneGroup = registerOutput<EndpointPrivateDnsZoneGroup?>('privateDnsZoneGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointPrivateDnsZoneGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateServiceConnection = registerOutput<EndpointPrivateServiceConnection>('privateServiceConnection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointPrivateServiceConnection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces = registerOutput<List<EndpointNetworkInterface>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointNetworkInterface.fromMap),
+      ),
+    );
+    privateDnsZoneConfigs = registerOutput<List<EndpointPrivateDnsZoneConfig>>(
+      'privateDnsZoneConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointPrivateDnsZoneConfig.fromMap,
+        ),
+      ),
+    );
+    privateDnsZoneGroup = registerOutput<EndpointPrivateDnsZoneGroup?>(
+      'privateDnsZoneGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointPrivateDnsZoneGroup.fromMap),
+    );
+    privateServiceConnection = registerOutput<EndpointPrivateServiceConnection>(
+      'privateServiceConnection',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointPrivateServiceConnection.fromMap,
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Endpoint] resource's state with the given [name] and [id].
@@ -1574,24 +1637,72 @@ class Endpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatelink/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    customDnsConfigs = registerOutput<List<EndpointCustomDnsConfig>>('customDnsConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointCustomDnsConfig>(guardedValue, (value) => EndpointCustomDnsConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    customNetworkInterfaceName = registerOutput<String?>('customNetworkInterfaceName');
+         'azure:privatelink/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    customDnsConfigs = registerOutput<List<EndpointCustomDnsConfig>>(
+      'customDnsConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointCustomDnsConfig.fromMap),
+      ),
+    );
+    customNetworkInterfaceName = registerOutput<String?>(
+      'customNetworkInterfaceName',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
-    ipConfigurations = registerOutput<List<EndpointIpConfiguration>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointIpConfiguration>(guardedValue, (value) => EndpointIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations = registerOutput<List<EndpointIpConfiguration>?>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<EndpointNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointNetworkInterface>(guardedValue, (value) => EndpointNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    privateDnsZoneConfigs = registerOutput<List<EndpointPrivateDnsZoneConfig>>('privateDnsZoneConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointPrivateDnsZoneConfig>(guardedValue, (value) => EndpointPrivateDnsZoneConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    privateDnsZoneGroup = registerOutput<EndpointPrivateDnsZoneGroup?>('privateDnsZoneGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointPrivateDnsZoneGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateServiceConnection = registerOutput<EndpointPrivateServiceConnection>('privateServiceConnection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointPrivateServiceConnection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces = registerOutput<List<EndpointNetworkInterface>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointNetworkInterface.fromMap),
+      ),
+    );
+    privateDnsZoneConfigs = registerOutput<List<EndpointPrivateDnsZoneConfig>>(
+      'privateDnsZoneConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointPrivateDnsZoneConfig.fromMap,
+        ),
+      ),
+    );
+    privateDnsZoneGroup = registerOutput<EndpointPrivateDnsZoneGroup?>(
+      'privateDnsZoneGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointPrivateDnsZoneGroup.fromMap),
+    );
+    privateServiceConnection = registerOutput<EndpointPrivateServiceConnection>(
+      'privateServiceConnection',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointPrivateServiceConnection.fromMap,
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Endpoint] resource.
@@ -1603,18 +1714,66 @@ class Endpoint extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    customDnsConfigs = registerOutput<List<EndpointCustomDnsConfig>>('customDnsConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointCustomDnsConfig>(guardedValue, (value) => EndpointCustomDnsConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    customNetworkInterfaceName = registerOutput<String?>('customNetworkInterfaceName');
+    customDnsConfigs = registerOutput<List<EndpointCustomDnsConfig>>(
+      'customDnsConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointCustomDnsConfig.fromMap),
+      ),
+    );
+    customNetworkInterfaceName = registerOutput<String?>(
+      'customNetworkInterfaceName',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
-    ipConfigurations = registerOutput<List<EndpointIpConfiguration>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointIpConfiguration>(guardedValue, (value) => EndpointIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations = registerOutput<List<EndpointIpConfiguration>?>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<EndpointNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointNetworkInterface>(guardedValue, (value) => EndpointNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    privateDnsZoneConfigs = registerOutput<List<EndpointPrivateDnsZoneConfig>>('privateDnsZoneConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointPrivateDnsZoneConfig>(guardedValue, (value) => EndpointPrivateDnsZoneConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    privateDnsZoneGroup = registerOutput<EndpointPrivateDnsZoneGroup?>('privateDnsZoneGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointPrivateDnsZoneGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateServiceConnection = registerOutput<EndpointPrivateServiceConnection>('privateServiceConnection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointPrivateServiceConnection.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkInterfaces = registerOutput<List<EndpointNetworkInterface>>(
+      'networkInterfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointNetworkInterface.fromMap),
+      ),
+    );
+    privateDnsZoneConfigs = registerOutput<List<EndpointPrivateDnsZoneConfig>>(
+      'privateDnsZoneConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointPrivateDnsZoneConfig.fromMap,
+        ),
+      ),
+    );
+    privateDnsZoneGroup = registerOutput<EndpointPrivateDnsZoneGroup?>(
+      'privateDnsZoneGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EndpointPrivateDnsZoneGroup.fromMap),
+    );
+    privateServiceConnection = registerOutput<EndpointPrivateServiceConnection>(
+      'privateServiceConnection',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointPrivateServiceConnection.fromMap,
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

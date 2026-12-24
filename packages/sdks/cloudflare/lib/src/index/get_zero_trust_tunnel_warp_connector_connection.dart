@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustTunnelWarpConnectorConnection {
+class const GetZeroTrustTunnelWarpConnectorConnection({
   /// UUID of the Cloudflare Tunnel connector.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The cloudflared version used to establish this connection.
-  final pulumi.Input<String> clientVersion;
+  required final pulumi.Input<String> clientVersion,
+
   /// The Cloudflare data center used for this connection.
-  final pulumi.Input<String> coloName;
+  required final pulumi.Input<String> coloName,
+
   /// UUID of the Cloudflare Tunnel connection.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Cloudflare continues to track connections for several minutes after they disconnect. This is an optimization to improve latency and reliability of reconnecting.  If `true`, the connection has disconnected but is still being tracked. If `false`, the connection is actively serving traffic.
-  final pulumi.Input<bool> isPendingReconnect;
+  required final pulumi.Input<bool> isPendingReconnect,
+
   /// Timestamp of when the connection was established.
-  final pulumi.Input<String> openedAt;
+  required final pulumi.Input<String> openedAt,
+
   /// The public IP address of the host running cloudflared.
-  final pulumi.Input<String> originIp;
+  required final pulumi.Input<String> originIp,
+
   /// UUID of the Cloudflare Tunnel connection.
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetZeroTrustTunnelWarpConnectorConnection].
-  /// [clientId] UUID of the Cloudflare Tunnel connector.
-  /// [clientVersion] The cloudflared version used to establish this connection.
-  /// [coloName] The Cloudflare data center used for this connection.
-  /// [id] UUID of the Cloudflare Tunnel connection.
-  /// [isPendingReconnect] Cloudflare continues to track connections for several minutes after they disconnect. This is an optimization to improve latency and reliability of reconnecting.  If `true`, the connection has disconnected but is still being tracked. If `false`, the connection is actively serving traffic.
-  /// [openedAt] Timestamp of when the connection was established.
-  /// [originIp] The public IP address of the host running cloudflared.
-  /// [uuid] UUID of the Cloudflare Tunnel connection.
-  const GetZeroTrustTunnelWarpConnectorConnection({
-    required this.clientId,
-    required this.clientVersion,
-    required this.coloName,
-    required this.id,
-    required this.isPendingReconnect,
-    required this.openedAt,
-    required this.originIp,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -53,16 +40,22 @@ class GetZeroTrustTunnelWarpConnectorConnection {
     };
   }
 
-  factory GetZeroTrustTunnelWarpConnectorConnection.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustTunnelWarpConnectorConnection(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientVersion: pulumi.Input.fromValue(map['clientVersion'] as String),
-      coloName: pulumi.Input.fromValue(map['coloName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      isPendingReconnect: pulumi.Input.fromValue(map['isPendingReconnect'] as bool),
-      openedAt: pulumi.Input.fromValue(map['openedAt'] as String),
-      originIp: pulumi.Input.fromValue(map['originIp'] as String),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientVersion: pulumi.decodeInput(
+        map['clientVersion'],
+        pulumi.decodeString,
+      ),
+      coloName: pulumi.decodeInput(map['coloName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      isPendingReconnect: pulumi.decodeInput(
+        map['isPendingReconnect'],
+        pulumi.decodeBool,
+      ),
+      openedAt: pulumi.decodeInput(map['openedAt'], pulumi.decodeString),
+      originIp: pulumi.decodeInput(map['originIp'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

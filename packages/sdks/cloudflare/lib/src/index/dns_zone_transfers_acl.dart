@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_zone_transfers_acl_args.dart';
 import 'dns_zone_transfers_acl_state.dart';
 
@@ -135,8 +136,10 @@ import 'dns_zone_transfers_acl_state.dart';
 /// ```
 class DnsZoneTransfersAcl extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively.
   late final pulumi.Output<String> ipRange;
+
   /// The name of the acl.
   late final pulumi.Output<String> name;
 
@@ -149,11 +152,11 @@ class DnsZoneTransfersAcl extends pulumi.CustomResource {
     DnsZoneTransfersAclArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersAcl:DnsZoneTransfersAcl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dnsZoneTransfersAcl:DnsZoneTransfersAcl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     ipRange = registerOutput<String>('ipRange');
     this.name = registerOutput<String>('name');
@@ -178,11 +181,11 @@ class DnsZoneTransfersAcl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersAcl:DnsZoneTransfersAcl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dnsZoneTransfersAcl:DnsZoneTransfersAcl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     ipRange = registerOutput<String>('ipRange');
     this.name = registerOutput<String>('name');
@@ -199,6 +202,6 @@ class DnsZoneTransfersAcl extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     ipRange = registerOutput<String>('ipRange');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

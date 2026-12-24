@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The device configuration. Eventually delivered to devices.
-class DeviceConfig {
+class const DeviceConfig({
   /// The device configuration data.
-  final pulumi.Input<String?>? binaryData;
-
-  /// Creates a new [DeviceConfig].
-  /// [binaryData] The device configuration data.
-  const DeviceConfig({
-    this.binaryData,
-  });
-
+  final pulumi.Input<String?>? binaryData,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'binaryData': ?binaryData,
-    };
+    return <String, dynamic>{'binaryData': ?binaryData};
   }
 
-  factory DeviceConfig.fromMap(Map<String, dynamic> map) {
-    return DeviceConfig(
-      binaryData: (() { final guardedValue = map['binaryData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      binaryData: pulumi.decodeOptionalInput(
+        map['binaryData'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,28 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiGatewayDlpPolicy {
+class const AiGatewayDlpPolicy({
   /// Available values: "FLAG", "BLOCK".
-  final pulumi.Input<String> action;
-  final pulumi.Input<List<String>> checks;
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> id;
-  final pulumi.Input<List<String>> profiles;
-
-  /// Creates a new [AiGatewayDlpPolicy].
-  /// [action] Available values: "FLAG", "BLOCK".
-  /// [checks] Required.
-  /// [enabled] Required.
-  /// [id] Required.
-  /// [profiles] Required.
-  const AiGatewayDlpPolicy({
-    required this.action,
-    required this.checks,
-    required this.enabled,
-    required this.id,
-    required this.profiles,
-  });
-
+  required final pulumi.Input<String> action,
+  required final pulumi.Input<List<String>> checks,
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<List<String>> profiles,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -34,13 +20,19 @@ class AiGatewayDlpPolicy {
     };
   }
 
-  factory AiGatewayDlpPolicy.fromMap(Map<String, dynamic> map) {
-    return AiGatewayDlpPolicy(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      checks: pulumi.Input.fromValue((map['checks'] as List).cast<String>()),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      profiles: pulumi.Input.fromValue((map['profiles'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      checks: pulumi.decodeInput(
+        map['checks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      profiles: pulumi.decodeInput(
+        map['profiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

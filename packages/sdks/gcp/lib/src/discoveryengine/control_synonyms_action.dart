@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ControlSynonymsAction {
+class const ControlSynonymsAction({
   /// The synonyms to apply to the search results.
-  final pulumi.Input<List<String>?>? synonyms;
-
-  /// Creates a new [ControlSynonymsAction].
-  /// [synonyms] The synonyms to apply to the search results.
-  const ControlSynonymsAction({
-    this.synonyms,
-  });
-
+  final pulumi.Input<List<String>?>? synonyms,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'synonyms': ?synonyms,
-    };
+    return <String, dynamic>{'synonyms': ?synonyms};
   }
 
-  factory ControlSynonymsAction.fromMap(Map<String, dynamic> map) {
-    return ControlSynonymsAction(
-      synonyms: (() { final guardedValue = map['synonyms']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      synonyms: pulumi.decodeOptionalInput(
+        map['synonyms'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

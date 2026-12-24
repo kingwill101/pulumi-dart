@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroupTemplateDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_management_get_group_template_deployment_get_group_template_deployment_args_doc}
-class GetGroupTemplateDeploymentArgs {
+class const GetGroupTemplateDeploymentArgs({
   /// The ID of the Management Group to which this template was applied.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// The name of this Management Group Template Deployment.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetGroupTemplateDeploymentArgs].
-  /// [managementGroupId] The ID of the Management Group to which this template was applied.
-  /// [name] The name of this Management Group Template Deployment.
-  const GetGroupTemplateDeploymentArgs({
-    required this.managementGroupId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -27,10 +20,13 @@ class GetGroupTemplateDeploymentArgs {
     };
   }
 
-  factory GetGroupTemplateDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetGroupTemplateDeploymentArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_group_args.dart';
 import 'get_group_migrationcenter_v1alpha1_args.dart';
 import 'get_group_migrationcenter_v1alpha1_result.dart';
@@ -48,11 +49,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Gets an import data file.
@@ -75,11 +78,13 @@ pulumi.Output<GetImportDataFileResult> getImportDataFileOutput(
   GetImportDataFileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getImportDataFile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportDataFileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getImportDataFile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportDataFileResult.fromMap);
 }
 
 /// Gets the details of an import job.
@@ -102,11 +107,13 @@ pulumi.Output<GetImportJobResult> getImportJobOutput(
   GetImportJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getImportJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getImportJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportJobResult.fromMap);
 }
 
 /// Gets the details of a preference set.
@@ -129,11 +136,13 @@ pulumi.Output<GetPreferenceSetResult> getPreferenceSetOutput(
   GetPreferenceSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getPreferenceSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPreferenceSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getPreferenceSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPreferenceSetResult.fromMap);
 }
 
 /// Gets details of a single Report.
@@ -156,11 +165,13 @@ pulumi.Output<GetReportResult> getReportOutput(
   GetReportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportResult.fromMap);
 }
 
 /// Gets details of a single ReportConfig.
@@ -183,11 +194,13 @@ pulumi.Output<GetReportConfigResult> getReportConfigOutput(
   GetReportConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getReportConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getReportConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportConfigResult.fromMap);
 }
 
 /// Gets the details of a source.
@@ -210,11 +223,13 @@ pulumi.Output<GetSourceResult> getSourceOutput(
   GetSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceResult.fromMap);
 }
 
 /// Gets the details of a group.
@@ -233,21 +248,25 @@ Future<GetGroupMigrationcenterV1alpha1Result> getGroupMigrationcenterV1alpha1(
   return GetGroupMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetGroupMigrationcenterV1alpha1Result> getGroupMigrationcenterV1alpha1Output(
+pulumi.Output<GetGroupMigrationcenterV1alpha1Result>
+getGroupMigrationcenterV1alpha1Output(
   GetGroupMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupMigrationcenterV1alpha1Result.fromMap);
 }
 
 /// Gets an import data file.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrationcenter_v1alpha1_get_import_data_file_migrationcenter_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetImportDataFileMigrationcenterV1alpha1Result> getImportDataFileMigrationcenterV1alpha1(
+Future<GetImportDataFileMigrationcenterV1alpha1Result>
+getImportDataFileMigrationcenterV1alpha1(
   GetImportDataFileMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -260,21 +279,25 @@ Future<GetImportDataFileMigrationcenterV1alpha1Result> getImportDataFileMigratio
   return GetImportDataFileMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetImportDataFileMigrationcenterV1alpha1Result> getImportDataFileMigrationcenterV1alpha1Output(
+pulumi.Output<GetImportDataFileMigrationcenterV1alpha1Result>
+getImportDataFileMigrationcenterV1alpha1Output(
   GetImportDataFileMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getImportDataFile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportDataFileMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getImportDataFile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportDataFileMigrationcenterV1alpha1Result.fromMap);
 }
 
 /// Gets the details of an import job.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrationcenter_v1alpha1_get_import_job_migrationcenter_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetImportJobMigrationcenterV1alpha1Result> getImportJobMigrationcenterV1alpha1(
+Future<GetImportJobMigrationcenterV1alpha1Result>
+getImportJobMigrationcenterV1alpha1(
   GetImportJobMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -287,21 +310,25 @@ Future<GetImportJobMigrationcenterV1alpha1Result> getImportJobMigrationcenterV1a
   return GetImportJobMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetImportJobMigrationcenterV1alpha1Result> getImportJobMigrationcenterV1alpha1Output(
+pulumi.Output<GetImportJobMigrationcenterV1alpha1Result>
+getImportJobMigrationcenterV1alpha1Output(
   GetImportJobMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getImportJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportJobMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getImportJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportJobMigrationcenterV1alpha1Result.fromMap);
 }
 
 /// Gets the details of a preference set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrationcenter_v1alpha1_get_preference_set_migrationcenter_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPreferenceSetMigrationcenterV1alpha1Result> getPreferenceSetMigrationcenterV1alpha1(
+Future<GetPreferenceSetMigrationcenterV1alpha1Result>
+getPreferenceSetMigrationcenterV1alpha1(
   GetPreferenceSetMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -314,15 +341,18 @@ Future<GetPreferenceSetMigrationcenterV1alpha1Result> getPreferenceSetMigrationc
   return GetPreferenceSetMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetPreferenceSetMigrationcenterV1alpha1Result> getPreferenceSetMigrationcenterV1alpha1Output(
+pulumi.Output<GetPreferenceSetMigrationcenterV1alpha1Result>
+getPreferenceSetMigrationcenterV1alpha1Output(
   GetPreferenceSetMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getPreferenceSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPreferenceSetMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getPreferenceSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPreferenceSetMigrationcenterV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single Report.
@@ -341,21 +371,25 @@ Future<GetReportMigrationcenterV1alpha1Result> getReportMigrationcenterV1alpha1(
   return GetReportMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetReportMigrationcenterV1alpha1Result> getReportMigrationcenterV1alpha1Output(
+pulumi.Output<GetReportMigrationcenterV1alpha1Result>
+getReportMigrationcenterV1alpha1Output(
   GetReportMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportMigrationcenterV1alpha1Result.fromMap);
 }
 
 /// Gets details of a single ReportConfig.
 /// [args] Arguments passed to this invoke. {@macro pulumi_migrationcenter_v1alpha1_get_report_config_migrationcenter_v1alpha1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetReportConfigMigrationcenterV1alpha1Result> getReportConfigMigrationcenterV1alpha1(
+Future<GetReportConfigMigrationcenterV1alpha1Result>
+getReportConfigMigrationcenterV1alpha1(
   GetReportConfigMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -368,15 +402,18 @@ Future<GetReportConfigMigrationcenterV1alpha1Result> getReportConfigMigrationcen
   return GetReportConfigMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetReportConfigMigrationcenterV1alpha1Result> getReportConfigMigrationcenterV1alpha1Output(
+pulumi.Output<GetReportConfigMigrationcenterV1alpha1Result>
+getReportConfigMigrationcenterV1alpha1Output(
   GetReportConfigMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getReportConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportConfigMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getReportConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportConfigMigrationcenterV1alpha1Result.fromMap);
 }
 
 /// Gets the details of a source.
@@ -395,13 +432,16 @@ Future<GetSourceMigrationcenterV1alpha1Result> getSourceMigrationcenterV1alpha1(
   return GetSourceMigrationcenterV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetSourceMigrationcenterV1alpha1Result> getSourceMigrationcenterV1alpha1Output(
+pulumi.Output<GetSourceMigrationcenterV1alpha1Result>
+getSourceMigrationcenterV1alpha1Output(
   GetSourceMigrationcenterV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:migrationcenter/v1alpha1:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceMigrationcenterV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:migrationcenter/v1alpha1:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceMigrationcenterV1alpha1Result.fromMap);
 }

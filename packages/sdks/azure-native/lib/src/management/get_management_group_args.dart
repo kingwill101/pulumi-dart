@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_management_get_management_group_args_doc}
-class GetManagementGroupArgs {
+class const GetManagementGroupArgs({
   /// The $expand=children query string parameter allows clients to request inclusion of children in the response payload.  $expand=path includes the path from the root group to the current group.  $expand=ancestors includes the ancestor Ids of the current group.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// A filter which allows the exclusion of subscriptions from results (i.e. '$filter=children.childType ne Subscription')
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// Management Group ID.
-  final pulumi.Input<String> groupId;
+  required final pulumi.Input<String> groupId,
+
   /// The $recurse=true query string parameter allows clients to request inclusion of entire hierarchy in the response payload. Note that  $expand=children must be passed up if $recurse is set to true.
-  final pulumi.Input<bool?>? recurse;
-
-  /// Creates a new [GetManagementGroupArgs].
-  /// [expand] The $expand=children query string parameter allows clients to request inclusion of children in the response payload.  $expand=path includes the path from the root group to the current group.  $expand=ancestors includes the ancestor Ids of the current group.
-  /// [filter] A filter which allows the exclusion of subscriptions from results (i.e. '$filter=children.childType ne Subscription')
-  /// [groupId] Management Group ID.
-  /// [recurse] The $recurse=true query string parameter allows clients to request inclusion of entire hierarchy in the response payload. Note that  $expand=children must be passed up if $recurse is set to true.
-  const GetManagementGroupArgs({
-    this.expand,
-    this.filter,
-    required this.groupId,
-    this.recurse,
-  });
-
+  final pulumi.Input<bool?>? recurse,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -37,12 +28,12 @@ class GetManagementGroupArgs {
     };
   }
 
-  factory GetManagementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementGroupArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      recurse: (() { final guardedValue = map['recurse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      recurse: pulumi.decodeOptionalInput(map['recurse'], pulumi.decodeBool),
     );
   }
 }

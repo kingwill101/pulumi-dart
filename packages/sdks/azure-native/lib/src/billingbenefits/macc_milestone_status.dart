@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the current status of the Milestone.
-enum MaccMilestoneStatus implements pulumi.PulumiEnum<String> {
+enum MaccMilestoneStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   scheduled("Scheduled"),
   active("Active"),
@@ -14,16 +15,18 @@ enum MaccMilestoneStatus implements pulumi.PulumiEnum<String> {
   shortfallCharged("ShortfallCharged"),
   shortfallWaived("ShortfallWaived");
 
-  const MaccMilestoneStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MaccMilestoneStatus fromValue(String value) {
-    for (final item in MaccMilestoneStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MaccMilestoneStatus value: $value');
-  }
+  static MaccMilestoneStatus fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Scheduled" => .scheduled,
+    "Active" => .active,
+    "Pending" => .pending,
+    "Failed" => .failed,
+    "Completed" => .completed,
+    "Canceled" => .canceled,
+    "Removed" => .removed,
+    "PendingSettlement" => .pendingSettlement,
+    "ShortfallCharged" => .shortfallCharged,
+    "ShortfallWaived" => .shortfallWaived,
+    _ => throw ArgumentError('Unknown MaccMilestoneStatus value: $value'),
+  };
 }

@@ -6,45 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Invocation.
 /// {@endtemplate}
 /// {@macro pulumi_lambda_invocation_invocation_args_doc}
-class InvocationArgs {
+class const InvocationArgs({
   /// Name of the Lambda function.
-  final pulumi.Input<String> functionName;
+  required final pulumi.Input<String> functionName,
+
   /// JSON payload to the Lambda function.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> input;
+  required final pulumi.Input<String> input,
+
   /// Lifecycle scope of the resource to manage. Valid values are `CREATE_ONLY` and `CRUD`. Defaults to `CREATE_ONLY`. `CREATE_ONLY` will invoke the function only on creation or replacement. `CRUD` will invoke the function on each lifecycle event, and augment the input JSON payload with additional lifecycle information.
-  final pulumi.Input<String?>? lifecycleScope;
+  final pulumi.Input<String?>? lifecycleScope,
+
   /// Qualifier (i.e., version) of the Lambda function. Defaults to `$LATEST`.
-  final pulumi.Input<String?>? qualifier;
+  final pulumi.Input<String?>? qualifier,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Tenant ID to serve invocations from specified tenant.
-  final pulumi.Input<String?>? tenantId;
-  final pulumi.Input<String?>? terraformKey;
+  final pulumi.Input<String?>? tenantId,
+  final pulumi.Input<String?>? terraformKey,
+
   /// Map of arbitrary keys and values that, when changed, will trigger a re-invocation.
-  final pulumi.Input<Map<String, String>?>? triggers;
-
-  /// Creates a new [InvocationArgs].
-  /// [functionName] Name of the Lambda function.
-  /// [input] JSON payload to the Lambda function.
-  /// [lifecycleScope] Lifecycle scope of the resource to manage. Valid values are `CREATE_ONLY` and `CRUD`. Defaults to `CREATE_ONLY`. `CREATE_ONLY` will invoke the function only on creation or replacement. `CRUD` will invoke the function on each lifecycle event, and augment the input JSON payload with additional lifecycle information.
-  /// [qualifier] Qualifier (i.e., version) of the Lambda function. Defaults to `$LATEST`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tenantId] Tenant ID to serve invocations from specified tenant.
-  /// [terraformKey] Optional.
-  /// [triggers] Map of arbitrary keys and values that, when changed, will trigger a re-invocation.
-  const InvocationArgs({
-    required this.functionName,
-    required this.input,
-    this.lifecycleScope,
-    this.qualifier,
-    this.region,
-    this.tenantId,
-    this.terraformKey,
-    this.triggers,
-  });
-
+  final pulumi.Input<Map<String, String>?>? triggers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionName': functionName,
@@ -58,16 +44,34 @@ class InvocationArgs {
     };
   }
 
-  factory InvocationArgs.fromMap(Map<String, dynamic> map) {
-    return InvocationArgs(
-      functionName: pulumi.Input.fromValue(map['functionName'] as String),
-      input: pulumi.Input.fromValue(map['input'] as String),
-      lifecycleScope: (() { final guardedValue = map['lifecycleScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      qualifier: (() { final guardedValue = map['qualifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      terraformKey: (() { final guardedValue = map['terraformKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      triggers: (() { final guardedValue = map['triggers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionName: pulumi.decodeInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      input: pulumi.decodeInput(map['input'], pulumi.decodeString),
+      lifecycleScope: pulumi.decodeOptionalInput(
+        map['lifecycleScope'],
+        pulumi.decodeString,
+      ),
+      qualifier: pulumi.decodeOptionalInput(
+        map['qualifier'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      terraformKey: pulumi.decodeOptionalInput(
+        map['terraformKey'],
+        pulumi.decodeString,
+      ),
+      triggers: pulumi.decodeOptionalInput(
+        map['triggers'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_group_args.dart';
 import 'policy_group_policy_pack_reference.dart';
 import 'policy_group_stack_reference.dart';
@@ -15,16 +16,22 @@ import 'policy_group_stack_reference.dart';
 class PolicyGroup extends pulumi.CustomResource {
   /// List of accounts that belong to this policy group.
   late final pulumi.Output<List<String>?> accounts;
+
   /// The entity type for the policy group. Valid values are 'stacks' or 'accounts'. Defaults to 'stacks'.
   late final pulumi.Output<String> entityType;
+
   /// The mode for the policy group. Valid values are 'audit' (reports violations) or 'preventative' (blocks operations). Defaults to 'audit'.
   late final pulumi.Output<String> mode;
+
   /// The name of the policy group.
   late final pulumi.Output<String> name;
+
   /// The name of the Pulumi organization the policy group belongs to.
   late final pulumi.Output<String> organizationName;
+
   /// List of policy packs applied to this policy group.
   late final pulumi.Output<List<PolicyGroupPolicyPackReference>?> policyPacks;
+
   /// List of stack references that belong to this policy group.
   late final pulumi.Output<List<PolicyGroupStackReference>?> stacks;
 
@@ -37,18 +44,40 @@ class PolicyGroup extends pulumi.CustomResource {
     PolicyGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:PolicyGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accounts = registerOutput<List<String>?>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'pulumiservice:index:PolicyGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accounts = registerOutput<List<String>?>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     entityType = registerOutput<String>('entityType');
     mode = registerOutput<String>('mode');
     this.name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
-    policyPacks = registerOutput<List<PolicyGroupPolicyPackReference>?>('policyPacks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyGroupPolicyPackReference>(guardedValue, (value) => PolicyGroupPolicyPackReference.fromMap((value as Map).cast<String, dynamic>())); });
-    stacks = registerOutput<List<PolicyGroupStackReference>?>('stacks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyGroupStackReference>(guardedValue, (value) => PolicyGroupStackReference.fromMap((value as Map).cast<String, dynamic>())); });
+    policyPacks = registerOutput<List<PolicyGroupPolicyPackReference>?>(
+      'policyPacks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyGroupPolicyPackReference.fromMap,
+        ),
+      ),
+    );
+    stacks = registerOutput<List<PolicyGroupStackReference>?>(
+      'stacks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PolicyGroupStackReference.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PolicyGroup] resource.
@@ -60,12 +89,34 @@ class PolicyGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accounts = registerOutput<List<String>?>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    accounts = registerOutput<List<String>?>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     entityType = registerOutput<String>('entityType');
     mode = registerOutput<String>('mode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
-    policyPacks = registerOutput<List<PolicyGroupPolicyPackReference>?>('policyPacks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyGroupPolicyPackReference>(guardedValue, (value) => PolicyGroupPolicyPackReference.fromMap((value as Map).cast<String, dynamic>())); });
-    stacks = registerOutput<List<PolicyGroupStackReference>?>('stacks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyGroupStackReference>(guardedValue, (value) => PolicyGroupStackReference.fromMap((value as Map).cast<String, dynamic>())); });
+    policyPacks = registerOutput<List<PolicyGroupPolicyPackReference>?>(
+      'policyPacks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyGroupPolicyPackReference.fromMap,
+        ),
+      ),
+    );
+    stacks = registerOutput<List<PolicyGroupStackReference>?>(
+      'stacks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PolicyGroupStackReference.fromMap),
+      ),
+    );
   }
 }

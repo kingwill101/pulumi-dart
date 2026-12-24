@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplatePrivateDnsNameOption {
-  final pulumi.Input<bool> enableResourceNameDnsARecord;
-  final pulumi.Input<bool> enableResourceNameDnsAaaaRecord;
-  final pulumi.Input<String> hostnameType;
-
-  /// Creates a new [GetLaunchTemplatePrivateDnsNameOption].
-  /// [enableResourceNameDnsARecord] Required.
-  /// [enableResourceNameDnsAaaaRecord] Required.
-  /// [hostnameType] Required.
-  const GetLaunchTemplatePrivateDnsNameOption({
-    required this.enableResourceNameDnsARecord,
-    required this.enableResourceNameDnsAaaaRecord,
-    required this.hostnameType,
-  });
-
+class const GetLaunchTemplatePrivateDnsNameOption({
+  required final pulumi.Input<bool> enableResourceNameDnsARecord,
+  required final pulumi.Input<bool> enableResourceNameDnsAaaaRecord,
+  required final pulumi.Input<String> hostnameType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableResourceNameDnsARecord': enableResourceNameDnsARecord,
@@ -25,11 +15,20 @@ class GetLaunchTemplatePrivateDnsNameOption {
     };
   }
 
-  factory GetLaunchTemplatePrivateDnsNameOption.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplatePrivateDnsNameOption(
-      enableResourceNameDnsARecord: pulumi.Input.fromValue(map['enableResourceNameDnsARecord'] as bool),
-      enableResourceNameDnsAaaaRecord: pulumi.Input.fromValue(map['enableResourceNameDnsAaaaRecord'] as bool),
-      hostnameType: pulumi.Input.fromValue(map['hostnameType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableResourceNameDnsARecord: pulumi.decodeInput(
+        map['enableResourceNameDnsARecord'],
+        pulumi.decodeBool,
+      ),
+      enableResourceNameDnsAaaaRecord: pulumi.decodeInput(
+        map['enableResourceNameDnsAaaaRecord'],
+        pulumi.decodeBool,
+      ),
+      hostnameType: pulumi.decodeInput(
+        map['hostnameType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

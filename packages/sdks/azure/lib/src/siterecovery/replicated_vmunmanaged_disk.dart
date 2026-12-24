@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReplicatedVMUnmanagedDisk {
+class const ReplicatedVMUnmanagedDisk({
   /// Id of disk that should be replicated. Changing this forces a new resource to be created.
-  final pulumi.Input<String> diskUri;
+  required final pulumi.Input<String> diskUri,
+
   /// Storage account that should be used for caching. Changing this forces a new resource to be created.
-  final pulumi.Input<String> stagingStorageAccountId;
+  required final pulumi.Input<String> stagingStorageAccountId,
+
   /// Storage account disk should belong to when a failover is done. Changing this forces a new resource to be created.
-  final pulumi.Input<String> targetStorageAccountId;
-
-  /// Creates a new [ReplicatedVMUnmanagedDisk].
-  /// [diskUri] Id of disk that should be replicated. Changing this forces a new resource to be created.
-  /// [stagingStorageAccountId] Storage account that should be used for caching. Changing this forces a new resource to be created.
-  /// [targetStorageAccountId] Storage account disk should belong to when a failover is done. Changing this forces a new resource to be created.
-  const ReplicatedVMUnmanagedDisk({
-    required this.diskUri,
-    required this.stagingStorageAccountId,
-    required this.targetStorageAccountId,
-  });
-
+  required final pulumi.Input<String> targetStorageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskUri': diskUri,
@@ -28,11 +20,17 @@ class ReplicatedVMUnmanagedDisk {
     };
   }
 
-  factory ReplicatedVMUnmanagedDisk.fromMap(Map<String, dynamic> map) {
-    return ReplicatedVMUnmanagedDisk(
-      diskUri: pulumi.Input.fromValue(map['diskUri'] as String),
-      stagingStorageAccountId: pulumi.Input.fromValue(map['stagingStorageAccountId'] as String),
-      targetStorageAccountId: pulumi.Input.fromValue(map['targetStorageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskUri: pulumi.decodeInput(map['diskUri'], pulumi.decodeString),
+      stagingStorageAccountId: pulumi.decodeInput(
+        map['stagingStorageAccountId'],
+        pulumi.decodeString,
+      ),
+      targetStorageAccountId: pulumi.decodeInput(
+        map['targetStorageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

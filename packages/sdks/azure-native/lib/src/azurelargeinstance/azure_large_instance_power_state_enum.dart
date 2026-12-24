@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource power state
-enum AzureLargeInstancePowerStateEnum implements pulumi.PulumiEnum<String> {
+enum AzureLargeInstancePowerStateEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   starting("starting"),
   started("started"),
   stopping("stopping"),
@@ -9,16 +10,16 @@ enum AzureLargeInstancePowerStateEnum implements pulumi.PulumiEnum<String> {
   restarting("restarting"),
   unknown("unknown");
 
-  const AzureLargeInstancePowerStateEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureLargeInstancePowerStateEnum fromValue(String value) {
-    for (final item in AzureLargeInstancePowerStateEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureLargeInstancePowerStateEnum value: $value');
-  }
+  static AzureLargeInstancePowerStateEnum fromValue(String value) =>
+      switch (value) {
+        "starting" => .starting,
+        "started" => .started,
+        "stopping" => .stopping,
+        "stopped" => .stopped,
+        "restarting" => .restarting,
+        "unknown" => .unknown,
+        _ => throw ArgumentError(
+          'Unknown AzureLargeInstancePowerStateEnum value: $value',
+        ),
+      };
 }

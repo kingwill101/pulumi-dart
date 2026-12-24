@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the resource group resource settings.
-class ResourceGroupResourceSettings {
+class const ResourceGroupResourceSettings({
   /// The resource type. For example, the value can be Microsoft.Compute/virtualMachines.
   /// Expected value is 'resourceGroups'.
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// Gets or sets the target resource group name.
-  final pulumi.Input<String?>? targetResourceGroupName;
+  final pulumi.Input<String?>? targetResourceGroupName,
+
   /// Gets or sets the target Resource name.
-  final pulumi.Input<String?>? targetResourceName;
-
-  /// Creates a new [ResourceGroupResourceSettings].
-  /// [resourceType] The resource type. For example, the value can be Microsoft.Compute/virtualMachines.
-  /// [targetResourceGroupName] Gets or sets the target resource group name.
-  /// [targetResourceName] Gets or sets the target Resource name.
-  const ResourceGroupResourceSettings({
-    required this.resourceType,
-    this.targetResourceGroupName,
-    this.targetResourceName,
-  });
-
+  final pulumi.Input<String?>? targetResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceType': resourceType,
@@ -30,11 +22,20 @@ class ResourceGroupResourceSettings {
     };
   }
 
-  factory ResourceGroupResourceSettings.fromMap(Map<String, dynamic> map) {
-    return ResourceGroupResourceSettings(
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      targetResourceGroupName: (() { final guardedValue = map['targetResourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetResourceName: (() { final guardedValue = map['targetResourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      targetResourceGroupName: pulumi.decodeOptionalInput(
+        map['targetResourceGroupName'],
+        pulumi.decodeString,
+      ),
+      targetResourceName: pulumi.decodeOptionalInput(
+        map['targetResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

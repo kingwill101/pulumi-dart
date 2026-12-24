@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_release_labels_args.dart';
 import 'get_release_labels_result.dart';
 import 'get_supported_instance_types_args.dart';
@@ -148,11 +149,13 @@ pulumi.Output<GetReleaseLabelsResult> getReleaseLabelsOutput(
   GetReleaseLabelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:emr/getReleaseLabels:getReleaseLabels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReleaseLabelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:emr/getReleaseLabels:getReleaseLabels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReleaseLabelsResult.fromMap);
 }
 
 /// Data source for managing AWS EMR Supported Instance Types.
@@ -463,9 +466,11 @@ pulumi.Output<GetSupportedInstanceTypesResult> getSupportedInstanceTypesOutput(
   GetSupportedInstanceTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:emr/getSupportedInstanceTypes:getSupportedInstanceTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSupportedInstanceTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:emr/getSupportedInstanceTypes:getSupportedInstanceTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSupportedInstanceTypesResult.fromMap);
 }

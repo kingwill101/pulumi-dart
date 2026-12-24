@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Device Update account integration with IoT Hub settings.
-class IotHubSettings {
+class const IotHubSettings({
   /// IoTHub resource ID
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [IotHubSettings].
-  /// [resourceId] IoTHub resource ID
-  const IotHubSettings({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory IotHubSettings.fromMap(Map<String, dynamic> map) {
-    return IotHubSettings(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

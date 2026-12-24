@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_control_args.dart';
 import 'get_control_result.dart';
 import 'get_framework_args.dart';
@@ -419,11 +420,13 @@ pulumi.Output<GetControlResult> getControlOutput(
   GetControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:auditmanager/getControl:getControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:auditmanager/getControl:getControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetControlResult.fromMap);
 }
 
 /// Data source for managing an AWS Audit Manager Framework.
@@ -557,9 +560,11 @@ pulumi.Output<GetFrameworkResult> getFrameworkOutput(
   GetFrameworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:auditmanager/getFramework:getFramework',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrameworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:auditmanager/getFramework:getFramework',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrameworkResult.fromMap);
 }

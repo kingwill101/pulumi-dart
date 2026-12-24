@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationSeriesGaugeConfigLimitValue {
+class const DashboardChartDashboardChartVisualizationSeriesGaugeConfigLimitValue({
   /// (Optional)
-  final pulumi.Input<String?>? color;
+  final pulumi.Input<String?>? color,
+
   /// (Optional)
-  final pulumi.Input<int?>? value;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationSeriesGaugeConfigLimitValue].
-  /// [color] (Optional)
-  /// [value] (Optional)
-  const DashboardChartDashboardChartVisualizationSeriesGaugeConfigLimitValue({
-    this.color,
-    this.value,
-  });
-
+  final pulumi.Input<int?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'color': ?color,
-      'value': ?value,
-    };
+    return <String, dynamic>{'color': ?color, 'value': ?value};
   }
 
-  factory DashboardChartDashboardChartVisualizationSeriesGaugeConfigLimitValue.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationSeriesGaugeConfigLimitValue(
-      color: (() { final guardedValue = map['color']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      color: pulumi.decodeOptionalInput(map['color'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeInt),
     );
   }
 }

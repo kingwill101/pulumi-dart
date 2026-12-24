@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_automation_account_args.dart';
 import 'get_automation_account_result.dart';
 import 'get_certificate_args.dart';
@@ -76,11 +77,13 @@ pulumi.Output<GetAutomationAccountResult> getAutomationAccountOutput(
   GetAutomationAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getAutomationAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutomationAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getAutomationAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutomationAccountResult.fromMap);
 }
 
 /// Retrieve the certificate identified by certificate name.
@@ -107,11 +110,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Retrieve the connection identified by connection name.
@@ -138,11 +143,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Retrieve the connection type identified by connection type name.
@@ -169,11 +176,13 @@ pulumi.Output<GetConnectionTypeResult> getConnectionTypeOutput(
   GetConnectionTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getConnectionType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getConnectionType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionTypeResult.fromMap);
 }
 
 /// Retrieve the credential identified by credential name.
@@ -200,11 +209,13 @@ pulumi.Output<GetCredentialResult> getCredentialOutput(
   GetCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCredentialResult.fromMap);
 }
 
 /// Retrieve the configuration identified by configuration name.
@@ -231,11 +242,13 @@ pulumi.Output<GetDscConfigurationResult> getDscConfigurationOutput(
   GetDscConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getDscConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDscConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getDscConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDscConfigurationResult.fromMap);
 }
 
 /// Retrieve the Dsc node configurations by node configuration.
@@ -262,11 +275,13 @@ pulumi.Output<GetDscNodeConfigurationResult> getDscNodeConfigurationOutput(
   GetDscNodeConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getDscNodeConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDscNodeConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getDscNodeConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDscNodeConfigurationResult.fromMap);
 }
 
 /// Retrieve a hybrid runbook worker.
@@ -293,11 +308,13 @@ pulumi.Output<GetHybridRunbookWorkerResult> getHybridRunbookWorkerOutput(
   GetHybridRunbookWorkerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getHybridRunbookWorker',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridRunbookWorkerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getHybridRunbookWorker',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridRunbookWorkerResult.fromMap);
 }
 
 /// Retrieve a hybrid runbook worker group.
@@ -320,15 +337,18 @@ Future<GetHybridRunbookWorkerGroupResult> getHybridRunbookWorkerGroup(
   return GetHybridRunbookWorkerGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetHybridRunbookWorkerGroupResult> getHybridRunbookWorkerGroupOutput(
+pulumi.Output<GetHybridRunbookWorkerGroupResult>
+getHybridRunbookWorkerGroupOutput(
   GetHybridRunbookWorkerGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getHybridRunbookWorkerGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridRunbookWorkerGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getHybridRunbookWorkerGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridRunbookWorkerGroupResult.fromMap);
 }
 
 /// Retrieve the job schedule identified by job schedule name.
@@ -355,11 +375,13 @@ pulumi.Output<GetJobScheduleResult> getJobScheduleOutput(
   GetJobScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getJobSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getJobSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobScheduleResult.fromMap);
 }
 
 /// Retrieve the module identified by module name.
@@ -386,11 +408,13 @@ pulumi.Output<GetModuleResult> getModuleOutput(
   GetModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModuleResult.fromMap);
 }
 
 /// Retrieve the Package identified by Package name.
@@ -417,11 +441,13 @@ pulumi.Output<GetPackageResult> getPackageOutput(
   GetPackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getPackage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getPackage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPackageResult.fromMap);
 }
 
 /// Retrieve the module identified by module name.
@@ -446,11 +472,13 @@ pulumi.Output<GetPowerShell72ModuleResult> getPowerShell72ModuleOutput(
   GetPowerShell72ModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getPowerShell72Module',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPowerShell72ModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getPowerShell72Module',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPowerShell72ModuleResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -473,15 +501,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Retrieve the python 2 package identified by package name.
@@ -508,11 +539,13 @@ pulumi.Output<GetPython2PackageResult> getPython2PackageOutput(
   GetPython2PackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getPython2Package',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPython2PackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getPython2Package',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPython2PackageResult.fromMap);
 }
 
 /// Retrieve the python 3 package identified by package name.
@@ -539,11 +572,13 @@ pulumi.Output<GetPython3PackageResult> getPython3PackageOutput(
   GetPython3PackageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getPython3Package',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPython3PackageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getPython3Package',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPython3PackageResult.fromMap);
 }
 
 /// Retrieve the runbook identified by runbook name.
@@ -570,11 +605,13 @@ pulumi.Output<GetRunbookResult> getRunbookOutput(
   GetRunbookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getRunbook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRunbookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getRunbook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRunbookResult.fromMap);
 }
 
 /// Get information about the Runtime Environment
@@ -601,11 +638,13 @@ pulumi.Output<GetRuntimeEnvironmentResult> getRuntimeEnvironmentOutput(
   GetRuntimeEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getRuntimeEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuntimeEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getRuntimeEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuntimeEnvironmentResult.fromMap);
 }
 
 /// Retrieve the schedule identified by schedule name.
@@ -632,11 +671,13 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
   GetScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleResult.fromMap);
 }
 
 /// Get a single software update configuration by name.
@@ -646,7 +687,8 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
 /// Other available API versions: 2017-05-15-preview, 2019-06-01, 2023-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native automation [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_automation_get_software_update_configuration_by_name_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSoftwareUpdateConfigurationByNameResult> getSoftwareUpdateConfigurationByName(
+Future<GetSoftwareUpdateConfigurationByNameResult>
+getSoftwareUpdateConfigurationByName(
   GetSoftwareUpdateConfigurationByNameArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -659,15 +701,18 @@ Future<GetSoftwareUpdateConfigurationByNameResult> getSoftwareUpdateConfiguratio
   return GetSoftwareUpdateConfigurationByNameResult.fromMap(result);
 }
 
-pulumi.Output<GetSoftwareUpdateConfigurationByNameResult> getSoftwareUpdateConfigurationByNameOutput(
+pulumi.Output<GetSoftwareUpdateConfigurationByNameResult>
+getSoftwareUpdateConfigurationByNameOutput(
   GetSoftwareUpdateConfigurationByNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getSoftwareUpdateConfigurationByName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSoftwareUpdateConfigurationByNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getSoftwareUpdateConfigurationByName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSoftwareUpdateConfigurationByNameResult.fromMap);
 }
 
 /// Retrieve the source control identified by source control name.
@@ -694,11 +739,13 @@ pulumi.Output<GetSourceControlResult> getSourceControlOutput(
   GetSourceControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getSourceControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getSourceControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceControlResult.fromMap);
 }
 
 /// Retrieve the variable identified by variable name.
@@ -725,11 +772,13 @@ pulumi.Output<GetVariableResult> getVariableOutput(
   GetVariableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getVariable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVariableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getVariable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVariableResult.fromMap);
 }
 
 /// Retrieve the watcher identified by watcher name.
@@ -756,11 +805,13 @@ pulumi.Output<GetWatcherResult> getWatcherOutput(
   GetWatcherArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getWatcher',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWatcherResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getWatcher',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWatcherResult.fromMap);
 }
 
 /// Retrieve the webhook identified by webhook name.
@@ -787,11 +838,13 @@ pulumi.Output<GetWebhookResult> getWebhookOutput(
   GetWebhookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:getWebhook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebhookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:getWebhook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebhookResult.fromMap);
 }
 
 /// Retrieve the deleted runbooks for an automation account.
@@ -801,7 +854,8 @@ pulumi.Output<GetWebhookResult> getWebhookOutput(
 /// Other available API versions: 2023-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native automation [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_automation_list_automation_account_deleted_runbooks_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListAutomationAccountDeletedRunbooksResult> listAutomationAccountDeletedRunbooks(
+Future<ListAutomationAccountDeletedRunbooksResult>
+listAutomationAccountDeletedRunbooks(
   ListAutomationAccountDeletedRunbooksArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -814,15 +868,18 @@ Future<ListAutomationAccountDeletedRunbooksResult> listAutomationAccountDeletedR
   return ListAutomationAccountDeletedRunbooksResult.fromMap(result);
 }
 
-pulumi.Output<ListAutomationAccountDeletedRunbooksResult> listAutomationAccountDeletedRunbooksOutput(
+pulumi.Output<ListAutomationAccountDeletedRunbooksResult>
+listAutomationAccountDeletedRunbooksOutput(
   ListAutomationAccountDeletedRunbooksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:listAutomationAccountDeletedRunbooks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAutomationAccountDeletedRunbooksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:listAutomationAccountDeletedRunbooks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAutomationAccountDeletedRunbooksResult.fromMap);
 }
 
 /// Retrieve the automation keys for an account.
@@ -845,13 +902,16 @@ Future<ListKeyByAutomationAccountResult> listKeyByAutomationAccount(
   return ListKeyByAutomationAccountResult.fromMap(result);
 }
 
-pulumi.Output<ListKeyByAutomationAccountResult> listKeyByAutomationAccountOutput(
+pulumi.Output<ListKeyByAutomationAccountResult>
+listKeyByAutomationAccountOutput(
   ListKeyByAutomationAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automation:listKeyByAutomationAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListKeyByAutomationAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automation:listKeyByAutomationAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListKeyByAutomationAccountResult.fromMap);
 }

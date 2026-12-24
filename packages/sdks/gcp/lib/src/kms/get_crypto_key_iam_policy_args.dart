@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCryptoKeyIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_kms_get_crypto_key_iam_policy_get_crypto_key_iam_policy_args_doc}
-class GetCryptoKeyIamPolicyArgs {
+class const GetCryptoKeyIamPolicyArgs({
   /// The crypto key ID, in the form
-  final pulumi.Input<String> cryptoKeyId;
-
-  /// Creates a new [GetCryptoKeyIamPolicyArgs].
-  /// [cryptoKeyId] The crypto key ID, in the form
-  const GetCryptoKeyIamPolicyArgs({
-    required this.cryptoKeyId,
-  });
-
+  required final pulumi.Input<String> cryptoKeyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cryptoKeyId': cryptoKeyId,
-    };
+    return <String, dynamic>{'cryptoKeyId': cryptoKeyId};
   }
 
-  factory GetCryptoKeyIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetCryptoKeyIamPolicyArgs(
-      cryptoKeyId: pulumi.Input.fromValue(map['cryptoKeyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cryptoKeyId: pulumi.decodeInput(map['cryptoKeyId'], pulumi.decodeString),
     );
   }
 }

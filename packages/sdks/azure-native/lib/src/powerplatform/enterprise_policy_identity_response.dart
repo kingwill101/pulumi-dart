@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity of the EnterprisePolicy.
-class EnterprisePolicyIdentityResponse {
+class const EnterprisePolicyIdentityResponse({
   /// The principal id of EnterprisePolicy identity.
-  final pulumi.Input<String> systemAssignedIdentityPrincipalId;
+  required final pulumi.Input<String> systemAssignedIdentityPrincipalId,
+
   /// The tenant id associated with the EnterprisePolicy.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The type of identity used for the EnterprisePolicy. Currently, the only supported type is 'SystemAssigned', which implicitly creates an identity.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [EnterprisePolicyIdentityResponse].
-  /// [systemAssignedIdentityPrincipalId] The principal id of EnterprisePolicy identity.
-  /// [tenantId] The tenant id associated with the EnterprisePolicy.
-  /// [type] The type of identity used for the EnterprisePolicy. Currently, the only supported type is 'SystemAssigned', which implicitly creates an identity.
-  const EnterprisePolicyIdentityResponse({
-    required this.systemAssignedIdentityPrincipalId,
-    required this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'systemAssignedIdentityPrincipalId': systemAssignedIdentityPrincipalId,
@@ -29,11 +21,14 @@ class EnterprisePolicyIdentityResponse {
     };
   }
 
-  factory EnterprisePolicyIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return EnterprisePolicyIdentityResponse(
-      systemAssignedIdentityPrincipalId: pulumi.Input.fromValue(map['systemAssignedIdentityPrincipalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      systemAssignedIdentityPrincipalId: pulumi.decodeInput(
+        map['systemAssignedIdentityPrincipalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

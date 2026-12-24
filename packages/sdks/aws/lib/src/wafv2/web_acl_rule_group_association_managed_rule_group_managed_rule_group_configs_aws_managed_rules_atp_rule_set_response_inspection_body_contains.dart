@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionBodyContains {
+class const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionBodyContains({
   /// Strings in the body of the response that indicate a failed login attempt.
-  final pulumi.Input<List<String>> failureStrings;
+  required final pulumi.Input<List<String>> failureStrings,
+
   /// Strings in the body of the response that indicate a successful login attempt.
-  final pulumi.Input<List<String>> successStrings;
-
-  /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionBodyContains].
-  /// [failureStrings] Strings in the body of the response that indicate a failed login attempt.
-  /// [successStrings] Strings in the body of the response that indicate a successful login attempt.
-  const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionBodyContains({
-    required this.failureStrings,
-    required this.successStrings,
-  });
-
+  required final pulumi.Input<List<String>> successStrings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureStrings': failureStrings,
@@ -23,10 +16,16 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     };
   }
 
-  factory WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionBodyContains.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionBodyContains(
-      failureStrings: pulumi.Input.fromValue((map['failureStrings'] as List).cast<String>()),
-      successStrings: pulumi.Input.fromValue((map['successStrings'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failureStrings: pulumi.decodeInput(
+        map['failureStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      successStrings: pulumi.decodeInput(
+        map['successStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

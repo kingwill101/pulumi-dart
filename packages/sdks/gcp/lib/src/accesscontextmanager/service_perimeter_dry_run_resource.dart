@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_perimeter_dry_run_resource_args.dart';
 import 'service_perimeter_dry_run_resource_state.dart';
 
@@ -284,6 +285,7 @@ import 'service_perimeter_dry_run_resource_state.dart';
 class ServicePerimeterDryRunResource extends pulumi.CustomResource {
   /// The name of the Access Policy this resource belongs to.
   late final pulumi.Output<String> accessPolicyId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -291,10 +293,13 @@ class ServicePerimeterDryRunResource extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The perimeter etag is internally used to prevent overwriting the list of perimeter resources on PATCH calls. It is retrieved from the same GET perimeter API call that's used to get the current list of resources. The resource to add or remove is merged into that list and then this etag is sent with the PATCH call along with the updated resource list.
   late final pulumi.Output<String> etag;
+
   /// The name of the Service Perimeter to add this resource to.
   late final pulumi.Output<String> perimeterName;
+
   /// A GCP resource that is inside of the service perimeter.
   /// Projects, folders, and VPC networks are allowed.
   /// Project format: `projects/{project_number}`
@@ -311,11 +316,11 @@ class ServicePerimeterDryRunResource extends pulumi.CustomResource {
     ServicePerimeterDryRunResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/servicePerimeterDryRunResource:ServicePerimeterDryRunResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:accesscontextmanager/servicePerimeterDryRunResource:ServicePerimeterDryRunResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
@@ -342,11 +347,11 @@ class ServicePerimeterDryRunResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/servicePerimeterDryRunResource:ServicePerimeterDryRunResource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:accesscontextmanager/servicePerimeterDryRunResource:ServicePerimeterDryRunResource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');

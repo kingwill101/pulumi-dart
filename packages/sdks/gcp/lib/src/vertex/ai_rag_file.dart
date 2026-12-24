@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_rag_file_args.dart';
 import 'ai_rag_file_file_status.dart';
 import 'ai_rag_file_gcs_source.dart';
@@ -2006,6 +2007,7 @@ import 'ai_rag_file_state.dart';
 class AiRagFile extends pulumi.CustomResource {
   /// Timestamp when this RagFile was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2013,41 +2015,56 @@ class AiRagFile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the RagFile.
   late final pulumi.Output<String> description;
+
   /// The display name of the RagFile, derived by the API from the source file.
   late final pulumi.Output<String> displayName;
+
   /// State of the RagFile.
   /// Structure is documented below.
   late final pulumi.Output<List<AiRagFileFileStatus>> fileStatuses;
+
   /// The Cloud Storage location of the file to import.
   /// Structure is documented below.
   late final pulumi.Output<AiRagFileGcsSource?> gcsSource;
+
   /// The Google Drive location of the file to import.
   /// Structure is documented below.
   late final pulumi.Output<AiRagFileGoogleDriveSource?> googleDriveSource;
+
   /// The maximum number of queries per minute that the import is allowed to make
   /// to the embedding model specified on the RagCorpus.
   late final pulumi.Output<int?> maxEmbeddingRequestsPerMin;
+
   /// The generated ID of the RagFile.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The ID of the RagCorpus to import the file into, for example the `name`
   /// attribute of a `gcp.vertex.AiRagCorpus` resource.
   late final pulumi.Output<String> ragCorpus;
+
   /// The parsing config used when importing the file. The default parser is used
   /// if this field is not set.
   /// Structure is documented below.
   late final pulumi.Output<AiRagFileRagFileParsingConfig?> ragFileParsingConfig;
+
   /// The transformation config used when importing the file.
   /// Structure is documented below.
-  late final pulumi.Output<AiRagFileRagFileTransformationConfig?> ragFileTransformationConfig;
+  late final pulumi.Output<AiRagFileRagFileTransformationConfig?>
+  ragFileTransformationConfig;
+
   /// The region of the RagCorpus. eg europe-west4
   late final pulumi.Output<String> region;
+
   /// Timestamp when this RagFile was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// The metadata for metadata search, in JSON format.
   late final pulumi.Output<String> userMetadata;
 
@@ -2060,24 +2077,53 @@ class AiRagFile extends pulumi.CustomResource {
     AiRagFileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiRagFile:AiRagFile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiRagFile:AiRagFile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    fileStatuses = registerOutput<List<AiRagFileFileStatus>>('fileStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiRagFileFileStatus>(guardedValue, (value) => AiRagFileFileStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    gcsSource = registerOutput<AiRagFileGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    googleDriveSource = registerOutput<AiRagFileGoogleDriveSource?>('googleDriveSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileGoogleDriveSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maxEmbeddingRequestsPerMin = registerOutput<int?>('maxEmbeddingRequestsPerMin');
+    fileStatuses = registerOutput<List<AiRagFileFileStatus>>(
+      'fileStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiRagFileFileStatus.fromMap),
+      ),
+    );
+    gcsSource = registerOutput<AiRagFileGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagFileGcsSource.fromMap),
+    );
+    googleDriveSource = registerOutput<AiRagFileGoogleDriveSource?>(
+      'googleDriveSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagFileGoogleDriveSource.fromMap),
+    );
+    maxEmbeddingRequestsPerMin = registerOutput<int?>(
+      'maxEmbeddingRequestsPerMin',
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     ragCorpus = registerOutput<String>('ragCorpus');
-    ragFileParsingConfig = registerOutput<AiRagFileRagFileParsingConfig?>('ragFileParsingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileRagFileParsingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ragFileTransformationConfig = registerOutput<AiRagFileRagFileTransformationConfig?>('ragFileTransformationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileRagFileTransformationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ragFileParsingConfig = registerOutput<AiRagFileRagFileParsingConfig?>(
+      'ragFileParsingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagFileRagFileParsingConfig.fromMap,
+      ),
+    );
+    ragFileTransformationConfig =
+        registerOutput<AiRagFileRagFileTransformationConfig?>(
+          'ragFileTransformationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiRagFileRagFileTransformationConfig.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     updateTime = registerOutput<String>('updateTime');
     userMetadata = registerOutput<String>('userMetadata');
@@ -2102,24 +2148,53 @@ class AiRagFile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiRagFile:AiRagFile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiRagFile:AiRagFile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    fileStatuses = registerOutput<List<AiRagFileFileStatus>>('fileStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiRagFileFileStatus>(guardedValue, (value) => AiRagFileFileStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    gcsSource = registerOutput<AiRagFileGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    googleDriveSource = registerOutput<AiRagFileGoogleDriveSource?>('googleDriveSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileGoogleDriveSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maxEmbeddingRequestsPerMin = registerOutput<int?>('maxEmbeddingRequestsPerMin');
+    fileStatuses = registerOutput<List<AiRagFileFileStatus>>(
+      'fileStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiRagFileFileStatus.fromMap),
+      ),
+    );
+    gcsSource = registerOutput<AiRagFileGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagFileGcsSource.fromMap),
+    );
+    googleDriveSource = registerOutput<AiRagFileGoogleDriveSource?>(
+      'googleDriveSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagFileGoogleDriveSource.fromMap),
+    );
+    maxEmbeddingRequestsPerMin = registerOutput<int?>(
+      'maxEmbeddingRequestsPerMin',
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     ragCorpus = registerOutput<String>('ragCorpus');
-    ragFileParsingConfig = registerOutput<AiRagFileRagFileParsingConfig?>('ragFileParsingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileRagFileParsingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ragFileTransformationConfig = registerOutput<AiRagFileRagFileTransformationConfig?>('ragFileTransformationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileRagFileTransformationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ragFileParsingConfig = registerOutput<AiRagFileRagFileParsingConfig?>(
+      'ragFileParsingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagFileRagFileParsingConfig.fromMap,
+      ),
+    );
+    ragFileTransformationConfig =
+        registerOutput<AiRagFileRagFileTransformationConfig?>(
+          'ragFileTransformationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiRagFileRagFileTransformationConfig.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     updateTime = registerOutput<String>('updateTime');
     userMetadata = registerOutput<String>('userMetadata');
@@ -2138,15 +2213,44 @@ class AiRagFile extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    fileStatuses = registerOutput<List<AiRagFileFileStatus>>('fileStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiRagFileFileStatus>(guardedValue, (value) => AiRagFileFileStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    gcsSource = registerOutput<AiRagFileGcsSource?>('gcsSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileGcsSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    googleDriveSource = registerOutput<AiRagFileGoogleDriveSource?>('googleDriveSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileGoogleDriveSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    maxEmbeddingRequestsPerMin = registerOutput<int?>('maxEmbeddingRequestsPerMin');
-    this.name = registerOutput<String>('name');
+    fileStatuses = registerOutput<List<AiRagFileFileStatus>>(
+      'fileStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AiRagFileFileStatus.fromMap),
+      ),
+    );
+    gcsSource = registerOutput<AiRagFileGcsSource?>(
+      'gcsSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagFileGcsSource.fromMap),
+    );
+    googleDriveSource = registerOutput<AiRagFileGoogleDriveSource?>(
+      'googleDriveSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiRagFileGoogleDriveSource.fromMap),
+    );
+    maxEmbeddingRequestsPerMin = registerOutput<int?>(
+      'maxEmbeddingRequestsPerMin',
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     ragCorpus = registerOutput<String>('ragCorpus');
-    ragFileParsingConfig = registerOutput<AiRagFileRagFileParsingConfig?>('ragFileParsingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileRagFileParsingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ragFileTransformationConfig = registerOutput<AiRagFileRagFileTransformationConfig?>('ragFileTransformationConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagFileRagFileTransformationConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ragFileParsingConfig = registerOutput<AiRagFileRagFileParsingConfig?>(
+      'ragFileParsingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagFileRagFileParsingConfig.fromMap,
+      ),
+    );
+    ragFileTransformationConfig =
+        registerOutput<AiRagFileRagFileTransformationConfig?>(
+          'ragFileTransformationConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiRagFileRagFileTransformationConfig.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
     updateTime = registerOutput<String>('updateTime');
     userMetadata = registerOutput<String>('userMetadata');

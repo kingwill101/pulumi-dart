@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the transport type.
-enum ServiceBusTransportType implements pulumi.PulumiEnum<String> {
+enum ServiceBusTransportType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueNetMessaging("NetMessaging"),
   valueAMQP("AMQP");
 
-  const ServiceBusTransportType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceBusTransportType fromValue(String value) {
-    for (final item in ServiceBusTransportType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceBusTransportType value: $value');
-  }
+  static ServiceBusTransportType fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "NetMessaging" => .valueNetMessaging,
+    "AMQP" => .valueAMQP,
+    _ => throw ArgumentError('Unknown ServiceBusTransportType value: $value'),
+  };
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_app_endpoint_details.dart';
 import 'web_app_identity_provider_details.dart';
 import 'web_app_web_app_unit.dart';
@@ -9,63 +10,89 @@ import 'web_app_web_app_unit.dart';
 /// The set of arguments for WebApp.
 /// {@endtemplate}
 /// {@macro pulumi_transfer_web_app_web_app_args_doc}
-class WebAppArgs {
+class const WebAppArgs({
   /// URL provided to interact with the Transfer Family web app. If `endpoint_details.vpc` block is specified, `accessEndpoint` must not be provided.
-  final pulumi.Input<String?>? accessEndpoint;
+  final pulumi.Input<String?>? accessEndpoint,
+
   /// Block for the endpoint configuration for the web app. If not specified, the web app will be created with a public endpoint. See `endpointDetails` Block below.
-  final pulumi.Input<WebAppEndpointDetails?>? endpointDetails;
+  final pulumi.Input<WebAppEndpointDetails?>? endpointDetails,
+
   /// Block for details of the identity provider to use with the web app. See `identityProviderDetails` Block below.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<WebAppIdentityProviderDetails> identityProviderDetails;
+  required final pulumi.Input<WebAppIdentityProviderDetails>
+  identityProviderDetails,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value pairs that can be used to group and search for web apps.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Type of endpoint policy for the web app. Valid values are: `STANDARD`(default) or `FIPS`.
-  final pulumi.Input<String?>? webAppEndpointPolicy;
+  final pulumi.Input<String?>? webAppEndpointPolicy,
+
   /// Block for number of concurrent connections or the user sessions on the web app. See `webAppUnits` Block below.
-  final pulumi.Input<List<WebAppWebAppUnit>?>? webAppUnits;
-
-  /// Creates a new [WebAppArgs].
-  /// [accessEndpoint] URL provided to interact with the Transfer Family web app. If `endpoint_details.vpc` block is specified, `accessEndpoint` must not be provided.
-  /// [endpointDetails] Block for the endpoint configuration for the web app. If not specified, the web app will be created with a public endpoint. See `endpointDetails` Block below.
-  /// [identityProviderDetails] Block for details of the identity provider to use with the web app. See `identityProviderDetails` Block below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value pairs that can be used to group and search for web apps.
-  /// [webAppEndpointPolicy] Type of endpoint policy for the web app. Valid values are: `STANDARD`(default) or `FIPS`.
-  /// [webAppUnits] Block for number of concurrent connections or the user sessions on the web app. See `webAppUnits` Block below.
-  const WebAppArgs({
-    this.accessEndpoint,
-    this.endpointDetails,
-    required this.identityProviderDetails,
-    this.region,
-    this.tags,
-    this.webAppEndpointPolicy,
-    this.webAppUnits,
-  });
-
+  final pulumi.Input<List<WebAppWebAppUnit>?>? webAppUnits,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessEndpoint': ?accessEndpoint,
-      'endpointDetails': ?pulumi.Input.mapOptionalInputValue<WebAppEndpointDetails, Map<String, dynamic>>(endpointDetails, (value) => value.toMap()),
-      'identityProviderDetails': pulumi.Input.mapInputValue<WebAppIdentityProviderDetails, Map<String, dynamic>>(identityProviderDetails, (value) => value.toMap()),
+      'endpointDetails':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAppEndpointDetails,
+            Map<String, dynamic>
+          >(endpointDetails, (value) => value.toMap()),
+      'identityProviderDetails':
+          pulumi.Input.mapInputValue<
+            WebAppIdentityProviderDetails,
+            Map<String, dynamic>
+          >(identityProviderDetails, (value) => value.toMap()),
       'region': ?region,
       'tags': ?tags,
       'webAppEndpointPolicy': ?webAppEndpointPolicy,
-      'webAppUnits': ?pulumi.Input.mapOptionalInputValue<List<WebAppWebAppUnit>, List<Map<String, dynamic>>>(webAppUnits, (value) => pulumi.Input.encodeList<WebAppWebAppUnit, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'webAppUnits':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WebAppWebAppUnit>,
+            List<Map<String, dynamic>>
+          >(
+            webAppUnits,
+            (value) =>
+                pulumi.Input.encodeList<WebAppWebAppUnit, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory WebAppArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppArgs(
-      accessEndpoint: (() { final guardedValue = map['accessEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointDetails: (() { final guardedValue = map['endpointDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAppEndpointDetails.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      identityProviderDetails: pulumi.Input.fromValue(WebAppIdentityProviderDetails.fromMap((map['identityProviderDetails']! as Map).cast<String, dynamic>())),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      webAppEndpointPolicy: (() { final guardedValue = map['webAppEndpointPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webAppUnits: (() { final guardedValue = map['webAppUnits']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebAppWebAppUnit>(guardedValue, (value) => WebAppWebAppUnit.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessEndpoint: pulumi.decodeOptionalInput(
+        map['accessEndpoint'],
+        pulumi.decodeString,
+      ),
+      endpointDetails: pulumi.decodeOptionalObjectInput(
+        map['endpointDetails'],
+        WebAppEndpointDetails.fromMap,
+      ),
+      identityProviderDetails: pulumi.decodeObjectInput(
+        map['identityProviderDetails'],
+        WebAppIdentityProviderDetails.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      webAppEndpointPolicy: pulumi.decodeOptionalInput(
+        map['webAppEndpointPolicy'],
+        pulumi.decodeString,
+      ),
+      webAppUnits: pulumi.decodeOptionalInput(
+        map['webAppUnits'],
+        (value) => pulumi.decodeObjectList(value, WebAppWebAppUnit.fromMap),
+      ),
     );
   }
 }

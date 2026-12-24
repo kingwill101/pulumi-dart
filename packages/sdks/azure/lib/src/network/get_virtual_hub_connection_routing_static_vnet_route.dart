@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualHubConnectionRoutingStaticVnetRoute {
+class const GetVirtualHubConnectionRoutingStaticVnetRoute({
   /// A list of CIDR Ranges which is used as Address Prefixes.
-  final pulumi.Input<List<String>> addressPrefixes;
+  required final pulumi.Input<List<String>> addressPrefixes,
+
   /// The name of the Connection which should be retrieved.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The IP Address which is used for the Next Hop.
-  final pulumi.Input<String> nextHopIpAddress;
-
-  /// Creates a new [GetVirtualHubConnectionRoutingStaticVnetRoute].
-  /// [addressPrefixes] A list of CIDR Ranges which is used as Address Prefixes.
-  /// [name] The name of the Connection which should be retrieved.
-  /// [nextHopIpAddress] The IP Address which is used for the Next Hop.
-  const GetVirtualHubConnectionRoutingStaticVnetRoute({
-    required this.addressPrefixes,
-    required this.name,
-    required this.nextHopIpAddress,
-  });
-
+  required final pulumi.Input<String> nextHopIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefixes': addressPrefixes,
@@ -28,11 +20,17 @@ class GetVirtualHubConnectionRoutingStaticVnetRoute {
     };
   }
 
-  factory GetVirtualHubConnectionRoutingStaticVnetRoute.fromMap(Map<String, dynamic> map) {
-    return GetVirtualHubConnectionRoutingStaticVnetRoute(
-      addressPrefixes: pulumi.Input.fromValue((map['addressPrefixes'] as List).cast<String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nextHopIpAddress: pulumi.Input.fromValue(map['nextHopIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeInput(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nextHopIpAddress: pulumi.decodeInput(
+        map['nextHopIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

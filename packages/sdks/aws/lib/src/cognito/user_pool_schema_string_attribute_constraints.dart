@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserPoolSchemaStringAttributeConstraints {
+class const UserPoolSchemaStringAttributeConstraints({
   /// Maximum length of an attribute value of the string type.
-  final pulumi.Input<String?>? maxLength;
+  final pulumi.Input<String?>? maxLength,
+
   /// Minimum length of an attribute value of the string type.
-  final pulumi.Input<String?>? minLength;
-
-  /// Creates a new [UserPoolSchemaStringAttributeConstraints].
-  /// [maxLength] Maximum length of an attribute value of the string type.
-  /// [minLength] Minimum length of an attribute value of the string type.
-  const UserPoolSchemaStringAttributeConstraints({
-    this.maxLength,
-    this.minLength,
-  });
-
+  final pulumi.Input<String?>? minLength,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxLength': ?maxLength,
-      'minLength': ?minLength,
-    };
+    return <String, dynamic>{'maxLength': ?maxLength, 'minLength': ?minLength};
   }
 
-  factory UserPoolSchemaStringAttributeConstraints.fromMap(Map<String, dynamic> map) {
-    return UserPoolSchemaStringAttributeConstraints(
-      maxLength: (() { final guardedValue = map['maxLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minLength: (() { final guardedValue = map['minLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxLength: pulumi.decodeOptionalInput(
+        map['maxLength'],
+        pulumi.decodeString,
+      ),
+      minLength: pulumi.decodeOptionalInput(
+        map['minLength'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

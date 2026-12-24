@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTableTtl {
-  final pulumi.Input<String> attributeName;
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetTableTtl].
-  /// [attributeName] Required.
-  /// [enabled] Required.
-  const GetTableTtl({
-    required this.attributeName,
-    required this.enabled,
-  });
-
+class const GetTableTtl({
+  required final pulumi.Input<String> attributeName,
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeName': attributeName,
@@ -21,10 +13,13 @@ class GetTableTtl {
     };
   }
 
-  factory GetTableTtl.fromMap(Map<String, dynamic> map) {
-    return GetTableTtl(
-      attributeName: pulumi.Input.fromValue(map['attributeName'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeName: pulumi.decodeInput(
+        map['attributeName'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

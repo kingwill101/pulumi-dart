@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_delivery_configuration_args.dart';
 import 'log_delivery_configuration_log_configuration.dart';
 import 'log_delivery_configuration_state.dart';
@@ -1184,9 +1185,12 @@ import 'log_delivery_configuration_state.dart';
 /// ```
 class LogDeliveryConfiguration extends pulumi.CustomResource {
   /// Configuration block for log delivery. At least one configuration block is required. See Log Configurations below.
-  late final pulumi.Output<List<LogDeliveryConfigurationLogConfiguration>> logConfigurations;
+  late final pulumi.Output<List<LogDeliveryConfigurationLogConfiguration>>
+  logConfigurations;
+
   /// The AWS region.
   late final pulumi.Output<String> region;
+
   /// The ID of the user pool for which to configure log delivery.
   ///
   /// The following arguments are optional:
@@ -1201,12 +1205,22 @@ class LogDeliveryConfiguration extends pulumi.CustomResource {
     LogDeliveryConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/logDeliveryConfiguration:LogDeliveryConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    logConfigurations = registerOutput<List<LogDeliveryConfigurationLogConfiguration>>('logConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogDeliveryConfigurationLogConfiguration>(guardedValue, (value) => LogDeliveryConfigurationLogConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cognito/logDeliveryConfiguration:LogDeliveryConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    logConfigurations =
+        registerOutput<List<LogDeliveryConfigurationLogConfiguration>>(
+          'logConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LogDeliveryConfigurationLogConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     userPoolId = registerOutput<String>('userPoolId');
   }
@@ -1230,12 +1244,22 @@ class LogDeliveryConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/logDeliveryConfiguration:LogDeliveryConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    logConfigurations = registerOutput<List<LogDeliveryConfigurationLogConfiguration>>('logConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogDeliveryConfigurationLogConfiguration>(guardedValue, (value) => LogDeliveryConfigurationLogConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cognito/logDeliveryConfiguration:LogDeliveryConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    logConfigurations =
+        registerOutput<List<LogDeliveryConfigurationLogConfiguration>>(
+          'logConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LogDeliveryConfigurationLogConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     userPoolId = registerOutput<String>('userPoolId');
   }
@@ -1249,7 +1273,17 @@ class LogDeliveryConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    logConfigurations = registerOutput<List<LogDeliveryConfigurationLogConfiguration>>('logConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LogDeliveryConfigurationLogConfiguration>(guardedValue, (value) => LogDeliveryConfigurationLogConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    logConfigurations =
+        registerOutput<List<LogDeliveryConfigurationLogConfiguration>>(
+          'logConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LogDeliveryConfigurationLogConfiguration.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     userPoolId = registerOutput<String>('userPoolId');
   }

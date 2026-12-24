@@ -2,37 +2,46 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class QueryParameterValue {
+class const QueryParameterValue({
   /// [Optional] The array values, if this is an array type.
-  final pulumi.Input<List<QueryParameterValue>?>? arrayValues;
+  final pulumi.Input<List<QueryParameterValue>?>? arrayValues,
+
   /// [Optional] The struct field values, in order of the struct type's declaration.
-  final pulumi.Input<Map<String, String>?>? structValues;
+  final pulumi.Input<Map<String, String>?>? structValues,
+
   /// [Optional] The value of this value, if a simple scalar type.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [QueryParameterValue].
-  /// [arrayValues] [Optional] The array values, if this is an array type.
-  /// [structValues] [Optional] The struct field values, in order of the struct type's declaration.
-  /// [value] [Optional] The value of this value, if a simple scalar type.
-  const QueryParameterValue({
-    this.arrayValues,
-    this.structValues,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'arrayValues': ?pulumi.Input.mapOptionalInputValue<List<QueryParameterValue>, List<Map<String, dynamic>>>(arrayValues, (value) => pulumi.Input.encodeList<QueryParameterValue, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'arrayValues':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<QueryParameterValue>,
+            List<Map<String, dynamic>>
+          >(
+            arrayValues,
+            (value) =>
+                pulumi.Input.encodeList<
+                  QueryParameterValue,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'structValues': ?structValues,
       'value': ?value,
     };
   }
 
-  factory QueryParameterValue.fromMap(Map<String, dynamic> map) {
-    return QueryParameterValue(
-      arrayValues: (() { final guardedValue = map['arrayValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<QueryParameterValue>(guardedValue, (value) => QueryParameterValue.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      structValues: (() { final guardedValue = map['structValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arrayValues: pulumi.decodeOptionalInput(
+        map['arrayValues'],
+        (value) => pulumi.decodeObjectList(value, QueryParameterValue.fromMap),
+      ),
+      structValues: pulumi.decodeOptionalInput(
+        map['structValues'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

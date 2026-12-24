@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lake_args.dart';
 import 'lake_asset_status.dart';
 import 'lake_metastore.dart';
@@ -180,8 +181,10 @@ import 'lake_state.dart';
 class Lake extends pulumi.CustomResource {
   /// Output only. Aggregated status of the underlying assets of the lake.
   late final pulumi.Output<List<LakeAssetStatus>> assetStatuses;
+
   /// Output only. The time when the lake was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -189,39 +192,53 @@ class Lake extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Description of the lake.
   late final pulumi.Output<String?> description;
+
   /// Optional. User friendly display name.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. User-defined labels for the lake.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// Optional. Settings to manage lake and Dataproc Metastore service instance association.
   late final pulumi.Output<LakeMetastore?> metastore;
+
   /// Output only. Metastore status of the lake.
   late final pulumi.Output<List<LakeMetastoreStatus>> metastoreStatuses;
+
   /// The name of the lake.
   ///
   ///
   ///
   /// - - -
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Output only. Service account associated with this lake. This service account must be authorized to access or operate on resources managed by the lake.
   late final pulumi.Output<String> serviceAccount;
+
   /// Output only. Current state of the lake. Possible values: STATE_UNSPECIFIED, ACTIVE, CREATING, DELETING, ACTION_REQUIRED
   late final pulumi.Output<String> state;
+
   /// Output only. System generated globally unique ID for the lake. This ID will be different if the lake is deleted and re-created with the same name.
   late final pulumi.Output<String> uid;
+
   /// Output only. The time when the lake was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -229,30 +246,62 @@ class Lake extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Lake]. {@macro pulumi_dataplex_lake_lake_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Lake(
-    String name, {
-    LakeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:dataplex/lake:Lake',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    assetStatuses = registerOutput<List<LakeAssetStatus>>('assetStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LakeAssetStatus>(guardedValue, (value) => LakeAssetStatus.fromMap((value as Map).cast<String, dynamic>())); });
+  Lake(String name, {LakeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:dataplex/lake:Lake',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
+    assetStatuses = registerOutput<List<LakeAssetStatus>>(
+      'assetStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LakeAssetStatus.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    metastore = registerOutput<LakeMetastore?>('metastore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LakeMetastore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metastoreStatuses = registerOutput<List<LakeMetastoreStatus>>('metastoreStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LakeMetastoreStatus>(guardedValue, (value) => LakeMetastoreStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    metastore = registerOutput<LakeMetastore?>(
+      'metastore',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, LakeMetastore.fromMap),
+    );
+    metastoreStatuses = registerOutput<List<LakeMetastoreStatus>>(
+      'metastoreStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LakeMetastoreStatus.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
@@ -278,24 +327,59 @@ class Lake extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/lake:Lake',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assetStatuses = registerOutput<List<LakeAssetStatus>>('assetStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LakeAssetStatus>(guardedValue, (value) => LakeAssetStatus.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:dataplex/lake:Lake',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assetStatuses = registerOutput<List<LakeAssetStatus>>(
+      'assetStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LakeAssetStatus.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    metastore = registerOutput<LakeMetastore?>('metastore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LakeMetastore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metastoreStatuses = registerOutput<List<LakeMetastoreStatus>>('metastoreStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LakeMetastoreStatus>(guardedValue, (value) => LakeMetastoreStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    metastore = registerOutput<LakeMetastore?>(
+      'metastore',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, LakeMetastore.fromMap),
+    );
+    metastoreStatuses = registerOutput<List<LakeMetastoreStatus>>(
+      'metastoreStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LakeMetastoreStatus.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
@@ -309,22 +393,57 @@ class Lake extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    assetStatuses = registerOutput<List<LakeAssetStatus>>('assetStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LakeAssetStatus>(guardedValue, (value) => LakeAssetStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    assetStatuses = registerOutput<List<LakeAssetStatus>>(
+      'assetStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LakeAssetStatus.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    metastore = registerOutput<LakeMetastore?>('metastore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LakeMetastore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    metastoreStatuses = registerOutput<List<LakeMetastoreStatus>>('metastoreStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LakeMetastoreStatus>(guardedValue, (value) => LakeMetastoreStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    metastore = registerOutput<LakeMetastore?>(
+      'metastore',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, LakeMetastore.fromMap),
+    );
+    metastoreStatuses = registerOutput<List<LakeMetastoreStatus>>(
+      'metastoreStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LakeMetastoreStatus.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serviceAccount = registerOutput<String>('serviceAccount');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');

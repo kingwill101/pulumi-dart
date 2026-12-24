@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceServerCaCert {
+class const GetInstanceServerCaCert({
   /// The certificate data in PEM format.
-  final pulumi.Input<String> cert;
+  required final pulumi.Input<String> cert,
+
   /// The time when the certificate was created.
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// The time when the certificate expires.
-  final pulumi.Input<String> expireTime;
+  required final pulumi.Input<String> expireTime,
+
   /// Serial number, as extracted from the certificate.
-  final pulumi.Input<String> serialNumber;
+  required final pulumi.Input<String> serialNumber,
+
   /// Sha1 Fingerprint of the certificate.
-  final pulumi.Input<String> sha1Fingerprint;
-
-  /// Creates a new [GetInstanceServerCaCert].
-  /// [cert] The certificate data in PEM format.
-  /// [createTime] The time when the certificate was created.
-  /// [expireTime] The time when the certificate expires.
-  /// [serialNumber] Serial number, as extracted from the certificate.
-  /// [sha1Fingerprint] Sha1 Fingerprint of the certificate.
-  const GetInstanceServerCaCert({
-    required this.cert,
-    required this.createTime,
-    required this.expireTime,
-    required this.serialNumber,
-    required this.sha1Fingerprint,
-  });
-
+  required final pulumi.Input<String> sha1Fingerprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cert': cert,
@@ -38,13 +28,19 @@ class GetInstanceServerCaCert {
     };
   }
 
-  factory GetInstanceServerCaCert.fromMap(Map<String, dynamic> map) {
-    return GetInstanceServerCaCert(
-      cert: pulumi.Input.fromValue(map['cert'] as String),
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      expireTime: pulumi.Input.fromValue(map['expireTime'] as String),
-      serialNumber: pulumi.Input.fromValue(map['serialNumber'] as String),
-      sha1Fingerprint: pulumi.Input.fromValue(map['sha1Fingerprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cert: pulumi.decodeInput(map['cert'], pulumi.decodeString),
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      expireTime: pulumi.decodeInput(map['expireTime'], pulumi.decodeString),
+      serialNumber: pulumi.decodeInput(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
+      sha1Fingerprint: pulumi.decodeInput(
+        map['sha1Fingerprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auto_management_args.dart';
 import 'auto_management_state.dart';
 
@@ -210,14 +211,18 @@ import 'auto_management_state.dart';
 class AutoManagement extends pulumi.CustomResource {
   /// Map of AWS services excluded from Automatic Management. You will need to include the AWS service code and one or more Service Quotas codes.
   late final pulumi.Output<Map<String, List<String>>?> exclusionList;
+
   /// The AWS User Notifications ARN for Automatic Management notifications.
   late final pulumi.Output<String?> notificationArn;
+
   /// The opt-in level for Automatic Management. Valid values: `ACCOUNT`.
   late final pulumi.Output<String> optInLevel;
+
   /// The opt-in type for Automatic Management. Valid values: `NotifyOnly`, `NotifyAndAdjust`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> optInType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -230,12 +235,21 @@ class AutoManagement extends pulumi.CustomResource {
     AutoManagementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicequotas/autoManagement:AutoManagement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    exclusionList = registerOutput<Map<String, List<String>>?>('exclusionList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+         'aws:servicequotas/autoManagement:AutoManagement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    exclusionList = registerOutput<Map<String, List<String>>?>(
+      'exclusionList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     notificationArn = registerOutput<String?>('notificationArn');
     optInLevel = registerOutput<String>('optInLevel');
     optInType = registerOutput<String>('optInType');
@@ -261,12 +275,21 @@ class AutoManagement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:servicequotas/autoManagement:AutoManagement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    exclusionList = registerOutput<Map<String, List<String>>?>('exclusionList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+         'aws:servicequotas/autoManagement:AutoManagement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    exclusionList = registerOutput<Map<String, List<String>>?>(
+      'exclusionList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     notificationArn = registerOutput<String?>('notificationArn');
     optInLevel = registerOutput<String>('optInLevel');
     optInType = registerOutput<String>('optInType');
@@ -282,7 +305,16 @@ class AutoManagement extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    exclusionList = registerOutput<Map<String, List<String>>?>('exclusionList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    exclusionList = registerOutput<Map<String, List<String>>?>(
+      'exclusionList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     notificationArn = registerOutput<String?>('notificationArn');
     optInLevel = registerOutput<String>('optInLevel');
     optInType = registerOutput<String>('optInType');

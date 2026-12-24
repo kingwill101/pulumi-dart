@@ -6,30 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataSourceReferences.
 /// {@endtemplate}
 /// {@macro pulumi_backupdisasterrecovery_get_data_source_references_get_data_source_references_args_doc}
-class GetDataSourceReferencesArgs {
-  final pulumi.Input<String> location;
+class const GetDataSourceReferencesArgs({
+  required final pulumi.Input<String> location,
+
   /// - (Optional) The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDataSourceReferencesArgs].
-  /// [location] Required.
-  /// [project] - (Optional) The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  const GetDataSourceReferencesArgs({
-    required this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'project': ?project,
-    };
+    return <String, dynamic>{'location': location, 'project': ?project};
   }
 
-  factory GetDataSourceReferencesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataSourceReferencesArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

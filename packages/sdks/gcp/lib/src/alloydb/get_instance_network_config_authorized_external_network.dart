@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceNetworkConfigAuthorizedExternalNetwork {
+class const GetInstanceNetworkConfigAuthorizedExternalNetwork({
   /// CIDR range for one authorized network of the instance.
-  final pulumi.Input<String> cidrRange;
-
-  /// Creates a new [GetInstanceNetworkConfigAuthorizedExternalNetwork].
-  /// [cidrRange] CIDR range for one authorized network of the instance.
-  const GetInstanceNetworkConfigAuthorizedExternalNetwork({
-    required this.cidrRange,
-  });
-
+  required final pulumi.Input<String> cidrRange,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidrRange': cidrRange,
-    };
+    return <String, dynamic>{'cidrRange': cidrRange};
   }
 
-  factory GetInstanceNetworkConfigAuthorizedExternalNetwork.fromMap(Map<String, dynamic> map) {
-    return GetInstanceNetworkConfigAuthorizedExternalNetwork(
-      cidrRange: pulumi.Input.fromValue(map['cidrRange'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrRange: pulumi.decodeInput(map['cidrRange'], pulumi.decodeString),
     );
   }
 }

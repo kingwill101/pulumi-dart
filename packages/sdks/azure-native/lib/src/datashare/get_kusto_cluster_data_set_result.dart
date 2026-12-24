@@ -1,55 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getKustoClusterDataSet.
-class GetKustoClusterDataSetResult {
+class const GetKustoClusterDataSetResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Unique id for identifying a data set resource
-  final String? dataSetId;
+  final String? dataSetId,
+
   /// The resource id of the azure resource
-  final String? id;
+  final String? id,
+
   /// Kind of data set.
   /// Expected value is 'KustoCluster'.
-  final String? kind;
+  final String? kind,
+
   /// Resource id of the kusto cluster.
-  final String? kustoClusterResourceId;
+  final String? kustoClusterResourceId,
+
   /// Location of the kusto cluster.
-  final String? location;
+  final String? location,
+
   /// Name of the azure resource
-  final String? name;
+  final String? name,
+
   /// Provisioning state of the kusto cluster data set.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// System Data of the Azure resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Type of the azure resource
-  final String? type;
-
-  /// Creates a new [GetKustoClusterDataSetResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [dataSetId] Unique id for identifying a data set resource
-  /// [id] The resource id of the azure resource
-  /// [kind] Kind of data set.
-  /// [kustoClusterResourceId] Resource id of the kusto cluster.
-  /// [location] Location of the kusto cluster.
-  /// [name] Name of the azure resource
-  /// [provisioningState] Provisioning state of the kusto cluster data set.
-  /// [systemData] System Data of the Azure resource.
-  /// [type] Type of the azure resource
-  const GetKustoClusterDataSetResult({
-    this.azureApiVersion,
-    this.dataSetId,
-    this.id,
-    this.kind,
-    this.kustoClusterResourceId,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,18 +52,30 @@ class GetKustoClusterDataSetResult {
     };
   }
 
-  factory GetKustoClusterDataSetResult.fromMap(Map<String, dynamic> map) {
-    return GetKustoClusterDataSetResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataSetId: (() { final guardedValue = map['dataSetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kustoClusterResourceId: (() { final guardedValue = map['kustoClusterResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      dataSetId: pulumi.decodeOptional(map['dataSetId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      kustoClusterResourceId: pulumi.decodeOptional(
+        map['kustoClusterResourceId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

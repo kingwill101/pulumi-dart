@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceTemplateContainerSourceCodeCloudStorageSource {
+class const GetServiceTemplateContainerSourceCodeCloudStorageSource({
   /// The Cloud Storage bucket name.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// The Cloud Storage object generation. The is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
-  final pulumi.Input<String> generation;
+  required final pulumi.Input<String> generation,
+
   /// The Cloud Storage object name.
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [GetServiceTemplateContainerSourceCodeCloudStorageSource].
-  /// [bucket] The Cloud Storage bucket name.
-  /// [generation] The Cloud Storage object generation. The is an int64 value. As with most Google APIs, its JSON representation will be a string instead of an integer.
-  /// [object_] The Cloud Storage object name.
-  const GetServiceTemplateContainerSourceCodeCloudStorageSource({
-    required this.bucket,
-    required this.generation,
-    required this.object_,
-  });
-
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,11 @@ class GetServiceTemplateContainerSourceCodeCloudStorageSource {
     };
   }
 
-  factory GetServiceTemplateContainerSourceCodeCloudStorageSource.fromMap(Map<String, dynamic> map) {
-    return GetServiceTemplateContainerSourceCodeCloudStorageSource(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      generation: pulumi.Input.fromValue(map['generation'] as String),
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      generation: pulumi.decodeInput(map['generation'], pulumi.decodeString),
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

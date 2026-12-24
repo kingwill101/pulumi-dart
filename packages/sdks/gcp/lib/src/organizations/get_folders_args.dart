@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFolders.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_folders_get_folders_args_doc}
-class GetFoldersArgs {
+class const GetFoldersArgs({
   /// A string parent as defined in the [REST API](https://docs.cloud.google.com/resource-manager/reference/rest/v3/folders/list#query-parameters).
-  final pulumi.Input<String> parentId;
-
-  /// Creates a new [GetFoldersArgs].
-  /// [parentId] A string parent as defined in the [REST API](https://docs.cloud.google.com/resource-manager/reference/rest/v3/folders/list#query-parameters).
-  const GetFoldersArgs({
-    required this.parentId,
-  });
-
+  required final pulumi.Input<String> parentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parentId': parentId,
-    };
+    return <String, dynamic>{'parentId': parentId};
   }
 
-  factory GetFoldersArgs.fromMap(Map<String, dynamic> map) {
-    return GetFoldersArgs(
-      parentId: pulumi.Input.fromValue(map['parentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parentId: pulumi.decodeInput(map['parentId'], pulumi.decodeString),
     );
   }
 }

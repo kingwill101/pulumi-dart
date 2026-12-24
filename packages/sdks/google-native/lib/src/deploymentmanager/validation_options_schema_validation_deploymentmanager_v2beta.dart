@@ -1,22 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Customize how deployment manager will validate the resource against schema errors.
-enum ValidationOptionsSchemaValidationDeploymentmanagerV2beta implements pulumi.PulumiEnum<String> {
+enum ValidationOptionsSchemaValidationDeploymentmanagerV2beta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   ignore("IGNORE"),
   ignoreWithWarnings("IGNORE_WITH_WARNINGS"),
   fail("FAIL");
 
-  const ValidationOptionsSchemaValidationDeploymentmanagerV2beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ValidationOptionsSchemaValidationDeploymentmanagerV2beta fromValue(String value) {
-    for (final item in ValidationOptionsSchemaValidationDeploymentmanagerV2beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ValidationOptionsSchemaValidationDeploymentmanagerV2beta value: $value');
-  }
+  static ValidationOptionsSchemaValidationDeploymentmanagerV2beta fromValue(
+    String value,
+  ) => switch (value) {
+    "UNKNOWN" => .unknown,
+    "IGNORE" => .ignore,
+    "IGNORE_WITH_WARNINGS" => .ignoreWithWarnings,
+    "FAIL" => .fail,
+    _ => throw ArgumentError(
+      'Unknown ValidationOptionsSchemaValidationDeploymentmanagerV2beta value: $value',
+    ),
+  };
 }

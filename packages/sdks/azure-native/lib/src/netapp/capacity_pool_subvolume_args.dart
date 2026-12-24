@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CapacityPoolSubvolume.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_capacity_pool_subvolume_args_doc}
-class CapacityPoolSubvolumeArgs {
+class const CapacityPoolSubvolumeArgs({
   /// The name of the NetApp account
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// parent path to the subvolume
-  final pulumi.Input<String?>? parentPath;
+  final pulumi.Input<String?>? parentPath,
+
   /// Path to the subvolume
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// The name of the capacity pool
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Truncate subvolume to the provided size in bytes
-  final pulumi.Input<double?>? size;
+  final pulumi.Input<double?>? size,
+
   /// The name of the subvolume.
-  final pulumi.Input<String?>? subvolumeName;
+  final pulumi.Input<String?>? subvolumeName,
+
   /// The name of the volume
-  final pulumi.Input<String> volumeName;
-
-  /// Creates a new [CapacityPoolSubvolumeArgs].
-  /// [accountName] The name of the NetApp account
-  /// [parentPath] parent path to the subvolume
-  /// [path] Path to the subvolume
-  /// [poolName] The name of the capacity pool
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [size] Truncate subvolume to the provided size in bytes
-  /// [subvolumeName] The name of the subvolume.
-  /// [volumeName] The name of the volume
-  const CapacityPoolSubvolumeArgs({
-    required this.accountName,
-    this.parentPath,
-    this.path,
-    required this.poolName,
-    required this.resourceGroupName,
-    this.size,
-    this.subvolumeName,
-    required this.volumeName,
-  });
-
+  required final pulumi.Input<String> volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -57,16 +44,25 @@ class CapacityPoolSubvolumeArgs {
     };
   }
 
-  factory CapacityPoolSubvolumeArgs.fromMap(Map<String, dynamic> map) {
-    return CapacityPoolSubvolumeArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      parentPath: (() { final guardedValue = map['parentPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      subvolumeName: (() { final guardedValue = map['subvolumeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      volumeName: pulumi.Input.fromValue(map['volumeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      parentPath: pulumi.decodeOptionalInput(
+        map['parentPath'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeNumber),
+      subvolumeName: pulumi.decodeOptionalInput(
+        map['subvolumeName'],
+        pulumi.decodeString,
+      ),
+      volumeName: pulumi.decodeInput(map['volumeName'], pulumi.decodeString),
     );
   }
 }

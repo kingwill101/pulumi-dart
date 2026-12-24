@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DocumentationVersion.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_documentation_version_documentation_version_args_doc}
-class DocumentationVersionArgs {
+class const DocumentationVersionArgs({
   /// Description of the API documentation version.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated Rest API
-  final pulumi.Input<String> restApiId;
+  required final pulumi.Input<String> restApiId,
+
   /// Version identifier of the API documentation snapshot.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [DocumentationVersionArgs].
-  /// [description] Description of the API documentation version.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApiId] ID of the associated Rest API
-  /// [version] Version identifier of the API documentation snapshot.
-  const DocumentationVersionArgs({
-    this.description,
-    this.region,
-    required this.restApiId,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -37,12 +28,15 @@ class DocumentationVersionArgs {
     };
   }
 
-  factory DocumentationVersionArgs.fromMap(Map<String, dynamic> map) {
-    return DocumentationVersionArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApiId: pulumi.Input.fromValue(map['restApiId'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApiId: pulumi.decodeInput(map['restApiId'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

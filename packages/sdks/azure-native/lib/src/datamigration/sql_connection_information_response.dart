@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Source SQL Connection
-class SqlConnectionInformationResponse {
+class const SqlConnectionInformationResponse({
   /// Authentication type.
-  final pulumi.Input<String?>? authentication;
+  final pulumi.Input<String?>? authentication,
+
   /// Data source.
-  final pulumi.Input<String?>? dataSource;
+  final pulumi.Input<String?>? dataSource,
+
   /// Whether to encrypt connection or not.
-  final pulumi.Input<bool?>? encryptConnection;
+  final pulumi.Input<bool?>? encryptConnection,
+
   /// Password to connect to source SQL.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Whether to trust server certificate or not.
-  final pulumi.Input<bool?>? trustServerCertificate;
+  final pulumi.Input<bool?>? trustServerCertificate,
+
   /// User name to connect to source SQL.
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [SqlConnectionInformationResponse].
-  /// [authentication] Authentication type.
-  /// [dataSource] Data source.
-  /// [encryptConnection] Whether to encrypt connection or not.
-  /// [password] Password to connect to source SQL.
-  /// [trustServerCertificate] Whether to trust server certificate or not.
-  /// [userName] User name to connect to source SQL.
-  const SqlConnectionInformationResponse({
-    this.authentication,
-    this.dataSource,
-    this.encryptConnection,
-    this.password,
-    this.trustServerCertificate,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authentication': ?authentication,
@@ -44,14 +33,32 @@ class SqlConnectionInformationResponse {
     };
   }
 
-  factory SqlConnectionInformationResponse.fromMap(Map<String, dynamic> map) {
-    return SqlConnectionInformationResponse(
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataSource: (() { final guardedValue = map['dataSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptConnection: (() { final guardedValue = map['encryptConnection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trustServerCertificate: (() { final guardedValue = map['trustServerCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        pulumi.decodeString,
+      ),
+      dataSource: pulumi.decodeOptionalInput(
+        map['dataSource'],
+        pulumi.decodeString,
+      ),
+      encryptConnection: pulumi.decodeOptionalInput(
+        map['encryptConnection'],
+        pulumi.decodeBool,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      trustServerCertificate: pulumi.decodeOptionalInput(
+        map['trustServerCertificate'],
+        pulumi.decodeBool,
+      ),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

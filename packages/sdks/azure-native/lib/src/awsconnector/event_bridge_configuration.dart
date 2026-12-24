@@ -9,19 +9,19 @@ class EventBridgeConfiguration {
 
   /// Creates a new [EventBridgeConfiguration].
   /// [eventBridgeEnabled] Enables delivery of events to Amazon EventBridge.
-  EventBridgeConfiguration({
-    pulumi.Input<bool?>? eventBridgeEnabled,
-  }) : eventBridgeEnabled = eventBridgeEnabled ?? pulumi.Input.fromValue(true);
+  new({pulumi.Input<bool?>? eventBridgeEnabled})
+    : eventBridgeEnabled = eventBridgeEnabled ?? pulumi.Input.fromValue(true);
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'eventBridgeEnabled': ?eventBridgeEnabled,
-    };
+    return <String, dynamic>{'eventBridgeEnabled': ?eventBridgeEnabled};
   }
 
-  factory EventBridgeConfiguration.fromMap(Map<String, dynamic> map) {
-    return EventBridgeConfiguration(
-      eventBridgeEnabled: (() { final guardedValue = map['eventBridgeEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventBridgeEnabled: pulumi.decodeOptionalInput(
+        map['eventBridgeEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

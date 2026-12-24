@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_rule_args.dart';
 import 'notification_rule_state.dart';
 import 'notification_rule_target.dart';
@@ -389,23 +390,32 @@ import 'notification_rule_target.dart';
 class NotificationRule extends pulumi.CustomResource {
   /// The codestar notification rule ARN.
   late final pulumi.Output<String> arn;
+
   /// The level of detail to include in the notifications for this resource. Possible values are `BASIC` and `FULL`.
   late final pulumi.Output<String> detailType;
+
   /// A list of event types associated with this notification rule.
   /// For list of allowed events see [here](https://docs.aws.amazon.com/codestar-notifications/latest/userguide/concepts.html#concepts-api).
   late final pulumi.Output<List<String>> eventTypeIds;
+
   /// The name of notification rule.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ARN of the resource to associate with the notification rule.
   late final pulumi.Output<String> resource;
+
   /// The status of the notification rule. Possible values are `ENABLED` and `DISABLED`, default is `ENABLED`.
   late final pulumi.Output<String?> status;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration blocks containing notification target information. Can be specified multiple times. At least one target must be specified on creation.
   late final pulumi.Output<List<NotificationRuleTarget>?> targets;
 
@@ -418,21 +428,46 @@ class NotificationRule extends pulumi.CustomResource {
     NotificationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codestarnotifications/notificationRule:NotificationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:codestarnotifications/notificationRule:NotificationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     detailType = registerOutput<String>('detailType');
-    eventTypeIds = registerOutput<List<String>>('eventTypeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    eventTypeIds = registerOutput<List<String>>(
+      'eventTypeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resource = registerOutput<String>('resource');
     status = registerOutput<String?>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<NotificationRuleTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NotificationRuleTarget>(guardedValue, (value) => NotificationRuleTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<NotificationRuleTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NotificationRuleTarget.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [NotificationRule] resource's state with the given [name] and [id].
@@ -454,21 +489,46 @@ class NotificationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codestarnotifications/notificationRule:NotificationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codestarnotifications/notificationRule:NotificationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     detailType = registerOutput<String>('detailType');
-    eventTypeIds = registerOutput<List<String>>('eventTypeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    eventTypeIds = registerOutput<List<String>>(
+      'eventTypeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resource = registerOutput<String>('resource');
     status = registerOutput<String?>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<NotificationRuleTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NotificationRuleTarget>(guardedValue, (value) => NotificationRuleTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<NotificationRuleTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NotificationRuleTarget.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NotificationRule] resource.
@@ -482,13 +542,38 @@ class NotificationRule extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     detailType = registerOutput<String>('detailType');
-    eventTypeIds = registerOutput<List<String>>('eventTypeIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    eventTypeIds = registerOutput<List<String>>(
+      'eventTypeIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resource = registerOutput<String>('resource');
     status = registerOutput<String?>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targets = registerOutput<List<NotificationRuleTarget>?>('targets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NotificationRuleTarget>(guardedValue, (value) => NotificationRuleTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targets = registerOutput<List<NotificationRuleTarget>?>(
+      'targets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NotificationRuleTarget.fromMap),
+      ),
+    );
   }
 }

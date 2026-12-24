@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describe if a cache is Kerberos enabled.
-enum KerberosState implements pulumi.PulumiEnum<String> {
+enum KerberosState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled");
 
-  const KerberosState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KerberosState fromValue(String value) {
-    for (final item in KerberosState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KerberosState value: $value');
-  }
+  static KerberosState fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    _ => throw ArgumentError('Unknown KerberosState value: $value'),
+  };
 }

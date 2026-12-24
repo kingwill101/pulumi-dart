@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NumberNotIn Advanced Filter.
-class NumberNotInAdvancedFilter {
+class const NumberNotInAdvancedFilter({
   /// The field/property in the event based on which you want to filter.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
   /// Expected value is 'NumberNotIn'.
-  final pulumi.Input<String> operatorType;
+  required final pulumi.Input<String> operatorType,
+
   /// The set of filter values.
-  final pulumi.Input<List<double>?>? values;
-
-  /// Creates a new [NumberNotInAdvancedFilter].
-  /// [key] The field/property in the event based on which you want to filter.
-  /// [operatorType] The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
-  /// [values] The set of filter values.
-  const NumberNotInAdvancedFilter({
-    this.key,
-    required this.operatorType,
-    this.values,
-  });
-
+  final pulumi.Input<List<double>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -30,11 +22,17 @@ class NumberNotInAdvancedFilter {
     };
   }
 
-  factory NumberNotInAdvancedFilter.fromMap(Map<String, dynamic> map) {
-    return NumberNotInAdvancedFilter(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operatorType: pulumi.Input.fromValue(map['operatorType'] as String),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      operatorType: pulumi.decodeInput(
+        map['operatorType'],
+        pulumi.decodeString,
+      ),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
     );
   }
 }

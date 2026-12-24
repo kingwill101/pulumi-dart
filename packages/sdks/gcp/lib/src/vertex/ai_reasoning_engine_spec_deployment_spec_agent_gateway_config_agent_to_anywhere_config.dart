@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig {
+class const AiReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig({
   /// Required. The resource name of the Agent Gateway for outbound traffic.
-  final pulumi.Input<String> agentGateway;
-
-  /// Creates a new [AiReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig].
-  /// [agentGateway] Required. The resource name of the Agent Gateway for outbound traffic.
-  const AiReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig({
-    required this.agentGateway,
-  });
-
+  required final pulumi.Input<String> agentGateway,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'agentGateway': agentGateway,
-    };
+    return <String, dynamic>{'agentGateway': agentGateway};
   }
 
-  factory AiReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineSpecDeploymentSpecAgentGatewayConfigAgentToAnywhereConfig(
-      agentGateway: pulumi.Input.fromValue(map['agentGateway'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentGateway: pulumi.decodeInput(
+        map['agentGateway'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

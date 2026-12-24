@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomationRuleCriteriaId {
-  final pulumi.Input<String> comparison;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [AutomationRuleCriteriaId].
-  /// [comparison] Required.
-  /// [value] Required.
-  const AutomationRuleCriteriaId({
-    required this.comparison,
-    required this.value,
-  });
-
+class const AutomationRuleCriteriaId({
+  required final pulumi.Input<String> comparison,
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'comparison': comparison,
-      'value': value,
-    };
+    return <String, dynamic>{'comparison': comparison, 'value': value};
   }
 
-  factory AutomationRuleCriteriaId.fromMap(Map<String, dynamic> map) {
-    return AutomationRuleCriteriaId(
-      comparison: pulumi.Input.fromValue(map['comparison'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comparison: pulumi.decodeInput(map['comparison'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

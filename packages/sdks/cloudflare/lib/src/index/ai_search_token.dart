@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_search_token_args.dart';
 import 'ai_search_token_state.dart';
 
@@ -36,12 +37,12 @@ class AiSearchToken extends pulumi.CustomResource {
     AiSearchTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSearchToken:AiSearchToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['cfApiKey'],
-        ) {
+         'cloudflare:index/aiSearchToken:AiSearchToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['cfApiKey'],
+       ) {
     accountId = registerOutput<String>('accountId');
     cfApiId = registerOutput<String>('cfApiId');
     cfApiKey = registerOutput<String>('cfApiKey', isSecret: true);
@@ -73,11 +74,11 @@ class AiSearchToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSearchToken:AiSearchToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/aiSearchToken:AiSearchToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     cfApiId = registerOutput<String>('cfApiId');
     cfApiKey = registerOutput<String>('cfApiKey', isSecret: true);
@@ -97,7 +98,7 @@ class AiSearchToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['cfApiKey'],
+        additionalSecretOutputs: const ['cfApiKey'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
@@ -109,6 +110,6 @@ class AiSearchToken extends pulumi.CustomResource {
     legacy = registerOutput<bool>('legacy');
     modifiedAt = registerOutput<String>('modifiedAt');
     modifiedBy = registerOutput<String>('modifiedBy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

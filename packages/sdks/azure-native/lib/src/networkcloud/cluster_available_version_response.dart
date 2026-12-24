@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAvailableVersionResponse {
+class const ClusterAvailableVersionResponse({
   /// The last date the version of the platform is supported.
-  final pulumi.Input<String> supportExpiryDate;
+  required final pulumi.Input<String> supportExpiryDate,
+
   /// The version of the cluster to be deployed.
-  final pulumi.Input<String> targetClusterVersion;
-
-  /// Creates a new [ClusterAvailableVersionResponse].
-  /// [supportExpiryDate] The last date the version of the platform is supported.
-  /// [targetClusterVersion] The version of the cluster to be deployed.
-  const ClusterAvailableVersionResponse({
-    required this.supportExpiryDate,
-    required this.targetClusterVersion,
-  });
-
+  required final pulumi.Input<String> targetClusterVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'supportExpiryDate': supportExpiryDate,
@@ -23,10 +16,16 @@ class ClusterAvailableVersionResponse {
     };
   }
 
-  factory ClusterAvailableVersionResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterAvailableVersionResponse(
-      supportExpiryDate: pulumi.Input.fromValue(map['supportExpiryDate'] as String),
-      targetClusterVersion: pulumi.Input.fromValue(map['targetClusterVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      supportExpiryDate: pulumi.decodeInput(
+        map['supportExpiryDate'],
+        pulumi.decodeString,
+      ),
+      targetClusterVersion: pulumi.decodeInput(
+        map['targetClusterVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

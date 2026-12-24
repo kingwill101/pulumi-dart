@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a managed rule group override setting.
-class ManagedRuleOverrideResponse {
+class const ManagedRuleOverrideResponse({
   /// Describes the override action to be applied when rule matches.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// Describes if the managed rule is in enabled or disabled state. Defaults to Disabled if not specified.
-  final pulumi.Input<String?>? enabledState;
+  final pulumi.Input<String?>? enabledState,
+
   /// Identifier for the managed rule.
-  final pulumi.Input<String> ruleId;
-
-  /// Creates a new [ManagedRuleOverrideResponse].
-  /// [action] Describes the override action to be applied when rule matches.
-  /// [enabledState] Describes if the managed rule is in enabled or disabled state. Defaults to Disabled if not specified.
-  /// [ruleId] Identifier for the managed rule.
-  const ManagedRuleOverrideResponse({
-    this.action,
-    this.enabledState,
-    required this.ruleId,
-  });
-
+  required final pulumi.Input<String> ruleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -29,11 +21,14 @@ class ManagedRuleOverrideResponse {
     };
   }
 
-  factory ManagedRuleOverrideResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedRuleOverrideResponse(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabledState: (() { final guardedValue = map['enabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      enabledState: pulumi.decodeOptionalInput(
+        map['enabledState'],
+        pulumi.decodeString,
+      ),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
     );
   }
 }

@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties for Create or Update request for SqlDedicatedGatewayServiceResource
-class SqlDedicatedGatewayServiceResourceCreateUpdateProperties {
+class const SqlDedicatedGatewayServiceResourceCreateUpdateProperties({
   /// DedicatedGatewayType for the service.
-  final pulumi.Input<dynamic>? dedicatedGatewayType;
+  final pulumi.Input<dynamic>? dedicatedGatewayType,
+
   /// Instance count for the service.
-  final pulumi.Input<int?>? instanceCount;
+  final pulumi.Input<int?>? instanceCount,
+
   /// Instance type for the service.
-  final pulumi.Input<dynamic>? instanceSize;
+  final pulumi.Input<dynamic>? instanceSize,
+
   /// ServiceType for the service.
   /// Expected value is 'SqlDedicatedGateway'.
-  final pulumi.Input<String> serviceType;
-
-  /// Creates a new [SqlDedicatedGatewayServiceResourceCreateUpdateProperties].
-  /// [dedicatedGatewayType] DedicatedGatewayType for the service.
-  /// [instanceCount] Instance count for the service.
-  /// [instanceSize] Instance type for the service.
-  /// [serviceType] ServiceType for the service.
-  const SqlDedicatedGatewayServiceResourceCreateUpdateProperties({
-    this.dedicatedGatewayType,
-    this.instanceCount,
-    this.instanceSize,
-    required this.serviceType,
-  });
-
+  required final pulumi.Input<String> serviceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dedicatedGatewayType': ?dedicatedGatewayType,
@@ -35,12 +26,21 @@ class SqlDedicatedGatewayServiceResourceCreateUpdateProperties {
     };
   }
 
-  factory SqlDedicatedGatewayServiceResourceCreateUpdateProperties.fromMap(Map<String, dynamic> map) {
-    return SqlDedicatedGatewayServiceResourceCreateUpdateProperties(
-      dedicatedGatewayType: (() { final guardedValue = map['dedicatedGatewayType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceSize: (() { final guardedValue = map['instanceSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serviceType: pulumi.Input.fromValue(map['serviceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dedicatedGatewayType: pulumi.decodeOptionalInput(
+        map['dedicatedGatewayType'],
+        (value) => value,
+      ),
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      instanceSize: pulumi.decodeOptionalInput(
+        map['instanceSize'],
+        (value) => value,
+      ),
+      serviceType: pulumi.decodeInput(map['serviceType'], pulumi.decodeString),
     );
   }
 }

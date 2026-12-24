@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LocationFsxWindows.
 /// {@endtemplate}
 /// {@macro pulumi_datasync_location_fsx_windows_location_fsx_windows_args_doc}
-class LocationFsxWindowsArgs {
+class const LocationFsxWindowsArgs({
   /// The name of the Windows domain that the FSx for Windows server belongs to.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// ARN for the FSx for Windows file system.
-  final pulumi.Input<String> fsxFilesystemArn;
+  required final pulumi.Input<String> fsxFilesystemArn,
+
   /// The password of the user who has the permissions to access files and folders in the FSx for Windows file system.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARNs of the security groups that are to use to configure the FSx for Windows file system.
-  final pulumi.Input<List<String>> securityGroupArns;
+  required final pulumi.Input<List<String>> securityGroupArns,
+
   /// Subdirectory to perform actions as source or destination.
-  final pulumi.Input<String?>? subdirectory;
+  final pulumi.Input<String?>? subdirectory,
+
   /// Key-value pairs of resource tags to assign to the DataSync Location. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The user who has the permissions to access files and folders in the FSx for Windows file system.
-  final pulumi.Input<String> user;
-
-  /// Creates a new [LocationFsxWindowsArgs].
-  /// [domain] The name of the Windows domain that the FSx for Windows server belongs to.
-  /// [fsxFilesystemArn] ARN for the FSx for Windows file system.
-  /// [password] The password of the user who has the permissions to access files and folders in the FSx for Windows file system.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroupArns] ARNs of the security groups that are to use to configure the FSx for Windows file system.
-  /// [subdirectory] Subdirectory to perform actions as source or destination.
-  /// [tags] Key-value pairs of resource tags to assign to the DataSync Location. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [user] The user who has the permissions to access files and folders in the FSx for Windows file system.
-  const LocationFsxWindowsArgs({
-    this.domain,
-    required this.fsxFilesystemArn,
-    required this.password,
-    this.region,
-    required this.securityGroupArns,
-    this.subdirectory,
-    this.tags,
-    required this.user,
-  });
-
+  required final pulumi.Input<String> user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': ?domain,
@@ -57,16 +44,28 @@ class LocationFsxWindowsArgs {
     };
   }
 
-  factory LocationFsxWindowsArgs.fromMap(Map<String, dynamic> map) {
-    return LocationFsxWindowsArgs(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fsxFilesystemArn: pulumi.Input.fromValue(map['fsxFilesystemArn'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupArns: pulumi.Input.fromValue((map['securityGroupArns'] as List).cast<String>()),
-      subdirectory: (() { final guardedValue = map['subdirectory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      user: pulumi.Input.fromValue(map['user'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      fsxFilesystemArn: pulumi.decodeInput(
+        map['fsxFilesystemArn'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroupArns: pulumi.decodeInput(
+        map['securityGroupArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subdirectory: pulumi.decodeOptionalInput(
+        map['subdirectory'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      user: pulumi.decodeInput(map['user'], pulumi.decodeString),
     );
   }
 }

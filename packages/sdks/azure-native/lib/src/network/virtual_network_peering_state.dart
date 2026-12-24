@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the virtual network peering.
-enum VirtualNetworkPeeringState implements pulumi.PulumiEnum<String> {
+enum VirtualNetworkPeeringState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInitiated("Initiated"),
   valueConnected("Connected"),
   valueDisconnected("Disconnected");
 
-  const VirtualNetworkPeeringState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VirtualNetworkPeeringState fromValue(String value) {
-    for (final item in VirtualNetworkPeeringState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VirtualNetworkPeeringState value: $value');
-  }
+  static VirtualNetworkPeeringState fromValue(String value) => switch (value) {
+    "Initiated" => .valueInitiated,
+    "Connected" => .valueConnected,
+    "Disconnected" => .valueDisconnected,
+    _ => throw ArgumentError(
+      'Unknown VirtualNetworkPeeringState value: $value',
+    ),
+  };
 }

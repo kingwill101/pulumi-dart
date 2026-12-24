@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CaPoolIssuancePolicyAllowedKeyTypeEllipticCurve {
+class const CaPoolIssuancePolicyAllowedKeyTypeEllipticCurve({
   /// The algorithm used.
   /// Possible values are: `ECDSA_P256`, `ECDSA_P384`, `EDDSA_25519`.
-  final pulumi.Input<String> signatureAlgorithm;
-
-  /// Creates a new [CaPoolIssuancePolicyAllowedKeyTypeEllipticCurve].
-  /// [signatureAlgorithm] The algorithm used.
-  const CaPoolIssuancePolicyAllowedKeyTypeEllipticCurve({
-    required this.signatureAlgorithm,
-  });
-
+  required final pulumi.Input<String> signatureAlgorithm,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'signatureAlgorithm': signatureAlgorithm,
-    };
+    return <String, dynamic>{'signatureAlgorithm': signatureAlgorithm};
   }
 
-  factory CaPoolIssuancePolicyAllowedKeyTypeEllipticCurve.fromMap(Map<String, dynamic> map) {
-    return CaPoolIssuancePolicyAllowedKeyTypeEllipticCurve(
-      signatureAlgorithm: pulumi.Input.fromValue(map['signatureAlgorithm'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      signatureAlgorithm: pulumi.decodeInput(
+        map['signatureAlgorithm'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

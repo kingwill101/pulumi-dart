@@ -6,31 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppScmAllowedSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_scm_allowed_slot_args_doc}
-class WebAppScmAllowedSlotArgs {
+class const WebAppScmAllowedSlotArgs({
   /// &lt;code&gt;true&lt;/code&gt; to allow access to a publishing method; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  final pulumi.Input<bool> allow;
+  required final pulumi.Input<bool> allow,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [WebAppScmAllowedSlotArgs].
-  /// [allow] &lt;code&gt;true&lt;/code&gt; to allow access to a publishing method; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Required.
-  const WebAppScmAllowedSlotArgs({
-    required this.allow,
-    this.kind,
-    required this.name,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allow': allow,
@@ -41,13 +30,16 @@ class WebAppScmAllowedSlotArgs {
     };
   }
 
-  factory WebAppScmAllowedSlotArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppScmAllowedSlotArgs(
-      allow: pulumi.Input.fromValue(map['allow'] as bool),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allow: pulumi.decodeInput(map['allow'], pulumi.decodeBool),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

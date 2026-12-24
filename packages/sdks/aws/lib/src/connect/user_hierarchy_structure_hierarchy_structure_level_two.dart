@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserHierarchyStructureHierarchyStructureLevelTwo {
+class const UserHierarchyStructureHierarchyStructureLevelTwo({
   /// The ARN of the hierarchy level.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// The identifier of the hierarchy level.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the user hierarchy level. Must not be more than 50 characters.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [UserHierarchyStructureHierarchyStructureLevelTwo].
-  /// [arn] The ARN of the hierarchy level.
-  /// [id] The identifier of the hierarchy level.
-  /// [name] The name of the user hierarchy level. Must not be more than 50 characters.
-  const UserHierarchyStructureHierarchyStructureLevelTwo({
-    this.arn,
-    this.id,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': ?arn,
-      'id': ?id,
-      'name': name,
-    };
+    return <String, dynamic>{'arn': ?arn, 'id': ?id, 'name': name};
   }
 
-  factory UserHierarchyStructureHierarchyStructureLevelTwo.fromMap(Map<String, dynamic> map) {
-    return UserHierarchyStructureHierarchyStructureLevelTwo(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

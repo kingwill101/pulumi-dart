@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_broker_args.dart';
 import 'get_broker_authentication_args.dart';
 import 'get_broker_authentication_result.dart';
@@ -46,11 +47,13 @@ pulumi.Output<GetBrokerResult> getBrokerOutput(
   GetBrokerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getBroker',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getBroker',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerResult.fromMap);
 }
 
 /// Get a BrokerAuthenticationResource
@@ -75,11 +78,13 @@ pulumi.Output<GetBrokerAuthenticationResult> getBrokerAuthenticationOutput(
   GetBrokerAuthenticationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getBrokerAuthentication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerAuthenticationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getBrokerAuthentication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerAuthenticationResult.fromMap);
 }
 
 /// Get a BrokerAuthorizationResource
@@ -104,11 +109,13 @@ pulumi.Output<GetBrokerAuthorizationResult> getBrokerAuthorizationOutput(
   GetBrokerAuthorizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getBrokerAuthorization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerAuthorizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getBrokerAuthorization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerAuthorizationResult.fromMap);
 }
 
 /// Get a BrokerListenerResource
@@ -133,11 +140,13 @@ pulumi.Output<GetBrokerListenerResult> getBrokerListenerOutput(
   GetBrokerListenerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getBrokerListener',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrokerListenerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getBrokerListener',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrokerListenerResult.fromMap);
 }
 
 /// Get a DataLakeConnectorResource
@@ -162,11 +171,13 @@ pulumi.Output<GetDataLakeConnectorResult> getDataLakeConnectorOutput(
   GetDataLakeConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getDataLakeConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataLakeConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getDataLakeConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataLakeConnectorResult.fromMap);
 }
 
 /// Get a DataLakeTopicMapResource
@@ -187,15 +198,18 @@ Future<GetDataLakeConnectorTopicMapResult> getDataLakeConnectorTopicMap(
   return GetDataLakeConnectorTopicMapResult.fromMap(result);
 }
 
-pulumi.Output<GetDataLakeConnectorTopicMapResult> getDataLakeConnectorTopicMapOutput(
+pulumi.Output<GetDataLakeConnectorTopicMapResult>
+getDataLakeConnectorTopicMapOutput(
   GetDataLakeConnectorTopicMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getDataLakeConnectorTopicMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataLakeConnectorTopicMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getDataLakeConnectorTopicMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataLakeConnectorTopicMapResult.fromMap);
 }
 
 /// Get a DiagnosticServiceResource
@@ -220,11 +234,13 @@ pulumi.Output<GetDiagnosticServiceResult> getDiagnosticServiceOutput(
   GetDiagnosticServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getDiagnosticService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiagnosticServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getDiagnosticService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiagnosticServiceResult.fromMap);
 }
 
 /// Get a KafkaConnectorResource
@@ -249,11 +265,13 @@ pulumi.Output<GetKafkaConnectorResult> getKafkaConnectorOutput(
   GetKafkaConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getKafkaConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKafkaConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getKafkaConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKafkaConnectorResult.fromMap);
 }
 
 /// Get a KafkaTopicMapResource
@@ -278,11 +296,13 @@ pulumi.Output<GetKafkaConnectorTopicMapResult> getKafkaConnectorTopicMapOutput(
   GetKafkaConnectorTopicMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getKafkaConnectorTopicMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKafkaConnectorTopicMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getKafkaConnectorTopicMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKafkaConnectorTopicMapResult.fromMap);
 }
 
 /// Get a MqResource
@@ -307,11 +327,13 @@ pulumi.Output<GetMqResult> getMqOutput(
   GetMqArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getMq',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMqResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getMq',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMqResult.fromMap);
 }
 
 /// Get a MqttBridgeConnectorResource
@@ -336,11 +358,13 @@ pulumi.Output<GetMqttBridgeConnectorResult> getMqttBridgeConnectorOutput(
   GetMqttBridgeConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getMqttBridgeConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMqttBridgeConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getMqttBridgeConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMqttBridgeConnectorResult.fromMap);
 }
 
 /// Get a MqttBridgeTopicMapResource
@@ -365,9 +389,11 @@ pulumi.Output<GetMqttBridgeTopicMapResult> getMqttBridgeTopicMapOutput(
   GetMqttBridgeTopicMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:iotoperationsmq:getMqttBridgeTopicMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMqttBridgeTopicMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:iotoperationsmq:getMqttBridgeTopicMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMqttBridgeTopicMapResult.fromMap);
 }

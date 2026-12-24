@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'control_project_intelligence_config_args.dart';
 import 'control_project_intelligence_config_effective_intelligence_config.dart';
 import 'control_project_intelligence_config_filter.dart';
@@ -202,17 +203,26 @@ import 'control_project_intelligence_config_trial_config.dart';
 class ControlProjectIntelligenceConfig extends pulumi.CustomResource {
   /// Edition configuration of the Storage Intelligence resource. Valid values are INHERIT, TRIAL, DISABLED and STANDARD.
   late final pulumi.Output<String> editionConfig;
+
   /// The Intelligence config that is effective for the resource.
   /// Structure is documented below.
-  late final pulumi.Output<List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>> effectiveIntelligenceConfigs;
+  late final pulumi.Output<
+    List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>
+  >
+  effectiveIntelligenceConfigs;
+
   /// Filter over location and bucket using include or exclude semantics. Resources that match the include or exclude filter are exclusively included or excluded from the Storage Intelligence plan.
   /// Structure is documented below.
   late final pulumi.Output<ControlProjectIntelligenceConfigFilter?> filter;
+
   /// Identifier of the GCP project. For GCP project, this field can be project name or project number.
   late final pulumi.Output<String> name;
+
   /// The trial configuration of the Storage Intelligence resource.
   /// Structure is documented below.
-  late final pulumi.Output<List<ControlProjectIntelligenceConfigTrialConfig>> trialConfigs;
+  late final pulumi.Output<List<ControlProjectIntelligenceConfigTrialConfig>>
+  trialConfigs;
+
   /// The time at which the Storage Intelligence Config resource is last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -225,16 +235,45 @@ class ControlProjectIntelligenceConfig extends pulumi.CustomResource {
     ControlProjectIntelligenceConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/controlProjectIntelligenceConfig:ControlProjectIntelligenceConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/controlProjectIntelligenceConfig:ControlProjectIntelligenceConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     editionConfig = registerOutput<String>('editionConfig');
-    effectiveIntelligenceConfigs = registerOutput<List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>>('effectiveIntelligenceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>(guardedValue, (value) => ControlProjectIntelligenceConfigEffectiveIntelligenceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    filter = registerOutput<ControlProjectIntelligenceConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectIntelligenceConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveIntelligenceConfigs =
+        registerOutput<
+          List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>
+        >(
+          'effectiveIntelligenceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlProjectIntelligenceConfigEffectiveIntelligenceConfig
+                  .fromMap,
+            ),
+          ),
+        );
+    filter = registerOutput<ControlProjectIntelligenceConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlProjectIntelligenceConfigFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    trialConfigs = registerOutput<List<ControlProjectIntelligenceConfigTrialConfig>>('trialConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlProjectIntelligenceConfigTrialConfig>(guardedValue, (value) => ControlProjectIntelligenceConfigTrialConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trialConfigs =
+        registerOutput<List<ControlProjectIntelligenceConfigTrialConfig>>(
+          'trialConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlProjectIntelligenceConfigTrialConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -257,16 +296,45 @@ class ControlProjectIntelligenceConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/controlProjectIntelligenceConfig:ControlProjectIntelligenceConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/controlProjectIntelligenceConfig:ControlProjectIntelligenceConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editionConfig = registerOutput<String>('editionConfig');
-    effectiveIntelligenceConfigs = registerOutput<List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>>('effectiveIntelligenceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>(guardedValue, (value) => ControlProjectIntelligenceConfigEffectiveIntelligenceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    filter = registerOutput<ControlProjectIntelligenceConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectIntelligenceConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveIntelligenceConfigs =
+        registerOutput<
+          List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>
+        >(
+          'effectiveIntelligenceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlProjectIntelligenceConfigEffectiveIntelligenceConfig
+                  .fromMap,
+            ),
+          ),
+        );
+    filter = registerOutput<ControlProjectIntelligenceConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlProjectIntelligenceConfigFilter.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    trialConfigs = registerOutput<List<ControlProjectIntelligenceConfigTrialConfig>>('trialConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlProjectIntelligenceConfigTrialConfig>(guardedValue, (value) => ControlProjectIntelligenceConfigTrialConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    trialConfigs =
+        registerOutput<List<ControlProjectIntelligenceConfigTrialConfig>>(
+          'trialConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlProjectIntelligenceConfigTrialConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -280,10 +348,39 @@ class ControlProjectIntelligenceConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     editionConfig = registerOutput<String>('editionConfig');
-    effectiveIntelligenceConfigs = registerOutput<List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>>('effectiveIntelligenceConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>(guardedValue, (value) => ControlProjectIntelligenceConfigEffectiveIntelligenceConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    filter = registerOutput<ControlProjectIntelligenceConfigFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ControlProjectIntelligenceConfigFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    trialConfigs = registerOutput<List<ControlProjectIntelligenceConfigTrialConfig>>('trialConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ControlProjectIntelligenceConfigTrialConfig>(guardedValue, (value) => ControlProjectIntelligenceConfigTrialConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveIntelligenceConfigs =
+        registerOutput<
+          List<ControlProjectIntelligenceConfigEffectiveIntelligenceConfig>
+        >(
+          'effectiveIntelligenceConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlProjectIntelligenceConfigEffectiveIntelligenceConfig
+                  .fromMap,
+            ),
+          ),
+        );
+    filter = registerOutput<ControlProjectIntelligenceConfigFilter?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ControlProjectIntelligenceConfigFilter.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    trialConfigs =
+        registerOutput<List<ControlProjectIntelligenceConfigTrialConfig>>(
+          'trialConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ControlProjectIntelligenceConfigTrialConfig.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of column in sync group table.
-class SyncGroupSchemaTableColumnResponse {
+class const SyncGroupSchemaTableColumnResponse({
   /// Data size of the column.
-  final pulumi.Input<String?>? dataSize;
+  final pulumi.Input<String?>? dataSize,
+
   /// Data type of the column.
-  final pulumi.Input<String?>? dataType;
+  final pulumi.Input<String?>? dataType,
+
   /// Quoted name of sync group table column.
-  final pulumi.Input<String?>? quotedName;
-
-  /// Creates a new [SyncGroupSchemaTableColumnResponse].
-  /// [dataSize] Data size of the column.
-  /// [dataType] Data type of the column.
-  /// [quotedName] Quoted name of sync group table column.
-  const SyncGroupSchemaTableColumnResponse({
-    this.dataSize,
-    this.dataType,
-    this.quotedName,
-  });
-
+  final pulumi.Input<String?>? quotedName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataSize': ?dataSize,
@@ -29,11 +21,20 @@ class SyncGroupSchemaTableColumnResponse {
     };
   }
 
-  factory SyncGroupSchemaTableColumnResponse.fromMap(Map<String, dynamic> map) {
-    return SyncGroupSchemaTableColumnResponse(
-      dataSize: (() { final guardedValue = map['dataSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      quotedName: (() { final guardedValue = map['quotedName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSize: pulumi.decodeOptionalInput(
+        map['dataSize'],
+        pulumi.decodeString,
+      ),
+      dataType: pulumi.decodeOptionalInput(
+        map['dataType'],
+        pulumi.decodeString,
+      ),
+      quotedName: pulumi.decodeOptionalInput(
+        map['quotedName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

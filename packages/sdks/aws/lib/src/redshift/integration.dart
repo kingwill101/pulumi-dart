@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_args.dart';
 import 'integration_state.dart';
 import 'integration_timeouts.dart';
@@ -877,26 +878,35 @@ class Integration extends pulumi.CustomResource {
   /// For more information, see the [User Guide](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context).
   /// You can only include this parameter if you specify the `kmsKeyId` parameter.
   late final pulumi.Output<Map<String, String>?> additionalEncryptionContext;
+
   /// ARN of the Integration.
   late final pulumi.Output<String> arn;
+
   /// Description of the integration.
   late final pulumi.Output<String?> description;
+
   /// Name of the integration.
   late final pulumi.Output<String> integrationName;
+
   /// KMS key identifier for the key to use to encrypt the integration.
   /// If you don't specify an encryption key, Redshift uses a default AWS owned key.
   /// You can only include this parameter if `sourceArn` references a DynamoDB table.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the database to use as the source for replication. You can specify a DynamoDB table or an S3 bucket.
   late final pulumi.Output<String> sourceArn;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// For more detailed documentation about each argument, refer to the [AWS official documentation](https://docs.aws.amazon.com/cli/latest/reference/redshift/create-integration.html).
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of the Redshift data warehouse to use as the target for replication.
   ///
   /// The following arguments are optional:
@@ -912,22 +922,44 @@ class Integration extends pulumi.CustomResource {
     IntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/integration:Integration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'aws:redshift/integration:Integration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     integrationName = registerOutput<String>('integrationName');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     region = registerOutput<String>('region');
     sourceArn = registerOutput<String>('sourceArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
-    timeouts = registerOutput<IntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<IntegrationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IntegrationTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Integration] resource's state with the given [name] and [id].
@@ -949,22 +981,44 @@ class Integration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/integration:Integration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'aws:redshift/integration:Integration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     integrationName = registerOutput<String>('integrationName');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     region = registerOutput<String>('region');
     sourceArn = registerOutput<String>('sourceArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
-    timeouts = registerOutput<IntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<IntegrationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IntegrationTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Integration] resource.
@@ -976,16 +1030,38 @@ class Integration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     integrationName = registerOutput<String>('integrationName');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     region = registerOutput<String>('region');
     sourceArn = registerOutput<String>('sourceArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
-    timeouts = registerOutput<IntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<IntegrationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IntegrationTimeouts.fromMap),
+    );
   }
 }

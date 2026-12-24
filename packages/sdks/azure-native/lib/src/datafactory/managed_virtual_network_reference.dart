@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed Virtual Network reference type.
-class ManagedVirtualNetworkReference {
+class const ManagedVirtualNetworkReference({
   /// Reference ManagedVirtualNetwork name.
-  final pulumi.Input<String> referenceName;
+  required final pulumi.Input<String> referenceName,
+
   /// Managed Virtual Network reference type.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [ManagedVirtualNetworkReference].
-  /// [referenceName] Reference ManagedVirtualNetwork name.
-  /// [type] Managed Virtual Network reference type.
-  const ManagedVirtualNetworkReference({
-    required this.referenceName,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'referenceName': referenceName,
-      'type': type,
-    };
+    return <String, dynamic>{'referenceName': referenceName, 'type': type};
   }
 
-  factory ManagedVirtualNetworkReference.fromMap(Map<String, dynamic> map) {
-    return ManagedVirtualNetworkReference(
-      referenceName: pulumi.Input.fromValue(map['referenceName'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referenceName: pulumi.decodeInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

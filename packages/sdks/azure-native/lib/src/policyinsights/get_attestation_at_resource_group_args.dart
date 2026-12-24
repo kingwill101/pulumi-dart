@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttestationAtResourceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_policyinsights_get_attestation_at_resource_group_args_doc}
-class GetAttestationAtResourceGroupArgs {
+class const GetAttestationAtResourceGroupArgs({
   /// The name of the attestation.
-  final pulumi.Input<String> attestationName;
+  required final pulumi.Input<String> attestationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAttestationAtResourceGroupArgs].
-  /// [attestationName] The name of the attestation.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAttestationAtResourceGroupArgs({
-    required this.attestationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attestationName': attestationName,
@@ -27,10 +20,16 @@ class GetAttestationAtResourceGroupArgs {
     };
   }
 
-  factory GetAttestationAtResourceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttestationAtResourceGroupArgs(
-      attestationName: pulumi.Input.fromValue(map['attestationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestationName: pulumi.decodeInput(
+        map['attestationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

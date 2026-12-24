@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Set to a specific value (value is converted to fit the target data type)
-class AssignSpecificValue {
+class const AssignSpecificValue({
   /// Specific value to be assigned
-  final pulumi.Input<String> value;
-
-  /// Creates a new [AssignSpecificValue].
-  /// [value] Specific value to be assigned
-  const AssignSpecificValue({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory AssignSpecificValue.fromMap(Map<String, dynamic> map) {
-    return AssignSpecificValue(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

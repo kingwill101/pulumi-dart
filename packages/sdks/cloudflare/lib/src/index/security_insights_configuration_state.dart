@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SecurityInsightsConfiguration resources.
-class SecurityInsightsConfigurationState {
+class const SecurityInsightsConfigurationState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Enable or disable scans for the account.
-  final pulumi.Input<bool?>? scansEnabled;
-
-  /// Creates a new [SecurityInsightsConfigurationState].
-  /// [accountId] Identifier.
-  /// [scansEnabled] Enable or disable scans for the account.
-  const SecurityInsightsConfigurationState({
-    this.accountId,
-    this.scansEnabled,
-  });
-
+  final pulumi.Input<bool?>? scansEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -24,10 +17,16 @@ class SecurityInsightsConfigurationState {
     };
   }
 
-  factory SecurityInsightsConfigurationState.fromMap(Map<String, dynamic> map) {
-    return SecurityInsightsConfigurationState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scansEnabled: (() { final guardedValue = map['scansEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      scansEnabled: pulumi.decodeOptionalInput(
+        map['scansEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

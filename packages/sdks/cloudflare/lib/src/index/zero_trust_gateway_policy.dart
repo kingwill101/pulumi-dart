@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_gateway_policy_args.dart';
 import 'zero_trust_gateway_policy_expiration.dart';
 import 'zero_trust_gateway_policy_rule_settings.dart';
@@ -1067,43 +1068,61 @@ import 'zero_trust_gateway_policy_state.dart';
 class ZeroTrustGatewayPolicy extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Specify the action to perform when the associated traffic, identity, and device posture expressions either absent or evaluate to `true`.
   /// Available values: "on", "off", "allow", "block", "scan", "noscan", "safesearch", "ytrestricted", "isolate", "noisolate", "override", "l4Override", "egress", "resolve", "quarantine", "redirect", "forward".
   late final pulumi.Output<String> action;
   late final pulumi.Output<String> createdAt;
+
   /// Indicate the date of deletion, if any.
   late final pulumi.Output<String> deletedAt;
+
   /// Specify the rule description.
   late final pulumi.Output<String> description;
+
   /// Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   late final pulumi.Output<String> devicePosture;
+
   /// Specify whether the rule is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
   late final pulumi.Output<ZeroTrustGatewayPolicyExpiration?> expiration;
+
   /// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
   late final pulumi.Output<List<String>> filters;
+
   /// Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   late final pulumi.Output<String> identity;
+
   /// Specify the rule name.
   late final pulumi.Output<String> name;
+
   /// Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to Order of enforcement to manage precedence via Terraform.
   late final pulumi.Output<int> precedence;
+
   /// Indicate that this rule is shared via the Orgs API and read only.
   late final pulumi.Output<bool> readOnly;
+
   /// Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
   late final pulumi.Output<ZeroTrustGatewayPolicyRuleSettings?> ruleSettings;
+
   /// Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
   late final pulumi.Output<ZeroTrustGatewayPolicySchedule?> schedule;
+
   /// Indicate that this rule is sharable via the Orgs API.
   late final pulumi.Output<bool> sharable;
+
   /// Provide the account tag of the account that created the rule.
   late final pulumi.Output<String> sourceAccount;
+
   /// Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   late final pulumi.Output<String> traffic;
   late final pulumi.Output<String> updatedAt;
+
   /// Indicate the version number of the rule(read-only).
   late final pulumi.Output<int> version;
+
   /// Indicate a warning for a misconfigured rule, if any.
   late final pulumi.Output<String> warningStatus;
 
@@ -1116,11 +1135,11 @@ class ZeroTrustGatewayPolicy extends pulumi.CustomResource {
     ZeroTrustGatewayPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayPolicy:ZeroTrustGatewayPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustGatewayPolicy:ZeroTrustGatewayPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     action = registerOutput<String>('action');
     createdAt = registerOutput<String>('createdAt');
@@ -1128,14 +1147,38 @@ class ZeroTrustGatewayPolicy extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     devicePosture = registerOutput<String>('devicePosture');
     enabled = registerOutput<bool>('enabled');
-    expiration = registerOutput<ZeroTrustGatewayPolicyExpiration?>('expiration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicyExpiration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filters = registerOutput<List<String>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expiration = registerOutput<ZeroTrustGatewayPolicyExpiration?>(
+      'expiration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicyExpiration.fromMap,
+      ),
+    );
+    filters = registerOutput<List<String>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identity = registerOutput<String>('identity');
     this.name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     readOnly = registerOutput<bool>('readOnly');
-    ruleSettings = registerOutput<ZeroTrustGatewayPolicyRuleSettings?>('ruleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicyRuleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<ZeroTrustGatewayPolicySchedule?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicySchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSettings = registerOutput<ZeroTrustGatewayPolicyRuleSettings?>(
+      'ruleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicyRuleSettings.fromMap,
+      ),
+    );
+    schedule = registerOutput<ZeroTrustGatewayPolicySchedule?>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicySchedule.fromMap,
+      ),
+    );
     sharable = registerOutput<bool>('sharable');
     sourceAccount = registerOutput<String>('sourceAccount');
     traffic = registerOutput<String>('traffic');
@@ -1163,11 +1206,11 @@ class ZeroTrustGatewayPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayPolicy:ZeroTrustGatewayPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustGatewayPolicy:ZeroTrustGatewayPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     action = registerOutput<String>('action');
     createdAt = registerOutput<String>('createdAt');
@@ -1175,14 +1218,38 @@ class ZeroTrustGatewayPolicy extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     devicePosture = registerOutput<String>('devicePosture');
     enabled = registerOutput<bool>('enabled');
-    expiration = registerOutput<ZeroTrustGatewayPolicyExpiration?>('expiration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicyExpiration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filters = registerOutput<List<String>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expiration = registerOutput<ZeroTrustGatewayPolicyExpiration?>(
+      'expiration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicyExpiration.fromMap,
+      ),
+    );
+    filters = registerOutput<List<String>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identity = registerOutput<String>('identity');
     this.name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     readOnly = registerOutput<bool>('readOnly');
-    ruleSettings = registerOutput<ZeroTrustGatewayPolicyRuleSettings?>('ruleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicyRuleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<ZeroTrustGatewayPolicySchedule?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicySchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSettings = registerOutput<ZeroTrustGatewayPolicyRuleSettings?>(
+      'ruleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicyRuleSettings.fromMap,
+      ),
+    );
+    schedule = registerOutput<ZeroTrustGatewayPolicySchedule?>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicySchedule.fromMap,
+      ),
+    );
     sharable = registerOutput<bool>('sharable');
     sourceAccount = registerOutput<String>('sourceAccount');
     traffic = registerOutput<String>('traffic');
@@ -1207,14 +1274,38 @@ class ZeroTrustGatewayPolicy extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     devicePosture = registerOutput<String>('devicePosture');
     enabled = registerOutput<bool>('enabled');
-    expiration = registerOutput<ZeroTrustGatewayPolicyExpiration?>('expiration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicyExpiration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filters = registerOutput<List<String>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expiration = registerOutput<ZeroTrustGatewayPolicyExpiration?>(
+      'expiration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicyExpiration.fromMap,
+      ),
+    );
+    filters = registerOutput<List<String>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identity = registerOutput<String>('identity');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     readOnly = registerOutput<bool>('readOnly');
-    ruleSettings = registerOutput<ZeroTrustGatewayPolicyRuleSettings?>('ruleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicyRuleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<ZeroTrustGatewayPolicySchedule?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustGatewayPolicySchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSettings = registerOutput<ZeroTrustGatewayPolicyRuleSettings?>(
+      'ruleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicyRuleSettings.fromMap,
+      ),
+    );
+    schedule = registerOutput<ZeroTrustGatewayPolicySchedule?>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustGatewayPolicySchedule.fromMap,
+      ),
+    );
     sharable = registerOutput<bool>('sharable');
     sourceAccount = registerOutput<String>('sourceAccount');
     traffic = registerOutput<String>('traffic');

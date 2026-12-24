@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceParametersDatabricks {
+class const DataSourceParametersDatabricks({
   /// Host name of the Databricks data source.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// Port for the Databricks data source.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// HTTP path of the Databricks data source.
-  final pulumi.Input<String> sqlEndpointPath;
-
-  /// Creates a new [DataSourceParametersDatabricks].
-  /// [host] Host name of the Databricks data source.
-  /// [port] Port for the Databricks data source.
-  /// [sqlEndpointPath] HTTP path of the Databricks data source.
-  const DataSourceParametersDatabricks({
-    required this.host,
-    required this.port,
-    required this.sqlEndpointPath,
-  });
-
+  required final pulumi.Input<String> sqlEndpointPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': host,
@@ -28,11 +20,14 @@ class DataSourceParametersDatabricks {
     };
   }
 
-  factory DataSourceParametersDatabricks.fromMap(Map<String, dynamic> map) {
-    return DataSourceParametersDatabricks(
-      host: pulumi.Input.fromValue(map['host'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      sqlEndpointPath: pulumi.Input.fromValue(map['sqlEndpointPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      sqlEndpointPath: pulumi.decodeInput(
+        map['sqlEndpointPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

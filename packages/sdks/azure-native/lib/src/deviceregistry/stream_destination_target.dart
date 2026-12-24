@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target destination.
-enum StreamDestinationTarget implements pulumi.PulumiEnum<String> {
+enum StreamDestinationTarget(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   mqtt("Mqtt"),
   storage("Storage");
 
-  const StreamDestinationTarget(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StreamDestinationTarget fromValue(String value) {
-    for (final item in StreamDestinationTarget.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StreamDestinationTarget value: $value');
-  }
+  static StreamDestinationTarget fromValue(String value) => switch (value) {
+    "Mqtt" => .mqtt,
+    "Storage" => .storage,
+    _ => throw ArgumentError('Unknown StreamDestinationTarget value: $value'),
+  };
 }

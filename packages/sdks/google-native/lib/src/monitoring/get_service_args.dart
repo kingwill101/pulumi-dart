@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_v3_get_service_args_doc}
-class GetServiceArgs {
-  final pulumi.Input<String> serviceId;
-  final pulumi.Input<String> v3Id;
-  final pulumi.Input<String> v3Id1;
-
-  /// Creates a new [GetServiceArgs].
-  /// [serviceId] Required.
-  /// [v3Id] Required.
-  /// [v3Id1] Required.
-  const GetServiceArgs({
-    required this.serviceId,
-    required this.v3Id,
-    required this.v3Id1,
-  });
-
+class const GetServiceArgs({
+  required final pulumi.Input<String> serviceId,
+  required final pulumi.Input<String> v3Id,
+  required final pulumi.Input<String> v3Id1,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceId': serviceId,
@@ -29,11 +19,11 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      serviceId: pulumi.Input.fromValue(map['serviceId'] as String),
-      v3Id: pulumi.Input.fromValue(map['v3Id'] as String),
-      v3Id1: pulumi.Input.fromValue(map['v3Id1'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceId: pulumi.decodeInput(map['serviceId'], pulumi.decodeString),
+      v3Id: pulumi.decodeInput(map['v3Id'], pulumi.decodeString),
+      v3Id1: pulumi.decodeInput(map['v3Id1'], pulumi.decodeString),
     );
   }
 }

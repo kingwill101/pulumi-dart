@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A class that represents a VerificationStatus record.
-class VerificationStatusRecordResponse {
+class const VerificationStatusRecordResponse({
   /// Error code. This property will only be present if the status is UnableToVerify.
-  final pulumi.Input<String> errorCode;
+  required final pulumi.Input<String> errorCode,
+
   /// Status of the verification operation.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [VerificationStatusRecordResponse].
-  /// [errorCode] Error code. This property will only be present if the status is UnableToVerify.
-  /// [status] Status of the verification operation.
-  const VerificationStatusRecordResponse({
-    required this.errorCode,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'errorCode': errorCode,
-      'status': status,
-    };
+    return <String, dynamic>{'errorCode': errorCode, 'status': status};
   }
 
-  factory VerificationStatusRecordResponse.fromMap(Map<String, dynamic> map) {
-    return VerificationStatusRecordResponse(
-      errorCode: pulumi.Input.fromValue(map['errorCode'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeInput(map['errorCode'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

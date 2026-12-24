@@ -3,31 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of the date policy
-class CloudTieringDatePolicyStatusResponse {
+class const CloudTieringDatePolicyStatusResponse({
   /// Last updated timestamp
-  final pulumi.Input<String> lastUpdatedTimestamp;
+  required final pulumi.Input<String> lastUpdatedTimestamp,
+
   /// Most recent access time of tiered files
-  final pulumi.Input<String> tieredFilesMostRecentAccessTimestamp;
-
-  /// Creates a new [CloudTieringDatePolicyStatusResponse].
-  /// [lastUpdatedTimestamp] Last updated timestamp
-  /// [tieredFilesMostRecentAccessTimestamp] Most recent access time of tiered files
-  const CloudTieringDatePolicyStatusResponse({
-    required this.lastUpdatedTimestamp,
-    required this.tieredFilesMostRecentAccessTimestamp,
-  });
-
+  required final pulumi.Input<String> tieredFilesMostRecentAccessTimestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastUpdatedTimestamp': lastUpdatedTimestamp,
-      'tieredFilesMostRecentAccessTimestamp': tieredFilesMostRecentAccessTimestamp,
+      'tieredFilesMostRecentAccessTimestamp':
+          tieredFilesMostRecentAccessTimestamp,
     };
   }
 
-  factory CloudTieringDatePolicyStatusResponse.fromMap(Map<String, dynamic> map) {
-    return CloudTieringDatePolicyStatusResponse(
-      lastUpdatedTimestamp: pulumi.Input.fromValue(map['lastUpdatedTimestamp'] as String),
-      tieredFilesMostRecentAccessTimestamp: pulumi.Input.fromValue(map['tieredFilesMostRecentAccessTimestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastUpdatedTimestamp: pulumi.decodeInput(
+        map['lastUpdatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      tieredFilesMostRecentAccessTimestamp: pulumi.decodeInput(
+        map['tieredFilesMostRecentAccessTimestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

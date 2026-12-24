@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IP Extended Community Id list properties.
-class IpExtendedCommunityIdList {
+class const IpExtendedCommunityIdList({
   /// List of IP Extended Community resource IDs.
-  final pulumi.Input<List<String>?>? ipExtendedCommunityIds;
-
-  /// Creates a new [IpExtendedCommunityIdList].
-  /// [ipExtendedCommunityIds] List of IP Extended Community resource IDs.
-  const IpExtendedCommunityIdList({
-    this.ipExtendedCommunityIds,
-  });
-
+  final pulumi.Input<List<String>?>? ipExtendedCommunityIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipExtendedCommunityIds': ?ipExtendedCommunityIds,
-    };
+    return <String, dynamic>{'ipExtendedCommunityIds': ?ipExtendedCommunityIds};
   }
 
-  factory IpExtendedCommunityIdList.fromMap(Map<String, dynamic> map) {
-    return IpExtendedCommunityIdList(
-      ipExtendedCommunityIds: (() { final guardedValue = map['ipExtendedCommunityIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipExtendedCommunityIds: pulumi.decodeOptionalInput(
+        map['ipExtendedCommunityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

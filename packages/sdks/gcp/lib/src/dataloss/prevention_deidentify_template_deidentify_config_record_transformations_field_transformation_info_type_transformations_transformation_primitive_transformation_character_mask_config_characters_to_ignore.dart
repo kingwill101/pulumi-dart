@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationCharacterMaskConfigCharactersToIgnore {
+class const PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationCharacterMaskConfigCharactersToIgnore({
   /// Characters to not transform when masking. Only one of this or `commonCharactersToIgnore` must be specified.
-  final pulumi.Input<String?>? charactersToSkip;
+  final pulumi.Input<String?>? charactersToSkip,
+
   /// Common characters to not transform when masking. Useful to avoid removing punctuation. Only one of this or `charactersToSkip` must be specified.
   /// Possible values are: `NUMERIC`, `ALPHA_UPPER_CASE`, `ALPHA_LOWER_CASE`, `PUNCTUATION`, `WHITESPACE`.
-  final pulumi.Input<String?>? commonCharactersToIgnore;
-
-  /// Creates a new [PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationCharacterMaskConfigCharactersToIgnore].
-  /// [charactersToSkip] Characters to not transform when masking. Only one of this or `commonCharactersToIgnore` must be specified.
-  /// [commonCharactersToIgnore] Common characters to not transform when masking. Useful to avoid removing punctuation. Only one of this or `charactersToSkip` must be specified.
-  const PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationCharacterMaskConfigCharactersToIgnore({
-    this.charactersToSkip,
-    this.commonCharactersToIgnore,
-  });
-
+  final pulumi.Input<String?>? commonCharactersToIgnore,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'charactersToSkip': ?charactersToSkip,
@@ -24,10 +17,16 @@ class PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTran
     };
   }
 
-  factory PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationCharacterMaskConfigCharactersToIgnore.fromMap(Map<String, dynamic> map) {
-    return PreventionDeidentifyTemplateDeidentifyConfigRecordTransformationsFieldTransformationInfoTypeTransformationsTransformationPrimitiveTransformationCharacterMaskConfigCharactersToIgnore(
-      charactersToSkip: (() { final guardedValue = map['charactersToSkip']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      commonCharactersToIgnore: (() { final guardedValue = map['commonCharactersToIgnore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      charactersToSkip: pulumi.decodeOptionalInput(
+        map['charactersToSkip'],
+        pulumi.decodeString,
+      ),
+      commonCharactersToIgnore: pulumi.decodeOptionalInput(
+        map['commonCharactersToIgnore'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

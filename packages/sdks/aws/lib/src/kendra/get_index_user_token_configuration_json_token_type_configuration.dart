@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetIndexUserTokenConfigurationJsonTokenTypeConfiguration {
+class const GetIndexUserTokenConfigurationJsonTokenTypeConfiguration({
   /// Group attribute field.
-  final pulumi.Input<String> groupAttributeField;
+  required final pulumi.Input<String> groupAttributeField,
+
   /// User name attribute field.
-  final pulumi.Input<String> userNameAttributeField;
-
-  /// Creates a new [GetIndexUserTokenConfigurationJsonTokenTypeConfiguration].
-  /// [groupAttributeField] Group attribute field.
-  /// [userNameAttributeField] User name attribute field.
-  const GetIndexUserTokenConfigurationJsonTokenTypeConfiguration({
-    required this.groupAttributeField,
-    required this.userNameAttributeField,
-  });
-
+  required final pulumi.Input<String> userNameAttributeField,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupAttributeField': groupAttributeField,
@@ -23,10 +16,16 @@ class GetIndexUserTokenConfigurationJsonTokenTypeConfiguration {
     };
   }
 
-  factory GetIndexUserTokenConfigurationJsonTokenTypeConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetIndexUserTokenConfigurationJsonTokenTypeConfiguration(
-      groupAttributeField: pulumi.Input.fromValue(map['groupAttributeField'] as String),
-      userNameAttributeField: pulumi.Input.fromValue(map['userNameAttributeField'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupAttributeField: pulumi.decodeInput(
+        map['groupAttributeField'],
+        pulumi.decodeString,
+      ),
+      userNameAttributeField: pulumi.decodeInput(
+        map['userNameAttributeField'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

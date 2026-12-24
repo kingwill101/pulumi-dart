@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConsentArtifact.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1beta1_get_consent_artifact_healthcare_v1beta1_args_doc}
-class GetConsentArtifactHealthcareV1beta1Args {
-  final pulumi.Input<String> consentArtifactId;
-  final pulumi.Input<String> consentStoreId;
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetConsentArtifactHealthcareV1beta1Args].
-  /// [consentArtifactId] Required.
-  /// [consentStoreId] Required.
-  /// [datasetId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetConsentArtifactHealthcareV1beta1Args({
-    required this.consentArtifactId,
-    required this.consentStoreId,
-    required this.datasetId,
-    required this.location,
-    this.project,
-  });
-
+class const GetConsentArtifactHealthcareV1beta1Args({
+  required final pulumi.Input<String> consentArtifactId,
+  required final pulumi.Input<String> consentStoreId,
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consentArtifactId': consentArtifactId,
@@ -37,13 +23,19 @@ class GetConsentArtifactHealthcareV1beta1Args {
     };
   }
 
-  factory GetConsentArtifactHealthcareV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetConsentArtifactHealthcareV1beta1Args(
-      consentArtifactId: pulumi.Input.fromValue(map['consentArtifactId'] as String),
-      consentStoreId: pulumi.Input.fromValue(map['consentStoreId'] as String),
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consentArtifactId: pulumi.decodeInput(
+        map['consentArtifactId'],
+        pulumi.decodeString,
+      ),
+      consentStoreId: pulumi.decodeInput(
+        map['consentStoreId'],
+        pulumi.decodeString,
+      ),
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_configuration_profile_args.dart';
 import 'get_configuration_profile_assignment_args.dart';
 import 'get_configuration_profile_assignment_result.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetConfigurationProfileResult> getConfigurationProfileOutput(
   GetConfigurationProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automanage:getConfigurationProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automanage:getConfigurationProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfileResult.fromMap);
 }
 
 /// Get information about a configuration profile assignment
@@ -48,7 +51,8 @@ pulumi.Output<GetConfigurationProfileResult> getConfigurationProfileOutput(
 /// Other available API versions: 2020-06-30-preview, 2021-04-30-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native automanage [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_automanage_get_configuration_profile_assignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigurationProfileAssignmentResult> getConfigurationProfileAssignment(
+Future<GetConfigurationProfileAssignmentResult>
+getConfigurationProfileAssignment(
   GetConfigurationProfileAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -61,15 +65,18 @@ Future<GetConfigurationProfileAssignmentResult> getConfigurationProfileAssignmen
   return GetConfigurationProfileAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationProfileAssignmentResult> getConfigurationProfileAssignmentOutput(
+pulumi.Output<GetConfigurationProfileAssignmentResult>
+getConfigurationProfileAssignmentOutput(
   GetConfigurationProfileAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automanage:getConfigurationProfileAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfileAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automanage:getConfigurationProfileAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfileAssignmentResult.fromMap);
 }
 
 /// Get information about a configuration profile assignment
@@ -79,7 +86,8 @@ pulumi.Output<GetConfigurationProfileAssignmentResult> getConfigurationProfileAs
 /// Other available API versions: 2021-04-30-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native automanage [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_automanage_get_configuration_profile_hciassignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigurationProfileHCIAssignmentResult> getConfigurationProfileHCIAssignment(
+Future<GetConfigurationProfileHCIAssignmentResult>
+getConfigurationProfileHCIAssignment(
   GetConfigurationProfileHCIAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -92,15 +100,18 @@ Future<GetConfigurationProfileHCIAssignmentResult> getConfigurationProfileHCIAss
   return GetConfigurationProfileHCIAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationProfileHCIAssignmentResult> getConfigurationProfileHCIAssignmentOutput(
+pulumi.Output<GetConfigurationProfileHCIAssignmentResult>
+getConfigurationProfileHCIAssignmentOutput(
   GetConfigurationProfileHCIAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automanage:getConfigurationProfileHCIAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfileHCIAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automanage:getConfigurationProfileHCIAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfileHCIAssignmentResult.fromMap);
 }
 
 /// Get information about a configuration profile assignment
@@ -110,7 +121,8 @@ pulumi.Output<GetConfigurationProfileHCIAssignmentResult> getConfigurationProfil
 /// Other available API versions: 2021-04-30-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native automanage [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_automanage_get_configuration_profile_hcrpassignment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigurationProfileHCRPAssignmentResult> getConfigurationProfileHCRPAssignment(
+Future<GetConfigurationProfileHCRPAssignmentResult>
+getConfigurationProfileHCRPAssignment(
   GetConfigurationProfileHCRPAssignmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -123,15 +135,18 @@ Future<GetConfigurationProfileHCRPAssignmentResult> getConfigurationProfileHCRPA
   return GetConfigurationProfileHCRPAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationProfileHCRPAssignmentResult> getConfigurationProfileHCRPAssignmentOutput(
+pulumi.Output<GetConfigurationProfileHCRPAssignmentResult>
+getConfigurationProfileHCRPAssignmentOutput(
   GetConfigurationProfileHCRPAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automanage:getConfigurationProfileHCRPAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfileHCRPAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automanage:getConfigurationProfileHCRPAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfileHCRPAssignmentResult.fromMap);
 }
 
 /// Get information about a configuration profile version
@@ -154,13 +169,16 @@ Future<GetConfigurationProfilesVersionResult> getConfigurationProfilesVersion(
   return GetConfigurationProfilesVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationProfilesVersionResult> getConfigurationProfilesVersionOutput(
+pulumi.Output<GetConfigurationProfilesVersionResult>
+getConfigurationProfilesVersionOutput(
   GetConfigurationProfilesVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:automanage:getConfigurationProfilesVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfilesVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:automanage:getConfigurationProfilesVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfilesVersionResult.fromMap);
 }

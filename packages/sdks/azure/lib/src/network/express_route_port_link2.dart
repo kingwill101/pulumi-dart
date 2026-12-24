@@ -2,58 +2,42 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExpressRoutePortLink2 {
+class const ExpressRoutePortLink2({
   /// Whether enable administration state on the Express Route Port Link? Defaults to `false`.
-  final pulumi.Input<bool?>? adminEnabled;
+  final pulumi.Input<bool?>? adminEnabled,
+
   /// The connector type of the Express Route Port Link.
-  final pulumi.Input<String?>? connectorType;
+  final pulumi.Input<String?>? connectorType,
+
   /// The ID of this Express Route Port Link.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The interface name of the Azure router associated with the Express Route Port Link.
-  final pulumi.Input<String?>? interfaceName;
+  final pulumi.Input<String?>? interfaceName,
+
   /// The ID of the Key Vault Secret that contains the Mac security CAK key for this Express Route Port Link.
-  final pulumi.Input<String?>? macsecCakKeyvaultSecretId;
+  final pulumi.Input<String?>? macsecCakKeyvaultSecretId,
+
   /// The MACSec cipher used for this Express Route Port Link. Possible values are `GcmAes128`, `GcmAes256`, `GcmAesXpn128` and `GcmAesXpn256`. Defaults to `GcmAes128`.
-  final pulumi.Input<String?>? macsecCipher;
+  final pulumi.Input<String?>? macsecCipher,
+
   /// The ID of the Key Vault Secret that contains the MACSec CKN key for this Express Route Port Link.
-  final pulumi.Input<String?>? macsecCknKeyvaultSecretId;
+  final pulumi.Input<String?>? macsecCknKeyvaultSecretId,
+
   /// Should Secure Channel Identifier on the Express Route Port Link be enabled? Defaults to `false`.
   ///
   /// &gt; **Note:** `macsecCknKeyvaultSecretId` and `macsecCakKeyvaultSecretId` should be used together with `identity`, so that the Express Route Port instance have the right permission to access the Key Vault.
-  final pulumi.Input<bool?>? macsecSciEnabled;
+  final pulumi.Input<bool?>? macsecSciEnabled,
+
   /// The ID that maps from the Express Route Port Link to the patch panel port.
-  final pulumi.Input<String?>? patchPanelId;
+  final pulumi.Input<String?>? patchPanelId,
+
   /// The ID that maps from the patch panel port to the rack.
-  final pulumi.Input<String?>? rackId;
+  final pulumi.Input<String?>? rackId,
+
   /// The name of the Azure router associated with the Express Route Port Link.
-  final pulumi.Input<String?>? routerName;
-
-  /// Creates a new [ExpressRoutePortLink2].
-  /// [adminEnabled] Whether enable administration state on the Express Route Port Link? Defaults to `false`.
-  /// [connectorType] The connector type of the Express Route Port Link.
-  /// [id] The ID of this Express Route Port Link.
-  /// [interfaceName] The interface name of the Azure router associated with the Express Route Port Link.
-  /// [macsecCakKeyvaultSecretId] The ID of the Key Vault Secret that contains the Mac security CAK key for this Express Route Port Link.
-  /// [macsecCipher] The MACSec cipher used for this Express Route Port Link. Possible values are `GcmAes128`, `GcmAes256`, `GcmAesXpn128` and `GcmAesXpn256`. Defaults to `GcmAes128`.
-  /// [macsecCknKeyvaultSecretId] The ID of the Key Vault Secret that contains the MACSec CKN key for this Express Route Port Link.
-  /// [macsecSciEnabled] Should Secure Channel Identifier on the Express Route Port Link be enabled? Defaults to `false`.
-  /// [patchPanelId] The ID that maps from the Express Route Port Link to the patch panel port.
-  /// [rackId] The ID that maps from the patch panel port to the rack.
-  /// [routerName] The name of the Azure router associated with the Express Route Port Link.
-  const ExpressRoutePortLink2({
-    this.adminEnabled,
-    this.connectorType,
-    this.id,
-    this.interfaceName,
-    this.macsecCakKeyvaultSecretId,
-    this.macsecCipher,
-    this.macsecCknKeyvaultSecretId,
-    this.macsecSciEnabled,
-    this.patchPanelId,
-    this.rackId,
-    this.routerName,
-  });
-
+  final pulumi.Input<String?>? routerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminEnabled': ?adminEnabled,
@@ -70,19 +54,46 @@ class ExpressRoutePortLink2 {
     };
   }
 
-  factory ExpressRoutePortLink2.fromMap(Map<String, dynamic> map) {
-    return ExpressRoutePortLink2(
-      adminEnabled: (() { final guardedValue = map['adminEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      connectorType: (() { final guardedValue = map['connectorType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      interfaceName: (() { final guardedValue = map['interfaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      macsecCakKeyvaultSecretId: (() { final guardedValue = map['macsecCakKeyvaultSecretId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      macsecCipher: (() { final guardedValue = map['macsecCipher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      macsecCknKeyvaultSecretId: (() { final guardedValue = map['macsecCknKeyvaultSecretId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      macsecSciEnabled: (() { final guardedValue = map['macsecSciEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      patchPanelId: (() { final guardedValue = map['patchPanelId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rackId: (() { final guardedValue = map['rackId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routerName: (() { final guardedValue = map['routerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminEnabled: pulumi.decodeOptionalInput(
+        map['adminEnabled'],
+        pulumi.decodeBool,
+      ),
+      connectorType: pulumi.decodeOptionalInput(
+        map['connectorType'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      interfaceName: pulumi.decodeOptionalInput(
+        map['interfaceName'],
+        pulumi.decodeString,
+      ),
+      macsecCakKeyvaultSecretId: pulumi.decodeOptionalInput(
+        map['macsecCakKeyvaultSecretId'],
+        pulumi.decodeString,
+      ),
+      macsecCipher: pulumi.decodeOptionalInput(
+        map['macsecCipher'],
+        pulumi.decodeString,
+      ),
+      macsecCknKeyvaultSecretId: pulumi.decodeOptionalInput(
+        map['macsecCknKeyvaultSecretId'],
+        pulumi.decodeString,
+      ),
+      macsecSciEnabled: pulumi.decodeOptionalInput(
+        map['macsecSciEnabled'],
+        pulumi.decodeBool,
+      ),
+      patchPanelId: pulumi.decodeOptionalInput(
+        map['patchPanelId'],
+        pulumi.decodeString,
+      ),
+      rackId: pulumi.decodeOptionalInput(map['rackId'], pulumi.decodeString),
+      routerName: pulumi.decodeOptionalInput(
+        map['routerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VolumeClaimResourceRequirements properties
-class VolumeClaimResourceRequirements {
+class const VolumeClaimResourceRequirements({
   /// Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-  final pulumi.Input<Map<String, String>?>? limits;
+  final pulumi.Input<Map<String, String>?>? limits,
+
   /// Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-  final pulumi.Input<Map<String, String>?>? requests;
-
-  /// Creates a new [VolumeClaimResourceRequirements].
-  /// [limits] Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-  /// [requests] Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-  const VolumeClaimResourceRequirements({
-    this.limits,
-    this.requests,
-  });
-
+  final pulumi.Input<Map<String, String>?>? requests,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'limits': ?limits,
-      'requests': ?requests,
-    };
+    return <String, dynamic>{'limits': ?limits, 'requests': ?requests};
   }
 
-  factory VolumeClaimResourceRequirements.fromMap(Map<String, dynamic> map) {
-    return VolumeClaimResourceRequirements(
-      limits: (() { final guardedValue = map['limits']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      requests: (() { final guardedValue = map['requests']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limits: pulumi.decodeOptionalInput(
+        map['limits'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      requests: pulumi.decodeOptionalInput(
+        map['requests'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

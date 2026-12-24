@@ -1,61 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_timeouts.dart';
 
 /// {@template pulumi_redshift_integration_integration_args_doc}
 /// The set of arguments for Integration.
 /// {@endtemplate}
 /// {@macro pulumi_redshift_integration_integration_args_doc}
-class IntegrationArgs {
+class const IntegrationArgs({
   /// Set of non-secret key–value pairs that contains additional contextual information about the data.
   /// For more information, see the [User Guide](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context).
   /// You can only include this parameter if you specify the `kmsKeyId` parameter.
-  final pulumi.Input<Map<String, String>?>? additionalEncryptionContext;
+  final pulumi.Input<Map<String, String>?>? additionalEncryptionContext,
+
   /// Description of the integration.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the integration.
-  final pulumi.Input<String> integrationName;
+  required final pulumi.Input<String> integrationName,
+
   /// KMS key identifier for the key to use to encrypt the integration.
   /// If you don't specify an encryption key, Redshift uses a default AWS owned key.
   /// You can only include this parameter if `sourceArn` references a DynamoDB table.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the database to use as the source for replication. You can specify a DynamoDB table or an S3 bucket.
-  final pulumi.Input<String> sourceArn;
+  required final pulumi.Input<String> sourceArn,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// For more detailed documentation about each argument, refer to the [AWS official documentation](https://docs.aws.amazon.com/cli/latest/reference/redshift/create-integration.html).
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// ARN of the Redshift data warehouse to use as the target for replication.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> targetArn;
-  final pulumi.Input<IntegrationTimeouts?>? timeouts;
-
-  /// Creates a new [IntegrationArgs].
-  /// [additionalEncryptionContext] Set of non-secret key–value pairs that contains additional contextual information about the data.
-  /// [description] Description of the integration.
-  /// [integrationName] Name of the integration.
-  /// [kmsKeyId] KMS key identifier for the key to use to encrypt the integration.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sourceArn] ARN of the database to use as the source for replication. You can specify a DynamoDB table or an S3 bucket.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [targetArn] ARN of the Redshift data warehouse to use as the target for replication.
-  /// [timeouts] Optional.
-  const IntegrationArgs({
-    this.additionalEncryptionContext,
-    this.description,
-    required this.integrationName,
-    this.kmsKeyId,
-    this.region,
-    required this.sourceArn,
-    this.tags,
-    required this.targetArn,
-    this.timeouts,
-  });
-
+  required final pulumi.Input<String> targetArn,
+  final pulumi.Input<IntegrationTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalEncryptionContext': ?additionalEncryptionContext,
@@ -66,21 +52,43 @@ class IntegrationArgs {
       'sourceArn': sourceArn,
       'tags': ?tags,
       'targetArn': targetArn,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<IntegrationTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory IntegrationArgs.fromMap(Map<String, dynamic> map) {
-    return IntegrationArgs(
-      additionalEncryptionContext: (() { final guardedValue = map['additionalEncryptionContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationName: pulumi.Input.fromValue(map['integrationName'] as String),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceArn: pulumi.Input.fromValue(map['sourceArn'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetArn: pulumi.Input.fromValue(map['targetArn'] as String),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalEncryptionContext: pulumi.decodeOptionalInput(
+        map['additionalEncryptionContext'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      integrationName: pulumi.decodeInput(
+        map['integrationName'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sourceArn: pulumi.decodeInput(map['sourceArn'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetArn: pulumi.decodeInput(map['targetArn'], pulumi.decodeString),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        IntegrationTimeouts.fromMap,
+      ),
     );
   }
 }

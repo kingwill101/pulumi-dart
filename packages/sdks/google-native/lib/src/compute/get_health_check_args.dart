@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHealthCheck.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_health_check_args_doc}
-class GetHealthCheckArgs {
-  final pulumi.Input<String> healthCheck;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHealthCheckArgs].
-  /// [healthCheck] Required.
-  /// [project] Optional.
-  const GetHealthCheckArgs({
-    required this.healthCheck,
-    this.project,
-  });
-
+class const GetHealthCheckArgs({
+  required final pulumi.Input<String> healthCheck,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'healthCheck': healthCheck,
-      'project': ?project,
-    };
+    return <String, dynamic>{'healthCheck': healthCheck, 'project': ?project};
   }
 
-  factory GetHealthCheckArgs.fromMap(Map<String, dynamic> map) {
-    return GetHealthCheckArgs(
-      healthCheck: pulumi.Input.fromValue(map['healthCheck'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthCheck: pulumi.decodeInput(map['healthCheck'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

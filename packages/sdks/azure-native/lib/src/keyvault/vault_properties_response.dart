@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_policy_entry_response.dart';
 import 'network_rule_set_response.dart';
 import 'private_endpoint_connection_item_response.dart';
@@ -11,34 +12,50 @@ class VaultPropertiesResponse {
   /// An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required.
   /// These are also available as standalone resources. Do not mix inline and standalone resource as they will conflict with each other, leading to resources deletion.
   final pulumi.Input<List<AccessPolicyEntryResponse>?>? accessPolicies;
+
   /// Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value.
   final pulumi.Input<bool?>? enablePurgeProtection;
+
   /// Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC.
   final pulumi.Input<bool?>? enableRbacAuthorization;
+
   /// Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false.
   final pulumi.Input<bool?>? enableSoftDelete;
+
   /// Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault.
   final pulumi.Input<bool?>? enabledForDeployment;
+
   /// Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys.
   final pulumi.Input<bool?>? enabledForDiskEncryption;
+
   /// Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault.
   final pulumi.Input<bool?>? enabledForTemplateDeployment;
+
   /// The resource id of HSM Pool.
   final pulumi.Input<String> hsmPoolResourceId;
+
   /// Rules governing the accessibility of the key vault from specific network locations.
   final pulumi.Input<NetworkRuleSetResponse?>? networkAcls;
+
   /// List of private endpoint connections associated with the key vault.
-  final pulumi.Input<List<PrivateEndpointConnectionItemResponse>> privateEndpointConnections;
+  final pulumi.Input<List<PrivateEndpointConnectionItemResponse>>
+  privateEndpointConnections;
+
   /// Provisioning state of the vault.
   final pulumi.Input<String> provisioningState;
+
   /// Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules.
   final pulumi.Input<String?>? publicNetworkAccess;
+
   /// SKU details
   final pulumi.Input<SkuResponse> sku;
+
   /// softDelete data retention days. It accepts &gt;=7 and &lt;=90.
   final pulumi.Input<int?>? softDeleteRetentionInDays;
+
   /// The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
   final pulumi.Input<String> tenantId;
+
   /// The URI of the vault for performing operations on keys and secrets.
   final pulumi.Input<String> vaultUri;
 
@@ -59,7 +76,7 @@ class VaultPropertiesResponse {
   /// [softDeleteRetentionInDays] softDelete data retention days. It accepts &gt;=7 and &lt;=90.
   /// [tenantId] The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault.
   /// [vaultUri] The URI of the vault for performing operations on keys and secrets.
-  VaultPropertiesResponse({
+  new({
     this.accessPolicies,
     this.enablePurgeProtection,
     this.enableRbacAuthorization,
@@ -76,11 +93,32 @@ class VaultPropertiesResponse {
     pulumi.Input<int?>? softDeleteRetentionInDays,
     required this.tenantId,
     required this.vaultUri,
-  }) : enableSoftDelete = enableSoftDelete ?? pulumi.Input.fromValue(true), enabledForDeployment = enabledForDeployment ?? pulumi.Input.fromValue(false), enabledForDiskEncryption = enabledForDiskEncryption ?? pulumi.Input.fromValue(false), enabledForTemplateDeployment = enabledForTemplateDeployment ?? pulumi.Input.fromValue(false), publicNetworkAccess = publicNetworkAccess ?? pulumi.Input.fromValue('enabled'), softDeleteRetentionInDays = softDeleteRetentionInDays ?? pulumi.Input.fromValue(90);
+  }) : enableSoftDelete = enableSoftDelete ?? pulumi.Input.fromValue(true),
+       enabledForDeployment =
+           enabledForDeployment ?? pulumi.Input.fromValue(false),
+       enabledForDiskEncryption =
+           enabledForDiskEncryption ?? pulumi.Input.fromValue(false),
+       enabledForTemplateDeployment =
+           enabledForTemplateDeployment ?? pulumi.Input.fromValue(false),
+       publicNetworkAccess =
+           publicNetworkAccess ?? pulumi.Input.fromValue('enabled'),
+       softDeleteRetentionInDays =
+           softDeleteRetentionInDays ?? pulumi.Input.fromValue(90);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accessPolicies': ?pulumi.Input.mapOptionalInputValue<List<AccessPolicyEntryResponse>, List<Map<String, dynamic>>>(accessPolicies, (value) => pulumi.Input.encodeList<AccessPolicyEntryResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'accessPolicies':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AccessPolicyEntryResponse>,
+            List<Map<String, dynamic>>
+          >(
+            accessPolicies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AccessPolicyEntryResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'enablePurgeProtection': ?enablePurgeProtection,
       'enableRbacAuthorization': ?enableRbacAuthorization,
       'enableSoftDelete': ?enableSoftDelete,
@@ -88,35 +126,96 @@ class VaultPropertiesResponse {
       'enabledForDiskEncryption': ?enabledForDiskEncryption,
       'enabledForTemplateDeployment': ?enabledForTemplateDeployment,
       'hsmPoolResourceId': hsmPoolResourceId,
-      'networkAcls': ?pulumi.Input.mapOptionalInputValue<NetworkRuleSetResponse, Map<String, dynamic>>(networkAcls, (value) => value.toMap()),
-      'privateEndpointConnections': pulumi.Input.mapInputValue<List<PrivateEndpointConnectionItemResponse>, List<Map<String, dynamic>>>(privateEndpointConnections, (value) => pulumi.Input.encodeList<PrivateEndpointConnectionItemResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'networkAcls':
+          ?pulumi.Input.mapOptionalInputValue<
+            NetworkRuleSetResponse,
+            Map<String, dynamic>
+          >(networkAcls, (value) => value.toMap()),
+      'privateEndpointConnections':
+          pulumi.Input.mapInputValue<
+            List<PrivateEndpointConnectionItemResponse>,
+            List<Map<String, dynamic>>
+          >(
+            privateEndpointConnections,
+            (value) =>
+                pulumi.Input.encodeList<
+                  PrivateEndpointConnectionItemResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'provisioningState': provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
-      'sku': pulumi.Input.mapInputValue<SkuResponse, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': pulumi.Input.mapInputValue<SkuResponse, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'softDeleteRetentionInDays': ?softDeleteRetentionInDays,
       'tenantId': tenantId,
       'vaultUri': vaultUri,
     };
   }
 
-  factory VaultPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VaultPropertiesResponse(
-      accessPolicies: (() { final guardedValue = map['accessPolicies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AccessPolicyEntryResponse>(guardedValue, (value) => AccessPolicyEntryResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      enablePurgeProtection: (() { final guardedValue = map['enablePurgeProtection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableRbacAuthorization: (() { final guardedValue = map['enableRbacAuthorization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableSoftDelete: (() { final guardedValue = map['enableSoftDelete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enabledForDeployment: (() { final guardedValue = map['enabledForDeployment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enabledForDiskEncryption: (() { final guardedValue = map['enabledForDiskEncryption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enabledForTemplateDeployment: (() { final guardedValue = map['enabledForTemplateDeployment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      hsmPoolResourceId: pulumi.Input.fromValue(map['hsmPoolResourceId'] as String),
-      networkAcls: (() { final guardedValue = map['networkAcls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NetworkRuleSetResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      privateEndpointConnections: pulumi.Input.fromValue(pulumi.Input.decodeList<PrivateEndpointConnectionItemResponse>(map['privateEndpointConnections']!, (value) => PrivateEndpointConnectionItemResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sku: pulumi.Input.fromValue(SkuResponse.fromMap((map['sku']! as Map).cast<String, dynamic>())),
-      softDeleteRetentionInDays: (() { final guardedValue = map['softDeleteRetentionInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      vaultUri: pulumi.Input.fromValue(map['vaultUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicies: pulumi.decodeOptionalInput(
+        map['accessPolicies'],
+        (value) =>
+            pulumi.decodeObjectList(value, AccessPolicyEntryResponse.fromMap),
+      ),
+      enablePurgeProtection: pulumi.decodeOptionalInput(
+        map['enablePurgeProtection'],
+        pulumi.decodeBool,
+      ),
+      enableRbacAuthorization: pulumi.decodeOptionalInput(
+        map['enableRbacAuthorization'],
+        pulumi.decodeBool,
+      ),
+      enableSoftDelete: pulumi.decodeOptionalInput(
+        map['enableSoftDelete'],
+        pulumi.decodeBool,
+      ),
+      enabledForDeployment: pulumi.decodeOptionalInput(
+        map['enabledForDeployment'],
+        pulumi.decodeBool,
+      ),
+      enabledForDiskEncryption: pulumi.decodeOptionalInput(
+        map['enabledForDiskEncryption'],
+        pulumi.decodeBool,
+      ),
+      enabledForTemplateDeployment: pulumi.decodeOptionalInput(
+        map['enabledForTemplateDeployment'],
+        pulumi.decodeBool,
+      ),
+      hsmPoolResourceId: pulumi.decodeInput(
+        map['hsmPoolResourceId'],
+        pulumi.decodeString,
+      ),
+      networkAcls: pulumi.decodeOptionalObjectInput(
+        map['networkAcls'],
+        NetworkRuleSetResponse.fromMap,
+      ),
+      privateEndpointConnections: pulumi.decodeInput(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionItemResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeObjectInput(map['sku'], SkuResponse.fromMap),
+      softDeleteRetentionInDays: pulumi.decodeOptionalInput(
+        map['softDeleteRetentionInDays'],
+        pulumi.decodeInt,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      vaultUri: pulumi.decodeInput(map['vaultUri'], pulumi.decodeString),
     );
   }
 }

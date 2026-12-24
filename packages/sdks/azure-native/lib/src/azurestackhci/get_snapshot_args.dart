@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_snapshot_args_doc}
-class GetSnapshotArgs {
+class const GetSnapshotArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the snapshot
-  final pulumi.Input<String> snapshotName;
-
-  /// Creates a new [GetSnapshotArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [snapshotName] Name of the snapshot
-  const GetSnapshotArgs({
-    required this.resourceGroupName,
-    required this.snapshotName,
-  });
-
+  required final pulumi.Input<String> snapshotName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSnapshotArgs {
     };
   }
 
-  factory GetSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      snapshotName: pulumi.Input.fromValue(map['snapshotName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

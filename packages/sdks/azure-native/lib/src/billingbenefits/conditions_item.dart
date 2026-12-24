@@ -3,22 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Condition for a discount.
-class ConditionsItem {
-  final pulumi.Input<String?>? conditionName;
-  final pulumi.Input<String?>? type;
+class const ConditionsItem({
+  final pulumi.Input<String?>? conditionName,
+  final pulumi.Input<String?>? type,
+
   /// These items are open-ended strings.
-  final pulumi.Input<List<String>?>? value;
-
-  /// Creates a new [ConditionsItem].
-  /// [conditionName] Optional.
-  /// [type] Optional.
-  /// [value] These items are open-ended strings.
-  const ConditionsItem({
-    this.conditionName,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<List<String>?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conditionName': ?conditionName,
@@ -27,11 +18,17 @@ class ConditionsItem {
     };
   }
 
-  factory ConditionsItem.fromMap(Map<String, dynamic> map) {
-    return ConditionsItem(
-      conditionName: (() { final guardedValue = map['conditionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditionName: pulumi.decodeOptionalInput(
+        map['conditionName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(
+        map['value'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

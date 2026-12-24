@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrefixListGlobalRulestack.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_prefix_list_global_rulestack_args_doc}
-class GetPrefixListGlobalRulestackArgs {
+class const GetPrefixListGlobalRulestackArgs({
   /// GlobalRulestack resource name
-  final pulumi.Input<String> globalRulestackName;
+  required final pulumi.Input<String> globalRulestackName,
+
   /// Local Rule priority
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetPrefixListGlobalRulestackArgs].
-  /// [globalRulestackName] GlobalRulestack resource name
-  /// [name] Local Rule priority
-  const GetPrefixListGlobalRulestackArgs({
-    required this.globalRulestackName,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'globalRulestackName': globalRulestackName,
@@ -27,10 +20,13 @@ class GetPrefixListGlobalRulestackArgs {
     };
   }
 
-  factory GetPrefixListGlobalRulestackArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrefixListGlobalRulestackArgs(
-      globalRulestackName: pulumi.Input.fromValue(map['globalRulestackName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalRulestackName: pulumi.decodeInput(
+        map['globalRulestackName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

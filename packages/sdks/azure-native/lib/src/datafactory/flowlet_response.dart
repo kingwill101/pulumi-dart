@@ -1,80 +1,127 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_flow_folder_response.dart';
 import 'data_flow_sink_response.dart';
 import 'data_flow_source_response.dart';
 import 'transformation_response.dart';
 
 /// Data flow flowlet
-class FlowletResponse {
+class const FlowletResponse({
   /// List of tags that can be used for describing the data flow.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The description of the data flow.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The folder that this data flow is in. If not specified, Data flow will appear at the root level.
-  final pulumi.Input<DataFlowFolderResponse?>? folder;
+  final pulumi.Input<DataFlowFolderResponse?>? folder,
+
   /// Flowlet script.
-  final pulumi.Input<String?>? script;
+  final pulumi.Input<String?>? script,
+
   /// Flowlet script lines.
-  final pulumi.Input<List<String>?>? scriptLines;
+  final pulumi.Input<List<String>?>? scriptLines,
+
   /// List of sinks in Flowlet.
-  final pulumi.Input<List<DataFlowSinkResponse>?>? sinks;
+  final pulumi.Input<List<DataFlowSinkResponse>?>? sinks,
+
   /// List of sources in Flowlet.
-  final pulumi.Input<List<DataFlowSourceResponse>?>? sources;
+  final pulumi.Input<List<DataFlowSourceResponse>?>? sources,
+
   /// List of transformations in Flowlet.
-  final pulumi.Input<List<TransformationResponse>?>? transformations_;
+  final pulumi.Input<List<TransformationResponse>?>? transformations_,
+
   /// Type of data flow.
   /// Expected value is 'Flowlet'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FlowletResponse].
-  /// [annotations] List of tags that can be used for describing the data flow.
-  /// [description] The description of the data flow.
-  /// [folder] The folder that this data flow is in. If not specified, Data flow will appear at the root level.
-  /// [script] Flowlet script.
-  /// [scriptLines] Flowlet script lines.
-  /// [sinks] List of sinks in Flowlet.
-  /// [sources] List of sources in Flowlet.
-  /// [transformations_] List of transformations in Flowlet.
-  /// [type] Type of data flow.
-  const FlowletResponse({
-    this.annotations,
-    this.description,
-    this.folder,
-    this.script,
-    this.scriptLines,
-    this.sinks,
-    this.sources,
-    this.transformations_,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
       'description': ?description,
-      'folder': ?pulumi.Input.mapOptionalInputValue<DataFlowFolderResponse, Map<String, dynamic>>(folder, (value) => value.toMap()),
+      'folder':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataFlowFolderResponse,
+            Map<String, dynamic>
+          >(folder, (value) => value.toMap()),
       'script': ?script,
       'scriptLines': ?scriptLines,
-      'sinks': ?pulumi.Input.mapOptionalInputValue<List<DataFlowSinkResponse>, List<Map<String, dynamic>>>(sinks, (value) => pulumi.Input.encodeList<DataFlowSinkResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'sources': ?pulumi.Input.mapOptionalInputValue<List<DataFlowSourceResponse>, List<Map<String, dynamic>>>(sources, (value) => pulumi.Input.encodeList<DataFlowSourceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'transformations': ?pulumi.Input.mapOptionalInputValue<List<TransformationResponse>, List<Map<String, dynamic>>>(transformations_, (value) => pulumi.Input.encodeList<TransformationResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sinks':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DataFlowSinkResponse>,
+            List<Map<String, dynamic>>
+          >(
+            sinks,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DataFlowSinkResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'sources':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DataFlowSourceResponse>,
+            List<Map<String, dynamic>>
+          >(
+            sources,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DataFlowSourceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'transformations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<TransformationResponse>,
+            List<Map<String, dynamic>>
+          >(
+            transformations_,
+            (value) =>
+                pulumi.Input.encodeList<
+                  TransformationResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'type': type,
     };
   }
 
-  factory FlowletResponse.fromMap(Map<String, dynamic> map) {
-    return FlowletResponse(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataFlowFolderResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      script: (() { final guardedValue = map['script']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scriptLines: (() { final guardedValue = map['scriptLines']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sinks: (() { final guardedValue = map['sinks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataFlowSinkResponse>(guardedValue, (value) => DataFlowSinkResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      sources: (() { final guardedValue = map['sources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataFlowSourceResponse>(guardedValue, (value) => DataFlowSourceResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      transformations_: (() { final guardedValue = map['transformations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<TransformationResponse>(guardedValue, (value) => TransformationResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      folder: pulumi.decodeOptionalObjectInput(
+        map['folder'],
+        DataFlowFolderResponse.fromMap,
+      ),
+      script: pulumi.decodeOptionalInput(map['script'], pulumi.decodeString),
+      scriptLines: pulumi.decodeOptionalInput(
+        map['scriptLines'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sinks: pulumi.decodeOptionalInput(
+        map['sinks'],
+        (value) => pulumi.decodeObjectList(value, DataFlowSinkResponse.fromMap),
+      ),
+      sources: pulumi.decodeOptionalInput(
+        map['sources'],
+        (value) =>
+            pulumi.decodeObjectList(value, DataFlowSourceResponse.fromMap),
+      ),
+      transformations_: pulumi.decodeOptionalInput(
+        map['transformations'],
+        (value) =>
+            pulumi.decodeObjectList(value, TransformationResponse.fromMap),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

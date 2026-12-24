@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_result.dart';
 import 'get_configuration_profile_args.dart';
@@ -134,11 +135,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appconfig/getApplication:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appconfig/getApplication:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Provides access to an AppConfig Configuration Profile.
@@ -272,11 +275,13 @@ pulumi.Output<GetConfigurationProfileResult> getConfigurationProfileOutput(
   GetConfigurationProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appconfig/getConfigurationProfile:getConfigurationProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appconfig/getConfigurationProfile:getConfigurationProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfileResult.fromMap);
 }
 
 /// Provides access to all Configuration Properties for an AppConfig Application. This will allow you to pass Configuration
@@ -375,11 +380,13 @@ pulumi.Output<GetConfigurationProfilesResult> getConfigurationProfilesOutput(
   GetConfigurationProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appconfig/getConfigurationProfiles:getConfigurationProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationProfilesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appconfig/getConfigurationProfiles:getConfigurationProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationProfilesResult.fromMap);
 }
 
 /// Provides access to an AppConfig Environment.
@@ -513,11 +520,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appconfig/getEnvironment:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appconfig/getEnvironment:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Provides access to all Environments for an AppConfig Application. This will allow you to pass Environment IDs to another
@@ -645,9 +654,11 @@ pulumi.Output<GetEnvironmentsResult> getEnvironmentsOutput(
   GetEnvironmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:appconfig/getEnvironments:getEnvironments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:appconfig/getEnvironments:getEnvironments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentsResult.fromMap);
 }

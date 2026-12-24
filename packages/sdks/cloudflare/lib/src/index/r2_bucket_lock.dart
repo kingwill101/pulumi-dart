@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'r2_bucket_lock_args.dart';
 import 'r2_bucket_lock_rule.dart';
 import 'r2_bucket_lock_state.dart';
@@ -193,8 +194,10 @@ import 'r2_bucket_lock_state.dart';
 class R2BucketLock extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the R2 resource.
   late final pulumi.Output<String> accountId;
+
   /// Name of the bucket.
   late final pulumi.Output<String> bucketName;
+
   /// Jurisdiction of the bucket
   late final pulumi.Output<String> jurisdiction;
   late final pulumi.Output<List<R2BucketLockRule>?> rules;
@@ -208,15 +211,21 @@ class R2BucketLock extends pulumi.CustomResource {
     R2BucketLockArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2BucketLock:R2BucketLock',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/r2BucketLock:R2BucketLock',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
     jurisdiction = registerOutput<String>('jurisdiction');
-    rules = registerOutput<List<R2BucketLockRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<R2BucketLockRule>(guardedValue, (value) => R2BucketLockRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<R2BucketLockRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, R2BucketLockRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [R2BucketLock] resource's state with the given [name] and [id].
@@ -238,15 +247,21 @@ class R2BucketLock extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2BucketLock:R2BucketLock',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/r2BucketLock:R2BucketLock',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
     jurisdiction = registerOutput<String>('jurisdiction');
-    rules = registerOutput<List<R2BucketLockRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<R2BucketLockRule>(guardedValue, (value) => R2BucketLockRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<R2BucketLockRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, R2BucketLockRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [R2BucketLock] resource.
@@ -261,6 +276,12 @@ class R2BucketLock extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
     jurisdiction = registerOutput<String>('jurisdiction');
-    rules = registerOutput<List<R2BucketLockRule>?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<R2BucketLockRule>(guardedValue, (value) => R2BucketLockRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<R2BucketLockRule>?>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, R2BucketLockRule.fromMap),
+      ),
+    );
   }
 }

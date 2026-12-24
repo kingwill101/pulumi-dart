@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UserGroupAssociation resources.
-class UserGroupAssociationState {
+class const UserGroupAssociationState({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the user group.
-  final pulumi.Input<String?>? userGroupId;
+  final pulumi.Input<String?>? userGroupId,
+
   /// ID of the user to associated with the user group.
-  final pulumi.Input<String?>? userId;
-
-  /// Creates a new [UserGroupAssociationState].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [userGroupId] ID of the user group.
-  /// [userId] ID of the user to associated with the user group.
-  const UserGroupAssociationState({
-    this.region,
-    this.userGroupId,
-    this.userId,
-  });
-
+  final pulumi.Input<String?>? userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -29,11 +21,14 @@ class UserGroupAssociationState {
     };
   }
 
-  factory UserGroupAssociationState.fromMap(Map<String, dynamic> map) {
-    return UserGroupAssociationState(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userGroupId: (() { final guardedValue = map['userGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userId: (() { final guardedValue = map['userId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      userGroupId: pulumi.decodeOptionalInput(
+        map['userGroupId'],
+        pulumi.decodeString,
+      ),
+      userId: pulumi.decodeOptionalInput(map['userId'], pulumi.decodeString),
     );
   }
 }

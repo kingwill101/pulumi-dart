@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_spring_cloud_app_args.dart';
 import 'get_spring_cloud_app_result.dart';
 import 'get_spring_cloud_service_args.dart';
@@ -156,11 +157,13 @@ pulumi.Output<GetSpringCloudAppResult> getSpringCloudAppOutput(
   GetSpringCloudAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appplatform/getSpringCloudApp:getSpringCloudApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpringCloudAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appplatform/getSpringCloudApp:getSpringCloudApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpringCloudAppResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Spring Cloud Service.
@@ -308,9 +311,11 @@ pulumi.Output<GetSpringCloudServiceResult> getSpringCloudServiceOutput(
   GetSpringCloudServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appplatform/getSpringCloudService:getSpringCloudService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpringCloudServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appplatform/getSpringCloudService:getSpringCloudService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpringCloudServiceResult.fromMap);
 }

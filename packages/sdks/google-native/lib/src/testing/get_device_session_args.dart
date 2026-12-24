@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeviceSession.
 /// {@endtemplate}
 /// {@macro pulumi_testing_v1_get_device_session_args_doc}
-class GetDeviceSessionArgs {
-  final pulumi.Input<String> deviceSessionId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDeviceSessionArgs].
-  /// [deviceSessionId] Required.
-  /// [project] Optional.
-  const GetDeviceSessionArgs({
-    required this.deviceSessionId,
-    this.project,
-  });
-
+class const GetDeviceSessionArgs({
+  required final pulumi.Input<String> deviceSessionId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceSessionId': deviceSessionId,
@@ -25,10 +17,13 @@ class GetDeviceSessionArgs {
     };
   }
 
-  factory GetDeviceSessionArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeviceSessionArgs(
-      deviceSessionId: pulumi.Input.fromValue(map['deviceSessionId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceSessionId: pulumi.decodeInput(
+        map['deviceSessionId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

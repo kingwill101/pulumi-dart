@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smart_detection_rule_args.dart';
 import 'smart_detection_rule_state.dart';
 
@@ -238,12 +239,16 @@ class SmartDetectionRule extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** At least one read or write permission must be defined.
   late final pulumi.Output<List<String>?> additionalEmailRecipients;
+
   /// The ID of the Application Insights component on which the Smart Detection Rule operates. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationInsightsId;
+
   /// Is the Application Insights Smart Detection Rule enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Specifies the name of the Application Insights Smart Detection Rule. Valid values include `Slow page load time`, `Slow server response time`, `Potential memory leak detected`, `Potential security issue detected`, `Long dependency duration`, `Degradation in server response time`, `Degradation in dependency duration`, `Degradation in trace severity ratio`, `Abnormal rise in exception volume`, `Abnormal rise in daily data volume`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Do emails get sent to subscription owners? Defaults to `true`.
   late final pulumi.Output<bool?> sendEmailsToSubscriptionOwners;
 
@@ -256,16 +261,24 @@ class SmartDetectionRule extends pulumi.CustomResource {
     SmartDetectionRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appinsights/smartDetectionRule:SmartDetectionRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalEmailRecipients = registerOutput<List<String>?>('additionalEmailRecipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:appinsights/smartDetectionRule:SmartDetectionRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalEmailRecipients = registerOutput<List<String>?>(
+      'additionalEmailRecipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
-    sendEmailsToSubscriptionOwners = registerOutput<bool?>('sendEmailsToSubscriptionOwners');
+    sendEmailsToSubscriptionOwners = registerOutput<bool?>(
+      'sendEmailsToSubscriptionOwners',
+    );
   }
 
   /// Gets an existing [SmartDetectionRule] resource's state with the given [name] and [id].
@@ -287,16 +300,24 @@ class SmartDetectionRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appinsights/smartDetectionRule:SmartDetectionRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalEmailRecipients = registerOutput<List<String>?>('additionalEmailRecipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:appinsights/smartDetectionRule:SmartDetectionRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalEmailRecipients = registerOutput<List<String>?>(
+      'additionalEmailRecipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
-    sendEmailsToSubscriptionOwners = registerOutput<bool?>('sendEmailsToSubscriptionOwners');
+    sendEmailsToSubscriptionOwners = registerOutput<bool?>(
+      'sendEmailsToSubscriptionOwners',
+    );
   }
 
   /// Creates a typed reference to an existing [SmartDetectionRule] resource.
@@ -308,10 +329,18 @@ class SmartDetectionRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalEmailRecipients = registerOutput<List<String>?>('additionalEmailRecipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalEmailRecipients = registerOutput<List<String>?>(
+      'additionalEmailRecipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     enabled = registerOutput<bool?>('enabled');
-    this.name = registerOutput<String>('name');
-    sendEmailsToSubscriptionOwners = registerOutput<bool?>('sendEmailsToSubscriptionOwners');
+    name = registerOutput<String>('name');
+    sendEmailsToSubscriptionOwners = registerOutput<bool?>(
+      'sendEmailsToSubscriptionOwners',
+    );
   }
 }

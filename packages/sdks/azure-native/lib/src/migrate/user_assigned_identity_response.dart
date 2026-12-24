@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserAssignedIdentityResponse {
-  final pulumi.Input<String?>? clientId;
-  final pulumi.Input<String?>? principalId;
-
-  /// Creates a new [UserAssignedIdentityResponse].
-  /// [clientId] Optional.
-  /// [principalId] Optional.
-  const UserAssignedIdentityResponse({
-    this.clientId,
-    this.principalId,
-  });
-
+class const UserAssignedIdentityResponse({
+  final pulumi.Input<String?>? clientId,
+  final pulumi.Input<String?>? principalId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -21,10 +13,16 @@ class UserAssignedIdentityResponse {
     };
   }
 
-  factory UserAssignedIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return UserAssignedIdentityResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

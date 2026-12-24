@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'model_agreement_args.dart';
 import 'model_agreement_state.dart';
 import 'model_agreement_timeouts.dart';
@@ -199,10 +200,12 @@ import 'model_agreement_timeouts.dart';
 class ModelAgreement extends pulumi.CustomResource {
   /// Model ID for the access request.
   late final pulumi.Output<String> modelId;
+
   /// Offer token encapsulates information for an offer.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> offerToken;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<ModelAgreementTimeouts?> timeouts;
@@ -216,15 +219,19 @@ class ModelAgreement extends pulumi.CustomResource {
     ModelAgreementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockfoundation/modelAgreement:ModelAgreement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrockfoundation/modelAgreement:ModelAgreement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     modelId = registerOutput<String>('modelId');
     offerToken = registerOutput<String>('offerToken');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ModelAgreementTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelAgreementTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ModelAgreementTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelAgreementTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [ModelAgreement] resource's state with the given [name] and [id].
@@ -246,15 +253,19 @@ class ModelAgreement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrockfoundation/modelAgreement:ModelAgreement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrockfoundation/modelAgreement:ModelAgreement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     modelId = registerOutput<String>('modelId');
     offerToken = registerOutput<String>('offerToken');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ModelAgreementTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelAgreementTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ModelAgreementTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelAgreementTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ModelAgreement] resource.
@@ -269,6 +280,10 @@ class ModelAgreement extends pulumi.CustomResource {
     modelId = registerOutput<String>('modelId');
     offerToken = registerOutput<String>('offerToken');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ModelAgreementTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelAgreementTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ModelAgreementTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelAgreementTimeouts.fromMap),
+    );
   }
 }

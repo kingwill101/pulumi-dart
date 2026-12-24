@@ -2,28 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetR2BucketSippyDestination {
+class const GetR2BucketSippyDestination({
   /// ID of the Cloudflare API token used when writing objects to this
   /// bucket.
-  final pulumi.Input<String> accessKeyId;
-  final pulumi.Input<String> account;
+  required final pulumi.Input<String> accessKeyId,
+  required final pulumi.Input<String> account,
+
   /// Name of the bucket on the provider.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Available values: "r2".
-  final pulumi.Input<String> r2BucketSippyProvider;
-
-  /// Creates a new [GetR2BucketSippyDestination].
-  /// [accessKeyId] ID of the Cloudflare API token used when writing objects to this
-  /// [account] Required.
-  /// [bucket] Name of the bucket on the provider.
-  /// [r2BucketSippyProvider] Available values: "r2".
-  const GetR2BucketSippyDestination({
-    required this.accessKeyId,
-    required this.account,
-    required this.bucket,
-    required this.r2BucketSippyProvider,
-  });
-
+  required final pulumi.Input<String> r2BucketSippyProvider,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': accessKeyId,
@@ -33,12 +23,15 @@ class GetR2BucketSippyDestination {
     };
   }
 
-  factory GetR2BucketSippyDestination.fromMap(Map<String, dynamic> map) {
-    return GetR2BucketSippyDestination(
-      accessKeyId: pulumi.Input.fromValue(map['accessKeyId'] as String),
-      account: pulumi.Input.fromValue(map['account'] as String),
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      r2BucketSippyProvider: pulumi.Input.fromValue(map['r2BucketSippyProvider'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyId: pulumi.decodeInput(map['accessKeyId'], pulumi.decodeString),
+      account: pulumi.decodeInput(map['account'], pulumi.decodeString),
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      r2BucketSippyProvider: pulumi.decodeInput(
+        map['r2BucketSippyProvider'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

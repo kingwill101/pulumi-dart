@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ct_alerting_args.dart';
 import 'ct_alerting_state.dart';
 
@@ -153,8 +154,10 @@ import 'ct_alerting_state.dart';
 class CtAlerting extends pulumi.CustomResource {
   /// Email addresses that receive CT alert notifications for the zone. A maximum of 100 addresses may be configured. Each address must be a valid RFC 5322 email address and must not contain a comma. Omitted from responses when no addresses are configured.
   late final pulumi.Output<List<String>?> emails;
+
   /// Whether CT alerting is enabled for the zone.
   late final pulumi.Output<bool> enabled;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -167,12 +170,18 @@ class CtAlerting extends pulumi.CustomResource {
     CtAlertingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/ctAlerting:CtAlerting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    emails = registerOutput<List<String>?>('emails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/ctAlerting:CtAlerting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    emails = registerOutput<List<String>?>(
+      'emails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -196,12 +205,18 @@ class CtAlerting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/ctAlerting:CtAlerting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    emails = registerOutput<List<String>?>('emails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/ctAlerting:CtAlerting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    emails = registerOutput<List<String>?>(
+      'emails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -215,7 +230,13 @@ class CtAlerting extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    emails = registerOutput<List<String>?>('emails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    emails = registerOutput<List<String>?>(
+      'emails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }

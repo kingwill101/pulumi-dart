@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details on the total up-time for the VM.
-class VmUptimeAssessmentsOperationResponse {
+class const VmUptimeAssessmentsOperationResponse({
   /// Number of days in a month for VM uptime.
-  final pulumi.Input<int?>? daysPerMonth;
+  final pulumi.Input<int?>? daysPerMonth,
+
   /// Number of hours per day for VM uptime.
-  final pulumi.Input<int?>? hoursPerDay;
-
-  /// Creates a new [VmUptimeAssessmentsOperationResponse].
-  /// [daysPerMonth] Number of days in a month for VM uptime.
-  /// [hoursPerDay] Number of hours per day for VM uptime.
-  const VmUptimeAssessmentsOperationResponse({
-    this.daysPerMonth,
-    this.hoursPerDay,
-  });
-
+  final pulumi.Input<int?>? hoursPerDay,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysPerMonth': ?daysPerMonth,
@@ -24,10 +17,16 @@ class VmUptimeAssessmentsOperationResponse {
     };
   }
 
-  factory VmUptimeAssessmentsOperationResponse.fromMap(Map<String, dynamic> map) {
-    return VmUptimeAssessmentsOperationResponse(
-      daysPerMonth: (() { final guardedValue = map['daysPerMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      hoursPerDay: (() { final guardedValue = map['hoursPerDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysPerMonth: pulumi.decodeOptionalInput(
+        map['daysPerMonth'],
+        pulumi.decodeInt,
+      ),
+      hoursPerDay: pulumi.decodeOptionalInput(
+        map['hoursPerDay'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description of a transform executed as part of an execution stage.
-class ComponentTransformResponse {
+class const ComponentTransformResponse({
   /// Dataflow service generated name for this source.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// User name for the original user transform with which this transform is most closely associated.
-  final pulumi.Input<String> originalTransform;
+  required final pulumi.Input<String> originalTransform,
+
   /// Human-readable name for this transform; may be user or system generated.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [ComponentTransformResponse].
-  /// [name] Dataflow service generated name for this source.
-  /// [originalTransform] User name for the original user transform with which this transform is most closely associated.
-  /// [userName] Human-readable name for this transform; may be user or system generated.
-  const ComponentTransformResponse({
-    required this.name,
-    required this.originalTransform,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,11 +21,14 @@ class ComponentTransformResponse {
     };
   }
 
-  factory ComponentTransformResponse.fromMap(Map<String, dynamic> map) {
-    return ComponentTransformResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      originalTransform: pulumi.Input.fromValue(map['originalTransform'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      originalTransform: pulumi.decodeInput(
+        map['originalTransform'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

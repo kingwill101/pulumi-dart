@@ -2,38 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayProxyEndpointsResult {
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> id;
+class const GetZeroTrustGatewayProxyEndpointsResult({
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> id,
+
   /// For `kind: ip`: Specify the list of CIDRs to restrict ingress connections.
-  final pulumi.Input<List<String>> ips;
+  required final pulumi.Input<List<String>> ips,
+
   /// The proxy endpoint kind
   /// Available values: "ip", "identity".
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Specify the name of the proxy endpoint.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specify the subdomain to use as the destination in the proxy client.
-  final pulumi.Input<String> subdomain;
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetZeroTrustGatewayProxyEndpointsResult].
-  /// [createdAt] Required.
-  /// [id] Required.
-  /// [ips] For `kind: ip`: Specify the list of CIDRs to restrict ingress connections.
-  /// [kind] The proxy endpoint kind
-  /// [name] Specify the name of the proxy endpoint.
-  /// [subdomain] Specify the subdomain to use as the destination in the proxy client.
-  /// [updatedAt] Required.
-  const GetZeroTrustGatewayProxyEndpointsResult({
-    required this.createdAt,
-    required this.id,
-    required this.ips,
-    required this.kind,
-    required this.name,
-    required this.subdomain,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> subdomain,
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -46,15 +32,18 @@ class GetZeroTrustGatewayProxyEndpointsResult {
     };
   }
 
-  factory GetZeroTrustGatewayProxyEndpointsResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayProxyEndpointsResult(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      ips: pulumi.Input.fromValue((map['ips'] as List).cast<String>()),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      subdomain: pulumi.Input.fromValue(map['subdomain'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      ips: pulumi.decodeInput(
+        map['ips'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      subdomain: pulumi.decodeInput(map['subdomain'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

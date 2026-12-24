@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssessment.
 /// {@endtemplate}
 /// {@macro pulumi_billingtrust_get_assessment_args_doc}
-class GetAssessmentArgs {
+class const GetAssessmentArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetAssessmentArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetAssessmentArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory GetAssessmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssessmentArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

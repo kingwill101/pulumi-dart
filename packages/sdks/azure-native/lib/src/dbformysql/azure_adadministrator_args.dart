@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AzureADAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_dbformysql_azure_adadministrator_args_doc}
-class AzureADAdministratorArgs {
+class const AzureADAdministratorArgs({
   /// The name of the Azure AD Administrator.
-  final pulumi.Input<String?>? administratorName;
+  final pulumi.Input<String?>? administratorName,
+
   /// Type of the sever administrator.
-  final pulumi.Input<dynamic>? administratorType;
+  final pulumi.Input<dynamic>? administratorType,
+
   /// The resource id of the identity used for AAD Authentication.
-  final pulumi.Input<String?>? identityResourceId;
+  final pulumi.Input<String?>? identityResourceId,
+
   /// Login name of the server administrator.
-  final pulumi.Input<String?>? login;
+  final pulumi.Input<String?>? login,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// SID (object ID) of the server administrator.
-  final pulumi.Input<String?>? sid;
+  final pulumi.Input<String?>? sid,
+
   /// Tenant ID of the administrator.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [AzureADAdministratorArgs].
-  /// [administratorName] The name of the Azure AD Administrator.
-  /// [administratorType] Type of the sever administrator.
-  /// [identityResourceId] The resource id of the identity used for AAD Authentication.
-  /// [login] Login name of the server administrator.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  /// [sid] SID (object ID) of the server administrator.
-  /// [tenantId] Tenant ID of the administrator.
-  const AzureADAdministratorArgs({
-    this.administratorName,
-    this.administratorType,
-    this.identityResourceId,
-    this.login,
-    required this.resourceGroupName,
-    required this.serverName,
-    this.sid,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorName': ?administratorName,
@@ -57,16 +44,31 @@ class AzureADAdministratorArgs {
     };
   }
 
-  factory AzureADAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return AzureADAdministratorArgs(
-      administratorName: (() { final guardedValue = map['administratorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      administratorType: (() { final guardedValue = map['administratorType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      identityResourceId: (() { final guardedValue = map['identityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      login: (() { final guardedValue = map['login']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      sid: (() { final guardedValue = map['sid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorName: pulumi.decodeOptionalInput(
+        map['administratorName'],
+        pulumi.decodeString,
+      ),
+      administratorType: pulumi.decodeOptionalInput(
+        map['administratorType'],
+        (value) => value,
+      ),
+      identityResourceId: pulumi.decodeOptionalInput(
+        map['identityResourceId'],
+        pulumi.decodeString,
+      ),
+      login: pulumi.decodeOptionalInput(map['login'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      sid: pulumi.decodeOptionalInput(map['sid'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

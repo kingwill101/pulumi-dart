@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceInlinePayload {
+class const AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceInlinePayload({
   /// Inline schema payload content.
-  final pulumi.Input<String> payload;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceInlinePayload].
-  /// [payload] Inline schema payload content.
-  const AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceInlinePayload({
-    required this.payload,
-  });
-
+  required final pulumi.Input<String> payload,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'payload': payload,
-    };
+    return <String, dynamic>{'payload': payload};
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceInlinePayload.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationHttpPassthroughSchemaSourceInlinePayload(
-      payload: pulumi.Input.fromValue(map['payload'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      payload: pulumi.decodeInput(map['payload'], pulumi.decodeString),
     );
   }
 }

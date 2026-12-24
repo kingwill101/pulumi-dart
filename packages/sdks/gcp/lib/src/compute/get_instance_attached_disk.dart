@@ -2,50 +2,36 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceAttachedDisk {
+class const GetInstanceAttachedDisk({
   /// Name with which the attached disk is accessible
   /// under `/dev/disk/by-id/`
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// A 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to encrypt this disk. Only one of kms_key_self_link, diskEncryptionKeyRsa and diskEncryptionKeyRaw may be set.
-  final pulumi.Input<String> diskEncryptionKeyRaw;
+  required final pulumi.Input<String> diskEncryptionKeyRaw,
+
   /// Specifies an RFC 4648 base64 encoded, RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. Only one of kms_key_self_link, diskEncryptionKeyRsa and diskEncryptionKeyRaw may be set.
-  final pulumi.Input<String> diskEncryptionKeyRsa;
+  required final pulumi.Input<String> diskEncryptionKeyRsa,
+
   /// The [RFC 4648 base64](https://tools.ietf.org/html/rfc4648#section-4)
   /// encoded SHA-256 hash of the [customer-supplied encryption key](https://cloud.google.com/compute/docs/disks/customer-supplied-encryption) that protects this resource.
-  final pulumi.Input<String> diskEncryptionKeySha256;
+  required final pulumi.Input<String> diskEncryptionKeySha256,
+
   /// The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used
-  final pulumi.Input<String> diskEncryptionServiceAccount;
+  required final pulumi.Input<String> diskEncryptionServiceAccount,
+
   /// Whether to force attach the regional disk even if it's currently attached to another instance. If you try to force attach a zonal disk to an instance, you will receive an error. Setting this parameter cause VM recreation.
-  final pulumi.Input<bool> forceAttach;
+  required final pulumi.Input<bool> forceAttach,
+
   /// The selfLink of the encryption key that is stored in Google Cloud KMS to encrypt this disk. Only one of kms_key_self_link, diskEncryptionKeyRsa and diskEncryptionKeyRaw may be set.
-  final pulumi.Input<String> kmsKeySelfLink;
+  required final pulumi.Input<String> kmsKeySelfLink,
+
   /// Read/write mode for the disk. One of `"READ_ONLY"` or `"READ_WRITE"`.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// The selfLink of the disk attached to this instance.
-  final pulumi.Input<String> source;
-
-  /// Creates a new [GetInstanceAttachedDisk].
-  /// [deviceName] Name with which the attached disk is accessible
-  /// [diskEncryptionKeyRaw] A 256-bit customer-supplied encryption key, encoded in RFC 4648 base64 to encrypt this disk. Only one of kms_key_self_link, diskEncryptionKeyRsa and diskEncryptionKeyRaw may be set.
-  /// [diskEncryptionKeyRsa] Specifies an RFC 4648 base64 encoded, RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. Only one of kms_key_self_link, diskEncryptionKeyRsa and diskEncryptionKeyRaw may be set.
-  /// [diskEncryptionKeySha256] The [RFC 4648 base64](https://tools.ietf.org/html/rfc4648#section-4)
-  /// [diskEncryptionServiceAccount] The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used
-  /// [forceAttach] Whether to force attach the regional disk even if it's currently attached to another instance. If you try to force attach a zonal disk to an instance, you will receive an error. Setting this parameter cause VM recreation.
-  /// [kmsKeySelfLink] The selfLink of the encryption key that is stored in Google Cloud KMS to encrypt this disk. Only one of kms_key_self_link, diskEncryptionKeyRsa and diskEncryptionKeyRaw may be set.
-  /// [mode] Read/write mode for the disk. One of `"READ_ONLY"` or `"READ_WRITE"`.
-  /// [source] The selfLink of the disk attached to this instance.
-  const GetInstanceAttachedDisk({
-    required this.deviceName,
-    required this.diskEncryptionKeyRaw,
-    required this.diskEncryptionKeyRsa,
-    required this.diskEncryptionKeySha256,
-    required this.diskEncryptionServiceAccount,
-    required this.forceAttach,
-    required this.kmsKeySelfLink,
-    required this.mode,
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -60,17 +46,32 @@ class GetInstanceAttachedDisk {
     };
   }
 
-  factory GetInstanceAttachedDisk.fromMap(Map<String, dynamic> map) {
-    return GetInstanceAttachedDisk(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      diskEncryptionKeyRaw: pulumi.Input.fromValue(map['diskEncryptionKeyRaw'] as String),
-      diskEncryptionKeyRsa: pulumi.Input.fromValue(map['diskEncryptionKeyRsa'] as String),
-      diskEncryptionKeySha256: pulumi.Input.fromValue(map['diskEncryptionKeySha256'] as String),
-      diskEncryptionServiceAccount: pulumi.Input.fromValue(map['diskEncryptionServiceAccount'] as String),
-      forceAttach: pulumi.Input.fromValue(map['forceAttach'] as bool),
-      kmsKeySelfLink: pulumi.Input.fromValue(map['kmsKeySelfLink'] as String),
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      diskEncryptionKeyRaw: pulumi.decodeInput(
+        map['diskEncryptionKeyRaw'],
+        pulumi.decodeString,
+      ),
+      diskEncryptionKeyRsa: pulumi.decodeInput(
+        map['diskEncryptionKeyRsa'],
+        pulumi.decodeString,
+      ),
+      diskEncryptionKeySha256: pulumi.decodeInput(
+        map['diskEncryptionKeySha256'],
+        pulumi.decodeString,
+      ),
+      diskEncryptionServiceAccount: pulumi.decodeInput(
+        map['diskEncryptionServiceAccount'],
+        pulumi.decodeString,
+      ),
+      forceAttach: pulumi.decodeInput(map['forceAttach'], pulumi.decodeBool),
+      kmsKeySelfLink: pulumi.decodeInput(
+        map['kmsKeySelfLink'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
     );
   }
 }

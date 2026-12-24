@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDlpDataTagCategoriesResultTag {
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> description;
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetZeroTrustDlpDataTagCategoriesResultTag].
-  /// [createdAt] Required.
-  /// [description] Required.
-  /// [id] Required.
-  /// [name] Required.
-  /// [updatedAt] Required.
-  const GetZeroTrustDlpDataTagCategoriesResultTag({
-    required this.createdAt,
-    required this.description,
-    required this.id,
-    required this.name,
-    required this.updatedAt,
-  });
-
+class const GetZeroTrustDlpDataTagCategoriesResultTag({
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -33,13 +19,13 @@ class GetZeroTrustDlpDataTagCategoriesResultTag {
     };
   }
 
-  factory GetZeroTrustDlpDataTagCategoriesResultTag.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpDataTagCategoriesResultTag(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

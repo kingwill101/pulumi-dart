@@ -1,39 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_cron_trigger_schedule.dart';
 
 /// Input properties used for looking up and filtering WorkerCronTrigger resources.
-class WorkerCronTriggerState {
+class const WorkerCronTriggerState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
-  final pulumi.Input<List<WorkerCronTriggerSchedule>?>? schedules;
+  final pulumi.Input<String?>? accountId,
+  final pulumi.Input<List<WorkerCronTriggerSchedule>?>? schedules,
+
   /// Name of the script.
-  final pulumi.Input<String?>? scriptName;
-
-  /// Creates a new [WorkerCronTriggerState].
-  /// [accountId] Identifier.
-  /// [schedules] Optional.
-  /// [scriptName] Name of the script.
-  const WorkerCronTriggerState({
-    this.accountId,
-    this.schedules,
-    this.scriptName,
-  });
-
+  final pulumi.Input<String?>? scriptName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
-      'schedules': ?pulumi.Input.mapOptionalInputValue<List<WorkerCronTriggerSchedule>, List<Map<String, dynamic>>>(schedules, (value) => pulumi.Input.encodeList<WorkerCronTriggerSchedule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'schedules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WorkerCronTriggerSchedule>,
+            List<Map<String, dynamic>>
+          >(
+            schedules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WorkerCronTriggerSchedule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'scriptName': ?scriptName,
     };
   }
 
-  factory WorkerCronTriggerState.fromMap(Map<String, dynamic> map) {
-    return WorkerCronTriggerState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schedules: (() { final guardedValue = map['schedules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WorkerCronTriggerSchedule>(guardedValue, (value) => WorkerCronTriggerSchedule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      scriptName: (() { final guardedValue = map['scriptName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      schedules: pulumi.decodeOptionalInput(
+        map['schedules'],
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerCronTriggerSchedule.fromMap),
+      ),
+      scriptName: pulumi.decodeOptionalInput(
+        map['scriptName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

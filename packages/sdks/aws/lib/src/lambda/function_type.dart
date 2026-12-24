@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_accelerator_config.dart';
 import 'function_args.dart';
 import 'function_capacity_provider_config.dart';
@@ -4933,110 +4934,163 @@ import 'function_vpc_config.dart';
 class FunctionType extends pulumi.CustomResource {
   /// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
   late final pulumi.Output<FunctionAcceleratorConfig?> acceleratorConfig;
+
   /// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
   late final pulumi.Output<List<String>> architectures;
+
   /// ARN identifying your Lambda Function.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for Lambda Capacity Provider. See below.
-  late final pulumi.Output<FunctionCapacityProviderConfig?> capacityProviderConfig;
+  late final pulumi.Output<FunctionCapacityProviderConfig?>
+  capacityProviderConfig;
+
   /// Path to the function's deployment package within the local filesystem. Conflicts with `imageUri` and `s3Bucket`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
   late final pulumi.Output<dynamic> code;
+
   /// Base64-encoded representation the source code package file. Use this argument to trigger updates when the function source code changes. For OCI, this value is relayed directly from the image digest. For zip files, this value is the Base64 encoded SHA-256 hash of the `.zip` file. Layers are not included in the calculation. To trigger updates using a non-standard hashing algorithm, use the `sourceCodeHash` argument instead.
   late final pulumi.Output<String> codeSha256;
+
   /// ARN of a code-signing configuration to enable code signing for this function.
   late final pulumi.Output<String?> codeSigningConfigArn;
+
   /// Configuration block for dead letter queue. See below.
   late final pulumi.Output<FunctionDeadLetterConfig?> deadLetterConfig;
+
   /// Description of what your Lambda Function does.
   late final pulumi.Output<String?> description;
+
   /// Configuration block for durable function settings. See below. `durableConfig` may only be available in [limited regions](https://builder.aws.com/build/capabilities), including `us-east-2`.
   late final pulumi.Output<FunctionDurableConfig?> durableConfig;
+
   /// Configuration block for environment variables. See below.
   late final pulumi.Output<FunctionEnvironment?> environment;
+
   /// Amount of ephemeral storage (`/tmp`) to allocate for the Lambda Function. See below.
   late final pulumi.Output<FunctionEphemeralStorage> ephemeralStorage;
+
   /// Configuration block for EFS or S3 Files file system. See below.
   late final pulumi.Output<FunctionFileSystemConfig?> fileSystemConfig;
+
   /// Function entry point in your code. Required if `packageType` is `Zip`.
   late final pulumi.Output<String?> handler;
+
   /// Container image configuration values. See below.
   late final pulumi.Output<FunctionImageConfig?> imageConfig;
+
   /// ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3Bucket`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
   late final pulumi.Output<String?> imageUri;
+
   /// ARN to be used for invoking Lambda Function from API Gateway - to be used in `aws.apigateway.Integration`'s `uri`.
   late final pulumi.Output<String> invokeArn;
+
   /// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Date this resource was last modified.
   late final pulumi.Output<String> lastModified;
+
   /// List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
   late final pulumi.Output<List<String>?> layers;
+
   /// Configuration block for advanced logging settings. See below.
   late final pulumi.Output<FunctionLoggingConfig> loggingConfig;
+
   /// Amount of memory in MB your Lambda Function can use at runtime. Valid value between 128 MB to 32,768 MB (32 GB), in 1 MB increments. Defaults to 128.
   late final pulumi.Output<int?> memorySize;
+
   /// Unique name for your Lambda Function.
   late final pulumi.Output<String> name;
+
   /// Lambda deployment package type. Valid values are `Zip` and `Image`. Defaults to `Zip`.
   late final pulumi.Output<String?> packageType;
+
   /// Whether to publish creation/change as new Lambda Function Version. Defaults to `false`.
   late final pulumi.Output<bool?> publish;
+
   /// Whether to publish to a alias or version number. Omit for regular version publishing. Option is `LATEST_PUBLISHED`.
   late final pulumi.Output<String?> publishTo;
+
   /// ARN identifying your Lambda Function Version (if versioning is enabled via `publish = true`).
   late final pulumi.Output<String> qualifiedArn;
+
   /// Qualified ARN (ARN with lambda version number) to be used for invoking Lambda Function from API Gateway - to be used in `aws.apigateway.Integration`'s `uri`.
   late final pulumi.Output<String> qualifiedInvokeArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to replace the security groups on the function's VPC configuration prior to destruction. Default is `false`.
   late final pulumi.Output<bool?> replaceSecurityGroupsOnDestroy;
+
   /// List of security group IDs to assign to the function's VPC configuration prior to destruction. Required if `replaceSecurityGroupsOnDestroy` is `true`.
   late final pulumi.Output<List<String>?> replacementSecurityGroupIds;
+
   /// Amount of reserved concurrent executions for this lambda function. A value of `0` disables lambda from being triggered and `-1` removes any concurrency limitations. Defaults to Unreserved Concurrency Limits `-1`.
   late final pulumi.Output<int?> reservedConcurrentExecutions;
+
   /// ARN to be used for invoking Lambda Function from API Gateway with response streaming - to be used in `aws.apigateway.Integration`'s `uri`.
   late final pulumi.Output<String> responseStreamingInvokeArn;
+
   /// ARN of the function's execution role. The role provides the function's identity and access to AWS services and resources.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> role;
+
   /// Identifier of the function's runtime. Required if `packageType` is `Zip`. See [Runtimes](https://docs.aws.amazon.com/lambda/latest/dg/API_CreateFunction.html#SSS-CreateFunction-request-Runtime) for valid values.
   late final pulumi.Output<String?> runtime;
+
   /// S3 bucket location containing the function's deployment package. Conflicts with `filename` and `imageUri`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
   late final pulumi.Output<String?> s3Bucket;
+
   /// S3 key of an object containing the function's deployment package. Required if `s3Bucket` is set.
   late final pulumi.Output<String?> s3Key;
+
   /// Object version containing the function's deployment package. Conflicts with `filename` and `imageUri`.
   late final pulumi.Output<String?> s3ObjectVersion;
+
   /// ARN of the signing job.
   late final pulumi.Output<String> signingJobArn;
+
   /// ARN of the signing profile version.
   late final pulumi.Output<String> signingProfileVersionArn;
+
   /// Whether to retain the old version of a previously deployed Lambda Layer. Default is `false`.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// Configuration block for snap start settings. See below.
   late final pulumi.Output<FunctionSnapStart?> snapStart;
+
   /// User-defined hash of the source code package file. Use this argument to trigger updates when the local function source code changes. This is a synthetic argument tracked only by the AWS provider and does not need to match the hashing algorithm used by Lambda to compute the `CodeSha256` response value. Out-of-band changes to the source code _will not_ be captured by this argument. To include out-of-band source code changes as an update trigger, use the `codeSha256` argument instead.
   late final pulumi.Output<String> sourceCodeHash;
+
   /// Size in bytes of the function .zip file.
   late final pulumi.Output<int> sourceCodeSize;
+
   /// ARN of the KMS key used to encrypt the function's `.zip` deployment package. Conflicts with `imageUri`.
   late final pulumi.Output<String?> sourceKmsKeyArn;
+
   /// Key-value map of tags for the Lambda function. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block for Tenancy. See below.
   late final pulumi.Output<FunctionTenancyConfig?> tenancyConfig;
+
   /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
   late final pulumi.Output<int?> timeout;
+
   /// Configuration block for X-Ray tracing. See below.
   late final pulumi.Output<FunctionTracingConfig> tracingConfig;
+
   /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
   late final pulumi.Output<bool?> useResourceTimeoutForPropagation;
+
   /// Latest published version of your Lambda Function.
   late final pulumi.Output<String> version;
+
   /// Configuration block for VPC. See below.
   late final pulumi.Output<FunctionVpcConfig?> vpcConfig;
 
@@ -5049,32 +5103,82 @@ class FunctionType extends pulumi.CustomResource {
     FunctionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/function:Function',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>('acceleratorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionAcceleratorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    architectures = registerOutput<List<String>>('architectures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lambda/function:Function',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>(
+      'acceleratorConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionAcceleratorConfig.fromMap),
+    );
+    architectures = registerOutput<List<String>>(
+      'architectures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>('capacityProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionCapacityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>(
+      'capacityProviderConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionCapacityProviderConfig.fromMap,
+      ),
+    );
     code = registerOutput<dynamic>('code');
     codeSha256 = registerOutput<String>('codeSha256');
     codeSigningConfigArn = registerOutput<String?>('codeSigningConfigArn');
-    deadLetterConfig = registerOutput<FunctionDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterConfig = registerOutput<FunctionDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDeadLetterConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
-    durableConfig = registerOutput<FunctionDurableConfig?>('durableConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionDurableConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environment = registerOutput<FunctionEnvironment?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEnvironment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ephemeralStorage = registerOutput<FunctionEphemeralStorage>('ephemeralStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEphemeralStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileSystemConfig = registerOutput<FunctionFileSystemConfig?>('fileSystemConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionFileSystemConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    durableConfig = registerOutput<FunctionDurableConfig?>(
+      'durableConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDurableConfig.fromMap),
+    );
+    environment = registerOutput<FunctionEnvironment?>(
+      'environment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEnvironment.fromMap),
+    );
+    ephemeralStorage = registerOutput<FunctionEphemeralStorage>(
+      'ephemeralStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEphemeralStorage.fromMap),
+    );
+    fileSystemConfig = registerOutput<FunctionFileSystemConfig?>(
+      'fileSystemConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionFileSystemConfig.fromMap),
+    );
     handler = registerOutput<String?>('handler');
-    imageConfig = registerOutput<FunctionImageConfig?>('imageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionImageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imageConfig = registerOutput<FunctionImageConfig?>(
+      'imageConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionImageConfig.fromMap),
+    );
     imageUri = registerOutput<String?>('imageUri');
     invokeArn = registerOutput<String>('invokeArn');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastModified = registerOutput<String>('lastModified');
-    layers = registerOutput<List<String>?>('layers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loggingConfig = registerOutput<FunctionLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    layers = registerOutput<List<String>?>(
+      'layers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loggingConfig = registerOutput<FunctionLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionLoggingConfig.fromMap),
+    );
     memorySize = registerOutput<int?>('memorySize');
     this.name = registerOutput<String>('name');
     packageType = registerOutput<String?>('packageType');
@@ -5083,30 +5187,74 @@ class FunctionType extends pulumi.CustomResource {
     qualifiedArn = registerOutput<String>('qualifiedArn');
     qualifiedInvokeArn = registerOutput<String>('qualifiedInvokeArn');
     region = registerOutput<String>('region');
-    replaceSecurityGroupsOnDestroy = registerOutput<bool?>('replaceSecurityGroupsOnDestroy');
-    replacementSecurityGroupIds = registerOutput<List<String>?>('replacementSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    reservedConcurrentExecutions = registerOutput<int?>('reservedConcurrentExecutions');
-    responseStreamingInvokeArn = registerOutput<String>('responseStreamingInvokeArn');
+    replaceSecurityGroupsOnDestroy = registerOutput<bool?>(
+      'replaceSecurityGroupsOnDestroy',
+    );
+    replacementSecurityGroupIds = registerOutput<List<String>?>(
+      'replacementSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    reservedConcurrentExecutions = registerOutput<int?>(
+      'reservedConcurrentExecutions',
+    );
+    responseStreamingInvokeArn = registerOutput<String>(
+      'responseStreamingInvokeArn',
+    );
     role = registerOutput<String>('role');
     runtime = registerOutput<String?>('runtime');
     s3Bucket = registerOutput<String?>('s3Bucket');
     s3Key = registerOutput<String?>('s3Key');
     s3ObjectVersion = registerOutput<String?>('s3ObjectVersion');
     signingJobArn = registerOutput<String>('signingJobArn');
-    signingProfileVersionArn = registerOutput<String>('signingProfileVersionArn');
+    signingProfileVersionArn = registerOutput<String>(
+      'signingProfileVersionArn',
+    );
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    snapStart = registerOutput<FunctionSnapStart?>('snapStart', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionSnapStart.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snapStart = registerOutput<FunctionSnapStart?>(
+      'snapStart',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionSnapStart.fromMap),
+    );
     sourceCodeHash = registerOutput<String>('sourceCodeHash');
     sourceCodeSize = registerOutput<int>('sourceCodeSize');
     sourceKmsKeyArn = registerOutput<String?>('sourceKmsKeyArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenancyConfig = registerOutput<FunctionTenancyConfig?>('tenancyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionTenancyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenancyConfig = registerOutput<FunctionTenancyConfig?>(
+      'tenancyConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionTenancyConfig.fromMap),
+    );
     timeout = registerOutput<int?>('timeout');
-    tracingConfig = registerOutput<FunctionTracingConfig>('tracingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionTracingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    useResourceTimeoutForPropagation = registerOutput<bool?>('useResourceTimeoutForPropagation');
+    tracingConfig = registerOutput<FunctionTracingConfig>(
+      'tracingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionTracingConfig.fromMap),
+    );
+    useResourceTimeoutForPropagation = registerOutput<bool?>(
+      'useResourceTimeoutForPropagation',
+    );
     version = registerOutput<String>('version');
-    vpcConfig = registerOutput<FunctionVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<FunctionVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [FunctionType] resource's state with the given [name] and [id].
@@ -5128,32 +5276,82 @@ class FunctionType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/function:Function',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>('acceleratorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionAcceleratorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    architectures = registerOutput<List<String>>('architectures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:lambda/function:Function',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>(
+      'acceleratorConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionAcceleratorConfig.fromMap),
+    );
+    architectures = registerOutput<List<String>>(
+      'architectures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>('capacityProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionCapacityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>(
+      'capacityProviderConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionCapacityProviderConfig.fromMap,
+      ),
+    );
     code = registerOutput<dynamic>('code');
     codeSha256 = registerOutput<String>('codeSha256');
     codeSigningConfigArn = registerOutput<String?>('codeSigningConfigArn');
-    deadLetterConfig = registerOutput<FunctionDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterConfig = registerOutput<FunctionDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDeadLetterConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
-    durableConfig = registerOutput<FunctionDurableConfig?>('durableConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionDurableConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environment = registerOutput<FunctionEnvironment?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEnvironment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ephemeralStorage = registerOutput<FunctionEphemeralStorage>('ephemeralStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEphemeralStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileSystemConfig = registerOutput<FunctionFileSystemConfig?>('fileSystemConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionFileSystemConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    durableConfig = registerOutput<FunctionDurableConfig?>(
+      'durableConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDurableConfig.fromMap),
+    );
+    environment = registerOutput<FunctionEnvironment?>(
+      'environment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEnvironment.fromMap),
+    );
+    ephemeralStorage = registerOutput<FunctionEphemeralStorage>(
+      'ephemeralStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEphemeralStorage.fromMap),
+    );
+    fileSystemConfig = registerOutput<FunctionFileSystemConfig?>(
+      'fileSystemConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionFileSystemConfig.fromMap),
+    );
     handler = registerOutput<String?>('handler');
-    imageConfig = registerOutput<FunctionImageConfig?>('imageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionImageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imageConfig = registerOutput<FunctionImageConfig?>(
+      'imageConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionImageConfig.fromMap),
+    );
     imageUri = registerOutput<String?>('imageUri');
     invokeArn = registerOutput<String>('invokeArn');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastModified = registerOutput<String>('lastModified');
-    layers = registerOutput<List<String>?>('layers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loggingConfig = registerOutput<FunctionLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    layers = registerOutput<List<String>?>(
+      'layers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loggingConfig = registerOutput<FunctionLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionLoggingConfig.fromMap),
+    );
     memorySize = registerOutput<int?>('memorySize');
     this.name = registerOutput<String>('name');
     packageType = registerOutput<String?>('packageType');
@@ -5162,30 +5360,74 @@ class FunctionType extends pulumi.CustomResource {
     qualifiedArn = registerOutput<String>('qualifiedArn');
     qualifiedInvokeArn = registerOutput<String>('qualifiedInvokeArn');
     region = registerOutput<String>('region');
-    replaceSecurityGroupsOnDestroy = registerOutput<bool?>('replaceSecurityGroupsOnDestroy');
-    replacementSecurityGroupIds = registerOutput<List<String>?>('replacementSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    reservedConcurrentExecutions = registerOutput<int?>('reservedConcurrentExecutions');
-    responseStreamingInvokeArn = registerOutput<String>('responseStreamingInvokeArn');
+    replaceSecurityGroupsOnDestroy = registerOutput<bool?>(
+      'replaceSecurityGroupsOnDestroy',
+    );
+    replacementSecurityGroupIds = registerOutput<List<String>?>(
+      'replacementSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    reservedConcurrentExecutions = registerOutput<int?>(
+      'reservedConcurrentExecutions',
+    );
+    responseStreamingInvokeArn = registerOutput<String>(
+      'responseStreamingInvokeArn',
+    );
     role = registerOutput<String>('role');
     runtime = registerOutput<String?>('runtime');
     s3Bucket = registerOutput<String?>('s3Bucket');
     s3Key = registerOutput<String?>('s3Key');
     s3ObjectVersion = registerOutput<String?>('s3ObjectVersion');
     signingJobArn = registerOutput<String>('signingJobArn');
-    signingProfileVersionArn = registerOutput<String>('signingProfileVersionArn');
+    signingProfileVersionArn = registerOutput<String>(
+      'signingProfileVersionArn',
+    );
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    snapStart = registerOutput<FunctionSnapStart?>('snapStart', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionSnapStart.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snapStart = registerOutput<FunctionSnapStart?>(
+      'snapStart',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionSnapStart.fromMap),
+    );
     sourceCodeHash = registerOutput<String>('sourceCodeHash');
     sourceCodeSize = registerOutput<int>('sourceCodeSize');
     sourceKmsKeyArn = registerOutput<String?>('sourceKmsKeyArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenancyConfig = registerOutput<FunctionTenancyConfig?>('tenancyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionTenancyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenancyConfig = registerOutput<FunctionTenancyConfig?>(
+      'tenancyConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionTenancyConfig.fromMap),
+    );
     timeout = registerOutput<int?>('timeout');
-    tracingConfig = registerOutput<FunctionTracingConfig>('tracingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionTracingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    useResourceTimeoutForPropagation = registerOutput<bool?>('useResourceTimeoutForPropagation');
+    tracingConfig = registerOutput<FunctionTracingConfig>(
+      'tracingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionTracingConfig.fromMap),
+    );
+    useResourceTimeoutForPropagation = registerOutput<bool?>(
+      'useResourceTimeoutForPropagation',
+    );
     version = registerOutput<String>('version');
-    vpcConfig = registerOutput<FunctionVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<FunctionVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [FunctionType] resource.
@@ -5197,58 +5439,152 @@ class FunctionType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>('acceleratorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionAcceleratorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    architectures = registerOutput<List<String>>('architectures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>(
+      'acceleratorConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionAcceleratorConfig.fromMap),
+    );
+    architectures = registerOutput<List<String>>(
+      'architectures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>('capacityProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionCapacityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>(
+      'capacityProviderConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionCapacityProviderConfig.fromMap,
+      ),
+    );
     code = registerOutput<dynamic>('code');
     codeSha256 = registerOutput<String>('codeSha256');
     codeSigningConfigArn = registerOutput<String?>('codeSigningConfigArn');
-    deadLetterConfig = registerOutput<FunctionDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterConfig = registerOutput<FunctionDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDeadLetterConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
-    durableConfig = registerOutput<FunctionDurableConfig?>('durableConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionDurableConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    environment = registerOutput<FunctionEnvironment?>('environment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEnvironment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ephemeralStorage = registerOutput<FunctionEphemeralStorage>('ephemeralStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionEphemeralStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileSystemConfig = registerOutput<FunctionFileSystemConfig?>('fileSystemConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionFileSystemConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    durableConfig = registerOutput<FunctionDurableConfig?>(
+      'durableConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionDurableConfig.fromMap),
+    );
+    environment = registerOutput<FunctionEnvironment?>(
+      'environment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEnvironment.fromMap),
+    );
+    ephemeralStorage = registerOutput<FunctionEphemeralStorage>(
+      'ephemeralStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionEphemeralStorage.fromMap),
+    );
+    fileSystemConfig = registerOutput<FunctionFileSystemConfig?>(
+      'fileSystemConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionFileSystemConfig.fromMap),
+    );
     handler = registerOutput<String?>('handler');
-    imageConfig = registerOutput<FunctionImageConfig?>('imageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionImageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    imageConfig = registerOutput<FunctionImageConfig?>(
+      'imageConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionImageConfig.fromMap),
+    );
     imageUri = registerOutput<String?>('imageUri');
     invokeArn = registerOutput<String>('invokeArn');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastModified = registerOutput<String>('lastModified');
-    layers = registerOutput<List<String>?>('layers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loggingConfig = registerOutput<FunctionLoggingConfig>('loggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    layers = registerOutput<List<String>?>(
+      'layers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loggingConfig = registerOutput<FunctionLoggingConfig>(
+      'loggingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionLoggingConfig.fromMap),
+    );
     memorySize = registerOutput<int?>('memorySize');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packageType = registerOutput<String?>('packageType');
     publish = registerOutput<bool?>('publish');
     publishTo = registerOutput<String?>('publishTo');
     qualifiedArn = registerOutput<String>('qualifiedArn');
     qualifiedInvokeArn = registerOutput<String>('qualifiedInvokeArn');
     region = registerOutput<String>('region');
-    replaceSecurityGroupsOnDestroy = registerOutput<bool?>('replaceSecurityGroupsOnDestroy');
-    replacementSecurityGroupIds = registerOutput<List<String>?>('replacementSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    reservedConcurrentExecutions = registerOutput<int?>('reservedConcurrentExecutions');
-    responseStreamingInvokeArn = registerOutput<String>('responseStreamingInvokeArn');
+    replaceSecurityGroupsOnDestroy = registerOutput<bool?>(
+      'replaceSecurityGroupsOnDestroy',
+    );
+    replacementSecurityGroupIds = registerOutput<List<String>?>(
+      'replacementSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    reservedConcurrentExecutions = registerOutput<int?>(
+      'reservedConcurrentExecutions',
+    );
+    responseStreamingInvokeArn = registerOutput<String>(
+      'responseStreamingInvokeArn',
+    );
     role = registerOutput<String>('role');
     runtime = registerOutput<String?>('runtime');
     s3Bucket = registerOutput<String?>('s3Bucket');
     s3Key = registerOutput<String?>('s3Key');
     s3ObjectVersion = registerOutput<String?>('s3ObjectVersion');
     signingJobArn = registerOutput<String>('signingJobArn');
-    signingProfileVersionArn = registerOutput<String>('signingProfileVersionArn');
+    signingProfileVersionArn = registerOutput<String>(
+      'signingProfileVersionArn',
+    );
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    snapStart = registerOutput<FunctionSnapStart?>('snapStart', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionSnapStart.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snapStart = registerOutput<FunctionSnapStart?>(
+      'snapStart',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionSnapStart.fromMap),
+    );
     sourceCodeHash = registerOutput<String>('sourceCodeHash');
     sourceCodeSize = registerOutput<int>('sourceCodeSize');
     sourceKmsKeyArn = registerOutput<String?>('sourceKmsKeyArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenancyConfig = registerOutput<FunctionTenancyConfig?>('tenancyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionTenancyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenancyConfig = registerOutput<FunctionTenancyConfig?>(
+      'tenancyConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionTenancyConfig.fromMap),
+    );
     timeout = registerOutput<int?>('timeout');
-    tracingConfig = registerOutput<FunctionTracingConfig>('tracingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionTracingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    useResourceTimeoutForPropagation = registerOutput<bool?>('useResourceTimeoutForPropagation');
+    tracingConfig = registerOutput<FunctionTracingConfig>(
+      'tracingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionTracingConfig.fromMap),
+    );
+    useResourceTimeoutForPropagation = registerOutput<bool?>(
+      'useResourceTimeoutForPropagation',
+    );
     version = registerOutput<String>('version');
-    vpcConfig = registerOutput<FunctionVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfig = registerOutput<FunctionVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionVpcConfig.fromMap),
+    );
   }
 }

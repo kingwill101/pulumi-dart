@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptions.
 /// {@endtemplate}
 /// {@macro pulumi_core_get_subscriptions_get_subscriptions_args_doc}
-class GetSubscriptionsArgs {
+class const GetSubscriptionsArgs({
   /// A case-insensitive value which must be contained within the `displayName` field, used to filter the results
-  final pulumi.Input<String?>? displayNameContains;
+  final pulumi.Input<String?>? displayNameContains,
+
   /// A case-insensitive prefix which can be used to filter on the `displayName` field
-  final pulumi.Input<String?>? displayNamePrefix;
-
-  /// Creates a new [GetSubscriptionsArgs].
-  /// [displayNameContains] A case-insensitive value which must be contained within the `displayName` field, used to filter the results
-  /// [displayNamePrefix] A case-insensitive prefix which can be used to filter on the `displayName` field
-  const GetSubscriptionsArgs({
-    this.displayNameContains,
-    this.displayNamePrefix,
-  });
-
+  final pulumi.Input<String?>? displayNamePrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayNameContains': ?displayNameContains,
@@ -27,10 +20,16 @@ class GetSubscriptionsArgs {
     };
   }
 
-  factory GetSubscriptionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionsArgs(
-      displayNameContains: (() { final guardedValue = map['displayNameContains']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayNamePrefix: (() { final guardedValue = map['displayNamePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayNameContains: pulumi.decodeOptionalInput(
+        map['displayNameContains'],
+        pulumi.decodeString,
+      ),
+      displayNamePrefix: pulumi.decodeOptionalInput(
+        map['displayNamePrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

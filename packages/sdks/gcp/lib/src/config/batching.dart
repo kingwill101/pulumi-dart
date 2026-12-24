@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Batching {
-  final pulumi.Input<bool?>? enableBatching;
-  final pulumi.Input<String?>? sendAfter;
-
-  /// Creates a new [Batching].
-  /// [enableBatching] Optional.
-  /// [sendAfter] Optional.
-  const Batching({
-    this.enableBatching,
-    this.sendAfter,
-  });
-
+class const Batching({
+  final pulumi.Input<bool?>? enableBatching,
+  final pulumi.Input<String?>? sendAfter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableBatching': ?enableBatching,
@@ -21,10 +13,16 @@ class Batching {
     };
   }
 
-  factory Batching.fromMap(Map<String, dynamic> map) {
-    return Batching(
-      enableBatching: (() { final guardedValue = map['enableBatching']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sendAfter: (() { final guardedValue = map['sendAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableBatching: pulumi.decodeOptionalInput(
+        map['enableBatching'],
+        pulumi.decodeBool,
+      ),
+      sendAfter: pulumi.decodeOptionalInput(
+        map['sendAfter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

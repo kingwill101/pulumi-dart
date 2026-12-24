@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMachineImage.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_machine_image_args_doc}
-class GetMachineImageArgs {
-  final pulumi.Input<String> machineImage;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMachineImageArgs].
-  /// [machineImage] Required.
-  /// [project] Optional.
-  const GetMachineImageArgs({
-    required this.machineImage,
-    this.project,
-  });
-
+class const GetMachineImageArgs({
+  required final pulumi.Input<String> machineImage,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'machineImage': machineImage,
-      'project': ?project,
-    };
+    return <String, dynamic>{'machineImage': machineImage, 'project': ?project};
   }
 
-  factory GetMachineImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetMachineImageArgs(
-      machineImage: pulumi.Input.fromValue(map['machineImage'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      machineImage: pulumi.decodeInput(
+        map['machineImage'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

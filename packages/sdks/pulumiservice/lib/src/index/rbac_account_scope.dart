@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RbacAccountScope implements pulumi.PulumiEnum<String> {
+enum RbacAccountScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   insightsAccountDelete("insights_account:delete"),
   insightsAccountRead("insights_account:read"),
   insightsAccountScan("insights_account:scan"),
@@ -13,16 +14,18 @@ enum RbacAccountScope implements pulumi.PulumiEnum<String> {
   insightsAccountScanResume("insights_account_scan:resume"),
   insightsAccountScanUpdate("insights_account_scan:update");
 
-  const RbacAccountScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RbacAccountScope fromValue(String value) {
-    for (final item in RbacAccountScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RbacAccountScope value: $value');
-  }
+  static RbacAccountScope fromValue(String value) => switch (value) {
+    "insights_account:delete" => .insightsAccountDelete,
+    "insights_account:read" => .insightsAccountRead,
+    "insights_account:scan" => .insightsAccountScan,
+    "insights_account:update" => .insightsAccountUpdate,
+    "insights_account_access:read" => .insightsAccountAccessRead,
+    "insights_account_access:update" => .insightsAccountAccessUpdate,
+    "insights_account_scan:cancel" => .insightsAccountScanCancel,
+    "insights_account_scan:pause" => .insightsAccountScanPause,
+    "insights_account_scan:read" => .insightsAccountScanRead,
+    "insights_account_scan:resume" => .insightsAccountScanResume,
+    "insights_account_scan:update" => .insightsAccountScanUpdate,
+    _ => throw ArgumentError('Unknown RbacAccountScope value: $value'),
+  };
 }

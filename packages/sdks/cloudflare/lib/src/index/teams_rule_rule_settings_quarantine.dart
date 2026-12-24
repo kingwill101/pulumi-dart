@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TeamsRuleRuleSettingsQuarantine {
+class const TeamsRuleRuleSettingsQuarantine({
   /// Specify the types of files to sandbox.
-  final pulumi.Input<List<String>?>? fileTypes;
-
-  /// Creates a new [TeamsRuleRuleSettingsQuarantine].
-  /// [fileTypes] Specify the types of files to sandbox.
-  const TeamsRuleRuleSettingsQuarantine({
-    this.fileTypes,
-  });
-
+  final pulumi.Input<List<String>?>? fileTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fileTypes': ?fileTypes,
-    };
+    return <String, dynamic>{'fileTypes': ?fileTypes};
   }
 
-  factory TeamsRuleRuleSettingsQuarantine.fromMap(Map<String, dynamic> map) {
-    return TeamsRuleRuleSettingsQuarantine(
-      fileTypes: (() { final guardedValue = map['fileTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileTypes: pulumi.decodeOptionalInput(
+        map['fileTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

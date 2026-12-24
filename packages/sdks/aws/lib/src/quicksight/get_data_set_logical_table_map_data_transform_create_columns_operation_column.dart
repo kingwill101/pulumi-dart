@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn {
-  final pulumi.Input<String> columnId;
-  final pulumi.Input<String> columnName;
-  final pulumi.Input<String> expression;
-
-  /// Creates a new [GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn].
-  /// [columnId] Required.
-  /// [columnName] Required.
-  /// [expression] Required.
-  const GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn({
-    required this.columnId,
-    required this.columnName,
-    required this.expression,
-  });
-
+class const GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn({
+  required final pulumi.Input<String> columnId,
+  required final pulumi.Input<String> columnName,
+  required final pulumi.Input<String> expression,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnId': columnId,
@@ -25,11 +15,11 @@ class GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn {
     };
   }
 
-  factory GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn.fromMap(Map<String, dynamic> map) {
-    return GetDataSetLogicalTableMapDataTransformCreateColumnsOperationColumn(
-      columnId: pulumi.Input.fromValue(map['columnId'] as String),
-      columnName: pulumi.Input.fromValue(map['columnName'] as String),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnId: pulumi.decodeInput(map['columnId'], pulumi.decodeString),
+      columnName: pulumi.decodeInput(map['columnName'], pulumi.decodeString),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
     );
   }
 }

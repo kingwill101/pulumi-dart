@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFunctionIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfunctions_get_function_iam_policy_get_function_iam_policy_args_doc}
-class GetFunctionIamPolicyArgs {
+class const GetFunctionIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> cloudFunction;
+  required final pulumi.Input<String> cloudFunction,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The location of this cloud function. Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no region is provided in the parent identifier and no
   /// region is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetFunctionIamPolicyArgs].
-  /// [cloudFunction] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] The location of this cloud function. Used to find the parent resource to bind the IAM policy to. If not specified,
-  const GetFunctionIamPolicyArgs({
-    required this.cloudFunction,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudFunction': cloudFunction,
@@ -35,11 +27,14 @@ class GetFunctionIamPolicyArgs {
     };
   }
 
-  factory GetFunctionIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetFunctionIamPolicyArgs(
-      cloudFunction: pulumi.Input.fromValue(map['cloudFunction'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudFunction: pulumi.decodeInput(
+        map['cloudFunction'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

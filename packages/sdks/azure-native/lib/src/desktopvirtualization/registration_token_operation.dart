@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of resetting the token.
-enum RegistrationTokenOperation implements pulumi.PulumiEnum<String> {
+enum RegistrationTokenOperation(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDelete("Delete"),
   valueNone("None"),
   valueUpdate("Update");
 
-  const RegistrationTokenOperation(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegistrationTokenOperation fromValue(String value) {
-    for (final item in RegistrationTokenOperation.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegistrationTokenOperation value: $value');
-  }
+  static RegistrationTokenOperation fromValue(String value) => switch (value) {
+    "Delete" => .valueDelete,
+    "None" => .valueNone,
+    "Update" => .valueUpdate,
+    _ => throw ArgumentError(
+      'Unknown RegistrationTokenOperation value: $value',
+    ),
+  };
 }

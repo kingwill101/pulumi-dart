@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'output_synapse_args.dart';
 import 'output_synapse_state.dart';
 
@@ -462,18 +463,25 @@ import 'output_synapse_state.dart';
 class OutputSynapse extends pulumi.CustomResource {
   /// The name of the Azure SQL database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> database;
+
   /// The name of the Stream Output. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The password that will be used to connect to the Azure SQL database.
   late final pulumi.Output<String> password;
+
   /// The name of the Resource Group where the Stream Analytics Job exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name of the SQL server containing the Azure SQL database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> server;
+
   /// The name of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobName;
+
   /// The name of the table in the Azure SQL database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> table;
+
   /// The user name that will be used to connect to the Azure SQL database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> user;
 
@@ -486,12 +494,12 @@ class OutputSynapse extends pulumi.CustomResource {
     OutputSynapseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputSynapse:OutputSynapse',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:streamanalytics/outputSynapse:OutputSynapse',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     database = registerOutput<String>('database');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
@@ -521,11 +529,11 @@ class OutputSynapse extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputSynapse:OutputSynapse',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/outputSynapse:OutputSynapse',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     database = registerOutput<String>('database');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
@@ -543,11 +551,11 @@ class OutputSynapse extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     database = registerOutput<String>('database');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
     server = registerOutput<String>('server');

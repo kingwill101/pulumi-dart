@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleSeverity {
+class const RuleSeverity({
   /// The display name of the severity level. Extracted from the meta section of
   /// the rule text.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [RuleSeverity].
-  /// [displayName] The display name of the severity level. Extracted from the meta section of
-  const RuleSeverity({
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': ?displayName,
-    };
+    return <String, dynamic>{'displayName': ?displayName};
   }
 
-  factory RuleSeverity.fromMap(Map<String, dynamic> map) {
-    return RuleSeverity(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

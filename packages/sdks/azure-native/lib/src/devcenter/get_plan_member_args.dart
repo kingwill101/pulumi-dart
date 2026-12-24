@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPlanMember.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_get_plan_member_args_doc}
-class GetPlanMemberArgs {
+class const GetPlanMemberArgs({
   /// The name of a devcenter plan member.
-  final pulumi.Input<String> memberName;
+  required final pulumi.Input<String> memberName,
+
   /// The name of the devcenter plan.
-  final pulumi.Input<String> planName;
+  required final pulumi.Input<String> planName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPlanMemberArgs].
-  /// [memberName] The name of a devcenter plan member.
-  /// [planName] The name of the devcenter plan.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPlanMemberArgs({
-    required this.memberName,
-    required this.planName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'memberName': memberName,
@@ -32,11 +24,14 @@ class GetPlanMemberArgs {
     };
   }
 
-  factory GetPlanMemberArgs.fromMap(Map<String, dynamic> map) {
-    return GetPlanMemberArgs(
-      memberName: pulumi.Input.fromValue(map['memberName'] as String),
-      planName: pulumi.Input.fromValue(map['planName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      memberName: pulumi.decodeInput(map['memberName'], pulumi.decodeString),
+      planName: pulumi.decodeInput(map['planName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

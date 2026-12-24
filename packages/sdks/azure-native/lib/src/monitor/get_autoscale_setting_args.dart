@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutoscaleSetting.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_autoscale_setting_args_doc}
-class GetAutoscaleSettingArgs {
+class const GetAutoscaleSettingArgs({
   /// The autoscale setting name.
-  final pulumi.Input<String> autoscaleSettingName;
+  required final pulumi.Input<String> autoscaleSettingName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAutoscaleSettingArgs].
-  /// [autoscaleSettingName] The autoscale setting name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAutoscaleSettingArgs({
-    required this.autoscaleSettingName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoscaleSettingName': autoscaleSettingName,
@@ -27,10 +20,16 @@ class GetAutoscaleSettingArgs {
     };
   }
 
-  factory GetAutoscaleSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutoscaleSettingArgs(
-      autoscaleSettingName: pulumi.Input.fromValue(map['autoscaleSettingName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscaleSettingName: pulumi.decodeInput(
+        map['autoscaleSettingName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

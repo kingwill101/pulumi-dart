@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RoutingVPC contains information about the VPC networks associated with the spokes of a Network Connectivity Center hub.
-class RoutingVPC {
+class const RoutingVPC({
   /// The URI of the VPC network.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [RoutingVPC].
-  /// [uri] The URI of the VPC network.
-  const RoutingVPC({
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'uri': ?uri};
   }
 
-  factory RoutingVPC.fromMap(Map<String, dynamic> map) {
-    return RoutingVPC(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ComplianceSeverity implements pulumi.PulumiEnum<String> {
+enum ComplianceSeverity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cRITICAL("CRITICAL"),
   hIGH("HIGH"),
   iNFORMATIONAL("INFORMATIONAL"),
@@ -9,16 +10,13 @@ enum ComplianceSeverity implements pulumi.PulumiEnum<String> {
   mEDIUM("MEDIUM"),
   uNSPECIFIED("UNSPECIFIED");
 
-  const ComplianceSeverity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ComplianceSeverity fromValue(String value) {
-    for (final item in ComplianceSeverity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ComplianceSeverity value: $value');
-  }
+  static ComplianceSeverity fromValue(String value) => switch (value) {
+    "CRITICAL" => .cRITICAL,
+    "HIGH" => .hIGH,
+    "INFORMATIONAL" => .iNFORMATIONAL,
+    "LOW" => .lOW,
+    "MEDIUM" => .mEDIUM,
+    "UNSPECIFIED" => .uNSPECIFIED,
+    _ => throw ArgumentError('Unknown ComplianceSeverity value: $value'),
+  };
 }

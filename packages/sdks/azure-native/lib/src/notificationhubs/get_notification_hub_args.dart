@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNotificationHub.
 /// {@endtemplate}
 /// {@macro pulumi_notificationhubs_get_notification_hub_args_doc}
-class GetNotificationHubArgs {
+class const GetNotificationHubArgs({
   /// Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Notification Hub name
-  final pulumi.Input<String> notificationHubName;
+  required final pulumi.Input<String> notificationHubName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNotificationHubArgs].
-  /// [namespaceName] Namespace name
-  /// [notificationHubName] Notification Hub name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNotificationHubArgs({
-    required this.namespaceName,
-    required this.notificationHubName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'namespaceName': namespaceName,
@@ -32,11 +24,20 @@ class GetNotificationHubArgs {
     };
   }
 
-  factory GetNotificationHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetNotificationHubArgs(
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      notificationHubName: pulumi.Input.fromValue(map['notificationHubName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      notificationHubName: pulumi.decodeInput(
+        map['notificationHubName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

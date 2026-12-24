@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target scaling by request utilization. Only applicable in the App Engine flexible environment.
-class RequestUtilizationResponse {
+class const RequestUtilizationResponse({
   /// Target number of concurrent requests.
-  final pulumi.Input<int> targetConcurrentRequests;
+  required final pulumi.Input<int> targetConcurrentRequests,
+
   /// Target requests per second.
-  final pulumi.Input<int> targetRequestCountPerSecond;
-
-  /// Creates a new [RequestUtilizationResponse].
-  /// [targetConcurrentRequests] Target number of concurrent requests.
-  /// [targetRequestCountPerSecond] Target requests per second.
-  const RequestUtilizationResponse({
-    required this.targetConcurrentRequests,
-    required this.targetRequestCountPerSecond,
-  });
-
+  required final pulumi.Input<int> targetRequestCountPerSecond,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetConcurrentRequests': targetConcurrentRequests,
@@ -24,10 +17,16 @@ class RequestUtilizationResponse {
     };
   }
 
-  factory RequestUtilizationResponse.fromMap(Map<String, dynamic> map) {
-    return RequestUtilizationResponse(
-      targetConcurrentRequests: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetConcurrentRequests'])),
-      targetRequestCountPerSecond: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetRequestCountPerSecond'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetConcurrentRequests: pulumi.decodeInput(
+        map['targetConcurrentRequests'],
+        pulumi.decodeInt,
+      ),
+      targetRequestCountPerSecond: pulumi.decodeInput(
+        map['targetRequestCountPerSecond'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

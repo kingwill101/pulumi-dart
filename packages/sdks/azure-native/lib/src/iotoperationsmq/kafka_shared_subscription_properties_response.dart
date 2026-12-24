@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kafka Shared Subscription properties
-class KafkaSharedSubscriptionPropertiesResponse {
+class const KafkaSharedSubscriptionPropertiesResponse({
   /// The minimum number to use in a group for subscription.
-  final pulumi.Input<int> groupMinimumShareNumber;
+  required final pulumi.Input<int> groupMinimumShareNumber,
+
   /// The name of the shared subscription.
-  final pulumi.Input<String> groupName;
-
-  /// Creates a new [KafkaSharedSubscriptionPropertiesResponse].
-  /// [groupMinimumShareNumber] The minimum number to use in a group for subscription.
-  /// [groupName] The name of the shared subscription.
-  const KafkaSharedSubscriptionPropertiesResponse({
-    required this.groupMinimumShareNumber,
-    required this.groupName,
-  });
-
+  required final pulumi.Input<String> groupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupMinimumShareNumber': groupMinimumShareNumber,
@@ -24,10 +17,13 @@ class KafkaSharedSubscriptionPropertiesResponse {
     };
   }
 
-  factory KafkaSharedSubscriptionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return KafkaSharedSubscriptionPropertiesResponse(
-      groupMinimumShareNumber: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['groupMinimumShareNumber'])),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupMinimumShareNumber: pulumi.decodeInput(
+        map['groupMinimumShareNumber'],
+        pulumi.decodeInt,
+      ),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
     );
   }
 }

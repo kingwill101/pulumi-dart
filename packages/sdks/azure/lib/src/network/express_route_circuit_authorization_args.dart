@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ExpressRouteCircuitAuthorization.
 /// {@endtemplate}
 /// {@macro pulumi_network_express_route_circuit_authorization_express_route_circuit_authorization_args_doc}
-class ExpressRouteCircuitAuthorizationArgs {
+class const ExpressRouteCircuitAuthorizationArgs({
   /// The name of the Express Route Circuit in which to create the Authorization. Changing this forces a new resource to be created.
-  final pulumi.Input<String> expressRouteCircuitName;
+  required final pulumi.Input<String> expressRouteCircuitName,
+
   /// The name of the ExpressRoute circuit. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ExpressRouteCircuitAuthorizationArgs].
-  /// [expressRouteCircuitName] The name of the Express Route Circuit in which to create the Authorization. Changing this forces a new resource to be created.
-  /// [name] The name of the ExpressRoute circuit. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
-  const ExpressRouteCircuitAuthorizationArgs({
-    required this.expressRouteCircuitName,
-    this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressRouteCircuitName': expressRouteCircuitName,
@@ -32,11 +24,17 @@ class ExpressRouteCircuitAuthorizationArgs {
     };
   }
 
-  factory ExpressRouteCircuitAuthorizationArgs.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteCircuitAuthorizationArgs(
-      expressRouteCircuitName: pulumi.Input.fromValue(map['expressRouteCircuitName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressRouteCircuitName: pulumi.decodeInput(
+        map['expressRouteCircuitName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

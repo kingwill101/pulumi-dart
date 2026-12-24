@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_connection_args.dart';
 import 'event_connection_auth_parameters.dart';
 import 'event_connection_invocation_connectivity_parameters.dart';
@@ -1838,20 +1839,29 @@ import 'event_connection_state.dart';
 class EventConnection extends pulumi.CustomResource {
   /// ARN of the connection.
   late final pulumi.Output<String> arn;
+
   /// Parameters used for authorization. A maximum of 1 are allowed. Documented below.
   late final pulumi.Output<EventConnectionAuthParameters> authParameters;
+
   /// Type of authorization to use for the connection. One of `API_KEY`,`BASIC`,`OAUTH_CLIENT_CREDENTIALS`.
   late final pulumi.Output<String> authorizationType;
+
   /// Description for the connection. Maximum of 512 characters.
   late final pulumi.Output<String?> description;
+
   /// Parameters to use for invoking a private API. Documented below.
-  late final pulumi.Output<EventConnectionInvocationConnectivityParameters?> invocationConnectivityParameters;
+  late final pulumi.Output<EventConnectionInvocationConnectivityParameters?>
+  invocationConnectivityParameters;
+
   /// Identifier of the AWS KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt this connection. The identifier can be the key ARN, KeyId, key alias, or key alias ARN.
   late final pulumi.Output<String?> kmsKeyIdentifier;
+
   /// The name for the connection. Maximum of 64 characters consisting of numbers, lower/upper case letters, .,-,_.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the secret created from the authorization parameters specified for the connection.
   late final pulumi.Output<String> secretArn;
 
@@ -1864,16 +1874,29 @@ class EventConnection extends pulumi.CustomResource {
     EventConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/eventConnection:EventConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/eventConnection:EventConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    authParameters = registerOutput<EventConnectionAuthParameters>('authParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventConnectionAuthParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authParameters = registerOutput<EventConnectionAuthParameters>(
+      'authParameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventConnectionAuthParameters.fromMap,
+      ),
+    );
     authorizationType = registerOutput<String>('authorizationType');
     description = registerOutput<String?>('description');
-    invocationConnectivityParameters = registerOutput<EventConnectionInvocationConnectivityParameters?>('invocationConnectivityParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventConnectionInvocationConnectivityParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    invocationConnectivityParameters =
+        registerOutput<EventConnectionInvocationConnectivityParameters?>(
+          'invocationConnectivityParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventConnectionInvocationConnectivityParameters.fromMap,
+          ),
+        );
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -1899,16 +1922,29 @@ class EventConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/eventConnection:EventConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/eventConnection:EventConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    authParameters = registerOutput<EventConnectionAuthParameters>('authParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventConnectionAuthParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authParameters = registerOutput<EventConnectionAuthParameters>(
+      'authParameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventConnectionAuthParameters.fromMap,
+      ),
+    );
     authorizationType = registerOutput<String>('authorizationType');
     description = registerOutput<String?>('description');
-    invocationConnectivityParameters = registerOutput<EventConnectionInvocationConnectivityParameters?>('invocationConnectivityParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventConnectionInvocationConnectivityParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    invocationConnectivityParameters =
+        registerOutput<EventConnectionInvocationConnectivityParameters?>(
+          'invocationConnectivityParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventConnectionInvocationConnectivityParameters.fromMap,
+          ),
+        );
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -1925,12 +1961,25 @@ class EventConnection extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    authParameters = registerOutput<EventConnectionAuthParameters>('authParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventConnectionAuthParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authParameters = registerOutput<EventConnectionAuthParameters>(
+      'authParameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventConnectionAuthParameters.fromMap,
+      ),
+    );
     authorizationType = registerOutput<String>('authorizationType');
     description = registerOutput<String?>('description');
-    invocationConnectivityParameters = registerOutput<EventConnectionInvocationConnectivityParameters?>('invocationConnectivityParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventConnectionInvocationConnectivityParameters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    invocationConnectivityParameters =
+        registerOutput<EventConnectionInvocationConnectivityParameters?>(
+          'invocationConnectivityParameters',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventConnectionInvocationConnectivityParameters.fromMap,
+          ),
+        );
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     secretArn = registerOutput<String>('secretArn');
   }

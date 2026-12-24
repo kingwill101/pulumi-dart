@@ -6,58 +6,39 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Collector.
 /// {@endtemplate}
 /// {@macro pulumi_rapidmigrationassessment_v1_collector_args_doc}
-class CollectorArgs {
+class const CollectorArgs({
   /// How many days to collect data.
-  final pulumi.Input<int?>? collectionDays;
+  final pulumi.Input<int?>? collectionDays,
+
   /// Required. Id of the requesting object.
-  final pulumi.Input<String> collectorId;
+  required final pulumi.Input<String> collectorId,
+
   /// User specified description of the Collector.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// User specified name of the Collector.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Uri for EULA (End User License Agreement) from customer.
-  final pulumi.Input<String?>? eulaUri;
+  final pulumi.Input<String?>? eulaUri,
+
   /// User specified expected asset count.
-  final pulumi.Input<String?>? expectedAssetCount;
+  final pulumi.Input<String?>? expectedAssetCount,
+
   /// Labels as key value pairs.
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? location,
+
   /// name of resource.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+
   /// Optional. An optional request ID to identify requests.
-  final pulumi.Input<String?>? requestId;
+  final pulumi.Input<String?>? requestId,
+
   /// Service Account email used to ingest data to this Collector.
-  final pulumi.Input<String?>? serviceAccount;
-
-  /// Creates a new [CollectorArgs].
-  /// [collectionDays] How many days to collect data.
-  /// [collectorId] Required. Id of the requesting object.
-  /// [description] User specified description of the Collector.
-  /// [displayName] User specified name of the Collector.
-  /// [eulaUri] Uri for EULA (End User License Agreement) from customer.
-  /// [expectedAssetCount] User specified expected asset count.
-  /// [labels] Labels as key value pairs.
-  /// [location] Optional.
-  /// [name] name of resource.
-  /// [project] Optional.
-  /// [requestId] Optional. An optional request ID to identify requests.
-  /// [serviceAccount] Service Account email used to ingest data to this Collector.
-  const CollectorArgs({
-    this.collectionDays,
-    required this.collectorId,
-    this.description,
-    this.displayName,
-    this.eulaUri,
-    this.expectedAssetCount,
-    this.labels,
-    this.location,
-    this.name,
-    this.project,
-    this.requestId,
-    this.serviceAccount,
-  });
-
+  final pulumi.Input<String?>? serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionDays': ?collectionDays,
@@ -75,20 +56,44 @@ class CollectorArgs {
     };
   }
 
-  factory CollectorArgs.fromMap(Map<String, dynamic> map) {
-    return CollectorArgs(
-      collectionDays: (() { final guardedValue = map['collectionDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      collectorId: pulumi.Input.fromValue(map['collectorId'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eulaUri: (() { final guardedValue = map['eulaUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expectedAssetCount: (() { final guardedValue = map['expectedAssetCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestId: (() { final guardedValue = map['requestId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionDays: pulumi.decodeOptionalInput(
+        map['collectionDays'],
+        pulumi.decodeInt,
+      ),
+      collectorId: pulumi.decodeInput(map['collectorId'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      eulaUri: pulumi.decodeOptionalInput(map['eulaUri'], pulumi.decodeString),
+      expectedAssetCount: pulumi.decodeOptionalInput(
+        map['expectedAssetCount'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      requestId: pulumi.decodeOptionalInput(
+        map['requestId'],
+        pulumi.decodeString,
+      ),
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

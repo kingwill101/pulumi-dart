@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_data_tag_category_args.dart';
 import 'zero_trust_dlp_data_tag_category_state.dart';
 import 'zero_trust_dlp_data_tag_category_tag.dart';
@@ -152,16 +153,25 @@ class ZeroTrustDlpDataTagCategory extends pulumi.CustomResource {
     ZeroTrustDlpDataTagCategoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataTagCategory:ZeroTrustDlpDataTagCategory',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataTagCategory:ZeroTrustDlpDataTagCategory',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<List<ZeroTrustDlpDataTagCategoryTag>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDataTagCategoryTag>(guardedValue, (value) => ZeroTrustDlpDataTagCategoryTag.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<ZeroTrustDlpDataTagCategoryTag>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpDataTagCategoryTag.fromMap,
+        ),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -185,16 +195,25 @@ class ZeroTrustDlpDataTagCategory extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataTagCategory:ZeroTrustDlpDataTagCategory',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataTagCategory:ZeroTrustDlpDataTagCategory',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<List<ZeroTrustDlpDataTagCategoryTag>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDataTagCategoryTag>(guardedValue, (value) => ZeroTrustDlpDataTagCategoryTag.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<List<ZeroTrustDlpDataTagCategoryTag>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpDataTagCategoryTag.fromMap,
+        ),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -211,8 +230,17 @@ class ZeroTrustDlpDataTagCategory extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<List<ZeroTrustDlpDataTagCategoryTag>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpDataTagCategoryTag>(guardedValue, (value) => ZeroTrustDlpDataTagCategoryTag.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<List<ZeroTrustDlpDataTagCategoryTag>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpDataTagCategoryTag.fromMap,
+        ),
+      ),
+    );
     templateId = registerOutput<String>('templateId');
     updatedAt = registerOutput<String>('updatedAt');
   }

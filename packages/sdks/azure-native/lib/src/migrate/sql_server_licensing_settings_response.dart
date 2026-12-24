@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL Server licensing settings.
-class SqlServerLicensingSettingsResponse {
+class const SqlServerLicensingSettingsResponse({
   /// Licence cost.
-  final pulumi.Input<double> licenseCost;
+  required final pulumi.Input<double> licenseCost,
+
   /// Software assurance (SA) cost.
-  final pulumi.Input<double> softwareAssuranceCost;
+  required final pulumi.Input<double> softwareAssuranceCost,
+
   /// SQL Server version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SqlServerLicensingSettingsResponse].
-  /// [licenseCost] Licence cost.
-  /// [softwareAssuranceCost] Software assurance (SA) cost.
-  /// [version] SQL Server version.
-  const SqlServerLicensingSettingsResponse({
-    required this.licenseCost,
-    required this.softwareAssuranceCost,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'licenseCost': licenseCost,
@@ -29,11 +21,14 @@ class SqlServerLicensingSettingsResponse {
     };
   }
 
-  factory SqlServerLicensingSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return SqlServerLicensingSettingsResponse(
-      licenseCost: pulumi.Input.fromValue((map['licenseCost'] as num).toDouble()),
-      softwareAssuranceCost: pulumi.Input.fromValue((map['softwareAssuranceCost'] as num).toDouble()),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseCost: pulumi.decodeInput(map['licenseCost'], pulumi.decodeNumber),
+      softwareAssuranceCost: pulumi.decodeInput(
+        map['softwareAssuranceCost'],
+        pulumi.decodeNumber,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

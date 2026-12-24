@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metric_alarm_args.dart';
 import 'metric_alarm_evaluation_criteria.dart';
 import 'metric_alarm_evaluation_window.dart';
@@ -2190,55 +2191,77 @@ import 'metric_alarm_warm_up_configuration.dart';
 class MetricAlarm extends pulumi.CustomResource {
   /// Indicates whether or not actions should be executed during any changes to the alarm's state. Defaults to `true`.
   late final pulumi.Output<bool?> actionsEnabled;
+
   /// List of actions to execute when this alarm transitions into an ALARM state from any other state. Each action is specified as an ARN.
   late final pulumi.Output<List<String>?> alarmActions;
+
   /// The description for the alarm.
   late final pulumi.Output<String?> alarmDescription;
+
   /// The ARN of the CloudWatch Metric Alarm.
   late final pulumi.Output<String> arn;
+
   /// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Either of the following is supported: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanThreshold`, `LessThanOrEqualToThreshold`. Additionally, the values  `LessThanLowerOrGreaterThanUpperThreshold`, `LessThanLowerThreshold`, and `GreaterThanUpperThreshold` are used only for alarms based on anomaly detection models.
   late final pulumi.Output<String?> comparisonOperator;
+
   /// The number of data points that must be breaching to trigger the alarm.
   late final pulumi.Output<int?> datapointsToAlarm;
+
   /// The dimensions for the alarm's associated metric.  For the list of available dimensions see the AWS documentation [here](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/CW_Support_For_AWS.html).
   late final pulumi.Output<Map<String, String>?> dimensions;
+
   /// Used only for alarms based on percentiles.
   /// If you specify `ignore`, the alarm state will not change during periods with too few data points to be statistically significant.
   /// If you specify `evaluate` or omit this parameter, the alarm will always be evaluated and possibly change state no matter how many data points are available.
   /// The following values are supported: `ignore`, and `evaluate`.
   late final pulumi.Output<String> evaluateLowSampleCountPercentiles;
+
   /// The evaluation criteria for PromQL alarms. Cannot be used with traditional metric alarm parameters.
   late final pulumi.Output<MetricAlarmEvaluationCriteria?> evaluationCriteria;
+
   /// The frequency, in seconds, at which the alarm is evaluated. Valid values are `10`, `20`, `30`, and any multiple of `60`. Required when using `evaluationCriteria`.
   late final pulumi.Output<int?> evaluationInterval;
+
   /// The number of periods over which data is compared to the specified threshold. Required for traditional metric alarms.
   late final pulumi.Output<int?> evaluationPeriods;
+
   /// Configures the alarm to use a wall clock evaluation window instead of the default sliding window. Not supported for alarms that use `evaluationCriteria`. See `evaluationWindow` below.
   late final pulumi.Output<MetricAlarmEvaluationWindow?> evaluationWindow;
+
   /// The percentile statistic for the metric associated with the alarm. Specify a value between p0.0 and p100.
   late final pulumi.Output<String?> extendedStatistic;
+
   /// List of actions to execute when this alarm transitions into an INSUFFICIENT_DATA state from any other state. Each action is specified as an ARN.
   late final pulumi.Output<List<String>?> insufficientDataActions;
+
   /// The name for the alarm's associated metric.
   /// See docs for [supported metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/CW_Support_For_AWS.html).
   late final pulumi.Output<String?> metricName;
+
   /// Enables you to create an alarm based on a metric math expression. You may specify at most 20.
   late final pulumi.Output<List<MetricAlarmMetricQuery>?> metricQueries;
+
   /// The descriptive name for the alarm. This name must be unique within the user's AWS account
   late final pulumi.Output<String> name;
+
   /// The namespace for the alarm's associated metric. See docs for the [list of namespaces](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/aws-namespaces.html).
   /// See docs for [supported metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/CW_Support_For_AWS.html).
   late final pulumi.Output<String?> namespace;
+
   /// List of actions to execute when this alarm transitions into an OK state from any other state. Each action is specified as an ARN.
   late final pulumi.Output<List<String>?> okActions;
+
   /// The period in seconds over which the specified `statistic` is applied.
   /// Valid values are `10`, `20`, `30`, or any multiple of `60`.
   late final pulumi.Output<int?> period;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The statistic to apply to the alarm's associated metric.
   /// Either of the following is supported: `SampleCount`, `Average`, `Sum`, `Minimum`, `Maximum`
   late final pulumi.Output<String?> statistic;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   ///
   /// See [related part of AWS Docs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html)
@@ -2246,16 +2269,22 @@ class MetricAlarm extends pulumi.CustomResource {
   ///
   /// &gt; **NOTE:**  If you specify at least one `metricQuery`, you may not specify a `metricName`, `namespace`, `period` or `statistic`. If you do not specify a `metricQuery`, you must specify each of these (although you may use `extendedStatistic` instead of `statistic`).
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The value against which the specified statistic is compared. This parameter is required for alarms based on static thresholds, but should not be used for alarms based on anomaly detection models.
   late final pulumi.Output<double?> threshold;
+
   /// If this is an alarm based on an anomaly detection model, make this value match the ID of the ANOMALY_DETECTION_BAND function.
   late final pulumi.Output<String?> thresholdMetricId;
+
   /// Sets how this alarm is to handle missing data points. The following values are supported: `missing`, `ignore`, `breaching` and `notBreaching`. Defaults to `missing`.
   late final pulumi.Output<String?> treatMissingData;
+
   /// The unit for the alarm's associated metric.
   late final pulumi.Output<String?> unit;
+
   /// Warm-up period that delays alarm evaluation after the alarm is created. During the warm-up period the alarm stays in `INSUFFICIENT_DATA` and does not perform alarm actions. See `warmUpConfiguration` below.
   late final pulumi.Output<MetricAlarmWarmUpConfiguration?> warmUpConfiguration;
 
@@ -2268,40 +2297,101 @@ class MetricAlarm extends pulumi.CustomResource {
     MetricAlarmArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/metricAlarm:MetricAlarm',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/metricAlarm:MetricAlarm',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     actionsEnabled = registerOutput<bool?>('actionsEnabled');
-    alarmActions = registerOutput<List<String>?>('alarmActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    alarmActions = registerOutput<List<String>?>(
+      'alarmActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     alarmDescription = registerOutput<String?>('alarmDescription');
     arn = registerOutput<String>('arn');
     comparisonOperator = registerOutput<String?>('comparisonOperator');
     datapointsToAlarm = registerOutput<int?>('datapointsToAlarm');
-    dimensions = registerOutput<Map<String, String>?>('dimensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    evaluateLowSampleCountPercentiles = registerOutput<String>('evaluateLowSampleCountPercentiles');
-    evaluationCriteria = registerOutput<MetricAlarmEvaluationCriteria?>('evaluationCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmEvaluationCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dimensions = registerOutput<Map<String, String>?>(
+      'dimensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    evaluateLowSampleCountPercentiles = registerOutput<String>(
+      'evaluateLowSampleCountPercentiles',
+    );
+    evaluationCriteria = registerOutput<MetricAlarmEvaluationCriteria?>(
+      'evaluationCriteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MetricAlarmEvaluationCriteria.fromMap,
+      ),
+    );
     evaluationInterval = registerOutput<int?>('evaluationInterval');
     evaluationPeriods = registerOutput<int?>('evaluationPeriods');
-    evaluationWindow = registerOutput<MetricAlarmEvaluationWindow?>('evaluationWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmEvaluationWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationWindow = registerOutput<MetricAlarmEvaluationWindow?>(
+      'evaluationWindow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricAlarmEvaluationWindow.fromMap),
+    );
     extendedStatistic = registerOutput<String?>('extendedStatistic');
-    insufficientDataActions = registerOutput<List<String>?>('insufficientDataActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    insufficientDataActions = registerOutput<List<String>?>(
+      'insufficientDataActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     metricName = registerOutput<String?>('metricName');
-    metricQueries = registerOutput<List<MetricAlarmMetricQuery>?>('metricQueries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricAlarmMetricQuery>(guardedValue, (value) => MetricAlarmMetricQuery.fromMap((value as Map).cast<String, dynamic>())); });
+    metricQueries = registerOutput<List<MetricAlarmMetricQuery>?>(
+      'metricQueries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricAlarmMetricQuery.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
-    okActions = registerOutput<List<String>?>('okActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    okActions = registerOutput<List<String>?>(
+      'okActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     period = registerOutput<int?>('period');
     region = registerOutput<String>('region');
     statistic = registerOutput<String?>('statistic');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threshold = registerOutput<double?>('threshold');
     thresholdMetricId = registerOutput<String?>('thresholdMetricId');
     treatMissingData = registerOutput<String?>('treatMissingData');
     unit = registerOutput<String?>('unit');
-    warmUpConfiguration = registerOutput<MetricAlarmWarmUpConfiguration?>('warmUpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmWarmUpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    warmUpConfiguration = registerOutput<MetricAlarmWarmUpConfiguration?>(
+      'warmUpConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MetricAlarmWarmUpConfiguration.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [MetricAlarm] resource's state with the given [name] and [id].
@@ -2323,40 +2413,101 @@ class MetricAlarm extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/metricAlarm:MetricAlarm',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/metricAlarm:MetricAlarm',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     actionsEnabled = registerOutput<bool?>('actionsEnabled');
-    alarmActions = registerOutput<List<String>?>('alarmActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    alarmActions = registerOutput<List<String>?>(
+      'alarmActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     alarmDescription = registerOutput<String?>('alarmDescription');
     arn = registerOutput<String>('arn');
     comparisonOperator = registerOutput<String?>('comparisonOperator');
     datapointsToAlarm = registerOutput<int?>('datapointsToAlarm');
-    dimensions = registerOutput<Map<String, String>?>('dimensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    evaluateLowSampleCountPercentiles = registerOutput<String>('evaluateLowSampleCountPercentiles');
-    evaluationCriteria = registerOutput<MetricAlarmEvaluationCriteria?>('evaluationCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmEvaluationCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dimensions = registerOutput<Map<String, String>?>(
+      'dimensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    evaluateLowSampleCountPercentiles = registerOutput<String>(
+      'evaluateLowSampleCountPercentiles',
+    );
+    evaluationCriteria = registerOutput<MetricAlarmEvaluationCriteria?>(
+      'evaluationCriteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MetricAlarmEvaluationCriteria.fromMap,
+      ),
+    );
     evaluationInterval = registerOutput<int?>('evaluationInterval');
     evaluationPeriods = registerOutput<int?>('evaluationPeriods');
-    evaluationWindow = registerOutput<MetricAlarmEvaluationWindow?>('evaluationWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmEvaluationWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationWindow = registerOutput<MetricAlarmEvaluationWindow?>(
+      'evaluationWindow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricAlarmEvaluationWindow.fromMap),
+    );
     extendedStatistic = registerOutput<String?>('extendedStatistic');
-    insufficientDataActions = registerOutput<List<String>?>('insufficientDataActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    insufficientDataActions = registerOutput<List<String>?>(
+      'insufficientDataActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     metricName = registerOutput<String?>('metricName');
-    metricQueries = registerOutput<List<MetricAlarmMetricQuery>?>('metricQueries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricAlarmMetricQuery>(guardedValue, (value) => MetricAlarmMetricQuery.fromMap((value as Map).cast<String, dynamic>())); });
+    metricQueries = registerOutput<List<MetricAlarmMetricQuery>?>(
+      'metricQueries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricAlarmMetricQuery.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
-    okActions = registerOutput<List<String>?>('okActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    okActions = registerOutput<List<String>?>(
+      'okActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     period = registerOutput<int?>('period');
     region = registerOutput<String>('region');
     statistic = registerOutput<String?>('statistic');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threshold = registerOutput<double?>('threshold');
     thresholdMetricId = registerOutput<String?>('thresholdMetricId');
     treatMissingData = registerOutput<String?>('treatMissingData');
     unit = registerOutput<String?>('unit');
-    warmUpConfiguration = registerOutput<MetricAlarmWarmUpConfiguration?>('warmUpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmWarmUpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    warmUpConfiguration = registerOutput<MetricAlarmWarmUpConfiguration?>(
+      'warmUpConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MetricAlarmWarmUpConfiguration.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MetricAlarm] resource.
@@ -2369,33 +2520,94 @@ class MetricAlarm extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     actionsEnabled = registerOutput<bool?>('actionsEnabled');
-    alarmActions = registerOutput<List<String>?>('alarmActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    alarmActions = registerOutput<List<String>?>(
+      'alarmActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     alarmDescription = registerOutput<String?>('alarmDescription');
     arn = registerOutput<String>('arn');
     comparisonOperator = registerOutput<String?>('comparisonOperator');
     datapointsToAlarm = registerOutput<int?>('datapointsToAlarm');
-    dimensions = registerOutput<Map<String, String>?>('dimensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    evaluateLowSampleCountPercentiles = registerOutput<String>('evaluateLowSampleCountPercentiles');
-    evaluationCriteria = registerOutput<MetricAlarmEvaluationCriteria?>('evaluationCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmEvaluationCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dimensions = registerOutput<Map<String, String>?>(
+      'dimensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    evaluateLowSampleCountPercentiles = registerOutput<String>(
+      'evaluateLowSampleCountPercentiles',
+    );
+    evaluationCriteria = registerOutput<MetricAlarmEvaluationCriteria?>(
+      'evaluationCriteria',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MetricAlarmEvaluationCriteria.fromMap,
+      ),
+    );
     evaluationInterval = registerOutput<int?>('evaluationInterval');
     evaluationPeriods = registerOutput<int?>('evaluationPeriods');
-    evaluationWindow = registerOutput<MetricAlarmEvaluationWindow?>('evaluationWindow', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmEvaluationWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationWindow = registerOutput<MetricAlarmEvaluationWindow?>(
+      'evaluationWindow',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MetricAlarmEvaluationWindow.fromMap),
+    );
     extendedStatistic = registerOutput<String?>('extendedStatistic');
-    insufficientDataActions = registerOutput<List<String>?>('insufficientDataActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    insufficientDataActions = registerOutput<List<String>?>(
+      'insufficientDataActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     metricName = registerOutput<String?>('metricName');
-    metricQueries = registerOutput<List<MetricAlarmMetricQuery>?>('metricQueries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricAlarmMetricQuery>(guardedValue, (value) => MetricAlarmMetricQuery.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    metricQueries = registerOutput<List<MetricAlarmMetricQuery>?>(
+      'metricQueries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricAlarmMetricQuery.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     namespace = registerOutput<String?>('namespace');
-    okActions = registerOutput<List<String>?>('okActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    okActions = registerOutput<List<String>?>(
+      'okActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     period = registerOutput<int?>('period');
     region = registerOutput<String>('region');
     statistic = registerOutput<String?>('statistic');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threshold = registerOutput<double?>('threshold');
     thresholdMetricId = registerOutput<String?>('thresholdMetricId');
     treatMissingData = registerOutput<String?>('treatMissingData');
     unit = registerOutput<String?>('unit');
-    warmUpConfiguration = registerOutput<MetricAlarmWarmUpConfiguration?>('warmUpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MetricAlarmWarmUpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    warmUpConfiguration = registerOutput<MetricAlarmWarmUpConfiguration?>(
+      'warmUpConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MetricAlarmWarmUpConfiguration.fromMap,
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'native_dashboard_args.dart';
 import 'native_dashboard_chart.dart';
 import 'native_dashboard_filter.dart';
@@ -287,15 +288,20 @@ class NativeDashboard extends pulumi.CustomResource {
   /// DASHBOARD_PRIVATE
   /// DASHBOARD_PUBLIC
   late final pulumi.Output<String?> access;
+
   /// A list of charts included in the dashboard definition.
   /// Structure is documented below.
   late final pulumi.Output<List<NativeDashboardChart>> charts;
+
   /// The creation time of the dashboard.
   late final pulumi.Output<String> createTime;
+
   /// The ID of the user who created the dashboard.
   late final pulumi.Output<String> createUserId;
+
   /// The unique ID of the Dashboard.
   late final pulumi.Output<String> dashboardId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -303,39 +309,53 @@ class NativeDashboard extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the dashboard.
   late final pulumi.Output<String?> description;
+
   /// The display name/title of the dashboard visible to users.
   late final pulumi.Output<String> displayName;
+
   /// Server-computed checksum for optimistic concurrency control,
   /// sent on update and delete requests.
   late final pulumi.Output<String> etag;
+
   /// Global filters defined for the dashboard.
   /// Structure is documented below.
   late final pulumi.Output<List<NativeDashboardFilter>?> filters;
+
   /// (Output)
   /// The server-generated fingerprint of the dashboard definition.
   late final pulumi.Output<String> fingerprint;
+
   /// The ID of the Chronicle instance.
   late final pulumi.Output<String> instance;
+
   /// Whether the dashboard is pinned by the user.
   late final pulumi.Output<bool?> isPinned;
+
   /// (Output)
   /// The time when this dashboard was last viewed.
   late final pulumi.Output<String> lastViewedTime;
+
   /// The location of the Chronicle instance.
   late final pulumi.Output<String> location;
+
   /// The full resource name of the dashboard.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The type of dashboard.
   /// Possible values:
   /// CURATED, PRIVATE, PUBLIC, CUSTOM, MARKETPLACE
   late final pulumi.Output<String?> type;
+
   /// The time when the dashboard was last edited.
   late final pulumi.Output<String> updateTime;
+
   /// The ID of the user who last edited the dashboard.
   late final pulumi.Output<String> updateUserId;
 
@@ -348,13 +368,19 @@ class NativeDashboard extends pulumi.CustomResource {
     NativeDashboardArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/nativeDashboard:NativeDashboard',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/nativeDashboard:NativeDashboard',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     access = registerOutput<String?>('access');
-    charts = registerOutput<List<NativeDashboardChart>>('charts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NativeDashboardChart>(guardedValue, (value) => NativeDashboardChart.fromMap((value as Map).cast<String, dynamic>())); });
+    charts = registerOutput<List<NativeDashboardChart>>(
+      'charts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NativeDashboardChart.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     createUserId = registerOutput<String>('createUserId');
     dashboardId = registerOutput<String>('dashboardId');
@@ -362,7 +388,14 @@ class NativeDashboard extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    filters = registerOutput<List<NativeDashboardFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NativeDashboardFilter>(guardedValue, (value) => NativeDashboardFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<NativeDashboardFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NativeDashboardFilter.fromMap),
+      ),
+    );
     fingerprint = registerOutput<String>('fingerprint');
     instance = registerOutput<String>('instance');
     isPinned = registerOutput<bool?>('isPinned');
@@ -394,13 +427,19 @@ class NativeDashboard extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/nativeDashboard:NativeDashboard',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/nativeDashboard:NativeDashboard',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     access = registerOutput<String?>('access');
-    charts = registerOutput<List<NativeDashboardChart>>('charts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NativeDashboardChart>(guardedValue, (value) => NativeDashboardChart.fromMap((value as Map).cast<String, dynamic>())); });
+    charts = registerOutput<List<NativeDashboardChart>>(
+      'charts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NativeDashboardChart.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     createUserId = registerOutput<String>('createUserId');
     dashboardId = registerOutput<String>('dashboardId');
@@ -408,7 +447,14 @@ class NativeDashboard extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    filters = registerOutput<List<NativeDashboardFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NativeDashboardFilter>(guardedValue, (value) => NativeDashboardFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<NativeDashboardFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NativeDashboardFilter.fromMap),
+      ),
+    );
     fingerprint = registerOutput<String>('fingerprint');
     instance = registerOutput<String>('instance');
     isPinned = registerOutput<bool?>('isPinned');
@@ -431,7 +477,13 @@ class NativeDashboard extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     access = registerOutput<String?>('access');
-    charts = registerOutput<List<NativeDashboardChart>>('charts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NativeDashboardChart>(guardedValue, (value) => NativeDashboardChart.fromMap((value as Map).cast<String, dynamic>())); });
+    charts = registerOutput<List<NativeDashboardChart>>(
+      'charts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NativeDashboardChart.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     createUserId = registerOutput<String>('createUserId');
     dashboardId = registerOutput<String>('dashboardId');
@@ -439,13 +491,20 @@ class NativeDashboard extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    filters = registerOutput<List<NativeDashboardFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NativeDashboardFilter>(guardedValue, (value) => NativeDashboardFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<NativeDashboardFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NativeDashboardFilter.fromMap),
+      ),
+    );
     fingerprint = registerOutput<String>('fingerprint');
     instance = registerOutput<String>('instance');
     isPinned = registerOutput<bool?>('isPinned');
     lastViewedTime = registerOutput<String>('lastViewedTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');

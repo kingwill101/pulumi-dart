@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MarketplacePlanResponse {
+class const MarketplacePlanResponse({
   /// The identifying name of the Offer of the Marketplace Plan.
-  final pulumi.Input<String> offerId;
+  required final pulumi.Input<String> offerId,
+
   /// The identifying name of the Plan of the Marketplace Plan.
-  final pulumi.Input<String> planId;
+  required final pulumi.Input<String> planId,
+
   /// The identifying name of the Publisher of the Marketplace Plan.
-  final pulumi.Input<String> publisherId;
-
-  /// Creates a new [MarketplacePlanResponse].
-  /// [offerId] The identifying name of the Offer of the Marketplace Plan.
-  /// [planId] The identifying name of the Plan of the Marketplace Plan.
-  /// [publisherId] The identifying name of the Publisher of the Marketplace Plan.
-  const MarketplacePlanResponse({
-    required this.offerId,
-    required this.planId,
-    required this.publisherId,
-  });
-
+  required final pulumi.Input<String> publisherId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offerId': offerId,
@@ -28,11 +20,11 @@ class MarketplacePlanResponse {
     };
   }
 
-  factory MarketplacePlanResponse.fromMap(Map<String, dynamic> map) {
-    return MarketplacePlanResponse(
-      offerId: pulumi.Input.fromValue(map['offerId'] as String),
-      planId: pulumi.Input.fromValue(map['planId'] as String),
-      publisherId: pulumi.Input.fromValue(map['publisherId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offerId: pulumi.decodeInput(map['offerId'], pulumi.decodeString),
+      planId: pulumi.decodeInput(map['planId'], pulumi.decodeString),
+      publisherId: pulumi.decodeInput(map['publisherId'], pulumi.decodeString),
     );
   }
 }

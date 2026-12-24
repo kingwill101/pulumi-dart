@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudAutonomousVmClusterMaintenanceWindowMonth {
+class const GetCloudAutonomousVmClusterMaintenanceWindowMonth({
   /// Name of the month.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetCloudAutonomousVmClusterMaintenanceWindowMonth].
-  /// [name] Name of the month.
-  const GetCloudAutonomousVmClusterMaintenanceWindowMonth({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetCloudAutonomousVmClusterMaintenanceWindowMonth.fromMap(Map<String, dynamic> map) {
-    return GetCloudAutonomousVmClusterMaintenanceWindowMonth(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

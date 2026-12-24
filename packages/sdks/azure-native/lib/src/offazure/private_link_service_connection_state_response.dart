@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service Connection State
-class PrivateLinkServiceConnectionStateResponse {
+class const PrivateLinkServiceConnectionStateResponse({
   /// actions required
-  final pulumi.Input<String?>? actionsRequired;
+  final pulumi.Input<String?>? actionsRequired,
+
   /// description string
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// state status
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [PrivateLinkServiceConnectionStateResponse].
-  /// [actionsRequired] actions required
-  /// [description] description string
-  /// [status] state status
-  const PrivateLinkServiceConnectionStateResponse({
-    this.actionsRequired,
-    this.description,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': ?actionsRequired,
@@ -29,11 +21,17 @@ class PrivateLinkServiceConnectionStateResponse {
     };
   }
 
-  factory PrivateLinkServiceConnectionStateResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionStateResponse(
-      actionsRequired: (() { final guardedValue = map['actionsRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeOptionalInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

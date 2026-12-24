@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// General identifier of a data field in a storage service.
-class GooglePrivacyDlpV2FieldId {
+class const GooglePrivacyDlpV2FieldId({
   /// Name describing the field.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GooglePrivacyDlpV2FieldId].
-  /// [name] Name describing the field.
-  const GooglePrivacyDlpV2FieldId({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory GooglePrivacyDlpV2FieldId.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2FieldId(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

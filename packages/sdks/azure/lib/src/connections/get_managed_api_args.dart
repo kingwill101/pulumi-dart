@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedApi.
 /// {@endtemplate}
 /// {@macro pulumi_connections_get_managed_api_get_managed_api_args_doc}
-class GetManagedApiArgs {
+class const GetManagedApiArgs({
   /// The Azure location for this Managed API.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Specifies the name of the Managed API.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetManagedApiArgs].
-  /// [location] The Azure location for this Managed API.
-  /// [name] Specifies the name of the Managed API.
-  const GetManagedApiArgs({
-    required this.location,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'name': name,
-    };
+    return <String, dynamic>{'location': location, 'name': name};
   }
 
-  factory GetManagedApiArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedApiArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

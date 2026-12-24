@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceConfigurationResourceConfigurationDefinitionIpResource {
+class const ResourceConfigurationResourceConfigurationDefinitionIpResource({
   /// IP Address of the Resource for this configuration.
-  final pulumi.Input<String> ipAddress;
-
-  /// Creates a new [ResourceConfigurationResourceConfigurationDefinitionIpResource].
-  /// [ipAddress] IP Address of the Resource for this configuration.
-  const ResourceConfigurationResourceConfigurationDefinitionIpResource({
-    required this.ipAddress,
-  });
-
+  required final pulumi.Input<String> ipAddress,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddress': ipAddress,
-    };
+    return <String, dynamic>{'ipAddress': ipAddress};
   }
 
-  factory ResourceConfigurationResourceConfigurationDefinitionIpResource.fromMap(Map<String, dynamic> map) {
-    return ResourceConfigurationResourceConfigurationDefinitionIpResource(
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
     );
   }
 }

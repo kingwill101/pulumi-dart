@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prediction_args.dart';
 import 'prediction_response_grades.dart';
 import 'prediction_response_mappings.dart';
@@ -298,42 +299,62 @@ import 'prediction_response_system_generated_entities.dart';
 class Prediction extends pulumi.CustomResource {
   /// Whether do auto analyze.
   late final pulumi.Output<bool> autoAnalyze;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Description of the prediction.
   late final pulumi.Output<Map<String, String>?> description;
+
   /// Display name of the prediction.
   late final pulumi.Output<Map<String, String>?> displayName;
+
   /// The prediction grades.
   late final pulumi.Output<List<PredictionResponseGrades>?> grades;
+
   /// Interaction types involved in the prediction.
   late final pulumi.Output<List<String>?> involvedInteractionTypes;
+
   /// KPI types involved in the prediction.
   late final pulumi.Output<List<String>?> involvedKpiTypes;
+
   /// Relationships involved in the prediction.
   late final pulumi.Output<List<String>?> involvedRelationships;
+
   /// Definition of the link mapping of prediction.
   late final pulumi.Output<PredictionResponseMappings> mappings;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Negative outcome expression.
   late final pulumi.Output<String> negativeOutcomeExpression;
+
   /// Positive outcome expression.
   late final pulumi.Output<String> positiveOutcomeExpression;
+
   /// Name of the prediction.
   late final pulumi.Output<String?> predictionName;
+
   /// Primary profile type.
   late final pulumi.Output<String> primaryProfileType;
+
   /// Provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// Scope expression.
   late final pulumi.Output<String> scopeExpression;
+
   /// Score label.
   late final pulumi.Output<String> scoreLabel;
+
   /// System generated entities.
-  late final pulumi.Output<PredictionResponseSystemGeneratedEntities> systemGeneratedEntities;
+  late final pulumi.Output<PredictionResponseSystemGeneratedEntities>
+  systemGeneratedEntities;
+
   /// The hub name.
   late final pulumi.Output<String> tenantId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -346,29 +367,81 @@ class Prediction extends pulumi.CustomResource {
     PredictionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:customerinsights:Prediction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:customerinsights:Prediction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoAnalyze = registerOutput<bool>('autoAnalyze');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    grades = registerOutput<List<PredictionResponseGrades>?>('grades', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PredictionResponseGrades>(guardedValue, (value) => PredictionResponseGrades.fromMap((value as Map).cast<String, dynamic>())); });
-    involvedInteractionTypes = registerOutput<List<String>?>('involvedInteractionTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    involvedKpiTypes = registerOutput<List<String>?>('involvedKpiTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    involvedRelationships = registerOutput<List<String>?>('involvedRelationships', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mappings = registerOutput<PredictionResponseMappings>('mappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PredictionResponseMappings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    grades = registerOutput<List<PredictionResponseGrades>?>(
+      'grades',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PredictionResponseGrades.fromMap),
+      ),
+    );
+    involvedInteractionTypes = registerOutput<List<String>?>(
+      'involvedInteractionTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    involvedKpiTypes = registerOutput<List<String>?>(
+      'involvedKpiTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    involvedRelationships = registerOutput<List<String>?>(
+      'involvedRelationships',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mappings = registerOutput<PredictionResponseMappings>(
+      'mappings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PredictionResponseMappings.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    negativeOutcomeExpression = registerOutput<String>('negativeOutcomeExpression');
-    positiveOutcomeExpression = registerOutput<String>('positiveOutcomeExpression');
+    negativeOutcomeExpression = registerOutput<String>(
+      'negativeOutcomeExpression',
+    );
+    positiveOutcomeExpression = registerOutput<String>(
+      'positiveOutcomeExpression',
+    );
     predictionName = registerOutput<String?>('predictionName');
     primaryProfileType = registerOutput<String>('primaryProfileType');
     provisioningState = registerOutput<String>('provisioningState');
     scopeExpression = registerOutput<String>('scopeExpression');
     scoreLabel = registerOutput<String>('scoreLabel');
-    systemGeneratedEntities = registerOutput<PredictionResponseSystemGeneratedEntities>('systemGeneratedEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PredictionResponseSystemGeneratedEntities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemGeneratedEntities =
+        registerOutput<PredictionResponseSystemGeneratedEntities>(
+          'systemGeneratedEntities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PredictionResponseSystemGeneratedEntities.fromMap,
+          ),
+        );
     tenantId = registerOutput<String>('tenantId');
     type = registerOutput<String>('type');
   }
@@ -384,22 +457,74 @@ class Prediction extends pulumi.CustomResource {
       ) {
     autoAnalyze = registerOutput<bool>('autoAnalyze');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    description = registerOutput<Map<String, String>?>('description', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    displayName = registerOutput<Map<String, String>?>('displayName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    grades = registerOutput<List<PredictionResponseGrades>?>('grades', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PredictionResponseGrades>(guardedValue, (value) => PredictionResponseGrades.fromMap((value as Map).cast<String, dynamic>())); });
-    involvedInteractionTypes = registerOutput<List<String>?>('involvedInteractionTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    involvedKpiTypes = registerOutput<List<String>?>('involvedKpiTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    involvedRelationships = registerOutput<List<String>?>('involvedRelationships', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    mappings = registerOutput<PredictionResponseMappings>('mappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PredictionResponseMappings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    negativeOutcomeExpression = registerOutput<String>('negativeOutcomeExpression');
-    positiveOutcomeExpression = registerOutput<String>('positiveOutcomeExpression');
+    description = registerOutput<Map<String, String>?>(
+      'description',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    displayName = registerOutput<Map<String, String>?>(
+      'displayName',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    grades = registerOutput<List<PredictionResponseGrades>?>(
+      'grades',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PredictionResponseGrades.fromMap),
+      ),
+    );
+    involvedInteractionTypes = registerOutput<List<String>?>(
+      'involvedInteractionTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    involvedKpiTypes = registerOutput<List<String>?>(
+      'involvedKpiTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    involvedRelationships = registerOutput<List<String>?>(
+      'involvedRelationships',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    mappings = registerOutput<PredictionResponseMappings>(
+      'mappings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PredictionResponseMappings.fromMap),
+    );
+    name = registerOutput<String>('name');
+    negativeOutcomeExpression = registerOutput<String>(
+      'negativeOutcomeExpression',
+    );
+    positiveOutcomeExpression = registerOutput<String>(
+      'positiveOutcomeExpression',
+    );
     predictionName = registerOutput<String?>('predictionName');
     primaryProfileType = registerOutput<String>('primaryProfileType');
     provisioningState = registerOutput<String>('provisioningState');
     scopeExpression = registerOutput<String>('scopeExpression');
     scoreLabel = registerOutput<String>('scoreLabel');
-    systemGeneratedEntities = registerOutput<PredictionResponseSystemGeneratedEntities>('systemGeneratedEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PredictionResponseSystemGeneratedEntities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemGeneratedEntities =
+        registerOutput<PredictionResponseSystemGeneratedEntities>(
+          'systemGeneratedEntities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PredictionResponseSystemGeneratedEntities.fromMap,
+          ),
+        );
     tenantId = registerOutput<String>('tenantId');
     type = registerOutput<String>('type');
   }

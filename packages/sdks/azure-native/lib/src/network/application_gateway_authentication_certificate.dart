@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication certificates of an application gateway.
-class ApplicationGatewayAuthenticationCertificate {
+class const ApplicationGatewayAuthenticationCertificate({
   /// Certificate public data.
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Name of the authentication certificate that is unique within an Application Gateway.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ApplicationGatewayAuthenticationCertificate].
-  /// [data] Certificate public data.
-  /// [id] Resource ID.
-  /// [name] Name of the authentication certificate that is unique within an Application Gateway.
-  const ApplicationGatewayAuthenticationCertificate({
-    this.data,
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': ?data,
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'data': ?data, 'id': ?id, 'name': ?name};
   }
 
-  factory ApplicationGatewayAuthenticationCertificate.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayAuthenticationCertificate(
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

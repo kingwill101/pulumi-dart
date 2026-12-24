@@ -3,34 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ReadinessCheck resources.
-class ReadinessCheckState {
+class const ReadinessCheckState({
   /// ARN of the readiness_check
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Unique name describing the readiness check.
-  final pulumi.Input<String?>? readinessCheckName;
+  final pulumi.Input<String?>? readinessCheckName,
+
   /// Name describing the resource set that will be monitored for readiness.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? resourceSetName;
+  final pulumi.Input<String?>? resourceSetName,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [ReadinessCheckState].
-  /// [arn] ARN of the readiness_check
-  /// [readinessCheckName] Unique name describing the readiness check.
-  /// [resourceSetName] Name describing the resource set that will be monitored for readiness.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const ReadinessCheckState({
-    this.arn,
-    this.readinessCheckName,
-    this.resourceSetName,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -41,13 +31,25 @@ class ReadinessCheckState {
     };
   }
 
-  factory ReadinessCheckState.fromMap(Map<String, dynamic> map) {
-    return ReadinessCheckState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readinessCheckName: (() { final guardedValue = map['readinessCheckName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceSetName: (() { final guardedValue = map['resourceSetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      readinessCheckName: pulumi.decodeOptionalInput(
+        map['readinessCheckName'],
+        pulumi.decodeString,
+      ),
+      resourceSetName: pulumi.decodeOptionalInput(
+        map['resourceSetName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

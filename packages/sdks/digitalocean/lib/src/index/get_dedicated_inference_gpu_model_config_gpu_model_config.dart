@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDedicatedInferenceGpuModelConfigGpuModelConfig {
+class const GetDedicatedInferenceGpuModelConfigGpuModelConfig({
   /// The GPU slugs that support this model.
-  final pulumi.Input<List<String>> gpuSlugs;
+  required final pulumi.Input<List<String>> gpuSlugs,
+
   /// Whether the model requires gated access (e.g. a HuggingFace token).
-  final pulumi.Input<bool> isModelGated;
+  required final pulumi.Input<bool> isModelGated,
+
   /// The human-readable name of the model.
-  final pulumi.Input<String> modelName;
+  required final pulumi.Input<String> modelName,
+
   /// The slug identifier for the model.
-  final pulumi.Input<String> modelSlug;
-
-  /// Creates a new [GetDedicatedInferenceGpuModelConfigGpuModelConfig].
-  /// [gpuSlugs] The GPU slugs that support this model.
-  /// [isModelGated] Whether the model requires gated access (e.g. a HuggingFace token).
-  /// [modelName] The human-readable name of the model.
-  /// [modelSlug] The slug identifier for the model.
-  const GetDedicatedInferenceGpuModelConfigGpuModelConfig({
-    required this.gpuSlugs,
-    required this.isModelGated,
-    required this.modelName,
-    required this.modelSlug,
-  });
-
+  required final pulumi.Input<String> modelSlug,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gpuSlugs': gpuSlugs,
@@ -33,12 +24,15 @@ class GetDedicatedInferenceGpuModelConfigGpuModelConfig {
     };
   }
 
-  factory GetDedicatedInferenceGpuModelConfigGpuModelConfig.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedInferenceGpuModelConfigGpuModelConfig(
-      gpuSlugs: pulumi.Input.fromValue((map['gpuSlugs'] as List).cast<String>()),
-      isModelGated: pulumi.Input.fromValue(map['isModelGated'] as bool),
-      modelName: pulumi.Input.fromValue(map['modelName'] as String),
-      modelSlug: pulumi.Input.fromValue(map['modelSlug'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gpuSlugs: pulumi.decodeInput(
+        map['gpuSlugs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isModelGated: pulumi.decodeInput(map['isModelGated'], pulumi.decodeBool),
+      modelName: pulumi.decodeInput(map['modelName'], pulumi.decodeString),
+      modelSlug: pulumi.decodeInput(map['modelSlug'], pulumi.decodeString),
     );
   }
 }

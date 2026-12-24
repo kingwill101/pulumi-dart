@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessPoliciesResultApprovalGroup {
+class const GetZeroTrustAccessPoliciesResultApprovalGroup({
   /// The number of approvals needed to obtain access.
-  final pulumi.Input<double> approvalsNeeded;
+  required final pulumi.Input<double> approvalsNeeded,
+
   /// A list of emails that can approve the access request.
-  final pulumi.Input<List<String>> emailAddresses;
+  required final pulumi.Input<List<String>> emailAddresses,
+
   /// The UUID of an re-usable email list.
-  final pulumi.Input<String> emailListUuid;
-
-  /// Creates a new [GetZeroTrustAccessPoliciesResultApprovalGroup].
-  /// [approvalsNeeded] The number of approvals needed to obtain access.
-  /// [emailAddresses] A list of emails that can approve the access request.
-  /// [emailListUuid] The UUID of an re-usable email list.
-  const GetZeroTrustAccessPoliciesResultApprovalGroup({
-    required this.approvalsNeeded,
-    required this.emailAddresses,
-    required this.emailListUuid,
-  });
-
+  required final pulumi.Input<String> emailListUuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'approvalsNeeded': approvalsNeeded,
@@ -28,11 +20,20 @@ class GetZeroTrustAccessPoliciesResultApprovalGroup {
     };
   }
 
-  factory GetZeroTrustAccessPoliciesResultApprovalGroup.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessPoliciesResultApprovalGroup(
-      approvalsNeeded: pulumi.Input.fromValue((map['approvalsNeeded'] as num).toDouble()),
-      emailAddresses: pulumi.Input.fromValue((map['emailAddresses'] as List).cast<String>()),
-      emailListUuid: pulumi.Input.fromValue(map['emailListUuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalsNeeded: pulumi.decodeInput(
+        map['approvalsNeeded'],
+        pulumi.decodeNumber,
+      ),
+      emailAddresses: pulumi.decodeInput(
+        map['emailAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      emailListUuid: pulumi.decodeInput(
+        map['emailListUuid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

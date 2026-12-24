@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Hardware profile for the machine
-class HardwareProfileResponse {
+class const HardwareProfileResponse({
   /// Number of cpu cores in the machine
-  final pulumi.Input<double> cpuCores;
+  required final pulumi.Input<double> cpuCores,
+
   /// Number of cpu sockets in the machine
-  final pulumi.Input<double> cpuSockets;
+  required final pulumi.Input<double> cpuSockets,
+
   /// manufacturer info of the machine
-  final pulumi.Input<String> manufacturer;
+  required final pulumi.Input<String> manufacturer,
+
   /// Memory capacity of the machine
-  final pulumi.Input<double> memoryCapacityInGb;
+  required final pulumi.Input<double> memoryCapacityInGb,
+
   /// Model info of the machine
-  final pulumi.Input<String> model;
+  required final pulumi.Input<String> model,
+
   /// Process type of the machine
-  final pulumi.Input<String> processorType;
+  required final pulumi.Input<String> processorType,
+
   /// Serial number of the machine
-  final pulumi.Input<String> serialNumber;
-
-  /// Creates a new [HardwareProfileResponse].
-  /// [cpuCores] Number of cpu cores in the machine
-  /// [cpuSockets] Number of cpu sockets in the machine
-  /// [manufacturer] manufacturer info of the machine
-  /// [memoryCapacityInGb] Memory capacity of the machine
-  /// [model] Model info of the machine
-  /// [processorType] Process type of the machine
-  /// [serialNumber] Serial number of the machine
-  const HardwareProfileResponse({
-    required this.cpuCores,
-    required this.cpuSockets,
-    required this.manufacturer,
-    required this.memoryCapacityInGb,
-    required this.model,
-    required this.processorType,
-    required this.serialNumber,
-  });
-
+  required final pulumi.Input<String> serialNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuCores': cpuCores,
@@ -49,15 +37,27 @@ class HardwareProfileResponse {
     };
   }
 
-  factory HardwareProfileResponse.fromMap(Map<String, dynamic> map) {
-    return HardwareProfileResponse(
-      cpuCores: pulumi.Input.fromValue((map['cpuCores'] as num).toDouble()),
-      cpuSockets: pulumi.Input.fromValue((map['cpuSockets'] as num).toDouble()),
-      manufacturer: pulumi.Input.fromValue(map['manufacturer'] as String),
-      memoryCapacityInGb: pulumi.Input.fromValue((map['memoryCapacityInGb'] as num).toDouble()),
-      model: pulumi.Input.fromValue(map['model'] as String),
-      processorType: pulumi.Input.fromValue(map['processorType'] as String),
-      serialNumber: pulumi.Input.fromValue(map['serialNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuCores: pulumi.decodeInput(map['cpuCores'], pulumi.decodeNumber),
+      cpuSockets: pulumi.decodeInput(map['cpuSockets'], pulumi.decodeNumber),
+      manufacturer: pulumi.decodeInput(
+        map['manufacturer'],
+        pulumi.decodeString,
+      ),
+      memoryCapacityInGb: pulumi.decodeInput(
+        map['memoryCapacityInGb'],
+        pulumi.decodeNumber,
+      ),
+      model: pulumi.decodeInput(map['model'], pulumi.decodeString),
+      processorType: pulumi.decodeInput(
+        map['processorType'],
+        pulumi.decodeString,
+      ),
+      serialNumber: pulumi.decodeInput(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL Server specific audit configuration.
-class SqlServerAuditConfigResponse {
+class const SqlServerAuditConfigResponse({
   /// The name of the destination bucket (e.g., gs://mybucket).
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// This is always sql#sqlServerAuditConfig
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// How long to keep generated audit files.
-  final pulumi.Input<String> retentionInterval;
+  required final pulumi.Input<String> retentionInterval,
+
   /// How often to upload generated audit files.
-  final pulumi.Input<String> uploadInterval;
-
-  /// Creates a new [SqlServerAuditConfigResponse].
-  /// [bucket] The name of the destination bucket (e.g., gs://mybucket).
-  /// [kind] This is always sql#sqlServerAuditConfig
-  /// [retentionInterval] How long to keep generated audit files.
-  /// [uploadInterval] How often to upload generated audit files.
-  const SqlServerAuditConfigResponse({
-    required this.bucket,
-    required this.kind,
-    required this.retentionInterval,
-    required this.uploadInterval,
-  });
-
+  required final pulumi.Input<String> uploadInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -34,12 +25,18 @@ class SqlServerAuditConfigResponse {
     };
   }
 
-  factory SqlServerAuditConfigResponse.fromMap(Map<String, dynamic> map) {
-    return SqlServerAuditConfigResponse(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      retentionInterval: pulumi.Input.fromValue(map['retentionInterval'] as String),
-      uploadInterval: pulumi.Input.fromValue(map['uploadInterval'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      retentionInterval: pulumi.decodeInput(
+        map['retentionInterval'],
+        pulumi.decodeString,
+      ),
+      uploadInterval: pulumi.decodeInput(
+        map['uploadInterval'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

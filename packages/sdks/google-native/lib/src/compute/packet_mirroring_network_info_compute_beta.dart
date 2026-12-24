@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PacketMirroringNetworkInfoComputeBeta {
+class const PacketMirroringNetworkInfoComputeBeta({
   /// URL of the network resource.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [PacketMirroringNetworkInfoComputeBeta].
-  /// [url] URL of the network resource.
-  const PacketMirroringNetworkInfoComputeBeta({
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': ?url,
-    };
+    return <String, dynamic>{'url': ?url};
   }
 
-  factory PacketMirroringNetworkInfoComputeBeta.fromMap(Map<String, dynamic> map) {
-    return PacketMirroringNetworkInfoComputeBeta(
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

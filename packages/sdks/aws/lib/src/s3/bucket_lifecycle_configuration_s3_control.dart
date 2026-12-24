@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_lifecycle_configuration_rule_s3_control.dart';
 import 'bucket_lifecycle_configuration_s3_control_args.dart';
 import 'bucket_lifecycle_configuration_s3_control_state.dart';
@@ -263,10 +264,13 @@ import 'bucket_lifecycle_configuration_s3_control_state.dart';
 class BucketLifecycleConfigurationS3Control extends pulumi.CustomResource {
   /// ARN of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block(s) containing lifecycle rules for the bucket. See `rule` below.
-  late final pulumi.Output<List<BucketLifecycleConfigurationRuleS3Control>> rules;
+  late final pulumi.Output<List<BucketLifecycleConfigurationRuleS3Control>>
+  rules;
 
   /// Creates a new [BucketLifecycleConfigurationS3Control].
   /// [name] The Pulumi resource name.
@@ -277,14 +281,23 @@ class BucketLifecycleConfigurationS3Control extends pulumi.CustomResource {
     BucketLifecycleConfigurationS3ControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/bucketLifecycleConfiguration:BucketLifecycleConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/bucketLifecycleConfiguration:BucketLifecycleConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<BucketLifecycleConfigurationRuleS3Control>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketLifecycleConfigurationRuleS3Control>(guardedValue, (value) => BucketLifecycleConfigurationRuleS3Control.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketLifecycleConfigurationRuleS3Control>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketLifecycleConfigurationRuleS3Control.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [BucketLifecycleConfigurationS3Control] resource's state with the given [name] and [id].
@@ -306,14 +319,23 @@ class BucketLifecycleConfigurationS3Control extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/bucketLifecycleConfiguration:BucketLifecycleConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/bucketLifecycleConfiguration:BucketLifecycleConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<BucketLifecycleConfigurationRuleS3Control>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketLifecycleConfigurationRuleS3Control>(guardedValue, (value) => BucketLifecycleConfigurationRuleS3Control.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketLifecycleConfigurationRuleS3Control>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketLifecycleConfigurationRuleS3Control.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BucketLifecycleConfigurationS3Control] resource.
@@ -327,6 +349,15 @@ class BucketLifecycleConfigurationS3Control extends pulumi.CustomResource {
       ) {
     bucket = registerOutput<String>('bucket');
     region = registerOutput<String>('region');
-    rules = registerOutput<List<BucketLifecycleConfigurationRuleS3Control>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketLifecycleConfigurationRuleS3Control>(guardedValue, (value) => BucketLifecycleConfigurationRuleS3Control.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<BucketLifecycleConfigurationRuleS3Control>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketLifecycleConfigurationRuleS3Control.fromMap,
+        ),
+      ),
+    );
   }
 }

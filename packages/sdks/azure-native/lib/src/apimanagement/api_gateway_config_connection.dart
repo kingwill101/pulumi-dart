@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_gateway_config_connection_args.dart';
 
 /// A single API Management gateway resource in List or Get response.
@@ -161,18 +162,25 @@ import 'api_gateway_config_connection_args.dart';
 class ApiGatewayConfigConnection extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The default hostname of the data-plane gateway.
   late final pulumi.Output<String> defaultHostname;
+
   /// ETag of the resource.
   late final pulumi.Output<String> etag;
+
   /// The hostnames of the data-plane gateway to which requests can be sent.
   late final pulumi.Output<List<String>?> hostnames;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The current provisioning state of the API Management gateway config connection
   late final pulumi.Output<String> provisioningState;
+
   /// The link to the API Management service workspace.
   late final pulumi.Output<String?> sourceId;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -185,15 +193,21 @@ class ApiGatewayConfigConnection extends pulumi.CustomResource {
     ApiGatewayConfigConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:ApiGatewayConfigConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:ApiGatewayConfigConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultHostname = registerOutput<String>('defaultHostname');
     etag = registerOutput<String>('etag');
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     sourceId = registerOutput<String?>('sourceId');
@@ -212,8 +226,14 @@ class ApiGatewayConfigConnection extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultHostname = registerOutput<String>('defaultHostname');
     etag = registerOutput<String>('etag');
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     sourceId = registerOutput<String?>('sourceId');
     type = registerOutput<String>('type');

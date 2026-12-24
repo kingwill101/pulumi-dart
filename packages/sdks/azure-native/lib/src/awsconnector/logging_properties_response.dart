@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of LoggingProperties
-class LoggingPropertiesResponse {
+class const LoggingPropertiesResponse({
   /// Property bucketName
-  final pulumi.Input<String?>? bucketName;
+  final pulumi.Input<String?>? bucketName,
+
   /// Property s3KeyPrefix
-  final pulumi.Input<String?>? s3KeyPrefix;
-
-  /// Creates a new [LoggingPropertiesResponse].
-  /// [bucketName] Property bucketName
-  /// [s3KeyPrefix] Property s3KeyPrefix
-  const LoggingPropertiesResponse({
-    this.bucketName,
-    this.s3KeyPrefix,
-  });
-
+  final pulumi.Input<String?>? s3KeyPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -24,10 +17,16 @@ class LoggingPropertiesResponse {
     };
   }
 
-  factory LoggingPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LoggingPropertiesResponse(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3KeyPrefix: (() { final guardedValue = map['s3KeyPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      s3KeyPrefix: pulumi.decodeOptionalInput(
+        map['s3KeyPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,47 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDirectory.
-class GetDirectoryResult {
+class const GetDirectoryResult({
   /// The type of billing for the AAD B2C tenant. Possible values include: `MAU` or `Auths`.
-  final String? billingType;
+  final String? billingType,
+
   /// Location in which the B2C tenant is hosted and data resides. See [official docs](https://aka.ms/B2CDataResidenc) for more information.
-  final String? dataResidencyLocation;
-  final String? domainName;
+  final String? dataResidencyLocation,
+  final String? domainName,
+
   /// The date from which the billing type took effect. May not be populated until after the first billing cycle.
-  final String? effectiveStartDate;
+  final String? effectiveStartDate,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? resourceGroupName;
+  final String? id,
+  final String? resourceGroupName,
+
   /// Billing SKU for the B2C tenant. See [official docs](https://aka.ms/b2cBilling) for more information.
-  final String? skuName;
+  final String? skuName,
+
   /// A mapping of tags assigned to the AAD B2C Directory.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The Tenant ID for the AAD B2C tenant.
-  final String? tenantId;
-
-  /// Creates a new [GetDirectoryResult].
-  /// [billingType] The type of billing for the AAD B2C tenant. Possible values include: `MAU` or `Auths`.
-  /// [dataResidencyLocation] Location in which the B2C tenant is hosted and data resides. See [official docs](https://aka.ms/B2CDataResidenc) for more information.
-  /// [domainName] Optional.
-  /// [effectiveStartDate] The date from which the billing type took effect. May not be populated until after the first billing cycle.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [resourceGroupName] Optional.
-  /// [skuName] Billing SKU for the B2C tenant. See [official docs](https://aka.ms/b2cBilling) for more information.
-  /// [tags] A mapping of tags assigned to the AAD B2C Directory.
-  /// [tenantId] The Tenant ID for the AAD B2C tenant.
-  const GetDirectoryResult({
-    this.billingType,
-    this.dataResidencyLocation,
-    this.domainName,
-    this.effectiveStartDate,
-    this.id,
-    this.resourceGroupName,
-    this.skuName,
-    this.tags,
-    this.tenantId,
-  });
-
+  final String? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingType': ?billingType,
@@ -56,17 +41,32 @@ class GetDirectoryResult {
     };
   }
 
-  factory GetDirectoryResult.fromMap(Map<String, dynamic> map) {
-    return GetDirectoryResult(
-      billingType: (() { final guardedValue = map['billingType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataResidencyLocation: (() { final guardedValue = map['dataResidencyLocation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      effectiveStartDate: (() { final guardedValue = map['effectiveStartDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      skuName: (() { final guardedValue = map['skuName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingType: pulumi.decodeOptional(
+        map['billingType'],
+        pulumi.decodeString,
+      ),
+      dataResidencyLocation: pulumi.decodeOptional(
+        map['dataResidencyLocation'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeOptional(map['domainName'], pulumi.decodeString),
+      effectiveStartDate: pulumi.decodeOptional(
+        map['effectiveStartDate'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skuName: pulumi.decodeOptional(map['skuName'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
     );
   }
 }

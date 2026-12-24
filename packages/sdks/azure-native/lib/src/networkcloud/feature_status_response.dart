@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureStatusResponse {
+class const FeatureStatusResponse({
   /// The status representing the state of this feature.
-  final pulumi.Input<String> detailedStatus;
+  required final pulumi.Input<String> detailedStatus,
+
   /// The descriptive message about the current detailed status.
-  final pulumi.Input<String> detailedStatusMessage;
+  required final pulumi.Input<String> detailedStatusMessage,
+
   /// The name of the feature.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The version of the feature.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [FeatureStatusResponse].
-  /// [detailedStatus] The status representing the state of this feature.
-  /// [detailedStatusMessage] The descriptive message about the current detailed status.
-  /// [name] The name of the feature.
-  /// [version] The version of the feature.
-  const FeatureStatusResponse({
-    required this.detailedStatus,
-    required this.detailedStatusMessage,
-    required this.name,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'detailedStatus': detailedStatus,
@@ -33,12 +24,18 @@ class FeatureStatusResponse {
     };
   }
 
-  factory FeatureStatusResponse.fromMap(Map<String, dynamic> map) {
-    return FeatureStatusResponse(
-      detailedStatus: pulumi.Input.fromValue(map['detailedStatus'] as String),
-      detailedStatusMessage: pulumi.Input.fromValue(map['detailedStatusMessage'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      detailedStatus: pulumi.decodeInput(
+        map['detailedStatus'],
+        pulumi.decodeString,
+      ),
+      detailedStatusMessage: pulumi.decodeInput(
+        map['detailedStatusMessage'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

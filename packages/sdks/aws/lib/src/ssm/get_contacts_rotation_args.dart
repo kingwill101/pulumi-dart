@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContactsRotation.
 /// {@endtemplate}
 /// {@macro pulumi_ssm_get_contacts_rotation_get_contacts_rotation_args_doc}
-class GetContactsRotationArgs {
+class const GetContactsRotationArgs({
   /// ARN of the rotation.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetContactsRotationArgs].
-  /// [arn] ARN of the rotation.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetContactsRotationArgs({
-    required this.arn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'arn': arn, 'region': ?region};
   }
 
-  factory GetContactsRotationArgs.fromMap(Map<String, dynamic> map) {
-    return GetContactsRotationArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

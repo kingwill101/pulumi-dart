@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinkLinkConfigurationMetricConfiguration {
+class const LinkLinkConfigurationMetricConfiguration({
   /// Filter string that specifies  which metrics are to be shared with the monitoring account. See [MetricConfiguration](https://docs.aws.amazon.com/OAM/latest/APIReference/API_MetricConfiguration.html) for details.
-  final pulumi.Input<String> filter;
-
-  /// Creates a new [LinkLinkConfigurationMetricConfiguration].
-  /// [filter] Filter string that specifies  which metrics are to be shared with the monitoring account. See [MetricConfiguration](https://docs.aws.amazon.com/OAM/latest/APIReference/API_MetricConfiguration.html) for details.
-  const LinkLinkConfigurationMetricConfiguration({
-    required this.filter,
-  });
-
+  required final pulumi.Input<String> filter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': filter,
-    };
+    return <String, dynamic>{'filter': filter};
   }
 
-  factory LinkLinkConfigurationMetricConfiguration.fromMap(Map<String, dynamic> map) {
-    return LinkLinkConfigurationMetricConfiguration(
-      filter: pulumi.Input.fromValue(map['filter'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(filter: pulumi.decodeInput(map['filter'], pulumi.decodeString));
   }
 }

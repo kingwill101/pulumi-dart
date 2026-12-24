@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'list_args.dart';
 import 'list_item.dart';
 import 'list_state.dart';
@@ -220,21 +221,29 @@ import 'list_state.dart';
 class ListType extends pulumi.CustomResource {
   /// The Account ID for this resource.
   late final pulumi.Output<String> accountId;
+
   /// The RFC 3339 timestamp of when the list was created.
   late final pulumi.Output<String> createdOn;
+
   /// An informative summary of the list.
   late final pulumi.Output<String?> description;
+
   /// The items in the list. If set, this overwrites all items in the list. Do not use with `cloudflare.ListItem`.
   late final pulumi.Output<List<ListItem>?> items;
+
   /// The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects).
   /// Available values: "ip", "redirect", "hostname", "asn".
   late final pulumi.Output<String> kind;
+
   /// The RFC 3339 timestamp of when the list was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// An informative name for the list. Use this name in filter and rule expressions.
   late final pulumi.Output<String> name;
+
   /// The number of items in the list.
   late final pulumi.Output<double> numItems;
+
   /// The number of [filters](https://www.terraform.io/api/resources/filters/) referencing the list.
   late final pulumi.Output<double> numReferencingFilters;
 
@@ -242,20 +251,23 @@ class ListType extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [ListType]. {@macro pulumi_index_list_list_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  ListType(
-    String name, {
-    ListArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/list:List',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+  ListType(String name, {ListArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/list:List',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    items = registerOutput<List<ListItem>?>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListItem>(guardedValue, (value) => ListItem.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ListItem>?>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ListItem.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
@@ -282,15 +294,21 @@ class ListType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/list:List',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/list:List',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    items = registerOutput<List<ListItem>?>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListItem>(guardedValue, (value) => ListItem.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ListItem>?>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ListItem.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
@@ -310,10 +328,16 @@ class ListType extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    items = registerOutput<List<ListItem>?>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ListItem>(guardedValue, (value) => ListItem.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<ListItem>?>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ListItem.fromMap),
+      ),
+    );
     kind = registerOutput<String>('kind');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numItems = registerOutput<double>('numItems');
     numReferencingFilters = registerOutput<double>('numReferencingFilters');
   }

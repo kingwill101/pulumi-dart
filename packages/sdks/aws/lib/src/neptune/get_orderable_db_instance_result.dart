@@ -1,98 +1,64 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOrderableDbInstance.
-class GetOrderableDbInstanceResult {
+class const GetOrderableDbInstanceResult({
   /// Availability zones where the instance is available.
-  final List<String>? availabilityZones;
-  final String? engine;
-  final String? engineVersion;
+  final List<String>? availabilityZones,
+  final String? engine,
+  final String? engineVersion,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? instanceClass;
-  final String? licenseModel;
+  final String? id,
+  final String? instanceClass,
+  final String? licenseModel,
+
   /// Maximum total provisioned IOPS for a DB instance.
-  final int? maxIopsPerDbInstance;
+  final int? maxIopsPerDbInstance,
+
   /// Maximum provisioned IOPS per GiB for a DB instance.
-  final double? maxIopsPerGib;
+  final double? maxIopsPerGib,
+
   /// Maximum storage size for a DB instance.
-  final int? maxStorageSize;
+  final int? maxStorageSize,
+
   /// Minimum total provisioned IOPS for a DB instance.
-  final int? minIopsPerDbInstance;
+  final int? minIopsPerDbInstance,
+
   /// Minimum provisioned IOPS per GiB for a DB instance.
-  final double? minIopsPerGib;
+  final double? minIopsPerGib,
+
   /// Minimum storage size for a DB instance.
-  final int? minStorageSize;
+  final int? minStorageSize,
+
   /// Whether a DB instance is Multi-AZ capable.
-  final bool? multiAzCapable;
-  final List<String>? preferredInstanceClasses;
+  final bool? multiAzCapable,
+  final List<String>? preferredInstanceClasses,
+
   /// Whether a DB instance can have a read replica.
-  final bool? readReplicaCapable;
-  final String? region;
+  final bool? readReplicaCapable,
+  final String? region,
+
   /// Storage type for a DB instance.
-  final String? storageType;
+  final String? storageType,
+
   /// Whether a DB instance supports Enhanced Monitoring at intervals from 1 to 60 seconds.
-  final bool? supportsEnhancedMonitoring;
+  final bool? supportsEnhancedMonitoring,
+
   /// Whether a DB instance supports IAM database authentication.
-  final bool? supportsIamDatabaseAuthentication;
+  final bool? supportsIamDatabaseAuthentication,
+
   /// Whether a DB instance supports provisioned IOPS.
-  final bool? supportsIops;
+  final bool? supportsIops,
+
   /// Whether a DB instance supports Performance Insights.
-  final bool? supportsPerformanceInsights;
+  final bool? supportsPerformanceInsights,
+
   /// Whether a DB instance supports encrypted storage.
-  final bool? supportsStorageEncryption;
-  final bool? vpc;
-
-  /// Creates a new [GetOrderableDbInstanceResult].
-  /// [availabilityZones] Availability zones where the instance is available.
-  /// [engine] Optional.
-  /// [engineVersion] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instanceClass] Optional.
-  /// [licenseModel] Optional.
-  /// [maxIopsPerDbInstance] Maximum total provisioned IOPS for a DB instance.
-  /// [maxIopsPerGib] Maximum provisioned IOPS per GiB for a DB instance.
-  /// [maxStorageSize] Maximum storage size for a DB instance.
-  /// [minIopsPerDbInstance] Minimum total provisioned IOPS for a DB instance.
-  /// [minIopsPerGib] Minimum provisioned IOPS per GiB for a DB instance.
-  /// [minStorageSize] Minimum storage size for a DB instance.
-  /// [multiAzCapable] Whether a DB instance is Multi-AZ capable.
-  /// [preferredInstanceClasses] Optional.
-  /// [readReplicaCapable] Whether a DB instance can have a read replica.
-  /// [region] Optional.
-  /// [storageType] Storage type for a DB instance.
-  /// [supportsEnhancedMonitoring] Whether a DB instance supports Enhanced Monitoring at intervals from 1 to 60 seconds.
-  /// [supportsIamDatabaseAuthentication] Whether a DB instance supports IAM database authentication.
-  /// [supportsIops] Whether a DB instance supports provisioned IOPS.
-  /// [supportsPerformanceInsights] Whether a DB instance supports Performance Insights.
-  /// [supportsStorageEncryption] Whether a DB instance supports encrypted storage.
-  /// [vpc] Optional.
-  const GetOrderableDbInstanceResult({
-    this.availabilityZones,
-    this.engine,
-    this.engineVersion,
-    this.id,
-    this.instanceClass,
-    this.licenseModel,
-    this.maxIopsPerDbInstance,
-    this.maxIopsPerGib,
-    this.maxStorageSize,
-    this.minIopsPerDbInstance,
-    this.minIopsPerGib,
-    this.minStorageSize,
-    this.multiAzCapable,
-    this.preferredInstanceClasses,
-    this.readReplicaCapable,
-    this.region,
-    this.storageType,
-    this.supportsEnhancedMonitoring,
-    this.supportsIamDatabaseAuthentication,
-    this.supportsIops,
-    this.supportsPerformanceInsights,
-    this.supportsStorageEncryption,
-    this.vpc,
-  });
-
+  final bool? supportsStorageEncryption,
+  final bool? vpc,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZones': ?availabilityZones,
@@ -121,31 +87,88 @@ class GetOrderableDbInstanceResult {
     };
   }
 
-  factory GetOrderableDbInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetOrderableDbInstanceResult(
-      availabilityZones: (() { final guardedValue = map['availabilityZones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engineVersion: (() { final guardedValue = map['engineVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceClass: (() { final guardedValue = map['instanceClass']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      licenseModel: (() { final guardedValue = map['licenseModel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxIopsPerDbInstance: (() { final guardedValue = map['maxIopsPerDbInstance']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      maxIopsPerGib: (() { final guardedValue = map['maxIopsPerGib']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      maxStorageSize: (() { final guardedValue = map['maxStorageSize']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      minIopsPerDbInstance: (() { final guardedValue = map['minIopsPerDbInstance']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      minIopsPerGib: (() { final guardedValue = map['minIopsPerGib']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      minStorageSize: (() { final guardedValue = map['minStorageSize']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      multiAzCapable: (() { final guardedValue = map['multiAzCapable']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      preferredInstanceClasses: (() { final guardedValue = map['preferredInstanceClasses']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      readReplicaCapable: (() { final guardedValue = map['readReplicaCapable']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageType: (() { final guardedValue = map['storageType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportsEnhancedMonitoring: (() { final guardedValue = map['supportsEnhancedMonitoring']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      supportsIamDatabaseAuthentication: (() { final guardedValue = map['supportsIamDatabaseAuthentication']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      supportsIops: (() { final guardedValue = map['supportsIops']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      supportsPerformanceInsights: (() { final guardedValue = map['supportsPerformanceInsights']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      supportsStorageEncryption: (() { final guardedValue = map['supportsStorageEncryption']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      vpc: (() { final guardedValue = map['vpc']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZones: pulumi.decodeOptional(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      engine: pulumi.decodeOptional(map['engine'], pulumi.decodeString),
+      engineVersion: pulumi.decodeOptional(
+        map['engineVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceClass: pulumi.decodeOptional(
+        map['instanceClass'],
+        pulumi.decodeString,
+      ),
+      licenseModel: pulumi.decodeOptional(
+        map['licenseModel'],
+        pulumi.decodeString,
+      ),
+      maxIopsPerDbInstance: pulumi.decodeOptional(
+        map['maxIopsPerDbInstance'],
+        pulumi.decodeInt,
+      ),
+      maxIopsPerGib: pulumi.decodeOptional(
+        map['maxIopsPerGib'],
+        pulumi.decodeNumber,
+      ),
+      maxStorageSize: pulumi.decodeOptional(
+        map['maxStorageSize'],
+        pulumi.decodeInt,
+      ),
+      minIopsPerDbInstance: pulumi.decodeOptional(
+        map['minIopsPerDbInstance'],
+        pulumi.decodeInt,
+      ),
+      minIopsPerGib: pulumi.decodeOptional(
+        map['minIopsPerGib'],
+        pulumi.decodeNumber,
+      ),
+      minStorageSize: pulumi.decodeOptional(
+        map['minStorageSize'],
+        pulumi.decodeInt,
+      ),
+      multiAzCapable: pulumi.decodeOptional(
+        map['multiAzCapable'],
+        pulumi.decodeBool,
+      ),
+      preferredInstanceClasses: pulumi.decodeOptional(
+        map['preferredInstanceClasses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      readReplicaCapable: pulumi.decodeOptional(
+        map['readReplicaCapable'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      storageType: pulumi.decodeOptional(
+        map['storageType'],
+        pulumi.decodeString,
+      ),
+      supportsEnhancedMonitoring: pulumi.decodeOptional(
+        map['supportsEnhancedMonitoring'],
+        pulumi.decodeBool,
+      ),
+      supportsIamDatabaseAuthentication: pulumi.decodeOptional(
+        map['supportsIamDatabaseAuthentication'],
+        pulumi.decodeBool,
+      ),
+      supportsIops: pulumi.decodeOptional(
+        map['supportsIops'],
+        pulumi.decodeBool,
+      ),
+      supportsPerformanceInsights: pulumi.decodeOptional(
+        map['supportsPerformanceInsights'],
+        pulumi.decodeBool,
+      ),
+      supportsStorageEncryption: pulumi.decodeOptional(
+        map['supportsStorageEncryption'],
+        pulumi.decodeBool,
+      ),
+      vpc: pulumi.decodeOptional(map['vpc'], pulumi.decodeBool),
     );
   }
 }

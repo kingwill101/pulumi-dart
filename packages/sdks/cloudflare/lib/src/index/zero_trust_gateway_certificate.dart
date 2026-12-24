@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_gateway_certificate_args.dart';
 import 'zero_trust_gateway_certificate_state.dart';
 
@@ -136,30 +137,40 @@ import 'zero_trust_gateway_certificate_state.dart';
 class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. This is a Terraform-only field and does not appear in the API response. Monitor `bindingStatus` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
   late final pulumi.Output<bool?> activate;
+
   /// Indicate the read-only deployment status of the certificate on Cloudflare's edge. Gateway TLS interception can use certificates in the 'available' (previously called 'active') state.
   /// Available values: "pending*deployment", "available", "pending*deletion", "inactive".
   late final pulumi.Output<String> bindingStatus;
+
   /// Provide the CA certificate (read-only).
   late final pulumi.Output<String> certificate;
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<String> expiresOn;
+
   /// Provide the SHA256 fingerprint of the certificate (read-only).
   late final pulumi.Output<String> fingerprint;
+
   /// Indicate whether Gateway TLS interception uses this certificate (read-only). You cannot set this value directly. To configure interception, use the Gateway configuration setting named `certificate` (read-only).
   late final pulumi.Output<bool> inUse;
+
   /// Indicate the organization that issued the certificate (read-only).
   late final pulumi.Output<String> issuerOrg;
+
   /// Provide the entire issuer field of the certificate (read-only).
   late final pulumi.Output<String> issuerRaw;
+
   /// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
   late final pulumi.Output<String> region;
+
   /// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
   /// Available values: "custom", "gatewayManaged".
   late final pulumi.Output<String> type;
   late final pulumi.Output<String> updatedAt;
   late final pulumi.Output<String> uploadedOn;
+
   /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
   late final pulumi.Output<int?> validityPeriodDays;
 
@@ -172,11 +183,11 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
     ZeroTrustGatewayCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayCertificate:ZeroTrustGatewayCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustGatewayCertificate:ZeroTrustGatewayCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     activate = registerOutput<bool?>('activate');
     bindingStatus = registerOutput<String>('bindingStatus');
@@ -213,11 +224,11 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayCertificate:ZeroTrustGatewayCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustGatewayCertificate:ZeroTrustGatewayCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     activate = registerOutput<bool?>('activate');
     bindingStatus = registerOutput<String>('bindingStatus');

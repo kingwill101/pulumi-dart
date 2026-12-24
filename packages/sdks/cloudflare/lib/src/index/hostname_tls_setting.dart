@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hostname_tls_setting_args.dart';
 import 'hostname_tls_setting_state.dart';
 
@@ -159,18 +160,24 @@ import 'hostname_tls_setting_state.dart';
 class HostnameTlsSetting extends pulumi.CustomResource {
   /// This is the time the tls setting was originally created for this hostname.
   late final pulumi.Output<String> createdAt;
+
   /// The hostname for which the tls settings are set.
   late final pulumi.Output<String> hostname;
+
   /// The TLS Setting name.
   /// The value type depends on the setting:
   late final pulumi.Output<String> settingId;
+
   /// Deployment status for the given tls setting.
   late final pulumi.Output<String> status;
+
   /// This is the time the tls setting was updated.
   late final pulumi.Output<String> updatedAt;
+
   /// The TLS setting value.
   /// The type depends on the `settingId` used in the request path:
   late final pulumi.Output<dynamic> value;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -183,11 +190,11 @@ class HostnameTlsSetting extends pulumi.CustomResource {
     HostnameTlsSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/hostnameTlsSetting:HostnameTlsSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/hostnameTlsSetting:HostnameTlsSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     hostname = registerOutput<String>('hostname');
     settingId = registerOutput<String>('settingId');
@@ -216,11 +223,11 @@ class HostnameTlsSetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/hostnameTlsSetting:HostnameTlsSetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/hostnameTlsSetting:HostnameTlsSetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     hostname = registerOutput<String>('hostname');
     settingId = registerOutput<String>('settingId');

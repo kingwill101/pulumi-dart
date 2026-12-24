@@ -1,43 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_policy_entry.dart';
 
 /// {@template pulumi_keyvault_access_policy_args_doc}
 /// The set of arguments for AccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_access_policy_args_doc}
-class AccessPolicyArgs {
+class const AccessPolicyArgs({
   /// The definition of the access policy.
-  final pulumi.Input<AccessPolicyEntry> policy;
+  required final pulumi.Input<AccessPolicyEntry> policy,
+
   /// Name of the resource group that contains the vault.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the Key Vault.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [AccessPolicyArgs].
-  /// [policy] The definition of the access policy.
-  /// [resourceGroupName] Name of the resource group that contains the vault.
-  /// [vaultName] Name of the Key Vault.
-  const AccessPolicyArgs({
-    required this.policy,
-    required this.resourceGroupName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'policy': pulumi.Input.mapInputValue<AccessPolicyEntry, Map<String, dynamic>>(policy, (value) => value.toMap()),
+      'policy':
+          pulumi.Input.mapInputValue<AccessPolicyEntry, Map<String, dynamic>>(
+            policy,
+            (value) => value.toMap(),
+          ),
       'resourceGroupName': resourceGroupName,
       'vaultName': vaultName,
     };
   }
 
-  factory AccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyArgs(
-      policy: pulumi.Input.fromValue(AccessPolicyEntry.fromMap((map['policy']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeObjectInput(
+        map['policy'],
+        AccessPolicyEntry.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

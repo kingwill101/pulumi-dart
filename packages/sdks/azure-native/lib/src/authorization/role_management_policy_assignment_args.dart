@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RoleManagementPolicyAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_role_management_policy_assignment_args_doc}
-class RoleManagementPolicyAssignmentArgs {
+class const RoleManagementPolicyAssignmentArgs({
   /// The policy id role management policy assignment.
-  final pulumi.Input<String?>? policyId;
+  final pulumi.Input<String?>? policyId,
+
   /// The role definition of management policy assignment.
-  final pulumi.Input<String?>? roleDefinitionId;
+  final pulumi.Input<String?>? roleDefinitionId,
+
   /// The name of format {guid_guid} the role management policy assignment to get.
-  final pulumi.Input<String?>? roleManagementPolicyAssignmentName;
+  final pulumi.Input<String?>? roleManagementPolicyAssignmentName,
+
   /// The role management policy scope.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [RoleManagementPolicyAssignmentArgs].
-  /// [policyId] The policy id role management policy assignment.
-  /// [roleDefinitionId] The role definition of management policy assignment.
-  /// [roleManagementPolicyAssignmentName] The name of format {guid_guid} the role management policy assignment to get.
-  /// [scope] The role management policy scope.
-  const RoleManagementPolicyAssignmentArgs({
-    this.policyId,
-    this.roleDefinitionId,
-    this.roleManagementPolicyAssignmentName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyId': ?policyId,
@@ -37,12 +28,21 @@ class RoleManagementPolicyAssignmentArgs {
     };
   }
 
-  factory RoleManagementPolicyAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return RoleManagementPolicyAssignmentArgs(
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleDefinitionId: (() { final guardedValue = map['roleDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleManagementPolicyAssignmentName: (() { final guardedValue = map['roleManagementPolicyAssignmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeOptionalInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      roleManagementPolicyAssignmentName: pulumi.decodeOptionalInput(
+        map['roleManagementPolicyAssignmentName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

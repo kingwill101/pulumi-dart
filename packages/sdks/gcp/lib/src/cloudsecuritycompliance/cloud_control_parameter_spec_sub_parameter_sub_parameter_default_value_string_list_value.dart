@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CloudControlParameterSpecSubParameterSubParameterDefaultValueStringListValue {
+class const CloudControlParameterSpecSubParameterSubParameterDefaultValueStringListValue({
   /// The strings in the list.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [CloudControlParameterSpecSubParameterSubParameterDefaultValueStringListValue].
-  /// [values] The strings in the list.
-  const CloudControlParameterSpecSubParameterSubParameterDefaultValueStringListValue({
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': values,
-    };
+    return <String, dynamic>{'values': values};
   }
 
-  factory CloudControlParameterSpecSubParameterSubParameterDefaultValueStringListValue.fromMap(Map<String, dynamic> map) {
-    return CloudControlParameterSpecSubParameterSubParameterDefaultValueStringListValue(
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

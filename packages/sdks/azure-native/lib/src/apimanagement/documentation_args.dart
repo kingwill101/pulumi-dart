@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Documentation.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_documentation_args_doc}
-class DocumentationArgs {
+class const DocumentationArgs({
   /// Markdown documentation content.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// Documentation identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? documentationId;
+  final pulumi.Input<String?>? documentationId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// documentation title.
-  final pulumi.Input<String?>? title;
-
-  /// Creates a new [DocumentationArgs].
-  /// [content] Markdown documentation content.
-  /// [documentationId] Documentation identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [title] documentation title.
-  const DocumentationArgs({
-    this.content,
-    this.documentationId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    this.title,
-  });
-
+  final pulumi.Input<String?>? title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'content': ?content,
@@ -42,13 +32,19 @@ class DocumentationArgs {
     };
   }
 
-  factory DocumentationArgs.fromMap(Map<String, dynamic> map) {
-    return DocumentationArgs(
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      documentationId: (() { final guardedValue = map['documentationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      documentationId: pulumi.decodeOptionalInput(
+        map['documentationId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
     );
   }
 }

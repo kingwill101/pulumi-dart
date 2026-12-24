@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFrontdoorBatchRuleSet.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_get_frontdoor_batch_rule_set_get_frontdoor_batch_rule_set_args_doc}
-class GetFrontdoorBatchRuleSetArgs {
+class const GetFrontdoorBatchRuleSetArgs({
   /// The name of the Front Door Batch Rule Set.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Front Door Profile.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the Resource Group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetArgs].
-  /// [name] The name of the Front Door Batch Rule Set.
-  /// [profileName] The name of the Front Door Profile.
-  /// [resourceGroupName] The name of the Resource Group.
-  const GetFrontdoorBatchRuleSetArgs({
-    required this.name,
-    required this.profileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,14 @@ class GetFrontdoorBatchRuleSetArgs {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

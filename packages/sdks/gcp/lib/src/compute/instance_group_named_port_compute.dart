@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_group_named_port_args.dart';
 import 'instance_group_named_port_state.dart';
 
@@ -420,16 +421,21 @@ class InstanceGroupNamedPortCompute extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the instance group.
   late final pulumi.Output<String> group;
+
   /// The name for this named port. The name must be 1-63 characters
   /// long, and comply with RFC1035.
   late final pulumi.Output<String> name;
+
   /// The port number, which can be a value between 1 and 65535.
   late final pulumi.Output<int> port;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The zone of the instance group.
   late final pulumi.Output<String> zone;
 
@@ -442,11 +448,11 @@ class InstanceGroupNamedPortCompute extends pulumi.CustomResource {
     InstanceGroupNamedPortArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/instanceGroupNamedPort:InstanceGroupNamedPort',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/instanceGroupNamedPort:InstanceGroupNamedPort',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
@@ -474,11 +480,11 @@ class InstanceGroupNamedPortCompute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/instanceGroupNamedPort:InstanceGroupNamedPort',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/instanceGroupNamedPort:InstanceGroupNamedPort',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
@@ -498,7 +504,7 @@ class InstanceGroupNamedPortCompute extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     group = registerOutput<String>('group');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     port = registerOutput<int>('port');
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxFlowEventHandlerTriggerFulfillmentMessageLiveAgentHandoff {
+class const CxFlowEventHandlerTriggerFulfillmentMessageLiveAgentHandoff({
   /// Custom metadata. Dialogflow doesn't impose any structure on this.
-  final pulumi.Input<String?>? metadata;
-
-  /// Creates a new [CxFlowEventHandlerTriggerFulfillmentMessageLiveAgentHandoff].
-  /// [metadata] Custom metadata. Dialogflow doesn't impose any structure on this.
-  const CxFlowEventHandlerTriggerFulfillmentMessageLiveAgentHandoff({
-    this.metadata,
-  });
-
+  final pulumi.Input<String?>? metadata,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'metadata': ?metadata,
-    };
+    return <String, dynamic>{'metadata': ?metadata};
   }
 
-  factory CxFlowEventHandlerTriggerFulfillmentMessageLiveAgentHandoff.fromMap(Map<String, dynamic> map) {
-    return CxFlowEventHandlerTriggerFulfillmentMessageLiveAgentHandoff(
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

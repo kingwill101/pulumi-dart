@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_discovery_source_args.dart';
 import 'get_discovery_source_result.dart';
 import 'get_map_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetDiscoverySourceResult> getDiscoverySourceOutput(
   GetDiscoverySourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dependencymap:getDiscoverySource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoverySourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dependencymap:getDiscoverySource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoverySourceResult.fromMap);
 }
 
 /// Get a MapsResource
@@ -61,11 +64,13 @@ pulumi.Output<GetMapResult> getMapOutput(
   GetMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dependencymap:getMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dependencymap:getMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMapResult.fromMap);
 }
 
 /// Get dependencies for all machines
@@ -73,7 +78,8 @@ pulumi.Output<GetMapResult> getMapOutput(
 /// Uses Azure REST API version 2025-07-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dependencymap_get_map_dependency_view_for_all_machines_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMapDependencyViewForAllMachinesResult> getMapDependencyViewForAllMachines(
+Future<GetMapDependencyViewForAllMachinesResult>
+getMapDependencyViewForAllMachines(
   GetMapDependencyViewForAllMachinesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -86,13 +92,16 @@ Future<GetMapDependencyViewForAllMachinesResult> getMapDependencyViewForAllMachi
   return GetMapDependencyViewForAllMachinesResult.fromMap(result);
 }
 
-pulumi.Output<GetMapDependencyViewForAllMachinesResult> getMapDependencyViewForAllMachinesOutput(
+pulumi.Output<GetMapDependencyViewForAllMachinesResult>
+getMapDependencyViewForAllMachinesOutput(
   GetMapDependencyViewForAllMachinesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dependencymap:getMapDependencyViewForAllMachines',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMapDependencyViewForAllMachinesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dependencymap:getMapDependencyViewForAllMachines',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMapDependencyViewForAllMachinesResult.fromMap);
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterOpenMonitoringPrometheusJmxExporter {
+class const ClusterOpenMonitoringPrometheusJmxExporter({
   /// Whether to enable or disable the JMX Exporter.
-  final pulumi.Input<bool> enabledInBroker;
-
-  /// Creates a new [ClusterOpenMonitoringPrometheusJmxExporter].
-  /// [enabledInBroker] Whether to enable or disable the JMX Exporter.
-  const ClusterOpenMonitoringPrometheusJmxExporter({
-    required this.enabledInBroker,
-  });
-
+  required final pulumi.Input<bool> enabledInBroker,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledInBroker': enabledInBroker,
-    };
+    return <String, dynamic>{'enabledInBroker': enabledInBroker};
   }
 
-  factory ClusterOpenMonitoringPrometheusJmxExporter.fromMap(Map<String, dynamic> map) {
-    return ClusterOpenMonitoringPrometheusJmxExporter(
-      enabledInBroker: pulumi.Input.fromValue(map['enabledInBroker'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledInBroker: pulumi.decodeInput(
+        map['enabledInBroker'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

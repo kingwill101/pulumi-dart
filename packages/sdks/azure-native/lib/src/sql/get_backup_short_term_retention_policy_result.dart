@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getBackupShortTermRetentionPolicy.
-class GetBackupShortTermRetentionPolicyResult {
+class const GetBackupShortTermRetentionPolicyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The differential backup interval in hours. This is how many interval hours between each differential backup will be supported. This is only applicable to live databases but not dropped databases.
-  final int? diffBackupIntervalInHours;
+  final int? diffBackupIntervalInHours,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The backup retention period in days. This is how many days Point-in-Time Restore will be supported.
-  final int? retentionDays;
+  final int? retentionDays,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetBackupShortTermRetentionPolicyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [diffBackupIntervalInHours] The differential backup interval in hours. This is how many interval hours between each differential backup will be supported. This is only applicable to live databases but not dropped databases.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [retentionDays] The backup retention period in days. This is how many days Point-in-Time Restore will be supported.
-  /// [type] Resource type.
-  const GetBackupShortTermRetentionPolicyResult({
-    this.azureApiVersion,
-    this.diffBackupIntervalInHours,
-    this.id,
-    this.name,
-    this.retentionDays,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -43,14 +33,23 @@ class GetBackupShortTermRetentionPolicyResult {
     };
   }
 
-  factory GetBackupShortTermRetentionPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupShortTermRetentionPolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      diffBackupIntervalInHours: (() { final guardedValue = map['diffBackupIntervalInHours']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      retentionDays: (() { final guardedValue = map['retentionDays']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      diffBackupIntervalInHours: pulumi.decodeOptional(
+        map['diffBackupIntervalInHours'],
+        pulumi.decodeInt,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      retentionDays: pulumi.decodeOptional(
+        map['retentionDays'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

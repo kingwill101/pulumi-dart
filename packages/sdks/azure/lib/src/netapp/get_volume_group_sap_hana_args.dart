@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolumeGroupSapHana.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_volume_group_sap_hana_get_volume_group_sap_hana_args_doc}
-class GetVolumeGroupSapHanaArgs {
+class const GetVolumeGroupSapHanaArgs({
   /// Name of the account where the application volume group belong to.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of this Application Volume Group for SAP HANA application.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Application Volume Group exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetVolumeGroupSapHanaArgs].
-  /// [accountName] Name of the account where the application volume group belong to.
-  /// [name] The name of this Application Volume Group for SAP HANA application.
-  /// [resourceGroupName] The name of the Resource Group where the Application Volume Group exists.
-  const GetVolumeGroupSapHanaArgs({
-    required this.accountName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetVolumeGroupSapHanaArgs {
     };
   }
 
-  factory GetVolumeGroupSapHanaArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeGroupSapHanaArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

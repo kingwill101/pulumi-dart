@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFleet.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1beta_get_fleet_gkehub_v1beta_args_doc}
-class GetFleetGkehubV1betaArgs {
-  final pulumi.Input<String> fleetId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFleetGkehubV1betaArgs].
-  /// [fleetId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetFleetGkehubV1betaArgs({
-    required this.fleetId,
-    required this.location,
-    this.project,
-  });
-
+class const GetFleetGkehubV1betaArgs({
+  required final pulumi.Input<String> fleetId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetId': fleetId,
@@ -29,11 +19,11 @@ class GetFleetGkehubV1betaArgs {
     };
   }
 
-  factory GetFleetGkehubV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetFleetGkehubV1betaArgs(
-      fleetId: pulumi.Input.fromValue(map['fleetId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetId: pulumi.decodeInput(map['fleetId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

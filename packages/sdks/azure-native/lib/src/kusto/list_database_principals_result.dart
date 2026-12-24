@@ -1,28 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_principal_response.dart';
 
 /// Result data returned by listDatabasePrincipals.
-class ListDatabasePrincipalsResult {
+class const ListDatabasePrincipalsResult({
   /// The list of Kusto database principals.
-  final List<DatabasePrincipalResponse>? value;
-
-  /// Creates a new [ListDatabasePrincipalsResult].
-  /// [value] The list of Kusto database principals.
-  const ListDatabasePrincipalsResult({
-    this.value,
-  });
-
+  final List<DatabasePrincipalResponse>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'value': ?(() { final guardedValue = value; if (guardedValue == null) return null; return pulumi.Input.encodeList<DatabasePrincipalResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'value': ?switch (value) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            DatabasePrincipalResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory ListDatabasePrincipalsResult.fromMap(Map<String, dynamic> map) {
-    return ListDatabasePrincipalsResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabasePrincipalResponse>(guardedValue, (value) => DatabasePrincipalResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) =>
+            pulumi.decodeObjectList(value, DatabasePrincipalResponse.fromMap),
+      ),
     );
   }
 }

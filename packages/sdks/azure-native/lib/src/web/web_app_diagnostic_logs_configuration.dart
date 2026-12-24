@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_logs_config_response.dart';
 import 'enabled_config_response.dart';
 import 'http_logs_config_response.dart';
@@ -20,20 +21,28 @@ import 'web_app_diagnostic_logs_configuration_args.dart';
 class WebAppDiagnosticLogsConfiguration extends pulumi.CustomResource {
   /// Application logs configuration.
   late final pulumi.Output<ApplicationLogsConfigResponse?> applicationLogs;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Detailed error messages configuration.
   late final pulumi.Output<EnabledConfigResponse?> detailedErrorMessages;
+
   /// Failed requests tracing configuration.
   late final pulumi.Output<EnabledConfigResponse?> failedRequestsTracing;
+
   /// HTTP logs configuration.
   late final pulumi.Output<HttpLogsConfigResponse?> httpLogs;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -46,19 +55,41 @@ class WebAppDiagnosticLogsConfiguration extends pulumi.CustomResource {
     WebAppDiagnosticLogsConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppDiagnosticLogsConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationLogs = registerOutput<ApplicationLogsConfigResponse?>('applicationLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationLogsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:web:WebAppDiagnosticLogsConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationLogs = registerOutput<ApplicationLogsConfigResponse?>(
+      'applicationLogs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationLogsConfigResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    detailedErrorMessages = registerOutput<EnabledConfigResponse?>('detailedErrorMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnabledConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failedRequestsTracing = registerOutput<EnabledConfigResponse?>('failedRequestsTracing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnabledConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    httpLogs = registerOutput<HttpLogsConfigResponse?>('httpLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HttpLogsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detailedErrorMessages = registerOutput<EnabledConfigResponse?>(
+      'detailedErrorMessages',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnabledConfigResponse.fromMap),
+    );
+    failedRequestsTracing = registerOutput<EnabledConfigResponse?>(
+      'failedRequestsTracing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnabledConfigResponse.fromMap),
+    );
+    httpLogs = registerOutput<HttpLogsConfigResponse?>(
+      'httpLogs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HttpLogsConfigResponse.fromMap),
+    );
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -71,14 +102,36 @@ class WebAppDiagnosticLogsConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationLogs = registerOutput<ApplicationLogsConfigResponse?>('applicationLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationLogsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    applicationLogs = registerOutput<ApplicationLogsConfigResponse?>(
+      'applicationLogs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationLogsConfigResponse.fromMap,
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    detailedErrorMessages = registerOutput<EnabledConfigResponse?>('detailedErrorMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnabledConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    failedRequestsTracing = registerOutput<EnabledConfigResponse?>('failedRequestsTracing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnabledConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    httpLogs = registerOutput<HttpLogsConfigResponse?>('httpLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HttpLogsConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    detailedErrorMessages = registerOutput<EnabledConfigResponse?>(
+      'detailedErrorMessages',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnabledConfigResponse.fromMap),
+    );
+    failedRequestsTracing = registerOutput<EnabledConfigResponse?>(
+      'failedRequestsTracing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EnabledConfigResponse.fromMap),
+    );
+    httpLogs = registerOutput<HttpLogsConfigResponse?>(
+      'httpLogs',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HttpLogsConfigResponse.fromMap),
+    );
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

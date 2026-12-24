@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IndexingConfigurationThingIndexingConfigurationFilter {
+class const IndexingConfigurationThingIndexingConfigurationFilter({
   /// List of shadow names that you select to index.
-  final pulumi.Input<List<String>?>? namedShadowNames;
-
-  /// Creates a new [IndexingConfigurationThingIndexingConfigurationFilter].
-  /// [namedShadowNames] List of shadow names that you select to index.
-  const IndexingConfigurationThingIndexingConfigurationFilter({
-    this.namedShadowNames,
-  });
-
+  final pulumi.Input<List<String>?>? namedShadowNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namedShadowNames': ?namedShadowNames,
-    };
+    return <String, dynamic>{'namedShadowNames': ?namedShadowNames};
   }
 
-  factory IndexingConfigurationThingIndexingConfigurationFilter.fromMap(Map<String, dynamic> map) {
-    return IndexingConfigurationThingIndexingConfigurationFilter(
-      namedShadowNames: (() { final guardedValue = map['namedShadowNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namedShadowNames: pulumi.decodeOptionalInput(
+        map['namedShadowNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

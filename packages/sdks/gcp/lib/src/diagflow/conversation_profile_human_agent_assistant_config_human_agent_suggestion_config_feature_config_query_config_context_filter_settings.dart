@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigQueryConfigContextFilterSettings {
+class const ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigQueryConfigContextFilterSettings({
   /// If set to true, the last message from virtual agent (hand off message) and the message before it (trigger message of hand off) are dropped.
-  final pulumi.Input<bool?>? dropHandoffMessages;
+  final pulumi.Input<bool?>? dropHandoffMessages,
+
   /// If set to true, all messages from ivr stage are dropped.
-  final pulumi.Input<bool?>? dropIvrMessages;
+  final pulumi.Input<bool?>? dropIvrMessages,
+
   /// If set to true, all messages from virtual agent are dropped.
-  final pulumi.Input<bool?>? dropVirtualAgentMessages;
-
-  /// Creates a new [ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigQueryConfigContextFilterSettings].
-  /// [dropHandoffMessages] If set to true, the last message from virtual agent (hand off message) and the message before it (trigger message of hand off) are dropped.
-  /// [dropIvrMessages] If set to true, all messages from ivr stage are dropped.
-  /// [dropVirtualAgentMessages] If set to true, all messages from virtual agent are dropped.
-  const ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigQueryConfigContextFilterSettings({
-    this.dropHandoffMessages,
-    this.dropIvrMessages,
-    this.dropVirtualAgentMessages,
-  });
-
+  final pulumi.Input<bool?>? dropVirtualAgentMessages,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dropHandoffMessages': ?dropHandoffMessages,
@@ -28,11 +20,20 @@ class ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeat
     };
   }
 
-  factory ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigQueryConfigContextFilterSettings.fromMap(Map<String, dynamic> map) {
-    return ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigQueryConfigContextFilterSettings(
-      dropHandoffMessages: (() { final guardedValue = map['dropHandoffMessages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dropIvrMessages: (() { final guardedValue = map['dropIvrMessages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dropVirtualAgentMessages: (() { final guardedValue = map['dropVirtualAgentMessages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dropHandoffMessages: pulumi.decodeOptionalInput(
+        map['dropHandoffMessages'],
+        pulumi.decodeBool,
+      ),
+      dropIvrMessages: pulumi.decodeOptionalInput(
+        map['dropIvrMessages'],
+        pulumi.decodeBool,
+      ),
+      dropVirtualAgentMessages: pulumi.decodeOptionalInput(
+        map['dropVirtualAgentMessages'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

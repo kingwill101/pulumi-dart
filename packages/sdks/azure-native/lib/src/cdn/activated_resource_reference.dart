@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to another resource along with its state.
-class ActivatedResourceReference {
+class const ActivatedResourceReference({
   /// Resource ID.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ActivatedResourceReference].
-  /// [id] Resource ID.
-  const ActivatedResourceReference({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory ActivatedResourceReference.fromMap(Map<String, dynamic> map) {
-    return ActivatedResourceReference(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

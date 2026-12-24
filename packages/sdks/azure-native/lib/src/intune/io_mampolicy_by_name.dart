@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'io_mampolicy_by_name_args.dart';
 
 /// iOS Policy entity for Intune MAM.
@@ -17,6 +18,7 @@ class IoMAMPolicyByName extends pulumi.CustomResource {
   late final pulumi.Output<String?> appSharingFromLevel;
   late final pulumi.Output<String?> appSharingToLevel;
   late final pulumi.Output<String?> authentication;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
   late final pulumi.Output<String?> clipboardSharingLevel;
@@ -28,18 +30,22 @@ class IoMAMPolicyByName extends pulumi.CustomResource {
   late final pulumi.Output<String> friendlyName;
   late final pulumi.Output<String> groupStatus;
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Resource Location
   late final pulumi.Output<String?> location;
   late final pulumi.Output<String?> managedBrowser;
+
   /// Resource name
   late final pulumi.Output<String> name;
   late final pulumi.Output<int> numOfApps;
   late final pulumi.Output<String?> offlineWipeTimeout;
   late final pulumi.Output<String?> pin;
   late final pulumi.Output<int?> pinNumRetry;
+
   /// Resource Tags
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<String?> touchId;
+
   /// Resource type
   late final pulumi.Output<String> type;
 
@@ -52,13 +58,17 @@ class IoMAMPolicyByName extends pulumi.CustomResource {
     IoMAMPolicyByNameArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:intune:IoMAMPolicyByName',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessRecheckOfflineTimeout = registerOutput<String?>('accessRecheckOfflineTimeout');
-    accessRecheckOnlineTimeout = registerOutput<String?>('accessRecheckOnlineTimeout');
+         'azure-native:intune:IoMAMPolicyByName',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessRecheckOfflineTimeout = registerOutput<String?>(
+      'accessRecheckOfflineTimeout',
+    );
+    accessRecheckOnlineTimeout = registerOutput<String?>(
+      'accessRecheckOnlineTimeout',
+    );
     appSharingFromLevel = registerOutput<String?>('appSharingFromLevel');
     appSharingToLevel = registerOutput<String?>('appSharingToLevel');
     authentication = registerOutput<String?>('authentication');
@@ -79,7 +89,13 @@ class IoMAMPolicyByName extends pulumi.CustomResource {
     offlineWipeTimeout = registerOutput<String?>('offlineWipeTimeout');
     pin = registerOutput<String?>('pin');
     pinNumRetry = registerOutput<int?>('pinNumRetry');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     touchId = registerOutput<String?>('touchId');
     type = registerOutput<String>('type');
   }
@@ -93,8 +109,12 @@ class IoMAMPolicyByName extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessRecheckOfflineTimeout = registerOutput<String?>('accessRecheckOfflineTimeout');
-    accessRecheckOnlineTimeout = registerOutput<String?>('accessRecheckOnlineTimeout');
+    accessRecheckOfflineTimeout = registerOutput<String?>(
+      'accessRecheckOfflineTimeout',
+    );
+    accessRecheckOnlineTimeout = registerOutput<String?>(
+      'accessRecheckOnlineTimeout',
+    );
     appSharingFromLevel = registerOutput<String?>('appSharingFromLevel');
     appSharingToLevel = registerOutput<String?>('appSharingToLevel');
     authentication = registerOutput<String?>('authentication');
@@ -110,12 +130,18 @@ class IoMAMPolicyByName extends pulumi.CustomResource {
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     location = registerOutput<String?>('location');
     managedBrowser = registerOutput<String?>('managedBrowser');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numOfApps = registerOutput<int>('numOfApps');
     offlineWipeTimeout = registerOutput<String?>('offlineWipeTimeout');
     pin = registerOutput<String?>('pin');
     pinNumRetry = registerOutput<int?>('pinNumRetry');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     touchId = registerOutput<String?>('touchId');
     type = registerOutput<String>('type');
   }

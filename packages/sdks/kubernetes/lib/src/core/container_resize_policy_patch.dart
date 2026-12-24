@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ContainerResizePolicy represents resource resize policy for the container.
-class ContainerResizePolicyPatch {
+class const ContainerResizePolicyPatch({
   /// Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
-  final pulumi.Input<String?>? resourceName;
+  final pulumi.Input<String?>? resourceName,
+
   /// Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
-  final pulumi.Input<String?>? restartPolicy;
-
-  /// Creates a new [ContainerResizePolicyPatch].
-  /// [resourceName] Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
-  /// [restartPolicy] Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
-  const ContainerResizePolicyPatch({
-    this.resourceName,
-    this.restartPolicy,
-  });
-
+  final pulumi.Input<String?>? restartPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceName': ?resourceName,
@@ -24,10 +17,16 @@ class ContainerResizePolicyPatch {
     };
   }
 
-  factory ContainerResizePolicyPatch.fromMap(Map<String, dynamic> map) {
-    return ContainerResizePolicyPatch(
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restartPolicy: (() { final guardedValue = map['restartPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      restartPolicy: pulumi.decodeOptionalInput(
+        map['restartPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

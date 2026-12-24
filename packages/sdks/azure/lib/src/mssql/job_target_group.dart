@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_target_group_args.dart';
 import 'job_target_group_job_target.dart';
 import 'job_target_group_state.dart';
@@ -433,8 +434,10 @@ import 'job_target_group_state.dart';
 class JobTargetGroup extends pulumi.CustomResource {
   /// The ID of the Elastic Job Agent. Changing this forces a new Job Target Group to be created.
   late final pulumi.Output<String> jobAgentId;
+
   /// One or more `jobTarget` blocks as defined below.
   late final pulumi.Output<List<JobTargetGroupJobTarget>?> jobTargets;
+
   /// The name which should be used for this Job Target Group. Changing this forces a new Job Target Group to be created.
   late final pulumi.Output<String> name;
 
@@ -447,13 +450,20 @@ class JobTargetGroup extends pulumi.CustomResource {
     JobTargetGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/jobTargetGroup:JobTargetGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mssql/jobTargetGroup:JobTargetGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     jobAgentId = registerOutput<String>('jobAgentId');
-    jobTargets = registerOutput<List<JobTargetGroupJobTarget>?>('jobTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobTargetGroupJobTarget>(guardedValue, (value) => JobTargetGroupJobTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    jobTargets = registerOutput<List<JobTargetGroupJobTarget>?>(
+      'jobTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, JobTargetGroupJobTarget.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -476,13 +486,20 @@ class JobTargetGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/jobTargetGroup:JobTargetGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/jobTargetGroup:JobTargetGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     jobAgentId = registerOutput<String>('jobAgentId');
-    jobTargets = registerOutput<List<JobTargetGroupJobTarget>?>('jobTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobTargetGroupJobTarget>(guardedValue, (value) => JobTargetGroupJobTarget.fromMap((value as Map).cast<String, dynamic>())); });
+    jobTargets = registerOutput<List<JobTargetGroupJobTarget>?>(
+      'jobTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, JobTargetGroupJobTarget.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -496,7 +513,14 @@ class JobTargetGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     jobAgentId = registerOutput<String>('jobAgentId');
-    jobTargets = registerOutput<List<JobTargetGroupJobTarget>?>('jobTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobTargetGroupJobTarget>(guardedValue, (value) => JobTargetGroupJobTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    jobTargets = registerOutput<List<JobTargetGroupJobTarget>?>(
+      'jobTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, JobTargetGroupJobTarget.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

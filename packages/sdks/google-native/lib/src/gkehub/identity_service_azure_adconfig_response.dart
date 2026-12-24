@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the AzureAD Auth flow.
-class IdentityServiceAzureADConfigResponse {
+class const IdentityServiceAzureADConfigResponse({
   /// ID for the registered client application that makes authentication requests to the Azure AD identity provider.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// Encrypted AzureAD client secret.
-  final pulumi.Input<String> encryptedClientSecret;
+  required final pulumi.Input<String> encryptedClientSecret,
+
   /// The redirect URL that kubectl uses for authorization.
-  final pulumi.Input<String> kubectlRedirectUri;
+  required final pulumi.Input<String> kubectlRedirectUri,
+
   /// Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant.
-  final pulumi.Input<String> tenant;
-
-  /// Creates a new [IdentityServiceAzureADConfigResponse].
-  /// [clientId] ID for the registered client application that makes authentication requests to the Azure AD identity provider.
-  /// [clientSecret] Input only. Unencrypted AzureAD client secret will be passed to the GKE Hub CLH.
-  /// [encryptedClientSecret] Encrypted AzureAD client secret.
-  /// [kubectlRedirectUri] The redirect URL that kubectl uses for authorization.
-  /// [tenant] Kind of Azure AD account to be authenticated. Supported values are or for accounts belonging to a specific tenant.
-  const IdentityServiceAzureADConfigResponse({
-    required this.clientId,
-    required this.clientSecret,
-    required this.encryptedClientSecret,
-    required this.kubectlRedirectUri,
-    required this.tenant,
-  });
-
+  required final pulumi.Input<String> tenant,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -39,13 +29,22 @@ class IdentityServiceAzureADConfigResponse {
     };
   }
 
-  factory IdentityServiceAzureADConfigResponse.fromMap(Map<String, dynamic> map) {
-    return IdentityServiceAzureADConfigResponse(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      encryptedClientSecret: pulumi.Input.fromValue(map['encryptedClientSecret'] as String),
-      kubectlRedirectUri: pulumi.Input.fromValue(map['kubectlRedirectUri'] as String),
-      tenant: pulumi.Input.fromValue(map['tenant'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      encryptedClientSecret: pulumi.decodeInput(
+        map['encryptedClientSecret'],
+        pulumi.decodeString,
+      ),
+      kubectlRedirectUri: pulumi.decodeInput(
+        map['kubectlRedirectUri'],
+        pulumi.decodeString,
+      ),
+      tenant: pulumi.decodeInput(map['tenant'], pulumi.decodeString),
     );
   }
 }

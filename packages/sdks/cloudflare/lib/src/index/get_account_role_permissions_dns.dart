@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountRolePermissionsDns {
-  final pulumi.Input<bool> read;
-  final pulumi.Input<bool> write;
-
-  /// Creates a new [GetAccountRolePermissionsDns].
-  /// [read] Required.
-  /// [write] Required.
-  const GetAccountRolePermissionsDns({
-    required this.read,
-    required this.write,
-  });
-
+class const GetAccountRolePermissionsDns({
+  required final pulumi.Input<bool> read,
+  required final pulumi.Input<bool> write,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'read': read,
-      'write': write,
-    };
+    return <String, dynamic>{'read': read, 'write': write};
   }
 
-  factory GetAccountRolePermissionsDns.fromMap(Map<String, dynamic> map) {
-    return GetAccountRolePermissionsDns(
-      read: pulumi.Input.fromValue(map['read'] as bool),
-      write: pulumi.Input.fromValue(map['write'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      read: pulumi.decodeInput(map['read'], pulumi.decodeBool),
+      write: pulumi.decodeInput(map['write'], pulumi.decodeBool),
     );
   }
 }

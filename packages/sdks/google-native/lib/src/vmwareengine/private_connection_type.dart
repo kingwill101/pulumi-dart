@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Private connection type.
-enum PrivateConnectionType implements pulumi.PulumiEnum<String> {
+enum PrivateConnectionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   privateServiceAccess("PRIVATE_SERVICE_ACCESS"),
   netappCloudVolumes("NETAPP_CLOUD_VOLUMES"),
   dellPowerscale("DELL_POWERSCALE"),
   thirdPartyService("THIRD_PARTY_SERVICE");
 
-  const PrivateConnectionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PrivateConnectionType fromValue(String value) {
-    for (final item in PrivateConnectionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PrivateConnectionType value: $value');
-  }
+  static PrivateConnectionType fromValue(String value) => switch (value) {
+    "TYPE_UNSPECIFIED" => .typeUnspecified,
+    "PRIVATE_SERVICE_ACCESS" => .privateServiceAccess,
+    "NETAPP_CLOUD_VOLUMES" => .netappCloudVolumes,
+    "DELL_POWERSCALE" => .dellPowerscale,
+    "THIRD_PARTY_SERVICE" => .thirdPartyService,
+    _ => throw ArgumentError('Unknown PrivateConnectionType value: $value'),
+  };
 }

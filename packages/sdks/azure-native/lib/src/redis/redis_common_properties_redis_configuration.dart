@@ -3,76 +3,55 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// All Redis Settings. Few possible keys: rdb-backup-enabled,rdb-storage-connection-string,rdb-backup-frequency,maxmemory-delta, maxmemory-policy,notify-keyspace-events, aof-backup-enabled, aof-storage-connection-string-0, aof-storage-connection-string-1 etc.
-class RedisCommonPropertiesRedisConfiguration {
+class const RedisCommonPropertiesRedisConfiguration({
   /// Specifies whether AAD based authentication has been enabled or disabled for the cache
-  final pulumi.Input<String?>? aadEnabled;
+  final pulumi.Input<String?>? aadEnabled,
+
   /// Specifies whether the aof backup is enabled
-  final pulumi.Input<String?>? aofBackupEnabled;
+  final pulumi.Input<String?>? aofBackupEnabled,
+
   /// First storage account connection string
-  final pulumi.Input<String?>? aofStorageConnectionString0;
+  final pulumi.Input<String?>? aofStorageConnectionString0,
+
   /// Second storage account connection string
-  final pulumi.Input<String?>? aofStorageConnectionString1;
+  final pulumi.Input<String?>? aofStorageConnectionString1,
+
   /// Specifies whether the authentication is disabled. Setting this property is highly discouraged from security point of view; you should never disable authentication using this property!
-  final pulumi.Input<String?>? authnotrequired;
+  final pulumi.Input<String?>? authnotrequired,
+
   /// Value in megabytes reserved for fragmentation per shard
-  final pulumi.Input<String?>? maxfragmentationmemoryReserved;
+  final pulumi.Input<String?>? maxfragmentationmemoryReserved,
+
   /// Value in megabytes reserved for non-cache usage per shard e.g. failover.
-  final pulumi.Input<String?>? maxmemoryDelta;
+  final pulumi.Input<String?>? maxmemoryDelta,
+
   /// The eviction strategy used when your data won't fit within its memory limit.
-  final pulumi.Input<String?>? maxmemoryPolicy;
+  final pulumi.Input<String?>? maxmemoryPolicy,
+
   /// Value in megabytes reserved for non-cache usage per shard e.g. failover.
-  final pulumi.Input<String?>? maxmemoryReserved;
+  final pulumi.Input<String?>? maxmemoryReserved,
+
   /// The keyspace events which should be monitored.
-  final pulumi.Input<String?>? notifyKeyspaceEvents;
+  final pulumi.Input<String?>? notifyKeyspaceEvents,
+
   /// Preferred auth method to communicate to storage account used for data persistence, specify SAS or ManagedIdentity, default value is SAS
-  final pulumi.Input<String?>? preferredDataPersistenceAuthMethod;
+  final pulumi.Input<String?>? preferredDataPersistenceAuthMethod,
+
   /// Specifies whether the RDB backup is enabled
-  final pulumi.Input<String?>? rdbBackupEnabled;
+  final pulumi.Input<String?>? rdbBackupEnabled,
+
   /// Specifies the frequency for creating rdb backup in minutes. Valid values: (15, 30, 60, 360, 720, 1440)
-  final pulumi.Input<String?>? rdbBackupFrequency;
+  final pulumi.Input<String?>? rdbBackupFrequency,
+
   /// Specifies the maximum number of snapshots for rdb backup
-  final pulumi.Input<String?>? rdbBackupMaxSnapshotCount;
+  final pulumi.Input<String?>? rdbBackupMaxSnapshotCount,
+
   /// The storage account connection string for storing rdb file
-  final pulumi.Input<String?>? rdbStorageConnectionString;
+  final pulumi.Input<String?>? rdbStorageConnectionString,
+
   /// SubscriptionId of the storage account for persistence (aof/rdb) using ManagedIdentity.
-  final pulumi.Input<String?>? storageSubscriptionId;
-
-  /// Creates a new [RedisCommonPropertiesRedisConfiguration].
-  /// [aadEnabled] Specifies whether AAD based authentication has been enabled or disabled for the cache
-  /// [aofBackupEnabled] Specifies whether the aof backup is enabled
-  /// [aofStorageConnectionString0] First storage account connection string
-  /// [aofStorageConnectionString1] Second storage account connection string
-  /// [authnotrequired] Specifies whether the authentication is disabled. Setting this property is highly discouraged from security point of view; you should never disable authentication using this property!
-  /// [maxfragmentationmemoryReserved] Value in megabytes reserved for fragmentation per shard
-  /// [maxmemoryDelta] Value in megabytes reserved for non-cache usage per shard e.g. failover.
-  /// [maxmemoryPolicy] The eviction strategy used when your data won't fit within its memory limit.
-  /// [maxmemoryReserved] Value in megabytes reserved for non-cache usage per shard e.g. failover.
-  /// [notifyKeyspaceEvents] The keyspace events which should be monitored.
-  /// [preferredDataPersistenceAuthMethod] Preferred auth method to communicate to storage account used for data persistence, specify SAS or ManagedIdentity, default value is SAS
-  /// [rdbBackupEnabled] Specifies whether the RDB backup is enabled
-  /// [rdbBackupFrequency] Specifies the frequency for creating rdb backup in minutes. Valid values: (15, 30, 60, 360, 720, 1440)
-  /// [rdbBackupMaxSnapshotCount] Specifies the maximum number of snapshots for rdb backup
-  /// [rdbStorageConnectionString] The storage account connection string for storing rdb file
-  /// [storageSubscriptionId] SubscriptionId of the storage account for persistence (aof/rdb) using ManagedIdentity.
-  const RedisCommonPropertiesRedisConfiguration({
-    this.aadEnabled,
-    this.aofBackupEnabled,
-    this.aofStorageConnectionString0,
-    this.aofStorageConnectionString1,
-    this.authnotrequired,
-    this.maxfragmentationmemoryReserved,
-    this.maxmemoryDelta,
-    this.maxmemoryPolicy,
-    this.maxmemoryReserved,
-    this.notifyKeyspaceEvents,
-    this.preferredDataPersistenceAuthMethod,
-    this.rdbBackupEnabled,
-    this.rdbBackupFrequency,
-    this.rdbBackupMaxSnapshotCount,
-    this.rdbStorageConnectionString,
-    this.storageSubscriptionId,
-  });
-
+  final pulumi.Input<String?>? storageSubscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadEnabled': ?aadEnabled,
@@ -94,24 +73,72 @@ class RedisCommonPropertiesRedisConfiguration {
     };
   }
 
-  factory RedisCommonPropertiesRedisConfiguration.fromMap(Map<String, dynamic> map) {
-    return RedisCommonPropertiesRedisConfiguration(
-      aadEnabled: (() { final guardedValue = map['aadEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aofBackupEnabled: (() { final guardedValue = map['aofBackupEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aofStorageConnectionString0: (() { final guardedValue = map['aofStorageConnectionString0']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aofStorageConnectionString1: (() { final guardedValue = map['aofStorageConnectionString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authnotrequired: (() { final guardedValue = map['authnotrequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxfragmentationmemoryReserved: (() { final guardedValue = map['maxfragmentationmemoryReserved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxmemoryDelta: (() { final guardedValue = map['maxmemoryDelta']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxmemoryPolicy: (() { final guardedValue = map['maxmemoryPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxmemoryReserved: (() { final guardedValue = map['maxmemoryReserved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notifyKeyspaceEvents: (() { final guardedValue = map['notifyKeyspaceEvents']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      preferredDataPersistenceAuthMethod: (() { final guardedValue = map['preferredDataPersistenceAuthMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rdbBackupEnabled: (() { final guardedValue = map['rdbBackupEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rdbBackupFrequency: (() { final guardedValue = map['rdbBackupFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rdbBackupMaxSnapshotCount: (() { final guardedValue = map['rdbBackupMaxSnapshotCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rdbStorageConnectionString: (() { final guardedValue = map['rdbStorageConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageSubscriptionId: (() { final guardedValue = map['storageSubscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadEnabled: pulumi.decodeOptionalInput(
+        map['aadEnabled'],
+        pulumi.decodeString,
+      ),
+      aofBackupEnabled: pulumi.decodeOptionalInput(
+        map['aofBackupEnabled'],
+        pulumi.decodeString,
+      ),
+      aofStorageConnectionString0: pulumi.decodeOptionalInput(
+        map['aofStorageConnectionString0'],
+        pulumi.decodeString,
+      ),
+      aofStorageConnectionString1: pulumi.decodeOptionalInput(
+        map['aofStorageConnectionString1'],
+        pulumi.decodeString,
+      ),
+      authnotrequired: pulumi.decodeOptionalInput(
+        map['authnotrequired'],
+        pulumi.decodeString,
+      ),
+      maxfragmentationmemoryReserved: pulumi.decodeOptionalInput(
+        map['maxfragmentationmemoryReserved'],
+        pulumi.decodeString,
+      ),
+      maxmemoryDelta: pulumi.decodeOptionalInput(
+        map['maxmemoryDelta'],
+        pulumi.decodeString,
+      ),
+      maxmemoryPolicy: pulumi.decodeOptionalInput(
+        map['maxmemoryPolicy'],
+        pulumi.decodeString,
+      ),
+      maxmemoryReserved: pulumi.decodeOptionalInput(
+        map['maxmemoryReserved'],
+        pulumi.decodeString,
+      ),
+      notifyKeyspaceEvents: pulumi.decodeOptionalInput(
+        map['notifyKeyspaceEvents'],
+        pulumi.decodeString,
+      ),
+      preferredDataPersistenceAuthMethod: pulumi.decodeOptionalInput(
+        map['preferredDataPersistenceAuthMethod'],
+        pulumi.decodeString,
+      ),
+      rdbBackupEnabled: pulumi.decodeOptionalInput(
+        map['rdbBackupEnabled'],
+        pulumi.decodeString,
+      ),
+      rdbBackupFrequency: pulumi.decodeOptionalInput(
+        map['rdbBackupFrequency'],
+        pulumi.decodeString,
+      ),
+      rdbBackupMaxSnapshotCount: pulumi.decodeOptionalInput(
+        map['rdbBackupMaxSnapshotCount'],
+        pulumi.decodeString,
+      ),
+      rdbStorageConnectionString: pulumi.decodeOptionalInput(
+        map['rdbStorageConnectionString'],
+        pulumi.decodeString,
+      ),
+      storageSubscriptionId: pulumi.decodeOptionalInput(
+        map['storageSubscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinkedOperationRule {
+class const LinkedOperationRule({
   /// Depends on types.
-  final pulumi.Input<List<String>?>? dependsOnTypes;
+  final pulumi.Input<List<String>?>? dependsOnTypes,
+
   /// The linked action.
-  final pulumi.Input<dynamic> linkedAction;
+  required final pulumi.Input<dynamic> linkedAction,
+
   /// The linked operation.
-  final pulumi.Input<dynamic> linkedOperation;
-
-  /// Creates a new [LinkedOperationRule].
-  /// [dependsOnTypes] Depends on types.
-  /// [linkedAction] The linked action.
-  /// [linkedOperation] The linked operation.
-  const LinkedOperationRule({
-    this.dependsOnTypes,
-    required this.linkedAction,
-    required this.linkedOperation,
-  });
-
+  required final pulumi.Input<dynamic> linkedOperation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dependsOnTypes': ?dependsOnTypes,
@@ -28,11 +20,17 @@ class LinkedOperationRule {
     };
   }
 
-  factory LinkedOperationRule.fromMap(Map<String, dynamic> map) {
-    return LinkedOperationRule(
-      dependsOnTypes: (() { final guardedValue = map['dependsOnTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      linkedAction: pulumi.Input.fromValue(map['linkedAction']),
-      linkedOperation: pulumi.Input.fromValue(map['linkedOperation']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dependsOnTypes: pulumi.decodeOptionalInput(
+        map['dependsOnTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      linkedAction: pulumi.decodeInput(map['linkedAction'], (value) => value),
+      linkedOperation: pulumi.decodeInput(
+        map['linkedOperation'],
+        (value) => value,
+      ),
     );
   }
 }

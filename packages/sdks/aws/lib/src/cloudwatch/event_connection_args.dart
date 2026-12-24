@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_connection_auth_parameters.dart';
 import 'event_connection_invocation_connectivity_parameters.dart';
 
@@ -8,61 +9,73 @@ import 'event_connection_invocation_connectivity_parameters.dart';
 /// The set of arguments for EventConnection.
 /// {@endtemplate}
 /// {@macro pulumi_cloudwatch_event_connection_event_connection_args_doc}
-class EventConnectionArgs {
+class const EventConnectionArgs({
   /// Parameters used for authorization. A maximum of 1 are allowed. Documented below.
-  final pulumi.Input<EventConnectionAuthParameters> authParameters;
+  required final pulumi.Input<EventConnectionAuthParameters> authParameters,
+
   /// Type of authorization to use for the connection. One of `API_KEY`,`BASIC`,`OAUTH_CLIENT_CREDENTIALS`.
-  final pulumi.Input<String> authorizationType;
+  required final pulumi.Input<String> authorizationType,
+
   /// Description for the connection. Maximum of 512 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Parameters to use for invoking a private API. Documented below.
-  final pulumi.Input<EventConnectionInvocationConnectivityParameters?>? invocationConnectivityParameters;
+  final pulumi.Input<EventConnectionInvocationConnectivityParameters?>?
+  invocationConnectivityParameters,
+
   /// Identifier of the AWS KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt this connection. The identifier can be the key ARN, KeyId, key alias, or key alias ARN.
-  final pulumi.Input<String?>? kmsKeyIdentifier;
+  final pulumi.Input<String?>? kmsKeyIdentifier,
+
   /// The name for the connection. Maximum of 64 characters consisting of numbers, lower/upper case letters, .,-,_.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [EventConnectionArgs].
-  /// [authParameters] Parameters used for authorization. A maximum of 1 are allowed. Documented below.
-  /// [authorizationType] Type of authorization to use for the connection. One of `API_KEY`,`BASIC`,`OAUTH_CLIENT_CREDENTIALS`.
-  /// [description] Description for the connection. Maximum of 512 characters.
-  /// [invocationConnectivityParameters] Parameters to use for invoking a private API. Documented below.
-  /// [kmsKeyIdentifier] Identifier of the AWS KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt this connection. The identifier can be the key ARN, KeyId, key alias, or key alias ARN.
-  /// [name] The name for the connection. Maximum of 64 characters consisting of numbers, lower/upper case letters, .,-,_.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const EventConnectionArgs({
-    required this.authParameters,
-    required this.authorizationType,
-    this.description,
-    this.invocationConnectivityParameters,
-    this.kmsKeyIdentifier,
-    this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authParameters': pulumi.Input.mapInputValue<EventConnectionAuthParameters, Map<String, dynamic>>(authParameters, (value) => value.toMap()),
+      'authParameters':
+          pulumi.Input.mapInputValue<
+            EventConnectionAuthParameters,
+            Map<String, dynamic>
+          >(authParameters, (value) => value.toMap()),
       'authorizationType': authorizationType,
       'description': ?description,
-      'invocationConnectivityParameters': ?pulumi.Input.mapOptionalInputValue<EventConnectionInvocationConnectivityParameters, Map<String, dynamic>>(invocationConnectivityParameters, (value) => value.toMap()),
+      'invocationConnectivityParameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventConnectionInvocationConnectivityParameters,
+            Map<String, dynamic>
+          >(invocationConnectivityParameters, (value) => value.toMap()),
       'kmsKeyIdentifier': ?kmsKeyIdentifier,
       'name': ?name,
       'region': ?region,
     };
   }
 
-  factory EventConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return EventConnectionArgs(
-      authParameters: pulumi.Input.fromValue(EventConnectionAuthParameters.fromMap((map['authParameters']! as Map).cast<String, dynamic>())),
-      authorizationType: pulumi.Input.fromValue(map['authorizationType'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invocationConnectivityParameters: (() { final guardedValue = map['invocationConnectivityParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventConnectionInvocationConnectivityParameters.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      kmsKeyIdentifier: (() { final guardedValue = map['kmsKeyIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authParameters: pulumi.decodeObjectInput(
+        map['authParameters'],
+        EventConnectionAuthParameters.fromMap,
+      ),
+      authorizationType: pulumi.decodeInput(
+        map['authorizationType'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      invocationConnectivityParameters: pulumi.decodeOptionalObjectInput(
+        map['invocationConnectivityParameters'],
+        EventConnectionInvocationConnectivityParameters.fromMap,
+      ),
+      kmsKeyIdentifier: pulumi.decodeOptionalInput(
+        map['kmsKeyIdentifier'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

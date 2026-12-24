@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Offline configuration
-class SqlDbOfflineConfigurationResponse {
+class const SqlDbOfflineConfigurationResponse({
   /// Offline migration
-  final pulumi.Input<bool> offline;
-
-  /// Creates a new [SqlDbOfflineConfigurationResponse].
-  /// [offline] Offline migration
-  const SqlDbOfflineConfigurationResponse({
-    required this.offline,
-  });
-
+  required final pulumi.Input<bool> offline,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'offline': offline,
-    };
+    return <String, dynamic>{'offline': offline};
   }
 
-  factory SqlDbOfflineConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return SqlDbOfflineConfigurationResponse(
-      offline: pulumi.Input.fromValue(map['offline'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(offline: pulumi.decodeInput(map['offline'], pulumi.decodeBool));
   }
 }

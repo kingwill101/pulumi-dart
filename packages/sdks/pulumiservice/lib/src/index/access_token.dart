@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_token_args.dart';
 
 /// Creates a personal access token for the Pulumi Cloud user that the provider is authenticated as. The token acts with that user's permissions.
@@ -24,8 +25,10 @@ import 'access_token_args.dart';
 class AccessToken extends pulumi.CustomResource {
   /// Description of the access token.
   late final pulumi.Output<String> description;
+
   /// When the token expires, as an RFC 3339 date-time such as `2027-06-30T17:00:00Z`. Omit it for a token that never expires. Pulumi Cloud rejects an expiry that is in the past or more than two years away.
   late final pulumi.Output<String?> expires;
+
   /// The token's value.
   late final pulumi.Output<String> value;
 
@@ -38,12 +41,14 @@ class AccessToken extends pulumi.CustomResource {
     AccessTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:AccessToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['description', 'expires']).merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
+         'pulumiservice:index:AccessToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: ['description', 'expires'],
+         ).merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
     description = registerOutput<String>('description');
     expires = registerOutput<String?>('expires');
     value = registerOutput<String>('value', isSecret: true);
@@ -56,7 +61,7 @@ class AccessToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
     description = registerOutput<String>('description');

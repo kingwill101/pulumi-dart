@@ -3,27 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DeliveryPipelineIamPolicy resources.
-class DeliveryPipelineIamPolicyState {
-  final pulumi.Input<String?>? etag;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? policyData;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [DeliveryPipelineIamPolicyState].
-  /// [etag] Optional.
-  /// [location] Optional.
-  /// [name] Optional.
-  /// [policyData] Optional.
-  /// [project] Optional.
-  const DeliveryPipelineIamPolicyState({
-    this.etag,
-    this.location,
-    this.name,
-    this.policyData,
-    this.project,
-  });
-
+class const DeliveryPipelineIamPolicyState({
+  final pulumi.Input<String?>? etag,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? policyData,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'etag': ?etag,
@@ -34,13 +20,19 @@ class DeliveryPipelineIamPolicyState {
     };
   }
 
-  factory DeliveryPipelineIamPolicyState.fromMap(Map<String, dynamic> map) {
-    return DeliveryPipelineIamPolicyState(
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyData: (() { final guardedValue = map['policyData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      policyData: pulumi.decodeOptionalInput(
+        map['policyData'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

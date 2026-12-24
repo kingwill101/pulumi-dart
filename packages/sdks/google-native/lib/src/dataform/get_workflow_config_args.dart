@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkflowConfig.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_v1beta1_get_workflow_config_args_doc}
-class GetWorkflowConfigArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repositoryId;
-  final pulumi.Input<String> workflowConfigId;
-
-  /// Creates a new [GetWorkflowConfigArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [repositoryId] Required.
-  /// [workflowConfigId] Required.
-  const GetWorkflowConfigArgs({
-    required this.location,
-    this.project,
-    required this.repositoryId,
-    required this.workflowConfigId,
-  });
-
+class const GetWorkflowConfigArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repositoryId,
+  required final pulumi.Input<String> workflowConfigId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetWorkflowConfigArgs {
     };
   }
 
-  factory GetWorkflowConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkflowConfigArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
-      workflowConfigId: pulumi.Input.fromValue(map['workflowConfigId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      workflowConfigId: pulumi.decodeInput(
+        map['workflowConfigId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

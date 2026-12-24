@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IP Address Space
-class IPAddressSpaceResponse {
+class const IPAddressSpaceResponse({
   /// Address Space
-  final pulumi.Input<String?>? addressSpace;
+  final pulumi.Input<String?>? addressSpace,
+
   /// Resource Id
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [IPAddressSpaceResponse].
-  /// [addressSpace] Address Space
-  /// [resourceId] Resource Id
-  const IPAddressSpaceResponse({
-    this.addressSpace,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressSpace': ?addressSpace,
@@ -24,10 +17,16 @@ class IPAddressSpaceResponse {
     };
   }
 
-  factory IPAddressSpaceResponse.fromMap(Map<String, dynamic> map) {
-    return IPAddressSpaceResponse(
-      addressSpace: (() { final guardedValue = map['addressSpace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressSpace: pulumi.decodeOptionalInput(
+        map['addressSpace'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmwareAdminClusterControlPlaneNode {
+class const VmwareAdminClusterControlPlaneNode({
   /// The number of vCPUs for the control-plane node of the admin cluster.
-  final pulumi.Input<int?>? cpus;
+  final pulumi.Input<int?>? cpus,
+
   /// The number of mebibytes of memory for the control-plane node of the admin cluster.
-  final pulumi.Input<int?>? memory;
+  final pulumi.Input<int?>? memory,
+
   /// The number of control plane nodes for this VMware admin cluster.
-  final pulumi.Input<int?>? replicas;
-
-  /// Creates a new [VmwareAdminClusterControlPlaneNode].
-  /// [cpus] The number of vCPUs for the control-plane node of the admin cluster.
-  /// [memory] The number of mebibytes of memory for the control-plane node of the admin cluster.
-  /// [replicas] The number of control plane nodes for this VMware admin cluster.
-  const VmwareAdminClusterControlPlaneNode({
-    this.cpus,
-    this.memory,
-    this.replicas,
-  });
-
+  final pulumi.Input<int?>? replicas,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpus': ?cpus,
@@ -28,11 +20,11 @@ class VmwareAdminClusterControlPlaneNode {
     };
   }
 
-  factory VmwareAdminClusterControlPlaneNode.fromMap(Map<String, dynamic> map) {
-    return VmwareAdminClusterControlPlaneNode(
-      cpus: (() { final guardedValue = map['cpus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      memory: (() { final guardedValue = map['memory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      replicas: (() { final guardedValue = map['replicas']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpus: pulumi.decodeOptionalInput(map['cpus'], pulumi.decodeInt),
+      memory: pulumi.decodeOptionalInput(map['memory'], pulumi.decodeInt),
+      replicas: pulumi.decodeOptionalInput(map['replicas'], pulumi.decodeInt),
     );
   }
 }

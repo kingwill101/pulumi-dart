@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum NumberEnum implements pulumi.PulumiEnum<double> {
+enum NumberEnum(@override final double wireValue) implements pulumi.PulumiEnum<double> {
   zeroPointOne(0.1),
   one(1);
 
-  const NumberEnum(this.wireValue);
-  @override
-  final double wireValue;
-
-  static NumberEnum fromValue(double value) {
-    for (final item in NumberEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NumberEnum value: $value');
-  }
+  static NumberEnum fromValue(double value) => switch (value) {
+    0.1 => .zeroPointOne,
+    1 => .one,
+    _ => throw ArgumentError('Unknown NumberEnum value: $value'),
+  };
 }

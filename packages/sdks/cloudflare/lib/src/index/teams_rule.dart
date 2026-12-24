@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'teams_rule_args.dart';
 import 'teams_rule_expiration.dart';
 import 'teams_rule_rule_settings.dart';
@@ -1067,43 +1068,61 @@ import 'teams_rule_state.dart';
 class TeamsRule extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Specify the action to perform when the associated traffic, identity, and device posture expressions either absent or evaluate to `true`.
   /// Available values: "on", "off", "allow", "block", "scan", "noscan", "safesearch", "ytrestricted", "isolate", "noisolate", "override", "l4Override", "egress", "resolve", "quarantine", "redirect", "forward".
   late final pulumi.Output<String> action;
   late final pulumi.Output<String> createdAt;
+
   /// Indicate the date of deletion, if any.
   late final pulumi.Output<String> deletedAt;
+
   /// Specify the rule description.
   late final pulumi.Output<String> description;
+
   /// Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   late final pulumi.Output<String> devicePosture;
+
   /// Specify whether the rule is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
   late final pulumi.Output<TeamsRuleExpiration?> expiration;
+
   /// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
   late final pulumi.Output<List<String>> filters;
+
   /// Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   late final pulumi.Output<String> identity;
+
   /// Specify the rule name.
   late final pulumi.Output<String> name;
+
   /// Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to Order of enforcement to manage precedence via Terraform.
   late final pulumi.Output<int> precedence;
+
   /// Indicate that this rule is shared via the Orgs API and read only.
   late final pulumi.Output<bool> readOnly;
+
   /// Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift.
   late final pulumi.Output<TeamsRuleRuleSettings?> ruleSettings;
+
   /// Defines the schedule for activating DNS policies. Settable only for `dns` and `dnsResolver` rules.
   late final pulumi.Output<TeamsRuleSchedule?> schedule;
+
   /// Indicate that this rule is sharable via the Orgs API.
   late final pulumi.Output<bool> sharable;
+
   /// Provide the account tag of the account that created the rule.
   late final pulumi.Output<String> sourceAccount;
+
   /// Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   late final pulumi.Output<String> traffic;
   late final pulumi.Output<String> updatedAt;
+
   /// Indicate the version number of the rule(read-only).
   late final pulumi.Output<int> version;
+
   /// Indicate a warning for a misconfigured rule, if any.
   late final pulumi.Output<String> warningStatus;
 
@@ -1116,11 +1135,11 @@ class TeamsRule extends pulumi.CustomResource {
     TeamsRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/teamsRule:TeamsRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/teamsRule:TeamsRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     action = registerOutput<String>('action');
     createdAt = registerOutput<String>('createdAt');
@@ -1128,14 +1147,32 @@ class TeamsRule extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     devicePosture = registerOutput<String>('devicePosture');
     enabled = registerOutput<bool>('enabled');
-    expiration = registerOutput<TeamsRuleExpiration?>('expiration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleExpiration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filters = registerOutput<List<String>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expiration = registerOutput<TeamsRuleExpiration?>(
+      'expiration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleExpiration.fromMap),
+    );
+    filters = registerOutput<List<String>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identity = registerOutput<String>('identity');
     this.name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     readOnly = registerOutput<bool>('readOnly');
-    ruleSettings = registerOutput<TeamsRuleRuleSettings?>('ruleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleRuleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<TeamsRuleSchedule?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSettings = registerOutput<TeamsRuleRuleSettings?>(
+      'ruleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleRuleSettings.fromMap),
+    );
+    schedule = registerOutput<TeamsRuleSchedule?>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleSchedule.fromMap),
+    );
     sharable = registerOutput<bool>('sharable');
     sourceAccount = registerOutput<String>('sourceAccount');
     traffic = registerOutput<String>('traffic');
@@ -1163,11 +1200,11 @@ class TeamsRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/teamsRule:TeamsRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/teamsRule:TeamsRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     action = registerOutput<String>('action');
     createdAt = registerOutput<String>('createdAt');
@@ -1175,14 +1212,32 @@ class TeamsRule extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     devicePosture = registerOutput<String>('devicePosture');
     enabled = registerOutput<bool>('enabled');
-    expiration = registerOutput<TeamsRuleExpiration?>('expiration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleExpiration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filters = registerOutput<List<String>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expiration = registerOutput<TeamsRuleExpiration?>(
+      'expiration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleExpiration.fromMap),
+    );
+    filters = registerOutput<List<String>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identity = registerOutput<String>('identity');
     this.name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     readOnly = registerOutput<bool>('readOnly');
-    ruleSettings = registerOutput<TeamsRuleRuleSettings?>('ruleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleRuleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<TeamsRuleSchedule?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSettings = registerOutput<TeamsRuleRuleSettings?>(
+      'ruleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleRuleSettings.fromMap),
+    );
+    schedule = registerOutput<TeamsRuleSchedule?>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleSchedule.fromMap),
+    );
     sharable = registerOutput<bool>('sharable');
     sourceAccount = registerOutput<String>('sourceAccount');
     traffic = registerOutput<String>('traffic');
@@ -1207,14 +1262,32 @@ class TeamsRule extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     devicePosture = registerOutput<String>('devicePosture');
     enabled = registerOutput<bool>('enabled');
-    expiration = registerOutput<TeamsRuleExpiration?>('expiration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleExpiration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    filters = registerOutput<List<String>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expiration = registerOutput<TeamsRuleExpiration?>(
+      'expiration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleExpiration.fromMap),
+    );
+    filters = registerOutput<List<String>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     identity = registerOutput<String>('identity');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     readOnly = registerOutput<bool>('readOnly');
-    ruleSettings = registerOutput<TeamsRuleRuleSettings?>('ruleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleRuleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<TeamsRuleSchedule?>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsRuleSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSettings = registerOutput<TeamsRuleRuleSettings?>(
+      'ruleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleRuleSettings.fromMap),
+    );
+    schedule = registerOutput<TeamsRuleSchedule?>(
+      'schedule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsRuleSchedule.fromMap),
+    );
     sharable = registerOutput<bool>('sharable');
     sourceAccount = registerOutput<String>('sourceAccount');
     traffic = registerOutput<String>('traffic');

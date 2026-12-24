@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicyBasedRoute.
 /// {@endtemplate}
 /// {@macro pulumi_networkconnectivity_v1_get_policy_based_route_args_doc}
-class GetPolicyBasedRouteArgs {
-  final pulumi.Input<String> policyBasedRouteId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetPolicyBasedRouteArgs].
-  /// [policyBasedRouteId] Required.
-  /// [project] Optional.
-  const GetPolicyBasedRouteArgs({
-    required this.policyBasedRouteId,
-    this.project,
-  });
-
+class const GetPolicyBasedRouteArgs({
+  required final pulumi.Input<String> policyBasedRouteId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyBasedRouteId': policyBasedRouteId,
@@ -25,10 +17,13 @@ class GetPolicyBasedRouteArgs {
     };
   }
 
-  factory GetPolicyBasedRouteArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyBasedRouteArgs(
-      policyBasedRouteId: pulumi.Input.fromValue(map['policyBasedRouteId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyBasedRouteId: pulumi.decodeInput(
+        map['policyBasedRouteId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

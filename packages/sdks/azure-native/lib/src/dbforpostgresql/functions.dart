@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_administrator_args.dart';
 import 'get_administrator_result.dart';
 import 'get_administrators_microsoft_entra_args.dart';
@@ -70,11 +71,13 @@ pulumi.Output<GetAdministratorResult> getAdministratorOutput(
   GetAdministratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getAdministrator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdministratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getAdministrator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdministratorResult.fromMap);
 }
 
 /// Gets information about a server administrator associated to a Microsoft Entra principal.
@@ -97,15 +100,18 @@ Future<GetAdministratorsMicrosoftEntraResult> getAdministratorsMicrosoftEntra(
   return GetAdministratorsMicrosoftEntraResult.fromMap(result);
 }
 
-pulumi.Output<GetAdministratorsMicrosoftEntraResult> getAdministratorsMicrosoftEntraOutput(
+pulumi.Output<GetAdministratorsMicrosoftEntraResult>
+getAdministratorsMicrosoftEntraOutput(
   GetAdministratorsMicrosoftEntraArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getAdministratorsMicrosoftEntra',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAdministratorsMicrosoftEntraResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getAdministratorsMicrosoftEntra',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAdministratorsMicrosoftEntraResult.fromMap);
 }
 
 /// Gets information of an on demand backup, given its name.
@@ -132,11 +138,13 @@ pulumi.Output<GetBackupResult> getBackupOutput(
   GetBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupResult.fromMap);
 }
 
 /// Gets information of an on demand backup, given its name.
@@ -159,15 +167,18 @@ Future<GetBackupsAutomaticAndOnDemandResult> getBackupsAutomaticAndOnDemand(
   return GetBackupsAutomaticAndOnDemandResult.fromMap(result);
 }
 
-pulumi.Output<GetBackupsAutomaticAndOnDemandResult> getBackupsAutomaticAndOnDemandOutput(
+pulumi.Output<GetBackupsAutomaticAndOnDemandResult>
+getBackupsAutomaticAndOnDemandOutput(
   GetBackupsAutomaticAndOnDemandArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getBackupsAutomaticAndOnDemand',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupsAutomaticAndOnDemandResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getBackupsAutomaticAndOnDemand',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupsAutomaticAndOnDemandResult.fromMap);
 }
 
 /// Gets information about a specific configuration (also known as server parameter) of a server.
@@ -194,11 +205,13 @@ pulumi.Output<GetConfigurationResult> getConfigurationOutput(
   GetConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationResult.fromMap);
 }
 
 /// Gets information about an existing database.
@@ -225,11 +238,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Gets information about a firewall rule in a server.
@@ -256,11 +271,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Gets the private DNS zone suffix.
@@ -269,10 +286,8 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
 ///
 /// Other available API versions: 2022-12-01, 2023-03-01-preview, 2023-06-01-preview, 2023-12-01-preview, 2024-03-01-preview, 2024-08-01, 2024-11-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dbforpostgresql [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetGetPrivateDnsZoneSuffixExecuteResult> getGetPrivateDnsZoneSuffixExecute(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetGetPrivateDnsZoneSuffixExecuteResult>
+getGetPrivateDnsZoneSuffixExecute({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:dbforpostgresql:getGetPrivateDnsZoneSuffixExecute',
@@ -282,15 +297,15 @@ Future<GetGetPrivateDnsZoneSuffixExecuteResult> getGetPrivateDnsZoneSuffixExecut
   return GetGetPrivateDnsZoneSuffixExecuteResult.fromMap(result);
 }
 
-pulumi.Output<GetGetPrivateDnsZoneSuffixExecuteResult> getGetPrivateDnsZoneSuffixExecuteOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getGetPrivateDnsZoneSuffixExecute',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetGetPrivateDnsZoneSuffixExecuteResult.fromMap);
+pulumi.Output<GetGetPrivateDnsZoneSuffixExecuteResult>
+getGetPrivateDnsZoneSuffixExecuteOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getGetPrivateDnsZoneSuffixExecute',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetGetPrivateDnsZoneSuffixExecuteResult.fromMap);
 }
 
 /// Gets information about a migration.
@@ -317,11 +332,13 @@ pulumi.Output<GetMigrationResult> getMigrationOutput(
   GetMigrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getMigration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getMigration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrationResult.fromMap);
 }
 
 /// Gets the private DNS zone suffix.
@@ -330,8 +347,7 @@ pulumi.Output<GetMigrationResult> getMigrationOutput(
 ///
 /// Other available API versions: 2025-06-01-preview, 2026-01-01-preview, 2026-04-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dbforpostgresql [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetPrivateDnsZoneSuffixResult> getPrivateDnsZoneSuffix(
-  {
+Future<GetPrivateDnsZoneSuffixResult> getPrivateDnsZoneSuffix({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -343,15 +359,16 @@ Future<GetPrivateDnsZoneSuffixResult> getPrivateDnsZoneSuffix(
   return GetPrivateDnsZoneSuffixResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateDnsZoneSuffixResult> getPrivateDnsZoneSuffixOutput(
-  {
+pulumi.Output<GetPrivateDnsZoneSuffixResult> getPrivateDnsZoneSuffixOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getPrivateDnsZoneSuffix',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetPrivateDnsZoneSuffixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getPrivateDnsZoneSuffix',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetPrivateDnsZoneSuffixResult.fromMap);
 }
 
 /// Gets a private endpoint connection.
@@ -374,15 +391,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets information about an existing server.
@@ -409,11 +429,13 @@ pulumi.Output<GetServerResult> getServerOutput(
   GetServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerResult.fromMap);
 }
 
 /// Gets information about a cluster such as compute and storage configuration and cluster lifecycle metadata such as cluster creation date and time.
@@ -440,11 +462,13 @@ pulumi.Output<GetServerGroupClusterResult> getServerGroupClusterOutput(
   GetServerGroupClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getServerGroupCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerGroupClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getServerGroupCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerGroupClusterResult.fromMap);
 }
 
 /// Gets information about a cluster firewall rule.
@@ -467,15 +491,18 @@ Future<GetServerGroupFirewallRuleResult> getServerGroupFirewallRule(
   return GetServerGroupFirewallRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetServerGroupFirewallRuleResult> getServerGroupFirewallRuleOutput(
+pulumi.Output<GetServerGroupFirewallRuleResult>
+getServerGroupFirewallRuleOutput(
   GetServerGroupFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getServerGroupFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerGroupFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getServerGroupFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerGroupFirewallRuleResult.fromMap);
 }
 
 /// Gets private endpoint connection.
@@ -485,7 +512,8 @@ pulumi.Output<GetServerGroupFirewallRuleResult> getServerGroupFirewallRuleOutput
 /// Other available API versions: 2022-11-08. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dbforpostgresql [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dbforpostgresql_get_server_group_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServerGroupPrivateEndpointConnectionResult> getServerGroupPrivateEndpointConnection(
+Future<GetServerGroupPrivateEndpointConnectionResult>
+getServerGroupPrivateEndpointConnection(
   GetServerGroupPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -498,15 +526,18 @@ Future<GetServerGroupPrivateEndpointConnectionResult> getServerGroupPrivateEndpo
   return GetServerGroupPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetServerGroupPrivateEndpointConnectionResult> getServerGroupPrivateEndpointConnectionOutput(
+pulumi.Output<GetServerGroupPrivateEndpointConnectionResult>
+getServerGroupPrivateEndpointConnectionOutput(
   GetServerGroupPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getServerGroupPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerGroupPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getServerGroupPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerGroupPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets information about a cluster role.
@@ -533,11 +564,13 @@ pulumi.Output<GetServerGroupRoleResult> getServerGroupRoleOutput(
   GetServerGroupRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getServerGroupRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerGroupRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getServerGroupRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerGroupRoleResult.fromMap);
 }
 
 /// Gets information about a server.
@@ -562,11 +595,13 @@ pulumi.Output<GetSingleServerResult> getSingleServerOutput(
   GetSingleServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerResult.fromMap);
 }
 
 /// Gets information about a configuration of server.
@@ -587,15 +622,18 @@ Future<GetSingleServerConfigurationResult> getSingleServerConfiguration(
   return GetSingleServerConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerConfigurationResult> getSingleServerConfigurationOutput(
+pulumi.Output<GetSingleServerConfigurationResult>
+getSingleServerConfigurationOutput(
   GetSingleServerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerConfigurationResult.fromMap);
 }
 
 /// Gets information about a database.
@@ -620,11 +658,13 @@ pulumi.Output<GetSingleServerDatabaseResult> getSingleServerDatabaseOutput(
   GetSingleServerDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServerDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServerDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerDatabaseResult.fromMap);
 }
 
 /// Gets information about a server firewall rule.
@@ -645,15 +685,18 @@ Future<GetSingleServerFirewallRuleResult> getSingleServerFirewallRule(
   return GetSingleServerFirewallRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerFirewallRuleResult> getSingleServerFirewallRuleOutput(
+pulumi.Output<GetSingleServerFirewallRuleResult>
+getSingleServerFirewallRuleOutput(
   GetSingleServerFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServerFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServerFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerFirewallRuleResult.fromMap);
 }
 
 /// Gets information about a AAD server administrator.
@@ -661,7 +704,8 @@ pulumi.Output<GetSingleServerFirewallRuleResult> getSingleServerFirewallRuleOutp
 /// Uses Azure REST API version 2017-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dbforpostgresql_get_single_server_server_administrator_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSingleServerServerAdministratorResult> getSingleServerServerAdministrator(
+Future<GetSingleServerServerAdministratorResult>
+getSingleServerServerAdministrator(
   GetSingleServerServerAdministratorArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -674,15 +718,18 @@ Future<GetSingleServerServerAdministratorResult> getSingleServerServerAdministra
   return GetSingleServerServerAdministratorResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerServerAdministratorResult> getSingleServerServerAdministratorOutput(
+pulumi.Output<GetSingleServerServerAdministratorResult>
+getSingleServerServerAdministratorOutput(
   GetSingleServerServerAdministratorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServerServerAdministrator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerServerAdministratorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServerServerAdministrator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerServerAdministratorResult.fromMap);
 }
 
 /// Get a server's security alert policy.
@@ -690,7 +737,8 @@ pulumi.Output<GetSingleServerServerAdministratorResult> getSingleServerServerAdm
 /// Uses Azure REST API version 2017-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dbforpostgresql_get_single_server_server_security_alert_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSingleServerServerSecurityAlertPolicyResult> getSingleServerServerSecurityAlertPolicy(
+Future<GetSingleServerServerSecurityAlertPolicyResult>
+getSingleServerServerSecurityAlertPolicy(
   GetSingleServerServerSecurityAlertPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -703,15 +751,18 @@ Future<GetSingleServerServerSecurityAlertPolicyResult> getSingleServerServerSecu
   return GetSingleServerServerSecurityAlertPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerServerSecurityAlertPolicyResult> getSingleServerServerSecurityAlertPolicyOutput(
+pulumi.Output<GetSingleServerServerSecurityAlertPolicyResult>
+getSingleServerServerSecurityAlertPolicyOutput(
   GetSingleServerServerSecurityAlertPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServerServerSecurityAlertPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerServerSecurityAlertPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServerServerSecurityAlertPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerServerSecurityAlertPolicyResult.fromMap);
 }
 
 /// Gets a virtual network rule.
@@ -719,7 +770,8 @@ pulumi.Output<GetSingleServerServerSecurityAlertPolicyResult> getSingleServerSer
 /// Uses Azure REST API version 2017-12-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dbforpostgresql_get_single_server_virtual_network_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSingleServerVirtualNetworkRuleResult> getSingleServerVirtualNetworkRule(
+Future<GetSingleServerVirtualNetworkRuleResult>
+getSingleServerVirtualNetworkRule(
   GetSingleServerVirtualNetworkRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -732,15 +784,18 @@ Future<GetSingleServerVirtualNetworkRuleResult> getSingleServerVirtualNetworkRul
   return GetSingleServerVirtualNetworkRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetSingleServerVirtualNetworkRuleResult> getSingleServerVirtualNetworkRuleOutput(
+pulumi.Output<GetSingleServerVirtualNetworkRuleResult>
+getSingleServerVirtualNetworkRuleOutput(
   GetSingleServerVirtualNetworkRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getSingleServerVirtualNetworkRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSingleServerVirtualNetworkRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getSingleServerVirtualNetworkRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSingleServerVirtualNetworkRuleResult.fromMap);
 }
 
 /// Gets information about a pair of virtual endpoints.
@@ -767,9 +822,11 @@ pulumi.Output<GetVirtualEndpointResult> getVirtualEndpointOutput(
   GetVirtualEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dbforpostgresql:getVirtualEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dbforpostgresql:getVirtualEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualEndpointResult.fromMap);
 }

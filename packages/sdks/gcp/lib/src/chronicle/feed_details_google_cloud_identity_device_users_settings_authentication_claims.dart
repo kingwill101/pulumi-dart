@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims {
+class const FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims({
   /// Audience.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// Issuer. Usually the client_id.
-  final pulumi.Input<String?>? issuer;
+  final pulumi.Input<String?>? issuer,
+
   /// Subject. Usually the email.
-  final pulumi.Input<String?>? subject;
-
-  /// Creates a new [FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims].
-  /// [audience] Audience.
-  /// [issuer] Issuer. Usually the client_id.
-  /// [subject] Subject. Usually the email.
-  const FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims({
-    this.audience,
-    this.issuer,
-    this.subject,
-  });
-
+  final pulumi.Input<String?>? subject,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': ?audience,
@@ -28,11 +20,14 @@ class FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims {
     };
   }
 
-  factory FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsGoogleCloudIdentityDeviceUsersSettingsAuthenticationClaims(
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subject: (() { final guardedValue = map['subject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
+      subject: pulumi.decodeOptionalInput(map['subject'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property bag from billing account
-class AccountResourceResponseProperties {
+class const AccountResourceResponseProperties({
   /// Customer owned application ID
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// Billing Plan Id
-  final pulumi.Input<String> billingPlanId;
+  required final pulumi.Input<String> billingPlanId,
+
   /// Provisioning state.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [AccountResourceResponseProperties].
-  /// [appId] Customer owned application ID
-  /// [billingPlanId] Billing Plan Id
-  /// [provisioningState] Provisioning state.
-  const AccountResourceResponseProperties({
-    required this.appId,
-    required this.billingPlanId,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -29,11 +21,17 @@ class AccountResourceResponseProperties {
     };
   }
 
-  factory AccountResourceResponseProperties.fromMap(Map<String, dynamic> map) {
-    return AccountResourceResponseProperties(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      billingPlanId: pulumi.Input.fromValue(map['billingPlanId'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      billingPlanId: pulumi.decodeInput(
+        map['billingPlanId'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

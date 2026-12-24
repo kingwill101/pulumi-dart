@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_logic_config_args.dart';
 import 'ai_logic_config_generative_language_config.dart';
 import 'ai_logic_config_state.dart';
@@ -849,6 +850,7 @@ class AiLogicConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// (Optional, Deprecated)
   /// Configuration for using the Gemini Developer API via Firebase AI Logic.
   /// Firebase AI Logic now uses a Google-managed service account to authenticate
@@ -858,20 +860,26 @@ class AiLogicConfig extends pulumi.CustomResource {
   /// Structure is documented below.
   ///
   /// &gt; **Warning:** `generativeLanguageConfig` is deprecated and will be removed in a future major release. Firebase AI Logic now uses a Google-managed service account to authenticate requests to the Gemini Developer API and no longer requires an API key.
-  late final pulumi.Output<AiLogicConfigGenerativeLanguageConfig?> generativeLanguageConfig;
+  late final pulumi.Output<AiLogicConfigGenerativeLanguageConfig?>
+  generativeLanguageConfig;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String?> location;
+
   /// Identifier. The resource name of the config.
   /// Format: projects/{project}/locations/{location}/config
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configuration for telemetry.
   /// Telemetry is the collection of metrics, logs, and traces recorded by the
   /// Firebase AI Logic backend.
   /// Structure is documented below.
   late final pulumi.Output<AiLogicConfigTelemetryConfig?> telemetryConfig;
+
   /// Configuration for traffic filtering.
   /// Structure is documented below.
   late final pulumi.Output<AiLogicConfigTrafficFilter> trafficFilter;
@@ -885,18 +893,35 @@ class AiLogicConfig extends pulumi.CustomResource {
     AiLogicConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/aiLogicConfig:AiLogicConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/aiLogicConfig:AiLogicConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    generativeLanguageConfig = registerOutput<AiLogicConfigGenerativeLanguageConfig?>('generativeLanguageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigGenerativeLanguageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    generativeLanguageConfig =
+        registerOutput<AiLogicConfigGenerativeLanguageConfig?>(
+          'generativeLanguageConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiLogicConfigGenerativeLanguageConfig.fromMap,
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    telemetryConfig = registerOutput<AiLogicConfigTelemetryConfig?>('telemetryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigTelemetryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficFilter = registerOutput<AiLogicConfigTrafficFilter>('trafficFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigTrafficFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    telemetryConfig = registerOutput<AiLogicConfigTelemetryConfig?>(
+      'telemetryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiLogicConfigTelemetryConfig.fromMap,
+      ),
+    );
+    trafficFilter = registerOutput<AiLogicConfigTrafficFilter>(
+      'trafficFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiLogicConfigTrafficFilter.fromMap),
+    );
   }
 
   /// Gets an existing [AiLogicConfig] resource's state with the given [name] and [id].
@@ -918,18 +943,35 @@ class AiLogicConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/aiLogicConfig:AiLogicConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/aiLogicConfig:AiLogicConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    generativeLanguageConfig = registerOutput<AiLogicConfigGenerativeLanguageConfig?>('generativeLanguageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigGenerativeLanguageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    generativeLanguageConfig =
+        registerOutput<AiLogicConfigGenerativeLanguageConfig?>(
+          'generativeLanguageConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiLogicConfigGenerativeLanguageConfig.fromMap,
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    telemetryConfig = registerOutput<AiLogicConfigTelemetryConfig?>('telemetryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigTelemetryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficFilter = registerOutput<AiLogicConfigTrafficFilter>('trafficFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigTrafficFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    telemetryConfig = registerOutput<AiLogicConfigTelemetryConfig?>(
+      'telemetryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiLogicConfigTelemetryConfig.fromMap,
+      ),
+    );
+    trafficFilter = registerOutput<AiLogicConfigTrafficFilter>(
+      'trafficFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiLogicConfigTrafficFilter.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AiLogicConfig] resource.
@@ -942,11 +984,28 @@ class AiLogicConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    generativeLanguageConfig = registerOutput<AiLogicConfigGenerativeLanguageConfig?>('generativeLanguageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigGenerativeLanguageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    generativeLanguageConfig =
+        registerOutput<AiLogicConfigGenerativeLanguageConfig?>(
+          'generativeLanguageConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiLogicConfigGenerativeLanguageConfig.fromMap,
+          ),
+        );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    telemetryConfig = registerOutput<AiLogicConfigTelemetryConfig?>('telemetryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigTelemetryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficFilter = registerOutput<AiLogicConfigTrafficFilter>('trafficFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiLogicConfigTrafficFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    telemetryConfig = registerOutput<AiLogicConfigTelemetryConfig?>(
+      'telemetryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiLogicConfigTelemetryConfig.fromMap,
+      ),
+    );
+    trafficFilter = registerOutput<AiLogicConfigTrafficFilter>(
+      'trafficFilter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AiLogicConfigTrafficFilter.fromMap),
+    );
   }
 }

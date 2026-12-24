@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by Configurer.nestedPlainProvider.
-class ConfigurerNestedPlainProviderResult {
-  final pulumi.ProviderResource provider;
-  final int value;
-
-  /// Creates a new [ConfigurerNestedPlainProviderResult].
-  /// [provider] Required.
-  /// [value] Required.
-  const ConfigurerNestedPlainProviderResult({
-    required this.provider,
-    required this.value,
-  });
-
+class const ConfigurerNestedPlainProviderResult({
+  required final pulumi.ProviderResource provider,
+  required final int value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provider': provider,
@@ -22,10 +14,10 @@ class ConfigurerNestedPlainProviderResult {
     };
   }
 
-  factory ConfigurerNestedPlainProviderResult.fromMap(Map<String, dynamic> map) {
-    return ConfigurerNestedPlainProviderResult(
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
       provider: map['provider'] as pulumi.ProviderResource,
-      value: ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['value']),
+      value: pulumi.decodeInt(map['value']),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGroupUser {
+class const GetGroupUser({
   /// User ARN.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Path to the IAM user.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Stable and unique string identifying the IAM user.
-  final pulumi.Input<String> userId;
+  required final pulumi.Input<String> userId,
+
   /// Name of the IAM user.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [GetGroupUser].
-  /// [arn] User ARN.
-  /// [path] Path to the IAM user.
-  /// [userId] Stable and unique string identifying the IAM user.
-  /// [userName] Name of the IAM user.
-  const GetGroupUser({
-    required this.arn,
-    required this.path,
-    required this.userId,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -33,12 +24,12 @@ class GetGroupUser {
     };
   }
 
-  factory GetGroupUser.fromMap(Map<String, dynamic> map) {
-    return GetGroupUser(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

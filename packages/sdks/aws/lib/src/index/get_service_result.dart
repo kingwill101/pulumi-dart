@@ -1,38 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getService.
-class GetServiceResult {
-  final String? dnsName;
-  final String? id;
-  final String? partition;
-  final String? region;
-  final String? reverseDnsName;
-  final String? reverseDnsPrefix;
-  final String? serviceId;
+class const GetServiceResult({
+  final String? dnsName,
+  final String? id,
+  final String? partition,
+  final String? region,
+  final String? reverseDnsName,
+  final String? reverseDnsPrefix,
+  final String? serviceId,
+
   /// Whether the service is supported in the region's partition. New services may not be listed immediately as supported.
-  final bool? supported;
-
-  /// Creates a new [GetServiceResult].
-  /// [dnsName] Optional.
-  /// [id] Optional.
-  /// [partition] Optional.
-  /// [region] Optional.
-  /// [reverseDnsName] Optional.
-  /// [reverseDnsPrefix] Optional.
-  /// [serviceId] Optional.
-  /// [supported] Whether the service is supported in the region's partition. New services may not be listed immediately as supported.
-  const GetServiceResult({
-    this.dnsName,
-    this.id,
-    this.partition,
-    this.region,
-    this.reverseDnsName,
-    this.reverseDnsPrefix,
-    this.serviceId,
-    this.supported,
-  });
-
+  final bool? supported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsName': ?dnsName,
@@ -46,16 +28,22 @@ class GetServiceResult {
     };
   }
 
-  factory GetServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetServiceResult(
-      dnsName: (() { final guardedValue = map['dnsName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      partition: (() { final guardedValue = map['partition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      reverseDnsName: (() { final guardedValue = map['reverseDnsName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      reverseDnsPrefix: (() { final guardedValue = map['reverseDnsPrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceId: (() { final guardedValue = map['serviceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supported: (() { final guardedValue = map['supported']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsName: pulumi.decodeOptional(map['dnsName'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      partition: pulumi.decodeOptional(map['partition'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      reverseDnsName: pulumi.decodeOptional(
+        map['reverseDnsName'],
+        pulumi.decodeString,
+      ),
+      reverseDnsPrefix: pulumi.decodeOptional(
+        map['reverseDnsPrefix'],
+        pulumi.decodeString,
+      ),
+      serviceId: pulumi.decodeOptional(map['serviceId'], pulumi.decodeString),
+      supported: pulumi.decodeOptional(map['supported'], pulumi.decodeBool),
     );
   }
 }

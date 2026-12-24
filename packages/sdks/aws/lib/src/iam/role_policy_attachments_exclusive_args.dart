@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RolePolicyAttachmentsExclusive.
 /// {@endtemplate}
 /// {@macro pulumi_iam_role_policy_attachments_exclusive_role_policy_attachments_exclusive_args_doc}
-class RolePolicyAttachmentsExclusiveArgs {
+class const RolePolicyAttachmentsExclusiveArgs({
   /// A list of managed IAM policy ARNs to be attached to the role. Policies attached to this role but not configured in this argument will be removed.
-  final pulumi.Input<List<String>> policyArns;
+  required final pulumi.Input<List<String>> policyArns,
+
   /// IAM role name.
-  final pulumi.Input<String> roleName;
-
-  /// Creates a new [RolePolicyAttachmentsExclusiveArgs].
-  /// [policyArns] A list of managed IAM policy ARNs to be attached to the role. Policies attached to this role but not configured in this argument will be removed.
-  /// [roleName] IAM role name.
-  const RolePolicyAttachmentsExclusiveArgs({
-    required this.policyArns,
-    required this.roleName,
-  });
-
+  required final pulumi.Input<String> roleName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyArns': policyArns,
-      'roleName': roleName,
-    };
+    return <String, dynamic>{'policyArns': policyArns, 'roleName': roleName};
   }
 
-  factory RolePolicyAttachmentsExclusiveArgs.fromMap(Map<String, dynamic> map) {
-    return RolePolicyAttachmentsExclusiveArgs(
-      policyArns: pulumi.Input.fromValue((map['policyArns'] as List).cast<String>()),
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyArns: pulumi.decodeInput(
+        map['policyArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
     );
   }
 }

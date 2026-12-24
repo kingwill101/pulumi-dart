@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The database provider.
-enum DatabaseTypeProvider implements pulumi.PulumiEnum<String> {
+enum DatabaseTypeProvider(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   databaseProviderUnspecified("DATABASE_PROVIDER_UNSPECIFIED"),
   cloudsql("CLOUDSQL"),
   rds("RDS"),
   aurora("AURORA"),
   alloydb("ALLOYDB");
 
-  const DatabaseTypeProvider(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabaseTypeProvider fromValue(String value) {
-    for (final item in DatabaseTypeProvider.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabaseTypeProvider value: $value');
-  }
+  static DatabaseTypeProvider fromValue(String value) => switch (value) {
+    "DATABASE_PROVIDER_UNSPECIFIED" => .databaseProviderUnspecified,
+    "CLOUDSQL" => .cloudsql,
+    "RDS" => .rds,
+    "AURORA" => .aurora,
+    "ALLOYDB" => .alloydb,
+    _ => throw ArgumentError('Unknown DatabaseTypeProvider value: $value'),
+  };
 }

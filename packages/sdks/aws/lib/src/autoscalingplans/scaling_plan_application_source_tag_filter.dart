@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScalingPlanApplicationSourceTagFilter {
+class const ScalingPlanApplicationSourceTagFilter({
   /// Tag key.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Tag values.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [ScalingPlanApplicationSourceTagFilter].
-  /// [key] Tag key.
-  /// [values] Tag values.
-  const ScalingPlanApplicationSourceTagFilter({
-    required this.key,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': ?values,
-    };
+    return <String, dynamic>{'key': key, 'values': ?values};
   }
 
-  factory ScalingPlanApplicationSourceTagFilter.fromMap(Map<String, dynamic> map) {
-    return ScalingPlanApplicationSourceTagFilter(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

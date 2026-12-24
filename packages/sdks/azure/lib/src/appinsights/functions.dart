@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_insights_args.dart';
 import 'get_insights_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetInsightsResult> getInsightsOutput(
   GetInsightsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:appinsights/getInsights:getInsights',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInsightsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:appinsights/getInsights:getInsights',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInsightsResult.fromMap);
 }

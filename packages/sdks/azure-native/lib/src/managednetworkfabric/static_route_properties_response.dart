@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Route Properties.
-class StaticRoutePropertiesResponse {
+class const StaticRoutePropertiesResponse({
   /// List of next hop addresses.
-  final pulumi.Input<List<String>> nextHop;
+  required final pulumi.Input<List<String>> nextHop,
+
   /// Prefix of the route.
-  final pulumi.Input<String> prefix;
-
-  /// Creates a new [StaticRoutePropertiesResponse].
-  /// [nextHop] List of next hop addresses.
-  /// [prefix] Prefix of the route.
-  const StaticRoutePropertiesResponse({
-    required this.nextHop,
-    required this.prefix,
-  });
-
+  required final pulumi.Input<String> prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nextHop': nextHop,
-      'prefix': prefix,
-    };
+    return <String, dynamic>{'nextHop': nextHop, 'prefix': prefix};
   }
 
-  factory StaticRoutePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return StaticRoutePropertiesResponse(
-      nextHop: pulumi.Input.fromValue((map['nextHop'] as List).cast<String>()),
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextHop: pulumi.decodeInput(
+        map['nextHop'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

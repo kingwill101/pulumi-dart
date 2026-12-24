@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerVersionsResultBindingOutboundWorker {
+class const GetWorkerVersionsResultBindingOutboundWorker({
   /// Entrypoint to invoke on the outbound worker.
-  final pulumi.Input<String> entrypoint;
+  required final pulumi.Input<String> entrypoint,
+
   /// Environment of the outbound worker.
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// Name of the outbound worker.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [GetWorkerVersionsResultBindingOutboundWorker].
-  /// [entrypoint] Entrypoint to invoke on the outbound worker.
-  /// [environment] Environment of the outbound worker.
-  /// [service] Name of the outbound worker.
-  const GetWorkerVersionsResultBindingOutboundWorker({
-    required this.entrypoint,
-    required this.environment,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entrypoint': entrypoint,
@@ -28,11 +20,11 @@ class GetWorkerVersionsResultBindingOutboundWorker {
     };
   }
 
-  factory GetWorkerVersionsResultBindingOutboundWorker.fromMap(Map<String, dynamic> map) {
-    return GetWorkerVersionsResultBindingOutboundWorker(
-      entrypoint: pulumi.Input.fromValue(map['entrypoint'] as String),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entrypoint: pulumi.decodeInput(map['entrypoint'], pulumi.decodeString),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

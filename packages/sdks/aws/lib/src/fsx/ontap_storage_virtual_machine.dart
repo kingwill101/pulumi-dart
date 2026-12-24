@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ontap_storage_virtual_machine_active_directory_configuration.dart';
 import 'ontap_storage_virtual_machine_args.dart';
 import 'ontap_storage_virtual_machine_endpoint.dart';
@@ -448,27 +449,41 @@ import 'ontap_storage_virtual_machine_state.dart';
 /// ```
 class OntapStorageVirtualMachine extends pulumi.CustomResource {
   /// Configuration block that Amazon FSx uses to join the FSx ONTAP Storage Virtual Machine(SVM) to your Microsoft Active Directory (AD) directory. Detailed below.
-  late final pulumi.Output<OntapStorageVirtualMachineActiveDirectoryConfiguration?> activeDirectoryConfiguration;
+  late final pulumi.Output<
+    OntapStorageVirtualMachineActiveDirectoryConfiguration?
+  >
+  activeDirectoryConfiguration;
+
   /// ARN of the storage virtual machine.
   late final pulumi.Output<String> arn;
+
   /// Endpoints that are used to access data or to manage the storage virtual machine using the NetApp ONTAP CLI, REST API, or NetApp SnapMirror. See `endpoints` below.
   late final pulumi.Output<List<OntapStorageVirtualMachineEndpoint>> endpoints;
+
   /// ID of the Amazon FSx ONTAP File System that this SVM will be created on.
   late final pulumi.Output<String> fileSystemId;
+
   /// Name of the SVM. You can use a maximum of 47 alphanumeric characters, plus the underscore (_) special character.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Root volume security style. Valid values are `UNIX`, `NTFS`, and `MIXED`. All volumes created under this SVM will inherit the root security style unless the security style is specified on the volume. Default value is `UNIX`.
   late final pulumi.Output<String?> rootVolumeSecurityStyle;
+
   /// SVM's subtype, e.g. `DEFAULT`
   late final pulumi.Output<String> subtype;
+
   /// Password to use when logging on to the SVM using a secure shell (SSH) connection to the SVM's management endpoint. Doing so enables you to manage the SVM using the NetApp ONTAP CLI or REST API. If you do not specify a password, you can still use the file system's fsxadmin user to manage the SVM.
   late final pulumi.Output<String?> svmAdminPassword;
+
   /// Map of tags to assign to the storage virtual machine. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// SVM's UUID (universally unique identifier).
   late final pulumi.Output<String> uuid;
 
@@ -481,23 +496,56 @@ class OntapStorageVirtualMachine extends pulumi.CustomResource {
     OntapStorageVirtualMachineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/ontapStorageVirtualMachine:OntapStorageVirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['svmAdminPassword'],
-        ) {
-    activeDirectoryConfiguration = registerOutput<OntapStorageVirtualMachineActiveDirectoryConfiguration?>('activeDirectoryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:fsx/ontapStorageVirtualMachine:OntapStorageVirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['svmAdminPassword'],
+       ) {
+    activeDirectoryConfiguration =
+        registerOutput<OntapStorageVirtualMachineActiveDirectoryConfiguration?>(
+          'activeDirectoryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
-    endpoints = registerOutput<List<OntapStorageVirtualMachineEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OntapStorageVirtualMachineEndpoint>(guardedValue, (value) => OntapStorageVirtualMachineEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<OntapStorageVirtualMachineEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OntapStorageVirtualMachineEndpoint.fromMap,
+        ),
+      ),
+    );
     fileSystemId = registerOutput<String>('fileSystemId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rootVolumeSecurityStyle = registerOutput<String?>('rootVolumeSecurityStyle');
+    rootVolumeSecurityStyle = registerOutput<String?>(
+      'rootVolumeSecurityStyle',
+    );
     subtype = registerOutput<String>('subtype');
-    svmAdminPassword = registerOutput<String?>('svmAdminPassword', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    svmAdminPassword = registerOutput<String?>(
+      'svmAdminPassword',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uuid = registerOutput<String>('uuid');
   }
 
@@ -520,22 +568,55 @@ class OntapStorageVirtualMachine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/ontapStorageVirtualMachine:OntapStorageVirtualMachine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    activeDirectoryConfiguration = registerOutput<OntapStorageVirtualMachineActiveDirectoryConfiguration?>('activeDirectoryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:fsx/ontapStorageVirtualMachine:OntapStorageVirtualMachine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activeDirectoryConfiguration =
+        registerOutput<OntapStorageVirtualMachineActiveDirectoryConfiguration?>(
+          'activeDirectoryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
-    endpoints = registerOutput<List<OntapStorageVirtualMachineEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OntapStorageVirtualMachineEndpoint>(guardedValue, (value) => OntapStorageVirtualMachineEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<OntapStorageVirtualMachineEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OntapStorageVirtualMachineEndpoint.fromMap,
+        ),
+      ),
+    );
     fileSystemId = registerOutput<String>('fileSystemId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rootVolumeSecurityStyle = registerOutput<String?>('rootVolumeSecurityStyle');
+    rootVolumeSecurityStyle = registerOutput<String?>(
+      'rootVolumeSecurityStyle',
+    );
     subtype = registerOutput<String>('subtype');
-    svmAdminPassword = registerOutput<String?>('svmAdminPassword', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    svmAdminPassword = registerOutput<String?>(
+      'svmAdminPassword',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uuid = registerOutput<String>('uuid');
   }
 
@@ -546,20 +627,53 @@ class OntapStorageVirtualMachine extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['svmAdminPassword'],
+        additionalSecretOutputs: const ['svmAdminPassword'],
         isResourceReference: true,
       ) {
-    activeDirectoryConfiguration = registerOutput<OntapStorageVirtualMachineActiveDirectoryConfiguration?>('activeDirectoryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activeDirectoryConfiguration =
+        registerOutput<OntapStorageVirtualMachineActiveDirectoryConfiguration?>(
+          'activeDirectoryConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap,
+          ),
+        );
     arn = registerOutput<String>('arn');
-    endpoints = registerOutput<List<OntapStorageVirtualMachineEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OntapStorageVirtualMachineEndpoint>(guardedValue, (value) => OntapStorageVirtualMachineEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<OntapStorageVirtualMachineEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OntapStorageVirtualMachineEndpoint.fromMap,
+        ),
+      ),
+    );
     fileSystemId = registerOutput<String>('fileSystemId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rootVolumeSecurityStyle = registerOutput<String?>('rootVolumeSecurityStyle');
+    rootVolumeSecurityStyle = registerOutput<String?>(
+      'rootVolumeSecurityStyle',
+    );
     subtype = registerOutput<String>('subtype');
-    svmAdminPassword = registerOutput<String?>('svmAdminPassword', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    svmAdminPassword = registerOutput<String?>(
+      'svmAdminPassword',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uuid = registerOutput<String>('uuid');
   }
 }

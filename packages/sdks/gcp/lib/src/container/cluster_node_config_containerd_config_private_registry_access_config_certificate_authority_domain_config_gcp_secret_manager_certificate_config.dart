@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodeConfigContainerdConfigPrivateRegistryAccessConfigCertificateAuthorityDomainConfigGcpSecretManagerCertificateConfig {
+class const ClusterNodeConfigContainerdConfigPrivateRegistryAccessConfigCertificateAuthorityDomainConfigGcpSecretManagerCertificateConfig({
   /// URI for the secret that hosts a certificate. Must be in the format `projects/PROJECT_NUM/secrets/SECRET_NAME/versions/VERSION_OR_LATEST`.
   ///
   /// Example:
-  final pulumi.Input<String> secretUri;
-
-  /// Creates a new [ClusterNodeConfigContainerdConfigPrivateRegistryAccessConfigCertificateAuthorityDomainConfigGcpSecretManagerCertificateConfig].
-  /// [secretUri] URI for the secret that hosts a certificate. Must be in the format `projects/PROJECT_NUM/secrets/SECRET_NAME/versions/VERSION_OR_LATEST`.
-  const ClusterNodeConfigContainerdConfigPrivateRegistryAccessConfigCertificateAuthorityDomainConfigGcpSecretManagerCertificateConfig({
-    required this.secretUri,
-  });
-
+  required final pulumi.Input<String> secretUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretUri': secretUri,
-    };
+    return <String, dynamic>{'secretUri': secretUri};
   }
 
-  factory ClusterNodeConfigContainerdConfigPrivateRegistryAccessConfigCertificateAuthorityDomainConfigGcpSecretManagerCertificateConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterNodeConfigContainerdConfigPrivateRegistryAccessConfigCertificateAuthorityDomainConfigGcpSecretManagerCertificateConfig(
-      secretUri: pulumi.Input.fromValue(map['secretUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretUri: pulumi.decodeInput(map['secretUri'], pulumi.decodeString),
     );
   }
 }

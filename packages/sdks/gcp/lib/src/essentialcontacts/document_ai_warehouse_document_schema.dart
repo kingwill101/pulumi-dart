@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'document_ai_warehouse_document_schema_args.dart';
 import 'document_ai_warehouse_document_schema_property_definition.dart';
 import 'document_ai_warehouse_document_schema_state.dart';
@@ -307,19 +308,28 @@ class DocumentAiWarehouseDocumentSchema extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name of the schema given by the user.
   late final pulumi.Output<String> displayName;
+
   /// Tells whether the document is a folder or a typical document.
   late final pulumi.Output<bool?> documentIsFolder;
+
   /// The location of the resource.
   late final pulumi.Output<String> location;
+
   /// The resource name of the document schema.
   late final pulumi.Output<String> name;
+
   /// The unique identifier of the project.
   late final pulumi.Output<String> projectNumber;
+
   /// Defines the metadata for a schema property.
   /// Structure is documented below.
-  late final pulumi.Output<List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>> propertyDefinitions;
+  late final pulumi.Output<
+    List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>
+  >
+  propertyDefinitions;
 
   /// Creates a new [DocumentAiWarehouseDocumentSchema].
   /// [name] The Pulumi resource name.
@@ -330,18 +340,30 @@ class DocumentAiWarehouseDocumentSchema extends pulumi.CustomResource {
     DocumentAiWarehouseDocumentSchemaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:essentialcontacts/documentAiWarehouseDocumentSchema:DocumentAiWarehouseDocumentSchema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:essentialcontacts/documentAiWarehouseDocumentSchema:DocumentAiWarehouseDocumentSchema',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     documentIsFolder = registerOutput<bool?>('documentIsFolder');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     projectNumber = registerOutput<String>('projectNumber');
-    propertyDefinitions = registerOutput<List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>>('propertyDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentAiWarehouseDocumentSchemaPropertyDefinition>(guardedValue, (value) => DocumentAiWarehouseDocumentSchemaPropertyDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    propertyDefinitions =
+        registerOutput<
+          List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>
+        >(
+          'propertyDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DocumentAiWarehouseDocumentSchemaPropertyDefinition.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [DocumentAiWarehouseDocumentSchema] resource's state with the given [name] and [id].
@@ -363,18 +385,30 @@ class DocumentAiWarehouseDocumentSchema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:essentialcontacts/documentAiWarehouseDocumentSchema:DocumentAiWarehouseDocumentSchema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:essentialcontacts/documentAiWarehouseDocumentSchema:DocumentAiWarehouseDocumentSchema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     documentIsFolder = registerOutput<bool?>('documentIsFolder');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     projectNumber = registerOutput<String>('projectNumber');
-    propertyDefinitions = registerOutput<List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>>('propertyDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentAiWarehouseDocumentSchemaPropertyDefinition>(guardedValue, (value) => DocumentAiWarehouseDocumentSchemaPropertyDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    propertyDefinitions =
+        registerOutput<
+          List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>
+        >(
+          'propertyDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DocumentAiWarehouseDocumentSchemaPropertyDefinition.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [DocumentAiWarehouseDocumentSchema] resource.
@@ -390,8 +424,20 @@ class DocumentAiWarehouseDocumentSchema extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     documentIsFolder = registerOutput<bool?>('documentIsFolder');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     projectNumber = registerOutput<String>('projectNumber');
-    propertyDefinitions = registerOutput<List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>>('propertyDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DocumentAiWarehouseDocumentSchemaPropertyDefinition>(guardedValue, (value) => DocumentAiWarehouseDocumentSchemaPropertyDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    propertyDefinitions =
+        registerOutput<
+          List<DocumentAiWarehouseDocumentSchemaPropertyDefinition>
+        >(
+          'propertyDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DocumentAiWarehouseDocumentSchemaPropertyDefinition.fromMap,
+            ),
+          ),
+        );
   }
 }

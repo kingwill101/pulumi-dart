@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_security_policy_association_args.dart';
 import 'organization_security_policy_association_state.dart';
 
@@ -509,6 +510,7 @@ import 'organization_security_policy_association_state.dart';
 class OrganizationSecurityPolicyAssociation extends pulumi.CustomResource {
   /// The resource that the security policy is attached to.
   late final pulumi.Output<String> attachmentId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -516,14 +518,19 @@ class OrganizationSecurityPolicyAssociation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the security policy of the association.
   late final pulumi.Output<String> displayName;
+
   /// A list of folders to exclude from the security policy.
   late final pulumi.Output<List<String>?> excludedFolders;
+
   /// A list of projects to exclude from the security policy.
   late final pulumi.Output<List<String>?> excludedProjects;
+
   /// The name for an association.
   late final pulumi.Output<String> name;
+
   /// The security policy ID of the association.
   late final pulumi.Output<String> policyId;
 
@@ -536,16 +543,28 @@ class OrganizationSecurityPolicyAssociation extends pulumi.CustomResource {
     OrganizationSecurityPolicyAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSecurityPolicyAssociation:OrganizationSecurityPolicyAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/organizationSecurityPolicyAssociation:OrganizationSecurityPolicyAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     attachmentId = registerOutput<String>('attachmentId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    excludedFolders = registerOutput<List<String>?>('excludedFolders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    excludedProjects = registerOutput<List<String>?>('excludedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedFolders = registerOutput<List<String>?>(
+      'excludedFolders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    excludedProjects = registerOutput<List<String>?>(
+      'excludedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
   }
@@ -569,16 +588,28 @@ class OrganizationSecurityPolicyAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/organizationSecurityPolicyAssociation:OrganizationSecurityPolicyAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/organizationSecurityPolicyAssociation:OrganizationSecurityPolicyAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     attachmentId = registerOutput<String>('attachmentId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    excludedFolders = registerOutput<List<String>?>('excludedFolders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    excludedProjects = registerOutput<List<String>?>('excludedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedFolders = registerOutput<List<String>?>(
+      'excludedFolders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    excludedProjects = registerOutput<List<String>?>(
+      'excludedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
   }
@@ -595,9 +626,21 @@ class OrganizationSecurityPolicyAssociation extends pulumi.CustomResource {
     attachmentId = registerOutput<String>('attachmentId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    excludedFolders = registerOutput<List<String>?>('excludedFolders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    excludedProjects = registerOutput<List<String>?>('excludedProjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    excludedFolders = registerOutput<List<String>?>(
+      'excludedFolders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    excludedProjects = registerOutput<List<String>?>(
+      'excludedProjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     policyId = registerOutput<String>('policyId');
   }
 }

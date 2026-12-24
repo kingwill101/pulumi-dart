@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_broker_capacity_config.dart';
 import 'cluster_capacity_config.dart';
@@ -1202,16 +1203,21 @@ import 'cluster_tls_config.dart';
 class Cluster extends pulumi.CustomResource {
   /// The bootstrap address of the Kafka cluster. Use port :9092 for SASL connection and :9192 for mTLS connection
   late final pulumi.Output<String> bootstrapAddress;
+
   /// Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterBrokerCapacityConfig?> brokerCapacityConfig;
+
   /// A capacity configuration of a Kafka cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterCapacityConfig> capacityConfig;
+
   /// The ID to use for the cluster, which will become the final component of the cluster's name. The ID must be 1-63 characters long, and match the regular expression `a-z?` to comply with RFC 1035. This value is structured like: `my-cluster-id`.
   late final pulumi.Output<String> clusterId;
+
   /// The time when the cluster was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1219,40 +1225,54 @@ class Cluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Configuration properties for a Kafka cluster deployed to Google Cloud Platform.
   /// Structure is documented below.
   late final pulumi.Output<ClusterGcpConfig> gcpConfig;
+
   /// The Apache Kafka version of the cluster. Specifically, this value is the finalized metadata version.
   /// If not specified during cluster creation, defaults to `3.7.x`.
   /// If you manage Kafka versions outside of Terraform, leave this field unset to avoid a permanent diff.
   late final pulumi.Output<String> kafkaVersion;
+
   /// List of label KEY=VALUE pairs to add. Keys must start with a lowercase character and contain only hyphens (-), underscores ( ), lowercase characters, and numbers. Values must contain only hyphens (-), underscores ( ), lowercase characters, and numbers.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// ID of the location of the Kafka resource. See https://cloud.google.com/managed-kafka/docs/locations for a list of supported locations.
   late final pulumi.Output<String> location;
+
   /// The name of the cluster. Structured like: `projects/PROJECT_ID/locations/LOCATION/clusters/CLUSTER_ID`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Details of the public cluster feature for the Kafka cluster.
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterPublicClusterDetail>> publicClusterDetails;
+  late final pulumi.Output<List<ClusterPublicClusterDetail>>
+  publicClusterDetails;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Defines rebalancing behavior of a Kafka cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterRebalanceConfig?> rebalanceConfig;
+
   /// The current state of the cluster. Possible values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `DELETING`.
   late final pulumi.Output<String> state;
+
   /// TLS configuration for the Kafka cluster. This is used to configure mTLS authentication. To clear our a TLS configuration that has been previously set, please explicitly add an empty `tlsConfig` block.
   /// Structure is documented below.
   late final pulumi.Output<ClusterTlsConfig> tlsConfig;
+
   /// The time when the cluster was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1265,30 +1285,77 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:managedkafka/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     bootstrapAddress = registerOutput<String>('bootstrapAddress');
-    brokerCapacityConfig = registerOutput<ClusterBrokerCapacityConfig?>('brokerCapacityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBrokerCapacityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityConfig = registerOutput<ClusterCapacityConfig>('capacityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCapacityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    brokerCapacityConfig = registerOutput<ClusterBrokerCapacityConfig?>(
+      'brokerCapacityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBrokerCapacityConfig.fromMap),
+    );
+    capacityConfig = registerOutput<ClusterCapacityConfig>(
+      'capacityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCapacityConfig.fromMap),
+    );
     clusterId = registerOutput<String>('clusterId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gcpConfig = registerOutput<ClusterGcpConfig>('gcpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGcpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gcpConfig = registerOutput<ClusterGcpConfig>(
+      'gcpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGcpConfig.fromMap),
+    );
     kafkaVersion = registerOutput<String>('kafkaVersion');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    publicClusterDetails = registerOutput<List<ClusterPublicClusterDetail>>('publicClusterDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPublicClusterDetail>(guardedValue, (value) => ClusterPublicClusterDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rebalanceConfig = registerOutput<ClusterRebalanceConfig?>('rebalanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRebalanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicClusterDetails = registerOutput<List<ClusterPublicClusterDetail>>(
+      'publicClusterDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterPublicClusterDetail.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rebalanceConfig = registerOutput<ClusterRebalanceConfig?>(
+      'rebalanceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRebalanceConfig.fromMap),
+    );
     state = registerOutput<String>('state');
-    tlsConfig = registerOutput<ClusterTlsConfig>('tlsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterTlsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tlsConfig = registerOutput<ClusterTlsConfig>(
+      'tlsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterTlsConfig.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1311,29 +1378,76 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:managedkafka/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bootstrapAddress = registerOutput<String>('bootstrapAddress');
-    brokerCapacityConfig = registerOutput<ClusterBrokerCapacityConfig?>('brokerCapacityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBrokerCapacityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityConfig = registerOutput<ClusterCapacityConfig>('capacityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCapacityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    brokerCapacityConfig = registerOutput<ClusterBrokerCapacityConfig?>(
+      'brokerCapacityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBrokerCapacityConfig.fromMap),
+    );
+    capacityConfig = registerOutput<ClusterCapacityConfig>(
+      'capacityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCapacityConfig.fromMap),
+    );
     clusterId = registerOutput<String>('clusterId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gcpConfig = registerOutput<ClusterGcpConfig>('gcpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGcpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gcpConfig = registerOutput<ClusterGcpConfig>(
+      'gcpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGcpConfig.fromMap),
+    );
     kafkaVersion = registerOutput<String>('kafkaVersion');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    publicClusterDetails = registerOutput<List<ClusterPublicClusterDetail>>('publicClusterDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPublicClusterDetail>(guardedValue, (value) => ClusterPublicClusterDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rebalanceConfig = registerOutput<ClusterRebalanceConfig?>('rebalanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRebalanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicClusterDetails = registerOutput<List<ClusterPublicClusterDetail>>(
+      'publicClusterDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterPublicClusterDetail.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rebalanceConfig = registerOutput<ClusterRebalanceConfig?>(
+      'rebalanceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRebalanceConfig.fromMap),
+    );
     this.state = registerOutput<String>('state');
-    tlsConfig = registerOutput<ClusterTlsConfig>('tlsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterTlsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tlsConfig = registerOutput<ClusterTlsConfig>(
+      'tlsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterTlsConfig.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1344,27 +1458,74 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     bootstrapAddress = registerOutput<String>('bootstrapAddress');
-    brokerCapacityConfig = registerOutput<ClusterBrokerCapacityConfig?>('brokerCapacityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBrokerCapacityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityConfig = registerOutput<ClusterCapacityConfig>('capacityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCapacityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    brokerCapacityConfig = registerOutput<ClusterBrokerCapacityConfig?>(
+      'brokerCapacityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBrokerCapacityConfig.fromMap),
+    );
+    capacityConfig = registerOutput<ClusterCapacityConfig>(
+      'capacityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCapacityConfig.fromMap),
+    );
     clusterId = registerOutput<String>('clusterId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gcpConfig = registerOutput<ClusterGcpConfig>('gcpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterGcpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gcpConfig = registerOutput<ClusterGcpConfig>(
+      'gcpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterGcpConfig.fromMap),
+    );
     kafkaVersion = registerOutput<String>('kafkaVersion');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    publicClusterDetails = registerOutput<List<ClusterPublicClusterDetail>>('publicClusterDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterPublicClusterDetail>(guardedValue, (value) => ClusterPublicClusterDetail.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rebalanceConfig = registerOutput<ClusterRebalanceConfig?>('rebalanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRebalanceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicClusterDetails = registerOutput<List<ClusterPublicClusterDetail>>(
+      'publicClusterDetails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterPublicClusterDetail.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rebalanceConfig = registerOutput<ClusterRebalanceConfig?>(
+      'rebalanceConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRebalanceConfig.fromMap),
+    );
     state = registerOutput<String>('state');
-    tlsConfig = registerOutput<ClusterTlsConfig>('tlsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterTlsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tlsConfig = registerOutput<ClusterTlsConfig>(
+      'tlsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterTlsConfig.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

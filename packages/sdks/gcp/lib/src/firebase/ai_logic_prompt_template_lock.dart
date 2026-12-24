@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_logic_prompt_template_lock_args.dart';
 import 'ai_logic_prompt_template_lock_state.dart';
 
@@ -421,20 +422,26 @@ class AiLogicPromptTemplateLock extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location of the prompt template.
   late final pulumi.Output<String> location;
+
   /// Indicates if the prompt template is currently locked.
   /// This is verified against the server-side PromptTemplate resource.
   late final pulumi.Output<bool> locked;
+
   /// The resource name of the prompt template.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// For the `global` location only. If true, the modifyLock operation will
   /// apply to the global region only. Otherwise, the operation will also
   /// propagate to all applicable regions.
   late final pulumi.Output<bool?> regionalPropagationDisabled;
+
   /// The ID of the prompt template.
   late final pulumi.Output<String> templateId;
 
@@ -447,17 +454,19 @@ class AiLogicPromptTemplateLock extends pulumi.CustomResource {
     AiLogicPromptTemplateLockArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/aiLogicPromptTemplateLock:AiLogicPromptTemplateLock',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/aiLogicPromptTemplateLock:AiLogicPromptTemplateLock',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     locked = registerOutput<bool>('locked');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    regionalPropagationDisabled = registerOutput<bool?>('regionalPropagationDisabled');
+    regionalPropagationDisabled = registerOutput<bool?>(
+      'regionalPropagationDisabled',
+    );
     templateId = registerOutput<String>('templateId');
   }
 
@@ -480,17 +489,19 @@ class AiLogicPromptTemplateLock extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/aiLogicPromptTemplateLock:AiLogicPromptTemplateLock',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/aiLogicPromptTemplateLock:AiLogicPromptTemplateLock',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     locked = registerOutput<bool>('locked');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    regionalPropagationDisabled = registerOutput<bool?>('regionalPropagationDisabled');
+    regionalPropagationDisabled = registerOutput<bool?>(
+      'regionalPropagationDisabled',
+    );
     templateId = registerOutput<String>('templateId');
   }
 
@@ -506,9 +517,11 @@ class AiLogicPromptTemplateLock extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     locked = registerOutput<bool>('locked');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    regionalPropagationDisabled = registerOutput<bool?>('regionalPropagationDisabled');
+    regionalPropagationDisabled = registerOutput<bool?>(
+      'regionalPropagationDisabled',
+    );
     templateId = registerOutput<String>('templateId');
   }
 }

@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The CSPM monitoring for github offering
-class CspmMonitorGithubOffering {
+class const CspmMonitorGithubOffering({
   /// The type of the security offering.
   /// Expected value is 'CspmMonitorGithub'.
-  final pulumi.Input<String> offeringType;
-
-  /// Creates a new [CspmMonitorGithubOffering].
-  /// [offeringType] The type of the security offering.
-  const CspmMonitorGithubOffering({
-    required this.offeringType,
-  });
-
+  required final pulumi.Input<String> offeringType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'offeringType': offeringType,
-    };
+    return <String, dynamic>{'offeringType': offeringType};
   }
 
-  factory CspmMonitorGithubOffering.fromMap(Map<String, dynamic> map) {
-    return CspmMonitorGithubOffering(
-      offeringType: pulumi.Input.fromValue(map['offeringType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offeringType: pulumi.decodeInput(
+        map['offeringType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

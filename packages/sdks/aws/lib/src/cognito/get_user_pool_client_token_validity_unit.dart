@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserPoolClientTokenValidityUnit {
+class const GetUserPoolClientTokenValidityUnit({
   /// (Optional) Time unit in for the value in `accessTokenValidity`, defaults to `hours`.
-  final pulumi.Input<String> accessToken;
+  required final pulumi.Input<String> accessToken,
+
   /// (Optional) Time unit in for the value in `idTokenValidity`, defaults to `hours`.
-  final pulumi.Input<String> idToken;
+  required final pulumi.Input<String> idToken,
+
   /// (Optional) Time unit in for the value in `refreshTokenValidity`, defaults to `days`.
-  final pulumi.Input<String> refreshToken;
-
-  /// Creates a new [GetUserPoolClientTokenValidityUnit].
-  /// [accessToken] (Optional) Time unit in for the value in `accessTokenValidity`, defaults to `hours`.
-  /// [idToken] (Optional) Time unit in for the value in `idTokenValidity`, defaults to `hours`.
-  /// [refreshToken] (Optional) Time unit in for the value in `refreshTokenValidity`, defaults to `days`.
-  const GetUserPoolClientTokenValidityUnit({
-    required this.accessToken,
-    required this.idToken,
-    required this.refreshToken,
-  });
-
+  required final pulumi.Input<String> refreshToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': accessToken,
@@ -28,11 +20,14 @@ class GetUserPoolClientTokenValidityUnit {
     };
   }
 
-  factory GetUserPoolClientTokenValidityUnit.fromMap(Map<String, dynamic> map) {
-    return GetUserPoolClientTokenValidityUnit(
-      accessToken: pulumi.Input.fromValue(map['accessToken'] as String),
-      idToken: pulumi.Input.fromValue(map['idToken'] as String),
-      refreshToken: pulumi.Input.fromValue(map['refreshToken'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessToken: pulumi.decodeInput(map['accessToken'], pulumi.decodeString),
+      idToken: pulumi.decodeInput(map['idToken'], pulumi.decodeString),
+      refreshToken: pulumi.decodeInput(
+        map['refreshToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_service_args.dart';
 import 'get_domain_service_result.dart';
 import 'get_ou_container_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetDomainServiceResult> getDomainServiceOutput(
   GetDomainServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:aad:getDomainService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:aad:getDomainService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainServiceResult.fromMap);
 }
 
 /// Get OuContainer in DomainService instance.
@@ -59,9 +62,11 @@ pulumi.Output<GetOuContainerResult> getOuContainerOutput(
   GetOuContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:aad:getOuContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOuContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:aad:getOuContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOuContainerResult.fromMap);
 }

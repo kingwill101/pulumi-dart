@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering BackupVaultCustomerManagedKey resources.
-class BackupVaultCustomerManagedKeyState {
+class const BackupVaultCustomerManagedKeyState({
   /// The ID of the Backup Vault. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? dataProtectionBackupVaultId;
+  final pulumi.Input<String?>? dataProtectionBackupVaultId,
+
   /// The ID of the Key Vault Key which should be used to Encrypt the data in this Backup Vault.
-  final pulumi.Input<String?>? keyVaultKeyId;
-
-  /// Creates a new [BackupVaultCustomerManagedKeyState].
-  /// [dataProtectionBackupVaultId] The ID of the Backup Vault. Changing this forces a new resource to be created.
-  /// [keyVaultKeyId] The ID of the Key Vault Key which should be used to Encrypt the data in this Backup Vault.
-  const BackupVaultCustomerManagedKeyState({
-    this.dataProtectionBackupVaultId,
-    this.keyVaultKeyId,
-  });
-
+  final pulumi.Input<String?>? keyVaultKeyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataProtectionBackupVaultId': ?dataProtectionBackupVaultId,
@@ -24,10 +17,16 @@ class BackupVaultCustomerManagedKeyState {
     };
   }
 
-  factory BackupVaultCustomerManagedKeyState.fromMap(Map<String, dynamic> map) {
-    return BackupVaultCustomerManagedKeyState(
-      dataProtectionBackupVaultId: (() { final guardedValue = map['dataProtectionBackupVaultId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultKeyId: (() { final guardedValue = map['keyVaultKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataProtectionBackupVaultId: pulumi.decodeOptionalInput(
+        map['dataProtectionBackupVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultKeyId: pulumi.decodeOptionalInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

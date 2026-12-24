@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityProfileThreatPreventionProfileSeverityOverride {
+class const SecurityProfileThreatPreventionProfileSeverityOverride({
   /// Threat action override.
   /// Possible values are: `ALERT`, `ALLOW`, `DEFAULT_ACTION`, `DENY`.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Severity level to match.
   /// Possible values are: `CRITICAL`, `HIGH`, `INFORMATIONAL`, `LOW`, `MEDIUM`.
-  final pulumi.Input<String> severity;
-
-  /// Creates a new [SecurityProfileThreatPreventionProfileSeverityOverride].
-  /// [action] Threat action override.
-  /// [severity] Severity level to match.
-  const SecurityProfileThreatPreventionProfileSeverityOverride({
-    required this.action,
-    required this.severity,
-  });
-
+  required final pulumi.Input<String> severity,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'severity': severity,
-    };
+    return <String, dynamic>{'action': action, 'severity': severity};
   }
 
-  factory SecurityProfileThreatPreventionProfileSeverityOverride.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileThreatPreventionProfileSeverityOverride(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
     );
   }
 }

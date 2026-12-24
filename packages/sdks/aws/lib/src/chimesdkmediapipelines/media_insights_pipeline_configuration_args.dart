@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'media_insights_pipeline_configuration_element.dart';
 import 'media_insights_pipeline_configuration_real_time_alert_configuration.dart';
 
@@ -8,55 +9,78 @@ import 'media_insights_pipeline_configuration_real_time_alert_configuration.dart
 /// The set of arguments for MediaInsightsPipelineConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_chimesdkmediapipelines_media_insights_pipeline_configuration_media_insights_pipeline_configuration_args_doc}
-class MediaInsightsPipelineConfigurationArgs {
+class const MediaInsightsPipelineConfigurationArgs({
   /// Collection of processors and sinks to transform media and deliver data.
-  final pulumi.Input<List<MediaInsightsPipelineConfigurationElement>> elements;
+  required final pulumi.Input<List<MediaInsightsPipelineConfigurationElement>>
+  elements,
+
   /// Configuration name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Configuration for real-time alert rules to send EventBridge notifications when certain conditions are met.
-  final pulumi.Input<MediaInsightsPipelineConfigurationRealTimeAlertConfiguration?>? realTimeAlertConfiguration;
+  final pulumi.Input<
+    MediaInsightsPipelineConfigurationRealTimeAlertConfiguration?
+  >?
+  realTimeAlertConfiguration,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of IAM Role used by service to invoke processors and sinks specified by configuration elements.
-  final pulumi.Input<String> resourceAccessRoleArn;
+  required final pulumi.Input<String> resourceAccessRoleArn,
+
   /// Key-value map of tags for the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [MediaInsightsPipelineConfigurationArgs].
-  /// [elements] Collection of processors and sinks to transform media and deliver data.
-  /// [name] Configuration name.
-  /// [realTimeAlertConfiguration] Configuration for real-time alert rules to send EventBridge notifications when certain conditions are met.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceAccessRoleArn] ARN of IAM Role used by service to invoke processors and sinks specified by configuration elements.
-  /// [tags] Key-value map of tags for the resource.
-  const MediaInsightsPipelineConfigurationArgs({
-    required this.elements,
-    this.name,
-    this.realTimeAlertConfiguration,
-    this.region,
-    required this.resourceAccessRoleArn,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'elements': pulumi.Input.mapInputValue<List<MediaInsightsPipelineConfigurationElement>, List<Map<String, dynamic>>>(elements, (value) => pulumi.Input.encodeList<MediaInsightsPipelineConfigurationElement, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'elements':
+          pulumi.Input.mapInputValue<
+            List<MediaInsightsPipelineConfigurationElement>,
+            List<Map<String, dynamic>>
+          >(
+            elements,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MediaInsightsPipelineConfigurationElement,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
-      'realTimeAlertConfiguration': ?pulumi.Input.mapOptionalInputValue<MediaInsightsPipelineConfigurationRealTimeAlertConfiguration, Map<String, dynamic>>(realTimeAlertConfiguration, (value) => value.toMap()),
+      'realTimeAlertConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            MediaInsightsPipelineConfigurationRealTimeAlertConfiguration,
+            Map<String, dynamic>
+          >(realTimeAlertConfiguration, (value) => value.toMap()),
       'region': ?region,
       'resourceAccessRoleArn': resourceAccessRoleArn,
       'tags': ?tags,
     };
   }
 
-  factory MediaInsightsPipelineConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return MediaInsightsPipelineConfigurationArgs(
-      elements: pulumi.Input.fromValue(pulumi.Input.decodeList<MediaInsightsPipelineConfigurationElement>(map['elements']!, (value) => MediaInsightsPipelineConfigurationElement.fromMap((value as Map).cast<String, dynamic>()))),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      realTimeAlertConfiguration: (() { final guardedValue = map['realTimeAlertConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MediaInsightsPipelineConfigurationRealTimeAlertConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceAccessRoleArn: pulumi.Input.fromValue(map['resourceAccessRoleArn'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elements: pulumi.decodeInput(
+        map['elements'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          MediaInsightsPipelineConfigurationElement.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      realTimeAlertConfiguration: pulumi.decodeOptionalObjectInput(
+        map['realTimeAlertConfiguration'],
+        MediaInsightsPipelineConfigurationRealTimeAlertConfiguration.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceAccessRoleArn: pulumi.decodeInput(
+        map['resourceAccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This signifies the networking tier used for configuring this address and can only take the following values: PREMIUM or STANDARD. Internal IP addresses are always Premium Tier; global external IP addresses are always Premium Tier; regional external IP addresses can be either Standard or Premium Tier. If this field is not specified, it is assumed to be PREMIUM.
-enum GlobalAddressNetworkTierComputeV1 implements pulumi.PulumiEnum<String> {
+enum GlobalAddressNetworkTierComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fixedStandard("FIXED_STANDARD"),
   premium("PREMIUM"),
   standard("STANDARD"),
   standardOverridesFixedStandard("STANDARD_OVERRIDES_FIXED_STANDARD");
 
-  const GlobalAddressNetworkTierComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GlobalAddressNetworkTierComputeV1 fromValue(String value) {
-    for (final item in GlobalAddressNetworkTierComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GlobalAddressNetworkTierComputeV1 value: $value');
-  }
+  static GlobalAddressNetworkTierComputeV1 fromValue(String value) =>
+      switch (value) {
+        "FIXED_STANDARD" => .fixedStandard,
+        "PREMIUM" => .premium,
+        "STANDARD" => .standard,
+        "STANDARD_OVERRIDES_FIXED_STANDARD" => .standardOverridesFixedStandard,
+        _ => throw ArgumentError(
+          'Unknown GlobalAddressNetworkTierComputeV1 value: $value',
+        ),
+      };
 }

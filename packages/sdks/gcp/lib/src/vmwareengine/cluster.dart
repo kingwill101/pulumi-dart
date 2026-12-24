@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_autoscaling_settings.dart';
 import 'cluster_datastore_mount_config.dart';
@@ -2929,16 +2930,20 @@ class Cluster extends pulumi.CustomResource {
   /// Configuration of the autoscaling applied to this cluster
   /// Structure is documented below.
   late final pulumi.Output<ClusterAutoscalingSettings?> autoscalingSettings;
+
   /// Creation time of this resource.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and
   /// up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Optional. Configuration to mount a datastore.
   /// Mount can be done along with cluster create or during cluster update
   /// Since service subnet is not configured with ip range on mgmt cluster creation, mount on management cluster is done as update only
   /// for unmount remove 'datastore_mount_config' config from the update of cluster resource
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterDatastoreMountConfig>?> datastoreMountConfigs;
+  late final pulumi.Output<List<ClusterDatastoreMountConfig>?>
+  datastoreMountConfigs;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2946,23 +2951,30 @@ class Cluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// True if the cluster is a management cluster; false otherwise.
   /// There can only be one management cluster in a private cloud and it has to be the first one.
   late final pulumi.Output<bool> management;
+
   /// The ID of the Cluster.
   late final pulumi.Output<String> name;
+
   /// The map of cluster node types in this cluster,
   /// where the key is canonical identifier of the node type (corresponds to the NodeType).
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterNodeTypeConfig>?> nodeTypeConfigs;
+
   /// The resource name of the private cloud to create a new cluster in.
   /// Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names.
   /// For example: projects/my-project/locations/us-west1-a/privateClouds/my-cloud
   late final pulumi.Output<String> parent;
+
   /// State of the Cluster.
   late final pulumi.Output<String> state;
+
   /// System-generated unique identifier for the resource.
   late final pulumi.Output<String> uid;
+
   /// Last updated time of this resource.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine
   /// fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
@@ -2977,18 +2989,36 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vmwareengine/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    autoscalingSettings = registerOutput<ClusterAutoscalingSettings?>('autoscalingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutoscalingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vmwareengine/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    autoscalingSettings = registerOutput<ClusterAutoscalingSettings?>(
+      'autoscalingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAutoscalingSettings.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    datastoreMountConfigs = registerOutput<List<ClusterDatastoreMountConfig>?>('datastoreMountConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterDatastoreMountConfig>(guardedValue, (value) => ClusterDatastoreMountConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    datastoreMountConfigs = registerOutput<List<ClusterDatastoreMountConfig>?>(
+      'datastoreMountConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterDatastoreMountConfig.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     management = registerOutput<bool>('management');
     this.name = registerOutput<String>('name');
-    nodeTypeConfigs = registerOutput<List<ClusterNodeTypeConfig>?>('nodeTypeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodeTypeConfig>(guardedValue, (value) => ClusterNodeTypeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeTypeConfigs = registerOutput<List<ClusterNodeTypeConfig>?>(
+      'nodeTypeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterNodeTypeConfig.fromMap),
+      ),
+    );
     parent = registerOutput<String>('parent');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
@@ -3014,18 +3044,36 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vmwareengine/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoscalingSettings = registerOutput<ClusterAutoscalingSettings?>('autoscalingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutoscalingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vmwareengine/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoscalingSettings = registerOutput<ClusterAutoscalingSettings?>(
+      'autoscalingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAutoscalingSettings.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    datastoreMountConfigs = registerOutput<List<ClusterDatastoreMountConfig>?>('datastoreMountConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterDatastoreMountConfig>(guardedValue, (value) => ClusterDatastoreMountConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    datastoreMountConfigs = registerOutput<List<ClusterDatastoreMountConfig>?>(
+      'datastoreMountConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterDatastoreMountConfig.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     management = registerOutput<bool>('management');
     this.name = registerOutput<String>('name');
-    nodeTypeConfigs = registerOutput<List<ClusterNodeTypeConfig>?>('nodeTypeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodeTypeConfig>(guardedValue, (value) => ClusterNodeTypeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeTypeConfigs = registerOutput<List<ClusterNodeTypeConfig>?>(
+      'nodeTypeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterNodeTypeConfig.fromMap),
+      ),
+    );
     parent = registerOutput<String>('parent');
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
@@ -3041,13 +3089,31 @@ class Cluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoscalingSettings = registerOutput<ClusterAutoscalingSettings?>('autoscalingSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutoscalingSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoscalingSettings = registerOutput<ClusterAutoscalingSettings?>(
+      'autoscalingSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAutoscalingSettings.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    datastoreMountConfigs = registerOutput<List<ClusterDatastoreMountConfig>?>('datastoreMountConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterDatastoreMountConfig>(guardedValue, (value) => ClusterDatastoreMountConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    datastoreMountConfigs = registerOutput<List<ClusterDatastoreMountConfig>?>(
+      'datastoreMountConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterDatastoreMountConfig.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     management = registerOutput<bool>('management');
-    this.name = registerOutput<String>('name');
-    nodeTypeConfigs = registerOutput<List<ClusterNodeTypeConfig>?>('nodeTypeConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodeTypeConfig>(guardedValue, (value) => ClusterNodeTypeConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nodeTypeConfigs = registerOutput<List<ClusterNodeTypeConfig>?>(
+      'nodeTypeConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterNodeTypeConfig.fromMap),
+      ),
+    );
     parent = registerOutput<String>('parent');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');

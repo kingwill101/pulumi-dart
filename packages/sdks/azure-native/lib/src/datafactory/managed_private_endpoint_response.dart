@@ -1,42 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_state_properties_response.dart';
 
 /// Properties of a managed private endpoint
-class ManagedPrivateEndpointResponse {
+class const ManagedPrivateEndpointResponse({
   /// The managed private endpoint connection state
-  final pulumi.Input<ConnectionStatePropertiesResponse?>? connectionState;
+  final pulumi.Input<ConnectionStatePropertiesResponse?>? connectionState,
+
   /// Fully qualified domain names
-  final pulumi.Input<List<String>?>? fqdns;
+  final pulumi.Input<List<String>?>? fqdns,
+
   /// The groupId to which the managed private endpoint is created
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// Denotes whether the managed private endpoint is reserved
-  final pulumi.Input<bool> isReserved;
+  required final pulumi.Input<bool> isReserved,
+
   /// The ARM resource ID of the resource to which the managed private endpoint is created
-  final pulumi.Input<String?>? privateLinkResourceId;
+  final pulumi.Input<String?>? privateLinkResourceId,
+
   /// The managed private endpoint provisioning state
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [ManagedPrivateEndpointResponse].
-  /// [connectionState] The managed private endpoint connection state
-  /// [fqdns] Fully qualified domain names
-  /// [groupId] The groupId to which the managed private endpoint is created
-  /// [isReserved] Denotes whether the managed private endpoint is reserved
-  /// [privateLinkResourceId] The ARM resource ID of the resource to which the managed private endpoint is created
-  /// [provisioningState] The managed private endpoint provisioning state
-  const ManagedPrivateEndpointResponse({
-    this.connectionState,
-    this.fqdns,
-    this.groupId,
-    required this.isReserved,
-    this.privateLinkResourceId,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'connectionState': ?pulumi.Input.mapOptionalInputValue<ConnectionStatePropertiesResponse, Map<String, dynamic>>(connectionState, (value) => value.toMap()),
+      'connectionState':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConnectionStatePropertiesResponse,
+            Map<String, dynamic>
+          >(connectionState, (value) => value.toMap()),
       'fqdns': ?fqdns,
       'groupId': ?groupId,
       'isReserved': isReserved,
@@ -45,14 +39,26 @@ class ManagedPrivateEndpointResponse {
     };
   }
 
-  factory ManagedPrivateEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedPrivateEndpointResponse(
-      connectionState: (() { final guardedValue = map['connectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConnectionStatePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      fqdns: (() { final guardedValue = map['fqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isReserved: pulumi.Input.fromValue(map['isReserved'] as bool),
-      privateLinkResourceId: (() { final guardedValue = map['privateLinkResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionState: pulumi.decodeOptionalObjectInput(
+        map['connectionState'],
+        ConnectionStatePropertiesResponse.fromMap,
+      ),
+      fqdns: pulumi.decodeOptionalInput(
+        map['fqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      isReserved: pulumi.decodeInput(map['isReserved'], pulumi.decodeBool),
+      privateLinkResourceId: pulumi.decodeOptionalInput(
+        map['privateLinkResourceId'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

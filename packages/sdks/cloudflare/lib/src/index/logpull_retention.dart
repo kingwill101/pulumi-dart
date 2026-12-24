@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'logpull_retention_args.dart';
 import 'logpull_retention_state.dart';
 
@@ -131,6 +132,7 @@ import 'logpull_retention_state.dart';
 class LogpullRetention extends pulumi.CustomResource {
   /// The log retention flag for Logpull API.
   late final pulumi.Output<bool?> flag;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -143,11 +145,11 @@ class LogpullRetention extends pulumi.CustomResource {
     LogpullRetentionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logpullRetention:LogpullRetention',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/logpullRetention:LogpullRetention',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     flag = registerOutput<bool?>('flag');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -171,11 +173,11 @@ class LogpullRetention extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logpullRetention:LogpullRetention',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/logpullRetention:LogpullRetention',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     flag = registerOutput<bool?>('flag');
     zoneId = registerOutput<String>('zoneId');
   }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuestPoliciesRecipeUpdateStepMsiInstallation {
+class const GuestPoliciesRecipeUpdateStepMsiInstallation({
   /// Return codes that indicate that the software installed or updated successfully. Behaviour defaults to [0]
-  final pulumi.Input<List<int>?>? allowedExitCodes;
+  final pulumi.Input<List<int>?>? allowedExitCodes,
+
   /// The id of the relevant artifact in the recipe.
-  final pulumi.Input<String> artifactId;
+  required final pulumi.Input<String> artifactId,
+
   /// The flags to use when installing the MSI. Defaults to the install flag.
-  final pulumi.Input<List<String>?>? flags;
-
-  /// Creates a new [GuestPoliciesRecipeUpdateStepMsiInstallation].
-  /// [allowedExitCodes] Return codes that indicate that the software installed or updated successfully. Behaviour defaults to [0]
-  /// [artifactId] The id of the relevant artifact in the recipe.
-  /// [flags] The flags to use when installing the MSI. Defaults to the install flag.
-  const GuestPoliciesRecipeUpdateStepMsiInstallation({
-    this.allowedExitCodes,
-    required this.artifactId,
-    this.flags,
-  });
-
+  final pulumi.Input<List<String>?>? flags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedExitCodes': ?allowedExitCodes,
@@ -28,11 +20,17 @@ class GuestPoliciesRecipeUpdateStepMsiInstallation {
     };
   }
 
-  factory GuestPoliciesRecipeUpdateStepMsiInstallation.fromMap(Map<String, dynamic> map) {
-    return GuestPoliciesRecipeUpdateStepMsiInstallation(
-      allowedExitCodes: (() { final guardedValue = map['allowedExitCodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      artifactId: pulumi.Input.fromValue(map['artifactId'] as String),
-      flags: (() { final guardedValue = map['flags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedExitCodes: pulumi.decodeOptionalInput(
+        map['allowedExitCodes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      artifactId: pulumi.decodeInput(map['artifactId'], pulumi.decodeString),
+      flags: pulumi.decodeOptionalInput(
+        map['flags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRegistrationActivationKey.
-class GetRegistrationActivationKeyResult {
+class const GetRegistrationActivationKeyResult({
   /// Azure Stack activation key.
-  final String? activationKey;
-
-  /// Creates a new [GetRegistrationActivationKeyResult].
-  /// [activationKey] Azure Stack activation key.
-  const GetRegistrationActivationKeyResult({
-    this.activationKey,
-  });
-
+  final String? activationKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'activationKey': ?activationKey,
-    };
+    return <String, dynamic>{'activationKey': ?activationKey};
   }
 
-  factory GetRegistrationActivationKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetRegistrationActivationKeyResult(
-      activationKey: (() { final guardedValue = map['activationKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activationKey: pulumi.decodeOptional(
+        map['activationKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AwsClusterControlPlaneInstancePlacement {
+class const AwsClusterControlPlaneInstancePlacement({
   /// The tenancy for the instance. Possible values: TENANCY_UNSPECIFIED, DEFAULT, DEDICATED, HOST
-  final pulumi.Input<String?>? tenancy;
-
-  /// Creates a new [AwsClusterControlPlaneInstancePlacement].
-  /// [tenancy] The tenancy for the instance. Possible values: TENANCY_UNSPECIFIED, DEFAULT, DEDICATED, HOST
-  const AwsClusterControlPlaneInstancePlacement({
-    this.tenancy,
-  });
-
+  final pulumi.Input<String?>? tenancy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tenancy': ?tenancy,
-    };
+    return <String, dynamic>{'tenancy': ?tenancy};
   }
 
-  factory AwsClusterControlPlaneInstancePlacement.fromMap(Map<String, dynamic> map) {
-    return AwsClusterControlPlaneInstancePlacement(
-      tenancy: (() { final guardedValue = map['tenancy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tenancy: pulumi.decodeOptionalInput(map['tenancy'], pulumi.decodeString),
     );
   }
 }

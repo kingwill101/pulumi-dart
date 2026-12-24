@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GalleryApplicationVersionManageAction {
+class const GalleryApplicationVersionManageAction({
   /// The command to install the Gallery Application. Changing this forces a new resource to be created.
-  final pulumi.Input<String> install;
+  required final pulumi.Input<String> install,
+
   /// The command to remove the Gallery Application. Changing this forces a new resource to be created.
-  final pulumi.Input<String> remove;
+  required final pulumi.Input<String> remove,
+
   /// The command to update the Gallery Application. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? update;
-
-  /// Creates a new [GalleryApplicationVersionManageAction].
-  /// [install] The command to install the Gallery Application. Changing this forces a new resource to be created.
-  /// [remove] The command to remove the Gallery Application. Changing this forces a new resource to be created.
-  /// [update] The command to update the Gallery Application. Changing this forces a new resource to be created.
-  const GalleryApplicationVersionManageAction({
-    required this.install,
-    required this.remove,
-    this.update,
-  });
-
+  final pulumi.Input<String?>? update,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'install': install,
@@ -28,11 +20,11 @@ class GalleryApplicationVersionManageAction {
     };
   }
 
-  factory GalleryApplicationVersionManageAction.fromMap(Map<String, dynamic> map) {
-    return GalleryApplicationVersionManageAction(
-      install: pulumi.Input.fromValue(map['install'] as String),
-      remove: pulumi.Input.fromValue(map['remove'] as String),
-      update: (() { final guardedValue = map['update']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      install: pulumi.decodeInput(map['install'], pulumi.decodeString),
+      remove: pulumi.decodeInput(map['remove'], pulumi.decodeString),
+      update: pulumi.decodeOptionalInput(map['update'], pulumi.decodeString),
     );
   }
 }

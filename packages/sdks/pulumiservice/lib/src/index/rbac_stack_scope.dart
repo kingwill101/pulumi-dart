@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RbacStackScope implements pulumi.PulumiEnum<String> {
+enum RbacStackScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stackCancelUpdate("stack:cancel_update"),
   stackCreate("stack:create"),
   stackDecrypt("stack:decrypt"),
@@ -31,16 +32,36 @@ enum RbacStackScope implements pulumi.PulumiEnum<String> {
   stackWebhookRead("stack_webhook:read"),
   stackWebhookUpdate("stack_webhook:update");
 
-  const RbacStackScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RbacStackScope fromValue(String value) {
-    for (final item in RbacStackScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RbacStackScope value: $value');
-  }
+  static RbacStackScope fromValue(String value) => switch (value) {
+    "stack:cancel_update" => .stackCancelUpdate,
+    "stack:create" => .stackCreate,
+    "stack:decrypt" => .stackDecrypt,
+    "stack:delete" => .stackDelete,
+    "stack:encrypt" => .stackEncrypt,
+    "stack:export" => .stackExport,
+    "stack:import" => .stackImport,
+    "stack:read" => .stackRead,
+    "stack:rename" => .stackRename,
+    "stack:transfer" => .stackTransfer,
+    "stack:write" => .stackWrite,
+    "stack_access:read" => .stackAccessRead,
+    "stack_access:update" => .stackAccessUpdate,
+    "stack_deployment:create" => .stackDeploymentCreate,
+    "stack_deployment:read" => .stackDeploymentRead,
+    "stack_deployment_settings:encrypt" => .stackDeploymentSettingsEncrypt,
+    "stack_deployment_settings:read" => .stackDeploymentSettingsRead,
+    "stack_deployment_settings:write" => .stackDeploymentSettingsWrite,
+    "stack_schedule:create" => .stackScheduleCreate,
+    "stack_schedule:delete" => .stackScheduleDelete,
+    "stack_schedule:pause" => .stackSchedulePause,
+    "stack_schedule:read" => .stackScheduleRead,
+    "stack_schedule:resume" => .stackScheduleResume,
+    "stack_schedule:update" => .stackScheduleUpdate,
+    "stack_tags:update" => .stackTagsUpdate,
+    "stack_webhook:create" => .stackWebhookCreate,
+    "stack_webhook:delete" => .stackWebhookDelete,
+    "stack_webhook:read" => .stackWebhookRead,
+    "stack_webhook:update" => .stackWebhookUpdate,
+    _ => throw ArgumentError('Unknown RbacStackScope value: $value'),
+  };
 }

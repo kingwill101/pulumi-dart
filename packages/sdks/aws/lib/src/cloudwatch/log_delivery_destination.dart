@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_delivery_destination_args.dart';
 import 'log_delivery_destination_delivery_destination_configuration.dart';
 import 'log_delivery_destination_state.dart';
@@ -270,18 +271,28 @@ import 'log_delivery_destination_state.dart';
 class LogDeliveryDestination extends pulumi.CustomResource {
   /// ARN of the delivery destination.
   late final pulumi.Output<String> arn;
+
   /// The AWS resource that will receive the logs. Required for CloudWatch Logs, Amazon S3, and Firehose destinations. Not required for X-Ray trace delivery destinations.
-  late final pulumi.Output<LogDeliveryDestinationDeliveryDestinationConfiguration?> deliveryDestinationConfiguration;
+  late final pulumi.Output<
+    LogDeliveryDestinationDeliveryDestinationConfiguration?
+  >
+  deliveryDestinationConfiguration;
+
   /// The type of delivery destination. Valid values: `S3`, `CWL`, `FH`, `XRAY`. Required for X-Ray trace delivery destinations. For other destination types, this is computed from the `destinationResourceArn`.
   late final pulumi.Output<String> deliveryDestinationType;
+
   /// The name for this delivery destination.
   late final pulumi.Output<String> name;
+
   /// The format of the logs that are sent to this delivery destination. Valid values: `json`, `plain`, `w3c`, `raw`, `parquet`.
   late final pulumi.Output<String?> outputFormat;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -294,19 +305,38 @@ class LogDeliveryDestination extends pulumi.CustomResource {
     LogDeliveryDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logDeliveryDestination:LogDeliveryDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/logDeliveryDestination:LogDeliveryDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deliveryDestinationConfiguration = registerOutput<LogDeliveryDestinationDeliveryDestinationConfiguration?>('deliveryDestinationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryDestinationConfiguration =
+        registerOutput<LogDeliveryDestinationDeliveryDestinationConfiguration?>(
+          'deliveryDestinationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap,
+          ),
+        );
     deliveryDestinationType = registerOutput<String>('deliveryDestinationType');
     this.name = registerOutput<String>('name');
     outputFormat = registerOutput<String?>('outputFormat');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LogDeliveryDestination] resource's state with the given [name] and [id].
@@ -328,19 +358,38 @@ class LogDeliveryDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logDeliveryDestination:LogDeliveryDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/logDeliveryDestination:LogDeliveryDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deliveryDestinationConfiguration = registerOutput<LogDeliveryDestinationDeliveryDestinationConfiguration?>('deliveryDestinationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryDestinationConfiguration =
+        registerOutput<LogDeliveryDestinationDeliveryDestinationConfiguration?>(
+          'deliveryDestinationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap,
+          ),
+        );
     deliveryDestinationType = registerOutput<String>('deliveryDestinationType');
     this.name = registerOutput<String>('name');
     outputFormat = registerOutput<String?>('outputFormat');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LogDeliveryDestination] resource.
@@ -353,12 +402,31 @@ class LogDeliveryDestination extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deliveryDestinationConfiguration = registerOutput<LogDeliveryDestinationDeliveryDestinationConfiguration?>('deliveryDestinationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryDestinationConfiguration =
+        registerOutput<LogDeliveryDestinationDeliveryDestinationConfiguration?>(
+          'deliveryDestinationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap,
+          ),
+        );
     deliveryDestinationType = registerOutput<String>('deliveryDestinationType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     outputFormat = registerOutput<String?>('outputFormat');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

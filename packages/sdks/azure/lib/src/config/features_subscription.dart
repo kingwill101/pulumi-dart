@@ -2,24 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesSubscription {
-  final pulumi.Input<bool?>? preventCancellationOnDestroy;
-
-  /// Creates a new [FeaturesSubscription].
-  /// [preventCancellationOnDestroy] Optional.
-  const FeaturesSubscription({
-    this.preventCancellationOnDestroy,
-  });
-
+class const FeaturesSubscription({
+  final pulumi.Input<bool?>? preventCancellationOnDestroy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preventCancellationOnDestroy': ?preventCancellationOnDestroy,
     };
   }
 
-  factory FeaturesSubscription.fromMap(Map<String, dynamic> map) {
-    return FeaturesSubscription(
-      preventCancellationOnDestroy: (() { final guardedValue = map['preventCancellationOnDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preventCancellationOnDestroy: pulumi.decodeOptionalInput(
+        map['preventCancellationOnDestroy'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

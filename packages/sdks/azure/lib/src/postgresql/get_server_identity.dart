@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServerIdentity {
+class const GetServerIdentity({
   /// The ID of the System Managed Service Principal assigned to the PostgreSQL Server.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The ID of the Tenant of the System Managed Service Principal assigned to the PostgreSQL Server.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The identity type of the Managed Identity assigned to the PostgreSQL Server.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetServerIdentity].
-  /// [principalId] The ID of the System Managed Service Principal assigned to the PostgreSQL Server.
-  /// [tenantId] The ID of the Tenant of the System Managed Service Principal assigned to the PostgreSQL Server.
-  /// [type] The identity type of the Managed Identity assigned to the PostgreSQL Server.
-  const GetServerIdentity({
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -28,11 +20,11 @@ class GetServerIdentity {
     };
   }
 
-  factory GetServerIdentity.fromMap(Map<String, dynamic> map) {
-    return GetServerIdentity(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

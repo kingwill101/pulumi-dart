@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ListenerDefaultActionFixedResponse {
+class const ListenerDefaultActionFixedResponse({
   /// Content type. Valid values are `text/plain`, `text/css`, `text/html`, `application/javascript` and `application/json`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> contentType;
+  required final pulumi.Input<String> contentType,
+
   /// Message body.
-  final pulumi.Input<String?>? messageBody;
+  final pulumi.Input<String?>? messageBody,
+
   /// HTTP response code. Valid values are `2XX`, `4XX`, or `5XX`.
-  final pulumi.Input<String?>? statusCode;
-
-  /// Creates a new [ListenerDefaultActionFixedResponse].
-  /// [contentType] Content type. Valid values are `text/plain`, `text/css`, `text/html`, `application/javascript` and `application/json`.
-  /// [messageBody] Message body.
-  /// [statusCode] HTTP response code. Valid values are `2XX`, `4XX`, or `5XX`.
-  const ListenerDefaultActionFixedResponse({
-    required this.contentType,
-    this.messageBody,
-    this.statusCode,
-  });
-
+  final pulumi.Input<String?>? statusCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': contentType,
@@ -30,11 +22,17 @@ class ListenerDefaultActionFixedResponse {
     };
   }
 
-  factory ListenerDefaultActionFixedResponse.fromMap(Map<String, dynamic> map) {
-    return ListenerDefaultActionFixedResponse(
-      contentType: pulumi.Input.fromValue(map['contentType'] as String),
-      messageBody: (() { final guardedValue = map['messageBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusCode: (() { final guardedValue = map['statusCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeInput(map['contentType'], pulumi.decodeString),
+      messageBody: pulumi.decodeOptionalInput(
+        map['messageBody'],
+        pulumi.decodeString,
+      ),
+      statusCode: pulumi.decodeOptionalInput(
+        map['statusCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

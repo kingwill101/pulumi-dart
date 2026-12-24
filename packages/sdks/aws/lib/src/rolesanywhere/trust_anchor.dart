@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trust_anchor_args.dart';
 import 'trust_anchor_notification_setting.dart';
 import 'trust_anchor_source.dart';
@@ -427,15 +428,21 @@ import 'trust_anchor_state.dart';
 class TrustAnchor extends pulumi.CustomResource {
   /// ARN of the Trust Anchor
   late final pulumi.Output<String> arn;
+
   /// Whether or not the Trust Anchor should be enabled.
   late final pulumi.Output<bool> enabled;
+
   /// The name of the Trust Anchor.
   late final pulumi.Output<String> name;
-  late final pulumi.Output<List<TrustAnchorNotificationSetting>> notificationSettings;
+  late final pulumi.Output<List<TrustAnchorNotificationSetting>>
+  notificationSettings;
+
   /// The source of trust, documented below
   late final pulumi.Output<TrustAnchorSource> source;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -448,18 +455,43 @@ class TrustAnchor extends pulumi.CustomResource {
     TrustAnchorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rolesanywhere/trustAnchor:TrustAnchor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rolesanywhere/trustAnchor:TrustAnchor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool>('enabled');
     this.name = registerOutput<String>('name');
-    notificationSettings = registerOutput<List<TrustAnchorNotificationSetting>>('notificationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrustAnchorNotificationSetting>(guardedValue, (value) => TrustAnchorNotificationSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    source = registerOutput<TrustAnchorSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustAnchorSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notificationSettings = registerOutput<List<TrustAnchorNotificationSetting>>(
+      'notificationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrustAnchorNotificationSetting.fromMap,
+        ),
+      ),
+    );
+    source = registerOutput<TrustAnchorSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustAnchorSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [TrustAnchor] resource's state with the given [name] and [id].
@@ -481,18 +513,43 @@ class TrustAnchor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rolesanywhere/trustAnchor:TrustAnchor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rolesanywhere/trustAnchor:TrustAnchor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool>('enabled');
     this.name = registerOutput<String>('name');
-    notificationSettings = registerOutput<List<TrustAnchorNotificationSetting>>('notificationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrustAnchorNotificationSetting>(guardedValue, (value) => TrustAnchorNotificationSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    source = registerOutput<TrustAnchorSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustAnchorSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    notificationSettings = registerOutput<List<TrustAnchorNotificationSetting>>(
+      'notificationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrustAnchorNotificationSetting.fromMap,
+        ),
+      ),
+    );
+    source = registerOutput<TrustAnchorSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustAnchorSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TrustAnchor] resource.
@@ -506,10 +563,35 @@ class TrustAnchor extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool>('enabled');
-    this.name = registerOutput<String>('name');
-    notificationSettings = registerOutput<List<TrustAnchorNotificationSetting>>('notificationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrustAnchorNotificationSetting>(guardedValue, (value) => TrustAnchorNotificationSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    source = registerOutput<TrustAnchorSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TrustAnchorSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    notificationSettings = registerOutput<List<TrustAnchorNotificationSetting>>(
+      'notificationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrustAnchorNotificationSetting.fromMap,
+        ),
+      ),
+    );
+    source = registerOutput<TrustAnchorSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TrustAnchorSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

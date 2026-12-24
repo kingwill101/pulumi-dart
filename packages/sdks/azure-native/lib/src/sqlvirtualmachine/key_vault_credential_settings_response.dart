@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configure your SQL virtual machine to be able to connect to the Azure Key Vault service.
-class KeyVaultCredentialSettingsResponse {
+class const KeyVaultCredentialSettingsResponse({
   /// Azure Key Vault url.
-  final pulumi.Input<String?>? azureKeyVaultUrl;
+  final pulumi.Input<String?>? azureKeyVaultUrl,
+
   /// Credential name.
-  final pulumi.Input<String?>? credentialName;
+  final pulumi.Input<String?>? credentialName,
+
   /// Enable or disable key vault credential setting.
-  final pulumi.Input<bool?>? enable;
+  final pulumi.Input<bool?>? enable,
+
   /// Service principal name to access key vault.
-  final pulumi.Input<String?>? servicePrincipalName;
-
-  /// Creates a new [KeyVaultCredentialSettingsResponse].
-  /// [azureKeyVaultUrl] Azure Key Vault url.
-  /// [credentialName] Credential name.
-  /// [enable] Enable or disable key vault credential setting.
-  /// [servicePrincipalName] Service principal name to access key vault.
-  const KeyVaultCredentialSettingsResponse({
-    this.azureKeyVaultUrl,
-    this.credentialName,
-    this.enable,
-    this.servicePrincipalName,
-  });
-
+  final pulumi.Input<String?>? servicePrincipalName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureKeyVaultUrl': ?azureKeyVaultUrl,
@@ -34,12 +25,21 @@ class KeyVaultCredentialSettingsResponse {
     };
   }
 
-  factory KeyVaultCredentialSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultCredentialSettingsResponse(
-      azureKeyVaultUrl: (() { final guardedValue = map['azureKeyVaultUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      credentialName: (() { final guardedValue = map['credentialName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      servicePrincipalName: (() { final guardedValue = map['servicePrincipalName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureKeyVaultUrl: pulumi.decodeOptionalInput(
+        map['azureKeyVaultUrl'],
+        pulumi.decodeString,
+      ),
+      credentialName: pulumi.decodeOptionalInput(
+        map['credentialName'],
+        pulumi.decodeString,
+      ),
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
+      servicePrincipalName: pulumi.decodeOptionalInput(
+        map['servicePrincipalName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

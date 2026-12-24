@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// the criteria operator.
-enum Operator implements pulumi.PulumiEnum<String> {
+enum Operator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEquals("Equals"),
   valueGreaterThan("GreaterThan"),
   valueGreaterThanOrEqual("GreaterThanOrEqual"),
   valueLessThan("LessThan"),
   valueLessThanOrEqual("LessThanOrEqual");
 
-  const Operator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Operator fromValue(String value) {
-    for (final item in Operator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Operator value: $value');
-  }
+  static Operator fromValue(String value) => switch (value) {
+    "Equals" => .valueEquals,
+    "GreaterThan" => .valueGreaterThan,
+    "GreaterThanOrEqual" => .valueGreaterThanOrEqual,
+    "LessThan" => .valueLessThan,
+    "LessThanOrEqual" => .valueLessThanOrEqual,
+    _ => throw ArgumentError('Unknown Operator value: $value'),
+  };
 }

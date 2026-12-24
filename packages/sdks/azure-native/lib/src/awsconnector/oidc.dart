@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of OIDC
-class OIDC {
+class const OIDC({
   /// &lt;p&gt;The issuer URL for the OIDC identity provider.&lt;/p&gt;
-  final pulumi.Input<String?>? issuer;
-
-  /// Creates a new [OIDC].
-  /// [issuer] &lt;p&gt;The issuer URL for the OIDC identity provider.&lt;/p&gt;
-  const OIDC({
-    this.issuer,
-  });
-
+  final pulumi.Input<String?>? issuer,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'issuer': ?issuer,
-    };
+    return <String, dynamic>{'issuer': ?issuer};
   }
 
-  factory OIDC.fromMap(Map<String, dynamic> map) {
-    return OIDC(
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
     );
   }
 }

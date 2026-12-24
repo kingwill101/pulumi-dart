@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'receipt_rule_add_header_action.dart';
 import 'receipt_rule_args.dart';
 import 'receipt_rule_bounce_action.dart';
@@ -243,36 +244,51 @@ import 'receipt_rule_workmail_action.dart';
 class ReceiptRule extends pulumi.CustomResource {
   /// Configuration block for adding a header to received emails. Detailed below.
   late final pulumi.Output<List<ReceiptRuleAddHeaderAction>?> addHeaderActions;
+
   /// Name of the rule to place this rule after.
   late final pulumi.Output<String?> after;
+
   /// SES receipt rule ARN.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for rejecting received emails. Detailed below.
   late final pulumi.Output<List<ReceiptRuleBounceAction>?> bounceActions;
+
   /// If true, the rule will be enabled.
   late final pulumi.Output<bool?> enabled;
+
   /// Configuration block for calling an AWS Lambda function. Detailed below.
   late final pulumi.Output<List<ReceiptRuleLambdaAction>?> lambdaActions;
+
   /// Name of the rule.
   late final pulumi.Output<String> name;
+
   /// List of email addresses.
   late final pulumi.Output<List<String>?> recipients;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Name of the rule set.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> ruleSetName;
+
   /// Configuration block for storing received emails in an S3 bucket. Detailed below.
   late final pulumi.Output<List<ReceiptRuleS3Action>?> s3Actions;
+
   /// If true, incoming emails will be scanned for spam and viruses.
   late final pulumi.Output<bool?> scanEnabled;
+
   /// Configuration block for publishing to an SNS topic. Detailed below.
   late final pulumi.Output<List<ReceiptRuleSnsAction>?> snsActions;
+
   /// Configuration block for terminating the evaluation of the receipt rule set. Detailed below.
   late final pulumi.Output<List<ReceiptRuleStopAction>?> stopActions;
+
   /// `Require` or `Optional`.
   late final pulumi.Output<String> tlsPolicy;
+
   /// Configuration block for calling Amazon WorkMail. Detailed below.
   late final pulumi.Output<List<ReceiptRuleWorkmailAction>?> workmailActions;
 
@@ -285,27 +301,80 @@ class ReceiptRule extends pulumi.CustomResource {
     ReceiptRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/receiptRule:ReceiptRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    addHeaderActions = registerOutput<List<ReceiptRuleAddHeaderAction>?>('addHeaderActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleAddHeaderAction>(guardedValue, (value) => ReceiptRuleAddHeaderAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ses/receiptRule:ReceiptRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    addHeaderActions = registerOutput<List<ReceiptRuleAddHeaderAction>?>(
+      'addHeaderActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleAddHeaderAction.fromMap),
+      ),
+    );
     after = registerOutput<String?>('after');
     arn = registerOutput<String>('arn');
-    bounceActions = registerOutput<List<ReceiptRuleBounceAction>?>('bounceActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleBounceAction>(guardedValue, (value) => ReceiptRuleBounceAction.fromMap((value as Map).cast<String, dynamic>())); });
+    bounceActions = registerOutput<List<ReceiptRuleBounceAction>?>(
+      'bounceActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleBounceAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    lambdaActions = registerOutput<List<ReceiptRuleLambdaAction>?>('lambdaActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleLambdaAction>(guardedValue, (value) => ReceiptRuleLambdaAction.fromMap((value as Map).cast<String, dynamic>())); });
+    lambdaActions = registerOutput<List<ReceiptRuleLambdaAction>?>(
+      'lambdaActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleLambdaAction.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    recipients = registerOutput<List<String>?>('recipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    recipients = registerOutput<List<String>?>(
+      'recipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     ruleSetName = registerOutput<String>('ruleSetName');
-    s3Actions = registerOutput<List<ReceiptRuleS3Action>?>('s3Actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleS3Action>(guardedValue, (value) => ReceiptRuleS3Action.fromMap((value as Map).cast<String, dynamic>())); });
+    s3Actions = registerOutput<List<ReceiptRuleS3Action>?>(
+      's3Actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReceiptRuleS3Action.fromMap),
+      ),
+    );
     scanEnabled = registerOutput<bool?>('scanEnabled');
-    snsActions = registerOutput<List<ReceiptRuleSnsAction>?>('snsActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleSnsAction>(guardedValue, (value) => ReceiptRuleSnsAction.fromMap((value as Map).cast<String, dynamic>())); });
-    stopActions = registerOutput<List<ReceiptRuleStopAction>?>('stopActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleStopAction>(guardedValue, (value) => ReceiptRuleStopAction.fromMap((value as Map).cast<String, dynamic>())); });
+    snsActions = registerOutput<List<ReceiptRuleSnsAction>?>(
+      'snsActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReceiptRuleSnsAction.fromMap),
+      ),
+    );
+    stopActions = registerOutput<List<ReceiptRuleStopAction>?>(
+      'stopActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleStopAction.fromMap),
+      ),
+    );
     tlsPolicy = registerOutput<String>('tlsPolicy');
-    workmailActions = registerOutput<List<ReceiptRuleWorkmailAction>?>('workmailActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleWorkmailAction>(guardedValue, (value) => ReceiptRuleWorkmailAction.fromMap((value as Map).cast<String, dynamic>())); });
+    workmailActions = registerOutput<List<ReceiptRuleWorkmailAction>?>(
+      'workmailActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleWorkmailAction.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ReceiptRule] resource's state with the given [name] and [id].
@@ -327,27 +396,80 @@ class ReceiptRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/receiptRule:ReceiptRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addHeaderActions = registerOutput<List<ReceiptRuleAddHeaderAction>?>('addHeaderActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleAddHeaderAction>(guardedValue, (value) => ReceiptRuleAddHeaderAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:ses/receiptRule:ReceiptRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addHeaderActions = registerOutput<List<ReceiptRuleAddHeaderAction>?>(
+      'addHeaderActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleAddHeaderAction.fromMap),
+      ),
+    );
     after = registerOutput<String?>('after');
     arn = registerOutput<String>('arn');
-    bounceActions = registerOutput<List<ReceiptRuleBounceAction>?>('bounceActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleBounceAction>(guardedValue, (value) => ReceiptRuleBounceAction.fromMap((value as Map).cast<String, dynamic>())); });
+    bounceActions = registerOutput<List<ReceiptRuleBounceAction>?>(
+      'bounceActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleBounceAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    lambdaActions = registerOutput<List<ReceiptRuleLambdaAction>?>('lambdaActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleLambdaAction>(guardedValue, (value) => ReceiptRuleLambdaAction.fromMap((value as Map).cast<String, dynamic>())); });
+    lambdaActions = registerOutput<List<ReceiptRuleLambdaAction>?>(
+      'lambdaActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleLambdaAction.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    recipients = registerOutput<List<String>?>('recipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    recipients = registerOutput<List<String>?>(
+      'recipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     ruleSetName = registerOutput<String>('ruleSetName');
-    s3Actions = registerOutput<List<ReceiptRuleS3Action>?>('s3Actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleS3Action>(guardedValue, (value) => ReceiptRuleS3Action.fromMap((value as Map).cast<String, dynamic>())); });
+    s3Actions = registerOutput<List<ReceiptRuleS3Action>?>(
+      's3Actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReceiptRuleS3Action.fromMap),
+      ),
+    );
     scanEnabled = registerOutput<bool?>('scanEnabled');
-    snsActions = registerOutput<List<ReceiptRuleSnsAction>?>('snsActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleSnsAction>(guardedValue, (value) => ReceiptRuleSnsAction.fromMap((value as Map).cast<String, dynamic>())); });
-    stopActions = registerOutput<List<ReceiptRuleStopAction>?>('stopActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleStopAction>(guardedValue, (value) => ReceiptRuleStopAction.fromMap((value as Map).cast<String, dynamic>())); });
+    snsActions = registerOutput<List<ReceiptRuleSnsAction>?>(
+      'snsActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReceiptRuleSnsAction.fromMap),
+      ),
+    );
+    stopActions = registerOutput<List<ReceiptRuleStopAction>?>(
+      'stopActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleStopAction.fromMap),
+      ),
+    );
     tlsPolicy = registerOutput<String>('tlsPolicy');
-    workmailActions = registerOutput<List<ReceiptRuleWorkmailAction>?>('workmailActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleWorkmailAction>(guardedValue, (value) => ReceiptRuleWorkmailAction.fromMap((value as Map).cast<String, dynamic>())); });
+    workmailActions = registerOutput<List<ReceiptRuleWorkmailAction>?>(
+      'workmailActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleWorkmailAction.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ReceiptRule] resource.
@@ -359,21 +481,74 @@ class ReceiptRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addHeaderActions = registerOutput<List<ReceiptRuleAddHeaderAction>?>('addHeaderActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleAddHeaderAction>(guardedValue, (value) => ReceiptRuleAddHeaderAction.fromMap((value as Map).cast<String, dynamic>())); });
+    addHeaderActions = registerOutput<List<ReceiptRuleAddHeaderAction>?>(
+      'addHeaderActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleAddHeaderAction.fromMap),
+      ),
+    );
     after = registerOutput<String?>('after');
     arn = registerOutput<String>('arn');
-    bounceActions = registerOutput<List<ReceiptRuleBounceAction>?>('bounceActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleBounceAction>(guardedValue, (value) => ReceiptRuleBounceAction.fromMap((value as Map).cast<String, dynamic>())); });
+    bounceActions = registerOutput<List<ReceiptRuleBounceAction>?>(
+      'bounceActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleBounceAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    lambdaActions = registerOutput<List<ReceiptRuleLambdaAction>?>('lambdaActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleLambdaAction>(guardedValue, (value) => ReceiptRuleLambdaAction.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    recipients = registerOutput<List<String>?>('recipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    lambdaActions = registerOutput<List<ReceiptRuleLambdaAction>?>(
+      'lambdaActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleLambdaAction.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    recipients = registerOutput<List<String>?>(
+      'recipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
     ruleSetName = registerOutput<String>('ruleSetName');
-    s3Actions = registerOutput<List<ReceiptRuleS3Action>?>('s3Actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleS3Action>(guardedValue, (value) => ReceiptRuleS3Action.fromMap((value as Map).cast<String, dynamic>())); });
+    s3Actions = registerOutput<List<ReceiptRuleS3Action>?>(
+      's3Actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReceiptRuleS3Action.fromMap),
+      ),
+    );
     scanEnabled = registerOutput<bool?>('scanEnabled');
-    snsActions = registerOutput<List<ReceiptRuleSnsAction>?>('snsActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleSnsAction>(guardedValue, (value) => ReceiptRuleSnsAction.fromMap((value as Map).cast<String, dynamic>())); });
-    stopActions = registerOutput<List<ReceiptRuleStopAction>?>('stopActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleStopAction>(guardedValue, (value) => ReceiptRuleStopAction.fromMap((value as Map).cast<String, dynamic>())); });
+    snsActions = registerOutput<List<ReceiptRuleSnsAction>?>(
+      'snsActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReceiptRuleSnsAction.fromMap),
+      ),
+    );
+    stopActions = registerOutput<List<ReceiptRuleStopAction>?>(
+      'stopActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleStopAction.fromMap),
+      ),
+    );
     tlsPolicy = registerOutput<String>('tlsPolicy');
-    workmailActions = registerOutput<List<ReceiptRuleWorkmailAction>?>('workmailActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReceiptRuleWorkmailAction>(guardedValue, (value) => ReceiptRuleWorkmailAction.fromMap((value as Map).cast<String, dynamic>())); });
+    workmailActions = registerOutput<List<ReceiptRuleWorkmailAction>?>(
+      'workmailActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReceiptRuleWorkmailAction.fromMap),
+      ),
+    );
   }
 }

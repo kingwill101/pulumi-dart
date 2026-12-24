@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A message representing a parameter to be tuned. Contains the name of the parameter and the suggested value to use for this trial.
-class GoogleCloudMlV1TrialParameter {
+class const GoogleCloudMlV1TrialParameter({
   /// Must be set if ParameterType is DOUBLE or DISCRETE.
-  final pulumi.Input<double?>? floatValue;
+  final pulumi.Input<double?>? floatValue,
+
   /// Must be set if ParameterType is INTEGER
-  final pulumi.Input<String?>? intValue;
+  final pulumi.Input<String?>? intValue,
+
   /// The name of the parameter.
-  final pulumi.Input<String?>? parameter;
+  final pulumi.Input<String?>? parameter,
+
   /// Must be set if ParameterTypeis CATEGORICAL
-  final pulumi.Input<String?>? stringValue;
-
-  /// Creates a new [GoogleCloudMlV1TrialParameter].
-  /// [floatValue] Must be set if ParameterType is DOUBLE or DISCRETE.
-  /// [intValue] Must be set if ParameterType is INTEGER
-  /// [parameter] The name of the parameter.
-  /// [stringValue] Must be set if ParameterTypeis CATEGORICAL
-  const GoogleCloudMlV1TrialParameter({
-    this.floatValue,
-    this.intValue,
-    this.parameter,
-    this.stringValue,
-  });
-
+  final pulumi.Input<String?>? stringValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'floatValue': ?floatValue,
@@ -34,12 +25,24 @@ class GoogleCloudMlV1TrialParameter {
     };
   }
 
-  factory GoogleCloudMlV1TrialParameter.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudMlV1TrialParameter(
-      floatValue: (() { final guardedValue = map['floatValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      intValue: (() { final guardedValue = map['intValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameter: (() { final guardedValue = map['parameter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stringValue: (() { final guardedValue = map['stringValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      floatValue: pulumi.decodeOptionalInput(
+        map['floatValue'],
+        pulumi.decodeNumber,
+      ),
+      intValue: pulumi.decodeOptionalInput(
+        map['intValue'],
+        pulumi.decodeString,
+      ),
+      parameter: pulumi.decodeOptionalInput(
+        map['parameter'],
+        pulumi.decodeString,
+      ),
+      stringValue: pulumi.decodeOptionalInput(
+        map['stringValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

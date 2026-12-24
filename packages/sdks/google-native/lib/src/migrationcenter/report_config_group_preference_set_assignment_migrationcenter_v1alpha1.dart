@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a combination of a group with a preference set.
-class ReportConfigGroupPreferenceSetAssignmentMigrationcenterV1alpha1 {
+class const ReportConfigGroupPreferenceSetAssignmentMigrationcenterV1alpha1({
   /// Name of the group.
-  final pulumi.Input<String> group;
+  required final pulumi.Input<String> group,
+
   /// Name of the Preference Set.
-  final pulumi.Input<String> preferenceSet;
-
-  /// Creates a new [ReportConfigGroupPreferenceSetAssignmentMigrationcenterV1alpha1].
-  /// [group] Name of the group.
-  /// [preferenceSet] Name of the Preference Set.
-  const ReportConfigGroupPreferenceSetAssignmentMigrationcenterV1alpha1({
-    required this.group,
-    required this.preferenceSet,
-  });
-
+  required final pulumi.Input<String> preferenceSet,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'group': group,
-      'preferenceSet': preferenceSet,
-    };
+    return <String, dynamic>{'group': group, 'preferenceSet': preferenceSet};
   }
 
-  factory ReportConfigGroupPreferenceSetAssignmentMigrationcenterV1alpha1.fromMap(Map<String, dynamic> map) {
-    return ReportConfigGroupPreferenceSetAssignmentMigrationcenterV1alpha1(
-      group: pulumi.Input.fromValue(map['group'] as String),
-      preferenceSet: pulumi.Input.fromValue(map['preferenceSet'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      group: pulumi.decodeInput(map['group'], pulumi.decodeString),
+      preferenceSet: pulumi.decodeInput(
+        map['preferenceSet'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

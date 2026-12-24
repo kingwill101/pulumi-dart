@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiTagDescription.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_api_tag_description_args_doc}
-class GetApiTagDescriptionArgs {
+class const GetApiTagDescriptionArgs({
   /// API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Tag description identifier. Used when creating tagDescription for API/Tag association. Based on API and Tag names.
-  final pulumi.Input<String> tagDescriptionId;
-
-  /// Creates a new [GetApiTagDescriptionArgs].
-  /// [apiId] API revision identifier. Must be unique in the current API Management service instance. Non-current revision has ;rev=n as a suffix where n is the revision number.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [tagDescriptionId] Tag description identifier. Used when creating tagDescription for API/Tag association. Based on API and Tag names.
-  const GetApiTagDescriptionArgs({
-    required this.apiId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.tagDescriptionId,
-  });
-
+  required final pulumi.Input<String> tagDescriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -37,12 +28,18 @@ class GetApiTagDescriptionArgs {
     };
   }
 
-  factory GetApiTagDescriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiTagDescriptionArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      tagDescriptionId: pulumi.Input.fromValue(map['tagDescriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      tagDescriptionId: pulumi.decodeInput(
+        map['tagDescriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

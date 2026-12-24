@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigLinuxNodeConfigNodeKernelModuleLoading {
+class const GetClusterNodeConfigLinuxNodeConfigNodeKernelModuleLoading({
   /// The policy for kernel module loading.
-  final pulumi.Input<String> policy;
-
-  /// Creates a new [GetClusterNodeConfigLinuxNodeConfigNodeKernelModuleLoading].
-  /// [policy] The policy for kernel module loading.
-  const GetClusterNodeConfigLinuxNodeConfigNodeKernelModuleLoading({
-    required this.policy,
-  });
-
+  required final pulumi.Input<String> policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policy': policy,
-    };
+    return <String, dynamic>{'policy': policy};
   }
 
-  factory GetClusterNodeConfigLinuxNodeConfigNodeKernelModuleLoading.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigLinuxNodeConfigNodeKernelModuleLoading(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(policy: pulumi.decodeInput(map['policy'], pulumi.decodeString));
   }
 }

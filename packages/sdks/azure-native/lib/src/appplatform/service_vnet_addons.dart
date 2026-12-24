@@ -6,16 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ServiceVNetAddons {
   /// Indicates whether the data plane components(log stream, app connect, remote debugging) in vnet injection instance could be accessed from internet.
   final pulumi.Input<bool?>? dataPlanePublicEndpoint;
+
   /// Indicates whether the log stream in vnet injection instance could be accessed from internet.
   final pulumi.Input<bool?>? logStreamPublicEndpoint;
 
   /// Creates a new [ServiceVNetAddons].
   /// [dataPlanePublicEndpoint] Indicates whether the data plane components(log stream, app connect, remote debugging) in vnet injection instance could be accessed from internet.
   /// [logStreamPublicEndpoint] Indicates whether the log stream in vnet injection instance could be accessed from internet.
-  ServiceVNetAddons({
+  new({
     pulumi.Input<bool?>? dataPlanePublicEndpoint,
     pulumi.Input<bool?>? logStreamPublicEndpoint,
-  }) : dataPlanePublicEndpoint = dataPlanePublicEndpoint ?? pulumi.Input.fromValue(false), logStreamPublicEndpoint = logStreamPublicEndpoint ?? pulumi.Input.fromValue(false);
+  }) : dataPlanePublicEndpoint =
+           dataPlanePublicEndpoint ?? pulumi.Input.fromValue(false),
+       logStreamPublicEndpoint =
+           logStreamPublicEndpoint ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +28,16 @@ class ServiceVNetAddons {
     };
   }
 
-  factory ServiceVNetAddons.fromMap(Map<String, dynamic> map) {
-    return ServiceVNetAddons(
-      dataPlanePublicEndpoint: (() { final guardedValue = map['dataPlanePublicEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logStreamPublicEndpoint: (() { final guardedValue = map['logStreamPublicEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPlanePublicEndpoint: pulumi.decodeOptionalInput(
+        map['dataPlanePublicEndpoint'],
+        pulumi.decodeBool,
+      ),
+      logStreamPublicEndpoint: pulumi.decodeOptionalInput(
+        map['logStreamPublicEndpoint'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

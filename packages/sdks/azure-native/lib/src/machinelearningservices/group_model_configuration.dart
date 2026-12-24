@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model configuration options.
-class GroupModelConfiguration {
+class const GroupModelConfiguration({
   /// The URI path to the model.
-  final pulumi.Input<String?>? modelId;
-
-  /// Creates a new [GroupModelConfiguration].
-  /// [modelId] The URI path to the model.
-  const GroupModelConfiguration({
-    this.modelId,
-  });
-
+  final pulumi.Input<String?>? modelId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'modelId': ?modelId,
-    };
+    return <String, dynamic>{'modelId': ?modelId};
   }
 
-  factory GroupModelConfiguration.fromMap(Map<String, dynamic> map) {
-    return GroupModelConfiguration(
-      modelId: (() { final guardedValue = map['modelId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelId: pulumi.decodeOptionalInput(map['modelId'], pulumi.decodeString),
     );
   }
 }

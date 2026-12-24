@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'byte_match_set_args.dart';
 import 'byte_match_set_byte_match_tuple.dart';
 import 'byte_match_set_state.dart';
@@ -192,8 +193,10 @@ import 'byte_match_set_state.dart';
 class ByteMatchSet extends pulumi.CustomResource {
   /// ARN of the Byte Match Set.
   late final pulumi.Output<String> arn;
+
   /// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
   late final pulumi.Output<List<ByteMatchSetByteMatchTuple>?> byteMatchTuples;
+
   /// Name or description of the Byte Match Set.
   late final pulumi.Output<String> name;
 
@@ -206,13 +209,20 @@ class ByteMatchSet extends pulumi.CustomResource {
     ByteMatchSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/byteMatchSet:ByteMatchSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:waf/byteMatchSet:ByteMatchSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>('byteMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ByteMatchSetByteMatchTuple>(guardedValue, (value) => ByteMatchSetByteMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>(
+      'byteMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ByteMatchSetByteMatchTuple.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -235,13 +245,20 @@ class ByteMatchSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:waf/byteMatchSet:ByteMatchSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:waf/byteMatchSet:ByteMatchSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>('byteMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ByteMatchSetByteMatchTuple>(guardedValue, (value) => ByteMatchSetByteMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>(
+      'byteMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ByteMatchSetByteMatchTuple.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -255,7 +272,14 @@ class ByteMatchSet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>('byteMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ByteMatchSetByteMatchTuple>(guardedValue, (value) => ByteMatchSetByteMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>(
+      'byteMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ByteMatchSetByteMatchTuple.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'membership_args.dart';
 import 'membership_authority.dart';
 import 'membership_endpoint.dart';
@@ -756,6 +757,7 @@ class Membership extends pulumi.CustomResource {
   /// https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity
   /// Structure is documented below.
   late final pulumi.Output<MembershipAuthority?> authority;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -763,26 +765,34 @@ class Membership extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// If this Membership is a Kubernetes API server hosted on GKE, this is a self link to its GCP resource.
   /// Structure is documented below.
   late final pulumi.Output<MembershipEndpoint?> endpoint;
+
   /// Labels to apply to this membership.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Location of the membership.
   /// The default value is `global`.
   late final pulumi.Output<String?> location;
+
   /// The client-provided identifier of the membership.
   late final pulumi.Output<String> membershipId;
+
   /// The unique identifier of the membership.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
@@ -796,22 +806,50 @@ class Membership extends pulumi.CustomResource {
     MembershipArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/membership:Membership',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    authority = registerOutput<MembershipAuthority?>('authority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MembershipAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gkehub/membership:Membership',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    authority = registerOutput<MembershipAuthority?>(
+      'authority',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MembershipAuthority.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    endpoint = registerOutput<MembershipEndpoint?>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MembershipEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    endpoint = registerOutput<MembershipEndpoint?>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MembershipEndpoint.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     membershipId = registerOutput<String>('membershipId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 
   /// Gets an existing [Membership] resource's state with the given [name] and [id].
@@ -833,21 +871,49 @@ class Membership extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/membership:Membership',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authority = registerOutput<MembershipAuthority?>('authority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MembershipAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gkehub/membership:Membership',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authority = registerOutput<MembershipAuthority?>(
+      'authority',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MembershipAuthority.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    endpoint = registerOutput<MembershipEndpoint?>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MembershipEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    endpoint = registerOutput<MembershipEndpoint?>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MembershipEndpoint.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     membershipId = registerOutput<String>('membershipId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 
   /// Creates a typed reference to an existing [Membership] resource.
@@ -857,18 +923,46 @@ class Membership extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    authority = registerOutput<MembershipAuthority?>('authority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MembershipAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authority = registerOutput<MembershipAuthority?>(
+      'authority',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MembershipAuthority.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    endpoint = registerOutput<MembershipEndpoint?>('endpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MembershipEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    endpoint = registerOutput<MembershipEndpoint?>(
+      'endpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MembershipEndpoint.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     membershipId = registerOutput<String>('membershipId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 }

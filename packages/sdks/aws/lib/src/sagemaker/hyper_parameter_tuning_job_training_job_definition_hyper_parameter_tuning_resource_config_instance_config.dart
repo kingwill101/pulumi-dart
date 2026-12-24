@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceConfigInstanceConfig {
+class const HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceConfigInstanceConfig({
   /// Number of instances.
-  final pulumi.Input<int?>? instanceCount;
+  final pulumi.Input<int?>? instanceCount,
+
   /// Instance type.
-  final pulumi.Input<String?>? instanceType;
+  final pulumi.Input<String?>? instanceType,
+
   /// Volume size in GB.
-  final pulumi.Input<int?>? volumeSizeInGb;
-
-  /// Creates a new [HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceConfigInstanceConfig].
-  /// [instanceCount] Number of instances.
-  /// [instanceType] Instance type.
-  /// [volumeSizeInGb] Volume size in GB.
-  const HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceConfigInstanceConfig({
-    this.instanceCount,
-    this.instanceType,
-    this.volumeSizeInGb,
-  });
-
+  final pulumi.Input<int?>? volumeSizeInGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceCount': ?instanceCount,
@@ -28,11 +20,20 @@ class HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceCo
     };
   }
 
-  factory HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceConfigInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return HyperParameterTuningJobTrainingJobDefinitionHyperParameterTuningResourceConfigInstanceConfig(
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      volumeSizeInGb: (() { final guardedValue = map['volumeSizeInGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      volumeSizeInGb: pulumi.decodeOptionalInput(
+        map['volumeSizeInGb'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

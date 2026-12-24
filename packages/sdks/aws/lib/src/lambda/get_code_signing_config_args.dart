@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCodeSigningConfig.
 /// {@endtemplate}
 /// {@macro pulumi_lambda_get_code_signing_config_get_code_signing_config_args_doc}
-class GetCodeSigningConfigArgs {
+class const GetCodeSigningConfigArgs({
   /// ARN of the code signing configuration.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetCodeSigningConfigArgs].
-  /// [arn] ARN of the code signing configuration.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetCodeSigningConfigArgs({
-    required this.arn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'arn': arn, 'region': ?region};
   }
 
-  factory GetCodeSigningConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetCodeSigningConfigArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

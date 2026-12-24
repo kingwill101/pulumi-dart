@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'activity_log_alert_action.dart';
 import 'activity_log_alert_args.dart';
 import 'activity_log_alert_criteria.dart';
@@ -428,20 +429,28 @@ import 'activity_log_alert_state.dart';
 class ActivityLogAlert extends pulumi.CustomResource {
   /// One or more `action` blocks as defined below.
   late final pulumi.Output<List<ActivityLogAlertAction>?> actions;
+
   /// A `criteria` block as defined below.
   late final pulumi.Output<ActivityLogAlertCriteria> criteria;
+
   /// The description of this activity log alert.
   late final pulumi.Output<String?> description;
+
   /// Should this Activity Log Alert be enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The Azure Region where the activity log alert rule should exist. Possible values are `global`, `westeurope`, `northeurope`, and `eastus2euap`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the activity log alert. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the activity log alert instance. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Scope at which the Activity Log should be applied. A list of strings which could be a resource group , or a subscription, or a resource ID (such as a Storage Account).
   late final pulumi.Output<List<String>> scopes;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -454,20 +463,43 @@ class ActivityLogAlert extends pulumi.CustomResource {
     ActivityLogAlertArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/activityLogAlert:ActivityLogAlert',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    actions = registerOutput<List<ActivityLogAlertAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivityLogAlertAction>(guardedValue, (value) => ActivityLogAlertAction.fromMap((value as Map).cast<String, dynamic>())); });
-    criteria = registerOutput<ActivityLogAlertCriteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActivityLogAlertCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:monitoring/activityLogAlert:ActivityLogAlert',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    actions = registerOutput<List<ActivityLogAlertAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActivityLogAlertAction.fromMap),
+      ),
+    );
+    criteria = registerOutput<ActivityLogAlertCriteria>(
+      'criteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActivityLogAlertCriteria.fromMap),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool?>('enabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ActivityLogAlert] resource's state with the given [name] and [id].
@@ -489,20 +521,43 @@ class ActivityLogAlert extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/activityLogAlert:ActivityLogAlert',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<ActivityLogAlertAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivityLogAlertAction>(guardedValue, (value) => ActivityLogAlertAction.fromMap((value as Map).cast<String, dynamic>())); });
-    criteria = registerOutput<ActivityLogAlertCriteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActivityLogAlertCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:monitoring/activityLogAlert:ActivityLogAlert',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<ActivityLogAlertAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActivityLogAlertAction.fromMap),
+      ),
+    );
+    criteria = registerOutput<ActivityLogAlertCriteria>(
+      'criteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActivityLogAlertCriteria.fromMap),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool?>('enabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ActivityLogAlert] resource.
@@ -514,14 +569,37 @@ class ActivityLogAlert extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<ActivityLogAlertAction>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivityLogAlertAction>(guardedValue, (value) => ActivityLogAlertAction.fromMap((value as Map).cast<String, dynamic>())); });
-    criteria = registerOutput<ActivityLogAlertCriteria>('criteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ActivityLogAlertCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actions = registerOutput<List<ActivityLogAlertAction>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActivityLogAlertAction.fromMap),
+      ),
+    );
+    criteria = registerOutput<ActivityLogAlertCriteria>(
+      'criteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ActivityLogAlertCriteria.fromMap),
+    );
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool?>('enabled');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

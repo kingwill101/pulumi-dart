@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the override action to be applied when rule matches.
-enum ActionType implements pulumi.PulumiEnum<String> {
+enum ActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   allow("Allow"),
   block("Block"),
   log("Log"),
@@ -10,16 +11,14 @@ enum ActionType implements pulumi.PulumiEnum<String> {
   jSChallenge("JSChallenge"),
   cAPTCHA("CAPTCHA");
 
-  const ActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ActionType fromValue(String value) {
-    for (final item in ActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ActionType value: $value');
-  }
+  static ActionType fromValue(String value) => switch (value) {
+    "Allow" => .allow,
+    "Block" => .block,
+    "Log" => .log,
+    "Redirect" => .redirect,
+    "AnomalyScoring" => .anomalyScoring,
+    "JSChallenge" => .jSChallenge,
+    "CAPTCHA" => .cAPTCHA,
+    _ => throw ArgumentError('Unknown ActionType value: $value'),
+  };
 }

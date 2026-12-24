@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getView.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_view_args_doc}
-class GetViewArgs {
+class const GetViewArgs({
   /// View name
-  final pulumi.Input<String> viewName;
-
-  /// Creates a new [GetViewArgs].
-  /// [viewName] View name
-  const GetViewArgs({
-    required this.viewName,
-  });
-
+  required final pulumi.Input<String> viewName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'viewName': viewName,
-    };
+    return <String, dynamic>{'viewName': viewName};
   }
 
-  factory GetViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetViewArgs(
-      viewName: pulumi.Input.fromValue(map['viewName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      viewName: pulumi.decodeInput(map['viewName'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_legacy_flags.dart';
 import 'account_managed_by.dart';
@@ -203,19 +204,26 @@ import 'account_unit.dart';
 class Account extends pulumi.CustomResource {
   /// Timestamp for the creation of the account
   late final pulumi.Output<String> createdOn;
+
   /// Legacy account flags.
   late final pulumi.Output<AccountLegacyFlags> legacyFlags;
+
   /// Parent container details
   late final pulumi.Output<AccountManagedBy> managedBy;
+
   /// Account name, limited to 65 UTF-8 bytes.
   late final pulumi.Output<String> name;
+
   /// Account settings
   late final pulumi.Output<AccountSettings> settings;
+
   /// Set to `true` and omit `unit` to create a standalone Free Account. If provided, this field must be `true`.
   late final pulumi.Output<bool> standalone;
+
   /// the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.
   /// Available values: "standard", "enterprise".
   late final pulumi.Output<String> type;
+
   /// Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/.
   late final pulumi.Output<AccountUnit> unit;
 
@@ -228,19 +236,34 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdOn = registerOutput<String>('createdOn');
-    legacyFlags = registerOutput<AccountLegacyFlags>('legacyFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountLegacyFlags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedBy = registerOutput<AccountManagedBy>('managedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountManagedBy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    legacyFlags = registerOutput<AccountLegacyFlags>(
+      'legacyFlags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountLegacyFlags.fromMap),
+    );
+    managedBy = registerOutput<AccountManagedBy>(
+      'managedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountManagedBy.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    settings = registerOutput<AccountSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<AccountSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSettings.fromMap),
+    );
     standalone = registerOutput<bool>('standalone');
     type = registerOutput<String>('type');
-    unit = registerOutput<AccountUnit>('unit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountUnit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    unit = registerOutput<AccountUnit>(
+      'unit',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountUnit.fromMap),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -262,19 +285,34 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdOn = registerOutput<String>('createdOn');
-    legacyFlags = registerOutput<AccountLegacyFlags>('legacyFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountLegacyFlags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedBy = registerOutput<AccountManagedBy>('managedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountManagedBy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    legacyFlags = registerOutput<AccountLegacyFlags>(
+      'legacyFlags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountLegacyFlags.fromMap),
+    );
+    managedBy = registerOutput<AccountManagedBy>(
+      'managedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountManagedBy.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    settings = registerOutput<AccountSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<AccountSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSettings.fromMap),
+    );
     standalone = registerOutput<bool>('standalone');
     type = registerOutput<String>('type');
-    unit = registerOutput<AccountUnit>('unit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountUnit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    unit = registerOutput<AccountUnit>(
+      'unit',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountUnit.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -287,12 +325,27 @@ class Account extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdOn = registerOutput<String>('createdOn');
-    legacyFlags = registerOutput<AccountLegacyFlags>('legacyFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountLegacyFlags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedBy = registerOutput<AccountManagedBy>('managedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountManagedBy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    settings = registerOutput<AccountSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    legacyFlags = registerOutput<AccountLegacyFlags>(
+      'legacyFlags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountLegacyFlags.fromMap),
+    );
+    managedBy = registerOutput<AccountManagedBy>(
+      'managedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountManagedBy.fromMap),
+    );
+    name = registerOutput<String>('name');
+    settings = registerOutput<AccountSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountSettings.fromMap),
+    );
     standalone = registerOutput<bool>('standalone');
     type = registerOutput<String>('type');
-    unit = registerOutput<AccountUnit>('unit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountUnit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    unit = registerOutput<AccountUnit>(
+      'unit',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountUnit.fromMap),
+    );
   }
 }

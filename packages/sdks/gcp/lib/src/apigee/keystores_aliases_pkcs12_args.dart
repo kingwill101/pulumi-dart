@@ -6,9 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KeystoresAliasesPkcs12.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_keystores_aliases_pkcs12_keystores_aliases_pkcs12_args_doc}
-class KeystoresAliasesPkcs12Args {
+class const KeystoresAliasesPkcs12Args({
   /// Alias Name
-  final pulumi.Input<String> alias;
+  required final pulumi.Input<String> alias,
+
   /// (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -17,40 +18,26 @@ class KeystoresAliasesPkcs12Args {
   /// When set to "DELETE", deleting the resource is allowed.
   ///
   /// - - -
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Environment associated with the alias
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// PKCS12 file content
-  final pulumi.Input<String> file;
+  required final pulumi.Input<String> file,
+
   /// Hash of the pkcs file
-  final pulumi.Input<String> filehash;
+  required final pulumi.Input<String> filehash,
+
   /// Keystore Name
-  final pulumi.Input<String> keystore;
+  required final pulumi.Input<String> keystore,
+
   /// Organization ID associated with the alias, without organization/ prefix
-  final pulumi.Input<String> orgId;
+  required final pulumi.Input<String> orgId,
+
   /// Password for the PKCS12 file if it's encrypted
-  final pulumi.Input<String?>? password;
-
-  /// Creates a new [KeystoresAliasesPkcs12Args].
-  /// [alias] Alias Name
-  /// [deletionPolicy] (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
-  /// [environment] Environment associated with the alias
-  /// [file] PKCS12 file content
-  /// [filehash] Hash of the pkcs file
-  /// [keystore] Keystore Name
-  /// [orgId] Organization ID associated with the alias, without organization/ prefix
-  /// [password] Password for the PKCS12 file if it's encrypted
-  const KeystoresAliasesPkcs12Args({
-    required this.alias,
-    this.deletionPolicy,
-    required this.environment,
-    required this.file,
-    required this.filehash,
-    required this.keystore,
-    required this.orgId,
-    this.password,
-  });
-
+  final pulumi.Input<String?>? password,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': alias,
@@ -64,16 +51,22 @@ class KeystoresAliasesPkcs12Args {
     };
   }
 
-  factory KeystoresAliasesPkcs12Args.fromMap(Map<String, dynamic> map) {
-    return KeystoresAliasesPkcs12Args(
-      alias: pulumi.Input.fromValue(map['alias'] as String),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      file: pulumi.Input.fromValue(map['file'] as String),
-      filehash: pulumi.Input.fromValue(map['filehash'] as String),
-      keystore: pulumi.Input.fromValue(map['keystore'] as String),
-      orgId: pulumi.Input.fromValue(map['orgId'] as String),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeInput(map['alias'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      file: pulumi.decodeInput(map['file'], pulumi.decodeString),
+      filehash: pulumi.decodeInput(map['filehash'], pulumi.decodeString),
+      keystore: pulumi.decodeInput(map['keystore'], pulumi.decodeString),
+      orgId: pulumi.decodeInput(map['orgId'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

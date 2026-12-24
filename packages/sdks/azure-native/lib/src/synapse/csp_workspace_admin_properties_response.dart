@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Initial workspace AAD admin properties for a CSP subscription
-class CspWorkspaceAdminPropertiesResponse {
+class const CspWorkspaceAdminPropertiesResponse({
   /// AAD object ID of initial workspace admin
-  final pulumi.Input<String?>? initialWorkspaceAdminObjectId;
-
-  /// Creates a new [CspWorkspaceAdminPropertiesResponse].
-  /// [initialWorkspaceAdminObjectId] AAD object ID of initial workspace admin
-  const CspWorkspaceAdminPropertiesResponse({
-    this.initialWorkspaceAdminObjectId,
-  });
-
+  final pulumi.Input<String?>? initialWorkspaceAdminObjectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'initialWorkspaceAdminObjectId': ?initialWorkspaceAdminObjectId,
     };
   }
 
-  factory CspWorkspaceAdminPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return CspWorkspaceAdminPropertiesResponse(
-      initialWorkspaceAdminObjectId: (() { final guardedValue = map['initialWorkspaceAdminObjectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      initialWorkspaceAdminObjectId: pulumi.decodeOptionalInput(
+        map['initialWorkspaceAdminObjectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

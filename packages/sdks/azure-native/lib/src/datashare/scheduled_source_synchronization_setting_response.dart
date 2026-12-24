@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A type of synchronization setting based on schedule
-class ScheduledSourceSynchronizationSettingResponse {
+class const ScheduledSourceSynchronizationSettingResponse({
   /// Kind of synchronization setting on share.
   /// Expected value is 'ScheduleBased'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Recurrence Interval
-  final pulumi.Input<String?>? recurrenceInterval;
+  final pulumi.Input<String?>? recurrenceInterval,
+
   /// Synchronization time
-  final pulumi.Input<String?>? synchronizationTime;
-
-  /// Creates a new [ScheduledSourceSynchronizationSettingResponse].
-  /// [kind] Kind of synchronization setting on share.
-  /// [recurrenceInterval] Recurrence Interval
-  /// [synchronizationTime] Synchronization time
-  const ScheduledSourceSynchronizationSettingResponse({
-    required this.kind,
-    this.recurrenceInterval,
-    this.synchronizationTime,
-  });
-
+  final pulumi.Input<String?>? synchronizationTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': kind,
@@ -30,11 +22,17 @@ class ScheduledSourceSynchronizationSettingResponse {
     };
   }
 
-  factory ScheduledSourceSynchronizationSettingResponse.fromMap(Map<String, dynamic> map) {
-    return ScheduledSourceSynchronizationSettingResponse(
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      recurrenceInterval: (() { final guardedValue = map['recurrenceInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synchronizationTime: (() { final guardedValue = map['synchronizationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      recurrenceInterval: pulumi.decodeOptionalInput(
+        map['recurrenceInterval'],
+        pulumi.decodeString,
+      ),
+      synchronizationTime: pulumi.decodeOptionalInput(
+        map['synchronizationTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

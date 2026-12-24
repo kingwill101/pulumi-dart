@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetProxyAuth {
+class const GetProxyAuth({
   /// Type of authentication that the proxy uses for connections from the proxy to the underlying database.
-  final pulumi.Input<String> authScheme;
+  required final pulumi.Input<String> authScheme,
+
   /// Type of authentication the proxy uses for connections from clients.
-  final pulumi.Input<String> clientPasswordAuthType;
+  required final pulumi.Input<String> clientPasswordAuthType,
+
   /// User-specified description about the authentication used by a proxy to log in as a specific database user.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Whether to require or disallow AWS Identity and Access Management (IAM) authentication for connections to the proxy.
-  final pulumi.Input<String> iamAuth;
+  required final pulumi.Input<String> iamAuth,
+
   /// ARN representing the secret that the proxy uses to authenticate to the RDS DB instance or Aurora DB cluster.
-  final pulumi.Input<String> secretArn;
+  required final pulumi.Input<String> secretArn,
+
   /// Name of the database user to which the proxy connects.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GetProxyAuth].
-  /// [authScheme] Type of authentication that the proxy uses for connections from the proxy to the underlying database.
-  /// [clientPasswordAuthType] Type of authentication the proxy uses for connections from clients.
-  /// [description] User-specified description about the authentication used by a proxy to log in as a specific database user.
-  /// [iamAuth] Whether to require or disallow AWS Identity and Access Management (IAM) authentication for connections to the proxy.
-  /// [secretArn] ARN representing the secret that the proxy uses to authenticate to the RDS DB instance or Aurora DB cluster.
-  /// [username] Name of the database user to which the proxy connects.
-  const GetProxyAuth({
-    required this.authScheme,
-    required this.clientPasswordAuthType,
-    required this.description,
-    required this.iamAuth,
-    required this.secretArn,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authScheme': authScheme,
@@ -43,14 +32,17 @@ class GetProxyAuth {
     };
   }
 
-  factory GetProxyAuth.fromMap(Map<String, dynamic> map) {
-    return GetProxyAuth(
-      authScheme: pulumi.Input.fromValue(map['authScheme'] as String),
-      clientPasswordAuthType: pulumi.Input.fromValue(map['clientPasswordAuthType'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      iamAuth: pulumi.Input.fromValue(map['iamAuth'] as String),
-      secretArn: pulumi.Input.fromValue(map['secretArn'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authScheme: pulumi.decodeInput(map['authScheme'], pulumi.decodeString),
+      clientPasswordAuthType: pulumi.decodeInput(
+        map['clientPasswordAuthType'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      iamAuth: pulumi.decodeInput(map['iamAuth'], pulumi.decodeString),
+      secretArn: pulumi.decodeInput(map['secretArn'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

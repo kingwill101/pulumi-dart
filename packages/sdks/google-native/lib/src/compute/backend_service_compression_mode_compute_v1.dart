@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header.
-enum BackendServiceCompressionModeComputeV1 implements pulumi.PulumiEnum<String> {
+enum BackendServiceCompressionModeComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   automatic("AUTOMATIC"),
   disabled("DISABLED");
 
-  const BackendServiceCompressionModeComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackendServiceCompressionModeComputeV1 fromValue(String value) {
-    for (final item in BackendServiceCompressionModeComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackendServiceCompressionModeComputeV1 value: $value');
-  }
+  static BackendServiceCompressionModeComputeV1 fromValue(String value) =>
+      switch (value) {
+        "AUTOMATIC" => .automatic,
+        "DISABLED" => .disabled,
+        _ => throw ArgumentError(
+          'Unknown BackendServiceCompressionModeComputeV1 value: $value',
+        ),
+      };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_sender_id_args.dart';
 import 'smsvoicev2_sender_id_state.dart';
 import 'smsvoicev2_sender_id_timeouts.dart';
@@ -289,26 +290,36 @@ import 'smsvoicev2_sender_id_timeouts.dart';
 class Smsvoicev2SenderId extends pulumi.CustomResource {
   /// ARN of the sender ID.
   late final pulumi.Output<String> arn;
+
   /// Whether deletion protection is enabled. When set to `true`, the sender ID cannot be deleted. Defaults to `false`.
   late final pulumi.Output<bool> deletionProtectionEnabled;
+
   /// Two-character code, in ISO 3166-1 alpha-2 format, for the country or region.
   late final pulumi.Output<String> isoCountryCode;
+
   /// Type of message. Valid values are `TRANSACTIONAL` and `PROMOTIONAL`. Defaults to `["TRANSACTIONAL"]` if not specified.
   late final pulumi.Output<List<String>> messageTypes;
+
   /// Monthly leasing price, in US dollars.
   late final pulumi.Output<String> monthlyLeasingPrice;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether the sender ID is registered.
   late final pulumi.Output<bool> registered;
+
   /// Unique identifier for the registration.
   late final pulumi.Output<String> registrationId;
+
   /// Alphanumeric sender ID to request. Must be between 3 and 11 characters long, contain only upper case letters, numbers, and dashes, and cannot be numeric-only. AWS stores sender IDs in upper case, so upper case is required here to keep configuration, state, and resource identity consistent.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> senderId;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<Smsvoicev2SenderIdTimeouts?> timeouts;
@@ -322,23 +333,47 @@ class Smsvoicev2SenderId extends pulumi.CustomResource {
     Smsvoicev2SenderIdArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     isoCountryCode = registerOutput<String>('isoCountryCode');
-    messageTypes = registerOutput<List<String>>('messageTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    messageTypes = registerOutput<List<String>>(
+      'messageTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     monthlyLeasingPrice = registerOutput<String>('monthlyLeasingPrice');
     region = registerOutput<String>('region');
     registered = registerOutput<bool>('registered');
     registrationId = registerOutput<String>('registrationId');
     senderId = registerOutput<String>('senderId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2SenderIdTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2SenderIdTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2SenderIdTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Smsvoicev2SenderIdTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Smsvoicev2SenderId] resource's state with the given [name] and [id].
@@ -360,23 +395,47 @@ class Smsvoicev2SenderId extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2SenderId:Smsvoicev2SenderId',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     isoCountryCode = registerOutput<String>('isoCountryCode');
-    messageTypes = registerOutput<List<String>>('messageTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    messageTypes = registerOutput<List<String>>(
+      'messageTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     monthlyLeasingPrice = registerOutput<String>('monthlyLeasingPrice');
     region = registerOutput<String>('region');
     registered = registerOutput<bool>('registered');
     registrationId = registerOutput<String>('registrationId');
     senderId = registerOutput<String>('senderId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2SenderIdTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2SenderIdTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2SenderIdTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Smsvoicev2SenderIdTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Smsvoicev2SenderId] resource.
@@ -389,16 +448,40 @@ class Smsvoicev2SenderId extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deletionProtectionEnabled = registerOutput<bool>('deletionProtectionEnabled');
+    deletionProtectionEnabled = registerOutput<bool>(
+      'deletionProtectionEnabled',
+    );
     isoCountryCode = registerOutput<String>('isoCountryCode');
-    messageTypes = registerOutput<List<String>>('messageTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    messageTypes = registerOutput<List<String>>(
+      'messageTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     monthlyLeasingPrice = registerOutput<String>('monthlyLeasingPrice');
     region = registerOutput<String>('region');
     registered = registerOutput<bool>('registered');
     registrationId = registerOutput<String>('registrationId');
     senderId = registerOutput<String>('senderId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<Smsvoicev2SenderIdTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2SenderIdTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<Smsvoicev2SenderIdTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, Smsvoicev2SenderIdTimeouts.fromMap),
+    );
   }
 }

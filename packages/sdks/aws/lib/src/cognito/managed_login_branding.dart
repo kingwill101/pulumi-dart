@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_login_branding_args.dart';
 import 'managed_login_branding_asset.dart';
 import 'managed_login_branding_state.dart';
@@ -348,18 +349,25 @@ import 'managed_login_branding_state.dart';
 class ManagedLoginBranding extends pulumi.CustomResource {
   /// Image files to apply to roles like backgrounds, logos, and icons. See details below.
   late final pulumi.Output<List<ManagedLoginBrandingAsset>?> assets;
+
   /// App client that the branding style is for.
   late final pulumi.Output<String> clientId;
+
   /// ID of the managed login branding style.
   late final pulumi.Output<String> managedLoginBrandingId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// JSON document with the the settings to apply to the style.
   late final pulumi.Output<String?> settings;
+
   /// Settings including Amazon Cognito defaults.
   late final pulumi.Output<String> settingsAll;
+
   /// When `true`, applies the default branding style options.
   late final pulumi.Output<bool> useCognitoProvidedValues;
+
   /// User pool the client belongs to.
   ///
   /// The following arguments are optional:
@@ -374,12 +382,19 @@ class ManagedLoginBranding extends pulumi.CustomResource {
     ManagedLoginBrandingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/managedLoginBranding:ManagedLoginBranding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    assets = registerOutput<List<ManagedLoginBrandingAsset>?>('assets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedLoginBrandingAsset>(guardedValue, (value) => ManagedLoginBrandingAsset.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cognito/managedLoginBranding:ManagedLoginBranding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    assets = registerOutput<List<ManagedLoginBrandingAsset>?>(
+      'assets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedLoginBrandingAsset.fromMap),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     managedLoginBrandingId = registerOutput<String>('managedLoginBrandingId');
     region = registerOutput<String>('region');
@@ -408,12 +423,19 @@ class ManagedLoginBranding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cognito/managedLoginBranding:ManagedLoginBranding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assets = registerOutput<List<ManagedLoginBrandingAsset>?>('assets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedLoginBrandingAsset>(guardedValue, (value) => ManagedLoginBrandingAsset.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cognito/managedLoginBranding:ManagedLoginBranding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assets = registerOutput<List<ManagedLoginBrandingAsset>?>(
+      'assets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedLoginBrandingAsset.fromMap),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     managedLoginBrandingId = registerOutput<String>('managedLoginBrandingId');
     region = registerOutput<String>('region');
@@ -432,7 +454,14 @@ class ManagedLoginBranding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assets = registerOutput<List<ManagedLoginBrandingAsset>?>('assets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedLoginBrandingAsset>(guardedValue, (value) => ManagedLoginBrandingAsset.fromMap((value as Map).cast<String, dynamic>())); });
+    assets = registerOutput<List<ManagedLoginBrandingAsset>?>(
+      'assets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagedLoginBrandingAsset.fromMap),
+      ),
+    );
     clientId = registerOutput<String>('clientId');
     managedLoginBrandingId = registerOutput<String>('managedLoginBrandingId');
     region = registerOutput<String>('region');

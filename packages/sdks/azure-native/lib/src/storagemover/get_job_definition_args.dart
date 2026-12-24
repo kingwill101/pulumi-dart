@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJobDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_storagemover_get_job_definition_args_doc}
-class GetJobDefinitionArgs {
+class const GetJobDefinitionArgs({
   /// The name of the Job Definition resource.
-  final pulumi.Input<String> jobDefinitionName;
+  required final pulumi.Input<String> jobDefinitionName,
+
   /// The name of the Project resource.
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Storage Mover resource.
-  final pulumi.Input<String> storageMoverName;
-
-  /// Creates a new [GetJobDefinitionArgs].
-  /// [jobDefinitionName] The name of the Job Definition resource.
-  /// [projectName] The name of the Project resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageMoverName] The name of the Storage Mover resource.
-  const GetJobDefinitionArgs({
-    required this.jobDefinitionName,
-    required this.projectName,
-    required this.resourceGroupName,
-    required this.storageMoverName,
-  });
-
+  required final pulumi.Input<String> storageMoverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobDefinitionName': jobDefinitionName,
@@ -37,12 +28,21 @@ class GetJobDefinitionArgs {
     };
   }
 
-  factory GetJobDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionArgs(
-      jobDefinitionName: pulumi.Input.fromValue(map['jobDefinitionName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageMoverName: pulumi.Input.fromValue(map['storageMoverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobDefinitionName: pulumi.decodeInput(
+        map['jobDefinitionName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageMoverName: pulumi.decodeInput(
+        map['storageMoverName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

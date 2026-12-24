@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupInstanceRefreshPreferencesAlarmSpecification {
+class const GroupInstanceRefreshPreferencesAlarmSpecification({
   /// List of CloudWatch alarms. If any of these alarms goes into ALARM state, Instance Refresh is failed.
-  final pulumi.Input<List<String>?>? alarms;
-
-  /// Creates a new [GroupInstanceRefreshPreferencesAlarmSpecification].
-  /// [alarms] List of CloudWatch alarms. If any of these alarms goes into ALARM state, Instance Refresh is failed.
-  const GroupInstanceRefreshPreferencesAlarmSpecification({
-    this.alarms,
-  });
-
+  final pulumi.Input<List<String>?>? alarms,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'alarms': ?alarms,
-    };
+    return <String, dynamic>{'alarms': ?alarms};
   }
 
-  factory GroupInstanceRefreshPreferencesAlarmSpecification.fromMap(Map<String, dynamic> map) {
-    return GroupInstanceRefreshPreferencesAlarmSpecification(
-      alarms: (() { final guardedValue = map['alarms']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarms: pulumi.decodeOptionalInput(
+        map['alarms'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

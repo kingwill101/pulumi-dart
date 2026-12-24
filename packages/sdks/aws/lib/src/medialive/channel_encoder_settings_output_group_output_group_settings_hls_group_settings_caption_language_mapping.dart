@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptionLanguageMapping {
+class const ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptionLanguageMapping({
   /// Caption channel to install in the output.
-  final pulumi.Input<int> captionChannel;
+  required final pulumi.Input<int> captionChannel,
+
   /// Three-character ISO 639-2 language code.
-  final pulumi.Input<String> languageCode;
+  required final pulumi.Input<String> languageCode,
+
   /// Textual description of the language.
-  final pulumi.Input<String> languageDescription;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptionLanguageMapping].
-  /// [captionChannel] Caption channel to install in the output.
-  /// [languageCode] Three-character ISO 639-2 language code.
-  /// [languageDescription] Textual description of the language.
-  const ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptionLanguageMapping({
-    required this.captionChannel,
-    required this.languageCode,
-    required this.languageDescription,
-  });
-
+  required final pulumi.Input<String> languageDescription,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'captionChannel': captionChannel,
@@ -28,11 +20,20 @@ class ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptio
     };
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptionLanguageMapping.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsCaptionLanguageMapping(
-      captionChannel: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['captionChannel'])),
-      languageCode: pulumi.Input.fromValue(map['languageCode'] as String),
-      languageDescription: pulumi.Input.fromValue(map['languageDescription'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      captionChannel: pulumi.decodeInput(
+        map['captionChannel'],
+        pulumi.decodeInt,
+      ),
+      languageCode: pulumi.decodeInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      languageDescription: pulumi.decodeInput(
+        map['languageDescription'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

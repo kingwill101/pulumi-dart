@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'teams_list_args.dart';
 import 'teams_list_item.dart';
 import 'teams_list_state.dart';
@@ -179,14 +180,19 @@ class TeamsList extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Provide the list description.
   late final pulumi.Output<String> description;
+
   /// Add items to the list.
   late final pulumi.Output<List<TeamsListItem>?> items;
+
   /// Indicate the number of items in the list.
   late final pulumi.Output<double> listCount;
+
   /// Specify the list name.
   late final pulumi.Output<String> name;
+
   /// Specify the list type.
   /// Available values: "SERIAL", "URL", "DOMAIN", "EMAIL", "IP", "CATEGORY", "LOCATION", "DEVICE", "AAGUID".
   late final pulumi.Output<String> type;
@@ -201,15 +207,21 @@ class TeamsList extends pulumi.CustomResource {
     TeamsListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/teamsList:TeamsList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/teamsList:TeamsList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
-    items = registerOutput<List<TeamsListItem>?>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TeamsListItem>(guardedValue, (value) => TeamsListItem.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<TeamsListItem>?>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TeamsListItem.fromMap),
+      ),
+    );
     listCount = registerOutput<double>('listCount');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -235,15 +247,21 @@ class TeamsList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/teamsList:TeamsList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/teamsList:TeamsList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
-    items = registerOutput<List<TeamsListItem>?>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TeamsListItem>(guardedValue, (value) => TeamsListItem.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<TeamsListItem>?>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TeamsListItem.fromMap),
+      ),
+    );
     listCount = registerOutput<double>('listCount');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -262,9 +280,15 @@ class TeamsList extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
-    items = registerOutput<List<TeamsListItem>?>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TeamsListItem>(guardedValue, (value) => TeamsListItem.fromMap((value as Map).cast<String, dynamic>())); });
+    items = registerOutput<List<TeamsListItem>?>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TeamsListItem.fromMap),
+      ),
+    );
     listCount = registerOutput<double>('listCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }

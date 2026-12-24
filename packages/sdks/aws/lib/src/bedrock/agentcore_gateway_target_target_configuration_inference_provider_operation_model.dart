@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationInferenceProviderOperationModel {
+class const AgentcoreGatewayTargetTargetConfigurationInferenceProviderOperationModel({
   /// Model ID or glob pattern that identifies the model (for example, `anthropic.claude-opus-*` or `openai.gpt-oss-*`).
-  final pulumi.Input<String> model;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationInferenceProviderOperationModel].
-  /// [model] Model ID or glob pattern that identifies the model (for example, `anthropic.claude-opus-*` or `openai.gpt-oss-*`).
-  const AgentcoreGatewayTargetTargetConfigurationInferenceProviderOperationModel({
-    required this.model,
-  });
-
+  required final pulumi.Input<String> model,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'model': model,
-    };
+    return <String, dynamic>{'model': model};
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationInferenceProviderOperationModel.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationInferenceProviderOperationModel(
-      model: pulumi.Input.fromValue(map['model'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(model: pulumi.decodeInput(map['model'], pulumi.decodeString));
   }
 }

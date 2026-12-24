@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of a scheduled run.
-class GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse {
+class const GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse({
   /// The response of the scheduled run.
-  final pulumi.Input<String> runResponse;
+  required final pulumi.Input<String> runResponse,
+
   /// The scheduled run time based on the user-specified schedule.
-  final pulumi.Input<String> scheduledRunTime;
-
-  /// Creates a new [GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse].
-  /// [runResponse] The response of the scheduled run.
-  /// [scheduledRunTime] The scheduled run time based on the user-specified schedule.
-  const GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse({
-    required this.runResponse,
-    required this.scheduledRunTime,
-  });
-
+  required final pulumi.Input<String> scheduledRunTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'runResponse': runResponse,
@@ -24,10 +17,13 @@ class GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1beta1ScheduleRunResponseResponse(
-      runResponse: pulumi.Input.fromValue(map['runResponse'] as String),
-      scheduledRunTime: pulumi.Input.fromValue(map['scheduledRunTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      runResponse: pulumi.decodeInput(map['runResponse'], pulumi.decodeString),
+      scheduledRunTime: pulumi.decodeInput(
+        map['scheduledRunTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

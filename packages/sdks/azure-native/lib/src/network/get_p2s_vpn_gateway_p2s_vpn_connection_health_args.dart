@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getP2sVpnGatewayP2sVpnConnectionHealth.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_p2s_vpn_gateway_p2s_vpn_connection_health_args_doc}
-class GetP2sVpnGatewayP2sVpnConnectionHealthArgs {
+class const GetP2sVpnGatewayP2sVpnConnectionHealthArgs({
   /// The name of the P2SVpnGateway.
-  final pulumi.Input<String> gatewayName;
+  required final pulumi.Input<String> gatewayName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetP2sVpnGatewayP2sVpnConnectionHealthArgs].
-  /// [gatewayName] The name of the P2SVpnGateway.
-  /// [resourceGroupName] The name of the resource group.
-  const GetP2sVpnGatewayP2sVpnConnectionHealthArgs({
-    required this.gatewayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayName': gatewayName,
@@ -27,10 +20,13 @@ class GetP2sVpnGatewayP2sVpnConnectionHealthArgs {
     };
   }
 
-  factory GetP2sVpnGatewayP2sVpnConnectionHealthArgs.fromMap(Map<String, dynamic> map) {
-    return GetP2sVpnGatewayP2sVpnConnectionHealthArgs(
-      gatewayName: pulumi.Input.fromValue(map['gatewayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayName: pulumi.decodeInput(map['gatewayName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

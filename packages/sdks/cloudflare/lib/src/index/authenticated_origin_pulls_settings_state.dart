@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AuthenticatedOriginPullsSettings resources.
-class AuthenticatedOriginPullsSettingsState {
+class const AuthenticatedOriginPullsSettingsState({
   /// Indicates whether zone-level authenticated origin pulls is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [AuthenticatedOriginPullsSettingsState].
-  /// [enabled] Indicates whether zone-level authenticated origin pulls is enabled.
-  /// [zoneId] Identifier.
-  const AuthenticatedOriginPullsSettingsState({
-    this.enabled,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'enabled': ?enabled, 'zoneId': ?zoneId};
   }
 
-  factory AuthenticatedOriginPullsSettingsState.fromMap(Map<String, dynamic> map) {
-    return AuthenticatedOriginPullsSettingsState(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

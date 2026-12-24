@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to global communications site.
-class GroundStationsPropertiesGlobalCommunicationsSite {
+class const GroundStationsPropertiesGlobalCommunicationsSite({
   /// Resource ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [GroundStationsPropertiesGlobalCommunicationsSite].
-  /// [id] Resource ID.
-  const GroundStationsPropertiesGlobalCommunicationsSite({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory GroundStationsPropertiesGlobalCommunicationsSite.fromMap(Map<String, dynamic> map) {
-    return GroundStationsPropertiesGlobalCommunicationsSite(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

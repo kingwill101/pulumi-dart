@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Schema.
 /// {@endtemplate}
 /// {@macro pulumi_deviceregistry_schema_args_doc}
-class SchemaArgs {
+class const SchemaArgs({
   /// Human-readable description of the schema.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Human-readable display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Format of the schema.
-  final pulumi.Input<dynamic> format;
+  required final pulumi.Input<dynamic> format,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Schema name parameter.
-  final pulumi.Input<String?>? schemaName;
+  final pulumi.Input<String?>? schemaName,
+
   /// Schema registry name parameter.
-  final pulumi.Input<String> schemaRegistryName;
+  required final pulumi.Input<String> schemaRegistryName,
+
   /// Type of the schema.
-  final pulumi.Input<dynamic> schemaType;
+  required final pulumi.Input<dynamic> schemaType,
+
   /// Schema tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SchemaArgs].
-  /// [description] Human-readable description of the schema.
-  /// [displayName] Human-readable display name.
-  /// [format] Format of the schema.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schemaName] Schema name parameter.
-  /// [schemaRegistryName] Schema registry name parameter.
-  /// [schemaType] Type of the schema.
-  /// [tags] Schema tags.
-  const SchemaArgs({
-    this.description,
-    this.displayName,
-    required this.format,
-    required this.resourceGroupName,
-    this.schemaName,
-    required this.schemaRegistryName,
-    required this.schemaType,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -57,16 +44,34 @@ class SchemaArgs {
     };
   }
 
-  factory SchemaArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      format: pulumi.Input.fromValue(map['format']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaName: (() { final guardedValue = map['schemaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaRegistryName: pulumi.Input.fromValue(map['schemaRegistryName'] as String),
-      schemaType: pulumi.Input.fromValue(map['schemaType']),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      format: pulumi.decodeInput(map['format'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeOptionalInput(
+        map['schemaName'],
+        pulumi.decodeString,
+      ),
+      schemaRegistryName: pulumi.decodeInput(
+        map['schemaRegistryName'],
+        pulumi.decodeString,
+      ),
+      schemaType: pulumi.decodeInput(map['schemaType'], (value) => value),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

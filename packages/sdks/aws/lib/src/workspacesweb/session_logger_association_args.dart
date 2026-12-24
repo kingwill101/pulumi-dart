@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SessionLoggerAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_workspacesweb_session_logger_association_session_logger_association_args_doc}
-class SessionLoggerAssociationArgs {
+class const SessionLoggerAssociationArgs({
   /// ARN of the web portal.
-  final pulumi.Input<String> portalArn;
+  required final pulumi.Input<String> portalArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the session logger.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> sessionLoggerArn;
-
-  /// Creates a new [SessionLoggerAssociationArgs].
-  /// [portalArn] ARN of the web portal.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sessionLoggerArn] ARN of the session logger.
-  const SessionLoggerAssociationArgs({
-    required this.portalArn,
-    this.region,
-    required this.sessionLoggerArn,
-  });
-
+  required final pulumi.Input<String> sessionLoggerArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'portalArn': portalArn,
@@ -34,11 +26,14 @@ class SessionLoggerAssociationArgs {
     };
   }
 
-  factory SessionLoggerAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return SessionLoggerAssociationArgs(
-      portalArn: pulumi.Input.fromValue(map['portalArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionLoggerArn: pulumi.Input.fromValue(map['sessionLoggerArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      portalArn: pulumi.decodeInput(map['portalArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sessionLoggerArn: pulumi.decodeInput(
+        map['sessionLoggerArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

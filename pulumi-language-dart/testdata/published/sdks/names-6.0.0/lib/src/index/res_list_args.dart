@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResList.
 /// {@endtemplate}
 /// {@macro pulumi_index_res_list_args_doc}
-class ResListArgs {
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [ResListArgs].
-  /// [value] Required.
-  const ResListArgs({
-    required this.value,
-  });
-
+class const ResListArgs({
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory ResListArgs.fromMap(Map<String, dynamic> map) {
-    return ResListArgs(
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

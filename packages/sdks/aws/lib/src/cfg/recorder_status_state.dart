@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RecorderStatus resources.
-class RecorderStatusState {
+class const RecorderStatusState({
   /// Whether the configuration recorder should be enabled or disabled.
-  final pulumi.Input<bool?>? isEnabled;
+  final pulumi.Input<bool?>? isEnabled,
+
   /// The name of the configuration recorder.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [RecorderStatusState].
-  /// [isEnabled] Whether the configuration recorder should be enabled or disabled.
-  /// [name] The name of the configuration recorder.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const RecorderStatusState({
-    this.isEnabled,
-    this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isEnabled': ?isEnabled,
@@ -29,11 +21,14 @@ class RecorderStatusState {
     };
   }
 
-  factory RecorderStatusState.fromMap(Map<String, dynamic> map) {
-    return RecorderStatusState(
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isEnabled: pulumi.decodeOptionalInput(
+        map['isEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

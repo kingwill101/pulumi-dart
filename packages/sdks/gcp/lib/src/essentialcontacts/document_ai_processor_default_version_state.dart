@@ -3,32 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DocumentAiProcessorDefaultVersion resources.
-class DocumentAiProcessorDefaultVersionState {
+class const DocumentAiProcessorDefaultVersionState({
   /// The processor to set the version on.
-  final pulumi.Input<String?>? processor;
+  final pulumi.Input<String?>? processor,
+
   /// The version to set. Using `stable` or `rc` will cause the API to return the latest version in that release channel.
   /// Apply `lifecycle.ignore_changes` to the `version` field to suppress this diff.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [DocumentAiProcessorDefaultVersionState].
-  /// [processor] The processor to set the version on.
-  /// [version] The version to set. Using `stable` or `rc` will cause the API to return the latest version in that release channel.
-  const DocumentAiProcessorDefaultVersionState({
-    this.processor,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'processor': ?processor,
-      'version': ?version,
-    };
+    return <String, dynamic>{'processor': ?processor, 'version': ?version};
   }
 
-  factory DocumentAiProcessorDefaultVersionState.fromMap(Map<String, dynamic> map) {
-    return DocumentAiProcessorDefaultVersionState(
-      processor: (() { final guardedValue = map['processor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      processor: pulumi.decodeOptionalInput(
+        map['processor'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

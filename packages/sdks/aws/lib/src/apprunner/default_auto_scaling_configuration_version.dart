@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_auto_scaling_configuration_version_args.dart';
 import 'default_auto_scaling_configuration_version_state.dart';
 
@@ -174,6 +175,7 @@ import 'default_auto_scaling_configuration_version_state.dart';
 class DefaultAutoScalingConfigurationVersion extends pulumi.CustomResource {
   /// ARN of the App Runner auto scaling configuration that you want to set as the default.
   late final pulumi.Output<String> autoScalingConfigurationArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -186,12 +188,14 @@ class DefaultAutoScalingConfigurationVersion extends pulumi.CustomResource {
     DefaultAutoScalingConfigurationVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/defaultAutoScalingConfigurationVersion:DefaultAutoScalingConfigurationVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    autoScalingConfigurationArn = registerOutput<String>('autoScalingConfigurationArn');
+         'aws:apprunner/defaultAutoScalingConfigurationVersion:DefaultAutoScalingConfigurationVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    autoScalingConfigurationArn = registerOutput<String>(
+      'autoScalingConfigurationArn',
+    );
     region = registerOutput<String>('region');
   }
 
@@ -214,12 +218,14 @@ class DefaultAutoScalingConfigurationVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/defaultAutoScalingConfigurationVersion:DefaultAutoScalingConfigurationVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoScalingConfigurationArn = registerOutput<String>('autoScalingConfigurationArn');
+         'aws:apprunner/defaultAutoScalingConfigurationVersion:DefaultAutoScalingConfigurationVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoScalingConfigurationArn = registerOutput<String>(
+      'autoScalingConfigurationArn',
+    );
     region = registerOutput<String>('region');
   }
 
@@ -232,7 +238,9 @@ class DefaultAutoScalingConfigurationVersion extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    autoScalingConfigurationArn = registerOutput<String>('autoScalingConfigurationArn');
+    autoScalingConfigurationArn = registerOutput<String>(
+      'autoScalingConfigurationArn',
+    );
     region = registerOutput<String>('region');
   }
 }

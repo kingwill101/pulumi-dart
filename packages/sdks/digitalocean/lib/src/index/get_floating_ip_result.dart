@@ -1,32 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFloatingIp.
-class GetFloatingIpResult {
+class const GetFloatingIpResult({
   /// The Droplet id that the floating IP has been assigned to.
-  final int? dropletId;
+  final int? dropletId,
+
   /// The uniform resource name of the floating IP.
-  final String? floatingIpUrn;
+  final String? floatingIpUrn,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? ipAddress;
+  final String? id,
+  final String? ipAddress,
+
   /// The region that the floating IP is reserved to.
-  final String? region;
-
-  /// Creates a new [GetFloatingIpResult].
-  /// [dropletId] The Droplet id that the floating IP has been assigned to.
-  /// [floatingIpUrn] The uniform resource name of the floating IP.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ipAddress] Optional.
-  /// [region] The region that the floating IP is reserved to.
-  const GetFloatingIpResult({
-    this.dropletId,
-    this.floatingIpUrn,
-    this.id,
-    this.ipAddress,
-    this.region,
-  });
-
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dropletId': ?dropletId,
@@ -37,13 +27,16 @@ class GetFloatingIpResult {
     };
   }
 
-  factory GetFloatingIpResult.fromMap(Map<String, dynamic> map) {
-    return GetFloatingIpResult(
-      dropletId: (() { final guardedValue = map['dropletId']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      floatingIpUrn: (() { final guardedValue = map['floatingIpUrn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dropletId: pulumi.decodeOptional(map['dropletId'], pulumi.decodeInt),
+      floatingIpUrn: pulumi.decodeOptional(
+        map['floatingIpUrn'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptional(map['ipAddress'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The template deployment policy.
-class ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse {
+class const ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse({
   /// The capabilities.
-  final pulumi.Input<String> capabilities;
+  required final pulumi.Input<String> capabilities,
+
   /// The preflight notifications.
-  final pulumi.Input<String?>? preflightNotifications;
+  final pulumi.Input<String?>? preflightNotifications,
+
   /// The preflight options.
-  final pulumi.Input<String> preflightOptions;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse].
-  /// [capabilities] The capabilities.
-  /// [preflightNotifications] The preflight notifications.
-  /// [preflightOptions] The preflight options.
-  const ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse({
-    required this.capabilities,
-    this.preflightNotifications,
-    required this.preflightOptions,
-  });
-
+  required final pulumi.Input<String> preflightOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilities': capabilities,
@@ -29,11 +21,20 @@ class ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesTemplateDeploymentPolicyResponse(
-      capabilities: pulumi.Input.fromValue(map['capabilities'] as String),
-      preflightNotifications: (() { final guardedValue = map['preflightNotifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      preflightOptions: pulumi.Input.fromValue(map['preflightOptions'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilities: pulumi.decodeInput(
+        map['capabilities'],
+        pulumi.decodeString,
+      ),
+      preflightNotifications: pulumi.decodeOptionalInput(
+        map['preflightNotifications'],
+        pulumi.decodeString,
+      ),
+      preflightOptions: pulumi.decodeInput(
+        map['preflightOptions'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

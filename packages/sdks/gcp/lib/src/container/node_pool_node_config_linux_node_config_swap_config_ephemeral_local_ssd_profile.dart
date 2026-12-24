@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile {
+class const NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile({
   /// Specifies the size of the swap space in gibibytes (GiB).
-  final pulumi.Input<int?>? swapSizeGib;
+  final pulumi.Input<int?>? swapSizeGib,
+
   /// Specifies the size of the swap space as a percentage of the ephemeral local SSD capacity.
-  final pulumi.Input<int?>? swapSizePercent;
-
-  /// Creates a new [NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile].
-  /// [swapSizeGib] Specifies the size of the swap space in gibibytes (GiB).
-  /// [swapSizePercent] Specifies the size of the swap space as a percentage of the ephemeral local SSD capacity.
-  const NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile({
-    this.swapSizeGib,
-    this.swapSizePercent,
-  });
-
+  final pulumi.Input<int?>? swapSizePercent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'swapSizeGib': ?swapSizeGib,
@@ -23,10 +16,16 @@ class NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile {
     };
   }
 
-  factory NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile.fromMap(Map<String, dynamic> map) {
-    return NodePoolNodeConfigLinuxNodeConfigSwapConfigEphemeralLocalSsdProfile(
-      swapSizeGib: (() { final guardedValue = map['swapSizeGib']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      swapSizePercent: (() { final guardedValue = map['swapSizePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      swapSizeGib: pulumi.decodeOptionalInput(
+        map['swapSizeGib'],
+        pulumi.decodeInt,
+      ),
+      swapSizePercent: pulumi.decodeOptionalInput(
+        map['swapSizePercent'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

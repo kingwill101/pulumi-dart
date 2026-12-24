@@ -3,9 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
-class PodFailurePolicyOnExitCodesRequirement {
+class const PodFailurePolicyOnExitCodesRequirement({
   /// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
   ///
   /// - In: the requirement is satisfied if at least one container exit code
@@ -15,20 +16,11 @@ class PodFailurePolicyOnExitCodesRequirement {
   /// (might be multiple if there are multiple containers not restricted
   /// by the 'containerName' field) is not in the set of specified values.
   /// Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
-  final pulumi.Input<List<int>> values;
-
-  /// Creates a new [PodFailurePolicyOnExitCodesRequirement].
-  /// [containerName] Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
-  /// [operator] Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
-  /// [values] Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
-  const PodFailurePolicyOnExitCodesRequirement({
-    this.containerName,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<int>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': ?containerName,
@@ -37,11 +29,17 @@ class PodFailurePolicyOnExitCodesRequirement {
     };
   }
 
-  factory PodFailurePolicyOnExitCodesRequirement.fromMap(Map<String, dynamic> map) {
-    return PodFailurePolicyOnExitCodesRequirement(
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGkeDeploymentTarget {
+class const WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGkeDeploymentTarget({
   /// A namespace within the GKE cluster to deploy into.
-  final pulumi.Input<String?>? clusterNamespace;
+  final pulumi.Input<String?>? clusterNamespace,
+
   /// The target GKE cluster to deploy to. Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}'
-  final pulumi.Input<String?>? targetGkeCluster;
-
-  /// Creates a new [WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGkeDeploymentTarget].
-  /// [clusterNamespace] A namespace within the GKE cluster to deploy into.
-  /// [targetGkeCluster] The target GKE cluster to deploy to. Format: 'projects/{project}/locations/{location}/clusters/{cluster_id}'
-  const WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGkeDeploymentTarget({
-    this.clusterNamespace,
-    this.targetGkeCluster,
-  });
-
+  final pulumi.Input<String?>? targetGkeCluster,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterNamespace': ?clusterNamespace,
@@ -23,10 +16,16 @@ class WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGke
     };
   }
 
-  factory WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGkeDeploymentTarget.fromMap(Map<String, dynamic> map) {
-    return WorkflowTemplatePlacementManagedClusterConfigGkeClusterConfigNamespacedGkeDeploymentTarget(
-      clusterNamespace: (() { final guardedValue = map['clusterNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetGkeCluster: (() { final guardedValue = map['targetGkeCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterNamespace: pulumi.decodeOptionalInput(
+        map['clusterNamespace'],
+        pulumi.decodeString,
+      ),
+      targetGkeCluster: pulumi.decodeOptionalInput(
+        map['targetGkeCluster'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

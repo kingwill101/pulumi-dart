@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tiered_cache_args.dart';
 import 'tiered_cache_state.dart';
 
@@ -131,11 +132,14 @@ import 'tiered_cache_state.dart';
 class TieredCache extends pulumi.CustomResource {
   /// Whether the setting is editable.
   late final pulumi.Output<bool> editable;
+
   /// Last time this setting was modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Enable or disable the Smart Tiered Cache.
   /// Available values: "on", "off".
   late final pulumi.Output<String> value;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -148,11 +152,11 @@ class TieredCache extends pulumi.CustomResource {
     TieredCacheArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tieredCache:TieredCache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/tieredCache:TieredCache',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
     value = registerOutput<String>('value');
@@ -178,11 +182,11 @@ class TieredCache extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tieredCache:TieredCache',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/tieredCache:TieredCache',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
     value = registerOutput<String>('value');

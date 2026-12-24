@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspaceManagerMember.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_workspace_manager_member_args_doc}
-class GetWorkspaceManagerMemberArgs {
+class const GetWorkspaceManagerMemberArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace manager member
-  final pulumi.Input<String> workspaceManagerMemberName;
+  required final pulumi.Input<String> workspaceManagerMemberName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetWorkspaceManagerMemberArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceManagerMemberName] The name of the workspace manager member
-  /// [workspaceName] The name of the workspace.
-  const GetWorkspaceManagerMemberArgs({
-    required this.resourceGroupName,
-    required this.workspaceManagerMemberName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetWorkspaceManagerMemberArgs {
     };
   }
 
-  factory GetWorkspaceManagerMemberArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceManagerMemberArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceManagerMemberName: pulumi.Input.fromValue(map['workspaceManagerMemberName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceManagerMemberName: pulumi.decodeInput(
+        map['workspaceManagerMemberName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

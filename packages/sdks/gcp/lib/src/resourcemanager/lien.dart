@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lien_args.dart';
 import 'lien_state.dart';
 
@@ -214,6 +215,7 @@ import 'lien_state.dart';
 class Lien extends pulumi.CustomResource {
   /// Time of creation
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -221,20 +223,25 @@ class Lien extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A system-generated unique identifier for this Lien.
   late final pulumi.Output<String> name;
+
   /// A stable, user-visible/meaningful string identifying the origin
   /// of the Lien, intended to be inspected programmatically. Maximum length of
   /// 200 characters.
   late final pulumi.Output<String> origin;
+
   /// A reference to the resource this Lien is attached to.
   /// The server will validate the parent against those for which Liens are supported.
   /// Since a variety of objects can have Liens against them, you must provide the type
   /// prefix (e.g. "projects/my-project-name").
   late final pulumi.Output<String> parent;
+
   /// Concise user-visible strings indicating why an action cannot be performed
   /// on a resource. Maximum length of 200 characters.
   late final pulumi.Output<String> reason;
+
   /// The types of operations which should be blocked as a result of this Lien.
   /// Each value should correspond to an IAM permission. The server will validate
   /// the permissions against those for which Liens are supported.  An empty
@@ -246,23 +253,26 @@ class Lien extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Lien]. {@macro pulumi_resourcemanager_lien_lien_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Lien(
-    String name, {
-    LienArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:resourcemanager/lien:Lien',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Lien(String name, {LienArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:resourcemanager/lien:Lien',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     origin = registerOutput<String>('origin');
     parent = registerOutput<String>('parent');
     reason = registerOutput<String>('reason');
-    restrictions = registerOutput<List<String>>('restrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    restrictions = registerOutput<List<String>>(
+      'restrictions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Lien] resource's state with the given [name] and [id].
@@ -284,18 +294,24 @@ class Lien extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:resourcemanager/lien:Lien',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:resourcemanager/lien:Lien',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     origin = registerOutput<String>('origin');
     parent = registerOutput<String>('parent');
     reason = registerOutput<String>('reason');
-    restrictions = registerOutput<List<String>>('restrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    restrictions = registerOutput<List<String>>(
+      'restrictions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Lien] resource.
@@ -309,10 +325,16 @@ class Lien extends pulumi.CustomResource {
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     origin = registerOutput<String>('origin');
     parent = registerOutput<String>('parent');
     reason = registerOutput<String>('reason');
-    restrictions = registerOutput<List<String>>('restrictions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    restrictions = registerOutput<List<String>>(
+      'restrictions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_args.dart';
 import 'account_cors.dart';
 import 'account_data_store.dart';
@@ -211,28 +212,39 @@ import 'account_state.dart';
 class Account extends pulumi.CustomResource {
   /// A `cors` block as defined below
   late final pulumi.Output<AccountCors?> cors;
+
   /// One or more `dataStore` blocks as defined below.
   late final pulumi.Output<List<AccountDataStore>?> dataStores;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<AccountIdentity?> identity;
+
   /// Is local authentication enabled for this Azure Maps Account? When `false`, all authentication to the Azure Maps data-plane REST API is disabled, except Azure AD authentication. Defaults to `true`.
   late final pulumi.Output<bool?> localAuthenticationEnabled;
+
   /// The Location in which the Azure Maps Account should be provisioned. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Azure Maps Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The primary key used to authenticate and authorize access to the Maps REST APIs.
   late final pulumi.Output<String> primaryAccessKey;
+
   /// The name of the Resource Group in which the Azure Maps Account should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The secondary key used to authenticate and authorize access to the Maps REST APIs.
   late final pulumi.Output<String> secondaryAccessKey;
+
   /// The SKU of the Azure Maps Account. Possible values are `S0`, `S1` and `G2`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Gen1 SKUs (`S0` and `S1`) are deprecated and can no longer be used for new deployments, which should instead use a Gen2 SKU (`G2`) - more information can be found [in the Azure documentation](https://learn.microsoft.com/azure/azure-maps/how-to-manage-pricing-tier).
   late final pulumi.Output<String> skuName;
+
   /// A mapping of tags to assign to the Azure Maps Account.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A unique identifier for the Maps Account.
   late final pulumi.Output<String> xMsClientId;
 
@@ -245,23 +257,53 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maps/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
-        ) {
-    cors = registerOutput<AccountCors?>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCors.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataStores = registerOutput<List<AccountDataStore>?>('dataStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountDataStore>(guardedValue, (value) => AccountDataStore.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+         'azure:maps/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryAccessKey',
+           'secondaryAccessKey',
+         ],
+       ) {
+    cors = registerOutput<AccountCors?>(
+      'cors',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountCors.fromMap),
+    );
+    dataStores = registerOutput<List<AccountDataStore>?>(
+      'dataStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountDataStore.fromMap),
+      ),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     xMsClientId = registerOutput<String>('xMsClientId');
   }
 
@@ -284,22 +326,49 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maps/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cors = registerOutput<AccountCors?>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCors.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataStores = registerOutput<List<AccountDataStore>?>('dataStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountDataStore>(guardedValue, (value) => AccountDataStore.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+         'azure:maps/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cors = registerOutput<AccountCors?>(
+      'cors',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountCors.fromMap),
+    );
+    dataStores = registerOutput<List<AccountDataStore>?>(
+      'dataStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountDataStore.fromMap),
+      ),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     xMsClientId = registerOutput<String>('xMsClientId');
   }
 
@@ -310,20 +379,50 @@ class Account extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'secondaryAccessKey',
+        ],
         isResourceReference: true,
       ) {
-    cors = registerOutput<AccountCors?>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCors.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataStores = registerOutput<List<AccountDataStore>?>('dataStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountDataStore>(guardedValue, (value) => AccountDataStore.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    cors = registerOutput<AccountCors?>(
+      'cors',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountCors.fromMap),
+    );
+    dataStores = registerOutput<List<AccountDataStore>?>(
+      'dataStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountDataStore.fromMap),
+      ),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
+    name = registerOutput<String>('name');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
     skuName = registerOutput<String>('skuName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     xMsClientId = registerOutput<String>('xMsClientId');
   }
 }

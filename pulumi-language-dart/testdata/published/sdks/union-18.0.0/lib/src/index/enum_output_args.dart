@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EnumOutput.
 /// {@endtemplate}
 /// {@macro pulumi_index_enum_output_args_doc}
-class EnumOutputArgs {
-  final pulumi.Input<String> name;
-
-  /// Creates a new [EnumOutputArgs].
-  /// [name] Required.
-  const EnumOutputArgs({
-    required this.name,
-  });
-
+class const EnumOutputArgs({
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
     };
   }
 
-  factory EnumOutputArgs.fromMap(Map<String, dynamic> map) {
-    return EnumOutputArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

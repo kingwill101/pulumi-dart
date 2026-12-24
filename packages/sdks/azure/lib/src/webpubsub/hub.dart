@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hub_args.dart';
 import 'hub_event_handler.dart';
 import 'hub_event_listener.dart';
@@ -619,16 +620,20 @@ class Hub extends pulumi.CustomResource {
   /// Is anonymous connections are allowed for this hub? Defaults to `false`.
   /// Possible values are `true`, `false`.
   late final pulumi.Output<bool?> anonymousConnectionsEnabled;
+
   /// An `eventHandler` block as defined below.
   ///
   /// &gt; **Note:** User can change the order of `eventHandler` to change the priority accordingly.
   late final pulumi.Output<List<HubEventHandler>?> eventHandlers;
+
   /// An `eventListener` block as defined below.
   ///
   /// &gt; **Note:** The managed identity of Web PubSub service must be enabled and the identity must have the "Azure Event Hubs Data sender" role to access the Event Hub.
   late final pulumi.Output<List<HubEventListener>?> eventListeners;
+
   /// The name of the Web Pubsub hub service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the id of the Web Pubsub. Changing this forces a new resource to be created.
   late final pulumi.Output<String> webPubsubId;
 
@@ -636,19 +641,30 @@ class Hub extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Hub]. {@macro pulumi_webpubsub_hub_hub_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Hub(
-    String name, {
-    HubArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:webpubsub/hub:Hub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    anonymousConnectionsEnabled = registerOutput<bool?>('anonymousConnectionsEnabled');
-    eventHandlers = registerOutput<List<HubEventHandler>?>('eventHandlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubEventHandler>(guardedValue, (value) => HubEventHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    eventListeners = registerOutput<List<HubEventListener>?>('eventListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubEventListener>(guardedValue, (value) => HubEventListener.fromMap((value as Map).cast<String, dynamic>())); });
+  Hub(String name, {HubArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:webpubsub/hub:Hub',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    anonymousConnectionsEnabled = registerOutput<bool?>(
+      'anonymousConnectionsEnabled',
+    );
+    eventHandlers = registerOutput<List<HubEventHandler>?>(
+      'eventHandlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubEventHandler.fromMap),
+      ),
+    );
+    eventListeners = registerOutput<List<HubEventListener>?>(
+      'eventListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubEventListener.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     webPubsubId = registerOutput<String>('webPubsubId');
   }
@@ -672,14 +688,28 @@ class Hub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:webpubsub/hub:Hub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    anonymousConnectionsEnabled = registerOutput<bool?>('anonymousConnectionsEnabled');
-    eventHandlers = registerOutput<List<HubEventHandler>?>('eventHandlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubEventHandler>(guardedValue, (value) => HubEventHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    eventListeners = registerOutput<List<HubEventListener>?>('eventListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubEventListener>(guardedValue, (value) => HubEventListener.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:webpubsub/hub:Hub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    anonymousConnectionsEnabled = registerOutput<bool?>(
+      'anonymousConnectionsEnabled',
+    );
+    eventHandlers = registerOutput<List<HubEventHandler>?>(
+      'eventHandlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubEventHandler.fromMap),
+      ),
+    );
+    eventListeners = registerOutput<List<HubEventListener>?>(
+      'eventListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubEventListener.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     webPubsubId = registerOutput<String>('webPubsubId');
   }
@@ -693,10 +723,24 @@ class Hub extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    anonymousConnectionsEnabled = registerOutput<bool?>('anonymousConnectionsEnabled');
-    eventHandlers = registerOutput<List<HubEventHandler>?>('eventHandlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubEventHandler>(guardedValue, (value) => HubEventHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    eventListeners = registerOutput<List<HubEventListener>?>('eventListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HubEventListener>(guardedValue, (value) => HubEventListener.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    anonymousConnectionsEnabled = registerOutput<bool?>(
+      'anonymousConnectionsEnabled',
+    );
+    eventHandlers = registerOutput<List<HubEventHandler>?>(
+      'eventHandlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubEventHandler.fromMap),
+      ),
+    );
+    eventListeners = registerOutput<List<HubEventListener>?>(
+      'eventListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, HubEventListener.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     webPubsubId = registerOutput<String>('webPubsubId');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_budget_args.dart';
 import 'get_budget_result.dart';
 
@@ -126,9 +127,11 @@ pulumi.Output<GetBudgetResult> getBudgetOutput(
   GetBudgetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:budgets/getBudget:getBudget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBudgetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:budgets/getBudget:getBudget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBudgetResult.fromMap);
 }

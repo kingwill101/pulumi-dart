@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudVmClustersCloudVmClusterIdentityConnector {
+class const GetCloudVmClustersCloudVmClusterIdentityConnector({
   /// The connection state of the identity connector.
   /// Possible values:
   /// CONNECTION_STATE_UNSPECIFIED
@@ -10,18 +10,11 @@ class GetCloudVmClustersCloudVmClusterIdentityConnector {
   /// PARTIALLY_CONNECTED
   /// DISCONNECTED
   /// UNKNOWN
-  final pulumi.Input<String> connectionState;
+  required final pulumi.Input<String> connectionState,
+
   /// A google managed service account on which customers can grant roles to access resources in the customer project.
-  final pulumi.Input<String> serviceAgentEmail;
-
-  /// Creates a new [GetCloudVmClustersCloudVmClusterIdentityConnector].
-  /// [connectionState] The connection state of the identity connector.
-  /// [serviceAgentEmail] A google managed service account on which customers can grant roles to access resources in the customer project.
-  const GetCloudVmClustersCloudVmClusterIdentityConnector({
-    required this.connectionState,
-    required this.serviceAgentEmail,
-  });
-
+  required final pulumi.Input<String> serviceAgentEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionState': connectionState,
@@ -29,10 +22,16 @@ class GetCloudVmClustersCloudVmClusterIdentityConnector {
     };
   }
 
-  factory GetCloudVmClustersCloudVmClusterIdentityConnector.fromMap(Map<String, dynamic> map) {
-    return GetCloudVmClustersCloudVmClusterIdentityConnector(
-      connectionState: pulumi.Input.fromValue(map['connectionState'] as String),
-      serviceAgentEmail: pulumi.Input.fromValue(map['serviceAgentEmail'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionState: pulumi.decodeInput(
+        map['connectionState'],
+        pulumi.decodeString,
+      ),
+      serviceAgentEmail: pulumi.decodeInput(
+        map['serviceAgentEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

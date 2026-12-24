@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PluginInstanceAuthConfigApiKeyConfigApiKey {
+class const PluginInstanceAuthConfigApiKeyConfigApiKey({
   /// The resource name of the secret version in the format,
   /// format as: `projects/*/secrets/*/versions/*`.
   ///
   /// &lt;a name="nestedAuthConfigOauth2ClientCredentialsConfig"&gt;&lt;/a&gt;The `oauth2ClientCredentialsConfig` block supports:
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [PluginInstanceAuthConfigApiKeyConfigApiKey].
-  /// [secretVersion] The resource name of the secret version in the format,
-  const PluginInstanceAuthConfigApiKeyConfigApiKey({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory PluginInstanceAuthConfigApiKeyConfigApiKey.fromMap(Map<String, dynamic> map) {
-    return PluginInstanceAuthConfigApiKeyConfigApiKey(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

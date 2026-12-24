@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWorkflowAccessKey.
-class GetWorkflowAccessKeyResult {
+class const GetWorkflowAccessKeyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Gets or sets the resource id.
-  final String? id;
+  final String? id,
+
   /// Gets the workflow access key name.
-  final String? name;
+  final String? name,
+
   /// Gets or sets the not-after time.
-  final String? notAfter;
+  final String? notAfter,
+
   /// Gets or sets the not-before time.
-  final String? notBefore;
+  final String? notBefore,
+
   /// Gets the workflow access key type.
-  final String? type;
-
-  /// Creates a new [GetWorkflowAccessKeyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Gets or sets the resource id.
-  /// [name] Gets the workflow access key name.
-  /// [notAfter] Gets or sets the not-after time.
-  /// [notBefore] Gets or sets the not-before time.
-  /// [type] Gets the workflow access key type.
-  const GetWorkflowAccessKeyResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.notAfter,
-    this.notBefore,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -43,14 +33,17 @@ class GetWorkflowAccessKeyResult {
     };
   }
 
-  factory GetWorkflowAccessKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkflowAccessKeyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notAfter: (() { final guardedValue = map['notAfter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notBefore: (() { final guardedValue = map['notBefore']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      notAfter: pulumi.decodeOptional(map['notAfter'], pulumi.decodeString),
+      notBefore: pulumi.decodeOptional(map['notBefore'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

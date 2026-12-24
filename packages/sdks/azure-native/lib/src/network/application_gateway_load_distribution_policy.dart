@@ -1,46 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_load_distribution_target.dart';
 
 /// Load Distribution Policy of an application gateway.
-class ApplicationGatewayLoadDistributionPolicy {
+class const ApplicationGatewayLoadDistributionPolicy({
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Load Distribution Targets resource of an application gateway.
-  final pulumi.Input<dynamic>? loadDistributionAlgorithm;
+  final pulumi.Input<dynamic>? loadDistributionAlgorithm,
+
   /// Load Distribution Targets resource of an application gateway.
-  final pulumi.Input<List<ApplicationGatewayLoadDistributionTarget>?>? loadDistributionTargets;
+  final pulumi.Input<List<ApplicationGatewayLoadDistributionTarget>?>?
+  loadDistributionTargets,
+
   /// Name of the load distribution policy that is unique within an Application Gateway.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ApplicationGatewayLoadDistributionPolicy].
-  /// [id] Resource ID.
-  /// [loadDistributionAlgorithm] Load Distribution Targets resource of an application gateway.
-  /// [loadDistributionTargets] Load Distribution Targets resource of an application gateway.
-  /// [name] Name of the load distribution policy that is unique within an Application Gateway.
-  const ApplicationGatewayLoadDistributionPolicy({
-    this.id,
-    this.loadDistributionAlgorithm,
-    this.loadDistributionTargets,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
       'loadDistributionAlgorithm': ?loadDistributionAlgorithm,
-      'loadDistributionTargets': ?pulumi.Input.mapOptionalInputValue<List<ApplicationGatewayLoadDistributionTarget>, List<Map<String, dynamic>>>(loadDistributionTargets, (value) => pulumi.Input.encodeList<ApplicationGatewayLoadDistributionTarget, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'loadDistributionTargets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ApplicationGatewayLoadDistributionTarget>,
+            List<Map<String, dynamic>>
+          >(
+            loadDistributionTargets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ApplicationGatewayLoadDistributionTarget,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
     };
   }
 
-  factory ApplicationGatewayLoadDistributionPolicy.fromMap(Map<String, dynamic> map) {
-    return ApplicationGatewayLoadDistributionPolicy(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadDistributionAlgorithm: (() { final guardedValue = map['loadDistributionAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      loadDistributionTargets: (() { final guardedValue = map['loadDistributionTargets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ApplicationGatewayLoadDistributionTarget>(guardedValue, (value) => ApplicationGatewayLoadDistributionTarget.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      loadDistributionAlgorithm: pulumi.decodeOptionalInput(
+        map['loadDistributionAlgorithm'],
+        (value) => value,
+      ),
+      loadDistributionTargets: pulumi.decodeOptionalInput(
+        map['loadDistributionTargets'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayLoadDistributionTarget.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

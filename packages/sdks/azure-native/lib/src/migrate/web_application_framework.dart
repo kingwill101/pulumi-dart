@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Framework specific data for a web application.
-class WebApplicationFramework {
+class const WebApplicationFramework({
   /// Gets or sets Name of the framework.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Gets or sets Version of the framework.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [WebApplicationFramework].
-  /// [name] Gets or sets Name of the framework.
-  /// [version] Gets or sets Version of the framework.
-  const WebApplicationFramework({
-    this.name,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'version': ?version,
-    };
+    return <String, dynamic>{'name': ?name, 'version': ?version};
   }
 
-  factory WebApplicationFramework.fromMap(Map<String, dynamic> map) {
-    return WebApplicationFramework(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

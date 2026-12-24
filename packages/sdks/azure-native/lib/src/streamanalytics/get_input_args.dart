@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInput.
 /// {@endtemplate}
 /// {@macro pulumi_streamanalytics_get_input_args_doc}
-class GetInputArgs {
+class const GetInputArgs({
   /// The name of the input.
-  final pulumi.Input<String> inputName;
+  required final pulumi.Input<String> inputName,
+
   /// The name of the streaming job.
-  final pulumi.Input<String> jobName;
+  required final pulumi.Input<String> jobName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetInputArgs].
-  /// [inputName] The name of the input.
-  /// [jobName] The name of the streaming job.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetInputArgs({
-    required this.inputName,
-    required this.jobName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputName': inputName,
@@ -32,11 +24,14 @@ class GetInputArgs {
     };
   }
 
-  factory GetInputArgs.fromMap(Map<String, dynamic> map) {
-    return GetInputArgs(
-      inputName: pulumi.Input.fromValue(map['inputName'] as String),
-      jobName: pulumi.Input.fromValue(map['jobName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputName: pulumi.decodeInput(map['inputName'], pulumi.decodeString),
+      jobName: pulumi.decodeInput(map['jobName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

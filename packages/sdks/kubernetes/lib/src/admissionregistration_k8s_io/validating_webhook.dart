@@ -1,19 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/label_selector.dart';
 import 'match_condition.dart';
 import 'rule_with_operations.dart';
 import 'webhook_client_config.dart';
 
 /// ValidatingWebhook describes an admission webhook and the resources and operations it applies to.
-class ValidatingWebhook {
+class const ValidatingWebhook({
   /// admissionReviewVersions is an ordered list of preferred `AdmissionReview` versions the Webhook expects. API server will try to use first version in the list which it supports. If none of the versions specified in this list supported by API server, validation will fail for this object. If a persisted webhook configuration specifies allowed versions and does not include any versions known to the API Server, calls to the webhook will fail and be subject to the failure policy.
-  final pulumi.Input<List<String>> admissionReviewVersions;
+  required final pulumi.Input<List<String>> admissionReviewVersions,
+
   /// clientConfig defines how to communicate with the hook. Required
-  final pulumi.Input<WebhookClientConfig> clientConfig;
+  required final pulumi.Input<WebhookClientConfig> clientConfig,
+
   /// failurePolicy defines how unrecognized errors from the admission endpoint are handled - allowed values are Ignore or Fail. Defaults to Fail.
-  final pulumi.Input<String?>? failurePolicy;
+  final pulumi.Input<String?>? failurePolicy,
+
   /// matchConditions is a list of conditions that must be met for a request to be sent to this webhook. Match conditions filter requests that have already been matched by the rules, namespaceSelector, and objectSelector. An empty list of matchConditions matches all requests. There are a maximum of 64 match conditions allowed.
   ///
   /// The exact matching logic is (in order):
@@ -22,7 +26,8 @@ class ValidatingWebhook {
   /// 3. If any matchCondition evaluates to an error (but none are FALSE):
   /// - If failurePolicy=Fail, reject the request
   /// - If failurePolicy=Ignore, the error is ignored and the webhook is skipped
-  final pulumi.Input<List<MatchCondition>?>? matchConditions;
+  final pulumi.Input<List<MatchCondition>?>? matchConditions,
+
   /// matchPolicy defines how the "rules" list is used to match incoming requests. Allowed values are "Exact" or "Equivalent".
   ///
   /// - Exact: match a request only if it exactly matches a specified rule. For example, if deployments can be modified via apps/v1, apps/v1beta1, and extensions/v1beta1, but "rules" only included `apiGroups:["apps"], apiVersions:["v1"], resources: ["deployments"]`, a request to apps/v1beta1 or extensions/v1beta1 would not be sent to the webhook.
@@ -30,9 +35,11 @@ class ValidatingWebhook {
   /// - Equivalent: match a request if modifies a resource listed in rules, even via another API group or version. For example, if deployments can be modified via apps/v1, apps/v1beta1, and extensions/v1beta1, and "rules" only included `apiGroups:["apps"], apiVersions:["v1"], resources: ["deployments"]`, a request to apps/v1beta1 or extensions/v1beta1 would be converted to apps/v1 and sent to the webhook.
   ///
   /// Defaults to "Equivalent"
-  final pulumi.Input<String?>? matchPolicy;
+  final pulumi.Input<String?>? matchPolicy,
+
   /// name is the name of the admission webhook. Name should be fully qualified, e.g., imagepolicy.kubernetes.io, where "imagepolicy" is the name of the webhook, and kubernetes.io is the name of the organization. Required.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// namespaceSelector decides whether to run the webhook on an object based on whether the namespace for that object matches the selector. If the object itself is a namespace, the matching is performed on object.metadata.labels. If the object is another cluster scoped resource, it never skips the webhook.
   ///
   /// For example, to run the webhook on any objects whose namespace is not associated with "runlevel" of "0" or "1";  you will set the selector as follows: "namespaceSelector": {
@@ -64,71 +71,110 @@ class ValidatingWebhook {
   /// See https://kubernetes.io/docs/concepts/overview/working-with-objects/labels for more examples of label selectors.
   ///
   /// Default to the empty LabelSelector, which matches everything.
-  final pulumi.Input<LabelSelector?>? namespaceSelector;
+  final pulumi.Input<LabelSelector?>? namespaceSelector,
+
   /// objectSelector decides whether to run the webhook based on if the object has matching labels. objectSelector is evaluated against both the oldObject and newObject that would be sent to the webhook, and is considered to match if either object matches the selector. A null object (oldObject in the case of create, or newObject in the case of delete) or an object that cannot have labels (like a DeploymentRollback or a PodProxyOptions object) is not considered to match. Use the object selector only if the webhook is opt-in, because end users may skip the admission webhook by setting the labels. Default to the empty LabelSelector, which matches everything.
-  final pulumi.Input<LabelSelector?>? objectSelector;
+  final pulumi.Input<LabelSelector?>? objectSelector,
+
   /// rules describes what operations on what resources/subresources the webhook cares about. The webhook cares about an operation if it matches _any_ Rule. However, in order to prevent ValidatingAdmissionWebhooks and MutatingAdmissionWebhooks from putting the cluster in a state which cannot be recovered from without completely disabling the plugin, ValidatingAdmissionWebhooks and MutatingAdmissionWebhooks are never called on admission requests for ValidatingWebhookConfiguration and MutatingWebhookConfiguration objects.
-  final pulumi.Input<List<RuleWithOperations>?>? rules;
+  final pulumi.Input<List<RuleWithOperations>?>? rules,
+
   /// sideEffects states whether this webhook has side effects. Acceptable values are: None, NoneOnDryRun (webhooks created via v1beta1 may also specify Some or Unknown). Webhooks with side effects MUST implement a reconciliation system, since a request may be rejected by a future step in the admission chain and the side effects therefore need to be undone. Requests with the dryRun attribute will be auto-rejected if they match a webhook with sideEffects == Unknown or Some.
-  final pulumi.Input<String> sideEffects;
+  required final pulumi.Input<String> sideEffects,
+
   /// timeoutSeconds specifies the timeout for this webhook. After the timeout passes, the webhook call will be ignored or the API call will fail based on the failure policy. The timeout value must be between 1 and 30 seconds. Default to 10 seconds.
-  final pulumi.Input<int?>? timeoutSeconds;
-
-  /// Creates a new [ValidatingWebhook].
-  /// [admissionReviewVersions] admissionReviewVersions is an ordered list of preferred `AdmissionReview` versions the Webhook expects. API server will try to use first version in the list which it supports. If none of the versions specified in this list supported by API server, validation will fail for this object. If a persisted webhook configuration specifies allowed versions and does not include any versions known to the API Server, calls to the webhook will fail and be subject to the failure policy.
-  /// [clientConfig] clientConfig defines how to communicate with the hook. Required
-  /// [failurePolicy] failurePolicy defines how unrecognized errors from the admission endpoint are handled - allowed values are Ignore or Fail. Defaults to Fail.
-  /// [matchConditions] matchConditions is a list of conditions that must be met for a request to be sent to this webhook. Match conditions filter requests that have already been matched by the rules, namespaceSelector, and objectSelector. An empty list of matchConditions matches all requests. There are a maximum of 64 match conditions allowed.
-  /// [matchPolicy] matchPolicy defines how the "rules" list is used to match incoming requests. Allowed values are "Exact" or "Equivalent".
-  /// [name] name is the name of the admission webhook. Name should be fully qualified, e.g., imagepolicy.kubernetes.io, where "imagepolicy" is the name of the webhook, and kubernetes.io is the name of the organization. Required.
-  /// [namespaceSelector] namespaceSelector decides whether to run the webhook on an object based on whether the namespace for that object matches the selector. If the object itself is a namespace, the matching is performed on object.metadata.labels. If the object is another cluster scoped resource, it never skips the webhook.
-  /// [objectSelector] objectSelector decides whether to run the webhook based on if the object has matching labels. objectSelector is evaluated against both the oldObject and newObject that would be sent to the webhook, and is considered to match if either object matches the selector. A null object (oldObject in the case of create, or newObject in the case of delete) or an object that cannot have labels (like a DeploymentRollback or a PodProxyOptions object) is not considered to match. Use the object selector only if the webhook is opt-in, because end users may skip the admission webhook by setting the labels. Default to the empty LabelSelector, which matches everything.
-  /// [rules] rules describes what operations on what resources/subresources the webhook cares about. The webhook cares about an operation if it matches _any_ Rule. However, in order to prevent ValidatingAdmissionWebhooks and MutatingAdmissionWebhooks from putting the cluster in a state which cannot be recovered from without completely disabling the plugin, ValidatingAdmissionWebhooks and MutatingAdmissionWebhooks are never called on admission requests for ValidatingWebhookConfiguration and MutatingWebhookConfiguration objects.
-  /// [sideEffects] sideEffects states whether this webhook has side effects. Acceptable values are: None, NoneOnDryRun (webhooks created via v1beta1 may also specify Some or Unknown). Webhooks with side effects MUST implement a reconciliation system, since a request may be rejected by a future step in the admission chain and the side effects therefore need to be undone. Requests with the dryRun attribute will be auto-rejected if they match a webhook with sideEffects == Unknown or Some.
-  /// [timeoutSeconds] timeoutSeconds specifies the timeout for this webhook. After the timeout passes, the webhook call will be ignored or the API call will fail based on the failure policy. The timeout value must be between 1 and 30 seconds. Default to 10 seconds.
-  const ValidatingWebhook({
-    required this.admissionReviewVersions,
-    required this.clientConfig,
-    this.failurePolicy,
-    this.matchConditions,
-    this.matchPolicy,
-    required this.name,
-    this.namespaceSelector,
-    this.objectSelector,
-    this.rules,
-    required this.sideEffects,
-    this.timeoutSeconds,
-  });
-
+  final pulumi.Input<int?>? timeoutSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'admissionReviewVersions': admissionReviewVersions,
-      'clientConfig': pulumi.Input.mapInputValue<WebhookClientConfig, Map<String, dynamic>>(clientConfig, (value) => value.toMap()),
+      'clientConfig':
+          pulumi.Input.mapInputValue<WebhookClientConfig, Map<String, dynamic>>(
+            clientConfig,
+            (value) => value.toMap(),
+          ),
       'failurePolicy': ?failurePolicy,
-      'matchConditions': ?pulumi.Input.mapOptionalInputValue<List<MatchCondition>, List<Map<String, dynamic>>>(matchConditions, (value) => pulumi.Input.encodeList<MatchCondition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'matchConditions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MatchCondition>,
+            List<Map<String, dynamic>>
+          >(
+            matchConditions,
+            (value) =>
+                pulumi.Input.encodeList<MatchCondition, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'matchPolicy': ?matchPolicy,
       'name': name,
-      'namespaceSelector': ?pulumi.Input.mapOptionalInputValue<LabelSelector, Map<String, dynamic>>(namespaceSelector, (value) => value.toMap()),
-      'objectSelector': ?pulumi.Input.mapOptionalInputValue<LabelSelector, Map<String, dynamic>>(objectSelector, (value) => value.toMap()),
-      'rules': ?pulumi.Input.mapOptionalInputValue<List<RuleWithOperations>, List<Map<String, dynamic>>>(rules, (value) => pulumi.Input.encodeList<RuleWithOperations, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'namespaceSelector':
+          ?pulumi.Input.mapOptionalInputValue<
+            LabelSelector,
+            Map<String, dynamic>
+          >(namespaceSelector, (value) => value.toMap()),
+      'objectSelector':
+          ?pulumi.Input.mapOptionalInputValue<
+            LabelSelector,
+            Map<String, dynamic>
+          >(objectSelector, (value) => value.toMap()),
+      'rules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RuleWithOperations>,
+            List<Map<String, dynamic>>
+          >(
+            rules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RuleWithOperations,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'sideEffects': sideEffects,
       'timeoutSeconds': ?timeoutSeconds,
     };
   }
 
-  factory ValidatingWebhook.fromMap(Map<String, dynamic> map) {
-    return ValidatingWebhook(
-      admissionReviewVersions: pulumi.Input.fromValue((map['admissionReviewVersions'] as List).cast<String>()),
-      clientConfig: pulumi.Input.fromValue(WebhookClientConfig.fromMap((map['clientConfig']! as Map).cast<String, dynamic>())),
-      failurePolicy: (() { final guardedValue = map['failurePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchConditions: (() { final guardedValue = map['matchConditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MatchCondition>(guardedValue, (value) => MatchCondition.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      matchPolicy: (() { final guardedValue = map['matchPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespaceSelector: (() { final guardedValue = map['namespaceSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LabelSelector.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objectSelector: (() { final guardedValue = map['objectSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LabelSelector.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rules: (() { final guardedValue = map['rules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RuleWithOperations>(guardedValue, (value) => RuleWithOperations.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      sideEffects: pulumi.Input.fromValue(map['sideEffects'] as String),
-      timeoutSeconds: (() { final guardedValue = map['timeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      admissionReviewVersions: pulumi.decodeInput(
+        map['admissionReviewVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      clientConfig: pulumi.decodeObjectInput(
+        map['clientConfig'],
+        WebhookClientConfig.fromMap,
+      ),
+      failurePolicy: pulumi.decodeOptionalInput(
+        map['failurePolicy'],
+        pulumi.decodeString,
+      ),
+      matchConditions: pulumi.decodeOptionalInput(
+        map['matchConditions'],
+        (value) => pulumi.decodeObjectList(value, MatchCondition.fromMap),
+      ),
+      matchPolicy: pulumi.decodeOptionalInput(
+        map['matchPolicy'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespaceSelector: pulumi.decodeOptionalObjectInput(
+        map['namespaceSelector'],
+        LabelSelector.fromMap,
+      ),
+      objectSelector: pulumi.decodeOptionalObjectInput(
+        map['objectSelector'],
+        LabelSelector.fromMap,
+      ),
+      rules: pulumi.decodeOptionalInput(
+        map['rules'],
+        (value) => pulumi.decodeObjectList(value, RuleWithOperations.fromMap),
+      ),
+      sideEffects: pulumi.decodeInput(map['sideEffects'], pulumi.decodeString),
+      timeoutSeconds: pulumi.decodeOptionalInput(
+        map['timeoutSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

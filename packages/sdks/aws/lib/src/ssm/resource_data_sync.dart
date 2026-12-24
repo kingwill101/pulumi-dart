@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_data_sync_args.dart';
 import 'resource_data_sync_s3_destination.dart';
 import 'resource_data_sync_state.dart';
@@ -492,8 +493,10 @@ import 'resource_data_sync_state.dart';
 class ResourceDataSync extends pulumi.CustomResource {
   /// Name for the configuration.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Amazon S3 configuration details for the sync.
   late final pulumi.Output<ResourceDataSyncS3Destination> s3Destination;
 
@@ -506,14 +509,20 @@ class ResourceDataSync extends pulumi.CustomResource {
     ResourceDataSyncArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/resourceDataSync:ResourceDataSync',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssm/resourceDataSync:ResourceDataSync',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    s3Destination = registerOutput<ResourceDataSyncS3Destination>('s3Destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDataSyncS3Destination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3Destination = registerOutput<ResourceDataSyncS3Destination>(
+      's3Destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDataSyncS3Destination.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [ResourceDataSync] resource's state with the given [name] and [id].
@@ -535,14 +544,20 @@ class ResourceDataSync extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/resourceDataSync:ResourceDataSync',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/resourceDataSync:ResourceDataSync',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    s3Destination = registerOutput<ResourceDataSyncS3Destination>('s3Destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDataSyncS3Destination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3Destination = registerOutput<ResourceDataSyncS3Destination>(
+      's3Destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDataSyncS3Destination.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceDataSync] resource.
@@ -554,8 +569,14 @@ class ResourceDataSync extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    s3Destination = registerOutput<ResourceDataSyncS3Destination>('s3Destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceDataSyncS3Destination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3Destination = registerOutput<ResourceDataSyncS3Destination>(
+      's3Destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceDataSyncS3Destination.fromMap,
+      ),
+    );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data type and value of a parameter.
-class GoogleCloudChannelV1ValueResponse {
+class const GoogleCloudChannelV1ValueResponse({
   /// Represents a boolean value.
-  final pulumi.Input<bool> boolValue;
+  required final pulumi.Input<bool> boolValue,
+
   /// Represents a double value.
-  final pulumi.Input<double> doubleValue;
+  required final pulumi.Input<double> doubleValue,
+
   /// Represents an int64 value.
-  final pulumi.Input<String> int64Value;
+  required final pulumi.Input<String> int64Value,
+
   /// Represents an 'Any' proto value.
-  final pulumi.Input<Map<String, String>> protoValue;
+  required final pulumi.Input<Map<String, String>> protoValue,
+
   /// Represents a string value.
-  final pulumi.Input<String> stringValue;
-
-  /// Creates a new [GoogleCloudChannelV1ValueResponse].
-  /// [boolValue] Represents a boolean value.
-  /// [doubleValue] Represents a double value.
-  /// [int64Value] Represents an int64 value.
-  /// [protoValue] Represents an 'Any' proto value.
-  /// [stringValue] Represents a string value.
-  const GoogleCloudChannelV1ValueResponse({
-    required this.boolValue,
-    required this.doubleValue,
-    required this.int64Value,
-    required this.protoValue,
-    required this.stringValue,
-  });
-
+  required final pulumi.Input<String> stringValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'boolValue': boolValue,
@@ -39,13 +29,16 @@ class GoogleCloudChannelV1ValueResponse {
     };
   }
 
-  factory GoogleCloudChannelV1ValueResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudChannelV1ValueResponse(
-      boolValue: pulumi.Input.fromValue(map['boolValue'] as bool),
-      doubleValue: pulumi.Input.fromValue((map['doubleValue'] as num).toDouble()),
-      int64Value: pulumi.Input.fromValue(map['int64Value'] as String),
-      protoValue: pulumi.Input.fromValue((map['protoValue'] as Map).cast<String, String>()),
-      stringValue: pulumi.Input.fromValue(map['stringValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      boolValue: pulumi.decodeInput(map['boolValue'], pulumi.decodeBool),
+      doubleValue: pulumi.decodeInput(map['doubleValue'], pulumi.decodeNumber),
+      int64Value: pulumi.decodeInput(map['int64Value'], pulumi.decodeString),
+      protoValue: pulumi.decodeInput(
+        map['protoValue'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      stringValue: pulumi.decodeInput(map['stringValue'], pulumi.decodeString),
     );
   }
 }

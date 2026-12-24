@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_name_access_association_args.dart';
 import 'domain_name_access_association_state.dart';
 
@@ -141,16 +142,22 @@ import 'domain_name_access_association_state.dart';
 class DomainNameAccessAssociation extends pulumi.CustomResource {
   /// Identifier of the domain name access association source. For a `VPCE`, the value is the VPC endpoint ID.
   late final pulumi.Output<String> accessAssociationSource;
+
   /// Type of the domain name access association source. Valid values are `VPCE`.
   late final pulumi.Output<String> accessAssociationSourceType;
+
   /// ARN of the domain name access association.
   late final pulumi.Output<String> arn;
+
   /// ARN of the domain name.
   late final pulumi.Output<String> domainNameArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -163,18 +170,32 @@ class DomainNameAccessAssociation extends pulumi.CustomResource {
     DomainNameAccessAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/domainNameAccessAssociation:DomainNameAccessAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apigateway/domainNameAccessAssociation:DomainNameAccessAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accessAssociationSource = registerOutput<String>('accessAssociationSource');
-    accessAssociationSourceType = registerOutput<String>('accessAssociationSourceType');
+    accessAssociationSourceType = registerOutput<String>(
+      'accessAssociationSourceType',
+    );
     arn = registerOutput<String>('arn');
     domainNameArn = registerOutput<String>('domainNameArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DomainNameAccessAssociation] resource's state with the given [name] and [id].
@@ -196,18 +217,32 @@ class DomainNameAccessAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/domainNameAccessAssociation:DomainNameAccessAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigateway/domainNameAccessAssociation:DomainNameAccessAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessAssociationSource = registerOutput<String>('accessAssociationSource');
-    accessAssociationSourceType = registerOutput<String>('accessAssociationSourceType');
+    accessAssociationSourceType = registerOutput<String>(
+      'accessAssociationSourceType',
+    );
     arn = registerOutput<String>('arn');
     domainNameArn = registerOutput<String>('domainNameArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DomainNameAccessAssociation] resource.
@@ -220,11 +255,25 @@ class DomainNameAccessAssociation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accessAssociationSource = registerOutput<String>('accessAssociationSource');
-    accessAssociationSourceType = registerOutput<String>('accessAssociationSourceType');
+    accessAssociationSourceType = registerOutput<String>(
+      'accessAssociationSourceType',
+    );
     arn = registerOutput<String>('arn');
     domainNameArn = registerOutput<String>('domainNameArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

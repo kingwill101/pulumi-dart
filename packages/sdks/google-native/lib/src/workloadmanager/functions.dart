@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_evaluation_args.dart';
 import 'get_evaluation_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<GetEvaluationResult> getEvaluationOutput(
   GetEvaluationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:workloadmanager/v1:getEvaluation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEvaluationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:workloadmanager/v1:getEvaluation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEvaluationResult.fromMap);
 }

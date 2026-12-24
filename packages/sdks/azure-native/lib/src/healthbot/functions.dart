@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bot_args.dart';
 import 'get_bot_result.dart';
 import 'list_bot_secrets_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetBotResult> getBotOutput(
   GetBotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:healthbot:getBot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:healthbot:getBot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotResult.fromMap);
 }
 
 /// List all secrets of a HealthBot.
@@ -59,9 +62,11 @@ pulumi.Output<ListBotSecretsResult> listBotSecretsOutput(
   ListBotSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:healthbot:listBotSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListBotSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:healthbot:listBotSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListBotSecretsResult.fromMap);
 }

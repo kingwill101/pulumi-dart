@@ -2,42 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoutersRouterNat {
-  final pulumi.Input<bool> enableEndpointIndependentMapping;
-  final pulumi.Input<int> icmpIdleTimeoutSec;
-  final pulumi.Input<int> minPortsPerVm;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> natIpAllocateOption;
-  final pulumi.Input<List<String>> natIps;
-  final pulumi.Input<String> sourceSubnetworkIpRangesToNat;
-  final pulumi.Input<int> tcpEstablishedIdleTimeoutSec;
-  final pulumi.Input<int> tcpTransitoryIdleTimeoutSec;
-  final pulumi.Input<int> udpIdleTimeoutSec;
-
-  /// Creates a new [GetRoutersRouterNat].
-  /// [enableEndpointIndependentMapping] Required.
-  /// [icmpIdleTimeoutSec] Required.
-  /// [minPortsPerVm] Required.
-  /// [name] Required.
-  /// [natIpAllocateOption] Required.
-  /// [natIps] Required.
-  /// [sourceSubnetworkIpRangesToNat] Required.
-  /// [tcpEstablishedIdleTimeoutSec] Required.
-  /// [tcpTransitoryIdleTimeoutSec] Required.
-  /// [udpIdleTimeoutSec] Required.
-  const GetRoutersRouterNat({
-    required this.enableEndpointIndependentMapping,
-    required this.icmpIdleTimeoutSec,
-    required this.minPortsPerVm,
-    required this.name,
-    required this.natIpAllocateOption,
-    required this.natIps,
-    required this.sourceSubnetworkIpRangesToNat,
-    required this.tcpEstablishedIdleTimeoutSec,
-    required this.tcpTransitoryIdleTimeoutSec,
-    required this.udpIdleTimeoutSec,
-  });
-
+class const GetRoutersRouterNat({
+  required final pulumi.Input<bool> enableEndpointIndependentMapping,
+  required final pulumi.Input<int> icmpIdleTimeoutSec,
+  required final pulumi.Input<int> minPortsPerVm,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> natIpAllocateOption,
+  required final pulumi.Input<List<String>> natIps,
+  required final pulumi.Input<String> sourceSubnetworkIpRangesToNat,
+  required final pulumi.Input<int> tcpEstablishedIdleTimeoutSec,
+  required final pulumi.Input<int> tcpTransitoryIdleTimeoutSec,
+  required final pulumi.Input<int> udpIdleTimeoutSec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableEndpointIndependentMapping': enableEndpointIndependentMapping,
@@ -53,18 +29,42 @@ class GetRoutersRouterNat {
     };
   }
 
-  factory GetRoutersRouterNat.fromMap(Map<String, dynamic> map) {
-    return GetRoutersRouterNat(
-      enableEndpointIndependentMapping: pulumi.Input.fromValue(map['enableEndpointIndependentMapping'] as bool),
-      icmpIdleTimeoutSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['icmpIdleTimeoutSec'])),
-      minPortsPerVm: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minPortsPerVm'])),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      natIpAllocateOption: pulumi.Input.fromValue(map['natIpAllocateOption'] as String),
-      natIps: pulumi.Input.fromValue((map['natIps'] as List).cast<String>()),
-      sourceSubnetworkIpRangesToNat: pulumi.Input.fromValue(map['sourceSubnetworkIpRangesToNat'] as String),
-      tcpEstablishedIdleTimeoutSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['tcpEstablishedIdleTimeoutSec'])),
-      tcpTransitoryIdleTimeoutSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['tcpTransitoryIdleTimeoutSec'])),
-      udpIdleTimeoutSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['udpIdleTimeoutSec'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableEndpointIndependentMapping: pulumi.decodeInput(
+        map['enableEndpointIndependentMapping'],
+        pulumi.decodeBool,
+      ),
+      icmpIdleTimeoutSec: pulumi.decodeInput(
+        map['icmpIdleTimeoutSec'],
+        pulumi.decodeInt,
+      ),
+      minPortsPerVm: pulumi.decodeInput(map['minPortsPerVm'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      natIpAllocateOption: pulumi.decodeInput(
+        map['natIpAllocateOption'],
+        pulumi.decodeString,
+      ),
+      natIps: pulumi.decodeInput(
+        map['natIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceSubnetworkIpRangesToNat: pulumi.decodeInput(
+        map['sourceSubnetworkIpRangesToNat'],
+        pulumi.decodeString,
+      ),
+      tcpEstablishedIdleTimeoutSec: pulumi.decodeInput(
+        map['tcpEstablishedIdleTimeoutSec'],
+        pulumi.decodeInt,
+      ),
+      tcpTransitoryIdleTimeoutSec: pulumi.decodeInput(
+        map['tcpTransitoryIdleTimeoutSec'],
+        pulumi.decodeInt,
+      ),
+      udpIdleTimeoutSec: pulumi.decodeInput(
+        map['udpIdleTimeoutSec'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNetworkGatewayConnectionTrafficSelectorPolicy {
+class const VirtualNetworkGatewayConnectionTrafficSelectorPolicy({
   /// List of local CIDRs.
-  final pulumi.Input<List<String>> localAddressCidrs;
+  required final pulumi.Input<List<String>> localAddressCidrs,
+
   /// List of remote CIDRs.
-  final pulumi.Input<List<String>> remoteAddressCidrs;
-
-  /// Creates a new [VirtualNetworkGatewayConnectionTrafficSelectorPolicy].
-  /// [localAddressCidrs] List of local CIDRs.
-  /// [remoteAddressCidrs] List of remote CIDRs.
-  const VirtualNetworkGatewayConnectionTrafficSelectorPolicy({
-    required this.localAddressCidrs,
-    required this.remoteAddressCidrs,
-  });
-
+  required final pulumi.Input<List<String>> remoteAddressCidrs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'localAddressCidrs': localAddressCidrs,
@@ -23,10 +16,16 @@ class VirtualNetworkGatewayConnectionTrafficSelectorPolicy {
     };
   }
 
-  factory VirtualNetworkGatewayConnectionTrafficSelectorPolicy.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkGatewayConnectionTrafficSelectorPolicy(
-      localAddressCidrs: pulumi.Input.fromValue((map['localAddressCidrs'] as List).cast<String>()),
-      remoteAddressCidrs: pulumi.Input.fromValue((map['remoteAddressCidrs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localAddressCidrs: pulumi.decodeInput(
+        map['localAddressCidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      remoteAddressCidrs: pulumi.decodeInput(
+        map['remoteAddressCidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceNetworkConfigurationEgressConfiguration {
+class const ServiceNetworkConfigurationEgressConfiguration({
   /// Type of egress configuration. Valid values are: `DEFAULT` and `VPC`.
-  final pulumi.Input<String?>? egressType;
+  final pulumi.Input<String?>? egressType,
+
   /// ARN of the App Runner VPC connector that you want to associate with your App Runner service. Only valid when `EgressType = VPC`.
-  final pulumi.Input<String?>? vpcConnectorArn;
-
-  /// Creates a new [ServiceNetworkConfigurationEgressConfiguration].
-  /// [egressType] Type of egress configuration. Valid values are: `DEFAULT` and `VPC`.
-  /// [vpcConnectorArn] ARN of the App Runner VPC connector that you want to associate with your App Runner service. Only valid when `EgressType = VPC`.
-  const ServiceNetworkConfigurationEgressConfiguration({
-    this.egressType,
-    this.vpcConnectorArn,
-  });
-
+  final pulumi.Input<String?>? vpcConnectorArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'egressType': ?egressType,
@@ -23,10 +16,16 @@ class ServiceNetworkConfigurationEgressConfiguration {
     };
   }
 
-  factory ServiceNetworkConfigurationEgressConfiguration.fromMap(Map<String, dynamic> map) {
-    return ServiceNetworkConfigurationEgressConfiguration(
-      egressType: (() { final guardedValue = map['egressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcConnectorArn: (() { final guardedValue = map['vpcConnectorArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      egressType: pulumi.decodeOptionalInput(
+        map['egressType'],
+        pulumi.decodeString,
+      ),
+      vpcConnectorArn: pulumi.decodeOptionalInput(
+        map['vpcConnectorArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

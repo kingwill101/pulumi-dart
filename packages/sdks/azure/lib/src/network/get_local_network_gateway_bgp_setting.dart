@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLocalNetworkGatewayBgpSetting {
+class const GetLocalNetworkGatewayBgpSetting({
   /// The BGP speaker's ASN.
-  final pulumi.Input<int> asn;
+  required final pulumi.Input<int> asn,
+
   /// The BGP peering address and BGP identifier of this BGP speaker.
-  final pulumi.Input<String> bgpPeeringAddress;
+  required final pulumi.Input<String> bgpPeeringAddress,
+
   /// The weight added to routes learned from this BGP speaker.
-  final pulumi.Input<int> peerWeight;
-
-  /// Creates a new [GetLocalNetworkGatewayBgpSetting].
-  /// [asn] The BGP speaker's ASN.
-  /// [bgpPeeringAddress] The BGP peering address and BGP identifier of this BGP speaker.
-  /// [peerWeight] The weight added to routes learned from this BGP speaker.
-  const GetLocalNetworkGatewayBgpSetting({
-    required this.asn,
-    required this.bgpPeeringAddress,
-    required this.peerWeight,
-  });
-
+  required final pulumi.Input<int> peerWeight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asn': asn,
@@ -28,11 +20,14 @@ class GetLocalNetworkGatewayBgpSetting {
     };
   }
 
-  factory GetLocalNetworkGatewayBgpSetting.fromMap(Map<String, dynamic> map) {
-    return GetLocalNetworkGatewayBgpSetting(
-      asn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['asn'])),
-      bgpPeeringAddress: pulumi.Input.fromValue(map['bgpPeeringAddress'] as String),
-      peerWeight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['peerWeight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asn: pulumi.decodeInput(map['asn'], pulumi.decodeInt),
+      bgpPeeringAddress: pulumi.decodeInput(
+        map['bgpPeeringAddress'],
+        pulumi.decodeString,
+      ),
+      peerWeight: pulumi.decodeInput(map['peerWeight'], pulumi.decodeInt),
     );
   }
 }

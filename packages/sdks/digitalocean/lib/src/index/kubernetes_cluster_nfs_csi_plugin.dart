@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterNfsCsiPlugin {
+class const KubernetesClusterNfsCsiPlugin({
   /// Boolean flag whether the NFS CSI plugin should be enabled or not.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [KubernetesClusterNfsCsiPlugin].
-  /// [enabled] Boolean flag whether the NFS CSI plugin should be enabled or not.
-  const KubernetesClusterNfsCsiPlugin({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory KubernetesClusterNfsCsiPlugin.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterNfsCsiPlugin(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

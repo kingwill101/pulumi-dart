@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainMapping.
 /// {@endtemplate}
 /// {@macro pulumi_appengine_v1alpha_get_domain_mapping_appengine_v1alpha_args_doc}
-class GetDomainMappingAppengineV1alphaArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String> domainMappingId;
-
-  /// Creates a new [GetDomainMappingAppengineV1alphaArgs].
-  /// [appId] Required.
-  /// [domainMappingId] Required.
-  const GetDomainMappingAppengineV1alphaArgs({
-    required this.appId,
-    required this.domainMappingId,
-  });
-
+class const GetDomainMappingAppengineV1alphaArgs({
+  required final pulumi.Input<String> appId,
+  required final pulumi.Input<String> domainMappingId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -25,10 +17,13 @@ class GetDomainMappingAppengineV1alphaArgs {
     };
   }
 
-  factory GetDomainMappingAppengineV1alphaArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainMappingAppengineV1alphaArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      domainMappingId: pulumi.Input.fromValue(map['domainMappingId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      domainMappingId: pulumi.decodeInput(
+        map['domainMappingId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

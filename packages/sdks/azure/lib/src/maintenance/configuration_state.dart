@@ -1,62 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_install_patches.dart';
 import 'configuration_window.dart';
 
 /// Input properties used for looking up and filtering Configuration resources.
-class ConfigurationState {
+class const ConfigurationState({
   /// The in guest user patch mode. Possible values are `Platform` or `User`. Must be specified when `scope` is `InGuestPatch`.
-  final pulumi.Input<String?>? inGuestUserPatchMode;
+  final pulumi.Input<String?>? inGuestUserPatchMode,
+
   /// An `installPatches` block as defined below.
   ///
   /// &gt; **Note:** `installPatches` must be specified when `scope` is `InGuestPatch`.
-  final pulumi.Input<ConfigurationInstallPatches?>? installPatches;
+  final pulumi.Input<ConfigurationInstallPatches?>? installPatches,
+
   /// Specified the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Specifies the name of the Maintenance Configuration. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A mapping of properties to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// The name of the Resource Group where the Maintenance Configuration should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// The scope of the Maintenance Configuration. Possible values are `Extension`, `Host`, `InGuestPatch`, `OSImage`, `SQLDB` or `SQLManagedInstance`.
-  final pulumi.Input<String?>? scope;
+  final pulumi.Input<String?>? scope,
+
   /// A mapping of tags to assign to the resource. The key could not contain upper case letter.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The visibility of the Maintenance Configuration. The only allowable value is `Custom`. Defaults to `Custom`.
-  final pulumi.Input<String?>? visibility;
+  final pulumi.Input<String?>? visibility,
+
   /// A `window` block as defined below.
-  final pulumi.Input<ConfigurationWindow?>? window;
-
-  /// Creates a new [ConfigurationState].
-  /// [inGuestUserPatchMode] The in guest user patch mode. Possible values are `Platform` or `User`. Must be specified when `scope` is `InGuestPatch`.
-  /// [installPatches] An `installPatches` block as defined below.
-  /// [location] Specified the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the Maintenance Configuration. Changing this forces a new resource to be created.
-  /// [properties] A mapping of properties to assign to the resource.
-  /// [resourceGroupName] The name of the Resource Group where the Maintenance Configuration should exist. Changing this forces a new resource to be created.
-  /// [scope] The scope of the Maintenance Configuration. Possible values are `Extension`, `Host`, `InGuestPatch`, `OSImage`, `SQLDB` or `SQLManagedInstance`.
-  /// [tags] A mapping of tags to assign to the resource. The key could not contain upper case letter.
-  /// [visibility] The visibility of the Maintenance Configuration. The only allowable value is `Custom`. Defaults to `Custom`.
-  /// [window] A `window` block as defined below.
-  const ConfigurationState({
-    this.inGuestUserPatchMode,
-    this.installPatches,
-    this.location,
-    this.name,
-    this.properties,
-    this.resourceGroupName,
-    this.scope,
-    this.tags,
-    this.visibility,
-    this.window,
-  });
-
+  final pulumi.Input<ConfigurationWindow?>? window,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inGuestUserPatchMode': ?inGuestUserPatchMode,
-      'installPatches': ?pulumi.Input.mapOptionalInputValue<ConfigurationInstallPatches, Map<String, dynamic>>(installPatches, (value) => value.toMap()),
+      'installPatches':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationInstallPatches,
+            Map<String, dynamic>
+          >(installPatches, (value) => value.toMap()),
       'location': ?location,
       'name': ?name,
       'properties': ?properties,
@@ -64,22 +54,50 @@ class ConfigurationState {
       'scope': ?scope,
       'tags': ?tags,
       'visibility': ?visibility,
-      'window': ?pulumi.Input.mapOptionalInputValue<ConfigurationWindow, Map<String, dynamic>>(window, (value) => value.toMap()),
+      'window':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationWindow,
+            Map<String, dynamic>
+          >(window, (value) => value.toMap()),
     };
   }
 
-  factory ConfigurationState.fromMap(Map<String, dynamic> map) {
-    return ConfigurationState(
-      inGuestUserPatchMode: (() { final guardedValue = map['inGuestUserPatchMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      installPatches: (() { final guardedValue = map['installPatches']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationInstallPatches.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      visibility: (() { final guardedValue = map['visibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      window: (() { final guardedValue = map['window']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationWindow.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inGuestUserPatchMode: pulumi.decodeOptionalInput(
+        map['inGuestUserPatchMode'],
+        pulumi.decodeString,
+      ),
+      installPatches: pulumi.decodeOptionalObjectInput(
+        map['installPatches'],
+        ConfigurationInstallPatches.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      visibility: pulumi.decodeOptionalInput(
+        map['visibility'],
+        pulumi.decodeString,
+      ),
+      window: pulumi.decodeOptionalObjectInput(
+        map['window'],
+        ConfigurationWindow.fromMap,
+      ),
     );
   }
 }

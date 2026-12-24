@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ComputeEnvironmentUpdatePolicy {
+class const ComputeEnvironmentUpdatePolicy({
   /// Job timeout (in minutes) when the compute environment infrastructure is updated.
-  final pulumi.Input<int?>? jobExecutionTimeoutMinutes;
+  final pulumi.Input<int?>? jobExecutionTimeoutMinutes,
+
   /// Whether jobs are automatically terminated when the compute environment infrastructure is updated.
-  final pulumi.Input<bool?>? terminateJobsOnUpdate;
-
-  /// Creates a new [ComputeEnvironmentUpdatePolicy].
-  /// [jobExecutionTimeoutMinutes] Job timeout (in minutes) when the compute environment infrastructure is updated.
-  /// [terminateJobsOnUpdate] Whether jobs are automatically terminated when the compute environment infrastructure is updated.
-  const ComputeEnvironmentUpdatePolicy({
-    this.jobExecutionTimeoutMinutes,
-    this.terminateJobsOnUpdate,
-  });
-
+  final pulumi.Input<bool?>? terminateJobsOnUpdate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobExecutionTimeoutMinutes': ?jobExecutionTimeoutMinutes,
@@ -23,10 +16,16 @@ class ComputeEnvironmentUpdatePolicy {
     };
   }
 
-  factory ComputeEnvironmentUpdatePolicy.fromMap(Map<String, dynamic> map) {
-    return ComputeEnvironmentUpdatePolicy(
-      jobExecutionTimeoutMinutes: (() { final guardedValue = map['jobExecutionTimeoutMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      terminateJobsOnUpdate: (() { final guardedValue = map['terminateJobsOnUpdate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobExecutionTimeoutMinutes: pulumi.decodeOptionalInput(
+        map['jobExecutionTimeoutMinutes'],
+        pulumi.decodeInt,
+      ),
+      terminateJobsOnUpdate: pulumi.decodeOptionalInput(
+        map['terminateJobsOnUpdate'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

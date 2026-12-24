@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKubernetesNodePoolSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_get_kubernetes_node_pool_snapshot_get_kubernetes_node_pool_snapshot_args_doc}
-class GetKubernetesNodePoolSnapshotArgs {
+class const GetKubernetesNodePoolSnapshotArgs({
   /// The name of the Kubernetes Node Pool Snapshot.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group in which the Kubernetes Node Pool Snapshot exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetKubernetesNodePoolSnapshotArgs].
-  /// [name] The name of the Kubernetes Node Pool Snapshot.
-  /// [resourceGroupName] The name of the Resource Group in which the Kubernetes Node Pool Snapshot exists.
-  const GetKubernetesNodePoolSnapshotArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetKubernetesNodePoolSnapshotArgs {
     };
   }
 
-  factory GetKubernetesNodePoolSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesNodePoolSnapshotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

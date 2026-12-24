@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RandomInteger resources.
-class RandomIntegerState {
+class const RandomIntegerState({
   /// Arbitrary map of values that, when changed, will trigger recreation of resource. See the main provider documentation for more information.
-  final pulumi.Input<Map<String, String>?>? keepers;
+  final pulumi.Input<Map<String, String>?>? keepers,
+
   /// The maximum inclusive value of the range.
-  final pulumi.Input<int?>? max;
+  final pulumi.Input<int?>? max,
+
   /// The minimum inclusive value of the range.
-  final pulumi.Input<int?>? min;
+  final pulumi.Input<int?>? min,
+
   /// The random integer result.
-  final pulumi.Input<int?>? result;
+  final pulumi.Input<int?>? result,
+
   /// A custom seed to always produce the same value.
-  final pulumi.Input<String?>? seed;
-
-  /// Creates a new [RandomIntegerState].
-  /// [keepers] Arbitrary map of values that, when changed, will trigger recreation of resource. See the main provider documentation for more information.
-  /// [max] The maximum inclusive value of the range.
-  /// [min] The minimum inclusive value of the range.
-  /// [result] The random integer result.
-  /// [seed] A custom seed to always produce the same value.
-  const RandomIntegerState({
-    this.keepers,
-    this.max,
-    this.min,
-    this.result,
-    this.seed,
-  });
-
+  final pulumi.Input<String?>? seed,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keepers': ?keepers,
@@ -39,13 +29,16 @@ class RandomIntegerState {
     };
   }
 
-  factory RandomIntegerState.fromMap(Map<String, dynamic> map) {
-    return RandomIntegerState(
-      keepers: (() { final guardedValue = map['keepers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      max: (() { final guardedValue = map['max']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      min: (() { final guardedValue = map['min']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      result: (() { final guardedValue = map['result']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      seed: (() { final guardedValue = map['seed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keepers: pulumi.decodeOptionalInput(
+        map['keepers'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      max: pulumi.decodeOptionalInput(map['max'], pulumi.decodeInt),
+      min: pulumi.decodeOptionalInput(map['min'], pulumi.decodeInt),
+      result: pulumi.decodeOptionalInput(map['result'], pulumi.decodeInt),
+      seed: pulumi.decodeOptionalInput(map['seed'], pulumi.decodeString),
     );
   }
 }

@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppProfileDataBoostIsolationReadOnly {
+class const AppProfileDataBoostIsolationReadOnly({
   /// The Compute Billing Owner for this Data Boost App Profile.
   /// Possible values are: `HOST_PAYS`.
-  final pulumi.Input<String> computeBillingOwner;
-
-  /// Creates a new [AppProfileDataBoostIsolationReadOnly].
-  /// [computeBillingOwner] The Compute Billing Owner for this Data Boost App Profile.
-  const AppProfileDataBoostIsolationReadOnly({
-    required this.computeBillingOwner,
-  });
-
+  required final pulumi.Input<String> computeBillingOwner,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'computeBillingOwner': computeBillingOwner,
-    };
+    return <String, dynamic>{'computeBillingOwner': computeBillingOwner};
   }
 
-  factory AppProfileDataBoostIsolationReadOnly.fromMap(Map<String, dynamic> map) {
-    return AppProfileDataBoostIsolationReadOnly(
-      computeBillingOwner: pulumi.Input.fromValue(map['computeBillingOwner'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeBillingOwner: pulumi.decodeInput(
+        map['computeBillingOwner'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

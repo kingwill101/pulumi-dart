@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_asset_args.dart';
 import 'get_asset_endpoint_profile_args.dart';
 import 'get_asset_endpoint_profile_result.dart';
@@ -52,11 +53,13 @@ pulumi.Output<GetAssetResult> getAssetOutput(
   GetAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssetResult.fromMap);
 }
 
 /// Get a AssetEndpointProfile
@@ -83,11 +86,13 @@ pulumi.Output<GetAssetEndpointProfileResult> getAssetEndpointProfileOutput(
   GetAssetEndpointProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getAssetEndpointProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssetEndpointProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getAssetEndpointProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssetEndpointProfileResult.fromMap);
 }
 
 /// Get a Credential
@@ -114,11 +119,13 @@ pulumi.Output<GetCredentialResult> getCredentialOutput(
   GetCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCredentialResult.fromMap);
 }
 
 /// Get a DiscoveredAsset
@@ -143,11 +150,13 @@ pulumi.Output<GetDiscoveredAssetResult> getDiscoveredAssetOutput(
   GetDiscoveredAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getDiscoveredAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoveredAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getDiscoveredAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoveredAssetResult.fromMap);
 }
 
 /// Get a DiscoveredAssetEndpointProfile
@@ -155,7 +164,8 @@ pulumi.Output<GetDiscoveredAssetResult> getDiscoveredAssetOutput(
 /// Uses Azure REST API version 2024-09-01-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_deviceregistry_get_discovered_asset_endpoint_profile_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDiscoveredAssetEndpointProfileResult> getDiscoveredAssetEndpointProfile(
+Future<GetDiscoveredAssetEndpointProfileResult>
+getDiscoveredAssetEndpointProfile(
   GetDiscoveredAssetEndpointProfileArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -168,15 +178,18 @@ Future<GetDiscoveredAssetEndpointProfileResult> getDiscoveredAssetEndpointProfil
   return GetDiscoveredAssetEndpointProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetDiscoveredAssetEndpointProfileResult> getDiscoveredAssetEndpointProfileOutput(
+pulumi.Output<GetDiscoveredAssetEndpointProfileResult>
+getDiscoveredAssetEndpointProfileOutput(
   GetDiscoveredAssetEndpointProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getDiscoveredAssetEndpointProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoveredAssetEndpointProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getDiscoveredAssetEndpointProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoveredAssetEndpointProfileResult.fromMap);
 }
 
 /// Get a Namespace
@@ -203,11 +216,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Get a NamespaceAsset
@@ -234,11 +249,13 @@ pulumi.Output<GetNamespaceAssetResult> getNamespaceAssetOutput(
   GetNamespaceAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getNamespaceAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getNamespaceAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAssetResult.fromMap);
 }
 
 /// Get a NamespaceDevice
@@ -265,11 +282,13 @@ pulumi.Output<GetNamespaceDeviceResult> getNamespaceDeviceOutput(
   GetNamespaceDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getNamespaceDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getNamespaceDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceDeviceResult.fromMap);
 }
 
 /// Get a NamespaceDiscoveredAsset
@@ -292,15 +311,18 @@ Future<GetNamespaceDiscoveredAssetResult> getNamespaceDiscoveredAsset(
   return GetNamespaceDiscoveredAssetResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceDiscoveredAssetResult> getNamespaceDiscoveredAssetOutput(
+pulumi.Output<GetNamespaceDiscoveredAssetResult>
+getNamespaceDiscoveredAssetOutput(
   GetNamespaceDiscoveredAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getNamespaceDiscoveredAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceDiscoveredAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getNamespaceDiscoveredAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceDiscoveredAssetResult.fromMap);
 }
 
 /// Get a NamespaceDiscoveredDevice
@@ -323,15 +345,18 @@ Future<GetNamespaceDiscoveredDeviceResult> getNamespaceDiscoveredDevice(
   return GetNamespaceDiscoveredDeviceResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceDiscoveredDeviceResult> getNamespaceDiscoveredDeviceOutput(
+pulumi.Output<GetNamespaceDiscoveredDeviceResult>
+getNamespaceDiscoveredDeviceOutput(
   GetNamespaceDiscoveredDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getNamespaceDiscoveredDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceDiscoveredDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getNamespaceDiscoveredDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceDiscoveredDeviceResult.fromMap);
 }
 
 /// Get a Policy
@@ -358,11 +383,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Get a Schema
@@ -389,11 +416,13 @@ pulumi.Output<GetSchemaResult> getSchemaOutput(
   GetSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaResult.fromMap);
 }
 
 /// Get a SchemaRegistry
@@ -420,11 +449,13 @@ pulumi.Output<GetSchemaRegistryResult> getSchemaRegistryOutput(
   GetSchemaRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getSchemaRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getSchemaRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaRegistryResult.fromMap);
 }
 
 /// Get a SchemaVersion
@@ -451,9 +482,11 @@ pulumi.Output<GetSchemaVersionResult> getSchemaVersionOutput(
   GetSchemaVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceregistry:getSchemaVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceregistry:getSchemaVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaVersionResult.fromMap);
 }

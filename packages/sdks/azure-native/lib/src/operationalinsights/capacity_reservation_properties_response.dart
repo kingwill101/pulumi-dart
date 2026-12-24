@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Capacity Reservation properties.
-class CapacityReservationPropertiesResponse {
+class const CapacityReservationPropertiesResponse({
   /// The last time Sku was updated.
-  final pulumi.Input<String> lastSkuUpdate;
+  required final pulumi.Input<String> lastSkuUpdate,
+
   /// Minimum CapacityReservation value in Gigabytes.
-  final pulumi.Input<double> minCapacity;
-
-  /// Creates a new [CapacityReservationPropertiesResponse].
-  /// [lastSkuUpdate] The last time Sku was updated.
-  /// [minCapacity] Minimum CapacityReservation value in Gigabytes.
-  const CapacityReservationPropertiesResponse({
-    required this.lastSkuUpdate,
-    required this.minCapacity,
-  });
-
+  required final pulumi.Input<double> minCapacity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastSkuUpdate': lastSkuUpdate,
@@ -24,10 +17,13 @@ class CapacityReservationPropertiesResponse {
     };
   }
 
-  factory CapacityReservationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return CapacityReservationPropertiesResponse(
-      lastSkuUpdate: pulumi.Input.fromValue(map['lastSkuUpdate'] as String),
-      minCapacity: pulumi.Input.fromValue((map['minCapacity'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastSkuUpdate: pulumi.decodeInput(
+        map['lastSkuUpdate'],
+        pulumi.decodeString,
+      ),
+      minCapacity: pulumi.decodeInput(map['minCapacity'], pulumi.decodeNumber),
     );
   }
 }

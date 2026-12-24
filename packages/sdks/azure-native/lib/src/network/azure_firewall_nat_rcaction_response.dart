@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AzureFirewall NAT Rule Collection Action.
-class AzureFirewallNatRCActionResponse {
+class const AzureFirewallNatRCActionResponse({
   /// The type of action.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [AzureFirewallNatRCActionResponse].
-  /// [type] The type of action.
-  const AzureFirewallNatRCActionResponse({
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory AzureFirewallNatRCActionResponse.fromMap(Map<String, dynamic> map) {
-    return AzureFirewallNatRCActionResponse(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

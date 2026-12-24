@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouterBgpPeerCustomLearnedIpRange {
+class const RouterBgpPeerCustomLearnedIpRange({
   /// The custom learned route IP address range. Must be a valid CIDR-formatted prefix. If an IP address is provided without a subnet mask, it is interpreted as, for IPv4, a `/32` singular IP address range, and, for IPv6, `/128`.
-  final pulumi.Input<String?>? range;
-
-  /// Creates a new [RouterBgpPeerCustomLearnedIpRange].
-  /// [range] The custom learned route IP address range. Must be a valid CIDR-formatted prefix. If an IP address is provided without a subnet mask, it is interpreted as, for IPv4, a `/32` singular IP address range, and, for IPv6, `/128`.
-  const RouterBgpPeerCustomLearnedIpRange({
-    this.range,
-  });
-
+  final pulumi.Input<String?>? range,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'range': ?range,
-    };
+    return <String, dynamic>{'range': ?range};
   }
 
-  factory RouterBgpPeerCustomLearnedIpRange.fromMap(Map<String, dynamic> map) {
-    return RouterBgpPeerCustomLearnedIpRange(
-      range: (() { final guardedValue = map['range']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      range: pulumi.decodeOptionalInput(map['range'], pulumi.decodeString),
     );
   }
 }

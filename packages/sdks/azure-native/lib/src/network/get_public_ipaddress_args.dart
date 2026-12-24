@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublicIPAddress.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_public_ipaddress_args_doc}
-class GetPublicIPAddressArgs {
+class const GetPublicIPAddressArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the public IP address.
-  final pulumi.Input<String> publicIpAddressName;
+  required final pulumi.Input<String> publicIpAddressName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPublicIPAddressArgs].
-  /// [expand] Expands referenced resources.
-  /// [publicIpAddressName] The name of the public IP address.
-  /// [resourceGroupName] The name of the resource group.
-  const GetPublicIPAddressArgs({
-    this.expand,
-    required this.publicIpAddressName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetPublicIPAddressArgs {
     };
   }
 
-  factory GetPublicIPAddressArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublicIPAddressArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicIpAddressName: pulumi.Input.fromValue(map['publicIpAddressName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      publicIpAddressName: pulumi.decodeInput(
+        map['publicIpAddressName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

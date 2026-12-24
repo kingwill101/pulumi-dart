@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A scope specifier for `CheckSet` objects.
-class Scope {
+class const Scope({
   /// Optional. Matches all Kubernetes service accounts in the provided namespace, unless a more specific `kubernetes_service_account` scope already matched.
-  final pulumi.Input<String?>? kubernetesNamespace;
+  final pulumi.Input<String?>? kubernetesNamespace,
+
   /// Optional. Matches a single Kubernetes service account, e.g. `my-namespace:my-service-account`. `kubernetes_service_account` scope is always more specific than `kubernetes_namespace` scope for the same namespace.
-  final pulumi.Input<String?>? kubernetesServiceAccount;
-
-  /// Creates a new [Scope].
-  /// [kubernetesNamespace] Optional. Matches all Kubernetes service accounts in the provided namespace, unless a more specific `kubernetes_service_account` scope already matched.
-  /// [kubernetesServiceAccount] Optional. Matches a single Kubernetes service account, e.g. `my-namespace:my-service-account`. `kubernetes_service_account` scope is always more specific than `kubernetes_namespace` scope for the same namespace.
-  const Scope({
-    this.kubernetesNamespace,
-    this.kubernetesServiceAccount,
-  });
-
+  final pulumi.Input<String?>? kubernetesServiceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kubernetesNamespace': ?kubernetesNamespace,
@@ -24,10 +17,16 @@ class Scope {
     };
   }
 
-  factory Scope.fromMap(Map<String, dynamic> map) {
-    return Scope(
-      kubernetesNamespace: (() { final guardedValue = map['kubernetesNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kubernetesServiceAccount: (() { final guardedValue = map['kubernetesServiceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kubernetesNamespace: pulumi.decodeOptionalInput(
+        map['kubernetesNamespace'],
+        pulumi.decodeString,
+      ),
+      kubernetesServiceAccount: pulumi.decodeOptionalInput(
+        map['kubernetesServiceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

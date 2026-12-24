@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'index_args.dart';
 import 'index_dedicated_infrastructure.dart';
 import 'index_dense_scann.dart';
@@ -1471,14 +1472,18 @@ import 'index_state.dart';
 class Index extends pulumi.CustomResource {
   /// The ID of the parent Collection.
   late final pulumi.Output<String> collectionId;
+
   /// [Output only] Create time stamp
   late final pulumi.Output<String> createTime;
+
   /// Dedicated infrastructure for the index. This field belongs to the
   /// `infraType` oneof; if omitted, the server populates it with the
   /// default `PERFORMANCE_OPTIMIZED` mode and an autoscaling spec of
   /// `min_replica_count=2`, `max_replica_count=2`.
   /// Structure is documented below.
-  late final pulumi.Output<IndexDedicatedInfrastructure> dedicatedInfrastructure;
+  late final pulumi.Output<IndexDedicatedInfrastructure>
+  dedicatedInfrastructure;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1486,45 +1491,59 @@ class Index extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Dense ScaNN index configuration. This field belongs to the
   /// `indexType` oneof; if omitted, the server populates it with default
   /// ScaNN settings.
   /// Structure is documented below.
   late final pulumi.Output<IndexDenseScann> denseScann;
+
   /// User-specified description of the index
   late final pulumi.Output<String?> description;
+
   /// User-specified display name of the index
   late final pulumi.Output<String?> displayName;
+
   /// Distance metric used for indexing. If not specified, will default to
   /// `DOT_PRODUCT`.
   /// Possible values are: `DOT_PRODUCT`, `COSINE_DISTANCE`.
   late final pulumi.Output<String> distanceMetric;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The fields to push into the index to enable fast ANN inline filtering.
   late final pulumi.Output<List<String>?> filterFields;
+
   /// The collection schema field to index.
   late final pulumi.Output<String> indexField;
+
   /// ID of the Index to create.
   /// The id must be 1-63 characters long, and comply with
   /// [RFC1035](https://www.ietf.org/rfc/rfc1035.txt).
   /// Specifically, it must be 1-63 characters long and match the regular
   /// expression `a-z?`.
   late final pulumi.Output<String> indexId;
+
   /// Labels as key value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. name of resource
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Whether to skip waiting for the index to be created. Building an ANN
   /// index over a large collection can take several hours; setting `skipWait`
   /// to `true` causes Terraform to return as soon as the creation request is
@@ -1535,8 +1554,10 @@ class Index extends pulumi.CustomResource {
   /// immediately after `pulumi up`, or if you want Terraform to fail
   /// synchronously when an asynchronous index build fails.
   late final pulumi.Output<bool?> skipWait;
+
   /// The fields to push into the index to enable inline data retrieval.
   late final pulumi.Output<List<String>?> storeFields;
+
   /// [Output only] Update time stamp
   late final pulumi.Output<String> updateTime;
 
@@ -1544,36 +1565,75 @@ class Index extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Index]. {@macro pulumi_vectorsearch_index_index_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Index(
-    String name, {
-    IndexArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:vectorsearch/index:Index',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+  Index(String name, {IndexArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:vectorsearch/index:Index',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
     collectionId = registerOutput<String>('collectionId');
     createTime = registerOutput<String>('createTime');
-    dedicatedInfrastructure = registerOutput<IndexDedicatedInfrastructure>('dedicatedInfrastructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexDedicatedInfrastructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dedicatedInfrastructure = registerOutput<IndexDedicatedInfrastructure>(
+      'dedicatedInfrastructure',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IndexDedicatedInfrastructure.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    denseScann = registerOutput<IndexDenseScann>('denseScann', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexDenseScann.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    denseScann = registerOutput<IndexDenseScann>(
+      'denseScann',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IndexDenseScann.fromMap),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     distanceMetric = registerOutput<String>('distanceMetric');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    filterFields = registerOutput<List<String>?>('filterFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    filterFields = registerOutput<List<String>?>(
+      'filterFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     indexField = registerOutput<String>('indexField');
     indexId = registerOutput<String>('indexId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     skipWait = registerOutput<bool?>('skipWait');
-    storeFields = registerOutput<List<String>?>('storeFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storeFields = registerOutput<List<String>?>(
+      'storeFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1596,30 +1656,72 @@ class Index extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vectorsearch/index:Index',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vectorsearch/index:Index',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     collectionId = registerOutput<String>('collectionId');
     createTime = registerOutput<String>('createTime');
-    dedicatedInfrastructure = registerOutput<IndexDedicatedInfrastructure>('dedicatedInfrastructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexDedicatedInfrastructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dedicatedInfrastructure = registerOutput<IndexDedicatedInfrastructure>(
+      'dedicatedInfrastructure',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IndexDedicatedInfrastructure.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    denseScann = registerOutput<IndexDenseScann>('denseScann', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexDenseScann.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    denseScann = registerOutput<IndexDenseScann>(
+      'denseScann',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IndexDenseScann.fromMap),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     distanceMetric = registerOutput<String>('distanceMetric');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    filterFields = registerOutput<List<String>?>('filterFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    filterFields = registerOutput<List<String>?>(
+      'filterFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     indexField = registerOutput<String>('indexField');
     indexId = registerOutput<String>('indexId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     skipWait = registerOutput<bool?>('skipWait');
-    storeFields = registerOutput<List<String>?>('storeFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storeFields = registerOutput<List<String>?>(
+      'storeFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1630,28 +1732,70 @@ class Index extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     collectionId = registerOutput<String>('collectionId');
     createTime = registerOutput<String>('createTime');
-    dedicatedInfrastructure = registerOutput<IndexDedicatedInfrastructure>('dedicatedInfrastructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexDedicatedInfrastructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dedicatedInfrastructure = registerOutput<IndexDedicatedInfrastructure>(
+      'dedicatedInfrastructure',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IndexDedicatedInfrastructure.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    denseScann = registerOutput<IndexDenseScann>('denseScann', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IndexDenseScann.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    denseScann = registerOutput<IndexDenseScann>(
+      'denseScann',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IndexDenseScann.fromMap),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     distanceMetric = registerOutput<String>('distanceMetric');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    filterFields = registerOutput<List<String>?>('filterFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    filterFields = registerOutput<List<String>?>(
+      'filterFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     indexField = registerOutput<String>('indexField');
     indexId = registerOutput<String>('indexId');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     skipWait = registerOutput<bool?>('skipWait');
-    storeFields = registerOutput<List<String>?>('storeFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storeFields = registerOutput<List<String>?>(
+      'storeFields',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

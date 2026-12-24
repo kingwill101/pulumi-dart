@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_snapshot_get_snapshot_args_doc}
-class GetSnapshotArgs {
+class const GetSnapshotArgs({
   /// The name of the NetApp Account where the NetApp Pool exists.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the NetApp Snapshot.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the NetApp Pool where the NetApp Volume exists.
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The Name of the Resource Group where the NetApp Snapshot exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the NetApp Volume where the NetApp Snapshot exists.
-  final pulumi.Input<String> volumeName;
-
-  /// Creates a new [GetSnapshotArgs].
-  /// [accountName] The name of the NetApp Account where the NetApp Pool exists.
-  /// [name] The name of the NetApp Snapshot.
-  /// [poolName] The name of the NetApp Pool where the NetApp Volume exists.
-  /// [resourceGroupName] The Name of the Resource Group where the NetApp Snapshot exists.
-  /// [volumeName] The name of the NetApp Volume where the NetApp Snapshot exists.
-  const GetSnapshotArgs({
-    required this.accountName,
-    required this.name,
-    required this.poolName,
-    required this.resourceGroupName,
-    required this.volumeName,
-  });
-
+  required final pulumi.Input<String> volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -42,13 +32,16 @@ class GetSnapshotArgs {
     };
   }
 
-  factory GetSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      volumeName: pulumi.Input.fromValue(map['volumeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      volumeName: pulumi.decodeInput(map['volumeName'], pulumi.decodeString),
     );
   }
 }

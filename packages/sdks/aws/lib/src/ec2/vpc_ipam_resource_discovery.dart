@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipam_resource_discovery_args.dart';
 import 'vpc_ipam_resource_discovery_operating_region.dart';
 import 'vpc_ipam_resource_discovery_organizational_unit_exclusion.dart';
@@ -192,22 +193,35 @@ import 'vpc_ipam_resource_discovery_state.dart';
 class VpcIpamResourceDiscovery extends pulumi.CustomResource {
   /// ARN of IPAM Resource Discovery
   late final pulumi.Output<String> arn;
+
   /// Description for the IPAM Resource Discovery.
   late final pulumi.Output<String?> description;
+
   /// Home region of the Resource Discovery
   late final pulumi.Output<String> ipamResourceDiscoveryRegion;
+
   /// Boolean to identify if the Resource Discovery is the accounts default resource discovery
   late final pulumi.Output<bool> isDefault;
+
   /// Regions the Resource Discovery will enable IPAM features for usage and monitoring. Locale is the Region where you want to make an IPAM pool available for allocations. You can only create pools with locales that match the operating Regions of the IPAM Resource Discovery. You can only create VPCs from a pool whose locale matches the VPC's Region. You specify a region using the regionName parameter. **You must set your provider block region as an operating_region.**
-  late final pulumi.Output<List<VpcIpamResourceDiscoveryOperatingRegion>> operatingRegions;
+  late final pulumi.Output<List<VpcIpamResourceDiscoveryOperatingRegion>>
+  operatingRegions;
+
   /// Add an Organizational Unit (OU) exclusion to IPAM. If IPAM is integrated with AWS Organizations and OU exclusion is added, IPAM will not manage the IP addresses in accounts in the OU exclusion. Refer to [IPAM Quotas](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) for the limit of exclusions that can be created.
-  late final pulumi.Output<List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?> organizationalUnitExclusions;
+  late final pulumi.Output<
+    List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?
+  >
+  organizationalUnitExclusions;
+
   /// Account ID for the account that manages the Resource Discovery
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -220,21 +234,57 @@ class VpcIpamResourceDiscovery extends pulumi.CustomResource {
     VpcIpamResourceDiscoveryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamResourceDiscovery:VpcIpamResourceDiscovery',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcIpamResourceDiscovery:VpcIpamResourceDiscovery',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    ipamResourceDiscoveryRegion = registerOutput<String>('ipamResourceDiscoveryRegion');
+    ipamResourceDiscoveryRegion = registerOutput<String>(
+      'ipamResourceDiscoveryRegion',
+    );
     isDefault = registerOutput<bool>('isDefault');
-    operatingRegions = registerOutput<List<VpcIpamResourceDiscoveryOperatingRegion>>('operatingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamResourceDiscoveryOperatingRegion>(guardedValue, (value) => VpcIpamResourceDiscoveryOperatingRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    organizationalUnitExclusions = registerOutput<List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?>('organizationalUnitExclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>(guardedValue, (value) => VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap((value as Map).cast<String, dynamic>())); });
+    operatingRegions =
+        registerOutput<List<VpcIpamResourceDiscoveryOperatingRegion>>(
+          'operatingRegions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcIpamResourceDiscoveryOperatingRegion.fromMap,
+            ),
+          ),
+        );
+    organizationalUnitExclusions =
+        registerOutput<
+          List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?
+        >(
+          'organizationalUnitExclusions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [VpcIpamResourceDiscovery] resource's state with the given [name] and [id].
@@ -256,21 +306,57 @@ class VpcIpamResourceDiscovery extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamResourceDiscovery:VpcIpamResourceDiscovery',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcIpamResourceDiscovery:VpcIpamResourceDiscovery',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    ipamResourceDiscoveryRegion = registerOutput<String>('ipamResourceDiscoveryRegion');
+    ipamResourceDiscoveryRegion = registerOutput<String>(
+      'ipamResourceDiscoveryRegion',
+    );
     isDefault = registerOutput<bool>('isDefault');
-    operatingRegions = registerOutput<List<VpcIpamResourceDiscoveryOperatingRegion>>('operatingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamResourceDiscoveryOperatingRegion>(guardedValue, (value) => VpcIpamResourceDiscoveryOperatingRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    organizationalUnitExclusions = registerOutput<List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?>('organizationalUnitExclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>(guardedValue, (value) => VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap((value as Map).cast<String, dynamic>())); });
+    operatingRegions =
+        registerOutput<List<VpcIpamResourceDiscoveryOperatingRegion>>(
+          'operatingRegions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcIpamResourceDiscoveryOperatingRegion.fromMap,
+            ),
+          ),
+        );
+    organizationalUnitExclusions =
+        registerOutput<
+          List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?
+        >(
+          'organizationalUnitExclusions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpcIpamResourceDiscovery] resource.
@@ -284,13 +370,49 @@ class VpcIpamResourceDiscovery extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    ipamResourceDiscoveryRegion = registerOutput<String>('ipamResourceDiscoveryRegion');
+    ipamResourceDiscoveryRegion = registerOutput<String>(
+      'ipamResourceDiscoveryRegion',
+    );
     isDefault = registerOutput<bool>('isDefault');
-    operatingRegions = registerOutput<List<VpcIpamResourceDiscoveryOperatingRegion>>('operatingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamResourceDiscoveryOperatingRegion>(guardedValue, (value) => VpcIpamResourceDiscoveryOperatingRegion.fromMap((value as Map).cast<String, dynamic>())); });
-    organizationalUnitExclusions = registerOutput<List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?>('organizationalUnitExclusions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>(guardedValue, (value) => VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap((value as Map).cast<String, dynamic>())); });
+    operatingRegions =
+        registerOutput<List<VpcIpamResourceDiscoveryOperatingRegion>>(
+          'operatingRegions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcIpamResourceDiscoveryOperatingRegion.fromMap,
+            ),
+          ),
+        );
+    organizationalUnitExclusions =
+        registerOutput<
+          List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?
+        >(
+          'organizationalUnitExclusions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

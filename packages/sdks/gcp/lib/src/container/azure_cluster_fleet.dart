@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureClusterFleet {
+class const AzureClusterFleet({
   /// The name of the managed Hub Membership resource associated to this cluster. Membership names are formatted as projects/&lt;project-number&gt;/locations/global/membership/&lt;cluster-id&gt;.
-  final pulumi.Input<String?>? membership;
+  final pulumi.Input<String?>? membership,
+
   /// The number of the Fleet host project where this cluster will be registered.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [AzureClusterFleet].
-  /// [membership] The name of the managed Hub Membership resource associated to this cluster. Membership names are formatted as projects/&lt;project-number&gt;/locations/global/membership/&lt;cluster-id&gt;.
-  /// [project] The number of the Fleet host project where this cluster will be registered.
-  const AzureClusterFleet({
-    this.membership,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'membership': ?membership,
-      'project': ?project,
-    };
+    return <String, dynamic>{'membership': ?membership, 'project': ?project};
   }
 
-  factory AzureClusterFleet.fromMap(Map<String, dynamic> map) {
-    return AzureClusterFleet(
-      membership: (() { final guardedValue = map['membership']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      membership: pulumi.decodeOptionalInput(
+        map['membership'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

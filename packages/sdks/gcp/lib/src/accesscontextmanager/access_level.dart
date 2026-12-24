@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_level_args.dart';
 import 'access_level_basic.dart';
 import 'access_level_custom.dart';
@@ -319,10 +320,12 @@ class AccessLevel extends pulumi.CustomResource {
   /// A set of predefined conditions for the access level and a combining function.
   /// Structure is documented below.
   late final pulumi.Output<AccessLevelBasic?> basic;
+
   /// Custom access level conditions are set using the Cloud Common Expression Language to represent the necessary conditions for the level to apply to a request.
   /// See CEL spec at: https://github.com/google/cel-spec.
   /// Structure is documented below.
   late final pulumi.Output<AccessLevelCustom?> custom;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -330,15 +333,19 @@ class AccessLevel extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the AccessLevel and its use. Does not affect behavior.
   late final pulumi.Output<String?> description;
+
   /// Resource name for the Access Level. The shortName component must begin
   /// with a letter and only include alphanumeric and '_'.
   /// Format: accessPolicies/{policy_id}/accessLevels/{short_name}
   late final pulumi.Output<String> name;
+
   /// The AccessPolicy this AccessLevel lives in.
   /// Format: accessPolicies/{policy_id}
   late final pulumi.Output<String> parent;
+
   /// Human readable title. Must be unique within the Policy.
   late final pulumi.Output<String> title;
 
@@ -351,13 +358,21 @@ class AccessLevel extends pulumi.CustomResource {
     AccessLevelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/accessLevel:AccessLevel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    basic = registerOutput<AccessLevelBasic?>('basic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelBasic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    custom = registerOutput<AccessLevelCustom?>('custom', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelCustom.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:accesscontextmanager/accessLevel:AccessLevel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    basic = registerOutput<AccessLevelBasic?>(
+      'basic',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessLevelBasic.fromMap),
+    );
+    custom = registerOutput<AccessLevelCustom?>(
+      'custom',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessLevelCustom.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -384,13 +399,21 @@ class AccessLevel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/accessLevel:AccessLevel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    basic = registerOutput<AccessLevelBasic?>('basic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelBasic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    custom = registerOutput<AccessLevelCustom?>('custom', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelCustom.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:accesscontextmanager/accessLevel:AccessLevel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    basic = registerOutput<AccessLevelBasic?>(
+      'basic',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessLevelBasic.fromMap),
+    );
+    custom = registerOutput<AccessLevelCustom?>(
+      'custom',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessLevelCustom.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -407,11 +430,19 @@ class AccessLevel extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    basic = registerOutput<AccessLevelBasic?>('basic', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelBasic.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    custom = registerOutput<AccessLevelCustom?>('custom', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessLevelCustom.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    basic = registerOutput<AccessLevelBasic?>(
+      'basic',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessLevelBasic.fromMap),
+    );
+    custom = registerOutput<AccessLevelCustom?>(
+      'custom',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessLevelCustom.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     title = registerOutput<String>('title');
   }

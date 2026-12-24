@@ -1,130 +1,102 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'threat_intelligence_indicator_external_reference.dart';
 import 'threat_intelligence_indicator_granular_marking.dart';
 import 'threat_intelligence_indicator_kill_chain_phase.dart';
 import 'threat_intelligence_indicator_parsed_pattern.dart';
 
 /// Input properties used for looking up and filtering ThreatIntelligenceIndicator resources.
-class ThreatIntelligenceIndicatorState {
+class const ThreatIntelligenceIndicatorState({
   /// Confidence levels of the Threat Intelligence Indicator.
-  final pulumi.Input<int?>? confidence;
+  final pulumi.Input<int?>? confidence,
+
   /// The creator of the Threat Intelligence Indicator.
-  final pulumi.Input<String?>? createdBy;
+  final pulumi.Input<String?>? createdBy,
+
   /// The date of this Threat Intelligence Indicator created.
-  final pulumi.Input<String?>? createdOn;
+  final pulumi.Input<String?>? createdOn,
+
   /// Whether the Threat Intelligence entity is defanged?
-  final pulumi.Input<bool?>? defanged;
+  final pulumi.Input<bool?>? defanged,
+
   /// The description of the Threat Intelligence Indicator.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of the Threat Intelligence Indicator.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The extension config of the Threat Intelligence Indicator in JSON format.
-  final pulumi.Input<String?>? extension;
+  final pulumi.Input<String?>? extension,
+
   /// The external ID of the Threat Intelligence Indicator.
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// the External last updated time in UTC.
-  final pulumi.Input<String?>? externalLastUpdatedTimeUtc;
+  final pulumi.Input<String?>? externalLastUpdatedTimeUtc,
+
   /// One or more `externalReference` blocks as defined below.
-  final pulumi.Input<List<ThreatIntelligenceIndicatorExternalReference>?>? externalReferences;
+  final pulumi.Input<List<ThreatIntelligenceIndicatorExternalReference>?>?
+  externalReferences,
+
   /// One or more `granularMarking` blocks as defined below.
-  final pulumi.Input<List<ThreatIntelligenceIndicatorGranularMarking>?>? granularMarkings;
+  final pulumi.Input<List<ThreatIntelligenceIndicatorGranularMarking>?>?
+  granularMarkings,
+
   /// The guid of this Sentinel Threat Intelligence Indicator.
-  final pulumi.Input<String?>? guid;
+  final pulumi.Input<String?>? guid,
+
   /// A list of indicator types of this Threat Intelligence Indicator.
-  final pulumi.Input<List<String>?>? indicatorTypes;
+  final pulumi.Input<List<String>?>? indicatorTypes,
+
   /// One or more `killChainPhase` blocks as defined below.
-  final pulumi.Input<List<ThreatIntelligenceIndicatorKillChainPhase>?>? killChainPhases;
+  final pulumi.Input<List<ThreatIntelligenceIndicatorKillChainPhase>?>?
+  killChainPhases,
+
   /// The language of the Threat Intelligence Indicator.
-  final pulumi.Input<String?>? language;
+  final pulumi.Input<String?>? language,
+
   /// The last updated time of the Threat Intelligence Indicator in UTC.
-  final pulumi.Input<String?>? lastUpdatedTimeUtc;
+  final pulumi.Input<String?>? lastUpdatedTimeUtc,
+
   /// Specifies a list of Threat Intelligence marking references.
-  final pulumi.Input<List<String>?>? objectMarkingRefs;
+  final pulumi.Input<List<String>?>? objectMarkingRefs,
+
   /// A `parsedPattern` block as defined below.
-  final pulumi.Input<List<ThreatIntelligenceIndicatorParsedPattern>?>? parsedPatterns;
+  final pulumi.Input<List<ThreatIntelligenceIndicatorParsedPattern>?>?
+  parsedPatterns,
+
   /// The pattern used by the Threat Intelligence Indicator. When `patternType` set to `file`, `pattern` must be specified with `&lt;HashName&gt;:&lt;Value&gt;` format, such as `MD5:78ecc5c05cd8b79af480df2f8fba0b9d`.
-  final pulumi.Input<String?>? pattern;
+  final pulumi.Input<String?>? pattern,
+
   /// The type of pattern used by the Threat Intelligence Indicator. Possible values are `domain-name`, `file`, `ipv4-addr`, `ipv6-addr` and `url`.
-  final pulumi.Input<String?>? patternType;
+  final pulumi.Input<String?>? patternType,
+
   /// The version of a Threat Intelligence entity.
-  final pulumi.Input<String?>? patternVersion;
+  final pulumi.Input<String?>? patternVersion,
+
   /// Whether the Threat Intelligence entity revoked.
-  final pulumi.Input<bool?>? revoked;
+  final pulumi.Input<bool?>? revoked,
+
   /// Source of the Threat Intelligence Indicator. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? source;
+  final pulumi.Input<String?>? source,
+
   /// Specifies a list of tags of the Threat Intelligence Indicator.
-  final pulumi.Input<List<String>?>? tags;
+  final pulumi.Input<List<String>?>? tags,
+
   /// Specifies a list of threat types of this Threat Intelligence Indicator.
-  final pulumi.Input<List<String>?>? threatTypes;
+  final pulumi.Input<List<String>?>? threatTypes,
+
   /// The start of validate date in RFC3339.
-  final pulumi.Input<String?>? validateFromUtc;
+  final pulumi.Input<String?>? validateFromUtc,
+
   /// The end of validate date of the Threat Intelligence Indicator in RFC3339 format.
-  final pulumi.Input<String?>? validateUntilUtc;
+  final pulumi.Input<String?>? validateUntilUtc,
+
   /// The ID of the Log Analytics Workspace. Changing this forces a new Sentinel Threat Intelligence Indicator to be created.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [ThreatIntelligenceIndicatorState].
-  /// [confidence] Confidence levels of the Threat Intelligence Indicator.
-  /// [createdBy] The creator of the Threat Intelligence Indicator.
-  /// [createdOn] The date of this Threat Intelligence Indicator created.
-  /// [defanged] Whether the Threat Intelligence entity is defanged?
-  /// [description] The description of the Threat Intelligence Indicator.
-  /// [displayName] The display name of the Threat Intelligence Indicator.
-  /// [extension] The extension config of the Threat Intelligence Indicator in JSON format.
-  /// [externalId] The external ID of the Threat Intelligence Indicator.
-  /// [externalLastUpdatedTimeUtc] the External last updated time in UTC.
-  /// [externalReferences] One or more `externalReference` blocks as defined below.
-  /// [granularMarkings] One or more `granularMarking` blocks as defined below.
-  /// [guid] The guid of this Sentinel Threat Intelligence Indicator.
-  /// [indicatorTypes] A list of indicator types of this Threat Intelligence Indicator.
-  /// [killChainPhases] One or more `killChainPhase` blocks as defined below.
-  /// [language] The language of the Threat Intelligence Indicator.
-  /// [lastUpdatedTimeUtc] The last updated time of the Threat Intelligence Indicator in UTC.
-  /// [objectMarkingRefs] Specifies a list of Threat Intelligence marking references.
-  /// [parsedPatterns] A `parsedPattern` block as defined below.
-  /// [pattern] The pattern used by the Threat Intelligence Indicator. When `patternType` set to `file`, `pattern` must be specified with `&lt;HashName&gt;:&lt;Value&gt;` format, such as `MD5:78ecc5c05cd8b79af480df2f8fba0b9d`.
-  /// [patternType] The type of pattern used by the Threat Intelligence Indicator. Possible values are `domain-name`, `file`, `ipv4-addr`, `ipv6-addr` and `url`.
-  /// [patternVersion] The version of a Threat Intelligence entity.
-  /// [revoked] Whether the Threat Intelligence entity revoked.
-  /// [source] Source of the Threat Intelligence Indicator. Changing this forces a new resource to be created.
-  /// [tags] Specifies a list of tags of the Threat Intelligence Indicator.
-  /// [threatTypes] Specifies a list of threat types of this Threat Intelligence Indicator.
-  /// [validateFromUtc] The start of validate date in RFC3339.
-  /// [validateUntilUtc] The end of validate date of the Threat Intelligence Indicator in RFC3339 format.
-  /// [workspaceId] The ID of the Log Analytics Workspace. Changing this forces a new Sentinel Threat Intelligence Indicator to be created.
-  const ThreatIntelligenceIndicatorState({
-    this.confidence,
-    this.createdBy,
-    this.createdOn,
-    this.defanged,
-    this.description,
-    this.displayName,
-    this.extension,
-    this.externalId,
-    this.externalLastUpdatedTimeUtc,
-    this.externalReferences,
-    this.granularMarkings,
-    this.guid,
-    this.indicatorTypes,
-    this.killChainPhases,
-    this.language,
-    this.lastUpdatedTimeUtc,
-    this.objectMarkingRefs,
-    this.parsedPatterns,
-    this.pattern,
-    this.patternType,
-    this.patternVersion,
-    this.revoked,
-    this.source,
-    this.tags,
-    this.threatTypes,
-    this.validateFromUtc,
-    this.validateUntilUtc,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidence': ?confidence,
@@ -136,15 +108,59 @@ class ThreatIntelligenceIndicatorState {
       'extension': ?extension,
       'externalId': ?externalId,
       'externalLastUpdatedTimeUtc': ?externalLastUpdatedTimeUtc,
-      'externalReferences': ?pulumi.Input.mapOptionalInputValue<List<ThreatIntelligenceIndicatorExternalReference>, List<Map<String, dynamic>>>(externalReferences, (value) => pulumi.Input.encodeList<ThreatIntelligenceIndicatorExternalReference, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'granularMarkings': ?pulumi.Input.mapOptionalInputValue<List<ThreatIntelligenceIndicatorGranularMarking>, List<Map<String, dynamic>>>(granularMarkings, (value) => pulumi.Input.encodeList<ThreatIntelligenceIndicatorGranularMarking, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'externalReferences':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ThreatIntelligenceIndicatorExternalReference>,
+            List<Map<String, dynamic>>
+          >(
+            externalReferences,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ThreatIntelligenceIndicatorExternalReference,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'granularMarkings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ThreatIntelligenceIndicatorGranularMarking>,
+            List<Map<String, dynamic>>
+          >(
+            granularMarkings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ThreatIntelligenceIndicatorGranularMarking,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'guid': ?guid,
       'indicatorTypes': ?indicatorTypes,
-      'killChainPhases': ?pulumi.Input.mapOptionalInputValue<List<ThreatIntelligenceIndicatorKillChainPhase>, List<Map<String, dynamic>>>(killChainPhases, (value) => pulumi.Input.encodeList<ThreatIntelligenceIndicatorKillChainPhase, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'killChainPhases':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ThreatIntelligenceIndicatorKillChainPhase>,
+            List<Map<String, dynamic>>
+          >(
+            killChainPhases,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ThreatIntelligenceIndicatorKillChainPhase,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'language': ?language,
       'lastUpdatedTimeUtc': ?lastUpdatedTimeUtc,
       'objectMarkingRefs': ?objectMarkingRefs,
-      'parsedPatterns': ?pulumi.Input.mapOptionalInputValue<List<ThreatIntelligenceIndicatorParsedPattern>, List<Map<String, dynamic>>>(parsedPatterns, (value) => pulumi.Input.encodeList<ThreatIntelligenceIndicatorParsedPattern, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parsedPatterns':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ThreatIntelligenceIndicatorParsedPattern>,
+            List<Map<String, dynamic>>
+          >(
+            parsedPatterns,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ThreatIntelligenceIndicatorParsedPattern,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'pattern': ?pattern,
       'patternType': ?patternType,
       'patternVersion': ?patternVersion,
@@ -158,36 +174,117 @@ class ThreatIntelligenceIndicatorState {
     };
   }
 
-  factory ThreatIntelligenceIndicatorState.fromMap(Map<String, dynamic> map) {
-    return ThreatIntelligenceIndicatorState(
-      confidence: (() { final guardedValue = map['confidence']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defanged: (() { final guardedValue = map['defanged']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extension: (() { final guardedValue = map['extension']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalLastUpdatedTimeUtc: (() { final guardedValue = map['externalLastUpdatedTimeUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalReferences: (() { final guardedValue = map['externalReferences']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ThreatIntelligenceIndicatorExternalReference>(guardedValue, (value) => ThreatIntelligenceIndicatorExternalReference.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      granularMarkings: (() { final guardedValue = map['granularMarkings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ThreatIntelligenceIndicatorGranularMarking>(guardedValue, (value) => ThreatIntelligenceIndicatorGranularMarking.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      guid: (() { final guardedValue = map['guid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      indicatorTypes: (() { final guardedValue = map['indicatorTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      killChainPhases: (() { final guardedValue = map['killChainPhases']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ThreatIntelligenceIndicatorKillChainPhase>(guardedValue, (value) => ThreatIntelligenceIndicatorKillChainPhase.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      language: (() { final guardedValue = map['language']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastUpdatedTimeUtc: (() { final guardedValue = map['lastUpdatedTimeUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectMarkingRefs: (() { final guardedValue = map['objectMarkingRefs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      parsedPatterns: (() { final guardedValue = map['parsedPatterns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ThreatIntelligenceIndicatorParsedPattern>(guardedValue, (value) => ThreatIntelligenceIndicatorParsedPattern.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      patternType: (() { final guardedValue = map['patternType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      patternVersion: (() { final guardedValue = map['patternVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      revoked: (() { final guardedValue = map['revoked']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      threatTypes: (() { final guardedValue = map['threatTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      validateFromUtc: (() { final guardedValue = map['validateFromUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validateUntilUtc: (() { final guardedValue = map['validateUntilUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidence: pulumi.decodeOptionalInput(
+        map['confidence'],
+        pulumi.decodeInt,
+      ),
+      createdBy: pulumi.decodeOptionalInput(
+        map['createdBy'],
+        pulumi.decodeString,
+      ),
+      createdOn: pulumi.decodeOptionalInput(
+        map['createdOn'],
+        pulumi.decodeString,
+      ),
+      defanged: pulumi.decodeOptionalInput(map['defanged'], pulumi.decodeBool),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      extension: pulumi.decodeOptionalInput(
+        map['extension'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      externalLastUpdatedTimeUtc: pulumi.decodeOptionalInput(
+        map['externalLastUpdatedTimeUtc'],
+        pulumi.decodeString,
+      ),
+      externalReferences: pulumi.decodeOptionalInput(
+        map['externalReferences'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ThreatIntelligenceIndicatorExternalReference.fromMap,
+        ),
+      ),
+      granularMarkings: pulumi.decodeOptionalInput(
+        map['granularMarkings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ThreatIntelligenceIndicatorGranularMarking.fromMap,
+        ),
+      ),
+      guid: pulumi.decodeOptionalInput(map['guid'], pulumi.decodeString),
+      indicatorTypes: pulumi.decodeOptionalInput(
+        map['indicatorTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      killChainPhases: pulumi.decodeOptionalInput(
+        map['killChainPhases'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ThreatIntelligenceIndicatorKillChainPhase.fromMap,
+        ),
+      ),
+      language: pulumi.decodeOptionalInput(
+        map['language'],
+        pulumi.decodeString,
+      ),
+      lastUpdatedTimeUtc: pulumi.decodeOptionalInput(
+        map['lastUpdatedTimeUtc'],
+        pulumi.decodeString,
+      ),
+      objectMarkingRefs: pulumi.decodeOptionalInput(
+        map['objectMarkingRefs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      parsedPatterns: pulumi.decodeOptionalInput(
+        map['parsedPatterns'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ThreatIntelligenceIndicatorParsedPattern.fromMap,
+        ),
+      ),
+      pattern: pulumi.decodeOptionalInput(map['pattern'], pulumi.decodeString),
+      patternType: pulumi.decodeOptionalInput(
+        map['patternType'],
+        pulumi.decodeString,
+      ),
+      patternVersion: pulumi.decodeOptionalInput(
+        map['patternVersion'],
+        pulumi.decodeString,
+      ),
+      revoked: pulumi.decodeOptionalInput(map['revoked'], pulumi.decodeBool),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      threatTypes: pulumi.decodeOptionalInput(
+        map['threatTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      validateFromUtc: pulumi.decodeOptionalInput(
+        map['validateFromUtc'],
+        pulumi.decodeString,
+      ),
+      validateUntilUtc: pulumi.decodeOptionalInput(
+        map['validateUntilUtc'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

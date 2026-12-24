@@ -1,50 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_api_portal_sso.dart';
 
 /// {@template pulumi_appplatform_spring_cloud_api_portal_spring_cloud_api_portal_args_doc}
 /// The set of arguments for SpringCloudApiPortal.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_spring_cloud_api_portal_spring_cloud_api_portal_args_doc}
-class SpringCloudApiPortalArgs {
+class const SpringCloudApiPortalArgs({
   /// Specifies whether the API try-out feature is enabled. When enabled, users can try out the API by sending requests and viewing responses in API portal.
-  final pulumi.Input<bool?>? apiTryOutEnabled;
+  final pulumi.Input<bool?>? apiTryOutEnabled,
+
   /// Specifies a list of Spring Cloud Gateway.
-  final pulumi.Input<List<String>?>? gatewayIds;
+  final pulumi.Input<List<String>?>? gatewayIds,
+
   /// is only https is allowed?
-  final pulumi.Input<bool?>? httpsOnlyEnabled;
+  final pulumi.Input<bool?>? httpsOnlyEnabled,
+
   /// Specifies the required instance count of the Spring Cloud API Portal. Possible Values are between `1` and `500`. Defaults to `1` if not specified.
-  final pulumi.Input<int?>? instanceCount;
+  final pulumi.Input<int?>? instanceCount,
+
   /// The name which should be used for this Spring Cloud API Portal. Changing this forces a new Spring Cloud API Portal to be created. The only possible value is `default`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Is the public network access enabled?
-  final pulumi.Input<bool?>? publicNetworkAccessEnabled;
+  final pulumi.Input<bool?>? publicNetworkAccessEnabled,
+
   /// The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud API Portal to be created.
-  final pulumi.Input<String> springCloudServiceId;
+  required final pulumi.Input<String> springCloudServiceId,
+
   /// A `sso` block as defined below.
-  final pulumi.Input<SpringCloudApiPortalSso?>? sso;
-
-  /// Creates a new [SpringCloudApiPortalArgs].
-  /// [apiTryOutEnabled] Specifies whether the API try-out feature is enabled. When enabled, users can try out the API by sending requests and viewing responses in API portal.
-  /// [gatewayIds] Specifies a list of Spring Cloud Gateway.
-  /// [httpsOnlyEnabled] is only https is allowed?
-  /// [instanceCount] Specifies the required instance count of the Spring Cloud API Portal. Possible Values are between `1` and `500`. Defaults to `1` if not specified.
-  /// [name] The name which should be used for this Spring Cloud API Portal. Changing this forces a new Spring Cloud API Portal to be created. The only possible value is `default`.
-  /// [publicNetworkAccessEnabled] Is the public network access enabled?
-  /// [springCloudServiceId] The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud API Portal to be created.
-  /// [sso] A `sso` block as defined below.
-  const SpringCloudApiPortalArgs({
-    this.apiTryOutEnabled,
-    this.gatewayIds,
-    this.httpsOnlyEnabled,
-    this.instanceCount,
-    this.name,
-    this.publicNetworkAccessEnabled,
-    required this.springCloudServiceId,
-    this.sso,
-  });
-
+  final pulumi.Input<SpringCloudApiPortalSso?>? sso,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiTryOutEnabled': ?apiTryOutEnabled,
@@ -54,20 +42,45 @@ class SpringCloudApiPortalArgs {
       'name': ?name,
       'publicNetworkAccessEnabled': ?publicNetworkAccessEnabled,
       'springCloudServiceId': springCloudServiceId,
-      'sso': ?pulumi.Input.mapOptionalInputValue<SpringCloudApiPortalSso, Map<String, dynamic>>(sso, (value) => value.toMap()),
+      'sso':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpringCloudApiPortalSso,
+            Map<String, dynamic>
+          >(sso, (value) => value.toMap()),
     };
   }
 
-  factory SpringCloudApiPortalArgs.fromMap(Map<String, dynamic> map) {
-    return SpringCloudApiPortalArgs(
-      apiTryOutEnabled: (() { final guardedValue = map['apiTryOutEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      gatewayIds: (() { final guardedValue = map['gatewayIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      httpsOnlyEnabled: (() { final guardedValue = map['httpsOnlyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccessEnabled: (() { final guardedValue = map['publicNetworkAccessEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      springCloudServiceId: pulumi.Input.fromValue(map['springCloudServiceId'] as String),
-      sso: (() { final guardedValue = map['sso']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpringCloudApiPortalSso.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiTryOutEnabled: pulumi.decodeOptionalInput(
+        map['apiTryOutEnabled'],
+        pulumi.decodeBool,
+      ),
+      gatewayIds: pulumi.decodeOptionalInput(
+        map['gatewayIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      httpsOnlyEnabled: pulumi.decodeOptionalInput(
+        map['httpsOnlyEnabled'],
+        pulumi.decodeBool,
+      ),
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      publicNetworkAccessEnabled: pulumi.decodeOptionalInput(
+        map['publicNetworkAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      springCloudServiceId: pulumi.decodeInput(
+        map['springCloudServiceId'],
+        pulumi.decodeString,
+      ),
+      sso: pulumi.decodeOptionalObjectInput(
+        map['sso'],
+        SpringCloudApiPortalSso.fromMap,
+      ),
     );
   }
 }

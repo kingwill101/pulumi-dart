@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageOutputResourceContainer {
+class const GetImageOutputResourceContainer({
   /// Set of URIs for created containers.
-  final pulumi.Input<List<String>> imageUris;
+  required final pulumi.Input<List<String>> imageUris,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetImageOutputResourceContainer].
-  /// [imageUris] Set of URIs for created containers.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetImageOutputResourceContainer({
-    required this.imageUris,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'imageUris': imageUris,
-      'region': region,
-    };
+    return <String, dynamic>{'imageUris': imageUris, 'region': region};
   }
 
-  factory GetImageOutputResourceContainer.fromMap(Map<String, dynamic> map) {
-    return GetImageOutputResourceContainer(
-      imageUris: pulumi.Input.fromValue((map['imageUris'] as List).cast<String>()),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageUris: pulumi.decodeInput(
+        map['imageUris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

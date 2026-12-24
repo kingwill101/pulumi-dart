@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerPreviewsBaseConfigObservabilityAgents {
+class const GetWorkerPreviewsBaseConfigObservabilityAgents({
   /// Whether Agents observability is enabled for the Worker.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-  final pulumi.Input<double> headSamplingRate;
+  required final pulumi.Input<double> headSamplingRate,
+
   /// Whether Agents observability data is persisted for the Worker.
-  final pulumi.Input<bool> persist;
-
-  /// Creates a new [GetWorkerPreviewsBaseConfigObservabilityAgents].
-  /// [enabled] Whether Agents observability is enabled for the Worker.
-  /// [headSamplingRate] The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-  /// [persist] Whether Agents observability data is persisted for the Worker.
-  const GetWorkerPreviewsBaseConfigObservabilityAgents({
-    required this.enabled,
-    required this.headSamplingRate,
-    required this.persist,
-  });
-
+  required final pulumi.Input<bool> persist,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -28,11 +20,14 @@ class GetWorkerPreviewsBaseConfigObservabilityAgents {
     };
   }
 
-  factory GetWorkerPreviewsBaseConfigObservabilityAgents.fromMap(Map<String, dynamic> map) {
-    return GetWorkerPreviewsBaseConfigObservabilityAgents(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      headSamplingRate: pulumi.Input.fromValue((map['headSamplingRate'] as num).toDouble()),
-      persist: pulumi.Input.fromValue(map['persist'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      headSamplingRate: pulumi.decodeInput(
+        map['headSamplingRate'],
+        pulumi.decodeNumber,
+      ),
+      persist: pulumi.decodeInput(map['persist'], pulumi.decodeBool),
     );
   }
 }

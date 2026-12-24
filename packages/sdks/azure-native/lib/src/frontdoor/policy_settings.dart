@@ -1,82 +1,108 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_application_firewall_scrubbing_rules.dart';
 
 /// Defines top-level WebApplicationFirewallPolicy configuration settings.
-class PolicySettings {
+class const PolicySettings({
   /// Defines the Captcha cookie validity lifetime in minutes. This setting is only applicable to Premium_AzureFrontDoor. Value must be an integer between 5 and 1440 with the default value being 30.
-  final pulumi.Input<int?>? captchaExpirationInMinutes;
+  final pulumi.Input<int?>? captchaExpirationInMinutes,
+
   /// If the action type is block, customer can override the response body. The body must be specified in base64 encoding.
-  final pulumi.Input<String?>? customBlockResponseBody;
+  final pulumi.Input<String?>? customBlockResponseBody,
+
   /// If the action type is block, customer can override the response status code.
-  final pulumi.Input<int?>? customBlockResponseStatusCode;
+  final pulumi.Input<int?>? customBlockResponseStatusCode,
+
   /// Describes if the policy is in enabled or disabled state. Defaults to Enabled if not specified.
-  final pulumi.Input<dynamic>? enabledState;
+  final pulumi.Input<dynamic>? enabledState,
+
   /// Defines the JavaScript challenge cookie validity lifetime in minutes. This setting is only applicable to Premium_AzureFrontDoor. Value must be an integer between 5 and 1440 with the default value being 30.
-  final pulumi.Input<int?>? javascriptChallengeExpirationInMinutes;
+  final pulumi.Input<int?>? javascriptChallengeExpirationInMinutes,
+
   /// Describes if it is in detection mode or prevention mode at policy level.
-  final pulumi.Input<dynamic>? mode;
+  final pulumi.Input<dynamic>? mode,
+
   /// If action type is redirect, this field represents redirect URL for the client.
-  final pulumi.Input<String?>? redirectUrl;
+  final pulumi.Input<String?>? redirectUrl,
+
   /// Describes if policy managed rules will inspect the request body content.
-  final pulumi.Input<dynamic>? requestBodyCheck;
+  final pulumi.Input<dynamic>? requestBodyCheck,
+
   /// List of log scrubbing rules applied to the Web Application Firewall logs.
-  final pulumi.Input<List<WebApplicationFirewallScrubbingRules>?>? scrubbingRules;
+  final pulumi.Input<List<WebApplicationFirewallScrubbingRules>?>?
+  scrubbingRules,
+
   /// State of the log scrubbing config. Default value is Enabled.
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [PolicySettings].
-  /// [captchaExpirationInMinutes] Defines the Captcha cookie validity lifetime in minutes. This setting is only applicable to Premium_AzureFrontDoor. Value must be an integer between 5 and 1440 with the default value being 30.
-  /// [customBlockResponseBody] If the action type is block, customer can override the response body. The body must be specified in base64 encoding.
-  /// [customBlockResponseStatusCode] If the action type is block, customer can override the response status code.
-  /// [enabledState] Describes if the policy is in enabled or disabled state. Defaults to Enabled if not specified.
-  /// [javascriptChallengeExpirationInMinutes] Defines the JavaScript challenge cookie validity lifetime in minutes. This setting is only applicable to Premium_AzureFrontDoor. Value must be an integer between 5 and 1440 with the default value being 30.
-  /// [mode] Describes if it is in detection mode or prevention mode at policy level.
-  /// [redirectUrl] If action type is redirect, this field represents redirect URL for the client.
-  /// [requestBodyCheck] Describes if policy managed rules will inspect the request body content.
-  /// [scrubbingRules] List of log scrubbing rules applied to the Web Application Firewall logs.
-  /// [state] State of the log scrubbing config. Default value is Enabled.
-  const PolicySettings({
-    this.captchaExpirationInMinutes,
-    this.customBlockResponseBody,
-    this.customBlockResponseStatusCode,
-    this.enabledState,
-    this.javascriptChallengeExpirationInMinutes,
-    this.mode,
-    this.redirectUrl,
-    this.requestBodyCheck,
-    this.scrubbingRules,
-    this.state,
-  });
-
+  final pulumi.Input<dynamic>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'captchaExpirationInMinutes': ?captchaExpirationInMinutes,
       'customBlockResponseBody': ?customBlockResponseBody,
       'customBlockResponseStatusCode': ?customBlockResponseStatusCode,
       'enabledState': ?enabledState,
-      'javascriptChallengeExpirationInMinutes': ?javascriptChallengeExpirationInMinutes,
+      'javascriptChallengeExpirationInMinutes':
+          ?javascriptChallengeExpirationInMinutes,
       'mode': ?mode,
       'redirectUrl': ?redirectUrl,
       'requestBodyCheck': ?requestBodyCheck,
-      'scrubbingRules': ?pulumi.Input.mapOptionalInputValue<List<WebApplicationFirewallScrubbingRules>, List<Map<String, dynamic>>>(scrubbingRules, (value) => pulumi.Input.encodeList<WebApplicationFirewallScrubbingRules, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'scrubbingRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WebApplicationFirewallScrubbingRules>,
+            List<Map<String, dynamic>>
+          >(
+            scrubbingRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WebApplicationFirewallScrubbingRules,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'state': ?state,
     };
   }
 
-  factory PolicySettings.fromMap(Map<String, dynamic> map) {
-    return PolicySettings(
-      captchaExpirationInMinutes: (() { final guardedValue = map['captchaExpirationInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      customBlockResponseBody: (() { final guardedValue = map['customBlockResponseBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customBlockResponseStatusCode: (() { final guardedValue = map['customBlockResponseStatusCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enabledState: (() { final guardedValue = map['enabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      javascriptChallengeExpirationInMinutes: (() { final guardedValue = map['javascriptChallengeExpirationInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      redirectUrl: (() { final guardedValue = map['redirectUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestBodyCheck: (() { final guardedValue = map['requestBodyCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      scrubbingRules: (() { final guardedValue = map['scrubbingRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebApplicationFirewallScrubbingRules>(guardedValue, (value) => WebApplicationFirewallScrubbingRules.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      captchaExpirationInMinutes: pulumi.decodeOptionalInput(
+        map['captchaExpirationInMinutes'],
+        pulumi.decodeInt,
+      ),
+      customBlockResponseBody: pulumi.decodeOptionalInput(
+        map['customBlockResponseBody'],
+        pulumi.decodeString,
+      ),
+      customBlockResponseStatusCode: pulumi.decodeOptionalInput(
+        map['customBlockResponseStatusCode'],
+        pulumi.decodeInt,
+      ),
+      enabledState: pulumi.decodeOptionalInput(
+        map['enabledState'],
+        (value) => value,
+      ),
+      javascriptChallengeExpirationInMinutes: pulumi.decodeOptionalInput(
+        map['javascriptChallengeExpirationInMinutes'],
+        pulumi.decodeInt,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
+      redirectUrl: pulumi.decodeOptionalInput(
+        map['redirectUrl'],
+        pulumi.decodeString,
+      ),
+      requestBodyCheck: pulumi.decodeOptionalInput(
+        map['requestBodyCheck'],
+        (value) => value,
+      ),
+      scrubbingRules: pulumi.decodeOptionalInput(
+        map['scrubbingRules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WebApplicationFirewallScrubbingRules.fromMap,
+        ),
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

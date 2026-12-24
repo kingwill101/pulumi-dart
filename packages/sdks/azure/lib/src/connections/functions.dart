@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_connection_args.dart';
 import 'get_api_connection_result.dart';
 import 'get_managed_api_args.dart';
@@ -173,11 +174,13 @@ pulumi.Output<GetApiConnectionResult> getApiConnectionOutput(
   GetApiConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:connections/getApiConnection:getApiConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:connections/getApiConnection:getApiConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiConnectionResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing Managed API.
@@ -331,9 +334,11 @@ pulumi.Output<GetManagedApiResult> getManagedApiOutput(
   GetManagedApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:connections/getManagedApi:getManagedApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:connections/getManagedApi:getManagedApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedApiResult.fromMap);
 }

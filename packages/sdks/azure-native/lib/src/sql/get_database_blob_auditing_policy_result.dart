@@ -1,8 +1,9 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatabaseBlobAuditingPolicy.
-class GetDatabaseBlobAuditingPolicyResult {
+class const GetDatabaseBlobAuditingPolicyResult({
   /// Specifies the Actions-Groups and Actions to audit.
   ///
   /// The recommended set of action groups to use is the following combination - this will audit all the queries and stored procedures executed against the database, as well as successful and failed logins:
@@ -64,11 +65,14 @@ class GetDatabaseBlobAuditingPolicyResult {
   /// SELECT on SCHEMA::mySchema by public
   ///
   /// For more information, see [Database-Level Audit Actions](https://docs.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions#database-level-audit-actions)
-  final List<String>? auditActionsAndGroups;
+  final List<String>? auditActionsAndGroups,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Specifies whether audit events are sent to Azure Monitor.
   /// In order to send the events to Azure Monitor, specify 'State' as 'Enabled' and 'IsAzureMonitorTargetEnabled' as true.
   ///
@@ -80,61 +84,39 @@ class GetDatabaseBlobAuditingPolicyResult {
   ///
   /// For more information, see [Diagnostic Settings REST API](https://go.microsoft.com/fwlink/?linkid=2033207)
   /// or [Diagnostic Settings PowerShell](https://go.microsoft.com/fwlink/?linkid=2033043)
-  final bool? isAzureMonitorTargetEnabled;
+  final bool? isAzureMonitorTargetEnabled,
+
   /// Specifies whether Managed Identity is used to access blob storage
-  final bool? isManagedIdentityInUse;
+  final bool? isManagedIdentityInUse,
+
   /// Specifies whether storageAccountAccessKey value is the storage's secondary key.
-  final bool? isStorageSecondaryKeyInUse;
+  final bool? isStorageSecondaryKeyInUse,
+
   /// Resource kind.
-  final String? kind;
+  final String? kind,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Specifies the amount of time in milliseconds that can elapse before audit actions are forced to be processed.
   /// The default minimum value is 1000 (1 second). The maximum is 2,147,483,647.
-  final int? queueDelayMs;
+  final int? queueDelayMs,
+
   /// Specifies the number of days to keep in the audit logs in the storage account.
-  final int? retentionDays;
+  final int? retentionDays,
+
   /// Specifies the state of the audit. If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled are required.
-  final String? state;
+  final String? state,
+
   /// Specifies the blob storage subscription Id.
-  final String? storageAccountSubscriptionId;
+  final String? storageAccountSubscriptionId,
+
   /// Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required.
-  final String? storageEndpoint;
+  final String? storageEndpoint,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetDatabaseBlobAuditingPolicyResult].
-  /// [auditActionsAndGroups] Specifies the Actions-Groups and Actions to audit.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [isAzureMonitorTargetEnabled] Specifies whether audit events are sent to Azure Monitor.
-  /// [isManagedIdentityInUse] Specifies whether Managed Identity is used to access blob storage
-  /// [isStorageSecondaryKeyInUse] Specifies whether storageAccountAccessKey value is the storage's secondary key.
-  /// [kind] Resource kind.
-  /// [name] Resource name.
-  /// [queueDelayMs] Specifies the amount of time in milliseconds that can elapse before audit actions are forced to be processed.
-  /// [retentionDays] Specifies the number of days to keep in the audit logs in the storage account.
-  /// [state] Specifies the state of the audit. If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled are required.
-  /// [storageAccountSubscriptionId] Specifies the blob storage subscription Id.
-  /// [storageEndpoint] Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required.
-  /// [type] Resource type.
-  const GetDatabaseBlobAuditingPolicyResult({
-    this.auditActionsAndGroups,
-    this.azureApiVersion,
-    this.id,
-    this.isAzureMonitorTargetEnabled,
-    this.isManagedIdentityInUse,
-    this.isStorageSecondaryKeyInUse,
-    this.kind,
-    this.name,
-    this.queueDelayMs,
-    this.retentionDays,
-    this.state,
-    this.storageAccountSubscriptionId,
-    this.storageEndpoint,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auditActionsAndGroups': ?auditActionsAndGroups,
@@ -154,22 +136,49 @@ class GetDatabaseBlobAuditingPolicyResult {
     };
   }
 
-  factory GetDatabaseBlobAuditingPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseBlobAuditingPolicyResult(
-      auditActionsAndGroups: (() { final guardedValue = map['auditActionsAndGroups']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isAzureMonitorTargetEnabled: (() { final guardedValue = map['isAzureMonitorTargetEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      isManagedIdentityInUse: (() { final guardedValue = map['isManagedIdentityInUse']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      isStorageSecondaryKeyInUse: (() { final guardedValue = map['isStorageSecondaryKeyInUse']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      queueDelayMs: (() { final guardedValue = map['queueDelayMs']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      retentionDays: (() { final guardedValue = map['retentionDays']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountSubscriptionId: (() { final guardedValue = map['storageAccountSubscriptionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageEndpoint: (() { final guardedValue = map['storageEndpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auditActionsAndGroups: pulumi.decodeOptional(
+        map['auditActionsAndGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isAzureMonitorTargetEnabled: pulumi.decodeOptional(
+        map['isAzureMonitorTargetEnabled'],
+        pulumi.decodeBool,
+      ),
+      isManagedIdentityInUse: pulumi.decodeOptional(
+        map['isManagedIdentityInUse'],
+        pulumi.decodeBool,
+      ),
+      isStorageSecondaryKeyInUse: pulumi.decodeOptional(
+        map['isStorageSecondaryKeyInUse'],
+        pulumi.decodeBool,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      queueDelayMs: pulumi.decodeOptional(
+        map['queueDelayMs'],
+        pulumi.decodeInt,
+      ),
+      retentionDays: pulumi.decodeOptional(
+        map['retentionDays'],
+        pulumi.decodeInt,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      storageAccountSubscriptionId: pulumi.decodeOptional(
+        map['storageAccountSubscriptionId'],
+        pulumi.decodeString,
+      ),
+      storageEndpoint: pulumi.decodeOptional(
+        map['storageEndpoint'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getForwardingRule.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_get_forwarding_rule_args_doc}
-class GetForwardingRuleArgs {
+class const GetForwardingRuleArgs({
   /// The name of the DNS forwarding ruleset.
-  final pulumi.Input<String> dnsForwardingRulesetName;
+  required final pulumi.Input<String> dnsForwardingRulesetName,
+
   /// The name of the forwarding rule.
-  final pulumi.Input<String> forwardingRuleName;
+  required final pulumi.Input<String> forwardingRuleName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetForwardingRuleArgs].
-  /// [dnsForwardingRulesetName] The name of the DNS forwarding ruleset.
-  /// [forwardingRuleName] The name of the forwarding rule.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetForwardingRuleArgs({
-    required this.dnsForwardingRulesetName,
-    required this.forwardingRuleName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsForwardingRulesetName': dnsForwardingRulesetName,
@@ -32,11 +24,20 @@ class GetForwardingRuleArgs {
     };
   }
 
-  factory GetForwardingRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetForwardingRuleArgs(
-      dnsForwardingRulesetName: pulumi.Input.fromValue(map['dnsForwardingRulesetName'] as String),
-      forwardingRuleName: pulumi.Input.fromValue(map['forwardingRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsForwardingRulesetName: pulumi.decodeInput(
+        map['dnsForwardingRulesetName'],
+        pulumi.decodeString,
+      ),
+      forwardingRuleName: pulumi.decodeInput(
+        map['forwardingRuleName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

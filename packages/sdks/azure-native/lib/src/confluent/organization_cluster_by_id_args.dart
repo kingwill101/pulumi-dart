@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_status_entity.dart';
 import 'sccluster_spec_entity.dart';
 import 'scmetadata_entity.dart';
@@ -9,67 +10,87 @@ import 'scmetadata_entity.dart';
 /// The set of arguments for OrganizationClusterById.
 /// {@endtemplate}
 /// {@macro pulumi_confluent_organization_cluster_by_id_args_doc}
-class OrganizationClusterByIdArgs {
+class const OrganizationClusterByIdArgs({
   /// Confluent kafka or schema registry cluster id
-  final pulumi.Input<String?>? clusterId;
+  final pulumi.Input<String?>? clusterId,
+
   /// Confluent environment id
-  final pulumi.Input<String> environmentId;
+  required final pulumi.Input<String> environmentId,
+
   /// Type of cluster
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Metadata of the record
-  final pulumi.Input<SCMetadataEntity?>? metadata;
+  final pulumi.Input<SCMetadataEntity?>? metadata,
+
   /// Organization resource name
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specification of the cluster
-  final pulumi.Input<SCClusterSpecEntity?>? spec;
+  final pulumi.Input<SCClusterSpecEntity?>? spec,
+
   /// Specification of the cluster status
-  final pulumi.Input<ClusterStatusEntity?>? status;
-
-  /// Creates a new [OrganizationClusterByIdArgs].
-  /// [clusterId] Confluent kafka or schema registry cluster id
-  /// [environmentId] Confluent environment id
-  /// [kind] Type of cluster
-  /// [metadata] Metadata of the record
-  /// [organizationName] Organization resource name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [spec] Specification of the cluster
-  /// [status] Specification of the cluster status
-  const OrganizationClusterByIdArgs({
-    this.clusterId,
-    required this.environmentId,
-    this.kind,
-    this.metadata,
-    required this.organizationName,
-    required this.resourceGroupName,
-    this.spec,
-    this.status,
-  });
-
+  final pulumi.Input<ClusterStatusEntity?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': ?clusterId,
       'environmentId': environmentId,
       'kind': ?kind,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<SCMetadataEntity, Map<String, dynamic>>(metadata, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<
+            SCMetadataEntity,
+            Map<String, dynamic>
+          >(metadata, (value) => value.toMap()),
       'organizationName': organizationName,
       'resourceGroupName': resourceGroupName,
-      'spec': ?pulumi.Input.mapOptionalInputValue<SCClusterSpecEntity, Map<String, dynamic>>(spec, (value) => value.toMap()),
-      'status': ?pulumi.Input.mapOptionalInputValue<ClusterStatusEntity, Map<String, dynamic>>(status, (value) => value.toMap()),
+      'spec':
+          ?pulumi.Input.mapOptionalInputValue<
+            SCClusterSpecEntity,
+            Map<String, dynamic>
+          >(spec, (value) => value.toMap()),
+      'status':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterStatusEntity,
+            Map<String, dynamic>
+          >(status, (value) => value.toMap()),
     };
   }
 
-  factory OrganizationClusterByIdArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationClusterByIdArgs(
-      clusterId: (() { final guardedValue = map['clusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SCMetadataEntity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      spec: (() { final guardedValue = map['spec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SCClusterSpecEntity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterStatusEntity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeOptionalInput(
+        map['clusterId'],
+        pulumi.decodeString,
+      ),
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        SCMetadataEntity.fromMap,
+      ),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      spec: pulumi.decodeOptionalObjectInput(
+        map['spec'],
+        SCClusterSpecEntity.fromMap,
+      ),
+      status: pulumi.decodeOptionalObjectInput(
+        map['status'],
+        ClusterStatusEntity.fromMap,
+      ),
     );
   }
 }

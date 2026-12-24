@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDistributionConfigurationDistributionSsmParameterConfiguration {
+class const GetDistributionConfigurationDistributionSsmParameterConfiguration({
   /// The AWS account ID that own the parameter in the given region.
-  final pulumi.Input<String> amiAccountId;
+  required final pulumi.Input<String> amiAccountId,
+
   /// The data type of the SSM parameter.
-  final pulumi.Input<String> dataType;
+  required final pulumi.Input<String> dataType,
+
   /// Name of the SSM parameter used to store the AMI ID after distribution.
-  final pulumi.Input<String> parameterName;
-
-  /// Creates a new [GetDistributionConfigurationDistributionSsmParameterConfiguration].
-  /// [amiAccountId] The AWS account ID that own the parameter in the given region.
-  /// [dataType] The data type of the SSM parameter.
-  /// [parameterName] Name of the SSM parameter used to store the AMI ID after distribution.
-  const GetDistributionConfigurationDistributionSsmParameterConfiguration({
-    required this.amiAccountId,
-    required this.dataType,
-    required this.parameterName,
-  });
-
+  required final pulumi.Input<String> parameterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amiAccountId': amiAccountId,
@@ -28,11 +20,17 @@ class GetDistributionConfigurationDistributionSsmParameterConfiguration {
     };
   }
 
-  factory GetDistributionConfigurationDistributionSsmParameterConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetDistributionConfigurationDistributionSsmParameterConfiguration(
-      amiAccountId: pulumi.Input.fromValue(map['amiAccountId'] as String),
-      dataType: pulumi.Input.fromValue(map['dataType'] as String),
-      parameterName: pulumi.Input.fromValue(map['parameterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amiAccountId: pulumi.decodeInput(
+        map['amiAccountId'],
+        pulumi.decodeString,
+      ),
+      dataType: pulumi.decodeInput(map['dataType'], pulumi.decodeString),
+      parameterName: pulumi.decodeInput(
+        map['parameterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

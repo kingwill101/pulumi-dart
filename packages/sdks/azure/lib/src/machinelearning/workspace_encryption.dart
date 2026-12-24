@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceEncryption {
+class const WorkspaceEncryption({
   /// The Key Vault URI to access the encryption key.
-  final pulumi.Input<String> keyId;
+  required final pulumi.Input<String> keyId,
+
   /// The ID of the keyVault where the customer owned encryption key is present.
-  final pulumi.Input<String> keyVaultId;
+  required final pulumi.Input<String> keyVaultId,
+
   /// The Key Vault URI to access the encryption key.
   ///
   /// &gt; **Note:** `userAssignedIdentityId` must set when`identity.type` is `UserAssigned` or service won't be able to find the assigned permissions.
-  final pulumi.Input<String?>? userAssignedIdentityId;
-
-  /// Creates a new [WorkspaceEncryption].
-  /// [keyId] The Key Vault URI to access the encryption key.
-  /// [keyVaultId] The ID of the keyVault where the customer owned encryption key is present.
-  /// [userAssignedIdentityId] The Key Vault URI to access the encryption key.
-  const WorkspaceEncryption({
-    required this.keyId,
-    required this.keyVaultId,
-    this.userAssignedIdentityId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyId': keyId,
@@ -30,11 +22,14 @@ class WorkspaceEncryption {
     };
   }
 
-  factory WorkspaceEncryption.fromMap(Map<String, dynamic> map) {
-    return WorkspaceEncryption(
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-      keyVaultId: pulumi.Input.fromValue(map['keyVaultId'] as String),
-      userAssignedIdentityId: (() { final guardedValue = map['userAssignedIdentityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString),
+      keyVaultId: pulumi.decodeInput(map['keyVaultId'], pulumi.decodeString),
+      userAssignedIdentityId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

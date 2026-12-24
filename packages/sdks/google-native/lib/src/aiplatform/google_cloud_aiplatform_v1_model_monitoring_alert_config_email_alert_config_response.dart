@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The config for email alert.
-class GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfigResponse {
+class const GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfigResponse({
   /// The email addresses to send the alert.
-  final pulumi.Input<List<String>> userEmails;
-
-  /// Creates a new [GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfigResponse].
-  /// [userEmails] The email addresses to send the alert.
-  const GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfigResponse({
-    required this.userEmails,
-  });
-
+  required final pulumi.Input<List<String>> userEmails,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userEmails': userEmails,
-    };
+    return <String, dynamic>{'userEmails': userEmails};
   }
 
-  factory GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1ModelMonitoringAlertConfigEmailAlertConfigResponse(
-      userEmails: pulumi.Input.fromValue((map['userEmails'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userEmails: pulumi.decodeInput(
+        map['userEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

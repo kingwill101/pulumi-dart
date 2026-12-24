@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersSni {
+class const RulesetRuleActionParametersSni({
   /// A value to override the SNI to.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [RulesetRuleActionParametersSni].
-  /// [value] A value to override the SNI to.
-  const RulesetRuleActionParametersSni({
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory RulesetRuleActionParametersSni.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersSni(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

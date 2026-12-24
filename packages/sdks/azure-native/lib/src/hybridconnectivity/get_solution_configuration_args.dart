@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolutionConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_hybridconnectivity_get_solution_configuration_args_doc}
-class GetSolutionConfigurationArgs {
+class const GetSolutionConfigurationArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// Represent Solution Configuration Resource.
-  final pulumi.Input<String> solutionConfiguration;
-
-  /// Creates a new [GetSolutionConfigurationArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [solutionConfiguration] Represent Solution Configuration Resource.
-  const GetSolutionConfigurationArgs({
-    required this.resourceUri,
-    required this.solutionConfiguration,
-  });
-
+  required final pulumi.Input<String> solutionConfiguration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceUri': resourceUri,
@@ -27,10 +20,13 @@ class GetSolutionConfigurationArgs {
     };
   }
 
-  factory GetSolutionConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionConfigurationArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      solutionConfiguration: pulumi.Input.fromValue(map['solutionConfiguration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      solutionConfiguration: pulumi.decodeInput(
+        map['solutionConfiguration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

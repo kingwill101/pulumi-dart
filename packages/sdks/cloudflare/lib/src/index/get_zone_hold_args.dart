@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZoneHold.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zone_hold_get_zone_hold_args_doc}
-class GetZoneHoldArgs {
+class const GetZoneHoldArgs({
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetZoneHoldArgs].
-  /// [zoneId] Identifier.
-  const GetZoneHoldArgs({
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'zoneId': ?zoneId};
   }
 
-  factory GetZoneHoldArgs.fromMap(Map<String, dynamic> map) {
-    return GetZoneHoldArgs(
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

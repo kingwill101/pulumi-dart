@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Flag indicating whether the global file lock is enabled for the cache.
-enum GlobalFileLockingState implements pulumi.PulumiEnum<String> {
+enum GlobalFileLockingState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled");
 
-  const GlobalFileLockingState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GlobalFileLockingState fromValue(String value) {
-    for (final item in GlobalFileLockingState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GlobalFileLockingState value: $value');
-  }
+  static GlobalFileLockingState fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    _ => throw ArgumentError('Unknown GlobalFileLockingState value: $value'),
+  };
 }

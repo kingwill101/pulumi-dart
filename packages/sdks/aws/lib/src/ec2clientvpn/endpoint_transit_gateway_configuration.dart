@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointTransitGatewayConfiguration {
+class const EndpointTransitGatewayConfiguration({
   /// List of availability zone IDs in which the transit gateway is present. Conflicts with `availabilityZones`.
-  final pulumi.Input<List<String>?>? availabilityZoneIds;
+  final pulumi.Input<List<String>?>? availabilityZoneIds,
+
   /// List of availability zones in which the transit gateway is present. Conflicts with `availabilityZoneIds`.
-  final pulumi.Input<List<String>?>? availabilityZones;
+  final pulumi.Input<List<String>?>? availabilityZones,
+
   /// ID of the Transit Gateway attachment.
-  final pulumi.Input<String?>? transitGatewayAttachmentId;
+  final pulumi.Input<String?>? transitGatewayAttachmentId,
+
   /// ID of the Transit Gateway to which the Client VPN endpoint is associated.
-  final pulumi.Input<String?>? transitGatewayId;
-
-  /// Creates a new [EndpointTransitGatewayConfiguration].
-  /// [availabilityZoneIds] List of availability zone IDs in which the transit gateway is present. Conflicts with `availabilityZones`.
-  /// [availabilityZones] List of availability zones in which the transit gateway is present. Conflicts with `availabilityZoneIds`.
-  /// [transitGatewayAttachmentId] ID of the Transit Gateway attachment.
-  /// [transitGatewayId] ID of the Transit Gateway to which the Client VPN endpoint is associated.
-  const EndpointTransitGatewayConfiguration({
-    this.availabilityZoneIds,
-    this.availabilityZones,
-    this.transitGatewayAttachmentId,
-    this.transitGatewayId,
-  });
-
+  final pulumi.Input<String?>? transitGatewayId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZoneIds': ?availabilityZoneIds,
@@ -33,12 +24,24 @@ class EndpointTransitGatewayConfiguration {
     };
   }
 
-  factory EndpointTransitGatewayConfiguration.fromMap(Map<String, dynamic> map) {
-    return EndpointTransitGatewayConfiguration(
-      availabilityZoneIds: (() { final guardedValue = map['availabilityZoneIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      availabilityZones: (() { final guardedValue = map['availabilityZones']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      transitGatewayAttachmentId: (() { final guardedValue = map['transitGatewayAttachmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transitGatewayId: (() { final guardedValue = map['transitGatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZoneIds: pulumi.decodeOptionalInput(
+        map['availabilityZoneIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      availabilityZones: pulumi.decodeOptionalInput(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      transitGatewayAttachmentId: pulumi.decodeOptionalInput(
+        map['transitGatewayAttachmentId'],
+        pulumi.decodeString,
+      ),
+      transitGatewayId: pulumi.decodeOptionalInput(
+        map['transitGatewayId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

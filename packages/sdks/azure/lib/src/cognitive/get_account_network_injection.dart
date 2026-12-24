@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountNetworkInjection {
+class const GetAccountNetworkInjection({
   /// The feature that network injection is applied to.
-  final pulumi.Input<String> scenario;
+  required final pulumi.Input<String> scenario,
+
   /// The ID of the subnet which is able to access this Cognitive Services Account.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [GetAccountNetworkInjection].
-  /// [scenario] The feature that network injection is applied to.
-  /// [subnetId] The ID of the subnet which is able to access this Cognitive Services Account.
-  const GetAccountNetworkInjection({
-    required this.scenario,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scenario': scenario,
-      'subnetId': subnetId,
-    };
+    return <String, dynamic>{'scenario': scenario, 'subnetId': subnetId};
   }
 
-  factory GetAccountNetworkInjection.fromMap(Map<String, dynamic> map) {
-    return GetAccountNetworkInjection(
-      scenario: pulumi.Input.fromValue(map['scenario'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scenario: pulumi.decodeInput(map['scenario'], pulumi.decodeString),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

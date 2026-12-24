@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AssessmentAssessmentReportsDestination {
+class const AssessmentAssessmentReportsDestination({
   /// Destination of the assessment report. This value be in the form `s3://{bucket_name}`.
-  final pulumi.Input<String> destination;
+  required final pulumi.Input<String> destination,
+
   /// Destination type. Currently, `S3` is the only valid value.
-  final pulumi.Input<String> destinationType;
-
-  /// Creates a new [AssessmentAssessmentReportsDestination].
-  /// [destination] Destination of the assessment report. This value be in the form `s3://{bucket_name}`.
-  /// [destinationType] Destination type. Currently, `S3` is the only valid value.
-  const AssessmentAssessmentReportsDestination({
-    required this.destination,
-    required this.destinationType,
-  });
-
+  required final pulumi.Input<String> destinationType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destination': destination,
@@ -23,10 +16,13 @@ class AssessmentAssessmentReportsDestination {
     };
   }
 
-  factory AssessmentAssessmentReportsDestination.fromMap(Map<String, dynamic> map) {
-    return AssessmentAssessmentReportsDestination(
-      destination: pulumi.Input.fromValue(map['destination'] as String),
-      destinationType: pulumi.Input.fromValue(map['destinationType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeInput(map['destination'], pulumi.decodeString),
+      destinationType: pulumi.decodeInput(
+        map['destinationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

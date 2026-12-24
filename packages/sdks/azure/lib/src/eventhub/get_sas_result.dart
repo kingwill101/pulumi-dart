@@ -1,27 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSas.
-class GetSasResult {
-  final String? connectionString;
-  final String? expiry;
+class const GetSasResult({
+  final String? connectionString,
+  final String? expiry,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The computed Event Hub Shared Access Signature (SAS).
-  final String? sas;
-
-  /// Creates a new [GetSasResult].
-  /// [connectionString] Optional.
-  /// [expiry] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [sas] The computed Event Hub Shared Access Signature (SAS).
-  const GetSasResult({
-    this.connectionString,
-    this.expiry,
-    this.id,
-    this.sas,
-  });
-
+  final String? sas,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionString': ?connectionString,
@@ -31,12 +22,15 @@ class GetSasResult {
     };
   }
 
-  factory GetSasResult.fromMap(Map<String, dynamic> map) {
-    return GetSasResult(
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expiry: (() { final guardedValue = map['expiry']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sas: (() { final guardedValue = map['sas']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeOptional(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      expiry: pulumi.decodeOptional(map['expiry'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      sas: pulumi.decodeOptional(map['sas'], pulumi.decodeString),
     );
   }
 }

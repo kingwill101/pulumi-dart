@@ -1,47 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rrset_routing_policy.dart';
 
 /// A unit of data that is returned by the DNS servers.
-class ResourceRecordSet {
-  final pulumi.Input<String?>? kind;
+class const ResourceRecordSet({
+  final pulumi.Input<String?>? kind,
+
   /// For example, www.example.com.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid ResourceRecordSet contains only rrdata (for static resolution) or a routing_policy (for dynamic resolution).
-  final pulumi.Input<RRSetRoutingPolicy?>? routingPolicy;
+  final pulumi.Input<RRSetRoutingPolicy?>? routingPolicy,
+
   /// As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
-  final pulumi.Input<List<String>?>? rrdatas;
+  final pulumi.Input<List<String>?>? rrdatas,
+
   /// As defined in RFC 4034 (section 3.2).
-  final pulumi.Input<List<String>?>? signatureRrdatas;
+  final pulumi.Input<List<String>?>? signatureRrdatas,
+
   /// Number of seconds that this ResourceRecordSet can be cached by resolvers.
-  final pulumi.Input<int?>? ttl;
+  final pulumi.Input<int?>? ttl,
+
   /// The identifier of a supported record type. See the list of Supported DNS record types.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ResourceRecordSet].
-  /// [kind] Optional.
-  /// [name] For example, www.example.com.
-  /// [routingPolicy] Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid ResourceRecordSet contains only rrdata (for static resolution) or a routing_policy (for dynamic resolution).
-  /// [rrdatas] As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
-  /// [signatureRrdatas] As defined in RFC 4034 (section 3.2).
-  /// [ttl] Number of seconds that this ResourceRecordSet can be cached by resolvers.
-  /// [type] The identifier of a supported record type. See the list of Supported DNS record types.
-  const ResourceRecordSet({
-    this.kind,
-    this.name,
-    this.routingPolicy,
-    this.rrdatas,
-    this.signatureRrdatas,
-    this.ttl,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': ?kind,
       'name': ?name,
-      'routingPolicy': ?pulumi.Input.mapOptionalInputValue<RRSetRoutingPolicy, Map<String, dynamic>>(routingPolicy, (value) => value.toMap()),
+      'routingPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RRSetRoutingPolicy,
+            Map<String, dynamic>
+          >(routingPolicy, (value) => value.toMap()),
       'rrdatas': ?rrdatas,
       'signatureRrdatas': ?signatureRrdatas,
       'ttl': ?ttl,
@@ -49,15 +42,24 @@ class ResourceRecordSet {
     };
   }
 
-  factory ResourceRecordSet.fromMap(Map<String, dynamic> map) {
-    return ResourceRecordSet(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingPolicy: (() { final guardedValue = map['routingPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RRSetRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rrdatas: (() { final guardedValue = map['rrdatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      signatureRrdatas: (() { final guardedValue = map['signatureRrdatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      routingPolicy: pulumi.decodeOptionalObjectInput(
+        map['routingPolicy'],
+        RRSetRoutingPolicy.fromMap,
+      ),
+      rrdatas: pulumi.decodeOptionalInput(
+        map['rrdatas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      signatureRrdatas: pulumi.decodeOptionalInput(
+        map['signatureRrdatas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeInt),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

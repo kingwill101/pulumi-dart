@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_property_response.dart';
 import 'feature_store_settings_response.dart';
 import 'managed_network_settings_response.dart';
@@ -15,184 +16,127 @@ import 'system_data_response.dart';
 import 'workspace_hub_config_response.dart';
 
 /// Result data returned by getWorkspace.
-class GetWorkspaceResult {
+class const GetWorkspaceResult({
   /// The flag to indicate whether to allow public access when behind VNet.
-  final bool? allowPublicAccessWhenBehindVnet;
+  final bool? allowPublicAccessWhenBehindVnet,
+
   /// ARM id of the application insights associated with this workspace.
-  final String? applicationInsights;
-  final List<String>? associatedWorkspaces;
+  final String? applicationInsights,
+  final List<String>? associatedWorkspaces,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// ARM id of the container registry associated with this workspace.
-  final String? containerRegistry;
+  final String? containerRegistry,
+
   /// The description of this workspace.
-  final String? description;
+  final String? description,
+
   /// Url for the discovery service to identify regional endpoints for machine learning experimentation services
-  final String? discoveryUrl;
-  final bool? enableDataIsolation;
-  final bool? enableServiceSideCMKEncryption;
-  final EncryptionPropertyResponse? encryption;
+  final String? discoveryUrl,
+  final bool? enableDataIsolation,
+  final bool? enableServiceSideCMKEncryption,
+  final EncryptionPropertyResponse? encryption,
+
   /// Settings for feature store type workspace.
-  final FeatureStoreSettingsResponse? featureStoreSettings;
+  final FeatureStoreSettingsResponse? featureStoreSettings,
+
   /// The friendly name for this workspace. This name in mutable
-  final String? friendlyName;
+  final String? friendlyName,
+
   /// The flag to signal HBI data in the workspace and reduce diagnostic data collected by the service
-  final bool? hbiWorkspace;
-  final String? hubResourceId;
+  final bool? hbiWorkspace,
+  final String? hubResourceId,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The managed service identities assigned to this resource.
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// The compute name for image build
-  final String? imageBuildCompute;
+  final String? imageBuildCompute,
+
   /// ARM id of the key vault associated with this workspace. This cannot be changed once the workspace has been created
-  final String? keyVault;
-  final String? kind;
-  final String? location;
+  final String? keyVault,
+  final String? kind,
+  final String? location,
+
   /// Managed Network settings for a machine learning workspace.
-  final ManagedNetworkSettingsResponse? managedNetwork;
+  final ManagedNetworkSettingsResponse? managedNetwork,
+
   /// The URI associated with this workspace that machine learning flow must point at to set up tracking.
-  final String? mlFlowTrackingUri;
+  final String? mlFlowTrackingUri,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The notebook info of Azure ML workspace.
-  final NotebookResourceInfoResponse? notebookInfo;
+  final NotebookResourceInfoResponse? notebookInfo,
+
   /// The user assigned identity resource id that represents the workspace identity.
-  final String? primaryUserAssignedIdentity;
+  final String? primaryUserAssignedIdentity,
+
   /// The list of private endpoint connections in the workspace.
-  final List<PrivateEndpointConnectionResponse>? privateEndpointConnections;
+  final List<PrivateEndpointConnectionResponse>? privateEndpointConnections,
+
   /// Count of private connections in the workspace
-  final int? privateLinkCount;
+  final int? privateLinkCount,
+
   /// Set to trigger the provisioning of the managed VNet with the default Options when creating a Workspace with the managed VNet enabled, or else it does nothing.
-  final bool? provisionNetworkNow;
+  final bool? provisionNetworkNow,
+
   /// The current deployment state of workspace resource. The provisioningState is to indicate states for resource provisioning.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Whether requests from Public Network are allowed.
-  final String? publicNetworkAccess;
+  final String? publicNetworkAccess,
+
   /// Settings for serverless compute in a workspace
-  final ServerlessComputeSettingsResponse? serverlessComputeSettings;
+  final ServerlessComputeSettingsResponse? serverlessComputeSettings,
+
   /// The service managed resource settings.
-  final ServiceManagedResourcesSettingsResponse? serviceManagedResourcesSettings;
+  final ServiceManagedResourcesSettingsResponse?
+  serviceManagedResourcesSettings,
+
   /// The name of the managed resource group created by workspace RP in customer subscription if the workspace is CMK workspace
-  final String? serviceProvisionedResourceGroup;
+  final String? serviceProvisionedResourceGroup,
+
   /// The list of shared private link resources in this workspace.
-  final List<SharedPrivateLinkResourceResponse>? sharedPrivateLinkResources;
+  final List<SharedPrivateLinkResourceResponse>? sharedPrivateLinkResources,
+
   /// Optional. This field is required to be implemented by the RP because AML is supporting more than one tier
-  final SkuResponse? sku;
+  final SkuResponse? sku,
+
   /// ARM id of the storage account associated with this workspace. This cannot be changed once the workspace has been created
-  final String? storageAccount;
+  final String? storageAccount,
+
   /// If the storage associated with the workspace has hierarchical namespace(HNS) enabled.
-  final bool? storageHnsEnabled;
+  final bool? storageHnsEnabled,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The auth mode used for accessing the system datastores of the workspace.
-  final String? systemDatastoresAuthMode;
-  final Map<String, String>? tags;
+  final String? systemDatastoresAuthMode,
+  final Map<String, String>? tags,
+
   /// The tenant id associated with this workspace.
-  final String? tenantId;
+  final String? tenantId,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Enabling v1_legacy_mode may prevent you from using features provided by the v2 API.
-  final bool? v1LegacyMode;
+  final bool? v1LegacyMode,
+
   /// WorkspaceHub's configuration object.
-  final WorkspaceHubConfigResponse? workspaceHubConfig;
+  final WorkspaceHubConfigResponse? workspaceHubConfig,
+
   /// The immutable id associated with this workspace.
-  final String? workspaceId;
-
-  /// Creates a new [GetWorkspaceResult].
-  /// [allowPublicAccessWhenBehindVnet] The flag to indicate whether to allow public access when behind VNet.
-  /// [applicationInsights] ARM id of the application insights associated with this workspace.
-  /// [associatedWorkspaces] Optional.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [containerRegistry] ARM id of the container registry associated with this workspace.
-  /// [description] The description of this workspace.
-  /// [discoveryUrl] Url for the discovery service to identify regional endpoints for machine learning experimentation services
-  /// [enableDataIsolation] Optional.
-  /// [enableServiceSideCMKEncryption] Optional.
-  /// [encryption] Optional.
-  /// [featureStoreSettings] Settings for feature store type workspace.
-  /// [friendlyName] The friendly name for this workspace. This name in mutable
-  /// [hbiWorkspace] The flag to signal HBI data in the workspace and reduce diagnostic data collected by the service
-  /// [hubResourceId] Optional.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [identity] The managed service identities assigned to this resource.
-  /// [imageBuildCompute] The compute name for image build
-  /// [keyVault] ARM id of the key vault associated with this workspace. This cannot be changed once the workspace has been created
-  /// [kind] Optional.
-  /// [location] Optional.
-  /// [managedNetwork] Managed Network settings for a machine learning workspace.
-  /// [mlFlowTrackingUri] The URI associated with this workspace that machine learning flow must point at to set up tracking.
-  /// [name] The name of the resource
-  /// [notebookInfo] The notebook info of Azure ML workspace.
-  /// [primaryUserAssignedIdentity] The user assigned identity resource id that represents the workspace identity.
-  /// [privateEndpointConnections] The list of private endpoint connections in the workspace.
-  /// [privateLinkCount] Count of private connections in the workspace
-  /// [provisionNetworkNow] Set to trigger the provisioning of the managed VNet with the default Options when creating a Workspace with the managed VNet enabled, or else it does nothing.
-  /// [provisioningState] The current deployment state of workspace resource. The provisioningState is to indicate states for resource provisioning.
-  /// [publicNetworkAccess] Whether requests from Public Network are allowed.
-  /// [serverlessComputeSettings] Settings for serverless compute in a workspace
-  /// [serviceManagedResourcesSettings] The service managed resource settings.
-  /// [serviceProvisionedResourceGroup] The name of the managed resource group created by workspace RP in customer subscription if the workspace is CMK workspace
-  /// [sharedPrivateLinkResources] The list of shared private link resources in this workspace.
-  /// [sku] Optional. This field is required to be implemented by the RP because AML is supporting more than one tier
-  /// [storageAccount] ARM id of the storage account associated with this workspace. This cannot be changed once the workspace has been created
-  /// [storageHnsEnabled] If the storage associated with the workspace has hierarchical namespace(HNS) enabled.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [systemDatastoresAuthMode] The auth mode used for accessing the system datastores of the workspace.
-  /// [tags] Optional.
-  /// [tenantId] The tenant id associated with this workspace.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [v1LegacyMode] Enabling v1_legacy_mode may prevent you from using features provided by the v2 API.
-  /// [workspaceHubConfig] WorkspaceHub's configuration object.
-  /// [workspaceId] The immutable id associated with this workspace.
-  const GetWorkspaceResult({
-    this.allowPublicAccessWhenBehindVnet,
-    this.applicationInsights,
-    this.associatedWorkspaces,
-    this.azureApiVersion,
-    this.containerRegistry,
-    this.description,
-    this.discoveryUrl,
-    this.enableDataIsolation,
-    this.enableServiceSideCMKEncryption,
-    this.encryption,
-    this.featureStoreSettings,
-    this.friendlyName,
-    this.hbiWorkspace,
-    this.hubResourceId,
-    this.id,
-    this.identity,
-    this.imageBuildCompute,
-    this.keyVault,
-    this.kind,
-    this.location,
-    this.managedNetwork,
-    this.mlFlowTrackingUri,
-    this.name,
-    this.notebookInfo,
-    this.primaryUserAssignedIdentity,
-    this.privateEndpointConnections,
-    this.privateLinkCount,
-    this.provisionNetworkNow,
-    this.provisioningState,
-    this.publicNetworkAccess,
-    this.serverlessComputeSettings,
-    this.serviceManagedResourcesSettings,
-    this.serviceProvisionedResourceGroup,
-    this.sharedPrivateLinkResources,
-    this.sku,
-    this.storageAccount,
-    this.storageHnsEnabled,
-    this.systemData,
-    this.systemDatastoresAuthMode,
-    this.tags,
-    this.tenantId,
-    this.type,
-    this.v1LegacyMode,
-    this.workspaceHubConfig,
-    this.workspaceId,
-  });
-
+  final String? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowPublicAccessWhenBehindVnet': ?allowPublicAccessWhenBehindVnet,
@@ -220,15 +164,30 @@ class GetWorkspaceResult {
       'name': ?name,
       'notebookInfo': ?notebookInfo?.toMap(),
       'primaryUserAssignedIdentity': ?primaryUserAssignedIdentity,
-      'privateEndpointConnections': ?(() { final guardedValue = privateEndpointConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateEndpointConnectionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateEndpointConnections': ?switch (privateEndpointConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateEndpointConnectionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'privateLinkCount': ?privateLinkCount,
       'provisionNetworkNow': ?provisionNetworkNow,
       'provisioningState': ?provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
       'serverlessComputeSettings': ?serverlessComputeSettings?.toMap(),
-      'serviceManagedResourcesSettings': ?serviceManagedResourcesSettings?.toMap(),
+      'serviceManagedResourcesSettings': ?serviceManagedResourcesSettings
+          ?.toMap(),
       'serviceProvisionedResourceGroup': ?serviceProvisionedResourceGroup,
-      'sharedPrivateLinkResources': ?(() { final guardedValue = sharedPrivateLinkResources; if (guardedValue == null) return null; return pulumi.Input.encodeList<SharedPrivateLinkResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'sharedPrivateLinkResources': ?switch (sharedPrivateLinkResources) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            SharedPrivateLinkResourceResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'sku': ?sku?.toMap(),
       'storageAccount': ?storageAccount,
       'storageHnsEnabled': ?storageHnsEnabled,
@@ -243,53 +202,170 @@ class GetWorkspaceResult {
     };
   }
 
-  factory GetWorkspaceResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceResult(
-      allowPublicAccessWhenBehindVnet: (() { final guardedValue = map['allowPublicAccessWhenBehindVnet']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      applicationInsights: (() { final guardedValue = map['applicationInsights']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      associatedWorkspaces: (() { final guardedValue = map['associatedWorkspaces']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      containerRegistry: (() { final guardedValue = map['containerRegistry']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      discoveryUrl: (() { final guardedValue = map['discoveryUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enableDataIsolation: (() { final guardedValue = map['enableDataIsolation']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enableServiceSideCMKEncryption: (() { final guardedValue = map['enableServiceSideCMKEncryption']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      encryption: (() { final guardedValue = map['encryption']; if (guardedValue == null) return null; return EncryptionPropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      featureStoreSettings: (() { final guardedValue = map['featureStoreSettings']; if (guardedValue == null) return null; return FeatureStoreSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hbiWorkspace: (() { final guardedValue = map['hbiWorkspace']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      hubResourceId: (() { final guardedValue = map['hubResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      imageBuildCompute: (() { final guardedValue = map['imageBuildCompute']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyVault: (() { final guardedValue = map['keyVault']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedNetwork: (() { final guardedValue = map['managedNetwork']; if (guardedValue == null) return null; return ManagedNetworkSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      mlFlowTrackingUri: (() { final guardedValue = map['mlFlowTrackingUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      notebookInfo: (() { final guardedValue = map['notebookInfo']; if (guardedValue == null) return null; return NotebookResourceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      primaryUserAssignedIdentity: (() { final guardedValue = map['primaryUserAssignedIdentity']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      privateLinkCount: (() { final guardedValue = map['privateLinkCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      provisionNetworkNow: (() { final guardedValue = map['provisionNetworkNow']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serverlessComputeSettings: (() { final guardedValue = map['serverlessComputeSettings']; if (guardedValue == null) return null; return ServerlessComputeSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      serviceManagedResourcesSettings: (() { final guardedValue = map['serviceManagedResourcesSettings']; if (guardedValue == null) return null; return ServiceManagedResourcesSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      serviceProvisionedResourceGroup: (() { final guardedValue = map['serviceProvisionedResourceGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sharedPrivateLinkResources: (() { final guardedValue = map['sharedPrivateLinkResources']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedPrivateLinkResourceResponse>(guardedValue, (value) => SharedPrivateLinkResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      storageAccount: (() { final guardedValue = map['storageAccount']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageHnsEnabled: (() { final guardedValue = map['storageHnsEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemDatastoresAuthMode: (() { final guardedValue = map['systemDatastoresAuthMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      v1LegacyMode: (() { final guardedValue = map['v1LegacyMode']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      workspaceHubConfig: (() { final guardedValue = map['workspaceHubConfig']; if (guardedValue == null) return null; return WorkspaceHubConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowPublicAccessWhenBehindVnet: pulumi.decodeOptional(
+        map['allowPublicAccessWhenBehindVnet'],
+        pulumi.decodeBool,
+      ),
+      applicationInsights: pulumi.decodeOptional(
+        map['applicationInsights'],
+        pulumi.decodeString,
+      ),
+      associatedWorkspaces: pulumi.decodeOptional(
+        map['associatedWorkspaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      containerRegistry: pulumi.decodeOptional(
+        map['containerRegistry'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      discoveryUrl: pulumi.decodeOptional(
+        map['discoveryUrl'],
+        pulumi.decodeString,
+      ),
+      enableDataIsolation: pulumi.decodeOptional(
+        map['enableDataIsolation'],
+        pulumi.decodeBool,
+      ),
+      enableServiceSideCMKEncryption: pulumi.decodeOptional(
+        map['enableServiceSideCMKEncryption'],
+        pulumi.decodeBool,
+      ),
+      encryption: pulumi.decodeNullableObject(
+        map['encryption'],
+        EncryptionPropertyResponse.fromMap,
+      ),
+      featureStoreSettings: pulumi.decodeNullableObject(
+        map['featureStoreSettings'],
+        FeatureStoreSettingsResponse.fromMap,
+      ),
+      friendlyName: pulumi.decodeOptional(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      hbiWorkspace: pulumi.decodeOptional(
+        map['hbiWorkspace'],
+        pulumi.decodeBool,
+      ),
+      hubResourceId: pulumi.decodeOptional(
+        map['hubResourceId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      imageBuildCompute: pulumi.decodeOptional(
+        map['imageBuildCompute'],
+        pulumi.decodeString,
+      ),
+      keyVault: pulumi.decodeOptional(map['keyVault'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      managedNetwork: pulumi.decodeNullableObject(
+        map['managedNetwork'],
+        ManagedNetworkSettingsResponse.fromMap,
+      ),
+      mlFlowTrackingUri: pulumi.decodeOptional(
+        map['mlFlowTrackingUri'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      notebookInfo: pulumi.decodeNullableObject(
+        map['notebookInfo'],
+        NotebookResourceInfoResponse.fromMap,
+      ),
+      primaryUserAssignedIdentity: pulumi.decodeOptional(
+        map['primaryUserAssignedIdentity'],
+        pulumi.decodeString,
+      ),
+      privateEndpointConnections: pulumi.decodeOptional(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionResponse.fromMap,
+        ),
+      ),
+      privateLinkCount: pulumi.decodeOptional(
+        map['privateLinkCount'],
+        pulumi.decodeInt,
+      ),
+      provisionNetworkNow: pulumi.decodeOptional(
+        map['provisionNetworkNow'],
+        pulumi.decodeBool,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      serverlessComputeSettings: pulumi.decodeNullableObject(
+        map['serverlessComputeSettings'],
+        ServerlessComputeSettingsResponse.fromMap,
+      ),
+      serviceManagedResourcesSettings: pulumi.decodeNullableObject(
+        map['serviceManagedResourcesSettings'],
+        ServiceManagedResourcesSettingsResponse.fromMap,
+      ),
+      serviceProvisionedResourceGroup: pulumi.decodeOptional(
+        map['serviceProvisionedResourceGroup'],
+        pulumi.decodeString,
+      ),
+      sharedPrivateLinkResources: pulumi.decodeOptional(
+        map['sharedPrivateLinkResources'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          SharedPrivateLinkResourceResponse.fromMap,
+        ),
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], SkuResponse.fromMap),
+      storageAccount: pulumi.decodeOptional(
+        map['storageAccount'],
+        pulumi.decodeString,
+      ),
+      storageHnsEnabled: pulumi.decodeOptional(
+        map['storageHnsEnabled'],
+        pulumi.decodeBool,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      systemDatastoresAuthMode: pulumi.decodeOptional(
+        map['systemDatastoresAuthMode'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      v1LegacyMode: pulumi.decodeOptional(
+        map['v1LegacyMode'],
+        pulumi.decodeBool,
+      ),
+      workspaceHubConfig: pulumi.decodeNullableObject(
+        map['workspaceHubConfig'],
+        WorkspaceHubConfigResponse.fromMap,
+      ),
+      workspaceId: pulumi.decodeOptional(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

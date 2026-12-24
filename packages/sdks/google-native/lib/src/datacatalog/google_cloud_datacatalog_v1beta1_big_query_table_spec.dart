@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a BigQuery table.
-class GoogleCloudDatacatalogV1beta1BigQueryTableSpec {
+class const GoogleCloudDatacatalogV1beta1BigQueryTableSpec({
   /// Spec of a BigQuery table. This field should only be populated if `table_source_type` is `BIGQUERY_TABLE`.
-  final pulumi.Input<Map<String, dynamic>?>? tableSpec;
+  final pulumi.Input<Map<String, dynamic>?>? tableSpec,
+
   /// Table view specification. This field should only be populated if `table_source_type` is `BIGQUERY_VIEW`.
-  final pulumi.Input<Map<String, dynamic>?>? viewSpec;
-
-  /// Creates a new [GoogleCloudDatacatalogV1beta1BigQueryTableSpec].
-  /// [tableSpec] Spec of a BigQuery table. This field should only be populated if `table_source_type` is `BIGQUERY_TABLE`.
-  /// [viewSpec] Table view specification. This field should only be populated if `table_source_type` is `BIGQUERY_VIEW`.
-  const GoogleCloudDatacatalogV1beta1BigQueryTableSpec({
-    this.tableSpec,
-    this.viewSpec,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? viewSpec,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tableSpec': ?tableSpec,
-      'viewSpec': ?viewSpec,
-    };
+    return <String, dynamic>{'tableSpec': ?tableSpec, 'viewSpec': ?viewSpec};
   }
 
-  factory GoogleCloudDatacatalogV1beta1BigQueryTableSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1beta1BigQueryTableSpec(
-      tableSpec: (() { final guardedValue = map['tableSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      viewSpec: (() { final guardedValue = map['viewSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tableSpec: pulumi.decodeOptionalInput(
+        map['tableSpec'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      viewSpec: pulumi.decodeOptionalInput(
+        map['viewSpec'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

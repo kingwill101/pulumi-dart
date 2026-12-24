@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStorageSyncService.
 /// {@endtemplate}
 /// {@macro pulumi_storagesync_get_storage_sync_service_args_doc}
-class GetStorageSyncServiceArgs {
+class const GetStorageSyncServiceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Storage Sync Service resource.
-  final pulumi.Input<String> storageSyncServiceName;
-
-  /// Creates a new [GetStorageSyncServiceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageSyncServiceName] Name of Storage Sync Service resource.
-  const GetStorageSyncServiceArgs({
-    required this.resourceGroupName,
-    required this.storageSyncServiceName,
-  });
-
+  required final pulumi.Input<String> storageSyncServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetStorageSyncServiceArgs {
     };
   }
 
-  factory GetStorageSyncServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetStorageSyncServiceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageSyncServiceName: pulumi.Input.fromValue(map['storageSyncServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageSyncServiceName: pulumi.decodeInput(
+        map['storageSyncServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listOrderDCAccessCode.
-class ListOrderDCAccessCodeResult {
+class const ListOrderDCAccessCodeResult({
   /// DCAccess Code for the Self Managed shipment.
-  final String? authCode;
-
-  /// Creates a new [ListOrderDCAccessCodeResult].
-  /// [authCode] DCAccess Code for the Self Managed shipment.
-  const ListOrderDCAccessCodeResult({
-    this.authCode,
-  });
-
+  final String? authCode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authCode': ?authCode,
-    };
+    return <String, dynamic>{'authCode': ?authCode};
   }
 
-  factory ListOrderDCAccessCodeResult.fromMap(Map<String, dynamic> map) {
-    return ListOrderDCAccessCodeResult(
-      authCode: (() { final guardedValue = map['authCode']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authCode: pulumi.decodeOptional(map['authCode'], pulumi.decodeString),
     );
   }
 }

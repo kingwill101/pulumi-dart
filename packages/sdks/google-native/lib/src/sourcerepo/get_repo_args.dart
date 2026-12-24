@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRepo.
 /// {@endtemplate}
 /// {@macro pulumi_sourcerepo_v1_get_repo_args_doc}
-class GetRepoArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repoId;
-
-  /// Creates a new [GetRepoArgs].
-  /// [project] Optional.
-  /// [repoId] Required.
-  const GetRepoArgs({
-    this.project,
-    required this.repoId,
-  });
-
+class const GetRepoArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repoId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'repoId': repoId,
-    };
+    return <String, dynamic>{'project': ?project, 'repoId': repoId};
   }
 
-  factory GetRepoArgs.fromMap(Map<String, dynamic> map) {
-    return GetRepoArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repoId: pulumi.Input.fromValue(map['repoId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repoId: pulumi.decodeInput(map['repoId'], pulumi.decodeString),
     );
   }
 }

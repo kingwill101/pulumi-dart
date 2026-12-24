@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authentication_setting_args.dart';
 import 'managed_identity_authentication_setting_properties_response.dart';
 import 'system_data_response.dart';
@@ -191,12 +192,19 @@ import 'system_data_response.dart';
 class AuthenticationSetting extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The resource-specific properties for this resource.
-  late final pulumi.Output<ManagedIdentityAuthenticationSettingPropertiesResponse> properties;
+  late final pulumi.Output<
+    ManagedIdentityAuthenticationSettingPropertiesResponse
+  >
+  properties;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -209,15 +217,26 @@ class AuthenticationSetting extends pulumi.CustomResource {
     AuthenticationSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cloudhealth:AuthenticationSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cloudhealth:AuthenticationSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<ManagedIdentityAuthenticationSettingPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityAuthenticationSettingPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties =
+        registerOutput<ManagedIdentityAuthenticationSettingPropertiesResponse>(
+          'properties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedIdentityAuthenticationSettingPropertiesResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -231,9 +250,20 @@ class AuthenticationSetting extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<ManagedIdentityAuthenticationSettingPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityAuthenticationSettingPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties =
+        registerOutput<ManagedIdentityAuthenticationSettingPropertiesResponse>(
+          'properties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedIdentityAuthenticationSettingPropertiesResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_group_args.dart';
 import 'user_group_policy.dart';
 import 'user_group_state.dart';
@@ -236,12 +237,16 @@ import 'user_group_state.dart';
 class UserGroup extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// Timestamp for the creation of the user group
   late final pulumi.Output<String> createdOn;
+
   /// Last time the user group was modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Name of the User group.
   late final pulumi.Output<String> name;
+
   /// Policies attached to the User group
   late final pulumi.Output<List<UserGroupPolicy>?> policies;
 
@@ -254,16 +259,22 @@ class UserGroup extends pulumi.CustomResource {
     UserGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/userGroup:UserGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/userGroup:UserGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    policies = registerOutput<List<UserGroupPolicy>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserGroupPolicy>(guardedValue, (value) => UserGroupPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<UserGroupPolicy>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserGroupPolicy.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [UserGroup] resource's state with the given [name] and [id].
@@ -285,16 +296,22 @@ class UserGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/userGroup:UserGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/userGroup:UserGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    policies = registerOutput<List<UserGroupPolicy>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserGroupPolicy>(guardedValue, (value) => UserGroupPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<UserGroupPolicy>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserGroupPolicy.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [UserGroup] resource.
@@ -309,7 +326,13 @@ class UserGroup extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
-    policies = registerOutput<List<UserGroupPolicy>?>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserGroupPolicy>(guardedValue, (value) => UserGroupPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    policies = registerOutput<List<UserGroupPolicy>?>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserGroupPolicy.fromMap),
+      ),
+    );
   }
 }

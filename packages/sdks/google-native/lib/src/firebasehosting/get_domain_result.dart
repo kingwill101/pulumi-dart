@@ -1,39 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_provisioning_response.dart';
 import 'domain_redirect_response.dart';
 
 /// Result data returned by getDomain.
-class GetDomainResult {
+class const GetDomainResult({
   /// The domain name of the association.
-  final String? domainName;
+  final String? domainName,
+
   /// If set, the domain should redirect with the provided parameters.
-  final DomainRedirectResponse? domainRedirect;
+  final DomainRedirectResponse? domainRedirect,
+
   /// Information about the provisioning of certificates and the health of the DNS resolution for the domain.
-  final DomainProvisioningResponse? provisioning;
+  final DomainProvisioningResponse? provisioning,
+
   /// The site name of the association.
-  final String? site;
+  final String? site,
+
   /// Additional status of the domain association.
-  final String? status;
+  final String? status,
+
   /// The time at which the domain was last updated.
-  final String? updateTime;
-
-  /// Creates a new [GetDomainResult].
-  /// [domainName] The domain name of the association.
-  /// [domainRedirect] If set, the domain should redirect with the provided parameters.
-  /// [provisioning] Information about the provisioning of certificates and the health of the DNS resolution for the domain.
-  /// [site] The site name of the association.
-  /// [status] Additional status of the domain association.
-  /// [updateTime] The time at which the domain was last updated.
-  const GetDomainResult({
-    this.domainName,
-    this.domainRedirect,
-    this.provisioning,
-    this.site,
-    this.status,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': ?domainName,
@@ -45,14 +36,20 @@ class GetDomainResult {
     };
   }
 
-  factory GetDomainResult.fromMap(Map<String, dynamic> map) {
-    return GetDomainResult(
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainRedirect: (() { final guardedValue = map['domainRedirect']; if (guardedValue == null) return null; return DomainRedirectResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioning: (() { final guardedValue = map['provisioning']; if (guardedValue == null) return null; return DomainProvisioningResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      site: (() { final guardedValue = map['site']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeOptional(map['domainName'], pulumi.decodeString),
+      domainRedirect: pulumi.decodeNullableObject(
+        map['domainRedirect'],
+        DomainRedirectResponse.fromMap,
+      ),
+      provisioning: pulumi.decodeNullableObject(
+        map['provisioning'],
+        DomainProvisioningResponse.fromMap,
+      ),
+      site: pulumi.decodeOptional(map['site'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

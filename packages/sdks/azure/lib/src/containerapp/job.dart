@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_args.dart';
 import 'job_event_trigger_config.dart';
 import 'job_identity.dart';
@@ -589,38 +590,54 @@ import 'job_template.dart';
 class Job extends pulumi.CustomResource {
   /// The ID of the Container App Environment in which to create the Container App Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerAppEnvironmentId;
+
   /// The endpoint for the Container App Job event stream.
   late final pulumi.Output<String> eventStreamEndpoint;
+
   /// A `eventTriggerConfig` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<JobEventTriggerConfig?> eventTriggerConfig;
+
   /// A `identity` block as defined below.
   late final pulumi.Output<JobIdentity?> identity;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `manualTriggerConfig` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<JobManualTriggerConfig?> manualTriggerConfig;
+
   /// Specifies the name of the Container App Job resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of the Public IP Addresses which the Container App uses for outbound network access.
   late final pulumi.Output<List<String>> outboundIpAddresses;
+
   /// One or more `registry` blocks as defined below.
   late final pulumi.Output<List<JobRegistry>?> registries;
+
   /// The maximum number of times a replica is allowed to retry.
   late final pulumi.Output<int?> replicaRetryLimit;
+
   /// The maximum number of seconds a replica is allowed to run.
   late final pulumi.Output<int> replicaTimeoutInSeconds;
+
   /// The name of the resource group in which to create the Container App Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `scheduleTriggerConfig` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Only one of `manualTriggerConfig`, `eventTriggerConfig` or `scheduleTriggerConfig` can be specified.
   late final pulumi.Output<JobScheduleTriggerConfig?> scheduleTriggerConfig;
+
   /// One or more `secret` blocks as defined below.
   late final pulumi.Output<List<JobSecret>?> secrets;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `template` block as defined below.
   late final pulumi.Output<JobTemplate> template;
+
   /// The name of the workload profile to use for the Container App Job.
   late final pulumi.Output<String?> workloadProfileName;
 
@@ -628,33 +645,75 @@ class Job extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Job]. {@macro pulumi_containerapp_job_job_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Job(
-    String name, {
-    JobArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:containerapp/job:Job',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['secrets'],
-        ) {
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+  Job(String name, {JobArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:containerapp/job:Job',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+        additionalSecretOutputs: const ['secrets'],
+      ) {
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     eventStreamEndpoint = registerOutput<String>('eventStreamEndpoint');
-    eventTriggerConfig = registerOutput<JobEventTriggerConfig?>('eventTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobEventTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<JobIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventTriggerConfig = registerOutput<JobEventTriggerConfig?>(
+      'eventTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobEventTriggerConfig.fromMap),
+    );
+    identity = registerOutput<JobIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    manualTriggerConfig = registerOutput<JobManualTriggerConfig?>('manualTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobManualTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    manualTriggerConfig = registerOutput<JobManualTriggerConfig?>(
+      'manualTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobManualTriggerConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    outboundIpAddresses = registerOutput<List<String>>('outboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    registries = registerOutput<List<JobRegistry>?>('registries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobRegistry>(guardedValue, (value) => JobRegistry.fromMap((value as Map).cast<String, dynamic>())); });
+    outboundIpAddresses = registerOutput<List<String>>(
+      'outboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    registries = registerOutput<List<JobRegistry>?>(
+      'registries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobRegistry.fromMap),
+      ),
+    );
     replicaRetryLimit = registerOutput<int?>('replicaRetryLimit');
     replicaTimeoutInSeconds = registerOutput<int>('replicaTimeoutInSeconds');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    scheduleTriggerConfig = registerOutput<JobScheduleTriggerConfig?>('scheduleTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobScheduleTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<JobSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobSecret>(guardedValue, (value) => JobSecret.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    template = registerOutput<JobTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleTriggerConfig = registerOutput<JobScheduleTriggerConfig?>(
+      'scheduleTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobScheduleTriggerConfig.fromMap),
+    );
+    secrets = registerOutput<List<JobSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobSecret.fromMap),
+      ),
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    template = registerOutput<JobTemplate>(
+      'template',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobTemplate.fromMap),
+    );
     workloadProfileName = registerOutput<String?>('workloadProfileName');
   }
 
@@ -677,27 +736,72 @@ class Job extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/job:Job',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+         'azure:containerapp/job:Job',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     eventStreamEndpoint = registerOutput<String>('eventStreamEndpoint');
-    eventTriggerConfig = registerOutput<JobEventTriggerConfig?>('eventTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobEventTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<JobIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventTriggerConfig = registerOutput<JobEventTriggerConfig?>(
+      'eventTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobEventTriggerConfig.fromMap),
+    );
+    identity = registerOutput<JobIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    manualTriggerConfig = registerOutput<JobManualTriggerConfig?>('manualTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobManualTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    manualTriggerConfig = registerOutput<JobManualTriggerConfig?>(
+      'manualTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobManualTriggerConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    outboundIpAddresses = registerOutput<List<String>>('outboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    registries = registerOutput<List<JobRegistry>?>('registries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobRegistry>(guardedValue, (value) => JobRegistry.fromMap((value as Map).cast<String, dynamic>())); });
+    outboundIpAddresses = registerOutput<List<String>>(
+      'outboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    registries = registerOutput<List<JobRegistry>?>(
+      'registries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobRegistry.fromMap),
+      ),
+    );
     replicaRetryLimit = registerOutput<int?>('replicaRetryLimit');
     replicaTimeoutInSeconds = registerOutput<int>('replicaTimeoutInSeconds');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    scheduleTriggerConfig = registerOutput<JobScheduleTriggerConfig?>('scheduleTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobScheduleTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<JobSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobSecret>(guardedValue, (value) => JobSecret.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    template = registerOutput<JobTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleTriggerConfig = registerOutput<JobScheduleTriggerConfig?>(
+      'scheduleTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobScheduleTriggerConfig.fromMap),
+    );
+    secrets = registerOutput<List<JobSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobSecret.fromMap),
+      ),
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    template = registerOutput<JobTemplate>(
+      'template',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobTemplate.fromMap),
+    );
     workloadProfileName = registerOutput<String?>('workloadProfileName');
   }
 
@@ -708,25 +812,70 @@ class Job extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secrets'],
+        additionalSecretOutputs: const ['secrets'],
         isResourceReference: true,
       ) {
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     eventStreamEndpoint = registerOutput<String>('eventStreamEndpoint');
-    eventTriggerConfig = registerOutput<JobEventTriggerConfig?>('eventTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobEventTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<JobIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventTriggerConfig = registerOutput<JobEventTriggerConfig?>(
+      'eventTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobEventTriggerConfig.fromMap),
+    );
+    identity = registerOutput<JobIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    manualTriggerConfig = registerOutput<JobManualTriggerConfig?>('manualTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobManualTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    outboundIpAddresses = registerOutput<List<String>>('outboundIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    registries = registerOutput<List<JobRegistry>?>('registries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobRegistry>(guardedValue, (value) => JobRegistry.fromMap((value as Map).cast<String, dynamic>())); });
+    manualTriggerConfig = registerOutput<JobManualTriggerConfig?>(
+      'manualTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobManualTriggerConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
+    outboundIpAddresses = registerOutput<List<String>>(
+      'outboundIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    registries = registerOutput<List<JobRegistry>?>(
+      'registries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobRegistry.fromMap),
+      ),
+    );
     replicaRetryLimit = registerOutput<int?>('replicaRetryLimit');
     replicaTimeoutInSeconds = registerOutput<int>('replicaTimeoutInSeconds');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    scheduleTriggerConfig = registerOutput<JobScheduleTriggerConfig?>('scheduleTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobScheduleTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<JobSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<JobSecret>(guardedValue, (value) => JobSecret.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    template = registerOutput<JobTemplate>('template', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleTriggerConfig = registerOutput<JobScheduleTriggerConfig?>(
+      'scheduleTriggerConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobScheduleTriggerConfig.fromMap),
+    );
+    secrets = registerOutput<List<JobSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, JobSecret.fromMap),
+      ),
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    template = registerOutput<JobTemplate>(
+      'template',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobTemplate.fromMap),
+    );
     workloadProfileName = registerOutput<String?>('workloadProfileName');
   }
 }

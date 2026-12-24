@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Agent resources.
-class AgentState {
+class const AgentState({
   /// DataSync Agent activation key during resource creation. Conflicts with `ipAddress`. If an `ipAddress` is provided instead, the provider will retrieve the `activationKey` as part of the resource creation.
-  final pulumi.Input<String?>? activationKey;
+  final pulumi.Input<String?>? activationKey,
+
   /// ARN of the DataSync Agent.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// DataSync Agent IP address to retrieve activation key during resource creation. Conflicts with `activationKey`. DataSync Agent must be accessible on port 80 from where the provider is running.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// Name of the DataSync Agent.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The IP address of the VPC endpoint the agent should connect to when retrieving an activation key during resource creation. Conflicts with `activationKey`.
-  final pulumi.Input<String?>? privateLinkEndpoint;
+  final pulumi.Input<String?>? privateLinkEndpoint,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARNs of the security groups used to protect your data transfer task subnets.
-  final pulumi.Input<List<String>?>? securityGroupArns;
+  final pulumi.Input<List<String>?>? securityGroupArns,
+
   /// ARNs of the subnets in which DataSync will create elastic network interfaces for each data transfer task.
-  final pulumi.Input<List<String>?>? subnetArns;
+  final pulumi.Input<List<String>?>? subnetArns,
+
   /// Key-value pairs of resource tags to assign to the DataSync Agent. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// ID of the VPC endpoint that the agent has access to.
-  final pulumi.Input<String?>? vpcEndpointId;
-
-  /// Creates a new [AgentState].
-  /// [activationKey] DataSync Agent activation key during resource creation. Conflicts with `ipAddress`. If an `ipAddress` is provided instead, the provider will retrieve the `activationKey` as part of the resource creation.
-  /// [arn] ARN of the DataSync Agent.
-  /// [ipAddress] DataSync Agent IP address to retrieve activation key during resource creation. Conflicts with `activationKey`. DataSync Agent must be accessible on port 80 from where the provider is running.
-  /// [name] Name of the DataSync Agent.
-  /// [privateLinkEndpoint] The IP address of the VPC endpoint the agent should connect to when retrieving an activation key during resource creation. Conflicts with `activationKey`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroupArns] The ARNs of the security groups used to protect your data transfer task subnets.
-  /// [subnetArns] ARNs of the subnets in which DataSync will create elastic network interfaces for each data transfer task.
-  /// [tags] Key-value pairs of resource tags to assign to the DataSync Agent. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [vpcEndpointId] ID of the VPC endpoint that the agent has access to.
-  const AgentState({
-    this.activationKey,
-    this.arn,
-    this.ipAddress,
-    this.name,
-    this.privateLinkEndpoint,
-    this.region,
-    this.securityGroupArns,
-    this.subnetArns,
-    this.tags,
-    this.tagsAll,
-    this.vpcEndpointId,
-  });
-
+  final pulumi.Input<String?>? vpcEndpointId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activationKey': ?activationKey,
@@ -69,19 +53,43 @@ class AgentState {
     };
   }
 
-  factory AgentState.fromMap(Map<String, dynamic> map) {
-    return AgentState(
-      activationKey: (() { final guardedValue = map['activationKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateLinkEndpoint: (() { final guardedValue = map['privateLinkEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupArns: (() { final guardedValue = map['securityGroupArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetArns: (() { final guardedValue = map['subnetArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcEndpointId: (() { final guardedValue = map['vpcEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activationKey: pulumi.decodeOptionalInput(
+        map['activationKey'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      privateLinkEndpoint: pulumi.decodeOptionalInput(
+        map['privateLinkEndpoint'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroupArns: pulumi.decodeOptionalInput(
+        map['securityGroupArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetArns: pulumi.decodeOptionalInput(
+        map['subnetArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcEndpointId: pulumi.decodeOptionalInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The commissioned state of the Custom IP Prefix.
-enum CommissionedState implements pulumi.PulumiEnum<String> {
+enum CommissionedState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueProvisioning("Provisioning"),
   valueProvisioned("Provisioned"),
   valueCommissioning("Commissioning"),
@@ -11,16 +12,15 @@ enum CommissionedState implements pulumi.PulumiEnum<String> {
   valueDeprovisioning("Deprovisioning"),
   valueDeprovisioned("Deprovisioned");
 
-  const CommissionedState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CommissionedState fromValue(String value) {
-    for (final item in CommissionedState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CommissionedState value: $value');
-  }
+  static CommissionedState fromValue(String value) => switch (value) {
+    "Provisioning" => .valueProvisioning,
+    "Provisioned" => .valueProvisioned,
+    "Commissioning" => .valueCommissioning,
+    "CommissionedNoInternetAdvertise" => .valueCommissionedNoInternetAdvertise,
+    "Commissioned" => .valueCommissioned,
+    "Decommissioning" => .valueDecommissioning,
+    "Deprovisioning" => .valueDeprovisioning,
+    "Deprovisioned" => .valueDeprovisioned,
+    _ => throw ArgumentError('Unknown CommissionedState value: $value'),
+  };
 }

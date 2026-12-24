@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Currency in which prices should be reported.
-enum AzureCurrency implements pulumi.PulumiEnum<String> {
+enum AzureCurrency(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   uSD("USD"),
   dKK("DKK"),
@@ -29,16 +30,33 @@ enum AzureCurrency implements pulumi.PulumiEnum<String> {
   aUD("AUD"),
   cNY("CNY");
 
-  const AzureCurrency(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureCurrency fromValue(String value) {
-    for (final item in AzureCurrency.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureCurrency value: $value');
-  }
+  static AzureCurrency fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "USD" => .uSD,
+    "DKK" => .dKK,
+    "CAD" => .cAD,
+    "IDR" => .iDR,
+    "JPY" => .jPY,
+    "KRW" => .kRW,
+    "NZD" => .nZD,
+    "NOK" => .nOK,
+    "RUB" => .rUB,
+    "SAR" => .sAR,
+    "ZAR" => .zAR,
+    "SEK" => .sEK,
+    "TRY" => .tRY,
+    "GBP" => .gBP,
+    "MXN" => .mXN,
+    "MYR" => .mYR,
+    "INR" => .iNR,
+    "HKD" => .hKD,
+    "BRL" => .bRL,
+    "TWD" => .tWD,
+    "EUR" => .eUR,
+    "CHF" => .cHF,
+    "ARS" => .aRS,
+    "AUD" => .aUD,
+    "CNY" => .cNY,
+    _ => throw ArgumentError('Unknown AzureCurrency value: $value'),
+  };
 }

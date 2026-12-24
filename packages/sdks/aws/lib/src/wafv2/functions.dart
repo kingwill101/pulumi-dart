@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ip_set_args.dart';
 import 'get_ip_set_result.dart';
 import 'get_managed_rule_group_args.dart';
@@ -139,11 +140,13 @@ pulumi.Output<GetIpSetResult> getIpSetOutput(
   GetIpSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafv2/getIpSet:getIpSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafv2/getIpSet:getIpSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpSetResult.fromMap);
 }
 
 /// High-level information for a managed rule group.
@@ -282,11 +285,13 @@ pulumi.Output<GetManagedRuleGroupResult> getManagedRuleGroupOutput(
   GetManagedRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafv2/getManagedRuleGroup:getManagedRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafv2/getManagedRuleGroup:getManagedRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedRuleGroupResult.fromMap);
 }
 
 /// Retrieves the summary of a WAFv2 Regex Pattern Set.
@@ -418,11 +423,13 @@ pulumi.Output<GetRegexPatternSetResult> getRegexPatternSetOutput(
   GetRegexPatternSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafv2/getRegexPatternSet:getRegexPatternSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegexPatternSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafv2/getRegexPatternSet:getRegexPatternSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegexPatternSetResult.fromMap);
 }
 
 /// Retrieves the summary of a WAFv2 Rule Group.
@@ -554,11 +561,13 @@ pulumi.Output<GetRuleGroupResult> getRuleGroupOutput(
   GetRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafv2/getRuleGroup:getRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafv2/getRuleGroup:getRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleGroupResult.fromMap);
 }
 
 /// Retrieves the summary of a WAFv2 Web ACL.
@@ -581,9 +590,11 @@ pulumi.Output<GetWebAclResult> getWebAclOutput(
   GetWebAclArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafv2/getWebAcl:getWebAcl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAclResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafv2/getWebAcl:getWebAcl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAclResult.fromMap);
 }

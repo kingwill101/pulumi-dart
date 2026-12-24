@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed application policy.
-class ApplicationPolicy {
+class const ApplicationPolicy({
   /// The policy name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The policy parameters.
-  final pulumi.Input<String?>? parameters;
+  final pulumi.Input<String?>? parameters,
+
   /// The policy definition Id.
-  final pulumi.Input<String?>? policyDefinitionId;
-
-  /// Creates a new [ApplicationPolicy].
-  /// [name] The policy name
-  /// [parameters] The policy parameters.
-  /// [policyDefinitionId] The policy definition Id.
-  const ApplicationPolicy({
-    this.name,
-    this.parameters,
-    this.policyDefinitionId,
-  });
-
+  final pulumi.Input<String?>? policyDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,17 @@ class ApplicationPolicy {
     };
   }
 
-  factory ApplicationPolicy.fromMap(Map<String, dynamic> map) {
-    return ApplicationPolicy(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyDefinitionId: (() { final guardedValue = map['policyDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        pulumi.decodeString,
+      ),
+      policyDefinitionId: pulumi.decodeOptionalInput(
+        map['policyDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

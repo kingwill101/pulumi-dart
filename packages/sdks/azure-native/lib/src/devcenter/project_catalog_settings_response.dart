@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings to be used when associating a project with a catalog.
-class ProjectCatalogSettingsResponse {
+class const ProjectCatalogSettingsResponse({
   /// Indicates catalog item types that can be synced.
-  final pulumi.Input<List<String>?>? catalogItemSyncTypes;
-
-  /// Creates a new [ProjectCatalogSettingsResponse].
-  /// [catalogItemSyncTypes] Indicates catalog item types that can be synced.
-  const ProjectCatalogSettingsResponse({
-    this.catalogItemSyncTypes,
-  });
-
+  final pulumi.Input<List<String>?>? catalogItemSyncTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'catalogItemSyncTypes': ?catalogItemSyncTypes,
-    };
+    return <String, dynamic>{'catalogItemSyncTypes': ?catalogItemSyncTypes};
   }
 
-  factory ProjectCatalogSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ProjectCatalogSettingsResponse(
-      catalogItemSyncTypes: (() { final guardedValue = map['catalogItemSyncTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogItemSyncTypes: pulumi.decodeOptionalInput(
+        map['catalogItemSyncTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

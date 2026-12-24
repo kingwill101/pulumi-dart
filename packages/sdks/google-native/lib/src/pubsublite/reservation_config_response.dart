@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings for this topic's Reservation usage.
-class ReservationConfigResponse {
+class const ReservationConfigResponse({
   /// The Reservation to use for this topic's throughput capacity. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id}
-  final pulumi.Input<String> throughputReservation;
-
-  /// Creates a new [ReservationConfigResponse].
-  /// [throughputReservation] The Reservation to use for this topic's throughput capacity. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id}
-  const ReservationConfigResponse({
-    required this.throughputReservation,
-  });
-
+  required final pulumi.Input<String> throughputReservation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'throughputReservation': throughputReservation,
-    };
+    return <String, dynamic>{'throughputReservation': throughputReservation};
   }
 
-  factory ReservationConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ReservationConfigResponse(
-      throughputReservation: pulumi.Input.fromValue(map['throughputReservation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      throughputReservation: pulumi.decodeInput(
+        map['throughputReservation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

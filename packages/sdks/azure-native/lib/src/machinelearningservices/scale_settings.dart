@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ScaleSettings {
   /// Max number of nodes to use
   final pulumi.Input<int> maxNodeCount;
+
   /// Min number of nodes to use
   final pulumi.Input<int?>? minNodeCount;
+
   /// Node Idle Time before scaling down amlCompute. This string needs to be in the RFC Format.
   final pulumi.Input<String?>? nodeIdleTimeBeforeScaleDown;
 
@@ -15,7 +17,7 @@ class ScaleSettings {
   /// [maxNodeCount] Max number of nodes to use
   /// [minNodeCount] Min number of nodes to use
   /// [nodeIdleTimeBeforeScaleDown] Node Idle Time before scaling down amlCompute. This string needs to be in the RFC Format.
-  ScaleSettings({
+  new({
     required this.maxNodeCount,
     pulumi.Input<int?>? minNodeCount,
     this.nodeIdleTimeBeforeScaleDown,
@@ -29,11 +31,17 @@ class ScaleSettings {
     };
   }
 
-  factory ScaleSettings.fromMap(Map<String, dynamic> map) {
-    return ScaleSettings(
-      maxNodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxNodeCount'])),
-      minNodeCount: (() { final guardedValue = map['minNodeCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      nodeIdleTimeBeforeScaleDown: (() { final guardedValue = map['nodeIdleTimeBeforeScaleDown']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxNodeCount: pulumi.decodeInput(map['maxNodeCount'], pulumi.decodeInt),
+      minNodeCount: pulumi.decodeOptionalInput(
+        map['minNodeCount'],
+        pulumi.decodeInt,
+      ),
+      nodeIdleTimeBeforeScaleDown: pulumi.decodeOptionalInput(
+        map['nodeIdleTimeBeforeScaleDown'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

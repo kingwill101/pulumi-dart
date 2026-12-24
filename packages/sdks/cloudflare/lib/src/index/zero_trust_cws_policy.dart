@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_policy_args.dart';
 import 'zero_trust_cws_policy_state.dart';
 
@@ -172,18 +173,25 @@ class ZeroTrustCwsPolicy extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Optional free-form description.
   late final pulumi.Output<String?> description;
+
   /// Non-function rule declared in rego*source. Evaluation uses data.\n\n*path&gt;.\n\n.
   late final pulumi.Output<String> entrypoint;
+
   /// Filter expression that determines whether this policy applies. Maximum 4096 UTF-8 bytes.
   late final pulumi.Output<String> filter;
+
   /// Name of the policy
   late final pulumi.Output<String> name;
+
   /// Dotted path derived from rego_source. Begins with policy. and is unique per account.
   late final pulumi.Output<String> packagePath;
+
   /// Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes.
   late final pulumi.Output<String> regoSource;
+
   /// Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<String> updatedAt;
@@ -197,11 +205,11 @@ class ZeroTrustCwsPolicy extends pulumi.CustomResource {
     ZeroTrustCwsPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsPolicy:ZeroTrustCwsPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsPolicy:ZeroTrustCwsPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
@@ -210,7 +218,13 @@ class ZeroTrustCwsPolicy extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     packagePath = registerOutput<String>('packagePath');
     regoSource = registerOutput<String>('regoSource');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -233,11 +247,11 @@ class ZeroTrustCwsPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsPolicy:ZeroTrustCwsPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsPolicy:ZeroTrustCwsPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
@@ -246,7 +260,13 @@ class ZeroTrustCwsPolicy extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     packagePath = registerOutput<String>('packagePath');
     regoSource = registerOutput<String>('regoSource');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -264,10 +284,16 @@ class ZeroTrustCwsPolicy extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     entrypoint = registerOutput<String>('entrypoint');
     filter = registerOutput<String>('filter');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packagePath = registerOutput<String>('packagePath');
     regoSource = registerOutput<String>('regoSource');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

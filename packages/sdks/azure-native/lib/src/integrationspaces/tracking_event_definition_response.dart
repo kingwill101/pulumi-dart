@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The tracking event definition.
-class TrackingEventDefinitionResponse {
+class const TrackingEventDefinitionResponse({
   /// The operation name.
-  final pulumi.Input<String?>? operationName;
+  final pulumi.Input<String?>? operationName,
+
   /// The operation type.
-  final pulumi.Input<String?>? operationType;
+  final pulumi.Input<String?>? operationType,
+
   /// The properties to be collected for event.
-  final pulumi.Input<Map<String, dynamic>?>? properties;
-
-  /// Creates a new [TrackingEventDefinitionResponse].
-  /// [operationName] The operation name.
-  /// [operationType] The operation type.
-  /// [properties] The properties to be collected for event.
-  const TrackingEventDefinitionResponse({
-    this.operationName,
-    this.operationType,
-    this.properties,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? properties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operationName': ?operationName,
@@ -29,11 +21,20 @@ class TrackingEventDefinitionResponse {
     };
   }
 
-  factory TrackingEventDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return TrackingEventDefinitionResponse(
-      operationName: (() { final guardedValue = map['operationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operationType: (() { final guardedValue = map['operationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationName: pulumi.decodeOptionalInput(
+        map['operationName'],
+        pulumi.decodeString,
+      ),
+      operationType: pulumi.decodeOptionalInput(
+        map['operationType'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
     );
   }
 }

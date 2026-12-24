@@ -1,30 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getActiveFolder.
-class GetActiveFolderResult {
-  final String? apiMethod;
-  final String? displayName;
+class const GetActiveFolderResult({
+  final String? apiMethod,
+  final String? displayName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The resource name of the Folder. This uniquely identifies the folder.
-  final String? name;
-  final String? parent;
-
-  /// Creates a new [GetActiveFolderResult].
-  /// [apiMethod] Optional.
-  /// [displayName] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] The resource name of the Folder. This uniquely identifies the folder.
-  /// [parent] Optional.
-  const GetActiveFolderResult({
-    this.apiMethod,
-    this.displayName,
-    this.id,
-    this.name,
-    this.parent,
-  });
-
+  final String? name,
+  final String? parent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiMethod': ?apiMethod,
@@ -35,13 +24,16 @@ class GetActiveFolderResult {
     };
   }
 
-  factory GetActiveFolderResult.fromMap(Map<String, dynamic> map) {
-    return GetActiveFolderResult(
-      apiMethod: (() { final guardedValue = map['apiMethod']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiMethod: pulumi.decodeOptional(map['apiMethod'], pulumi.decodeString),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      parent: pulumi.decodeOptional(map['parent'], pulumi.decodeString),
     );
   }
 }

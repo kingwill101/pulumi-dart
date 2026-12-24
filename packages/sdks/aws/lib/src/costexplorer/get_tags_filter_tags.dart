@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTagsFilterTags {
-  final pulumi.Input<String?>? key;
-  final pulumi.Input<List<String>?>? matchOptions;
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [GetTagsFilterTags].
-  /// [key] Optional.
-  /// [matchOptions] Optional.
-  /// [values] Optional.
-  const GetTagsFilterTags({
-    this.key,
-    this.matchOptions,
-    this.values,
-  });
-
+class const GetTagsFilterTags({
+  final pulumi.Input<String?>? key,
+  final pulumi.Input<List<String>?>? matchOptions,
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -25,11 +15,17 @@ class GetTagsFilterTags {
     };
   }
 
-  factory GetTagsFilterTags.fromMap(Map<String, dynamic> map) {
-    return GetTagsFilterTags(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchOptions: (() { final guardedValue = map['matchOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      matchOptions: pulumi.decodeOptionalInput(
+        map['matchOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

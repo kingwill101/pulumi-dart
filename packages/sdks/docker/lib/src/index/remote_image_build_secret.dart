@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RemoteImageBuildSecret {
+class const RemoteImageBuildSecret({
   /// Environment variable source of the secret
-  final pulumi.Input<String?>? env;
+  final pulumi.Input<String?>? env,
+
   /// ID of the secret. By default, secrets are mounted to /run/secrets/\n\n
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// File source of the secret. Takes precedence over `env`
-  final pulumi.Input<String?>? src;
-
-  /// Creates a new [RemoteImageBuildSecret].
-  /// [env] Environment variable source of the secret
-  /// [id] ID of the secret. By default, secrets are mounted to /run/secrets/\n\n
-  /// [src] File source of the secret. Takes precedence over `env`
-  const RemoteImageBuildSecret({
-    this.env,
-    required this.id,
-    this.src,
-  });
-
+  final pulumi.Input<String?>? src,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'env': ?env,
-      'id': id,
-      'src': ?src,
-    };
+    return <String, dynamic>{'env': ?env, 'id': id, 'src': ?src};
   }
 
-  factory RemoteImageBuildSecret.fromMap(Map<String, dynamic> map) {
-    return RemoteImageBuildSecret(
-      env: (() { final guardedValue = map['env']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      src: (() { final guardedValue = map['src']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      env: pulumi.decodeOptionalInput(map['env'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      src: pulumi.decodeOptionalInput(map['src'], pulumi.decodeString),
     );
   }
 }

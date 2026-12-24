@@ -3,26 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DataConnectorAzureActiveDirectory resources.
-class DataConnectorAzureActiveDirectoryState {
+class const DataConnectorAzureActiveDirectoryState({
   /// The ID of the Log Analytics Workspace that this Azure Active Directory Data Connector resides in. Changing this forces a new Azure Active Directory Data Connector to be created.
-  final pulumi.Input<String?>? logAnalyticsWorkspaceId;
+  final pulumi.Input<String?>? logAnalyticsWorkspaceId,
+
   /// The name which should be used for this Azure Active Directory Data Connector. Changing this forces a new Azure Active Directory Data Connector to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the tenant that this Azure Active Directory Data Connector connects to. Changing this forces a new Azure Active Directory Data Connector to be created.
   ///
   /// &gt; **Note:** Currently, only the same tenant as the running account is allowed. Cross-tenant scenario is not supported yet.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [DataConnectorAzureActiveDirectoryState].
-  /// [logAnalyticsWorkspaceId] The ID of the Log Analytics Workspace that this Azure Active Directory Data Connector resides in. Changing this forces a new Azure Active Directory Data Connector to be created.
-  /// [name] The name which should be used for this Azure Active Directory Data Connector. Changing this forces a new Azure Active Directory Data Connector to be created.
-  /// [tenantId] The ID of the tenant that this Azure Active Directory Data Connector connects to. Changing this forces a new Azure Active Directory Data Connector to be created.
-  const DataConnectorAzureActiveDirectoryState({
-    this.logAnalyticsWorkspaceId,
-    this.name,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logAnalyticsWorkspaceId': ?logAnalyticsWorkspaceId,
@@ -31,11 +23,17 @@ class DataConnectorAzureActiveDirectoryState {
     };
   }
 
-  factory DataConnectorAzureActiveDirectoryState.fromMap(Map<String, dynamic> map) {
-    return DataConnectorAzureActiveDirectoryState(
-      logAnalyticsWorkspaceId: (() { final guardedValue = map['logAnalyticsWorkspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logAnalyticsWorkspaceId: pulumi.decodeOptionalInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

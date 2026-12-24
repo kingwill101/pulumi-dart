@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterNvidiaGpuDevicePlugin {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetKubernetesClusterNvidiaGpuDevicePlugin].
-  /// [enabled] Required.
-  const GetKubernetesClusterNvidiaGpuDevicePlugin({
-    required this.enabled,
-  });
-
+class const GetKubernetesClusterNvidiaGpuDevicePlugin({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetKubernetesClusterNvidiaGpuDevicePlugin.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterNvidiaGpuDevicePlugin(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

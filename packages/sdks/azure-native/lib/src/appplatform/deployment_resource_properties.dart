@@ -1,40 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_settings.dart';
 
 /// Deployment resource properties payload
-class DeploymentResourceProperties {
+class const DeploymentResourceProperties({
   /// Indicates whether the Deployment is active
-  final pulumi.Input<bool?>? active;
+  final pulumi.Input<bool?>? active,
+
   /// Deployment settings of the Deployment
-  final pulumi.Input<DeploymentSettings?>? deploymentSettings;
+  final pulumi.Input<DeploymentSettings?>? deploymentSettings,
+
   /// Uploaded source information of the deployment.
-  final pulumi.Input<dynamic>? source;
-
-  /// Creates a new [DeploymentResourceProperties].
-  /// [active] Indicates whether the Deployment is active
-  /// [deploymentSettings] Deployment settings of the Deployment
-  /// [source] Uploaded source information of the deployment.
-  const DeploymentResourceProperties({
-    this.active,
-    this.deploymentSettings,
-    this.source,
-  });
-
+  final pulumi.Input<dynamic>? source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': ?active,
-      'deploymentSettings': ?pulumi.Input.mapOptionalInputValue<DeploymentSettings, Map<String, dynamic>>(deploymentSettings, (value) => value.toMap()),
+      'deploymentSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            DeploymentSettings,
+            Map<String, dynamic>
+          >(deploymentSettings, (value) => value.toMap()),
       'source': ?source,
     };
   }
 
-  factory DeploymentResourceProperties.fromMap(Map<String, dynamic> map) {
-    return DeploymentResourceProperties(
-      active: (() { final guardedValue = map['active']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      deploymentSettings: (() { final guardedValue = map['deploymentSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DeploymentSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      active: pulumi.decodeOptionalInput(map['active'], pulumi.decodeBool),
+      deploymentSettings: pulumi.decodeOptionalObjectInput(
+        map['deploymentSettings'],
+        DeploymentSettings.fromMap,
+      ),
+      source: pulumi.decodeOptionalInput(map['source'], (value) => value),
     );
   }
 }

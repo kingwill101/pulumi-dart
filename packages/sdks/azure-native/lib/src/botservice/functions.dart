@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bot_args.dart';
 import 'get_bot_connection_args.dart';
 import 'get_bot_connection_result.dart';
@@ -39,11 +40,13 @@ pulumi.Output<GetBotResult> getBotOutput(
   GetBotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:getBot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:getBot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotResult.fromMap);
 }
 
 /// Get a Connection Setting registration for a Bot Service
@@ -70,11 +73,13 @@ pulumi.Output<GetBotConnectionResult> getBotConnectionOutput(
   GetBotConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:getBotConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:getBotConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotConnectionResult.fromMap);
 }
 
 /// Returns a BotService Channel registration specified by the parameters.
@@ -101,11 +106,13 @@ pulumi.Output<GetChannelResult> getChannelOutput(
   GetChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:getChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:getChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the Bot.
@@ -128,15 +135,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Lists the available Service Providers for creating Connection Settings
@@ -145,10 +155,8 @@ pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOu
 ///
 /// Other available API versions: 2022-09-15. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native botservice [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListBotConnectionServiceProvidersResult> listBotConnectionServiceProviders(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<ListBotConnectionServiceProvidersResult>
+listBotConnectionServiceProviders({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:botservice:listBotConnectionServiceProviders',
@@ -158,15 +166,15 @@ Future<ListBotConnectionServiceProvidersResult> listBotConnectionServiceProvider
   return ListBotConnectionServiceProvidersResult.fromMap(result);
 }
 
-pulumi.Output<ListBotConnectionServiceProvidersResult> listBotConnectionServiceProvidersOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:listBotConnectionServiceProviders',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListBotConnectionServiceProvidersResult.fromMap);
+pulumi.Output<ListBotConnectionServiceProvidersResult>
+listBotConnectionServiceProvidersOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:listBotConnectionServiceProviders',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListBotConnectionServiceProvidersResult.fromMap);
 }
 
 /// Get a Connection Setting registration for a Bot Service
@@ -189,15 +197,18 @@ Future<ListBotConnectionWithSecretsResult> listBotConnectionWithSecrets(
   return ListBotConnectionWithSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListBotConnectionWithSecretsResult> listBotConnectionWithSecretsOutput(
+pulumi.Output<ListBotConnectionWithSecretsResult>
+listBotConnectionWithSecretsOutput(
   ListBotConnectionWithSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:listBotConnectionWithSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListBotConnectionWithSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:listBotConnectionWithSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListBotConnectionWithSecretsResult.fromMap);
 }
 
 /// Lists a Channel registration for a Bot Service including secrets
@@ -224,11 +235,13 @@ pulumi.Output<ListChannelWithKeysResult> listChannelWithKeysOutput(
   ListChannelWithKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:listChannelWithKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListChannelWithKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:listChannelWithKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListChannelWithKeysResult.fromMap);
 }
 
 /// Lists the QnA Maker endpoint keys
@@ -255,9 +268,11 @@ pulumi.Output<ListQnAMakerEndpointKeyResult> listQnAMakerEndpointKeyOutput(
   ListQnAMakerEndpointKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:botservice:listQnAMakerEndpointKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListQnAMakerEndpointKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:botservice:listQnAMakerEndpointKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListQnAMakerEndpointKeyResult.fromMap);
 }

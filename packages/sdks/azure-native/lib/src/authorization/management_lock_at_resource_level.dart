@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'management_lock_at_resource_level_args.dart';
 import 'management_lock_owner_response.dart';
 import 'system_data_response.dart';
@@ -182,16 +183,22 @@ import 'system_data_response.dart';
 class ManagementLockAtResourceLevel extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The level of the lock. Possible values are: NotSpecified, CanNotDelete, ReadOnly. CanNotDelete means authorized users are able to read and modify the resources, but not delete. ReadOnly means authorized users can only read from a resource, but they can't modify or delete it.
   late final pulumi.Output<String> level;
+
   /// The name of the lock.
   late final pulumi.Output<String> name;
+
   /// Notes about the lock. Maximum of 512 characters.
   late final pulumi.Output<String?> notes;
+
   /// The owners of the lock.
   late final pulumi.Output<List<ManagementLockOwnerResponse>?> owners;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The resource type of the lock - Microsoft.Authorization/locks.
   late final pulumi.Output<String> type;
 
@@ -204,17 +211,28 @@ class ManagementLockAtResourceLevel extends pulumi.CustomResource {
     ManagementLockAtResourceLevelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:ManagementLockAtResourceLevel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:authorization:ManagementLockAtResourceLevel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     level = registerOutput<String>('level');
     this.name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
-    owners = registerOutput<List<ManagementLockOwnerResponse>?>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementLockOwnerResponse>(guardedValue, (value) => ManagementLockOwnerResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owners = registerOutput<List<ManagementLockOwnerResponse>?>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementLockOwnerResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -229,10 +247,21 @@ class ManagementLockAtResourceLevel extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     level = registerOutput<String>('level');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
-    owners = registerOutput<List<ManagementLockOwnerResponse>?>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagementLockOwnerResponse>(guardedValue, (value) => ManagementLockOwnerResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owners = registerOutput<List<ManagementLockOwnerResponse>?>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ManagementLockOwnerResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

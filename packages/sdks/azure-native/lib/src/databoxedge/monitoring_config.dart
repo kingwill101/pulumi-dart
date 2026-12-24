@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metric_configuration_response.dart';
 import 'monitoring_config_args.dart';
 import 'system_data_response.dart';
@@ -244,12 +245,17 @@ import 'system_data_response.dart';
 class MonitoringConfig extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The metrics configuration details
-  late final pulumi.Output<List<MetricConfigurationResponse>> metricConfigurations;
+  late final pulumi.Output<List<MetricConfigurationResponse>>
+  metricConfigurations;
+
   /// The object name.
   late final pulumi.Output<String> name;
+
   /// Metadata pertaining to creation and last modification of MonitoringConfiguration
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The hierarchical type of the object.
   late final pulumi.Output<String> type;
 
@@ -262,15 +268,26 @@ class MonitoringConfig extends pulumi.CustomResource {
     MonitoringConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:databoxedge:MonitoringConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:databoxedge:MonitoringConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    metricConfigurations = registerOutput<List<MetricConfigurationResponse>>('metricConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricConfigurationResponse>(guardedValue, (value) => MetricConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    metricConfigurations = registerOutput<List<MetricConfigurationResponse>>(
+      'metricConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricConfigurationResponse.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -284,9 +301,20 @@ class MonitoringConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    metricConfigurations = registerOutput<List<MetricConfigurationResponse>>('metricConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricConfigurationResponse>(guardedValue, (value) => MetricConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metricConfigurations = registerOutput<List<MetricConfigurationResponse>>(
+      'metricConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricConfigurationResponse.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

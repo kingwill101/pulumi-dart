@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNoteIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_containeranalysis_v1beta1_get_note_iam_policy_containeranalysis_v1beta1_args_doc}
-class GetNoteIamPolicyContaineranalysisV1beta1Args {
-  final pulumi.Input<String> noteId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetNoteIamPolicyContaineranalysisV1beta1Args].
-  /// [noteId] Required.
-  /// [project] Optional.
-  const GetNoteIamPolicyContaineranalysisV1beta1Args({
-    required this.noteId,
-    this.project,
-  });
-
+class const GetNoteIamPolicyContaineranalysisV1beta1Args({
+  required final pulumi.Input<String> noteId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'noteId': noteId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'noteId': noteId, 'project': ?project};
   }
 
-  factory GetNoteIamPolicyContaineranalysisV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetNoteIamPolicyContaineranalysisV1beta1Args(
-      noteId: pulumi.Input.fromValue(map['noteId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      noteId: pulumi.decodeInput(map['noteId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

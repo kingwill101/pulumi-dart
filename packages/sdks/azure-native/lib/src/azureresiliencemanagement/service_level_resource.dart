@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Service level resource model
-class ServiceLevelResource {
+class const ServiceLevelResource({
   /// The arm id of the service level indicator resource
-  final pulumi.Input<String> serviceLevelIndicatorResourceId;
+  required final pulumi.Input<String> serviceLevelIndicatorResourceId,
+
   /// The arm id of the service level object resource
-  final pulumi.Input<String> serviceLevelObjectiveResourceId;
-
-  /// Creates a new [ServiceLevelResource].
-  /// [serviceLevelIndicatorResourceId] The arm id of the service level indicator resource
-  /// [serviceLevelObjectiveResourceId] The arm id of the service level object resource
-  const ServiceLevelResource({
-    required this.serviceLevelIndicatorResourceId,
-    required this.serviceLevelObjectiveResourceId,
-  });
-
+  required final pulumi.Input<String> serviceLevelObjectiveResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceLevelIndicatorResourceId': serviceLevelIndicatorResourceId,
@@ -24,10 +17,16 @@ class ServiceLevelResource {
     };
   }
 
-  factory ServiceLevelResource.fromMap(Map<String, dynamic> map) {
-    return ServiceLevelResource(
-      serviceLevelIndicatorResourceId: pulumi.Input.fromValue(map['serviceLevelIndicatorResourceId'] as String),
-      serviceLevelObjectiveResourceId: pulumi.Input.fromValue(map['serviceLevelObjectiveResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceLevelIndicatorResourceId: pulumi.decodeInput(
+        map['serviceLevelIndicatorResourceId'],
+        pulumi.decodeString,
+      ),
+      serviceLevelObjectiveResourceId: pulumi.decodeInput(
+        map['serviceLevelObjectiveResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

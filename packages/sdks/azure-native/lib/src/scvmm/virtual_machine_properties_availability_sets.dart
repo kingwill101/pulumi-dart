@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Availability Set model
-class VirtualMachinePropertiesAvailabilitySets {
+class const VirtualMachinePropertiesAvailabilitySets({
   /// Gets the ARM Id of the microsoft.scvmm/availabilitySets resource.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Gets or sets the name of the availability set.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [VirtualMachinePropertiesAvailabilitySets].
-  /// [id] Gets the ARM Id of the microsoft.scvmm/availabilitySets resource.
-  /// [name] Gets or sets the name of the availability set.
-  const VirtualMachinePropertiesAvailabilitySets({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory VirtualMachinePropertiesAvailabilitySets.fromMap(Map<String, dynamic> map) {
-    return VirtualMachinePropertiesAvailabilitySets(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

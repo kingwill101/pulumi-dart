@@ -1,36 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatasetIntegration.
-class GetDatasetIntegrationResult {
+class const GetDatasetIntegrationResult({
   /// ARN of the dataset integration.
-  final String? arn;
+  final String? arn,
+
   /// Timestamp when the dataset integration was created, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
-  final String? createdAt;
-  final String? region;
+  final String? createdAt,
+  final String? region,
+
   /// ARN of the IAM role associated with the dataset integration.
-  final String? roleArn;
+  final String? roleArn,
+
   /// Map of tags assigned to the dataset integration.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Timestamp when the dataset integration was last updated, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
-  final String? updatedAt;
-
-  /// Creates a new [GetDatasetIntegrationResult].
-  /// [arn] ARN of the dataset integration.
-  /// [createdAt] Timestamp when the dataset integration was created, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
-  /// [region] Optional.
-  /// [roleArn] ARN of the IAM role associated with the dataset integration.
-  /// [tags] Map of tags assigned to the dataset integration.
-  /// [updatedAt] Timestamp when the dataset integration was last updated, in [RFC3339 format](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8).
-  const GetDatasetIntegrationResult({
-    this.arn,
-    this.createdAt,
-    this.region,
-    this.roleArn,
-    this.tags,
-    this.updatedAt,
-  });
-
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -42,14 +31,17 @@ class GetDatasetIntegrationResult {
     };
   }
 
-  factory GetDatasetIntegrationResult.fromMap(Map<String, dynamic> map) {
-    return GetDatasetIntegrationResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptional(map['roleArn'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

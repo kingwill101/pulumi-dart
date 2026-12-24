@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_firestore_admin_v1beta1_index_field_response.dart';
 import 'index_firestore_v1beta1_args.dart';
 
@@ -7,11 +8,15 @@ class IndexFirestoreV1beta1 extends pulumi.CustomResource {
   /// The collection ID to which this index applies. Required.
   late final pulumi.Output<String> collectionId;
   late final pulumi.Output<String> databaseId;
+
   /// The fields to index.
-  late final pulumi.Output<List<GoogleFirestoreAdminV1beta1IndexFieldResponse>> fields;
+  late final pulumi.Output<List<GoogleFirestoreAdminV1beta1IndexFieldResponse>>
+  fields;
+
   /// The resource name of the index. Output only.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// The state of the index. Output only.
   late final pulumi.Output<String> state;
 
@@ -24,14 +29,27 @@ class IndexFirestoreV1beta1 extends pulumi.CustomResource {
     IndexFirestoreV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:firestore/v1beta1:Index',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['databaseId', 'project']).merge(options),
-        ) {
+         'google-native:firestore/v1beta1:Index',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['databaseId', 'project'],
+         ).merge(options),
+       ) {
     collectionId = registerOutput<String>('collectionId');
     databaseId = registerOutput<String>('databaseId');
-    fields = registerOutput<List<GoogleFirestoreAdminV1beta1IndexFieldResponse>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleFirestoreAdminV1beta1IndexFieldResponse>(guardedValue, (value) => GoogleFirestoreAdminV1beta1IndexFieldResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    fields =
+        registerOutput<List<GoogleFirestoreAdminV1beta1IndexFieldResponse>>(
+          'fields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleFirestoreAdminV1beta1IndexFieldResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
@@ -48,8 +66,18 @@ class IndexFirestoreV1beta1 extends pulumi.CustomResource {
       ) {
     collectionId = registerOutput<String>('collectionId');
     databaseId = registerOutput<String>('databaseId');
-    fields = registerOutput<List<GoogleFirestoreAdminV1beta1IndexFieldResponse>>('fields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleFirestoreAdminV1beta1IndexFieldResponse>(guardedValue, (value) => GoogleFirestoreAdminV1beta1IndexFieldResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    fields =
+        registerOutput<List<GoogleFirestoreAdminV1beta1IndexFieldResponse>>(
+          'fields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleFirestoreAdminV1beta1IndexFieldResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
   }

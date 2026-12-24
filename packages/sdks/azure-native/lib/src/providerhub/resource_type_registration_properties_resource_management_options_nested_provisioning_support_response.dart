@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Nested provisioning support.
-class ResourceTypeRegistrationPropertiesResourceManagementOptionsNestedProvisioningSupportResponse {
+class const ResourceTypeRegistrationPropertiesResourceManagementOptionsNestedProvisioningSupportResponse({
   /// Minimum API version.
-  final pulumi.Input<String?>? minimumApiVersion;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesResourceManagementOptionsNestedProvisioningSupportResponse].
-  /// [minimumApiVersion] Minimum API version.
-  const ResourceTypeRegistrationPropertiesResourceManagementOptionsNestedProvisioningSupportResponse({
-    this.minimumApiVersion,
-  });
-
+  final pulumi.Input<String?>? minimumApiVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'minimumApiVersion': ?minimumApiVersion,
-    };
+    return <String, dynamic>{'minimumApiVersion': ?minimumApiVersion};
   }
 
-  factory ResourceTypeRegistrationPropertiesResourceManagementOptionsNestedProvisioningSupportResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesResourceManagementOptionsNestedProvisioningSupportResponse(
-      minimumApiVersion: (() { final guardedValue = map['minimumApiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minimumApiVersion: pulumi.decodeOptionalInput(
+        map['minimumApiVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

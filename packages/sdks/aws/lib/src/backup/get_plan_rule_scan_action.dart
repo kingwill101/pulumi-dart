@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPlanRuleScanAction {
+class const GetPlanRuleScanAction({
   /// Malware scanner used for the scan setting.
-  final pulumi.Input<String> malwareScanner;
+  required final pulumi.Input<String> malwareScanner,
+
   /// Mode of the malware scan.
-  final pulumi.Input<String> scanMode;
-
-  /// Creates a new [GetPlanRuleScanAction].
-  /// [malwareScanner] Malware scanner used for the scan setting.
-  /// [scanMode] Mode of the malware scan.
-  const GetPlanRuleScanAction({
-    required this.malwareScanner,
-    required this.scanMode,
-  });
-
+  required final pulumi.Input<String> scanMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'malwareScanner': malwareScanner,
@@ -23,10 +16,13 @@ class GetPlanRuleScanAction {
     };
   }
 
-  factory GetPlanRuleScanAction.fromMap(Map<String, dynamic> map) {
-    return GetPlanRuleScanAction(
-      malwareScanner: pulumi.Input.fromValue(map['malwareScanner'] as String),
-      scanMode: pulumi.Input.fromValue(map['scanMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      malwareScanner: pulumi.decodeInput(
+        map['malwareScanner'],
+        pulumi.decodeString,
+      ),
+      scanMode: pulumi.decodeInput(map['scanMode'], pulumi.decodeString),
     );
   }
 }

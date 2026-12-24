@@ -2,37 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMagicWanGreTunnelGreTunnelBgpStatus {
-  final pulumi.Input<String> bgpState;
-  final pulumi.Input<String> cfSpeakerIp;
-  final pulumi.Input<int> cfSpeakerPort;
-  final pulumi.Input<String> customerSpeakerIp;
-  final pulumi.Input<int> customerSpeakerPort;
+class const GetMagicWanGreTunnelGreTunnelBgpStatus({
+  required final pulumi.Input<String> bgpState,
+  required final pulumi.Input<String> cfSpeakerIp,
+  required final pulumi.Input<int> cfSpeakerPort,
+  required final pulumi.Input<String> customerSpeakerIp,
+  required final pulumi.Input<int> customerSpeakerPort,
+
   /// Available values: "BGP*DOWN", "BGP*UP", "BGP_ESTABLISHING".
-  final pulumi.Input<String> state;
-  final pulumi.Input<bool> tcpEstablished;
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetMagicWanGreTunnelGreTunnelBgpStatus].
-  /// [bgpState] Required.
-  /// [cfSpeakerIp] Required.
-  /// [cfSpeakerPort] Required.
-  /// [customerSpeakerIp] Required.
-  /// [customerSpeakerPort] Required.
-  /// [state] Available values: "BGP*DOWN", "BGP*UP", "BGP_ESTABLISHING".
-  /// [tcpEstablished] Required.
-  /// [updatedAt] Required.
-  const GetMagicWanGreTunnelGreTunnelBgpStatus({
-    required this.bgpState,
-    required this.cfSpeakerIp,
-    required this.cfSpeakerPort,
-    required this.customerSpeakerIp,
-    required this.customerSpeakerPort,
-    required this.state,
-    required this.tcpEstablished,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> state,
+  required final pulumi.Input<bool> tcpEstablished,
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bgpState': bgpState,
@@ -46,16 +27,25 @@ class GetMagicWanGreTunnelGreTunnelBgpStatus {
     };
   }
 
-  factory GetMagicWanGreTunnelGreTunnelBgpStatus.fromMap(Map<String, dynamic> map) {
-    return GetMagicWanGreTunnelGreTunnelBgpStatus(
-      bgpState: pulumi.Input.fromValue(map['bgpState'] as String),
-      cfSpeakerIp: pulumi.Input.fromValue(map['cfSpeakerIp'] as String),
-      cfSpeakerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cfSpeakerPort'])),
-      customerSpeakerIp: pulumi.Input.fromValue(map['customerSpeakerIp'] as String),
-      customerSpeakerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['customerSpeakerPort'])),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      tcpEstablished: pulumi.Input.fromValue(map['tcpEstablished'] as bool),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bgpState: pulumi.decodeInput(map['bgpState'], pulumi.decodeString),
+      cfSpeakerIp: pulumi.decodeInput(map['cfSpeakerIp'], pulumi.decodeString),
+      cfSpeakerPort: pulumi.decodeInput(map['cfSpeakerPort'], pulumi.decodeInt),
+      customerSpeakerIp: pulumi.decodeInput(
+        map['customerSpeakerIp'],
+        pulumi.decodeString,
+      ),
+      customerSpeakerPort: pulumi.decodeInput(
+        map['customerSpeakerPort'],
+        pulumi.decodeInt,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      tcpEstablished: pulumi.decodeInput(
+        map['tcpEstablished'],
+        pulumi.decodeBool,
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

@@ -11,7 +11,7 @@ func Enum(declaration dartir.Enum) []byte {
 	var b strings.Builder
 	b.WriteString("import 'package:pulumi/pulumi.dart' as pulumi;\n\n")
 	WriteDocComment(&b, "", declaration.Docs)
-	fmt.Fprintf(&b, "enum %s implements pulumi.PulumiEnum<%s> {\n", declaration.Name, declaration.UnderlyingType)
+	fmt.Fprintf(&b, "enum %s(@override final %s wireValue) implements pulumi.PulumiEnum<%s> {\n", declaration.Name, declaration.UnderlyingType, declaration.UnderlyingType)
 	for index, value := range declaration.Values {
 		suffix := ","
 		if index == len(declaration.Values)-1 {
@@ -21,12 +21,18 @@ func Enum(declaration dartir.Enum) []byte {
 		fmt.Fprintf(&b, "  %s(%s)%s\n", value.Name, value.Literal, suffix)
 	}
 	b.WriteString("\n")
-	fmt.Fprintf(&b, "  const %s(this.wireValue);\n", declaration.Name)
-	fmt.Fprintf(&b, "  @override\n  final %s wireValue;\n\n", declaration.UnderlyingType)
-	fmt.Fprintf(&b, "  static %s fromValue(%s value) {\n", declaration.Name, declaration.UnderlyingType)
-	fmt.Fprintf(&b, "    for (final item in %s.values) {\n", declaration.Name)
-	b.WriteString("      if (item.wireValue == value) {\n        return item;\n      }\n    }\n")
-	fmt.Fprintf(&b, "    throw ArgumentError('Unknown %s value: $value');\n", declaration.Name)
-	b.WriteString("  }\n}\n")
+	fmt.Fprintf(&b, "  static %s fromValue(%s value) => switch (value) {\n", declaration.Name, declaration.UnderlyingType)
+	seen := map[string]bool{}
+	for _, value := range declaration.Values {
+		// Duplicate wire values keep the first match, matching the previous
+		// linear-search semantics; duplicate switch patterns would not compile.
+		if seen[value.Literal] {
+			continue
+		}
+		seen[value.Literal] = true
+		fmt.Fprintf(&b, "    %s => .%s,\n", value.Literal, value.Name)
+	}
+	fmt.Fprintf(&b, "    _ => throw ArgumentError('Unknown %s value: $value'),\n", declaration.Name)
+	b.WriteString("  };\n}\n")
 	return []byte(b.String())
 }

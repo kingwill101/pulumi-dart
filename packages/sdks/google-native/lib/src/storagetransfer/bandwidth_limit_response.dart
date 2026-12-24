@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies a bandwidth limit for an agent pool.
-class BandwidthLimitResponse {
+class const BandwidthLimitResponse({
   /// Bandwidth rate in megabytes per second, distributed across all the agents in the pool.
-  final pulumi.Input<String> limitMbps;
-
-  /// Creates a new [BandwidthLimitResponse].
-  /// [limitMbps] Bandwidth rate in megabytes per second, distributed across all the agents in the pool.
-  const BandwidthLimitResponse({
-    required this.limitMbps,
-  });
-
+  required final pulumi.Input<String> limitMbps,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'limitMbps': limitMbps,
-    };
+    return <String, dynamic>{'limitMbps': limitMbps};
   }
 
-  factory BandwidthLimitResponse.fromMap(Map<String, dynamic> map) {
-    return BandwidthLimitResponse(
-      limitMbps: pulumi.Input.fromValue(map['limitMbps'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limitMbps: pulumi.decodeInput(map['limitMbps'], pulumi.decodeString),
     );
   }
 }

@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DataflowEndpointKafkaBatching {
   /// Batching latency in milliseconds.
   final pulumi.Input<int?>? latencyMs;
+
   /// Maximum number of bytes in a batch.
   final pulumi.Input<int?>? maxBytes;
+
   /// Maximum number of messages in a batch.
   final pulumi.Input<int?>? maxMessages;
+
   /// Mode for batching.
   final pulumi.Input<dynamic>? mode;
 
@@ -18,12 +21,15 @@ class DataflowEndpointKafkaBatching {
   /// [maxBytes] Maximum number of bytes in a batch.
   /// [maxMessages] Maximum number of messages in a batch.
   /// [mode] Mode for batching.
-  DataflowEndpointKafkaBatching({
+  new({
     pulumi.Input<int?>? latencyMs,
     pulumi.Input<int?>? maxBytes,
     pulumi.Input<int?>? maxMessages,
     pulumi.Input<dynamic>? mode,
-  }) : latencyMs = latencyMs ?? pulumi.Input.fromValue(5), maxBytes = maxBytes ?? pulumi.Input.fromValue(1000000), maxMessages = maxMessages ?? pulumi.Input.fromValue(100000), mode = mode ?? pulumi.Input.fromValue('Enabled');
+  }) : latencyMs = latencyMs ?? pulumi.Input.fromValue(5),
+       maxBytes = maxBytes ?? pulumi.Input.fromValue(1000000),
+       maxMessages = maxMessages ?? pulumi.Input.fromValue(100000),
+       mode = mode ?? pulumi.Input.fromValue('Enabled');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -34,12 +40,15 @@ class DataflowEndpointKafkaBatching {
     };
   }
 
-  factory DataflowEndpointKafkaBatching.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointKafkaBatching(
-      latencyMs: (() { final guardedValue = map['latencyMs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxBytes: (() { final guardedValue = map['maxBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxMessages: (() { final guardedValue = map['maxMessages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      latencyMs: pulumi.decodeOptionalInput(map['latencyMs'], pulumi.decodeInt),
+      maxBytes: pulumi.decodeOptionalInput(map['maxBytes'], pulumi.decodeInt),
+      maxMessages: pulumi.decodeOptionalInput(
+        map['maxMessages'],
+        pulumi.decodeInt,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
     );
   }
 }

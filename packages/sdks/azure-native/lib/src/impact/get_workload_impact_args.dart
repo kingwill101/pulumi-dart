@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadImpact.
 /// {@endtemplate}
 /// {@macro pulumi_impact_get_workload_impact_args_doc}
-class GetWorkloadImpactArgs {
+class const GetWorkloadImpactArgs({
   /// workloadImpact resource
-  final pulumi.Input<String> workloadImpactName;
-
-  /// Creates a new [GetWorkloadImpactArgs].
-  /// [workloadImpactName] workloadImpact resource
-  const GetWorkloadImpactArgs({
-    required this.workloadImpactName,
-  });
-
+  required final pulumi.Input<String> workloadImpactName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workloadImpactName': workloadImpactName,
-    };
+    return <String, dynamic>{'workloadImpactName': workloadImpactName};
   }
 
-  factory GetWorkloadImpactArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadImpactArgs(
-      workloadImpactName: pulumi.Input.fromValue(map['workloadImpactName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workloadImpactName: pulumi.decodeInput(
+        map['workloadImpactName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

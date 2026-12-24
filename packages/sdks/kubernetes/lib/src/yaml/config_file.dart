@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_file_args.dart';
 
 /// ConfigFile creates a set of Kubernetes resources from a remote or on-disk Kubernetes YAML file.
@@ -135,12 +136,18 @@ class ConfigFile extends pulumi.ComponentResource {
     ConfigFileArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'kubernetes:yaml/v2:ConfigFile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.ComponentResourceOptions(),
-          remote: true,
-        ) {
-    resources = registerOutput<List<dynamic>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+         'kubernetes:yaml/v2:ConfigFile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.ComponentResourceOptions(),
+         remote: true,
+       ) {
+    resources = registerOutput<List<dynamic>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
   }
 }

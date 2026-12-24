@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMaintenancePolicyMaintenanceExclusionWindow {
+class const ClusterMaintenancePolicyMaintenanceExclusionWindow({
   /// The time that the window ends. The end time must take place after the
   /// start time.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// The time that the window first starts.
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [ClusterMaintenancePolicyMaintenanceExclusionWindow].
-  /// [endTime] The time that the window ends. The end time must take place after the
-  /// [startTime] The time that the window first starts.
-  const ClusterMaintenancePolicyMaintenanceExclusionWindow({
-    this.endTime,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endTime': ?endTime,
-      'startTime': ?startTime,
-    };
+    return <String, dynamic>{'endTime': ?endTime, 'startTime': ?startTime};
   }
 
-  factory ClusterMaintenancePolicyMaintenanceExclusionWindow.fromMap(Map<String, dynamic> map) {
-    return ClusterMaintenancePolicyMaintenanceExclusionWindow(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

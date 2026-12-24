@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_ca_certificate_args.dart';
 import 'access_ca_certificate_state.dart';
 
@@ -135,12 +136,16 @@ import 'access_ca_certificate_state.dart';
 class AccessCaCertificate extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// UUID.
   late final pulumi.Output<String> appId;
+
   /// The Application Audience (AUD) tag. Identifies the application associated with the CA.
   late final pulumi.Output<String> aud;
+
   /// The public key to add to your SSH server configuration.
   late final pulumi.Output<String> publicKey;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -153,11 +158,11 @@ class AccessCaCertificate extends pulumi.CustomResource {
     AccessCaCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessCaCertificate:AccessCaCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessCaCertificate:AccessCaCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     appId = registerOutput<String>('appId');
     aud = registerOutput<String>('aud');
@@ -184,11 +189,11 @@ class AccessCaCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessCaCertificate:AccessCaCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessCaCertificate:AccessCaCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     appId = registerOutput<String>('appId');
     aud = registerOutput<String>('aud');

@@ -21,9 +21,9 @@ class ResourceType extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '40.0.0').merge(options),
         ) {
-    data = registerOutput<Data>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataList = registerOutput<List<Data>?>('dataList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Data>(guardedValue, (value) => Data.fromMap((value as Map).cast<String, dynamic>())); });
-    optionalData = registerOutput<Data?>('optionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    dataList = registerOutput<List<Data>?>('dataList', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Data.fromMap)));
+    optionalData = registerOutput<Data?>('optionalData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -35,8 +35,8 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<Data>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataList = registerOutput<List<Data>?>('dataList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Data>(guardedValue, (value) => Data.fromMap((value as Map).cast<String, dynamic>())); });
-    optionalData = registerOutput<Data?>('optionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Data.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    dataList = registerOutput<List<Data>?>('dataList', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Data.fromMap)));
+    optionalData = registerOutput<Data?>('optionalData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listStaticSiteSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_web_list_static_site_secrets_args_doc}
-class ListStaticSiteSecretsArgs {
+class const ListStaticSiteSecretsArgs({
   /// Name of the static site.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListStaticSiteSecretsArgs].
-  /// [name] Name of the static site.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListStaticSiteSecretsArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class ListStaticSiteSecretsArgs {
     };
   }
 
-  factory ListStaticSiteSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListStaticSiteSecretsArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

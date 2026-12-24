@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the registration for the Azure Static Web Apps provider
-class AzureStaticWebAppsRegistrationResponse {
+class const AzureStaticWebAppsRegistrationResponse({
   /// The Client ID of the app used for login.
-  final pulumi.Input<String?>? clientId;
-
-  /// Creates a new [AzureStaticWebAppsRegistrationResponse].
-  /// [clientId] The Client ID of the app used for login.
-  const AzureStaticWebAppsRegistrationResponse({
-    this.clientId,
-  });
-
+  final pulumi.Input<String?>? clientId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': ?clientId,
-    };
+    return <String, dynamic>{'clientId': ?clientId};
   }
 
-  factory AzureStaticWebAppsRegistrationResponse.fromMap(Map<String, dynamic> map) {
-    return AzureStaticWebAppsRegistrationResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

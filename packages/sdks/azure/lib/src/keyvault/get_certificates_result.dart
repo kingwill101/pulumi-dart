@@ -1,37 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificates_certificate.dart';
 
 /// Result data returned by getCertificates.
-class GetCertificatesResult {
+class const GetCertificatesResult({
   /// One or more `certificates` blocks as defined below.
-  final List<GetCertificatesCertificate>? certificates;
+  final List<GetCertificatesCertificate>? certificates,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final bool? includePending;
+  final String? id,
+  final bool? includePending,
+
   /// The Key Vault ID.
-  final String? keyVaultId;
+  final String? keyVaultId,
+
   /// List containing names of certificates that exist in this Key Vault.
-  final List<String>? names;
-
-  /// Creates a new [GetCertificatesResult].
-  /// [certificates] One or more `certificates` blocks as defined below.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [includePending] Optional.
-  /// [keyVaultId] The Key Vault ID.
-  /// [names] List containing names of certificates that exist in this Key Vault.
-  const GetCertificatesResult({
-    this.certificates,
-    this.id,
-    this.includePending,
-    this.keyVaultId,
-    this.names,
-  });
-
+  final List<String>? names,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'certificates': ?(() { final guardedValue = certificates; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetCertificatesCertificate, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'certificates': ?switch (certificates) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetCertificatesCertificate,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'includePending': ?includePending,
       'keyVaultId': ?keyVaultId,
@@ -39,13 +36,23 @@ class GetCertificatesResult {
     };
   }
 
-  factory GetCertificatesResult.fromMap(Map<String, dynamic> map) {
-    return GetCertificatesResult(
-      certificates: (() { final guardedValue = map['certificates']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetCertificatesCertificate>(guardedValue, (value) => GetCertificatesCertificate.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includePending: (() { final guardedValue = map['includePending']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      keyVaultId: (() { final guardedValue = map['keyVaultId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      names: (() { final guardedValue = map['names']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificates: pulumi.decodeOptional(
+        map['certificates'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetCertificatesCertificate.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      includePending: pulumi.decodeOptional(
+        map['includePending'],
+        pulumi.decodeBool,
+      ),
+      keyVaultId: pulumi.decodeOptional(map['keyVaultId'], pulumi.decodeString),
+      names: pulumi.decodeOptional(
+        map['names'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

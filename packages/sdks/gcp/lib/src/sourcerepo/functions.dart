@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_repository_args.dart';
 import 'get_repository_iam_policy_args.dart';
 import 'get_repository_iam_policy_result.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetRepositoryResult> getRepositoryOutput(
   GetRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sourcerepo/getRepository:getRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sourcerepo/getRepository:getRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for repository
@@ -267,9 +270,11 @@ pulumi.Output<GetRepositoryIamPolicyResult> getRepositoryIamPolicyOutput(
   GetRepositoryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sourcerepo/getRepositoryIamPolicy:getRepositoryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sourcerepo/getRepositoryIamPolicy:getRepositoryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryIamPolicyResult.fromMap);
 }

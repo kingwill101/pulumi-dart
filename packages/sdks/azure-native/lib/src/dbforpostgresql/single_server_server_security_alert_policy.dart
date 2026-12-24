@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'single_server_server_security_alert_policy_args.dart';
 
 /// A server security alert policy.
@@ -371,22 +372,31 @@ import 'single_server_server_security_alert_policy_args.dart';
 class SingleServerServerSecurityAlertPolicy extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Specifies an array of alerts that are disabled. Allowed values are: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly
   late final pulumi.Output<List<String>?> disabledAlerts;
+
   /// Specifies that the alert is sent to the account administrators.
   late final pulumi.Output<bool?> emailAccountAdmins;
+
   /// Specifies an array of e-mail addresses to which the alert is sent.
   late final pulumi.Output<List<String>?> emailAddresses;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Specifies the number of days to keep in the Threat Detection audit logs.
   late final pulumi.Output<int?> retentionDays;
+
   /// Specifies the state of the policy, whether it is enabled or disabled.
   late final pulumi.Output<String> state;
+
   /// Specifies the identifier key of the Threat Detection audit storage account.
   late final pulumi.Output<String?> storageAccountAccessKey;
+
   /// Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs.
   late final pulumi.Output<String?> storageEndpoint;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -399,19 +409,33 @@ class SingleServerServerSecurityAlertPolicy extends pulumi.CustomResource {
     SingleServerServerSecurityAlertPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:dbforpostgresql:SingleServerServerSecurityAlertPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:dbforpostgresql:SingleServerServerSecurityAlertPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    disabledAlerts = registerOutput<List<String>?>('disabledAlerts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disabledAlerts = registerOutput<List<String>?>(
+      'disabledAlerts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     emailAccountAdmins = registerOutput<bool?>('emailAccountAdmins');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     retentionDays = registerOutput<int?>('retentionDays');
     state = registerOutput<String>('state');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey');
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     type = registerOutput<String>('type');
   }
@@ -426,13 +450,27 @@ class SingleServerServerSecurityAlertPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    disabledAlerts = registerOutput<List<String>?>('disabledAlerts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disabledAlerts = registerOutput<List<String>?>(
+      'disabledAlerts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     emailAccountAdmins = registerOutput<bool?>('emailAccountAdmins');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     retentionDays = registerOutput<int?>('retentionDays');
     state = registerOutput<String>('state');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey');
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     type = registerOutput<String>('type');
   }

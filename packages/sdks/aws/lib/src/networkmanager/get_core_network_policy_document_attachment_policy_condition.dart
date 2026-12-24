@@ -2,26 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition {
+class const GetCoreNetworkPolicyDocumentAttachmentPolicyCondition({
   /// string value
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
-  final pulumi.Input<String?>? operator;
-  final pulumi.Input<String> type;
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GetCoreNetworkPolicyDocumentAttachmentPolicyCondition].
-  /// [key] string value
-  /// [operator] Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
-  /// [type] Required.
-  /// [value] Optional.
-  const GetCoreNetworkPolicyDocumentAttachmentPolicyCondition({
-    this.key,
-    this.operator,
-    required this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? operator,
+  required final pulumi.Input<String> type,
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -31,12 +20,15 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition {
     };
   }
 
-  factory GetCoreNetworkPolicyDocumentAttachmentPolicyCondition.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkPolicyDocumentAttachmentPolicyCondition(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: (() { final guardedValue = map['operator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      operator: pulumi.decodeOptionalInput(
+        map['operator'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

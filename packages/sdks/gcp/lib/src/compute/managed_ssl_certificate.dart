@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_ssl_certificate_args.dart';
 import 'managed_ssl_certificate_managed.dart';
 import 'managed_ssl_certificate_state.dart';
@@ -577,8 +578,10 @@ import 'managed_ssl_certificate_state.dart';
 class ManagedSslCertificate extends pulumi.CustomResource {
   /// The unique identifier for the resource.
   late final pulumi.Output<int> certificateId;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -586,14 +589,18 @@ class ManagedSslCertificate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Expire time of the certificate in RFC3339 text format.
   late final pulumi.Output<String> expireTime;
+
   /// Properties relevant to a managed certificate.  These will be used if the
   /// certificate is managed (as indicated by a value of `MANAGED` in `type`).
   /// Structure is documented below.
   late final pulumi.Output<ManagedSslCertificateManaged?> managed;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -603,13 +610,17 @@ class ManagedSslCertificate extends pulumi.CustomResource {
   /// character, which cannot be a dash.
   /// These are in the same namespace as the managed SSL certificates.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Domains associated with the certificate via Subject Alternative Name.
   late final pulumi.Output<List<String>> subjectAlternativeNames;
+
   /// Enum field whose value is always `MANAGED` - used to signal to the API
   /// which type this is.
   /// Default value is `MANAGED`.
@@ -625,21 +636,33 @@ class ManagedSslCertificate extends pulumi.CustomResource {
     ManagedSslCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/managedSslCertificate:ManagedSslCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/managedSslCertificate:ManagedSslCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     certificateId = registerOutput<int>('certificateId');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    managed = registerOutput<ManagedSslCertificateManaged?>('managed', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedSslCertificateManaged.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managed = registerOutput<ManagedSslCertificateManaged?>(
+      'managed',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedSslCertificateManaged.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    subjectAlternativeNames = registerOutput<List<String>>('subjectAlternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    subjectAlternativeNames = registerOutput<List<String>>(
+      'subjectAlternativeNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -662,21 +685,33 @@ class ManagedSslCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/managedSslCertificate:ManagedSslCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/managedSslCertificate:ManagedSslCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateId = registerOutput<int>('certificateId');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    managed = registerOutput<ManagedSslCertificateManaged?>('managed', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedSslCertificateManaged.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managed = registerOutput<ManagedSslCertificateManaged?>(
+      'managed',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedSslCertificateManaged.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    subjectAlternativeNames = registerOutput<List<String>>('subjectAlternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    subjectAlternativeNames = registerOutput<List<String>>(
+      'subjectAlternativeNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -694,11 +729,23 @@ class ManagedSslCertificate extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     expireTime = registerOutput<String>('expireTime');
-    managed = registerOutput<ManagedSslCertificateManaged?>('managed', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedSslCertificateManaged.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    managed = registerOutput<ManagedSslCertificateManaged?>(
+      'managed',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedSslCertificateManaged.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    subjectAlternativeNames = registerOutput<List<String>>('subjectAlternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    subjectAlternativeNames = registerOutput<List<String>>(
+      'subjectAlternativeNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 }

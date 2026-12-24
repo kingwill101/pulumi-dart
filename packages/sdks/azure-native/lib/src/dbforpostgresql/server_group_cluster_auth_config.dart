@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication configuration of a cluster.
-class ServerGroupClusterAuthConfig {
-  final pulumi.Input<dynamic>? activeDirectoryAuth;
-  final pulumi.Input<dynamic>? passwordAuth;
-
-  /// Creates a new [ServerGroupClusterAuthConfig].
-  /// [activeDirectoryAuth] Optional.
-  /// [passwordAuth] Optional.
-  const ServerGroupClusterAuthConfig({
-    this.activeDirectoryAuth,
-    this.passwordAuth,
-  });
-
+class const ServerGroupClusterAuthConfig({
+  final pulumi.Input<dynamic>? activeDirectoryAuth,
+  final pulumi.Input<dynamic>? passwordAuth,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activeDirectoryAuth': ?activeDirectoryAuth,
@@ -22,10 +14,16 @@ class ServerGroupClusterAuthConfig {
     };
   }
 
-  factory ServerGroupClusterAuthConfig.fromMap(Map<String, dynamic> map) {
-    return ServerGroupClusterAuthConfig(
-      activeDirectoryAuth: (() { final guardedValue = map['activeDirectoryAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      passwordAuth: (() { final guardedValue = map['passwordAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeDirectoryAuth: pulumi.decodeOptionalInput(
+        map['activeDirectoryAuth'],
+        (value) => value,
+      ),
+      passwordAuth: pulumi.decodeOptionalInput(
+        map['passwordAuth'],
+        (value) => value,
+      ),
     );
   }
 }

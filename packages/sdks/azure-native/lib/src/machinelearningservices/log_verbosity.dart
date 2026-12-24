@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum for setting log verbosity.
-enum LogVerbosity implements pulumi.PulumiEnum<String> {
+enum LogVerbosity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSet("NotSet"),
   debug("Debug"),
   info("Info"),
@@ -9,16 +10,13 @@ enum LogVerbosity implements pulumi.PulumiEnum<String> {
   error("Error"),
   critical("Critical");
 
-  const LogVerbosity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LogVerbosity fromValue(String value) {
-    for (final item in LogVerbosity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LogVerbosity value: $value');
-  }
+  static LogVerbosity fromValue(String value) => switch (value) {
+    "NotSet" => .notSet,
+    "Debug" => .debug,
+    "Info" => .info,
+    "Warning" => .warning,
+    "Error" => .error,
+    "Critical" => .critical,
+    _ => throw ArgumentError('Unknown LogVerbosity value: $value'),
+  };
 }

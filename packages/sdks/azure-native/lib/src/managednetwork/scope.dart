@@ -1,46 +1,94 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_id.dart';
 
 /// Scope of a Managed Network
-class Scope {
+class const Scope({
   /// The collection of management groups covered by the Managed Network
-  final pulumi.Input<List<ResourceId>?>? managementGroups;
+  final pulumi.Input<List<ResourceId>?>? managementGroups,
+
   /// The collection of  subnets covered by the Managed Network
-  final pulumi.Input<List<ResourceId>?>? subnets;
+  final pulumi.Input<List<ResourceId>?>? subnets,
+
   /// The collection of subscriptions covered by the Managed Network
-  final pulumi.Input<List<ResourceId>?>? subscriptions;
+  final pulumi.Input<List<ResourceId>?>? subscriptions,
+
   /// The collection of virtual nets covered by the Managed Network
-  final pulumi.Input<List<ResourceId>?>? virtualNetworks;
-
-  /// Creates a new [Scope].
-  /// [managementGroups] The collection of management groups covered by the Managed Network
-  /// [subnets] The collection of  subnets covered by the Managed Network
-  /// [subscriptions] The collection of subscriptions covered by the Managed Network
-  /// [virtualNetworks] The collection of virtual nets covered by the Managed Network
-  const Scope({
-    this.managementGroups,
-    this.subnets,
-    this.subscriptions,
-    this.virtualNetworks,
-  });
-
+  final pulumi.Input<List<ResourceId>?>? virtualNetworks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'managementGroups': ?pulumi.Input.mapOptionalInputValue<List<ResourceId>, List<Map<String, dynamic>>>(managementGroups, (value) => pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'subnets': ?pulumi.Input.mapOptionalInputValue<List<ResourceId>, List<Map<String, dynamic>>>(subnets, (value) => pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'subscriptions': ?pulumi.Input.mapOptionalInputValue<List<ResourceId>, List<Map<String, dynamic>>>(subscriptions, (value) => pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'virtualNetworks': ?pulumi.Input.mapOptionalInputValue<List<ResourceId>, List<Map<String, dynamic>>>(virtualNetworks, (value) => pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'managementGroups':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceId>,
+            List<Map<String, dynamic>>
+          >(
+            managementGroups,
+            (value) =>
+                pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'subnets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceId>,
+            List<Map<String, dynamic>>
+          >(
+            subnets,
+            (value) =>
+                pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'subscriptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceId>,
+            List<Map<String, dynamic>>
+          >(
+            subscriptions,
+            (value) =>
+                pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'virtualNetworks':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ResourceId>,
+            List<Map<String, dynamic>>
+          >(
+            virtualNetworks,
+            (value) =>
+                pulumi.Input.encodeList<ResourceId, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory Scope.fromMap(Map<String, dynamic> map) {
-    return Scope(
-      managementGroups: (() { final guardedValue = map['managementGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceId>(guardedValue, (value) => ResourceId.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      subnets: (() { final guardedValue = map['subnets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceId>(guardedValue, (value) => ResourceId.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      subscriptions: (() { final guardedValue = map['subscriptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceId>(guardedValue, (value) => ResourceId.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      virtualNetworks: (() { final guardedValue = map['virtualNetworks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ResourceId>(guardedValue, (value) => ResourceId.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroups: pulumi.decodeOptionalInput(
+        map['managementGroups'],
+        (value) => pulumi.decodeObjectList(value, ResourceId.fromMap),
+      ),
+      subnets: pulumi.decodeOptionalInput(
+        map['subnets'],
+        (value) => pulumi.decodeObjectList(value, ResourceId.fromMap),
+      ),
+      subscriptions: pulumi.decodeOptionalInput(
+        map['subscriptions'],
+        (value) => pulumi.decodeObjectList(value, ResourceId.fromMap),
+      ),
+      virtualNetworks: pulumi.decodeOptionalInput(
+        map['virtualNetworks'],
+        (value) => pulumi.decodeObjectList(value, ResourceId.fromMap),
+      ),
     );
   }
 }

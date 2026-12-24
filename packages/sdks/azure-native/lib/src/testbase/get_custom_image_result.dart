@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_validation_results_response.dart';
 import 'system_data_response.dart';
 
@@ -7,38 +9,55 @@ import 'system_data_response.dart';
 class GetCustomImageResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The UTC timestamp when the custom image was published.
   final String? creationTime;
+
   /// Image definition name.
   final String? definitionName;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The name of the resource
   final String? name;
+
   /// This property indicates the size of the VHD to be created.
   final double? osDiskImageSizeInGB;
+
   /// Product of the custom image.
   final String? product;
+
   /// The provisioning state of the resource.
   final String? provisioningState;
+
   /// Release of the custom image OS.
   final String? release;
+
   /// The release version date of the release of the custom image OS.
   final String? releaseVersionDate;
+
   /// Custom image source type.
   final String? source;
+
   /// Status of the custom image.
   final String? status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// The validation result of the custom image.
   final ImageValidationResultsResponse? validationResults;
+
   /// Image version name.
   final String? versionName;
+
   /// The file name of the associated VHD resource.
   final String? vhdFileName;
+
   /// The Id of the associated VHD resource.
   final String? vhdId;
 
@@ -61,7 +80,7 @@ class GetCustomImageResult {
   /// [versionName] Image version name.
   /// [vhdFileName] The file name of the associated VHD resource.
   /// [vhdId] The Id of the associated VHD resource.
-  GetCustomImageResult({
+  new({
     this.azureApiVersion,
     this.creationTime,
     this.definitionName,
@@ -105,26 +124,56 @@ class GetCustomImageResult {
     };
   }
 
-  factory GetCustomImageResult.fromMap(Map<String, dynamic> map) {
-    return GetCustomImageResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationTime: (() { final guardedValue = map['creationTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      definitionName: (() { final guardedValue = map['definitionName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      osDiskImageSizeInGB: (() { final guardedValue = map['osDiskImageSizeInGB']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      product: (() { final guardedValue = map['product']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      release: (() { final guardedValue = map['release']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      releaseVersionDate: (() { final guardedValue = map['releaseVersionDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validationResults: (() { final guardedValue = map['validationResults']; if (guardedValue == null) return null; return ImageValidationResultsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      versionName: (() { final guardedValue = map['versionName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vhdFileName: (() { final guardedValue = map['vhdFileName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vhdId: (() { final guardedValue = map['vhdId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      creationTime: pulumi.decodeOptional(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      definitionName: pulumi.decodeOptional(
+        map['definitionName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      osDiskImageSizeInGB: pulumi.decodeOptional(
+        map['osDiskImageSizeInGB'],
+        pulumi.decodeNumber,
+      ),
+      product: pulumi.decodeOptional(map['product'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      release: pulumi.decodeOptional(map['release'], pulumi.decodeString),
+      releaseVersionDate: pulumi.decodeOptional(
+        map['releaseVersionDate'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeOptional(map['source'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      validationResults: pulumi.decodeNullableObject(
+        map['validationResults'],
+        ImageValidationResultsResponse.fromMap,
+      ),
+      versionName: pulumi.decodeOptional(
+        map['versionName'],
+        pulumi.decodeString,
+      ),
+      vhdFileName: pulumi.decodeOptional(
+        map['vhdFileName'],
+        pulumi.decodeString,
+      ),
+      vhdId: pulumi.decodeOptional(map['vhdId'], pulumi.decodeString),
     );
   }
 }

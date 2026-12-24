@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A set of Shielded Instance options.
-class ShieldedInstanceConfig {
+class const ShieldedInstanceConfig({
   /// Defines whether the instance has integrity monitoring enabled. Enabled by default.
-  final pulumi.Input<bool?>? enableIntegrityMonitoring;
+  final pulumi.Input<bool?>? enableIntegrityMonitoring,
+
   /// Defines whether the instance has Secure Boot enabled. Disabled by default.
-  final pulumi.Input<bool?>? enableSecureBoot;
+  final pulumi.Input<bool?>? enableSecureBoot,
+
   /// Defines whether the instance has the vTPM enabled. Enabled by default.
-  final pulumi.Input<bool?>? enableVtpm;
-
-  /// Creates a new [ShieldedInstanceConfig].
-  /// [enableIntegrityMonitoring] Defines whether the instance has integrity monitoring enabled. Enabled by default.
-  /// [enableSecureBoot] Defines whether the instance has Secure Boot enabled. Disabled by default.
-  /// [enableVtpm] Defines whether the instance has the vTPM enabled. Enabled by default.
-  const ShieldedInstanceConfig({
-    this.enableIntegrityMonitoring,
-    this.enableSecureBoot,
-    this.enableVtpm,
-  });
-
+  final pulumi.Input<bool?>? enableVtpm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableIntegrityMonitoring': ?enableIntegrityMonitoring,
@@ -29,11 +21,20 @@ class ShieldedInstanceConfig {
     };
   }
 
-  factory ShieldedInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return ShieldedInstanceConfig(
-      enableIntegrityMonitoring: (() { final guardedValue = map['enableIntegrityMonitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableSecureBoot: (() { final guardedValue = map['enableSecureBoot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableVtpm: (() { final guardedValue = map['enableVtpm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableIntegrityMonitoring: pulumi.decodeOptionalInput(
+        map['enableIntegrityMonitoring'],
+        pulumi.decodeBool,
+      ),
+      enableSecureBoot: pulumi.decodeOptionalInput(
+        map['enableSecureBoot'],
+        pulumi.decodeBool,
+      ),
+      enableVtpm: pulumi.decodeOptionalInput(
+        map['enableVtpm'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

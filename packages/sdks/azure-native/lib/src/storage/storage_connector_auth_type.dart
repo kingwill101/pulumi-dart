@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the authentication properties. Controls the type of the authProperties object
-enum StorageConnectorAuthType implements pulumi.PulumiEnum<String> {
+enum StorageConnectorAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   managedIdentity("ManagedIdentity");
 
-  const StorageConnectorAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StorageConnectorAuthType fromValue(String value) {
-    for (final item in StorageConnectorAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StorageConnectorAuthType value: $value');
-  }
+  static StorageConnectorAuthType fromValue(String value) => switch (value) {
+    "ManagedIdentity" => .managedIdentity,
+    _ => throw ArgumentError('Unknown StorageConnectorAuthType value: $value'),
+  };
 }

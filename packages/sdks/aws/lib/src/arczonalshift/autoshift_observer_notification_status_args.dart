@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AutoshiftObserverNotificationStatus.
 /// {@endtemplate}
 /// {@macro pulumi_arczonalshift_autoshift_observer_notification_status_autoshift_observer_notification_status_args_doc}
-class AutoshiftObserverNotificationStatusArgs {
+class const AutoshiftObserverNotificationStatusArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Autoshift observer notification status. Valid values are `ENABLED` or `DISABLED`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> status;
-
-  /// Creates a new [AutoshiftObserverNotificationStatusArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [status] Autoshift observer notification status. Valid values are `ENABLED` or `DISABLED`.
-  const AutoshiftObserverNotificationStatusArgs({
-    this.region,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-      'status': status,
-    };
+    return <String, dynamic>{'region': ?region, 'status': status};
   }
 
-  factory AutoshiftObserverNotificationStatusArgs.fromMap(Map<String, dynamic> map) {
-    return AutoshiftObserverNotificationStatusArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

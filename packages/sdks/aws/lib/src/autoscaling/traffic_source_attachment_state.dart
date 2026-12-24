@@ -1,40 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'traffic_source_attachment_traffic_source.dart';
 
 /// Input properties used for looking up and filtering TrafficSourceAttachment resources.
-class TrafficSourceAttachmentState {
+class const TrafficSourceAttachmentState({
   /// The name of the Auto Scaling group.
-  final pulumi.Input<String?>? autoscalingGroupName;
+  final pulumi.Input<String?>? autoscalingGroupName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The unique identifiers of a traffic sources.
-  final pulumi.Input<TrafficSourceAttachmentTrafficSource?>? trafficSource;
-
-  /// Creates a new [TrafficSourceAttachmentState].
-  /// [autoscalingGroupName] The name of the Auto Scaling group.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [trafficSource] The unique identifiers of a traffic sources.
-  const TrafficSourceAttachmentState({
-    this.autoscalingGroupName,
-    this.region,
-    this.trafficSource,
-  });
-
+  final pulumi.Input<TrafficSourceAttachmentTrafficSource?>? trafficSource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoscalingGroupName': ?autoscalingGroupName,
       'region': ?region,
-      'trafficSource': ?pulumi.Input.mapOptionalInputValue<TrafficSourceAttachmentTrafficSource, Map<String, dynamic>>(trafficSource, (value) => value.toMap()),
+      'trafficSource':
+          ?pulumi.Input.mapOptionalInputValue<
+            TrafficSourceAttachmentTrafficSource,
+            Map<String, dynamic>
+          >(trafficSource, (value) => value.toMap()),
     };
   }
 
-  factory TrafficSourceAttachmentState.fromMap(Map<String, dynamic> map) {
-    return TrafficSourceAttachmentState(
-      autoscalingGroupName: (() { final guardedValue = map['autoscalingGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trafficSource: (() { final guardedValue = map['trafficSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TrafficSourceAttachmentTrafficSource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscalingGroupName: pulumi.decodeOptionalInput(
+        map['autoscalingGroupName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      trafficSource: pulumi.decodeOptionalObjectInput(
+        map['trafficSource'],
+        TrafficSourceAttachmentTrafficSource.fromMap,
+      ),
     );
   }
 }

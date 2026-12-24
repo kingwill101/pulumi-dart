@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHub.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_get_hub_args_doc}
-class GetHubArgs {
+class const GetHubArgs({
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHubArgs].
-  /// [hubName] The name of the hub.
-  /// [resourceGroupName] The name of the resource group.
-  const GetHubArgs({
-    required this.hubName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hubName': hubName,
@@ -27,10 +20,13 @@ class GetHubArgs {
     };
   }
 
-  factory GetHubArgs.fromMap(Map<String, dynamic> map) {
-    return GetHubArgs(
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

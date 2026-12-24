@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentFlowDefinitionNodeConfigurationStorageServiceConfigurationS3 {
+class const AgentFlowDefinitionNodeConfigurationStorageServiceConfigurationS3({
   /// Name of the Amazon S3 bucket in which to store the input into the node.
-  final pulumi.Input<String> bucketName;
-
-  /// Creates a new [AgentFlowDefinitionNodeConfigurationStorageServiceConfigurationS3].
-  /// [bucketName] Name of the Amazon S3 bucket in which to store the input into the node.
-  const AgentFlowDefinitionNodeConfigurationStorageServiceConfigurationS3({
-    required this.bucketName,
-  });
-
+  required final pulumi.Input<String> bucketName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucketName': bucketName,
-    };
+    return <String, dynamic>{'bucketName': bucketName};
   }
 
-  factory AgentFlowDefinitionNodeConfigurationStorageServiceConfigurationS3.fromMap(Map<String, dynamic> map) {
-    return AgentFlowDefinitionNodeConfigurationStorageServiceConfigurationS3(
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
     );
   }
 }

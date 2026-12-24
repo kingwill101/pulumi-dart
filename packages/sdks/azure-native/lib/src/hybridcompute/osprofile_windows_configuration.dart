@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the windows configuration for update management.
-class OSProfileWindowsConfiguration {
+class const OSProfileWindowsConfiguration({
   /// Specifies the assessment mode.
-  final pulumi.Input<dynamic>? assessmentMode;
+  final pulumi.Input<dynamic>? assessmentMode,
+
   /// Captures the hotpatch capability enrollment intent of the customers, which enables customers to patch their Windows machines without requiring a reboot.
-  final pulumi.Input<bool?>? enableHotpatching;
+  final pulumi.Input<bool?>? enableHotpatching,
+
   /// Specifies the patch mode.
-  final pulumi.Input<dynamic>? patchMode;
-
-  /// Creates a new [OSProfileWindowsConfiguration].
-  /// [assessmentMode] Specifies the assessment mode.
-  /// [enableHotpatching] Captures the hotpatch capability enrollment intent of the customers, which enables customers to patch their Windows machines without requiring a reboot.
-  /// [patchMode] Specifies the patch mode.
-  const OSProfileWindowsConfiguration({
-    this.assessmentMode,
-    this.enableHotpatching,
-    this.patchMode,
-  });
-
+  final pulumi.Input<dynamic>? patchMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentMode': ?assessmentMode,
@@ -29,11 +21,17 @@ class OSProfileWindowsConfiguration {
     };
   }
 
-  factory OSProfileWindowsConfiguration.fromMap(Map<String, dynamic> map) {
-    return OSProfileWindowsConfiguration(
-      assessmentMode: (() { final guardedValue = map['assessmentMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      enableHotpatching: (() { final guardedValue = map['enableHotpatching']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      patchMode: (() { final guardedValue = map['patchMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentMode: pulumi.decodeOptionalInput(
+        map['assessmentMode'],
+        (value) => value,
+      ),
+      enableHotpatching: pulumi.decodeOptionalInput(
+        map['enableHotpatching'],
+        pulumi.decodeBool,
+      ),
+      patchMode: pulumi.decodeOptionalInput(map['patchMode'], (value) => value),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_trusted_access_role_binding_args.dart';
 import 'cluster_trusted_access_role_binding_state.dart';
 
@@ -683,10 +684,13 @@ import 'cluster_trusted_access_role_binding_state.dart';
 class ClusterTrustedAccessRoleBinding extends pulumi.CustomResource {
   /// Specifies the Kubernetes Cluster Id within which this Kubernetes Cluster Trusted Access Role Binding should exist. Changing this forces a new Kubernetes Cluster Trusted Access Role Binding to be created.
   late final pulumi.Output<String> kubernetesClusterId;
+
   /// Specifies the name of this Kubernetes Cluster Trusted Access Role Binding. Changing this forces a new Kubernetes Cluster Trusted Access Role Binding to be created.
   late final pulumi.Output<String> name;
+
   /// A list of roles to bind, each item is a resource type qualified role name.
   late final pulumi.Output<List<String>> roles;
+
   /// The ARM resource ID of source resource that trusted access is configured for. Changing this forces a new Kubernetes Cluster Trusted Access Role Binding to be created.
   late final pulumi.Output<String> sourceResourceId;
 
@@ -699,14 +703,20 @@ class ClusterTrustedAccessRoleBinding extends pulumi.CustomResource {
     ClusterTrustedAccessRoleBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/clusterTrustedAccessRoleBinding:ClusterTrustedAccessRoleBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/clusterTrustedAccessRoleBinding:ClusterTrustedAccessRoleBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
     this.name = registerOutput<String>('name');
-    roles = registerOutput<List<String>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roles = registerOutput<List<String>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sourceResourceId = registerOutput<String>('sourceResourceId');
   }
 
@@ -729,14 +739,20 @@ class ClusterTrustedAccessRoleBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/clusterTrustedAccessRoleBinding:ClusterTrustedAccessRoleBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/clusterTrustedAccessRoleBinding:ClusterTrustedAccessRoleBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
     this.name = registerOutput<String>('name');
-    roles = registerOutput<List<String>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roles = registerOutput<List<String>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sourceResourceId = registerOutput<String>('sourceResourceId');
   }
 
@@ -750,8 +766,14 @@ class ClusterTrustedAccessRoleBinding extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
-    this.name = registerOutput<String>('name');
-    roles = registerOutput<List<String>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    roles = registerOutput<List<String>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     sourceResourceId = registerOutput<String>('sourceResourceId');
   }
 }

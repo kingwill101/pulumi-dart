@@ -8,20 +8,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// default value is set to **Delete**. For an Ephemeral OS Disk, the default value
 /// is set to **Delete**. User cannot change the delete option for Ephemeral OS
 /// Disk.
-enum DiskDeleteOptionTypes implements pulumi.PulumiEnum<String> {
+enum DiskDeleteOptionTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   delete("Delete"),
   detach("Detach");
 
-  const DiskDeleteOptionTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskDeleteOptionTypes fromValue(String value) {
-    for (final item in DiskDeleteOptionTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskDeleteOptionTypes value: $value');
-  }
+  static DiskDeleteOptionTypes fromValue(String value) => switch (value) {
+    "Delete" => .delete,
+    "Detach" => .detach,
+    _ => throw ArgumentError('Unknown DiskDeleteOptionTypes value: $value'),
+  };
 }

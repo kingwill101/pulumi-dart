@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkLink.
 /// {@endtemplate}
 /// {@macro pulumi_privatedns_get_virtual_network_link_args_doc}
-class GetVirtualNetworkLinkArgs {
+class const GetVirtualNetworkLinkArgs({
   /// The name of the Private DNS zone (without a terminating dot).
-  final pulumi.Input<String> privateZoneName;
+  required final pulumi.Input<String> privateZoneName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network link.
-  final pulumi.Input<String> virtualNetworkLinkName;
-
-  /// Creates a new [GetVirtualNetworkLinkArgs].
-  /// [privateZoneName] The name of the Private DNS zone (without a terminating dot).
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualNetworkLinkName] The name of the virtual network link.
-  const GetVirtualNetworkLinkArgs({
-    required this.privateZoneName,
-    required this.resourceGroupName,
-    required this.virtualNetworkLinkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkLinkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateZoneName': privateZoneName,
@@ -32,11 +24,20 @@ class GetVirtualNetworkLinkArgs {
     };
   }
 
-  factory GetVirtualNetworkLinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkLinkArgs(
-      privateZoneName: pulumi.Input.fromValue(map['privateZoneName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkLinkName: pulumi.Input.fromValue(map['virtualNetworkLinkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateZoneName: pulumi.decodeInput(
+        map['privateZoneName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkLinkName: pulumi.decodeInput(
+        map['virtualNetworkLinkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

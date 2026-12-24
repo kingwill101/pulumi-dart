@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a network port in a single container. This message is a subset of the [Kubernetes ContainerPort v1 core specification](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#containerport-v1-core).
-class GoogleCloudMlV1ContainerPortResponse {
+class const GoogleCloudMlV1ContainerPortResponse({
   /// Number of the port to expose on the container. This must be a valid port number: 0 &lt; PORT_NUMBER &lt; 65536.
-  final pulumi.Input<int> containerPort;
-
-  /// Creates a new [GoogleCloudMlV1ContainerPortResponse].
-  /// [containerPort] Number of the port to expose on the container. This must be a valid port number: 0 &lt; PORT_NUMBER &lt; 65536.
-  const GoogleCloudMlV1ContainerPortResponse({
-    required this.containerPort,
-  });
-
+  required final pulumi.Input<int> containerPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'containerPort': containerPort,
-    };
+    return <String, dynamic>{'containerPort': containerPort};
   }
 
-  factory GoogleCloudMlV1ContainerPortResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudMlV1ContainerPortResponse(
-      containerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['containerPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerPort: pulumi.decodeInput(map['containerPort'], pulumi.decodeInt),
     );
   }
 }

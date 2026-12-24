@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'routing_intent_args.dart';
 import 'routing_intent_routing_policy.dart';
 import 'routing_intent_state.dart';
@@ -421,8 +422,10 @@ import 'routing_intent_state.dart';
 class RoutingIntent extends pulumi.CustomResource {
   /// The name which should be used for this Virtual Hub Routing Intent. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `routingPolicy` blocks as defined below.
   late final pulumi.Output<List<RoutingIntentRoutingPolicy>> routingPolicies;
+
   /// The resource ID of the Virtual Hub. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualHubId;
 
@@ -435,13 +438,20 @@ class RoutingIntent extends pulumi.CustomResource {
     RoutingIntentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routingIntent:RoutingIntent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/routingIntent:RoutingIntent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
-    routingPolicies = registerOutput<List<RoutingIntentRoutingPolicy>>('routingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingIntentRoutingPolicy>(guardedValue, (value) => RoutingIntentRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    routingPolicies = registerOutput<List<RoutingIntentRoutingPolicy>>(
+      'routingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingIntentRoutingPolicy.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -464,13 +474,20 @@ class RoutingIntent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routingIntent:RoutingIntent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/routingIntent:RoutingIntent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
-    routingPolicies = registerOutput<List<RoutingIntentRoutingPolicy>>('routingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingIntentRoutingPolicy>(guardedValue, (value) => RoutingIntentRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    routingPolicies = registerOutput<List<RoutingIntentRoutingPolicy>>(
+      'routingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingIntentRoutingPolicy.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 
@@ -483,8 +500,15 @@ class RoutingIntent extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
-    routingPolicies = registerOutput<List<RoutingIntentRoutingPolicy>>('routingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingIntentRoutingPolicy>(guardedValue, (value) => RoutingIntentRoutingPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    routingPolicies = registerOutput<List<RoutingIntentRoutingPolicy>>(
+      'routingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingIntentRoutingPolicy.fromMap),
+      ),
+    );
     virtualHubId = registerOutput<String>('virtualHubId');
   }
 }

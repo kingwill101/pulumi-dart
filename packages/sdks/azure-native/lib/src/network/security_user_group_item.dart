@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network manager security user group item.
-class SecurityUserGroupItem {
+class const SecurityUserGroupItem({
   /// Network manager group Id.
-  final pulumi.Input<String> networkGroupId;
-
-  /// Creates a new [SecurityUserGroupItem].
-  /// [networkGroupId] Network manager group Id.
-  const SecurityUserGroupItem({
-    required this.networkGroupId,
-  });
-
+  required final pulumi.Input<String> networkGroupId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'networkGroupId': networkGroupId,
-    };
+    return <String, dynamic>{'networkGroupId': networkGroupId};
   }
 
-  factory SecurityUserGroupItem.fromMap(Map<String, dynamic> map) {
-    return SecurityUserGroupItem(
-      networkGroupId: pulumi.Input.fromValue(map['networkGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkGroupId: pulumi.decodeInput(
+        map['networkGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

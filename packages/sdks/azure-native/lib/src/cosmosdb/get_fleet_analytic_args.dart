@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFleetAnalytic.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_fleet_analytic_args_doc}
-class GetFleetAnalyticArgs {
+class const GetFleetAnalyticArgs({
   /// Cosmos DB fleetAnalytics name.
-  final pulumi.Input<String> fleetAnalyticsName;
+  required final pulumi.Input<String> fleetAnalyticsName,
+
   /// Cosmos DB fleet name. Needs to be unique under a subscription.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFleetAnalyticArgs].
-  /// [fleetAnalyticsName] Cosmos DB fleetAnalytics name.
-  /// [fleetName] Cosmos DB fleet name. Needs to be unique under a subscription.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetFleetAnalyticArgs({
-    required this.fleetAnalyticsName,
-    required this.fleetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fleetAnalyticsName': fleetAnalyticsName,
@@ -32,11 +24,17 @@ class GetFleetAnalyticArgs {
     };
   }
 
-  factory GetFleetAnalyticArgs.fromMap(Map<String, dynamic> map) {
-    return GetFleetAnalyticArgs(
-      fleetAnalyticsName: pulumi.Input.fromValue(map['fleetAnalyticsName'] as String),
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fleetAnalyticsName: pulumi.decodeInput(
+        map['fleetAnalyticsName'],
+        pulumi.decodeString,
+      ),
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

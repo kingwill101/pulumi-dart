@@ -6,44 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_lakeformation_resource_resource_args_doc}
-class ResourceArgs {
+class const ResourceArgs({
   /// ARN of the resource.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Flag to enable AWS Lake Formation hybrid access permission mode.
-  final pulumi.Input<bool?>? hybridAccessEnabled;
+  final pulumi.Input<bool?>? hybridAccessEnabled,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Role that has read/write access to the resource.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Designates an AWS Identity and Access Management (IAM) service-linked role by registering this role with the Data Catalog.
-  final pulumi.Input<bool?>? useServiceLinkedRole;
+  final pulumi.Input<bool?>? useServiceLinkedRole,
+
   /// Whether or not the resource is a federated resource. Set to true when registering AWS Glue connections for federated catalog functionality.
-  final pulumi.Input<bool?>? withFederation;
+  final pulumi.Input<bool?>? withFederation,
+
   /// Boolean to grant the calling principal the permissions to perform all supported Lake Formation operations on the registered data location.
   ///
   /// &gt; **NOTE:** AWS does not support registering an S3 location with an IAM role and subsequently updating the S3 location registration to a service-linked role.
-  final pulumi.Input<bool?>? withPrivilegedAccess;
-
-  /// Creates a new [ResourceArgs].
-  /// [arn] ARN of the resource.
-  /// [hybridAccessEnabled] Flag to enable AWS Lake Formation hybrid access permission mode.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] Role that has read/write access to the resource.
-  /// [useServiceLinkedRole] Designates an AWS Identity and Access Management (IAM) service-linked role by registering this role with the Data Catalog.
-  /// [withFederation] Whether or not the resource is a federated resource. Set to true when registering AWS Glue connections for federated catalog functionality.
-  /// [withPrivilegedAccess] Boolean to grant the calling principal the permissions to perform all supported Lake Formation operations on the registered data location.
-  const ResourceArgs({
-    required this.arn,
-    this.hybridAccessEnabled,
-    this.region,
-    this.roleArn,
-    this.useServiceLinkedRole,
-    this.withFederation,
-    this.withPrivilegedAccess,
-  });
-
+  final pulumi.Input<bool?>? withPrivilegedAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -56,15 +44,27 @@ class ResourceArgs {
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      hybridAccessEnabled: (() { final guardedValue = map['hybridAccessEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useServiceLinkedRole: (() { final guardedValue = map['useServiceLinkedRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      withFederation: (() { final guardedValue = map['withFederation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      withPrivilegedAccess: (() { final guardedValue = map['withPrivilegedAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      hybridAccessEnabled: pulumi.decodeOptionalInput(
+        map['hybridAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      useServiceLinkedRole: pulumi.decodeOptionalInput(
+        map['useServiceLinkedRole'],
+        pulumi.decodeBool,
+      ),
+      withFederation: pulumi.decodeOptionalInput(
+        map['withFederation'],
+        pulumi.decodeBool,
+      ),
+      withPrivilegedAccess: pulumi.decodeOptionalInput(
+        map['withPrivilegedAccess'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

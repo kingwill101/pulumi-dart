@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUtilizationReport.
 /// {@endtemplate}
 /// {@macro pulumi_vmmigration_v1_get_utilization_report_args_doc}
-class GetUtilizationReportArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sourceId;
-  final pulumi.Input<String> utilizationReportId;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetUtilizationReportArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [sourceId] Required.
-  /// [utilizationReportId] Required.
-  /// [view] Optional.
-  const GetUtilizationReportArgs({
-    required this.location,
-    this.project,
-    required this.sourceId,
-    required this.utilizationReportId,
-    this.view,
-  });
-
+class const GetUtilizationReportArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sourceId,
+  required final pulumi.Input<String> utilizationReportId,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -37,13 +23,16 @@ class GetUtilizationReportArgs {
     };
   }
 
-  factory GetUtilizationReportArgs.fromMap(Map<String, dynamic> map) {
-    return GetUtilizationReportArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceId: pulumi.Input.fromValue(map['sourceId'] as String),
-      utilizationReportId: pulumi.Input.fromValue(map['utilizationReportId'] as String),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sourceId: pulumi.decodeInput(map['sourceId'], pulumi.decodeString),
+      utilizationReportId: pulumi.decodeInput(
+        map['utilizationReportId'],
+        pulumi.decodeString,
+      ),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

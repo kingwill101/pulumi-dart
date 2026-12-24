@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContentItem.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_content_item_args_doc}
-class GetContentItemArgs {
+class const GetContentItemArgs({
   /// Content item identifier.
-  final pulumi.Input<String> contentItemId;
+  required final pulumi.Input<String> contentItemId,
+
   /// Content type identifier.
-  final pulumi.Input<String> contentTypeId;
+  required final pulumi.Input<String> contentTypeId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetContentItemArgs].
-  /// [contentItemId] Content item identifier.
-  /// [contentTypeId] Content type identifier.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetContentItemArgs({
-    required this.contentItemId,
-    required this.contentTypeId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentItemId': contentItemId,
@@ -37,12 +28,21 @@ class GetContentItemArgs {
     };
   }
 
-  factory GetContentItemArgs.fromMap(Map<String, dynamic> map) {
-    return GetContentItemArgs(
-      contentItemId: pulumi.Input.fromValue(map['contentItemId'] as String),
-      contentTypeId: pulumi.Input.fromValue(map['contentTypeId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentItemId: pulumi.decodeInput(
+        map['contentItemId'],
+        pulumi.decodeString,
+      ),
+      contentTypeId: pulumi.decodeInput(
+        map['contentTypeId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

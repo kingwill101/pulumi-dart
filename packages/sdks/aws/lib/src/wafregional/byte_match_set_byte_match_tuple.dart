@@ -1,45 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'byte_match_set_byte_match_tuple_field_to_match.dart';
 
-class ByteMatchSetByteMatchTuple {
+class const ByteMatchSetByteMatchTuple({
   /// Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
-  final pulumi.Input<ByteMatchSetByteMatchTupleFieldToMatch> fieldToMatch;
+  required final pulumi.Input<ByteMatchSetByteMatchTupleFieldToMatch>
+  fieldToMatch,
+
   /// Within the portion of a web request that you want to search.
-  final pulumi.Input<String> positionalConstraint;
+  required final pulumi.Input<String> positionalConstraint,
+
   /// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
-  final pulumi.Input<String?>? targetString;
+  final pulumi.Input<String?>? targetString,
+
   /// Formatting way for web request.
-  final pulumi.Input<String> textTransformation;
-
-  /// Creates a new [ByteMatchSetByteMatchTuple].
-  /// [fieldToMatch] Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
-  /// [positionalConstraint] Within the portion of a web request that you want to search.
-  /// [targetString] Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
-  /// [textTransformation] Formatting way for web request.
-  const ByteMatchSetByteMatchTuple({
-    required this.fieldToMatch,
-    required this.positionalConstraint,
-    this.targetString,
-    required this.textTransformation,
-  });
-
+  required final pulumi.Input<String> textTransformation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'fieldToMatch': pulumi.Input.mapInputValue<ByteMatchSetByteMatchTupleFieldToMatch, Map<String, dynamic>>(fieldToMatch, (value) => value.toMap()),
+      'fieldToMatch':
+          pulumi.Input.mapInputValue<
+            ByteMatchSetByteMatchTupleFieldToMatch,
+            Map<String, dynamic>
+          >(fieldToMatch, (value) => value.toMap()),
       'positionalConstraint': positionalConstraint,
       'targetString': ?targetString,
       'textTransformation': textTransformation,
     };
   }
 
-  factory ByteMatchSetByteMatchTuple.fromMap(Map<String, dynamic> map) {
-    return ByteMatchSetByteMatchTuple(
-      fieldToMatch: pulumi.Input.fromValue(ByteMatchSetByteMatchTupleFieldToMatch.fromMap((map['fieldToMatch']! as Map).cast<String, dynamic>())),
-      positionalConstraint: pulumi.Input.fromValue(map['positionalConstraint'] as String),
-      targetString: (() { final guardedValue = map['targetString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      textTransformation: pulumi.Input.fromValue(map['textTransformation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fieldToMatch: pulumi.decodeObjectInput(
+        map['fieldToMatch'],
+        ByteMatchSetByteMatchTupleFieldToMatch.fromMap,
+      ),
+      positionalConstraint: pulumi.decodeInput(
+        map['positionalConstraint'],
+        pulumi.decodeString,
+      ),
+      targetString: pulumi.decodeOptionalInput(
+        map['targetString'],
+        pulumi.decodeString,
+      ),
+      textTransformation: pulumi.decodeInput(
+        map['textTransformation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_policy_args.dart';
 import 'get_access_policy_iam_policy_args.dart';
 import 'get_access_policy_iam_policy_result.dart';
@@ -169,11 +170,13 @@ pulumi.Output<GetAccessPolicyResult> getAccessPolicyOutput(
   GetAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accesscontextmanager/getAccessPolicy:getAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accesscontextmanager/getAccessPolicy:getAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for accesspolicy
@@ -299,11 +302,13 @@ pulumi.Output<GetAccessPolicyIamPolicyResult> getAccessPolicyIamPolicyOutput(
   GetAccessPolicyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accesscontextmanager/getAccessPolicyIamPolicy:getAccessPolicyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accesscontextmanager/getAccessPolicyIamPolicy:getAccessPolicyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyIamPolicyResult.fromMap);
 }
 
 /// Get information about a VPC Service Controls supported service, including its supported methods.
@@ -545,11 +550,13 @@ pulumi.Output<GetSupportedServiceResult> getSupportedServiceOutput(
   GetSupportedServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accesscontextmanager/getSupportedService:getSupportedService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSupportedServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accesscontextmanager/getSupportedService:getSupportedService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSupportedServiceResult.fromMap);
 }
 
 /// Lists all VPC Service Controls supported services.
@@ -710,8 +717,7 @@ pulumi.Output<GetSupportedServiceResult> getSupportedServiceOutput(
 /// }
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetSupportedServicesResult> getSupportedServices(
-  {
+Future<GetSupportedServicesResult> getSupportedServices({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -723,13 +729,14 @@ Future<GetSupportedServicesResult> getSupportedServices(
   return GetSupportedServicesResult.fromMap(result);
 }
 
-pulumi.Output<GetSupportedServicesResult> getSupportedServicesOutput(
-  {
+pulumi.Output<GetSupportedServicesResult> getSupportedServicesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:accesscontextmanager/getSupportedServices:getSupportedServices',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetSupportedServicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:accesscontextmanager/getSupportedServices:getSupportedServices',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetSupportedServicesResult.fromMap);
 }

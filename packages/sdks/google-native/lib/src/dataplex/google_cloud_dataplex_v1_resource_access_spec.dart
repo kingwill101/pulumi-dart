@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ResourceAccessSpec holds the access control configuration to be enforced on the resources, for example, Cloud Storage bucket, BigQuery dataset, BigQuery table.
-class GoogleCloudDataplexV1ResourceAccessSpec {
+class const GoogleCloudDataplexV1ResourceAccessSpec({
   /// Optional. The set of principals to be granted owner role on the resource.
-  final pulumi.Input<List<String>?>? owners;
+  final pulumi.Input<List<String>?>? owners,
+
   /// Optional. The format of strings follows the pattern followed by IAM in the bindings. user:{email}, serviceAccount:{email} group:{email}. The set of principals to be granted reader role on the resource.
-  final pulumi.Input<List<String>?>? readers;
+  final pulumi.Input<List<String>?>? readers,
+
   /// Optional. The set of principals to be granted writer role on the resource.
-  final pulumi.Input<List<String>?>? writers;
-
-  /// Creates a new [GoogleCloudDataplexV1ResourceAccessSpec].
-  /// [owners] Optional. The set of principals to be granted owner role on the resource.
-  /// [readers] Optional. The format of strings follows the pattern followed by IAM in the bindings. user:{email}, serviceAccount:{email} group:{email}. The set of principals to be granted reader role on the resource.
-  /// [writers] Optional. The set of principals to be granted writer role on the resource.
-  const GoogleCloudDataplexV1ResourceAccessSpec({
-    this.owners,
-    this.readers,
-    this.writers,
-  });
-
+  final pulumi.Input<List<String>?>? writers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'owners': ?owners,
@@ -29,11 +21,20 @@ class GoogleCloudDataplexV1ResourceAccessSpec {
     };
   }
 
-  factory GoogleCloudDataplexV1ResourceAccessSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDataplexV1ResourceAccessSpec(
-      owners: (() { final guardedValue = map['owners']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      readers: (() { final guardedValue = map['readers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      writers: (() { final guardedValue = map['writers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      owners: pulumi.decodeOptionalInput(
+        map['owners'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      readers: pulumi.decodeOptionalInput(
+        map['readers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      writers: pulumi.decodeOptionalInput(
+        map['writers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

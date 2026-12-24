@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVersion.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v3beta1_get_version_dialogflow_v3beta1_args_doc}
-class GetVersionDialogflowV3beta1Args {
-  final pulumi.Input<String> agentId;
-  final pulumi.Input<String> flowId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> versionId;
-
-  /// Creates a new [GetVersionDialogflowV3beta1Args].
-  /// [agentId] Required.
-  /// [flowId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [versionId] Required.
-  const GetVersionDialogflowV3beta1Args({
-    required this.agentId,
-    required this.flowId,
-    required this.location,
-    this.project,
-    required this.versionId,
-  });
-
+class const GetVersionDialogflowV3beta1Args({
+  required final pulumi.Input<String> agentId,
+  required final pulumi.Input<String> flowId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -37,13 +23,13 @@ class GetVersionDialogflowV3beta1Args {
     };
   }
 
-  factory GetVersionDialogflowV3beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetVersionDialogflowV3beta1Args(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      flowId: pulumi.Input.fromValue(map['flowId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      flowId: pulumi.decodeInput(map['flowId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
     );
   }
 }

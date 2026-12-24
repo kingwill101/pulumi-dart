@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationInstallPatchesLinux {
+class const ConfigurationInstallPatchesLinux({
   /// List of Classification category of patches to be patched. Possible values are `Critical`, `Security` and `Other`.
-  final pulumi.Input<List<String>?>? classificationsToIncludes;
+  final pulumi.Input<List<String>?>? classificationsToIncludes,
+
   /// List of package names to be excluded from patching.
-  final pulumi.Input<List<String>?>? packageNamesMaskToExcludes;
+  final pulumi.Input<List<String>?>? packageNamesMaskToExcludes,
+
   /// List of package names to be included for patching.
-  final pulumi.Input<List<String>?>? packageNamesMaskToIncludes;
-
-  /// Creates a new [ConfigurationInstallPatchesLinux].
-  /// [classificationsToIncludes] List of Classification category of patches to be patched. Possible values are `Critical`, `Security` and `Other`.
-  /// [packageNamesMaskToExcludes] List of package names to be excluded from patching.
-  /// [packageNamesMaskToIncludes] List of package names to be included for patching.
-  const ConfigurationInstallPatchesLinux({
-    this.classificationsToIncludes,
-    this.packageNamesMaskToExcludes,
-    this.packageNamesMaskToIncludes,
-  });
-
+  final pulumi.Input<List<String>?>? packageNamesMaskToIncludes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'classificationsToIncludes': ?classificationsToIncludes,
@@ -28,11 +20,20 @@ class ConfigurationInstallPatchesLinux {
     };
   }
 
-  factory ConfigurationInstallPatchesLinux.fromMap(Map<String, dynamic> map) {
-    return ConfigurationInstallPatchesLinux(
-      classificationsToIncludes: (() { final guardedValue = map['classificationsToIncludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      packageNamesMaskToExcludes: (() { final guardedValue = map['packageNamesMaskToExcludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      packageNamesMaskToIncludes: (() { final guardedValue = map['packageNamesMaskToIncludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      classificationsToIncludes: pulumi.decodeOptionalInput(
+        map['classificationsToIncludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      packageNamesMaskToExcludes: pulumi.decodeOptionalInput(
+        map['packageNamesMaskToExcludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      packageNamesMaskToIncludes: pulumi.decodeOptionalInput(
+        map['packageNamesMaskToIncludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

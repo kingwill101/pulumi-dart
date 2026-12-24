@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The logic app action that should be triggered. To learn more about Microsoft Defender for Cloud's Workflow Automation capabilities, visit https://aka.ms/ASCWorkflowAutomationLearnMore
-class AutomationActionLogicApp {
+class const AutomationActionLogicApp({
   /// Enum. Indicates the action type.
   /// Expected value is 'LogicApp'.
-  final pulumi.Input<String> actionType;
+  required final pulumi.Input<String> actionType,
+
   /// The triggered Logic App Azure Resource ID. This can also reside on other subscriptions, given that you have permissions to trigger the Logic App
-  final pulumi.Input<String?>? logicAppResourceId;
+  final pulumi.Input<String?>? logicAppResourceId,
+
   /// The Logic App trigger URI endpoint (it will not be included in any response).
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [AutomationActionLogicApp].
-  /// [actionType] Enum. Indicates the action type.
-  /// [logicAppResourceId] The triggered Logic App Azure Resource ID. This can also reside on other subscriptions, given that you have permissions to trigger the Logic App
-  /// [uri] The Logic App trigger URI endpoint (it will not be included in any response).
-  const AutomationActionLogicApp({
-    required this.actionType,
-    this.logicAppResourceId,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionType': actionType,
@@ -30,11 +22,14 @@ class AutomationActionLogicApp {
     };
   }
 
-  factory AutomationActionLogicApp.fromMap(Map<String, dynamic> map) {
-    return AutomationActionLogicApp(
-      actionType: pulumi.Input.fromValue(map['actionType'] as String),
-      logicAppResourceId: (() { final guardedValue = map['logicAppResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeInput(map['actionType'], pulumi.decodeString),
+      logicAppResourceId: pulumi.decodeOptionalInput(
+        map['logicAppResourceId'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

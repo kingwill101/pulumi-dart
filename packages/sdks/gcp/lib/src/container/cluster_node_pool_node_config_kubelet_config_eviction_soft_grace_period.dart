@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod {
+class const ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod({
   /// Defines grace period for the imagefs.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  final pulumi.Input<String?>? imagefsAvailable;
+  final pulumi.Input<String?>? imagefsAvailable,
+
   /// Defines grace period for the imagefs.inodesFree soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  final pulumi.Input<String?>? imagefsInodesFree;
+  final pulumi.Input<String?>? imagefsInodesFree,
+
   /// Defines grace period for the memory.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`, such as `"30s"`, `"1m30s"`, `"2.5m"`. Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
-  final pulumi.Input<String?>? memoryAvailable;
+  final pulumi.Input<String?>? memoryAvailable,
+
   /// Defines grace period for the nodefs.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  final pulumi.Input<String?>? nodefsAvailable;
+  final pulumi.Input<String?>? nodefsAvailable,
+
   /// Defines grace period for the nodefs.inodesFree soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  final pulumi.Input<String?>? nodefsInodesFree;
+  final pulumi.Input<String?>? nodefsInodesFree,
+
   /// Defines grace period for the pid.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  final pulumi.Input<String?>? pidAvailable;
-
-  /// Creates a new [ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod].
-  /// [imagefsAvailable] Defines grace period for the imagefs.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  /// [imagefsInodesFree] Defines grace period for the imagefs.inodesFree soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  /// [memoryAvailable] Defines grace period for the memory.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`, such as `"30s"`, `"1m30s"`, `"2.5m"`. Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
-  /// [nodefsAvailable] Defines grace period for the nodefs.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  /// [nodefsInodesFree] Defines grace period for the nodefs.inodesFree soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  /// [pidAvailable] Defines grace period for the pid.available soft eviction threshold. The value must be a positive duration string no more than `"5m"`.
-  const ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod({
-    this.imagefsAvailable,
-    this.imagefsInodesFree,
-    this.memoryAvailable,
-    this.nodefsAvailable,
-    this.nodefsInodesFree,
-    this.pidAvailable,
-  });
-
+  final pulumi.Input<String?>? pidAvailable,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imagefsAvailable': ?imagefsAvailable,
@@ -43,14 +32,32 @@ class ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod {
     };
   }
 
-  factory ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod.fromMap(Map<String, dynamic> map) {
-    return ClusterNodePoolNodeConfigKubeletConfigEvictionSoftGracePeriod(
-      imagefsAvailable: (() { final guardedValue = map['imagefsAvailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imagefsInodesFree: (() { final guardedValue = map['imagefsInodesFree']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memoryAvailable: (() { final guardedValue = map['memoryAvailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodefsAvailable: (() { final guardedValue = map['nodefsAvailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodefsInodesFree: (() { final guardedValue = map['nodefsInodesFree']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pidAvailable: (() { final guardedValue = map['pidAvailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imagefsAvailable: pulumi.decodeOptionalInput(
+        map['imagefsAvailable'],
+        pulumi.decodeString,
+      ),
+      imagefsInodesFree: pulumi.decodeOptionalInput(
+        map['imagefsInodesFree'],
+        pulumi.decodeString,
+      ),
+      memoryAvailable: pulumi.decodeOptionalInput(
+        map['memoryAvailable'],
+        pulumi.decodeString,
+      ),
+      nodefsAvailable: pulumi.decodeOptionalInput(
+        map['nodefsAvailable'],
+        pulumi.decodeString,
+      ),
+      nodefsInodesFree: pulumi.decodeOptionalInput(
+        map['nodefsInodesFree'],
+        pulumi.decodeString,
+      ),
+      pidAvailable: pulumi.decodeOptionalInput(
+        map['pidAvailable'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

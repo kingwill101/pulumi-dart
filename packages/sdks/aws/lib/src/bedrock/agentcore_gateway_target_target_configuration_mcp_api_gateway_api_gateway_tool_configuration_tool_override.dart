@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfigurationToolOverride {
+class const AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfigurationToolOverride({
   /// Description of the tool. Provides information about the purpose and usage of the tool. If not provided, uses the description from the API's OpenAPI specification.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// HTTP method to expose for the specified path. Valid values: `GET`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `PUT` and `POST`.
-  final pulumi.Input<String> method;
+  required final pulumi.Input<String> method,
+
   /// Name of tool. Identifies the tool in the Model Context Protocol.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Resource path in the REST API (e.g., `/pets`). Must explicitly match an existing path in the REST API.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfigurationToolOverride].
-  /// [description] Description of the tool. Provides information about the purpose and usage of the tool. If not provided, uses the description from the API's OpenAPI specification.
-  /// [method] HTTP method to expose for the specified path. Valid values: `GET`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `PUT` and `POST`.
-  /// [name] Name of tool. Identifies the tool in the Model Context Protocol.
-  /// [path] Resource path in the REST API (e.g., `/pets`). Must explicitly match an existing path in the REST API.
-  const AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfigurationToolOverride({
-    this.description,
-    required this.method,
-    required this.name,
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,15 @@ class AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfig
     };
   }
 
-  factory AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfigurationToolOverride.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayTargetTargetConfigurationMcpApiGatewayApiGatewayToolConfigurationToolOverride(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      method: pulumi.Input.fromValue(map['method'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      method: pulumi.decodeInput(map['method'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
     );
   }
 }

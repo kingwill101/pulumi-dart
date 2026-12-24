@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the pairing of REST resource path and the actions (verbs) allowed on the resource path.
-class GoogleCloudApigeeV1OperationResponse {
+class const GoogleCloudApigeeV1OperationResponse({
   /// methods refers to the REST verbs as in https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html. When none specified, all verb types are allowed.
-  final pulumi.Input<List<String>> methods;
+  required final pulumi.Input<List<String>> methods,
+
   /// REST resource path associated with the API proxy or remote service.
-  final pulumi.Input<String> resource;
-
-  /// Creates a new [GoogleCloudApigeeV1OperationResponse].
-  /// [methods] methods refers to the REST verbs as in https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html. When none specified, all verb types are allowed.
-  /// [resource] REST resource path associated with the API proxy or remote service.
-  const GoogleCloudApigeeV1OperationResponse({
-    required this.methods,
-    required this.resource,
-  });
-
+  required final pulumi.Input<String> resource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'methods': methods,
-      'resource': resource,
-    };
+    return <String, dynamic>{'methods': methods, 'resource': resource};
   }
 
-  factory GoogleCloudApigeeV1OperationResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1OperationResponse(
-      methods: pulumi.Input.fromValue((map['methods'] as List).cast<String>()),
-      resource: pulumi.Input.fromValue(map['resource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      methods: pulumi.decodeInput(
+        map['methods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resource: pulumi.decodeInput(map['resource'], pulumi.decodeString),
     );
   }
 }

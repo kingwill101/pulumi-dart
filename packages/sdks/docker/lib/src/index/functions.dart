@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_logs_args.dart';
 import 'get_logs_result.dart';
 import 'get_network_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetLogsResult> getLogsOutput(
   GetLogsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'docker:index/getLogs:getLogs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'docker:index/getLogs:getLogs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogsResult.fromMap);
 }
 
 /// `docker.Network` provides details about a specific Docker Network.
@@ -161,11 +164,13 @@ pulumi.Output<GetNetworkResult> getNetworkOutput(
   GetNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'docker:index/getNetwork:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'docker:index/getNetwork:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkResult.fromMap);
 }
 
 /// Reads the local Docker plugin. The plugin must be installed locally.
@@ -332,11 +337,13 @@ pulumi.Output<GetPluginResult> getPluginOutput(
   GetPluginArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'docker:index/getPlugin:getPlugin',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPluginResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'docker:index/getPlugin:getPlugin',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPluginResult.fromMap);
 }
 
 /// Reads the image metadata from a Docker Registry. Used in conjunction with the docker.RemoteImage resource to keep an image up to date on the latest available version of the tag.
@@ -509,11 +516,13 @@ pulumi.Output<GetRegistryImageResult> getRegistryImageOutput(
   GetRegistryImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'docker:index/getRegistryImage:getRegistryImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'docker:index/getRegistryImage:getRegistryImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryImageResult.fromMap);
 }
 
 /// Reads the image metadata for each manifest in a Docker multi-arch image from a Docker Registry.
@@ -536,11 +545,13 @@ pulumi.Output<GetRegistryImageManifestsResult> getRegistryImageManifestsOutput(
   GetRegistryImageManifestsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'docker:index/getRegistryImageManifests:getRegistryImageManifests',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryImageManifestsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'docker:index/getRegistryImageManifests:getRegistryImageManifests',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryImageManifestsResult.fromMap);
 }
 
 /// `docker.RemoteImage` provides details about a specific Docker Image which need to be present on the Docker Host
@@ -775,9 +786,11 @@ pulumi.Output<GetRemoteImageResult> getRemoteImageOutput(
   GetRemoteImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'docker:index/getRemoteImage:getRemoteImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRemoteImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'docker:index/getRemoteImage:getRemoteImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRemoteImageResult.fromMap);
 }

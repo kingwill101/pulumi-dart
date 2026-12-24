@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Deployment external input for parameterization.
-class DeploymentExternalInput {
+class const DeploymentExternalInput({
   /// External input value.
-  final pulumi.Input<dynamic> value;
-
-  /// Creates a new [DeploymentExternalInput].
-  /// [value] External input value.
-  const DeploymentExternalInput({
-    required this.value,
-  });
-
+  required final pulumi.Input<dynamic> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory DeploymentExternalInput.fromMap(Map<String, dynamic> map) {
-    return DeploymentExternalInput(
-      value: pulumi.Input.fromValue(map['value']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], (value) => value));
   }
 }

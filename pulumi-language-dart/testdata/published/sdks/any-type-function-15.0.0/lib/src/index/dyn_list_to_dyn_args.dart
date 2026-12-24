@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for dynListToDyn.
 /// {@endtemplate}
 /// {@macro pulumi_index_dyn_list_to_dyn_args_doc}
-class DynListToDynArgs {
-  final pulumi.Input<List<dynamic>?>? inputs;
-
-  /// Creates a new [DynListToDynArgs].
-  /// [inputs] Optional.
-  const DynListToDynArgs({
-    this.inputs,
-  });
-
+class const DynListToDynArgs({
+  final pulumi.Input<List<dynamic>?>? inputs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputs': ?inputs,
     };
   }
 
-  factory DynListToDynArgs.fromMap(Map<String, dynamic> map) {
-    return DynListToDynArgs(
-      inputs: (() { final guardedValue = map['inputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputs: pulumi.decodeOptionalInput(map['inputs'], (value) => pulumi.decodeList(value, (value) => value)),
     );
   }
 }

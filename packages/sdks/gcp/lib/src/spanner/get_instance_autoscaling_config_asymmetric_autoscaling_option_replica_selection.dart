@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceAutoscalingConfigAsymmetricAutoscalingOptionReplicaSelection {
+class const GetInstanceAutoscalingConfigAsymmetricAutoscalingOptionReplicaSelection({
   /// The location of the replica to apply asymmetric autoscaling options.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetInstanceAutoscalingConfigAsymmetricAutoscalingOptionReplicaSelection].
-  /// [location] The location of the replica to apply asymmetric autoscaling options.
-  const GetInstanceAutoscalingConfigAsymmetricAutoscalingOptionReplicaSelection({
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-    };
+    return <String, dynamic>{'location': location};
   }
 
-  factory GetInstanceAutoscalingConfigAsymmetricAutoscalingOptionReplicaSelection.fromMap(Map<String, dynamic> map) {
-    return GetInstanceAutoscalingConfigAsymmetricAutoscalingOptionReplicaSelection(
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

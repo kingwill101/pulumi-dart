@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CELDeviceSelector contains a CEL expression for selecting a device.
-class CELDeviceSelectorPatch {
+class const CELDeviceSelectorPatch({
   /// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
   ///
   /// The expression's input is an object named "device", which carries the following properties:
@@ -46,23 +46,18 @@ class CELDeviceSelectorPatch {
   /// device.attributes["dra.example.com"].models.includes("some-model")
   ///
   /// The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps.
-  final pulumi.Input<String?>? expression;
-
-  /// Creates a new [CELDeviceSelectorPatch].
-  /// [expression] Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
-  const CELDeviceSelectorPatch({
-    this.expression,
-  });
-
+  final pulumi.Input<String?>? expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': ?expression,
-    };
+    return <String, dynamic>{'expression': ?expression};
   }
 
-  factory CELDeviceSelectorPatch.fromMap(Map<String, dynamic> map) {
-    return CELDeviceSelectorPatch(
-      expression: (() { final guardedValue = map['expression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeOptionalInput(
+        map['expression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

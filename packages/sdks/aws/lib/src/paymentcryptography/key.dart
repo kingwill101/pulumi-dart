@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_args.dart';
 import 'key_key_attribute.dart';
 import 'key_state.dart';
@@ -220,28 +221,39 @@ import 'key_timeouts.dart';
 class Key extends pulumi.CustomResource {
   /// ARN of the key.
   late final pulumi.Output<String> arn;
+
   /// Number of days between 3 and 180 to wait after the resource is deleted before the key is deleted.
   late final pulumi.Output<int> deletionWindowInDays;
+
   /// Whether to enable the key.
   late final pulumi.Output<bool> enabled;
+
   /// Whether the key is exportable from the service.
   late final pulumi.Output<bool> exportable;
+
   /// Role of the key, the algorithm it supports, and the cryptographic operations allowed with the key.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<KeyKeyAttribute>?> keyAttributes;
+
   /// Key check value (KCV) is used to check if all parties holding a given key have the same key or to detect that a key has changed.
   late final pulumi.Output<String> keyCheckValue;
+
   /// Algorithm that AWS Payment Cryptography uses to calculate the key check value (KCV).
   late final pulumi.Output<String> keyCheckValueAlgorithm;
+
   /// Source of the key material.
   late final pulumi.Output<String> keyOrigin;
+
   /// State of key that is being created or deleted.
   late final pulumi.Output<String> keyState;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the key. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<KeyTimeouts?> timeouts;
@@ -250,29 +262,47 @@ class Key extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Key]. {@macro pulumi_paymentcryptography_key_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Key(
-    String name, {
-    KeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:paymentcryptography/key:Key',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Key(String name, {KeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:paymentcryptography/key:Key',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     deletionWindowInDays = registerOutput<int>('deletionWindowInDays');
     enabled = registerOutput<bool>('enabled');
     exportable = registerOutput<bool>('exportable');
-    keyAttributes = registerOutput<List<KeyKeyAttribute>?>('keyAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyKeyAttribute>(guardedValue, (value) => KeyKeyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    keyAttributes = registerOutput<List<KeyKeyAttribute>?>(
+      'keyAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KeyKeyAttribute.fromMap),
+      ),
+    );
     keyCheckValue = registerOutput<String>('keyCheckValue');
     keyCheckValueAlgorithm = registerOutput<String>('keyCheckValueAlgorithm');
     keyOrigin = registerOutput<String>('keyOrigin');
     keyState = registerOutput<String>('keyState');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<KeyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<KeyTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, KeyTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Key] resource's state with the given [name] and [id].
@@ -294,24 +324,45 @@ class Key extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:paymentcryptography/key:Key',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:paymentcryptography/key:Key',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     deletionWindowInDays = registerOutput<int>('deletionWindowInDays');
     enabled = registerOutput<bool>('enabled');
     exportable = registerOutput<bool>('exportable');
-    keyAttributes = registerOutput<List<KeyKeyAttribute>?>('keyAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyKeyAttribute>(guardedValue, (value) => KeyKeyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    keyAttributes = registerOutput<List<KeyKeyAttribute>?>(
+      'keyAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KeyKeyAttribute.fromMap),
+      ),
+    );
     keyCheckValue = registerOutput<String>('keyCheckValue');
     keyCheckValueAlgorithm = registerOutput<String>('keyCheckValueAlgorithm');
     keyOrigin = registerOutput<String>('keyOrigin');
     keyState = registerOutput<String>('keyState');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<KeyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<KeyTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, KeyTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Key] resource.
@@ -327,14 +378,35 @@ class Key extends pulumi.CustomResource {
     deletionWindowInDays = registerOutput<int>('deletionWindowInDays');
     enabled = registerOutput<bool>('enabled');
     exportable = registerOutput<bool>('exportable');
-    keyAttributes = registerOutput<List<KeyKeyAttribute>?>('keyAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KeyKeyAttribute>(guardedValue, (value) => KeyKeyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    keyAttributes = registerOutput<List<KeyKeyAttribute>?>(
+      'keyAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, KeyKeyAttribute.fromMap),
+      ),
+    );
     keyCheckValue = registerOutput<String>('keyCheckValue');
     keyCheckValueAlgorithm = registerOutput<String>('keyCheckValueAlgorithm');
     keyOrigin = registerOutput<String>('keyOrigin');
     keyState = registerOutput<String>('keyState');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<KeyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<KeyTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, KeyTimeouts.fromMap),
+    );
   }
 }

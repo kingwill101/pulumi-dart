@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClassifierGrokClassifier {
+class const ClassifierGrokClassifier({
   /// Identifier of the data format that the classifier matches, such as Twitter, JSON, Omniture logs, Amazon CloudWatch Logs, and so on.
-  final pulumi.Input<String> classification;
+  required final pulumi.Input<String> classification,
+
   /// Custom grok patterns used by this classifier.
-  final pulumi.Input<String?>? customPatterns;
+  final pulumi.Input<String?>? customPatterns,
+
   /// Grok pattern used by this classifier.
-  final pulumi.Input<String> grokPattern;
-
-  /// Creates a new [ClassifierGrokClassifier].
-  /// [classification] Identifier of the data format that the classifier matches, such as Twitter, JSON, Omniture logs, Amazon CloudWatch Logs, and so on.
-  /// [customPatterns] Custom grok patterns used by this classifier.
-  /// [grokPattern] Grok pattern used by this classifier.
-  const ClassifierGrokClassifier({
-    required this.classification,
-    this.customPatterns,
-    required this.grokPattern,
-  });
-
+  required final pulumi.Input<String> grokPattern,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'classification': classification,
@@ -28,11 +20,17 @@ class ClassifierGrokClassifier {
     };
   }
 
-  factory ClassifierGrokClassifier.fromMap(Map<String, dynamic> map) {
-    return ClassifierGrokClassifier(
-      classification: pulumi.Input.fromValue(map['classification'] as String),
-      customPatterns: (() { final guardedValue = map['customPatterns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      grokPattern: pulumi.Input.fromValue(map['grokPattern'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      classification: pulumi.decodeInput(
+        map['classification'],
+        pulumi.decodeString,
+      ),
+      customPatterns: pulumi.decodeOptionalInput(
+        map['customPatterns'],
+        pulumi.decodeString,
+      ),
+      grokPattern: pulumi.decodeInput(map['grokPattern'], pulumi.decodeString),
     );
   }
 }

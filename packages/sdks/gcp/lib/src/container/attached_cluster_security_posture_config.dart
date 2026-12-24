@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AttachedClusterSecurityPostureConfig {
+class const AttachedClusterSecurityPostureConfig({
   /// Sets the mode of the Kubernetes security posture API's workload vulnerability scanning.
   /// Possible values are: `VULNERABILITY_DISABLED`, `VULNERABILITY_ENTERPRISE`.
-  final pulumi.Input<String> vulnerabilityMode;
-
-  /// Creates a new [AttachedClusterSecurityPostureConfig].
-  /// [vulnerabilityMode] Sets the mode of the Kubernetes security posture API's workload vulnerability scanning.
-  const AttachedClusterSecurityPostureConfig({
-    required this.vulnerabilityMode,
-  });
-
+  required final pulumi.Input<String> vulnerabilityMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vulnerabilityMode': vulnerabilityMode,
-    };
+    return <String, dynamic>{'vulnerabilityMode': vulnerabilityMode};
   }
 
-  factory AttachedClusterSecurityPostureConfig.fromMap(Map<String, dynamic> map) {
-    return AttachedClusterSecurityPostureConfig(
-      vulnerabilityMode: pulumi.Input.fromValue(map['vulnerabilityMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vulnerabilityMode: pulumi.decodeInput(
+        map['vulnerabilityMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

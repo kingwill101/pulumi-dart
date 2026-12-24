@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listPrivateCloudAdminCredentials.
-class ListPrivateCloudAdminCredentialsResult {
+class const ListPrivateCloudAdminCredentialsResult({
   /// NSX-T Manager password
-  final String? nsxtPassword;
+  final String? nsxtPassword,
+
   /// NSX-T Manager username
-  final String? nsxtUsername;
+  final String? nsxtUsername,
+
   /// vCenter admin password
-  final String? vcenterPassword;
+  final String? vcenterPassword,
+
   /// vCenter admin username
-  final String? vcenterUsername;
-
-  /// Creates a new [ListPrivateCloudAdminCredentialsResult].
-  /// [nsxtPassword] NSX-T Manager password
-  /// [nsxtUsername] NSX-T Manager username
-  /// [vcenterPassword] vCenter admin password
-  /// [vcenterUsername] vCenter admin username
-  const ListPrivateCloudAdminCredentialsResult({
-    this.nsxtPassword,
-    this.nsxtUsername,
-    this.vcenterPassword,
-    this.vcenterUsername,
-  });
-
+  final String? vcenterUsername,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nsxtPassword': ?nsxtPassword,
@@ -33,12 +25,24 @@ class ListPrivateCloudAdminCredentialsResult {
     };
   }
 
-  factory ListPrivateCloudAdminCredentialsResult.fromMap(Map<String, dynamic> map) {
-    return ListPrivateCloudAdminCredentialsResult(
-      nsxtPassword: (() { final guardedValue = map['nsxtPassword']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nsxtUsername: (() { final guardedValue = map['nsxtUsername']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vcenterPassword: (() { final guardedValue = map['vcenterPassword']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vcenterUsername: (() { final guardedValue = map['vcenterUsername']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nsxtPassword: pulumi.decodeOptional(
+        map['nsxtPassword'],
+        pulumi.decodeString,
+      ),
+      nsxtUsername: pulumi.decodeOptional(
+        map['nsxtUsername'],
+        pulumi.decodeString,
+      ),
+      vcenterPassword: pulumi.decodeOptional(
+        map['vcenterPassword'],
+        pulumi.decodeString,
+      ),
+      vcenterUsername: pulumi.decodeOptional(
+        map['vcenterUsername'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

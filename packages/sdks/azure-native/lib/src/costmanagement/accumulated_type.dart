@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Show costs accumulated over time.
-enum AccumulatedType implements pulumi.PulumiEnum<String> {
+enum AccumulatedType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTrue("true"),
   valueFalse("false");
 
-  const AccumulatedType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AccumulatedType fromValue(String value) {
-    for (final item in AccumulatedType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AccumulatedType value: $value');
-  }
+  static AccumulatedType fromValue(String value) => switch (value) {
+    "true" => .valueTrue,
+    "false" => .valueFalse,
+    _ => throw ArgumentError('Unknown AccumulatedType value: $value'),
+  };
 }

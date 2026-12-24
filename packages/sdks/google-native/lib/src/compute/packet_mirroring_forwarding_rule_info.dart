@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PacketMirroringForwardingRuleInfo {
+class const PacketMirroringForwardingRuleInfo({
   /// Resource URL to the forwarding rule representing the ILB configured as destination of the mirrored traffic.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [PacketMirroringForwardingRuleInfo].
-  /// [url] Resource URL to the forwarding rule representing the ILB configured as destination of the mirrored traffic.
-  const PacketMirroringForwardingRuleInfo({
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': ?url,
-    };
+    return <String, dynamic>{'url': ?url};
   }
 
-  factory PacketMirroringForwardingRuleInfo.fromMap(Map<String, dynamic> map) {
-    return PacketMirroringForwardingRuleInfo(
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

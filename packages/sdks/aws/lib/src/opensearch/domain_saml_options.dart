@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_saml_options_args.dart';
 import 'domain_saml_options_saml_options.dart';
 import 'domain_saml_options_state.dart';
@@ -306,8 +307,10 @@ class DomainSamlOptions extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> domainName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// SAML authentication options for an AWS OpenSearch Domain.
   late final pulumi.Output<DomainSamlOptionsSamlOptions?> samlOptions;
 
@@ -320,14 +323,20 @@ class DomainSamlOptions extends pulumi.CustomResource {
     DomainSamlOptionsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/domainSamlOptions:DomainSamlOptions',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:opensearch/domainSamlOptions:DomainSamlOptions',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     domainName = registerOutput<String>('domainName');
     region = registerOutput<String>('region');
-    samlOptions = registerOutput<DomainSamlOptionsSamlOptions?>('samlOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSamlOptionsSamlOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    samlOptions = registerOutput<DomainSamlOptionsSamlOptions?>(
+      'samlOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainSamlOptionsSamlOptions.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DomainSamlOptions] resource's state with the given [name] and [id].
@@ -349,14 +358,20 @@ class DomainSamlOptions extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/domainSamlOptions:DomainSamlOptions',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearch/domainSamlOptions:DomainSamlOptions',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainName = registerOutput<String>('domainName');
     region = registerOutput<String>('region');
-    samlOptions = registerOutput<DomainSamlOptionsSamlOptions?>('samlOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSamlOptionsSamlOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    samlOptions = registerOutput<DomainSamlOptionsSamlOptions?>(
+      'samlOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainSamlOptionsSamlOptions.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DomainSamlOptions] resource.
@@ -370,6 +385,12 @@ class DomainSamlOptions extends pulumi.CustomResource {
       ) {
     domainName = registerOutput<String>('domainName');
     region = registerOutput<String>('region');
-    samlOptions = registerOutput<DomainSamlOptionsSamlOptions?>('samlOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainSamlOptionsSamlOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    samlOptions = registerOutput<DomainSamlOptionsSamlOptions?>(
+      'samlOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DomainSamlOptionsSamlOptions.fromMap,
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'permission_response.dart';
 import 'role_definition_args.dart';
 import 'system_data_response.dart';
@@ -149,28 +150,40 @@ import 'system_data_response.dart';
 class RoleDefinition extends pulumi.CustomResource {
   /// Role definition assignable scopes.
   late final pulumi.Output<List<String>?> assignableScopes;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Id of the user who created the assignment
   late final pulumi.Output<String> createdBy;
+
   /// Time it was created
   late final pulumi.Output<String> createdOn;
+
   /// The role definition description.
   late final pulumi.Output<String?> description;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Role definition permissions.
   late final pulumi.Output<List<PermissionResponse>?> permissions;
+
   /// The role name.
   late final pulumi.Output<String?> roleName;
+
   /// The role type.
   late final pulumi.Output<String?> roleType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Id of the user who updated the assignment
   late final pulumi.Output<String> updatedBy;
+
   /// Time it was updated
   late final pulumi.Output<String> updatedOn;
 
@@ -183,21 +196,37 @@ class RoleDefinition extends pulumi.CustomResource {
     RoleDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:RoleDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assignableScopes = registerOutput<List<String>?>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:authorization:RoleDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assignableScopes = registerOutput<List<String>?>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdBy = registerOutput<String>('createdBy');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<PermissionResponse>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PermissionResponse>(guardedValue, (value) => PermissionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions = registerOutput<List<PermissionResponse>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PermissionResponse.fromMap),
+      ),
+    );
     roleName = registerOutput<String?>('roleName');
     roleType = registerOutput<String?>('roleType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedBy = registerOutput<String>('updatedBy');
     updatedOn = registerOutput<String>('updatedOn');
@@ -212,16 +241,32 @@ class RoleDefinition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assignableScopes = registerOutput<List<String>?>('assignableScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    assignableScopes = registerOutput<List<String>?>(
+      'assignableScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdBy = registerOutput<String>('createdBy');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<PermissionResponse>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PermissionResponse>(guardedValue, (value) => PermissionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    permissions = registerOutput<List<PermissionResponse>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PermissionResponse.fromMap),
+      ),
+    );
     roleName = registerOutput<String?>('roleName');
     roleType = registerOutput<String?>('roleType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedBy = registerOutput<String>('updatedBy');
     updatedOn = registerOutput<String>('updatedOn');

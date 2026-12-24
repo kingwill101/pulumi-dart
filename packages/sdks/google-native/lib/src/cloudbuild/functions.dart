@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bitbucket_server_config_args.dart';
 import 'get_bitbucket_server_config_result.dart';
 import 'get_build_args.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetBitbucketServerConfigResult> getBitbucketServerConfigOutput(
   GetBitbucketServerConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1:getBitbucketServerConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBitbucketServerConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1:getBitbucketServerConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBitbucketServerConfigResult.fromMap);
 }
 
 /// Returns information about a previously requested build. The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or `WORKING`), and timing information.
@@ -71,11 +74,13 @@ pulumi.Output<GetBuildResult> getBuildOutput(
   GetBuildArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1:getBuild',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1:getBuild',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildResult.fromMap);
 }
 
 /// Retrieves a `GitLabConfig`. This API is experimental
@@ -98,11 +103,13 @@ pulumi.Output<GetGitLabConfigResult> getGitLabConfigOutput(
   GetGitLabConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1:getGitLabConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGitLabConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1:getGitLabConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGitLabConfigResult.fromMap);
 }
 
 /// Retrieve a GitHubEnterpriseConfig.
@@ -125,11 +132,13 @@ pulumi.Output<GetGithubEnterpriseConfigResult> getGithubEnterpriseConfigOutput(
   GetGithubEnterpriseConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1:getGithubEnterpriseConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGithubEnterpriseConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1:getGithubEnterpriseConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGithubEnterpriseConfigResult.fromMap);
 }
 
 /// Returns information about a `BuildTrigger`.
@@ -152,11 +161,13 @@ pulumi.Output<GetTriggerResult> getTriggerOutput(
   GetTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1:getTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1:getTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTriggerResult.fromMap);
 }
 
 /// Returns details of a `WorkerPool`.
@@ -179,11 +190,13 @@ pulumi.Output<GetWorkerPoolResult> getWorkerPoolOutput(
   GetWorkerPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1:getWorkerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1:getWorkerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolResult.fromMap);
 }
 
 /// Returns information about a `WorkerPool`.
@@ -202,15 +215,18 @@ Future<GetWorkerPoolCloudbuildV1alpha1Result> getWorkerPoolCloudbuildV1alpha1(
   return GetWorkerPoolCloudbuildV1alpha1Result.fromMap(result);
 }
 
-pulumi.Output<GetWorkerPoolCloudbuildV1alpha1Result> getWorkerPoolCloudbuildV1alpha1Output(
+pulumi.Output<GetWorkerPoolCloudbuildV1alpha1Result>
+getWorkerPoolCloudbuildV1alpha1Output(
   GetWorkerPoolCloudbuildV1alpha1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1alpha1:getWorkerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolCloudbuildV1alpha1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1alpha1:getWorkerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolCloudbuildV1alpha1Result.fromMap);
 }
 
 /// Returns details of a `WorkerPool`.
@@ -229,15 +245,18 @@ Future<GetWorkerPoolCloudbuildV1alpha2Result> getWorkerPoolCloudbuildV1alpha2(
   return GetWorkerPoolCloudbuildV1alpha2Result.fromMap(result);
 }
 
-pulumi.Output<GetWorkerPoolCloudbuildV1alpha2Result> getWorkerPoolCloudbuildV1alpha2Output(
+pulumi.Output<GetWorkerPoolCloudbuildV1alpha2Result>
+getWorkerPoolCloudbuildV1alpha2Output(
   GetWorkerPoolCloudbuildV1alpha2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1alpha2:getWorkerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolCloudbuildV1alpha2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1alpha2:getWorkerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolCloudbuildV1alpha2Result.fromMap);
 }
 
 /// Returns details of a `WorkerPool`.
@@ -256,15 +275,18 @@ Future<GetWorkerPoolCloudbuildV1beta1Result> getWorkerPoolCloudbuildV1beta1(
   return GetWorkerPoolCloudbuildV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetWorkerPoolCloudbuildV1beta1Result> getWorkerPoolCloudbuildV1beta1Output(
+pulumi.Output<GetWorkerPoolCloudbuildV1beta1Result>
+getWorkerPoolCloudbuildV1beta1Output(
   GetWorkerPoolCloudbuildV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v1beta1:getWorkerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerPoolCloudbuildV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v1beta1:getWorkerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerPoolCloudbuildV1beta1Result.fromMap);
 }
 
 /// Gets details of a single connection.
@@ -287,11 +309,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v2:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v2:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -314,11 +338,13 @@ pulumi.Output<GetConnectionIamPolicyResult> getConnectionIamPolicyOutput(
   GetConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v2:getConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v2:getConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single repository.
@@ -341,9 +367,11 @@ pulumi.Output<GetRepositoryResult> getRepositoryOutput(
   GetRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudbuild/v2:getRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudbuild/v2:getRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryResult.fromMap);
 }

@@ -2,23 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesAudioOssOutputSettings {
+class const DomainDevicesAudioOssOutputSettings({
   /// Private communication channels between host and guest
-  final pulumi.Input<double?>? channels;
-  final pulumi.Input<String?>? format;
+  final pulumi.Input<double?>? channels,
+  final pulumi.Input<String?>? format,
+
   /// Configures the frequency of timer interrupts for managing clock updates.
-  final pulumi.Input<double?>? frequency;
-
-  /// Creates a new [DomainDevicesAudioOssOutputSettings].
-  /// [channels] Private communication channels between host and guest
-  /// [format] Optional.
-  /// [frequency] Configures the frequency of timer interrupts for managing clock updates.
-  const DomainDevicesAudioOssOutputSettings({
-    this.channels,
-    this.format,
-    this.frequency,
-  });
-
+  final pulumi.Input<double?>? frequency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channels': ?channels,
@@ -27,11 +18,17 @@ class DomainDevicesAudioOssOutputSettings {
     };
   }
 
-  factory DomainDevicesAudioOssOutputSettings.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesAudioOssOutputSettings(
-      channels: (() { final guardedValue = map['channels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channels: pulumi.decodeOptionalInput(
+        map['channels'],
+        pulumi.decodeNumber,
+      ),
+      format: pulumi.decodeOptionalInput(map['format'], pulumi.decodeString),
+      frequency: pulumi.decodeOptionalInput(
+        map['frequency'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'global_rulestack_args.dart';
 import 'managed_identity_properties_response.dart';
 import 'security_services_response.dart';
@@ -465,32 +466,46 @@ import 'system_data_response.dart';
 class GlobalRulestack extends pulumi.CustomResource {
   /// subscription scope of global rulestack
   late final pulumi.Output<List<String>?> associatedSubscriptions;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Mode for default rules creation
   late final pulumi.Output<String?> defaultMode;
+
   /// rulestack description
   late final pulumi.Output<String?> description;
+
   /// The managed service identities assigned to this resource.
   late final pulumi.Output<ManagedIdentityPropertiesResponse?> identity;
+
   /// Global Location
   late final pulumi.Output<String> location;
+
   /// minimum version
   late final pulumi.Output<String?> minAppIdVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// PanEtag info
   late final pulumi.Output<String?> panEtag;
+
   /// Rulestack Location, Required for GlobalRulestacks, Not for LocalRulestacks
   late final pulumi.Output<String?> panLocation;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Rulestack Type
   late final pulumi.Output<String?> scope;
+
   /// Security Profile
   late final pulumi.Output<SecurityServicesResponse?> securityServices;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -503,16 +518,28 @@ class GlobalRulestack extends pulumi.CustomResource {
     GlobalRulestackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cloudngfw:GlobalRulestack',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associatedSubscriptions = registerOutput<List<String>?>('associatedSubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:cloudngfw:GlobalRulestack',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associatedSubscriptions = registerOutput<List<String>?>(
+      'associatedSubscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultMode = registerOutput<String?>('defaultMode');
     description = registerOutput<String?>('description');
-    identity = registerOutput<ManagedIdentityPropertiesResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedIdentityPropertiesResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedIdentityPropertiesResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     minAppIdVersion = registerOutput<String?>('minAppIdVersion');
     this.name = registerOutput<String>('name');
@@ -520,8 +547,16 @@ class GlobalRulestack extends pulumi.CustomResource {
     panLocation = registerOutput<String?>('panLocation');
     provisioningState = registerOutput<String>('provisioningState');
     scope = registerOutput<String?>('scope');
-    securityServices = registerOutput<SecurityServicesResponse?>('securityServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityServicesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityServices = registerOutput<SecurityServicesResponse?>(
+      'securityServices',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecurityServicesResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -534,20 +569,40 @@ class GlobalRulestack extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    associatedSubscriptions = registerOutput<List<String>?>('associatedSubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedSubscriptions = registerOutput<List<String>?>(
+      'associatedSubscriptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultMode = registerOutput<String?>('defaultMode');
     description = registerOutput<String?>('description');
-    identity = registerOutput<ManagedIdentityPropertiesResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedIdentityPropertiesResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedIdentityPropertiesResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     minAppIdVersion = registerOutput<String?>('minAppIdVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     panEtag = registerOutput<String?>('panEtag');
     panLocation = registerOutput<String?>('panLocation');
     provisioningState = registerOutput<String>('provisioningState');
     scope = registerOutput<String?>('scope');
-    securityServices = registerOutput<SecurityServicesResponse?>('securityServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityServicesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityServices = registerOutput<SecurityServicesResponse?>(
+      'securityServices',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecurityServicesResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

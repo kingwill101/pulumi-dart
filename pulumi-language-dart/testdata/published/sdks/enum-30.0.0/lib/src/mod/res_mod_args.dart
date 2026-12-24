@@ -8,18 +8,10 @@ import 'string_enum_mod.dart';
 /// The set of arguments for Res.
 /// {@endtemplate}
 /// {@macro pulumi_mod_res_mod_args_doc}
-class ResModArgs {
-  final pulumi.Input<IntEnumMod?>? intEnum;
-  final pulumi.Input<StringEnumMod?>? stringEnum;
-
-  /// Creates a new [ResModArgs].
-  /// [intEnum] Optional.
-  /// [stringEnum] Optional.
-  const ResModArgs({
-    this.intEnum,
-    this.stringEnum,
-  });
-
+class const ResModArgs({
+  final pulumi.Input<IntEnumMod?>? intEnum,
+  final pulumi.Input<StringEnumMod?>? stringEnum,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'intEnum': ?pulumi.Input.mapOptionalInputValue<IntEnumMod, int>(intEnum, (value) => value.wireValue),
@@ -27,10 +19,10 @@ class ResModArgs {
     };
   }
 
-  factory ResModArgs.fromMap(Map<String, dynamic> map) {
-    return ResModArgs(
-      intEnum: (() { final guardedValue = map['intEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntEnumMod.fromValue(guardedValue as int)); })(),
-      stringEnum: (() { final guardedValue = map['stringEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(StringEnumMod.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      intEnum: pulumi.decodeEnumOptionalInput(map['intEnum'], IntEnumMod.fromValue),
+      stringEnum: pulumi.decodeEnumOptionalInput(map['stringEnum'], StringEnumMod.fromValue),
     );
   }
 }

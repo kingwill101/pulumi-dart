@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyBasedRouteVirtualMachine {
+class const PolicyBasedRouteVirtualMachine({
   /// A list of VM instance tags that this policy-based route applies to. VM instances that have ANY of tags specified here will install this PBR.
-  final pulumi.Input<List<String>> tags;
-
-  /// Creates a new [PolicyBasedRouteVirtualMachine].
-  /// [tags] A list of VM instance tags that this policy-based route applies to. VM instances that have ANY of tags specified here will install this PBR.
-  const PolicyBasedRouteVirtualMachine({
-    required this.tags,
-  });
-
+  required final pulumi.Input<List<String>> tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tags': tags,
-    };
+    return <String, dynamic>{'tags': tags};
   }
 
-  factory PolicyBasedRouteVirtualMachine.fromMap(Map<String, dynamic> map) {
-    return PolicyBasedRouteVirtualMachine(
-      tags: pulumi.Input.fromValue((map['tags'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

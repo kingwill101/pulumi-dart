@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'generic_service_args.dart';
 import 'generic_service_basic_service.dart';
 import 'generic_service_state.dart';
@@ -227,6 +228,7 @@ class GenericService extends pulumi.CustomResource {
   /// https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/api-structures#basic-svc-w-basic-sli
   /// Structure is documented below.
   late final pulumi.Output<GenericServiceBasicService?> basicService;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -234,20 +236,26 @@ class GenericService extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Name used for UI elements listing this Service.
   late final pulumi.Output<String?> displayName;
+
   /// The full resource name for this service. The syntax is:
   /// projects/[PROJECT_ID]/services/[SERVICE_ID].
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// An optional service ID to use. If not given, the server will generate a
   /// service ID.
   late final pulumi.Output<String> serviceId;
+
   /// Configuration for how to query telemetry on a Service.
   /// Structure is documented below.
   late final pulumi.Output<List<GenericServiceTelemetry>> telemetries;
+
   /// Labels which have been used to annotate the service. Label keys must start
   /// with a letter. Label keys and values may contain lowercase letters,
   /// numbers, underscores, and dashes. Label keys and values have a maximum
@@ -265,19 +273,36 @@ class GenericService extends pulumi.CustomResource {
     GenericServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/genericService:GenericService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    basicService = registerOutput<GenericServiceBasicService?>('basicService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GenericServiceBasicService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:monitoring/genericService:GenericService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    basicService = registerOutput<GenericServiceBasicService?>(
+      'basicService',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GenericServiceBasicService.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
-    telemetries = registerOutput<List<GenericServiceTelemetry>>('telemetries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GenericServiceTelemetry>(guardedValue, (value) => GenericServiceTelemetry.fromMap((value as Map).cast<String, dynamic>())); });
-    userLabels = registerOutput<Map<String, String>?>('userLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    telemetries = registerOutput<List<GenericServiceTelemetry>>(
+      'telemetries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, GenericServiceTelemetry.fromMap),
+      ),
+    );
+    userLabels = registerOutput<Map<String, String>?>(
+      'userLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [GenericService] resource's state with the given [name] and [id].
@@ -299,19 +324,36 @@ class GenericService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/genericService:GenericService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    basicService = registerOutput<GenericServiceBasicService?>('basicService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GenericServiceBasicService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:monitoring/genericService:GenericService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    basicService = registerOutput<GenericServiceBasicService?>(
+      'basicService',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GenericServiceBasicService.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
-    telemetries = registerOutput<List<GenericServiceTelemetry>>('telemetries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GenericServiceTelemetry>(guardedValue, (value) => GenericServiceTelemetry.fromMap((value as Map).cast<String, dynamic>())); });
-    userLabels = registerOutput<Map<String, String>?>('userLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    telemetries = registerOutput<List<GenericServiceTelemetry>>(
+      'telemetries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, GenericServiceTelemetry.fromMap),
+      ),
+    );
+    userLabels = registerOutput<Map<String, String>?>(
+      'userLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [GenericService] resource.
@@ -323,13 +365,30 @@ class GenericService extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    basicService = registerOutput<GenericServiceBasicService?>('basicService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GenericServiceBasicService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    basicService = registerOutput<GenericServiceBasicService?>(
+      'basicService',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GenericServiceBasicService.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
-    telemetries = registerOutput<List<GenericServiceTelemetry>>('telemetries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GenericServiceTelemetry>(guardedValue, (value) => GenericServiceTelemetry.fromMap((value as Map).cast<String, dynamic>())); });
-    userLabels = registerOutput<Map<String, String>?>('userLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    telemetries = registerOutput<List<GenericServiceTelemetry>>(
+      'telemetries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, GenericServiceTelemetry.fromMap),
+      ),
+    );
+    userLabels = registerOutput<Map<String, String>?>(
+      'userLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationMembers.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_organization_members_args_doc}
-class GetOrganizationMembersArgs {
+class const GetOrganizationMembersArgs({
   /// The name of the Pulumi organization.
-  final pulumi.Input<String> organizationName;
-
-  /// Creates a new [GetOrganizationMembersArgs].
-  /// [organizationName] The name of the Pulumi organization.
-  const GetOrganizationMembersArgs({
-    required this.organizationName,
-  });
-
+  required final pulumi.Input<String> organizationName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organizationName': organizationName,
-    };
+    return <String, dynamic>{'organizationName': organizationName};
   }
 
-  factory GetOrganizationMembersArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationMembersArgs(
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

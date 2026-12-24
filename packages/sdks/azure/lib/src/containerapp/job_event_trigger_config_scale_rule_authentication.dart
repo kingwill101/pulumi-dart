@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobEventTriggerConfigScaleRuleAuthentication {
+class const JobEventTriggerConfigScaleRuleAuthentication({
   /// Name of the secret from which to pull the auth params.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// Trigger Parameter that uses the secret.
-  final pulumi.Input<String> triggerParameter;
-
-  /// Creates a new [JobEventTriggerConfigScaleRuleAuthentication].
-  /// [secretName] Name of the secret from which to pull the auth params.
-  /// [triggerParameter] Trigger Parameter that uses the secret.
-  const JobEventTriggerConfigScaleRuleAuthentication({
-    required this.secretName,
-    required this.triggerParameter,
-  });
-
+  required final pulumi.Input<String> triggerParameter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretName': secretName,
@@ -23,10 +16,13 @@ class JobEventTriggerConfigScaleRuleAuthentication {
     };
   }
 
-  factory JobEventTriggerConfigScaleRuleAuthentication.fromMap(Map<String, dynamic> map) {
-    return JobEventTriggerConfigScaleRuleAuthentication(
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      triggerParameter: pulumi.Input.fromValue(map['triggerParameter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      triggerParameter: pulumi.decodeInput(
+        map['triggerParameter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

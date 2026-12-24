@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage {
+class const GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage({
   /// A list of image aliases.
-  final pulumi.Input<List<String>> aliases;
+  required final pulumi.Input<List<String>> aliases,
+
   /// The percentage of the buffer allocated to this image.
-  final pulumi.Input<String> buffer;
+  required final pulumi.Input<String> buffer,
+
   /// The resource id of the image.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The image name from a well-known set of images made available to customers.
-  final pulumi.Input<String> wellKnownImageName;
-
-  /// Creates a new [GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage].
-  /// [aliases] A list of image aliases.
-  /// [buffer] The percentage of the buffer allocated to this image.
-  /// [id] The resource id of the image.
-  /// [wellKnownImageName] The image name from a well-known set of images made available to customers.
-  const GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage({
-    required this.aliases,
-    required this.buffer,
-    required this.id,
-    required this.wellKnownImageName,
-  });
-
+  required final pulumi.Input<String> wellKnownImageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aliases': aliases,
@@ -33,12 +24,18 @@ class GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage {
     };
   }
 
-  factory GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage.fromMap(Map<String, dynamic> map) {
-    return GetManagedDevOpsPoolVirtualMachineScaleSetFabricImage(
-      aliases: pulumi.Input.fromValue((map['aliases'] as List).cast<String>()),
-      buffer: pulumi.Input.fromValue(map['buffer'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      wellKnownImageName: pulumi.Input.fromValue(map['wellKnownImageName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliases: pulumi.decodeInput(
+        map['aliases'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      buffer: pulumi.decodeInput(map['buffer'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      wellKnownImageName: pulumi.decodeInput(
+        map['wellKnownImageName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

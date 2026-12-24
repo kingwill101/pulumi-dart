@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_route_args.dart';
 import 'static_route_scope.dart';
 import 'static_route_state.dart';
@@ -194,20 +195,28 @@ import 'static_route_state.dart';
 class StaticRoute extends pulumi.CustomResource {
   /// Identifier
   late final pulumi.Output<String> accountId;
+
   /// When the route was created.
   late final pulumi.Output<String> createdOn;
+
   /// An optional human provided description of the static route.
   late final pulumi.Output<String> description;
+
   /// When the route was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The next-hop IP Address for the static route.
   late final pulumi.Output<String> nexthop;
+
   /// IP Prefix in Classless Inter-Domain Routing format.
   late final pulumi.Output<String> prefix;
+
   /// Priority of the static route.
   late final pulumi.Output<int> priority;
+
   /// Used only for ECMP routes.
   late final pulumi.Output<StaticRouteScope?> scope;
+
   /// Optional weight of the ECMP scope - if provided.
   late final pulumi.Output<int?> weight;
 
@@ -220,11 +229,11 @@ class StaticRoute extends pulumi.CustomResource {
     StaticRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/staticRoute:StaticRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/staticRoute:StaticRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
@@ -232,7 +241,11 @@ class StaticRoute extends pulumi.CustomResource {
     nexthop = registerOutput<String>('nexthop');
     prefix = registerOutput<String>('prefix');
     priority = registerOutput<int>('priority');
-    scope = registerOutput<StaticRouteScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StaticRouteScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<StaticRouteScope?>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StaticRouteScope.fromMap),
+    );
     weight = registerOutput<int?>('weight');
   }
 
@@ -255,11 +268,11 @@ class StaticRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/staticRoute:StaticRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/staticRoute:StaticRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
@@ -267,7 +280,11 @@ class StaticRoute extends pulumi.CustomResource {
     nexthop = registerOutput<String>('nexthop');
     prefix = registerOutput<String>('prefix');
     priority = registerOutput<int>('priority');
-    scope = registerOutput<StaticRouteScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StaticRouteScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<StaticRouteScope?>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StaticRouteScope.fromMap),
+    );
     weight = registerOutput<int?>('weight');
   }
 
@@ -287,7 +304,11 @@ class StaticRoute extends pulumi.CustomResource {
     nexthop = registerOutput<String>('nexthop');
     prefix = registerOutput<String>('prefix');
     priority = registerOutput<int>('priority');
-    scope = registerOutput<StaticRouteScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StaticRouteScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<StaticRouteScope?>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StaticRouteScope.fromMap),
+    );
     weight = registerOutput<int?>('weight');
   }
 }

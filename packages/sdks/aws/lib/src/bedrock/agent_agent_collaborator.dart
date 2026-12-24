@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_collaborator_agent_descriptor.dart';
 import 'agent_agent_collaborator_args.dart';
 import 'agent_agent_collaborator_state.dart';
@@ -806,23 +807,32 @@ import 'agent_agent_collaborator_timeouts.dart';
 /// ```
 class AgentAgentCollaborator extends pulumi.CustomResource {
   /// Agent descriptor for the agent collaborator. See `agentDescriptor` Block for details.
-  late final pulumi.Output<AgentAgentCollaboratorAgentDescriptor> agentDescriptor;
+  late final pulumi.Output<AgentAgentCollaboratorAgentDescriptor>
+  agentDescriptor;
+
   /// ID of the agent to associate the collaborator with.
   late final pulumi.Output<String> agentId;
+
   /// Version of the agent to associate the collaborator with. Defaults to `DRAFT`.
   late final pulumi.Output<String> agentVersion;
+
   /// Instruction to give the collaborator.
   late final pulumi.Output<String> collaborationInstruction;
+
   /// ID of the Agent Collaborator.
   late final pulumi.Output<String> collaboratorId;
+
   /// Name of this collaborator.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> collaboratorName;
+
   /// Whether to prepare the agent after creation or modification. Defaults to `true`.
   late final pulumi.Output<bool> prepareAgent;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configure relaying the history to the collaborator.
   late final pulumi.Output<String> relayConversationHistory;
   late final pulumi.Output<AgentAgentCollaboratorTimeouts?> timeouts;
@@ -836,21 +846,37 @@ class AgentAgentCollaborator extends pulumi.CustomResource {
     AgentAgentCollaboratorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentCollaborator:AgentAgentCollaborator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    agentDescriptor = registerOutput<AgentAgentCollaboratorAgentDescriptor>('agentDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentCollaboratorAgentDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentAgentCollaborator:AgentAgentCollaborator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    agentDescriptor = registerOutput<AgentAgentCollaboratorAgentDescriptor>(
+      'agentDescriptor',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentCollaboratorAgentDescriptor.fromMap,
+      ),
+    );
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
-    collaborationInstruction = registerOutput<String>('collaborationInstruction');
+    collaborationInstruction = registerOutput<String>(
+      'collaborationInstruction',
+    );
     collaboratorId = registerOutput<String>('collaboratorId');
     collaboratorName = registerOutput<String>('collaboratorName');
     prepareAgent = registerOutput<bool>('prepareAgent');
     region = registerOutput<String>('region');
-    relayConversationHistory = registerOutput<String>('relayConversationHistory');
-    timeouts = registerOutput<AgentAgentCollaboratorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentCollaboratorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    relayConversationHistory = registerOutput<String>(
+      'relayConversationHistory',
+    );
+    timeouts = registerOutput<AgentAgentCollaboratorTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentCollaboratorTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentAgentCollaborator] resource's state with the given [name] and [id].
@@ -872,21 +898,37 @@ class AgentAgentCollaborator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentCollaborator:AgentAgentCollaborator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentDescriptor = registerOutput<AgentAgentCollaboratorAgentDescriptor>('agentDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentCollaboratorAgentDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentAgentCollaborator:AgentAgentCollaborator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentDescriptor = registerOutput<AgentAgentCollaboratorAgentDescriptor>(
+      'agentDescriptor',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentCollaboratorAgentDescriptor.fromMap,
+      ),
+    );
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
-    collaborationInstruction = registerOutput<String>('collaborationInstruction');
+    collaborationInstruction = registerOutput<String>(
+      'collaborationInstruction',
+    );
     collaboratorId = registerOutput<String>('collaboratorId');
     collaboratorName = registerOutput<String>('collaboratorName');
     prepareAgent = registerOutput<bool>('prepareAgent');
     region = registerOutput<String>('region');
-    relayConversationHistory = registerOutput<String>('relayConversationHistory');
-    timeouts = registerOutput<AgentAgentCollaboratorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentCollaboratorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    relayConversationHistory = registerOutput<String>(
+      'relayConversationHistory',
+    );
+    timeouts = registerOutput<AgentAgentCollaboratorTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentCollaboratorTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentAgentCollaborator] resource.
@@ -898,15 +940,31 @@ class AgentAgentCollaborator extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    agentDescriptor = registerOutput<AgentAgentCollaboratorAgentDescriptor>('agentDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentCollaboratorAgentDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentDescriptor = registerOutput<AgentAgentCollaboratorAgentDescriptor>(
+      'agentDescriptor',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentCollaboratorAgentDescriptor.fromMap,
+      ),
+    );
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
-    collaborationInstruction = registerOutput<String>('collaborationInstruction');
+    collaborationInstruction = registerOutput<String>(
+      'collaborationInstruction',
+    );
     collaboratorId = registerOutput<String>('collaboratorId');
     collaboratorName = registerOutput<String>('collaboratorName');
     prepareAgent = registerOutput<bool>('prepareAgent');
     region = registerOutput<String>('region');
-    relayConversationHistory = registerOutput<String>('relayConversationHistory');
-    timeouts = registerOutput<AgentAgentCollaboratorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentCollaboratorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    relayConversationHistory = registerOutput<String>(
+      'relayConversationHistory',
+    );
+    timeouts = registerOutput<AgentAgentCollaboratorTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentCollaboratorTimeouts.fromMap,
+      ),
+    );
   }
 }

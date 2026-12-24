@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_app_push_receiver_response.dart';
 import 'email_receiver_response.dart';
 import 'sms_receiver_response.dart';
@@ -523,30 +524,44 @@ import 'webhook_receiver_tenant_action_group_response.dart';
 class TenantActionGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The list of AzureAppPush receivers that are part of this tenant action group.
-  late final pulumi.Output<List<AzureAppPushReceiverResponse>?> azureAppPushReceivers;
+  late final pulumi.Output<List<AzureAppPushReceiverResponse>?>
+  azureAppPushReceivers;
+
   /// The list of email receivers that are part of this tenant action group.
   late final pulumi.Output<List<EmailReceiverResponse>?> emailReceivers;
+
   /// Indicates whether this tenant action group is enabled. If a tenant action group is not enabled, then none of its receivers will receive communications.
   late final pulumi.Output<bool> enabled;
+
   /// The short name of the action group. This will be used in SMS messages.
   late final pulumi.Output<String> groupShortName;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The list of SMS receivers that are part of this tenant action group.
   late final pulumi.Output<List<SmsReceiverResponse>?> smsReceivers;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The list of voice receivers that are part of this tenant action group.
   late final pulumi.Output<List<VoiceReceiverResponse>?> voiceReceivers;
+
   /// The list of webhook receivers that are part of this tenant action group.
-  late final pulumi.Output<List<WebhookReceiverTenantActionGroupResponse>?> webhookReceivers;
+  late final pulumi.Output<List<WebhookReceiverTenantActionGroupResponse>?>
+  webhookReceivers;
 
   /// Creates a new [TenantActionGroup].
   /// [name] The Pulumi resource name.
@@ -557,24 +572,73 @@ class TenantActionGroup extends pulumi.CustomResource {
     TenantActionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:monitor:TenantActionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:monitor:TenantActionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    azureAppPushReceivers = registerOutput<List<AzureAppPushReceiverResponse>?>('azureAppPushReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureAppPushReceiverResponse>(guardedValue, (value) => AzureAppPushReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    emailReceivers = registerOutput<List<EmailReceiverResponse>?>('emailReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailReceiverResponse>(guardedValue, (value) => EmailReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    azureAppPushReceivers = registerOutput<List<AzureAppPushReceiverResponse>?>(
+      'azureAppPushReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AzureAppPushReceiverResponse.fromMap,
+        ),
+      ),
+    );
+    emailReceivers = registerOutput<List<EmailReceiverResponse>?>(
+      'emailReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailReceiverResponse.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
     groupShortName = registerOutput<String>('groupShortName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    smsReceivers = registerOutput<List<SmsReceiverResponse>?>('smsReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SmsReceiverResponse>(guardedValue, (value) => SmsReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    smsReceivers = registerOutput<List<SmsReceiverResponse>?>(
+      'smsReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SmsReceiverResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    voiceReceivers = registerOutput<List<VoiceReceiverResponse>?>('voiceReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceReceiverResponse>(guardedValue, (value) => VoiceReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookReceivers = registerOutput<List<WebhookReceiverTenantActionGroupResponse>?>('webhookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebhookReceiverTenantActionGroupResponse>(guardedValue, (value) => WebhookReceiverTenantActionGroupResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    voiceReceivers = registerOutput<List<VoiceReceiverResponse>?>(
+      'voiceReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VoiceReceiverResponse.fromMap),
+      ),
+    );
+    webhookReceivers =
+        registerOutput<List<WebhookReceiverTenantActionGroupResponse>?>(
+          'webhookReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebhookReceiverTenantActionGroupResponse.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [TenantActionGroup] resource.
@@ -587,17 +651,66 @@ class TenantActionGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    azureAppPushReceivers = registerOutput<List<AzureAppPushReceiverResponse>?>('azureAppPushReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AzureAppPushReceiverResponse>(guardedValue, (value) => AzureAppPushReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    emailReceivers = registerOutput<List<EmailReceiverResponse>?>('emailReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailReceiverResponse>(guardedValue, (value) => EmailReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    azureAppPushReceivers = registerOutput<List<AzureAppPushReceiverResponse>?>(
+      'azureAppPushReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AzureAppPushReceiverResponse.fromMap,
+        ),
+      ),
+    );
+    emailReceivers = registerOutput<List<EmailReceiverResponse>?>(
+      'emailReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailReceiverResponse.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
     groupShortName = registerOutput<String>('groupShortName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    smsReceivers = registerOutput<List<SmsReceiverResponse>?>('smsReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SmsReceiverResponse>(guardedValue, (value) => SmsReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    smsReceivers = registerOutput<List<SmsReceiverResponse>?>(
+      'smsReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SmsReceiverResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    voiceReceivers = registerOutput<List<VoiceReceiverResponse>?>('voiceReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceReceiverResponse>(guardedValue, (value) => VoiceReceiverResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookReceivers = registerOutput<List<WebhookReceiverTenantActionGroupResponse>?>('webhookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebhookReceiverTenantActionGroupResponse>(guardedValue, (value) => WebhookReceiverTenantActionGroupResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    voiceReceivers = registerOutput<List<VoiceReceiverResponse>?>(
+      'voiceReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VoiceReceiverResponse.fromMap),
+      ),
+    );
+    webhookReceivers =
+        registerOutput<List<WebhookReceiverTenantActionGroupResponse>?>(
+          'webhookReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebhookReceiverTenantActionGroupResponse.fromMap,
+            ),
+          ),
+        );
   }
 }

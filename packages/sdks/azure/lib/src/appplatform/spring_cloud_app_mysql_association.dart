@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_app_mysql_association_args.dart';
 import 'spring_cloud_app_mysql_association_state.dart';
 
@@ -429,14 +430,19 @@ import 'spring_cloud_app_mysql_association_state.dart';
 class SpringCloudAppMysqlAssociation extends pulumi.CustomResource {
   /// Specifies the name of the MySQL Database which the Spring Cloud App should be associated with.
   late final pulumi.Output<String> databaseName;
+
   /// Specifies the ID of the MySQL Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> mysqlServerId;
+
   /// Specifies the name of the Spring Cloud Application Association. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the password which should be used when connecting to the MySQL Database from the Spring Cloud App.
   late final pulumi.Output<String> password;
+
   /// Specifies the ID of the Spring Cloud Application where this Association is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> springCloudAppId;
+
   /// Specifies the username which should be used when connecting to the MySQL Database from the Spring Cloud App.
   late final pulumi.Output<String> username;
 
@@ -449,12 +455,12 @@ class SpringCloudAppMysqlAssociation extends pulumi.CustomResource {
     SpringCloudAppMysqlAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudAppMysqlAssociation:SpringCloudAppMysqlAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:appplatform/springCloudAppMysqlAssociation:SpringCloudAppMysqlAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     databaseName = registerOutput<String>('databaseName');
     mysqlServerId = registerOutput<String>('mysqlServerId');
     this.name = registerOutput<String>('name');
@@ -482,11 +488,11 @@ class SpringCloudAppMysqlAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudAppMysqlAssociation:SpringCloudAppMysqlAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appplatform/springCloudAppMysqlAssociation:SpringCloudAppMysqlAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     databaseName = registerOutput<String>('databaseName');
     mysqlServerId = registerOutput<String>('mysqlServerId');
     this.name = registerOutput<String>('name');
@@ -502,12 +508,12 @@ class SpringCloudAppMysqlAssociation extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     databaseName = registerOutput<String>('databaseName');
     mysqlServerId = registerOutput<String>('mysqlServerId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     springCloudAppId = registerOutput<String>('springCloudAppId');
     username = registerOutput<String>('username');

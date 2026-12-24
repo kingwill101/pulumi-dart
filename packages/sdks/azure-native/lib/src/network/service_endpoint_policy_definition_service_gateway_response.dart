@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service Endpoint policy definitions.
-class ServiceEndpointPolicyDefinitionServiceGatewayResponse {
+class const ServiceEndpointPolicyDefinitionServiceGatewayResponse({
   /// A description for this rule. Restricted to 140 chars.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Name of the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The provisioning state of the service endpoint policy definition resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Service endpoint name.
-  final pulumi.Input<String?>? service;
+  final pulumi.Input<String?>? service,
+
   /// A list of service resources.
-  final pulumi.Input<List<String>?>? serviceResources;
+  final pulumi.Input<List<String>?>? serviceResources,
+
   /// Resource type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ServiceEndpointPolicyDefinitionServiceGatewayResponse].
-  /// [description] A description for this rule. Restricted to 140 chars.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Resource ID.
-  /// [name] Name of the resource.
-  /// [provisioningState] The provisioning state of the service endpoint policy definition resource.
-  /// [service] Service endpoint name.
-  /// [serviceResources] A list of service resources.
-  /// [type] Resource type.
-  const ServiceEndpointPolicyDefinitionServiceGatewayResponse({
-    this.description,
-    required this.etag,
-    this.id,
-    this.name,
-    required this.provisioningState,
-    this.service,
-    this.serviceResources,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -54,16 +41,25 @@ class ServiceEndpointPolicyDefinitionServiceGatewayResponse {
     };
   }
 
-  factory ServiceEndpointPolicyDefinitionServiceGatewayResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceEndpointPolicyDefinitionServiceGatewayResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceResources: (() { final guardedValue = map['serviceResources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      service: pulumi.decodeOptionalInput(map['service'], pulumi.decodeString),
+      serviceResources: pulumi.decodeOptionalInput(
+        map['serviceResources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

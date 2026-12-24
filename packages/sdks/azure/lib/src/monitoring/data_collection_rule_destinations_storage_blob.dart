@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataCollectionRuleDestinationsStorageBlob {
+class const DataCollectionRuleDestinationsStorageBlob({
   /// The Storage Container name.
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// The name which should be used for this destination. This name should be unique across all destinations regardless of type within the Data Collection Rule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource ID of the Storage Account.
-  final pulumi.Input<String> storageAccountId;
-
-  /// Creates a new [DataCollectionRuleDestinationsStorageBlob].
-  /// [containerName] The Storage Container name.
-  /// [name] The name which should be used for this destination. This name should be unique across all destinations regardless of type within the Data Collection Rule.
-  /// [storageAccountId] The resource ID of the Storage Account.
-  const DataCollectionRuleDestinationsStorageBlob({
-    required this.containerName,
-    required this.name,
-    required this.storageAccountId,
-  });
-
+  required final pulumi.Input<String> storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': containerName,
@@ -28,11 +20,17 @@ class DataCollectionRuleDestinationsStorageBlob {
     };
   }
 
-  factory DataCollectionRuleDestinationsStorageBlob.fromMap(Map<String, dynamic> map) {
-    return DataCollectionRuleDestinationsStorageBlob(
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

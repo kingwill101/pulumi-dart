@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subnetwork_args.dart';
 import 'subnetwork_log_config.dart';
 import 'subnetwork_params.dart';
@@ -2614,8 +2615,10 @@ class Subnetwork extends pulumi.CustomResource {
   /// Setting this field to true will allow these packets to match dynamic routes injected
   /// via BGP even if their destinations match existing subnet ranges.
   late final pulumi.Output<bool> allowSubnetCidrRoutesOverlap;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2623,27 +2626,34 @@ class Subnetwork extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when
   /// you create the resource. This field can be set only at resource
   /// creation time.
   late final pulumi.Output<String?> description;
+
   /// The range of external IPv6 addresses that are owned by this subnetwork. It's immutable and can only be
   /// specified during creation or the first time the subnet is updated into IPV4_IPV6 dual stack. Changing this
   /// field at any other time forces recreation of the subnetwork.
   late final pulumi.Output<String> externalIpv6Prefix;
+
   /// Fingerprint of this resource. This field is used internally during updates of this resource.
   late final pulumi.Output<String> fingerprint;
+
   /// The gateway address for default routes to reach destination addresses
   /// outside this subnetwork.
   late final pulumi.Output<String> gatewayAddress;
+
   /// The internal IPv6 address range that is assigned to this subnetwork.
   late final pulumi.Output<String> internalIpv6Prefix;
+
   /// The range of internal addresses that are owned by this subnetwork.
   /// Provide this property when you create the subnetwork. For example,
   /// 10.0.0.0/8 or 192.168.0.0/16. Ranges must be unique and
   /// non-overlapping within a network. Only IPv4 is supported.
   /// Field is optional when `reservedInternalRange` is defined, otherwise required.
   late final pulumi.Output<String> ipCidrRange;
+
   /// Resource reference of a PublicDelegatedPrefix. The PDP must be a sub-PDP
   /// in EXTERNAL_IPV6_SUBNETWORK_CREATION or INTERNAL_IPV6_SUBNETWORK_CREATION
   /// mode. It's immutable and can only be specified during creation or the first
@@ -2657,25 +2667,30 @@ class Subnetwork extends pulumi.CustomResource {
   /// * `projects/{{projectId}}/regions/region/publicDelegatedPrefixes/{{sub-pdp-name}}`
   /// * `regions/{{region}}/publicDelegatedPrefixes/{{sub-pdp-name}}`
   late final pulumi.Output<String?> ipCollection;
+
   /// The access type of IPv6 address this subnet holds. It's immutable and can only be specified during creation
   /// or the first time the subnet is updated into IPV4_IPV6 dual stack. If the ipv6Type is EXTERNAL then this subnet
   /// cannot enable direct path. Changing this field at any other time forces recreation of the subnetwork.
   /// Possible values are: `EXTERNAL`, `INTERNAL`.
   late final pulumi.Output<String?> ipv6AccessType;
+
   /// The range of internal IPv6 addresses that are owned by this subnetwork.
   late final pulumi.Output<String> ipv6CidrRange;
+
   /// Possible endpoints of this subnetwork. It can be one of the following:
   /// * VM_ONLY: The subnetwork can be used for creating instances and IPv6 addresses with VM endpoint type. Such a subnetwork
   /// gets external IPv6 ranges from a public delegated prefix and cannot be used to create NetLb.
   /// * VM_AND_FR: The subnetwork can be used for creating both VM instances and Forwarding Rules. It can also be used to reserve
   /// IPv6 addresses with both VM and FR endpoint types. Such a subnetwork gets its IPv6 range from Google IP Pool directly.
   late final pulumi.Output<String> ipv6GceEndpoint;
+
   /// This field denotes the VPC flow logging options for this subnetwork. If
   /// logging is enabled, logs are exported to Cloud Logging. Flow logging
   /// isn't supported if the subnet `purpose` field is set to subnetwork is
   /// `REGIONAL_MANAGED_PROXY` or `GLOBAL_MANAGED_PROXY`.
   /// Structure is documented below.
   late final pulumi.Output<SubnetworkLogConfig?> logConfig;
+
   /// The name of the resource, provided by the client when initially
   /// creating the resource. The name must be 1-63 characters long, and
   /// comply with RFC1035. Specifically, the name must be 1-63 characters
@@ -2684,20 +2699,26 @@ class Subnetwork extends pulumi.CustomResource {
   /// following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The network this subnet belongs to.
   /// Only networks that are in the distributed mode can have subnetworks.
   late final pulumi.Output<String> network;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<SubnetworkParams?> params;
+
   /// When enabled, VMs in this subnetwork without external IP addresses can
   /// access Google APIs and services by using Private Google Access.
   late final pulumi.Output<bool> privateIpGoogleAccess;
+
   /// The private IPv6 google access type for the VMs in this subnet.
   late final pulumi.Output<String> privateIpv6GoogleAccess;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The purpose of the resource. This field can be either `PRIVATE`, `REGIONAL_MANAGED_PROXY`, `GLOBAL_MANAGED_PROXY`, `PRIVATE_SERVICE_CONNECT`, `PEER_MIGRATION`, `PRIVATE_NAT`(Beta) or `CUSTOM_HARDWARE_LINK`(Beta).
   /// A subnet with purpose set to `REGIONAL_MANAGED_PROXY` is a user-created subnetwork that is reserved for regional Envoy-based load balancers.
   /// A subnetwork in a given region with purpose set to `GLOBAL_MANAGED_PROXY` is a proxy-only subnet and is shared between all the cross-regional Envoy-based load balancers.
@@ -2708,14 +2729,18 @@ class Subnetwork extends pulumi.CustomResource {
   /// Note that `REGIONAL_MANAGED_PROXY` is the preferred setting for all regional Envoy load balancers.
   /// If unspecified, the purpose defaults to `PRIVATE`.
   late final pulumi.Output<String> purpose;
+
   /// The GCP region for this subnetwork.
   late final pulumi.Output<String> region;
+
   /// The ID of the reserved internal range. Must be prefixed with `networkconnectivity.googleapis.com`
   /// E.g. `networkconnectivity.googleapis.com/projects/{project}/locations/global/internalRanges/{rangeId}`
   late final pulumi.Output<String?> reservedInternalRange;
+
   /// 'Configures subnet mask resolution for this subnetwork.'
   /// Possible values are: `ARP_ALL_RANGES`, `ARP_PRIMARY_RANGE`, `ARP_BROADCAST_PRIMARY_RANGE`, `ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING`.
   late final pulumi.Output<String?> resolveSubnetMask;
+
   /// The role of subnetwork.
   /// Currently, this field is only used when `purpose` is `REGIONAL_MANAGED_PROXY` or `GLOBAL_MANAGED_PROXY`.
   /// The value can be set to `ACTIVE` or `BACKUP`.
@@ -2723,14 +2748,17 @@ class Subnetwork extends pulumi.CustomResource {
   /// A `BACKUP` subnetwork is one that is ready to be promoted to `ACTIVE` or is currently draining.
   /// Possible values are: `ACTIVE`, `BACKUP`.
   late final pulumi.Output<String?> role;
+
   /// An array of configurations for secondary IP ranges for VM instances
   /// contained in this subnetwork. The primary IP of such VM must belong
   /// to the primary ipCidrRange of the subnetwork. The alias IPs may belong
   /// to either primary or secondary ranges.
   /// Structure is documented below.
   late final pulumi.Output<List<SubnetworkSecondaryIpRange>> secondaryIpRanges;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Controls the removal behavior of secondary_ip_range.
   /// When false, removing secondaryIpRange from config will not produce a diff as
   /// the provider will default to the API's value.
@@ -2738,15 +2766,18 @@ class Subnetwork extends pulumi.CustomResource {
   /// empty list of secondary IP ranges to the API.
   /// Defaults to false.
   late final pulumi.Output<bool?> sendSecondaryIpRangeIfEmpty;
+
   /// The stack type for this subnet to identify whether the IPv6 feature is enabled or not.
   /// If not specified IPV4_ONLY will be used.
   /// Possible values are: `IPV4_ONLY`, `IPV4_IPV6`, `IPV6_ONLY`.
   late final pulumi.Output<String> stackType;
+
   /// 'The state of the subnetwork, which can be one of the following values:
   /// READY: Subnetwork is created and ready to use DRAINING: only applicable to subnetworks that have the purpose
   /// set to INTERNAL_HTTPS_LOAD_BALANCER and indicates that connections to the load balancer are being drained.
   /// A subnetwork that is draining cannot be used or modified until it reaches a status of READY'
   late final pulumi.Output<String> state;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> subnetworkId;
 
@@ -2759,12 +2790,14 @@ class Subnetwork extends pulumi.CustomResource {
     SubnetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/subnetwork:Subnetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allowSubnetCidrRoutesOverlap = registerOutput<bool>('allowSubnetCidrRoutesOverlap');
+         'gcp:compute/subnetwork:Subnetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    allowSubnetCidrRoutesOverlap = registerOutput<bool>(
+      'allowSubnetCidrRoutesOverlap',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2777,10 +2810,18 @@ class Subnetwork extends pulumi.CustomResource {
     ipv6AccessType = registerOutput<String?>('ipv6AccessType');
     ipv6CidrRange = registerOutput<String>('ipv6CidrRange');
     ipv6GceEndpoint = registerOutput<String>('ipv6GceEndpoint');
-    logConfig = registerOutput<SubnetworkLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetworkLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<SubnetworkLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetworkLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<SubnetworkParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetworkParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<SubnetworkParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetworkParams.fromMap),
+    );
     privateIpGoogleAccess = registerOutput<bool>('privateIpGoogleAccess');
     privateIpv6GoogleAccess = registerOutput<String>('privateIpv6GoogleAccess');
     project = registerOutput<String>('project');
@@ -2789,9 +2830,18 @@ class Subnetwork extends pulumi.CustomResource {
     reservedInternalRange = registerOutput<String?>('reservedInternalRange');
     resolveSubnetMask = registerOutput<String?>('resolveSubnetMask');
     role = registerOutput<String?>('role');
-    secondaryIpRanges = registerOutput<List<SubnetworkSecondaryIpRange>>('secondaryIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetworkSecondaryIpRange>(guardedValue, (value) => SubnetworkSecondaryIpRange.fromMap((value as Map).cast<String, dynamic>())); });
+    secondaryIpRanges = registerOutput<List<SubnetworkSecondaryIpRange>>(
+      'secondaryIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubnetworkSecondaryIpRange.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
-    sendSecondaryIpRangeIfEmpty = registerOutput<bool?>('sendSecondaryIpRangeIfEmpty');
+    sendSecondaryIpRangeIfEmpty = registerOutput<bool?>(
+      'sendSecondaryIpRangeIfEmpty',
+    );
     stackType = registerOutput<String>('stackType');
     state = registerOutput<String>('state');
     subnetworkId = registerOutput<int>('subnetworkId');
@@ -2816,12 +2866,14 @@ class Subnetwork extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/subnetwork:Subnetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowSubnetCidrRoutesOverlap = registerOutput<bool>('allowSubnetCidrRoutesOverlap');
+         'gcp:compute/subnetwork:Subnetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowSubnetCidrRoutesOverlap = registerOutput<bool>(
+      'allowSubnetCidrRoutesOverlap',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2834,10 +2886,18 @@ class Subnetwork extends pulumi.CustomResource {
     ipv6AccessType = registerOutput<String?>('ipv6AccessType');
     ipv6CidrRange = registerOutput<String>('ipv6CidrRange');
     ipv6GceEndpoint = registerOutput<String>('ipv6GceEndpoint');
-    logConfig = registerOutput<SubnetworkLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetworkLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<SubnetworkLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetworkLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<SubnetworkParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetworkParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<SubnetworkParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetworkParams.fromMap),
+    );
     privateIpGoogleAccess = registerOutput<bool>('privateIpGoogleAccess');
     privateIpv6GoogleAccess = registerOutput<String>('privateIpv6GoogleAccess');
     project = registerOutput<String>('project');
@@ -2846,9 +2906,18 @@ class Subnetwork extends pulumi.CustomResource {
     reservedInternalRange = registerOutput<String?>('reservedInternalRange');
     resolveSubnetMask = registerOutput<String?>('resolveSubnetMask');
     role = registerOutput<String?>('role');
-    secondaryIpRanges = registerOutput<List<SubnetworkSecondaryIpRange>>('secondaryIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetworkSecondaryIpRange>(guardedValue, (value) => SubnetworkSecondaryIpRange.fromMap((value as Map).cast<String, dynamic>())); });
+    secondaryIpRanges = registerOutput<List<SubnetworkSecondaryIpRange>>(
+      'secondaryIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubnetworkSecondaryIpRange.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
-    sendSecondaryIpRangeIfEmpty = registerOutput<bool?>('sendSecondaryIpRangeIfEmpty');
+    sendSecondaryIpRangeIfEmpty = registerOutput<bool?>(
+      'sendSecondaryIpRangeIfEmpty',
+    );
     stackType = registerOutput<String>('stackType');
     this.state = registerOutput<String>('state');
     subnetworkId = registerOutput<int>('subnetworkId');
@@ -2863,7 +2932,9 @@ class Subnetwork extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowSubnetCidrRoutesOverlap = registerOutput<bool>('allowSubnetCidrRoutesOverlap');
+    allowSubnetCidrRoutesOverlap = registerOutput<bool>(
+      'allowSubnetCidrRoutesOverlap',
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2876,10 +2947,18 @@ class Subnetwork extends pulumi.CustomResource {
     ipv6AccessType = registerOutput<String?>('ipv6AccessType');
     ipv6CidrRange = registerOutput<String>('ipv6CidrRange');
     ipv6GceEndpoint = registerOutput<String>('ipv6GceEndpoint');
-    logConfig = registerOutput<SubnetworkLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetworkLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    logConfig = registerOutput<SubnetworkLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetworkLogConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<SubnetworkParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetworkParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<SubnetworkParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetworkParams.fromMap),
+    );
     privateIpGoogleAccess = registerOutput<bool>('privateIpGoogleAccess');
     privateIpv6GoogleAccess = registerOutput<String>('privateIpv6GoogleAccess');
     project = registerOutput<String>('project');
@@ -2888,9 +2967,18 @@ class Subnetwork extends pulumi.CustomResource {
     reservedInternalRange = registerOutput<String?>('reservedInternalRange');
     resolveSubnetMask = registerOutput<String?>('resolveSubnetMask');
     role = registerOutput<String?>('role');
-    secondaryIpRanges = registerOutput<List<SubnetworkSecondaryIpRange>>('secondaryIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetworkSecondaryIpRange>(guardedValue, (value) => SubnetworkSecondaryIpRange.fromMap((value as Map).cast<String, dynamic>())); });
+    secondaryIpRanges = registerOutput<List<SubnetworkSecondaryIpRange>>(
+      'secondaryIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SubnetworkSecondaryIpRange.fromMap),
+      ),
+    );
     selfLink = registerOutput<String>('selfLink');
-    sendSecondaryIpRangeIfEmpty = registerOutput<bool?>('sendSecondaryIpRangeIfEmpty');
+    sendSecondaryIpRangeIfEmpty = registerOutput<bool?>(
+      'sendSecondaryIpRangeIfEmpty',
+    );
     stackType = registerOutput<String>('stackType');
     state = registerOutput<String>('state');
     subnetworkId = registerOutput<int>('subnetworkId');

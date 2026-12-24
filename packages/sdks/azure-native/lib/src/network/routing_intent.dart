@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'routing_intent_args.dart';
 import 'routing_policy_response.dart';
 
@@ -247,14 +248,19 @@ import 'routing_policy_response.dart';
 class RoutingIntent extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// The provisioning state of the RoutingIntent resource.
   late final pulumi.Output<String> provisioningState;
+
   /// List of routing policies.
   late final pulumi.Output<List<RoutingPolicyResponse>?> routingPolicies;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -267,16 +273,23 @@ class RoutingIntent extends pulumi.CustomResource {
     RoutingIntentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:RoutingIntent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:RoutingIntent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String?>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    routingPolicies = registerOutput<List<RoutingPolicyResponse>?>('routingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingPolicyResponse>(guardedValue, (value) => RoutingPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    routingPolicies = registerOutput<List<RoutingPolicyResponse>?>(
+      'routingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingPolicyResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -291,9 +304,16 @@ class RoutingIntent extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    routingPolicies = registerOutput<List<RoutingPolicyResponse>?>('routingPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingPolicyResponse>(guardedValue, (value) => RoutingPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    routingPolicies = registerOutput<List<RoutingPolicyResponse>?>(
+      'routingPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RoutingPolicyResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Bgp configuration of cache node
-class BgpConfiguration {
+class const BgpConfiguration({
   /// Asn to ip address mapping
-  final pulumi.Input<String?>? asnToIpAddressMapping;
-
-  /// Creates a new [BgpConfiguration].
-  /// [asnToIpAddressMapping] Asn to ip address mapping
-  const BgpConfiguration({
-    this.asnToIpAddressMapping,
-  });
-
+  final pulumi.Input<String?>? asnToIpAddressMapping,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'asnToIpAddressMapping': ?asnToIpAddressMapping,
-    };
+    return <String, dynamic>{'asnToIpAddressMapping': ?asnToIpAddressMapping};
   }
 
-  factory BgpConfiguration.fromMap(Map<String, dynamic> map) {
-    return BgpConfiguration(
-      asnToIpAddressMapping: (() { final guardedValue = map['asnToIpAddressMapping']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asnToIpAddressMapping: pulumi.decodeOptionalInput(
+        map['asnToIpAddressMapping'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

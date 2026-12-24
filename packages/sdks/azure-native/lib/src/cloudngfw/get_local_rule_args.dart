@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLocalRule.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_local_rule_args_doc}
-class GetLocalRuleArgs {
+class const GetLocalRuleArgs({
   /// LocalRulestack resource name
-  final pulumi.Input<String> localRulestackName;
+  required final pulumi.Input<String> localRulestackName,
+
   /// Local Rule priority
-  final pulumi.Input<String> priority;
+  required final pulumi.Input<String> priority,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLocalRuleArgs].
-  /// [localRulestackName] LocalRulestack resource name
-  /// [priority] Local Rule priority
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLocalRuleArgs({
-    required this.localRulestackName,
-    required this.priority,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'localRulestackName': localRulestackName,
@@ -32,11 +24,17 @@ class GetLocalRuleArgs {
     };
   }
 
-  factory GetLocalRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetLocalRuleArgs(
-      localRulestackName: pulumi.Input.fromValue(map['localRulestackName'] as String),
-      priority: pulumi.Input.fromValue(map['priority'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localRulestackName: pulumi.decodeInput(
+        map['localRulestackName'],
+        pulumi.decodeString,
+      ),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

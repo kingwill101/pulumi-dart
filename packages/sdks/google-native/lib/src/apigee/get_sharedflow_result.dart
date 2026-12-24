@@ -1,30 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_apigee_v1_entity_metadata_response.dart';
 
 /// Result data returned by getSharedflow.
-class GetSharedflowResult {
+class const GetSharedflowResult({
   /// The id of the most recently created revision for this shared flow.
-  final String? latestRevisionId;
+  final String? latestRevisionId,
+
   /// Metadata describing the shared flow.
-  final GoogleCloudApigeeV1EntityMetadataResponse? metaData;
+  final GoogleCloudApigeeV1EntityMetadataResponse? metaData,
+
   /// The ID of the shared flow.
-  final String? name;
+  final String? name,
+
   /// A list of revisions of this shared flow.
-  final List<String>? revision;
-
-  /// Creates a new [GetSharedflowResult].
-  /// [latestRevisionId] The id of the most recently created revision for this shared flow.
-  /// [metaData] Metadata describing the shared flow.
-  /// [name] The ID of the shared flow.
-  /// [revision] A list of revisions of this shared flow.
-  const GetSharedflowResult({
-    this.latestRevisionId,
-    this.metaData,
-    this.name,
-    this.revision,
-  });
-
+  final List<String>? revision,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'latestRevisionId': ?latestRevisionId,
@@ -34,12 +27,21 @@ class GetSharedflowResult {
     };
   }
 
-  factory GetSharedflowResult.fromMap(Map<String, dynamic> map) {
-    return GetSharedflowResult(
-      latestRevisionId: (() { final guardedValue = map['latestRevisionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      metaData: (() { final guardedValue = map['metaData']; if (guardedValue == null) return null; return GoogleCloudApigeeV1EntityMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      revision: (() { final guardedValue = map['revision']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      latestRevisionId: pulumi.decodeOptional(
+        map['latestRevisionId'],
+        pulumi.decodeString,
+      ),
+      metaData: pulumi.decodeNullableObject(
+        map['metaData'],
+        GoogleCloudApigeeV1EntityMetadataResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      revision: pulumi.decodeOptional(
+        map['revision'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

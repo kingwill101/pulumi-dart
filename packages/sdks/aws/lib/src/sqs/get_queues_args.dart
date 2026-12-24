@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueues.
 /// {@endtemplate}
 /// {@macro pulumi_sqs_get_queues_get_queues_args_doc}
-class GetQueuesArgs {
+class const GetQueuesArgs({
   /// A string to use for filtering the list results. Only those queues whose name begins with the specified string are returned. Queue URLs and names are case-sensitive.
-  final pulumi.Input<String?>? queueNamePrefix;
+  final pulumi.Input<String?>? queueNamePrefix,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetQueuesArgs].
-  /// [queueNamePrefix] A string to use for filtering the list results. Only those queues whose name begins with the specified string are returned. Queue URLs and names are case-sensitive.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetQueuesArgs({
-    this.queueNamePrefix,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'queueNamePrefix': ?queueNamePrefix,
@@ -27,10 +20,13 @@ class GetQueuesArgs {
     };
   }
 
-  factory GetQueuesArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueuesArgs(
-      queueNamePrefix: (() { final guardedValue = map['queueNamePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queueNamePrefix: pulumi.decodeOptionalInput(
+        map['queueNamePrefix'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

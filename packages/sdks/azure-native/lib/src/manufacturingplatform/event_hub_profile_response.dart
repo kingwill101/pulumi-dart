@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties related to EventHub Resource
-class EventHubProfileResponse {
+class const EventHubProfileResponse({
   /// Resource Id of Adx Instance
-  final pulumi.Input<String> adxInstanceId;
+  required final pulumi.Input<String> adxInstanceId,
+
   /// Host Name
-  final pulumi.Input<String> hostName;
-
-  /// Creates a new [EventHubProfileResponse].
-  /// [adxInstanceId] Resource Id of Adx Instance
-  /// [hostName] Host Name
-  const EventHubProfileResponse({
-    required this.adxInstanceId,
-    required this.hostName,
-  });
-
+  required final pulumi.Input<String> hostName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adxInstanceId': adxInstanceId,
@@ -24,10 +17,13 @@ class EventHubProfileResponse {
     };
   }
 
-  factory EventHubProfileResponse.fromMap(Map<String, dynamic> map) {
-    return EventHubProfileResponse(
-      adxInstanceId: pulumi.Input.fromValue(map['adxInstanceId'] as String),
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adxInstanceId: pulumi.decodeInput(
+        map['adxInstanceId'],
+        pulumi.decodeString,
+      ),
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
     );
   }
 }

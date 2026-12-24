@@ -1,35 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFolderSettings.
-class GetFolderSettingsResult {
-  final String? defaultStorageLocation;
-  final String? folder;
+class const GetFolderSettingsResult({
+  final String? defaultStorageLocation,
+  final String? folder,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? kmsKeyName;
-  final String? location;
-  final String? name;
-  final String? serviceAccountId;
-
-  /// Creates a new [GetFolderSettingsResult].
-  /// [defaultStorageLocation] Optional.
-  /// [folder] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [kmsKeyName] Optional.
-  /// [location] Optional.
-  /// [name] Optional.
-  /// [serviceAccountId] Optional.
-  const GetFolderSettingsResult({
-    this.defaultStorageLocation,
-    this.folder,
-    this.id,
-    this.kmsKeyName,
-    this.location,
-    this.name,
-    this.serviceAccountId,
-  });
-
+  final String? id,
+  final String? kmsKeyName,
+  final String? location,
+  final String? name,
+  final String? serviceAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultStorageLocation': ?defaultStorageLocation,
@@ -42,15 +26,21 @@ class GetFolderSettingsResult {
     };
   }
 
-  factory GetFolderSettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetFolderSettingsResult(
-      defaultStorageLocation: (() { final guardedValue = map['defaultStorageLocation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceAccountId: (() { final guardedValue = map['serviceAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultStorageLocation: pulumi.decodeOptional(
+        map['defaultStorageLocation'],
+        pulumi.decodeString,
+      ),
+      folder: pulumi.decodeOptional(map['folder'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kmsKeyName: pulumi.decodeOptional(map['kmsKeyName'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      serviceAccountId: pulumi.decodeOptional(
+        map['serviceAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,37 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterUpgradePolicyDeltaHealthPolicy {
+class const ClusterUpgradePolicyDeltaHealthPolicy({
   /// Specifies the maximum tolerated percentage of delta unhealthy applications that can have aggregated health states of error. If the current unhealthy applications do not respect the percentage relative to the state at the beginning of the upgrade, the cluster is unhealthy. Defaults to `0`.
-  final pulumi.Input<int?>? maxDeltaUnhealthyApplicationsPercent;
+  final pulumi.Input<int?>? maxDeltaUnhealthyApplicationsPercent,
+
   /// Specifies the maximum tolerated percentage of delta unhealthy nodes that can have aggregated health states of error. If the current unhealthy nodes do not respect the percentage relative to the state at the beginning of the upgrade, the cluster is unhealthy. Defaults to `0`.
-  final pulumi.Input<int?>? maxDeltaUnhealthyNodesPercent;
+  final pulumi.Input<int?>? maxDeltaUnhealthyNodesPercent,
+
   /// Specifies the maximum tolerated percentage of upgrade domain delta unhealthy nodes that can have aggregated health state of error. If there is any upgrade domain where the current unhealthy nodes do not respect the percentage relative to the state at the beginning of the upgrade, the cluster is unhealthy. Defaults to `0`.
-  final pulumi.Input<int?>? maxUpgradeDomainDeltaUnhealthyNodesPercent;
-
-  /// Creates a new [ClusterUpgradePolicyDeltaHealthPolicy].
-  /// [maxDeltaUnhealthyApplicationsPercent] Specifies the maximum tolerated percentage of delta unhealthy applications that can have aggregated health states of error. If the current unhealthy applications do not respect the percentage relative to the state at the beginning of the upgrade, the cluster is unhealthy. Defaults to `0`.
-  /// [maxDeltaUnhealthyNodesPercent] Specifies the maximum tolerated percentage of delta unhealthy nodes that can have aggregated health states of error. If the current unhealthy nodes do not respect the percentage relative to the state at the beginning of the upgrade, the cluster is unhealthy. Defaults to `0`.
-  /// [maxUpgradeDomainDeltaUnhealthyNodesPercent] Specifies the maximum tolerated percentage of upgrade domain delta unhealthy nodes that can have aggregated health state of error. If there is any upgrade domain where the current unhealthy nodes do not respect the percentage relative to the state at the beginning of the upgrade, the cluster is unhealthy. Defaults to `0`.
-  const ClusterUpgradePolicyDeltaHealthPolicy({
-    this.maxDeltaUnhealthyApplicationsPercent,
-    this.maxDeltaUnhealthyNodesPercent,
-    this.maxUpgradeDomainDeltaUnhealthyNodesPercent,
-  });
-
+  final pulumi.Input<int?>? maxUpgradeDomainDeltaUnhealthyNodesPercent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'maxDeltaUnhealthyApplicationsPercent': ?maxDeltaUnhealthyApplicationsPercent,
+      'maxDeltaUnhealthyApplicationsPercent':
+          ?maxDeltaUnhealthyApplicationsPercent,
       'maxDeltaUnhealthyNodesPercent': ?maxDeltaUnhealthyNodesPercent,
-      'maxUpgradeDomainDeltaUnhealthyNodesPercent': ?maxUpgradeDomainDeltaUnhealthyNodesPercent,
+      'maxUpgradeDomainDeltaUnhealthyNodesPercent':
+          ?maxUpgradeDomainDeltaUnhealthyNodesPercent,
     };
   }
 
-  factory ClusterUpgradePolicyDeltaHealthPolicy.fromMap(Map<String, dynamic> map) {
-    return ClusterUpgradePolicyDeltaHealthPolicy(
-      maxDeltaUnhealthyApplicationsPercent: (() { final guardedValue = map['maxDeltaUnhealthyApplicationsPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxDeltaUnhealthyNodesPercent: (() { final guardedValue = map['maxDeltaUnhealthyNodesPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxUpgradeDomainDeltaUnhealthyNodesPercent: (() { final guardedValue = map['maxUpgradeDomainDeltaUnhealthyNodesPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxDeltaUnhealthyApplicationsPercent: pulumi.decodeOptionalInput(
+        map['maxDeltaUnhealthyApplicationsPercent'],
+        pulumi.decodeInt,
+      ),
+      maxDeltaUnhealthyNodesPercent: pulumi.decodeOptionalInput(
+        map['maxDeltaUnhealthyNodesPercent'],
+        pulumi.decodeInt,
+      ),
+      maxUpgradeDomainDeltaUnhealthyNodesPercent: pulumi.decodeOptionalInput(
+        map['maxUpgradeDomainDeltaUnhealthyNodesPercent'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

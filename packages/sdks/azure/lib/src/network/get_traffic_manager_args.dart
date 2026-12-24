@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTrafficManager.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_traffic_manager_get_traffic_manager_args_doc}
-class GetTrafficManagerArgs {
+class const GetTrafficManagerArgs({
   /// Specifies the name of the Location, for example `World`, `Europe` or `Germany`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetTrafficManagerArgs].
-  /// [name] Specifies the name of the Location, for example `World`, `Europe` or `Germany`.
-  const GetTrafficManagerArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetTrafficManagerArgs.fromMap(Map<String, dynamic> map) {
-    return GetTrafficManagerArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

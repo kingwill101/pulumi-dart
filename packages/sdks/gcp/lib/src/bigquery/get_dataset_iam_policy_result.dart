@@ -1,31 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDatasetIamPolicy.
-class GetDatasetIamPolicyResult {
-  final String? datasetId;
+class const GetDatasetIamPolicyResult({
+  final String? datasetId,
+
   /// (Computed) The etag of the IAM policy.
-  final String? etag;
+  final String? etag,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// (Computed) The policy data
-  final String? policyData;
-  final String? project;
-
-  /// Creates a new [GetDatasetIamPolicyResult].
-  /// [datasetId] Optional.
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [policyData] (Computed) The policy data
-  /// [project] Optional.
-  const GetDatasetIamPolicyResult({
-    this.datasetId,
-    this.etag,
-    this.id,
-    this.policyData,
-    this.project,
-  });
-
+  final String? policyData,
+  final String? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': ?datasetId,
@@ -36,13 +26,13 @@ class GetDatasetIamPolicyResult {
     };
   }
 
-  factory GetDatasetIamPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetDatasetIamPolicyResult(
-      datasetId: (() { final guardedValue = map['datasetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policyData: (() { final guardedValue = map['policyData']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeOptional(map['datasetId'], pulumi.decodeString),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      policyData: pulumi.decodeOptional(map['policyData'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,63 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_id_response.dart';
 
 /// Result data returned by getManagedNetworkGroup.
-class GetManagedNetworkGroupResult {
+class const GetManagedNetworkGroupResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Fully qualified resource Id for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// Responsibility role under which this Managed Network Group will be created
-  final String? kind;
+  final String? kind,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The collection of management groups covered by the Managed Network
-  final List<ResourceIdResponse>? managementGroups;
+  final List<ResourceIdResponse>? managementGroups,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Provisioning state of the ManagedNetwork resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The collection of  subnets covered by the Managed Network
-  final List<ResourceIdResponse>? subnets;
+  final List<ResourceIdResponse>? subnets,
+
   /// The collection of subscriptions covered by the Managed Network
-  final List<ResourceIdResponse>? subscriptions;
+  final List<ResourceIdResponse>? subscriptions,
+
   /// The type of the resource. Ex- Microsoft.Compute/virtualMachines or Microsoft.Storage/storageAccounts.
-  final String? type;
+  final String? type,
+
   /// The collection of virtual nets covered by the Managed Network
-  final List<ResourceIdResponse>? virtualNetworks;
-
-  /// Creates a new [GetManagedNetworkGroupResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [id] Fully qualified resource Id for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [kind] Responsibility role under which this Managed Network Group will be created
-  /// [location] The geo-location where the resource lives
-  /// [managementGroups] The collection of management groups covered by the Managed Network
-  /// [name] The name of the resource
-  /// [provisioningState] Provisioning state of the ManagedNetwork resource.
-  /// [subnets] The collection of  subnets covered by the Managed Network
-  /// [subscriptions] The collection of subscriptions covered by the Managed Network
-  /// [type] The type of the resource. Ex- Microsoft.Compute/virtualMachines or Microsoft.Storage/storageAccounts.
-  /// [virtualNetworks] The collection of virtual nets covered by the Managed Network
-  const GetManagedNetworkGroupResult({
-    this.azureApiVersion,
-    this.etag,
-    this.id,
-    this.kind,
-    this.location,
-    this.managementGroups,
-    this.name,
-    this.provisioningState,
-    this.subnets,
-    this.subscriptions,
-    this.type,
-    this.virtualNetworks,
-  });
-
+  final List<ResourceIdResponse>? virtualNetworks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,30 +49,76 @@ class GetManagedNetworkGroupResult {
       'id': ?id,
       'kind': ?kind,
       'location': ?location,
-      'managementGroups': ?(() { final guardedValue = managementGroups; if (guardedValue == null) return null; return pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'managementGroups': ?switch (managementGroups) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'name': ?name,
       'provisioningState': ?provisioningState,
-      'subnets': ?(() { final guardedValue = subnets; if (guardedValue == null) return null; return pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'subscriptions': ?(() { final guardedValue = subscriptions; if (guardedValue == null) return null; return pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'subnets': ?switch (subnets) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'subscriptions': ?switch (subscriptions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'type': ?type,
-      'virtualNetworks': ?(() { final guardedValue = virtualNetworks; if (guardedValue == null) return null; return pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'virtualNetworks': ?switch (virtualNetworks) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<ResourceIdResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetManagedNetworkGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedNetworkGroupResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managementGroups: (() { final guardedValue = map['managementGroups']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnets: (() { final guardedValue = map['subnets']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      subscriptions: (() { final guardedValue = map['subscriptions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualNetworks: (() { final guardedValue = map['virtualNetworks']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceIdResponse>(guardedValue, (value) => ResourceIdResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      managementGroups: pulumi.decodeOptional(
+        map['managementGroups'],
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      subnets: pulumi.decodeOptional(
+        map['subnets'],
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+      subscriptions: pulumi.decodeOptional(
+        map['subscriptions'],
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      virtualNetworks: pulumi.decodeOptional(
+        map['virtualNetworks'],
+        (value) => pulumi.decodeObjectList(value, ResourceIdResponse.fromMap),
+      ),
     );
   }
 }

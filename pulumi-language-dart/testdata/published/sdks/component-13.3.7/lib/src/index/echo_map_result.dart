@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by echoMap.
-class EchoMapResult {
-  final Map<String, String>? stringMap;
-
-  /// Creates a new [EchoMapResult].
-  /// [stringMap] Optional.
-  const EchoMapResult({
-    this.stringMap,
-  });
-
+class const EchoMapResult({
+  final Map<String, String>? stringMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'stringMap': ?stringMap,
     };
   }
 
-  factory EchoMapResult.fromMap(Map<String, dynamic> map) {
-    return EchoMapResult(
-      stringMap: (() { final guardedValue = map['stringMap']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      stringMap: pulumi.decodeOptional(map['stringMap'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
     );
   }
 }

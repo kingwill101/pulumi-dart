@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InventorySchedule {
+class const InventorySchedule({
   /// How frequently inventory results are produced. Valid values: `Daily`, `Weekly`.
-  final pulumi.Input<String> frequency;
-
-  /// Creates a new [InventorySchedule].
-  /// [frequency] How frequently inventory results are produced. Valid values: `Daily`, `Weekly`.
-  const InventorySchedule({
-    required this.frequency,
-  });
-
+  required final pulumi.Input<String> frequency,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'frequency': frequency,
-    };
+    return <String, dynamic>{'frequency': frequency};
   }
 
-  factory InventorySchedule.fromMap(Map<String, dynamic> map) {
-    return InventorySchedule(
-      frequency: pulumi.Input.fromValue(map['frequency'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      frequency: pulumi.decodeInput(map['frequency'], pulumi.decodeString),
     );
   }
 }

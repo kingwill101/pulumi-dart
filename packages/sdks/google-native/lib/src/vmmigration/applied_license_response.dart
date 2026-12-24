@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AppliedLicense holds the license data returned by adaptation module report.
-class AppliedLicenseResponse {
+class const AppliedLicenseResponse({
   /// The OS license returned from the adaptation module's report.
-  final pulumi.Input<String> osLicense;
+  required final pulumi.Input<String> osLicense,
+
   /// The license type that was used in OS adaptation.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AppliedLicenseResponse].
-  /// [osLicense] The OS license returned from the adaptation module's report.
-  /// [type] The license type that was used in OS adaptation.
-  const AppliedLicenseResponse({
-    required this.osLicense,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'osLicense': osLicense,
-      'type': type,
-    };
+    return <String, dynamic>{'osLicense': osLicense, 'type': type};
   }
 
-  factory AppliedLicenseResponse.fromMap(Map<String, dynamic> map) {
-    return AppliedLicenseResponse(
-      osLicense: pulumi.Input.fromValue(map['osLicense'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osLicense: pulumi.decodeInput(map['osLicense'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

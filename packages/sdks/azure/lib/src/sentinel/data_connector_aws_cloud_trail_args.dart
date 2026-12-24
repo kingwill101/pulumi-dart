@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DataConnectorAwsCloudTrail.
 /// {@endtemplate}
 /// {@macro pulumi_sentinel_data_connector_aws_cloud_trail_data_connector_aws_cloud_trail_args_doc}
-class DataConnectorAwsCloudTrailArgs {
+class const DataConnectorAwsCloudTrailArgs({
   /// The ARN of the AWS CloudTrail role, which is connected to this AWS CloudTrail Data Connector.
-  final pulumi.Input<String> awsRoleArn;
+  required final pulumi.Input<String> awsRoleArn,
+
   /// The ID of the Log Analytics Workspace that this AWS CloudTrail Data Connector resides in. Changing this forces a new AWS CloudTrail Data Connector to be created.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+
   /// The name which should be used for this AWS CloudTrail Data Connector. Changing this forces a new AWS CloudTrail Data Connector to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DataConnectorAwsCloudTrailArgs].
-  /// [awsRoleArn] The ARN of the AWS CloudTrail role, which is connected to this AWS CloudTrail Data Connector.
-  /// [logAnalyticsWorkspaceId] The ID of the Log Analytics Workspace that this AWS CloudTrail Data Connector resides in. Changing this forces a new AWS CloudTrail Data Connector to be created.
-  /// [name] The name which should be used for this AWS CloudTrail Data Connector. Changing this forces a new AWS CloudTrail Data Connector to be created.
-  const DataConnectorAwsCloudTrailArgs({
-    required this.awsRoleArn,
-    required this.logAnalyticsWorkspaceId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsRoleArn': awsRoleArn,
@@ -32,11 +24,14 @@ class DataConnectorAwsCloudTrailArgs {
     };
   }
 
-  factory DataConnectorAwsCloudTrailArgs.fromMap(Map<String, dynamic> map) {
-    return DataConnectorAwsCloudTrailArgs(
-      awsRoleArn: pulumi.Input.fromValue(map['awsRoleArn'] as String),
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsRoleArn: pulumi.decodeInput(map['awsRoleArn'], pulumi.decodeString),
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

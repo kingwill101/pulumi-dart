@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A game loop test of an iOS application.
-class IosTestLoopResponse {
+class const IosTestLoopResponse({
   /// Bundle ID of the app.
-  final pulumi.Input<String> bundleId;
-
-  /// Creates a new [IosTestLoopResponse].
-  /// [bundleId] Bundle ID of the app.
-  const IosTestLoopResponse({
-    required this.bundleId,
-  });
-
+  required final pulumi.Input<String> bundleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bundleId': bundleId,
-    };
+    return <String, dynamic>{'bundleId': bundleId};
   }
 
-  factory IosTestLoopResponse.fromMap(Map<String, dynamic> map) {
-    return IosTestLoopResponse(
-      bundleId: pulumi.Input.fromValue(map['bundleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundleId: pulumi.decodeInput(map['bundleId'], pulumi.decodeString),
     );
   }
 }

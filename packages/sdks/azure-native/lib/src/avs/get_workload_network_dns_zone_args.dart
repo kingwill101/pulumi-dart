@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadNetworkDnsZone.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_workload_network_dns_zone_args_doc}
-class GetWorkloadNetworkDnsZoneArgs {
+class const GetWorkloadNetworkDnsZoneArgs({
   /// ID of the DNS zone.
-  final pulumi.Input<String> dnsZoneId;
+  required final pulumi.Input<String> dnsZoneId,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWorkloadNetworkDnsZoneArgs].
-  /// [dnsZoneId] ID of the DNS zone.
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetWorkloadNetworkDnsZoneArgs({
-    required this.dnsZoneId,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsZoneId': dnsZoneId,
@@ -32,11 +24,17 @@ class GetWorkloadNetworkDnsZoneArgs {
     };
   }
 
-  factory GetWorkloadNetworkDnsZoneArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadNetworkDnsZoneArgs(
-      dnsZoneId: pulumi.Input.fromValue(map['dnsZoneId'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsZoneId: pulumi.decodeInput(map['dnsZoneId'], pulumi.decodeString),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_network_service_association_args.dart';
 import 'service_network_service_association_dns_entry.dart';
 import 'service_network_service_association_state.dart';
@@ -130,22 +131,32 @@ import 'service_network_service_association_state.dart';
 class ServiceNetworkServiceAssociation extends pulumi.CustomResource {
   /// ARN of the Association.
   late final pulumi.Output<String> arn;
+
   /// Account that created the association.
   late final pulumi.Output<String> createdBy;
+
   /// Custom domain name of the service.
   late final pulumi.Output<String> customDomainName;
+
   /// DNS name of the service.
-  late final pulumi.Output<List<ServiceNetworkServiceAssociationDnsEntry>> dnsEntries;
+  late final pulumi.Output<List<ServiceNetworkServiceAssociationDnsEntry>>
+  dnsEntries;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID or Amazon Resource Identifier (ARN) of the service.
   late final pulumi.Output<String> serviceIdentifier;
+
   /// ID or Amazon Resource Identifier (ARN) of the service network. You must use the ARN if the resources specified in the operation are in different accounts.
   late final pulumi.Output<String> serviceNetworkIdentifier;
+
   /// Operations status. Valid Values are CREATE_IN_PROGRESS | ACTIVE | DELETE_IN_PROGRESS | CREATE_FAILED | DELETE_FAILED
   late final pulumi.Output<String> status;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -158,21 +169,44 @@ class ServiceNetworkServiceAssociation extends pulumi.CustomResource {
     ServiceNetworkServiceAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/serviceNetworkServiceAssociation:ServiceNetworkServiceAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpclattice/serviceNetworkServiceAssociation:ServiceNetworkServiceAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdBy = registerOutput<String>('createdBy');
     customDomainName = registerOutput<String>('customDomainName');
-    dnsEntries = registerOutput<List<ServiceNetworkServiceAssociationDnsEntry>>('dnsEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceNetworkServiceAssociationDnsEntry>(guardedValue, (value) => ServiceNetworkServiceAssociationDnsEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    dnsEntries = registerOutput<List<ServiceNetworkServiceAssociationDnsEntry>>(
+      'dnsEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceNetworkServiceAssociationDnsEntry.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    serviceNetworkIdentifier = registerOutput<String>('serviceNetworkIdentifier');
+    serviceNetworkIdentifier = registerOutput<String>(
+      'serviceNetworkIdentifier',
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ServiceNetworkServiceAssociation] resource's state with the given [name] and [id].
@@ -194,21 +228,44 @@ class ServiceNetworkServiceAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpclattice/serviceNetworkServiceAssociation:ServiceNetworkServiceAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpclattice/serviceNetworkServiceAssociation:ServiceNetworkServiceAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdBy = registerOutput<String>('createdBy');
     customDomainName = registerOutput<String>('customDomainName');
-    dnsEntries = registerOutput<List<ServiceNetworkServiceAssociationDnsEntry>>('dnsEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceNetworkServiceAssociationDnsEntry>(guardedValue, (value) => ServiceNetworkServiceAssociationDnsEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    dnsEntries = registerOutput<List<ServiceNetworkServiceAssociationDnsEntry>>(
+      'dnsEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceNetworkServiceAssociationDnsEntry.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    serviceNetworkIdentifier = registerOutput<String>('serviceNetworkIdentifier');
+    serviceNetworkIdentifier = registerOutput<String>(
+      'serviceNetworkIdentifier',
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ServiceNetworkServiceAssociation] resource.
@@ -223,12 +280,35 @@ class ServiceNetworkServiceAssociation extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     createdBy = registerOutput<String>('createdBy');
     customDomainName = registerOutput<String>('customDomainName');
-    dnsEntries = registerOutput<List<ServiceNetworkServiceAssociationDnsEntry>>('dnsEntries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceNetworkServiceAssociationDnsEntry>(guardedValue, (value) => ServiceNetworkServiceAssociationDnsEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    dnsEntries = registerOutput<List<ServiceNetworkServiceAssociationDnsEntry>>(
+      'dnsEntries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceNetworkServiceAssociationDnsEntry.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     serviceIdentifier = registerOutput<String>('serviceIdentifier');
-    serviceNetworkIdentifier = registerOutput<String>('serviceNetworkIdentifier');
+    serviceNetworkIdentifier = registerOutput<String>(
+      'serviceNetworkIdentifier',
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

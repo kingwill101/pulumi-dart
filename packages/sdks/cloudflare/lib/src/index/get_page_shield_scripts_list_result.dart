@@ -2,84 +2,47 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPageShieldScriptsListResult {
-  final pulumi.Input<String> addedAt;
+class const GetPageShieldScriptsListResult({
+  required final pulumi.Input<String> addedAt,
+
   /// The cryptomining score of the JavaScript content.
-  final pulumi.Input<int> cryptominingScore;
+  required final pulumi.Input<int> cryptominingScore,
+
   /// The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-  final pulumi.Input<int> dataflowScore;
-  final pulumi.Input<bool> domainReportedMalicious;
+  required final pulumi.Input<int> dataflowScore,
+  required final pulumi.Input<bool> domainReportedMalicious,
+
   /// The timestamp of when the script was last fetched.
-  final pulumi.Input<String> fetchedAt;
-  final pulumi.Input<String> firstPageUrl;
-  final pulumi.Input<String> firstSeenAt;
+  required final pulumi.Input<String> fetchedAt,
+  required final pulumi.Input<String> firstPageUrl,
+  required final pulumi.Input<String> firstSeenAt,
+
   /// The computed hash of the analyzed script.
-  final pulumi.Input<String> hash;
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> hash,
+  required final pulumi.Input<String> host,
+
   /// Identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The integrity score of the JavaScript content.
-  final pulumi.Input<int> jsIntegrityScore;
-  final pulumi.Input<String> lastSeenAt;
+  required final pulumi.Input<int> jsIntegrityScore,
+  required final pulumi.Input<String> lastSeenAt,
+
   /// The magecart score of the JavaScript content.
-  final pulumi.Input<int> magecartScore;
-  final pulumi.Input<List<String>> maliciousDomainCategories;
-  final pulumi.Input<List<String>> maliciousUrlCategories;
+  required final pulumi.Input<int> magecartScore,
+  required final pulumi.Input<List<String>> maliciousDomainCategories,
+  required final pulumi.Input<List<String>> maliciousUrlCategories,
+
   /// The malware score of the JavaScript content.
-  final pulumi.Input<int> malwareScore;
+  required final pulumi.Input<int> malwareScore,
+
   /// The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-  final pulumi.Input<int> obfuscationScore;
-  final pulumi.Input<List<String>> pageUrls;
-  final pulumi.Input<String> url;
-  final pulumi.Input<bool> urlContainsCdnCgiPath;
-  final pulumi.Input<bool> urlReportedMalicious;
-
-  /// Creates a new [GetPageShieldScriptsListResult].
-  /// [addedAt] Required.
-  /// [cryptominingScore] The cryptomining score of the JavaScript content.
-  /// [dataflowScore] The dataflow score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-  /// [domainReportedMalicious] Required.
-  /// [fetchedAt] The timestamp of when the script was last fetched.
-  /// [firstPageUrl] Required.
-  /// [firstSeenAt] Required.
-  /// [hash] The computed hash of the analyzed script.
-  /// [host] Required.
-  /// [id] Identifier
-  /// [jsIntegrityScore] The integrity score of the JavaScript content.
-  /// [lastSeenAt] Required.
-  /// [magecartScore] The magecart score of the JavaScript content.
-  /// [maliciousDomainCategories] Required.
-  /// [maliciousUrlCategories] Required.
-  /// [malwareScore] The malware score of the JavaScript content.
-  /// [obfuscationScore] The obfuscation score of the JavaScript content. This field has been deprecated in favour of js*integrity*score.
-  /// [pageUrls] Required.
-  /// [url] Required.
-  /// [urlContainsCdnCgiPath] Required.
-  /// [urlReportedMalicious] Required.
-  const GetPageShieldScriptsListResult({
-    required this.addedAt,
-    required this.cryptominingScore,
-    required this.dataflowScore,
-    required this.domainReportedMalicious,
-    required this.fetchedAt,
-    required this.firstPageUrl,
-    required this.firstSeenAt,
-    required this.hash,
-    required this.host,
-    required this.id,
-    required this.jsIntegrityScore,
-    required this.lastSeenAt,
-    required this.magecartScore,
-    required this.maliciousDomainCategories,
-    required this.maliciousUrlCategories,
-    required this.malwareScore,
-    required this.obfuscationScore,
-    required this.pageUrls,
-    required this.url,
-    required this.urlContainsCdnCgiPath,
-    required this.urlReportedMalicious,
-  });
-
+  required final pulumi.Input<int> obfuscationScore,
+  required final pulumi.Input<List<String>> pageUrls,
+  required final pulumi.Input<String> url,
+  required final pulumi.Input<bool> urlContainsCdnCgiPath,
+  required final pulumi.Input<bool> urlReportedMalicious,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addedAt': addedAt,
@@ -106,29 +69,59 @@ class GetPageShieldScriptsListResult {
     };
   }
 
-  factory GetPageShieldScriptsListResult.fromMap(Map<String, dynamic> map) {
-    return GetPageShieldScriptsListResult(
-      addedAt: pulumi.Input.fromValue(map['addedAt'] as String),
-      cryptominingScore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cryptominingScore'])),
-      dataflowScore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dataflowScore'])),
-      domainReportedMalicious: pulumi.Input.fromValue(map['domainReportedMalicious'] as bool),
-      fetchedAt: pulumi.Input.fromValue(map['fetchedAt'] as String),
-      firstPageUrl: pulumi.Input.fromValue(map['firstPageUrl'] as String),
-      firstSeenAt: pulumi.Input.fromValue(map['firstSeenAt'] as String),
-      hash: pulumi.Input.fromValue(map['hash'] as String),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      jsIntegrityScore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['jsIntegrityScore'])),
-      lastSeenAt: pulumi.Input.fromValue(map['lastSeenAt'] as String),
-      magecartScore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['magecartScore'])),
-      maliciousDomainCategories: pulumi.Input.fromValue((map['maliciousDomainCategories'] as List).cast<String>()),
-      maliciousUrlCategories: pulumi.Input.fromValue((map['maliciousUrlCategories'] as List).cast<String>()),
-      malwareScore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['malwareScore'])),
-      obfuscationScore: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['obfuscationScore'])),
-      pageUrls: pulumi.Input.fromValue((map['pageUrls'] as List).cast<String>()),
-      url: pulumi.Input.fromValue(map['url'] as String),
-      urlContainsCdnCgiPath: pulumi.Input.fromValue(map['urlContainsCdnCgiPath'] as bool),
-      urlReportedMalicious: pulumi.Input.fromValue(map['urlReportedMalicious'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addedAt: pulumi.decodeInput(map['addedAt'], pulumi.decodeString),
+      cryptominingScore: pulumi.decodeInput(
+        map['cryptominingScore'],
+        pulumi.decodeInt,
+      ),
+      dataflowScore: pulumi.decodeInput(map['dataflowScore'], pulumi.decodeInt),
+      domainReportedMalicious: pulumi.decodeInput(
+        map['domainReportedMalicious'],
+        pulumi.decodeBool,
+      ),
+      fetchedAt: pulumi.decodeInput(map['fetchedAt'], pulumi.decodeString),
+      firstPageUrl: pulumi.decodeInput(
+        map['firstPageUrl'],
+        pulumi.decodeString,
+      ),
+      firstSeenAt: pulumi.decodeInput(map['firstSeenAt'], pulumi.decodeString),
+      hash: pulumi.decodeInput(map['hash'], pulumi.decodeString),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      jsIntegrityScore: pulumi.decodeInput(
+        map['jsIntegrityScore'],
+        pulumi.decodeInt,
+      ),
+      lastSeenAt: pulumi.decodeInput(map['lastSeenAt'], pulumi.decodeString),
+      magecartScore: pulumi.decodeInput(map['magecartScore'], pulumi.decodeInt),
+      maliciousDomainCategories: pulumi.decodeInput(
+        map['maliciousDomainCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maliciousUrlCategories: pulumi.decodeInput(
+        map['maliciousUrlCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      malwareScore: pulumi.decodeInput(map['malwareScore'], pulumi.decodeInt),
+      obfuscationScore: pulumi.decodeInput(
+        map['obfuscationScore'],
+        pulumi.decodeInt,
+      ),
+      pageUrls: pulumi.decodeInput(
+        map['pageUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
+      urlContainsCdnCgiPath: pulumi.decodeInput(
+        map['urlContainsCdnCgiPath'],
+        pulumi.decodeBool,
+      ),
+      urlReportedMalicious: pulumi.decodeInput(
+        map['urlReportedMalicious'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

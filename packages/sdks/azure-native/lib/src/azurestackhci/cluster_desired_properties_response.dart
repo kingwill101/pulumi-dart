@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Desired properties of the cluster.
-class ClusterDesiredPropertiesResponse {
+class const ClusterDesiredPropertiesResponse({
   /// Desired level of diagnostic data emitted by the cluster.
-  final pulumi.Input<String?>? diagnosticLevel;
+  final pulumi.Input<String?>? diagnosticLevel,
+
   /// Desired state of Windows Server Subscription.
-  final pulumi.Input<String?>? windowsServerSubscription;
-
-  /// Creates a new [ClusterDesiredPropertiesResponse].
-  /// [diagnosticLevel] Desired level of diagnostic data emitted by the cluster.
-  /// [windowsServerSubscription] Desired state of Windows Server Subscription.
-  const ClusterDesiredPropertiesResponse({
-    this.diagnosticLevel,
-    this.windowsServerSubscription,
-  });
-
+  final pulumi.Input<String?>? windowsServerSubscription,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diagnosticLevel': ?diagnosticLevel,
@@ -24,10 +17,16 @@ class ClusterDesiredPropertiesResponse {
     };
   }
 
-  factory ClusterDesiredPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterDesiredPropertiesResponse(
-      diagnosticLevel: (() { final guardedValue = map['diagnosticLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      windowsServerSubscription: (() { final guardedValue = map['windowsServerSubscription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diagnosticLevel: pulumi.decodeOptionalInput(
+        map['diagnosticLevel'],
+        pulumi.decodeString,
+      ),
+      windowsServerSubscription: pulumi.decodeOptionalInput(
+        map['windowsServerSubscription'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

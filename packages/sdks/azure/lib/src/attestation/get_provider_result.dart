@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProvider.
-class GetProviderResult {
+class const GetProviderResult({
   /// The (Endpoint|URI) of the Attestation Service.
-  final String? attestationUri;
+  final String? attestationUri,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Azure Region where the Attestation Provider exists.
-  final String? location;
-  final String? name;
-  final String? resourceGroupName;
+  final String? location,
+  final String? name,
+  final String? resourceGroupName,
+
   /// A mapping of tags assigned to the Attestation Provider.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Trust model used for the Attestation Service.
-  final String? trustModel;
-
-  /// Creates a new [GetProviderResult].
-  /// [attestationUri] The (Endpoint|URI) of the Attestation Service.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The Azure Region where the Attestation Provider exists.
-  /// [name] Optional.
-  /// [resourceGroupName] Optional.
-  /// [tags] A mapping of tags assigned to the Attestation Provider.
-  /// [trustModel] Trust model used for the Attestation Service.
-  const GetProviderResult({
-    this.attestationUri,
-    this.id,
-    this.location,
-    this.name,
-    this.resourceGroupName,
-    this.tags,
-    this.trustModel,
-  });
-
+  final String? trustModel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attestationUri': ?attestationUri,
@@ -46,15 +33,24 @@ class GetProviderResult {
     };
   }
 
-  factory GetProviderResult.fromMap(Map<String, dynamic> map) {
-    return GetProviderResult(
-      attestationUri: (() { final guardedValue = map['attestationUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      trustModel: (() { final guardedValue = map['trustModel']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestationUri: pulumi.decodeOptional(
+        map['attestationUri'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      trustModel: pulumi.decodeOptional(map['trustModel'], pulumi.decodeString),
     );
   }
 }

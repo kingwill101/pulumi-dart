@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cidr_location_args.dart';
 import 'cidr_location_state.dart';
 
@@ -181,8 +182,10 @@ import 'cidr_location_state.dart';
 class CidrLocation extends pulumi.CustomResource {
   /// CIDR blocks for the location.
   late final pulumi.Output<List<String>> cidrBlocks;
+
   /// The ID of the CIDR collection to update.
   late final pulumi.Output<String> cidrCollectionId;
+
   /// Name for the CIDR location.
   late final pulumi.Output<String> name;
 
@@ -195,12 +198,18 @@ class CidrLocation extends pulumi.CustomResource {
     CidrLocationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/cidrLocation:CidrLocation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    cidrBlocks = registerOutput<List<String>>('cidrBlocks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:route53/cidrLocation:CidrLocation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    cidrBlocks = registerOutput<List<String>>(
+      'cidrBlocks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cidrCollectionId = registerOutput<String>('cidrCollectionId');
     this.name = registerOutput<String>('name');
   }
@@ -224,12 +233,18 @@ class CidrLocation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/cidrLocation:CidrLocation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cidrBlocks = registerOutput<List<String>>('cidrBlocks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:route53/cidrLocation:CidrLocation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cidrBlocks = registerOutput<List<String>>(
+      'cidrBlocks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cidrCollectionId = registerOutput<String>('cidrCollectionId');
     this.name = registerOutput<String>('name');
   }
@@ -243,8 +258,14 @@ class CidrLocation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cidrBlocks = registerOutput<List<String>>('cidrBlocks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cidrBlocks = registerOutput<List<String>>(
+      'cidrBlocks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cidrCollectionId = registerOutput<String>('cidrCollectionId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

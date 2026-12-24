@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServerCustomerManagedKey {
+class const ServerCustomerManagedKey({
   /// The Key Vault Key Id that will be used to encrypt the Fluid Relay Server.
-  final pulumi.Input<String> keyVaultKeyId;
+  required final pulumi.Input<String> keyVaultKeyId,
+
   /// The User Assigned Managed Identity ID to be used for accessing the Customer Managed Key for encryption.
-  final pulumi.Input<String> userAssignedIdentityId;
-
-  /// Creates a new [ServerCustomerManagedKey].
-  /// [keyVaultKeyId] The Key Vault Key Id that will be used to encrypt the Fluid Relay Server.
-  /// [userAssignedIdentityId] The User Assigned Managed Identity ID to be used for accessing the Customer Managed Key for encryption.
-  const ServerCustomerManagedKey({
-    required this.keyVaultKeyId,
-    required this.userAssignedIdentityId,
-  });
-
+  required final pulumi.Input<String> userAssignedIdentityId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultKeyId': keyVaultKeyId,
@@ -23,10 +16,16 @@ class ServerCustomerManagedKey {
     };
   }
 
-  factory ServerCustomerManagedKey.fromMap(Map<String, dynamic> map) {
-    return ServerCustomerManagedKey(
-      keyVaultKeyId: pulumi.Input.fromValue(map['keyVaultKeyId'] as String),
-      userAssignedIdentityId: pulumi.Input.fromValue(map['userAssignedIdentityId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultKeyId: pulumi.decodeInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      userAssignedIdentityId: pulumi.decodeInput(
+        map['userAssignedIdentityId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

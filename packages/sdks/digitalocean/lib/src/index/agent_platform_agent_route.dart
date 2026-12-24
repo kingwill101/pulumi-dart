@@ -1,17 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_platform_agent_route_args.dart';
 import 'agent_platform_agent_route_state.dart';
 
 class AgentPlatformAgentRoute extends pulumi.CustomResource {
   /// The UUID of the child agent.
   late final pulumi.Output<String> childAgentUuid;
+
   /// if-case condition for the route.
   late final pulumi.Output<String?> ifCase;
+
   /// The UUID of the parent agent.
   late final pulumi.Output<String> parentAgentUuid;
   late final pulumi.Output<bool?> rollback;
+
   /// A name for the route.
   late final pulumi.Output<String?> routeName;
+
   /// The UUID of the linkage
   late final pulumi.Output<String> uuid;
 
@@ -24,11 +29,11 @@ class AgentPlatformAgentRoute extends pulumi.CustomResource {
     AgentPlatformAgentRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/agentPlatformAgentRoute:AgentPlatformAgentRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/agentPlatformAgentRoute:AgentPlatformAgentRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     childAgentUuid = registerOutput<String>('childAgentUuid');
     ifCase = registerOutput<String?>('ifCase');
     parentAgentUuid = registerOutput<String>('parentAgentUuid');
@@ -56,11 +61,11 @@ class AgentPlatformAgentRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/agentPlatformAgentRoute:AgentPlatformAgentRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/agentPlatformAgentRoute:AgentPlatformAgentRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     childAgentUuid = registerOutput<String>('childAgentUuid');
     ifCase = registerOutput<String?>('ifCase');
     parentAgentUuid = registerOutput<String>('parentAgentUuid');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dns_forwarding_ruleset_args.dart';
 import 'get_dns_forwarding_ruleset_result.dart';
 import 'get_dns_resolver_args.dart';
@@ -50,11 +51,13 @@ pulumi.Output<GetDnsForwardingRulesetResult> getDnsForwardingRulesetOutput(
   GetDnsForwardingRulesetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getDnsForwardingRuleset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsForwardingRulesetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getDnsForwardingRuleset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsForwardingRulesetResult.fromMap);
 }
 
 /// Gets properties of a DNS resolver.
@@ -81,11 +84,13 @@ pulumi.Output<GetDnsResolverResult> getDnsResolverOutput(
   GetDnsResolverArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getDnsResolver',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsResolverResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getDnsResolver',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsResolverResult.fromMap);
 }
 
 /// Gets properties of a DNS resolver domain list.
@@ -112,11 +117,13 @@ pulumi.Output<GetDnsResolverDomainListResult> getDnsResolverDomainListOutput(
   GetDnsResolverDomainListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getDnsResolverDomainList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsResolverDomainListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getDnsResolverDomainList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsResolverDomainListResult.fromMap);
 }
 
 /// Gets properties of a DNS resolver policy.
@@ -143,11 +150,13 @@ pulumi.Output<GetDnsResolverPolicyResult> getDnsResolverPolicyOutput(
   GetDnsResolverPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getDnsResolverPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsResolverPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getDnsResolverPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsResolverPolicyResult.fromMap);
 }
 
 /// Gets properties of a DNS resolver policy virtual network link.
@@ -157,7 +166,8 @@ pulumi.Output<GetDnsResolverPolicyResult> getDnsResolverPolicyOutput(
 /// Other available API versions: 2025-05-01, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dnsresolver [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dnsresolver_get_dns_resolver_policy_virtual_network_link_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDnsResolverPolicyVirtualNetworkLinkResult> getDnsResolverPolicyVirtualNetworkLink(
+Future<GetDnsResolverPolicyVirtualNetworkLinkResult>
+getDnsResolverPolicyVirtualNetworkLink(
   GetDnsResolverPolicyVirtualNetworkLinkArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -170,15 +180,18 @@ Future<GetDnsResolverPolicyVirtualNetworkLinkResult> getDnsResolverPolicyVirtual
   return GetDnsResolverPolicyVirtualNetworkLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsResolverPolicyVirtualNetworkLinkResult> getDnsResolverPolicyVirtualNetworkLinkOutput(
+pulumi.Output<GetDnsResolverPolicyVirtualNetworkLinkResult>
+getDnsResolverPolicyVirtualNetworkLinkOutput(
   GetDnsResolverPolicyVirtualNetworkLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getDnsResolverPolicyVirtualNetworkLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsResolverPolicyVirtualNetworkLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getDnsResolverPolicyVirtualNetworkLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsResolverPolicyVirtualNetworkLinkResult.fromMap);
 }
 
 /// Gets properties of a DNS security rule for a DNS resolver policy.
@@ -205,11 +218,13 @@ pulumi.Output<GetDnsSecurityRuleResult> getDnsSecurityRuleOutput(
   GetDnsSecurityRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getDnsSecurityRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsSecurityRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getDnsSecurityRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsSecurityRuleResult.fromMap);
 }
 
 /// Gets properties of a forwarding rule in a DNS forwarding ruleset.
@@ -236,11 +251,13 @@ pulumi.Output<GetForwardingRuleResult> getForwardingRuleOutput(
   GetForwardingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getForwardingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetForwardingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getForwardingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetForwardingRuleResult.fromMap);
 }
 
 /// Gets properties of an inbound endpoint for a DNS resolver.
@@ -267,11 +284,13 @@ pulumi.Output<GetInboundEndpointResult> getInboundEndpointOutput(
   GetInboundEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getInboundEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInboundEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getInboundEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInboundEndpointResult.fromMap);
 }
 
 /// Gets properties of an outbound endpoint for a DNS resolver.
@@ -298,11 +317,13 @@ pulumi.Output<GetOutboundEndpointResult> getOutboundEndpointOutput(
   GetOutboundEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getOutboundEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutboundEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getOutboundEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutboundEndpointResult.fromMap);
 }
 
 /// Gets properties of a virtual network link to a DNS forwarding ruleset.
@@ -312,7 +333,8 @@ pulumi.Output<GetOutboundEndpointResult> getOutboundEndpointOutput(
 /// Other available API versions: 2020-04-01-preview, 2022-07-01, 2025-05-01, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dnsresolver [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dnsresolver_get_private_resolver_virtual_network_link_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateResolverVirtualNetworkLinkResult> getPrivateResolverVirtualNetworkLink(
+Future<GetPrivateResolverVirtualNetworkLinkResult>
+getPrivateResolverVirtualNetworkLink(
   GetPrivateResolverVirtualNetworkLinkArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -325,15 +347,18 @@ Future<GetPrivateResolverVirtualNetworkLinkResult> getPrivateResolverVirtualNetw
   return GetPrivateResolverVirtualNetworkLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateResolverVirtualNetworkLinkResult> getPrivateResolverVirtualNetworkLinkOutput(
+pulumi.Output<GetPrivateResolverVirtualNetworkLinkResult>
+getPrivateResolverVirtualNetworkLinkOutput(
   GetPrivateResolverVirtualNetworkLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:getPrivateResolverVirtualNetworkLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateResolverVirtualNetworkLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:getPrivateResolverVirtualNetworkLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateResolverVirtualNetworkLinkResult.fromMap);
 }
 
 /// Lists DNS forwarding ruleset resource IDs attached to a virtual network.
@@ -343,7 +368,8 @@ pulumi.Output<GetPrivateResolverVirtualNetworkLinkResult> getPrivateResolverVirt
 /// Other available API versions: 2020-04-01-preview, 2022-07-01, 2025-05-01, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dnsresolver [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dnsresolver_list_dns_forwarding_ruleset_by_virtual_network_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListDnsForwardingRulesetByVirtualNetworkResult> listDnsForwardingRulesetByVirtualNetwork(
+Future<ListDnsForwardingRulesetByVirtualNetworkResult>
+listDnsForwardingRulesetByVirtualNetwork(
   ListDnsForwardingRulesetByVirtualNetworkArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -356,15 +382,18 @@ Future<ListDnsForwardingRulesetByVirtualNetworkResult> listDnsForwardingRulesetB
   return ListDnsForwardingRulesetByVirtualNetworkResult.fromMap(result);
 }
 
-pulumi.Output<ListDnsForwardingRulesetByVirtualNetworkResult> listDnsForwardingRulesetByVirtualNetworkOutput(
+pulumi.Output<ListDnsForwardingRulesetByVirtualNetworkResult>
+listDnsForwardingRulesetByVirtualNetworkOutput(
   ListDnsForwardingRulesetByVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:listDnsForwardingRulesetByVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDnsForwardingRulesetByVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:listDnsForwardingRulesetByVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDnsForwardingRulesetByVirtualNetworkResult.fromMap);
 }
 
 /// Lists DNS resolver resource IDs linked to a virtual network.
@@ -387,15 +416,18 @@ Future<ListDnsResolverByVirtualNetworkResult> listDnsResolverByVirtualNetwork(
   return ListDnsResolverByVirtualNetworkResult.fromMap(result);
 }
 
-pulumi.Output<ListDnsResolverByVirtualNetworkResult> listDnsResolverByVirtualNetworkOutput(
+pulumi.Output<ListDnsResolverByVirtualNetworkResult>
+listDnsResolverByVirtualNetworkOutput(
   ListDnsResolverByVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:listDnsResolverByVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDnsResolverByVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:listDnsResolverByVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDnsResolverByVirtualNetworkResult.fromMap);
 }
 
 /// Lists DNS resolver policy resource IDs linked to a virtual network.
@@ -405,7 +437,8 @@ pulumi.Output<ListDnsResolverByVirtualNetworkResult> listDnsResolverByVirtualNet
 /// Other available API versions: 2025-05-01, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native dnsresolver [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dnsresolver_list_dns_resolver_policy_by_virtual_network_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListDnsResolverPolicyByVirtualNetworkResult> listDnsResolverPolicyByVirtualNetwork(
+Future<ListDnsResolverPolicyByVirtualNetworkResult>
+listDnsResolverPolicyByVirtualNetwork(
   ListDnsResolverPolicyByVirtualNetworkArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -418,13 +451,16 @@ Future<ListDnsResolverPolicyByVirtualNetworkResult> listDnsResolverPolicyByVirtu
   return ListDnsResolverPolicyByVirtualNetworkResult.fromMap(result);
 }
 
-pulumi.Output<ListDnsResolverPolicyByVirtualNetworkResult> listDnsResolverPolicyByVirtualNetworkOutput(
+pulumi.Output<ListDnsResolverPolicyByVirtualNetworkResult>
+listDnsResolverPolicyByVirtualNetworkOutput(
   ListDnsResolverPolicyByVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dnsresolver:listDnsResolverPolicyByVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDnsResolverPolicyByVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dnsresolver:listDnsResolverPolicyByVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDnsResolverPolicyByVirtualNetworkResult.fromMap);
 }

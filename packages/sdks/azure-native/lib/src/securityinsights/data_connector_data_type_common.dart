@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Common field for data type in data connectors.
-class DataConnectorDataTypeCommon {
+class const DataConnectorDataTypeCommon({
   /// Describe whether this data type connection is enabled or not.
-  final pulumi.Input<dynamic> state;
-
-  /// Creates a new [DataConnectorDataTypeCommon].
-  /// [state] Describe whether this data type connection is enabled or not.
-  const DataConnectorDataTypeCommon({
-    required this.state,
-  });
-
+  required final pulumi.Input<dynamic> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory DataConnectorDataTypeCommon.fromMap(Map<String, dynamic> map) {
-    return DataConnectorDataTypeCommon(
-      state: pulumi.Input.fromValue(map['state']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], (value) => value));
   }
 }

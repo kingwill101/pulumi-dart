@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoutingProfile.
 /// {@endtemplate}
 /// {@macro pulumi_connect_get_routing_profile_get_routing_profile_args_doc}
-class GetRoutingProfileArgs {
+class const GetRoutingProfileArgs({
   /// Reference to the hosting Amazon Connect Instance
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// Returns information on a specific Routing Profile by name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Returns information on a specific Routing Profile by Routing Profile ID
   ///
   /// &gt; **NOTE:** `instanceId` and one of either `name` or `routingProfileId` is required.
-  final pulumi.Input<String?>? routingProfileId;
+  final pulumi.Input<String?>? routingProfileId,
+
   /// Map of tags to assign to the Routing Profile.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetRoutingProfileArgs].
-  /// [instanceId] Reference to the hosting Amazon Connect Instance
-  /// [name] Returns information on a specific Routing Profile by name
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routingProfileId] Returns information on a specific Routing Profile by Routing Profile ID
-  /// [tags] Map of tags to assign to the Routing Profile.
-  const GetRoutingProfileArgs({
-    required this.instanceId,
-    this.name,
-    this.region,
-    this.routingProfileId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -44,13 +34,19 @@ class GetRoutingProfileArgs {
     };
   }
 
-  factory GetRoutingProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoutingProfileArgs(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingProfileId: (() { final guardedValue = map['routingProfileId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routingProfileId: pulumi.decodeOptionalInput(
+        map['routingProfileId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

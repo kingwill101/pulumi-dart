@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for external callout policies, including URI patterns, access types, and service types.
-class CalloutPolicy {
+class const CalloutPolicy({
   /// Type of the callout service, specifying the kind of external resource or service being accessed.
-  final pulumi.Input<dynamic>? calloutType;
+  final pulumi.Input<dynamic>? calloutType,
+
   /// Regular expression or FQDN pattern for the callout URI.
-  final pulumi.Input<String?>? calloutUriRegex;
+  final pulumi.Input<String?>? calloutUriRegex,
+
   /// Indicates whether outbound access is permitted for the specified URI pattern.
-  final pulumi.Input<dynamic>? outboundAccess;
-
-  /// Creates a new [CalloutPolicy].
-  /// [calloutType] Type of the callout service, specifying the kind of external resource or service being accessed.
-  /// [calloutUriRegex] Regular expression or FQDN pattern for the callout URI.
-  /// [outboundAccess] Indicates whether outbound access is permitted for the specified URI pattern.
-  const CalloutPolicy({
-    this.calloutType,
-    this.calloutUriRegex,
-    this.outboundAccess,
-  });
-
+  final pulumi.Input<dynamic>? outboundAccess,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'calloutType': ?calloutType,
@@ -29,11 +21,20 @@ class CalloutPolicy {
     };
   }
 
-  factory CalloutPolicy.fromMap(Map<String, dynamic> map) {
-    return CalloutPolicy(
-      calloutType: (() { final guardedValue = map['calloutType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      calloutUriRegex: (() { final guardedValue = map['calloutUriRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundAccess: (() { final guardedValue = map['outboundAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      calloutType: pulumi.decodeOptionalInput(
+        map['calloutType'],
+        (value) => value,
+      ),
+      calloutUriRegex: pulumi.decodeOptionalInput(
+        map['calloutUriRegex'],
+        pulumi.decodeString,
+      ),
+      outboundAccess: pulumi.decodeOptionalInput(
+        map['outboundAccess'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Facility settings.
-class FacilitySettings {
+class const FacilitySettings({
   /// The facilities cost.
-  final pulumi.Input<double?>? facilitiesCostPerKwh;
-
-  /// Creates a new [FacilitySettings].
-  /// [facilitiesCostPerKwh] The facilities cost.
-  const FacilitySettings({
-    this.facilitiesCostPerKwh,
-  });
-
+  final pulumi.Input<double?>? facilitiesCostPerKwh,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'facilitiesCostPerKwh': ?facilitiesCostPerKwh,
-    };
+    return <String, dynamic>{'facilitiesCostPerKwh': ?facilitiesCostPerKwh};
   }
 
-  factory FacilitySettings.fromMap(Map<String, dynamic> map) {
-    return FacilitySettings(
-      facilitiesCostPerKwh: (() { final guardedValue = map['facilitiesCostPerKwh']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      facilitiesCostPerKwh: pulumi.decodeOptionalInput(
+        map['facilitiesCostPerKwh'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

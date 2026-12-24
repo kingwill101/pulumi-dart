@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of OpenSearchPartitionInstanceTypeEnumValue
-class OpenSearchPartitionInstanceTypeEnumValueResponse {
+class const OpenSearchPartitionInstanceTypeEnumValueResponse({
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [OpenSearchPartitionInstanceTypeEnumValueResponse].
-  /// [value] Property value
-  const OpenSearchPartitionInstanceTypeEnumValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory OpenSearchPartitionInstanceTypeEnumValueResponse.fromMap(Map<String, dynamic> map) {
-    return OpenSearchPartitionInstanceTypeEnumValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServicePerimetersServicePerimeterSpecEgressPolicyEgressFromSourcePscEndpoint {
+class const ServicePerimetersServicePerimeterSpecEgressPolicyEgressFromSourcePscEndpoint({
   /// The full resource name of the global forwarding rule that identifies a Private Service Connect endpoint.
   /// Forwarding rule format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/forwardingRules/{FORWARDING_RULE_ID}`.
-  final pulumi.Input<String?>? forwardingRule;
-
-  /// Creates a new [ServicePerimetersServicePerimeterSpecEgressPolicyEgressFromSourcePscEndpoint].
-  /// [forwardingRule] The full resource name of the global forwarding rule that identifies a Private Service Connect endpoint.
-  const ServicePerimetersServicePerimeterSpecEgressPolicyEgressFromSourcePscEndpoint({
-    this.forwardingRule,
-  });
-
+  final pulumi.Input<String?>? forwardingRule,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'forwardingRule': ?forwardingRule,
-    };
+    return <String, dynamic>{'forwardingRule': ?forwardingRule};
   }
 
-  factory ServicePerimetersServicePerimeterSpecEgressPolicyEgressFromSourcePscEndpoint.fromMap(Map<String, dynamic> map) {
-    return ServicePerimetersServicePerimeterSpecEgressPolicyEgressFromSourcePscEndpoint(
-      forwardingRule: (() { final guardedValue = map['forwardingRule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forwardingRule: pulumi.decodeOptionalInput(
+        map['forwardingRule'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSpectrumApplicationsResultEdgeIps {
+class const GetSpectrumApplicationsResultEdgeIps({
   /// The IP versions supported for inbound connections on Spectrum anycast IPs.
   /// Available values: "all", "ipv4", "ipv6".
-  final pulumi.Input<String> connectivity;
+  required final pulumi.Input<String> connectivity,
+
   /// The array of customer owned IPs we broadcast via anycast for this hostname and application.
-  final pulumi.Input<List<String>> ips;
+  required final pulumi.Input<List<String>> ips,
+
   /// The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.
   /// Available values: "dynamic", "static".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetSpectrumApplicationsResultEdgeIps].
-  /// [connectivity] The IP versions supported for inbound connections on Spectrum anycast IPs.
-  /// [ips] The array of customer owned IPs we broadcast via anycast for this hostname and application.
-  /// [type] The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names.
-  const GetSpectrumApplicationsResultEdgeIps({
-    required this.connectivity,
-    required this.ips,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectivity': connectivity,
@@ -30,11 +22,17 @@ class GetSpectrumApplicationsResultEdgeIps {
     };
   }
 
-  factory GetSpectrumApplicationsResultEdgeIps.fromMap(Map<String, dynamic> map) {
-    return GetSpectrumApplicationsResultEdgeIps(
-      connectivity: pulumi.Input.fromValue(map['connectivity'] as String),
-      ips: pulumi.Input.fromValue((map['ips'] as List).cast<String>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectivity: pulumi.decodeInput(
+        map['connectivity'],
+        pulumi.decodeString,
+      ),
+      ips: pulumi.decodeInput(
+        map['ips'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Manifest artifact properties.
-class ManifestArtifactFormat {
+class const ManifestArtifactFormat({
   /// The artifact name
-  final pulumi.Input<String?>? artifactName;
+  final pulumi.Input<String?>? artifactName,
+
   /// The artifact type.
-  final pulumi.Input<dynamic>? artifactType;
+  final pulumi.Input<dynamic>? artifactType,
+
   /// The artifact version.
-  final pulumi.Input<String?>? artifactVersion;
-
-  /// Creates a new [ManifestArtifactFormat].
-  /// [artifactName] The artifact name
-  /// [artifactType] The artifact type.
-  /// [artifactVersion] The artifact version.
-  const ManifestArtifactFormat({
-    this.artifactName,
-    this.artifactType,
-    this.artifactVersion,
-  });
-
+  final pulumi.Input<String?>? artifactVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactName': ?artifactName,
@@ -29,11 +21,20 @@ class ManifestArtifactFormat {
     };
   }
 
-  factory ManifestArtifactFormat.fromMap(Map<String, dynamic> map) {
-    return ManifestArtifactFormat(
-      artifactName: (() { final guardedValue = map['artifactName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      artifactType: (() { final guardedValue = map['artifactType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      artifactVersion: (() { final guardedValue = map['artifactVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactName: pulumi.decodeOptionalInput(
+        map['artifactName'],
+        pulumi.decodeString,
+      ),
+      artifactType: pulumi.decodeOptionalInput(
+        map['artifactType'],
+        (value) => value,
+      ),
+      artifactVersion: pulumi.decodeOptionalInput(
+        map['artifactVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

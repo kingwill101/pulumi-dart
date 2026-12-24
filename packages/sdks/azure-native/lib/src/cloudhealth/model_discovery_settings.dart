@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for automatically discovering entities for the health model.
-class ModelDiscoverySettings {
+class const ModelDiscoverySettings({
   /// Whether to add all recommended signals to the discovered entities.
-  final pulumi.Input<dynamic> addRecommendedSignals;
+  required final pulumi.Input<dynamic> addRecommendedSignals,
+
   /// Which Managed Identity of the health model to use for discovery. Defaults to SystemAssigned, if not set. Can be set to 'SystemAssigned' or to the resource id of a user-assigned managed identity which is linked to the health model.
-  final pulumi.Input<String?>? identity;
+  final pulumi.Input<String?>? identity,
+
   /// The scope from which entities should be automatically discovered. For example, the resource id of a Service Group.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [ModelDiscoverySettings].
-  /// [addRecommendedSignals] Whether to add all recommended signals to the discovered entities.
-  /// [identity] Which Managed Identity of the health model to use for discovery. Defaults to SystemAssigned, if not set. Can be set to 'SystemAssigned' or to the resource id of a user-assigned managed identity which is linked to the health model.
-  /// [scope] The scope from which entities should be automatically discovered. For example, the resource id of a Service Group.
-  const ModelDiscoverySettings({
-    required this.addRecommendedSignals,
-    this.identity,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addRecommendedSignals': addRecommendedSignals,
@@ -29,11 +21,17 @@ class ModelDiscoverySettings {
     };
   }
 
-  factory ModelDiscoverySettings.fromMap(Map<String, dynamic> map) {
-    return ModelDiscoverySettings(
-      addRecommendedSignals: pulumi.Input.fromValue(map['addRecommendedSignals']),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addRecommendedSignals: pulumi.decodeInput(
+        map['addRecommendedSignals'],
+        (value) => value,
+      ),
+      identity: pulumi.decodeOptionalInput(
+        map['identity'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

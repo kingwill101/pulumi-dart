@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_approval_rule_template_args.dart';
 import 'get_approval_rule_template_result.dart';
 import 'get_repository_args.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetApprovalRuleTemplateResult> getApprovalRuleTemplateOutput(
   GetApprovalRuleTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:codecommit/getApprovalRuleTemplate:getApprovalRuleTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApprovalRuleTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:codecommit/getApprovalRuleTemplate:getApprovalRuleTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApprovalRuleTemplateResult.fromMap);
 }
 
 /// The CodeCommit Repository data source allows the ARN, Repository ID, Repository URL for HTTP and Repository URL for SSH to be retrieved for an CodeCommit repository.
@@ -255,9 +258,11 @@ pulumi.Output<GetRepositoryResult> getRepositoryOutput(
   GetRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:codecommit/getRepository:getRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:codecommit/getRepository:getRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryResult.fromMap);
 }

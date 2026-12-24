@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'r2_bucket_args.dart';
 import 'r2_bucket_state.dart';
 
@@ -143,18 +144,24 @@ import 'r2_bucket_state.dart';
 class R2Bucket extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the R2 resource.
   late final pulumi.Output<String> accountId;
+
   /// Creation timestamp.
   late final pulumi.Output<String> creationDate;
+
   /// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// Jurisdiction where objects in this bucket are guaranteed to be stored.
   /// Available values: "default", "eu", "fedramp", "us".
   late final pulumi.Output<String> jurisdiction;
+
   /// Location of the bucket.
   /// Available values: "apac", "eeur", "enam", "weur", "wnam", "oc".  Note: `location` is only honored the first time a bucket with a given name is created. If you delete and recreate a bucket with the same name, the original bucket location will be used. It is also a best-effort, not a guarantee, of bucket location.
   late final pulumi.Output<String> location;
+
   /// Name of the bucket.
   late final pulumi.Output<String> name;
+
   /// Storage class for newly uploaded objects, unless specified otherwise.
   /// Available values: "Standard", "InfrequentAccess".
   late final pulumi.Output<String> storageClass;
@@ -168,11 +175,11 @@ class R2Bucket extends pulumi.CustomResource {
     R2BucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2Bucket:R2Bucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/r2Bucket:R2Bucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     creationDate = registerOutput<String>('creationDate');
     forceDestroy = registerOutput<bool?>('forceDestroy');
@@ -201,11 +208,11 @@ class R2Bucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2Bucket:R2Bucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/r2Bucket:R2Bucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     creationDate = registerOutput<String>('creationDate');
     forceDestroy = registerOutput<bool?>('forceDestroy');
@@ -229,7 +236,7 @@ class R2Bucket extends pulumi.CustomResource {
     forceDestroy = registerOutput<bool?>('forceDestroy');
     jurisdiction = registerOutput<String>('jurisdiction');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     storageClass = registerOutput<String>('storageClass');
   }
 }

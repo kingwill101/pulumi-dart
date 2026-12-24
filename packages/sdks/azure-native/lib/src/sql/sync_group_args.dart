@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku.dart';
 import 'sync_group_schema.dart';
 
@@ -8,68 +9,49 @@ import 'sync_group_schema.dart';
 /// The set of arguments for SyncGroup.
 /// {@endtemplate}
 /// {@macro pulumi_sql_sync_group_args_doc}
-class SyncGroupArgs {
+class const SyncGroupArgs({
   /// Conflict logging retention period.
-  final pulumi.Input<int?>? conflictLoggingRetentionInDays;
+  final pulumi.Input<int?>? conflictLoggingRetentionInDays,
+
   /// Conflict resolution policy of the sync group.
-  final pulumi.Input<dynamic>? conflictResolutionPolicy;
+  final pulumi.Input<dynamic>? conflictResolutionPolicy,
+
   /// The name of the database on which the sync group is hosted.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// If conflict logging is enabled.
-  final pulumi.Input<bool?>? enableConflictLogging;
+  final pulumi.Input<bool?>? enableConflictLogging,
+
   /// Password for the sync group hub database credential.
-  final pulumi.Input<String?>? hubDatabasePassword;
+  final pulumi.Input<String?>? hubDatabasePassword,
+
   /// User name for the sync group hub database credential.
-  final pulumi.Input<String?>? hubDatabaseUserName;
+  final pulumi.Input<String?>? hubDatabaseUserName,
+
   /// Sync interval of the sync group.
-  final pulumi.Input<int?>? interval;
+  final pulumi.Input<int?>? interval,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Sync schema of the sync group.
-  final pulumi.Input<SyncGroupSchema?>? schema;
+  final pulumi.Input<SyncGroupSchema?>? schema,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The name and capacity of the SKU.
-  final pulumi.Input<Sku?>? sku;
+  final pulumi.Input<Sku?>? sku,
+
   /// ARM resource id of the sync database in the sync group.
-  final pulumi.Input<String?>? syncDatabaseId;
+  final pulumi.Input<String?>? syncDatabaseId,
+
   /// The name of the sync group.
-  final pulumi.Input<String?>? syncGroupName;
+  final pulumi.Input<String?>? syncGroupName,
+
   /// If use private link connection is enabled.
-  final pulumi.Input<bool?>? usePrivateLinkConnection;
-
-  /// Creates a new [SyncGroupArgs].
-  /// [conflictLoggingRetentionInDays] Conflict logging retention period.
-  /// [conflictResolutionPolicy] Conflict resolution policy of the sync group.
-  /// [databaseName] The name of the database on which the sync group is hosted.
-  /// [enableConflictLogging] If conflict logging is enabled.
-  /// [hubDatabasePassword] Password for the sync group hub database credential.
-  /// [hubDatabaseUserName] User name for the sync group hub database credential.
-  /// [interval] Sync interval of the sync group.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [schema] Sync schema of the sync group.
-  /// [serverName] The name of the server.
-  /// [sku] The name and capacity of the SKU.
-  /// [syncDatabaseId] ARM resource id of the sync database in the sync group.
-  /// [syncGroupName] The name of the sync group.
-  /// [usePrivateLinkConnection] If use private link connection is enabled.
-  const SyncGroupArgs({
-    this.conflictLoggingRetentionInDays,
-    this.conflictResolutionPolicy,
-    required this.databaseName,
-    this.enableConflictLogging,
-    this.hubDatabasePassword,
-    this.hubDatabaseUserName,
-    this.interval,
-    required this.resourceGroupName,
-    this.schema,
-    required this.serverName,
-    this.sku,
-    this.syncDatabaseId,
-    this.syncGroupName,
-    this.usePrivateLinkConnection,
-  });
-
+  final pulumi.Input<bool?>? usePrivateLinkConnection,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conflictLoggingRetentionInDays': ?conflictLoggingRetentionInDays,
@@ -80,31 +62,71 @@ class SyncGroupArgs {
       'hubDatabaseUserName': ?hubDatabaseUserName,
       'interval': ?interval,
       'resourceGroupName': resourceGroupName,
-      'schema': ?pulumi.Input.mapOptionalInputValue<SyncGroupSchema, Map<String, dynamic>>(schema, (value) => value.toMap()),
+      'schema':
+          ?pulumi.Input.mapOptionalInputValue<
+            SyncGroupSchema,
+            Map<String, dynamic>
+          >(schema, (value) => value.toMap()),
       'serverName': serverName,
-      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'syncDatabaseId': ?syncDatabaseId,
       'syncGroupName': ?syncGroupName,
       'usePrivateLinkConnection': ?usePrivateLinkConnection,
     };
   }
 
-  factory SyncGroupArgs.fromMap(Map<String, dynamic> map) {
-    return SyncGroupArgs(
-      conflictLoggingRetentionInDays: (() { final guardedValue = map['conflictLoggingRetentionInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      conflictResolutionPolicy: (() { final guardedValue = map['conflictResolutionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      enableConflictLogging: (() { final guardedValue = map['enableConflictLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      hubDatabasePassword: (() { final guardedValue = map['hubDatabasePassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hubDatabaseUserName: (() { final guardedValue = map['hubDatabaseUserName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SyncGroupSchema.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Sku.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      syncDatabaseId: (() { final guardedValue = map['syncDatabaseId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      syncGroupName: (() { final guardedValue = map['syncGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usePrivateLinkConnection: (() { final guardedValue = map['usePrivateLinkConnection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conflictLoggingRetentionInDays: pulumi.decodeOptionalInput(
+        map['conflictLoggingRetentionInDays'],
+        pulumi.decodeInt,
+      ),
+      conflictResolutionPolicy: pulumi.decodeOptionalInput(
+        map['conflictResolutionPolicy'],
+        (value) => value,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      enableConflictLogging: pulumi.decodeOptionalInput(
+        map['enableConflictLogging'],
+        pulumi.decodeBool,
+      ),
+      hubDatabasePassword: pulumi.decodeOptionalInput(
+        map['hubDatabasePassword'],
+        pulumi.decodeString,
+      ),
+      hubDatabaseUserName: pulumi.decodeOptionalInput(
+        map['hubDatabaseUserName'],
+        pulumi.decodeString,
+      ),
+      interval: pulumi.decodeOptionalInput(map['interval'], pulumi.decodeInt),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schema: pulumi.decodeOptionalObjectInput(
+        map['schema'],
+        SyncGroupSchema.fromMap,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      sku: pulumi.decodeOptionalObjectInput(map['sku'], Sku.fromMap),
+      syncDatabaseId: pulumi.decodeOptionalInput(
+        map['syncDatabaseId'],
+        pulumi.decodeString,
+      ),
+      syncGroupName: pulumi.decodeOptionalInput(
+        map['syncGroupName'],
+        pulumi.decodeString,
+      ),
+      usePrivateLinkConnection: pulumi.decodeOptionalInput(
+        map['usePrivateLinkConnection'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

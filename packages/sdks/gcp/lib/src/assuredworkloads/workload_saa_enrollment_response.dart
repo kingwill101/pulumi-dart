@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadSaaEnrollmentResponse {
+class const WorkloadSaaEnrollmentResponse({
   /// Indicates SAA enrollment setup error if any.
-  final pulumi.Input<List<String>?>? setupErrors;
+  final pulumi.Input<List<String>?>? setupErrors,
+
   /// Indicates SAA enrollment status of a given workload. Possible values: SETUP_STATE_UNSPECIFIED, STATUS_PENDING, STATUS_COMPLETE
-  final pulumi.Input<String?>? setupStatus;
-
-  /// Creates a new [WorkloadSaaEnrollmentResponse].
-  /// [setupErrors] Indicates SAA enrollment setup error if any.
-  /// [setupStatus] Indicates SAA enrollment status of a given workload. Possible values: SETUP_STATE_UNSPECIFIED, STATUS_PENDING, STATUS_COMPLETE
-  const WorkloadSaaEnrollmentResponse({
-    this.setupErrors,
-    this.setupStatus,
-  });
-
+  final pulumi.Input<String?>? setupStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'setupErrors': ?setupErrors,
@@ -23,10 +16,16 @@ class WorkloadSaaEnrollmentResponse {
     };
   }
 
-  factory WorkloadSaaEnrollmentResponse.fromMap(Map<String, dynamic> map) {
-    return WorkloadSaaEnrollmentResponse(
-      setupErrors: (() { final guardedValue = map['setupErrors']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      setupStatus: (() { final guardedValue = map['setupStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      setupErrors: pulumi.decodeOptionalInput(
+        map['setupErrors'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      setupStatus: pulumi.decodeOptionalInput(
+        map['setupStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

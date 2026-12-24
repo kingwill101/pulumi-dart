@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_peering_connection_accepter.dart';
 import 'vpc_peering_connection_args.dart';
 import 'vpc_peering_connection_requester.dart';
@@ -706,24 +707,34 @@ import 'vpc_peering_connection_state.dart';
 class VpcPeeringConnection extends pulumi.CustomResource {
   /// Status of the VPC Peering Connection request.
   late final pulumi.Output<String> acceptStatus;
+
   /// Configuration block for [VPC Peering Connection](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html) options to set for the VPC that accepts the peering connection (a maximum of one). See `accepter` Block below.
   late final pulumi.Output<VpcPeeringConnectionAccepter> accepter;
+
   /// Whether to accept the peering (both VPCs need to be in the same AWS account and region).
   late final pulumi.Output<bool?> autoAccept;
+
   /// AWS account ID of the target peer VPC. Defaults to the account ID the AWS provider is currently connected to, so must be managed if connecting cross-account.
   late final pulumi.Output<String> peerOwnerId;
+
   /// Region of the accepter VPC of the VPC Peering Connection. `autoAccept` must be `false`, and use the `aws.ec2.VpcPeeringConnectionAccepter` to manage the accepter side.
   late final pulumi.Output<String> peerRegion;
+
   /// ID of the target VPC with which you are creating the VPC Peering Connection.
   late final pulumi.Output<String> peerVpcId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for [VPC Peering Connection](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html) options to set for the VPC that requests the peering connection (a maximum of one). See `requester` Block below.
   late final pulumi.Output<VpcPeeringConnectionRequester> requester;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ID of the requester VPC.
   late final pulumi.Output<String> vpcId;
 
@@ -736,21 +747,45 @@ class VpcPeeringConnection extends pulumi.CustomResource {
     VpcPeeringConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcPeeringConnection:VpcPeeringConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcPeeringConnection:VpcPeeringConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceptStatus = registerOutput<String>('acceptStatus');
-    accepter = registerOutput<VpcPeeringConnectionAccepter>('accepter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcPeeringConnectionAccepter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accepter = registerOutput<VpcPeeringConnectionAccepter>(
+      'accepter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcPeeringConnectionAccepter.fromMap,
+      ),
+    );
     autoAccept = registerOutput<bool?>('autoAccept');
     peerOwnerId = registerOutput<String>('peerOwnerId');
     peerRegion = registerOutput<String>('peerRegion');
     peerVpcId = registerOutput<String>('peerVpcId');
     region = registerOutput<String>('region');
-    requester = registerOutput<VpcPeeringConnectionRequester>('requester', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcPeeringConnectionRequester.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    requester = registerOutput<VpcPeeringConnectionRequester>(
+      'requester',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcPeeringConnectionRequester.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -773,21 +808,45 @@ class VpcPeeringConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcPeeringConnection:VpcPeeringConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcPeeringConnection:VpcPeeringConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceptStatus = registerOutput<String>('acceptStatus');
-    accepter = registerOutput<VpcPeeringConnectionAccepter>('accepter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcPeeringConnectionAccepter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accepter = registerOutput<VpcPeeringConnectionAccepter>(
+      'accepter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcPeeringConnectionAccepter.fromMap,
+      ),
+    );
     autoAccept = registerOutput<bool?>('autoAccept');
     peerOwnerId = registerOutput<String>('peerOwnerId');
     peerRegion = registerOutput<String>('peerRegion');
     peerVpcId = registerOutput<String>('peerVpcId');
     region = registerOutput<String>('region');
-    requester = registerOutput<VpcPeeringConnectionRequester>('requester', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcPeeringConnectionRequester.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    requester = registerOutput<VpcPeeringConnectionRequester>(
+      'requester',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcPeeringConnectionRequester.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -801,15 +860,39 @@ class VpcPeeringConnection extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     acceptStatus = registerOutput<String>('acceptStatus');
-    accepter = registerOutput<VpcPeeringConnectionAccepter>('accepter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcPeeringConnectionAccepter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accepter = registerOutput<VpcPeeringConnectionAccepter>(
+      'accepter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcPeeringConnectionAccepter.fromMap,
+      ),
+    );
     autoAccept = registerOutput<bool?>('autoAccept');
     peerOwnerId = registerOutput<String>('peerOwnerId');
     peerRegion = registerOutput<String>('peerRegion');
     peerVpcId = registerOutput<String>('peerVpcId');
     region = registerOutput<String>('region');
-    requester = registerOutput<VpcPeeringConnectionRequester>('requester', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcPeeringConnectionRequester.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    requester = registerOutput<VpcPeeringConnectionRequester>(
+      'requester',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcPeeringConnectionRequester.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SessionTemplateRuntimeConfig {
+class const SessionTemplateRuntimeConfig({
   /// Optional custom container image for the job runtime environment. If not specified, a default container image will be used.
-  final pulumi.Input<String?>? containerImage;
+  final pulumi.Input<String?>? containerImage,
+
   /// (Output)
   /// A mapping of property names to values, which are used to configure workload execution.
-  final pulumi.Input<Map<String, String>?>? effectiveProperties;
+  final pulumi.Input<Map<String, String>?>? effectiveProperties,
+
   /// A mapping of property names to values, which are used to configure workload execution.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// Version of the session runtime.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [SessionTemplateRuntimeConfig].
-  /// [containerImage] Optional custom container image for the job runtime environment. If not specified, a default container image will be used.
-  /// [effectiveProperties] (Output)
-  /// [properties] A mapping of property names to values, which are used to configure workload execution.
-  /// [version] Version of the session runtime.
-  const SessionTemplateRuntimeConfig({
-    this.containerImage,
-    this.effectiveProperties,
-    this.properties,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerImage': ?containerImage,
@@ -34,12 +25,21 @@ class SessionTemplateRuntimeConfig {
     };
   }
 
-  factory SessionTemplateRuntimeConfig.fromMap(Map<String, dynamic> map) {
-    return SessionTemplateRuntimeConfig(
-      containerImage: (() { final guardedValue = map['containerImage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      effectiveProperties: (() { final guardedValue = map['effectiveProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerImage: pulumi.decodeOptionalInput(
+        map['containerImage'],
+        pulumi.decodeString,
+      ),
+      effectiveProperties: pulumi.decodeOptionalInput(
+        map['effectiveProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

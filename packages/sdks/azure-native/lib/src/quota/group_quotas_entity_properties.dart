@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupQuotasEntityProperties {
+class const GroupQuotasEntityProperties({
   /// Display name of the GroupQuota entity.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [GroupQuotasEntityProperties].
-  /// [displayName] Display name of the GroupQuota entity.
-  const GroupQuotasEntityProperties({
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': ?displayName,
-    };
+    return <String, dynamic>{'displayName': ?displayName};
   }
 
-  factory GroupQuotasEntityProperties.fromMap(Map<String, dynamic> map) {
-    return GroupQuotasEntityProperties(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

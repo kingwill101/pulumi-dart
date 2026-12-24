@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum CertificateStatus implements pulumi.PulumiEnum<String> {
+enum CertificateStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   eXPIRED("EXPIRED"),
   fAILED("FAILED"),
   iNACTIVE("INACTIVE"),
@@ -10,16 +11,14 @@ enum CertificateStatus implements pulumi.PulumiEnum<String> {
   rEVOKED("REVOKED"),
   vALIDATIONTIMEDOUT("VALIDATION_TIMED_OUT");
 
-  const CertificateStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CertificateStatus fromValue(String value) {
-    for (final item in CertificateStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CertificateStatus value: $value');
-  }
+  static CertificateStatus fromValue(String value) => switch (value) {
+    "EXPIRED" => .eXPIRED,
+    "FAILED" => .fAILED,
+    "INACTIVE" => .iNACTIVE,
+    "ISSUED" => .iSSUED,
+    "PENDING_VALIDATION" => .pENDINGVALIDATION,
+    "REVOKED" => .rEVOKED,
+    "VALIDATION_TIMED_OUT" => .vALIDATIONTIMEDOUT,
+    _ => throw ArgumentError('Unknown CertificateStatus value: $value'),
+  };
 }

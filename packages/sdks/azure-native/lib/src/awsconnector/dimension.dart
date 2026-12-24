@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Dimension
-class Dimension {
+class const Dimension({
   /// The name for the CW metric dimension that the metric filter creates. Dimension names must contain only ASCII characters, must include at least one non-whitespace character, and cannot start with a colon (:).
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The name of the dimension, from 1–255 characters in length. This dimension name must have been included when the metric was published.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Property value
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [Dimension].
-  /// [key] The name for the CW metric dimension that the metric filter creates. Dimension names must contain only ASCII characters, must include at least one non-whitespace character, and cannot start with a colon (:).
-  /// [name] The name of the dimension, from 1–255 characters in length. This dimension name must have been included when the metric was published.
-  /// [value] Property value
-  const Dimension({
-    this.key,
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'name': ?name, 'value': ?value};
   }
 
-  factory Dimension.fromMap(Map<String, dynamic> map) {
-    return Dimension(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

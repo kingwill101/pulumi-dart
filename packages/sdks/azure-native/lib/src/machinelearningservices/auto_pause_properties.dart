@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auto pause properties
-class AutoPauseProperties {
-  final pulumi.Input<int?>? delayInMinutes;
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [AutoPauseProperties].
-  /// [delayInMinutes] Optional.
-  /// [enabled] Optional.
-  const AutoPauseProperties({
-    this.delayInMinutes,
-    this.enabled,
-  });
-
+class const AutoPauseProperties({
+  final pulumi.Input<int?>? delayInMinutes,
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'delayInMinutes': ?delayInMinutes,
@@ -22,10 +14,13 @@ class AutoPauseProperties {
     };
   }
 
-  factory AutoPauseProperties.fromMap(Map<String, dynamic> map) {
-    return AutoPauseProperties(
-      delayInMinutes: (() { final guardedValue = map['delayInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      delayInMinutes: pulumi.decodeOptionalInput(
+        map['delayInMinutes'],
+        pulumi.decodeInt,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

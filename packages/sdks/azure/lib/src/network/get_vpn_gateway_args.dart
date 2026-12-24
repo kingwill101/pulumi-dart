@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVpnGateway.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_vpn_gateway_get_vpn_gateway_args_doc}
-class GetVpnGatewayArgs {
+class const GetVpnGatewayArgs({
   /// The Name of the VPN Gateway.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the VPN Gateway exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetVpnGatewayArgs].
-  /// [name] The Name of the VPN Gateway.
-  /// [resourceGroupName] The name of the Resource Group where the VPN Gateway exists.
-  const GetVpnGatewayArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetVpnGatewayArgs {
     };
   }
 
-  factory GetVpnGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetVpnGatewayArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

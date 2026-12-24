@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_adaptive_routing.dart';
 import 'load_balancer_args.dart';
 import 'load_balancer_location_strategy.dart';
@@ -1396,45 +1397,65 @@ import 'load_balancer_state.dart';
 class LoadBalancer extends pulumi.CustomResource {
   /// Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin.
   late final pulumi.Output<LoadBalancerAdaptiveRouting> adaptiveRouting;
+
   /// A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region*pool mapping if it exists else to default*pools.
   late final pulumi.Output<Map<String, List<String>>> countryPools;
   late final pulumi.Output<String> createdOn;
+
   /// A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when regionPools are not configured for a given region.
   late final pulumi.Output<List<String>> defaultPools;
+
   /// Object description.
   late final pulumi.Output<String> description;
+
   /// Whether to enable (the default) this load balancer.
   late final pulumi.Output<bool> enabled;
+
   /// The pool ID to use when all other pools are detected as unhealthy.
   late final pulumi.Output<String> fallbackPool;
+
   /// Controls location-based steering for non-proxied requests. See `steeringPolicy` to learn how steering is affected.
   late final pulumi.Output<LoadBalancerLocationStrategy> locationStrategy;
   late final pulumi.Output<String> modifiedOn;
+
   /// The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used.
   late final pulumi.Output<String> name;
+
   /// List of networks where Load Balancer or Pool is enabled.
   late final pulumi.Output<List<String>> networks;
+
   /// An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`regionPools` / `countryPools` / `popPools` / `defaultPools` / `steeringPolicy` / `randomSteering` / `fallbackPool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged.
   late final pulumi.Output<List<LoadBalancerPoolSet>> poolSets;
+
   /// Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country*pool, then region*pool mapping if it exists else to default_pools.
   late final pulumi.Output<Map<String, List<String>>> popPools;
+
   /// Whether the hostname should be gray clouded (false) or orange clouded (true).
   late final pulumi.Output<bool> proxied;
+
   /// Configures pool weights.
   late final pulumi.Output<LoadBalancerRandomSteering> randomSteering;
+
   /// A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools.
   late final pulumi.Output<Map<String, List<String>>> regionPools;
+
   /// BETA Field Not General Access: A list of rules for this load balancer to execute.
   late final pulumi.Output<List<LoadBalancerRule>> rules;
+
   /// Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ipCookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `sessionAffinityTtl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `sessionAffinityAttributes` for additional required configuration.
   /// Available values: "none", "cookie", "ipCookie", "header".
   late final pulumi.Output<String> sessionAffinity;
+
   /// Configures attributes for session affinity.
-  late final pulumi.Output<LoadBalancerSessionAffinityAttributes> sessionAffinityAttributes;
+  late final pulumi.Output<LoadBalancerSessionAffinityAttributes>
+  sessionAffinityAttributes;
+
   /// Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `sessionAffinity` policy are: - `"cookie"` / `"ipCookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified.
   late final pulumi.Output<double> sessionAffinityTtl;
+
   /// Steering Policy for this load balancer.
   late final pulumi.Output<String> steeringPolicy;
+
   /// Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers.
   late final pulumi.Output<double> ttl;
   late final pulumi.Output<String> zoneId;
@@ -1449,30 +1470,102 @@ class LoadBalancer extends pulumi.CustomResource {
     LoadBalancerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancer:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    adaptiveRouting = registerOutput<LoadBalancerAdaptiveRouting>('adaptiveRouting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerAdaptiveRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    countryPools = registerOutput<Map<String, List<String>>>('countryPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+         'cloudflare:index/loadBalancer:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    adaptiveRouting = registerOutput<LoadBalancerAdaptiveRouting>(
+      'adaptiveRouting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerAdaptiveRouting.fromMap),
+    );
+    countryPools = registerOutput<Map<String, List<String>>>(
+      'countryPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
-    defaultPools = registerOutput<List<String>>('defaultPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    defaultPools = registerOutput<List<String>>(
+      'defaultPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     fallbackPool = registerOutput<String>('fallbackPool');
-    locationStrategy = registerOutput<LoadBalancerLocationStrategy>('locationStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerLocationStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    locationStrategy = registerOutput<LoadBalancerLocationStrategy>(
+      'locationStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerLocationStrategy.fromMap,
+      ),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<String>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    poolSets = registerOutput<List<LoadBalancerPoolSet>>('poolSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPoolSet>(guardedValue, (value) => LoadBalancerPoolSet.fromMap((value as Map).cast<String, dynamic>())); });
-    popPools = registerOutput<Map<String, List<String>>>('popPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    networks = registerOutput<List<String>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    poolSets = registerOutput<List<LoadBalancerPoolSet>>(
+      'poolSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerPoolSet.fromMap),
+      ),
+    );
+    popPools = registerOutput<Map<String, List<String>>>(
+      'popPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     proxied = registerOutput<bool>('proxied');
-    randomSteering = registerOutput<LoadBalancerRandomSteering>('randomSteering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerRandomSteering.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    regionPools = registerOutput<Map<String, List<String>>>('regionPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
-    rules = registerOutput<List<LoadBalancerRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerRule>(guardedValue, (value) => LoadBalancerRule.fromMap((value as Map).cast<String, dynamic>())); });
+    randomSteering = registerOutput<LoadBalancerRandomSteering>(
+      'randomSteering',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerRandomSteering.fromMap),
+    );
+    regionPools = registerOutput<Map<String, List<String>>>(
+      'regionPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    rules = registerOutput<List<LoadBalancerRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerRule.fromMap),
+      ),
+    );
     sessionAffinity = registerOutput<String>('sessionAffinity');
-    sessionAffinityAttributes = registerOutput<LoadBalancerSessionAffinityAttributes>('sessionAffinityAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerSessionAffinityAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sessionAffinityAttributes =
+        registerOutput<LoadBalancerSessionAffinityAttributes>(
+          'sessionAffinityAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LoadBalancerSessionAffinityAttributes.fromMap,
+          ),
+        );
     sessionAffinityTtl = registerOutput<double>('sessionAffinityTtl');
     steeringPolicy = registerOutput<String>('steeringPolicy');
     ttl = registerOutput<double>('ttl');
@@ -1499,30 +1592,102 @@ class LoadBalancer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancer:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    adaptiveRouting = registerOutput<LoadBalancerAdaptiveRouting>('adaptiveRouting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerAdaptiveRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    countryPools = registerOutput<Map<String, List<String>>>('countryPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+         'cloudflare:index/loadBalancer:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    adaptiveRouting = registerOutput<LoadBalancerAdaptiveRouting>(
+      'adaptiveRouting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerAdaptiveRouting.fromMap),
+    );
+    countryPools = registerOutput<Map<String, List<String>>>(
+      'countryPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
-    defaultPools = registerOutput<List<String>>('defaultPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    defaultPools = registerOutput<List<String>>(
+      'defaultPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     fallbackPool = registerOutput<String>('fallbackPool');
-    locationStrategy = registerOutput<LoadBalancerLocationStrategy>('locationStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerLocationStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    locationStrategy = registerOutput<LoadBalancerLocationStrategy>(
+      'locationStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerLocationStrategy.fromMap,
+      ),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<String>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    poolSets = registerOutput<List<LoadBalancerPoolSet>>('poolSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPoolSet>(guardedValue, (value) => LoadBalancerPoolSet.fromMap((value as Map).cast<String, dynamic>())); });
-    popPools = registerOutput<Map<String, List<String>>>('popPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    networks = registerOutput<List<String>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    poolSets = registerOutput<List<LoadBalancerPoolSet>>(
+      'poolSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerPoolSet.fromMap),
+      ),
+    );
+    popPools = registerOutput<Map<String, List<String>>>(
+      'popPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     proxied = registerOutput<bool>('proxied');
-    randomSteering = registerOutput<LoadBalancerRandomSteering>('randomSteering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerRandomSteering.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    regionPools = registerOutput<Map<String, List<String>>>('regionPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
-    rules = registerOutput<List<LoadBalancerRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerRule>(guardedValue, (value) => LoadBalancerRule.fromMap((value as Map).cast<String, dynamic>())); });
+    randomSteering = registerOutput<LoadBalancerRandomSteering>(
+      'randomSteering',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerRandomSteering.fromMap),
+    );
+    regionPools = registerOutput<Map<String, List<String>>>(
+      'regionPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    rules = registerOutput<List<LoadBalancerRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerRule.fromMap),
+      ),
+    );
     sessionAffinity = registerOutput<String>('sessionAffinity');
-    sessionAffinityAttributes = registerOutput<LoadBalancerSessionAffinityAttributes>('sessionAffinityAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerSessionAffinityAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sessionAffinityAttributes =
+        registerOutput<LoadBalancerSessionAffinityAttributes>(
+          'sessionAffinityAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LoadBalancerSessionAffinityAttributes.fromMap,
+          ),
+        );
     sessionAffinityTtl = registerOutput<double>('sessionAffinityTtl');
     steeringPolicy = registerOutput<String>('steeringPolicy');
     ttl = registerOutput<double>('ttl');
@@ -1539,25 +1704,97 @@ class LoadBalancer extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    adaptiveRouting = registerOutput<LoadBalancerAdaptiveRouting>('adaptiveRouting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerAdaptiveRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    countryPools = registerOutput<Map<String, List<String>>>('countryPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    adaptiveRouting = registerOutput<LoadBalancerAdaptiveRouting>(
+      'adaptiveRouting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerAdaptiveRouting.fromMap),
+    );
+    countryPools = registerOutput<Map<String, List<String>>>(
+      'countryPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
-    defaultPools = registerOutput<List<String>>('defaultPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    defaultPools = registerOutput<List<String>>(
+      'defaultPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     fallbackPool = registerOutput<String>('fallbackPool');
-    locationStrategy = registerOutput<LoadBalancerLocationStrategy>('locationStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerLocationStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    locationStrategy = registerOutput<LoadBalancerLocationStrategy>(
+      'locationStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerLocationStrategy.fromMap,
+      ),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
-    networks = registerOutput<List<String>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    poolSets = registerOutput<List<LoadBalancerPoolSet>>('poolSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPoolSet>(guardedValue, (value) => LoadBalancerPoolSet.fromMap((value as Map).cast<String, dynamic>())); });
-    popPools = registerOutput<Map<String, List<String>>>('popPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    name = registerOutput<String>('name');
+    networks = registerOutput<List<String>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    poolSets = registerOutput<List<LoadBalancerPoolSet>>(
+      'poolSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerPoolSet.fromMap),
+      ),
+    );
+    popPools = registerOutput<Map<String, List<String>>>(
+      'popPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
     proxied = registerOutput<bool>('proxied');
-    randomSteering = registerOutput<LoadBalancerRandomSteering>('randomSteering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerRandomSteering.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    regionPools = registerOutput<Map<String, List<String>>>('regionPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
-    rules = registerOutput<List<LoadBalancerRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerRule>(guardedValue, (value) => LoadBalancerRule.fromMap((value as Map).cast<String, dynamic>())); });
+    randomSteering = registerOutput<LoadBalancerRandomSteering>(
+      'randomSteering',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerRandomSteering.fromMap),
+    );
+    regionPools = registerOutput<Map<String, List<String>>>(
+      'regionPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    rules = registerOutput<List<LoadBalancerRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, LoadBalancerRule.fromMap),
+      ),
+    );
     sessionAffinity = registerOutput<String>('sessionAffinity');
-    sessionAffinityAttributes = registerOutput<LoadBalancerSessionAffinityAttributes>('sessionAffinityAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerSessionAffinityAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sessionAffinityAttributes =
+        registerOutput<LoadBalancerSessionAffinityAttributes>(
+          'sessionAffinityAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LoadBalancerSessionAffinityAttributes.fromMap,
+          ),
+        );
     sessionAffinityTtl = registerOutput<double>('sessionAffinityTtl');
     steeringPolicy = registerOutput<String>('steeringPolicy');
     ttl = registerOutput<double>('ttl');

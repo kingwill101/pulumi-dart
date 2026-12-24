@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_bus_args.dart';
 import 'event_bus_dead_letter_config.dart';
 import 'event_bus_log_config.dart';
@@ -2011,24 +2012,33 @@ import 'event_bus_state.dart';
 class EventBus extends pulumi.CustomResource {
   /// ARN of the event bus.
   late final pulumi.Output<String> arn;
+
   /// Configuration details of the Amazon SQS queue for EventBridge to use as a dead-letter queue (DLQ). This block supports the following arguments:
   late final pulumi.Output<EventBusDeadLetterConfig?> deadLetterConfig;
+
   /// Event bus description.
   late final pulumi.Output<String?> description;
+
   /// Partner event source that the new event bus will be matched with. Must match `name`.
   late final pulumi.Output<String?> eventSourceName;
+
   /// Identifier of the AWS KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt events on this event bus. The identifier can be the key ARN, KeyId, key alias, or key alias ARN.
   late final pulumi.Output<String?> kmsKeyIdentifier;
+
   /// Block for logging configuration settings for the event bus.
   late final pulumi.Output<EventBusLogConfig?> logConfig;
+
   /// Name of the new event bus. The names of custom event buses can't contain the / character. To create a partner event bus, ensure that the `name` matches the `eventSourceName`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -2041,21 +2051,41 @@ class EventBus extends pulumi.CustomResource {
     EventBusArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/eventBus:EventBus',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/eventBus:EventBus',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deadLetterConfig = registerOutput<EventBusDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterConfig = registerOutput<EventBusDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusDeadLetterConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
     eventSourceName = registerOutput<String?>('eventSourceName');
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    logConfig = registerOutput<EventBusLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<EventBusLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [EventBus] resource's state with the given [name] and [id].
@@ -2077,21 +2107,41 @@ class EventBus extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/eventBus:EventBus',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/eventBus:EventBus',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deadLetterConfig = registerOutput<EventBusDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterConfig = registerOutput<EventBusDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusDeadLetterConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
     eventSourceName = registerOutput<String?>('eventSourceName');
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    logConfig = registerOutput<EventBusLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<EventBusLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EventBus] resource.
@@ -2104,14 +2154,34 @@ class EventBus extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deadLetterConfig = registerOutput<EventBusDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterConfig = registerOutput<EventBusDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusDeadLetterConfig.fromMap),
+    );
     description = registerOutput<String?>('description');
     eventSourceName = registerOutput<String?>('eventSourceName');
     kmsKeyIdentifier = registerOutput<String?>('kmsKeyIdentifier');
-    logConfig = registerOutput<EventBusLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventBusLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    logConfig = registerOutput<EventBusLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventBusLogConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_streamanalytics_get_private_endpoint_args_doc}
-class GetPrivateEndpointArgs {
+class const GetPrivateEndpointArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the private endpoint.
-  final pulumi.Input<String> privateEndpointName;
+  required final pulumi.Input<String> privateEndpointName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateEndpointArgs].
-  /// [clusterName] The name of the cluster.
-  /// [privateEndpointName] The name of the private endpoint.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPrivateEndpointArgs({
-    required this.clusterName,
-    required this.privateEndpointName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,17 @@ class GetPrivateEndpointArgs {
     };
   }
 
-  factory GetPrivateEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      privateEndpointName: pulumi.Input.fromValue(map['privateEndpointName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      privateEndpointName: pulumi.decodeInput(
+        map['privateEndpointName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

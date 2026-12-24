@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of key vault to get the secrets for password.
-class SecretPasswordKeyVaultPropertiesResponse {
+class const SecretPasswordKeyVaultPropertiesResponse({
   /// The Uri of KeyVault.
-  final pulumi.Input<String> keyVaultUri;
+  required final pulumi.Input<String> keyVaultUri,
+
   /// The name of KeyVault password secret.
-  final pulumi.Input<String> secretName;
-
-  /// Creates a new [SecretPasswordKeyVaultPropertiesResponse].
-  /// [keyVaultUri] The Uri of KeyVault.
-  /// [secretName] The name of KeyVault password secret.
-  const SecretPasswordKeyVaultPropertiesResponse({
-    required this.keyVaultUri,
-    required this.secretName,
-  });
-
+  required final pulumi.Input<String> secretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultUri': keyVaultUri,
@@ -24,10 +17,10 @@ class SecretPasswordKeyVaultPropertiesResponse {
     };
   }
 
-  factory SecretPasswordKeyVaultPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SecretPasswordKeyVaultPropertiesResponse(
-      keyVaultUri: pulumi.Input.fromValue(map['keyVaultUri'] as String),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultUri: pulumi.decodeInput(map['keyVaultUri'], pulumi.decodeString),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
     );
   }
 }

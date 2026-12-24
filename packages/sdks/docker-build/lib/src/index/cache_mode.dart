@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CacheMode implements pulumi.PulumiEnum<String> {
+enum CacheMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMin("min"),
   valueMax("max");
 
-  const CacheMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CacheMode fromValue(String value) {
-    for (final item in CacheMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CacheMode value: $value');
-  }
+  static CacheMode fromValue(String value) => switch (value) {
+    "min" => .valueMin,
+    "max" => .valueMax,
+    _ => throw ArgumentError('Unknown CacheMode value: $value'),
+  };
 }

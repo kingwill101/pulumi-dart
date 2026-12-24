@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Tag.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_tag_args_doc}
-class TagArgs {
+class const TagArgs({
   /// Tag name.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Tag identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? tagId;
-
-  /// Creates a new [TagArgs].
-  /// [displayName] Tag name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [tagId] Tag identifier. Must be unique in the current API Management service instance.
-  const TagArgs({
-    required this.displayName,
-    required this.resourceGroupName,
-    required this.serviceName,
-    this.tagId,
-  });
-
+  final pulumi.Input<String?>? tagId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -37,12 +28,15 @@ class TagArgs {
     };
   }
 
-  factory TagArgs.fromMap(Map<String, dynamic> map) {
-    return TagArgs(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      tagId: (() { final guardedValue = map['tagId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      tagId: pulumi.decodeOptionalInput(map['tagId'], pulumi.decodeString),
     );
   }
 }

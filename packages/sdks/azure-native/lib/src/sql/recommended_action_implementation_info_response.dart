@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains information for manual implementation for an Azure SQL Database, Server or Elastic Pool Recommended Action.
-class RecommendedActionImplementationInfoResponse {
+class const RecommendedActionImplementationInfoResponse({
   /// Gets the method in which this recommended action can be manually implemented. e.g., TSql, AzurePowerShell.
-  final pulumi.Input<String> method;
+  required final pulumi.Input<String> method,
+
   /// Gets the manual implementation script. e.g., T-SQL script that could be executed on the database.
-  final pulumi.Input<String> script;
-
-  /// Creates a new [RecommendedActionImplementationInfoResponse].
-  /// [method] Gets the method in which this recommended action can be manually implemented. e.g., TSql, AzurePowerShell.
-  /// [script] Gets the manual implementation script. e.g., T-SQL script that could be executed on the database.
-  const RecommendedActionImplementationInfoResponse({
-    required this.method,
-    required this.script,
-  });
-
+  required final pulumi.Input<String> script,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'method': method,
-      'script': script,
-    };
+    return <String, dynamic>{'method': method, 'script': script};
   }
 
-  factory RecommendedActionImplementationInfoResponse.fromMap(Map<String, dynamic> map) {
-    return RecommendedActionImplementationInfoResponse(
-      method: pulumi.Input.fromValue(map['method'] as String),
-      script: pulumi.Input.fromValue(map['script'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      method: pulumi.decodeInput(map['method'], pulumi.decodeString),
+      script: pulumi.decodeInput(map['script'], pulumi.decodeString),
     );
   }
 }

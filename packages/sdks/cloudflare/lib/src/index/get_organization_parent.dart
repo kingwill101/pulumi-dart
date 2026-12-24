@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetOrganizationParent {
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetOrganizationParent].
-  /// [id] Required.
-  /// [name] Required.
-  const GetOrganizationParent({
-    required this.id,
-    required this.name,
-  });
-
+class const GetOrganizationParent({
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'name': name,
-    };
+    return <String, dynamic>{'id': id, 'name': name};
   }
 
-  factory GetOrganizationParent.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationParent(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

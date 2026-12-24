@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_pubsub_v1_get_snapshot_args_doc}
-class GetSnapshotArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> snapshotId;
-
-  /// Creates a new [GetSnapshotArgs].
-  /// [project] Optional.
-  /// [snapshotId] Required.
-  const GetSnapshotArgs({
-    this.project,
-    required this.snapshotId,
-  });
-
+class const GetSnapshotArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> snapshotId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'snapshotId': snapshotId,
-    };
+    return <String, dynamic>{'project': ?project, 'snapshotId': snapshotId};
   }
 
-  factory GetSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotId: pulumi.Input.fromValue(map['snapshotId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      snapshotId: pulumi.decodeInput(map['snapshotId'], pulumi.decodeString),
     );
   }
 }

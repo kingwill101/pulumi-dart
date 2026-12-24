@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPrivateCloudVcenter {
+class const GetPrivateCloudVcenter({
   /// Fully qualified domain name of the appliance.
-  final pulumi.Input<String> fqdn;
+  required final pulumi.Input<String> fqdn,
+
   /// Internal IP address of the appliance.
-  final pulumi.Input<String> internalIp;
+  required final pulumi.Input<String> internalIp,
+
   /// State of the appliance. Possible values: ["ACTIVE", "CREATING"]
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Version of the appliance.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetPrivateCloudVcenter].
-  /// [fqdn] Fully qualified domain name of the appliance.
-  /// [internalIp] Internal IP address of the appliance.
-  /// [state] State of the appliance. Possible values: ["ACTIVE", "CREATING"]
-  /// [version] Version of the appliance.
-  const GetPrivateCloudVcenter({
-    required this.fqdn,
-    required this.internalIp,
-    required this.state,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fqdn': fqdn,
@@ -33,12 +24,12 @@ class GetPrivateCloudVcenter {
     };
   }
 
-  factory GetPrivateCloudVcenter.fromMap(Map<String, dynamic> map) {
-    return GetPrivateCloudVcenter(
-      fqdn: pulumi.Input.fromValue(map['fqdn'] as String),
-      internalIp: pulumi.Input.fromValue(map['internalIp'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdn: pulumi.decodeInput(map['fqdn'], pulumi.decodeString),
+      internalIp: pulumi.decodeInput(map['internalIp'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

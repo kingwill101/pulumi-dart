@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataProviderSettingsMysqlSettings {
+class const DataProviderSettingsMysqlSettings({
   /// ARN of the DMS certificate used for the SSL connection.
-  final pulumi.Input<String?>? certificateArn;
+  final pulumi.Input<String?>? certificateArn,
+
   /// Port of the MySQL server. Valid values are between `1` and `65535`.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// ARN of the IAM role used to access the S3 bucket containing the user-defined schema.
-  final pulumi.Input<String?>? s3AccessRoleArn;
+  final pulumi.Input<String?>? s3AccessRoleArn,
+
   /// S3 path containing the user-defined schema.
-  final pulumi.Input<String?>? s3Path;
+  final pulumi.Input<String?>? s3Path,
+
   /// Hostname of the MySQL server.
-  final pulumi.Input<String?>? serverName;
+  final pulumi.Input<String?>? serverName,
+
   /// SSL mode for the connection. Valid values: `none`, `require`, `verify-ca`, and `verify-full`. Defaults to `none`.
-  final pulumi.Input<String?>? sslMode;
-
-  /// Creates a new [DataProviderSettingsMysqlSettings].
-  /// [certificateArn] ARN of the DMS certificate used for the SSL connection.
-  /// [port] Port of the MySQL server. Valid values are between `1` and `65535`.
-  /// [s3AccessRoleArn] ARN of the IAM role used to access the S3 bucket containing the user-defined schema.
-  /// [s3Path] S3 path containing the user-defined schema.
-  /// [serverName] Hostname of the MySQL server.
-  /// [sslMode] SSL mode for the connection. Valid values: `none`, `require`, `verify-ca`, and `verify-full`. Defaults to `none`.
-  const DataProviderSettingsMysqlSettings({
-    this.certificateArn,
-    this.port,
-    this.s3AccessRoleArn,
-    this.s3Path,
-    this.serverName,
-    this.sslMode,
-  });
-
+  final pulumi.Input<String?>? sslMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateArn': ?certificateArn,
@@ -43,14 +32,23 @@ class DataProviderSettingsMysqlSettings {
     };
   }
 
-  factory DataProviderSettingsMysqlSettings.fromMap(Map<String, dynamic> map) {
-    return DataProviderSettingsMysqlSettings(
-      certificateArn: (() { final guardedValue = map['certificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      s3AccessRoleArn: (() { final guardedValue = map['s3AccessRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      s3Path: (() { final guardedValue = map['s3Path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sslMode: (() { final guardedValue = map['sslMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeOptionalInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      s3AccessRoleArn: pulumi.decodeOptionalInput(
+        map['s3AccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      s3Path: pulumi.decodeOptionalInput(map['s3Path'], pulumi.decodeString),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
+      sslMode: pulumi.decodeOptionalInput(map['sslMode'], pulumi.decodeString),
     );
   }
 }

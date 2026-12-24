@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// properties for creation professionalService
-class ProfessionalServiceCreationProperties {
+class const ProfessionalServiceCreationProperties({
   /// Whether the ProfessionalService subscription will auto renew upon term end.
-  final pulumi.Input<bool?>? autoRenew;
+  final pulumi.Input<bool?>? autoRenew,
+
   /// The billing period eg P1M,P1Y for monthly,yearly respectively
-  final pulumi.Input<String?>? billingPeriod;
+  final pulumi.Input<String?>? billingPeriod,
+
   /// The offer id.
-  final pulumi.Input<String?>? offerId;
+  final pulumi.Input<String?>? offerId,
+
   /// The publisher id.
-  final pulumi.Input<String?>? publisherId;
+  final pulumi.Input<String?>? publisherId,
+
   /// The quote id which the ProfessionalService will be purchase with.
-  final pulumi.Input<String?>? quoteId;
+  final pulumi.Input<String?>? quoteId,
+
   /// The plan id.
-  final pulumi.Input<String?>? skuId;
+  final pulumi.Input<String?>? skuId,
+
   /// The store front which initiates the purchase.
-  final pulumi.Input<String?>? storeFront;
+  final pulumi.Input<String?>? storeFront,
+
   /// The unit term eg P1M,P1Y,P2Y,P3Y meaning month,1year,2year,3year respectively
-  final pulumi.Input<String?>? termUnit;
-
-  /// Creates a new [ProfessionalServiceCreationProperties].
-  /// [autoRenew] Whether the ProfessionalService subscription will auto renew upon term end.
-  /// [billingPeriod] The billing period eg P1M,P1Y for monthly,yearly respectively
-  /// [offerId] The offer id.
-  /// [publisherId] The publisher id.
-  /// [quoteId] The quote id which the ProfessionalService will be purchase with.
-  /// [skuId] The plan id.
-  /// [storeFront] The store front which initiates the purchase.
-  /// [termUnit] The unit term eg P1M,P1Y,P2Y,P3Y meaning month,1year,2year,3year respectively
-  const ProfessionalServiceCreationProperties({
-    this.autoRenew,
-    this.billingPeriod,
-    this.offerId,
-    this.publisherId,
-    this.quoteId,
-    this.skuId,
-    this.storeFront,
-    this.termUnit,
-  });
-
+  final pulumi.Input<String?>? termUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRenew': ?autoRenew,
@@ -54,16 +41,31 @@ class ProfessionalServiceCreationProperties {
     };
   }
 
-  factory ProfessionalServiceCreationProperties.fromMap(Map<String, dynamic> map) {
-    return ProfessionalServiceCreationProperties(
-      autoRenew: (() { final guardedValue = map['autoRenew']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      billingPeriod: (() { final guardedValue = map['billingPeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      offerId: (() { final guardedValue = map['offerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisherId: (() { final guardedValue = map['publisherId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      quoteId: (() { final guardedValue = map['quoteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skuId: (() { final guardedValue = map['skuId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storeFront: (() { final guardedValue = map['storeFront']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      termUnit: (() { final guardedValue = map['termUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRenew: pulumi.decodeOptionalInput(
+        map['autoRenew'],
+        pulumi.decodeBool,
+      ),
+      billingPeriod: pulumi.decodeOptionalInput(
+        map['billingPeriod'],
+        pulumi.decodeString,
+      ),
+      offerId: pulumi.decodeOptionalInput(map['offerId'], pulumi.decodeString),
+      publisherId: pulumi.decodeOptionalInput(
+        map['publisherId'],
+        pulumi.decodeString,
+      ),
+      quoteId: pulumi.decodeOptionalInput(map['quoteId'], pulumi.decodeString),
+      skuId: pulumi.decodeOptionalInput(map['skuId'], pulumi.decodeString),
+      storeFront: pulumi.decodeOptionalInput(
+        map['storeFront'],
+        pulumi.decodeString,
+      ),
+      termUnit: pulumi.decodeOptionalInput(
+        map['termUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

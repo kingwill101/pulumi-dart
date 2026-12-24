@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LaunchExecution {
+class const LaunchExecution({
   /// The date and time that the launch ended.
-  final pulumi.Input<String?>? endedTime;
+  final pulumi.Input<String?>? endedTime,
+
   /// The date and time that the launch started.
-  final pulumi.Input<String?>? startedTime;
-
-  /// Creates a new [LaunchExecution].
-  /// [endedTime] The date and time that the launch ended.
-  /// [startedTime] The date and time that the launch started.
-  const LaunchExecution({
-    this.endedTime,
-    this.startedTime,
-  });
-
+  final pulumi.Input<String?>? startedTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endedTime': ?endedTime,
@@ -23,10 +16,16 @@ class LaunchExecution {
     };
   }
 
-  factory LaunchExecution.fromMap(Map<String, dynamic> map) {
-    return LaunchExecution(
-      endedTime: (() { final guardedValue = map['endedTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startedTime: (() { final guardedValue = map['startedTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endedTime: pulumi.decodeOptionalInput(
+        map['endedTime'],
+        pulumi.decodeString,
+      ),
+      startedTime: pulumi.decodeOptionalInput(
+        map['startedTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

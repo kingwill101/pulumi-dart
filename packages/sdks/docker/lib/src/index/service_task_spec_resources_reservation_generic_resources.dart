@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTaskSpecResourcesReservationGenericResources {
+class const ServiceTaskSpecResourcesReservationGenericResources({
   /// The Integer resources
-  final pulumi.Input<List<String>?>? discreteResourcesSpecs;
+  final pulumi.Input<List<String>?>? discreteResourcesSpecs,
+
   /// The String resources
-  final pulumi.Input<List<String>?>? namedResourcesSpecs;
-
-  /// Creates a new [ServiceTaskSpecResourcesReservationGenericResources].
-  /// [discreteResourcesSpecs] The Integer resources
-  /// [namedResourcesSpecs] The String resources
-  const ServiceTaskSpecResourcesReservationGenericResources({
-    this.discreteResourcesSpecs,
-    this.namedResourcesSpecs,
-  });
-
+  final pulumi.Input<List<String>?>? namedResourcesSpecs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discreteResourcesSpecs': ?discreteResourcesSpecs,
@@ -23,10 +16,16 @@ class ServiceTaskSpecResourcesReservationGenericResources {
     };
   }
 
-  factory ServiceTaskSpecResourcesReservationGenericResources.fromMap(Map<String, dynamic> map) {
-    return ServiceTaskSpecResourcesReservationGenericResources(
-      discreteResourcesSpecs: (() { final guardedValue = map['discreteResourcesSpecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      namedResourcesSpecs: (() { final guardedValue = map['namedResourcesSpecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discreteResourcesSpecs: pulumi.decodeOptionalInput(
+        map['discreteResourcesSpecs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      namedResourcesSpecs: pulumi.decodeOptionalInput(
+        map['namedResourcesSpecs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

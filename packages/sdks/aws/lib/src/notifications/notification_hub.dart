@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_hub_args.dart';
 import 'notification_hub_state.dart';
 import 'notification_hub_timeouts.dart';
@@ -131,13 +132,17 @@ class NotificationHub extends pulumi.CustomResource {
     NotificationHubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:notifications/notificationHub:NotificationHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:notifications/notificationHub:NotificationHub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     notificationHubRegion = registerOutput<String>('notificationHubRegion');
-    timeouts = registerOutput<NotificationHubTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationHubTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NotificationHubTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NotificationHubTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [NotificationHub] resource's state with the given [name] and [id].
@@ -159,13 +164,17 @@ class NotificationHub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:notifications/notificationHub:NotificationHub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:notifications/notificationHub:NotificationHub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     notificationHubRegion = registerOutput<String>('notificationHubRegion');
-    timeouts = registerOutput<NotificationHubTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationHubTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NotificationHubTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NotificationHubTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [NotificationHub] resource.
@@ -178,6 +187,10 @@ class NotificationHub extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     notificationHubRegion = registerOutput<String>('notificationHubRegion');
-    timeouts = registerOutput<NotificationHubTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationHubTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<NotificationHubTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NotificationHubTimeouts.fromMap),
+    );
   }
 }

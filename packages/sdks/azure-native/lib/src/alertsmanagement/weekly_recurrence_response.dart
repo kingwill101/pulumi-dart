@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Weekly recurrence object.
-class WeeklyRecurrenceResponse {
+class const WeeklyRecurrenceResponse({
   /// Specifies the values for weekly recurrence pattern.
-  final pulumi.Input<List<String>> daysOfWeek;
+  required final pulumi.Input<List<String>> daysOfWeek,
+
   /// End time for recurrence.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Specifies when the recurrence should be applied.
   /// Expected value is 'Weekly'.
-  final pulumi.Input<String> recurrenceType;
+  required final pulumi.Input<String> recurrenceType,
+
   /// Start time for recurrence.
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [WeeklyRecurrenceResponse].
-  /// [daysOfWeek] Specifies the values for weekly recurrence pattern.
-  /// [endTime] End time for recurrence.
-  /// [recurrenceType] Specifies when the recurrence should be applied.
-  /// [startTime] Start time for recurrence.
-  const WeeklyRecurrenceResponse({
-    required this.daysOfWeek,
-    this.endTime,
-    required this.recurrenceType,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysOfWeek': daysOfWeek,
@@ -35,12 +26,21 @@ class WeeklyRecurrenceResponse {
     };
   }
 
-  factory WeeklyRecurrenceResponse.fromMap(Map<String, dynamic> map) {
-    return WeeklyRecurrenceResponse(
-      daysOfWeek: pulumi.Input.fromValue((map['daysOfWeek'] as List).cast<String>()),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recurrenceType: pulumi.Input.fromValue(map['recurrenceType'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfWeek: pulumi.decodeInput(
+        map['daysOfWeek'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      recurrenceType: pulumi.decodeInput(
+        map['recurrenceType'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

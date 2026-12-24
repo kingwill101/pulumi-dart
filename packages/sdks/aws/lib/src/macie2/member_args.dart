@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Member.
 /// {@endtemplate}
 /// {@macro pulumi_macie2_member_member_args_doc}
-class MemberArgs {
+class const MemberArgs({
   /// AWS account ID for the account.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Email address for the account.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// Whether to send an email notification to the root user of each account that the invitation will be sent to. This notification is in addition to an alert that the root user receives in AWS Personal Health Dashboard. To send an email notification to the root user of each account, set this value to `true`.
-  final pulumi.Input<bool?>? invitationDisableEmailNotification;
+  final pulumi.Input<bool?>? invitationDisableEmailNotification,
+
   /// Custom message to include in the invitation. Amazon Macie adds this message to the standard content that it sends for an invitation.
-  final pulumi.Input<String?>? invitationMessage;
+  final pulumi.Input<String?>? invitationMessage,
+
   /// Whether to send an invitation to a member.
-  final pulumi.Input<bool?>? invite;
+  final pulumi.Input<bool?>? invite,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Status for the account. To enable Amazon Macie and start all Macie activities for the account, set this value to `ENABLED`. Valid values are `ENABLED` or `PAUSED`.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [MemberArgs].
-  /// [accountId] AWS account ID for the account.
-  /// [email] Email address for the account.
-  /// [invitationDisableEmailNotification] Whether to send an email notification to the root user of each account that the invitation will be sent to. This notification is in addition to an alert that the root user receives in AWS Personal Health Dashboard. To send an email notification to the root user of each account, set this value to `true`.
-  /// [invitationMessage] Custom message to include in the invitation. Amazon Macie adds this message to the standard content that it sends for an invitation.
-  /// [invite] Whether to send an invitation to a member.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [status] Status for the account. To enable Amazon Macie and start all Macie activities for the account, set this value to `ENABLED`. Valid values are `ENABLED` or `PAUSED`.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const MemberArgs({
-    required this.accountId,
-    required this.email,
-    this.invitationDisableEmailNotification,
-    this.invitationMessage,
-    this.invite,
-    this.region,
-    this.status,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -57,16 +44,25 @@ class MemberArgs {
     };
   }
 
-  factory MemberArgs.fromMap(Map<String, dynamic> map) {
-    return MemberArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      email: pulumi.Input.fromValue(map['email'] as String),
-      invitationDisableEmailNotification: (() { final guardedValue = map['invitationDisableEmailNotification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      invitationMessage: (() { final guardedValue = map['invitationMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invite: (() { final guardedValue = map['invite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      invitationDisableEmailNotification: pulumi.decodeOptionalInput(
+        map['invitationDisableEmailNotification'],
+        pulumi.decodeBool,
+      ),
+      invitationMessage: pulumi.decodeOptionalInput(
+        map['invitationMessage'],
+        pulumi.decodeString,
+      ),
+      invite: pulumi.decodeOptionalInput(map['invite'], pulumi.decodeBool),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

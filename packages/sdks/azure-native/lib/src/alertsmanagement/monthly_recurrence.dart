@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Monthly recurrence object.
-class MonthlyRecurrence {
+class const MonthlyRecurrence({
   /// Specifies the values for monthly recurrence pattern.
-  final pulumi.Input<List<int>> daysOfMonth;
+  required final pulumi.Input<List<int>> daysOfMonth,
+
   /// End time for recurrence.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// Specifies when the recurrence should be applied.
   /// Expected value is 'Monthly'.
-  final pulumi.Input<String> recurrenceType;
+  required final pulumi.Input<String> recurrenceType,
+
   /// Start time for recurrence.
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [MonthlyRecurrence].
-  /// [daysOfMonth] Specifies the values for monthly recurrence pattern.
-  /// [endTime] End time for recurrence.
-  /// [recurrenceType] Specifies when the recurrence should be applied.
-  /// [startTime] Start time for recurrence.
-  const MonthlyRecurrence({
-    required this.daysOfMonth,
-    this.endTime,
-    required this.recurrenceType,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysOfMonth': daysOfMonth,
@@ -35,12 +26,21 @@ class MonthlyRecurrence {
     };
   }
 
-  factory MonthlyRecurrence.fromMap(Map<String, dynamic> map) {
-    return MonthlyRecurrence(
-      daysOfMonth: pulumi.Input.fromValue((map['daysOfMonth'] as List).cast<int>()),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recurrenceType: pulumi.Input.fromValue(map['recurrenceType'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfMonth: pulumi.decodeInput(
+        map['daysOfMonth'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      recurrenceType: pulumi.decodeInput(
+        map['recurrenceType'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

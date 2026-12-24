@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskBlockIo {
+class const DomainDevicesDiskBlockIo({
   /// Sets the granularity for discard operations performed by the disk.
-  final pulumi.Input<double?>? discardGranularity;
+  final pulumi.Input<double?>? discardGranularity,
+
   /// Specifies the logical block size of the disk, affecting read/write operations.
-  final pulumi.Input<double?>? logicalBlockSize;
+  final pulumi.Input<double?>? logicalBlockSize,
+
   /// Configures the physical block size of the disk.
-  final pulumi.Input<double?>? physicalBlockSize;
-
-  /// Creates a new [DomainDevicesDiskBlockIo].
-  /// [discardGranularity] Sets the granularity for discard operations performed by the disk.
-  /// [logicalBlockSize] Specifies the logical block size of the disk, affecting read/write operations.
-  /// [physicalBlockSize] Configures the physical block size of the disk.
-  const DomainDevicesDiskBlockIo({
-    this.discardGranularity,
-    this.logicalBlockSize,
-    this.physicalBlockSize,
-  });
-
+  final pulumi.Input<double?>? physicalBlockSize,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discardGranularity': ?discardGranularity,
@@ -28,11 +20,20 @@ class DomainDevicesDiskBlockIo {
     };
   }
 
-  factory DomainDevicesDiskBlockIo.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskBlockIo(
-      discardGranularity: (() { final guardedValue = map['discardGranularity']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      logicalBlockSize: (() { final guardedValue = map['logicalBlockSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      physicalBlockSize: (() { final guardedValue = map['physicalBlockSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discardGranularity: pulumi.decodeOptionalInput(
+        map['discardGranularity'],
+        pulumi.decodeNumber,
+      ),
+      logicalBlockSize: pulumi.decodeOptionalInput(
+        map['logicalBlockSize'],
+        pulumi.decodeNumber,
+      ),
+      physicalBlockSize: pulumi.decodeOptionalInput(
+        map['physicalBlockSize'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

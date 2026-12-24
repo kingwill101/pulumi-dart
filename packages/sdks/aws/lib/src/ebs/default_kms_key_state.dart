@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DefaultKmsKey resources.
-class DefaultKmsKeyState {
+class const DefaultKmsKeyState({
   /// ARN of the KMS customer master key (CMK) to use to encrypt the EBS volume.
-  final pulumi.Input<String?>? keyArn;
+  final pulumi.Input<String?>? keyArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DefaultKmsKeyState].
-  /// [keyArn] ARN of the KMS customer master key (CMK) to use to encrypt the EBS volume.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DefaultKmsKeyState({
-    this.keyArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyArn': ?keyArn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'keyArn': ?keyArn, 'region': ?region};
   }
 
-  factory DefaultKmsKeyState.fromMap(Map<String, dynamic> map) {
-    return DefaultKmsKeyState(
-      keyArn: (() { final guardedValue = map['keyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyArn: pulumi.decodeOptionalInput(map['keyArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

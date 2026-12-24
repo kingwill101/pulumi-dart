@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getThroughputPool.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_throughput_pool_args_doc}
-class GetThroughputPoolArgs {
+class const GetThroughputPoolArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Cosmos DB Throughput Pool name.
-  final pulumi.Input<String> throughputPoolName;
-
-  /// Creates a new [GetThroughputPoolArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [throughputPoolName] Cosmos DB Throughput Pool name.
-  const GetThroughputPoolArgs({
-    required this.resourceGroupName,
-    required this.throughputPoolName,
-  });
-
+  required final pulumi.Input<String> throughputPoolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetThroughputPoolArgs {
     };
   }
 
-  factory GetThroughputPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetThroughputPoolArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      throughputPoolName: pulumi.Input.fromValue(map['throughputPoolName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      throughputPoolName: pulumi.decodeInput(
+        map['throughputPoolName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

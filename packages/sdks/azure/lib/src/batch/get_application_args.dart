@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplication.
 /// {@endtemplate}
 /// {@macro pulumi_batch_get_application_get_application_args_doc}
-class GetApplicationArgs {
+class const GetApplicationArgs({
   /// The name of the Batch account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Application.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where this Batch account exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetApplicationArgs].
-  /// [accountName] The name of the Batch account.
-  /// [name] The name of the Application.
-  /// [resourceGroupName] The name of the Resource Group where this Batch account exists.
-  const GetApplicationArgs({
-    required this.accountName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,14 @@ class GetApplicationArgs {
     };
   }
 
-  factory GetApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

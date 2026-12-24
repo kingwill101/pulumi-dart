@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum AttachmentStatus implements pulumi.PulumiEnum<String> {
+enum AttachmentStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   attached("attached"),
   attaching("attaching"),
   detached("detached"),
   detaching("detaching");
 
-  const AttachmentStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AttachmentStatus fromValue(String value) {
-    for (final item in AttachmentStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AttachmentStatus value: $value');
-  }
+  static AttachmentStatus fromValue(String value) => switch (value) {
+    "attached" => .attached,
+    "attaching" => .attaching,
+    "detached" => .detached,
+    "detaching" => .detaching,
+    _ => throw ArgumentError('Unknown AttachmentStatus value: $value'),
+  };
 }

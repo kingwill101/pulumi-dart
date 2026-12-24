@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Built-in role-based authorization policy.
-class RoleBasedBuiltInAuthorizationPolicyResponse {
+class const RoleBasedBuiltInAuthorizationPolicyResponse({
   /// Authorization scheme type.
   /// Expected value is 'Default'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [RoleBasedBuiltInAuthorizationPolicyResponse].
-  /// [type] Authorization scheme type.
-  const RoleBasedBuiltInAuthorizationPolicyResponse({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory RoleBasedBuiltInAuthorizationPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return RoleBasedBuiltInAuthorizationPolicyResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

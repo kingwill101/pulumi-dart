@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Library/package information of a Big Data pool powered by Apache Spark
-class LibraryInfo {
+class const LibraryInfo({
   /// Storage blob container name.
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// Name of the library.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Storage blob path of library.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Type of the library.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [LibraryInfo].
-  /// [containerName] Storage blob container name.
-  /// [name] Name of the library.
-  /// [path] Storage blob path of library.
-  /// [type] Type of the library.
-  const LibraryInfo({
-    this.containerName,
-    this.name,
-    this.path,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': ?containerName,
@@ -34,12 +25,15 @@ class LibraryInfo {
     };
   }
 
-  factory LibraryInfo.fromMap(Map<String, dynamic> map) {
-    return LibraryInfo(
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

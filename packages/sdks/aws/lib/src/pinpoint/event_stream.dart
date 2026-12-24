@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_stream_args.dart';
 import 'event_stream_state.dart';
 
@@ -475,10 +476,13 @@ import 'event_stream_state.dart';
 class EventStream extends pulumi.CustomResource {
   /// Application ID.
   late final pulumi.Output<String> applicationId;
+
   /// ARN of the Amazon Kinesis stream or Firehose delivery stream to which you want to publish events.
   late final pulumi.Output<String> destinationStreamArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IAM role that authorizes AWS End User Messaging to publish events to the stream in your account.
   late final pulumi.Output<String> roleArn;
 
@@ -491,11 +495,11 @@ class EventStream extends pulumi.CustomResource {
     EventStreamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/eventStream:EventStream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/eventStream:EventStream',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     destinationStreamArn = registerOutput<String>('destinationStreamArn');
     region = registerOutput<String>('region');
@@ -521,11 +525,11 @@ class EventStream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/eventStream:EventStream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/eventStream:EventStream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     destinationStreamArn = registerOutput<String>('destinationStreamArn');
     region = registerOutput<String>('region');

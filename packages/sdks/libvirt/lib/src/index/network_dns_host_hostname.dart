@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkDnsHostHostname {
+class const NetworkDnsHostHostname({
   /// Sets the value of each hostname in the DNS configuration, allowing for individual identification.
-  final pulumi.Input<String> hostname;
-
-  /// Creates a new [NetworkDnsHostHostname].
-  /// [hostname] Sets the value of each hostname in the DNS configuration, allowing for individual identification.
-  const NetworkDnsHostHostname({
-    required this.hostname,
-  });
-
+  required final pulumi.Input<String> hostname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostname': hostname,
-    };
+    return <String, dynamic>{'hostname': hostname};
   }
 
-  factory NetworkDnsHostHostname.fromMap(Map<String, dynamic> map) {
-    return NetworkDnsHostHostname(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
     );
   }
 }

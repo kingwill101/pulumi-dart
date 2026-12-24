@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UserPolicyAttachmentsExclusive resources.
-class UserPolicyAttachmentsExclusiveState {
+class const UserPolicyAttachmentsExclusiveState({
   /// A list of managed IAM policy ARNs to be attached to the user. Policies attached to this user but not configured in this argument will be removed.
-  final pulumi.Input<List<String>?>? policyArns;
+  final pulumi.Input<List<String>?>? policyArns,
+
   /// IAM user name.
-  final pulumi.Input<String?>? userName;
-
-  /// Creates a new [UserPolicyAttachmentsExclusiveState].
-  /// [policyArns] A list of managed IAM policy ARNs to be attached to the user. Policies attached to this user but not configured in this argument will be removed.
-  /// [userName] IAM user name.
-  const UserPolicyAttachmentsExclusiveState({
-    this.policyArns,
-    this.userName,
-  });
-
+  final pulumi.Input<String?>? userName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyArns': ?policyArns,
-      'userName': ?userName,
-    };
+    return <String, dynamic>{'policyArns': ?policyArns, 'userName': ?userName};
   }
 
-  factory UserPolicyAttachmentsExclusiveState.fromMap(Map<String, dynamic> map) {
-    return UserPolicyAttachmentsExclusiveState(
-      policyArns: (() { final guardedValue = map['policyArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyArns: pulumi.decodeOptionalInput(
+        map['policyArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      userName: pulumi.decodeOptionalInput(
+        map['userName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

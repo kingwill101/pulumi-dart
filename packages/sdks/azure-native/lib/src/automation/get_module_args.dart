@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getModule.
 /// {@endtemplate}
 /// {@macro pulumi_automation_get_module_args_doc}
-class GetModuleArgs {
+class const GetModuleArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The module name.
-  final pulumi.Input<String> moduleName;
+  required final pulumi.Input<String> moduleName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetModuleArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [moduleName] The module name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetModuleArgs({
-    required this.automationAccountName,
-    required this.moduleName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -32,11 +24,17 @@ class GetModuleArgs {
     };
   }
 
-  factory GetModuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetModuleArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      moduleName: pulumi.Input.fromValue(map['moduleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      moduleName: pulumi.decodeInput(map['moduleName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

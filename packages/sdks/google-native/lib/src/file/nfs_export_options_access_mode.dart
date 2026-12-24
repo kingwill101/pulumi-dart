@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Either READ_ONLY, for allowing only read requests on the exported directory, or READ_WRITE, for allowing both read and write requests. The default is READ_WRITE.
-enum NfsExportOptionsAccessMode implements pulumi.PulumiEnum<String> {
+enum NfsExportOptionsAccessMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   accessModeUnspecified("ACCESS_MODE_UNSPECIFIED"),
   readOnly("READ_ONLY"),
   readWrite("READ_WRITE");
 
-  const NfsExportOptionsAccessMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NfsExportOptionsAccessMode fromValue(String value) {
-    for (final item in NfsExportOptionsAccessMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NfsExportOptionsAccessMode value: $value');
-  }
+  static NfsExportOptionsAccessMode fromValue(String value) => switch (value) {
+    "ACCESS_MODE_UNSPECIFIED" => .accessModeUnspecified,
+    "READ_ONLY" => .readOnly,
+    "READ_WRITE" => .readWrite,
+    _ => throw ArgumentError(
+      'Unknown NfsExportOptionsAccessMode value: $value',
+    ),
+  };
 }

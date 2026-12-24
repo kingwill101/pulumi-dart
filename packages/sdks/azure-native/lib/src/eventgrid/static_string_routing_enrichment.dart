@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StaticStringRoutingEnrichment {
+class const StaticStringRoutingEnrichment({
   /// Static routing enrichment key.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// String type routing enrichment value.
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? value,
+
   /// Static routing enrichment value type. For e.g. this property value can be 'String'.
   /// Expected value is 'String'.
-  final pulumi.Input<String> valueType;
-
-  /// Creates a new [StaticStringRoutingEnrichment].
-  /// [key] Static routing enrichment key.
-  /// [value] String type routing enrichment value.
-  /// [valueType] Static routing enrichment value type. For e.g. this property value can be 'String'.
-  const StaticStringRoutingEnrichment({
-    this.key,
-    this.value,
-    required this.valueType,
-  });
-
+  required final pulumi.Input<String> valueType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -29,11 +21,11 @@ class StaticStringRoutingEnrichment {
     };
   }
 
-  factory StaticStringRoutingEnrichment.fromMap(Map<String, dynamic> map) {
-    return StaticStringRoutingEnrichment(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      valueType: pulumi.Input.fromValue(map['valueType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      valueType: pulumi.decodeInput(map['valueType'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAddonsConfigHighScaleCheckpointingConfig {
+class const ClusterAddonsConfigHighScaleCheckpointingConfig({
   /// Whether the High Scale Checkpointing addon is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterAddonsConfigHighScaleCheckpointingConfig].
-  /// [enabled] Whether the High Scale Checkpointing addon is enabled.
-  const ClusterAddonsConfigHighScaleCheckpointingConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterAddonsConfigHighScaleCheckpointingConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterAddonsConfigHighScaleCheckpointingConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

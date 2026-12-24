@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm {
+class const DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm({
   /// Required. The description or meaning of the term.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Required. User friendly display name of the glossary term.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Optional. A list of general purpose labels associated with this term.
-  final pulumi.Input<List<String>?>? labels;
-
-  /// Creates a new [DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm].
-  /// [description] Required. The description or meaning of the term.
-  /// [displayName] Required. User friendly display name of the glossary term.
-  /// [labels] Optional. A list of general purpose labels associated with this term.
-  const DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm({
-    required this.description,
-    required this.displayName,
-    this.labels,
-  });
-
+  final pulumi.Input<List<String>?>? labels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -28,11 +20,14 @@ class DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm {
     };
   }
 
-  factory DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm.fromMap(Map<String, dynamic> map) {
-    return DataAnalyticsDataAgentDataAnalyticsAgentPublishedContextGlossaryTerm(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

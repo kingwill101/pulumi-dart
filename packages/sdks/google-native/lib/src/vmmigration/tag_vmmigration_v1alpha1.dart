@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Tag is an AWS tag representation.
-class TagVmmigrationV1alpha1 {
+class const TagVmmigrationV1alpha1({
   /// Key of tag.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Value of tag.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TagVmmigrationV1alpha1].
-  /// [key] Key of tag.
-  /// [value] Value of tag.
-  const TagVmmigrationV1alpha1({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory TagVmmigrationV1alpha1.fromMap(Map<String, dynamic> map) {
-    return TagVmmigrationV1alpha1(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

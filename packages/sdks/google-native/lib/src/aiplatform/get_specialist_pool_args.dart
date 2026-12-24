@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpecialistPool.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_specialist_pool_args_doc}
-class GetSpecialistPoolArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> specialistPoolId;
-
-  /// Creates a new [GetSpecialistPoolArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [specialistPoolId] Required.
-  const GetSpecialistPoolArgs({
-    required this.location,
-    this.project,
-    required this.specialistPoolId,
-  });
-
+class const GetSpecialistPoolArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> specialistPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetSpecialistPoolArgs {
     };
   }
 
-  factory GetSpecialistPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpecialistPoolArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      specialistPoolId: pulumi.Input.fromValue(map['specialistPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      specialistPoolId: pulumi.decodeInput(
+        map['specialistPoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

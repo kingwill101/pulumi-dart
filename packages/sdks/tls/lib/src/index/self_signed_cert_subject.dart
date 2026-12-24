@@ -2,52 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SelfSignedCertSubject {
+class const SelfSignedCertSubject({
   /// Distinguished name: `CN`
-  final pulumi.Input<String?>? commonName;
+  final pulumi.Input<String?>? commonName,
+
   /// Distinguished name: `C`
-  final pulumi.Input<String?>? country;
+  final pulumi.Input<String?>? country,
+
   /// ASN.1 Object Identifier (OID): `1.2.840.113549.1.9.1`
-  final pulumi.Input<String?>? emailAddress;
+  final pulumi.Input<String?>? emailAddress,
+
   /// Distinguished name: `L`
-  final pulumi.Input<String?>? locality;
+  final pulumi.Input<String?>? locality,
+
   /// Distinguished name: `O`
-  final pulumi.Input<String?>? organization;
+  final pulumi.Input<String?>? organization,
+
   /// Distinguished name: `OU`
-  final pulumi.Input<String?>? organizationalUnit;
+  final pulumi.Input<String?>? organizationalUnit,
+
   /// Distinguished name: `PC`
-  final pulumi.Input<String?>? postalCode;
+  final pulumi.Input<String?>? postalCode,
+
   /// Distinguished name: `ST`
-  final pulumi.Input<String?>? province;
+  final pulumi.Input<String?>? province,
+
   /// Distinguished name: `SERIALNUMBER`
-  final pulumi.Input<String?>? serialNumber;
+  final pulumi.Input<String?>? serialNumber,
+
   /// Distinguished name: `STREET`
-  final pulumi.Input<List<String>?>? streetAddresses;
-
-  /// Creates a new [SelfSignedCertSubject].
-  /// [commonName] Distinguished name: `CN`
-  /// [country] Distinguished name: `C`
-  /// [emailAddress] ASN.1 Object Identifier (OID): `1.2.840.113549.1.9.1`
-  /// [locality] Distinguished name: `L`
-  /// [organization] Distinguished name: `O`
-  /// [organizationalUnit] Distinguished name: `OU`
-  /// [postalCode] Distinguished name: `PC`
-  /// [province] Distinguished name: `ST`
-  /// [serialNumber] Distinguished name: `SERIALNUMBER`
-  /// [streetAddresses] Distinguished name: `STREET`
-  const SelfSignedCertSubject({
-    this.commonName,
-    this.country,
-    this.emailAddress,
-    this.locality,
-    this.organization,
-    this.organizationalUnit,
-    this.postalCode,
-    this.province,
-    this.serialNumber,
-    this.streetAddresses,
-  });
-
+  final pulumi.Input<List<String>?>? streetAddresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commonName': ?commonName,
@@ -63,18 +48,45 @@ class SelfSignedCertSubject {
     };
   }
 
-  factory SelfSignedCertSubject.fromMap(Map<String, dynamic> map) {
-    return SelfSignedCertSubject(
-      commonName: (() { final guardedValue = map['commonName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      country: (() { final guardedValue = map['country']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailAddress: (() { final guardedValue = map['emailAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      locality: (() { final guardedValue = map['locality']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organization: (() { final guardedValue = map['organization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationalUnit: (() { final guardedValue = map['organizationalUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      postalCode: (() { final guardedValue = map['postalCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      province: (() { final guardedValue = map['province']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serialNumber: (() { final guardedValue = map['serialNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddresses: (() { final guardedValue = map['streetAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonName: pulumi.decodeOptionalInput(
+        map['commonName'],
+        pulumi.decodeString,
+      ),
+      country: pulumi.decodeOptionalInput(map['country'], pulumi.decodeString),
+      emailAddress: pulumi.decodeOptionalInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      locality: pulumi.decodeOptionalInput(
+        map['locality'],
+        pulumi.decodeString,
+      ),
+      organization: pulumi.decodeOptionalInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      organizationalUnit: pulumi.decodeOptionalInput(
+        map['organizationalUnit'],
+        pulumi.decodeString,
+      ),
+      postalCode: pulumi.decodeOptionalInput(
+        map['postalCode'],
+        pulumi.decodeString,
+      ),
+      province: pulumi.decodeOptionalInput(
+        map['province'],
+        pulumi.decodeString,
+      ),
+      serialNumber: pulumi.decodeOptionalInput(
+        map['serialNumber'],
+        pulumi.decodeString,
+      ),
+      streetAddresses: pulumi.decodeOptionalInput(
+        map['streetAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

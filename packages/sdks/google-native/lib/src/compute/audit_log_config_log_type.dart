@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The log type that this config enables.
-enum AuditLogConfigLogType implements pulumi.PulumiEnum<String> {
+enum AuditLogConfigLogType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   adminRead("ADMIN_READ"),
   dataRead("DATA_READ"),
   dataWrite("DATA_WRITE"),
   logTypeUnspecified("LOG_TYPE_UNSPECIFIED");
 
-  const AuditLogConfigLogType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuditLogConfigLogType fromValue(String value) {
-    for (final item in AuditLogConfigLogType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuditLogConfigLogType value: $value');
-  }
+  static AuditLogConfigLogType fromValue(String value) => switch (value) {
+    "ADMIN_READ" => .adminRead,
+    "DATA_READ" => .dataRead,
+    "DATA_WRITE" => .dataWrite,
+    "LOG_TYPE_UNSPECIFIED" => .logTypeUnspecified,
+    _ => throw ArgumentError('Unknown AuditLogConfigLogType value: $value'),
+  };
 }

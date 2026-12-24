@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The BackupStorageAccessTier for the LTR backups
-enum BackupStorageAccessTier implements pulumi.PulumiEnum<String> {
+enum BackupStorageAccessTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHot("Hot"),
   valueArchive("Archive");
 
-  const BackupStorageAccessTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackupStorageAccessTier fromValue(String value) {
-    for (final item in BackupStorageAccessTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackupStorageAccessTier value: $value');
-  }
+  static BackupStorageAccessTier fromValue(String value) => switch (value) {
+    "Hot" => .valueHot,
+    "Archive" => .valueArchive,
+    _ => throw ArgumentError('Unknown BackupStorageAccessTier value: $value'),
+  };
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NfsAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_index_nfs_attachment_nfs_attachment_args_doc}
-class NfsAttachmentArgs {
+class const NfsAttachmentArgs({
   /// The region of the NFS share.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// The ID of the NFS share to attach.
-  final pulumi.Input<String> shareId;
+  required final pulumi.Input<String> shareId,
+
   /// The ID of the VPC to attach the NFS share to.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [NfsAttachmentArgs].
-  /// [region] The region of the NFS share.
-  /// [shareId] The ID of the NFS share to attach.
-  /// [vpcId] The ID of the VPC to attach the NFS share to.
-  const NfsAttachmentArgs({
-    required this.region,
-    required this.shareId,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': region,
@@ -32,11 +24,11 @@ class NfsAttachmentArgs {
     };
   }
 
-  factory NfsAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return NfsAttachmentArgs(
-      region: pulumi.Input.fromValue(map['region'] as String),
-      shareId: pulumi.Input.fromValue(map['shareId'] as String),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      shareId: pulumi.decodeInput(map['shareId'], pulumi.decodeString),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bandwidth_schedule_args.dart';
 import 'system_data_response.dart';
 
@@ -200,18 +201,25 @@ import 'system_data_response.dart';
 class BandwidthSchedule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The days of the week when this schedule is applicable.
   late final pulumi.Output<List<String>> days;
+
   /// The object name.
   late final pulumi.Output<String> name;
+
   /// The bandwidth rate in Mbps.
   late final pulumi.Output<int> rateInMbps;
+
   /// The start time of the schedule in UTC.
   late final pulumi.Output<String> start;
+
   /// The stop time of the schedule in UTC.
   late final pulumi.Output<String> stop;
+
   /// Metadata pertaining to creation and last modification of BandwidthSchedule
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The hierarchical type of the object.
   late final pulumi.Output<String> type;
 
@@ -224,18 +232,28 @@ class BandwidthSchedule extends pulumi.CustomResource {
     BandwidthScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:databoxedge:BandwidthSchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:databoxedge:BandwidthSchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    days = registerOutput<List<String>>('days', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    days = registerOutput<List<String>>(
+      'days',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     rateInMbps = registerOutput<int>('rateInMbps');
     start = registerOutput<String>('start');
     stop = registerOutput<String>('stop');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -249,12 +267,22 @@ class BandwidthSchedule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    days = registerOutput<List<String>>('days', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    days = registerOutput<List<String>>(
+      'days',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     rateInMbps = registerOutput<int>('rateInMbps');
     start = registerOutput<String>('start');
     stop = registerOutput<String>('stop');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subnet_response_v2.dart';
 import 'virtual_network_appliance_args.dart';
 import 'virtual_network_appliance_ip_configuration_response.dart';
@@ -185,24 +186,35 @@ import 'virtual_network_appliance_ip_configuration_response.dart';
 class VirtualNetworkAppliance extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Bandwidth of the VirtualNetworkAppliance resource in Gbps.
   late final pulumi.Output<String?> bandwidthInGbps;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// A list of IPConfigurations of the virtual network appliance.
-  late final pulumi.Output<List<VirtualNetworkApplianceIpConfigurationResponse>> ipConfigurations;
+  late final pulumi.Output<List<VirtualNetworkApplianceIpConfigurationResponse>>
+  ipConfigurations;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the virtual network appliance resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the virtual network appliance resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// The reference to the subnet resource.
   late final pulumi.Output<SubnetResponseV2?> subnet;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -215,21 +227,41 @@ class VirtualNetworkAppliance extends pulumi.CustomResource {
     VirtualNetworkApplianceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:VirtualNetworkAppliance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:VirtualNetworkAppliance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     bandwidthInGbps = registerOutput<String?>('bandwidthInGbps');
     etag = registerOutput<String>('etag');
-    ipConfigurations = registerOutput<List<VirtualNetworkApplianceIpConfigurationResponse>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkApplianceIpConfigurationResponse>(guardedValue, (value) => VirtualNetworkApplianceIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations =
+        registerOutput<List<VirtualNetworkApplianceIpConfigurationResponse>>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkApplianceIpConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    subnet = registerOutput<SubnetResponseV2?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetResponseV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<SubnetResponseV2?>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetResponseV2.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -245,13 +277,33 @@ class VirtualNetworkAppliance extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     bandwidthInGbps = registerOutput<String?>('bandwidthInGbps');
     etag = registerOutput<String>('etag');
-    ipConfigurations = registerOutput<List<VirtualNetworkApplianceIpConfigurationResponse>>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualNetworkApplianceIpConfigurationResponse>(guardedValue, (value) => VirtualNetworkApplianceIpConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations =
+        registerOutput<List<VirtualNetworkApplianceIpConfigurationResponse>>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualNetworkApplianceIpConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    subnet = registerOutput<SubnetResponseV2?>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubnetResponseV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<SubnetResponseV2?>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubnetResponseV2.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

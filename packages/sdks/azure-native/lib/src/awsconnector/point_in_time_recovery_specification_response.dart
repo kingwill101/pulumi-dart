@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of PointInTimeRecoverySpecification
-class PointInTimeRecoverySpecificationResponse {
+class const PointInTimeRecoverySpecificationResponse({
   /// Indicates whether point in time recovery is enabled (true) or disabled (false) on the table.
-  final pulumi.Input<bool?>? pointInTimeRecoveryEnabled;
-
-  /// Creates a new [PointInTimeRecoverySpecificationResponse].
-  /// [pointInTimeRecoveryEnabled] Indicates whether point in time recovery is enabled (true) or disabled (false) on the table.
-  const PointInTimeRecoverySpecificationResponse({
-    this.pointInTimeRecoveryEnabled,
-  });
-
+  final pulumi.Input<bool?>? pointInTimeRecoveryEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pointInTimeRecoveryEnabled': ?pointInTimeRecoveryEnabled,
     };
   }
 
-  factory PointInTimeRecoverySpecificationResponse.fromMap(Map<String, dynamic> map) {
-    return PointInTimeRecoverySpecificationResponse(
-      pointInTimeRecoveryEnabled: (() { final guardedValue = map['pointInTimeRecoveryEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pointInTimeRecoveryEnabled: pulumi.decodeOptionalInput(
+        map['pointInTimeRecoveryEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

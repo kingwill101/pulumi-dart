@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_connection_args.dart';
 import 'private_connection_error.dart';
 import 'private_connection_psc_interface_config.dart';
@@ -767,6 +768,7 @@ import 'private_connection_vpc_peering_config.dart';
 class PrivateConnection extends pulumi.CustomResource {
   /// If set to true, will skip validations.
   late final pulumi.Output<bool?> createWithoutValidation;
+
   /// The deletion policy for the private connection. Setting `FORCE` will also delete any child
   /// routes that belong to this private connection. Setting `DEFAULT` will fail the delete if
   /// child routes exist. Defaults to `FORCE` for backwards compatibility.
@@ -777,35 +779,48 @@ class PrivateConnection extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", the command will behave as if set to "DEFAULT".
   late final pulumi.Output<String> deletionPolicy;
+
   /// Display name.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The PrivateConnection error in case of failure.
   /// Structure is documented below.
   late final pulumi.Output<List<PrivateConnectionError>> errors;
+
   /// Labels.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The name of the location this private connection is located in.
   late final pulumi.Output<String> location;
+
   /// The resource's name.
   late final pulumi.Output<String> name;
+
   /// The private connectivity identifier.
   late final pulumi.Output<String> privateConnectionId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The PSC Interface configuration is used to create PSC Interface
   /// between Datastream and the consumer's PSC.
   /// Structure is documented below.
-  late final pulumi.Output<PrivateConnectionPscInterfaceConfig?> pscInterfaceConfig;
+  late final pulumi.Output<PrivateConnectionPscInterfaceConfig?>
+  pscInterfaceConfig;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// State of the PrivateConnection.
   late final pulumi.Output<String> state;
+
   /// The VPC Peering configuration is used to create VPC peering
   /// between Datastream and the consumer's VPC.
   /// Structure is documented below.
@@ -820,26 +835,65 @@ class PrivateConnection extends pulumi.CustomResource {
     PrivateConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datastream/privateConnection:PrivateConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:datastream/privateConnection:PrivateConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createWithoutValidation = registerOutput<bool?>('createWithoutValidation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<PrivateConnectionError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateConnectionError>(guardedValue, (value) => PrivateConnectionError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<PrivateConnectionError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrivateConnectionError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     privateConnectionId = registerOutput<String>('privateConnectionId');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<PrivateConnectionPscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateConnectionPscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscInterfaceConfig = registerOutput<PrivateConnectionPscInterfaceConfig?>(
+      'pscInterfaceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateConnectionPscInterfaceConfig.fromMap,
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
-    vpcPeeringConfig = registerOutput<PrivateConnectionVpcPeeringConfig?>('vpcPeeringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateConnectionVpcPeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcPeeringConfig = registerOutput<PrivateConnectionVpcPeeringConfig?>(
+      'vpcPeeringConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateConnectionVpcPeeringConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [PrivateConnection] resource's state with the given [name] and [id].
@@ -861,25 +915,64 @@ class PrivateConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datastream/privateConnection:PrivateConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:datastream/privateConnection:PrivateConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createWithoutValidation = registerOutput<bool?>('createWithoutValidation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<PrivateConnectionError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateConnectionError>(guardedValue, (value) => PrivateConnectionError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<PrivateConnectionError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrivateConnectionError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     privateConnectionId = registerOutput<String>('privateConnectionId');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<PrivateConnectionPscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateConnectionPscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscInterfaceConfig = registerOutput<PrivateConnectionPscInterfaceConfig?>(
+      'pscInterfaceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateConnectionPscInterfaceConfig.fromMap,
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     this.state = registerOutput<String>('state');
-    vpcPeeringConfig = registerOutput<PrivateConnectionVpcPeeringConfig?>('vpcPeeringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateConnectionVpcPeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcPeeringConfig = registerOutput<PrivateConnectionVpcPeeringConfig?>(
+      'vpcPeeringConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateConnectionVpcPeeringConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PrivateConnection] resource.
@@ -889,22 +982,61 @@ class PrivateConnection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createWithoutValidation = registerOutput<bool?>('createWithoutValidation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<PrivateConnectionError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateConnectionError>(guardedValue, (value) => PrivateConnectionError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<PrivateConnectionError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PrivateConnectionError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateConnectionId = registerOutput<String>('privateConnectionId');
     project = registerOutput<String>('project');
-    pscInterfaceConfig = registerOutput<PrivateConnectionPscInterfaceConfig?>('pscInterfaceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateConnectionPscInterfaceConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscInterfaceConfig = registerOutput<PrivateConnectionPscInterfaceConfig?>(
+      'pscInterfaceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateConnectionPscInterfaceConfig.fromMap,
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
-    vpcPeeringConfig = registerOutput<PrivateConnectionVpcPeeringConfig?>('vpcPeeringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateConnectionVpcPeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcPeeringConfig = registerOutput<PrivateConnectionVpcPeeringConfig?>(
+      'vpcPeeringConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PrivateConnectionVpcPeeringConfig.fromMap,
+      ),
+    );
   }
 }

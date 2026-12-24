@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationSetEventDestinationEventDestinationSnsDestination {
+class const ConfigurationSetEventDestinationEventDestinationSnsDestination({
   /// ARN of the Amazon SNS topic to publish email events to.
-  final pulumi.Input<String> topicArn;
-
-  /// Creates a new [ConfigurationSetEventDestinationEventDestinationSnsDestination].
-  /// [topicArn] ARN of the Amazon SNS topic to publish email events to.
-  const ConfigurationSetEventDestinationEventDestinationSnsDestination({
-    required this.topicArn,
-  });
-
+  required final pulumi.Input<String> topicArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topicArn': topicArn,
-    };
+    return <String, dynamic>{'topicArn': topicArn};
   }
 
-  factory ConfigurationSetEventDestinationEventDestinationSnsDestination.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetEventDestinationEventDestinationSnsDestination(
-      topicArn: pulumi.Input.fromValue(map['topicArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      topicArn: pulumi.decodeInput(map['topicArn'], pulumi.decodeString),
     );
   }
 }

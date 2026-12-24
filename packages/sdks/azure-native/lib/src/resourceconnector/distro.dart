@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a supported Fabric/Infra. (AKSEdge etc...).
-enum Distro implements pulumi.PulumiEnum<String> {
+enum Distro(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aKSEdge("AKSEdge");
 
-  const Distro(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Distro fromValue(String value) {
-    for (final item in Distro.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Distro value: $value');
-  }
+  static Distro fromValue(String value) => switch (value) {
+    "AKSEdge" => .aKSEdge,
+    _ => throw ArgumentError('Unknown Distro value: $value'),
+  };
 }

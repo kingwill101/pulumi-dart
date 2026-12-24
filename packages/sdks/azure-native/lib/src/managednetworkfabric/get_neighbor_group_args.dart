@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNeighborGroup.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_neighbor_group_args_doc}
-class GetNeighborGroupArgs {
+class const GetNeighborGroupArgs({
   /// Name of the Neighbor Group.
-  final pulumi.Input<String> neighborGroupName;
+  required final pulumi.Input<String> neighborGroupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNeighborGroupArgs].
-  /// [neighborGroupName] Name of the Neighbor Group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNeighborGroupArgs({
-    required this.neighborGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'neighborGroupName': neighborGroupName,
@@ -27,10 +20,16 @@ class GetNeighborGroupArgs {
     };
   }
 
-  factory GetNeighborGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetNeighborGroupArgs(
-      neighborGroupName: pulumi.Input.fromValue(map['neighborGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      neighborGroupName: pulumi.decodeInput(
+        map['neighborGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

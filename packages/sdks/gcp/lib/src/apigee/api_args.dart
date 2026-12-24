@@ -6,9 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Api.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_api_api_args_doc}
-class ApiArgs {
+class const ApiArgs({
   /// Path to the config zip bundle.
-  final pulumi.Input<String> configBundle;
+  required final pulumi.Input<String> configBundle,
+
   /// (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -17,35 +18,23 @@ class ApiArgs {
   /// When set to "DELETE", deleting the resource is allowed.
   ///
   /// - - -
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// (Optional) Detect changes to local config bundle file or changes made outside of Terraform. MD5 hash of the data, encoded using base64. Hash is automatically computed without need for user input.
-  final pulumi.Input<String?>? detectMd5hash;
+  final pulumi.Input<String?>? detectMd5hash,
+
   /// User labels applied to this API proxy. Changing only the labels does not create a new revision.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// The ID of the API proxy.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Apigee Organization name associated with the Apigee instance.
-  final pulumi.Input<String> orgId;
-
-  /// Creates a new [ApiArgs].
-  /// [configBundle] Path to the config zip bundle.
-  /// [deletionPolicy] (Optional) Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
-  /// [detectMd5hash] (Optional) Detect changes to local config bundle file or changes made outside of Terraform. MD5 hash of the data, encoded using base64. Hash is automatically computed without need for user input.
-  /// [labels] User labels applied to this API proxy. Changing only the labels does not create a new revision.
-  /// [name] The ID of the API proxy.
-  /// [orgId] The Apigee Organization name associated with the Apigee instance.
-  const ApiArgs({
-    required this.configBundle,
-    this.deletionPolicy,
-    this.detectMd5hash,
-    this.labels,
-    this.name,
-    required this.orgId,
-  });
-
+  required final pulumi.Input<String> orgId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configBundle': configBundle,
@@ -57,14 +46,26 @@ class ApiArgs {
     };
   }
 
-  factory ApiArgs.fromMap(Map<String, dynamic> map) {
-    return ApiArgs(
-      configBundle: pulumi.Input.fromValue(map['configBundle'] as String),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      detectMd5hash: (() { final guardedValue = map['detectMd5hash']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      orgId: pulumi.Input.fromValue(map['orgId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configBundle: pulumi.decodeInput(
+        map['configBundle'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      detectMd5hash: pulumi.decodeOptionalInput(
+        map['detectMd5hash'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      orgId: pulumi.decodeInput(map['orgId'], pulumi.decodeString),
     );
   }
 }

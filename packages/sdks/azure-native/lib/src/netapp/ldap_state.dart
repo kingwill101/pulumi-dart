@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies whether LDAP is enabled or not for flexcache volume.
-enum LdapState implements pulumi.PulumiEnum<String> {
+enum LdapState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled");
 
-  const LdapState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LdapState fromValue(String value) {
-    for (final item in LdapState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LdapState value: $value');
-  }
+  static LdapState fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    _ => throw ArgumentError('Unknown LdapState value: $value'),
+  };
 }

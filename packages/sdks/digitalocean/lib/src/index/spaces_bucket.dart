@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spaces_bucket_args.dart';
 import 'spaces_bucket_cors_rule.dart';
 import 'spaces_bucket_lifecycle_rule.dart';
@@ -496,22 +497,31 @@ import 'spaces_bucket_versioning.dart';
 class SpacesBucket extends pulumi.CustomResource {
   /// Canned ACL applied on bucket creation: `private` or `public-read` (Defaults to `private`)
   late final pulumi.Output<String?> acl;
+
   /// The FQDN of the bucket (e.g. bucket-name.nyc3.digitaloceanspaces.com)
   late final pulumi.Output<String> bucketDomainName;
+
   /// The uniform resource name for the bucket
   late final pulumi.Output<String> bucketUrn;
+
   /// A rule of Cross-Origin Resource Sharing (documented below).
   late final pulumi.Output<List<SpacesBucketCorsRule>?> corsRules;
+
   /// The FQDN of the bucket without the bucket name (e.g. nyc3.digitaloceanspaces.com)
   late final pulumi.Output<String> endpoint;
+
   /// Unless `true`, the bucket will only be destroyed if empty (Defaults to `false`)
   late final pulumi.Output<bool?> forceDestroy;
+
   /// A configuration of object lifecycle management (documented below).
   late final pulumi.Output<List<SpacesBucketLifecycleRule>?> lifecycleRules;
+
   /// The name of the bucket
   late final pulumi.Output<String> name;
+
   /// The region where the bucket resides (Defaults to `nyc3`)
   late final pulumi.Output<String?> region;
+
   /// A state of versioning (documented below)
   late final pulumi.Output<SpacesBucketVersioning?> versioning;
 
@@ -524,21 +534,38 @@ class SpacesBucket extends pulumi.CustomResource {
     SpacesBucketArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/spacesBucket:SpacesBucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/spacesBucket:SpacesBucket',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     acl = registerOutput<String?>('acl');
     bucketDomainName = registerOutput<String>('bucketDomainName');
     bucketUrn = registerOutput<String>('bucketUrn');
-    corsRules = registerOutput<List<SpacesBucketCorsRule>?>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesBucketCorsRule>(guardedValue, (value) => SpacesBucketCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    corsRules = registerOutput<List<SpacesBucketCorsRule>?>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacesBucketCorsRule.fromMap),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    lifecycleRules = registerOutput<List<SpacesBucketLifecycleRule>?>('lifecycleRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesBucketLifecycleRule>(guardedValue, (value) => SpacesBucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>())); });
+    lifecycleRules = registerOutput<List<SpacesBucketLifecycleRule>?>(
+      'lifecycleRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SpacesBucketLifecycleRule.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String?>('region');
-    versioning = registerOutput<SpacesBucketVersioning?>('versioning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpacesBucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versioning = registerOutput<SpacesBucketVersioning?>(
+      'versioning',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpacesBucketVersioning.fromMap),
+    );
   }
 
   /// Gets an existing [SpacesBucket] resource's state with the given [name] and [id].
@@ -560,21 +587,38 @@ class SpacesBucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/spacesBucket:SpacesBucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/spacesBucket:SpacesBucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acl = registerOutput<String?>('acl');
     bucketDomainName = registerOutput<String>('bucketDomainName');
     bucketUrn = registerOutput<String>('bucketUrn');
-    corsRules = registerOutput<List<SpacesBucketCorsRule>?>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesBucketCorsRule>(guardedValue, (value) => SpacesBucketCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    corsRules = registerOutput<List<SpacesBucketCorsRule>?>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacesBucketCorsRule.fromMap),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    lifecycleRules = registerOutput<List<SpacesBucketLifecycleRule>?>('lifecycleRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesBucketLifecycleRule>(guardedValue, (value) => SpacesBucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>())); });
+    lifecycleRules = registerOutput<List<SpacesBucketLifecycleRule>?>(
+      'lifecycleRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SpacesBucketLifecycleRule.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String?>('region');
-    versioning = registerOutput<SpacesBucketVersioning?>('versioning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpacesBucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versioning = registerOutput<SpacesBucketVersioning?>(
+      'versioning',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpacesBucketVersioning.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SpacesBucket] resource.
@@ -589,12 +633,29 @@ class SpacesBucket extends pulumi.CustomResource {
     acl = registerOutput<String?>('acl');
     bucketDomainName = registerOutput<String>('bucketDomainName');
     bucketUrn = registerOutput<String>('bucketUrn');
-    corsRules = registerOutput<List<SpacesBucketCorsRule>?>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesBucketCorsRule>(guardedValue, (value) => SpacesBucketCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    corsRules = registerOutput<List<SpacesBucketCorsRule>?>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpacesBucketCorsRule.fromMap),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    lifecycleRules = registerOutput<List<SpacesBucketLifecycleRule>?>('lifecycleRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpacesBucketLifecycleRule>(guardedValue, (value) => SpacesBucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    lifecycleRules = registerOutput<List<SpacesBucketLifecycleRule>?>(
+      'lifecycleRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SpacesBucketLifecycleRule.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String?>('region');
-    versioning = registerOutput<SpacesBucketVersioning?>('versioning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpacesBucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versioning = registerOutput<SpacesBucketVersioning?>(
+      'versioning',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpacesBucketVersioning.fromMap),
+    );
   }
 }

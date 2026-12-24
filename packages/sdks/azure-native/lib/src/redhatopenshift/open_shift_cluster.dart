@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'apiserver_profile_response.dart';
 import 'cluster_profile_response.dart';
 import 'console_profile_response.dart';
@@ -474,34 +475,50 @@ import 'worker_profile_response.dart';
 class OpenShiftCluster extends pulumi.CustomResource {
   /// The cluster API server profile.
   late final pulumi.Output<APIServerProfileResponse?> apiserverProfile;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The cluster profile.
   late final pulumi.Output<ClusterProfileResponse?> clusterProfile;
+
   /// The console profile.
   late final pulumi.Output<ConsoleProfileResponse?> consoleProfile;
+
   /// The cluster ingress profiles.
   late final pulumi.Output<List<IngressProfileResponse>?> ingressProfiles;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The cluster master profile.
   late final pulumi.Output<MasterProfileResponse?> masterProfile;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The cluster network profile.
   late final pulumi.Output<NetworkProfileResponse?> networkProfile;
+
   /// The cluster provisioning state.
   late final pulumi.Output<String?> provisioningState;
+
   /// The cluster service principal profile.
-  late final pulumi.Output<ServicePrincipalProfileResponse?> servicePrincipalProfile;
+  late final pulumi.Output<ServicePrincipalProfileResponse?>
+  servicePrincipalProfile;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The cluster worker profiles.
   late final pulumi.Output<List<WorkerProfileResponse>?> workerProfiles;
+
   /// The cluster worker profiles status.
   late final pulumi.Output<List<WorkerProfileResponse>> workerProfilesStatus;
 
@@ -514,27 +531,84 @@ class OpenShiftCluster extends pulumi.CustomResource {
     OpenShiftClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:redhatopenshift:OpenShiftCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiserverProfile = registerOutput<APIServerProfileResponse?>('apiserverProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return APIServerProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:redhatopenshift:OpenShiftCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiserverProfile = registerOutput<APIServerProfileResponse?>(
+      'apiserverProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, APIServerProfileResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    clusterProfile = registerOutput<ClusterProfileResponse?>('clusterProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    consoleProfile = registerOutput<ConsoleProfileResponse?>('consoleProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConsoleProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingressProfiles = registerOutput<List<IngressProfileResponse>?>('ingressProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IngressProfileResponse>(guardedValue, (value) => IngressProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterProfile = registerOutput<ClusterProfileResponse?>(
+      'clusterProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterProfileResponse.fromMap),
+    );
+    consoleProfile = registerOutput<ConsoleProfileResponse?>(
+      'consoleProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConsoleProfileResponse.fromMap),
+    );
+    ingressProfiles = registerOutput<List<IngressProfileResponse>?>(
+      'ingressProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IngressProfileResponse.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    masterProfile = registerOutput<MasterProfileResponse?>('masterProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MasterProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    masterProfile = registerOutput<MasterProfileResponse?>(
+      'masterProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MasterProfileResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
     provisioningState = registerOutput<String?>('provisioningState');
-    servicePrincipalProfile = registerOutput<ServicePrincipalProfileResponse?>('servicePrincipalProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePrincipalProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    servicePrincipalProfile = registerOutput<ServicePrincipalProfileResponse?>(
+      'servicePrincipalProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServicePrincipalProfileResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    workerProfiles = registerOutput<List<WorkerProfileResponse>?>('workerProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerProfileResponse>(guardedValue, (value) => WorkerProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    workerProfilesStatus = registerOutput<List<WorkerProfileResponse>>('workerProfilesStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerProfileResponse>(guardedValue, (value) => WorkerProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    workerProfiles = registerOutput<List<WorkerProfileResponse>?>(
+      'workerProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerProfileResponse.fromMap),
+      ),
+    );
+    workerProfilesStatus = registerOutput<List<WorkerProfileResponse>>(
+      'workerProfilesStatus',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerProfileResponse.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OpenShiftCluster] resource.
@@ -546,21 +620,78 @@ class OpenShiftCluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    apiserverProfile = registerOutput<APIServerProfileResponse?>('apiserverProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return APIServerProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    apiserverProfile = registerOutput<APIServerProfileResponse?>(
+      'apiserverProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, APIServerProfileResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    clusterProfile = registerOutput<ClusterProfileResponse?>('clusterProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    consoleProfile = registerOutput<ConsoleProfileResponse?>('consoleProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConsoleProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingressProfiles = registerOutput<List<IngressProfileResponse>?>('ingressProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IngressProfileResponse>(guardedValue, (value) => IngressProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    clusterProfile = registerOutput<ClusterProfileResponse?>(
+      'clusterProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterProfileResponse.fromMap),
+    );
+    consoleProfile = registerOutput<ConsoleProfileResponse?>(
+      'consoleProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConsoleProfileResponse.fromMap),
+    );
+    ingressProfiles = registerOutput<List<IngressProfileResponse>?>(
+      'ingressProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IngressProfileResponse.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    masterProfile = registerOutput<MasterProfileResponse?>('masterProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MasterProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    masterProfile = registerOutput<MasterProfileResponse?>(
+      'masterProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MasterProfileResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<NetworkProfileResponse?>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
     provisioningState = registerOutput<String?>('provisioningState');
-    servicePrincipalProfile = registerOutput<ServicePrincipalProfileResponse?>('servicePrincipalProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePrincipalProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    servicePrincipalProfile = registerOutput<ServicePrincipalProfileResponse?>(
+      'servicePrincipalProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServicePrincipalProfileResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    workerProfiles = registerOutput<List<WorkerProfileResponse>?>('workerProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerProfileResponse>(guardedValue, (value) => WorkerProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    workerProfilesStatus = registerOutput<List<WorkerProfileResponse>>('workerProfilesStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerProfileResponse>(guardedValue, (value) => WorkerProfileResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    workerProfiles = registerOutput<List<WorkerProfileResponse>?>(
+      'workerProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerProfileResponse.fromMap),
+      ),
+    );
+    workerProfilesStatus = registerOutput<List<WorkerProfileResponse>>(
+      'workerProfilesStatus',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerProfileResponse.fromMap),
+      ),
+    );
   }
 }

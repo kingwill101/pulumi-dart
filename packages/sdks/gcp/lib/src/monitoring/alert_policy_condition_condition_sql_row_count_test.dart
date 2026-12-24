@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertPolicyConditionConditionSqlRowCountTest {
+class const AlertPolicyConditionConditionSqlRowCountTest({
   /// The comparison to apply between the time series
   /// (indicated by filter and aggregation) and the
   /// threshold (indicated by threshold_value). The
@@ -17,29 +17,19 @@ class AlertPolicyConditionConditionSqlRowCountTest {
   /// See
   /// https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.alertPolicies#MetricThreshold.
   /// Possible values are: `COMPARISON_GT`, `COMPARISON_GE`, `COMPARISON_LT`, `COMPARISON_LE`, `COMPARISON_EQ`, `COMPARISON_NE`.
-  final pulumi.Input<String> comparison;
+  required final pulumi.Input<String> comparison,
+
   /// The value against which to compare the row count.
-  final pulumi.Input<int> threshold;
-
-  /// Creates a new [AlertPolicyConditionConditionSqlRowCountTest].
-  /// [comparison] The comparison to apply between the time series
-  /// [threshold] The value against which to compare the row count.
-  const AlertPolicyConditionConditionSqlRowCountTest({
-    required this.comparison,
-    required this.threshold,
-  });
-
+  required final pulumi.Input<int> threshold,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'comparison': comparison,
-      'threshold': threshold,
-    };
+    return <String, dynamic>{'comparison': comparison, 'threshold': threshold};
   }
 
-  factory AlertPolicyConditionConditionSqlRowCountTest.fromMap(Map<String, dynamic> map) {
-    return AlertPolicyConditionConditionSqlRowCountTest(
-      comparison: pulumi.Input.fromValue(map['comparison'] as String),
-      threshold: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['threshold'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comparison: pulumi.decodeInput(map['comparison'], pulumi.decodeString),
+      threshold: pulumi.decodeInput(map['threshold'], pulumi.decodeInt),
     );
   }
 }

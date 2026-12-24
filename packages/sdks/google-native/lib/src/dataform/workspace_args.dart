@@ -6,25 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Workspace.
 /// {@endtemplate}
 /// {@macro pulumi_dataform_v1beta1_workspace_args_doc}
-class WorkspaceArgs {
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> repositoryId;
+class const WorkspaceArgs({
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> repositoryId,
+
   /// Required. The ID to use for the workspace, which will become the final component of the workspace's resource name.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [WorkspaceArgs].
-  /// [location] Optional.
-  /// [project] Optional.
-  /// [repositoryId] Required.
-  /// [workspaceId] Required. The ID to use for the workspace, which will become the final component of the workspace's resource name.
-  const WorkspaceArgs({
-    this.location,
-    this.project,
-    required this.repositoryId,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -34,12 +23,18 @@ class WorkspaceArgs {
     };
   }
 
-  factory WorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

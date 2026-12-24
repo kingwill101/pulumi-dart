@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A consent link
-class ConsentLinkDefinitionResponse {
+class const ConsentLinkDefinitionResponse({
   /// Display name of the parameter in the connection provider's OAuth settings
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// URI for first party login
-  final pulumi.Input<String?>? firstPartyLoginUri;
+  final pulumi.Input<String?>? firstPartyLoginUri,
+
   /// URI for the consent link
-  final pulumi.Input<String?>? link;
+  final pulumi.Input<String?>? link,
+
   /// Status of the link
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [ConsentLinkDefinitionResponse].
-  /// [displayName] Display name of the parameter in the connection provider's OAuth settings
-  /// [firstPartyLoginUri] URI for first party login
-  /// [link] URI for the consent link
-  /// [status] Status of the link
-  const ConsentLinkDefinitionResponse({
-    this.displayName,
-    this.firstPartyLoginUri,
-    this.link,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -34,12 +25,18 @@ class ConsentLinkDefinitionResponse {
     };
   }
 
-  factory ConsentLinkDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return ConsentLinkDefinitionResponse(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      firstPartyLoginUri: (() { final guardedValue = map['firstPartyLoginUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      link: (() { final guardedValue = map['link']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      firstPartyLoginUri: pulumi.decodeOptionalInput(
+        map['firstPartyLoginUri'],
+        pulumi.decodeString,
+      ),
+      link: pulumi.decodeOptionalInput(map['link'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

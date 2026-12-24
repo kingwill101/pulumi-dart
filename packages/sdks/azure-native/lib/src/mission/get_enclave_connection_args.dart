@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnclaveConnection.
 /// {@endtemplate}
 /// {@macro pulumi_mission_get_enclave_connection_args_doc}
-class GetEnclaveConnectionArgs {
+class const GetEnclaveConnectionArgs({
   /// The name of the Enclave Connection Resource
-  final pulumi.Input<String> enclaveConnectionName;
+  required final pulumi.Input<String> enclaveConnectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEnclaveConnectionArgs].
-  /// [enclaveConnectionName] The name of the Enclave Connection Resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEnclaveConnectionArgs({
-    required this.enclaveConnectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enclaveConnectionName': enclaveConnectionName,
@@ -27,10 +20,16 @@ class GetEnclaveConnectionArgs {
     };
   }
 
-  factory GetEnclaveConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnclaveConnectionArgs(
-      enclaveConnectionName: pulumi.Input.fromValue(map['enclaveConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enclaveConnectionName: pulumi.decodeInput(
+        map['enclaveConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

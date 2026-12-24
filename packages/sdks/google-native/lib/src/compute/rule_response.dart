@@ -1,65 +1,91 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'condition_response.dart';
 import 'log_config_response.dart';
 
 /// This is deprecated and has no effect. Do not use.
-class RuleResponse {
+class const RuleResponse({
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> action;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<ConditionResponse>> conditions;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> description;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<String>> ins;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<LogConfigResponse>> logConfigs;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<String>> notIns;
-  /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<List<String>> permissions;
+  required final pulumi.Input<String> action,
 
-  /// Creates a new [RuleResponse].
-  /// [action] This is deprecated and has no effect. Do not use.
-  /// [conditions] This is deprecated and has no effect. Do not use.
-  /// [description] This is deprecated and has no effect. Do not use.
-  /// [ins] This is deprecated and has no effect. Do not use.
-  /// [logConfigs] This is deprecated and has no effect. Do not use.
-  /// [notIns] This is deprecated and has no effect. Do not use.
-  /// [permissions] This is deprecated and has no effect. Do not use.
-  const RuleResponse({
-    required this.action,
-    required this.conditions,
-    required this.description,
-    required this.ins,
-    required this.logConfigs,
-    required this.notIns,
-    required this.permissions,
-  });
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<List<ConditionResponse>> conditions,
 
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<String> description,
+
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<List<String>> ins,
+
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<List<LogConfigResponse>> logConfigs,
+
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<List<String>> notIns,
+
+  /// This is deprecated and has no effect. Do not use.
+  required final pulumi.Input<List<String>> permissions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
-      'conditions': pulumi.Input.mapInputValue<List<ConditionResponse>, List<Map<String, dynamic>>>(conditions, (value) => pulumi.Input.encodeList<ConditionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'conditions':
+          pulumi.Input.mapInputValue<
+            List<ConditionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            conditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ConditionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'description': description,
       'ins': ins,
-      'logConfigs': pulumi.Input.mapInputValue<List<LogConfigResponse>, List<Map<String, dynamic>>>(logConfigs, (value) => pulumi.Input.encodeList<LogConfigResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'logConfigs':
+          pulumi.Input.mapInputValue<
+            List<LogConfigResponse>,
+            List<Map<String, dynamic>>
+          >(
+            logConfigs,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LogConfigResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'notIns': notIns,
       'permissions': permissions,
     };
   }
 
-  factory RuleResponse.fromMap(Map<String, dynamic> map) {
-    return RuleResponse(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      conditions: pulumi.Input.fromValue(pulumi.Input.decodeList<ConditionResponse>(map['conditions']!, (value) => ConditionResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      ins: pulumi.Input.fromValue((map['ins'] as List).cast<String>()),
-      logConfigs: pulumi.Input.fromValue(pulumi.Input.decodeList<LogConfigResponse>(map['logConfigs']!, (value) => LogConfigResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      notIns: pulumi.Input.fromValue((map['notIns'] as List).cast<String>()),
-      permissions: pulumi.Input.fromValue((map['permissions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      conditions: pulumi.decodeInput(
+        map['conditions'],
+        (value) => pulumi.decodeObjectList(value, ConditionResponse.fromMap),
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      ins: pulumi.decodeInput(
+        map['ins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      logConfigs: pulumi.decodeInput(
+        map['logConfigs'],
+        (value) => pulumi.decodeObjectList(value, LogConfigResponse.fromMap),
+      ),
+      notIns: pulumi.decodeInput(
+        map['notIns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permissions: pulumi.decodeInput(
+        map['permissions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

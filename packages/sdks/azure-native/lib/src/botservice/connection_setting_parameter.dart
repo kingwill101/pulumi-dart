@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Extra Parameter in a Connection Setting Properties to indicate service provider specific properties
-class ConnectionSettingParameter {
+class const ConnectionSettingParameter({
   /// Key for the Connection Setting Parameter.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Value associated with the Connection Setting Parameter.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ConnectionSettingParameter].
-  /// [key] Key for the Connection Setting Parameter.
-  /// [value] Value associated with the Connection Setting Parameter.
-  const ConnectionSettingParameter({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory ConnectionSettingParameter.fromMap(Map<String, dynamic> map) {
-    return ConnectionSettingParameter(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

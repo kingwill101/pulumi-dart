@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDexRule.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_dex_rule_get_zero_trust_dex_rule_args_doc}
-class GetZeroTrustDexRuleArgs {
+class const GetZeroTrustDexRuleArgs({
   /// Unique identifier linked to an account.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// API Resource UUID tag.
-  final pulumi.Input<String> ruleId;
-
-  /// Creates a new [GetZeroTrustDexRuleArgs].
-  /// [accountId] Unique identifier linked to an account.
-  /// [ruleId] API Resource UUID tag.
-  const GetZeroTrustDexRuleArgs({
-    this.accountId,
-    required this.ruleId,
-  });
-
+  required final pulumi.Input<String> ruleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'ruleId': ruleId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'ruleId': ruleId};
   }
 
-  factory GetZeroTrustDexRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDexRuleArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationProfileAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_automanage_get_configuration_profile_assignment_args_doc}
-class GetConfigurationProfileAssignmentArgs {
+class const GetConfigurationProfileAssignmentArgs({
   /// The configuration profile assignment name.
-  final pulumi.Input<String> configurationProfileAssignmentName;
+  required final pulumi.Input<String> configurationProfileAssignmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual machine.
-  final pulumi.Input<String> vmName;
-
-  /// Creates a new [GetConfigurationProfileAssignmentArgs].
-  /// [configurationProfileAssignmentName] The configuration profile assignment name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vmName] The name of the virtual machine.
-  const GetConfigurationProfileAssignmentArgs({
-    required this.configurationProfileAssignmentName,
-    required this.resourceGroupName,
-    required this.vmName,
-  });
-
+  required final pulumi.Input<String> vmName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationProfileAssignmentName': configurationProfileAssignmentName,
@@ -32,11 +24,17 @@ class GetConfigurationProfileAssignmentArgs {
     };
   }
 
-  factory GetConfigurationProfileAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationProfileAssignmentArgs(
-      configurationProfileAssignmentName: pulumi.Input.fromValue(map['configurationProfileAssignmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vmName: pulumi.Input.fromValue(map['vmName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationProfileAssignmentName: pulumi.decodeInput(
+        map['configurationProfileAssignmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vmName: pulumi.decodeInput(map['vmName'], pulumi.decodeString),
     );
   }
 }

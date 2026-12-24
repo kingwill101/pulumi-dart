@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Linked service reference type.
-class LinkedServiceReferenceResponse {
+class const LinkedServiceReferenceResponse({
   /// Arguments for LinkedService.
-  final pulumi.Input<dynamic>? parameters;
+  final pulumi.Input<dynamic>? parameters,
+
   /// Reference LinkedService name.
-  final pulumi.Input<String> referenceName;
+  required final pulumi.Input<String> referenceName,
+
   /// Linked service reference type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [LinkedServiceReferenceResponse].
-  /// [parameters] Arguments for LinkedService.
-  /// [referenceName] Reference LinkedService name.
-  /// [type] Linked service reference type.
-  const LinkedServiceReferenceResponse({
-    this.parameters,
-    required this.referenceName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': ?parameters,
@@ -29,11 +21,17 @@ class LinkedServiceReferenceResponse {
     };
   }
 
-  factory LinkedServiceReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return LinkedServiceReferenceResponse(
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      referenceName: pulumi.Input.fromValue(map['referenceName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => value,
+      ),
+      referenceName: pulumi.decodeInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

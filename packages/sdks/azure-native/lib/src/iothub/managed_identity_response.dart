@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the Managed identity.
-class ManagedIdentityResponse {
+class const ManagedIdentityResponse({
   /// The user assigned identity.
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [ManagedIdentityResponse].
-  /// [userAssignedIdentity] The user assigned identity.
-  const ManagedIdentityResponse({
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userAssignedIdentity': ?userAssignedIdentity,
-    };
+    return <String, dynamic>{'userAssignedIdentity': ?userAssignedIdentity};
   }
 
-  factory ManagedIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityResponse(
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

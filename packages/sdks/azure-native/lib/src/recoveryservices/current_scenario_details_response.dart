@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Current scenario details of the protected entity.
-class CurrentScenarioDetailsResponse {
+class const CurrentScenarioDetailsResponse({
   /// ARM Id of the job being executed.
-  final pulumi.Input<String?>? jobId;
+  final pulumi.Input<String?>? jobId,
+
   /// Scenario name.
-  final pulumi.Input<String?>? scenarioName;
+  final pulumi.Input<String?>? scenarioName,
+
   /// Start time of the workflow.
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [CurrentScenarioDetailsResponse].
-  /// [jobId] ARM Id of the job being executed.
-  /// [scenarioName] Scenario name.
-  /// [startTime] Start time of the workflow.
-  const CurrentScenarioDetailsResponse({
-    this.jobId,
-    this.scenarioName,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobId': ?jobId,
@@ -29,11 +21,17 @@ class CurrentScenarioDetailsResponse {
     };
   }
 
-  factory CurrentScenarioDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return CurrentScenarioDetailsResponse(
-      jobId: (() { final guardedValue = map['jobId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scenarioName: (() { final guardedValue = map['scenarioName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobId: pulumi.decodeOptionalInput(map['jobId'], pulumi.decodeString),
+      scenarioName: pulumi.decodeOptionalInput(
+        map['scenarioName'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

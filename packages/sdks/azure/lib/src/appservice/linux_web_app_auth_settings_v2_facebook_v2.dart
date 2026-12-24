@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinuxWebAppAuthSettingsV2FacebookV2 {
+class const LinuxWebAppAuthSettingsV2FacebookV2({
   /// The App ID of the Facebook app used for login.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The app setting name that contains the `appSecret` value used for Facebook Login.
   ///
   /// &gt; **Note:** A setting with this name must exist in `appSettings` to function correctly.
-  final pulumi.Input<String> appSecretSettingName;
+  required final pulumi.Input<String> appSecretSettingName,
+
   /// The version of the Facebook API to be used while logging in.
-  final pulumi.Input<String?>? graphApiVersion;
+  final pulumi.Input<String?>? graphApiVersion,
+
   /// The list of scopes that should be requested as part of Facebook Login authentication.
-  final pulumi.Input<List<String>?>? loginScopes;
-
-  /// Creates a new [LinuxWebAppAuthSettingsV2FacebookV2].
-  /// [appId] The App ID of the Facebook app used for login.
-  /// [appSecretSettingName] The app setting name that contains the `appSecret` value used for Facebook Login.
-  /// [graphApiVersion] The version of the Facebook API to be used while logging in.
-  /// [loginScopes] The list of scopes that should be requested as part of Facebook Login authentication.
-  const LinuxWebAppAuthSettingsV2FacebookV2({
-    required this.appId,
-    required this.appSecretSettingName,
-    this.graphApiVersion,
-    this.loginScopes,
-  });
-
+  final pulumi.Input<List<String>?>? loginScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -35,12 +26,21 @@ class LinuxWebAppAuthSettingsV2FacebookV2 {
     };
   }
 
-  factory LinuxWebAppAuthSettingsV2FacebookV2.fromMap(Map<String, dynamic> map) {
-    return LinuxWebAppAuthSettingsV2FacebookV2(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      appSecretSettingName: pulumi.Input.fromValue(map['appSecretSettingName'] as String),
-      graphApiVersion: (() { final guardedValue = map['graphApiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loginScopes: (() { final guardedValue = map['loginScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      appSecretSettingName: pulumi.decodeInput(
+        map['appSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      graphApiVersion: pulumi.decodeOptionalInput(
+        map['graphApiVersion'],
+        pulumi.decodeString,
+      ),
+      loginScopes: pulumi.decodeOptionalInput(
+        map['loginScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

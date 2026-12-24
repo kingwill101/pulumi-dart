@@ -1,34 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'limited_priority_level_configuration_flowcontrol_apiserver_k8s_io_v1beta1.dart';
 
 /// PriorityLevelConfigurationSpec specifies the configuration of a priority level.
-class PriorityLevelConfigurationSpecFlowcontrolApiserverK8sIoV1beta1 {
+class const PriorityLevelConfigurationSpecFlowcontrolApiserverK8sIoV1beta1({
   /// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
-  final pulumi.Input<LimitedPriorityLevelConfigurationFlowcontrolApiserverK8sIoV1beta1?>? limited;
+  final pulumi.Input<
+    LimitedPriorityLevelConfigurationFlowcontrolApiserverK8sIoV1beta1?
+  >?
+  limited,
+
   /// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PriorityLevelConfigurationSpecFlowcontrolApiserverK8sIoV1beta1].
-  /// [limited] `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
-  /// [type] `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
-  const PriorityLevelConfigurationSpecFlowcontrolApiserverK8sIoV1beta1({
-    this.limited,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'limited': ?pulumi.Input.mapOptionalInputValue<LimitedPriorityLevelConfigurationFlowcontrolApiserverK8sIoV1beta1, Map<String, dynamic>>(limited, (value) => value.toMap()),
+      'limited':
+          ?pulumi.Input.mapOptionalInputValue<
+            LimitedPriorityLevelConfigurationFlowcontrolApiserverK8sIoV1beta1,
+            Map<String, dynamic>
+          >(limited, (value) => value.toMap()),
       'type': type,
     };
   }
 
-  factory PriorityLevelConfigurationSpecFlowcontrolApiserverK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return PriorityLevelConfigurationSpecFlowcontrolApiserverK8sIoV1beta1(
-      limited: (() { final guardedValue = map['limited']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LimitedPriorityLevelConfigurationFlowcontrolApiserverK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limited: pulumi.decodeOptionalObjectInput(
+        map['limited'],
+        LimitedPriorityLevelConfigurationFlowcontrolApiserverK8sIoV1beta1
+            .fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

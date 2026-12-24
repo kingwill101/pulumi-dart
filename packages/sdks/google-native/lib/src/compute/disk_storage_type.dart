@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Deprecated] Storage type of the persistent disk.
-enum DiskStorageType implements pulumi.PulumiEnum<String> {
+enum DiskStorageType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   hdd("HDD"),
   ssd("SSD");
 
-  const DiskStorageType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskStorageType fromValue(String value) {
-    for (final item in DiskStorageType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskStorageType value: $value');
-  }
+  static DiskStorageType fromValue(String value) => switch (value) {
+    "HDD" => .hdd,
+    "SSD" => .ssd,
+    _ => throw ArgumentError('Unknown DiskStorageType value: $value'),
+  };
 }

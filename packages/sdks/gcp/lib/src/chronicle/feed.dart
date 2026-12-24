@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feed_args.dart';
 import 'feed_details.dart';
 import 'feed_failure_details.dart';
@@ -1043,47 +1044,64 @@ class Feed extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Additional details of the feed, these details are dynamic and will be
   /// different for each of the feeds.
   /// Structure is documented below.
   late final pulumi.Output<FeedDetails?> details;
+
   /// Customer-provided feed name.
   late final pulumi.Output<String?> displayName;
+
   /// Whether the feed is enabled.
   late final pulumi.Output<bool?> enabled;
+
   /// FeedFailureDetails contains details about the errors thrown by chronicle for
   /// the feeds. These are user visible details. These details help user identify
   /// the root cause and take appropriate action for the feed errors.
   /// NEXT TAG: 5
   /// Structure is documented below.
   late final pulumi.Output<FeedFailureDetails?> failureDetails;
+
   /// Details about the most recent failure when feed state is FAILED.
   late final pulumi.Output<String> failureMsg;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> feed;
+
   /// Output only. The service account used by Chronicle to ingest data from Cloud Storage. This is only available when the feed source type is GOOGLE_CLOUD_STORAGE_EVENT_DRIVEN or GOOGLE_CLOUD_STORAGE.
   late final pulumi.Output<String> feedServiceAccount;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Latest timestamp when the transfer was successful for the feed.
   late final pulumi.Output<String> lastFeedInitiationTime;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The resource name of the feed.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/feeds/{feed}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Whether this feed can be updated or deleted.
   late final pulumi.Output<bool> readOnly;
+
   /// Reference ID, this field will contain the legacy id of the feed.
   late final pulumi.Output<String> referenceId;
+
   /// Output only. The secret generated for the feed. This is only available when the feed source type is HTTPS_PUSH_AMAZON_KINESIS_FIREHOSE.
   late final pulumi.Output<String> secret;
+
   /// The state of the feed (e.g., ACTIVE, INACTIVE).
   late final pulumi.Output<String> state;
+
   /// Unique identifier for the feed.
   late final pulumi.Output<String> uid;
 
@@ -1091,22 +1109,26 @@ class Feed extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Feed]. {@macro pulumi_chronicle_feed_feed_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Feed(
-    String name, {
-    FeedArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:chronicle/feed:Feed',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+  Feed(String name, {FeedArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:chronicle/feed:Feed',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['secret'],
+      ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<FeedDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeedDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<FeedDetails?>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FeedDetails.fromMap),
+    );
     displayName = registerOutput<String?>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    failureDetails = registerOutput<FeedFailureDetails?>('failureDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeedFailureDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    failureDetails = registerOutput<FeedFailureDetails?>(
+      'failureDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FeedFailureDetails.fromMap),
+    );
     failureMsg = registerOutput<String>('failureMsg');
     feed = registerOutput<String>('feed');
     feedServiceAccount = registerOutput<String>('feedServiceAccount');
@@ -1141,16 +1163,23 @@ class Feed extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/feed:Feed',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/feed:Feed',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<FeedDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeedDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<FeedDetails?>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FeedDetails.fromMap),
+    );
     displayName = registerOutput<String?>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    failureDetails = registerOutput<FeedFailureDetails?>('failureDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeedFailureDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    failureDetails = registerOutput<FeedFailureDetails?>(
+      'failureDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FeedFailureDetails.fromMap),
+    );
     failureMsg = registerOutput<String>('failureMsg');
     feed = registerOutput<String>('feed');
     feedServiceAccount = registerOutput<String>('feedServiceAccount');
@@ -1173,21 +1202,28 @@ class Feed extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<FeedDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeedDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<FeedDetails?>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FeedDetails.fromMap),
+    );
     displayName = registerOutput<String?>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    failureDetails = registerOutput<FeedFailureDetails?>('failureDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeedFailureDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    failureDetails = registerOutput<FeedFailureDetails?>(
+      'failureDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FeedFailureDetails.fromMap),
+    );
     failureMsg = registerOutput<String>('failureMsg');
     feed = registerOutput<String>('feed');
     feedServiceAccount = registerOutput<String>('feedServiceAccount');
     instance = registerOutput<String>('instance');
     lastFeedInitiationTime = registerOutput<String>('lastFeedInitiationTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     readOnly = registerOutput<bool>('readOnly');
     referenceId = registerOutput<String>('referenceId');

@@ -1,64 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFolder.
-class GetFolderResult {
+class const GetFolderResult({
   /// Optional capabilities configured for this folder.
-  final List<String>? configuredCapabilities;
+  final List<String>? configuredCapabilities,
+
   /// Timestamp when the Organization was created. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds. Example: "2014-10-02T15:01:23.045123456Z".
-  final String? createTime;
-  final String? deletionPolicy;
-  final bool? deletionProtection;
+  final String? createTime,
+  final String? deletionPolicy,
+  final bool? deletionProtection,
+
   /// The folder's display name.
-  final String? displayName;
-  final String? folder;
-  final String? folderId;
+  final String? displayName,
+  final String? folder,
+  final String? folderId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Folder's current lifecycle state.
-  final String? lifecycleState;
-  final bool? lookupOrganization;
+  final String? lifecycleState,
+  final bool? lookupOrganization,
+
   /// Management Project associated with this folder (if capability is enabled).
-  final String? managementProject;
+  final String? managementProject,
+
   /// The resource name of the Folder in the form `folders/{folder_id}`.
-  final String? name;
+  final String? name,
+
   /// If `lookupOrganization` is enable, the resource name of the Organization that the folder belongs.
-  final String? organization;
+  final String? organization,
+
   /// The resource name of the parent Folder or Organization.
-  final String? parent;
-
-  /// Creates a new [GetFolderResult].
-  /// [configuredCapabilities] Optional capabilities configured for this folder.
-  /// [createTime] Timestamp when the Organization was created. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds. Example: "2014-10-02T15:01:23.045123456Z".
-  /// [deletionPolicy] Optional.
-  /// [deletionProtection] Optional.
-  /// [displayName] The folder's display name.
-  /// [folder] Optional.
-  /// [folderId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [lifecycleState] The Folder's current lifecycle state.
-  /// [lookupOrganization] Optional.
-  /// [managementProject] Management Project associated with this folder (if capability is enabled).
-  /// [name] The resource name of the Folder in the form `folders/{folder_id}`.
-  /// [organization] If `lookupOrganization` is enable, the resource name of the Organization that the folder belongs.
-  /// [parent] The resource name of the parent Folder or Organization.
-  const GetFolderResult({
-    this.configuredCapabilities,
-    this.createTime,
-    this.deletionPolicy,
-    this.deletionProtection,
-    this.displayName,
-    this.folder,
-    this.folderId,
-    this.id,
-    this.lifecycleState,
-    this.lookupOrganization,
-    this.managementProject,
-    this.name,
-    this.organization,
-    this.parent,
-  });
-
+  final String? parent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configuredCapabilities': ?configuredCapabilities,
@@ -78,22 +55,46 @@ class GetFolderResult {
     };
   }
 
-  factory GetFolderResult.fromMap(Map<String, dynamic> map) {
-    return GetFolderResult(
-      configuredCapabilities: (() { final guardedValue = map['configuredCapabilities']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      folderId: (() { final guardedValue = map['folderId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lifecycleState: (() { final guardedValue = map['lifecycleState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lookupOrganization: (() { final guardedValue = map['lookupOrganization']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      managementProject: (() { final guardedValue = map['managementProject']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      organization: (() { final guardedValue = map['organization']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configuredCapabilities: pulumi.decodeOptional(
+        map['configuredCapabilities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      deletionProtection: pulumi.decodeOptional(
+        map['deletionProtection'],
+        pulumi.decodeBool,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      folder: pulumi.decodeOptional(map['folder'], pulumi.decodeString),
+      folderId: pulumi.decodeOptional(map['folderId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lifecycleState: pulumi.decodeOptional(
+        map['lifecycleState'],
+        pulumi.decodeString,
+      ),
+      lookupOrganization: pulumi.decodeOptional(
+        map['lookupOrganization'],
+        pulumi.decodeBool,
+      ),
+      managementProject: pulumi.decodeOptional(
+        map['managementProject'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      organization: pulumi.decodeOptional(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      parent: pulumi.decodeOptional(map['parent'], pulumi.decodeString),
     );
   }
 }

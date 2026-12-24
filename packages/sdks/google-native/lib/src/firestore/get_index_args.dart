@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIndex.
 /// {@endtemplate}
 /// {@macro pulumi_firestore_v1_get_index_args_doc}
-class GetIndexArgs {
-  final pulumi.Input<String> collectionGroupId;
-  final pulumi.Input<String> databaseId;
-  final pulumi.Input<String> indexId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetIndexArgs].
-  /// [collectionGroupId] Required.
-  /// [databaseId] Required.
-  /// [indexId] Required.
-  /// [project] Optional.
-  const GetIndexArgs({
-    required this.collectionGroupId,
-    required this.databaseId,
-    required this.indexId,
-    this.project,
-  });
-
+class const GetIndexArgs({
+  required final pulumi.Input<String> collectionGroupId,
+  required final pulumi.Input<String> databaseId,
+  required final pulumi.Input<String> indexId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionGroupId': collectionGroupId,
@@ -33,12 +21,15 @@ class GetIndexArgs {
     };
   }
 
-  factory GetIndexArgs.fromMap(Map<String, dynamic> map) {
-    return GetIndexArgs(
-      collectionGroupId: pulumi.Input.fromValue(map['collectionGroupId'] as String),
-      databaseId: pulumi.Input.fromValue(map['databaseId'] as String),
-      indexId: pulumi.Input.fromValue(map['indexId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionGroupId: pulumi.decodeInput(
+        map['collectionGroupId'],
+        pulumi.decodeString,
+      ),
+      databaseId: pulumi.decodeInput(map['databaseId'], pulumi.decodeString),
+      indexId: pulumi.decodeInput(map['indexId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -2,26 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ImportJobValidationReportFileValidationRowErrorError {
+class const ImportJobValidationReportFileValidationRowErrorError({
   /// (Output)
   /// The error information.
-  final pulumi.Input<String?>? errorDetails;
+  final pulumi.Input<String?>? errorDetails,
+
   /// (Output)
   /// The severity of the error.
   /// Possible values:
   /// ERROR
   /// WARNING
   /// INFO
-  final pulumi.Input<String?>? severity;
-
-  /// Creates a new [ImportJobValidationReportFileValidationRowErrorError].
-  /// [errorDetails] (Output)
-  /// [severity] (Output)
-  const ImportJobValidationReportFileValidationRowErrorError({
-    this.errorDetails,
-    this.severity,
-  });
-
+  final pulumi.Input<String?>? severity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorDetails': ?errorDetails,
@@ -29,10 +22,16 @@ class ImportJobValidationReportFileValidationRowErrorError {
     };
   }
 
-  factory ImportJobValidationReportFileValidationRowErrorError.fromMap(Map<String, dynamic> map) {
-    return ImportJobValidationReportFileValidationRowErrorError(
-      errorDetails: (() { final guardedValue = map['errorDetails']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      severity: (() { final guardedValue = map['severity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorDetails: pulumi.decodeOptionalInput(
+        map['errorDetails'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeOptionalInput(
+        map['severity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

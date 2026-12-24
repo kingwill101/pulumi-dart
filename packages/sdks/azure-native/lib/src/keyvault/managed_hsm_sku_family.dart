@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU Family of the managed HSM Pool
-enum ManagedHsmSkuFamily implements pulumi.PulumiEnum<String> {
+enum ManagedHsmSkuFamily(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   b("B"),
   c("C");
 
-  const ManagedHsmSkuFamily(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedHsmSkuFamily fromValue(String value) {
-    for (final item in ManagedHsmSkuFamily.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedHsmSkuFamily value: $value');
-  }
+  static ManagedHsmSkuFamily fromValue(String value) => switch (value) {
+    "B" => .b,
+    "C" => .c,
+    _ => throw ArgumentError('Unknown ManagedHsmSkuFamily value: $value'),
+  };
 }

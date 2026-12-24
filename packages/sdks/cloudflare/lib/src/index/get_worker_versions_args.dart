@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkerVersions.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_worker_versions_get_worker_versions_args_doc}
-class GetWorkerVersionsArgs {
+class const GetWorkerVersionsArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// Identifier for the Worker, which can be ID or name.
-  final pulumi.Input<String> workerId;
-
-  /// Creates a new [GetWorkerVersionsArgs].
-  /// [accountId] Identifier.
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [workerId] Identifier for the Worker, which can be ID or name.
-  const GetWorkerVersionsArgs({
-    this.accountId,
-    this.maxItems,
-    required this.workerId,
-  });
-
+  required final pulumi.Input<String> workerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -32,11 +24,14 @@ class GetWorkerVersionsArgs {
     };
   }
 
-  factory GetWorkerVersionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkerVersionsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      workerId: pulumi.Input.fromValue(map['workerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      workerId: pulumi.decodeInput(map['workerId'], pulumi.decodeString),
     );
   }
 }

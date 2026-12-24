@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetLogicalTableMapDataTransformFilterOperation {
-  final pulumi.Input<String> conditionExpression;
-
-  /// Creates a new [GetDataSetLogicalTableMapDataTransformFilterOperation].
-  /// [conditionExpression] Required.
-  const GetDataSetLogicalTableMapDataTransformFilterOperation({
-    required this.conditionExpression,
-  });
-
+class const GetDataSetLogicalTableMapDataTransformFilterOperation({
+  required final pulumi.Input<String> conditionExpression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'conditionExpression': conditionExpression,
-    };
+    return <String, dynamic>{'conditionExpression': conditionExpression};
   }
 
-  factory GetDataSetLogicalTableMapDataTransformFilterOperation.fromMap(Map<String, dynamic> map) {
-    return GetDataSetLogicalTableMapDataTransformFilterOperation(
-      conditionExpression: pulumi.Input.fromValue(map['conditionExpression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditionExpression: pulumi.decodeInput(
+        map['conditionExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ArtifactNamespace implements pulumi.PulumiEnum<String> {
+enum ArtifactNamespace(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   bUILDID("BUILD_ID"),
   nONE("NONE");
 
-  const ArtifactNamespace(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ArtifactNamespace fromValue(String value) {
-    for (final item in ArtifactNamespace.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ArtifactNamespace value: $value');
-  }
+  static ArtifactNamespace fromValue(String value) => switch (value) {
+    "BUILD_ID" => .bUILDID,
+    "NONE" => .nONE,
+    _ => throw ArgumentError('Unknown ArtifactNamespace value: $value'),
+  };
 }

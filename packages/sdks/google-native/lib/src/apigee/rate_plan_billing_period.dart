@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Frequency at which the customer will be billed.
-enum RatePlanBillingPeriod implements pulumi.PulumiEnum<String> {
+enum RatePlanBillingPeriod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   billingPeriodUnspecified("BILLING_PERIOD_UNSPECIFIED"),
   weekly("WEEKLY"),
   monthly("MONTHLY");
 
-  const RatePlanBillingPeriod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RatePlanBillingPeriod fromValue(String value) {
-    for (final item in RatePlanBillingPeriod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RatePlanBillingPeriod value: $value');
-  }
+  static RatePlanBillingPeriod fromValue(String value) => switch (value) {
+    "BILLING_PERIOD_UNSPECIFIED" => .billingPeriodUnspecified,
+    "WEEKLY" => .weekly,
+    "MONTHLY" => .monthly,
+    _ => throw ArgumentError('Unknown RatePlanBillingPeriod value: $value'),
+  };
 }

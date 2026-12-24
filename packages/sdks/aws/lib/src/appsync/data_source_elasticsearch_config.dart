@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceElasticsearchConfig {
+class const DataSourceElasticsearchConfig({
   /// HTTP endpoint of the Elasticsearch domain.
-  final pulumi.Input<String> endpoint;
+  required final pulumi.Input<String> endpoint,
+
   /// AWS region of Elasticsearch domain. Defaults to current region.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DataSourceElasticsearchConfig].
-  /// [endpoint] HTTP endpoint of the Elasticsearch domain.
-  /// [region] AWS region of Elasticsearch domain. Defaults to current region.
-  const DataSourceElasticsearchConfig({
-    required this.endpoint,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endpoint': endpoint,
-      'region': ?region,
-    };
+    return <String, dynamic>{'endpoint': endpoint, 'region': ?region};
   }
 
-  factory DataSourceElasticsearchConfig.fromMap(Map<String, dynamic> map) {
-    return DataSourceElasticsearchConfig(
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

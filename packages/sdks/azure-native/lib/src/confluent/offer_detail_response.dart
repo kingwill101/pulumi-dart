@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Confluent Offer detail
-class OfferDetailResponse {
+class const OfferDetailResponse({
   /// Offer Id
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Offer Plan Id
-  final pulumi.Input<String> planId;
+  required final pulumi.Input<String> planId,
+
   /// Offer Plan Name
-  final pulumi.Input<String> planName;
+  required final pulumi.Input<String> planName,
+
   /// Private Offer Id
-  final pulumi.Input<String?>? privateOfferId;
+  final pulumi.Input<String?>? privateOfferId,
+
   /// Array of Private Offer Ids
-  final pulumi.Input<List<String>?>? privateOfferIds;
+  final pulumi.Input<List<String>?>? privateOfferIds,
+
   /// Publisher Id
-  final pulumi.Input<String> publisherId;
+  required final pulumi.Input<String> publisherId,
+
   /// SaaS Offer Status
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Offer Plan Term Id
-  final pulumi.Input<String?>? termId;
+  final pulumi.Input<String?>? termId,
+
   /// Offer Plan Term unit
-  final pulumi.Input<String> termUnit;
-
-  /// Creates a new [OfferDetailResponse].
-  /// [id] Offer Id
-  /// [planId] Offer Plan Id
-  /// [planName] Offer Plan Name
-  /// [privateOfferId] Private Offer Id
-  /// [privateOfferIds] Array of Private Offer Ids
-  /// [publisherId] Publisher Id
-  /// [status] SaaS Offer Status
-  /// [termId] Offer Plan Term Id
-  /// [termUnit] Offer Plan Term unit
-  const OfferDetailResponse({
-    required this.id,
-    required this.planId,
-    required this.planName,
-    this.privateOfferId,
-    this.privateOfferIds,
-    required this.publisherId,
-    required this.status,
-    this.termId,
-    required this.termUnit,
-  });
-
+  required final pulumi.Input<String> termUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -59,17 +45,23 @@ class OfferDetailResponse {
     };
   }
 
-  factory OfferDetailResponse.fromMap(Map<String, dynamic> map) {
-    return OfferDetailResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      planId: pulumi.Input.fromValue(map['planId'] as String),
-      planName: pulumi.Input.fromValue(map['planName'] as String),
-      privateOfferId: (() { final guardedValue = map['privateOfferId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateOfferIds: (() { final guardedValue = map['privateOfferIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      publisherId: pulumi.Input.fromValue(map['publisherId'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      termId: (() { final guardedValue = map['termId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      termUnit: pulumi.Input.fromValue(map['termUnit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      planId: pulumi.decodeInput(map['planId'], pulumi.decodeString),
+      planName: pulumi.decodeInput(map['planName'], pulumi.decodeString),
+      privateOfferId: pulumi.decodeOptionalInput(
+        map['privateOfferId'],
+        pulumi.decodeString,
+      ),
+      privateOfferIds: pulumi.decodeOptionalInput(
+        map['privateOfferIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publisherId: pulumi.decodeInput(map['publisherId'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      termId: pulumi.decodeOptionalInput(map['termId'], pulumi.decodeString),
+      termUnit: pulumi.decodeInput(map['termUnit'], pulumi.decodeString),
     );
   }
 }

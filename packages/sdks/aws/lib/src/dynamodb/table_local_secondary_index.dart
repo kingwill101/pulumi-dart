@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableLocalSecondaryIndex {
+class const TableLocalSecondaryIndex({
   /// Name of the index
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Only required with `INCLUDE` as a projection type; a list of attributes to project into the index. These do not need to be defined as attributes on the table.
-  final pulumi.Input<List<String>?>? nonKeyAttributes;
+  final pulumi.Input<List<String>?>? nonKeyAttributes,
+
   /// One of `ALL`, `INCLUDE` or `KEYS_ONLY` where `ALL` projects every attribute into the index, `KEYS_ONLY` projects  into the index only the table and index hashKey and sortKey attributes ,  `INCLUDE` projects into the index all of the attributes that are defined in `nonKeyAttributes` in addition to the attributes that that`KEYS_ONLY` project.
-  final pulumi.Input<String> projectionType;
+  required final pulumi.Input<String> projectionType,
+
   /// Name of the range key.
-  final pulumi.Input<String> rangeKey;
-
-  /// Creates a new [TableLocalSecondaryIndex].
-  /// [name] Name of the index
-  /// [nonKeyAttributes] Only required with `INCLUDE` as a projection type; a list of attributes to project into the index. These do not need to be defined as attributes on the table.
-  /// [projectionType] One of `ALL`, `INCLUDE` or `KEYS_ONLY` where `ALL` projects every attribute into the index, `KEYS_ONLY` projects  into the index only the table and index hashKey and sortKey attributes ,  `INCLUDE` projects into the index all of the attributes that are defined in `nonKeyAttributes` in addition to the attributes that that`KEYS_ONLY` project.
-  /// [rangeKey] Name of the range key.
-  const TableLocalSecondaryIndex({
-    required this.name,
-    this.nonKeyAttributes,
-    required this.projectionType,
-    required this.rangeKey,
-  });
-
+  required final pulumi.Input<String> rangeKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -33,12 +24,18 @@ class TableLocalSecondaryIndex {
     };
   }
 
-  factory TableLocalSecondaryIndex.fromMap(Map<String, dynamic> map) {
-    return TableLocalSecondaryIndex(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nonKeyAttributes: (() { final guardedValue = map['nonKeyAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      projectionType: pulumi.Input.fromValue(map['projectionType'] as String),
-      rangeKey: pulumi.Input.fromValue(map['rangeKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nonKeyAttributes: pulumi.decodeOptionalInput(
+        map['nonKeyAttributes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      projectionType: pulumi.decodeInput(
+        map['projectionType'],
+        pulumi.decodeString,
+      ),
+      rangeKey: pulumi.decodeInput(map['rangeKey'], pulumi.decodeString),
     );
   }
 }

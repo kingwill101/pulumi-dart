@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HiveTableStorageDescriptorColumn {
+class const HiveTableStorageDescriptorColumn({
   /// Comment of the field.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// Name of the field.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Type of the field.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [HiveTableStorageDescriptorColumn].
-  /// [comment] Comment of the field.
-  /// [name] Name of the field.
-  /// [type] Type of the field.
-  const HiveTableStorageDescriptorColumn({
-    this.comment,
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'comment': ?comment,
-      'name': name,
-      'type': type,
-    };
+    return <String, dynamic>{'comment': ?comment, 'name': name, 'type': type};
   }
 
-  factory HiveTableStorageDescriptorColumn.fromMap(Map<String, dynamic> map) {
-    return HiveTableStorageDescriptorColumn(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

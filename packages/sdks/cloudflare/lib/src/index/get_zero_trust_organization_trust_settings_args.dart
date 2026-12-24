@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustOrganizationTrustSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_organization_trust_settings_get_zero_trust_organization_trust_settings_args_doc}
-class GetZeroTrustOrganizationTrustSettingsArgs {
+class const GetZeroTrustOrganizationTrustSettingsArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [GetZeroTrustOrganizationTrustSettingsArgs].
-  /// [accountId] Identifier.
-  const GetZeroTrustOrganizationTrustSettingsArgs({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory GetZeroTrustOrganizationTrustSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustOrganizationTrustSettingsArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

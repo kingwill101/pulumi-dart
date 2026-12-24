@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule {
+class const GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule({
   /// The action that should be taken for a specified IP address, subnet range or tag.
-  final pulumi.Input<String> access;
+  required final pulumi.Input<String> access,
+
   /// The priority for this rule.
-  final pulumi.Input<int> priority;
+  required final pulumi.Input<int> priority,
+
   /// The source address prefix or tag to match for the rule.
-  final pulumi.Input<String> sourceAddressPrefix;
+  required final pulumi.Input<String> sourceAddressPrefix,
+
   /// The source port ranges to match for the rule.
-  final pulumi.Input<List<String>> sourcePortRanges;
-
-  /// Creates a new [GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule].
-  /// [access] The action that should be taken for a specified IP address, subnet range or tag.
-  /// [priority] The priority for this rule.
-  /// [sourceAddressPrefix] The source address prefix or tag to match for the rule.
-  /// [sourcePortRanges] The source port ranges to match for the rule.
-  const GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule({
-    required this.access,
-    required this.priority,
-    required this.sourceAddressPrefix,
-    required this.sourcePortRanges,
-  });
-
+  required final pulumi.Input<List<String>> sourcePortRanges,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'access': access,
@@ -33,12 +24,18 @@ class GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule {
     };
   }
 
-  factory GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule.fromMap(Map<String, dynamic> map) {
-    return GetPoolNetworkConfigurationEndpointConfigurationNetworkSecurityGroupRule(
-      access: pulumi.Input.fromValue(map['access'] as String),
-      priority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['priority'])),
-      sourceAddressPrefix: pulumi.Input.fromValue(map['sourceAddressPrefix'] as String),
-      sourcePortRanges: pulumi.Input.fromValue((map['sourcePortRanges'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      access: pulumi.decodeInput(map['access'], pulumi.decodeString),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeInt),
+      sourceAddressPrefix: pulumi.decodeInput(
+        map['sourceAddressPrefix'],
+        pulumi.decodeString,
+      ),
+      sourcePortRanges: pulumi.decodeInput(
+        map['sourcePortRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

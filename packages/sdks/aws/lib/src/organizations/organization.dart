@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_account.dart';
 import 'organization_args.dart';
 import 'organization_non_master_account.dart';
@@ -162,26 +163,38 @@ import 'organization_state.dart';
 class Organization extends pulumi.CustomResource {
   /// List of organization accounts including the master account. For a list excluding the master account, see the `nonMasterAccounts` attribute. All elements have these attributes:
   late final pulumi.Output<List<OrganizationAccount>> accounts;
+
   /// ARN of the root.
   late final pulumi.Output<String> arn;
+
   /// List of AWS service principal names for which you want to enable integration with your organization. This is typically in the form of a URL, such as service-abbreviation.amazonaws.com. Organization must have `featureSet` set to `ALL`. Some services do not support enablement via this endpoint, see [warning in aws docs](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnableAWSServiceAccess.html).
   late final pulumi.Output<List<String>?> awsServiceAccessPrincipals;
+
   /// List of Organizations policy types to enable in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `AISERVICES_OPT_OUT_POLICY`, `BACKUP_POLICY`, `BEDROCK_POLICY`, `CHATBOT_POLICY`, `DECLARATIVE_POLICY_EC2`, `GUARDDUTY_POLICY`, `INSPECTOR_POLICY`, `RESOURCE_CONTROL_POLICY`, `S3_POLICY`, `SECURITYHUB_POLICY`, `SERVICE_CONTROL_POLICY`, `TAG_POLICY` and `UPGRADE_ROLLOUT_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html). To enable `GUARDDUTY_POLICY`, `awsServiceAccessPrincipals` must include `guardduty.amazonaws.com`. To enable `INSPECTOR_POLICY`, `awsServiceAccessPrincipals` must include `inspector2.amazonaws.com`. To enable `SECURITYHUB_POLICY`, `awsServiceAccessPrincipals` must include `securityhub.amazonaws.com`.
   late final pulumi.Output<List<String>?> enabledPolicyTypes;
+
   /// Specify `ALL` (default) or `CONSOLIDATED_BILLING`.
   late final pulumi.Output<String?> featureSet;
+
   /// ARN of the master account.
   late final pulumi.Output<String> masterAccountArn;
+
   /// Email address of the master account.
   late final pulumi.Output<String> masterAccountEmail;
+
   /// Identifier of the master account.
   late final pulumi.Output<String> masterAccountId;
+
   /// Name of the master account.
   late final pulumi.Output<String> masterAccountName;
+
   /// List of organization accounts excluding the master account. For a list including the master account, see the `accounts` attribute. All elements have these attributes:
-  late final pulumi.Output<List<OrganizationNonMasterAccount>> nonMasterAccounts;
+  late final pulumi.Output<List<OrganizationNonMasterAccount>>
+  nonMasterAccounts;
+
   /// Return (as attributes) only the results of the [`DescribeOrganization`](https://docs.aws.amazon.com/organizations/latest/APIReference/API_DescribeOrganization.html) API to avoid [API limits](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html#throttling-limits). When configured to `true` only the `arn`, `featureSet`, `masterAccountArn`, `masterAccountEmail` and `masterAccountId` attributes will be returned. All others will be empty. Default: `false`.
   late final pulumi.Output<bool?> returnOrganizationOnly;
+
   /// List of organization roots. All elements have these attributes:
   late final pulumi.Output<List<OrganizationRoot>> roots;
 
@@ -194,23 +207,56 @@ class Organization extends pulumi.CustomResource {
     OrganizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:organizations/organization:Organization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    accounts = registerOutput<List<OrganizationAccount>>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationAccount>(guardedValue, (value) => OrganizationAccount.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:organizations/organization:Organization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    accounts = registerOutput<List<OrganizationAccount>>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OrganizationAccount.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    awsServiceAccessPrincipals = registerOutput<List<String>?>('awsServiceAccessPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    enabledPolicyTypes = registerOutput<List<String>?>('enabledPolicyTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    awsServiceAccessPrincipals = registerOutput<List<String>?>(
+      'awsServiceAccessPrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    enabledPolicyTypes = registerOutput<List<String>?>(
+      'enabledPolicyTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     featureSet = registerOutput<String?>('featureSet');
     masterAccountArn = registerOutput<String>('masterAccountArn');
     masterAccountEmail = registerOutput<String>('masterAccountEmail');
     masterAccountId = registerOutput<String>('masterAccountId');
     masterAccountName = registerOutput<String>('masterAccountName');
-    nonMasterAccounts = registerOutput<List<OrganizationNonMasterAccount>>('nonMasterAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationNonMasterAccount>(guardedValue, (value) => OrganizationNonMasterAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    nonMasterAccounts = registerOutput<List<OrganizationNonMasterAccount>>(
+      'nonMasterAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OrganizationNonMasterAccount.fromMap,
+        ),
+      ),
+    );
     returnOrganizationOnly = registerOutput<bool?>('returnOrganizationOnly');
-    roots = registerOutput<List<OrganizationRoot>>('roots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationRoot>(guardedValue, (value) => OrganizationRoot.fromMap((value as Map).cast<String, dynamic>())); });
+    roots = registerOutput<List<OrganizationRoot>>(
+      'roots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OrganizationRoot.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Organization] resource's state with the given [name] and [id].
@@ -232,23 +278,56 @@ class Organization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:organizations/organization:Organization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accounts = registerOutput<List<OrganizationAccount>>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationAccount>(guardedValue, (value) => OrganizationAccount.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:organizations/organization:Organization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accounts = registerOutput<List<OrganizationAccount>>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OrganizationAccount.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    awsServiceAccessPrincipals = registerOutput<List<String>?>('awsServiceAccessPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    enabledPolicyTypes = registerOutput<List<String>?>('enabledPolicyTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    awsServiceAccessPrincipals = registerOutput<List<String>?>(
+      'awsServiceAccessPrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    enabledPolicyTypes = registerOutput<List<String>?>(
+      'enabledPolicyTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     featureSet = registerOutput<String?>('featureSet');
     masterAccountArn = registerOutput<String>('masterAccountArn');
     masterAccountEmail = registerOutput<String>('masterAccountEmail');
     masterAccountId = registerOutput<String>('masterAccountId');
     masterAccountName = registerOutput<String>('masterAccountName');
-    nonMasterAccounts = registerOutput<List<OrganizationNonMasterAccount>>('nonMasterAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationNonMasterAccount>(guardedValue, (value) => OrganizationNonMasterAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    nonMasterAccounts = registerOutput<List<OrganizationNonMasterAccount>>(
+      'nonMasterAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OrganizationNonMasterAccount.fromMap,
+        ),
+      ),
+    );
     returnOrganizationOnly = registerOutput<bool?>('returnOrganizationOnly');
-    roots = registerOutput<List<OrganizationRoot>>('roots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationRoot>(guardedValue, (value) => OrganizationRoot.fromMap((value as Map).cast<String, dynamic>())); });
+    roots = registerOutput<List<OrganizationRoot>>(
+      'roots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OrganizationRoot.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Organization] resource.
@@ -260,17 +339,50 @@ class Organization extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accounts = registerOutput<List<OrganizationAccount>>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationAccount>(guardedValue, (value) => OrganizationAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    accounts = registerOutput<List<OrganizationAccount>>(
+      'accounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OrganizationAccount.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    awsServiceAccessPrincipals = registerOutput<List<String>?>('awsServiceAccessPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    enabledPolicyTypes = registerOutput<List<String>?>('enabledPolicyTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    awsServiceAccessPrincipals = registerOutput<List<String>?>(
+      'awsServiceAccessPrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    enabledPolicyTypes = registerOutput<List<String>?>(
+      'enabledPolicyTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     featureSet = registerOutput<String?>('featureSet');
     masterAccountArn = registerOutput<String>('masterAccountArn');
     masterAccountEmail = registerOutput<String>('masterAccountEmail');
     masterAccountId = registerOutput<String>('masterAccountId');
     masterAccountName = registerOutput<String>('masterAccountName');
-    nonMasterAccounts = registerOutput<List<OrganizationNonMasterAccount>>('nonMasterAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationNonMasterAccount>(guardedValue, (value) => OrganizationNonMasterAccount.fromMap((value as Map).cast<String, dynamic>())); });
+    nonMasterAccounts = registerOutput<List<OrganizationNonMasterAccount>>(
+      'nonMasterAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          OrganizationNonMasterAccount.fromMap,
+        ),
+      ),
+    );
     returnOrganizationOnly = registerOutput<bool?>('returnOrganizationOnly');
-    roots = registerOutput<List<OrganizationRoot>>('roots', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationRoot>(guardedValue, (value) => OrganizationRoot.fromMap((value as Map).cast<String, dynamic>())); });
+    roots = registerOutput<List<OrganizationRoot>>(
+      'roots',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OrganizationRoot.fromMap),
+      ),
+    );
   }
 }

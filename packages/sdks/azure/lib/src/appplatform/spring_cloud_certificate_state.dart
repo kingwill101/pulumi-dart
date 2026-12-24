@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SpringCloudCertificate resources.
-class SpringCloudCertificateState {
+class const SpringCloudCertificateState({
   /// The content of uploaded certificate. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? certificateContent;
+  final pulumi.Input<String?>? certificateContent,
+
   /// Specifies whether the private key should be excluded from the Key Vault Certificate. Changing this forces a new resource to be created. Defaults to `false`.
-  final pulumi.Input<bool?>? excludePrivateKey;
+  final pulumi.Input<bool?>? excludePrivateKey,
+
   /// Specifies the ID of the Key Vault Certificate resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? keyVaultCertificateId;
+  final pulumi.Input<String?>? keyVaultCertificateId,
+
   /// Specifies the name of the Spring Cloud Certificate. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the name of the resource group in which to create the Spring Cloud Certificate. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// Specifies the name of the Spring Cloud Service resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? serviceName;
+  final pulumi.Input<String?>? serviceName,
+
   /// The thumbprint of the Spring Cloud certificate.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [SpringCloudCertificateState].
-  /// [certificateContent] The content of uploaded certificate. Changing this forces a new resource to be created.
-  /// [excludePrivateKey] Specifies whether the private key should be excluded from the Key Vault Certificate. Changing this forces a new resource to be created. Defaults to `false`.
-  /// [keyVaultCertificateId] Specifies the ID of the Key Vault Certificate resource. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the Spring Cloud Certificate. Changing this forces a new resource to be created.
-  /// [resourceGroupName] Specifies the name of the resource group in which to create the Spring Cloud Certificate. Changing this forces a new resource to be created.
-  /// [serviceName] Specifies the name of the Spring Cloud Service resource. Changing this forces a new resource to be created.
-  /// [thumbprint] The thumbprint of the Spring Cloud certificate.
-  const SpringCloudCertificateState({
-    this.certificateContent,
-    this.excludePrivateKey,
-    this.keyVaultCertificateId,
-    this.name,
-    this.resourceGroupName,
-    this.serviceName,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateContent': ?certificateContent,
@@ -49,15 +37,33 @@ class SpringCloudCertificateState {
     };
   }
 
-  factory SpringCloudCertificateState.fromMap(Map<String, dynamic> map) {
-    return SpringCloudCertificateState(
-      certificateContent: (() { final guardedValue = map['certificateContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      excludePrivateKey: (() { final guardedValue = map['excludePrivateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      keyVaultCertificateId: (() { final guardedValue = map['keyVaultCertificateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateContent: pulumi.decodeOptionalInput(
+        map['certificateContent'],
+        pulumi.decodeString,
+      ),
+      excludePrivateKey: pulumi.decodeOptionalInput(
+        map['excludePrivateKey'],
+        pulumi.decodeBool,
+      ),
+      keyVaultCertificateId: pulumi.decodeOptionalInput(
+        map['keyVaultCertificateId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeOptionalInput(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

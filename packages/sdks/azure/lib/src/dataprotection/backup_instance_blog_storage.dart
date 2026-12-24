@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_instance_blog_storage_args.dart';
 import 'backup_instance_blog_storage_state.dart';
 
@@ -454,18 +455,24 @@ import 'backup_instance_blog_storage_state.dart';
 class BackupInstanceBlogStorage extends pulumi.CustomResource {
   /// The ID of the Backup Policy.
   late final pulumi.Output<String> backupPolicyId;
+
   /// The location of the source Storage Account. Changing this forces a new Backup Instance Blob Storage to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Backup Instance Blob Storage. Changing this forces a new Backup Instance Blob Storage to be created.
   late final pulumi.Output<String> name;
+
   /// The protection state of the Backup Instance Blob Storage.
   late final pulumi.Output<String> protectionState;
+
   /// The list of the container names of the source Storage Account.
   ///
   /// &gt; **Note:** The `storageAccountContainerNames` should be specified in the vaulted backup policy/operational and vaulted hybrid backup policy. Removing the `storageAccountContainerNames` will force a new resource to be created since it can't be removed once specified.
   late final pulumi.Output<List<String>?> storageAccountContainerNames;
+
   /// The ID of the source Storage Account. Changing this forces a new Backup Instance Blob Storage to be created.
   late final pulumi.Output<String> storageAccountId;
+
   /// The ID of the Backup Vault within which the Backup Instance Blob Storage should exist. Changing this forces a new Backup Instance Blob Storage to be created.
   late final pulumi.Output<String> vaultId;
 
@@ -478,16 +485,22 @@ class BackupInstanceBlogStorage extends pulumi.CustomResource {
     BackupInstanceBlogStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupInstanceBlogStorage:BackupInstanceBlogStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:dataprotection/backupInstanceBlogStorage:BackupInstanceBlogStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     backupPolicyId = registerOutput<String>('backupPolicyId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     protectionState = registerOutput<String>('protectionState');
-    storageAccountContainerNames = registerOutput<List<String>?>('storageAccountContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountContainerNames = registerOutput<List<String>?>(
+      'storageAccountContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
     vaultId = registerOutput<String>('vaultId');
   }
@@ -511,16 +524,22 @@ class BackupInstanceBlogStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:dataprotection/backupInstanceBlogStorage:BackupInstanceBlogStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:dataprotection/backupInstanceBlogStorage:BackupInstanceBlogStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backupPolicyId = registerOutput<String>('backupPolicyId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     protectionState = registerOutput<String>('protectionState');
-    storageAccountContainerNames = registerOutput<List<String>?>('storageAccountContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountContainerNames = registerOutput<List<String>?>(
+      'storageAccountContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
     vaultId = registerOutput<String>('vaultId');
   }
@@ -536,9 +555,15 @@ class BackupInstanceBlogStorage extends pulumi.CustomResource {
       ) {
     backupPolicyId = registerOutput<String>('backupPolicyId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     protectionState = registerOutput<String>('protectionState');
-    storageAccountContainerNames = registerOutput<List<String>?>('storageAccountContainerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountContainerNames = registerOutput<List<String>?>(
+      'storageAccountContainerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageAccountId = registerOutput<String>('storageAccountId');
     vaultId = registerOutput<String>('vaultId');
   }

@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTargetHttpProxy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_target_http_proxy_compute_v1_args_doc}
-class GetTargetHttpProxyComputeV1Args {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> targetHttpProxy;
-
-  /// Creates a new [GetTargetHttpProxyComputeV1Args].
-  /// [project] Optional.
-  /// [targetHttpProxy] Required.
-  const GetTargetHttpProxyComputeV1Args({
-    this.project,
-    required this.targetHttpProxy,
-  });
-
+class const GetTargetHttpProxyComputeV1Args({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> targetHttpProxy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetTargetHttpProxyComputeV1Args {
     };
   }
 
-  factory GetTargetHttpProxyComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetTargetHttpProxyComputeV1Args(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetHttpProxy: pulumi.Input.fromValue(map['targetHttpProxy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      targetHttpProxy: pulumi.decodeInput(
+        map['targetHttpProxy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

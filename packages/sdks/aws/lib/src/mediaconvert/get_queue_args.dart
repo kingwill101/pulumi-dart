@@ -6,37 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueue.
 /// {@endtemplate}
 /// {@macro pulumi_mediaconvert_get_queue_get_queue_args_doc}
-class GetQueueArgs {
+class const GetQueueArgs({
   /// Unique identifier of the queue. The same as `name`.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetQueueArgs].
-  /// [id] Unique identifier of the queue. The same as `name`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const GetQueueArgs({
-    required this.id,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'region': ?region,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'id': id, 'region': ?region, 'tags': ?tags};
   }
 
-  factory GetQueueArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueueArgs(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

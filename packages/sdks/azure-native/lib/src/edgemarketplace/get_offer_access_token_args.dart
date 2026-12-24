@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOfferAccessToken.
 /// {@endtemplate}
 /// {@macro pulumi_edgemarketplace_get_offer_access_token_args_doc}
-class GetOfferAccessTokenArgs {
+class const GetOfferAccessTokenArgs({
   /// Id of the offer
-  final pulumi.Input<String> offerId;
+  required final pulumi.Input<String> offerId,
+
   /// The name of the publisher.
-  final pulumi.Input<String> requestId;
+  required final pulumi.Input<String> requestId,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetOfferAccessTokenArgs].
-  /// [offerId] Id of the offer
-  /// [requestId] The name of the publisher.
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetOfferAccessTokenArgs({
-    required this.offerId,
-    required this.requestId,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offerId': offerId,
@@ -32,11 +24,11 @@ class GetOfferAccessTokenArgs {
     };
   }
 
-  factory GetOfferAccessTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetOfferAccessTokenArgs(
-      offerId: pulumi.Input.fromValue(map['offerId'] as String),
-      requestId: pulumi.Input.fromValue(map['requestId'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offerId: pulumi.decodeInput(map['offerId'], pulumi.decodeString),
+      requestId: pulumi.decodeInput(map['requestId'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

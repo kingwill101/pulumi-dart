@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomDomainAssociationCertificateValidationRecord {
+class const CustomDomainAssociationCertificateValidationRecord({
   /// Certificate `CNAME` record name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Current state of the certificate `CNAME` record validation. It should change to `SUCCESS` after App Runner completes validation with your DNS.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Record type, always `CNAME`.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Certificate `CNAME` record value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [CustomDomainAssociationCertificateValidationRecord].
-  /// [name] Certificate `CNAME` record name.
-  /// [status] Current state of the certificate `CNAME` record validation. It should change to `SUCCESS` after App Runner completes validation with your DNS.
-  /// [type] Record type, always `CNAME`.
-  /// [value] Certificate `CNAME` record value.
-  const CustomDomainAssociationCertificateValidationRecord({
-    this.name,
-    this.status,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -33,12 +24,12 @@ class CustomDomainAssociationCertificateValidationRecord {
     };
   }
 
-  factory CustomDomainAssociationCertificateValidationRecord.fromMap(Map<String, dynamic> map) {
-    return CustomDomainAssociationCertificateValidationRecord(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

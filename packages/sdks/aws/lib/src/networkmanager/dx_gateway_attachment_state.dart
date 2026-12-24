@@ -1,72 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dx_gateway_attachment_timeouts.dart';
 
 /// Input properties used for looking up and filtering DxGatewayAttachment resources.
-class DxGatewayAttachmentState {
+class const DxGatewayAttachmentState({
   /// ARN of the attachment.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Policy rule number associated with the attachment.
-  final pulumi.Input<int?>? attachmentPolicyRuleNumber;
+  final pulumi.Input<int?>? attachmentPolicyRuleNumber,
+
   /// Type of attachment.
-  final pulumi.Input<String?>? attachmentType;
+  final pulumi.Input<String?>? attachmentType,
+
   /// ARN of the core network for the attachment.
-  final pulumi.Input<String?>? coreNetworkArn;
+  final pulumi.Input<String?>? coreNetworkArn,
+
   /// ID of the Cloud WAN core network to which the Direct Connect gateway attachment should be attached.
-  final pulumi.Input<String?>? coreNetworkId;
+  final pulumi.Input<String?>? coreNetworkId,
+
   /// ARN of the Direct Connect gateway attachment.
-  final pulumi.Input<String?>? directConnectGatewayArn;
+  final pulumi.Input<String?>? directConnectGatewayArn,
+
   /// One or more core network edge locations to associate with the Direct Connect gateway attachment.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<List<String>?>? edgeLocations;
+  final pulumi.Input<List<String>?>? edgeLocations,
+
   /// ID of the attachment account owner.
-  final pulumi.Input<String?>? ownerAccountId;
+  final pulumi.Input<String?>? ownerAccountId,
+
   /// Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
-  final pulumi.Input<String?>? routingPolicyLabel;
+  final pulumi.Input<String?>? routingPolicyLabel,
+
   /// Name of the segment attachment.
-  final pulumi.Input<String?>? segmentName;
+  final pulumi.Input<String?>? segmentName,
+
   /// State of the attachment.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<DxGatewayAttachmentTimeouts?>? timeouts;
-
-  /// Creates a new [DxGatewayAttachmentState].
-  /// [arn] ARN of the attachment.
-  /// [attachmentPolicyRuleNumber] Policy rule number associated with the attachment.
-  /// [attachmentType] Type of attachment.
-  /// [coreNetworkArn] ARN of the core network for the attachment.
-  /// [coreNetworkId] ID of the Cloud WAN core network to which the Direct Connect gateway attachment should be attached.
-  /// [directConnectGatewayArn] ARN of the Direct Connect gateway attachment.
-  /// [edgeLocations] One or more core network edge locations to associate with the Direct Connect gateway attachment.
-  /// [ownerAccountId] ID of the attachment account owner.
-  /// [routingPolicyLabel] Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
-  /// [segmentName] Name of the segment attachment.
-  /// [state] State of the attachment.
-  /// [tags] Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  const DxGatewayAttachmentState({
-    this.arn,
-    this.attachmentPolicyRuleNumber,
-    this.attachmentType,
-    this.coreNetworkArn,
-    this.coreNetworkId,
-    this.directConnectGatewayArn,
-    this.edgeLocations,
-    this.ownerAccountId,
-    this.routingPolicyLabel,
-    this.segmentName,
-    this.state,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<DxGatewayAttachmentTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -82,26 +63,66 @@ class DxGatewayAttachmentState {
       'state': ?state,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<DxGatewayAttachmentTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            DxGatewayAttachmentTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory DxGatewayAttachmentState.fromMap(Map<String, dynamic> map) {
-    return DxGatewayAttachmentState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      attachmentPolicyRuleNumber: (() { final guardedValue = map['attachmentPolicyRuleNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      attachmentType: (() { final guardedValue = map['attachmentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coreNetworkArn: (() { final guardedValue = map['coreNetworkArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coreNetworkId: (() { final guardedValue = map['coreNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      directConnectGatewayArn: (() { final guardedValue = map['directConnectGatewayArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      edgeLocations: (() { final guardedValue = map['edgeLocations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ownerAccountId: (() { final guardedValue = map['ownerAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingPolicyLabel: (() { final guardedValue = map['routingPolicyLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      segmentName: (() { final guardedValue = map['segmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DxGatewayAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      attachmentPolicyRuleNumber: pulumi.decodeOptionalInput(
+        map['attachmentPolicyRuleNumber'],
+        pulumi.decodeInt,
+      ),
+      attachmentType: pulumi.decodeOptionalInput(
+        map['attachmentType'],
+        pulumi.decodeString,
+      ),
+      coreNetworkArn: pulumi.decodeOptionalInput(
+        map['coreNetworkArn'],
+        pulumi.decodeString,
+      ),
+      coreNetworkId: pulumi.decodeOptionalInput(
+        map['coreNetworkId'],
+        pulumi.decodeString,
+      ),
+      directConnectGatewayArn: pulumi.decodeOptionalInput(
+        map['directConnectGatewayArn'],
+        pulumi.decodeString,
+      ),
+      edgeLocations: pulumi.decodeOptionalInput(
+        map['edgeLocations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ownerAccountId: pulumi.decodeOptionalInput(
+        map['ownerAccountId'],
+        pulumi.decodeString,
+      ),
+      routingPolicyLabel: pulumi.decodeOptionalInput(
+        map['routingPolicyLabel'],
+        pulumi.decodeString,
+      ),
+      segmentName: pulumi.decodeOptionalInput(
+        map['segmentName'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        DxGatewayAttachmentTimeouts.fromMap,
+      ),
     );
   }
 }

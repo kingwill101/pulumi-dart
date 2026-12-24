@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_allocation_args.dart';
 import 'sub_resource_response.dart';
 
@@ -188,28 +189,40 @@ import 'sub_resource_response.dart';
 class IpAllocation extends pulumi.CustomResource {
   /// IpAllocation tags.
   late final pulumi.Output<Map<String, String>?> allocationTags;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The IPAM allocation ID.
   late final pulumi.Output<String?> ipamAllocationId;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The address prefix for the IpAllocation.
   late final pulumi.Output<String?> prefix;
+
   /// The address prefix length for the IpAllocation.
   late final pulumi.Output<int?> prefixLength;
+
   /// The address prefix Type for the IpAllocation.
   late final pulumi.Output<String?> prefixType;
+
   /// The Subnet that using the prefix of this IpAllocation resource.
   late final pulumi.Output<SubResourceResponse> subnet;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The VirtualNetwork that using the prefix of this IpAllocation resource.
   late final pulumi.Output<SubResourceResponse> virtualNetwork;
 
@@ -222,12 +235,18 @@ class IpAllocation extends pulumi.CustomResource {
     IpAllocationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:IpAllocation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allocationTags = registerOutput<Map<String, String>?>('allocationTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure-native:network:IpAllocation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allocationTags = registerOutput<Map<String, String>?>(
+      'allocationTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     ipamAllocationId = registerOutput<String?>('ipamAllocationId');
@@ -236,10 +255,24 @@ class IpAllocation extends pulumi.CustomResource {
     prefix = registerOutput<String?>('prefix');
     prefixLength = registerOutput<int?>('prefixLength');
     prefixType = registerOutput<String?>('prefixType');
-    subnet = registerOutput<SubResourceResponse>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<SubResourceResponse>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualNetwork = registerOutput<SubResourceResponse>('virtualNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetwork = registerOutput<SubResourceResponse>(
+      'virtualNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [IpAllocation] resource.
@@ -251,18 +284,38 @@ class IpAllocation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allocationTags = registerOutput<Map<String, String>?>('allocationTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    allocationTags = registerOutput<Map<String, String>?>(
+      'allocationTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     ipamAllocationId = registerOutput<String?>('ipamAllocationId');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     prefix = registerOutput<String?>('prefix');
     prefixLength = registerOutput<int?>('prefixLength');
     prefixType = registerOutput<String?>('prefixType');
-    subnet = registerOutput<SubResourceResponse>('subnet', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnet = registerOutput<SubResourceResponse>(
+      'subnet',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualNetwork = registerOutput<SubResourceResponse>('virtualNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetwork = registerOutput<SubResourceResponse>(
+      'virtualNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getL3IsolationDomain.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_l3_isolation_domain_args_doc}
-class GetL3IsolationDomainArgs {
+class const GetL3IsolationDomainArgs({
   /// Name of the L3 Isolation Domain.
-  final pulumi.Input<String> l3IsolationDomainName;
+  required final pulumi.Input<String> l3IsolationDomainName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetL3IsolationDomainArgs].
-  /// [l3IsolationDomainName] Name of the L3 Isolation Domain.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetL3IsolationDomainArgs({
-    required this.l3IsolationDomainName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'l3IsolationDomainName': l3IsolationDomainName,
@@ -27,10 +20,16 @@ class GetL3IsolationDomainArgs {
     };
   }
 
-  factory GetL3IsolationDomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetL3IsolationDomainArgs(
-      l3IsolationDomainName: pulumi.Input.fromValue(map['l3IsolationDomainName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      l3IsolationDomainName: pulumi.decodeInput(
+        map['l3IsolationDomainName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

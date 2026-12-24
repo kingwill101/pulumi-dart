@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationFallbackPublicClient.
 /// {@endtemplate}
 /// {@macro pulumi_index_application_fallback_public_client_application_fallback_public_client_args_doc}
-class ApplicationFallbackPublicClientArgs {
+class const ApplicationFallbackPublicClientArgs({
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// Whether to enable the application as a fallback public client.
   ///
   /// &gt; Some configurations may require the Fallback Public Client setting to be `null`, for this case simply destroy this resource (or don't use it)
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ApplicationFallbackPublicClientArgs].
-  /// [applicationId] The resource ID of the application registration. Changing this forces a new resource to be created.
-  /// [enabled] Whether to enable the application as a fallback public client.
-  const ApplicationFallbackPublicClientArgs({
-    required this.applicationId,
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -29,10 +22,13 @@ class ApplicationFallbackPublicClientArgs {
     };
   }
 
-  factory ApplicationFallbackPublicClientArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationFallbackPublicClientArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

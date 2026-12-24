@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'serving_config_args.dart';
 import 'serving_config_state.dart';
 
@@ -29,27 +30,37 @@ import 'serving_config_state.dart';
 class ServingConfig extends pulumi.CustomResource {
   /// The resource IDs of the boost controls to be applied.
   late final pulumi.Output<List<String>?> boostControlIds;
+
   /// The collection ID. Currently only accepts "defaultCollection".
   late final pulumi.Output<String?> collectionId;
+
   /// The ID of the engine associated with the serving config.
   late final pulumi.Output<String> engineId;
+
   /// The resource IDs of the filter controls to be applied.
   late final pulumi.Output<List<String>?> filterControlIds;
+
   /// The geographic location where the data store should reside. The value can
   /// only be one of "global", "us" and "eu".
   late final pulumi.Output<String> location;
+
   /// The unique full resource name of the serving config. Values are of the format
   /// `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}/servingConfigs/{serving_config_id}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The resource IDs of the promote controls to be applied.
   late final pulumi.Output<List<String>?> promoteControlIds;
+
   /// The resource IDs of the redirect controls to be applied.
   late final pulumi.Output<List<String>?> redirectControlIds;
+
   /// 'The unique ID of the serving config. Currently only accepts "defaultSearch".'
   late final pulumi.Output<String?> servingConfigId;
+
   /// The resource IDs of the synonyms controls to be applied.
   late final pulumi.Output<List<String>?> synonymsControlIds;
 
@@ -62,22 +73,52 @@ class ServingConfig extends pulumi.CustomResource {
     ServingConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/servingConfig:ServingConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    boostControlIds = registerOutput<List<String>?>('boostControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:discoveryengine/servingConfig:ServingConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    boostControlIds = registerOutput<List<String>?>(
+      'boostControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     collectionId = registerOutput<String?>('collectionId');
     engineId = registerOutput<String>('engineId');
-    filterControlIds = registerOutput<List<String>?>('filterControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    filterControlIds = registerOutput<List<String>?>(
+      'filterControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    promoteControlIds = registerOutput<List<String>?>('promoteControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    redirectControlIds = registerOutput<List<String>?>('redirectControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    promoteControlIds = registerOutput<List<String>?>(
+      'promoteControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    redirectControlIds = registerOutput<List<String>?>(
+      'redirectControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     servingConfigId = registerOutput<String?>('servingConfigId');
-    synonymsControlIds = registerOutput<List<String>?>('synonymsControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    synonymsControlIds = registerOutput<List<String>?>(
+      'synonymsControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ServingConfig] resource's state with the given [name] and [id].
@@ -99,22 +140,52 @@ class ServingConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/servingConfig:ServingConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    boostControlIds = registerOutput<List<String>?>('boostControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:discoveryengine/servingConfig:ServingConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    boostControlIds = registerOutput<List<String>?>(
+      'boostControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     collectionId = registerOutput<String?>('collectionId');
     engineId = registerOutput<String>('engineId');
-    filterControlIds = registerOutput<List<String>?>('filterControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    filterControlIds = registerOutput<List<String>?>(
+      'filterControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    promoteControlIds = registerOutput<List<String>?>('promoteControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    redirectControlIds = registerOutput<List<String>?>('redirectControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    promoteControlIds = registerOutput<List<String>?>(
+      'promoteControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    redirectControlIds = registerOutput<List<String>?>(
+      'redirectControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     servingConfigId = registerOutput<String?>('servingConfigId');
-    synonymsControlIds = registerOutput<List<String>?>('synonymsControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    synonymsControlIds = registerOutput<List<String>?>(
+      'synonymsControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ServingConfig] resource.
@@ -126,16 +197,46 @@ class ServingConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    boostControlIds = registerOutput<List<String>?>('boostControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    boostControlIds = registerOutput<List<String>?>(
+      'boostControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     collectionId = registerOutput<String?>('collectionId');
     engineId = registerOutput<String>('engineId');
-    filterControlIds = registerOutput<List<String>?>('filterControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    filterControlIds = registerOutput<List<String>?>(
+      'filterControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    promoteControlIds = registerOutput<List<String>?>('promoteControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    redirectControlIds = registerOutput<List<String>?>('redirectControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    promoteControlIds = registerOutput<List<String>?>(
+      'promoteControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    redirectControlIds = registerOutput<List<String>?>(
+      'redirectControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     servingConfigId = registerOutput<String?>('servingConfigId');
-    synonymsControlIds = registerOutput<List<String>?>('synonymsControlIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    synonymsControlIds = registerOutput<List<String>?>(
+      'synonymsControlIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

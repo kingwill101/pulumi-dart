@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_integration_entry_args.dart';
 import 'zero_trust_dlp_integration_entry_confidence.dart';
 import 'zero_trust_dlp_integration_entry_pattern.dart';
@@ -146,37 +147,45 @@ import 'zero_trust_dlp_integration_entry_variant.dart';
 /// ```
 class ZeroTrustDlpIntegrationEntry extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// For `type: exactData`: Only applies to custom word lists.
   /// Determines if the words should be matched in a case-sensitive manner
   /// Cannot be set to false if secret is true
   late final pulumi.Output<bool> caseSensitive;
   late final pulumi.Output<ZeroTrustDlpIntegrationEntryConfidence> confidence;
   late final pulumi.Output<String> createdAt;
+
   /// For `type: predefined`: Whether this entry is deprecated for new use. This is computed from the static catalog and
   /// emitted only when true.
   late final pulumi.Output<bool> deprecated;
+
   /// For `type: customPromptTopic`: The optional description of the custom prompt topic entry.
   late final pulumi.Output<String> description;
   late final pulumi.Output<bool> enabled;
   late final pulumi.Output<String> entryId;
   late final pulumi.Output<String> name;
   late final pulumi.Output<ZeroTrustDlpIntegrationEntryPattern> pattern;
+
   /// This field is not used as the owning profile.
   /// For predefined entries it is already set to a predefined profile.
   late final pulumi.Output<String?> profileId;
   late final pulumi.Output<List<ZeroTrustDlpIntegrationEntryProfile>> profiles;
   late final pulumi.Output<bool> secret;
+
   /// Available values: "custom", "customPromptTopic", "predefined", "integration", "exactData", "documentFingerprint", "wordList".
   late final pulumi.Output<String> type;
   late final pulumi.Output<String> updatedAt;
+
   /// Available values: "empty", "uploading", "pending", "processing", "failed", "complete".
   late final pulumi.Output<String> uploadStatus;
+
   /// For `type: custom`: Validators this entry references, by id, at most 10. An empty list means the entry
   /// references none.
   ///
   /// Returned by the entry endpoints. Not returned on entries embedded in other responses, such
   /// as profiles.
   late final pulumi.Output<List<String>> validatorIds;
+
   /// For `type: predefined`: A Predefined AI prompt classification topic entry.
   late final pulumi.Output<ZeroTrustDlpIntegrationEntryVariant> variant;
   late final pulumi.Output<List<String>> wordLists;
@@ -190,30 +199,69 @@ class ZeroTrustDlpIntegrationEntry extends pulumi.CustomResource {
     ZeroTrustDlpIntegrationEntryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpIntegrationEntry:ZeroTrustDlpIntegrationEntry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpIntegrationEntry:ZeroTrustDlpIntegrationEntry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     caseSensitive = registerOutput<bool>('caseSensitive');
-    confidence = registerOutput<ZeroTrustDlpIntegrationEntryConfidence>('confidence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryConfidence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    confidence = registerOutput<ZeroTrustDlpIntegrationEntryConfidence>(
+      'confidence',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryConfidence.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     deprecated = registerOutput<bool>('deprecated');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     entryId = registerOutput<String>('entryId');
     this.name = registerOutput<String>('name');
-    pattern = registerOutput<ZeroTrustDlpIntegrationEntryPattern>('pattern', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryPattern.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pattern = registerOutput<ZeroTrustDlpIntegrationEntryPattern>(
+      'pattern',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryPattern.fromMap,
+      ),
+    );
     profileId = registerOutput<String?>('profileId');
-    profiles = registerOutput<List<ZeroTrustDlpIntegrationEntryProfile>>('profiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpIntegrationEntryProfile>(guardedValue, (value) => ZeroTrustDlpIntegrationEntryProfile.fromMap((value as Map).cast<String, dynamic>())); });
+    profiles = registerOutput<List<ZeroTrustDlpIntegrationEntryProfile>>(
+      'profiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpIntegrationEntryProfile.fromMap,
+        ),
+      ),
+    );
     secret = registerOutput<bool>('secret');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     uploadStatus = registerOutput<String>('uploadStatus');
-    validatorIds = registerOutput<List<String>>('validatorIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    variant = registerOutput<ZeroTrustDlpIntegrationEntryVariant>('variant', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryVariant.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    wordLists = registerOutput<List<String>>('wordLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    validatorIds = registerOutput<List<String>>(
+      'validatorIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    variant = registerOutput<ZeroTrustDlpIntegrationEntryVariant>(
+      'variant',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryVariant.fromMap,
+      ),
+    );
+    wordLists = registerOutput<List<String>>(
+      'wordLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ZeroTrustDlpIntegrationEntry] resource's state with the given [name] and [id].
@@ -235,30 +283,69 @@ class ZeroTrustDlpIntegrationEntry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpIntegrationEntry:ZeroTrustDlpIntegrationEntry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpIntegrationEntry:ZeroTrustDlpIntegrationEntry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     caseSensitive = registerOutput<bool>('caseSensitive');
-    confidence = registerOutput<ZeroTrustDlpIntegrationEntryConfidence>('confidence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryConfidence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    confidence = registerOutput<ZeroTrustDlpIntegrationEntryConfidence>(
+      'confidence',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryConfidence.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     deprecated = registerOutput<bool>('deprecated');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     entryId = registerOutput<String>('entryId');
     this.name = registerOutput<String>('name');
-    pattern = registerOutput<ZeroTrustDlpIntegrationEntryPattern>('pattern', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryPattern.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pattern = registerOutput<ZeroTrustDlpIntegrationEntryPattern>(
+      'pattern',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryPattern.fromMap,
+      ),
+    );
     profileId = registerOutput<String?>('profileId');
-    profiles = registerOutput<List<ZeroTrustDlpIntegrationEntryProfile>>('profiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpIntegrationEntryProfile>(guardedValue, (value) => ZeroTrustDlpIntegrationEntryProfile.fromMap((value as Map).cast<String, dynamic>())); });
+    profiles = registerOutput<List<ZeroTrustDlpIntegrationEntryProfile>>(
+      'profiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpIntegrationEntryProfile.fromMap,
+        ),
+      ),
+    );
     secret = registerOutput<bool>('secret');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     uploadStatus = registerOutput<String>('uploadStatus');
-    validatorIds = registerOutput<List<String>>('validatorIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    variant = registerOutput<ZeroTrustDlpIntegrationEntryVariant>('variant', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryVariant.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    wordLists = registerOutput<List<String>>('wordLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    validatorIds = registerOutput<List<String>>(
+      'validatorIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    variant = registerOutput<ZeroTrustDlpIntegrationEntryVariant>(
+      'variant',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryVariant.fromMap,
+      ),
+    );
+    wordLists = registerOutput<List<String>>(
+      'wordLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustDlpIntegrationEntry] resource.
@@ -272,22 +359,61 @@ class ZeroTrustDlpIntegrationEntry extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     caseSensitive = registerOutput<bool>('caseSensitive');
-    confidence = registerOutput<ZeroTrustDlpIntegrationEntryConfidence>('confidence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryConfidence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    confidence = registerOutput<ZeroTrustDlpIntegrationEntryConfidence>(
+      'confidence',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryConfidence.fromMap,
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     deprecated = registerOutput<bool>('deprecated');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     entryId = registerOutput<String>('entryId');
-    this.name = registerOutput<String>('name');
-    pattern = registerOutput<ZeroTrustDlpIntegrationEntryPattern>('pattern', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryPattern.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    pattern = registerOutput<ZeroTrustDlpIntegrationEntryPattern>(
+      'pattern',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryPattern.fromMap,
+      ),
+    );
     profileId = registerOutput<String?>('profileId');
-    profiles = registerOutput<List<ZeroTrustDlpIntegrationEntryProfile>>('profiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustDlpIntegrationEntryProfile>(guardedValue, (value) => ZeroTrustDlpIntegrationEntryProfile.fromMap((value as Map).cast<String, dynamic>())); });
+    profiles = registerOutput<List<ZeroTrustDlpIntegrationEntryProfile>>(
+      'profiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustDlpIntegrationEntryProfile.fromMap,
+        ),
+      ),
+    );
     secret = registerOutput<bool>('secret');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     uploadStatus = registerOutput<String>('uploadStatus');
-    validatorIds = registerOutput<List<String>>('validatorIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    variant = registerOutput<ZeroTrustDlpIntegrationEntryVariant>('variant', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustDlpIntegrationEntryVariant.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    wordLists = registerOutput<List<String>>('wordLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    validatorIds = registerOutput<List<String>>(
+      'validatorIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    variant = registerOutput<ZeroTrustDlpIntegrationEntryVariant>(
+      'variant',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ZeroTrustDlpIntegrationEntryVariant.fromMap,
+      ),
+    );
+    wordLists = registerOutput<List<String>>(
+      'wordLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

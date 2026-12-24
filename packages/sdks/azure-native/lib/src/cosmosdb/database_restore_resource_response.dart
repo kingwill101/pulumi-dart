@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specific Databases to restore.
-class DatabaseRestoreResourceResponse {
+class const DatabaseRestoreResourceResponse({
   /// The names of the collections available for restore.
-  final pulumi.Input<List<String>?>? collectionNames;
+  final pulumi.Input<List<String>?>? collectionNames,
+
   /// The name of the database available for restore.
-  final pulumi.Input<String?>? databaseName;
-
-  /// Creates a new [DatabaseRestoreResourceResponse].
-  /// [collectionNames] The names of the collections available for restore.
-  /// [databaseName] The name of the database available for restore.
-  const DatabaseRestoreResourceResponse({
-    this.collectionNames,
-    this.databaseName,
-  });
-
+  final pulumi.Input<String?>? databaseName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionNames': ?collectionNames,
@@ -24,10 +17,16 @@ class DatabaseRestoreResourceResponse {
     };
   }
 
-  factory DatabaseRestoreResourceResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseRestoreResourceResponse(
-      collectionNames: (() { final guardedValue = map['collectionNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionNames: pulumi.decodeOptionalInput(
+        map['collectionNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

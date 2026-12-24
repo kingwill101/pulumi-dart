@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SqlPoolWorkloadGroup resources.
-class SqlPoolWorkloadGroupState {
+class const SqlPoolWorkloadGroupState({
   /// The workload group importance level. Defaults to `normal`.
-  final pulumi.Input<String?>? importance;
+  final pulumi.Input<String?>? importance,
+
   /// The workload group cap percentage resource.
-  final pulumi.Input<int?>? maxResourcePercent;
+  final pulumi.Input<int?>? maxResourcePercent,
+
   /// The workload group request maximum grant percentage. Defaults to `3`.
-  final pulumi.Input<double?>? maxResourcePercentPerRequest;
+  final pulumi.Input<double?>? maxResourcePercentPerRequest,
+
   /// The workload group minimum percentage resource.
-  final pulumi.Input<int?>? minResourcePercent;
+  final pulumi.Input<int?>? minResourcePercent,
+
   /// The workload group request minimum grant percentage.
-  final pulumi.Input<double?>? minResourcePercentPerRequest;
+  final pulumi.Input<double?>? minResourcePercentPerRequest,
+
   /// The name which should be used for this Synapse SQL Pool Workload Group. Changing this forces a new Synapse SQL Pool Workload Group to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The workload group query execution timeout.
-  final pulumi.Input<int?>? queryExecutionTimeoutInSeconds;
+  final pulumi.Input<int?>? queryExecutionTimeoutInSeconds,
+
   /// The ID of the Synapse SQL Pool. Changing this forces a new Synapse SQL Pool Workload Group to be created.
-  final pulumi.Input<String?>? sqlPoolId;
-
-  /// Creates a new [SqlPoolWorkloadGroupState].
-  /// [importance] The workload group importance level. Defaults to `normal`.
-  /// [maxResourcePercent] The workload group cap percentage resource.
-  /// [maxResourcePercentPerRequest] The workload group request maximum grant percentage. Defaults to `3`.
-  /// [minResourcePercent] The workload group minimum percentage resource.
-  /// [minResourcePercentPerRequest] The workload group request minimum grant percentage.
-  /// [name] The name which should be used for this Synapse SQL Pool Workload Group. Changing this forces a new Synapse SQL Pool Workload Group to be created.
-  /// [queryExecutionTimeoutInSeconds] The workload group query execution timeout.
-  /// [sqlPoolId] The ID of the Synapse SQL Pool. Changing this forces a new Synapse SQL Pool Workload Group to be created.
-  const SqlPoolWorkloadGroupState({
-    this.importance,
-    this.maxResourcePercent,
-    this.maxResourcePercentPerRequest,
-    this.minResourcePercent,
-    this.minResourcePercentPerRequest,
-    this.name,
-    this.queryExecutionTimeoutInSeconds,
-    this.sqlPoolId,
-  });
-
+  final pulumi.Input<String?>? sqlPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'importance': ?importance,
@@ -54,16 +41,37 @@ class SqlPoolWorkloadGroupState {
     };
   }
 
-  factory SqlPoolWorkloadGroupState.fromMap(Map<String, dynamic> map) {
-    return SqlPoolWorkloadGroupState(
-      importance: (() { final guardedValue = map['importance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxResourcePercent: (() { final guardedValue = map['maxResourcePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxResourcePercentPerRequest: (() { final guardedValue = map['maxResourcePercentPerRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      minResourcePercent: (() { final guardedValue = map['minResourcePercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minResourcePercentPerRequest: (() { final guardedValue = map['minResourcePercentPerRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryExecutionTimeoutInSeconds: (() { final guardedValue = map['queryExecutionTimeoutInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sqlPoolId: (() { final guardedValue = map['sqlPoolId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      importance: pulumi.decodeOptionalInput(
+        map['importance'],
+        pulumi.decodeString,
+      ),
+      maxResourcePercent: pulumi.decodeOptionalInput(
+        map['maxResourcePercent'],
+        pulumi.decodeInt,
+      ),
+      maxResourcePercentPerRequest: pulumi.decodeOptionalInput(
+        map['maxResourcePercentPerRequest'],
+        pulumi.decodeNumber,
+      ),
+      minResourcePercent: pulumi.decodeOptionalInput(
+        map['minResourcePercent'],
+        pulumi.decodeInt,
+      ),
+      minResourcePercentPerRequest: pulumi.decodeOptionalInput(
+        map['minResourcePercentPerRequest'],
+        pulumi.decodeNumber,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      queryExecutionTimeoutInSeconds: pulumi.decodeOptionalInput(
+        map['queryExecutionTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      sqlPoolId: pulumi.decodeOptionalInput(
+        map['sqlPoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

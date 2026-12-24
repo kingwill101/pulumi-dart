@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContactChannel.
 /// {@endtemplate}
 /// {@macro pulumi_ssmcontacts_get_contact_channel_get_contact_channel_args_doc}
-class GetContactChannelArgs {
+class const GetContactChannelArgs({
   /// ARN of the contact channel.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetContactChannelArgs].
-  /// [arn] ARN of the contact channel.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetContactChannelArgs({
-    required this.arn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'arn': arn, 'region': ?region};
   }
 
-  factory GetContactChannelArgs.fromMap(Map<String, dynamic> map) {
-    return GetContactChannelArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

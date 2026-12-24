@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'output_table_args.dart';
 import 'output_table_state.dart';
 
@@ -362,22 +363,31 @@ import 'output_table_state.dart';
 class OutputTable extends pulumi.CustomResource {
   /// The number of records for a batch operation. Must be between `1` and `100`.
   late final pulumi.Output<int> batchSize;
+
   /// A list of the column names to be removed from output event entities.
   late final pulumi.Output<List<String>?> columnsToRemoves;
+
   /// The name of the Stream Output. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the output column that contains the partition key.
   late final pulumi.Output<String> partitionKey;
+
   /// The name of the Resource Group where the Stream Analytics Job exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name of the output column that contains the row key.
   late final pulumi.Output<String> rowKey;
+
   /// The Access Key which should be used to connect to this Storage Account.
   late final pulumi.Output<String> storageAccountKey;
+
   /// The name of the Storage Account.
   late final pulumi.Output<String> storageAccountName;
+
   /// The name of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobName;
+
   /// The name of the table where the stream should be output to.
   late final pulumi.Output<String> table;
 
@@ -390,19 +400,28 @@ class OutputTable extends pulumi.CustomResource {
     OutputTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputTable:OutputTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['storageAccountKey'],
-        ) {
+         'azure:streamanalytics/outputTable:OutputTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['storageAccountKey'],
+       ) {
     batchSize = registerOutput<int>('batchSize');
-    columnsToRemoves = registerOutput<List<String>?>('columnsToRemoves', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    columnsToRemoves = registerOutput<List<String>?>(
+      'columnsToRemoves',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     partitionKey = registerOutput<String>('partitionKey');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     rowKey = registerOutput<String>('rowKey');
-    storageAccountKey = registerOutput<String>('storageAccountKey', isSecret: true);
+    storageAccountKey = registerOutput<String>(
+      'storageAccountKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String>('storageAccountName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
     table = registerOutput<String>('table');
@@ -427,18 +446,27 @@ class OutputTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputTable:OutputTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/outputTable:OutputTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     batchSize = registerOutput<int>('batchSize');
-    columnsToRemoves = registerOutput<List<String>?>('columnsToRemoves', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    columnsToRemoves = registerOutput<List<String>?>(
+      'columnsToRemoves',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     partitionKey = registerOutput<String>('partitionKey');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     rowKey = registerOutput<String>('rowKey');
-    storageAccountKey = registerOutput<String>('storageAccountKey', isSecret: true);
+    storageAccountKey = registerOutput<String>(
+      'storageAccountKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String>('storageAccountName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
     table = registerOutput<String>('table');
@@ -451,16 +479,25 @@ class OutputTable extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['storageAccountKey'],
+        additionalSecretOutputs: const ['storageAccountKey'],
         isResourceReference: true,
       ) {
     batchSize = registerOutput<int>('batchSize');
-    columnsToRemoves = registerOutput<List<String>?>('columnsToRemoves', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    columnsToRemoves = registerOutput<List<String>?>(
+      'columnsToRemoves',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     partitionKey = registerOutput<String>('partitionKey');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     rowKey = registerOutput<String>('rowKey');
-    storageAccountKey = registerOutput<String>('storageAccountKey', isSecret: true);
+    storageAccountKey = registerOutput<String>(
+      'storageAccountKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String>('storageAccountName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
     table = registerOutput<String>('table');

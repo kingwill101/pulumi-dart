@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_cluster_config.dart';
 import 'cluster_state.dart';
@@ -1084,6 +1085,7 @@ class Cluster extends pulumi.CustomResource {
   /// Allows you to configure various aspects of the cluster.
   /// Structure defined below.
   late final pulumi.Output<ClusterClusterConfig> clusterConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1093,10 +1095,12 @@ class Cluster extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> deletionPolicy;
+
   /// The list of labels (key/value pairs) to be applied to
   /// instances in the cluster. GCP generates some itself including `goog-dataproc-cluster-name`
   /// which is the name of the cluster.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Allows graceful decomissioning when you change the number of worker nodes directly through an apply.
   /// Does not affect auto scaling decomissioning from an autoscaling policy.
   /// Graceful decommissioning allows removing nodes from the cluster without interrupting jobs in progress.
@@ -1106,23 +1110,29 @@ class Cluster extends pulumi.CustomResource {
   /// Only supported on Dataproc image versions 1.2 and higher.
   /// For more context see the [docs](https://cloud.google.com/dataproc/docs/reference/rest/v1/projects.regions.clusters/patch#query-parameters)
   late final pulumi.Output<String?> gracefulDecommissionTimeout;
+
   /// The list of labels (key/value pairs) configured on the resource through Terraform and to be applied to
   /// instances in the cluster.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration. Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The name of the cluster, unique within the project and
   /// zone.
   ///
   /// - - -
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the `cluster` will exist. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region in which the cluster and associated nodes will be created in.
   /// Defaults to `global`.
   late final pulumi.Output<String?> region;
+
   /// Allows you to configure a virtual Dataproc on GKE cluster.
   /// Structure defined below.
   late final pulumi.Output<ClusterVirtualClusterConfig> virtualClusterConfig;
@@ -1136,22 +1146,52 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    clusterConfig = registerOutput<ClusterClusterConfig>('clusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dataproc/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    clusterConfig = registerOutput<ClusterClusterConfig>(
+      'clusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gracefulDecommissionTimeout = registerOutput<String?>('gracefulDecommissionTimeout');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gracefulDecommissionTimeout = registerOutput<String?>(
+      'gracefulDecommissionTimeout',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    virtualClusterConfig = registerOutput<ClusterVirtualClusterConfig>('virtualClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterVirtualClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualClusterConfig = registerOutput<ClusterVirtualClusterConfig>(
+      'virtualClusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterVirtualClusterConfig.fromMap),
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -1173,21 +1213,51 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    clusterConfig = registerOutput<ClusterClusterConfig>('clusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dataproc/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    clusterConfig = registerOutput<ClusterClusterConfig>(
+      'clusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gracefulDecommissionTimeout = registerOutput<String?>('gracefulDecommissionTimeout');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gracefulDecommissionTimeout = registerOutput<String?>(
+      'gracefulDecommissionTimeout',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    virtualClusterConfig = registerOutput<ClusterVirtualClusterConfig>('virtualClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterVirtualClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualClusterConfig = registerOutput<ClusterVirtualClusterConfig>(
+      'virtualClusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterVirtualClusterConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -1197,18 +1267,48 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    clusterConfig = registerOutput<ClusterClusterConfig>('clusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clusterConfig = registerOutput<ClusterClusterConfig>(
+      'clusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClusterConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gracefulDecommissionTimeout = registerOutput<String?>('gracefulDecommissionTimeout');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gracefulDecommissionTimeout = registerOutput<String?>(
+      'gracefulDecommissionTimeout',
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String?>('region');
-    virtualClusterConfig = registerOutput<ClusterVirtualClusterConfig>('virtualClusterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterVirtualClusterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualClusterConfig = registerOutput<ClusterVirtualClusterConfig>(
+      'virtualClusterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterVirtualClusterConfig.fromMap),
+    );
   }
 }

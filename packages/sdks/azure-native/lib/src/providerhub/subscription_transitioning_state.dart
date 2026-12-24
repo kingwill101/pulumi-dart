@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The state.
-enum SubscriptionTransitioningState implements pulumi.PulumiEnum<String> {
+enum SubscriptionTransitioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   registered("Registered"),
   unregistered("Unregistered"),
   warned("Warned"),
@@ -16,16 +17,23 @@ enum SubscriptionTransitioningState implements pulumi.PulumiEnum<String> {
   suspendedToDeleted("SuspendedToDeleted"),
   suspendedToUnregistered("SuspendedToUnregistered");
 
-  const SubscriptionTransitioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubscriptionTransitioningState fromValue(String value) {
-    for (final item in SubscriptionTransitioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubscriptionTransitioningState value: $value');
-  }
+  static SubscriptionTransitioningState fromValue(String value) =>
+      switch (value) {
+        "Registered" => .registered,
+        "Unregistered" => .unregistered,
+        "Warned" => .warned,
+        "Suspended" => .suspended,
+        "Deleted" => .deleted,
+        "WarnedToRegistered" => .warnedToRegistered,
+        "WarnedToSuspended" => .warnedToSuspended,
+        "WarnedToDeleted" => .warnedToDeleted,
+        "WarnedToUnregistered" => .warnedToUnregistered,
+        "SuspendedToRegistered" => .suspendedToRegistered,
+        "SuspendedToWarned" => .suspendedToWarned,
+        "SuspendedToDeleted" => .suspendedToDeleted,
+        "SuspendedToUnregistered" => .suspendedToUnregistered,
+        _ => throw ArgumentError(
+          'Unknown SubscriptionTransitioningState value: $value',
+        ),
+      };
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A class that represents a VerificationStatus record.
-class DnsRecordResponse {
+class const DnsRecordResponse({
   /// Name of the DNS record.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Represents an expiry time in seconds to represent how long this entry can be cached by the resolver, default = 3600sec.
-  final pulumi.Input<int> ttl;
+  required final pulumi.Input<int> ttl,
+
   /// Type of the DNS record. Example: TXT
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Value of the DNS record.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DnsRecordResponse].
-  /// [name] Name of the DNS record.
-  /// [ttl] Represents an expiry time in seconds to represent how long this entry can be cached by the resolver, default = 3600sec.
-  /// [type] Type of the DNS record. Example: TXT
-  /// [value] Value of the DNS record.
-  const DnsRecordResponse({
-    required this.name,
-    required this.ttl,
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,12 +25,12 @@ class DnsRecordResponse {
     };
   }
 
-  factory DnsRecordResponse.fromMap(Map<String, dynamic> map) {
-    return DnsRecordResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      ttl: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ttl'])),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      ttl: pulumi.decodeInput(map['ttl'], pulumi.decodeInt),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

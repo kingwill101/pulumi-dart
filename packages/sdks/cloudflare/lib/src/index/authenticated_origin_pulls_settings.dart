@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authenticated_origin_pulls_settings_args.dart';
 import 'authenticated_origin_pulls_settings_state.dart';
 
@@ -129,6 +130,7 @@ import 'authenticated_origin_pulls_settings_state.dart';
 class AuthenticatedOriginPullsSettings extends pulumi.CustomResource {
   /// Indicates whether zone-level authenticated origin pulls is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -141,11 +143,11 @@ class AuthenticatedOriginPullsSettings extends pulumi.CustomResource {
     AuthenticatedOriginPullsSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPullsSettings:AuthenticatedOriginPullsSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/authenticatedOriginPullsSettings:AuthenticatedOriginPullsSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     enabled = registerOutput<bool>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -169,11 +171,11 @@ class AuthenticatedOriginPullsSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/authenticatedOriginPullsSettings:AuthenticatedOriginPullsSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/authenticatedOriginPullsSettings:AuthenticatedOriginPullsSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spectrum_application_args.dart';
 import 'spectrum_application_dns.dart';
 import 'spectrum_application_edge_ips.dart';
@@ -309,46 +310,64 @@ class SpectrumApplication extends pulumi.CustomResource {
   /// Enables Argo Smart Routing for this application.
   /// Notes: Only available for TCP or UDP applications with trafficType set to "direct".
   late final pulumi.Output<bool> argoSmartRouting;
+
   /// When the Application was created.
   late final pulumi.Output<String> createdOn;
+
   /// The name and type of DNS record for the Spectrum application.
   late final pulumi.Output<SpectrumApplicationDns> dns;
+
   /// ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
   /// Notes: Requires tls "flexible", "full" or "strict", and is not available with trafficType "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
   late final pulumi.Output<List<String>?> edgeAlpnProtocols;
+
   /// The anycast edge IP configuration for the hostname of this application.
   late final pulumi.Output<SpectrumApplicationEdgeIps> edgeIps;
+
   /// Enables IP Access Rules for this application.
   /// Notes: Only available for TCP applications.
   late final pulumi.Output<bool> ipFirewall;
+
   /// When the Application was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// List of origin IP addresses. Array may contain multiple IP addresses for load balancing.
   late final pulumi.Output<List<String>?> originDirects;
+
   /// The name and type of DNS record for the Spectrum application.
   late final pulumi.Output<SpectrumApplicationOriginDns?> originDns;
+
   /// The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
   /// Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
   late final pulumi.Output<dynamic> originPort;
+
   /// Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
   late final pulumi.Output<String?> originWorkerId;
+
   /// Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.
   late final pulumi.Output<String> originWorkerName;
+
   /// Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins.
   /// Available values: "available", "notFound", "unknown".
   late final pulumi.Output<String> originWorkerStatus;
+
   /// The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`.
   late final pulumi.Output<String> protocol;
+
   /// Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
   /// Available values: "off", "v1", "v2", "simple".
   late final pulumi.Output<String> proxyProtocol;
+
   /// The type of TLS termination associated with the application.
   /// Available values: "off", "flexible", "full", "strict".
   late final pulumi.Output<String> tls;
+
   /// Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `originWorkerId`.
   late final pulumi.Output<String> trafficType;
+
   /// Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
   late final pulumi.Output<String?> virtualNetworkId;
+
   /// Zone identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -361,20 +380,46 @@ class SpectrumApplication extends pulumi.CustomResource {
     SpectrumApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/spectrumApplication:SpectrumApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/spectrumApplication:SpectrumApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     argoSmartRouting = registerOutput<bool>('argoSmartRouting');
     createdOn = registerOutput<String>('createdOn');
-    dns = registerOutput<SpectrumApplicationDns>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    edgeAlpnProtocols = registerOutput<List<String>?>('edgeAlpnProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    edgeIps = registerOutput<SpectrumApplicationEdgeIps>('edgeIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationEdgeIps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dns = registerOutput<SpectrumApplicationDns>(
+      'dns',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpectrumApplicationDns.fromMap),
+    );
+    edgeAlpnProtocols = registerOutput<List<String>?>(
+      'edgeAlpnProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    edgeIps = registerOutput<SpectrumApplicationEdgeIps>(
+      'edgeIps',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpectrumApplicationEdgeIps.fromMap),
+    );
     ipFirewall = registerOutput<bool>('ipFirewall');
     modifiedOn = registerOutput<String>('modifiedOn');
-    originDirects = registerOutput<List<String>?>('originDirects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    originDns = registerOutput<SpectrumApplicationOriginDns?>('originDns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationOriginDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    originDirects = registerOutput<List<String>?>(
+      'originDirects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    originDns = registerOutput<SpectrumApplicationOriginDns?>(
+      'originDns',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpectrumApplicationOriginDns.fromMap,
+      ),
+    );
     originPort = registerOutput<dynamic>('originPort');
     originWorkerId = registerOutput<String?>('originWorkerId');
     originWorkerName = registerOutput<String>('originWorkerName');
@@ -406,20 +451,46 @@ class SpectrumApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/spectrumApplication:SpectrumApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/spectrumApplication:SpectrumApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     argoSmartRouting = registerOutput<bool>('argoSmartRouting');
     createdOn = registerOutput<String>('createdOn');
-    dns = registerOutput<SpectrumApplicationDns>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    edgeAlpnProtocols = registerOutput<List<String>?>('edgeAlpnProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    edgeIps = registerOutput<SpectrumApplicationEdgeIps>('edgeIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationEdgeIps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dns = registerOutput<SpectrumApplicationDns>(
+      'dns',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpectrumApplicationDns.fromMap),
+    );
+    edgeAlpnProtocols = registerOutput<List<String>?>(
+      'edgeAlpnProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    edgeIps = registerOutput<SpectrumApplicationEdgeIps>(
+      'edgeIps',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpectrumApplicationEdgeIps.fromMap),
+    );
     ipFirewall = registerOutput<bool>('ipFirewall');
     modifiedOn = registerOutput<String>('modifiedOn');
-    originDirects = registerOutput<List<String>?>('originDirects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    originDns = registerOutput<SpectrumApplicationOriginDns?>('originDns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationOriginDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    originDirects = registerOutput<List<String>?>(
+      'originDirects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    originDns = registerOutput<SpectrumApplicationOriginDns?>(
+      'originDns',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpectrumApplicationOriginDns.fromMap,
+      ),
+    );
     originPort = registerOutput<dynamic>('originPort');
     originWorkerId = registerOutput<String?>('originWorkerId');
     originWorkerName = registerOutput<String>('originWorkerName');
@@ -443,13 +514,39 @@ class SpectrumApplication extends pulumi.CustomResource {
       ) {
     argoSmartRouting = registerOutput<bool>('argoSmartRouting');
     createdOn = registerOutput<String>('createdOn');
-    dns = registerOutput<SpectrumApplicationDns>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    edgeAlpnProtocols = registerOutput<List<String>?>('edgeAlpnProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    edgeIps = registerOutput<SpectrumApplicationEdgeIps>('edgeIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationEdgeIps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dns = registerOutput<SpectrumApplicationDns>(
+      'dns',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpectrumApplicationDns.fromMap),
+    );
+    edgeAlpnProtocols = registerOutput<List<String>?>(
+      'edgeAlpnProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    edgeIps = registerOutput<SpectrumApplicationEdgeIps>(
+      'edgeIps',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpectrumApplicationEdgeIps.fromMap),
+    );
     ipFirewall = registerOutput<bool>('ipFirewall');
     modifiedOn = registerOutput<String>('modifiedOn');
-    originDirects = registerOutput<List<String>?>('originDirects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    originDns = registerOutput<SpectrumApplicationOriginDns?>('originDns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationOriginDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    originDirects = registerOutput<List<String>?>(
+      'originDirects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    originDns = registerOutput<SpectrumApplicationOriginDns?>(
+      'originDns',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpectrumApplicationOriginDns.fromMap,
+      ),
+    );
     originPort = registerOutput<dynamic>('originPort');
     originWorkerId = registerOutput<String?>('originWorkerId');
     originWorkerName = registerOutput<String>('originWorkerName');

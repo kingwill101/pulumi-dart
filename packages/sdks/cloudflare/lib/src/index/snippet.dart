@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'snippet_args.dart';
 import 'snippet_file.dart';
 import 'snippet_metadata.dart';
@@ -225,14 +226,19 @@ import 'snippet_state.dart';
 class Snippet extends pulumi.CustomResource {
   /// Indicates when the snippet was created.
   late final pulumi.Output<String> createdOn;
+
   /// The list of files belonging to the snippet.
   late final pulumi.Output<List<SnippetFile>> files;
+
   /// Provide metadata about the snippet.
   late final pulumi.Output<SnippetMetadata> metadata;
+
   /// Indicates when the snippet was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Identify the snippet.
   late final pulumi.Output<String> snippetName;
+
   /// Use this field to specify the unique ID of the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -245,14 +251,24 @@ class Snippet extends pulumi.CustomResource {
     SnippetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/snippet:Snippet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/snippet:Snippet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdOn = registerOutput<String>('createdOn');
-    files = registerOutput<List<SnippetFile>>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SnippetFile>(guardedValue, (value) => SnippetFile.fromMap((value as Map).cast<String, dynamic>())); });
-    metadata = registerOutput<SnippetMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SnippetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    files = registerOutput<List<SnippetFile>>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SnippetFile.fromMap),
+      ),
+    );
+    metadata = registerOutput<SnippetMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SnippetMetadata.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     snippetName = registerOutput<String>('snippetName');
     zoneId = registerOutput<String>('zoneId');
@@ -277,14 +293,24 @@ class Snippet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/snippet:Snippet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/snippet:Snippet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdOn = registerOutput<String>('createdOn');
-    files = registerOutput<List<SnippetFile>>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SnippetFile>(guardedValue, (value) => SnippetFile.fromMap((value as Map).cast<String, dynamic>())); });
-    metadata = registerOutput<SnippetMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SnippetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    files = registerOutput<List<SnippetFile>>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SnippetFile.fromMap),
+      ),
+    );
+    metadata = registerOutput<SnippetMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SnippetMetadata.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     snippetName = registerOutput<String>('snippetName');
     zoneId = registerOutput<String>('zoneId');
@@ -300,8 +326,18 @@ class Snippet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdOn = registerOutput<String>('createdOn');
-    files = registerOutput<List<SnippetFile>>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SnippetFile>(guardedValue, (value) => SnippetFile.fromMap((value as Map).cast<String, dynamic>())); });
-    metadata = registerOutput<SnippetMetadata>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SnippetMetadata.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    files = registerOutput<List<SnippetFile>>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SnippetFile.fromMap),
+      ),
+    );
+    metadata = registerOutput<SnippetMetadata>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SnippetMetadata.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     snippetName = registerOutput<String>('snippetName');
     zoneId = registerOutput<String>('zoneId');

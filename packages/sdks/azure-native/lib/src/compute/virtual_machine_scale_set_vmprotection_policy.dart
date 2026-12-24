@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The protection policy of a virtual machine scale set VM.
-class VirtualMachineScaleSetVMProtectionPolicy {
+class const VirtualMachineScaleSetVMProtectionPolicy({
   /// Indicates that the virtual machine scale set VM shouldn't be considered for deletion during a scale-in operation.
-  final pulumi.Input<bool?>? protectFromScaleIn;
+  final pulumi.Input<bool?>? protectFromScaleIn,
+
   /// Indicates that model updates or actions (including scale-in) initiated on the virtual machine scale set should not be applied to the virtual machine scale set VM.
-  final pulumi.Input<bool?>? protectFromScaleSetActions;
-
-  /// Creates a new [VirtualMachineScaleSetVMProtectionPolicy].
-  /// [protectFromScaleIn] Indicates that the virtual machine scale set VM shouldn't be considered for deletion during a scale-in operation.
-  /// [protectFromScaleSetActions] Indicates that model updates or actions (including scale-in) initiated on the virtual machine scale set should not be applied to the virtual machine scale set VM.
-  const VirtualMachineScaleSetVMProtectionPolicy({
-    this.protectFromScaleIn,
-    this.protectFromScaleSetActions,
-  });
-
+  final pulumi.Input<bool?>? protectFromScaleSetActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'protectFromScaleIn': ?protectFromScaleIn,
@@ -24,10 +17,16 @@ class VirtualMachineScaleSetVMProtectionPolicy {
     };
   }
 
-  factory VirtualMachineScaleSetVMProtectionPolicy.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineScaleSetVMProtectionPolicy(
-      protectFromScaleIn: (() { final guardedValue = map['protectFromScaleIn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      protectFromScaleSetActions: (() { final guardedValue = map['protectFromScaleSetActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      protectFromScaleIn: pulumi.decodeOptionalInput(
+        map['protectFromScaleIn'],
+        pulumi.decodeBool,
+      ),
+      protectFromScaleSetActions: pulumi.decodeOptionalInput(
+        map['protectFromScaleSetActions'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

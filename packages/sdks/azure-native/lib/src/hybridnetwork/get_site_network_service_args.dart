@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSiteNetworkService.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_site_network_service_args_doc}
-class GetSiteNetworkServiceArgs {
+class const GetSiteNetworkServiceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the site network service.
-  final pulumi.Input<String> siteNetworkServiceName;
-
-  /// Creates a new [GetSiteNetworkServiceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteNetworkServiceName] The name of the site network service.
-  const GetSiteNetworkServiceArgs({
-    required this.resourceGroupName,
-    required this.siteNetworkServiceName,
-  });
-
+  required final pulumi.Input<String> siteNetworkServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSiteNetworkServiceArgs {
     };
   }
 
-  factory GetSiteNetworkServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetSiteNetworkServiceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteNetworkServiceName: pulumi.Input.fromValue(map['siteNetworkServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteNetworkServiceName: pulumi.decodeInput(
+        map['siteNetworkServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,43 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hourly_schedule_response.dart';
 
 /// Simple policy schedule.
-class SimpleSchedulePolicyResponse {
+class const SimpleSchedulePolicyResponse({
   /// Hourly Schedule of this Policy
-  final pulumi.Input<HourlyScheduleResponse?>? hourlySchedule;
+  final pulumi.Input<HourlyScheduleResponse?>? hourlySchedule,
+
   /// This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.
   /// Expected value is 'SimpleSchedulePolicy'.
-  final pulumi.Input<String> schedulePolicyType;
+  required final pulumi.Input<String> schedulePolicyType,
+
   /// List of days of week this schedule has to be run.
-  final pulumi.Input<List<String>?>? scheduleRunDays;
+  final pulumi.Input<List<String>?>? scheduleRunDays,
+
   /// Frequency of the schedule operation of this policy.
-  final pulumi.Input<String?>? scheduleRunFrequency;
+  final pulumi.Input<String?>? scheduleRunFrequency,
+
   /// List of times of day this schedule has to be run.
-  final pulumi.Input<List<String>?>? scheduleRunTimes;
+  final pulumi.Input<List<String>?>? scheduleRunTimes,
+
   /// At every number weeks this schedule has to be run.
-  final pulumi.Input<int?>? scheduleWeeklyFrequency;
-
-  /// Creates a new [SimpleSchedulePolicyResponse].
-  /// [hourlySchedule] Hourly Schedule of this Policy
-  /// [schedulePolicyType] This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.
-  /// [scheduleRunDays] List of days of week this schedule has to be run.
-  /// [scheduleRunFrequency] Frequency of the schedule operation of this policy.
-  /// [scheduleRunTimes] List of times of day this schedule has to be run.
-  /// [scheduleWeeklyFrequency] At every number weeks this schedule has to be run.
-  const SimpleSchedulePolicyResponse({
-    this.hourlySchedule,
-    required this.schedulePolicyType,
-    this.scheduleRunDays,
-    this.scheduleRunFrequency,
-    this.scheduleRunTimes,
-    this.scheduleWeeklyFrequency,
-  });
-
+  final pulumi.Input<int?>? scheduleWeeklyFrequency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'hourlySchedule': ?pulumi.Input.mapOptionalInputValue<HourlyScheduleResponse, Map<String, dynamic>>(hourlySchedule, (value) => value.toMap()),
+      'hourlySchedule':
+          ?pulumi.Input.mapOptionalInputValue<
+            HourlyScheduleResponse,
+            Map<String, dynamic>
+          >(hourlySchedule, (value) => value.toMap()),
       'schedulePolicyType': schedulePolicyType,
       'scheduleRunDays': ?scheduleRunDays,
       'scheduleRunFrequency': ?scheduleRunFrequency,
@@ -46,14 +40,32 @@ class SimpleSchedulePolicyResponse {
     };
   }
 
-  factory SimpleSchedulePolicyResponse.fromMap(Map<String, dynamic> map) {
-    return SimpleSchedulePolicyResponse(
-      hourlySchedule: (() { final guardedValue = map['hourlySchedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(HourlyScheduleResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      schedulePolicyType: pulumi.Input.fromValue(map['schedulePolicyType'] as String),
-      scheduleRunDays: (() { final guardedValue = map['scheduleRunDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      scheduleRunFrequency: (() { final guardedValue = map['scheduleRunFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduleRunTimes: (() { final guardedValue = map['scheduleRunTimes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      scheduleWeeklyFrequency: (() { final guardedValue = map['scheduleWeeklyFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hourlySchedule: pulumi.decodeOptionalObjectInput(
+        map['hourlySchedule'],
+        HourlyScheduleResponse.fromMap,
+      ),
+      schedulePolicyType: pulumi.decodeInput(
+        map['schedulePolicyType'],
+        pulumi.decodeString,
+      ),
+      scheduleRunDays: pulumi.decodeOptionalInput(
+        map['scheduleRunDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      scheduleRunFrequency: pulumi.decodeOptionalInput(
+        map['scheduleRunFrequency'],
+        pulumi.decodeString,
+      ),
+      scheduleRunTimes: pulumi.decodeOptionalInput(
+        map['scheduleRunTimes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      scheduleWeeklyFrequency: pulumi.decodeOptionalInput(
+        map['scheduleWeeklyFrequency'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

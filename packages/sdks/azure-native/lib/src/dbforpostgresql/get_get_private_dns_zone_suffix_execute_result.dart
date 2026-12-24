@@ -1,25 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGetPrivateDnsZoneSuffixExecute.
-class GetGetPrivateDnsZoneSuffixExecuteResult {
-  final String? value;
-
-  /// Creates a new [GetGetPrivateDnsZoneSuffixExecuteResult].
-  /// [value] Optional.
-  const GetGetPrivateDnsZoneSuffixExecuteResult({
-    this.value,
-  });
-
+class const GetGetPrivateDnsZoneSuffixExecuteResult({final String? value}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory GetGetPrivateDnsZoneSuffixExecuteResult.fromMap(Map<String, dynamic> map) {
-    return GetGetPrivateDnsZoneSuffixExecuteResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

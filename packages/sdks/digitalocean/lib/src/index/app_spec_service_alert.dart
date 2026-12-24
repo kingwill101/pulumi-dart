@@ -1,41 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_spec_service_alert_destinations.dart';
 
-class AppSpecServiceAlert {
+class const AppSpecServiceAlert({
   /// Specification for alert destination.
-  final pulumi.Input<AppSpecServiceAlertDestinations?>? destinations;
+  final pulumi.Input<AppSpecServiceAlertDestinations?>? destinations,
+
   /// Determines whether or not the alert is disabled (default: `false`).
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
-  final pulumi.Input<String> rule;
+  required final pulumi.Input<String> rule,
+
   /// The threshold for the type of the warning.
-  final pulumi.Input<double> value;
+  required final pulumi.Input<double> value,
+
   /// The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
-  final pulumi.Input<String> window;
-
-  /// Creates a new [AppSpecServiceAlert].
-  /// [destinations] Specification for alert destination.
-  /// [disabled] Determines whether or not the alert is disabled (default: `false`).
-  /// [operator] The operator to use. This is either of `GREATER_THAN` or `LESS_THAN`.
-  /// [rule] The type of the alert to configure. Component app alert policies can be: `CPU_UTILIZATION`, `MEM_UTILIZATION`, or `RESTART_COUNT`.
-  /// [value] The threshold for the type of the warning.
-  /// [window] The time before alerts should be triggered. This is may be one of: `FIVE_MINUTES`, `TEN_MINUTES`, `THIRTY_MINUTES`, `ONE_HOUR`.
-  const AppSpecServiceAlert({
-    this.destinations,
-    this.disabled,
-    required this.operator,
-    required this.rule,
-    required this.value,
-    required this.window,
-  });
-
+  required final pulumi.Input<String> window,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'destinations': ?pulumi.Input.mapOptionalInputValue<AppSpecServiceAlertDestinations, Map<String, dynamic>>(destinations, (value) => value.toMap()),
+      'destinations':
+          ?pulumi.Input.mapOptionalInputValue<
+            AppSpecServiceAlertDestinations,
+            Map<String, dynamic>
+          >(destinations, (value) => value.toMap()),
       'disabled': ?disabled,
       'operator': operator,
       'rule': rule,
@@ -44,14 +38,17 @@ class AppSpecServiceAlert {
     };
   }
 
-  factory AppSpecServiceAlert.fromMap(Map<String, dynamic> map) {
-    return AppSpecServiceAlert(
-      destinations: (() { final guardedValue = map['destinations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AppSpecServiceAlertDestinations.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      rule: pulumi.Input.fromValue(map['rule'] as String),
-      value: pulumi.Input.fromValue((map['value'] as num).toDouble()),
-      window: pulumi.Input.fromValue(map['window'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinations: pulumi.decodeOptionalObjectInput(
+        map['destinations'],
+        AppSpecServiceAlertDestinations.fromMap,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      rule: pulumi.decodeInput(map['rule'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeNumber),
+      window: pulumi.decodeInput(map['window'], pulumi.decodeString),
     );
   }
 }

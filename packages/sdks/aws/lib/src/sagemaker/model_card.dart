@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'model_card_args.dart';
 import 'model_card_security_config.dart';
 import 'model_card_state.dart';
@@ -218,18 +219,25 @@ import 'model_card_timeouts.dart';
 class ModelCard extends pulumi.CustomResource {
   /// Content of the model card in [model card JSON schema](https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html#model-cards-json-schema).
   late final pulumi.Output<String> content;
+
   /// ARN of the model card.
   late final pulumi.Output<String> modelCardArn;
+
   /// Name of the model card.
   late final pulumi.Output<String> modelCardName;
+
   /// Approval status of the model card. Valid values: `Draft`, `PendingReview`, `Approved`, `Archived`.
   late final pulumi.Output<String> modelCardStatus;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// KMS key to encrypt, decrypt, and re-encrypt model card content. Fields are documented below.
   late final pulumi.Output<ModelCardSecurityConfig?> securityConfig;
+
   /// A mapping of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ModelCardTimeouts?> timeouts;
@@ -243,20 +251,40 @@ class ModelCard extends pulumi.CustomResource {
     ModelCardArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/modelCard:ModelCard',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/modelCard:ModelCard',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     content = registerOutput<String>('content');
     modelCardArn = registerOutput<String>('modelCardArn');
     modelCardName = registerOutput<String>('modelCardName');
     modelCardStatus = registerOutput<String>('modelCardStatus');
     region = registerOutput<String>('region');
-    securityConfig = registerOutput<ModelCardSecurityConfig?>('securityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelCardSecurityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ModelCardTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelCardTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityConfig = registerOutput<ModelCardSecurityConfig?>(
+      'securityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelCardSecurityConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ModelCardTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelCardTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [ModelCard] resource's state with the given [name] and [id].
@@ -278,20 +306,40 @@ class ModelCard extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/modelCard:ModelCard',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/modelCard:ModelCard',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     content = registerOutput<String>('content');
     modelCardArn = registerOutput<String>('modelCardArn');
     modelCardName = registerOutput<String>('modelCardName');
     modelCardStatus = registerOutput<String>('modelCardStatus');
     region = registerOutput<String>('region');
-    securityConfig = registerOutput<ModelCardSecurityConfig?>('securityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelCardSecurityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ModelCardTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelCardTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityConfig = registerOutput<ModelCardSecurityConfig?>(
+      'securityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelCardSecurityConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ModelCardTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelCardTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ModelCard] resource.
@@ -308,9 +356,29 @@ class ModelCard extends pulumi.CustomResource {
     modelCardName = registerOutput<String>('modelCardName');
     modelCardStatus = registerOutput<String>('modelCardStatus');
     region = registerOutput<String>('region');
-    securityConfig = registerOutput<ModelCardSecurityConfig?>('securityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelCardSecurityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ModelCardTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModelCardTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityConfig = registerOutput<ModelCardSecurityConfig?>(
+      'securityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelCardSecurityConfig.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ModelCardTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModelCardTimeouts.fromMap),
+    );
   }
 }

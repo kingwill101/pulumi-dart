@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskDriverStatisticsStatistic {
-  final pulumi.Input<double> interval;
-
-  /// Creates a new [DomainDevicesDiskDriverStatisticsStatistic].
-  /// [interval] Required.
-  const DomainDevicesDiskDriverStatisticsStatistic({
-    required this.interval,
-  });
-
+class const DomainDevicesDiskDriverStatisticsStatistic({
+  required final pulumi.Input<double> interval,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'interval': interval,
-    };
+    return <String, dynamic>{'interval': interval};
   }
 
-  factory DomainDevicesDiskDriverStatisticsStatistic.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskDriverStatisticsStatistic(
-      interval: pulumi.Input.fromValue((map['interval'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeNumber),
     );
   }
 }

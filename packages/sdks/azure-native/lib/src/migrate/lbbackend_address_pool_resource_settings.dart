@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines load balancer backend address pool properties.
-class LBBackendAddressPoolResourceSettings {
+class const LBBackendAddressPoolResourceSettings({
   /// Gets or sets the backend address pool name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [LBBackendAddressPoolResourceSettings].
-  /// [name] Gets or sets the backend address pool name.
-  const LBBackendAddressPoolResourceSettings({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory LBBackendAddressPoolResourceSettings.fromMap(Map<String, dynamic> map) {
-    return LBBackendAddressPoolResourceSettings(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

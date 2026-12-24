@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2models_slot_args.dart';
 import 'v2models_slot_multiple_values_setting.dart';
 import 'v2models_slot_obfuscation_setting.dart';
@@ -758,32 +759,46 @@ import 'v2models_slot_value_elicitation_setting.dart';
 class V2modelsSlot extends pulumi.CustomResource {
   /// Identifier of the bot associated with the slot.
   late final pulumi.Output<String> botId;
+
   /// Version of the bot associated with the slot.
   late final pulumi.Output<String> botVersion;
+
   /// Description of the slot.
   late final pulumi.Output<String?> description;
+
   /// Identifier of the intent that contains the slot.
   late final pulumi.Output<String> intentId;
+
   /// Identifier of the language and locale that the slot will be used in.
   late final pulumi.Output<String> localeId;
+
   /// Whether the slot returns multiple values in one response.
   /// See the `multipleValuesSetting` argument reference below.
-  late final pulumi.Output<List<V2modelsSlotMultipleValuesSetting>?> multipleValuesSettings;
+  late final pulumi.Output<List<V2modelsSlotMultipleValuesSetting>?>
+  multipleValuesSettings;
+
   /// Name of the slot.
   late final pulumi.Output<String> name;
+
   /// Determines how slot values are used in Amazon CloudWatch logs.
   /// See the `obfuscationSetting` argument reference below.
-  late final pulumi.Output<List<V2modelsSlotObfuscationSetting>?> obfuscationSettings;
+  late final pulumi.Output<List<V2modelsSlotObfuscationSetting>?>
+  obfuscationSettings;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Unique identifier associated with the slot.
   late final pulumi.Output<String> slotId;
+
   /// Unique identifier for the slot type associated with this slot.
   late final pulumi.Output<String> slotTypeId;
+
   /// Specifications for the constituent sub slots and the expression for the composite slot.
   /// See the `subSlotSetting` argument reference below.
   late final pulumi.Output<List<V2modelsSlotSubSlotSetting>?> subSlotSettings;
   late final pulumi.Output<V2modelsSlotTimeouts?> timeouts;
+
   /// Prompts that Amazon Lex sends to the user to elicit a response that provides the value for the slot.
   /// If you configure this block without `prompt_specification.*.prompt_attempts_specification`, AWS will provide default `promptAttemptsSpecification` blocks for the initial prompt (map key `Initial`) and each retry attempt (map keys `Retry1`, `Retry2`, etc.).
   /// This will cause Terraform to report differences.
@@ -791,7 +806,8 @@ class V2modelsSlot extends pulumi.CustomResource {
   /// See the `valueElicitationSetting` argument reference below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<V2modelsSlotValueElicitationSetting> valueElicitationSetting;
+  late final pulumi.Output<V2modelsSlotValueElicitationSetting>
+  valueElicitationSetting;
 
   /// Creates a new [V2modelsSlot].
   /// [name] The Pulumi resource name.
@@ -802,25 +818,62 @@ class V2modelsSlot extends pulumi.CustomResource {
     V2modelsSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lex/v2modelsSlot:V2modelsSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lex/v2modelsSlot:V2modelsSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     botId = registerOutput<String>('botId');
     botVersion = registerOutput<String>('botVersion');
     description = registerOutput<String?>('description');
     intentId = registerOutput<String>('intentId');
     localeId = registerOutput<String>('localeId');
-    multipleValuesSettings = registerOutput<List<V2modelsSlotMultipleValuesSetting>?>('multipleValuesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotMultipleValuesSetting>(guardedValue, (value) => V2modelsSlotMultipleValuesSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    multipleValuesSettings =
+        registerOutput<List<V2modelsSlotMultipleValuesSetting>?>(
+          'multipleValuesSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              V2modelsSlotMultipleValuesSetting.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    obfuscationSettings = registerOutput<List<V2modelsSlotObfuscationSetting>?>('obfuscationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotObfuscationSetting>(guardedValue, (value) => V2modelsSlotObfuscationSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    obfuscationSettings = registerOutput<List<V2modelsSlotObfuscationSetting>?>(
+      'obfuscationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          V2modelsSlotObfuscationSetting.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     slotId = registerOutput<String>('slotId');
     slotTypeId = registerOutput<String>('slotTypeId');
-    subSlotSettings = registerOutput<List<V2modelsSlotSubSlotSetting>?>('subSlotSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotSubSlotSetting>(guardedValue, (value) => V2modelsSlotSubSlotSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<V2modelsSlotTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsSlotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    valueElicitationSetting = registerOutput<V2modelsSlotValueElicitationSetting>('valueElicitationSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsSlotValueElicitationSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subSlotSettings = registerOutput<List<V2modelsSlotSubSlotSetting>?>(
+      'subSlotSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsSlotSubSlotSetting.fromMap),
+      ),
+    );
+    timeouts = registerOutput<V2modelsSlotTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2modelsSlotTimeouts.fromMap),
+    );
+    valueElicitationSetting =
+        registerOutput<V2modelsSlotValueElicitationSetting>(
+          'valueElicitationSetting',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2modelsSlotValueElicitationSetting.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [V2modelsSlot] resource's state with the given [name] and [id].
@@ -842,25 +895,62 @@ class V2modelsSlot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lex/v2modelsSlot:V2modelsSlot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lex/v2modelsSlot:V2modelsSlot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botId = registerOutput<String>('botId');
     botVersion = registerOutput<String>('botVersion');
     description = registerOutput<String?>('description');
     intentId = registerOutput<String>('intentId');
     localeId = registerOutput<String>('localeId');
-    multipleValuesSettings = registerOutput<List<V2modelsSlotMultipleValuesSetting>?>('multipleValuesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotMultipleValuesSetting>(guardedValue, (value) => V2modelsSlotMultipleValuesSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    multipleValuesSettings =
+        registerOutput<List<V2modelsSlotMultipleValuesSetting>?>(
+          'multipleValuesSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              V2modelsSlotMultipleValuesSetting.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    obfuscationSettings = registerOutput<List<V2modelsSlotObfuscationSetting>?>('obfuscationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotObfuscationSetting>(guardedValue, (value) => V2modelsSlotObfuscationSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    obfuscationSettings = registerOutput<List<V2modelsSlotObfuscationSetting>?>(
+      'obfuscationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          V2modelsSlotObfuscationSetting.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     slotId = registerOutput<String>('slotId');
     slotTypeId = registerOutput<String>('slotTypeId');
-    subSlotSettings = registerOutput<List<V2modelsSlotSubSlotSetting>?>('subSlotSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotSubSlotSetting>(guardedValue, (value) => V2modelsSlotSubSlotSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<V2modelsSlotTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsSlotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    valueElicitationSetting = registerOutput<V2modelsSlotValueElicitationSetting>('valueElicitationSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsSlotValueElicitationSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subSlotSettings = registerOutput<List<V2modelsSlotSubSlotSetting>?>(
+      'subSlotSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsSlotSubSlotSetting.fromMap),
+      ),
+    );
+    timeouts = registerOutput<V2modelsSlotTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2modelsSlotTimeouts.fromMap),
+    );
+    valueElicitationSetting =
+        registerOutput<V2modelsSlotValueElicitationSetting>(
+          'valueElicitationSetting',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2modelsSlotValueElicitationSetting.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [V2modelsSlot] resource.
@@ -877,14 +967,51 @@ class V2modelsSlot extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     intentId = registerOutput<String>('intentId');
     localeId = registerOutput<String>('localeId');
-    multipleValuesSettings = registerOutput<List<V2modelsSlotMultipleValuesSetting>?>('multipleValuesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotMultipleValuesSetting>(guardedValue, (value) => V2modelsSlotMultipleValuesSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    obfuscationSettings = registerOutput<List<V2modelsSlotObfuscationSetting>?>('obfuscationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotObfuscationSetting>(guardedValue, (value) => V2modelsSlotObfuscationSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    multipleValuesSettings =
+        registerOutput<List<V2modelsSlotMultipleValuesSetting>?>(
+          'multipleValuesSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              V2modelsSlotMultipleValuesSetting.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
+    obfuscationSettings = registerOutput<List<V2modelsSlotObfuscationSetting>?>(
+      'obfuscationSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          V2modelsSlotObfuscationSetting.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
     slotId = registerOutput<String>('slotId');
     slotTypeId = registerOutput<String>('slotTypeId');
-    subSlotSettings = registerOutput<List<V2modelsSlotSubSlotSetting>?>('subSlotSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsSlotSubSlotSetting>(guardedValue, (value) => V2modelsSlotSubSlotSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<V2modelsSlotTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsSlotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    valueElicitationSetting = registerOutput<V2modelsSlotValueElicitationSetting>('valueElicitationSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsSlotValueElicitationSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subSlotSettings = registerOutput<List<V2modelsSlotSubSlotSetting>?>(
+      'subSlotSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsSlotSubSlotSetting.fromMap),
+      ),
+    );
+    timeouts = registerOutput<V2modelsSlotTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2modelsSlotTimeouts.fromMap),
+    );
+    valueElicitationSetting =
+        registerOutput<V2modelsSlotValueElicitationSetting>(
+          'valueElicitationSetting',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            V2modelsSlotValueElicitationSetting.fromMap,
+          ),
+        );
   }
 }

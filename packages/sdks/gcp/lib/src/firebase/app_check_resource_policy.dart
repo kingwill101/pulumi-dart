@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_check_resource_policy_args.dart';
 import 'app_check_resource_policy_state.dart';
 
@@ -224,6 +225,7 @@ class AppCheckResourcePolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The App Check enforcement mode for a service supported by App Check. This will override the EnforcementMode setting on the service.
   /// Valid values are:
   /// (Unset)
@@ -252,21 +254,27 @@ class AppCheckResourcePolicy extends pulumi.CustomResource {
   /// clients in use.
   /// Possible values are: `UNENFORCED`, `ENFORCED`.
   late final pulumi.Output<String?> enforcementMode;
+
   /// This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The server-generated UID for the Resource Policy.
   late final pulumi.Output<String> resourcePolicyId;
+
   /// The identifier of the service to configure a Resource Policy for.
   /// Currently, the following service IDs are supported:
   /// * `oauth2.googleapis.com` (Google Identity for iOS)
   late final pulumi.Output<String> serviceId;
+
   /// Service specific name of the resource object to which this policy applies, in the format:
   /// * iOS OAuth clients (Google Identity for iOS):
   /// `//oauth2.googleapis.com/projects/{project_number}/oauthClients/{oauthClientId}`
   late final pulumi.Output<String> targetResource;
+
   /// Output only. Timestamp when this resource policy configuration object was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -279,11 +287,11 @@ class AppCheckResourcePolicy extends pulumi.CustomResource {
     AppCheckResourcePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckResourcePolicy:AppCheckResourcePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/appCheckResourcePolicy:AppCheckResourcePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enforcementMode = registerOutput<String?>('enforcementMode');
     etag = registerOutput<String>('etag');
@@ -313,11 +321,11 @@ class AppCheckResourcePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckResourcePolicy:AppCheckResourcePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appCheckResourcePolicy:AppCheckResourcePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enforcementMode = registerOutput<String?>('enforcementMode');
     etag = registerOutput<String>('etag');

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProcess.
 /// {@endtemplate}
 /// {@macro pulumi_datalineage_v1_get_process_args_doc}
-class GetProcessArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> processId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetProcessArgs].
-  /// [location] Required.
-  /// [processId] Required.
-  /// [project] Optional.
-  const GetProcessArgs({
-    required this.location,
-    required this.processId,
-    this.project,
-  });
-
+class const GetProcessArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> processId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetProcessArgs {
     };
   }
 
-  factory GetProcessArgs.fromMap(Map<String, dynamic> map) {
-    return GetProcessArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      processId: pulumi.Input.fromValue(map['processId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      processId: pulumi.decodeInput(map['processId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

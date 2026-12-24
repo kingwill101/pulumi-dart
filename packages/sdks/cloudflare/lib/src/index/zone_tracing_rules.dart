@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_tracing_rules_args.dart';
 import 'zone_tracing_rules_rule.dart';
 import 'zone_tracing_rules_state.dart';
@@ -193,6 +194,7 @@ import 'zone_tracing_rules_state.dart';
 class ZoneTracingRules extends pulumi.CustomResource {
   /// Trace rules in evaluation order.
   late final pulumi.Output<List<ZoneTracingRulesRule>> rules;
+
   /// Specify the zone ID.
   late final pulumi.Output<String> zoneId;
 
@@ -205,12 +207,18 @@ class ZoneTracingRules extends pulumi.CustomResource {
     ZoneTracingRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneTracingRules:ZoneTracingRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    rules = registerOutput<List<ZoneTracingRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneTracingRulesRule>(guardedValue, (value) => ZoneTracingRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/zoneTracingRules:ZoneTracingRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    rules = registerOutput<List<ZoneTracingRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneTracingRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -233,12 +241,18 @@ class ZoneTracingRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneTracingRules:ZoneTracingRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    rules = registerOutput<List<ZoneTracingRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneTracingRulesRule>(guardedValue, (value) => ZoneTracingRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/zoneTracingRules:ZoneTracingRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    rules = registerOutput<List<ZoneTracingRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneTracingRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -251,7 +265,13 @@ class ZoneTracingRules extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    rules = registerOutput<List<ZoneTracingRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneTracingRulesRule>(guardedValue, (value) => ZoneTracingRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<ZoneTracingRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ZoneTracingRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

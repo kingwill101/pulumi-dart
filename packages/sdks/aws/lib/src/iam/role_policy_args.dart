@@ -6,32 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RolePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iam_role_policy_role_policy_args_doc}
-class RolePolicyArgs {
+class const RolePolicyArgs({
   /// The name of the role policy.
   /// If omitted, the provider will assign a random, unique name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Creates a unique name beginning with the specified prefix.
   /// Conflicts with `name`.
-  final pulumi.Input<String?>? namePrefix;
+  final pulumi.Input<String?>? namePrefix,
+
   /// The inline policy document.
   /// This is a JSON formatted string.
   /// For more information about building IAM policy documents with Pulumi, see the AWS IAM Policy Document Guide
-  final pulumi.Input<dynamic> policy;
+  required final pulumi.Input<dynamic> policy,
+
   /// The name of the IAM role to attach to the policy.
-  final pulumi.Input<dynamic> role;
-
-  /// Creates a new [RolePolicyArgs].
-  /// [name] The name of the role policy.
-  /// [namePrefix] Creates a unique name beginning with the specified prefix.
-  /// [policy] The inline policy document.
-  /// [role] The name of the IAM role to attach to the policy.
-  const RolePolicyArgs({
-    this.name,
-    this.namePrefix,
-    required this.policy,
-    required this.role,
-  });
-
+  required final pulumi.Input<dynamic> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -41,12 +32,15 @@ class RolePolicyArgs {
     };
   }
 
-  factory RolePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return RolePolicyArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namePrefix: (() { final guardedValue = map['namePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policy: pulumi.Input.fromValue(map['policy']),
-      role: pulumi.Input.fromValue(map['role']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namePrefix: pulumi.decodeOptionalInput(
+        map['namePrefix'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeInput(map['policy'], (value) => value),
+      role: pulumi.decodeInput(map['role'], (value) => value),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterCoreInstanceFleetInstanceTypeConfigConfiguration {
+class const ClusterCoreInstanceFleetInstanceTypeConfigConfiguration({
   /// Classification within a configuration.
-  final pulumi.Input<String?>? classification;
+  final pulumi.Input<String?>? classification,
+
   /// Map of properties specified within a configuration classification.
-  final pulumi.Input<Map<String, String>?>? properties;
-
-  /// Creates a new [ClusterCoreInstanceFleetInstanceTypeConfigConfiguration].
-  /// [classification] Classification within a configuration.
-  /// [properties] Map of properties specified within a configuration classification.
-  const ClusterCoreInstanceFleetInstanceTypeConfigConfiguration({
-    this.classification,
-    this.properties,
-  });
-
+  final pulumi.Input<Map<String, String>?>? properties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'classification': ?classification,
@@ -23,10 +16,16 @@ class ClusterCoreInstanceFleetInstanceTypeConfigConfiguration {
     };
   }
 
-  factory ClusterCoreInstanceFleetInstanceTypeConfigConfiguration.fromMap(Map<String, dynamic> map) {
-    return ClusterCoreInstanceFleetInstanceTypeConfigConfiguration(
-      classification: (() { final guardedValue = map['classification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      classification: pulumi.decodeOptionalInput(
+        map['classification'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

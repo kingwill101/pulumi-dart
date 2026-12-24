@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listPrivateStoreNewPlansNotifications.
 /// {@endtemplate}
 /// {@macro pulumi_marketplace_list_private_store_new_plans_notifications_args_doc}
-class ListPrivateStoreNewPlansNotificationsArgs {
+class const ListPrivateStoreNewPlansNotificationsArgs({
   /// The store ID - must use the tenant ID
-  final pulumi.Input<String> privateStoreId;
-
-  /// Creates a new [ListPrivateStoreNewPlansNotificationsArgs].
-  /// [privateStoreId] The store ID - must use the tenant ID
-  const ListPrivateStoreNewPlansNotificationsArgs({
-    required this.privateStoreId,
-  });
-
+  required final pulumi.Input<String> privateStoreId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateStoreId': privateStoreId,
-    };
+    return <String, dynamic>{'privateStoreId': privateStoreId};
   }
 
-  factory ListPrivateStoreNewPlansNotificationsArgs.fromMap(Map<String, dynamic> map) {
-    return ListPrivateStoreNewPlansNotificationsArgs(
-      privateStoreId: pulumi.Input.fromValue(map['privateStoreId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateStoreId: pulumi.decodeInput(
+        map['privateStoreId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

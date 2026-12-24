@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CloudforceOneRequestMessage.
 /// {@endtemplate}
 /// {@macro pulumi_index_cloudforce_one_request_message_cloudforce_one_request_message_args_doc}
-class CloudforceOneRequestMessageArgs {
+class const CloudforceOneRequestMessageArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Content of message.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// UUID.
-  final pulumi.Input<String> requestId;
-
-  /// Creates a new [CloudforceOneRequestMessageArgs].
-  /// [accountId] Identifier.
-  /// [content] Content of message.
-  /// [requestId] UUID.
-  const CloudforceOneRequestMessageArgs({
-    required this.accountId,
-    this.content,
-    required this.requestId,
-  });
-
+  required final pulumi.Input<String> requestId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -32,11 +24,11 @@ class CloudforceOneRequestMessageArgs {
     };
   }
 
-  factory CloudforceOneRequestMessageArgs.fromMap(Map<String, dynamic> map) {
-    return CloudforceOneRequestMessageArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestId: pulumi.Input.fromValue(map['requestId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      requestId: pulumi.decodeInput(map['requestId'], pulumi.decodeString),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_watcher_flow_log_retention_policy.dart';
 import 'network_watcher_flow_log_traffic_analytics.dart';
 
@@ -8,61 +9,44 @@ import 'network_watcher_flow_log_traffic_analytics.dart';
 /// The set of arguments for NetworkWatcherFlowLog.
 /// {@endtemplate}
 /// {@macro pulumi_network_network_watcher_flow_log_network_watcher_flow_log_args_doc}
-class NetworkWatcherFlowLogArgs {
+class const NetworkWatcherFlowLogArgs({
   /// Should Network Flow Logging be Enabled?
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The location where the Network Watcher Flow Log resides. Changing this forces a new resource to be created. Defaults to the `location` of the Network Watcher.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the Network Watcher Flow Log. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? networkSecurityGroupId;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? networkSecurityGroupId,
+
   /// The name of the Network Watcher. Changing this forces a new resource to be created.
-  final pulumi.Input<String> networkWatcherName;
+  required final pulumi.Input<String> networkWatcherName,
+
   /// The name of the resource group in which the Network Watcher was deployed. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A `retentionPolicy` block as documented below.
-  final pulumi.Input<NetworkWatcherFlowLogRetentionPolicy> retentionPolicy;
+  required final pulumi.Input<NetworkWatcherFlowLogRetentionPolicy>
+  retentionPolicy,
+
   /// The ID of the Storage Account where flow logs are stored.
-  final pulumi.Input<String> storageAccountId;
+  required final pulumi.Input<String> storageAccountId,
+
   /// A mapping of tags which should be assigned to the Network Watcher Flow Log.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The ID of the Resource for which to enable flow logs for.
   ///
   /// &gt; **Note:** As of July 30, 2025, it is no longer possible to create new flow logs for Network Security Groups.
-  final pulumi.Input<String?>? targetResourceId;
+  final pulumi.Input<String?>? targetResourceId,
+
   /// A `trafficAnalytics` block as documented below.
-  final pulumi.Input<NetworkWatcherFlowLogTrafficAnalytics?>? trafficAnalytics;
+  final pulumi.Input<NetworkWatcherFlowLogTrafficAnalytics?>? trafficAnalytics,
+
   /// The version (revision) of the flow log. Possible values are `1` and `2`. Defaults to `1`.
-  final pulumi.Input<int?>? version;
-
-  /// Creates a new [NetworkWatcherFlowLogArgs].
-  /// [enabled] Should Network Flow Logging be Enabled?
-  /// [location] The location where the Network Watcher Flow Log resides. Changing this forces a new resource to be created. Defaults to the `location` of the Network Watcher.
-  /// [name] The name of the Network Watcher Flow Log. Changing this forces a new resource to be created.
-  /// [networkSecurityGroupId] Optional.
-  /// [networkWatcherName] The name of the Network Watcher. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which the Network Watcher was deployed. Changing this forces a new resource to be created.
-  /// [retentionPolicy] A `retentionPolicy` block as documented below.
-  /// [storageAccountId] The ID of the Storage Account where flow logs are stored.
-  /// [tags] A mapping of tags which should be assigned to the Network Watcher Flow Log.
-  /// [targetResourceId] The ID of the Resource for which to enable flow logs for.
-  /// [trafficAnalytics] A `trafficAnalytics` block as documented below.
-  /// [version] The version (revision) of the flow log. Possible values are `1` and `2`. Defaults to `1`.
-  const NetworkWatcherFlowLogArgs({
-    required this.enabled,
-    this.location,
-    this.name,
-    this.networkSecurityGroupId,
-    required this.networkWatcherName,
-    required this.resourceGroupName,
-    required this.retentionPolicy,
-    required this.storageAccountId,
-    this.tags,
-    this.targetResourceId,
-    this.trafficAnalytics,
-    this.version,
-  });
-
+  final pulumi.Input<int?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -71,29 +55,64 @@ class NetworkWatcherFlowLogArgs {
       'networkSecurityGroupId': ?networkSecurityGroupId,
       'networkWatcherName': networkWatcherName,
       'resourceGroupName': resourceGroupName,
-      'retentionPolicy': pulumi.Input.mapInputValue<NetworkWatcherFlowLogRetentionPolicy, Map<String, dynamic>>(retentionPolicy, (value) => value.toMap()),
+      'retentionPolicy':
+          pulumi.Input.mapInputValue<
+            NetworkWatcherFlowLogRetentionPolicy,
+            Map<String, dynamic>
+          >(retentionPolicy, (value) => value.toMap()),
       'storageAccountId': storageAccountId,
       'tags': ?tags,
       'targetResourceId': ?targetResourceId,
-      'trafficAnalytics': ?pulumi.Input.mapOptionalInputValue<NetworkWatcherFlowLogTrafficAnalytics, Map<String, dynamic>>(trafficAnalytics, (value) => value.toMap()),
+      'trafficAnalytics':
+          ?pulumi.Input.mapOptionalInputValue<
+            NetworkWatcherFlowLogTrafficAnalytics,
+            Map<String, dynamic>
+          >(trafficAnalytics, (value) => value.toMap()),
       'version': ?version,
     };
   }
 
-  factory NetworkWatcherFlowLogArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkWatcherFlowLogArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkSecurityGroupId: (() { final guardedValue = map['networkSecurityGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkWatcherName: pulumi.Input.fromValue(map['networkWatcherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      retentionPolicy: pulumi.Input.fromValue(NetworkWatcherFlowLogRetentionPolicy.fromMap((map['retentionPolicy']! as Map).cast<String, dynamic>())),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetResourceId: (() { final guardedValue = map['targetResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trafficAnalytics: (() { final guardedValue = map['trafficAnalytics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NetworkWatcherFlowLogTrafficAnalytics.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkSecurityGroupId: pulumi.decodeOptionalInput(
+        map['networkSecurityGroupId'],
+        pulumi.decodeString,
+      ),
+      networkWatcherName: pulumi.decodeInput(
+        map['networkWatcherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      retentionPolicy: pulumi.decodeObjectInput(
+        map['retentionPolicy'],
+        NetworkWatcherFlowLogRetentionPolicy.fromMap,
+      ),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetResourceId: pulumi.decodeOptionalInput(
+        map['targetResourceId'],
+        pulumi.decodeString,
+      ),
+      trafficAnalytics: pulumi.decodeOptionalObjectInput(
+        map['trafficAnalytics'],
+        NetworkWatcherFlowLogTrafficAnalytics.fromMap,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeInt),
     );
   }
 }

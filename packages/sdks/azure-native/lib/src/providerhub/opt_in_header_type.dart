@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The opt in headers.
-enum OptInHeaderType implements pulumi.PulumiEnum<String> {
+enum OptInHeaderType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   signedUserToken("SignedUserToken"),
   clientGroupMembership("ClientGroupMembership"),
@@ -15,16 +16,19 @@ enum OptInHeaderType implements pulumi.PulumiEnum<String> {
   clientPrincipalNameEncoded("ClientPrincipalNameEncoded"),
   mSIResourceIdEncoded("MSIResourceIdEncoded");
 
-  const OptInHeaderType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OptInHeaderType fromValue(String value) {
-    for (final item in OptInHeaderType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OptInHeaderType value: $value');
-  }
+  static OptInHeaderType fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "SignedUserToken" => .signedUserToken,
+    "ClientGroupMembership" => .clientGroupMembership,
+    "SignedAuxiliaryTokens" => .signedAuxiliaryTokens,
+    "UnboundedClientGroupMembership" => .unboundedClientGroupMembership,
+    "PrivateLinkId" => .privateLinkId,
+    "PrivateLinkResourceId" => .privateLinkResourceId,
+    "ManagementGroupAncestorsEncoded" => .managementGroupAncestorsEncoded,
+    "PrivateLinkVnetTrafficTag" => .privateLinkVnetTrafficTag,
+    "ResourceGroupLocation" => .resourceGroupLocation,
+    "ClientPrincipalNameEncoded" => .clientPrincipalNameEncoded,
+    "MSIResourceIdEncoded" => .mSIResourceIdEncoded,
+    _ => throw ArgumentError('Unknown OptInHeaderType value: $value'),
+  };
 }

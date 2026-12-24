@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserPoolUserPoolAddOnAdvancedSecurityAdditionalFlow {
+class const GetUserPoolUserPoolAddOnAdvancedSecurityAdditionalFlow({
   /// Mode of threat protection operation in custom authentication.
-  final pulumi.Input<String> customAuthMode;
-
-  /// Creates a new [GetUserPoolUserPoolAddOnAdvancedSecurityAdditionalFlow].
-  /// [customAuthMode] Mode of threat protection operation in custom authentication.
-  const GetUserPoolUserPoolAddOnAdvancedSecurityAdditionalFlow({
-    required this.customAuthMode,
-  });
-
+  required final pulumi.Input<String> customAuthMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'customAuthMode': customAuthMode,
-    };
+    return <String, dynamic>{'customAuthMode': customAuthMode};
   }
 
-  factory GetUserPoolUserPoolAddOnAdvancedSecurityAdditionalFlow.fromMap(Map<String, dynamic> map) {
-    return GetUserPoolUserPoolAddOnAdvancedSecurityAdditionalFlow(
-      customAuthMode: pulumi.Input.fromValue(map['customAuthMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customAuthMode: pulumi.decodeInput(
+        map['customAuthMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

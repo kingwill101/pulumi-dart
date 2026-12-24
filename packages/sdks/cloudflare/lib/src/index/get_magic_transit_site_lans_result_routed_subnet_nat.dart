@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMagicTransitSiteLansResultRoutedSubnetNat {
+class const GetMagicTransitSiteLansResultRoutedSubnetNat({
   /// A valid CIDR notation representing an IP range.
-  final pulumi.Input<String> staticPrefix;
-
-  /// Creates a new [GetMagicTransitSiteLansResultRoutedSubnetNat].
-  /// [staticPrefix] A valid CIDR notation representing an IP range.
-  const GetMagicTransitSiteLansResultRoutedSubnetNat({
-    required this.staticPrefix,
-  });
-
+  required final pulumi.Input<String> staticPrefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'staticPrefix': staticPrefix,
-    };
+    return <String, dynamic>{'staticPrefix': staticPrefix};
   }
 
-  factory GetMagicTransitSiteLansResultRoutedSubnetNat.fromMap(Map<String, dynamic> map) {
-    return GetMagicTransitSiteLansResultRoutedSubnetNat(
-      staticPrefix: pulumi.Input.fromValue(map['staticPrefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      staticPrefix: pulumi.decodeInput(
+        map['staticPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

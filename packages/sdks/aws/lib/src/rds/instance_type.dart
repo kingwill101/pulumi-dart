@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum InstanceType implements pulumi.PulumiEnum<String> {
+enum InstanceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   t4GMicro("db.t4g.micro"),
   t4GSmall("db.t4g.small"),
   t4GMedium("db.t4g.medium"),
@@ -81,16 +82,85 @@ enum InstanceType implements pulumi.PulumiEnum<String> {
   x1E8XLarge("db.x1e.8xlarge"),
   x1E32XLarge("db.x1e.32xlarge");
 
-  const InstanceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceType fromValue(String value) {
-    for (final item in InstanceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceType value: $value');
-  }
+  static InstanceType fromValue(String value) => switch (value) {
+    "db.t4g.micro" => .t4GMicro,
+    "db.t4g.small" => .t4GSmall,
+    "db.t4g.medium" => .t4GMedium,
+    "db.t4g.large" => .t4GLarge,
+    "db.t4g.xlarge" => .t4GXLarge,
+    "db.t4g.2xlarge" => .t4G2XLarge,
+    "db.t3.micro" => .t3Micro,
+    "db.t3.small" => .t3Small,
+    "db.t3.medium" => .t3Medium,
+    "db.t3.large" => .t3Large,
+    "db.t3.xlarge" => .t3XLarge,
+    "db.t3.2xlarge" => .t32XLarge,
+    "db.t2.micro" => .t2Micro,
+    "db.t2.small" => .t2Small,
+    "db.t2.medium" => .t2Medium,
+    "db.t2.large" => .t2Large,
+    "db.t2.xlarge" => .t2XLarge,
+    "db.t2.2xlarge" => .t22XLarge,
+    "db.m1.small" => .m1Small,
+    "db.m1.medium" => .m1Medium,
+    "db.m1.large" => .m1Large,
+    "db.m1.xlarge" => .m1XLarge,
+    "db.m2.xlarge" => .m2XLarge,
+    "db.m2.2xlarge" => .m22XLarge,
+    "db.m2.4xlarge" => .m24XLarge,
+    "db.m3.medium" => .m3Medium,
+    "db.m3.large" => .m3Large,
+    "db.m3.xlarge" => .m3XLarge,
+    "db.m3.2xlarge" => .m32XLarge,
+    "db.m4.large" => .m4Large,
+    "db.m4.xlarge" => .m4XLarge,
+    "db.m4.2xlarge" => .m42XLarge,
+    "db.m4.4xlarge" => .m44XLarge,
+    "db.m4.10xlarge" => .m410XLarge,
+    "db.m5.large" => .m5Large,
+    "db.m5.xlarge" => .m5XLarge,
+    "db.m5.2xlarge" => .m52XLarge,
+    "db.m5.4xlarge" => .m54XLarge,
+    "db.m5.12xlarge" => .m512XLarge,
+    "db.m5.24xlarge" => .m524XLarge,
+    "db.m6g.large" => .m6GLarge,
+    "db.m6g.xlarge" => .m6GXLarge,
+    "db.m6g.2xlarge" => .m6G2XLarge,
+    "db.m6g.4xlarge" => .m6G4XLarge,
+    "db.m6g.8xlarge" => .m6G8XLarge,
+    "db.m6g.12xlarge" => .m6G12XLarge,
+    "db.m6g.16xlarge" => .m6G16XLarge,
+    "db.r3.large" => .r3Large,
+    "db.r3.xlarge" => .r3XLarge,
+    "db.r3.2xlarge" => .r32XLarge,
+    "db.r3.4xlarge" => .r34XLarge,
+    "db.r3.8xlarge" => .r38XLarge,
+    "db.r4.large" => .r4Large,
+    "db.r4.xlarge" => .r4XLarge,
+    "db.r4.2xlarge" => .r42XLarge,
+    "db.r4.4xlarge" => .r44XLarge,
+    "db.r4.8xlarge" => .r48XLarge,
+    "db.r4.16xlarge" => .r416XLarge,
+    "db.r5.large" => .r5Large,
+    "db.r5.xlarge" => .r5XLarge,
+    "db.r5.2xlarge" => .r52XLarge,
+    "db.r5.4xlarge" => .r54XLarge,
+    "db.r5.12xlarge" => .r512XLarge,
+    "db.r5.24xlarge" => .r524XLarge,
+    "db.r6g.large" => .r6GLarge,
+    "db.r6g.xlarge" => .r6GXLarge,
+    "db.r6g.2xlarge" => .r6G2XLarge,
+    "db.r6g.4xlarge" => .r6G4XLarge,
+    "db.r6g.8xlarge" => .r6G8XLarge,
+    "db.r6g.12xlarge" => .r6G12XLarge,
+    "db.r6g.16xlarge" => .r6G16XLarge,
+    "db.x1.16xlarge" => .x116XLarge,
+    "db.x1.32xlarge" => .x132XLarge,
+    "db.x1e.xlarge" => .x1EXLarge,
+    "db.x1e.2xlarge" => .x1E2XLarge,
+    "db.x1e.4xlarge" => .x1E4XLarge,
+    "db.x1e.8xlarge" => .x1E8XLarge,
+    "db.x1e.32xlarge" => .x1E32XLarge,
+    _ => throw ArgumentError('Unknown InstanceType value: $value'),
+  };
 }

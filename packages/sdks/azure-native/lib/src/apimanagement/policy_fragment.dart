@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_fragment_args.dart';
 
 /// Policy fragment contract details.
@@ -175,16 +176,22 @@ import 'policy_fragment_args.dart';
 class PolicyFragment extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Policy fragment description.
   late final pulumi.Output<String?> description;
+
   /// Format of the policy fragment content.
   late final pulumi.Output<String?> format;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state
   late final pulumi.Output<String> provisioningState;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Contents of the policy fragment.
   late final pulumi.Output<String> value;
 
@@ -197,11 +204,11 @@ class PolicyFragment extends pulumi.CustomResource {
     PolicyFragmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:PolicyFragment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:apimanagement:PolicyFragment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     format = registerOutput<String?>('format');
@@ -223,7 +230,7 @@ class PolicyFragment extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     format = registerOutput<String?>('format');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
     value = registerOutput<String>('value');

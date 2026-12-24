@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutoscaleSettingNotificationEmail {
+class const AutoscaleSettingNotificationEmail({
   /// Specifies a list of custom email addresses to which the email notifications will be sent.
-  final pulumi.Input<List<String>?>? customEmails;
+  final pulumi.Input<List<String>?>? customEmails,
+
   /// Should email notifications be sent to the subscription administrator? Defaults to `false`.
-  final pulumi.Input<bool?>? sendToSubscriptionAdministrator;
+  final pulumi.Input<bool?>? sendToSubscriptionAdministrator,
+
   /// Should email notifications be sent to the subscription co-administrator? Defaults to `false`.
-  final pulumi.Input<bool?>? sendToSubscriptionCoAdministrator;
-
-  /// Creates a new [AutoscaleSettingNotificationEmail].
-  /// [customEmails] Specifies a list of custom email addresses to which the email notifications will be sent.
-  /// [sendToSubscriptionAdministrator] Should email notifications be sent to the subscription administrator? Defaults to `false`.
-  /// [sendToSubscriptionCoAdministrator] Should email notifications be sent to the subscription co-administrator? Defaults to `false`.
-  const AutoscaleSettingNotificationEmail({
-    this.customEmails,
-    this.sendToSubscriptionAdministrator,
-    this.sendToSubscriptionCoAdministrator,
-  });
-
+  final pulumi.Input<bool?>? sendToSubscriptionCoAdministrator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customEmails': ?customEmails,
@@ -28,11 +20,20 @@ class AutoscaleSettingNotificationEmail {
     };
   }
 
-  factory AutoscaleSettingNotificationEmail.fromMap(Map<String, dynamic> map) {
-    return AutoscaleSettingNotificationEmail(
-      customEmails: (() { final guardedValue = map['customEmails']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sendToSubscriptionAdministrator: (() { final guardedValue = map['sendToSubscriptionAdministrator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sendToSubscriptionCoAdministrator: (() { final guardedValue = map['sendToSubscriptionCoAdministrator']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customEmails: pulumi.decodeOptionalInput(
+        map['customEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sendToSubscriptionAdministrator: pulumi.decodeOptionalInput(
+        map['sendToSubscriptionAdministrator'],
+        pulumi.decodeBool,
+      ),
+      sendToSubscriptionCoAdministrator: pulumi.decodeOptionalInput(
+        map['sendToSubscriptionCoAdministrator'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

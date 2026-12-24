@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InputVpc {
+class const InputVpc({
   /// List of up to 5 EC2 VPC security group IDs to attach to the Input.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// List of 2 VPC subnet IDs from the same VPC.
-  final pulumi.Input<List<String>> subnetIds;
-
-  /// Creates a new [InputVpc].
-  /// [securityGroupIds] List of up to 5 EC2 VPC security group IDs to attach to the Input.
-  /// [subnetIds] List of 2 VPC subnet IDs from the same VPC.
-  const InputVpc({
-    this.securityGroupIds,
-    required this.subnetIds,
-  });
-
+  required final pulumi.Input<List<String>> subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': ?securityGroupIds,
@@ -23,10 +16,16 @@ class InputVpc {
     };
   }
 
-  factory InputVpc.fromMap(Map<String, dynamic> map) {
-    return InputVpc(
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

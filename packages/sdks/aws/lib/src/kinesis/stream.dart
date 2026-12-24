@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_args.dart';
 import 'stream_state.dart';
 import 'stream_stream_mode_details.dart';
@@ -397,30 +398,43 @@ import 'stream_stream_mode_details.dart';
 class Stream extends pulumi.CustomResource {
   /// ARN specifying the stream (same as `id`).
   late final pulumi.Output<String> arn;
+
   /// Encryption type to use. The only acceptable values are `NONE` or `KMS`. The default value is `NONE`.
   late final pulumi.Output<String?> encryptionType;
+
   /// Whether to deregister all registered consumers from the stream so that the stream can be destroyed without error. The default value is `false`.
   late final pulumi.Output<bool?> enforceConsumerDeletion;
+
   /// Identifier for the customer-managed KMS key to use for encryption. This can be a Key ID (UUID), a Key ARN, an Alias Name (prefixed with `alias/`), or an Alias ARN. You can also use a master key owned by Kinesis Data Streams by specifying the alias `aws/kinesis`.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Maximum size for a single data record in KiB. The minimum value is 1024. The maximum value is 10240.
   late final pulumi.Output<int> maxRecordSizeInKib;
+
   /// Name to identify the stream. This is unique to the AWS account and region the Stream is created in.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Length of time data records are accessible after they are added to the stream. The maximum value of a stream's retention period is 8760 hours. Minimum value is 24. Default is 24.
   late final pulumi.Output<int?> retentionPeriod;
+
   /// Number of shards that the stream will use. If the `streamMode` is `PROVISIONED`, this field is required. Amazon has guidelines for specifying the Stream size that should be referenced when creating a Kinesis stream. See [Amazon Kinesis Streams](https://docs.aws.amazon.com/kinesis/latest/dev/amazon-kinesis-streams.html) for more.
   late final pulumi.Output<int?> shardCount;
+
   /// List of shard-level CloudWatch metrics which can be enabled for the stream. See [Monitoring with CloudWatch](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html) for more. Note that the value ALL should not be used; instead you should provide an explicit list of metrics you wish to enable.
   late final pulumi.Output<List<String>?> shardLevelMetrics;
+
   /// [Capacity mode](https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html) of the data stream. Detailed below.
   late final pulumi.Output<StreamStreamModeDetails> streamModeDetails;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Target warm throughput in MB/s that the stream should be scaled to handle.
   late final pulumi.Output<int?> warmThroughputMibPs;
 
@@ -428,16 +442,13 @@ class Stream extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Stream]. {@macro pulumi_kinesis_stream_stream_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Stream(
-    String name, {
-    StreamArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:kinesis/stream:Stream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Stream(String name, {StreamArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:kinesis/stream:Stream',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     encryptionType = registerOutput<String?>('encryptionType');
     enforceConsumerDeletion = registerOutput<bool?>('enforceConsumerDeletion');
@@ -447,10 +458,32 @@ class Stream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     retentionPeriod = registerOutput<int?>('retentionPeriod');
     shardCount = registerOutput<int?>('shardCount');
-    shardLevelMetrics = registerOutput<List<String>?>('shardLevelMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    streamModeDetails = registerOutput<StreamStreamModeDetails>('streamModeDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamStreamModeDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    shardLevelMetrics = registerOutput<List<String>?>(
+      'shardLevelMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    streamModeDetails = registerOutput<StreamStreamModeDetails>(
+      'streamModeDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamStreamModeDetails.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     warmThroughputMibPs = registerOutput<int?>('warmThroughputMibPs');
   }
 
@@ -473,11 +506,11 @@ class Stream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kinesis/stream:Stream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kinesis/stream:Stream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     encryptionType = registerOutput<String?>('encryptionType');
     enforceConsumerDeletion = registerOutput<bool?>('enforceConsumerDeletion');
@@ -487,10 +520,32 @@ class Stream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     retentionPeriod = registerOutput<int?>('retentionPeriod');
     shardCount = registerOutput<int?>('shardCount');
-    shardLevelMetrics = registerOutput<List<String>?>('shardLevelMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    streamModeDetails = registerOutput<StreamStreamModeDetails>('streamModeDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamStreamModeDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    shardLevelMetrics = registerOutput<List<String>?>(
+      'shardLevelMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    streamModeDetails = registerOutput<StreamStreamModeDetails>(
+      'streamModeDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamStreamModeDetails.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     warmThroughputMibPs = registerOutput<int?>('warmThroughputMibPs');
   }
 
@@ -508,14 +563,36 @@ class Stream extends pulumi.CustomResource {
     enforceConsumerDeletion = registerOutput<bool?>('enforceConsumerDeletion');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     maxRecordSizeInKib = registerOutput<int>('maxRecordSizeInKib');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     retentionPeriod = registerOutput<int?>('retentionPeriod');
     shardCount = registerOutput<int?>('shardCount');
-    shardLevelMetrics = registerOutput<List<String>?>('shardLevelMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    streamModeDetails = registerOutput<StreamStreamModeDetails>('streamModeDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamStreamModeDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    shardLevelMetrics = registerOutput<List<String>?>(
+      'shardLevelMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    streamModeDetails = registerOutput<StreamStreamModeDetails>(
+      'streamModeDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamStreamModeDetails.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     warmThroughputMibPs = registerOutput<int?>('warmThroughputMibPs');
   }
 }

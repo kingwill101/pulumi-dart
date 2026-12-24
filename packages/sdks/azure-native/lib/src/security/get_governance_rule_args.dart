@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGovernanceRule.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_governance_rule_args_doc}
-class GetGovernanceRuleArgs {
+class const GetGovernanceRuleArgs({
   /// The governance rule key - unique key for the standard governance rule (GUID)
-  final pulumi.Input<String> ruleId;
+  required final pulumi.Input<String> ruleId,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetGovernanceRuleArgs].
-  /// [ruleId] The governance rule key - unique key for the standard governance rule (GUID)
-  /// [scope] The fully qualified Azure Resource manager identifier of the resource.
-  const GetGovernanceRuleArgs({
-    required this.ruleId,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ruleId': ruleId,
-      'scope': scope,
-    };
+    return <String, dynamic>{'ruleId': ruleId, 'scope': scope};
   }
 
-  factory GetGovernanceRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetGovernanceRuleArgs(
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainSamlOptionsSamlOptionsIdp {
+class const DomainSamlOptionsSamlOptionsIdp({
   /// Unique Entity ID of the application in SAML Identity Provider.
-  final pulumi.Input<String> entityId;
+  required final pulumi.Input<String> entityId,
+
   /// Metadata of the SAML application in XML format.
-  final pulumi.Input<String> metadataContent;
-
-  /// Creates a new [DomainSamlOptionsSamlOptionsIdp].
-  /// [entityId] Unique Entity ID of the application in SAML Identity Provider.
-  /// [metadataContent] Metadata of the SAML application in XML format.
-  const DomainSamlOptionsSamlOptionsIdp({
-    required this.entityId,
-    required this.metadataContent,
-  });
-
+  required final pulumi.Input<String> metadataContent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entityId': entityId,
@@ -23,10 +16,13 @@ class DomainSamlOptionsSamlOptionsIdp {
     };
   }
 
-  factory DomainSamlOptionsSamlOptionsIdp.fromMap(Map<String, dynamic> map) {
-    return DomainSamlOptionsSamlOptionsIdp(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
-      metadataContent: pulumi.Input.fromValue(map['metadataContent'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
+      metadataContent: pulumi.decodeInput(
+        map['metadataContent'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// StorageSource describes the location of the source in an archive file in Google Cloud Storage.
-class StorageSourceResponse {
+class const StorageSourceResponse({
   /// Google Cloud Storage bucket containing source (see [Bucket Name Requirements] (https://cloud.google.com/storage/docs/bucket-naming#requirements)).
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Google Cloud Storage generation for the object.
-  final pulumi.Input<String> generation;
+  required final pulumi.Input<String> generation,
+
   /// Google Cloud Storage object containing source.
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [StorageSourceResponse].
-  /// [bucket] Google Cloud Storage bucket containing source (see [Bucket Name Requirements] (https://cloud.google.com/storage/docs/bucket-naming#requirements)).
-  /// [generation] Google Cloud Storage generation for the object.
-  /// [object_] Google Cloud Storage object containing source.
-  const StorageSourceResponse({
-    required this.bucket,
-    required this.generation,
-    required this.object_,
-  });
-
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -29,11 +21,11 @@ class StorageSourceResponse {
     };
   }
 
-  factory StorageSourceResponse.fromMap(Map<String, dynamic> map) {
-    return StorageSourceResponse(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      generation: pulumi.Input.fromValue(map['generation'] as String),
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      generation: pulumi.decodeInput(map['generation'], pulumi.decodeString),
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

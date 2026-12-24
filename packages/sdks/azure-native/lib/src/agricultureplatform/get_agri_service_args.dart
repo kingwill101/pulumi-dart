@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAgriService.
 /// {@endtemplate}
 /// {@macro pulumi_agricultureplatform_get_agri_service_args_doc}
-class GetAgriServiceArgs {
+class const GetAgriServiceArgs({
   /// The name of the AgriService resource.
-  final pulumi.Input<String> agriServiceResourceName;
+  required final pulumi.Input<String> agriServiceResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAgriServiceArgs].
-  /// [agriServiceResourceName] The name of the AgriService resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAgriServiceArgs({
-    required this.agriServiceResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agriServiceResourceName': agriServiceResourceName,
@@ -27,10 +20,16 @@ class GetAgriServiceArgs {
     };
   }
 
-  factory GetAgriServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetAgriServiceArgs(
-      agriServiceResourceName: pulumi.Input.fromValue(map['agriServiceResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agriServiceResourceName: pulumi.decodeInput(
+        map['agriServiceResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

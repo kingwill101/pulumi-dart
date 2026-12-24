@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU of the EnterpriseKnowledgeGraph service account.
-class SkuResponse {
+class const SkuResponse({
   /// The sku name
-  final pulumi.Input<String> name;
-
-  /// Creates a new [SkuResponse].
-  /// [name] The sku name
-  const SkuResponse({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory SkuResponse.fromMap(Map<String, dynamic> map) {
-    return SkuResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

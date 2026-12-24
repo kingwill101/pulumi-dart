@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ApplyConfiguration defines the desired configuration values of an object.
-class ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1 {
+class const ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1({
   /// expression will be evaluated by CEL to create an apply configuration. ref: https://github.com/google/cel-spec
   ///
   /// Apply configurations are declared in CEL using object initialization. For example, this CEL expression returns an apply configuration to set a single field:
@@ -32,23 +32,18 @@ class ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1 {
   /// The `apiVersion`, `kind`, `metadata.name` and `metadata.generateName` are always accessible from the root of the object. No other metadata properties are accessible.
   ///
   /// Only property names of the form `[a-zA-Z_.-/][a-zA-Z0-9_.-/]*` are accessible. Required.
-  final pulumi.Input<String?>? expression;
-
-  /// Creates a new [ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1].
-  /// [expression] expression will be evaluated by CEL to create an apply configuration. ref: https://github.com/google/cel-spec
-  const ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1({
-    this.expression,
-  });
-
+  final pulumi.Input<String?>? expression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': ?expression,
-    };
+    return <String, dynamic>{'expression': ?expression};
   }
 
-  factory ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return ApplyConfigurationPatchAdmissionregistrationK8sIoV1beta1(
-      expression: (() { final guardedValue = map['expression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeOptionalInput(
+        map['expression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

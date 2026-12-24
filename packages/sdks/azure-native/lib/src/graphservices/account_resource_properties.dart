@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property bag from billing account
-class AccountResourceProperties {
+class const AccountResourceProperties({
   /// Customer owned application ID
-  final pulumi.Input<String> appId;
-
-  /// Creates a new [AccountResourceProperties].
-  /// [appId] Customer owned application ID
-  const AccountResourceProperties({
-    required this.appId,
-  });
-
+  required final pulumi.Input<String> appId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appId': appId,
-    };
+    return <String, dynamic>{'appId': appId};
   }
 
-  factory AccountResourceProperties.fromMap(Map<String, dynamic> map) {
-    return AccountResourceProperties(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(appId: pulumi.decodeInput(map['appId'], pulumi.decodeString));
   }
 }

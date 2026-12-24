@@ -1,37 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'blob_inventory_policy_rule.dart';
 
 /// {@template pulumi_storage_blob_inventory_policy_blob_inventory_policy_args_doc}
 /// The set of arguments for BlobInventoryPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_storage_blob_inventory_policy_blob_inventory_policy_args_doc}
-class BlobInventoryPolicyArgs {
+class const BlobInventoryPolicyArgs({
   /// One or more `rules` blocks as defined below.
-  final pulumi.Input<List<BlobInventoryPolicyRule>> rules;
+  required final pulumi.Input<List<BlobInventoryPolicyRule>> rules,
+
   /// The ID of the storage account to apply this Blob Inventory Policy to. Changing this forces a new Storage Blob Inventory Policy to be created.
-  final pulumi.Input<String> storageAccountId;
-
-  /// Creates a new [BlobInventoryPolicyArgs].
-  /// [rules] One or more `rules` blocks as defined below.
-  /// [storageAccountId] The ID of the storage account to apply this Blob Inventory Policy to. Changing this forces a new Storage Blob Inventory Policy to be created.
-  const BlobInventoryPolicyArgs({
-    required this.rules,
-    required this.storageAccountId,
-  });
-
+  required final pulumi.Input<String> storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'rules': pulumi.Input.mapInputValue<List<BlobInventoryPolicyRule>, List<Map<String, dynamic>>>(rules, (value) => pulumi.Input.encodeList<BlobInventoryPolicyRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'rules':
+          pulumi.Input.mapInputValue<
+            List<BlobInventoryPolicyRule>,
+            List<Map<String, dynamic>>
+          >(
+            rules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BlobInventoryPolicyRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'storageAccountId': storageAccountId,
     };
   }
 
-  factory BlobInventoryPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return BlobInventoryPolicyArgs(
-      rules: pulumi.Input.fromValue(pulumi.Input.decodeList<BlobInventoryPolicyRule>(map['rules']!, (value) => BlobInventoryPolicyRule.fromMap((value as Map).cast<String, dynamic>()))),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rules: pulumi.decodeInput(
+        map['rules'],
+        (value) =>
+            pulumi.decodeObjectList(value, BlobInventoryPolicyRule.fromMap),
+      ),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_index_resource_args_doc}
-class ResourceArgs {
-  final pulumi.Input<int> count;
-  final pulumi.Input<bool> flag;
-  final pulumi.Input<String> kind;
-  final pulumi.Input<double> ratio;
-
-  /// Creates a new [ResourceArgs].
-  /// [count] Required.
-  /// [flag] Required.
-  /// [kind] Required.
-  /// [ratio] Required.
-  const ResourceArgs({
-    required this.count,
-    required this.flag,
-    required this.kind,
-    required this.ratio,
-  });
-
+class const ResourceArgs({
+  required final pulumi.Input<int> count,
+  required final pulumi.Input<bool> flag,
+  required final pulumi.Input<String> kind,
+  required final pulumi.Input<double> ratio,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'count': count,
@@ -33,12 +21,12 @@ class ResourceArgs {
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      flag: pulumi.Input.fromValue(map['flag'] as bool),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      ratio: pulumi.Input.fromValue((map['ratio'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      flag: pulumi.decodeInput(map['flag'], pulumi.decodeBool),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      ratio: pulumi.decodeInput(map['ratio'], pulumi.decodeNumber),
     );
   }
 }

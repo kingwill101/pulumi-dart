@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationGroup.
 /// {@endtemplate}
 /// {@macro pulumi_elasticache_get_replication_group_get_replication_group_args_doc}
-class GetReplicationGroupArgs {
+class const GetReplicationGroupArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Identifier for the replication group.
-  final pulumi.Input<String> replicationGroupId;
-
-  /// Creates a new [GetReplicationGroupArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replicationGroupId] Identifier for the replication group.
-  const GetReplicationGroupArgs({
-    this.region,
-    required this.replicationGroupId,
-  });
-
+  required final pulumi.Input<String> replicationGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -27,10 +20,13 @@ class GetReplicationGroupArgs {
     };
   }
 
-  factory GetReplicationGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationGroupArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationGroupId: pulumi.Input.fromValue(map['replicationGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replicationGroupId: pulumi.decodeInput(
+        map['replicationGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

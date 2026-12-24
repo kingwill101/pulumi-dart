@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ZoneSetting.
 /// {@endtemplate}
 /// {@macro pulumi_index_zone_setting_zone_setting_args_doc}
-class ZoneSettingArgs {
+class const ZoneSettingArgs({
   /// ssl-recommender enrollment setting.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Setting name
-  final pulumi.Input<String> settingId;
+  required final pulumi.Input<String> settingId,
+
   /// Current value of the zone setting.
-  final pulumi.Input<dynamic> value;
+  required final pulumi.Input<dynamic> value,
+
   /// Identifier
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [ZoneSettingArgs].
-  /// [enabled] ssl-recommender enrollment setting.
-  /// [settingId] Setting name
-  /// [value] Current value of the zone setting.
-  /// [zoneId] Identifier
-  const ZoneSettingArgs({
-    this.enabled,
-    required this.settingId,
-    required this.value,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -37,12 +28,12 @@ class ZoneSettingArgs {
     };
   }
 
-  factory ZoneSettingArgs.fromMap(Map<String, dynamic> map) {
-    return ZoneSettingArgs(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      settingId: pulumi.Input.fromValue(map['settingId'] as String),
-      value: pulumi.Input.fromValue(map['value']),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      settingId: pulumi.decodeInput(map['settingId'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], (value) => value),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

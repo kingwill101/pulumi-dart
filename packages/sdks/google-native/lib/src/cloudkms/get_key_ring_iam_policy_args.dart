@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKeyRingIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudkms_v1_get_key_ring_iam_policy_args_doc}
-class GetKeyRingIamPolicyArgs {
-  final pulumi.Input<String> keyRingId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetKeyRingIamPolicyArgs].
-  /// [keyRingId] Required.
-  /// [location] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetKeyRingIamPolicyArgs({
-    required this.keyRingId,
-    required this.location,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetKeyRingIamPolicyArgs({
+  required final pulumi.Input<String> keyRingId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyRingId': keyRingId,
@@ -33,12 +21,15 @@ class GetKeyRingIamPolicyArgs {
     };
   }
 
-  factory GetKeyRingIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetKeyRingIamPolicyArgs(
-      keyRingId: pulumi.Input.fromValue(map['keyRingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyRingId: pulumi.decodeInput(map['keyRingId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

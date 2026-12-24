@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_bare_metal_storage_instance_args.dart';
 import 'azure_bare_metal_storage_instance_identity_response.dart';
 import 'storage_properties_response.dart';
@@ -262,20 +263,30 @@ import 'system_data_response.dart';
 class AzureBareMetalStorageInstance extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Specifies the AzureBareMetaStorageInstance unique ID.
-  late final pulumi.Output<String?> azureBareMetalStorageInstanceUniqueIdentifier;
+  late final pulumi.Output<String?>
+  azureBareMetalStorageInstanceUniqueIdentifier;
+
   /// The identity of Azure Bare Metal Storage Instance, if configured.
-  late final pulumi.Output<AzureBareMetalStorageInstanceIdentityResponse?> identity;
+  late final pulumi.Output<AzureBareMetalStorageInstanceIdentityResponse?>
+  identity;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Specifies the storage properties for the AzureBareMetalStorage instance.
   late final pulumi.Output<StoragePropertiesResponse?> storageProperties;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -288,19 +299,41 @@ class AzureBareMetalStorageInstance extends pulumi.CustomResource {
     AzureBareMetalStorageInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:baremetalinfrastructure:AzureBareMetalStorageInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:baremetalinfrastructure:AzureBareMetalStorageInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    azureBareMetalStorageInstanceUniqueIdentifier = registerOutput<String?>('azureBareMetalStorageInstanceUniqueIdentifier');
-    identity = registerOutput<AzureBareMetalStorageInstanceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureBareMetalStorageInstanceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureBareMetalStorageInstanceUniqueIdentifier = registerOutput<String?>(
+      'azureBareMetalStorageInstanceUniqueIdentifier',
+    );
+    identity = registerOutput<AzureBareMetalStorageInstanceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AzureBareMetalStorageInstanceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    storageProperties = registerOutput<StoragePropertiesResponse?>('storageProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StoragePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageProperties = registerOutput<StoragePropertiesResponse?>(
+      'storageProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StoragePropertiesResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -314,13 +347,35 @@ class AzureBareMetalStorageInstance extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    azureBareMetalStorageInstanceUniqueIdentifier = registerOutput<String?>('azureBareMetalStorageInstanceUniqueIdentifier');
-    identity = registerOutput<AzureBareMetalStorageInstanceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureBareMetalStorageInstanceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    azureBareMetalStorageInstanceUniqueIdentifier = registerOutput<String?>(
+      'azureBareMetalStorageInstanceUniqueIdentifier',
+    );
+    identity = registerOutput<AzureBareMetalStorageInstanceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AzureBareMetalStorageInstanceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    storageProperties = registerOutput<StoragePropertiesResponse?>('storageProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StoragePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    storageProperties = registerOutput<StoragePropertiesResponse?>(
+      'storageProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StoragePropertiesResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

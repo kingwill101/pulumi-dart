@@ -1,40 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reservation_affinity_consume_reservation_type.dart';
 
 /// Reservation Affinity for consuming Zonal reservation.
-class ReservationAffinity {
+class const ReservationAffinity({
   /// Optional. Type of reservation to consume
-  final pulumi.Input<ReservationAffinityConsumeReservationType?>? consumeReservationType;
+  final pulumi.Input<ReservationAffinityConsumeReservationType?>?
+  consumeReservationType,
+
   /// Optional. Corresponds to the label key of reservation resource.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Optional. Corresponds to the label values of reservation resource.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [ReservationAffinity].
-  /// [consumeReservationType] Optional. Type of reservation to consume
-  /// [key] Optional. Corresponds to the label key of reservation resource.
-  /// [values] Optional. Corresponds to the label values of reservation resource.
-  const ReservationAffinity({
-    this.consumeReservationType,
-    this.key,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'consumeReservationType': ?pulumi.Input.mapOptionalInputValue<ReservationAffinityConsumeReservationType, String>(consumeReservationType, (value) => value.wireValue),
+      'consumeReservationType':
+          ?pulumi.Input.mapOptionalInputValue<
+            ReservationAffinityConsumeReservationType,
+            String
+          >(consumeReservationType, (value) => value.wireValue),
       'key': ?key,
       'values': ?values,
     };
   }
 
-  factory ReservationAffinity.fromMap(Map<String, dynamic> map) {
-    return ReservationAffinity(
-      consumeReservationType: (() { final guardedValue = map['consumeReservationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ReservationAffinityConsumeReservationType.fromValue(guardedValue as String)); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumeReservationType: pulumi.decodeEnumOptionalInput(
+        map['consumeReservationType'],
+        ReservationAffinityConsumeReservationType.fromValue,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLogicalNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_logical_network_args_doc}
-class GetLogicalNetworkArgs {
+class const GetLogicalNetworkArgs({
   /// Name of the logical network
-  final pulumi.Input<String> logicalNetworkName;
+  required final pulumi.Input<String> logicalNetworkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLogicalNetworkArgs].
-  /// [logicalNetworkName] Name of the logical network
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLogicalNetworkArgs({
-    required this.logicalNetworkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logicalNetworkName': logicalNetworkName,
@@ -27,10 +20,16 @@ class GetLogicalNetworkArgs {
     };
   }
 
-  factory GetLogicalNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetLogicalNetworkArgs(
-      logicalNetworkName: pulumi.Input.fromValue(map['logicalNetworkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logicalNetworkName: pulumi.decodeInput(
+        map['logicalNetworkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

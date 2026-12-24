@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentInitialResponseSettingConditionalConditionalBranchCondition {
+class const V2modelsIntentInitialResponseSettingConditionalConditionalBranchCondition({
   /// Expression string that is evaluated.
-  final pulumi.Input<String> expressionString;
-
-  /// Creates a new [V2modelsIntentInitialResponseSettingConditionalConditionalBranchCondition].
-  /// [expressionString] Expression string that is evaluated.
-  const V2modelsIntentInitialResponseSettingConditionalConditionalBranchCondition({
-    required this.expressionString,
-  });
-
+  required final pulumi.Input<String> expressionString,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expressionString': expressionString,
-    };
+    return <String, dynamic>{'expressionString': expressionString};
   }
 
-  factory V2modelsIntentInitialResponseSettingConditionalConditionalBranchCondition.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentInitialResponseSettingConditionalConditionalBranchCondition(
-      expressionString: pulumi.Input.fromValue(map['expressionString'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressionString: pulumi.decodeInput(
+        map['expressionString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

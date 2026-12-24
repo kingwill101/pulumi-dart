@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_fabric_capacity_args.dart';
 import 'get_fabric_capacity_result.dart';
 
@@ -26,9 +27,11 @@ pulumi.Output<GetFabricCapacityResult> getFabricCapacityOutput(
   GetFabricCapacityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:fabric:getFabricCapacity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFabricCapacityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:fabric:getFabricCapacity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFabricCapacityResult.fromMap);
 }

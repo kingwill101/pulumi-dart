@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HTTP headers used in UrlMapTests.
-class UrlMapTestHeaderComputeV1 {
+class const UrlMapTestHeaderComputeV1({
   /// Header name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Header value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [UrlMapTestHeaderComputeV1].
-  /// [name] Header name.
-  /// [value] Header value.
-  const UrlMapTestHeaderComputeV1({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory UrlMapTestHeaderComputeV1.fromMap(Map<String, dynamic> map) {
-    return UrlMapTestHeaderComputeV1(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -5,13 +5,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class UriFileJobOutputResponse {
   /// Output Asset Name.
   final pulumi.Input<String?>? assetName;
+
   /// Description for the output.
   final pulumi.Input<String?>? description;
+
   /// Enum to determine the Job Output Type.
   /// Expected value is 'uri_file'.
   final pulumi.Input<String> jobOutputType;
+
   /// Output data delivery mode enums.
   final pulumi.Input<String?>? mode;
+
   /// Output Asset URI.
   final pulumi.Input<String?>? uri;
 
@@ -21,7 +25,7 @@ class UriFileJobOutputResponse {
   /// [jobOutputType] Enum to determine the Job Output Type.
   /// [mode] Output data delivery mode enums.
   /// [uri] Output Asset URI.
-  UriFileJobOutputResponse({
+  new({
     this.assetName,
     this.description,
     required this.jobOutputType,
@@ -39,13 +43,22 @@ class UriFileJobOutputResponse {
     };
   }
 
-  factory UriFileJobOutputResponse.fromMap(Map<String, dynamic> map) {
-    return UriFileJobOutputResponse(
-      assetName: (() { final guardedValue = map['assetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobOutputType: pulumi.Input.fromValue(map['jobOutputType'] as String),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assetName: pulumi.decodeOptionalInput(
+        map['assetName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      jobOutputType: pulumi.decodeInput(
+        map['jobOutputType'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

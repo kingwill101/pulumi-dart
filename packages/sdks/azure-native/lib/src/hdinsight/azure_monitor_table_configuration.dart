@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The table configuration for the Log Analytics integration.
-class AzureMonitorTableConfiguration {
+class const AzureMonitorTableConfiguration({
   /// The name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [AzureMonitorTableConfiguration].
-  /// [name] The name.
-  const AzureMonitorTableConfiguration({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory AzureMonitorTableConfiguration.fromMap(Map<String, dynamic> map) {
-    return AzureMonitorTableConfiguration(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

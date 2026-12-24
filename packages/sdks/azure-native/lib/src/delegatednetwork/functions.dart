@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_controller_details_args.dart';
 import 'get_controller_details_result.dart';
 import 'get_delegated_subnet_service_details_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetControllerDetailsResult> getControllerDetailsOutput(
   GetControllerDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:delegatednetwork:getControllerDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetControllerDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:delegatednetwork:getControllerDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetControllerDetailsResult.fromMap);
 }
 
 /// Gets details about the specified dnc DelegatedSubnet Link.
@@ -57,15 +60,18 @@ Future<GetDelegatedSubnetServiceDetailsResult> getDelegatedSubnetServiceDetails(
   return GetDelegatedSubnetServiceDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetDelegatedSubnetServiceDetailsResult> getDelegatedSubnetServiceDetailsOutput(
+pulumi.Output<GetDelegatedSubnetServiceDetailsResult>
+getDelegatedSubnetServiceDetailsOutput(
   GetDelegatedSubnetServiceDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:delegatednetwork:getDelegatedSubnetServiceDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDelegatedSubnetServiceDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:delegatednetwork:getDelegatedSubnetServiceDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDelegatedSubnetServiceDetailsResult.fromMap);
 }
 
 /// Gets details about the orchestrator instance.
@@ -75,7 +81,8 @@ pulumi.Output<GetDelegatedSubnetServiceDetailsResult> getDelegatedSubnetServiceD
 /// Other available API versions: 2021-03-15, 2023-05-18-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native delegatednetwork [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_delegatednetwork_get_orchestrator_instance_service_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrchestratorInstanceServiceDetailsResult> getOrchestratorInstanceServiceDetails(
+Future<GetOrchestratorInstanceServiceDetailsResult>
+getOrchestratorInstanceServiceDetails(
   GetOrchestratorInstanceServiceDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -88,13 +95,16 @@ Future<GetOrchestratorInstanceServiceDetailsResult> getOrchestratorInstanceServi
   return GetOrchestratorInstanceServiceDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetOrchestratorInstanceServiceDetailsResult> getOrchestratorInstanceServiceDetailsOutput(
+pulumi.Output<GetOrchestratorInstanceServiceDetailsResult>
+getOrchestratorInstanceServiceDetailsOutput(
   GetOrchestratorInstanceServiceDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:delegatednetwork:getOrchestratorInstanceServiceDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrchestratorInstanceServiceDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:delegatednetwork:getOrchestratorInstanceServiceDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrchestratorInstanceServiceDetailsResult.fromMap);
 }

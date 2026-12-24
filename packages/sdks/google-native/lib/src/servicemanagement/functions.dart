@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_config_args.dart';
 import 'get_config_result.dart';
 import 'get_rollout_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetConfigResult> getConfigOutput(
   GetConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:servicemanagement/v1:getConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:servicemanagement/v1:getConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigResult.fromMap);
 }
 
 /// Gets a service configuration rollout.
@@ -57,11 +60,13 @@ pulumi.Output<GetRolloutResult> getRolloutOutput(
   GetRolloutArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:servicemanagement/v1:getRollout',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRolloutResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:servicemanagement/v1:getRollout',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRolloutResult.fromMap);
 }
 
 /// Gets a managed service. Authentication is required unless the service is public.
@@ -84,11 +89,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:servicemanagement/v1:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:servicemanagement/v1:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -107,15 +114,18 @@ Future<GetServiceConsumerIamPolicyResult> getServiceConsumerIamPolicy(
   return GetServiceConsumerIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceConsumerIamPolicyResult> getServiceConsumerIamPolicyOutput(
+pulumi.Output<GetServiceConsumerIamPolicyResult>
+getServiceConsumerIamPolicyOutput(
   GetServiceConsumerIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:servicemanagement/v1:getServiceConsumerIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceConsumerIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:servicemanagement/v1:getServiceConsumerIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceConsumerIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -138,9 +148,11 @@ pulumi.Output<GetServiceIamPolicyResult> getServiceIamPolicyOutput(
   GetServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:servicemanagement/v1:getServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:servicemanagement/v1:getServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceIamPolicyResult.fromMap);
 }

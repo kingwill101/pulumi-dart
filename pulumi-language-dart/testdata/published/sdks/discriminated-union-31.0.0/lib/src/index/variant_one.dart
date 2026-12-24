@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VariantOne {
-  final pulumi.Input<String> discriminantKind;
-  final pulumi.Input<String?>? field1;
-
-  /// Creates a new [VariantOne].
-  /// [discriminantKind] Required.
-  /// [field1] Optional.
-  const VariantOne({
-    required this.discriminantKind,
-    this.field1,
-  });
-
+class const VariantOne({
+  required final pulumi.Input<String> discriminantKind,
+  final pulumi.Input<String?>? field1,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discriminantKind': discriminantKind,
@@ -21,10 +13,10 @@ class VariantOne {
     };
   }
 
-  factory VariantOne.fromMap(Map<String, dynamic> map) {
-    return VariantOne(
-      discriminantKind: pulumi.Input.fromValue(map['discriminantKind'] as String),
-      field1: (() { final guardedValue = map['field1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discriminantKind: pulumi.decodeInput(map['discriminantKind'], pulumi.decodeString),
+      field1: pulumi.decodeOptionalInput(map['field1'], pulumi.decodeString),
     );
   }
 }

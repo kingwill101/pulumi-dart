@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The ssl configuration for scoring
-class SslConfigurationResponse {
+class const SslConfigurationResponse({
   /// Cert data
-  final pulumi.Input<String?>? cert;
+  final pulumi.Input<String?>? cert,
+
   /// CNAME of the cert
-  final pulumi.Input<String?>? cname;
+  final pulumi.Input<String?>? cname,
+
   /// Key data
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Leaf domain label of public endpoint
-  final pulumi.Input<String?>? leafDomainLabel;
+  final pulumi.Input<String?>? leafDomainLabel,
+
   /// Indicates whether to overwrite existing domain label.
-  final pulumi.Input<bool?>? overwriteExistingDomain;
+  final pulumi.Input<bool?>? overwriteExistingDomain,
+
   /// Enable or disable ssl for scoring
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [SslConfigurationResponse].
-  /// [cert] Cert data
-  /// [cname] CNAME of the cert
-  /// [key] Key data
-  /// [leafDomainLabel] Leaf domain label of public endpoint
-  /// [overwriteExistingDomain] Indicates whether to overwrite existing domain label.
-  /// [status] Enable or disable ssl for scoring
-  const SslConfigurationResponse({
-    this.cert,
-    this.cname,
-    this.key,
-    this.leafDomainLabel,
-    this.overwriteExistingDomain,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cert': ?cert,
@@ -44,14 +33,20 @@ class SslConfigurationResponse {
     };
   }
 
-  factory SslConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return SslConfigurationResponse(
-      cert: (() { final guardedValue = map['cert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cname: (() { final guardedValue = map['cname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      leafDomainLabel: (() { final guardedValue = map['leafDomainLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      overwriteExistingDomain: (() { final guardedValue = map['overwriteExistingDomain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cert: pulumi.decodeOptionalInput(map['cert'], pulumi.decodeString),
+      cname: pulumi.decodeOptionalInput(map['cname'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      leafDomainLabel: pulumi.decodeOptionalInput(
+        map['leafDomainLabel'],
+        pulumi.decodeString,
+      ),
+      overwriteExistingDomain: pulumi.decodeOptionalInput(
+        map['overwriteExistingDomain'],
+        pulumi.decodeBool,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AssetsExportJobRecentExecutionResultOutputFileEntryCsvOutputFileSignedUri {
+class const AssetsExportJobRecentExecutionResultOutputFileEntryCsvOutputFileSignedUri({
   /// (Output)
   /// Name of the file the Signed URI references.
-  final pulumi.Input<String?>? file;
+  final pulumi.Input<String?>? file,
+
   /// (Output)
   /// Download URI for the file.
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [AssetsExportJobRecentExecutionResultOutputFileEntryCsvOutputFileSignedUri].
-  /// [file] (Output)
-  /// [uri] (Output)
-  const AssetsExportJobRecentExecutionResultOutputFileEntryCsvOutputFileSignedUri({
-    this.file,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'file': ?file,
-      'uri': ?uri,
-    };
+    return <String, dynamic>{'file': ?file, 'uri': ?uri};
   }
 
-  factory AssetsExportJobRecentExecutionResultOutputFileEntryCsvOutputFileSignedUri.fromMap(Map<String, dynamic> map) {
-    return AssetsExportJobRecentExecutionResultOutputFileEntryCsvOutputFileSignedUri(
-      file: (() { final guardedValue = map['file']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      file: pulumi.decodeOptionalInput(map['file'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

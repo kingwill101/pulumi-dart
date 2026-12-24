@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_args.dart';
 import 'organization_meta.dart';
 import 'organization_parent.dart';
@@ -200,11 +201,14 @@ import 'organization_state.dart';
 class Organization extends pulumi.CustomResource {
   late final pulumi.Output<String> createTime;
   late final pulumi.Output<OrganizationMeta> meta;
+
   /// The Organization name, limited to 65 UTF-8 bytes.
   late final pulumi.Output<String> name;
   late final pulumi.Output<OrganizationParent?> parent;
+
   /// The current parent Organization ID. A different value is rejected; this endpoint cannot move an Organization.
   late final pulumi.Output<String?> parentId;
+
   /// Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.
   late final pulumi.Output<OrganizationProfile?> profile;
 
@@ -217,17 +221,29 @@ class Organization extends pulumi.CustomResource {
     OrganizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/organization:Organization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/organization:Organization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    meta = registerOutput<OrganizationMeta>('meta', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meta = registerOutput<OrganizationMeta>(
+      'meta',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationMeta.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    parent = registerOutput<OrganizationParent?>('parent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationParent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parent = registerOutput<OrganizationParent?>(
+      'parent',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationParent.fromMap),
+    );
     parentId = registerOutput<String?>('parentId');
-    profile = registerOutput<OrganizationProfile?>('profile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    profile = registerOutput<OrganizationProfile?>(
+      'profile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationProfile.fromMap),
+    );
   }
 
   /// Gets an existing [Organization] resource's state with the given [name] and [id].
@@ -249,17 +265,29 @@ class Organization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/organization:Organization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/organization:Organization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    meta = registerOutput<OrganizationMeta>('meta', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meta = registerOutput<OrganizationMeta>(
+      'meta',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationMeta.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    parent = registerOutput<OrganizationParent?>('parent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationParent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parent = registerOutput<OrganizationParent?>(
+      'parent',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationParent.fromMap),
+    );
     parentId = registerOutput<String?>('parentId');
-    profile = registerOutput<OrganizationProfile?>('profile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    profile = registerOutput<OrganizationProfile?>(
+      'profile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationProfile.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Organization] resource.
@@ -272,10 +300,22 @@ class Organization extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    meta = registerOutput<OrganizationMeta>('meta', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    parent = registerOutput<OrganizationParent?>('parent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationParent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meta = registerOutput<OrganizationMeta>(
+      'meta',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationMeta.fromMap),
+    );
+    name = registerOutput<String>('name');
+    parent = registerOutput<OrganizationParent?>(
+      'parent',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationParent.fromMap),
+    );
     parentId = registerOutput<String?>('parentId');
-    profile = registerOutput<OrganizationProfile?>('profile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    profile = registerOutput<OrganizationProfile?>(
+      'profile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationProfile.fromMap),
+    );
   }
 }

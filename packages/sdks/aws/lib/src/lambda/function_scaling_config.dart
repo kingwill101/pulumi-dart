@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_scaling_config_args.dart';
 import 'function_scaling_config_function_scaling_config.dart';
 import 'function_scaling_config_state.dart';
@@ -349,16 +350,22 @@ import 'function_scaling_config_timeouts.dart';
 class FunctionScalingConfig extends pulumi.CustomResource {
   /// ARN of the Lambda function.
   late final pulumi.Output<String> functionArn;
+
   /// Name or ARN of the Lambda function. Changing this forces a new resource.
   late final pulumi.Output<String> functionName;
+
   /// Scaling configuration block. See `functionScalingConfig` Block below.
-  late final pulumi.Output<FunctionScalingConfigFunctionScalingConfig> functionScalingConfig;
+  late final pulumi.Output<FunctionScalingConfigFunctionScalingConfig>
+  functionScalingConfig;
+
   /// State of the function after the scaling configuration was applied. This reflects the state reported by the most recent create or update and is not refreshed on read.
   late final pulumi.Output<String> functionState;
+
   /// Qualifier for the scaling configuration. Valid values: `$LATEST.PUBLISHED` to target the latest published version, or a specific numeric version number (e.g., `1`). Changing this forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> qualifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<FunctionScalingConfigTimeouts?> timeouts;
@@ -372,18 +379,31 @@ class FunctionScalingConfig extends pulumi.CustomResource {
     FunctionScalingConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/functionScalingConfig:FunctionScalingConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lambda/functionScalingConfig:FunctionScalingConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     functionArn = registerOutput<String>('functionArn');
     functionName = registerOutput<String>('functionName');
-    functionScalingConfig = registerOutput<FunctionScalingConfigFunctionScalingConfig>('functionScalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionScalingConfigFunctionScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionScalingConfig =
+        registerOutput<FunctionScalingConfigFunctionScalingConfig>(
+          'functionScalingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FunctionScalingConfigFunctionScalingConfig.fromMap,
+          ),
+        );
     functionState = registerOutput<String>('functionState');
     qualifier = registerOutput<String>('qualifier');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<FunctionScalingConfigTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionScalingConfigTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FunctionScalingConfigTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionScalingConfigTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [FunctionScalingConfig] resource's state with the given [name] and [id].
@@ -405,18 +425,31 @@ class FunctionScalingConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/functionScalingConfig:FunctionScalingConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lambda/functionScalingConfig:FunctionScalingConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     functionArn = registerOutput<String>('functionArn');
     functionName = registerOutput<String>('functionName');
-    functionScalingConfig = registerOutput<FunctionScalingConfigFunctionScalingConfig>('functionScalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionScalingConfigFunctionScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionScalingConfig =
+        registerOutput<FunctionScalingConfigFunctionScalingConfig>(
+          'functionScalingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FunctionScalingConfigFunctionScalingConfig.fromMap,
+          ),
+        );
     functionState = registerOutput<String>('functionState');
     qualifier = registerOutput<String>('qualifier');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<FunctionScalingConfigTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionScalingConfigTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FunctionScalingConfigTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionScalingConfigTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FunctionScalingConfig] resource.
@@ -430,10 +463,23 @@ class FunctionScalingConfig extends pulumi.CustomResource {
       ) {
     functionArn = registerOutput<String>('functionArn');
     functionName = registerOutput<String>('functionName');
-    functionScalingConfig = registerOutput<FunctionScalingConfigFunctionScalingConfig>('functionScalingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionScalingConfigFunctionScalingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionScalingConfig =
+        registerOutput<FunctionScalingConfigFunctionScalingConfig>(
+          'functionScalingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FunctionScalingConfigFunctionScalingConfig.fromMap,
+          ),
+        );
     functionState = registerOutput<String>('functionState');
     qualifier = registerOutput<String>('qualifier');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<FunctionScalingConfigTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionScalingConfigTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<FunctionScalingConfigTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FunctionScalingConfigTimeouts.fromMap,
+      ),
+    );
   }
 }

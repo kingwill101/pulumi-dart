@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_nat_rule_collection_args.dart';
 import 'firewall_nat_rule_collection_rule.dart';
 import 'firewall_nat_rule_collection_state.dart';
@@ -584,14 +585,19 @@ import 'firewall_nat_rule_collection_state.dart';
 class FirewallNatRuleCollection extends pulumi.CustomResource {
   /// Specifies the action the rule will apply to matching traffic. Possible values are `Dnat` and `Snat`.
   late final pulumi.Output<String> action;
+
   /// Specifies the name of the Firewall in which the NAT Rule Collection should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> azureFirewallName;
+
   /// Specifies the name of the NAT Rule Collection which must be unique within the Firewall. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the priority of the rule collection. Possible values are between `100` - `65000`.
   late final pulumi.Output<int> priority;
+
   /// Specifies the name of the Resource Group in which the Firewall exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `rule` blocks as defined below.
   late final pulumi.Output<List<FirewallNatRuleCollectionRule>> rules;
 
@@ -604,17 +610,26 @@ class FirewallNatRuleCollection extends pulumi.CustomResource {
     FirewallNatRuleCollectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewallNatRuleCollection:FirewallNatRuleCollection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/firewallNatRuleCollection:FirewallNatRuleCollection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     action = registerOutput<String>('action');
     azureFirewallName = registerOutput<String>('azureFirewallName');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rules = registerOutput<List<FirewallNatRuleCollectionRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallNatRuleCollectionRule>(guardedValue, (value) => FirewallNatRuleCollectionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallNatRuleCollectionRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirewallNatRuleCollectionRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [FirewallNatRuleCollection] resource's state with the given [name] and [id].
@@ -636,17 +651,26 @@ class FirewallNatRuleCollection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewallNatRuleCollection:FirewallNatRuleCollection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/firewallNatRuleCollection:FirewallNatRuleCollection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     azureFirewallName = registerOutput<String>('azureFirewallName');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rules = registerOutput<List<FirewallNatRuleCollectionRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallNatRuleCollectionRule>(guardedValue, (value) => FirewallNatRuleCollectionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallNatRuleCollectionRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirewallNatRuleCollectionRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FirewallNatRuleCollection] resource.
@@ -660,9 +684,18 @@ class FirewallNatRuleCollection extends pulumi.CustomResource {
       ) {
     action = registerOutput<String>('action');
     azureFirewallName = registerOutput<String>('azureFirewallName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rules = registerOutput<List<FirewallNatRuleCollectionRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallNatRuleCollectionRule>(guardedValue, (value) => FirewallNatRuleCollectionRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<FirewallNatRuleCollectionRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirewallNatRuleCollectionRule.fromMap,
+        ),
+      ),
+    );
   }
 }

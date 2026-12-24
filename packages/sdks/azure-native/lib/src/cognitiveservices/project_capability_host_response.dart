@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectCapabilityHostResponse {
+class const ProjectCapabilityHostResponse({
   /// List of AI services connections.
-  final pulumi.Input<List<String>?>? aiServicesConnections;
+  final pulumi.Input<List<String>?>? aiServicesConnections,
+
   /// Provisioning state for the CapabilityHost.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// List of connection names from those available in the account or project to be used as a storage resource.
-  final pulumi.Input<List<String>?>? storageConnections;
+  final pulumi.Input<List<String>?>? storageConnections,
+
   /// List of connection names from those available in the account or project to be used for Thread storage.
-  final pulumi.Input<List<String>?>? threadStorageConnections;
+  final pulumi.Input<List<String>?>? threadStorageConnections,
+
   /// List of connection names from those available in the account or project to be used for vector database (e.g. CosmosDB).
-  final pulumi.Input<List<String>?>? vectorStoreConnections;
-
-  /// Creates a new [ProjectCapabilityHostResponse].
-  /// [aiServicesConnections] List of AI services connections.
-  /// [provisioningState] Provisioning state for the CapabilityHost.
-  /// [storageConnections] List of connection names from those available in the account or project to be used as a storage resource.
-  /// [threadStorageConnections] List of connection names from those available in the account or project to be used for Thread storage.
-  /// [vectorStoreConnections] List of connection names from those available in the account or project to be used for vector database (e.g. CosmosDB).
-  const ProjectCapabilityHostResponse({
-    this.aiServicesConnections,
-    required this.provisioningState,
-    this.storageConnections,
-    this.threadStorageConnections,
-    this.vectorStoreConnections,
-  });
-
+  final pulumi.Input<List<String>?>? vectorStoreConnections,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aiServicesConnections': ?aiServicesConnections,
@@ -38,13 +28,28 @@ class ProjectCapabilityHostResponse {
     };
   }
 
-  factory ProjectCapabilityHostResponse.fromMap(Map<String, dynamic> map) {
-    return ProjectCapabilityHostResponse(
-      aiServicesConnections: (() { final guardedValue = map['aiServicesConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      storageConnections: (() { final guardedValue = map['storageConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      threadStorageConnections: (() { final guardedValue = map['threadStorageConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vectorStoreConnections: (() { final guardedValue = map['vectorStoreConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aiServicesConnections: pulumi.decodeOptionalInput(
+        map['aiServicesConnections'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      storageConnections: pulumi.decodeOptionalInput(
+        map['storageConnections'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      threadStorageConnections: pulumi.decodeOptionalInput(
+        map['threadStorageConnections'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vectorStoreConnections: pulumi.decodeOptionalInput(
+        map['vectorStoreConnections'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

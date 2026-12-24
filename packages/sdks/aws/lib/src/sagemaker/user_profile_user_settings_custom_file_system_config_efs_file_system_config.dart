@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig {
+class const UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig({
   /// The ID of your Amazon EFS file system.
-  final pulumi.Input<String> fileSystemId;
+  required final pulumi.Input<String> fileSystemId,
+
   /// The path to the file system directory that is accessible in Amazon SageMaker AI Studio. Permitted users can access only this directory and below.
-  final pulumi.Input<String?>? fileSystemPath;
-
-  /// Creates a new [UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig].
-  /// [fileSystemId] The ID of your Amazon EFS file system.
-  /// [fileSystemPath] The path to the file system directory that is accessible in Amazon SageMaker AI Studio. Permitted users can access only this directory and below.
-  const UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig({
-    required this.fileSystemId,
-    this.fileSystemPath,
-  });
-
+  final pulumi.Input<String?>? fileSystemPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileSystemId': fileSystemId,
@@ -23,10 +16,16 @@ class UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig {
     };
   }
 
-  factory UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig.fromMap(Map<String, dynamic> map) {
-    return UserProfileUserSettingsCustomFileSystemConfigEfsFileSystemConfig(
-      fileSystemId: pulumi.Input.fromValue(map['fileSystemId'] as String),
-      fileSystemPath: (() { final guardedValue = map['fileSystemPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileSystemId: pulumi.decodeInput(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
+      fileSystemPath: pulumi.decodeOptionalInput(
+        map['fileSystemPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

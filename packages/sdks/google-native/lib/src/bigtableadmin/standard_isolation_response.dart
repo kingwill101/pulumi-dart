@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Standard options for isolating this app profile's traffic from other use cases.
-class StandardIsolationResponse {
+class const StandardIsolationResponse({
   /// The priority of requests sent using this app profile.
-  final pulumi.Input<String> priority;
-
-  /// Creates a new [StandardIsolationResponse].
-  /// [priority] The priority of requests sent using this app profile.
-  const StandardIsolationResponse({
-    required this.priority,
-  });
-
+  required final pulumi.Input<String> priority,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'priority': priority,
-    };
+    return <String, dynamic>{'priority': priority};
   }
 
-  factory StandardIsolationResponse.fromMap(Map<String, dynamic> map) {
-    return StandardIsolationResponse(
-      priority: pulumi.Input.fromValue(map['priority'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeString),
     );
   }
 }

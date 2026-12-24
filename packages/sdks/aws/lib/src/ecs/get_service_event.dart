@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceEvent {
+class const GetServiceEvent({
   /// Time when task set was created (RFC3339 format)
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Task set ID
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Event message
-  final pulumi.Input<String> message;
-
-  /// Creates a new [GetServiceEvent].
-  /// [createdAt] Time when task set was created (RFC3339 format)
-  /// [id] Task set ID
-  /// [message] Event message
-  const GetServiceEvent({
-    required this.createdAt,
-    required this.id,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -28,11 +20,11 @@ class GetServiceEvent {
     };
   }
 
-  factory GetServiceEvent.fromMap(Map<String, dynamic> map) {
-    return GetServiceEvent(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

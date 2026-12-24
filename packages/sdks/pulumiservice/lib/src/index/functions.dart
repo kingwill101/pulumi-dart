@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'build_account_match_rule_args.dart';
 import 'build_account_match_rule_result.dart';
 import 'build_allow_permissions_args.dart';
@@ -57,11 +58,13 @@ pulumi.Output<BuildAccountMatchRuleResult> buildAccountMatchRuleOutput(
   BuildAccountMatchRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildAccountMatchRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildAccountMatchRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildAccountMatchRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildAccountMatchRuleResult.fromMap);
 }
 
 /// Builds an `OrganizationRole.permissions` descriptor that grants the supplied scopes globally — i.e. on every entity of the matching resource type. For grants scoped to a specific entity, see `buildEnvironmentScopedPermissions`, `buildStackScopedPermissions`, or `buildInsightsAccountScopedPermissions`. The result is directly assignable to `OrganizationRole.permissions`. To combine it with other grants in a single role, pass it to `buildRolePermissions` in `additionalEntries`.
@@ -84,17 +87,20 @@ pulumi.Output<BuildAllowPermissionsResult> buildAllowPermissionsOutput(
   BuildAllowPermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildAllowPermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildAllowPermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildAllowPermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildAllowPermissionsResult.fromMap);
 }
 
 /// Builds an `OrganizationRole.permissions` descriptor that grants the supplied scopes only on the named environment. Pair with `Environment.environmentId` (or the `getEnvironment` data source) to avoid hand-rolling the `PermissionDescriptorCondition` tree yourself. The result is directly assignable to `OrganizationRole.permissions`. To combine it with other grants in a single role, pass it to `buildRolePermissions` in `additionalEntries`.
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_build_environment_scoped_permissions_args_doc}
 /// [options] Invoke options controlling this call.
-Future<BuildEnvironmentScopedPermissionsResult> buildEnvironmentScopedPermissions(
+Future<BuildEnvironmentScopedPermissionsResult>
+buildEnvironmentScopedPermissions(
   BuildEnvironmentScopedPermissionsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -107,21 +113,25 @@ Future<BuildEnvironmentScopedPermissionsResult> buildEnvironmentScopedPermission
   return BuildEnvironmentScopedPermissionsResult.fromMap(result);
 }
 
-pulumi.Output<BuildEnvironmentScopedPermissionsResult> buildEnvironmentScopedPermissionsOutput(
+pulumi.Output<BuildEnvironmentScopedPermissionsResult>
+buildEnvironmentScopedPermissionsOutput(
   BuildEnvironmentScopedPermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildEnvironmentScopedPermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildEnvironmentScopedPermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildEnvironmentScopedPermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildEnvironmentScopedPermissionsResult.fromMap);
 }
 
 /// Builds an `OrganizationRole.permissions` descriptor that grants the supplied scopes only on the named insights account. Pair with `InsightsAccount.insightsAccountId` (or the `getInsightsAccount` data source). The result is directly assignable to `OrganizationRole.permissions`. To combine it with other grants in a single role, pass it to `buildRolePermissions` in `additionalEntries`.
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_build_insights_account_scoped_permissions_args_doc}
 /// [options] Invoke options controlling this call.
-Future<BuildInsightsAccountScopedPermissionsResult> buildInsightsAccountScopedPermissions(
+Future<BuildInsightsAccountScopedPermissionsResult>
+buildInsightsAccountScopedPermissions(
   BuildInsightsAccountScopedPermissionsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -134,15 +144,18 @@ Future<BuildInsightsAccountScopedPermissionsResult> buildInsightsAccountScopedPe
   return BuildInsightsAccountScopedPermissionsResult.fromMap(result);
 }
 
-pulumi.Output<BuildInsightsAccountScopedPermissionsResult> buildInsightsAccountScopedPermissionsOutput(
+pulumi.Output<BuildInsightsAccountScopedPermissionsResult>
+buildInsightsAccountScopedPermissionsOutput(
   BuildInsightsAccountScopedPermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildInsightsAccountScopedPermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildInsightsAccountScopedPermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildInsightsAccountScopedPermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildInsightsAccountScopedPermissionsResult.fromMap);
 }
 
 /// Builds a complete `OrganizationRole.permissions` descriptor from organization-level access and rules for stacks, environments, and cloud accounts (Discovery; `InsightsAccount` in the API and this provider), the same model as the role editor in the Pulumi Cloud console. Each rule grants scopes on every entity of its type, on one specific entity, or on entities matching tag conditions. Each rule list accepts only scopes for its own entity type. The result is directly assignable to `OrganizationRole.permissions`.
@@ -165,11 +178,13 @@ pulumi.Output<BuildRolePermissionsResult> buildRolePermissionsOutput(
   BuildRolePermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildRolePermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildRolePermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildRolePermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildRolePermissionsResult.fromMap);
 }
 
 /// Builds a policy group's stack match rule from tag rules, without writing Pulumi Cloud's expression format by hand. Use the result as a policy group's `stackMatchRule`. Pulumi Cloud adds the stacks the rule matches to the group, alongside the stacks added individually, and keeps membership up to date as stack tags change. Match rules are a preview feature of Pulumi Cloud.
@@ -192,11 +207,13 @@ pulumi.Output<BuildStackMatchRuleResult> buildStackMatchRuleOutput(
   BuildStackMatchRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildStackMatchRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildStackMatchRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildStackMatchRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildStackMatchRuleResult.fromMap);
 }
 
 /// Builds an `OrganizationRole.permissions` descriptor that grants the supplied scopes only on the named stack. The `stackId` is the stack's opaque Pulumi Cloud identifier — distinct from the `organization/project/stack` triple. The result is directly assignable to `OrganizationRole.permissions`. To combine it with other grants in a single role, pass it to `buildRolePermissions` in `additionalEntries`.
@@ -215,21 +232,23 @@ Future<BuildStackScopedPermissionsResult> buildStackScopedPermissions(
   return BuildStackScopedPermissionsResult.fromMap(result);
 }
 
-pulumi.Output<BuildStackScopedPermissionsResult> buildStackScopedPermissionsOutput(
+pulumi.Output<BuildStackScopedPermissionsResult>
+buildStackScopedPermissionsOutput(
   BuildStackScopedPermissionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:buildStackScopedPermissions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(BuildStackScopedPermissionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:buildStackScopedPermissions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(BuildStackScopedPermissionsResult.fromMap);
 }
 
 /// Returns the Pulumi Cloud user that the provider's access token belongs to. Useful for seeding a newly-created `Team` with the creator as a member, since Pulumi Cloud auto-adds the creator. Omitting this user from the team will result in a refresh drift.
 /// [options] Invoke options controlling this call.
-Future<GetCurrentUserResult> getCurrentUser(
-  {
+Future<GetCurrentUserResult> getCurrentUser({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -241,15 +260,16 @@ Future<GetCurrentUserResult> getCurrentUser(
   return GetCurrentUserResult.fromMap(result);
 }
 
-pulumi.Output<GetCurrentUserResult> getCurrentUserOutput(
-  {
+pulumi.Output<GetCurrentUserResult> getCurrentUserOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getCurrentUser',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetCurrentUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getCurrentUser',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetCurrentUserResult.fromMap);
 }
 
 /// Looks up an existing ESC environment by name and returns its UUID. Use this to scope a custom RBAC role to a specific environment — pass the returned UUID as the `id` of an `environmentRules` entry in `buildRolePermissions`. Errors when the environment is not found.
@@ -272,11 +292,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Get details about a specific Insights account.
@@ -299,11 +321,13 @@ pulumi.Output<GetInsightsAccountResult> getInsightsAccountOutput(
   GetInsightsAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getInsightsAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInsightsAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getInsightsAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInsightsAccountResult.fromMap);
 }
 
 /// Get a list of all Insights accounts for an organization.
@@ -326,11 +350,13 @@ pulumi.Output<GetInsightsAccountsResult> getInsightsAccountsOutput(
   GetInsightsAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getInsightsAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInsightsAccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getInsightsAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInsightsAccountsResult.fromMap);
 }
 
 /// Looks up a single member of a Pulumi Cloud organization by username (the backing identity-provider login, e.g. GitHub login). Returns an error when the member is not found.
@@ -353,11 +379,13 @@ pulumi.Output<GetOrganizationMemberResult> getOrganizationMemberOutput(
   GetOrganizationMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getOrganizationMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getOrganizationMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationMemberResult.fromMap);
 }
 
 /// Lists all members of a Pulumi Cloud organization, including their role assignments. Merges Pulumi Cloud's identity-provider roster (paginated; includes users who haven't signed in to Pulumi yet) with the seat-count roster, deduped by username, so SAML- and non-SAML-provisioned members both appear regardless of which roster they're tracked in.
@@ -380,11 +408,13 @@ pulumi.Output<GetOrganizationMembersResult> getOrganizationMembersOutput(
   GetOrganizationMembersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getOrganizationMembers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationMembersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getOrganizationMembers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationMembersResult.fromMap);
 }
 
 /// Looks up a role in a Pulumi Cloud organization by the name shown in the Pulumi Cloud console. Finds both built-in and custom roles. Use the returned `roleId` for inputs that take a role ID, such as `TeamRoleAssignment.roleId` and `OrganizationMember.roleId`, instead of hardcoding the ID. Returns an error when no role has the given name.
@@ -656,11 +686,13 @@ pulumi.Output<GetOrganizationRoleResult> getOrganizationRoleOutput(
   GetOrganizationRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getOrganizationRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getOrganizationRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationRoleResult.fromMap);
 }
 
 /// Lists the permission scopes available for custom roles in an organization. Use this to discover valid scope names before setting `OrganizationRole.permissions`. The catalogue is flattened into a single list with resource type and group context, sorted deterministically.
@@ -683,11 +715,13 @@ pulumi.Output<GetOrganizationRoleScopesResult> getOrganizationRoleScopesOutput(
   GetOrganizationRoleScopesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getOrganizationRoleScopes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationRoleScopesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getOrganizationRoleScopes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationRoleScopesResult.fromMap);
 }
 
 /// Lists the roles in a Pulumi Cloud organization, including both built-in and custom roles, sorted by name. To look up a single role by the name shown in the Pulumi Cloud console, use `getOrganizationRole`.
@@ -818,11 +852,13 @@ pulumi.Output<GetOrganizationRolesResult> getOrganizationRolesOutput(
   GetOrganizationRolesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getOrganizationRoles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationRolesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getOrganizationRoles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationRolesResult.fromMap);
 }
 
 /// Get details about a specific version of a policy pack.
@@ -845,11 +881,13 @@ pulumi.Output<GetPolicyPackResult> getPolicyPackOutput(
   GetPolicyPackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getPolicyPack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyPackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getPolicyPack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyPackResult.fromMap);
 }
 
 /// Get a list of all policy packs for an organization.
@@ -872,11 +910,13 @@ pulumi.Output<GetPolicyPacksResult> getPolicyPacksOutput(
   GetPolicyPacksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getPolicyPacks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyPacksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getPolicyPacks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyPacksResult.fromMap);
 }
 
 /// Looks up an existing stack in Pulumi Cloud. Use its `stackId` to scope role permissions to the stack with an `id` entity rule in `buildRolePermissions`.
@@ -899,9 +939,11 @@ pulumi.Output<GetStackResult> getStackOutput(
   GetStackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumiservice:index:getStack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumiservice:index:getStack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStackResult.fromMap);
 }

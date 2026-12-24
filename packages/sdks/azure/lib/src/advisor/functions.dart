@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_recommendations_args.dart';
 import 'get_recommendations_result.dart';
 
@@ -176,9 +177,11 @@ pulumi.Output<GetRecommendationsResult> getRecommendationsOutput(
   GetRecommendationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:advisor/getRecommendations:getRecommendations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecommendationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:advisor/getRecommendations:getRecommendations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecommendationsResult.fromMap);
 }

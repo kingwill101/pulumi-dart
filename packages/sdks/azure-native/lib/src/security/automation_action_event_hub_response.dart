@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The target Event Hub to which event data will be exported. To learn more about Microsoft Defender for Cloud continuous export capabilities, visit https://aka.ms/ASCExportLearnMore
-class AutomationActionEventHubResponse {
+class const AutomationActionEventHubResponse({
   /// Enum. Indicates the action type.
   /// Expected value is 'EventHub'.
-  final pulumi.Input<String> actionType;
+  required final pulumi.Input<String> actionType,
+
   /// The target Event Hub connection string (it will not be included in any response).
-  final pulumi.Input<String?>? connectionString;
+  final pulumi.Input<String?>? connectionString,
+
   /// The target Event Hub Azure Resource ID.
-  final pulumi.Input<String?>? eventHubResourceId;
+  final pulumi.Input<String?>? eventHubResourceId,
+
   /// Indicates whether the trusted service is enabled or not.
-  final pulumi.Input<bool?>? isTrustedServiceEnabled;
+  final pulumi.Input<bool?>? isTrustedServiceEnabled,
+
   /// The target Event Hub SAS policy name.
-  final pulumi.Input<String> sasPolicyName;
-
-  /// Creates a new [AutomationActionEventHubResponse].
-  /// [actionType] Enum. Indicates the action type.
-  /// [connectionString] The target Event Hub connection string (it will not be included in any response).
-  /// [eventHubResourceId] The target Event Hub Azure Resource ID.
-  /// [isTrustedServiceEnabled] Indicates whether the trusted service is enabled or not.
-  /// [sasPolicyName] The target Event Hub SAS policy name.
-  const AutomationActionEventHubResponse({
-    required this.actionType,
-    this.connectionString,
-    this.eventHubResourceId,
-    this.isTrustedServiceEnabled,
-    required this.sasPolicyName,
-  });
-
+  required final pulumi.Input<String> sasPolicyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionType': actionType,
@@ -40,13 +30,25 @@ class AutomationActionEventHubResponse {
     };
   }
 
-  factory AutomationActionEventHubResponse.fromMap(Map<String, dynamic> map) {
-    return AutomationActionEventHubResponse(
-      actionType: pulumi.Input.fromValue(map['actionType'] as String),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventHubResourceId: (() { final guardedValue = map['eventHubResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isTrustedServiceEnabled: (() { final guardedValue = map['isTrustedServiceEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sasPolicyName: pulumi.Input.fromValue(map['sasPolicyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeInput(map['actionType'], pulumi.decodeString),
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      eventHubResourceId: pulumi.decodeOptionalInput(
+        map['eventHubResourceId'],
+        pulumi.decodeString,
+      ),
+      isTrustedServiceEnabled: pulumi.decodeOptionalInput(
+        map['isTrustedServiceEnabled'],
+        pulumi.decodeBool,
+      ),
+      sasPolicyName: pulumi.decodeInput(
+        map['sasPolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

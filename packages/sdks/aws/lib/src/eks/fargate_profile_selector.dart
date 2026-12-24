@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FargateProfileSelector {
+class const FargateProfileSelector({
   /// Key-value map of Kubernetes labels for selection.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Kubernetes namespace for selection.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> namespace;
-
-  /// Creates a new [FargateProfileSelector].
-  /// [labels] Key-value map of Kubernetes labels for selection.
-  /// [namespace] Kubernetes namespace for selection.
-  const FargateProfileSelector({
-    this.labels,
-    required this.namespace,
-  });
-
+  required final pulumi.Input<String> namespace,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'labels': ?labels,
-      'namespace': namespace,
-    };
+    return <String, dynamic>{'labels': ?labels, 'namespace': namespace};
   }
 
-  factory FargateProfileSelector.fromMap(Map<String, dynamic> map) {
-    return FargateProfileSelector(
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
     );
   }
 }

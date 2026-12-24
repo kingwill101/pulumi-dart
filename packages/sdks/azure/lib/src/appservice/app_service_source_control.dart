@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppServiceSourceControl {
+class const AppServiceSourceControl({
   /// The branch of the remote repository to use. Defaults to 'master'.
-  final pulumi.Input<String?>? branch;
+  final pulumi.Input<String?>? branch,
+
   /// Limits to manual integration. Defaults to `false` if not specified.
-  final pulumi.Input<bool?>? manualIntegration;
+  final pulumi.Input<bool?>? manualIntegration,
+
   /// The URL of the source code repository.
-  final pulumi.Input<String?>? repoUrl;
+  final pulumi.Input<String?>? repoUrl,
+
   /// Enable roll-back for the repository. Defaults to `false` if not specified.
-  final pulumi.Input<bool?>? rollbackEnabled;
+  final pulumi.Input<bool?>? rollbackEnabled,
+
   /// Use Mercurial if `true`, otherwise uses Git.
-  final pulumi.Input<bool?>? useMercurial;
-
-  /// Creates a new [AppServiceSourceControl].
-  /// [branch] The branch of the remote repository to use. Defaults to 'master'.
-  /// [manualIntegration] Limits to manual integration. Defaults to `false` if not specified.
-  /// [repoUrl] The URL of the source code repository.
-  /// [rollbackEnabled] Enable roll-back for the repository. Defaults to `false` if not specified.
-  /// [useMercurial] Use Mercurial if `true`, otherwise uses Git.
-  const AppServiceSourceControl({
-    this.branch,
-    this.manualIntegration,
-    this.repoUrl,
-    this.rollbackEnabled,
-    this.useMercurial,
-  });
-
+  final pulumi.Input<bool?>? useMercurial,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branch': ?branch,
@@ -38,13 +28,22 @@ class AppServiceSourceControl {
     };
   }
 
-  factory AppServiceSourceControl.fromMap(Map<String, dynamic> map) {
-    return AppServiceSourceControl(
-      branch: (() { final guardedValue = map['branch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      manualIntegration: (() { final guardedValue = map['manualIntegration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      repoUrl: (() { final guardedValue = map['repoUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rollbackEnabled: (() { final guardedValue = map['rollbackEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      useMercurial: (() { final guardedValue = map['useMercurial']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branch: pulumi.decodeOptionalInput(map['branch'], pulumi.decodeString),
+      manualIntegration: pulumi.decodeOptionalInput(
+        map['manualIntegration'],
+        pulumi.decodeBool,
+      ),
+      repoUrl: pulumi.decodeOptionalInput(map['repoUrl'], pulumi.decodeString),
+      rollbackEnabled: pulumi.decodeOptionalInput(
+        map['rollbackEnabled'],
+        pulumi.decodeBool,
+      ),
+      useMercurial: pulumi.decodeOptionalInput(
+        map['useMercurial'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

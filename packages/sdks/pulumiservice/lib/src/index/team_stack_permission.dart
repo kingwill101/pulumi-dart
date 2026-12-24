@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'team_stack_permission_args.dart';
 import 'team_stack_permission_scope.dart';
 
@@ -14,12 +15,16 @@ import 'team_stack_permission_scope.dart';
 class TeamStackPermission extends pulumi.CustomResource {
   /// The organization or the personal account name of the stack.
   late final pulumi.Output<String> organization;
+
   /// Sets the permission level that this team will be granted to the stack.
   late final pulumi.Output<TeamStackPermissionScope> permission;
+
   /// The project name for this stack.
   late final pulumi.Output<String> project;
+
   /// The name of the stack that the team will be granted permissions to.
   late final pulumi.Output<String> stack;
+
   /// The name of the team to grant this stack permissions to. This is not the display name.
   late final pulumi.Output<String> team;
 
@@ -32,13 +37,25 @@ class TeamStackPermission extends pulumi.CustomResource {
     TeamStackPermissionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:TeamStackPermission',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['organization', 'permission', 'project', 'stack', 'team']).merge(options),
-        ) {
+         'pulumiservice:index:TeamStackPermission',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: [
+             'organization',
+             'permission',
+             'project',
+             'stack',
+             'team',
+           ],
+         ).merge(options),
+       ) {
     organization = registerOutput<String>('organization');
-    permission = registerOutput<TeamStackPermissionScope>('permission', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamStackPermissionScope.fromValue(guardedValue as int); });
+    permission = registerOutput<TeamStackPermissionScope>(
+      'permission',
+      decoder: (raw) =>
+          pulumi.decodeEnumOptional(raw, TeamStackPermissionScope.fromValue),
+    );
     project = registerOutput<String>('project');
     stack = registerOutput<String>('stack');
     team = registerOutput<String>('team');
@@ -54,7 +71,11 @@ class TeamStackPermission extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     organization = registerOutput<String>('organization');
-    permission = registerOutput<TeamStackPermissionScope>('permission', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamStackPermissionScope.fromValue(guardedValue as int); });
+    permission = registerOutput<TeamStackPermissionScope>(
+      'permission',
+      decoder: (raw) =>
+          pulumi.decodeEnumOptional(raw, TeamStackPermissionScope.fromValue),
+    );
     project = registerOutput<String>('project');
     stack = registerOutput<String>('stack');
     team = registerOutput<String>('team');

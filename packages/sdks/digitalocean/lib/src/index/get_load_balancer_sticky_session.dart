@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerStickySession {
+class const GetLoadBalancerStickySession({
   /// the name of the cookie sent to the client
-  final pulumi.Input<String> cookieName;
+  required final pulumi.Input<String> cookieName,
+
   /// the number of seconds until the cookie set by the Load Balancer expires
-  final pulumi.Input<int> cookieTtlSeconds;
+  required final pulumi.Input<int> cookieTtlSeconds,
+
   /// how and if requests from a client will be persistently served by the same backend droplet
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetLoadBalancerStickySession].
-  /// [cookieName] the name of the cookie sent to the client
-  /// [cookieTtlSeconds] the number of seconds until the cookie set by the Load Balancer expires
-  /// [type] how and if requests from a client will be persistently served by the same backend droplet
-  const GetLoadBalancerStickySession({
-    required this.cookieName,
-    required this.cookieTtlSeconds,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cookieName': cookieName,
@@ -28,11 +20,14 @@ class GetLoadBalancerStickySession {
     };
   }
 
-  factory GetLoadBalancerStickySession.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerStickySession(
-      cookieName: pulumi.Input.fromValue(map['cookieName'] as String),
-      cookieTtlSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cookieTtlSeconds'])),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cookieName: pulumi.decodeInput(map['cookieName'], pulumi.decodeString),
+      cookieTtlSeconds: pulumi.decodeInput(
+        map['cookieTtlSeconds'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

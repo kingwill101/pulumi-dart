@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccountDnsSettingsInternalView.
 /// {@endtemplate}
 /// {@macro pulumi_index_account_dns_settings_internal_view_account_dns_settings_internal_view_args_doc}
-class AccountDnsSettingsInternalViewArgs {
+class const AccountDnsSettingsInternalViewArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The name of the view.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The list of zones linked to this view.
-  final pulumi.Input<List<String>> zones;
-
-  /// Creates a new [AccountDnsSettingsInternalViewArgs].
-  /// [accountId] Identifier.
-  /// [name] The name of the view.
-  /// [zones] The list of zones linked to this view.
-  const AccountDnsSettingsInternalViewArgs({
-    required this.accountId,
-    required this.name,
-    required this.zones,
-  });
-
+  required final pulumi.Input<List<String>> zones,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -32,11 +24,14 @@ class AccountDnsSettingsInternalViewArgs {
     };
   }
 
-  factory AccountDnsSettingsInternalViewArgs.fromMap(Map<String, dynamic> map) {
-    return AccountDnsSettingsInternalViewArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      zones: pulumi.Input.fromValue((map['zones'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      zones: pulumi.decodeInput(
+        map['zones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

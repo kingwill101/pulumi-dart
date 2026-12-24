@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replica_external_key_args.dart';
 import 'replica_external_key_state.dart';
 
@@ -202,34 +203,49 @@ import 'replica_external_key_state.dart';
 class ReplicaExternalKey extends pulumi.CustomResource {
   /// ARN of the replica key. The key ARNs of related multi-Region keys differ only in the Region value.
   late final pulumi.Output<String> arn;
+
   /// Whether to bypass the key policy lockout safety check. Setting this value to true increases the risk that the KMS key becomes unmanageable. Do not set this value to true indiscriminately. For more information, refer to the scenario in the [Default Key Policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default-allow-root-enable-iam) section in the _AWS KMS Developer Guide_. The default value is `false`.
   late final pulumi.Output<bool?> bypassPolicyLockoutSafetyCheck;
+
   /// Waiting period, specified in number of days. After the waiting period ends, AWS KMS deletes the KMS key. If you specify a value, it must be between `7` and `30`, inclusive. If you do not specify a value, it defaults to `30`.
   late final pulumi.Output<int?> deletionWindowInDays;
+
   /// Description of the KMS key.
   late final pulumi.Output<String?> description;
+
   /// Whether the replica key is enabled. Disabled KMS keys cannot be used in cryptographic operations. Keys pending import can only be `false`. Imported keys default to `true` unless expired.
   late final pulumi.Output<bool> enabled;
+
   /// Whether the key material expires. Empty when pending key material import, otherwise `KEY_MATERIAL_EXPIRES` or `KEY_MATERIAL_DOES_NOT_EXPIRE`.
   late final pulumi.Output<String> expirationModel;
+
   /// Key ID of the replica key. Related multi-Region keys have the same key ID.
   late final pulumi.Output<String> keyId;
+
   /// Base64 encoded 256-bit symmetric encryption key material to import. The KMS key is permanently associated with this key material. The same key material can be [reimported](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html#reimport-key-material), but you cannot import different key material.
   late final pulumi.Output<String?> keyMaterialBase64;
+
   /// State of the replica key.
   late final pulumi.Output<String> keyState;
+
   /// [Cryptographic operations](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#cryptographic-operations) for which you can use the KMS key. This is a shared property of multi-Region keys.
   late final pulumi.Output<String> keyUsage;
+
   /// Key policy to attach to the KMS key. If you do not specify a key policy, AWS KMS attaches the [default key policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default) to the KMS key.
   late final pulumi.Output<String> policy;
+
   /// ARN of the multi-Region primary key to replicate. The primary key must be in a different AWS Region of the same AWS Partition. You can create only one replica of a given primary key in each AWS Region.
   late final pulumi.Output<String> primaryKeyArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the replica key. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Time at which the imported key material expires. When the key material expires, AWS KMS deletes the key material and the key becomes unusable. If not specified, key material does not expire. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
   late final pulumi.Output<String?> validTo;
 
@@ -242,27 +258,44 @@ class ReplicaExternalKey extends pulumi.CustomResource {
     ReplicaExternalKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/replicaExternalKey:ReplicaExternalKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['keyMaterialBase64'],
-        ) {
+         'aws:kms/replicaExternalKey:ReplicaExternalKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['keyMaterialBase64'],
+       ) {
     arn = registerOutput<String>('arn');
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     deletionWindowInDays = registerOutput<int?>('deletionWindowInDays');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     expirationModel = registerOutput<String>('expirationModel');
     keyId = registerOutput<String>('keyId');
-    keyMaterialBase64 = registerOutput<String?>('keyMaterialBase64', isSecret: true);
+    keyMaterialBase64 = registerOutput<String?>(
+      'keyMaterialBase64',
+      isSecret: true,
+    );
     keyState = registerOutput<String>('keyState');
     keyUsage = registerOutput<String>('keyUsage');
     policy = registerOutput<String>('policy');
     primaryKeyArn = registerOutput<String>('primaryKeyArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     validTo = registerOutput<String?>('validTo');
   }
 
@@ -285,26 +318,43 @@ class ReplicaExternalKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/replicaExternalKey:ReplicaExternalKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kms/replicaExternalKey:ReplicaExternalKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     deletionWindowInDays = registerOutput<int?>('deletionWindowInDays');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     expirationModel = registerOutput<String>('expirationModel');
     keyId = registerOutput<String>('keyId');
-    keyMaterialBase64 = registerOutput<String?>('keyMaterialBase64', isSecret: true);
+    keyMaterialBase64 = registerOutput<String?>(
+      'keyMaterialBase64',
+      isSecret: true,
+    );
     keyState = registerOutput<String>('keyState');
     keyUsage = registerOutput<String>('keyUsage');
     policy = registerOutput<String>('policy');
     primaryKeyArn = registerOutput<String>('primaryKeyArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     validTo = registerOutput<String?>('validTo');
   }
 
@@ -315,24 +365,41 @@ class ReplicaExternalKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['keyMaterialBase64'],
+        additionalSecretOutputs: const ['keyMaterialBase64'],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool?>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     deletionWindowInDays = registerOutput<int?>('deletionWindowInDays');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     expirationModel = registerOutput<String>('expirationModel');
     keyId = registerOutput<String>('keyId');
-    keyMaterialBase64 = registerOutput<String?>('keyMaterialBase64', isSecret: true);
+    keyMaterialBase64 = registerOutput<String?>(
+      'keyMaterialBase64',
+      isSecret: true,
+    );
     keyState = registerOutput<String>('keyState');
     keyUsage = registerOutput<String>('keyUsage');
     policy = registerOutput<String>('policy');
     primaryKeyArn = registerOutput<String>('primaryKeyArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     validTo = registerOutput<String?>('validTo');
   }
 }

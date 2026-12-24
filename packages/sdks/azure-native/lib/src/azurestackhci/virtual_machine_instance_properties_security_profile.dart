@@ -1,40 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_instance_properties_security_profile_uefi_settings.dart';
 
 /// SecurityProfile - Specifies the security settings for the virtual machine instance.
 class VirtualMachineInstancePropertiesSecurityProfile {
   /// Enable TPM flag
   final pulumi.Input<bool?>? enableTPM;
+
   /// Specifies the SecurityType of the virtual machine. EnableTPM and SecureBootEnabled must be set to true for SecurityType to function.
   final pulumi.Input<dynamic>? securityType;
+
   /// Uefi settings of the virtual machine instance
-  final pulumi.Input<VirtualMachineInstancePropertiesSecurityProfileUefiSettings?>? uefiSettings;
+  final pulumi.Input<
+    VirtualMachineInstancePropertiesSecurityProfileUefiSettings?
+  >?
+  uefiSettings;
 
   /// Creates a new [VirtualMachineInstancePropertiesSecurityProfile].
   /// [enableTPM] Enable TPM flag
   /// [securityType] Specifies the SecurityType of the virtual machine. EnableTPM and SecureBootEnabled must be set to true for SecurityType to function.
   /// [uefiSettings] Uefi settings of the virtual machine instance
-  VirtualMachineInstancePropertiesSecurityProfile({
-    pulumi.Input<bool?>? enableTPM,
-    this.securityType,
-    this.uefiSettings,
-  }) : enableTPM = enableTPM ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool?>? enableTPM, this.securityType, this.uefiSettings})
+    : enableTPM = enableTPM ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableTPM': ?enableTPM,
       'securityType': ?securityType,
-      'uefiSettings': ?pulumi.Input.mapOptionalInputValue<VirtualMachineInstancePropertiesSecurityProfileUefiSettings, Map<String, dynamic>>(uefiSettings, (value) => value.toMap()),
+      'uefiSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualMachineInstancePropertiesSecurityProfileUefiSettings,
+            Map<String, dynamic>
+          >(uefiSettings, (value) => value.toMap()),
     };
   }
 
-  factory VirtualMachineInstancePropertiesSecurityProfile.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineInstancePropertiesSecurityProfile(
-      enableTPM: (() { final guardedValue = map['enableTPM']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      securityType: (() { final guardedValue = map['securityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      uefiSettings: (() { final guardedValue = map['uefiSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualMachineInstancePropertiesSecurityProfileUefiSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableTPM: pulumi.decodeOptionalInput(
+        map['enableTPM'],
+        pulumi.decodeBool,
+      ),
+      securityType: pulumi.decodeOptionalInput(
+        map['securityType'],
+        (value) => value,
+      ),
+      uefiSettings: pulumi.decodeOptionalObjectInput(
+        map['uefiSettings'],
+        VirtualMachineInstancePropertiesSecurityProfileUefiSettings.fromMap,
+      ),
     );
   }
 }

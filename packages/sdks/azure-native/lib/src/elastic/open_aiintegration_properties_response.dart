@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Open AI Integration details.
-class OpenAIIntegrationPropertiesResponse {
+class const OpenAIIntegrationPropertiesResponse({
   /// Value of API key for Open AI resource
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Last Update Timestamp for key updation
-  final pulumi.Input<String> lastRefreshAt;
+  required final pulumi.Input<String> lastRefreshAt,
+
   /// The API endpoint for Open AI resource
-  final pulumi.Input<String?>? openAIResourceEndpoint;
+  final pulumi.Input<String?>? openAIResourceEndpoint,
+
   /// The resource name of Open AI resource
-  final pulumi.Input<String?>? openAIResourceId;
-
-  /// Creates a new [OpenAIIntegrationPropertiesResponse].
-  /// [key] Value of API key for Open AI resource
-  /// [lastRefreshAt] Last Update Timestamp for key updation
-  /// [openAIResourceEndpoint] The API endpoint for Open AI resource
-  /// [openAIResourceId] The resource name of Open AI resource
-  const OpenAIIntegrationPropertiesResponse({
-    this.key,
-    required this.lastRefreshAt,
-    this.openAIResourceEndpoint,
-    this.openAIResourceId,
-  });
-
+  final pulumi.Input<String?>? openAIResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -34,12 +25,21 @@ class OpenAIIntegrationPropertiesResponse {
     };
   }
 
-  factory OpenAIIntegrationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return OpenAIIntegrationPropertiesResponse(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastRefreshAt: pulumi.Input.fromValue(map['lastRefreshAt'] as String),
-      openAIResourceEndpoint: (() { final guardedValue = map['openAIResourceEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openAIResourceId: (() { final guardedValue = map['openAIResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      lastRefreshAt: pulumi.decodeInput(
+        map['lastRefreshAt'],
+        pulumi.decodeString,
+      ),
+      openAIResourceEndpoint: pulumi.decodeOptionalInput(
+        map['openAIResourceEndpoint'],
+        pulumi.decodeString,
+      ),
+      openAIResourceId: pulumi.decodeOptionalInput(
+        map['openAIResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

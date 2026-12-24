@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property streamExceptionPolicy
-enum StatefulEngineOptionsStreamExceptionPolicy implements pulumi.PulumiEnum<String> {
+enum StatefulEngineOptionsStreamExceptionPolicy(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   cONTINUE("CONTINUE"),
   dROP("DROP"),
   rEJECT("REJECT");
 
-  const StatefulEngineOptionsStreamExceptionPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StatefulEngineOptionsStreamExceptionPolicy fromValue(String value) {
-    for (final item in StatefulEngineOptionsStreamExceptionPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StatefulEngineOptionsStreamExceptionPolicy value: $value');
-  }
+  static StatefulEngineOptionsStreamExceptionPolicy fromValue(String value) =>
+      switch (value) {
+        "CONTINUE" => .cONTINUE,
+        "DROP" => .dROP,
+        "REJECT" => .rEJECT,
+        _ => throw ArgumentError(
+          'Unknown StatefulEngineOptionsStreamExceptionPolicy value: $value',
+        ),
+      };
 }

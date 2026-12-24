@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings to use an existing storage account. Valid storage account kinds are: Storage, StorageV2 and FileStorage
-class StorageAccountConfigurationResponse {
+class const StorageAccountConfigurationResponse({
   /// The storage account access key.
-  final pulumi.Input<String?>? storageAccountKey;
+  final pulumi.Input<String?>? storageAccountKey,
+
   /// The storage account name.
-  final pulumi.Input<String?>? storageAccountName;
-
-  /// Creates a new [StorageAccountConfigurationResponse].
-  /// [storageAccountKey] The storage account access key.
-  /// [storageAccountName] The storage account name.
-  const StorageAccountConfigurationResponse({
-    this.storageAccountKey,
-    this.storageAccountName,
-  });
-
+  final pulumi.Input<String?>? storageAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'storageAccountKey': ?storageAccountKey,
@@ -24,10 +17,16 @@ class StorageAccountConfigurationResponse {
     };
   }
 
-  factory StorageAccountConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return StorageAccountConfigurationResponse(
-      storageAccountKey: (() { final guardedValue = map['storageAccountKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountName: (() { final guardedValue = map['storageAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      storageAccountKey: pulumi.decodeOptionalInput(
+        map['storageAccountKey'],
+        pulumi.decodeString,
+      ),
+      storageAccountName: pulumi.decodeOptionalInput(
+        map['storageAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

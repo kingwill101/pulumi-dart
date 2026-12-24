@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of Firewall policy.
-class FirewallPolicySku {
+class const FirewallPolicySku({
   /// Tier of Firewall Policy.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [FirewallPolicySku].
-  /// [tier] Tier of Firewall Policy.
-  const FirewallPolicySku({
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'tier': ?tier};
   }
 
-  factory FirewallPolicySku.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicySku(
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

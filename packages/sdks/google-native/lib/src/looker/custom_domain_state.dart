@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Domain state.
-enum CustomDomainState implements pulumi.PulumiEnum<String> {
+enum CustomDomainState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   customDomainStateUnspecified("CUSTOM_DOMAIN_STATE_UNSPECIFIED"),
   unverified("UNVERIFIED"),
   verified("VERIFIED"),
@@ -10,16 +11,14 @@ enum CustomDomainState implements pulumi.PulumiEnum<String> {
   unavailable("UNAVAILABLE"),
   unknown("UNKNOWN");
 
-  const CustomDomainState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CustomDomainState fromValue(String value) {
-    for (final item in CustomDomainState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CustomDomainState value: $value');
-  }
+  static CustomDomainState fromValue(String value) => switch (value) {
+    "CUSTOM_DOMAIN_STATE_UNSPECIFIED" => .customDomainStateUnspecified,
+    "UNVERIFIED" => .unverified,
+    "VERIFIED" => .verified,
+    "MODIFYING" => .modifying,
+    "AVAILABLE" => .available,
+    "UNAVAILABLE" => .unavailable,
+    "UNKNOWN" => .unknown,
+    _ => throw ArgumentError('Unknown CustomDomainState value: $value'),
+  };
 }

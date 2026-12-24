@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A streaming job.
-class ClusterJobResponse {
+class const ClusterJobResponse({
   /// Resource ID of the streaming job.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The current execution state of the streaming job.
-  final pulumi.Input<String> jobState;
+  required final pulumi.Input<String> jobState,
+
   /// The number of streaming units that are used by the streaming job.
-  final pulumi.Input<int> streamingUnits;
-
-  /// Creates a new [ClusterJobResponse].
-  /// [id] Resource ID of the streaming job.
-  /// [jobState] The current execution state of the streaming job.
-  /// [streamingUnits] The number of streaming units that are used by the streaming job.
-  const ClusterJobResponse({
-    required this.id,
-    required this.jobState,
-    required this.streamingUnits,
-  });
-
+  required final pulumi.Input<int> streamingUnits,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -29,11 +21,14 @@ class ClusterJobResponse {
     };
   }
 
-  factory ClusterJobResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterJobResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      jobState: pulumi.Input.fromValue(map['jobState'] as String),
-      streamingUnits: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['streamingUnits'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      jobState: pulumi.decodeInput(map['jobState'], pulumi.decodeString),
+      streamingUnits: pulumi.decodeInput(
+        map['streamingUnits'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_logging_configuration_args.dart';
 import 'web_acl_logging_configuration_logging_filter.dart';
 import 'web_acl_logging_configuration_redacted_field.dart';
@@ -510,12 +511,18 @@ import 'web_acl_logging_configuration_state.dart';
 class WebAclLoggingConfiguration extends pulumi.CustomResource {
   /// Configuration block that allows you to associate Amazon Kinesis Data Firehose, CloudWatch Log log group, or S3 bucket ARNs with the web ACL. **Note:** data firehose, log group, or bucket name **must** be prefixed with `aws-waf-logs-`, e.g. `aws-waf-logs-example-firehose`, `aws-waf-logs-example-log-group`, or `aws-waf-logs-example-bucket`.
   late final pulumi.Output<List<String>> logDestinationConfigs;
+
   /// Configuration block that specifies which web requests are kept in the logs and which are dropped. It allows filtering based on the rule action and the web request labels applied by matching rules during web ACL evaluation. For more details, refer to the `loggingFilter` Block section below.
-  late final pulumi.Output<WebAclLoggingConfigurationLoggingFilter?> loggingFilter;
+  late final pulumi.Output<WebAclLoggingConfigurationLoggingFilter?>
+  loggingFilter;
+
   /// Configuration for parts of the request that you want to keep out of the logs. Up to 100 `redactedFields` blocks are supported. See `redactedFields` Block below for more details.
-  late final pulumi.Output<List<WebAclLoggingConfigurationRedactedField>?> redactedFields;
+  late final pulumi.Output<List<WebAclLoggingConfigurationRedactedField>?>
+  redactedFields;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the web ACL that you want to associate with `logDestinationConfigs`.
   late final pulumi.Output<String> resourceArn;
 
@@ -528,14 +535,36 @@ class WebAclLoggingConfiguration extends pulumi.CustomResource {
     WebAclLoggingConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclLoggingConfiguration:WebAclLoggingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    logDestinationConfigs = registerOutput<List<String>>('logDestinationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loggingFilter = registerOutput<WebAclLoggingConfigurationLoggingFilter?>('loggingFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclLoggingConfigurationLoggingFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redactedFields = registerOutput<List<WebAclLoggingConfigurationRedactedField>?>('redactedFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclLoggingConfigurationRedactedField>(guardedValue, (value) => WebAclLoggingConfigurationRedactedField.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:wafv2/webAclLoggingConfiguration:WebAclLoggingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    logDestinationConfigs = registerOutput<List<String>>(
+      'logDestinationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loggingFilter = registerOutput<WebAclLoggingConfigurationLoggingFilter?>(
+      'loggingFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAclLoggingConfigurationLoggingFilter.fromMap,
+      ),
+    );
+    redactedFields =
+        registerOutput<List<WebAclLoggingConfigurationRedactedField>?>(
+          'redactedFields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebAclLoggingConfigurationRedactedField.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
   }
@@ -559,14 +588,36 @@ class WebAclLoggingConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclLoggingConfiguration:WebAclLoggingConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    logDestinationConfigs = registerOutput<List<String>>('logDestinationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loggingFilter = registerOutput<WebAclLoggingConfigurationLoggingFilter?>('loggingFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclLoggingConfigurationLoggingFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redactedFields = registerOutput<List<WebAclLoggingConfigurationRedactedField>?>('redactedFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclLoggingConfigurationRedactedField>(guardedValue, (value) => WebAclLoggingConfigurationRedactedField.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:wafv2/webAclLoggingConfiguration:WebAclLoggingConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    logDestinationConfigs = registerOutput<List<String>>(
+      'logDestinationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loggingFilter = registerOutput<WebAclLoggingConfigurationLoggingFilter?>(
+      'loggingFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAclLoggingConfigurationLoggingFilter.fromMap,
+      ),
+    );
+    redactedFields =
+        registerOutput<List<WebAclLoggingConfigurationRedactedField>?>(
+          'redactedFields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebAclLoggingConfigurationRedactedField.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
   }
@@ -580,9 +631,31 @@ class WebAclLoggingConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    logDestinationConfigs = registerOutput<List<String>>('logDestinationConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loggingFilter = registerOutput<WebAclLoggingConfigurationLoggingFilter?>('loggingFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclLoggingConfigurationLoggingFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redactedFields = registerOutput<List<WebAclLoggingConfigurationRedactedField>?>('redactedFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclLoggingConfigurationRedactedField>(guardedValue, (value) => WebAclLoggingConfigurationRedactedField.fromMap((value as Map).cast<String, dynamic>())); });
+    logDestinationConfigs = registerOutput<List<String>>(
+      'logDestinationConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loggingFilter = registerOutput<WebAclLoggingConfigurationLoggingFilter?>(
+      'loggingFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WebAclLoggingConfigurationLoggingFilter.fromMap,
+      ),
+    );
+    redactedFields =
+        registerOutput<List<WebAclLoggingConfigurationRedactedField>?>(
+          'redactedFields',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WebAclLoggingConfigurationRedactedField.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
   }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TargetRun {
+class const TargetRun({
   /// Required. The location where the Cloud Run Service should be located. Format is `projects/{project}/locations/{location}`.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [TargetRun].
-  /// [location] Required. The location where the Cloud Run Service should be located. Format is `projects/{project}/locations/{location}`.
-  const TargetRun({
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-    };
+    return <String, dynamic>{'location': location};
   }
 
-  factory TargetRun.fromMap(Map<String, dynamic> map) {
-    return TargetRun(
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

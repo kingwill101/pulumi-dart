@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceWorkloadIdentityConfig {
+class const GetInstanceWorkloadIdentityConfig({
   /// Identity SPIFFE id.
-  final pulumi.Input<String> identity;
+  required final pulumi.Input<String> identity,
+
   /// Specifies whether identity certificates are enabled.
-  final pulumi.Input<bool> identityCertificateEnabled;
-
-  /// Creates a new [GetInstanceWorkloadIdentityConfig].
-  /// [identity] Identity SPIFFE id.
-  /// [identityCertificateEnabled] Specifies whether identity certificates are enabled.
-  const GetInstanceWorkloadIdentityConfig({
-    required this.identity,
-    required this.identityCertificateEnabled,
-  });
-
+  required final pulumi.Input<bool> identityCertificateEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity': identity,
@@ -23,10 +16,13 @@ class GetInstanceWorkloadIdentityConfig {
     };
   }
 
-  factory GetInstanceWorkloadIdentityConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstanceWorkloadIdentityConfig(
-      identity: pulumi.Input.fromValue(map['identity'] as String),
-      identityCertificateEnabled: pulumi.Input.fromValue(map['identityCertificateEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeInput(map['identity'], pulumi.decodeString),
+      identityCertificateEnabled: pulumi.decodeInput(
+        map['identityCertificateEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

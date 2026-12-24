@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_memcache_get_instance_get_instance_args_doc}
-class GetInstanceArgs {
+class const GetInstanceArgs({
   /// The ID of the memcache instance.
   /// 'memcache_instance_id'
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// (optional)
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// (optional)
   /// The canonical id of the region. If it is not provided, the provider project is used. For example: us-east1.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [name] The ID of the memcache instance.
-  /// [project] (optional)
-  /// [region] (optional)
-  const GetInstanceArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -35,11 +27,11 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

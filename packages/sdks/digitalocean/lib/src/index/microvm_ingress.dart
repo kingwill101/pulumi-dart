@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'microvm_ingress_args.dart';
 import 'microvm_ingress_state.dart';
 
@@ -479,14 +480,19 @@ import 'microvm_ingress_state.dart';
 class MicrovmIngress extends pulumi.CustomResource {
   /// Whether this is the MicroVM's system default URL.
   late final pulumi.Output<bool> default_;
+
   /// The assigned hostname, without a scheme.
   late final pulumi.Output<String> hostname;
+
   /// The ID of the MicroVM to add the URL to. Changing this forces a new URL.
   late final pulumi.Output<String> microvmId;
+
   /// The guest port the URL routes to. Must be one of the MicroVM's `ports`. Defaults to the MicroVM's `httpPort` when omitted. Changing this forces a new URL.
   late final pulumi.Output<int> port;
+
   /// The URL status: `PENDING` or `ACTIVE`.
   late final pulumi.Output<String> status;
+
   /// The stable identifier of the URL (same as `id`).
   late final pulumi.Output<String> urlId;
 
@@ -499,11 +505,11 @@ class MicrovmIngress extends pulumi.CustomResource {
     MicrovmIngressArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/microvmIngress:MicrovmIngress',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/microvmIngress:MicrovmIngress',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     default_ = registerOutput<bool>('default');
     hostname = registerOutput<String>('hostname');
     microvmId = registerOutput<String>('microvmId');
@@ -531,11 +537,11 @@ class MicrovmIngress extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/microvmIngress:MicrovmIngress',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/microvmIngress:MicrovmIngress',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     default_ = registerOutput<bool>('default');
     hostname = registerOutput<String>('hostname');
     microvmId = registerOutput<String>('microvmId');

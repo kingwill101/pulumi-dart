@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepRoute53HealthCheckConfigRecordSet {
+class const PlanWorkflowStepRoute53HealthCheckConfigRecordSet({
   /// Record set identifier.
-  final pulumi.Input<String> recordSetIdentifier;
+  required final pulumi.Input<String> recordSetIdentifier,
+
   /// AWS region.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [PlanWorkflowStepRoute53HealthCheckConfigRecordSet].
-  /// [recordSetIdentifier] Record set identifier.
-  /// [region] AWS region.
-  const PlanWorkflowStepRoute53HealthCheckConfigRecordSet({
-    required this.recordSetIdentifier,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'recordSetIdentifier': recordSetIdentifier,
@@ -23,10 +16,13 @@ class PlanWorkflowStepRoute53HealthCheckConfigRecordSet {
     };
   }
 
-  factory PlanWorkflowStepRoute53HealthCheckConfigRecordSet.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepRoute53HealthCheckConfigRecordSet(
-      recordSetIdentifier: pulumi.Input.fromValue(map['recordSetIdentifier'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recordSetIdentifier: pulumi.decodeInput(
+        map['recordSetIdentifier'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRaiBlocklist.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_rai_blocklist_args_doc}
-class GetRaiBlocklistArgs {
+class const GetRaiBlocklistArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the RaiBlocklist associated with the Cognitive Services Account
-  final pulumi.Input<String> raiBlocklistName;
+  required final pulumi.Input<String> raiBlocklistName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRaiBlocklistArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [raiBlocklistName] The name of the RaiBlocklist associated with the Cognitive Services Account
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRaiBlocklistArgs({
-    required this.accountName,
-    required this.raiBlocklistName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetRaiBlocklistArgs {
     };
   }
 
-  factory GetRaiBlocklistArgs.fromMap(Map<String, dynamic> map) {
-    return GetRaiBlocklistArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      raiBlocklistName: pulumi.Input.fromValue(map['raiBlocklistName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      raiBlocklistName: pulumi.decodeInput(
+        map['raiBlocklistName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

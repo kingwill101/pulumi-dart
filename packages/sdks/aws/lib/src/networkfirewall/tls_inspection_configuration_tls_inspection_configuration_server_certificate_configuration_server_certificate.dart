@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationServerCertificate {
+class const TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationServerCertificate({
   /// ARN of the Certificate Manager SSL/TLS server certificate that's used for inbound SSL/TLS inspection.
-  final pulumi.Input<String?>? resourceArn;
-
-  /// Creates a new [TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationServerCertificate].
-  /// [resourceArn] ARN of the Certificate Manager SSL/TLS server certificate that's used for inbound SSL/TLS inspection.
-  const TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationServerCertificate({
-    this.resourceArn,
-  });
-
+  final pulumi.Input<String?>? resourceArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceArn': ?resourceArn,
-    };
+    return <String, dynamic>{'resourceArn': ?resourceArn};
   }
 
-  factory TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationServerCertificate.fromMap(Map<String, dynamic> map) {
-    return TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationServerCertificate(
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_peering_id_response.dart';
 import 'express_route_connection_args.dart';
 import 'routing_configuration_express_route_connection_response.dart';
@@ -393,22 +394,33 @@ import 'routing_configuration_express_route_connection_response.dart';
 class ExpressRouteConnectionNetwork extends pulumi.CustomResource {
   /// Authorization key to establish the connection.
   late final pulumi.Output<String?> authorizationKey;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Enable internet security.
   late final pulumi.Output<bool?> enableInternetSecurity;
+
   /// Bypass the ExpressRoute gateway when accessing private-links. ExpressRoute FastPath (expressRouteGatewayBypass) must be enabled.
   late final pulumi.Output<bool?> enablePrivateLinkFastPath;
+
   /// The ExpressRoute circuit peering.
-  late final pulumi.Output<ExpressRouteCircuitPeeringIdResponse> expressRouteCircuitPeering;
+  late final pulumi.Output<ExpressRouteCircuitPeeringIdResponse>
+  expressRouteCircuitPeering;
+
   /// Enable FastPath to vWan Firewall hub.
   late final pulumi.Output<bool?> expressRouteGatewayBypass;
+
   /// The name of the resource.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the express route connection resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The Routing Configuration indicating the associated and propagated route tables on this connection.
-  late final pulumi.Output<RoutingConfigurationExpressRouteConnectionResponse?> routingConfiguration;
+  late final pulumi.Output<RoutingConfigurationExpressRouteConnectionResponse?>
+  routingConfiguration;
+
   /// The routing weight associated to the connection.
   late final pulumi.Output<int?> routingWeight;
 
@@ -421,20 +433,38 @@ class ExpressRouteConnectionNetwork extends pulumi.CustomResource {
     ExpressRouteConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:ExpressRouteConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:ExpressRouteConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authorizationKey = registerOutput<String?>('authorizationKey');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     enableInternetSecurity = registerOutput<bool?>('enableInternetSecurity');
-    enablePrivateLinkFastPath = registerOutput<bool?>('enablePrivateLinkFastPath');
-    expressRouteCircuitPeering = registerOutput<ExpressRouteCircuitPeeringIdResponse>('expressRouteCircuitPeering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteCircuitPeeringIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    expressRouteGatewayBypass = registerOutput<bool?>('expressRouteGatewayBypass');
+    enablePrivateLinkFastPath = registerOutput<bool?>(
+      'enablePrivateLinkFastPath',
+    );
+    expressRouteCircuitPeering =
+        registerOutput<ExpressRouteCircuitPeeringIdResponse>(
+          'expressRouteCircuitPeering',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExpressRouteCircuitPeeringIdResponse.fromMap,
+          ),
+        );
+    expressRouteGatewayBypass = registerOutput<bool?>(
+      'expressRouteGatewayBypass',
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    routingConfiguration = registerOutput<RoutingConfigurationExpressRouteConnectionResponse?>('routingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutingConfigurationExpressRouteConnectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingConfiguration =
+        registerOutput<RoutingConfigurationExpressRouteConnectionResponse?>(
+          'routingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoutingConfigurationExpressRouteConnectionResponse.fromMap,
+          ),
+        );
     routingWeight = registerOutput<int?>('routingWeight');
   }
 
@@ -450,12 +480,30 @@ class ExpressRouteConnectionNetwork extends pulumi.CustomResource {
     authorizationKey = registerOutput<String?>('authorizationKey');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     enableInternetSecurity = registerOutput<bool?>('enableInternetSecurity');
-    enablePrivateLinkFastPath = registerOutput<bool?>('enablePrivateLinkFastPath');
-    expressRouteCircuitPeering = registerOutput<ExpressRouteCircuitPeeringIdResponse>('expressRouteCircuitPeering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteCircuitPeeringIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    expressRouteGatewayBypass = registerOutput<bool?>('expressRouteGatewayBypass');
-    this.name = registerOutput<String>('name');
+    enablePrivateLinkFastPath = registerOutput<bool?>(
+      'enablePrivateLinkFastPath',
+    );
+    expressRouteCircuitPeering =
+        registerOutput<ExpressRouteCircuitPeeringIdResponse>(
+          'expressRouteCircuitPeering',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExpressRouteCircuitPeeringIdResponse.fromMap,
+          ),
+        );
+    expressRouteGatewayBypass = registerOutput<bool?>(
+      'expressRouteGatewayBypass',
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    routingConfiguration = registerOutput<RoutingConfigurationExpressRouteConnectionResponse?>('routingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutingConfigurationExpressRouteConnectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingConfiguration =
+        registerOutput<RoutingConfigurationExpressRouteConnectionResponse?>(
+          'routingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoutingConfigurationExpressRouteConnectionResponse.fromMap,
+          ),
+        );
     routingWeight = registerOutput<int?>('routingWeight');
   }
 }

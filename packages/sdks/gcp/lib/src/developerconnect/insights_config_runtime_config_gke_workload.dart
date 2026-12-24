@@ -2,36 +2,29 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InsightsConfigRuntimeConfigGkeWorkload {
+class const InsightsConfigRuntimeConfigGkeWorkload({
   /// The name of the GKE cluster.
   /// Format:
   /// `projects/{project}/locations/{location}/clusters/{cluster}`.
-  final pulumi.Input<String> cluster;
+  required final pulumi.Input<String> cluster,
+
   /// (Output)
   /// The name of the GKE deployment.
   /// Format:
   /// `projects/{project}/locations/{location}/clusters/{cluster}/namespaces/{namespace}/deployments/{deployment}`.
-  final pulumi.Input<String?>? deployment;
-
-  /// Creates a new [InsightsConfigRuntimeConfigGkeWorkload].
-  /// [cluster] The name of the GKE cluster.
-  /// [deployment] (Output)
-  const InsightsConfigRuntimeConfigGkeWorkload({
-    required this.cluster,
-    this.deployment,
-  });
-
+  final pulumi.Input<String?>? deployment,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cluster': cluster,
-      'deployment': ?deployment,
-    };
+    return <String, dynamic>{'cluster': cluster, 'deployment': ?deployment};
   }
 
-  factory InsightsConfigRuntimeConfigGkeWorkload.fromMap(Map<String, dynamic> map) {
-    return InsightsConfigRuntimeConfigGkeWorkload(
-      cluster: pulumi.Input.fromValue(map['cluster'] as String),
-      deployment: (() { final guardedValue = map['deployment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cluster: pulumi.decodeInput(map['cluster'], pulumi.decodeString),
+      deployment: pulumi.decodeOptionalInput(
+        map['deployment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScriptStackFrameResponse {
+class const ScriptStackFrameResponse({
   /// One-based end column.
-  final pulumi.Input<int> endColumn;
+  required final pulumi.Input<int> endColumn,
+
   /// One-based end line.
-  final pulumi.Input<int> endLine;
+  required final pulumi.Input<int> endLine,
+
   /// Name of the active procedure, empty if in a top-level script.
-  final pulumi.Input<String> procedureId;
+  required final pulumi.Input<String> procedureId,
+
   /// One-based start column.
-  final pulumi.Input<int> startColumn;
+  required final pulumi.Input<int> startColumn,
+
   /// One-based start line.
-  final pulumi.Input<int> startLine;
+  required final pulumi.Input<int> startLine,
+
   /// Text of the current statement/expression.
-  final pulumi.Input<String> text;
-
-  /// Creates a new [ScriptStackFrameResponse].
-  /// [endColumn] One-based end column.
-  /// [endLine] One-based end line.
-  /// [procedureId] Name of the active procedure, empty if in a top-level script.
-  /// [startColumn] One-based start column.
-  /// [startLine] One-based start line.
-  /// [text] Text of the current statement/expression.
-  const ScriptStackFrameResponse({
-    required this.endColumn,
-    required this.endLine,
-    required this.procedureId,
-    required this.startColumn,
-    required this.startLine,
-    required this.text,
-  });
-
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endColumn': endColumn,
@@ -43,14 +32,14 @@ class ScriptStackFrameResponse {
     };
   }
 
-  factory ScriptStackFrameResponse.fromMap(Map<String, dynamic> map) {
-    return ScriptStackFrameResponse(
-      endColumn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['endColumn'])),
-      endLine: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['endLine'])),
-      procedureId: pulumi.Input.fromValue(map['procedureId'] as String),
-      startColumn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['startColumn'])),
-      startLine: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['startLine'])),
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endColumn: pulumi.decodeInput(map['endColumn'], pulumi.decodeInt),
+      endLine: pulumi.decodeInput(map['endLine'], pulumi.decodeInt),
+      procedureId: pulumi.decodeInput(map['procedureId'], pulumi.decodeString),
+      startColumn: pulumi.decodeInput(map['startColumn'], pulumi.decodeInt),
+      startLine: pulumi.decodeInput(map['startLine'], pulumi.decodeInt),
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

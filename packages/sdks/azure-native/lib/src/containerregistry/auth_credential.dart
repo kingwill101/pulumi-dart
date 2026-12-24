@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication credential stored for an upstream.
-class AuthCredential {
+class const AuthCredential({
   /// The name of the credential.
-  final pulumi.Input<dynamic>? name;
+  final pulumi.Input<dynamic>? name,
+
   /// KeyVault Secret URI for accessing the password.
-  final pulumi.Input<String?>? passwordSecretIdentifier;
+  final pulumi.Input<String?>? passwordSecretIdentifier,
+
   /// KeyVault Secret URI for accessing the username.
-  final pulumi.Input<String?>? usernameSecretIdentifier;
-
-  /// Creates a new [AuthCredential].
-  /// [name] The name of the credential.
-  /// [passwordSecretIdentifier] KeyVault Secret URI for accessing the password.
-  /// [usernameSecretIdentifier] KeyVault Secret URI for accessing the username.
-  const AuthCredential({
-    this.name,
-    this.passwordSecretIdentifier,
-    this.usernameSecretIdentifier,
-  });
-
+  final pulumi.Input<String?>? usernameSecretIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,17 @@ class AuthCredential {
     };
   }
 
-  factory AuthCredential.fromMap(Map<String, dynamic> map) {
-    return AuthCredential(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      passwordSecretIdentifier: (() { final guardedValue = map['passwordSecretIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usernameSecretIdentifier: (() { final guardedValue = map['usernameSecretIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], (value) => value),
+      passwordSecretIdentifier: pulumi.decodeOptionalInput(
+        map['passwordSecretIdentifier'],
+        pulumi.decodeString,
+      ),
+      usernameSecretIdentifier: pulumi.decodeOptionalInput(
+        map['usernameSecretIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

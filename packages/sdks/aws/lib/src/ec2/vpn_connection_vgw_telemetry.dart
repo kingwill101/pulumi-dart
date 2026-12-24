@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpnConnectionVgwTelemetry {
+class const VpnConnectionVgwTelemetry({
   /// Number of accepted routes.
-  final pulumi.Input<int?>? acceptedRouteCount;
+  final pulumi.Input<int?>? acceptedRouteCount,
+
   /// ARN of the VPN tunnel endpoint certificate.
-  final pulumi.Input<String?>? certificateArn;
+  final pulumi.Input<String?>? certificateArn,
+
   /// Date and time of the last change in status.
-  final pulumi.Input<String?>? lastStatusChange;
+  final pulumi.Input<String?>? lastStatusChange,
+
   /// Internet-routable IP address of the virtual private gateway's outside interface.
-  final pulumi.Input<String?>? outsideIpAddress;
+  final pulumi.Input<String?>? outsideIpAddress,
+
   /// Status of the VPN tunnel.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// If an error occurs, a description of the error.
-  final pulumi.Input<String?>? statusMessage;
-
-  /// Creates a new [VpnConnectionVgwTelemetry].
-  /// [acceptedRouteCount] Number of accepted routes.
-  /// [certificateArn] ARN of the VPN tunnel endpoint certificate.
-  /// [lastStatusChange] Date and time of the last change in status.
-  /// [outsideIpAddress] Internet-routable IP address of the virtual private gateway's outside interface.
-  /// [status] Status of the VPN tunnel.
-  /// [statusMessage] If an error occurs, a description of the error.
-  const VpnConnectionVgwTelemetry({
-    this.acceptedRouteCount,
-    this.certificateArn,
-    this.lastStatusChange,
-    this.outsideIpAddress,
-    this.status,
-    this.statusMessage,
-  });
-
+  final pulumi.Input<String?>? statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptedRouteCount': ?acceptedRouteCount,
@@ -43,14 +32,29 @@ class VpnConnectionVgwTelemetry {
     };
   }
 
-  factory VpnConnectionVgwTelemetry.fromMap(Map<String, dynamic> map) {
-    return VpnConnectionVgwTelemetry(
-      acceptedRouteCount: (() { final guardedValue = map['acceptedRouteCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      certificateArn: (() { final guardedValue = map['certificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastStatusChange: (() { final guardedValue = map['lastStatusChange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outsideIpAddress: (() { final guardedValue = map['outsideIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusMessage: (() { final guardedValue = map['statusMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptedRouteCount: pulumi.decodeOptionalInput(
+        map['acceptedRouteCount'],
+        pulumi.decodeInt,
+      ),
+      certificateArn: pulumi.decodeOptionalInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      lastStatusChange: pulumi.decodeOptionalInput(
+        map['lastStatusChange'],
+        pulumi.decodeString,
+      ),
+      outsideIpAddress: pulumi.decodeOptionalInput(
+        map['outsideIpAddress'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeOptionalInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

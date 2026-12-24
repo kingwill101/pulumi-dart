@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_registration_args.dart';
 import 'namespace_registration_state.dart';
 
@@ -574,16 +575,21 @@ import 'namespace_registration_state.dart';
 class NamespaceRegistration extends pulumi.CustomResource {
   /// Consumer identifier for the registration. Typically in the format `DataCatalog/&lt;account-id&gt;`.
   late final pulumi.Output<String> consumerIdentifier;
+
   /// Type of namespace being registered. Valid values: `serverless`, `provisioned`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> namespaceType;
+
   /// Identifier of the provisioned cluster. Required when `namespaceType` is `provisioned`.
   late final pulumi.Output<String?> provisionedClusterIdentifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Identifier of the serverless namespace. Required when `namespaceType` is `serverless`. Can be either the namespace name or namespace ID (UUID).
   late final pulumi.Output<String?> serverlessNamespaceIdentifier;
+
   /// Identifier of the serverless workgroup. Required when `namespaceType` is `serverless`.
   late final pulumi.Output<String?> serverlessWorkgroupIdentifier;
 
@@ -596,17 +602,23 @@ class NamespaceRegistration extends pulumi.CustomResource {
     NamespaceRegistrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/namespaceRegistration:NamespaceRegistration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/namespaceRegistration:NamespaceRegistration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     consumerIdentifier = registerOutput<String>('consumerIdentifier');
     namespaceType = registerOutput<String>('namespaceType');
-    provisionedClusterIdentifier = registerOutput<String?>('provisionedClusterIdentifier');
+    provisionedClusterIdentifier = registerOutput<String?>(
+      'provisionedClusterIdentifier',
+    );
     region = registerOutput<String>('region');
-    serverlessNamespaceIdentifier = registerOutput<String?>('serverlessNamespaceIdentifier');
-    serverlessWorkgroupIdentifier = registerOutput<String?>('serverlessWorkgroupIdentifier');
+    serverlessNamespaceIdentifier = registerOutput<String?>(
+      'serverlessNamespaceIdentifier',
+    );
+    serverlessWorkgroupIdentifier = registerOutput<String?>(
+      'serverlessWorkgroupIdentifier',
+    );
   }
 
   /// Gets an existing [NamespaceRegistration] resource's state with the given [name] and [id].
@@ -628,17 +640,23 @@ class NamespaceRegistration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/namespaceRegistration:NamespaceRegistration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/namespaceRegistration:NamespaceRegistration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     consumerIdentifier = registerOutput<String>('consumerIdentifier');
     namespaceType = registerOutput<String>('namespaceType');
-    provisionedClusterIdentifier = registerOutput<String?>('provisionedClusterIdentifier');
+    provisionedClusterIdentifier = registerOutput<String?>(
+      'provisionedClusterIdentifier',
+    );
     region = registerOutput<String>('region');
-    serverlessNamespaceIdentifier = registerOutput<String?>('serverlessNamespaceIdentifier');
-    serverlessWorkgroupIdentifier = registerOutput<String?>('serverlessWorkgroupIdentifier');
+    serverlessNamespaceIdentifier = registerOutput<String?>(
+      'serverlessNamespaceIdentifier',
+    );
+    serverlessWorkgroupIdentifier = registerOutput<String?>(
+      'serverlessWorkgroupIdentifier',
+    );
   }
 
   /// Creates a typed reference to an existing [NamespaceRegistration] resource.
@@ -652,9 +670,15 @@ class NamespaceRegistration extends pulumi.CustomResource {
       ) {
     consumerIdentifier = registerOutput<String>('consumerIdentifier');
     namespaceType = registerOutput<String>('namespaceType');
-    provisionedClusterIdentifier = registerOutput<String?>('provisionedClusterIdentifier');
+    provisionedClusterIdentifier = registerOutput<String?>(
+      'provisionedClusterIdentifier',
+    );
     region = registerOutput<String>('region');
-    serverlessNamespaceIdentifier = registerOutput<String?>('serverlessNamespaceIdentifier');
-    serverlessWorkgroupIdentifier = registerOutput<String?>('serverlessWorkgroupIdentifier');
+    serverlessNamespaceIdentifier = registerOutput<String?>(
+      'serverlessNamespaceIdentifier',
+    );
+    serverlessWorkgroupIdentifier = registerOutput<String?>(
+      'serverlessWorkgroupIdentifier',
+    );
   }
 }

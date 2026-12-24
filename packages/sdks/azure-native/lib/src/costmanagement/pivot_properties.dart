@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Each pivot must contain a 'type' and 'name'.
-class PivotProperties {
+class const PivotProperties({
   /// Data field to show in view.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Data type to show in view.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [PivotProperties].
-  /// [name] Data field to show in view.
-  /// [type] Data type to show in view.
-  const PivotProperties({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory PivotProperties.fromMap(Map<String, dynamic> map) {
-    return PivotProperties(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_forwarding_rule_args.dart';
 import 'resolver_forwarding_rule_state.dart';
 import 'resolver_forwarding_rule_target_dns_server.dart';
@@ -613,16 +614,22 @@ import 'resolver_forwarding_rule_target_dns_server.dart';
 class ResolverForwardingRule extends pulumi.CustomResource {
   /// Specifies the ID of the Private DNS Resolver Forwarding Ruleset. Changing this forces a new Private DNS Resolver Forwarding Rule to be created.
   late final pulumi.Output<String> dnsForwardingRulesetId;
+
   /// Specifies the domain name for the Private DNS Resolver Forwarding Rule. Changing this forces a new Private DNS Resolver Forwarding Rule to be created.
   late final pulumi.Output<String> domainName;
+
   /// Specifies the state of the Private DNS Resolver Forwarding Rule. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Metadata attached to the Private DNS Resolver Forwarding Rule.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// Specifies the name which should be used for this Private DNS Resolver Forwarding Rule. Changing this forces a new Private DNS Resolver Forwarding Rule to be created.
   late final pulumi.Output<String> name;
+
   /// Can be specified multiple times to define multiple target DNS servers. Each `targetDnsServers` block as defined below.
-  late final pulumi.Output<List<ResolverForwardingRuleTargetDnsServer>> targetDnsServers;
+  late final pulumi.Output<List<ResolverForwardingRuleTargetDnsServer>>
+  targetDnsServers;
 
   /// Creates a new [ResolverForwardingRule].
   /// [name] The Pulumi resource name.
@@ -633,17 +640,33 @@ class ResolverForwardingRule extends pulumi.CustomResource {
     ResolverForwardingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/resolverForwardingRule:ResolverForwardingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:privatedns/resolverForwardingRule:ResolverForwardingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dnsForwardingRulesetId = registerOutput<String>('dnsForwardingRulesetId');
     domainName = registerOutput<String>('domainName');
     enabled = registerOutput<bool?>('enabled');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    targetDnsServers = registerOutput<List<ResolverForwardingRuleTargetDnsServer>>('targetDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolverForwardingRuleTargetDnsServer>(guardedValue, (value) => ResolverForwardingRuleTargetDnsServer.fromMap((value as Map).cast<String, dynamic>())); });
+    targetDnsServers =
+        registerOutput<List<ResolverForwardingRuleTargetDnsServer>>(
+          'targetDnsServers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResolverForwardingRuleTargetDnsServer.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [ResolverForwardingRule] resource's state with the given [name] and [id].
@@ -665,17 +688,33 @@ class ResolverForwardingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/resolverForwardingRule:ResolverForwardingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:privatedns/resolverForwardingRule:ResolverForwardingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dnsForwardingRulesetId = registerOutput<String>('dnsForwardingRulesetId');
     domainName = registerOutput<String>('domainName');
     enabled = registerOutput<bool?>('enabled');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    targetDnsServers = registerOutput<List<ResolverForwardingRuleTargetDnsServer>>('targetDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolverForwardingRuleTargetDnsServer>(guardedValue, (value) => ResolverForwardingRuleTargetDnsServer.fromMap((value as Map).cast<String, dynamic>())); });
+    targetDnsServers =
+        registerOutput<List<ResolverForwardingRuleTargetDnsServer>>(
+          'targetDnsServers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResolverForwardingRuleTargetDnsServer.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ResolverForwardingRule] resource.
@@ -690,8 +729,24 @@ class ResolverForwardingRule extends pulumi.CustomResource {
     dnsForwardingRulesetId = registerOutput<String>('dnsForwardingRulesetId');
     domainName = registerOutput<String>('domainName');
     enabled = registerOutput<bool?>('enabled');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    targetDnsServers = registerOutput<List<ResolverForwardingRuleTargetDnsServer>>('targetDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolverForwardingRuleTargetDnsServer>(guardedValue, (value) => ResolverForwardingRuleTargetDnsServer.fromMap((value as Map).cast<String, dynamic>())); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    targetDnsServers =
+        registerOutput<List<ResolverForwardingRuleTargetDnsServer>>(
+          'targetDnsServers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ResolverForwardingRuleTargetDnsServer.fromMap,
+            ),
+          ),
+        );
   }
 }

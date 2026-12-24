@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A more specific scope used to identify the alerts to suppress.
-class ScopeElement {
+class const ScopeElement({
   /// The alert entity type to suppress by.
-  final pulumi.Input<String?>? field;
-
-  /// Creates a new [ScopeElement].
-  /// [field] The alert entity type to suppress by.
-  const ScopeElement({
-    this.field,
-  });
-
+  final pulumi.Input<String?>? field,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': ?field,
-    };
+    return <String, dynamic>{'field': ?field};
   }
 
-  factory ScopeElement.fromMap(Map<String, dynamic> map) {
-    return ScopeElement(
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
     );
   }
 }

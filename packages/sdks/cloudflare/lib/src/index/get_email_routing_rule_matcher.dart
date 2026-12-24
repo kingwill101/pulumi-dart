@@ -2,39 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEmailRoutingRuleMatcher {
+class const GetEmailRoutingRuleMatcher({
   /// Field for type matcher. Required for `literal` matchers, and must be `to`.
   /// Available values: "to".
-  final pulumi.Input<String> field;
+  required final pulumi.Input<String> field,
+
   /// Type of matcher.
   /// Available values: "all", "literal".
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Value for matcher.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetEmailRoutingRuleMatcher].
-  /// [field] Field for type matcher. Required for `literal` matchers, and must be `to`.
-  /// [type] Type of matcher.
-  /// [value] Value for matcher.
-  const GetEmailRoutingRuleMatcher({
-    required this.field,
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': field,
-      'type': type,
-      'value': value,
-    };
+    return <String, dynamic>{'field': field, 'type': type, 'value': value};
   }
 
-  factory GetEmailRoutingRuleMatcher.fromMap(Map<String, dynamic> map) {
-    return GetEmailRoutingRuleMatcher(
-      field: pulumi.Input.fromValue(map['field'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeInput(map['field'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeChunkingConfiguration {
+class const AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeChunkingConfiguration({
   /// Maximum number of tokens to include in a chunk.
-  final pulumi.Input<int> maxTokens;
+  required final pulumi.Input<int> maxTokens,
+
   /// Percentage of overlap between adjacent chunks of a data source.
-  final pulumi.Input<int> overlapPercentage;
-
-  /// Creates a new [AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeChunkingConfiguration].
-  /// [maxTokens] Maximum number of tokens to include in a chunk.
-  /// [overlapPercentage] Percentage of overlap between adjacent chunks of a data source.
-  const AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeChunkingConfiguration({
-    required this.maxTokens,
-    required this.overlapPercentage,
-  });
-
+  required final pulumi.Input<int> overlapPercentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxTokens': maxTokens,
@@ -23,10 +16,13 @@ class AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeC
     };
   }
 
-  factory AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeChunkingConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceVectorIngestionConfigurationChunkingConfigurationFixedSizeChunkingConfiguration(
-      maxTokens: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxTokens'])),
-      overlapPercentage: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['overlapPercentage'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxTokens: pulumi.decodeInput(map['maxTokens'], pulumi.decodeInt),
+      overlapPercentage: pulumi.decodeInput(
+        map['overlapPercentage'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

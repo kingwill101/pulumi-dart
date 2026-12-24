@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJWTAuthenticator.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_get_jwtauthenticator_args_doc}
-class GetJWTAuthenticatorArgs {
+class const GetJWTAuthenticatorArgs({
   /// The name of the JWT authenticator.
-  final pulumi.Input<String> jwtAuthenticatorName;
+  required final pulumi.Input<String> jwtAuthenticatorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the managed cluster resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetJWTAuthenticatorArgs].
-  /// [jwtAuthenticatorName] The name of the JWT authenticator.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the managed cluster resource.
-  const GetJWTAuthenticatorArgs({
-    required this.jwtAuthenticatorName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jwtAuthenticatorName': jwtAuthenticatorName,
@@ -32,11 +24,20 @@ class GetJWTAuthenticatorArgs {
     };
   }
 
-  factory GetJWTAuthenticatorArgs.fromMap(Map<String, dynamic> map) {
-    return GetJWTAuthenticatorArgs(
-      jwtAuthenticatorName: pulumi.Input.fromValue(map['jwtAuthenticatorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jwtAuthenticatorName: pulumi.decodeInput(
+        map['jwtAuthenticatorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource {
+class const GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource({
   /// The name of the Spaces bucket
-  final pulumi.Input<String?>? bucketName;
+  final pulumi.Input<String?>? bucketName,
+
   /// The path to the item in the bucket
-  final pulumi.Input<String?>? itemPath;
+  final pulumi.Input<String?>? itemPath,
+
   /// The region of the Spaces bucket
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource].
-  /// [bucketName] The name of the Spaces bucket
-  /// [itemPath] The path to the item in the bucket
-  /// [region] The region of the Spaces bucket
-  const GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource({
-    this.bucketName,
-    this.itemPath,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': ?bucketName,
@@ -28,11 +20,17 @@ class GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource {
     };
   }
 
-  factory GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformKnowledgeBaseDataSourcesDatasourceSpacesDataSource(
-      bucketName: (() { final guardedValue = map['bucketName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      itemPath: (() { final guardedValue = map['itemPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeOptionalInput(
+        map['bucketName'],
+        pulumi.decodeString,
+      ),
+      itemPath: pulumi.decodeOptionalInput(
+        map['itemPath'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

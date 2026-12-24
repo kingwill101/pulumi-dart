@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSourceControlToken.
 /// {@endtemplate}
 /// {@macro pulumi_appservice_get_source_control_token_get_source_control_token_args_doc}
-class GetSourceControlTokenArgs {
+class const GetSourceControlTokenArgs({
   /// The Token type. Possible values include `Bitbucket`, `Dropbox`, `Github`, and `OneDrive`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetSourceControlTokenArgs].
-  /// [type] The Token type. Possible values include `Bitbucket`, `Dropbox`, `Github`, and `OneDrive`.
-  const GetSourceControlTokenArgs({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetSourceControlTokenArgs.fromMap(Map<String, dynamic> map) {
-    return GetSourceControlTokenArgs(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

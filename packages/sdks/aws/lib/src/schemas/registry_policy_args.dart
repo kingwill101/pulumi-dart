@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RegistryPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_schemas_registry_policy_registry_policy_args_doc}
-class RegistryPolicyArgs {
+class const RegistryPolicyArgs({
   /// Resource Policy for EventBridge Schema Registry
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of EventBridge Schema Registry
-  final pulumi.Input<String> registryName;
-
-  /// Creates a new [RegistryPolicyArgs].
-  /// [policy] Resource Policy for EventBridge Schema Registry
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [registryName] Name of EventBridge Schema Registry
-  const RegistryPolicyArgs({
-    required this.policy,
-    this.region,
-    required this.registryName,
-  });
-
+  required final pulumi.Input<String> registryName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,
@@ -32,11 +24,14 @@ class RegistryPolicyArgs {
     };
   }
 
-  factory RegistryPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return RegistryPolicyArgs(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

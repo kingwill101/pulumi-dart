@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Criteria to limit import of WSDL to a subset of the document.
-class ApiCreateOrUpdatePropertiesWsdlSelector {
+class const ApiCreateOrUpdatePropertiesWsdlSelector({
   /// Name of endpoint(port) to import from WSDL
-  final pulumi.Input<String?>? wsdlEndpointName;
+  final pulumi.Input<String?>? wsdlEndpointName,
+
   /// Name of service to import from WSDL
-  final pulumi.Input<String?>? wsdlServiceName;
-
-  /// Creates a new [ApiCreateOrUpdatePropertiesWsdlSelector].
-  /// [wsdlEndpointName] Name of endpoint(port) to import from WSDL
-  /// [wsdlServiceName] Name of service to import from WSDL
-  const ApiCreateOrUpdatePropertiesWsdlSelector({
-    this.wsdlEndpointName,
-    this.wsdlServiceName,
-  });
-
+  final pulumi.Input<String?>? wsdlServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'wsdlEndpointName': ?wsdlEndpointName,
@@ -24,10 +17,16 @@ class ApiCreateOrUpdatePropertiesWsdlSelector {
     };
   }
 
-  factory ApiCreateOrUpdatePropertiesWsdlSelector.fromMap(Map<String, dynamic> map) {
-    return ApiCreateOrUpdatePropertiesWsdlSelector(
-      wsdlEndpointName: (() { final guardedValue = map['wsdlEndpointName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      wsdlServiceName: (() { final guardedValue = map['wsdlServiceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      wsdlEndpointName: pulumi.decodeOptionalInput(
+        map['wsdlEndpointName'],
+        pulumi.decodeString,
+      ),
+      wsdlServiceName: pulumi.decodeOptionalInput(
+        map['wsdlServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

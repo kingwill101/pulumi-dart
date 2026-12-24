@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the auth config.
-enum AuthConfigState implements pulumi.PulumiEnum<String> {
+enum AuthConfigState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   valid("VALID"),
   invalid("INVALID"),
@@ -10,16 +11,14 @@ enum AuthConfigState implements pulumi.PulumiEnum<String> {
   unauthorized("UNAUTHORIZED"),
   unsupported("UNSUPPORTED");
 
-  const AuthConfigState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthConfigState fromValue(String value) {
-    for (final item in AuthConfigState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthConfigState value: $value');
-  }
+  static AuthConfigState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "VALID" => .valid,
+    "INVALID" => .invalid,
+    "SOFT_DELETED" => .softDeleted,
+    "EXPIRED" => .expired,
+    "UNAUTHORIZED" => .unauthorized,
+    "UNSUPPORTED" => .unsupported,
+    _ => throw ArgumentError('Unknown AuthConfigState value: $value'),
+  };
 }

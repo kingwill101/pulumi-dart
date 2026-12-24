@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ConfigGroup.
 /// {@endtemplate}
 /// {@macro pulumi_yaml_v2_config_group_args_doc}
-class ConfigGroupArgs {
+class const ConfigGroupArgs({
   /// Set of paths and/or URLs to Kubernetes manifest files. Supports glob patterns.
-  final pulumi.Input<List<String>?>? files;
+  final pulumi.Input<List<String>?>? files,
+
   /// Objects representing Kubernetes resource configurations.
-  final pulumi.Input<List<dynamic>?>? objs;
+  final pulumi.Input<List<dynamic>?>? objs,
+
   /// A prefix for the auto-generated resource names. Defaults to the name of the ConfigGroup. Example: A resource created with resourcePrefix="foo" would produce a resource named "foo-resourceName".
-  final pulumi.Input<String?>? resourcePrefix;
+  final pulumi.Input<String?>? resourcePrefix,
+
   /// Indicates that child resources should skip the await logic. Defaults to `false`.
-  final pulumi.Input<bool?>? skipAwait;
+  final pulumi.Input<bool?>? skipAwait,
+
   /// A Kubernetes YAML manifest containing Kubernetes resource configuration(s).
-  final pulumi.Input<String?>? yaml;
-
-  /// Creates a new [ConfigGroupArgs].
-  /// [files] Set of paths and/or URLs to Kubernetes manifest files. Supports glob patterns.
-  /// [objs] Objects representing Kubernetes resource configurations.
-  /// [resourcePrefix] A prefix for the auto-generated resource names. Defaults to the name of the ConfigGroup. Example: A resource created with resourcePrefix="foo" would produce a resource named "foo-resourceName".
-  /// [skipAwait] Indicates that child resources should skip the await logic. Defaults to `false`.
-  /// [yaml] A Kubernetes YAML manifest containing Kubernetes resource configuration(s).
-  const ConfigGroupArgs({
-    this.files,
-    this.objs,
-    this.resourcePrefix,
-    this.skipAwait,
-    this.yaml,
-  });
-
+  final pulumi.Input<String?>? yaml,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'files': ?files,
@@ -42,13 +32,25 @@ class ConfigGroupArgs {
     };
   }
 
-  factory ConfigGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ConfigGroupArgs(
-      files: (() { final guardedValue = map['files']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      objs: (() { final guardedValue = map['objs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      resourcePrefix: (() { final guardedValue = map['resourcePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skipAwait: (() { final guardedValue = map['skipAwait']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      yaml: (() { final guardedValue = map['yaml']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      files: pulumi.decodeOptionalInput(
+        map['files'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      objs: pulumi.decodeOptionalInput(
+        map['objs'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      resourcePrefix: pulumi.decodeOptionalInput(
+        map['resourcePrefix'],
+        pulumi.decodeString,
+      ),
+      skipAwait: pulumi.decodeOptionalInput(
+        map['skipAwait'],
+        pulumi.decodeBool,
+      ),
+      yaml: pulumi.decodeOptionalInput(map['yaml'], pulumi.decodeString),
     );
   }
 }

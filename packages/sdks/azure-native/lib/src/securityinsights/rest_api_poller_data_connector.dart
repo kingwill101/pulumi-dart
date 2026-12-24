@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ccp_response_config_response.dart';
 import 'dcrconfiguration_response.dart';
 import 'rest_api_poller_data_connector_args.dart';
@@ -556,33 +557,47 @@ import 'system_data_response.dart';
 class RestApiPollerDataConnector extends pulumi.CustomResource {
   /// The add on attributes. The key name will become attribute name (a column) and the value will become the attribute value in the payload.
   late final pulumi.Output<Map<String, String>?> addOnAttributes;
+
   /// The a authentication model.
   late final pulumi.Output<dynamic> auth;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The connector definition name (the dataConnectorDefinition resource id).
   late final pulumi.Output<String> connectorDefinitionName;
+
   /// The Log Analytics table destination.
   late final pulumi.Output<String?> dataType;
+
   /// The DCR related properties.
   late final pulumi.Output<DCRConfigurationResponse?> dcrConfig;
+
   /// Etag of the azure resource
   late final pulumi.Output<String?> etag;
+
   /// Indicates whether the connector is active or not.
   late final pulumi.Output<bool?> isActive;
+
   /// The kind of the data connector
   /// Expected value is 'RestApiPoller'.
   late final pulumi.Output<String> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The paging configuration.
   late final pulumi.Output<RestApiPollerRequestPagingConfigResponse?> paging;
+
   /// The request configuration.
   late final pulumi.Output<RestApiPollerRequestConfigResponse> request;
+
   /// The response configuration.
   late final pulumi.Output<CcpResponseConfigResponse?> response;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -595,25 +610,55 @@ class RestApiPollerDataConnector extends pulumi.CustomResource {
     RestApiPollerDataConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:securityinsights:RestApiPollerDataConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addOnAttributes = registerOutput<Map<String, String>?>('addOnAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure-native:securityinsights:RestApiPollerDataConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addOnAttributes = registerOutput<Map<String, String>?>(
+      'addOnAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     auth = registerOutput<dynamic>('auth');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     connectorDefinitionName = registerOutput<String>('connectorDefinitionName');
     dataType = registerOutput<String?>('dataType');
-    dcrConfig = registerOutput<DCRConfigurationResponse?>('dcrConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DCRConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dcrConfig = registerOutput<DCRConfigurationResponse?>(
+      'dcrConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DCRConfigurationResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
     isActive = registerOutput<bool?>('isActive');
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
-    paging = registerOutput<RestApiPollerRequestPagingConfigResponse?>('paging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestApiPollerRequestPagingConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    request = registerOutput<RestApiPollerRequestConfigResponse>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestApiPollerRequestConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    response = registerOutput<CcpResponseConfigResponse?>('response', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CcpResponseConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    paging = registerOutput<RestApiPollerRequestPagingConfigResponse?>(
+      'paging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RestApiPollerRequestPagingConfigResponse.fromMap,
+      ),
+    );
+    request = registerOutput<RestApiPollerRequestConfigResponse>(
+      'request',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RestApiPollerRequestConfigResponse.fromMap,
+      ),
+    );
+    response = registerOutput<CcpResponseConfigResponse?>(
+      'response',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CcpResponseConfigResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -626,20 +671,50 @@ class RestApiPollerDataConnector extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addOnAttributes = registerOutput<Map<String, String>?>('addOnAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    addOnAttributes = registerOutput<Map<String, String>?>(
+      'addOnAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     auth = registerOutput<dynamic>('auth');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     connectorDefinitionName = registerOutput<String>('connectorDefinitionName');
     dataType = registerOutput<String?>('dataType');
-    dcrConfig = registerOutput<DCRConfigurationResponse?>('dcrConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DCRConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dcrConfig = registerOutput<DCRConfigurationResponse?>(
+      'dcrConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DCRConfigurationResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
     isActive = registerOutput<bool?>('isActive');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
-    paging = registerOutput<RestApiPollerRequestPagingConfigResponse?>('paging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestApiPollerRequestPagingConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    request = registerOutput<RestApiPollerRequestConfigResponse>('request', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestApiPollerRequestConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    response = registerOutput<CcpResponseConfigResponse?>('response', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CcpResponseConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    paging = registerOutput<RestApiPollerRequestPagingConfigResponse?>(
+      'paging',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RestApiPollerRequestPagingConfigResponse.fromMap,
+      ),
+    );
+    request = registerOutput<RestApiPollerRequestConfigResponse>(
+      'request',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RestApiPollerRequestConfigResponse.fromMap,
+      ),
+    );
+    response = registerOutput<CcpResponseConfigResponse?>(
+      'response',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CcpResponseConfigResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionGroupTimeouts {
+class const ConnectionGroupTimeouts({
   /// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
-  final pulumi.Input<String?>? create;
-  /// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
-  final pulumi.Input<String?>? delete;
-  /// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
-  final pulumi.Input<String?>? update;
+  final pulumi.Input<String?>? create,
 
-  /// Creates a new [ConnectionGroupTimeouts].
-  /// [create] A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
-  /// [delete] A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
-  /// [update] A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
-  const ConnectionGroupTimeouts({
-    this.create,
-    this.delete,
-    this.update,
-  });
+  /// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
+  final pulumi.Input<String?>? delete,
 
+  /// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Default is 90 minutes.
+  final pulumi.Input<String?>? update,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'create': ?create,
@@ -28,11 +20,11 @@ class ConnectionGroupTimeouts {
     };
   }
 
-  factory ConnectionGroupTimeouts.fromMap(Map<String, dynamic> map) {
-    return ConnectionGroupTimeouts(
-      create: (() { final guardedValue = map['create']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      delete: (() { final guardedValue = map['delete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      update: (() { final guardedValue = map['update']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      create: pulumi.decodeOptionalInput(map['create'], pulumi.decodeString),
+      delete: pulumi.decodeOptionalInput(map['delete'], pulumi.decodeString),
+      update: pulumi.decodeOptionalInput(map['update'], pulumi.decodeString),
     );
   }
 }

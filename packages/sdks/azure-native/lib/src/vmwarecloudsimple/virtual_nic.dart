@@ -1,66 +1,81 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'guest_osniccustomization.dart';
 import 'nictype.dart';
 import 'virtual_network.dart';
 
 /// Virtual NIC model
-class VirtualNic {
+class const VirtualNic({
   /// guest OS customization for nic
-  final pulumi.Input<GuestOSNICCustomization?>? customization;
+  final pulumi.Input<GuestOSNICCustomization?>? customization,
+
   /// NIC ip address
-  final pulumi.Input<List<String>?>? ipAddresses;
+  final pulumi.Input<List<String>?>? ipAddresses,
+
   /// NIC MAC address
-  final pulumi.Input<String?>? macAddress;
+  final pulumi.Input<String?>? macAddress,
+
   /// Virtual Network
-  final pulumi.Input<VirtualNetwork> network;
+  required final pulumi.Input<VirtualNetwork> network,
+
   /// NIC type
-  final pulumi.Input<NICType> nicType;
+  required final pulumi.Input<NICType> nicType,
+
   /// Is NIC powered on/off on boot
-  final pulumi.Input<bool?>? powerOnBoot;
+  final pulumi.Input<bool?>? powerOnBoot,
+
   /// NIC id
-  final pulumi.Input<String?>? virtualNicId;
-
-  /// Creates a new [VirtualNic].
-  /// [customization] guest OS customization for nic
-  /// [ipAddresses] NIC ip address
-  /// [macAddress] NIC MAC address
-  /// [network] Virtual Network
-  /// [nicType] NIC type
-  /// [powerOnBoot] Is NIC powered on/off on boot
-  /// [virtualNicId] NIC id
-  const VirtualNic({
-    this.customization,
-    this.ipAddresses,
-    this.macAddress,
-    required this.network,
-    required this.nicType,
-    this.powerOnBoot,
-    this.virtualNicId,
-  });
-
+  final pulumi.Input<String?>? virtualNicId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customization': ?pulumi.Input.mapOptionalInputValue<GuestOSNICCustomization, Map<String, dynamic>>(customization, (value) => value.toMap()),
+      'customization':
+          ?pulumi.Input.mapOptionalInputValue<
+            GuestOSNICCustomization,
+            Map<String, dynamic>
+          >(customization, (value) => value.toMap()),
       'ipAddresses': ?ipAddresses,
       'macAddress': ?macAddress,
-      'network': pulumi.Input.mapInputValue<VirtualNetwork, Map<String, dynamic>>(network, (value) => value.toMap()),
-      'nicType': pulumi.Input.mapInputValue<NICType, String>(nicType, (value) => value.wireValue),
+      'network':
+          pulumi.Input.mapInputValue<VirtualNetwork, Map<String, dynamic>>(
+            network,
+            (value) => value.toMap(),
+          ),
+      'nicType': pulumi.Input.mapInputValue<NICType, String>(
+        nicType,
+        (value) => value.wireValue,
+      ),
       'powerOnBoot': ?powerOnBoot,
       'virtualNicId': ?virtualNicId,
     };
   }
 
-  factory VirtualNic.fromMap(Map<String, dynamic> map) {
-    return VirtualNic(
-      customization: (() { final guardedValue = map['customization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GuestOSNICCustomization.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ipAddresses: (() { final guardedValue = map['ipAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      macAddress: (() { final guardedValue = map['macAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      network: pulumi.Input.fromValue(VirtualNetwork.fromMap((map['network']! as Map).cast<String, dynamic>())),
-      nicType: pulumi.Input.fromValue(NICType.fromValue(map['nicType']! as String)),
-      powerOnBoot: (() { final guardedValue = map['powerOnBoot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      virtualNicId: (() { final guardedValue = map['virtualNicId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customization: pulumi.decodeOptionalObjectInput(
+        map['customization'],
+        GuestOSNICCustomization.fromMap,
+      ),
+      ipAddresses: pulumi.decodeOptionalInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      macAddress: pulumi.decodeOptionalInput(
+        map['macAddress'],
+        pulumi.decodeString,
+      ),
+      network: pulumi.decodeObjectInput(map['network'], VirtualNetwork.fromMap),
+      nicType: pulumi.decodeEnumInput(map['nicType'], NICType.fromValue),
+      powerOnBoot: pulumi.decodeOptionalInput(
+        map['powerOnBoot'],
+        pulumi.decodeBool,
+      ),
+      virtualNicId: pulumi.decodeOptionalInput(
+        map['virtualNicId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

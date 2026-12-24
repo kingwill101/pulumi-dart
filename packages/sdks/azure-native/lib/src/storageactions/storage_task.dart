@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity_response.dart';
 import 'storage_task_action_response.dart';
 import 'storage_task_args.dart';
@@ -345,28 +346,40 @@ import 'system_data_response.dart';
 class StorageTask extends pulumi.CustomResource {
   /// The storage task action that is executed
   late final pulumi.Output<StorageTaskActionResponse> action;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The creation date and time of the storage task in UTC.
   late final pulumi.Output<String> creationTimeInUtc;
+
   /// Text that describes the purpose of the storage task
   late final pulumi.Output<String> description;
+
   /// Storage Task is enabled when set to true and disabled when set to false
   late final pulumi.Output<bool> enabled;
+
   /// The managed service identity of the resource.
   late final pulumi.Output<ManagedServiceIdentityResponse> identity;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Represents the provisioning state of the storage task.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Storage task version.
   late final pulumi.Output<double> taskVersion;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -379,22 +392,42 @@ class StorageTask extends pulumi.CustomResource {
     StorageTaskArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:storageactions:StorageTask',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<StorageTaskActionResponse>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageTaskActionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:storageactions:StorageTask',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<StorageTaskActionResponse>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageTaskActionResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTimeInUtc = registerOutput<String>('creationTimeInUtc');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
-    identity = registerOutput<ManagedServiceIdentityResponse>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskVersion = registerOutput<double>('taskVersion');
     type = registerOutput<String>('type');
   }
@@ -408,17 +441,37 @@ class StorageTask extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<StorageTaskActionResponse>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageTaskActionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<StorageTaskActionResponse>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageTaskActionResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTimeInUtc = registerOutput<String>('creationTimeInUtc');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
-    identity = registerOutput<ManagedServiceIdentityResponse>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     taskVersion = registerOutput<double>('taskVersion');
     type = registerOutput<String>('type');
   }

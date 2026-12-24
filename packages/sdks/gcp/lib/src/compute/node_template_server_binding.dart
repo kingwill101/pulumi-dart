@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeTemplateServerBinding {
+class const NodeTemplateServerBinding({
   /// Type of server binding policy. If `RESTART_NODE_ON_ANY_SERVER`,
   /// nodes using this template will restart on any physical server
   /// following a maintenance event.
@@ -15,23 +15,13 @@ class NodeTemplateServerBinding {
   /// additional licenses when maintenance occurs. However, VMs on such
   /// nodes will experience outages while maintenance is applied.
   /// Possible values are: `RESTART_NODE_ON_ANY_SERVER`, `RESTART_NODE_ON_MINIMAL_SERVERS`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [NodeTemplateServerBinding].
-  /// [type] Type of server binding policy. If `RESTART_NODE_ON_ANY_SERVER`,
-  const NodeTemplateServerBinding({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory NodeTemplateServerBinding.fromMap(Map<String, dynamic> map) {
-    return NodeTemplateServerBinding(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

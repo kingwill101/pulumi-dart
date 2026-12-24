@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ViewDataFilterExpressionTimeRange {
+class const ViewDataFilterExpressionTimeRange({
   /// Inclusive start date of the time range.
-  final pulumi.Input<String> beginDateInclusive;
+  required final pulumi.Input<String> beginDateInclusive,
+
   /// Inclusive end date of the time range.
-  final pulumi.Input<String> endDateInclusive;
-
-  /// Creates a new [ViewDataFilterExpressionTimeRange].
-  /// [beginDateInclusive] Inclusive start date of the time range.
-  /// [endDateInclusive] Inclusive end date of the time range.
-  const ViewDataFilterExpressionTimeRange({
-    required this.beginDateInclusive,
-    required this.endDateInclusive,
-  });
-
+  required final pulumi.Input<String> endDateInclusive,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'beginDateInclusive': beginDateInclusive,
@@ -23,10 +16,16 @@ class ViewDataFilterExpressionTimeRange {
     };
   }
 
-  factory ViewDataFilterExpressionTimeRange.fromMap(Map<String, dynamic> map) {
-    return ViewDataFilterExpressionTimeRange(
-      beginDateInclusive: pulumi.Input.fromValue(map['beginDateInclusive'] as String),
-      endDateInclusive: pulumi.Input.fromValue(map['endDateInclusive'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      beginDateInclusive: pulumi.decodeInput(
+        map['beginDateInclusive'],
+        pulumi.decodeString,
+      ),
+      endDateInclusive: pulumi.decodeInput(
+        map['endDateInclusive'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

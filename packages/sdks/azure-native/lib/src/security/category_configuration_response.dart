@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Severity level per category configuration for PR Annotations.
-class CategoryConfigurationResponse {
+class const CategoryConfigurationResponse({
   /// Rule categories.
   /// Code - code scanning results.
   /// Artifact scanning results.
@@ -11,18 +11,11 @@ class CategoryConfigurationResponse {
   /// IaC results.
   /// Secrets scanning results.
   /// Container scanning results.
-  final pulumi.Input<String?>? category;
+  final pulumi.Input<String?>? category,
+
   /// Gets or sets minimum severity level for a given category.
-  final pulumi.Input<String?>? minimumSeverityLevel;
-
-  /// Creates a new [CategoryConfigurationResponse].
-  /// [category] Rule categories.
-  /// [minimumSeverityLevel] Gets or sets minimum severity level for a given category.
-  const CategoryConfigurationResponse({
-    this.category,
-    this.minimumSeverityLevel,
-  });
-
+  final pulumi.Input<String?>? minimumSeverityLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': ?category,
@@ -30,10 +23,16 @@ class CategoryConfigurationResponse {
     };
   }
 
-  factory CategoryConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return CategoryConfigurationResponse(
-      category: (() { final guardedValue = map['category']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minimumSeverityLevel: (() { final guardedValue = map['minimumSeverityLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeOptionalInput(
+        map['category'],
+        pulumi.decodeString,
+      ),
+      minimumSeverityLevel: pulumi.decodeOptionalInput(
+        map['minimumSeverityLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

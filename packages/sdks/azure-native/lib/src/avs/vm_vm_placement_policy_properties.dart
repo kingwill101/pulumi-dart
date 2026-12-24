@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VM-VM placement policy properties
-class VmVmPlacementPolicyProperties {
+class const VmVmPlacementPolicyProperties({
   /// placement policy affinity type
-  final pulumi.Input<dynamic> affinityType;
+  required final pulumi.Input<dynamic> affinityType,
+
   /// Display name of the placement policy
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Whether the placement policy is enabled or disabled
-  final pulumi.Input<dynamic>? state;
+  final pulumi.Input<dynamic>? state,
+
   /// Placement Policy type
   /// Expected value is 'VmVm'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Virtual machine members list
-  final pulumi.Input<List<String>> vmMembers;
-
-  /// Creates a new [VmVmPlacementPolicyProperties].
-  /// [affinityType] placement policy affinity type
-  /// [displayName] Display name of the placement policy
-  /// [state] Whether the placement policy is enabled or disabled
-  /// [type] Placement Policy type
-  /// [vmMembers] Virtual machine members list
-  const VmVmPlacementPolicyProperties({
-    required this.affinityType,
-    this.displayName,
-    this.state,
-    required this.type,
-    required this.vmMembers,
-  });
-
+  required final pulumi.Input<List<String>> vmMembers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'affinityType': affinityType,
@@ -40,13 +30,19 @@ class VmVmPlacementPolicyProperties {
     };
   }
 
-  factory VmVmPlacementPolicyProperties.fromMap(Map<String, dynamic> map) {
-    return VmVmPlacementPolicyProperties(
-      affinityType: pulumi.Input.fromValue(map['affinityType']),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      vmMembers: pulumi.Input.fromValue((map['vmMembers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affinityType: pulumi.decodeInput(map['affinityType'], (value) => value),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      vmMembers: pulumi.decodeInput(
+        map['vmMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

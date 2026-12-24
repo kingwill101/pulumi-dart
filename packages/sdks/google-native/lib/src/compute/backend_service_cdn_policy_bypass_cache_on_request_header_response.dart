@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Bypass the cache when the specified request headers are present, e.g. Pragma or Authorization headers. Values are case insensitive. The presence of such a header overrides the cache_mode setting.
-class BackendServiceCdnPolicyBypassCacheOnRequestHeaderResponse {
+class const BackendServiceCdnPolicyBypassCacheOnRequestHeaderResponse({
   /// The header field name to match on when bypassing cache. Values are case-insensitive.
-  final pulumi.Input<String> headerName;
-
-  /// Creates a new [BackendServiceCdnPolicyBypassCacheOnRequestHeaderResponse].
-  /// [headerName] The header field name to match on when bypassing cache. Values are case-insensitive.
-  const BackendServiceCdnPolicyBypassCacheOnRequestHeaderResponse({
-    required this.headerName,
-  });
-
+  required final pulumi.Input<String> headerName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'headerName': headerName,
-    };
+    return <String, dynamic>{'headerName': headerName};
   }
 
-  factory BackendServiceCdnPolicyBypassCacheOnRequestHeaderResponse.fromMap(Map<String, dynamic> map) {
-    return BackendServiceCdnPolicyBypassCacheOnRequestHeaderResponse(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
     );
   }
 }

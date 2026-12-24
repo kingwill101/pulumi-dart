@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Approver Metadata for approvals request.
-class Approver {
+class const Approver({
   /// Action Performed by approver
-  final pulumi.Input<dynamic>? actionPerformed;
+  final pulumi.Input<dynamic>? actionPerformed,
+
   /// Entra ObjectID of the approver
-  final pulumi.Input<String> approverEntraId;
+  required final pulumi.Input<String> approverEntraId,
+
   /// approval request last updated at
-  final pulumi.Input<String> lastUpdatedAt;
-
-  /// Creates a new [Approver].
-  /// [actionPerformed] Action Performed by approver
-  /// [approverEntraId] Entra ObjectID of the approver
-  /// [lastUpdatedAt] approval request last updated at
-  const Approver({
-    this.actionPerformed,
-    required this.approverEntraId,
-    required this.lastUpdatedAt,
-  });
-
+  required final pulumi.Input<String> lastUpdatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionPerformed': ?actionPerformed,
@@ -29,11 +21,20 @@ class Approver {
     };
   }
 
-  factory Approver.fromMap(Map<String, dynamic> map) {
-    return Approver(
-      actionPerformed: (() { final guardedValue = map['actionPerformed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      approverEntraId: pulumi.Input.fromValue(map['approverEntraId'] as String),
-      lastUpdatedAt: pulumi.Input.fromValue(map['lastUpdatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionPerformed: pulumi.decodeOptionalInput(
+        map['actionPerformed'],
+        (value) => value,
+      ),
+      approverEntraId: pulumi.decodeInput(
+        map['approverEntraId'],
+        pulumi.decodeString,
+      ),
+      lastUpdatedAt: pulumi.decodeInput(
+        map['lastUpdatedAt'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

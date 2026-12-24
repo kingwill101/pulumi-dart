@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The OIDC issuer profile of the Managed Cluster.
-class ManagedClusterOIDCIssuerProfileResponse {
+class const ManagedClusterOIDCIssuerProfileResponse({
   /// Whether the OIDC issuer is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The OIDC issuer url of the Managed Cluster.
-  final pulumi.Input<String> issuerURL;
-
-  /// Creates a new [ManagedClusterOIDCIssuerProfileResponse].
-  /// [enabled] Whether the OIDC issuer is enabled.
-  /// [issuerURL] The OIDC issuer url of the Managed Cluster.
-  const ManagedClusterOIDCIssuerProfileResponse({
-    this.enabled,
-    required this.issuerURL,
-  });
-
+  required final pulumi.Input<String> issuerURL,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-      'issuerURL': issuerURL,
-    };
+    return <String, dynamic>{'enabled': ?enabled, 'issuerURL': issuerURL};
   }
 
-  factory ManagedClusterOIDCIssuerProfileResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterOIDCIssuerProfileResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      issuerURL: pulumi.Input.fromValue(map['issuerURL'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      issuerURL: pulumi.decodeInput(map['issuerURL'], pulumi.decodeString),
     );
   }
 }

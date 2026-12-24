@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_windowsiot_get_service_args_doc}
-class GetServiceArgs {
+class const GetServiceArgs({
   /// The name of the Windows IoT Device Service.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The name of the resource group that contains the Windows IoT Device Service.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetServiceArgs].
-  /// [deviceName] The name of the Windows IoT Device Service.
-  /// [resourceGroupName] The name of the resource group that contains the Windows IoT Device Service.
-  const GetServiceArgs({
-    required this.deviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -27,10 +20,13 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,85 +3,62 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Namespace resources.
-class NamespaceState {
+class const NamespaceState({
   /// ARN of namespace's admin user credentials secret.
-  final pulumi.Input<String?>? adminPasswordSecretArn;
+  final pulumi.Input<String?>? adminPasswordSecretArn,
+
   /// ID of the KMS key used to encrypt the namespace's admin credentials secret.
-  final pulumi.Input<String?>? adminPasswordSecretKmsKeyId;
+  final pulumi.Input<String?>? adminPasswordSecretKmsKeyId,
+
   /// The password of the administrator for the first database created in the namespace. Conflicts with `manageAdminPassword` and `adminUserPasswordWo`.
-  final pulumi.Input<String?>? adminUserPassword;
+  final pulumi.Input<String?>? adminUserPassword,
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// The password of the administrator for the first database created in the namespace. Conflicts with `manageAdminPassword` and `adminUserPassword`. If set, requires `adminUserPasswordWoVersion` to be set.
-  final pulumi.Input<String?>? adminUserPasswordWo;
+  final pulumi.Input<String?>? adminUserPasswordWo,
+
   /// Required when `adminUserPasswordWo` is set. Changing this value triggers an update to `adminUserPasswordWo`.
-  final pulumi.Input<int?>? adminUserPasswordWoVersion;
+  final pulumi.Input<int?>? adminUserPasswordWoVersion,
+
   /// The username of the administrator for the first database created in the namespace.
-  final pulumi.Input<String?>? adminUsername;
+  final pulumi.Input<String?>? adminUsername,
+
   /// ARN of the Redshift Serverless Namespace.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// The name of the first database created in the namespace.
-  final pulumi.Input<String?>? dbName;
+  final pulumi.Input<String?>? dbName,
+
   /// ARN of the IAM role to set as a default in the namespace. When specifying `defaultIamRoleArn`, it also must be part of `iamRoles`.
-  final pulumi.Input<String?>? defaultIamRoleArn;
+  final pulumi.Input<String?>? defaultIamRoleArn,
+
   /// A list of IAM roles to associate with the namespace.
-  final pulumi.Input<List<String>?>? iamRoles;
+  final pulumi.Input<List<String>?>? iamRoles,
+
   /// ARN of the Amazon Web Services KMS key used to encrypt your data.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// The types of logs the namespace can export. Available export types are `userlog`, `connectionlog`, and `useractivitylog`.
-  final pulumi.Input<List<String>?>? logExports;
+  final pulumi.Input<List<String>?>? logExports,
+
   /// Whether to use AWS SecretManager to manage namespace's admin credentials. Conflicts with `adminUserPassword` and `adminUserPasswordWo`.
-  final pulumi.Input<bool?>? manageAdminPassword;
+  final pulumi.Input<bool?>? manageAdminPassword,
+
   /// The Redshift Namespace ID.
-  final pulumi.Input<String?>? namespaceId;
+  final pulumi.Input<String?>? namespaceId,
+
   /// The name of the namespace.
-  final pulumi.Input<String?>? namespaceName;
+  final pulumi.Input<String?>? namespaceName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [NamespaceState].
-  /// [adminPasswordSecretArn] ARN of namespace's admin user credentials secret.
-  /// [adminPasswordSecretKmsKeyId] ID of the KMS key used to encrypt the namespace's admin credentials secret.
-  /// [adminUserPassword] The password of the administrator for the first database created in the namespace. Conflicts with `manageAdminPassword` and `adminUserPasswordWo`.
-  /// [adminUserPasswordWo] **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  /// [adminUserPasswordWoVersion] Required when `adminUserPasswordWo` is set. Changing this value triggers an update to `adminUserPasswordWo`.
-  /// [adminUsername] The username of the administrator for the first database created in the namespace.
-  /// [arn] ARN of the Redshift Serverless Namespace.
-  /// [dbName] The name of the first database created in the namespace.
-  /// [defaultIamRoleArn] ARN of the IAM role to set as a default in the namespace. When specifying `defaultIamRoleArn`, it also must be part of `iamRoles`.
-  /// [iamRoles] A list of IAM roles to associate with the namespace.
-  /// [kmsKeyId] ARN of the Amazon Web Services KMS key used to encrypt your data.
-  /// [logExports] The types of logs the namespace can export. Available export types are `userlog`, `connectionlog`, and `useractivitylog`.
-  /// [manageAdminPassword] Whether to use AWS SecretManager to manage namespace's admin credentials. Conflicts with `adminUserPassword` and `adminUserPasswordWo`.
-  /// [namespaceId] The Redshift Namespace ID.
-  /// [namespaceName] The name of the namespace.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const NamespaceState({
-    this.adminPasswordSecretArn,
-    this.adminPasswordSecretKmsKeyId,
-    this.adminUserPassword,
-    this.adminUserPasswordWo,
-    this.adminUserPasswordWoVersion,
-    this.adminUsername,
-    this.arn,
-    this.dbName,
-    this.defaultIamRoleArn,
-    this.iamRoles,
-    this.kmsKeyId,
-    this.logExports,
-    this.manageAdminPassword,
-    this.namespaceId,
-    this.namespaceName,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminPasswordSecretArn': ?adminPasswordSecretArn,
@@ -105,26 +82,71 @@ class NamespaceState {
     };
   }
 
-  factory NamespaceState.fromMap(Map<String, dynamic> map) {
-    return NamespaceState(
-      adminPasswordSecretArn: (() { final guardedValue = map['adminPasswordSecretArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      adminPasswordSecretKmsKeyId: (() { final guardedValue = map['adminPasswordSecretKmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      adminUserPassword: (() { final guardedValue = map['adminUserPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      adminUserPasswordWo: (() { final guardedValue = map['adminUserPasswordWo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      adminUserPasswordWoVersion: (() { final guardedValue = map['adminUserPasswordWoVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      adminUsername: (() { final guardedValue = map['adminUsername']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dbName: (() { final guardedValue = map['dbName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultIamRoleArn: (() { final guardedValue = map['defaultIamRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iamRoles: (() { final guardedValue = map['iamRoles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logExports: (() { final guardedValue = map['logExports']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      manageAdminPassword: (() { final guardedValue = map['manageAdminPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      namespaceId: (() { final guardedValue = map['namespaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: (() { final guardedValue = map['namespaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminPasswordSecretArn: pulumi.decodeOptionalInput(
+        map['adminPasswordSecretArn'],
+        pulumi.decodeString,
+      ),
+      adminPasswordSecretKmsKeyId: pulumi.decodeOptionalInput(
+        map['adminPasswordSecretKmsKeyId'],
+        pulumi.decodeString,
+      ),
+      adminUserPassword: pulumi.decodeOptionalInput(
+        map['adminUserPassword'],
+        pulumi.decodeString,
+      ),
+      adminUserPasswordWo: pulumi.decodeOptionalInput(
+        map['adminUserPasswordWo'],
+        pulumi.decodeString,
+      ),
+      adminUserPasswordWoVersion: pulumi.decodeOptionalInput(
+        map['adminUserPasswordWoVersion'],
+        pulumi.decodeInt,
+      ),
+      adminUsername: pulumi.decodeOptionalInput(
+        map['adminUsername'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      dbName: pulumi.decodeOptionalInput(map['dbName'], pulumi.decodeString),
+      defaultIamRoleArn: pulumi.decodeOptionalInput(
+        map['defaultIamRoleArn'],
+        pulumi.decodeString,
+      ),
+      iamRoles: pulumi.decodeOptionalInput(
+        map['iamRoles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      logExports: pulumi.decodeOptionalInput(
+        map['logExports'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      manageAdminPassword: pulumi.decodeOptionalInput(
+        map['manageAdminPassword'],
+        pulumi.decodeBool,
+      ),
+      namespaceId: pulumi.decodeOptionalInput(
+        map['namespaceId'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeOptionalInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataQualityRulesetTargetTable {
+class const DataQualityRulesetTargetTable({
   /// Catalog ID where the AWS Glue table exists.
-  final pulumi.Input<String?>? catalogId;
+  final pulumi.Input<String?>? catalogId,
+
   /// Name of the database where the AWS Glue table exists.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Name of the AWS Glue table.
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [DataQualityRulesetTargetTable].
-  /// [catalogId] Catalog ID where the AWS Glue table exists.
-  /// [databaseName] Name of the database where the AWS Glue table exists.
-  /// [tableName] Name of the AWS Glue table.
-  const DataQualityRulesetTargetTable({
-    this.catalogId,
-    required this.databaseName,
-    required this.tableName,
-  });
-
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': ?catalogId,
@@ -28,11 +20,17 @@ class DataQualityRulesetTargetTable {
     };
   }
 
-  factory DataQualityRulesetTargetTable.fromMap(Map<String, dynamic> map) {
-    return DataQualityRulesetTargetTable(
-      catalogId: (() { final guardedValue = map['catalogId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeOptionalInput(
+        map['catalogId'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

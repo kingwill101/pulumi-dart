@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Release.
 /// {@endtemplate}
 /// {@macro pulumi_firebaserules_v1_release_args_doc}
-class ReleaseArgs {
+class const ReleaseArgs({
   /// Format: `projects/{project_id}/releases/{release_id}`
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+
   /// Name of the `Ruleset` referred to by this `Release`. The `Ruleset` must exist for the `Release` to be created.
-  final pulumi.Input<String> rulesetName;
-
-  /// Creates a new [ReleaseArgs].
-  /// [name] Format: `projects/{project_id}/releases/{release_id}`
-  /// [project] Optional.
-  /// [rulesetName] Name of the `Ruleset` referred to by this `Release`. The `Ruleset` must exist for the `Release` to be created.
-  const ReleaseArgs({
-    this.name,
-    this.project,
-    required this.rulesetName,
-  });
-
+  required final pulumi.Input<String> rulesetName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -31,11 +22,11 @@ class ReleaseArgs {
     };
   }
 
-  factory ReleaseArgs.fromMap(Map<String, dynamic> map) {
-    return ReleaseArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rulesetName: pulumi.Input.fromValue(map['rulesetName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      rulesetName: pulumi.decodeInput(map['rulesetName'], pulumi.decodeString),
     );
   }
 }

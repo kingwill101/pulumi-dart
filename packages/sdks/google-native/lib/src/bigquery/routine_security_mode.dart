@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The security mode of the routine, if defined. If not defined, the security mode is automatically determined from the routine's configuration.
-enum RoutineSecurityMode implements pulumi.PulumiEnum<String> {
+enum RoutineSecurityMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   securityModeUnspecified("SECURITY_MODE_UNSPECIFIED"),
   definer("DEFINER"),
   invoker("INVOKER");
 
-  const RoutineSecurityMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoutineSecurityMode fromValue(String value) {
-    for (final item in RoutineSecurityMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoutineSecurityMode value: $value');
-  }
+  static RoutineSecurityMode fromValue(String value) => switch (value) {
+    "SECURITY_MODE_UNSPECIFIED" => .securityModeUnspecified,
+    "DEFINER" => .definer,
+    "INVOKER" => .invoker,
+    _ => throw ArgumentError('Unknown RoutineSecurityMode value: $value'),
+  };
 }

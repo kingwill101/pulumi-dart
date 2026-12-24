@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamServerSideEncryption {
+class const FirehoseDeliveryStreamServerSideEncryption({
   /// Whether to enable encryption at rest. Default is `false`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// ARN of the encryption key. Required when `keyType` is `CUSTOMER_MANAGED_CMK`.
-  final pulumi.Input<String?>? keyArn;
+  final pulumi.Input<String?>? keyArn,
+
   /// Type of encryption key. Default is `AWS_OWNED_CMK`. Valid values are `AWS_OWNED_CMK` and `CUSTOMER_MANAGED_CMK`.
-  final pulumi.Input<String?>? keyType;
-
-  /// Creates a new [FirehoseDeliveryStreamServerSideEncryption].
-  /// [enabled] Whether to enable encryption at rest. Default is `false`.
-  /// [keyArn] ARN of the encryption key. Required when `keyType` is `CUSTOMER_MANAGED_CMK`.
-  /// [keyType] Type of encryption key. Default is `AWS_OWNED_CMK`. Valid values are `AWS_OWNED_CMK` and `CUSTOMER_MANAGED_CMK`.
-  const FirehoseDeliveryStreamServerSideEncryption({
-    this.enabled,
-    this.keyArn,
-    this.keyType,
-  });
-
+  final pulumi.Input<String?>? keyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -28,11 +20,11 @@ class FirehoseDeliveryStreamServerSideEncryption {
     };
   }
 
-  factory FirehoseDeliveryStreamServerSideEncryption.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamServerSideEncryption(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      keyArn: (() { final guardedValue = map['keyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyType: (() { final guardedValue = map['keyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      keyArn: pulumi.decodeOptionalInput(map['keyArn'], pulumi.decodeString),
+      keyType: pulumi.decodeOptionalInput(map['keyType'], pulumi.decodeString),
     );
   }
 }

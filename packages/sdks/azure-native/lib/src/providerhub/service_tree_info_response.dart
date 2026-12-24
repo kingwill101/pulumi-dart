@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTreeInfoResponse {
+class const ServiceTreeInfoResponse({
   /// The component id.
-  final pulumi.Input<String?>? componentId;
+  final pulumi.Input<String?>? componentId,
+
   /// The readiness.
-  final pulumi.Input<String?>? readiness;
+  final pulumi.Input<String?>? readiness,
+
   /// The service id.
-  final pulumi.Input<String?>? serviceId;
-
-  /// Creates a new [ServiceTreeInfoResponse].
-  /// [componentId] The component id.
-  /// [readiness] The readiness.
-  /// [serviceId] The service id.
-  const ServiceTreeInfoResponse({
-    this.componentId,
-    this.readiness,
-    this.serviceId,
-  });
-
+  final pulumi.Input<String?>? serviceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -28,11 +20,20 @@ class ServiceTreeInfoResponse {
     };
   }
 
-  factory ServiceTreeInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceTreeInfoResponse(
-      componentId: (() { final guardedValue = map['componentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readiness: (() { final guardedValue = map['readiness']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceId: (() { final guardedValue = map['serviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentId: pulumi.decodeOptionalInput(
+        map['componentId'],
+        pulumi.decodeString,
+      ),
+      readiness: pulumi.decodeOptionalInput(
+        map['readiness'],
+        pulumi.decodeString,
+      ),
+      serviceId: pulumi.decodeOptionalInput(
+        map['serviceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

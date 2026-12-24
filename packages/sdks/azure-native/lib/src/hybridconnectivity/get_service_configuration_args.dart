@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_hybridconnectivity_get_service_configuration_args_doc}
-class GetServiceConfigurationArgs {
+class const GetServiceConfigurationArgs({
   /// The endpoint name.
-  final pulumi.Input<String> endpointName;
+  required final pulumi.Input<String> endpointName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// The service name.
-  final pulumi.Input<String> serviceConfigurationName;
-
-  /// Creates a new [GetServiceConfigurationArgs].
-  /// [endpointName] The endpoint name.
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [serviceConfigurationName] The service name.
-  const GetServiceConfigurationArgs({
-    required this.endpointName,
-    required this.resourceUri,
-    required this.serviceConfigurationName,
-  });
-
+  required final pulumi.Input<String> serviceConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': endpointName,
@@ -32,11 +24,17 @@ class GetServiceConfigurationArgs {
     };
   }
 
-  factory GetServiceConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceConfigurationArgs(
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      serviceConfigurationName: pulumi.Input.fromValue(map['serviceConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      serviceConfigurationName: pulumi.decodeInput(
+        map['serviceConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines an object for the byproducts field in in-toto links. The suggested fields are "stderr", "stdout", and "return-value".
-class ByProductsResponse {
-  final pulumi.Input<Map<String, String>> customValues;
-
-  /// Creates a new [ByProductsResponse].
-  /// [customValues] Required.
-  const ByProductsResponse({
-    required this.customValues,
-  });
-
+class const ByProductsResponse({
+  required final pulumi.Input<Map<String, String>> customValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'customValues': customValues,
-    };
+    return <String, dynamic>{'customValues': customValues};
   }
 
-  factory ByProductsResponse.fromMap(Map<String, dynamic> map) {
-    return ByProductsResponse(
-      customValues: pulumi.Input.fromValue((map['customValues'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customValues: pulumi.decodeInput(
+        map['customValues'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

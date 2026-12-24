@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_role_definition_args.dart';
 import 'mongo_role_definition_privilege.dart';
 import 'mongo_role_definition_state.dart';
@@ -392,12 +393,15 @@ import 'mongo_role_definition_state.dart';
 class MongoRoleDefinition extends pulumi.CustomResource {
   /// The resource ID of the Mongo DB. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cosmosMongoDatabaseId;
+
   /// A list of Mongo Roles which are inherited to the Mongo Role Definition.
   ///
   /// &gt; **Note:** The role that needs to be inherited should exist in the Mongo DB of `cosmosMongoDatabaseId`.
   late final pulumi.Output<List<String>?> inheritedRoleNames;
+
   /// A `privilege` block as defined below.
   late final pulumi.Output<List<MongoRoleDefinitionPrivilege>?> privileges;
+
   /// The user-friendly name for the Mongo Role Definition. It must be unique for the database account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> roleName;
 
@@ -410,14 +414,29 @@ class MongoRoleDefinition extends pulumi.CustomResource {
     MongoRoleDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/mongoRoleDefinition:MongoRoleDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cosmosdb/mongoRoleDefinition:MongoRoleDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cosmosMongoDatabaseId = registerOutput<String>('cosmosMongoDatabaseId');
-    inheritedRoleNames = registerOutput<List<String>?>('inheritedRoleNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privileges = registerOutput<List<MongoRoleDefinitionPrivilege>?>('privileges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoRoleDefinitionPrivilege>(guardedValue, (value) => MongoRoleDefinitionPrivilege.fromMap((value as Map).cast<String, dynamic>())); });
+    inheritedRoleNames = registerOutput<List<String>?>(
+      'inheritedRoleNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privileges = registerOutput<List<MongoRoleDefinitionPrivilege>?>(
+      'privileges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MongoRoleDefinitionPrivilege.fromMap,
+        ),
+      ),
+    );
     roleName = registerOutput<String>('roleName');
   }
 
@@ -440,14 +459,29 @@ class MongoRoleDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/mongoRoleDefinition:MongoRoleDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cosmosdb/mongoRoleDefinition:MongoRoleDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cosmosMongoDatabaseId = registerOutput<String>('cosmosMongoDatabaseId');
-    inheritedRoleNames = registerOutput<List<String>?>('inheritedRoleNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privileges = registerOutput<List<MongoRoleDefinitionPrivilege>?>('privileges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoRoleDefinitionPrivilege>(guardedValue, (value) => MongoRoleDefinitionPrivilege.fromMap((value as Map).cast<String, dynamic>())); });
+    inheritedRoleNames = registerOutput<List<String>?>(
+      'inheritedRoleNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privileges = registerOutput<List<MongoRoleDefinitionPrivilege>?>(
+      'privileges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MongoRoleDefinitionPrivilege.fromMap,
+        ),
+      ),
+    );
     roleName = registerOutput<String>('roleName');
   }
 
@@ -461,8 +495,23 @@ class MongoRoleDefinition extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cosmosMongoDatabaseId = registerOutput<String>('cosmosMongoDatabaseId');
-    inheritedRoleNames = registerOutput<List<String>?>('inheritedRoleNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privileges = registerOutput<List<MongoRoleDefinitionPrivilege>?>('privileges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoRoleDefinitionPrivilege>(guardedValue, (value) => MongoRoleDefinitionPrivilege.fromMap((value as Map).cast<String, dynamic>())); });
+    inheritedRoleNames = registerOutput<List<String>?>(
+      'inheritedRoleNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privileges = registerOutput<List<MongoRoleDefinitionPrivilege>?>(
+      'privileges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MongoRoleDefinitionPrivilege.fromMap,
+        ),
+      ),
+    );
     roleName = registerOutput<String>('roleName');
   }
 }

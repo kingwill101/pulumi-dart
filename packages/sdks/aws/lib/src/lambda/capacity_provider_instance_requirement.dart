@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CapacityProviderInstanceRequirement {
+class const CapacityProviderInstanceRequirement({
   /// List of allowed instance types (e.g., `["m5.xlarge"]`).
-  final pulumi.Input<List<String>> allowedInstanceTypes;
+  required final pulumi.Input<List<String>> allowedInstanceTypes,
+
   /// List of CPU architectures. Valid values are `["x8664"]` and `["arm64"]`.
-  final pulumi.Input<List<String>> architectures;
+  required final pulumi.Input<List<String>> architectures,
+
   /// List of excluded instance types. You can specify only one of `allowedInstanceTypes` or `excludedInstanceTypes`.
-  final pulumi.Input<List<String>> excludedInstanceTypes;
-
-  /// Creates a new [CapacityProviderInstanceRequirement].
-  /// [allowedInstanceTypes] List of allowed instance types (e.g., `["m5.xlarge"]`).
-  /// [architectures] List of CPU architectures. Valid values are `["x8664"]` and `["arm64"]`.
-  /// [excludedInstanceTypes] List of excluded instance types. You can specify only one of `allowedInstanceTypes` or `excludedInstanceTypes`.
-  const CapacityProviderInstanceRequirement({
-    required this.allowedInstanceTypes,
-    required this.architectures,
-    required this.excludedInstanceTypes,
-  });
-
+  required final pulumi.Input<List<String>> excludedInstanceTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedInstanceTypes': allowedInstanceTypes,
@@ -28,11 +20,20 @@ class CapacityProviderInstanceRequirement {
     };
   }
 
-  factory CapacityProviderInstanceRequirement.fromMap(Map<String, dynamic> map) {
-    return CapacityProviderInstanceRequirement(
-      allowedInstanceTypes: pulumi.Input.fromValue((map['allowedInstanceTypes'] as List).cast<String>()),
-      architectures: pulumi.Input.fromValue((map['architectures'] as List).cast<String>()),
-      excludedInstanceTypes: pulumi.Input.fromValue((map['excludedInstanceTypes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedInstanceTypes: pulumi.decodeInput(
+        map['allowedInstanceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      architectures: pulumi.decodeInput(
+        map['architectures'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludedInstanceTypes: pulumi.decodeInput(
+        map['excludedInstanceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

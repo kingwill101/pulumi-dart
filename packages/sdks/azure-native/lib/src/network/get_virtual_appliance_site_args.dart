@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualApplianceSite.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_appliance_site_args_doc}
-class GetVirtualApplianceSiteArgs {
+class const GetVirtualApplianceSiteArgs({
   /// The name of the Network Virtual Appliance.
-  final pulumi.Input<String> networkVirtualApplianceName;
+  required final pulumi.Input<String> networkVirtualApplianceName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the site.
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetVirtualApplianceSiteArgs].
-  /// [networkVirtualApplianceName] The name of the Network Virtual Appliance.
-  /// [resourceGroupName] The name of the resource group.
-  /// [siteName] The name of the site.
-  const GetVirtualApplianceSiteArgs({
-    required this.networkVirtualApplianceName,
-    required this.resourceGroupName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkVirtualApplianceName': networkVirtualApplianceName,
@@ -32,11 +24,17 @@ class GetVirtualApplianceSiteArgs {
     };
   }
 
-  factory GetVirtualApplianceSiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualApplianceSiteArgs(
-      networkVirtualApplianceName: pulumi.Input.fromValue(map['networkVirtualApplianceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkVirtualApplianceName: pulumi.decodeInput(
+        map['networkVirtualApplianceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

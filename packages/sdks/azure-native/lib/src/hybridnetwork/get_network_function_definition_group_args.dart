@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkFunctionDefinitionGroup.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_network_function_definition_group_args_doc}
-class GetNetworkFunctionDefinitionGroupArgs {
+class const GetNetworkFunctionDefinitionGroupArgs({
   /// The name of the network function definition group.
-  final pulumi.Input<String> networkFunctionDefinitionGroupName;
+  required final pulumi.Input<String> networkFunctionDefinitionGroupName,
+
   /// The name of the publisher.
-  final pulumi.Input<String> publisherName;
+  required final pulumi.Input<String> publisherName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkFunctionDefinitionGroupArgs].
-  /// [networkFunctionDefinitionGroupName] The name of the network function definition group.
-  /// [publisherName] The name of the publisher.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkFunctionDefinitionGroupArgs({
-    required this.networkFunctionDefinitionGroupName,
-    required this.publisherName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkFunctionDefinitionGroupName': networkFunctionDefinitionGroupName,
@@ -32,11 +24,20 @@ class GetNetworkFunctionDefinitionGroupArgs {
     };
   }
 
-  factory GetNetworkFunctionDefinitionGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkFunctionDefinitionGroupArgs(
-      networkFunctionDefinitionGroupName: pulumi.Input.fromValue(map['networkFunctionDefinitionGroupName'] as String),
-      publisherName: pulumi.Input.fromValue(map['publisherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkFunctionDefinitionGroupName: pulumi.decodeInput(
+        map['networkFunctionDefinitionGroupName'],
+        pulumi.decodeString,
+      ),
+      publisherName: pulumi.decodeInput(
+        map['publisherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

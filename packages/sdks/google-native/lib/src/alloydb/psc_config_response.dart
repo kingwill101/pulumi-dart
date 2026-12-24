@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PscConfig contains PSC related configuration at a cluster level. NEXT ID: 2
-class PscConfigResponse {
+class const PscConfigResponse({
   /// Optional. Create an instance that allows connections from Private Service Connect endpoints to the instance.
-  final pulumi.Input<bool> pscEnabled;
-
-  /// Creates a new [PscConfigResponse].
-  /// [pscEnabled] Optional. Create an instance that allows connections from Private Service Connect endpoints to the instance.
-  const PscConfigResponse({
-    required this.pscEnabled,
-  });
-
+  required final pulumi.Input<bool> pscEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pscEnabled': pscEnabled,
-    };
+    return <String, dynamic>{'pscEnabled': pscEnabled};
   }
 
-  factory PscConfigResponse.fromMap(Map<String, dynamic> map) {
-    return PscConfigResponse(
-      pscEnabled: pulumi.Input.fromValue(map['pscEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pscEnabled: pulumi.decodeInput(map['pscEnabled'], pulumi.decodeBool),
     );
   }
 }

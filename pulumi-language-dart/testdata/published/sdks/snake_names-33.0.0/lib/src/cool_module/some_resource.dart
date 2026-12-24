@@ -19,7 +19,7 @@ class SomeResource extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '33.0.0').merge(options),
         ) {
-    theOutput = registerOutput<Map<String, List<OutputItem>>>('the_output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<OutputItem>>(guardedValue, (value) => pulumi.Input.decodeList<OutputItem>(value, (value) => OutputItem.fromMap((value as Map).cast<String, dynamic>()))); });
+    theOutput = registerOutput<Map<String, List<OutputItem>>>('the_output', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeObjectList(value, OutputItem.fromMap))));
   }
 
   /// Creates a typed reference to an existing [SomeResource] resource.
@@ -31,6 +31,6 @@ class SomeResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    theOutput = registerOutput<Map<String, List<OutputItem>>>('the_output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<OutputItem>>(guardedValue, (value) => pulumi.Input.decodeList<OutputItem>(value, (value) => OutputItem.fromMap((value as Map).cast<String, dynamic>()))); });
+    theOutput = registerOutput<Map<String, List<OutputItem>>>('the_output', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeObjectList(value, OutputItem.fromMap))));
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceSourceBridge {
+class const DomainDevicesInterfaceSourceBridge({
   /// Defines the name of the bridge device used by the network interface.
-  final pulumi.Input<String> bridge;
-
-  /// Creates a new [DomainDevicesInterfaceSourceBridge].
-  /// [bridge] Defines the name of the bridge device used by the network interface.
-  const DomainDevicesInterfaceSourceBridge({
-    required this.bridge,
-  });
-
+  required final pulumi.Input<String> bridge,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bridge': bridge,
-    };
+    return <String, dynamic>{'bridge': bridge};
   }
 
-  factory DomainDevicesInterfaceSourceBridge.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceSourceBridge(
-      bridge: pulumi.Input.fromValue(map['bridge'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(bridge: pulumi.decodeInput(map['bridge'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bot_association_args.dart';
 import 'get_bot_association_result.dart';
 import 'get_contact_flow_args.dart';
@@ -178,11 +179,13 @@ pulumi.Output<GetBotAssociationResult> getBotAssociationOutput(
   GetBotAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getBotAssociation:getBotAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getBotAssociation:getBotAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotAssociationResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Contact Flow.
@@ -426,11 +429,13 @@ pulumi.Output<GetContactFlowResult> getContactFlowOutput(
   GetContactFlowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getContactFlow:getContactFlow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactFlowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getContactFlow:getContactFlow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactFlowResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Contact Flow Module.
@@ -674,11 +679,13 @@ pulumi.Output<GetContactFlowModuleResult> getContactFlowModuleOutput(
   GetContactFlowModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getContactFlowModule:getContactFlowModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactFlowModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getContactFlowModule:getContactFlowModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactFlowModuleResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Hours of Operation.
@@ -922,11 +929,13 @@ pulumi.Output<GetHoursOfOperationResult> getHoursOfOperationOutput(
   GetHoursOfOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getHoursOfOperation:getHoursOfOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHoursOfOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getHoursOfOperation:getHoursOfOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHoursOfOperationResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Instance.
@@ -1156,11 +1165,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getInstance:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getInstance:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Instance Storage Config.
@@ -1299,11 +1310,13 @@ pulumi.Output<GetInstanceStorageConfigResult> getInstanceStorageConfigOutput(
   GetInstanceStorageConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getInstanceStorageConfig:getInstanceStorageConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceStorageConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getInstanceStorageConfig:getInstanceStorageConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceStorageConfigResult.fromMap);
 }
 
 /// Provides details about a specific Connect Lambda Function Association.
@@ -1431,15 +1444,18 @@ Future<GetLambdaFunctionAssociationResult> getLambdaFunctionAssociation(
   return GetLambdaFunctionAssociationResult.fromMap(result);
 }
 
-pulumi.Output<GetLambdaFunctionAssociationResult> getLambdaFunctionAssociationOutput(
+pulumi.Output<GetLambdaFunctionAssociationResult>
+getLambdaFunctionAssociationOutput(
   GetLambdaFunctionAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getLambdaFunctionAssociation:getLambdaFunctionAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLambdaFunctionAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getLambdaFunctionAssociation:getLambdaFunctionAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLambdaFunctionAssociationResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Prompt.
@@ -1573,11 +1589,13 @@ pulumi.Output<GetPromptResult> getPromptOutput(
   GetPromptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getPrompt:getPrompt',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPromptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getPrompt:getPrompt',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPromptResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Queue.
@@ -1821,11 +1839,13 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getQueue:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getQueue:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Quick Connect.
@@ -2069,11 +2089,13 @@ pulumi.Output<GetQuickConnectResult> getQuickConnectOutput(
   GetQuickConnectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getQuickConnect:getQuickConnect',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQuickConnectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getQuickConnect:getQuickConnect',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQuickConnectResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Routing Profile.
@@ -2317,11 +2339,13 @@ pulumi.Output<GetRoutingProfileResult> getRoutingProfileOutput(
   GetRoutingProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getRoutingProfile:getRoutingProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoutingProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getRoutingProfile:getRoutingProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoutingProfileResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Security Profile.
@@ -2565,11 +2589,13 @@ pulumi.Output<GetSecurityProfileResult> getSecurityProfileOutput(
   GetSecurityProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getSecurityProfile:getSecurityProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getSecurityProfile:getSecurityProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityProfileResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect User.
@@ -2813,11 +2839,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getUser:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getUser:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect User Hierarchy Group.
@@ -3061,11 +3089,13 @@ pulumi.Output<GetUserHierarchyGroupResult> getUserHierarchyGroupOutput(
   GetUserHierarchyGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getUserHierarchyGroup:getUserHierarchyGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserHierarchyGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getUserHierarchyGroup:getUserHierarchyGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserHierarchyGroupResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect User Hierarchy Structure
@@ -3190,11 +3220,13 @@ pulumi.Output<GetUserHierarchyStructureResult> getUserHierarchyStructureOutput(
   GetUserHierarchyStructureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getUserHierarchyStructure:getUserHierarchyStructure',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserHierarchyStructureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getUserHierarchyStructure:getUserHierarchyStructure',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserHierarchyStructureResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Connect Vocabulary.
@@ -3438,9 +3470,11 @@ pulumi.Output<GetVocabularyResult> getVocabularyOutput(
   GetVocabularyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:connect/getVocabulary:getVocabulary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVocabularyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:connect/getVocabulary:getVocabulary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVocabularyResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_policy_assignment_args.dart';
 import 'get_access_policy_assignment_result.dart';
 import 'get_database_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetAccessPolicyAssignmentResult> getAccessPolicyAssignmentOutput(
   GetAccessPolicyAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redisenterprise:getAccessPolicyAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redisenterprise:getAccessPolicyAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyAssignmentResult.fromMap);
 }
 
 /// Gets information about a database in a Redis Enterprise cluster.
@@ -67,11 +70,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redisenterprise:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redisenterprise:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the Redis Enterprise cluster.
@@ -94,15 +99,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redisenterprise:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redisenterprise:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets information about a Redis Enterprise cluster
@@ -129,11 +137,13 @@ pulumi.Output<GetRedisEnterpriseResult> getRedisEnterpriseOutput(
   GetRedisEnterpriseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redisenterprise:getRedisEnterprise',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRedisEnterpriseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redisenterprise:getRedisEnterprise',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRedisEnterpriseResult.fromMap);
 }
 
 /// Retrieves the access keys for the Redis Enterprise database.
@@ -160,11 +170,13 @@ pulumi.Output<ListDatabaseKeysResult> listDatabaseKeysOutput(
   ListDatabaseKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redisenterprise:listDatabaseKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDatabaseKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redisenterprise:listDatabaseKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDatabaseKeysResult.fromMap);
 }
 
 /// Lists the available SKUs for scaling the Redis Enterprise cluster.
@@ -174,7 +186,8 @@ pulumi.Output<ListDatabaseKeysResult> listDatabaseKeysOutput(
 /// Other available API versions: 2025-05-01-preview, 2025-08-01-preview, 2026-02-01-preview, 2026-05-01-preview, 2026-06-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native redisenterprise [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_redisenterprise_list_redis_enterprise_skus_for_scaling_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListRedisEnterpriseSkusForScalingResult> listRedisEnterpriseSkusForScaling(
+Future<ListRedisEnterpriseSkusForScalingResult>
+listRedisEnterpriseSkusForScaling(
   ListRedisEnterpriseSkusForScalingArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -187,13 +200,16 @@ Future<ListRedisEnterpriseSkusForScalingResult> listRedisEnterpriseSkusForScalin
   return ListRedisEnterpriseSkusForScalingResult.fromMap(result);
 }
 
-pulumi.Output<ListRedisEnterpriseSkusForScalingResult> listRedisEnterpriseSkusForScalingOutput(
+pulumi.Output<ListRedisEnterpriseSkusForScalingResult>
+listRedisEnterpriseSkusForScalingOutput(
   ListRedisEnterpriseSkusForScalingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:redisenterprise:listRedisEnterpriseSkusForScaling',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListRedisEnterpriseSkusForScalingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:redisenterprise:listRedisEnterpriseSkusForScaling',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListRedisEnterpriseSkusForScalingResult.fromMap);
 }

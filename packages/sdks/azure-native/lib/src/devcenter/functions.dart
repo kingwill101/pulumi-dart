@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attached_network_by_dev_center_args.dart';
 import 'get_attached_network_by_dev_center_result.dart';
 import 'get_catalog_args.dart';
@@ -78,15 +79,18 @@ Future<GetAttachedNetworkByDevCenterResult> getAttachedNetworkByDevCenter(
   return GetAttachedNetworkByDevCenterResult.fromMap(result);
 }
 
-pulumi.Output<GetAttachedNetworkByDevCenterResult> getAttachedNetworkByDevCenterOutput(
+pulumi.Output<GetAttachedNetworkByDevCenterResult>
+getAttachedNetworkByDevCenterOutput(
   GetAttachedNetworkByDevCenterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getAttachedNetworkByDevCenter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttachedNetworkByDevCenterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getAttachedNetworkByDevCenter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttachedNetworkByDevCenterResult.fromMap);
 }
 
 /// Gets a catalog
@@ -113,11 +117,13 @@ pulumi.Output<GetCatalogResult> getCatalogOutput(
   GetCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogResult.fromMap);
 }
 
 /// Gets Catalog Devbox Definition error details
@@ -127,7 +133,8 @@ pulumi.Output<GetCatalogResult> getCatalogOutput(
 /// Other available API versions: 2023-08-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_catalog_dev_box_definition_error_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCatalogDevBoxDefinitionErrorDetailsResult> getCatalogDevBoxDefinitionErrorDetails(
+Future<GetCatalogDevBoxDefinitionErrorDetailsResult>
+getCatalogDevBoxDefinitionErrorDetails(
   GetCatalogDevBoxDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -140,15 +147,18 @@ Future<GetCatalogDevBoxDefinitionErrorDetailsResult> getCatalogDevBoxDefinitionE
   return GetCatalogDevBoxDefinitionErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetCatalogDevBoxDefinitionErrorDetailsResult> getCatalogDevBoxDefinitionErrorDetailsOutput(
+pulumi.Output<GetCatalogDevBoxDefinitionErrorDetailsResult>
+getCatalogDevBoxDefinitionErrorDetailsOutput(
   GetCatalogDevBoxDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getCatalogDevBoxDefinitionErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogDevBoxDefinitionErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getCatalogDevBoxDefinitionErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogDevBoxDefinitionErrorDetailsResult.fromMap);
 }
 
 /// Gets catalog synchronization error details
@@ -171,15 +181,18 @@ Future<GetCatalogSyncErrorDetailsResult> getCatalogSyncErrorDetails(
   return GetCatalogSyncErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetCatalogSyncErrorDetailsResult> getCatalogSyncErrorDetailsOutput(
+pulumi.Output<GetCatalogSyncErrorDetailsResult>
+getCatalogSyncErrorDetailsOutput(
   GetCatalogSyncErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getCatalogSyncErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogSyncErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getCatalogSyncErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogSyncErrorDetailsResult.fromMap);
 }
 
 /// Gets a specific curation profile.
@@ -206,11 +219,13 @@ pulumi.Output<GetCurationProfileResult> getCurationProfileOutput(
   GetCurationProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getCurationProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCurationProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getCurationProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCurationProfileResult.fromMap);
 }
 
 /// Gets Customization Task error details
@@ -233,15 +248,18 @@ Future<GetCustomizationTaskErrorDetailsResult> getCustomizationTaskErrorDetails(
   return GetCustomizationTaskErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomizationTaskErrorDetailsResult> getCustomizationTaskErrorDetailsOutput(
+pulumi.Output<GetCustomizationTaskErrorDetailsResult>
+getCustomizationTaskErrorDetailsOutput(
   GetCustomizationTaskErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getCustomizationTaskErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomizationTaskErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getCustomizationTaskErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomizationTaskErrorDetailsResult.fromMap);
 }
 
 /// Gets a Dev Box definition
@@ -268,11 +286,13 @@ pulumi.Output<GetDevBoxDefinitionResult> getDevBoxDefinitionOutput(
   GetDevBoxDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getDevBoxDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevBoxDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getDevBoxDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevBoxDefinitionResult.fromMap);
 }
 
 /// Gets a devcenter.
@@ -299,11 +319,13 @@ pulumi.Output<GetDevCenterResult> getDevCenterOutput(
   GetDevCenterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getDevCenter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevCenterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getDevCenter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevCenterResult.fromMap);
 }
 
 /// Gets Build details
@@ -313,7 +335,8 @@ pulumi.Output<GetDevCenterResult> getDevCenterOutput(
 /// Other available API versions: 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_dev_center_catalog_image_definition_build_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDevCenterCatalogImageDefinitionBuildDetailsResult> getDevCenterCatalogImageDefinitionBuildDetails(
+Future<GetDevCenterCatalogImageDefinitionBuildDetailsResult>
+getDevCenterCatalogImageDefinitionBuildDetails(
   GetDevCenterCatalogImageDefinitionBuildDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -326,15 +349,18 @@ Future<GetDevCenterCatalogImageDefinitionBuildDetailsResult> getDevCenterCatalog
   return GetDevCenterCatalogImageDefinitionBuildDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetDevCenterCatalogImageDefinitionBuildDetailsResult> getDevCenterCatalogImageDefinitionBuildDetailsOutput(
+pulumi.Output<GetDevCenterCatalogImageDefinitionBuildDetailsResult>
+getDevCenterCatalogImageDefinitionBuildDetailsOutput(
   GetDevCenterCatalogImageDefinitionBuildDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getDevCenterCatalogImageDefinitionBuildDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevCenterCatalogImageDefinitionBuildDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getDevCenterCatalogImageDefinitionBuildDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevCenterCatalogImageDefinitionBuildDetailsResult.fromMap);
 }
 
 /// Gets Image Definition error details
@@ -344,7 +370,8 @@ pulumi.Output<GetDevCenterCatalogImageDefinitionBuildDetailsResult> getDevCenter
 /// Other available API versions: 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_dev_center_catalog_image_definition_error_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDevCenterCatalogImageDefinitionErrorDetailsResult> getDevCenterCatalogImageDefinitionErrorDetails(
+Future<GetDevCenterCatalogImageDefinitionErrorDetailsResult>
+getDevCenterCatalogImageDefinitionErrorDetails(
   GetDevCenterCatalogImageDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -357,15 +384,18 @@ Future<GetDevCenterCatalogImageDefinitionErrorDetailsResult> getDevCenterCatalog
   return GetDevCenterCatalogImageDefinitionErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetDevCenterCatalogImageDefinitionErrorDetailsResult> getDevCenterCatalogImageDefinitionErrorDetailsOutput(
+pulumi.Output<GetDevCenterCatalogImageDefinitionErrorDetailsResult>
+getDevCenterCatalogImageDefinitionErrorDetailsOutput(
   GetDevCenterCatalogImageDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getDevCenterCatalogImageDefinitionErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevCenterCatalogImageDefinitionErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getDevCenterCatalogImageDefinitionErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevCenterCatalogImageDefinitionErrorDetailsResult.fromMap);
 }
 
 /// Gets a devcenter encryption set.
@@ -392,11 +422,13 @@ pulumi.Output<GetEncryptionSetResult> getEncryptionSetOutput(
   GetEncryptionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getEncryptionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEncryptionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getEncryptionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEncryptionSetResult.fromMap);
 }
 
 /// Gets Environment Definition error details
@@ -406,7 +438,8 @@ pulumi.Output<GetEncryptionSetResult> getEncryptionSetOutput(
 /// Other available API versions: 2023-08-01-preview, 2023-10-01-preview, 2024-05-01-preview, 2024-06-01-preview, 2024-07-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-02-01, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_environment_definition_error_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEnvironmentDefinitionErrorDetailsResult> getEnvironmentDefinitionErrorDetails(
+Future<GetEnvironmentDefinitionErrorDetailsResult>
+getEnvironmentDefinitionErrorDetails(
   GetEnvironmentDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -419,15 +452,18 @@ Future<GetEnvironmentDefinitionErrorDetailsResult> getEnvironmentDefinitionError
   return GetEnvironmentDefinitionErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetEnvironmentDefinitionErrorDetailsResult> getEnvironmentDefinitionErrorDetailsOutput(
+pulumi.Output<GetEnvironmentDefinitionErrorDetailsResult>
+getEnvironmentDefinitionErrorDetailsOutput(
   GetEnvironmentDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getEnvironmentDefinitionErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentDefinitionErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getEnvironmentDefinitionErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentDefinitionErrorDetailsResult.fromMap);
 }
 
 /// Gets an environment type.
@@ -454,11 +490,13 @@ pulumi.Output<GetEnvironmentTypeResult> getEnvironmentTypeOutput(
   GetEnvironmentTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getEnvironmentType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getEnvironmentType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentTypeResult.fromMap);
 }
 
 /// Gets a gallery
@@ -485,11 +523,13 @@ pulumi.Output<GetGalleryResult> getGalleryOutput(
   GetGalleryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getGallery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getGallery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryResult.fromMap);
 }
 
 /// Gets a network connection resource
@@ -516,11 +556,13 @@ pulumi.Output<GetNetworkConnectionResult> getNetworkConnectionOutput(
   GetNetworkConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getNetworkConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getNetworkConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkConnectionResult.fromMap);
 }
 
 /// Gets a devcenter plan.
@@ -547,11 +589,13 @@ pulumi.Output<GetPlanResult> getPlanOutput(
   GetPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlanResult.fromMap);
 }
 
 /// Gets a devcenter plan member.
@@ -578,11 +622,13 @@ pulumi.Output<GetPlanMemberResult> getPlanMemberOutput(
   GetPlanMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getPlanMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlanMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getPlanMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlanMemberResult.fromMap);
 }
 
 /// Gets a machine pool
@@ -609,11 +655,13 @@ pulumi.Output<GetPoolResult> getPoolOutput(
   GetPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoolResult.fromMap);
 }
 
 /// Gets a specific project.
@@ -640,11 +688,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Gets an associated project catalog.
@@ -671,11 +721,13 @@ pulumi.Output<GetProjectCatalogResult> getProjectCatalogOutput(
   GetProjectCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCatalogResult.fromMap);
 }
 
 /// Gets Environment Definition error details
@@ -685,7 +737,8 @@ pulumi.Output<GetProjectCatalogResult> getProjectCatalogOutput(
 /// Other available API versions: 2024-05-01-preview, 2024-06-01-preview, 2024-07-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-02-01, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_project_catalog_environment_definition_error_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProjectCatalogEnvironmentDefinitionErrorDetailsResult> getProjectCatalogEnvironmentDefinitionErrorDetails(
+Future<GetProjectCatalogEnvironmentDefinitionErrorDetailsResult>
+getProjectCatalogEnvironmentDefinitionErrorDetails(
   GetProjectCatalogEnvironmentDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -695,18 +748,23 @@ Future<GetProjectCatalogEnvironmentDefinitionErrorDetailsResult> getProjectCatal
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetProjectCatalogEnvironmentDefinitionErrorDetailsResult.fromMap(result);
+  return GetProjectCatalogEnvironmentDefinitionErrorDetailsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetProjectCatalogEnvironmentDefinitionErrorDetailsResult> getProjectCatalogEnvironmentDefinitionErrorDetailsOutput(
+pulumi.Output<GetProjectCatalogEnvironmentDefinitionErrorDetailsResult>
+getProjectCatalogEnvironmentDefinitionErrorDetailsOutput(
   GetProjectCatalogEnvironmentDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectCatalogEnvironmentDefinitionErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCatalogEnvironmentDefinitionErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectCatalogEnvironmentDefinitionErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCatalogEnvironmentDefinitionErrorDetailsResult.fromMap);
 }
 
 /// Gets Build details
@@ -716,7 +774,8 @@ pulumi.Output<GetProjectCatalogEnvironmentDefinitionErrorDetailsResult> getProje
 /// Other available API versions: 2024-07-01-preview, 2024-08-01-preview, 2025-02-01, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_project_catalog_image_definition_build_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProjectCatalogImageDefinitionBuildDetailsResult> getProjectCatalogImageDefinitionBuildDetails(
+Future<GetProjectCatalogImageDefinitionBuildDetailsResult>
+getProjectCatalogImageDefinitionBuildDetails(
   GetProjectCatalogImageDefinitionBuildDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -729,15 +788,18 @@ Future<GetProjectCatalogImageDefinitionBuildDetailsResult> getProjectCatalogImag
   return GetProjectCatalogImageDefinitionBuildDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetProjectCatalogImageDefinitionBuildDetailsResult> getProjectCatalogImageDefinitionBuildDetailsOutput(
+pulumi.Output<GetProjectCatalogImageDefinitionBuildDetailsResult>
+getProjectCatalogImageDefinitionBuildDetailsOutput(
   GetProjectCatalogImageDefinitionBuildDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectCatalogImageDefinitionBuildDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCatalogImageDefinitionBuildDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectCatalogImageDefinitionBuildDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCatalogImageDefinitionBuildDetailsResult.fromMap);
 }
 
 /// Gets Image Definition error details
@@ -747,7 +809,8 @@ pulumi.Output<GetProjectCatalogImageDefinitionBuildDetailsResult> getProjectCata
 /// Other available API versions: 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_project_catalog_image_definition_error_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProjectCatalogImageDefinitionErrorDetailsResult> getProjectCatalogImageDefinitionErrorDetails(
+Future<GetProjectCatalogImageDefinitionErrorDetailsResult>
+getProjectCatalogImageDefinitionErrorDetails(
   GetProjectCatalogImageDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -760,15 +823,18 @@ Future<GetProjectCatalogImageDefinitionErrorDetailsResult> getProjectCatalogImag
   return GetProjectCatalogImageDefinitionErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetProjectCatalogImageDefinitionErrorDetailsResult> getProjectCatalogImageDefinitionErrorDetailsOutput(
+pulumi.Output<GetProjectCatalogImageDefinitionErrorDetailsResult>
+getProjectCatalogImageDefinitionErrorDetailsOutput(
   GetProjectCatalogImageDefinitionErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectCatalogImageDefinitionErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCatalogImageDefinitionErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectCatalogImageDefinitionErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCatalogImageDefinitionErrorDetailsResult.fromMap);
 }
 
 /// Gets project catalog synchronization error details
@@ -778,7 +844,8 @@ pulumi.Output<GetProjectCatalogImageDefinitionErrorDetailsResult> getProjectCata
 /// Other available API versions: 2024-05-01-preview, 2024-06-01-preview, 2024-07-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-02-01, 2025-04-01-preview, 2025-07-01-preview, 2025-10-01-preview, 2026-01-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native devcenter [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_project_catalog_sync_error_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProjectCatalogSyncErrorDetailsResult> getProjectCatalogSyncErrorDetails(
+Future<GetProjectCatalogSyncErrorDetailsResult>
+getProjectCatalogSyncErrorDetails(
   GetProjectCatalogSyncErrorDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -791,15 +858,18 @@ Future<GetProjectCatalogSyncErrorDetailsResult> getProjectCatalogSyncErrorDetail
   return GetProjectCatalogSyncErrorDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetProjectCatalogSyncErrorDetailsResult> getProjectCatalogSyncErrorDetailsOutput(
+pulumi.Output<GetProjectCatalogSyncErrorDetailsResult>
+getProjectCatalogSyncErrorDetailsOutput(
   GetProjectCatalogSyncErrorDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectCatalogSyncErrorDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCatalogSyncErrorDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectCatalogSyncErrorDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCatalogSyncErrorDetailsResult.fromMap);
 }
 
 /// Gets a project environment type.
@@ -826,11 +896,13 @@ pulumi.Output<GetProjectEnvironmentTypeResult> getProjectEnvironmentTypeOutput(
   GetProjectEnvironmentTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectEnvironmentType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectEnvironmentTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectEnvironmentType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectEnvironmentTypeResult.fromMap);
 }
 
 /// Gets applicable inherited settings for this project.
@@ -853,15 +925,18 @@ Future<GetProjectInheritedSettingsResult> getProjectInheritedSettings(
   return GetProjectInheritedSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetProjectInheritedSettingsResult> getProjectInheritedSettingsOutput(
+pulumi.Output<GetProjectInheritedSettingsResult>
+getProjectInheritedSettingsOutput(
   GetProjectInheritedSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectInheritedSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectInheritedSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectInheritedSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectInheritedSettingsResult.fromMap);
 }
 
 /// Gets a specific project policy.
@@ -888,11 +963,13 @@ pulumi.Output<GetProjectPolicyResult> getProjectPolicyOutput(
   GetProjectPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getProjectPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getProjectPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectPolicyResult.fromMap);
 }
 
 /// Gets a schedule resource.
@@ -919,11 +996,13 @@ pulumi.Output<GetScheduleResult> getScheduleOutput(
   GetScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:getSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:getSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduleResult.fromMap);
 }
 
 /// Lists SKUs available to the project
@@ -950,9 +1029,11 @@ pulumi.Output<ListSkusByProjectResult> listSkusByProjectOutput(
   ListSkusByProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devcenter:listSkusByProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSkusByProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devcenter:listSkusByProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSkusByProjectResult.fromMap);
 }

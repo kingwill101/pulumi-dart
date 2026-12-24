@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_pool_args.dart';
 
 /// Agent Pool for customer managed deployments.
@@ -17,14 +18,19 @@ import 'agent_pool_args.dart';
 class AgentPool extends pulumi.CustomResource {
   /// The agent pool identifier.
   late final pulumi.Output<String> agentPoolId;
+
   /// Description of the agent pool.
   late final pulumi.Output<String?> description;
+
   /// Optional. Flag indicating whether to delete the agent pool even if stacks are configured to use it.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// Name of the agent pool, up to 100 characters. Only letters, digits, hyphens, underscores, spaces and periods are allowed. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). Characters that aren't allowed in the logical name are replaced with hyphens.
   late final pulumi.Output<String> name;
+
   /// The organization's name.
   late final pulumi.Output<String> organizationName;
+
   /// The agent pool's token's value.
   late final pulumi.Output<String> tokenValue;
 
@@ -37,12 +43,13 @@ class AgentPool extends pulumi.CustomResource {
     AgentPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:AgentPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['organizationName']).merge(options),
-          additionalSecretOutputs: const ['tokenValue'],
-        ) {
+         'pulumiservice:index:AgentPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(replaceOnChanges: ['organizationName'])
+             .merge(options),
+         additionalSecretOutputs: const ['tokenValue'],
+       ) {
     agentPoolId = registerOutput<String>('agentPoolId');
     description = registerOutput<String?>('description');
     forceDestroy = registerOutput<bool?>('forceDestroy');
@@ -58,13 +65,13 @@ class AgentPool extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['tokenValue'],
+        additionalSecretOutputs: const ['tokenValue'],
         isResourceReference: true,
       ) {
     agentPoolId = registerOutput<String>('agentPoolId');
     description = registerOutput<String?>('description');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
     tokenValue = registerOutput<String>('tokenValue', isSecret: true);
   }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolCapacity {
+class const PoolCapacity({
   /// Desired number of user sessions for the WorkSpaces Pool.
-  final pulumi.Input<int> desiredUserSessions;
-
-  /// Creates a new [PoolCapacity].
-  /// [desiredUserSessions] Desired number of user sessions for the WorkSpaces Pool.
-  const PoolCapacity({
-    required this.desiredUserSessions,
-  });
-
+  required final pulumi.Input<int> desiredUserSessions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'desiredUserSessions': desiredUserSessions,
-    };
+    return <String, dynamic>{'desiredUserSessions': desiredUserSessions};
   }
 
-  factory PoolCapacity.fromMap(Map<String, dynamic> map) {
-    return PoolCapacity(
-      desiredUserSessions: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['desiredUserSessions'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      desiredUserSessions: pulumi.decodeInput(
+        map['desiredUserSessions'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

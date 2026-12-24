@@ -2,28 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigSecurityConfigIdentityConfig {
+class const ClusterClusterConfigSecurityConfigIdentityConfig({
   /// The end user to service account mappings
   /// in a service account based multi-tenant cluster
   ///
   /// - - -
-  final pulumi.Input<Map<String, String>> userServiceAccountMapping;
-
-  /// Creates a new [ClusterClusterConfigSecurityConfigIdentityConfig].
-  /// [userServiceAccountMapping] The end user to service account mappings
-  const ClusterClusterConfigSecurityConfigIdentityConfig({
-    required this.userServiceAccountMapping,
-  });
-
+  required final pulumi.Input<Map<String, String>> userServiceAccountMapping,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'userServiceAccountMapping': userServiceAccountMapping,
     };
   }
 
-  factory ClusterClusterConfigSecurityConfigIdentityConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigSecurityConfigIdentityConfig(
-      userServiceAccountMapping: pulumi.Input.fromValue((map['userServiceAccountMapping'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userServiceAccountMapping: pulumi.decodeInput(
+        map['userServiceAccountMapping'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

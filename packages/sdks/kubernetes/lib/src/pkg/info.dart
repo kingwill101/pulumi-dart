@@ -3,57 +3,33 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Info contains versioning information. how we'll want to distribute that information.
-class Info {
-  final pulumi.Input<String> buildDate;
-  final pulumi.Input<String> compiler;
+class const Info({
+  required final pulumi.Input<String> buildDate,
+  required final pulumi.Input<String> compiler,
+
   /// EmulationMajor is the major version of the emulation version
-  final pulumi.Input<String?>? emulationMajor;
+  final pulumi.Input<String?>? emulationMajor,
+
   /// EmulationMinor is the minor version of the emulation version
-  final pulumi.Input<String?>? emulationMinor;
-  final pulumi.Input<String> gitCommit;
-  final pulumi.Input<String> gitTreeState;
-  final pulumi.Input<String> gitVersion;
-  final pulumi.Input<String> goVersion;
+  final pulumi.Input<String?>? emulationMinor,
+  required final pulumi.Input<String> gitCommit,
+  required final pulumi.Input<String> gitTreeState,
+  required final pulumi.Input<String> gitVersion,
+  required final pulumi.Input<String> goVersion,
+
   /// Major is the major version of the binary version
-  final pulumi.Input<String> major;
+  required final pulumi.Input<String> major,
+
   /// MinCompatibilityMajor is the major version of the minimum compatibility version
-  final pulumi.Input<String?>? minCompatibilityMajor;
+  final pulumi.Input<String?>? minCompatibilityMajor,
+
   /// MinCompatibilityMinor is the minor version of the minimum compatibility version
-  final pulumi.Input<String?>? minCompatibilityMinor;
+  final pulumi.Input<String?>? minCompatibilityMinor,
+
   /// Minor is the minor version of the binary version
-  final pulumi.Input<String> minor;
-  final pulumi.Input<String> platform;
-
-  /// Creates a new [Info].
-  /// [buildDate] Required.
-  /// [compiler] Required.
-  /// [emulationMajor] EmulationMajor is the major version of the emulation version
-  /// [emulationMinor] EmulationMinor is the minor version of the emulation version
-  /// [gitCommit] Required.
-  /// [gitTreeState] Required.
-  /// [gitVersion] Required.
-  /// [goVersion] Required.
-  /// [major] Major is the major version of the binary version
-  /// [minCompatibilityMajor] MinCompatibilityMajor is the major version of the minimum compatibility version
-  /// [minCompatibilityMinor] MinCompatibilityMinor is the minor version of the minimum compatibility version
-  /// [minor] Minor is the minor version of the binary version
-  /// [platform] Required.
-  const Info({
-    required this.buildDate,
-    required this.compiler,
-    this.emulationMajor,
-    this.emulationMinor,
-    required this.gitCommit,
-    required this.gitTreeState,
-    required this.gitVersion,
-    required this.goVersion,
-    required this.major,
-    this.minCompatibilityMajor,
-    this.minCompatibilityMinor,
-    required this.minor,
-    required this.platform,
-  });
-
+  required final pulumi.Input<String> minor,
+  required final pulumi.Input<String> platform,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'buildDate': buildDate,
@@ -72,21 +48,36 @@ class Info {
     };
   }
 
-  factory Info.fromMap(Map<String, dynamic> map) {
-    return Info(
-      buildDate: pulumi.Input.fromValue(map['buildDate'] as String),
-      compiler: pulumi.Input.fromValue(map['compiler'] as String),
-      emulationMajor: (() { final guardedValue = map['emulationMajor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emulationMinor: (() { final guardedValue = map['emulationMinor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gitCommit: pulumi.Input.fromValue(map['gitCommit'] as String),
-      gitTreeState: pulumi.Input.fromValue(map['gitTreeState'] as String),
-      gitVersion: pulumi.Input.fromValue(map['gitVersion'] as String),
-      goVersion: pulumi.Input.fromValue(map['goVersion'] as String),
-      major: pulumi.Input.fromValue(map['major'] as String),
-      minCompatibilityMajor: (() { final guardedValue = map['minCompatibilityMajor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minCompatibilityMinor: (() { final guardedValue = map['minCompatibilityMinor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minor: pulumi.Input.fromValue(map['minor'] as String),
-      platform: pulumi.Input.fromValue(map['platform'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      buildDate: pulumi.decodeInput(map['buildDate'], pulumi.decodeString),
+      compiler: pulumi.decodeInput(map['compiler'], pulumi.decodeString),
+      emulationMajor: pulumi.decodeOptionalInput(
+        map['emulationMajor'],
+        pulumi.decodeString,
+      ),
+      emulationMinor: pulumi.decodeOptionalInput(
+        map['emulationMinor'],
+        pulumi.decodeString,
+      ),
+      gitCommit: pulumi.decodeInput(map['gitCommit'], pulumi.decodeString),
+      gitTreeState: pulumi.decodeInput(
+        map['gitTreeState'],
+        pulumi.decodeString,
+      ),
+      gitVersion: pulumi.decodeInput(map['gitVersion'], pulumi.decodeString),
+      goVersion: pulumi.decodeInput(map['goVersion'], pulumi.decodeString),
+      major: pulumi.decodeInput(map['major'], pulumi.decodeString),
+      minCompatibilityMajor: pulumi.decodeOptionalInput(
+        map['minCompatibilityMajor'],
+        pulumi.decodeString,
+      ),
+      minCompatibilityMinor: pulumi.decodeOptionalInput(
+        map['minCompatibilityMinor'],
+        pulumi.decodeString,
+      ),
+      minor: pulumi.decodeInput(map['minor'], pulumi.decodeString),
+      platform: pulumi.decodeInput(map['platform'], pulumi.decodeString),
     );
   }
 }

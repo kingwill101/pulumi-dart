@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NamespaceCustomerManagedKey.
 /// {@endtemplate}
 /// {@macro pulumi_servicebus_namespace_customer_managed_key_namespace_customer_managed_key_args_doc}
-class NamespaceCustomerManagedKeyArgs {
+class const NamespaceCustomerManagedKeyArgs({
   /// Used to specify whether enable Infrastructure Encryption. Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? infrastructureEncryptionEnabled;
+  final pulumi.Input<bool?>? infrastructureEncryptionEnabled,
+
   /// The ID of the Key Vault Key which should be used to Encrypt the data in this Service Bus Namespace.
-  final pulumi.Input<String> keyVaultKeyId;
+  required final pulumi.Input<String> keyVaultKeyId,
+
   /// The ID of the Service Bus namespace. Changing this forces a new resource to be created.
-  final pulumi.Input<String> namespaceId;
-
-  /// Creates a new [NamespaceCustomerManagedKeyArgs].
-  /// [infrastructureEncryptionEnabled] Used to specify whether enable Infrastructure Encryption. Changing this forces a new resource to be created.
-  /// [keyVaultKeyId] The ID of the Key Vault Key which should be used to Encrypt the data in this Service Bus Namespace.
-  /// [namespaceId] The ID of the Service Bus namespace. Changing this forces a new resource to be created.
-  const NamespaceCustomerManagedKeyArgs({
-    this.infrastructureEncryptionEnabled,
-    required this.keyVaultKeyId,
-    required this.namespaceId,
-  });
-
+  required final pulumi.Input<String> namespaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'infrastructureEncryptionEnabled': ?infrastructureEncryptionEnabled,
@@ -32,11 +24,17 @@ class NamespaceCustomerManagedKeyArgs {
     };
   }
 
-  factory NamespaceCustomerManagedKeyArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceCustomerManagedKeyArgs(
-      infrastructureEncryptionEnabled: (() { final guardedValue = map['infrastructureEncryptionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      keyVaultKeyId: pulumi.Input.fromValue(map['keyVaultKeyId'] as String),
-      namespaceId: pulumi.Input.fromValue(map['namespaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      infrastructureEncryptionEnabled: pulumi.decodeOptionalInput(
+        map['infrastructureEncryptionEnabled'],
+        pulumi.decodeBool,
+      ),
+      keyVaultKeyId: pulumi.decodeInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      namespaceId: pulumi.decodeInput(map['namespaceId'], pulumi.decodeString),
     );
   }
 }

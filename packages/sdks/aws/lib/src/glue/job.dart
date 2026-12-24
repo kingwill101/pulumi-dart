@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_args.dart';
 import 'job_command.dart';
 import 'job_execution_property.dart';
@@ -1641,52 +1642,76 @@ import 'job_state.dart';
 class Job extends pulumi.CustomResource {
   /// ARN of Glue Job
   late final pulumi.Output<String> arn;
+
   /// Command of the job. Defined below.
   late final pulumi.Output<JobCommand> command;
+
   /// List of connections used for this job.
   late final pulumi.Output<List<String>?> connections;
+
   /// Map of default arguments for this job. You can specify arguments here that your own job-execution script consumes, as well as arguments that AWS Glue itself consumes. For information about how to specify and consume your own Job arguments, see the [Calling AWS Glue APIs in Python](http://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-calling.html) topic in the developer guide. For information about the key-value pairs that AWS Glue consumes to set up your job, see the [Special Parameters Used by AWS Glue](http://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-python-glue-arguments.html) topic in the developer guide.
   late final pulumi.Output<Map<String, String>?> defaultArguments;
+
   /// Description of the job.
   late final pulumi.Output<String?> description;
+
   /// Execution class for the job. The standard execution class is ideal for time-sensitive workloads that require fast job startup and dedicated resources. Valid value: `FLEX`, `STANDARD`.
   late final pulumi.Output<String?> executionClass;
+
   /// Execution property of the job. Defined below.
   late final pulumi.Output<JobExecutionProperty> executionProperty;
+
   /// Version of glue to use, for example "1.0". Ray jobs should set this to 4.0 or greater. For information about available versions, see the [AWS Glue Release Notes](https://docs.aws.amazon.com/glue/latest/dg/release-notes.html).
   late final pulumi.Output<String> glueVersion;
+
   /// How a job was created. Valid values are `SCRIPT`, `NOTEBOOK` and `VISUAL`.
   late final pulumi.Output<String> jobMode;
+
   /// Whether job run queuing is enabled for the job runs for this job. A value of true means job run queuing is enabled for the job runs. If false or not populated, the job runs will not be considered for queueing.
   late final pulumi.Output<bool?> jobRunQueuingEnabled;
+
   /// Day of the week and hour for the maintenance window for streaming jobs.
   late final pulumi.Output<String?> maintenanceWindow;
+
   /// Maximum number of AWS Glue data processing units (DPUs) that can be allocated when this job runs. `Required` when `pythonshell` is set, accept either `0.0625` or `1.0`. Use `numberOfWorkers` and `workerType` arguments instead with `glueVersion` `2.0` and above.
   late final pulumi.Output<double> maxCapacity;
+
   /// Maximum number of times to retry this job if it fails.
   late final pulumi.Output<int?> maxRetries;
+
   /// Name you assign to this job. It must be unique in your account.
   late final pulumi.Output<String> name;
+
   /// Non-overridable arguments for this job, specified as name-value pairs.
   late final pulumi.Output<Map<String, String>?> nonOverridableArguments;
+
   /// Notification property of the job. Defined below.
   late final pulumi.Output<JobNotificationProperty> notificationProperty;
+
   /// Number of workers of a defined workerType that are allocated when a job runs.
   late final pulumi.Output<int> numberOfWorkers;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role associated with this job.
   late final pulumi.Output<String> roleArn;
+
   /// Name of the Security Configuration to be associated with the job.
   late final pulumi.Output<String?> securityConfiguration;
+
   /// Details for a source control configuration for a job, allowing synchronization of job artifacts to or from a remote repository. Defined below.
   late final pulumi.Output<JobSourceControlDetails?> sourceControlDetails;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Job timeout in minutes. The default is 2880 minutes (48 hours) for `glueetl` and `pythonshell` jobs, and 0 (unlimited) for `gluestreaming` jobs. Leave this attribute argument unconfigured for `glueray` jobs.
   late final pulumi.Output<int> timeout;
+
   /// Type of predefined worker that is allocated when a job runs. Valid values: `Standard`, `G.1X`, `G.2X`, `G.025X`, `G.4X`, `G.8X`, `G.12X`, `G.16X`, `R.1X`, `R.2X`, `R.4X`, `R.8X`, `Z.2X` (Ray jobs). See the [AWS documentation](https://docs.aws.amazon.com/glue/latest/dg/worker-types.html) for details.
   late final pulumi.Output<String> workerType;
 
@@ -1694,23 +1719,39 @@ class Job extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Job]. {@macro pulumi_glue_job_job_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Job(
-    String name, {
-    JobArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:glue/job:Job',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Job(String name, {JobArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:glue/job:Job',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    command = registerOutput<JobCommand>('command', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobCommand.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connections = registerOutput<List<String>?>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    defaultArguments = registerOutput<Map<String, String>?>('defaultArguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    command = registerOutput<JobCommand>(
+      'command',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobCommand.fromMap),
+    );
+    connections = registerOutput<List<String>?>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    defaultArguments = registerOutput<Map<String, String>?>(
+      'defaultArguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionClass = registerOutput<String?>('executionClass');
-    executionProperty = registerOutput<JobExecutionProperty>('executionProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobExecutionProperty.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    executionProperty = registerOutput<JobExecutionProperty>(
+      'executionProperty',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobExecutionProperty.fromMap),
+    );
     glueVersion = registerOutput<String>('glueVersion');
     jobMode = registerOutput<String>('jobMode');
     jobRunQueuingEnabled = registerOutput<bool?>('jobRunQueuingEnabled');
@@ -1718,15 +1759,41 @@ class Job extends pulumi.CustomResource {
     maxCapacity = registerOutput<double>('maxCapacity');
     maxRetries = registerOutput<int?>('maxRetries');
     this.name = registerOutput<String>('name');
-    nonOverridableArguments = registerOutput<Map<String, String>?>('nonOverridableArguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    notificationProperty = registerOutput<JobNotificationProperty>('notificationProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobNotificationProperty.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nonOverridableArguments = registerOutput<Map<String, String>?>(
+      'nonOverridableArguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    notificationProperty = registerOutput<JobNotificationProperty>(
+      'notificationProperty',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobNotificationProperty.fromMap),
+    );
     numberOfWorkers = registerOutput<int>('numberOfWorkers');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     securityConfiguration = registerOutput<String?>('securityConfiguration');
-    sourceControlDetails = registerOutput<JobSourceControlDetails?>('sourceControlDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobSourceControlDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sourceControlDetails = registerOutput<JobSourceControlDetails?>(
+      'sourceControlDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobSourceControlDetails.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<int>('timeout');
     workerType = registerOutput<String>('workerType');
   }
@@ -1750,18 +1817,37 @@ class Job extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/job:Job',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/job:Job',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    command = registerOutput<JobCommand>('command', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobCommand.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connections = registerOutput<List<String>?>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    defaultArguments = registerOutput<Map<String, String>?>('defaultArguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    command = registerOutput<JobCommand>(
+      'command',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobCommand.fromMap),
+    );
+    connections = registerOutput<List<String>?>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    defaultArguments = registerOutput<Map<String, String>?>(
+      'defaultArguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionClass = registerOutput<String?>('executionClass');
-    executionProperty = registerOutput<JobExecutionProperty>('executionProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobExecutionProperty.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    executionProperty = registerOutput<JobExecutionProperty>(
+      'executionProperty',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobExecutionProperty.fromMap),
+    );
     glueVersion = registerOutput<String>('glueVersion');
     jobMode = registerOutput<String>('jobMode');
     jobRunQueuingEnabled = registerOutput<bool?>('jobRunQueuingEnabled');
@@ -1769,15 +1855,41 @@ class Job extends pulumi.CustomResource {
     maxCapacity = registerOutput<double>('maxCapacity');
     maxRetries = registerOutput<int?>('maxRetries');
     this.name = registerOutput<String>('name');
-    nonOverridableArguments = registerOutput<Map<String, String>?>('nonOverridableArguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    notificationProperty = registerOutput<JobNotificationProperty>('notificationProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobNotificationProperty.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nonOverridableArguments = registerOutput<Map<String, String>?>(
+      'nonOverridableArguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    notificationProperty = registerOutput<JobNotificationProperty>(
+      'notificationProperty',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobNotificationProperty.fromMap),
+    );
     numberOfWorkers = registerOutput<int>('numberOfWorkers');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     securityConfiguration = registerOutput<String?>('securityConfiguration');
-    sourceControlDetails = registerOutput<JobSourceControlDetails?>('sourceControlDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobSourceControlDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sourceControlDetails = registerOutput<JobSourceControlDetails?>(
+      'sourceControlDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobSourceControlDetails.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<int>('timeout');
     workerType = registerOutput<String>('workerType');
   }
@@ -1792,28 +1904,73 @@ class Job extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    command = registerOutput<JobCommand>('command', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobCommand.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connections = registerOutput<List<String>?>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    defaultArguments = registerOutput<Map<String, String>?>('defaultArguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    command = registerOutput<JobCommand>(
+      'command',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, JobCommand.fromMap),
+    );
+    connections = registerOutput<List<String>?>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    defaultArguments = registerOutput<Map<String, String>?>(
+      'defaultArguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     executionClass = registerOutput<String?>('executionClass');
-    executionProperty = registerOutput<JobExecutionProperty>('executionProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobExecutionProperty.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    executionProperty = registerOutput<JobExecutionProperty>(
+      'executionProperty',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobExecutionProperty.fromMap),
+    );
     glueVersion = registerOutput<String>('glueVersion');
     jobMode = registerOutput<String>('jobMode');
     jobRunQueuingEnabled = registerOutput<bool?>('jobRunQueuingEnabled');
     maintenanceWindow = registerOutput<String?>('maintenanceWindow');
     maxCapacity = registerOutput<double>('maxCapacity');
     maxRetries = registerOutput<int?>('maxRetries');
-    this.name = registerOutput<String>('name');
-    nonOverridableArguments = registerOutput<Map<String, String>?>('nonOverridableArguments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    notificationProperty = registerOutput<JobNotificationProperty>('notificationProperty', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobNotificationProperty.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    nonOverridableArguments = registerOutput<Map<String, String>?>(
+      'nonOverridableArguments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    notificationProperty = registerOutput<JobNotificationProperty>(
+      'notificationProperty',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobNotificationProperty.fromMap),
+    );
     numberOfWorkers = registerOutput<int>('numberOfWorkers');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     securityConfiguration = registerOutput<String?>('securityConfiguration');
-    sourceControlDetails = registerOutput<JobSourceControlDetails?>('sourceControlDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return JobSourceControlDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sourceControlDetails = registerOutput<JobSourceControlDetails?>(
+      'sourceControlDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, JobSourceControlDetails.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeout = registerOutput<int>('timeout');
     workerType = registerOutput<String>('workerType');
   }

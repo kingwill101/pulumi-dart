@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementRuleGroupReferenceStatementExcludedRule {
+class const WebAclRuleStatementRuleGroupReferenceStatementExcludedRule({
   /// Name of the rule to exclude from the rule group.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [WebAclRuleStatementRuleGroupReferenceStatementExcludedRule].
-  /// [name] Name of the rule to exclude from the rule group.
-  const WebAclRuleStatementRuleGroupReferenceStatementExcludedRule({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory WebAclRuleStatementRuleGroupReferenceStatementExcludedRule.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementRuleGroupReferenceStatementExcludedRule(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

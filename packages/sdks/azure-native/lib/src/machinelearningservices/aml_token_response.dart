@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AML Token identity configuration.
-class AmlTokenResponse {
+class const AmlTokenResponse({
   /// Enum to determine identity framework.
   /// Expected value is 'AMLToken'.
-  final pulumi.Input<String> identityType;
-
-  /// Creates a new [AmlTokenResponse].
-  /// [identityType] Enum to determine identity framework.
-  const AmlTokenResponse({
-    required this.identityType,
-  });
-
+  required final pulumi.Input<String> identityType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identityType': identityType,
-    };
+    return <String, dynamic>{'identityType': identityType};
   }
 
-  factory AmlTokenResponse.fromMap(Map<String, dynamic> map) {
-    return AmlTokenResponse(
-      identityType: pulumi.Input.fromValue(map['identityType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityType: pulumi.decodeInput(
+        map['identityType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

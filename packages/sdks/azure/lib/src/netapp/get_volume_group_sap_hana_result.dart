@@ -1,45 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_volume_group_sap_hana_volume.dart';
 
 /// Result data returned by getVolumeGroupSapHana.
-class GetVolumeGroupSapHanaResult {
-  final String? accountName;
+class const GetVolumeGroupSapHanaResult({
+  final String? accountName,
+
   /// The application identifier.
-  final String? applicationIdentifier;
+  final String? applicationIdentifier,
+
   /// Volume group description.
-  final String? groupDescription;
+  final String? groupDescription,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Azure Region where the Application Volume Group exists.
-  final String? location;
+  final String? location,
+
   /// The name of this volume.
-  final String? name;
-  final String? resourceGroupName;
+  final String? name,
+  final String? resourceGroupName,
+
   /// A `volume` block as defined below.
-  final List<GetVolumeGroupSapHanaVolume>? volumes;
-
-  /// Creates a new [GetVolumeGroupSapHanaResult].
-  /// [accountName] Optional.
-  /// [applicationIdentifier] The application identifier.
-  /// [groupDescription] Volume group description.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The Azure Region where the Application Volume Group exists.
-  /// [name] The name of this volume.
-  /// [resourceGroupName] Optional.
-  /// [volumes] A `volume` block as defined below.
-  const GetVolumeGroupSapHanaResult({
-    this.accountName,
-    this.applicationIdentifier,
-    this.groupDescription,
-    this.id,
-    this.location,
-    this.name,
-    this.resourceGroupName,
-    this.volumes,
-  });
-
+  final List<GetVolumeGroupSapHanaVolume>? volumes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': ?accountName,
@@ -49,20 +36,43 @@ class GetVolumeGroupSapHanaResult {
       'location': ?location,
       'name': ?name,
       'resourceGroupName': ?resourceGroupName,
-      'volumes': ?(() { final guardedValue = volumes; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVolumeGroupSapHanaVolume, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'volumes': ?switch (volumes) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetVolumeGroupSapHanaVolume,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetVolumeGroupSapHanaResult.fromMap(Map<String, dynamic> map) {
-    return GetVolumeGroupSapHanaResult(
-      accountName: (() { final guardedValue = map['accountName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      applicationIdentifier: (() { final guardedValue = map['applicationIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      groupDescription: (() { final guardedValue = map['groupDescription']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      volumes: (() { final guardedValue = map['volumes']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVolumeGroupSapHanaVolume>(guardedValue, (value) => GetVolumeGroupSapHanaVolume.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeOptional(
+        map['accountName'],
+        pulumi.decodeString,
+      ),
+      applicationIdentifier: pulumi.decodeOptional(
+        map['applicationIdentifier'],
+        pulumi.decodeString,
+      ),
+      groupDescription: pulumi.decodeOptional(
+        map['groupDescription'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      volumes: pulumi.decodeOptional(
+        map['volumes'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetVolumeGroupSapHanaVolume.fromMap),
+      ),
     );
   }
 }

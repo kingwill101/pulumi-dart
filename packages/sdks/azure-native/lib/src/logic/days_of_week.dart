@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum DaysOfWeek implements pulumi.PulumiEnum<String> {
+enum DaysOfWeek(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSunday("Sunday"),
   valueMonday("Monday"),
   valueTuesday("Tuesday"),
@@ -9,16 +10,14 @@ enum DaysOfWeek implements pulumi.PulumiEnum<String> {
   valueFriday("Friday"),
   valueSaturday("Saturday");
 
-  const DaysOfWeek(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DaysOfWeek fromValue(String value) {
-    for (final item in DaysOfWeek.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DaysOfWeek value: $value');
-  }
+  static DaysOfWeek fromValue(String value) => switch (value) {
+    "Sunday" => .valueSunday,
+    "Monday" => .valueMonday,
+    "Tuesday" => .valueTuesday,
+    "Wednesday" => .valueWednesday,
+    "Thursday" => .valueThursday,
+    "Friday" => .valueFriday,
+    "Saturday" => .valueSaturday,
+    _ => throw ArgumentError('Unknown DaysOfWeek value: $value'),
+  };
 }

@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduledQueryLastRunSummaryExecutionStat {
+class const ScheduledQueryLastRunSummaryExecutionStat({
   /// Bytes metered for a single scheduled query run.
-  final pulumi.Input<int?>? bytesMetered;
+  final pulumi.Input<int?>? bytesMetered,
+
   /// Bytes scanned for a single scheduled query run.
-  final pulumi.Input<int?>? cumulativeBytesScanned;
+  final pulumi.Input<int?>? cumulativeBytesScanned,
+
   /// Data writes metered for records ingested in a single scheduled query run.
-  final pulumi.Input<int?>? dataWrites;
+  final pulumi.Input<int?>? dataWrites,
+
   /// Total time, measured in milliseconds, that was needed for the scheduled query run to complete.
-  final pulumi.Input<int?>? executionTimeInMillis;
+  final pulumi.Input<int?>? executionTimeInMillis,
+
   /// Number of rows present in the output from running a query before ingestion to destination data source.
-  final pulumi.Input<int?>? queryResultRows;
+  final pulumi.Input<int?>? queryResultRows,
+
   /// Number of records ingested for a single scheduled query run.
-  final pulumi.Input<int?>? recordsIngested;
-
-  /// Creates a new [ScheduledQueryLastRunSummaryExecutionStat].
-  /// [bytesMetered] Bytes metered for a single scheduled query run.
-  /// [cumulativeBytesScanned] Bytes scanned for a single scheduled query run.
-  /// [dataWrites] Data writes metered for records ingested in a single scheduled query run.
-  /// [executionTimeInMillis] Total time, measured in milliseconds, that was needed for the scheduled query run to complete.
-  /// [queryResultRows] Number of rows present in the output from running a query before ingestion to destination data source.
-  /// [recordsIngested] Number of records ingested for a single scheduled query run.
-  const ScheduledQueryLastRunSummaryExecutionStat({
-    this.bytesMetered,
-    this.cumulativeBytesScanned,
-    this.dataWrites,
-    this.executionTimeInMillis,
-    this.queryResultRows,
-    this.recordsIngested,
-  });
-
+  final pulumi.Input<int?>? recordsIngested,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bytesMetered': ?bytesMetered,
@@ -43,14 +32,32 @@ class ScheduledQueryLastRunSummaryExecutionStat {
     };
   }
 
-  factory ScheduledQueryLastRunSummaryExecutionStat.fromMap(Map<String, dynamic> map) {
-    return ScheduledQueryLastRunSummaryExecutionStat(
-      bytesMetered: (() { final guardedValue = map['bytesMetered']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      cumulativeBytesScanned: (() { final guardedValue = map['cumulativeBytesScanned']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      dataWrites: (() { final guardedValue = map['dataWrites']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      executionTimeInMillis: (() { final guardedValue = map['executionTimeInMillis']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      queryResultRows: (() { final guardedValue = map['queryResultRows']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      recordsIngested: (() { final guardedValue = map['recordsIngested']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytesMetered: pulumi.decodeOptionalInput(
+        map['bytesMetered'],
+        pulumi.decodeInt,
+      ),
+      cumulativeBytesScanned: pulumi.decodeOptionalInput(
+        map['cumulativeBytesScanned'],
+        pulumi.decodeInt,
+      ),
+      dataWrites: pulumi.decodeOptionalInput(
+        map['dataWrites'],
+        pulumi.decodeInt,
+      ),
+      executionTimeInMillis: pulumi.decodeOptionalInput(
+        map['executionTimeInMillis'],
+        pulumi.decodeInt,
+      ),
+      queryResultRows: pulumi.decodeOptionalInput(
+        map['queryResultRows'],
+        pulumi.decodeInt,
+      ),
+      recordsIngested: pulumi.decodeOptionalInput(
+        map['recordsIngested'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

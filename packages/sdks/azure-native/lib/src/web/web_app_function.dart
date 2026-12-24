@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'web_app_function_args.dart';
 
@@ -17,38 +18,55 @@ import 'web_app_function_args.dart';
 class WebAppFunction extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Config information.
   late final pulumi.Output<dynamic> config;
+
   /// Config URI.
   late final pulumi.Output<String?> configHref;
+
   /// File list.
   late final pulumi.Output<Map<String, String>?> files;
+
   /// Function App ID.
   late final pulumi.Output<String?> functionAppId;
+
   /// Function URI.
   late final pulumi.Output<String?> href;
+
   /// The invocation URL
   late final pulumi.Output<String?> invokeUrlTemplate;
+
   /// Gets or sets a value indicating whether the function is disabled
   late final pulumi.Output<bool?> isDisabled;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The function language
   late final pulumi.Output<String?> language;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Script URI.
   late final pulumi.Output<String?> scriptHref;
+
   /// Script root path URI.
   late final pulumi.Output<String?> scriptRootPathHref;
+
   /// Secrets file URI.
   late final pulumi.Output<String?> secretsFileHref;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Test data used when testing via the Azure Portal.
   late final pulumi.Output<String?> testData;
+
   /// Test data URI.
   late final pulumi.Output<String?> testDataHref;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -61,15 +79,21 @@ class WebAppFunction extends pulumi.CustomResource {
     WebAppFunctionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppFunction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppFunction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     config = registerOutput<dynamic>('config');
     configHref = registerOutput<String?>('configHref');
-    files = registerOutput<Map<String, String>?>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    files = registerOutput<Map<String, String>?>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     functionAppId = registerOutput<String?>('functionAppId');
     href = registerOutput<String?>('href');
     invokeUrlTemplate = registerOutput<String?>('invokeUrlTemplate');
@@ -80,7 +104,11 @@ class WebAppFunction extends pulumi.CustomResource {
     scriptHref = registerOutput<String?>('scriptHref');
     scriptRootPathHref = registerOutput<String?>('scriptRootPathHref');
     secretsFileHref = registerOutput<String?>('secretsFileHref');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     testData = registerOutput<String?>('testData');
     testDataHref = registerOutput<String?>('testDataHref');
     type = registerOutput<String>('type');
@@ -98,18 +126,28 @@ class WebAppFunction extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     config = registerOutput<dynamic>('config');
     configHref = registerOutput<String?>('configHref');
-    files = registerOutput<Map<String, String>?>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    files = registerOutput<Map<String, String>?>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     functionAppId = registerOutput<String?>('functionAppId');
     href = registerOutput<String?>('href');
     invokeUrlTemplate = registerOutput<String?>('invokeUrlTemplate');
     isDisabled = registerOutput<bool?>('isDisabled');
     kind = registerOutput<String?>('kind');
     language = registerOutput<String?>('language');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     scriptHref = registerOutput<String?>('scriptHref');
     scriptRootPathHref = registerOutput<String?>('scriptRootPathHref');
     secretsFileHref = registerOutput<String?>('secretsFileHref');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     testData = registerOutput<String?>('testData');
     testDataHref = registerOutput<String?>('testDataHref');
     type = registerOutput<String>('type');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_account_assembly_args.dart';
 import 'integration_account_assembly_state.dart';
 
@@ -277,18 +278,25 @@ import 'integration_account_assembly_state.dart';
 class IntegrationAccountAssembly extends pulumi.CustomResource {
   /// The name of the Logic App Integration Account Assembly.
   late final pulumi.Output<String> assemblyName;
+
   /// The version of the Logic App Integration Account Assembly. Defaults to `0.0.0.0`.
   late final pulumi.Output<String?> assemblyVersion;
+
   /// The content of the Logic App Integration Account Assembly.
   late final pulumi.Output<String?> content;
+
   /// The content link URI of the Logic App Integration Account Assembly.
   late final pulumi.Output<String?> contentLinkUri;
+
   /// The name of the Logic App Integration Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> integrationAccountName;
+
   /// The metadata of the Logic App Integration Account Assembly.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The name which should be used for this Logic App Integration Account Assembly Artifact. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Logic App Integration Account Assembly Artifact should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -301,17 +309,23 @@ class IntegrationAccountAssembly extends pulumi.CustomResource {
     IntegrationAccountAssemblyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/integrationAccountAssembly:IntegrationAccountAssembly',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:logicapps/integrationAccountAssembly:IntegrationAccountAssembly',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     assemblyName = registerOutput<String>('assemblyName');
     assemblyVersion = registerOutput<String?>('assemblyVersion');
     content = registerOutput<String?>('content');
     contentLinkUri = registerOutput<String?>('contentLinkUri');
     integrationAccountName = registerOutput<String>('integrationAccountName');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -335,17 +349,23 @@ class IntegrationAccountAssembly extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/integrationAccountAssembly:IntegrationAccountAssembly',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:logicapps/integrationAccountAssembly:IntegrationAccountAssembly',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assemblyName = registerOutput<String>('assemblyName');
     assemblyVersion = registerOutput<String?>('assemblyVersion');
     content = registerOutput<String?>('content');
     contentLinkUri = registerOutput<String?>('contentLinkUri');
     integrationAccountName = registerOutput<String>('integrationAccountName');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -364,8 +384,14 @@ class IntegrationAccountAssembly extends pulumi.CustomResource {
     content = registerOutput<String?>('content');
     contentLinkUri = registerOutput<String?>('contentLinkUri');
     integrationAccountName = registerOutput<String>('integrationAccountName');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

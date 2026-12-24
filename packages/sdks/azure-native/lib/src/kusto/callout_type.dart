@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the callout service, specifying the kind of external resource or service being accessed.
-enum CalloutType implements pulumi.PulumiEnum<String> {
+enum CalloutType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueKusto("kusto"),
   valueSql("sql"),
   valueCosmosdb("cosmosdb"),
@@ -14,16 +15,18 @@ enum CalloutType implements pulumi.PulumiEnum<String> {
   valueGenevametrics("genevametrics"),
   valueAzureOpenai("azure_openai");
 
-  const CalloutType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CalloutType fromValue(String value) {
-    for (final item in CalloutType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CalloutType value: $value');
-  }
+  static CalloutType fromValue(String value) => switch (value) {
+    "kusto" => .valueKusto,
+    "sql" => .valueSql,
+    "cosmosdb" => .valueCosmosdb,
+    "external_data" => .valueExternalData,
+    "azure_digital_twins" => .valueAzureDigitalTwins,
+    "sandbox_artifacts" => .valueSandboxArtifacts,
+    "webapi" => .valueWebapi,
+    "mysql" => .valueMysql,
+    "postgresql" => .valuePostgresql,
+    "genevametrics" => .valueGenevametrics,
+    "azure_openai" => .valueAzureOpenai,
+    _ => throw ArgumentError('Unknown CalloutType value: $value'),
+  };
 }

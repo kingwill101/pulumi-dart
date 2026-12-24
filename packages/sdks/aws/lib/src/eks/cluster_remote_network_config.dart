@@ -1,34 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_remote_network_config_remote_node_networks.dart';
 import 'cluster_remote_network_config_remote_pod_networks.dart';
 
-class ClusterRemoteNetworkConfig {
+class const ClusterRemoteNetworkConfig({
   /// Configuration block with remote node network configuration for EKS Hybrid Nodes. Detailed below.
-  final pulumi.Input<ClusterRemoteNetworkConfigRemoteNodeNetworks?>? remoteNodeNetworks;
+  final pulumi.Input<ClusterRemoteNetworkConfigRemoteNodeNetworks?>?
+  remoteNodeNetworks,
+
   /// Configuration block with remote pod network configuration for EKS Hybrid Nodes. Detailed below.
-  final pulumi.Input<ClusterRemoteNetworkConfigRemotePodNetworks?>? remotePodNetworks;
-
-  /// Creates a new [ClusterRemoteNetworkConfig].
-  /// [remoteNodeNetworks] Configuration block with remote node network configuration for EKS Hybrid Nodes. Detailed below.
-  /// [remotePodNetworks] Configuration block with remote pod network configuration for EKS Hybrid Nodes. Detailed below.
-  const ClusterRemoteNetworkConfig({
-    this.remoteNodeNetworks,
-    this.remotePodNetworks,
-  });
-
+  final pulumi.Input<ClusterRemoteNetworkConfigRemotePodNetworks?>?
+  remotePodNetworks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'remoteNodeNetworks': ?pulumi.Input.mapOptionalInputValue<ClusterRemoteNetworkConfigRemoteNodeNetworks, Map<String, dynamic>>(remoteNodeNetworks, (value) => value.toMap()),
-      'remotePodNetworks': ?pulumi.Input.mapOptionalInputValue<ClusterRemoteNetworkConfigRemotePodNetworks, Map<String, dynamic>>(remotePodNetworks, (value) => value.toMap()),
+      'remoteNodeNetworks':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterRemoteNetworkConfigRemoteNodeNetworks,
+            Map<String, dynamic>
+          >(remoteNodeNetworks, (value) => value.toMap()),
+      'remotePodNetworks':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterRemoteNetworkConfigRemotePodNetworks,
+            Map<String, dynamic>
+          >(remotePodNetworks, (value) => value.toMap()),
     };
   }
 
-  factory ClusterRemoteNetworkConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterRemoteNetworkConfig(
-      remoteNodeNetworks: (() { final guardedValue = map['remoteNodeNetworks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterRemoteNetworkConfigRemoteNodeNetworks.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      remotePodNetworks: (() { final guardedValue = map['remotePodNetworks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterRemoteNetworkConfigRemotePodNetworks.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      remoteNodeNetworks: pulumi.decodeOptionalObjectInput(
+        map['remoteNodeNetworks'],
+        ClusterRemoteNetworkConfigRemoteNodeNetworks.fromMap,
+      ),
+      remotePodNetworks: pulumi.decodeOptionalObjectInput(
+        map['remotePodNetworks'],
+        ClusterRemoteNetworkConfigRemotePodNetworks.fromMap,
+      ),
     );
   }
 }

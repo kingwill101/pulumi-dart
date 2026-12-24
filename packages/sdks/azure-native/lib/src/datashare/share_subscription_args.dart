@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ShareSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_share_subscription_args_doc}
-class ShareSubscriptionArgs {
+class const ShareSubscriptionArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The expiration date of the share subscription.
-  final pulumi.Input<String?>? expirationDate;
+  final pulumi.Input<String?>? expirationDate,
+
   /// The invitation id.
-  final pulumi.Input<String> invitationId;
+  required final pulumi.Input<String> invitationId,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the shareSubscription.
-  final pulumi.Input<String?>? shareSubscriptionName;
+  final pulumi.Input<String?>? shareSubscriptionName,
+
   /// Source share location.
-  final pulumi.Input<String> sourceShareLocation;
-
-  /// Creates a new [ShareSubscriptionArgs].
-  /// [accountName] The name of the share account.
-  /// [expirationDate] The expiration date of the share subscription.
-  /// [invitationId] The invitation id.
-  /// [resourceGroupName] The resource group name.
-  /// [shareSubscriptionName] The name of the shareSubscription.
-  /// [sourceShareLocation] Source share location.
-  const ShareSubscriptionArgs({
-    required this.accountName,
-    this.expirationDate,
-    required this.invitationId,
-    required this.resourceGroupName,
-    this.shareSubscriptionName,
-    required this.sourceShareLocation,
-  });
-
+  required final pulumi.Input<String> sourceShareLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -47,14 +36,29 @@ class ShareSubscriptionArgs {
     };
   }
 
-  factory ShareSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return ShareSubscriptionArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      expirationDate: (() { final guardedValue = map['expirationDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      invitationId: pulumi.Input.fromValue(map['invitationId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareSubscriptionName: (() { final guardedValue = map['shareSubscriptionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceShareLocation: pulumi.Input.fromValue(map['sourceShareLocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      expirationDate: pulumi.decodeOptionalInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      invitationId: pulumi.decodeInput(
+        map['invitationId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareSubscriptionName: pulumi.decodeOptionalInput(
+        map['shareSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      sourceShareLocation: pulumi.decodeInput(
+        map['sourceShareLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

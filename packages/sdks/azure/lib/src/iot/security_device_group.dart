@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_device_group_allow_rule.dart';
 import 'security_device_group_args.dart';
 import 'security_device_group_range_rule.dart';
@@ -407,10 +408,13 @@ import 'security_device_group_state.dart';
 class SecurityDeviceGroup extends pulumi.CustomResource {
   /// an `allowRule` blocks as defined below.
   late final pulumi.Output<SecurityDeviceGroupAllowRule?> allowRule;
+
   /// The ID of the IoT Hub which to link the Security Device Group to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> iothubId;
+
   /// Specifies the name of the Device Security Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `rangeRule` blocks as defined below.
   late final pulumi.Output<List<SecurityDeviceGroupRangeRule>?> rangeRules;
 
@@ -423,15 +427,30 @@ class SecurityDeviceGroup extends pulumi.CustomResource {
     SecurityDeviceGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/securityDeviceGroup:SecurityDeviceGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    allowRule = registerOutput<SecurityDeviceGroupAllowRule?>('allowRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityDeviceGroupAllowRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:iot/securityDeviceGroup:SecurityDeviceGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    allowRule = registerOutput<SecurityDeviceGroupAllowRule?>(
+      'allowRule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityDeviceGroupAllowRule.fromMap,
+      ),
+    );
     iothubId = registerOutput<String>('iothubId');
     this.name = registerOutput<String>('name');
-    rangeRules = registerOutput<List<SecurityDeviceGroupRangeRule>?>('rangeRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityDeviceGroupRangeRule>(guardedValue, (value) => SecurityDeviceGroupRangeRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rangeRules = registerOutput<List<SecurityDeviceGroupRangeRule>?>(
+      'rangeRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityDeviceGroupRangeRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [SecurityDeviceGroup] resource's state with the given [name] and [id].
@@ -453,15 +472,30 @@ class SecurityDeviceGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/securityDeviceGroup:SecurityDeviceGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowRule = registerOutput<SecurityDeviceGroupAllowRule?>('allowRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityDeviceGroupAllowRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:iot/securityDeviceGroup:SecurityDeviceGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowRule = registerOutput<SecurityDeviceGroupAllowRule?>(
+      'allowRule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityDeviceGroupAllowRule.fromMap,
+      ),
+    );
     iothubId = registerOutput<String>('iothubId');
     this.name = registerOutput<String>('name');
-    rangeRules = registerOutput<List<SecurityDeviceGroupRangeRule>?>('rangeRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityDeviceGroupRangeRule>(guardedValue, (value) => SecurityDeviceGroupRangeRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rangeRules = registerOutput<List<SecurityDeviceGroupRangeRule>?>(
+      'rangeRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityDeviceGroupRangeRule.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SecurityDeviceGroup] resource.
@@ -473,9 +507,24 @@ class SecurityDeviceGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowRule = registerOutput<SecurityDeviceGroupAllowRule?>('allowRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityDeviceGroupAllowRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowRule = registerOutput<SecurityDeviceGroupAllowRule?>(
+      'allowRule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityDeviceGroupAllowRule.fromMap,
+      ),
+    );
     iothubId = registerOutput<String>('iothubId');
-    this.name = registerOutput<String>('name');
-    rangeRules = registerOutput<List<SecurityDeviceGroupRangeRule>?>('rangeRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityDeviceGroupRangeRule>(guardedValue, (value) => SecurityDeviceGroupRangeRule.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    rangeRules = registerOutput<List<SecurityDeviceGroupRangeRule>?>(
+      'rangeRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityDeviceGroupRangeRule.fromMap,
+        ),
+      ),
+    );
   }
 }

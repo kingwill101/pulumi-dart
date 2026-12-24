@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionTmpfs {
-  final pulumi.Input<String?>? containerPath;
-  final pulumi.Input<List<String>?>? mountOptions;
-  final pulumi.Input<int> size;
-
-  /// Creates a new [TaskDefinitionTmpfs].
-  /// [containerPath] Optional.
-  /// [mountOptions] Optional.
-  /// [size] Required.
-  const TaskDefinitionTmpfs({
-    this.containerPath,
-    this.mountOptions,
-    required this.size,
-  });
-
+class const TaskDefinitionTmpfs({
+  final pulumi.Input<String?>? containerPath,
+  final pulumi.Input<List<String>?>? mountOptions,
+  required final pulumi.Input<int> size,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerPath': ?containerPath,
@@ -25,11 +15,17 @@ class TaskDefinitionTmpfs {
     };
   }
 
-  factory TaskDefinitionTmpfs.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionTmpfs(
-      containerPath: (() { final guardedValue = map['containerPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountOptions: (() { final guardedValue = map['mountOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      size: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['size'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerPath: pulumi.decodeOptionalInput(
+        map['containerPath'],
+        pulumi.decodeString,
+      ),
+      mountOptions: pulumi.decodeOptionalInput(
+        map['mountOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      size: pulumi.decodeInput(map['size'], pulumi.decodeInt),
     );
   }
 }

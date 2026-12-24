@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VMware migrate fabric model custom properties.
-class VMwareMigrateFabricModelCustomPropertiesResponse {
+class const VMwareMigrateFabricModelCustomPropertiesResponse({
   /// Gets or sets the instance type.
   /// Expected value is 'VMwareMigrate'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// Gets or sets the ARM Id of the migration solution.
-  final pulumi.Input<String> migrationSolutionId;
+  required final pulumi.Input<String> migrationSolutionId,
+
   /// Gets or sets the ARM Id of the VMware site.
-  final pulumi.Input<String> vmwareSiteId;
-
-  /// Creates a new [VMwareMigrateFabricModelCustomPropertiesResponse].
-  /// [instanceType] Gets or sets the instance type.
-  /// [migrationSolutionId] Gets or sets the ARM Id of the migration solution.
-  /// [vmwareSiteId] Gets or sets the ARM Id of the VMware site.
-  const VMwareMigrateFabricModelCustomPropertiesResponse({
-    required this.instanceType,
-    required this.migrationSolutionId,
-    required this.vmwareSiteId,
-  });
-
+  required final pulumi.Input<String> vmwareSiteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceType': instanceType,
@@ -30,11 +22,20 @@ class VMwareMigrateFabricModelCustomPropertiesResponse {
     };
   }
 
-  factory VMwareMigrateFabricModelCustomPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VMwareMigrateFabricModelCustomPropertiesResponse(
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      migrationSolutionId: pulumi.Input.fromValue(map['migrationSolutionId'] as String),
-      vmwareSiteId: pulumi.Input.fromValue(map['vmwareSiteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      migrationSolutionId: pulumi.decodeInput(
+        map['migrationSolutionId'],
+        pulumi.decodeString,
+      ),
+      vmwareSiteId: pulumi.decodeInput(
+        map['vmwareSiteId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_set_event_destination_args.dart';
 import 'configuration_set_event_destination_event_destination.dart';
 import 'configuration_set_event_destination_state.dart';
@@ -1060,10 +1061,14 @@ import 'configuration_set_event_destination_state.dart';
 class ConfigurationSetEventDestination extends pulumi.CustomResource {
   /// Name of the configuration set.
   late final pulumi.Output<String> configurationSetName;
+
   /// Object that defines the event destination. See `eventDestination` Block for details.
-  late final pulumi.Output<ConfigurationSetEventDestinationEventDestination> eventDestination;
+  late final pulumi.Output<ConfigurationSetEventDestinationEventDestination>
+  eventDestination;
+
   /// Name that identifies the event destination within the configuration set.
   late final pulumi.Output<String> eventDestinationName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -1076,13 +1081,20 @@ class ConfigurationSetEventDestination extends pulumi.CustomResource {
     ConfigurationSetEventDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/configurationSetEventDestination:ConfigurationSetEventDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/configurationSetEventDestination:ConfigurationSetEventDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     configurationSetName = registerOutput<String>('configurationSetName');
-    eventDestination = registerOutput<ConfigurationSetEventDestinationEventDestination>('eventDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetEventDestinationEventDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventDestination =
+        registerOutput<ConfigurationSetEventDestinationEventDestination>(
+          'eventDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationSetEventDestinationEventDestination.fromMap,
+          ),
+        );
     eventDestinationName = registerOutput<String>('eventDestinationName');
     region = registerOutput<String>('region');
   }
@@ -1106,13 +1118,20 @@ class ConfigurationSetEventDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/configurationSetEventDestination:ConfigurationSetEventDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/configurationSetEventDestination:ConfigurationSetEventDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configurationSetName = registerOutput<String>('configurationSetName');
-    eventDestination = registerOutput<ConfigurationSetEventDestinationEventDestination>('eventDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetEventDestinationEventDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventDestination =
+        registerOutput<ConfigurationSetEventDestinationEventDestination>(
+          'eventDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationSetEventDestinationEventDestination.fromMap,
+          ),
+        );
     eventDestinationName = registerOutput<String>('eventDestinationName');
     region = registerOutput<String>('region');
   }
@@ -1127,7 +1146,14 @@ class ConfigurationSetEventDestination extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     configurationSetName = registerOutput<String>('configurationSetName');
-    eventDestination = registerOutput<ConfigurationSetEventDestinationEventDestination>('eventDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationSetEventDestinationEventDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventDestination =
+        registerOutput<ConfigurationSetEventDestinationEventDestination>(
+          'eventDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConfigurationSetEventDestinationEventDestination.fromMap,
+          ),
+        );
     eventDestinationName = registerOutput<String>('eventDestinationName');
     region = registerOutput<String>('region');
   }

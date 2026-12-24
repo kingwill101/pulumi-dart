@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountDnsSettingsInternalViewFilterName {
+class const GetAccountDnsSettingsInternalViewFilterName({
   /// Substring of the DNS view name.
-  final pulumi.Input<String?>? contains;
+  final pulumi.Input<String?>? contains,
+
   /// Suffix of the DNS view name.
-  final pulumi.Input<String?>? endswith;
+  final pulumi.Input<String?>? endswith,
+
   /// Exact value of the DNS view name.
-  final pulumi.Input<String?>? exact;
+  final pulumi.Input<String?>? exact,
+
   /// Prefix of the DNS view name.
-  final pulumi.Input<String?>? startswith;
-
-  /// Creates a new [GetAccountDnsSettingsInternalViewFilterName].
-  /// [contains] Substring of the DNS view name.
-  /// [endswith] Suffix of the DNS view name.
-  /// [exact] Exact value of the DNS view name.
-  /// [startswith] Prefix of the DNS view name.
-  const GetAccountDnsSettingsInternalViewFilterName({
-    this.contains,
-    this.endswith,
-    this.exact,
-    this.startswith,
-  });
-
+  final pulumi.Input<String?>? startswith,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contains': ?contains,
@@ -33,12 +24,21 @@ class GetAccountDnsSettingsInternalViewFilterName {
     };
   }
 
-  factory GetAccountDnsSettingsInternalViewFilterName.fromMap(Map<String, dynamic> map) {
-    return GetAccountDnsSettingsInternalViewFilterName(
-      contains: (() { final guardedValue = map['contains']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endswith: (() { final guardedValue = map['endswith']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exact: (() { final guardedValue = map['exact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startswith: (() { final guardedValue = map['startswith']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contains: pulumi.decodeOptionalInput(
+        map['contains'],
+        pulumi.decodeString,
+      ),
+      endswith: pulumi.decodeOptionalInput(
+        map['endswith'],
+        pulumi.decodeString,
+      ),
+      exact: pulumi.decodeOptionalInput(map['exact'], pulumi.decodeString),
+      startswith: pulumi.decodeOptionalInput(
+        map['startswith'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

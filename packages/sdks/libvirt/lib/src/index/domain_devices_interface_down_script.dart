@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceDownScript {
+class const DomainDevicesInterfaceDownScript({
   /// Defines the path to the down script that will be executed when the interface is brought down.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [DomainDevicesInterfaceDownScript].
-  /// [path] Defines the path to the down script that will be executed when the interface is brought down.
-  const DomainDevicesInterfaceDownScript({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory DomainDevicesInterfaceDownScript.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceDownScript(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

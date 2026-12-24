@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the Azure Active Directory principal that can approve any just-in-time access requests by the principal defined in the EligibleAuthorization.
-class EligibleApproverResponse {
+class const EligibleApproverResponse({
   /// The identifier of the Azure Active Directory principal.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The display name of the Azure Active Directory principal.
-  final pulumi.Input<String?>? principalIdDisplayName;
-
-  /// Creates a new [EligibleApproverResponse].
-  /// [principalId] The identifier of the Azure Active Directory principal.
-  /// [principalIdDisplayName] The display name of the Azure Active Directory principal.
-  const EligibleApproverResponse({
-    required this.principalId,
-    this.principalIdDisplayName,
-  });
-
+  final pulumi.Input<String?>? principalIdDisplayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -24,10 +17,13 @@ class EligibleApproverResponse {
     };
   }
 
-  factory EligibleApproverResponse.fromMap(Map<String, dynamic> map) {
-    return EligibleApproverResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      principalIdDisplayName: (() { final guardedValue = map['principalIdDisplayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      principalIdDisplayName: pulumi.decodeOptionalInput(
+        map['principalIdDisplayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,35 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DirectoryConnectSettings {
-  final pulumi.Input<List<String>?>? availabilityZones;
+class const DirectoryConnectSettings({
+  final pulumi.Input<List<String>?>? availabilityZones,
+
   /// The IP addresses of the AD Connector servers.
-  final pulumi.Input<List<String>?>? connectIps;
+  final pulumi.Input<List<String>?>? connectIps,
+
   /// The DNS IP addresses of the domain to connect to.
-  final pulumi.Input<List<String>> customerDnsIps;
+  required final pulumi.Input<List<String>> customerDnsIps,
+
   /// The username corresponding to the password provided.
-  final pulumi.Input<String> customerUsername;
+  required final pulumi.Input<String> customerUsername,
+
   /// The identifiers of the subnets for the directory servers (2 subnets in 2 different AZs).
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// The identifier of the VPC that the directory is in.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [DirectoryConnectSettings].
-  /// [availabilityZones] Optional.
-  /// [connectIps] The IP addresses of the AD Connector servers.
-  /// [customerDnsIps] The DNS IP addresses of the domain to connect to.
-  /// [customerUsername] The username corresponding to the password provided.
-  /// [subnetIds] The identifiers of the subnets for the directory servers (2 subnets in 2 different AZs).
-  /// [vpcId] The identifier of the VPC that the directory is in.
-  const DirectoryConnectSettings({
-    this.availabilityZones,
-    this.connectIps,
-    required this.customerDnsIps,
-    required this.customerUsername,
-    required this.subnetIds,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZones': ?availabilityZones,
@@ -42,14 +31,29 @@ class DirectoryConnectSettings {
     };
   }
 
-  factory DirectoryConnectSettings.fromMap(Map<String, dynamic> map) {
-    return DirectoryConnectSettings(
-      availabilityZones: (() { final guardedValue = map['availabilityZones']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      connectIps: (() { final guardedValue = map['connectIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      customerDnsIps: pulumi.Input.fromValue((map['customerDnsIps'] as List).cast<String>()),
-      customerUsername: pulumi.Input.fromValue(map['customerUsername'] as String),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZones: pulumi.decodeOptionalInput(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectIps: pulumi.decodeOptionalInput(
+        map['connectIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      customerDnsIps: pulumi.decodeInput(
+        map['customerDnsIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      customerUsername: pulumi.decodeInput(
+        map['customerUsername'],
+        pulumi.decodeString,
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

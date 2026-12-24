@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatascanExecutionSpecTriggerSchedule {
+class const DatascanExecutionSpecTriggerSchedule({
   /// Cron schedule for running scans periodically. This field is required for Schedule scans.
-  final pulumi.Input<String> cron;
-
-  /// Creates a new [DatascanExecutionSpecTriggerSchedule].
-  /// [cron] Cron schedule for running scans periodically. This field is required for Schedule scans.
-  const DatascanExecutionSpecTriggerSchedule({
-    required this.cron,
-  });
-
+  required final pulumi.Input<String> cron,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cron': cron,
-    };
+    return <String, dynamic>{'cron': cron};
   }
 
-  factory DatascanExecutionSpecTriggerSchedule.fromMap(Map<String, dynamic> map) {
-    return DatascanExecutionSpecTriggerSchedule(
-      cron: pulumi.Input.fromValue(map['cron'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(cron: pulumi.decodeInput(map['cron'], pulumi.decodeString));
   }
 }

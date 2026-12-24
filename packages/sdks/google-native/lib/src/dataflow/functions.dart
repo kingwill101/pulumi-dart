@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_job_args.dart';
 import 'get_job_result.dart';
 import 'get_template_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataflow/v1b3:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataflow/v1b3:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// Get the template associated with a template.
@@ -51,9 +54,11 @@ pulumi.Output<GetTemplateResult> getTemplateOutput(
   GetTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dataflow/v1b3:getTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dataflow/v1b3:getTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTemplateResult.fromMap);
 }

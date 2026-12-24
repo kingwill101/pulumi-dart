@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudVmClusterPropertyDiagnosticsDataCollectionOption {
+class const GetCloudVmClusterPropertyDiagnosticsDataCollectionOption({
   /// Indicates whether diagnostic collection is enabled for the VM cluster
-  final pulumi.Input<bool> diagnosticsEventsEnabled;
+  required final pulumi.Input<bool> diagnosticsEventsEnabled,
+
   /// Indicates whether health monitoring is enabled for the VM cluster
-  final pulumi.Input<bool> healthMonitoringEnabled;
+  required final pulumi.Input<bool> healthMonitoringEnabled,
+
   /// Indicates whether incident logs and trace collection are enabled for the VM
   /// cluster
-  final pulumi.Input<bool> incidentLogsEnabled;
-
-  /// Creates a new [GetCloudVmClusterPropertyDiagnosticsDataCollectionOption].
-  /// [diagnosticsEventsEnabled] Indicates whether diagnostic collection is enabled for the VM cluster
-  /// [healthMonitoringEnabled] Indicates whether health monitoring is enabled for the VM cluster
-  /// [incidentLogsEnabled] Indicates whether incident logs and trace collection are enabled for the VM
-  const GetCloudVmClusterPropertyDiagnosticsDataCollectionOption({
-    required this.diagnosticsEventsEnabled,
-    required this.healthMonitoringEnabled,
-    required this.incidentLogsEnabled,
-  });
-
+  required final pulumi.Input<bool> incidentLogsEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diagnosticsEventsEnabled': diagnosticsEventsEnabled,
@@ -29,11 +21,20 @@ class GetCloudVmClusterPropertyDiagnosticsDataCollectionOption {
     };
   }
 
-  factory GetCloudVmClusterPropertyDiagnosticsDataCollectionOption.fromMap(Map<String, dynamic> map) {
-    return GetCloudVmClusterPropertyDiagnosticsDataCollectionOption(
-      diagnosticsEventsEnabled: pulumi.Input.fromValue(map['diagnosticsEventsEnabled'] as bool),
-      healthMonitoringEnabled: pulumi.Input.fromValue(map['healthMonitoringEnabled'] as bool),
-      incidentLogsEnabled: pulumi.Input.fromValue(map['incidentLogsEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diagnosticsEventsEnabled: pulumi.decodeInput(
+        map['diagnosticsEventsEnabled'],
+        pulumi.decodeBool,
+      ),
+      healthMonitoringEnabled: pulumi.decodeInput(
+        map['healthMonitoringEnabled'],
+        pulumi.decodeBool,
+      ),
+      incidentLogsEnabled: pulumi.decodeInput(
+        map['incidentLogsEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

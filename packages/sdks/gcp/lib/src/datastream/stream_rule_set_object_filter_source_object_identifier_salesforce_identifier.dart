@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamRuleSetObjectFilterSourceObjectIdentifierSalesforceIdentifier {
+class const StreamRuleSetObjectFilterSourceObjectIdentifierSalesforceIdentifier({
   /// The Salesforce object name.
-  final pulumi.Input<String> objectName;
-
-  /// Creates a new [StreamRuleSetObjectFilterSourceObjectIdentifierSalesforceIdentifier].
-  /// [objectName] The Salesforce object name.
-  const StreamRuleSetObjectFilterSourceObjectIdentifierSalesforceIdentifier({
-    required this.objectName,
-  });
-
+  required final pulumi.Input<String> objectName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectName': objectName,
-    };
+    return <String, dynamic>{'objectName': objectName};
   }
 
-  factory StreamRuleSetObjectFilterSourceObjectIdentifierSalesforceIdentifier.fromMap(Map<String, dynamic> map) {
-    return StreamRuleSetObjectFilterSourceObjectIdentifierSalesforceIdentifier(
-      objectName: pulumi.Input.fromValue(map['objectName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectName: pulumi.decodeInput(map['objectName'], pulumi.decodeString),
     );
   }
 }

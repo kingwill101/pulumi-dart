@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_basic_auth_secret_args.dart';
 import 'zero_trust_cws_basic_auth_secret_state.dart';
 
@@ -139,10 +140,13 @@ class ZeroTrustCwsBasicAuthSecret extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// ID of the parent credential
   late final pulumi.Output<String> credentialId;
+
   /// Optional deactivation deadline (RFC 3339). Omit or null for no expiry.
   late final pulumi.Output<String?> expiresAt;
+
   /// Password stored only as a one-way hash and never returned. Maximum 72 UTF-8 bytes.
   late final pulumi.Output<String?> password;
 
@@ -155,12 +159,12 @@ class ZeroTrustCwsBasicAuthSecret extends pulumi.CustomResource {
     ZeroTrustCwsBasicAuthSecretArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsBasicAuthSecret:ZeroTrustCwsBasicAuthSecret',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'cloudflare:index/zeroTrustCwsBasicAuthSecret:ZeroTrustCwsBasicAuthSecret',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     credentialId = registerOutput<String>('credentialId');
@@ -187,11 +191,11 @@ class ZeroTrustCwsBasicAuthSecret extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsBasicAuthSecret:ZeroTrustCwsBasicAuthSecret',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsBasicAuthSecret:ZeroTrustCwsBasicAuthSecret',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     credentialId = registerOutput<String>('credentialId');
@@ -206,7 +210,7 @@ class ZeroTrustCwsBasicAuthSecret extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');

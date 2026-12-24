@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataQualityRulesRuleRegexExpectation {
+class const GetDataQualityRulesRuleRegexExpectation({
   /// A regular expression the column value is expected to match.
-  final pulumi.Input<String> regex;
-
-  /// Creates a new [GetDataQualityRulesRuleRegexExpectation].
-  /// [regex] A regular expression the column value is expected to match.
-  const GetDataQualityRulesRuleRegexExpectation({
-    required this.regex,
-  });
-
+  required final pulumi.Input<String> regex,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'regex': regex,
-    };
+    return <String, dynamic>{'regex': regex};
   }
 
-  factory GetDataQualityRulesRuleRegexExpectation.fromMap(Map<String, dynamic> map) {
-    return GetDataQualityRulesRuleRegexExpectation(
-      regex: pulumi.Input.fromValue(map['regex'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(regex: pulumi.decodeInput(map['regex'], pulumi.decodeString));
   }
 }

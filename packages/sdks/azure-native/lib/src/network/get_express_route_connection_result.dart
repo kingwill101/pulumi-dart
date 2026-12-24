@@ -1,59 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_peering_id_response.dart';
 import 'routing_configuration_express_route_connection_response.dart';
 
 /// Result data returned by getExpressRouteConnection.
-class GetExpressRouteConnectionResult {
+class const GetExpressRouteConnectionResult({
   /// Authorization key to establish the connection.
-  final String? authorizationKey;
+  final String? authorizationKey,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Enable internet security.
-  final bool? enableInternetSecurity;
+  final bool? enableInternetSecurity,
+
   /// Bypass the ExpressRoute gateway when accessing private-links. ExpressRoute FastPath (expressRouteGatewayBypass) must be enabled.
-  final bool? enablePrivateLinkFastPath;
+  final bool? enablePrivateLinkFastPath,
+
   /// The ExpressRoute circuit peering.
-  final ExpressRouteCircuitPeeringIdResponse? expressRouteCircuitPeering;
+  final ExpressRouteCircuitPeeringIdResponse? expressRouteCircuitPeering,
+
   /// Enable FastPath to vWan Firewall hub.
-  final bool? expressRouteGatewayBypass;
+  final bool? expressRouteGatewayBypass,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// The provisioning state of the express route connection resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The Routing Configuration indicating the associated and propagated route tables on this connection.
-  final RoutingConfigurationExpressRouteConnectionResponse? routingConfiguration;
+  final RoutingConfigurationExpressRouteConnectionResponse?
+  routingConfiguration,
+
   /// The routing weight associated to the connection.
-  final int? routingWeight;
-
-  /// Creates a new [GetExpressRouteConnectionResult].
-  /// [authorizationKey] Authorization key to establish the connection.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [enableInternetSecurity] Enable internet security.
-  /// [enablePrivateLinkFastPath] Bypass the ExpressRoute gateway when accessing private-links. ExpressRoute FastPath (expressRouteGatewayBypass) must be enabled.
-  /// [expressRouteCircuitPeering] The ExpressRoute circuit peering.
-  /// [expressRouteGatewayBypass] Enable FastPath to vWan Firewall hub.
-  /// [id] Resource ID.
-  /// [name] The name of the resource.
-  /// [provisioningState] The provisioning state of the express route connection resource.
-  /// [routingConfiguration] The Routing Configuration indicating the associated and propagated route tables on this connection.
-  /// [routingWeight] The routing weight associated to the connection.
-  const GetExpressRouteConnectionResult({
-    this.authorizationKey,
-    this.azureApiVersion,
-    this.enableInternetSecurity,
-    this.enablePrivateLinkFastPath,
-    this.expressRouteCircuitPeering,
-    this.expressRouteGatewayBypass,
-    this.id,
-    this.name,
-    this.provisioningState,
-    this.routingConfiguration,
-    this.routingWeight,
-  });
-
+  final int? routingWeight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationKey': ?authorizationKey,
@@ -70,19 +57,46 @@ class GetExpressRouteConnectionResult {
     };
   }
 
-  factory GetExpressRouteConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetExpressRouteConnectionResult(
-      authorizationKey: (() { final guardedValue = map['authorizationKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enableInternetSecurity: (() { final guardedValue = map['enableInternetSecurity']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enablePrivateLinkFastPath: (() { final guardedValue = map['enablePrivateLinkFastPath']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      expressRouteCircuitPeering: (() { final guardedValue = map['expressRouteCircuitPeering']; if (guardedValue == null) return null; return ExpressRouteCircuitPeeringIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      expressRouteGatewayBypass: (() { final guardedValue = map['expressRouteGatewayBypass']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      routingConfiguration: (() { final guardedValue = map['routingConfiguration']; if (guardedValue == null) return null; return RoutingConfigurationExpressRouteConnectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      routingWeight: (() { final guardedValue = map['routingWeight']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationKey: pulumi.decodeOptional(
+        map['authorizationKey'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      enableInternetSecurity: pulumi.decodeOptional(
+        map['enableInternetSecurity'],
+        pulumi.decodeBool,
+      ),
+      enablePrivateLinkFastPath: pulumi.decodeOptional(
+        map['enablePrivateLinkFastPath'],
+        pulumi.decodeBool,
+      ),
+      expressRouteCircuitPeering: pulumi.decodeNullableObject(
+        map['expressRouteCircuitPeering'],
+        ExpressRouteCircuitPeeringIdResponse.fromMap,
+      ),
+      expressRouteGatewayBypass: pulumi.decodeOptional(
+        map['expressRouteGatewayBypass'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      routingConfiguration: pulumi.decodeNullableObject(
+        map['routingConfiguration'],
+        RoutingConfigurationExpressRouteConnectionResponse.fromMap,
+      ),
+      routingWeight: pulumi.decodeOptional(
+        map['routingWeight'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

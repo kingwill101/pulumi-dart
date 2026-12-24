@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Predeploy contains the predeploy job configuration information.
-class Predeploy {
+class const Predeploy({
   /// Optional. A sequence of Skaffold custom actions to invoke during execution of the predeploy job.
-  final pulumi.Input<List<String>?>? actions;
-
-  /// Creates a new [Predeploy].
-  /// [actions] Optional. A sequence of Skaffold custom actions to invoke during execution of the predeploy job.
-  const Predeploy({
-    this.actions,
-  });
-
+  final pulumi.Input<List<String>?>? actions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actions': ?actions,
-    };
+    return <String, dynamic>{'actions': ?actions};
   }
 
-  factory Predeploy.fromMap(Map<String, dynamic> map) {
-    return Predeploy(
-      actions: (() { final guardedValue = map['actions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeOptionalInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

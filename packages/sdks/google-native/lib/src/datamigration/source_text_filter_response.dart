@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Filter for text-based data types like varchar.
-class SourceTextFilterResponse {
+class const SourceTextFilterResponse({
   /// Optional. The filter will match columns with length smaller than or equal to this number.
-  final pulumi.Input<String> sourceMaxLengthFilter;
+  required final pulumi.Input<String> sourceMaxLengthFilter,
+
   /// Optional. The filter will match columns with length greater than or equal to this number.
-  final pulumi.Input<String> sourceMinLengthFilter;
-
-  /// Creates a new [SourceTextFilterResponse].
-  /// [sourceMaxLengthFilter] Optional. The filter will match columns with length smaller than or equal to this number.
-  /// [sourceMinLengthFilter] Optional. The filter will match columns with length greater than or equal to this number.
-  const SourceTextFilterResponse({
-    required this.sourceMaxLengthFilter,
-    required this.sourceMinLengthFilter,
-  });
-
+  required final pulumi.Input<String> sourceMinLengthFilter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceMaxLengthFilter': sourceMaxLengthFilter,
@@ -24,10 +17,16 @@ class SourceTextFilterResponse {
     };
   }
 
-  factory SourceTextFilterResponse.fromMap(Map<String, dynamic> map) {
-    return SourceTextFilterResponse(
-      sourceMaxLengthFilter: pulumi.Input.fromValue(map['sourceMaxLengthFilter'] as String),
-      sourceMinLengthFilter: pulumi.Input.fromValue(map['sourceMinLengthFilter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceMaxLengthFilter: pulumi.decodeInput(
+        map['sourceMaxLengthFilter'],
+        pulumi.decodeString,
+      ),
+      sourceMinLengthFilter: pulumi.decodeInput(
+        map['sourceMinLengthFilter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

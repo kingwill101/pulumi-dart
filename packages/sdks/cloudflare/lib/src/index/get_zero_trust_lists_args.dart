@@ -6,33 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustLists.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_lists_get_zero_trust_lists_args_doc}
-class GetZeroTrustListsArgs {
-  final pulumi.Input<String?>? accountId;
-  final pulumi.Input<String?>? direction;
-  final pulumi.Input<List<String>?>? filters;
-  final pulumi.Input<int?>? maxItems;
-  final pulumi.Input<String?>? orderBy;
-  final pulumi.Input<String?>? search;
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [GetZeroTrustListsArgs].
-  /// [accountId] Optional.
-  /// [direction] Optional.
-  /// [filters] Optional.
-  /// [maxItems] Optional.
-  /// [orderBy] Optional.
-  /// [search] Optional.
-  /// [type] Optional.
-  const GetZeroTrustListsArgs({
-    this.accountId,
-    this.direction,
-    this.filters,
-    this.maxItems,
-    this.orderBy,
-    this.search,
-    this.type,
-  });
-
+class const GetZeroTrustListsArgs({
+  final pulumi.Input<String?>? accountId,
+  final pulumi.Input<String?>? direction,
+  final pulumi.Input<List<String>?>? filters,
+  final pulumi.Input<int?>? maxItems,
+  final pulumi.Input<String?>? orderBy,
+  final pulumi.Input<String?>? search,
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -45,15 +27,24 @@ class GetZeroTrustListsArgs {
     };
   }
 
-  factory GetZeroTrustListsArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustListsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      orderBy: (() { final guardedValue = map['orderBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      search: (() { final guardedValue = map['search']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      direction: pulumi.decodeOptionalInput(
+        map['direction'],
+        pulumi.decodeString,
+      ),
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      orderBy: pulumi.decodeOptionalInput(map['orderBy'], pulumi.decodeString),
+      search: pulumi.decodeOptionalInput(map['search'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

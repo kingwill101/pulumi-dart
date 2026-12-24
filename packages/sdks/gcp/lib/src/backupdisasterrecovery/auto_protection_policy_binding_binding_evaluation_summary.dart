@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutoProtectionPolicyBindingBindingEvaluationSummary {
+class const AutoProtectionPolicyBindingBindingEvaluationSummary({
   /// (Output)
   /// The number of matching resources whose protection failed during the last job run.
-  final pulumi.Input<String?>? failedResourceCount;
+  final pulumi.Input<String?>? failedResourceCount,
+
   /// (Output)
   /// The number of resources that currently match the policy's criteria.
-  final pulumi.Input<String?>? matchingResourceCount;
+  final pulumi.Input<String?>? matchingResourceCount,
+
   /// (Output)
   /// The number of matching resources that are successfully protected.
-  final pulumi.Input<String?>? protectedResourceCount;
-
-  /// Creates a new [AutoProtectionPolicyBindingBindingEvaluationSummary].
-  /// [failedResourceCount] (Output)
-  /// [matchingResourceCount] (Output)
-  /// [protectedResourceCount] (Output)
-  const AutoProtectionPolicyBindingBindingEvaluationSummary({
-    this.failedResourceCount,
-    this.matchingResourceCount,
-    this.protectedResourceCount,
-  });
-
+  final pulumi.Input<String?>? protectedResourceCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failedResourceCount': ?failedResourceCount,
@@ -31,11 +23,20 @@ class AutoProtectionPolicyBindingBindingEvaluationSummary {
     };
   }
 
-  factory AutoProtectionPolicyBindingBindingEvaluationSummary.fromMap(Map<String, dynamic> map) {
-    return AutoProtectionPolicyBindingBindingEvaluationSummary(
-      failedResourceCount: (() { final guardedValue = map['failedResourceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchingResourceCount: (() { final guardedValue = map['matchingResourceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protectedResourceCount: (() { final guardedValue = map['protectedResourceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failedResourceCount: pulumi.decodeOptionalInput(
+        map['failedResourceCount'],
+        pulumi.decodeString,
+      ),
+      matchingResourceCount: pulumi.decodeOptionalInput(
+        map['matchingResourceCount'],
+        pulumi.decodeString,
+      ),
+      protectedResourceCount: pulumi.decodeOptionalInput(
+        map['protectedResourceCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

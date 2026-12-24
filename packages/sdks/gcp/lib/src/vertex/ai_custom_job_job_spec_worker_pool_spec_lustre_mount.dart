@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiCustomJobJobSpecWorkerPoolSpecLustreMount {
+class const AiCustomJobJobSpecWorkerPoolSpecLustreMount({
   /// The name of the Lustre filesystem.
-  final pulumi.Input<String> filesystem;
+  required final pulumi.Input<String> filesystem,
+
   /// IP address of the Lustre instance.
-  final pulumi.Input<String> instanceIp;
+  required final pulumi.Input<String> instanceIp,
+
   /// Destination mount path. The Lustre file system will be mounted for the user under /mnt/lustre/&lt;mount_point&gt;.
-  final pulumi.Input<String> mountPoint;
+  required final pulumi.Input<String> mountPoint,
+
   /// The unique identifier of the Lustre volume.
-  final pulumi.Input<String> volumeHandle;
-
-  /// Creates a new [AiCustomJobJobSpecWorkerPoolSpecLustreMount].
-  /// [filesystem] The name of the Lustre filesystem.
-  /// [instanceIp] IP address of the Lustre instance.
-  /// [mountPoint] Destination mount path. The Lustre file system will be mounted for the user under /mnt/lustre/&lt;mount_point&gt;.
-  /// [volumeHandle] The unique identifier of the Lustre volume.
-  const AiCustomJobJobSpecWorkerPoolSpecLustreMount({
-    required this.filesystem,
-    required this.instanceIp,
-    required this.mountPoint,
-    required this.volumeHandle,
-  });
-
+  required final pulumi.Input<String> volumeHandle,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filesystem': filesystem,
@@ -33,12 +24,15 @@ class AiCustomJobJobSpecWorkerPoolSpecLustreMount {
     };
   }
 
-  factory AiCustomJobJobSpecWorkerPoolSpecLustreMount.fromMap(Map<String, dynamic> map) {
-    return AiCustomJobJobSpecWorkerPoolSpecLustreMount(
-      filesystem: pulumi.Input.fromValue(map['filesystem'] as String),
-      instanceIp: pulumi.Input.fromValue(map['instanceIp'] as String),
-      mountPoint: pulumi.Input.fromValue(map['mountPoint'] as String),
-      volumeHandle: pulumi.Input.fromValue(map['volumeHandle'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filesystem: pulumi.decodeInput(map['filesystem'], pulumi.decodeString),
+      instanceIp: pulumi.decodeInput(map['instanceIp'], pulumi.decodeString),
+      mountPoint: pulumi.decodeInput(map['mountPoint'], pulumi.decodeString),
+      volumeHandle: pulumi.decodeInput(
+        map['volumeHandle'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

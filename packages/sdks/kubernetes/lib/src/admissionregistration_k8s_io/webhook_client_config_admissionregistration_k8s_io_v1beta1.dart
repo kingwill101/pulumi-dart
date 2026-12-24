@@ -1,16 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_reference_admissionregistration_k8s_io_v1beta1.dart';
 
 /// WebhookClientConfig contains the information to make a TLS connection with the webhook
-class WebhookClientConfigAdmissionregistrationK8sIoV1beta1 {
+class const WebhookClientConfigAdmissionregistrationK8sIoV1beta1({
   /// `caBundle` is a PEM encoded CA bundle which will be used to validate the webhook's server certificate. If unspecified, system trust roots on the apiserver are used.
-  final pulumi.Input<String?>? caBundle;
+  final pulumi.Input<String?>? caBundle,
+
   /// `service` is a reference to the service for this webhook. Either `service` or `url` must be specified.
   ///
   /// If the webhook is running within the cluster, then you should use `service`.
-  final pulumi.Input<ServiceReferenceAdmissionregistrationK8sIoV1beta1?>? service;
+  final pulumi.Input<ServiceReferenceAdmissionregistrationK8sIoV1beta1?>?
+  service,
+
   /// `url` gives the location of the webhook, in standard URL form (`scheme://host:port/path`). Exactly one of `url` or `service` must be specified.
   ///
   /// The `host` should not refer to a service running in the cluster; use the `service` field instead. The host might be resolved via external DNS in some apiservers (e.g., `kube-apiserver` cannot resolve in-cluster DNS as that would be a layering violation). `host` may also be an IP address.
@@ -22,31 +26,31 @@ class WebhookClientConfigAdmissionregistrationK8sIoV1beta1 {
   /// A path is optional, and if present may be any string permissible in a URL. You may use the path to pass an arbitrary string to the webhook, for example, a cluster identifier.
   ///
   /// Attempting to use a user or basic auth e.g. "user:password@" is not allowed. Fragments ("#...") and query parameters ("?...") are not allowed, either.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [WebhookClientConfigAdmissionregistrationK8sIoV1beta1].
-  /// [caBundle] `caBundle` is a PEM encoded CA bundle which will be used to validate the webhook's server certificate. If unspecified, system trust roots on the apiserver are used.
-  /// [service] `service` is a reference to the service for this webhook. Either `service` or `url` must be specified.
-  /// [url] `url` gives the location of the webhook, in standard URL form (`scheme://host:port/path`). Exactly one of `url` or `service` must be specified.
-  const WebhookClientConfigAdmissionregistrationK8sIoV1beta1({
-    this.caBundle,
-    this.service,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caBundle': ?caBundle,
-      'service': ?pulumi.Input.mapOptionalInputValue<ServiceReferenceAdmissionregistrationK8sIoV1beta1, Map<String, dynamic>>(service, (value) => value.toMap()),
+      'service':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceReferenceAdmissionregistrationK8sIoV1beta1,
+            Map<String, dynamic>
+          >(service, (value) => value.toMap()),
       'url': ?url,
     };
   }
 
-  factory WebhookClientConfigAdmissionregistrationK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return WebhookClientConfigAdmissionregistrationK8sIoV1beta1(
-      caBundle: (() { final guardedValue = map['caBundle']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceReferenceAdmissionregistrationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caBundle: pulumi.decodeOptionalInput(
+        map['caBundle'],
+        pulumi.decodeString,
+      ),
+      service: pulumi.decodeOptionalObjectInput(
+        map['service'],
+        ServiceReferenceAdmissionregistrationK8sIoV1beta1.fromMap,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

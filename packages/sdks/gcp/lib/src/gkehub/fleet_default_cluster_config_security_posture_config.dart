@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FleetDefaultClusterConfigSecurityPostureConfig {
+class const FleetDefaultClusterConfigSecurityPostureConfig({
   /// Sets which mode to use for Security Posture features.
   /// Possible values are: `DISABLED`, `BASIC`, `ENTERPRISE`.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// Sets which mode to use for vulnerability scanning.
   /// Possible values are: `VULNERABILITY_DISABLED`, `VULNERABILITY_BASIC`, `VULNERABILITY_ENTERPRISE`.
-  final pulumi.Input<String?>? vulnerabilityMode;
-
-  /// Creates a new [FleetDefaultClusterConfigSecurityPostureConfig].
-  /// [mode] Sets which mode to use for Security Posture features.
-  /// [vulnerabilityMode] Sets which mode to use for vulnerability scanning.
-  const FleetDefaultClusterConfigSecurityPostureConfig({
-    this.mode,
-    this.vulnerabilityMode,
-  });
-
+  final pulumi.Input<String?>? vulnerabilityMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': ?mode,
@@ -25,10 +18,13 @@ class FleetDefaultClusterConfigSecurityPostureConfig {
     };
   }
 
-  factory FleetDefaultClusterConfigSecurityPostureConfig.fromMap(Map<String, dynamic> map) {
-    return FleetDefaultClusterConfigSecurityPostureConfig(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vulnerabilityMode: (() { final guardedValue = map['vulnerabilityMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      vulnerabilityMode: pulumi.decodeOptionalInput(
+        map['vulnerabilityMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

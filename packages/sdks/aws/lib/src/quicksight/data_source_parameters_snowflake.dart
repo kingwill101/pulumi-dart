@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceParametersSnowflake {
+class const DataSourceParametersSnowflake({
   /// Database to which to connect.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// Host to which to connect.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// Warehouse to which to connect.
-  final pulumi.Input<String> warehouse;
-
-  /// Creates a new [DataSourceParametersSnowflake].
-  /// [database] Database to which to connect.
-  /// [host] Host to which to connect.
-  /// [warehouse] Warehouse to which to connect.
-  const DataSourceParametersSnowflake({
-    required this.database,
-    required this.host,
-    required this.warehouse,
-  });
-
+  required final pulumi.Input<String> warehouse,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'database': database,
@@ -28,11 +20,11 @@ class DataSourceParametersSnowflake {
     };
   }
 
-  factory DataSourceParametersSnowflake.fromMap(Map<String, dynamic> map) {
-    return DataSourceParametersSnowflake(
-      database: pulumi.Input.fromValue(map['database'] as String),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      warehouse: pulumi.Input.fromValue(map['warehouse'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      warehouse: pulumi.decodeInput(map['warehouse'], pulumi.decodeString),
     );
   }
 }

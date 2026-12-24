@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_knowledge_base_association_args.dart';
 import 'agent_agent_knowledge_base_association_state.dart';
 import 'agent_agent_knowledge_base_association_timeouts.dart';
@@ -144,19 +145,25 @@ import 'agent_agent_knowledge_base_association_timeouts.dart';
 class AgentAgentKnowledgeBaseAssociation extends pulumi.CustomResource {
   /// Unique identifier of the agent with which you want to associate the knowledge base.
   late final pulumi.Output<String> agentId;
+
   /// Version of the agent with which you want to associate the knowledge base. Valid values: `DRAFT`. Defaults to `DRAFT`.
   late final pulumi.Output<String> agentVersion;
+
   /// Description of what the agent should use the knowledge base for.
   late final pulumi.Output<String> description;
+
   /// Unique identifier of the knowledge base to associate with the agent.
   late final pulumi.Output<String> knowledgeBaseId;
+
   /// Whether to use the knowledge base when sending an [InvokeAgent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html) request. Valid values: `ENABLED`, `DISABLED`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> knowledgeBaseState;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  late final pulumi.Output<AgentAgentKnowledgeBaseAssociationTimeouts?> timeouts;
+  late final pulumi.Output<AgentAgentKnowledgeBaseAssociationTimeouts?>
+  timeouts;
 
   /// Creates a new [AgentAgentKnowledgeBaseAssociation].
   /// [name] The Pulumi resource name.
@@ -167,18 +174,24 @@ class AgentAgentKnowledgeBaseAssociation extends pulumi.CustomResource {
     AgentAgentKnowledgeBaseAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentKnowledgeBaseAssociation:AgentAgentKnowledgeBaseAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentAgentKnowledgeBaseAssociation:AgentAgentKnowledgeBaseAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
     description = registerOutput<String>('description');
     knowledgeBaseId = registerOutput<String>('knowledgeBaseId');
     knowledgeBaseState = registerOutput<String>('knowledgeBaseState');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<AgentAgentKnowledgeBaseAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentKnowledgeBaseAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentAgentKnowledgeBaseAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentKnowledgeBaseAssociationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentAgentKnowledgeBaseAssociation] resource's state with the given [name] and [id].
@@ -200,18 +213,24 @@ class AgentAgentKnowledgeBaseAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentKnowledgeBaseAssociation:AgentAgentKnowledgeBaseAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentAgentKnowledgeBaseAssociation:AgentAgentKnowledgeBaseAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentId = registerOutput<String>('agentId');
     agentVersion = registerOutput<String>('agentVersion');
     description = registerOutput<String>('description');
     knowledgeBaseId = registerOutput<String>('knowledgeBaseId');
     knowledgeBaseState = registerOutput<String>('knowledgeBaseState');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<AgentAgentKnowledgeBaseAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentKnowledgeBaseAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentAgentKnowledgeBaseAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentKnowledgeBaseAssociationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentAgentKnowledgeBaseAssociation] resource.
@@ -229,6 +248,12 @@ class AgentAgentKnowledgeBaseAssociation extends pulumi.CustomResource {
     knowledgeBaseId = registerOutput<String>('knowledgeBaseId');
     knowledgeBaseState = registerOutput<String>('knowledgeBaseState');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<AgentAgentKnowledgeBaseAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentKnowledgeBaseAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentAgentKnowledgeBaseAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentAgentKnowledgeBaseAssociationTimeouts.fromMap,
+      ),
+    );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata of the enrolled Intune app.
-class EnrolledIntuneApp {
+class const EnrolledIntuneApp({
   /// Intune app id.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// Intune app name.
-  final pulumi.Input<String> appName;
+  required final pulumi.Input<String> appName,
+
   /// Intune app expected installation path.
-  final pulumi.Input<String> expectedInstallationPath;
-
-  /// Creates a new [EnrolledIntuneApp].
-  /// [appId] Intune app id.
-  /// [appName] Intune app name.
-  /// [expectedInstallationPath] Intune app expected installation path.
-  const EnrolledIntuneApp({
-    required this.appId,
-    required this.appName,
-    required this.expectedInstallationPath,
-  });
-
+  required final pulumi.Input<String> expectedInstallationPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -29,11 +21,14 @@ class EnrolledIntuneApp {
     };
   }
 
-  factory EnrolledIntuneApp.fromMap(Map<String, dynamic> map) {
-    return EnrolledIntuneApp(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      appName: pulumi.Input.fromValue(map['appName'] as String),
-      expectedInstallationPath: pulumi.Input.fromValue(map['expectedInstallationPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      appName: pulumi.decodeInput(map['appName'], pulumi.decodeString),
+      expectedInstallationPath: pulumi.decodeInput(
+        map['expectedInstallationPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

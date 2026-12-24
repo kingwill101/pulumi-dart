@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'location_fsx_ontap_file_system_args.dart';
 import 'location_fsx_ontap_file_system_protocol.dart';
 import 'location_fsx_ontap_file_system_state.dart';
@@ -196,25 +197,33 @@ class LocationFsxOntapFileSystem extends pulumi.CustomResource {
   /// ARN of the DataSync Location for the FSx Ontap File System.
   late final pulumi.Output<String> arn;
   late final pulumi.Output<String> creationTime;
+
   /// ARN of the FSx Ontap File System.
   late final pulumi.Output<String> fsxFilesystemArn;
+
   /// The data transfer protocol that DataSync uses to access your Amazon FSx file system. See Protocol below.
   late final pulumi.Output<LocationFsxOntapFileSystemProtocol> protocol;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The security groups that provide access to your file system's preferred subnet. The security groups must allow outbbound traffic on the following ports (depending on the protocol you use):
   /// * Network File System (NFS): TCP ports 111, 635, and 2049
   /// * Server Message Block (SMB): TCP port 445
   late final pulumi.Output<List<String>> securityGroupArns;
+
   /// The ARN of the SVM in your file system where you want to copy data to of from.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> storageVirtualMachineArn;
+
   /// Path to the file share in the SVM where you'll copy your data. You can specify a junction path (also known as a mount point), qtree path (for NFS file shares), or share name (for SMB file shares) (e.g. `/vol1`, `/vol1/tree1`, `share1`).
   late final pulumi.Output<String> subdirectory;
+
   /// Key-value pairs of resource tags to assign to the DataSync Location. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// URI of the FSx ONTAP file system location
   late final pulumi.Output<String> uri;
 
@@ -227,21 +236,47 @@ class LocationFsxOntapFileSystem extends pulumi.CustomResource {
     LocationFsxOntapFileSystemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/locationFsxOntapFileSystem:LocationFsxOntapFileSystem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:datasync/locationFsxOntapFileSystem:LocationFsxOntapFileSystem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     fsxFilesystemArn = registerOutput<String>('fsxFilesystemArn');
-    protocol = registerOutput<LocationFsxOntapFileSystemProtocol>('protocol', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationFsxOntapFileSystemProtocol.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protocol = registerOutput<LocationFsxOntapFileSystemProtocol>(
+      'protocol',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocationFsxOntapFileSystemProtocol.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    securityGroupArns = registerOutput<List<String>>('securityGroupArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storageVirtualMachineArn = registerOutput<String>('storageVirtualMachineArn');
+    securityGroupArns = registerOutput<List<String>>(
+      'securityGroupArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storageVirtualMachineArn = registerOutput<String>(
+      'storageVirtualMachineArn',
+    );
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 
@@ -264,21 +299,47 @@ class LocationFsxOntapFileSystem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/locationFsxOntapFileSystem:LocationFsxOntapFileSystem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:datasync/locationFsxOntapFileSystem:LocationFsxOntapFileSystem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     fsxFilesystemArn = registerOutput<String>('fsxFilesystemArn');
-    protocol = registerOutput<LocationFsxOntapFileSystemProtocol>('protocol', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationFsxOntapFileSystemProtocol.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protocol = registerOutput<LocationFsxOntapFileSystemProtocol>(
+      'protocol',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocationFsxOntapFileSystemProtocol.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    securityGroupArns = registerOutput<List<String>>('securityGroupArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storageVirtualMachineArn = registerOutput<String>('storageVirtualMachineArn');
+    securityGroupArns = registerOutput<List<String>>(
+      'securityGroupArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storageVirtualMachineArn = registerOutput<String>(
+      'storageVirtualMachineArn',
+    );
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 
@@ -294,13 +355,39 @@ class LocationFsxOntapFileSystem extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     fsxFilesystemArn = registerOutput<String>('fsxFilesystemArn');
-    protocol = registerOutput<LocationFsxOntapFileSystemProtocol>('protocol', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationFsxOntapFileSystemProtocol.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protocol = registerOutput<LocationFsxOntapFileSystemProtocol>(
+      'protocol',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LocationFsxOntapFileSystemProtocol.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    securityGroupArns = registerOutput<List<String>>('securityGroupArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    storageVirtualMachineArn = registerOutput<String>('storageVirtualMachineArn');
+    securityGroupArns = registerOutput<List<String>>(
+      'securityGroupArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    storageVirtualMachineArn = registerOutput<String>(
+      'storageVirtualMachineArn',
+    );
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
   }
 }

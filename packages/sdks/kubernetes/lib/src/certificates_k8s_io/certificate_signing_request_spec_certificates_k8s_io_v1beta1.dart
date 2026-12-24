@@ -3,13 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This information is immutable after the request is created. Only the Request and Usages fields can be set on creation, other fields are derived by Kubernetes and cannot be modified by users.
-class CertificateSigningRequestSpecCertificatesK8sIoV1beta1 {
+class const CertificateSigningRequestSpecCertificatesK8sIoV1beta1({
   /// Extra information about the requesting user. See user.Info interface for details.
-  final pulumi.Input<Map<String, List<String>>?>? extra;
+  final pulumi.Input<Map<String, List<String>>?>? extra,
+
   /// Group information about the requesting user. See user.Info interface for details.
-  final pulumi.Input<List<String>?>? groups;
+  final pulumi.Input<List<String>?>? groups,
+
   /// Base64-encoded PKCS#10 CSR data
-  final pulumi.Input<String> request;
+  required final pulumi.Input<String> request,
+
   /// Requested signer for the request. It is a qualified name in the form: `scope-hostname.io/name`. If empty, it will be defaulted:
   /// 1. If it's a kubelet client certificate, it is assigned
   /// "kubernetes.io/kube-apiserver-client-kubelet".
@@ -17,33 +20,18 @@ class CertificateSigningRequestSpecCertificatesK8sIoV1beta1 {
   /// "kubernetes.io/kubelet-serving".
   /// 3. Otherwise, it is assigned "kubernetes.io/legacy-unknown".
   /// Distribution of trust for signers happens out of band. You can select on this field using `spec.signerName`.
-  final pulumi.Input<String?>? signerName;
+  final pulumi.Input<String?>? signerName,
+
   /// UID information about the requesting user. See user.Info interface for details.
-  final pulumi.Input<String?>? uid;
+  final pulumi.Input<String?>? uid,
+
   /// allowedUsages specifies a set of usage contexts the key will be valid for. See: https://tools.ietf.org/html/rfc5280#section-4.2.1.3
   /// https://tools.ietf.org/html/rfc5280#section-4.2.1.12
-  final pulumi.Input<List<String>?>? usages;
+  final pulumi.Input<List<String>?>? usages,
+
   /// Information about the requesting user. See user.Info interface for details.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [CertificateSigningRequestSpecCertificatesK8sIoV1beta1].
-  /// [extra] Extra information about the requesting user. See user.Info interface for details.
-  /// [groups] Group information about the requesting user. See user.Info interface for details.
-  /// [request] Base64-encoded PKCS#10 CSR data
-  /// [signerName] Requested signer for the request. It is a qualified name in the form: `scope-hostname.io/name`. If empty, it will be defaulted:
-  /// [uid] UID information about the requesting user. See user.Info interface for details.
-  /// [usages] allowedUsages specifies a set of usage contexts the key will be valid for. See: https://tools.ietf.org/html/rfc5280#section-4.2.1.3
-  /// [username] Information about the requesting user. See user.Info interface for details.
-  const CertificateSigningRequestSpecCertificatesK8sIoV1beta1({
-    this.extra,
-    this.groups,
-    required this.request,
-    this.signerName,
-    this.uid,
-    this.usages,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extra': ?extra,
@@ -56,15 +44,33 @@ class CertificateSigningRequestSpecCertificatesK8sIoV1beta1 {
     };
   }
 
-  factory CertificateSigningRequestSpecCertificatesK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return CertificateSigningRequestSpecCertificatesK8sIoV1beta1(
-      extra: (() { final guardedValue = map['extra']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>())); })(),
-      groups: (() { final guardedValue = map['groups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      request: pulumi.Input.fromValue(map['request'] as String),
-      signerName: (() { final guardedValue = map['signerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usages: (() { final guardedValue = map['usages']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extra: pulumi.decodeOptionalInput(
+        map['extra'],
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+      groups: pulumi.decodeOptionalInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      request: pulumi.decodeInput(map['request'], pulumi.decodeString),
+      signerName: pulumi.decodeOptionalInput(
+        map['signerName'],
+        pulumi.decodeString,
+      ),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeString),
+      usages: pulumi.decodeOptionalInput(
+        map['usages'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

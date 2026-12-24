@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnrollmentAccountScope.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_enrollment_account_scope_get_enrollment_account_scope_args_doc}
-class GetEnrollmentAccountScopeArgs {
+class const GetEnrollmentAccountScopeArgs({
   /// The Billing Account Name of the Enterprise Account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The Enrollment Account Name in the above Enterprise Account.
-  final pulumi.Input<String> enrollmentAccountName;
-
-  /// Creates a new [GetEnrollmentAccountScopeArgs].
-  /// [billingAccountName] The Billing Account Name of the Enterprise Account.
-  /// [enrollmentAccountName] The Enrollment Account Name in the above Enterprise Account.
-  const GetEnrollmentAccountScopeArgs({
-    required this.billingAccountName,
-    required this.enrollmentAccountName,
-  });
-
+  required final pulumi.Input<String> enrollmentAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -27,10 +20,16 @@ class GetEnrollmentAccountScopeArgs {
     };
   }
 
-  factory GetEnrollmentAccountScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnrollmentAccountScopeArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      enrollmentAccountName: pulumi.Input.fromValue(map['enrollmentAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      enrollmentAccountName: pulumi.decodeInput(
+        map['enrollmentAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

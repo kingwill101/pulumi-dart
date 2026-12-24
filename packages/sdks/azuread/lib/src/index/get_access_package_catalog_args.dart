@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccessPackageCatalog.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_access_package_catalog_get_access_package_catalog_args_doc}
-class GetAccessPackageCatalogArgs {
+class const GetAccessPackageCatalogArgs({
   /// The display name of the access package catalog.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The ID of this access package catalog.
   ///
   /// &gt; One of `displayName` or `objectId` must be specified.
-  final pulumi.Input<String?>? objectId;
-
-  /// Creates a new [GetAccessPackageCatalogArgs].
-  /// [displayName] The display name of the access package catalog.
-  /// [objectId] The ID of this access package catalog.
-  const GetAccessPackageCatalogArgs({
-    this.displayName,
-    this.objectId,
-  });
-
+  final pulumi.Input<String?>? objectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,10 +22,16 @@ class GetAccessPackageCatalogArgs {
     };
   }
 
-  factory GetAccessPackageCatalogArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccessPackageCatalogArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

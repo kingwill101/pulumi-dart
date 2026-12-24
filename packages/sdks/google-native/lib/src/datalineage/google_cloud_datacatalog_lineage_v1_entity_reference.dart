@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The soft reference to everything you can attach a lineage event to.
-class GoogleCloudDatacatalogLineageV1EntityReference {
+class const GoogleCloudDatacatalogLineageV1EntityReference({
   /// [Fully Qualified Name (FQN)](https://cloud.google.com/data-catalog/docs/fully-qualified-names) of the entity.
-  final pulumi.Input<String> fullyQualifiedName;
-
-  /// Creates a new [GoogleCloudDatacatalogLineageV1EntityReference].
-  /// [fullyQualifiedName] [Fully Qualified Name (FQN)](https://cloud.google.com/data-catalog/docs/fully-qualified-names) of the entity.
-  const GoogleCloudDatacatalogLineageV1EntityReference({
-    required this.fullyQualifiedName,
-  });
-
+  required final pulumi.Input<String> fullyQualifiedName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fullyQualifiedName': fullyQualifiedName,
-    };
+    return <String, dynamic>{'fullyQualifiedName': fullyQualifiedName};
   }
 
-  factory GoogleCloudDatacatalogLineageV1EntityReference.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogLineageV1EntityReference(
-      fullyQualifiedName: pulumi.Input.fromValue(map['fullyQualifiedName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fullyQualifiedName: pulumi.decodeInput(
+        map['fullyQualifiedName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SloRequestBasedSliGoodTotalRatio {
+class const SloRequestBasedSliGoodTotalRatio({
   /// A TimeSeries [monitoring filter](https://cloud.google.com/monitoring/api/v3/filters)
   /// quantifying bad service provided, either demanded service that
   /// was not provided or demanded service that was of inadequate
@@ -11,32 +11,24 @@ class SloRequestBasedSliGoodTotalRatio {
   /// good + bad = total is assumed)
   /// Must have ValueType = DOUBLE or ValueType = INT64 and
   /// must have MetricKind = DELTA or MetricKind = CUMULATIVE.
-  final pulumi.Input<String?>? badServiceFilter;
+  final pulumi.Input<String?>? badServiceFilter,
+
   /// A TimeSeries [monitoring filter](https://cloud.google.com/monitoring/api/v3/filters)
   /// quantifying good service provided. Exactly two of
   /// good, bad, or total service filter must be defined (where
   /// good + bad = total is assumed)
   /// Must have ValueType = DOUBLE or ValueType = INT64 and
   /// must have MetricKind = DELTA or MetricKind = CUMULATIVE.
-  final pulumi.Input<String?>? goodServiceFilter;
+  final pulumi.Input<String?>? goodServiceFilter,
+
   /// A TimeSeries [monitoring filter](https://cloud.google.com/monitoring/api/v3/filters)
   /// quantifying total demanded service. Exactly two of
   /// good, bad, or total service filter must be defined (where
   /// good + bad = total is assumed)
   /// Must have ValueType = DOUBLE or ValueType = INT64 and
   /// must have MetricKind = DELTA or MetricKind = CUMULATIVE.
-  final pulumi.Input<String?>? totalServiceFilter;
-
-  /// Creates a new [SloRequestBasedSliGoodTotalRatio].
-  /// [badServiceFilter] A TimeSeries [monitoring filter](https://cloud.google.com/monitoring/api/v3/filters)
-  /// [goodServiceFilter] A TimeSeries [monitoring filter](https://cloud.google.com/monitoring/api/v3/filters)
-  /// [totalServiceFilter] A TimeSeries [monitoring filter](https://cloud.google.com/monitoring/api/v3/filters)
-  const SloRequestBasedSliGoodTotalRatio({
-    this.badServiceFilter,
-    this.goodServiceFilter,
-    this.totalServiceFilter,
-  });
-
+  final pulumi.Input<String?>? totalServiceFilter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'badServiceFilter': ?badServiceFilter,
@@ -45,11 +37,20 @@ class SloRequestBasedSliGoodTotalRatio {
     };
   }
 
-  factory SloRequestBasedSliGoodTotalRatio.fromMap(Map<String, dynamic> map) {
-    return SloRequestBasedSliGoodTotalRatio(
-      badServiceFilter: (() { final guardedValue = map['badServiceFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      goodServiceFilter: (() { final guardedValue = map['goodServiceFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      totalServiceFilter: (() { final guardedValue = map['totalServiceFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      badServiceFilter: pulumi.decodeOptionalInput(
+        map['badServiceFilter'],
+        pulumi.decodeString,
+      ),
+      goodServiceFilter: pulumi.decodeOptionalInput(
+        map['goodServiceFilter'],
+        pulumi.decodeString,
+      ),
+      totalServiceFilter: pulumi.decodeOptionalInput(
+        map['totalServiceFilter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_pipeline_args.dart';
 import 'get_pipeline_definition_args.dart';
 import 'get_pipeline_definition_result.dart';
@@ -126,11 +127,13 @@ pulumi.Output<GetPipelineResult> getPipelineOutput(
   GetPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:datapipeline/getPipeline:getPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:datapipeline/getPipeline:getPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineResult.fromMap);
 }
 
 /// Provides details about a specific DataPipeline Pipeline Definition.
@@ -255,9 +258,11 @@ pulumi.Output<GetPipelineDefinitionResult> getPipelineDefinitionOutput(
   GetPipelineDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:datapipeline/getPipelineDefinition:getPipelineDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:datapipeline/getPipelineDefinition:getPipelineDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineDefinitionResult.fromMap);
 }

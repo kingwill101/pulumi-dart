@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMigrateAgent.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_migrate_agent_args_doc}
-class GetMigrateAgentArgs {
+class const GetMigrateAgentArgs({
   /// MigrateAgent name.
-  final pulumi.Input<String> agentName;
+  required final pulumi.Input<String> agentName,
+
   /// ModernizeProject name.
-  final pulumi.Input<String> modernizeProjectName;
+  required final pulumi.Input<String> modernizeProjectName,
+
   /// Name of the Azure Resource Group that project is part of.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Subscription Id in which project was created.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [GetMigrateAgentArgs].
-  /// [agentName] MigrateAgent name.
-  /// [modernizeProjectName] ModernizeProject name.
-  /// [resourceGroupName] Name of the Azure Resource Group that project is part of.
-  /// [subscriptionId] Azure Subscription Id in which project was created.
-  const GetMigrateAgentArgs({
-    required this.agentName,
-    required this.modernizeProjectName,
-    required this.resourceGroupName,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentName': agentName,
@@ -37,12 +28,21 @@ class GetMigrateAgentArgs {
     };
   }
 
-  factory GetMigrateAgentArgs.fromMap(Map<String, dynamic> map) {
-    return GetMigrateAgentArgs(
-      agentName: pulumi.Input.fromValue(map['agentName'] as String),
-      modernizeProjectName: pulumi.Input.fromValue(map['modernizeProjectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentName: pulumi.decodeInput(map['agentName'], pulumi.decodeString),
+      modernizeProjectName: pulumi.decodeInput(
+        map['modernizeProjectName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

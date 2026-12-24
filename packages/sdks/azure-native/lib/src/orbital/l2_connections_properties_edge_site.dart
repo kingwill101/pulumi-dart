@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to an Microsoft.Orbital/edgeSites resource to route traffic for.
-class L2ConnectionsPropertiesEdgeSite {
+class const L2ConnectionsPropertiesEdgeSite({
   /// Resource ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [L2ConnectionsPropertiesEdgeSite].
-  /// [id] Resource ID.
-  const L2ConnectionsPropertiesEdgeSite({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory L2ConnectionsPropertiesEdgeSite.fromMap(Map<String, dynamic> map) {
-    return L2ConnectionsPropertiesEdgeSite(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

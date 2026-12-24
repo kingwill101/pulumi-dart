@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentGatewayNetworkConfigEgress {
+class const AgentGatewayNetworkConfigEgress({
   /// The URI of the Network Attachment resource.
-  final pulumi.Input<String> networkAttachment;
-
-  /// Creates a new [AgentGatewayNetworkConfigEgress].
-  /// [networkAttachment] The URI of the Network Attachment resource.
-  const AgentGatewayNetworkConfigEgress({
-    required this.networkAttachment,
-  });
-
+  required final pulumi.Input<String> networkAttachment,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'networkAttachment': networkAttachment,
-    };
+    return <String, dynamic>{'networkAttachment': networkAttachment};
   }
 
-  factory AgentGatewayNetworkConfigEgress.fromMap(Map<String, dynamic> map) {
-    return AgentGatewayNetworkConfigEgress(
-      networkAttachment: pulumi.Input.fromValue(map['networkAttachment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkAttachment: pulumi.decodeInput(
+        map['networkAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

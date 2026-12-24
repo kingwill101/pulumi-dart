@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters to indicate the information about the restore.
-class ResourceRestoreParameters {
+class const ResourceRestoreParameters({
   /// The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName}
-  final pulumi.Input<String?>? restoreSource;
+  final pulumi.Input<String?>? restoreSource,
+
   /// Time to which the account has to be restored (ISO-8601 format).
-  final pulumi.Input<String?>? restoreTimestampInUtc;
+  final pulumi.Input<String?>? restoreTimestampInUtc,
+
   /// Specifies whether the restored account will have Time-To-Live disabled upon the successful restore.
-  final pulumi.Input<bool?>? restoreWithTtlDisabled;
-
-  /// Creates a new [ResourceRestoreParameters].
-  /// [restoreSource] The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName}
-  /// [restoreTimestampInUtc] Time to which the account has to be restored (ISO-8601 format).
-  /// [restoreWithTtlDisabled] Specifies whether the restored account will have Time-To-Live disabled upon the successful restore.
-  const ResourceRestoreParameters({
-    this.restoreSource,
-    this.restoreTimestampInUtc,
-    this.restoreWithTtlDisabled,
-  });
-
+  final pulumi.Input<bool?>? restoreWithTtlDisabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'restoreSource': ?restoreSource,
@@ -29,11 +21,20 @@ class ResourceRestoreParameters {
     };
   }
 
-  factory ResourceRestoreParameters.fromMap(Map<String, dynamic> map) {
-    return ResourceRestoreParameters(
-      restoreSource: (() { final guardedValue = map['restoreSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restoreTimestampInUtc: (() { final guardedValue = map['restoreTimestampInUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restoreWithTtlDisabled: (() { final guardedValue = map['restoreWithTtlDisabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      restoreSource: pulumi.decodeOptionalInput(
+        map['restoreSource'],
+        pulumi.decodeString,
+      ),
+      restoreTimestampInUtc: pulumi.decodeOptionalInput(
+        map['restoreTimestampInUtc'],
+        pulumi.decodeString,
+      ),
+      restoreWithTtlDisabled: pulumi.decodeOptionalInput(
+        map['restoreWithTtlDisabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -1,37 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invocation_logging_configuration_logging_config.dart';
 
 /// {@template pulumi_bedrockmodel_invocation_logging_configuration_invocation_logging_configuration_args_doc}
 /// The set of arguments for InvocationLoggingConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_bedrockmodel_invocation_logging_configuration_invocation_logging_configuration_args_doc}
-class InvocationLoggingConfigurationArgs {
+class const InvocationLoggingConfigurationArgs({
   /// Logging configuration values to set. See `loggingConfig` Block for details.
-  final pulumi.Input<InvocationLoggingConfigurationLoggingConfig> loggingConfig;
+  required final pulumi.Input<InvocationLoggingConfigurationLoggingConfig>
+  loggingConfig,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [InvocationLoggingConfigurationArgs].
-  /// [loggingConfig] Logging configuration values to set. See `loggingConfig` Block for details.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const InvocationLoggingConfigurationArgs({
-    required this.loggingConfig,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'loggingConfig': pulumi.Input.mapInputValue<InvocationLoggingConfigurationLoggingConfig, Map<String, dynamic>>(loggingConfig, (value) => value.toMap()),
+      'loggingConfig':
+          pulumi.Input.mapInputValue<
+            InvocationLoggingConfigurationLoggingConfig,
+            Map<String, dynamic>
+          >(loggingConfig, (value) => value.toMap()),
       'region': ?region,
     };
   }
 
-  factory InvocationLoggingConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return InvocationLoggingConfigurationArgs(
-      loggingConfig: pulumi.Input.fromValue(InvocationLoggingConfigurationLoggingConfig.fromMap((map['loggingConfig']! as Map).cast<String, dynamic>())),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loggingConfig: pulumi.decodeObjectInput(
+        map['loggingConfig'],
+        InvocationLoggingConfigurationLoggingConfig.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

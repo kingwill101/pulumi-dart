@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertRuleAnomalyDuplicatePrioritizedExcludeObservation {
+class const AlertRuleAnomalyDuplicatePrioritizedExcludeObservation({
   /// The description of the prioritized exclude observation.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The excluded value per `description`.
-  final pulumi.Input<String?>? exclude;
+  final pulumi.Input<String?>? exclude,
+
   /// The name of the prioritized exclude observation.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The prioritized value per `description`.
-  final pulumi.Input<String?>? prioritize;
-
-  /// Creates a new [AlertRuleAnomalyDuplicatePrioritizedExcludeObservation].
-  /// [description] The description of the prioritized exclude observation.
-  /// [exclude] The excluded value per `description`.
-  /// [name] The name of the prioritized exclude observation.
-  /// [prioritize] The prioritized value per `description`.
-  const AlertRuleAnomalyDuplicatePrioritizedExcludeObservation({
-    this.description,
-    this.exclude,
-    required this.name,
-    this.prioritize,
-  });
-
+  final pulumi.Input<String?>? prioritize,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,18 @@ class AlertRuleAnomalyDuplicatePrioritizedExcludeObservation {
     };
   }
 
-  factory AlertRuleAnomalyDuplicatePrioritizedExcludeObservation.fromMap(Map<String, dynamic> map) {
-    return AlertRuleAnomalyDuplicatePrioritizedExcludeObservation(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exclude: (() { final guardedValue = map['exclude']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      prioritize: (() { final guardedValue = map['prioritize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      exclude: pulumi.decodeOptionalInput(map['exclude'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      prioritize: pulumi.decodeOptionalInput(
+        map['prioritize'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,37 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Clientcert {
+class const Clientcert({
   /// The SSL client certificate file path. The file must contain PEM encoded data.
-  final pulumi.Input<String> cert;
+  required final pulumi.Input<String> cert,
+
   /// The SSL client certificate private key file path. The file must contain PEM encoded data.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Must be set to true if you are inlining the cert/key instead of using a file path.
-  final pulumi.Input<bool?>? sslinline;
-
-  /// Creates a new [Clientcert].
-  /// [cert] The SSL client certificate file path. The file must contain PEM encoded data.
-  /// [key] The SSL client certificate private key file path. The file must contain PEM encoded data.
-  /// [sslinline] Must be set to true if you are inlining the cert/key instead of using a file path.
-  const Clientcert({
-    required this.cert,
-    required this.key,
-    this.sslinline,
-  });
-
+  final pulumi.Input<bool?>? sslinline,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cert': cert,
-      'key': key,
-      'sslinline': ?sslinline,
-    };
+    return <String, dynamic>{'cert': cert, 'key': key, 'sslinline': ?sslinline};
   }
 
-  factory Clientcert.fromMap(Map<String, dynamic> map) {
-    return Clientcert(
-      cert: pulumi.Input.fromValue(map['cert'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      sslinline: (() { final guardedValue = map['sslinline']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cert: pulumi.decodeInput(map['cert'], pulumi.decodeString),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      sslinline: pulumi.decodeOptionalInput(
+        map['sslinline'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

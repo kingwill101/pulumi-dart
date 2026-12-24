@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationApiOauth2PermissionScope {
+class const GetApplicationApiOauth2PermissionScope({
   /// Delegated permission description that appears in all tenant-wide admin consent experiences, intended to be read by an administrator granting the permission on behalf of all users.
-  final pulumi.Input<String> adminConsentDescription;
+  required final pulumi.Input<String> adminConsentDescription,
+
   /// Display name for the delegated permission, intended to be read by an administrator granting the permission on behalf of all users.
-  final pulumi.Input<String> adminConsentDisplayName;
+  required final pulumi.Input<String> adminConsentDisplayName,
+
   /// Determines if the app role is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The unique identifier for an app role or OAuth2 permission scope published by the resource application.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Specifies whether the `id` property references an app role or an OAuth2 permission scope. Possible values are `Role` or `Scope`.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Delegated permission description that appears in the end user consent experience, intended to be read by a user consenting on their own behalf.
-  final pulumi.Input<String> userConsentDescription;
+  required final pulumi.Input<String> userConsentDescription,
+
   /// Display name for the delegated permission that appears in the end user consent experience.
-  final pulumi.Input<String> userConsentDisplayName;
+  required final pulumi.Input<String> userConsentDisplayName,
+
   /// The value that is used for the `roles` claim in ID tokens and OAuth 2.0 access tokens that are authenticating an assigned service or user principal.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetApplicationApiOauth2PermissionScope].
-  /// [adminConsentDescription] Delegated permission description that appears in all tenant-wide admin consent experiences, intended to be read by an administrator granting the permission on behalf of all users.
-  /// [adminConsentDisplayName] Display name for the delegated permission, intended to be read by an administrator granting the permission on behalf of all users.
-  /// [enabled] Determines if the app role is enabled.
-  /// [id] The unique identifier for an app role or OAuth2 permission scope published by the resource application.
-  /// [type] Specifies whether the `id` property references an app role or an OAuth2 permission scope. Possible values are `Role` or `Scope`.
-  /// [userConsentDescription] Delegated permission description that appears in the end user consent experience, intended to be read by a user consenting on their own behalf.
-  /// [userConsentDisplayName] Display name for the delegated permission that appears in the end user consent experience.
-  /// [value] The value that is used for the `roles` claim in ID tokens and OAuth 2.0 access tokens that are authenticating an assigned service or user principal.
-  const GetApplicationApiOauth2PermissionScope({
-    required this.adminConsentDescription,
-    required this.adminConsentDisplayName,
-    required this.enabled,
-    required this.id,
-    required this.type,
-    required this.userConsentDescription,
-    required this.userConsentDisplayName,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminConsentDescription': adminConsentDescription,
@@ -53,16 +40,28 @@ class GetApplicationApiOauth2PermissionScope {
     };
   }
 
-  factory GetApplicationApiOauth2PermissionScope.fromMap(Map<String, dynamic> map) {
-    return GetApplicationApiOauth2PermissionScope(
-      adminConsentDescription: pulumi.Input.fromValue(map['adminConsentDescription'] as String),
-      adminConsentDisplayName: pulumi.Input.fromValue(map['adminConsentDisplayName'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userConsentDescription: pulumi.Input.fromValue(map['userConsentDescription'] as String),
-      userConsentDisplayName: pulumi.Input.fromValue(map['userConsentDisplayName'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminConsentDescription: pulumi.decodeInput(
+        map['adminConsentDescription'],
+        pulumi.decodeString,
+      ),
+      adminConsentDisplayName: pulumi.decodeInput(
+        map['adminConsentDisplayName'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userConsentDescription: pulumi.decodeInput(
+        map['userConsentDescription'],
+        pulumi.decodeString,
+      ),
+      userConsentDisplayName: pulumi.decodeInput(
+        map['userConsentDisplayName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

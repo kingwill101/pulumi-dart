@@ -1,26 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAccessPolicyAssignment.
-class GetAccessPolicyAssignmentResult {
+class const GetAccessPolicyAssignmentResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? managedRedisName;
-  final String? objectId;
-  final String? resourceGroupName;
-
-  /// Creates a new [GetAccessPolicyAssignmentResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [managedRedisName] Optional.
-  /// [objectId] Optional.
-  /// [resourceGroupName] Optional.
-  const GetAccessPolicyAssignmentResult({
-    this.id,
-    this.managedRedisName,
-    this.objectId,
-    this.resourceGroupName,
-  });
-
+  final String? id,
+  final String? managedRedisName,
+  final String? objectId,
+  final String? resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -30,12 +19,18 @@ class GetAccessPolicyAssignmentResult {
     };
   }
 
-  factory GetAccessPolicyAssignmentResult.fromMap(Map<String, dynamic> map) {
-    return GetAccessPolicyAssignmentResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedRedisName: (() { final guardedValue = map['managedRedisName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      managedRedisName: pulumi.decodeOptional(
+        map['managedRedisName'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptional(map['objectId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

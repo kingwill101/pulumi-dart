@@ -1,48 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_token_validation_config_credentials.dart';
 
 /// Result data returned by getTokenValidationConfig.
-class GetTokenValidationConfigResult {
+class const GetTokenValidationConfigResult({
   /// UUID.
-  final String? configId;
-  final String? createdAt;
-  final GetTokenValidationConfigCredentials? credentials;
-  final String? description;
+  final String? configId,
+  final String? createdAt,
+  final GetTokenValidationConfigCredentials? credentials,
+  final String? description,
+
   /// UUID.
-  final String? id;
-  final String? lastUpdated;
-  final String? title;
-  final List<String>? tokenSources;
+  final String? id,
+  final String? lastUpdated,
+  final String? title,
+  final List<String>? tokenSources,
+
   /// Available values: "JWT".
-  final String? tokenType;
+  final String? tokenType,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetTokenValidationConfigResult].
-  /// [configId] UUID.
-  /// [createdAt] Optional.
-  /// [credentials] Optional.
-  /// [description] Optional.
-  /// [id] UUID.
-  /// [lastUpdated] Optional.
-  /// [title] Optional.
-  /// [tokenSources] Optional.
-  /// [tokenType] Available values: "JWT".
-  /// [zoneId] Identifier.
-  const GetTokenValidationConfigResult({
-    this.configId,
-    this.createdAt,
-    this.credentials,
-    this.description,
-    this.id,
-    this.lastUpdated,
-    this.title,
-    this.tokenSources,
-    this.tokenType,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configId': ?configId,
@@ -58,18 +39,30 @@ class GetTokenValidationConfigResult {
     };
   }
 
-  factory GetTokenValidationConfigResult.fromMap(Map<String, dynamic> map) {
-    return GetTokenValidationConfigResult(
-      configId: (() { final guardedValue = map['configId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return GetTokenValidationConfigCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastUpdated: (() { final guardedValue = map['lastUpdated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tokenSources: (() { final guardedValue = map['tokenSources']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tokenType: (() { final guardedValue = map['tokenType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configId: pulumi.decodeOptional(map['configId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      credentials: pulumi.decodeNullableObject(
+        map['credentials'],
+        GetTokenValidationConfigCredentials.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastUpdated: pulumi.decodeOptional(
+        map['lastUpdated'],
+        pulumi.decodeString,
+      ),
+      title: pulumi.decodeOptional(map['title'], pulumi.decodeString),
+      tokenSources: pulumi.decodeOptional(
+        map['tokenSources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tokenType: pulumi.decodeOptional(map['tokenType'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

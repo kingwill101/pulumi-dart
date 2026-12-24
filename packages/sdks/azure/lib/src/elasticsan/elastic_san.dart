@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'elastic_san_args.dart';
 import 'elastic_san_sku.dart';
 import 'elastic_san_state.dart';
@@ -221,30 +222,42 @@ class ElasticSan extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When updating `baseSizeInTib`, the new value should be greater than the existing one.
   late final pulumi.Output<int> baseSizeInTib;
+
   /// Specifies the extended size of the Elastic SAN resource in TiB. Possible values are between `1` and `100`.
   ///
   /// &gt; **Note:** `extendedSizeInTib` cannot be removed and when updating, the new value should be greater than the existing one.
   late final pulumi.Output<int?> extendedSizeInTib;
+
   /// The Azure Region where the Elastic SAN resource should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this Elastic SAN resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group within which this Elastic SAN resource should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `sku` block as defined below.
   late final pulumi.Output<ElasticSanSku> sku;
+
   /// A mapping of tags which should be assigned to the Elastic SAN resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Total Provisioned IOps of the Elastic SAN resource.
   late final pulumi.Output<int> totalIops;
+
   /// Total Provisioned MBps Elastic SAN resource.
   late final pulumi.Output<int> totalMbps;
+
   /// Total size of the Elastic SAN resource in TB.
   late final pulumi.Output<int> totalSizeInTib;
+
   /// Total size of the provisioned Volumes in GiB.
   late final pulumi.Output<int> totalVolumeSizeInGib;
+
   /// Total number of volume groups in this Elastic SAN resource.
   late final pulumi.Output<int> volumeGroupCount;
+
   /// Logical zone for the Elastic SAN resource. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `zones` cannot be specified if `sku.name` is set to `Premium_ZRS`.
@@ -259,24 +272,39 @@ class ElasticSan extends pulumi.CustomResource {
     ElasticSanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:elasticsan/elasticSan:ElasticSan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:elasticsan/elasticSan:ElasticSan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     baseSizeInTib = registerOutput<int>('baseSizeInTib');
     extendedSizeInTib = registerOutput<int?>('extendedSizeInTib');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sku = registerOutput<ElasticSanSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticSanSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ElasticSanSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ElasticSanSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     totalIops = registerOutput<int>('totalIops');
     totalMbps = registerOutput<int>('totalMbps');
     totalSizeInTib = registerOutput<int>('totalSizeInTib');
     totalVolumeSizeInGib = registerOutput<int>('totalVolumeSizeInGib');
     volumeGroupCount = registerOutput<int>('volumeGroupCount');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ElasticSan] resource's state with the given [name] and [id].
@@ -298,24 +326,39 @@ class ElasticSan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:elasticsan/elasticSan:ElasticSan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:elasticsan/elasticSan:ElasticSan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     baseSizeInTib = registerOutput<int>('baseSizeInTib');
     extendedSizeInTib = registerOutput<int?>('extendedSizeInTib');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sku = registerOutput<ElasticSanSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticSanSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ElasticSanSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ElasticSanSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     totalIops = registerOutput<int>('totalIops');
     totalMbps = registerOutput<int>('totalMbps');
     totalSizeInTib = registerOutput<int>('totalSizeInTib');
     totalVolumeSizeInGib = registerOutput<int>('totalVolumeSizeInGib');
     volumeGroupCount = registerOutput<int>('volumeGroupCount');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ElasticSan] resource.
@@ -330,15 +373,30 @@ class ElasticSan extends pulumi.CustomResource {
     baseSizeInTib = registerOutput<int>('baseSizeInTib');
     extendedSizeInTib = registerOutput<int?>('extendedSizeInTib');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sku = registerOutput<ElasticSanSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ElasticSanSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ElasticSanSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ElasticSanSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     totalIops = registerOutput<int>('totalIops');
     totalMbps = registerOutput<int>('totalMbps');
     totalSizeInTib = registerOutput<int>('totalSizeInTib');
     totalVolumeSizeInGib = registerOutput<int>('totalVolumeSizeInGib');
     volumeGroupCount = registerOutput<int>('volumeGroupCount');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_plane_proxy_properties_response.dart';
 import 'encryption_properties_response.dart';
 import 'private_endpoint_connection_reference_response.dart';
@@ -12,40 +13,59 @@ import 'system_data_response.dart';
 class GetConfigurationStoreResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The creation date of configuration store.
   final String? creationDate;
+
   /// Property specifying the configuration of data plane proxy for Azure Resource Manager (ARM).
   final DataPlaneProxyPropertiesResponse? dataPlaneProxy;
+
   /// Disables all authentication methods other than AAD authentication.
   final bool? disableLocalAuth;
+
   /// Property specifying whether protection against purge is enabled for this configuration store.
   final bool? enablePurgeProtection;
+
   /// The encryption settings of the configuration store.
   final EncryptionPropertiesResponse? encryption;
+
   /// The DNS endpoint where the configuration store API will be available.
   final String? endpoint;
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
   final String? id;
+
   /// The managed identity information, if configured.
   final ResourceIdentityResponse? identity;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// The name of the resource
   final String? name;
+
   /// The list of private endpoint connections that are set up for this resource.
-  final List<PrivateEndpointConnectionReferenceResponse>? privateEndpointConnections;
+  final List<PrivateEndpointConnectionReferenceResponse>?
+  privateEndpointConnections;
+
   /// The provisioning state of the configuration store.
   final String? provisioningState;
+
   /// Control permission for data plane traffic coming from public networks while private endpoint is enabled.
   final String? publicNetworkAccess;
+
   /// The sku of the configuration store.
   final SkuResponse? sku;
+
   /// The amount of time in days that the configuration store will be retained when it is soft deleted.
   final int? softDeleteRetentionInDays;
+
   /// Resource system metadata.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -69,7 +89,7 @@ class GetConfigurationStoreResult {
   /// [systemData] Resource system metadata.
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetConfigurationStoreResult({
+  new({
     this.azureApiVersion,
     this.creationDate,
     this.dataPlaneProxy,
@@ -89,7 +109,9 @@ class GetConfigurationStoreResult {
     this.systemData,
     this.tags,
     this.type,
-  }) : disableLocalAuth = disableLocalAuth ?? false, enablePurgeProtection = enablePurgeProtection ?? false, softDeleteRetentionInDays = softDeleteRetentionInDays ?? 7;
+  }) : disableLocalAuth = disableLocalAuth ?? false,
+       enablePurgeProtection = enablePurgeProtection ?? false,
+       softDeleteRetentionInDays = softDeleteRetentionInDays ?? 7;
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -104,7 +126,14 @@ class GetConfigurationStoreResult {
       'identity': ?identity?.toMap(),
       'location': ?location,
       'name': ?name,
-      'privateEndpointConnections': ?(() { final guardedValue = privateEndpointConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateEndpointConnectionReferenceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateEndpointConnections': ?switch (privateEndpointConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateEndpointConnectionReferenceResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
       'sku': ?sku?.toMap(),
@@ -115,27 +144,69 @@ class GetConfigurationStoreResult {
     };
   }
 
-  factory GetConfigurationStoreResult.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationStoreResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataPlaneProxy: (() { final guardedValue = map['dataPlaneProxy']; if (guardedValue == null) return null; return DataPlaneProxyPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      disableLocalAuth: (() { final guardedValue = map['disableLocalAuth']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      enablePurgeProtection: (() { final guardedValue = map['enablePurgeProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      encryption: (() { final guardedValue = map['encryption']; if (guardedValue == null) return null; return EncryptionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionReferenceResponse>(guardedValue, (value) => PrivateEndpointConnectionReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      softDeleteRetentionInDays: (() { final guardedValue = map['softDeleteRetentionInDays']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      creationDate: pulumi.decodeOptional(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      dataPlaneProxy: pulumi.decodeNullableObject(
+        map['dataPlaneProxy'],
+        DataPlaneProxyPropertiesResponse.fromMap,
+      ),
+      disableLocalAuth: pulumi.decodeOptional(
+        map['disableLocalAuth'],
+        pulumi.decodeBool,
+      ),
+      enablePurgeProtection: pulumi.decodeOptional(
+        map['enablePurgeProtection'],
+        pulumi.decodeBool,
+      ),
+      encryption: pulumi.decodeNullableObject(
+        map['encryption'],
+        EncryptionPropertiesResponse.fromMap,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ResourceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      privateEndpointConnections: pulumi.decodeOptional(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionReferenceResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeNullableObject(map['sku'], SkuResponse.fromMap),
+      softDeleteRetentionInDays: pulumi.decodeOptional(
+        map['softDeleteRetentionInDays'],
+        pulumi.decodeInt,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

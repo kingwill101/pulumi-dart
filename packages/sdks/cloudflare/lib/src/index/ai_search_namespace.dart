@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_search_namespace_args.dart';
 import 'ai_search_namespace_public_endpoint_params.dart';
 import 'ai_search_namespace_state.dart';
@@ -17,11 +18,13 @@ import 'ai_search_namespace_state.dart';
 class AiSearchNamespace extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Optional description for the namespace. Max 256 characters.
   late final pulumi.Output<String?> description;
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> publicEndpointId;
-  late final pulumi.Output<AiSearchNamespacePublicEndpointParams> publicEndpointParams;
+  late final pulumi.Output<AiSearchNamespacePublicEndpointParams>
+  publicEndpointParams;
 
   /// Creates a new [AiSearchNamespace].
   /// [name] The Pulumi resource name.
@@ -32,17 +35,24 @@ class AiSearchNamespace extends pulumi.CustomResource {
     AiSearchNamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSearchNamespace:AiSearchNamespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/aiSearchNamespace:AiSearchNamespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     publicEndpointId = registerOutput<String>('publicEndpointId');
-    publicEndpointParams = registerOutput<AiSearchNamespacePublicEndpointParams>('publicEndpointParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSearchNamespacePublicEndpointParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicEndpointParams =
+        registerOutput<AiSearchNamespacePublicEndpointParams>(
+          'publicEndpointParams',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiSearchNamespacePublicEndpointParams.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [AiSearchNamespace] resource's state with the given [name] and [id].
@@ -64,17 +74,24 @@ class AiSearchNamespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSearchNamespace:AiSearchNamespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/aiSearchNamespace:AiSearchNamespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     publicEndpointId = registerOutput<String>('publicEndpointId');
-    publicEndpointParams = registerOutput<AiSearchNamespacePublicEndpointParams>('publicEndpointParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSearchNamespacePublicEndpointParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicEndpointParams =
+        registerOutput<AiSearchNamespacePublicEndpointParams>(
+          'publicEndpointParams',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiSearchNamespacePublicEndpointParams.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AiSearchNamespace] resource.
@@ -89,8 +106,15 @@ class AiSearchNamespace extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     publicEndpointId = registerOutput<String>('publicEndpointId');
-    publicEndpointParams = registerOutput<AiSearchNamespacePublicEndpointParams>('publicEndpointParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiSearchNamespacePublicEndpointParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicEndpointParams =
+        registerOutput<AiSearchNamespacePublicEndpointParams>(
+          'publicEndpointParams',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiSearchNamespacePublicEndpointParams.fromMap,
+          ),
+        );
   }
 }

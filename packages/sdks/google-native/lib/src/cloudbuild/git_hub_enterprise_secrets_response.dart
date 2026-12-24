@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GitHubEnterpriseSecrets represents the names of all necessary secrets in Secret Manager for a GitHub Enterprise server. Format is: projects//secrets/.
-class GitHubEnterpriseSecretsResponse {
+class const GitHubEnterpriseSecretsResponse({
   /// The resource name for the OAuth client ID secret in Secret Manager.
-  final pulumi.Input<String> oauthClientIdName;
+  required final pulumi.Input<String> oauthClientIdName,
+
   /// The resource name for the OAuth client ID secret version in Secret Manager.
-  final pulumi.Input<String> oauthClientIdVersionName;
+  required final pulumi.Input<String> oauthClientIdVersionName,
+
   /// The resource name for the OAuth secret in Secret Manager.
-  final pulumi.Input<String> oauthSecretName;
+  required final pulumi.Input<String> oauthSecretName,
+
   /// The resource name for the OAuth secret secret version in Secret Manager.
-  final pulumi.Input<String> oauthSecretVersionName;
+  required final pulumi.Input<String> oauthSecretVersionName,
+
   /// The resource name for the private key secret.
-  final pulumi.Input<String> privateKeyName;
+  required final pulumi.Input<String> privateKeyName,
+
   /// The resource name for the private key secret version.
-  final pulumi.Input<String> privateKeyVersionName;
+  required final pulumi.Input<String> privateKeyVersionName,
+
   /// The resource name for the webhook secret in Secret Manager.
-  final pulumi.Input<String> webhookSecretName;
+  required final pulumi.Input<String> webhookSecretName,
+
   /// The resource name for the webhook secret secret version in Secret Manager.
-  final pulumi.Input<String> webhookSecretVersionName;
-
-  /// Creates a new [GitHubEnterpriseSecretsResponse].
-  /// [oauthClientIdName] The resource name for the OAuth client ID secret in Secret Manager.
-  /// [oauthClientIdVersionName] The resource name for the OAuth client ID secret version in Secret Manager.
-  /// [oauthSecretName] The resource name for the OAuth secret in Secret Manager.
-  /// [oauthSecretVersionName] The resource name for the OAuth secret secret version in Secret Manager.
-  /// [privateKeyName] The resource name for the private key secret.
-  /// [privateKeyVersionName] The resource name for the private key secret version.
-  /// [webhookSecretName] The resource name for the webhook secret in Secret Manager.
-  /// [webhookSecretVersionName] The resource name for the webhook secret secret version in Secret Manager.
-  const GitHubEnterpriseSecretsResponse({
-    required this.oauthClientIdName,
-    required this.oauthClientIdVersionName,
-    required this.oauthSecretName,
-    required this.oauthSecretVersionName,
-    required this.privateKeyName,
-    required this.privateKeyVersionName,
-    required this.webhookSecretName,
-    required this.webhookSecretVersionName,
-  });
-
+  required final pulumi.Input<String> webhookSecretVersionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'oauthClientIdName': oauthClientIdName,
@@ -54,16 +41,40 @@ class GitHubEnterpriseSecretsResponse {
     };
   }
 
-  factory GitHubEnterpriseSecretsResponse.fromMap(Map<String, dynamic> map) {
-    return GitHubEnterpriseSecretsResponse(
-      oauthClientIdName: pulumi.Input.fromValue(map['oauthClientIdName'] as String),
-      oauthClientIdVersionName: pulumi.Input.fromValue(map['oauthClientIdVersionName'] as String),
-      oauthSecretName: pulumi.Input.fromValue(map['oauthSecretName'] as String),
-      oauthSecretVersionName: pulumi.Input.fromValue(map['oauthSecretVersionName'] as String),
-      privateKeyName: pulumi.Input.fromValue(map['privateKeyName'] as String),
-      privateKeyVersionName: pulumi.Input.fromValue(map['privateKeyVersionName'] as String),
-      webhookSecretName: pulumi.Input.fromValue(map['webhookSecretName'] as String),
-      webhookSecretVersionName: pulumi.Input.fromValue(map['webhookSecretVersionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      oauthClientIdName: pulumi.decodeInput(
+        map['oauthClientIdName'],
+        pulumi.decodeString,
+      ),
+      oauthClientIdVersionName: pulumi.decodeInput(
+        map['oauthClientIdVersionName'],
+        pulumi.decodeString,
+      ),
+      oauthSecretName: pulumi.decodeInput(
+        map['oauthSecretName'],
+        pulumi.decodeString,
+      ),
+      oauthSecretVersionName: pulumi.decodeInput(
+        map['oauthSecretVersionName'],
+        pulumi.decodeString,
+      ),
+      privateKeyName: pulumi.decodeInput(
+        map['privateKeyName'],
+        pulumi.decodeString,
+      ),
+      privateKeyVersionName: pulumi.decodeInput(
+        map['privateKeyVersionName'],
+        pulumi.decodeString,
+      ),
+      webhookSecretName: pulumi.decodeInput(
+        map['webhookSecretName'],
+        pulumi.decodeString,
+      ),
+      webhookSecretVersionName: pulumi.decodeInput(
+        map['webhookSecretVersionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

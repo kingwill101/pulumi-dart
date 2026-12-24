@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount {
+class const GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount({
   /// Path on the container where the volume is mounted.
-  final pulumi.Input<String> mountPath;
+  required final pulumi.Input<String> mountPath,
+
   /// Name of the job definition to register. It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// If this value is true, the container has read-only access to the volume.
-  final pulumi.Input<bool> readOnly;
-
-  /// Creates a new [GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount].
-  /// [mountPath] Path on the container where the volume is mounted.
-  /// [name] Name of the job definition to register. It can be up to 128 letters long. It can contain uppercase and lowercase letters, numbers, hyphens (-), and underscores (_).
-  /// [readOnly] If this value is true, the container has read-only access to the volume.
-  const GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount({
-    required this.mountPath,
-    required this.name,
-    required this.readOnly,
-  });
-
+  required final pulumi.Input<bool> readOnly,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mountPath': mountPath,
@@ -28,11 +20,11 @@ class GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount {
     };
   }
 
-  factory GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionEksPropertyPodPropertyInitContainerVolumeMount(
-      mountPath: pulumi.Input.fromValue(map['mountPath'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      readOnly: pulumi.Input.fromValue(map['readOnly'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mountPath: pulumi.decodeInput(map['mountPath'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      readOnly: pulumi.decodeInput(map['readOnly'], pulumi.decodeBool),
     );
   }
 }

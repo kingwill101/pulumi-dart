@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiscoveredAsset.
 /// {@endtemplate}
 /// {@macro pulumi_deviceregistry_get_discovered_asset_args_doc}
-class GetDiscoveredAssetArgs {
+class const GetDiscoveredAssetArgs({
   /// Discovered Asset name parameter.
-  final pulumi.Input<String> discoveredAssetName;
+  required final pulumi.Input<String> discoveredAssetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiscoveredAssetArgs].
-  /// [discoveredAssetName] Discovered Asset name parameter.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiscoveredAssetArgs({
-    required this.discoveredAssetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoveredAssetName': discoveredAssetName,
@@ -27,10 +20,16 @@ class GetDiscoveredAssetArgs {
     };
   }
 
-  factory GetDiscoveredAssetArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiscoveredAssetArgs(
-      discoveredAssetName: pulumi.Input.fromValue(map['discoveredAssetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoveredAssetName: pulumi.decodeInput(
+        map['discoveredAssetName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

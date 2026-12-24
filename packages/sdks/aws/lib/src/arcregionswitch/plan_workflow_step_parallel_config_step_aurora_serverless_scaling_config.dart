@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig {
+class const PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig({
   /// ARN of the cross-account role to assume.
-  final pulumi.Input<String?>? crossAccountRole;
+  final pulumi.Input<String?>? crossAccountRole,
+
   /// External ID for cross-account role assumption.
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// Global cluster identifier.
-  final pulumi.Input<String> globalClusterIdentifier;
+  required final pulumi.Input<String> globalClusterIdentifier,
+
   /// Map of regions to database cluster ARNs.
-  final pulumi.Input<Map<String, String>> regionDatabaseClusterArns;
+  required final pulumi.Input<Map<String, String>> regionDatabaseClusterArns,
+
   /// Target capacity percentage.
-  final pulumi.Input<int?>? targetPercent;
+  final pulumi.Input<int?>? targetPercent,
+
   /// Timeout in minutes.
-  final pulumi.Input<int?>? timeoutMinutes;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig].
-  /// [crossAccountRole] ARN of the cross-account role to assume.
-  /// [externalId] External ID for cross-account role assumption.
-  /// [globalClusterIdentifier] Global cluster identifier.
-  /// [regionDatabaseClusterArns] Map of regions to database cluster ARNs.
-  /// [targetPercent] Target capacity percentage.
-  /// [timeoutMinutes] Timeout in minutes.
-  const PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig({
-    this.crossAccountRole,
-    this.externalId,
-    required this.globalClusterIdentifier,
-    required this.regionDatabaseClusterArns,
-    this.targetPercent,
-    this.timeoutMinutes,
-  });
-
+  final pulumi.Input<int?>? timeoutMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossAccountRole': ?crossAccountRole,
@@ -43,14 +32,32 @@ class PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig {
     };
   }
 
-  factory PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepAuroraServerlessScalingConfig(
-      crossAccountRole: (() { final guardedValue = map['crossAccountRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalClusterIdentifier: pulumi.Input.fromValue(map['globalClusterIdentifier'] as String),
-      regionDatabaseClusterArns: pulumi.Input.fromValue((map['regionDatabaseClusterArns'] as Map).cast<String, String>()),
-      targetPercent: (() { final guardedValue = map['targetPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      timeoutMinutes: (() { final guardedValue = map['timeoutMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossAccountRole: pulumi.decodeOptionalInput(
+        map['crossAccountRole'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      globalClusterIdentifier: pulumi.decodeInput(
+        map['globalClusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      regionDatabaseClusterArns: pulumi.decodeInput(
+        map['regionDatabaseClusterArns'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetPercent: pulumi.decodeOptionalInput(
+        map['targetPercent'],
+        pulumi.decodeInt,
+      ),
+      timeoutMinutes: pulumi.decodeOptionalInput(
+        map['timeoutMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

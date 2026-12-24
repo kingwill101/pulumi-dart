@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReportSummaryGroupFindingAssetAggregateStatOperatingSystemDataPoint {
+class const ReportSummaryGroupFindingAssetAggregateStatOperatingSystemDataPoint({
   /// (Output)
   /// The X-axis label for this data point.
-  final pulumi.Input<String?>? label;
+  final pulumi.Input<String?>? label,
+
   /// (Output)
   /// The Y-axis value for this data point.
-  final pulumi.Input<double?>? value;
-
-  /// Creates a new [ReportSummaryGroupFindingAssetAggregateStatOperatingSystemDataPoint].
-  /// [label] (Output)
-  /// [value] (Output)
-  const ReportSummaryGroupFindingAssetAggregateStatOperatingSystemDataPoint({
-    this.label,
-    this.value,
-  });
-
+  final pulumi.Input<double?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'label': ?label,
-      'value': ?value,
-    };
+    return <String, dynamic>{'label': ?label, 'value': ?value};
   }
 
-  factory ReportSummaryGroupFindingAssetAggregateStatOperatingSystemDataPoint.fromMap(Map<String, dynamic> map) {
-    return ReportSummaryGroupFindingAssetAggregateStatOperatingSystemDataPoint(
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

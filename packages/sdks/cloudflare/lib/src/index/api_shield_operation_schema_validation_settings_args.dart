@@ -6,7 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApiShieldOperationSchemaValidationSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_api_shield_operation_schema_validation_settings_api_shield_operation_schema_validation_settings_args_doc}
-class ApiShieldOperationSchemaValidationSettingsArgs {
+class const ApiShieldOperationSchemaValidationSettingsArgs({
   /// When set, this applies a mitigation action to this operation
   ///
   /// - `log` log request when request does not conform to schema for this operation
@@ -14,22 +14,14 @@ class ApiShieldOperationSchemaValidationSettingsArgs {
   /// - `none` will skip mitigation for this operation
   /// - `null` indicates that no operation level mitigation is in place, see Zone Level Schema Validation Settings for mitigation action that will be applied
   /// Available values: "log", "block", "none".
-  final pulumi.Input<String?>? mitigationAction;
+  final pulumi.Input<String?>? mitigationAction,
+
   /// UUID.
-  final pulumi.Input<String> operationId;
+  required final pulumi.Input<String> operationId,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [ApiShieldOperationSchemaValidationSettingsArgs].
-  /// [mitigationAction] When set, this applies a mitigation action to this operation
-  /// [operationId] UUID.
-  /// [zoneId] Identifier.
-  const ApiShieldOperationSchemaValidationSettingsArgs({
-    this.mitigationAction,
-    required this.operationId,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mitigationAction': ?mitigationAction,
@@ -38,11 +30,14 @@ class ApiShieldOperationSchemaValidationSettingsArgs {
     };
   }
 
-  factory ApiShieldOperationSchemaValidationSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return ApiShieldOperationSchemaValidationSettingsArgs(
-      mitigationAction: (() { final guardedValue = map['mitigationAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operationId: pulumi.Input.fromValue(map['operationId'] as String),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mitigationAction: pulumi.decodeOptionalInput(
+        map['mitigationAction'],
+        pulumi.decodeString,
+      ),
+      operationId: pulumi.decodeInput(map['operationId'], pulumi.decodeString),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

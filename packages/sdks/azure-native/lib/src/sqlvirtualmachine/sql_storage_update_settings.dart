@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Set disk storage settings for SQL Server.
-class SqlStorageUpdateSettings {
+class const SqlStorageUpdateSettings({
   /// Disk configuration to apply to SQL Server.
-  final pulumi.Input<dynamic>? diskConfigurationType;
+  final pulumi.Input<dynamic>? diskConfigurationType,
+
   /// Virtual machine disk count.
-  final pulumi.Input<int?>? diskCount;
+  final pulumi.Input<int?>? diskCount,
+
   /// Device id of the first disk to be updated.
-  final pulumi.Input<int?>? startingDeviceId;
-
-  /// Creates a new [SqlStorageUpdateSettings].
-  /// [diskConfigurationType] Disk configuration to apply to SQL Server.
-  /// [diskCount] Virtual machine disk count.
-  /// [startingDeviceId] Device id of the first disk to be updated.
-  const SqlStorageUpdateSettings({
-    this.diskConfigurationType,
-    this.diskCount,
-    this.startingDeviceId,
-  });
-
+  final pulumi.Input<int?>? startingDeviceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskConfigurationType': ?diskConfigurationType,
@@ -29,11 +21,17 @@ class SqlStorageUpdateSettings {
     };
   }
 
-  factory SqlStorageUpdateSettings.fromMap(Map<String, dynamic> map) {
-    return SqlStorageUpdateSettings(
-      diskConfigurationType: (() { final guardedValue = map['diskConfigurationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      diskCount: (() { final guardedValue = map['diskCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      startingDeviceId: (() { final guardedValue = map['startingDeviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskConfigurationType: pulumi.decodeOptionalInput(
+        map['diskConfigurationType'],
+        (value) => value,
+      ),
+      diskCount: pulumi.decodeOptionalInput(map['diskCount'], pulumi.decodeInt),
+      startingDeviceId: pulumi.decodeOptionalInput(
+        map['startingDeviceId'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

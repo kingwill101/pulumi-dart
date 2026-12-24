@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIamCustomRole.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_iam_custom_role_get_iam_custom_role_args_doc}
-class GetIamCustomRoleArgs {
+class const GetIamCustomRoleArgs({
   /// The numeric ID of the organization in which you want to create a custom role.
-  final pulumi.Input<String> orgId;
+  required final pulumi.Input<String> orgId,
+
   /// The role id that has been used for this role.
-  final pulumi.Input<String> roleId;
-
-  /// Creates a new [GetIamCustomRoleArgs].
-  /// [orgId] The numeric ID of the organization in which you want to create a custom role.
-  /// [roleId] The role id that has been used for this role.
-  const GetIamCustomRoleArgs({
-    required this.orgId,
-    required this.roleId,
-  });
-
+  required final pulumi.Input<String> roleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'orgId': orgId,
-      'roleId': roleId,
-    };
+    return <String, dynamic>{'orgId': orgId, 'roleId': roleId};
   }
 
-  factory GetIamCustomRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetIamCustomRoleArgs(
-      orgId: pulumi.Input.fromValue(map['orgId'] as String),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      orgId: pulumi.decodeInput(map['orgId'], pulumi.decodeString),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of the Addon
-enum AddOnStatus implements pulumi.PulumiEnum<String> {
+enum AddOnStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   disabling("Disabling"),
   enabled("Enabled"),
@@ -10,16 +11,14 @@ enum AddOnStatus implements pulumi.PulumiEnum<String> {
   terminated("Terminated"),
   terminating("Terminating");
 
-  const AddOnStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AddOnStatus fromValue(String value) {
-    for (final item in AddOnStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AddOnStatus value: $value');
-  }
+  static AddOnStatus fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Disabling" => .disabling,
+    "Enabled" => .enabled,
+    "Enabling" => .enabling,
+    "Failed" => .failed,
+    "Terminated" => .terminated,
+    "Terminating" => .terminating,
+    _ => throw ArgumentError('Unknown AddOnStatus value: $value'),
+  };
 }

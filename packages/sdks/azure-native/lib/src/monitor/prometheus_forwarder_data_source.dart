@@ -3,27 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Prometheus metrics forwarding configuration.
-class PrometheusForwarderDataSource {
+class const PrometheusForwarderDataSource({
   /// The list of label inclusion filters in the form of label "name-value" pairs.
   /// Currently only one label is supported: 'microsoft_metrics_include_label'.
   /// Label values are matched case-insensitively.
-  final pulumi.Input<Map<String, String>?>? labelIncludeFilter;
+  final pulumi.Input<Map<String, String>?>? labelIncludeFilter,
+
   /// A friendly name for the data source.
   /// This name should be unique across all data sources (regardless of type) within the data collection rule.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// List of streams that this data source will be sent to.
-  final pulumi.Input<List<dynamic>?>? streams;
-
-  /// Creates a new [PrometheusForwarderDataSource].
-  /// [labelIncludeFilter] The list of label inclusion filters in the form of label "name-value" pairs.
-  /// [name] A friendly name for the data source.
-  /// [streams] List of streams that this data source will be sent to.
-  const PrometheusForwarderDataSource({
-    this.labelIncludeFilter,
-    this.name,
-    this.streams,
-  });
-
+  final pulumi.Input<List<dynamic>?>? streams,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'labelIncludeFilter': ?labelIncludeFilter,
@@ -32,11 +24,17 @@ class PrometheusForwarderDataSource {
     };
   }
 
-  factory PrometheusForwarderDataSource.fromMap(Map<String, dynamic> map) {
-    return PrometheusForwarderDataSource(
-      labelIncludeFilter: (() { final guardedValue = map['labelIncludeFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streams: (() { final guardedValue = map['streams']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labelIncludeFilter: pulumi.decodeOptionalInput(
+        map['labelIncludeFilter'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      streams: pulumi.decodeOptionalInput(
+        map['streams'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

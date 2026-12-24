@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listSecretValue.
-class ListSecretValueResult {
+class const ListSecretValueResult({
   /// The actual value of the secret.
-  final String? value;
-
-  /// Creates a new [ListSecretValueResult].
-  /// [value] The actual value of the secret.
-  const ListSecretValueResult({
-    this.value,
-  });
-
+  final String? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ListSecretValueResult.fromMap(Map<String, dynamic> map) {
-    return ListSecretValueResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

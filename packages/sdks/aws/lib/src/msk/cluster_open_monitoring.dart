@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_open_monitoring_prometheus.dart';
 
-class ClusterOpenMonitoring {
+class const ClusterOpenMonitoring({
   /// Configuration block for Prometheus settings for open monitoring. See `prometheus` Block below.
-  final pulumi.Input<ClusterOpenMonitoringPrometheus> prometheus;
-
-  /// Creates a new [ClusterOpenMonitoring].
-  /// [prometheus] Configuration block for Prometheus settings for open monitoring. See `prometheus` Block below.
-  const ClusterOpenMonitoring({
-    required this.prometheus,
-  });
-
+  required final pulumi.Input<ClusterOpenMonitoringPrometheus> prometheus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'prometheus': pulumi.Input.mapInputValue<ClusterOpenMonitoringPrometheus, Map<String, dynamic>>(prometheus, (value) => value.toMap()),
+      'prometheus':
+          pulumi.Input.mapInputValue<
+            ClusterOpenMonitoringPrometheus,
+            Map<String, dynamic>
+          >(prometheus, (value) => value.toMap()),
     };
   }
 
-  factory ClusterOpenMonitoring.fromMap(Map<String, dynamic> map) {
-    return ClusterOpenMonitoring(
-      prometheus: pulumi.Input.fromValue(ClusterOpenMonitoringPrometheus.fromMap((map['prometheus']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prometheus: pulumi.decodeObjectInput(
+        map['prometheus'],
+        ClusterOpenMonitoringPrometheus.fromMap,
+      ),
     );
   }
 }

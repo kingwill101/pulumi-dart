@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StackTag.
 /// {@endtemplate}
 /// {@macro pulumi_index_stack_tag_args_doc}
-class StackTagArgs {
+class const StackTagArgs({
   /// Name of the tag. The 'key' part of the key=value pair
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Organization name.
-  final pulumi.Input<String> organization;
+  required final pulumi.Input<String> organization,
+
   /// Project name.
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// Stack name.
-  final pulumi.Input<String> stack;
+  required final pulumi.Input<String> stack,
+
   /// Value of the tag. The 'value' part of the key=value pair
-  final pulumi.Input<String> value;
-
-  /// Creates a new [StackTagArgs].
-  /// [name] Name of the tag. The 'key' part of the key=value pair
-  /// [organization] Organization name.
-  /// [project] Project name.
-  /// [stack] Stack name.
-  /// [value] Value of the tag. The 'value' part of the key=value pair
-  const StackTagArgs({
-    required this.name,
-    required this.organization,
-    required this.project,
-    required this.stack,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -42,13 +32,16 @@ class StackTagArgs {
     };
   }
 
-  factory StackTagArgs.fromMap(Map<String, dynamic> map) {
-    return StackTagArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      stack: pulumi.Input.fromValue(map['stack'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      stack: pulumi.decodeInput(map['stack'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

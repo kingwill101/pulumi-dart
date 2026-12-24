@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A single flow version with specified traffic allocation.
-class GoogleCloudDialogflowCxV3VersionVariantsVariantResponse {
+class const GoogleCloudDialogflowCxV3VersionVariantsVariantResponse({
   /// Whether the variant is for the control group.
-  final pulumi.Input<bool> isControlGroup;
+  required final pulumi.Input<bool> isControlGroup,
+
   /// Percentage of the traffic which should be routed to this version of flow. Traffic allocation for a single flow must sum up to 1.0.
-  final pulumi.Input<double> trafficAllocation;
+  required final pulumi.Input<double> trafficAllocation,
+
   /// The name of the flow version. Format: `projects//locations//agents//flows//versions/`.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3VersionVariantsVariantResponse].
-  /// [isControlGroup] Whether the variant is for the control group.
-  /// [trafficAllocation] Percentage of the traffic which should be routed to this version of flow. Traffic allocation for a single flow must sum up to 1.0.
-  /// [version] The name of the flow version. Format: `projects//locations//agents//flows//versions/`.
-  const GoogleCloudDialogflowCxV3VersionVariantsVariantResponse({
-    required this.isControlGroup,
-    required this.trafficAllocation,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isControlGroup': isControlGroup,
@@ -29,11 +21,17 @@ class GoogleCloudDialogflowCxV3VersionVariantsVariantResponse {
     };
   }
 
-  factory GoogleCloudDialogflowCxV3VersionVariantsVariantResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3VersionVariantsVariantResponse(
-      isControlGroup: pulumi.Input.fromValue(map['isControlGroup'] as bool),
-      trafficAllocation: pulumi.Input.fromValue((map['trafficAllocation'] as num).toDouble()),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isControlGroup: pulumi.decodeInput(
+        map['isControlGroup'],
+        pulumi.decodeBool,
+      ),
+      trafficAllocation: pulumi.decodeInput(
+        map['trafficAllocation'],
+        pulumi.decodeNumber,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

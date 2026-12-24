@@ -2,29 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionKernelCapabilities {
-  final pulumi.Input<List<String>?>? add;
-  final pulumi.Input<List<String>?>? drop;
-
-  /// Creates a new [TaskDefinitionKernelCapabilities].
-  /// [add] Optional.
-  /// [drop] Optional.
-  const TaskDefinitionKernelCapabilities({
-    this.add,
-    this.drop,
-  });
-
+class const TaskDefinitionKernelCapabilities({
+  final pulumi.Input<List<String>?>? add,
+  final pulumi.Input<List<String>?>? drop,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'add': ?add,
-      'drop': ?drop,
-    };
+    return <String, dynamic>{'add': ?add, 'drop': ?drop};
   }
 
-  factory TaskDefinitionKernelCapabilities.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionKernelCapabilities(
-      add: (() { final guardedValue = map['add']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      drop: (() { final guardedValue = map['drop']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      add: pulumi.decodeOptionalInput(
+        map['add'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      drop: pulumi.decodeOptionalInput(
+        map['drop'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FunctionAppSlotAuthSettingsActiveDirectory {
+class const FunctionAppSlotAuthSettingsActiveDirectory({
   /// Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
-  final pulumi.Input<List<String>?>? allowedAudiences;
+  final pulumi.Input<List<String>?>? allowedAudiences,
+
   /// The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
-  final pulumi.Input<String?>? clientSecret;
-
-  /// Creates a new [FunctionAppSlotAuthSettingsActiveDirectory].
-  /// [allowedAudiences] Allowed audience values to consider when validating JWTs issued by Azure Active Directory.
-  /// [clientId] The Client ID of this relying party application. Enables OpenIDConnection authentication with Azure Active Directory.
-  /// [clientSecret] The Client Secret of this relying party application. If no secret is provided, implicit flow will be used.
-  const FunctionAppSlotAuthSettingsActiveDirectory({
-    this.allowedAudiences,
-    required this.clientId,
-    this.clientSecret,
-  });
-
+  final pulumi.Input<String?>? clientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedAudiences': ?allowedAudiences,
@@ -28,11 +20,17 @@ class FunctionAppSlotAuthSettingsActiveDirectory {
     };
   }
 
-  factory FunctionAppSlotAuthSettingsActiveDirectory.fromMap(Map<String, dynamic> map) {
-    return FunctionAppSlotAuthSettingsActiveDirectory(
-      allowedAudiences: (() { final guardedValue = map['allowedAudiences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAudiences: pulumi.decodeOptionalInput(
+        map['allowedAudiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

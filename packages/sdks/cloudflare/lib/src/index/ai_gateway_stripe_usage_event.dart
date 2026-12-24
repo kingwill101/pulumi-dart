@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiGatewayStripeUsageEvent {
-  final pulumi.Input<String> payload;
-
-  /// Creates a new [AiGatewayStripeUsageEvent].
-  /// [payload] Required.
-  const AiGatewayStripeUsageEvent({
-    required this.payload,
-  });
-
+class const AiGatewayStripeUsageEvent({
+  required final pulumi.Input<String> payload,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'payload': payload,
-    };
+    return <String, dynamic>{'payload': payload};
   }
 
-  factory AiGatewayStripeUsageEvent.fromMap(Map<String, dynamic> map) {
-    return AiGatewayStripeUsageEvent(
-      payload: pulumi.Input.fromValue(map['payload'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      payload: pulumi.decodeInput(map['payload'], pulumi.decodeString),
     );
   }
 }

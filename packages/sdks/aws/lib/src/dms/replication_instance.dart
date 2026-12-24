@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_instance_args.dart';
 import 'replication_instance_kerberos_authentication_settings.dart';
 import 'replication_instance_state.dart';
@@ -640,48 +641,71 @@ import 'replication_instance_state.dart';
 class ReplicationInstance extends pulumi.CustomResource {
   /// The amount of storage (in gigabytes) to be initially allocated for the replication instance.
   late final pulumi.Output<int> allocatedStorage;
+
   /// Indicates that major version upgrades are allowed.
   late final pulumi.Output<bool?> allowMajorVersionUpgrade;
+
   /// Indicates whether the changes should be applied immediately or during the next maintenance window. Only used when updating an existing resource.
   late final pulumi.Output<bool?> applyImmediately;
+
   /// Indicates that minor engine upgrades will be applied automatically to the replication instance during the maintenance window.
   late final pulumi.Output<bool> autoMinorVersionUpgrade;
+
   /// The EC2 Availability Zone that the replication instance will be created in.
   late final pulumi.Output<String> availabilityZone;
+
   /// A list of custom DNS name servers supported for the replication instance to access your on-premise source or target database. This list overrides the default name servers supported by the replication instance. You can specify a comma-separated list of internet addresses for up to four on-premise DNS name servers.
   late final pulumi.Output<String?> dnsNameServers;
+
   /// The engine version number of the replication instance.
   late final pulumi.Output<String> engineVersion;
+
   /// Configuration block for settings required for Kerberos authentication. See below.
-  late final pulumi.Output<ReplicationInstanceKerberosAuthenticationSettings?> kerberosAuthenticationSettings;
+  late final pulumi.Output<ReplicationInstanceKerberosAuthenticationSettings?>
+  kerberosAuthenticationSettings;
+
   /// ARN for the KMS key that will be used to encrypt the connection parameters. If you do not specify a value for `kmsKeyArn`, then AWS DMS will use your default encryption key. AWS KMS creates the default encryption key for your AWS account. Your AWS account has a different default encryption key for each AWS region.
   late final pulumi.Output<String> kmsKeyArn;
+
   /// Specifies if the replication instance is a multi-az deployment. You cannot set the `availabilityZone` parameter if the `multiAz` parameter is set to `true`.
   late final pulumi.Output<bool> multiAz;
+
   /// The type of IP address protocol used by a replication instance. Valid values: `IPV4`, `DUAL`.
   late final pulumi.Output<String> networkType;
+
   /// The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).
   late final pulumi.Output<String> preferredMaintenanceWindow;
+
   /// Specifies the accessibility options for the replication instance. A value of true represents an instance with a public IP address. A value of false represents an instance with a private IP address.
   late final pulumi.Output<bool> publiclyAccessible;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the replication instance.
   late final pulumi.Output<String> replicationInstanceArn;
+
   /// The compute and memory capacity of the replication instance as specified by the replication instance class. See [AWS DMS User Guide](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_ReplicationInstance.Types.html) for available instance sizes and advice on which one to choose.
   late final pulumi.Output<String> replicationInstanceClass;
+
   /// The replication instance identifier. This parameter is stored as a lowercase string.
   late final pulumi.Output<String> replicationInstanceId;
+
   /// A list of the private IP addresses of the replication instance.
   late final pulumi.Output<List<String>> replicationInstancePrivateIps;
+
   /// A list of the public IP addresses of the replication instance.
   late final pulumi.Output<List<String>> replicationInstancePublicIps;
+
   /// A subnet group to associate with the replication instance.
   late final pulumi.Output<String> replicationSubnetGroupId;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// A list of VPC security group IDs to be used with the replication instance. The VPC security groups must work with the VPC containing the replication instance.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
 
@@ -694,34 +718,79 @@ class ReplicationInstance extends pulumi.CustomResource {
     ReplicationInstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/replicationInstance:ReplicationInstance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dms/replicationInstance:ReplicationInstance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
-    allowMajorVersionUpgrade = registerOutput<bool?>('allowMajorVersionUpgrade');
+    allowMajorVersionUpgrade = registerOutput<bool?>(
+      'allowMajorVersionUpgrade',
+    );
     applyImmediately = registerOutput<bool?>('applyImmediately');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
     availabilityZone = registerOutput<String>('availabilityZone');
     dnsNameServers = registerOutput<String?>('dnsNameServers');
     engineVersion = registerOutput<String>('engineVersion');
-    kerberosAuthenticationSettings = registerOutput<ReplicationInstanceKerberosAuthenticationSettings?>('kerberosAuthenticationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationInstanceKerberosAuthenticationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kerberosAuthenticationSettings =
+        registerOutput<ReplicationInstanceKerberosAuthenticationSettings?>(
+          'kerberosAuthenticationSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationInstanceKerberosAuthenticationSettings.fromMap,
+          ),
+        );
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
     multiAz = registerOutput<bool>('multiAz');
     networkType = registerOutput<String>('networkType');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
     replicationInstanceArn = registerOutput<String>('replicationInstanceArn');
-    replicationInstanceClass = registerOutput<String>('replicationInstanceClass');
+    replicationInstanceClass = registerOutput<String>(
+      'replicationInstanceClass',
+    );
     replicationInstanceId = registerOutput<String>('replicationInstanceId');
-    replicationInstancePrivateIps = registerOutput<List<String>>('replicationInstancePrivateIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    replicationInstancePublicIps = registerOutput<List<String>>('replicationInstancePublicIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    replicationSubnetGroupId = registerOutput<String>('replicationSubnetGroupId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    replicationInstancePrivateIps = registerOutput<List<String>>(
+      'replicationInstancePrivateIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    replicationInstancePublicIps = registerOutput<List<String>>(
+      'replicationInstancePublicIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    replicationSubnetGroupId = registerOutput<String>(
+      'replicationSubnetGroupId',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ReplicationInstance] resource's state with the given [name] and [id].
@@ -743,34 +812,79 @@ class ReplicationInstance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/replicationInstance:ReplicationInstance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dms/replicationInstance:ReplicationInstance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
-    allowMajorVersionUpgrade = registerOutput<bool?>('allowMajorVersionUpgrade');
+    allowMajorVersionUpgrade = registerOutput<bool?>(
+      'allowMajorVersionUpgrade',
+    );
     applyImmediately = registerOutput<bool?>('applyImmediately');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
     availabilityZone = registerOutput<String>('availabilityZone');
     dnsNameServers = registerOutput<String?>('dnsNameServers');
     engineVersion = registerOutput<String>('engineVersion');
-    kerberosAuthenticationSettings = registerOutput<ReplicationInstanceKerberosAuthenticationSettings?>('kerberosAuthenticationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationInstanceKerberosAuthenticationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kerberosAuthenticationSettings =
+        registerOutput<ReplicationInstanceKerberosAuthenticationSettings?>(
+          'kerberosAuthenticationSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationInstanceKerberosAuthenticationSettings.fromMap,
+          ),
+        );
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
     multiAz = registerOutput<bool>('multiAz');
     networkType = registerOutput<String>('networkType');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
     replicationInstanceArn = registerOutput<String>('replicationInstanceArn');
-    replicationInstanceClass = registerOutput<String>('replicationInstanceClass');
+    replicationInstanceClass = registerOutput<String>(
+      'replicationInstanceClass',
+    );
     replicationInstanceId = registerOutput<String>('replicationInstanceId');
-    replicationInstancePrivateIps = registerOutput<List<String>>('replicationInstancePrivateIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    replicationInstancePublicIps = registerOutput<List<String>>('replicationInstancePublicIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    replicationSubnetGroupId = registerOutput<String>('replicationSubnetGroupId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    replicationInstancePrivateIps = registerOutput<List<String>>(
+      'replicationInstancePrivateIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    replicationInstancePublicIps = registerOutput<List<String>>(
+      'replicationInstancePublicIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    replicationSubnetGroupId = registerOutput<String>(
+      'replicationSubnetGroupId',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ReplicationInstance] resource.
@@ -783,27 +897,72 @@ class ReplicationInstance extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
-    allowMajorVersionUpgrade = registerOutput<bool?>('allowMajorVersionUpgrade');
+    allowMajorVersionUpgrade = registerOutput<bool?>(
+      'allowMajorVersionUpgrade',
+    );
     applyImmediately = registerOutput<bool?>('applyImmediately');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
     availabilityZone = registerOutput<String>('availabilityZone');
     dnsNameServers = registerOutput<String?>('dnsNameServers');
     engineVersion = registerOutput<String>('engineVersion');
-    kerberosAuthenticationSettings = registerOutput<ReplicationInstanceKerberosAuthenticationSettings?>('kerberosAuthenticationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationInstanceKerberosAuthenticationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kerberosAuthenticationSettings =
+        registerOutput<ReplicationInstanceKerberosAuthenticationSettings?>(
+          'kerberosAuthenticationSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ReplicationInstanceKerberosAuthenticationSettings.fromMap,
+          ),
+        );
     kmsKeyArn = registerOutput<String>('kmsKeyArn');
     multiAz = registerOutput<bool>('multiAz');
     networkType = registerOutput<String>('networkType');
-    preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
+    preferredMaintenanceWindow = registerOutput<String>(
+      'preferredMaintenanceWindow',
+    );
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     region = registerOutput<String>('region');
     replicationInstanceArn = registerOutput<String>('replicationInstanceArn');
-    replicationInstanceClass = registerOutput<String>('replicationInstanceClass');
+    replicationInstanceClass = registerOutput<String>(
+      'replicationInstanceClass',
+    );
     replicationInstanceId = registerOutput<String>('replicationInstanceId');
-    replicationInstancePrivateIps = registerOutput<List<String>>('replicationInstancePrivateIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    replicationInstancePublicIps = registerOutput<List<String>>('replicationInstancePublicIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    replicationSubnetGroupId = registerOutput<String>('replicationSubnetGroupId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    replicationInstancePrivateIps = registerOutput<List<String>>(
+      'replicationInstancePrivateIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    replicationInstancePublicIps = registerOutput<List<String>>(
+      'replicationInstancePublicIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    replicationSubnetGroupId = registerOutput<String>(
+      'replicationSubnetGroupId',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

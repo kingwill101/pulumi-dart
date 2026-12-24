@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_contentwarehouse_v1_rule_response.dart';
 import 'rule_set_args.dart';
 
@@ -7,11 +8,15 @@ class RuleSet extends pulumi.CustomResource {
   /// Short description of the rule-set.
   late final pulumi.Output<String> description;
   late final pulumi.Output<String> location;
+
   /// The resource name of the rule set. Managed internally. Format: projects/{project_number}/locations/{location}/ruleSet/{rule_set_id}. The name is ignored when creating a rule set.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// List of rules given by the customer.
-  late final pulumi.Output<List<GoogleCloudContentwarehouseV1RuleResponse>> rules;
+  late final pulumi.Output<List<GoogleCloudContentwarehouseV1RuleResponse>>
+  rules;
+
   /// Source of the rules i.e., customer name.
   late final pulumi.Output<String> source;
 
@@ -24,16 +29,28 @@ class RuleSet extends pulumi.CustomResource {
     RuleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:contentwarehouse/v1:RuleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
+         'google-native:contentwarehouse/v1:RuleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
     description = registerOutput<String>('description');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rules = registerOutput<List<GoogleCloudContentwarehouseV1RuleResponse>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudContentwarehouseV1RuleResponse>(guardedValue, (value) => GoogleCloudContentwarehouseV1RuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<GoogleCloudContentwarehouseV1RuleResponse>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudContentwarehouseV1RuleResponse.fromMap,
+        ),
+      ),
+    );
     source = registerOutput<String>('source');
   }
 
@@ -48,9 +65,18 @@ class RuleSet extends pulumi.CustomResource {
       ) {
     description = registerOutput<String>('description');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    rules = registerOutput<List<GoogleCloudContentwarehouseV1RuleResponse>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudContentwarehouseV1RuleResponse>(guardedValue, (value) => GoogleCloudContentwarehouseV1RuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<GoogleCloudContentwarehouseV1RuleResponse>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudContentwarehouseV1RuleResponse.fromMap,
+        ),
+      ),
+    );
     source = registerOutput<String>('source');
   }
 }

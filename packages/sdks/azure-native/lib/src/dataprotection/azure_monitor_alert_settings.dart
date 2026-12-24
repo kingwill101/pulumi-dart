@@ -3,24 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for Azure Monitor based alerts
-class AzureMonitorAlertSettings {
-  final pulumi.Input<dynamic>? alertsForAllJobFailures;
-
-  /// Creates a new [AzureMonitorAlertSettings].
-  /// [alertsForAllJobFailures] Optional.
-  const AzureMonitorAlertSettings({
-    this.alertsForAllJobFailures,
-  });
-
+class const AzureMonitorAlertSettings({
+  final pulumi.Input<dynamic>? alertsForAllJobFailures,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertsForAllJobFailures': ?alertsForAllJobFailures,
     };
   }
 
-  factory AzureMonitorAlertSettings.fromMap(Map<String, dynamic> map) {
-    return AzureMonitorAlertSettings(
-      alertsForAllJobFailures: (() { final guardedValue = map['alertsForAllJobFailures']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertsForAllJobFailures: pulumi.decodeOptionalInput(
+        map['alertsForAllJobFailures'],
+        (value) => value,
+      ),
     );
   }
 }

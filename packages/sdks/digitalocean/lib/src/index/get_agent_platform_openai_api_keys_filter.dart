@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAgentPlatformOpenaiApiKeysFilter {
-  final pulumi.Input<bool?>? all;
-  final pulumi.Input<String> key;
-  final pulumi.Input<String?>? matchBy;
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetAgentPlatformOpenaiApiKeysFilter].
-  /// [all] Optional.
-  /// [key] Required.
-  /// [matchBy] Optional.
-  /// [values] Required.
-  const GetAgentPlatformOpenaiApiKeysFilter({
-    this.all,
-    required this.key,
-    this.matchBy,
-    required this.values,
-  });
-
+class const GetAgentPlatformOpenaiApiKeysFilter({
+  final pulumi.Input<bool?>? all,
+  required final pulumi.Input<String> key,
+  final pulumi.Input<String?>? matchBy,
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'all': ?all,
@@ -29,12 +17,15 @@ class GetAgentPlatformOpenaiApiKeysFilter {
     };
   }
 
-  factory GetAgentPlatformOpenaiApiKeysFilter.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformOpenaiApiKeysFilter(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      matchBy: (() { final guardedValue = map['matchBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(map['all'], pulumi.decodeBool),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      matchBy: pulumi.decodeOptionalInput(map['matchBy'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPlacementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_proximity_get_placement_group_get_placement_group_args_doc}
-class GetPlacementGroupArgs {
+class const GetPlacementGroupArgs({
   /// The name of the Proximity Placement Group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group in which the Proximity Placement Group exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPlacementGroupArgs].
-  /// [name] The name of the Proximity Placement Group.
-  /// [resourceGroupName] The name of the resource group in which the Proximity Placement Group exists.
-  const GetPlacementGroupArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetPlacementGroupArgs {
     };
   }
 
-  factory GetPlacementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetPlacementGroupArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

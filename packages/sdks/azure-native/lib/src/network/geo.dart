@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Geo for CIDR advertising. Should be an Geo code.
-enum Geo implements pulumi.PulumiEnum<String> {
+enum Geo(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueGLOBAL("GLOBAL"),
   valueAFRI("AFRI"),
   valueAPAC("APAC"),
@@ -12,16 +13,16 @@ enum Geo implements pulumi.PulumiEnum<String> {
   valueOCEANIA("OCEANIA"),
   valueAQ("AQ");
 
-  const Geo(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Geo fromValue(String value) {
-    for (final item in Geo.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Geo value: $value');
-  }
+  static Geo fromValue(String value) => switch (value) {
+    "GLOBAL" => .valueGLOBAL,
+    "AFRI" => .valueAFRI,
+    "APAC" => .valueAPAC,
+    "EURO" => .valueEURO,
+    "LATAM" => .valueLATAM,
+    "NAM" => .valueNAM,
+    "ME" => .valueME,
+    "OCEANIA" => .valueOCEANIA,
+    "AQ" => .valueAQ,
+    _ => throw ArgumentError('Unknown Geo value: $value'),
+  };
 }

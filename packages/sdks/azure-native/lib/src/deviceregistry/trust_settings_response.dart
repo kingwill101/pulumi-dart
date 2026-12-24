@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines server trust settings for an endpoint.
-class TrustSettingsResponse {
+class const TrustSettingsResponse({
   /// Defines a secret reference for certificates to trust.
-  final pulumi.Input<String?>? trustList;
-
-  /// Creates a new [TrustSettingsResponse].
-  /// [trustList] Defines a secret reference for certificates to trust.
-  const TrustSettingsResponse({
-    this.trustList,
-  });
-
+  final pulumi.Input<String?>? trustList,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'trustList': ?trustList,
-    };
+    return <String, dynamic>{'trustList': ?trustList};
   }
 
-  factory TrustSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return TrustSettingsResponse(
-      trustList: (() { final guardedValue = map['trustList']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trustList: pulumi.decodeOptionalInput(
+        map['trustList'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

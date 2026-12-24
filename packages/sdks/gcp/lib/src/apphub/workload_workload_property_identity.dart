@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadWorkloadPropertyIdentity {
+class const WorkloadWorkloadPropertyIdentity({
   /// (Output)
   /// The principal of the identity.
-  final pulumi.Input<String?>? principal;
-
-  /// Creates a new [WorkloadWorkloadPropertyIdentity].
-  /// [principal] (Output)
-  const WorkloadWorkloadPropertyIdentity({
-    this.principal,
-  });
-
+  final pulumi.Input<String?>? principal,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'principal': ?principal,
-    };
+    return <String, dynamic>{'principal': ?principal};
   }
 
-  factory WorkloadWorkloadPropertyIdentity.fromMap(Map<String, dynamic> map) {
-    return WorkloadWorkloadPropertyIdentity(
-      principal: (() { final guardedValue = map['principal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principal: pulumi.decodeOptionalInput(
+        map['principal'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

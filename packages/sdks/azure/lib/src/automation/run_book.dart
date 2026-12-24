@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'run_book_args.dart';
 import 'run_book_draft.dart';
 import 'run_book_job_schedule.dart';
@@ -289,38 +290,52 @@ import 'run_book_state.dart';
 class RunBook extends pulumi.CustomResource {
   /// The name of the automation account in which the Runbook is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationAccountName;
+
   /// The desired content of the runbook.
   ///
   /// &gt; **Note:** The Azure API requires a `publishContentLink` to be supplied even when specifying your own `content`.
   late final pulumi.Output<String> content;
+
   /// A description for the runbook.
   late final pulumi.Output<String?> description;
+
   /// A `draft` block as defined below.
   late final pulumi.Output<RunBookDraft?> draft;
+
   /// One or more `jobSchedule` block as defined below.
   ///
   /// &gt; **Note:** AzureRM provides a stand-alone azure.automation.JobSchedule and this inlined `jobSchedule` property to manage the job schedules. At this time you should choose one of them to manage the job schedule resources.
   late final pulumi.Output<List<RunBookJobSchedule>> jobSchedules;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the activity-level tracing options of the runbook, available only for Graphical runbooks. Possible values are `0` for None, `9` for Basic, and `15` for Detailed. Must turn on Verbose logging in order to see the tracing.
   late final pulumi.Output<int?> logActivityTraceLevel;
+
   /// Progress log option.
   late final pulumi.Output<bool> logProgress;
+
   /// Verbose log option.
   late final pulumi.Output<bool> logVerbose;
+
   /// Specifies the name of the Runbook. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One `publishContentLink` block as defined below.
   late final pulumi.Output<RunBookPublishContentLink?> publishContentLink;
+
   /// The name of the resource group in which the Runbook is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The type of the runbook - can be either `Graph`, `GraphPowerShell`, `GraphPowerShellWorkflow`, `PowerShellWorkflow`, `PowerShell`, `PowerShell72`, `Python`, `Python3`, `Python2` or `Script`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> runbookType;
+
   /// The runtime environment name for the runbook.
   ///
   /// &gt; **Note:** The `runbookType` must be set to a value that supports runtime environments, such as `PowerShell` or `Python`.
   late final pulumi.Output<String?> runtimeEnvironmentName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -333,26 +348,45 @@ class RunBook extends pulumi.CustomResource {
     RunBookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/runBook:RunBook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/runBook:RunBook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     content = registerOutput<String>('content');
     description = registerOutput<String?>('description');
-    draft = registerOutput<RunBookDraft?>('draft', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunBookDraft.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jobSchedules = registerOutput<List<RunBookJobSchedule>>('jobSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunBookJobSchedule>(guardedValue, (value) => RunBookJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    draft = registerOutput<RunBookDraft?>(
+      'draft',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RunBookDraft.fromMap),
+    );
+    jobSchedules = registerOutput<List<RunBookJobSchedule>>(
+      'jobSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RunBookJobSchedule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     logActivityTraceLevel = registerOutput<int?>('logActivityTraceLevel');
     logProgress = registerOutput<bool>('logProgress');
     logVerbose = registerOutput<bool>('logVerbose');
     this.name = registerOutput<String>('name');
-    publishContentLink = registerOutput<RunBookPublishContentLink?>('publishContentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunBookPublishContentLink.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publishContentLink = registerOutput<RunBookPublishContentLink?>(
+      'publishContentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunBookPublishContentLink.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     runbookType = registerOutput<String>('runbookType');
     runtimeEnvironmentName = registerOutput<String?>('runtimeEnvironmentName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RunBook] resource's state with the given [name] and [id].
@@ -374,26 +408,45 @@ class RunBook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/runBook:RunBook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/runBook:RunBook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     content = registerOutput<String>('content');
     description = registerOutput<String?>('description');
-    draft = registerOutput<RunBookDraft?>('draft', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunBookDraft.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jobSchedules = registerOutput<List<RunBookJobSchedule>>('jobSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunBookJobSchedule>(guardedValue, (value) => RunBookJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    draft = registerOutput<RunBookDraft?>(
+      'draft',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RunBookDraft.fromMap),
+    );
+    jobSchedules = registerOutput<List<RunBookJobSchedule>>(
+      'jobSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RunBookJobSchedule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     logActivityTraceLevel = registerOutput<int?>('logActivityTraceLevel');
     logProgress = registerOutput<bool>('logProgress');
     logVerbose = registerOutput<bool>('logVerbose');
     this.name = registerOutput<String>('name');
-    publishContentLink = registerOutput<RunBookPublishContentLink?>('publishContentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunBookPublishContentLink.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publishContentLink = registerOutput<RunBookPublishContentLink?>(
+      'publishContentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunBookPublishContentLink.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     runbookType = registerOutput<String>('runbookType');
     runtimeEnvironmentName = registerOutput<String?>('runtimeEnvironmentName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RunBook] resource.
@@ -408,17 +461,36 @@ class RunBook extends pulumi.CustomResource {
     automationAccountName = registerOutput<String>('automationAccountName');
     content = registerOutput<String>('content');
     description = registerOutput<String?>('description');
-    draft = registerOutput<RunBookDraft?>('draft', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunBookDraft.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    jobSchedules = registerOutput<List<RunBookJobSchedule>>('jobSchedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunBookJobSchedule>(guardedValue, (value) => RunBookJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    draft = registerOutput<RunBookDraft?>(
+      'draft',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RunBookDraft.fromMap),
+    );
+    jobSchedules = registerOutput<List<RunBookJobSchedule>>(
+      'jobSchedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RunBookJobSchedule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     logActivityTraceLevel = registerOutput<int?>('logActivityTraceLevel');
     logProgress = registerOutput<bool>('logProgress');
     logVerbose = registerOutput<bool>('logVerbose');
-    this.name = registerOutput<String>('name');
-    publishContentLink = registerOutput<RunBookPublishContentLink?>('publishContentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunBookPublishContentLink.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    publishContentLink = registerOutput<RunBookPublishContentLink?>(
+      'publishContentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunBookPublishContentLink.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     runbookType = registerOutput<String>('runbookType');
     runtimeEnvironmentName = registerOutput<String?>('runtimeEnvironmentName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

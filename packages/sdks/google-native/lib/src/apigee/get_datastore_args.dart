@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatastore.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_datastore_args_doc}
-class GetDatastoreArgs {
-  final pulumi.Input<String> datastoreId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetDatastoreArgs].
-  /// [datastoreId] Required.
-  /// [organizationId] Required.
-  const GetDatastoreArgs({
-    required this.datastoreId,
-    required this.organizationId,
-  });
-
+class const GetDatastoreArgs({
+  required final pulumi.Input<String> datastoreId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datastoreId': datastoreId,
@@ -25,10 +17,13 @@ class GetDatastoreArgs {
     };
   }
 
-  factory GetDatastoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatastoreArgs(
-      datastoreId: pulumi.Input.fromValue(map['datastoreId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datastoreId: pulumi.decodeInput(map['datastoreId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

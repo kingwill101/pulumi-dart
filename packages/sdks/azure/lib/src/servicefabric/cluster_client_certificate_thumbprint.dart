@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClientCertificateThumbprint {
+class const ClusterClientCertificateThumbprint({
   /// Does the Client Certificate have Admin Access to the cluster? Non-admin clients can only perform read only operations on the cluster.
-  final pulumi.Input<bool> isAdmin;
+  required final pulumi.Input<bool> isAdmin,
+
   /// The Thumbprint associated with the Client Certificate.
-  final pulumi.Input<String> thumbprint;
-
-  /// Creates a new [ClusterClientCertificateThumbprint].
-  /// [isAdmin] Does the Client Certificate have Admin Access to the cluster? Non-admin clients can only perform read only operations on the cluster.
-  /// [thumbprint] The Thumbprint associated with the Client Certificate.
-  const ClusterClientCertificateThumbprint({
-    required this.isAdmin,
-    required this.thumbprint,
-  });
-
+  required final pulumi.Input<String> thumbprint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isAdmin': isAdmin,
-      'thumbprint': thumbprint,
-    };
+    return <String, dynamic>{'isAdmin': isAdmin, 'thumbprint': thumbprint};
   }
 
-  factory ClusterClientCertificateThumbprint.fromMap(Map<String, dynamic> map) {
-    return ClusterClientCertificateThumbprint(
-      isAdmin: pulumi.Input.fromValue(map['isAdmin'] as bool),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isAdmin: pulumi.decodeInput(map['isAdmin'], pulumi.decodeBool),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

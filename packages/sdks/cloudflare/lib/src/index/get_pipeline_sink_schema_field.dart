@@ -2,32 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPipelineSinkSchemaField {
-  final pulumi.Input<String> metadataKey;
-  final pulumi.Input<String> name;
-  final pulumi.Input<bool> required;
-  final pulumi.Input<String> sqlName;
+class const GetPipelineSinkSchemaField({
+  required final pulumi.Input<String> metadataKey,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<bool> required,
+  required final pulumi.Input<String> sqlName,
+
   /// Available values: "int32", "int64", "float32", "float64", "bool", "string", "binary", "timestamp", "json".
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Available values: "second", "millisecond", "microsecond", "nanosecond".
-  final pulumi.Input<String> unit;
-
-  /// Creates a new [GetPipelineSinkSchemaField].
-  /// [metadataKey] Required.
-  /// [name] Required.
-  /// [required] Required.
-  /// [sqlName] Required.
-  /// [type] Available values: "int32", "int64", "float32", "float64", "bool", "string", "binary", "timestamp", "json".
-  /// [unit] Available values: "second", "millisecond", "microsecond", "nanosecond".
-  const GetPipelineSinkSchemaField({
-    required this.metadataKey,
-    required this.name,
-    required this.required,
-    required this.sqlName,
-    required this.type,
-    required this.unit,
-  });
-
+  required final pulumi.Input<String> unit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataKey': metadataKey,
@@ -39,14 +25,14 @@ class GetPipelineSinkSchemaField {
     };
   }
 
-  factory GetPipelineSinkSchemaField.fromMap(Map<String, dynamic> map) {
-    return GetPipelineSinkSchemaField(
-      metadataKey: pulumi.Input.fromValue(map['metadataKey'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      required: pulumi.Input.fromValue(map['required'] as bool),
-      sqlName: pulumi.Input.fromValue(map['sqlName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      unit: pulumi.Input.fromValue(map['unit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataKey: pulumi.decodeInput(map['metadataKey'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      required: pulumi.decodeInput(map['required'], pulumi.decodeBool),
+      sqlName: pulumi.decodeInput(map['sqlName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      unit: pulumi.decodeInput(map['unit'], pulumi.decodeString),
     );
   }
 }

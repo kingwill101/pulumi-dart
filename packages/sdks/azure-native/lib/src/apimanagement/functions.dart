@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_api_args.dart';
 import 'get_api_diagnostic_args.dart';
 import 'get_api_diagnostic_result.dart';
@@ -237,11 +238,13 @@ pulumi.Output<GetApiResult> getApiOutput(
   GetApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiResult.fromMap);
 }
 
 /// Gets the details of the Diagnostic for an API specified by its identifier.
@@ -268,11 +271,13 @@ pulumi.Output<GetApiDiagnosticResult> getApiDiagnosticOutput(
   GetApiDiagnosticArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiDiagnostic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiDiagnosticResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiDiagnostic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiDiagnosticResult.fromMap);
 }
 
 /// Gets an API Management gateway resource description.
@@ -299,11 +304,13 @@ pulumi.Output<GetApiGatewayResult> getApiGatewayOutput(
   GetApiGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiGatewayResult.fromMap);
 }
 
 /// Gets an API Management gateway config connection resource description.
@@ -326,15 +333,18 @@ Future<GetApiGatewayConfigConnectionResult> getApiGatewayConfigConnection(
   return GetApiGatewayConfigConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetApiGatewayConfigConnectionResult> getApiGatewayConfigConnectionOutput(
+pulumi.Output<GetApiGatewayConfigConnectionResult>
+getApiGatewayConfigConnectionOutput(
   GetApiGatewayConfigConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiGatewayConfigConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiGatewayConfigConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiGatewayConfigConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiGatewayConfigConnectionResult.fromMap);
 }
 
 /// Gets an API Management gateway hostname binding resource description.
@@ -357,15 +367,18 @@ Future<GetApiGatewayHostnameBindingResult> getApiGatewayHostnameBinding(
   return GetApiGatewayHostnameBindingResult.fromMap(result);
 }
 
-pulumi.Output<GetApiGatewayHostnameBindingResult> getApiGatewayHostnameBindingOutput(
+pulumi.Output<GetApiGatewayHostnameBindingResult>
+getApiGatewayHostnameBindingOutput(
   GetApiGatewayHostnameBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiGatewayHostnameBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiGatewayHostnameBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiGatewayHostnameBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiGatewayHostnameBindingResult.fromMap);
 }
 
 /// Gets the details of the Issue for an API specified by its identifier.
@@ -392,11 +405,13 @@ pulumi.Output<GetApiIssueResult> getApiIssueOutput(
   GetApiIssueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiIssue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiIssueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiIssue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiIssueResult.fromMap);
 }
 
 /// Gets the details of the issue Attachment for an API specified by its identifier.
@@ -423,11 +438,13 @@ pulumi.Output<GetApiIssueAttachmentResult> getApiIssueAttachmentOutput(
   GetApiIssueAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiIssueAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiIssueAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiIssueAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiIssueAttachmentResult.fromMap);
 }
 
 /// Gets the details of the issue Comment for an API specified by its identifier.
@@ -454,11 +471,13 @@ pulumi.Output<GetApiIssueCommentResult> getApiIssueCommentOutput(
   GetApiIssueCommentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiIssueComment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiIssueCommentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiIssueComment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiIssueCommentResult.fromMap);
 }
 
 /// Gets an API Management service resource description.
@@ -485,11 +504,13 @@ pulumi.Output<GetApiManagementServiceResult> getApiManagementServiceOutput(
   GetApiManagementServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiManagementService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiManagementServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiManagementService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiManagementServiceResult.fromMap);
 }
 
 /// Get the custom domain ownership identifier for an API Management service.
@@ -498,8 +519,8 @@ pulumi.Output<GetApiManagementServiceResult> getApiManagementServiceOutput(
 ///
 /// Other available API versions: 2021-04-01-preview, 2021-08-01, 2021-12-01-preview, 2022-04-01-preview, 2022-08-01, 2022-09-01-preview, 2023-03-01-preview, 2023-05-01-preview, 2023-09-01-preview, 2024-06-01-preview, 2024-10-01-preview, 2025-03-01-preview, 2025-09-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native apimanagement [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetApiManagementServiceDomainOwnershipIdentifierResult> getApiManagementServiceDomainOwnershipIdentifier(
-  {
+Future<GetApiManagementServiceDomainOwnershipIdentifierResult>
+getApiManagementServiceDomainOwnershipIdentifier({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -511,15 +532,17 @@ Future<GetApiManagementServiceDomainOwnershipIdentifierResult> getApiManagementS
   return GetApiManagementServiceDomainOwnershipIdentifierResult.fromMap(result);
 }
 
-pulumi.Output<GetApiManagementServiceDomainOwnershipIdentifierResult> getApiManagementServiceDomainOwnershipIdentifierOutput(
-  {
+pulumi.Output<GetApiManagementServiceDomainOwnershipIdentifierResult>
+getApiManagementServiceDomainOwnershipIdentifierOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiManagementServiceDomainOwnershipIdentifier',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetApiManagementServiceDomainOwnershipIdentifierResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiManagementServiceDomainOwnershipIdentifier',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetApiManagementServiceDomainOwnershipIdentifierResult.fromMap);
 }
 
 /// Gets the Single-Sign-On token for the API Management Service which is valid for 5 Minutes.
@@ -542,15 +565,18 @@ Future<GetApiManagementServiceSsoTokenResult> getApiManagementServiceSsoToken(
   return GetApiManagementServiceSsoTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetApiManagementServiceSsoTokenResult> getApiManagementServiceSsoTokenOutput(
+pulumi.Output<GetApiManagementServiceSsoTokenResult>
+getApiManagementServiceSsoTokenOutput(
   GetApiManagementServiceSsoTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiManagementServiceSsoToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiManagementServiceSsoTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiManagementServiceSsoToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiManagementServiceSsoTokenResult.fromMap);
 }
 
 /// Gets the details of the API Operation specified by its identifier.
@@ -577,11 +603,13 @@ pulumi.Output<GetApiOperationResult> getApiOperationOutput(
   GetApiOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiOperationResult.fromMap);
 }
 
 /// Get the policy configuration at the API Operation level.
@@ -608,11 +636,13 @@ pulumi.Output<GetApiOperationPolicyResult> getApiOperationPolicyOutput(
   GetApiOperationPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiOperationPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiOperationPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiOperationPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiOperationPolicyResult.fromMap);
 }
 
 /// Get the policy configuration at the API level.
@@ -639,11 +669,13 @@ pulumi.Output<GetApiPolicyResult> getApiPolicyOutput(
   GetApiPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiPolicyResult.fromMap);
 }
 
 /// Returns the details of an API release.
@@ -670,11 +702,13 @@ pulumi.Output<GetApiReleaseResult> getApiReleaseOutput(
   GetApiReleaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiRelease',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiReleaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiRelease',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiReleaseResult.fromMap);
 }
 
 /// Get the schema configuration at the API level.
@@ -701,11 +735,13 @@ pulumi.Output<GetApiSchemaResult> getApiSchemaOutput(
   GetApiSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiSchemaResult.fromMap);
 }
 
 /// Get Tag description in scope of API
@@ -732,11 +768,13 @@ pulumi.Output<GetApiTagDescriptionResult> getApiTagDescriptionOutput(
   GetApiTagDescriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiTagDescription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiTagDescriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiTagDescription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiTagDescriptionResult.fromMap);
 }
 
 /// Gets the details of the API Tool specified by its identifier.
@@ -763,11 +801,13 @@ pulumi.Output<GetApiToolResult> getApiToolOutput(
   GetApiToolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiTool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiToolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiTool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiToolResult.fromMap);
 }
 
 /// Gets the details of the Api Version Set specified by its identifier.
@@ -794,11 +834,13 @@ pulumi.Output<GetApiVersionSetResult> getApiVersionSetOutput(
   GetApiVersionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiVersionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiVersionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiVersionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiVersionSetResult.fromMap);
 }
 
 /// Gets the details of the Wiki for an API specified by its identifier.
@@ -825,11 +867,13 @@ pulumi.Output<GetApiWikiResult> getApiWikiOutput(
   GetApiWikiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getApiWiki',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiWikiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getApiWiki',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiWikiResult.fromMap);
 }
 
 /// Gets the details of the authorization specified by its identifier.
@@ -856,11 +900,13 @@ pulumi.Output<GetAuthorizationResult> getAuthorizationOutput(
   GetAuthorizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getAuthorization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getAuthorization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationResult.fromMap);
 }
 
 /// Gets the details of the authorization access policy specified by its identifier.
@@ -883,15 +929,18 @@ Future<GetAuthorizationAccessPolicyResult> getAuthorizationAccessPolicy(
   return GetAuthorizationAccessPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthorizationAccessPolicyResult> getAuthorizationAccessPolicyOutput(
+pulumi.Output<GetAuthorizationAccessPolicyResult>
+getAuthorizationAccessPolicyOutput(
   GetAuthorizationAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getAuthorizationAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getAuthorizationAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationAccessPolicyResult.fromMap);
 }
 
 /// Gets authorization login links.
@@ -914,15 +963,18 @@ Future<GetAuthorizationLoginLinkPostResult> getAuthorizationLoginLinkPost(
   return GetAuthorizationLoginLinkPostResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthorizationLoginLinkPostResult> getAuthorizationLoginLinkPostOutput(
+pulumi.Output<GetAuthorizationLoginLinkPostResult>
+getAuthorizationLoginLinkPostOutput(
   GetAuthorizationLoginLinkPostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getAuthorizationLoginLinkPost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationLoginLinkPostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getAuthorizationLoginLinkPost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationLoginLinkPostResult.fromMap);
 }
 
 /// Gets the details of the authorization provider specified by its identifier.
@@ -949,11 +1001,13 @@ pulumi.Output<GetAuthorizationProviderResult> getAuthorizationProviderOutput(
   GetAuthorizationProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getAuthorizationProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getAuthorizationProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationProviderResult.fromMap);
 }
 
 /// Gets the details of the authorization server specified by its identifier.
@@ -980,11 +1034,13 @@ pulumi.Output<GetAuthorizationServerResult> getAuthorizationServerOutput(
   GetAuthorizationServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getAuthorizationServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getAuthorizationServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationServerResult.fromMap);
 }
 
 /// Gets the details of the backend specified by its identifier.
@@ -1011,11 +1067,13 @@ pulumi.Output<GetBackendResult> getBackendOutput(
   GetBackendArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getBackend',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackendResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getBackend',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackendResult.fromMap);
 }
 
 /// Gets the details of the Cache specified by its identifier.
@@ -1042,11 +1100,13 @@ pulumi.Output<GetCacheResult> getCacheOutput(
   GetCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCacheResult.fromMap);
 }
 
 /// Gets the details of the certificate specified by its identifier.
@@ -1073,11 +1133,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Gets the details of the client application specified by its identifier.
@@ -1104,11 +1166,13 @@ pulumi.Output<GetClientApplicationResult> getClientApplicationOutput(
   GetClientApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getClientApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getClientApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientApplicationResult.fromMap);
 }
 
 /// Gets the product link for the client application.
@@ -1131,15 +1195,18 @@ Future<GetClientApplicationProductLinkResult> getClientApplicationProductLink(
   return GetClientApplicationProductLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetClientApplicationProductLinkResult> getClientApplicationProductLinkOutput(
+pulumi.Output<GetClientApplicationProductLinkResult>
+getClientApplicationProductLinkOutput(
   GetClientApplicationProductLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getClientApplicationProductLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientApplicationProductLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getClientApplicationProductLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientApplicationProductLinkResult.fromMap);
 }
 
 /// Returns the developer portal's content item specified by its identifier.
@@ -1166,11 +1233,13 @@ pulumi.Output<GetContentItemResult> getContentItemOutput(
   GetContentItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getContentItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContentItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getContentItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContentItemResult.fromMap);
 }
 
 /// Gets the details of the developer portal's content type. Content types describe content items' properties, validation rules, and constraints.
@@ -1197,11 +1266,13 @@ pulumi.Output<GetContentTypeResult> getContentTypeOutput(
   GetContentTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getContentType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContentTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getContentType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContentTypeResult.fromMap);
 }
 
 /// Gets the details of the Diagnostic specified by its identifier.
@@ -1228,11 +1299,13 @@ pulumi.Output<GetDiagnosticResult> getDiagnosticOutput(
   GetDiagnosticArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getDiagnostic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiagnosticResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getDiagnostic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiagnosticResult.fromMap);
 }
 
 /// Gets the details of the Documentation specified by its identifier.
@@ -1259,11 +1332,13 @@ pulumi.Output<GetDocumentationResult> getDocumentationOutput(
   GetDocumentationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getDocumentation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getDocumentation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentationResult.fromMap);
 }
 
 /// Gets the details of the email template specified by its identifier.
@@ -1290,11 +1365,13 @@ pulumi.Output<GetEmailTemplateResult> getEmailTemplateOutput(
   GetEmailTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getEmailTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getEmailTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailTemplateResult.fromMap);
 }
 
 /// Gets the details of the Gateway specified by its identifier.
@@ -1321,11 +1398,13 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }
 
 /// Get assigned Gateway Certificate Authority details.
@@ -1348,15 +1427,18 @@ Future<GetGatewayCertificateAuthorityResult> getGatewayCertificateAuthority(
   return GetGatewayCertificateAuthorityResult.fromMap(result);
 }
 
-pulumi.Output<GetGatewayCertificateAuthorityResult> getGatewayCertificateAuthorityOutput(
+pulumi.Output<GetGatewayCertificateAuthorityResult>
+getGatewayCertificateAuthorityOutput(
   GetGatewayCertificateAuthorityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGatewayCertificateAuthority',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayCertificateAuthorityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGatewayCertificateAuthority',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayCertificateAuthorityResult.fromMap);
 }
 
 /// Get details of a hostname configuration
@@ -1379,15 +1461,18 @@ Future<GetGatewayHostnameConfigurationResult> getGatewayHostnameConfiguration(
   return GetGatewayHostnameConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetGatewayHostnameConfigurationResult> getGatewayHostnameConfigurationOutput(
+pulumi.Output<GetGatewayHostnameConfigurationResult>
+getGatewayHostnameConfigurationOutput(
   GetGatewayHostnameConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGatewayHostnameConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayHostnameConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGatewayHostnameConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayHostnameConfigurationResult.fromMap);
 }
 
 /// Gets the details of the Schema specified by its identifier.
@@ -1414,11 +1499,13 @@ pulumi.Output<GetGlobalSchemaResult> getGlobalSchemaOutput(
   GetGlobalSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGlobalSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGlobalSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalSchemaResult.fromMap);
 }
 
 /// Gets the details of the GraphQL API Resolver specified by its identifier.
@@ -1445,11 +1532,13 @@ pulumi.Output<GetGraphQLApiResolverResult> getGraphQLApiResolverOutput(
   GetGraphQLApiResolverArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGraphQLApiResolver',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGraphQLApiResolverResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGraphQLApiResolver',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGraphQLApiResolverResult.fromMap);
 }
 
 /// Get the policy configuration at the GraphQL API Resolver level.
@@ -1472,15 +1561,18 @@ Future<GetGraphQLApiResolverPolicyResult> getGraphQLApiResolverPolicy(
   return GetGraphQLApiResolverPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetGraphQLApiResolverPolicyResult> getGraphQLApiResolverPolicyOutput(
+pulumi.Output<GetGraphQLApiResolverPolicyResult>
+getGraphQLApiResolverPolicyOutput(
   GetGraphQLApiResolverPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGraphQLApiResolverPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGraphQLApiResolverPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGraphQLApiResolverPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGraphQLApiResolverPolicyResult.fromMap);
 }
 
 /// Gets the details of the group specified by its identifier.
@@ -1507,11 +1599,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Gets the configuration details of the identity Provider configured in specified service instance.
@@ -1538,11 +1632,13 @@ pulumi.Output<GetIdentityProviderResult> getIdentityProviderOutput(
   GetIdentityProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getIdentityProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIdentityProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getIdentityProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIdentityProviderResult.fromMap);
 }
 
 /// Gets the details of the logger specified by its identifier.
@@ -1569,11 +1665,13 @@ pulumi.Output<GetLoggerResult> getLoggerOutput(
   GetLoggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getLogger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getLogger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoggerResult.fromMap);
 }
 
 /// Gets the details of the named value specified by its identifier.
@@ -1600,11 +1698,13 @@ pulumi.Output<GetNamedValueResult> getNamedValueOutput(
   GetNamedValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getNamedValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamedValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getNamedValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamedValueResult.fromMap);
 }
 
 /// Gets specific OpenID Connect Provider without secrets.
@@ -1631,11 +1731,13 @@ pulumi.Output<GetOpenIdConnectProviderResult> getOpenIdConnectProviderOutput(
   GetOpenIdConnectProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getOpenIdConnectProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenIdConnectProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getOpenIdConnectProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenIdConnectProviderResult.fromMap);
 }
 
 /// Get the Global policy definition of the Api Management service.
@@ -1662,11 +1764,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Gets a policy fragment.
@@ -1693,11 +1797,13 @@ pulumi.Output<GetPolicyFragmentResult> getPolicyFragmentOutput(
   GetPolicyFragmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getPolicyFragment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyFragmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getPolicyFragment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyFragmentResult.fromMap);
 }
 
 /// Get the policy restriction of the Api Management service.
@@ -1724,11 +1830,13 @@ pulumi.Output<GetPolicyRestrictionResult> getPolicyRestrictionOutput(
   GetPolicyRestrictionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getPolicyRestriction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyRestrictionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getPolicyRestriction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyRestrictionResult.fromMap);
 }
 
 /// Gets the details of the Private Endpoint Connection specified by its identifier.
@@ -1738,7 +1846,8 @@ pulumi.Output<GetPolicyRestrictionResult> getPolicyRestrictionOutput(
 /// Other available API versions: 2021-04-01-preview, 2021-08-01, 2021-12-01-preview, 2022-04-01-preview, 2022-08-01, 2022-09-01-preview, 2023-03-01-preview, 2023-05-01-preview, 2023-09-01-preview, 2024-06-01-preview, 2024-10-01-preview, 2025-03-01-preview, 2025-09-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native apimanagement [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_apimanagement_get_private_endpoint_connection_by_name_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateEndpointConnectionByNameResult> getPrivateEndpointConnectionByName(
+Future<GetPrivateEndpointConnectionByNameResult>
+getPrivateEndpointConnectionByName(
   GetPrivateEndpointConnectionByNameArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1751,15 +1860,18 @@ Future<GetPrivateEndpointConnectionByNameResult> getPrivateEndpointConnectionByN
   return GetPrivateEndpointConnectionByNameResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionByNameResult> getPrivateEndpointConnectionByNameOutput(
+pulumi.Output<GetPrivateEndpointConnectionByNameResult>
+getPrivateEndpointConnectionByNameOutput(
   GetPrivateEndpointConnectionByNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getPrivateEndpointConnectionByName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionByNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getPrivateEndpointConnectionByName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionByNameResult.fromMap);
 }
 
 /// Gets the details of the product specified by its identifier.
@@ -1786,11 +1898,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Gets the API link for the product.
@@ -1817,11 +1931,13 @@ pulumi.Output<GetProductApiLinkResult> getProductApiLinkOutput(
   GetProductApiLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getProductApiLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductApiLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getProductApiLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductApiLinkResult.fromMap);
 }
 
 /// Gets the group link for the product.
@@ -1848,11 +1964,13 @@ pulumi.Output<GetProductGroupLinkResult> getProductGroupLinkOutput(
   GetProductGroupLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getProductGroupLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductGroupLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getProductGroupLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductGroupLinkResult.fromMap);
 }
 
 /// Get the policy configuration at the Product level.
@@ -1879,11 +1997,13 @@ pulumi.Output<GetProductPolicyResult> getProductPolicyOutput(
   GetProductPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getProductPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getProductPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductPolicyResult.fromMap);
 }
 
 /// Gets the details of the Wiki for a Product specified by its identifier.
@@ -1910,11 +2030,13 @@ pulumi.Output<GetProductWikiResult> getProductWikiOutput(
   GetProductWikiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getProductWiki',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductWikiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getProductWiki',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductWikiResult.fromMap);
 }
 
 /// Gets the details of the Schema specified by its identifier.
@@ -1939,11 +2061,13 @@ pulumi.Output<GetSchemaResult> getSchemaOutput(
   GetSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaResult.fromMap);
 }
 
 /// Gets the specified Subscription entity.
@@ -1970,11 +2094,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Gets the details of the tag specified by its identifier.
@@ -2001,11 +2127,13 @@ pulumi.Output<GetTagResult> getTagOutput(
   GetTagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagResult.fromMap);
 }
 
 /// Gets the API link for the tag.
@@ -2032,11 +2160,13 @@ pulumi.Output<GetTagApiLinkResult> getTagApiLinkOutput(
   GetTagApiLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTagApiLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagApiLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTagApiLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagApiLinkResult.fromMap);
 }
 
 /// Get tag associated with the API.
@@ -2063,11 +2193,13 @@ pulumi.Output<GetTagByApiResult> getTagByApiOutput(
   GetTagByApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTagByApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagByApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTagByApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagByApiResult.fromMap);
 }
 
 /// Get tag associated with the Operation.
@@ -2094,11 +2226,13 @@ pulumi.Output<GetTagByOperationResult> getTagByOperationOutput(
   GetTagByOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTagByOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagByOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTagByOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagByOperationResult.fromMap);
 }
 
 /// Get tag associated with the Product.
@@ -2125,11 +2259,13 @@ pulumi.Output<GetTagByProductResult> getTagByProductOutput(
   GetTagByProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTagByProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagByProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTagByProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagByProductResult.fromMap);
 }
 
 /// Gets the operation link for the tag.
@@ -2156,11 +2292,13 @@ pulumi.Output<GetTagOperationLinkResult> getTagOperationLinkOutput(
   GetTagOperationLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTagOperationLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagOperationLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTagOperationLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagOperationLinkResult.fromMap);
 }
 
 /// Gets the product link for the tag.
@@ -2187,11 +2325,13 @@ pulumi.Output<GetTagProductLinkResult> getTagProductLinkOutput(
   GetTagProductLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getTagProductLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagProductLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getTagProductLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagProductLinkResult.fromMap);
 }
 
 /// Gets the details of the user specified by its identifier.
@@ -2218,11 +2358,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Gets the Shared Access Authorization Token for the User.
@@ -2249,11 +2391,13 @@ pulumi.Output<GetUserSharedAccessTokenResult> getUserSharedAccessTokenOutput(
   GetUserSharedAccessTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getUserSharedAccessToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserSharedAccessTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getUserSharedAccessToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserSharedAccessTokenResult.fromMap);
 }
 
 /// Gets the details of the workspace specified by its identifier.
@@ -2280,11 +2424,13 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }
 
 /// Gets the details of the API specified by its identifier.
@@ -2311,11 +2457,13 @@ pulumi.Output<GetWorkspaceApiResult> getWorkspaceApiOutput(
   GetWorkspaceApiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiResult.fromMap);
 }
 
 /// Gets the details of the Diagnostic for an API specified by its identifier.
@@ -2342,11 +2490,13 @@ pulumi.Output<GetWorkspaceApiDiagnosticResult> getWorkspaceApiDiagnosticOutput(
   GetWorkspaceApiDiagnosticArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiDiagnostic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiDiagnosticResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiDiagnostic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiDiagnosticResult.fromMap);
 }
 
 /// Gets the details of the API Operation specified by its identifier.
@@ -2373,11 +2523,13 @@ pulumi.Output<GetWorkspaceApiOperationResult> getWorkspaceApiOperationOutput(
   GetWorkspaceApiOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiOperationResult.fromMap);
 }
 
 /// Get the policy configuration at the API Operation level.
@@ -2400,15 +2552,18 @@ Future<GetWorkspaceApiOperationPolicyResult> getWorkspaceApiOperationPolicy(
   return GetWorkspaceApiOperationPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceApiOperationPolicyResult> getWorkspaceApiOperationPolicyOutput(
+pulumi.Output<GetWorkspaceApiOperationPolicyResult>
+getWorkspaceApiOperationPolicyOutput(
   GetWorkspaceApiOperationPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiOperationPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiOperationPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiOperationPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiOperationPolicyResult.fromMap);
 }
 
 /// Get the policy configuration at the API level.
@@ -2435,11 +2590,13 @@ pulumi.Output<GetWorkspaceApiPolicyResult> getWorkspaceApiPolicyOutput(
   GetWorkspaceApiPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiPolicyResult.fromMap);
 }
 
 /// Returns the details of an API release.
@@ -2466,11 +2623,13 @@ pulumi.Output<GetWorkspaceApiReleaseResult> getWorkspaceApiReleaseOutput(
   GetWorkspaceApiReleaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiRelease',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiReleaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiRelease',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiReleaseResult.fromMap);
 }
 
 /// Get the schema configuration at the API level.
@@ -2497,11 +2656,13 @@ pulumi.Output<GetWorkspaceApiSchemaResult> getWorkspaceApiSchemaOutput(
   GetWorkspaceApiSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiSchemaResult.fromMap);
 }
 
 /// Gets the details of the Api Version Set specified by its identifier.
@@ -2528,11 +2689,13 @@ pulumi.Output<GetWorkspaceApiVersionSetResult> getWorkspaceApiVersionSetOutput(
   GetWorkspaceApiVersionSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceApiVersionSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceApiVersionSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceApiVersionSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceApiVersionSetResult.fromMap);
 }
 
 /// Gets the details of the backend specified by its identifier.
@@ -2559,11 +2722,13 @@ pulumi.Output<GetWorkspaceBackendResult> getWorkspaceBackendOutput(
   GetWorkspaceBackendArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceBackend',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceBackendResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceBackend',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceBackendResult.fromMap);
 }
 
 /// Gets the details of the certificate specified by its identifier.
@@ -2590,11 +2755,13 @@ pulumi.Output<GetWorkspaceCertificateResult> getWorkspaceCertificateOutput(
   GetWorkspaceCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceCertificateResult.fromMap);
 }
 
 /// Gets the details of the Diagnostic specified by its identifier.
@@ -2621,11 +2788,13 @@ pulumi.Output<GetWorkspaceDiagnosticResult> getWorkspaceDiagnosticOutput(
   GetWorkspaceDiagnosticArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceDiagnostic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceDiagnosticResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceDiagnostic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceDiagnosticResult.fromMap);
 }
 
 /// Gets the details of the Schema specified by its identifier.
@@ -2652,11 +2821,13 @@ pulumi.Output<GetWorkspaceGlobalSchemaResult> getWorkspaceGlobalSchemaOutput(
   GetWorkspaceGlobalSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceGlobalSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceGlobalSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceGlobalSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceGlobalSchemaResult.fromMap);
 }
 
 /// Gets the details of the group specified by its identifier.
@@ -2683,11 +2854,13 @@ pulumi.Output<GetWorkspaceGroupResult> getWorkspaceGroupOutput(
   GetWorkspaceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceGroupResult.fromMap);
 }
 
 /// Gets the details of the logger specified by its identifier.
@@ -2714,11 +2887,13 @@ pulumi.Output<GetWorkspaceLoggerResult> getWorkspaceLoggerOutput(
   GetWorkspaceLoggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceLogger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceLoggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceLogger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceLoggerResult.fromMap);
 }
 
 /// Gets the details of the named value specified by its identifier.
@@ -2745,11 +2920,13 @@ pulumi.Output<GetWorkspaceNamedValueResult> getWorkspaceNamedValueOutput(
   GetWorkspaceNamedValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceNamedValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceNamedValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceNamedValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceNamedValueResult.fromMap);
 }
 
 /// Get the policy configuration at the API level.
@@ -2776,11 +2953,13 @@ pulumi.Output<GetWorkspacePolicyResult> getWorkspacePolicyOutput(
   GetWorkspacePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspacePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspacePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspacePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspacePolicyResult.fromMap);
 }
 
 /// Gets a policy fragment.
@@ -2803,15 +2982,18 @@ Future<GetWorkspacePolicyFragmentResult> getWorkspacePolicyFragment(
   return GetWorkspacePolicyFragmentResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspacePolicyFragmentResult> getWorkspacePolicyFragmentOutput(
+pulumi.Output<GetWorkspacePolicyFragmentResult>
+getWorkspacePolicyFragmentOutput(
   GetWorkspacePolicyFragmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspacePolicyFragment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspacePolicyFragmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspacePolicyFragment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspacePolicyFragmentResult.fromMap);
 }
 
 /// Gets the details of the product specified by its identifier.
@@ -2838,11 +3020,13 @@ pulumi.Output<GetWorkspaceProductResult> getWorkspaceProductOutput(
   GetWorkspaceProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceProductResult.fromMap);
 }
 
 /// Gets the API link for the product.
@@ -2865,15 +3049,18 @@ Future<GetWorkspaceProductApiLinkResult> getWorkspaceProductApiLink(
   return GetWorkspaceProductApiLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceProductApiLinkResult> getWorkspaceProductApiLinkOutput(
+pulumi.Output<GetWorkspaceProductApiLinkResult>
+getWorkspaceProductApiLinkOutput(
   GetWorkspaceProductApiLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceProductApiLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceProductApiLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceProductApiLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceProductApiLinkResult.fromMap);
 }
 
 /// Gets the group link for the product.
@@ -2896,15 +3083,18 @@ Future<GetWorkspaceProductGroupLinkResult> getWorkspaceProductGroupLink(
   return GetWorkspaceProductGroupLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceProductGroupLinkResult> getWorkspaceProductGroupLinkOutput(
+pulumi.Output<GetWorkspaceProductGroupLinkResult>
+getWorkspaceProductGroupLinkOutput(
   GetWorkspaceProductGroupLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceProductGroupLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceProductGroupLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceProductGroupLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceProductGroupLinkResult.fromMap);
 }
 
 /// Get the policy configuration at the Product level.
@@ -2931,11 +3121,13 @@ pulumi.Output<GetWorkspaceProductPolicyResult> getWorkspaceProductPolicyOutput(
   GetWorkspaceProductPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceProductPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceProductPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceProductPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceProductPolicyResult.fromMap);
 }
 
 /// Gets the specified Subscription entity.
@@ -2962,11 +3154,13 @@ pulumi.Output<GetWorkspaceSubscriptionResult> getWorkspaceSubscriptionOutput(
   GetWorkspaceSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceSubscriptionResult.fromMap);
 }
 
 /// Gets the details of the tag specified by its identifier.
@@ -2993,11 +3187,13 @@ pulumi.Output<GetWorkspaceTagResult> getWorkspaceTagOutput(
   GetWorkspaceTagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceTag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceTagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceTag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceTagResult.fromMap);
 }
 
 /// Gets the API link for the tag.
@@ -3024,11 +3220,13 @@ pulumi.Output<GetWorkspaceTagApiLinkResult> getWorkspaceTagApiLinkOutput(
   GetWorkspaceTagApiLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceTagApiLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceTagApiLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceTagApiLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceTagApiLinkResult.fromMap);
 }
 
 /// Gets the operation link for the tag.
@@ -3051,15 +3249,18 @@ Future<GetWorkspaceTagOperationLinkResult> getWorkspaceTagOperationLink(
   return GetWorkspaceTagOperationLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceTagOperationLinkResult> getWorkspaceTagOperationLinkOutput(
+pulumi.Output<GetWorkspaceTagOperationLinkResult>
+getWorkspaceTagOperationLinkOutput(
   GetWorkspaceTagOperationLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceTagOperationLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceTagOperationLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceTagOperationLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceTagOperationLinkResult.fromMap);
 }
 
 /// Gets the product link for the tag.
@@ -3082,15 +3283,18 @@ Future<GetWorkspaceTagProductLinkResult> getWorkspaceTagProductLink(
   return GetWorkspaceTagProductLinkResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkspaceTagProductLinkResult> getWorkspaceTagProductLinkOutput(
+pulumi.Output<GetWorkspaceTagProductLinkResult>
+getWorkspaceTagProductLinkOutput(
   GetWorkspaceTagProductLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:getWorkspaceTagProductLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceTagProductLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:getWorkspaceTagProductLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceTagProductLinkResult.fromMap);
 }
 
 /// Gets the client secret details of the authorization server.
@@ -3113,15 +3317,18 @@ Future<ListAuthorizationServerSecretsResult> listAuthorizationServerSecrets(
   return ListAuthorizationServerSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListAuthorizationServerSecretsResult> listAuthorizationServerSecretsOutput(
+pulumi.Output<ListAuthorizationServerSecretsResult>
+listAuthorizationServerSecretsOutput(
   ListAuthorizationServerSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listAuthorizationServerSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAuthorizationServerSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listAuthorizationServerSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAuthorizationServerSecretsResult.fromMap);
 }
 
 /// Retrived client application secrets.
@@ -3144,15 +3351,18 @@ Future<ListClientApplicationSecretsResult> listClientApplicationSecrets(
   return ListClientApplicationSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListClientApplicationSecretsResult> listClientApplicationSecretsOutput(
+pulumi.Output<ListClientApplicationSecretsResult>
+listClientApplicationSecretsOutput(
   ListClientApplicationSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listClientApplicationSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListClientApplicationSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listClientApplicationSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListClientApplicationSecretsResult.fromMap);
 }
 
 /// Gets the secret validation key of the DelegationSettings.
@@ -3175,15 +3385,18 @@ Future<ListDelegationSettingSecretsResult> listDelegationSettingSecrets(
   return ListDelegationSettingSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListDelegationSettingSecretsResult> listDelegationSettingSecretsOutput(
+pulumi.Output<ListDelegationSettingSecretsResult>
+listDelegationSettingSecretsOutput(
   ListDelegationSettingSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listDelegationSettingSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDelegationSettingSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listDelegationSettingSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDelegationSettingSecretsResult.fromMap);
 }
 
 /// Create new debug credentials for gateway.
@@ -3206,15 +3419,18 @@ Future<ListGatewayDebugCredentialsResult> listGatewayDebugCredentials(
   return ListGatewayDebugCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<ListGatewayDebugCredentialsResult> listGatewayDebugCredentialsOutput(
+pulumi.Output<ListGatewayDebugCredentialsResult>
+listGatewayDebugCredentialsOutput(
   ListGatewayDebugCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listGatewayDebugCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGatewayDebugCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listGatewayDebugCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGatewayDebugCredentialsResult.fromMap);
 }
 
 /// Retrieves gateway keys.
@@ -3241,11 +3457,13 @@ pulumi.Output<ListGatewayKeysResult> listGatewayKeysOutput(
   ListGatewayKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listGatewayKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGatewayKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listGatewayKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGatewayKeysResult.fromMap);
 }
 
 /// Gets the client secret details of the Identity Provider.
@@ -3268,15 +3486,18 @@ Future<ListIdentityProviderSecretsResult> listIdentityProviderSecrets(
   return ListIdentityProviderSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListIdentityProviderSecretsResult> listIdentityProviderSecretsOutput(
+pulumi.Output<ListIdentityProviderSecretsResult>
+listIdentityProviderSecretsOutput(
   ListIdentityProviderSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listIdentityProviderSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIdentityProviderSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listIdentityProviderSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIdentityProviderSecretsResult.fromMap);
 }
 
 /// Gets the secret of the named value specified by its identifier.
@@ -3303,11 +3524,13 @@ pulumi.Output<ListNamedValueResult> listNamedValueOutput(
   ListNamedValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listNamedValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamedValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listNamedValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamedValueResult.fromMap);
 }
 
 /// Gets the client secret details of the OpenID Connect Provider.
@@ -3330,15 +3553,18 @@ Future<ListOpenIdConnectProviderSecretsResult> listOpenIdConnectProviderSecrets(
   return ListOpenIdConnectProviderSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListOpenIdConnectProviderSecretsResult> listOpenIdConnectProviderSecretsOutput(
+pulumi.Output<ListOpenIdConnectProviderSecretsResult>
+listOpenIdConnectProviderSecretsOutput(
   ListOpenIdConnectProviderSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listOpenIdConnectProviderSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListOpenIdConnectProviderSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listOpenIdConnectProviderSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListOpenIdConnectProviderSecretsResult.fromMap);
 }
 
 /// Lists policy resources that reference the policy fragment.
@@ -3361,15 +3587,18 @@ Future<ListPolicyFragmentReferencesResult> listPolicyFragmentReferences(
   return ListPolicyFragmentReferencesResult.fromMap(result);
 }
 
-pulumi.Output<ListPolicyFragmentReferencesResult> listPolicyFragmentReferencesOutput(
+pulumi.Output<ListPolicyFragmentReferencesResult>
+listPolicyFragmentReferencesOutput(
   ListPolicyFragmentReferencesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listPolicyFragmentReferences',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListPolicyFragmentReferencesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listPolicyFragmentReferences',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListPolicyFragmentReferencesResult.fromMap);
 }
 
 /// Gets the specified Subscription keys.
@@ -3396,11 +3625,13 @@ pulumi.Output<ListSubscriptionSecretsResult> listSubscriptionSecretsOutput(
   ListSubscriptionSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listSubscriptionSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSubscriptionSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listSubscriptionSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSubscriptionSecretsResult.fromMap);
 }
 
 /// Get tenant access information details.
@@ -3427,11 +3658,13 @@ pulumi.Output<ListTenantAccessSecretsResult> listTenantAccessSecretsOutput(
   ListTenantAccessSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listTenantAccessSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListTenantAccessSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listTenantAccessSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListTenantAccessSecretsResult.fromMap);
 }
 
 /// Gets the secret of the named value specified by its identifier.
@@ -3458,11 +3691,13 @@ pulumi.Output<ListWorkspaceNamedValueResult> listWorkspaceNamedValueOutput(
   ListWorkspaceNamedValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listWorkspaceNamedValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkspaceNamedValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listWorkspaceNamedValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkspaceNamedValueResult.fromMap);
 }
 
 /// Lists policy resources that reference the policy fragment.
@@ -3472,7 +3707,8 @@ pulumi.Output<ListWorkspaceNamedValueResult> listWorkspaceNamedValueOutput(
 /// Other available API versions: 2022-09-01-preview, 2023-03-01-preview, 2023-05-01-preview, 2023-09-01-preview, 2024-06-01-preview, 2024-10-01-preview, 2025-03-01-preview, 2025-09-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native apimanagement [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_apimanagement_list_workspace_policy_fragment_references_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListWorkspacePolicyFragmentReferencesResult> listWorkspacePolicyFragmentReferences(
+Future<ListWorkspacePolicyFragmentReferencesResult>
+listWorkspacePolicyFragmentReferences(
   ListWorkspacePolicyFragmentReferencesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3485,15 +3721,18 @@ Future<ListWorkspacePolicyFragmentReferencesResult> listWorkspacePolicyFragmentR
   return ListWorkspacePolicyFragmentReferencesResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkspacePolicyFragmentReferencesResult> listWorkspacePolicyFragmentReferencesOutput(
+pulumi.Output<ListWorkspacePolicyFragmentReferencesResult>
+listWorkspacePolicyFragmentReferencesOutput(
   ListWorkspacePolicyFragmentReferencesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listWorkspacePolicyFragmentReferences',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkspacePolicyFragmentReferencesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listWorkspacePolicyFragmentReferences',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkspacePolicyFragmentReferencesResult.fromMap);
 }
 
 /// Gets the specified Subscription keys.
@@ -3516,13 +3755,16 @@ Future<ListWorkspaceSubscriptionSecretsResult> listWorkspaceSubscriptionSecrets(
   return ListWorkspaceSubscriptionSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListWorkspaceSubscriptionSecretsResult> listWorkspaceSubscriptionSecretsOutput(
+pulumi.Output<ListWorkspaceSubscriptionSecretsResult>
+listWorkspaceSubscriptionSecretsOutput(
   ListWorkspaceSubscriptionSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:apimanagement:listWorkspaceSubscriptionSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWorkspaceSubscriptionSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:apimanagement:listWorkspaceSubscriptionSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWorkspaceSubscriptionSecretsResult.fromMap);
 }

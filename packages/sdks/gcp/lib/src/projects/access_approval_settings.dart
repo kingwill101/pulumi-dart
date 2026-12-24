@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_approval_settings_args.dart';
 import 'access_approval_settings_enrolled_service.dart';
 import 'access_approval_settings_state.dart';
@@ -579,8 +580,10 @@ class AccessApprovalSettings extends pulumi.CustomResource {
   /// Empty activeKeyVersion indicates that a Google-managed key should be used for signing.
   /// This property will be ignored if set by an ancestor of the resource, and new non-empty values may not be set.
   late final pulumi.Output<String?> activeKeyVersion;
+
   /// If the field is true, that indicates that an ancestor of this Project has set active_key_version.
   late final pulumi.Output<bool> ancestorHasActiveKeyVersion;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -588,30 +591,38 @@ class AccessApprovalSettings extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// If the field is true, that indicates that at least one service is enrolled for Access Approval in one or more ancestors of the Project.
   late final pulumi.Output<bool> enrolledAncestor;
+
   /// A list of Google Cloud Services for which the given resource has Access Approval enrolled.
   /// Access requests for the resource given by name against any of these services contained here will be required
   /// to have explicit approval. Enrollment can only be done on an all or nothing basis.
   /// A maximum of 10 enrolled services will be enforced, to be expanded as the set of supported services is expanded.
   /// Structure is documented below.
-  late final pulumi.Output<List<AccessApprovalSettingsEnrolledService>> enrolledServices;
+  late final pulumi.Output<List<AccessApprovalSettingsEnrolledService>>
+  enrolledServices;
+
   /// If the field is true, that indicates that there is some configuration issue with the activeKeyVersion
   /// configured on this Project (e.g. it doesn't exist or the Access Approval service account doesn't have the
   /// correct permissions on it, etc.) This key version is not necessarily the effective key version at this level,
   /// as key versions are inherited top-down.
   late final pulumi.Output<bool> invalidKeyVersion;
+
   /// The resource name of the settings. Format is "projects/{project_id}/accessApprovalSettings"
   late final pulumi.Output<String> name;
+
   /// A list of email addresses to which notifications relating to approval requests should be sent.
   /// Notifications relating to a resource will be sent to all emails in the settings of ancestor
   /// resources of that resource. A maximum of 50 email addresses are allowed.
   late final pulumi.Output<List<String>> notificationEmails;
+
   /// (Optional, Deprecated)
   /// Project id.
   ///
   /// &gt; **Warning:** `project` is deprecated and will be removed in a future major release. Use `projectId` instead.
   late final pulumi.Output<String?> project;
+
   /// ID of the project of the access approval settings.
   late final pulumi.Output<String> projectId;
 
@@ -624,19 +635,37 @@ class AccessApprovalSettings extends pulumi.CustomResource {
     AccessApprovalSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/accessApprovalSettings:AccessApprovalSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:projects/accessApprovalSettings:AccessApprovalSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     activeKeyVersion = registerOutput<String?>('activeKeyVersion');
-    ancestorHasActiveKeyVersion = registerOutput<bool>('ancestorHasActiveKeyVersion');
+    ancestorHasActiveKeyVersion = registerOutput<bool>(
+      'ancestorHasActiveKeyVersion',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enrolledAncestor = registerOutput<bool>('enrolledAncestor');
-    enrolledServices = registerOutput<List<AccessApprovalSettingsEnrolledService>>('enrolledServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessApprovalSettingsEnrolledService>(guardedValue, (value) => AccessApprovalSettingsEnrolledService.fromMap((value as Map).cast<String, dynamic>())); });
+    enrolledServices =
+        registerOutput<List<AccessApprovalSettingsEnrolledService>>(
+          'enrolledServices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessApprovalSettingsEnrolledService.fromMap,
+            ),
+          ),
+        );
     invalidKeyVersion = registerOutput<bool>('invalidKeyVersion');
     this.name = registerOutput<String>('name');
-    notificationEmails = registerOutput<List<String>>('notificationEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationEmails = registerOutput<List<String>>(
+      'notificationEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String?>('project');
     projectId = registerOutput<String>('projectId');
   }
@@ -660,19 +689,37 @@ class AccessApprovalSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:projects/accessApprovalSettings:AccessApprovalSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:projects/accessApprovalSettings:AccessApprovalSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activeKeyVersion = registerOutput<String?>('activeKeyVersion');
-    ancestorHasActiveKeyVersion = registerOutput<bool>('ancestorHasActiveKeyVersion');
+    ancestorHasActiveKeyVersion = registerOutput<bool>(
+      'ancestorHasActiveKeyVersion',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enrolledAncestor = registerOutput<bool>('enrolledAncestor');
-    enrolledServices = registerOutput<List<AccessApprovalSettingsEnrolledService>>('enrolledServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessApprovalSettingsEnrolledService>(guardedValue, (value) => AccessApprovalSettingsEnrolledService.fromMap((value as Map).cast<String, dynamic>())); });
+    enrolledServices =
+        registerOutput<List<AccessApprovalSettingsEnrolledService>>(
+          'enrolledServices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessApprovalSettingsEnrolledService.fromMap,
+            ),
+          ),
+        );
     invalidKeyVersion = registerOutput<bool>('invalidKeyVersion');
     this.name = registerOutput<String>('name');
-    notificationEmails = registerOutput<List<String>>('notificationEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notificationEmails = registerOutput<List<String>>(
+      'notificationEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String?>('project');
     projectId = registerOutput<String>('projectId');
   }
@@ -687,13 +734,31 @@ class AccessApprovalSettings extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     activeKeyVersion = registerOutput<String?>('activeKeyVersion');
-    ancestorHasActiveKeyVersion = registerOutput<bool>('ancestorHasActiveKeyVersion');
+    ancestorHasActiveKeyVersion = registerOutput<bool>(
+      'ancestorHasActiveKeyVersion',
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enrolledAncestor = registerOutput<bool>('enrolledAncestor');
-    enrolledServices = registerOutput<List<AccessApprovalSettingsEnrolledService>>('enrolledServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessApprovalSettingsEnrolledService>(guardedValue, (value) => AccessApprovalSettingsEnrolledService.fromMap((value as Map).cast<String, dynamic>())); });
+    enrolledServices =
+        registerOutput<List<AccessApprovalSettingsEnrolledService>>(
+          'enrolledServices',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AccessApprovalSettingsEnrolledService.fromMap,
+            ),
+          ),
+        );
     invalidKeyVersion = registerOutput<bool>('invalidKeyVersion');
-    this.name = registerOutput<String>('name');
-    notificationEmails = registerOutput<List<String>>('notificationEmails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    notificationEmails = registerOutput<List<String>>(
+      'notificationEmails',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String?>('project');
     projectId = registerOutput<String>('projectId');
   }

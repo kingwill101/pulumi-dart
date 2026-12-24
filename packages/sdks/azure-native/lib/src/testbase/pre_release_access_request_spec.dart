@@ -2,39 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreReleaseAccessRequestSpec {
-  final pulumi.Input<String?>? city;
-  final pulumi.Input<String?>? companyWebsite;
-  final pulumi.Input<String?>? countryAndRegion;
-  final pulumi.Input<String?>? email;
-  final pulumi.Input<List<dynamic>?>? engagements;
-  final pulumi.Input<String?>? organizationName;
-  final pulumi.Input<String?>? stateOrProvince;
-  final pulumi.Input<String?>? streetAddress;
-  final pulumi.Input<String?>? zipCode;
-
-  /// Creates a new [PreReleaseAccessRequestSpec].
-  /// [city] Optional.
-  /// [companyWebsite] Optional.
-  /// [countryAndRegion] Optional.
-  /// [email] Optional.
-  /// [engagements] Optional.
-  /// [organizationName] Optional.
-  /// [stateOrProvince] Optional.
-  /// [streetAddress] Optional.
-  /// [zipCode] Optional.
-  const PreReleaseAccessRequestSpec({
-    this.city,
-    this.companyWebsite,
-    this.countryAndRegion,
-    this.email,
-    this.engagements,
-    this.organizationName,
-    this.stateOrProvince,
-    this.streetAddress,
-    this.zipCode,
-  });
-
+class const PreReleaseAccessRequestSpec({
+  final pulumi.Input<String?>? city,
+  final pulumi.Input<String?>? companyWebsite,
+  final pulumi.Input<String?>? countryAndRegion,
+  final pulumi.Input<String?>? email,
+  final pulumi.Input<List<dynamic>?>? engagements,
+  final pulumi.Input<String?>? organizationName,
+  final pulumi.Input<String?>? stateOrProvince,
+  final pulumi.Input<String?>? streetAddress,
+  final pulumi.Input<String?>? zipCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'city': ?city,
@@ -49,17 +27,35 @@ class PreReleaseAccessRequestSpec {
     };
   }
 
-  factory PreReleaseAccessRequestSpec.fromMap(Map<String, dynamic> map) {
-    return PreReleaseAccessRequestSpec(
-      city: (() { final guardedValue = map['city']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      companyWebsite: (() { final guardedValue = map['companyWebsite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      countryAndRegion: (() { final guardedValue = map['countryAndRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      engagements: (() { final guardedValue = map['engagements']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      organizationName: (() { final guardedValue = map['organizationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stateOrProvince: (() { final guardedValue = map['stateOrProvince']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress: (() { final guardedValue = map['streetAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zipCode: (() { final guardedValue = map['zipCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      city: pulumi.decodeOptionalInput(map['city'], pulumi.decodeString),
+      companyWebsite: pulumi.decodeOptionalInput(
+        map['companyWebsite'],
+        pulumi.decodeString,
+      ),
+      countryAndRegion: pulumi.decodeOptionalInput(
+        map['countryAndRegion'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      engagements: pulumi.decodeOptionalInput(
+        map['engagements'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      organizationName: pulumi.decodeOptionalInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      stateOrProvince: pulumi.decodeOptionalInput(
+        map['stateOrProvince'],
+        pulumi.decodeString,
+      ),
+      streetAddress: pulumi.decodeOptionalInput(
+        map['streetAddress'],
+        pulumi.decodeString,
+      ),
+      zipCode: pulumi.decodeOptionalInput(map['zipCode'], pulumi.decodeString),
     );
   }
 }

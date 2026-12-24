@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The override kind.
-enum OverrideKind implements pulumi.PulumiEnum<String> {
+enum OverrideKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePolicyEffect("policyEffect"),
   valueDefinitionVersion("definitionVersion");
 
-  const OverrideKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OverrideKind fromValue(String value) {
-    for (final item in OverrideKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OverrideKind value: $value');
-  }
+  static OverrideKind fromValue(String value) => switch (value) {
+    "policyEffect" => .valuePolicyEffect,
+    "definitionVersion" => .valueDefinitionVersion,
+    _ => throw ArgumentError('Unknown OverrideKind value: $value'),
+  };
 }

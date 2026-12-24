@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity_response.dart';
 import 'profile_args.dart';
 import 'profile_log_scrubbing_response.dart';
@@ -180,32 +181,46 @@ import 'system_data_response.dart';
 class Profile extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Key-Value pair representing additional properties for profiles.
   late final pulumi.Output<Map<String, String>> extendedProperties;
+
   /// The Id of the frontdoor.
   late final pulumi.Output<String> frontDoorId;
+
   /// The managed service identities assigned to this resource.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// Kind of the profile. Used by portal to differentiate traditional CDN profile and new AFD profile.
   late final pulumi.Output<String> kind;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Defines rules that scrub sensitive fields in the Azure Front Door profile logs.
   late final pulumi.Output<ProfileLogScrubbingResponse?> logScrubbing;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Send and receive timeout on forwarding request to the origin. When timeout is reached, the request fails and returns.
   late final pulumi.Output<int?> originResponseTimeoutSeconds;
+
   /// Provisioning status of the profile.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource status of the profile.
   late final pulumi.Output<String> resourceState;
+
   /// The pricing tier (defines Azure Front Door Standard or Premium or a CDN provider, feature list and rate) of the profile.
   late final pulumi.Output<SkuResponse> sku;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -218,25 +233,56 @@ class Profile extends pulumi.CustomResource {
     ProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cdn:Profile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cdn:Profile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    extendedProperties = registerOutput<Map<String, String>>('extendedProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    extendedProperties = registerOutput<Map<String, String>>(
+      'extendedProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     frontDoorId = registerOutput<String>('frontDoorId');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
-    logScrubbing = registerOutput<ProfileLogScrubbingResponse?>('logScrubbing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProfileLogScrubbingResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logScrubbing = registerOutput<ProfileLogScrubbingResponse?>(
+      'logScrubbing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProfileLogScrubbingResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    originResponseTimeoutSeconds = registerOutput<int?>('originResponseTimeoutSeconds');
+    originResponseTimeoutSeconds = registerOutput<int?>(
+      'originResponseTimeoutSeconds',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    sku = registerOutput<SkuResponse>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<SkuResponse>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -250,19 +296,50 @@ class Profile extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    extendedProperties = registerOutput<Map<String, String>>('extendedProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    extendedProperties = registerOutput<Map<String, String>>(
+      'extendedProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     frontDoorId = registerOutput<String>('frontDoorId');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     kind = registerOutput<String>('kind');
     location = registerOutput<String>('location');
-    logScrubbing = registerOutput<ProfileLogScrubbingResponse?>('logScrubbing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProfileLogScrubbingResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    originResponseTimeoutSeconds = registerOutput<int?>('originResponseTimeoutSeconds');
+    logScrubbing = registerOutput<ProfileLogScrubbingResponse?>(
+      'logScrubbing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProfileLogScrubbingResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    originResponseTimeoutSeconds = registerOutput<int?>(
+      'originResponseTimeoutSeconds',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceState = registerOutput<String>('resourceState');
-    sku = registerOutput<SkuResponse>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<SkuResponse>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEntitlementAdditionalNotificationTarget {
+class const GetEntitlementAdditionalNotificationTarget({
   /// Optional. Additional email addresses to be notified when a principal(requester) is granted access.
-  final pulumi.Input<List<String>> adminEmailRecipients;
+  required final pulumi.Input<List<String>> adminEmailRecipients,
+
   /// Optional. Additional email address to be notified about an eligible entitlement.
-  final pulumi.Input<List<String>> requesterEmailRecipients;
-
-  /// Creates a new [GetEntitlementAdditionalNotificationTarget].
-  /// [adminEmailRecipients] Optional. Additional email addresses to be notified when a principal(requester) is granted access.
-  /// [requesterEmailRecipients] Optional. Additional email address to be notified about an eligible entitlement.
-  const GetEntitlementAdditionalNotificationTarget({
-    required this.adminEmailRecipients,
-    required this.requesterEmailRecipients,
-  });
-
+  required final pulumi.Input<List<String>> requesterEmailRecipients,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminEmailRecipients': adminEmailRecipients,
@@ -23,10 +16,16 @@ class GetEntitlementAdditionalNotificationTarget {
     };
   }
 
-  factory GetEntitlementAdditionalNotificationTarget.fromMap(Map<String, dynamic> map) {
-    return GetEntitlementAdditionalNotificationTarget(
-      adminEmailRecipients: pulumi.Input.fromValue((map['adminEmailRecipients'] as List).cast<String>()),
-      requesterEmailRecipients: pulumi.Input.fromValue((map['requesterEmailRecipients'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminEmailRecipients: pulumi.decodeInput(
+        map['adminEmailRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      requesterEmailRecipients: pulumi.decodeInput(
+        map['requesterEmailRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

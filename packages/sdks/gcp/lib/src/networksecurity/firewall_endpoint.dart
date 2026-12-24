@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_endpoint_args.dart';
 import 'firewall_endpoint_endpoint_settings.dart';
 import 'firewall_endpoint_state.dart';
@@ -330,13 +331,16 @@ class FirewallEndpoint extends pulumi.CustomResource {
   /// endpoint. A network will only appear in this list after traffic routing is
   /// fully configured. Format: projects/{project}/global/networks/{name}.
   late final pulumi.Output<List<String>> associatedNetworks;
+
   /// Project to charge for the deployed firewall endpoint.
   /// This field is required for organization-scoped endpoints.
   /// For project-scoped endpoints, it is optional but must match the
   /// endpoint's project if specified.
   late final pulumi.Output<String> billingProjectId;
+
   /// Time the firewall endpoint was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -344,34 +348,46 @@ class FirewallEndpoint extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Settings for the endpoint.
   /// Structure is documented below.
   late final pulumi.Output<FirewallEndpointEndpointSettings> endpointSettings;
+
   /// A map of key/value label pairs to assign to the resource.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location (zone) of the firewall endpoint.
   late final pulumi.Output<String> location;
+
   /// The name of the firewall endpoint resource.
   late final pulumi.Output<String> name;
+
   /// The name of the parent this firewall endpoint belongs to.
   /// Format: `organizations/{organization_id}` or `projects/{project_id}`.
   late final pulumi.Output<String> parent;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Whether reconciling is in progress, recommended per https://google.aip.dev/128.
   late final pulumi.Output<bool> reconciling;
+
   /// Server-defined URL of this resource.
   late final pulumi.Output<String> selfLink;
+
   /// The current state of the endpoint.
   late final pulumi.Output<String> state;
+
   /// Time the firewall endpoint was updated in UTC.
   late final pulumi.Output<String> updateTime;
+
   /// Settings for WildFire analysis on the firewall endpoint.
   /// Structure is documented below.
   late final pulumi.Output<FirewallEndpointWildfireSettings> wildfireSettings;
@@ -385,28 +401,66 @@ class FirewallEndpoint extends pulumi.CustomResource {
     FirewallEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/firewallEndpoint:FirewallEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    associatedNetworks = registerOutput<List<String>>('associatedNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:networksecurity/firewallEndpoint:FirewallEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    associatedNetworks = registerOutput<List<String>>(
+      'associatedNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     billingProjectId = registerOutput<String>('billingProjectId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    endpointSettings = registerOutput<FirewallEndpointEndpointSettings>('endpointSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallEndpointEndpointSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    endpointSettings = registerOutput<FirewallEndpointEndpointSettings>(
+      'endpointSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallEndpointEndpointSettings.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     selfLink = registerOutput<String>('selfLink');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    wildfireSettings = registerOutput<FirewallEndpointWildfireSettings>('wildfireSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallEndpointWildfireSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    wildfireSettings = registerOutput<FirewallEndpointWildfireSettings>(
+      'wildfireSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallEndpointWildfireSettings.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [FirewallEndpoint] resource's state with the given [name] and [id].
@@ -428,27 +482,65 @@ class FirewallEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networksecurity/firewallEndpoint:FirewallEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associatedNetworks = registerOutput<List<String>>('associatedNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:networksecurity/firewallEndpoint:FirewallEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associatedNetworks = registerOutput<List<String>>(
+      'associatedNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     billingProjectId = registerOutput<String>('billingProjectId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    endpointSettings = registerOutput<FirewallEndpointEndpointSettings>('endpointSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallEndpointEndpointSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    endpointSettings = registerOutput<FirewallEndpointEndpointSettings>(
+      'endpointSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallEndpointEndpointSettings.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     selfLink = registerOutput<String>('selfLink');
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    wildfireSettings = registerOutput<FirewallEndpointWildfireSettings>('wildfireSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallEndpointWildfireSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    wildfireSettings = registerOutput<FirewallEndpointWildfireSettings>(
+      'wildfireSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallEndpointWildfireSettings.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FirewallEndpoint] resource.
@@ -458,24 +550,62 @@ class FirewallEndpoint extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    associatedNetworks = registerOutput<List<String>>('associatedNetworks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedNetworks = registerOutput<List<String>>(
+      'associatedNetworks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     billingProjectId = registerOutput<String>('billingProjectId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    endpointSettings = registerOutput<FirewallEndpointEndpointSettings>('endpointSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallEndpointEndpointSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    endpointSettings = registerOutput<FirewallEndpointEndpointSettings>(
+      'endpointSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallEndpointEndpointSettings.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
     selfLink = registerOutput<String>('selfLink');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
-    wildfireSettings = registerOutput<FirewallEndpointWildfireSettings>('wildfireSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallEndpointWildfireSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    wildfireSettings = registerOutput<FirewallEndpointWildfireSettings>(
+      'wildfireSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallEndpointWildfireSettings.fromMap,
+      ),
+    );
   }
 }

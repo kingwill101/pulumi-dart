@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_rule_args.dart';
 import 'get_access_rule_result.dart';
 import 'get_access_rules_args.dart';
@@ -1142,11 +1143,13 @@ pulumi.Output<GetAccessRuleResult> getAccessRuleOutput(
   GetAccessRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccessRule:getAccessRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccessRule:getAccessRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -1338,11 +1341,13 @@ pulumi.Output<GetAccessRulesInvokeResult> getAccessRulesOutput(
   GetAccessRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccessRules:getAccessRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccessRules:getAccessRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -1511,11 +1516,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -1640,7 +1647,8 @@ pulumi.Output<GetAccountResult> getAccountOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_account_api_token_permission_groups_get_account_api_token_permission_groups_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccountApiTokenPermissionGroupsResult> getAccountApiTokenPermissionGroups(
+Future<GetAccountApiTokenPermissionGroupsResult>
+getAccountApiTokenPermissionGroups(
   GetAccountApiTokenPermissionGroupsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1653,15 +1661,18 @@ Future<GetAccountApiTokenPermissionGroupsResult> getAccountApiTokenPermissionGro
   return GetAccountApiTokenPermissionGroupsResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountApiTokenPermissionGroupsResult> getAccountApiTokenPermissionGroupsOutput(
+pulumi.Output<GetAccountApiTokenPermissionGroupsResult>
+getAccountApiTokenPermissionGroupsOutput(
   GetAccountApiTokenPermissionGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountApiTokenPermissionGroups:getAccountApiTokenPermissionGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountApiTokenPermissionGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountApiTokenPermissionGroups:getAccountApiTokenPermissionGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountApiTokenPermissionGroupsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -1786,7 +1797,8 @@ pulumi.Output<GetAccountApiTokenPermissionGroupsResult> getAccountApiTokenPermis
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_account_api_token_permission_groups_list_get_account_api_token_permission_groups_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccountApiTokenPermissionGroupsListInvokeResult> getAccountApiTokenPermissionGroupsList(
+Future<GetAccountApiTokenPermissionGroupsListInvokeResult>
+getAccountApiTokenPermissionGroupsList(
   GetAccountApiTokenPermissionGroupsListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1799,15 +1811,18 @@ Future<GetAccountApiTokenPermissionGroupsListInvokeResult> getAccountApiTokenPer
   return GetAccountApiTokenPermissionGroupsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountApiTokenPermissionGroupsListInvokeResult> getAccountApiTokenPermissionGroupsListOutput(
+pulumi.Output<GetAccountApiTokenPermissionGroupsListInvokeResult>
+getAccountApiTokenPermissionGroupsListOutput(
   GetAccountApiTokenPermissionGroupsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountApiTokenPermissionGroupsList:getAccountApiTokenPermissionGroupsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountApiTokenPermissionGroupsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountApiTokenPermissionGroupsList:getAccountApiTokenPermissionGroupsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountApiTokenPermissionGroupsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -1935,11 +1950,13 @@ pulumi.Output<GetAccountDnsSettingsResult> getAccountDnsSettingsOutput(
   GetAccountDnsSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountDnsSettings:getAccountDnsSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountDnsSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountDnsSettings:getAccountDnsSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountDnsSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -2057,7 +2074,8 @@ pulumi.Output<GetAccountDnsSettingsResult> getAccountDnsSettingsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_account_dns_settings_internal_view_get_account_dns_settings_internal_view_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccountDnsSettingsInternalViewResult> getAccountDnsSettingsInternalView(
+Future<GetAccountDnsSettingsInternalViewResult>
+getAccountDnsSettingsInternalView(
   GetAccountDnsSettingsInternalViewArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2070,15 +2088,18 @@ Future<GetAccountDnsSettingsInternalViewResult> getAccountDnsSettingsInternalVie
   return GetAccountDnsSettingsInternalViewResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountDnsSettingsInternalViewResult> getAccountDnsSettingsInternalViewOutput(
+pulumi.Output<GetAccountDnsSettingsInternalViewResult>
+getAccountDnsSettingsInternalViewOutput(
   GetAccountDnsSettingsInternalViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountDnsSettingsInternalView:getAccountDnsSettingsInternalView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountDnsSettingsInternalViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountDnsSettingsInternalView:getAccountDnsSettingsInternalView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountDnsSettingsInternalViewResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -2253,7 +2274,8 @@ pulumi.Output<GetAccountDnsSettingsInternalViewResult> getAccountDnsSettingsInte
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_account_dns_settings_internal_views_get_account_dns_settings_internal_views_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccountDnsSettingsInternalViewsInvokeResult> getAccountDnsSettingsInternalViews(
+Future<GetAccountDnsSettingsInternalViewsInvokeResult>
+getAccountDnsSettingsInternalViews(
   GetAccountDnsSettingsInternalViewsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2266,15 +2288,18 @@ Future<GetAccountDnsSettingsInternalViewsInvokeResult> getAccountDnsSettingsInte
   return GetAccountDnsSettingsInternalViewsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountDnsSettingsInternalViewsInvokeResult> getAccountDnsSettingsInternalViewsOutput(
+pulumi.Output<GetAccountDnsSettingsInternalViewsInvokeResult>
+getAccountDnsSettingsInternalViewsOutput(
   GetAccountDnsSettingsInternalViewsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountDnsSettingsInternalViews:getAccountDnsSettingsInternalViews',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountDnsSettingsInternalViewsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountDnsSettingsInternalViews:getAccountDnsSettingsInternalViews',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountDnsSettingsInternalViewsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -2410,11 +2435,13 @@ pulumi.Output<GetAccountMemberResult> getAccountMemberOutput(
   GetAccountMemberArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountMember:getAccountMember',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountMemberResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountMember:getAccountMember',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountMemberResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -2564,11 +2591,13 @@ pulumi.Output<GetAccountMembersInvokeResult> getAccountMembersOutput(
   GetAccountMembersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountMembers:getAccountMembers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountMembersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountMembers:getAccountMembers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountMembersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -2744,11 +2773,13 @@ pulumi.Output<GetAccountPermissionGroupResult> getAccountPermissionGroupOutput(
   GetAccountPermissionGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountPermissionGroup:getAccountPermissionGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountPermissionGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountPermissionGroup:getAccountPermissionGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountPermissionGroupResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -2934,15 +2965,18 @@ Future<GetAccountPermissionGroupsInvokeResult> getAccountPermissionGroups(
   return GetAccountPermissionGroupsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountPermissionGroupsInvokeResult> getAccountPermissionGroupsOutput(
+pulumi.Output<GetAccountPermissionGroupsInvokeResult>
+getAccountPermissionGroupsOutput(
   GetAccountPermissionGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountPermissionGroups:getAccountPermissionGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountPermissionGroupsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountPermissionGroups:getAccountPermissionGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountPermissionGroupsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -3078,11 +3112,13 @@ pulumi.Output<GetAccountRoleResult> getAccountRoleOutput(
   GetAccountRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountRole:getAccountRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountRole:getAccountRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountRoleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -3211,11 +3247,13 @@ pulumi.Output<GetAccountRolesInvokeResult> getAccountRolesOutput(
   GetAccountRolesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountRoles:getAccountRoles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountRolesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountRoles:getAccountRoles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountRolesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -3350,11 +3388,13 @@ pulumi.Output<GetAccountSubscriptionResult> getAccountSubscriptionOutput(
   GetAccountSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountSubscription:getAccountSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountSubscription:getAccountSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountSubscriptionResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -3489,11 +3529,13 @@ pulumi.Output<GetAccountTokenResult> getAccountTokenOutput(
   GetAccountTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountToken:getAccountToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountToken:getAccountToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountTokenResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -3628,11 +3670,13 @@ pulumi.Output<GetAccountTokensInvokeResult> getAccountTokensOutput(
   GetAccountTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccountTokens:getAccountTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountTokensInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccountTokens:getAccountTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountTokensInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -3762,11 +3806,13 @@ pulumi.Output<GetAccountsInvokeResult> getAccountsOutput(
   GetAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAccounts:getAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAccounts:getAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -3901,11 +3947,13 @@ pulumi.Output<GetAddressMapResult> getAddressMapOutput(
   GetAddressMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAddressMap:getAddressMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAddressMap:getAddressMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressMapResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4033,11 +4081,13 @@ pulumi.Output<GetAddressMapsInvokeResult> getAddressMapsOutput(
   GetAddressMapsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAddressMaps:getAddressMaps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAddressMapsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAddressMaps:getAddressMaps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAddressMapsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4175,11 +4225,13 @@ pulumi.Output<GetAiGatewayResult> getAiGatewayOutput(
   GetAiGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiGateway:getAiGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiGateway:getAiGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiGatewayResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4320,15 +4372,18 @@ Future<GetAiGatewayDynamicRoutingResult> getAiGatewayDynamicRouting(
   return GetAiGatewayDynamicRoutingResult.fromMap(result);
 }
 
-pulumi.Output<GetAiGatewayDynamicRoutingResult> getAiGatewayDynamicRoutingOutput(
+pulumi.Output<GetAiGatewayDynamicRoutingResult>
+getAiGatewayDynamicRoutingOutput(
   GetAiGatewayDynamicRoutingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiGatewayDynamicRouting:getAiGatewayDynamicRouting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiGatewayDynamicRoutingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiGatewayDynamicRouting:getAiGatewayDynamicRouting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiGatewayDynamicRoutingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4466,11 +4521,13 @@ pulumi.Output<GetAiGatewaysInvokeResult> getAiGatewaysOutput(
   GetAiGatewaysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiGateways:getAiGateways',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiGatewaysInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiGateways:getAiGateways',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiGatewaysInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4499,11 +4556,13 @@ pulumi.Output<GetAiSearchInstanceResult> getAiSearchInstanceOutput(
   GetAiSearchInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSearchInstance:getAiSearchInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSearchInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSearchInstance:getAiSearchInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSearchInstanceResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4532,11 +4591,13 @@ pulumi.Output<GetAiSearchInstancesInvokeResult> getAiSearchInstancesOutput(
   GetAiSearchInstancesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSearchInstances:getAiSearchInstances',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSearchInstancesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSearchInstances:getAiSearchInstances',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSearchInstancesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4565,11 +4626,13 @@ pulumi.Output<GetAiSearchNamespaceResult> getAiSearchNamespaceOutput(
   GetAiSearchNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSearchNamespace:getAiSearchNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSearchNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSearchNamespace:getAiSearchNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSearchNamespaceResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4598,11 +4661,13 @@ pulumi.Output<GetAiSearchNamespacesInvokeResult> getAiSearchNamespacesOutput(
   GetAiSearchNamespacesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSearchNamespacesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSearchNamespaces:getAiSearchNamespaces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSearchNamespacesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4631,11 +4696,13 @@ pulumi.Output<GetAiSearchTokenResult> getAiSearchTokenOutput(
   GetAiSearchTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSearchToken:getAiSearchToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSearchTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSearchToken:getAiSearchToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSearchTokenResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -4664,11 +4731,13 @@ pulumi.Output<GetAiSearchTokensInvokeResult> getAiSearchTokensOutput(
   GetAiSearchTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSearchTokens:getAiSearchTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSearchTokensInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSearchTokens:getAiSearchTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSearchTokensInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -4791,11 +4860,13 @@ pulumi.Output<GetAiSecurityResult> getAiSecurityOutput(
   GetAiSecurityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSecurity:getAiSecurity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSecurityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSecurity:getAiSecurity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSecurityResult.fromMap);
 }
 
 /// ## Example Usage
@@ -4918,11 +4989,13 @@ pulumi.Output<GetAiSecurityCustomTopicsResult> getAiSecurityCustomTopicsOutput(
   GetAiSecurityCustomTopicsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAiSecurityCustomTopics:getAiSecurityCustomTopics',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAiSecurityCustomTopicsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAiSecurityCustomTopics:getAiSecurityCustomTopics',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAiSecurityCustomTopicsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -5059,11 +5132,13 @@ pulumi.Output<GetApiShieldResult> getApiShieldOutput(
   GetApiShieldArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShield:getApiShield',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShield:getApiShield',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -5244,7 +5319,8 @@ pulumi.Output<GetApiShieldResult> getApiShieldOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_api_shield_discovery_operations_get_api_shield_discovery_operations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApiShieldDiscoveryOperationsInvokeResult> getApiShieldDiscoveryOperations(
+Future<GetApiShieldDiscoveryOperationsInvokeResult>
+getApiShieldDiscoveryOperations(
   GetApiShieldDiscoveryOperationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5257,15 +5333,18 @@ Future<GetApiShieldDiscoveryOperationsInvokeResult> getApiShieldDiscoveryOperati
   return GetApiShieldDiscoveryOperationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetApiShieldDiscoveryOperationsInvokeResult> getApiShieldDiscoveryOperationsOutput(
+pulumi.Output<GetApiShieldDiscoveryOperationsInvokeResult>
+getApiShieldDiscoveryOperationsOutput(
   GetApiShieldDiscoveryOperationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldDiscoveryOperations:getApiShieldDiscoveryOperations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldDiscoveryOperationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldDiscoveryOperations:getApiShieldDiscoveryOperations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldDiscoveryOperationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -5422,11 +5501,13 @@ pulumi.Output<GetApiShieldOperationResult> getApiShieldOperationOutput(
   GetApiShieldOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldOperation:getApiShieldOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldOperation:getApiShieldOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldOperationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -5546,7 +5627,8 @@ pulumi.Output<GetApiShieldOperationResult> getApiShieldOperationOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_api_shield_operation_schema_validation_settings_get_api_shield_operation_schema_validation_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApiShieldOperationSchemaValidationSettingsResult> getApiShieldOperationSchemaValidationSettings(
+Future<GetApiShieldOperationSchemaValidationSettingsResult>
+getApiShieldOperationSchemaValidationSettings(
   GetApiShieldOperationSchemaValidationSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -5559,15 +5641,18 @@ Future<GetApiShieldOperationSchemaValidationSettingsResult> getApiShieldOperatio
   return GetApiShieldOperationSchemaValidationSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetApiShieldOperationSchemaValidationSettingsResult> getApiShieldOperationSchemaValidationSettingsOutput(
+pulumi.Output<GetApiShieldOperationSchemaValidationSettingsResult>
+getApiShieldOperationSchemaValidationSettingsOutput(
   GetApiShieldOperationSchemaValidationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldOperationSchemaValidationSettings:getApiShieldOperationSchemaValidationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldOperationSchemaValidationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldOperationSchemaValidationSettings:getApiShieldOperationSchemaValidationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldOperationSchemaValidationSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -5757,11 +5842,13 @@ pulumi.Output<GetApiShieldOperationsInvokeResult> getApiShieldOperationsOutput(
   GetApiShieldOperationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldOperations:getApiShieldOperations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldOperationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldOperations:getApiShieldOperations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldOperationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -5905,11 +5992,13 @@ pulumi.Output<GetApiShieldSchemaResult> getApiShieldSchemaOutput(
   GetApiShieldSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldSchema:getApiShieldSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldSchema:getApiShieldSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldSchemaResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -6022,7 +6111,8 @@ pulumi.Output<GetApiShieldSchemaResult> getApiShieldSchemaOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_api_shield_schema_validation_settings_get_api_shield_schema_validation_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApiShieldSchemaValidationSettingsResult> getApiShieldSchemaValidationSettings(
+Future<GetApiShieldSchemaValidationSettingsResult>
+getApiShieldSchemaValidationSettings(
   GetApiShieldSchemaValidationSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6035,15 +6125,18 @@ Future<GetApiShieldSchemaValidationSettingsResult> getApiShieldSchemaValidationS
   return GetApiShieldSchemaValidationSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetApiShieldSchemaValidationSettingsResult> getApiShieldSchemaValidationSettingsOutput(
+pulumi.Output<GetApiShieldSchemaValidationSettingsResult>
+getApiShieldSchemaValidationSettingsOutput(
   GetApiShieldSchemaValidationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldSchemaValidationSettings:getApiShieldSchemaValidationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldSchemaValidationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldSchemaValidationSettings:getApiShieldSchemaValidationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldSchemaValidationSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -6180,11 +6273,13 @@ pulumi.Output<GetApiShieldSchemasInvokeResult> getApiShieldSchemasOutput(
   GetApiShieldSchemasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiShieldSchemas:getApiShieldSchemas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiShieldSchemasInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiShieldSchemas:getApiShieldSchemas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiShieldSchemasInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -6312,11 +6407,13 @@ pulumi.Output<GetApiTokenResult> getApiTokenOutput(
   GetApiTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiToken:getApiToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiToken:getApiToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiTokenResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -6434,7 +6531,8 @@ pulumi.Output<GetApiTokenResult> getApiTokenOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_api_token_permission_groups_list_get_api_token_permission_groups_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApiTokenPermissionGroupsListInvokeResult> getApiTokenPermissionGroupsList(
+Future<GetApiTokenPermissionGroupsListInvokeResult>
+getApiTokenPermissionGroupsList(
   GetApiTokenPermissionGroupsListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -6447,15 +6545,18 @@ Future<GetApiTokenPermissionGroupsListInvokeResult> getApiTokenPermissionGroupsL
   return GetApiTokenPermissionGroupsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetApiTokenPermissionGroupsListInvokeResult> getApiTokenPermissionGroupsListOutput(
+pulumi.Output<GetApiTokenPermissionGroupsListInvokeResult>
+getApiTokenPermissionGroupsListOutput(
   GetApiTokenPermissionGroupsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiTokenPermissionGroupsList:getApiTokenPermissionGroupsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiTokenPermissionGroupsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiTokenPermissionGroupsList:getApiTokenPermissionGroupsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiTokenPermissionGroupsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -6583,11 +6684,13 @@ pulumi.Output<GetApiTokensInvokeResult> getApiTokensOutput(
   GetApiTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getApiTokens:getApiTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApiTokensInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getApiTokens:getApiTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApiTokensInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -6721,11 +6824,13 @@ pulumi.Output<GetArgoSmartRoutingResult> getArgoSmartRoutingOutput(
   GetArgoSmartRoutingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getArgoSmartRouting:getArgoSmartRouting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArgoSmartRoutingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getArgoSmartRouting:getArgoSmartRouting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArgoSmartRoutingResult.fromMap);
 }
 
 /// ## Example Usage
@@ -6848,11 +6953,13 @@ pulumi.Output<GetArgoTieredCachingResult> getArgoTieredCachingOutput(
   GetArgoTieredCachingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getArgoTieredCaching:getArgoTieredCaching',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArgoTieredCachingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getArgoTieredCaching:getArgoTieredCaching',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArgoTieredCachingResult.fromMap);
 }
 
 /// ## Example Usage
@@ -6978,15 +7085,18 @@ Future<GetAuthenticatedOriginPullsResult> getAuthenticatedOriginPulls(
   return GetAuthenticatedOriginPullsResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthenticatedOriginPullsResult> getAuthenticatedOriginPullsOutput(
+pulumi.Output<GetAuthenticatedOriginPullsResult>
+getAuthenticatedOriginPullsOutput(
   GetAuthenticatedOriginPullsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAuthenticatedOriginPulls:getAuthenticatedOriginPulls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticatedOriginPullsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAuthenticatedOriginPulls:getAuthenticatedOriginPulls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticatedOriginPullsResult.fromMap);
 }
 
 /// ## Example Usage
@@ -7099,7 +7209,8 @@ pulumi.Output<GetAuthenticatedOriginPullsResult> getAuthenticatedOriginPullsOutp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_authenticated_origin_pulls_certificate_get_authenticated_origin_pulls_certificate_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAuthenticatedOriginPullsCertificateResult> getAuthenticatedOriginPullsCertificate(
+Future<GetAuthenticatedOriginPullsCertificateResult>
+getAuthenticatedOriginPullsCertificate(
   GetAuthenticatedOriginPullsCertificateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7112,15 +7223,18 @@ Future<GetAuthenticatedOriginPullsCertificateResult> getAuthenticatedOriginPulls
   return GetAuthenticatedOriginPullsCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthenticatedOriginPullsCertificateResult> getAuthenticatedOriginPullsCertificateOutput(
+pulumi.Output<GetAuthenticatedOriginPullsCertificateResult>
+getAuthenticatedOriginPullsCertificateOutput(
   GetAuthenticatedOriginPullsCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAuthenticatedOriginPullsCertificate:getAuthenticatedOriginPullsCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticatedOriginPullsCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAuthenticatedOriginPullsCertificate:getAuthenticatedOriginPullsCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticatedOriginPullsCertificateResult.fromMap);
 }
 
 /// ## Example Usage
@@ -7226,7 +7340,8 @@ pulumi.Output<GetAuthenticatedOriginPullsCertificateResult> getAuthenticatedOrig
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_authenticated_origin_pulls_certificates_get_authenticated_origin_pulls_certificates_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAuthenticatedOriginPullsCertificatesInvokeResult> getAuthenticatedOriginPullsCertificates(
+Future<GetAuthenticatedOriginPullsCertificatesInvokeResult>
+getAuthenticatedOriginPullsCertificates(
   GetAuthenticatedOriginPullsCertificatesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7239,15 +7354,18 @@ Future<GetAuthenticatedOriginPullsCertificatesInvokeResult> getAuthenticatedOrig
   return GetAuthenticatedOriginPullsCertificatesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthenticatedOriginPullsCertificatesInvokeResult> getAuthenticatedOriginPullsCertificatesOutput(
+pulumi.Output<GetAuthenticatedOriginPullsCertificatesInvokeResult>
+getAuthenticatedOriginPullsCertificatesOutput(
   GetAuthenticatedOriginPullsCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAuthenticatedOriginPullsCertificates:getAuthenticatedOriginPullsCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticatedOriginPullsCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAuthenticatedOriginPullsCertificates:getAuthenticatedOriginPullsCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticatedOriginPullsCertificatesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -7360,7 +7478,8 @@ pulumi.Output<GetAuthenticatedOriginPullsCertificatesInvokeResult> getAuthentica
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_authenticated_origin_pulls_hostname_certificate_get_authenticated_origin_pulls_hostname_certificate_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAuthenticatedOriginPullsHostnameCertificateResult> getAuthenticatedOriginPullsHostnameCertificate(
+Future<GetAuthenticatedOriginPullsHostnameCertificateResult>
+getAuthenticatedOriginPullsHostnameCertificate(
   GetAuthenticatedOriginPullsHostnameCertificateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7373,15 +7492,18 @@ Future<GetAuthenticatedOriginPullsHostnameCertificateResult> getAuthenticatedOri
   return GetAuthenticatedOriginPullsHostnameCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthenticatedOriginPullsHostnameCertificateResult> getAuthenticatedOriginPullsHostnameCertificateOutput(
+pulumi.Output<GetAuthenticatedOriginPullsHostnameCertificateResult>
+getAuthenticatedOriginPullsHostnameCertificateOutput(
   GetAuthenticatedOriginPullsHostnameCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAuthenticatedOriginPullsHostnameCertificate:getAuthenticatedOriginPullsHostnameCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticatedOriginPullsHostnameCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAuthenticatedOriginPullsHostnameCertificate:getAuthenticatedOriginPullsHostnameCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticatedOriginPullsHostnameCertificateResult.fromMap);
 }
 
 /// ## Example Usage
@@ -7487,7 +7609,8 @@ pulumi.Output<GetAuthenticatedOriginPullsHostnameCertificateResult> getAuthentic
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_authenticated_origin_pulls_hostname_certificates_get_authenticated_origin_pulls_hostname_certificates_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult> getAuthenticatedOriginPullsHostnameCertificates(
+Future<GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult>
+getAuthenticatedOriginPullsHostnameCertificates(
   GetAuthenticatedOriginPullsHostnameCertificatesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7497,18 +7620,25 @@ Future<GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult> getAuthentic
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult.fromMap(result);
+  return GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult> getAuthenticatedOriginPullsHostnameCertificatesOutput(
+pulumi.Output<GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult>
+getAuthenticatedOriginPullsHostnameCertificatesOutput(
   GetAuthenticatedOriginPullsHostnameCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAuthenticatedOriginPullsHostnameCertificates:getAuthenticatedOriginPullsHostnameCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAuthenticatedOriginPullsHostnameCertificates:getAuthenticatedOriginPullsHostnameCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult.fromMap,
+      );
 }
 
 /// Accepted Permissions
@@ -7619,7 +7749,8 @@ pulumi.Output<GetAuthenticatedOriginPullsHostnameCertificatesInvokeResult> getAu
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_authenticated_origin_pulls_settings_get_authenticated_origin_pulls_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAuthenticatedOriginPullsSettingsResult> getAuthenticatedOriginPullsSettings(
+Future<GetAuthenticatedOriginPullsSettingsResult>
+getAuthenticatedOriginPullsSettings(
   GetAuthenticatedOriginPullsSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7632,15 +7763,18 @@ Future<GetAuthenticatedOriginPullsSettingsResult> getAuthenticatedOriginPullsSet
   return GetAuthenticatedOriginPullsSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetAuthenticatedOriginPullsSettingsResult> getAuthenticatedOriginPullsSettingsOutput(
+pulumi.Output<GetAuthenticatedOriginPullsSettingsResult>
+getAuthenticatedOriginPullsSettingsOutput(
   GetAuthenticatedOriginPullsSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getAuthenticatedOriginPullsSettings:getAuthenticatedOriginPullsSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticatedOriginPullsSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getAuthenticatedOriginPullsSettings:getAuthenticatedOriginPullsSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticatedOriginPullsSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -7768,11 +7902,13 @@ pulumi.Output<GetBotManagementResult> getBotManagementOutput(
   GetBotManagementArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getBotManagement:getBotManagement',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotManagementResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getBotManagement:getBotManagement',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotManagementResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -7900,11 +8036,13 @@ pulumi.Output<GetBotnetFeedConfigAsnResult> getBotnetFeedConfigAsnOutput(
   GetBotnetFeedConfigAsnArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getBotnetFeedConfigAsn:getBotnetFeedConfigAsn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotnetFeedConfigAsnResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getBotnetFeedConfigAsn:getBotnetFeedConfigAsn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotnetFeedConfigAsnResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8043,11 +8181,13 @@ pulumi.Output<GetByoIpPrefixResult> getByoIpPrefixOutput(
   GetByoIpPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getByoIpPrefix:getByoIpPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetByoIpPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getByoIpPrefix:getByoIpPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetByoIpPrefixResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8179,11 +8319,13 @@ pulumi.Output<GetByoIpPrefixesInvokeResult> getByoIpPrefixesOutput(
   GetByoIpPrefixesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getByoIpPrefixes:getByoIpPrefixes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetByoIpPrefixesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getByoIpPrefixes:getByoIpPrefixes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetByoIpPrefixesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8321,11 +8463,13 @@ pulumi.Output<GetCallsSfuAppResult> getCallsSfuAppOutput(
   GetCallsSfuAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCallsSfuApp:getCallsSfuApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCallsSfuAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCallsSfuApp:getCallsSfuApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCallsSfuAppResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8456,11 +8600,13 @@ pulumi.Output<GetCallsSfuAppsInvokeResult> getCallsSfuAppsOutput(
   GetCallsSfuAppsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCallsSfuApps:getCallsSfuApps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCallsSfuAppsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCallsSfuApps:getCallsSfuApps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCallsSfuAppsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8598,11 +8744,13 @@ pulumi.Output<GetCallsTurnAppResult> getCallsTurnAppOutput(
   GetCallsTurnAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCallsTurnApp:getCallsTurnApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCallsTurnAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCallsTurnApp:getCallsTurnApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCallsTurnAppResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8733,11 +8881,13 @@ pulumi.Output<GetCallsTurnAppsInvokeResult> getCallsTurnAppsOutput(
   GetCallsTurnAppsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCallsTurnApps:getCallsTurnApps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCallsTurnAppsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCallsTurnApps:getCallsTurnApps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCallsTurnAppsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -8855,7 +9005,8 @@ pulumi.Output<GetCallsTurnAppsInvokeResult> getCallsTurnAppsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_certificate_authorities_hostname_associations_get_certificate_authorities_hostname_associations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCertificateAuthoritiesHostnameAssociationsResult> getCertificateAuthoritiesHostnameAssociations(
+Future<GetCertificateAuthoritiesHostnameAssociationsResult>
+getCertificateAuthoritiesHostnameAssociations(
   GetCertificateAuthoritiesHostnameAssociationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -8868,15 +9019,18 @@ Future<GetCertificateAuthoritiesHostnameAssociationsResult> getCertificateAuthor
   return GetCertificateAuthoritiesHostnameAssociationsResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateAuthoritiesHostnameAssociationsResult> getCertificateAuthoritiesHostnameAssociationsOutput(
+pulumi.Output<GetCertificateAuthoritiesHostnameAssociationsResult>
+getCertificateAuthoritiesHostnameAssociationsOutput(
   GetCertificateAuthoritiesHostnameAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCertificateAuthoritiesHostnameAssociations:getCertificateAuthoritiesHostnameAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateAuthoritiesHostnameAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCertificateAuthoritiesHostnameAssociations:getCertificateAuthoritiesHostnameAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateAuthoritiesHostnameAssociationsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9011,11 +9165,13 @@ pulumi.Output<GetCertificatePackResult> getCertificatePackOutput(
   GetCertificatePackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCertificatePack:getCertificatePack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificatePackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCertificatePack:getCertificatePack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificatePackResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9157,11 +9313,13 @@ pulumi.Output<GetCertificatePacksInvokeResult> getCertificatePacksOutput(
   GetCertificatePacksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCertificatePacks:getCertificatePacks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificatePacksInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCertificatePacks:getCertificatePacks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificatePacksInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9296,11 +9454,13 @@ pulumi.Output<GetClientCertificateResult> getClientCertificateOutput(
   GetClientCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getClientCertificate:getClientCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getClientCertificate:getClientCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientCertificateResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9449,11 +9609,13 @@ pulumi.Output<GetClientCertificatesInvokeResult> getClientCertificatesOutput(
   GetClientCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getClientCertificates:getClientCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getClientCertificates:getClientCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientCertificatesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9581,11 +9743,13 @@ pulumi.Output<GetCloudConnectorRulesResult> getCloudConnectorRulesOutput(
   GetCloudConnectorRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCloudConnectorRules:getCloudConnectorRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudConnectorRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCloudConnectorRules:getCloudConnectorRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudConnectorRulesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9720,11 +9884,13 @@ pulumi.Output<GetCloudforceOneRequestResult> getCloudforceOneRequestOutput(
   GetCloudforceOneRequestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCloudforceOneRequest:getCloudforceOneRequest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudforceOneRequestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCloudforceOneRequest:getCloudforceOneRequest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudforceOneRequestResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -9862,15 +10028,18 @@ Future<GetCloudforceOneRequestAssetResult> getCloudforceOneRequestAsset(
   return GetCloudforceOneRequestAssetResult.fromMap(result);
 }
 
-pulumi.Output<GetCloudforceOneRequestAssetResult> getCloudforceOneRequestAssetOutput(
+pulumi.Output<GetCloudforceOneRequestAssetResult>
+getCloudforceOneRequestAssetOutput(
   GetCloudforceOneRequestAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCloudforceOneRequestAsset:getCloudforceOneRequestAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudforceOneRequestAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCloudforceOneRequestAsset:getCloudforceOneRequestAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudforceOneRequestAssetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10042,15 +10211,18 @@ Future<GetCloudforceOneRequestMessageResult> getCloudforceOneRequestMessage(
   return GetCloudforceOneRequestMessageResult.fromMap(result);
 }
 
-pulumi.Output<GetCloudforceOneRequestMessageResult> getCloudforceOneRequestMessageOutput(
+pulumi.Output<GetCloudforceOneRequestMessageResult>
+getCloudforceOneRequestMessageOutput(
   GetCloudforceOneRequestMessageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCloudforceOneRequestMessage:getCloudforceOneRequestMessage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudforceOneRequestMessageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCloudforceOneRequestMessage:getCloudforceOneRequestMessage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudforceOneRequestMessageResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10181,15 +10353,18 @@ Future<GetCloudforceOneRequestPriorityResult> getCloudforceOneRequestPriority(
   return GetCloudforceOneRequestPriorityResult.fromMap(result);
 }
 
-pulumi.Output<GetCloudforceOneRequestPriorityResult> getCloudforceOneRequestPriorityOutput(
+pulumi.Output<GetCloudforceOneRequestPriorityResult>
+getCloudforceOneRequestPriorityOutput(
   GetCloudforceOneRequestPriorityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCloudforceOneRequestPriority:getCloudforceOneRequestPriority',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudforceOneRequestPriorityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCloudforceOneRequestPriority:getCloudforceOneRequestPriority',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudforceOneRequestPriorityResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10382,15 +10557,18 @@ Future<GetCloudforceOneRequestsInvokeResult> getCloudforceOneRequests(
   return GetCloudforceOneRequestsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetCloudforceOneRequestsInvokeResult> getCloudforceOneRequestsOutput(
+pulumi.Output<GetCloudforceOneRequestsInvokeResult>
+getCloudforceOneRequestsOutput(
   GetCloudforceOneRequestsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCloudforceOneRequests:getCloudforceOneRequests',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudforceOneRequestsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCloudforceOneRequests:getCloudforceOneRequests',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudforceOneRequestsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10522,15 +10700,18 @@ Future<GetConnectivityDirectoryServiceResult> getConnectivityDirectoryService(
   return GetConnectivityDirectoryServiceResult.fromMap(result);
 }
 
-pulumi.Output<GetConnectivityDirectoryServiceResult> getConnectivityDirectoryServiceOutput(
+pulumi.Output<GetConnectivityDirectoryServiceResult>
+getConnectivityDirectoryServiceOutput(
   GetConnectivityDirectoryServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectivityDirectoryServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getConnectivityDirectoryService:getConnectivityDirectoryService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectivityDirectoryServiceResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10649,7 +10830,8 @@ pulumi.Output<GetConnectivityDirectoryServiceResult> getConnectivityDirectorySer
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_connectivity_directory_services_get_connectivity_directory_services_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConnectivityDirectoryServicesInvokeResult> getConnectivityDirectoryServices(
+Future<GetConnectivityDirectoryServicesInvokeResult>
+getConnectivityDirectoryServices(
   GetConnectivityDirectoryServicesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -10662,15 +10844,18 @@ Future<GetConnectivityDirectoryServicesInvokeResult> getConnectivityDirectorySer
   return GetConnectivityDirectoryServicesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetConnectivityDirectoryServicesInvokeResult> getConnectivityDirectoryServicesOutput(
+pulumi.Output<GetConnectivityDirectoryServicesInvokeResult>
+getConnectivityDirectoryServicesOutput(
   GetConnectivityDirectoryServicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getConnectivityDirectoryServices:getConnectivityDirectoryServices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectivityDirectoryServicesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getConnectivityDirectoryServices:getConnectivityDirectoryServices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectivityDirectoryServicesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10800,11 +10985,13 @@ pulumi.Output<GetContentScanningResult> getContentScanningOutput(
   GetContentScanningArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getContentScanning:getContentScanning',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContentScanningResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getContentScanning:getContentScanning',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContentScanningResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -10930,15 +11117,18 @@ Future<GetContentScanningExpressionsInvokeResult> getContentScanningExpressions(
   return GetContentScanningExpressionsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetContentScanningExpressionsInvokeResult> getContentScanningExpressionsOutput(
+pulumi.Output<GetContentScanningExpressionsInvokeResult>
+getContentScanningExpressionsOutput(
   GetContentScanningExpressionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getContentScanningExpressions:getContentScanningExpressions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContentScanningExpressionsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getContentScanningExpressions:getContentScanningExpressions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContentScanningExpressionsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11066,11 +11256,13 @@ pulumi.Output<GetCtAlertingResult> getCtAlertingOutput(
   GetCtAlertingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCtAlerting:getCtAlerting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCtAlertingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCtAlerting:getCtAlerting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCtAlertingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11212,11 +11404,13 @@ pulumi.Output<GetCustomCsrResult> getCustomCsrOutput(
   GetCustomCsrArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomCsr:getCustomCsr',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomCsrResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomCsr:getCustomCsr',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomCsrResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11351,11 +11545,13 @@ pulumi.Output<GetCustomCsrsInvokeResult> getCustomCsrsOutput(
   GetCustomCsrsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomCsrs:getCustomCsrs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomCsrsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomCsrs:getCustomCsrs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomCsrsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11490,11 +11686,13 @@ pulumi.Output<GetCustomHostnameResult> getCustomHostnameOutput(
   GetCustomHostnameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomHostname:getCustomHostname',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomHostnameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomHostname:getCustomHostname',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomHostnameResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11618,15 +11816,18 @@ Future<GetCustomHostnameFallbackOriginResult> getCustomHostnameFallbackOrigin(
   return GetCustomHostnameFallbackOriginResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomHostnameFallbackOriginResult> getCustomHostnameFallbackOriginOutput(
+pulumi.Output<GetCustomHostnameFallbackOriginResult>
+getCustomHostnameFallbackOriginOutput(
   GetCustomHostnameFallbackOriginArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomHostnameFallbackOrigin:getCustomHostnameFallbackOrigin',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomHostnameFallbackOriginResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomHostnameFallbackOrigin:getCustomHostnameFallbackOrigin',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomHostnameFallbackOriginResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11839,11 +12040,13 @@ pulumi.Output<GetCustomHostnamesInvokeResult> getCustomHostnamesOutput(
   GetCustomHostnamesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomHostnames:getCustomHostnames',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomHostnamesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomHostnames:getCustomHostnames',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomHostnamesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -11978,11 +12181,13 @@ pulumi.Output<GetCustomOriginTrustStoreResult> getCustomOriginTrustStoreOutput(
   GetCustomOriginTrustStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomOriginTrustStore:getCustomOriginTrustStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomOriginTrustStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomOriginTrustStore:getCustomOriginTrustStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomOriginTrustStoreResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12120,15 +12325,18 @@ Future<GetCustomOriginTrustStoresInvokeResult> getCustomOriginTrustStores(
   return GetCustomOriginTrustStoresInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomOriginTrustStoresInvokeResult> getCustomOriginTrustStoresOutput(
+pulumi.Output<GetCustomOriginTrustStoresInvokeResult>
+getCustomOriginTrustStoresOutput(
   GetCustomOriginTrustStoresArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomOriginTrustStores:getCustomOriginTrustStores',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomOriginTrustStoresInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomOriginTrustStores:getCustomOriginTrustStores',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomOriginTrustStoresInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12274,11 +12482,13 @@ pulumi.Output<GetCustomPageAssetResult> getCustomPageAssetOutput(
   GetCustomPageAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomPageAsset:getCustomPageAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomPageAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomPageAsset:getCustomPageAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomPageAssetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12417,11 +12627,13 @@ pulumi.Output<GetCustomPageAssetsInvokeResult> getCustomPageAssetsOutput(
   GetCustomPageAssetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomPageAssets:getCustomPageAssets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomPageAssetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomPageAssets:getCustomPageAssets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomPageAssetsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12566,11 +12778,13 @@ pulumi.Output<GetCustomPagesResult> getCustomPagesOutput(
   GetCustomPagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomPages:getCustomPages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomPagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomPages:getCustomPages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomPagesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12708,11 +12922,13 @@ pulumi.Output<GetCustomPagesListInvokeResult> getCustomPagesListOutput(
   GetCustomPagesListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomPagesList:getCustomPagesList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomPagesListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomPagesList:getCustomPagesList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomPagesListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12849,11 +13065,13 @@ pulumi.Output<GetCustomSslResult> getCustomSslOutput(
   GetCustomSslArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomSsl:getCustomSsl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomSslResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomSsl:getCustomSsl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomSslResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -12990,11 +13208,13 @@ pulumi.Output<GetCustomSslsInvokeResult> getCustomSslsOutput(
   GetCustomSslsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getCustomSsls:getCustomSsls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomSslsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getCustomSsls:getCustomSsls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomSslsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13144,11 +13364,13 @@ pulumi.Output<GetD1DatabaseResult> getD1DatabaseOutput(
   GetD1DatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getD1Database:getD1Database',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetD1DatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getD1Database:getD1Database',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetD1DatabaseResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13298,11 +13520,13 @@ pulumi.Output<GetD1DatabasesInvokeResult> getD1DatabasesOutput(
   GetD1DatabasesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getD1Databases:getD1Databases',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetD1DatabasesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getD1Databases:getD1Databases',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetD1DatabasesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13430,11 +13654,13 @@ pulumi.Output<GetDcvDelegationResult> getDcvDelegationOutput(
   GetDcvDelegationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDcvDelegation:getDcvDelegation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDcvDelegationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDcvDelegation:getDcvDelegation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDcvDelegationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13569,11 +13795,13 @@ pulumi.Output<GetDlsPrefixBindingResult> getDlsPrefixBindingOutput(
   GetDlsPrefixBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDlsPrefixBinding:getDlsPrefixBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDlsPrefixBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDlsPrefixBinding:getDlsPrefixBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDlsPrefixBindingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13701,11 +13929,13 @@ pulumi.Output<GetDlsPrefixBindingsInvokeResult> getDlsPrefixBindingsOutput(
   GetDlsPrefixBindingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDlsPrefixBindings:getDlsPrefixBindings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDlsPrefixBindingsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDlsPrefixBindings:getDlsPrefixBindings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDlsPrefixBindingsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13840,11 +14070,13 @@ pulumi.Output<GetDnsFirewallResult> getDnsFirewallOutput(
   GetDnsFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsFirewall:getDnsFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsFirewall:getDnsFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsFirewallResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -13972,11 +14204,13 @@ pulumi.Output<GetDnsFirewallsInvokeResult> getDnsFirewallsOutput(
   GetDnsFirewallsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsFirewalls:getDnsFirewalls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsFirewallsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsFirewalls:getDnsFirewalls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsFirewallsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -14118,11 +14352,13 @@ pulumi.Output<GetDnsRecordResult> getDnsRecordOutput(
   GetDnsRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsRecord:getDnsRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsRecord:getDnsRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsRecordResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -14492,11 +14728,13 @@ pulumi.Output<GetDnsRecordsInvokeResult> getDnsRecordsOutput(
   GetDnsRecordsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsRecords:getDnsRecords',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsRecordsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsRecords:getDnsRecords',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsRecordsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -14631,11 +14869,13 @@ pulumi.Output<GetDnsZoneTransfersAclResult> getDnsZoneTransfersAclOutput(
   GetDnsZoneTransfersAclArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersAcl:getDnsZoneTransfersAcl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersAclResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersAcl:getDnsZoneTransfersAcl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersAclResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -14759,15 +14999,18 @@ Future<GetDnsZoneTransfersAclsInvokeResult> getDnsZoneTransfersAcls(
   return GetDnsZoneTransfersAclsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsZoneTransfersAclsInvokeResult> getDnsZoneTransfersAclsOutput(
+pulumi.Output<GetDnsZoneTransfersAclsInvokeResult>
+getDnsZoneTransfersAclsOutput(
   GetDnsZoneTransfersAclsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersAcls:getDnsZoneTransfersAcls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersAclsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersAcls:getDnsZoneTransfersAcls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersAclsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -14894,15 +15137,18 @@ Future<GetDnsZoneTransfersIncomingResult> getDnsZoneTransfersIncoming(
   return GetDnsZoneTransfersIncomingResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsZoneTransfersIncomingResult> getDnsZoneTransfersIncomingOutput(
+pulumi.Output<GetDnsZoneTransfersIncomingResult>
+getDnsZoneTransfersIncomingOutput(
   GetDnsZoneTransfersIncomingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersIncoming:getDnsZoneTransfersIncoming',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersIncomingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersIncoming:getDnsZoneTransfersIncoming',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersIncomingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15029,15 +15275,18 @@ Future<GetDnsZoneTransfersOutgoingResult> getDnsZoneTransfersOutgoing(
   return GetDnsZoneTransfersOutgoingResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsZoneTransfersOutgoingResult> getDnsZoneTransfersOutgoingOutput(
+pulumi.Output<GetDnsZoneTransfersOutgoingResult>
+getDnsZoneTransfersOutgoingOutput(
   GetDnsZoneTransfersOutgoingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersOutgoing:getDnsZoneTransfersOutgoing',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersOutgoingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersOutgoing:getDnsZoneTransfersOutgoing',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersOutgoingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15172,11 +15421,13 @@ pulumi.Output<GetDnsZoneTransfersPeerResult> getDnsZoneTransfersPeerOutput(
   GetDnsZoneTransfersPeerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersPeer:getDnsZoneTransfersPeer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersPeerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersPeer:getDnsZoneTransfersPeer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersPeerResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15300,15 +15551,18 @@ Future<GetDnsZoneTransfersPeersInvokeResult> getDnsZoneTransfersPeers(
   return GetDnsZoneTransfersPeersInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsZoneTransfersPeersInvokeResult> getDnsZoneTransfersPeersOutput(
+pulumi.Output<GetDnsZoneTransfersPeersInvokeResult>
+getDnsZoneTransfersPeersOutput(
   GetDnsZoneTransfersPeersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersPeers:getDnsZoneTransfersPeers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersPeersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersPeers:getDnsZoneTransfersPeers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersPeersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15443,11 +15697,13 @@ pulumi.Output<GetDnsZoneTransfersTsigResult> getDnsZoneTransfersTsigOutput(
   GetDnsZoneTransfersTsigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersTsig:getDnsZoneTransfersTsig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersTsigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersTsig:getDnsZoneTransfersTsig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersTsigResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15571,15 +15827,18 @@ Future<GetDnsZoneTransfersTsigsInvokeResult> getDnsZoneTransfersTsigs(
   return GetDnsZoneTransfersTsigsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetDnsZoneTransfersTsigsInvokeResult> getDnsZoneTransfersTsigsOutput(
+pulumi.Output<GetDnsZoneTransfersTsigsInvokeResult>
+getDnsZoneTransfersTsigsOutput(
   GetDnsZoneTransfersTsigsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getDnsZoneTransfersTsigs:getDnsZoneTransfersTsigs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsZoneTransfersTsigsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getDnsZoneTransfersTsigs:getDnsZoneTransfersTsigs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsZoneTransfersTsigsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15714,11 +15973,13 @@ pulumi.Output<GetEmailRoutingAddressResult> getEmailRoutingAddressOutput(
   GetEmailRoutingAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingAddress:getEmailRoutingAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingAddress:getEmailRoutingAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingAddressResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15842,15 +16103,18 @@ Future<GetEmailRoutingAddressesInvokeResult> getEmailRoutingAddresses(
   return GetEmailRoutingAddressesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailRoutingAddressesInvokeResult> getEmailRoutingAddressesOutput(
+pulumi.Output<GetEmailRoutingAddressesInvokeResult>
+getEmailRoutingAddressesOutput(
   GetEmailRoutingAddressesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingAddresses:getEmailRoutingAddresses',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingAddressesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingAddresses:getEmailRoutingAddresses',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingAddressesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -15978,11 +16242,13 @@ pulumi.Output<GetEmailRoutingCatchAllResult> getEmailRoutingCatchAllOutput(
   GetEmailRoutingCatchAllArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingCatchAll:getEmailRoutingCatchAll',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingCatchAllResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingCatchAll:getEmailRoutingCatchAll',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingCatchAllResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -16117,11 +16383,13 @@ pulumi.Output<GetEmailRoutingDnsResult> getEmailRoutingDnsOutput(
   GetEmailRoutingDnsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingDns:getEmailRoutingDns',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingDnsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingDns:getEmailRoutingDns',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingDnsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -16256,11 +16524,13 @@ pulumi.Output<GetEmailRoutingRuleResult> getEmailRoutingRuleOutput(
   GetEmailRoutingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingRule:getEmailRoutingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingRule:getEmailRoutingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -16395,11 +16665,13 @@ pulumi.Output<GetEmailRoutingRulesInvokeResult> getEmailRoutingRulesOutput(
   GetEmailRoutingRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingRules:getEmailRoutingRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingRules:getEmailRoutingRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -16527,11 +16799,13 @@ pulumi.Output<GetEmailRoutingSettingsResult> getEmailRoutingSettingsOutput(
   GetEmailRoutingSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailRoutingSettings:getEmailRoutingSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailRoutingSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailRoutingSettings:getEmailRoutingSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailRoutingSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -16725,15 +16999,18 @@ Future<GetEmailSecurityAllowPoliciesInvokeResult> getEmailSecurityAllowPolicies(
   return GetEmailSecurityAllowPoliciesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityAllowPoliciesInvokeResult> getEmailSecurityAllowPoliciesOutput(
+pulumi.Output<GetEmailSecurityAllowPoliciesInvokeResult>
+getEmailSecurityAllowPoliciesOutput(
   GetEmailSecurityAllowPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityAllowPolicies:getEmailSecurityAllowPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityAllowPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityAllowPolicies:getEmailSecurityAllowPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityAllowPoliciesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -16864,15 +17141,18 @@ Future<GetEmailSecurityAllowPolicyResult> getEmailSecurityAllowPolicy(
   return GetEmailSecurityAllowPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityAllowPolicyResult> getEmailSecurityAllowPolicyOutput(
+pulumi.Output<GetEmailSecurityAllowPolicyResult>
+getEmailSecurityAllowPolicyOutput(
   GetEmailSecurityAllowPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityAllowPolicy:getEmailSecurityAllowPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityAllowPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityAllowPolicy:getEmailSecurityAllowPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityAllowPolicyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17003,15 +17283,18 @@ Future<GetEmailSecurityBlockSenderResult> getEmailSecurityBlockSender(
   return GetEmailSecurityBlockSenderResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityBlockSenderResult> getEmailSecurityBlockSenderOutput(
+pulumi.Output<GetEmailSecurityBlockSenderResult>
+getEmailSecurityBlockSenderOutput(
   GetEmailSecurityBlockSenderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityBlockSender:getEmailSecurityBlockSender',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityBlockSenderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityBlockSender:getEmailSecurityBlockSender',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityBlockSenderResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17177,15 +17460,18 @@ Future<GetEmailSecurityBlockSendersInvokeResult> getEmailSecurityBlockSenders(
   return GetEmailSecurityBlockSendersInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityBlockSendersInvokeResult> getEmailSecurityBlockSendersOutput(
+pulumi.Output<GetEmailSecurityBlockSendersInvokeResult>
+getEmailSecurityBlockSendersOutput(
   GetEmailSecurityBlockSendersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityBlockSenders:getEmailSecurityBlockSenders',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityBlockSendersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityBlockSenders:getEmailSecurityBlockSenders',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityBlockSendersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17320,11 +17606,13 @@ pulumi.Output<GetEmailSecurityDomainResult> getEmailSecurityDomainOutput(
   GetEmailSecurityDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityDomain:getEmailSecurityDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityDomain:getEmailSecurityDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityDomainResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17510,15 +17798,18 @@ Future<GetEmailSecurityDomainsInvokeResult> getEmailSecurityDomains(
   return GetEmailSecurityDomainsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityDomainsInvokeResult> getEmailSecurityDomainsOutput(
+pulumi.Output<GetEmailSecurityDomainsInvokeResult>
+getEmailSecurityDomainsOutput(
   GetEmailSecurityDomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityDomains:getEmailSecurityDomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityDomainsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityDomains:getEmailSecurityDomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityDomainsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17657,7 +17948,8 @@ pulumi.Output<GetEmailSecurityDomainsInvokeResult> getEmailSecurityDomainsOutput
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_email_security_impersonation_registries_get_email_security_impersonation_registries_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEmailSecurityImpersonationRegistriesInvokeResult> getEmailSecurityImpersonationRegistries(
+Future<GetEmailSecurityImpersonationRegistriesInvokeResult>
+getEmailSecurityImpersonationRegistries(
   GetEmailSecurityImpersonationRegistriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -17670,15 +17962,18 @@ Future<GetEmailSecurityImpersonationRegistriesInvokeResult> getEmailSecurityImpe
   return GetEmailSecurityImpersonationRegistriesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityImpersonationRegistriesInvokeResult> getEmailSecurityImpersonationRegistriesOutput(
+pulumi.Output<GetEmailSecurityImpersonationRegistriesInvokeResult>
+getEmailSecurityImpersonationRegistriesOutput(
   GetEmailSecurityImpersonationRegistriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityImpersonationRegistries:getEmailSecurityImpersonationRegistries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityImpersonationRegistriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityImpersonationRegistries:getEmailSecurityImpersonationRegistries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityImpersonationRegistriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17796,7 +18091,8 @@ pulumi.Output<GetEmailSecurityImpersonationRegistriesInvokeResult> getEmailSecur
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_email_security_impersonation_registry_get_email_security_impersonation_registry_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEmailSecurityImpersonationRegistryResult> getEmailSecurityImpersonationRegistry(
+Future<GetEmailSecurityImpersonationRegistryResult>
+getEmailSecurityImpersonationRegistry(
   GetEmailSecurityImpersonationRegistryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -17809,15 +18105,18 @@ Future<GetEmailSecurityImpersonationRegistryResult> getEmailSecurityImpersonatio
   return GetEmailSecurityImpersonationRegistryResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityImpersonationRegistryResult> getEmailSecurityImpersonationRegistryOutput(
+pulumi.Output<GetEmailSecurityImpersonationRegistryResult>
+getEmailSecurityImpersonationRegistryOutput(
   GetEmailSecurityImpersonationRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityImpersonationRegistry:getEmailSecurityImpersonationRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityImpersonationRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityImpersonationRegistry:getEmailSecurityImpersonationRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityImpersonationRegistryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -17948,15 +18247,18 @@ Future<GetEmailSecurityTrustedDomainsResult> getEmailSecurityTrustedDomains(
   return GetEmailSecurityTrustedDomainsResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityTrustedDomainsResult> getEmailSecurityTrustedDomainsOutput(
+pulumi.Output<GetEmailSecurityTrustedDomainsResult>
+getEmailSecurityTrustedDomainsOutput(
   GetEmailSecurityTrustedDomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityTrustedDomains:getEmailSecurityTrustedDomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityTrustedDomainsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityTrustedDomains:getEmailSecurityTrustedDomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityTrustedDomainsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -18109,7 +18411,8 @@ pulumi.Output<GetEmailSecurityTrustedDomainsResult> getEmailSecurityTrustedDomai
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_email_security_trusted_domains_list_get_email_security_trusted_domains_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEmailSecurityTrustedDomainsListInvokeResult> getEmailSecurityTrustedDomainsList(
+Future<GetEmailSecurityTrustedDomainsListInvokeResult>
+getEmailSecurityTrustedDomainsList(
   GetEmailSecurityTrustedDomainsListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -18122,15 +18425,18 @@ Future<GetEmailSecurityTrustedDomainsListInvokeResult> getEmailSecurityTrustedDo
   return GetEmailSecurityTrustedDomainsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSecurityTrustedDomainsListInvokeResult> getEmailSecurityTrustedDomainsListOutput(
+pulumi.Output<GetEmailSecurityTrustedDomainsListInvokeResult>
+getEmailSecurityTrustedDomainsListOutput(
   GetEmailSecurityTrustedDomainsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSecurityTrustedDomainsList:getEmailSecurityTrustedDomainsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSecurityTrustedDomainsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSecurityTrustedDomainsList:getEmailSecurityTrustedDomainsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSecurityTrustedDomainsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -18265,11 +18571,13 @@ pulumi.Output<GetEmailSendingSubdomainResult> getEmailSendingSubdomainOutput(
   GetEmailSendingSubdomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSendingSubdomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSendingSubdomain:getEmailSendingSubdomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSendingSubdomainResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -18393,15 +18701,18 @@ Future<GetEmailSendingSubdomainsInvokeResult> getEmailSendingSubdomains(
   return GetEmailSendingSubdomainsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetEmailSendingSubdomainsInvokeResult> getEmailSendingSubdomainsOutput(
+pulumi.Output<GetEmailSendingSubdomainsInvokeResult>
+getEmailSendingSubdomainsOutput(
   GetEmailSendingSubdomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getEmailSendingSubdomains:getEmailSendingSubdomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEmailSendingSubdomainsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getEmailSendingSubdomains:getEmailSendingSubdomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEmailSendingSubdomainsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -18531,11 +18842,13 @@ pulumi.Output<GetFieldExtractorResult> getFieldExtractorOutput(
   GetFieldExtractorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFieldExtractor:getFieldExtractor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFieldExtractorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFieldExtractor:getFieldExtractor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFieldExtractorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -18670,11 +18983,13 @@ pulumi.Output<GetFilterResult> getFilterOutput(
   GetFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFilter:getFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFilter:getFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFilterResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -18837,11 +19152,13 @@ pulumi.Output<GetFiltersInvokeResult> getFiltersOutput(
   GetFiltersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFilters:getFilters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFiltersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFilters:getFilters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFiltersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -18976,11 +19293,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFirewallRule:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFirewallRule:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19136,11 +19455,13 @@ pulumi.Output<GetFirewallRulesInvokeResult> getFirewallRulesOutput(
   GetFirewallRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFirewallRules:getFirewallRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFirewallRules:getFirewallRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19274,11 +19595,13 @@ pulumi.Output<GetFlagshipAppResult> getFlagshipAppOutput(
   GetFlagshipAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFlagshipApp:getFlagshipApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlagshipAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFlagshipApp:getFlagshipApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlagshipAppResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19405,11 +19728,13 @@ pulumi.Output<GetFlagshipAppsInvokeResult> getFlagshipAppsOutput(
   GetFlagshipAppsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFlagshipApps:getFlagshipApps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlagshipAppsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFlagshipApps:getFlagshipApps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlagshipAppsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19550,11 +19875,13 @@ pulumi.Output<GetFlagshipFlagResult> getFlagshipFlagOutput(
   GetFlagshipFlagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFlagshipFlag:getFlagshipFlag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlagshipFlagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFlagshipFlag:getFlagshipFlag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlagshipFlagResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19695,11 +20022,13 @@ pulumi.Output<GetFlagshipFlagsInvokeResult> getFlagshipFlagsOutput(
   GetFlagshipFlagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getFlagshipFlags:getFlagshipFlags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlagshipFlagsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getFlagshipFlags:getFlagshipFlags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlagshipFlagsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19828,11 +20157,13 @@ pulumi.Output<GetGoogleTagGatewayResult> getGoogleTagGatewayOutput(
   GetGoogleTagGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getGoogleTagGateway:getGoogleTagGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGoogleTagGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getGoogleTagGateway:getGoogleTagGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGoogleTagGatewayResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -19967,11 +20298,13 @@ pulumi.Output<GetHealthcheckResult> getHealthcheckOutput(
   GetHealthcheckArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getHealthcheck:getHealthcheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHealthcheckResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getHealthcheck:getHealthcheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHealthcheckResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -20099,11 +20432,13 @@ pulumi.Output<GetHealthchecksInvokeResult> getHealthchecksOutput(
   GetHealthchecksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getHealthchecks:getHealthchecks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHealthchecksInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getHealthchecks:getHealthchecks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHealthchecksInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -20240,11 +20575,13 @@ pulumi.Output<GetHostnameTlsSettingResult> getHostnameTlsSettingOutput(
   GetHostnameTlsSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getHostnameTlsSetting:getHostnameTlsSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostnameTlsSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getHostnameTlsSetting:getHostnameTlsSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostnameTlsSettingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -20393,11 +20730,13 @@ pulumi.Output<GetHostnameTlsSettingsInvokeResult> getHostnameTlsSettingsOutput(
   GetHostnameTlsSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getHostnameTlsSettings:getHostnameTlsSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostnameTlsSettingsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getHostnameTlsSettings:getHostnameTlsSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostnameTlsSettingsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -20532,11 +20871,13 @@ pulumi.Output<GetHyperdriveConfigResult> getHyperdriveConfigOutput(
   GetHyperdriveConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getHyperdriveConfig:getHyperdriveConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHyperdriveConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getHyperdriveConfig:getHyperdriveConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHyperdriveConfigResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -20664,11 +21005,13 @@ pulumi.Output<GetHyperdriveConfigsInvokeResult> getHyperdriveConfigsOutput(
   GetHyperdriveConfigsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getHyperdriveConfigs:getHyperdriveConfigs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHyperdriveConfigsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getHyperdriveConfigs:getHyperdriveConfigs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHyperdriveConfigsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -20804,11 +21147,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -20944,11 +21289,13 @@ pulumi.Output<GetImageVariantResult> getImageVariantOutput(
   GetImageVariantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getImageVariant:getImageVariant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageVariantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getImageVariant:getImageVariant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageVariantResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -21084,11 +21431,13 @@ pulumi.Output<GetImagesInvokeResult> getImagesOutput(
   GetImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getImages:getImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getImages:getImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -21211,11 +21560,13 @@ pulumi.Output<GetIpRangesResult> getIpRangesOutput(
   GetIpRangesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getIpRanges:getIpRanges',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpRangesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getIpRanges:getIpRanges',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpRangesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -21405,11 +21756,13 @@ pulumi.Output<GetKeylessCertificateResult> getKeylessCertificateOutput(
   GetKeylessCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getKeylessCertificate:getKeylessCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeylessCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getKeylessCertificate:getKeylessCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeylessCertificateResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -21537,11 +21890,13 @@ pulumi.Output<GetKeylessCertificatesInvokeResult> getKeylessCertificatesOutput(
   GetKeylessCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getKeylessCertificates:getKeylessCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeylessCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getKeylessCertificates:getKeylessCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeylessCertificatesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -21671,11 +22026,13 @@ pulumi.Output<GetLeakedCredentialCheckResult> getLeakedCredentialCheckOutput(
   GetLeakedCredentialCheckArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLeakedCredentialCheck:getLeakedCredentialCheck',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLeakedCredentialCheckResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLeakedCredentialCheck:getLeakedCredentialCheck',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLeakedCredentialCheckResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -21808,15 +22165,18 @@ Future<GetLeakedCredentialCheckRuleResult> getLeakedCredentialCheckRule(
   return GetLeakedCredentialCheckRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetLeakedCredentialCheckRuleResult> getLeakedCredentialCheckRuleOutput(
+pulumi.Output<GetLeakedCredentialCheckRuleResult>
+getLeakedCredentialCheckRuleOutput(
   GetLeakedCredentialCheckRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLeakedCredentialCheckRule:getLeakedCredentialCheckRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLeakedCredentialCheckRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLeakedCredentialCheckRule:getLeakedCredentialCheckRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLeakedCredentialCheckRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -21942,15 +22302,18 @@ Future<GetLeakedCredentialCheckRulesInvokeResult> getLeakedCredentialCheckRules(
   return GetLeakedCredentialCheckRulesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetLeakedCredentialCheckRulesInvokeResult> getLeakedCredentialCheckRulesOutput(
+pulumi.Output<GetLeakedCredentialCheckRulesInvokeResult>
+getLeakedCredentialCheckRulesOutput(
   GetLeakedCredentialCheckRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLeakedCredentialCheckRules:getLeakedCredentialCheckRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLeakedCredentialCheckRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLeakedCredentialCheckRules:getLeakedCredentialCheckRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLeakedCredentialCheckRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22084,11 +22447,13 @@ pulumi.Output<GetListResult> getListOutput(
   GetListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getList:getList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getList:getList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22230,11 +22595,13 @@ pulumi.Output<GetListItemResult> getListItemOutput(
   GetListItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getListItem:getListItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getListItem:getListItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListItemResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22383,11 +22750,13 @@ pulumi.Output<GetListItemsInvokeResult> getListItemsOutput(
   GetListItemsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getListItems:getListItems',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListItemsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getListItems:getListItems',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListItemsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22515,11 +22884,13 @@ pulumi.Output<GetListsInvokeResult> getListsOutput(
   GetListsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLists:getLists',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLists:getLists',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22661,11 +23032,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancer:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancer:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22800,11 +23173,13 @@ pulumi.Output<GetLoadBalancerMonitorResult> getLoadBalancerMonitorOutput(
   GetLoadBalancerMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancerMonitor:getLoadBalancerMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancerMonitor:getLoadBalancerMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerMonitorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -22935,15 +23310,18 @@ Future<GetLoadBalancerMonitorGroupResult> getLoadBalancerMonitorGroup(
   return GetLoadBalancerMonitorGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetLoadBalancerMonitorGroupResult> getLoadBalancerMonitorGroupOutput(
+pulumi.Output<GetLoadBalancerMonitorGroupResult>
+getLoadBalancerMonitorGroupOutput(
   GetLoadBalancerMonitorGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerMonitorGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancerMonitorGroup:getLoadBalancerMonitorGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerMonitorGroupResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23067,15 +23445,18 @@ Future<GetLoadBalancerMonitorGroupsInvokeResult> getLoadBalancerMonitorGroups(
   return GetLoadBalancerMonitorGroupsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetLoadBalancerMonitorGroupsInvokeResult> getLoadBalancerMonitorGroupsOutput(
+pulumi.Output<GetLoadBalancerMonitorGroupsInvokeResult>
+getLoadBalancerMonitorGroupsOutput(
   GetLoadBalancerMonitorGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancerMonitorGroups:getLoadBalancerMonitorGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerMonitorGroupsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancerMonitorGroups:getLoadBalancerMonitorGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerMonitorGroupsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23199,15 +23580,18 @@ Future<GetLoadBalancerMonitorsInvokeResult> getLoadBalancerMonitors(
   return GetLoadBalancerMonitorsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetLoadBalancerMonitorsInvokeResult> getLoadBalancerMonitorsOutput(
+pulumi.Output<GetLoadBalancerMonitorsInvokeResult>
+getLoadBalancerMonitorsOutput(
   GetLoadBalancerMonitorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancerMonitors:getLoadBalancerMonitors',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerMonitorsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancerMonitors:getLoadBalancerMonitors',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerMonitorsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23342,11 +23726,13 @@ pulumi.Output<GetLoadBalancerPoolResult> getLoadBalancerPoolOutput(
   GetLoadBalancerPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancerPool:getLoadBalancerPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancerPool:getLoadBalancerPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerPoolResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23481,11 +23867,13 @@ pulumi.Output<GetLoadBalancerPoolsInvokeResult> getLoadBalancerPoolsOutput(
   GetLoadBalancerPoolsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancerPools:getLoadBalancerPools',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerPoolsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancerPools:getLoadBalancerPools',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerPoolsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23620,11 +24008,13 @@ pulumi.Output<GetLoadBalancersInvokeResult> getLoadBalancersOutput(
   GetLoadBalancersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLoadBalancers:getLoadBalancers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLoadBalancers:getLoadBalancers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23765,11 +24155,13 @@ pulumi.Output<GetLogExplorerDatasetsInvokeResult> getLogExplorerDatasetsOutput(
   GetLogExplorerDatasetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLogExplorerDatasets:getLogExplorerDatasets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogExplorerDatasetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLogExplorerDatasets:getLogExplorerDatasets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogExplorerDatasetsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -23899,11 +24291,13 @@ pulumi.Output<GetLogpullRetentionResult> getLogpullRetentionOutput(
   GetLogpullRetentionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLogpullRetention:getLogpullRetention',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogpullRetentionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLogpullRetention:getLogpullRetention',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogpullRetentionResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24044,11 +24438,13 @@ pulumi.Output<GetLogpushDatasetFieldResult> getLogpushDatasetFieldOutput(
   GetLogpushDatasetFieldArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLogpushDatasetField:getLogpushDatasetField',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogpushDatasetFieldResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLogpushDatasetField:getLogpushDatasetField',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogpushDatasetFieldResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24189,11 +24585,13 @@ pulumi.Output<GetLogpushDatasetJobResult> getLogpushDatasetJobOutput(
   GetLogpushDatasetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLogpushDatasetJob:getLogpushDatasetJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogpushDatasetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLogpushDatasetJob:getLogpushDatasetJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogpushDatasetJobResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24334,11 +24732,13 @@ pulumi.Output<GetLogpushJobResult> getLogpushJobOutput(
   GetLogpushJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLogpushJob:getLogpushJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogpushJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLogpushJob:getLogpushJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogpushJobResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24472,11 +24872,13 @@ pulumi.Output<GetLogpushJobsInvokeResult> getLogpushJobsOutput(
   GetLogpushJobsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getLogpushJobs:getLogpushJobs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogpushJobsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getLogpushJobs:getLogpushJobs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogpushJobsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24588,7 +24990,8 @@ pulumi.Output<GetLogpushJobsInvokeResult> getLogpushJobsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_magic_network_monitoring_configuration_get_magic_network_monitoring_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMagicNetworkMonitoringConfigurationResult> getMagicNetworkMonitoringConfiguration(
+Future<GetMagicNetworkMonitoringConfigurationResult>
+getMagicNetworkMonitoringConfiguration(
   GetMagicNetworkMonitoringConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -24601,15 +25004,18 @@ Future<GetMagicNetworkMonitoringConfigurationResult> getMagicNetworkMonitoringCo
   return GetMagicNetworkMonitoringConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicNetworkMonitoringConfigurationResult> getMagicNetworkMonitoringConfigurationOutput(
+pulumi.Output<GetMagicNetworkMonitoringConfigurationResult>
+getMagicNetworkMonitoringConfigurationOutput(
   GetMagicNetworkMonitoringConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicNetworkMonitoringConfiguration:getMagicNetworkMonitoringConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicNetworkMonitoringConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicNetworkMonitoringConfiguration:getMagicNetworkMonitoringConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicNetworkMonitoringConfigurationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24741,15 +25147,18 @@ Future<GetMagicNetworkMonitoringRuleResult> getMagicNetworkMonitoringRule(
   return GetMagicNetworkMonitoringRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicNetworkMonitoringRuleResult> getMagicNetworkMonitoringRuleOutput(
+pulumi.Output<GetMagicNetworkMonitoringRuleResult>
+getMagicNetworkMonitoringRuleOutput(
   GetMagicNetworkMonitoringRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicNetworkMonitoringRule:getMagicNetworkMonitoringRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicNetworkMonitoringRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicNetworkMonitoringRule:getMagicNetworkMonitoringRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicNetworkMonitoringRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -24861,7 +25270,8 @@ pulumi.Output<GetMagicNetworkMonitoringRuleResult> getMagicNetworkMonitoringRule
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_magic_network_monitoring_rules_get_magic_network_monitoring_rules_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetMagicNetworkMonitoringRulesInvokeResult> getMagicNetworkMonitoringRules(
+Future<GetMagicNetworkMonitoringRulesInvokeResult>
+getMagicNetworkMonitoringRules(
   GetMagicNetworkMonitoringRulesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -24874,15 +25284,18 @@ Future<GetMagicNetworkMonitoringRulesInvokeResult> getMagicNetworkMonitoringRule
   return GetMagicNetworkMonitoringRulesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicNetworkMonitoringRulesInvokeResult> getMagicNetworkMonitoringRulesOutput(
+pulumi.Output<GetMagicNetworkMonitoringRulesInvokeResult>
+getMagicNetworkMonitoringRulesOutput(
   GetMagicNetworkMonitoringRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicNetworkMonitoringRules:getMagicNetworkMonitoringRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicNetworkMonitoringRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicNetworkMonitoringRules:getMagicNetworkMonitoringRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicNetworkMonitoringRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25019,11 +25432,13 @@ pulumi.Output<GetMagicTransitCf1SiteResult> getMagicTransitCf1SiteOutput(
   GetMagicTransitCf1SiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitCf1Site:getMagicTransitCf1Site',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitCf1SiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitCf1Site:getMagicTransitCf1Site',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitCf1SiteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25149,15 +25564,18 @@ Future<GetMagicTransitCf1SitesInvokeResult> getMagicTransitCf1Sites(
   return GetMagicTransitCf1SitesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicTransitCf1SitesInvokeResult> getMagicTransitCf1SitesOutput(
+pulumi.Output<GetMagicTransitCf1SitesInvokeResult>
+getMagicTransitCf1SitesOutput(
   GetMagicTransitCf1SitesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitCf1Sites:getMagicTransitCf1Sites',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitCf1SitesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitCf1Sites:getMagicTransitCf1Sites',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitCf1SitesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25292,11 +25710,13 @@ pulumi.Output<GetMagicTransitConnectorResult> getMagicTransitConnectorOutput(
   GetMagicTransitConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitConnector:getMagicTransitConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitConnector:getMagicTransitConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitConnectorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25427,15 +25847,18 @@ Future<GetMagicTransitConnectorsInvokeResult> getMagicTransitConnectors(
   return GetMagicTransitConnectorsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicTransitConnectorsInvokeResult> getMagicTransitConnectorsOutput(
+pulumi.Output<GetMagicTransitConnectorsInvokeResult>
+getMagicTransitConnectorsOutput(
   GetMagicTransitConnectorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitConnectors:getMagicTransitConnectors',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitConnectorsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitConnectors:getMagicTransitConnectors',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitConnectorsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25572,11 +25995,13 @@ pulumi.Output<GetMagicTransitSiteResult> getMagicTransitSiteOutput(
   GetMagicTransitSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSite:getMagicTransitSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSite:getMagicTransitSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25720,11 +26145,13 @@ pulumi.Output<GetMagicTransitSiteAclResult> getMagicTransitSiteAclOutput(
   GetMagicTransitSiteAclArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSiteAcl:getMagicTransitSiteAcl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteAclResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSiteAcl:getMagicTransitSiteAcl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteAclResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -25857,15 +26284,18 @@ Future<GetMagicTransitSiteAclsInvokeResult> getMagicTransitSiteAcls(
   return GetMagicTransitSiteAclsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicTransitSiteAclsInvokeResult> getMagicTransitSiteAclsOutput(
+pulumi.Output<GetMagicTransitSiteAclsInvokeResult>
+getMagicTransitSiteAclsOutput(
   GetMagicTransitSiteAclsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSiteAcls:getMagicTransitSiteAcls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteAclsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSiteAcls:getMagicTransitSiteAcls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteAclsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -26009,11 +26439,13 @@ pulumi.Output<GetMagicTransitSiteLanResult> getMagicTransitSiteLanOutput(
   GetMagicTransitSiteLanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSiteLan:getMagicTransitSiteLan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteLanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSiteLan:getMagicTransitSiteLan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteLanResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -26146,15 +26578,18 @@ Future<GetMagicTransitSiteLansInvokeResult> getMagicTransitSiteLans(
   return GetMagicTransitSiteLansInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicTransitSiteLansInvokeResult> getMagicTransitSiteLansOutput(
+pulumi.Output<GetMagicTransitSiteLansInvokeResult>
+getMagicTransitSiteLansOutput(
   GetMagicTransitSiteLansArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSiteLans:getMagicTransitSiteLans',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteLansInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSiteLans:getMagicTransitSiteLans',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteLansInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -26298,11 +26733,13 @@ pulumi.Output<GetMagicTransitSiteWanResult> getMagicTransitSiteWanOutput(
   GetMagicTransitSiteWanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSiteWan:getMagicTransitSiteWan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteWanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSiteWan:getMagicTransitSiteWan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteWanResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -26435,15 +26872,18 @@ Future<GetMagicTransitSiteWansInvokeResult> getMagicTransitSiteWans(
   return GetMagicTransitSiteWansInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicTransitSiteWansInvokeResult> getMagicTransitSiteWansOutput(
+pulumi.Output<GetMagicTransitSiteWansInvokeResult>
+getMagicTransitSiteWansOutput(
   GetMagicTransitSiteWansArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSiteWans:getMagicTransitSiteWans',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSiteWansInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSiteWans:getMagicTransitSiteWans',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSiteWansInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -26580,11 +27020,13 @@ pulumi.Output<GetMagicTransitSitesInvokeResult> getMagicTransitSitesOutput(
   GetMagicTransitSitesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicTransitSites:getMagicTransitSites',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicTransitSitesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicTransitSites:getMagicTransitSites',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicTransitSitesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -26710,15 +27152,18 @@ Future<GetMagicWanBgpFilterProfileResult> getMagicWanBgpFilterProfile(
   return GetMagicWanBgpFilterProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicWanBgpFilterProfileResult> getMagicWanBgpFilterProfileOutput(
+pulumi.Output<GetMagicWanBgpFilterProfileResult>
+getMagicWanBgpFilterProfileOutput(
   GetMagicWanBgpFilterProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicWanBgpFilterProfile:getMagicWanBgpFilterProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicWanBgpFilterProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicWanBgpFilterProfile:getMagicWanBgpFilterProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicWanBgpFilterProfileResult.fromMap);
 }
 
 /// ## Example Usage
@@ -26837,15 +27282,18 @@ Future<GetMagicWanBgpFilterProfilesInvokeResult> getMagicWanBgpFilterProfiles(
   return GetMagicWanBgpFilterProfilesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetMagicWanBgpFilterProfilesInvokeResult> getMagicWanBgpFilterProfilesOutput(
+pulumi.Output<GetMagicWanBgpFilterProfilesInvokeResult>
+getMagicWanBgpFilterProfilesOutput(
   GetMagicWanBgpFilterProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicWanBgpFilterProfiles:getMagicWanBgpFilterProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicWanBgpFilterProfilesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicWanBgpFilterProfiles:getMagicWanBgpFilterProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicWanBgpFilterProfilesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -26982,11 +27430,13 @@ pulumi.Output<GetMagicWanGreTunnelResult> getMagicWanGreTunnelOutput(
   GetMagicWanGreTunnelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicWanGreTunnel:getMagicWanGreTunnel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicWanGreTunnelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicWanGreTunnel:getMagicWanGreTunnel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicWanGreTunnelResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -27123,11 +27573,13 @@ pulumi.Output<GetMagicWanIpsecTunnelResult> getMagicWanIpsecTunnelOutput(
   GetMagicWanIpsecTunnelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicWanIpsecTunnel:getMagicWanIpsecTunnel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicWanIpsecTunnelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicWanIpsecTunnel:getMagicWanIpsecTunnel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicWanIpsecTunnelResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -27264,11 +27716,13 @@ pulumi.Output<GetMagicWanStaticRouteResult> getMagicWanStaticRouteOutput(
   GetMagicWanStaticRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMagicWanStaticRoute:getMagicWanStaticRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMagicWanStaticRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMagicWanStaticRoute:getMagicWanStaticRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMagicWanStaticRouteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -27440,11 +27894,13 @@ pulumi.Output<GetManagedTransformsResult> getManagedTransformsOutput(
   GetManagedTransformsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getManagedTransforms:getManagedTransforms',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedTransformsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getManagedTransforms:getManagedTransforms',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedTransformsResult.fromMap);
 }
 
 /// ## Example Usage
@@ -27567,11 +28023,13 @@ pulumi.Output<GetMonetizationRulesResult> getMonetizationRulesOutput(
   GetMonetizationRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMonetizationRules:getMonetizationRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonetizationRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMonetizationRules:getMonetizationRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonetizationRulesResult.fromMap);
 }
 
 /// ## Example Usage
@@ -27701,11 +28159,13 @@ pulumi.Output<GetMoqRelayResult> getMoqRelayOutput(
   GetMoqRelayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMoqRelay:getMoqRelay',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMoqRelayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMoqRelay:getMoqRelay',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMoqRelayResult.fromMap);
 }
 
 /// ## Example Usage
@@ -27842,11 +28302,13 @@ pulumi.Output<GetMoqRelaysInvokeResult> getMoqRelaysOutput(
   GetMoqRelaysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMoqRelays:getMoqRelays',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMoqRelaysInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMoqRelays:getMoqRelays',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMoqRelaysInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -27976,11 +28438,13 @@ pulumi.Output<GetMtlsCertificateResult> getMtlsCertificateOutput(
   GetMtlsCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMtlsCertificate:getMtlsCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMtlsCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMtlsCertificate:getMtlsCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMtlsCertificateResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -28111,15 +28575,18 @@ Future<GetMtlsCertificateAssociationsResult> getMtlsCertificateAssociations(
   return GetMtlsCertificateAssociationsResult.fromMap(result);
 }
 
-pulumi.Output<GetMtlsCertificateAssociationsResult> getMtlsCertificateAssociationsOutput(
+pulumi.Output<GetMtlsCertificateAssociationsResult>
+getMtlsCertificateAssociationsOutput(
   GetMtlsCertificateAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMtlsCertificateAssociations:getMtlsCertificateAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMtlsCertificateAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMtlsCertificateAssociations:getMtlsCertificateAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMtlsCertificateAssociationsResult.fromMap);
 }
 
 /// ## Example Usage
@@ -28242,11 +28709,13 @@ pulumi.Output<GetMtlsCertificatesInvokeResult> getMtlsCertificatesOutput(
   GetMtlsCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getMtlsCertificates:getMtlsCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMtlsCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getMtlsCertificates:getMtlsCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMtlsCertificatesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -28373,11 +28842,13 @@ pulumi.Output<GetNelSettingResult> getNelSettingOutput(
   GetNelSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getNelSetting:getNelSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNelSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getNelSetting:getNelSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNelSettingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -28506,15 +28977,18 @@ Future<GetNotificationPoliciesInvokeResult> getNotificationPolicies(
   return GetNotificationPoliciesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetNotificationPoliciesInvokeResult> getNotificationPoliciesOutput(
+pulumi.Output<GetNotificationPoliciesInvokeResult>
+getNotificationPoliciesOutput(
   GetNotificationPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getNotificationPolicies:getNotificationPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getNotificationPolicies:getNotificationPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationPoliciesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -28654,11 +29128,13 @@ pulumi.Output<GetNotificationPolicyResult> getNotificationPolicyOutput(
   GetNotificationPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getNotificationPolicy:getNotificationPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getNotificationPolicy:getNotificationPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationPolicyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -28794,15 +29270,18 @@ Future<GetNotificationPolicyWebhooksResult> getNotificationPolicyWebhooks(
   return GetNotificationPolicyWebhooksResult.fromMap(result);
 }
 
-pulumi.Output<GetNotificationPolicyWebhooksResult> getNotificationPolicyWebhooksOutput(
+pulumi.Output<GetNotificationPolicyWebhooksResult>
+getNotificationPolicyWebhooksOutput(
   GetNotificationPolicyWebhooksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getNotificationPolicyWebhooks:getNotificationPolicyWebhooks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationPolicyWebhooksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getNotificationPolicyWebhooks:getNotificationPolicyWebhooks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationPolicyWebhooksResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -28918,7 +29397,8 @@ pulumi.Output<GetNotificationPolicyWebhooksResult> getNotificationPolicyWebhooks
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_notification_policy_webhooks_list_get_notification_policy_webhooks_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNotificationPolicyWebhooksListInvokeResult> getNotificationPolicyWebhooksList(
+Future<GetNotificationPolicyWebhooksListInvokeResult>
+getNotificationPolicyWebhooksList(
   GetNotificationPolicyWebhooksListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -28931,15 +29411,18 @@ Future<GetNotificationPolicyWebhooksListInvokeResult> getNotificationPolicyWebho
   return GetNotificationPolicyWebhooksListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetNotificationPolicyWebhooksListInvokeResult> getNotificationPolicyWebhooksListOutput(
+pulumi.Output<GetNotificationPolicyWebhooksListInvokeResult>
+getNotificationPolicyWebhooksListOutput(
   GetNotificationPolicyWebhooksListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getNotificationPolicyWebhooksList:getNotificationPolicyWebhooksList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationPolicyWebhooksListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getNotificationPolicyWebhooksList:getNotificationPolicyWebhooksList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationPolicyWebhooksListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -29073,11 +29556,13 @@ pulumi.Output<GetOauthClientResult> getOauthClientOutput(
   GetOauthClientArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOauthClient:getOauthClient',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOauthClientResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOauthClient:getOauthClient',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOauthClientResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -29204,11 +29689,13 @@ pulumi.Output<GetOauthClientsInvokeResult> getOauthClientsOutput(
   GetOauthClientsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOauthClients:getOauthClients',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOauthClientsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOauthClients:getOauthClients',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOauthClientsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -29321,11 +29808,13 @@ pulumi.Output<GetOauthScopesInvokeResult> getOauthScopesOutput(
   GetOauthScopesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOauthScopes:getOauthScopes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOauthScopesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOauthScopes:getOauthScopes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOauthScopesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -29347,15 +29836,18 @@ Future<GetObservatoryScheduledTestResult> getObservatoryScheduledTest(
   return GetObservatoryScheduledTestResult.fromMap(result);
 }
 
-pulumi.Output<GetObservatoryScheduledTestResult> getObservatoryScheduledTestOutput(
+pulumi.Output<GetObservatoryScheduledTestResult>
+getObservatoryScheduledTestOutput(
   GetObservatoryScheduledTestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getObservatoryScheduledTest:getObservatoryScheduledTest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetObservatoryScheduledTestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getObservatoryScheduledTest:getObservatoryScheduledTest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetObservatoryScheduledTestResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -29487,11 +29979,13 @@ pulumi.Output<GetOrganizationResult> getOrganizationOutput(
   GetOrganizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOrganization:getOrganization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOrganization:getOrganization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationResult.fromMap);
 }
 
 /// ## Example Usage
@@ -29614,11 +30108,13 @@ pulumi.Output<GetOrganizationProfileResult> getOrganizationProfileOutput(
   GetOrganizationProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOrganizationProfile:getOrganizationProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOrganizationProfile:getOrganizationProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationProfileResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -29900,11 +30396,13 @@ pulumi.Output<GetOrganizationsInvokeResult> getOrganizationsOutput(
   GetOrganizationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOrganizations:getOrganizations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOrganizations:getOrganizations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -30027,11 +30525,13 @@ pulumi.Output<GetOriginCaCertificateResult> getOriginCaCertificateOutput(
   GetOriginCaCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOriginCaCertificate:getOriginCaCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginCaCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOriginCaCertificate:getOriginCaCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginCaCertificateResult.fromMap);
 }
 
 /// ## Example Usage
@@ -30150,15 +30650,18 @@ Future<GetOriginCaCertificatesInvokeResult> getOriginCaCertificates(
   return GetOriginCaCertificatesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetOriginCaCertificatesInvokeResult> getOriginCaCertificatesOutput(
+pulumi.Output<GetOriginCaCertificatesInvokeResult>
+getOriginCaCertificatesOutput(
   GetOriginCaCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOriginCaCertificates:getOriginCaCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginCaCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOriginCaCertificates:getOriginCaCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginCaCertificatesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -30288,11 +30791,13 @@ pulumi.Output<GetOriginCloudRegionResult> getOriginCloudRegionOutput(
   GetOriginCloudRegionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOriginCloudRegion:getOriginCloudRegion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginCloudRegionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOriginCloudRegion:getOriginCloudRegion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginCloudRegionResult.fromMap);
 }
 
 /// ## Example Usage
@@ -30415,11 +30920,13 @@ pulumi.Output<GetOriginCloudRegionsInvokeResult> getOriginCloudRegionsOutput(
   GetOriginCloudRegionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOriginCloudRegions:getOriginCloudRegions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginCloudRegionsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOriginCloudRegions:getOriginCloudRegions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginCloudRegionsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -30538,15 +31045,18 @@ Future<GetOriginTlsComplianceModesResult> getOriginTlsComplianceModes(
   return GetOriginTlsComplianceModesResult.fromMap(result);
 }
 
-pulumi.Output<GetOriginTlsComplianceModesResult> getOriginTlsComplianceModesOutput(
+pulumi.Output<GetOriginTlsComplianceModesResult>
+getOriginTlsComplianceModesOutput(
   GetOriginTlsComplianceModesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getOriginTlsComplianceModes:getOriginTlsComplianceModes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOriginTlsComplianceModesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getOriginTlsComplianceModes:getOriginTlsComplianceModes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOriginTlsComplianceModesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -30736,11 +31246,13 @@ pulumi.Output<GetPageRuleResult> getPageRuleOutput(
   GetPageRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageRule:getPageRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageRule:getPageRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -30879,11 +31391,13 @@ pulumi.Output<GetPageShieldConnectionsResult> getPageShieldConnectionsOutput(
   GetPageShieldConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldConnections:getPageShieldConnections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldConnections:getPageShieldConnections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldConnectionsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -31095,15 +31609,18 @@ Future<GetPageShieldConnectionsListInvokeResult> getPageShieldConnectionsList(
   return GetPageShieldConnectionsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetPageShieldConnectionsListInvokeResult> getPageShieldConnectionsListOutput(
+pulumi.Output<GetPageShieldConnectionsListInvokeResult>
+getPageShieldConnectionsListOutput(
   GetPageShieldConnectionsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldConnectionsList:getPageShieldConnectionsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldConnectionsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldConnectionsList:getPageShieldConnectionsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldConnectionsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -31242,11 +31759,13 @@ pulumi.Output<GetPageShieldCookiesResult> getPageShieldCookiesOutput(
   GetPageShieldCookiesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldCookies:getPageShieldCookies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldCookiesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldCookies:getPageShieldCookies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldCookiesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -31472,15 +31991,18 @@ Future<GetPageShieldCookiesListInvokeResult> getPageShieldCookiesList(
   return GetPageShieldCookiesListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetPageShieldCookiesListInvokeResult> getPageShieldCookiesListOutput(
+pulumi.Output<GetPageShieldCookiesListInvokeResult>
+getPageShieldCookiesListOutput(
   GetPageShieldCookiesListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldCookiesList:getPageShieldCookiesList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldCookiesListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldCookiesList:getPageShieldCookiesList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldCookiesListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -31612,11 +32134,13 @@ pulumi.Output<GetPageShieldPoliciesInvokeResult> getPageShieldPoliciesOutput(
   GetPageShieldPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldPolicies:getPageShieldPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldPolicies:getPageShieldPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldPoliciesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -31755,11 +32279,13 @@ pulumi.Output<GetPageShieldPolicyResult> getPageShieldPolicyOutput(
   GetPageShieldPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldPolicy:getPageShieldPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldPolicy:getPageShieldPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldPolicyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -31898,11 +32424,13 @@ pulumi.Output<GetPageShieldScriptsResult> getPageShieldScriptsOutput(
   GetPageShieldScriptsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldScripts:getPageShieldScripts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldScriptsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldScripts:getPageShieldScripts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldScriptsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32107,15 +32635,18 @@ Future<GetPageShieldScriptsListInvokeResult> getPageShieldScriptsList(
   return GetPageShieldScriptsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetPageShieldScriptsListInvokeResult> getPageShieldScriptsListOutput(
+pulumi.Output<GetPageShieldScriptsListInvokeResult>
+getPageShieldScriptsListOutput(
   GetPageShieldScriptsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPageShieldScriptsList:getPageShieldScriptsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageShieldScriptsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPageShieldScriptsList:getPageShieldScriptsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageShieldScriptsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32258,11 +32789,13 @@ pulumi.Output<GetPagesDomainResult> getPagesDomainOutput(
   GetPagesDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPagesDomain:getPagesDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPagesDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPagesDomain:getPagesDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPagesDomainResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32398,11 +32931,13 @@ pulumi.Output<GetPagesDomainsInvokeResult> getPagesDomainsOutput(
   GetPagesDomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPagesDomains:getPagesDomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPagesDomainsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPagesDomains:getPagesDomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPagesDomainsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32538,11 +33073,13 @@ pulumi.Output<GetPagesProjectResult> getPagesProjectOutput(
   GetPagesProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPagesProject:getPagesProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPagesProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPagesProject:getPagesProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPagesProjectResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32671,11 +33208,13 @@ pulumi.Output<GetPagesProjectsInvokeResult> getPagesProjectsOutput(
   GetPagesProjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPagesProjects:getPagesProjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPagesProjectsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPagesProjects:getPagesProjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPagesProjectsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32810,11 +33349,13 @@ pulumi.Output<GetPipelineResult> getPipelineOutput(
   GetPipelineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPipeline:getPipeline',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPipeline:getPipeline',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -32949,11 +33490,13 @@ pulumi.Output<GetPipelineSinkResult> getPipelineSinkOutput(
   GetPipelineSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPipelineSink:getPipelineSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPipelineSink:getPipelineSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineSinkResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33102,11 +33645,13 @@ pulumi.Output<GetPipelineSinksInvokeResult> getPipelineSinksOutput(
   GetPipelineSinksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPipelineSinks:getPipelineSinks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineSinksInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPipelineSinks:getPipelineSinks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineSinksInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33241,11 +33786,13 @@ pulumi.Output<GetPipelineStreamResult> getPipelineStreamOutput(
   GetPipelineStreamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPipelineStream:getPipelineStream',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineStreamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPipelineStream:getPipelineStream',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineStreamResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33394,11 +33941,13 @@ pulumi.Output<GetPipelineStreamsInvokeResult> getPipelineStreamsOutput(
   GetPipelineStreamsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPipelineStreams:getPipelineStreams',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineStreamsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPipelineStreams:getPipelineStreams',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineStreamsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33526,11 +34075,13 @@ pulumi.Output<GetPrecursorResult> getPrecursorOutput(
   GetPrecursorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getPrecursor:getPrecursor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrecursorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getPrecursor:getPrecursor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrecursorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33672,11 +34223,13 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getQueue:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getQueue:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33825,11 +34378,13 @@ pulumi.Output<GetQueueConsumerResult> getQueueConsumerOutput(
   GetQueueConsumerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getQueueConsumer:getQueueConsumer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueConsumerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getQueueConsumer:getQueueConsumer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueConsumerResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -33971,11 +34526,13 @@ pulumi.Output<GetQueueConsumersInvokeResult> getQueueConsumersOutput(
   GetQueueConsumersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getQueueConsumers:getQueueConsumers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueConsumersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getQueueConsumers:getQueueConsumers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueConsumersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -34110,11 +34667,13 @@ pulumi.Output<GetQueuesInvokeResult> getQueuesOutput(
   GetQueuesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getQueues:getQueues',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueuesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getQueues:getQueues',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueuesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -34244,11 +34803,13 @@ pulumi.Output<GetR2BucketResult> getR2BucketOutput(
   GetR2BucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2Bucket:getR2Bucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2BucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2Bucket:getR2Bucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2BucketResult.fromMap);
 }
 
 /// ## Example Usage
@@ -34378,11 +34939,13 @@ pulumi.Output<GetR2BucketCorsResult> getR2BucketCorsOutput(
   GetR2BucketCorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2BucketCors:getR2BucketCors',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2BucketCorsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2BucketCors:getR2BucketCors',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2BucketCorsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -34523,15 +35086,18 @@ Future<GetR2BucketEventNotificationResult> getR2BucketEventNotification(
   return GetR2BucketEventNotificationResult.fromMap(result);
 }
 
-pulumi.Output<GetR2BucketEventNotificationResult> getR2BucketEventNotificationOutput(
+pulumi.Output<GetR2BucketEventNotificationResult>
+getR2BucketEventNotificationOutput(
   GetR2BucketEventNotificationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2BucketEventNotification:getR2BucketEventNotification',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2BucketEventNotificationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2BucketEventNotification:getR2BucketEventNotification',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2BucketEventNotificationResult.fromMap);
 }
 
 /// ## Example Usage
@@ -34661,11 +35227,13 @@ pulumi.Output<GetR2BucketLifecycleResult> getR2BucketLifecycleOutput(
   GetR2BucketLifecycleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2BucketLifecycle:getR2BucketLifecycle',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2BucketLifecycleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2BucketLifecycle:getR2BucketLifecycle',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2BucketLifecycleResult.fromMap);
 }
 
 /// ## Example Usage
@@ -34795,11 +35363,13 @@ pulumi.Output<GetR2BucketLockResult> getR2BucketLockOutput(
   GetR2BucketLockArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2BucketLock:getR2BucketLock',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2BucketLockResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2BucketLock:getR2BucketLock',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2BucketLockResult.fromMap);
 }
 
 /// ## Example Usage
@@ -34929,11 +35499,13 @@ pulumi.Output<GetR2BucketSippyResult> getR2BucketSippyOutput(
   GetR2BucketSippyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2BucketSippy:getR2BucketSippy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2BucketSippyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2BucketSippy:getR2BucketSippy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2BucketSippyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35078,11 +35650,13 @@ pulumi.Output<GetR2CustomDomainResult> getR2CustomDomainOutput(
   GetR2CustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2CustomDomain:getR2CustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2CustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2CustomDomain:getR2CustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2CustomDomainResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35218,11 +35792,13 @@ pulumi.Output<GetR2DataCatalogResult> getR2DataCatalogOutput(
   GetR2DataCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getR2DataCatalog:getR2DataCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetR2DataCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getR2DataCatalog:getR2DataCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetR2DataCatalogResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35357,11 +35933,13 @@ pulumi.Output<GetRateLimitResult> getRateLimitOutput(
   GetRateLimitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getRateLimit:getRateLimit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRateLimitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getRateLimit:getRateLimit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRateLimitResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35498,11 +36076,13 @@ pulumi.Output<GetRegionalHostnameResult> getRegionalHostnameOutput(
   GetRegionalHostnameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getRegionalHostname:getRegionalHostname',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionalHostnameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getRegionalHostname:getRegionalHostname',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionalHostnameResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35632,11 +36212,13 @@ pulumi.Output<GetRegionalHostnamesInvokeResult> getRegionalHostnamesOutput(
   GetRegionalHostnamesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getRegionalHostnames:getRegionalHostnames',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionalHostnamesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getRegionalHostnames:getRegionalHostnames',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionalHostnamesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35766,11 +36348,13 @@ pulumi.Output<GetRegionalTieredCacheResult> getRegionalTieredCacheOutput(
   GetRegionalTieredCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getRegionalTieredCache:getRegionalTieredCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionalTieredCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getRegionalTieredCache:getRegionalTieredCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionalTieredCacheResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -35906,11 +36490,13 @@ pulumi.Output<GetResourceGroupResult> getResourceGroupOutput(
   GetResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getResourceGroup:getResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getResourceGroup:getResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGroupResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -36053,11 +36639,13 @@ pulumi.Output<GetResourceGroupsInvokeResult> getResourceGroupsOutput(
   GetResourceGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getResourceGroups:getResourceGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGroupsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getResourceGroups:getResourceGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGroupsInvokeResult.fromMap);
 }
 
 /// &gt; By default, this data source stores every rule of the ruleset in `rules`. A managed ruleset can have thousands of rules, which makes the state large and plans slow. Set `includeRules = false` when you only need the ruleset's other attributes, such as its ID to deploy a managed ruleset. To look up the IDs of all the rulesets in an account or zone, use the `cloudflare.getRulesets` data source instead, which never includes rules.
@@ -36306,11 +36894,13 @@ pulumi.Output<GetRulesetResult> getRulesetOutput(
   GetRulesetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getRuleset:getRuleset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRulesetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getRuleset:getRuleset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRulesetResult.fromMap);
 }
 
 /// ## Example Usage
@@ -36433,11 +37023,13 @@ pulumi.Output<GetRulesetsInvokeResult> getRulesetsOutput(
   GetRulesetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getRulesets:getRulesets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRulesetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getRulesets:getRulesets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRulesetsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -36557,7 +37149,8 @@ pulumi.Output<GetRulesetsInvokeResult> getRulesetsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_schema_validation_operation_settings_get_schema_validation_operation_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSchemaValidationOperationSettingsResult> getSchemaValidationOperationSettings(
+Future<GetSchemaValidationOperationSettingsResult>
+getSchemaValidationOperationSettings(
   GetSchemaValidationOperationSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -36570,15 +37163,18 @@ Future<GetSchemaValidationOperationSettingsResult> getSchemaValidationOperationS
   return GetSchemaValidationOperationSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetSchemaValidationOperationSettingsResult> getSchemaValidationOperationSettingsOutput(
+pulumi.Output<GetSchemaValidationOperationSettingsResult>
+getSchemaValidationOperationSettingsOutput(
   GetSchemaValidationOperationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSchemaValidationOperationSettings:getSchemaValidationOperationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaValidationOperationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSchemaValidationOperationSettings:getSchemaValidationOperationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaValidationOperationSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -36691,7 +37287,8 @@ pulumi.Output<GetSchemaValidationOperationSettingsResult> getSchemaValidationOpe
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_schema_validation_operation_settings_list_get_schema_validation_operation_settings_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSchemaValidationOperationSettingsListInvokeResult> getSchemaValidationOperationSettingsList(
+Future<GetSchemaValidationOperationSettingsListInvokeResult>
+getSchemaValidationOperationSettingsList(
   GetSchemaValidationOperationSettingsListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -36704,15 +37301,18 @@ Future<GetSchemaValidationOperationSettingsListInvokeResult> getSchemaValidation
   return GetSchemaValidationOperationSettingsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetSchemaValidationOperationSettingsListInvokeResult> getSchemaValidationOperationSettingsListOutput(
+pulumi.Output<GetSchemaValidationOperationSettingsListInvokeResult>
+getSchemaValidationOperationSettingsListOutput(
   GetSchemaValidationOperationSettingsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSchemaValidationOperationSettingsList:getSchemaValidationOperationSettingsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaValidationOperationSettingsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSchemaValidationOperationSettingsList:getSchemaValidationOperationSettingsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaValidationOperationSettingsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -36852,15 +37452,18 @@ Future<GetSchemaValidationSchemasResult> getSchemaValidationSchemas(
   return GetSchemaValidationSchemasResult.fromMap(result);
 }
 
-pulumi.Output<GetSchemaValidationSchemasResult> getSchemaValidationSchemasOutput(
+pulumi.Output<GetSchemaValidationSchemasResult>
+getSchemaValidationSchemasOutput(
   GetSchemaValidationSchemasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSchemaValidationSchemas:getSchemaValidationSchemas',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaValidationSchemasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSchemaValidationSchemas:getSchemaValidationSchemas',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaValidationSchemasResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -36980,7 +37583,8 @@ pulumi.Output<GetSchemaValidationSchemasResult> getSchemaValidationSchemasOutput
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_schema_validation_schemas_list_get_schema_validation_schemas_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSchemaValidationSchemasListInvokeResult> getSchemaValidationSchemasList(
+Future<GetSchemaValidationSchemasListInvokeResult>
+getSchemaValidationSchemasList(
   GetSchemaValidationSchemasListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -36993,15 +37597,18 @@ Future<GetSchemaValidationSchemasListInvokeResult> getSchemaValidationSchemasLis
   return GetSchemaValidationSchemasListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetSchemaValidationSchemasListInvokeResult> getSchemaValidationSchemasListOutput(
+pulumi.Output<GetSchemaValidationSchemasListInvokeResult>
+getSchemaValidationSchemasListOutput(
   GetSchemaValidationSchemasListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSchemaValidationSchemasList:getSchemaValidationSchemasList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaValidationSchemasListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSchemaValidationSchemasList:getSchemaValidationSchemasList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaValidationSchemasListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -37127,15 +37734,18 @@ Future<GetSchemaValidationSettingsResult> getSchemaValidationSettings(
   return GetSchemaValidationSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetSchemaValidationSettingsResult> getSchemaValidationSettingsOutput(
+pulumi.Output<GetSchemaValidationSettingsResult>
+getSchemaValidationSettingsOutput(
   GetSchemaValidationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSchemaValidationSettings:getSchemaValidationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaValidationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSchemaValidationSettings:getSchemaValidationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaValidationSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -37270,11 +37880,13 @@ pulumi.Output<GetSecretsStoreResult> getSecretsStoreOutput(
   GetSecretsStoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSecretsStore:getSecretsStore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsStoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSecretsStore:getSecretsStore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsStoreResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -37416,11 +38028,13 @@ pulumi.Output<GetSecretsStoreSecretResult> getSecretsStoreSecretOutput(
   GetSecretsStoreSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSecretsStoreSecret:getSecretsStoreSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsStoreSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSecretsStoreSecret:getSecretsStoreSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsStoreSecretResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -37575,11 +38189,13 @@ pulumi.Output<GetSecretsStoreSecretsInvokeResult> getSecretsStoreSecretsOutput(
   GetSecretsStoreSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSecretsStoreSecrets:getSecretsStoreSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsStoreSecretsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSecretsStoreSecrets:getSecretsStoreSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsStoreSecretsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -37707,11 +38323,13 @@ pulumi.Output<GetSecretsStoresInvokeResult> getSecretsStoresOutput(
   GetSecretsStoresArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSecretsStores:getSecretsStores',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsStoresInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSecretsStores:getSecretsStores',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsStoresInvokeResult.fromMap);
 }
 
 /// Account-level Security Insights configuration for enabling or disabling
@@ -37833,15 +38451,18 @@ Future<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfiguration(
   return GetSecurityInsightsConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityInsightsConfigurationResult> getSecurityInsightsConfigurationOutput(
+pulumi.Output<GetSecurityInsightsConfigurationResult>
+getSecurityInsightsConfigurationOutput(
   GetSecurityInsightsConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSecurityInsightsConfiguration:getSecurityInsightsConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityInsightsConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSecurityInsightsConfiguration:getSecurityInsightsConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityInsightsConfigurationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -37973,11 +38594,13 @@ pulumi.Output<GetSecurityTxtResult> getSecurityTxtOutput(
   GetSecurityTxtArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSecurityTxt:getSecurityTxt',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityTxtResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSecurityTxt:getSecurityTxt',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityTxtResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -38132,11 +38755,13 @@ pulumi.Output<GetShareResult> getShareOutput(
   GetShareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getShare:getShare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getShare:getShare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareResult.fromMap);
 }
 
 /// ## Example Usage
@@ -38280,11 +38905,13 @@ pulumi.Output<GetShareRecipientResult> getShareRecipientOutput(
   GetShareRecipientArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getShareRecipient:getShareRecipient',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareRecipientResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getShareRecipient:getShareRecipient',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareRecipientResult.fromMap);
 }
 
 /// ## Example Usage
@@ -38421,11 +39048,13 @@ pulumi.Output<GetShareRecipientsInvokeResult> getShareRecipientsOutput(
   GetShareRecipientsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getShareRecipients:getShareRecipients',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareRecipientsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getShareRecipients:getShareRecipients',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareRecipientsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -38562,11 +39191,13 @@ pulumi.Output<GetShareResourceResult> getShareResourceOutput(
   GetShareResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getShareResource:getShareResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getShareResource:getShareResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareResourceResult.fromMap);
 }
 
 /// ## Example Usage
@@ -38710,11 +39341,13 @@ pulumi.Output<GetShareResourcesInvokeResult> getShareResourcesOutput(
   GetShareResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getShareResources:getShareResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareResourcesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getShareResources:getShareResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareResourcesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -38909,11 +39542,13 @@ pulumi.Output<GetSharesInvokeResult> getSharesOutput(
   GetSharesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getShares:getShares',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getShares:getShares',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39048,11 +39683,13 @@ pulumi.Output<GetSnippetResult> getSnippetOutput(
   GetSnippetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSnippet:getSnippet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnippetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSnippet:getSnippet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnippetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39078,11 +39715,13 @@ pulumi.Output<GetSnippetListInvokeResult> getSnippetListOutput(
   GetSnippetListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSnippetList:getSnippetList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnippetListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSnippetList:getSnippetList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnippetListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39210,11 +39849,13 @@ pulumi.Output<GetSnippetRulesResult> getSnippetRulesOutput(
   GetSnippetRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSnippetRules:getSnippetRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnippetRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSnippetRules:getSnippetRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnippetRulesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39342,11 +39983,13 @@ pulumi.Output<GetSnippetRulesListInvokeResult> getSnippetRulesListOutput(
   GetSnippetRulesListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSnippetRulesList:getSnippetRulesList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnippetRulesListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSnippetRulesList:getSnippetRulesList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnippetRulesListInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -39469,11 +40112,13 @@ pulumi.Output<GetSnippetsResult> getSnippetsOutput(
   GetSnippetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSnippets:getSnippets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnippetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSnippets:getSnippets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnippetsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_snippets_list_get_snippets_list_args_doc}
@@ -39495,11 +40140,13 @@ pulumi.Output<GetSnippetsListInvokeResult> getSnippetsListOutput(
   GetSnippetsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSnippetsList:getSnippetsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnippetsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSnippetsList:getSnippetsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnippetsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39634,11 +40281,13 @@ pulumi.Output<GetSpectrumApplicationResult> getSpectrumApplicationOutput(
   GetSpectrumApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSpectrumApplication:getSpectrumApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpectrumApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSpectrumApplication:getSpectrumApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpectrumApplicationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39762,15 +40411,18 @@ Future<GetSpectrumApplicationsInvokeResult> getSpectrumApplications(
   return GetSpectrumApplicationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetSpectrumApplicationsInvokeResult> getSpectrumApplicationsOutput(
+pulumi.Output<GetSpectrumApplicationsInvokeResult>
+getSpectrumApplicationsOutput(
   GetSpectrumApplicationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSpectrumApplications:getSpectrumApplications',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpectrumApplicationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSpectrumApplications:getSpectrumApplications',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpectrumApplicationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -39898,11 +40550,13 @@ pulumi.Output<GetSpectrumProtocolsInvokeResult> getSpectrumProtocolsOutput(
   GetSpectrumProtocolsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSpectrumProtocols:getSpectrumProtocols',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpectrumProtocolsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSpectrumProtocols:getSpectrumProtocols',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpectrumProtocolsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40036,11 +40690,13 @@ pulumi.Output<GetSsoConnectorResult> getSsoConnectorOutput(
   GetSsoConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSsoConnector:getSsoConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSsoConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSsoConnector:getSsoConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSsoConnectorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40167,11 +40823,13 @@ pulumi.Output<GetSsoConnectorsInvokeResult> getSsoConnectorsOutput(
   GetSsoConnectorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getSsoConnectors:getSsoConnectors',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSsoConnectorsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getSsoConnectors:getSsoConnectors',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSsoConnectorsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40308,11 +40966,13 @@ pulumi.Output<GetStreamResult> getStreamOutput(
   GetStreamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStream:getStream',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStream:getStream',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40449,11 +41109,13 @@ pulumi.Output<GetStreamAudioTrackResult> getStreamAudioTrackOutput(
   GetStreamAudioTrackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamAudioTrack:getStreamAudioTrack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamAudioTrackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamAudioTrack:getStreamAudioTrack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamAudioTrackResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40597,11 +41259,13 @@ pulumi.Output<GetStreamCaptionLanguageResult> getStreamCaptionLanguageOutput(
   GetStreamCaptionLanguageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamCaptionLanguage:getStreamCaptionLanguage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamCaptionLanguageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamCaptionLanguage:getStreamCaptionLanguage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamCaptionLanguageResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40738,11 +41402,13 @@ pulumi.Output<GetStreamDownloadResult> getStreamDownloadOutput(
   GetStreamDownloadArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamDownload:getStreamDownload',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamDownloadResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamDownload:getStreamDownload',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamDownloadResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -40878,11 +41544,13 @@ pulumi.Output<GetStreamKeyResult> getStreamKeyOutput(
   GetStreamKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamKey:getStreamKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamKey:getStreamKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamKeyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41018,11 +41686,13 @@ pulumi.Output<GetStreamLiveInputResult> getStreamLiveInputOutput(
   GetStreamLiveInputArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamLiveInput:getStreamLiveInput',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamLiveInputResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamLiveInput:getStreamLiveInput',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamLiveInputResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41158,11 +41828,13 @@ pulumi.Output<GetStreamWatermarkResult> getStreamWatermarkOutput(
   GetStreamWatermarkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamWatermark:getStreamWatermark',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamWatermarkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamWatermark:getStreamWatermark',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamWatermarkResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41291,11 +41963,13 @@ pulumi.Output<GetStreamWatermarksInvokeResult> getStreamWatermarksOutput(
   GetStreamWatermarksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamWatermarks:getStreamWatermarks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamWatermarksInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamWatermarks:getStreamWatermarks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamWatermarksInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41424,11 +42098,13 @@ pulumi.Output<GetStreamWebhookResult> getStreamWebhookOutput(
   GetStreamWebhookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreamWebhook:getStreamWebhook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamWebhookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreamWebhook:getStreamWebhook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamWebhookResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41649,11 +42325,13 @@ pulumi.Output<GetStreamsInvokeResult> getStreamsOutput(
   GetStreamsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getStreams:getStreams',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getStreams:getStreams',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41783,11 +42461,13 @@ pulumi.Output<GetTieredCacheResult> getTieredCacheOutput(
   GetTieredCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTieredCache:getTieredCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTieredCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTieredCache:getTieredCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTieredCacheResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -41924,11 +42604,13 @@ pulumi.Output<GetTokenValidationConfigResult> getTokenValidationConfigOutput(
   GetTokenValidationConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTokenValidationConfig:getTokenValidationConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTokenValidationConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTokenValidationConfig:getTokenValidationConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTokenValidationConfigResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42054,15 +42736,18 @@ Future<GetTokenValidationConfigsInvokeResult> getTokenValidationConfigs(
   return GetTokenValidationConfigsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetTokenValidationConfigsInvokeResult> getTokenValidationConfigsOutput(
+pulumi.Output<GetTokenValidationConfigsInvokeResult>
+getTokenValidationConfigsOutput(
   GetTokenValidationConfigsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTokenValidationConfigs:getTokenValidationConfigs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTokenValidationConfigsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTokenValidationConfigs:getTokenValidationConfigs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTokenValidationConfigsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42199,11 +42884,13 @@ pulumi.Output<GetTokenValidationRulesResult> getTokenValidationRulesOutput(
   GetTokenValidationRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTokenValidationRules:getTokenValidationRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTokenValidationRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTokenValidationRules:getTokenValidationRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTokenValidationRulesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42384,15 +43071,18 @@ Future<GetTokenValidationRulesListInvokeResult> getTokenValidationRulesList(
   return GetTokenValidationRulesListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetTokenValidationRulesListInvokeResult> getTokenValidationRulesListOutput(
+pulumi.Output<GetTokenValidationRulesListInvokeResult>
+getTokenValidationRulesListOutput(
   GetTokenValidationRulesListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTokenValidationRulesList:getTokenValidationRulesList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTokenValidationRulesListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTokenValidationRulesList:getTokenValidationRulesList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTokenValidationRulesListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42520,11 +43210,13 @@ pulumi.Output<GetTotalTlsResult> getTotalTlsOutput(
   GetTotalTlsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTotalTls:getTotalTls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTotalTlsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTotalTls:getTotalTls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTotalTlsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42661,11 +43353,13 @@ pulumi.Output<GetTurnstileWidgetResult> getTurnstileWidgetOutput(
   GetTurnstileWidgetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTurnstileWidget:getTurnstileWidget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTurnstileWidgetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTurnstileWidget:getTurnstileWidget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTurnstileWidgetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42816,11 +43510,13 @@ pulumi.Output<GetTurnstileWidgetsInvokeResult> getTurnstileWidgetsOutput(
   GetTurnstileWidgetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getTurnstileWidgets:getTurnstileWidgets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTurnstileWidgetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getTurnstileWidgets:getTurnstileWidgets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTurnstileWidgetsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -42948,11 +43644,13 @@ pulumi.Output<GetUniversalSslSettingResult> getUniversalSslSettingOutput(
   GetUniversalSslSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUniversalSslSetting:getUniversalSslSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUniversalSslSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUniversalSslSetting:getUniversalSslSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUniversalSslSettingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43120,15 +43818,18 @@ Future<GetUrlNormalizationSettingsResult> getUrlNormalizationSettings(
   return GetUrlNormalizationSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetUrlNormalizationSettingsResult> getUrlNormalizationSettingsOutput(
+pulumi.Output<GetUrlNormalizationSettingsResult>
+getUrlNormalizationSettingsOutput(
   GetUrlNormalizationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUrlNormalizationSettings:getUrlNormalizationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUrlNormalizationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUrlNormalizationSettings:getUrlNormalizationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUrlNormalizationSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43226,10 +43927,7 @@ pulumi.Output<GetUrlNormalizationSettingsResult> getUrlNormalizationSettingsOutp
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetUserResult> getUser(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetUserResult> getUser({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'cloudflare:index/getUser:getUser',
@@ -43239,15 +43937,16 @@ Future<GetUserResult> getUser(
   return GetUserResult.fromMap(result);
 }
 
-pulumi.Output<GetUserResult> getUserOutput(
-  {
+pulumi.Output<GetUserResult> getUserOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUser:getUser',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUser:getUser',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43382,11 +44081,13 @@ pulumi.Output<GetUserAgentBlockingRuleResult> getUserAgentBlockingRuleOutput(
   GetUserAgentBlockingRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUserAgentBlockingRule:getUserAgentBlockingRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAgentBlockingRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUserAgentBlockingRule:getUserAgentBlockingRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAgentBlockingRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43531,15 +44232,18 @@ Future<GetUserAgentBlockingRulesInvokeResult> getUserAgentBlockingRules(
   return GetUserAgentBlockingRulesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetUserAgentBlockingRulesInvokeResult> getUserAgentBlockingRulesOutput(
+pulumi.Output<GetUserAgentBlockingRulesInvokeResult>
+getUserAgentBlockingRulesOutput(
   GetUserAgentBlockingRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUserAgentBlockingRules:getUserAgentBlockingRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAgentBlockingRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUserAgentBlockingRules:getUserAgentBlockingRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAgentBlockingRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43675,11 +44379,13 @@ pulumi.Output<GetUserGroupResult> getUserGroupOutput(
   GetUserGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUserGroup:getUserGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUserGroup:getUserGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserGroupResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43829,11 +44535,13 @@ pulumi.Output<GetUserGroupMembersResult> getUserGroupMembersOutput(
   GetUserGroupMembersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUserGroupMembers:getUserGroupMembers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserGroupMembersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUserGroupMembers:getUserGroupMembers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserGroupMembersResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -43983,11 +44691,13 @@ pulumi.Output<GetUserGroupsInvokeResult> getUserGroupsOutput(
   GetUserGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getUserGroups:getUserGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserGroupsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getUserGroups:getUserGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserGroupsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44107,7 +44817,8 @@ pulumi.Output<GetUserGroupsInvokeResult> getUserGroupsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_vulnerability_scanner_credential_get_vulnerability_scanner_credential_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVulnerabilityScannerCredentialResult> getVulnerabilityScannerCredential(
+Future<GetVulnerabilityScannerCredentialResult>
+getVulnerabilityScannerCredential(
   GetVulnerabilityScannerCredentialArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -44120,15 +44831,18 @@ Future<GetVulnerabilityScannerCredentialResult> getVulnerabilityScannerCredentia
   return GetVulnerabilityScannerCredentialResult.fromMap(result);
 }
 
-pulumi.Output<GetVulnerabilityScannerCredentialResult> getVulnerabilityScannerCredentialOutput(
+pulumi.Output<GetVulnerabilityScannerCredentialResult>
+getVulnerabilityScannerCredentialOutput(
   GetVulnerabilityScannerCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getVulnerabilityScannerCredential:getVulnerabilityScannerCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVulnerabilityScannerCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getVulnerabilityScannerCredential:getVulnerabilityScannerCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVulnerabilityScannerCredentialResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44241,7 +44955,8 @@ pulumi.Output<GetVulnerabilityScannerCredentialResult> getVulnerabilityScannerCr
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_vulnerability_scanner_credential_set_get_vulnerability_scanner_credential_set_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVulnerabilityScannerCredentialSetResult> getVulnerabilityScannerCredentialSet(
+Future<GetVulnerabilityScannerCredentialSetResult>
+getVulnerabilityScannerCredentialSet(
   GetVulnerabilityScannerCredentialSetArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -44254,15 +44969,18 @@ Future<GetVulnerabilityScannerCredentialSetResult> getVulnerabilityScannerCreden
   return GetVulnerabilityScannerCredentialSetResult.fromMap(result);
 }
 
-pulumi.Output<GetVulnerabilityScannerCredentialSetResult> getVulnerabilityScannerCredentialSetOutput(
+pulumi.Output<GetVulnerabilityScannerCredentialSetResult>
+getVulnerabilityScannerCredentialSetOutput(
   GetVulnerabilityScannerCredentialSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getVulnerabilityScannerCredentialSet:getVulnerabilityScannerCredentialSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVulnerabilityScannerCredentialSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getVulnerabilityScannerCredentialSet:getVulnerabilityScannerCredentialSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVulnerabilityScannerCredentialSetResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44368,7 +45086,8 @@ pulumi.Output<GetVulnerabilityScannerCredentialSetResult> getVulnerabilityScanne
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_vulnerability_scanner_credential_sets_get_vulnerability_scanner_credential_sets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVulnerabilityScannerCredentialSetsInvokeResult> getVulnerabilityScannerCredentialSets(
+Future<GetVulnerabilityScannerCredentialSetsInvokeResult>
+getVulnerabilityScannerCredentialSets(
   GetVulnerabilityScannerCredentialSetsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -44381,15 +45100,18 @@ Future<GetVulnerabilityScannerCredentialSetsInvokeResult> getVulnerabilityScanne
   return GetVulnerabilityScannerCredentialSetsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetVulnerabilityScannerCredentialSetsInvokeResult> getVulnerabilityScannerCredentialSetsOutput(
+pulumi.Output<GetVulnerabilityScannerCredentialSetsInvokeResult>
+getVulnerabilityScannerCredentialSetsOutput(
   GetVulnerabilityScannerCredentialSetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getVulnerabilityScannerCredentialSets:getVulnerabilityScannerCredentialSets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVulnerabilityScannerCredentialSetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getVulnerabilityScannerCredentialSets:getVulnerabilityScannerCredentialSets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVulnerabilityScannerCredentialSetsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44502,7 +45224,8 @@ pulumi.Output<GetVulnerabilityScannerCredentialSetsInvokeResult> getVulnerabilit
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_vulnerability_scanner_credentials_get_vulnerability_scanner_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVulnerabilityScannerCredentialsInvokeResult> getVulnerabilityScannerCredentials(
+Future<GetVulnerabilityScannerCredentialsInvokeResult>
+getVulnerabilityScannerCredentials(
   GetVulnerabilityScannerCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -44515,15 +45238,18 @@ Future<GetVulnerabilityScannerCredentialsInvokeResult> getVulnerabilityScannerCr
   return GetVulnerabilityScannerCredentialsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetVulnerabilityScannerCredentialsInvokeResult> getVulnerabilityScannerCredentialsOutput(
+pulumi.Output<GetVulnerabilityScannerCredentialsInvokeResult>
+getVulnerabilityScannerCredentialsOutput(
   GetVulnerabilityScannerCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getVulnerabilityScannerCredentials:getVulnerabilityScannerCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVulnerabilityScannerCredentialsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getVulnerabilityScannerCredentials:getVulnerabilityScannerCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVulnerabilityScannerCredentialsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44636,7 +45362,8 @@ pulumi.Output<GetVulnerabilityScannerCredentialsInvokeResult> getVulnerabilitySc
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_vulnerability_scanner_target_environment_get_vulnerability_scanner_target_environment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVulnerabilityScannerTargetEnvironmentResult> getVulnerabilityScannerTargetEnvironment(
+Future<GetVulnerabilityScannerTargetEnvironmentResult>
+getVulnerabilityScannerTargetEnvironment(
   GetVulnerabilityScannerTargetEnvironmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -44649,15 +45376,18 @@ Future<GetVulnerabilityScannerTargetEnvironmentResult> getVulnerabilityScannerTa
   return GetVulnerabilityScannerTargetEnvironmentResult.fromMap(result);
 }
 
-pulumi.Output<GetVulnerabilityScannerTargetEnvironmentResult> getVulnerabilityScannerTargetEnvironmentOutput(
+pulumi.Output<GetVulnerabilityScannerTargetEnvironmentResult>
+getVulnerabilityScannerTargetEnvironmentOutput(
   GetVulnerabilityScannerTargetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getVulnerabilityScannerTargetEnvironment:getVulnerabilityScannerTargetEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVulnerabilityScannerTargetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getVulnerabilityScannerTargetEnvironment:getVulnerabilityScannerTargetEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVulnerabilityScannerTargetEnvironmentResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44763,7 +45493,8 @@ pulumi.Output<GetVulnerabilityScannerTargetEnvironmentResult> getVulnerabilitySc
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_vulnerability_scanner_target_environments_get_vulnerability_scanner_target_environments_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetVulnerabilityScannerTargetEnvironmentsInvokeResult> getVulnerabilityScannerTargetEnvironments(
+Future<GetVulnerabilityScannerTargetEnvironmentsInvokeResult>
+getVulnerabilityScannerTargetEnvironments(
   GetVulnerabilityScannerTargetEnvironmentsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -44776,15 +45507,18 @@ Future<GetVulnerabilityScannerTargetEnvironmentsInvokeResult> getVulnerabilitySc
   return GetVulnerabilityScannerTargetEnvironmentsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetVulnerabilityScannerTargetEnvironmentsInvokeResult> getVulnerabilityScannerTargetEnvironmentsOutput(
+pulumi.Output<GetVulnerabilityScannerTargetEnvironmentsInvokeResult>
+getVulnerabilityScannerTargetEnvironmentsOutput(
   GetVulnerabilityScannerTargetEnvironmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getVulnerabilityScannerTargetEnvironments:getVulnerabilityScannerTargetEnvironments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVulnerabilityScannerTargetEnvironmentsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getVulnerabilityScannerTargetEnvironments:getVulnerabilityScannerTargetEnvironments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVulnerabilityScannerTargetEnvironmentsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -44907,11 +45641,13 @@ pulumi.Output<GetWafPayloadLoggingKeyResult> getWafPayloadLoggingKeyOutput(
   GetWafPayloadLoggingKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWafPayloadLoggingKey:getWafPayloadLoggingKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWafPayloadLoggingKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWafPayloadLoggingKey:getWafPayloadLoggingKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWafPayloadLoggingKeyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45046,11 +45782,13 @@ pulumi.Output<GetWaitingRoomResult> getWaitingRoomOutput(
   GetWaitingRoomArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWaitingRoom:getWaitingRoom',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaitingRoomResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWaitingRoom:getWaitingRoom',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaitingRoomResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45192,11 +45930,13 @@ pulumi.Output<GetWaitingRoomEventResult> getWaitingRoomEventOutput(
   GetWaitingRoomEventArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWaitingRoomEvent:getWaitingRoomEvent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaitingRoomEventResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWaitingRoomEvent:getWaitingRoomEvent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaitingRoomEventResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45331,11 +46071,13 @@ pulumi.Output<GetWaitingRoomEventsInvokeResult> getWaitingRoomEventsOutput(
   GetWaitingRoomEventsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWaitingRoomEvents:getWaitingRoomEvents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaitingRoomEventsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWaitingRoomEvents:getWaitingRoomEvents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaitingRoomEventsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45470,11 +46212,13 @@ pulumi.Output<GetWaitingRoomRulesResult> getWaitingRoomRulesOutput(
   GetWaitingRoomRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWaitingRoomRules:getWaitingRoomRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaitingRoomRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWaitingRoomRules:getWaitingRoomRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaitingRoomRulesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45602,11 +46346,13 @@ pulumi.Output<GetWaitingRoomSettingsResult> getWaitingRoomSettingsOutput(
   GetWaitingRoomSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWaitingRoomSettings:getWaitingRoomSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaitingRoomSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWaitingRoomSettings:getWaitingRoomSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaitingRoomSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45740,11 +46486,13 @@ pulumi.Output<GetWaitingRoomsInvokeResult> getWaitingRoomsOutput(
   GetWaitingRoomsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWaitingRooms:getWaitingRooms',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWaitingRoomsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWaitingRooms:getWaitingRooms',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWaitingRoomsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -45879,11 +46627,13 @@ pulumi.Output<GetWeb3HostnameResult> getWeb3HostnameOutput(
   GetWeb3HostnameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWeb3Hostname:getWeb3Hostname',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWeb3HostnameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWeb3Hostname:getWeb3Hostname',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWeb3HostnameResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46011,11 +46761,13 @@ pulumi.Output<GetWeb3HostnamesInvokeResult> getWeb3HostnamesOutput(
   GetWeb3HostnamesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWeb3Hostnames:getWeb3Hostnames',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWeb3HostnamesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWeb3Hostnames:getWeb3Hostnames',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWeb3HostnamesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46149,11 +46901,13 @@ pulumi.Output<GetWebAnalyticsSiteResult> getWebAnalyticsSiteOutput(
   GetWebAnalyticsSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWebAnalyticsSite:getWebAnalyticsSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAnalyticsSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWebAnalyticsSite:getWebAnalyticsSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAnalyticsSiteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46287,11 +47041,13 @@ pulumi.Output<GetWebAnalyticsSitesInvokeResult> getWebAnalyticsSitesOutput(
   GetWebAnalyticsSitesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWebAnalyticsSites:getWebAnalyticsSites',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAnalyticsSitesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWebAnalyticsSites:getWebAnalyticsSites',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAnalyticsSitesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46435,11 +47191,13 @@ pulumi.Output<GetWorkerResult> getWorkerOutput(
   GetWorkerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorker:getWorker',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorker:getWorker',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46595,11 +47353,13 @@ pulumi.Output<GetWorkerVersionResult> getWorkerVersionOutput(
   GetWorkerVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkerVersion:getWorkerVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkerVersion:getWorkerVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerVersionResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46743,11 +47503,13 @@ pulumi.Output<GetWorkerVersionsInvokeResult> getWorkerVersionsOutput(
   GetWorkerVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkerVersions:getWorkerVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkerVersionsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkerVersions:getWorkerVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkerVersionsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -46884,11 +47646,13 @@ pulumi.Output<GetWorkersInvokeResult> getWorkersOutput(
   GetWorkersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkers:getWorkers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkers:getWorkers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47031,11 +47795,13 @@ pulumi.Output<GetWorkersCronTriggerResult> getWorkersCronTriggerOutput(
   GetWorkersCronTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersCronTrigger:getWorkersCronTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersCronTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersCronTrigger:getWorkersCronTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersCronTriggerResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47174,11 +47940,13 @@ pulumi.Output<GetWorkersCustomDomainResult> getWorkersCustomDomainOutput(
   GetWorkersCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersCustomDomain:getWorkersCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersCustomDomain:getWorkersCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersCustomDomainResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47355,15 +48123,18 @@ Future<GetWorkersCustomDomainsInvokeResult> getWorkersCustomDomains(
   return GetWorkersCustomDomainsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkersCustomDomainsInvokeResult> getWorkersCustomDomainsOutput(
+pulumi.Output<GetWorkersCustomDomainsInvokeResult>
+getWorkersCustomDomainsOutput(
   GetWorkersCustomDomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersCustomDomains:getWorkersCustomDomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersCustomDomainsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersCustomDomains:getWorkersCustomDomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersCustomDomainsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47514,11 +48285,13 @@ pulumi.Output<GetWorkersDeploymentResult> getWorkersDeploymentOutput(
   GetWorkersDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersDeployment:getWorkersDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersDeployment:getWorkersDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersDeploymentResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47676,11 +48449,13 @@ pulumi.Output<GetWorkersDeploymentsInvokeResult> getWorkersDeploymentsOutput(
   GetWorkersDeploymentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersDeployments:getWorkersDeployments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersDeploymentsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersDeployments:getWorkersDeployments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersDeploymentsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47804,7 +48579,8 @@ pulumi.Output<GetWorkersDeploymentsInvokeResult> getWorkersDeploymentsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_workers_for_platforms_dispatch_namespace_get_workers_for_platforms_dispatch_namespace_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWorkersForPlatformsDispatchNamespaceResult> getWorkersForPlatformsDispatchNamespace(
+Future<GetWorkersForPlatformsDispatchNamespaceResult>
+getWorkersForPlatformsDispatchNamespace(
   GetWorkersForPlatformsDispatchNamespaceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -47817,15 +48593,18 @@ Future<GetWorkersForPlatformsDispatchNamespaceResult> getWorkersForPlatformsDisp
   return GetWorkersForPlatformsDispatchNamespaceResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkersForPlatformsDispatchNamespaceResult> getWorkersForPlatformsDispatchNamespaceOutput(
+pulumi.Output<GetWorkersForPlatformsDispatchNamespaceResult>
+getWorkersForPlatformsDispatchNamespaceOutput(
   GetWorkersForPlatformsDispatchNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersForPlatformsDispatchNamespace:getWorkersForPlatformsDispatchNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersForPlatformsDispatchNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersForPlatformsDispatchNamespace:getWorkersForPlatformsDispatchNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersForPlatformsDispatchNamespaceResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -47941,7 +48720,8 @@ pulumi.Output<GetWorkersForPlatformsDispatchNamespaceResult> getWorkersForPlatfo
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_workers_for_platforms_dispatch_namespaces_get_workers_for_platforms_dispatch_namespaces_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWorkersForPlatformsDispatchNamespacesInvokeResult> getWorkersForPlatformsDispatchNamespaces(
+Future<GetWorkersForPlatformsDispatchNamespacesInvokeResult>
+getWorkersForPlatformsDispatchNamespaces(
   GetWorkersForPlatformsDispatchNamespacesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -47954,15 +48734,18 @@ Future<GetWorkersForPlatformsDispatchNamespacesInvokeResult> getWorkersForPlatfo
   return GetWorkersForPlatformsDispatchNamespacesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetWorkersForPlatformsDispatchNamespacesInvokeResult> getWorkersForPlatformsDispatchNamespacesOutput(
+pulumi.Output<GetWorkersForPlatformsDispatchNamespacesInvokeResult>
+getWorkersForPlatformsDispatchNamespacesOutput(
   GetWorkersForPlatformsDispatchNamespacesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersForPlatformsDispatchNamespaces:getWorkersForPlatformsDispatchNamespaces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersForPlatformsDispatchNamespacesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersForPlatformsDispatchNamespaces:getWorkersForPlatformsDispatchNamespaces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersForPlatformsDispatchNamespacesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48104,11 +48887,13 @@ pulumi.Output<GetWorkersKvResult> getWorkersKvOutput(
   GetWorkersKvArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersKv:getWorkersKv',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersKvResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersKv:getWorkersKv',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersKvResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48244,11 +49029,13 @@ pulumi.Output<GetWorkersKvNamespaceResult> getWorkersKvNamespaceOutput(
   GetWorkersKvNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersKvNamespace:getWorkersKvNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersKvNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersKvNamespace:getWorkersKvNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersKvNamespaceResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48391,11 +49178,13 @@ pulumi.Output<GetWorkersKvNamespacesInvokeResult> getWorkersKvNamespacesOutput(
   GetWorkersKvNamespacesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersKvNamespaces:getWorkersKvNamespaces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersKvNamespacesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersKvNamespaces:getWorkersKvNamespaces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersKvNamespacesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48531,11 +49320,13 @@ pulumi.Output<GetWorkersRouteResult> getWorkersRouteOutput(
   GetWorkersRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersRoute:getWorkersRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersRoute:getWorkersRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersRouteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48664,11 +49455,13 @@ pulumi.Output<GetWorkersRoutesInvokeResult> getWorkersRoutesOutput(
   GetWorkersRoutesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersRoutes:getWorkersRoutes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersRoutesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersRoutes:getWorkersRoutes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersRoutesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48812,11 +49605,13 @@ pulumi.Output<GetWorkersScriptResult> getWorkersScriptOutput(
   GetWorkersScriptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersScript:getWorkersScript',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersScriptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersScript:getWorkersScript',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersScriptResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -48960,11 +49755,13 @@ pulumi.Output<GetWorkersScriptSubdomainResult> getWorkersScriptSubdomainOutput(
   GetWorkersScriptSubdomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersScriptSubdomain:getWorkersScriptSubdomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersScriptSubdomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersScriptSubdomain:getWorkersScriptSubdomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersScriptSubdomainResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49108,11 +49905,13 @@ pulumi.Output<GetWorkersScriptsInvokeResult> getWorkersScriptsOutput(
   GetWorkersScriptsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkersScripts:getWorkersScripts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkersScriptsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkersScripts:getWorkersScripts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkersScriptsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49257,11 +50056,13 @@ pulumi.Output<GetWorkflowResult> getWorkflowOutput(
   GetWorkflowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkflow:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkflow:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49406,11 +50207,13 @@ pulumi.Output<GetWorkflowsInvokeResult> getWorkflowsOutput(
   GetWorkflowsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getWorkflows:getWorkflows',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getWorkflows:getWorkflows',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49528,7 +50331,8 @@ pulumi.Output<GetWorkflowsInvokeResult> getWorkflowsOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_ai_controls_mcp_portal_get_zero_trust_access_ai_controls_mcp_portal_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessAiControlsMcpPortalResult> getZeroTrustAccessAiControlsMcpPortal(
+Future<GetZeroTrustAccessAiControlsMcpPortalResult>
+getZeroTrustAccessAiControlsMcpPortal(
   GetZeroTrustAccessAiControlsMcpPortalArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -49541,15 +50345,18 @@ Future<GetZeroTrustAccessAiControlsMcpPortalResult> getZeroTrustAccessAiControls
   return GetZeroTrustAccessAiControlsMcpPortalResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessAiControlsMcpPortalResult> getZeroTrustAccessAiControlsMcpPortalOutput(
+pulumi.Output<GetZeroTrustAccessAiControlsMcpPortalResult>
+getZeroTrustAccessAiControlsMcpPortalOutput(
   GetZeroTrustAccessAiControlsMcpPortalArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessAiControlsMcpPortal:getZeroTrustAccessAiControlsMcpPortal',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessAiControlsMcpPortalResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessAiControlsMcpPortal:getZeroTrustAccessAiControlsMcpPortal',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessAiControlsMcpPortalResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49667,7 +50474,8 @@ pulumi.Output<GetZeroTrustAccessAiControlsMcpPortalResult> getZeroTrustAccessAiC
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_ai_controls_mcp_portals_get_zero_trust_access_ai_controls_mcp_portals_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessAiControlsMcpPortalsInvokeResult> getZeroTrustAccessAiControlsMcpPortals(
+Future<GetZeroTrustAccessAiControlsMcpPortalsInvokeResult>
+getZeroTrustAccessAiControlsMcpPortals(
   GetZeroTrustAccessAiControlsMcpPortalsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -49680,15 +50488,18 @@ Future<GetZeroTrustAccessAiControlsMcpPortalsInvokeResult> getZeroTrustAccessAiC
   return GetZeroTrustAccessAiControlsMcpPortalsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessAiControlsMcpPortalsInvokeResult> getZeroTrustAccessAiControlsMcpPortalsOutput(
+pulumi.Output<GetZeroTrustAccessAiControlsMcpPortalsInvokeResult>
+getZeroTrustAccessAiControlsMcpPortalsOutput(
   GetZeroTrustAccessAiControlsMcpPortalsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessAiControlsMcpPortals:getZeroTrustAccessAiControlsMcpPortals',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessAiControlsMcpPortalsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessAiControlsMcpPortals:getZeroTrustAccessAiControlsMcpPortals',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessAiControlsMcpPortalsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49806,7 +50617,8 @@ pulumi.Output<GetZeroTrustAccessAiControlsMcpPortalsInvokeResult> getZeroTrustAc
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_ai_controls_mcp_server_get_zero_trust_access_ai_controls_mcp_server_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessAiControlsMcpServerResult> getZeroTrustAccessAiControlsMcpServer(
+Future<GetZeroTrustAccessAiControlsMcpServerResult>
+getZeroTrustAccessAiControlsMcpServer(
   GetZeroTrustAccessAiControlsMcpServerArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -49819,15 +50631,18 @@ Future<GetZeroTrustAccessAiControlsMcpServerResult> getZeroTrustAccessAiControls
   return GetZeroTrustAccessAiControlsMcpServerResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessAiControlsMcpServerResult> getZeroTrustAccessAiControlsMcpServerOutput(
+pulumi.Output<GetZeroTrustAccessAiControlsMcpServerResult>
+getZeroTrustAccessAiControlsMcpServerOutput(
   GetZeroTrustAccessAiControlsMcpServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessAiControlsMcpServer:getZeroTrustAccessAiControlsMcpServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessAiControlsMcpServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessAiControlsMcpServer:getZeroTrustAccessAiControlsMcpServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessAiControlsMcpServerResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -49945,7 +50760,8 @@ pulumi.Output<GetZeroTrustAccessAiControlsMcpServerResult> getZeroTrustAccessAiC
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_ai_controls_mcp_servers_get_zero_trust_access_ai_controls_mcp_servers_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessAiControlsMcpServersInvokeResult> getZeroTrustAccessAiControlsMcpServers(
+Future<GetZeroTrustAccessAiControlsMcpServersInvokeResult>
+getZeroTrustAccessAiControlsMcpServers(
   GetZeroTrustAccessAiControlsMcpServersArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -49958,15 +50774,18 @@ Future<GetZeroTrustAccessAiControlsMcpServersInvokeResult> getZeroTrustAccessAiC
   return GetZeroTrustAccessAiControlsMcpServersInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessAiControlsMcpServersInvokeResult> getZeroTrustAccessAiControlsMcpServersOutput(
+pulumi.Output<GetZeroTrustAccessAiControlsMcpServersInvokeResult>
+getZeroTrustAccessAiControlsMcpServersOutput(
   GetZeroTrustAccessAiControlsMcpServersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessAiControlsMcpServers:getZeroTrustAccessAiControlsMcpServers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessAiControlsMcpServersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessAiControlsMcpServers:getZeroTrustAccessAiControlsMcpServers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessAiControlsMcpServersInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -50099,15 +50918,18 @@ Future<GetZeroTrustAccessApplicationResult> getZeroTrustAccessApplication(
   return GetZeroTrustAccessApplicationResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessApplicationResult> getZeroTrustAccessApplicationOutput(
+pulumi.Output<GetZeroTrustAccessApplicationResult>
+getZeroTrustAccessApplicationOutput(
   GetZeroTrustAccessApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessApplication:getZeroTrustAccessApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessApplication:getZeroTrustAccessApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessApplicationResult.fromMap);
 }
 
 /// ## Example Usage
@@ -50255,7 +51077,8 @@ pulumi.Output<GetZeroTrustAccessApplicationResult> getZeroTrustAccessApplication
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_applications_get_zero_trust_access_applications_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessApplicationsInvokeResult> getZeroTrustAccessApplications(
+Future<GetZeroTrustAccessApplicationsInvokeResult>
+getZeroTrustAccessApplications(
   GetZeroTrustAccessApplicationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -50268,15 +51091,18 @@ Future<GetZeroTrustAccessApplicationsInvokeResult> getZeroTrustAccessApplication
   return GetZeroTrustAccessApplicationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessApplicationsInvokeResult> getZeroTrustAccessApplicationsOutput(
+pulumi.Output<GetZeroTrustAccessApplicationsInvokeResult>
+getZeroTrustAccessApplicationsOutput(
   GetZeroTrustAccessApplicationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessApplications:getZeroTrustAccessApplications',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessApplicationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessApplications:getZeroTrustAccessApplications',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessApplicationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -50409,15 +51235,18 @@ Future<GetZeroTrustAccessCustomPageResult> getZeroTrustAccessCustomPage(
   return GetZeroTrustAccessCustomPageResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessCustomPageResult> getZeroTrustAccessCustomPageOutput(
+pulumi.Output<GetZeroTrustAccessCustomPageResult>
+getZeroTrustAccessCustomPageOutput(
   GetZeroTrustAccessCustomPageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessCustomPage:getZeroTrustAccessCustomPage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessCustomPageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessCustomPage:getZeroTrustAccessCustomPage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessCustomPageResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -50543,15 +51372,18 @@ Future<GetZeroTrustAccessCustomPagesInvokeResult> getZeroTrustAccessCustomPages(
   return GetZeroTrustAccessCustomPagesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessCustomPagesInvokeResult> getZeroTrustAccessCustomPagesOutput(
+pulumi.Output<GetZeroTrustAccessCustomPagesInvokeResult>
+getZeroTrustAccessCustomPagesOutput(
   GetZeroTrustAccessCustomPagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessCustomPages:getZeroTrustAccessCustomPages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessCustomPagesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessCustomPages:getZeroTrustAccessCustomPages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessCustomPagesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -50697,11 +51529,13 @@ pulumi.Output<GetZeroTrustAccessGroupResult> getZeroTrustAccessGroupOutput(
   GetZeroTrustAccessGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessGroup:getZeroTrustAccessGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessGroup:getZeroTrustAccessGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessGroupResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -50850,15 +51684,18 @@ Future<GetZeroTrustAccessGroupsInvokeResult> getZeroTrustAccessGroups(
   return GetZeroTrustAccessGroupsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessGroupsInvokeResult> getZeroTrustAccessGroupsOutput(
+pulumi.Output<GetZeroTrustAccessGroupsInvokeResult>
+getZeroTrustAccessGroupsOutput(
   GetZeroTrustAccessGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessGroups:getZeroTrustAccessGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessGroupsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessGroups:getZeroTrustAccessGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessGroupsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -50989,7 +51826,8 @@ pulumi.Output<GetZeroTrustAccessGroupsInvokeResult> getZeroTrustAccessGroupsOutp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_identity_provider_get_zero_trust_access_identity_provider_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessIdentityProviderResult> getZeroTrustAccessIdentityProvider(
+Future<GetZeroTrustAccessIdentityProviderResult>
+getZeroTrustAccessIdentityProvider(
   GetZeroTrustAccessIdentityProviderArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51002,15 +51840,18 @@ Future<GetZeroTrustAccessIdentityProviderResult> getZeroTrustAccessIdentityProvi
   return GetZeroTrustAccessIdentityProviderResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessIdentityProviderResult> getZeroTrustAccessIdentityProviderOutput(
+pulumi.Output<GetZeroTrustAccessIdentityProviderResult>
+getZeroTrustAccessIdentityProviderOutput(
   GetZeroTrustAccessIdentityProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessIdentityProvider:getZeroTrustAccessIdentityProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessIdentityProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessIdentityProvider:getZeroTrustAccessIdentityProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessIdentityProviderResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -51141,7 +51982,8 @@ pulumi.Output<GetZeroTrustAccessIdentityProviderResult> getZeroTrustAccessIdenti
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_identity_providers_get_zero_trust_access_identity_providers_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessIdentityProvidersInvokeResult> getZeroTrustAccessIdentityProviders(
+Future<GetZeroTrustAccessIdentityProvidersInvokeResult>
+getZeroTrustAccessIdentityProviders(
   GetZeroTrustAccessIdentityProvidersArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51154,15 +51996,18 @@ Future<GetZeroTrustAccessIdentityProvidersInvokeResult> getZeroTrustAccessIdenti
   return GetZeroTrustAccessIdentityProvidersInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessIdentityProvidersInvokeResult> getZeroTrustAccessIdentityProvidersOutput(
+pulumi.Output<GetZeroTrustAccessIdentityProvidersInvokeResult>
+getZeroTrustAccessIdentityProvidersOutput(
   GetZeroTrustAccessIdentityProvidersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessIdentityProviders:getZeroTrustAccessIdentityProviders',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessIdentityProvidersInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessIdentityProviders:getZeroTrustAccessIdentityProviders',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessIdentityProvidersInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -51280,7 +52125,8 @@ pulumi.Output<GetZeroTrustAccessIdentityProvidersInvokeResult> getZeroTrustAcces
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_infrastructure_target_get_zero_trust_access_infrastructure_target_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessInfrastructureTargetResult> getZeroTrustAccessInfrastructureTarget(
+Future<GetZeroTrustAccessInfrastructureTargetResult>
+getZeroTrustAccessInfrastructureTarget(
   GetZeroTrustAccessInfrastructureTargetArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51293,15 +52139,18 @@ Future<GetZeroTrustAccessInfrastructureTargetResult> getZeroTrustAccessInfrastru
   return GetZeroTrustAccessInfrastructureTargetResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessInfrastructureTargetResult> getZeroTrustAccessInfrastructureTargetOutput(
+pulumi.Output<GetZeroTrustAccessInfrastructureTargetResult>
+getZeroTrustAccessInfrastructureTargetOutput(
   GetZeroTrustAccessInfrastructureTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessInfrastructureTarget:getZeroTrustAccessInfrastructureTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessInfrastructureTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessInfrastructureTarget:getZeroTrustAccessInfrastructureTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessInfrastructureTargetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -51563,7 +52412,8 @@ pulumi.Output<GetZeroTrustAccessInfrastructureTargetResult> getZeroTrustAccessIn
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_infrastructure_targets_get_zero_trust_access_infrastructure_targets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessInfrastructureTargetsInvokeResult> getZeroTrustAccessInfrastructureTargets(
+Future<GetZeroTrustAccessInfrastructureTargetsInvokeResult>
+getZeroTrustAccessInfrastructureTargets(
   GetZeroTrustAccessInfrastructureTargetsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51576,15 +52426,18 @@ Future<GetZeroTrustAccessInfrastructureTargetsInvokeResult> getZeroTrustAccessIn
   return GetZeroTrustAccessInfrastructureTargetsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessInfrastructureTargetsInvokeResult> getZeroTrustAccessInfrastructureTargetsOutput(
+pulumi.Output<GetZeroTrustAccessInfrastructureTargetsInvokeResult>
+getZeroTrustAccessInfrastructureTargetsOutput(
   GetZeroTrustAccessInfrastructureTargetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessInfrastructureTargets:getZeroTrustAccessInfrastructureTargets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessInfrastructureTargetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessInfrastructureTargets:getZeroTrustAccessInfrastructureTargets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessInfrastructureTargetsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -51699,7 +52552,8 @@ pulumi.Output<GetZeroTrustAccessInfrastructureTargetsInvokeResult> getZeroTrustA
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_key_configuration_get_zero_trust_access_key_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessKeyConfigurationResult> getZeroTrustAccessKeyConfiguration(
+Future<GetZeroTrustAccessKeyConfigurationResult>
+getZeroTrustAccessKeyConfiguration(
   GetZeroTrustAccessKeyConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51712,15 +52566,18 @@ Future<GetZeroTrustAccessKeyConfigurationResult> getZeroTrustAccessKeyConfigurat
   return GetZeroTrustAccessKeyConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessKeyConfigurationResult> getZeroTrustAccessKeyConfigurationOutput(
+pulumi.Output<GetZeroTrustAccessKeyConfigurationResult>
+getZeroTrustAccessKeyConfigurationOutput(
   GetZeroTrustAccessKeyConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessKeyConfiguration:getZeroTrustAccessKeyConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessKeyConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessKeyConfiguration:getZeroTrustAccessKeyConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessKeyConfigurationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -51847,7 +52704,8 @@ pulumi.Output<GetZeroTrustAccessKeyConfigurationResult> getZeroTrustAccessKeyCon
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_mtls_certificate_get_zero_trust_access_mtls_certificate_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessMtlsCertificateResult> getZeroTrustAccessMtlsCertificate(
+Future<GetZeroTrustAccessMtlsCertificateResult>
+getZeroTrustAccessMtlsCertificate(
   GetZeroTrustAccessMtlsCertificateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -51860,15 +52718,18 @@ Future<GetZeroTrustAccessMtlsCertificateResult> getZeroTrustAccessMtlsCertificat
   return GetZeroTrustAccessMtlsCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessMtlsCertificateResult> getZeroTrustAccessMtlsCertificateOutput(
+pulumi.Output<GetZeroTrustAccessMtlsCertificateResult>
+getZeroTrustAccessMtlsCertificateOutput(
   GetZeroTrustAccessMtlsCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessMtlsCertificate:getZeroTrustAccessMtlsCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessMtlsCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessMtlsCertificate:getZeroTrustAccessMtlsCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessMtlsCertificateResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -51988,7 +52849,8 @@ pulumi.Output<GetZeroTrustAccessMtlsCertificateResult> getZeroTrustAccessMtlsCer
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_mtls_certificates_get_zero_trust_access_mtls_certificates_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessMtlsCertificatesInvokeResult> getZeroTrustAccessMtlsCertificates(
+Future<GetZeroTrustAccessMtlsCertificatesInvokeResult>
+getZeroTrustAccessMtlsCertificates(
   GetZeroTrustAccessMtlsCertificatesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -52001,15 +52863,18 @@ Future<GetZeroTrustAccessMtlsCertificatesInvokeResult> getZeroTrustAccessMtlsCer
   return GetZeroTrustAccessMtlsCertificatesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessMtlsCertificatesInvokeResult> getZeroTrustAccessMtlsCertificatesOutput(
+pulumi.Output<GetZeroTrustAccessMtlsCertificatesInvokeResult>
+getZeroTrustAccessMtlsCertificatesOutput(
   GetZeroTrustAccessMtlsCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessMtlsCertificates:getZeroTrustAccessMtlsCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessMtlsCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessMtlsCertificates:getZeroTrustAccessMtlsCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessMtlsCertificatesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -52129,7 +52994,8 @@ pulumi.Output<GetZeroTrustAccessMtlsCertificatesInvokeResult> getZeroTrustAccess
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_mtls_hostname_settings_get_zero_trust_access_mtls_hostname_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessMtlsHostnameSettingsResult> getZeroTrustAccessMtlsHostnameSettings(
+Future<GetZeroTrustAccessMtlsHostnameSettingsResult>
+getZeroTrustAccessMtlsHostnameSettings(
   GetZeroTrustAccessMtlsHostnameSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -52142,15 +53008,18 @@ Future<GetZeroTrustAccessMtlsHostnameSettingsResult> getZeroTrustAccessMtlsHostn
   return GetZeroTrustAccessMtlsHostnameSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessMtlsHostnameSettingsResult> getZeroTrustAccessMtlsHostnameSettingsOutput(
+pulumi.Output<GetZeroTrustAccessMtlsHostnameSettingsResult>
+getZeroTrustAccessMtlsHostnameSettingsOutput(
   GetZeroTrustAccessMtlsHostnameSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessMtlsHostnameSettings:getZeroTrustAccessMtlsHostnameSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessMtlsHostnameSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessMtlsHostnameSettings:getZeroTrustAccessMtlsHostnameSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessMtlsHostnameSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -52280,15 +53149,18 @@ Future<GetZeroTrustAccessPoliciesInvokeResult> getZeroTrustAccessPolicies(
   return GetZeroTrustAccessPoliciesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessPoliciesInvokeResult> getZeroTrustAccessPoliciesOutput(
+pulumi.Output<GetZeroTrustAccessPoliciesInvokeResult>
+getZeroTrustAccessPoliciesOutput(
   GetZeroTrustAccessPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessPolicies:getZeroTrustAccessPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessPolicies:getZeroTrustAccessPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessPoliciesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -52429,11 +53301,13 @@ pulumi.Output<GetZeroTrustAccessPolicyResult> getZeroTrustAccessPolicyOutput(
   GetZeroTrustAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessPolicy:getZeroTrustAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessPolicy:getZeroTrustAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessPolicyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -52575,15 +53449,18 @@ Future<GetZeroTrustAccessServiceTokenResult> getZeroTrustAccessServiceToken(
   return GetZeroTrustAccessServiceTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessServiceTokenResult> getZeroTrustAccessServiceTokenOutput(
+pulumi.Output<GetZeroTrustAccessServiceTokenResult>
+getZeroTrustAccessServiceTokenOutput(
   GetZeroTrustAccessServiceTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessServiceToken:getZeroTrustAccessServiceToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessServiceTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessServiceToken:getZeroTrustAccessServiceToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessServiceTokenResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -52719,7 +53596,8 @@ pulumi.Output<GetZeroTrustAccessServiceTokenResult> getZeroTrustAccessServiceTok
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_service_tokens_get_zero_trust_access_service_tokens_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessServiceTokensInvokeResult> getZeroTrustAccessServiceTokens(
+Future<GetZeroTrustAccessServiceTokensInvokeResult>
+getZeroTrustAccessServiceTokens(
   GetZeroTrustAccessServiceTokensArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -52732,15 +53610,18 @@ Future<GetZeroTrustAccessServiceTokensInvokeResult> getZeroTrustAccessServiceTok
   return GetZeroTrustAccessServiceTokensInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessServiceTokensInvokeResult> getZeroTrustAccessServiceTokensOutput(
+pulumi.Output<GetZeroTrustAccessServiceTokensInvokeResult>
+getZeroTrustAccessServiceTokensOutput(
   GetZeroTrustAccessServiceTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessServiceTokens:getZeroTrustAccessServiceTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessServiceTokensInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessServiceTokens:getZeroTrustAccessServiceTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessServiceTokensInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -52871,7 +53752,8 @@ pulumi.Output<GetZeroTrustAccessServiceTokensInvokeResult> getZeroTrustAccessSer
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_short_lived_certificate_get_zero_trust_access_short_lived_certificate_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessShortLivedCertificateResult> getZeroTrustAccessShortLivedCertificate(
+Future<GetZeroTrustAccessShortLivedCertificateResult>
+getZeroTrustAccessShortLivedCertificate(
   GetZeroTrustAccessShortLivedCertificateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -52884,15 +53766,18 @@ Future<GetZeroTrustAccessShortLivedCertificateResult> getZeroTrustAccessShortLiv
   return GetZeroTrustAccessShortLivedCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessShortLivedCertificateResult> getZeroTrustAccessShortLivedCertificateOutput(
+pulumi.Output<GetZeroTrustAccessShortLivedCertificateResult>
+getZeroTrustAccessShortLivedCertificateOutput(
   GetZeroTrustAccessShortLivedCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessShortLivedCertificate:getZeroTrustAccessShortLivedCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessShortLivedCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessShortLivedCertificate:getZeroTrustAccessShortLivedCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessShortLivedCertificateResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -53016,7 +53901,8 @@ pulumi.Output<GetZeroTrustAccessShortLivedCertificateResult> getZeroTrustAccessS
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_access_short_lived_certificates_get_zero_trust_access_short_lived_certificates_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustAccessShortLivedCertificatesInvokeResult> getZeroTrustAccessShortLivedCertificates(
+Future<GetZeroTrustAccessShortLivedCertificatesInvokeResult>
+getZeroTrustAccessShortLivedCertificates(
   GetZeroTrustAccessShortLivedCertificatesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -53029,15 +53915,18 @@ Future<GetZeroTrustAccessShortLivedCertificatesInvokeResult> getZeroTrustAccessS
   return GetZeroTrustAccessShortLivedCertificatesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustAccessShortLivedCertificatesInvokeResult> getZeroTrustAccessShortLivedCertificatesOutput(
+pulumi.Output<GetZeroTrustAccessShortLivedCertificatesInvokeResult>
+getZeroTrustAccessShortLivedCertificatesOutput(
   GetZeroTrustAccessShortLivedCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessShortLivedCertificates:getZeroTrustAccessShortLivedCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessShortLivedCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessShortLivedCertificates:getZeroTrustAccessShortLivedCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessShortLivedCertificatesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -53176,11 +54065,13 @@ pulumi.Output<GetZeroTrustAccessTagResult> getZeroTrustAccessTagOutput(
   GetZeroTrustAccessTagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessTag:getZeroTrustAccessTag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessTagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessTag:getZeroTrustAccessTag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessTagResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -53312,11 +54203,13 @@ pulumi.Output<GetZeroTrustAccessTagsInvokeResult> getZeroTrustAccessTagsOutput(
   GetZeroTrustAccessTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustAccessTags:getZeroTrustAccessTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustAccessTagsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustAccessTags:getZeroTrustAccessTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustAccessTagsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -53449,15 +54342,18 @@ Future<GetZeroTrustCasbFindingTypeResult> getZeroTrustCasbFindingType(
   return GetZeroTrustCasbFindingTypeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCasbFindingTypeResult> getZeroTrustCasbFindingTypeOutput(
+pulumi.Output<GetZeroTrustCasbFindingTypeResult>
+getZeroTrustCasbFindingTypeOutput(
   GetZeroTrustCasbFindingTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbFindingType:getZeroTrustCasbFindingType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbFindingTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbFindingType:getZeroTrustCasbFindingType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbFindingTypeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -53677,15 +54573,18 @@ Future<GetZeroTrustCasbFindingTypesInvokeResult> getZeroTrustCasbFindingTypes(
   return GetZeroTrustCasbFindingTypesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCasbFindingTypesInvokeResult> getZeroTrustCasbFindingTypesOutput(
+pulumi.Output<GetZeroTrustCasbFindingTypesInvokeResult>
+getZeroTrustCasbFindingTypesOutput(
   GetZeroTrustCasbFindingTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbFindingTypes:getZeroTrustCasbFindingTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbFindingTypesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbFindingTypes:getZeroTrustCasbFindingTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbFindingTypesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -53811,15 +54710,18 @@ Future<GetZeroTrustCasbIntegrationResult> getZeroTrustCasbIntegration(
   return GetZeroTrustCasbIntegrationResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCasbIntegrationResult> getZeroTrustCasbIntegrationOutput(
+pulumi.Output<GetZeroTrustCasbIntegrationResult>
+getZeroTrustCasbIntegrationOutput(
   GetZeroTrustCasbIntegrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbIntegration:getZeroTrustCasbIntegration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbIntegrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbIntegration:getZeroTrustCasbIntegration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbIntegrationResult.fromMap);
 }
 
 /// ## Example Usage
@@ -54001,15 +54903,18 @@ Future<GetZeroTrustCasbIntegrationsInvokeResult> getZeroTrustCasbIntegrations(
   return GetZeroTrustCasbIntegrationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCasbIntegrationsInvokeResult> getZeroTrustCasbIntegrationsOutput(
+pulumi.Output<GetZeroTrustCasbIntegrationsInvokeResult>
+getZeroTrustCasbIntegrationsOutput(
   GetZeroTrustCasbIntegrationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbIntegrations:getZeroTrustCasbIntegrations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbIntegrationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbIntegrations:getZeroTrustCasbIntegrations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbIntegrationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -54135,15 +55040,18 @@ Future<GetZeroTrustCasbPoliciesInvokeResult> getZeroTrustCasbPolicies(
   return GetZeroTrustCasbPoliciesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCasbPoliciesInvokeResult> getZeroTrustCasbPoliciesOutput(
+pulumi.Output<GetZeroTrustCasbPoliciesInvokeResult>
+getZeroTrustCasbPoliciesOutput(
   GetZeroTrustCasbPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbPolicies:getZeroTrustCasbPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbPolicies:getZeroTrustCasbPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbPoliciesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -54280,11 +55188,13 @@ pulumi.Output<GetZeroTrustCasbPolicyResult> getZeroTrustCasbPolicyOutput(
   GetZeroTrustCasbPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbPolicy:getZeroTrustCasbPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbPolicy:getZeroTrustCasbPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbPolicyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -54421,11 +55331,13 @@ pulumi.Output<GetZeroTrustCasbWebhookResult> getZeroTrustCasbWebhookOutput(
   GetZeroTrustCasbWebhookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbWebhook:getZeroTrustCasbWebhook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbWebhookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbWebhook:getZeroTrustCasbWebhook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbWebhookResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -54551,15 +55463,18 @@ Future<GetZeroTrustCasbWebhooksInvokeResult> getZeroTrustCasbWebhooks(
   return GetZeroTrustCasbWebhooksInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCasbWebhooksInvokeResult> getZeroTrustCasbWebhooksOutput(
+pulumi.Output<GetZeroTrustCasbWebhooksInvokeResult>
+getZeroTrustCasbWebhooksOutput(
   GetZeroTrustCasbWebhooksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCasbWebhooks:getZeroTrustCasbWebhooks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCasbWebhooksInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCasbWebhooks:getZeroTrustCasbWebhooks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCasbWebhooksInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -54684,15 +55599,18 @@ Future<GetZeroTrustConnectivitySettingsResult> getZeroTrustConnectivitySettings(
   return GetZeroTrustConnectivitySettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustConnectivitySettingsResult> getZeroTrustConnectivitySettingsOutput(
+pulumi.Output<GetZeroTrustConnectivitySettingsResult>
+getZeroTrustConnectivitySettingsOutput(
   GetZeroTrustConnectivitySettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustConnectivitySettings:getZeroTrustConnectivitySettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustConnectivitySettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustConnectivitySettings:getZeroTrustConnectivitySettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustConnectivitySettingsResult.fromMap);
 }
 
 /// ## Example Usage
@@ -54805,7 +55723,8 @@ pulumi.Output<GetZeroTrustConnectivitySettingsResult> getZeroTrustConnectivitySe
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_basic_auth_credential_get_zero_trust_cws_basic_auth_credential_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsBasicAuthCredentialResult> getZeroTrustCwsBasicAuthCredential(
+Future<GetZeroTrustCwsBasicAuthCredentialResult>
+getZeroTrustCwsBasicAuthCredential(
   GetZeroTrustCwsBasicAuthCredentialArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -54818,15 +55737,18 @@ Future<GetZeroTrustCwsBasicAuthCredentialResult> getZeroTrustCwsBasicAuthCredent
   return GetZeroTrustCwsBasicAuthCredentialResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsBasicAuthCredentialResult> getZeroTrustCwsBasicAuthCredentialOutput(
+pulumi.Output<GetZeroTrustCwsBasicAuthCredentialResult>
+getZeroTrustCwsBasicAuthCredentialOutput(
   GetZeroTrustCwsBasicAuthCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsBasicAuthCredential:getZeroTrustCwsBasicAuthCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsBasicAuthCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsBasicAuthCredential:getZeroTrustCwsBasicAuthCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsBasicAuthCredentialResult.fromMap);
 }
 
 /// ## Example Usage
@@ -54946,7 +55868,8 @@ pulumi.Output<GetZeroTrustCwsBasicAuthCredentialResult> getZeroTrustCwsBasicAuth
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_basic_auth_credentials_get_zero_trust_cws_basic_auth_credentials_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsBasicAuthCredentialsInvokeResult> getZeroTrustCwsBasicAuthCredentials(
+Future<GetZeroTrustCwsBasicAuthCredentialsInvokeResult>
+getZeroTrustCwsBasicAuthCredentials(
   GetZeroTrustCwsBasicAuthCredentialsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -54959,15 +55882,18 @@ Future<GetZeroTrustCwsBasicAuthCredentialsInvokeResult> getZeroTrustCwsBasicAuth
   return GetZeroTrustCwsBasicAuthCredentialsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsBasicAuthCredentialsInvokeResult> getZeroTrustCwsBasicAuthCredentialsOutput(
+pulumi.Output<GetZeroTrustCwsBasicAuthCredentialsInvokeResult>
+getZeroTrustCwsBasicAuthCredentialsOutput(
   GetZeroTrustCwsBasicAuthCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsBasicAuthCredentials:getZeroTrustCwsBasicAuthCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsBasicAuthCredentialsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsBasicAuthCredentials:getZeroTrustCwsBasicAuthCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsBasicAuthCredentialsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55100,15 +56026,18 @@ Future<GetZeroTrustCwsBasicAuthSecretResult> getZeroTrustCwsBasicAuthSecret(
   return GetZeroTrustCwsBasicAuthSecretResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsBasicAuthSecretResult> getZeroTrustCwsBasicAuthSecretOutput(
+pulumi.Output<GetZeroTrustCwsBasicAuthSecretResult>
+getZeroTrustCwsBasicAuthSecretOutput(
   GetZeroTrustCwsBasicAuthSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsBasicAuthSecret:getZeroTrustCwsBasicAuthSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsBasicAuthSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsBasicAuthSecret:getZeroTrustCwsBasicAuthSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsBasicAuthSecretResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55221,7 +56150,8 @@ pulumi.Output<GetZeroTrustCwsBasicAuthSecretResult> getZeroTrustCwsBasicAuthSecr
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_basic_auth_secrets_get_zero_trust_cws_basic_auth_secrets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsBasicAuthSecretsInvokeResult> getZeroTrustCwsBasicAuthSecrets(
+Future<GetZeroTrustCwsBasicAuthSecretsInvokeResult>
+getZeroTrustCwsBasicAuthSecrets(
   GetZeroTrustCwsBasicAuthSecretsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -55234,15 +56164,18 @@ Future<GetZeroTrustCwsBasicAuthSecretsInvokeResult> getZeroTrustCwsBasicAuthSecr
   return GetZeroTrustCwsBasicAuthSecretsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsBasicAuthSecretsInvokeResult> getZeroTrustCwsBasicAuthSecretsOutput(
+pulumi.Output<GetZeroTrustCwsBasicAuthSecretsInvokeResult>
+getZeroTrustCwsBasicAuthSecretsOutput(
   GetZeroTrustCwsBasicAuthSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsBasicAuthSecrets:getZeroTrustCwsBasicAuthSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsBasicAuthSecretsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsBasicAuthSecrets:getZeroTrustCwsBasicAuthSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsBasicAuthSecretsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55372,11 +56305,13 @@ pulumi.Output<GetZeroTrustCwsDeploymentResult> getZeroTrustCwsDeploymentOutput(
   GetZeroTrustCwsDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsDeployment:getZeroTrustCwsDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsDeployment:getZeroTrustCwsDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsDeploymentResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55502,15 +56437,18 @@ Future<GetZeroTrustCwsDeploymentsInvokeResult> getZeroTrustCwsDeployments(
   return GetZeroTrustCwsDeploymentsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsDeploymentsInvokeResult> getZeroTrustCwsDeploymentsOutput(
+pulumi.Output<GetZeroTrustCwsDeploymentsInvokeResult>
+getZeroTrustCwsDeploymentsOutput(
   GetZeroTrustCwsDeploymentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsDeployments:getZeroTrustCwsDeployments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsDeploymentsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsDeployments:getZeroTrustCwsDeployments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsDeploymentsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55640,11 +56578,13 @@ pulumi.Output<GetZeroTrustCwsDomainAclResult> getZeroTrustCwsDomainAclOutput(
   GetZeroTrustCwsDomainAclArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsDomainAcl:getZeroTrustCwsDomainAcl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsDomainAclResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsDomainAcl:getZeroTrustCwsDomainAcl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsDomainAclResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55777,15 +56717,18 @@ Future<GetZeroTrustCwsDomainAclsInvokeResult> getZeroTrustCwsDomainAcls(
   return GetZeroTrustCwsDomainAclsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsDomainAclsInvokeResult> getZeroTrustCwsDomainAclsOutput(
+pulumi.Output<GetZeroTrustCwsDomainAclsInvokeResult>
+getZeroTrustCwsDomainAclsOutput(
   GetZeroTrustCwsDomainAclsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsDomainAcls:getZeroTrustCwsDomainAcls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsDomainAclsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsDomainAcls:getZeroTrustCwsDomainAcls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsDomainAclsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -55925,15 +56868,18 @@ Future<GetZeroTrustCwsPoliciesInvokeResult> getZeroTrustCwsPolicies(
   return GetZeroTrustCwsPoliciesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsPoliciesInvokeResult> getZeroTrustCwsPoliciesOutput(
+pulumi.Output<GetZeroTrustCwsPoliciesInvokeResult>
+getZeroTrustCwsPoliciesOutput(
   GetZeroTrustCwsPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsPolicies:getZeroTrustCwsPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsPolicies:getZeroTrustCwsPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsPoliciesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56063,11 +57009,13 @@ pulumi.Output<GetZeroTrustCwsPolicyResult> getZeroTrustCwsPolicyOutput(
   GetZeroTrustCwsPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsPolicy:getZeroTrustCwsPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsPolicy:getZeroTrustCwsPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsPolicyResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56197,11 +57145,13 @@ pulumi.Output<GetZeroTrustCwsPolicySetResult> getZeroTrustCwsPolicySetOutput(
   GetZeroTrustCwsPolicySetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsPolicySet:getZeroTrustCwsPolicySet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsPolicySetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsPolicySet:getZeroTrustCwsPolicySet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsPolicySetResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56334,15 +57284,18 @@ Future<GetZeroTrustCwsPolicySetsInvokeResult> getZeroTrustCwsPolicySets(
   return GetZeroTrustCwsPolicySetsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsPolicySetsInvokeResult> getZeroTrustCwsPolicySetsOutput(
+pulumi.Output<GetZeroTrustCwsPolicySetsInvokeResult>
+getZeroTrustCwsPolicySetsOutput(
   GetZeroTrustCwsPolicySetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsPolicySets:getZeroTrustCwsPolicySets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsPolicySetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsPolicySets:getZeroTrustCwsPolicySets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsPolicySetsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56468,15 +57421,18 @@ Future<GetZeroTrustCwsRegoMetadataResult> getZeroTrustCwsRegoMetadata(
   return GetZeroTrustCwsRegoMetadataResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsRegoMetadataResult> getZeroTrustCwsRegoMetadataOutput(
+pulumi.Output<GetZeroTrustCwsRegoMetadataResult>
+getZeroTrustCwsRegoMetadataOutput(
   GetZeroTrustCwsRegoMetadataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsRegoMetadata:getZeroTrustCwsRegoMetadata',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsRegoMetadataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsRegoMetadata:getZeroTrustCwsRegoMetadata',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsRegoMetadataResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56596,7 +57552,8 @@ pulumi.Output<GetZeroTrustCwsRegoMetadataResult> getZeroTrustCwsRegoMetadataOutp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_rego_metadata_list_get_zero_trust_cws_rego_metadata_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsRegoMetadataListInvokeResult> getZeroTrustCwsRegoMetadataList(
+Future<GetZeroTrustCwsRegoMetadataListInvokeResult>
+getZeroTrustCwsRegoMetadataList(
   GetZeroTrustCwsRegoMetadataListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -56609,15 +57566,18 @@ Future<GetZeroTrustCwsRegoMetadataListInvokeResult> getZeroTrustCwsRegoMetadataL
   return GetZeroTrustCwsRegoMetadataListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsRegoMetadataListInvokeResult> getZeroTrustCwsRegoMetadataListOutput(
+pulumi.Output<GetZeroTrustCwsRegoMetadataListInvokeResult>
+getZeroTrustCwsRegoMetadataListOutput(
   GetZeroTrustCwsRegoMetadataListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsRegoMetadataList:getZeroTrustCwsRegoMetadataList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsRegoMetadataListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsRegoMetadataList:getZeroTrustCwsRegoMetadataList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsRegoMetadataListInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56747,11 +57707,13 @@ pulumi.Output<GetZeroTrustCwsRegoModuleResult> getZeroTrustCwsRegoModuleOutput(
   GetZeroTrustCwsRegoModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsRegoModule:getZeroTrustCwsRegoModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsRegoModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsRegoModule:getZeroTrustCwsRegoModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsRegoModuleResult.fromMap);
 }
 
 /// ## Example Usage
@@ -56884,15 +57846,18 @@ Future<GetZeroTrustCwsRegoModulesInvokeResult> getZeroTrustCwsRegoModules(
   return GetZeroTrustCwsRegoModulesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsRegoModulesInvokeResult> getZeroTrustCwsRegoModulesOutput(
+pulumi.Output<GetZeroTrustCwsRegoModulesInvokeResult>
+getZeroTrustCwsRegoModulesOutput(
   GetZeroTrustCwsRegoModulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsRegoModules:getZeroTrustCwsRegoModules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsRegoModulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsRegoModules:getZeroTrustCwsRegoModules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsRegoModulesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57018,15 +57983,18 @@ Future<GetZeroTrustCwsTenantStructureResult> getZeroTrustCwsTenantStructure(
   return GetZeroTrustCwsTenantStructureResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsTenantStructureResult> getZeroTrustCwsTenantStructureOutput(
+pulumi.Output<GetZeroTrustCwsTenantStructureResult>
+getZeroTrustCwsTenantStructureOutput(
   GetZeroTrustCwsTenantStructureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsTenantStructure:getZeroTrustCwsTenantStructure',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsTenantStructureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsTenantStructure:getZeroTrustCwsTenantStructure',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsTenantStructureResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57146,7 +58114,8 @@ pulumi.Output<GetZeroTrustCwsTenantStructureResult> getZeroTrustCwsTenantStructu
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_tenant_structure_node_get_zero_trust_cws_tenant_structure_node_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsTenantStructureNodeResult> getZeroTrustCwsTenantStructureNode(
+Future<GetZeroTrustCwsTenantStructureNodeResult>
+getZeroTrustCwsTenantStructureNode(
   GetZeroTrustCwsTenantStructureNodeArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -57159,15 +58128,18 @@ Future<GetZeroTrustCwsTenantStructureNodeResult> getZeroTrustCwsTenantStructureN
   return GetZeroTrustCwsTenantStructureNodeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsTenantStructureNodeResult> getZeroTrustCwsTenantStructureNodeOutput(
+pulumi.Output<GetZeroTrustCwsTenantStructureNodeResult>
+getZeroTrustCwsTenantStructureNodeOutput(
   GetZeroTrustCwsTenantStructureNodeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsTenantStructureNode:getZeroTrustCwsTenantStructureNode',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsTenantStructureNodeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsTenantStructureNode:getZeroTrustCwsTenantStructureNode',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsTenantStructureNodeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57308,7 +58280,8 @@ pulumi.Output<GetZeroTrustCwsTenantStructureNodeResult> getZeroTrustCwsTenantStr
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_tenant_structure_nodes_get_zero_trust_cws_tenant_structure_nodes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsTenantStructureNodesInvokeResult> getZeroTrustCwsTenantStructureNodes(
+Future<GetZeroTrustCwsTenantStructureNodesInvokeResult>
+getZeroTrustCwsTenantStructureNodes(
   GetZeroTrustCwsTenantStructureNodesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -57321,15 +58294,18 @@ Future<GetZeroTrustCwsTenantStructureNodesInvokeResult> getZeroTrustCwsTenantStr
   return GetZeroTrustCwsTenantStructureNodesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsTenantStructureNodesInvokeResult> getZeroTrustCwsTenantStructureNodesOutput(
+pulumi.Output<GetZeroTrustCwsTenantStructureNodesInvokeResult>
+getZeroTrustCwsTenantStructureNodesOutput(
   GetZeroTrustCwsTenantStructureNodesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsTenantStructureNodes:getZeroTrustCwsTenantStructureNodes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsTenantStructureNodesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsTenantStructureNodes:getZeroTrustCwsTenantStructureNodes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsTenantStructureNodesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57449,7 +58425,8 @@ pulumi.Output<GetZeroTrustCwsTenantStructureNodesInvokeResult> getZeroTrustCwsTe
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_cws_tenant_structures_get_zero_trust_cws_tenant_structures_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustCwsTenantStructuresInvokeResult> getZeroTrustCwsTenantStructures(
+Future<GetZeroTrustCwsTenantStructuresInvokeResult>
+getZeroTrustCwsTenantStructures(
   GetZeroTrustCwsTenantStructuresArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -57462,15 +58439,18 @@ Future<GetZeroTrustCwsTenantStructuresInvokeResult> getZeroTrustCwsTenantStructu
   return GetZeroTrustCwsTenantStructuresInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsTenantStructuresInvokeResult> getZeroTrustCwsTenantStructuresOutput(
+pulumi.Output<GetZeroTrustCwsTenantStructuresInvokeResult>
+getZeroTrustCwsTenantStructuresOutput(
   GetZeroTrustCwsTenantStructuresArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsTenantStructures:getZeroTrustCwsTenantStructures',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsTenantStructuresInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsTenantStructures:getZeroTrustCwsTenantStructures',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsTenantStructuresInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57600,11 +58580,13 @@ pulumi.Output<GetZeroTrustCwsWorkloadResult> getZeroTrustCwsWorkloadOutput(
   GetZeroTrustCwsWorkloadArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsWorkload:getZeroTrustCwsWorkload',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsWorkloadResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsWorkload:getZeroTrustCwsWorkload',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsWorkloadResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57737,15 +58719,18 @@ Future<GetZeroTrustCwsWorkloadsInvokeResult> getZeroTrustCwsWorkloads(
   return GetZeroTrustCwsWorkloadsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustCwsWorkloadsInvokeResult> getZeroTrustCwsWorkloadsOutput(
+pulumi.Output<GetZeroTrustCwsWorkloadsInvokeResult>
+getZeroTrustCwsWorkloadsOutput(
   GetZeroTrustCwsWorkloadsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustCwsWorkloads:getZeroTrustCwsWorkloads',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustCwsWorkloadsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustCwsWorkloads:getZeroTrustCwsWorkloads',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustCwsWorkloadsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -57876,15 +58861,18 @@ Future<GetZeroTrustDeviceCustomProfileResult> getZeroTrustDeviceCustomProfile(
   return GetZeroTrustDeviceCustomProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceCustomProfileResult> getZeroTrustDeviceCustomProfileOutput(
+pulumi.Output<GetZeroTrustDeviceCustomProfileResult>
+getZeroTrustDeviceCustomProfileOutput(
   GetZeroTrustDeviceCustomProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceCustomProfile:getZeroTrustDeviceCustomProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceCustomProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceCustomProfile:getZeroTrustDeviceCustomProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceCustomProfileResult.fromMap);
 }
 
 /// ## Example Usage
@@ -57997,7 +58985,8 @@ pulumi.Output<GetZeroTrustDeviceCustomProfileResult> getZeroTrustDeviceCustomPro
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_custom_profile_local_domain_fallback_get_zero_trust_device_custom_profile_local_domain_fallback_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult> getZeroTrustDeviceCustomProfileLocalDomainFallback(
+Future<GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult>
+getZeroTrustDeviceCustomProfileLocalDomainFallback(
   GetZeroTrustDeviceCustomProfileLocalDomainFallbackArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -58007,18 +58996,23 @@ Future<GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult> getZeroTrustDev
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult.fromMap(result);
+  return GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult> getZeroTrustDeviceCustomProfileLocalDomainFallbackOutput(
+pulumi.Output<GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult>
+getZeroTrustDeviceCustomProfileLocalDomainFallbackOutput(
   GetZeroTrustDeviceCustomProfileLocalDomainFallbackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceCustomProfileLocalDomainFallback:getZeroTrustDeviceCustomProfileLocalDomainFallback',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceCustomProfileLocalDomainFallback:getZeroTrustDeviceCustomProfileLocalDomainFallback',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -58129,7 +59123,8 @@ pulumi.Output<GetZeroTrustDeviceCustomProfileLocalDomainFallbackResult> getZeroT
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_custom_profiles_get_zero_trust_device_custom_profiles_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceCustomProfilesInvokeResult> getZeroTrustDeviceCustomProfiles(
+Future<GetZeroTrustDeviceCustomProfilesInvokeResult>
+getZeroTrustDeviceCustomProfiles(
   GetZeroTrustDeviceCustomProfilesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -58142,15 +59137,18 @@ Future<GetZeroTrustDeviceCustomProfilesInvokeResult> getZeroTrustDeviceCustomPro
   return GetZeroTrustDeviceCustomProfilesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceCustomProfilesInvokeResult> getZeroTrustDeviceCustomProfilesOutput(
+pulumi.Output<GetZeroTrustDeviceCustomProfilesInvokeResult>
+getZeroTrustDeviceCustomProfilesOutput(
   GetZeroTrustDeviceCustomProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceCustomProfiles:getZeroTrustDeviceCustomProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceCustomProfilesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceCustomProfiles:getZeroTrustDeviceCustomProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceCustomProfilesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -58269,15 +59267,18 @@ Future<GetZeroTrustDeviceDefaultProfileResult> getZeroTrustDeviceDefaultProfile(
   return GetZeroTrustDeviceDefaultProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceDefaultProfileResult> getZeroTrustDeviceDefaultProfileOutput(
+pulumi.Output<GetZeroTrustDeviceDefaultProfileResult>
+getZeroTrustDeviceDefaultProfileOutput(
   GetZeroTrustDeviceDefaultProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceDefaultProfile:getZeroTrustDeviceDefaultProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceDefaultProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceDefaultProfile:getZeroTrustDeviceDefaultProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceDefaultProfileResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -58388,7 +59389,8 @@ pulumi.Output<GetZeroTrustDeviceDefaultProfileResult> getZeroTrustDeviceDefaultP
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_default_profile_certificates_get_zero_trust_device_default_profile_certificates_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceDefaultProfileCertificatesResult> getZeroTrustDeviceDefaultProfileCertificates(
+Future<GetZeroTrustDeviceDefaultProfileCertificatesResult>
+getZeroTrustDeviceDefaultProfileCertificates(
   GetZeroTrustDeviceDefaultProfileCertificatesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -58401,15 +59403,18 @@ Future<GetZeroTrustDeviceDefaultProfileCertificatesResult> getZeroTrustDeviceDef
   return GetZeroTrustDeviceDefaultProfileCertificatesResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceDefaultProfileCertificatesResult> getZeroTrustDeviceDefaultProfileCertificatesOutput(
+pulumi.Output<GetZeroTrustDeviceDefaultProfileCertificatesResult>
+getZeroTrustDeviceDefaultProfileCertificatesOutput(
   GetZeroTrustDeviceDefaultProfileCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceDefaultProfileCertificates:getZeroTrustDeviceDefaultProfileCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceDefaultProfileCertificatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceDefaultProfileCertificates:getZeroTrustDeviceDefaultProfileCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceDefaultProfileCertificatesResult.fromMap);
 }
 
 /// ## Example Usage
@@ -58515,7 +59520,8 @@ pulumi.Output<GetZeroTrustDeviceDefaultProfileCertificatesResult> getZeroTrustDe
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_default_profile_local_domain_fallback_get_zero_trust_device_default_profile_local_domain_fallback_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult> getZeroTrustDeviceDefaultProfileLocalDomainFallback(
+Future<GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult>
+getZeroTrustDeviceDefaultProfileLocalDomainFallback(
   GetZeroTrustDeviceDefaultProfileLocalDomainFallbackArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -58525,18 +59531,23 @@ Future<GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult> getZeroTrustDe
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult.fromMap(result);
+  return GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult> getZeroTrustDeviceDefaultProfileLocalDomainFallbackOutput(
+pulumi.Output<GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult>
+getZeroTrustDeviceDefaultProfileLocalDomainFallbackOutput(
   GetZeroTrustDeviceDefaultProfileLocalDomainFallbackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceDefaultProfileLocalDomainFallback:getZeroTrustDeviceDefaultProfileLocalDomainFallback',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceDefaultProfileLocalDomainFallback:getZeroTrustDeviceDefaultProfileLocalDomainFallback',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -58654,7 +59665,8 @@ pulumi.Output<GetZeroTrustDeviceDefaultProfileLocalDomainFallbackResult> getZero
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_deployment_groups_get_zero_trust_device_deployment_groups_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceDeploymentGroupsResult> getZeroTrustDeviceDeploymentGroups(
+Future<GetZeroTrustDeviceDeploymentGroupsResult>
+getZeroTrustDeviceDeploymentGroups(
   GetZeroTrustDeviceDeploymentGroupsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -58667,15 +59679,18 @@ Future<GetZeroTrustDeviceDeploymentGroupsResult> getZeroTrustDeviceDeploymentGro
   return GetZeroTrustDeviceDeploymentGroupsResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceDeploymentGroupsResult> getZeroTrustDeviceDeploymentGroupsOutput(
+pulumi.Output<GetZeroTrustDeviceDeploymentGroupsResult>
+getZeroTrustDeviceDeploymentGroupsOutput(
   GetZeroTrustDeviceDeploymentGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceDeploymentGroups:getZeroTrustDeviceDeploymentGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceDeploymentGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceDeploymentGroups:getZeroTrustDeviceDeploymentGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceDeploymentGroupsResult.fromMap);
 }
 
 /// ## Example Usage
@@ -58781,7 +59796,8 @@ pulumi.Output<GetZeroTrustDeviceDeploymentGroupsResult> getZeroTrustDeviceDeploy
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_deployment_groups_list_get_zero_trust_device_deployment_groups_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceDeploymentGroupsListInvokeResult> getZeroTrustDeviceDeploymentGroupsList(
+Future<GetZeroTrustDeviceDeploymentGroupsListInvokeResult>
+getZeroTrustDeviceDeploymentGroupsList(
   GetZeroTrustDeviceDeploymentGroupsListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -58794,15 +59810,18 @@ Future<GetZeroTrustDeviceDeploymentGroupsListInvokeResult> getZeroTrustDeviceDep
   return GetZeroTrustDeviceDeploymentGroupsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceDeploymentGroupsListInvokeResult> getZeroTrustDeviceDeploymentGroupsListOutput(
+pulumi.Output<GetZeroTrustDeviceDeploymentGroupsListInvokeResult>
+getZeroTrustDeviceDeploymentGroupsListOutput(
   GetZeroTrustDeviceDeploymentGroupsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceDeploymentGroupsList:getZeroTrustDeviceDeploymentGroupsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceDeploymentGroupsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceDeploymentGroupsList:getZeroTrustDeviceDeploymentGroupsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceDeploymentGroupsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -58933,15 +59952,18 @@ Future<GetZeroTrustDeviceIpProfileResult> getZeroTrustDeviceIpProfile(
   return GetZeroTrustDeviceIpProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceIpProfileResult> getZeroTrustDeviceIpProfileOutput(
+pulumi.Output<GetZeroTrustDeviceIpProfileResult>
+getZeroTrustDeviceIpProfileOutput(
   GetZeroTrustDeviceIpProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceIpProfile:getZeroTrustDeviceIpProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceIpProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceIpProfile:getZeroTrustDeviceIpProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceIpProfileResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -59065,15 +60087,18 @@ Future<GetZeroTrustDeviceIpProfilesInvokeResult> getZeroTrustDeviceIpProfiles(
   return GetZeroTrustDeviceIpProfilesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceIpProfilesInvokeResult> getZeroTrustDeviceIpProfilesOutput(
+pulumi.Output<GetZeroTrustDeviceIpProfilesInvokeResult>
+getZeroTrustDeviceIpProfilesOutput(
   GetZeroTrustDeviceIpProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceIpProfiles:getZeroTrustDeviceIpProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceIpProfilesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceIpProfiles:getZeroTrustDeviceIpProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceIpProfilesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59186,7 +60211,8 @@ pulumi.Output<GetZeroTrustDeviceIpProfilesInvokeResult> getZeroTrustDeviceIpProf
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_managed_networks_get_zero_trust_device_managed_networks_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceManagedNetworksResult> getZeroTrustDeviceManagedNetworks(
+Future<GetZeroTrustDeviceManagedNetworksResult>
+getZeroTrustDeviceManagedNetworks(
   GetZeroTrustDeviceManagedNetworksArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -59199,15 +60225,18 @@ Future<GetZeroTrustDeviceManagedNetworksResult> getZeroTrustDeviceManagedNetwork
   return GetZeroTrustDeviceManagedNetworksResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceManagedNetworksResult> getZeroTrustDeviceManagedNetworksOutput(
+pulumi.Output<GetZeroTrustDeviceManagedNetworksResult>
+getZeroTrustDeviceManagedNetworksOutput(
   GetZeroTrustDeviceManagedNetworksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceManagedNetworks:getZeroTrustDeviceManagedNetworks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceManagedNetworksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceManagedNetworks:getZeroTrustDeviceManagedNetworks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceManagedNetworksResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59313,7 +60342,8 @@ pulumi.Output<GetZeroTrustDeviceManagedNetworksResult> getZeroTrustDeviceManaged
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_managed_networks_list_get_zero_trust_device_managed_networks_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDeviceManagedNetworksListInvokeResult> getZeroTrustDeviceManagedNetworksList(
+Future<GetZeroTrustDeviceManagedNetworksListInvokeResult>
+getZeroTrustDeviceManagedNetworksList(
   GetZeroTrustDeviceManagedNetworksListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -59326,15 +60356,18 @@ Future<GetZeroTrustDeviceManagedNetworksListInvokeResult> getZeroTrustDeviceMana
   return GetZeroTrustDeviceManagedNetworksListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceManagedNetworksListInvokeResult> getZeroTrustDeviceManagedNetworksListOutput(
+pulumi.Output<GetZeroTrustDeviceManagedNetworksListInvokeResult>
+getZeroTrustDeviceManagedNetworksListOutput(
   GetZeroTrustDeviceManagedNetworksListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceManagedNetworksList:getZeroTrustDeviceManagedNetworksList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceManagedNetworksListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceManagedNetworksList:getZeroTrustDeviceManagedNetworksList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceManagedNetworksListInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59447,7 +60480,8 @@ pulumi.Output<GetZeroTrustDeviceManagedNetworksListInvokeResult> getZeroTrustDev
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_posture_integration_get_zero_trust_device_posture_integration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDevicePostureIntegrationResult> getZeroTrustDevicePostureIntegration(
+Future<GetZeroTrustDevicePostureIntegrationResult>
+getZeroTrustDevicePostureIntegration(
   GetZeroTrustDevicePostureIntegrationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -59460,15 +60494,18 @@ Future<GetZeroTrustDevicePostureIntegrationResult> getZeroTrustDevicePostureInte
   return GetZeroTrustDevicePostureIntegrationResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDevicePostureIntegrationResult> getZeroTrustDevicePostureIntegrationOutput(
+pulumi.Output<GetZeroTrustDevicePostureIntegrationResult>
+getZeroTrustDevicePostureIntegrationOutput(
   GetZeroTrustDevicePostureIntegrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDevicePostureIntegration:getZeroTrustDevicePostureIntegration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDevicePostureIntegrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDevicePostureIntegration:getZeroTrustDevicePostureIntegration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDevicePostureIntegrationResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59574,7 +60611,8 @@ pulumi.Output<GetZeroTrustDevicePostureIntegrationResult> getZeroTrustDevicePost
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_posture_integrations_get_zero_trust_device_posture_integrations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDevicePostureIntegrationsInvokeResult> getZeroTrustDevicePostureIntegrations(
+Future<GetZeroTrustDevicePostureIntegrationsInvokeResult>
+getZeroTrustDevicePostureIntegrations(
   GetZeroTrustDevicePostureIntegrationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -59587,15 +60625,18 @@ Future<GetZeroTrustDevicePostureIntegrationsInvokeResult> getZeroTrustDevicePost
   return GetZeroTrustDevicePostureIntegrationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDevicePostureIntegrationsInvokeResult> getZeroTrustDevicePostureIntegrationsOutput(
+pulumi.Output<GetZeroTrustDevicePostureIntegrationsInvokeResult>
+getZeroTrustDevicePostureIntegrationsOutput(
   GetZeroTrustDevicePostureIntegrationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDevicePostureIntegrations:getZeroTrustDevicePostureIntegrations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDevicePostureIntegrationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDevicePostureIntegrations:getZeroTrustDevicePostureIntegrations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDevicePostureIntegrationsInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59721,15 +60762,18 @@ Future<GetZeroTrustDevicePostureRuleResult> getZeroTrustDevicePostureRule(
   return GetZeroTrustDevicePostureRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDevicePostureRuleResult> getZeroTrustDevicePostureRuleOutput(
+pulumi.Output<GetZeroTrustDevicePostureRuleResult>
+getZeroTrustDevicePostureRuleOutput(
   GetZeroTrustDevicePostureRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDevicePostureRule:getZeroTrustDevicePostureRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDevicePostureRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDevicePostureRule:getZeroTrustDevicePostureRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDevicePostureRuleResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59835,7 +60879,8 @@ pulumi.Output<GetZeroTrustDevicePostureRuleResult> getZeroTrustDevicePostureRule
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_device_posture_rules_get_zero_trust_device_posture_rules_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDevicePostureRulesInvokeResult> getZeroTrustDevicePostureRules(
+Future<GetZeroTrustDevicePostureRulesInvokeResult>
+getZeroTrustDevicePostureRules(
   GetZeroTrustDevicePostureRulesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -59848,15 +60893,18 @@ Future<GetZeroTrustDevicePostureRulesInvokeResult> getZeroTrustDevicePostureRule
   return GetZeroTrustDevicePostureRulesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDevicePostureRulesInvokeResult> getZeroTrustDevicePostureRulesOutput(
+pulumi.Output<GetZeroTrustDevicePostureRulesInvokeResult>
+getZeroTrustDevicePostureRulesOutput(
   GetZeroTrustDevicePostureRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDevicePostureRules:getZeroTrustDevicePostureRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDevicePostureRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDevicePostureRules:getZeroTrustDevicePostureRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDevicePostureRulesInvokeResult.fromMap);
 }
 
 /// ## Example Usage
@@ -59975,15 +61023,18 @@ Future<GetZeroTrustDeviceSettingsResult> getZeroTrustDeviceSettings(
   return GetZeroTrustDeviceSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDeviceSettingsResult> getZeroTrustDeviceSettingsOutput(
+pulumi.Output<GetZeroTrustDeviceSettingsResult>
+getZeroTrustDeviceSettingsOutput(
   GetZeroTrustDeviceSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceSettings:getZeroTrustDeviceSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceSettings:getZeroTrustDeviceSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60118,11 +61169,13 @@ pulumi.Output<GetZeroTrustDeviceSubnetResult> getZeroTrustDeviceSubnetOutput(
   GetZeroTrustDeviceSubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDeviceSubnet:getZeroTrustDeviceSubnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDeviceSubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDeviceSubnet:getZeroTrustDeviceSubnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDeviceSubnetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60259,11 +61312,13 @@ pulumi.Output<GetZeroTrustDexRuleResult> getZeroTrustDexRuleOutput(
   GetZeroTrustDexRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDexRule:getZeroTrustDexRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDexRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDexRule:getZeroTrustDexRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDexRuleResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60400,11 +61455,13 @@ pulumi.Output<GetZeroTrustDexRulesInvokeResult> getZeroTrustDexRulesOutput(
   GetZeroTrustDexRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDexRules:getZeroTrustDexRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDexRulesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDexRules:getZeroTrustDexRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDexRulesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60541,11 +61598,13 @@ pulumi.Output<GetZeroTrustDexTestResult> getZeroTrustDexTestOutput(
   GetZeroTrustDexTestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDexTest:getZeroTrustDexTest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDexTestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDexTest:getZeroTrustDexTest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDexTestResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60689,11 +61748,13 @@ pulumi.Output<GetZeroTrustDexTestsInvokeResult> getZeroTrustDexTestsOutput(
   GetZeroTrustDexTestsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDexTests:getZeroTrustDexTests',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDexTestsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDexTests:getZeroTrustDexTests',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDexTestsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60817,15 +61878,18 @@ Future<GetZeroTrustDlpCustomEntriesInvokeResult> getZeroTrustDlpCustomEntries(
   return GetZeroTrustDlpCustomEntriesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpCustomEntriesInvokeResult> getZeroTrustDlpCustomEntriesOutput(
+pulumi.Output<GetZeroTrustDlpCustomEntriesInvokeResult>
+getZeroTrustDlpCustomEntriesOutput(
   GetZeroTrustDlpCustomEntriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpCustomEntries:getZeroTrustDlpCustomEntries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpCustomEntriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpCustomEntries:getZeroTrustDlpCustomEntries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpCustomEntriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -60956,15 +62020,18 @@ Future<GetZeroTrustDlpCustomEntryResult> getZeroTrustDlpCustomEntry(
   return GetZeroTrustDlpCustomEntryResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpCustomEntryResult> getZeroTrustDlpCustomEntryOutput(
+pulumi.Output<GetZeroTrustDlpCustomEntryResult>
+getZeroTrustDlpCustomEntryOutput(
   GetZeroTrustDlpCustomEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpCustomEntry:getZeroTrustDlpCustomEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpCustomEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpCustomEntry:getZeroTrustDlpCustomEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpCustomEntryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61095,15 +62162,18 @@ Future<GetZeroTrustDlpCustomProfileResult> getZeroTrustDlpCustomProfile(
   return GetZeroTrustDlpCustomProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpCustomProfileResult> getZeroTrustDlpCustomProfileOutput(
+pulumi.Output<GetZeroTrustDlpCustomProfileResult>
+getZeroTrustDlpCustomProfileOutput(
   GetZeroTrustDlpCustomProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpCustomProfile:getZeroTrustDlpCustomProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpCustomProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpCustomProfile:getZeroTrustDlpCustomProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpCustomProfileResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61234,15 +62304,18 @@ Future<GetZeroTrustDlpCustomPromptTopicResult> getZeroTrustDlpCustomPromptTopic(
   return GetZeroTrustDlpCustomPromptTopicResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpCustomPromptTopicResult> getZeroTrustDlpCustomPromptTopicOutput(
+pulumi.Output<GetZeroTrustDlpCustomPromptTopicResult>
+getZeroTrustDlpCustomPromptTopicOutput(
   GetZeroTrustDlpCustomPromptTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpCustomPromptTopic:getZeroTrustDlpCustomPromptTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpCustomPromptTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpCustomPromptTopic:getZeroTrustDlpCustomPromptTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpCustomPromptTopicResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61353,7 +62426,8 @@ pulumi.Output<GetZeroTrustDlpCustomPromptTopicResult> getZeroTrustDlpCustomPromp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_custom_prompt_topics_get_zero_trust_dlp_custom_prompt_topics_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpCustomPromptTopicsInvokeResult> getZeroTrustDlpCustomPromptTopics(
+Future<GetZeroTrustDlpCustomPromptTopicsInvokeResult>
+getZeroTrustDlpCustomPromptTopics(
   GetZeroTrustDlpCustomPromptTopicsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -61366,15 +62440,18 @@ Future<GetZeroTrustDlpCustomPromptTopicsInvokeResult> getZeroTrustDlpCustomPromp
   return GetZeroTrustDlpCustomPromptTopicsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpCustomPromptTopicsInvokeResult> getZeroTrustDlpCustomPromptTopicsOutput(
+pulumi.Output<GetZeroTrustDlpCustomPromptTopicsInvokeResult>
+getZeroTrustDlpCustomPromptTopicsOutput(
   GetZeroTrustDlpCustomPromptTopicsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpCustomPromptTopics:getZeroTrustDlpCustomPromptTopics',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpCustomPromptTopicsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpCustomPromptTopics:getZeroTrustDlpCustomPromptTopics',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpCustomPromptTopicsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61509,11 +62586,13 @@ pulumi.Output<GetZeroTrustDlpDataClassResult> getZeroTrustDlpDataClassOutput(
   GetZeroTrustDlpDataClassArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataClass:getZeroTrustDlpDataClass',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDataClassResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataClass:getZeroTrustDlpDataClass',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDataClassResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61637,15 +62716,18 @@ Future<GetZeroTrustDlpDataClassesInvokeResult> getZeroTrustDlpDataClasses(
   return GetZeroTrustDlpDataClassesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpDataClassesInvokeResult> getZeroTrustDlpDataClassesOutput(
+pulumi.Output<GetZeroTrustDlpDataClassesInvokeResult>
+getZeroTrustDlpDataClassesOutput(
   GetZeroTrustDlpDataClassesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataClasses:getZeroTrustDlpDataClasses',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDataClassesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataClasses:getZeroTrustDlpDataClasses',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDataClassesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61787,11 +62869,13 @@ pulumi.Output<GetZeroTrustDlpDataTagResult> getZeroTrustDlpDataTagOutput(
   GetZeroTrustDlpDataTagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataTag:getZeroTrustDlpDataTag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDataTagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataTag:getZeroTrustDlpDataTag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDataTagResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -61902,7 +62986,8 @@ pulumi.Output<GetZeroTrustDlpDataTagResult> getZeroTrustDlpDataTagOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_data_tag_categories_get_zero_trust_dlp_data_tag_categories_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpDataTagCategoriesInvokeResult> getZeroTrustDlpDataTagCategories(
+Future<GetZeroTrustDlpDataTagCategoriesInvokeResult>
+getZeroTrustDlpDataTagCategories(
   GetZeroTrustDlpDataTagCategoriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -61915,15 +63000,18 @@ Future<GetZeroTrustDlpDataTagCategoriesInvokeResult> getZeroTrustDlpDataTagCateg
   return GetZeroTrustDlpDataTagCategoriesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpDataTagCategoriesInvokeResult> getZeroTrustDlpDataTagCategoriesOutput(
+pulumi.Output<GetZeroTrustDlpDataTagCategoriesInvokeResult>
+getZeroTrustDlpDataTagCategoriesOutput(
   GetZeroTrustDlpDataTagCategoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataTagCategories:getZeroTrustDlpDataTagCategories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDataTagCategoriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataTagCategories:getZeroTrustDlpDataTagCategories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDataTagCategoriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62054,15 +63142,18 @@ Future<GetZeroTrustDlpDataTagCategoryResult> getZeroTrustDlpDataTagCategory(
   return GetZeroTrustDlpDataTagCategoryResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpDataTagCategoryResult> getZeroTrustDlpDataTagCategoryOutput(
+pulumi.Output<GetZeroTrustDlpDataTagCategoryResult>
+getZeroTrustDlpDataTagCategoryOutput(
   GetZeroTrustDlpDataTagCategoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataTagCategory:getZeroTrustDlpDataTagCategory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDataTagCategoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataTagCategory:getZeroTrustDlpDataTagCategory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDataTagCategoryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62193,15 +63284,18 @@ Future<GetZeroTrustDlpDataTagsInvokeResult> getZeroTrustDlpDataTags(
   return GetZeroTrustDlpDataTagsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpDataTagsInvokeResult> getZeroTrustDlpDataTagsOutput(
+pulumi.Output<GetZeroTrustDlpDataTagsInvokeResult>
+getZeroTrustDlpDataTagsOutput(
   GetZeroTrustDlpDataTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataTags:getZeroTrustDlpDataTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDataTagsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataTags:getZeroTrustDlpDataTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDataTagsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62336,11 +63430,13 @@ pulumi.Output<GetZeroTrustDlpDatasetResult> getZeroTrustDlpDatasetOutput(
   GetZeroTrustDlpDatasetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDataset:getZeroTrustDlpDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDatasetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDataset:getZeroTrustDlpDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDatasetResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62464,15 +63560,18 @@ Future<GetZeroTrustDlpDatasetsInvokeResult> getZeroTrustDlpDatasets(
   return GetZeroTrustDlpDatasetsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpDatasetsInvokeResult> getZeroTrustDlpDatasetsOutput(
+pulumi.Output<GetZeroTrustDlpDatasetsInvokeResult>
+getZeroTrustDlpDatasetsOutput(
   GetZeroTrustDlpDatasetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpDatasets:getZeroTrustDlpDatasets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpDatasetsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpDatasets:getZeroTrustDlpDatasets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpDatasetsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62600,11 +63699,13 @@ pulumi.Output<GetZeroTrustDlpEntriesInvokeResult> getZeroTrustDlpEntriesOutput(
   GetZeroTrustDlpEntriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpEntries:getZeroTrustDlpEntries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpEntriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpEntries:getZeroTrustDlpEntries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpEntriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62739,11 +63840,13 @@ pulumi.Output<GetZeroTrustDlpEntryResult> getZeroTrustDlpEntryOutput(
   GetZeroTrustDlpEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpEntry:getZeroTrustDlpEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpEntry:getZeroTrustDlpEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpEntryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -62854,7 +63957,8 @@ pulumi.Output<GetZeroTrustDlpEntryResult> getZeroTrustDlpEntryOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_integration_entries_get_zero_trust_dlp_integration_entries_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpIntegrationEntriesInvokeResult> getZeroTrustDlpIntegrationEntries(
+Future<GetZeroTrustDlpIntegrationEntriesInvokeResult>
+getZeroTrustDlpIntegrationEntries(
   GetZeroTrustDlpIntegrationEntriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -62867,15 +63971,18 @@ Future<GetZeroTrustDlpIntegrationEntriesInvokeResult> getZeroTrustDlpIntegration
   return GetZeroTrustDlpIntegrationEntriesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpIntegrationEntriesInvokeResult> getZeroTrustDlpIntegrationEntriesOutput(
+pulumi.Output<GetZeroTrustDlpIntegrationEntriesInvokeResult>
+getZeroTrustDlpIntegrationEntriesOutput(
   GetZeroTrustDlpIntegrationEntriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpIntegrationEntries:getZeroTrustDlpIntegrationEntries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpIntegrationEntriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpIntegrationEntries:getZeroTrustDlpIntegrationEntries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpIntegrationEntriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63006,15 +64113,18 @@ Future<GetZeroTrustDlpIntegrationEntryResult> getZeroTrustDlpIntegrationEntry(
   return GetZeroTrustDlpIntegrationEntryResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpIntegrationEntryResult> getZeroTrustDlpIntegrationEntryOutput(
+pulumi.Output<GetZeroTrustDlpIntegrationEntryResult>
+getZeroTrustDlpIntegrationEntryOutput(
   GetZeroTrustDlpIntegrationEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpIntegrationEntry:getZeroTrustDlpIntegrationEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpIntegrationEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpIntegrationEntry:getZeroTrustDlpIntegrationEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpIntegrationEntryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63125,7 +64235,8 @@ pulumi.Output<GetZeroTrustDlpIntegrationEntryResult> getZeroTrustDlpIntegrationE
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_predefined_entries_get_zero_trust_dlp_predefined_entries_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpPredefinedEntriesInvokeResult> getZeroTrustDlpPredefinedEntries(
+Future<GetZeroTrustDlpPredefinedEntriesInvokeResult>
+getZeroTrustDlpPredefinedEntries(
   GetZeroTrustDlpPredefinedEntriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -63138,15 +64249,18 @@ Future<GetZeroTrustDlpPredefinedEntriesInvokeResult> getZeroTrustDlpPredefinedEn
   return GetZeroTrustDlpPredefinedEntriesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpPredefinedEntriesInvokeResult> getZeroTrustDlpPredefinedEntriesOutput(
+pulumi.Output<GetZeroTrustDlpPredefinedEntriesInvokeResult>
+getZeroTrustDlpPredefinedEntriesOutput(
   GetZeroTrustDlpPredefinedEntriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpPredefinedEntries:getZeroTrustDlpPredefinedEntries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpPredefinedEntriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpPredefinedEntries:getZeroTrustDlpPredefinedEntries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpPredefinedEntriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63277,15 +64391,18 @@ Future<GetZeroTrustDlpPredefinedEntryResult> getZeroTrustDlpPredefinedEntry(
   return GetZeroTrustDlpPredefinedEntryResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpPredefinedEntryResult> getZeroTrustDlpPredefinedEntryOutput(
+pulumi.Output<GetZeroTrustDlpPredefinedEntryResult>
+getZeroTrustDlpPredefinedEntryOutput(
   GetZeroTrustDlpPredefinedEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpPredefinedEntry:getZeroTrustDlpPredefinedEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpPredefinedEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpPredefinedEntry:getZeroTrustDlpPredefinedEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpPredefinedEntryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63416,15 +64533,18 @@ Future<GetZeroTrustDlpPredefinedProfileResult> getZeroTrustDlpPredefinedProfile(
   return GetZeroTrustDlpPredefinedProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpPredefinedProfileResult> getZeroTrustDlpPredefinedProfileOutput(
+pulumi.Output<GetZeroTrustDlpPredefinedProfileResult>
+getZeroTrustDlpPredefinedProfileOutput(
   GetZeroTrustDlpPredefinedProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpPredefinedProfile:getZeroTrustDlpPredefinedProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpPredefinedProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpPredefinedProfile:getZeroTrustDlpPredefinedProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpPredefinedProfileResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63542,7 +64662,8 @@ pulumi.Output<GetZeroTrustDlpPredefinedProfileResult> getZeroTrustDlpPredefinedP
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_proximity_validator_get_zero_trust_dlp_proximity_validator_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpProximityValidatorResult> getZeroTrustDlpProximityValidator(
+Future<GetZeroTrustDlpProximityValidatorResult>
+getZeroTrustDlpProximityValidator(
   GetZeroTrustDlpProximityValidatorArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -63555,15 +64676,18 @@ Future<GetZeroTrustDlpProximityValidatorResult> getZeroTrustDlpProximityValidato
   return GetZeroTrustDlpProximityValidatorResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpProximityValidatorResult> getZeroTrustDlpProximityValidatorOutput(
+pulumi.Output<GetZeroTrustDlpProximityValidatorResult>
+getZeroTrustDlpProximityValidatorOutput(
   GetZeroTrustDlpProximityValidatorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpProximityValidator:getZeroTrustDlpProximityValidator',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpProximityValidatorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpProximityValidator:getZeroTrustDlpProximityValidator',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpProximityValidatorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63674,7 +64798,8 @@ pulumi.Output<GetZeroTrustDlpProximityValidatorResult> getZeroTrustDlpProximityV
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_proximity_validators_get_zero_trust_dlp_proximity_validators_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpProximityValidatorsInvokeResult> getZeroTrustDlpProximityValidators(
+Future<GetZeroTrustDlpProximityValidatorsInvokeResult>
+getZeroTrustDlpProximityValidators(
   GetZeroTrustDlpProximityValidatorsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -63687,15 +64812,18 @@ Future<GetZeroTrustDlpProximityValidatorsInvokeResult> getZeroTrustDlpProximityV
   return GetZeroTrustDlpProximityValidatorsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpProximityValidatorsInvokeResult> getZeroTrustDlpProximityValidatorsOutput(
+pulumi.Output<GetZeroTrustDlpProximityValidatorsInvokeResult>
+getZeroTrustDlpProximityValidatorsOutput(
   GetZeroTrustDlpProximityValidatorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpProximityValidators:getZeroTrustDlpProximityValidators',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpProximityValidatorsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpProximityValidators:getZeroTrustDlpProximityValidators',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpProximityValidatorsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63826,15 +64954,18 @@ Future<GetZeroTrustDlpSensitivityGroupResult> getZeroTrustDlpSensitivityGroup(
   return GetZeroTrustDlpSensitivityGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpSensitivityGroupResult> getZeroTrustDlpSensitivityGroupOutput(
+pulumi.Output<GetZeroTrustDlpSensitivityGroupResult>
+getZeroTrustDlpSensitivityGroupOutput(
   GetZeroTrustDlpSensitivityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpSensitivityGroup:getZeroTrustDlpSensitivityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpSensitivityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpSensitivityGroup:getZeroTrustDlpSensitivityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpSensitivityGroupResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -63945,7 +65076,8 @@ pulumi.Output<GetZeroTrustDlpSensitivityGroupResult> getZeroTrustDlpSensitivityG
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_sensitivity_groups_get_zero_trust_dlp_sensitivity_groups_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpSensitivityGroupsInvokeResult> getZeroTrustDlpSensitivityGroups(
+Future<GetZeroTrustDlpSensitivityGroupsInvokeResult>
+getZeroTrustDlpSensitivityGroups(
   GetZeroTrustDlpSensitivityGroupsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -63958,15 +65090,18 @@ Future<GetZeroTrustDlpSensitivityGroupsInvokeResult> getZeroTrustDlpSensitivityG
   return GetZeroTrustDlpSensitivityGroupsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpSensitivityGroupsInvokeResult> getZeroTrustDlpSensitivityGroupsOutput(
+pulumi.Output<GetZeroTrustDlpSensitivityGroupsInvokeResult>
+getZeroTrustDlpSensitivityGroupsOutput(
   GetZeroTrustDlpSensitivityGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpSensitivityGroups:getZeroTrustDlpSensitivityGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpSensitivityGroupsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpSensitivityGroups:getZeroTrustDlpSensitivityGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpSensitivityGroupsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64104,15 +65239,18 @@ Future<GetZeroTrustDlpSensitivityLevelResult> getZeroTrustDlpSensitivityLevel(
   return GetZeroTrustDlpSensitivityLevelResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpSensitivityLevelResult> getZeroTrustDlpSensitivityLevelOutput(
+pulumi.Output<GetZeroTrustDlpSensitivityLevelResult>
+getZeroTrustDlpSensitivityLevelOutput(
   GetZeroTrustDlpSensitivityLevelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpSensitivityLevel:getZeroTrustDlpSensitivityLevel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpSensitivityLevelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpSensitivityLevel:getZeroTrustDlpSensitivityLevel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpSensitivityLevelResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64230,7 +65368,8 @@ pulumi.Output<GetZeroTrustDlpSensitivityLevelResult> getZeroTrustDlpSensitivityL
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_sensitivity_level_order_get_zero_trust_dlp_sensitivity_level_order_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpSensitivityLevelOrderResult> getZeroTrustDlpSensitivityLevelOrder(
+Future<GetZeroTrustDlpSensitivityLevelOrderResult>
+getZeroTrustDlpSensitivityLevelOrder(
   GetZeroTrustDlpSensitivityLevelOrderArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -64243,15 +65382,18 @@ Future<GetZeroTrustDlpSensitivityLevelOrderResult> getZeroTrustDlpSensitivityLev
   return GetZeroTrustDlpSensitivityLevelOrderResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpSensitivityLevelOrderResult> getZeroTrustDlpSensitivityLevelOrderOutput(
+pulumi.Output<GetZeroTrustDlpSensitivityLevelOrderResult>
+getZeroTrustDlpSensitivityLevelOrderOutput(
   GetZeroTrustDlpSensitivityLevelOrderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpSensitivityLevelOrder:getZeroTrustDlpSensitivityLevelOrder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpSensitivityLevelOrderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpSensitivityLevelOrder:getZeroTrustDlpSensitivityLevelOrder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpSensitivityLevelOrderResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64369,7 +65511,8 @@ pulumi.Output<GetZeroTrustDlpSensitivityLevelOrderResult> getZeroTrustDlpSensiti
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_dlp_sensitivity_levels_get_zero_trust_dlp_sensitivity_levels_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustDlpSensitivityLevelsInvokeResult> getZeroTrustDlpSensitivityLevels(
+Future<GetZeroTrustDlpSensitivityLevelsInvokeResult>
+getZeroTrustDlpSensitivityLevels(
   GetZeroTrustDlpSensitivityLevelsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -64382,15 +65525,18 @@ Future<GetZeroTrustDlpSensitivityLevelsInvokeResult> getZeroTrustDlpSensitivityL
   return GetZeroTrustDlpSensitivityLevelsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDlpSensitivityLevelsInvokeResult> getZeroTrustDlpSensitivityLevelsOutput(
+pulumi.Output<GetZeroTrustDlpSensitivityLevelsInvokeResult>
+getZeroTrustDlpSensitivityLevelsOutput(
   GetZeroTrustDlpSensitivityLevelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpSensitivityLevels:getZeroTrustDlpSensitivityLevels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpSensitivityLevelsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpSensitivityLevels:getZeroTrustDlpSensitivityLevels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpSensitivityLevelsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64518,11 +65664,13 @@ pulumi.Output<GetZeroTrustDlpSettingsResult> getZeroTrustDlpSettingsOutput(
   GetZeroTrustDlpSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDlpSettings:getZeroTrustDlpSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDlpSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDlpSettings:getZeroTrustDlpSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDlpSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64658,11 +65806,13 @@ pulumi.Output<GetZeroTrustDnsLocationResult> getZeroTrustDnsLocationOutput(
   GetZeroTrustDnsLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDnsLocation:getZeroTrustDnsLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDnsLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDnsLocation:getZeroTrustDnsLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDnsLocationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64821,15 +65971,18 @@ Future<GetZeroTrustDnsLocationsInvokeResult> getZeroTrustDnsLocations(
   return GetZeroTrustDnsLocationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustDnsLocationsInvokeResult> getZeroTrustDnsLocationsOutput(
+pulumi.Output<GetZeroTrustDnsLocationsInvokeResult>
+getZeroTrustDnsLocationsOutput(
   GetZeroTrustDnsLocationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustDnsLocations:getZeroTrustDnsLocations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustDnsLocationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustDnsLocations:getZeroTrustDnsLocations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustDnsLocationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -64940,7 +66093,8 @@ pulumi.Output<GetZeroTrustDnsLocationsInvokeResult> getZeroTrustDnsLocationsOutp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_gateway_app_types_list_get_zero_trust_gateway_app_types_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustGatewayAppTypesListInvokeResult> getZeroTrustGatewayAppTypesList(
+Future<GetZeroTrustGatewayAppTypesListInvokeResult>
+getZeroTrustGatewayAppTypesList(
   GetZeroTrustGatewayAppTypesListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -64953,15 +66107,18 @@ Future<GetZeroTrustGatewayAppTypesListInvokeResult> getZeroTrustGatewayAppTypesL
   return GetZeroTrustGatewayAppTypesListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayAppTypesListInvokeResult> getZeroTrustGatewayAppTypesListOutput(
+pulumi.Output<GetZeroTrustGatewayAppTypesListInvokeResult>
+getZeroTrustGatewayAppTypesListOutput(
   GetZeroTrustGatewayAppTypesListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayAppTypesList:getZeroTrustGatewayAppTypesList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayAppTypesListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayAppTypesList:getZeroTrustGatewayAppTypesList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayAppTypesListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65072,7 +66229,8 @@ pulumi.Output<GetZeroTrustGatewayAppTypesListInvokeResult> getZeroTrustGatewayAp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_gateway_categories_list_get_zero_trust_gateway_categories_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustGatewayCategoriesListInvokeResult> getZeroTrustGatewayCategoriesList(
+Future<GetZeroTrustGatewayCategoriesListInvokeResult>
+getZeroTrustGatewayCategoriesList(
   GetZeroTrustGatewayCategoriesListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -65085,15 +66243,18 @@ Future<GetZeroTrustGatewayCategoriesListInvokeResult> getZeroTrustGatewayCategor
   return GetZeroTrustGatewayCategoriesListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayCategoriesListInvokeResult> getZeroTrustGatewayCategoriesListOutput(
+pulumi.Output<GetZeroTrustGatewayCategoriesListInvokeResult>
+getZeroTrustGatewayCategoriesListOutput(
   GetZeroTrustGatewayCategoriesListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayCategoriesList:getZeroTrustGatewayCategoriesList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayCategoriesListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayCategoriesList:getZeroTrustGatewayCategoriesList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayCategoriesListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65224,15 +66385,18 @@ Future<GetZeroTrustGatewayCertificateResult> getZeroTrustGatewayCertificate(
   return GetZeroTrustGatewayCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayCertificateResult> getZeroTrustGatewayCertificateOutput(
+pulumi.Output<GetZeroTrustGatewayCertificateResult>
+getZeroTrustGatewayCertificateOutput(
   GetZeroTrustGatewayCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayCertificate:getZeroTrustGatewayCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayCertificateResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65343,7 +66507,8 @@ pulumi.Output<GetZeroTrustGatewayCertificateResult> getZeroTrustGatewayCertifica
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_gateway_certificates_get_zero_trust_gateway_certificates_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustGatewayCertificatesInvokeResult> getZeroTrustGatewayCertificates(
+Future<GetZeroTrustGatewayCertificatesInvokeResult>
+getZeroTrustGatewayCertificates(
   GetZeroTrustGatewayCertificatesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -65356,15 +66521,18 @@ Future<GetZeroTrustGatewayCertificatesInvokeResult> getZeroTrustGatewayCertifica
   return GetZeroTrustGatewayCertificatesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayCertificatesInvokeResult> getZeroTrustGatewayCertificatesOutput(
+pulumi.Output<GetZeroTrustGatewayCertificatesInvokeResult>
+getZeroTrustGatewayCertificatesOutput(
   GetZeroTrustGatewayCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayCertificates:getZeroTrustGatewayCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayCertificatesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayCertificates:getZeroTrustGatewayCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayCertificatesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65476,7 +66644,8 @@ pulumi.Output<GetZeroTrustGatewayCertificatesInvokeResult> getZeroTrustGatewayCe
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_gateway_dns_destination_ips_list_get_zero_trust_gateway_dns_destination_ips_list_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustGatewayDnsDestinationIpsListInvokeResult> getZeroTrustGatewayDnsDestinationIpsList(
+Future<GetZeroTrustGatewayDnsDestinationIpsListInvokeResult>
+getZeroTrustGatewayDnsDestinationIpsList(
   GetZeroTrustGatewayDnsDestinationIpsListArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -65489,15 +66658,18 @@ Future<GetZeroTrustGatewayDnsDestinationIpsListInvokeResult> getZeroTrustGateway
   return GetZeroTrustGatewayDnsDestinationIpsListInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayDnsDestinationIpsListInvokeResult> getZeroTrustGatewayDnsDestinationIpsListOutput(
+pulumi.Output<GetZeroTrustGatewayDnsDestinationIpsListInvokeResult>
+getZeroTrustGatewayDnsDestinationIpsListOutput(
   GetZeroTrustGatewayDnsDestinationIpsListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayDnsDestinationIpsList:getZeroTrustGatewayDnsDestinationIpsList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayDnsDestinationIpsListInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayDnsDestinationIpsList:getZeroTrustGatewayDnsDestinationIpsList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayDnsDestinationIpsListInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65621,15 +66793,18 @@ Future<GetZeroTrustGatewayLoggingResult> getZeroTrustGatewayLogging(
   return GetZeroTrustGatewayLoggingResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayLoggingResult> getZeroTrustGatewayLoggingOutput(
+pulumi.Output<GetZeroTrustGatewayLoggingResult>
+getZeroTrustGatewayLoggingOutput(
   GetZeroTrustGatewayLoggingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayLogging:getZeroTrustGatewayLogging',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayLoggingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayLogging:getZeroTrustGatewayLogging',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayLoggingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65760,15 +66935,18 @@ Future<GetZeroTrustGatewayPacfileResult> getZeroTrustGatewayPacfile(
   return GetZeroTrustGatewayPacfileResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayPacfileResult> getZeroTrustGatewayPacfileOutput(
+pulumi.Output<GetZeroTrustGatewayPacfileResult>
+getZeroTrustGatewayPacfileOutput(
   GetZeroTrustGatewayPacfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayPacfile:getZeroTrustGatewayPacfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayPacfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayPacfile:getZeroTrustGatewayPacfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayPacfileResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -65892,15 +67070,18 @@ Future<GetZeroTrustGatewayPacfilesInvokeResult> getZeroTrustGatewayPacfiles(
   return GetZeroTrustGatewayPacfilesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayPacfilesInvokeResult> getZeroTrustGatewayPacfilesOutput(
+pulumi.Output<GetZeroTrustGatewayPacfilesInvokeResult>
+getZeroTrustGatewayPacfilesOutput(
   GetZeroTrustGatewayPacfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayPacfiles:getZeroTrustGatewayPacfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayPacfilesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayPacfiles:getZeroTrustGatewayPacfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayPacfilesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66058,15 +67239,18 @@ Future<GetZeroTrustGatewayPoliciesInvokeResult> getZeroTrustGatewayPolicies(
   return GetZeroTrustGatewayPoliciesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayPoliciesInvokeResult> getZeroTrustGatewayPoliciesOutput(
+pulumi.Output<GetZeroTrustGatewayPoliciesInvokeResult>
+getZeroTrustGatewayPoliciesOutput(
   GetZeroTrustGatewayPoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayPolicies:getZeroTrustGatewayPolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayPoliciesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayPolicies:getZeroTrustGatewayPolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayPoliciesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66201,11 +67385,13 @@ pulumi.Output<GetZeroTrustGatewayPolicyResult> getZeroTrustGatewayPolicyOutput(
   GetZeroTrustGatewayPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayPolicy:getZeroTrustGatewayPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayPolicy:getZeroTrustGatewayPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayPolicyResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66336,15 +67522,18 @@ Future<GetZeroTrustGatewayProxyEndpointResult> getZeroTrustGatewayProxyEndpoint(
   return GetZeroTrustGatewayProxyEndpointResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayProxyEndpointResult> getZeroTrustGatewayProxyEndpointOutput(
+pulumi.Output<GetZeroTrustGatewayProxyEndpointResult>
+getZeroTrustGatewayProxyEndpointOutput(
   GetZeroTrustGatewayProxyEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayProxyEndpoint:getZeroTrustGatewayProxyEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayProxyEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayProxyEndpoint:getZeroTrustGatewayProxyEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayProxyEndpointResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66489,7 +67678,8 @@ pulumi.Output<GetZeroTrustGatewayProxyEndpointResult> getZeroTrustGatewayProxyEn
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_gateway_proxy_endpoints_get_zero_trust_gateway_proxy_endpoints_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustGatewayProxyEndpointsInvokeResult> getZeroTrustGatewayProxyEndpoints(
+Future<GetZeroTrustGatewayProxyEndpointsInvokeResult>
+getZeroTrustGatewayProxyEndpoints(
   GetZeroTrustGatewayProxyEndpointsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -66502,15 +67692,18 @@ Future<GetZeroTrustGatewayProxyEndpointsInvokeResult> getZeroTrustGatewayProxyEn
   return GetZeroTrustGatewayProxyEndpointsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewayProxyEndpointsInvokeResult> getZeroTrustGatewayProxyEndpointsOutput(
+pulumi.Output<GetZeroTrustGatewayProxyEndpointsInvokeResult>
+getZeroTrustGatewayProxyEndpointsOutput(
   GetZeroTrustGatewayProxyEndpointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewayProxyEndpoints:getZeroTrustGatewayProxyEndpoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewayProxyEndpointsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewayProxyEndpoints:getZeroTrustGatewayProxyEndpoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewayProxyEndpointsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66634,15 +67827,18 @@ Future<GetZeroTrustGatewaySettingsResult> getZeroTrustGatewaySettings(
   return GetZeroTrustGatewaySettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustGatewaySettingsResult> getZeroTrustGatewaySettingsOutput(
+pulumi.Output<GetZeroTrustGatewaySettingsResult>
+getZeroTrustGatewaySettingsOutput(
   GetZeroTrustGatewaySettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustGatewaySettings:getZeroTrustGatewaySettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustGatewaySettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustGatewaySettings:getZeroTrustGatewaySettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustGatewaySettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66777,11 +67973,13 @@ pulumi.Output<GetZeroTrustListResult> getZeroTrustListOutput(
   GetZeroTrustListArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustList:getZeroTrustList',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustListResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustList:getZeroTrustList',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustListResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -66950,11 +68148,13 @@ pulumi.Output<GetZeroTrustListsInvokeResult> getZeroTrustListsOutput(
   GetZeroTrustListsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustLists:getZeroTrustLists',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustListsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustLists:getZeroTrustLists',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustListsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67087,15 +68287,18 @@ Future<GetZeroTrustNetworkHostnameRouteResult> getZeroTrustNetworkHostnameRoute(
   return GetZeroTrustNetworkHostnameRouteResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustNetworkHostnameRouteResult> getZeroTrustNetworkHostnameRouteOutput(
+pulumi.Output<GetZeroTrustNetworkHostnameRouteResult>
+getZeroTrustNetworkHostnameRouteOutput(
   GetZeroTrustNetworkHostnameRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustNetworkHostnameRoute:getZeroTrustNetworkHostnameRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustNetworkHostnameRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustNetworkHostnameRoute:getZeroTrustNetworkHostnameRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustNetworkHostnameRouteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67243,7 +68446,8 @@ pulumi.Output<GetZeroTrustNetworkHostnameRouteResult> getZeroTrustNetworkHostnam
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_network_hostname_routes_get_zero_trust_network_hostname_routes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustNetworkHostnameRoutesInvokeResult> getZeroTrustNetworkHostnameRoutes(
+Future<GetZeroTrustNetworkHostnameRoutesInvokeResult>
+getZeroTrustNetworkHostnameRoutes(
   GetZeroTrustNetworkHostnameRoutesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -67256,15 +68460,18 @@ Future<GetZeroTrustNetworkHostnameRoutesInvokeResult> getZeroTrustNetworkHostnam
   return GetZeroTrustNetworkHostnameRoutesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustNetworkHostnameRoutesInvokeResult> getZeroTrustNetworkHostnameRoutesOutput(
+pulumi.Output<GetZeroTrustNetworkHostnameRoutesInvokeResult>
+getZeroTrustNetworkHostnameRoutesOutput(
   GetZeroTrustNetworkHostnameRoutesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustNetworkHostnameRoutes:getZeroTrustNetworkHostnameRoutes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustNetworkHostnameRoutesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustNetworkHostnameRoutes:getZeroTrustNetworkHostnameRoutes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustNetworkHostnameRoutesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67405,11 +68612,13 @@ pulumi.Output<GetZeroTrustOrganizationResult> getZeroTrustOrganizationOutput(
   GetZeroTrustOrganizationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustOrganization:getZeroTrustOrganization',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustOrganizationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustOrganization:getZeroTrustOrganization',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustOrganizationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67526,7 +68735,8 @@ pulumi.Output<GetZeroTrustOrganizationResult> getZeroTrustOrganizationOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_organization_trust_settings_get_zero_trust_organization_trust_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustOrganizationTrustSettingsResult> getZeroTrustOrganizationTrustSettings(
+Future<GetZeroTrustOrganizationTrustSettingsResult>
+getZeroTrustOrganizationTrustSettings(
   GetZeroTrustOrganizationTrustSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -67539,15 +68749,18 @@ Future<GetZeroTrustOrganizationTrustSettingsResult> getZeroTrustOrganizationTrus
   return GetZeroTrustOrganizationTrustSettingsResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustOrganizationTrustSettingsResult> getZeroTrustOrganizationTrustSettingsOutput(
+pulumi.Output<GetZeroTrustOrganizationTrustSettingsResult>
+getZeroTrustOrganizationTrustSettingsOutput(
   GetZeroTrustOrganizationTrustSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustOrganizationTrustSettings:getZeroTrustOrganizationTrustSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustOrganizationTrustSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustOrganizationTrustSettings:getZeroTrustOrganizationTrustSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustOrganizationTrustSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67667,7 +68880,8 @@ pulumi.Output<GetZeroTrustOrganizationTrustSettingsResult> getZeroTrustOrganizat
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_resource_library_application_get_zero_trust_resource_library_application_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustResourceLibraryApplicationResult> getZeroTrustResourceLibraryApplication(
+Future<GetZeroTrustResourceLibraryApplicationResult>
+getZeroTrustResourceLibraryApplication(
   GetZeroTrustResourceLibraryApplicationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -67680,15 +68894,18 @@ Future<GetZeroTrustResourceLibraryApplicationResult> getZeroTrustResourceLibrary
   return GetZeroTrustResourceLibraryApplicationResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustResourceLibraryApplicationResult> getZeroTrustResourceLibraryApplicationOutput(
+pulumi.Output<GetZeroTrustResourceLibraryApplicationResult>
+getZeroTrustResourceLibraryApplicationOutput(
   GetZeroTrustResourceLibraryApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustResourceLibraryApplication:getZeroTrustResourceLibraryApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustResourceLibraryApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustResourceLibraryApplication:getZeroTrustResourceLibraryApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustResourceLibraryApplicationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67836,7 +69053,8 @@ pulumi.Output<GetZeroTrustResourceLibraryApplicationResult> getZeroTrustResource
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_resource_library_applications_get_zero_trust_resource_library_applications_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustResourceLibraryApplicationsInvokeResult> getZeroTrustResourceLibraryApplications(
+Future<GetZeroTrustResourceLibraryApplicationsInvokeResult>
+getZeroTrustResourceLibraryApplications(
   GetZeroTrustResourceLibraryApplicationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -67849,15 +69067,18 @@ Future<GetZeroTrustResourceLibraryApplicationsInvokeResult> getZeroTrustResource
   return GetZeroTrustResourceLibraryApplicationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustResourceLibraryApplicationsInvokeResult> getZeroTrustResourceLibraryApplicationsOutput(
+pulumi.Output<GetZeroTrustResourceLibraryApplicationsInvokeResult>
+getZeroTrustResourceLibraryApplicationsOutput(
   GetZeroTrustResourceLibraryApplicationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustResourceLibraryApplications:getZeroTrustResourceLibraryApplications',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustResourceLibraryApplicationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustResourceLibraryApplications:getZeroTrustResourceLibraryApplications',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustResourceLibraryApplicationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -67970,7 +69191,8 @@ pulumi.Output<GetZeroTrustResourceLibraryApplicationsInvokeResult> getZeroTrustR
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_resource_library_categories_get_zero_trust_resource_library_categories_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustResourceLibraryCategoriesInvokeResult> getZeroTrustResourceLibraryCategories(
+Future<GetZeroTrustResourceLibraryCategoriesInvokeResult>
+getZeroTrustResourceLibraryCategories(
   GetZeroTrustResourceLibraryCategoriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -67983,15 +69205,18 @@ Future<GetZeroTrustResourceLibraryCategoriesInvokeResult> getZeroTrustResourceLi
   return GetZeroTrustResourceLibraryCategoriesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustResourceLibraryCategoriesInvokeResult> getZeroTrustResourceLibraryCategoriesOutput(
+pulumi.Output<GetZeroTrustResourceLibraryCategoriesInvokeResult>
+getZeroTrustResourceLibraryCategoriesOutput(
   GetZeroTrustResourceLibraryCategoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustResourceLibraryCategories:getZeroTrustResourceLibraryCategories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustResourceLibraryCategoriesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustResourceLibraryCategories:getZeroTrustResourceLibraryCategories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustResourceLibraryCategoriesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68111,7 +69336,8 @@ pulumi.Output<GetZeroTrustResourceLibraryCategoriesInvokeResult> getZeroTrustRes
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_resource_library_category_get_zero_trust_resource_library_category_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustResourceLibraryCategoryResult> getZeroTrustResourceLibraryCategory(
+Future<GetZeroTrustResourceLibraryCategoryResult>
+getZeroTrustResourceLibraryCategory(
   GetZeroTrustResourceLibraryCategoryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -68124,15 +69350,18 @@ Future<GetZeroTrustResourceLibraryCategoryResult> getZeroTrustResourceLibraryCat
   return GetZeroTrustResourceLibraryCategoryResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustResourceLibraryCategoryResult> getZeroTrustResourceLibraryCategoryOutput(
+pulumi.Output<GetZeroTrustResourceLibraryCategoryResult>
+getZeroTrustResourceLibraryCategoryOutput(
   GetZeroTrustResourceLibraryCategoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustResourceLibraryCategory:getZeroTrustResourceLibraryCategory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustResourceLibraryCategoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustResourceLibraryCategory:getZeroTrustResourceLibraryCategory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustResourceLibraryCategoryResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68260,11 +69489,13 @@ pulumi.Output<GetZeroTrustRiskBehaviorResult> getZeroTrustRiskBehaviorOutput(
   GetZeroTrustRiskBehaviorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustRiskBehavior:getZeroTrustRiskBehavior',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustRiskBehaviorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustRiskBehavior:getZeroTrustRiskBehavior',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustRiskBehaviorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68382,7 +69613,8 @@ pulumi.Output<GetZeroTrustRiskBehaviorResult> getZeroTrustRiskBehaviorOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_risk_scoring_integration_get_zero_trust_risk_scoring_integration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustRiskScoringIntegrationResult> getZeroTrustRiskScoringIntegration(
+Future<GetZeroTrustRiskScoringIntegrationResult>
+getZeroTrustRiskScoringIntegration(
   GetZeroTrustRiskScoringIntegrationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -68395,15 +69627,18 @@ Future<GetZeroTrustRiskScoringIntegrationResult> getZeroTrustRiskScoringIntegrat
   return GetZeroTrustRiskScoringIntegrationResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustRiskScoringIntegrationResult> getZeroTrustRiskScoringIntegrationOutput(
+pulumi.Output<GetZeroTrustRiskScoringIntegrationResult>
+getZeroTrustRiskScoringIntegrationOutput(
   GetZeroTrustRiskScoringIntegrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustRiskScoringIntegration:getZeroTrustRiskScoringIntegration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustRiskScoringIntegrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustRiskScoringIntegration:getZeroTrustRiskScoringIntegration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustRiskScoringIntegrationResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68514,7 +69749,8 @@ pulumi.Output<GetZeroTrustRiskScoringIntegrationResult> getZeroTrustRiskScoringI
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_risk_scoring_integrations_get_zero_trust_risk_scoring_integrations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustRiskScoringIntegrationsInvokeResult> getZeroTrustRiskScoringIntegrations(
+Future<GetZeroTrustRiskScoringIntegrationsInvokeResult>
+getZeroTrustRiskScoringIntegrations(
   GetZeroTrustRiskScoringIntegrationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -68527,15 +69763,18 @@ Future<GetZeroTrustRiskScoringIntegrationsInvokeResult> getZeroTrustRiskScoringI
   return GetZeroTrustRiskScoringIntegrationsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustRiskScoringIntegrationsInvokeResult> getZeroTrustRiskScoringIntegrationsOutput(
+pulumi.Output<GetZeroTrustRiskScoringIntegrationsInvokeResult>
+getZeroTrustRiskScoringIntegrationsOutput(
   GetZeroTrustRiskScoringIntegrationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustRiskScoringIntegrations:getZeroTrustRiskScoringIntegrations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustRiskScoringIntegrationsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustRiskScoringIntegrations:getZeroTrustRiskScoringIntegrations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustRiskScoringIntegrationsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68673,15 +69912,18 @@ Future<GetZeroTrustTunnelCloudflaredResult> getZeroTrustTunnelCloudflared(
   return GetZeroTrustTunnelCloudflaredResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredResult> getZeroTrustTunnelCloudflaredOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredResult>
+getZeroTrustTunnelCloudflaredOutput(
   GetZeroTrustTunnelCloudflaredArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflared:getZeroTrustTunnelCloudflared',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflared:getZeroTrustTunnelCloudflared',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68806,7 +70048,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredResult> getZeroTrustTunnelCloudflared
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflared_config_get_zero_trust_tunnel_cloudflared_config_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredConfigResult> getZeroTrustTunnelCloudflaredConfig(
+Future<GetZeroTrustTunnelCloudflaredConfigResult>
+getZeroTrustTunnelCloudflaredConfig(
   GetZeroTrustTunnelCloudflaredConfigArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -68819,15 +70062,18 @@ Future<GetZeroTrustTunnelCloudflaredConfigResult> getZeroTrustTunnelCloudflaredC
   return GetZeroTrustTunnelCloudflaredConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredConfigResult> getZeroTrustTunnelCloudflaredConfigOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredConfigResult>
+getZeroTrustTunnelCloudflaredConfigOutput(
   GetZeroTrustTunnelCloudflaredConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflaredConfig:getZeroTrustTunnelCloudflaredConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflaredConfig:getZeroTrustTunnelCloudflaredConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredConfigResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -68947,7 +70193,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredConfigResult> getZeroTrustTunnelCloud
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflared_route_get_zero_trust_tunnel_cloudflared_route_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredRouteResult> getZeroTrustTunnelCloudflaredRoute(
+Future<GetZeroTrustTunnelCloudflaredRouteResult>
+getZeroTrustTunnelCloudflaredRoute(
   GetZeroTrustTunnelCloudflaredRouteArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -68960,15 +70207,18 @@ Future<GetZeroTrustTunnelCloudflaredRouteResult> getZeroTrustTunnelCloudflaredRo
   return GetZeroTrustTunnelCloudflaredRouteResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredRouteResult> getZeroTrustTunnelCloudflaredRouteOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredRouteResult>
+getZeroTrustTunnelCloudflaredRouteOutput(
   GetZeroTrustTunnelCloudflaredRouteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflaredRoute:getZeroTrustTunnelCloudflaredRoute',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredRouteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflaredRoute:getZeroTrustTunnelCloudflaredRoute',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredRouteResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -69143,7 +70393,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredRouteResult> getZeroTrustTunnelCloudf
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflared_routes_get_zero_trust_tunnel_cloudflared_routes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredRoutesInvokeResult> getZeroTrustTunnelCloudflaredRoutes(
+Future<GetZeroTrustTunnelCloudflaredRoutesInvokeResult>
+getZeroTrustTunnelCloudflaredRoutes(
   GetZeroTrustTunnelCloudflaredRoutesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -69156,15 +70407,18 @@ Future<GetZeroTrustTunnelCloudflaredRoutesInvokeResult> getZeroTrustTunnelCloudf
   return GetZeroTrustTunnelCloudflaredRoutesInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredRoutesInvokeResult> getZeroTrustTunnelCloudflaredRoutesOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredRoutesInvokeResult>
+getZeroTrustTunnelCloudflaredRoutesOutput(
   GetZeroTrustTunnelCloudflaredRoutesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflaredRoutes:getZeroTrustTunnelCloudflaredRoutes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredRoutesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflaredRoutes:getZeroTrustTunnelCloudflaredRoutes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredRoutesInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -69283,7 +70537,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredRoutesInvokeResult> getZeroTrustTunne
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflared_token_get_zero_trust_tunnel_cloudflared_token_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredTokenResult> getZeroTrustTunnelCloudflaredToken(
+Future<GetZeroTrustTunnelCloudflaredTokenResult>
+getZeroTrustTunnelCloudflaredToken(
   GetZeroTrustTunnelCloudflaredTokenArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -69296,15 +70551,18 @@ Future<GetZeroTrustTunnelCloudflaredTokenResult> getZeroTrustTunnelCloudflaredTo
   return GetZeroTrustTunnelCloudflaredTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredTokenResult> getZeroTrustTunnelCloudflaredTokenOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredTokenResult>
+getZeroTrustTunnelCloudflaredTokenOutput(
   GetZeroTrustTunnelCloudflaredTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflaredToken:getZeroTrustTunnelCloudflaredToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflaredToken:getZeroTrustTunnelCloudflaredToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredTokenResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -69424,7 +70682,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredTokenResult> getZeroTrustTunnelCloudf
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflared_virtual_network_get_zero_trust_tunnel_cloudflared_virtual_network_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredVirtualNetworkResult> getZeroTrustTunnelCloudflaredVirtualNetwork(
+Future<GetZeroTrustTunnelCloudflaredVirtualNetworkResult>
+getZeroTrustTunnelCloudflaredVirtualNetwork(
   GetZeroTrustTunnelCloudflaredVirtualNetworkArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -69437,15 +70696,18 @@ Future<GetZeroTrustTunnelCloudflaredVirtualNetworkResult> getZeroTrustTunnelClou
   return GetZeroTrustTunnelCloudflaredVirtualNetworkResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredVirtualNetworkResult> getZeroTrustTunnelCloudflaredVirtualNetworkOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredVirtualNetworkResult>
+getZeroTrustTunnelCloudflaredVirtualNetworkOutput(
   GetZeroTrustTunnelCloudflaredVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflaredVirtualNetwork:getZeroTrustTunnelCloudflaredVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflaredVirtualNetwork:getZeroTrustTunnelCloudflaredVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredVirtualNetworkResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -69593,7 +70855,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredVirtualNetworkResult> getZeroTrustTun
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflared_virtual_networks_get_zero_trust_tunnel_cloudflared_virtual_networks_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult> getZeroTrustTunnelCloudflaredVirtualNetworks(
+Future<GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult>
+getZeroTrustTunnelCloudflaredVirtualNetworks(
   GetZeroTrustTunnelCloudflaredVirtualNetworksArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -69603,18 +70866,23 @@ Future<GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult> getZeroTrustTun
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult.fromMap(result);
+  return GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult> getZeroTrustTunnelCloudflaredVirtualNetworksOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult>
+getZeroTrustTunnelCloudflaredVirtualNetworksOutput(
   GetZeroTrustTunnelCloudflaredVirtualNetworksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflaredVirtualNetworks:getZeroTrustTunnelCloudflaredVirtualNetworks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflaredVirtualNetworks:getZeroTrustTunnelCloudflaredVirtualNetworks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -69795,7 +71063,8 @@ pulumi.Output<GetZeroTrustTunnelCloudflaredVirtualNetworksInvokeResult> getZeroT
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_cloudflareds_get_zero_trust_tunnel_cloudflareds_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelCloudflaredsInvokeResult> getZeroTrustTunnelCloudflareds(
+Future<GetZeroTrustTunnelCloudflaredsInvokeResult>
+getZeroTrustTunnelCloudflareds(
   GetZeroTrustTunnelCloudflaredsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -69808,15 +71077,18 @@ Future<GetZeroTrustTunnelCloudflaredsInvokeResult> getZeroTrustTunnelCloudflared
   return GetZeroTrustTunnelCloudflaredsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelCloudflaredsInvokeResult> getZeroTrustTunnelCloudflaredsOutput(
+pulumi.Output<GetZeroTrustTunnelCloudflaredsInvokeResult>
+getZeroTrustTunnelCloudflaredsOutput(
   GetZeroTrustTunnelCloudflaredsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelCloudflareds:getZeroTrustTunnelCloudflareds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelCloudflaredsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelCloudflareds:getZeroTrustTunnelCloudflareds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelCloudflaredsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -69949,15 +71221,18 @@ Future<GetZeroTrustTunnelWarpConnectorResult> getZeroTrustTunnelWarpConnector(
   return GetZeroTrustTunnelWarpConnectorResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelWarpConnectorResult> getZeroTrustTunnelWarpConnectorOutput(
+pulumi.Output<GetZeroTrustTunnelWarpConnectorResult>
+getZeroTrustTunnelWarpConnectorOutput(
   GetZeroTrustTunnelWarpConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelWarpConnector:getZeroTrustTunnelWarpConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelWarpConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelWarpConnector:getZeroTrustTunnelWarpConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelWarpConnectorResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -70077,7 +71352,8 @@ pulumi.Output<GetZeroTrustTunnelWarpConnectorResult> getZeroTrustTunnelWarpConne
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_warp_connector_config_get_zero_trust_tunnel_warp_connector_config_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelWarpConnectorConfigResult> getZeroTrustTunnelWarpConnectorConfig(
+Future<GetZeroTrustTunnelWarpConnectorConfigResult>
+getZeroTrustTunnelWarpConnectorConfig(
   GetZeroTrustTunnelWarpConnectorConfigArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -70090,15 +71366,18 @@ Future<GetZeroTrustTunnelWarpConnectorConfigResult> getZeroTrustTunnelWarpConnec
   return GetZeroTrustTunnelWarpConnectorConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelWarpConnectorConfigResult> getZeroTrustTunnelWarpConnectorConfigOutput(
+pulumi.Output<GetZeroTrustTunnelWarpConnectorConfigResult>
+getZeroTrustTunnelWarpConnectorConfigOutput(
   GetZeroTrustTunnelWarpConnectorConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelWarpConnectorConfig:getZeroTrustTunnelWarpConnectorConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelWarpConnectorConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelWarpConnectorConfig:getZeroTrustTunnelWarpConnectorConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelWarpConnectorConfigResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -70217,7 +71496,8 @@ pulumi.Output<GetZeroTrustTunnelWarpConnectorConfigResult> getZeroTrustTunnelWar
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_warp_connector_token_get_zero_trust_tunnel_warp_connector_token_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelWarpConnectorTokenResult> getZeroTrustTunnelWarpConnectorToken(
+Future<GetZeroTrustTunnelWarpConnectorTokenResult>
+getZeroTrustTunnelWarpConnectorToken(
   GetZeroTrustTunnelWarpConnectorTokenArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -70230,15 +71510,18 @@ Future<GetZeroTrustTunnelWarpConnectorTokenResult> getZeroTrustTunnelWarpConnect
   return GetZeroTrustTunnelWarpConnectorTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelWarpConnectorTokenResult> getZeroTrustTunnelWarpConnectorTokenOutput(
+pulumi.Output<GetZeroTrustTunnelWarpConnectorTokenResult>
+getZeroTrustTunnelWarpConnectorTokenOutput(
   GetZeroTrustTunnelWarpConnectorTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelWarpConnectorToken:getZeroTrustTunnelWarpConnectorToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelWarpConnectorTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelWarpConnectorToken:getZeroTrustTunnelWarpConnectorToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelWarpConnectorTokenResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -70414,7 +71697,8 @@ pulumi.Output<GetZeroTrustTunnelWarpConnectorTokenResult> getZeroTrustTunnelWarp
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_zero_trust_tunnel_warp_connectors_get_zero_trust_tunnel_warp_connectors_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetZeroTrustTunnelWarpConnectorsInvokeResult> getZeroTrustTunnelWarpConnectors(
+Future<GetZeroTrustTunnelWarpConnectorsInvokeResult>
+getZeroTrustTunnelWarpConnectors(
   GetZeroTrustTunnelWarpConnectorsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -70427,15 +71711,18 @@ Future<GetZeroTrustTunnelWarpConnectorsInvokeResult> getZeroTrustTunnelWarpConne
   return GetZeroTrustTunnelWarpConnectorsInvokeResult.fromMap(result);
 }
 
-pulumi.Output<GetZeroTrustTunnelWarpConnectorsInvokeResult> getZeroTrustTunnelWarpConnectorsOutput(
+pulumi.Output<GetZeroTrustTunnelWarpConnectorsInvokeResult>
+getZeroTrustTunnelWarpConnectorsOutput(
   GetZeroTrustTunnelWarpConnectorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZeroTrustTunnelWarpConnectors:getZeroTrustTunnelWarpConnectors',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZeroTrustTunnelWarpConnectorsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZeroTrustTunnelWarpConnectors:getZeroTrustTunnelWarpConnectors',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZeroTrustTunnelWarpConnectorsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -70619,11 +71906,13 @@ pulumi.Output<GetZoneResult> getZoneOutput(
   GetZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZone:getZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZone:getZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneResult.fromMap);
 }
 
 /// ## Example Usage
@@ -70746,11 +72035,13 @@ pulumi.Output<GetZoneAutoOriginTlsKexResult> getZoneAutoOriginTlsKexOutput(
   GetZoneAutoOriginTlsKexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneAutoOriginTlsKex:getZoneAutoOriginTlsKex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneAutoOriginTlsKexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneAutoOriginTlsKex:getZoneAutoOriginTlsKex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneAutoOriginTlsKexResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -70880,11 +72171,13 @@ pulumi.Output<GetZoneCacheReserveResult> getZoneCacheReserveOutput(
   GetZoneCacheReserveArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneCacheReserve:getZoneCacheReserve',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneCacheReserveResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneCacheReserve:getZoneCacheReserve',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneCacheReserveResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -71014,11 +72307,13 @@ pulumi.Output<GetZoneCacheVariantsResult> getZoneCacheVariantsOutput(
   GetZoneCacheVariantsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneCacheVariants:getZoneCacheVariants',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneCacheVariantsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneCacheVariants:getZoneCacheVariants',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneCacheVariantsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -71148,11 +72443,13 @@ pulumi.Output<GetZoneDnsSettingsResult> getZoneDnsSettingsOutput(
   GetZoneDnsSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneDnsSettings:getZoneDnsSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneDnsSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneDnsSettings:getZoneDnsSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneDnsSettingsResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -71280,11 +72577,13 @@ pulumi.Output<GetZoneDnssecResult> getZoneDnssecOutput(
   GetZoneDnssecArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneDnssec:getZoneDnssec',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneDnssecResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneDnssec:getZoneDnssec',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneDnssecResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -71467,11 +72766,13 @@ pulumi.Output<GetZoneHoldResult> getZoneHoldOutput(
   GetZoneHoldArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneHold:getZoneHold',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneHoldResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneHold:getZoneHold',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneHoldResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -71606,11 +72907,13 @@ pulumi.Output<GetZoneLockdownResult> getZoneLockdownOutput(
   GetZoneLockdownArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneLockdown:getZoneLockdown',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneLockdownResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneLockdown:getZoneLockdown',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneLockdownResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -71801,11 +73104,13 @@ pulumi.Output<GetZoneLockdownsInvokeResult> getZoneLockdownsOutput(
   GetZoneLockdownsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneLockdowns:getZoneLockdowns',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneLockdownsInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneLockdowns:getZoneLockdowns',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneLockdownsInvokeResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -72025,11 +73330,13 @@ pulumi.Output<GetZoneSettingResult> getZoneSettingOutput(
   GetZoneSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneSetting:getZoneSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneSetting:getZoneSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneSettingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -72159,11 +73466,13 @@ pulumi.Output<GetZoneSubscriptionResult> getZoneSubscriptionOutput(
   GetZoneSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneSubscription:getZoneSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneSubscription:getZoneSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneSubscriptionResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -72291,11 +73600,13 @@ pulumi.Output<GetZoneTracingResult> getZoneTracingOutput(
   GetZoneTracingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneTracing:getZoneTracing',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneTracingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneTracing:getZoneTracing',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneTracingResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -72423,11 +73734,13 @@ pulumi.Output<GetZoneTracingRulesResult> getZoneTracingRulesOutput(
   GetZoneTracingRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZoneTracingRules:getZoneTracingRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneTracingRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZoneTracingRules:getZoneTracingRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneTracingRulesResult.fromMap);
 }
 
 /// Accepted Permissions
@@ -72617,9 +73930,11 @@ pulumi.Output<GetZonesInvokeResult> getZonesOutput(
   GetZonesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'cloudflare:index/getZones:getZones',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZonesInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'cloudflare:index/getZones:getZones',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZonesInvokeResult.fromMap);
 }

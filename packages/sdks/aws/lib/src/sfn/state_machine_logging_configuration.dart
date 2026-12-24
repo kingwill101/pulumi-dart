@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StateMachineLoggingConfiguration {
+class const StateMachineLoggingConfiguration({
   /// Determines whether execution data is included in your log. When set to `false`, data is excluded.
-  final pulumi.Input<bool?>? includeExecutionData;
+  final pulumi.Input<bool?>? includeExecutionData,
+
   /// Defines which category of execution history events are logged. Valid values: `ALL`, `ERROR`, `FATAL`, `OFF`
-  final pulumi.Input<String?>? level;
+  final pulumi.Input<String?>? level,
+
   /// ARN of a CloudWatch log group. Make sure the State Machine has the correct IAM policies for logging. The ARN must end with `:*`
-  final pulumi.Input<String?>? logDestination;
-
-  /// Creates a new [StateMachineLoggingConfiguration].
-  /// [includeExecutionData] Determines whether execution data is included in your log. When set to `false`, data is excluded.
-  /// [level] Defines which category of execution history events are logged. Valid values: `ALL`, `ERROR`, `FATAL`, `OFF`
-  /// [logDestination] ARN of a CloudWatch log group. Make sure the State Machine has the correct IAM policies for logging. The ARN must end with `:*`
-  const StateMachineLoggingConfiguration({
-    this.includeExecutionData,
-    this.level,
-    this.logDestination,
-  });
-
+  final pulumi.Input<String?>? logDestination,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeExecutionData': ?includeExecutionData,
@@ -28,11 +20,17 @@ class StateMachineLoggingConfiguration {
     };
   }
 
-  factory StateMachineLoggingConfiguration.fromMap(Map<String, dynamic> map) {
-    return StateMachineLoggingConfiguration(
-      includeExecutionData: (() { final guardedValue = map['includeExecutionData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      level: (() { final guardedValue = map['level']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logDestination: (() { final guardedValue = map['logDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeExecutionData: pulumi.decodeOptionalInput(
+        map['includeExecutionData'],
+        pulumi.decodeBool,
+      ),
+      level: pulumi.decodeOptionalInput(map['level'], pulumi.decodeString),
+      logDestination: pulumi.decodeOptionalInput(
+        map['logDestination'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

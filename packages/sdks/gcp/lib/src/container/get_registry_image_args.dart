@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistryImage.
 /// {@endtemplate}
 /// {@macro pulumi_container_get_registry_image_get_registry_image_args_doc}
-class GetRegistryImageArgs {
+class const GetRegistryImageArgs({
   /// The image digest to fetch, if any.
-  final pulumi.Input<String?>? digest;
+  final pulumi.Input<String?>? digest,
+
   /// The image name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The project ID that this image is attached to.  If not provider, provider project will be used instead.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The GCR region to use.  As of this writing, one of `asia`, `eu`, and `us`.  See [the documentation](https://cloud.google.com/container-registry/docs/pushing-and-pulling) for additional information.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The tag to fetch, if any.
-  final pulumi.Input<String?>? tag;
-
-  /// Creates a new [GetRegistryImageArgs].
-  /// [digest] The image digest to fetch, if any.
-  /// [name] The image name.
-  /// [project] The project ID that this image is attached to.  If not provider, provider project will be used instead.
-  /// [region] The GCR region to use.  As of this writing, one of `asia`, `eu`, and `us`.  See [the documentation](https://cloud.google.com/container-registry/docs/pushing-and-pulling) for additional information.
-  /// [tag] The tag to fetch, if any.
-  const GetRegistryImageArgs({
-    this.digest,
-    required this.name,
-    this.project,
-    this.region,
-    this.tag,
-  });
-
+  final pulumi.Input<String?>? tag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'digest': ?digest,
@@ -42,13 +32,13 @@ class GetRegistryImageArgs {
     };
   }
 
-  factory GetRegistryImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistryImageArgs(
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tag: (() { final guardedValue = map['tag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      digest: pulumi.decodeOptionalInput(map['digest'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tag: pulumi.decodeOptionalInput(map['tag'], pulumi.decodeString),
     );
   }
 }

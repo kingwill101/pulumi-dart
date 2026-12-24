@@ -3,45 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering EmailSecurityTrustedDomains resources.
-class EmailSecurityTrustedDomainsState {
+class const EmailSecurityTrustedDomainsState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
-  final pulumi.Input<String?>? comments;
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? accountId,
+  final pulumi.Input<String?>? comments,
+  final pulumi.Input<String?>? createdAt,
+
   /// Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition.
-  final pulumi.Input<bool?>? isRecent;
+  final pulumi.Input<bool?>? isRecent,
+
   /// Whether `pattern` is a regular expression instead of a literal domain.
-  final pulumi.Input<bool?>? isRegex;
+  final pulumi.Input<bool?>? isRegex,
+
   /// Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
-  final pulumi.Input<bool?>? isSimilarity;
+  final pulumi.Input<bool?>? isSimilarity,
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
-  final pulumi.Input<String?>? lastModified;
-  final pulumi.Input<String?>? modifiedAt;
+  final pulumi.Input<String?>? lastModified,
+  final pulumi.Input<String?>? modifiedAt,
+
   /// The domain pattern to trust, e.g. `example.com`.
-  final pulumi.Input<String?>? pattern;
-
-  /// Creates a new [EmailSecurityTrustedDomainsState].
-  /// [accountId] Identifier.
-  /// [comments] Optional.
-  /// [createdAt] Optional.
-  /// [isRecent] Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition.
-  /// [isRegex] Whether `pattern` is a regular expression instead of a literal domain.
-  /// [isSimilarity] Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
-  /// [lastModified] Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
-  /// [modifiedAt] Optional.
-  /// [pattern] The domain pattern to trust, e.g. `example.com`.
-  const EmailSecurityTrustedDomainsState({
-    this.accountId,
-    this.comments,
-    this.createdAt,
-    this.isRecent,
-    this.isRegex,
-    this.isSimilarity,
-    this.lastModified,
-    this.modifiedAt,
-    this.pattern,
-  });
-
+  final pulumi.Input<String?>? pattern,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -56,17 +39,35 @@ class EmailSecurityTrustedDomainsState {
     };
   }
 
-  factory EmailSecurityTrustedDomainsState.fromMap(Map<String, dynamic> map) {
-    return EmailSecurityTrustedDomainsState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      comments: (() { final guardedValue = map['comments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isRecent: (() { final guardedValue = map['isRecent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isRegex: (() { final guardedValue = map['isRegex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isSimilarity: (() { final guardedValue = map['isSimilarity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modifiedAt: (() { final guardedValue = map['modifiedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pattern: (() { final guardedValue = map['pattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      comments: pulumi.decodeOptionalInput(
+        map['comments'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      isRecent: pulumi.decodeOptionalInput(map['isRecent'], pulumi.decodeBool),
+      isRegex: pulumi.decodeOptionalInput(map['isRegex'], pulumi.decodeBool),
+      isSimilarity: pulumi.decodeOptionalInput(
+        map['isSimilarity'],
+        pulumi.decodeBool,
+      ),
+      lastModified: pulumi.decodeOptionalInput(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      modifiedAt: pulumi.decodeOptionalInput(
+        map['modifiedAt'],
+        pulumi.decodeString,
+      ),
+      pattern: pulumi.decodeOptionalInput(map['pattern'], pulumi.decodeString),
     );
   }
 }

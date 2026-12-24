@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkersKv.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_workers_kv_get_workers_kv_args_doc}
-class GetWorkersKvArgs {
+class const GetWorkersKvArgs({
   /// ID of the Cloudflare account that owns the Workers KV namespaces.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
-  final pulumi.Input<String> keyName;
+  required final pulumi.Input<String> keyName,
+
   /// ID of the Workers KV namespace.
-  final pulumi.Input<String> namespaceId;
-
-  /// Creates a new [GetWorkersKvArgs].
-  /// [accountId] ID of the Cloudflare account that owns the Workers KV namespaces.
-  /// [keyName] A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
-  /// [namespaceId] ID of the Workers KV namespace.
-  const GetWorkersKvArgs({
-    required this.accountId,
-    required this.keyName,
-    required this.namespaceId,
-  });
-
+  required final pulumi.Input<String> namespaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -32,11 +24,11 @@ class GetWorkersKvArgs {
     };
   }
 
-  factory GetWorkersKvArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkersKvArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      keyName: pulumi.Input.fromValue(map['keyName'] as String),
-      namespaceId: pulumi.Input.fromValue(map['namespaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      keyName: pulumi.decodeInput(map['keyName'], pulumi.decodeString),
+      namespaceId: pulumi.decodeInput(map['namespaceId'], pulumi.decodeString),
     );
   }
 }

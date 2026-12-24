@@ -22,7 +22,7 @@ class Component extends pulumi.ComponentResource {
           pulumi.ComponentResourceOptions(version: '1.33.7').merge(options),
           remote: true,
         ) {
-    propertyDeps = registerOutput<Map<String, List<String>>?>('propertyDeps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); });
+    propertyDeps = registerOutput<Map<String, List<String>>?>('propertyDeps', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeList(value, pulumi.decodeString))));
   }
 
   /// The `refs` method of the `Component` component resource. Returns the call request's property dependencies.

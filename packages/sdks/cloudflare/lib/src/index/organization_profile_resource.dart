@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_profile_args.dart';
 import 'organization_profile_state.dart';
 
@@ -164,11 +165,11 @@ class OrganizationProfileResource extends pulumi.CustomResource {
     OrganizationProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/organizationProfile:OrganizationProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/organizationProfile:OrganizationProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     businessAddress = registerOutput<String?>('businessAddress');
     businessEmail = registerOutput<String?>('businessEmail');
     businessName = registerOutput<String?>('businessName');
@@ -196,11 +197,11 @@ class OrganizationProfileResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/organizationProfile:OrganizationProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/organizationProfile:OrganizationProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     businessAddress = registerOutput<String?>('businessAddress');
     businessEmail = registerOutput<String?>('businessEmail');
     businessName = registerOutput<String?>('businessName');

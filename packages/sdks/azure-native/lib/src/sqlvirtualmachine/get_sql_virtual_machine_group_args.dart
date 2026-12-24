@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlVirtualMachineGroup.
 /// {@endtemplate}
 /// {@macro pulumi_sqlvirtualmachine_get_sql_virtual_machine_group_args_doc}
-class GetSqlVirtualMachineGroupArgs {
+class const GetSqlVirtualMachineGroupArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the SQL virtual machine group.
-  final pulumi.Input<String> sqlVirtualMachineGroupName;
-
-  /// Creates a new [GetSqlVirtualMachineGroupArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sqlVirtualMachineGroupName] Name of the SQL virtual machine group.
-  const GetSqlVirtualMachineGroupArgs({
-    required this.resourceGroupName,
-    required this.sqlVirtualMachineGroupName,
-  });
-
+  required final pulumi.Input<String> sqlVirtualMachineGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSqlVirtualMachineGroupArgs {
     };
   }
 
-  factory GetSqlVirtualMachineGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlVirtualMachineGroupArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlVirtualMachineGroupName: pulumi.Input.fromValue(map['sqlVirtualMachineGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlVirtualMachineGroupName: pulumi.decodeInput(
+        map['sqlVirtualMachineGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

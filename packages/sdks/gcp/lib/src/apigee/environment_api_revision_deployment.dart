@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_api_revision_deployment_args.dart';
 import 'environment_api_revision_deployment_state.dart';
 
@@ -176,8 +177,10 @@ import 'environment_api_revision_deployment_state.dart';
 class EnvironmentApiRevisionDeployment extends pulumi.CustomResource {
   /// Apigee API proxy name.
   late final pulumi.Output<String> api;
+
   /// Basepaths associated with the deployed proxy.
   late final pulumi.Output<List<String>> basepaths;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -185,20 +188,28 @@ class EnvironmentApiRevisionDeployment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// RFC3339 timestamp when deployment started.
   late final pulumi.Output<String> deployStartTime;
+
   /// Apigee environment name.
   late final pulumi.Output<String> environment;
+
   /// Apigee organization ID.
   late final pulumi.Output<String> orgId;
+
   /// If true, replaces other deployed revisions of this proxy in the environment.
   late final pulumi.Output<bool?> override;
+
   /// API proxy revision number to deploy.
   late final pulumi.Output<int> revision;
+
   /// If true, enables sequenced rollout for safe traffic switching.
   late final pulumi.Output<bool?> sequencedRollout;
+
   /// Optional service account the deployed proxy runs as.
   late final pulumi.Output<String?> serviceAccount;
+
   /// Deployment state reported by Apigee.
   late final pulumi.Output<String> state;
 
@@ -211,13 +222,19 @@ class EnvironmentApiRevisionDeployment extends pulumi.CustomResource {
     EnvironmentApiRevisionDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentApiRevisionDeployment:EnvironmentApiRevisionDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/environmentApiRevisionDeployment:EnvironmentApiRevisionDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     api = registerOutput<String>('api');
-    basepaths = registerOutput<List<String>>('basepaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    basepaths = registerOutput<List<String>>(
+      'basepaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deployStartTime = registerOutput<String>('deployStartTime');
     environment = registerOutput<String>('environment');
@@ -248,13 +265,19 @@ class EnvironmentApiRevisionDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentApiRevisionDeployment:EnvironmentApiRevisionDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/environmentApiRevisionDeployment:EnvironmentApiRevisionDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     api = registerOutput<String>('api');
-    basepaths = registerOutput<List<String>>('basepaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    basepaths = registerOutput<List<String>>(
+      'basepaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deployStartTime = registerOutput<String>('deployStartTime');
     environment = registerOutput<String>('environment');
@@ -276,7 +299,13 @@ class EnvironmentApiRevisionDeployment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     api = registerOutput<String>('api');
-    basepaths = registerOutput<List<String>>('basepaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    basepaths = registerOutput<List<String>>(
+      'basepaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deployStartTime = registerOutput<String>('deployStartTime');
     environment = registerOutput<String>('environment');

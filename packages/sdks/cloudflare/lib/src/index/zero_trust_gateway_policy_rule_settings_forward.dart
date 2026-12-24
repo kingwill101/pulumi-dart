@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayPolicyRuleSettingsForward {
+class const ZeroTrustGatewayPolicyRuleSettingsForward({
   /// Specify the public Worker ID of the target Worker.
-  final pulumi.Input<String> workerId;
-
-  /// Creates a new [ZeroTrustGatewayPolicyRuleSettingsForward].
-  /// [workerId] Specify the public Worker ID of the target Worker.
-  const ZeroTrustGatewayPolicyRuleSettingsForward({
-    required this.workerId,
-  });
-
+  required final pulumi.Input<String> workerId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workerId': workerId,
-    };
+    return <String, dynamic>{'workerId': workerId};
   }
 
-  factory ZeroTrustGatewayPolicyRuleSettingsForward.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPolicyRuleSettingsForward(
-      workerId: pulumi.Input.fromValue(map['workerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workerId: pulumi.decodeInput(map['workerId'], pulumi.decodeString),
     );
   }
 }

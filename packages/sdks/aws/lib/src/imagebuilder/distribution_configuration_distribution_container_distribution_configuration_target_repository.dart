@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionConfigurationDistributionContainerDistributionConfigurationTargetRepository {
+class const DistributionConfigurationDistributionContainerDistributionConfigurationTargetRepository({
   /// The name of the container repository where the output container image is stored. This name is prefixed by the repository location.
-  final pulumi.Input<String> repositoryName;
+  required final pulumi.Input<String> repositoryName,
+
   /// The service in which this image is registered. Valid values: `ECR`.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [DistributionConfigurationDistributionContainerDistributionConfigurationTargetRepository].
-  /// [repositoryName] The name of the container repository where the output container image is stored. This name is prefixed by the repository location.
-  /// [service] The service in which this image is registered. Valid values: `ECR`.
-  const DistributionConfigurationDistributionContainerDistributionConfigurationTargetRepository({
-    required this.repositoryName,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'repositoryName': repositoryName,
@@ -23,10 +16,13 @@ class DistributionConfigurationDistributionContainerDistributionConfigurationTar
     };
   }
 
-  factory DistributionConfigurationDistributionContainerDistributionConfigurationTargetRepository.fromMap(Map<String, dynamic> map) {
-    return DistributionConfigurationDistributionContainerDistributionConfigurationTargetRepository(
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

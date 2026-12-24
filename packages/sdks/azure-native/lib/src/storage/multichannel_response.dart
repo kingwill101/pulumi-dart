@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Multichannel setting. Applies to Premium FileStorage only.
-class MultichannelResponse {
+class const MultichannelResponse({
   /// Indicates whether multichannel is enabled
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [MultichannelResponse].
-  /// [enabled] Indicates whether multichannel is enabled
-  const MultichannelResponse({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory MultichannelResponse.fromMap(Map<String, dynamic> map) {
-    return MultichannelResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

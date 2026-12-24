@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_args.dart';
 import 'topic_state.dart';
 
@@ -600,70 +601,103 @@ import 'topic_state.dart';
 class Topic extends pulumi.CustomResource {
   /// IAM role for failure feedback
   late final pulumi.Output<String?> applicationFailureFeedbackRoleArn;
+
   /// The IAM role permitted to receive success feedback for this topic
   late final pulumi.Output<String?> applicationSuccessFeedbackRoleArn;
+
   /// Percentage of success to sample
   late final pulumi.Output<int?> applicationSuccessFeedbackSampleRate;
+
   /// The message archive policy for FIFO topics. More details in the [AWS documentation](https://docs.aws.amazon.com/sns/latest/dg/message-archiving-and-replay-topic-owner.html).
   late final pulumi.Output<String?> archivePolicy;
+
   /// The ARN of the SNS topic, as a more obvious property (clone of `id`)
   late final pulumi.Output<String> arn;
+
   /// The oldest timestamp at which a FIFO topic subscriber can start a replay.
   late final pulumi.Output<String> beginningArchiveTime;
+
   /// Enables content-based deduplication for FIFO topics. For more information, see the [related documentation](https://docs.aws.amazon.com/sns/latest/dg/fifo-message-dedup.html)
   late final pulumi.Output<bool?> contentBasedDeduplication;
+
   /// The SNS delivery policy. More details in the [AWS documentation](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html).
   late final pulumi.Output<String?> deliveryPolicy;
+
   /// The display name for the topic
   late final pulumi.Output<String?> displayName;
+
   /// Enables higher throughput for FIFO topics by adjusting the scope of deduplication. This attribute has two possible values, `Topic` and `MessageGroup`. For more information, see the [related documentation](https://docs.aws.amazon.com/sns/latest/dg/fifo-high-throughput.html#enable-high-throughput-on-fifo-topic).
   late final pulumi.Output<String> fifoThroughputScope;
+
   /// Boolean indicating whether or not to create a FIFO (first-in-first-out) topic. FIFO topics can't deliver messages to customer managed endpoints, such as email addresses, mobile apps, SMS, or HTTP(S) endpoints. These endpoint types aren't guaranteed to preserve strict message ordering. Default is `false`.
   late final pulumi.Output<bool?> fifoTopic;
+
   /// IAM role for failure feedback
   late final pulumi.Output<String?> firehoseFailureFeedbackRoleArn;
+
   /// The IAM role permitted to receive success feedback for this topic
   late final pulumi.Output<String?> firehoseSuccessFeedbackRoleArn;
+
   /// Percentage of success to sample
   late final pulumi.Output<int?> firehoseSuccessFeedbackSampleRate;
+
   /// IAM role for failure feedback
   late final pulumi.Output<String?> httpFailureFeedbackRoleArn;
+
   /// The IAM role permitted to receive success feedback for this topic
   late final pulumi.Output<String?> httpSuccessFeedbackRoleArn;
+
   /// Percentage of success to sample
   late final pulumi.Output<int?> httpSuccessFeedbackSampleRate;
+
   /// The ID of an AWS-managed customer master key (CMK) for Amazon SNS or a custom CMK. For more information, see [Key Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms)
   late final pulumi.Output<String?> kmsMasterKeyId;
+
   /// IAM role for failure feedback
   late final pulumi.Output<String?> lambdaFailureFeedbackRoleArn;
+
   /// The IAM role permitted to receive success feedback for this topic
   late final pulumi.Output<String?> lambdaSuccessFeedbackRoleArn;
+
   /// Percentage of success to sample
   late final pulumi.Output<int?> lambdaSuccessFeedbackSampleRate;
+
   /// The maximum size, in bytes, of a message that can be published to the topic. Valid values are `1024` to `1048576` (1 MiB). The default is `262144` (256 KiB). A topic with a `maximumMessageSize` above 256 KiB must have 100 or fewer subscriptions, and each subscription must be an Amazon SQS, Amazon Data Firehose, or AWS Lambda subscription.
   late final pulumi.Output<int> maximumMessageSize;
+
   /// The name of the topic. Topic names must be made up of only uppercase and lowercase ASCII letters, numbers, underscores, and hyphens, and must be between 1 and 256 characters long. For a FIFO (first-in-first-out) topic, the name must end with the `.fifo` suffix. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`
   late final pulumi.Output<String> namePrefix;
+
   /// The AWS Account ID of the SNS topic owner
   late final pulumi.Output<String> owner;
+
   /// The fully-formed AWS policy as JSON.
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// If `SignatureVersion` should be [1 (SHA1) or 2 (SHA256)](https://docs.aws.amazon.com/sns/latest/dg/sns-verify-signature-of-message.html). The signature version corresponds to the hashing algorithm used while creating the signature of the notifications, subscription confirmations, or unsubscribe confirmation messages sent by Amazon SNS.
   late final pulumi.Output<int> signatureVersion;
+
   /// IAM role for failure feedback
   late final pulumi.Output<String?> sqsFailureFeedbackRoleArn;
+
   /// The IAM role permitted to receive success feedback for this topic
   late final pulumi.Output<String?> sqsSuccessFeedbackRoleArn;
+
   /// Percentage of success to sample
   late final pulumi.Output<int?> sqsSuccessFeedbackSampleRate;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Tracing mode of an Amazon SNS topic. Valid values: `"PassThrough"`, `"Active"`.
   late final pulumi.Output<String> tracingConfig;
 
@@ -671,37 +705,60 @@ class Topic extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Topic]. {@macro pulumi_sns_topic_topic_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Topic(
-    String name, {
-    TopicArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:sns/topic:Topic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    applicationFailureFeedbackRoleArn = registerOutput<String?>('applicationFailureFeedbackRoleArn');
-    applicationSuccessFeedbackRoleArn = registerOutput<String?>('applicationSuccessFeedbackRoleArn');
-    applicationSuccessFeedbackSampleRate = registerOutput<int?>('applicationSuccessFeedbackSampleRate');
+  Topic(String name, {TopicArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:sns/topic:Topic',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    applicationFailureFeedbackRoleArn = registerOutput<String?>(
+      'applicationFailureFeedbackRoleArn',
+    );
+    applicationSuccessFeedbackRoleArn = registerOutput<String?>(
+      'applicationSuccessFeedbackRoleArn',
+    );
+    applicationSuccessFeedbackSampleRate = registerOutput<int?>(
+      'applicationSuccessFeedbackSampleRate',
+    );
     archivePolicy = registerOutput<String?>('archivePolicy');
     arn = registerOutput<String>('arn');
     beginningArchiveTime = registerOutput<String>('beginningArchiveTime');
-    contentBasedDeduplication = registerOutput<bool?>('contentBasedDeduplication');
+    contentBasedDeduplication = registerOutput<bool?>(
+      'contentBasedDeduplication',
+    );
     deliveryPolicy = registerOutput<String?>('deliveryPolicy');
     displayName = registerOutput<String?>('displayName');
     fifoThroughputScope = registerOutput<String>('fifoThroughputScope');
     fifoTopic = registerOutput<bool?>('fifoTopic');
-    firehoseFailureFeedbackRoleArn = registerOutput<String?>('firehoseFailureFeedbackRoleArn');
-    firehoseSuccessFeedbackRoleArn = registerOutput<String?>('firehoseSuccessFeedbackRoleArn');
-    firehoseSuccessFeedbackSampleRate = registerOutput<int?>('firehoseSuccessFeedbackSampleRate');
-    httpFailureFeedbackRoleArn = registerOutput<String?>('httpFailureFeedbackRoleArn');
-    httpSuccessFeedbackRoleArn = registerOutput<String?>('httpSuccessFeedbackRoleArn');
-    httpSuccessFeedbackSampleRate = registerOutput<int?>('httpSuccessFeedbackSampleRate');
+    firehoseFailureFeedbackRoleArn = registerOutput<String?>(
+      'firehoseFailureFeedbackRoleArn',
+    );
+    firehoseSuccessFeedbackRoleArn = registerOutput<String?>(
+      'firehoseSuccessFeedbackRoleArn',
+    );
+    firehoseSuccessFeedbackSampleRate = registerOutput<int?>(
+      'firehoseSuccessFeedbackSampleRate',
+    );
+    httpFailureFeedbackRoleArn = registerOutput<String?>(
+      'httpFailureFeedbackRoleArn',
+    );
+    httpSuccessFeedbackRoleArn = registerOutput<String?>(
+      'httpSuccessFeedbackRoleArn',
+    );
+    httpSuccessFeedbackSampleRate = registerOutput<int?>(
+      'httpSuccessFeedbackSampleRate',
+    );
     kmsMasterKeyId = registerOutput<String?>('kmsMasterKeyId');
-    lambdaFailureFeedbackRoleArn = registerOutput<String?>('lambdaFailureFeedbackRoleArn');
-    lambdaSuccessFeedbackRoleArn = registerOutput<String?>('lambdaSuccessFeedbackRoleArn');
-    lambdaSuccessFeedbackSampleRate = registerOutput<int?>('lambdaSuccessFeedbackSampleRate');
+    lambdaFailureFeedbackRoleArn = registerOutput<String?>(
+      'lambdaFailureFeedbackRoleArn',
+    );
+    lambdaSuccessFeedbackRoleArn = registerOutput<String?>(
+      'lambdaSuccessFeedbackRoleArn',
+    );
+    lambdaSuccessFeedbackSampleRate = registerOutput<int?>(
+      'lambdaSuccessFeedbackSampleRate',
+    );
     maximumMessageSize = registerOutput<int>('maximumMessageSize');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -709,11 +766,29 @@ class Topic extends pulumi.CustomResource {
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
     signatureVersion = registerOutput<int>('signatureVersion');
-    sqsFailureFeedbackRoleArn = registerOutput<String?>('sqsFailureFeedbackRoleArn');
-    sqsSuccessFeedbackRoleArn = registerOutput<String?>('sqsSuccessFeedbackRoleArn');
-    sqsSuccessFeedbackSampleRate = registerOutput<int?>('sqsSuccessFeedbackSampleRate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sqsFailureFeedbackRoleArn = registerOutput<String?>(
+      'sqsFailureFeedbackRoleArn',
+    );
+    sqsSuccessFeedbackRoleArn = registerOutput<String?>(
+      'sqsSuccessFeedbackRoleArn',
+    );
+    sqsSuccessFeedbackSampleRate = registerOutput<int?>(
+      'sqsSuccessFeedbackSampleRate',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tracingConfig = registerOutput<String>('tracingConfig');
   }
 
@@ -736,32 +811,58 @@ class Topic extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sns/topic:Topic',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationFailureFeedbackRoleArn = registerOutput<String?>('applicationFailureFeedbackRoleArn');
-    applicationSuccessFeedbackRoleArn = registerOutput<String?>('applicationSuccessFeedbackRoleArn');
-    applicationSuccessFeedbackSampleRate = registerOutput<int?>('applicationSuccessFeedbackSampleRate');
+         'aws:sns/topic:Topic',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationFailureFeedbackRoleArn = registerOutput<String?>(
+      'applicationFailureFeedbackRoleArn',
+    );
+    applicationSuccessFeedbackRoleArn = registerOutput<String?>(
+      'applicationSuccessFeedbackRoleArn',
+    );
+    applicationSuccessFeedbackSampleRate = registerOutput<int?>(
+      'applicationSuccessFeedbackSampleRate',
+    );
     archivePolicy = registerOutput<String?>('archivePolicy');
     arn = registerOutput<String>('arn');
     beginningArchiveTime = registerOutput<String>('beginningArchiveTime');
-    contentBasedDeduplication = registerOutput<bool?>('contentBasedDeduplication');
+    contentBasedDeduplication = registerOutput<bool?>(
+      'contentBasedDeduplication',
+    );
     deliveryPolicy = registerOutput<String?>('deliveryPolicy');
     displayName = registerOutput<String?>('displayName');
     fifoThroughputScope = registerOutput<String>('fifoThroughputScope');
     fifoTopic = registerOutput<bool?>('fifoTopic');
-    firehoseFailureFeedbackRoleArn = registerOutput<String?>('firehoseFailureFeedbackRoleArn');
-    firehoseSuccessFeedbackRoleArn = registerOutput<String?>('firehoseSuccessFeedbackRoleArn');
-    firehoseSuccessFeedbackSampleRate = registerOutput<int?>('firehoseSuccessFeedbackSampleRate');
-    httpFailureFeedbackRoleArn = registerOutput<String?>('httpFailureFeedbackRoleArn');
-    httpSuccessFeedbackRoleArn = registerOutput<String?>('httpSuccessFeedbackRoleArn');
-    httpSuccessFeedbackSampleRate = registerOutput<int?>('httpSuccessFeedbackSampleRate');
+    firehoseFailureFeedbackRoleArn = registerOutput<String?>(
+      'firehoseFailureFeedbackRoleArn',
+    );
+    firehoseSuccessFeedbackRoleArn = registerOutput<String?>(
+      'firehoseSuccessFeedbackRoleArn',
+    );
+    firehoseSuccessFeedbackSampleRate = registerOutput<int?>(
+      'firehoseSuccessFeedbackSampleRate',
+    );
+    httpFailureFeedbackRoleArn = registerOutput<String?>(
+      'httpFailureFeedbackRoleArn',
+    );
+    httpSuccessFeedbackRoleArn = registerOutput<String?>(
+      'httpSuccessFeedbackRoleArn',
+    );
+    httpSuccessFeedbackSampleRate = registerOutput<int?>(
+      'httpSuccessFeedbackSampleRate',
+    );
     kmsMasterKeyId = registerOutput<String?>('kmsMasterKeyId');
-    lambdaFailureFeedbackRoleArn = registerOutput<String?>('lambdaFailureFeedbackRoleArn');
-    lambdaSuccessFeedbackRoleArn = registerOutput<String?>('lambdaSuccessFeedbackRoleArn');
-    lambdaSuccessFeedbackSampleRate = registerOutput<int?>('lambdaSuccessFeedbackSampleRate');
+    lambdaFailureFeedbackRoleArn = registerOutput<String?>(
+      'lambdaFailureFeedbackRoleArn',
+    );
+    lambdaSuccessFeedbackRoleArn = registerOutput<String?>(
+      'lambdaSuccessFeedbackRoleArn',
+    );
+    lambdaSuccessFeedbackSampleRate = registerOutput<int?>(
+      'lambdaSuccessFeedbackSampleRate',
+    );
     maximumMessageSize = registerOutput<int>('maximumMessageSize');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -769,11 +870,29 @@ class Topic extends pulumi.CustomResource {
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
     signatureVersion = registerOutput<int>('signatureVersion');
-    sqsFailureFeedbackRoleArn = registerOutput<String?>('sqsFailureFeedbackRoleArn');
-    sqsSuccessFeedbackRoleArn = registerOutput<String?>('sqsSuccessFeedbackRoleArn');
-    sqsSuccessFeedbackSampleRate = registerOutput<int?>('sqsSuccessFeedbackSampleRate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sqsFailureFeedbackRoleArn = registerOutput<String?>(
+      'sqsFailureFeedbackRoleArn',
+    );
+    sqsSuccessFeedbackRoleArn = registerOutput<String?>(
+      'sqsSuccessFeedbackRoleArn',
+    );
+    sqsSuccessFeedbackSampleRate = registerOutput<int?>(
+      'sqsSuccessFeedbackSampleRate',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tracingConfig = registerOutput<String>('tracingConfig');
   }
 
@@ -786,39 +905,83 @@ class Topic extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationFailureFeedbackRoleArn = registerOutput<String?>('applicationFailureFeedbackRoleArn');
-    applicationSuccessFeedbackRoleArn = registerOutput<String?>('applicationSuccessFeedbackRoleArn');
-    applicationSuccessFeedbackSampleRate = registerOutput<int?>('applicationSuccessFeedbackSampleRate');
+    applicationFailureFeedbackRoleArn = registerOutput<String?>(
+      'applicationFailureFeedbackRoleArn',
+    );
+    applicationSuccessFeedbackRoleArn = registerOutput<String?>(
+      'applicationSuccessFeedbackRoleArn',
+    );
+    applicationSuccessFeedbackSampleRate = registerOutput<int?>(
+      'applicationSuccessFeedbackSampleRate',
+    );
     archivePolicy = registerOutput<String?>('archivePolicy');
     arn = registerOutput<String>('arn');
     beginningArchiveTime = registerOutput<String>('beginningArchiveTime');
-    contentBasedDeduplication = registerOutput<bool?>('contentBasedDeduplication');
+    contentBasedDeduplication = registerOutput<bool?>(
+      'contentBasedDeduplication',
+    );
     deliveryPolicy = registerOutput<String?>('deliveryPolicy');
     displayName = registerOutput<String?>('displayName');
     fifoThroughputScope = registerOutput<String>('fifoThroughputScope');
     fifoTopic = registerOutput<bool?>('fifoTopic');
-    firehoseFailureFeedbackRoleArn = registerOutput<String?>('firehoseFailureFeedbackRoleArn');
-    firehoseSuccessFeedbackRoleArn = registerOutput<String?>('firehoseSuccessFeedbackRoleArn');
-    firehoseSuccessFeedbackSampleRate = registerOutput<int?>('firehoseSuccessFeedbackSampleRate');
-    httpFailureFeedbackRoleArn = registerOutput<String?>('httpFailureFeedbackRoleArn');
-    httpSuccessFeedbackRoleArn = registerOutput<String?>('httpSuccessFeedbackRoleArn');
-    httpSuccessFeedbackSampleRate = registerOutput<int?>('httpSuccessFeedbackSampleRate');
+    firehoseFailureFeedbackRoleArn = registerOutput<String?>(
+      'firehoseFailureFeedbackRoleArn',
+    );
+    firehoseSuccessFeedbackRoleArn = registerOutput<String?>(
+      'firehoseSuccessFeedbackRoleArn',
+    );
+    firehoseSuccessFeedbackSampleRate = registerOutput<int?>(
+      'firehoseSuccessFeedbackSampleRate',
+    );
+    httpFailureFeedbackRoleArn = registerOutput<String?>(
+      'httpFailureFeedbackRoleArn',
+    );
+    httpSuccessFeedbackRoleArn = registerOutput<String?>(
+      'httpSuccessFeedbackRoleArn',
+    );
+    httpSuccessFeedbackSampleRate = registerOutput<int?>(
+      'httpSuccessFeedbackSampleRate',
+    );
     kmsMasterKeyId = registerOutput<String?>('kmsMasterKeyId');
-    lambdaFailureFeedbackRoleArn = registerOutput<String?>('lambdaFailureFeedbackRoleArn');
-    lambdaSuccessFeedbackRoleArn = registerOutput<String?>('lambdaSuccessFeedbackRoleArn');
-    lambdaSuccessFeedbackSampleRate = registerOutput<int?>('lambdaSuccessFeedbackSampleRate');
+    lambdaFailureFeedbackRoleArn = registerOutput<String?>(
+      'lambdaFailureFeedbackRoleArn',
+    );
+    lambdaSuccessFeedbackRoleArn = registerOutput<String?>(
+      'lambdaSuccessFeedbackRoleArn',
+    );
+    lambdaSuccessFeedbackSampleRate = registerOutput<int?>(
+      'lambdaSuccessFeedbackSampleRate',
+    );
     maximumMessageSize = registerOutput<int>('maximumMessageSize');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     owner = registerOutput<String>('owner');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
     signatureVersion = registerOutput<int>('signatureVersion');
-    sqsFailureFeedbackRoleArn = registerOutput<String?>('sqsFailureFeedbackRoleArn');
-    sqsSuccessFeedbackRoleArn = registerOutput<String?>('sqsSuccessFeedbackRoleArn');
-    sqsSuccessFeedbackSampleRate = registerOutput<int?>('sqsSuccessFeedbackSampleRate');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sqsFailureFeedbackRoleArn = registerOutput<String?>(
+      'sqsFailureFeedbackRoleArn',
+    );
+    sqsSuccessFeedbackRoleArn = registerOutput<String?>(
+      'sqsSuccessFeedbackRoleArn',
+    );
+    sqsSuccessFeedbackSampleRate = registerOutput<int?>(
+      'sqsSuccessFeedbackSampleRate',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tracingConfig = registerOutput<String>('tracingConfig');
   }
 }

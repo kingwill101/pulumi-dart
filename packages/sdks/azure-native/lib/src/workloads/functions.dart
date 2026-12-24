@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_acssbackup_connection_args.dart';
 import 'get_acssbackup_connection_result.dart';
 import 'get_alert_args.dart';
@@ -64,11 +65,13 @@ pulumi.Output<GetACSSBackupConnectionResult> getACSSBackupConnectionOutput(
   GetACSSBackupConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getACSSBackupConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetACSSBackupConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getACSSBackupConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetACSSBackupConnectionResult.fromMap);
 }
 
 /// Gets properties of an alert for the specified subscription, resource group, SAP monitor name, and resource name.
@@ -93,11 +96,13 @@ pulumi.Output<GetAlertResult> getAlertOutput(
   GetAlertArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getAlert',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getAlert',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertResult.fromMap);
 }
 
 /// Gets a connector resource
@@ -122,11 +127,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Gets properties of a SAP monitor for the specified subscription, resource group, and resource name.
@@ -153,11 +160,13 @@ pulumi.Output<GetMonitorResult> getMonitorOutput(
   GetMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMonitorResult.fromMap);
 }
 
 /// Gets properties of a provider instance for the specified subscription, resource group, SAP monitor name, and resource name.
@@ -184,11 +193,13 @@ pulumi.Output<GetProviderInstanceResult> getProviderInstanceOutput(
   GetProviderInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getProviderInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getProviderInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderInstanceResult.fromMap);
 }
 
 /// Get the recommended SAP Availability Zone Pair Details for your region.
@@ -211,15 +222,18 @@ Future<GetSAPAvailabilityZoneDetailsResult> getSAPAvailabilityZoneDetails(
   return GetSAPAvailabilityZoneDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetSAPAvailabilityZoneDetailsResult> getSAPAvailabilityZoneDetailsOutput(
+pulumi.Output<GetSAPAvailabilityZoneDetailsResult>
+getSAPAvailabilityZoneDetailsOutput(
   GetSAPAvailabilityZoneDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSAPAvailabilityZoneDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSAPAvailabilityZoneDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSAPAvailabilityZoneDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSAPAvailabilityZoneDetailsResult.fromMap);
 }
 
 /// Get the SAP Disk Configuration Layout prod/non-prod SAP System.
@@ -246,11 +260,13 @@ pulumi.Output<GetSAPDiskConfigurationsResult> getSAPDiskConfigurationsOutput(
   GetSAPDiskConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSAPDiskConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSAPDiskConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSAPDiskConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSAPDiskConfigurationsResult.fromMap);
 }
 
 /// Get SAP sizing recommendations by providing input SAPS for application tier and memory required for database tier
@@ -273,15 +289,18 @@ Future<GetSAPSizingRecommendationsResult> getSAPSizingRecommendations(
   return GetSAPSizingRecommendationsResult.fromMap(result);
 }
 
-pulumi.Output<GetSAPSizingRecommendationsResult> getSAPSizingRecommendationsOutput(
+pulumi.Output<GetSAPSizingRecommendationsResult>
+getSAPSizingRecommendationsOutput(
   GetSAPSizingRecommendationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSAPSizingRecommendations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSAPSizingRecommendationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSAPSizingRecommendations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSAPSizingRecommendationsResult.fromMap);
 }
 
 /// Get a list of SAP supported SKUs for ASCS, Application and Database tier.
@@ -308,11 +327,13 @@ pulumi.Output<GetSAPSupportedSkuResult> getSAPSupportedSkuOutput(
   GetSAPSupportedSkuArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSAPSupportedSku',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSAPSupportedSkuResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSAPSupportedSku',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSAPSupportedSkuResult.fromMap);
 }
 
 /// Gets the SAP Application Server Instance corresponding to the Virtual Instance for SAP solutions resource.
@@ -333,15 +354,18 @@ Future<GetSapApplicationServerInstanceResult> getSapApplicationServerInstance(
   return GetSapApplicationServerInstanceResult.fromMap(result);
 }
 
-pulumi.Output<GetSapApplicationServerInstanceResult> getSapApplicationServerInstanceOutput(
+pulumi.Output<GetSapApplicationServerInstanceResult>
+getSapApplicationServerInstanceOutput(
   GetSapApplicationServerInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapApplicationServerInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapApplicationServerInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapApplicationServerInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapApplicationServerInstanceResult.fromMap);
 }
 
 /// Gets the SAP Central Services Instance resource.
@@ -362,15 +386,18 @@ Future<GetSapCentralServerInstanceResult> getSapCentralServerInstance(
   return GetSapCentralServerInstanceResult.fromMap(result);
 }
 
-pulumi.Output<GetSapCentralServerInstanceResult> getSapCentralServerInstanceOutput(
+pulumi.Output<GetSapCentralServerInstanceResult>
+getSapCentralServerInstanceOutput(
   GetSapCentralServerInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapCentralServerInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapCentralServerInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapCentralServerInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapCentralServerInstanceResult.fromMap);
 }
 
 /// Gets the SAP Database Instance resource.
@@ -395,11 +422,13 @@ pulumi.Output<GetSapDatabaseInstanceResult> getSapDatabaseInstanceOutput(
   GetSapDatabaseInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapDatabaseInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapDatabaseInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapDatabaseInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapDatabaseInstanceResult.fromMap);
 }
 
 /// Gets a SAP Migration discovery site resource.
@@ -424,11 +453,13 @@ pulumi.Output<GetSapDiscoverySiteResult> getSapDiscoverySiteOutput(
   GetSapDiscoverySiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapDiscoverySite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapDiscoverySiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapDiscoverySite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapDiscoverySiteResult.fromMap);
 }
 
 /// Gets the SAP Instance resource.
@@ -453,11 +484,13 @@ pulumi.Output<GetSapInstanceResult> getSapInstanceOutput(
   GetSapInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapInstanceResult.fromMap);
 }
 
 /// Gets configuration values for Single Pane Of Glass for SAP monitor for the specified subscription, resource group, and resource name.
@@ -484,11 +517,13 @@ pulumi.Output<GetSapLandscapeMonitorResult> getSapLandscapeMonitorOutput(
   GetSapLandscapeMonitorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapLandscapeMonitor',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapLandscapeMonitorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapLandscapeMonitor',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapLandscapeMonitorResult.fromMap);
 }
 
 /// Gets a Virtual Instance for SAP solutions resource
@@ -513,11 +548,13 @@ pulumi.Output<GetSapVirtualInstanceResult> getSapVirtualInstanceOutput(
   GetSapVirtualInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapVirtualInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapVirtualInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapVirtualInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapVirtualInstanceResult.fromMap);
 }
 
 /// Get the recommended SAP Availability Zone Pair Details for your region.
@@ -525,7 +562,8 @@ pulumi.Output<GetSapVirtualInstanceResult> getSapVirtualInstanceOutput(
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_workloads_get_sap_virtual_instance_invoke_availability_zone_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult> getSapVirtualInstanceInvokeAvailabilityZoneDetails(
+Future<GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult>
+getSapVirtualInstanceInvokeAvailabilityZoneDetails(
   GetSapVirtualInstanceInvokeAvailabilityZoneDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -535,18 +573,23 @@ Future<GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult> getSapVirtualIn
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult.fromMap(result);
+  return GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult> getSapVirtualInstanceInvokeAvailabilityZoneDetailsOutput(
+pulumi.Output<GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult>
+getSapVirtualInstanceInvokeAvailabilityZoneDetailsOutput(
   GetSapVirtualInstanceInvokeAvailabilityZoneDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapVirtualInstanceInvokeAvailabilityZoneDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapVirtualInstanceInvokeAvailabilityZoneDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult.fromMap);
 }
 
 /// Get the SAP Disk Configuration Layout prod/non-prod SAP System.
@@ -554,7 +597,8 @@ pulumi.Output<GetSapVirtualInstanceInvokeAvailabilityZoneDetailsResult> getSapVi
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_workloads_get_sap_virtual_instance_invoke_disk_configurations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSapVirtualInstanceInvokeDiskConfigurationsResult> getSapVirtualInstanceInvokeDiskConfigurations(
+Future<GetSapVirtualInstanceInvokeDiskConfigurationsResult>
+getSapVirtualInstanceInvokeDiskConfigurations(
   GetSapVirtualInstanceInvokeDiskConfigurationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -567,15 +611,18 @@ Future<GetSapVirtualInstanceInvokeDiskConfigurationsResult> getSapVirtualInstanc
   return GetSapVirtualInstanceInvokeDiskConfigurationsResult.fromMap(result);
 }
 
-pulumi.Output<GetSapVirtualInstanceInvokeDiskConfigurationsResult> getSapVirtualInstanceInvokeDiskConfigurationsOutput(
+pulumi.Output<GetSapVirtualInstanceInvokeDiskConfigurationsResult>
+getSapVirtualInstanceInvokeDiskConfigurationsOutput(
   GetSapVirtualInstanceInvokeDiskConfigurationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapVirtualInstanceInvokeDiskConfigurations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapVirtualInstanceInvokeDiskConfigurationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapVirtualInstanceInvokeDiskConfigurations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapVirtualInstanceInvokeDiskConfigurationsResult.fromMap);
 }
 
 /// Get a list of SAP supported SKUs for ASCS, Application and Database tier.
@@ -583,7 +630,8 @@ pulumi.Output<GetSapVirtualInstanceInvokeDiskConfigurationsResult> getSapVirtual
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_workloads_get_sap_virtual_instance_invoke_sap_supported_sku_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSapVirtualInstanceInvokeSapSupportedSkuResult> getSapVirtualInstanceInvokeSapSupportedSku(
+Future<GetSapVirtualInstanceInvokeSapSupportedSkuResult>
+getSapVirtualInstanceInvokeSapSupportedSku(
   GetSapVirtualInstanceInvokeSapSupportedSkuArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -596,15 +644,18 @@ Future<GetSapVirtualInstanceInvokeSapSupportedSkuResult> getSapVirtualInstanceIn
   return GetSapVirtualInstanceInvokeSapSupportedSkuResult.fromMap(result);
 }
 
-pulumi.Output<GetSapVirtualInstanceInvokeSapSupportedSkuResult> getSapVirtualInstanceInvokeSapSupportedSkuOutput(
+pulumi.Output<GetSapVirtualInstanceInvokeSapSupportedSkuResult>
+getSapVirtualInstanceInvokeSapSupportedSkuOutput(
   GetSapVirtualInstanceInvokeSapSupportedSkuArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapVirtualInstanceInvokeSapSupportedSku',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapVirtualInstanceInvokeSapSupportedSkuResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapVirtualInstanceInvokeSapSupportedSku',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapVirtualInstanceInvokeSapSupportedSkuResult.fromMap);
 }
 
 /// Gets the sizing recommendations.
@@ -612,7 +663,8 @@ pulumi.Output<GetSapVirtualInstanceInvokeSapSupportedSkuResult> getSapVirtualIns
 /// Uses Azure REST API version 2024-09-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_workloads_get_sap_virtual_instance_invoke_sizing_recommendations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSapVirtualInstanceInvokeSizingRecommendationsResult> getSapVirtualInstanceInvokeSizingRecommendations(
+Future<GetSapVirtualInstanceInvokeSizingRecommendationsResult>
+getSapVirtualInstanceInvokeSizingRecommendations(
   GetSapVirtualInstanceInvokeSizingRecommendationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -625,15 +677,18 @@ Future<GetSapVirtualInstanceInvokeSizingRecommendationsResult> getSapVirtualInst
   return GetSapVirtualInstanceInvokeSizingRecommendationsResult.fromMap(result);
 }
 
-pulumi.Output<GetSapVirtualInstanceInvokeSizingRecommendationsResult> getSapVirtualInstanceInvokeSizingRecommendationsOutput(
+pulumi.Output<GetSapVirtualInstanceInvokeSizingRecommendationsResult>
+getSapVirtualInstanceInvokeSizingRecommendationsOutput(
   GetSapVirtualInstanceInvokeSizingRecommendationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getSapVirtualInstanceInvokeSizingRecommendations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSapVirtualInstanceInvokeSizingRecommendationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getSapVirtualInstanceInvokeSizingRecommendations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSapVirtualInstanceInvokeSizingRecommendationsResult.fromMap);
 }
 
 /// Gets the Server Instance resource.
@@ -658,9 +713,11 @@ pulumi.Output<GetServerInstanceResult> getServerInstanceOutput(
   GetServerInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:workloads:getServerInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:workloads:getServerInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerInstanceResult.fromMap);
 }

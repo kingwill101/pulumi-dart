@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIpExtendedCommunity.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_ip_extended_community_args_doc}
-class GetIpExtendedCommunityArgs {
+class const GetIpExtendedCommunityArgs({
   /// Name of the IP Extended Community.
-  final pulumi.Input<String> ipExtendedCommunityName;
+  required final pulumi.Input<String> ipExtendedCommunityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIpExtendedCommunityArgs].
-  /// [ipExtendedCommunityName] Name of the IP Extended Community.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetIpExtendedCommunityArgs({
-    required this.ipExtendedCommunityName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipExtendedCommunityName': ipExtendedCommunityName,
@@ -27,10 +20,16 @@ class GetIpExtendedCommunityArgs {
     };
   }
 
-  factory GetIpExtendedCommunityArgs.fromMap(Map<String, dynamic> map) {
-    return GetIpExtendedCommunityArgs(
-      ipExtendedCommunityName: pulumi.Input.fromValue(map['ipExtendedCommunityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipExtendedCommunityName: pulumi.decodeInput(
+        map['ipExtendedCommunityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

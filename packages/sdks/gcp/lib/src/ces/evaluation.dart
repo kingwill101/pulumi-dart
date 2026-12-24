@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'evaluation_args.dart';
 import 'evaluation_golden.dart';
 import 'evaluation_scenario.dart';
@@ -5403,10 +5404,13 @@ import 'evaluation_state.dart';
 class Evaluation extends pulumi.CustomResource {
   /// (Required)
   late final pulumi.Output<String> app;
+
   /// Timestamp when the evaluation was created.
   late final pulumi.Output<String> createTime;
+
   /// The user who created the evaluation.
   late final pulumi.Output<String> createdBy;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -5414,40 +5418,55 @@ class Evaluation extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-defined description of the evaluation.
   late final pulumi.Output<String?> description;
+
   /// User-defined display name of the evaluation.
   late final pulumi.Output<String> displayName;
+
   /// Etag used to ensure the object hasn't changed during a read-modify-write operation.
   late final pulumi.Output<String> etag;
+
   /// List of evaluation datasets the evaluation belongs to.
   late final pulumi.Output<List<String>> evaluationDatasets;
+
   /// The ID to use for the evaluation, which will become the final component of
   /// the evaluation's resource name. If not provided, a unique ID will be
   /// automatically assigned for the evaluation.
   late final pulumi.Output<String> evaluationId;
+
   /// The evaluation runs for this evaluation.
   late final pulumi.Output<List<String>> evaluationRuns;
+
   /// Golden input.
   /// Structure is documented below.
   late final pulumi.Output<EvaluationGolden?> golden;
+
   /// Whether the evaluation is invalid.
   late final pulumi.Output<bool> invalid;
+
   /// The user who last updated the evaluation.
   late final pulumi.Output<String> lastUpdatedBy;
+
   /// (Required)
   late final pulumi.Output<String> location;
+
   /// Identifier. The unique identifier of the evaluation.
   /// Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Scenario input.
   /// Structure is documented below.
   late final pulumi.Output<EvaluationScenario?> scenario;
+
   /// User defined tags to categorize the evaluation.
   late final pulumi.Output<List<String>?> tags;
+
   /// Timestamp when the evaluation was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -5460,11 +5479,11 @@ class Evaluation extends pulumi.CustomResource {
     EvaluationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/evaluation:Evaluation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:ces/evaluation:Evaluation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     app = registerOutput<String>('app');
     createTime = registerOutput<String>('createTime');
     createdBy = registerOutput<String>('createdBy');
@@ -5472,17 +5491,43 @@ class Evaluation extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    evaluationDatasets = registerOutput<List<String>>('evaluationDatasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    evaluationDatasets = registerOutput<List<String>>(
+      'evaluationDatasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     evaluationId = registerOutput<String>('evaluationId');
-    evaluationRuns = registerOutput<List<String>>('evaluationRuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    golden = registerOutput<EvaluationGolden?>('golden', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationGolden.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationRuns = registerOutput<List<String>>(
+      'evaluationRuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    golden = registerOutput<EvaluationGolden?>(
+      'golden',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationGolden.fromMap),
+    );
     invalid = registerOutput<bool>('invalid');
     lastUpdatedBy = registerOutput<String>('lastUpdatedBy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    scenario = registerOutput<EvaluationScenario?>('scenario', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationScenario.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scenario = registerOutput<EvaluationScenario?>(
+      'scenario',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationScenario.fromMap),
+    );
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -5505,11 +5550,11 @@ class Evaluation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/evaluation:Evaluation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/evaluation:Evaluation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     app = registerOutput<String>('app');
     createTime = registerOutput<String>('createTime');
     createdBy = registerOutput<String>('createdBy');
@@ -5517,17 +5562,43 @@ class Evaluation extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    evaluationDatasets = registerOutput<List<String>>('evaluationDatasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    evaluationDatasets = registerOutput<List<String>>(
+      'evaluationDatasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     evaluationId = registerOutput<String>('evaluationId');
-    evaluationRuns = registerOutput<List<String>>('evaluationRuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    golden = registerOutput<EvaluationGolden?>('golden', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationGolden.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationRuns = registerOutput<List<String>>(
+      'evaluationRuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    golden = registerOutput<EvaluationGolden?>(
+      'golden',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationGolden.fromMap),
+    );
     invalid = registerOutput<bool>('invalid');
     lastUpdatedBy = registerOutput<String>('lastUpdatedBy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    scenario = registerOutput<EvaluationScenario?>('scenario', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationScenario.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scenario = registerOutput<EvaluationScenario?>(
+      'scenario',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationScenario.fromMap),
+    );
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -5547,17 +5618,43 @@ class Evaluation extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    evaluationDatasets = registerOutput<List<String>>('evaluationDatasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    evaluationDatasets = registerOutput<List<String>>(
+      'evaluationDatasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     evaluationId = registerOutput<String>('evaluationId');
-    evaluationRuns = registerOutput<List<String>>('evaluationRuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    golden = registerOutput<EvaluationGolden?>('golden', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationGolden.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    evaluationRuns = registerOutput<List<String>>(
+      'evaluationRuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    golden = registerOutput<EvaluationGolden?>(
+      'golden',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationGolden.fromMap),
+    );
     invalid = registerOutput<bool>('invalid');
     lastUpdatedBy = registerOutput<String>('lastUpdatedBy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    scenario = registerOutput<EvaluationScenario?>('scenario', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EvaluationScenario.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scenario = registerOutput<EvaluationScenario?>(
+      'scenario',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EvaluationScenario.fromMap),
+    );
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

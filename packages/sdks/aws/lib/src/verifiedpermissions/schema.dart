@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_args.dart';
 import 'schema_definition.dart';
 import 'schema_state.dart';
@@ -200,10 +201,13 @@ import 'schema_state.dart';
 class Schema extends pulumi.CustomResource {
   /// Definition of the schema. See Definition below.
   late final pulumi.Output<SchemaDefinition> definition;
+
   /// Namespaces of the entities referenced by this schema.
   late final pulumi.Output<List<String>> namespaces;
+
   /// ID of the Policy Store.
   late final pulumi.Output<String> policyStoreId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -211,18 +215,25 @@ class Schema extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Schema]. {@macro pulumi_verifiedpermissions_schema_schema_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Schema(
-    String name, {
-    SchemaArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:verifiedpermissions/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    definition = registerOutput<SchemaDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SchemaDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    namespaces = registerOutput<List<String>>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+  Schema(String name, {SchemaArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:verifiedpermissions/schema:Schema',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    definition = registerOutput<SchemaDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SchemaDefinition.fromMap),
+    );
+    namespaces = registerOutput<List<String>>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
   }
@@ -246,13 +257,23 @@ class Schema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedpermissions/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    definition = registerOutput<SchemaDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SchemaDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    namespaces = registerOutput<List<String>>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:verifiedpermissions/schema:Schema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    definition = registerOutput<SchemaDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SchemaDefinition.fromMap),
+    );
+    namespaces = registerOutput<List<String>>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
   }
@@ -266,8 +287,18 @@ class Schema extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    definition = registerOutput<SchemaDefinition>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SchemaDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    namespaces = registerOutput<List<String>>('namespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    definition = registerOutput<SchemaDefinition>(
+      'definition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SchemaDefinition.fromMap),
+    );
+    namespaces = registerOutput<List<String>>(
+      'namespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
   }

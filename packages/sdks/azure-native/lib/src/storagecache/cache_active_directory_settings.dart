@@ -1,43 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cache_active_directory_settings_credentials.dart';
 
 /// Active Directory settings used to join a cache to a domain.
-class CacheActiveDirectorySettings {
+class const CacheActiveDirectorySettings({
   /// The NetBIOS name to assign to the HPC Cache when it joins the Active Directory domain as a server. Length must 1-15 characters from the class [-0-9a-zA-Z].
-  final pulumi.Input<String> cacheNetBiosName;
+  required final pulumi.Input<String> cacheNetBiosName,
+
   /// Active Directory admin credentials used to join the HPC Cache to a domain.
-  final pulumi.Input<CacheActiveDirectorySettingsCredentials?>? credentials;
+  final pulumi.Input<CacheActiveDirectorySettingsCredentials?>? credentials,
+
   /// The fully qualified domain name of the Active Directory domain controller.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The Active Directory domain's NetBIOS name.
-  final pulumi.Input<String> domainNetBiosName;
+  required final pulumi.Input<String> domainNetBiosName,
+
   /// Primary DNS IP address used to resolve the Active Directory domain controller's fully qualified domain name.
-  final pulumi.Input<String> primaryDnsIpAddress;
+  required final pulumi.Input<String> primaryDnsIpAddress,
+
   /// Secondary DNS IP address used to resolve the Active Directory domain controller's fully qualified domain name.
-  final pulumi.Input<String?>? secondaryDnsIpAddress;
-
-  /// Creates a new [CacheActiveDirectorySettings].
-  /// [cacheNetBiosName] The NetBIOS name to assign to the HPC Cache when it joins the Active Directory domain as a server. Length must 1-15 characters from the class [-0-9a-zA-Z].
-  /// [credentials] Active Directory admin credentials used to join the HPC Cache to a domain.
-  /// [domainName] The fully qualified domain name of the Active Directory domain controller.
-  /// [domainNetBiosName] The Active Directory domain's NetBIOS name.
-  /// [primaryDnsIpAddress] Primary DNS IP address used to resolve the Active Directory domain controller's fully qualified domain name.
-  /// [secondaryDnsIpAddress] Secondary DNS IP address used to resolve the Active Directory domain controller's fully qualified domain name.
-  const CacheActiveDirectorySettings({
-    required this.cacheNetBiosName,
-    this.credentials,
-    required this.domainName,
-    required this.domainNetBiosName,
-    required this.primaryDnsIpAddress,
-    this.secondaryDnsIpAddress,
-  });
-
+  final pulumi.Input<String?>? secondaryDnsIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheNetBiosName': cacheNetBiosName,
-      'credentials': ?pulumi.Input.mapOptionalInputValue<CacheActiveDirectorySettingsCredentials, Map<String, dynamic>>(credentials, (value) => value.toMap()),
+      'credentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            CacheActiveDirectorySettingsCredentials,
+            Map<String, dynamic>
+          >(credentials, (value) => value.toMap()),
       'domainName': domainName,
       'domainNetBiosName': domainNetBiosName,
       'primaryDnsIpAddress': primaryDnsIpAddress,
@@ -45,14 +39,29 @@ class CacheActiveDirectorySettings {
     };
   }
 
-  factory CacheActiveDirectorySettings.fromMap(Map<String, dynamic> map) {
-    return CacheActiveDirectorySettings(
-      cacheNetBiosName: pulumi.Input.fromValue(map['cacheNetBiosName'] as String),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CacheActiveDirectorySettingsCredentials.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      domainNetBiosName: pulumi.Input.fromValue(map['domainNetBiosName'] as String),
-      primaryDnsIpAddress: pulumi.Input.fromValue(map['primaryDnsIpAddress'] as String),
-      secondaryDnsIpAddress: (() { final guardedValue = map['secondaryDnsIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheNetBiosName: pulumi.decodeInput(
+        map['cacheNetBiosName'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeOptionalObjectInput(
+        map['credentials'],
+        CacheActiveDirectorySettingsCredentials.fromMap,
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      domainNetBiosName: pulumi.decodeInput(
+        map['domainNetBiosName'],
+        pulumi.decodeString,
+      ),
+      primaryDnsIpAddress: pulumi.decodeInput(
+        map['primaryDnsIpAddress'],
+        pulumi.decodeString,
+      ),
+      secondaryDnsIpAddress: pulumi.decodeOptionalInput(
+        map['secondaryDnsIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

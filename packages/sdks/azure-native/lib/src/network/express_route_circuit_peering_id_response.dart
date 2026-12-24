@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ExpressRoute circuit peering identifier.
-class ExpressRouteCircuitPeeringIdResponse {
+class const ExpressRouteCircuitPeeringIdResponse({
   /// The ID of the ExpressRoute circuit peering.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ExpressRouteCircuitPeeringIdResponse].
-  /// [id] The ID of the ExpressRoute circuit peering.
-  const ExpressRouteCircuitPeeringIdResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory ExpressRouteCircuitPeeringIdResponse.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteCircuitPeeringIdResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

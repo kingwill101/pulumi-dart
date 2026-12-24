@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_service_environment_ase_custom_dns_suffix_configuration_args.dart';
 import 'system_data_response.dart';
 
@@ -166,23 +167,31 @@ import 'system_data_response.dart';
 /// ```sh
 /// $ pulumi import azure-native:web:AppServiceEnvironmentAseCustomDnsSuffixConfiguration customDnsSuffix /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/configurations/customdnssuffix
 /// ```
-class AppServiceEnvironmentAseCustomDnsSuffixConfiguration extends pulumi.CustomResource {
+class AppServiceEnvironmentAseCustomDnsSuffixConfiguration
+    extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The URL referencing the Azure Key Vault certificate secret that should be used as the default SSL/TLS certificate for sites with the custom domain suffix.
   late final pulumi.Output<String?> certificateUrl;
+
   /// The default custom domain suffix to use for all sites deployed on the ASE.
   late final pulumi.Output<String?> dnsSuffix;
+
   /// The user-assigned identity to use for resolving the key vault certificate reference. If not specified, the system-assigned ASE identity will be used if available.
   late final pulumi.Output<String?> keyVaultReferenceIdentity;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> provisioningDetails;
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -195,20 +204,26 @@ class AppServiceEnvironmentAseCustomDnsSuffixConfiguration extends pulumi.Custom
     AppServiceEnvironmentAseCustomDnsSuffixConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:AppServiceEnvironmentAseCustomDnsSuffixConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:AppServiceEnvironmentAseCustomDnsSuffixConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certificateUrl = registerOutput<String?>('certificateUrl');
     dnsSuffix = registerOutput<String?>('dnsSuffix');
-    keyVaultReferenceIdentity = registerOutput<String?>('keyVaultReferenceIdentity');
+    keyVaultReferenceIdentity = registerOutput<String?>(
+      'keyVaultReferenceIdentity',
+    );
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
     provisioningDetails = registerOutput<String>('provisioningDetails');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -224,12 +239,18 @@ class AppServiceEnvironmentAseCustomDnsSuffixConfiguration extends pulumi.Custom
     azureApiVersion = registerOutput<String>('azureApiVersion');
     certificateUrl = registerOutput<String?>('certificateUrl');
     dnsSuffix = registerOutput<String?>('dnsSuffix');
-    keyVaultReferenceIdentity = registerOutput<String?>('keyVaultReferenceIdentity');
+    keyVaultReferenceIdentity = registerOutput<String?>(
+      'keyVaultReferenceIdentity',
+    );
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningDetails = registerOutput<String>('provisioningDetails');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

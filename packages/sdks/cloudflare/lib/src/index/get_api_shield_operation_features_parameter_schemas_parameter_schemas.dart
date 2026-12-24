@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApiShieldOperationFeaturesParameterSchemasParameterSchemas {
+class const GetApiShieldOperationFeaturesParameterSchemasParameterSchemas({
   /// An array containing the learned parameter schemas.
-  final pulumi.Input<List<String>> parameters;
+  required final pulumi.Input<List<String>> parameters,
+
   /// An empty response object. This field is required to yield a valid operation schema.
-  final pulumi.Input<String> responses;
-
-  /// Creates a new [GetApiShieldOperationFeaturesParameterSchemasParameterSchemas].
-  /// [parameters] An array containing the learned parameter schemas.
-  /// [responses] An empty response object. This field is required to yield a valid operation schema.
-  const GetApiShieldOperationFeaturesParameterSchemasParameterSchemas({
-    required this.parameters,
-    required this.responses,
-  });
-
+  required final pulumi.Input<String> responses,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parameters': parameters,
-      'responses': responses,
-    };
+    return <String, dynamic>{'parameters': parameters, 'responses': responses};
   }
 
-  factory GetApiShieldOperationFeaturesParameterSchemasParameterSchemas.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldOperationFeaturesParameterSchemasParameterSchemas(
-      parameters: pulumi.Input.fromValue((map['parameters'] as List).cast<String>()),
-      responses: pulumi.Input.fromValue(map['responses'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeInput(
+        map['parameters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      responses: pulumi.decodeInput(map['responses'], pulumi.decodeString),
     );
   }
 }

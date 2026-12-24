@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dataset_integration_args.dart';
 import 'get_dataset_integration_result.dart';
 
@@ -116,9 +117,11 @@ pulumi.Output<GetDatasetIntegrationResult> getDatasetIntegrationOutput(
   GetDatasetIntegrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:observabilityadmin/getDatasetIntegration:getDatasetIntegration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetIntegrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:observabilityadmin/getDatasetIntegration:getDatasetIntegration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetIntegrationResult.fromMap);
 }

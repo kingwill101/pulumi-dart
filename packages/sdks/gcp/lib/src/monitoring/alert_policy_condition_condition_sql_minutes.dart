@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertPolicyConditionConditionSqlMinutes {
+class const AlertPolicyConditionConditionSqlMinutes({
   /// Number of minutes between runs. The interval must be greater than or
   /// equal to 5 minutes and less than or equal to 1440 minutes.
-  final pulumi.Input<int> periodicity;
-
-  /// Creates a new [AlertPolicyConditionConditionSqlMinutes].
-  /// [periodicity] Number of minutes between runs. The interval must be greater than or
-  const AlertPolicyConditionConditionSqlMinutes({
-    required this.periodicity,
-  });
-
+  required final pulumi.Input<int> periodicity,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'periodicity': periodicity,
-    };
+    return <String, dynamic>{'periodicity': periodicity};
   }
 
-  factory AlertPolicyConditionConditionSqlMinutes.fromMap(Map<String, dynamic> map) {
-    return AlertPolicyConditionConditionSqlMinutes(
-      periodicity: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['periodicity'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      periodicity: pulumi.decodeInput(map['periodicity'], pulumi.decodeInt),
     );
   }
 }

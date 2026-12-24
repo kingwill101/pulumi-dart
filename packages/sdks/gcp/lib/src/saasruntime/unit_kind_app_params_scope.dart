@@ -2,28 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UnitKindAppParamsScope {
+class const UnitKindAppParamsScope({
   /// Scope type.
   /// Possible values:
   /// TYPE_REGIONAL
   /// TYPE_GLOBAL
-  final pulumi.Input<String> type;
-
-  /// Creates a new [UnitKindAppParamsScope].
-  /// [type] Scope type.
-  const UnitKindAppParamsScope({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory UnitKindAppParamsScope.fromMap(Map<String, dynamic> map) {
-    return UnitKindAppParamsScope(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

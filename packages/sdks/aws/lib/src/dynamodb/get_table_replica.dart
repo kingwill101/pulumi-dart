@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTableReplica {
-  final pulumi.Input<String> kmsKeyArn;
-  final pulumi.Input<String> regionName;
-
-  /// Creates a new [GetTableReplica].
-  /// [kmsKeyArn] Required.
-  /// [regionName] Required.
-  const GetTableReplica({
-    required this.kmsKeyArn,
-    required this.regionName,
-  });
-
+class const GetTableReplica({
+  required final pulumi.Input<String> kmsKeyArn,
+  required final pulumi.Input<String> regionName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyArn': kmsKeyArn,
-      'regionName': regionName,
-    };
+    return <String, dynamic>{'kmsKeyArn': kmsKeyArn, 'regionName': regionName};
   }
 
-  factory GetTableReplica.fromMap(Map<String, dynamic> map) {
-    return GetTableReplica(
-      kmsKeyArn: pulumi.Input.fromValue(map['kmsKeyArn'] as String),
-      regionName: pulumi.Input.fromValue(map['regionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyArn: pulumi.decodeInput(map['kmsKeyArn'], pulumi.decodeString),
+      regionName: pulumi.decodeInput(map['regionName'], pulumi.decodeString),
     );
   }
 }

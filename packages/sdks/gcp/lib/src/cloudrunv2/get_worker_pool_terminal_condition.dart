@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerPoolTerminalCondition {
+class const GetWorkerPoolTerminalCondition({
   /// A reason for the execution condition.
-  final pulumi.Input<String> executionReason;
+  required final pulumi.Input<String> executionReason,
+
   /// Last time the condition transitioned from one status to another.
-  final pulumi.Input<String> lastTransitionTime;
+  required final pulumi.Input<String> lastTransitionTime,
+
   /// Human readable message indicating details about the current status.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// A common (workerPool-level) reason for this condition.
-  final pulumi.Input<String> reason;
+  required final pulumi.Input<String> reason,
+
   /// A reason for the revision condition.
-  final pulumi.Input<String> revisionReason;
+  required final pulumi.Input<String> revisionReason,
+
   /// How to interpret failures of this condition, one of Error, Warning, Info
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// State of the condition.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// type is used to communicate the status of the reconciliation process. See also: https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting Types common to all resources include: * "Ready": True when the Resource is ready.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetWorkerPoolTerminalCondition].
-  /// [executionReason] A reason for the execution condition.
-  /// [lastTransitionTime] Last time the condition transitioned from one status to another.
-  /// [message] Human readable message indicating details about the current status.
-  /// [reason] A common (workerPool-level) reason for this condition.
-  /// [revisionReason] A reason for the revision condition.
-  /// [severity] How to interpret failures of this condition, one of Error, Warning, Info
-  /// [state] State of the condition.
-  /// [type] type is used to communicate the status of the reconciliation process. See also: https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting Types common to all resources include: * "Ready": True when the Resource is ready.
-  const GetWorkerPoolTerminalCondition({
-    required this.executionReason,
-    required this.lastTransitionTime,
-    required this.message,
-    required this.reason,
-    required this.revisionReason,
-    required this.severity,
-    required this.state,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executionReason': executionReason,
@@ -53,16 +40,25 @@ class GetWorkerPoolTerminalCondition {
     };
   }
 
-  factory GetWorkerPoolTerminalCondition.fromMap(Map<String, dynamic> map) {
-    return GetWorkerPoolTerminalCondition(
-      executionReason: pulumi.Input.fromValue(map['executionReason'] as String),
-      lastTransitionTime: pulumi.Input.fromValue(map['lastTransitionTime'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
-      revisionReason: pulumi.Input.fromValue(map['revisionReason'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executionReason: pulumi.decodeInput(
+        map['executionReason'],
+        pulumi.decodeString,
+      ),
+      lastTransitionTime: pulumi.decodeInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
+      revisionReason: pulumi.decodeInput(
+        map['revisionReason'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

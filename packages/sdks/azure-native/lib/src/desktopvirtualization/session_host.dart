@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'session_host_args.dart';
 import 'session_host_health_check_report_response.dart';
 import 'system_data_response.dart';
@@ -156,54 +157,80 @@ import 'system_data_response.dart';
 class SessionHost extends pulumi.CustomResource {
   /// Number of active sessions on SessionHost.
   late final pulumi.Output<int> activeSessions;
+
   /// Version of agent on SessionHost.
   late final pulumi.Output<String> agentVersion;
+
   /// Allow a new session.
   late final pulumi.Output<bool?> allowNewSession;
+
   /// User assigned to SessionHost.
   late final pulumi.Output<String?> assignedUser;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Number of disconnected sessions on SessionHost.
   late final pulumi.Output<int> disconnectedSessions;
+
   /// Friendly name of SessionHost
   late final pulumi.Output<String?> friendlyName;
+
   /// Last heart beat from SessionHost.
   late final pulumi.Output<String> lastHeartBeat;
+
   /// The last time update was completed.
   late final pulumi.Output<String> lastSessionHostUpdateTime;
+
   /// The timestamp of the last update.
   late final pulumi.Output<String> lastUpdateTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// ObjectId of SessionHost. (internal use)
   late final pulumi.Output<String> objectId;
+
   /// The version of the OS on the session host.
   late final pulumi.Output<String> osVersion;
+
   /// Number of pending sessions on SessionHost.
   late final pulumi.Output<int> pendingSessions;
+
   /// Resource Id of SessionHost's underlying virtual machine.
   late final pulumi.Output<String> resourceId;
+
   /// SessionHostConfiguration version reference at the time the update is initiated, in the format of date time. Example: 2024-04-26T04:56:45Z
   late final pulumi.Output<String> sessionHostConfiguration;
+
   /// List of SessionHostHealthCheckReports
-  late final pulumi.Output<List<SessionHostHealthCheckReportResponse>> sessionHostHealthCheckResults;
+  late final pulumi.Output<List<SessionHostHealthCheckReportResponse>>
+  sessionHostHealthCheckResults;
+
   /// Number of sessions on SessionHost.
   late final pulumi.Output<int> sessions;
+
   /// Status for a SessionHost.
   late final pulumi.Output<String> status;
+
   /// The timestamp of the status.
   late final pulumi.Output<String> statusTimestamp;
+
   /// The version of the side by side stack on the session host.
   late final pulumi.Output<String> sxSStackVersion;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The error message.
   late final pulumi.Output<String> updateErrorMessage;
+
   /// Update state of a SessionHost.
   late final pulumi.Output<String> updateState;
+
   /// Virtual Machine Id of SessionHost's underlying virtual machine.
   late final pulumi.Output<String> virtualMachineId;
 
@@ -216,11 +243,11 @@ class SessionHost extends pulumi.CustomResource {
     SessionHostArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:desktopvirtualization:SessionHost',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:desktopvirtualization:SessionHost',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activeSessions = registerOutput<int>('activeSessions');
     agentVersion = registerOutput<String>('agentVersion');
     allowNewSession = registerOutput<bool?>('allowNewSession');
@@ -229,20 +256,38 @@ class SessionHost extends pulumi.CustomResource {
     disconnectedSessions = registerOutput<int>('disconnectedSessions');
     friendlyName = registerOutput<String?>('friendlyName');
     lastHeartBeat = registerOutput<String>('lastHeartBeat');
-    lastSessionHostUpdateTime = registerOutput<String>('lastSessionHostUpdateTime');
+    lastSessionHostUpdateTime = registerOutput<String>(
+      'lastSessionHostUpdateTime',
+    );
     lastUpdateTime = registerOutput<String>('lastUpdateTime');
     this.name = registerOutput<String>('name');
     objectId = registerOutput<String>('objectId');
     osVersion = registerOutput<String>('osVersion');
     pendingSessions = registerOutput<int>('pendingSessions');
     resourceId = registerOutput<String>('resourceId');
-    sessionHostConfiguration = registerOutput<String>('sessionHostConfiguration');
-    sessionHostHealthCheckResults = registerOutput<List<SessionHostHealthCheckReportResponse>>('sessionHostHealthCheckResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SessionHostHealthCheckReportResponse>(guardedValue, (value) => SessionHostHealthCheckReportResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    sessionHostConfiguration = registerOutput<String>(
+      'sessionHostConfiguration',
+    );
+    sessionHostHealthCheckResults =
+        registerOutput<List<SessionHostHealthCheckReportResponse>>(
+          'sessionHostHealthCheckResults',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SessionHostHealthCheckReportResponse.fromMap,
+            ),
+          ),
+        );
     sessions = registerOutput<int>('sessions');
     status = registerOutput<String>('status');
     statusTimestamp = registerOutput<String>('statusTimestamp');
     sxSStackVersion = registerOutput<String>('sxSStackVersion');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updateErrorMessage = registerOutput<String>('updateErrorMessage');
     updateState = registerOutput<String>('updateState');
@@ -266,20 +311,38 @@ class SessionHost extends pulumi.CustomResource {
     disconnectedSessions = registerOutput<int>('disconnectedSessions');
     friendlyName = registerOutput<String?>('friendlyName');
     lastHeartBeat = registerOutput<String>('lastHeartBeat');
-    lastSessionHostUpdateTime = registerOutput<String>('lastSessionHostUpdateTime');
+    lastSessionHostUpdateTime = registerOutput<String>(
+      'lastSessionHostUpdateTime',
+    );
     lastUpdateTime = registerOutput<String>('lastUpdateTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     objectId = registerOutput<String>('objectId');
     osVersion = registerOutput<String>('osVersion');
     pendingSessions = registerOutput<int>('pendingSessions');
     resourceId = registerOutput<String>('resourceId');
-    sessionHostConfiguration = registerOutput<String>('sessionHostConfiguration');
-    sessionHostHealthCheckResults = registerOutput<List<SessionHostHealthCheckReportResponse>>('sessionHostHealthCheckResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SessionHostHealthCheckReportResponse>(guardedValue, (value) => SessionHostHealthCheckReportResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    sessionHostConfiguration = registerOutput<String>(
+      'sessionHostConfiguration',
+    );
+    sessionHostHealthCheckResults =
+        registerOutput<List<SessionHostHealthCheckReportResponse>>(
+          'sessionHostHealthCheckResults',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SessionHostHealthCheckReportResponse.fromMap,
+            ),
+          ),
+        );
     sessions = registerOutput<int>('sessions');
     status = registerOutput<String>('status');
     statusTimestamp = registerOutput<String>('statusTimestamp');
     sxSStackVersion = registerOutput<String>('sxSStackVersion');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updateErrorMessage = registerOutput<String>('updateErrorMessage');
     updateState = registerOutput<String>('updateState');

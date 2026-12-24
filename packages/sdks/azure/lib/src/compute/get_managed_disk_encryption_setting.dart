@@ -1,39 +1,71 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_disk_encryption_setting_disk_encryption_key.dart';
 import 'get_managed_disk_encryption_setting_key_encryption_key.dart';
 
-class GetManagedDiskEncryptionSetting {
+class const GetManagedDiskEncryptionSetting({
   /// A `diskEncryptionKey` block as defined above.
-  final pulumi.Input<List<GetManagedDiskEncryptionSettingDiskEncryptionKey>> diskEncryptionKeys;
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<
+    List<GetManagedDiskEncryptionSettingDiskEncryptionKey>
+  >
+  diskEncryptionKeys,
+  required final pulumi.Input<bool> enabled,
+
   /// A `keyEncryptionKey` block as defined below.
-  final pulumi.Input<List<GetManagedDiskEncryptionSettingKeyEncryptionKey>> keyEncryptionKeys;
-
-  /// Creates a new [GetManagedDiskEncryptionSetting].
-  /// [diskEncryptionKeys] A `diskEncryptionKey` block as defined above.
-  /// [enabled] Required.
-  /// [keyEncryptionKeys] A `keyEncryptionKey` block as defined below.
-  const GetManagedDiskEncryptionSetting({
-    required this.diskEncryptionKeys,
-    required this.enabled,
-    required this.keyEncryptionKeys,
-  });
-
+  required final pulumi.Input<
+    List<GetManagedDiskEncryptionSettingKeyEncryptionKey>
+  >
+  keyEncryptionKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'diskEncryptionKeys': pulumi.Input.mapInputValue<List<GetManagedDiskEncryptionSettingDiskEncryptionKey>, List<Map<String, dynamic>>>(diskEncryptionKeys, (value) => pulumi.Input.encodeList<GetManagedDiskEncryptionSettingDiskEncryptionKey, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'diskEncryptionKeys':
+          pulumi.Input.mapInputValue<
+            List<GetManagedDiskEncryptionSettingDiskEncryptionKey>,
+            List<Map<String, dynamic>>
+          >(
+            diskEncryptionKeys,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetManagedDiskEncryptionSettingDiskEncryptionKey,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'enabled': enabled,
-      'keyEncryptionKeys': pulumi.Input.mapInputValue<List<GetManagedDiskEncryptionSettingKeyEncryptionKey>, List<Map<String, dynamic>>>(keyEncryptionKeys, (value) => pulumi.Input.encodeList<GetManagedDiskEncryptionSettingKeyEncryptionKey, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'keyEncryptionKeys':
+          pulumi.Input.mapInputValue<
+            List<GetManagedDiskEncryptionSettingKeyEncryptionKey>,
+            List<Map<String, dynamic>>
+          >(
+            keyEncryptionKeys,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetManagedDiskEncryptionSettingKeyEncryptionKey,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetManagedDiskEncryptionSetting.fromMap(Map<String, dynamic> map) {
-    return GetManagedDiskEncryptionSetting(
-      diskEncryptionKeys: pulumi.Input.fromValue(pulumi.Input.decodeList<GetManagedDiskEncryptionSettingDiskEncryptionKey>(map['diskEncryptionKeys']!, (value) => GetManagedDiskEncryptionSettingDiskEncryptionKey.fromMap((value as Map).cast<String, dynamic>()))),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      keyEncryptionKeys: pulumi.Input.fromValue(pulumi.Input.decodeList<GetManagedDiskEncryptionSettingKeyEncryptionKey>(map['keyEncryptionKeys']!, (value) => GetManagedDiskEncryptionSettingKeyEncryptionKey.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionKeys: pulumi.decodeInput(
+        map['diskEncryptionKeys'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetManagedDiskEncryptionSettingDiskEncryptionKey.fromMap,
+        ),
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      keyEncryptionKeys: pulumi.decodeInput(
+        map['keyEncryptionKeys'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetManagedDiskEncryptionSettingKeyEncryptionKey.fromMap,
+        ),
+      ),
     );
   }
 }

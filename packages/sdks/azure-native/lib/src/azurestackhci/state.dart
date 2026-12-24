@@ -1,11 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the update as it relates to this stamp.
-enum State implements pulumi.PulumiEnum<String> {
+enum State(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHasPrerequisite("HasPrerequisite"),
   valueObsolete("Obsolete"),
   valueReady("Ready"),
-  valueNotApplicableBecauseAnotherUpdateIsInProgress("NotApplicableBecauseAnotherUpdateIsInProgress"),
+  valueNotApplicableBecauseAnotherUpdateIsInProgress(
+    "NotApplicableBecauseAnotherUpdateIsInProgress",
+  ),
   valuePreparing("Preparing"),
   valueInstalling("Installing"),
   valueInstalled("Installed"),
@@ -22,16 +25,27 @@ enum State implements pulumi.PulumiEnum<String> {
   valueScanFailed("ScanFailed"),
   valueAdditionalContentRequired("AdditionalContentRequired");
 
-  const State(this.wireValue);
-  @override
-  final String wireValue;
-
-  static State fromValue(String value) {
-    for (final item in State.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown State value: $value');
-  }
+  static State fromValue(String value) => switch (value) {
+    "HasPrerequisite" => .valueHasPrerequisite,
+    "Obsolete" => .valueObsolete,
+    "Ready" => .valueReady,
+    "NotApplicableBecauseAnotherUpdateIsInProgress" =>
+      .valueNotApplicableBecauseAnotherUpdateIsInProgress,
+    "Preparing" => .valuePreparing,
+    "Installing" => .valueInstalling,
+    "Installed" => .valueInstalled,
+    "PreparationFailed" => .valuePreparationFailed,
+    "InstallationFailed" => .valueInstallationFailed,
+    "Invalid" => .valueInvalid,
+    "Recalled" => .valueRecalled,
+    "Downloading" => .valueDownloading,
+    "DownloadFailed" => .valueDownloadFailed,
+    "HealthChecking" => .valueHealthChecking,
+    "HealthCheckFailed" => .valueHealthCheckFailed,
+    "ReadyToInstall" => .valueReadyToInstall,
+    "ScanInProgress" => .valueScanInProgress,
+    "ScanFailed" => .valueScanFailed,
+    "AdditionalContentRequired" => .valueAdditionalContentRequired,
+    _ => throw ArgumentError('Unknown State value: $value'),
+  };
 }

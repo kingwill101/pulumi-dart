@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceAuthenticationConfiguration {
+class const GetServiceAuthenticationConfiguration({
   /// The intended audience to receive authentication tokens for the service.
-  final pulumi.Input<String> audience;
+  required final pulumi.Input<String> audience,
+
   /// The Azure Active Directory (tenant) that serves as the authentication authority to access the service.
-  final pulumi.Input<String> authority;
+  required final pulumi.Input<String> authority,
+
   /// Is the 'SMART on FHIR' option for mobile and web implementations enabled?
-  final pulumi.Input<bool> smartProxyEnabled;
-
-  /// Creates a new [GetServiceAuthenticationConfiguration].
-  /// [audience] The intended audience to receive authentication tokens for the service.
-  /// [authority] The Azure Active Directory (tenant) that serves as the authentication authority to access the service.
-  /// [smartProxyEnabled] Is the 'SMART on FHIR' option for mobile and web implementations enabled?
-  const GetServiceAuthenticationConfiguration({
-    required this.audience,
-    required this.authority,
-    required this.smartProxyEnabled,
-  });
-
+  required final pulumi.Input<bool> smartProxyEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': audience,
@@ -28,11 +20,14 @@ class GetServiceAuthenticationConfiguration {
     };
   }
 
-  factory GetServiceAuthenticationConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetServiceAuthenticationConfiguration(
-      audience: pulumi.Input.fromValue(map['audience'] as String),
-      authority: pulumi.Input.fromValue(map['authority'] as String),
-      smartProxyEnabled: pulumi.Input.fromValue(map['smartProxyEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeInput(map['audience'], pulumi.decodeString),
+      authority: pulumi.decodeInput(map['authority'], pulumi.decodeString),
+      smartProxyEnabled: pulumi.decodeInput(
+        map['smartProxyEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

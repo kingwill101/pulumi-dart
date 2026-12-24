@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes Protocol and thumbprint of Windows Remote Management listener
-class WinRMListenerResponse {
+class const WinRMListenerResponse({
   /// This is the URL of a certificate that has been uploaded to Key Vault as a
   /// secret. For adding a secret to the Key Vault, see [Add a key or secret to the
   /// key
@@ -17,19 +17,12 @@ class WinRMListenerResponse {
   /// Linux](https://learn.microsoft.com/azure/virtual-machines/extensions/key-vault-linux)
   /// or the [Azure Key Vault virtual machine extension for
   /// Windows](https://learn.microsoft.com/azure/virtual-machines/extensions/key-vault-windows).
-  final pulumi.Input<String?>? certificateUrl;
+  final pulumi.Input<String?>? certificateUrl,
+
   /// Specifies the protocol of WinRM listener. Possible values are: **http,**
   /// **https.**
-  final pulumi.Input<String?>? protocol;
-
-  /// Creates a new [WinRMListenerResponse].
-  /// [certificateUrl] This is the URL of a certificate that has been uploaded to Key Vault as a
-  /// [protocol] Specifies the protocol of WinRM listener. Possible values are: **http,**
-  const WinRMListenerResponse({
-    this.certificateUrl,
-    this.protocol,
-  });
-
+  final pulumi.Input<String?>? protocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateUrl': ?certificateUrl,
@@ -37,10 +30,16 @@ class WinRMListenerResponse {
     };
   }
 
-  factory WinRMListenerResponse.fromMap(Map<String, dynamic> map) {
-    return WinRMListenerResponse(
-      certificateUrl: (() { final guardedValue = map['certificateUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateUrl: pulumi.decodeOptionalInput(
+        map['certificateUrl'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

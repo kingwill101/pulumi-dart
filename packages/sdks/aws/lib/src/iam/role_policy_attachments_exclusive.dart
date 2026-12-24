@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_policy_attachments_exclusive_args.dart';
 import 'role_policy_attachments_exclusive_state.dart';
 
@@ -258,6 +259,7 @@ import 'role_policy_attachments_exclusive_state.dart';
 class RolePolicyAttachmentsExclusive extends pulumi.CustomResource {
   /// A list of managed IAM policy ARNs to be attached to the role. Policies attached to this role but not configured in this argument will be removed.
   late final pulumi.Output<List<String>> policyArns;
+
   /// IAM role name.
   late final pulumi.Output<String> roleName;
 
@@ -270,12 +272,18 @@ class RolePolicyAttachmentsExclusive extends pulumi.CustomResource {
     RolePolicyAttachmentsExclusiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/rolePolicyAttachmentsExclusive:RolePolicyAttachmentsExclusive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    policyArns = registerOutput<List<String>>('policyArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:iam/rolePolicyAttachmentsExclusive:RolePolicyAttachmentsExclusive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    policyArns = registerOutput<List<String>>(
+      'policyArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     roleName = registerOutput<String>('roleName');
   }
 
@@ -298,12 +306,18 @@ class RolePolicyAttachmentsExclusive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/rolePolicyAttachmentsExclusive:RolePolicyAttachmentsExclusive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    policyArns = registerOutput<List<String>>('policyArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:iam/rolePolicyAttachmentsExclusive:RolePolicyAttachmentsExclusive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    policyArns = registerOutput<List<String>>(
+      'policyArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     roleName = registerOutput<String>('roleName');
   }
 
@@ -316,7 +330,13 @@ class RolePolicyAttachmentsExclusive extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    policyArns = registerOutput<List<String>>('policyArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyArns = registerOutput<List<String>>(
+      'policyArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     roleName = registerOutput<String>('roleName');
   }
 }

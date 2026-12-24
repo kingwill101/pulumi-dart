@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingHubServiceFreeHourBalance.
 /// {@endtemplate}
 /// {@macro pulumi_testbase_get_billing_hub_service_free_hour_balance_args_doc}
-class GetBillingHubServiceFreeHourBalanceArgs {
+class const GetBillingHubServiceFreeHourBalanceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource name of the Test Base Account.
-  final pulumi.Input<String> testBaseAccountName;
-
-  /// Creates a new [GetBillingHubServiceFreeHourBalanceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [testBaseAccountName] The resource name of the Test Base Account.
-  const GetBillingHubServiceFreeHourBalanceArgs({
-    required this.resourceGroupName,
-    required this.testBaseAccountName,
-  });
-
+  required final pulumi.Input<String> testBaseAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetBillingHubServiceFreeHourBalanceArgs {
     };
   }
 
-  factory GetBillingHubServiceFreeHourBalanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingHubServiceFreeHourBalanceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      testBaseAccountName: pulumi.Input.fromValue(map['testBaseAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      testBaseAccountName: pulumi.decodeInput(
+        map['testBaseAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

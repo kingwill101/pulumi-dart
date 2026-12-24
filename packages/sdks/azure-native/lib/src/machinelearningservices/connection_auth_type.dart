@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authentication type of the connection target
-enum ConnectionAuthType implements pulumi.PulumiEnum<String> {
+enum ConnectionAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pAT("PAT"),
   managedIdentity("ManagedIdentity"),
   usernamePassword("UsernamePassword"),
@@ -22,16 +23,26 @@ enum ConnectionAuthType implements pulumi.PulumiEnum<String> {
   agenticIdentityToken("AgenticIdentityToken"),
   agenticUser("AgenticUser");
 
-  const ConnectionAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConnectionAuthType fromValue(String value) {
-    for (final item in ConnectionAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConnectionAuthType value: $value');
-  }
+  static ConnectionAuthType fromValue(String value) => switch (value) {
+    "PAT" => .pAT,
+    "ManagedIdentity" => .managedIdentity,
+    "UsernamePassword" => .usernamePassword,
+    "None" => .none,
+    "SAS" => .sAS,
+    "AccountKey" => .accountKey,
+    "ServicePrincipal" => .servicePrincipal,
+    "AccessKey" => .accessKey,
+    "ApiKey" => .apiKey,
+    "CustomKeys" => .customKeys,
+    "OAuth2" => .oAuth2,
+    "AAD" => .aAD,
+    "DelegatedSAS" => .delegatedSAS,
+    "ProjectManagedIdentity" => .projectManagedIdentity,
+    "AccountManagedIdentity" => .accountManagedIdentity,
+    "UserEntraToken" => .userEntraToken,
+    "AgentUserImpersonation" => .agentUserImpersonation,
+    "AgenticIdentityToken" => .agenticIdentityToken,
+    "AgenticUser" => .agenticUser,
+    _ => throw ArgumentError('Unknown ConnectionAuthType value: $value'),
+  };
 }

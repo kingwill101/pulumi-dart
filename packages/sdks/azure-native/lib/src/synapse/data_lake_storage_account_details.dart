@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the data lake storage account associated with the workspace
-class DataLakeStorageAccountDetails {
+class const DataLakeStorageAccountDetails({
   /// Account URL
-  final pulumi.Input<String?>? accountUrl;
+  final pulumi.Input<String?>? accountUrl,
+
   /// Create managed private endpoint to this storage account or not
-  final pulumi.Input<bool?>? createManagedPrivateEndpoint;
+  final pulumi.Input<bool?>? createManagedPrivateEndpoint,
+
   /// Filesystem name
-  final pulumi.Input<String?>? filesystem;
+  final pulumi.Input<String?>? filesystem,
+
   /// ARM resource Id of this storage account
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [DataLakeStorageAccountDetails].
-  /// [accountUrl] Account URL
-  /// [createManagedPrivateEndpoint] Create managed private endpoint to this storage account or not
-  /// [filesystem] Filesystem name
-  /// [resourceId] ARM resource Id of this storage account
-  const DataLakeStorageAccountDetails({
-    this.accountUrl,
-    this.createManagedPrivateEndpoint,
-    this.filesystem,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountUrl': ?accountUrl,
@@ -34,12 +25,24 @@ class DataLakeStorageAccountDetails {
     };
   }
 
-  factory DataLakeStorageAccountDetails.fromMap(Map<String, dynamic> map) {
-    return DataLakeStorageAccountDetails(
-      accountUrl: (() { final guardedValue = map['accountUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createManagedPrivateEndpoint: (() { final guardedValue = map['createManagedPrivateEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      filesystem: (() { final guardedValue = map['filesystem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountUrl: pulumi.decodeOptionalInput(
+        map['accountUrl'],
+        pulumi.decodeString,
+      ),
+      createManagedPrivateEndpoint: pulumi.decodeOptionalInput(
+        map['createManagedPrivateEndpoint'],
+        pulumi.decodeBool,
+      ),
+      filesystem: pulumi.decodeOptionalInput(
+        map['filesystem'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

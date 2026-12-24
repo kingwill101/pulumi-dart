@@ -1,33 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_rule_dynamodbv2_put_item.dart';
 
-class TopicRuleDynamodbv2 {
+class const TopicRuleDynamodbv2({
   /// Configuration block with DynamoDB Table to which the message will be written. Nested arguments below.
-  final pulumi.Input<TopicRuleDynamodbv2PutItem?>? putItem;
+  final pulumi.Input<TopicRuleDynamodbv2PutItem?>? putItem,
+
   /// The ARN of the IAM role that grants access to the DynamoDB table.
-  final pulumi.Input<String> roleArn;
-
-  /// Creates a new [TopicRuleDynamodbv2].
-  /// [putItem] Configuration block with DynamoDB Table to which the message will be written. Nested arguments below.
-  /// [roleArn] The ARN of the IAM role that grants access to the DynamoDB table.
-  const TopicRuleDynamodbv2({
-    this.putItem,
-    required this.roleArn,
-  });
-
+  required final pulumi.Input<String> roleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'putItem': ?pulumi.Input.mapOptionalInputValue<TopicRuleDynamodbv2PutItem, Map<String, dynamic>>(putItem, (value) => value.toMap()),
+      'putItem':
+          ?pulumi.Input.mapOptionalInputValue<
+            TopicRuleDynamodbv2PutItem,
+            Map<String, dynamic>
+          >(putItem, (value) => value.toMap()),
       'roleArn': roleArn,
     };
   }
 
-  factory TopicRuleDynamodbv2.fromMap(Map<String, dynamic> map) {
-    return TopicRuleDynamodbv2(
-      putItem: (() { final guardedValue = map['putItem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TopicRuleDynamodbv2PutItem.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      putItem: pulumi.decodeOptionalObjectInput(
+        map['putItem'],
+        TopicRuleDynamodbv2PutItem.fromMap,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
     );
   }
 }

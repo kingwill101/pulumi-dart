@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'horizontal_pod_autoscaler_patch_args.dart';
 import 'horizontal_pod_autoscaler_spec_patch.dart';
@@ -14,12 +15,16 @@ import 'horizontal_pod_autoscaler_status_patch.dart';
 class HorizontalPodAutoscalerPatchAutoscalingV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// spec defines the behaviour of autoscaler. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status.
   late final pulumi.Output<HorizontalPodAutoscalerSpecPatch?> spec;
+
   /// status is the current information about the autoscaler.
   late final pulumi.Output<HorizontalPodAutoscalerStatusPatch?> status;
 
@@ -32,16 +37,32 @@ class HorizontalPodAutoscalerPatchAutoscalingV1 extends pulumi.CustomResource {
     HorizontalPodAutoscalerPatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:autoscaling/v1:HorizontalPodAutoscalerPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:autoscaling/v1:HorizontalPodAutoscalerPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<HorizontalPodAutoscalerSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HorizontalPodAutoscalerSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<HorizontalPodAutoscalerStatusPatch?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HorizontalPodAutoscalerStatusPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<HorizontalPodAutoscalerSpecPatch?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HorizontalPodAutoscalerSpecPatch.fromMap,
+      ),
+    );
+    status = registerOutput<HorizontalPodAutoscalerStatusPatch?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HorizontalPodAutoscalerStatusPatch.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [HorizontalPodAutoscalerPatchAutoscalingV1] resource.
@@ -55,8 +76,24 @@ class HorizontalPodAutoscalerPatchAutoscalingV1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<HorizontalPodAutoscalerSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HorizontalPodAutoscalerSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<HorizontalPodAutoscalerStatusPatch?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HorizontalPodAutoscalerStatusPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<HorizontalPodAutoscalerSpecPatch?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HorizontalPodAutoscalerSpecPatch.fromMap,
+      ),
+    );
+    status = registerOutput<HorizontalPodAutoscalerStatusPatch?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HorizontalPodAutoscalerStatusPatch.fromMap,
+      ),
+    );
   }
 }

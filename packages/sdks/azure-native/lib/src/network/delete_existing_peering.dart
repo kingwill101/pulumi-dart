@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Flag if need to remove current existing peerings.
-enum DeleteExistingPeering implements pulumi.PulumiEnum<String> {
+enum DeleteExistingPeering(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFalse("False"),
   valueTrue("True");
 
-  const DeleteExistingPeering(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DeleteExistingPeering fromValue(String value) {
-    for (final item in DeleteExistingPeering.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DeleteExistingPeering value: $value');
-  }
+  static DeleteExistingPeering fromValue(String value) => switch (value) {
+    "False" => .valueFalse,
+    "True" => .valueTrue,
+    _ => throw ArgumentError('Unknown DeleteExistingPeering value: $value'),
+  };
 }

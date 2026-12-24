@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcConnection resources.
-class VpcConnectionState {
+class const VpcConnectionState({
   /// ARN of the VPC connection.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Authentication type for the client VPC connection. Specify one of these auth type strings: SASL_IAM, SASL_SCRAM, or TLS.
-  final pulumi.Input<String?>? authentication;
+  final pulumi.Input<String?>? authentication,
+
   /// List of subnets in the client VPC to connect to.
-  final pulumi.Input<List<String>?>? clientSubnets;
+  final pulumi.Input<List<String>?>? clientSubnets,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Security groups to attach to the ENIs for the broker nodes.
-  final pulumi.Input<List<String>?>? securityGroups;
+  final pulumi.Input<List<String>?>? securityGroups,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// ARN of the cluster.
-  final pulumi.Input<String?>? targetClusterArn;
+  final pulumi.Input<String?>? targetClusterArn,
+
   /// VPC ID of the remote client.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [VpcConnectionState].
-  /// [arn] ARN of the VPC connection.
-  /// [authentication] Authentication type for the client VPC connection. Specify one of these auth type strings: SASL_IAM, SASL_SCRAM, or TLS.
-  /// [clientSubnets] List of subnets in the client VPC to connect to.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroups] Security groups to attach to the ENIs for the broker nodes.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [targetClusterArn] ARN of the cluster.
-  /// [vpcId] VPC ID of the remote client.
-  const VpcConnectionState({
-    this.arn,
-    this.authentication,
-    this.clientSubnets,
-    this.region,
-    this.securityGroups,
-    this.tags,
-    this.tagsAll,
-    this.targetClusterArn,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -59,17 +45,35 @@ class VpcConnectionState {
     };
   }
 
-  factory VpcConnectionState.fromMap(Map<String, dynamic> map) {
-    return VpcConnectionState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSubnets: (() { final guardedValue = map['clientSubnets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroups: (() { final guardedValue = map['securityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetClusterArn: (() { final guardedValue = map['targetClusterArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      authentication: pulumi.decodeOptionalInput(
+        map['authentication'],
+        pulumi.decodeString,
+      ),
+      clientSubnets: pulumi.decodeOptionalInput(
+        map['clientSubnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroups: pulumi.decodeOptionalInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetClusterArn: pulumi.decodeOptionalInput(
+        map['targetClusterArn'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceNetworkServiceAssociations.
 /// {@endtemplate}
 /// {@macro pulumi_vpclattice_get_service_network_service_associations_get_service_network_service_associations_args_doc}
-class GetServiceNetworkServiceAssociationsArgs {
+class const GetServiceNetworkServiceAssociationsArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID or ARN of the VPC Lattice Service for which you want to list the Service Network Service Associations. Use either `serviceIdentifier` or `serviceNetworkIdentifier` but not both.
-  final pulumi.Input<String?>? serviceIdentifier;
+  final pulumi.Input<String?>? serviceIdentifier,
+
   /// ID or ARN of the VPC Lattice Service Network for which you want to list the Service Network Service Associations. Use either `serviceNetworkIdentifier` or `serviceIdentifier` but not both.
-  final pulumi.Input<String?>? serviceNetworkIdentifier;
-
-  /// Creates a new [GetServiceNetworkServiceAssociationsArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serviceIdentifier] ID or ARN of the VPC Lattice Service for which you want to list the Service Network Service Associations. Use either `serviceIdentifier` or `serviceNetworkIdentifier` but not both.
-  /// [serviceNetworkIdentifier] ID or ARN of the VPC Lattice Service Network for which you want to list the Service Network Service Associations. Use either `serviceNetworkIdentifier` or `serviceIdentifier` but not both.
-  const GetServiceNetworkServiceAssociationsArgs({
-    this.region,
-    this.serviceIdentifier,
-    this.serviceNetworkIdentifier,
-  });
-
+  final pulumi.Input<String?>? serviceNetworkIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -32,11 +24,17 @@ class GetServiceNetworkServiceAssociationsArgs {
     };
   }
 
-  factory GetServiceNetworkServiceAssociationsArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceNetworkServiceAssociationsArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceIdentifier: (() { final guardedValue = map['serviceIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceNetworkIdentifier: (() { final guardedValue = map['serviceNetworkIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serviceIdentifier: pulumi.decodeOptionalInput(
+        map['serviceIdentifier'],
+        pulumi.decodeString,
+      ),
+      serviceNetworkIdentifier: pulumi.decodeOptionalInput(
+        map['serviceNetworkIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

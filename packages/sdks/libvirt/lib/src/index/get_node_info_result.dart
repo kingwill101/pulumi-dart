@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNodeInfo.
-class GetNodeInfoResult {
+class const GetNodeInfoResult({
   /// Number of CPU cores per socket.
-  final double? cpuCoresPerSocket;
+  final double? cpuCoresPerSocket,
+
   /// Total number of logical CPU cores available on the host.
-  final double? cpuCoresTotal;
+  final double? cpuCoresTotal,
+
   /// CPU model name (e.g., 'x86_64').
-  final String? cpuModel;
+  final String? cpuModel,
+
   /// Number of CPU sockets on the host.
-  final double? cpuSockets;
+  final double? cpuSockets,
+
   /// Number of threads per CPU core (e.g., 2 for hyper-threading).
-  final double? cpuThreadsPerCore;
+  final double? cpuThreadsPerCore,
+
   /// Internal identifier for this data source (hash of all values).
-  final String? id;
+  final String? id,
+
   /// Total memory available on the host in kilobytes.
-  final double? memoryTotalKb;
+  final double? memoryTotalKb,
+
   /// Number of NUMA nodes on the host.
-  final double? numaNodes;
-
-  /// Creates a new [GetNodeInfoResult].
-  /// [cpuCoresPerSocket] Number of CPU cores per socket.
-  /// [cpuCoresTotal] Total number of logical CPU cores available on the host.
-  /// [cpuModel] CPU model name (e.g., 'x86_64').
-  /// [cpuSockets] Number of CPU sockets on the host.
-  /// [cpuThreadsPerCore] Number of threads per CPU core (e.g., 2 for hyper-threading).
-  /// [id] Internal identifier for this data source (hash of all values).
-  /// [memoryTotalKb] Total memory available on the host in kilobytes.
-  /// [numaNodes] Number of NUMA nodes on the host.
-  const GetNodeInfoResult({
-    this.cpuCoresPerSocket,
-    this.cpuCoresTotal,
-    this.cpuModel,
-    this.cpuSockets,
-    this.cpuThreadsPerCore,
-    this.id,
-    this.memoryTotalKb,
-    this.numaNodes,
-  });
-
+  final double? numaNodes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuCoresPerSocket': ?cpuCoresPerSocket,
@@ -53,16 +41,28 @@ class GetNodeInfoResult {
     };
   }
 
-  factory GetNodeInfoResult.fromMap(Map<String, dynamic> map) {
-    return GetNodeInfoResult(
-      cpuCoresPerSocket: (() { final guardedValue = map['cpuCoresPerSocket']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      cpuCoresTotal: (() { final guardedValue = map['cpuCoresTotal']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      cpuModel: (() { final guardedValue = map['cpuModel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cpuSockets: (() { final guardedValue = map['cpuSockets']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      cpuThreadsPerCore: (() { final guardedValue = map['cpuThreadsPerCore']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      memoryTotalKb: (() { final guardedValue = map['memoryTotalKb']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      numaNodes: (() { final guardedValue = map['numaNodes']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuCoresPerSocket: pulumi.decodeOptional(
+        map['cpuCoresPerSocket'],
+        pulumi.decodeNumber,
+      ),
+      cpuCoresTotal: pulumi.decodeOptional(
+        map['cpuCoresTotal'],
+        pulumi.decodeNumber,
+      ),
+      cpuModel: pulumi.decodeOptional(map['cpuModel'], pulumi.decodeString),
+      cpuSockets: pulumi.decodeOptional(map['cpuSockets'], pulumi.decodeNumber),
+      cpuThreadsPerCore: pulumi.decodeOptional(
+        map['cpuThreadsPerCore'],
+        pulumi.decodeNumber,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      memoryTotalKb: pulumi.decodeOptional(
+        map['memoryTotalKb'],
+        pulumi.decodeNumber,
+      ),
+      numaNodes: pulumi.decodeOptional(map['numaNodes'], pulumi.decodeNumber),
     );
   }
 }

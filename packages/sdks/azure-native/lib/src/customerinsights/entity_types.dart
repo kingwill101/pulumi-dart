@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of entity.
-enum EntityTypes implements pulumi.PulumiEnum<String> {
+enum EntityTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueProfile("Profile"),
   valueInteraction("Interaction"),
   valueRelationship("Relationship");
 
-  const EntityTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EntityTypes fromValue(String value) {
-    for (final item in EntityTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EntityTypes value: $value');
-  }
+  static EntityTypes fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "Profile" => .valueProfile,
+    "Interaction" => .valueInteraction,
+    "Relationship" => .valueRelationship,
+    _ => throw ArgumentError('Unknown EntityTypes value: $value'),
+  };
 }

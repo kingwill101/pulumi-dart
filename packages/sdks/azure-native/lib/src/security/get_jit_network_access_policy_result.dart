@@ -1,56 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'jit_network_access_policy_virtual_machine_response.dart';
 import 'jit_network_access_request_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getJitNetworkAccessPolicy.
-class GetJitNetworkAccessPolicyResult {
+class const GetJitNetworkAccessPolicyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Kind of the resource
-  final String? kind;
+  final String? kind,
+
   /// Location where the resource is stored
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Gets the provisioning state of the Just-in-Time policy.
-  final String? provisioningState;
-  final List<JitNetworkAccessRequestResponse>? requests;
+  final String? provisioningState,
+  final List<JitNetworkAccessRequestResponse>? requests,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Configurations for Microsoft.Compute/virtualMachines resource type.
-  final List<JitNetworkAccessPolicyVirtualMachineResponse>? virtualMachines;
-
-  /// Creates a new [GetJitNetworkAccessPolicyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [kind] Kind of the resource
-  /// [location] Location where the resource is stored
-  /// [name] The name of the resource
-  /// [provisioningState] Gets the provisioning state of the Just-in-Time policy.
-  /// [requests] Optional.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [virtualMachines] Configurations for Microsoft.Compute/virtualMachines resource type.
-  const GetJitNetworkAccessPolicyResult({
-    this.azureApiVersion,
-    this.id,
-    this.kind,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.requests,
-    this.systemData,
-    this.type,
-    this.virtualMachines,
-  });
-
+  final List<JitNetworkAccessPolicyVirtualMachineResponse>? virtualMachines,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -59,25 +44,60 @@ class GetJitNetworkAccessPolicyResult {
       'location': ?location,
       'name': ?name,
       'provisioningState': ?provisioningState,
-      'requests': ?(() { final guardedValue = requests; if (guardedValue == null) return null; return pulumi.Input.encodeList<JitNetworkAccessRequestResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'requests': ?switch (requests) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            JitNetworkAccessRequestResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'systemData': ?systemData?.toMap(),
       'type': ?type,
-      'virtualMachines': ?(() { final guardedValue = virtualMachines; if (guardedValue == null) return null; return pulumi.Input.encodeList<JitNetworkAccessPolicyVirtualMachineResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'virtualMachines': ?switch (virtualMachines) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            JitNetworkAccessPolicyVirtualMachineResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetJitNetworkAccessPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetJitNetworkAccessPolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requests: (() { final guardedValue = map['requests']; if (guardedValue == null) return null; return pulumi.Input.decodeList<JitNetworkAccessRequestResponse>(guardedValue, (value) => JitNetworkAccessRequestResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualMachines: (() { final guardedValue = map['virtualMachines']; if (guardedValue == null) return null; return pulumi.Input.decodeList<JitNetworkAccessPolicyVirtualMachineResponse>(guardedValue, (value) => JitNetworkAccessPolicyVirtualMachineResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      requests: pulumi.decodeOptional(
+        map['requests'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          JitNetworkAccessRequestResponse.fromMap,
+        ),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      virtualMachines: pulumi.decodeOptional(
+        map['virtualMachines'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          JitNetworkAccessPolicyVirtualMachineResponse.fromMap,
+        ),
+      ),
     );
   }
 }

@@ -6,35 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EmailSecurityTrustedDomains.
 /// {@endtemplate}
 /// {@macro pulumi_index_email_security_trusted_domains_email_security_trusted_domains_args_doc}
-class EmailSecurityTrustedDomainsArgs {
+class const EmailSecurityTrustedDomainsArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String?>? comments;
+  required final pulumi.Input<String> accountId,
+  final pulumi.Input<String?>? comments,
+
   /// Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition.
-  final pulumi.Input<bool> isRecent;
+  required final pulumi.Input<bool> isRecent,
+
   /// Whether `pattern` is a regular expression instead of a literal domain.
-  final pulumi.Input<bool> isRegex;
+  required final pulumi.Input<bool> isRegex,
+
   /// Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
-  final pulumi.Input<bool> isSimilarity;
+  required final pulumi.Input<bool> isSimilarity,
+
   /// The domain pattern to trust, e.g. `example.com`.
-  final pulumi.Input<String> pattern;
-
-  /// Creates a new [EmailSecurityTrustedDomainsArgs].
-  /// [accountId] Identifier.
-  /// [comments] Optional.
-  /// [isRecent] Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition.
-  /// [isRegex] Whether `pattern` is a regular expression instead of a literal domain.
-  /// [isSimilarity] Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
-  /// [pattern] The domain pattern to trust, e.g. `example.com`.
-  const EmailSecurityTrustedDomainsArgs({
-    required this.accountId,
-    this.comments,
-    required this.isRecent,
-    required this.isRegex,
-    required this.isSimilarity,
-    required this.pattern,
-  });
-
+  required final pulumi.Input<String> pattern,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -46,14 +34,17 @@ class EmailSecurityTrustedDomainsArgs {
     };
   }
 
-  factory EmailSecurityTrustedDomainsArgs.fromMap(Map<String, dynamic> map) {
-    return EmailSecurityTrustedDomainsArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      comments: (() { final guardedValue = map['comments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isRecent: pulumi.Input.fromValue(map['isRecent'] as bool),
-      isRegex: pulumi.Input.fromValue(map['isRegex'] as bool),
-      isSimilarity: pulumi.Input.fromValue(map['isSimilarity'] as bool),
-      pattern: pulumi.Input.fromValue(map['pattern'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      comments: pulumi.decodeOptionalInput(
+        map['comments'],
+        pulumi.decodeString,
+      ),
+      isRecent: pulumi.decodeInput(map['isRecent'], pulumi.decodeBool),
+      isRegex: pulumi.decodeInput(map['isRegex'], pulumi.decodeBool),
+      isSimilarity: pulumi.decodeInput(map['isSimilarity'], pulumi.decodeBool),
+      pattern: pulumi.decodeInput(map['pattern'], pulumi.decodeString),
     );
   }
 }

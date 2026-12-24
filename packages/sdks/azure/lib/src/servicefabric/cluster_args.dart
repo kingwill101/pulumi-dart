@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_azure_active_directory.dart';
 import 'cluster_certificate.dart';
 import 'cluster_certificate_common_names.dart';
@@ -17,161 +18,274 @@ import 'cluster_upgrade_policy.dart';
 /// The set of arguments for Cluster.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_cluster_cluster_args_doc}
-class ClusterArgs {
+class const ClusterArgs({
   /// A List of one or more features which should be enabled, such as `DnsService`.
-  final pulumi.Input<List<String>?>? addOnFeatures;
+  final pulumi.Input<List<String>?>? addOnFeatures,
+
   /// An `azureActiveDirectory` block as defined below.
-  final pulumi.Input<ClusterAzureActiveDirectory?>? azureActiveDirectory;
+  final pulumi.Input<ClusterAzureActiveDirectory?>? azureActiveDirectory,
+
   /// A `certificate` block as defined below. Conflicts with `certificateCommonNames`.
-  final pulumi.Input<ClusterCertificate?>? certificate;
+  final pulumi.Input<ClusterCertificate?>? certificate,
+
   /// A `certificateCommonNames` block as defined below. Conflicts with `certificate`.
-  final pulumi.Input<ClusterCertificateCommonNames?>? certificateCommonNames;
+  final pulumi.Input<ClusterCertificateCommonNames?>? certificateCommonNames,
+
   /// A `clientCertificateCommonName` block as defined below.
   ///
   /// &gt; **Note:** If Client Certificates are enabled then at a Certificate must be configured on the cluster.
-  final pulumi.Input<List<ClusterClientCertificateCommonName>?>? clientCertificateCommonNames;
+  final pulumi.Input<List<ClusterClientCertificateCommonName>?>?
+  clientCertificateCommonNames,
+
   /// One or more `clientCertificateThumbprint` blocks as defined below.
-  final pulumi.Input<List<ClusterClientCertificateThumbprint>?>? clientCertificateThumbprints;
+  final pulumi.Input<List<ClusterClientCertificateThumbprint>?>?
+  clientCertificateThumbprints,
+
   /// Required if Upgrade Mode set to `Manual`, Specifies the Version of the Cluster Code of the cluster.
-  final pulumi.Input<String?>? clusterCodeVersion;
+  final pulumi.Input<String?>? clusterCodeVersion,
+
   /// A `diagnosticsConfig` block as defined below.
-  final pulumi.Input<ClusterDiagnosticsConfig?>? diagnosticsConfig;
+  final pulumi.Input<ClusterDiagnosticsConfig?>? diagnosticsConfig,
+
   /// One or more `fabricSettings` blocks as defined below.
-  final pulumi.Input<List<ClusterFabricSetting>?>? fabricSettings;
+  final pulumi.Input<List<ClusterFabricSetting>?>? fabricSettings,
+
   /// Specifies the Azure Region where the Service Fabric Cluster should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Specifies the Management Endpoint of the cluster such as `http://example.com`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> managementEndpoint;
+  required final pulumi.Input<String> managementEndpoint,
+
   /// The name of the Service Fabric Cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// One or more `nodeType` blocks as defined below.
-  final pulumi.Input<List<ClusterNodeType>> nodeTypes;
+  required final pulumi.Input<List<ClusterNodeType>> nodeTypes,
+
   /// Specifies the Reliability Level of the Cluster. Possible values include `None`, `Bronze`, `Silver`, `Gold` and `Platinum`.
   ///
   /// &gt; **Note:** The Reliability Level of the Cluster depends on the number of nodes in the Cluster: `Platinum` requires at least 9 VM's, `Gold` requires at least 7 VM's, `Silver` requires at least 5 VM's, `Bronze` requires at least 3 VM's.
-  final pulumi.Input<String> reliabilityLevel;
+  required final pulumi.Input<String> reliabilityLevel,
+
   /// The name of the Resource Group in which the Service Fabric Cluster exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A `reverseProxyCertificate` block as defined below. Conflicts with `reverseProxyCertificateCommonNames`.
-  final pulumi.Input<ClusterReverseProxyCertificate?>? reverseProxyCertificate;
+  final pulumi.Input<ClusterReverseProxyCertificate?>? reverseProxyCertificate,
+
   /// A `reverseProxyCertificateCommonNames` block as defined below. Conflicts with `reverseProxyCertificate`.
-  final pulumi.Input<ClusterReverseProxyCertificateCommonNames?>? reverseProxyCertificateCommonNames;
+  final pulumi.Input<ClusterReverseProxyCertificateCommonNames?>?
+  reverseProxyCertificateCommonNames,
+
   /// Specifies the logical grouping of VMs in upgrade domains. Possible values are `Hierarchical` or `Parallel`.
-  final pulumi.Input<String?>? serviceFabricZonalUpgradeMode;
+  final pulumi.Input<String?>? serviceFabricZonalUpgradeMode,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Specifies the Upgrade Mode of the cluster. Possible values are `Automatic` or `Manual`.
-  final pulumi.Input<String> upgradeMode;
+  required final pulumi.Input<String> upgradeMode,
+
   /// A `upgradePolicy` block as defined below.
-  final pulumi.Input<ClusterUpgradePolicy?>? upgradePolicy;
+  final pulumi.Input<ClusterUpgradePolicy?>? upgradePolicy,
+
   /// Specifies the Image expected for the Service Fabric Cluster, such as `Windows`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> vmImage;
+  required final pulumi.Input<String> vmImage,
+
   /// Specifies the upgrade mode for the virtual machine scale set updates that happen in all availability zones at once. Possible values are `Hierarchical` or `Parallel`.
-  final pulumi.Input<String?>? vmssZonalUpgradeMode;
-
-  /// Creates a new [ClusterArgs].
-  /// [addOnFeatures] A List of one or more features which should be enabled, such as `DnsService`.
-  /// [azureActiveDirectory] An `azureActiveDirectory` block as defined below.
-  /// [certificate] A `certificate` block as defined below. Conflicts with `certificateCommonNames`.
-  /// [certificateCommonNames] A `certificateCommonNames` block as defined below. Conflicts with `certificate`.
-  /// [clientCertificateCommonNames] A `clientCertificateCommonName` block as defined below.
-  /// [clientCertificateThumbprints] One or more `clientCertificateThumbprint` blocks as defined below.
-  /// [clusterCodeVersion] Required if Upgrade Mode set to `Manual`, Specifies the Version of the Cluster Code of the cluster.
-  /// [diagnosticsConfig] A `diagnosticsConfig` block as defined below.
-  /// [fabricSettings] One or more `fabricSettings` blocks as defined below.
-  /// [location] Specifies the Azure Region where the Service Fabric Cluster should exist. Changing this forces a new resource to be created.
-  /// [managementEndpoint] Specifies the Management Endpoint of the cluster such as `http://example.com`. Changing this forces a new resource to be created.
-  /// [name] The name of the Service Fabric Cluster. Changing this forces a new resource to be created.
-  /// [nodeTypes] One or more `nodeType` blocks as defined below.
-  /// [reliabilityLevel] Specifies the Reliability Level of the Cluster. Possible values include `None`, `Bronze`, `Silver`, `Gold` and `Platinum`.
-  /// [resourceGroupName] The name of the Resource Group in which the Service Fabric Cluster exists. Changing this forces a new resource to be created.
-  /// [reverseProxyCertificate] A `reverseProxyCertificate` block as defined below. Conflicts with `reverseProxyCertificateCommonNames`.
-  /// [reverseProxyCertificateCommonNames] A `reverseProxyCertificateCommonNames` block as defined below. Conflicts with `reverseProxyCertificate`.
-  /// [serviceFabricZonalUpgradeMode] Specifies the logical grouping of VMs in upgrade domains. Possible values are `Hierarchical` or `Parallel`.
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [upgradeMode] Specifies the Upgrade Mode of the cluster. Possible values are `Automatic` or `Manual`.
-  /// [upgradePolicy] A `upgradePolicy` block as defined below.
-  /// [vmImage] Specifies the Image expected for the Service Fabric Cluster, such as `Windows`. Changing this forces a new resource to be created.
-  /// [vmssZonalUpgradeMode] Specifies the upgrade mode for the virtual machine scale set updates that happen in all availability zones at once. Possible values are `Hierarchical` or `Parallel`.
-  const ClusterArgs({
-    this.addOnFeatures,
-    this.azureActiveDirectory,
-    this.certificate,
-    this.certificateCommonNames,
-    this.clientCertificateCommonNames,
-    this.clientCertificateThumbprints,
-    this.clusterCodeVersion,
-    this.diagnosticsConfig,
-    this.fabricSettings,
-    this.location,
-    required this.managementEndpoint,
-    this.name,
-    required this.nodeTypes,
-    required this.reliabilityLevel,
-    required this.resourceGroupName,
-    this.reverseProxyCertificate,
-    this.reverseProxyCertificateCommonNames,
-    this.serviceFabricZonalUpgradeMode,
-    this.tags,
-    required this.upgradeMode,
-    this.upgradePolicy,
-    required this.vmImage,
-    this.vmssZonalUpgradeMode,
-  });
-
+  final pulumi.Input<String?>? vmssZonalUpgradeMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addOnFeatures': ?addOnFeatures,
-      'azureActiveDirectory': ?pulumi.Input.mapOptionalInputValue<ClusterAzureActiveDirectory, Map<String, dynamic>>(azureActiveDirectory, (value) => value.toMap()),
-      'certificate': ?pulumi.Input.mapOptionalInputValue<ClusterCertificate, Map<String, dynamic>>(certificate, (value) => value.toMap()),
-      'certificateCommonNames': ?pulumi.Input.mapOptionalInputValue<ClusterCertificateCommonNames, Map<String, dynamic>>(certificateCommonNames, (value) => value.toMap()),
-      'clientCertificateCommonNames': ?pulumi.Input.mapOptionalInputValue<List<ClusterClientCertificateCommonName>, List<Map<String, dynamic>>>(clientCertificateCommonNames, (value) => pulumi.Input.encodeList<ClusterClientCertificateCommonName, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'clientCertificateThumbprints': ?pulumi.Input.mapOptionalInputValue<List<ClusterClientCertificateThumbprint>, List<Map<String, dynamic>>>(clientCertificateThumbprints, (value) => pulumi.Input.encodeList<ClusterClientCertificateThumbprint, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'azureActiveDirectory':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterAzureActiveDirectory,
+            Map<String, dynamic>
+          >(azureActiveDirectory, (value) => value.toMap()),
+      'certificate':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterCertificate,
+            Map<String, dynamic>
+          >(certificate, (value) => value.toMap()),
+      'certificateCommonNames':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterCertificateCommonNames,
+            Map<String, dynamic>
+          >(certificateCommonNames, (value) => value.toMap()),
+      'clientCertificateCommonNames':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ClusterClientCertificateCommonName>,
+            List<Map<String, dynamic>>
+          >(
+            clientCertificateCommonNames,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ClusterClientCertificateCommonName,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'clientCertificateThumbprints':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ClusterClientCertificateThumbprint>,
+            List<Map<String, dynamic>>
+          >(
+            clientCertificateThumbprints,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ClusterClientCertificateThumbprint,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'clusterCodeVersion': ?clusterCodeVersion,
-      'diagnosticsConfig': ?pulumi.Input.mapOptionalInputValue<ClusterDiagnosticsConfig, Map<String, dynamic>>(diagnosticsConfig, (value) => value.toMap()),
-      'fabricSettings': ?pulumi.Input.mapOptionalInputValue<List<ClusterFabricSetting>, List<Map<String, dynamic>>>(fabricSettings, (value) => pulumi.Input.encodeList<ClusterFabricSetting, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'diagnosticsConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterDiagnosticsConfig,
+            Map<String, dynamic>
+          >(diagnosticsConfig, (value) => value.toMap()),
+      'fabricSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ClusterFabricSetting>,
+            List<Map<String, dynamic>>
+          >(
+            fabricSettings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ClusterFabricSetting,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'location': ?location,
       'managementEndpoint': managementEndpoint,
       'name': ?name,
-      'nodeTypes': pulumi.Input.mapInputValue<List<ClusterNodeType>, List<Map<String, dynamic>>>(nodeTypes, (value) => pulumi.Input.encodeList<ClusterNodeType, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'nodeTypes':
+          pulumi.Input.mapInputValue<
+            List<ClusterNodeType>,
+            List<Map<String, dynamic>>
+          >(
+            nodeTypes,
+            (value) =>
+                pulumi.Input.encodeList<ClusterNodeType, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'reliabilityLevel': reliabilityLevel,
       'resourceGroupName': resourceGroupName,
-      'reverseProxyCertificate': ?pulumi.Input.mapOptionalInputValue<ClusterReverseProxyCertificate, Map<String, dynamic>>(reverseProxyCertificate, (value) => value.toMap()),
-      'reverseProxyCertificateCommonNames': ?pulumi.Input.mapOptionalInputValue<ClusterReverseProxyCertificateCommonNames, Map<String, dynamic>>(reverseProxyCertificateCommonNames, (value) => value.toMap()),
+      'reverseProxyCertificate':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterReverseProxyCertificate,
+            Map<String, dynamic>
+          >(reverseProxyCertificate, (value) => value.toMap()),
+      'reverseProxyCertificateCommonNames':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterReverseProxyCertificateCommonNames,
+            Map<String, dynamic>
+          >(reverseProxyCertificateCommonNames, (value) => value.toMap()),
       'serviceFabricZonalUpgradeMode': ?serviceFabricZonalUpgradeMode,
       'tags': ?tags,
       'upgradeMode': upgradeMode,
-      'upgradePolicy': ?pulumi.Input.mapOptionalInputValue<ClusterUpgradePolicy, Map<String, dynamic>>(upgradePolicy, (value) => value.toMap()),
+      'upgradePolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterUpgradePolicy,
+            Map<String, dynamic>
+          >(upgradePolicy, (value) => value.toMap()),
       'vmImage': vmImage,
       'vmssZonalUpgradeMode': ?vmssZonalUpgradeMode,
     };
   }
 
-  factory ClusterArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterArgs(
-      addOnFeatures: (() { final guardedValue = map['addOnFeatures']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      azureActiveDirectory: (() { final guardedValue = map['azureActiveDirectory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterAzureActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterCertificate.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      certificateCommonNames: (() { final guardedValue = map['certificateCommonNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      clientCertificateCommonNames: (() { final guardedValue = map['clientCertificateCommonNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ClusterClientCertificateCommonName>(guardedValue, (value) => ClusterClientCertificateCommonName.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      clientCertificateThumbprints: (() { final guardedValue = map['clientCertificateThumbprints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ClusterClientCertificateThumbprint>(guardedValue, (value) => ClusterClientCertificateThumbprint.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      clusterCodeVersion: (() { final guardedValue = map['clusterCodeVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diagnosticsConfig: (() { final guardedValue = map['diagnosticsConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      fabricSettings: (() { final guardedValue = map['fabricSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ClusterFabricSetting>(guardedValue, (value) => ClusterFabricSetting.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managementEndpoint: pulumi.Input.fromValue(map['managementEndpoint'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nodeTypes: pulumi.Input.fromValue(pulumi.Input.decodeList<ClusterNodeType>(map['nodeTypes']!, (value) => ClusterNodeType.fromMap((value as Map).cast<String, dynamic>()))),
-      reliabilityLevel: pulumi.Input.fromValue(map['reliabilityLevel'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      reverseProxyCertificate: (() { final guardedValue = map['reverseProxyCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterReverseProxyCertificate.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      reverseProxyCertificateCommonNames: (() { final guardedValue = map['reverseProxyCertificateCommonNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterReverseProxyCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      serviceFabricZonalUpgradeMode: (() { final guardedValue = map['serviceFabricZonalUpgradeMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      upgradeMode: pulumi.Input.fromValue(map['upgradeMode'] as String),
-      upgradePolicy: (() { final guardedValue = map['upgradePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      vmImage: pulumi.Input.fromValue(map['vmImage'] as String),
-      vmssZonalUpgradeMode: (() { final guardedValue = map['vmssZonalUpgradeMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addOnFeatures: pulumi.decodeOptionalInput(
+        map['addOnFeatures'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureActiveDirectory: pulumi.decodeOptionalObjectInput(
+        map['azureActiveDirectory'],
+        ClusterAzureActiveDirectory.fromMap,
+      ),
+      certificate: pulumi.decodeOptionalObjectInput(
+        map['certificate'],
+        ClusterCertificate.fromMap,
+      ),
+      certificateCommonNames: pulumi.decodeOptionalObjectInput(
+        map['certificateCommonNames'],
+        ClusterCertificateCommonNames.fromMap,
+      ),
+      clientCertificateCommonNames: pulumi.decodeOptionalInput(
+        map['clientCertificateCommonNames'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ClusterClientCertificateCommonName.fromMap,
+        ),
+      ),
+      clientCertificateThumbprints: pulumi.decodeOptionalInput(
+        map['clientCertificateThumbprints'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ClusterClientCertificateThumbprint.fromMap,
+        ),
+      ),
+      clusterCodeVersion: pulumi.decodeOptionalInput(
+        map['clusterCodeVersion'],
+        pulumi.decodeString,
+      ),
+      diagnosticsConfig: pulumi.decodeOptionalObjectInput(
+        map['diagnosticsConfig'],
+        ClusterDiagnosticsConfig.fromMap,
+      ),
+      fabricSettings: pulumi.decodeOptionalInput(
+        map['fabricSettings'],
+        (value) => pulumi.decodeObjectList(value, ClusterFabricSetting.fromMap),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      managementEndpoint: pulumi.decodeInput(
+        map['managementEndpoint'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nodeTypes: pulumi.decodeInput(
+        map['nodeTypes'],
+        (value) => pulumi.decodeObjectList(value, ClusterNodeType.fromMap),
+      ),
+      reliabilityLevel: pulumi.decodeInput(
+        map['reliabilityLevel'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      reverseProxyCertificate: pulumi.decodeOptionalObjectInput(
+        map['reverseProxyCertificate'],
+        ClusterReverseProxyCertificate.fromMap,
+      ),
+      reverseProxyCertificateCommonNames: pulumi.decodeOptionalObjectInput(
+        map['reverseProxyCertificateCommonNames'],
+        ClusterReverseProxyCertificateCommonNames.fromMap,
+      ),
+      serviceFabricZonalUpgradeMode: pulumi.decodeOptionalInput(
+        map['serviceFabricZonalUpgradeMode'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      upgradeMode: pulumi.decodeInput(map['upgradeMode'], pulumi.decodeString),
+      upgradePolicy: pulumi.decodeOptionalObjectInput(
+        map['upgradePolicy'],
+        ClusterUpgradePolicy.fromMap,
+      ),
+      vmImage: pulumi.decodeInput(map['vmImage'], pulumi.decodeString),
+      vmssZonalUpgradeMode: pulumi.decodeOptionalInput(
+        map['vmssZonalUpgradeMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

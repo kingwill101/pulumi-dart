@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_network_settings_args.dart';
 import 'service_network_settings_network_settings.dart';
 import 'service_network_settings_state.dart';
@@ -400,10 +401,13 @@ import 'service_network_settings_state.dart';
 class ServiceNetworkSettings extends pulumi.CustomResource {
   /// Ingress settings for this service. Will apply to all versions.
   /// Structure is documented below.
-  late final pulumi.Output<ServiceNetworkSettingsNetworkSettings> networkSettings;
+  late final pulumi.Output<ServiceNetworkSettingsNetworkSettings>
+  networkSettings;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The name of the service these settings apply to.
   late final pulumi.Output<String> service;
 
@@ -416,12 +420,18 @@ class ServiceNetworkSettings extends pulumi.CustomResource {
     ServiceNetworkSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:appengine/serviceNetworkSettings:ServiceNetworkSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    networkSettings = registerOutput<ServiceNetworkSettingsNetworkSettings>('networkSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkSettingsNetworkSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:appengine/serviceNetworkSettings:ServiceNetworkSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    networkSettings = registerOutput<ServiceNetworkSettingsNetworkSettings>(
+      'networkSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceNetworkSettingsNetworkSettings.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     service = registerOutput<String>('service');
   }
@@ -445,12 +455,18 @@ class ServiceNetworkSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:appengine/serviceNetworkSettings:ServiceNetworkSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    networkSettings = registerOutput<ServiceNetworkSettingsNetworkSettings>('networkSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkSettingsNetworkSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:appengine/serviceNetworkSettings:ServiceNetworkSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    networkSettings = registerOutput<ServiceNetworkSettingsNetworkSettings>(
+      'networkSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceNetworkSettingsNetworkSettings.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     service = registerOutput<String>('service');
   }
@@ -464,7 +480,13 @@ class ServiceNetworkSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    networkSettings = registerOutput<ServiceNetworkSettingsNetworkSettings>('networkSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkSettingsNetworkSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkSettings = registerOutput<ServiceNetworkSettingsNetworkSettings>(
+      'networkSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceNetworkSettingsNetworkSettings.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     service = registerOutput<String>('service');
   }

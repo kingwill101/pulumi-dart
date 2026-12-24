@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'content_link_response.dart';
 import 'runbook_args.dart';
 import 'runbook_draft_response.dart';
@@ -512,48 +513,70 @@ import 'system_data_response.dart';
 class Runbook extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets the creation time.
   late final pulumi.Output<String?> creationTime;
+
   /// Gets or sets the description.
   late final pulumi.Output<String?> description;
+
   /// Gets or sets the draft runbook properties.
   late final pulumi.Output<RunbookDraftResponse?> draft;
+
   /// Gets or sets the etag of the resource.
   late final pulumi.Output<String?> etag;
+
   /// Gets or sets the job count of the runbook.
   late final pulumi.Output<int?> jobCount;
+
   /// Gets or sets the last modified by.
   late final pulumi.Output<String?> lastModifiedBy;
+
   /// Gets or sets the last modified time.
   late final pulumi.Output<String?> lastModifiedTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Gets or sets the option to log activity trace of the runbook.
   late final pulumi.Output<int?> logActivityTrace;
+
   /// Gets or sets progress log option.
   late final pulumi.Output<bool?> logProgress;
+
   /// Gets or sets verbose log option.
   late final pulumi.Output<bool?> logVerbose;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets or sets the runbook output types.
   late final pulumi.Output<List<String>?> outputTypes;
+
   /// Gets or sets the runbook parameters.
   late final pulumi.Output<Map<String, RunbookParameterResponse>?> parameters;
+
   /// Gets or sets the provisioning state of the runbook.
   late final pulumi.Output<String?> provisioningState;
+
   /// Gets or sets the published runbook content link.
   late final pulumi.Output<ContentLinkResponse?> publishContentLink;
+
   /// Gets or sets the type of the runbook.
   late final pulumi.Output<String?> runbookType;
+
   /// Runtime Environment of the runbook execution.
   late final pulumi.Output<String?> runtimeEnvironment;
+
   /// Gets or sets the state of the runbook.
   late final pulumi.Output<String?> state;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -566,15 +589,19 @@ class Runbook extends pulumi.CustomResource {
     RunbookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:Runbook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:automation:Runbook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String?>('creationTime');
     description = registerOutput<String?>('description');
-    draft = registerOutput<RunbookDraftResponse?>('draft', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunbookDraftResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    draft = registerOutput<RunbookDraftResponse?>(
+      'draft',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunbookDraftResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
     jobCount = registerOutput<int?>('jobCount');
     lastModifiedBy = registerOutput<String?>('lastModifiedBy');
@@ -584,15 +611,42 @@ class Runbook extends pulumi.CustomResource {
     logProgress = registerOutput<bool?>('logProgress');
     logVerbose = registerOutput<bool?>('logVerbose');
     this.name = registerOutput<String>('name');
-    outputTypes = registerOutput<List<String>?>('outputTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, RunbookParameterResponse>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<RunbookParameterResponse>(guardedValue, (value) => RunbookParameterResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    outputTypes = registerOutput<List<String>?>(
+      'outputTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, RunbookParameterResponse>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectMap(value, RunbookParameterResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String?>('provisioningState');
-    publishContentLink = registerOutput<ContentLinkResponse?>('publishContentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContentLinkResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publishContentLink = registerOutput<ContentLinkResponse?>(
+      'publishContentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContentLinkResponse.fromMap),
+    );
     runbookType = registerOutput<String?>('runbookType');
     runtimeEnvironment = registerOutput<String?>('runtimeEnvironment');
     state = registerOutput<String?>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -608,7 +662,11 @@ class Runbook extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationTime = registerOutput<String?>('creationTime');
     description = registerOutput<String?>('description');
-    draft = registerOutput<RunbookDraftResponse?>('draft', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunbookDraftResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    draft = registerOutput<RunbookDraftResponse?>(
+      'draft',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunbookDraftResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
     jobCount = registerOutput<int?>('jobCount');
     lastModifiedBy = registerOutput<String?>('lastModifiedBy');
@@ -617,16 +675,43 @@ class Runbook extends pulumi.CustomResource {
     logActivityTrace = registerOutput<int?>('logActivityTrace');
     logProgress = registerOutput<bool?>('logProgress');
     logVerbose = registerOutput<bool?>('logVerbose');
-    this.name = registerOutput<String>('name');
-    outputTypes = registerOutput<List<String>?>('outputTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    parameters = registerOutput<Map<String, RunbookParameterResponse>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<RunbookParameterResponse>(guardedValue, (value) => RunbookParameterResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    outputTypes = registerOutput<List<String>?>(
+      'outputTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    parameters = registerOutput<Map<String, RunbookParameterResponse>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectMap(value, RunbookParameterResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String?>('provisioningState');
-    publishContentLink = registerOutput<ContentLinkResponse?>('publishContentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContentLinkResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publishContentLink = registerOutput<ContentLinkResponse?>(
+      'publishContentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContentLinkResponse.fromMap),
+    );
     runbookType = registerOutput<String?>('runbookType');
     runtimeEnvironment = registerOutput<String?>('runtimeEnvironment');
     state = registerOutput<String?>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

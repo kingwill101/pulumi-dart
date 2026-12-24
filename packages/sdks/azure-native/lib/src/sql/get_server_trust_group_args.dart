@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerTrustGroup.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_server_trust_group_args_doc}
-class GetServerTrustGroupArgs {
+class const GetServerTrustGroupArgs({
   /// The name of the region where the resource is located.
-  final pulumi.Input<String> locationName;
+  required final pulumi.Input<String> locationName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server trust group.
-  final pulumi.Input<String> serverTrustGroupName;
-
-  /// Creates a new [GetServerTrustGroupArgs].
-  /// [locationName] The name of the region where the resource is located.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverTrustGroupName] The name of the server trust group.
-  const GetServerTrustGroupArgs({
-    required this.locationName,
-    required this.resourceGroupName,
-    required this.serverTrustGroupName,
-  });
-
+  required final pulumi.Input<String> serverTrustGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'locationName': locationName,
@@ -32,11 +24,20 @@ class GetServerTrustGroupArgs {
     };
   }
 
-  factory GetServerTrustGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerTrustGroupArgs(
-      locationName: pulumi.Input.fromValue(map['locationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverTrustGroupName: pulumi.Input.fromValue(map['serverTrustGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationName: pulumi.decodeInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverTrustGroupName: pulumi.decodeInput(
+        map['serverTrustGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

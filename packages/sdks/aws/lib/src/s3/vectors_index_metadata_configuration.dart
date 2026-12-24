@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VectorsIndexMetadataConfiguration {
+class const VectorsIndexMetadataConfiguration({
   /// List of non-filterable metadata keys.
-  final pulumi.Input<List<String>> nonFilterableMetadataKeys;
-
-  /// Creates a new [VectorsIndexMetadataConfiguration].
-  /// [nonFilterableMetadataKeys] List of non-filterable metadata keys.
-  const VectorsIndexMetadataConfiguration({
-    required this.nonFilterableMetadataKeys,
-  });
-
+  required final pulumi.Input<List<String>> nonFilterableMetadataKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nonFilterableMetadataKeys': nonFilterableMetadataKeys,
     };
   }
 
-  factory VectorsIndexMetadataConfiguration.fromMap(Map<String, dynamic> map) {
-    return VectorsIndexMetadataConfiguration(
-      nonFilterableMetadataKeys: pulumi.Input.fromValue((map['nonFilterableMetadataKeys'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nonFilterableMetadataKeys: pulumi.decodeInput(
+        map['nonFilterableMetadataKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

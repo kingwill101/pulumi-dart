@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FleetEc2InboundPermission {
+class const FleetEc2InboundPermission({
   /// Starting value for a range of allowed port numbers.
-  final pulumi.Input<int> fromPort;
+  required final pulumi.Input<int> fromPort,
+
   /// Range of allowed IP addresses expressed in CIDR notationE.g., `000.000.000.000/[subnet mask]` or `0.0.0.0/[subnet mask]`.
-  final pulumi.Input<String> ipRange;
+  required final pulumi.Input<String> ipRange,
+
   /// Network communication protocol used by the fleetE.g., `TCP` or `UDP`
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// Ending value for a range of allowed port numbers. Port numbers are end-inclusive. This value must be higher than `fromPort`.
-  final pulumi.Input<int> toPort;
-
-  /// Creates a new [FleetEc2InboundPermission].
-  /// [fromPort] Starting value for a range of allowed port numbers.
-  /// [ipRange] Range of allowed IP addresses expressed in CIDR notationE.g., `000.000.000.000/[subnet mask]` or `0.0.0.0/[subnet mask]`.
-  /// [protocol] Network communication protocol used by the fleetE.g., `TCP` or `UDP`
-  /// [toPort] Ending value for a range of allowed port numbers. Port numbers are end-inclusive. This value must be higher than `fromPort`.
-  const FleetEc2InboundPermission({
-    required this.fromPort,
-    required this.ipRange,
-    required this.protocol,
-    required this.toPort,
-  });
-
+  required final pulumi.Input<int> toPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fromPort': fromPort,
@@ -33,12 +24,12 @@ class FleetEc2InboundPermission {
     };
   }
 
-  factory FleetEc2InboundPermission.fromMap(Map<String, dynamic> map) {
-    return FleetEc2InboundPermission(
-      fromPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fromPort'])),
-      ipRange: pulumi.Input.fromValue(map['ipRange'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      toPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['toPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fromPort: pulumi.decodeInput(map['fromPort'], pulumi.decodeInt),
+      ipRange: pulumi.decodeInput(map['ipRange'], pulumi.decodeString),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      toPort: pulumi.decodeInput(map['toPort'], pulumi.decodeInt),
     );
   }
 }

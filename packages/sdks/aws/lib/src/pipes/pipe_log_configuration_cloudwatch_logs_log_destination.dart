@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeLogConfigurationCloudwatchLogsLogDestination {
+class const PipeLogConfigurationCloudwatchLogsLogDestination({
   /// ARN for the CloudWatch log group to which EventBridge sends the log records.
-  final pulumi.Input<String> logGroupArn;
-
-  /// Creates a new [PipeLogConfigurationCloudwatchLogsLogDestination].
-  /// [logGroupArn] ARN for the CloudWatch log group to which EventBridge sends the log records.
-  const PipeLogConfigurationCloudwatchLogsLogDestination({
-    required this.logGroupArn,
-  });
-
+  required final pulumi.Input<String> logGroupArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logGroupArn': logGroupArn,
-    };
+    return <String, dynamic>{'logGroupArn': logGroupArn};
   }
 
-  factory PipeLogConfigurationCloudwatchLogsLogDestination.fromMap(Map<String, dynamic> map) {
-    return PipeLogConfigurationCloudwatchLogsLogDestination(
-      logGroupArn: pulumi.Input.fromValue(map['logGroupArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupArn: pulumi.decodeInput(map['logGroupArn'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU of the namespace.
-class Sku {
+class const Sku({
   /// Name of this SKU.
-  final pulumi.Input<dynamic> name;
+  required final pulumi.Input<dynamic> name,
+
   /// The tier of this SKU.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [Sku].
-  /// [name] Name of this SKU.
-  /// [tier] The tier of this SKU.
-  const Sku({
-    required this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': ?tier};
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      name: pulumi.Input.fromValue(map['name']),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], (value) => value),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

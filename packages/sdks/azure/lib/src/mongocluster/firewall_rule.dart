@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_rule_args.dart';
 import 'firewall_rule_state.dart';
 
@@ -285,10 +286,13 @@ import 'firewall_rule_state.dart';
 class FirewallRule extends pulumi.CustomResource {
   /// The end IP address of the Mongo Cluster Firewall Rule.
   late final pulumi.Output<String> endIpAddress;
+
   /// The ID of the Mongo Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> mongoClusterId;
+
   /// The name of the Mongo Cluster Firewall Rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The start IP address of the Mongo Cluster Firewall Rule.
   late final pulumi.Output<String> startIpAddress;
 
@@ -301,11 +305,11 @@ class FirewallRule extends pulumi.CustomResource {
     FirewallRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mongocluster/firewallRule:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mongocluster/firewallRule:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     endIpAddress = registerOutput<String>('endIpAddress');
     mongoClusterId = registerOutput<String>('mongoClusterId');
     this.name = registerOutput<String>('name');
@@ -331,11 +335,11 @@ class FirewallRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mongocluster/firewallRule:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mongocluster/firewallRule:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     endIpAddress = registerOutput<String>('endIpAddress');
     mongoClusterId = registerOutput<String>('mongoClusterId');
     this.name = registerOutput<String>('name');
@@ -353,7 +357,7 @@ class FirewallRule extends pulumi.CustomResource {
       ) {
     endIpAddress = registerOutput<String>('endIpAddress');
     mongoClusterId = registerOutput<String>('mongoClusterId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     startIpAddress = registerOutput<String>('startIpAddress');
   }
 }

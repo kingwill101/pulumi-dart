@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetColumnLevelPermissionRule {
-  final pulumi.Input<List<String>> columnNames;
-  final pulumi.Input<List<String>> principals;
-
-  /// Creates a new [GetDataSetColumnLevelPermissionRule].
-  /// [columnNames] Required.
-  /// [principals] Required.
-  const GetDataSetColumnLevelPermissionRule({
-    required this.columnNames,
-    required this.principals,
-  });
-
+class const GetDataSetColumnLevelPermissionRule({
+  required final pulumi.Input<List<String>> columnNames,
+  required final pulumi.Input<List<String>> principals,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnNames': columnNames,
@@ -21,10 +13,16 @@ class GetDataSetColumnLevelPermissionRule {
     };
   }
 
-  factory GetDataSetColumnLevelPermissionRule.fromMap(Map<String, dynamic> map) {
-    return GetDataSetColumnLevelPermissionRule(
-      columnNames: pulumi.Input.fromValue((map['columnNames'] as List).cast<String>()),
-      principals: pulumi.Input.fromValue((map['principals'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnNames: pulumi.decodeInput(
+        map['columnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principals: pulumi.decodeInput(
+        map['principals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

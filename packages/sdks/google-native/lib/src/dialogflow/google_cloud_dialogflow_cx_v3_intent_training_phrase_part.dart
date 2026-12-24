@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a part of a training phrase.
-class GoogleCloudDialogflowCxV3IntentTrainingPhrasePart {
+class const GoogleCloudDialogflowCxV3IntentTrainingPhrasePart({
   /// The parameter used to annotate this part of the training phrase. This field is required for annotated parts of the training phrase.
-  final pulumi.Input<String?>? parameterId;
+  final pulumi.Input<String?>? parameterId,
+
   /// The text for this part.
-  final pulumi.Input<String> text;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3IntentTrainingPhrasePart].
-  /// [parameterId] The parameter used to annotate this part of the training phrase. This field is required for annotated parts of the training phrase.
-  /// [text] The text for this part.
-  const GoogleCloudDialogflowCxV3IntentTrainingPhrasePart({
-    this.parameterId,
-    required this.text,
-  });
-
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parameterId': ?parameterId,
-      'text': text,
-    };
+    return <String, dynamic>{'parameterId': ?parameterId, 'text': text};
   }
 
-  factory GoogleCloudDialogflowCxV3IntentTrainingPhrasePart.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3IntentTrainingPhrasePart(
-      parameterId: (() { final guardedValue = map['parameterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      text: pulumi.Input.fromValue(map['text'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameterId: pulumi.decodeOptionalInput(
+        map['parameterId'],
+        pulumi.decodeString,
+      ),
+      text: pulumi.decodeInput(map['text'], pulumi.decodeString),
     );
   }
 }

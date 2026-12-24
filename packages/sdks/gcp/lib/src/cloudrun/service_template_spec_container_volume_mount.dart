@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTemplateSpecContainerVolumeMount {
+class const ServiceTemplateSpecContainerVolumeMount({
   /// Path within the container at which the volume should be mounted.  Must
   /// not contain ':'.
-  final pulumi.Input<String> mountPath;
+  required final pulumi.Input<String> mountPath,
+
   /// This must match the Name of a Volume.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Path within the volume from which the container's volume should be mounted.
-  final pulumi.Input<String?>? subPath;
-
-  /// Creates a new [ServiceTemplateSpecContainerVolumeMount].
-  /// [mountPath] Path within the container at which the volume should be mounted.  Must
-  /// [name] This must match the Name of a Volume.
-  /// [subPath] Path within the volume from which the container's volume should be mounted.
-  const ServiceTemplateSpecContainerVolumeMount({
-    required this.mountPath,
-    required this.name,
-    this.subPath,
-  });
-
+  final pulumi.Input<String?>? subPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mountPath': mountPath,
@@ -29,11 +21,11 @@ class ServiceTemplateSpecContainerVolumeMount {
     };
   }
 
-  factory ServiceTemplateSpecContainerVolumeMount.fromMap(Map<String, dynamic> map) {
-    return ServiceTemplateSpecContainerVolumeMount(
-      mountPath: pulumi.Input.fromValue(map['mountPath'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      subPath: (() { final guardedValue = map['subPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mountPath: pulumi.decodeInput(map['mountPath'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      subPath: pulumi.decodeOptionalInput(map['subPath'], pulumi.decodeString),
     );
   }
 }

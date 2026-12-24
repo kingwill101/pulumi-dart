@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption settings for the service.
-class EncryptionConfigResponseMetastoreV1alpha {
+class const EncryptionConfigResponseMetastoreV1alpha({
   /// The fully qualified customer provided Cloud KMS key name to use for customer data encryption, in the following form:projects/{project_number}/locations/{location_id}/keyRings/{key_ring_id}/cryptoKeys/{crypto_key_id}.
-  final pulumi.Input<String> kmsKey;
-
-  /// Creates a new [EncryptionConfigResponseMetastoreV1alpha].
-  /// [kmsKey] The fully qualified customer provided Cloud KMS key name to use for customer data encryption, in the following form:projects/{project_number}/locations/{location_id}/keyRings/{key_ring_id}/cryptoKeys/{crypto_key_id}.
-  const EncryptionConfigResponseMetastoreV1alpha({
-    required this.kmsKey,
-  });
-
+  required final pulumi.Input<String> kmsKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKey': kmsKey,
-    };
+    return <String, dynamic>{'kmsKey': kmsKey};
   }
 
-  factory EncryptionConfigResponseMetastoreV1alpha.fromMap(Map<String, dynamic> map) {
-    return EncryptionConfigResponseMetastoreV1alpha(
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString));
   }
 }

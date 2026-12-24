@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'workbook_template_args.dart';
 import 'workbook_template_gallery_response.dart';
@@ -447,24 +448,37 @@ import 'workbook_template_localized_gallery_response.dart';
 class WorkbookTemplate extends pulumi.CustomResource {
   /// Information about the author of the workbook template.
   late final pulumi.Output<String?> author;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Workbook galleries supported by the template.
   late final pulumi.Output<List<WorkbookTemplateGalleryResponse>> galleries;
+
   /// Key value pair of localized gallery. Each key is the locale code of languages supported by the Azure portal.
-  late final pulumi.Output<Map<String, List<WorkbookTemplateLocalizedGalleryResponse>>?> localized;
+  late final pulumi.Output<
+    Map<String, List<WorkbookTemplateLocalizedGalleryResponse>>?
+  >
+  localized;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Priority of the template. Determines which template to open when a workbook gallery is opened in viewer mode.
   late final pulumi.Output<int?> priority;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Valid JSON object containing workbook template payload.
   late final pulumi.Output<dynamic> templateData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -477,20 +491,54 @@ class WorkbookTemplate extends pulumi.CustomResource {
     WorkbookTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:applicationinsights:WorkbookTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:applicationinsights:WorkbookTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     author = registerOutput<String?>('author');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    galleries = registerOutput<List<WorkbookTemplateGalleryResponse>>('galleries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkbookTemplateGalleryResponse>(guardedValue, (value) => WorkbookTemplateGalleryResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    localized = registerOutput<Map<String, List<WorkbookTemplateLocalizedGalleryResponse>>?>('localized', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<WorkbookTemplateLocalizedGalleryResponse>>(guardedValue, (value) => pulumi.Input.decodeList<WorkbookTemplateLocalizedGalleryResponse>(value, (value) => WorkbookTemplateLocalizedGalleryResponse.fromMap((value as Map).cast<String, dynamic>()))); });
+    galleries = registerOutput<List<WorkbookTemplateGalleryResponse>>(
+      'galleries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkbookTemplateGalleryResponse.fromMap,
+        ),
+      ),
+    );
+    localized =
+        registerOutput<
+          Map<String, List<WorkbookTemplateLocalizedGalleryResponse>>?
+        >(
+          'localized',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeMap(
+              value,
+              (value) => pulumi.decodeObjectList(
+                value,
+                WorkbookTemplateLocalizedGalleryResponse.fromMap,
+              ),
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int?>('priority');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateData = registerOutput<dynamic>('templateData');
     type = registerOutput<String>('type');
   }
@@ -506,13 +554,47 @@ class WorkbookTemplate extends pulumi.CustomResource {
       ) {
     author = registerOutput<String?>('author');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    galleries = registerOutput<List<WorkbookTemplateGalleryResponse>>('galleries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkbookTemplateGalleryResponse>(guardedValue, (value) => WorkbookTemplateGalleryResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    localized = registerOutput<Map<String, List<WorkbookTemplateLocalizedGalleryResponse>>?>('localized', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<WorkbookTemplateLocalizedGalleryResponse>>(guardedValue, (value) => pulumi.Input.decodeList<WorkbookTemplateLocalizedGalleryResponse>(value, (value) => WorkbookTemplateLocalizedGalleryResponse.fromMap((value as Map).cast<String, dynamic>()))); });
+    galleries = registerOutput<List<WorkbookTemplateGalleryResponse>>(
+      'galleries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkbookTemplateGalleryResponse.fromMap,
+        ),
+      ),
+    );
+    localized =
+        registerOutput<
+          Map<String, List<WorkbookTemplateLocalizedGalleryResponse>>?
+        >(
+          'localized',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeMap(
+              value,
+              (value) => pulumi.decodeObjectList(
+                value,
+                WorkbookTemplateLocalizedGalleryResponse.fromMap,
+              ),
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int?>('priority');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     templateData = registerOutput<dynamic>('templateData');
     type = registerOutput<String>('type');
   }

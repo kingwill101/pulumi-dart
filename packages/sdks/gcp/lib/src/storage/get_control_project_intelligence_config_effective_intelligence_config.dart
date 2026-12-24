@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig {
+class const GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig({
   /// The 'StorageIntelligence' edition that is applicable for the resource.
-  final pulumi.Input<String> effectiveEdition;
+  required final pulumi.Input<String> effectiveEdition,
+
   /// The Intelligence config resource that is applied for the target resource.
-  final pulumi.Input<String> intelligenceConfig;
-
-  /// Creates a new [GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig].
-  /// [effectiveEdition] The 'StorageIntelligence' edition that is applicable for the resource.
-  /// [intelligenceConfig] The Intelligence config resource that is applied for the target resource.
-  const GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig({
-    required this.effectiveEdition,
-    required this.intelligenceConfig,
-  });
-
+  required final pulumi.Input<String> intelligenceConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'effectiveEdition': effectiveEdition,
@@ -23,10 +16,16 @@ class GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig {
     };
   }
 
-  factory GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig.fromMap(Map<String, dynamic> map) {
-    return GetControlProjectIntelligenceConfigEffectiveIntelligenceConfig(
-      effectiveEdition: pulumi.Input.fromValue(map['effectiveEdition'] as String),
-      intelligenceConfig: pulumi.Input.fromValue(map['intelligenceConfig'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effectiveEdition: pulumi.decodeInput(
+        map['effectiveEdition'],
+        pulumi.decodeString,
+      ),
+      intelligenceConfig: pulumi.decodeInput(
+        map['intelligenceConfig'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

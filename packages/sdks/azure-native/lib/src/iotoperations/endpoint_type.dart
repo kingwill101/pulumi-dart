@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Endpoint Type.
-enum EndpointType implements pulumi.PulumiEnum<String> {
+enum EndpointType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dataExplorer("DataExplorer"),
   dataLakeStorage("DataLakeStorage"),
   fabricOneLake("FabricOneLake"),
@@ -9,16 +10,13 @@ enum EndpointType implements pulumi.PulumiEnum<String> {
   localStorage("LocalStorage"),
   mqtt("Mqtt");
 
-  const EndpointType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointType fromValue(String value) {
-    for (final item in EndpointType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointType value: $value');
-  }
+  static EndpointType fromValue(String value) => switch (value) {
+    "DataExplorer" => .dataExplorer,
+    "DataLakeStorage" => .dataLakeStorage,
+    "FabricOneLake" => .fabricOneLake,
+    "Kafka" => .kafka,
+    "LocalStorage" => .localStorage,
+    "Mqtt" => .mqtt,
+    _ => throw ArgumentError('Unknown EndpointType value: $value'),
+  };
 }

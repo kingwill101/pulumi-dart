@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_service_response.dart';
 import 'notification_setting_response.dart';
 
@@ -8,41 +9,58 @@ import 'notification_setting_response.dart';
 class PipelineJobResponse {
   /// ARM resource ID of the component resource.
   final pulumi.Input<String?>? componentId;
+
   /// ARM resource ID of the compute resource.
   final pulumi.Input<String?>? computeId;
+
   /// The asset description text.
   final pulumi.Input<String?>? description;
+
   /// Display name of job.
   final pulumi.Input<String?>? displayName;
+
   /// The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment.
   final pulumi.Input<String?>? experimentName;
+
   /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
   /// Defaults to AmlToken if null.
   final pulumi.Input<dynamic>? identity;
+
   /// Inputs for the pipeline job.
   final pulumi.Input<Map<String, dynamic>?>? inputs;
+
   /// Is the asset archived?
   final pulumi.Input<bool?>? isArchived;
+
   /// Enum to determine the type of job.
   /// Expected value is 'Pipeline'.
   final pulumi.Input<String> jobType;
+
   /// Jobs construct the Pipeline Job.
   final pulumi.Input<Map<String, dynamic>?>? jobs;
+
   /// Notification setting for the job
   final pulumi.Input<NotificationSettingResponse?>? notificationSetting;
+
   /// Outputs for the pipeline job
   final pulumi.Input<Map<String, dynamic>?>? outputs;
+
   /// The asset property dictionary.
   final pulumi.Input<Map<String, String>?>? properties;
+
   /// List of JobEndpoints.
   /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
   final pulumi.Input<Map<String, JobServiceResponse>?>? services;
+
   /// Pipeline settings, for things like ContinueRunOnStepFailure etc.
   final pulumi.Input<dynamic>? settings;
+
   /// ARM resource ID of source job.
   final pulumi.Input<String?>? sourceJobId;
+
   /// Status of the job.
   final pulumi.Input<String> status;
+
   /// Tag dictionary. Tags can be added, removed, and updated.
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -65,7 +83,7 @@ class PipelineJobResponse {
   /// [sourceJobId] ARM resource ID of source job.
   /// [status] Status of the job.
   /// [tags] Tag dictionary. Tags can be added, removed, and updated.
-  PipelineJobResponse({
+  new({
     this.componentId,
     this.computeId,
     this.description,
@@ -84,7 +102,8 @@ class PipelineJobResponse {
     this.sourceJobId,
     required this.status,
     this.tags,
-  }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'), isArchived = isArchived ?? pulumi.Input.fromValue(false);
+  }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
+       isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -98,10 +117,25 @@ class PipelineJobResponse {
       'isArchived': ?isArchived,
       'jobType': jobType,
       'jobs': ?jobs,
-      'notificationSetting': ?pulumi.Input.mapOptionalInputValue<NotificationSettingResponse, Map<String, dynamic>>(notificationSetting, (value) => value.toMap()),
+      'notificationSetting':
+          ?pulumi.Input.mapOptionalInputValue<
+            NotificationSettingResponse,
+            Map<String, dynamic>
+          >(notificationSetting, (value) => value.toMap()),
       'outputs': ?outputs,
       'properties': ?properties,
-      'services': ?pulumi.Input.mapOptionalInputValue<Map<String, JobServiceResponse>, Map<String, Map<String, dynamic>>>(services, (value) => pulumi.Input.encodeMapValues<JobServiceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'services':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, JobServiceResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            services,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  JobServiceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'settings': ?settings,
       'sourceJobId': ?sourceJobId,
       'status': status,
@@ -109,26 +143,68 @@ class PipelineJobResponse {
     };
   }
 
-  factory PipelineJobResponse.fromMap(Map<String, dynamic> map) {
-    return PipelineJobResponse(
-      componentId: (() { final guardedValue = map['componentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      computeId: (() { final guardedValue = map['computeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      experimentName: (() { final guardedValue = map['experimentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      inputs: (() { final guardedValue = map['inputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      isArchived: (() { final guardedValue = map['isArchived']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      jobType: pulumi.Input.fromValue(map['jobType'] as String),
-      jobs: (() { final guardedValue = map['jobs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      notificationSetting: (() { final guardedValue = map['notificationSetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NotificationSettingResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      outputs: (() { final guardedValue = map['outputs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      services: (() { final guardedValue = map['services']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<JobServiceResponse>(guardedValue, (value) => JobServiceResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceJobId: (() { final guardedValue = map['sourceJobId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentId: pulumi.decodeOptionalInput(
+        map['componentId'],
+        pulumi.decodeString,
+      ),
+      computeId: pulumi.decodeOptionalInput(
+        map['computeId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      experimentName: pulumi.decodeOptionalInput(
+        map['experimentName'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeOptionalInput(map['identity'], (value) => value),
+      inputs: pulumi.decodeOptionalInput(
+        map['inputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      isArchived: pulumi.decodeOptionalInput(
+        map['isArchived'],
+        pulumi.decodeBool,
+      ),
+      jobType: pulumi.decodeInput(map['jobType'], pulumi.decodeString),
+      jobs: pulumi.decodeOptionalInput(
+        map['jobs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      notificationSetting: pulumi.decodeOptionalObjectInput(
+        map['notificationSetting'],
+        NotificationSettingResponse.fromMap,
+      ),
+      outputs: pulumi.decodeOptionalInput(
+        map['outputs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      services: pulumi.decodeOptionalInput(
+        map['services'],
+        (value) => pulumi.decodeObjectMap(value, JobServiceResponse.fromMap),
+      ),
+      settings: pulumi.decodeOptionalInput(map['settings'], (value) => value),
+      sourceJobId: pulumi.decodeOptionalInput(
+        map['sourceJobId'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

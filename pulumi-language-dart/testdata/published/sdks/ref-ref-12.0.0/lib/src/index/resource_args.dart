@@ -7,24 +7,18 @@ import 'data.dart';
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_index_resource_args_doc}
-class ResourceArgs {
-  final pulumi.Input<Data> data;
-
-  /// Creates a new [ResourceArgs].
-  /// [data] Required.
-  const ResourceArgs({
-    required this.data,
-  });
-
+class const ResourceArgs({
+  required final pulumi.Input<Data> data,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'data': pulumi.Input.mapInputValue<Data, Map<String, dynamic>>(data, (value) => value.toMap()),
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      data: pulumi.Input.fromValue(Data.fromMap((map['data']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeObjectInput(map['data'], Data.fromMap),
     );
   }
 }

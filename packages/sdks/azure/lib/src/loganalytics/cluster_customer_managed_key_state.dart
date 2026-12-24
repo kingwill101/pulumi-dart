@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ClusterCustomerManagedKey resources.
-class ClusterCustomerManagedKeyState {
+class const ClusterCustomerManagedKeyState({
   /// The ID of the Key Vault Key to use for encryption.
-  final pulumi.Input<String?>? keyVaultKeyId;
+  final pulumi.Input<String?>? keyVaultKeyId,
+
   /// The ID of the Log Analytics Cluster. Changing this forces a new Log Analytics Cluster Customer Managed Key to be created.
-  final pulumi.Input<String?>? logAnalyticsClusterId;
-
-  /// Creates a new [ClusterCustomerManagedKeyState].
-  /// [keyVaultKeyId] The ID of the Key Vault Key to use for encryption.
-  /// [logAnalyticsClusterId] The ID of the Log Analytics Cluster. Changing this forces a new Log Analytics Cluster Customer Managed Key to be created.
-  const ClusterCustomerManagedKeyState({
-    this.keyVaultKeyId,
-    this.logAnalyticsClusterId,
-  });
-
+  final pulumi.Input<String?>? logAnalyticsClusterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultKeyId': ?keyVaultKeyId,
@@ -24,10 +17,16 @@ class ClusterCustomerManagedKeyState {
     };
   }
 
-  factory ClusterCustomerManagedKeyState.fromMap(Map<String, dynamic> map) {
-    return ClusterCustomerManagedKeyState(
-      keyVaultKeyId: (() { final guardedValue = map['keyVaultKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logAnalyticsClusterId: (() { final guardedValue = map['logAnalyticsClusterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultKeyId: pulumi.decodeOptionalInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      logAnalyticsClusterId: pulumi.decodeOptionalInput(
+        map['logAnalyticsClusterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

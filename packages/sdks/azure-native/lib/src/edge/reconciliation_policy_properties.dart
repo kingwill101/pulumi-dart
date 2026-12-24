@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a ReconciliationPolicy
-class ReconciliationPolicyProperties {
+class const ReconciliationPolicyProperties({
   /// Policy interval
-  final pulumi.Input<String> interval;
+  required final pulumi.Input<String> interval,
+
   /// The state of the ReconciliationPolicy
-  final pulumi.Input<dynamic> state;
-
-  /// Creates a new [ReconciliationPolicyProperties].
-  /// [interval] Policy interval
-  /// [state] The state of the ReconciliationPolicy
-  const ReconciliationPolicyProperties({
-    required this.interval,
-    required this.state,
-  });
-
+  required final pulumi.Input<dynamic> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'interval': interval,
-      'state': state,
-    };
+    return <String, dynamic>{'interval': interval, 'state': state};
   }
 
-  factory ReconciliationPolicyProperties.fromMap(Map<String, dynamic> map) {
-    return ReconciliationPolicyProperties(
-      interval: pulumi.Input.fromValue(map['interval'] as String),
-      state: pulumi.Input.fromValue(map['state']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], (value) => value),
     );
   }
 }

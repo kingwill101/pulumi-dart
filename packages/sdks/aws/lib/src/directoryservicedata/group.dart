@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_args.dart';
 import 'group_state.dart';
 
@@ -158,20 +159,26 @@ import 'group_state.dart';
 class Group extends pulumi.CustomResource {
   /// ID of the Directory that's associated with the group.
   late final pulumi.Output<String> directoryId;
+
   /// Distinguished name of the group.
   late final pulumi.Output<String> distinguishedName;
+
   /// Scope of the AD group. Valid values are `DomainLocal`, `Global`, `Universal`, and `BuiltinLocal`. If omitted, the value is read from AWS. See [AD group scopes](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#group-scope) for scope restrictions.
   late final pulumi.Output<String> groupScope;
+
   /// Type of the AD group. Valid values are `Distribution` and `Security`. If omitted, the value is read from AWS. See [AD group types](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#how-active-directory-security-groups-work).
   late final pulumi.Output<String> groupType;
+
   /// Region where the group is managed. Defaults to the provider region.
   ///
   /// &gt; **Note:** Changes to `groupScope` and `groupType` in the same apply are sent to AWS as separate requests, with the scope updated first.
   late final pulumi.Output<String> region;
+
   /// SAM account name of the group. Must be between 1 and 64 characters and must not contain any of the following characters: `: ; | = + " * ? &lt; &gt; / \ , [ ] @`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> samAccountName;
+
   /// Unique Security identifier (SID) of the group.
   late final pulumi.Output<String> sid;
 
@@ -179,16 +186,13 @@ class Group extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Group]. {@macro pulumi_directoryservicedata_group_group_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Group(
-    String name, {
-    GroupArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:directoryservicedata/group:Group',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Group(String name, {GroupArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:directoryservicedata/group:Group',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     directoryId = registerOutput<String>('directoryId');
     distinguishedName = registerOutput<String>('distinguishedName');
     groupScope = registerOutput<String>('groupScope');
@@ -217,11 +221,11 @@ class Group extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:directoryservicedata/group:Group',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:directoryservicedata/group:Group',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     directoryId = registerOutput<String>('directoryId');
     distinguishedName = registerOutput<String>('distinguishedName');
     groupScope = registerOutput<String>('groupScope');

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the parameters for the request header action.
-class HeaderActionParameters {
+class const HeaderActionParameters({
   /// Action to perform
-  final pulumi.Input<dynamic> headerAction;
+  required final pulumi.Input<dynamic> headerAction,
+
   /// Name of the header to modify
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// Expected value is 'DeliveryRuleHeaderActionParameters'.
-  final pulumi.Input<String> typeName;
+  required final pulumi.Input<String> typeName,
+
   /// Value for the specified action
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [HeaderActionParameters].
-  /// [headerAction] Action to perform
-  /// [headerName] Name of the header to modify
-  /// [typeName] Expected value is 'DeliveryRuleHeaderActionParameters'.
-  /// [value] Value for the specified action
-  const HeaderActionParameters({
-    required this.headerAction,
-    required this.headerName,
-    required this.typeName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerAction': headerAction,
@@ -34,12 +25,12 @@ class HeaderActionParameters {
     };
   }
 
-  factory HeaderActionParameters.fromMap(Map<String, dynamic> map) {
-    return HeaderActionParameters(
-      headerAction: pulumi.Input.fromValue(map['headerAction']),
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerAction: pulumi.decodeInput(map['headerAction'], (value) => value),
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

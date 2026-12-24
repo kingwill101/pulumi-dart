@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RecordGeoproximityRoutingPolicyCoordinate {
-  final pulumi.Input<String> latitude;
-  final pulumi.Input<String> longitude;
-
-  /// Creates a new [RecordGeoproximityRoutingPolicyCoordinate].
-  /// [latitude] Required.
-  /// [longitude] Required.
-  const RecordGeoproximityRoutingPolicyCoordinate({
-    required this.latitude,
-    required this.longitude,
-  });
-
+class const RecordGeoproximityRoutingPolicyCoordinate({
+  required final pulumi.Input<String> latitude,
+  required final pulumi.Input<String> longitude,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'latitude': latitude,
-      'longitude': longitude,
-    };
+    return <String, dynamic>{'latitude': latitude, 'longitude': longitude};
   }
 
-  factory RecordGeoproximityRoutingPolicyCoordinate.fromMap(Map<String, dynamic> map) {
-    return RecordGeoproximityRoutingPolicyCoordinate(
-      latitude: pulumi.Input.fromValue(map['latitude'] as String),
-      longitude: pulumi.Input.fromValue(map['longitude'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      latitude: pulumi.decodeInput(map['latitude'], pulumi.decodeString),
+      longitude: pulumi.decodeInput(map['longitude'], pulumi.decodeString),
     );
   }
 }

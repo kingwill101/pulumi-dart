@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getThesaurus.
 /// {@endtemplate}
 /// {@macro pulumi_kendra_get_thesaurus_get_thesaurus_args_doc}
-class GetThesaurusArgs {
+class const GetThesaurusArgs({
   /// Identifier of the index that contains the Thesaurus.
-  final pulumi.Input<String> indexId;
+  required final pulumi.Input<String> indexId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Metadata that helps organize the Thesaurus you create.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Identifier of the Thesaurus.
-  final pulumi.Input<String> thesaurusId;
-
-  /// Creates a new [GetThesaurusArgs].
-  /// [indexId] Identifier of the index that contains the Thesaurus.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Metadata that helps organize the Thesaurus you create.
-  /// [thesaurusId] Identifier of the Thesaurus.
-  const GetThesaurusArgs({
-    required this.indexId,
-    this.region,
-    this.tags,
-    required this.thesaurusId,
-  });
-
+  required final pulumi.Input<String> thesaurusId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'indexId': indexId,
@@ -37,12 +28,15 @@ class GetThesaurusArgs {
     };
   }
 
-  factory GetThesaurusArgs.fromMap(Map<String, dynamic> map) {
-    return GetThesaurusArgs(
-      indexId: pulumi.Input.fromValue(map['indexId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      thesaurusId: pulumi.Input.fromValue(map['thesaurusId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexId: pulumi.decodeInput(map['indexId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      thesaurusId: pulumi.decodeInput(map['thesaurusId'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_approval_configuration.dart';
 import 'registry_args.dart';
 import 'registry_auto_detection_configuration.dart';
@@ -746,27 +747,41 @@ import 'registry_timeouts.dart';
 /// ```
 class Registry extends pulumi.CustomResource {
   /// Approval configuration for registry records. See below.
-  late final pulumi.Output<RegistryApprovalConfiguration?> approvalConfiguration;
+  late final pulumi.Output<RegistryApprovalConfiguration?>
+  approvalConfiguration;
+
   /// Auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. See below.
-  late final pulumi.Output<RegistryAutoDetectionConfiguration?> autoDetectionConfiguration;
+  late final pulumi.Output<RegistryAutoDetectionConfiguration?>
+  autoDetectionConfiguration;
+
   /// Description of the registry. Maximum length of 4096 characters.
   late final pulumi.Output<String?> description;
+
   /// Discovery configuration for the registry. See below.
-  late final pulumi.Output<RegistryDiscoveryConfiguration> discoveryConfiguration;
+  late final pulumi.Output<RegistryDiscoveryConfiguration>
+  discoveryConfiguration;
+
   /// Server-side encryption configuration for the registry. See below.
-  late final pulumi.Output<RegistryEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<RegistryEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Name of the registry. Must start with a letter or digit. Valid characters are a-z, A-Z, 0-9, _ (underscore), - (hyphen), . (dot), and / (forward slash). The name can have up to 64 characters.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the registry.
   late final pulumi.Output<String> registryArn;
+
   /// Unique identifier of the registry.
   late final pulumi.Output<String> registryId;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<RegistryTimeouts?> timeouts;
@@ -780,23 +795,64 @@ class Registry extends pulumi.CustomResource {
     RegistryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:agentregistry/registry:Registry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    approvalConfiguration = registerOutput<RegistryApprovalConfiguration?>('approvalConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryApprovalConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoDetectionConfiguration = registerOutput<RegistryAutoDetectionConfiguration?>('autoDetectionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryAutoDetectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:agentregistry/registry:Registry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    approvalConfiguration = registerOutput<RegistryApprovalConfiguration?>(
+      'approvalConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryApprovalConfiguration.fromMap,
+      ),
+    );
+    autoDetectionConfiguration =
+        registerOutput<RegistryAutoDetectionConfiguration?>(
+          'autoDetectionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegistryAutoDetectionConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    discoveryConfiguration = registerOutput<RegistryDiscoveryConfiguration>('discoveryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryDiscoveryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionConfiguration = registerOutput<RegistryEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    discoveryConfiguration = registerOutput<RegistryDiscoveryConfiguration>(
+      'discoveryConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryDiscoveryConfiguration.fromMap,
+      ),
+    );
+    encryptionConfiguration = registerOutput<RegistryEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryEncryptionConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryArn = registerOutput<String>('registryArn');
     registryId = registerOutput<String>('registryId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RegistryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RegistryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Registry] resource's state with the given [name] and [id].
@@ -818,23 +874,64 @@ class Registry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:agentregistry/registry:Registry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    approvalConfiguration = registerOutput<RegistryApprovalConfiguration?>('approvalConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryApprovalConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoDetectionConfiguration = registerOutput<RegistryAutoDetectionConfiguration?>('autoDetectionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryAutoDetectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:agentregistry/registry:Registry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    approvalConfiguration = registerOutput<RegistryApprovalConfiguration?>(
+      'approvalConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryApprovalConfiguration.fromMap,
+      ),
+    );
+    autoDetectionConfiguration =
+        registerOutput<RegistryAutoDetectionConfiguration?>(
+          'autoDetectionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegistryAutoDetectionConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    discoveryConfiguration = registerOutput<RegistryDiscoveryConfiguration>('discoveryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryDiscoveryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionConfiguration = registerOutput<RegistryEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    discoveryConfiguration = registerOutput<RegistryDiscoveryConfiguration>(
+      'discoveryConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryDiscoveryConfiguration.fromMap,
+      ),
+    );
+    encryptionConfiguration = registerOutput<RegistryEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryEncryptionConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryArn = registerOutput<String>('registryArn');
     registryId = registerOutput<String>('registryId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RegistryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RegistryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Registry] resource.
@@ -846,17 +943,58 @@ class Registry extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    approvalConfiguration = registerOutput<RegistryApprovalConfiguration?>('approvalConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryApprovalConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    autoDetectionConfiguration = registerOutput<RegistryAutoDetectionConfiguration?>('autoDetectionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryAutoDetectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalConfiguration = registerOutput<RegistryApprovalConfiguration?>(
+      'approvalConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryApprovalConfiguration.fromMap,
+      ),
+    );
+    autoDetectionConfiguration =
+        registerOutput<RegistryAutoDetectionConfiguration?>(
+          'autoDetectionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegistryAutoDetectionConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
-    discoveryConfiguration = registerOutput<RegistryDiscoveryConfiguration>('discoveryConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryDiscoveryConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionConfiguration = registerOutput<RegistryEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    discoveryConfiguration = registerOutput<RegistryDiscoveryConfiguration>(
+      'discoveryConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryDiscoveryConfiguration.fromMap,
+      ),
+    );
+    encryptionConfiguration = registerOutput<RegistryEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryEncryptionConfiguration.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     registryArn = registerOutput<String>('registryArn');
     registryId = registerOutput<String>('registryId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RegistryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RegistryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTimeouts.fromMap),
+    );
   }
 }

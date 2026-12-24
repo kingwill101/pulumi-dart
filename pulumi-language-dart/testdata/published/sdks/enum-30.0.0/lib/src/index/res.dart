@@ -21,8 +21,8 @@ class Res extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '30.0.0').merge(options),
         ) {
-    intEnum = registerOutput<IntEnum?>('intEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntEnum.fromValue(guardedValue as int); });
-    stringEnum = registerOutput<StringEnum?>('stringEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StringEnum.fromValue(guardedValue as String); });
+    intEnum = registerOutput<IntEnum?>('intEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, IntEnum.fromValue));
+    stringEnum = registerOutput<StringEnum?>('stringEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, StringEnum.fromValue));
   }
 
   /// Creates a typed reference to an existing [Res] resource.
@@ -34,7 +34,7 @@ class Res extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    intEnum = registerOutput<IntEnum?>('intEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntEnum.fromValue(guardedValue as int); });
-    stringEnum = registerOutput<StringEnum?>('stringEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StringEnum.fromValue(guardedValue as String); });
+    intEnum = registerOutput<IntEnum?>('intEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, IntEnum.fromValue));
+    stringEnum = registerOutput<StringEnum?>('stringEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, StringEnum.fromValue));
   }
 }

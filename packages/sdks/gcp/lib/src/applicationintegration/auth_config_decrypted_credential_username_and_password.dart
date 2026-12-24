@@ -2,33 +2,29 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthConfigDecryptedCredentialUsernameAndPassword {
+class const AuthConfigDecryptedCredentialUsernameAndPassword({
   /// Password to be used.
   ///
   /// &lt;a name="nestedDecryptedCredentialOauth2AuthorizationCode"&gt;&lt;/a&gt;The `oauth2AuthorizationCode` block supports:
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Username to be used.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [AuthConfigDecryptedCredentialUsernameAndPassword].
-  /// [password] Password to be used.
-  /// [username] Username to be used.
-  const AuthConfigDecryptedCredentialUsernameAndPassword({
-    this.password,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': ?password,
-      'username': ?username,
-    };
+    return <String, dynamic>{'password': ?password, 'username': ?username};
   }
 
-  factory AuthConfigDecryptedCredentialUsernameAndPassword.fromMap(Map<String, dynamic> map) {
-    return AuthConfigDecryptedCredentialUsernameAndPassword(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

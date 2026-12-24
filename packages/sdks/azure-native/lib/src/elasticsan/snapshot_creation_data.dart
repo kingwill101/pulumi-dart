@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data used when creating a volume snapshot.
-class SnapshotCreationData {
+class const SnapshotCreationData({
   /// Fully qualified resource ID of the volume. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}"
-  final pulumi.Input<String> sourceId;
-
-  /// Creates a new [SnapshotCreationData].
-  /// [sourceId] Fully qualified resource ID of the volume. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}"
-  const SnapshotCreationData({
-    required this.sourceId,
-  });
-
+  required final pulumi.Input<String> sourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceId': sourceId,
-    };
+    return <String, dynamic>{'sourceId': sourceId};
   }
 
-  factory SnapshotCreationData.fromMap(Map<String, dynamic> map) {
-    return SnapshotCreationData(
-      sourceId: pulumi.Input.fromValue(map['sourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceId: pulumi.decodeInput(map['sourceId'], pulumi.decodeString),
     );
   }
 }

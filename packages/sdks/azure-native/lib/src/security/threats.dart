@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Threats impact of the assessment
-enum Threats implements pulumi.PulumiEnum<String> {
+enum Threats(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAccountBreach("accountBreach"),
   valueDataExfiltration("dataExfiltration"),
   valueDataSpillage("dataSpillage"),
@@ -11,16 +12,15 @@ enum Threats implements pulumi.PulumiEnum<String> {
   valueMissingCoverage("missingCoverage"),
   valueDenialOfService("denialOfService");
 
-  const Threats(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Threats fromValue(String value) {
-    for (final item in Threats.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Threats value: $value');
-  }
+  static Threats fromValue(String value) => switch (value) {
+    "accountBreach" => .valueAccountBreach,
+    "dataExfiltration" => .valueDataExfiltration,
+    "dataSpillage" => .valueDataSpillage,
+    "maliciousInsider" => .valueMaliciousInsider,
+    "elevationOfPrivilege" => .valueElevationOfPrivilege,
+    "threatResistance" => .valueThreatResistance,
+    "missingCoverage" => .valueMissingCoverage,
+    "denialOfService" => .valueDenialOfService,
+    _ => throw ArgumentError('Unknown Threats value: $value'),
+  };
 }

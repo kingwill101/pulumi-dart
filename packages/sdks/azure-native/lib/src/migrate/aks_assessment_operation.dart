@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aks_assessment_operation_args.dart';
 import 'aksassessment_details_response.dart';
 import 'aksassessment_settings_response.dart';
@@ -315,20 +316,28 @@ import 'system_data_response.dart';
 class AksAssessmentOperation extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets AKS Assessment Details.
   late final pulumi.Output<AKSAssessmentDetailsResponse> details;
+
   /// If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.
   late final pulumi.Output<String> eTag;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets the provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// Gets or sets scope parameters to identify inventory items for assessment.
   late final pulumi.Output<AssessmentScopeParametersResponse?> scope;
+
   /// Gets or sets AKS Assessment Settings.
   late final pulumi.Output<AKSAssessmentSettingsResponse> settings;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -341,19 +350,41 @@ class AksAssessmentOperation extends pulumi.CustomResource {
     AksAssessmentOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:migrate:AksAssessmentOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:migrate:AksAssessmentOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    details = registerOutput<AKSAssessmentDetailsResponse>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AKSAssessmentDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<AKSAssessmentDetailsResponse>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AKSAssessmentDetailsResponse.fromMap,
+      ),
+    );
     eTag = registerOutput<String>('eTag');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    scope = registerOutput<AssessmentScopeParametersResponse?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentScopeParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    settings = registerOutput<AKSAssessmentSettingsResponse>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AKSAssessmentSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<AssessmentScopeParametersResponse?>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssessmentScopeParametersResponse.fromMap,
+      ),
+    );
+    settings = registerOutput<AKSAssessmentSettingsResponse>(
+      'settings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AKSAssessmentSettingsResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -367,13 +398,35 @@ class AksAssessmentOperation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    details = registerOutput<AKSAssessmentDetailsResponse>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AKSAssessmentDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<AKSAssessmentDetailsResponse>(
+      'details',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AKSAssessmentDetailsResponse.fromMap,
+      ),
+    );
     eTag = registerOutput<String>('eTag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    scope = registerOutput<AssessmentScopeParametersResponse?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentScopeParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    settings = registerOutput<AKSAssessmentSettingsResponse>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AKSAssessmentSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<AssessmentScopeParametersResponse?>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssessmentScopeParametersResponse.fromMap,
+      ),
+    );
+    settings = registerOutput<AKSAssessmentSettingsResponse>(
+      'settings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AKSAssessmentSettingsResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

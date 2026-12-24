@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'import_data_file_args.dart';
 import 'import_data_file_state.dart';
 import 'import_data_file_upload_file_info.dart';
@@ -258,6 +259,7 @@ import 'import_data_file_upload_file_info.dart';
 class ImportDataFile extends pulumi.CustomResource {
   /// The timestamp when the file was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -265,8 +267,10 @@ class ImportDataFile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-friendly display name. Maximum length is 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Possible values:
   /// IMPORT_JOB_FORMAT_RVTOOLS_XLSX
   /// IMPORT_JOB_FORMAT_RVTOOLS_CSV
@@ -275,22 +279,29 @@ class ImportDataFile extends pulumi.CustomResource {
   /// IMPORT_JOB_FORMAT_STRATOZONE_CSV
   /// IMPORT_JOB_FORMAT_DATABASE_ZIP
   late final pulumi.Output<String> format;
+
   /// The ID of the new data file.
   late final pulumi.Output<String> importDataFileId;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> importJob;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The name of the file.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The state of the import data file.
   /// Possible values:
   /// CREATING
   /// ACTIVE
   late final pulumi.Output<String> state;
+
   /// A resource that contains a URI to which a data file can be uploaded.
   /// Structure is documented below.
   late final pulumi.Output<List<ImportDataFileUploadFileInfo>> uploadFileInfos;
@@ -304,11 +315,11 @@ class ImportDataFile extends pulumi.CustomResource {
     ImportDataFileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/importDataFile:ImportDataFile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:migrationcenter/importDataFile:ImportDataFile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
@@ -319,7 +330,16 @@ class ImportDataFile extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    uploadFileInfos = registerOutput<List<ImportDataFileUploadFileInfo>>('uploadFileInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportDataFileUploadFileInfo>(guardedValue, (value) => ImportDataFileUploadFileInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    uploadFileInfos = registerOutput<List<ImportDataFileUploadFileInfo>>(
+      'uploadFileInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ImportDataFileUploadFileInfo.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [ImportDataFile] resource's state with the given [name] and [id].
@@ -341,11 +361,11 @@ class ImportDataFile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/importDataFile:ImportDataFile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/importDataFile:ImportDataFile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
@@ -356,7 +376,16 @@ class ImportDataFile extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
-    uploadFileInfos = registerOutput<List<ImportDataFileUploadFileInfo>>('uploadFileInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportDataFileUploadFileInfo>(guardedValue, (value) => ImportDataFileUploadFileInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    uploadFileInfos = registerOutput<List<ImportDataFileUploadFileInfo>>(
+      'uploadFileInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ImportDataFileUploadFileInfo.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ImportDataFile] resource.
@@ -375,9 +404,18 @@ class ImportDataFile extends pulumi.CustomResource {
     importDataFileId = registerOutput<String>('importDataFileId');
     importJob = registerOutput<String>('importJob');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    uploadFileInfos = registerOutput<List<ImportDataFileUploadFileInfo>>('uploadFileInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImportDataFileUploadFileInfo>(guardedValue, (value) => ImportDataFileUploadFileInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    uploadFileInfos = registerOutput<List<ImportDataFileUploadFileInfo>>(
+      'uploadFileInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ImportDataFileUploadFileInfo.fromMap,
+        ),
+      ),
+    );
   }
 }

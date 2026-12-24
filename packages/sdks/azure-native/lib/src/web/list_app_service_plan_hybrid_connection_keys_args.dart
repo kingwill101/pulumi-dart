@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAppServicePlanHybridConnectionKeys.
 /// {@endtemplate}
 /// {@macro pulumi_web_list_app_service_plan_hybrid_connection_keys_args_doc}
-class ListAppServicePlanHybridConnectionKeysArgs {
+class const ListAppServicePlanHybridConnectionKeysArgs({
   /// Name of the App Service plan.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Name of the Service Bus namespace.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the Service Bus relay.
-  final pulumi.Input<String> relayName;
+  required final pulumi.Input<String> relayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListAppServicePlanHybridConnectionKeysArgs].
-  /// [name] Name of the App Service plan.
-  /// [namespaceName] Name of the Service Bus namespace.
-  /// [relayName] Name of the Service Bus relay.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListAppServicePlanHybridConnectionKeysArgs({
-    required this.name,
-    required this.namespaceName,
-    required this.relayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,18 @@ class ListAppServicePlanHybridConnectionKeysArgs {
     };
   }
 
-  factory ListAppServicePlanHybridConnectionKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListAppServicePlanHybridConnectionKeysArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      relayName: pulumi.Input.fromValue(map['relayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      relayName: pulumi.decodeInput(map['relayName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

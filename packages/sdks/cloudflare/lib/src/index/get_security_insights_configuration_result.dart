@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSecurityInsightsConfiguration.
-class GetSecurityInsightsConfigurationResult {
+class const GetSecurityInsightsConfigurationResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// Whether on-demand and scheduled scans are enabled for the account.
-  final bool? scansEnabled;
-
-  /// Creates a new [GetSecurityInsightsConfigurationResult].
-  /// [accountId] Identifier.
-  /// [id] Identifier.
-  /// [scansEnabled] Whether on-demand and scheduled scans are enabled for the account.
-  const GetSecurityInsightsConfigurationResult({
-    this.accountId,
-    this.id,
-    this.scansEnabled,
-  });
-
+  final bool? scansEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -28,11 +21,14 @@ class GetSecurityInsightsConfigurationResult {
     };
   }
 
-  factory GetSecurityInsightsConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetSecurityInsightsConfigurationResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scansEnabled: (() { final guardedValue = map['scansEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      scansEnabled: pulumi.decodeOptional(
+        map['scansEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

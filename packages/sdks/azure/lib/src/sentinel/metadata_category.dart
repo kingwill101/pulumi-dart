@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetadataCategory {
+class const MetadataCategory({
   /// Specifies a list of domains for the solution content item.
-  final pulumi.Input<List<String>?>? domains;
+  final pulumi.Input<List<String>?>? domains,
+
   /// Specifies a list of industry verticals for the solution content item.
-  final pulumi.Input<List<String>?>? verticals;
-
-  /// Creates a new [MetadataCategory].
-  /// [domains] Specifies a list of domains for the solution content item.
-  /// [verticals] Specifies a list of industry verticals for the solution content item.
-  const MetadataCategory({
-    this.domains,
-    this.verticals,
-  });
-
+  final pulumi.Input<List<String>?>? verticals,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domains': ?domains,
-      'verticals': ?verticals,
-    };
+    return <String, dynamic>{'domains': ?domains, 'verticals': ?verticals};
   }
 
-  factory MetadataCategory.fromMap(Map<String, dynamic> map) {
-    return MetadataCategory(
-      domains: (() { final guardedValue = map['domains']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      verticals: (() { final guardedValue = map['verticals']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domains: pulumi.decodeOptionalInput(
+        map['domains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      verticals: pulumi.decodeOptionalInput(
+        map['verticals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

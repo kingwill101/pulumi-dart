@@ -2,37 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BotManagementAiAgents {
+class const BotManagementAiAgents({
   /// Action to apply to one supported personal AI agent.
   /// Available values: "disabled", "block", "only*on*ad_pages".
-  final pulumi.Input<String?>? anthropicAgent;
-  /// Action to apply to one supported personal AI agent.
-  /// Available values: "disabled", "block", "only*on*ad_pages".
-  final pulumi.Input<String?>? googleAgent;
-  /// Action to apply to one supported personal AI agent.
-  /// Available values: "disabled", "block", "only*on*ad_pages".
-  final pulumi.Input<String?>? instinct;
-  /// Action to apply to one supported personal AI agent.
-  /// Available values: "disabled", "block", "only*on*ad_pages".
-  final pulumi.Input<String?>? muse;
-  /// Action to apply to one supported personal AI agent.
-  /// Available values: "disabled", "block", "only*on*ad_pages".
-  final pulumi.Input<String?>? openaiAgent;
+  final pulumi.Input<String?>? anthropicAgent,
 
-  /// Creates a new [BotManagementAiAgents].
-  /// [anthropicAgent] Action to apply to one supported personal AI agent.
-  /// [googleAgent] Action to apply to one supported personal AI agent.
-  /// [instinct] Action to apply to one supported personal AI agent.
-  /// [muse] Action to apply to one supported personal AI agent.
-  /// [openaiAgent] Action to apply to one supported personal AI agent.
-  const BotManagementAiAgents({
-    this.anthropicAgent,
-    this.googleAgent,
-    this.instinct,
-    this.muse,
-    this.openaiAgent,
-  });
+  /// Action to apply to one supported personal AI agent.
+  /// Available values: "disabled", "block", "only*on*ad_pages".
+  final pulumi.Input<String?>? googleAgent,
 
+  /// Action to apply to one supported personal AI agent.
+  /// Available values: "disabled", "block", "only*on*ad_pages".
+  final pulumi.Input<String?>? instinct,
+
+  /// Action to apply to one supported personal AI agent.
+  /// Available values: "disabled", "block", "only*on*ad_pages".
+  final pulumi.Input<String?>? muse,
+
+  /// Action to apply to one supported personal AI agent.
+  /// Available values: "disabled", "block", "only*on*ad_pages".
+  final pulumi.Input<String?>? openaiAgent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'anthropicAgent': ?anthropicAgent,
@@ -43,13 +33,25 @@ class BotManagementAiAgents {
     };
   }
 
-  factory BotManagementAiAgents.fromMap(Map<String, dynamic> map) {
-    return BotManagementAiAgents(
-      anthropicAgent: (() { final guardedValue = map['anthropicAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      googleAgent: (() { final guardedValue = map['googleAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instinct: (() { final guardedValue = map['instinct']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      muse: (() { final guardedValue = map['muse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openaiAgent: (() { final guardedValue = map['openaiAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      anthropicAgent: pulumi.decodeOptionalInput(
+        map['anthropicAgent'],
+        pulumi.decodeString,
+      ),
+      googleAgent: pulumi.decodeOptionalInput(
+        map['googleAgent'],
+        pulumi.decodeString,
+      ),
+      instinct: pulumi.decodeOptionalInput(
+        map['instinct'],
+        pulumi.decodeString,
+      ),
+      muse: pulumi.decodeOptionalInput(map['muse'], pulumi.decodeString),
+      openaiAgent: pulumi.decodeOptionalInput(
+        map['openaiAgent'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

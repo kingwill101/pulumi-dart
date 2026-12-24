@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of Digital Twins endpoint
-enum EndpointType implements pulumi.PulumiEnum<String> {
+enum EndpointType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEventHub("EventHub"),
   valueEventGrid("EventGrid"),
   valueServiceBus("ServiceBus");
 
-  const EndpointType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EndpointType fromValue(String value) {
-    for (final item in EndpointType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EndpointType value: $value');
-  }
+  static EndpointType fromValue(String value) => switch (value) {
+    "EventHub" => .valueEventHub,
+    "EventGrid" => .valueEventGrid,
+    "ServiceBus" => .valueServiceBus,
+    _ => throw ArgumentError('Unknown EndpointType value: $value'),
+  };
 }

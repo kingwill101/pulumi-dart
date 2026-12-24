@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'target_group_args.dart';
 import 'target_group_health_check.dart';
 import 'target_group_state.dart';
@@ -952,61 +953,89 @@ import 'target_group_target_health_state.dart';
 class TargetGroup extends pulumi.CustomResource {
   /// ARN of the Target Group (matches `id`).
   late final pulumi.Output<String> arn;
+
   /// ARN suffix for use with CloudWatch Metrics.
   late final pulumi.Output<String> arnSuffix;
+
   /// Whether to terminate connections at the end of the deregistration timeout on Network Load Balancers. See [doc](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#deregistration-delay) for more information. Default is `false`.
   late final pulumi.Output<bool> connectionTermination;
+
   /// Amount time for Elastic Load Balancing to wait before changing the state of a deregistering target from draining to unused. The range is 0-3600 seconds. The default value is 300 seconds.
   late final pulumi.Output<int?> deregistrationDelay;
+
   /// Health Check configuration block. Detailed below.
   late final pulumi.Output<TargetGroupHealthCheck> healthCheck;
+
   /// The type of IP addresses used by the target group, only supported when target type is set to `ip`. Possible values are `ipv4` or `ipv6`.
   late final pulumi.Output<String> ipAddressType;
+
   /// Whether the request and response headers exchanged between the load balancer and the Lambda function include arrays of values or strings. Only applies when `targetType` is `lambda`. Default is `false`.
   late final pulumi.Output<bool?> lambdaMultiValueHeadersEnabled;
+
   /// ARNs of the Load Balancers associated with the Target Group.
   late final pulumi.Output<List<String>> loadBalancerArns;
+
   /// Determines how the load balancer selects targets when routing requests. Only applicable for Application Load Balancer Target Groups. The value is `roundRobin`, `leastOutstandingRequests`, or `weightedRandom`. The default is `roundRobin`.
   late final pulumi.Output<String> loadBalancingAlgorithmType;
+
   /// Determines whether to enable target anomaly mitigation.  Target anomaly mitigation is only supported by the `weightedRandom` load balancing algorithm type.  See [doc](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#automatic-target-weights) for more information.  The value is `"on"` or `"off"`. The default is `"off"`.
   late final pulumi.Output<String> loadBalancingAnomalyMitigation;
+
   /// Indicates whether cross zone load balancing is enabled. The value is `"true"`, `"false"` or `"useLoadBalancerConfiguration"`. The default is `"useLoadBalancerConfiguration"`.
   late final pulumi.Output<String> loadBalancingCrossZoneEnabled;
+
   /// Name of the target group. If omitted, this provider will assign a random, unique name. This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, and must not begin or end with a hyphen.
   late final pulumi.Output<String> name;
+
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`. Cannot be longer than 6 characters.
   late final pulumi.Output<String> namePrefix;
+
   /// Port on which targets receive traffic, unless overridden when registering a specific target. Required when `targetType` is `instance`, `ip` or `alb`. Does not apply when `targetType` is `lambda`.
   late final pulumi.Output<int?> port;
+
   /// Whether client IP preservation is enabled. See [doc](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#client-ip-preservation) for more information.
   late final pulumi.Output<String> preserveClientIp;
+
   /// Protocol to use for routing traffic to the targets.
   /// Should be one of `GENEVE`, `HTTP`, `HTTPS`, `TCP`, `TCP_UDP`, `TLS`, `UDP`, `QUIC`, or `TCP_QUIC`.
   /// Required when `targetType` is `instance`, `ip`, or `alb`.
   /// Does not apply when `targetType` is `lambda`.
   late final pulumi.Output<String?> protocol;
+
   /// Only applicable when `protocol` is `HTTP` or `HTTPS`. The protocol version. Specify `GRPC` to send requests to targets using gRPC. Specify `HTTP2` to send requests to targets using HTTP/2. The default is `HTTP1`, which sends requests to targets using HTTP/1.1
   late final pulumi.Output<String> protocolVersion;
+
   /// Whether to enable support for proxy protocol v2 on Network Load Balancers. See [doc](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#proxy-protocol) for more information. Default is `false`.
   late final pulumi.Output<bool?> proxyProtocolV2;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Amount time for targets to warm up before the load balancer sends them a full share of requests. The range is 30-900 seconds or 0 to disable. The default value is 0 seconds.
   late final pulumi.Output<int?> slowStart;
+
   /// Stickiness configuration block. Detailed below.
   late final pulumi.Output<TargetGroupStickiness> stickiness;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature. Only applicable for Application Load Balancer target groups when `targetType` is `instance` or `ip`.
   late final pulumi.Output<int?> targetControlPort;
+
   /// Target failover block. Only applicable for Gateway Load Balancer target groups. See targetFailover for more information.
   late final pulumi.Output<List<TargetGroupTargetFailover>> targetFailovers;
+
   /// Target health requirements block. See targetGroupHealth for more information.
   late final pulumi.Output<TargetGroupTargetGroupHealth> targetGroupHealth;
+
   /// Target health state block. Only applicable for Network Load Balancer target groups when `protocol` is `TCP` or `TLS`. See targetHealthState for more information.
-  late final pulumi.Output<List<TargetGroupTargetHealthState>> targetHealthStates;
+  late final pulumi.Output<List<TargetGroupTargetHealthState>>
+  targetHealthStates;
+
   /// Type of target that you must specify when registering targets with this target group.
   /// See [doc](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_CreateTargetGroup.html) for supported values.
   /// The default is `instance`.
@@ -1019,6 +1048,7 @@ class TargetGroup extends pulumi.CustomResource {
   ///
   /// Application Load Balancers do not support the `alb` target type.
   late final pulumi.Output<String?> targetType;
+
   /// Identifier of the VPC in which to create the target group. Required when `targetType` is `instance`, `ip` or `alb`. Does not apply when `targetType` is `lambda`.
   late final pulumi.Output<String?> vpcId;
 
@@ -1031,22 +1061,40 @@ class TargetGroup extends pulumi.CustomResource {
     TargetGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:alb/targetGroup:TargetGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:alb/targetGroup:TargetGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     arnSuffix = registerOutput<String>('arnSuffix');
     connectionTermination = registerOutput<bool>('connectionTermination');
     deregistrationDelay = registerOutput<int?>('deregistrationDelay');
-    healthCheck = registerOutput<TargetGroupHealthCheck>('healthCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupHealthCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthCheck = registerOutput<TargetGroupHealthCheck>(
+      'healthCheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetGroupHealthCheck.fromMap),
+    );
     ipAddressType = registerOutput<String>('ipAddressType');
-    lambdaMultiValueHeadersEnabled = registerOutput<bool?>('lambdaMultiValueHeadersEnabled');
-    loadBalancerArns = registerOutput<List<String>>('loadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancingAlgorithmType = registerOutput<String>('loadBalancingAlgorithmType');
-    loadBalancingAnomalyMitigation = registerOutput<String>('loadBalancingAnomalyMitigation');
-    loadBalancingCrossZoneEnabled = registerOutput<String>('loadBalancingCrossZoneEnabled');
+    lambdaMultiValueHeadersEnabled = registerOutput<bool?>(
+      'lambdaMultiValueHeadersEnabled',
+    );
+    loadBalancerArns = registerOutput<List<String>>(
+      'loadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancingAlgorithmType = registerOutput<String>(
+      'loadBalancingAlgorithmType',
+    );
+    loadBalancingAnomalyMitigation = registerOutput<String>(
+      'loadBalancingAnomalyMitigation',
+    );
+    loadBalancingCrossZoneEnabled = registerOutput<String>(
+      'loadBalancingCrossZoneEnabled',
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     port = registerOutput<int?>('port');
@@ -1056,13 +1104,51 @@ class TargetGroup extends pulumi.CustomResource {
     proxyProtocolV2 = registerOutput<bool?>('proxyProtocolV2');
     region = registerOutput<String>('region');
     slowStart = registerOutput<int?>('slowStart');
-    stickiness = registerOutput<TargetGroupStickiness>('stickiness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupStickiness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    stickiness = registerOutput<TargetGroupStickiness>(
+      'stickiness',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetGroupStickiness.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetControlPort = registerOutput<int?>('targetControlPort');
-    targetFailovers = registerOutput<List<TargetGroupTargetFailover>>('targetFailovers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetGroupTargetFailover>(guardedValue, (value) => TargetGroupTargetFailover.fromMap((value as Map).cast<String, dynamic>())); });
-    targetGroupHealth = registerOutput<TargetGroupTargetGroupHealth>('targetGroupHealth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupTargetGroupHealth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetHealthStates = registerOutput<List<TargetGroupTargetHealthState>>('targetHealthStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetGroupTargetHealthState>(guardedValue, (value) => TargetGroupTargetHealthState.fromMap((value as Map).cast<String, dynamic>())); });
+    targetFailovers = registerOutput<List<TargetGroupTargetFailover>>(
+      'targetFailovers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetGroupTargetFailover.fromMap),
+      ),
+    );
+    targetGroupHealth = registerOutput<TargetGroupTargetGroupHealth>(
+      'targetGroupHealth',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TargetGroupTargetGroupHealth.fromMap,
+      ),
+    );
+    targetHealthStates = registerOutput<List<TargetGroupTargetHealthState>>(
+      'targetHealthStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TargetGroupTargetHealthState.fromMap,
+        ),
+      ),
+    );
     targetType = registerOutput<String?>('targetType');
     vpcId = registerOutput<String?>('vpcId');
   }
@@ -1086,22 +1172,40 @@ class TargetGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:alb/targetGroup:TargetGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:alb/targetGroup:TargetGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     arnSuffix = registerOutput<String>('arnSuffix');
     connectionTermination = registerOutput<bool>('connectionTermination');
     deregistrationDelay = registerOutput<int?>('deregistrationDelay');
-    healthCheck = registerOutput<TargetGroupHealthCheck>('healthCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupHealthCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthCheck = registerOutput<TargetGroupHealthCheck>(
+      'healthCheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetGroupHealthCheck.fromMap),
+    );
     ipAddressType = registerOutput<String>('ipAddressType');
-    lambdaMultiValueHeadersEnabled = registerOutput<bool?>('lambdaMultiValueHeadersEnabled');
-    loadBalancerArns = registerOutput<List<String>>('loadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancingAlgorithmType = registerOutput<String>('loadBalancingAlgorithmType');
-    loadBalancingAnomalyMitigation = registerOutput<String>('loadBalancingAnomalyMitigation');
-    loadBalancingCrossZoneEnabled = registerOutput<String>('loadBalancingCrossZoneEnabled');
+    lambdaMultiValueHeadersEnabled = registerOutput<bool?>(
+      'lambdaMultiValueHeadersEnabled',
+    );
+    loadBalancerArns = registerOutput<List<String>>(
+      'loadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancingAlgorithmType = registerOutput<String>(
+      'loadBalancingAlgorithmType',
+    );
+    loadBalancingAnomalyMitigation = registerOutput<String>(
+      'loadBalancingAnomalyMitigation',
+    );
+    loadBalancingCrossZoneEnabled = registerOutput<String>(
+      'loadBalancingCrossZoneEnabled',
+    );
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     port = registerOutput<int?>('port');
@@ -1111,13 +1215,51 @@ class TargetGroup extends pulumi.CustomResource {
     proxyProtocolV2 = registerOutput<bool?>('proxyProtocolV2');
     region = registerOutput<String>('region');
     slowStart = registerOutput<int?>('slowStart');
-    stickiness = registerOutput<TargetGroupStickiness>('stickiness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupStickiness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    stickiness = registerOutput<TargetGroupStickiness>(
+      'stickiness',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetGroupStickiness.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetControlPort = registerOutput<int?>('targetControlPort');
-    targetFailovers = registerOutput<List<TargetGroupTargetFailover>>('targetFailovers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetGroupTargetFailover>(guardedValue, (value) => TargetGroupTargetFailover.fromMap((value as Map).cast<String, dynamic>())); });
-    targetGroupHealth = registerOutput<TargetGroupTargetGroupHealth>('targetGroupHealth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupTargetGroupHealth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetHealthStates = registerOutput<List<TargetGroupTargetHealthState>>('targetHealthStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetGroupTargetHealthState>(guardedValue, (value) => TargetGroupTargetHealthState.fromMap((value as Map).cast<String, dynamic>())); });
+    targetFailovers = registerOutput<List<TargetGroupTargetFailover>>(
+      'targetFailovers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetGroupTargetFailover.fromMap),
+      ),
+    );
+    targetGroupHealth = registerOutput<TargetGroupTargetGroupHealth>(
+      'targetGroupHealth',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TargetGroupTargetGroupHealth.fromMap,
+      ),
+    );
+    targetHealthStates = registerOutput<List<TargetGroupTargetHealthState>>(
+      'targetHealthStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TargetGroupTargetHealthState.fromMap,
+        ),
+      ),
+    );
     targetType = registerOutput<String?>('targetType');
     vpcId = registerOutput<String?>('vpcId');
   }
@@ -1135,14 +1277,32 @@ class TargetGroup extends pulumi.CustomResource {
     arnSuffix = registerOutput<String>('arnSuffix');
     connectionTermination = registerOutput<bool>('connectionTermination');
     deregistrationDelay = registerOutput<int?>('deregistrationDelay');
-    healthCheck = registerOutput<TargetGroupHealthCheck>('healthCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupHealthCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthCheck = registerOutput<TargetGroupHealthCheck>(
+      'healthCheck',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetGroupHealthCheck.fromMap),
+    );
     ipAddressType = registerOutput<String>('ipAddressType');
-    lambdaMultiValueHeadersEnabled = registerOutput<bool?>('lambdaMultiValueHeadersEnabled');
-    loadBalancerArns = registerOutput<List<String>>('loadBalancerArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    loadBalancingAlgorithmType = registerOutput<String>('loadBalancingAlgorithmType');
-    loadBalancingAnomalyMitigation = registerOutput<String>('loadBalancingAnomalyMitigation');
-    loadBalancingCrossZoneEnabled = registerOutput<String>('loadBalancingCrossZoneEnabled');
-    this.name = registerOutput<String>('name');
+    lambdaMultiValueHeadersEnabled = registerOutput<bool?>(
+      'lambdaMultiValueHeadersEnabled',
+    );
+    loadBalancerArns = registerOutput<List<String>>(
+      'loadBalancerArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    loadBalancingAlgorithmType = registerOutput<String>(
+      'loadBalancingAlgorithmType',
+    );
+    loadBalancingAnomalyMitigation = registerOutput<String>(
+      'loadBalancingAnomalyMitigation',
+    );
+    loadBalancingCrossZoneEnabled = registerOutput<String>(
+      'loadBalancingCrossZoneEnabled',
+    );
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     port = registerOutput<int?>('port');
     preserveClientIp = registerOutput<String>('preserveClientIp');
@@ -1151,13 +1311,51 @@ class TargetGroup extends pulumi.CustomResource {
     proxyProtocolV2 = registerOutput<bool?>('proxyProtocolV2');
     region = registerOutput<String>('region');
     slowStart = registerOutput<int?>('slowStart');
-    stickiness = registerOutput<TargetGroupStickiness>('stickiness', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupStickiness.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    stickiness = registerOutput<TargetGroupStickiness>(
+      'stickiness',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TargetGroupStickiness.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetControlPort = registerOutput<int?>('targetControlPort');
-    targetFailovers = registerOutput<List<TargetGroupTargetFailover>>('targetFailovers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetGroupTargetFailover>(guardedValue, (value) => TargetGroupTargetFailover.fromMap((value as Map).cast<String, dynamic>())); });
-    targetGroupHealth = registerOutput<TargetGroupTargetGroupHealth>('targetGroupHealth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TargetGroupTargetGroupHealth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetHealthStates = registerOutput<List<TargetGroupTargetHealthState>>('targetHealthStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetGroupTargetHealthState>(guardedValue, (value) => TargetGroupTargetHealthState.fromMap((value as Map).cast<String, dynamic>())); });
+    targetFailovers = registerOutput<List<TargetGroupTargetFailover>>(
+      'targetFailovers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetGroupTargetFailover.fromMap),
+      ),
+    );
+    targetGroupHealth = registerOutput<TargetGroupTargetGroupHealth>(
+      'targetGroupHealth',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TargetGroupTargetGroupHealth.fromMap,
+      ),
+    );
+    targetHealthStates = registerOutput<List<TargetGroupTargetHealthState>>(
+      'targetHealthStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TargetGroupTargetHealthState.fromMap,
+        ),
+      ),
+    );
     targetType = registerOutput<String?>('targetType');
     vpcId = registerOutput<String?>('vpcId');
   }

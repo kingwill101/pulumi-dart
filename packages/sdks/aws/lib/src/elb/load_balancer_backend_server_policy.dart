@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_backend_server_policy_args.dart';
 import 'load_balancer_backend_server_policy_state.dart';
 
@@ -434,10 +435,13 @@ import 'load_balancer_backend_server_policy_state.dart';
 class LoadBalancerBackendServerPolicy extends pulumi.CustomResource {
   /// The instance port to apply the policy to.
   late final pulumi.Output<int> instancePort;
+
   /// The load balancer to attach the policy to.
   late final pulumi.Output<String> loadBalancerName;
+
   /// List of Policy Names to apply to the backend server.
   late final pulumi.Output<List<String>?> policyNames;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -450,14 +454,20 @@ class LoadBalancerBackendServerPolicy extends pulumi.CustomResource {
     LoadBalancerBackendServerPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/loadBalancerBackendServerPolicy:LoadBalancerBackendServerPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:elb/loadBalancerBackendServerPolicy:LoadBalancerBackendServerPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     instancePort = registerOutput<int>('instancePort');
     loadBalancerName = registerOutput<String>('loadBalancerName');
-    policyNames = registerOutput<List<String>?>('policyNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyNames = registerOutput<List<String>?>(
+      'policyNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -480,14 +490,20 @@ class LoadBalancerBackendServerPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/loadBalancerBackendServerPolicy:LoadBalancerBackendServerPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elb/loadBalancerBackendServerPolicy:LoadBalancerBackendServerPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     instancePort = registerOutput<int>('instancePort');
     loadBalancerName = registerOutput<String>('loadBalancerName');
-    policyNames = registerOutput<List<String>?>('policyNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyNames = registerOutput<List<String>?>(
+      'policyNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -502,7 +518,13 @@ class LoadBalancerBackendServerPolicy extends pulumi.CustomResource {
       ) {
     instancePort = registerOutput<int>('instancePort');
     loadBalancerName = registerOutput<String>('loadBalancerName');
-    policyNames = registerOutput<List<String>?>('policyNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyNames = registerOutput<List<String>?>(
+      'policyNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 }

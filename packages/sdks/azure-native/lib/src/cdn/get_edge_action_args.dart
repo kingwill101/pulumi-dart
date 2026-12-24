@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEdgeAction.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_get_edge_action_args_doc}
-class GetEdgeActionArgs {
+class const GetEdgeActionArgs({
   /// The name of the Edge Action
-  final pulumi.Input<String> edgeActionName;
+  required final pulumi.Input<String> edgeActionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEdgeActionArgs].
-  /// [edgeActionName] The name of the Edge Action
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEdgeActionArgs({
-    required this.edgeActionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeActionName': edgeActionName,
@@ -27,10 +20,16 @@ class GetEdgeActionArgs {
     };
   }
 
-  factory GetEdgeActionArgs.fromMap(Map<String, dynamic> map) {
-    return GetEdgeActionArgs(
-      edgeActionName: pulumi.Input.fromValue(map['edgeActionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeActionName: pulumi.decodeInput(
+        map['edgeActionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

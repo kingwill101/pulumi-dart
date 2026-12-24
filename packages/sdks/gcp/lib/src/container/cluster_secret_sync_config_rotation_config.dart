@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterSecretSyncConfigRotationConfig {
+class const ClusterSecretSyncConfigRotationConfig({
   /// Enable the roation in Sync as K8s secret feature for this cluster.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The interval between two consecutive rotations. Default rotation interval is 2 minutes.
-  final pulumi.Input<String?>? rotationInterval;
-
-  /// Creates a new [ClusterSecretSyncConfigRotationConfig].
-  /// [enabled] Enable the roation in Sync as K8s secret feature for this cluster.
-  /// [rotationInterval] The interval between two consecutive rotations. Default rotation interval is 2 minutes.
-  const ClusterSecretSyncConfigRotationConfig({
-    required this.enabled,
-    this.rotationInterval,
-  });
-
+  final pulumi.Input<String?>? rotationInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -23,10 +16,13 @@ class ClusterSecretSyncConfigRotationConfig {
     };
   }
 
-  factory ClusterSecretSyncConfigRotationConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterSecretSyncConfigRotationConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      rotationInterval: (() { final guardedValue = map['rotationInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      rotationInterval: pulumi.decodeOptionalInput(
+        map['rotationInterval'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

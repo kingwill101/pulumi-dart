@@ -15,19 +15,16 @@ class CacheFromGitHubActions {
 
   /// Creates a new [CacheFromGitHubActions].
   /// [scope] The scope to use for cache keys. Defaults to `buildkit`.
-  CacheFromGitHubActions({
-    pulumi.Input<String?>? scope,
-  }) : scope = scope ?? pulumi.Input.fromValue('buildkit');
+  new({pulumi.Input<String?>? scope})
+    : scope = scope ?? pulumi.Input.fromValue('buildkit');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scope': ?scope,
-    };
+    return <String, dynamic>{'scope': ?scope};
   }
 
-  factory CacheFromGitHubActions.fromMap(Map<String, dynamic> map) {
-    return CacheFromGitHubActions(
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
     );
   }
 }

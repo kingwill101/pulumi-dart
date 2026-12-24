@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Define a match condition.
-class MatchCondition {
+class const MatchCondition({
   /// List of possible match values.
-  final pulumi.Input<List<String>> matchValue;
+  required final pulumi.Input<List<String>> matchValue,
+
   /// Request variable to compare with.
-  final pulumi.Input<dynamic> matchVariable;
+  required final pulumi.Input<dynamic> matchVariable,
+
   /// Describes if the result of this condition should be negated.
-  final pulumi.Input<bool?>? negateCondition;
+  final pulumi.Input<bool?>? negateCondition,
+
   /// Comparison type to use for matching with the variable value.
-  final pulumi.Input<dynamic> operator;
+  required final pulumi.Input<dynamic> operator,
+
   /// Match against a specific key from the QueryString, PostArgs, RequestHeader or Cookies variables. Default is null.
-  final pulumi.Input<String?>? selector;
+  final pulumi.Input<String?>? selector,
+
   /// List of transforms.
-  final pulumi.Input<List<dynamic>?>? transforms;
-
-  /// Creates a new [MatchCondition].
-  /// [matchValue] List of possible match values.
-  /// [matchVariable] Request variable to compare with.
-  /// [negateCondition] Describes if the result of this condition should be negated.
-  /// [operator] Comparison type to use for matching with the variable value.
-  /// [selector] Match against a specific key from the QueryString, PostArgs, RequestHeader or Cookies variables. Default is null.
-  /// [transforms] List of transforms.
-  const MatchCondition({
-    required this.matchValue,
-    required this.matchVariable,
-    this.negateCondition,
-    required this.operator,
-    this.selector,
-    this.transforms,
-  });
-
+  final pulumi.Input<List<dynamic>?>? transforms,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchValue': matchValue,
@@ -44,14 +33,26 @@ class MatchCondition {
     };
   }
 
-  factory MatchCondition.fromMap(Map<String, dynamic> map) {
-    return MatchCondition(
-      matchValue: pulumi.Input.fromValue((map['matchValue'] as List).cast<String>()),
-      matchVariable: pulumi.Input.fromValue(map['matchVariable']),
-      negateCondition: (() { final guardedValue = map['negateCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      operator: pulumi.Input.fromValue(map['operator']),
-      selector: (() { final guardedValue = map['selector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      transforms: (() { final guardedValue = map['transforms']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchValue: pulumi.decodeInput(
+        map['matchValue'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      matchVariable: pulumi.decodeInput(map['matchVariable'], (value) => value),
+      negateCondition: pulumi.decodeOptionalInput(
+        map['negateCondition'],
+        pulumi.decodeBool,
+      ),
+      operator: pulumi.decodeInput(map['operator'], (value) => value),
+      selector: pulumi.decodeOptionalInput(
+        map['selector'],
+        pulumi.decodeString,
+      ),
+      transforms: pulumi.decodeOptionalInput(
+        map['transforms'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

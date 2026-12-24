@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LocalGatewayRouteTableVpcAssociation resources.
-class LocalGatewayRouteTableVpcAssociationState {
-  final pulumi.Input<String?>? localGatewayId;
+class const LocalGatewayRouteTableVpcAssociationState({
+  final pulumi.Input<String?>? localGatewayId,
+
   /// Identifier of EC2 Local Gateway Route Table.
-  final pulumi.Input<String?>? localGatewayRouteTableId;
+  final pulumi.Input<String?>? localGatewayRouteTableId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// Identifier of EC2 VPC.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [LocalGatewayRouteTableVpcAssociationState].
-  /// [localGatewayId] Optional.
-  /// [localGatewayRouteTableId] Identifier of EC2 Local Gateway Route Table.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [vpcId] Identifier of EC2 VPC.
-  const LocalGatewayRouteTableVpcAssociationState({
-    this.localGatewayId,
-    this.localGatewayRouteTableId,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'localGatewayId': ?localGatewayId,
@@ -45,14 +34,26 @@ class LocalGatewayRouteTableVpcAssociationState {
     };
   }
 
-  factory LocalGatewayRouteTableVpcAssociationState.fromMap(Map<String, dynamic> map) {
-    return LocalGatewayRouteTableVpcAssociationState(
-      localGatewayId: (() { final guardedValue = map['localGatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      localGatewayRouteTableId: (() { final guardedValue = map['localGatewayRouteTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localGatewayId: pulumi.decodeOptionalInput(
+        map['localGatewayId'],
+        pulumi.decodeString,
+      ),
+      localGatewayRouteTableId: pulumi.decodeOptionalInput(
+        map['localGatewayRouteTableId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

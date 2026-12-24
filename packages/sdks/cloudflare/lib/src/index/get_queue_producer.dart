@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetQueueProducer {
-  final pulumi.Input<String> bucketName;
-  final pulumi.Input<String> script;
+class const GetQueueProducer({
+  required final pulumi.Input<String> bucketName,
+  required final pulumi.Input<String> script,
+
   /// Available values: "worker", "r2Bucket".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetQueueProducer].
-  /// [bucketName] Required.
-  /// [script] Required.
-  /// [type] Available values: "worker", "r2Bucket".
-  const GetQueueProducer({
-    required this.bucketName,
-    required this.script,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketName': bucketName,
@@ -26,11 +17,11 @@ class GetQueueProducer {
     };
   }
 
-  factory GetQueueProducer.fromMap(Map<String, dynamic> map) {
-    return GetQueueProducer(
-      bucketName: pulumi.Input.fromValue(map['bucketName'] as String),
-      script: pulumi.Input.fromValue(map['script'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketName: pulumi.decodeInput(map['bucketName'], pulumi.decodeString),
+      script: pulumi.decodeInput(map['script'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

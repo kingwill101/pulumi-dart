@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Application resources.
-class ApplicationState {
+class const ApplicationState({
   /// The application ID.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// The ARN of the CodeDeploy application.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// The compute platform can either be `ECS`, `Lambda`, or `Server`. Default is `Server`.
-  final pulumi.Input<String?>? computePlatform;
+  final pulumi.Input<String?>? computePlatform,
+
   /// The name for a connection to a GitHub account.
-  final pulumi.Input<String?>? githubAccountName;
+  final pulumi.Input<String?>? githubAccountName,
+
   /// Whether the user has authenticated with GitHub for the specified application.
-  final pulumi.Input<bool?>? linkedToGithub;
+  final pulumi.Input<bool?>? linkedToGithub,
+
   /// The name of the application.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [ApplicationState].
-  /// [applicationId] The application ID.
-  /// [arn] The ARN of the CodeDeploy application.
-  /// [computePlatform] The compute platform can either be `ECS`, `Lambda`, or `Server`. Default is `Server`.
-  /// [githubAccountName] The name for a connection to a GitHub account.
-  /// [linkedToGithub] Whether the user has authenticated with GitHub for the specified application.
-  /// [name] The name of the application.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const ApplicationState({
-    this.applicationId,
-    this.arn,
-    this.computePlatform,
-    this.githubAccountName,
-    this.linkedToGithub,
-    this.name,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -59,17 +45,35 @@ class ApplicationState {
     };
   }
 
-  factory ApplicationState.fromMap(Map<String, dynamic> map) {
-    return ApplicationState(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      computePlatform: (() { final guardedValue = map['computePlatform']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      githubAccountName: (() { final guardedValue = map['githubAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkedToGithub: (() { final guardedValue = map['linkedToGithub']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      computePlatform: pulumi.decodeOptionalInput(
+        map['computePlatform'],
+        pulumi.decodeString,
+      ),
+      githubAccountName: pulumi.decodeOptionalInput(
+        map['githubAccountName'],
+        pulumi.decodeString,
+      ),
+      linkedToGithub: pulumi.decodeOptionalInput(
+        map['linkedToGithub'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

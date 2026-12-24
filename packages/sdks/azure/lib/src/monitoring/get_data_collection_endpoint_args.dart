@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataCollectionEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_get_data_collection_endpoint_get_data_collection_endpoint_args_doc}
-class GetDataCollectionEndpointArgs {
+class const GetDataCollectionEndpointArgs({
   /// Specifies the name of the Data Collection Endpoint.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Data Collection Endpoint is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataCollectionEndpointArgs].
-  /// [name] Specifies the name of the Data Collection Endpoint.
-  /// [resourceGroupName] Specifies the name of the resource group the Data Collection Endpoint is located in.
-  const GetDataCollectionEndpointArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetDataCollectionEndpointArgs {
     };
   }
 
-  factory GetDataCollectionEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionEndpointArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

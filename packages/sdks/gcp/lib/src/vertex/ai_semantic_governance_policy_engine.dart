@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_semantic_governance_policy_engine_args.dart';
 import 'ai_semantic_governance_policy_engine_gateway_config.dart';
 import 'ai_semantic_governance_policy_engine_state.dart';
@@ -150,6 +151,7 @@ class AiSemanticGovernancePolicyEngine extends pulumi.CustomResource {
   /// The time the SemanticGovernancePolicyEngine was created, in RFC3339
   /// UTC "Zulu" format.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -157,33 +159,43 @@ class AiSemanticGovernancePolicyEngine extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Configurations for gateways, keyed by a user-defined gateway name. At most
   /// 5 gateway configurations are allowed. Each gateway name must be 1-63
   /// characters, start with a lowercase letter, contain only lowercase letters,
   /// numbers and hyphens, and not end with a hyphen.
   /// Structure is documented below.
-  late final pulumi.Output<List<AiSemanticGovernancePolicyEngineGatewayConfig>?> gatewayConfigs;
+  late final pulumi.Output<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>
+  gatewayConfigs;
+
   /// The IP address allocated for the SGPE's managed PSC endpoint.
   late final pulumi.Output<String> ipAddress;
+
   /// The resource name of the SemanticGovernancePolicyEngine, in the form
   /// 'projects/{project}/locations/{region}/semanticGovernancePolicyEngine'.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Private Service Connect forwarding rule URI for the SGPE's
   /// managed endpoint.
   late final pulumi.Output<String> pscForwardingRule;
+
   /// The Private Service Connect service attachment URI for the SGPE's
   /// managed endpoint.
   late final pulumi.Output<String> pscServiceAttachment;
+
   /// The region of the SemanticGovernancePolicyEngine, e.g. 'us-central1'.
   late final pulumi.Output<String> region;
+
   /// The current state of the SemanticGovernancePolicyEngine. One of:
   /// STATE_UNSPECIFIED, PROVISIONING, ACTIVE, FAILED, DEPROVISIONING,
   /// INACTIVE. `FAILED` indicates provisioning did not succeed; recover by
   /// destroying the resource (deprovision) or re-applying (re-provision).
   late final pulumi.Output<String> state;
+
   /// The time the SemanticGovernancePolicyEngine was last updated, in
   /// RFC3339 UTC "Zulu" format.
   late final pulumi.Output<String> updateTime;
@@ -197,14 +209,24 @@ class AiSemanticGovernancePolicyEngine extends pulumi.CustomResource {
     AiSemanticGovernancePolicyEngineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiSemanticGovernancePolicyEngine:AiSemanticGovernancePolicyEngine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiSemanticGovernancePolicyEngine:AiSemanticGovernancePolicyEngine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    gatewayConfigs = registerOutput<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>('gatewayConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiSemanticGovernancePolicyEngineGatewayConfig>(guardedValue, (value) => AiSemanticGovernancePolicyEngineGatewayConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    gatewayConfigs =
+        registerOutput<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>(
+          'gatewayConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiSemanticGovernancePolicyEngineGatewayConfig.fromMap,
+            ),
+          ),
+        );
     ipAddress = registerOutput<String>('ipAddress');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -234,14 +256,24 @@ class AiSemanticGovernancePolicyEngine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiSemanticGovernancePolicyEngine:AiSemanticGovernancePolicyEngine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiSemanticGovernancePolicyEngine:AiSemanticGovernancePolicyEngine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    gatewayConfigs = registerOutput<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>('gatewayConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiSemanticGovernancePolicyEngineGatewayConfig>(guardedValue, (value) => AiSemanticGovernancePolicyEngineGatewayConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    gatewayConfigs =
+        registerOutput<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>(
+          'gatewayConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiSemanticGovernancePolicyEngineGatewayConfig.fromMap,
+            ),
+          ),
+        );
     ipAddress = registerOutput<String>('ipAddress');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -263,9 +295,19 @@ class AiSemanticGovernancePolicyEngine extends pulumi.CustomResource {
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    gatewayConfigs = registerOutput<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>('gatewayConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiSemanticGovernancePolicyEngineGatewayConfig>(guardedValue, (value) => AiSemanticGovernancePolicyEngineGatewayConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    gatewayConfigs =
+        registerOutput<List<AiSemanticGovernancePolicyEngineGatewayConfig>?>(
+          'gatewayConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiSemanticGovernancePolicyEngineGatewayConfig.fromMap,
+            ),
+          ),
+        );
     ipAddress = registerOutput<String>('ipAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     pscForwardingRule = registerOutput<String>('pscForwardingRule');
     pscServiceAttachment = registerOutput<String>('pscServiceAttachment');

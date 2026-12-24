@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSiteConfigAutoHealSettingTriggerRequests {
+class const WindowsWebAppSiteConfigAutoHealSettingTriggerRequests({
   /// The number of requests in the specified `interval` to trigger this rule.
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// The interval in `hh:mm:ss`.
-  final pulumi.Input<String> interval;
-
-  /// Creates a new [WindowsWebAppSiteConfigAutoHealSettingTriggerRequests].
-  /// [count] The number of requests in the specified `interval` to trigger this rule.
-  /// [interval] The interval in `hh:mm:ss`.
-  const WindowsWebAppSiteConfigAutoHealSettingTriggerRequests({
-    required this.count,
-    required this.interval,
-  });
-
+  required final pulumi.Input<String> interval,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-      'interval': interval,
-    };
+    return <String, dynamic>{'count': count, 'interval': interval};
   }
 
-  factory WindowsWebAppSiteConfigAutoHealSettingTriggerRequests.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSiteConfigAutoHealSettingTriggerRequests(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      interval: pulumi.Input.fromValue(map['interval'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      interval: pulumi.decodeInput(map['interval'], pulumi.decodeString),
     );
   }
 }

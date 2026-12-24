@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelNamespaceHandlerConfigsOnPublishIntegrationLambdaConfig {
+class const ChannelNamespaceHandlerConfigsOnPublishIntegrationLambdaConfig({
   /// Invocation type for a Lambda data source. Valid values: `REQUEST_RESPONSE`, `EVENT`.
-  final pulumi.Input<String?>? invokeType;
-
-  /// Creates a new [ChannelNamespaceHandlerConfigsOnPublishIntegrationLambdaConfig].
-  /// [invokeType] Invocation type for a Lambda data source. Valid values: `REQUEST_RESPONSE`, `EVENT`.
-  const ChannelNamespaceHandlerConfigsOnPublishIntegrationLambdaConfig({
-    this.invokeType,
-  });
-
+  final pulumi.Input<String?>? invokeType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'invokeType': ?invokeType,
-    };
+    return <String, dynamic>{'invokeType': ?invokeType};
   }
 
-  factory ChannelNamespaceHandlerConfigsOnPublishIntegrationLambdaConfig.fromMap(Map<String, dynamic> map) {
-    return ChannelNamespaceHandlerConfigsOnPublishIntegrationLambdaConfig(
-      invokeType: (() { final guardedValue = map['invokeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      invokeType: pulumi.decodeOptionalInput(
+        map['invokeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

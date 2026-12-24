@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'observability_configuration_args.dart';
 import 'observability_configuration_state.dart';
 import 'observability_configuration_trace_configuration.dart';
@@ -169,22 +170,31 @@ import 'observability_configuration_trace_configuration.dart';
 class ObservabilityConfiguration extends pulumi.CustomResource {
   /// ARN of this observability configuration.
   late final pulumi.Output<String> arn;
+
   /// Whether the observability configuration has the highest `observabilityConfigurationRevision` among all configurations that share the same `observabilityConfigurationName`.
   late final pulumi.Output<bool> latest;
+
   /// Name of the observability configuration.
   late final pulumi.Output<String> observabilityConfigurationName;
+
   /// Revision of this observability configuration.
   late final pulumi.Output<int> observabilityConfigurationRevision;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current state of the observability configuration. An INACTIVE configuration revision has been deleted and can't be used. It is permanently removed some time after deletion.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration of the tracing feature within this observability configuration. If you don't specify it, App Runner doesn't enable tracing. See `traceConfiguration` Block below for more details.
-  late final pulumi.Output<ObservabilityConfigurationTraceConfiguration?> traceConfiguration;
+  late final pulumi.Output<ObservabilityConfigurationTraceConfiguration?>
+  traceConfiguration;
 
   /// Creates a new [ObservabilityConfiguration].
   /// [name] The Pulumi resource name.
@@ -195,20 +205,43 @@ class ObservabilityConfiguration extends pulumi.CustomResource {
     ObservabilityConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/observabilityConfiguration:ObservabilityConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apprunner/observabilityConfiguration:ObservabilityConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     latest = registerOutput<bool>('latest');
-    observabilityConfigurationName = registerOutput<String>('observabilityConfigurationName');
-    observabilityConfigurationRevision = registerOutput<int>('observabilityConfigurationRevision');
+    observabilityConfigurationName = registerOutput<String>(
+      'observabilityConfigurationName',
+    );
+    observabilityConfigurationRevision = registerOutput<int>(
+      'observabilityConfigurationRevision',
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    traceConfiguration = registerOutput<ObservabilityConfigurationTraceConfiguration?>('traceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObservabilityConfigurationTraceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    traceConfiguration =
+        registerOutput<ObservabilityConfigurationTraceConfiguration?>(
+          'traceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ObservabilityConfigurationTraceConfiguration.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [ObservabilityConfiguration] resource's state with the given [name] and [id].
@@ -230,20 +263,43 @@ class ObservabilityConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/observabilityConfiguration:ObservabilityConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apprunner/observabilityConfiguration:ObservabilityConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     latest = registerOutput<bool>('latest');
-    observabilityConfigurationName = registerOutput<String>('observabilityConfigurationName');
-    observabilityConfigurationRevision = registerOutput<int>('observabilityConfigurationRevision');
+    observabilityConfigurationName = registerOutput<String>(
+      'observabilityConfigurationName',
+    );
+    observabilityConfigurationRevision = registerOutput<int>(
+      'observabilityConfigurationRevision',
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    traceConfiguration = registerOutput<ObservabilityConfigurationTraceConfiguration?>('traceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObservabilityConfigurationTraceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    traceConfiguration =
+        registerOutput<ObservabilityConfigurationTraceConfiguration?>(
+          'traceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ObservabilityConfigurationTraceConfiguration.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ObservabilityConfiguration] resource.
@@ -257,12 +313,35 @@ class ObservabilityConfiguration extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     latest = registerOutput<bool>('latest');
-    observabilityConfigurationName = registerOutput<String>('observabilityConfigurationName');
-    observabilityConfigurationRevision = registerOutput<int>('observabilityConfigurationRevision');
+    observabilityConfigurationName = registerOutput<String>(
+      'observabilityConfigurationName',
+    );
+    observabilityConfigurationRevision = registerOutput<int>(
+      'observabilityConfigurationRevision',
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    traceConfiguration = registerOutput<ObservabilityConfigurationTraceConfiguration?>('traceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObservabilityConfigurationTraceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    traceConfiguration =
+        registerOutput<ObservabilityConfigurationTraceConfiguration?>(
+          'traceConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ObservabilityConfigurationTraceConfiguration.fromMap,
+          ),
+        );
   }
 }

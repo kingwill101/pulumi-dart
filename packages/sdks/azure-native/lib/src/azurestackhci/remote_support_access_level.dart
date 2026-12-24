@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Remote support access level.
-enum RemoteSupportAccessLevel implements pulumi.PulumiEnum<String> {
+enum RemoteSupportAccessLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   diagnostics("Diagnostics"),
   diagnosticsAndRepair("DiagnosticsAndRepair");
 
-  const RemoteSupportAccessLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RemoteSupportAccessLevel fromValue(String value) {
-    for (final item in RemoteSupportAccessLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RemoteSupportAccessLevel value: $value');
-  }
+  static RemoteSupportAccessLevel fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Diagnostics" => .diagnostics,
+    "DiagnosticsAndRepair" => .diagnosticsAndRepair,
+    _ => throw ArgumentError('Unknown RemoteSupportAccessLevel value: $value'),
+  };
 }

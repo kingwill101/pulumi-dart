@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestorePlanRestoreConfigSelectedNamespaces {
+class const RestorePlanRestoreConfigSelectedNamespaces({
   /// A list of Kubernetes Namespaces.
-  final pulumi.Input<List<String>> namespaces;
-
-  /// Creates a new [RestorePlanRestoreConfigSelectedNamespaces].
-  /// [namespaces] A list of Kubernetes Namespaces.
-  const RestorePlanRestoreConfigSelectedNamespaces({
-    required this.namespaces,
-  });
-
+  required final pulumi.Input<List<String>> namespaces,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namespaces': namespaces,
-    };
+    return <String, dynamic>{'namespaces': namespaces};
   }
 
-  factory RestorePlanRestoreConfigSelectedNamespaces.fromMap(Map<String, dynamic> map) {
-    return RestorePlanRestoreConfigSelectedNamespaces(
-      namespaces: pulumi.Input.fromValue((map['namespaces'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaces: pulumi.decodeInput(
+        map['namespaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatacenterConnector.
 /// {@endtemplate}
 /// {@macro pulumi_vmmigration_v1alpha1_get_datacenter_connector_vmmigration_v1alpha1_args_doc}
-class GetDatacenterConnectorVmmigrationV1alpha1Args {
-  final pulumi.Input<String> datacenterConnectorId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sourceId;
-
-  /// Creates a new [GetDatacenterConnectorVmmigrationV1alpha1Args].
-  /// [datacenterConnectorId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [sourceId] Required.
-  const GetDatacenterConnectorVmmigrationV1alpha1Args({
-    required this.datacenterConnectorId,
-    required this.location,
-    this.project,
-    required this.sourceId,
-  });
-
+class const GetDatacenterConnectorVmmigrationV1alpha1Args({
+  required final pulumi.Input<String> datacenterConnectorId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datacenterConnectorId': datacenterConnectorId,
@@ -33,12 +21,15 @@ class GetDatacenterConnectorVmmigrationV1alpha1Args {
     };
   }
 
-  factory GetDatacenterConnectorVmmigrationV1alpha1Args.fromMap(Map<String, dynamic> map) {
-    return GetDatacenterConnectorVmmigrationV1alpha1Args(
-      datacenterConnectorId: pulumi.Input.fromValue(map['datacenterConnectorId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceId: pulumi.Input.fromValue(map['sourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datacenterConnectorId: pulumi.decodeInput(
+        map['datacenterConnectorId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sourceId: pulumi.decodeInput(map['sourceId'], pulumi.decodeString),
     );
   }
 }

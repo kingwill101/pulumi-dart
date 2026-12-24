@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_args.dart';
 import 'get_attached_network_args.dart';
 import 'get_attached_network_result.dart';
@@ -156,10 +157,7 @@ import 'get_result.dart';
 /// * `Microsoft.DevCenter` - 2025-02-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_devcenter_get_get_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResult> get(
-  GetArgs args, {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetResult> get(GetArgs args, {pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure:devcenter/get:get',
@@ -173,11 +171,13 @@ pulumi.Output<GetResult> getOutput(
   GetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/get:get',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/get:get',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Attached Network.
@@ -331,11 +331,13 @@ pulumi.Output<GetAttachedNetworkResult> getAttachedNetworkOutput(
   GetAttachedNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getAttachedNetwork:getAttachedNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttachedNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getAttachedNetwork:getAttachedNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttachedNetworkResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Catalog.
@@ -489,11 +491,13 @@ pulumi.Output<GetCatalogResult> getCatalogOutput(
   GetCatalogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getCatalog:getCatalog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCatalogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getCatalog:getCatalog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCatalogResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Dev Box Definition.
@@ -647,11 +651,13 @@ pulumi.Output<GetDevBoxDefinitionResult> getDevBoxDefinitionOutput(
   GetDevBoxDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getDevBoxDefinition:getDevBoxDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevBoxDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getDevBoxDefinition:getDevBoxDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevBoxDefinitionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Environment Type.
@@ -805,11 +811,13 @@ pulumi.Output<GetEnvironmentTypeResult> getEnvironmentTypeOutput(
   GetEnvironmentTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getEnvironmentType:getEnvironmentType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getEnvironmentType:getEnvironmentType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentTypeResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Gallery.
@@ -963,11 +971,13 @@ pulumi.Output<GetGalleryResult> getGalleryOutput(
   GetGalleryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getGallery:getGallery',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getGallery:getGallery',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Managed DevOps Pool.
@@ -1121,11 +1131,13 @@ pulumi.Output<GetManagedDevOpsPoolResult> getManagedDevOpsPoolOutput(
   GetManagedDevOpsPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getManagedDevOpsPool:getManagedDevOpsPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedDevOpsPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getManagedDevOpsPool:getManagedDevOpsPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedDevOpsPoolResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Network Connection.
@@ -1279,11 +1291,13 @@ pulumi.Output<GetNetworkConnectionResult> getNetworkConnectionOutput(
   GetNetworkConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getNetworkConnection:getNetworkConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getNetworkConnection:getNetworkConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkConnectionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Project.
@@ -1437,11 +1451,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getProject:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getProject:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Project Environment Type.
@@ -1595,11 +1611,13 @@ pulumi.Output<GetProjectEnvironmentTypeResult> getProjectEnvironmentTypeOutput(
   GetProjectEnvironmentTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getProjectEnvironmentType:getProjectEnvironmentType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectEnvironmentTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getProjectEnvironmentType:getProjectEnvironmentType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectEnvironmentTypeResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Dev Center Project Pool.
@@ -1753,9 +1771,11 @@ pulumi.Output<GetProjectPoolResult> getProjectPoolOutput(
   GetProjectPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:devcenter/getProjectPool:getProjectPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:devcenter/getProjectPool:getProjectPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectPoolResult.fromMap);
 }

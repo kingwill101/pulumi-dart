@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreviewFeatureRolloutOperationRolloutInput {
+class const PreviewFeatureRolloutOperationRolloutInput({
   /// Predefined rollout plans.
   /// Possible values are: `ROLLOUT_PLAN_FAST_ROLLOUT`.
-  final pulumi.Input<String> predefinedRolloutPlan;
-
-  /// Creates a new [PreviewFeatureRolloutOperationRolloutInput].
-  /// [predefinedRolloutPlan] Predefined rollout plans.
-  const PreviewFeatureRolloutOperationRolloutInput({
-    required this.predefinedRolloutPlan,
-  });
-
+  required final pulumi.Input<String> predefinedRolloutPlan,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'predefinedRolloutPlan': predefinedRolloutPlan,
-    };
+    return <String, dynamic>{'predefinedRolloutPlan': predefinedRolloutPlan};
   }
 
-  factory PreviewFeatureRolloutOperationRolloutInput.fromMap(Map<String, dynamic> map) {
-    return PreviewFeatureRolloutOperationRolloutInput(
-      predefinedRolloutPlan: pulumi.Input.fromValue(map['predefinedRolloutPlan'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      predefinedRolloutPlan: pulumi.decodeInput(
+        map['predefinedRolloutPlan'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

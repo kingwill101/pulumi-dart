@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'android_device_response.dart';
 import 'device_session_args.dart';
 import 'session_state_event_response.dart';
@@ -9,23 +10,32 @@ import 'session_state_event_response.dart';
 class DeviceSession extends pulumi.CustomResource {
   /// The timestamp that the session first became ACTIVE.
   late final pulumi.Output<String> activeStartTime;
+
   /// The requested device
   late final pulumi.Output<AndroidDeviceResponse> androidDevice;
+
   /// The time that the Session was created.
   late final pulumi.Output<String> createTime;
+
   /// The title of the DeviceSession to be presented in the UI.
   late final pulumi.Output<String> displayName;
+
   /// Optional. If the device is still in use at this time, any connections will be ended and the SessionState will transition from ACTIVE to FINISHED.
   late final pulumi.Output<String> expireTime;
+
   /// The interval of time that this device must be interacted with before it transitions from ACTIVE to TIMEOUT_INACTIVITY.
   late final pulumi.Output<String> inactivityTimeout;
+
   /// Optional. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}"
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// Current state of the DeviceSession.
   late final pulumi.Output<String> state;
+
   /// The historical state transitions of the session_state message including the current session state.
   late final pulumi.Output<List<SessionStateEventResponse>> stateHistories;
+
   /// Optional. The amount of time that a device will be initially allocated for. This can eventually be extended with the UpdateDeviceSession RPC. Default: 30 minutes.
   late final pulumi.Output<String> ttl;
 
@@ -38,13 +48,20 @@ class DeviceSession extends pulumi.CustomResource {
     DeviceSessionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:testing/v1:DeviceSession',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['project']).merge(options),
-        ) {
+         'google-native:testing/v1:DeviceSession',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['project'],
+         ).merge(options),
+       ) {
     activeStartTime = registerOutput<String>('activeStartTime');
-    androidDevice = registerOutput<AndroidDeviceResponse>('androidDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AndroidDeviceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    androidDevice = registerOutput<AndroidDeviceResponse>(
+      'androidDevice',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AndroidDeviceResponse.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     displayName = registerOutput<String>('displayName');
     expireTime = registerOutput<String>('expireTime');
@@ -52,7 +69,14 @@ class DeviceSession extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    stateHistories = registerOutput<List<SessionStateEventResponse>>('stateHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SessionStateEventResponse>(guardedValue, (value) => SessionStateEventResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    stateHistories = registerOutput<List<SessionStateEventResponse>>(
+      'stateHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SessionStateEventResponse.fromMap),
+      ),
+    );
     ttl = registerOutput<String>('ttl');
   }
 
@@ -66,15 +90,26 @@ class DeviceSession extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     activeStartTime = registerOutput<String>('activeStartTime');
-    androidDevice = registerOutput<AndroidDeviceResponse>('androidDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AndroidDeviceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    androidDevice = registerOutput<AndroidDeviceResponse>(
+      'androidDevice',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AndroidDeviceResponse.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     displayName = registerOutput<String>('displayName');
     expireTime = registerOutput<String>('expireTime');
     inactivityTimeout = registerOutput<String>('inactivityTimeout');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
-    stateHistories = registerOutput<List<SessionStateEventResponse>>('stateHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SessionStateEventResponse>(guardedValue, (value) => SessionStateEventResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    stateHistories = registerOutput<List<SessionStateEventResponse>>(
+      'stateHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SessionStateEventResponse.fromMap),
+      ),
+    );
     ttl = registerOutput<String>('ttl');
   }
 }

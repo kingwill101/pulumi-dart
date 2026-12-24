@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The direction pipeline to filter approved schemas.
-enum ListApprovedSchemasDirection implements pulumi.PulumiEnum<String> {
+enum ListApprovedSchemasDirection(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSend("Send"),
   valueReceive("Receive");
 
-  const ListApprovedSchemasDirection(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ListApprovedSchemasDirection fromValue(String value) {
-    for (final item in ListApprovedSchemasDirection.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ListApprovedSchemasDirection value: $value');
-  }
+  static ListApprovedSchemasDirection fromValue(String value) =>
+      switch (value) {
+        "Send" => .valueSend,
+        "Receive" => .valueReceive,
+        _ => throw ArgumentError(
+          'Unknown ListApprovedSchemasDirection value: $value',
+        ),
+      };
 }

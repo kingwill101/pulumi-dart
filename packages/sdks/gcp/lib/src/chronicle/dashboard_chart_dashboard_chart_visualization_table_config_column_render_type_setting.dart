@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSetting {
+class const DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSetting({
   /// Possible values are: `RENDER_TYPE_UNSPECIFIED`, `RENDER_TYPE_TEXT`, `RENDER_TYPE_ICON`, `RENDER_TYPE_ICON_AND_TEXT`.
-  final pulumi.Input<String?>? columnRenderType;
+  final pulumi.Input<String?>? columnRenderType,
+
   /// (Optional)
-  final pulumi.Input<String?>? field;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSetting].
-  /// [columnRenderType] Possible values are: `RENDER_TYPE_UNSPECIFIED`, `RENDER_TYPE_TEXT`, `RENDER_TYPE_ICON`, `RENDER_TYPE_ICON_AND_TEXT`.
-  /// [field] (Optional)
-  const DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSetting({
-    this.columnRenderType,
-    this.field,
-  });
-
+  final pulumi.Input<String?>? field,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columnRenderType': ?columnRenderType,
@@ -23,10 +16,13 @@ class DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSettin
     };
   }
 
-  factory DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSetting.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationTableConfigColumnRenderTypeSetting(
-      columnRenderType: (() { final guardedValue = map['columnRenderType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnRenderType: pulumi.decodeOptionalInput(
+        map['columnRenderType'],
+        pulumi.decodeString,
+      ),
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
     );
   }
 }

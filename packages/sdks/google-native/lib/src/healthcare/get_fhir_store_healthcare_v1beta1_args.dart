@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFhirStore.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1beta1_get_fhir_store_healthcare_v1beta1_args_doc}
-class GetFhirStoreHealthcareV1beta1Args {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> fhirStoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFhirStoreHealthcareV1beta1Args].
-  /// [datasetId] Required.
-  /// [fhirStoreId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetFhirStoreHealthcareV1beta1Args({
-    required this.datasetId,
-    required this.fhirStoreId,
-    required this.location,
-    this.project,
-  });
-
+class const GetFhirStoreHealthcareV1beta1Args({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> fhirStoreId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,12 +21,12 @@ class GetFhirStoreHealthcareV1beta1Args {
     };
   }
 
-  factory GetFhirStoreHealthcareV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetFhirStoreHealthcareV1beta1Args(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      fhirStoreId: pulumi.Input.fromValue(map['fhirStoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      fhirStoreId: pulumi.decodeInput(map['fhirStoreId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

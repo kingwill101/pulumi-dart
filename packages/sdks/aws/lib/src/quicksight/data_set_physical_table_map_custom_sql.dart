@@ -1,45 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_set_physical_table_map_custom_sql_column.dart';
 
-class DataSetPhysicalTableMapCustomSql {
+class const DataSetPhysicalTableMapCustomSql({
   /// Column schema from the SQL query result set. See `physical_table_map.custom_sql.columns` Block below.
-  final pulumi.Input<List<DataSetPhysicalTableMapCustomSqlColumn>?>? columns;
+  final pulumi.Input<List<DataSetPhysicalTableMapCustomSqlColumn>?>? columns,
+
   /// ARN of the data source.
-  final pulumi.Input<String> dataSourceArn;
+  required final pulumi.Input<String> dataSourceArn,
+
   /// Display name for the SQL query result.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// SQL query.
-  final pulumi.Input<String> sqlQuery;
-
-  /// Creates a new [DataSetPhysicalTableMapCustomSql].
-  /// [columns] Column schema from the SQL query result set. See `physical_table_map.custom_sql.columns` Block below.
-  /// [dataSourceArn] ARN of the data source.
-  /// [name] Display name for the SQL query result.
-  /// [sqlQuery] SQL query.
-  const DataSetPhysicalTableMapCustomSql({
-    this.columns,
-    required this.dataSourceArn,
-    required this.name,
-    required this.sqlQuery,
-  });
-
+  required final pulumi.Input<String> sqlQuery,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'columns': ?pulumi.Input.mapOptionalInputValue<List<DataSetPhysicalTableMapCustomSqlColumn>, List<Map<String, dynamic>>>(columns, (value) => pulumi.Input.encodeList<DataSetPhysicalTableMapCustomSqlColumn, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'columns':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DataSetPhysicalTableMapCustomSqlColumn>,
+            List<Map<String, dynamic>>
+          >(
+            columns,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DataSetPhysicalTableMapCustomSqlColumn,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dataSourceArn': dataSourceArn,
       'name': name,
       'sqlQuery': sqlQuery,
     };
   }
 
-  factory DataSetPhysicalTableMapCustomSql.fromMap(Map<String, dynamic> map) {
-    return DataSetPhysicalTableMapCustomSql(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataSetPhysicalTableMapCustomSqlColumn>(guardedValue, (value) => DataSetPhysicalTableMapCustomSqlColumn.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      dataSourceArn: pulumi.Input.fromValue(map['dataSourceArn'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sqlQuery: pulumi.Input.fromValue(map['sqlQuery'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DataSetPhysicalTableMapCustomSqlColumn.fromMap,
+        ),
+      ),
+      dataSourceArn: pulumi.decodeInput(
+        map['dataSourceArn'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sqlQuery: pulumi.decodeInput(map['sqlQuery'], pulumi.decodeString),
     );
   }
 }

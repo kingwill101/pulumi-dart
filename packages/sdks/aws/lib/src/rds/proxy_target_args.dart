@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProxyTarget.
 /// {@endtemplate}
 /// {@macro pulumi_rds_proxy_target_proxy_target_args_doc}
-class ProxyTargetArgs {
+class const ProxyTargetArgs({
   /// DB cluster identifier.
-  final pulumi.Input<String?>? dbClusterIdentifier;
+  final pulumi.Input<String?>? dbClusterIdentifier,
+
   /// DB instance identifier.
-  final pulumi.Input<String?>? dbInstanceIdentifier;
+  final pulumi.Input<String?>? dbInstanceIdentifier,
+
   /// Name of the DB proxy.
-  final pulumi.Input<String> dbProxyName;
+  required final pulumi.Input<String> dbProxyName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the target group.
-  final pulumi.Input<String> targetGroupName;
-
-  /// Creates a new [ProxyTargetArgs].
-  /// [dbClusterIdentifier] DB cluster identifier.
-  /// [dbInstanceIdentifier] DB instance identifier.
-  /// [dbProxyName] Name of the DB proxy.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [targetGroupName] Name of the target group.
-  const ProxyTargetArgs({
-    this.dbClusterIdentifier,
-    this.dbInstanceIdentifier,
-    required this.dbProxyName,
-    this.region,
-    required this.targetGroupName,
-  });
-
+  required final pulumi.Input<String> targetGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbClusterIdentifier': ?dbClusterIdentifier,
@@ -42,13 +32,22 @@ class ProxyTargetArgs {
     };
   }
 
-  factory ProxyTargetArgs.fromMap(Map<String, dynamic> map) {
-    return ProxyTargetArgs(
-      dbClusterIdentifier: (() { final guardedValue = map['dbClusterIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dbInstanceIdentifier: (() { final guardedValue = map['dbInstanceIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dbProxyName: pulumi.Input.fromValue(map['dbProxyName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetGroupName: pulumi.Input.fromValue(map['targetGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbClusterIdentifier: pulumi.decodeOptionalInput(
+        map['dbClusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      dbInstanceIdentifier: pulumi.decodeOptionalInput(
+        map['dbInstanceIdentifier'],
+        pulumi.decodeString,
+      ),
+      dbProxyName: pulumi.decodeInput(map['dbProxyName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      targetGroupName: pulumi.decodeInput(
+        map['targetGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

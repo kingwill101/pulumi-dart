@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterMasterInstanceFleetLaunchSpecificationsOnDemandSpecification {
+class const ClusterMasterInstanceFleetLaunchSpecificationsOnDemandSpecification({
   /// Specifies the strategy to use in launching On-Demand instance fleets. Currently, the only option is `lowest-price` (the default), which launches the lowest price first.
-  final pulumi.Input<String> allocationStrategy;
-
-  /// Creates a new [ClusterMasterInstanceFleetLaunchSpecificationsOnDemandSpecification].
-  /// [allocationStrategy] Specifies the strategy to use in launching On-Demand instance fleets. Currently, the only option is `lowest-price` (the default), which launches the lowest price first.
-  const ClusterMasterInstanceFleetLaunchSpecificationsOnDemandSpecification({
-    required this.allocationStrategy,
-  });
-
+  required final pulumi.Input<String> allocationStrategy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allocationStrategy': allocationStrategy,
-    };
+    return <String, dynamic>{'allocationStrategy': allocationStrategy};
   }
 
-  factory ClusterMasterInstanceFleetLaunchSpecificationsOnDemandSpecification.fromMap(Map<String, dynamic> map) {
-    return ClusterMasterInstanceFleetLaunchSpecificationsOnDemandSpecification(
-      allocationStrategy: pulumi.Input.fromValue(map['allocationStrategy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationStrategy: pulumi.decodeInput(
+        map['allocationStrategy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

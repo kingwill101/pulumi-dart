@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterIpAllocationPolicyPodCidrOverprovisionConfig {
+class const ClusterIpAllocationPolicyPodCidrOverprovisionConfig({
   /// Whether Pod CIDR overprovisioning is disabled.
   ///
   /// &lt;a name="nestedAutoIpamConfig"&gt;&lt;/a&gt;The auto ipam config supports:
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [ClusterIpAllocationPolicyPodCidrOverprovisionConfig].
-  /// [disabled] Whether Pod CIDR overprovisioning is disabled.
-  const ClusterIpAllocationPolicyPodCidrOverprovisionConfig({
-    required this.disabled,
-  });
-
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory ClusterIpAllocationPolicyPodCidrOverprovisionConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterIpAllocationPolicyPodCidrOverprovisionConfig(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

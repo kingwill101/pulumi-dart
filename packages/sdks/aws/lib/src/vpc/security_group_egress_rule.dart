@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_group_egress_rule_args.dart';
 import 'security_group_egress_rule_state.dart';
 
@@ -166,30 +167,43 @@ import 'security_group_egress_rule_state.dart';
 class SecurityGroupEgressRule extends pulumi.CustomResource {
   /// ARN of the security group rule.
   late final pulumi.Output<String> arn;
+
   /// Destination IPv4 CIDR range.
   late final pulumi.Output<String?> cidrIpv4;
+
   /// Destination IPv6 CIDR range.
   late final pulumi.Output<String?> cidrIpv6;
+
   /// Security group rule description.
   late final pulumi.Output<String?> description;
+
   /// Start of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 type.
   late final pulumi.Output<int?> fromPort;
+
   /// IP protocol name or number. Use `-1` to specify all protocols. Note that if `ipProtocol` is set to `-1`, it translates to all protocols, all port ranges, and `fromPort` and `toPort` values should not be defined.
   late final pulumi.Output<String> ipProtocol;
+
   /// ID of the destination prefix list.
   late final pulumi.Output<String?> prefixListId;
+
   /// Destination security group that is referenced in the rule.
   late final pulumi.Output<String?> referencedSecurityGroupId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the security group.
   late final pulumi.Output<String> securityGroupId;
+
   /// ID of the security group rule.
   late final pulumi.Output<String> securityGroupRuleId;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// End of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 code.
   ///
   /// &gt; **Note** Although `cidrIpv4`, `cidrIpv6`, `prefixListId`, and `referencedSecurityGroupId` are all marked as optional, you *must* provide one of them in order to configure the destination of the traffic. The `fromPort` and `toPort` arguments are required unless `ipProtocol` is set to `-1` or `icmpv6`.
@@ -204,11 +218,11 @@ class SecurityGroupEgressRule extends pulumi.CustomResource {
     SecurityGroupEgressRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     cidrIpv4 = registerOutput<String?>('cidrIpv4');
     cidrIpv6 = registerOutput<String?>('cidrIpv6');
@@ -216,12 +230,26 @@ class SecurityGroupEgressRule extends pulumi.CustomResource {
     fromPort = registerOutput<int?>('fromPort');
     ipProtocol = registerOutput<String>('ipProtocol');
     prefixListId = registerOutput<String?>('prefixListId');
-    referencedSecurityGroupId = registerOutput<String?>('referencedSecurityGroupId');
+    referencedSecurityGroupId = registerOutput<String?>(
+      'referencedSecurityGroupId',
+    );
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
     securityGroupRuleId = registerOutput<String>('securityGroupRuleId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     toPort = registerOutput<int?>('toPort');
   }
 
@@ -244,11 +272,11 @@ class SecurityGroupEgressRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpc/securityGroupEgressRule:SecurityGroupEgressRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     cidrIpv4 = registerOutput<String?>('cidrIpv4');
     cidrIpv6 = registerOutput<String?>('cidrIpv6');
@@ -256,12 +284,26 @@ class SecurityGroupEgressRule extends pulumi.CustomResource {
     fromPort = registerOutput<int?>('fromPort');
     ipProtocol = registerOutput<String>('ipProtocol');
     prefixListId = registerOutput<String?>('prefixListId');
-    referencedSecurityGroupId = registerOutput<String?>('referencedSecurityGroupId');
+    referencedSecurityGroupId = registerOutput<String?>(
+      'referencedSecurityGroupId',
+    );
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
     securityGroupRuleId = registerOutput<String>('securityGroupRuleId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     toPort = registerOutput<int?>('toPort');
   }
 
@@ -281,12 +323,26 @@ class SecurityGroupEgressRule extends pulumi.CustomResource {
     fromPort = registerOutput<int?>('fromPort');
     ipProtocol = registerOutput<String>('ipProtocol');
     prefixListId = registerOutput<String?>('prefixListId');
-    referencedSecurityGroupId = registerOutput<String?>('referencedSecurityGroupId');
+    referencedSecurityGroupId = registerOutput<String?>(
+      'referencedSecurityGroupId',
+    );
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
     securityGroupRuleId = registerOutput<String>('securityGroupRuleId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     toPort = registerOutput<int?>('toPort');
   }
 }

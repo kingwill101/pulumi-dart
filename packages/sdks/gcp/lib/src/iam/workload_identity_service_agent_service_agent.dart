@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadIdentityServiceAgentServiceAgent {
+class const WorkloadIdentityServiceAgentServiceAgent({
   /// (Output)
-  final pulumi.Input<String?>? container;
-  /// (Output)
-  final pulumi.Input<String?>? name;
-  /// (Output)
-  final pulumi.Input<String?>? principal;
-  /// (Output)
-  final pulumi.Input<String?>? role;
-  /// (Output)
-  final pulumi.Input<String?>? serviceProducer;
-  /// (Output)
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? container,
 
-  /// Creates a new [WorkloadIdentityServiceAgentServiceAgent].
-  /// [container] (Output)
-  /// [name] (Output)
-  /// [principal] (Output)
-  /// [role] (Output)
-  /// [serviceProducer] (Output)
-  /// [state] (Output)
-  const WorkloadIdentityServiceAgentServiceAgent({
-    this.container,
-    this.name,
-    this.principal,
-    this.role,
-    this.serviceProducer,
-    this.state,
-  });
+  /// (Output)
+  final pulumi.Input<String?>? name,
 
+  /// (Output)
+  final pulumi.Input<String?>? principal,
+
+  /// (Output)
+  final pulumi.Input<String?>? role,
+
+  /// (Output)
+  final pulumi.Input<String?>? serviceProducer,
+
+  /// (Output)
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'container': ?container,
@@ -43,14 +32,23 @@ class WorkloadIdentityServiceAgentServiceAgent {
     };
   }
 
-  factory WorkloadIdentityServiceAgentServiceAgent.fromMap(Map<String, dynamic> map) {
-    return WorkloadIdentityServiceAgentServiceAgent(
-      container: (() { final guardedValue = map['container']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principal: (() { final guardedValue = map['principal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceProducer: (() { final guardedValue = map['serviceProducer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      container: pulumi.decodeOptionalInput(
+        map['container'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      principal: pulumi.decodeOptionalInput(
+        map['principal'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      serviceProducer: pulumi.decodeOptionalInput(
+        map['serviceProducer'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

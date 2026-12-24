@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskTaskReportConfigS3Destination {
+class const TaskTaskReportConfigS3Destination({
   /// ARN of the IAM policy that allows DataSync to upload a task report to your S3 bucket.
-  final pulumi.Input<String> bucketAccessRoleArn;
+  required final pulumi.Input<String> bucketAccessRoleArn,
+
   /// Specifies the ARN of the S3 bucket where DataSync uploads your report.
-  final pulumi.Input<String> s3BucketArn;
+  required final pulumi.Input<String> s3BucketArn,
+
   /// Specifies a bucket prefix for your report.
-  final pulumi.Input<String?>? subdirectory;
-
-  /// Creates a new [TaskTaskReportConfigS3Destination].
-  /// [bucketAccessRoleArn] ARN of the IAM policy that allows DataSync to upload a task report to your S3 bucket.
-  /// [s3BucketArn] Specifies the ARN of the S3 bucket where DataSync uploads your report.
-  /// [subdirectory] Specifies a bucket prefix for your report.
-  const TaskTaskReportConfigS3Destination({
-    required this.bucketAccessRoleArn,
-    required this.s3BucketArn,
-    this.subdirectory,
-  });
-
+  final pulumi.Input<String?>? subdirectory,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketAccessRoleArn': bucketAccessRoleArn,
@@ -28,11 +20,17 @@ class TaskTaskReportConfigS3Destination {
     };
   }
 
-  factory TaskTaskReportConfigS3Destination.fromMap(Map<String, dynamic> map) {
-    return TaskTaskReportConfigS3Destination(
-      bucketAccessRoleArn: pulumi.Input.fromValue(map['bucketAccessRoleArn'] as String),
-      s3BucketArn: pulumi.Input.fromValue(map['s3BucketArn'] as String),
-      subdirectory: (() { final guardedValue = map['subdirectory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketAccessRoleArn: pulumi.decodeInput(
+        map['bucketAccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      s3BucketArn: pulumi.decodeInput(map['s3BucketArn'], pulumi.decodeString),
+      subdirectory: pulumi.decodeOptionalInput(
+        map['subdirectory'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

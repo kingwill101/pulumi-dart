@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_input_iot_hub_args.dart';
 import 'stream_input_iot_hub_serialization.dart';
 import 'stream_input_iot_hub_state.dart';
@@ -362,20 +363,28 @@ import 'stream_input_iot_hub_state.dart';
 class StreamInputIotHub extends pulumi.CustomResource {
   /// The IoT Hub endpoint to connect to (ie. messages/events, messages/operationsMonitoringEvents, etc.).
   late final pulumi.Output<String> endpoint;
+
   /// The name of an Event Hub Consumer Group that should be used to read events from the Event Hub. Specifying distinct consumer group names for multiple inputs allows each of those inputs to receive the same events from the Event Hub.
   late final pulumi.Output<String> eventhubConsumerGroupName;
+
   /// The name or the URI of the IoT Hub.
   late final pulumi.Output<String> iothubNamespace;
+
   /// The name of the Stream Input IoTHub. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Stream Analytics Job exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `serialization` block as defined below.
   late final pulumi.Output<StreamInputIotHubSerialization> serialization;
+
   /// The shared access policy key for the specified shared access policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sharedAccessPolicyKey;
+
   /// The shared access policy name for the Event Hub, Service Bus Queue, Service Bus Topic, etc.
   late final pulumi.Output<String> sharedAccessPolicyName;
+
   /// The name of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobName;
 
@@ -388,19 +397,30 @@ class StreamInputIotHub extends pulumi.CustomResource {
     StreamInputIotHubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/streamInputIotHub:StreamInputIotHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['sharedAccessPolicyKey'],
-        ) {
+         'azure:streamanalytics/streamInputIotHub:StreamInputIotHub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['sharedAccessPolicyKey'],
+       ) {
     endpoint = registerOutput<String>('endpoint');
-    eventhubConsumerGroupName = registerOutput<String>('eventhubConsumerGroupName');
+    eventhubConsumerGroupName = registerOutput<String>(
+      'eventhubConsumerGroupName',
+    );
     iothubNamespace = registerOutput<String>('iothubNamespace');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serialization = registerOutput<StreamInputIotHubSerialization>('serialization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamInputIotHubSerialization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sharedAccessPolicyKey = registerOutput<String>('sharedAccessPolicyKey', isSecret: true);
+    serialization = registerOutput<StreamInputIotHubSerialization>(
+      'serialization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamInputIotHubSerialization.fromMap,
+      ),
+    );
+    sharedAccessPolicyKey = registerOutput<String>(
+      'sharedAccessPolicyKey',
+      isSecret: true,
+    );
     sharedAccessPolicyName = registerOutput<String>('sharedAccessPolicyName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
   }
@@ -424,18 +444,29 @@ class StreamInputIotHub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/streamInputIotHub:StreamInputIotHub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/streamInputIotHub:StreamInputIotHub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     endpoint = registerOutput<String>('endpoint');
-    eventhubConsumerGroupName = registerOutput<String>('eventhubConsumerGroupName');
+    eventhubConsumerGroupName = registerOutput<String>(
+      'eventhubConsumerGroupName',
+    );
     iothubNamespace = registerOutput<String>('iothubNamespace');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serialization = registerOutput<StreamInputIotHubSerialization>('serialization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamInputIotHubSerialization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sharedAccessPolicyKey = registerOutput<String>('sharedAccessPolicyKey', isSecret: true);
+    serialization = registerOutput<StreamInputIotHubSerialization>(
+      'serialization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamInputIotHubSerialization.fromMap,
+      ),
+    );
+    sharedAccessPolicyKey = registerOutput<String>(
+      'sharedAccessPolicyKey',
+      isSecret: true,
+    );
     sharedAccessPolicyName = registerOutput<String>('sharedAccessPolicyName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
   }
@@ -447,16 +478,27 @@ class StreamInputIotHub extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['sharedAccessPolicyKey'],
+        additionalSecretOutputs: const ['sharedAccessPolicyKey'],
         isResourceReference: true,
       ) {
     endpoint = registerOutput<String>('endpoint');
-    eventhubConsumerGroupName = registerOutput<String>('eventhubConsumerGroupName');
+    eventhubConsumerGroupName = registerOutput<String>(
+      'eventhubConsumerGroupName',
+    );
     iothubNamespace = registerOutput<String>('iothubNamespace');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serialization = registerOutput<StreamInputIotHubSerialization>('serialization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamInputIotHubSerialization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sharedAccessPolicyKey = registerOutput<String>('sharedAccessPolicyKey', isSecret: true);
+    serialization = registerOutput<StreamInputIotHubSerialization>(
+      'serialization',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamInputIotHubSerialization.fromMap,
+      ),
+    );
+    sharedAccessPolicyKey = registerOutput<String>(
+      'sharedAccessPolicyKey',
+      isSecret: true,
+    );
     sharedAccessPolicyName = registerOutput<String>('sharedAccessPolicyName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_args.dart';
 import 'region_state.dart';
 import 'region_timeouts.dart';
@@ -171,12 +172,15 @@ import 'region_timeouts.dart';
 class Region extends pulumi.CustomResource {
   /// ARN of the IAM Identity Center instance.
   late final pulumi.Output<String> instanceArn;
+
   /// Region where Terraform calls the SSO Admin API for this resource. Defaults to the Region in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// AWS Region to add (for example, `us-east-1`). Changing this forces a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> regionName;
+
   /// Current Region status. Valid values are `ACTIVE`, `ADDING`, and `REMOVING`.
   late final pulumi.Output<String> status;
   late final pulumi.Output<RegionTimeouts?> timeouts;
@@ -185,21 +189,22 @@ class Region extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Region]. {@macro pulumi_ssoadmin_region_region_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Region(
-    String name, {
-    RegionArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:ssoadmin/region:Region',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Region(String name, {RegionArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:ssoadmin/region:Region',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     instanceArn = registerOutput<String>('instanceArn');
     region = registerOutput<String>('region');
     regionName = registerOutput<String>('regionName');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<RegionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<RegionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Region] resource's state with the given [name] and [id].
@@ -221,16 +226,20 @@ class Region extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/region:Region',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssoadmin/region:Region',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     region = registerOutput<String>('region');
     regionName = registerOutput<String>('regionName');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<RegionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<RegionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Region] resource.
@@ -246,6 +255,10 @@ class Region extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regionName = registerOutput<String>('regionName');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<RegionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<RegionTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionTimeouts.fromMap),
+    );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoadBalancerPoolOriginSteering {
+class const LoadBalancerPoolOriginSteering({
   /// The type of origin steering policy to use.
-  final pulumi.Input<String?>? policy;
-
-  /// Creates a new [LoadBalancerPoolOriginSteering].
-  /// [policy] The type of origin steering policy to use.
-  const LoadBalancerPoolOriginSteering({
-    this.policy,
-  });
-
+  final pulumi.Input<String?>? policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policy': ?policy,
-    };
+    return <String, dynamic>{'policy': ?policy};
   }
 
-  factory LoadBalancerPoolOriginSteering.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerPoolOriginSteering(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
     );
   }
 }

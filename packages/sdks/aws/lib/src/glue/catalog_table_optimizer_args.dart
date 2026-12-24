@@ -1,46 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'catalog_table_optimizer_configuration.dart';
 
 /// {@template pulumi_glue_catalog_table_optimizer_catalog_table_optimizer_args_doc}
 /// The set of arguments for CatalogTableOptimizer.
 /// {@endtemplate}
 /// {@macro pulumi_glue_catalog_table_optimizer_catalog_table_optimizer_args_doc}
-class CatalogTableOptimizerArgs {
+class const CatalogTableOptimizerArgs({
   /// Catalog ID of the table.
-  final pulumi.Input<String> catalogId;
+  required final pulumi.Input<String> catalogId,
+
   /// Configuration block that defines the table optimizer settings. See `configuration` Block for additional details.
-  final pulumi.Input<CatalogTableOptimizerConfiguration> configuration;
+  required final pulumi.Input<CatalogTableOptimizerConfiguration> configuration,
+
   /// Name of the database in the catalog in which the table resides.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the table.
-  final pulumi.Input<String> tableName;
+  required final pulumi.Input<String> tableName,
+
   /// Type of table optimizer. Valid values are `compaction`, `retention`, and `orphanFileDeletion`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [CatalogTableOptimizerArgs].
-  /// [catalogId] Catalog ID of the table.
-  /// [configuration] Configuration block that defines the table optimizer settings. See `configuration` Block for additional details.
-  /// [databaseName] Name of the database in the catalog in which the table resides.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tableName] Name of the table.
-  /// [type] Type of table optimizer. Valid values are `compaction`, `retention`, and `orphanFileDeletion`.
-  const CatalogTableOptimizerArgs({
-    required this.catalogId,
-    required this.configuration,
-    required this.databaseName,
-    this.region,
-    required this.tableName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogId': catalogId,
-      'configuration': pulumi.Input.mapInputValue<CatalogTableOptimizerConfiguration, Map<String, dynamic>>(configuration, (value) => value.toMap()),
+      'configuration':
+          pulumi.Input.mapInputValue<
+            CatalogTableOptimizerConfiguration,
+            Map<String, dynamic>
+          >(configuration, (value) => value.toMap()),
       'databaseName': databaseName,
       'region': ?region,
       'tableName': tableName,
@@ -48,14 +42,20 @@ class CatalogTableOptimizerArgs {
     };
   }
 
-  factory CatalogTableOptimizerArgs.fromMap(Map<String, dynamic> map) {
-    return CatalogTableOptimizerArgs(
-      catalogId: pulumi.Input.fromValue(map['catalogId'] as String),
-      configuration: pulumi.Input.fromValue(CatalogTableOptimizerConfiguration.fromMap((map['configuration']! as Map).cast<String, dynamic>())),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogId: pulumi.decodeInput(map['catalogId'], pulumi.decodeString),
+      configuration: pulumi.decodeObjectInput(
+        map['configuration'],
+        CatalogTableOptimizerConfiguration.fromMap,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

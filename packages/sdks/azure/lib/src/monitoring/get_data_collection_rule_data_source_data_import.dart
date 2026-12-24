@@ -1,27 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_collection_rule_data_source_data_import_event_hub_data_source.dart';
 
-class GetDataCollectionRuleDataSourceDataImport {
+class const GetDataCollectionRuleDataSourceDataImport({
   /// An `eventHubDataSource` block as defined below.
-  final pulumi.Input<List<GetDataCollectionRuleDataSourceDataImportEventHubDataSource>> eventHubDataSources;
-
-  /// Creates a new [GetDataCollectionRuleDataSourceDataImport].
-  /// [eventHubDataSources] An `eventHubDataSource` block as defined below.
-  const GetDataCollectionRuleDataSourceDataImport({
-    required this.eventHubDataSources,
-  });
-
+  required final pulumi.Input<
+    List<GetDataCollectionRuleDataSourceDataImportEventHubDataSource>
+  >
+  eventHubDataSources,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'eventHubDataSources': pulumi.Input.mapInputValue<List<GetDataCollectionRuleDataSourceDataImportEventHubDataSource>, List<Map<String, dynamic>>>(eventHubDataSources, (value) => pulumi.Input.encodeList<GetDataCollectionRuleDataSourceDataImportEventHubDataSource, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'eventHubDataSources':
+          pulumi.Input.mapInputValue<
+            List<GetDataCollectionRuleDataSourceDataImportEventHubDataSource>,
+            List<Map<String, dynamic>>
+          >(
+            eventHubDataSources,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetDataCollectionRuleDataSourceDataImportEventHubDataSource,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetDataCollectionRuleDataSourceDataImport.fromMap(Map<String, dynamic> map) {
-    return GetDataCollectionRuleDataSourceDataImport(
-      eventHubDataSources: pulumi.Input.fromValue(pulumi.Input.decodeList<GetDataCollectionRuleDataSourceDataImportEventHubDataSource>(map['eventHubDataSources']!, (value) => GetDataCollectionRuleDataSourceDataImportEventHubDataSource.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventHubDataSources: pulumi.decodeInput(
+        map['eventHubDataSources'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetDataCollectionRuleDataSourceDataImportEventHubDataSource.fromMap,
+        ),
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the final state "drop" and associated resource.
-class DropInfoResponse {
+class const DropInfoResponse({
   /// Cause that the packet is dropped.
-  final pulumi.Input<String> cause;
+  required final pulumi.Input<String> cause,
+
   /// URI of the resource that caused the drop.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [DropInfoResponse].
-  /// [cause] Cause that the packet is dropped.
-  /// [resourceUri] URI of the resource that caused the drop.
-  const DropInfoResponse({
-    required this.cause,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cause': cause,
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'cause': cause, 'resourceUri': resourceUri};
   }
 
-  factory DropInfoResponse.fromMap(Map<String, dynamic> map) {
-    return DropInfoResponse(
-      cause: pulumi.Input.fromValue(map['cause'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cause: pulumi.decodeInput(map['cause'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

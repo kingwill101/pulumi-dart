@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig {
+class const GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig({
   /// Time from which the config was effective. This is service-provided.
-  final pulumi.Input<String> effectiveTime;
+  required final pulumi.Input<String> effectiveTime,
+
   /// Whether CMEK is restricted for new objects within the bucket. If FullyRestricted, new objects can't be created using CMEK encryption. If NotRestricted or unset, creation of new objects with CMEK encryption is allowed.
-  final pulumi.Input<String> restrictionMode;
-
-  /// Creates a new [GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig].
-  /// [effectiveTime] Time from which the config was effective. This is service-provided.
-  /// [restrictionMode] Whether CMEK is restricted for new objects within the bucket. If FullyRestricted, new objects can't be created using CMEK encryption. If NotRestricted or unset, creation of new objects with CMEK encryption is allowed.
-  const GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig({
-    required this.effectiveTime,
-    required this.restrictionMode,
-  });
-
+  required final pulumi.Input<String> restrictionMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'effectiveTime': effectiveTime,
@@ -23,10 +16,16 @@ class GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig {
     };
   }
 
-  factory GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig.fromMap(Map<String, dynamic> map) {
-    return GetBucketEncryptionCustomerManagedEncryptionEnforcementConfig(
-      effectiveTime: pulumi.Input.fromValue(map['effectiveTime'] as String),
-      restrictionMode: pulumi.Input.fromValue(map['restrictionMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effectiveTime: pulumi.decodeInput(
+        map['effectiveTime'],
+        pulumi.decodeString,
+      ),
+      restrictionMode: pulumi.decodeInput(
+        map['restrictionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstanceMetadataCreatedFromEmdashPlugin {
+class const GetAiSearchInstanceMetadataCreatedFromEmdashPlugin({
   /// Available values: "native", "rest".
-  final pulumi.Input<String> type;
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetAiSearchInstanceMetadataCreatedFromEmdashPlugin].
-  /// [type] Available values: "native", "rest".
-  /// [version] Required.
-  const GetAiSearchInstanceMetadataCreatedFromEmdashPlugin({
-    required this.type,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> type,
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'version': version,
-    };
+    return <String, dynamic>{'type': type, 'version': version};
   }
 
-  factory GetAiSearchInstanceMetadataCreatedFromEmdashPlugin.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstanceMetadataCreatedFromEmdashPlugin(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

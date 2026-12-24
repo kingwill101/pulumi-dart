@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'segment_args.dart';
 import 'segment_state.dart';
 
@@ -454,24 +455,34 @@ import 'segment_state.dart';
 class Segment extends pulumi.CustomResource {
   /// The ARN of the segment.
   late final pulumi.Output<String> arn;
+
   /// The date and time that the segment is created.
   late final pulumi.Output<String> createdTime;
+
   /// Specifies the description of the segment.
   late final pulumi.Output<String?> description;
+
   /// The number of experiments that this segment is used in. This count includes all current experiments, not just those that are currently running.
   late final pulumi.Output<int> experimentCount;
+
   /// The date and time that this segment was most recently updated.
   late final pulumi.Output<String> lastUpdatedTime;
+
   /// The number of launches that this segment is used in. This count includes all current launches, not just those that are currently running.
   late final pulumi.Output<int> launchCount;
+
   /// A name for the segment.
   late final pulumi.Output<String> name;
+
   /// The pattern to use for the segment. For more information about pattern syntax, see [Segment rule pattern syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Evidently-segments.html#CloudWatch-Evidently-segments-syntax.html).
   late final pulumi.Output<String> pattern;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tags to apply to the segment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -484,11 +495,11 @@ class Segment extends pulumi.CustomResource {
     SegmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:evidently/segment:Segment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:evidently/segment:Segment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdTime = registerOutput<String>('createdTime');
     description = registerOutput<String?>('description');
@@ -498,8 +509,20 @@ class Segment extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     pattern = registerOutput<String>('pattern');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Segment] resource's state with the given [name] and [id].
@@ -521,11 +544,11 @@ class Segment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:evidently/segment:Segment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:evidently/segment:Segment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdTime = registerOutput<String>('createdTime');
     description = registerOutput<String?>('description');
@@ -535,8 +558,20 @@ class Segment extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     pattern = registerOutput<String>('pattern');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Segment] resource.
@@ -554,10 +589,22 @@ class Segment extends pulumi.CustomResource {
     experimentCount = registerOutput<int>('experimentCount');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
     launchCount = registerOutput<int>('launchCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     pattern = registerOutput<String>('pattern');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

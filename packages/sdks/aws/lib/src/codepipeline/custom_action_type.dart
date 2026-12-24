@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_action_type_args.dart';
 import 'custom_action_type_configuration_property.dart';
 import 'custom_action_type_input_artifact_details.dart';
@@ -196,19 +197,27 @@ import 'custom_action_type_state.dart';
 class CustomActionType extends pulumi.CustomResource {
   /// The action ARN.
   late final pulumi.Output<String> arn;
+
   /// The category of the custom action. Valid values: `Source`, `Build`, `Deploy`, `Test`, `Invoke`, `Approval`
   late final pulumi.Output<String> category;
+
   /// The configuration properties for the custom action. Max 10 items.
-  late final pulumi.Output<List<CustomActionTypeConfigurationProperty>?> configurationProperties;
-  late final pulumi.Output<CustomActionTypeInputArtifactDetails> inputArtifactDetails;
-  late final pulumi.Output<CustomActionTypeOutputArtifactDetails> outputArtifactDetails;
+  late final pulumi.Output<List<CustomActionTypeConfigurationProperty>?>
+  configurationProperties;
+  late final pulumi.Output<CustomActionTypeInputArtifactDetails>
+  inputArtifactDetails;
+  late final pulumi.Output<CustomActionTypeOutputArtifactDetails>
+  outputArtifactDetails;
+
   /// The creator of the action being called.
   late final pulumi.Output<String> owner;
   late final pulumi.Output<String> providerName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<CustomActionTypeSettings?> settings;
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<String> version;
@@ -222,22 +231,61 @@ class CustomActionType extends pulumi.CustomResource {
     CustomActionTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codepipeline/customActionType:CustomActionType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:codepipeline/customActionType:CustomActionType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     category = registerOutput<String>('category');
-    configurationProperties = registerOutput<List<CustomActionTypeConfigurationProperty>?>('configurationProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomActionTypeConfigurationProperty>(guardedValue, (value) => CustomActionTypeConfigurationProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    inputArtifactDetails = registerOutput<CustomActionTypeInputArtifactDetails>('inputArtifactDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeInputArtifactDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    outputArtifactDetails = registerOutput<CustomActionTypeOutputArtifactDetails>('outputArtifactDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeOutputArtifactDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationProperties =
+        registerOutput<List<CustomActionTypeConfigurationProperty>?>(
+          'configurationProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomActionTypeConfigurationProperty.fromMap,
+            ),
+          ),
+        );
+    inputArtifactDetails = registerOutput<CustomActionTypeInputArtifactDetails>(
+      'inputArtifactDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomActionTypeInputArtifactDetails.fromMap,
+      ),
+    );
+    outputArtifactDetails =
+        registerOutput<CustomActionTypeOutputArtifactDetails>(
+          'outputArtifactDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomActionTypeOutputArtifactDetails.fromMap,
+          ),
+        );
     owner = registerOutput<String>('owner');
     providerName = registerOutput<String>('providerName');
     region = registerOutput<String>('region');
-    settings = registerOutput<CustomActionTypeSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    settings = registerOutput<CustomActionTypeSettings?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomActionTypeSettings.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 
@@ -260,22 +308,61 @@ class CustomActionType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codepipeline/customActionType:CustomActionType',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codepipeline/customActionType:CustomActionType',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     category = registerOutput<String>('category');
-    configurationProperties = registerOutput<List<CustomActionTypeConfigurationProperty>?>('configurationProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomActionTypeConfigurationProperty>(guardedValue, (value) => CustomActionTypeConfigurationProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    inputArtifactDetails = registerOutput<CustomActionTypeInputArtifactDetails>('inputArtifactDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeInputArtifactDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    outputArtifactDetails = registerOutput<CustomActionTypeOutputArtifactDetails>('outputArtifactDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeOutputArtifactDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationProperties =
+        registerOutput<List<CustomActionTypeConfigurationProperty>?>(
+          'configurationProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomActionTypeConfigurationProperty.fromMap,
+            ),
+          ),
+        );
+    inputArtifactDetails = registerOutput<CustomActionTypeInputArtifactDetails>(
+      'inputArtifactDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomActionTypeInputArtifactDetails.fromMap,
+      ),
+    );
+    outputArtifactDetails =
+        registerOutput<CustomActionTypeOutputArtifactDetails>(
+          'outputArtifactDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomActionTypeOutputArtifactDetails.fromMap,
+          ),
+        );
     owner = registerOutput<String>('owner');
     providerName = registerOutput<String>('providerName');
     region = registerOutput<String>('region');
-    settings = registerOutput<CustomActionTypeSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    settings = registerOutput<CustomActionTypeSettings?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomActionTypeSettings.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 
@@ -290,15 +377,54 @@ class CustomActionType extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     category = registerOutput<String>('category');
-    configurationProperties = registerOutput<List<CustomActionTypeConfigurationProperty>?>('configurationProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomActionTypeConfigurationProperty>(guardedValue, (value) => CustomActionTypeConfigurationProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    inputArtifactDetails = registerOutput<CustomActionTypeInputArtifactDetails>('inputArtifactDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeInputArtifactDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    outputArtifactDetails = registerOutput<CustomActionTypeOutputArtifactDetails>('outputArtifactDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeOutputArtifactDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationProperties =
+        registerOutput<List<CustomActionTypeConfigurationProperty>?>(
+          'configurationProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomActionTypeConfigurationProperty.fromMap,
+            ),
+          ),
+        );
+    inputArtifactDetails = registerOutput<CustomActionTypeInputArtifactDetails>(
+      'inputArtifactDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomActionTypeInputArtifactDetails.fromMap,
+      ),
+    );
+    outputArtifactDetails =
+        registerOutput<CustomActionTypeOutputArtifactDetails>(
+          'outputArtifactDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomActionTypeOutputArtifactDetails.fromMap,
+          ),
+        );
     owner = registerOutput<String>('owner');
     providerName = registerOutput<String>('providerName');
     region = registerOutput<String>('region');
-    settings = registerOutput<CustomActionTypeSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomActionTypeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    settings = registerOutput<CustomActionTypeSettings?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomActionTypeSettings.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 }

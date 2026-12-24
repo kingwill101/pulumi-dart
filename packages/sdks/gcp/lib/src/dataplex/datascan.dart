@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'datascan_args.dart';
 import 'datascan_data.dart';
 import 'datascan_data_discovery_spec.dart';
@@ -8701,23 +8702,31 @@ import 'datascan_state.dart';
 class Datascan extends pulumi.CustomResource {
   /// The time when the scan was created.
   late final pulumi.Output<String> createTime;
+
   /// The data source for DataScan.
   /// Structure is documented below.
   late final pulumi.Output<DatascanData> data;
+
   /// DataDiscoveryScan related setting.
   /// Structure is documented below.
   late final pulumi.Output<DatascanDataDiscoverySpec?> dataDiscoverySpec;
+
   /// DataDocumentationScan related setting.
   /// Structure is documented below.
-  late final pulumi.Output<DatascanDataDocumentationSpec?> dataDocumentationSpec;
+  late final pulumi.Output<DatascanDataDocumentationSpec?>
+  dataDocumentationSpec;
+
   /// DataProfileScan related setting.
   /// Structure is documented below.
   late final pulumi.Output<DatascanDataProfileSpec?> dataProfileSpec;
+
   /// DataQualityScan related setting.
   /// Structure is documented below.
   late final pulumi.Output<DatascanDataQualitySpec?> dataQualitySpec;
+
   /// DataScan identifier. Must contain only lowercase letters, numbers and hyphens. Must start with a letter. Must end with a number or a letter.
   late final pulumi.Output<String> dataScanId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -8725,42 +8734,57 @@ class Datascan extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the scan.
   late final pulumi.Output<String?> description;
+
   /// User friendly display name.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The identity to run the datascan. If not specified, defaults to the Dataplex Service Agent.
   /// Structure is documented below.
   late final pulumi.Output<DatascanExecutionIdentity?> executionIdentity;
+
   /// DataScan execution settings.
   /// Structure is documented below.
   late final pulumi.Output<DatascanExecutionSpec> executionSpec;
+
   /// Status of the data scan execution.
   /// Structure is documented below.
   late final pulumi.Output<List<DatascanExecutionStatus>> executionStatuses;
+
   /// User-defined labels for the scan. A list of key-&gt;value pairs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location where the data scan should reside.
   late final pulumi.Output<String> location;
+
   /// The relative resource name of the scan, of the form: projects/{project}/locations/{locationId}/dataScans/{datascan_id}, where project refers to a projectId or projectNumber and locationId refers to a GCP region.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Current state of the DataScan.
   late final pulumi.Output<String> state;
+
   /// The type of DataScan.
   late final pulumi.Output<String> type;
+
   /// System generated globally unique ID for the scan. This ID will be different if the scan is deleted and re-created with the same name.
   late final pulumi.Output<String> uid;
+
   /// The time when the scan was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -8773,31 +8797,87 @@ class Datascan extends pulumi.CustomResource {
     DatascanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/datascan:Datascan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:dataplex/datascan:Datascan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
-    data = registerOutput<DatascanData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDiscoverySpec = registerOutput<DatascanDataDiscoverySpec?>('dataDiscoverySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataDiscoverySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDocumentationSpec = registerOutput<DatascanDataDocumentationSpec?>('dataDocumentationSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataDocumentationSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataProfileSpec = registerOutput<DatascanDataProfileSpec?>('dataProfileSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataProfileSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataQualitySpec = registerOutput<DatascanDataQualitySpec?>('dataQualitySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataQualitySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<DatascanData>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DatascanData.fromMap),
+    );
+    dataDiscoverySpec = registerOutput<DatascanDataDiscoverySpec?>(
+      'dataDiscoverySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataDiscoverySpec.fromMap),
+    );
+    dataDocumentationSpec = registerOutput<DatascanDataDocumentationSpec?>(
+      'dataDocumentationSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatascanDataDocumentationSpec.fromMap,
+      ),
+    );
+    dataProfileSpec = registerOutput<DatascanDataProfileSpec?>(
+      'dataProfileSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataProfileSpec.fromMap),
+    );
+    dataQualitySpec = registerOutput<DatascanDataQualitySpec?>(
+      'dataQualitySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataQualitySpec.fromMap),
+    );
     dataScanId = registerOutput<String>('dataScanId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    executionIdentity = registerOutput<DatascanExecutionIdentity?>('executionIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanExecutionIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executionSpec = registerOutput<DatascanExecutionSpec>('executionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanExecutionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executionStatuses = registerOutput<List<DatascanExecutionStatus>>('executionStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatascanExecutionStatus>(guardedValue, (value) => DatascanExecutionStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    executionIdentity = registerOutput<DatascanExecutionIdentity?>(
+      'executionIdentity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanExecutionIdentity.fromMap),
+    );
+    executionSpec = registerOutput<DatascanExecutionSpec>(
+      'executionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanExecutionSpec.fromMap),
+    );
+    executionStatuses = registerOutput<List<DatascanExecutionStatus>>(
+      'executionStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DatascanExecutionStatus.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
@@ -8823,30 +8903,86 @@ class Datascan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataplex/datascan:Datascan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataplex/datascan:Datascan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    data = registerOutput<DatascanData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDiscoverySpec = registerOutput<DatascanDataDiscoverySpec?>('dataDiscoverySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataDiscoverySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDocumentationSpec = registerOutput<DatascanDataDocumentationSpec?>('dataDocumentationSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataDocumentationSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataProfileSpec = registerOutput<DatascanDataProfileSpec?>('dataProfileSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataProfileSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataQualitySpec = registerOutput<DatascanDataQualitySpec?>('dataQualitySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataQualitySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<DatascanData>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DatascanData.fromMap),
+    );
+    dataDiscoverySpec = registerOutput<DatascanDataDiscoverySpec?>(
+      'dataDiscoverySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataDiscoverySpec.fromMap),
+    );
+    dataDocumentationSpec = registerOutput<DatascanDataDocumentationSpec?>(
+      'dataDocumentationSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatascanDataDocumentationSpec.fromMap,
+      ),
+    );
+    dataProfileSpec = registerOutput<DatascanDataProfileSpec?>(
+      'dataProfileSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataProfileSpec.fromMap),
+    );
+    dataQualitySpec = registerOutput<DatascanDataQualitySpec?>(
+      'dataQualitySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataQualitySpec.fromMap),
+    );
     dataScanId = registerOutput<String>('dataScanId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    executionIdentity = registerOutput<DatascanExecutionIdentity?>('executionIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanExecutionIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executionSpec = registerOutput<DatascanExecutionSpec>('executionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanExecutionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executionStatuses = registerOutput<List<DatascanExecutionStatus>>('executionStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatascanExecutionStatus>(guardedValue, (value) => DatascanExecutionStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    executionIdentity = registerOutput<DatascanExecutionIdentity?>(
+      'executionIdentity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanExecutionIdentity.fromMap),
+    );
+    executionSpec = registerOutput<DatascanExecutionSpec>(
+      'executionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanExecutionSpec.fromMap),
+    );
+    executionStatuses = registerOutput<List<DatascanExecutionStatus>>(
+      'executionStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DatascanExecutionStatus.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     this.state = registerOutput<String>('state');
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');
@@ -8860,28 +8996,84 @@ class Datascan extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    data = registerOutput<DatascanData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDiscoverySpec = registerOutput<DatascanDataDiscoverySpec?>('dataDiscoverySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataDiscoverySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDocumentationSpec = registerOutput<DatascanDataDocumentationSpec?>('dataDocumentationSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataDocumentationSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataProfileSpec = registerOutput<DatascanDataProfileSpec?>('dataProfileSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataProfileSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataQualitySpec = registerOutput<DatascanDataQualitySpec?>('dataQualitySpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanDataQualitySpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    data = registerOutput<DatascanData>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, DatascanData.fromMap),
+    );
+    dataDiscoverySpec = registerOutput<DatascanDataDiscoverySpec?>(
+      'dataDiscoverySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataDiscoverySpec.fromMap),
+    );
+    dataDocumentationSpec = registerOutput<DatascanDataDocumentationSpec?>(
+      'dataDocumentationSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatascanDataDocumentationSpec.fromMap,
+      ),
+    );
+    dataProfileSpec = registerOutput<DatascanDataProfileSpec?>(
+      'dataProfileSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataProfileSpec.fromMap),
+    );
+    dataQualitySpec = registerOutput<DatascanDataQualitySpec?>(
+      'dataQualitySpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanDataQualitySpec.fromMap),
+    );
     dataScanId = registerOutput<String>('dataScanId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    executionIdentity = registerOutput<DatascanExecutionIdentity?>('executionIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanExecutionIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executionSpec = registerOutput<DatascanExecutionSpec>('executionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatascanExecutionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    executionStatuses = registerOutput<List<DatascanExecutionStatus>>('executionStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatascanExecutionStatus>(guardedValue, (value) => DatascanExecutionStatus.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    executionIdentity = registerOutput<DatascanExecutionIdentity?>(
+      'executionIdentity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanExecutionIdentity.fromMap),
+    );
+    executionSpec = registerOutput<DatascanExecutionSpec>(
+      'executionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatascanExecutionSpec.fromMap),
+    );
+    executionStatuses = registerOutput<List<DatascanExecutionStatus>>(
+      'executionStatuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DatascanExecutionStatus.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     state = registerOutput<String>('state');
     type = registerOutput<String>('type');
     uid = registerOutput<String>('uid');

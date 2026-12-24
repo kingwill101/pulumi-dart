@@ -1,41 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'push_info.dart';
 import 'queue_info.dart';
 
 /// Properties of the delivery configuration information of the event subscription.
-class DeliveryConfiguration {
+class const DeliveryConfiguration({
   /// Delivery mode of the event subscription.
-  final pulumi.Input<dynamic>? deliveryMode;
+  final pulumi.Input<dynamic>? deliveryMode,
+
   /// This property should be populated when deliveryMode is push and represents information about the push subscription.
-  final pulumi.Input<PushInfo?>? push;
+  final pulumi.Input<PushInfo?>? push,
+
   /// This property should be populated when deliveryMode is queue and represents information about the queue subscription.
-  final pulumi.Input<QueueInfo?>? queue;
-
-  /// Creates a new [DeliveryConfiguration].
-  /// [deliveryMode] Delivery mode of the event subscription.
-  /// [push] This property should be populated when deliveryMode is push and represents information about the push subscription.
-  /// [queue] This property should be populated when deliveryMode is queue and represents information about the queue subscription.
-  const DeliveryConfiguration({
-    this.deliveryMode,
-    this.push,
-    this.queue,
-  });
-
+  final pulumi.Input<QueueInfo?>? queue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryMode': ?deliveryMode,
-      'push': ?pulumi.Input.mapOptionalInputValue<PushInfo, Map<String, dynamic>>(push, (value) => value.toMap()),
-      'queue': ?pulumi.Input.mapOptionalInputValue<QueueInfo, Map<String, dynamic>>(queue, (value) => value.toMap()),
+      'push':
+          ?pulumi.Input.mapOptionalInputValue<PushInfo, Map<String, dynamic>>(
+            push,
+            (value) => value.toMap(),
+          ),
+      'queue':
+          ?pulumi.Input.mapOptionalInputValue<QueueInfo, Map<String, dynamic>>(
+            queue,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory DeliveryConfiguration.fromMap(Map<String, dynamic> map) {
-    return DeliveryConfiguration(
-      deliveryMode: (() { final guardedValue = map['deliveryMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      push: (() { final guardedValue = map['push']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PushInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      queue: (() { final guardedValue = map['queue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(QueueInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryMode: pulumi.decodeOptionalInput(
+        map['deliveryMode'],
+        (value) => value,
+      ),
+      push: pulumi.decodeOptionalObjectInput(map['push'], PushInfo.fromMap),
+      queue: pulumi.decodeOptionalObjectInput(map['queue'], QueueInfo.fromMap),
     );
   }
 }

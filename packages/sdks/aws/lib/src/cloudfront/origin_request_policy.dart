@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'origin_request_policy_args.dart';
 import 'origin_request_policy_cookies_config.dart';
 import 'origin_request_policy_headers_config.dart';
@@ -280,18 +281,25 @@ import 'origin_request_policy_state.dart';
 class OriginRequestPolicy extends pulumi.CustomResource {
   /// The origin request policy ARN.
   late final pulumi.Output<String> arn;
+
   /// Comment to describe the origin request policy.
   late final pulumi.Output<String?> comment;
+
   /// Object that determines whether any cookies in viewer requests (and if so, which cookies) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Cookies Config for more information.
   late final pulumi.Output<OriginRequestPolicyCookiesConfig> cookiesConfig;
+
   /// The current version of the origin request policy.
   late final pulumi.Output<String> etag;
+
   /// Object that determines whether any HTTP headers (and if so, which headers) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Headers Config for more information.
   late final pulumi.Output<OriginRequestPolicyHeadersConfig> headersConfig;
+
   /// Unique name to identify the origin request policy.
   late final pulumi.Output<String> name;
+
   /// Object that determines whether any URL query strings in viewer requests (and if so, which query strings) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Query String Config for more information.
-  late final pulumi.Output<OriginRequestPolicyQueryStringsConfig> queryStringsConfig;
+  late final pulumi.Output<OriginRequestPolicyQueryStringsConfig>
+  queryStringsConfig;
 
   /// Creates a new [OriginRequestPolicy].
   /// [name] The Pulumi resource name.
@@ -302,18 +310,36 @@ class OriginRequestPolicy extends pulumi.CustomResource {
     OriginRequestPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/originRequestPolicy:OriginRequestPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/originRequestPolicy:OriginRequestPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     comment = registerOutput<String?>('comment');
-    cookiesConfig = registerOutput<OriginRequestPolicyCookiesConfig>('cookiesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyCookiesConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cookiesConfig = registerOutput<OriginRequestPolicyCookiesConfig>(
+      'cookiesConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyCookiesConfig.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    headersConfig = registerOutput<OriginRequestPolicyHeadersConfig>('headersConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyHeadersConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    headersConfig = registerOutput<OriginRequestPolicyHeadersConfig>(
+      'headersConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyHeadersConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    queryStringsConfig = registerOutput<OriginRequestPolicyQueryStringsConfig>('queryStringsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyQueryStringsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    queryStringsConfig = registerOutput<OriginRequestPolicyQueryStringsConfig>(
+      'queryStringsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyQueryStringsConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [OriginRequestPolicy] resource's state with the given [name] and [id].
@@ -335,18 +361,36 @@ class OriginRequestPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/originRequestPolicy:OriginRequestPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/originRequestPolicy:OriginRequestPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     comment = registerOutput<String?>('comment');
-    cookiesConfig = registerOutput<OriginRequestPolicyCookiesConfig>('cookiesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyCookiesConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cookiesConfig = registerOutput<OriginRequestPolicyCookiesConfig>(
+      'cookiesConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyCookiesConfig.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    headersConfig = registerOutput<OriginRequestPolicyHeadersConfig>('headersConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyHeadersConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    headersConfig = registerOutput<OriginRequestPolicyHeadersConfig>(
+      'headersConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyHeadersConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    queryStringsConfig = registerOutput<OriginRequestPolicyQueryStringsConfig>('queryStringsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyQueryStringsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    queryStringsConfig = registerOutput<OriginRequestPolicyQueryStringsConfig>(
+      'queryStringsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyQueryStringsConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OriginRequestPolicy] resource.
@@ -360,10 +404,28 @@ class OriginRequestPolicy extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     comment = registerOutput<String?>('comment');
-    cookiesConfig = registerOutput<OriginRequestPolicyCookiesConfig>('cookiesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyCookiesConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cookiesConfig = registerOutput<OriginRequestPolicyCookiesConfig>(
+      'cookiesConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyCookiesConfig.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
-    headersConfig = registerOutput<OriginRequestPolicyHeadersConfig>('headersConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyHeadersConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    queryStringsConfig = registerOutput<OriginRequestPolicyQueryStringsConfig>('queryStringsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OriginRequestPolicyQueryStringsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    headersConfig = registerOutput<OriginRequestPolicyHeadersConfig>(
+      'headersConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyHeadersConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    queryStringsConfig = registerOutput<OriginRequestPolicyQueryStringsConfig>(
+      'queryStringsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OriginRequestPolicyQueryStringsConfig.fromMap,
+      ),
+    );
   }
 }

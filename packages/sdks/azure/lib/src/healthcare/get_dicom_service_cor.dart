@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDicomServiceCor {
+class const GetDicomServiceCor({
   /// Whether to allow credentials in CORS.
-  final pulumi.Input<bool> allowCredentials;
+  required final pulumi.Input<bool> allowCredentials,
+
   /// A list of allowed headers for CORS.
-  final pulumi.Input<List<String>> allowedHeaders;
+  required final pulumi.Input<List<String>> allowedHeaders,
+
   /// A list of allowed methods for CORS.
-  final pulumi.Input<List<String>> allowedMethods;
+  required final pulumi.Input<List<String>> allowedMethods,
+
   /// A list of allowed origins for CORS.
-  final pulumi.Input<List<String>> allowedOrigins;
+  required final pulumi.Input<List<String>> allowedOrigins,
+
   /// The maximum age in seconds for the CORS configuration.
-  final pulumi.Input<int> maxAgeInSeconds;
-
-  /// Creates a new [GetDicomServiceCor].
-  /// [allowCredentials] Whether to allow credentials in CORS.
-  /// [allowedHeaders] A list of allowed headers for CORS.
-  /// [allowedMethods] A list of allowed methods for CORS.
-  /// [allowedOrigins] A list of allowed origins for CORS.
-  /// [maxAgeInSeconds] The maximum age in seconds for the CORS configuration.
-  const GetDicomServiceCor({
-    required this.allowCredentials,
-    required this.allowedHeaders,
-    required this.allowedMethods,
-    required this.allowedOrigins,
-    required this.maxAgeInSeconds,
-  });
-
+  required final pulumi.Input<int> maxAgeInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowCredentials': allowCredentials,
@@ -38,13 +28,28 @@ class GetDicomServiceCor {
     };
   }
 
-  factory GetDicomServiceCor.fromMap(Map<String, dynamic> map) {
-    return GetDicomServiceCor(
-      allowCredentials: pulumi.Input.fromValue(map['allowCredentials'] as bool),
-      allowedHeaders: pulumi.Input.fromValue((map['allowedHeaders'] as List).cast<String>()),
-      allowedMethods: pulumi.Input.fromValue((map['allowedMethods'] as List).cast<String>()),
-      allowedOrigins: pulumi.Input.fromValue((map['allowedOrigins'] as List).cast<String>()),
-      maxAgeInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxAgeInSeconds'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowCredentials: pulumi.decodeInput(
+        map['allowCredentials'],
+        pulumi.decodeBool,
+      ),
+      allowedHeaders: pulumi.decodeInput(
+        map['allowedHeaders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedMethods: pulumi.decodeInput(
+        map['allowedMethods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedOrigins: pulumi.decodeInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxAgeInSeconds: pulumi.decodeInput(
+        map['maxAgeInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

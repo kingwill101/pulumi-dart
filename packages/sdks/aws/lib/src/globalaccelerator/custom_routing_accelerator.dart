@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_routing_accelerator_args.dart';
 import 'custom_routing_accelerator_attributes.dart';
 import 'custom_routing_accelerator_ip_set.dart';
@@ -192,24 +193,34 @@ import 'custom_routing_accelerator_state.dart';
 class CustomRoutingAccelerator extends pulumi.CustomResource {
   /// ARN of the custom accelerator.
   late final pulumi.Output<String> arn;
+
   /// Configuration block with accelerator attributes. See `attributes` below.
   late final pulumi.Output<CustomRoutingAcceleratorAttributes?> attributes;
+
   /// DNS name of the accelerator. For example, `a5d53ff5ee6bca4ce.awsglobalaccelerator.com`.
   late final pulumi.Output<String> dnsName;
+
   /// Whether the accelerator is enabled. Defaults to `true`. Valid values: `true`, `false`.
   late final pulumi.Output<bool?> enabled;
+
   /// Global Accelerator Route 53 zone ID used to route an [Alias Resource Record Set](https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html) to the accelerator. This is an alias for the zone ID `Z2BJ6XQ5FK7U4H`.
   late final pulumi.Output<String> hostedZoneId;
+
   /// IP address type that an accelerator supports. For a custom routing accelerator, the value must be `"IPV4"`.
   late final pulumi.Output<String?> ipAddressType;
+
   /// IP addresses to use for BYOIP accelerators. If not specified, the service assigns IP addresses. Valid values: 1 or 2 IPv4 addresses.
   late final pulumi.Output<List<String>?> ipAddresses;
+
   /// IP address set associated with the accelerator. See `ipSets` below.
   late final pulumi.Output<List<CustomRoutingAcceleratorIpSet>> ipSets;
+
   /// Name of a custom routing accelerator.
   late final pulumi.Output<String> name;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -222,22 +233,55 @@ class CustomRoutingAccelerator extends pulumi.CustomResource {
     CustomRoutingAcceleratorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/customRoutingAccelerator:CustomRoutingAccelerator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:globalaccelerator/customRoutingAccelerator:CustomRoutingAccelerator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<CustomRoutingAcceleratorAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomRoutingAcceleratorAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<CustomRoutingAcceleratorAttributes?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomRoutingAcceleratorAttributes.fromMap,
+      ),
+    );
     dnsName = registerOutput<String>('dnsName');
     enabled = registerOutput<bool?>('enabled');
     hostedZoneId = registerOutput<String>('hostedZoneId');
     ipAddressType = registerOutput<String?>('ipAddressType');
-    ipAddresses = registerOutput<List<String>?>('ipAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipSets = registerOutput<List<CustomRoutingAcceleratorIpSet>>('ipSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingAcceleratorIpSet>(guardedValue, (value) => CustomRoutingAcceleratorIpSet.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAddresses = registerOutput<List<String>?>(
+      'ipAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipSets = registerOutput<List<CustomRoutingAcceleratorIpSet>>(
+      'ipSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingAcceleratorIpSet.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CustomRoutingAccelerator] resource's state with the given [name] and [id].
@@ -259,22 +303,55 @@ class CustomRoutingAccelerator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/customRoutingAccelerator:CustomRoutingAccelerator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:globalaccelerator/customRoutingAccelerator:CustomRoutingAccelerator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<CustomRoutingAcceleratorAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomRoutingAcceleratorAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<CustomRoutingAcceleratorAttributes?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomRoutingAcceleratorAttributes.fromMap,
+      ),
+    );
     dnsName = registerOutput<String>('dnsName');
     enabled = registerOutput<bool?>('enabled');
     hostedZoneId = registerOutput<String>('hostedZoneId');
     ipAddressType = registerOutput<String?>('ipAddressType');
-    ipAddresses = registerOutput<List<String>?>('ipAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipSets = registerOutput<List<CustomRoutingAcceleratorIpSet>>('ipSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingAcceleratorIpSet>(guardedValue, (value) => CustomRoutingAcceleratorIpSet.fromMap((value as Map).cast<String, dynamic>())); });
+    ipAddresses = registerOutput<List<String>?>(
+      'ipAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipSets = registerOutput<List<CustomRoutingAcceleratorIpSet>>(
+      'ipSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingAcceleratorIpSet.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomRoutingAccelerator] resource.
@@ -287,15 +364,48 @@ class CustomRoutingAccelerator extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<CustomRoutingAcceleratorAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomRoutingAcceleratorAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<CustomRoutingAcceleratorAttributes?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomRoutingAcceleratorAttributes.fromMap,
+      ),
+    );
     dnsName = registerOutput<String>('dnsName');
     enabled = registerOutput<bool?>('enabled');
     hostedZoneId = registerOutput<String>('hostedZoneId');
     ipAddressType = registerOutput<String?>('ipAddressType');
-    ipAddresses = registerOutput<List<String>?>('ipAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipSets = registerOutput<List<CustomRoutingAcceleratorIpSet>>('ipSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingAcceleratorIpSet>(guardedValue, (value) => CustomRoutingAcceleratorIpSet.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ipAddresses = registerOutput<List<String>?>(
+      'ipAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipSets = registerOutput<List<CustomRoutingAcceleratorIpSet>>(
+      'ipSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingAcceleratorIpSet.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

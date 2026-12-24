@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleCloudwatchAlarm {
+class const TopicRuleCloudwatchAlarm({
   /// The CloudWatch alarm name.
-  final pulumi.Input<String> alarmName;
+  required final pulumi.Input<String> alarmName,
+
   /// The IAM role ARN that allows access to the CloudWatch alarm.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// The reason for the alarm change.
-  final pulumi.Input<String> stateReason;
+  required final pulumi.Input<String> stateReason,
+
   /// The value of the alarm state. Acceptable values are: OK, ALARM, INSUFFICIENT_DATA.
-  final pulumi.Input<String> stateValue;
-
-  /// Creates a new [TopicRuleCloudwatchAlarm].
-  /// [alarmName] The CloudWatch alarm name.
-  /// [roleArn] The IAM role ARN that allows access to the CloudWatch alarm.
-  /// [stateReason] The reason for the alarm change.
-  /// [stateValue] The value of the alarm state. Acceptable values are: OK, ALARM, INSUFFICIENT_DATA.
-  const TopicRuleCloudwatchAlarm({
-    required this.alarmName,
-    required this.roleArn,
-    required this.stateReason,
-    required this.stateValue,
-  });
-
+  required final pulumi.Input<String> stateValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alarmName': alarmName,
@@ -33,12 +24,12 @@ class TopicRuleCloudwatchAlarm {
     };
   }
 
-  factory TopicRuleCloudwatchAlarm.fromMap(Map<String, dynamic> map) {
-    return TopicRuleCloudwatchAlarm(
-      alarmName: pulumi.Input.fromValue(map['alarmName'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      stateReason: pulumi.Input.fromValue(map['stateReason'] as String),
-      stateValue: pulumi.Input.fromValue(map['stateValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarmName: pulumi.decodeInput(map['alarmName'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      stateReason: pulumi.decodeInput(map['stateReason'], pulumi.decodeString),
+      stateValue: pulumi.decodeInput(map['stateValue'], pulumi.decodeString),
     );
   }
 }

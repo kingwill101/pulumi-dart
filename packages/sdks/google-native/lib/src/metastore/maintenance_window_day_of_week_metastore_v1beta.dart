@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The day of week, when the window starts.
-enum MaintenanceWindowDayOfWeekMetastoreV1beta implements pulumi.PulumiEnum<String> {
+enum MaintenanceWindowDayOfWeekMetastoreV1beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dayOfWeekUnspecified("DAY_OF_WEEK_UNSPECIFIED"),
   monday("MONDAY"),
   tuesday("TUESDAY"),
@@ -11,16 +12,18 @@ enum MaintenanceWindowDayOfWeekMetastoreV1beta implements pulumi.PulumiEnum<Stri
   saturday("SATURDAY"),
   sunday("SUNDAY");
 
-  const MaintenanceWindowDayOfWeekMetastoreV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MaintenanceWindowDayOfWeekMetastoreV1beta fromValue(String value) {
-    for (final item in MaintenanceWindowDayOfWeekMetastoreV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MaintenanceWindowDayOfWeekMetastoreV1beta value: $value');
-  }
+  static MaintenanceWindowDayOfWeekMetastoreV1beta fromValue(String value) =>
+      switch (value) {
+        "DAY_OF_WEEK_UNSPECIFIED" => .dayOfWeekUnspecified,
+        "MONDAY" => .monday,
+        "TUESDAY" => .tuesday,
+        "WEDNESDAY" => .wednesday,
+        "THURSDAY" => .thursday,
+        "FRIDAY" => .friday,
+        "SATURDAY" => .saturday,
+        "SUNDAY" => .sunday,
+        _ => throw ArgumentError(
+          'Unknown MaintenanceWindowDayOfWeekMetastoreV1beta value: $value',
+        ),
+      };
 }

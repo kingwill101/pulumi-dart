@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalNetworkEndpointGroup.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_global_network_endpoint_group_compute_v1_args_doc}
-class GetGlobalNetworkEndpointGroupComputeV1Args {
-  final pulumi.Input<String> networkEndpointGroup;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGlobalNetworkEndpointGroupComputeV1Args].
-  /// [networkEndpointGroup] Required.
-  /// [project] Optional.
-  const GetGlobalNetworkEndpointGroupComputeV1Args({
-    required this.networkEndpointGroup,
-    this.project,
-  });
-
+class const GetGlobalNetworkEndpointGroupComputeV1Args({
+  required final pulumi.Input<String> networkEndpointGroup,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkEndpointGroup': networkEndpointGroup,
@@ -25,10 +17,13 @@ class GetGlobalNetworkEndpointGroupComputeV1Args {
     };
   }
 
-  factory GetGlobalNetworkEndpointGroupComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetGlobalNetworkEndpointGroupComputeV1Args(
-      networkEndpointGroup: pulumi.Input.fromValue(map['networkEndpointGroup'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkEndpointGroup: pulumi.decodeInput(
+        map['networkEndpointGroup'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNotificationRegistration.
 /// {@endtemplate}
 /// {@macro pulumi_providerhub_get_notification_registration_args_doc}
-class GetNotificationRegistrationArgs {
+class const GetNotificationRegistrationArgs({
   /// The notification registration.
-  final pulumi.Input<String> notificationRegistrationName;
+  required final pulumi.Input<String> notificationRegistrationName,
+
   /// The name of the resource provider hosted within ProviderHub.
-  final pulumi.Input<String> providerNamespace;
-
-  /// Creates a new [GetNotificationRegistrationArgs].
-  /// [notificationRegistrationName] The notification registration.
-  /// [providerNamespace] The name of the resource provider hosted within ProviderHub.
-  const GetNotificationRegistrationArgs({
-    required this.notificationRegistrationName,
-    required this.providerNamespace,
-  });
-
+  required final pulumi.Input<String> providerNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notificationRegistrationName': notificationRegistrationName,
@@ -27,10 +20,16 @@ class GetNotificationRegistrationArgs {
     };
   }
 
-  factory GetNotificationRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return GetNotificationRegistrationArgs(
-      notificationRegistrationName: pulumi.Input.fromValue(map['notificationRegistrationName'] as String),
-      providerNamespace: pulumi.Input.fromValue(map['providerNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notificationRegistrationName: pulumi.decodeInput(
+        map['notificationRegistrationName'],
+        pulumi.decodeString,
+      ),
+      providerNamespace: pulumi.decodeInput(
+        map['providerNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

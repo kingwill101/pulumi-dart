@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetColumnGroupGeoSpatialColumnGroup {
-  final pulumi.Input<List<String>> columns;
-  final pulumi.Input<String> countryCode;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDataSetColumnGroupGeoSpatialColumnGroup].
-  /// [columns] Required.
-  /// [countryCode] Required.
-  /// [name] Required.
-  const GetDataSetColumnGroupGeoSpatialColumnGroup({
-    required this.columns,
-    required this.countryCode,
-    required this.name,
-  });
-
+class const GetDataSetColumnGroupGeoSpatialColumnGroup({
+  required final pulumi.Input<List<String>> columns,
+  required final pulumi.Input<String> countryCode,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columns': columns,
@@ -25,11 +15,14 @@ class GetDataSetColumnGroupGeoSpatialColumnGroup {
     };
   }
 
-  factory GetDataSetColumnGroupGeoSpatialColumnGroup.fromMap(Map<String, dynamic> map) {
-    return GetDataSetColumnGroupGeoSpatialColumnGroup(
-      columns: pulumi.Input.fromValue((map['columns'] as List).cast<String>()),
-      countryCode: pulumi.Input.fromValue(map['countryCode'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeInput(
+        map['columns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      countryCode: pulumi.decodeInput(map['countryCode'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

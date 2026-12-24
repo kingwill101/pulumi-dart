@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_advanced_machine_feature.dart';
 import 'get_instance_attached_disk.dart';
 import 'get_instance_boot_disk.dart';
@@ -18,190 +19,150 @@ import 'get_instance_shielded_instance_config.dart';
 import 'get_instance_workload_identity_config.dart';
 
 /// Result data returned by getInstance.
-class GetInstanceResult {
-  final List<GetInstanceAdvancedMachineFeature>? advancedMachineFeatures;
-  final bool? allowStoppingForUpdate;
+class const GetInstanceResult({
+  final List<GetInstanceAdvancedMachineFeature>? advancedMachineFeatures,
+  final bool? allowStoppingForUpdate,
+
   /// List of disks attached to the instance. Structure is documented below.
-  final List<GetInstanceAttachedDisk>? attachedDisks;
+  final List<GetInstanceAttachedDisk>? attachedDisks,
+
   /// The boot disk for the instance. Structure is documented below.
-  final List<GetInstanceBootDisk>? bootDisks;
+  final List<GetInstanceBootDisk>? bootDisks,
+
   /// Whether sending and receiving of packets with non-matching source or destination IPs is allowed.
-  final bool? canIpForward;
-  final List<GetInstanceConfidentialInstanceConfig>? confidentialInstanceConfigs;
+  final bool? canIpForward,
+  final List<GetInstanceConfidentialInstanceConfig>?
+  confidentialInstanceConfigs,
+
   /// The CPU platform used by this instance.
-  final String? cpuPlatform;
+  final String? cpuPlatform,
+
   /// Creation timestamp in RFC3339 text format.
-  final String? creationTimestamp;
+  final String? creationTimestamp,
+
   /// The current status of the instance. This could be one of the following values: PROVISIONING, STAGING, RUNNING, STOPPING, SUSPENDING, SUSPENDED, REPAIRING, and TERMINATED. For more information about the status of the instance, see [Instance life cycle](https://cloud.google.com/compute/docs/instances/instance-life-cycle).
-  final String? currentStatus;
-  final String? deletionPolicy;
+  final String? currentStatus,
+  final String? deletionPolicy,
+
   /// Whether deletion protection is enabled on this instance.
-  final bool? deletionProtection;
+  final bool? deletionProtection,
+
   /// A brief description of the resource.
-  final String? description;
-  final String? desiredStatus;
-  final Map<String, String>? effectiveLabels;
+  final String? description,
+  final String? desiredStatus,
+  final Map<String, String>? effectiveLabels,
+
   /// Whether the instance has virtual displays enabled.
-  final bool? enableDisplay;
-  final bool? eraseWindowsVssSignature;
+  final bool? enableDisplay,
+  final bool? eraseWindowsVssSignature,
+
   /// List of the type and count of accelerator cards attached to the instance. Structure is documented below.
-  final List<GetInstanceGuestAccelerator>? guestAccelerators;
-  final String? hostname;
+  final List<GetInstanceGuestAccelerator>? guestAccelerators,
+  final String? hostname,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<GetInstanceInstanceEncryptionKey>? instanceEncryptionKeys;
+  final String? id,
+  final List<GetInstanceInstanceEncryptionKey>? instanceEncryptionKeys,
+
   /// The server-assigned unique identifier of this instance.
-  final String? instanceId;
+  final String? instanceId,
+
   /// Action to be taken when a customer's encryption key is revoked.
-  final String? keyRevocationActionType;
+  final String? keyRevocationActionType,
+
   /// The unique fingerprint of the labels.
-  final String? labelFingerprint;
+  final String? labelFingerprint,
+
   /// A set of key/value label pairs assigned to the disk.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// The machine type to create.
-  final String? machineType;
+  final String? machineType,
+
   /// Metadata key/value pairs made available within the instance.
-  final Map<String, String>? metadata;
+  final Map<String, String>? metadata,
+
   /// The unique fingerprint of the metadata.
-  final String? metadataFingerprint;
-  final String? metadataStartupScript;
+  final String? metadataFingerprint,
+  final String? metadataStartupScript,
+
   /// The minimum CPU platform specified for the VM instance. Set to "AUTOMATIC" to remove a previously-set value.
-  final String? minCpuPlatform;
-  final String? name;
+  final String? minCpuPlatform,
+  final String? name,
+
   /// The networks attached to the instance. Structure is documented below.
-  final List<GetInstanceNetworkInterface>? networkInterfaces;
+  final List<GetInstanceNetworkInterface>? networkInterfaces,
+
   /// The network performance configuration setting for the instance, if set. Structure is documented below.
-  final List<GetInstanceNetworkPerformanceConfig>? networkPerformanceConfigs;
-  final List<GetInstanceParam>? params;
-  final Map<String, String>? partnerMetadata;
-  final String? project;
-  final Map<String, String>? pulumiLabels;
-  final List<GetInstanceReservationAffinity>? reservationAffinities;
+  final List<GetInstanceNetworkPerformanceConfig>? networkPerformanceConfigs,
+  final List<GetInstanceParam>? params,
+  final Map<String, String>? partnerMetadata,
+  final String? project,
+  final Map<String, String>? pulumiLabels,
+  final List<GetInstanceReservationAffinity>? reservationAffinities,
+
   /// A list of selfLinks to resource policies attached to the selected `bootDisk`
-  final List<String>? resourcePolicies;
+  final List<String>? resourcePolicies,
+
   /// The scheduling strategy being used by the instance. Structure is documented below
-  final List<GetInstanceScheduling>? schedulings;
+  final List<GetInstanceScheduling>? schedulings,
+
   /// The scratch disks attached to the instance. Structure is documented below.
-  final List<GetInstanceScratchDisk>? scratchDisks;
+  final List<GetInstanceScratchDisk>? scratchDisks,
+
   /// The URI of the created resource.
-  final String? selfLink;
+  final String? selfLink,
+
   /// The service account to attach to the instance. Structure is documented below.
-  final List<GetInstanceServiceAccount>? serviceAccounts;
+  final List<GetInstanceServiceAccount>? serviceAccounts,
+
   /// The shielded vm config being used by the instance. Structure is documented below.
-  final List<GetInstanceShieldedInstanceConfig>? shieldedInstanceConfigs;
+  final List<GetInstanceShieldedInstanceConfig>? shieldedInstanceConfigs,
+
   /// The list of tags attached to the instance.
-  final List<String>? tags;
+  final List<String>? tags,
+
   /// The unique fingerprint of the tags.
-  final String? tagsFingerprint;
-  final List<GetInstanceWorkloadIdentityConfig>? workloadIdentityConfigs;
-  final String? zone;
-
-  /// Creates a new [GetInstanceResult].
-  /// [advancedMachineFeatures] Optional.
-  /// [allowStoppingForUpdate] Optional.
-  /// [attachedDisks] List of disks attached to the instance. Structure is documented below.
-  /// [bootDisks] The boot disk for the instance. Structure is documented below.
-  /// [canIpForward] Whether sending and receiving of packets with non-matching source or destination IPs is allowed.
-  /// [confidentialInstanceConfigs] Optional.
-  /// [cpuPlatform] The CPU platform used by this instance.
-  /// [creationTimestamp] Creation timestamp in RFC3339 text format.
-  /// [currentStatus] The current status of the instance. This could be one of the following values: PROVISIONING, STAGING, RUNNING, STOPPING, SUSPENDING, SUSPENDED, REPAIRING, and TERMINATED. For more information about the status of the instance, see [Instance life cycle](https://cloud.google.com/compute/docs/instances/instance-life-cycle).
-  /// [deletionPolicy] Optional.
-  /// [deletionProtection] Whether deletion protection is enabled on this instance.
-  /// [description] A brief description of the resource.
-  /// [desiredStatus] Optional.
-  /// [effectiveLabels] Optional.
-  /// [enableDisplay] Whether the instance has virtual displays enabled.
-  /// [eraseWindowsVssSignature] Optional.
-  /// [guestAccelerators] List of the type and count of accelerator cards attached to the instance. Structure is documented below.
-  /// [hostname] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instanceEncryptionKeys] Optional.
-  /// [instanceId] The server-assigned unique identifier of this instance.
-  /// [keyRevocationActionType] Action to be taken when a customer's encryption key is revoked.
-  /// [labelFingerprint] The unique fingerprint of the labels.
-  /// [labels] A set of key/value label pairs assigned to the disk.
-  /// [machineType] The machine type to create.
-  /// [metadata] Metadata key/value pairs made available within the instance.
-  /// [metadataFingerprint] The unique fingerprint of the metadata.
-  /// [metadataStartupScript] Optional.
-  /// [minCpuPlatform] The minimum CPU platform specified for the VM instance. Set to "AUTOMATIC" to remove a previously-set value.
-  /// [name] Optional.
-  /// [networkInterfaces] The networks attached to the instance. Structure is documented below.
-  /// [networkPerformanceConfigs] The network performance configuration setting for the instance, if set. Structure is documented below.
-  /// [params] Optional.
-  /// [partnerMetadata] Optional.
-  /// [project] Optional.
-  /// [pulumiLabels] Optional.
-  /// [reservationAffinities] Optional.
-  /// [resourcePolicies] A list of selfLinks to resource policies attached to the selected `bootDisk`
-  /// [schedulings] The scheduling strategy being used by the instance. Structure is documented below
-  /// [scratchDisks] The scratch disks attached to the instance. Structure is documented below.
-  /// [selfLink] The URI of the created resource.
-  /// [serviceAccounts] The service account to attach to the instance. Structure is documented below.
-  /// [shieldedInstanceConfigs] The shielded vm config being used by the instance. Structure is documented below.
-  /// [tags] The list of tags attached to the instance.
-  /// [tagsFingerprint] The unique fingerprint of the tags.
-  /// [workloadIdentityConfigs] Optional.
-  /// [zone] Optional.
-  const GetInstanceResult({
-    this.advancedMachineFeatures,
-    this.allowStoppingForUpdate,
-    this.attachedDisks,
-    this.bootDisks,
-    this.canIpForward,
-    this.confidentialInstanceConfigs,
-    this.cpuPlatform,
-    this.creationTimestamp,
-    this.currentStatus,
-    this.deletionPolicy,
-    this.deletionProtection,
-    this.description,
-    this.desiredStatus,
-    this.effectiveLabels,
-    this.enableDisplay,
-    this.eraseWindowsVssSignature,
-    this.guestAccelerators,
-    this.hostname,
-    this.id,
-    this.instanceEncryptionKeys,
-    this.instanceId,
-    this.keyRevocationActionType,
-    this.labelFingerprint,
-    this.labels,
-    this.machineType,
-    this.metadata,
-    this.metadataFingerprint,
-    this.metadataStartupScript,
-    this.minCpuPlatform,
-    this.name,
-    this.networkInterfaces,
-    this.networkPerformanceConfigs,
-    this.params,
-    this.partnerMetadata,
-    this.project,
-    this.pulumiLabels,
-    this.reservationAffinities,
-    this.resourcePolicies,
-    this.schedulings,
-    this.scratchDisks,
-    this.selfLink,
-    this.serviceAccounts,
-    this.shieldedInstanceConfigs,
-    this.tags,
-    this.tagsFingerprint,
-    this.workloadIdentityConfigs,
-    this.zone,
-  });
-
+  final String? tagsFingerprint,
+  final List<GetInstanceWorkloadIdentityConfig>? workloadIdentityConfigs,
+  final String? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'advancedMachineFeatures': ?(() { final guardedValue = advancedMachineFeatures; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceAdvancedMachineFeature, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'advancedMachineFeatures': ?switch (advancedMachineFeatures) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceAdvancedMachineFeature,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'allowStoppingForUpdate': ?allowStoppingForUpdate,
-      'attachedDisks': ?(() { final guardedValue = attachedDisks; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceAttachedDisk, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'bootDisks': ?(() { final guardedValue = bootDisks; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceBootDisk, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'attachedDisks': ?switch (attachedDisks) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceAttachedDisk,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'bootDisks': ?switch (bootDisks) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetInstanceBootDisk, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'canIpForward': ?canIpForward,
-      'confidentialInstanceConfigs': ?(() { final guardedValue = confidentialInstanceConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceConfidentialInstanceConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'confidentialInstanceConfigs': ?switch (confidentialInstanceConfigs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceConfidentialInstanceConfig,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'cpuPlatform': ?cpuPlatform,
       'creationTimestamp': ?creationTimestamp,
       'currentStatus': ?currentStatus,
@@ -212,10 +173,24 @@ class GetInstanceResult {
       'effectiveLabels': ?effectiveLabels,
       'enableDisplay': ?enableDisplay,
       'eraseWindowsVssSignature': ?eraseWindowsVssSignature,
-      'guestAccelerators': ?(() { final guardedValue = guestAccelerators; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceGuestAccelerator, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'guestAccelerators': ?switch (guestAccelerators) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceGuestAccelerator,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'hostname': ?hostname,
       'id': ?id,
-      'instanceEncryptionKeys': ?(() { final guardedValue = instanceEncryptionKeys; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceInstanceEncryptionKey, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'instanceEncryptionKeys': ?switch (instanceEncryptionKeys) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceInstanceEncryptionKey,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'instanceId': ?instanceId,
       'keyRevocationActionType': ?keyRevocationActionType,
       'labelFingerprint': ?labelFingerprint,
@@ -226,75 +201,285 @@ class GetInstanceResult {
       'metadataStartupScript': ?metadataStartupScript,
       'minCpuPlatform': ?minCpuPlatform,
       'name': ?name,
-      'networkInterfaces': ?(() { final guardedValue = networkInterfaces; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceNetworkInterface, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'networkPerformanceConfigs': ?(() { final guardedValue = networkPerformanceConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceNetworkPerformanceConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'params': ?(() { final guardedValue = params; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceParam, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'networkInterfaces': ?switch (networkInterfaces) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceNetworkInterface,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'networkPerformanceConfigs': ?switch (networkPerformanceConfigs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceNetworkPerformanceConfig,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'params': ?switch (params) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetInstanceParam, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'partnerMetadata': ?partnerMetadata,
       'project': ?project,
       'pulumiLabels': ?pulumiLabels,
-      'reservationAffinities': ?(() { final guardedValue = reservationAffinities; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceReservationAffinity, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'reservationAffinities': ?switch (reservationAffinities) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceReservationAffinity,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'resourcePolicies': ?resourcePolicies,
-      'schedulings': ?(() { final guardedValue = schedulings; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceScheduling, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'scratchDisks': ?(() { final guardedValue = scratchDisks; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceScratchDisk, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'schedulings': ?switch (schedulings) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetInstanceScheduling, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'scratchDisks': ?switch (scratchDisks) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetInstanceScratchDisk, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'selfLink': ?selfLink,
-      'serviceAccounts': ?(() { final guardedValue = serviceAccounts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceServiceAccount, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'shieldedInstanceConfigs': ?(() { final guardedValue = shieldedInstanceConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceShieldedInstanceConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'serviceAccounts': ?switch (serviceAccounts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceServiceAccount,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'shieldedInstanceConfigs': ?switch (shieldedInstanceConfigs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceShieldedInstanceConfig,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'tags': ?tags,
       'tagsFingerprint': ?tagsFingerprint,
-      'workloadIdentityConfigs': ?(() { final guardedValue = workloadIdentityConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceWorkloadIdentityConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'workloadIdentityConfigs': ?switch (workloadIdentityConfigs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceWorkloadIdentityConfig,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'zone': ?zone,
     };
   }
 
-  factory GetInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetInstanceResult(
-      advancedMachineFeatures: (() { final guardedValue = map['advancedMachineFeatures']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceAdvancedMachineFeature>(guardedValue, (value) => GetInstanceAdvancedMachineFeature.fromMap((value as Map).cast<String, dynamic>())); })(),
-      allowStoppingForUpdate: (() { final guardedValue = map['allowStoppingForUpdate']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      attachedDisks: (() { final guardedValue = map['attachedDisks']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceAttachedDisk>(guardedValue, (value) => GetInstanceAttachedDisk.fromMap((value as Map).cast<String, dynamic>())); })(),
-      bootDisks: (() { final guardedValue = map['bootDisks']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceBootDisk>(guardedValue, (value) => GetInstanceBootDisk.fromMap((value as Map).cast<String, dynamic>())); })(),
-      canIpForward: (() { final guardedValue = map['canIpForward']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      confidentialInstanceConfigs: (() { final guardedValue = map['confidentialInstanceConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceConfidentialInstanceConfig>(guardedValue, (value) => GetInstanceConfidentialInstanceConfig.fromMap((value as Map).cast<String, dynamic>())); })(),
-      cpuPlatform: (() { final guardedValue = map['cpuPlatform']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationTimestamp: (() { final guardedValue = map['creationTimestamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      currentStatus: (() { final guardedValue = map['currentStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      desiredStatus: (() { final guardedValue = map['desiredStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      effectiveLabels: (() { final guardedValue = map['effectiveLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      enableDisplay: (() { final guardedValue = map['enableDisplay']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      eraseWindowsVssSignature: (() { final guardedValue = map['eraseWindowsVssSignature']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      guestAccelerators: (() { final guardedValue = map['guestAccelerators']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceGuestAccelerator>(guardedValue, (value) => GetInstanceGuestAccelerator.fromMap((value as Map).cast<String, dynamic>())); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceEncryptionKeys: (() { final guardedValue = map['instanceEncryptionKeys']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceInstanceEncryptionKey>(guardedValue, (value) => GetInstanceInstanceEncryptionKey.fromMap((value as Map).cast<String, dynamic>())); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyRevocationActionType: (() { final guardedValue = map['keyRevocationActionType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labelFingerprint: (() { final guardedValue = map['labelFingerprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      machineType: (() { final guardedValue = map['machineType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      metadataFingerprint: (() { final guardedValue = map['metadataFingerprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      metadataStartupScript: (() { final guardedValue = map['metadataStartupScript']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      minCpuPlatform: (() { final guardedValue = map['minCpuPlatform']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkInterfaces: (() { final guardedValue = map['networkInterfaces']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceNetworkInterface>(guardedValue, (value) => GetInstanceNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); })(),
-      networkPerformanceConfigs: (() { final guardedValue = map['networkPerformanceConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceNetworkPerformanceConfig>(guardedValue, (value) => GetInstanceNetworkPerformanceConfig.fromMap((value as Map).cast<String, dynamic>())); })(),
-      params: (() { final guardedValue = map['params']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceParam>(guardedValue, (value) => GetInstanceParam.fromMap((value as Map).cast<String, dynamic>())); })(),
-      partnerMetadata: (() { final guardedValue = map['partnerMetadata']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pulumiLabels: (() { final guardedValue = map['pulumiLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      reservationAffinities: (() { final guardedValue = map['reservationAffinities']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceReservationAffinity>(guardedValue, (value) => GetInstanceReservationAffinity.fromMap((value as Map).cast<String, dynamic>())); })(),
-      resourcePolicies: (() { final guardedValue = map['resourcePolicies']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      schedulings: (() { final guardedValue = map['schedulings']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceScheduling>(guardedValue, (value) => GetInstanceScheduling.fromMap((value as Map).cast<String, dynamic>())); })(),
-      scratchDisks: (() { final guardedValue = map['scratchDisks']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceScratchDisk>(guardedValue, (value) => GetInstanceScratchDisk.fromMap((value as Map).cast<String, dynamic>())); })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceAccounts: (() { final guardedValue = map['serviceAccounts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceServiceAccount>(guardedValue, (value) => GetInstanceServiceAccount.fromMap((value as Map).cast<String, dynamic>())); })(),
-      shieldedInstanceConfigs: (() { final guardedValue = map['shieldedInstanceConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceShieldedInstanceConfig>(guardedValue, (value) => GetInstanceShieldedInstanceConfig.fromMap((value as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      tagsFingerprint: (() { final guardedValue = map['tagsFingerprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workloadIdentityConfigs: (() { final guardedValue = map['workloadIdentityConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceWorkloadIdentityConfig>(guardedValue, (value) => GetInstanceWorkloadIdentityConfig.fromMap((value as Map).cast<String, dynamic>())); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedMachineFeatures: pulumi.decodeOptional(
+        map['advancedMachineFeatures'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceAdvancedMachineFeature.fromMap,
+        ),
+      ),
+      allowStoppingForUpdate: pulumi.decodeOptional(
+        map['allowStoppingForUpdate'],
+        pulumi.decodeBool,
+      ),
+      attachedDisks: pulumi.decodeOptional(
+        map['attachedDisks'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceAttachedDisk.fromMap),
+      ),
+      bootDisks: pulumi.decodeOptional(
+        map['bootDisks'],
+        (value) => pulumi.decodeObjectList(value, GetInstanceBootDisk.fromMap),
+      ),
+      canIpForward: pulumi.decodeOptional(
+        map['canIpForward'],
+        pulumi.decodeBool,
+      ),
+      confidentialInstanceConfigs: pulumi.decodeOptional(
+        map['confidentialInstanceConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceConfidentialInstanceConfig.fromMap,
+        ),
+      ),
+      cpuPlatform: pulumi.decodeOptional(
+        map['cpuPlatform'],
+        pulumi.decodeString,
+      ),
+      creationTimestamp: pulumi.decodeOptional(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      currentStatus: pulumi.decodeOptional(
+        map['currentStatus'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      deletionProtection: pulumi.decodeOptional(
+        map['deletionProtection'],
+        pulumi.decodeBool,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      desiredStatus: pulumi.decodeOptional(
+        map['desiredStatus'],
+        pulumi.decodeString,
+      ),
+      effectiveLabels: pulumi.decodeOptional(
+        map['effectiveLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      enableDisplay: pulumi.decodeOptional(
+        map['enableDisplay'],
+        pulumi.decodeBool,
+      ),
+      eraseWindowsVssSignature: pulumi.decodeOptional(
+        map['eraseWindowsVssSignature'],
+        pulumi.decodeBool,
+      ),
+      guestAccelerators: pulumi.decodeOptional(
+        map['guestAccelerators'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceGuestAccelerator.fromMap),
+      ),
+      hostname: pulumi.decodeOptional(map['hostname'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceEncryptionKeys: pulumi.decodeOptional(
+        map['instanceEncryptionKeys'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceInstanceEncryptionKey.fromMap,
+        ),
+      ),
+      instanceId: pulumi.decodeOptional(map['instanceId'], pulumi.decodeString),
+      keyRevocationActionType: pulumi.decodeOptional(
+        map['keyRevocationActionType'],
+        pulumi.decodeString,
+      ),
+      labelFingerprint: pulumi.decodeOptional(
+        map['labelFingerprint'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      machineType: pulumi.decodeOptional(
+        map['machineType'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptional(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      metadataFingerprint: pulumi.decodeOptional(
+        map['metadataFingerprint'],
+        pulumi.decodeString,
+      ),
+      metadataStartupScript: pulumi.decodeOptional(
+        map['metadataStartupScript'],
+        pulumi.decodeString,
+      ),
+      minCpuPlatform: pulumi.decodeOptional(
+        map['minCpuPlatform'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkInterfaces: pulumi.decodeOptional(
+        map['networkInterfaces'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceNetworkInterface.fromMap),
+      ),
+      networkPerformanceConfigs: pulumi.decodeOptional(
+        map['networkPerformanceConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceNetworkPerformanceConfig.fromMap,
+        ),
+      ),
+      params: pulumi.decodeOptional(
+        map['params'],
+        (value) => pulumi.decodeObjectList(value, GetInstanceParam.fromMap),
+      ),
+      partnerMetadata: pulumi.decodeOptional(
+        map['partnerMetadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      pulumiLabels: pulumi.decodeOptional(
+        map['pulumiLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      reservationAffinities: pulumi.decodeOptional(
+        map['reservationAffinities'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceReservationAffinity.fromMap,
+        ),
+      ),
+      resourcePolicies: pulumi.decodeOptional(
+        map['resourcePolicies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      schedulings: pulumi.decodeOptional(
+        map['schedulings'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceScheduling.fromMap),
+      ),
+      scratchDisks: pulumi.decodeOptional(
+        map['scratchDisks'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceScratchDisk.fromMap),
+      ),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
+      serviceAccounts: pulumi.decodeOptional(
+        map['serviceAccounts'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetInstanceServiceAccount.fromMap),
+      ),
+      shieldedInstanceConfigs: pulumi.decodeOptional(
+        map['shieldedInstanceConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceShieldedInstanceConfig.fromMap,
+        ),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tagsFingerprint: pulumi.decodeOptional(
+        map['tagsFingerprint'],
+        pulumi.decodeString,
+      ),
+      workloadIdentityConfigs: pulumi.decodeOptional(
+        map['workloadIdentityConfigs'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceWorkloadIdentityConfig.fromMap,
+        ),
+      ),
+      zone: pulumi.decodeOptional(map['zone'], pulumi.decodeString),
     );
   }
 }

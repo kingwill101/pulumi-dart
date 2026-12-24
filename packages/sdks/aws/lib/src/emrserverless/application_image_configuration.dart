@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationImageConfiguration {
+class const ApplicationImageConfiguration({
   /// The image URI.
-  final pulumi.Input<String> imageUri;
-
-  /// Creates a new [ApplicationImageConfiguration].
-  /// [imageUri] The image URI.
-  const ApplicationImageConfiguration({
-    required this.imageUri,
-  });
-
+  required final pulumi.Input<String> imageUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'imageUri': imageUri,
-    };
+    return <String, dynamic>{'imageUri': imageUri};
   }
 
-  factory ApplicationImageConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationImageConfiguration(
-      imageUri: pulumi.Input.fromValue(map['imageUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageUri: pulumi.decodeInput(map['imageUri'], pulumi.decodeString),
     );
   }
 }

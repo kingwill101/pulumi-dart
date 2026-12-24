@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterEnterpriseConfig {
+class const ClusterEnterpriseConfig({
   /// The effective tier of the cluster.
-  final pulumi.Input<String?>? clusterTier;
+  final pulumi.Input<String?>? clusterTier,
+
   /// (DEPRECATED) Sets the tier of the cluster. Available options include `STANDARD` and `ENTERPRISE`. Deprecated as GKE Enterprise features are now available without an Enterprise tier. See https://cloud.google.com/blog/products/containers-kubernetes/gke-gets-new-pricing-and-capabilities-on-10th-birthday for the announcement of this change.
-  final pulumi.Input<String?>? desiredTier;
-
-  /// Creates a new [ClusterEnterpriseConfig].
-  /// [clusterTier] The effective tier of the cluster.
-  /// [desiredTier] (DEPRECATED) Sets the tier of the cluster. Available options include `STANDARD` and `ENTERPRISE`. Deprecated as GKE Enterprise features are now available without an Enterprise tier. See https://cloud.google.com/blog/products/containers-kubernetes/gke-gets-new-pricing-and-capabilities-on-10th-birthday for the announcement of this change.
-  const ClusterEnterpriseConfig({
-    this.clusterTier,
-    this.desiredTier,
-  });
-
+  final pulumi.Input<String?>? desiredTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterTier': ?clusterTier,
@@ -23,10 +16,16 @@ class ClusterEnterpriseConfig {
     };
   }
 
-  factory ClusterEnterpriseConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterEnterpriseConfig(
-      clusterTier: (() { final guardedValue = map['clusterTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      desiredTier: (() { final guardedValue = map['desiredTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterTier: pulumi.decodeOptionalInput(
+        map['clusterTier'],
+        pulumi.decodeString,
+      ),
+      desiredTier: pulumi.decodeOptionalInput(
+        map['desiredTier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

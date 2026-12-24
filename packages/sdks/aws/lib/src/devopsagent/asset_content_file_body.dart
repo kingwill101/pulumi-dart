@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AssetContentFileBody {
+class const AssetContentFileBody({
   /// Base64-encoded binary file content.
-  final pulumi.Input<String?>? bytes;
+  final pulumi.Input<String?>? bytes,
+
   /// Text file content.
-  final pulumi.Input<String?>? text;
-
-  /// Creates a new [AssetContentFileBody].
-  /// [bytes] Base64-encoded binary file content.
-  /// [text] Text file content.
-  const AssetContentFileBody({
-    this.bytes,
-    this.text,
-  });
-
+  final pulumi.Input<String?>? text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bytes': ?bytes,
-      'text': ?text,
-    };
+    return <String, dynamic>{'bytes': ?bytes, 'text': ?text};
   }
 
-  factory AssetContentFileBody.fromMap(Map<String, dynamic> map) {
-    return AssetContentFileBody(
-      bytes: (() { final guardedValue = map['bytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      text: (() { final guardedValue = map['text']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytes: pulumi.decodeOptionalInput(map['bytes'], pulumi.decodeString),
+      text: pulumi.decodeOptionalInput(map['text'], pulumi.decodeString),
     );
   }
 }

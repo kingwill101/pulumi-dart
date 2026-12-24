@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIpCommunity.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_ip_community_args_doc}
-class GetIpCommunityArgs {
+class const GetIpCommunityArgs({
   /// Name of the IP Community.
-  final pulumi.Input<String> ipCommunityName;
+  required final pulumi.Input<String> ipCommunityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIpCommunityArgs].
-  /// [ipCommunityName] Name of the IP Community.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetIpCommunityArgs({
-    required this.ipCommunityName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipCommunityName': ipCommunityName,
@@ -27,10 +20,16 @@ class GetIpCommunityArgs {
     };
   }
 
-  factory GetIpCommunityArgs.fromMap(Map<String, dynamic> map) {
-    return GetIpCommunityArgs(
-      ipCommunityName: pulumi.Input.fromValue(map['ipCommunityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipCommunityName: pulumi.decodeInput(
+        map['ipCommunityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

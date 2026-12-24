@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_access_control_args.dart';
 import 'bucket_access_control_state.dart';
 
@@ -205,6 +206,7 @@ import 'bucket_access_control_state.dart';
 class BucketAccessControl extends pulumi.CustomResource {
   /// The name of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -212,10 +214,13 @@ class BucketAccessControl extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The domain associated with the entity.
   late final pulumi.Output<String> domain;
+
   /// The email address associated with the entity.
   late final pulumi.Output<String> email;
+
   /// The entity holding the permission, in one of the following forms:
   /// user-userId
   /// user-email
@@ -232,6 +237,7 @@ class BucketAccessControl extends pulumi.CustomResource {
   /// To refer to all members of the Google Apps for Business domain
   /// example.com, the entity would be domain-example.com.
   late final pulumi.Output<String> entity;
+
   /// The access permission for the entity.
   /// Possible values are: `OWNER`, `READER`, `WRITER`.
   late final pulumi.Output<String?> role;
@@ -245,11 +251,11 @@ class BucketAccessControl extends pulumi.CustomResource {
     BucketAccessControlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/bucketAccessControl:BucketAccessControl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/bucketAccessControl:BucketAccessControl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');
@@ -277,11 +283,11 @@ class BucketAccessControl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/bucketAccessControl:BucketAccessControl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/bucketAccessControl:BucketAccessControl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     domain = registerOutput<String>('domain');

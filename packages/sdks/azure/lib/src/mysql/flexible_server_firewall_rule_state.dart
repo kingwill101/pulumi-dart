@@ -3,34 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering FlexibleServerFirewallRule resources.
-class FlexibleServerFirewallRuleState {
+class const FlexibleServerFirewallRuleState({
   /// Specifies the End IP Address associated with this Firewall Rule.
   ///
   /// &gt; **Note:** The Azure feature `Allow access to Azure services` can be enabled by setting `startIpAddress` and `endIpAddress` to `0.0.0.0` which ([is documented in the Azure API Docs](https://docs.microsoft.com/rest/api/sql/firewallrules/createorupdate)).
-  final pulumi.Input<String?>? endIpAddress;
+  final pulumi.Input<String?>? endIpAddress,
+
   /// Specifies the name of the MySQL Firewall Rule. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group in which the MySQL Flexible Server exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// Specifies the name of the MySQL Flexible Server. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? serverName;
+  final pulumi.Input<String?>? serverName,
+
   /// Specifies the Start IP Address associated with this Firewall Rule.
-  final pulumi.Input<String?>? startIpAddress;
-
-  /// Creates a new [FlexibleServerFirewallRuleState].
-  /// [endIpAddress] Specifies the End IP Address associated with this Firewall Rule.
-  /// [name] Specifies the name of the MySQL Firewall Rule. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which the MySQL Flexible Server exists. Changing this forces a new resource to be created.
-  /// [serverName] Specifies the name of the MySQL Flexible Server. Changing this forces a new resource to be created.
-  /// [startIpAddress] Specifies the Start IP Address associated with this Firewall Rule.
-  const FlexibleServerFirewallRuleState({
-    this.endIpAddress,
-    this.name,
-    this.resourceGroupName,
-    this.serverName,
-    this.startIpAddress,
-  });
-
+  final pulumi.Input<String?>? startIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endIpAddress': ?endIpAddress,
@@ -41,13 +31,25 @@ class FlexibleServerFirewallRuleState {
     };
   }
 
-  factory FlexibleServerFirewallRuleState.fromMap(Map<String, dynamic> map) {
-    return FlexibleServerFirewallRuleState(
-      endIpAddress: (() { final guardedValue = map['endIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startIpAddress: (() { final guardedValue = map['startIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endIpAddress: pulumi.decodeOptionalInput(
+        map['endIpAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
+      startIpAddress: pulumi.decodeOptionalInput(
+        map['startIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

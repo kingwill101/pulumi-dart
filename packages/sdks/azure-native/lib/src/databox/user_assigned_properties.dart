@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User assigned identity properties.
-class UserAssignedProperties {
+class const UserAssignedProperties({
   /// Arm resource id for user assigned identity to be used to fetch MSI token.
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [UserAssignedProperties].
-  /// [resourceId] Arm resource id for user assigned identity to be used to fetch MSI token.
-  const UserAssignedProperties({
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': ?resourceId,
-    };
+    return <String, dynamic>{'resourceId': ?resourceId};
   }
 
-  factory UserAssignedProperties.fromMap(Map<String, dynamic> map) {
-    return UserAssignedProperties(
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

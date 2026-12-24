@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApiVersion.
 /// {@endtemplate}
 /// {@macro pulumi_apicenter_api_version_args_doc}
-class ApiVersionArgs {
+class const ApiVersionArgs({
   /// The name of the API.
-  final pulumi.Input<String> apiName;
+  required final pulumi.Input<String> apiName,
+
   /// Current lifecycle stage of the API.
-  final pulumi.Input<dynamic> lifecycleStage;
+  required final pulumi.Input<dynamic> lifecycleStage,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of Azure API Center service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// API version title.
-  final pulumi.Input<String> title;
+  required final pulumi.Input<String> title,
+
   /// The name of the API version.
-  final pulumi.Input<String?>? versionName;
+  final pulumi.Input<String?>? versionName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ApiVersionArgs].
-  /// [apiName] The name of the API.
-  /// [lifecycleStage] Current lifecycle stage of the API.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of Azure API Center service.
-  /// [title] API version title.
-  /// [versionName] The name of the API version.
-  /// [workspaceName] The name of the workspace.
-  const ApiVersionArgs({
-    required this.apiName,
-    required this.lifecycleStage,
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.title,
-    this.versionName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiName': apiName,
@@ -52,15 +40,27 @@ class ApiVersionArgs {
     };
   }
 
-  factory ApiVersionArgs.fromMap(Map<String, dynamic> map) {
-    return ApiVersionArgs(
-      apiName: pulumi.Input.fromValue(map['apiName'] as String),
-      lifecycleStage: pulumi.Input.fromValue(map['lifecycleStage']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
-      versionName: (() { final guardedValue = map['versionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiName: pulumi.decodeInput(map['apiName'], pulumi.decodeString),
+      lifecycleStage: pulumi.decodeInput(
+        map['lifecycleStage'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
+      versionName: pulumi.decodeOptionalInput(
+        map['versionName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

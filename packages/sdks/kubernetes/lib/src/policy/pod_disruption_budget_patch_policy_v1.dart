@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'pod_disruption_budget_patch_args.dart';
 import 'pod_disruption_budget_spec_patch.dart';
@@ -14,12 +15,16 @@ import 'pod_disruption_budget_status_patch.dart';
 class PodDisruptionBudgetPatchPolicyV1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// spec is the specification of the desired behavior of the PodDisruptionBudget.
   late final pulumi.Output<PodDisruptionBudgetSpecPatch?> spec;
+
   /// status is the most recently observed status of the PodDisruptionBudget.
   late final pulumi.Output<PodDisruptionBudgetStatusPatch?> status;
 
@@ -32,16 +37,32 @@ class PodDisruptionBudgetPatchPolicyV1 extends pulumi.CustomResource {
     PodDisruptionBudgetPatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:policy/v1:PodDisruptionBudgetPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:policy/v1:PodDisruptionBudgetPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<PodDisruptionBudgetSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PodDisruptionBudgetSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<PodDisruptionBudgetStatusPatch?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PodDisruptionBudgetStatusPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<PodDisruptionBudgetSpecPatch?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PodDisruptionBudgetSpecPatch.fromMap,
+      ),
+    );
+    status = registerOutput<PodDisruptionBudgetStatusPatch?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PodDisruptionBudgetStatusPatch.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PodDisruptionBudgetPatchPolicyV1] resource.
@@ -55,8 +76,24 @@ class PodDisruptionBudgetPatchPolicyV1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<PodDisruptionBudgetSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PodDisruptionBudgetSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<PodDisruptionBudgetStatusPatch?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PodDisruptionBudgetStatusPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<PodDisruptionBudgetSpecPatch?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PodDisruptionBudgetSpecPatch.fromMap,
+      ),
+    );
+    status = registerOutput<PodDisruptionBudgetStatusPatch?>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PodDisruptionBudgetStatusPatch.fromMap,
+      ),
+    );
   }
 }

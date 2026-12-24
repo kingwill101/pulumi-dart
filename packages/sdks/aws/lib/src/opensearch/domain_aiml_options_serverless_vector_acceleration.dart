@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainAimlOptionsServerlessVectorAcceleration {
+class const DomainAimlOptionsServerlessVectorAcceleration({
   /// Enables GPU-accelerated vector search for improved performance on vector workloads.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [DomainAimlOptionsServerlessVectorAcceleration].
-  /// [enabled] Enables GPU-accelerated vector search for improved performance on vector workloads.
-  const DomainAimlOptionsServerlessVectorAcceleration({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory DomainAimlOptionsServerlessVectorAcceleration.fromMap(Map<String, dynamic> map) {
-    return DomainAimlOptionsServerlessVectorAcceleration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

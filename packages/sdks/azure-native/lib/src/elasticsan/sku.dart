@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU name. Required for account creation; optional for update.
-class Sku {
+class const Sku({
   /// The sku name.
-  final pulumi.Input<dynamic> name;
+  required final pulumi.Input<dynamic> name,
+
   /// The sku tier.
-  final pulumi.Input<dynamic>? tier;
-
-  /// Creates a new [Sku].
-  /// [name] The sku name.
-  /// [tier] The sku tier.
-  const Sku({
-    required this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<dynamic>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': ?tier};
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      name: pulumi.Input.fromValue(map['name']),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], (value) => value),
+      tier: pulumi.decodeOptionalInput(map['tier'], (value) => value),
     );
   }
 }

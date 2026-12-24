@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGallery.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_gallery_args_doc}
-class GetGalleryArgs {
+class const GetGalleryArgs({
   /// The expand query option to apply on the operation.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the Shared Image Gallery.
-  final pulumi.Input<String> galleryName;
+  required final pulumi.Input<String> galleryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The select expression to apply on the operation.
-  final pulumi.Input<String?>? select;
-
-  /// Creates a new [GetGalleryArgs].
-  /// [expand] The expand query option to apply on the operation.
-  /// [galleryName] The name of the Shared Image Gallery.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [select] The select expression to apply on the operation.
-  const GetGalleryArgs({
-    this.expand,
-    required this.galleryName,
-    required this.resourceGroupName,
-    this.select,
-  });
-
+  final pulumi.Input<String?>? select,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -37,12 +28,15 @@ class GetGalleryArgs {
     };
   }
 
-  factory GetGalleryArgs.fromMap(Map<String, dynamic> map) {
-    return GetGalleryArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      galleryName: pulumi.Input.fromValue(map['galleryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      select: (() { final guardedValue = map['select']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      galleryName: pulumi.decodeInput(map['galleryName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      select: pulumi.decodeOptionalInput(map['select'], pulumi.decodeString),
     );
   }
 }

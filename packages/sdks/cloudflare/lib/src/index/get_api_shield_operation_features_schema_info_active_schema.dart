@@ -2,36 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApiShieldOperationFeaturesSchemaInfoActiveSchema {
-  final pulumi.Input<String> createdAt;
+class const GetApiShieldOperationFeaturesSchemaInfoActiveSchema({
+  required final pulumi.Input<String> createdAt,
+
   /// UUID.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Schema file name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetApiShieldOperationFeaturesSchemaInfoActiveSchema].
-  /// [createdAt] Required.
-  /// [id] UUID.
-  /// [name] Schema file name.
-  const GetApiShieldOperationFeaturesSchemaInfoActiveSchema({
-    required this.createdAt,
-    required this.id,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'createdAt': createdAt,
-      'id': id,
-      'name': name,
-    };
+    return <String, dynamic>{'createdAt': createdAt, 'id': id, 'name': name};
   }
 
-  factory GetApiShieldOperationFeaturesSchemaInfoActiveSchema.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldOperationFeaturesSchemaInfoActiveSchema(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

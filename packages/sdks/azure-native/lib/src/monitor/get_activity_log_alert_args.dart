@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActivityLogAlert.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_activity_log_alert_args_doc}
-class GetActivityLogAlertArgs {
+class const GetActivityLogAlertArgs({
   /// The name of the Activity Log Alert rule.
-  final pulumi.Input<String> activityLogAlertName;
+  required final pulumi.Input<String> activityLogAlertName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetActivityLogAlertArgs].
-  /// [activityLogAlertName] The name of the Activity Log Alert rule.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetActivityLogAlertArgs({
-    required this.activityLogAlertName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activityLogAlertName': activityLogAlertName,
@@ -27,10 +20,16 @@ class GetActivityLogAlertArgs {
     };
   }
 
-  factory GetActivityLogAlertArgs.fromMap(Map<String, dynamic> map) {
-    return GetActivityLogAlertArgs(
-      activityLogAlertName: pulumi.Input.fromValue(map['activityLogAlertName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activityLogAlertName: pulumi.decodeInput(
+        map['activityLogAlertName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

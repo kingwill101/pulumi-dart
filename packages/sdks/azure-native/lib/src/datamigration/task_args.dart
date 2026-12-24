@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Task.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_task_args_doc}
-class TaskArgs {
+class const TaskArgs({
   /// Name of the resource group
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Name of the project
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// Custom task properties
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// Name of the service
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Name of the Task
-  final pulumi.Input<String?>? taskName;
-
-  /// Creates a new [TaskArgs].
-  /// [groupName] Name of the resource group
-  /// [projectName] Name of the project
-  /// [properties] Custom task properties
-  /// [serviceName] Name of the service
-  /// [taskName] Name of the Task
-  const TaskArgs({
-    required this.groupName,
-    required this.projectName,
-    this.properties,
-    required this.serviceName,
-    this.taskName,
-  });
-
+  final pulumi.Input<String?>? taskName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': groupName,
@@ -42,13 +32,19 @@ class TaskArgs {
     };
   }
 
-  factory TaskArgs.fromMap(Map<String, dynamic> map) {
-    return TaskArgs(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      taskName: (() { final guardedValue = map['taskName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      taskName: pulumi.decodeOptionalInput(
+        map['taskName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

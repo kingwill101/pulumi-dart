@@ -1,5 +1,6 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAndroidMAMPolicyByName.
 class GetAndroidMAMPolicyByNameResult {
@@ -8,6 +9,7 @@ class GetAndroidMAMPolicyByNameResult {
   final String? appSharingFromLevel;
   final String? appSharingToLevel;
   final String? authentication;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
   final String? clipboardSharingLevel;
@@ -18,12 +20,15 @@ class GetAndroidMAMPolicyByNameResult {
   final String? fileSharingSaveAs;
   final String? friendlyName;
   final String? groupStatus;
+
   /// Resource Id
   final String? id;
   final String? lastModifiedTime;
+
   /// Resource Location
   final String? location;
   final String? managedBrowser;
+
   /// Resource name
   final String? name;
   final int? numOfApps;
@@ -31,8 +36,10 @@ class GetAndroidMAMPolicyByNameResult {
   final String? pin;
   final int? pinNumRetry;
   final String? screenCapture;
+
   /// Resource Tags
   final Map<String, String>? tags;
+
   /// Resource type
   final String? type;
 
@@ -63,7 +70,7 @@ class GetAndroidMAMPolicyByNameResult {
   /// [screenCapture] Optional.
   /// [tags] Resource Tags
   /// [type] Resource type
-  GetAndroidMAMPolicyByNameResult({
+  new({
     this.accessRecheckOfflineTimeout,
     this.accessRecheckOnlineTimeout,
     String? appSharingFromLevel,
@@ -90,7 +97,18 @@ class GetAndroidMAMPolicyByNameResult {
     String? screenCapture,
     this.tags,
     this.type,
-  }) : appSharingFromLevel = appSharingFromLevel ?? 'none', appSharingToLevel = appSharingToLevel ?? 'none', authentication = authentication ?? 'required', clipboardSharingLevel = clipboardSharingLevel ?? 'blocked', dataBackup = dataBackup ?? 'allow', deviceCompliance = deviceCompliance ?? 'enable', fileEncryption = fileEncryption ?? 'required', fileSharingSaveAs = fileSharingSaveAs ?? 'allow', groupStatus = groupStatus ?? 'notTargeted', managedBrowser = managedBrowser ?? 'required', pin = pin ?? 'required', screenCapture = screenCapture ?? 'allow';
+  }) : appSharingFromLevel = appSharingFromLevel ?? 'none',
+       appSharingToLevel = appSharingToLevel ?? 'none',
+       authentication = authentication ?? 'required',
+       clipboardSharingLevel = clipboardSharingLevel ?? 'blocked',
+       dataBackup = dataBackup ?? 'allow',
+       deviceCompliance = deviceCompliance ?? 'enable',
+       fileEncryption = fileEncryption ?? 'required',
+       fileSharingSaveAs = fileSharingSaveAs ?? 'allow',
+       groupStatus = groupStatus ?? 'notTargeted',
+       managedBrowser = managedBrowser ?? 'required',
+       pin = pin ?? 'required',
+       screenCapture = screenCapture ?? 'allow';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -123,34 +141,88 @@ class GetAndroidMAMPolicyByNameResult {
     };
   }
 
-  factory GetAndroidMAMPolicyByNameResult.fromMap(Map<String, dynamic> map) {
-    return GetAndroidMAMPolicyByNameResult(
-      accessRecheckOfflineTimeout: (() { final guardedValue = map['accessRecheckOfflineTimeout']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      accessRecheckOnlineTimeout: (() { final guardedValue = map['accessRecheckOnlineTimeout']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      appSharingFromLevel: (() { final guardedValue = map['appSharingFromLevel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      appSharingToLevel: (() { final guardedValue = map['appSharingToLevel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authentication: (() { final guardedValue = map['authentication']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clipboardSharingLevel: (() { final guardedValue = map['clipboardSharingLevel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataBackup: (() { final guardedValue = map['dataBackup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deviceCompliance: (() { final guardedValue = map['deviceCompliance']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fileEncryption: (() { final guardedValue = map['fileEncryption']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fileSharingSaveAs: (() { final guardedValue = map['fileSharingSaveAs']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      groupStatus: (() { final guardedValue = map['groupStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModifiedTime: (() { final guardedValue = map['lastModifiedTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedBrowser: (() { final guardedValue = map['managedBrowser']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      numOfApps: (() { final guardedValue = map['numOfApps']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      offlineWipeTimeout: (() { final guardedValue = map['offlineWipeTimeout']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pin: (() { final guardedValue = map['pin']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pinNumRetry: (() { final guardedValue = map['pinNumRetry']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      screenCapture: (() { final guardedValue = map['screenCapture']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessRecheckOfflineTimeout: pulumi.decodeOptional(
+        map['accessRecheckOfflineTimeout'],
+        pulumi.decodeString,
+      ),
+      accessRecheckOnlineTimeout: pulumi.decodeOptional(
+        map['accessRecheckOnlineTimeout'],
+        pulumi.decodeString,
+      ),
+      appSharingFromLevel: pulumi.decodeOptional(
+        map['appSharingFromLevel'],
+        pulumi.decodeString,
+      ),
+      appSharingToLevel: pulumi.decodeOptional(
+        map['appSharingToLevel'],
+        pulumi.decodeString,
+      ),
+      authentication: pulumi.decodeOptional(
+        map['authentication'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clipboardSharingLevel: pulumi.decodeOptional(
+        map['clipboardSharingLevel'],
+        pulumi.decodeString,
+      ),
+      dataBackup: pulumi.decodeOptional(map['dataBackup'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      deviceCompliance: pulumi.decodeOptional(
+        map['deviceCompliance'],
+        pulumi.decodeString,
+      ),
+      fileEncryption: pulumi.decodeOptional(
+        map['fileEncryption'],
+        pulumi.decodeString,
+      ),
+      fileSharingSaveAs: pulumi.decodeOptional(
+        map['fileSharingSaveAs'],
+        pulumi.decodeString,
+      ),
+      friendlyName: pulumi.decodeOptional(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      groupStatus: pulumi.decodeOptional(
+        map['groupStatus'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastModifiedTime: pulumi.decodeOptional(
+        map['lastModifiedTime'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      managedBrowser: pulumi.decodeOptional(
+        map['managedBrowser'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      numOfApps: pulumi.decodeOptional(map['numOfApps'], pulumi.decodeInt),
+      offlineWipeTimeout: pulumi.decodeOptional(
+        map['offlineWipeTimeout'],
+        pulumi.decodeString,
+      ),
+      pin: pulumi.decodeOptional(map['pin'], pulumi.decodeString),
+      pinNumRetry: pulumi.decodeOptional(map['pinNumRetry'], pulumi.decodeInt),
+      screenCapture: pulumi.decodeOptional(
+        map['screenCapture'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

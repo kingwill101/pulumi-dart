@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a parameter in fabric settings of the cluster.
-class SettingsParameterDescription {
+class const SettingsParameterDescription({
   /// The parameter name of fabric setting.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The parameter value of fabric setting.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [SettingsParameterDescription].
-  /// [name] The parameter name of fabric setting.
-  /// [value] The parameter value of fabric setting.
-  const SettingsParameterDescription({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory SettingsParameterDescription.fromMap(Map<String, dynamic> map) {
-    return SettingsParameterDescription(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

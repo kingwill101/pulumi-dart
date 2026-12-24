@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Domain resources.
-class DomainState {
+class const DomainState({
   /// The uniform resource name of the domain
-  final pulumi.Input<String?>? domainUrn;
+  final pulumi.Input<String?>? domainUrn,
+
   /// The IP address of the domain. If specified, this IP
   /// is used to created an initial A record for the domain.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// The name of the domain
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The TTL value of the domain
-  final pulumi.Input<int?>? ttl;
-
-  /// Creates a new [DomainState].
-  /// [domainUrn] The uniform resource name of the domain
-  /// [ipAddress] The IP address of the domain. If specified, this IP
-  /// [name] The name of the domain
-  /// [ttl] The TTL value of the domain
-  const DomainState({
-    this.domainUrn,
-    this.ipAddress,
-    this.name,
-    this.ttl,
-  });
-
+  final pulumi.Input<int?>? ttl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainUrn': ?domainUrn,
@@ -35,12 +26,18 @@ class DomainState {
     };
   }
 
-  factory DomainState.fromMap(Map<String, dynamic> map) {
-    return DomainState(
-      domainUrn: (() { final guardedValue = map['domainUrn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainUrn: pulumi.decodeOptionalInput(
+        map['domainUrn'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeInt),
     );
   }
 }

@@ -2,27 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstancePersistenceConfigRdbConfig {
+class const GetInstancePersistenceConfigRdbConfig({
   /// Optional. Period between RDB snapshots.
   /// Possible values:
   /// ONE_HOUR
   /// SIX_HOURS
   /// TWELVE_HOURS
   /// TWENTY_FOUR_HOURS
-  final pulumi.Input<String> rdbSnapshotPeriod;
+  required final pulumi.Input<String> rdbSnapshotPeriod,
+
   /// Optional. Time that the first snapshot was/will be attempted, and to which future
   /// snapshots will be aligned. If not provided, the current time will be
   /// used.
-  final pulumi.Input<String> rdbSnapshotStartTime;
-
-  /// Creates a new [GetInstancePersistenceConfigRdbConfig].
-  /// [rdbSnapshotPeriod] Optional. Period between RDB snapshots.
-  /// [rdbSnapshotStartTime] Optional. Time that the first snapshot was/will be attempted, and to which future
-  const GetInstancePersistenceConfigRdbConfig({
-    required this.rdbSnapshotPeriod,
-    required this.rdbSnapshotStartTime,
-  });
-
+  required final pulumi.Input<String> rdbSnapshotStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'rdbSnapshotPeriod': rdbSnapshotPeriod,
@@ -30,10 +23,16 @@ class GetInstancePersistenceConfigRdbConfig {
     };
   }
 
-  factory GetInstancePersistenceConfigRdbConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstancePersistenceConfigRdbConfig(
-      rdbSnapshotPeriod: pulumi.Input.fromValue(map['rdbSnapshotPeriod'] as String),
-      rdbSnapshotStartTime: pulumi.Input.fromValue(map['rdbSnapshotStartTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rdbSnapshotPeriod: pulumi.decodeInput(
+        map['rdbSnapshotPeriod'],
+        pulumi.decodeString,
+      ),
+      rdbSnapshotStartTime: pulumi.decodeInput(
+        map['rdbSnapshotStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

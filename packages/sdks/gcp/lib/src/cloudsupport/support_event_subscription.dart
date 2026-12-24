@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'support_event_subscription_args.dart';
 import 'support_event_subscription_state.dart';
 
@@ -598,8 +599,10 @@ import 'support_event_subscription_state.dart';
 class SupportEventSubscription extends pulumi.CustomResource {
   /// The time at which the subscription was created.
   late final pulumi.Output<String> createTime;
+
   /// The time at which the subscription was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -607,6 +610,7 @@ class SupportEventSubscription extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Reason why subscription is failing. State of subscription
   /// must be FAILING in order for this to have a value.
   /// Possible values:
@@ -614,21 +618,27 @@ class SupportEventSubscription extends pulumi.CustomResource {
   /// TOPIC_NOT_FOUND
   /// OTHER
   late final pulumi.Output<String> failureReason;
+
   /// Identifier. The resource name of the support event subscription.
   late final pulumi.Output<String> name;
+
   /// The organization ID for the support event subscription.
   late final pulumi.Output<String> organization;
+
   /// The name of the Pub/Sub topic to publish notifications to.
   /// Format: projects/{project}/topics/{topic}
   late final pulumi.Output<String> pubSubTopic;
+
   /// The time at which the subscription will be purged.
   late final pulumi.Output<String> purgeTime;
+
   /// The state of the subscription.
   /// Possible values:
   /// WORKING
   /// FAILING
   /// DELETED
   late final pulumi.Output<String> state;
+
   /// The time at which the subscription was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -641,11 +651,11 @@ class SupportEventSubscription extends pulumi.CustomResource {
     SupportEventSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudsupport/supportEventSubscription:SupportEventSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:cloudsupport/supportEventSubscription:SupportEventSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -677,11 +687,11 @@ class SupportEventSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudsupport/supportEventSubscription:SupportEventSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:cloudsupport/supportEventSubscription:SupportEventSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -707,7 +717,7 @@ class SupportEventSubscription extends pulumi.CustomResource {
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     failureReason = registerOutput<String>('failureReason');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     pubSubTopic = registerOutput<String>('pubSubTopic');
     purgeTime = registerOutput<String>('purgeTime');

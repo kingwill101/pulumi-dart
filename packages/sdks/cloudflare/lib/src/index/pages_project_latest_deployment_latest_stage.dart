@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PagesProjectLatestDeploymentLatestStage {
+class const PagesProjectLatestDeploymentLatestStage({
   /// When the stage ended.
-  final pulumi.Input<String?>? endedOn;
+  final pulumi.Input<String?>? endedOn,
+
   /// The current build stage.
   /// Available values: "queued", "initialize", "cloneRepo", "build", "deploy".
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// When the stage started.
-  final pulumi.Input<String?>? startedOn;
+  final pulumi.Input<String?>? startedOn,
+
   /// State of the current stage.
   /// Available values: "success", "idle", "active", "failure", "canceled", "skipped".
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [PagesProjectLatestDeploymentLatestStage].
-  /// [endedOn] When the stage ended.
-  /// [name] The current build stage.
-  /// [startedOn] When the stage started.
-  /// [status] State of the current stage.
-  const PagesProjectLatestDeploymentLatestStage({
-    this.endedOn,
-    this.name,
-    this.startedOn,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endedOn': ?endedOn,
@@ -35,12 +26,15 @@ class PagesProjectLatestDeploymentLatestStage {
     };
   }
 
-  factory PagesProjectLatestDeploymentLatestStage.fromMap(Map<String, dynamic> map) {
-    return PagesProjectLatestDeploymentLatestStage(
-      endedOn: (() { final guardedValue = map['endedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startedOn: (() { final guardedValue = map['startedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endedOn: pulumi.decodeOptionalInput(map['endedOn'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      startedOn: pulumi.decodeOptionalInput(
+        map['startedOn'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

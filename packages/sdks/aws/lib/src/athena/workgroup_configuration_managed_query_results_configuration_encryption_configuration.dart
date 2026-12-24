@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkgroupConfigurationManagedQueryResultsConfigurationEncryptionConfiguration {
-  final pulumi.Input<String?>? kmsKey;
-
-  /// Creates a new [WorkgroupConfigurationManagedQueryResultsConfigurationEncryptionConfiguration].
-  /// [kmsKey] Optional.
-  const WorkgroupConfigurationManagedQueryResultsConfigurationEncryptionConfiguration({
-    this.kmsKey,
-  });
-
+class const WorkgroupConfigurationManagedQueryResultsConfigurationEncryptionConfiguration({
+  final pulumi.Input<String?>? kmsKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKey': ?kmsKey,
-    };
+    return <String, dynamic>{'kmsKey': ?kmsKey};
   }
 
-  factory WorkgroupConfigurationManagedQueryResultsConfigurationEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return WorkgroupConfigurationManagedQueryResultsConfigurationEncryptionConfiguration(
-      kmsKey: (() { final guardedValue = map['kmsKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKey: pulumi.decodeOptionalInput(map['kmsKey'], pulumi.decodeString),
     );
   }
 }

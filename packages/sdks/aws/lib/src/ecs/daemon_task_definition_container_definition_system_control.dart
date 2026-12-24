@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DaemonTaskDefinitionContainerDefinitionSystemControl {
+class const DaemonTaskDefinitionContainerDefinitionSystemControl({
   /// Namespaced kernel parameter to set a value for.
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// Value for the namespaced kernel parameter.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [DaemonTaskDefinitionContainerDefinitionSystemControl].
-  /// [namespace] Namespaced kernel parameter to set a value for.
-  /// [value] Value for the namespaced kernel parameter.
-  const DaemonTaskDefinitionContainerDefinitionSystemControl({
-    this.namespace,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namespace': ?namespace,
-      'value': ?value,
-    };
+    return <String, dynamic>{'namespace': ?namespace, 'value': ?value};
   }
 
-  factory DaemonTaskDefinitionContainerDefinitionSystemControl.fromMap(Map<String, dynamic> map) {
-    return DaemonTaskDefinitionContainerDefinitionSystemControl(
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

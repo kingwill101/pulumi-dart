@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ec2_service_args.dart';
+
 import 'package:pulumi_aws/ecs.dart' as pulumi_aws_ecs;
 
 /// Create an ECS Service resource for EC2 with the given unique name, arguments, and options.
@@ -7,6 +9,7 @@ import 'package:pulumi_aws/ecs.dart' as pulumi_aws_ecs;
 class EC2Service extends pulumi.ComponentResource {
   /// Underlying ECS Service resource
   late final pulumi.Output<pulumi_aws_ecs.Service?> service;
+
   /// Underlying EC2 Task definition component resource if created from args
   late final pulumi.Output<pulumi_aws_ecs.TaskDefinition?> taskDefinition;
 
@@ -19,13 +22,15 @@ class EC2Service extends pulumi.ComponentResource {
     EC2ServiceArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'awsx:ecs:EC2Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
+         'awsx:ecs:EC2Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+         remote: true,
+       ) {
     service = registerOutput<pulumi_aws_ecs.Service?>('service');
-    taskDefinition = registerOutput<pulumi_aws_ecs.TaskDefinition?>('taskDefinition');
+    taskDefinition = registerOutput<pulumi_aws_ecs.TaskDefinition?>(
+      'taskDefinition',
+    );
   }
 }

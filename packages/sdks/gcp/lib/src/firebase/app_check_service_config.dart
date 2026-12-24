@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_check_service_config_args.dart';
 import 'app_check_service_config_state.dart';
 
@@ -568,6 +569,7 @@ class AppCheckServiceConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The App Check enforcement mode for a service supported by App Check. Valid values are
   /// (Unset)
   /// Firebase App Check is not enforced for the service, nor are App Check metrics collected.
@@ -595,11 +597,14 @@ class AppCheckServiceConfig extends pulumi.CustomResource {
   /// clients in use.
   /// Possible values are: `UNENFORCED`, `ENFORCED`.
   late final pulumi.Output<String?> enforcementMode;
+
   /// The fully-qualified resource name of the service enforcement configuration.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The identifier of the service to configure enforcement. Currently, the following service IDs are supported:
   /// firebasestorage.googleapis.com (Cloud Storage for Firebase)
   /// firebasedatabase.googleapis.com (Firebase Realtime Database)
@@ -616,11 +621,11 @@ class AppCheckServiceConfig extends pulumi.CustomResource {
     AppCheckServiceConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckServiceConfig:AppCheckServiceConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/appCheckServiceConfig:AppCheckServiceConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enforcementMode = registerOutput<String?>('enforcementMode');
     this.name = registerOutput<String>('name');
@@ -647,11 +652,11 @@ class AppCheckServiceConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckServiceConfig:AppCheckServiceConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appCheckServiceConfig:AppCheckServiceConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enforcementMode = registerOutput<String?>('enforcementMode');
     this.name = registerOutput<String>('name');
@@ -670,7 +675,7 @@ class AppCheckServiceConfig extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     enforcementMode = registerOutput<String?>('enforcementMode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
   }

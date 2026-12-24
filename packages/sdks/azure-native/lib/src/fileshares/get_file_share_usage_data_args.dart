@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFileShareUsageData.
 /// {@endtemplate}
 /// {@macro pulumi_fileshares_get_file_share_usage_data_args_doc}
-class GetFileShareUsageDataArgs {
+class const GetFileShareUsageDataArgs({
   /// The name of the Azure region.
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetFileShareUsageDataArgs].
-  /// [location] The name of the Azure region.
-  const GetFileShareUsageDataArgs({
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-    };
+    return <String, dynamic>{'location': location};
   }
 
-  factory GetFileShareUsageDataArgs.fromMap(Map<String, dynamic> map) {
-    return GetFileShareUsageDataArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

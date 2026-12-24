@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Secret Configuration definition.
-class SecretConfigurationResponse {
+class const SecretConfigurationResponse({
   /// Secret Uri.
   /// Sample Uri : https://myvault.vault.azure.net/secrets/mysecretname/secretversion
-  final pulumi.Input<String?>? uri;
+  final pulumi.Input<String?>? uri,
+
   /// Name of secret in workspace key vault.
-  final pulumi.Input<String?>? workspaceSecretName;
-
-  /// Creates a new [SecretConfigurationResponse].
-  /// [uri] Secret Uri.
-  /// [workspaceSecretName] Name of secret in workspace key vault.
-  const SecretConfigurationResponse({
-    this.uri,
-    this.workspaceSecretName,
-  });
-
+  final pulumi.Input<String?>? workspaceSecretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'uri': ?uri,
@@ -25,10 +18,13 @@ class SecretConfigurationResponse {
     };
   }
 
-  factory SecretConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return SecretConfigurationResponse(
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceSecretName: (() { final guardedValue = map['workspaceSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
+      workspaceSecretName: pulumi.decodeOptionalInput(
+        map['workspaceSecretName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

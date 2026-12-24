@@ -2,25 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceTypeFpga {
-  final pulumi.Input<int> count;
-  final pulumi.Input<String> manufacturer;
+class const GetInstanceTypeFpga({
+  required final pulumi.Input<int> count,
+  required final pulumi.Input<String> manufacturer,
+
   /// Size of the instance memory, in MiB.
-  final pulumi.Input<int> memorySize;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetInstanceTypeFpga].
-  /// [count] Required.
-  /// [manufacturer] Required.
-  /// [memorySize] Size of the instance memory, in MiB.
-  /// [name] Required.
-  const GetInstanceTypeFpga({
-    required this.count,
-    required this.manufacturer,
-    required this.memorySize,
-    required this.name,
-  });
-
+  required final pulumi.Input<int> memorySize,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'count': count,
@@ -30,12 +19,15 @@ class GetInstanceTypeFpga {
     };
   }
 
-  factory GetInstanceTypeFpga.fromMap(Map<String, dynamic> map) {
-    return GetInstanceTypeFpga(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      manufacturer: pulumi.Input.fromValue(map['manufacturer'] as String),
-      memorySize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memorySize'])),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      manufacturer: pulumi.decodeInput(
+        map['manufacturer'],
+        pulumi.decodeString,
+      ),
+      memorySize: pulumi.decodeInput(map['memorySize'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

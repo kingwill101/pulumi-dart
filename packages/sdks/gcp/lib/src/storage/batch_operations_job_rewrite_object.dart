@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BatchOperationsJobRewriteObject {
+class const BatchOperationsJobRewriteObject({
   /// valid kms key
-  final pulumi.Input<String> kmsKey;
-
-  /// Creates a new [BatchOperationsJobRewriteObject].
-  /// [kmsKey] valid kms key
-  const BatchOperationsJobRewriteObject({
-    required this.kmsKey,
-  });
-
+  required final pulumi.Input<String> kmsKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKey': kmsKey,
-    };
+    return <String, dynamic>{'kmsKey': kmsKey};
   }
 
-  factory BatchOperationsJobRewriteObject.fromMap(Map<String, dynamic> map) {
-    return BatchOperationsJobRewriteObject(
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString));
   }
 }

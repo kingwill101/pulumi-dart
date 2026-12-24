@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_site_linked_backend_args.dart';
 import 'system_data_response.dart';
 
@@ -169,20 +170,28 @@ import 'system_data_response.dart';
 class StaticSiteLinkedBackend extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The resource id of the backend linked to the static site
   late final pulumi.Output<String?> backendResourceId;
+
   /// The date and time on which the backend was linked to the static site.
   late final pulumi.Output<String> createdOn;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the linking process.
   late final pulumi.Output<String> provisioningState;
+
   /// The region of the backend linked to the static site
   late final pulumi.Output<String?> region;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -195,11 +204,11 @@ class StaticSiteLinkedBackend extends pulumi.CustomResource {
     StaticSiteLinkedBackendArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:StaticSiteLinkedBackend',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:StaticSiteLinkedBackend',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     backendResourceId = registerOutput<String?>('backendResourceId');
     createdOn = registerOutput<String>('createdOn');
@@ -207,7 +216,11 @@ class StaticSiteLinkedBackend extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     region = registerOutput<String?>('region');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -224,10 +237,14 @@ class StaticSiteLinkedBackend extends pulumi.CustomResource {
     backendResourceId = registerOutput<String?>('backendResourceId');
     createdOn = registerOutput<String>('createdOn');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     region = registerOutput<String?>('region');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

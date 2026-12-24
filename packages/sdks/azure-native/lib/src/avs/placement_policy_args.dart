@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PlacementPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_avs_placement_policy_args_doc}
-class PlacementPolicyArgs {
+class const PlacementPolicyArgs({
   /// Name of the cluster
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Name of the placement policy.
-  final pulumi.Input<String?>? placementPolicyName;
+  final pulumi.Input<String?>? placementPolicyName,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The resource-specific properties for this resource.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [PlacementPolicyArgs].
-  /// [clusterName] Name of the cluster
-  /// [placementPolicyName] Name of the placement policy.
-  /// [privateCloudName] Name of the private cloud
-  /// [properties] The resource-specific properties for this resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const PlacementPolicyArgs({
-    required this.clusterName,
-    this.placementPolicyName,
-    required this.privateCloudName,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -42,13 +32,25 @@ class PlacementPolicyArgs {
     };
   }
 
-  factory PlacementPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return PlacementPolicyArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      placementPolicyName: (() { final guardedValue = map['placementPolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      placementPolicyName: pulumi.decodeOptionalInput(
+        map['placementPolicyName'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

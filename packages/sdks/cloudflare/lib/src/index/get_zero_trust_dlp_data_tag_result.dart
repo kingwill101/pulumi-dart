@@ -1,38 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getZeroTrustDlpDataTag.
-class GetZeroTrustDlpDataTagResult {
-  final String? accountId;
-  final String? categoryId;
-  final String? createdAt;
-  final String? description;
+class const GetZeroTrustDlpDataTagResult({
+  final String? accountId,
+  final String? categoryId,
+  final String? createdAt,
+  final String? description,
+
   /// The ID of this resource.
-  final String? id;
-  final String? name;
-  final String? tagId;
-  final String? updatedAt;
-
-  /// Creates a new [GetZeroTrustDlpDataTagResult].
-  /// [accountId] Optional.
-  /// [categoryId] Optional.
-  /// [createdAt] Optional.
-  /// [description] Optional.
-  /// [id] The ID of this resource.
-  /// [name] Optional.
-  /// [tagId] Optional.
-  /// [updatedAt] Optional.
-  const GetZeroTrustDlpDataTagResult({
-    this.accountId,
-    this.categoryId,
-    this.createdAt,
-    this.description,
-    this.id,
-    this.name,
-    this.tagId,
-    this.updatedAt,
-  });
-
+  final String? id,
+  final String? name,
+  final String? tagId,
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -46,16 +28,19 @@ class GetZeroTrustDlpDataTagResult {
     };
   }
 
-  factory GetZeroTrustDlpDataTagResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpDataTagResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      categoryId: (() { final guardedValue = map['categoryId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tagId: (() { final guardedValue = map['tagId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      categoryId: pulumi.decodeOptional(map['categoryId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      tagId: pulumi.decodeOptional(map['tagId'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

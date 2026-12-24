@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model sweeping and hyperparameter sweeping related settings.
-class ImageSweepSettingsResponse {
+class const ImageSweepSettingsResponse({
   /// Type of early termination policy.
-  final pulumi.Input<dynamic>? earlyTermination;
+  final pulumi.Input<dynamic>? earlyTermination,
+
   /// [Required] Type of the hyperparameter sampling algorithms.
-  final pulumi.Input<String> samplingAlgorithm;
-
-  /// Creates a new [ImageSweepSettingsResponse].
-  /// [earlyTermination] Type of early termination policy.
-  /// [samplingAlgorithm] [Required] Type of the hyperparameter sampling algorithms.
-  const ImageSweepSettingsResponse({
-    this.earlyTermination,
-    required this.samplingAlgorithm,
-  });
-
+  required final pulumi.Input<String> samplingAlgorithm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'earlyTermination': ?earlyTermination,
@@ -24,10 +17,16 @@ class ImageSweepSettingsResponse {
     };
   }
 
-  factory ImageSweepSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ImageSweepSettingsResponse(
-      earlyTermination: (() { final guardedValue = map['earlyTermination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      samplingAlgorithm: pulumi.Input.fromValue(map['samplingAlgorithm'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      earlyTermination: pulumi.decodeOptionalInput(
+        map['earlyTermination'],
+        (value) => value,
+      ),
+      samplingAlgorithm: pulumi.decodeInput(
+        map['samplingAlgorithm'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

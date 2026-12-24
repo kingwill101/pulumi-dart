@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth {
+class const FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth({
   /// Access key ID.
-  final pulumi.Input<String?>? accessKeyId;
+  final pulumi.Input<String?>? accessKeyId,
+
   /// Secret access key.
-  final pulumi.Input<String?>? secretAccessKey;
-
-  /// Creates a new [FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth].
-  /// [accessKeyId] Access key ID.
-  /// [secretAccessKey] Secret access key.
-  const FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth({
-    this.accessKeyId,
-    this.secretAccessKey,
-  });
-
+  final pulumi.Input<String?>? secretAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -23,10 +16,16 @@ class FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth 
     };
   }
 
-  factory FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsAmazonSqsSettingsAuthenticationAdditionalS3AccessKeySecretAuth(
-      accessKeyId: (() { final guardedValue = map['accessKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretAccessKey: (() { final guardedValue = map['secretAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyId: pulumi.decodeOptionalInput(
+        map['accessKeyId'],
+        pulumi.decodeString,
+      ),
+      secretAccessKey: pulumi.decodeOptionalInput(
+        map['secretAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

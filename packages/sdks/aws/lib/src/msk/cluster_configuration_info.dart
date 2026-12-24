@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterConfigurationInfo {
+class const ClusterConfigurationInfo({
   /// ARN of the MSK Configuration to use in the cluster.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Revision of the MSK Configuration to use in the cluster.
-  final pulumi.Input<int> revision;
-
-  /// Creates a new [ClusterConfigurationInfo].
-  /// [arn] ARN of the MSK Configuration to use in the cluster.
-  /// [revision] Revision of the MSK Configuration to use in the cluster.
-  const ClusterConfigurationInfo({
-    required this.arn,
-    required this.revision,
-  });
-
+  required final pulumi.Input<int> revision,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'revision': revision,
-    };
+    return <String, dynamic>{'arn': arn, 'revision': revision};
   }
 
-  factory ClusterConfigurationInfo.fromMap(Map<String, dynamic> map) {
-    return ClusterConfigurationInfo(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      revision: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['revision'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      revision: pulumi.decodeInput(map['revision'], pulumi.decodeInt),
     );
   }
 }

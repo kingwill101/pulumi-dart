@@ -2,19 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPlanStageTargetContactTargetInfo {
+class const GetPlanStageTargetContactTargetInfo({
   /// ARN of the contact or escalation plan.
-  final pulumi.Input<String> contactId;
-  final pulumi.Input<bool> isEssential;
-
-  /// Creates a new [GetPlanStageTargetContactTargetInfo].
-  /// [contactId] ARN of the contact or escalation plan.
-  /// [isEssential] Required.
-  const GetPlanStageTargetContactTargetInfo({
-    required this.contactId,
-    required this.isEssential,
-  });
-
+  required final pulumi.Input<String> contactId,
+  required final pulumi.Input<bool> isEssential,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactId': contactId,
@@ -22,10 +14,10 @@ class GetPlanStageTargetContactTargetInfo {
     };
   }
 
-  factory GetPlanStageTargetContactTargetInfo.fromMap(Map<String, dynamic> map) {
-    return GetPlanStageTargetContactTargetInfo(
-      contactId: pulumi.Input.fromValue(map['contactId'] as String),
-      isEssential: pulumi.Input.fromValue(map['isEssential'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactId: pulumi.decodeInput(map['contactId'], pulumi.decodeString),
+      isEssential: pulumi.decodeInput(map['isEssential'], pulumi.decodeBool),
     );
   }
 }

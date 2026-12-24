@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBuilder.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_builder_args_doc}
-class GetBuilderArgs {
+class const GetBuilderArgs({
   /// The name of the builder.
-  final pulumi.Input<String> builderName;
+  required final pulumi.Input<String> builderName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBuilderArgs].
-  /// [builderName] The name of the builder.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBuilderArgs({
-    required this.builderName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'builderName': builderName,
@@ -27,10 +20,13 @@ class GetBuilderArgs {
     };
   }
 
-  factory GetBuilderArgs.fromMap(Map<String, dynamic> map) {
-    return GetBuilderArgs(
-      builderName: pulumi.Input.fromValue(map['builderName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      builderName: pulumi.decodeInput(map['builderName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

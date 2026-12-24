@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTransferProjectServieAccount.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_transfer_project_servie_account_get_transfer_project_servie_account_args_doc}
-class GetTransferProjectServieAccountArgs {
+class const GetTransferProjectServieAccountArgs({
   /// The project ID. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetTransferProjectServieAccountArgs].
-  /// [project] The project ID. If it is not provided, the provider project is used.
-  const GetTransferProjectServieAccountArgs({
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetTransferProjectServieAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetTransferProjectServieAccountArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

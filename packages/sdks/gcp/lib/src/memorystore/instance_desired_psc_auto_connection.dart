@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceDesiredPscAutoConnection {
+class const InstanceDesiredPscAutoConnection({
   /// Required. The consumer network where the IP address resides, in the form of
   /// projects/{project_id}/global/networks/{network_id}.
-  final pulumi.Input<String> network;
+  required final pulumi.Input<String> network,
+
   /// Required. The consumer projectId where the forwarding rule is created from.
-  final pulumi.Input<String> projectId;
-
-  /// Creates a new [InstanceDesiredPscAutoConnection].
-  /// [network] Required. The consumer network where the IP address resides, in the form of
-  /// [projectId] Required. The consumer projectId where the forwarding rule is created from.
-  const InstanceDesiredPscAutoConnection({
-    required this.network,
-    required this.projectId,
-  });
-
+  required final pulumi.Input<String> projectId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'network': network,
-      'projectId': projectId,
-    };
+    return <String, dynamic>{'network': network, 'projectId': projectId};
   }
 
-  factory InstanceDesiredPscAutoConnection.fromMap(Map<String, dynamic> map) {
-    return InstanceDesiredPscAutoConnection(
-      network: pulumi.Input.fromValue(map['network'] as String),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
     );
   }
 }

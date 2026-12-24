@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_tool_args.dart';
 import 'cx_tool_connector_spec.dart';
 import 'cx_tool_data_store_spec.dart';
@@ -2194,10 +2195,12 @@ class CxTool extends pulumi.CustomResource {
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `dataStoreSpec`, `functionSpec`, or `connectorSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<CxToolConnectorSpec?> connectorSpec;
+
   /// Data store search tool specification.
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `dataStoreSpec`, or `functionSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<CxToolDataStoreSpec?> dataStoreSpec;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2205,24 +2208,31 @@ class CxTool extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// High level description of the Tool and its usage.
   late final pulumi.Output<String> description;
+
   /// The human-readable name of the tool, unique within the agent.
   late final pulumi.Output<String> displayName;
+
   /// Client side executed function specification.
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `dataStoreSpec`, or `functionSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<CxToolFunctionSpec?> functionSpec;
+
   /// The unique identifier of the Tool.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;/tools/&lt;Tool ID&gt;.
   late final pulumi.Output<String> name;
+
   /// OpenAPI specification of the Tool.
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `dataStoreSpec`, or `functionSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<CxToolOpenApiSpec?> openApiSpec;
+
   /// The agent to create a Tool for.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;.
   late final pulumi.Output<String?> parent;
+
   /// The tool type.
   late final pulumi.Output<String> toolType;
 
@@ -2230,24 +2240,37 @@ class CxTool extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [CxTool]. {@macro pulumi_diagflow_cx_tool_cx_tool_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  CxTool(
-    String name, {
-    CxToolArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:diagflow/cxTool:CxTool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    connectorSpec = registerOutput<CxToolConnectorSpec?>('connectorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolConnectorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataStoreSpec = registerOutput<CxToolDataStoreSpec?>('dataStoreSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolDataStoreSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  CxTool(String name, {CxToolArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:diagflow/cxTool:CxTool',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    connectorSpec = registerOutput<CxToolConnectorSpec?>(
+      'connectorSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolConnectorSpec.fromMap),
+    );
+    dataStoreSpec = registerOutput<CxToolDataStoreSpec?>(
+      'dataStoreSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolDataStoreSpec.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    functionSpec = registerOutput<CxToolFunctionSpec?>('functionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolFunctionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionSpec = registerOutput<CxToolFunctionSpec?>(
+      'functionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolFunctionSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    openApiSpec = registerOutput<CxToolOpenApiSpec?>('openApiSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolOpenApiSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openApiSpec = registerOutput<CxToolOpenApiSpec?>(
+      'openApiSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolOpenApiSpec.fromMap),
+    );
     parent = registerOutput<String?>('parent');
     toolType = registerOutput<String>('toolType');
   }
@@ -2271,19 +2294,35 @@ class CxTool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxTool:CxTool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connectorSpec = registerOutput<CxToolConnectorSpec?>('connectorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolConnectorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataStoreSpec = registerOutput<CxToolDataStoreSpec?>('dataStoreSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolDataStoreSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/cxTool:CxTool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connectorSpec = registerOutput<CxToolConnectorSpec?>(
+      'connectorSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolConnectorSpec.fromMap),
+    );
+    dataStoreSpec = registerOutput<CxToolDataStoreSpec?>(
+      'dataStoreSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolDataStoreSpec.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    functionSpec = registerOutput<CxToolFunctionSpec?>('functionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolFunctionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionSpec = registerOutput<CxToolFunctionSpec?>(
+      'functionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolFunctionSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    openApiSpec = registerOutput<CxToolOpenApiSpec?>('openApiSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolOpenApiSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openApiSpec = registerOutput<CxToolOpenApiSpec?>(
+      'openApiSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolOpenApiSpec.fromMap),
+    );
     parent = registerOutput<String?>('parent');
     toolType = registerOutput<String>('toolType');
   }
@@ -2297,14 +2336,30 @@ class CxTool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connectorSpec = registerOutput<CxToolConnectorSpec?>('connectorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolConnectorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataStoreSpec = registerOutput<CxToolDataStoreSpec?>('dataStoreSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolDataStoreSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectorSpec = registerOutput<CxToolConnectorSpec?>(
+      'connectorSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolConnectorSpec.fromMap),
+    );
+    dataStoreSpec = registerOutput<CxToolDataStoreSpec?>(
+      'dataStoreSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolDataStoreSpec.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
-    functionSpec = registerOutput<CxToolFunctionSpec?>('functionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolFunctionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    openApiSpec = registerOutput<CxToolOpenApiSpec?>('openApiSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxToolOpenApiSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionSpec = registerOutput<CxToolFunctionSpec?>(
+      'functionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolFunctionSpec.fromMap),
+    );
+    name = registerOutput<String>('name');
+    openApiSpec = registerOutput<CxToolOpenApiSpec?>(
+      'openApiSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxToolOpenApiSpec.fromMap),
+    );
     parent = registerOutput<String?>('parent');
     toolType = registerOutput<String>('toolType');
   }

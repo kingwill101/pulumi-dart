@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExperimentTemplateActionParameter {
+class const ExperimentTemplateActionParameter({
   /// Parameter name.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Parameter value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ExperimentTemplateActionParameter].
-  /// [key] Parameter name.
-  /// [value] Parameter value.
-  const ExperimentTemplateActionParameter({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory ExperimentTemplateActionParameter.fromMap(Map<String, dynamic> map) {
-    return ExperimentTemplateActionParameter(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

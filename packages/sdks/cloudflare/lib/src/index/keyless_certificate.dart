@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'keyless_certificate_args.dart';
 import 'keyless_certificate_state.dart';
 import 'keyless_certificate_tunnel.dart';
@@ -400,27 +401,38 @@ class KeylessCertificate extends pulumi.CustomResource {
   /// A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it.
   /// Available values: "ubiquitous", "optimal", "force".
   late final pulumi.Output<String> bundleMethod;
+
   /// The zone's SSL certificate or SSL certificate and intermediate(s).
   late final pulumi.Output<String> certificate;
+
   /// When the Keyless SSL was created.
   late final pulumi.Output<String> createdOn;
+
   /// Whether or not the Keyless SSL is on or off.
   late final pulumi.Output<bool?> enabled;
+
   /// The keyless SSL name.
   late final pulumi.Output<String> host;
+
   /// When the Keyless SSL was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The keyless SSL name.
   late final pulumi.Output<String?> name;
+
   /// Available permissions for the Keyless SSL for the current user requesting the item.
   late final pulumi.Output<List<String>> permissions;
+
   /// The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
   late final pulumi.Output<double> port;
+
   /// Status of the Keyless SSL.
   /// Available values: "active", "deleted".
   late final pulumi.Output<String> status;
+
   /// Configuration for using Keyless SSL through a Cloudflare Tunnel.
   late final pulumi.Output<KeylessCertificateTunnel?> tunnel;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -433,11 +445,11 @@ class KeylessCertificate extends pulumi.CustomResource {
     KeylessCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/keylessCertificate:KeylessCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/keylessCertificate:KeylessCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     bundleMethod = registerOutput<String>('bundleMethod');
     certificate = registerOutput<String>('certificate');
     createdOn = registerOutput<String>('createdOn');
@@ -445,10 +457,20 @@ class KeylessCertificate extends pulumi.CustomResource {
     host = registerOutput<String>('host');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String?>('name');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     port = registerOutput<double>('port');
     status = registerOutput<String>('status');
-    tunnel = registerOutput<KeylessCertificateTunnel?>('tunnel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeylessCertificateTunnel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tunnel = registerOutput<KeylessCertificateTunnel?>(
+      'tunnel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeylessCertificateTunnel.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -471,11 +493,11 @@ class KeylessCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/keylessCertificate:KeylessCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/keylessCertificate:KeylessCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bundleMethod = registerOutput<String>('bundleMethod');
     certificate = registerOutput<String>('certificate');
     createdOn = registerOutput<String>('createdOn');
@@ -483,10 +505,20 @@ class KeylessCertificate extends pulumi.CustomResource {
     host = registerOutput<String>('host');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String?>('name');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     port = registerOutput<double>('port');
     status = registerOutput<String>('status');
-    tunnel = registerOutput<KeylessCertificateTunnel?>('tunnel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeylessCertificateTunnel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tunnel = registerOutput<KeylessCertificateTunnel?>(
+      'tunnel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeylessCertificateTunnel.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -505,11 +537,21 @@ class KeylessCertificate extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     host = registerOutput<String>('host');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String?>('name');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String?>('name');
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     port = registerOutput<double>('port');
     status = registerOutput<String>('status');
-    tunnel = registerOutput<KeylessCertificateTunnel?>('tunnel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeylessCertificateTunnel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tunnel = registerOutput<KeylessCertificateTunnel?>(
+      'tunnel',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeylessCertificateTunnel.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewaySettingsSettingsSandbox {
+class const GetZeroTrustGatewaySettingsSettingsSandbox({
   /// Specify whether to enable the sandbox.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Specify the action to take when the system cannot scan the file.
   /// Available values: "allow", "block".
-  final pulumi.Input<String> fallbackAction;
-
-  /// Creates a new [GetZeroTrustGatewaySettingsSettingsSandbox].
-  /// [enabled] Specify whether to enable the sandbox.
-  /// [fallbackAction] Specify the action to take when the system cannot scan the file.
-  const GetZeroTrustGatewaySettingsSettingsSandbox({
-    required this.enabled,
-    required this.fallbackAction,
-  });
-
+  required final pulumi.Input<String> fallbackAction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -24,10 +17,13 @@ class GetZeroTrustGatewaySettingsSettingsSandbox {
     };
   }
 
-  factory GetZeroTrustGatewaySettingsSettingsSandbox.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewaySettingsSettingsSandbox(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      fallbackAction: pulumi.Input.fromValue(map['fallbackAction'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      fallbackAction: pulumi.decodeInput(
+        map['fallbackAction'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SubnetCidrReservation.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_subnet_cidr_reservation_subnet_cidr_reservation_args_doc}
-class SubnetCidrReservationArgs {
+class const SubnetCidrReservationArgs({
   /// The CIDR block for the reservation.
-  final pulumi.Input<String> cidrBlock;
+  required final pulumi.Input<String> cidrBlock,
+
   /// A brief description of the reservation.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The type of reservation to create. Valid values: `explicit`, `prefix`
-  final pulumi.Input<String> reservationType;
+  required final pulumi.Input<String> reservationType,
+
   /// The ID of the subnet to create the reservation for.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [SubnetCidrReservationArgs].
-  /// [cidrBlock] The CIDR block for the reservation.
-  /// [description] A brief description of the reservation.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [reservationType] The type of reservation to create. Valid values: `explicit`, `prefix`
-  /// [subnetId] The ID of the subnet to create the reservation for.
-  const SubnetCidrReservationArgs({
-    required this.cidrBlock,
-    this.description,
-    this.region,
-    required this.reservationType,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrBlock': cidrBlock,
@@ -42,13 +32,19 @@ class SubnetCidrReservationArgs {
     };
   }
 
-  factory SubnetCidrReservationArgs.fromMap(Map<String, dynamic> map) {
-    return SubnetCidrReservationArgs(
-      cidrBlock: pulumi.Input.fromValue(map['cidrBlock'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reservationType: pulumi.Input.fromValue(map['reservationType'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlock: pulumi.decodeInput(map['cidrBlock'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      reservationType: pulumi.decodeInput(
+        map['reservationType'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

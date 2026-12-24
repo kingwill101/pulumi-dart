@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContactFlowModule.
 /// {@endtemplate}
 /// {@macro pulumi_connect_get_contact_flow_module_get_contact_flow_module_args_doc}
-class GetContactFlowModuleArgs {
+class const GetContactFlowModuleArgs({
   /// Returns information on a specific Contact Flow Module by contact flow module ID
-  final pulumi.Input<String?>? contactFlowModuleId;
+  final pulumi.Input<String?>? contactFlowModuleId,
+
   /// Reference to the hosting Amazon Connect Instance
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// Returns information on a specific Contact Flow Module by name
   ///
   /// &gt; **NOTE:** `instanceId` and one of either `name` or `contactFlowModuleId` is required.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags to assign to the Contact Flow Module.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetContactFlowModuleArgs].
-  /// [contactFlowModuleId] Returns information on a specific Contact Flow Module by contact flow module ID
-  /// [instanceId] Reference to the hosting Amazon Connect Instance
-  /// [name] Returns information on a specific Contact Flow Module by name
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags to assign to the Contact Flow Module.
-  const GetContactFlowModuleArgs({
-    this.contactFlowModuleId,
-    required this.instanceId,
-    this.name,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactFlowModuleId': ?contactFlowModuleId,
@@ -44,13 +34,19 @@ class GetContactFlowModuleArgs {
     };
   }
 
-  factory GetContactFlowModuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetContactFlowModuleArgs(
-      contactFlowModuleId: (() { final guardedValue = map['contactFlowModuleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactFlowModuleId: pulumi.decodeOptionalInput(
+        map['contactFlowModuleId'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

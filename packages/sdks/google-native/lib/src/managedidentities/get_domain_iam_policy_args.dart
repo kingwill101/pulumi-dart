@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_managedidentities_v1_get_domain_iam_policy_args_doc}
-class GetDomainIamPolicyArgs {
-  final pulumi.Input<String> domainId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDomainIamPolicyArgs].
-  /// [domainId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetDomainIamPolicyArgs({
-    required this.domainId,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetDomainIamPolicyArgs({
+  required final pulumi.Input<String> domainId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainId': domainId,
@@ -29,11 +19,14 @@ class GetDomainIamPolicyArgs {
     };
   }
 
-  factory GetDomainIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainIamPolicyArgs(
-      domainId: pulumi.Input.fromValue(map['domainId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainId: pulumi.decodeInput(map['domainId'], pulumi.decodeString),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

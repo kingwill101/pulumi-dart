@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource routing type.
-enum RoutingType implements pulumi.PulumiEnum<String> {
+enum RoutingType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   default_("Default"),
   proxyOnly("ProxyOnly"),
   hostBased("HostBased"),
@@ -17,16 +18,22 @@ enum RoutingType implements pulumi.PulumiEnum<String> {
   locationMapping("LocationMapping"),
   serviceFanout("ServiceFanout");
 
-  const RoutingType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoutingType fromValue(String value) {
-    for (final item in RoutingType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoutingType value: $value');
-  }
+  static RoutingType fromValue(String value) => switch (value) {
+    "Default" => .default_,
+    "ProxyOnly" => .proxyOnly,
+    "HostBased" => .hostBased,
+    "Extension" => .extension,
+    "Tenant" => .tenant,
+    "Fanout" => .fanout,
+    "LocationBased" => .locationBased,
+    "Failover" => .failover,
+    "CascadeExtension" => .cascadeExtension,
+    "ChildFanout" => .childFanout,
+    "CascadeAuthorizedExtension" => .cascadeAuthorizedExtension,
+    "BypassEndpointSelectionOptimization" =>
+      .bypassEndpointSelectionOptimization,
+    "LocationMapping" => .locationMapping,
+    "ServiceFanout" => .serviceFanout,
+    _ => throw ArgumentError('Unknown RoutingType value: $value'),
+  };
 }

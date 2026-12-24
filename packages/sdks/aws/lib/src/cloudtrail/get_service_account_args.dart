@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceAccount.
 /// {@endtemplate}
 /// {@macro pulumi_cloudtrail_get_service_account_get_service_account_args_doc}
-class GetServiceAccountArgs {
+class const GetServiceAccountArgs({
   /// Name of the Region whose AWS CloudTrail account ID is desired. Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetServiceAccountArgs].
-  /// [region] Name of the Region whose AWS CloudTrail account ID is desired. Defaults to the Region set in the provider configuration.
-  const GetServiceAccountArgs({
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-    };
+    return <String, dynamic>{'region': ?region};
   }
 
-  factory GetServiceAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceAccountArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

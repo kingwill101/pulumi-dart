@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_validation_schemas_args.dart';
 import 'schema_validation_schemas_state.dart';
 
@@ -151,19 +152,26 @@ import 'schema_validation_schemas_state.dart';
 /// ```
 class SchemaValidationSchemas extends pulumi.CustomResource {
   late final pulumi.Output<String> createdAt;
+
   /// The kind of the schema
   /// Available values: "openapiV3".
   late final pulumi.Output<String> kind;
+
   /// A human-readable name for the schema
   late final pulumi.Output<String> name;
+
   /// Omit the source-files of schemas and only retrieve their meta-data.
   late final pulumi.Output<bool> omitSource;
+
   /// A unique identifier of this schema
   late final pulumi.Output<String> schemaId;
+
   /// The raw schema, e.g., the OpenAPI schema, either as JSON or YAML
   late final pulumi.Output<String> source;
+
   /// An indicator if this schema is enabled
   late final pulumi.Output<bool> validationEnabled;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -176,11 +184,11 @@ class SchemaValidationSchemas extends pulumi.CustomResource {
     SchemaValidationSchemasArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/schemaValidationSchemas:SchemaValidationSchemas',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/schemaValidationSchemas:SchemaValidationSchemas',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
@@ -210,11 +218,11 @@ class SchemaValidationSchemas extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/schemaValidationSchemas:SchemaValidationSchemas',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/schemaValidationSchemas:SchemaValidationSchemas',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
@@ -236,7 +244,7 @@ class SchemaValidationSchemas extends pulumi.CustomResource {
       ) {
     createdAt = registerOutput<String>('createdAt');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     omitSource = registerOutput<bool>('omitSource');
     schemaId = registerOutput<String>('schemaId');
     source = registerOutput<String>('source');

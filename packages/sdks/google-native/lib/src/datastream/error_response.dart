@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represent a user-facing Error.
-class ErrorResponse {
+class const ErrorResponse({
   /// Additional information about the error.
-  final pulumi.Input<Map<String, String>> details;
+  required final pulumi.Input<Map<String, String>> details,
+
   /// The time when the error occurred.
-  final pulumi.Input<String> errorTime;
+  required final pulumi.Input<String> errorTime,
+
   /// A unique identifier for this specific error, allowing it to be traced throughout the system in logs and API responses.
-  final pulumi.Input<String> errorUuid;
+  required final pulumi.Input<String> errorUuid,
+
   /// A message containing more information about the error that occurred.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// A title that explains the reason for the error.
-  final pulumi.Input<String> reason;
-
-  /// Creates a new [ErrorResponse].
-  /// [details] Additional information about the error.
-  /// [errorTime] The time when the error occurred.
-  /// [errorUuid] A unique identifier for this specific error, allowing it to be traced throughout the system in logs and API responses.
-  /// [message] A message containing more information about the error that occurred.
-  /// [reason] A title that explains the reason for the error.
-  const ErrorResponse({
-    required this.details,
-    required this.errorTime,
-    required this.errorUuid,
-    required this.message,
-    required this.reason,
-  });
-
+  required final pulumi.Input<String> reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'details': details,
@@ -39,13 +29,16 @@ class ErrorResponse {
     };
   }
 
-  factory ErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ErrorResponse(
-      details: pulumi.Input.fromValue((map['details'] as Map).cast<String, String>()),
-      errorTime: pulumi.Input.fromValue(map['errorTime'] as String),
-      errorUuid: pulumi.Input.fromValue(map['errorUuid'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      details: pulumi.decodeInput(
+        map['details'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      errorTime: pulumi.decodeInput(map['errorTime'], pulumi.decodeString),
+      errorUuid: pulumi.decodeInput(map['errorUuid'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
     );
   }
 }

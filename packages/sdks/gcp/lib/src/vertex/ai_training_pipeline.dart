@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_training_pipeline_args.dart';
 import 'ai_training_pipeline_encryption_spec.dart';
 import 'ai_training_pipeline_error.dart';
@@ -2007,6 +2008,7 @@ import 'ai_training_pipeline_state.dart';
 class AiTrainingPipeline extends pulumi.CustomResource {
   /// Time when the TrainingPipeline was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2014,53 +2016,73 @@ class AiTrainingPipeline extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The user-defined name of this TrainingPipeline.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Customer-managed encryption key spec for a TrainingPipeline.
   /// Structure is documented below.
   late final pulumi.Output<AiTrainingPipelineEncryptionSpec?> encryptionSpec;
+
   /// Time when the TrainingPipeline entered any of the following states: PIPELINE_STATE_SUCCEEDED, PIPELINE_STATE_FAILED, PIPELINE_STATE_CANCELLED.
   late final pulumi.Output<String> endTime;
+
   /// Only populated when the pipeline's state is PIPELINE_STATE_FAILED or PIPELINE_STATE_CANCELLED.
   /// Structure is documented below.
   late final pulumi.Output<List<AiTrainingPipelineError>> errors;
+
   /// Specifies Vertex AI owned input data that may be used for training the Model.
   /// Structure is documented below.
   late final pulumi.Output<AiTrainingPipelineInputDataConfig?> inputDataConfig;
+
   /// The labels with user-defined metadata to organize TrainingPipelines.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The ID to use for the uploaded Model, which will become the final component of the model resource name.
   late final pulumi.Output<String> modelId;
+
   /// Describes the Model that may be uploaded by this TrainingPipeline.
   /// Structure is documented below.
   late final pulumi.Output<AiTrainingPipelineModelToUpload?> modelToUpload;
+
   /// The resource name of the TrainingPipeline.
   late final pulumi.Output<String> name;
+
   /// When specified, the modelToUpload will become a new version of this parent_model.
   late final pulumi.Output<String?> parentModel;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of the training pipeline. eg us-central1
   late final pulumi.Output<String> region;
+
   /// Time when the TrainingPipeline for the first time entered the PIPELINE_STATE_RUNNING state.
   late final pulumi.Output<String> startTime;
+
   /// The detailed state of the pipeline.
   late final pulumi.Output<String> state;
+
   /// A Google Cloud Storage path to the YAML file that defines the training task which is responsible for producing the model artifact, and may also include additional auxiliary work. The definition files that can be used here are found in gs://google-cloud-aiplatform/schema/trainingjob/definition/.
   late final pulumi.Output<String> trainingTaskDefinition;
+
   /// The training task's parameter(s), as specified in the training_task_definition's inputs. This field uses JSON data as a string.
   late final pulumi.Output<String> trainingTaskInputs;
+
   /// The metadata information as specified in the training_task_definition's metadata.
   late final pulumi.Output<String> trainingTaskMetadata;
+
   /// Time when the TrainingPipeline was most recently updated.
   late final pulumi.Output<String> updateTime;
 
@@ -2073,27 +2095,72 @@ class AiTrainingPipeline extends pulumi.CustomResource {
     AiTrainingPipelineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiTrainingPipeline:AiTrainingPipeline',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:vertex/aiTrainingPipeline:AiTrainingPipeline',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiTrainingPipelineEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiTrainingPipelineEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineEncryptionSpec.fromMap,
+      ),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiTrainingPipelineError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiTrainingPipelineError>(guardedValue, (value) => AiTrainingPipelineError.fromMap((value as Map).cast<String, dynamic>())); });
-    inputDataConfig = registerOutput<AiTrainingPipelineInputDataConfig?>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiTrainingPipelineError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiTrainingPipelineError.fromMap),
+      ),
+    );
+    inputDataConfig = registerOutput<AiTrainingPipelineInputDataConfig?>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineInputDataConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     modelId = registerOutput<String>('modelId');
-    modelToUpload = registerOutput<AiTrainingPipelineModelToUpload?>('modelToUpload', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineModelToUpload.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelToUpload = registerOutput<AiTrainingPipelineModelToUpload?>(
+      'modelToUpload',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineModelToUpload.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     parentModel = registerOutput<String?>('parentModel');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
@@ -2122,26 +2189,71 @@ class AiTrainingPipeline extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiTrainingPipeline:AiTrainingPipeline',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiTrainingPipeline:AiTrainingPipeline',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiTrainingPipelineEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiTrainingPipelineEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineEncryptionSpec.fromMap,
+      ),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiTrainingPipelineError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiTrainingPipelineError>(guardedValue, (value) => AiTrainingPipelineError.fromMap((value as Map).cast<String, dynamic>())); });
-    inputDataConfig = registerOutput<AiTrainingPipelineInputDataConfig?>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiTrainingPipelineError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiTrainingPipelineError.fromMap),
+      ),
+    );
+    inputDataConfig = registerOutput<AiTrainingPipelineInputDataConfig?>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineInputDataConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     modelId = registerOutput<String>('modelId');
-    modelToUpload = registerOutput<AiTrainingPipelineModelToUpload?>('modelToUpload', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineModelToUpload.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelToUpload = registerOutput<AiTrainingPipelineModelToUpload?>(
+      'modelToUpload',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineModelToUpload.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     parentModel = registerOutput<String?>('parentModel');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String>('startTime');
     this.state = registerOutput<String>('state');
@@ -2158,24 +2270,69 @@ class AiTrainingPipeline extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionSpec = registerOutput<AiTrainingPipelineEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionSpec = registerOutput<AiTrainingPipelineEncryptionSpec?>(
+      'encryptionSpec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineEncryptionSpec.fromMap,
+      ),
+    );
     endTime = registerOutput<String>('endTime');
-    errors = registerOutput<List<AiTrainingPipelineError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiTrainingPipelineError>(guardedValue, (value) => AiTrainingPipelineError.fromMap((value as Map).cast<String, dynamic>())); });
-    inputDataConfig = registerOutput<AiTrainingPipelineInputDataConfig?>('inputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineInputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    errors = registerOutput<List<AiTrainingPipelineError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiTrainingPipelineError.fromMap),
+      ),
+    );
+    inputDataConfig = registerOutput<AiTrainingPipelineInputDataConfig?>(
+      'inputDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineInputDataConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     modelId = registerOutput<String>('modelId');
-    modelToUpload = registerOutput<AiTrainingPipelineModelToUpload?>('modelToUpload', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiTrainingPipelineModelToUpload.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    modelToUpload = registerOutput<AiTrainingPipelineModelToUpload?>(
+      'modelToUpload',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiTrainingPipelineModelToUpload.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     parentModel = registerOutput<String?>('parentModel');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');

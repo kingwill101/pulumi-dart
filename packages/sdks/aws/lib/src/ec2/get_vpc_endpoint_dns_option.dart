@@ -2,43 +2,47 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVpcEndpointDnsOption {
+class const GetVpcEndpointDnsOption({
   /// DNS records created for the endpoint.
-  final pulumi.Input<String> dnsRecordIpType;
+  required final pulumi.Input<String> dnsRecordIpType,
+
   /// Whether to enable private DNS only for inbound endpoints.
-  final pulumi.Input<bool> privateDnsOnlyForInboundResolverEndpoint;
+  required final pulumi.Input<bool> privateDnsOnlyForInboundResolverEndpoint,
+
   /// Preference for which private domains have a private hosted zone created for and associated with the specified VPC.
-  final pulumi.Input<String> privateDnsPreference;
+  required final pulumi.Input<String> privateDnsPreference,
+
   /// List of private domains to create private hosted zones for and associate with the specified VPC.
-  final pulumi.Input<List<String>> privateDnsSpecifiedDomains;
-
-  /// Creates a new [GetVpcEndpointDnsOption].
-  /// [dnsRecordIpType] DNS records created for the endpoint.
-  /// [privateDnsOnlyForInboundResolverEndpoint] Whether to enable private DNS only for inbound endpoints.
-  /// [privateDnsPreference] Preference for which private domains have a private hosted zone created for and associated with the specified VPC.
-  /// [privateDnsSpecifiedDomains] List of private domains to create private hosted zones for and associate with the specified VPC.
-  const GetVpcEndpointDnsOption({
-    required this.dnsRecordIpType,
-    required this.privateDnsOnlyForInboundResolverEndpoint,
-    required this.privateDnsPreference,
-    required this.privateDnsSpecifiedDomains,
-  });
-
+  required final pulumi.Input<List<String>> privateDnsSpecifiedDomains,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsRecordIpType': dnsRecordIpType,
-      'privateDnsOnlyForInboundResolverEndpoint': privateDnsOnlyForInboundResolverEndpoint,
+      'privateDnsOnlyForInboundResolverEndpoint':
+          privateDnsOnlyForInboundResolverEndpoint,
       'privateDnsPreference': privateDnsPreference,
       'privateDnsSpecifiedDomains': privateDnsSpecifiedDomains,
     };
   }
 
-  factory GetVpcEndpointDnsOption.fromMap(Map<String, dynamic> map) {
-    return GetVpcEndpointDnsOption(
-      dnsRecordIpType: pulumi.Input.fromValue(map['dnsRecordIpType'] as String),
-      privateDnsOnlyForInboundResolverEndpoint: pulumi.Input.fromValue(map['privateDnsOnlyForInboundResolverEndpoint'] as bool),
-      privateDnsPreference: pulumi.Input.fromValue(map['privateDnsPreference'] as String),
-      privateDnsSpecifiedDomains: pulumi.Input.fromValue((map['privateDnsSpecifiedDomains'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsRecordIpType: pulumi.decodeInput(
+        map['dnsRecordIpType'],
+        pulumi.decodeString,
+      ),
+      privateDnsOnlyForInboundResolverEndpoint: pulumi.decodeInput(
+        map['privateDnsOnlyForInboundResolverEndpoint'],
+        pulumi.decodeBool,
+      ),
+      privateDnsPreference: pulumi.decodeInput(
+        map['privateDnsPreference'],
+        pulumi.decodeString,
+      ),
+      privateDnsSpecifiedDomains: pulumi.decodeInput(
+        map['privateDnsSpecifiedDomains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

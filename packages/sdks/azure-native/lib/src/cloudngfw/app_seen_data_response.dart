@@ -1,34 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_seen_info_response.dart';
 
 /// Data Type for App Seen
-class AppSeenDataResponse {
+class const AppSeenDataResponse({
   /// array of appSeen
-  final pulumi.Input<List<AppSeenInfoResponse>> appSeenList;
+  required final pulumi.Input<List<AppSeenInfoResponse>> appSeenList,
+
   /// number of rows
-  final pulumi.Input<int> count;
-
-  /// Creates a new [AppSeenDataResponse].
-  /// [appSeenList] array of appSeen
-  /// [count] number of rows
-  const AppSeenDataResponse({
-    required this.appSeenList,
-    required this.count,
-  });
-
+  required final pulumi.Input<int> count,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'appSeenList': pulumi.Input.mapInputValue<List<AppSeenInfoResponse>, List<Map<String, dynamic>>>(appSeenList, (value) => pulumi.Input.encodeList<AppSeenInfoResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'appSeenList':
+          pulumi.Input.mapInputValue<
+            List<AppSeenInfoResponse>,
+            List<Map<String, dynamic>>
+          >(
+            appSeenList,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AppSeenInfoResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'count': count,
     };
   }
 
-  factory AppSeenDataResponse.fromMap(Map<String, dynamic> map) {
-    return AppSeenDataResponse(
-      appSeenList: pulumi.Input.fromValue(pulumi.Input.decodeList<AppSeenInfoResponse>(map['appSeenList']!, (value) => AppSeenInfoResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSeenList: pulumi.decodeInput(
+        map['appSeenList'],
+        (value) => pulumi.decodeObjectList(value, AppSeenInfoResponse.fromMap),
+      ),
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
     );
   }
 }

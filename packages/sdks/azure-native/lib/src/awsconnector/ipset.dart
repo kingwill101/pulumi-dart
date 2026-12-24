@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of IPSet
-class IPSet {
+class const IPSet({
   /// Property definition
-  final pulumi.Input<List<String>?>? definition;
-
-  /// Creates a new [IPSet].
-  /// [definition] Property definition
-  const IPSet({
-    this.definition,
-  });
-
+  final pulumi.Input<List<String>?>? definition,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'definition': ?definition,
-    };
+    return <String, dynamic>{'definition': ?definition};
   }
 
-  factory IPSet.fromMap(Map<String, dynamic> map) {
-    return IPSet(
-      definition: (() { final guardedValue = map['definition']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definition: pulumi.decodeOptionalInput(
+        map['definition'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

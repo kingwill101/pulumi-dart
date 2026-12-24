@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Product compatibility
-class CompatibilityResponse {
+class const CompatibilityResponse({
   /// Full error message if any compatibility issues are found
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Tells if product is compatible with current device
-  final pulumi.Input<bool?>? isCompatible;
+  final pulumi.Input<bool?>? isCompatible,
+
   /// List of all issues found
-  final pulumi.Input<List<String>?>? issues;
+  final pulumi.Input<List<String>?>? issues,
+
   /// Short error message if any compatibility issues are found
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [CompatibilityResponse].
-  /// [description] Full error message if any compatibility issues are found
-  /// [isCompatible] Tells if product is compatible with current device
-  /// [issues] List of all issues found
-  /// [message] Short error message if any compatibility issues are found
-  const CompatibilityResponse({
-    this.description,
-    this.isCompatible,
-    this.issues,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -34,12 +25,21 @@ class CompatibilityResponse {
     };
   }
 
-  factory CompatibilityResponse.fromMap(Map<String, dynamic> map) {
-    return CompatibilityResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isCompatible: (() { final guardedValue = map['isCompatible']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      issues: (() { final guardedValue = map['issues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      isCompatible: pulumi.decodeOptionalInput(
+        map['isCompatible'],
+        pulumi.decodeBool,
+      ),
+      issues: pulumi.decodeOptionalInput(
+        map['issues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

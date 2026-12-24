@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the patch mode.
-enum PatchModeTypes implements pulumi.PulumiEnum<String> {
+enum PatchModeTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueImageDefault("ImageDefault"),
   valueAutomaticByPlatform("AutomaticByPlatform"),
   valueAutomaticByOS("AutomaticByOS"),
   valueManual("Manual");
 
-  const PatchModeTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PatchModeTypes fromValue(String value) {
-    for (final item in PatchModeTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PatchModeTypes value: $value');
-  }
+  static PatchModeTypes fromValue(String value) => switch (value) {
+    "ImageDefault" => .valueImageDefault,
+    "AutomaticByPlatform" => .valueAutomaticByPlatform,
+    "AutomaticByOS" => .valueAutomaticByOS,
+    "Manual" => .valueManual,
+    _ => throw ArgumentError('Unknown PatchModeTypes value: $value'),
+  };
 }

@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Deprecated] Storage type of the persistent disk.
-enum DiskStorageTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum DiskStorageTypeComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   hdd("HDD"),
   ssd("SSD");
 
-  const DiskStorageTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskStorageTypeComputeBeta fromValue(String value) {
-    for (final item in DiskStorageTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskStorageTypeComputeBeta value: $value');
-  }
+  static DiskStorageTypeComputeBeta fromValue(String value) => switch (value) {
+    "HDD" => .hdd,
+    "SSD" => .ssd,
+    _ => throw ArgumentError(
+      'Unknown DiskStorageTypeComputeBeta value: $value',
+    ),
+  };
 }

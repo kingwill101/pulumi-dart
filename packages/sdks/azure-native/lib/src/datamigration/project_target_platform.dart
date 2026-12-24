@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target platform for the project
-enum ProjectTargetPlatform implements pulumi.PulumiEnum<String> {
+enum ProjectTargetPlatform(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSQLDB("SQLDB"),
   valueSQLMI("SQLMI"),
   valueAzureDbForMySql("AzureDbForMySql"),
@@ -9,16 +10,13 @@ enum ProjectTargetPlatform implements pulumi.PulumiEnum<String> {
   valueMongoDb("MongoDb"),
   valueUnknown("Unknown");
 
-  const ProjectTargetPlatform(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProjectTargetPlatform fromValue(String value) {
-    for (final item in ProjectTargetPlatform.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProjectTargetPlatform value: $value');
-  }
+  static ProjectTargetPlatform fromValue(String value) => switch (value) {
+    "SQLDB" => .valueSQLDB,
+    "SQLMI" => .valueSQLMI,
+    "AzureDbForMySql" => .valueAzureDbForMySql,
+    "AzureDbForPostgreSql" => .valueAzureDbForPostgreSql,
+    "MongoDb" => .valueMongoDb,
+    "Unknown" => .valueUnknown,
+    _ => throw ArgumentError('Unknown ProjectTargetPlatform value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_auth_policy_args.dart';
 import 'get_auth_policy_result.dart';
 import 'get_listener_args.dart';
@@ -136,11 +137,13 @@ pulumi.Output<GetAuthPolicyResult> getAuthPolicyOutput(
   GetAuthPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpclattice/getAuthPolicy:getAuthPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpclattice/getAuthPolicy:getAuthPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthPolicyResult.fromMap);
 }
 
 /// Data source for managing an AWS VPC Lattice Listener.
@@ -257,11 +260,13 @@ pulumi.Output<GetListenerResult> getListenerOutput(
   GetListenerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpclattice/getListener:getListener',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListenerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpclattice/getListener:getListener',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListenerResult.fromMap);
 }
 
 /// Data source for managing an AWS VPC Lattice Resource Policy.
@@ -388,11 +393,13 @@ pulumi.Output<GetResourcePolicyResult> getResourcePolicyOutput(
   GetResourcePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpclattice/getResourcePolicy:getResourcePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpclattice/getResourcePolicy:getResourcePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyResult.fromMap);
 }
 
 /// Data source for managing an AWS VPC Lattice Service.
@@ -519,11 +526,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpclattice/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpclattice/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Data source for managing an AWS VPC Lattice Service Network.
@@ -650,11 +659,13 @@ pulumi.Output<GetServiceNetworkResult> getServiceNetworkOutput(
   GetServiceNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpclattice/getServiceNetwork:getServiceNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpclattice/getServiceNetwork:getServiceNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceNetworkResult.fromMap);
 }
 
 /// Data source for listing AWS VPC Lattice Service Network Service Associations.
@@ -867,7 +878,8 @@ pulumi.Output<GetServiceNetworkResult> getServiceNetworkOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_vpclattice_get_service_network_service_associations_get_service_network_service_associations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetServiceNetworkServiceAssociationsResult> getServiceNetworkServiceAssociations(
+Future<GetServiceNetworkServiceAssociationsResult>
+getServiceNetworkServiceAssociations(
   GetServiceNetworkServiceAssociationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -880,13 +892,16 @@ Future<GetServiceNetworkServiceAssociationsResult> getServiceNetworkServiceAssoc
   return GetServiceNetworkServiceAssociationsResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceNetworkServiceAssociationsResult> getServiceNetworkServiceAssociationsOutput(
+pulumi.Output<GetServiceNetworkServiceAssociationsResult>
+getServiceNetworkServiceAssociationsOutput(
   GetServiceNetworkServiceAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:vpclattice/getServiceNetworkServiceAssociations:getServiceNetworkServiceAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceNetworkServiceAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:vpclattice/getServiceNetworkServiceAssociations:getServiceNetworkServiceAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceNetworkServiceAssociationsResult.fromMap);
 }

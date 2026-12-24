@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalyticsApplicationOutputSchema {
+class const AnalyticsApplicationOutputSchema({
   /// Format Type of the records on the output stream. Can be `CSV` or `JSON`.
-  final pulumi.Input<String> recordFormatType;
-
-  /// Creates a new [AnalyticsApplicationOutputSchema].
-  /// [recordFormatType] Format Type of the records on the output stream. Can be `CSV` or `JSON`.
-  const AnalyticsApplicationOutputSchema({
-    required this.recordFormatType,
-  });
-
+  required final pulumi.Input<String> recordFormatType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'recordFormatType': recordFormatType,
-    };
+    return <String, dynamic>{'recordFormatType': recordFormatType};
   }
 
-  factory AnalyticsApplicationOutputSchema.fromMap(Map<String, dynamic> map) {
-    return AnalyticsApplicationOutputSchema(
-      recordFormatType: pulumi.Input.fromValue(map['recordFormatType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recordFormatType: pulumi.decodeInput(
+        map['recordFormatType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

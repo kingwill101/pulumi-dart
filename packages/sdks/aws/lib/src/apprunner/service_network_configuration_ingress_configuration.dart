@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceNetworkConfigurationIngressConfiguration {
+class const ServiceNetworkConfigurationIngressConfiguration({
   /// Whether your App Runner service is publicly accessible. To make the service publicly accessible set it to `true`. To make the service privately accessible, from only within an Amazon VPC, set it to `false`.
-  final pulumi.Input<bool?>? isPubliclyAccessible;
-
-  /// Creates a new [ServiceNetworkConfigurationIngressConfiguration].
-  /// [isPubliclyAccessible] Whether your App Runner service is publicly accessible. To make the service publicly accessible set it to `true`. To make the service privately accessible, from only within an Amazon VPC, set it to `false`.
-  const ServiceNetworkConfigurationIngressConfiguration({
-    this.isPubliclyAccessible,
-  });
-
+  final pulumi.Input<bool?>? isPubliclyAccessible,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isPubliclyAccessible': ?isPubliclyAccessible,
-    };
+    return <String, dynamic>{'isPubliclyAccessible': ?isPubliclyAccessible};
   }
 
-  factory ServiceNetworkConfigurationIngressConfiguration.fromMap(Map<String, dynamic> map) {
-    return ServiceNetworkConfigurationIngressConfiguration(
-      isPubliclyAccessible: (() { final guardedValue = map['isPubliclyAccessible']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isPubliclyAccessible: pulumi.decodeOptionalInput(
+        map['isPubliclyAccessible'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a weekly schedule.
-class WeekDetails {
+class const WeekDetails({
   /// The time of the day the schedule will occur.
-  final pulumi.Input<String?>? time;
+  final pulumi.Input<String?>? time,
+
   /// The days of the week for which the schedule is set (e.g. Sunday, Monday, Tuesday, etc.).
-  final pulumi.Input<List<String>?>? weekdays;
-
-  /// Creates a new [WeekDetails].
-  /// [time] The time of the day the schedule will occur.
-  /// [weekdays] The days of the week for which the schedule is set (e.g. Sunday, Monday, Tuesday, etc.).
-  const WeekDetails({
-    this.time,
-    this.weekdays,
-  });
-
+  final pulumi.Input<List<String>?>? weekdays,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'time': ?time,
-      'weekdays': ?weekdays,
-    };
+    return <String, dynamic>{'time': ?time, 'weekdays': ?weekdays};
   }
 
-  factory WeekDetails.fromMap(Map<String, dynamic> map) {
-    return WeekDetails(
-      time: (() { final guardedValue = map['time']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      weekdays: (() { final guardedValue = map['weekdays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      time: pulumi.decodeOptionalInput(map['time'], pulumi.decodeString),
+      weekdays: pulumi.decodeOptionalInput(
+        map['weekdays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

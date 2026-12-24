@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ManagementServerManagementUri {
+class const ManagementServerManagementUri({
   /// (Output)
   /// The management console api endpoint.
-  final pulumi.Input<String?>? api;
+  final pulumi.Input<String?>? api,
+
   /// (Output)
   /// The management console webUi.
-  final pulumi.Input<String?>? webUi;
-
-  /// Creates a new [ManagementServerManagementUri].
-  /// [api] (Output)
-  /// [webUi] (Output)
-  const ManagementServerManagementUri({
-    this.api,
-    this.webUi,
-  });
-
+  final pulumi.Input<String?>? webUi,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'api': ?api,
-      'webUi': ?webUi,
-    };
+    return <String, dynamic>{'api': ?api, 'webUi': ?webUi};
   }
 
-  factory ManagementServerManagementUri.fromMap(Map<String, dynamic> map) {
-    return ManagementServerManagementUri(
-      api: (() { final guardedValue = map['api']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webUi: (() { final guardedValue = map['webUi']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      api: pulumi.decodeOptionalInput(map['api'], pulumi.decodeString),
+      webUi: pulumi.decodeOptionalInput(map['webUi'], pulumi.decodeString),
     );
   }
 }

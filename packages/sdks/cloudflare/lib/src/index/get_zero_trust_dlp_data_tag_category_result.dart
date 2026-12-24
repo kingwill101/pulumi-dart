@@ -1,43 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_dlp_data_tag_category_tag.dart';
 
 /// Result data returned by getZeroTrustDlpDataTagCategory.
-class GetZeroTrustDlpDataTagCategoryResult {
-  final String? accountId;
-  final String? categoryId;
-  final String? createdAt;
-  final String? description;
+class const GetZeroTrustDlpDataTagCategoryResult({
+  final String? accountId,
+  final String? categoryId,
+  final String? createdAt,
+  final String? description,
+
   /// The ID of this resource.
-  final String? id;
-  final String? name;
-  final List<GetZeroTrustDlpDataTagCategoryTag>? tags;
-  final String? templateId;
-  final String? updatedAt;
-
-  /// Creates a new [GetZeroTrustDlpDataTagCategoryResult].
-  /// [accountId] Optional.
-  /// [categoryId] Optional.
-  /// [createdAt] Optional.
-  /// [description] Optional.
-  /// [id] The ID of this resource.
-  /// [name] Optional.
-  /// [tags] Optional.
-  /// [templateId] Optional.
-  /// [updatedAt] Optional.
-  const GetZeroTrustDlpDataTagCategoryResult({
-    this.accountId,
-    this.categoryId,
-    this.createdAt,
-    this.description,
-    this.id,
-    this.name,
-    this.tags,
-    this.templateId,
-    this.updatedAt,
-  });
-
+  final String? id,
+  final String? name,
+  final List<GetZeroTrustDlpDataTagCategoryTag>? tags,
+  final String? templateId,
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -46,23 +26,39 @@ class GetZeroTrustDlpDataTagCategoryResult {
       'description': ?description,
       'id': ?id,
       'name': ?name,
-      'tags': ?(() { final guardedValue = tags; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetZeroTrustDlpDataTagCategoryTag, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'tags': ?switch (tags) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetZeroTrustDlpDataTagCategoryTag,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'templateId': ?templateId,
       'updatedAt': ?updatedAt,
     };
   }
 
-  factory GetZeroTrustDlpDataTagCategoryResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpDataTagCategoryResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      categoryId: (() { final guardedValue = map['categoryId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetZeroTrustDlpDataTagCategoryTag>(guardedValue, (value) => GetZeroTrustDlpDataTagCategoryTag.fromMap((value as Map).cast<String, dynamic>())); })(),
-      templateId: (() { final guardedValue = map['templateId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      categoryId: pulumi.decodeOptional(map['categoryId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetZeroTrustDlpDataTagCategoryTag.fromMap,
+        ),
+      ),
+      templateId: pulumi.decodeOptional(map['templateId'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

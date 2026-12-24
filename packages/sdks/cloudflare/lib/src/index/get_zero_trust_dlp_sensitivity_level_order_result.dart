@@ -1,26 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getZeroTrustDlpSensitivityLevelOrder.
-class GetZeroTrustDlpSensitivityLevelOrderResult {
-  final String? accountId;
+class const GetZeroTrustDlpSensitivityLevelOrderResult({
+  final String? accountId,
+
   /// The ID of this resource.
-  final String? id;
-  final List<String>? levelIds;
-  final String? sensitivityGroupId;
-
-  /// Creates a new [GetZeroTrustDlpSensitivityLevelOrderResult].
-  /// [accountId] Optional.
-  /// [id] The ID of this resource.
-  /// [levelIds] Optional.
-  /// [sensitivityGroupId] Optional.
-  const GetZeroTrustDlpSensitivityLevelOrderResult({
-    this.accountId,
-    this.id,
-    this.levelIds,
-    this.sensitivityGroupId,
-  });
-
+  final String? id,
+  final List<String>? levelIds,
+  final String? sensitivityGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -30,12 +20,18 @@ class GetZeroTrustDlpSensitivityLevelOrderResult {
     };
   }
 
-  factory GetZeroTrustDlpSensitivityLevelOrderResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpSensitivityLevelOrderResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      levelIds: (() { final guardedValue = map['levelIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      sensitivityGroupId: (() { final guardedValue = map['sensitivityGroupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      levelIds: pulumi.decodeOptional(
+        map['levelIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sensitivityGroupId: pulumi.decodeOptional(
+        map['sensitivityGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

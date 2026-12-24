@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_management_group_args.dart';
 import 'budget_management_group_filter.dart';
 import 'budget_management_group_notification.dart';
@@ -493,18 +494,26 @@ import 'budget_management_group_time_period.dart';
 class BudgetManagementGroup extends pulumi.CustomResource {
   /// The total amount of cost to track with the budget.
   late final pulumi.Output<double> amount;
+
   /// (Optional) The ETag of the Management Group Consumption Budget.
   late final pulumi.Output<String> etag;
+
   /// A `filter` block as defined below.
   late final pulumi.Output<BudgetManagementGroupFilter?> filter;
+
   /// The ID of the Management Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> managementGroupId;
+
   /// The name which should be used for this Management Group Consumption Budget. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `notification` blocks as defined below.
-  late final pulumi.Output<List<BudgetManagementGroupNotification>> notifications;
+  late final pulumi.Output<List<BudgetManagementGroupNotification>>
+  notifications;
+
   /// The time covered by a budget. Tracking of the amount will be reset based on the time grain. Must be one of `BillingAnnual`, `BillingMonth`, `BillingQuarter`, `Annually`, `Monthly` and `Quarterly`. Defaults to `Monthly`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> timeGrain;
+
   /// A `timePeriod` block as defined below.
   late final pulumi.Output<BudgetManagementGroupTimePeriod> timePeriod;
 
@@ -517,19 +526,38 @@ class BudgetManagementGroup extends pulumi.CustomResource {
     BudgetManagementGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:consumption/budgetManagementGroup:BudgetManagementGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:consumption/budgetManagementGroup:BudgetManagementGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     amount = registerOutput<double>('amount');
     etag = registerOutput<String>('etag');
-    filter = registerOutput<BudgetManagementGroupFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetManagementGroupFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BudgetManagementGroupFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetManagementGroupFilter.fromMap),
+    );
     managementGroupId = registerOutput<String>('managementGroupId');
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<List<BudgetManagementGroupNotification>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetManagementGroupNotification>(guardedValue, (value) => BudgetManagementGroupNotification.fromMap((value as Map).cast<String, dynamic>())); });
+    notifications = registerOutput<List<BudgetManagementGroupNotification>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BudgetManagementGroupNotification.fromMap,
+        ),
+      ),
+    );
     timeGrain = registerOutput<String?>('timeGrain');
-    timePeriod = registerOutput<BudgetManagementGroupTimePeriod>('timePeriod', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetManagementGroupTimePeriod.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timePeriod = registerOutput<BudgetManagementGroupTimePeriod>(
+      'timePeriod',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BudgetManagementGroupTimePeriod.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [BudgetManagementGroup] resource's state with the given [name] and [id].
@@ -551,19 +579,38 @@ class BudgetManagementGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:consumption/budgetManagementGroup:BudgetManagementGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:consumption/budgetManagementGroup:BudgetManagementGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     amount = registerOutput<double>('amount');
     etag = registerOutput<String>('etag');
-    filter = registerOutput<BudgetManagementGroupFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetManagementGroupFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BudgetManagementGroupFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetManagementGroupFilter.fromMap),
+    );
     managementGroupId = registerOutput<String>('managementGroupId');
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<List<BudgetManagementGroupNotification>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetManagementGroupNotification>(guardedValue, (value) => BudgetManagementGroupNotification.fromMap((value as Map).cast<String, dynamic>())); });
+    notifications = registerOutput<List<BudgetManagementGroupNotification>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BudgetManagementGroupNotification.fromMap,
+        ),
+      ),
+    );
     timeGrain = registerOutput<String?>('timeGrain');
-    timePeriod = registerOutput<BudgetManagementGroupTimePeriod>('timePeriod', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetManagementGroupTimePeriod.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timePeriod = registerOutput<BudgetManagementGroupTimePeriod>(
+      'timePeriod',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BudgetManagementGroupTimePeriod.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BudgetManagementGroup] resource.
@@ -577,11 +624,30 @@ class BudgetManagementGroup extends pulumi.CustomResource {
       ) {
     amount = registerOutput<double>('amount');
     etag = registerOutput<String>('etag');
-    filter = registerOutput<BudgetManagementGroupFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetManagementGroupFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<BudgetManagementGroupFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BudgetManagementGroupFilter.fromMap),
+    );
     managementGroupId = registerOutput<String>('managementGroupId');
-    this.name = registerOutput<String>('name');
-    notifications = registerOutput<List<BudgetManagementGroupNotification>>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BudgetManagementGroupNotification>(guardedValue, (value) => BudgetManagementGroupNotification.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    notifications = registerOutput<List<BudgetManagementGroupNotification>>(
+      'notifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          BudgetManagementGroupNotification.fromMap,
+        ),
+      ),
+    );
     timeGrain = registerOutput<String?>('timeGrain');
-    timePeriod = registerOutput<BudgetManagementGroupTimePeriod>('timePeriod', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BudgetManagementGroupTimePeriod.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timePeriod = registerOutput<BudgetManagementGroupTimePeriod>(
+      'timePeriod',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BudgetManagementGroupTimePeriod.fromMap,
+      ),
+    );
   }
 }

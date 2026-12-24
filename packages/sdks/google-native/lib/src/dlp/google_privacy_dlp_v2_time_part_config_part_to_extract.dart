@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The part of the time to keep.
-enum GooglePrivacyDlpV2TimePartConfigPartToExtract implements pulumi.PulumiEnum<String> {
+enum GooglePrivacyDlpV2TimePartConfigPartToExtract(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   timePartUnspecified("TIME_PART_UNSPECIFIED"),
   year("YEAR"),
   month("MONTH"),
@@ -10,16 +12,18 @@ enum GooglePrivacyDlpV2TimePartConfigPartToExtract implements pulumi.PulumiEnum<
   weekOfYear("WEEK_OF_YEAR"),
   hourOfDay("HOUR_OF_DAY");
 
-  const GooglePrivacyDlpV2TimePartConfigPartToExtract(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GooglePrivacyDlpV2TimePartConfigPartToExtract fromValue(String value) {
-    for (final item in GooglePrivacyDlpV2TimePartConfigPartToExtract.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GooglePrivacyDlpV2TimePartConfigPartToExtract value: $value');
-  }
+  static GooglePrivacyDlpV2TimePartConfigPartToExtract fromValue(
+    String value,
+  ) => switch (value) {
+    "TIME_PART_UNSPECIFIED" => .timePartUnspecified,
+    "YEAR" => .year,
+    "MONTH" => .month,
+    "DAY_OF_MONTH" => .dayOfMonth,
+    "DAY_OF_WEEK" => .dayOfWeek,
+    "WEEK_OF_YEAR" => .weekOfYear,
+    "HOUR_OF_DAY" => .hourOfDay,
+    _ => throw ArgumentError(
+      'Unknown GooglePrivacyDlpV2TimePartConfigPartToExtract value: $value',
+    ),
+  };
 }

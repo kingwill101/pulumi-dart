@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouterMd5AuthenticationKeyResponseComputeV1 {
+class const RouterMd5AuthenticationKeyResponseComputeV1({
   /// [Input only] Value of the key. For patch and update calls, it can be skipped to copy the value from the previous configuration. This is allowed if the key with the same name existed before the operation. Maximum length is 80 characters. Can only contain printable ASCII characters.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Name used to identify the key. Must be unique within a router. Must be referenced by exactly one bgpPeer. Must comply with RFC1035.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [RouterMd5AuthenticationKeyResponseComputeV1].
-  /// [key] [Input only] Value of the key. For patch and update calls, it can be skipped to copy the value from the previous configuration. This is allowed if the key with the same name existed before the operation. Maximum length is 80 characters. Can only contain printable ASCII characters.
-  /// [name] Name used to identify the key. Must be unique within a router. Must be referenced by exactly one bgpPeer. Must comply with RFC1035.
-  const RouterMd5AuthenticationKeyResponseComputeV1({
-    required this.key,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'name': name,
-    };
+    return <String, dynamic>{'key': key, 'name': name};
   }
 
-  factory RouterMd5AuthenticationKeyResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return RouterMd5AuthenticationKeyResponseComputeV1(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

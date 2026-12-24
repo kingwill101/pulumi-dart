@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The key vault properties for the encryption scope. This is a required field if encryption scope 'source' attribute is set to 'Microsoft.KeyVault'.
-class EncryptionScopeKeyVaultPropertiesResponse {
+class const EncryptionScopeKeyVaultPropertiesResponse({
   /// The object identifier of the current versioned Key Vault Key in use.
-  final pulumi.Input<String> currentVersionedKeyIdentifier;
+  required final pulumi.Input<String> currentVersionedKeyIdentifier,
+
   /// The object identifier for a key vault key object. When applied, the encryption scope will use the key referenced by the identifier to enable customer-managed key support on this encryption scope.
-  final pulumi.Input<String?>? keyUri;
+  final pulumi.Input<String?>? keyUri,
+
   /// Timestamp of last rotation of the Key Vault Key.
-  final pulumi.Input<String> lastKeyRotationTimestamp;
-
-  /// Creates a new [EncryptionScopeKeyVaultPropertiesResponse].
-  /// [currentVersionedKeyIdentifier] The object identifier of the current versioned Key Vault Key in use.
-  /// [keyUri] The object identifier for a key vault key object. When applied, the encryption scope will use the key referenced by the identifier to enable customer-managed key support on this encryption scope.
-  /// [lastKeyRotationTimestamp] Timestamp of last rotation of the Key Vault Key.
-  const EncryptionScopeKeyVaultPropertiesResponse({
-    required this.currentVersionedKeyIdentifier,
-    this.keyUri,
-    required this.lastKeyRotationTimestamp,
-  });
-
+  required final pulumi.Input<String> lastKeyRotationTimestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentVersionedKeyIdentifier': currentVersionedKeyIdentifier,
@@ -29,11 +21,17 @@ class EncryptionScopeKeyVaultPropertiesResponse {
     };
   }
 
-  factory EncryptionScopeKeyVaultPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionScopeKeyVaultPropertiesResponse(
-      currentVersionedKeyIdentifier: pulumi.Input.fromValue(map['currentVersionedKeyIdentifier'] as String),
-      keyUri: (() { final guardedValue = map['keyUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastKeyRotationTimestamp: pulumi.Input.fromValue(map['lastKeyRotationTimestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentVersionedKeyIdentifier: pulumi.decodeInput(
+        map['currentVersionedKeyIdentifier'],
+        pulumi.decodeString,
+      ),
+      keyUri: pulumi.decodeOptionalInput(map['keyUri'], pulumi.decodeString),
+      lastKeyRotationTimestamp: pulumi.decodeInput(
+        map['lastKeyRotationTimestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

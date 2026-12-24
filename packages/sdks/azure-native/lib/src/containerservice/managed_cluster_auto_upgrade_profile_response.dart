@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auto upgrade profile for a managed cluster.
-class ManagedClusterAutoUpgradeProfileResponse {
+class const ManagedClusterAutoUpgradeProfileResponse({
   /// Node OS Upgrade Channel. Manner in which the OS on your nodes is updated. The default is NodeImage.
-  final pulumi.Input<String?>? nodeOSUpgradeChannel;
+  final pulumi.Input<String?>? nodeOSUpgradeChannel,
+
   /// The upgrade channel for auto upgrade. The default is 'none'. For more information see [setting the AKS cluster auto-upgrade channel](https://docs.microsoft.com/azure/aks/upgrade-cluster#set-auto-upgrade-channel).
-  final pulumi.Input<String?>? upgradeChannel;
-
-  /// Creates a new [ManagedClusterAutoUpgradeProfileResponse].
-  /// [nodeOSUpgradeChannel] Node OS Upgrade Channel. Manner in which the OS on your nodes is updated. The default is NodeImage.
-  /// [upgradeChannel] The upgrade channel for auto upgrade. The default is 'none'. For more information see [setting the AKS cluster auto-upgrade channel](https://docs.microsoft.com/azure/aks/upgrade-cluster#set-auto-upgrade-channel).
-  const ManagedClusterAutoUpgradeProfileResponse({
-    this.nodeOSUpgradeChannel,
-    this.upgradeChannel,
-  });
-
+  final pulumi.Input<String?>? upgradeChannel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeOSUpgradeChannel': ?nodeOSUpgradeChannel,
@@ -24,10 +17,16 @@ class ManagedClusterAutoUpgradeProfileResponse {
     };
   }
 
-  factory ManagedClusterAutoUpgradeProfileResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterAutoUpgradeProfileResponse(
-      nodeOSUpgradeChannel: (() { final guardedValue = map['nodeOSUpgradeChannel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      upgradeChannel: (() { final guardedValue = map['upgradeChannel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeOSUpgradeChannel: pulumi.decodeOptionalInput(
+        map['nodeOSUpgradeChannel'],
+        pulumi.decodeString,
+      ),
+      upgradeChannel: pulumi.decodeOptionalInput(
+        map['upgradeChannel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scale_set_packet_capture_args.dart';
 import 'scale_set_packet_capture_filter.dart';
 import 'scale_set_packet_capture_machine_scope.dart';
@@ -754,20 +755,29 @@ import 'scale_set_packet_capture_storage_location.dart';
 class ScaleSetPacketCapture extends pulumi.CustomResource {
   /// One or more `filter` blocks as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<ScaleSetPacketCaptureFilter>?> filters;
+
   /// A `machineScope` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<ScaleSetPacketCaptureMachineScope?> machineScope;
+
   /// The number of bytes captured per packet. The remaining bytes are truncated. Defaults to `0` (Entire Packet Captured). Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maximumBytesPerPacket;
+
   /// Maximum size of the capture in Bytes. Defaults to `1073741824` (1GB). Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maximumBytesPerSession;
+
   /// The maximum duration of the capture session in seconds. Defaults to `18000` (5 hours). Changing this forces a new resource to be created.
   late final pulumi.Output<int?> maximumCaptureDurationInSeconds;
+
   /// The name to use for this Network Packet Capture. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The resource ID of the Network Watcher. Changing this forces a new resource to be created.
   late final pulumi.Output<String> networkWatcherId;
+
   /// A `storageLocation` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<ScaleSetPacketCaptureStorageLocation> storageLocation;
+  late final pulumi.Output<ScaleSetPacketCaptureStorageLocation>
+  storageLocation;
+
   /// The resource ID of the Virtual Machine Scale Set to capture packets from. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualMachineScaleSetId;
 
@@ -780,20 +790,43 @@ class ScaleSetPacketCapture extends pulumi.CustomResource {
     ScaleSetPacketCaptureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/scaleSetPacketCapture:ScaleSetPacketCapture',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    filters = registerOutput<List<ScaleSetPacketCaptureFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScaleSetPacketCaptureFilter>(guardedValue, (value) => ScaleSetPacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    machineScope = registerOutput<ScaleSetPacketCaptureMachineScope?>('machineScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSetPacketCaptureMachineScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:compute/scaleSetPacketCapture:ScaleSetPacketCapture',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    filters = registerOutput<List<ScaleSetPacketCaptureFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScaleSetPacketCaptureFilter.fromMap),
+      ),
+    );
+    machineScope = registerOutput<ScaleSetPacketCaptureMachineScope?>(
+      'machineScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScaleSetPacketCaptureMachineScope.fromMap,
+      ),
+    );
     maximumBytesPerPacket = registerOutput<int?>('maximumBytesPerPacket');
     maximumBytesPerSession = registerOutput<int?>('maximumBytesPerSession');
-    maximumCaptureDurationInSeconds = registerOutput<int?>('maximumCaptureDurationInSeconds');
+    maximumCaptureDurationInSeconds = registerOutput<int?>(
+      'maximumCaptureDurationInSeconds',
+    );
     this.name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
-    storageLocation = registerOutput<ScaleSetPacketCaptureStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSetPacketCaptureStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachineScaleSetId = registerOutput<String>('virtualMachineScaleSetId');
+    storageLocation = registerOutput<ScaleSetPacketCaptureStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScaleSetPacketCaptureStorageLocation.fromMap,
+      ),
+    );
+    virtualMachineScaleSetId = registerOutput<String>(
+      'virtualMachineScaleSetId',
+    );
   }
 
   /// Gets an existing [ScaleSetPacketCapture] resource's state with the given [name] and [id].
@@ -815,20 +848,43 @@ class ScaleSetPacketCapture extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/scaleSetPacketCapture:ScaleSetPacketCapture',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    filters = registerOutput<List<ScaleSetPacketCaptureFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScaleSetPacketCaptureFilter>(guardedValue, (value) => ScaleSetPacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    machineScope = registerOutput<ScaleSetPacketCaptureMachineScope?>('machineScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSetPacketCaptureMachineScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:compute/scaleSetPacketCapture:ScaleSetPacketCapture',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    filters = registerOutput<List<ScaleSetPacketCaptureFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScaleSetPacketCaptureFilter.fromMap),
+      ),
+    );
+    machineScope = registerOutput<ScaleSetPacketCaptureMachineScope?>(
+      'machineScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScaleSetPacketCaptureMachineScope.fromMap,
+      ),
+    );
     maximumBytesPerPacket = registerOutput<int?>('maximumBytesPerPacket');
     maximumBytesPerSession = registerOutput<int?>('maximumBytesPerSession');
-    maximumCaptureDurationInSeconds = registerOutput<int?>('maximumCaptureDurationInSeconds');
+    maximumCaptureDurationInSeconds = registerOutput<int?>(
+      'maximumCaptureDurationInSeconds',
+    );
     this.name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
-    storageLocation = registerOutput<ScaleSetPacketCaptureStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSetPacketCaptureStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachineScaleSetId = registerOutput<String>('virtualMachineScaleSetId');
+    storageLocation = registerOutput<ScaleSetPacketCaptureStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScaleSetPacketCaptureStorageLocation.fromMap,
+      ),
+    );
+    virtualMachineScaleSetId = registerOutput<String>(
+      'virtualMachineScaleSetId',
+    );
   }
 
   /// Creates a typed reference to an existing [ScaleSetPacketCapture] resource.
@@ -840,14 +896,37 @@ class ScaleSetPacketCapture extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    filters = registerOutput<List<ScaleSetPacketCaptureFilter>?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScaleSetPacketCaptureFilter>(guardedValue, (value) => ScaleSetPacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    machineScope = registerOutput<ScaleSetPacketCaptureMachineScope?>('machineScope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSetPacketCaptureMachineScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filters = registerOutput<List<ScaleSetPacketCaptureFilter>?>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScaleSetPacketCaptureFilter.fromMap),
+      ),
+    );
+    machineScope = registerOutput<ScaleSetPacketCaptureMachineScope?>(
+      'machineScope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScaleSetPacketCaptureMachineScope.fromMap,
+      ),
+    );
     maximumBytesPerPacket = registerOutput<int?>('maximumBytesPerPacket');
     maximumBytesPerSession = registerOutput<int?>('maximumBytesPerSession');
-    maximumCaptureDurationInSeconds = registerOutput<int?>('maximumCaptureDurationInSeconds');
-    this.name = registerOutput<String>('name');
+    maximumCaptureDurationInSeconds = registerOutput<int?>(
+      'maximumCaptureDurationInSeconds',
+    );
+    name = registerOutput<String>('name');
     networkWatcherId = registerOutput<String>('networkWatcherId');
-    storageLocation = registerOutput<ScaleSetPacketCaptureStorageLocation>('storageLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScaleSetPacketCaptureStorageLocation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachineScaleSetId = registerOutput<String>('virtualMachineScaleSetId');
+    storageLocation = registerOutput<ScaleSetPacketCaptureStorageLocation>(
+      'storageLocation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScaleSetPacketCaptureStorageLocation.fromMap,
+      ),
+    );
+    virtualMachineScaleSetId = registerOutput<String>(
+      'virtualMachineScaleSetId',
+    );
   }
 }

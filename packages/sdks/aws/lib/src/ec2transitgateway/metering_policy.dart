@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metering_policy_args.dart';
 import 'metering_policy_state.dart';
 import 'metering_policy_timeouts.dart';
@@ -334,19 +335,25 @@ import 'metering_policy_timeouts.dart';
 class MeteringPolicy extends pulumi.CustomResource {
   /// EC2 Transit Gateway Metering Policy ARN.
   late final pulumi.Output<String> arn;
+
   /// Set of Transit Gateway attachment IDs to designate as middlebox attachments for this metering policy.
   late final pulumi.Output<List<String>?> middleboxAttachmentIds;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value tags for the EC2 Transit Gateway Metering Policy. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<MeteringPolicyTimeouts?> timeouts;
+
   /// EC2 Transit Gateway identifier.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> transitGatewayId;
+
   /// EC2 Transit Gateway Metering Policy identifier.
   late final pulumi.Output<String> transitGatewayMeteringPolicyId;
 
@@ -359,19 +366,43 @@ class MeteringPolicy extends pulumi.CustomResource {
     MeteringPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/meteringPolicy:MeteringPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2transitgateway/meteringPolicy:MeteringPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    middleboxAttachmentIds = registerOutput<List<String>?>('middleboxAttachmentIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    middleboxAttachmentIds = registerOutput<List<String>?>(
+      'middleboxAttachmentIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MeteringPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeteringPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MeteringPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MeteringPolicyTimeouts.fromMap),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
-    transitGatewayMeteringPolicyId = registerOutput<String>('transitGatewayMeteringPolicyId');
+    transitGatewayMeteringPolicyId = registerOutput<String>(
+      'transitGatewayMeteringPolicyId',
+    );
   }
 
   /// Gets an existing [MeteringPolicy] resource's state with the given [name] and [id].
@@ -393,19 +424,43 @@ class MeteringPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/meteringPolicy:MeteringPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2transitgateway/meteringPolicy:MeteringPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    middleboxAttachmentIds = registerOutput<List<String>?>('middleboxAttachmentIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    middleboxAttachmentIds = registerOutput<List<String>?>(
+      'middleboxAttachmentIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MeteringPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeteringPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MeteringPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MeteringPolicyTimeouts.fromMap),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
-    transitGatewayMeteringPolicyId = registerOutput<String>('transitGatewayMeteringPolicyId');
+    transitGatewayMeteringPolicyId = registerOutput<String>(
+      'transitGatewayMeteringPolicyId',
+    );
   }
 
   /// Creates a typed reference to an existing [MeteringPolicy] resource.
@@ -418,12 +473,36 @@ class MeteringPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    middleboxAttachmentIds = registerOutput<List<String>?>('middleboxAttachmentIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    middleboxAttachmentIds = registerOutput<List<String>?>(
+      'middleboxAttachmentIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MeteringPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeteringPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MeteringPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MeteringPolicyTimeouts.fromMap),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
-    transitGatewayMeteringPolicyId = registerOutput<String>('transitGatewayMeteringPolicyId');
+    transitGatewayMeteringPolicyId = registerOutput<String>(
+      'transitGatewayMeteringPolicyId',
+    );
   }
 }

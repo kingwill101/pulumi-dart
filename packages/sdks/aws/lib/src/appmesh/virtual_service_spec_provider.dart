@@ -1,34 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_service_spec_provider_virtual_node.dart';
 import 'virtual_service_spec_provider_virtual_router.dart';
 
-class VirtualServiceSpecProvider {
+class const VirtualServiceSpecProvider({
   /// Virtual node associated with a virtual service. See `virtualNode` Block for details.
-  final pulumi.Input<VirtualServiceSpecProviderVirtualNode?>? virtualNode;
+  final pulumi.Input<VirtualServiceSpecProviderVirtualNode?>? virtualNode,
+
   /// Virtual router associated with a virtual service. See `virtualRouter` Block for details.
-  final pulumi.Input<VirtualServiceSpecProviderVirtualRouter?>? virtualRouter;
-
-  /// Creates a new [VirtualServiceSpecProvider].
-  /// [virtualNode] Virtual node associated with a virtual service. See `virtualNode` Block for details.
-  /// [virtualRouter] Virtual router associated with a virtual service. See `virtualRouter` Block for details.
-  const VirtualServiceSpecProvider({
-    this.virtualNode,
-    this.virtualRouter,
-  });
-
+  final pulumi.Input<VirtualServiceSpecProviderVirtualRouter?>? virtualRouter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'virtualNode': ?pulumi.Input.mapOptionalInputValue<VirtualServiceSpecProviderVirtualNode, Map<String, dynamic>>(virtualNode, (value) => value.toMap()),
-      'virtualRouter': ?pulumi.Input.mapOptionalInputValue<VirtualServiceSpecProviderVirtualRouter, Map<String, dynamic>>(virtualRouter, (value) => value.toMap()),
+      'virtualNode':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualServiceSpecProviderVirtualNode,
+            Map<String, dynamic>
+          >(virtualNode, (value) => value.toMap()),
+      'virtualRouter':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualServiceSpecProviderVirtualRouter,
+            Map<String, dynamic>
+          >(virtualRouter, (value) => value.toMap()),
     };
   }
 
-  factory VirtualServiceSpecProvider.fromMap(Map<String, dynamic> map) {
-    return VirtualServiceSpecProvider(
-      virtualNode: (() { final guardedValue = map['virtualNode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualServiceSpecProviderVirtualNode.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      virtualRouter: (() { final guardedValue = map['virtualRouter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualServiceSpecProviderVirtualRouter.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      virtualNode: pulumi.decodeOptionalObjectInput(
+        map['virtualNode'],
+        VirtualServiceSpecProviderVirtualNode.fromMap,
+      ),
+      virtualRouter: pulumi.decodeOptionalObjectInput(
+        map['virtualRouter'],
+        VirtualServiceSpecProviderVirtualRouter.fromMap,
+      ),
     );
   }
 }

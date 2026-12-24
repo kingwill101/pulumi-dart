@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getP2sVpnServerConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_p2s_vpn_server_configuration_args_doc}
-class GetP2sVpnServerConfigurationArgs {
+class const GetP2sVpnServerConfigurationArgs({
   /// The name of the P2SVpnServerConfiguration.
-  final pulumi.Input<String> p2SVpnServerConfigurationName;
+  required final pulumi.Input<String> p2SVpnServerConfigurationName,
+
   /// The resource group name of the P2SVpnServerConfiguration.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VirtualWan.
-  final pulumi.Input<String> virtualWanName;
-
-  /// Creates a new [GetP2sVpnServerConfigurationArgs].
-  /// [p2SVpnServerConfigurationName] The name of the P2SVpnServerConfiguration.
-  /// [resourceGroupName] The resource group name of the P2SVpnServerConfiguration.
-  /// [virtualWanName] The name of the VirtualWan.
-  const GetP2sVpnServerConfigurationArgs({
-    required this.p2SVpnServerConfigurationName,
-    required this.resourceGroupName,
-    required this.virtualWanName,
-  });
-
+  required final pulumi.Input<String> virtualWanName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'p2SVpnServerConfigurationName': p2SVpnServerConfigurationName,
@@ -32,11 +24,20 @@ class GetP2sVpnServerConfigurationArgs {
     };
   }
 
-  factory GetP2sVpnServerConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetP2sVpnServerConfigurationArgs(
-      p2SVpnServerConfigurationName: pulumi.Input.fromValue(map['p2SVpnServerConfigurationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualWanName: pulumi.Input.fromValue(map['virtualWanName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      p2SVpnServerConfigurationName: pulumi.decodeInput(
+        map['p2SVpnServerConfigurationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualWanName: pulumi.decodeInput(
+        map['virtualWanName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a repository.
-class RepoResponse {
+class const RepoResponse({
   /// Array of branches.
-  final pulumi.Input<List<String>?>? branches;
+  final pulumi.Input<List<String>?>? branches,
+
   /// The name of the repository.
-  final pulumi.Input<String?>? fullName;
+  final pulumi.Input<String?>? fullName,
+
   /// The installation id of the repository.
-  final pulumi.Input<double?>? installationId;
+  final pulumi.Input<double?>? installationId,
+
   /// The url to access the repository.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [RepoResponse].
-  /// [branches] Array of branches.
-  /// [fullName] The name of the repository.
-  /// [installationId] The installation id of the repository.
-  /// [url] The url to access the repository.
-  const RepoResponse({
-    this.branches,
-    this.fullName,
-    this.installationId,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'branches': ?branches,
@@ -34,12 +25,21 @@ class RepoResponse {
     };
   }
 
-  factory RepoResponse.fromMap(Map<String, dynamic> map) {
-    return RepoResponse(
-      branches: (() { final guardedValue = map['branches']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      fullName: (() { final guardedValue = map['fullName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      installationId: (() { final guardedValue = map['installationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branches: pulumi.decodeOptionalInput(
+        map['branches'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      fullName: pulumi.decodeOptionalInput(
+        map['fullName'],
+        pulumi.decodeString,
+      ),
+      installationId: pulumi.decodeOptionalInput(
+        map['installationId'],
+        pulumi.decodeNumber,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

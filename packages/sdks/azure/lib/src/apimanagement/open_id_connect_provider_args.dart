@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OpenIdConnectProvider.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_open_id_connect_provider_open_id_connect_provider_args_doc}
-class OpenIdConnectProviderArgs {
+class const OpenIdConnectProviderArgs({
   /// The name of the API Management Service in which this OpenID Connect Provider should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> apiManagementName;
+  required final pulumi.Input<String> apiManagementName,
+
   /// The Client ID used for the Client Application.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The Client Secret used for the Client Application.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// A description of this OpenID Connect Provider.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A user-friendly name for this OpenID Connect Provider.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The URI of the Metadata endpoint.
-  final pulumi.Input<String> metadataEndpoint;
+  required final pulumi.Input<String> metadataEndpoint,
+
   /// the Name of the OpenID Connect Provider which should be created within the API Management Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [OpenIdConnectProviderArgs].
-  /// [apiManagementName] The name of the API Management Service in which this OpenID Connect Provider should be created. Changing this forces a new resource to be created.
-  /// [clientId] The Client ID used for the Client Application.
-  /// [clientSecret] The Client Secret used for the Client Application.
-  /// [description] A description of this OpenID Connect Provider.
-  /// [displayName] A user-friendly name for this OpenID Connect Provider.
-  /// [metadataEndpoint] The URI of the Metadata endpoint.
-  /// [name] the Name of the OpenID Connect Provider which should be created within the API Management Service. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
-  const OpenIdConnectProviderArgs({
-    required this.apiManagementName,
-    required this.clientId,
-    required this.clientSecret,
-    this.description,
-    required this.displayName,
-    required this.metadataEndpoint,
-    this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementName': apiManagementName,
@@ -57,16 +44,31 @@ class OpenIdConnectProviderArgs {
     };
   }
 
-  factory OpenIdConnectProviderArgs.fromMap(Map<String, dynamic> map) {
-    return OpenIdConnectProviderArgs(
-      apiManagementName: pulumi.Input.fromValue(map['apiManagementName'] as String),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      metadataEndpoint: pulumi.Input.fromValue(map['metadataEndpoint'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementName: pulumi.decodeInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      metadataEndpoint: pulumi.decodeInput(
+        map['metadataEndpoint'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

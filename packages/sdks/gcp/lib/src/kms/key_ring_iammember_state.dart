@@ -1,20 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_ring_iammember_condition.dart';
 
 /// Input properties used for looking up and filtering KeyRingIAMMember resources.
-class KeyRingIAMMemberState {
+class const KeyRingIAMMemberState({
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
-  final pulumi.Input<KeyRingIAMMemberCondition?>? condition;
+  final pulumi.Input<KeyRingIAMMemberCondition?>? condition,
+
   /// (Computed) The etag of the key ring's IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// The key ring ID, in the form
   /// `{project_id}/{location_name}/{key_ring_name}` or
   /// `{location_name}/{key_ring_name}`. In the second form, the provider's
   /// project setting will be used as a fallback.
-  final pulumi.Input<String?>? keyRingId;
+  final pulumi.Input<String?>? keyRingId,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -23,29 +27,20 @@ class KeyRingIAMMemberState {
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<String?>? member;
+  final pulumi.Input<String?>? member,
+
   /// The role that should be applied. Only one
   /// `gcp.kms.KeyRingIAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [KeyRingIAMMemberState].
-  /// [condition] An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
-  /// [etag] (Computed) The etag of the key ring's IAM policy.
-  /// [keyRingId] The key ring ID, in the form
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  const KeyRingIAMMemberState({
-    this.condition,
-    this.etag,
-    this.keyRingId,
-    this.member,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<KeyRingIAMMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            KeyRingIAMMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'keyRingId': ?keyRingId,
       'member': ?member,
@@ -53,13 +48,19 @@ class KeyRingIAMMemberState {
     };
   }
 
-  factory KeyRingIAMMemberState.fromMap(Map<String, dynamic> map) {
-    return KeyRingIAMMemberState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KeyRingIAMMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyRingId: (() { final guardedValue = map['keyRingId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      member: (() { final guardedValue = map['member']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        KeyRingIAMMemberCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      keyRingId: pulumi.decodeOptionalInput(
+        map['keyRingId'],
+        pulumi.decodeString,
+      ),
+      member: pulumi.decodeOptionalInput(map['member'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

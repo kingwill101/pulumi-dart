@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This enumerates the possible sources of a volume creation.
-enum VolumeCreateOption implements pulumi.PulumiEnum<String> {
+enum VolumeCreateOption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueVolumeSnapshot("VolumeSnapshot"),
   valueDiskSnapshot("DiskSnapshot"),
   valueDisk("Disk"),
   valueDiskRestorePoint("DiskRestorePoint");
 
-  const VolumeCreateOption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VolumeCreateOption fromValue(String value) {
-    for (final item in VolumeCreateOption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VolumeCreateOption value: $value');
-  }
+  static VolumeCreateOption fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "VolumeSnapshot" => .valueVolumeSnapshot,
+    "DiskSnapshot" => .valueDiskSnapshot,
+    "Disk" => .valueDisk,
+    "DiskRestorePoint" => .valueDiskRestorePoint,
+    _ => throw ArgumentError('Unknown VolumeCreateOption value: $value'),
+  };
 }

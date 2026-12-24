@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Caching behavior for the requests
-enum RuleCacheBehavior implements pulumi.PulumiEnum<String> {
+enum RuleCacheBehavior(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   honorOrigin("HonorOrigin"),
   overrideAlways("OverrideAlways"),
   overrideIfOriginMissing("OverrideIfOriginMissing");
 
-  const RuleCacheBehavior(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RuleCacheBehavior fromValue(String value) {
-    for (final item in RuleCacheBehavior.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RuleCacheBehavior value: $value');
-  }
+  static RuleCacheBehavior fromValue(String value) => switch (value) {
+    "HonorOrigin" => .honorOrigin,
+    "OverrideAlways" => .overrideAlways,
+    "OverrideIfOriginMissing" => .overrideIfOriginMissing,
+    _ => throw ArgumentError('Unknown RuleCacheBehavior value: $value'),
+  };
 }

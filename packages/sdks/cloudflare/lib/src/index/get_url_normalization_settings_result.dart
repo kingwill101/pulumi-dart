@@ -1,31 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getUrlNormalizationSettings.
-class GetUrlNormalizationSettingsResult {
+class const GetUrlNormalizationSettingsResult({
   /// The unique ID of the zone.
-  final String? id;
+  final String? id,
+
   /// The scope of the URL normalization.
   /// Available values: "incoming", "both", "none".
-  final String? scope;
+  final String? scope,
+
   /// The type of URL normalization performed by Cloudflare.
   /// Available values: "cloudflare", "rfc3986".
-  final String? type;
+  final String? type,
+
   /// The unique ID of the zone.
-  final String? zoneId;
-
-  /// Creates a new [GetUrlNormalizationSettingsResult].
-  /// [id] The unique ID of the zone.
-  /// [scope] The scope of the URL normalization.
-  /// [type] The type of URL normalization performed by Cloudflare.
-  /// [zoneId] The unique ID of the zone.
-  const GetUrlNormalizationSettingsResult({
-    this.id,
-    this.scope,
-    this.type,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -35,12 +27,12 @@ class GetUrlNormalizationSettingsResult {
     };
   }
 
-  factory GetUrlNormalizationSettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetUrlNormalizationSettingsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      scope: pulumi.decodeOptional(map['scope'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

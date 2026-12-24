@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecretStorePropertiesResponse {
-  final pulumi.Input<String> inputType;
-  final pulumi.Input<String?>? secretStoreId;
-
-  /// Creates a new [SecretStorePropertiesResponse].
-  /// [inputType] Required.
-  /// [secretStoreId] Optional.
-  const SecretStorePropertiesResponse({
-    required this.inputType,
-    this.secretStoreId,
-  });
-
+class const SecretStorePropertiesResponse({
+  required final pulumi.Input<String> inputType,
+  final pulumi.Input<String?>? secretStoreId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputType': inputType,
@@ -21,10 +13,13 @@ class SecretStorePropertiesResponse {
     };
   }
 
-  factory SecretStorePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SecretStorePropertiesResponse(
-      inputType: pulumi.Input.fromValue(map['inputType'] as String),
-      secretStoreId: (() { final guardedValue = map['secretStoreId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputType: pulumi.decodeInput(map['inputType'], pulumi.decodeString),
+      secretStoreId: pulumi.decodeOptionalInput(
+        map['secretStoreId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

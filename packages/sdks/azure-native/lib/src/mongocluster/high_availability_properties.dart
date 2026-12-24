@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The high availability properties of the cluster.
-class HighAvailabilityProperties {
+class const HighAvailabilityProperties({
   /// The target high availability mode requested for the cluster.
-  final pulumi.Input<dynamic>? targetMode;
-
-  /// Creates a new [HighAvailabilityProperties].
-  /// [targetMode] The target high availability mode requested for the cluster.
-  const HighAvailabilityProperties({
-    this.targetMode,
-  });
-
+  final pulumi.Input<dynamic>? targetMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetMode': ?targetMode,
-    };
+    return <String, dynamic>{'targetMode': ?targetMode};
   }
 
-  factory HighAvailabilityProperties.fromMap(Map<String, dynamic> map) {
-    return HighAvailabilityProperties(
-      targetMode: (() { final guardedValue = map['targetMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetMode: pulumi.decodeOptionalInput(
+        map['targetMode'],
+        (value) => value,
+      ),
     );
   }
 }

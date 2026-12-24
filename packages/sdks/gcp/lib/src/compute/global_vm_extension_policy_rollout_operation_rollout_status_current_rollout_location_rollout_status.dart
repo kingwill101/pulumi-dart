@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GlobalVmExtensionPolicyRolloutOperationRolloutStatusCurrentRolloutLocationRolloutStatus {
+class const GlobalVmExtensionPolicyRolloutOperationRolloutStatusCurrentRolloutLocationRolloutStatus({
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> locationName;
+  required final pulumi.Input<String> locationName,
+
   /// The state of the location rollout.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [GlobalVmExtensionPolicyRolloutOperationRolloutStatusCurrentRolloutLocationRolloutStatus].
-  /// [locationName] The identifier for this object. Format specified above.
-  /// [state] The state of the location rollout.
-  const GlobalVmExtensionPolicyRolloutOperationRolloutStatusCurrentRolloutLocationRolloutStatus({
-    required this.locationName,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'locationName': locationName,
-      'state': ?state,
-    };
+    return <String, dynamic>{'locationName': locationName, 'state': ?state};
   }
 
-  factory GlobalVmExtensionPolicyRolloutOperationRolloutStatusCurrentRolloutLocationRolloutStatus.fromMap(Map<String, dynamic> map) {
-    return GlobalVmExtensionPolicyRolloutOperationRolloutStatusCurrentRolloutLocationRolloutStatus(
-      locationName: pulumi.Input.fromValue(map['locationName'] as String),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationName: pulumi.decodeInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

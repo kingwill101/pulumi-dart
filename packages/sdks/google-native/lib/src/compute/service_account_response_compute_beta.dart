@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A service account.
-class ServiceAccountResponseComputeBeta {
+class const ServiceAccountResponseComputeBeta({
   /// Email address of the service account.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// The list of scopes to be made available for this service account.
-  final pulumi.Input<List<String>> scopes;
-
-  /// Creates a new [ServiceAccountResponseComputeBeta].
-  /// [email] Email address of the service account.
-  /// [scopes] The list of scopes to be made available for this service account.
-  const ServiceAccountResponseComputeBeta({
-    required this.email,
-    required this.scopes,
-  });
-
+  required final pulumi.Input<List<String>> scopes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-      'scopes': scopes,
-    };
+    return <String, dynamic>{'email': email, 'scopes': scopes};
   }
 
-  factory ServiceAccountResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return ServiceAccountResponseComputeBeta(
-      email: pulumi.Input.fromValue(map['email'] as String),
-      scopes: pulumi.Input.fromValue((map['scopes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      scopes: pulumi.decodeInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

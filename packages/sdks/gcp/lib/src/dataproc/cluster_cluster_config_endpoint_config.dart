@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigEndpointConfig {
+class const ClusterClusterConfigEndpointConfig({
   /// The flag to enable http access to specific ports
   /// on the cluster from external sources (aka Component Gateway). Defaults to false.
-  final pulumi.Input<bool> enableHttpPortAccess;
+  required final pulumi.Input<bool> enableHttpPortAccess,
+
   /// The map of port descriptions to URLs. Will only be populated if
   /// `enableHttpPortAccess` is true.
-  final pulumi.Input<Map<String, String>?>? httpPorts;
-
-  /// Creates a new [ClusterClusterConfigEndpointConfig].
-  /// [enableHttpPortAccess] The flag to enable http access to specific ports
-  /// [httpPorts] The map of port descriptions to URLs. Will only be populated if
-  const ClusterClusterConfigEndpointConfig({
-    required this.enableHttpPortAccess,
-    this.httpPorts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? httpPorts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableHttpPortAccess': enableHttpPortAccess,
@@ -25,10 +18,16 @@ class ClusterClusterConfigEndpointConfig {
     };
   }
 
-  factory ClusterClusterConfigEndpointConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigEndpointConfig(
-      enableHttpPortAccess: pulumi.Input.fromValue(map['enableHttpPortAccess'] as bool),
-      httpPorts: (() { final guardedValue = map['httpPorts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableHttpPortAccess: pulumi.decodeInput(
+        map['enableHttpPortAccess'],
+        pulumi.decodeBool,
+      ),
+      httpPorts: pulumi.decodeOptionalInput(
+        map['httpPorts'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

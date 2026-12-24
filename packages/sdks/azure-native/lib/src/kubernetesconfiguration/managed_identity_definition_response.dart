@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters to authenticate using a Managed Identity.
-class ManagedIdentityDefinitionResponse {
+class const ManagedIdentityDefinitionResponse({
   /// The client Id for authenticating a Managed Identity.
-  final pulumi.Input<String?>? clientId;
-
-  /// Creates a new [ManagedIdentityDefinitionResponse].
-  /// [clientId] The client Id for authenticating a Managed Identity.
-  const ManagedIdentityDefinitionResponse({
-    this.clientId,
-  });
-
+  final pulumi.Input<String?>? clientId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': ?clientId,
-    };
+    return <String, dynamic>{'clientId': ?clientId};
   }
 
-  factory ManagedIdentityDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedIdentityDefinitionResponse(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

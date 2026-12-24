@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceConnectionPolicyPscConnectionErrorInfo {
+class const ServiceConnectionPolicyPscConnectionErrorInfo({
   /// The logical grouping to which the "reason" belongs.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// Additional structured details about this error.
-  final pulumi.Input<Map<String, String>?>? metadata;
+  final pulumi.Input<Map<String, String>?>? metadata,
+
   /// The reason of the error.
-  final pulumi.Input<String?>? reason;
-
-  /// Creates a new [ServiceConnectionPolicyPscConnectionErrorInfo].
-  /// [domain] The logical grouping to which the "reason" belongs.
-  /// [metadata] Additional structured details about this error.
-  /// [reason] The reason of the error.
-  const ServiceConnectionPolicyPscConnectionErrorInfo({
-    this.domain,
-    this.metadata,
-    this.reason,
-  });
-
+  final pulumi.Input<String?>? reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': ?domain,
@@ -28,11 +20,14 @@ class ServiceConnectionPolicyPscConnectionErrorInfo {
     };
   }
 
-  factory ServiceConnectionPolicyPscConnectionErrorInfo.fromMap(Map<String, dynamic> map) {
-    return ServiceConnectionPolicyPscConnectionErrorInfo(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
     );
   }
 }

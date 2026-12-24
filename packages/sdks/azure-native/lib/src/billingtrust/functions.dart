@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_assessment_args.dart';
 import 'get_assessment_result.dart';
 import 'list_assessment_upload_token_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAssessmentResult> getAssessmentOutput(
   GetAssessmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingtrust:getAssessment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingtrust:getAssessment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentResult.fromMap);
 }
 
 /// Request a time-bound, principal-bound upload token for supplemental document uploads.
@@ -55,9 +58,11 @@ pulumi.Output<ListAssessmentUploadTokenResult> listAssessmentUploadTokenOutput(
   ListAssessmentUploadTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingtrust:listAssessmentUploadToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAssessmentUploadTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingtrust:listAssessmentUploadToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAssessmentUploadTokenResult.fromMap);
 }

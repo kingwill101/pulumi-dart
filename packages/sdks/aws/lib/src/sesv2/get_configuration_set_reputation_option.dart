@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConfigurationSetReputationOption {
+class const GetConfigurationSetReputationOption({
   /// Date and time (in Unix time) when the reputation metrics were last given a fresh start.
-  final pulumi.Input<String> lastFreshStart;
+  required final pulumi.Input<String> lastFreshStart,
+
   /// Whether tracking of reputation metrics is enabled.
-  final pulumi.Input<bool> reputationMetricsEnabled;
-
-  /// Creates a new [GetConfigurationSetReputationOption].
-  /// [lastFreshStart] Date and time (in Unix time) when the reputation metrics were last given a fresh start.
-  /// [reputationMetricsEnabled] Whether tracking of reputation metrics is enabled.
-  const GetConfigurationSetReputationOption({
-    required this.lastFreshStart,
-    required this.reputationMetricsEnabled,
-  });
-
+  required final pulumi.Input<bool> reputationMetricsEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastFreshStart': lastFreshStart,
@@ -23,10 +16,16 @@ class GetConfigurationSetReputationOption {
     };
   }
 
-  factory GetConfigurationSetReputationOption.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationSetReputationOption(
-      lastFreshStart: pulumi.Input.fromValue(map['lastFreshStart'] as String),
-      reputationMetricsEnabled: pulumi.Input.fromValue(map['reputationMetricsEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastFreshStart: pulumi.decodeInput(
+        map['lastFreshStart'],
+        pulumi.decodeString,
+      ),
+      reputationMetricsEnabled: pulumi.decodeInput(
+        map['reputationMetricsEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

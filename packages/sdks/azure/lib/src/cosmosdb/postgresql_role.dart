@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'postgresql_role_args.dart';
 import 'postgresql_role_state.dart';
 
@@ -257,8 +258,10 @@ import 'postgresql_role_state.dart';
 class PostgresqlRole extends pulumi.CustomResource {
   /// The resource ID of the Azure Cosmos DB for PostgreSQL Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterId;
+
   /// The name which should be used for this Azure Cosmos DB for PostgreSQL Role. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The password of the Azure Cosmos DB for PostgreSQL Role. Changing this forces a new resource to be created.
   late final pulumi.Output<String> password;
 
@@ -271,12 +274,12 @@ class PostgresqlRole extends pulumi.CustomResource {
     PostgresqlRoleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/postgresqlRole:PostgresqlRole',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:cosmosdb/postgresqlRole:PostgresqlRole',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     clusterId = registerOutput<String>('clusterId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
@@ -301,11 +304,11 @@ class PostgresqlRole extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/postgresqlRole:PostgresqlRole',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cosmosdb/postgresqlRole:PostgresqlRole',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
@@ -318,11 +321,11 @@ class PostgresqlRole extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workload_args.dart';
 import 'workload_attributes.dart';
 import 'workload_state.dart';
@@ -31,11 +32,14 @@ import 'workload_workload_reference.dart';
 class Workload extends pulumi.CustomResource {
   /// Part of `parent`.  Full resource name of a parent Application. Example: projects/{HOST_PROJECT_ID}/locations/{LOCATION}/applications/{APPLICATION_ID}
   late final pulumi.Output<String> applicationId;
+
   /// Consumer provided attributes.
   /// Structure is documented below.
   late final pulumi.Output<WorkloadAttributes?> attributes;
+
   /// Output only. Create time.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -43,30 +47,42 @@ class Workload extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-defined description of a Workload.
   late final pulumi.Output<String?> description;
+
   /// Immutable. The resource name of the original discovered workload.
   late final pulumi.Output<String> discoveredWorkload;
+
   /// User-defined name for the Workload.
   late final pulumi.Output<String?> displayName;
+
   /// Part of `parent`.  Full resource name of a parent Application. Example: projects/{HOST_PROJECT_ID}/locations/{LOCATION}/applications/{APPLICATION_ID}
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the Workload. Format:"projects/{host-project-id}/locations/{location}/applications/{application-id}/workloads/{workload-id}"
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. Workload state. Possible values:  STATE_UNSPECIFIED CREATING ACTIVE DELETING DETACHED
   late final pulumi.Output<String> state;
+
   /// Output only. A universally unique identifier (UUID) for the `Workload` in the UUID4 format.
   late final pulumi.Output<String> uid;
+
   /// Output only. Update time.
   late final pulumi.Output<String> updateTime;
+
   /// The Workload identifier.
   late final pulumi.Output<String> workloadId;
+
   /// Properties of an underlying compute resource represented by the Workload.
   /// Structure is documented below.
   late final pulumi.Output<List<WorkloadWorkloadProperty>> workloadProperties;
+
   /// Reference of an underlying compute resource represented by the Workload.
   /// Structure is documented below.
   late final pulumi.Output<List<WorkloadWorkloadReference>> workloadReferences;
@@ -80,13 +96,17 @@ class Workload extends pulumi.CustomResource {
     WorkloadArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/workload:Workload',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apphub/workload:Workload',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<WorkloadAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<WorkloadAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkloadAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -99,8 +119,22 @@ class Workload extends pulumi.CustomResource {
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     workloadId = registerOutput<String>('workloadId');
-    workloadProperties = registerOutput<List<WorkloadWorkloadProperty>>('workloadProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadWorkloadProperty>(guardedValue, (value) => WorkloadWorkloadProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    workloadReferences = registerOutput<List<WorkloadWorkloadReference>>('workloadReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadWorkloadReference>(guardedValue, (value) => WorkloadWorkloadReference.fromMap((value as Map).cast<String, dynamic>())); });
+    workloadProperties = registerOutput<List<WorkloadWorkloadProperty>>(
+      'workloadProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkloadWorkloadProperty.fromMap),
+      ),
+    );
+    workloadReferences = registerOutput<List<WorkloadWorkloadReference>>(
+      'workloadReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkloadWorkloadReference.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Workload] resource's state with the given [name] and [id].
@@ -122,13 +156,17 @@ class Workload extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/workload:Workload',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apphub/workload:Workload',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<WorkloadAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<WorkloadAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkloadAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -141,8 +179,22 @@ class Workload extends pulumi.CustomResource {
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     workloadId = registerOutput<String>('workloadId');
-    workloadProperties = registerOutput<List<WorkloadWorkloadProperty>>('workloadProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadWorkloadProperty>(guardedValue, (value) => WorkloadWorkloadProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    workloadReferences = registerOutput<List<WorkloadWorkloadReference>>('workloadReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadWorkloadReference>(guardedValue, (value) => WorkloadWorkloadReference.fromMap((value as Map).cast<String, dynamic>())); });
+    workloadProperties = registerOutput<List<WorkloadWorkloadProperty>>(
+      'workloadProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkloadWorkloadProperty.fromMap),
+      ),
+    );
+    workloadReferences = registerOutput<List<WorkloadWorkloadReference>>(
+      'workloadReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkloadWorkloadReference.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Workload] resource.
@@ -155,20 +207,38 @@ class Workload extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<WorkloadAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<WorkloadAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkloadAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     discoveredWorkload = registerOutput<String>('discoveredWorkload');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     workloadId = registerOutput<String>('workloadId');
-    workloadProperties = registerOutput<List<WorkloadWorkloadProperty>>('workloadProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadWorkloadProperty>(guardedValue, (value) => WorkloadWorkloadProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    workloadReferences = registerOutput<List<WorkloadWorkloadReference>>('workloadReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkloadWorkloadReference>(guardedValue, (value) => WorkloadWorkloadReference.fromMap((value as Map).cast<String, dynamic>())); });
+    workloadProperties = registerOutput<List<WorkloadWorkloadProperty>>(
+      'workloadProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkloadWorkloadProperty.fromMap),
+      ),
+    );
+    workloadReferences = registerOutput<List<WorkloadWorkloadReference>>(
+      'workloadReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkloadWorkloadReference.fromMap),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_dlp_data_tag_args.dart';
 import 'zero_trust_dlp_data_tag_state.dart';
 
@@ -157,11 +158,11 @@ class ZeroTrustDlpDataTag extends pulumi.CustomResource {
     ZeroTrustDlpDataTagArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataTag:ZeroTrustDlpDataTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataTag:ZeroTrustDlpDataTag',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     categoryId = registerOutput<String>('categoryId');
     createdAt = registerOutput<String>('createdAt');
@@ -189,11 +190,11 @@ class ZeroTrustDlpDataTag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDlpDataTag:ZeroTrustDlpDataTag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDlpDataTag:ZeroTrustDlpDataTag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     categoryId = registerOutput<String>('categoryId');
     createdAt = registerOutput<String>('createdAt');
@@ -215,7 +216,7 @@ class ZeroTrustDlpDataTag extends pulumi.CustomResource {
     categoryId = registerOutput<String>('categoryId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of endpoint.
-enum Type implements pulumi.PulumiEnum<String> {
+enum Type(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   default_("default"),
   custom("custom");
 
-  const Type(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Type fromValue(String value) {
-    for (final item in Type.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Type value: $value');
-  }
+  static Type fromValue(String value) => switch (value) {
+    "default" => .default_,
+    "custom" => .custom,
+    _ => throw ArgumentError('Unknown Type value: $value'),
+  };
 }

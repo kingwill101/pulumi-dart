@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inference_component_args.dart';
 import 'inference_component_deployment_config.dart';
 import 'inference_component_runtime_config.dart';
@@ -791,35 +792,52 @@ import 'inference_component_timeouts.dart';
 class InferenceComponent extends pulumi.CustomResource {
   /// ARN of the inference component.
   late final pulumi.Output<String> arn;
+
   /// Time when the inference component was created.
   late final pulumi.Output<String> creationTime;
+
   /// Deployment configuration for the inference component, which controls the rollout strategy and rollback behavior. This directive applies only when the inference component is **updated** — the `CreateInferenceComponent` API does not accept it, so it has no effect on initial creation. It is not returned by the API and is therefore not refreshed into state or verified on import. See `deploymentConfig` Block.
-  late final pulumi.Output<InferenceComponentDeploymentConfig?> deploymentConfig;
+  late final pulumi.Output<InferenceComponentDeploymentConfig?>
+  deploymentConfig;
+
   /// ARN of the endpoint that hosts the inference component.
   late final pulumi.Output<String> endpointArn;
+
   /// Name of an existing endpoint where you host the inference component.
   late final pulumi.Output<String> endpointName;
+
   /// If the inference component status is `Failed`, the reason for the failure.
   late final pulumi.Output<String> failureReason;
+
   /// Time when the inference component was last updated.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Unique name to assign to the inference component.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Runtime settings for a model that is deployed with an inference component. See `runtimeConfig` Block.
   late final pulumi.Output<InferenceComponentRuntimeConfig?> runtimeConfig;
+
   /// Details about the resources to deploy with this inference component. Exactly one of `specification` or `specifications` must be configured. See `specification` and `specifications` Block.
   late final pulumi.Output<InferenceComponentSpecification?> specification;
+
   /// List of specification objects for the inference component, one per instance type. At least two blocks are required; configure `specification` instead to deploy to a single instance type. Exactly one of `specification` or `specifications` must be configured. See `specification` and `specifications` Block.
-  late final pulumi.Output<List<InferenceComponentSpecification>?> specifications;
+  late final pulumi.Output<List<InferenceComponentSpecification>?>
+  specifications;
+
   /// Status of the inference component (e.g., `InService`, `Creating`, `Updating`, `Failed`, `Deleting`).
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<InferenceComponentTimeouts?> timeouts;
+
   /// Name of an existing production variant where you host the inference component. Required for a standard inference component; must be omitted for an adapter inference component (one that sets `baseInferenceComponentName`).
   late final pulumi.Output<String> variantName;
 
@@ -832,27 +850,70 @@ class InferenceComponent extends pulumi.CustomResource {
     InferenceComponentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/inferenceComponent:InferenceComponent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/inferenceComponent:InferenceComponent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    deploymentConfig = registerOutput<InferenceComponentDeploymentConfig?>('deploymentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentDeploymentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentConfig = registerOutput<InferenceComponentDeploymentConfig?>(
+      'deploymentConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentDeploymentConfig.fromMap,
+      ),
+    );
     endpointArn = registerOutput<String>('endpointArn');
     endpointName = registerOutput<String>('endpointName');
     failureReason = registerOutput<String>('failureReason');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    runtimeConfig = registerOutput<InferenceComponentRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    specification = registerOutput<InferenceComponentSpecification?>('specification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    specifications = registerOutput<List<InferenceComponentSpecification>?>('specifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InferenceComponentSpecification>(guardedValue, (value) => InferenceComponentSpecification.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeConfig = registerOutput<InferenceComponentRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentRuntimeConfig.fromMap,
+      ),
+    );
+    specification = registerOutput<InferenceComponentSpecification?>(
+      'specification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentSpecification.fromMap,
+      ),
+    );
+    specifications = registerOutput<List<InferenceComponentSpecification>?>(
+      'specifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InferenceComponentSpecification.fromMap,
+        ),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<InferenceComponentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<InferenceComponentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InferenceComponentTimeouts.fromMap),
+    );
     variantName = registerOutput<String>('variantName');
   }
 
@@ -875,27 +936,70 @@ class InferenceComponent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/inferenceComponent:InferenceComponent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/inferenceComponent:InferenceComponent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    deploymentConfig = registerOutput<InferenceComponentDeploymentConfig?>('deploymentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentDeploymentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentConfig = registerOutput<InferenceComponentDeploymentConfig?>(
+      'deploymentConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentDeploymentConfig.fromMap,
+      ),
+    );
     endpointArn = registerOutput<String>('endpointArn');
     endpointName = registerOutput<String>('endpointName');
     failureReason = registerOutput<String>('failureReason');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    runtimeConfig = registerOutput<InferenceComponentRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    specification = registerOutput<InferenceComponentSpecification?>('specification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    specifications = registerOutput<List<InferenceComponentSpecification>?>('specifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InferenceComponentSpecification>(guardedValue, (value) => InferenceComponentSpecification.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeConfig = registerOutput<InferenceComponentRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentRuntimeConfig.fromMap,
+      ),
+    );
+    specification = registerOutput<InferenceComponentSpecification?>(
+      'specification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentSpecification.fromMap,
+      ),
+    );
+    specifications = registerOutput<List<InferenceComponentSpecification>?>(
+      'specifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InferenceComponentSpecification.fromMap,
+        ),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<InferenceComponentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<InferenceComponentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InferenceComponentTimeouts.fromMap),
+    );
     variantName = registerOutput<String>('variantName');
   }
 
@@ -910,20 +1014,63 @@ class InferenceComponent extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    deploymentConfig = registerOutput<InferenceComponentDeploymentConfig?>('deploymentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentDeploymentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentConfig = registerOutput<InferenceComponentDeploymentConfig?>(
+      'deploymentConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentDeploymentConfig.fromMap,
+      ),
+    );
     endpointArn = registerOutput<String>('endpointArn');
     endpointName = registerOutput<String>('endpointName');
     failureReason = registerOutput<String>('failureReason');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    runtimeConfig = registerOutput<InferenceComponentRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    specification = registerOutput<InferenceComponentSpecification?>('specification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    specifications = registerOutput<List<InferenceComponentSpecification>?>('specifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InferenceComponentSpecification>(guardedValue, (value) => InferenceComponentSpecification.fromMap((value as Map).cast<String, dynamic>())); });
+    runtimeConfig = registerOutput<InferenceComponentRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentRuntimeConfig.fromMap,
+      ),
+    );
+    specification = registerOutput<InferenceComponentSpecification?>(
+      'specification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InferenceComponentSpecification.fromMap,
+      ),
+    );
+    specifications = registerOutput<List<InferenceComponentSpecification>?>(
+      'specifications',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InferenceComponentSpecification.fromMap,
+        ),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<InferenceComponentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceComponentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<InferenceComponentTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InferenceComponentTimeouts.fromMap),
+    );
     variantName = registerOutput<String>('variantName');
   }
 }

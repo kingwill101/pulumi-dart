@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'proactive_engagement_args.dart';
 import 'proactive_engagement_emergency_contact.dart';
 import 'proactive_engagement_state.dart';
@@ -466,7 +467,9 @@ import 'proactive_engagement_state.dart';
 /// ```
 class ProactiveEngagement extends pulumi.CustomResource {
   /// One or more emergency contacts. You must provide at least one phone number in the emergency contact list. See `emergencyContacts`.
-  late final pulumi.Output<List<ProactiveEngagementEmergencyContact>> emergencyContacts;
+  late final pulumi.Output<List<ProactiveEngagementEmergencyContact>>
+  emergencyContacts;
+
   /// Boolean value indicating if Proactive Engagement should be enabled or not.
   late final pulumi.Output<bool> enabled;
 
@@ -479,12 +482,22 @@ class ProactiveEngagement extends pulumi.CustomResource {
     ProactiveEngagementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:shield/proactiveEngagement:ProactiveEngagement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    emergencyContacts = registerOutput<List<ProactiveEngagementEmergencyContact>>('emergencyContacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProactiveEngagementEmergencyContact>(guardedValue, (value) => ProactiveEngagementEmergencyContact.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:shield/proactiveEngagement:ProactiveEngagement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    emergencyContacts =
+        registerOutput<List<ProactiveEngagementEmergencyContact>>(
+          'emergencyContacts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ProactiveEngagementEmergencyContact.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool>('enabled');
   }
 
@@ -507,12 +520,22 @@ class ProactiveEngagement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:shield/proactiveEngagement:ProactiveEngagement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    emergencyContacts = registerOutput<List<ProactiveEngagementEmergencyContact>>('emergencyContacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProactiveEngagementEmergencyContact>(guardedValue, (value) => ProactiveEngagementEmergencyContact.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:shield/proactiveEngagement:ProactiveEngagement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    emergencyContacts =
+        registerOutput<List<ProactiveEngagementEmergencyContact>>(
+          'emergencyContacts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ProactiveEngagementEmergencyContact.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool>('enabled');
   }
 
@@ -525,7 +548,17 @@ class ProactiveEngagement extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    emergencyContacts = registerOutput<List<ProactiveEngagementEmergencyContact>>('emergencyContacts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProactiveEngagementEmergencyContact>(guardedValue, (value) => ProactiveEngagementEmergencyContact.fromMap((value as Map).cast<String, dynamic>())); });
+    emergencyContacts =
+        registerOutput<List<ProactiveEngagementEmergencyContact>>(
+          'emergencyContacts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ProactiveEngagementEmergencyContact.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool>('enabled');
   }
 }

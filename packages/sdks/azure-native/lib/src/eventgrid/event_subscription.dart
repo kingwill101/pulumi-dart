@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dead_letter_with_resource_identity_response.dart';
 import 'delivery_with_resource_identity_response.dart';
 import 'event_subscription_args.dart';
@@ -2408,36 +2409,53 @@ import 'system_data_response.dart';
 class EventSubscription extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
   /// Uses Azure Event Grid's identity to acquire the authentication tokens being used during delivery / dead-lettering.
-  late final pulumi.Output<StorageBlobDeadLetterDestinationResponse?> deadLetterDestination;
+  late final pulumi.Output<StorageBlobDeadLetterDestinationResponse?>
+  deadLetterDestination;
+
   /// The dead letter destination of the event subscription. Any event that cannot be delivered to its' destination is sent to the dead letter destination.
   /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
-  late final pulumi.Output<DeadLetterWithResourceIdentityResponse?> deadLetterWithResourceIdentity;
+  late final pulumi.Output<DeadLetterWithResourceIdentityResponse?>
+  deadLetterWithResourceIdentity;
+
   /// Information about the destination where events have to be delivered for the event subscription.
   /// Uses the managed identity setup on the parent resource (namely, topic or domain) to acquire the authentication tokens being used during delivery / dead-lettering.
-  late final pulumi.Output<DeliveryWithResourceIdentityResponse?> deliveryWithResourceIdentity;
+  late final pulumi.Output<DeliveryWithResourceIdentityResponse?>
+  deliveryWithResourceIdentity;
+
   /// Information about the destination where events have to be delivered for the event subscription.
   /// Uses Azure Event Grid's identity to acquire the authentication tokens being used during delivery / dead-lettering.
   late final pulumi.Output<dynamic> destination;
+
   /// The event delivery schema for the event subscription.
   late final pulumi.Output<String?> eventDeliverySchema;
+
   /// Expiration time of the event subscription.
   late final pulumi.Output<String?> expirationTimeUtc;
+
   /// Information about the filter for the event subscription.
   late final pulumi.Output<EventSubscriptionFilterResponse?> filter;
+
   /// List of user defined labels.
   late final pulumi.Output<List<String>?> labels;
+
   /// Name of the resource.
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the event subscription.
   late final pulumi.Output<String> provisioningState;
+
   /// The retry policy for events. This can be used to configure maximum number of delivery attempts and time to live for events.
   late final pulumi.Output<RetryPolicyResponse?> retryPolicy;
+
   /// The system metadata relating to the Event Grid resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Name of the topic of the event subscription.
   late final pulumi.Output<String> topic;
+
   /// Type of the resource.
   late final pulumi.Output<String> type;
 
@@ -2450,24 +2468,65 @@ class EventSubscription extends pulumi.CustomResource {
     EventSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:eventgrid:EventSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:eventgrid:EventSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    deadLetterDestination = registerOutput<StorageBlobDeadLetterDestinationResponse?>('deadLetterDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageBlobDeadLetterDestinationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterWithResourceIdentity = registerOutput<DeadLetterWithResourceIdentityResponse?>('deadLetterWithResourceIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeadLetterWithResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryWithResourceIdentity = registerOutput<DeliveryWithResourceIdentityResponse?>('deliveryWithResourceIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeliveryWithResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterDestination =
+        registerOutput<StorageBlobDeadLetterDestinationResponse?>(
+          'deadLetterDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StorageBlobDeadLetterDestinationResponse.fromMap,
+          ),
+        );
+    deadLetterWithResourceIdentity =
+        registerOutput<DeadLetterWithResourceIdentityResponse?>(
+          'deadLetterWithResourceIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeadLetterWithResourceIdentityResponse.fromMap,
+          ),
+        );
+    deliveryWithResourceIdentity =
+        registerOutput<DeliveryWithResourceIdentityResponse?>(
+          'deliveryWithResourceIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeliveryWithResourceIdentityResponse.fromMap,
+          ),
+        );
     destination = registerOutput<dynamic>('destination');
     eventDeliverySchema = registerOutput<String?>('eventDeliverySchema');
     expirationTimeUtc = registerOutput<String?>('expirationTimeUtc');
-    filter = registerOutput<EventSubscriptionFilterResponse?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSubscriptionFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    filter = registerOutput<EventSubscriptionFilterResponse?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSubscriptionFilterResponse.fromMap,
+      ),
+    );
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    retryPolicy = registerOutput<RetryPolicyResponse?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RetryPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<RetryPolicyResponse?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RetryPolicyResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     topic = registerOutput<String>('topic');
     type = registerOutput<String>('type');
   }
@@ -2482,18 +2541,59 @@ class EventSubscription extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    deadLetterDestination = registerOutput<StorageBlobDeadLetterDestinationResponse?>('deadLetterDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageBlobDeadLetterDestinationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterWithResourceIdentity = registerOutput<DeadLetterWithResourceIdentityResponse?>('deadLetterWithResourceIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeadLetterWithResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryWithResourceIdentity = registerOutput<DeliveryWithResourceIdentityResponse?>('deliveryWithResourceIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeliveryWithResourceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deadLetterDestination =
+        registerOutput<StorageBlobDeadLetterDestinationResponse?>(
+          'deadLetterDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StorageBlobDeadLetterDestinationResponse.fromMap,
+          ),
+        );
+    deadLetterWithResourceIdentity =
+        registerOutput<DeadLetterWithResourceIdentityResponse?>(
+          'deadLetterWithResourceIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeadLetterWithResourceIdentityResponse.fromMap,
+          ),
+        );
+    deliveryWithResourceIdentity =
+        registerOutput<DeliveryWithResourceIdentityResponse?>(
+          'deliveryWithResourceIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeliveryWithResourceIdentityResponse.fromMap,
+          ),
+        );
     destination = registerOutput<dynamic>('destination');
     eventDeliverySchema = registerOutput<String?>('eventDeliverySchema');
     expirationTimeUtc = registerOutput<String?>('expirationTimeUtc');
-    filter = registerOutput<EventSubscriptionFilterResponse?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventSubscriptionFilterResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    filter = registerOutput<EventSubscriptionFilterResponse?>(
+      'filter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventSubscriptionFilterResponse.fromMap,
+      ),
+    );
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    retryPolicy = registerOutput<RetryPolicyResponse?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RetryPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<RetryPolicyResponse?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RetryPolicyResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     topic = registerOutput<String>('topic');
     type = registerOutput<String>('type');
   }

@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainClusterConfigNodeOptionNodeConfig {
+class const GetDomainClusterConfigNodeOptionNodeConfig({
   /// Number of nodes of a particular node type in the cluster.
-  final pulumi.Input<int> count;
+  required final pulumi.Input<int> count,
+
   /// Enabled disabled toggle for off-peak update window
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Instance type of a particular node type in the cluster.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetDomainClusterConfigNodeOptionNodeConfig].
-  /// [count] Number of nodes of a particular node type in the cluster.
-  /// [enabled] Enabled disabled toggle for off-peak update window
-  /// [type] Instance type of a particular node type in the cluster.
-  const GetDomainClusterConfigNodeOptionNodeConfig({
-    required this.count,
-    required this.enabled,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'count': count,
-      'enabled': enabled,
-      'type': type,
-    };
+    return <String, dynamic>{'count': count, 'enabled': enabled, 'type': type};
   }
 
-  factory GetDomainClusterConfigNodeOptionNodeConfig.fromMap(Map<String, dynamic> map) {
-    return GetDomainClusterConfigNodeOptionNodeConfig(
-      count: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['count'])),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      count: pulumi.decodeInput(map['count'], pulumi.decodeInt),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

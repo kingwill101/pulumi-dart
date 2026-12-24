@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayPolicyRuleSettingsQuarantine {
+class const ZeroTrustGatewayPolicyRuleSettingsQuarantine({
   /// Specify the types of files to sandbox.
-  final pulumi.Input<List<String>?>? fileTypes;
-
-  /// Creates a new [ZeroTrustGatewayPolicyRuleSettingsQuarantine].
-  /// [fileTypes] Specify the types of files to sandbox.
-  const ZeroTrustGatewayPolicyRuleSettingsQuarantine({
-    this.fileTypes,
-  });
-
+  final pulumi.Input<List<String>?>? fileTypes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fileTypes': ?fileTypes,
-    };
+    return <String, dynamic>{'fileTypes': ?fileTypes};
   }
 
-  factory ZeroTrustGatewayPolicyRuleSettingsQuarantine.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPolicyRuleSettingsQuarantine(
-      fileTypes: (() { final guardedValue = map['fileTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileTypes: pulumi.decodeOptionalInput(
+        map['fileTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

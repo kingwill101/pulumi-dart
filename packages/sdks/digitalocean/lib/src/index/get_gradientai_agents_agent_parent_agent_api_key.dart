@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentsAgentParentAgentApiKey {
+class const GetGradientaiAgentsAgentParentAgentApiKey({
   /// API Key value
-  final pulumi.Input<String?>? apiKey;
-
-  /// Creates a new [GetGradientaiAgentsAgentParentAgentApiKey].
-  /// [apiKey] API Key value
-  const GetGradientaiAgentsAgentParentAgentApiKey({
-    this.apiKey,
-  });
-
+  final pulumi.Input<String?>? apiKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiKey': ?apiKey,
-    };
+    return <String, dynamic>{'apiKey': ?apiKey};
   }
 
-  factory GetGradientaiAgentsAgentParentAgentApiKey.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentsAgentParentAgentApiKey(
-      apiKey: (() { final guardedValue = map['apiKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeOptionalInput(map['apiKey'], pulumi.decodeString),
     );
   }
 }

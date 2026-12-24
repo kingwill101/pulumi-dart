@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitored_project_args.dart';
 import 'monitored_project_state.dart';
 
@@ -199,6 +200,7 @@ import 'monitored_project_state.dart';
 class MonitoredProject extends pulumi.CustomResource {
   /// Output only. The time when this `MonitoredProject` was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -206,8 +208,10 @@ class MonitoredProject extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Required. The resource name of the existing Metrics Scope that will monitor this project. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}
   late final pulumi.Output<String> metricsScope;
+
   /// Immutable. The resource name of the `MonitoredProject`. On input, the resource name includes the scoping project ID and monitored project ID. On output, it contains the equivalent project numbers. Example: `locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER}`
   late final pulumi.Output<String> name;
 
@@ -220,11 +224,11 @@ class MonitoredProject extends pulumi.CustomResource {
     MonitoredProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/monitoredProject:MonitoredProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:monitoring/monitoredProject:MonitoredProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     metricsScope = registerOutput<String>('metricsScope');
@@ -250,11 +254,11 @@ class MonitoredProject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/monitoredProject:MonitoredProject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:monitoring/monitoredProject:MonitoredProject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     metricsScope = registerOutput<String>('metricsScope');
@@ -273,6 +277,6 @@ class MonitoredProject extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     metricsScope = registerOutput<String>('metricsScope');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_namespace_args.dart';
 import 'get_namespace_authorization_rule_args.dart';
 import 'get_namespace_authorization_rule_result.dart';
@@ -167,11 +168,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getNamespace:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getNamespace:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Use this data source to access information about an existing ServiceBus Namespace Authorization Rule.
@@ -321,15 +324,18 @@ Future<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule(
   return GetNamespaceAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRuleOutput(
+pulumi.Output<GetNamespaceAuthorizationRuleResult>
+getNamespaceAuthorizationRuleOutput(
   GetNamespaceAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getNamespaceAuthorizationRule:getNamespaceAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAuthorizationRuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Service Bus Disaster Recovery Config.
@@ -466,7 +472,8 @@ pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule
 /// * `Microsoft.ServiceBus` - 2024-01-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_servicebus_get_namespace_disaster_recovery_config_get_namespace_disaster_recovery_config_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNamespaceDisasterRecoveryConfigResult> getNamespaceDisasterRecoveryConfig(
+Future<GetNamespaceDisasterRecoveryConfigResult>
+getNamespaceDisasterRecoveryConfig(
   GetNamespaceDisasterRecoveryConfigArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -479,15 +486,18 @@ Future<GetNamespaceDisasterRecoveryConfigResult> getNamespaceDisasterRecoveryCon
   return GetNamespaceDisasterRecoveryConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceDisasterRecoveryConfigResult> getNamespaceDisasterRecoveryConfigOutput(
+pulumi.Output<GetNamespaceDisasterRecoveryConfigResult>
+getNamespaceDisasterRecoveryConfigOutput(
   GetNamespaceDisasterRecoveryConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getNamespaceDisasterRecoveryConfig:getNamespaceDisasterRecoveryConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceDisasterRecoveryConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getNamespaceDisasterRecoveryConfig:getNamespaceDisasterRecoveryConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceDisasterRecoveryConfigResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Service Bus Queue.
@@ -641,11 +651,13 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getQueue:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getQueue:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }
 
 /// Use this data source to access information about an existing ServiceBus Queue Authorisation Rule within a ServiceBus Queue.
@@ -813,11 +825,13 @@ pulumi.Output<GetQueueAuthorizationRuleResult> getQueueAuthorizationRuleOutput(
   GetQueueAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getQueueAuthorizationRule:getQueueAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getQueueAuthorizationRule:getQueueAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueAuthorizationRuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing ServiceBus Subscription.
@@ -971,11 +985,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getSubscription:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getSubscription:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Service Bus Topic.
@@ -1129,11 +1145,13 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getTopic:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getTopic:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }
 
 /// Use this data source to access information about a ServiceBus Topic Authorization Rule within a ServiceBus Topic.
@@ -1301,9 +1319,11 @@ pulumi.Output<GetTopicAuthorizationRuleResult> getTopicAuthorizationRuleOutput(
   GetTopicAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:servicebus/getTopicAuthorizationRule:getTopicAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:servicebus/getTopicAuthorizationRule:getTopicAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicAuthorizationRuleResult.fromMap);
 }

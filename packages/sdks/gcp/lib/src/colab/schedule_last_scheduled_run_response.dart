@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduleLastScheduledRunResponse {
+class const ScheduleLastScheduledRunResponse({
   /// (Output)
   /// The response of the scheduled run.
-  final pulumi.Input<String?>? runResponse;
+  final pulumi.Input<String?>? runResponse,
+
   /// (Output)
   /// The scheduled run time based on the user-specified schedule.
-  final pulumi.Input<String?>? scheduledRunTime;
-
-  /// Creates a new [ScheduleLastScheduledRunResponse].
-  /// [runResponse] (Output)
-  /// [scheduledRunTime] (Output)
-  const ScheduleLastScheduledRunResponse({
-    this.runResponse,
-    this.scheduledRunTime,
-  });
-
+  final pulumi.Input<String?>? scheduledRunTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'runResponse': ?runResponse,
@@ -25,10 +18,16 @@ class ScheduleLastScheduledRunResponse {
     };
   }
 
-  factory ScheduleLastScheduledRunResponse.fromMap(Map<String, dynamic> map) {
-    return ScheduleLastScheduledRunResponse(
-      runResponse: (() { final guardedValue = map['runResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduledRunTime: (() { final guardedValue = map['scheduledRunTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      runResponse: pulumi.decodeOptionalInput(
+        map['runResponse'],
+        pulumi.decodeString,
+      ),
+      scheduledRunTime: pulumi.decodeOptionalInput(
+        map['scheduledRunTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

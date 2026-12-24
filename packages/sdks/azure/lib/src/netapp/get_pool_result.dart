@@ -1,50 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPool.
-class GetPoolResult {
-  final String? accountName;
+class const GetPoolResult({
+  final String? accountName,
+
   /// Whether the NetApp Pool can hold cool access enabled volumes.
-  final bool? coolAccessEnabled;
+  final bool? coolAccessEnabled,
+
   /// The custom throughput for the pool in MiB/s.
-  final int? customThroughputMibps;
+  final int? customThroughputMibps,
+
   /// The encryption type of the pool.
-  final String? encryptionType;
+  final String? encryptionType,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Azure Region where the NetApp Pool exists.
-  final String? location;
-  final String? name;
-  final String? resourceGroupName;
+  final String? location,
+  final String? name,
+  final String? resourceGroupName,
+
   /// The service level of the file system.
-  final String? serviceLevel;
+  final String? serviceLevel,
+
   /// Provisioned size of the pool in TB.
-  final int? sizeInTb;
-
-  /// Creates a new [GetPoolResult].
-  /// [accountName] Optional.
-  /// [coolAccessEnabled] Whether the NetApp Pool can hold cool access enabled volumes.
-  /// [customThroughputMibps] The custom throughput for the pool in MiB/s.
-  /// [encryptionType] The encryption type of the pool.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The Azure Region where the NetApp Pool exists.
-  /// [name] Optional.
-  /// [resourceGroupName] Optional.
-  /// [serviceLevel] The service level of the file system.
-  /// [sizeInTb] Provisioned size of the pool in TB.
-  const GetPoolResult({
-    this.accountName,
-    this.coolAccessEnabled,
-    this.customThroughputMibps,
-    this.encryptionType,
-    this.id,
-    this.location,
-    this.name,
-    this.resourceGroupName,
-    this.serviceLevel,
-    this.sizeInTb,
-  });
-
+  final int? sizeInTb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': ?accountName,
@@ -60,18 +44,36 @@ class GetPoolResult {
     };
   }
 
-  factory GetPoolResult.fromMap(Map<String, dynamic> map) {
-    return GetPoolResult(
-      accountName: (() { final guardedValue = map['accountName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      coolAccessEnabled: (() { final guardedValue = map['coolAccessEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      customThroughputMibps: (() { final guardedValue = map['customThroughputMibps']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      encryptionType: (() { final guardedValue = map['encryptionType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceLevel: (() { final guardedValue = map['serviceLevel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sizeInTb: (() { final guardedValue = map['sizeInTb']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeOptional(
+        map['accountName'],
+        pulumi.decodeString,
+      ),
+      coolAccessEnabled: pulumi.decodeOptional(
+        map['coolAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      customThroughputMibps: pulumi.decodeOptional(
+        map['customThroughputMibps'],
+        pulumi.decodeInt,
+      ),
+      encryptionType: pulumi.decodeOptional(
+        map['encryptionType'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceLevel: pulumi.decodeOptional(
+        map['serviceLevel'],
+        pulumi.decodeString,
+      ),
+      sizeInTb: pulumi.decodeOptional(map['sizeInTb'], pulumi.decodeInt),
     );
   }
 }

@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CPU overcommit.
-enum NodeTemplateCpuOvercommitTypeComputeV1 implements pulumi.PulumiEnum<String> {
+enum NodeTemplateCpuOvercommitTypeComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   cpuOvercommitTypeUnspecified("CPU_OVERCOMMIT_TYPE_UNSPECIFIED"),
   enabled("ENABLED"),
   none("NONE");
 
-  const NodeTemplateCpuOvercommitTypeComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeTemplateCpuOvercommitTypeComputeV1 fromValue(String value) {
-    for (final item in NodeTemplateCpuOvercommitTypeComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeTemplateCpuOvercommitTypeComputeV1 value: $value');
-  }
+  static NodeTemplateCpuOvercommitTypeComputeV1 fromValue(String value) =>
+      switch (value) {
+        "CPU_OVERCOMMIT_TYPE_UNSPECIFIED" => .cpuOvercommitTypeUnspecified,
+        "ENABLED" => .enabled,
+        "NONE" => .none,
+        _ => throw ArgumentError(
+          'Unknown NodeTemplateCpuOvercommitTypeComputeV1 value: $value',
+        ),
+      };
 }

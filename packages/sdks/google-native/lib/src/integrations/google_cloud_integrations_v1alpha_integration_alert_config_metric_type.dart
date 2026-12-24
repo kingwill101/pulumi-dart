@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of metric.
-enum GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   metricTypeUnspecified("METRIC_TYPE_UNSPECIFIED"),
   eventErrorRate("EVENT_ERROR_RATE"),
   eventWarningRate("EVENT_WARNING_RATE"),
@@ -14,16 +16,21 @@ enum GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType implements p
   taskAverageDuration("TASK_AVERAGE_DURATION"),
   taskPercentileDuration("TASK_PERCENTILE_DURATION");
 
-  const GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType fromValue(String value) {
-    for (final item in GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType value: $value');
-  }
+  static GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType
+  fromValue(String value) => switch (value) {
+    "METRIC_TYPE_UNSPECIFIED" => .metricTypeUnspecified,
+    "EVENT_ERROR_RATE" => .eventErrorRate,
+    "EVENT_WARNING_RATE" => .eventWarningRate,
+    "TASK_ERROR_RATE" => .taskErrorRate,
+    "TASK_WARNING_RATE" => .taskWarningRate,
+    "TASK_RATE" => .taskRate,
+    "EVENT_RATE" => .eventRate,
+    "EVENT_AVERAGE_DURATION" => .eventAverageDuration,
+    "EVENT_PERCENTILE_DURATION" => .eventPercentileDuration,
+    "TASK_AVERAGE_DURATION" => .taskAverageDuration,
+    "TASK_PERCENTILE_DURATION" => .taskPercentileDuration,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudIntegrationsV1alphaIntegrationAlertConfigMetricType value: $value',
+    ),
+  };
 }

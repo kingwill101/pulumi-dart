@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listIssueAlerts.
 /// {@endtemplate}
 /// {@macro pulumi_alertsmanagement_list_issue_alerts_args_doc}
-class ListIssueAlertsArgs {
+class const ListIssueAlertsArgs({
   /// The filter to apply on the operation. For example, to filter by relevance, use "$filter=relevance eq 'Relevant'"
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The name of the IssueResource
-  final pulumi.Input<String> issueName;
+  required final pulumi.Input<String> issueName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [ListIssueAlertsArgs].
-  /// [filter] The filter to apply on the operation. For example, to filter by relevance, use "$filter=relevance eq 'Relevant'"
-  /// [issueName] The name of the IssueResource
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const ListIssueAlertsArgs({
-    this.filter,
-    required this.issueName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -32,11 +24,11 @@ class ListIssueAlertsArgs {
     };
   }
 
-  factory ListIssueAlertsArgs.fromMap(Map<String, dynamic> map) {
-    return ListIssueAlertsArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      issueName: pulumi.Input.fromValue(map['issueName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      issueName: pulumi.decodeInput(map['issueName'], pulumi.decodeString),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

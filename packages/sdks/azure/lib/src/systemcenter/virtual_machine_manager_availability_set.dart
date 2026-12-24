@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_manager_availability_set_args.dart';
 import 'virtual_machine_manager_availability_set_state.dart';
 
@@ -271,14 +272,19 @@ import 'virtual_machine_manager_availability_set_state.dart';
 class VirtualMachineManagerAvailabilitySet extends pulumi.CustomResource {
   /// The ID of the Custom Location for the System Center Virtual Machine Manager Availability Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> customLocationId;
+
   /// The Azure Region where the System Center Virtual Machine Manager Availability Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the System Center Virtual Machine Manager Availability Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the System Center Virtual Machine Availability Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The ID of the System Center Virtual Machine Manager Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> systemCenterVirtualMachineManagerServerId;
+
   /// A mapping of tags which should be assigned to the System Center Virtual Machine Manager Availability Set.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -291,17 +297,25 @@ class VirtualMachineManagerAvailabilitySet extends pulumi.CustomResource {
     VirtualMachineManagerAvailabilitySetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:systemcenter/virtualMachineManagerAvailabilitySet:VirtualMachineManagerAvailabilitySet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:systemcenter/virtualMachineManagerAvailabilitySet:VirtualMachineManagerAvailabilitySet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    systemCenterVirtualMachineManagerServerId = registerOutput<String>('systemCenterVirtualMachineManagerServerId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemCenterVirtualMachineManagerServerId = registerOutput<String>(
+      'systemCenterVirtualMachineManagerServerId',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [VirtualMachineManagerAvailabilitySet] resource's state with the given [name] and [id].
@@ -323,17 +337,25 @@ class VirtualMachineManagerAvailabilitySet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:systemcenter/virtualMachineManagerAvailabilitySet:VirtualMachineManagerAvailabilitySet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:systemcenter/virtualMachineManagerAvailabilitySet:VirtualMachineManagerAvailabilitySet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    systemCenterVirtualMachineManagerServerId = registerOutput<String>('systemCenterVirtualMachineManagerServerId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemCenterVirtualMachineManagerServerId = registerOutput<String>(
+      'systemCenterVirtualMachineManagerServerId',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VirtualMachineManagerAvailabilitySet] resource.
@@ -347,9 +369,17 @@ class VirtualMachineManagerAvailabilitySet extends pulumi.CustomResource {
       ) {
     customLocationId = registerOutput<String>('customLocationId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    systemCenterVirtualMachineManagerServerId = registerOutput<String>('systemCenterVirtualMachineManagerServerId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemCenterVirtualMachineManagerServerId = registerOutput<String>(
+      'systemCenterVirtualMachineManagerServerId',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExadbVmClusterIdentityConnector {
+class const ExadbVmClusterIdentityConnector({
   /// (Output)
   /// The connection state of the identity connector.
   /// Possible values:
@@ -11,19 +11,12 @@ class ExadbVmClusterIdentityConnector {
   /// PARTIALLY_CONNECTED
   /// DISCONNECTED
   /// UNKNOWN
-  final pulumi.Input<String?>? connectionState;
+  final pulumi.Input<String?>? connectionState,
+
   /// (Output)
   /// A google managed service account on which customers can grant roles to access resources in the customer project.
-  final pulumi.Input<String?>? serviceAgentEmail;
-
-  /// Creates a new [ExadbVmClusterIdentityConnector].
-  /// [connectionState] (Output)
-  /// [serviceAgentEmail] (Output)
-  const ExadbVmClusterIdentityConnector({
-    this.connectionState,
-    this.serviceAgentEmail,
-  });
-
+  final pulumi.Input<String?>? serviceAgentEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionState': ?connectionState,
@@ -31,10 +24,16 @@ class ExadbVmClusterIdentityConnector {
     };
   }
 
-  factory ExadbVmClusterIdentityConnector.fromMap(Map<String, dynamic> map) {
-    return ExadbVmClusterIdentityConnector(
-      connectionState: (() { final guardedValue = map['connectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAgentEmail: (() { final guardedValue = map['serviceAgentEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionState: pulumi.decodeOptionalInput(
+        map['connectionState'],
+        pulumi.decodeString,
+      ),
+      serviceAgentEmail: pulumi.decodeOptionalInput(
+        map['serviceAgentEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

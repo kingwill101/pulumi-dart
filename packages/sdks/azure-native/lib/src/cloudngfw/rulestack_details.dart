@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Associated rulestack details
-class RulestackDetails {
+class const RulestackDetails({
   /// Rulestack location
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Resource Id
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Associated rulestack Id
-  final pulumi.Input<String?>? rulestackId;
-
-  /// Creates a new [RulestackDetails].
-  /// [location] Rulestack location
-  /// [resourceId] Resource Id
-  /// [rulestackId] Associated rulestack Id
-  const RulestackDetails({
-    this.location,
-    this.resourceId,
-    this.rulestackId,
-  });
-
+  final pulumi.Input<String?>? rulestackId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -29,11 +21,20 @@ class RulestackDetails {
     };
   }
 
-  factory RulestackDetails.fromMap(Map<String, dynamic> map) {
-    return RulestackDetails(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rulestackId: (() { final guardedValue = map['rulestackId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      rulestackId: pulumi.decodeOptionalInput(
+        map['rulestackId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

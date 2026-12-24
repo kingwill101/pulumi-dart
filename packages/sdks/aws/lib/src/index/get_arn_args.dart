@@ -6,30 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getArn.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_arn_get_arn_args_doc}
-class GetArnArgs {
+class const GetArnArgs({
   /// ARN to parse.
-  final pulumi.Input<String> arn;
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [GetArnArgs].
-  /// [arn] ARN to parse.
-  /// [id] Optional.
-  const GetArnArgs({
-    required this.arn,
-    this.id,
-  });
-
+  required final pulumi.Input<String> arn,
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'id': ?id,
-    };
+    return <String, dynamic>{'arn': arn, 'id': ?id};
   }
 
-  factory GetArnArgs.fromMap(Map<String, dynamic> map) {
-    return GetArnArgs(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_s3_table_integration_source_args.dart';
 import 'log_s3_table_integration_source_data_source.dart';
 import 'log_s3_table_integration_source_state.dart';
@@ -388,8 +389,10 @@ import 'log_s3_table_integration_source_timeouts.dart';
 class LogS3TableIntegrationSource extends pulumi.CustomResource {
   /// Data source to associate with the S3 Table Integration. See `dataSource` Block below.
   late final pulumi.Output<LogS3TableIntegrationSourceDataSource> dataSource;
+
   /// ARN of the `aws.observabilityadmin.S3TableIntegration` to associate the data source with.
   late final pulumi.Output<String> integrationArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<LogS3TableIntegrationSourceTimeouts?> timeouts;
@@ -403,15 +406,27 @@ class LogS3TableIntegrationSource extends pulumi.CustomResource {
     LogS3TableIntegrationSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logS3TableIntegrationSource:LogS3TableIntegrationSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    dataSource = registerOutput<LogS3TableIntegrationSourceDataSource>('dataSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogS3TableIntegrationSourceDataSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cloudwatch/logS3TableIntegrationSource:LogS3TableIntegrationSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    dataSource = registerOutput<LogS3TableIntegrationSourceDataSource>(
+      'dataSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogS3TableIntegrationSourceDataSource.fromMap,
+      ),
+    );
     integrationArn = registerOutput<String>('integrationArn');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<LogS3TableIntegrationSourceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogS3TableIntegrationSourceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<LogS3TableIntegrationSourceTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogS3TableIntegrationSourceTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [LogS3TableIntegrationSource] resource's state with the given [name] and [id].
@@ -433,15 +448,27 @@ class LogS3TableIntegrationSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logS3TableIntegrationSource:LogS3TableIntegrationSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dataSource = registerOutput<LogS3TableIntegrationSourceDataSource>('dataSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogS3TableIntegrationSourceDataSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cloudwatch/logS3TableIntegrationSource:LogS3TableIntegrationSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dataSource = registerOutput<LogS3TableIntegrationSourceDataSource>(
+      'dataSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogS3TableIntegrationSourceDataSource.fromMap,
+      ),
+    );
     integrationArn = registerOutput<String>('integrationArn');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<LogS3TableIntegrationSourceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogS3TableIntegrationSourceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<LogS3TableIntegrationSourceTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogS3TableIntegrationSourceTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LogS3TableIntegrationSource] resource.
@@ -453,9 +480,21 @@ class LogS3TableIntegrationSource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dataSource = registerOutput<LogS3TableIntegrationSourceDataSource>('dataSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogS3TableIntegrationSourceDataSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSource = registerOutput<LogS3TableIntegrationSourceDataSource>(
+      'dataSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogS3TableIntegrationSourceDataSource.fromMap,
+      ),
+    );
     integrationArn = registerOutput<String>('integrationArn');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<LogS3TableIntegrationSourceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogS3TableIntegrationSourceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<LogS3TableIntegrationSourceTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogS3TableIntegrationSourceTimeouts.fromMap,
+      ),
+    );
   }
 }

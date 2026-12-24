@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNamedLocation.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_named_location_get_named_location_args_doc}
-class GetNamedLocationArgs {
+class const GetNamedLocationArgs({
   /// Specifies the display named of the named location to look up.
-  final pulumi.Input<String> displayName;
-
-  /// Creates a new [GetNamedLocationArgs].
-  /// [displayName] Specifies the display named of the named location to look up.
-  const GetNamedLocationArgs({
-    required this.displayName,
-  });
-
+  required final pulumi.Input<String> displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': displayName,
-    };
+    return <String, dynamic>{'displayName': displayName};
   }
 
-  factory GetNamedLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetNamedLocationArgs(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostPool.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_get_host_pool_args_doc}
-class GetHostPoolArgs {
+class const GetHostPoolArgs({
   /// The name of the host pool within the specified resource group
-  final pulumi.Input<String> hostPoolName;
+  required final pulumi.Input<String> hostPoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHostPoolArgs].
-  /// [hostPoolName] The name of the host pool within the specified resource group
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetHostPoolArgs({
-    required this.hostPoolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostPoolName': hostPoolName,
@@ -27,10 +20,16 @@ class GetHostPoolArgs {
     };
   }
 
-  factory GetHostPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostPoolArgs(
-      hostPoolName: pulumi.Input.fromValue(map['hostPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostPoolName: pulumi.decodeInput(
+        map['hostPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

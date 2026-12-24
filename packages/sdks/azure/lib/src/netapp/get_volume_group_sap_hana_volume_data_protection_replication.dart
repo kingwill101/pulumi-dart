@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVolumeGroupSapHanaVolumeDataProtectionReplication {
+class const GetVolumeGroupSapHanaVolumeDataProtectionReplication({
   /// The endpoint type.
-  final pulumi.Input<String> endpointType;
+  required final pulumi.Input<String> endpointType,
+
   /// Location of the primary volume.
-  final pulumi.Input<String> remoteVolumeLocation;
+  required final pulumi.Input<String> remoteVolumeLocation,
+
   /// Resource ID of the primary volume.
-  final pulumi.Input<String> remoteVolumeResourceId;
+  required final pulumi.Input<String> remoteVolumeResourceId,
+
   /// Replication frequency.
-  final pulumi.Input<String> replicationFrequency;
-
-  /// Creates a new [GetVolumeGroupSapHanaVolumeDataProtectionReplication].
-  /// [endpointType] The endpoint type.
-  /// [remoteVolumeLocation] Location of the primary volume.
-  /// [remoteVolumeResourceId] Resource ID of the primary volume.
-  /// [replicationFrequency] Replication frequency.
-  const GetVolumeGroupSapHanaVolumeDataProtectionReplication({
-    required this.endpointType,
-    required this.remoteVolumeLocation,
-    required this.remoteVolumeResourceId,
-    required this.replicationFrequency,
-  });
-
+  required final pulumi.Input<String> replicationFrequency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointType': endpointType,
@@ -33,12 +24,24 @@ class GetVolumeGroupSapHanaVolumeDataProtectionReplication {
     };
   }
 
-  factory GetVolumeGroupSapHanaVolumeDataProtectionReplication.fromMap(Map<String, dynamic> map) {
-    return GetVolumeGroupSapHanaVolumeDataProtectionReplication(
-      endpointType: pulumi.Input.fromValue(map['endpointType'] as String),
-      remoteVolumeLocation: pulumi.Input.fromValue(map['remoteVolumeLocation'] as String),
-      remoteVolumeResourceId: pulumi.Input.fromValue(map['remoteVolumeResourceId'] as String),
-      replicationFrequency: pulumi.Input.fromValue(map['replicationFrequency'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointType: pulumi.decodeInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      remoteVolumeLocation: pulumi.decodeInput(
+        map['remoteVolumeLocation'],
+        pulumi.decodeString,
+      ),
+      remoteVolumeResourceId: pulumi.decodeInput(
+        map['remoteVolumeResourceId'],
+        pulumi.decodeString,
+      ),
+      replicationFrequency: pulumi.decodeInput(
+        map['replicationFrequency'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

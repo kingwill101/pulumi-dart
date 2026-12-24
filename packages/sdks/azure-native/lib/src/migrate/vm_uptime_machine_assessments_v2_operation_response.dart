@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details on the total up-time for the VM.
-class VmUptimeMachineAssessmentsV2OperationResponse {
+class const VmUptimeMachineAssessmentsV2OperationResponse({
   /// Number of days in a month for VM uptime.
-  final pulumi.Input<int?>? daysPerMonth;
+  final pulumi.Input<int?>? daysPerMonth,
+
   /// Number of hours per day for VM uptime.
-  final pulumi.Input<int?>? hoursPerDay;
-
-  /// Creates a new [VmUptimeMachineAssessmentsV2OperationResponse].
-  /// [daysPerMonth] Number of days in a month for VM uptime.
-  /// [hoursPerDay] Number of hours per day for VM uptime.
-  const VmUptimeMachineAssessmentsV2OperationResponse({
-    this.daysPerMonth,
-    this.hoursPerDay,
-  });
-
+  final pulumi.Input<int?>? hoursPerDay,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysPerMonth': ?daysPerMonth,
@@ -24,10 +17,16 @@ class VmUptimeMachineAssessmentsV2OperationResponse {
     };
   }
 
-  factory VmUptimeMachineAssessmentsV2OperationResponse.fromMap(Map<String, dynamic> map) {
-    return VmUptimeMachineAssessmentsV2OperationResponse(
-      daysPerMonth: (() { final guardedValue = map['daysPerMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      hoursPerDay: (() { final guardedValue = map['hoursPerDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysPerMonth: pulumi.decodeOptionalInput(
+        map['daysPerMonth'],
+        pulumi.decodeInt,
+      ),
+      hoursPerDay: pulumi.decodeOptionalInput(
+        map['hoursPerDay'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

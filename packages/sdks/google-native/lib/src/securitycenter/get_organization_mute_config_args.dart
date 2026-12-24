@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationMuteConfig.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_get_organization_mute_config_args_doc}
-class GetOrganizationMuteConfigArgs {
-  final pulumi.Input<String> muteConfigId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationMuteConfigArgs].
-  /// [muteConfigId] Required.
-  /// [organizationId] Required.
-  const GetOrganizationMuteConfigArgs({
-    required this.muteConfigId,
-    required this.organizationId,
-  });
-
+class const GetOrganizationMuteConfigArgs({
+  required final pulumi.Input<String> muteConfigId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'muteConfigId': muteConfigId,
@@ -25,10 +17,16 @@ class GetOrganizationMuteConfigArgs {
     };
   }
 
-  factory GetOrganizationMuteConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationMuteConfigArgs(
-      muteConfigId: pulumi.Input.fromValue(map['muteConfigId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      muteConfigId: pulumi.decodeInput(
+        map['muteConfigId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketLogging {
+class const BucketLogging({
   /// Name of the bucket that will receive the log objects.
-  final pulumi.Input<String> targetBucket;
+  required final pulumi.Input<String> targetBucket,
+
   /// To specify a key prefix for log objects.
-  final pulumi.Input<String?>? targetPrefix;
-
-  /// Creates a new [BucketLogging].
-  /// [targetBucket] Name of the bucket that will receive the log objects.
-  /// [targetPrefix] To specify a key prefix for log objects.
-  const BucketLogging({
-    required this.targetBucket,
-    this.targetPrefix,
-  });
-
+  final pulumi.Input<String?>? targetPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetBucket': targetBucket,
@@ -23,10 +16,16 @@ class BucketLogging {
     };
   }
 
-  factory BucketLogging.fromMap(Map<String, dynamic> map) {
-    return BucketLogging(
-      targetBucket: pulumi.Input.fromValue(map['targetBucket'] as String),
-      targetPrefix: (() { final guardedValue = map['targetPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetBucket: pulumi.decodeInput(
+        map['targetBucket'],
+        pulumi.decodeString,
+      ),
+      targetPrefix: pulumi.decodeOptionalInput(
+        map['targetPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

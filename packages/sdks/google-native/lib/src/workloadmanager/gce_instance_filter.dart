@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message describing compute engine instance filter
-class GceInstanceFilter {
+class const GceInstanceFilter({
   /// Service account of compute engine
-  final pulumi.Input<List<String>?>? serviceAccounts;
-
-  /// Creates a new [GceInstanceFilter].
-  /// [serviceAccounts] Service account of compute engine
-  const GceInstanceFilter({
-    this.serviceAccounts,
-  });
-
+  final pulumi.Input<List<String>?>? serviceAccounts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceAccounts': ?serviceAccounts,
-    };
+    return <String, dynamic>{'serviceAccounts': ?serviceAccounts};
   }
 
-  factory GceInstanceFilter.fromMap(Map<String, dynamic> map) {
-    return GceInstanceFilter(
-      serviceAccounts: (() { final guardedValue = map['serviceAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAccounts: pulumi.decodeOptionalInput(
+        map['serviceAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

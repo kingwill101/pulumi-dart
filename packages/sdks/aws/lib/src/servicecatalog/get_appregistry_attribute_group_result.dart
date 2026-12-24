@@ -1,37 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAppregistryAttributeGroup.
-class GetAppregistryAttributeGroupResult {
-  final String? arn;
+class const GetAppregistryAttributeGroupResult({
+  final String? arn,
+
   /// A JSON string of nested key-value pairs that represents the attributes of the group.
-  final String? attributes;
+  final String? attributes,
+
   /// Description of the Attribute Group.
-  final String? description;
-  final String? id;
-  final String? name;
-  final String? region;
+  final String? description,
+  final String? id,
+  final String? name,
+  final String? region,
+
   /// A map of tags assigned to the Attribute Group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetAppregistryAttributeGroupResult].
-  /// [arn] Optional.
-  /// [attributes] A JSON string of nested key-value pairs that represents the attributes of the group.
-  /// [description] Description of the Attribute Group.
-  /// [id] Optional.
-  /// [name] Optional.
-  /// [region] Optional.
-  /// [tags] A map of tags assigned to the Attribute Group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const GetAppregistryAttributeGroupResult({
-    this.arn,
-    this.attributes,
-    this.description,
-    this.id,
-    this.name,
-    this.region,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -44,15 +30,21 @@ class GetAppregistryAttributeGroupResult {
     };
   }
 
-  factory GetAppregistryAttributeGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetAppregistryAttributeGroupResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      attributes: pulumi.decodeOptional(map['attributes'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

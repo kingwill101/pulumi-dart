@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'example_args.dart';
 import 'example_message.dart';
 import 'example_state.dart';
@@ -1439,8 +1440,10 @@ import 'example_state.dart';
 class Example extends pulumi.CustomResource {
   /// Resource ID segment making up resource `name`, defining the app the example belongs to. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> app;
+
   /// Timestamp when the example was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1448,36 +1451,47 @@ class Example extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable description of the example.
   late final pulumi.Output<String?> description;
+
   /// Display name of the example.
   late final pulumi.Output<String> displayName;
+
   /// The agent that initially handles the conversation. If not specified, the
   /// example represents a conversation that is handled by the root agent.
   /// Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}`
   late final pulumi.Output<String?> entryAgent;
+
   /// Etag used to ensure the object hasn't changed during a read-modify-write
   /// operation. If the etag is empty, the update will overwrite any concurrent
   /// changes.
   late final pulumi.Output<String> etag;
+
   /// The ID to use for the example, which will become the final component of
   /// the example's resource name. In Terraform, this field is required.
   late final pulumi.Output<String> exampleId;
+
   /// The example may become invalid if referencing resources are deleted.
   /// Invalid examples will not be used as few-shot examples.
   late final pulumi.Output<bool> invalid;
+
   /// Resource ID segment making up resource `name`, defining what region the parent app is in. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The collection of messages that make up the conversation.
   /// Structure is documented below.
   late final pulumi.Output<List<ExampleMessage>?> messages;
+
   /// Identifier. The unique identifier of the example.
   /// Format:
   /// `projects/{project}/locations/{location}/apps/{app}/examples/{example}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Timestamp when the example was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1490,11 +1504,11 @@ class Example extends pulumi.CustomResource {
     ExampleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/example:Example',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:ces/example:Example',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     app = registerOutput<String>('app');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1505,7 +1519,13 @@ class Example extends pulumi.CustomResource {
     exampleId = registerOutput<String>('exampleId');
     invalid = registerOutput<bool>('invalid');
     location = registerOutput<String>('location');
-    messages = registerOutput<List<ExampleMessage>?>('messages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExampleMessage>(guardedValue, (value) => ExampleMessage.fromMap((value as Map).cast<String, dynamic>())); });
+    messages = registerOutput<List<ExampleMessage>?>(
+      'messages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ExampleMessage.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
@@ -1530,11 +1550,11 @@ class Example extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/example:Example',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/example:Example',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     app = registerOutput<String>('app');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1545,7 +1565,13 @@ class Example extends pulumi.CustomResource {
     exampleId = registerOutput<String>('exampleId');
     invalid = registerOutput<bool>('invalid');
     location = registerOutput<String>('location');
-    messages = registerOutput<List<ExampleMessage>?>('messages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExampleMessage>(guardedValue, (value) => ExampleMessage.fromMap((value as Map).cast<String, dynamic>())); });
+    messages = registerOutput<List<ExampleMessage>?>(
+      'messages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ExampleMessage.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
@@ -1570,8 +1596,14 @@ class Example extends pulumi.CustomResource {
     exampleId = registerOutput<String>('exampleId');
     invalid = registerOutput<bool>('invalid');
     location = registerOutput<String>('location');
-    messages = registerOutput<List<ExampleMessage>?>('messages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExampleMessage>(guardedValue, (value) => ExampleMessage.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    messages = registerOutput<List<ExampleMessage>?>(
+      'messages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ExampleMessage.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

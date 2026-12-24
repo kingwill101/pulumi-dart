@@ -1,18 +1,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scheduled_scan_settings_args.dart';
 
 /// Updates the scheduled scan configuration for an Insights account, such as scan frequency and schedule.
 class ScheduledScanSettings extends pulumi.CustomResource {
   /// The batch size for processing resources during the scan.
   late final pulumi.Output<int?> batchSize;
+
   /// The concurrency level for list operations during the scan.
   late final pulumi.Output<int?> listConcurrency;
+
   /// Whether the scheduled scan is paused.
   late final pulumi.Output<bool> paused;
+
   /// The concurrency level for read operations during the scan.
   late final pulumi.Output<int?> readConcurrency;
+
   /// The timeout duration for read operations, as a Go duration string (e.g., '30s', '5m').
   late final pulumi.Output<String?> readTimeout;
+
   /// The cron expression defining the scan schedule.
   late final pulumi.Output<String> scheduleCron;
 
@@ -25,11 +31,11 @@ class ScheduledScanSettings extends pulumi.CustomResource {
     ScheduledScanSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/insights:ScheduledScanSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:api/insights:ScheduledScanSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     batchSize = registerOutput<int?>('batchSize');
     listConcurrency = registerOutput<int?>('listConcurrency');
     paused = registerOutput<bool>('paused');

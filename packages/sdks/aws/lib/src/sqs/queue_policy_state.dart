@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering QueuePolicy resources.
-class QueuePolicyState {
+class const QueuePolicyState({
   /// JSON policy for the SQS queue. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide. Ensure that `Version = "2012-10-17"` is set in the policy or AWS may hang in creating the queue.
-  final pulumi.Input<dynamic>? policy;
+  final pulumi.Input<dynamic>? policy,
+
   /// URL of the SQS Queue to which to attach the policy.
-  final pulumi.Input<String?>? queueUrl;
+  final pulumi.Input<String?>? queueUrl,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [QueuePolicyState].
-  /// [policy] JSON policy for the SQS queue. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide. Ensure that `Version = "2012-10-17"` is set in the policy or AWS may hang in creating the queue.
-  /// [queueUrl] URL of the SQS Queue to which to attach the policy.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const QueuePolicyState({
-    this.policy,
-    this.queueUrl,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,
@@ -29,11 +21,14 @@ class QueuePolicyState {
     };
   }
 
-  factory QueuePolicyState.fromMap(Map<String, dynamic> map) {
-    return QueuePolicyState(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      queueUrl: (() { final guardedValue = map['queueUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], (value) => value),
+      queueUrl: pulumi.decodeOptionalInput(
+        map['queueUrl'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

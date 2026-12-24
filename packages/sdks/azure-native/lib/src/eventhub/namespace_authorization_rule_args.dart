@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NamespaceAuthorizationRule.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_namespace_authorization_rule_args_doc}
-class NamespaceAuthorizationRuleArgs {
+class const NamespaceAuthorizationRuleArgs({
   /// The authorization rule name.
-  final pulumi.Input<String?>? authorizationRuleName;
+  final pulumi.Input<String?>? authorizationRuleName,
+
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The rights associated with the rule.
-  final pulumi.Input<List<dynamic>> rights;
-
-  /// Creates a new [NamespaceAuthorizationRuleArgs].
-  /// [authorizationRuleName] The authorization rule name.
-  /// [namespaceName] The Namespace name
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  /// [rights] The rights associated with the rule.
-  const NamespaceAuthorizationRuleArgs({
-    this.authorizationRuleName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-    required this.rights,
-  });
-
+  required final pulumi.Input<List<dynamic>> rights,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationRuleName': ?authorizationRuleName,
@@ -37,12 +28,24 @@ class NamespaceAuthorizationRuleArgs {
     };
   }
 
-  factory NamespaceAuthorizationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return NamespaceAuthorizationRuleArgs(
-      authorizationRuleName: (() { final guardedValue = map['authorizationRuleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      rights: pulumi.Input.fromValue((map['rights'] as List).cast<dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationRuleName: pulumi.decodeOptionalInput(
+        map['authorizationRuleName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      rights: pulumi.decodeInput(
+        map['rights'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_policy_args.dart';
 import 'firewall_policy_encryption_configuration.dart';
 import 'firewall_policy_firewall_policy.dart';
@@ -1536,20 +1537,29 @@ import 'firewall_policy_state.dart';
 class FirewallPolicy extends pulumi.CustomResource {
   /// ARN that identifies the firewall policy.
   late final pulumi.Output<String> arn;
+
   /// Friendly description of the firewall policy.
   late final pulumi.Output<String?> description;
+
   /// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
-  late final pulumi.Output<FirewallPolicyEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<FirewallPolicyEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Configuration block describing the rule groups and policy actions to use in the firewall policy. See `firewallPolicy` Block below for details.
   late final pulumi.Output<FirewallPolicyFirewallPolicy> firewallPolicy;
+
   /// Friendly name of the firewall policy.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// String token used when updating a firewall policy.
   late final pulumi.Output<String> updateToken;
 
@@ -1562,19 +1572,44 @@ class FirewallPolicy extends pulumi.CustomResource {
     FirewallPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/firewallPolicy:FirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkfirewall/firewallPolicy:FirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<FirewallPolicyEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallPolicyEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    firewallPolicy = registerOutput<FirewallPolicyFirewallPolicy>('firewallPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallPolicyFirewallPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration =
+        registerOutput<FirewallPolicyEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirewallPolicyEncryptionConfiguration.fromMap,
+          ),
+        );
+    firewallPolicy = registerOutput<FirewallPolicyFirewallPolicy>(
+      'firewallPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallPolicyFirewallPolicy.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updateToken = registerOutput<String>('updateToken');
   }
 
@@ -1597,19 +1632,44 @@ class FirewallPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/firewallPolicy:FirewallPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkfirewall/firewallPolicy:FirewallPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<FirewallPolicyEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallPolicyEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    firewallPolicy = registerOutput<FirewallPolicyFirewallPolicy>('firewallPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallPolicyFirewallPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration =
+        registerOutput<FirewallPolicyEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirewallPolicyEncryptionConfiguration.fromMap,
+          ),
+        );
+    firewallPolicy = registerOutput<FirewallPolicyFirewallPolicy>(
+      'firewallPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallPolicyFirewallPolicy.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updateToken = registerOutput<String>('updateToken');
   }
 
@@ -1624,12 +1684,37 @@ class FirewallPolicy extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<FirewallPolicyEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallPolicyEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    firewallPolicy = registerOutput<FirewallPolicyFirewallPolicy>('firewallPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallPolicyFirewallPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    encryptionConfiguration =
+        registerOutput<FirewallPolicyEncryptionConfiguration?>(
+          'encryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirewallPolicyEncryptionConfiguration.fromMap,
+          ),
+        );
+    firewallPolicy = registerOutput<FirewallPolicyFirewallPolicy>(
+      'firewallPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FirewallPolicyFirewallPolicy.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updateToken = registerOutput<String>('updateToken');
   }
 }

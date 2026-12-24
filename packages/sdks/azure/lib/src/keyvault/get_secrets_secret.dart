@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecretsSecret {
+class const GetSecretsSecret({
   /// Whether this secret is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The ID of this secret.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of secret.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The tags of this secret.
-  final pulumi.Input<Map<String, String>> tags;
-
-  /// Creates a new [GetSecretsSecret].
-  /// [enabled] Whether this secret is enabled.
-  /// [id] The ID of this secret.
-  /// [name] The name of secret.
-  /// [tags] The tags of this secret.
-  const GetSecretsSecret({
-    required this.enabled,
-    required this.id,
-    required this.name,
-    required this.tags,
-  });
-
+  required final pulumi.Input<Map<String, String>> tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -33,12 +24,15 @@ class GetSecretsSecret {
     };
   }
 
-  factory GetSecretsSecret.fromMap(Map<String, dynamic> map) {
-    return GetSecretsSecret(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

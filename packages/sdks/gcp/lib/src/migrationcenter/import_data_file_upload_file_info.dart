@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ImportDataFileUploadFileInfo {
+class const ImportDataFileUploadFileInfo({
   /// (Output)
   /// The headers that were used to sign the URI.
-  final pulumi.Input<Map<String, String>?>? headers;
+  final pulumi.Input<Map<String, String>?>? headers,
+
   /// (Output)
   /// Upload URI for the file.
-  final pulumi.Input<String?>? signedUri;
+  final pulumi.Input<String?>? signedUri,
+
   /// (Output)
   /// Expiration time of the upload URI.
-  final pulumi.Input<String?>? uriExpirationTime;
-
-  /// Creates a new [ImportDataFileUploadFileInfo].
-  /// [headers] (Output)
-  /// [signedUri] (Output)
-  /// [uriExpirationTime] (Output)
-  const ImportDataFileUploadFileInfo({
-    this.headers,
-    this.signedUri,
-    this.uriExpirationTime,
-  });
-
+  final pulumi.Input<String?>? uriExpirationTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headers': ?headers,
@@ -31,11 +23,20 @@ class ImportDataFileUploadFileInfo {
     };
   }
 
-  factory ImportDataFileUploadFileInfo.fromMap(Map<String, dynamic> map) {
-    return ImportDataFileUploadFileInfo(
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      signedUri: (() { final guardedValue = map['signedUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uriExpirationTime: (() { final guardedValue = map['uriExpirationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      signedUri: pulumi.decodeOptionalInput(
+        map['signedUri'],
+        pulumi.decodeString,
+      ),
+      uriExpirationTime: pulumi.decodeOptionalInput(
+        map['uriExpirationTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

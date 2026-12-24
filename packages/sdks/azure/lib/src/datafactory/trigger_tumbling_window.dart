@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trigger_tumbling_window_args.dart';
 import 'trigger_tumbling_window_pipeline.dart';
 import 'trigger_tumbling_window_retry.dart';
@@ -462,34 +463,49 @@ import 'trigger_tumbling_window_trigger_dependency.dart';
 class TriggerTumblingWindow extends pulumi.CustomResource {
   /// Specifies if the Data Factory Tumbling Window Trigger is activated. Defaults to `true`.
   late final pulumi.Output<bool?> activated;
+
   /// A map of additional properties to associate with the Data Factory Tumbling Window Trigger.
   late final pulumi.Output<Map<String, String>?> additionalProperties;
+
   /// List of tags that can be used for describing the Data Factory Tumbling Window Trigger.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The ID of Data Factory in which to associate the Trigger with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// Specifies how long the trigger waits before triggering new run. formatted as an `D.HH:MM:SS`.
   late final pulumi.Output<String?> delay;
+
   /// The description for the Data Factory Tumbling Window Trigger.
   late final pulumi.Output<String?> description;
+
   /// Specifies the end time of Tumbling Window, formatted as an RFC3339 string.
   late final pulumi.Output<String?> endTime;
+
   /// Specifies the frequency of Tumbling Window. Possible values are `Hour`, `Minute` and `Month`. Changing this forces a new resource.
   late final pulumi.Output<String> frequency;
+
   /// Specifies the interval of Tumbling Window. Changing this forces a new resource.
   late final pulumi.Output<int> interval;
+
   /// The max number for simultaneous trigger run fired by Tumbling Window. Possible values are between `1` and `50`. Defaults to `50`.
   late final pulumi.Output<int?> maxConcurrency;
+
   /// Specifies the name of the Data Factory Tumbling Window Trigger. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `pipeline` block as defined below.
   late final pulumi.Output<TriggerTumblingWindowPipeline> pipeline;
+
   /// A `retry` block as defined below.
   late final pulumi.Output<TriggerTumblingWindowRetry?> retry;
+
   /// Specifies the start time of Tumbling Window, formatted as an RFC3339 string. Changing this forces a new resource.
   late final pulumi.Output<String> startTime;
+
   /// One or more `triggerDependency` block as defined below.
-  late final pulumi.Output<List<TriggerTumblingWindowTriggerDependency>?> triggerDependencies;
+  late final pulumi.Output<List<TriggerTumblingWindowTriggerDependency>?>
+  triggerDependencies;
 
   /// Creates a new [TriggerTumblingWindow].
   /// [name] The Pulumi resource name.
@@ -500,14 +516,26 @@ class TriggerTumblingWindow extends pulumi.CustomResource {
     TriggerTumblingWindowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/triggerTumblingWindow:TriggerTumblingWindow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:datafactory/triggerTumblingWindow:TriggerTumblingWindow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     activated = registerOutput<bool?>('activated');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     delay = registerOutput<String?>('delay');
     description = registerOutput<String?>('description');
@@ -516,10 +544,30 @@ class TriggerTumblingWindow extends pulumi.CustomResource {
     interval = registerOutput<int>('interval');
     maxConcurrency = registerOutput<int?>('maxConcurrency');
     this.name = registerOutput<String>('name');
-    pipeline = registerOutput<TriggerTumblingWindowPipeline>('pipeline', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTumblingWindowPipeline.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retry = registerOutput<TriggerTumblingWindowRetry?>('retry', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTumblingWindowRetry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pipeline = registerOutput<TriggerTumblingWindowPipeline>(
+      'pipeline',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TriggerTumblingWindowPipeline.fromMap,
+      ),
+    );
+    retry = registerOutput<TriggerTumblingWindowRetry?>(
+      'retry',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerTumblingWindowRetry.fromMap),
+    );
     startTime = registerOutput<String>('startTime');
-    triggerDependencies = registerOutput<List<TriggerTumblingWindowTriggerDependency>?>('triggerDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerTumblingWindowTriggerDependency>(guardedValue, (value) => TriggerTumblingWindowTriggerDependency.fromMap((value as Map).cast<String, dynamic>())); });
+    triggerDependencies =
+        registerOutput<List<TriggerTumblingWindowTriggerDependency>?>(
+          'triggerDependencies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TriggerTumblingWindowTriggerDependency.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [TriggerTumblingWindow] resource's state with the given [name] and [id].
@@ -541,14 +589,26 @@ class TriggerTumblingWindow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/triggerTumblingWindow:TriggerTumblingWindow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:datafactory/triggerTumblingWindow:TriggerTumblingWindow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activated = registerOutput<bool?>('activated');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     delay = registerOutput<String?>('delay');
     description = registerOutput<String?>('description');
@@ -557,10 +617,30 @@ class TriggerTumblingWindow extends pulumi.CustomResource {
     interval = registerOutput<int>('interval');
     maxConcurrency = registerOutput<int?>('maxConcurrency');
     this.name = registerOutput<String>('name');
-    pipeline = registerOutput<TriggerTumblingWindowPipeline>('pipeline', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTumblingWindowPipeline.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retry = registerOutput<TriggerTumblingWindowRetry?>('retry', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTumblingWindowRetry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pipeline = registerOutput<TriggerTumblingWindowPipeline>(
+      'pipeline',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TriggerTumblingWindowPipeline.fromMap,
+      ),
+    );
+    retry = registerOutput<TriggerTumblingWindowRetry?>(
+      'retry',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerTumblingWindowRetry.fromMap),
+    );
     startTime = registerOutput<String>('startTime');
-    triggerDependencies = registerOutput<List<TriggerTumblingWindowTriggerDependency>?>('triggerDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerTumblingWindowTriggerDependency>(guardedValue, (value) => TriggerTumblingWindowTriggerDependency.fromMap((value as Map).cast<String, dynamic>())); });
+    triggerDependencies =
+        registerOutput<List<TriggerTumblingWindowTriggerDependency>?>(
+          'triggerDependencies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TriggerTumblingWindowTriggerDependency.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [TriggerTumblingWindow] resource.
@@ -573,8 +653,20 @@ class TriggerTumblingWindow extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     activated = registerOutput<bool?>('activated');
-    additionalProperties = registerOutput<Map<String, String>?>('additionalProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    additionalProperties = registerOutput<Map<String, String>?>(
+      'additionalProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     delay = registerOutput<String?>('delay');
     description = registerOutput<String?>('description');
@@ -582,10 +674,30 @@ class TriggerTumblingWindow extends pulumi.CustomResource {
     frequency = registerOutput<String>('frequency');
     interval = registerOutput<int>('interval');
     maxConcurrency = registerOutput<int?>('maxConcurrency');
-    this.name = registerOutput<String>('name');
-    pipeline = registerOutput<TriggerTumblingWindowPipeline>('pipeline', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTumblingWindowPipeline.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retry = registerOutput<TriggerTumblingWindowRetry?>('retry', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTumblingWindowRetry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    pipeline = registerOutput<TriggerTumblingWindowPipeline>(
+      'pipeline',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TriggerTumblingWindowPipeline.fromMap,
+      ),
+    );
+    retry = registerOutput<TriggerTumblingWindowRetry?>(
+      'retry',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerTumblingWindowRetry.fromMap),
+    );
     startTime = registerOutput<String>('startTime');
-    triggerDependencies = registerOutput<List<TriggerTumblingWindowTriggerDependency>?>('triggerDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TriggerTumblingWindowTriggerDependency>(guardedValue, (value) => TriggerTumblingWindowTriggerDependency.fromMap((value as Map).cast<String, dynamic>())); });
+    triggerDependencies =
+        registerOutput<List<TriggerTumblingWindowTriggerDependency>?>(
+          'triggerDependencies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TriggerTumblingWindowTriggerDependency.fromMap,
+            ),
+          ),
+        );
   }
 }

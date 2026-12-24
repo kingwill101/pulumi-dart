@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_alert_rule_anomaly_args.dart';
 import 'get_alert_rule_anomaly_result.dart';
 import 'get_alert_rule_args.dart';
@@ -194,11 +195,13 @@ pulumi.Output<GetAlertRuleResult> getAlertRuleOutput(
   GetAlertRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:sentinel/getAlertRule:getAlertRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:sentinel/getAlertRule:getAlertRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertRuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Anomaly Alert Rule.
@@ -478,11 +481,13 @@ pulumi.Output<GetAlertRuleAnomalyResult> getAlertRuleAnomalyOutput(
   GetAlertRuleAnomalyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:sentinel/getAlertRuleAnomaly:getAlertRuleAnomaly',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertRuleAnomalyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:sentinel/getAlertRuleAnomaly:getAlertRuleAnomaly',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertRuleAnomalyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Sentinel Alert Rule Template.
@@ -628,9 +633,11 @@ pulumi.Output<GetAlertRuleTemplateResult> getAlertRuleTemplateOutput(
   GetAlertRuleTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:sentinel/getAlertRuleTemplate:getAlertRuleTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAlertRuleTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:sentinel/getAlertRuleTemplate:getAlertRuleTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAlertRuleTemplateResult.fromMap);
 }

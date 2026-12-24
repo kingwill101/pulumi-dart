@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_firewall_args.dart';
 import 'database_firewall_rule.dart';
 import 'database_firewall_state.dart';
@@ -786,6 +787,7 @@ import 'database_firewall_state.dart';
 class DatabaseFirewall extends pulumi.CustomResource {
   /// The ID of the target database cluster.
   late final pulumi.Output<String> clusterId;
+
   /// A rule specifying a resource allowed to access the database cluster. The following arguments must be specified:
   late final pulumi.Output<List<DatabaseFirewallRule>> rules;
 
@@ -798,13 +800,19 @@ class DatabaseFirewall extends pulumi.CustomResource {
     DatabaseFirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseFirewall:DatabaseFirewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/databaseFirewall:DatabaseFirewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    rules = registerOutput<List<DatabaseFirewallRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseFirewallRule>(guardedValue, (value) => DatabaseFirewallRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<DatabaseFirewallRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatabaseFirewallRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [DatabaseFirewall] resource's state with the given [name] and [id].
@@ -826,13 +834,19 @@ class DatabaseFirewall extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/databaseFirewall:DatabaseFirewall',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/databaseFirewall:DatabaseFirewall',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterId = registerOutput<String>('clusterId');
-    rules = registerOutput<List<DatabaseFirewallRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseFirewallRule>(guardedValue, (value) => DatabaseFirewallRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<DatabaseFirewallRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatabaseFirewallRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DatabaseFirewall] resource.
@@ -845,6 +859,12 @@ class DatabaseFirewall extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterId = registerOutput<String>('clusterId');
-    rules = registerOutput<List<DatabaseFirewallRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DatabaseFirewallRule>(guardedValue, (value) => DatabaseFirewallRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<DatabaseFirewallRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DatabaseFirewallRule.fromMap),
+      ),
+    );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIamMfaDevice.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_iam_mfa_device_args_doc}
-class GetIamMfaDeviceArgs {
+class const GetIamMfaDeviceArgs({
   /// Name of IamMFADevice
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIamMfaDeviceArgs].
-  /// [name] Name of IamMFADevice
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetIamMfaDeviceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetIamMfaDeviceArgs {
     };
   }
 
-  factory GetIamMfaDeviceArgs.fromMap(Map<String, dynamic> map) {
-    return GetIamMfaDeviceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

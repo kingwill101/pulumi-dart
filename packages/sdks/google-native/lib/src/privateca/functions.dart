@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ca_pool_args.dart';
 import 'get_ca_pool_certificate_authority_certificate_revocation_list_iam_policy_args.dart';
 import 'get_ca_pool_certificate_authority_certificate_revocation_list_iam_policy_result.dart';
@@ -40,17 +41,20 @@ pulumi.Output<GetCaPoolResult> getCaPoolOutput(
   GetCaPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCaPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCaPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCaPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCaPoolResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_privateca_v1_get_ca_pool_certificate_authority_certificate_revocation_list_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult> getCaPoolCertificateAuthorityCertificateRevocationListIamPolicy(
+Future<GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult>
+getCaPoolCertificateAuthorityCertificateRevocationListIamPolicy(
   GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -60,18 +64,28 @@ Future<GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult> ge
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap(result);
+  return GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult> getCaPoolCertificateAuthorityCertificateRevocationListIamPolicyOutput(
+pulumi.Output<
+  GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult
+>
+getCaPoolCertificateAuthorityCertificateRevocationListIamPolicyOutput(
   GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCaPoolCertificateAuthorityCertificateRevocationListIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCaPoolCertificateAuthorityCertificateRevocationListIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetCaPoolCertificateAuthorityCertificateRevocationListIamPolicyResult
+            .fromMap,
+      );
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -94,11 +108,13 @@ pulumi.Output<GetCaPoolIamPolicyResult> getCaPoolIamPolicyOutput(
   GetCaPoolIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCaPoolIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCaPoolIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCaPoolIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCaPoolIamPolicyResult.fromMap);
 }
 
 /// Returns a Certificate.
@@ -121,11 +137,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Returns a CertificateAuthority.
@@ -148,11 +166,13 @@ pulumi.Output<GetCertificateAuthorityResult> getCertificateAuthorityOutput(
   GetCertificateAuthorityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCertificateAuthority',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateAuthorityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCertificateAuthority',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateAuthorityResult.fromMap);
 }
 
 /// Returns a CertificateTemplate.
@@ -175,11 +195,13 @@ pulumi.Output<GetCertificateTemplateResult> getCertificateTemplateOutput(
   GetCertificateTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCertificateTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCertificateTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateTemplateResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -198,21 +220,25 @@ Future<GetCertificateTemplateIamPolicyResult> getCertificateTemplateIamPolicy(
   return GetCertificateTemplateIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateTemplateIamPolicyResult> getCertificateTemplateIamPolicyOutput(
+pulumi.Output<GetCertificateTemplateIamPolicyResult>
+getCertificateTemplateIamPolicyOutput(
   GetCertificateTemplateIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1:getCertificateTemplateIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateTemplateIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1:getCertificateTemplateIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateTemplateIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_privateca_v1beta1_get_certificate_authority_certificate_revocation_list_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCertificateAuthorityCertificateRevocationListIamPolicyResult> getCertificateAuthorityCertificateRevocationListIamPolicy(
+Future<GetCertificateAuthorityCertificateRevocationListIamPolicyResult>
+getCertificateAuthorityCertificateRevocationListIamPolicy(
   GetCertificateAuthorityCertificateRevocationListIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -222,18 +248,25 @@ Future<GetCertificateAuthorityCertificateRevocationListIamPolicyResult> getCerti
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap(result);
+  return GetCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetCertificateAuthorityCertificateRevocationListIamPolicyResult> getCertificateAuthorityCertificateRevocationListIamPolicyOutput(
+pulumi.Output<GetCertificateAuthorityCertificateRevocationListIamPolicyResult>
+getCertificateAuthorityCertificateRevocationListIamPolicyOutput(
   GetCertificateAuthorityCertificateRevocationListIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1beta1:getCertificateAuthorityCertificateRevocationListIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1beta1:getCertificateAuthorityCertificateRevocationListIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetCertificateAuthorityCertificateRevocationListIamPolicyResult.fromMap,
+      );
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -252,15 +285,18 @@ Future<GetCertificateAuthorityIamPolicyResult> getCertificateAuthorityIamPolicy(
   return GetCertificateAuthorityIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateAuthorityIamPolicyResult> getCertificateAuthorityIamPolicyOutput(
+pulumi.Output<GetCertificateAuthorityIamPolicyResult>
+getCertificateAuthorityIamPolicyOutput(
   GetCertificateAuthorityIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1beta1:getCertificateAuthorityIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateAuthorityIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1beta1:getCertificateAuthorityIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateAuthorityIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -279,13 +315,16 @@ Future<GetReusableConfigIamPolicyResult> getReusableConfigIamPolicy(
   return GetReusableConfigIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetReusableConfigIamPolicyResult> getReusableConfigIamPolicyOutput(
+pulumi.Output<GetReusableConfigIamPolicyResult>
+getReusableConfigIamPolicyOutput(
   GetReusableConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:privateca/v1beta1:getReusableConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReusableConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:privateca/v1beta1:getReusableConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReusableConfigIamPolicyResult.fromMap);
 }

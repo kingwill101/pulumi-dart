@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobConfigEncryptionSecretManagerKeySource {
+class const JobConfigEncryptionSecretManagerKeySource({
   /// The name of the Secret Version containing the encryption key in the following format: projects/{project}/secrets/{secret_id}/versions/{version_number}.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [JobConfigEncryptionSecretManagerKeySource].
-  /// [secretVersion] The name of the Secret Version containing the encryption key in the following format: projects/{project}/secrets/{secret_id}/versions/{version_number}.
-  const JobConfigEncryptionSecretManagerKeySource({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory JobConfigEncryptionSecretManagerKeySource.fromMap(Map<String, dynamic> map) {
-    return JobConfigEncryptionSecretManagerKeySource(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

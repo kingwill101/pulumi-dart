@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetResponsePlanIncidentTemplateNotificationTarget {
+class const GetResponsePlanIncidentTemplateNotificationTarget({
   /// The ARN of the Amazon SNS topic.
-  final pulumi.Input<String> snsTopicArn;
-
-  /// Creates a new [GetResponsePlanIncidentTemplateNotificationTarget].
-  /// [snsTopicArn] The ARN of the Amazon SNS topic.
-  const GetResponsePlanIncidentTemplateNotificationTarget({
-    required this.snsTopicArn,
-  });
-
+  required final pulumi.Input<String> snsTopicArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'snsTopicArn': snsTopicArn,
-    };
+    return <String, dynamic>{'snsTopicArn': snsTopicArn};
   }
 
-  factory GetResponsePlanIncidentTemplateNotificationTarget.fromMap(Map<String, dynamic> map) {
-    return GetResponsePlanIncidentTemplateNotificationTarget(
-      snsTopicArn: pulumi.Input.fromValue(map['snsTopicArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      snsTopicArn: pulumi.decodeInput(map['snsTopicArn'], pulumi.decodeString),
     );
   }
 }

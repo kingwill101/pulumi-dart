@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cookie based affinity.
-enum ApplicationGatewayCookieBasedAffinity implements pulumi.PulumiEnum<String> {
+enum ApplicationGatewayCookieBasedAffinity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const ApplicationGatewayCookieBasedAffinity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApplicationGatewayCookieBasedAffinity fromValue(String value) {
-    for (final item in ApplicationGatewayCookieBasedAffinity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApplicationGatewayCookieBasedAffinity value: $value');
-  }
+  static ApplicationGatewayCookieBasedAffinity fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        _ => throw ArgumentError(
+          'Unknown ApplicationGatewayCookieBasedAffinity value: $value',
+        ),
+      };
 }

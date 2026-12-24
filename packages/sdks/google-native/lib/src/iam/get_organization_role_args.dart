@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationRole.
 /// {@endtemplate}
 /// {@macro pulumi_iam_v1_get_organization_role_args_doc}
-class GetOrganizationRoleArgs {
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> roleId;
-
-  /// Creates a new [GetOrganizationRoleArgs].
-  /// [organizationId] Required.
-  /// [roleId] Required.
-  const GetOrganizationRoleArgs({
-    required this.organizationId,
-    required this.roleId,
-  });
-
+class const GetOrganizationRoleArgs({
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> roleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationId': organizationId,
@@ -25,10 +17,13 @@ class GetOrganizationRoleArgs {
     };
   }
 
-  factory GetOrganizationRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationRoleArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
     );
   }
 }

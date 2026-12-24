@@ -2,25 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPoolCertificate {
+class const GetPoolCertificate({
   /// The Batch pool ID.
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> storeLocation;
-  final pulumi.Input<String> storeName;
-  final pulumi.Input<List<String>> visibilities;
-
-  /// Creates a new [GetPoolCertificate].
-  /// [id] The Batch pool ID.
-  /// [storeLocation] Required.
-  /// [storeName] Required.
-  /// [visibilities] Required.
-  const GetPoolCertificate({
-    required this.id,
-    required this.storeLocation,
-    required this.storeName,
-    required this.visibilities,
-  });
-
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> storeLocation,
+  required final pulumi.Input<String> storeName,
+  required final pulumi.Input<List<String>> visibilities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -30,12 +18,18 @@ class GetPoolCertificate {
     };
   }
 
-  factory GetPoolCertificate.fromMap(Map<String, dynamic> map) {
-    return GetPoolCertificate(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      storeLocation: pulumi.Input.fromValue(map['storeLocation'] as String),
-      storeName: pulumi.Input.fromValue(map['storeName'] as String),
-      visibilities: pulumi.Input.fromValue((map['visibilities'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      storeLocation: pulumi.decodeInput(
+        map['storeLocation'],
+        pulumi.decodeString,
+      ),
+      storeName: pulumi.decodeInput(map['storeName'], pulumi.decodeString),
+      visibilities: pulumi.decodeInput(
+        map['visibilities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,30 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the Reachability Analysis Run properties.
-class ReachabilityAnalysisRunProperties {
-  final pulumi.Input<String?>? description;
+class const ReachabilityAnalysisRunProperties({
+  final pulumi.Input<String?>? description,
+
   /// Id of the intent resource to run analysis on.
-  final pulumi.Input<String> intentId;
-
-  /// Creates a new [ReachabilityAnalysisRunProperties].
-  /// [description] Optional.
-  /// [intentId] Id of the intent resource to run analysis on.
-  const ReachabilityAnalysisRunProperties({
-    this.description,
-    required this.intentId,
-  });
-
+  required final pulumi.Input<String> intentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'intentId': intentId,
-    };
+    return <String, dynamic>{'description': ?description, 'intentId': intentId};
   }
 
-  factory ReachabilityAnalysisRunProperties.fromMap(Map<String, dynamic> map) {
-    return ReachabilityAnalysisRunProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      intentId: pulumi.Input.fromValue(map['intentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      intentId: pulumi.decodeInput(map['intentId'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for NetworkPolicy. This only tracks whether the addon is enabled or not on the Master, it does not track whether network policy is enabled for the nodes.
-class NetworkPolicyConfig {
+class const NetworkPolicyConfig({
   /// Whether NetworkPolicy is enabled for this cluster.
-  final pulumi.Input<bool?>? disabled;
-
-  /// Creates a new [NetworkPolicyConfig].
-  /// [disabled] Whether NetworkPolicy is enabled for this cluster.
-  const NetworkPolicyConfig({
-    this.disabled,
-  });
-
+  final pulumi.Input<bool?>? disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': ?disabled,
-    };
+    return <String, dynamic>{'disabled': ?disabled};
   }
 
-  factory NetworkPolicyConfig.fromMap(Map<String, dynamic> map) {
-    return NetworkPolicyConfig(
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

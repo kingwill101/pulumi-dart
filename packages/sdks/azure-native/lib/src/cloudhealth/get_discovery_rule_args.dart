@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiscoveryRule.
 /// {@endtemplate}
 /// {@macro pulumi_cloudhealth_get_discovery_rule_args_doc}
-class GetDiscoveryRuleArgs {
+class const GetDiscoveryRuleArgs({
   /// Name of the discovery rule. Must be unique within a health model.
-  final pulumi.Input<String> discoveryRuleName;
+  required final pulumi.Input<String> discoveryRuleName,
+
   /// Name of health model resource
-  final pulumi.Input<String> healthModelName;
+  required final pulumi.Input<String> healthModelName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiscoveryRuleArgs].
-  /// [discoveryRuleName] Name of the discovery rule. Must be unique within a health model.
-  /// [healthModelName] Name of health model resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiscoveryRuleArgs({
-    required this.discoveryRuleName,
-    required this.healthModelName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discoveryRuleName': discoveryRuleName,
@@ -32,11 +24,20 @@ class GetDiscoveryRuleArgs {
     };
   }
 
-  factory GetDiscoveryRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiscoveryRuleArgs(
-      discoveryRuleName: pulumi.Input.fromValue(map['discoveryRuleName'] as String),
-      healthModelName: pulumi.Input.fromValue(map['healthModelName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discoveryRuleName: pulumi.decodeInput(
+        map['discoveryRuleName'],
+        pulumi.decodeString,
+      ),
+      healthModelName: pulumi.decodeInput(
+        map['healthModelName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

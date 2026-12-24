@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse {
+class const ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse({
   /// The last time the schedule successfully ran. The timestamp is an RFC3339 string.
-  final pulumi.Input<String> lastRunStartTime;
+  required final pulumi.Input<String> lastRunStartTime,
+
   /// The next time the schedule is planned to run. The actual time might be slightly different. The timestamp is an RFC3339 string.
-  final pulumi.Input<String> nextRunStartTime;
-
-  /// Creates a new [ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse].
-  /// [lastRunStartTime] The last time the schedule successfully ran. The timestamp is an RFC3339 string.
-  /// [nextRunStartTime] The next time the schedule is planned to run. The actual time might be slightly different. The timestamp is an RFC3339 string.
-  const ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse({
-    required this.lastRunStartTime,
-    required this.nextRunStartTime,
-  });
-
+  required final pulumi.Input<String> nextRunStartTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastRunStartTime': lastRunStartTime,
@@ -23,10 +16,16 @@ class ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse {
     };
   }
 
-  factory ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyResourceStatusInstanceSchedulePolicyStatusResponse(
-      lastRunStartTime: pulumi.Input.fromValue(map['lastRunStartTime'] as String),
-      nextRunStartTime: pulumi.Input.fromValue(map['nextRunStartTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastRunStartTime: pulumi.decodeInput(
+        map['lastRunStartTime'],
+        pulumi.decodeString,
+      ),
+      nextRunStartTime: pulumi.decodeInput(
+        map['nextRunStartTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

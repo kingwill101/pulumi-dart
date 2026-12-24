@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cloud_endpoint_args.dart';
 import 'get_cloud_endpoint_result.dart';
 import 'get_private_endpoint_connection_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetCloudEndpointResult> getCloudEndpointOutput(
   GetCloudEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagesync:getCloudEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagesync:getCloudEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudEndpointResult.fromMap);
 }
 
 /// Gets the specified private endpoint connection associated with the storage sync service.
@@ -63,15 +66,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagesync:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagesync:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get a given registered server.
@@ -98,11 +104,13 @@ pulumi.Output<GetRegisteredServerResult> getRegisteredServerOutput(
   GetRegisteredServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagesync:getRegisteredServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegisteredServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagesync:getRegisteredServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegisteredServerResult.fromMap);
 }
 
 /// Get a ServerEndpoint.
@@ -129,11 +137,13 @@ pulumi.Output<GetServerEndpointResult> getServerEndpointOutput(
   GetServerEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagesync:getServerEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagesync:getServerEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerEndpointResult.fromMap);
 }
 
 /// Get a given StorageSyncService.
@@ -160,11 +170,13 @@ pulumi.Output<GetStorageSyncServiceResult> getStorageSyncServiceOutput(
   GetStorageSyncServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagesync:getStorageSyncService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageSyncServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagesync:getStorageSyncService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageSyncServiceResult.fromMap);
 }
 
 /// Get a given SyncGroup.
@@ -191,9 +203,11 @@ pulumi.Output<GetSyncGroupResult> getSyncGroupOutput(
   GetSyncGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagesync:getSyncGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSyncGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagesync:getSyncGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSyncGroupResult.fromMap);
 }

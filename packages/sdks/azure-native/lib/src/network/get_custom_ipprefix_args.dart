@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomIPPrefix.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_custom_ipprefix_args_doc}
-class GetCustomIPPrefixArgs {
+class const GetCustomIPPrefixArgs({
   /// The name of the custom IP prefix.
-  final pulumi.Input<String> customIpPrefixName;
+  required final pulumi.Input<String> customIpPrefixName,
+
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCustomIPPrefixArgs].
-  /// [customIpPrefixName] The name of the custom IP prefix.
-  /// [expand] Expands referenced resources.
-  /// [resourceGroupName] The name of the resource group.
-  const GetCustomIPPrefixArgs({
-    required this.customIpPrefixName,
-    this.expand,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customIpPrefixName': customIpPrefixName,
@@ -32,11 +24,17 @@ class GetCustomIPPrefixArgs {
     };
   }
 
-  factory GetCustomIPPrefixArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomIPPrefixArgs(
-      customIpPrefixName: pulumi.Input.fromValue(map['customIpPrefixName'] as String),
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customIpPrefixName: pulumi.decodeInput(
+        map['customIpPrefixName'],
+        pulumi.decodeString,
+      ),
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

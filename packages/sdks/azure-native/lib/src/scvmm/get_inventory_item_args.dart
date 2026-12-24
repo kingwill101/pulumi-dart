@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInventoryItem.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_get_inventory_item_args_doc}
-class GetInventoryItemArgs {
+class const GetInventoryItemArgs({
   /// Name of the inventoryItem.
-  final pulumi.Input<String> inventoryItemName;
+  required final pulumi.Input<String> inventoryItemName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the VMMServer.
-  final pulumi.Input<String> vmmServerName;
-
-  /// Creates a new [GetInventoryItemArgs].
-  /// [inventoryItemName] Name of the inventoryItem.
-  /// [resourceGroupName] The name of the resource group.
-  /// [vmmServerName] Name of the VMMServer.
-  const GetInventoryItemArgs({
-    required this.inventoryItemName,
-    required this.resourceGroupName,
-    required this.vmmServerName,
-  });
-
+  required final pulumi.Input<String> vmmServerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inventoryItemName': inventoryItemName,
@@ -32,11 +24,20 @@ class GetInventoryItemArgs {
     };
   }
 
-  factory GetInventoryItemArgs.fromMap(Map<String, dynamic> map) {
-    return GetInventoryItemArgs(
-      inventoryItemName: pulumi.Input.fromValue(map['inventoryItemName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vmmServerName: pulumi.Input.fromValue(map['vmmServerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inventoryItemName: pulumi.decodeInput(
+        map['inventoryItemName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vmmServerName: pulumi.decodeInput(
+        map['vmmServerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

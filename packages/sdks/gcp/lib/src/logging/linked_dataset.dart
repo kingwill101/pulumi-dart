@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_dataset_args.dart';
 import 'linked_dataset_bigquery_dataset.dart';
 import 'linked_dataset_state.dart';
@@ -417,12 +418,15 @@ class LinkedDataset extends pulumi.CustomResource {
   /// Views corresponding to the LogViews in the bucket.
   /// Structure is documented below.
   late final pulumi.Output<List<LinkedDatasetBigqueryDataset>> bigqueryDatasets;
+
   /// The bucket to which the linked dataset is attached.
   late final pulumi.Output<String> bucket;
+
   /// Output only. The creation timestamp of the link. A timestamp in RFC3339 UTC "Zulu" format,
   /// with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z"
   /// and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -430,17 +434,23 @@ class LinkedDataset extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Describes this link. The maximum length of the description is 8000 characters.
   late final pulumi.Output<String?> description;
+
   /// Output only. The linked dataset lifecycle state.
   late final pulumi.Output<String> lifecycleState;
+
   /// The id of the linked dataset.
   late final pulumi.Output<String> linkId;
+
   /// The location of the linked dataset.
   late final pulumi.Output<String> location;
+
   /// The resource name of the linked dataset. The name can have up to 100 characters. A valid link id
   /// (at the end of the link name) must only have alphanumeric characters and underscores within it.
   late final pulumi.Output<String> name;
+
   /// The parent of the linked dataset.
   late final pulumi.Output<String> parent;
 
@@ -453,12 +463,21 @@ class LinkedDataset extends pulumi.CustomResource {
     LinkedDatasetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/linkedDataset:LinkedDataset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    bigqueryDatasets = registerOutput<List<LinkedDatasetBigqueryDataset>>('bigqueryDatasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinkedDatasetBigqueryDataset>(guardedValue, (value) => LinkedDatasetBigqueryDataset.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:logging/linkedDataset:LinkedDataset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    bigqueryDatasets = registerOutput<List<LinkedDatasetBigqueryDataset>>(
+      'bigqueryDatasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinkedDatasetBigqueryDataset.fromMap,
+        ),
+      ),
+    );
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -489,12 +508,21 @@ class LinkedDataset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:logging/linkedDataset:LinkedDataset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bigqueryDatasets = registerOutput<List<LinkedDatasetBigqueryDataset>>('bigqueryDatasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinkedDatasetBigqueryDataset>(guardedValue, (value) => LinkedDatasetBigqueryDataset.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:logging/linkedDataset:LinkedDataset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bigqueryDatasets = registerOutput<List<LinkedDatasetBigqueryDataset>>(
+      'bigqueryDatasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinkedDatasetBigqueryDataset.fromMap,
+        ),
+      ),
+    );
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -515,7 +543,16 @@ class LinkedDataset extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bigqueryDatasets = registerOutput<List<LinkedDatasetBigqueryDataset>>('bigqueryDatasets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinkedDatasetBigqueryDataset>(guardedValue, (value) => LinkedDatasetBigqueryDataset.fromMap((value as Map).cast<String, dynamic>())); });
+    bigqueryDatasets = registerOutput<List<LinkedDatasetBigqueryDataset>>(
+      'bigqueryDatasets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinkedDatasetBigqueryDataset.fromMap,
+        ),
+      ),
+    );
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -523,7 +560,7 @@ class LinkedDataset extends pulumi.CustomResource {
     lifecycleState = registerOutput<String>('lifecycleState');
     linkId = registerOutput<String>('linkId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
   }
 }

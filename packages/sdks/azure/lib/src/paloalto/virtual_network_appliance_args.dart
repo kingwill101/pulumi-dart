@@ -6,33 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VirtualNetworkAppliance.
 /// {@endtemplate}
 /// {@macro pulumi_paloalto_virtual_network_appliance_virtual_network_appliance_args_doc}
-class VirtualNetworkApplianceArgs {
+class const VirtualNetworkApplianceArgs({
   /// The name which should be used for this Palo Alto Local Network Virtual Appliance. Changing this forces a new Palo Alto Local Network Virtual Appliance to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Virtual Hub to deploy this appliance onto. Changing this forces a new Palo Alto Local Network Virtual Appliance to be created.
   ///
   /// &gt; **Note:** THe Virtual Hub must be created with the tag `"hubSaaSPreview" = "true"` to be compatible with this resource.
-  final pulumi.Input<String> virtualHubId;
-
-  /// Creates a new [VirtualNetworkApplianceArgs].
-  /// [name] The name which should be used for this Palo Alto Local Network Virtual Appliance. Changing this forces a new Palo Alto Local Network Virtual Appliance to be created.
-  /// [virtualHubId] The ID of the Virtual Hub to deploy this appliance onto. Changing this forces a new Palo Alto Local Network Virtual Appliance to be created.
-  const VirtualNetworkApplianceArgs({
-    this.name,
-    required this.virtualHubId,
-  });
-
+  required final pulumi.Input<String> virtualHubId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'virtualHubId': virtualHubId,
-    };
+    return <String, dynamic>{'name': ?name, 'virtualHubId': virtualHubId};
   }
 
-  factory VirtualNetworkApplianceArgs.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkApplianceArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualHubId: pulumi.Input.fromValue(map['virtualHubId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      virtualHubId: pulumi.decodeInput(
+        map['virtualHubId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

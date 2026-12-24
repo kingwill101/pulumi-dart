@@ -1,59 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sub_resource_response.dart';
 
 /// Peer Express Route Circuit Connection in an ExpressRouteCircuitPeering resource.
-class PeerExpressRouteCircuitConnectionResponse {
+class const PeerExpressRouteCircuitConnectionResponse({
   /// /29 IP address space to carve out Customer addresses for tunnels.
-  final pulumi.Input<String?>? addressPrefix;
+  final pulumi.Input<String?>? addressPrefix,
+
   /// The resource guid of the authorization used for the express route circuit connection.
-  final pulumi.Input<String?>? authResourceGuid;
+  final pulumi.Input<String?>? authResourceGuid,
+
   /// Express Route Circuit connection state.
-  final pulumi.Input<String> circuitConnectionStatus;
+  required final pulumi.Input<String> circuitConnectionStatus,
+
   /// The name of the express route circuit connection resource.
-  final pulumi.Input<String?>? connectionName;
+  final pulumi.Input<String?>? connectionName,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final pulumi.Input<String> etag;
+  required final pulumi.Input<String> etag,
+
   /// Reference to Express Route Circuit Private Peering Resource of the circuit.
-  final pulumi.Input<SubResourceResponse?>? expressRouteCircuitPeering;
+  final pulumi.Input<SubResourceResponse?>? expressRouteCircuitPeering,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Reference to Express Route Circuit Private Peering Resource of the peered circuit.
-  final pulumi.Input<SubResourceResponse?>? peerExpressRouteCircuitPeering;
+  final pulumi.Input<SubResourceResponse?>? peerExpressRouteCircuitPeering,
+
   /// The provisioning state of the peer express route circuit connection resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Type of the resource.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [PeerExpressRouteCircuitConnectionResponse].
-  /// [addressPrefix] /29 IP address space to carve out Customer addresses for tunnels.
-  /// [authResourceGuid] The resource guid of the authorization used for the express route circuit connection.
-  /// [circuitConnectionStatus] Express Route Circuit connection state.
-  /// [connectionName] The name of the express route circuit connection resource.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [expressRouteCircuitPeering] Reference to Express Route Circuit Private Peering Resource of the circuit.
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [peerExpressRouteCircuitPeering] Reference to Express Route Circuit Private Peering Resource of the peered circuit.
-  /// [provisioningState] The provisioning state of the peer express route circuit connection resource.
-  /// [type] Type of the resource.
-  const PeerExpressRouteCircuitConnectionResponse({
-    this.addressPrefix,
-    this.authResourceGuid,
-    required this.circuitConnectionStatus,
-    this.connectionName,
-    required this.etag,
-    this.expressRouteCircuitPeering,
-    this.id,
-    this.name,
-    this.peerExpressRouteCircuitPeering,
-    required this.provisioningState,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': ?addressPrefix,
@@ -61,28 +46,57 @@ class PeerExpressRouteCircuitConnectionResponse {
       'circuitConnectionStatus': circuitConnectionStatus,
       'connectionName': ?connectionName,
       'etag': etag,
-      'expressRouteCircuitPeering': ?pulumi.Input.mapOptionalInputValue<SubResourceResponse, Map<String, dynamic>>(expressRouteCircuitPeering, (value) => value.toMap()),
+      'expressRouteCircuitPeering':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubResourceResponse,
+            Map<String, dynamic>
+          >(expressRouteCircuitPeering, (value) => value.toMap()),
       'id': ?id,
       'name': ?name,
-      'peerExpressRouteCircuitPeering': ?pulumi.Input.mapOptionalInputValue<SubResourceResponse, Map<String, dynamic>>(peerExpressRouteCircuitPeering, (value) => value.toMap()),
+      'peerExpressRouteCircuitPeering':
+          ?pulumi.Input.mapOptionalInputValue<
+            SubResourceResponse,
+            Map<String, dynamic>
+          >(peerExpressRouteCircuitPeering, (value) => value.toMap()),
       'provisioningState': provisioningState,
       'type': type,
     };
   }
 
-  factory PeerExpressRouteCircuitConnectionResponse.fromMap(Map<String, dynamic> map) {
-    return PeerExpressRouteCircuitConnectionResponse(
-      addressPrefix: (() { final guardedValue = map['addressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authResourceGuid: (() { final guardedValue = map['authResourceGuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      circuitConnectionStatus: pulumi.Input.fromValue(map['circuitConnectionStatus'] as String),
-      connectionName: (() { final guardedValue = map['connectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      etag: pulumi.Input.fromValue(map['etag'] as String),
-      expressRouteCircuitPeering: (() { final guardedValue = map['expressRouteCircuitPeering']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerExpressRouteCircuitPeering: (() { final guardedValue = map['peerExpressRouteCircuitPeering']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeOptionalInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      authResourceGuid: pulumi.decodeOptionalInput(
+        map['authResourceGuid'],
+        pulumi.decodeString,
+      ),
+      circuitConnectionStatus: pulumi.decodeInput(
+        map['circuitConnectionStatus'],
+        pulumi.decodeString,
+      ),
+      connectionName: pulumi.decodeOptionalInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeInput(map['etag'], pulumi.decodeString),
+      expressRouteCircuitPeering: pulumi.decodeOptionalObjectInput(
+        map['expressRouteCircuitPeering'],
+        SubResourceResponse.fromMap,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      peerExpressRouteCircuitPeering: pulumi.decodeOptionalObjectInput(
+        map['peerExpressRouteCircuitPeering'],
+        SubResourceResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

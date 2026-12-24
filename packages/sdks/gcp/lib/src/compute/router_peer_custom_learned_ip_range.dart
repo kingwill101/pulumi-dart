@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouterPeerCustomLearnedIpRange {
+class const RouterPeerCustomLearnedIpRange({
   /// The IP range to learn. The value must be a
   /// CIDR-formatted string.
-  final pulumi.Input<String> range;
-
-  /// Creates a new [RouterPeerCustomLearnedIpRange].
-  /// [range] The IP range to learn. The value must be a
-  const RouterPeerCustomLearnedIpRange({
-    required this.range,
-  });
-
+  required final pulumi.Input<String> range,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'range': range,
-    };
+    return <String, dynamic>{'range': range};
   }
 
-  factory RouterPeerCustomLearnedIpRange.fromMap(Map<String, dynamic> map) {
-    return RouterPeerCustomLearnedIpRange(
-      range: pulumi.Input.fromValue(map['range'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(range: pulumi.decodeInput(map['range'], pulumi.decodeString));
   }
 }

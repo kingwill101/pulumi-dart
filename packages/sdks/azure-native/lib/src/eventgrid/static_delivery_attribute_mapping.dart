@@ -6,11 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class StaticDeliveryAttributeMapping {
   /// Boolean flag to tell if the attribute contains sensitive information .
   final pulumi.Input<bool?>? isSecret;
+
   /// Name of the delivery attribute or header.
   final pulumi.Input<String?>? name;
+
   /// Type of the delivery attribute or header name.
   /// Expected value is 'Static'.
   final pulumi.Input<String> type;
+
   /// Value of the delivery attribute.
   final pulumi.Input<String?>? value;
 
@@ -19,7 +22,7 @@ class StaticDeliveryAttributeMapping {
   /// [name] Name of the delivery attribute or header.
   /// [type] Type of the delivery attribute or header name.
   /// [value] Value of the delivery attribute.
-  StaticDeliveryAttributeMapping({
+  new({
     pulumi.Input<bool?>? isSecret,
     this.name,
     required this.type,
@@ -35,12 +38,12 @@ class StaticDeliveryAttributeMapping {
     };
   }
 
-  factory StaticDeliveryAttributeMapping.fromMap(Map<String, dynamic> map) {
-    return StaticDeliveryAttributeMapping(
-      isSecret: (() { final guardedValue = map['isSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isSecret: pulumi.decodeOptionalInput(map['isSecret'], pulumi.decodeBool),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

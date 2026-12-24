@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsBotVersionLocaleSpecification {
-  final pulumi.Input<String> sourceBotVersion;
-
-  /// Creates a new [V2modelsBotVersionLocaleSpecification].
-  /// [sourceBotVersion] Required.
-  const V2modelsBotVersionLocaleSpecification({
-    required this.sourceBotVersion,
-  });
-
+class const V2modelsBotVersionLocaleSpecification({
+  required final pulumi.Input<String> sourceBotVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceBotVersion': sourceBotVersion,
-    };
+    return <String, dynamic>{'sourceBotVersion': sourceBotVersion};
   }
 
-  factory V2modelsBotVersionLocaleSpecification.fromMap(Map<String, dynamic> map) {
-    return V2modelsBotVersionLocaleSpecification(
-      sourceBotVersion: pulumi.Input.fromValue(map['sourceBotVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceBotVersion: pulumi.decodeInput(
+        map['sourceBotVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The event streaming service type
-enum EventStreamingType implements pulumi.PulumiEnum<String> {
+enum EventStreamingType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   managed("Managed"),
   azure("Azure");
 
-  const EventStreamingType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EventStreamingType fromValue(String value) {
-    for (final item in EventStreamingType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EventStreamingType value: $value');
-  }
+  static EventStreamingType fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Managed" => .managed,
+    "Azure" => .azure,
+    _ => throw ArgumentError('Unknown EventStreamingType value: $value'),
+  };
 }

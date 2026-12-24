@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentityTokenOnly {
+class const IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentityTokenOnly({
   /// ID token audience, or client ID, claim values that you want to accept in your policy store from an OIDC identity provider.
-  final pulumi.Input<List<String>?>? clientIds;
+  final pulumi.Input<List<String>?>? clientIds,
+
   /// Claim that determines the principal in OIDC identity tokens.
-  final pulumi.Input<String?>? principalIdClaim;
-
-  /// Creates a new [IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentityTokenOnly].
-  /// [clientIds] ID token audience, or client ID, claim values that you want to accept in your policy store from an OIDC identity provider.
-  /// [principalIdClaim] Claim that determines the principal in OIDC identity tokens.
-  const IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentityTokenOnly({
-    this.clientIds,
-    this.principalIdClaim,
-  });
-
+  final pulumi.Input<String?>? principalIdClaim,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientIds': ?clientIds,
@@ -23,10 +16,16 @@ class IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentit
     };
   }
 
-  factory IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentityTokenOnly.fromMap(Map<String, dynamic> map) {
-    return IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionIdentityTokenOnly(
-      clientIds: (() { final guardedValue = map['clientIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      principalIdClaim: (() { final guardedValue = map['principalIdClaim']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientIds: pulumi.decodeOptionalInput(
+        map['clientIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalIdClaim: pulumi.decodeOptionalInput(
+        map['principalIdClaim'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

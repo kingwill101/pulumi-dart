@@ -6,13 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OrganizationRole.
 /// {@endtemplate}
 /// {@macro pulumi_index_organization_role_args_doc}
-class OrganizationRoleArgs {
+class const OrganizationRoleArgs({
   /// Human-readable description of what the role grants.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The role's display name, up to 100 bytes. Must be unique within the organization. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Pulumi Cloud organization name.
-  final pulumi.Input<String> organizationName;
+  required final pulumi.Input<String> organizationName,
+
   /// The role's permission descriptor tree.
   ///
   /// **Build this with the helper functions.** They construct the tree for you and validate it before anything reaches Pulumi Cloud:
@@ -25,24 +28,11 @@ class OrganizationRoleArgs {
   /// **When Pulumi Cloud adds a scope** that this provider's enums don't list yet, upgrade the provider to grant it.
   ///
   /// Note: the helpers' output requires pulumi 3.235.0 or later (pulumi/pulumi#22834). Earlier runtimes drop part of it at the SDK boundary; the Python SDK pins the minimum runtime version automatically.
-  final pulumi.Input<Map<String, dynamic>> permissions;
+  required final pulumi.Input<Map<String, dynamic>> permissions,
+
   /// The resource type the role's permissions apply to. Defaults to `global` (the org-wide role that can be assigned to members and teams). Other valid values: `stack`, `environment`, `insights-account`.
-  final pulumi.Input<String?>? resourceType;
-
-  /// Creates a new [OrganizationRoleArgs].
-  /// [description] Human-readable description of what the role grants.
-  /// [name] The role's display name, up to 100 bytes. Must be unique within the organization. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
-  /// [organizationName] The Pulumi Cloud organization name.
-  /// [permissions] The role's permission descriptor tree.
-  /// [resourceType] The resource type the role's permissions apply to. Defaults to `global` (the org-wide role that can be assigned to members and teams). Other valid values: `stack`, `environment`, `insights-account`.
-  const OrganizationRoleArgs({
-    this.description,
-    this.name,
-    required this.organizationName,
-    required this.permissions,
-    this.resourceType,
-  });
-
+  final pulumi.Input<String?>? resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -53,13 +43,25 @@ class OrganizationRoleArgs {
     };
   }
 
-  factory OrganizationRoleArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationRoleArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
-      permissions: pulumi.Input.fromValue((map['permissions'] as Map).cast<String, dynamic>()),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      permissions: pulumi.decodeInput(
+        map['permissions'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

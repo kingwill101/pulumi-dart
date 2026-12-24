@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_az_resiliency_status_args.dart';
 import 'get_managed_az_resiliency_status_result.dart';
 import 'get_managed_cluster_application_args.dart';
@@ -44,15 +45,18 @@ Future<GetManagedAzResiliencyStatusResult> getManagedAzResiliencyStatus(
   return GetManagedAzResiliencyStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedAzResiliencyStatusResult> getManagedAzResiliencyStatusOutput(
+pulumi.Output<GetManagedAzResiliencyStatusResult>
+getManagedAzResiliencyStatusOutput(
   GetManagedAzResiliencyStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedAzResiliencyStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedAzResiliencyStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedAzResiliencyStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedAzResiliencyStatusResult.fromMap);
 }
 
 /// Get a Service Fabric managed cluster resource created or in the process of being created in the specified resource group.
@@ -79,11 +83,13 @@ pulumi.Output<GetManagedClusterResult> getManagedClusterOutput(
   GetManagedClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterResult.fromMap);
 }
 
 /// Get a Service Fabric managed application resource created or in the process of being created in the Service Fabric cluster resource.
@@ -106,15 +112,18 @@ Future<GetManagedClusterApplicationResult> getManagedClusterApplication(
   return GetManagedClusterApplicationResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedClusterApplicationResult> getManagedClusterApplicationOutput(
+pulumi.Output<GetManagedClusterApplicationResult>
+getManagedClusterApplicationOutput(
   GetManagedClusterApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedClusterApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedClusterApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterApplicationResult.fromMap);
 }
 
 /// Get a Service Fabric application type name resource created or in the process of being created in the Service Fabric managed cluster resource.
@@ -137,15 +146,18 @@ Future<GetManagedClusterApplicationTypeResult> getManagedClusterApplicationType(
   return GetManagedClusterApplicationTypeResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedClusterApplicationTypeResult> getManagedClusterApplicationTypeOutput(
+pulumi.Output<GetManagedClusterApplicationTypeResult>
+getManagedClusterApplicationTypeOutput(
   GetManagedClusterApplicationTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedClusterApplicationType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterApplicationTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedClusterApplicationType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterApplicationTypeResult.fromMap);
 }
 
 /// Get a Service Fabric managed application type version resource created or in the process of being created in the Service Fabric managed application type name resource.
@@ -155,7 +167,8 @@ pulumi.Output<GetManagedClusterApplicationTypeResult> getManagedClusterApplicati
 /// Other available API versions: 2023-03-01-preview, 2023-07-01-preview, 2023-09-01-preview, 2023-11-01-preview, 2023-12-01-preview, 2024-02-01-preview, 2024-06-01-preview, 2024-09-01-preview, 2024-11-01-preview, 2025-03-01-preview, 2025-06-01-preview, 2025-10-01-preview, 2026-02-01, 2026-05-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native servicefabric [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_servicefabric_get_managed_cluster_application_type_version_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagedClusterApplicationTypeVersionResult> getManagedClusterApplicationTypeVersion(
+Future<GetManagedClusterApplicationTypeVersionResult>
+getManagedClusterApplicationTypeVersion(
   GetManagedClusterApplicationTypeVersionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -168,15 +181,18 @@ Future<GetManagedClusterApplicationTypeVersionResult> getManagedClusterApplicati
   return GetManagedClusterApplicationTypeVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedClusterApplicationTypeVersionResult> getManagedClusterApplicationTypeVersionOutput(
+pulumi.Output<GetManagedClusterApplicationTypeVersionResult>
+getManagedClusterApplicationTypeVersionOutput(
   GetManagedClusterApplicationTypeVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedClusterApplicationTypeVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterApplicationTypeVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedClusterApplicationTypeVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterApplicationTypeVersionResult.fromMap);
 }
 
 /// Gets a fault simulation by the simulationId.
@@ -199,15 +215,18 @@ Future<GetManagedClusterFaultSimulationResult> getManagedClusterFaultSimulation(
   return GetManagedClusterFaultSimulationResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedClusterFaultSimulationResult> getManagedClusterFaultSimulationOutput(
+pulumi.Output<GetManagedClusterFaultSimulationResult>
+getManagedClusterFaultSimulationOutput(
   GetManagedClusterFaultSimulationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedClusterFaultSimulation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterFaultSimulationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedClusterFaultSimulation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterFaultSimulationResult.fromMap);
 }
 
 /// Get a Service Fabric service resource created or in the process of being created in the Service Fabric managed application resource.
@@ -234,11 +253,13 @@ pulumi.Output<GetManagedClusterServiceResult> getManagedClusterServiceOutput(
   GetManagedClusterServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedClusterService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedClusterServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedClusterService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedClusterServiceResult.fromMap);
 }
 
 /// Action to get Maintenance Window Status of the Service Fabric Managed Clusters.
@@ -248,7 +269,8 @@ pulumi.Output<GetManagedClusterServiceResult> getManagedClusterServiceOutput(
 /// Other available API versions: 2023-07-01-preview, 2023-09-01-preview, 2023-11-01-preview, 2023-12-01-preview, 2024-02-01-preview, 2024-06-01-preview, 2024-09-01-preview, 2024-11-01-preview, 2025-03-01-preview, 2025-06-01-preview, 2025-10-01-preview, 2026-02-01, 2026-05-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native servicefabric [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_servicefabric_get_managed_maintenance_window_status_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagedMaintenanceWindowStatusResult> getManagedMaintenanceWindowStatus(
+Future<GetManagedMaintenanceWindowStatusResult>
+getManagedMaintenanceWindowStatus(
   GetManagedMaintenanceWindowStatusArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -261,15 +283,18 @@ Future<GetManagedMaintenanceWindowStatusResult> getManagedMaintenanceWindowStatu
   return GetManagedMaintenanceWindowStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedMaintenanceWindowStatusResult> getManagedMaintenanceWindowStatusOutput(
+pulumi.Output<GetManagedMaintenanceWindowStatusResult>
+getManagedMaintenanceWindowStatusOutput(
   GetManagedMaintenanceWindowStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getManagedMaintenanceWindowStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedMaintenanceWindowStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getManagedMaintenanceWindowStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedMaintenanceWindowStatusResult.fromMap);
 }
 
 /// Get a Service Fabric node type of a given managed cluster.
@@ -296,11 +321,13 @@ pulumi.Output<GetNodeTypeResult> getNodeTypeOutput(
   GetNodeTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getNodeType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getNodeType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTypeResult.fromMap);
 }
 
 /// Gets a fault simulation by the simulationId.
@@ -323,15 +350,18 @@ Future<GetNodeTypeFaultSimulationResult> getNodeTypeFaultSimulation(
   return GetNodeTypeFaultSimulationResult.fromMap(result);
 }
 
-pulumi.Output<GetNodeTypeFaultSimulationResult> getNodeTypeFaultSimulationOutput(
+pulumi.Output<GetNodeTypeFaultSimulationResult>
+getNodeTypeFaultSimulationOutput(
   GetNodeTypeFaultSimulationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:getNodeTypeFaultSimulation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNodeTypeFaultSimulationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:getNodeTypeFaultSimulation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNodeTypeFaultSimulationResult.fromMap);
 }
 
 /// Gets the list of recent fault simulations for the cluster.
@@ -341,7 +371,8 @@ pulumi.Output<GetNodeTypeFaultSimulationResult> getNodeTypeFaultSimulationOutput
 /// Other available API versions: 2025-03-01-preview, 2025-06-01-preview, 2025-10-01-preview, 2026-05-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native servicefabric [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_servicefabric_list_managed_cluster_fault_simulation_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListManagedClusterFaultSimulationResult> listManagedClusterFaultSimulation(
+Future<ListManagedClusterFaultSimulationResult>
+listManagedClusterFaultSimulation(
   ListManagedClusterFaultSimulationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -354,15 +385,18 @@ Future<ListManagedClusterFaultSimulationResult> listManagedClusterFaultSimulatio
   return ListManagedClusterFaultSimulationResult.fromMap(result);
 }
 
-pulumi.Output<ListManagedClusterFaultSimulationResult> listManagedClusterFaultSimulationOutput(
+pulumi.Output<ListManagedClusterFaultSimulationResult>
+listManagedClusterFaultSimulationOutput(
   ListManagedClusterFaultSimulationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:listManagedClusterFaultSimulation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListManagedClusterFaultSimulationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:listManagedClusterFaultSimulation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListManagedClusterFaultSimulationResult.fromMap);
 }
 
 /// Gets the list of recent fault simulations for the node type.
@@ -385,13 +419,16 @@ Future<ListNodeTypeFaultSimulationResult> listNodeTypeFaultSimulation(
   return ListNodeTypeFaultSimulationResult.fromMap(result);
 }
 
-pulumi.Output<ListNodeTypeFaultSimulationResult> listNodeTypeFaultSimulationOutput(
+pulumi.Output<ListNodeTypeFaultSimulationResult>
+listNodeTypeFaultSimulationOutput(
   ListNodeTypeFaultSimulationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabric:listNodeTypeFaultSimulation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNodeTypeFaultSimulationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabric:listNodeTypeFaultSimulation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNodeTypeFaultSimulationResult.fromMap);
 }

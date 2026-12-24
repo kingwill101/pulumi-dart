@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the type of job.
-enum JobOutputType implements pulumi.PulumiEnum<String> {
+enum JobOutputType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   uriFile("uri_file"),
   uriFolder("uri_folder"),
   mltable("mltable"),
@@ -9,16 +10,13 @@ enum JobOutputType implements pulumi.PulumiEnum<String> {
   mlflowModel("mlflow_model"),
   tritonModel("triton_model");
 
-  const JobOutputType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobOutputType fromValue(String value) {
-    for (final item in JobOutputType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobOutputType value: $value');
-  }
+  static JobOutputType fromValue(String value) => switch (value) {
+    "uri_file" => .uriFile,
+    "uri_folder" => .uriFolder,
+    "mltable" => .mltable,
+    "custom_model" => .customModel,
+    "mlflow_model" => .mlflowModel,
+    "triton_model" => .tritonModel,
+    _ => throw ArgumentError('Unknown JobOutputType value: $value'),
+  };
 }

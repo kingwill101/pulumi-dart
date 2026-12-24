@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Route Filter Rule Resource.
-class RouteFilterRule {
+class const RouteFilterRule({
   /// The access type of the rule.
-  final pulumi.Input<dynamic> access;
+  required final pulumi.Input<dynamic> access,
+
   /// The collection for bgp community values to filter on. e.g. ['12076:5010','12076:5020'].
-  final pulumi.Input<List<String>> communities;
+  required final pulumi.Input<List<String>> communities,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Resource location.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The rule type of the rule.
-  final pulumi.Input<dynamic> routeFilterRuleType;
-
-  /// Creates a new [RouteFilterRule].
-  /// [access] The access type of the rule.
-  /// [communities] The collection for bgp community values to filter on. e.g. ['12076:5010','12076:5020'].
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [routeFilterRuleType] The rule type of the rule.
-  const RouteFilterRule({
-    required this.access,
-    required this.communities,
-    this.id,
-    this.location,
-    this.name,
-    required this.routeFilterRuleType,
-  });
-
+  required final pulumi.Input<dynamic> routeFilterRuleType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'access': access,
@@ -44,14 +33,23 @@ class RouteFilterRule {
     };
   }
 
-  factory RouteFilterRule.fromMap(Map<String, dynamic> map) {
-    return RouteFilterRule(
-      access: pulumi.Input.fromValue(map['access']),
-      communities: pulumi.Input.fromValue((map['communities'] as List).cast<String>()),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeFilterRuleType: pulumi.Input.fromValue(map['routeFilterRuleType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      access: pulumi.decodeInput(map['access'], (value) => value),
+      communities: pulumi.decodeInput(
+        map['communities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      routeFilterRuleType: pulumi.decodeInput(
+        map['routeFilterRuleType'],
+        (value) => value,
+      ),
     );
   }
 }

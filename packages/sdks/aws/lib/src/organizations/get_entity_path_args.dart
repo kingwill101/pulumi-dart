@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEntityPath.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_entity_path_get_entity_path_args_doc}
-class GetEntityPathArgs {
+class const GetEntityPathArgs({
   /// Entity ID. Must be an organizational unit (OU) or AWS account ID.
-  final pulumi.Input<String> entityId;
-
-  /// Creates a new [GetEntityPathArgs].
-  /// [entityId] Entity ID. Must be an organizational unit (OU) or AWS account ID.
-  const GetEntityPathArgs({
-    required this.entityId,
-  });
-
+  required final pulumi.Input<String> entityId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'entityId': entityId,
-    };
+    return <String, dynamic>{'entityId': entityId};
   }
 
-  factory GetEntityPathArgs.fromMap(Map<String, dynamic> map) {
-    return GetEntityPathArgs(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
     );
   }
 }

@@ -1,46 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_properties_ssh.dart';
 
 /// Windows Configuration for the virtual machine
-class VirtualMachinePropertiesWindowsConfiguration {
+class const VirtualMachinePropertiesWindowsConfiguration({
   /// Whether to EnableAutomaticUpdates on the machine
-  final pulumi.Input<bool?>? enableAutomaticUpdates;
+  final pulumi.Input<bool?>? enableAutomaticUpdates,
+
   /// Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual machine creation process.
-  final pulumi.Input<bool?>? provisionVMAgent;
+  final pulumi.Input<bool?>? provisionVMAgent,
+
   /// SSH Configuration
-  final pulumi.Input<VirtualMachinePropertiesSsh?>? ssh;
+  final pulumi.Input<VirtualMachinePropertiesSsh?>? ssh,
+
   /// TimeZone for the virtual machine
-  final pulumi.Input<String?>? timeZone;
-
-  /// Creates a new [VirtualMachinePropertiesWindowsConfiguration].
-  /// [enableAutomaticUpdates] Whether to EnableAutomaticUpdates on the machine
-  /// [provisionVMAgent] Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual machine creation process.
-  /// [ssh] SSH Configuration
-  /// [timeZone] TimeZone for the virtual machine
-  const VirtualMachinePropertiesWindowsConfiguration({
-    this.enableAutomaticUpdates,
-    this.provisionVMAgent,
-    this.ssh,
-    this.timeZone,
-  });
-
+  final pulumi.Input<String?>? timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableAutomaticUpdates': ?enableAutomaticUpdates,
       'provisionVMAgent': ?provisionVMAgent,
-      'ssh': ?pulumi.Input.mapOptionalInputValue<VirtualMachinePropertiesSsh, Map<String, dynamic>>(ssh, (value) => value.toMap()),
+      'ssh':
+          ?pulumi.Input.mapOptionalInputValue<
+            VirtualMachinePropertiesSsh,
+            Map<String, dynamic>
+          >(ssh, (value) => value.toMap()),
       'timeZone': ?timeZone,
     };
   }
 
-  factory VirtualMachinePropertiesWindowsConfiguration.fromMap(Map<String, dynamic> map) {
-    return VirtualMachinePropertiesWindowsConfiguration(
-      enableAutomaticUpdates: (() { final guardedValue = map['enableAutomaticUpdates']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      provisionVMAgent: (() { final guardedValue = map['provisionVMAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ssh: (() { final guardedValue = map['ssh']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VirtualMachinePropertiesSsh.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      timeZone: (() { final guardedValue = map['timeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableAutomaticUpdates: pulumi.decodeOptionalInput(
+        map['enableAutomaticUpdates'],
+        pulumi.decodeBool,
+      ),
+      provisionVMAgent: pulumi.decodeOptionalInput(
+        map['provisionVMAgent'],
+        pulumi.decodeBool,
+      ),
+      ssh: pulumi.decodeOptionalObjectInput(
+        map['ssh'],
+        VirtualMachinePropertiesSsh.fromMap,
+      ),
+      timeZone: pulumi.decodeOptionalInput(
+        map['timeZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

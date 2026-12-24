@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiEventConfigLogConfig {
+class const ApiEventConfigLogConfig({
   /// ARN of the IAM role for CloudWatch logs.
-  final pulumi.Input<String> cloudwatchLogsRoleArn;
+  required final pulumi.Input<String> cloudwatchLogsRoleArn,
+
   /// Log level. Valid values: `NONE`, `ERROR`, `ALL`, `INFO`, `DEBUG`.
-  final pulumi.Input<String> logLevel;
-
-  /// Creates a new [ApiEventConfigLogConfig].
-  /// [cloudwatchLogsRoleArn] ARN of the IAM role for CloudWatch logs.
-  /// [logLevel] Log level. Valid values: `NONE`, `ERROR`, `ALL`, `INFO`, `DEBUG`.
-  const ApiEventConfigLogConfig({
-    required this.cloudwatchLogsRoleArn,
-    required this.logLevel,
-  });
-
+  required final pulumi.Input<String> logLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchLogsRoleArn': cloudwatchLogsRoleArn,
@@ -23,10 +16,13 @@ class ApiEventConfigLogConfig {
     };
   }
 
-  factory ApiEventConfigLogConfig.fromMap(Map<String, dynamic> map) {
-    return ApiEventConfigLogConfig(
-      cloudwatchLogsRoleArn: pulumi.Input.fromValue(map['cloudwatchLogsRoleArn'] as String),
-      logLevel: pulumi.Input.fromValue(map['logLevel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLogsRoleArn: pulumi.decodeInput(
+        map['cloudwatchLogsRoleArn'],
+        pulumi.decodeString,
+      ),
+      logLevel: pulumi.decodeInput(map['logLevel'], pulumi.decodeString),
     );
   }
 }

@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the archive
-class AmlFilesystemArchiveResponseStatus {
+class const AmlFilesystemArchiveResponseStatus({
   /// Server-defined error code for the archive operation
-  final pulumi.Input<String> errorCode;
+  required final pulumi.Input<String> errorCode,
+
   /// Server-defined error message for the archive operation
-  final pulumi.Input<String> errorMessage;
+  required final pulumi.Input<String> errorMessage,
+
   /// The time of the last completed archive operation
-  final pulumi.Input<String> lastCompletionTime;
+  required final pulumi.Input<String> lastCompletionTime,
+
   /// The time the latest archive operation started
-  final pulumi.Input<String> lastStartedTime;
+  required final pulumi.Input<String> lastStartedTime,
+
   /// The completion percentage of the archive operation
-  final pulumi.Input<int> percentComplete;
+  required final pulumi.Input<int> percentComplete,
+
   /// The state of the archive operation
-  final pulumi.Input<String> state;
-
-  /// Creates a new [AmlFilesystemArchiveResponseStatus].
-  /// [errorCode] Server-defined error code for the archive operation
-  /// [errorMessage] Server-defined error message for the archive operation
-  /// [lastCompletionTime] The time of the last completed archive operation
-  /// [lastStartedTime] The time the latest archive operation started
-  /// [percentComplete] The completion percentage of the archive operation
-  /// [state] The state of the archive operation
-  const AmlFilesystemArchiveResponseStatus({
-    required this.errorCode,
-    required this.errorMessage,
-    required this.lastCompletionTime,
-    required this.lastStartedTime,
-    required this.percentComplete,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': errorCode,
@@ -44,14 +33,26 @@ class AmlFilesystemArchiveResponseStatus {
     };
   }
 
-  factory AmlFilesystemArchiveResponseStatus.fromMap(Map<String, dynamic> map) {
-    return AmlFilesystemArchiveResponseStatus(
-      errorCode: pulumi.Input.fromValue(map['errorCode'] as String),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      lastCompletionTime: pulumi.Input.fromValue(map['lastCompletionTime'] as String),
-      lastStartedTime: pulumi.Input.fromValue(map['lastStartedTime'] as String),
-      percentComplete: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['percentComplete'])),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeInput(map['errorCode'], pulumi.decodeString),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      lastCompletionTime: pulumi.decodeInput(
+        map['lastCompletionTime'],
+        pulumi.decodeString,
+      ),
+      lastStartedTime: pulumi.decodeInput(
+        map['lastStartedTime'],
+        pulumi.decodeString,
+      ),
+      percentComplete: pulumi.decodeInput(
+        map['percentComplete'],
+        pulumi.decodeInt,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

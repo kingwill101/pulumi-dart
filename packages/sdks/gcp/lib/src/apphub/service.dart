@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_args.dart';
 import 'service_attributes.dart';
 import 'service_service_property.dart';
@@ -1974,11 +1975,14 @@ import 'service_state.dart';
 class Service extends pulumi.CustomResource {
   /// Part of `parent`.  Full resource name of a parent Application. Example: projects/{HOST_PROJECT_ID}/locations/{LOCATION}/applications/{APPLICATION_ID}
   late final pulumi.Output<String> applicationId;
+
   /// Consumer provided attributes.
   /// Structure is documented below.
   late final pulumi.Output<ServiceAttributes?> attributes;
+
   /// Output only. Create time.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1986,33 +1990,45 @@ class Service extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-defined description of a Service.
   late final pulumi.Output<String?> description;
+
   /// Immutable. The resource name of the original discovered service.
   late final pulumi.Output<String> discoveredService;
+
   /// User-defined name for the Service.
   late final pulumi.Output<String?> displayName;
+
   /// Part of `parent`.  Full resource name of a parent Application. Example: projects/{HOST_PROJECT_ID}/locations/{LOCATION}/applications/{APPLICATION_ID}
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of a Service. Format:
   /// "projects/{host-project-id}/locations/{location}/applications/{application-id}/services/{service-id}"
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Service identifier.
   late final pulumi.Output<String> serviceId;
+
   /// Properties of an underlying cloud resource that can comprise a Service.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceServiceProperty>> serviceProperties;
+
   /// Reference to an underlying networking resource that can comprise a Service.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceServiceReference>> serviceReferences;
+
   /// Output only. Service state. Possible values: STATE_UNSPECIFIED CREATING ACTIVE DELETING DETACHED
   late final pulumi.Output<String> state;
+
   /// Output only. A universally unique identifier (UUID) for the `Service` in the UUID4
   /// format.
   late final pulumi.Output<String> uid;
+
   /// Output only. Update time.
   late final pulumi.Output<String> updateTime;
 
@@ -2025,13 +2041,17 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apphub/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ServiceAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<ServiceAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2041,8 +2061,22 @@ class Service extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
-    serviceProperties = registerOutput<List<ServiceServiceProperty>>('serviceProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceServiceProperty>(guardedValue, (value) => ServiceServiceProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceReferences = registerOutput<List<ServiceServiceReference>>('serviceReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceServiceReference>(guardedValue, (value) => ServiceServiceReference.fromMap((value as Map).cast<String, dynamic>())); });
+    serviceProperties = registerOutput<List<ServiceServiceProperty>>(
+      'serviceProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceServiceProperty.fromMap),
+      ),
+    );
+    serviceReferences = registerOutput<List<ServiceServiceReference>>(
+      'serviceReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceServiceReference.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -2067,13 +2101,17 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apphub/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ServiceAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<ServiceAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -2083,8 +2121,22 @@ class Service extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
-    serviceProperties = registerOutput<List<ServiceServiceProperty>>('serviceProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceServiceProperty>(guardedValue, (value) => ServiceServiceProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceReferences = registerOutput<List<ServiceServiceReference>>('serviceReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceServiceReference>(guardedValue, (value) => ServiceServiceReference.fromMap((value as Map).cast<String, dynamic>())); });
+    serviceProperties = registerOutput<List<ServiceServiceProperty>>(
+      'serviceProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceServiceProperty.fromMap),
+      ),
+    );
+    serviceReferences = registerOutput<List<ServiceServiceReference>>(
+      'serviceReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceServiceReference.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -2100,18 +2152,36 @@ class Service extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ServiceAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<ServiceAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     discoveredService = registerOutput<String>('discoveredService');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceId = registerOutput<String>('serviceId');
-    serviceProperties = registerOutput<List<ServiceServiceProperty>>('serviceProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceServiceProperty>(guardedValue, (value) => ServiceServiceProperty.fromMap((value as Map).cast<String, dynamic>())); });
-    serviceReferences = registerOutput<List<ServiceServiceReference>>('serviceReferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceServiceReference>(guardedValue, (value) => ServiceServiceReference.fromMap((value as Map).cast<String, dynamic>())); });
+    serviceProperties = registerOutput<List<ServiceServiceProperty>>(
+      'serviceProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceServiceProperty.fromMap),
+      ),
+    );
+    serviceReferences = registerOutput<List<ServiceServiceReference>>(
+      'serviceReferences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ServiceServiceReference.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

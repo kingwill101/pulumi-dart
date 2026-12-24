@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExpressRoutePort.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_express_route_port_args_doc}
-class GetExpressRoutePortArgs {
+class const GetExpressRoutePortArgs({
   /// The name of ExpressRoutePort.
-  final pulumi.Input<String> expressRoutePortName;
+  required final pulumi.Input<String> expressRoutePortName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExpressRoutePortArgs].
-  /// [expressRoutePortName] The name of ExpressRoutePort.
-  /// [resourceGroupName] The name of the resource group.
-  const GetExpressRoutePortArgs({
-    required this.expressRoutePortName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressRoutePortName': expressRoutePortName,
@@ -27,10 +20,16 @@ class GetExpressRoutePortArgs {
     };
   }
 
-  factory GetExpressRoutePortArgs.fromMap(Map<String, dynamic> map) {
-    return GetExpressRoutePortArgs(
-      expressRoutePortName: pulumi.Input.fromValue(map['expressRoutePortName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressRoutePortName: pulumi.decodeInput(
+        map['expressRoutePortName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

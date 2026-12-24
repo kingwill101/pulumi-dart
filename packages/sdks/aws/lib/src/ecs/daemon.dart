@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'daemon_args.dart';
 import 'daemon_deployment_configuration.dart';
 import 'daemon_state.dart';
@@ -516,30 +517,44 @@ import 'daemon_timeouts.dart';
 class Daemon extends pulumi.CustomResource {
   /// ARN of the daemon.
   late final pulumi.Output<String> arn;
+
   /// Set of capacity provider ARNs to use for the daemon.
   late final pulumi.Output<List<String>> capacityProviderArns;
+
   /// ARN of the ECS cluster where the daemon will run.
   late final pulumi.Output<String> clusterArn;
+
   /// ARN of the daemon task definition to use for the daemon. Drift is not detected on this attribute because the API may report a stale revision while a deployment is in progress.
   late final pulumi.Output<String> daemonTaskDefinitionArn;
+
   /// ARN of the most recent daemon deployment.
   late final pulumi.Output<String> deploymentArn;
+
   /// Configuration for daemon deployments. See Deployment Configuration below.
-  late final pulumi.Output<DaemonDeploymentConfiguration?> deploymentConfiguration;
+  late final pulumi.Output<DaemonDeploymentConfiguration?>
+  deploymentConfiguration;
+
   /// Whether to enable Amazon ECS managed tags for the tasks within the daemon.
   late final pulumi.Output<bool?> enableEcsManagedTags;
+
   /// Whether to enable Amazon ECS Exec for the tasks within the daemon.
   late final pulumi.Output<bool?> enableExecuteCommand;
+
   /// Name of the daemon.
   late final pulumi.Output<String> name;
+
   /// Whether to propagate tags from the daemon to tasks. Valid values are `DAEMON` or `NONE`.
   late final pulumi.Output<String?> propagateTags;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the daemon. Valid values are `ACTIVE` or `DELETE_IN_PROGRESS`.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<DaemonTimeouts?> timeouts;
@@ -548,31 +563,56 @@ class Daemon extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Daemon]. {@macro pulumi_ecs_daemon_daemon_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Daemon(
-    String name, {
-    DaemonArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:ecs/daemon:Daemon',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Daemon(String name, {DaemonArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:ecs/daemon:Daemon',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    capacityProviderArns = registerOutput<List<String>>('capacityProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    capacityProviderArns = registerOutput<List<String>>(
+      'capacityProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterArn = registerOutput<String>('clusterArn');
     daemonTaskDefinitionArn = registerOutput<String>('daemonTaskDefinitionArn');
     deploymentArn = registerOutput<String>('deploymentArn');
-    deploymentConfiguration = registerOutput<DaemonDeploymentConfiguration?>('deploymentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonDeploymentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentConfiguration = registerOutput<DaemonDeploymentConfiguration?>(
+      'deploymentConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonDeploymentConfiguration.fromMap,
+      ),
+    );
     enableEcsManagedTags = registerOutput<bool?>('enableEcsManagedTags');
     enableExecuteCommand = registerOutput<bool?>('enableExecuteCommand');
     this.name = registerOutput<String>('name');
     propagateTags = registerOutput<String?>('propagateTags');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DaemonTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DaemonTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DaemonTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Daemon] resource's state with the given [name] and [id].
@@ -594,26 +634,54 @@ class Daemon extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/daemon:Daemon',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/daemon:Daemon',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderArns = registerOutput<List<String>>('capacityProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    capacityProviderArns = registerOutput<List<String>>(
+      'capacityProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterArn = registerOutput<String>('clusterArn');
     daemonTaskDefinitionArn = registerOutput<String>('daemonTaskDefinitionArn');
     deploymentArn = registerOutput<String>('deploymentArn');
-    deploymentConfiguration = registerOutput<DaemonDeploymentConfiguration?>('deploymentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonDeploymentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentConfiguration = registerOutput<DaemonDeploymentConfiguration?>(
+      'deploymentConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonDeploymentConfiguration.fromMap,
+      ),
+    );
     enableEcsManagedTags = registerOutput<bool?>('enableEcsManagedTags');
     enableExecuteCommand = registerOutput<bool?>('enableExecuteCommand');
     this.name = registerOutput<String>('name');
     propagateTags = registerOutput<String?>('propagateTags');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DaemonTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DaemonTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DaemonTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Daemon] resource.
@@ -626,19 +694,47 @@ class Daemon extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    capacityProviderArns = registerOutput<List<String>>('capacityProviderArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    capacityProviderArns = registerOutput<List<String>>(
+      'capacityProviderArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     clusterArn = registerOutput<String>('clusterArn');
     daemonTaskDefinitionArn = registerOutput<String>('daemonTaskDefinitionArn');
     deploymentArn = registerOutput<String>('deploymentArn');
-    deploymentConfiguration = registerOutput<DaemonDeploymentConfiguration?>('deploymentConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonDeploymentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deploymentConfiguration = registerOutput<DaemonDeploymentConfiguration?>(
+      'deploymentConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DaemonDeploymentConfiguration.fromMap,
+      ),
+    );
     enableEcsManagedTags = registerOutput<bool?>('enableEcsManagedTags');
     enableExecuteCommand = registerOutput<bool?>('enableExecuteCommand');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     propagateTags = registerOutput<String?>('propagateTags');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<DaemonTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DaemonTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<DaemonTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DaemonTimeouts.fromMap),
+    );
   }
 }

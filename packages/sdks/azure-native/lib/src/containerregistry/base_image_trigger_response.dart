@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class BaseImageTriggerResponse {
   /// The type of the auto trigger for base image dependency updates.
   final pulumi.Input<String> baseImageTriggerType;
+
   /// The name of the trigger.
   final pulumi.Input<String> name;
+
   /// The current status of trigger.
   final pulumi.Input<String?>? status;
+
   /// The endpoint URL for receiving update triggers.
   final pulumi.Input<String?>? updateTriggerEndpoint;
+
   /// Type of Payload body for Base image update triggers.
   final pulumi.Input<String?>? updateTriggerPayloadType;
 
@@ -21,7 +25,7 @@ class BaseImageTriggerResponse {
   /// [status] The current status of trigger.
   /// [updateTriggerEndpoint] The endpoint URL for receiving update triggers.
   /// [updateTriggerPayloadType] Type of Payload body for Base image update triggers.
-  BaseImageTriggerResponse({
+  new({
     required this.baseImageTriggerType,
     required this.name,
     pulumi.Input<String?>? status,
@@ -39,13 +43,22 @@ class BaseImageTriggerResponse {
     };
   }
 
-  factory BaseImageTriggerResponse.fromMap(Map<String, dynamic> map) {
-    return BaseImageTriggerResponse(
-      baseImageTriggerType: pulumi.Input.fromValue(map['baseImageTriggerType'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTriggerEndpoint: (() { final guardedValue = map['updateTriggerEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTriggerPayloadType: (() { final guardedValue = map['updateTriggerPayloadType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baseImageTriggerType: pulumi.decodeInput(
+        map['baseImageTriggerType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      updateTriggerEndpoint: pulumi.decodeOptionalInput(
+        map['updateTriggerEndpoint'],
+        pulumi.decodeString,
+      ),
+      updateTriggerPayloadType: pulumi.decodeOptionalInput(
+        map['updateTriggerPayloadType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

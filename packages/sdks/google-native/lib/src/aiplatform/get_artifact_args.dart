@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getArtifact.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_artifact_args_doc}
-class GetArtifactArgs {
-  final pulumi.Input<String> artifactId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> metadataStoreId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetArtifactArgs].
-  /// [artifactId] Required.
-  /// [location] Required.
-  /// [metadataStoreId] Required.
-  /// [project] Optional.
-  const GetArtifactArgs({
-    required this.artifactId,
-    required this.location,
-    required this.metadataStoreId,
-    this.project,
-  });
-
+class const GetArtifactArgs({
+  required final pulumi.Input<String> artifactId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> metadataStoreId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactId': artifactId,
@@ -33,12 +21,15 @@ class GetArtifactArgs {
     };
   }
 
-  factory GetArtifactArgs.fromMap(Map<String, dynamic> map) {
-    return GetArtifactArgs(
-      artifactId: pulumi.Input.fromValue(map['artifactId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      metadataStoreId: pulumi.Input.fromValue(map['metadataStoreId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactId: pulumi.decodeInput(map['artifactId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      metadataStoreId: pulumi.decodeInput(
+        map['metadataStoreId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'settings_access_settings.dart';
 import 'settings_application_settings.dart';
 import 'settings_args.dart';
@@ -956,9 +957,11 @@ class Settings extends pulumi.CustomResource {
   /// Top level wrapper for all access related setting in IAP.
   /// Structure is documented below.
   late final pulumi.Output<SettingsAccessSettings?> accessSettings;
+
   /// Top level wrapper for all application related settings in IAP.
   /// Structure is documented below.
   late final pulumi.Output<SettingsApplicationSettings?> applicationSettings;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -966,6 +969,7 @@ class Settings extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The resource name of the IAP protected resource. Name can have below resources:
   /// * organizations/{organization_id}
   /// * folders/{folder_id}
@@ -993,13 +997,21 @@ class Settings extends pulumi.CustomResource {
     SettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iap/settings:Settings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    accessSettings = registerOutput<SettingsAccessSettings?>('accessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    applicationSettings = registerOutput<SettingsApplicationSettings?>('applicationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsApplicationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:iap/settings:Settings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    accessSettings = registerOutput<SettingsAccessSettings?>(
+      'accessSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsAccessSettings.fromMap),
+    );
+    applicationSettings = registerOutput<SettingsApplicationSettings?>(
+      'applicationSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsApplicationSettings.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
   }
@@ -1023,13 +1035,21 @@ class Settings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iap/settings:Settings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessSettings = registerOutput<SettingsAccessSettings?>('accessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    applicationSettings = registerOutput<SettingsApplicationSettings?>('applicationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsApplicationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:iap/settings:Settings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessSettings = registerOutput<SettingsAccessSettings?>(
+      'accessSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsAccessSettings.fromMap),
+    );
+    applicationSettings = registerOutput<SettingsApplicationSettings?>(
+      'applicationSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsApplicationSettings.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
   }
@@ -1043,9 +1063,17 @@ class Settings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessSettings = registerOutput<SettingsAccessSettings?>('accessSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsAccessSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    applicationSettings = registerOutput<SettingsApplicationSettings?>('applicationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SettingsApplicationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessSettings = registerOutput<SettingsAccessSettings?>(
+      'accessSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsAccessSettings.fromMap),
+    );
+    applicationSettings = registerOutput<SettingsApplicationSettings?>(
+      'applicationSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SettingsApplicationSettings.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiTrainingPipelineInputDataConfigGcsDestination {
+class const AiTrainingPipelineInputDataConfigGcsDestination({
   /// The Cloud Storage URI prefix to write to.
-  final pulumi.Input<String> outputUriPrefix;
-
-  /// Creates a new [AiTrainingPipelineInputDataConfigGcsDestination].
-  /// [outputUriPrefix] The Cloud Storage URI prefix to write to.
-  const AiTrainingPipelineInputDataConfigGcsDestination({
-    required this.outputUriPrefix,
-  });
-
+  required final pulumi.Input<String> outputUriPrefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'outputUriPrefix': outputUriPrefix,
-    };
+    return <String, dynamic>{'outputUriPrefix': outputUriPrefix};
   }
 
-  factory AiTrainingPipelineInputDataConfigGcsDestination.fromMap(Map<String, dynamic> map) {
-    return AiTrainingPipelineInputDataConfigGcsDestination(
-      outputUriPrefix: pulumi.Input.fromValue(map['outputUriPrefix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      outputUriPrefix: pulumi.decodeInput(
+        map['outputUriPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

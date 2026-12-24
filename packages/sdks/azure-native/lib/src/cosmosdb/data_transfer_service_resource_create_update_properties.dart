@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties for Create or Update request for DataTransferServiceResource
-class DataTransferServiceResourceCreateUpdateProperties {
+class const DataTransferServiceResourceCreateUpdateProperties({
   /// Instance count for the service.
-  final pulumi.Input<int?>? instanceCount;
+  final pulumi.Input<int?>? instanceCount,
+
   /// Instance type for the service.
-  final pulumi.Input<dynamic>? instanceSize;
+  final pulumi.Input<dynamic>? instanceSize,
+
   /// ServiceType for the service.
   /// Expected value is 'DataTransfer'.
-  final pulumi.Input<String> serviceType;
-
-  /// Creates a new [DataTransferServiceResourceCreateUpdateProperties].
-  /// [instanceCount] Instance count for the service.
-  /// [instanceSize] Instance type for the service.
-  /// [serviceType] ServiceType for the service.
-  const DataTransferServiceResourceCreateUpdateProperties({
-    this.instanceCount,
-    this.instanceSize,
-    required this.serviceType,
-  });
-
+  required final pulumi.Input<String> serviceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceCount': ?instanceCount,
@@ -30,11 +22,17 @@ class DataTransferServiceResourceCreateUpdateProperties {
     };
   }
 
-  factory DataTransferServiceResourceCreateUpdateProperties.fromMap(Map<String, dynamic> map) {
-    return DataTransferServiceResourceCreateUpdateProperties(
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceSize: (() { final guardedValue = map['instanceSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serviceType: pulumi.Input.fromValue(map['serviceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      instanceSize: pulumi.decodeOptionalInput(
+        map['instanceSize'],
+        (value) => value,
+      ),
+      serviceType: pulumi.decodeInput(map['serviceType'], pulumi.decodeString),
     );
   }
 }

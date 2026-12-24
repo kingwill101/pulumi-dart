@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcPeeringConnectionAccepter {
+class const VpcPeeringConnectionAccepter({
   /// Whether to allow a local VPC to resolve public DNS hostnames to private IP addresses when queried from instances in the peer VPC.
-  final pulumi.Input<bool?>? allowRemoteVpcDnsResolution;
-
-  /// Creates a new [VpcPeeringConnectionAccepter].
-  /// [allowRemoteVpcDnsResolution] Whether to allow a local VPC to resolve public DNS hostnames to private IP addresses when queried from instances in the peer VPC.
-  const VpcPeeringConnectionAccepter({
-    this.allowRemoteVpcDnsResolution,
-  });
-
+  final pulumi.Input<bool?>? allowRemoteVpcDnsResolution,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowRemoteVpcDnsResolution': ?allowRemoteVpcDnsResolution,
     };
   }
 
-  factory VpcPeeringConnectionAccepter.fromMap(Map<String, dynamic> map) {
-    return VpcPeeringConnectionAccepter(
-      allowRemoteVpcDnsResolution: (() { final guardedValue = map['allowRemoteVpcDnsResolution']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowRemoteVpcDnsResolution: pulumi.decodeOptionalInput(
+        map['allowRemoteVpcDnsResolution'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

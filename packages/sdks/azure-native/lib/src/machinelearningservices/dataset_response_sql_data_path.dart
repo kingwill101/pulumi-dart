@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sql Query/Table/Stored Procedure details.
-class DatasetResponseSqlDataPath {
+class const DatasetResponseSqlDataPath({
   /// SQL query timeout. Unit in seconds.
-  final pulumi.Input<double> queryTimeout;
+  required final pulumi.Input<double> queryTimeout,
+
   /// SQL query
-  final pulumi.Input<String> sqlQuery;
+  required final pulumi.Input<String> sqlQuery,
+
   /// SQL storedProcedure name
-  final pulumi.Input<String> sqlStoredProcedureName;
+  required final pulumi.Input<String> sqlStoredProcedureName,
+
   /// SQL table name
-  final pulumi.Input<String> sqlTableName;
-
-  /// Creates a new [DatasetResponseSqlDataPath].
-  /// [queryTimeout] SQL query timeout. Unit in seconds.
-  /// [sqlQuery] SQL query
-  /// [sqlStoredProcedureName] SQL storedProcedure name
-  /// [sqlTableName] SQL table name
-  const DatasetResponseSqlDataPath({
-    required this.queryTimeout,
-    required this.sqlQuery,
-    required this.sqlStoredProcedureName,
-    required this.sqlTableName,
-  });
-
+  required final pulumi.Input<String> sqlTableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'queryTimeout': queryTimeout,
@@ -34,12 +25,21 @@ class DatasetResponseSqlDataPath {
     };
   }
 
-  factory DatasetResponseSqlDataPath.fromMap(Map<String, dynamic> map) {
-    return DatasetResponseSqlDataPath(
-      queryTimeout: pulumi.Input.fromValue((map['queryTimeout'] as num).toDouble()),
-      sqlQuery: pulumi.Input.fromValue(map['sqlQuery'] as String),
-      sqlStoredProcedureName: pulumi.Input.fromValue(map['sqlStoredProcedureName'] as String),
-      sqlTableName: pulumi.Input.fromValue(map['sqlTableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queryTimeout: pulumi.decodeInput(
+        map['queryTimeout'],
+        pulumi.decodeNumber,
+      ),
+      sqlQuery: pulumi.decodeInput(map['sqlQuery'], pulumi.decodeString),
+      sqlStoredProcedureName: pulumi.decodeInput(
+        map['sqlStoredProcedureName'],
+        pulumi.decodeString,
+      ),
+      sqlTableName: pulumi.decodeInput(
+        map['sqlTableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

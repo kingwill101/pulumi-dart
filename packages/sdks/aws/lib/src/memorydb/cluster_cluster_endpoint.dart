@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterEndpoint {
+class const ClusterClusterEndpoint({
   /// DNS hostname of the node.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Port number on which each of the nodes accepts connections. Defaults to `6379`.
-  final pulumi.Input<int?>? port;
-
-  /// Creates a new [ClusterClusterEndpoint].
-  /// [address] DNS hostname of the node.
-  /// [port] Port number on which each of the nodes accepts connections. Defaults to `6379`.
-  const ClusterClusterEndpoint({
-    this.address,
-    this.port,
-  });
-
+  final pulumi.Input<int?>? port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-      'port': ?port,
-    };
+    return <String, dynamic>{'address': ?address, 'port': ?port};
   }
 
-  factory ClusterClusterEndpoint.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterEndpoint(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
     );
   }
 }

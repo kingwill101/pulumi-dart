@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLake.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_lake_args_doc}
-class GetLakeArgs {
-  final pulumi.Input<String> lakeId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetLakeArgs].
-  /// [lakeId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetLakeArgs({
-    required this.lakeId,
-    required this.location,
-    this.project,
-  });
-
+class const GetLakeArgs({
+  required final pulumi.Input<String> lakeId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lakeId': lakeId,
@@ -29,11 +19,11 @@ class GetLakeArgs {
     };
   }
 
-  factory GetLakeArgs.fromMap(Map<String, dynamic> map) {
-    return GetLakeArgs(
-      lakeId: pulumi.Input.fromValue(map['lakeId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lakeId: pulumi.decodeInput(map['lakeId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

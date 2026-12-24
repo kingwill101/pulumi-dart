@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Username and password pair.
-class GoogleCloudIntegrationsV1alphaUsernameAndPasswordResponse {
+class const GoogleCloudIntegrationsV1alphaUsernameAndPasswordResponse({
   /// Password to be used
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// Username to be used
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GoogleCloudIntegrationsV1alphaUsernameAndPasswordResponse].
-  /// [password] Password to be used
-  /// [username] Username to be used
-  const GoogleCloudIntegrationsV1alphaUsernameAndPasswordResponse({
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': password,
-      'username': username,
-    };
+    return <String, dynamic>{'password': password, 'username': username};
   }
 
-  factory GoogleCloudIntegrationsV1alphaUsernameAndPasswordResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIntegrationsV1alphaUsernameAndPasswordResponse(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

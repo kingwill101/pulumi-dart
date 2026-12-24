@@ -2,73 +2,53 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse {
+class const MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse({
   /// Number of applied deletes
-  final pulumi.Input<double> cdcDeleteCounter;
+  required final pulumi.Input<double> cdcDeleteCounter,
+
   /// Number of applied inserts
-  final pulumi.Input<double> cdcInsertCounter;
+  required final pulumi.Input<double> cdcInsertCounter,
+
   /// Number of applied updates
-  final pulumi.Input<double> cdcUpdateCounter;
+  required final pulumi.Input<double> cdcUpdateCounter,
+
   /// Number of data errors occurred
-  final pulumi.Input<double> dataErrorsCounter;
+  required final pulumi.Input<double> dataErrorsCounter,
+
   /// Name of the database
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Full load end time
-  final pulumi.Input<String> fullLoadEndedOn;
+  required final pulumi.Input<String> fullLoadEndedOn,
+
   /// Estimate to finish full load
-  final pulumi.Input<String> fullLoadEstFinishTime;
+  required final pulumi.Input<String> fullLoadEstFinishTime,
+
   /// Full load start time
-  final pulumi.Input<String> fullLoadStartedOn;
+  required final pulumi.Input<String> fullLoadStartedOn,
+
   /// Number of rows applied in full load
-  final pulumi.Input<double> fullLoadTotalRows;
+  required final pulumi.Input<double> fullLoadTotalRows,
+
   /// Result identifier
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Last modified time on target
-  final pulumi.Input<String> lastModifiedTime;
+  required final pulumi.Input<String> lastModifiedTime,
+
   /// Result type
   /// Expected value is 'TableLevelOutput'.
-  final pulumi.Input<String> resultType;
+  required final pulumi.Input<String> resultType,
+
   /// Current state of the table migration
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Name of the table
-  final pulumi.Input<String> tableName;
+  required final pulumi.Input<String> tableName,
+
   /// Total number of applied changes
-  final pulumi.Input<double> totalChangesApplied;
-
-  /// Creates a new [MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse].
-  /// [cdcDeleteCounter] Number of applied deletes
-  /// [cdcInsertCounter] Number of applied inserts
-  /// [cdcUpdateCounter] Number of applied updates
-  /// [dataErrorsCounter] Number of data errors occurred
-  /// [databaseName] Name of the database
-  /// [fullLoadEndedOn] Full load end time
-  /// [fullLoadEstFinishTime] Estimate to finish full load
-  /// [fullLoadStartedOn] Full load start time
-  /// [fullLoadTotalRows] Number of rows applied in full load
-  /// [id] Result identifier
-  /// [lastModifiedTime] Last modified time on target
-  /// [resultType] Result type
-  /// [state] Current state of the table migration
-  /// [tableName] Name of the table
-  /// [totalChangesApplied] Total number of applied changes
-  const MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse({
-    required this.cdcDeleteCounter,
-    required this.cdcInsertCounter,
-    required this.cdcUpdateCounter,
-    required this.dataErrorsCounter,
-    required this.databaseName,
-    required this.fullLoadEndedOn,
-    required this.fullLoadEstFinishTime,
-    required this.fullLoadStartedOn,
-    required this.fullLoadTotalRows,
-    required this.id,
-    required this.lastModifiedTime,
-    required this.resultType,
-    required this.state,
-    required this.tableName,
-    required this.totalChangesApplied,
-  });
-
+  required final pulumi.Input<double> totalChangesApplied,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cdcDeleteCounter': cdcDeleteCounter,
@@ -89,23 +69,56 @@ class MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse {
     };
   }
 
-  factory MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse.fromMap(Map<String, dynamic> map) {
-    return MigrateOracleAzureDbPostgreSqlSyncTaskOutputTableLevelResponse(
-      cdcDeleteCounter: pulumi.Input.fromValue((map['cdcDeleteCounter'] as num).toDouble()),
-      cdcInsertCounter: pulumi.Input.fromValue((map['cdcInsertCounter'] as num).toDouble()),
-      cdcUpdateCounter: pulumi.Input.fromValue((map['cdcUpdateCounter'] as num).toDouble()),
-      dataErrorsCounter: pulumi.Input.fromValue((map['dataErrorsCounter'] as num).toDouble()),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      fullLoadEndedOn: pulumi.Input.fromValue(map['fullLoadEndedOn'] as String),
-      fullLoadEstFinishTime: pulumi.Input.fromValue(map['fullLoadEstFinishTime'] as String),
-      fullLoadStartedOn: pulumi.Input.fromValue(map['fullLoadStartedOn'] as String),
-      fullLoadTotalRows: pulumi.Input.fromValue((map['fullLoadTotalRows'] as num).toDouble()),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      lastModifiedTime: pulumi.Input.fromValue(map['lastModifiedTime'] as String),
-      resultType: pulumi.Input.fromValue(map['resultType'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
-      totalChangesApplied: pulumi.Input.fromValue((map['totalChangesApplied'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cdcDeleteCounter: pulumi.decodeInput(
+        map['cdcDeleteCounter'],
+        pulumi.decodeNumber,
+      ),
+      cdcInsertCounter: pulumi.decodeInput(
+        map['cdcInsertCounter'],
+        pulumi.decodeNumber,
+      ),
+      cdcUpdateCounter: pulumi.decodeInput(
+        map['cdcUpdateCounter'],
+        pulumi.decodeNumber,
+      ),
+      dataErrorsCounter: pulumi.decodeInput(
+        map['dataErrorsCounter'],
+        pulumi.decodeNumber,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      fullLoadEndedOn: pulumi.decodeInput(
+        map['fullLoadEndedOn'],
+        pulumi.decodeString,
+      ),
+      fullLoadEstFinishTime: pulumi.decodeInput(
+        map['fullLoadEstFinishTime'],
+        pulumi.decodeString,
+      ),
+      fullLoadStartedOn: pulumi.decodeInput(
+        map['fullLoadStartedOn'],
+        pulumi.decodeString,
+      ),
+      fullLoadTotalRows: pulumi.decodeInput(
+        map['fullLoadTotalRows'],
+        pulumi.decodeNumber,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      lastModifiedTime: pulumi.decodeInput(
+        map['lastModifiedTime'],
+        pulumi.decodeString,
+      ),
+      resultType: pulumi.decodeInput(map['resultType'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
+      totalChangesApplied: pulumi.decodeInput(
+        map['totalChangesApplied'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

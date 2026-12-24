@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_routing_listener_args.dart';
 import 'custom_routing_listener_port_range.dart';
 import 'custom_routing_listener_state.dart';
@@ -245,8 +246,10 @@ import 'custom_routing_listener_state.dart';
 class CustomRoutingListener extends pulumi.CustomResource {
   /// ARN of a custom routing accelerator.
   late final pulumi.Output<String> acceleratorArn;
+
   /// ARN of the custom routing listener.
   late final pulumi.Output<String> arn;
+
   /// Port ranges for the connections from clients to the accelerator. See `portRange` below.
   late final pulumi.Output<List<CustomRoutingListenerPortRange>> portRanges;
 
@@ -259,14 +262,23 @@ class CustomRoutingListener extends pulumi.CustomResource {
     CustomRoutingListenerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/customRoutingListener:CustomRoutingListener',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:globalaccelerator/customRoutingListener:CustomRoutingListener',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acceleratorArn = registerOutput<String>('acceleratorArn');
     arn = registerOutput<String>('arn');
-    portRanges = registerOutput<List<CustomRoutingListenerPortRange>>('portRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingListenerPortRange>(guardedValue, (value) => CustomRoutingListenerPortRange.fromMap((value as Map).cast<String, dynamic>())); });
+    portRanges = registerOutput<List<CustomRoutingListenerPortRange>>(
+      'portRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingListenerPortRange.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [CustomRoutingListener] resource's state with the given [name] and [id].
@@ -288,14 +300,23 @@ class CustomRoutingListener extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/customRoutingListener:CustomRoutingListener',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:globalaccelerator/customRoutingListener:CustomRoutingListener',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceleratorArn = registerOutput<String>('acceleratorArn');
     arn = registerOutput<String>('arn');
-    portRanges = registerOutput<List<CustomRoutingListenerPortRange>>('portRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingListenerPortRange>(guardedValue, (value) => CustomRoutingListenerPortRange.fromMap((value as Map).cast<String, dynamic>())); });
+    portRanges = registerOutput<List<CustomRoutingListenerPortRange>>(
+      'portRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingListenerPortRange.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomRoutingListener] resource.
@@ -309,6 +330,15 @@ class CustomRoutingListener extends pulumi.CustomResource {
       ) {
     acceleratorArn = registerOutput<String>('acceleratorArn');
     arn = registerOutput<String>('arn');
-    portRanges = registerOutput<List<CustomRoutingListenerPortRange>>('portRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingListenerPortRange>(guardedValue, (value) => CustomRoutingListenerPortRange.fromMap((value as Map).cast<String, dynamic>())); });
+    portRanges = registerOutput<List<CustomRoutingListenerPortRange>>(
+      'portRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRoutingListenerPortRange.fromMap,
+        ),
+      ),
+    );
   }
 }

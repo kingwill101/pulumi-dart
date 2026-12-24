@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schema Reference Properties
-class SchemaReferenceProperties {
+class const SchemaReferenceProperties({
   /// Schema Id of schema reference
-  final pulumi.Input<String> schemaId;
-
-  /// Creates a new [SchemaReferenceProperties].
-  /// [schemaId] Schema Id of schema reference
-  const SchemaReferenceProperties({
-    required this.schemaId,
-  });
-
+  required final pulumi.Input<String> schemaId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'schemaId': schemaId,
-    };
+    return <String, dynamic>{'schemaId': schemaId};
   }
 
-  factory SchemaReferenceProperties.fromMap(Map<String, dynamic> map) {
-    return SchemaReferenceProperties(
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
     );
   }
 }

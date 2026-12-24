@@ -1,97 +1,73 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Open Data Protocol (OData) linked service.
-class ODataLinkedService {
+class const ODataLinkedService({
   /// Specify the resource you are requesting authorization to use Directory. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? aadResourceId;
+  final pulumi.Input<dynamic>? aadResourceId,
+
   /// Specify the credential type (key or cert) is used for service principal.
-  final pulumi.Input<dynamic>? aadServicePrincipalCredentialType;
+  final pulumi.Input<dynamic>? aadServicePrincipalCredentialType,
+
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The additional HTTP headers in the request to RESTful API used for authorization. Type: key value pairs (value should be string type).
-  final pulumi.Input<dynamic>? authHeaders;
+  final pulumi.Input<dynamic>? authHeaders,
+
   /// Type of authentication used to connect to the OData service.
-  final pulumi.Input<dynamic>? authenticationType;
+  final pulumi.Input<dynamic>? authenticationType,
+
   /// Indicates the azure cloud type of the service principle auth. Allowed values are AzurePublic, AzureChina, AzureUsGovernment, AzureGermany. Default value is the data factory regions’ cloud type. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? azureCloudType;
+  final pulumi.Input<dynamic>? azureCloudType,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// Password of the OData service.
-  final pulumi.Input<dynamic>? password;
+  final pulumi.Input<dynamic>? password,
+
   /// Specify the base64 encoded certificate of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalEmbeddedCert;
+  final pulumi.Input<dynamic>? servicePrincipalEmbeddedCert,
+
   /// Specify the password of your certificate if your certificate has a password and you are using AadServicePrincipal authentication. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalEmbeddedCertPassword;
+  final pulumi.Input<dynamic>? servicePrincipalEmbeddedCertPassword,
+
   /// Specify the application id of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalId;
+  final pulumi.Input<dynamic>? servicePrincipalId,
+
   /// Specify the secret of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalKey;
+  final pulumi.Input<dynamic>? servicePrincipalKey,
+
   /// Specify the tenant information (domain name or tenant ID) under which your application resides. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? tenant;
+  final pulumi.Input<dynamic>? tenant,
+
   /// Type of linked service.
   /// Expected value is 'OData'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The URL of the OData service endpoint. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> url;
+  required final pulumi.Input<dynamic> url,
+
   /// User name of the OData service. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? userName;
+  final pulumi.Input<dynamic>? userName,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [ODataLinkedService].
-  /// [aadResourceId] Specify the resource you are requesting authorization to use Directory. Type: string (or Expression with resultType string).
-  /// [aadServicePrincipalCredentialType] Specify the credential type (key or cert) is used for service principal.
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [authHeaders] The additional HTTP headers in the request to RESTful API used for authorization. Type: key value pairs (value should be string type).
-  /// [authenticationType] Type of authentication used to connect to the OData service.
-  /// [azureCloudType] Indicates the azure cloud type of the service principle auth. Allowed values are AzurePublic, AzureChina, AzureUsGovernment, AzureGermany. Default value is the data factory regions’ cloud type. Type: string (or Expression with resultType string).
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [parameters] Parameters for linked service.
-  /// [password] Password of the OData service.
-  /// [servicePrincipalEmbeddedCert] Specify the base64 encoded certificate of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
-  /// [servicePrincipalEmbeddedCertPassword] Specify the password of your certificate if your certificate has a password and you are using AadServicePrincipal authentication. Type: string (or Expression with resultType string).
-  /// [servicePrincipalId] Specify the application id of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
-  /// [servicePrincipalKey] Specify the secret of your application registered in Azure Active Directory. Type: string (or Expression with resultType string).
-  /// [tenant] Specify the tenant information (domain name or tenant ID) under which your application resides. Type: string (or Expression with resultType string).
-  /// [type] Type of linked service.
-  /// [url] The URL of the OData service endpoint. Type: string (or Expression with resultType string).
-  /// [userName] User name of the OData service. Type: string (or Expression with resultType string).
-  /// [version] Version of the linked service.
-  const ODataLinkedService({
-    this.aadResourceId,
-    this.aadServicePrincipalCredentialType,
-    this.annotations,
-    this.authHeaders,
-    this.authenticationType,
-    this.azureCloudType,
-    this.connectVia,
-    this.description,
-    this.encryptedCredential,
-    this.parameters,
-    this.password,
-    this.servicePrincipalEmbeddedCert,
-    this.servicePrincipalEmbeddedCertPassword,
-    this.servicePrincipalId,
-    this.servicePrincipalKey,
-    this.tenant,
-    required this.type,
-    required this.url,
-    this.userName,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadResourceId': ?aadResourceId,
@@ -100,13 +76,29 @@ class ODataLinkedService {
       'authHeaders': ?authHeaders,
       'authenticationType': ?authenticationType,
       'azureCloudType': ?azureCloudType,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
       'encryptedCredential': ?encryptedCredential,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'password': ?password,
       'servicePrincipalEmbeddedCert': ?servicePrincipalEmbeddedCert,
-      'servicePrincipalEmbeddedCertPassword': ?servicePrincipalEmbeddedCertPassword,
+      'servicePrincipalEmbeddedCertPassword':
+          ?servicePrincipalEmbeddedCertPassword,
       'servicePrincipalId': ?servicePrincipalId,
       'servicePrincipalKey': ?servicePrincipalKey,
       'tenant': ?tenant,
@@ -117,28 +109,71 @@ class ODataLinkedService {
     };
   }
 
-  factory ODataLinkedService.fromMap(Map<String, dynamic> map) {
-    return ODataLinkedService(
-      aadResourceId: (() { final guardedValue = map['aadResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      aadServicePrincipalCredentialType: (() { final guardedValue = map['aadServicePrincipalCredentialType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      authHeaders: (() { final guardedValue = map['authHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      azureCloudType: (() { final guardedValue = map['azureCloudType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalEmbeddedCert: (() { final guardedValue = map['servicePrincipalEmbeddedCert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalEmbeddedCertPassword: (() { final guardedValue = map['servicePrincipalEmbeddedCertPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalId: (() { final guardedValue = map['servicePrincipalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalKey: (() { final guardedValue = map['servicePrincipalKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenant: (() { final guardedValue = map['tenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      url: pulumi.Input.fromValue(map['url']),
-      userName: (() { final guardedValue = map['userName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadResourceId: pulumi.decodeOptionalInput(
+        map['aadResourceId'],
+        (value) => value,
+      ),
+      aadServicePrincipalCredentialType: pulumi.decodeOptionalInput(
+        map['aadServicePrincipalCredentialType'],
+        (value) => value,
+      ),
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      authHeaders: pulumi.decodeOptionalInput(
+        map['authHeaders'],
+        (value) => value,
+      ),
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        (value) => value,
+      ),
+      azureCloudType: pulumi.decodeOptionalInput(
+        map['azureCloudType'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      password: pulumi.decodeOptionalInput(map['password'], (value) => value),
+      servicePrincipalEmbeddedCert: pulumi.decodeOptionalInput(
+        map['servicePrincipalEmbeddedCert'],
+        (value) => value,
+      ),
+      servicePrincipalEmbeddedCertPassword: pulumi.decodeOptionalInput(
+        map['servicePrincipalEmbeddedCertPassword'],
+        (value) => value,
+      ),
+      servicePrincipalId: pulumi.decodeOptionalInput(
+        map['servicePrincipalId'],
+        (value) => value,
+      ),
+      servicePrincipalKey: pulumi.decodeOptionalInput(
+        map['servicePrincipalKey'],
+        (value) => value,
+      ),
+      tenant: pulumi.decodeOptionalInput(map['tenant'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      url: pulumi.decodeInput(map['url'], (value) => value),
+      userName: pulumi.decodeOptionalInput(map['userName'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

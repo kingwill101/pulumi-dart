@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RolePolicyAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_iam_role_policy_attachment_role_policy_attachment_args_doc}
-class RolePolicyAttachmentArgs {
+class const RolePolicyAttachmentArgs({
   /// The ARN of the policy you want to apply
-  final pulumi.Input<String> policyArn;
+  required final pulumi.Input<String> policyArn,
+
   /// The name of the IAM role to which the policy should be applied
-  final pulumi.Input<dynamic> role;
-
-  /// Creates a new [RolePolicyAttachmentArgs].
-  /// [policyArn] The ARN of the policy you want to apply
-  /// [role] The name of the IAM role to which the policy should be applied
-  const RolePolicyAttachmentArgs({
-    required this.policyArn,
-    required this.role,
-  });
-
+  required final pulumi.Input<dynamic> role,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policyArn': policyArn,
-      'role': role,
-    };
+    return <String, dynamic>{'policyArn': policyArn, 'role': role};
   }
 
-  factory RolePolicyAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return RolePolicyAttachmentArgs(
-      policyArn: pulumi.Input.fromValue(map['policyArn'] as String),
-      role: pulumi.Input.fromValue(map['role']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyArn: pulumi.decodeInput(map['policyArn'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], (value) => value),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scaling_plan_args.dart';
 import 'scaling_plan_host_pool.dart';
 import 'scaling_plan_schedule.dart';
@@ -22,22 +23,31 @@ import 'scaling_plan_state.dart';
 class ScalingPlan extends pulumi.CustomResource {
   /// A description of the Scaling Plan.
   late final pulumi.Output<String?> description;
+
   /// The name of the tag associated with the VMs you want to exclude from autoscaling.
   late final pulumi.Output<String?> exclusionTag;
+
   /// Friendly name of the Scaling Plan.
   late final pulumi.Output<String?> friendlyName;
+
   /// One or more `hostPool` blocks as defined below.
   late final pulumi.Output<List<ScalingPlanHostPool>> hostPools;
+
   /// The Azure Region where the Virtual Desktop Scaling Plan should exist. Changing this forces a new Virtual Desktop Scaling Plan to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Virtual Desktop Scaling Plan . Changing this forces a new Virtual Desktop Scaling Plan to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Virtual Desktop Scaling Plan should exist. Changing this forces a new Virtual Desktop Scaling Plan to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `schedule` blocks as defined below.
   late final pulumi.Output<List<ScalingPlanSchedule>> schedules;
+
   /// A mapping of tags which should be assigned to the Virtual Desktop Scaling Plan .
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Time Zone which should be used by the Scaling Plan for time based events, [the possible values are defined here](https://jackstromberg.com/2017/01/list-of-time-zones-consumed-by-azure/).
   late final pulumi.Output<String> timeZone;
 
@@ -50,20 +60,38 @@ class ScalingPlan extends pulumi.CustomResource {
     ScalingPlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:desktopvirtualization/scalingPlan:ScalingPlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:desktopvirtualization/scalingPlan:ScalingPlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     exclusionTag = registerOutput<String?>('exclusionTag');
     friendlyName = registerOutput<String?>('friendlyName');
-    hostPools = registerOutput<List<ScalingPlanHostPool>>('hostPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanHostPool>(guardedValue, (value) => ScalingPlanHostPool.fromMap((value as Map).cast<String, dynamic>())); });
+    hostPools = registerOutput<List<ScalingPlanHostPool>>(
+      'hostPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScalingPlanHostPool.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    schedules = registerOutput<List<ScalingPlanSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanSchedule>(guardedValue, (value) => ScalingPlanSchedule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schedules = registerOutput<List<ScalingPlanSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScalingPlanSchedule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String>('timeZone');
   }
 
@@ -86,20 +114,38 @@ class ScalingPlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:desktopvirtualization/scalingPlan:ScalingPlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:desktopvirtualization/scalingPlan:ScalingPlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     exclusionTag = registerOutput<String?>('exclusionTag');
     friendlyName = registerOutput<String?>('friendlyName');
-    hostPools = registerOutput<List<ScalingPlanHostPool>>('hostPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanHostPool>(guardedValue, (value) => ScalingPlanHostPool.fromMap((value as Map).cast<String, dynamic>())); });
+    hostPools = registerOutput<List<ScalingPlanHostPool>>(
+      'hostPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScalingPlanHostPool.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    schedules = registerOutput<List<ScalingPlanSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanSchedule>(guardedValue, (value) => ScalingPlanSchedule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schedules = registerOutput<List<ScalingPlanSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScalingPlanSchedule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String>('timeZone');
   }
 
@@ -115,12 +161,30 @@ class ScalingPlan extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     exclusionTag = registerOutput<String?>('exclusionTag');
     friendlyName = registerOutput<String?>('friendlyName');
-    hostPools = registerOutput<List<ScalingPlanHostPool>>('hostPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanHostPool>(guardedValue, (value) => ScalingPlanHostPool.fromMap((value as Map).cast<String, dynamic>())); });
+    hostPools = registerOutput<List<ScalingPlanHostPool>>(
+      'hostPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScalingPlanHostPool.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    schedules = registerOutput<List<ScalingPlanSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScalingPlanSchedule>(guardedValue, (value) => ScalingPlanSchedule.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    schedules = registerOutput<List<ScalingPlanSchedule>>(
+      'schedules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScalingPlanSchedule.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String>('timeZone');
   }
 }

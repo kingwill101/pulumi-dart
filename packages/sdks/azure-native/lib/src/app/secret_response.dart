@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Secret definition.
-class SecretResponse {
+class const SecretResponse({
   /// Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity.
-  final pulumi.Input<String?>? identity;
+  final pulumi.Input<String?>? identity,
+
   /// Azure Key Vault URL pointing to the secret referenced by the container app.
-  final pulumi.Input<String?>? keyVaultUrl;
+  final pulumi.Input<String?>? keyVaultUrl,
+
   /// Secret Name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SecretResponse].
-  /// [identity] Resource ID of a managed identity to authenticate with Azure Key Vault, or System to use a system-assigned identity.
-  /// [keyVaultUrl] Azure Key Vault URL pointing to the secret referenced by the container app.
-  /// [name] Secret Name.
-  const SecretResponse({
-    this.identity,
-    this.keyVaultUrl,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity': ?identity,
@@ -29,11 +21,17 @@ class SecretResponse {
     };
   }
 
-  factory SecretResponse.fromMap(Map<String, dynamic> map) {
-    return SecretResponse(
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUrl: (() { final guardedValue = map['keyVaultUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeOptionalInput(
+        map['identity'],
+        pulumi.decodeString,
+      ),
+      keyVaultUrl: pulumi.decodeOptionalInput(
+        map['keyVaultUrl'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_dns_settings_args.dart';
 import 'account_dns_settings_state.dart';
 import 'account_dns_settings_zone_defaults.dart';
@@ -286,8 +287,10 @@ import 'account_dns_settings_zone_defaults.dart';
 class AccountDnsSettings extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only).
   late final pulumi.Output<bool?> enforceDnsOnly;
+
   /// Default settings for new zones created in this account.
   late final pulumi.Output<AccountDnsSettingsZoneDefaults> zoneDefaults;
 
@@ -300,14 +303,20 @@ class AccountDnsSettings extends pulumi.CustomResource {
     AccountDnsSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountDnsSettings:AccountDnsSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accountDnsSettings:AccountDnsSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     enforceDnsOnly = registerOutput<bool?>('enforceDnsOnly');
-    zoneDefaults = registerOutput<AccountDnsSettingsZoneDefaults>('zoneDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountDnsSettingsZoneDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDefaults = registerOutput<AccountDnsSettingsZoneDefaults>(
+      'zoneDefaults',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountDnsSettingsZoneDefaults.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AccountDnsSettings] resource's state with the given [name] and [id].
@@ -329,14 +338,20 @@ class AccountDnsSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountDnsSettings:AccountDnsSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accountDnsSettings:AccountDnsSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     enforceDnsOnly = registerOutput<bool?>('enforceDnsOnly');
-    zoneDefaults = registerOutput<AccountDnsSettingsZoneDefaults>('zoneDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountDnsSettingsZoneDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDefaults = registerOutput<AccountDnsSettingsZoneDefaults>(
+      'zoneDefaults',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountDnsSettingsZoneDefaults.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountDnsSettings] resource.
@@ -350,6 +365,12 @@ class AccountDnsSettings extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     enforceDnsOnly = registerOutput<bool?>('enforceDnsOnly');
-    zoneDefaults = registerOutput<AccountDnsSettingsZoneDefaults>('zoneDefaults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountDnsSettingsZoneDefaults.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    zoneDefaults = registerOutput<AccountDnsSettingsZoneDefaults>(
+      'zoneDefaults',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountDnsSettingsZoneDefaults.fromMap,
+      ),
+    );
   }
 }

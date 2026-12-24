@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspaceBackend.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_workspace_backend_args_doc}
-class GetWorkspaceBackendArgs {
+class const GetWorkspaceBackendArgs({
   /// Identifier of the Backend entity. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> backendId;
+  required final pulumi.Input<String> backendId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Workspace identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [GetWorkspaceBackendArgs].
-  /// [backendId] Identifier of the Backend entity. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [workspaceId] Workspace identifier. Must be unique in the current API Management service instance.
-  const GetWorkspaceBackendArgs({
-    required this.backendId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendId': backendId,
@@ -37,12 +28,15 @@ class GetWorkspaceBackendArgs {
     };
   }
 
-  factory GetWorkspaceBackendArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceBackendArgs(
-      backendId: pulumi.Input.fromValue(map['backendId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendId: pulumi.decodeInput(map['backendId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

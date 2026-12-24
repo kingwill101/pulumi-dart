@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'license_association_args.dart';
 import 'license_association_state.dart';
 
@@ -316,14 +317,19 @@ import 'license_association_state.dart';
 class LicenseAssociation extends pulumi.CustomResource {
   /// If `licenseType` is set to `ENTERPRISE_FREE_TRIAL`, this is the expiration date of the free trial.
   late final pulumi.Output<String> freeTrialExpiration;
+
   /// Token from Grafana Labs that ties your AWS account with a Grafana Labs account.
   late final pulumi.Output<String?> grafanaToken;
+
   /// If `licenseType` is set to `ENTERPRISE`, this is the expiration date of the enterprise license.
   late final pulumi.Output<String> licenseExpiration;
+
   /// Type of license for the workspace license association. Valid values are `ENTERPRISE` and `ENTERPRISE_FREE_TRIAL`.
   late final pulumi.Output<String> licenseType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Workspace ID.
   late final pulumi.Output<String> workspaceId;
 
@@ -336,11 +342,11 @@ class LicenseAssociation extends pulumi.CustomResource {
     LicenseAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/licenseAssociation:LicenseAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:grafana/licenseAssociation:LicenseAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     freeTrialExpiration = registerOutput<String>('freeTrialExpiration');
     grafanaToken = registerOutput<String?>('grafanaToken');
     licenseExpiration = registerOutput<String>('licenseExpiration');
@@ -368,11 +374,11 @@ class LicenseAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/licenseAssociation:LicenseAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:grafana/licenseAssociation:LicenseAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     freeTrialExpiration = registerOutput<String>('freeTrialExpiration');
     grafanaToken = registerOutput<String?>('grafanaToken');
     licenseExpiration = registerOutput<String>('licenseExpiration');

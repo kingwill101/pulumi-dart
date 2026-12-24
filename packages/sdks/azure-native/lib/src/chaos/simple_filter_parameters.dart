@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model that represents the Simple filter parameters.
-class SimpleFilterParameters {
+class const SimpleFilterParameters({
   /// List of Azure availability zones to filter targets by.
-  final pulumi.Input<List<String>?>? zones;
-
-  /// Creates a new [SimpleFilterParameters].
-  /// [zones] List of Azure availability zones to filter targets by.
-  const SimpleFilterParameters({
-    this.zones,
-  });
-
+  final pulumi.Input<List<String>?>? zones,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zones': ?zones,
-    };
+    return <String, dynamic>{'zones': ?zones};
   }
 
-  factory SimpleFilterParameters.fromMap(Map<String, dynamic> map) {
-    return SimpleFilterParameters(
-      zones: (() { final guardedValue = map['zones']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      zones: pulumi.decodeOptionalInput(
+        map['zones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

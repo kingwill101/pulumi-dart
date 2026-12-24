@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LoadBalancerAccessLogs {
+class const LoadBalancerAccessLogs({
   /// S3 bucket name to store the logs in.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Boolean to enable / disable `accessLogs`. Defaults to `false`, even when `bucket` is specified.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// S3 bucket prefix. Logs are stored in the root if not configured.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [LoadBalancerAccessLogs].
-  /// [bucket] S3 bucket name to store the logs in.
-  /// [enabled] Boolean to enable / disable `accessLogs`. Defaults to `false`, even when `bucket` is specified.
-  /// [prefix] S3 bucket prefix. Logs are stored in the root if not configured.
-  const LoadBalancerAccessLogs({
-    required this.bucket,
-    this.enabled,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,11 @@ class LoadBalancerAccessLogs {
     };
   }
 
-  factory LoadBalancerAccessLogs.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerAccessLogs(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

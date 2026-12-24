@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database mirroring endpoint related properties.
-class DBMEndpointResponse {
+class const DBMEndpointResponse({
   /// Name of the certificate.
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// The type of connection authentication required for connections to this endpoint
-  final pulumi.Input<String> connectionAuth;
+  required final pulumi.Input<String> connectionAuth,
+
   /// Encryption Algorithm
-  final pulumi.Input<String> encryptionAlgorithm;
+  required final pulumi.Input<String> encryptionAlgorithm,
+
   /// Name of the database mirroring endpoint.
-  final pulumi.Input<String> endpointName;
+  required final pulumi.Input<String> endpointName,
+
   /// Listener IP address.
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// Is the port number dynamically assigned.
-  final pulumi.Input<bool> isDynamicPort;
+  required final pulumi.Input<bool> isDynamicPort,
+
   /// Is Encryption enabled
-  final pulumi.Input<bool> isEncryptionEnabled;
+  required final pulumi.Input<bool> isEncryptionEnabled,
+
   /// The port number that the endpoint is listening on.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Mirroring Role
-  final pulumi.Input<String> role;
-
-  /// Creates a new [DBMEndpointResponse].
-  /// [certificateName] Name of the certificate.
-  /// [connectionAuth] The type of connection authentication required for connections to this endpoint
-  /// [encryptionAlgorithm] Encryption Algorithm
-  /// [endpointName] Name of the database mirroring endpoint.
-  /// [ipAddress] Listener IP address.
-  /// [isDynamicPort] Is the port number dynamically assigned.
-  /// [isEncryptionEnabled] Is Encryption enabled
-  /// [port] The port number that the endpoint is listening on.
-  /// [role] Mirroring Role
-  const DBMEndpointResponse({
-    required this.certificateName,
-    required this.connectionAuth,
-    required this.encryptionAlgorithm,
-    required this.endpointName,
-    required this.ipAddress,
-    required this.isDynamicPort,
-    required this.isEncryptionEnabled,
-    required this.port,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -59,17 +45,35 @@ class DBMEndpointResponse {
     };
   }
 
-  factory DBMEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return DBMEndpointResponse(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      connectionAuth: pulumi.Input.fromValue(map['connectionAuth'] as String),
-      encryptionAlgorithm: pulumi.Input.fromValue(map['encryptionAlgorithm'] as String),
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      isDynamicPort: pulumi.Input.fromValue(map['isDynamicPort'] as bool),
-      isEncryptionEnabled: pulumi.Input.fromValue(map['isEncryptionEnabled'] as bool),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      connectionAuth: pulumi.decodeInput(
+        map['connectionAuth'],
+        pulumi.decodeString,
+      ),
+      encryptionAlgorithm: pulumi.decodeInput(
+        map['encryptionAlgorithm'],
+        pulumi.decodeString,
+      ),
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      isDynamicPort: pulumi.decodeInput(
+        map['isDynamicPort'],
+        pulumi.decodeBool,
+      ),
+      isEncryptionEnabled: pulumi.decodeInput(
+        map['isEncryptionEnabled'],
+        pulumi.decodeBool,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationFeatureTimewindowFilter {
+class const ConfigurationFeatureTimewindowFilter({
   /// The latest timestamp the feature is enabled. The timestamp must be in RFC3339 format.
-  final pulumi.Input<String?>? end;
+  final pulumi.Input<String?>? end,
+
   /// The earliest timestamp the feature is enabled. The timestamp must be in RFC3339 format.
-  final pulumi.Input<String?>? start;
-
-  /// Creates a new [ConfigurationFeatureTimewindowFilter].
-  /// [end] The latest timestamp the feature is enabled. The timestamp must be in RFC3339 format.
-  /// [start] The earliest timestamp the feature is enabled. The timestamp must be in RFC3339 format.
-  const ConfigurationFeatureTimewindowFilter({
-    this.end,
-    this.start,
-  });
-
+  final pulumi.Input<String?>? start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'end': ?end,
-      'start': ?start,
-    };
+    return <String, dynamic>{'end': ?end, 'start': ?start};
   }
 
-  factory ConfigurationFeatureTimewindowFilter.fromMap(Map<String, dynamic> map) {
-    return ConfigurationFeatureTimewindowFilter(
-      end: (() { final guardedValue = map['end']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeOptionalInput(map['end'], pulumi.decodeString),
+      start: pulumi.decodeOptionalInput(map['start'], pulumi.decodeString),
     );
   }
 }

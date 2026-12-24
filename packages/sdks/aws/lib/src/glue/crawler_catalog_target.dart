@@ -2,36 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CrawlerCatalogTarget {
+class const CrawlerCatalogTarget({
   /// Name of the connection for an Amazon S3-backed Data Catalog table to be a target of the crawl when using a Catalog connection type paired with a `NETWORK` Connection type.
-  final pulumi.Input<String?>? connectionName;
+  final pulumi.Input<String?>? connectionName,
+
   /// Name of the Glue database to be synchronized.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Valid Amazon SQS ARN.
-  final pulumi.Input<String?>? dlqEventQueueArn;
+  final pulumi.Input<String?>? dlqEventQueueArn,
+
   /// Valid Amazon SQS ARN.
-  final pulumi.Input<String?>? eventQueueArn;
+  final pulumi.Input<String?>? eventQueueArn,
+
   /// List of catalog tables to be synchronized.
   ///
   /// &gt; **Note:** `deletionBehavior` of catalog target doesn't support `DEPRECATE_IN_DATABASE`.
   ///
   /// &gt; **Note:** `configuration` for catalog target crawlers will have `{ ... "Grouping": { "TableGroupingPolicy": "CombineCompatibleSchemas"} }` by default.
-  final pulumi.Input<List<String>> tables;
-
-  /// Creates a new [CrawlerCatalogTarget].
-  /// [connectionName] Name of the connection for an Amazon S3-backed Data Catalog table to be a target of the crawl when using a Catalog connection type paired with a `NETWORK` Connection type.
-  /// [databaseName] Name of the Glue database to be synchronized.
-  /// [dlqEventQueueArn] Valid Amazon SQS ARN.
-  /// [eventQueueArn] Valid Amazon SQS ARN.
-  /// [tables] List of catalog tables to be synchronized.
-  const CrawlerCatalogTarget({
-    this.connectionName,
-    required this.databaseName,
-    this.dlqEventQueueArn,
-    this.eventQueueArn,
-    required this.tables,
-  });
-
+  required final pulumi.Input<List<String>> tables,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': ?connectionName,
@@ -42,13 +32,28 @@ class CrawlerCatalogTarget {
     };
   }
 
-  factory CrawlerCatalogTarget.fromMap(Map<String, dynamic> map) {
-    return CrawlerCatalogTarget(
-      connectionName: (() { final guardedValue = map['connectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      dlqEventQueueArn: (() { final guardedValue = map['dlqEventQueueArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      eventQueueArn: (() { final guardedValue = map['eventQueueArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tables: pulumi.Input.fromValue((map['tables'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeOptionalInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      dlqEventQueueArn: pulumi.decodeOptionalInput(
+        map['dlqEventQueueArn'],
+        pulumi.decodeString,
+      ),
+      eventQueueArn: pulumi.decodeOptionalInput(
+        map['eventQueueArn'],
+        pulumi.decodeString,
+      ),
+      tables: pulumi.decodeInput(
+        map['tables'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

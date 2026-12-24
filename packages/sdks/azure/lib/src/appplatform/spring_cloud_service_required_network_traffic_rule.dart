@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpringCloudServiceRequiredNetworkTrafficRule {
+class const SpringCloudServiceRequiredNetworkTrafficRule({
   /// The direction of required traffic. Possible values are `Inbound`, `Outbound`.
-  final pulumi.Input<String?>? direction;
+  final pulumi.Input<String?>? direction,
+
   /// The FQDN list of required traffic.
-  final pulumi.Input<List<String>?>? fqdns;
+  final pulumi.Input<List<String>?>? fqdns,
+
   /// The IP list of required traffic.
-  final pulumi.Input<List<String>?>? ipAddresses;
+  final pulumi.Input<List<String>?>? ipAddresses,
+
   /// The port of required traffic.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// The protocol of required traffic.
-  final pulumi.Input<String?>? protocol;
-
-  /// Creates a new [SpringCloudServiceRequiredNetworkTrafficRule].
-  /// [direction] The direction of required traffic. Possible values are `Inbound`, `Outbound`.
-  /// [fqdns] The FQDN list of required traffic.
-  /// [ipAddresses] The IP list of required traffic.
-  /// [port] The port of required traffic.
-  /// [protocol] The protocol of required traffic.
-  const SpringCloudServiceRequiredNetworkTrafficRule({
-    this.direction,
-    this.fqdns,
-    this.ipAddresses,
-    this.port,
-    this.protocol,
-  });
-
+  final pulumi.Input<String?>? protocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'direction': ?direction,
@@ -38,13 +28,25 @@ class SpringCloudServiceRequiredNetworkTrafficRule {
     };
   }
 
-  factory SpringCloudServiceRequiredNetworkTrafficRule.fromMap(Map<String, dynamic> map) {
-    return SpringCloudServiceRequiredNetworkTrafficRule(
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fqdns: (() { final guardedValue = map['fqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipAddresses: (() { final guardedValue = map['ipAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeOptionalInput(
+        map['direction'],
+        pulumi.decodeString,
+      ),
+      fqdns: pulumi.decodeOptionalInput(
+        map['fqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipAddresses: pulumi.decodeOptionalInput(
+        map['ipAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// System generated entities.
-class PredictionResponseSystemGeneratedEntities {
+class const PredictionResponseSystemGeneratedEntities({
   /// Generated interaction types.
-  final pulumi.Input<List<String>?>? generatedInteractionTypes;
+  final pulumi.Input<List<String>?>? generatedInteractionTypes,
+
   /// Generated KPIs.
-  final pulumi.Input<Map<String, String>?>? generatedKpis;
+  final pulumi.Input<Map<String, String>?>? generatedKpis,
+
   /// Generated links.
-  final pulumi.Input<List<String>?>? generatedLinks;
-
-  /// Creates a new [PredictionResponseSystemGeneratedEntities].
-  /// [generatedInteractionTypes] Generated interaction types.
-  /// [generatedKpis] Generated KPIs.
-  /// [generatedLinks] Generated links.
-  const PredictionResponseSystemGeneratedEntities({
-    this.generatedInteractionTypes,
-    this.generatedKpis,
-    this.generatedLinks,
-  });
-
+  final pulumi.Input<List<String>?>? generatedLinks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'generatedInteractionTypes': ?generatedInteractionTypes,
@@ -29,11 +21,20 @@ class PredictionResponseSystemGeneratedEntities {
     };
   }
 
-  factory PredictionResponseSystemGeneratedEntities.fromMap(Map<String, dynamic> map) {
-    return PredictionResponseSystemGeneratedEntities(
-      generatedInteractionTypes: (() { final guardedValue = map['generatedInteractionTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      generatedKpis: (() { final guardedValue = map['generatedKpis']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      generatedLinks: (() { final guardedValue = map['generatedLinks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      generatedInteractionTypes: pulumi.decodeOptionalInput(
+        map['generatedInteractionTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      generatedKpis: pulumi.decodeOptionalInput(
+        map['generatedKpis'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      generatedLinks: pulumi.decodeOptionalInput(
+        map['generatedLinks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

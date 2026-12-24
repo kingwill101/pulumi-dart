@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Recovery plan manual action details.
-class RecoveryPlanManualActionDetailsResponse {
+class const RecoveryPlanManualActionDetailsResponse({
   /// The manual action description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Gets the type of action details (see RecoveryPlanActionDetailsTypes enum for possible values).
   /// Expected value is 'ManualActionDetails'.
-  final pulumi.Input<String> instanceType;
-
-  /// Creates a new [RecoveryPlanManualActionDetailsResponse].
-  /// [description] The manual action description.
-  /// [instanceType] Gets the type of action details (see RecoveryPlanActionDetailsTypes enum for possible values).
-  const RecoveryPlanManualActionDetailsResponse({
-    this.description,
-    required this.instanceType,
-  });
-
+  required final pulumi.Input<String> instanceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -25,10 +18,16 @@ class RecoveryPlanManualActionDetailsResponse {
     };
   }
 
-  factory RecoveryPlanManualActionDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return RecoveryPlanManualActionDetailsResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_key_store_args.dart';
 import 'custom_key_store_state.dart';
 import 'custom_key_store_xks_proxy_authentication_credential.dart';
@@ -504,26 +505,37 @@ import 'custom_key_store_xks_proxy_authentication_credential.dart';
 class CustomKeyStore extends pulumi.CustomResource {
   /// Cluster ID of CloudHSM. Applies when `customKeyStoreType` is `AWS_CLOUDHSM`.
   late final pulumi.Output<String?> cloudHsmClusterId;
+
   /// Unique name for Custom Key Store.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> customKeyStoreName;
+
   /// Type of key store to create. Valid values are `AWS_CLOUDHSM` and `EXTERNAL_KEY_STORE`. If omitted, AWS will default the value to `AWS_CLOUDHSM`.
   late final pulumi.Output<String> customKeyStoreType;
+
   /// Password for the `kmsuser` of an AWS CloudHSM key store. Applies when `customKeyStoreType` is `AWS_CLOUDHSM`.
   late final pulumi.Output<String?> keyStorePassword;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Certificate for an AWS CloudHSM key store. Applies when `customKeyStoreType` is `AWS_CLOUDHSM`.
   late final pulumi.Output<String?> trustAnchorCertificate;
+
   /// Authentication credential for the external key store proxy (XKS proxy). Applies when `customKeyStoreType` is `EXTERNAL_KEY_STORE`. See `xksProxyAuthenticationCredential` block below.
-  late final pulumi.Output<CustomKeyStoreXksProxyAuthenticationCredential?> xksProxyAuthenticationCredential;
+  late final pulumi.Output<CustomKeyStoreXksProxyAuthenticationCredential?>
+  xksProxyAuthenticationCredential;
+
   /// How AWS KMS communicates with the external key store proxy. Applies when `customKeyStoreType` is `EXTERNAL_KEY_STORE`.
   late final pulumi.Output<String?> xksProxyConnectivity;
+
   /// Endpoint that AWS KMS uses to send requests to the external key store proxy (XKS proxy). Applies when `customKeyStoreType` is `EXTERNAL_KEY_STORE`.
   late final pulumi.Output<String?> xksProxyUriEndpoint;
+
   /// Base path to the proxy APIs for this external key store. To find this value, see the documentation for your external key store proxy. Applies when `customKeyStoreType` is `EXTERNAL_KEY_STORE`.
   late final pulumi.Output<String?> xksProxyUriPath;
+
   /// Name of the Amazon VPC endpoint service for interface endpoints that is used to communicate with your external key store proxy (XKS proxy). Applies when `customKeyStoreType` is `EXTERNAL_KEY_STORE` and required when `xksProxyConnectivity` is `VPC_ENDPOINT_SERVICE`.
   late final pulumi.Output<String?> xksProxyVpcEndpointServiceName;
 
@@ -536,22 +548,31 @@ class CustomKeyStore extends pulumi.CustomResource {
     CustomKeyStoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/customKeyStore:CustomKeyStore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:kms/customKeyStore:CustomKeyStore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cloudHsmClusterId = registerOutput<String?>('cloudHsmClusterId');
     customKeyStoreName = registerOutput<String>('customKeyStoreName');
     customKeyStoreType = registerOutput<String>('customKeyStoreType');
     keyStorePassword = registerOutput<String?>('keyStorePassword');
     region = registerOutput<String>('region');
     trustAnchorCertificate = registerOutput<String?>('trustAnchorCertificate');
-    xksProxyAuthenticationCredential = registerOutput<CustomKeyStoreXksProxyAuthenticationCredential?>('xksProxyAuthenticationCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomKeyStoreXksProxyAuthenticationCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    xksProxyAuthenticationCredential =
+        registerOutput<CustomKeyStoreXksProxyAuthenticationCredential?>(
+          'xksProxyAuthenticationCredential',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomKeyStoreXksProxyAuthenticationCredential.fromMap,
+          ),
+        );
     xksProxyConnectivity = registerOutput<String?>('xksProxyConnectivity');
     xksProxyUriEndpoint = registerOutput<String?>('xksProxyUriEndpoint');
     xksProxyUriPath = registerOutput<String?>('xksProxyUriPath');
-    xksProxyVpcEndpointServiceName = registerOutput<String?>('xksProxyVpcEndpointServiceName');
+    xksProxyVpcEndpointServiceName = registerOutput<String?>(
+      'xksProxyVpcEndpointServiceName',
+    );
   }
 
   /// Gets an existing [CustomKeyStore] resource's state with the given [name] and [id].
@@ -573,22 +594,31 @@ class CustomKeyStore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:kms/customKeyStore:CustomKeyStore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:kms/customKeyStore:CustomKeyStore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cloudHsmClusterId = registerOutput<String?>('cloudHsmClusterId');
     customKeyStoreName = registerOutput<String>('customKeyStoreName');
     customKeyStoreType = registerOutput<String>('customKeyStoreType');
     keyStorePassword = registerOutput<String?>('keyStorePassword');
     region = registerOutput<String>('region');
     trustAnchorCertificate = registerOutput<String?>('trustAnchorCertificate');
-    xksProxyAuthenticationCredential = registerOutput<CustomKeyStoreXksProxyAuthenticationCredential?>('xksProxyAuthenticationCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomKeyStoreXksProxyAuthenticationCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    xksProxyAuthenticationCredential =
+        registerOutput<CustomKeyStoreXksProxyAuthenticationCredential?>(
+          'xksProxyAuthenticationCredential',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomKeyStoreXksProxyAuthenticationCredential.fromMap,
+          ),
+        );
     xksProxyConnectivity = registerOutput<String?>('xksProxyConnectivity');
     xksProxyUriEndpoint = registerOutput<String?>('xksProxyUriEndpoint');
     xksProxyUriPath = registerOutput<String?>('xksProxyUriPath');
-    xksProxyVpcEndpointServiceName = registerOutput<String?>('xksProxyVpcEndpointServiceName');
+    xksProxyVpcEndpointServiceName = registerOutput<String?>(
+      'xksProxyVpcEndpointServiceName',
+    );
   }
 
   /// Creates a typed reference to an existing [CustomKeyStore] resource.
@@ -606,10 +636,19 @@ class CustomKeyStore extends pulumi.CustomResource {
     keyStorePassword = registerOutput<String?>('keyStorePassword');
     region = registerOutput<String>('region');
     trustAnchorCertificate = registerOutput<String?>('trustAnchorCertificate');
-    xksProxyAuthenticationCredential = registerOutput<CustomKeyStoreXksProxyAuthenticationCredential?>('xksProxyAuthenticationCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomKeyStoreXksProxyAuthenticationCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    xksProxyAuthenticationCredential =
+        registerOutput<CustomKeyStoreXksProxyAuthenticationCredential?>(
+          'xksProxyAuthenticationCredential',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CustomKeyStoreXksProxyAuthenticationCredential.fromMap,
+          ),
+        );
     xksProxyConnectivity = registerOutput<String?>('xksProxyConnectivity');
     xksProxyUriEndpoint = registerOutput<String?>('xksProxyUriEndpoint');
     xksProxyUriPath = registerOutput<String?>('xksProxyUriPath');
-    xksProxyVpcEndpointServiceName = registerOutput<String?>('xksProxyVpcEndpointServiceName');
+    xksProxyVpcEndpointServiceName = registerOutput<String?>(
+      'xksProxyVpcEndpointServiceName',
+    );
   }
 }

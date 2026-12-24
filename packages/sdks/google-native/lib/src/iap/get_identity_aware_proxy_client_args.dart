@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIdentityAwareProxyClient.
 /// {@endtemplate}
 /// {@macro pulumi_iap_v1_get_identity_aware_proxy_client_args_doc}
-class GetIdentityAwareProxyClientArgs {
-  final pulumi.Input<String> brandId;
-  final pulumi.Input<String> identityAwareProxyClientId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetIdentityAwareProxyClientArgs].
-  /// [brandId] Required.
-  /// [identityAwareProxyClientId] Required.
-  /// [project] Optional.
-  const GetIdentityAwareProxyClientArgs({
-    required this.brandId,
-    required this.identityAwareProxyClientId,
-    this.project,
-  });
-
+class const GetIdentityAwareProxyClientArgs({
+  required final pulumi.Input<String> brandId,
+  required final pulumi.Input<String> identityAwareProxyClientId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'brandId': brandId,
@@ -29,11 +19,14 @@ class GetIdentityAwareProxyClientArgs {
     };
   }
 
-  factory GetIdentityAwareProxyClientArgs.fromMap(Map<String, dynamic> map) {
-    return GetIdentityAwareProxyClientArgs(
-      brandId: pulumi.Input.fromValue(map['brandId'] as String),
-      identityAwareProxyClientId: pulumi.Input.fromValue(map['identityAwareProxyClientId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      brandId: pulumi.decodeInput(map['brandId'], pulumi.decodeString),
+      identityAwareProxyClientId: pulumi.decodeInput(
+        map['identityAwareProxyClientId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

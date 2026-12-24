@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Specifies the context of the model when it is used in predict requests. Can only be set for the `frequently-bought-together` type. If it isn't specified, it defaults to MULTIPLE_CONTEXT_PRODUCTS.
-enum GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   contextProductsTypeUnspecified("CONTEXT_PRODUCTS_TYPE_UNSPECIFIED"),
   singleContextProduct("SINGLE_CONTEXT_PRODUCT"),
   multipleContextProducts("MULTIPLE_CONTEXT_PRODUCTS");
 
-  const GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType fromValue(String value) {
-    for (final item in GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType value: $value');
-  }
+  static GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType
+  fromValue(String value) => switch (value) {
+    "CONTEXT_PRODUCTS_TYPE_UNSPECIFIED" => .contextProductsTypeUnspecified,
+    "SINGLE_CONTEXT_PRODUCT" => .singleContextProduct,
+    "MULTIPLE_CONTEXT_PRODUCTS" => .multipleContextProducts,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsType value: $value',
+    ),
+  };
 }

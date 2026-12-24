@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_policy_args.dart';
 import 'cluster_policy_state.dart';
 
@@ -299,10 +300,13 @@ import 'cluster_policy_state.dart';
 class ClusterPolicy extends pulumi.CustomResource {
   /// ARN that uniquely identifies the cluster.
   late final pulumi.Output<String> clusterArn;
+
   /// Current version of the policy.
   late final pulumi.Output<String> currentVersion;
+
   /// Resource policy for cluster.
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -315,11 +319,11 @@ class ClusterPolicy extends pulumi.CustomResource {
     ClusterPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/clusterPolicy:ClusterPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/clusterPolicy:ClusterPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     clusterArn = registerOutput<String>('clusterArn');
     currentVersion = registerOutput<String>('currentVersion');
     policy = registerOutput<String>('policy');
@@ -345,11 +349,11 @@ class ClusterPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/clusterPolicy:ClusterPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/clusterPolicy:ClusterPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterArn = registerOutput<String>('clusterArn');
     currentVersion = registerOutput<String>('currentVersion');
     policy = registerOutput<String>('policy');

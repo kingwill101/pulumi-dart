@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Office365 breakout categories.
-class O365BreakOutCategoryPolicies {
+class const O365BreakOutCategoryPolicies({
   /// Flag to control allow category.
-  final pulumi.Input<bool?>? allow;
+  final pulumi.Input<bool?>? allow,
+
   /// Flag to control default category.
-  final pulumi.Input<bool?>? default_;
+  final pulumi.Input<bool?>? default_,
+
   /// Flag to control optimize category.
-  final pulumi.Input<bool?>? optimize;
-
-  /// Creates a new [O365BreakOutCategoryPolicies].
-  /// [allow] Flag to control allow category.
-  /// [default_] Flag to control default category.
-  /// [optimize] Flag to control optimize category.
-  const O365BreakOutCategoryPolicies({
-    this.allow,
-    this.default_,
-    this.optimize,
-  });
-
+  final pulumi.Input<bool?>? optimize,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allow': ?allow,
@@ -29,11 +21,11 @@ class O365BreakOutCategoryPolicies {
     };
   }
 
-  factory O365BreakOutCategoryPolicies.fromMap(Map<String, dynamic> map) {
-    return O365BreakOutCategoryPolicies(
-      allow: (() { final guardedValue = map['allow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      default_: (() { final guardedValue = map['default']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      optimize: (() { final guardedValue = map['optimize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allow: pulumi.decodeOptionalInput(map['allow'], pulumi.decodeBool),
+      default_: pulumi.decodeOptionalInput(map['default'], pulumi.decodeBool),
+      optimize: pulumi.decodeOptionalInput(map['optimize'], pulumi.decodeBool),
     );
   }
 }

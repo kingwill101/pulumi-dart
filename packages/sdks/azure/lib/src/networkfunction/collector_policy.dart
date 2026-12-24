@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'collector_policy_args.dart';
 import 'collector_policy_ipfx_emission.dart';
 import 'collector_policy_ipfx_ingestion.dart';
@@ -580,14 +581,19 @@ import 'collector_policy_state.dart';
 class CollectorPolicy extends pulumi.CustomResource {
   /// An `ipfxEmission` block as defined below. Changing this forces a new Network Function Collector Policy to be created.
   late final pulumi.Output<CollectorPolicyIpfxEmission> ipfxEmission;
+
   /// An `ipfxIngestion` block as defined below. Changing this forces a new Network Function Collector Policy to be created.
   late final pulumi.Output<CollectorPolicyIpfxIngestion> ipfxIngestion;
+
   /// Specifies the Azure Region where the Network Function Collector Policy should exist. Changing this forces a new Network Function Collector Policy to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name which should be used for this Network Function Collector Policy. Changing this forces a new Network Function Collector Policy to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags which should be assigned to the Network Function Collector Policy.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Azure Traffic Collector ID of the Network Function Collector Policy. Changing this forces a new Network Function Collector Policy to be created.
   late final pulumi.Output<String> trafficCollectorId;
 
@@ -600,16 +606,32 @@ class CollectorPolicy extends pulumi.CustomResource {
     CollectorPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:networkfunction/collectorPolicy:CollectorPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    ipfxEmission = registerOutput<CollectorPolicyIpfxEmission>('ipfxEmission', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPolicyIpfxEmission.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipfxIngestion = registerOutput<CollectorPolicyIpfxIngestion>('ipfxIngestion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPolicyIpfxIngestion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:networkfunction/collectorPolicy:CollectorPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    ipfxEmission = registerOutput<CollectorPolicyIpfxEmission>(
+      'ipfxEmission',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorPolicyIpfxEmission.fromMap),
+    );
+    ipfxIngestion = registerOutput<CollectorPolicyIpfxIngestion>(
+      'ipfxIngestion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CollectorPolicyIpfxIngestion.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficCollectorId = registerOutput<String>('trafficCollectorId');
   }
 
@@ -632,16 +654,32 @@ class CollectorPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:networkfunction/collectorPolicy:CollectorPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    ipfxEmission = registerOutput<CollectorPolicyIpfxEmission>('ipfxEmission', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPolicyIpfxEmission.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipfxIngestion = registerOutput<CollectorPolicyIpfxIngestion>('ipfxIngestion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPolicyIpfxIngestion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:networkfunction/collectorPolicy:CollectorPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    ipfxEmission = registerOutput<CollectorPolicyIpfxEmission>(
+      'ipfxEmission',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorPolicyIpfxEmission.fromMap),
+    );
+    ipfxIngestion = registerOutput<CollectorPolicyIpfxIngestion>(
+      'ipfxIngestion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CollectorPolicyIpfxIngestion.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficCollectorId = registerOutput<String>('trafficCollectorId');
   }
 
@@ -654,11 +692,27 @@ class CollectorPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    ipfxEmission = registerOutput<CollectorPolicyIpfxEmission>('ipfxEmission', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPolicyIpfxEmission.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipfxIngestion = registerOutput<CollectorPolicyIpfxIngestion>('ipfxIngestion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorPolicyIpfxIngestion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipfxEmission = registerOutput<CollectorPolicyIpfxEmission>(
+      'ipfxEmission',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorPolicyIpfxEmission.fromMap),
+    );
+    ipfxIngestion = registerOutput<CollectorPolicyIpfxIngestion>(
+      'ipfxIngestion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CollectorPolicyIpfxIngestion.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficCollectorId = registerOutput<String>('trafficCollectorId');
   }
 }

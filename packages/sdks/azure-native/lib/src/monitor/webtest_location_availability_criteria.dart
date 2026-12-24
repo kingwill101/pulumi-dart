@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the metric alert rule criteria for a web test resource.
-class WebtestLocationAvailabilityCriteria {
+class const WebtestLocationAvailabilityCriteria({
   /// The Application Insights resource Id.
-  final pulumi.Input<String> componentId;
+  required final pulumi.Input<String> componentId,
+
   /// The number of failed locations.
-  final pulumi.Input<double> failedLocationCount;
+  required final pulumi.Input<double> failedLocationCount,
+
   /// specifies the type of the alert criteria.
   /// Expected value is 'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria'.
-  final pulumi.Input<String> odataType;
+  required final pulumi.Input<String> odataType,
+
   /// The Application Insights web test Id.
-  final pulumi.Input<String> webTestId;
-
-  /// Creates a new [WebtestLocationAvailabilityCriteria].
-  /// [componentId] The Application Insights resource Id.
-  /// [failedLocationCount] The number of failed locations.
-  /// [odataType] specifies the type of the alert criteria.
-  /// [webTestId] The Application Insights web test Id.
-  const WebtestLocationAvailabilityCriteria({
-    required this.componentId,
-    required this.failedLocationCount,
-    required this.odataType,
-    required this.webTestId,
-  });
-
+  required final pulumi.Input<String> webTestId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': componentId,
@@ -35,12 +26,15 @@ class WebtestLocationAvailabilityCriteria {
     };
   }
 
-  factory WebtestLocationAvailabilityCriteria.fromMap(Map<String, dynamic> map) {
-    return WebtestLocationAvailabilityCriteria(
-      componentId: pulumi.Input.fromValue(map['componentId'] as String),
-      failedLocationCount: pulumi.Input.fromValue((map['failedLocationCount'] as num).toDouble()),
-      odataType: pulumi.Input.fromValue(map['odataType'] as String),
-      webTestId: pulumi.Input.fromValue(map['webTestId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentId: pulumi.decodeInput(map['componentId'], pulumi.decodeString),
+      failedLocationCount: pulumi.decodeInput(
+        map['failedLocationCount'],
+        pulumi.decodeNumber,
+      ),
+      odataType: pulumi.decodeInput(map['odataType'], pulumi.decodeString),
+      webTestId: pulumi.decodeInput(map['webTestId'], pulumi.decodeString),
     );
   }
 }

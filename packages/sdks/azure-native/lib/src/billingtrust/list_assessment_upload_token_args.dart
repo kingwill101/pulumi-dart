@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAssessmentUploadToken.
 /// {@endtemplate}
 /// {@macro pulumi_billingtrust_list_assessment_upload_token_args_doc}
-class ListAssessmentUploadTokenArgs {
+class const ListAssessmentUploadTokenArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [ListAssessmentUploadTokenArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const ListAssessmentUploadTokenArgs({
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceUri': resourceUri,
-    };
+    return <String, dynamic>{'resourceUri': resourceUri};
   }
 
-  factory ListAssessmentUploadTokenArgs.fromMap(Map<String, dynamic> map) {
-    return ListAssessmentUploadTokenArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

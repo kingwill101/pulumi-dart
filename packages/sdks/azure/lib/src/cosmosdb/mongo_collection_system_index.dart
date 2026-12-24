@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MongoCollectionSystemIndex {
+class const MongoCollectionSystemIndex({
   /// The list of system keys which are not settable for each Cosmos DB Mongo Collection.
-  final pulumi.Input<List<String>?>? keys;
+  final pulumi.Input<List<String>?>? keys,
+
   /// Identifies whether the table contains no duplicate values.
-  final pulumi.Input<bool?>? unique;
-
-  /// Creates a new [MongoCollectionSystemIndex].
-  /// [keys] The list of system keys which are not settable for each Cosmos DB Mongo Collection.
-  /// [unique] Identifies whether the table contains no duplicate values.
-  const MongoCollectionSystemIndex({
-    this.keys,
-    this.unique,
-  });
-
+  final pulumi.Input<bool?>? unique,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keys': ?keys,
-      'unique': ?unique,
-    };
+    return <String, dynamic>{'keys': ?keys, 'unique': ?unique};
   }
 
-  factory MongoCollectionSystemIndex.fromMap(Map<String, dynamic> map) {
-    return MongoCollectionSystemIndex(
-      keys: (() { final guardedValue = map['keys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      unique: (() { final guardedValue = map['unique']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keys: pulumi.decodeOptionalInput(
+        map['keys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      unique: pulumi.decodeOptionalInput(map['unique'], pulumi.decodeBool),
     );
   }
 }

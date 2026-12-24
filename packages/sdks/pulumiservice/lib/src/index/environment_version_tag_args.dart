@@ -9,12 +9,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class EnvironmentVersionTagArgs {
   /// Environment name.
   final pulumi.Input<String> environment;
+
   /// Organization name.
   final pulumi.Input<String> organization;
+
   /// Project name.
   final pulumi.Input<String?>? project;
+
   /// Revision number.
   final pulumi.Input<int> revision;
+
   /// Tag name.
   final pulumi.Input<String> tagName;
 
@@ -24,7 +28,7 @@ class EnvironmentVersionTagArgs {
   /// [project] Project name.
   /// [revision] Revision number.
   /// [tagName] Tag name.
-  EnvironmentVersionTagArgs({
+  new({
     required this.environment,
     required this.organization,
     pulumi.Input<String?>? project,
@@ -42,13 +46,16 @@ class EnvironmentVersionTagArgs {
     };
   }
 
-  factory EnvironmentVersionTagArgs.fromMap(Map<String, dynamic> map) {
-    return EnvironmentVersionTagArgs(
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      revision: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['revision'])),
-      tagName: pulumi.Input.fromValue(map['tagName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      revision: pulumi.decodeInput(map['revision'], pulumi.decodeInt),
+      tagName: pulumi.decodeInput(map['tagName'], pulumi.decodeString),
     );
   }
 }

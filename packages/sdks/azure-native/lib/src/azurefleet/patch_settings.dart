@@ -1,23 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_vmguest_patch_automatic_by_platform_settings.dart';
 
 /// Specifies settings related to VM Guest Patching on Windows.
-class PatchSettings {
+class const PatchSettings({
   /// Specifies the mode of VM Guest patch assessment for the IaaS virtual
   /// machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; **ImageDefault** - You
   /// control the timing of patch assessments on a virtual machine.&lt;br /&gt;&lt;br /&gt;
   /// **AutomaticByPlatform** - The platform will trigger periodic patch assessments.
   /// The property provisionVMAgent must be true.
-  final pulumi.Input<dynamic>? assessmentMode;
+  final pulumi.Input<dynamic>? assessmentMode,
+
   /// Specifies additional settings for patch mode AutomaticByPlatform in VM Guest
   /// Patching on Windows.
-  final pulumi.Input<WindowsVMGuestPatchAutomaticByPlatformSettings?>? automaticByPlatformSettings;
+  final pulumi.Input<WindowsVMGuestPatchAutomaticByPlatformSettings?>?
+  automaticByPlatformSettings,
+
   /// Enables customers to patch their Azure VMs without requiring a reboot. For
   /// enableHotpatching, the 'provisionVMAgent' must be set to true and 'patchMode'
   /// must be set to 'AutomaticByPlatform'.
-  final pulumi.Input<bool?>? enableHotpatching;
+  final pulumi.Input<bool?>? enableHotpatching,
+
   /// Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual
   /// machines associated to virtual machine scale set with OrchestrationMode as
   /// Flexible.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; **Manual** - You
@@ -29,35 +34,36 @@ class PatchSettings {
   /// must be true. &lt;br /&gt;&lt;br /&gt; **AutomaticByPlatform** - the virtual machine will
   /// automatically updated by the platform. The properties provisionVMAgent and
   /// WindowsConfiguration.enableAutomaticUpdates must be true
-  final pulumi.Input<dynamic>? patchMode;
-
-  /// Creates a new [PatchSettings].
-  /// [assessmentMode] Specifies the mode of VM Guest patch assessment for the IaaS virtual
-  /// [automaticByPlatformSettings] Specifies additional settings for patch mode AutomaticByPlatform in VM Guest
-  /// [enableHotpatching] Enables customers to patch their Azure VMs without requiring a reboot. For
-  /// [patchMode] Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual
-  const PatchSettings({
-    this.assessmentMode,
-    this.automaticByPlatformSettings,
-    this.enableHotpatching,
-    this.patchMode,
-  });
-
+  final pulumi.Input<dynamic>? patchMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentMode': ?assessmentMode,
-      'automaticByPlatformSettings': ?pulumi.Input.mapOptionalInputValue<WindowsVMGuestPatchAutomaticByPlatformSettings, Map<String, dynamic>>(automaticByPlatformSettings, (value) => value.toMap()),
+      'automaticByPlatformSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsVMGuestPatchAutomaticByPlatformSettings,
+            Map<String, dynamic>
+          >(automaticByPlatformSettings, (value) => value.toMap()),
       'enableHotpatching': ?enableHotpatching,
       'patchMode': ?patchMode,
     };
   }
 
-  factory PatchSettings.fromMap(Map<String, dynamic> map) {
-    return PatchSettings(
-      assessmentMode: (() { final guardedValue = map['assessmentMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      automaticByPlatformSettings: (() { final guardedValue = map['automaticByPlatformSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsVMGuestPatchAutomaticByPlatformSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      enableHotpatching: (() { final guardedValue = map['enableHotpatching']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      patchMode: (() { final guardedValue = map['patchMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentMode: pulumi.decodeOptionalInput(
+        map['assessmentMode'],
+        (value) => value,
+      ),
+      automaticByPlatformSettings: pulumi.decodeOptionalObjectInput(
+        map['automaticByPlatformSettings'],
+        WindowsVMGuestPatchAutomaticByPlatformSettings.fromMap,
+      ),
+      enableHotpatching: pulumi.decodeOptionalInput(
+        map['enableHotpatching'],
+        pulumi.decodeBool,
+      ),
+      patchMode: pulumi.decodeOptionalInput(map['patchMode'], (value) => value),
     );
   }
 }

@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThresholdToolMatchingSetting {
+class const AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThresholdToolMatchingSetting({
   /// (Output)
   /// Defines the behavior when an extra tool call is encountered. An extra
   /// tool call is a tool call that is present in the execution but does
@@ -10,23 +10,18 @@ class AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThre
   /// Possible values:
   /// FAIL
   /// ALLOW
-  final pulumi.Input<String?>? extraToolCallBehavior;
-
-  /// Creates a new [AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThresholdToolMatchingSetting].
-  /// [extraToolCallBehavior] (Output)
-  const AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThresholdToolMatchingSetting({
-    this.extraToolCallBehavior,
-  });
-
+  final pulumi.Input<String?>? extraToolCallBehavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'extraToolCallBehavior': ?extraToolCallBehavior,
-    };
+    return <String, dynamic>{'extraToolCallBehavior': ?extraToolCallBehavior};
   }
 
-  factory AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThresholdToolMatchingSetting.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAppEvaluationMetricsThresholdGoldenEvaluationMetricsThresholdToolMatchingSetting(
-      extraToolCallBehavior: (() { final guardedValue = map['extraToolCallBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extraToolCallBehavior: pulumi.decodeOptionalInput(
+        map['extraToolCallBehavior'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

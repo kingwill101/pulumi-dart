@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataConnector Properties.
-class DataConnectorPropertiesResponse {
+class const DataConnectorPropertiesResponse({
   /// AuthCredentials abstract base class for Auth Purpose.
-  final pulumi.Input<dynamic> credentials;
-
-  /// Creates a new [DataConnectorPropertiesResponse].
-  /// [credentials] AuthCredentials abstract base class for Auth Purpose.
-  const DataConnectorPropertiesResponse({
-    required this.credentials,
-  });
-
+  required final pulumi.Input<dynamic> credentials,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'credentials': credentials,
-    };
+    return <String, dynamic>{'credentials': credentials};
   }
 
-  factory DataConnectorPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DataConnectorPropertiesResponse(
-      credentials: pulumi.Input.fromValue(map['credentials']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentials: pulumi.decodeInput(map['credentials'], (value) => value),
     );
   }
 }

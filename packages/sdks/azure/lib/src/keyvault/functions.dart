@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_policy_args.dart';
 import 'get_access_policy_result.dart';
 import 'get_certificate_args.dart';
@@ -162,11 +163,13 @@ pulumi.Output<GetAccessPolicyResult> getAccessPolicyOutput(
   GetAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getAccessPolicy:getAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getAccessPolicy:getAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault Certificate.
@@ -347,11 +350,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Use this data source to access data stored in an existing Key Vault Certificate.
@@ -534,11 +539,13 @@ pulumi.Output<GetCertificateDataResult> getCertificateDataOutput(
   GetCertificateDataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getCertificateData:getCertificateData',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateDataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getCertificateData:getCertificateData',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateDataResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault Certificate Issuer.
@@ -719,11 +726,13 @@ pulumi.Output<GetCertificateIssuerResult> getCertificateIssuerOutput(
   GetCertificateIssuerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getCertificateIssuer:getCertificateIssuer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateIssuerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getCertificateIssuer:getCertificateIssuer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateIssuerResult.fromMap);
 }
 
 /// Use this data source to retrieve a list of certificate names from an existing Key Vault.
@@ -830,11 +839,13 @@ pulumi.Output<GetCertificatesResult> getCertificatesOutput(
   GetCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getCertificates:getCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getCertificates:getCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificatesResult.fromMap);
 }
 
 /// Encrypts or Decrypts a value using a Key Vault Key.
@@ -857,11 +868,13 @@ pulumi.Output<GetEncryptedValueResult> getEncryptedValueOutput(
   GetEncryptedValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getEncryptedValue:getEncryptedValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEncryptedValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getEncryptedValue:getEncryptedValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEncryptedValueResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault Key.
@@ -1007,11 +1020,13 @@ pulumi.Output<GetKeyResult> getKeyOutput(
   GetKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getKey:getKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getKey:getKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault.
@@ -1165,11 +1180,13 @@ pulumi.Output<GetKeyVaultResult> getKeyVaultOutput(
   GetKeyVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getKeyVault:getKeyVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getKeyVault:getKeyVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyVaultResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault Managed Hardware Security Module.
@@ -1319,15 +1336,18 @@ Future<GetManagedHardwareSecurityModuleResult> getManagedHardwareSecurityModule(
   return GetManagedHardwareSecurityModuleResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedHardwareSecurityModuleResult> getManagedHardwareSecurityModuleOutput(
+pulumi.Output<GetManagedHardwareSecurityModuleResult>
+getManagedHardwareSecurityModuleOutput(
   GetManagedHardwareSecurityModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getManagedHardwareSecurityModule:getManagedHardwareSecurityModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedHardwareSecurityModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getManagedHardwareSecurityModule:getManagedHardwareSecurityModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedHardwareSecurityModuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Managed Hardware Security Module Key.
@@ -1463,7 +1483,8 @@ pulumi.Output<GetManagedHardwareSecurityModuleResult> getManagedHardwareSecurity
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_keyvault_get_managed_hardware_security_module_key_get_managed_hardware_security_module_key_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagedHardwareSecurityModuleKeyResult> getManagedHardwareSecurityModuleKey(
+Future<GetManagedHardwareSecurityModuleKeyResult>
+getManagedHardwareSecurityModuleKey(
   GetManagedHardwareSecurityModuleKeyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1476,15 +1497,18 @@ Future<GetManagedHardwareSecurityModuleKeyResult> getManagedHardwareSecurityModu
   return GetManagedHardwareSecurityModuleKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedHardwareSecurityModuleKeyResult> getManagedHardwareSecurityModuleKeyOutput(
+pulumi.Output<GetManagedHardwareSecurityModuleKeyResult>
+getManagedHardwareSecurityModuleKeyOutput(
   GetManagedHardwareSecurityModuleKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getManagedHardwareSecurityModuleKey:getManagedHardwareSecurityModuleKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedHardwareSecurityModuleKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getManagedHardwareSecurityModuleKey:getManagedHardwareSecurityModuleKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedHardwareSecurityModuleKeyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault Managed Hardware Security Module Role Definition.
@@ -1613,7 +1637,8 @@ pulumi.Output<GetManagedHardwareSecurityModuleKeyResult> getManagedHardwareSecur
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_keyvault_get_managed_hardware_security_module_role_definition_get_managed_hardware_security_module_role_definition_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagedHardwareSecurityModuleRoleDefinitionResult> getManagedHardwareSecurityModuleRoleDefinition(
+Future<GetManagedHardwareSecurityModuleRoleDefinitionResult>
+getManagedHardwareSecurityModuleRoleDefinition(
   GetManagedHardwareSecurityModuleRoleDefinitionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1626,15 +1651,18 @@ Future<GetManagedHardwareSecurityModuleRoleDefinitionResult> getManagedHardwareS
   return GetManagedHardwareSecurityModuleRoleDefinitionResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedHardwareSecurityModuleRoleDefinitionResult> getManagedHardwareSecurityModuleRoleDefinitionOutput(
+pulumi.Output<GetManagedHardwareSecurityModuleRoleDefinitionResult>
+getManagedHardwareSecurityModuleRoleDefinitionOutput(
   GetManagedHardwareSecurityModuleRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getManagedHardwareSecurityModuleRoleDefinition:getManagedHardwareSecurityModuleRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedHardwareSecurityModuleRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getManagedHardwareSecurityModuleRoleDefinition:getManagedHardwareSecurityModuleRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedHardwareSecurityModuleRoleDefinitionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Key Vault Secret.
@@ -1780,11 +1808,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getSecret:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getSecret:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Use this data source to retrieve a list of secret names from an existing Key Vault Secret.
@@ -1891,9 +1921,11 @@ pulumi.Output<GetSecretsResult> getSecretsOutput(
   GetSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:keyvault/getSecrets:getSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:keyvault/getSecrets:getSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsResult.fromMap);
 }

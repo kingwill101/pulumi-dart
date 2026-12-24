@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a filtering condition.
-class ConditionSliResponse {
+class const ConditionSliResponse({
   /// Dimension name used in filtering.
-  final pulumi.Input<String?>? dimensionName;
+  final pulumi.Input<String?>? dimensionName,
+
   /// Operator used in the filtering condition.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// Defines the sampling type.
-  final pulumi.Input<String?>? samplingType;
+  final pulumi.Input<String?>? samplingType,
+
   /// Scalar function applied for filtering.
-  final pulumi.Input<String?>? scalarFunction;
+  final pulumi.Input<String?>? scalarFunction,
+
   /// Value used in filtering. For most operators (eq, ne, lt, lte, gt, gte, startswith, notstartswith, contains, notcontains) this is a single value (for example "GetContosoUsers"). For the `in` and `notin` operators, multiple values must be joined by the delimiter `^^` (for example "east^^west^^north").
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ConditionSliResponse].
-  /// [dimensionName] Dimension name used in filtering.
-  /// [operator] Operator used in the filtering condition.
-  /// [samplingType] Defines the sampling type.
-  /// [scalarFunction] Scalar function applied for filtering.
-  /// [value] Value used in filtering. For most operators (eq, ne, lt, lte, gt, gte, startswith, notstartswith, contains, notcontains) this is a single value (for example "GetContosoUsers"). For the `in` and `notin` operators, multiple values must be joined by the delimiter `^^` (for example "east^^west^^north").
-  const ConditionSliResponse({
-    this.dimensionName,
-    required this.operator,
-    this.samplingType,
-    this.scalarFunction,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dimensionName': ?dimensionName,
@@ -39,13 +29,22 @@ class ConditionSliResponse {
     };
   }
 
-  factory ConditionSliResponse.fromMap(Map<String, dynamic> map) {
-    return ConditionSliResponse(
-      dimensionName: (() { final guardedValue = map['dimensionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      samplingType: (() { final guardedValue = map['samplingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scalarFunction: (() { final guardedValue = map['scalarFunction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dimensionName: pulumi.decodeOptionalInput(
+        map['dimensionName'],
+        pulumi.decodeString,
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      samplingType: pulumi.decodeOptionalInput(
+        map['samplingType'],
+        pulumi.decodeString,
+      ),
+      scalarFunction: pulumi.decodeOptionalInput(
+        map['scalarFunction'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

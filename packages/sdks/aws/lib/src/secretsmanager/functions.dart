@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_random_password_args.dart';
 import 'get_random_password_result.dart';
 import 'get_secret_args.dart';
@@ -141,11 +142,13 @@ pulumi.Output<GetRandomPasswordResult> getRandomPasswordOutput(
   GetRandomPasswordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:secretsmanager/getRandomPassword:getRandomPassword',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRandomPasswordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:secretsmanager/getRandomPassword:getRandomPassword',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRandomPasswordResult.fromMap);
 }
 
 /// Retrieve metadata information about a Secrets Manager secret. To retrieve a secret value, see the `aws.secretsmanager.SecretVersion` data source.
@@ -375,11 +378,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:secretsmanager/getSecret:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:secretsmanager/getSecret:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Retrieve information about a Secrets Manager secret rotation. To retrieve secret metadata, see the `aws.secretsmanager.Secret` data source. To retrieve a secret value, see the `aws.secretsmanager.SecretVersion` data source.
@@ -506,11 +511,13 @@ pulumi.Output<GetSecretRotationResult> getSecretRotationOutput(
   GetSecretRotationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:secretsmanager/getSecretRotation:getSecretRotation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretRotationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:secretsmanager/getSecretRotation:getSecretRotation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretRotationResult.fromMap);
 }
 
 /// Retrieve information about a Secrets Manager secret version, including its secret value. To retrieve secret metadata, see the `aws.secretsmanager.Secret` data source.
@@ -853,11 +860,13 @@ pulumi.Output<GetSecretVersionResult> getSecretVersionOutput(
   GetSecretVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:secretsmanager/getSecretVersion:getSecretVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:secretsmanager/getSecretVersion:getSecretVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretVersionResult.fromMap);
 }
 
 /// Retrieve the versions of a Secrets Manager secret. To retrieve secret metadata, see the data sources `aws.secretsmanager.Secret` and `aws.secretsmanager.SecretVersion`.
@@ -1200,11 +1209,13 @@ pulumi.Output<GetSecretVersionsResult> getSecretVersionsOutput(
   GetSecretVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:secretsmanager/getSecretVersions:getSecretVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:secretsmanager/getSecretVersions:getSecretVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretVersionsResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and names of Secrets Manager secrets matching the specified criteria.
@@ -1362,9 +1373,11 @@ pulumi.Output<GetSecretsResult> getSecretsOutput(
   GetSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:secretsmanager/getSecrets:getSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:secretsmanager/getSecrets:getSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretsResult.fromMap);
 }

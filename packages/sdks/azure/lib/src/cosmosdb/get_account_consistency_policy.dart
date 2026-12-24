@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountConsistencyPolicy {
+class const GetAccountConsistencyPolicy({
   /// The Consistency Level used by this CosmosDB Account.
-  final pulumi.Input<String> consistencyLevel;
+  required final pulumi.Input<String> consistencyLevel,
+
   /// The amount of staleness (in seconds) tolerated when the consistency level is Bounded Staleness.
-  final pulumi.Input<int> maxIntervalInSeconds;
+  required final pulumi.Input<int> maxIntervalInSeconds,
+
   /// The number of stale requests tolerated when the consistency level is Bounded Staleness.
-  final pulumi.Input<int> maxStalenessPrefix;
-
-  /// Creates a new [GetAccountConsistencyPolicy].
-  /// [consistencyLevel] The Consistency Level used by this CosmosDB Account.
-  /// [maxIntervalInSeconds] The amount of staleness (in seconds) tolerated when the consistency level is Bounded Staleness.
-  /// [maxStalenessPrefix] The number of stale requests tolerated when the consistency level is Bounded Staleness.
-  const GetAccountConsistencyPolicy({
-    required this.consistencyLevel,
-    required this.maxIntervalInSeconds,
-    required this.maxStalenessPrefix,
-  });
-
+  required final pulumi.Input<int> maxStalenessPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consistencyLevel': consistencyLevel,
@@ -28,11 +20,20 @@ class GetAccountConsistencyPolicy {
     };
   }
 
-  factory GetAccountConsistencyPolicy.fromMap(Map<String, dynamic> map) {
-    return GetAccountConsistencyPolicy(
-      consistencyLevel: pulumi.Input.fromValue(map['consistencyLevel'] as String),
-      maxIntervalInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxIntervalInSeconds'])),
-      maxStalenessPrefix: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxStalenessPrefix'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consistencyLevel: pulumi.decodeInput(
+        map['consistencyLevel'],
+        pulumi.decodeString,
+      ),
+      maxIntervalInSeconds: pulumi.decodeInput(
+        map['maxIntervalInSeconds'],
+        pulumi.decodeInt,
+      ),
+      maxStalenessPrefix: pulumi.decodeInput(
+        map['maxStalenessPrefix'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// HyperVToAzStackHCI NIC properties.
-class HyperVToAzStackHCINicInputResponse {
+class const HyperVToAzStackHCINicInputResponse({
   /// Gets or sets the network name.
-  final pulumi.Input<String> networkName;
+  required final pulumi.Input<String> networkName,
+
   /// Gets or sets the NIC Id.
-  final pulumi.Input<String> nicId;
+  required final pulumi.Input<String> nicId,
+
   /// Gets or sets the selection type of the NIC.
-  final pulumi.Input<String> selectionTypeForFailover;
+  required final pulumi.Input<String> selectionTypeForFailover,
+
   /// Gets or sets the target network Id within AzStackHCI Cluster.
-  final pulumi.Input<String> targetNetworkId;
+  required final pulumi.Input<String> targetNetworkId,
+
   /// Gets or sets the target test network Id within AzStackHCI Cluster.
-  final pulumi.Input<String> testNetworkId;
-
-  /// Creates a new [HyperVToAzStackHCINicInputResponse].
-  /// [networkName] Gets or sets the network name.
-  /// [nicId] Gets or sets the NIC Id.
-  /// [selectionTypeForFailover] Gets or sets the selection type of the NIC.
-  /// [targetNetworkId] Gets or sets the target network Id within AzStackHCI Cluster.
-  /// [testNetworkId] Gets or sets the target test network Id within AzStackHCI Cluster.
-  const HyperVToAzStackHCINicInputResponse({
-    required this.networkName,
-    required this.nicId,
-    required this.selectionTypeForFailover,
-    required this.targetNetworkId,
-    required this.testNetworkId,
-  });
-
+  required final pulumi.Input<String> testNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkName': networkName,
@@ -39,13 +29,22 @@ class HyperVToAzStackHCINicInputResponse {
     };
   }
 
-  factory HyperVToAzStackHCINicInputResponse.fromMap(Map<String, dynamic> map) {
-    return HyperVToAzStackHCINicInputResponse(
-      networkName: pulumi.Input.fromValue(map['networkName'] as String),
-      nicId: pulumi.Input.fromValue(map['nicId'] as String),
-      selectionTypeForFailover: pulumi.Input.fromValue(map['selectionTypeForFailover'] as String),
-      targetNetworkId: pulumi.Input.fromValue(map['targetNetworkId'] as String),
-      testNetworkId: pulumi.Input.fromValue(map['testNetworkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkName: pulumi.decodeInput(map['networkName'], pulumi.decodeString),
+      nicId: pulumi.decodeInput(map['nicId'], pulumi.decodeString),
+      selectionTypeForFailover: pulumi.decodeInput(
+        map['selectionTypeForFailover'],
+        pulumi.decodeString,
+      ),
+      targetNetworkId: pulumi.decodeInput(
+        map['targetNetworkId'],
+        pulumi.decodeString,
+      ),
+      testNetworkId: pulumi.decodeInput(
+        map['testNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

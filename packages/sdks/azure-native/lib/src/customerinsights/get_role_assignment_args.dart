@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoleAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_get_role_assignment_args_doc}
-class GetRoleAssignmentArgs {
+class const GetRoleAssignmentArgs({
   /// The name of the role assignment.
-  final pulumi.Input<String> assignmentName;
+  required final pulumi.Input<String> assignmentName,
+
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRoleAssignmentArgs].
-  /// [assignmentName] The name of the role assignment.
-  /// [hubName] The name of the hub.
-  /// [resourceGroupName] The name of the resource group.
-  const GetRoleAssignmentArgs({
-    required this.assignmentName,
-    required this.hubName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignmentName': assignmentName,
@@ -32,11 +24,17 @@ class GetRoleAssignmentArgs {
     };
   }
 
-  factory GetRoleAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoleAssignmentArgs(
-      assignmentName: pulumi.Input.fromValue(map['assignmentName'] as String),
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignmentName: pulumi.decodeInput(
+        map['assignmentName'],
+        pulumi.decodeString,
+      ),
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

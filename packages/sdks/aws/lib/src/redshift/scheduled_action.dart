@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scheduled_action_args.dart';
 import 'scheduled_action_state.dart';
 import 'scheduled_action_target_action.dart';
@@ -665,20 +666,28 @@ import 'scheduled_action_target_action.dart';
 class ScheduledAction extends pulumi.CustomResource {
   /// The description of the scheduled action.
   late final pulumi.Output<String?> description;
+
   /// Whether to enable the scheduled action. Default is `true` .
   late final pulumi.Output<bool?> enable;
+
   /// The end time in UTC when the schedule is active, in UTC RFC3339 format(for example, YYYY-MM-DDTHH:MM:SSZ).
   late final pulumi.Output<String?> endTime;
+
   /// The IAM role to assume to run the scheduled action.
   late final pulumi.Output<String> iamRole;
+
   /// The scheduled action name.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The schedule of action. The schedule is defined format of "at expression" or "cron expression", for example `at(2016-03-04T17:27:00)` or `cron(0 10 ? * MON *)`. See [Scheduled Action](https://docs.aws.amazon.com/redshift/latest/APIReference/API_ScheduledAction.html) for more information.
   late final pulumi.Output<String> schedule;
+
   /// The start time in UTC when the schedule is active, in UTC RFC3339 format(for example, YYYY-MM-DDTHH:MM:SSZ).
   late final pulumi.Output<String?> startTime;
+
   /// Target action. Documented below.
   late final pulumi.Output<ScheduledActionTargetAction> targetAction;
 
@@ -691,11 +700,11 @@ class ScheduledAction extends pulumi.CustomResource {
     ScheduledActionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/scheduledAction:ScheduledAction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/scheduledAction:ScheduledAction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     enable = registerOutput<bool?>('enable');
     endTime = registerOutput<String?>('endTime');
@@ -704,7 +713,11 @@ class ScheduledAction extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     schedule = registerOutput<String>('schedule');
     startTime = registerOutput<String?>('startTime');
-    targetAction = registerOutput<ScheduledActionTargetAction>('targetAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledActionTargetAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetAction = registerOutput<ScheduledActionTargetAction>(
+      'targetAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScheduledActionTargetAction.fromMap),
+    );
   }
 
   /// Gets an existing [ScheduledAction] resource's state with the given [name] and [id].
@@ -726,11 +739,11 @@ class ScheduledAction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/scheduledAction:ScheduledAction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/scheduledAction:ScheduledAction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     enable = registerOutput<bool?>('enable');
     endTime = registerOutput<String?>('endTime');
@@ -739,7 +752,11 @@ class ScheduledAction extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     schedule = registerOutput<String>('schedule');
     startTime = registerOutput<String?>('startTime');
-    targetAction = registerOutput<ScheduledActionTargetAction>('targetAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledActionTargetAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetAction = registerOutput<ScheduledActionTargetAction>(
+      'targetAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScheduledActionTargetAction.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ScheduledAction] resource.
@@ -755,10 +772,14 @@ class ScheduledAction extends pulumi.CustomResource {
     enable = registerOutput<bool?>('enable');
     endTime = registerOutput<String?>('endTime');
     iamRole = registerOutput<String>('iamRole');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     schedule = registerOutput<String>('schedule');
     startTime = registerOutput<String?>('startTime');
-    targetAction = registerOutput<ScheduledActionTargetAction>('targetAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledActionTargetAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetAction = registerOutput<ScheduledActionTargetAction>(
+      'targetAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScheduledActionTargetAction.fromMap),
+    );
   }
 }

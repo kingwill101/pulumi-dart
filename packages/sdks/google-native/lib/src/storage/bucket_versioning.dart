@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The bucket's versioning configuration.
-class BucketVersioning {
+class const BucketVersioning({
   /// While set to true, versioning is fully enabled for this bucket.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [BucketVersioning].
-  /// [enabled] While set to true, versioning is fully enabled for this bucket.
-  const BucketVersioning({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory BucketVersioning.fromMap(Map<String, dynamic> map) {
-    return BucketVersioning(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

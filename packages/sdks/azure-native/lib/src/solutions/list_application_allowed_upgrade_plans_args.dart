@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listApplicationAllowedUpgradePlans.
 /// {@endtemplate}
 /// {@macro pulumi_solutions_list_application_allowed_upgrade_plans_args_doc}
-class ListApplicationAllowedUpgradePlansArgs {
+class const ListApplicationAllowedUpgradePlansArgs({
   /// The name of the managed application.
-  final pulumi.Input<String> applicationName;
+  required final pulumi.Input<String> applicationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListApplicationAllowedUpgradePlansArgs].
-  /// [applicationName] The name of the managed application.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListApplicationAllowedUpgradePlansArgs({
-    required this.applicationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -27,10 +20,16 @@ class ListApplicationAllowedUpgradePlansArgs {
     };
   }
 
-  factory ListApplicationAllowedUpgradePlansArgs.fromMap(Map<String, dynamic> map) {
-    return ListApplicationAllowedUpgradePlansArgs(
-      applicationName: pulumi.Input.fromValue(map['applicationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

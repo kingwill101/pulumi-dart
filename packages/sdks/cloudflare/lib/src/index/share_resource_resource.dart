@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'share_resource_args.dart';
 import 'share_resource_state.dart';
 
@@ -168,23 +169,32 @@ import 'share_resource_state.dart';
 class ShareResourceResource extends pulumi.CustomResource {
   /// Account identifier.
   late final pulumi.Output<String> accountId;
+
   /// When the object was created.
   late final pulumi.Output<String> created;
+
   /// Resource Metadata.
   late final pulumi.Output<String> meta;
+
   /// When the object was last modified.
   late final pulumi.Output<String> modified;
+
   /// The account that owns the resource. Must match the `accountId` in the path.
   late final pulumi.Output<String> resourceAccountId;
+
   /// Identifier assigned by the service that owns the shared resource.
   late final pulumi.Output<String> resourceId;
+
   /// Resource Type.
   /// Available values: "custom-ruleset", "gateway-policy", "gateway-destination-ip", "gateway-block-page-settings", "gateway-extended-email-matching", "idp-federation-grant", "trust-grant".
   late final pulumi.Output<String> resourceType;
+
   /// Resource Version.
   late final pulumi.Output<int> resourceVersion;
+
   /// Share identifier tag.
   late final pulumi.Output<String> shareId;
+
   /// Resource Status.
   /// Available values: "active", "deleting", "deleted".
   late final pulumi.Output<String> status;
@@ -198,11 +208,11 @@ class ShareResourceResource extends pulumi.CustomResource {
     ShareResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/shareResource:ShareResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/shareResource:ShareResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     meta = registerOutput<String>('meta');
@@ -234,11 +244,11 @@ class ShareResourceResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/shareResource:ShareResource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/shareResource:ShareResource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     meta = registerOutput<String>('meta');

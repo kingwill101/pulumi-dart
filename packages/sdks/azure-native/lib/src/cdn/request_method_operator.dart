@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum RequestMethodOperator implements pulumi.PulumiEnum<String> {
+enum RequestMethodOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   equal("Equal");
 
-  const RequestMethodOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RequestMethodOperator fromValue(String value) {
-    for (final item in RequestMethodOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RequestMethodOperator value: $value');
-  }
+  static RequestMethodOperator fromValue(String value) => switch (value) {
+    "Equal" => .equal,
+    _ => throw ArgumentError('Unknown RequestMethodOperator value: $value'),
+  };
 }

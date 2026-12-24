@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'diagnostic_setting_args.dart';
 import 'diagnostic_setting_enabled_log.dart';
 import 'diagnostic_setting_enabled_metric.dart';
@@ -407,41 +408,50 @@ class DiagnosticSetting extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** At least one `enabledLog` or `enabledMetric` block must be specified. At least one type of Log or Metric must be enabled.
   late final pulumi.Output<List<DiagnosticSettingEnabledLog>?> enabledLogs;
+
   /// One or more `enabledMetric` blocks as defined below.
   ///
   /// &gt; **Note:** At least one `enabledLog` or `enabledMetric` block must be specified.
   late final pulumi.Output<List<DiagnosticSettingEnabledMetric>> enabledMetrics;
+
   /// Specifies the ID of an Event Hub Namespace Authorization Rule used to send Diagnostics Data.
   ///
   /// &gt; **NOTE:** This can be sourced from the `azure.eventhub.EventHubNamespaceAuthorizationRule` resource and is different from a `azure.eventhub.AuthorizationRule` resource.
   ///
   /// &gt; **NOTE:** At least one of `eventhubAuthorizationRuleId`, `logAnalyticsWorkspaceId`, `partnerSolutionId` and `storageAccountId` must be specified.
   late final pulumi.Output<String?> eventhubAuthorizationRuleId;
+
   /// Specifies the name of the Event Hub where Diagnostics Data should be sent.
   ///
   /// &gt; **NOTE:** If this isn't specified then the default Event Hub will be used.
   late final pulumi.Output<String?> eventhubName;
+
   /// Possible values are `AzureDiagnostics` and `Dedicated`. When set to `Dedicated`, logs sent to a Log Analytics workspace will go into resource specific tables, instead of the legacy `AzureDiagnostics` table.
   ///
   /// &gt; **NOTE:** This setting will only have an effect if a `logAnalyticsWorkspaceId` is provided. For some target resource type (e.g., Key Vault), this field is unconfigurable. Please see [resource types](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics#resource-types) for services that use each method. Please [see the documentation](https://docs.microsoft.com/azure/azure-monitor/platform/diagnostic-logs-stream-log-store#azure-diagnostics-vs-resource-specific) for details on the differences between destination types.
   late final pulumi.Output<String> logAnalyticsDestinationType;
+
   /// Specifies the ID of a Log Analytics Workspace where Diagnostics Data should be sent.
   ///
   /// &gt; **NOTE:** At least one of `eventhubAuthorizationRuleId`, `logAnalyticsWorkspaceId`, `partnerSolutionId` and `storageAccountId` must be specified.
   late final pulumi.Output<String?> logAnalyticsWorkspaceId;
   late final pulumi.Output<List<DiagnosticSettingMetric>> metrics;
+
   /// Specifies the name of the Diagnostic Setting. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** If the name is set to 'service' it will not be possible to fully delete the diagnostic setting. This is due to legacy API support.
   late final pulumi.Output<String> name;
+
   /// The ID of the market partner solution where Diagnostics Data should be sent. For potential partner integrations, [click to learn more about partner integration](https://learn.microsoft.com/en-us/azure/partner-solutions/overview).
   ///
   /// &gt; **NOTE:** At least one of `eventhubAuthorizationRuleId`, `logAnalyticsWorkspaceId`, `partnerSolutionId` and `storageAccountId` must be specified.
   late final pulumi.Output<String?> partnerSolutionId;
+
   /// The ID of the Storage Account where logs should be sent.
   ///
   /// &gt; **NOTE:** At least one of `eventhubAuthorizationRuleId`, `logAnalyticsWorkspaceId`, `partnerSolutionId` and `storageAccountId` must be specified.
   late final pulumi.Output<String?> storageAccountId;
+
   /// The ID of an existing Resource on which to configure Diagnostic Settings. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetResourceId;
 
@@ -454,18 +464,47 @@ class DiagnosticSetting extends pulumi.CustomResource {
     DiagnosticSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/diagnosticSetting:DiagnosticSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    enabledLogs = registerOutput<List<DiagnosticSettingEnabledLog>?>('enabledLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingEnabledLog>(guardedValue, (value) => DiagnosticSettingEnabledLog.fromMap((value as Map).cast<String, dynamic>())); });
-    enabledMetrics = registerOutput<List<DiagnosticSettingEnabledMetric>>('enabledMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingEnabledMetric>(guardedValue, (value) => DiagnosticSettingEnabledMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    eventhubAuthorizationRuleId = registerOutput<String?>('eventhubAuthorizationRuleId');
+         'azure:monitoring/diagnosticSetting:DiagnosticSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    enabledLogs = registerOutput<List<DiagnosticSettingEnabledLog>?>(
+      'enabledLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DiagnosticSettingEnabledLog.fromMap),
+      ),
+    );
+    enabledMetrics = registerOutput<List<DiagnosticSettingEnabledMetric>>(
+      'enabledMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DiagnosticSettingEnabledMetric.fromMap,
+        ),
+      ),
+    );
+    eventhubAuthorizationRuleId = registerOutput<String?>(
+      'eventhubAuthorizationRuleId',
+    );
     eventhubName = registerOutput<String?>('eventhubName');
-    logAnalyticsDestinationType = registerOutput<String>('logAnalyticsDestinationType');
-    logAnalyticsWorkspaceId = registerOutput<String?>('logAnalyticsWorkspaceId');
-    metrics = registerOutput<List<DiagnosticSettingMetric>>('metrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingMetric>(guardedValue, (value) => DiagnosticSettingMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    logAnalyticsDestinationType = registerOutput<String>(
+      'logAnalyticsDestinationType',
+    );
+    logAnalyticsWorkspaceId = registerOutput<String?>(
+      'logAnalyticsWorkspaceId',
+    );
+    metrics = registerOutput<List<DiagnosticSettingMetric>>(
+      'metrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DiagnosticSettingMetric.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     partnerSolutionId = registerOutput<String?>('partnerSolutionId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -491,18 +530,47 @@ class DiagnosticSetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/diagnosticSetting:DiagnosticSetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    enabledLogs = registerOutput<List<DiagnosticSettingEnabledLog>?>('enabledLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingEnabledLog>(guardedValue, (value) => DiagnosticSettingEnabledLog.fromMap((value as Map).cast<String, dynamic>())); });
-    enabledMetrics = registerOutput<List<DiagnosticSettingEnabledMetric>>('enabledMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingEnabledMetric>(guardedValue, (value) => DiagnosticSettingEnabledMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    eventhubAuthorizationRuleId = registerOutput<String?>('eventhubAuthorizationRuleId');
+         'azure:monitoring/diagnosticSetting:DiagnosticSetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    enabledLogs = registerOutput<List<DiagnosticSettingEnabledLog>?>(
+      'enabledLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DiagnosticSettingEnabledLog.fromMap),
+      ),
+    );
+    enabledMetrics = registerOutput<List<DiagnosticSettingEnabledMetric>>(
+      'enabledMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DiagnosticSettingEnabledMetric.fromMap,
+        ),
+      ),
+    );
+    eventhubAuthorizationRuleId = registerOutput<String?>(
+      'eventhubAuthorizationRuleId',
+    );
     eventhubName = registerOutput<String?>('eventhubName');
-    logAnalyticsDestinationType = registerOutput<String>('logAnalyticsDestinationType');
-    logAnalyticsWorkspaceId = registerOutput<String?>('logAnalyticsWorkspaceId');
-    metrics = registerOutput<List<DiagnosticSettingMetric>>('metrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingMetric>(guardedValue, (value) => DiagnosticSettingMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    logAnalyticsDestinationType = registerOutput<String>(
+      'logAnalyticsDestinationType',
+    );
+    logAnalyticsWorkspaceId = registerOutput<String?>(
+      'logAnalyticsWorkspaceId',
+    );
+    metrics = registerOutput<List<DiagnosticSettingMetric>>(
+      'metrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DiagnosticSettingMetric.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     partnerSolutionId = registerOutput<String?>('partnerSolutionId');
     storageAccountId = registerOutput<String?>('storageAccountId');
@@ -518,14 +586,43 @@ class DiagnosticSetting extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    enabledLogs = registerOutput<List<DiagnosticSettingEnabledLog>?>('enabledLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingEnabledLog>(guardedValue, (value) => DiagnosticSettingEnabledLog.fromMap((value as Map).cast<String, dynamic>())); });
-    enabledMetrics = registerOutput<List<DiagnosticSettingEnabledMetric>>('enabledMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingEnabledMetric>(guardedValue, (value) => DiagnosticSettingEnabledMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    eventhubAuthorizationRuleId = registerOutput<String?>('eventhubAuthorizationRuleId');
+    enabledLogs = registerOutput<List<DiagnosticSettingEnabledLog>?>(
+      'enabledLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DiagnosticSettingEnabledLog.fromMap),
+      ),
+    );
+    enabledMetrics = registerOutput<List<DiagnosticSettingEnabledMetric>>(
+      'enabledMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DiagnosticSettingEnabledMetric.fromMap,
+        ),
+      ),
+    );
+    eventhubAuthorizationRuleId = registerOutput<String?>(
+      'eventhubAuthorizationRuleId',
+    );
     eventhubName = registerOutput<String?>('eventhubName');
-    logAnalyticsDestinationType = registerOutput<String>('logAnalyticsDestinationType');
-    logAnalyticsWorkspaceId = registerOutput<String?>('logAnalyticsWorkspaceId');
-    metrics = registerOutput<List<DiagnosticSettingMetric>>('metrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DiagnosticSettingMetric>(guardedValue, (value) => DiagnosticSettingMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    logAnalyticsDestinationType = registerOutput<String>(
+      'logAnalyticsDestinationType',
+    );
+    logAnalyticsWorkspaceId = registerOutput<String?>(
+      'logAnalyticsWorkspaceId',
+    );
+    metrics = registerOutput<List<DiagnosticSettingMetric>>(
+      'metrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, DiagnosticSettingMetric.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     partnerSolutionId = registerOutput<String?>('partnerSolutionId');
     storageAccountId = registerOutput<String?>('storageAccountId');
     targetResourceId = registerOutput<String>('targetResourceId');

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GalleryApplicationVersionSource {
+class const GalleryApplicationVersionSource({
   /// The Storage Blob URI of the default configuration. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? defaultConfigurationLink;
+  final pulumi.Input<String?>? defaultConfigurationLink,
+
   /// The Storage Blob URI of the source application package. Changing this forces a new resource to be created.
-  final pulumi.Input<String> mediaLink;
-
-  /// Creates a new [GalleryApplicationVersionSource].
-  /// [defaultConfigurationLink] The Storage Blob URI of the default configuration. Changing this forces a new resource to be created.
-  /// [mediaLink] The Storage Blob URI of the source application package. Changing this forces a new resource to be created.
-  const GalleryApplicationVersionSource({
-    this.defaultConfigurationLink,
-    required this.mediaLink,
-  });
-
+  required final pulumi.Input<String> mediaLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultConfigurationLink': ?defaultConfigurationLink,
@@ -23,10 +16,13 @@ class GalleryApplicationVersionSource {
     };
   }
 
-  factory GalleryApplicationVersionSource.fromMap(Map<String, dynamic> map) {
-    return GalleryApplicationVersionSource(
-      defaultConfigurationLink: (() { final guardedValue = map['defaultConfigurationLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mediaLink: pulumi.Input.fromValue(map['mediaLink'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultConfigurationLink: pulumi.decodeOptionalInput(
+        map['defaultConfigurationLink'],
+        pulumi.decodeString,
+      ),
+      mediaLink: pulumi.decodeInput(map['mediaLink'], pulumi.decodeString),
     );
   }
 }

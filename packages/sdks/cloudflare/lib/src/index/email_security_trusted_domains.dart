@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_security_trusted_domains_args.dart';
 import 'email_security_trusted_domains_state.dart';
 
@@ -159,15 +160,20 @@ class EmailSecurityTrustedDomains extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String?> comments;
   late final pulumi.Output<String> createdAt;
+
   /// Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition.
   late final pulumi.Output<bool> isRecent;
+
   /// Whether `pattern` is a regular expression instead of a literal domain.
   late final pulumi.Output<bool> isRegex;
+
   /// Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
   late final pulumi.Output<bool> isSimilarity;
+
   /// Deprecated, use `modifiedAt` instead. End of life: November 1, 2026.
   late final pulumi.Output<String> lastModified;
   late final pulumi.Output<String> modifiedAt;
+
   /// The domain pattern to trust, e.g. `example.com`.
   late final pulumi.Output<String> pattern;
 
@@ -180,11 +186,11 @@ class EmailSecurityTrustedDomains extends pulumi.CustomResource {
     EmailSecurityTrustedDomainsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityTrustedDomains:EmailSecurityTrustedDomains',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/emailSecurityTrustedDomains:EmailSecurityTrustedDomains',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');
@@ -215,11 +221,11 @@ class EmailSecurityTrustedDomains extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailSecurityTrustedDomains:EmailSecurityTrustedDomains',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/emailSecurityTrustedDomains:EmailSecurityTrustedDomains',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comments = registerOutput<String?>('comments');
     createdAt = registerOutput<String>('createdAt');

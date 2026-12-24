@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_agent_spec.dart';
 import 'service_args.dart';
 import 'service_endpoint_spec.dart';
@@ -408,8 +409,10 @@ class Service extends pulumi.CustomResource {
   /// The spec of the Agent. When set, the type of the Service is Agent.
   /// Structure is documented below.
   late final pulumi.Output<ServiceAgentSpec?> agentSpec;
+
   /// The timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -417,30 +420,41 @@ class Service extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the Service.
   late final pulumi.Output<String?> description;
+
   /// User-defined display name for the Service. Can have a maximum length of 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// The spec of the Endpoint. When set, the type of the Service is Endpoint.
   /// Structure is documented below.
   late final pulumi.Output<ServiceEndpointSpec?> endpointSpec;
+
   /// The connection details for the Service.
   /// Structure is documented below.
   late final pulumi.Output<List<ServiceInterface>?> interfaces;
+
   /// The location of the resource.
   late final pulumi.Output<String> location;
+
   /// The spec of the MCP Server. When set, the type of the Service is MCP Server.
   /// Structure is documented below.
   late final pulumi.Output<ServiceMcpServerSpec?> mcpServerSpec;
+
   /// The resource name of the Service.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The resource name of the resulting Agent, MCP Server, or Endpoint.
   late final pulumi.Output<String> registryResource;
+
   /// The name of the Service.
   late final pulumi.Output<String> serviceId;
+
   /// The timestamp when the resource was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -453,20 +467,38 @@ class Service extends pulumi.CustomResource {
     ServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:agentregistry/service:Service',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    agentSpec = registerOutput<ServiceAgentSpec?>('agentSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAgentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:agentregistry/service:Service',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    agentSpec = registerOutput<ServiceAgentSpec?>(
+      'agentSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceAgentSpec.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    endpointSpec = registerOutput<ServiceEndpointSpec?>('endpointSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceEndpointSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    interfaces = registerOutput<List<ServiceInterface>?>('interfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceInterface>(guardedValue, (value) => ServiceInterface.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointSpec = registerOutput<ServiceEndpointSpec?>(
+      'endpointSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceEndpointSpec.fromMap),
+    );
+    interfaces = registerOutput<List<ServiceInterface>?>(
+      'interfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceInterface.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    mcpServerSpec = registerOutput<ServiceMcpServerSpec?>('mcpServerSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMcpServerSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mcpServerSpec = registerOutput<ServiceMcpServerSpec?>(
+      'mcpServerSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMcpServerSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     registryResource = registerOutput<String>('registryResource');
@@ -493,20 +525,38 @@ class Service extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:agentregistry/service:Service',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentSpec = registerOutput<ServiceAgentSpec?>('agentSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAgentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:agentregistry/service:Service',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentSpec = registerOutput<ServiceAgentSpec?>(
+      'agentSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceAgentSpec.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    endpointSpec = registerOutput<ServiceEndpointSpec?>('endpointSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceEndpointSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    interfaces = registerOutput<List<ServiceInterface>?>('interfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceInterface>(guardedValue, (value) => ServiceInterface.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointSpec = registerOutput<ServiceEndpointSpec?>(
+      'endpointSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceEndpointSpec.fromMap),
+    );
+    interfaces = registerOutput<List<ServiceInterface>?>(
+      'interfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceInterface.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    mcpServerSpec = registerOutput<ServiceMcpServerSpec?>('mcpServerSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMcpServerSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mcpServerSpec = registerOutput<ServiceMcpServerSpec?>(
+      'mcpServerSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMcpServerSpec.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     registryResource = registerOutput<String>('registryResource');
@@ -523,16 +573,34 @@ class Service extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    agentSpec = registerOutput<ServiceAgentSpec?>('agentSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceAgentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentSpec = registerOutput<ServiceAgentSpec?>(
+      'agentSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceAgentSpec.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    endpointSpec = registerOutput<ServiceEndpointSpec?>('endpointSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceEndpointSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    interfaces = registerOutput<List<ServiceInterface>?>('interfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceInterface>(guardedValue, (value) => ServiceInterface.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointSpec = registerOutput<ServiceEndpointSpec?>(
+      'endpointSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceEndpointSpec.fromMap),
+    );
+    interfaces = registerOutput<List<ServiceInterface>?>(
+      'interfaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceInterface.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    mcpServerSpec = registerOutput<ServiceMcpServerSpec?>('mcpServerSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceMcpServerSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    mcpServerSpec = registerOutput<ServiceMcpServerSpec?>(
+      'mcpServerSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ServiceMcpServerSpec.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     registryResource = registerOutput<String>('registryResource');
     serviceId = registerOutput<String>('serviceId');

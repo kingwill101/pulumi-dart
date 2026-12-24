@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about the VM.
-class VMInfoResponse {
+class const VMInfoResponse({
   /// Azure resource Id of the VM.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// UUID(Universally Unique Identifier) of the VM.
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [VMInfoResponse].
-  /// [id] Azure resource Id of the VM.
-  /// [uuid] UUID(Universally Unique Identifier) of the VM.
-  const VMInfoResponse({
-    required this.id,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'uuid': uuid,
-    };
+    return <String, dynamic>{'id': id, 'uuid': uuid};
   }
 
-  factory VMInfoResponse.fromMap(Map<String, dynamic> map) {
-    return VMInfoResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

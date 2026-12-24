@@ -3,24 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates which analysis completed successfully. Multiple types of analysis can be performed on a single resource.
-class AnalysisCompletedResponseContaineranalysisV1beta1 {
-  final pulumi.Input<List<String>> analysisType;
-
-  /// Creates a new [AnalysisCompletedResponseContaineranalysisV1beta1].
-  /// [analysisType] Required.
-  const AnalysisCompletedResponseContaineranalysisV1beta1({
-    required this.analysisType,
-  });
-
+class const AnalysisCompletedResponseContaineranalysisV1beta1({
+  required final pulumi.Input<List<String>> analysisType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'analysisType': analysisType,
-    };
+    return <String, dynamic>{'analysisType': analysisType};
   }
 
-  factory AnalysisCompletedResponseContaineranalysisV1beta1.fromMap(Map<String, dynamic> map) {
-    return AnalysisCompletedResponseContaineranalysisV1beta1(
-      analysisType: pulumi.Input.fromValue((map['analysisType'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      analysisType: pulumi.decodeInput(
+        map['analysisType'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

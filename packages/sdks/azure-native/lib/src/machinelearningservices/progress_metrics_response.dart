@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Progress metrics definition
-class ProgressMetricsResponse {
+class const ProgressMetricsResponse({
   /// The completed datapoint count.
-  final pulumi.Input<double> completedDatapointCount;
+  required final pulumi.Input<double> completedDatapointCount,
+
   /// The time of last successful incremental data refresh in UTC.
-  final pulumi.Input<String> incrementalDataLastRefreshDateTime;
+  required final pulumi.Input<String> incrementalDataLastRefreshDateTime,
+
   /// The skipped datapoint count.
-  final pulumi.Input<double> skippedDatapointCount;
+  required final pulumi.Input<double> skippedDatapointCount,
+
   /// The total datapoint count.
-  final pulumi.Input<double> totalDatapointCount;
-
-  /// Creates a new [ProgressMetricsResponse].
-  /// [completedDatapointCount] The completed datapoint count.
-  /// [incrementalDataLastRefreshDateTime] The time of last successful incremental data refresh in UTC.
-  /// [skippedDatapointCount] The skipped datapoint count.
-  /// [totalDatapointCount] The total datapoint count.
-  const ProgressMetricsResponse({
-    required this.completedDatapointCount,
-    required this.incrementalDataLastRefreshDateTime,
-    required this.skippedDatapointCount,
-    required this.totalDatapointCount,
-  });
-
+  required final pulumi.Input<double> totalDatapointCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completedDatapointCount': completedDatapointCount,
@@ -34,12 +25,24 @@ class ProgressMetricsResponse {
     };
   }
 
-  factory ProgressMetricsResponse.fromMap(Map<String, dynamic> map) {
-    return ProgressMetricsResponse(
-      completedDatapointCount: pulumi.Input.fromValue((map['completedDatapointCount'] as num).toDouble()),
-      incrementalDataLastRefreshDateTime: pulumi.Input.fromValue(map['incrementalDataLastRefreshDateTime'] as String),
-      skippedDatapointCount: pulumi.Input.fromValue((map['skippedDatapointCount'] as num).toDouble()),
-      totalDatapointCount: pulumi.Input.fromValue((map['totalDatapointCount'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completedDatapointCount: pulumi.decodeInput(
+        map['completedDatapointCount'],
+        pulumi.decodeNumber,
+      ),
+      incrementalDataLastRefreshDateTime: pulumi.decodeInput(
+        map['incrementalDataLastRefreshDateTime'],
+        pulumi.decodeString,
+      ),
+      skippedDatapointCount: pulumi.decodeInput(
+        map['skippedDatapointCount'],
+        pulumi.decodeNumber,
+      ),
+      totalDatapointCount: pulumi.decodeInput(
+        map['totalDatapointCount'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

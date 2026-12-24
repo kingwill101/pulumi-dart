@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver {
+class const JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver({
   /// The SQL file to be executed.
-  final pulumi.Input<String?>? entryPoint;
+  final pulumi.Input<String?>? entryPoint,
+
   /// The Spark parameters to be included in the Spark SQL command.
-  final pulumi.Input<String?>? sparkSqlParameters;
-
-  /// Creates a new [JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver].
-  /// [entryPoint] The SQL file to be executed.
-  /// [sparkSqlParameters] The Spark parameters to be included in the Spark SQL command.
-  const JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver({
-    this.entryPoint,
-    this.sparkSqlParameters,
-  });
-
+  final pulumi.Input<String?>? sparkSqlParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entryPoint': ?entryPoint,
@@ -23,10 +16,16 @@ class JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver {
     };
   }
 
-  factory JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver.fromMap(Map<String, dynamic> map) {
-    return JobTemplateJobTemplateDataJobDriverSparkSqlJobDriver(
-      entryPoint: (() { final guardedValue = map['entryPoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sparkSqlParameters: (() { final guardedValue = map['sparkSqlParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entryPoint: pulumi.decodeOptionalInput(
+        map['entryPoint'],
+        pulumi.decodeString,
+      ),
+      sparkSqlParameters: pulumi.decodeOptionalInput(
+        map['sparkSqlParameters'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

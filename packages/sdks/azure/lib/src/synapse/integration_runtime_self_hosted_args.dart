@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for IntegrationRuntimeSelfHosted.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_integration_runtime_self_hosted_integration_runtime_self_hosted_args_doc}
-class IntegrationRuntimeSelfHostedArgs {
+class const IntegrationRuntimeSelfHostedArgs({
   /// Integration runtime description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name which should be used for this Synapse Self-hosted Integration Runtime. Changing this forces a new Synapse Self-hosted Integration Runtime to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Synapse Workspace ID in which to associate the Integration Runtime with. Changing this forces a new Synapse Self-hosted Integration Runtime to be created.
-  final pulumi.Input<String> synapseWorkspaceId;
-
-  /// Creates a new [IntegrationRuntimeSelfHostedArgs].
-  /// [description] Integration runtime description.
-  /// [name] The name which should be used for this Synapse Self-hosted Integration Runtime. Changing this forces a new Synapse Self-hosted Integration Runtime to be created.
-  /// [synapseWorkspaceId] The Synapse Workspace ID in which to associate the Integration Runtime with. Changing this forces a new Synapse Self-hosted Integration Runtime to be created.
-  const IntegrationRuntimeSelfHostedArgs({
-    this.description,
-    this.name,
-    required this.synapseWorkspaceId,
-  });
-
+  required final pulumi.Input<String> synapseWorkspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -32,11 +24,17 @@ class IntegrationRuntimeSelfHostedArgs {
     };
   }
 
-  factory IntegrationRuntimeSelfHostedArgs.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeSelfHostedArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synapseWorkspaceId: pulumi.Input.fromValue(map['synapseWorkspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      synapseWorkspaceId: pulumi.decodeInput(
+        map['synapseWorkspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

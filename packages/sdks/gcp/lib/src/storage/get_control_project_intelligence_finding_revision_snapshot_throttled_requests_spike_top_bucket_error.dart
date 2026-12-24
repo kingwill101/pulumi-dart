@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetControlProjectIntelligenceFindingRevisionSnapshotThrottledRequestsSpikeTopBucketError {
+class const GetControlProjectIntelligenceFindingRevisionSnapshotThrottledRequestsSpikeTopBucketError({
   /// The error code.
-  final pulumi.Input<int> code;
+  required final pulumi.Input<int> code,
+
   /// The error message.
-  final pulumi.Input<String> message;
-
-  /// Creates a new [GetControlProjectIntelligenceFindingRevisionSnapshotThrottledRequestsSpikeTopBucketError].
-  /// [code] The error code.
-  /// [message] The error message.
-  const GetControlProjectIntelligenceFindingRevisionSnapshotThrottledRequestsSpikeTopBucketError({
-    required this.code,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-      'message': message,
-    };
+    return <String, dynamic>{'code': code, 'message': message};
   }
 
-  factory GetControlProjectIntelligenceFindingRevisionSnapshotThrottledRequestsSpikeTopBucketError.fromMap(Map<String, dynamic> map) {
-    return GetControlProjectIntelligenceFindingRevisionSnapshotThrottledRequestsSpikeTopBucketError(
-      code: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['code'])),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeInt),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

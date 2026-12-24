@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DaemonTaskDefinitionContainerDefinitionRepositoryCredentials {
+class const DaemonTaskDefinitionContainerDefinitionRepositoryCredentials({
   /// ARN of the secret containing the private repository credentials.
-  final pulumi.Input<String> credentialsParameter;
-
-  /// Creates a new [DaemonTaskDefinitionContainerDefinitionRepositoryCredentials].
-  /// [credentialsParameter] ARN of the secret containing the private repository credentials.
-  const DaemonTaskDefinitionContainerDefinitionRepositoryCredentials({
-    required this.credentialsParameter,
-  });
-
+  required final pulumi.Input<String> credentialsParameter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'credentialsParameter': credentialsParameter,
-    };
+    return <String, dynamic>{'credentialsParameter': credentialsParameter};
   }
 
-  factory DaemonTaskDefinitionContainerDefinitionRepositoryCredentials.fromMap(Map<String, dynamic> map) {
-    return DaemonTaskDefinitionContainerDefinitionRepositoryCredentials(
-      credentialsParameter: pulumi.Input.fromValue(map['credentialsParameter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialsParameter: pulumi.decodeInput(
+        map['credentialsParameter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

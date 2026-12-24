@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getImageUploadUrlForData.
-class GetImageUploadUrlForDataResult {
+class const GetImageUploadUrlForDataResult({
   /// Content URL for the image blob.
-  final String? contentUrl;
+  final String? contentUrl,
+
   /// Whether image exists already.
-  final bool? imageExists;
+  final bool? imageExists,
+
   /// Relative path of the image.
-  final String? relativePath;
-
-  /// Creates a new [GetImageUploadUrlForDataResult].
-  /// [contentUrl] Content URL for the image blob.
-  /// [imageExists] Whether image exists already.
-  /// [relativePath] Relative path of the image.
-  const GetImageUploadUrlForDataResult({
-    this.contentUrl,
-    this.imageExists,
-    this.relativePath,
-  });
-
+  final String? relativePath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentUrl': ?contentUrl,
@@ -28,11 +21,14 @@ class GetImageUploadUrlForDataResult {
     };
   }
 
-  factory GetImageUploadUrlForDataResult.fromMap(Map<String, dynamic> map) {
-    return GetImageUploadUrlForDataResult(
-      contentUrl: (() { final guardedValue = map['contentUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      imageExists: (() { final guardedValue = map['imageExists']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      relativePath: (() { final guardedValue = map['relativePath']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentUrl: pulumi.decodeOptional(map['contentUrl'], pulumi.decodeString),
+      imageExists: pulumi.decodeOptional(map['imageExists'], pulumi.decodeBool),
+      relativePath: pulumi.decodeOptional(
+        map['relativePath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

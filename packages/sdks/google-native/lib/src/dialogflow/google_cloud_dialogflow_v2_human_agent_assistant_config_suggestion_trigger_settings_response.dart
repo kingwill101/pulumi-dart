@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings of suggestion trigger.
-class GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsResponse {
+class const GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsResponse({
   /// Do not trigger if last utterance is small talk.
-  final pulumi.Input<bool> noSmalltalk;
+  required final pulumi.Input<bool> noSmalltalk,
+
   /// Only trigger suggestion if participant role of last utterance is END_USER.
-  final pulumi.Input<bool> onlyEndUser;
-
-  /// Creates a new [GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsResponse].
-  /// [noSmalltalk] Do not trigger if last utterance is small talk.
-  /// [onlyEndUser] Only trigger suggestion if participant role of last utterance is END_USER.
-  const GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsResponse({
-    required this.noSmalltalk,
-    required this.onlyEndUser,
-  });
-
+  required final pulumi.Input<bool> onlyEndUser,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'noSmalltalk': noSmalltalk,
@@ -24,10 +17,10 @@ class GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsR
     };
   }
 
-  factory GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettingsResponse(
-      noSmalltalk: pulumi.Input.fromValue(map['noSmalltalk'] as bool),
-      onlyEndUser: pulumi.Input.fromValue(map['onlyEndUser'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      noSmalltalk: pulumi.decodeInput(map['noSmalltalk'], pulumi.decodeBool),
+      onlyEndUser: pulumi.decodeInput(map['onlyEndUser'], pulumi.decodeBool),
     );
   }
 }

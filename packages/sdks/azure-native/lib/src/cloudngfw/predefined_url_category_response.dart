@@ -3,29 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Predefined URL category object
-class PredefinedUrlCategoryResponse {
-  final pulumi.Input<String> action;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [PredefinedUrlCategoryResponse].
-  /// [action] Required.
-  /// [name] Required.
-  const PredefinedUrlCategoryResponse({
-    required this.action,
-    required this.name,
-  });
-
+class const PredefinedUrlCategoryResponse({
+  required final pulumi.Input<String> action,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': action,
-      'name': name,
-    };
+    return <String, dynamic>{'action': action, 'name': name};
   }
 
-  factory PredefinedUrlCategoryResponse.fromMap(Map<String, dynamic> map) {
-    return PredefinedUrlCategoryResponse(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -3,30 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering StaticIpAttachment resources.
-class StaticIpAttachmentState {
+class const StaticIpAttachmentState({
   /// Name of the Lightsail instance to attach the IP to.
-  final pulumi.Input<String?>? instanceName;
+  final pulumi.Input<String?>? instanceName,
+
   /// Allocated static IP address.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the allocated static IP.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? staticIpName;
-
-  /// Creates a new [StaticIpAttachmentState].
-  /// [instanceName] Name of the Lightsail instance to attach the IP to.
-  /// [ipAddress] Allocated static IP address.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [staticIpName] Name of the allocated static IP.
-  const StaticIpAttachmentState({
-    this.instanceName,
-    this.ipAddress,
-    this.region,
-    this.staticIpName,
-  });
-
+  final pulumi.Input<String?>? staticIpName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceName': ?instanceName,
@@ -36,12 +27,21 @@ class StaticIpAttachmentState {
     };
   }
 
-  factory StaticIpAttachmentState.fromMap(Map<String, dynamic> map) {
-    return StaticIpAttachmentState(
-      instanceName: (() { final guardedValue = map['instanceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      staticIpName: (() { final guardedValue = map['staticIpName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceName: pulumi.decodeOptionalInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      staticIpName: pulumi.decodeOptionalInput(
+        map['staticIpName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

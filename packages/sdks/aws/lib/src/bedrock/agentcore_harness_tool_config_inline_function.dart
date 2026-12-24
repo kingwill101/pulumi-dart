@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreHarnessToolConfigInlineFunction {
+class const AgentcoreHarnessToolConfigInlineFunction({
   /// Description of the inline function.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// JSON string defining the input schema for the function.
-  final pulumi.Input<String> inputSchema;
-
-  /// Creates a new [AgentcoreHarnessToolConfigInlineFunction].
-  /// [description] Description of the inline function.
-  /// [inputSchema] JSON string defining the input schema for the function.
-  const AgentcoreHarnessToolConfigInlineFunction({
-    required this.description,
-    required this.inputSchema,
-  });
-
+  required final pulumi.Input<String> inputSchema,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -23,10 +16,10 @@ class AgentcoreHarnessToolConfigInlineFunction {
     };
   }
 
-  factory AgentcoreHarnessToolConfigInlineFunction.fromMap(Map<String, dynamic> map) {
-    return AgentcoreHarnessToolConfigInlineFunction(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      inputSchema: pulumi.Input.fromValue(map['inputSchema'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      inputSchema: pulumi.decodeInput(map['inputSchema'], pulumi.decodeString),
     );
   }
 }

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Model.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_model_model_args_doc}
-class ModelArgs {
+class const ModelArgs({
   /// Content type of the model
-  final pulumi.Input<String> contentType;
+  required final pulumi.Input<String> contentType,
+
   /// Description of the model
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the model
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated REST API
-  final pulumi.Input<dynamic> restApi;
+  required final pulumi.Input<dynamic> restApi,
+
   /// Schema of the model in a JSON form
-  final pulumi.Input<String?>? schema;
-
-  /// Creates a new [ModelArgs].
-  /// [contentType] Content type of the model
-  /// [description] Description of the model
-  /// [name] Name of the model
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApi] ID of the associated REST API
-  /// [schema] Schema of the model in a JSON form
-  const ModelArgs({
-    required this.contentType,
-    this.description,
-    this.name,
-    this.region,
-    required this.restApi,
-    this.schema,
-  });
-
+  final pulumi.Input<String?>? schema,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': contentType,
@@ -47,14 +36,17 @@ class ModelArgs {
     };
   }
 
-  factory ModelArgs.fromMap(Map<String, dynamic> map) {
-    return ModelArgs(
-      contentType: pulumi.Input.fromValue(map['contentType'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApi: pulumi.Input.fromValue(map['restApi']),
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeInput(map['contentType'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApi: pulumi.decodeInput(map['restApi'], (value) => value),
+      schema: pulumi.decodeOptionalInput(map['schema'], pulumi.decodeString),
     );
   }
 }

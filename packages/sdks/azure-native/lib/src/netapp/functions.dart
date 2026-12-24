@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_change_key_vault_information_args.dart';
 import 'get_account_change_key_vault_information_result.dart';
@@ -84,11 +85,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Contains data from encryption.keyVaultProperties as well as information about which private endpoint is used by each encryption sibling set. Response from this endpoint can be modified and used as request body for POST request.
@@ -98,7 +101,8 @@ pulumi.Output<GetAccountResult> getAccountOutput(
 /// Other available API versions: 2023-11-01-preview, 2024-03-01-preview, 2024-05-01-preview, 2024-07-01-preview, 2025-01-01, 2025-01-01-preview, 2025-03-01, 2025-03-01-preview, 2025-06-01, 2025-07-01-preview, 2025-08-01, 2025-08-01-preview, 2025-09-01, 2025-09-01-preview, 2025-12-01, 2025-12-15-preview, 2026-01-01, 2026-01-15-preview, 2026-03-01, 2026-03-15-preview, 2026-04-01, 2026-04-15-preview, 2026-05-01, 2026-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native netapp [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_netapp_get_account_change_key_vault_information_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAccountChangeKeyVaultInformationResult> getAccountChangeKeyVaultInformation(
+Future<GetAccountChangeKeyVaultInformationResult>
+getAccountChangeKeyVaultInformation(
   GetAccountChangeKeyVaultInformationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -111,15 +115,18 @@ Future<GetAccountChangeKeyVaultInformationResult> getAccountChangeKeyVaultInform
   return GetAccountChangeKeyVaultInformationResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountChangeKeyVaultInformationResult> getAccountChangeKeyVaultInformationOutput(
+pulumi.Output<GetAccountChangeKeyVaultInformationResult>
+getAccountChangeKeyVaultInformationOutput(
   GetAccountChangeKeyVaultInformationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getAccountChangeKeyVaultInformation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountChangeKeyVaultInformationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getAccountChangeKeyVaultInformation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountChangeKeyVaultInformationResult.fromMap);
 }
 
 /// Contains data from encryption.keyVaultProperties as well as information about which private endpoint is used by each encryption sibling set. Response from this endpoint can be modified and used as request body for POST request.
@@ -144,11 +151,13 @@ pulumi.Output<GetAccountKeyVaultStatusResult> getAccountKeyVaultStatusOutput(
   GetAccountKeyVaultStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getAccountKeyVaultStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountKeyVaultStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getAccountKeyVaultStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountKeyVaultStatusResult.fromMap);
 }
 
 /// Get the details of the specified active directory configuration
@@ -175,11 +184,13 @@ pulumi.Output<GetActiveDirectoryConfigResult> getActiveDirectoryConfigOutput(
   GetActiveDirectoryConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getActiveDirectoryConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActiveDirectoryConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getActiveDirectoryConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActiveDirectoryConfigResult.fromMap);
 }
 
 /// Get the specified Backup under Backup Vault.
@@ -206,11 +217,13 @@ pulumi.Output<GetBackupResult> getBackupOutput(
   GetBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupResult.fromMap);
 }
 
 /// Get a particular backup Policy
@@ -237,11 +250,13 @@ pulumi.Output<GetBackupPolicyResult> getBackupPolicyOutput(
   GetBackupPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getBackupPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getBackupPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPolicyResult.fromMap);
 }
 
 /// Get the Backup Vault
@@ -268,11 +283,13 @@ pulumi.Output<GetBackupVaultResult> getBackupVaultOutput(
   GetBackupVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getBackupVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getBackupVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupVaultResult.fromMap);
 }
 
 /// Get details of the specified capacity pool
@@ -299,11 +316,13 @@ pulumi.Output<GetCapacityPoolResult> getCapacityPoolOutput(
   GetCapacityPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolResult.fromMap);
 }
 
 /// Gets the specified backup of the volume
@@ -328,11 +347,13 @@ pulumi.Output<GetCapacityPoolBackupResult> getCapacityPoolBackupOutput(
   GetCapacityPoolBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolBackupResult.fromMap);
 }
 
 /// Get the details of the specified volume's bucket. A bucket allows additional services, such as AI services, connect to the volume data contained in those buckets.
@@ -359,11 +380,13 @@ pulumi.Output<GetCapacityPoolBucketResult> getCapacityPoolBucketOutput(
   GetCapacityPoolBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolBucketResult.fromMap);
 }
 
 /// Get the details of the specified Cache
@@ -390,11 +413,13 @@ pulumi.Output<GetCapacityPoolCacheResult> getCapacityPoolCacheOutput(
   GetCapacityPoolCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolCacheResult.fromMap);
 }
 
 /// Get details of the specified snapshot
@@ -421,11 +446,13 @@ pulumi.Output<GetCapacityPoolSnapshotResult> getCapacityPoolSnapshotOutput(
   GetCapacityPoolSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolSnapshotResult.fromMap);
 }
 
 /// Returns the path associated with the subvolumeName provided
@@ -452,11 +479,13 @@ pulumi.Output<GetCapacityPoolSubvolumeResult> getCapacityPoolSubvolumeOutput(
   GetCapacityPoolSubvolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolSubvolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolSubvolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolSubvolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolSubvolumeResult.fromMap);
 }
 
 /// Get details of the specified subvolume
@@ -479,15 +508,18 @@ Future<GetCapacityPoolSubvolumeMetadataResult> getCapacityPoolSubvolumeMetadata(
   return GetCapacityPoolSubvolumeMetadataResult.fromMap(result);
 }
 
-pulumi.Output<GetCapacityPoolSubvolumeMetadataResult> getCapacityPoolSubvolumeMetadataOutput(
+pulumi.Output<GetCapacityPoolSubvolumeMetadataResult>
+getCapacityPoolSubvolumeMetadataOutput(
   GetCapacityPoolSubvolumeMetadataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolSubvolumeMetadata',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolSubvolumeMetadataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolSubvolumeMetadata',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolSubvolumeMetadataResult.fromMap);
 }
 
 /// Get the details of the specified volume
@@ -514,11 +546,13 @@ pulumi.Output<GetCapacityPoolVolumeResult> getCapacityPoolVolumeOutput(
   GetCapacityPoolVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolVolumeResult.fromMap);
 }
 
 /// Returns the list of group Ids for a specific LDAP User
@@ -528,7 +562,8 @@ pulumi.Output<GetCapacityPoolVolumeResult> getCapacityPoolVolumeOutput(
 /// Other available API versions: 2022-11-01, 2022-11-01-preview, 2023-05-01, 2023-05-01-preview, 2023-07-01, 2023-07-01-preview, 2023-11-01, 2023-11-01-preview, 2024-01-01, 2024-03-01, 2024-03-01-preview, 2024-05-01, 2024-05-01-preview, 2024-07-01, 2024-07-01-preview, 2024-09-01-preview, 2025-01-01, 2025-01-01-preview, 2025-03-01, 2025-03-01-preview, 2025-06-01, 2025-07-01-preview, 2025-08-01, 2025-08-01-preview, 2025-09-01, 2025-09-01-preview, 2025-12-01, 2025-12-15-preview, 2026-01-01, 2026-01-15-preview, 2026-03-01, 2026-03-15-preview, 2026-04-01, 2026-04-15-preview, 2026-05-01, 2026-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native netapp [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_netapp_get_capacity_pool_volume_group_id_for_ldap_user_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCapacityPoolVolumeGroupIdForLdapUserResult> getCapacityPoolVolumeGroupIdForLdapUser(
+Future<GetCapacityPoolVolumeGroupIdForLdapUserResult>
+getCapacityPoolVolumeGroupIdForLdapUser(
   GetCapacityPoolVolumeGroupIdForLdapUserArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -541,15 +576,18 @@ Future<GetCapacityPoolVolumeGroupIdForLdapUserResult> getCapacityPoolVolumeGroup
   return GetCapacityPoolVolumeGroupIdForLdapUserResult.fromMap(result);
 }
 
-pulumi.Output<GetCapacityPoolVolumeGroupIdForLdapUserResult> getCapacityPoolVolumeGroupIdForLdapUserOutput(
+pulumi.Output<GetCapacityPoolVolumeGroupIdForLdapUserResult>
+getCapacityPoolVolumeGroupIdForLdapUserOutput(
   GetCapacityPoolVolumeGroupIdForLdapUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolVolumeGroupIdForLdapUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolVolumeGroupIdForLdapUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolVolumeGroupIdForLdapUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolVolumeGroupIdForLdapUserResult.fromMap);
 }
 
 /// Get details of the specified quota rule
@@ -572,15 +610,18 @@ Future<GetCapacityPoolVolumeQuotaRuleResult> getCapacityPoolVolumeQuotaRule(
   return GetCapacityPoolVolumeQuotaRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetCapacityPoolVolumeQuotaRuleResult> getCapacityPoolVolumeQuotaRuleOutput(
+pulumi.Output<GetCapacityPoolVolumeQuotaRuleResult>
+getCapacityPoolVolumeQuotaRuleOutput(
   GetCapacityPoolVolumeQuotaRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getCapacityPoolVolumeQuotaRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCapacityPoolVolumeQuotaRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getCapacityPoolVolumeQuotaRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCapacityPoolVolumeQuotaRuleResult.fromMap);
 }
 
 /// Get the NetApp Elastic Account
@@ -607,11 +648,13 @@ pulumi.Output<GetElasticAccountResult> getElasticAccountOutput(
   GetElasticAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticAccountResult.fromMap);
 }
 
 /// Get the specified Elastic Backup under Elastic Backup Vault.
@@ -638,11 +681,13 @@ pulumi.Output<GetElasticBackupResult> getElasticBackupOutput(
   GetElasticBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticBackupResult.fromMap);
 }
 
 /// Get the Elastic Backup Policy
@@ -669,11 +714,13 @@ pulumi.Output<GetElasticBackupPolicyResult> getElasticBackupPolicyOutput(
   GetElasticBackupPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticBackupPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticBackupPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticBackupPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticBackupPolicyResult.fromMap);
 }
 
 /// Get the Elastic Backup Vault
@@ -700,11 +747,13 @@ pulumi.Output<GetElasticBackupVaultResult> getElasticBackupVaultOutput(
   GetElasticBackupVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticBackupVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticBackupVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticBackupVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticBackupVaultResult.fromMap);
 }
 
 /// Get the NetApp Elastic Capacity Pool
@@ -731,11 +780,13 @@ pulumi.Output<GetElasticCapacityPoolResult> getElasticCapacityPoolOutput(
   GetElasticCapacityPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticCapacityPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticCapacityPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticCapacityPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticCapacityPoolResult.fromMap);
 }
 
 /// Get a ElasticSnapshot
@@ -762,11 +813,13 @@ pulumi.Output<GetElasticSnapshotResult> getElasticSnapshotOutput(
   GetElasticSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticSnapshotResult.fromMap);
 }
 
 /// Get a ElasticSnapshotPolicy
@@ -793,11 +846,13 @@ pulumi.Output<GetElasticSnapshotPolicyResult> getElasticSnapshotPolicyOutput(
   GetElasticSnapshotPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticSnapshotPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticSnapshotPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticSnapshotPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticSnapshotPolicyResult.fromMap);
 }
 
 /// Get the details of the specified volume
@@ -824,11 +879,13 @@ pulumi.Output<GetElasticVolumeResult> getElasticVolumeOutput(
   GetElasticVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getElasticVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetElasticVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getElasticVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetElasticVolumeResult.fromMap);
 }
 
 /// Get a snapshot Policy
@@ -855,11 +912,13 @@ pulumi.Output<GetSnapshotPolicyResult> getSnapshotPolicyOutput(
   GetSnapshotPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getSnapshotPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getSnapshotPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotPolicyResult.fromMap);
 }
 
 /// Get details of the specified volume group
@@ -886,11 +945,13 @@ pulumi.Output<GetVolumeGroupResult> getVolumeGroupOutput(
   GetVolumeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:getVolumeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:getVolumeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeGroupResult.fromMap);
 }
 
 /// This operation will list the cluster peering command, cluster peering passphrase and the vserver peering command
@@ -900,7 +961,8 @@ pulumi.Output<GetVolumeGroupResult> getVolumeGroupOutput(
 /// Other available API versions: 2025-12-15-preview, 2026-01-01, 2026-01-15-preview, 2026-03-01, 2026-03-15-preview, 2026-04-01, 2026-04-15-preview, 2026-05-01, 2026-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native netapp [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_netapp_list_capacity_pool_cache_peering_passphrases_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListCapacityPoolCachePeeringPassphrasesResult> listCapacityPoolCachePeeringPassphrases(
+Future<ListCapacityPoolCachePeeringPassphrasesResult>
+listCapacityPoolCachePeeringPassphrases(
   ListCapacityPoolCachePeeringPassphrasesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -913,15 +975,18 @@ Future<ListCapacityPoolCachePeeringPassphrasesResult> listCapacityPoolCachePeeri
   return ListCapacityPoolCachePeeringPassphrasesResult.fromMap(result);
 }
 
-pulumi.Output<ListCapacityPoolCachePeeringPassphrasesResult> listCapacityPoolCachePeeringPassphrasesOutput(
+pulumi.Output<ListCapacityPoolCachePeeringPassphrasesResult>
+listCapacityPoolCachePeeringPassphrasesOutput(
   ListCapacityPoolCachePeeringPassphrasesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:listCapacityPoolCachePeeringPassphrases',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCapacityPoolCachePeeringPassphrasesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:listCapacityPoolCachePeeringPassphrases',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCapacityPoolCachePeeringPassphrasesResult.fromMap);
 }
 
 /// Returns report of quotas for the volume
@@ -931,7 +996,8 @@ pulumi.Output<ListCapacityPoolCachePeeringPassphrasesResult> listCapacityPoolCac
 /// Other available API versions: 2024-03-01-preview, 2024-05-01-preview, 2024-07-01-preview, 2025-01-01-preview, 2025-03-01-preview, 2025-07-01-preview, 2025-08-01-preview, 2025-09-01-preview, 2025-12-01, 2025-12-15-preview, 2026-01-01, 2026-01-15-preview, 2026-03-01, 2026-03-15-preview, 2026-04-01, 2026-04-15-preview, 2026-05-01, 2026-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native netapp [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_netapp_list_capacity_pool_volume_quota_report_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListCapacityPoolVolumeQuotaReportResult> listCapacityPoolVolumeQuotaReport(
+Future<ListCapacityPoolVolumeQuotaReportResult>
+listCapacityPoolVolumeQuotaReport(
   ListCapacityPoolVolumeQuotaReportArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -944,15 +1010,18 @@ Future<ListCapacityPoolVolumeQuotaReportResult> listCapacityPoolVolumeQuotaRepor
   return ListCapacityPoolVolumeQuotaReportResult.fromMap(result);
 }
 
-pulumi.Output<ListCapacityPoolVolumeQuotaReportResult> listCapacityPoolVolumeQuotaReportOutput(
+pulumi.Output<ListCapacityPoolVolumeQuotaReportResult>
+listCapacityPoolVolumeQuotaReportOutput(
   ListCapacityPoolVolumeQuotaReportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:listCapacityPoolVolumeQuotaReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCapacityPoolVolumeQuotaReportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:listCapacityPoolVolumeQuotaReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCapacityPoolVolumeQuotaReportResult.fromMap);
 }
 
 /// List all replications for a specified volume
@@ -962,7 +1031,8 @@ pulumi.Output<ListCapacityPoolVolumeQuotaReportResult> listCapacityPoolVolumeQuo
 /// Other available API versions: 2022-11-01, 2022-11-01-preview, 2023-05-01, 2023-05-01-preview, 2023-07-01, 2023-07-01-preview, 2023-11-01, 2023-11-01-preview, 2024-01-01, 2024-03-01, 2024-03-01-preview, 2024-05-01, 2024-05-01-preview, 2024-07-01, 2024-07-01-preview, 2024-09-01-preview, 2025-01-01, 2025-01-01-preview, 2025-03-01, 2025-03-01-preview, 2025-06-01, 2025-07-01-preview, 2025-08-01, 2025-08-01-preview, 2025-09-01, 2025-09-01-preview, 2025-12-01, 2025-12-15-preview, 2026-01-01, 2026-01-15-preview, 2026-03-01, 2026-03-15-preview, 2026-04-01, 2026-04-15-preview, 2026-05-01, 2026-05-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native netapp [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_netapp_list_capacity_pool_volume_replications_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListCapacityPoolVolumeReplicationsResult> listCapacityPoolVolumeReplications(
+Future<ListCapacityPoolVolumeReplicationsResult>
+listCapacityPoolVolumeReplications(
   ListCapacityPoolVolumeReplicationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -975,13 +1045,16 @@ Future<ListCapacityPoolVolumeReplicationsResult> listCapacityPoolVolumeReplicati
   return ListCapacityPoolVolumeReplicationsResult.fromMap(result);
 }
 
-pulumi.Output<ListCapacityPoolVolumeReplicationsResult> listCapacityPoolVolumeReplicationsOutput(
+pulumi.Output<ListCapacityPoolVolumeReplicationsResult>
+listCapacityPoolVolumeReplicationsOutput(
   ListCapacityPoolVolumeReplicationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:netapp:listCapacityPoolVolumeReplications',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListCapacityPoolVolumeReplicationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:netapp:listCapacityPoolVolumeReplications',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListCapacityPoolVolumeReplicationsResult.fromMap);
 }

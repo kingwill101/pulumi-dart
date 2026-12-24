@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kind of the discovery rule
-enum DiscoveryRuleKind implements pulumi.PulumiEnum<String> {
+enum DiscoveryRuleKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   resourceGraphQuery("ResourceGraphQuery"),
   applicationInsightsTopology("ApplicationInsightsTopology");
 
-  const DiscoveryRuleKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiscoveryRuleKind fromValue(String value) {
-    for (final item in DiscoveryRuleKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiscoveryRuleKind value: $value');
-  }
+  static DiscoveryRuleKind fromValue(String value) => switch (value) {
+    "ResourceGraphQuery" => .resourceGraphQuery,
+    "ApplicationInsightsTopology" => .applicationInsightsTopology,
+    _ => throw ArgumentError('Unknown DiscoveryRuleKind value: $value'),
+  };
 }

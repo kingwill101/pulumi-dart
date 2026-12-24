@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreBrowserBrowserSigning {
+class const AgentcoreBrowserBrowserSigning({
   /// Whether to enable browser signing. When enabled, the browser cryptographically signs HTTP requests to identify itself as an AI agent to bot control vendors.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [AgentcoreBrowserBrowserSigning].
-  /// [enabled] Whether to enable browser signing. When enabled, the browser cryptographically signs HTTP requests to identify itself as an AI agent to bot control vendors.
-  const AgentcoreBrowserBrowserSigning({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory AgentcoreBrowserBrowserSigning.fromMap(Map<String, dynamic> map) {
-    return AgentcoreBrowserBrowserSigning(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

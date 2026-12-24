@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Match Variable
-enum RulesEngineMatchVariable implements pulumi.PulumiEnum<String> {
+enum RulesEngineMatchVariable(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   isMobile("IsMobile"),
   remoteAddr("RemoteAddr"),
   requestMethod("RequestMethod"),
@@ -15,16 +16,19 @@ enum RulesEngineMatchVariable implements pulumi.PulumiEnum<String> {
   requestBody("RequestBody"),
   requestScheme("RequestScheme");
 
-  const RulesEngineMatchVariable(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RulesEngineMatchVariable fromValue(String value) {
-    for (final item in RulesEngineMatchVariable.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RulesEngineMatchVariable value: $value');
-  }
+  static RulesEngineMatchVariable fromValue(String value) => switch (value) {
+    "IsMobile" => .isMobile,
+    "RemoteAddr" => .remoteAddr,
+    "RequestMethod" => .requestMethod,
+    "QueryString" => .queryString,
+    "PostArgs" => .postArgs,
+    "RequestUri" => .requestUri,
+    "RequestPath" => .requestPath,
+    "RequestFilename" => .requestFilename,
+    "RequestFilenameExtension" => .requestFilenameExtension,
+    "RequestHeader" => .requestHeader,
+    "RequestBody" => .requestBody,
+    "RequestScheme" => .requestScheme,
+    _ => throw ArgumentError('Unknown RulesEngineMatchVariable value: $value'),
+  };
 }

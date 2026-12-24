@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ContainerHost {
+class const ContainerHost({
   /// Hostname to add
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// IP address this hostname should resolve to.
-  final pulumi.Input<String> ip;
-
-  /// Creates a new [ContainerHost].
-  /// [host] Hostname to add
-  /// [ip] IP address this hostname should resolve to.
-  const ContainerHost({
-    required this.host,
-    required this.ip,
-  });
-
+  required final pulumi.Input<String> ip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'host': host,
-      'ip': ip,
-    };
+    return <String, dynamic>{'host': host, 'ip': ip};
   }
 
-  factory ContainerHost.fromMap(Map<String, dynamic> map) {
-    return ContainerHost(
-      host: pulumi.Input.fromValue(map['host'] as String),
-      ip: pulumi.Input.fromValue(map['ip'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      ip: pulumi.decodeInput(map['ip'], pulumi.decodeString),
     );
   }
 }

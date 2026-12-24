@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class QueueSettings {
+class const QueueSettings({
   /// Number of seconds to delay delivery of all messages to consumers.
-  final pulumi.Input<double?>? deliveryDelay;
+  final pulumi.Input<double?>? deliveryDelay,
+
   /// Indicates if message delivery to consumers is currently paused.
-  final pulumi.Input<bool?>? deliveryPaused;
+  final pulumi.Input<bool?>? deliveryPaused,
+
   /// Number of seconds after which an unconsumed message will be delayed.
-  final pulumi.Input<double?>? messageRetentionPeriod;
-
-  /// Creates a new [QueueSettings].
-  /// [deliveryDelay] Number of seconds to delay delivery of all messages to consumers.
-  /// [deliveryPaused] Indicates if message delivery to consumers is currently paused.
-  /// [messageRetentionPeriod] Number of seconds after which an unconsumed message will be delayed.
-  const QueueSettings({
-    this.deliveryDelay,
-    this.deliveryPaused,
-    this.messageRetentionPeriod,
-  });
-
+  final pulumi.Input<double?>? messageRetentionPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryDelay': ?deliveryDelay,
@@ -28,11 +20,20 @@ class QueueSettings {
     };
   }
 
-  factory QueueSettings.fromMap(Map<String, dynamic> map) {
-    return QueueSettings(
-      deliveryDelay: (() { final guardedValue = map['deliveryDelay']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      deliveryPaused: (() { final guardedValue = map['deliveryPaused']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      messageRetentionPeriod: (() { final guardedValue = map['messageRetentionPeriod']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryDelay: pulumi.decodeOptionalInput(
+        map['deliveryDelay'],
+        pulumi.decodeNumber,
+      ),
+      deliveryPaused: pulumi.decodeOptionalInput(
+        map['deliveryPaused'],
+        pulumi.decodeBool,
+      ),
+      messageRetentionPeriod: pulumi.decodeOptionalInput(
+        map['messageRetentionPeriod'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_args.dart';
 import 'configuration_install_patches.dart';
 import 'configuration_state.dart';
@@ -210,24 +211,33 @@ import 'configuration_window.dart';
 class Configuration extends pulumi.CustomResource {
   /// The in guest user patch mode. Possible values are `Platform` or `User`. Must be specified when `scope` is `InGuestPatch`.
   late final pulumi.Output<String?> inGuestUserPatchMode;
+
   /// An `installPatches` block as defined below.
   ///
   /// &gt; **Note:** `installPatches` must be specified when `scope` is `InGuestPatch`.
   late final pulumi.Output<ConfigurationInstallPatches?> installPatches;
+
   /// Specified the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Maintenance Configuration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of properties to assign to the resource.
   late final pulumi.Output<Map<String, String>?> properties;
+
   /// The name of the Resource Group where the Maintenance Configuration should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The scope of the Maintenance Configuration. Possible values are `Extension`, `Host`, `InGuestPatch`, `OSImage`, `SQLDB` or `SQLManagedInstance`.
   late final pulumi.Output<String> scope;
+
   /// A mapping of tags to assign to the resource. The key could not contain upper case letter.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The visibility of the Maintenance Configuration. The only allowable value is `Custom`. Defaults to `Custom`.
   late final pulumi.Output<String?> visibility;
+
   /// A `window` block as defined below.
   late final pulumi.Output<ConfigurationWindow?> window;
 
@@ -240,21 +250,41 @@ class Configuration extends pulumi.CustomResource {
     ConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maintenance/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:maintenance/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     inGuestUserPatchMode = registerOutput<String?>('inGuestUserPatchMode');
-    installPatches = registerOutput<ConfigurationInstallPatches?>('installPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationInstallPatches.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    installPatches = registerOutput<ConfigurationInstallPatches?>(
+      'installPatches',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationInstallPatches.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scope = registerOutput<String>('scope');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     visibility = registerOutput<String?>('visibility');
-    window = registerOutput<ConfigurationWindow?>('window', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    window = registerOutput<ConfigurationWindow?>(
+      'window',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationWindow.fromMap),
+    );
   }
 
   /// Gets an existing [Configuration] resource's state with the given [name] and [id].
@@ -276,21 +306,41 @@ class Configuration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maintenance/configuration:Configuration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:maintenance/configuration:Configuration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     inGuestUserPatchMode = registerOutput<String?>('inGuestUserPatchMode');
-    installPatches = registerOutput<ConfigurationInstallPatches?>('installPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationInstallPatches.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    installPatches = registerOutput<ConfigurationInstallPatches?>(
+      'installPatches',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationInstallPatches.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scope = registerOutput<String>('scope');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     visibility = registerOutput<String?>('visibility');
-    window = registerOutput<ConfigurationWindow?>('window', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    window = registerOutput<ConfigurationWindow?>(
+      'window',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationWindow.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Configuration] resource.
@@ -303,14 +353,34 @@ class Configuration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     inGuestUserPatchMode = registerOutput<String?>('inGuestUserPatchMode');
-    installPatches = registerOutput<ConfigurationInstallPatches?>('installPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationInstallPatches.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    installPatches = registerOutput<ConfigurationInstallPatches?>(
+      'installPatches',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationInstallPatches.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<Map<String, String>?>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<Map<String, String>?>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scope = registerOutput<String>('scope');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     visibility = registerOutput<String?>('visibility');
-    window = registerOutput<ConfigurationWindow?>('window', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationWindow.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    window = registerOutput<ConfigurationWindow?>(
+      'window',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationWindow.fromMap),
+    );
   }
 }

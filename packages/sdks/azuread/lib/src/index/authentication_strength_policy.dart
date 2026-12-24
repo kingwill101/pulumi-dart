@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authentication_strength_policy_args.dart';
 import 'authentication_strength_policy_state.dart';
 
@@ -334,10 +335,13 @@ import 'authentication_strength_policy_state.dart';
 class AuthenticationStrengthPolicy extends pulumi.CustomResource {
   /// List of allowed authentication methods for this authentication strength policy.
   late final pulumi.Output<List<String>> allowedCombinations;
+
   /// The description for this authentication strength policy.
   late final pulumi.Output<String?> description;
+
   /// The friendly name for this authentication strength policy.
   late final pulumi.Output<String> displayName;
+
   /// The object ID of the authentication strength policy.
   late final pulumi.Output<String> objectId;
 
@@ -350,12 +354,18 @@ class AuthenticationStrengthPolicy extends pulumi.CustomResource {
     AuthenticationStrengthPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/authenticationStrengthPolicy:AuthenticationStrengthPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    allowedCombinations = registerOutput<List<String>>('allowedCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azuread:index/authenticationStrengthPolicy:AuthenticationStrengthPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    allowedCombinations = registerOutput<List<String>>(
+      'allowedCombinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     objectId = registerOutput<String>('objectId');
@@ -380,12 +390,18 @@ class AuthenticationStrengthPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/authenticationStrengthPolicy:AuthenticationStrengthPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedCombinations = registerOutput<List<String>>('allowedCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azuread:index/authenticationStrengthPolicy:AuthenticationStrengthPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedCombinations = registerOutput<List<String>>(
+      'allowedCombinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     objectId = registerOutput<String>('objectId');
@@ -400,7 +416,13 @@ class AuthenticationStrengthPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowedCombinations = registerOutput<List<String>>('allowedCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedCombinations = registerOutput<List<String>>(
+      'allowedCombinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
     objectId = registerOutput<String>('objectId');

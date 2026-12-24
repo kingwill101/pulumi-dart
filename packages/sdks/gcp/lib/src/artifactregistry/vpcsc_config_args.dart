@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcscConfig.
 /// {@endtemplate}
 /// {@macro pulumi_artifactregistry_vpcsc_config_vpcsc_config_args_doc}
-class VpcscConfigArgs {
+class const VpcscConfigArgs({
   /// The name of the location this config is located in.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The VPC SC policy for project and location.
   /// Possible values are: `DENY`, `ALLOW`.
-  final pulumi.Input<String?>? vpcscPolicy;
-
-  /// Creates a new [VpcscConfigArgs].
-  /// [location] The name of the location this config is located in.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [vpcscPolicy] The VPC SC policy for project and location.
-  const VpcscConfigArgs({
-    this.location,
-    this.project,
-    this.vpcscPolicy,
-  });
-
+  final pulumi.Input<String?>? vpcscPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -34,11 +26,17 @@ class VpcscConfigArgs {
     };
   }
 
-  factory VpcscConfigArgs.fromMap(Map<String, dynamic> map) {
-    return VpcscConfigArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcscPolicy: (() { final guardedValue = map['vpcscPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      vpcscPolicy: pulumi.decodeOptionalInput(
+        map['vpcscPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

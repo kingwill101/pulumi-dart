@@ -1,65 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCapacityPoolSubvolumeMetadata.
-class GetCapacityPoolSubvolumeMetadataResult {
+class const GetCapacityPoolSubvolumeMetadataResult({
   /// Most recent access time and date
-  final String? accessedTimeStamp;
+  final String? accessedTimeStamp,
+
   /// Bytes used
-  final double? bytesUsed;
+  final double? bytesUsed,
+
   /// Most recent change time and date
-  final String? changedTimeStamp;
+  final String? changedTimeStamp,
+
   /// Creation time and date
-  final String? creationTimeStamp;
+  final String? creationTimeStamp,
+
   /// Resource Id
-  final String? id;
+  final String? id,
+
   /// Most recent modification time and date
-  final String? modifiedTimeStamp;
+  final String? modifiedTimeStamp,
+
   /// Resource name
-  final String? name;
+  final String? name,
+
   /// Path to the parent subvolume
-  final String? parentPath;
+  final String? parentPath,
+
   /// Path to the subvolume
-  final String? path;
+  final String? path,
+
   /// Permissions of the subvolume
-  final String? permissions;
+  final String? permissions,
+
   /// Azure lifecycle management
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Size of subvolume
-  final double? size;
+  final double? size,
+
   /// Resource type
-  final String? type;
-
-  /// Creates a new [GetCapacityPoolSubvolumeMetadataResult].
-  /// [accessedTimeStamp] Most recent access time and date
-  /// [bytesUsed] Bytes used
-  /// [changedTimeStamp] Most recent change time and date
-  /// [creationTimeStamp] Creation time and date
-  /// [id] Resource Id
-  /// [modifiedTimeStamp] Most recent modification time and date
-  /// [name] Resource name
-  /// [parentPath] Path to the parent subvolume
-  /// [path] Path to the subvolume
-  /// [permissions] Permissions of the subvolume
-  /// [provisioningState] Azure lifecycle management
-  /// [size] Size of subvolume
-  /// [type] Resource type
-  const GetCapacityPoolSubvolumeMetadataResult({
-    this.accessedTimeStamp,
-    this.bytesUsed,
-    this.changedTimeStamp,
-    this.creationTimeStamp,
-    this.id,
-    this.modifiedTimeStamp,
-    this.name,
-    this.parentPath,
-    this.path,
-    this.permissions,
-    this.provisioningState,
-    this.size,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessedTimeStamp': ?accessedTimeStamp,
@@ -78,21 +61,39 @@ class GetCapacityPoolSubvolumeMetadataResult {
     };
   }
 
-  factory GetCapacityPoolSubvolumeMetadataResult.fromMap(Map<String, dynamic> map) {
-    return GetCapacityPoolSubvolumeMetadataResult(
-      accessedTimeStamp: (() { final guardedValue = map['accessedTimeStamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bytesUsed: (() { final guardedValue = map['bytesUsed']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      changedTimeStamp: (() { final guardedValue = map['changedTimeStamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationTimeStamp: (() { final guardedValue = map['creationTimeStamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedTimeStamp: (() { final guardedValue = map['modifiedTimeStamp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parentPath: (() { final guardedValue = map['parentPath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      permissions: (() { final guardedValue = map['permissions']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessedTimeStamp: pulumi.decodeOptional(
+        map['accessedTimeStamp'],
+        pulumi.decodeString,
+      ),
+      bytesUsed: pulumi.decodeOptional(map['bytesUsed'], pulumi.decodeNumber),
+      changedTimeStamp: pulumi.decodeOptional(
+        map['changedTimeStamp'],
+        pulumi.decodeString,
+      ),
+      creationTimeStamp: pulumi.decodeOptional(
+        map['creationTimeStamp'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      modifiedTimeStamp: pulumi.decodeOptional(
+        map['modifiedTimeStamp'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      parentPath: pulumi.decodeOptional(map['parentPath'], pulumi.decodeString),
+      path: pulumi.decodeOptional(map['path'], pulumi.decodeString),
+      permissions: pulumi.decodeOptional(
+        map['permissions'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeNumber),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

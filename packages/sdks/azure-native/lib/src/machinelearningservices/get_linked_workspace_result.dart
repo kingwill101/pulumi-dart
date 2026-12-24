@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_workspace_props_response.dart';
 
 /// Result data returned by getLinkedWorkspace.
-class GetLinkedWorkspaceResult {
+class const GetLinkedWorkspaceResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// ResourceId of the link of the linked workspace.
-  final String? id;
+  final String? id,
+
   /// Friendly name of the linked workspace.
-  final String? name;
+  final String? name,
+
   /// LinkedWorkspace specific properties.
-  final LinkedWorkspacePropsResponse? properties;
+  final LinkedWorkspacePropsResponse? properties,
+
   /// Resource type of linked workspace.
-  final String? type;
-
-  /// Creates a new [GetLinkedWorkspaceResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] ResourceId of the link of the linked workspace.
-  /// [name] Friendly name of the linked workspace.
-  /// [properties] LinkedWorkspace specific properties.
-  /// [type] Resource type of linked workspace.
-  const GetLinkedWorkspaceResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -39,13 +31,19 @@ class GetLinkedWorkspaceResult {
     };
   }
 
-  factory GetLinkedWorkspaceResult.fromMap(Map<String, dynamic> map) {
-    return GetLinkedWorkspaceResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return LinkedWorkspacePropsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        LinkedWorkspacePropsResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

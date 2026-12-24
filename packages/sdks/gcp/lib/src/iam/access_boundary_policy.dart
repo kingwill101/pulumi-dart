@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_boundary_policy_args.dart';
 import 'access_boundary_policy_rule.dart';
 import 'access_boundary_policy_state.dart';
@@ -555,14 +556,19 @@ class AccessBoundaryPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the rule.
   late final pulumi.Output<String?> displayName;
+
   /// The hash of the resource. Used internally during updates.
   late final pulumi.Output<String> etag;
+
   /// The name of the policy.
   late final pulumi.Output<String> name;
+
   /// The attachment point is identified by its URL-encoded full resource name.
   late final pulumi.Output<String> parent;
+
   /// Rules to be applied.
   /// Structure is documented below.
   late final pulumi.Output<List<AccessBoundaryPolicyRule>> rules;
@@ -576,17 +582,24 @@ class AccessBoundaryPolicy extends pulumi.CustomResource {
     AccessBoundaryPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/accessBoundaryPolicy:AccessBoundaryPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:iam/accessBoundaryPolicy:AccessBoundaryPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    rules = registerOutput<List<AccessBoundaryPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessBoundaryPolicyRule>(guardedValue, (value) => AccessBoundaryPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<AccessBoundaryPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessBoundaryPolicyRule.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [AccessBoundaryPolicy] resource's state with the given [name] and [id].
@@ -608,17 +621,24 @@ class AccessBoundaryPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/accessBoundaryPolicy:AccessBoundaryPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:iam/accessBoundaryPolicy:AccessBoundaryPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    rules = registerOutput<List<AccessBoundaryPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessBoundaryPolicyRule>(guardedValue, (value) => AccessBoundaryPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<AccessBoundaryPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessBoundaryPolicyRule.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccessBoundaryPolicy] resource.
@@ -633,8 +653,15 @@ class AccessBoundaryPolicy extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    rules = registerOutput<List<AccessBoundaryPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessBoundaryPolicyRule>(guardedValue, (value) => AccessBoundaryPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<AccessBoundaryPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessBoundaryPolicyRule.fromMap),
+      ),
+    );
   }
 }

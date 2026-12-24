@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CacheMode enum
-enum CacheMode implements pulumi.PulumiEnum<String> {
+enum CacheMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   lOCALCUSTOMCACHE("LOCAL_CUSTOM_CACHE"),
   lOCALDOCKERLAYERCACHE("LOCAL_DOCKER_LAYER_CACHE"),
   lOCALSOURCECACHE("LOCAL_SOURCE_CACHE");
 
-  const CacheMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CacheMode fromValue(String value) {
-    for (final item in CacheMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CacheMode value: $value');
-  }
+  static CacheMode fromValue(String value) => switch (value) {
+    "LOCAL_CUSTOM_CACHE" => .lOCALCUSTOMCACHE,
+    "LOCAL_DOCKER_LAYER_CACHE" => .lOCALDOCKERLAYERCACHE,
+    "LOCAL_SOURCE_CACHE" => .lOCALSOURCECACHE,
+    _ => throw ArgumentError('Unknown CacheMode value: $value'),
+  };
 }

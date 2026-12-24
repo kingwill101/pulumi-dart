@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// API OAuth2 Authentication settings details.
-class OAuth2AuthenticationSettingsContract {
+class const OAuth2AuthenticationSettingsContract({
   /// OAuth authorization server identifier.
-  final pulumi.Input<String?>? authorizationServerId;
+  final pulumi.Input<String?>? authorizationServerId,
+
   /// operations scope.
-  final pulumi.Input<String?>? scope;
-
-  /// Creates a new [OAuth2AuthenticationSettingsContract].
-  /// [authorizationServerId] OAuth authorization server identifier.
-  /// [scope] operations scope.
-  const OAuth2AuthenticationSettingsContract({
-    this.authorizationServerId,
-    this.scope,
-  });
-
+  final pulumi.Input<String?>? scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationServerId': ?authorizationServerId,
@@ -24,10 +17,13 @@ class OAuth2AuthenticationSettingsContract {
     };
   }
 
-  factory OAuth2AuthenticationSettingsContract.fromMap(Map<String, dynamic> map) {
-    return OAuth2AuthenticationSettingsContract(
-      authorizationServerId: (() { final guardedValue = map['authorizationServerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationServerId: pulumi.decodeOptionalInput(
+        map['authorizationServerId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
     );
   }
 }

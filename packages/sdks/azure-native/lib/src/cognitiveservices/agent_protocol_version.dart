@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type modeling the protocol and version used by an agent/exposed by a deployment.
-class AgentProtocolVersion {
+class const AgentProtocolVersion({
   /// The protocol used by the agent/exposed by a deployment.
-  final pulumi.Input<dynamic>? protocol;
+  final pulumi.Input<dynamic>? protocol,
+
   /// The version of the protocol.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [AgentProtocolVersion].
-  /// [protocol] The protocol used by the agent/exposed by a deployment.
-  /// [version] The version of the protocol.
-  const AgentProtocolVersion({
-    this.protocol,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'protocol': ?protocol,
-      'version': ?version,
-    };
+    return <String, dynamic>{'protocol': ?protocol, 'version': ?version};
   }
 
-  factory AgentProtocolVersion.fromMap(Map<String, dynamic> map) {
-    return AgentProtocolVersion(
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      protocol: pulumi.decodeOptionalInput(map['protocol'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

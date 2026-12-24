@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureMembershipPolicycontrollerPolicyControllerHubConfigDeploymentConfigContainerResourcesLimits {
+class const FeatureMembershipPolicycontrollerPolicyControllerHubConfigDeploymentConfigContainerResourcesLimits({
   /// CPU requirement expressed in Kubernetes resource units.
-  final pulumi.Input<String?>? cpu;
+  final pulumi.Input<String?>? cpu,
+
   /// Memory requirement expressed in Kubernetes resource units.
-  final pulumi.Input<String?>? memory;
-
-  /// Creates a new [FeatureMembershipPolicycontrollerPolicyControllerHubConfigDeploymentConfigContainerResourcesLimits].
-  /// [cpu] CPU requirement expressed in Kubernetes resource units.
-  /// [memory] Memory requirement expressed in Kubernetes resource units.
-  const FeatureMembershipPolicycontrollerPolicyControllerHubConfigDeploymentConfigContainerResourcesLimits({
-    this.cpu,
-    this.memory,
-  });
-
+  final pulumi.Input<String?>? memory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': ?cpu,
-      'memory': ?memory,
-    };
+    return <String, dynamic>{'cpu': ?cpu, 'memory': ?memory};
   }
 
-  factory FeatureMembershipPolicycontrollerPolicyControllerHubConfigDeploymentConfigContainerResourcesLimits.fromMap(Map<String, dynamic> map) {
-    return FeatureMembershipPolicycontrollerPolicyControllerHubConfigDeploymentConfigContainerResourcesLimits(
-      cpu: (() { final guardedValue = map['cpu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memory: (() { final guardedValue = map['memory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeOptionalInput(map['cpu'], pulumi.decodeString),
+      memory: pulumi.decodeOptionalInput(map['memory'], pulumi.decodeString),
     );
   }
 }

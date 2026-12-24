@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_landing_zone_account_operation_args.dart';
 import 'get_landing_zone_account_operation_result.dart';
 import 'get_landing_zone_configuration_operation_args.dart';
@@ -24,15 +25,18 @@ Future<GetLandingZoneAccountOperationResult> getLandingZoneAccountOperation(
   return GetLandingZoneAccountOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetLandingZoneAccountOperationResult> getLandingZoneAccountOperationOutput(
+pulumi.Output<GetLandingZoneAccountOperationResult>
+getLandingZoneAccountOperationOutput(
   GetLandingZoneAccountOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:sovereign:getLandingZoneAccountOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLandingZoneAccountOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:sovereign:getLandingZoneAccountOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLandingZoneAccountOperationResult.fromMap);
 }
 
 /// Get a landing zone configuration.
@@ -40,7 +44,8 @@ pulumi.Output<GetLandingZoneAccountOperationResult> getLandingZoneAccountOperati
 /// Uses Azure REST API version 2025-02-27-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_sovereign_get_landing_zone_configuration_operation_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLandingZoneConfigurationOperationResult> getLandingZoneConfigurationOperation(
+Future<GetLandingZoneConfigurationOperationResult>
+getLandingZoneConfigurationOperation(
   GetLandingZoneConfigurationOperationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -53,15 +58,18 @@ Future<GetLandingZoneConfigurationOperationResult> getLandingZoneConfigurationOp
   return GetLandingZoneConfigurationOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetLandingZoneConfigurationOperationResult> getLandingZoneConfigurationOperationOutput(
+pulumi.Output<GetLandingZoneConfigurationOperationResult>
+getLandingZoneConfigurationOperationOutput(
   GetLandingZoneConfigurationOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:sovereign:getLandingZoneConfigurationOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLandingZoneConfigurationOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:sovereign:getLandingZoneConfigurationOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLandingZoneConfigurationOperationResult.fromMap);
 }
 
 /// Get a landing zone registration.
@@ -69,7 +77,8 @@ pulumi.Output<GetLandingZoneConfigurationOperationResult> getLandingZoneConfigur
 /// Uses Azure REST API version 2025-02-27-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_sovereign_get_landing_zone_registration_operation_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetLandingZoneRegistrationOperationResult> getLandingZoneRegistrationOperation(
+Future<GetLandingZoneRegistrationOperationResult>
+getLandingZoneRegistrationOperation(
   GetLandingZoneRegistrationOperationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -82,13 +91,16 @@ Future<GetLandingZoneRegistrationOperationResult> getLandingZoneRegistrationOper
   return GetLandingZoneRegistrationOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetLandingZoneRegistrationOperationResult> getLandingZoneRegistrationOperationOutput(
+pulumi.Output<GetLandingZoneRegistrationOperationResult>
+getLandingZoneRegistrationOperationOutput(
   GetLandingZoneRegistrationOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:sovereign:getLandingZoneRegistrationOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLandingZoneRegistrationOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:sovereign:getLandingZoneRegistrationOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLandingZoneRegistrationOperationResult.fromMap);
 }

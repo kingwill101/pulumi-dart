@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBundle.
 /// {@endtemplate}
 /// {@macro pulumi_workspaces_get_bundle_get_bundle_args_doc}
-class GetBundleArgs {
+class const GetBundleArgs({
   /// ID of the bundle.
-  final pulumi.Input<String?>? bundleId;
+  final pulumi.Input<String?>? bundleId,
+
   /// Name of the bundle. You cannot combine this parameter with `bundleId`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Owner of the bundles. You have to leave it blank for own bundles. You cannot combine this parameter with `bundleId`.
-  final pulumi.Input<String?>? owner;
+  final pulumi.Input<String?>? owner,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetBundleArgs].
-  /// [bundleId] ID of the bundle.
-  /// [name] Name of the bundle. You cannot combine this parameter with `bundleId`.
-  /// [owner] Owner of the bundles. You have to leave it blank for own bundles. You cannot combine this parameter with `bundleId`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetBundleArgs({
-    this.bundleId,
-    this.name,
-    this.owner,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bundleId': ?bundleId,
@@ -37,12 +28,15 @@ class GetBundleArgs {
     };
   }
 
-  factory GetBundleArgs.fromMap(Map<String, dynamic> map) {
-    return GetBundleArgs(
-      bundleId: (() { final guardedValue = map['bundleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bundleId: pulumi.decodeOptionalInput(
+        map['bundleId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

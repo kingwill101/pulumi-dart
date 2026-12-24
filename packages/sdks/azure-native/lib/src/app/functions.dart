@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_args.dart';
 import 'get_agent_result.dart';
 import 'get_agent_space_args.dart';
@@ -107,11 +108,13 @@ pulumi.Output<GetAgentResult> getAgentOutput(
   GetAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentResult.fromMap);
 }
 
 /// Get the properties of an Agent Space
@@ -136,11 +139,13 @@ pulumi.Output<GetAgentSpaceResult> getAgentSpaceOutput(
   GetAgentSpaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getAgentSpace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentSpaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getAgentSpace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentSpaceResult.fromMap);
 }
 
 /// Get the properties of an Agent Space Connector
@@ -165,11 +170,13 @@ pulumi.Output<GetAgentSpacesConnectorResult> getAgentSpacesConnectorOutput(
   GetAgentSpacesConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getAgentSpacesConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentSpacesConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getAgentSpacesConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentSpacesConnectorResult.fromMap);
 }
 
 /// Get the properties of an Agent Connector
@@ -194,11 +201,13 @@ pulumi.Output<GetAgentsConnectorResult> getAgentsConnectorOutput(
   GetAgentsConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getAgentsConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentsConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getAgentsConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentsConnectorResult.fromMap);
 }
 
 /// Get container app resiliency policy.
@@ -225,11 +234,13 @@ pulumi.Output<GetAppResiliencyResult> getAppResiliencyOutput(
   GetAppResiliencyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getAppResiliency',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppResiliencyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getAppResiliency',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppResiliencyResult.fromMap);
 }
 
 /// Get a BuildResource
@@ -256,11 +267,13 @@ pulumi.Output<GetBuildResult> getBuildOutput(
   GetBuildArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getBuild',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuildResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getBuild',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuildResult.fromMap);
 }
 
 /// Get a BuilderResource
@@ -287,11 +300,13 @@ pulumi.Output<GetBuilderResult> getBuilderOutput(
   GetBuilderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getBuilder',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBuilderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getBuilder',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBuilderResult.fromMap);
 }
 
 /// Certificate used for Custom Domain bindings of Container Apps in a Managed Environment
@@ -318,11 +333,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Get the properties of an connectedEnvironment.
@@ -349,11 +366,13 @@ pulumi.Output<GetConnectedEnvironmentResult> getConnectedEnvironmentOutput(
   GetConnectedEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getConnectedEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectedEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getConnectedEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectedEnvironmentResult.fromMap);
 }
 
 /// Certificate used for Custom Domain bindings of Container Apps in a Managed Environment
@@ -363,7 +382,8 @@ pulumi.Output<GetConnectedEnvironmentResult> getConnectedEnvironmentOutput(
 /// Other available API versions: 2022-10-01, 2022-11-01-preview, 2023-04-01-preview, 2023-05-01, 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-07-01, 2025-10-02-preview, 2026-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native app [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_get_connected_environments_certificate_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConnectedEnvironmentsCertificateResult> getConnectedEnvironmentsCertificate(
+Future<GetConnectedEnvironmentsCertificateResult>
+getConnectedEnvironmentsCertificate(
   GetConnectedEnvironmentsCertificateArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -376,15 +396,18 @@ Future<GetConnectedEnvironmentsCertificateResult> getConnectedEnvironmentsCertif
   return GetConnectedEnvironmentsCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetConnectedEnvironmentsCertificateResult> getConnectedEnvironmentsCertificateOutput(
+pulumi.Output<GetConnectedEnvironmentsCertificateResult>
+getConnectedEnvironmentsCertificateOutput(
   GetConnectedEnvironmentsCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getConnectedEnvironmentsCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectedEnvironmentsCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getConnectedEnvironmentsCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectedEnvironmentsCertificateResult.fromMap);
 }
 
 /// Dapr Component.
@@ -394,7 +417,8 @@ pulumi.Output<GetConnectedEnvironmentsCertificateResult> getConnectedEnvironment
 /// Other available API versions: 2022-10-01, 2022-11-01-preview, 2023-04-01-preview, 2023-05-01, 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-07-01, 2025-10-02-preview, 2026-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native app [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_get_connected_environments_dapr_component_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConnectedEnvironmentsDaprComponentResult> getConnectedEnvironmentsDaprComponent(
+Future<GetConnectedEnvironmentsDaprComponentResult>
+getConnectedEnvironmentsDaprComponent(
   GetConnectedEnvironmentsDaprComponentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -407,15 +431,18 @@ Future<GetConnectedEnvironmentsDaprComponentResult> getConnectedEnvironmentsDapr
   return GetConnectedEnvironmentsDaprComponentResult.fromMap(result);
 }
 
-pulumi.Output<GetConnectedEnvironmentsDaprComponentResult> getConnectedEnvironmentsDaprComponentOutput(
+pulumi.Output<GetConnectedEnvironmentsDaprComponentResult>
+getConnectedEnvironmentsDaprComponentOutput(
   GetConnectedEnvironmentsDaprComponentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getConnectedEnvironmentsDaprComponent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectedEnvironmentsDaprComponentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getConnectedEnvironmentsDaprComponent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectedEnvironmentsDaprComponentResult.fromMap);
 }
 
 /// Get storage for a connectedEnvironment.
@@ -438,15 +465,18 @@ Future<GetConnectedEnvironmentsStorageResult> getConnectedEnvironmentsStorage(
   return GetConnectedEnvironmentsStorageResult.fromMap(result);
 }
 
-pulumi.Output<GetConnectedEnvironmentsStorageResult> getConnectedEnvironmentsStorageOutput(
+pulumi.Output<GetConnectedEnvironmentsStorageResult>
+getConnectedEnvironmentsStorageOutput(
   GetConnectedEnvironmentsStorageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getConnectedEnvironmentsStorage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectedEnvironmentsStorageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getConnectedEnvironmentsStorage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectedEnvironmentsStorageResult.fromMap);
 }
 
 /// Container App.
@@ -473,11 +503,13 @@ pulumi.Output<GetContainerAppResult> getContainerAppOutput(
   GetContainerAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getContainerApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getContainerApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerAppResult.fromMap);
 }
 
 /// Container App Auth Token.
@@ -504,11 +536,13 @@ pulumi.Output<GetContainerAppAuthTokenResult> getContainerAppAuthTokenOutput(
   GetContainerAppAuthTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getContainerAppAuthToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerAppAuthTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getContainerAppAuthToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerAppAuthTokenResult.fromMap);
 }
 
 /// Configuration settings for the Azure ContainerApp Service Authentication / Authorization feature.
@@ -531,15 +565,18 @@ Future<GetContainerAppsAuthConfigResult> getContainerAppsAuthConfig(
   return GetContainerAppsAuthConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetContainerAppsAuthConfigResult> getContainerAppsAuthConfigOutput(
+pulumi.Output<GetContainerAppsAuthConfigResult>
+getContainerAppsAuthConfigOutput(
   GetContainerAppsAuthConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getContainerAppsAuthConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerAppsAuthConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getContainerAppsAuthConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerAppsAuthConfigResult.fromMap);
 }
 
 /// Container App session pool.
@@ -562,15 +599,18 @@ Future<GetContainerAppsSessionPoolResult> getContainerAppsSessionPool(
   return GetContainerAppsSessionPoolResult.fromMap(result);
 }
 
-pulumi.Output<GetContainerAppsSessionPoolResult> getContainerAppsSessionPoolOutput(
+pulumi.Output<GetContainerAppsSessionPoolResult>
+getContainerAppsSessionPoolOutput(
   GetContainerAppsSessionPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getContainerAppsSessionPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerAppsSessionPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getContainerAppsSessionPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerAppsSessionPoolResult.fromMap);
 }
 
 /// Container App SourceControl.
@@ -593,15 +633,18 @@ Future<GetContainerAppsSourceControlResult> getContainerAppsSourceControl(
   return GetContainerAppsSourceControlResult.fromMap(result);
 }
 
-pulumi.Output<GetContainerAppsSourceControlResult> getContainerAppsSourceControlOutput(
+pulumi.Output<GetContainerAppsSourceControlResult>
+getContainerAppsSourceControlOutput(
   GetContainerAppsSourceControlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getContainerAppsSourceControl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerAppsSourceControlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getContainerAppsSourceControl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerAppsSourceControlResult.fromMap);
 }
 
 /// Get the verification id of a subscription used for verifying custom domains
@@ -610,8 +653,7 @@ pulumi.Output<GetContainerAppsSourceControlResult> getContainerAppsSourceControl
 ///
 /// Other available API versions: 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-07-01, 2025-10-02-preview, 2026-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native app [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<GetCustomDomainVerificationIdResult> getCustomDomainVerificationId(
-  {
+Future<GetCustomDomainVerificationIdResult> getCustomDomainVerificationId({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -623,15 +665,15 @@ Future<GetCustomDomainVerificationIdResult> getCustomDomainVerificationId(
   return GetCustomDomainVerificationIdResult.fromMap(result);
 }
 
-pulumi.Output<GetCustomDomainVerificationIdResult> getCustomDomainVerificationIdOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getCustomDomainVerificationId',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetCustomDomainVerificationIdResult.fromMap);
+pulumi.Output<GetCustomDomainVerificationIdResult>
+getCustomDomainVerificationIdOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getCustomDomainVerificationId',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetCustomDomainVerificationIdResult.fromMap);
 }
 
 /// Dapr Component.
@@ -658,11 +700,13 @@ pulumi.Output<GetDaprComponentResult> getDaprComponentOutput(
   GetDaprComponentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getDaprComponent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDaprComponentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getDaprComponent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDaprComponentResult.fromMap);
 }
 
 /// Dapr Component Resiliency Policy.
@@ -685,15 +729,18 @@ Future<GetDaprComponentResiliencyPolicyResult> getDaprComponentResiliencyPolicy(
   return GetDaprComponentResiliencyPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetDaprComponentResiliencyPolicyResult> getDaprComponentResiliencyPolicyOutput(
+pulumi.Output<GetDaprComponentResiliencyPolicyResult>
+getDaprComponentResiliencyPolicyOutput(
   GetDaprComponentResiliencyPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getDaprComponentResiliencyPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDaprComponentResiliencyPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getDaprComponentResiliencyPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDaprComponentResiliencyPolicyResult.fromMap);
 }
 
 /// Dapr PubSub Event Subscription.
@@ -720,11 +767,13 @@ pulumi.Output<GetDaprSubscriptionResult> getDaprSubscriptionOutput(
   GetDaprSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getDaprSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDaprSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getDaprSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDaprSubscriptionResult.fromMap);
 }
 
 /// .NET Component.
@@ -751,11 +800,13 @@ pulumi.Output<GetDotNetComponentResult> getDotNetComponentOutput(
   GetDotNetComponentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getDotNetComponent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDotNetComponentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getDotNetComponent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDotNetComponentResult.fromMap);
 }
 
 /// Advanced Ingress routing for path/header based routing for a Container App Environment
@@ -782,11 +833,13 @@ pulumi.Output<GetHttpRouteConfigResult> getHttpRouteConfigOutput(
   GetHttpRouteConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getHttpRouteConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpRouteConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getHttpRouteConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpRouteConfigResult.fromMap);
 }
 
 /// Java Component.
@@ -813,11 +866,13 @@ pulumi.Output<GetJavaComponentResult> getJavaComponentOutput(
   GetJavaComponentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getJavaComponent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJavaComponentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getJavaComponent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJavaComponentResult.fromMap);
 }
 
 /// Container App Job
@@ -844,11 +899,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// A logic app extension resource
@@ -875,11 +932,13 @@ pulumi.Output<GetLogicAppResult> getLogicAppOutput(
   GetLogicAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getLogicApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogicAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getLogicApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogicAppResult.fromMap);
 }
 
 /// Gets the maintenance configuration of a ManagedEnvironment .
@@ -902,15 +961,18 @@ Future<GetMaintenanceConfigurationResult> getMaintenanceConfiguration(
   return GetMaintenanceConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetMaintenanceConfigurationResult> getMaintenanceConfigurationOutput(
+pulumi.Output<GetMaintenanceConfigurationResult>
+getMaintenanceConfigurationOutput(
   GetMaintenanceConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getMaintenanceConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMaintenanceConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getMaintenanceConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMaintenanceConfigurationResult.fromMap);
 }
 
 /// Managed certificates used for Custom Domain bindings of Container Apps in a Managed Environment
@@ -937,11 +999,13 @@ pulumi.Output<GetManagedCertificateResult> getManagedCertificateOutput(
   GetManagedCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getManagedCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getManagedCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedCertificateResult.fromMap);
 }
 
 /// Get the properties of a Managed Environment used to host container apps.
@@ -968,11 +1032,13 @@ pulumi.Output<GetManagedEnvironmentResult> getManagedEnvironmentOutput(
   GetManagedEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getManagedEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getManagedEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedEnvironmentResult.fromMap);
 }
 
 /// Checks if resource name is available.
@@ -995,15 +1061,18 @@ Future<GetManagedEnvironmentAuthTokenResult> getManagedEnvironmentAuthToken(
   return GetManagedEnvironmentAuthTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedEnvironmentAuthTokenResult> getManagedEnvironmentAuthTokenOutput(
+pulumi.Output<GetManagedEnvironmentAuthTokenResult>
+getManagedEnvironmentAuthTokenOutput(
   GetManagedEnvironmentAuthTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getManagedEnvironmentAuthToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedEnvironmentAuthTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getManagedEnvironmentAuthToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedEnvironmentAuthTokenResult.fromMap);
 }
 
 /// The Private Endpoint Connection resource.
@@ -1013,7 +1082,8 @@ pulumi.Output<GetManagedEnvironmentAuthTokenResult> getManagedEnvironmentAuthTok
 /// Other available API versions: 2024-02-02-preview, 2024-08-02-preview, 2024-10-02-preview, 2025-07-01, 2025-10-02-preview, 2026-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native app [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_get_managed_environment_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetManagedEnvironmentPrivateEndpointConnectionResult> getManagedEnvironmentPrivateEndpointConnection(
+Future<GetManagedEnvironmentPrivateEndpointConnectionResult>
+getManagedEnvironmentPrivateEndpointConnection(
   GetManagedEnvironmentPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1026,15 +1096,18 @@ Future<GetManagedEnvironmentPrivateEndpointConnectionResult> getManagedEnvironme
   return GetManagedEnvironmentPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedEnvironmentPrivateEndpointConnectionResult> getManagedEnvironmentPrivateEndpointConnectionOutput(
+pulumi.Output<GetManagedEnvironmentPrivateEndpointConnectionResult>
+getManagedEnvironmentPrivateEndpointConnectionOutput(
   GetManagedEnvironmentPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getManagedEnvironmentPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedEnvironmentPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getManagedEnvironmentPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedEnvironmentPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get storage for a managedEnvironment.
@@ -1057,15 +1130,18 @@ Future<GetManagedEnvironmentsStorageResult> getManagedEnvironmentsStorage(
   return GetManagedEnvironmentsStorageResult.fromMap(result);
 }
 
-pulumi.Output<GetManagedEnvironmentsStorageResult> getManagedEnvironmentsStorageOutput(
+pulumi.Output<GetManagedEnvironmentsStorageResult>
+getManagedEnvironmentsStorageOutput(
   GetManagedEnvironmentsStorageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:getManagedEnvironmentsStorage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedEnvironmentsStorageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:getManagedEnvironmentsStorage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedEnvironmentsStorageResult.fromMap);
 }
 
 /// List all secrets for AgentSpace Connectors
@@ -1073,7 +1149,8 @@ pulumi.Output<GetManagedEnvironmentsStorageResult> getManagedEnvironmentsStorage
 /// Uses Azure REST API version 2026-01-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_list_agent_spaces_connector_all_secrets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListAgentSpacesConnectorAllSecretsResult> listAgentSpacesConnectorAllSecrets(
+Future<ListAgentSpacesConnectorAllSecretsResult>
+listAgentSpacesConnectorAllSecrets(
   ListAgentSpacesConnectorAllSecretsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1086,15 +1163,18 @@ Future<ListAgentSpacesConnectorAllSecretsResult> listAgentSpacesConnectorAllSecr
   return ListAgentSpacesConnectorAllSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListAgentSpacesConnectorAllSecretsResult> listAgentSpacesConnectorAllSecretsOutput(
+pulumi.Output<ListAgentSpacesConnectorAllSecretsResult>
+listAgentSpacesConnectorAllSecretsOutput(
   ListAgentSpacesConnectorAllSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listAgentSpacesConnectorAllSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAgentSpacesConnectorAllSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listAgentSpacesConnectorAllSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAgentSpacesConnectorAllSecretsResult.fromMap);
 }
 
 /// List secrets for an Agent Space Connector
@@ -1115,15 +1195,18 @@ Future<ListAgentSpacesConnectorSecretsResult> listAgentSpacesConnectorSecrets(
   return ListAgentSpacesConnectorSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListAgentSpacesConnectorSecretsResult> listAgentSpacesConnectorSecretsOutput(
+pulumi.Output<ListAgentSpacesConnectorSecretsResult>
+listAgentSpacesConnectorSecretsOutput(
   ListAgentSpacesConnectorSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listAgentSpacesConnectorSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAgentSpacesConnectorSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listAgentSpacesConnectorSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAgentSpacesConnectorSecretsResult.fromMap);
 }
 
 /// Get a Data Connector with secrets from an Agent
@@ -1144,15 +1227,18 @@ Future<ListAgentsConnectorSecretsResult> listAgentsConnectorSecrets(
   return ListAgentsConnectorSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListAgentsConnectorSecretsResult> listAgentsConnectorSecretsOutput(
+pulumi.Output<ListAgentsConnectorSecretsResult>
+listAgentsConnectorSecretsOutput(
   ListAgentsConnectorSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listAgentsConnectorSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAgentsConnectorSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listAgentsConnectorSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAgentsConnectorSecretsResult.fromMap);
 }
 
 /// List all Data Connectors with secrets from an Agent
@@ -1160,7 +1246,8 @@ pulumi.Output<ListAgentsConnectorSecretsResult> listAgentsConnectorSecretsOutput
 /// Uses Azure REST API version 2026-01-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_list_agents_connector_with_secrets_by_agent_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListAgentsConnectorWithSecretsByAgentResult> listAgentsConnectorWithSecretsByAgent(
+Future<ListAgentsConnectorWithSecretsByAgentResult>
+listAgentsConnectorWithSecretsByAgent(
   ListAgentsConnectorWithSecretsByAgentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1173,15 +1260,18 @@ Future<ListAgentsConnectorWithSecretsByAgentResult> listAgentsConnectorWithSecre
   return ListAgentsConnectorWithSecretsByAgentResult.fromMap(result);
 }
 
-pulumi.Output<ListAgentsConnectorWithSecretsByAgentResult> listAgentsConnectorWithSecretsByAgentOutput(
+pulumi.Output<ListAgentsConnectorWithSecretsByAgentResult>
+listAgentsConnectorWithSecretsByAgentOutput(
   ListAgentsConnectorWithSecretsByAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listAgentsConnectorWithSecretsByAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAgentsConnectorWithSecretsByAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listAgentsConnectorWithSecretsByAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAgentsConnectorWithSecretsByAgentResult.fromMap);
 }
 
 /// Gets the token used to connect to the endpoint where source code can be uploaded for a build.
@@ -1208,11 +1298,13 @@ pulumi.Output<ListBuildAuthTokenResult> listBuildAuthTokenOutput(
   ListBuildAuthTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listBuildAuthToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListBuildAuthTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listBuildAuthToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListBuildAuthTokenResult.fromMap);
 }
 
 /// Dapr component Secrets Collection for ListSecrets Action.
@@ -1222,7 +1314,8 @@ pulumi.Output<ListBuildAuthTokenResult> listBuildAuthTokenOutput(
 /// Other available API versions: 2022-10-01, 2022-11-01-preview, 2023-04-01-preview, 2023-05-01, 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-07-01, 2025-10-02-preview, 2026-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native app [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_list_connected_environments_dapr_component_secrets_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListConnectedEnvironmentsDaprComponentSecretsResult> listConnectedEnvironmentsDaprComponentSecrets(
+Future<ListConnectedEnvironmentsDaprComponentSecretsResult>
+listConnectedEnvironmentsDaprComponentSecrets(
   ListConnectedEnvironmentsDaprComponentSecretsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1235,15 +1328,18 @@ Future<ListConnectedEnvironmentsDaprComponentSecretsResult> listConnectedEnviron
   return ListConnectedEnvironmentsDaprComponentSecretsResult.fromMap(result);
 }
 
-pulumi.Output<ListConnectedEnvironmentsDaprComponentSecretsResult> listConnectedEnvironmentsDaprComponentSecretsOutput(
+pulumi.Output<ListConnectedEnvironmentsDaprComponentSecretsResult>
+listConnectedEnvironmentsDaprComponentSecretsOutput(
   ListConnectedEnvironmentsDaprComponentSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listConnectedEnvironmentsDaprComponentSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListConnectedEnvironmentsDaprComponentSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listConnectedEnvironmentsDaprComponentSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListConnectedEnvironmentsDaprComponentSecretsResult.fromMap);
 }
 
 /// Custom domain analysis.
@@ -1253,7 +1349,8 @@ pulumi.Output<ListConnectedEnvironmentsDaprComponentSecretsResult> listConnected
 /// Other available API versions: 2022-10-01, 2022-11-01-preview, 2023-04-01-preview, 2023-05-01, 2023-05-02-preview, 2023-08-01-preview, 2023-11-02-preview, 2024-02-02-preview, 2024-03-01, 2024-08-02-preview, 2024-10-02-preview, 2025-01-01, 2025-07-01, 2025-10-02-preview, 2026-01-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native app [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_app_list_container_app_custom_host_name_analysis_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListContainerAppCustomHostNameAnalysisResult> listContainerAppCustomHostNameAnalysis(
+Future<ListContainerAppCustomHostNameAnalysisResult>
+listContainerAppCustomHostNameAnalysis(
   ListContainerAppCustomHostNameAnalysisArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1266,15 +1363,18 @@ Future<ListContainerAppCustomHostNameAnalysisResult> listContainerAppCustomHostN
   return ListContainerAppCustomHostNameAnalysisResult.fromMap(result);
 }
 
-pulumi.Output<ListContainerAppCustomHostNameAnalysisResult> listContainerAppCustomHostNameAnalysisOutput(
+pulumi.Output<ListContainerAppCustomHostNameAnalysisResult>
+listContainerAppCustomHostNameAnalysisOutput(
   ListContainerAppCustomHostNameAnalysisArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listContainerAppCustomHostNameAnalysis',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListContainerAppCustomHostNameAnalysisResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listContainerAppCustomHostNameAnalysis',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListContainerAppCustomHostNameAnalysisResult.fromMap);
 }
 
 /// Container App Secrets Collection ARM resource.
@@ -1301,11 +1401,13 @@ pulumi.Output<ListContainerAppSecretsResult> listContainerAppSecretsOutput(
   ListContainerAppSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listContainerAppSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListContainerAppSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listContainerAppSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListContainerAppSecretsResult.fromMap);
 }
 
 /// Dapr component Secrets Collection for ListSecrets Action.
@@ -1332,11 +1434,13 @@ pulumi.Output<ListDaprComponentSecretsResult> listDaprComponentSecretsOutput(
   ListDaprComponentSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listDaprComponentSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDaprComponentSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listDaprComponentSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDaprComponentSecretsResult.fromMap);
 }
 
 /// Container Apps Job Secrets Collection ARM resource.
@@ -1363,11 +1467,13 @@ pulumi.Output<ListJobSecretsResult> listJobSecretsOutput(
   ListJobSecretsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listJobSecrets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListJobSecretsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listJobSecrets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListJobSecretsResult.fromMap);
 }
 
 /// Workflow properties definition.
@@ -1390,13 +1496,16 @@ Future<ListLogicAppWorkflowsConnectionsResult> listLogicAppWorkflowsConnections(
   return ListLogicAppWorkflowsConnectionsResult.fromMap(result);
 }
 
-pulumi.Output<ListLogicAppWorkflowsConnectionsResult> listLogicAppWorkflowsConnectionsOutput(
+pulumi.Output<ListLogicAppWorkflowsConnectionsResult>
+listLogicAppWorkflowsConnectionsOutput(
   ListLogicAppWorkflowsConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:app:listLogicAppWorkflowsConnections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLogicAppWorkflowsConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:app:listLogicAppWorkflowsConnections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLogicAppWorkflowsConnectionsResult.fromMap);
 }

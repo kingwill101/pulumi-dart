@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'host_key_args.dart';
 import 'host_key_state.dart';
 
@@ -141,23 +142,32 @@ import 'host_key_state.dart';
 class HostKey extends pulumi.CustomResource {
   /// ARN of host key.
   late final pulumi.Output<String> arn;
+
   /// Text description.
   late final pulumi.Output<String?> description;
+
   /// Private key portion of an SSH key pair.
   late final pulumi.Output<String?> hostKeyBody;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Write-only private key portion of an SSH key pair, guaranteed not to be written to plan or state artifacts. One of `hostKeyBody` or `hostKeyBodyWo` must be configured.
   late final pulumi.Output<String?> hostKeyBodyWo;
+
   /// Public key fingerprint.
   late final pulumi.Output<String> hostKeyFingerprint;
+
   /// ID of the host key.
   late final pulumi.Output<String> hostKeyId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Server ID.
   late final pulumi.Output<String> serverId;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -170,12 +180,12 @@ class HostKey extends pulumi.CustomResource {
     HostKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/hostKey:HostKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['hostKeyBody', 'hostKeyBodyWo'],
-        ) {
+         'aws:transfer/hostKey:HostKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['hostKeyBody', 'hostKeyBodyWo'],
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     hostKeyBody = registerOutput<String?>('hostKeyBody', isSecret: true);
@@ -184,8 +194,20 @@ class HostKey extends pulumi.CustomResource {
     hostKeyId = registerOutput<String>('hostKeyId');
     region = registerOutput<String>('region');
     serverId = registerOutput<String>('serverId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [HostKey] resource's state with the given [name] and [id].
@@ -207,11 +229,11 @@ class HostKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/hostKey:HostKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transfer/hostKey:HostKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     hostKeyBody = registerOutput<String?>('hostKeyBody', isSecret: true);
@@ -220,8 +242,20 @@ class HostKey extends pulumi.CustomResource {
     hostKeyId = registerOutput<String>('hostKeyId');
     region = registerOutput<String>('region');
     serverId = registerOutput<String>('serverId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [HostKey] resource.
@@ -231,7 +265,7 @@ class HostKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['hostKeyBody', 'hostKeyBodyWo'],
+        additionalSecretOutputs: const ['hostKeyBody', 'hostKeyBodyWo'],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
@@ -242,7 +276,19 @@ class HostKey extends pulumi.CustomResource {
     hostKeyId = registerOutput<String>('hostKeyId');
     region = registerOutput<String>('region');
     serverId = registerOutput<String>('serverId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of managed service identity.
-enum IdentityType implements pulumi.PulumiEnum<String> {
+enum IdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAssigned("SystemAssigned"),
   valueUserAssigned("UserAssigned"),
   valueNone("None");
 
-  const IdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityType fromValue(String value) {
-    for (final item in IdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityType value: $value');
-  }
+  static IdentityType fromValue(String value) => switch (value) {
+    "SystemAssigned" => .valueSystemAssigned,
+    "UserAssigned" => .valueUserAssigned,
+    "None" => .valueNone,
+    _ => throw ArgumentError('Unknown IdentityType value: $value'),
+  };
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs {
+class const AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs({
   /// List of CloudWatch log group names to monitor for agent traces. Maximum 5.
-  final pulumi.Input<List<String>> logGroupNames;
+  required final pulumi.Input<List<String>> logGroupNames,
+
   /// List of service names to filter traces within the specified log groups.
-  final pulumi.Input<List<String>> serviceNames;
-
-  /// Creates a new [AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs].
-  /// [logGroupNames] List of CloudWatch log group names to monitor for agent traces. Maximum 5.
-  /// [serviceNames] List of service names to filter traces within the specified log groups.
-  const AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs({
-    required this.logGroupNames,
-    required this.serviceNames,
-  });
-
+  required final pulumi.Input<List<String>> serviceNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logGroupNames': logGroupNames,
@@ -23,10 +16,16 @@ class AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs {
     };
   }
 
-  factory AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs.fromMap(Map<String, dynamic> map) {
-    return AgentcoreOnlineEvaluationConfigDataSourceConfigCloudwatchLogs(
-      logGroupNames: pulumi.Input.fromValue((map['logGroupNames'] as List).cast<String>()),
-      serviceNames: pulumi.Input.fromValue((map['serviceNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupNames: pulumi.decodeInput(
+        map['logGroupNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceNames: pulumi.decodeInput(
+        map['serviceNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

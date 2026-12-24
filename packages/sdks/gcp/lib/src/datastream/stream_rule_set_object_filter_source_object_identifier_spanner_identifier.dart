@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamRuleSetObjectFilterSourceObjectIdentifierSpannerIdentifier {
+class const StreamRuleSetObjectFilterSourceObjectIdentifierSpannerIdentifier({
   /// The schema name.
-  final pulumi.Input<String?>? schema;
+  final pulumi.Input<String?>? schema,
+
   /// The table name.
-  final pulumi.Input<String> table;
-
-  /// Creates a new [StreamRuleSetObjectFilterSourceObjectIdentifierSpannerIdentifier].
-  /// [schema] The schema name.
-  /// [table] The table name.
-  const StreamRuleSetObjectFilterSourceObjectIdentifierSpannerIdentifier({
-    this.schema,
-    required this.table,
-  });
-
+  required final pulumi.Input<String> table,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'schema': ?schema,
-      'table': table,
-    };
+    return <String, dynamic>{'schema': ?schema, 'table': table};
   }
 
-  factory StreamRuleSetObjectFilterSourceObjectIdentifierSpannerIdentifier.fromMap(Map<String, dynamic> map) {
-    return StreamRuleSetObjectFilterSourceObjectIdentifierSpannerIdentifier(
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      table: pulumi.Input.fromValue(map['table'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schema: pulumi.decodeOptionalInput(map['schema'], pulumi.decodeString),
+      table: pulumi.decodeInput(map['table'], pulumi.decodeString),
     );
   }
 }

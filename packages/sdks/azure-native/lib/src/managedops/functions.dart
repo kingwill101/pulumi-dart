@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_op_args.dart';
 import 'get_managed_op_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetManagedOpResult> getManagedOpOutput(
   GetManagedOpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managedops:getManagedOp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedOpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managedops:getManagedOp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedOpResult.fromMap);
 }

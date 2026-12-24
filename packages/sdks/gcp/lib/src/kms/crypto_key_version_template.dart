@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CryptoKeyVersionTemplate {
+class const CryptoKeyVersionTemplate({
   /// The algorithm to use when creating a version based on this template.
   /// See the [algorithm reference](https://cloud.google.com/kms/docs/reference/rest/v1/CryptoKeyVersionAlgorithm) for possible inputs.
-  final pulumi.Input<String> algorithm;
+  required final pulumi.Input<String> algorithm,
+
   /// The protection level to use when creating a version based on this template. Possible values include "SOFTWARE", "HSM", "EXTERNAL", "EXTERNAL_VPC". Defaults to "SOFTWARE".
-  final pulumi.Input<String?>? protectionLevel;
-
-  /// Creates a new [CryptoKeyVersionTemplate].
-  /// [algorithm] The algorithm to use when creating a version based on this template.
-  /// [protectionLevel] The protection level to use when creating a version based on this template. Possible values include "SOFTWARE", "HSM", "EXTERNAL", "EXTERNAL_VPC". Defaults to "SOFTWARE".
-  const CryptoKeyVersionTemplate({
-    required this.algorithm,
-    this.protectionLevel,
-  });
-
+  final pulumi.Input<String?>? protectionLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'algorithm': algorithm,
@@ -24,10 +17,13 @@ class CryptoKeyVersionTemplate {
     };
   }
 
-  factory CryptoKeyVersionTemplate.fromMap(Map<String, dynamic> map) {
-    return CryptoKeyVersionTemplate(
-      algorithm: pulumi.Input.fromValue(map['algorithm'] as String),
-      protectionLevel: (() { final guardedValue = map['protectionLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeInput(map['algorithm'], pulumi.decodeString),
+      protectionLevel: pulumi.decodeOptionalInput(
+        map['protectionLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

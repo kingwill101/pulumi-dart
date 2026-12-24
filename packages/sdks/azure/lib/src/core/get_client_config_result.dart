@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getClientConfig.
-class GetClientConfigResult {
+class const GetClientConfigResult({
   /// is set to the Azure Client ID (Application Object ID).
-  final String? clientId;
+  final String? clientId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// is set to the Azure Object ID.
-  final String? objectId;
+  final String? objectId,
+
   /// is set to the Azure Subscription ID.
-  final String? subscriptionId;
+  final String? subscriptionId,
+
   /// is set to the Azure Tenant ID.
-  final String? tenantId;
-
-  /// Creates a new [GetClientConfigResult].
-  /// [clientId] is set to the Azure Client ID (Application Object ID).
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [objectId] is set to the Azure Object ID.
-  /// [subscriptionId] is set to the Azure Subscription ID.
-  /// [tenantId] is set to the Azure Tenant ID.
-  const GetClientConfigResult({
-    this.clientId,
-    this.id,
-    this.objectId,
-    this.subscriptionId,
-    this.tenantId,
-  });
-
+  final String? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -38,13 +29,16 @@ class GetClientConfigResult {
     };
   }
 
-  factory GetClientConfigResult.fromMap(Map<String, dynamic> map) {
-    return GetClientConfigResult(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptional(map['clientId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      objectId: pulumi.decodeOptional(map['objectId'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeOptional(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
     );
   }
 }

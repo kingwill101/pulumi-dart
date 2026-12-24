@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_group_args.dart';
 import 'feature_group_feature_definition.dart';
 import 'feature_group_offline_store_config.dart';
@@ -203,26 +204,38 @@ import 'feature_group_throughput_config.dart';
 class FeatureGroup extends pulumi.CustomResource {
   /// ARN assigned by AWS to this feature_group.
   late final pulumi.Output<String> arn;
+
   /// A free-form description of a Feature Group.
   late final pulumi.Output<String?> description;
+
   /// The name of the feature that stores the EventTime of a Record in a Feature Group.
   late final pulumi.Output<String> eventTimeFeatureName;
+
   /// A list of Feature names and types. See Feature Definition Below.
-  late final pulumi.Output<List<FeatureGroupFeatureDefinition>> featureDefinitions;
+  late final pulumi.Output<List<FeatureGroupFeatureDefinition>>
+  featureDefinitions;
+
   /// The name of the Feature Group. The name must be unique within an AWS Region in an AWS account.
   late final pulumi.Output<String> featureGroupName;
+
   /// The Offline Feature Store Configuration. See Offline Store Config Below.
   late final pulumi.Output<FeatureGroupOfflineStoreConfig?> offlineStoreConfig;
+
   /// The Online Feature Store Configuration. See Online Store Config Below.
   late final pulumi.Output<FeatureGroupOnlineStoreConfig?> onlineStoreConfig;
+
   /// The name of the Feature whose value uniquely identifies a Record defined in the Feature Store. Only the latest record per identifier value will be stored in the Online Store.
   late final pulumi.Output<String> recordIdentifierFeatureName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ARN of the IAM execution role used to persist data into the Offline Store if an `offlineStoreConfig` is provided.
   late final pulumi.Output<String> roleArn;
+
   /// Map of resource tags for the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<FeatureGroupThroughputConfig> throughputConfig;
@@ -236,24 +249,65 @@ class FeatureGroup extends pulumi.CustomResource {
     FeatureGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/featureGroup:FeatureGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/featureGroup:FeatureGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     eventTimeFeatureName = registerOutput<String>('eventTimeFeatureName');
-    featureDefinitions = registerOutput<List<FeatureGroupFeatureDefinition>>('featureDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureGroupFeatureDefinition>(guardedValue, (value) => FeatureGroupFeatureDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    featureDefinitions = registerOutput<List<FeatureGroupFeatureDefinition>>(
+      'featureDefinitions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FeatureGroupFeatureDefinition.fromMap,
+        ),
+      ),
+    );
     featureGroupName = registerOutput<String>('featureGroupName');
-    offlineStoreConfig = registerOutput<FeatureGroupOfflineStoreConfig?>('offlineStoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupOfflineStoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    onlineStoreConfig = registerOutput<FeatureGroupOnlineStoreConfig?>('onlineStoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupOnlineStoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recordIdentifierFeatureName = registerOutput<String>('recordIdentifierFeatureName');
+    offlineStoreConfig = registerOutput<FeatureGroupOfflineStoreConfig?>(
+      'offlineStoreConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupOfflineStoreConfig.fromMap,
+      ),
+    );
+    onlineStoreConfig = registerOutput<FeatureGroupOnlineStoreConfig?>(
+      'onlineStoreConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupOnlineStoreConfig.fromMap,
+      ),
+    );
+    recordIdentifierFeatureName = registerOutput<String>(
+      'recordIdentifierFeatureName',
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    throughputConfig = registerOutput<FeatureGroupThroughputConfig>('throughputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupThroughputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    throughputConfig = registerOutput<FeatureGroupThroughputConfig>(
+      'throughputConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupThroughputConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [FeatureGroup] resource's state with the given [name] and [id].
@@ -275,24 +329,65 @@ class FeatureGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/featureGroup:FeatureGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/featureGroup:FeatureGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     eventTimeFeatureName = registerOutput<String>('eventTimeFeatureName');
-    featureDefinitions = registerOutput<List<FeatureGroupFeatureDefinition>>('featureDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureGroupFeatureDefinition>(guardedValue, (value) => FeatureGroupFeatureDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    featureDefinitions = registerOutput<List<FeatureGroupFeatureDefinition>>(
+      'featureDefinitions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FeatureGroupFeatureDefinition.fromMap,
+        ),
+      ),
+    );
     featureGroupName = registerOutput<String>('featureGroupName');
-    offlineStoreConfig = registerOutput<FeatureGroupOfflineStoreConfig?>('offlineStoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupOfflineStoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    onlineStoreConfig = registerOutput<FeatureGroupOnlineStoreConfig?>('onlineStoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupOnlineStoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recordIdentifierFeatureName = registerOutput<String>('recordIdentifierFeatureName');
+    offlineStoreConfig = registerOutput<FeatureGroupOfflineStoreConfig?>(
+      'offlineStoreConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupOfflineStoreConfig.fromMap,
+      ),
+    );
+    onlineStoreConfig = registerOutput<FeatureGroupOnlineStoreConfig?>(
+      'onlineStoreConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupOnlineStoreConfig.fromMap,
+      ),
+    );
+    recordIdentifierFeatureName = registerOutput<String>(
+      'recordIdentifierFeatureName',
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    throughputConfig = registerOutput<FeatureGroupThroughputConfig>('throughputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupThroughputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    throughputConfig = registerOutput<FeatureGroupThroughputConfig>(
+      'throughputConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupThroughputConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FeatureGroup] resource.
@@ -307,15 +402,56 @@ class FeatureGroup extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     eventTimeFeatureName = registerOutput<String>('eventTimeFeatureName');
-    featureDefinitions = registerOutput<List<FeatureGroupFeatureDefinition>>('featureDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureGroupFeatureDefinition>(guardedValue, (value) => FeatureGroupFeatureDefinition.fromMap((value as Map).cast<String, dynamic>())); });
+    featureDefinitions = registerOutput<List<FeatureGroupFeatureDefinition>>(
+      'featureDefinitions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FeatureGroupFeatureDefinition.fromMap,
+        ),
+      ),
+    );
     featureGroupName = registerOutput<String>('featureGroupName');
-    offlineStoreConfig = registerOutput<FeatureGroupOfflineStoreConfig?>('offlineStoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupOfflineStoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    onlineStoreConfig = registerOutput<FeatureGroupOnlineStoreConfig?>('onlineStoreConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupOnlineStoreConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    recordIdentifierFeatureName = registerOutput<String>('recordIdentifierFeatureName');
+    offlineStoreConfig = registerOutput<FeatureGroupOfflineStoreConfig?>(
+      'offlineStoreConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupOfflineStoreConfig.fromMap,
+      ),
+    );
+    onlineStoreConfig = registerOutput<FeatureGroupOnlineStoreConfig?>(
+      'onlineStoreConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupOnlineStoreConfig.fromMap,
+      ),
+    );
+    recordIdentifierFeatureName = registerOutput<String>(
+      'recordIdentifierFeatureName',
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    throughputConfig = registerOutput<FeatureGroupThroughputConfig>('throughputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureGroupThroughputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    throughputConfig = registerOutput<FeatureGroupThroughputConfig>(
+      'throughputConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureGroupThroughputConfig.fromMap,
+      ),
+    );
   }
 }

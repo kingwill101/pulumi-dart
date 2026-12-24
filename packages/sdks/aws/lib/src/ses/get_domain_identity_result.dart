@@ -1,31 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDomainIdentity.
-class GetDomainIdentityResult {
+class const GetDomainIdentityResult({
   /// ARN of the domain identity.
-  final String? arn;
-  final String? domain;
+  final String? arn,
+  final String? domain,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
+  final String? id,
+  final String? region,
+
   /// Code which when added to the domain as a TXT record will signal to SES that the owner of the domain has authorized SES to act on their behalf.
-  final String? verificationToken;
-
-  /// Creates a new [GetDomainIdentityResult].
-  /// [arn] ARN of the domain identity.
-  /// [domain] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [verificationToken] Code which when added to the domain as a TXT record will signal to SES that the owner of the domain has authorized SES to act on their behalf.
-  const GetDomainIdentityResult({
-    this.arn,
-    this.domain,
-    this.id,
-    this.region,
-    this.verificationToken,
-  });
-
+  final String? verificationToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -36,13 +25,16 @@ class GetDomainIdentityResult {
     };
   }
 
-  factory GetDomainIdentityResult.fromMap(Map<String, dynamic> map) {
-    return GetDomainIdentityResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      verificationToken: (() { final guardedValue = map['verificationToken']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      domain: pulumi.decodeOptional(map['domain'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      verificationToken: pulumi.decodeOptional(
+        map['verificationToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

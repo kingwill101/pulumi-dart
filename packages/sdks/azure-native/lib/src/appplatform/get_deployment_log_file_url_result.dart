@@ -1,26 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDeploymentLogFileUrl.
-class GetDeploymentLogFileUrlResult {
+class const GetDeploymentLogFileUrlResult({
   /// URL of the log file
-  final String? url;
-
-  /// Creates a new [GetDeploymentLogFileUrlResult].
-  /// [url] URL of the log file
-  const GetDeploymentLogFileUrlResult({
-    this.url,
-  });
-
+  final String? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': ?url,
-    };
+    return <String, dynamic>{'url': ?url};
   }
 
-  factory GetDeploymentLogFileUrlResult.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentLogFileUrlResult(
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return guardedValue as String; })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(url: pulumi.decodeOptional(map['url'], pulumi.decodeString));
   }
 }

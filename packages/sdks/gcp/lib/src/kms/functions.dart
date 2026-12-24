@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_autokey_config_args.dart';
 import 'get_autokey_config_result.dart';
 import 'get_crypto_key_iam_policy_args.dart';
@@ -159,11 +160,13 @@ pulumi.Output<GetAutokeyConfigResult> getAutokeyConfigOutput(
   GetAutokeyConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getAutokeyConfig:getAutokeyConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutokeyConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getAutokeyConfig:getAutokeyConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutokeyConfigResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Google Cloud KMS crypto key.
@@ -288,11 +291,13 @@ pulumi.Output<GetCryptoKeyIamPolicyResult> getCryptoKeyIamPolicyOutput(
   GetCryptoKeyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getCryptoKeyIamPolicy:getCryptoKeyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCryptoKeyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getCryptoKeyIamPolicy:getCryptoKeyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCryptoKeyIamPolicyResult.fromMap);
 }
 
 /// Provides access to the latest Google Cloud Platform KMS CryptoKeyVersion in a CryptoKey. For more information see
@@ -490,11 +495,13 @@ pulumi.Output<GetCryptoKeyLatestVersionResult> getCryptoKeyLatestVersionOutput(
   GetCryptoKeyLatestVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getCryptoKeyLatestVersion:getCryptoKeyLatestVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCryptoKeyLatestVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getCryptoKeyLatestVersion:getCryptoKeyLatestVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCryptoKeyLatestVersionResult.fromMap);
 }
 
 /// Provides access to Google Cloud Platform KMS CryptoKeyVersions. For more information see
@@ -693,11 +700,13 @@ pulumi.Output<GetCryptoKeyVersionsResult> getCryptoKeyVersionsOutput(
   GetCryptoKeyVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getCryptoKeyVersions:getCryptoKeyVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCryptoKeyVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getCryptoKeyVersions:getCryptoKeyVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCryptoKeyVersionsResult.fromMap);
 }
 
 /// Provides access to all Google Cloud Platform KMS CryptoKeys in a given KeyRing. For more information see
@@ -726,11 +735,13 @@ pulumi.Output<GetCryptoKeysResult> getCryptoKeysOutput(
   GetCryptoKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getCryptoKeys:getCryptoKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCryptoKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getCryptoKeys:getCryptoKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCryptoKeysResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for ekmconnection
@@ -870,11 +881,13 @@ pulumi.Output<GetEkmConnectionIamPolicyResult> getEkmConnectionIamPolicyOutput(
   GetEkmConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getEkmConnectionIamPolicy:getEkmConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEkmConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getEkmConnectionIamPolicy:getEkmConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEkmConnectionIamPolicyResult.fromMap);
 }
 
 /// Provides access to a Google Cloud Platform KMS CryptoKey. For more information see
@@ -1047,11 +1060,13 @@ pulumi.Output<GetKMSCryptoKeyResult> getKMSCryptoKeyOutput(
   GetKMSCryptoKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKMSCryptoKey:getKMSCryptoKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKMSCryptoKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKMSCryptoKey:getKMSCryptoKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKMSCryptoKeyResult.fromMap);
 }
 
 /// Provides access to a Google Cloud Platform KMS CryptoKeyVersion. For more information see
@@ -1251,11 +1266,13 @@ pulumi.Output<GetKMSCryptoKeyVersionResult> getKMSCryptoKeyVersionOutput(
   GetKMSCryptoKeyVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKMSCryptoKeyVersion:getKMSCryptoKeyVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKMSCryptoKeyVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKMSCryptoKeyVersion:getKMSCryptoKeyVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKMSCryptoKeyVersionResult.fromMap);
 }
 
 /// Provides access to Google Cloud Platform KMS KeyRing. For more information see
@@ -1393,11 +1410,13 @@ pulumi.Output<GetKMSKeyRingResult> getKMSKeyRingOutput(
   GetKMSKeyRingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKMSKeyRing:getKMSKeyRing',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKMSKeyRingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKMSKeyRing:getKMSKeyRing',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKMSKeyRingResult.fromMap);
 }
 
 /// This data source allows you to use data encrypted with Google Cloud KMS
@@ -1873,11 +1892,13 @@ pulumi.Output<GetKMSSecretResult> getKMSSecretOutput(
   GetKMSSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKMSSecret:getKMSSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKMSSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKMSSecret:getKMSSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKMSSecretResult.fromMap);
 }
 
 /// This data source allows you to use data encrypted with a Google Cloud KMS asymmetric key
@@ -2525,11 +2546,13 @@ pulumi.Output<GetKMSSecretAsymmetricResult> getKMSSecretAsymmetricOutput(
   GetKMSSecretAsymmetricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKMSSecretAsymmetric:getKMSSecretAsymmetric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKMSSecretAsymmetricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKMSSecretAsymmetric:getKMSSecretAsymmetric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKMSSecretAsymmetricResult.fromMap);
 }
 
 /// &gt; **Warning:** This data source is deprecated. Use the `gcp.kms.SecretCiphertext` **resource** instead.
@@ -2999,11 +3022,13 @@ pulumi.Output<GetKMSSecretCiphertextResult> getKMSSecretCiphertextOutput(
   GetKMSSecretCiphertextArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKMSSecretCiphertext:getKMSSecretCiphertext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKMSSecretCiphertextResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKMSSecretCiphertext:getKMSSecretCiphertext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKMSSecretCiphertextResult.fromMap);
 }
 
 /// Provides access to Google Cloud Platform KMS KeyHandle. A key handle is a Cloud KMS resource that helps you safely span the separation of duties to create new Cloud KMS keys for CMEK using Autokey.
@@ -3141,11 +3166,13 @@ pulumi.Output<GetKeyHandleResult> getKeyHandleOutput(
   GetKeyHandleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKeyHandle:getKeyHandle',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyHandleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKeyHandle:getKeyHandle',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyHandleResult.fromMap);
 }
 
 /// Provides access to Google Cloud Platform KMS KeyHandle. A key handle is a Cloud KMS resource that helps you safely span the separation of duties to create new Cloud KMS keys for CMEK using Autokey.
@@ -3290,11 +3317,13 @@ pulumi.Output<GetKeyHandlesResult> getKeyHandlesOutput(
   GetKeyHandlesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKeyHandles:getKeyHandles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyHandlesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKeyHandles:getKeyHandles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyHandlesResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for a Google Cloud KMS key ring.
@@ -3419,11 +3448,13 @@ pulumi.Output<GetKeyRingIamPolicyResult> getKeyRingIamPolicyOutput(
   GetKeyRingIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKeyRingIamPolicy:getKeyRingIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyRingIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKeyRingIamPolicy:getKeyRingIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyRingIamPolicyResult.fromMap);
 }
 
 /// Provides access to all Google Cloud Platform KMS CryptoKeyRings in a set location. For more information see
@@ -3451,9 +3482,11 @@ pulumi.Output<GetKeyRingsResult> getKeyRingsOutput(
   GetKeyRingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:kms/getKeyRings:getKeyRings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyRingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:kms/getKeyRings:getKeyRings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyRingsResult.fromMap);
 }

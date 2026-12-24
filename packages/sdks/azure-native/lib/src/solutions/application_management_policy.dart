@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed application management policy.
-class ApplicationManagementPolicy {
+class const ApplicationManagementPolicy({
   /// The managed application management mode.
-  final pulumi.Input<dynamic>? mode;
-
-  /// Creates a new [ApplicationManagementPolicy].
-  /// [mode] The managed application management mode.
-  const ApplicationManagementPolicy({
-    this.mode,
-  });
-
+  final pulumi.Input<dynamic>? mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': ?mode,
-    };
+    return <String, dynamic>{'mode': ?mode};
   }
 
-  factory ApplicationManagementPolicy.fromMap(Map<String, dynamic> map) {
-    return ApplicationManagementPolicy(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
     );
   }
 }

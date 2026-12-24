@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Collection of instances belong to the Application Configuration Service
-class ConfigurationServiceInstanceResponse {
+class const ConfigurationServiceInstanceResponse({
   /// Name of the Application Configuration Service instance
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Status of the Application Configuration Service instance
-  final pulumi.Input<String> status;
-
-  /// Creates a new [ConfigurationServiceInstanceResponse].
-  /// [name] Name of the Application Configuration Service instance
-  /// [status] Status of the Application Configuration Service instance
-  const ConfigurationServiceInstanceResponse({
-    required this.name,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'status': status,
-    };
+    return <String, dynamic>{'name': name, 'status': status};
   }
 
-  factory ConfigurationServiceInstanceResponse.fromMap(Map<String, dynamic> map) {
-    return ConfigurationServiceInstanceResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

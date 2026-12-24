@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies a CORS rule for the Map Account.
-class CorsRule {
+class const CorsRule({
   /// Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or "*" to allow all domains
-  final pulumi.Input<List<String>> allowedOrigins;
-
-  /// Creates a new [CorsRule].
-  /// [allowedOrigins] Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or "*" to allow all domains
-  const CorsRule({
-    required this.allowedOrigins,
-  });
-
+  required final pulumi.Input<List<String>> allowedOrigins,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedOrigins': allowedOrigins,
-    };
+    return <String, dynamic>{'allowedOrigins': allowedOrigins};
   }
 
-  factory CorsRule.fromMap(Map<String, dynamic> map) {
-    return CorsRule(
-      allowedOrigins: pulumi.Input.fromValue((map['allowedOrigins'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_result.dart';
 import 'get_cluster_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Gets the specified cluster.
@@ -71,11 +74,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets the gateway settings for the specified cluster.
@@ -102,11 +107,13 @@ pulumi.Output<GetClusterGatewaySettingsResult> getClusterGatewaySettingsOutput(
   GetClusterGatewaySettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getClusterGatewaySettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterGatewaySettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getClusterGatewaySettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterGatewaySettingsResult.fromMap);
 }
 
 /// Gets the extension properties for the specified HDInsight cluster extension.
@@ -133,11 +140,13 @@ pulumi.Output<GetExtensionResult> getExtensionOutput(
   GetExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtensionResult.fromMap);
 }
 
 /// Gets the status of Azure Monitor Agent on the HDInsight cluster.
@@ -147,7 +156,8 @@ pulumi.Output<GetExtensionResult> getExtensionOutput(
 /// Other available API versions: 2025-01-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native hdinsight [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_hdinsight_get_extension_azure_monitor_agent_status_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetExtensionAzureMonitorAgentStatusResult> getExtensionAzureMonitorAgentStatus(
+Future<GetExtensionAzureMonitorAgentStatusResult>
+getExtensionAzureMonitorAgentStatus(
   GetExtensionAzureMonitorAgentStatusArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -160,15 +170,18 @@ Future<GetExtensionAzureMonitorAgentStatusResult> getExtensionAzureMonitorAgentS
   return GetExtensionAzureMonitorAgentStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetExtensionAzureMonitorAgentStatusResult> getExtensionAzureMonitorAgentStatusOutput(
+pulumi.Output<GetExtensionAzureMonitorAgentStatusResult>
+getExtensionAzureMonitorAgentStatusOutput(
   GetExtensionAzureMonitorAgentStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getExtensionAzureMonitorAgentStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtensionAzureMonitorAgentStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getExtensionAzureMonitorAgentStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtensionAzureMonitorAgentStatusResult.fromMap);
 }
 
 /// Gets the status of Azure Monitor on the HDInsight cluster.
@@ -191,15 +204,18 @@ Future<GetExtensionAzureMonitorStatusResult> getExtensionAzureMonitorStatus(
   return GetExtensionAzureMonitorStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetExtensionAzureMonitorStatusResult> getExtensionAzureMonitorStatusOutput(
+pulumi.Output<GetExtensionAzureMonitorStatusResult>
+getExtensionAzureMonitorStatusOutput(
   GetExtensionAzureMonitorStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getExtensionAzureMonitorStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtensionAzureMonitorStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getExtensionAzureMonitorStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtensionAzureMonitorStatusResult.fromMap);
 }
 
 /// Gets the status of Operations Management Suite (OMS) on the HDInsight cluster.
@@ -222,15 +238,18 @@ Future<GetExtensionMonitoringStatusResult> getExtensionMonitoringStatus(
   return GetExtensionMonitoringStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetExtensionMonitoringStatusResult> getExtensionMonitoringStatusOutput(
+pulumi.Output<GetExtensionMonitoringStatusResult>
+getExtensionMonitoringStatusOutput(
   GetExtensionMonitoringStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getExtensionMonitoringStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtensionMonitoringStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getExtensionMonitoringStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtensionMonitoringStatusResult.fromMap);
 }
 
 /// Gets the specific private endpoint connection.
@@ -253,13 +272,16 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:hdinsight:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:hdinsight:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }

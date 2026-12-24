@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContact.
 /// {@endtemplate}
 /// {@macro pulumi_essentialcontacts_v1_get_contact_args_doc}
-class GetContactArgs {
-  final pulumi.Input<String> contactId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetContactArgs].
-  /// [contactId] Required.
-  /// [project] Optional.
-  const GetContactArgs({
-    required this.contactId,
-    this.project,
-  });
-
+class const GetContactArgs({
+  required final pulumi.Input<String> contactId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'contactId': contactId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'contactId': contactId, 'project': ?project};
   }
 
-  factory GetContactArgs.fromMap(Map<String, dynamic> map) {
-    return GetContactArgs(
-      contactId: pulumi.Input.fromValue(map['contactId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactId: pulumi.decodeInput(map['contactId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

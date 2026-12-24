@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScaleSetNetworkProfileDnsSettings {
+class const ScaleSetNetworkProfileDnsSettings({
   /// Specifies an array of DNS servers.
-  final pulumi.Input<List<String>> dnsServers;
-
-  /// Creates a new [ScaleSetNetworkProfileDnsSettings].
-  /// [dnsServers] Specifies an array of DNS servers.
-  const ScaleSetNetworkProfileDnsSettings({
-    required this.dnsServers,
-  });
-
+  required final pulumi.Input<List<String>> dnsServers,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dnsServers': dnsServers,
-    };
+    return <String, dynamic>{'dnsServers': dnsServers};
   }
 
-  factory ScaleSetNetworkProfileDnsSettings.fromMap(Map<String, dynamic> map) {
-    return ScaleSetNetworkProfileDnsSettings(
-      dnsServers: pulumi.Input.fromValue((map['dnsServers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServers: pulumi.decodeInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

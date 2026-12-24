@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_default_scraper_configuration_args.dart';
 import 'get_default_scraper_configuration_result.dart';
 import 'get_workspace_args.dart';
@@ -114,15 +115,18 @@ Future<GetDefaultScraperConfigurationResult> getDefaultScraperConfiguration(
   return GetDefaultScraperConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetDefaultScraperConfigurationResult> getDefaultScraperConfigurationOutput(
+pulumi.Output<GetDefaultScraperConfigurationResult>
+getDefaultScraperConfigurationOutput(
   GetDefaultScraperConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:amp/getDefaultScraperConfiguration:getDefaultScraperConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultScraperConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:amp/getDefaultScraperConfiguration:getDefaultScraperConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultScraperConfigurationResult.fromMap);
 }
 
 /// Provides an Amazon Managed Prometheus workspace data source.
@@ -249,11 +253,13 @@ pulumi.Output<GetWorkspaceResult> getWorkspaceOutput(
   GetWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:amp/getWorkspace:getWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:amp/getWorkspace:getWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspaceResult.fromMap);
 }
 
 /// Provides the aliases, ARNs, and workspace IDs of Amazon Prometheus workspaces.
@@ -474,9 +480,11 @@ pulumi.Output<GetWorkspacesResult> getWorkspacesOutput(
   GetWorkspacesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:amp/getWorkspaces:getWorkspaces',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkspacesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:amp/getWorkspaces:getWorkspaces',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkspacesResult.fromMap);
 }

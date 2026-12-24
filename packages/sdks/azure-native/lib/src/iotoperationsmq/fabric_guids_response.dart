@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Fabric one lake guids.
-class FabricGuidsResponse {
+class const FabricGuidsResponse({
   /// Fabric one lake house guid.
-  final pulumi.Input<String> lakehouseGuid;
+  required final pulumi.Input<String> lakehouseGuid,
+
   /// Fabric one lake workspace guid.
-  final pulumi.Input<String> workspaceGuid;
-
-  /// Creates a new [FabricGuidsResponse].
-  /// [lakehouseGuid] Fabric one lake house guid.
-  /// [workspaceGuid] Fabric one lake workspace guid.
-  const FabricGuidsResponse({
-    required this.lakehouseGuid,
-    required this.workspaceGuid,
-  });
-
+  required final pulumi.Input<String> workspaceGuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lakehouseGuid': lakehouseGuid,
@@ -24,10 +17,16 @@ class FabricGuidsResponse {
     };
   }
 
-  factory FabricGuidsResponse.fromMap(Map<String, dynamic> map) {
-    return FabricGuidsResponse(
-      lakehouseGuid: pulumi.Input.fromValue(map['lakehouseGuid'] as String),
-      workspaceGuid: pulumi.Input.fromValue(map['workspaceGuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lakehouseGuid: pulumi.decodeInput(
+        map['lakehouseGuid'],
+        pulumi.decodeString,
+      ),
+      workspaceGuid: pulumi.decodeInput(
+        map['workspaceGuid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_keys_args.dart';
 import 'get_access_keys_result.dart';
 import 'get_account_alias_result.dart';
@@ -161,11 +162,13 @@ pulumi.Output<GetAccessKeysResult> getAccessKeysOutput(
   GetAccessKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getAccessKeys:getAccessKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getAccessKeys:getAccessKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessKeysResult.fromMap);
 }
 
 /// The IAM Account Alias data source allows access to the account alias
@@ -275,8 +278,7 @@ pulumi.Output<GetAccessKeysResult> getAccessKeysOutput(
 ///   accountAlias: ${current.accountAlias}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetAccountAliasResult> getAccountAlias(
-  {
+Future<GetAccountAliasResult> getAccountAlias({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -288,15 +290,16 @@ Future<GetAccountAliasResult> getAccountAlias(
   return GetAccountAliasResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountAliasResult> getAccountAliasOutput(
-  {
+pulumi.Output<GetAccountAliasResult> getAccountAliasOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getAccountAlias:getAccountAlias',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetAccountAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getAccountAlias:getAccountAlias',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetAccountAliasResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -423,11 +426,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -554,11 +559,13 @@ pulumi.Output<GetInstanceProfileResult> getInstanceProfileOutput(
   GetInstanceProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getInstanceProfile:getInstanceProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getInstanceProfile:getInstanceProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceProfileResult.fromMap);
 }
 
 /// This data source can be used to fetch information about all
@@ -685,11 +692,13 @@ pulumi.Output<GetInstanceProfilesResult> getInstanceProfilesOutput(
   GetInstanceProfilesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getInstanceProfiles:getInstanceProfiles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceProfilesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getInstanceProfiles:getInstanceProfiles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceProfilesResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -917,11 +926,13 @@ pulumi.Output<GetOpenIdConnectProviderResult> getOpenIdConnectProviderOutput(
   GetOpenIdConnectProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getOpenIdConnectProvider:getOpenIdConnectProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenIdConnectProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getOpenIdConnectProvider:getOpenIdConnectProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenIdConnectProviderResult.fromMap);
 }
 
 /// Use this data source to retrieve information about an AWS IAM (Identity & Access Management) Outbound Web Identity Federation.
@@ -1016,10 +1027,8 @@ pulumi.Output<GetOpenIdConnectProviderResult> getOpenIdConnectProviderOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetOutboundWebIdentityFederationResult> getOutboundWebIdentityFederation(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetOutboundWebIdentityFederationResult>
+getOutboundWebIdentityFederation({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'aws:iam/getOutboundWebIdentityFederation:getOutboundWebIdentityFederation',
@@ -1029,15 +1038,15 @@ Future<GetOutboundWebIdentityFederationResult> getOutboundWebIdentityFederation(
   return GetOutboundWebIdentityFederationResult.fromMap(result);
 }
 
-pulumi.Output<GetOutboundWebIdentityFederationResult> getOutboundWebIdentityFederationOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getOutboundWebIdentityFederation:getOutboundWebIdentityFederation',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetOutboundWebIdentityFederationResult.fromMap);
+pulumi.Output<GetOutboundWebIdentityFederationResult>
+getOutboundWebIdentityFederationOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getOutboundWebIdentityFederation:getOutboundWebIdentityFederation',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetOutboundWebIdentityFederationResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -1268,11 +1277,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getPolicy:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getPolicy:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Generates an IAM policy document in JSON format for use with resources that expect policy documents such as `aws.iam.Policy`.
@@ -4051,11 +4062,13 @@ pulumi.Output<GetPolicyDocumentResult> getPolicyDocumentOutput(
   GetPolicyDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getPolicyDocument:getPolicyDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getPolicyDocument:getPolicyDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyDocumentResult.fromMap);
 }
 
 /// Runs a simulation of the IAM policies of a particular principal against a given hypothetical request.
@@ -4849,15 +4862,18 @@ Future<GetPrincipalPolicySimulationIamResult> getPrincipalPolicySimulation(
   return GetPrincipalPolicySimulationIamResult.fromMap(result);
 }
 
-pulumi.Output<GetPrincipalPolicySimulationIamResult> getPrincipalPolicySimulationOutput(
+pulumi.Output<GetPrincipalPolicySimulationIamResult>
+getPrincipalPolicySimulationOutput(
   GetPrincipalPolicySimulationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getPrincipalPolicySimulation:getPrincipalPolicySimulation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrincipalPolicySimulationIamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getPrincipalPolicySimulation:getPrincipalPolicySimulation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrincipalPolicySimulationIamResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -4984,11 +5000,13 @@ pulumi.Output<GetRoleResult> getRoleOutput(
   GetRoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getRole:getRole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getRole:getRole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleResult.fromMap);
 }
 
 /// Use this data source to get the names of inline policies associated with an IAM role.
@@ -5113,11 +5131,13 @@ pulumi.Output<GetRolePoliciesResult> getRolePoliciesOutput(
   GetRolePoliciesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getRolePolicies:getRolePolicies',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRolePoliciesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getRolePolicies:getRolePolicies',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRolePoliciesResult.fromMap);
 }
 
 /// Provides details about the managed policies attached to an AWS IAM Role.
@@ -5244,11 +5264,13 @@ pulumi.Output<GetRolePolicyAttachmentsResult> getRolePolicyAttachmentsOutput(
   GetRolePolicyAttachmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getRolePolicyAttachments:getRolePolicyAttachments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRolePolicyAttachmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getRolePolicyAttachments:getRolePolicyAttachments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRolePolicyAttachmentsResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and Names of IAM Roles.
@@ -5788,11 +5810,13 @@ pulumi.Output<GetRolesResult> getRolesOutput(
   GetRolesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getRoles:getRoles',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRolesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getRoles:getRoles',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRolesResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -5919,11 +5943,13 @@ pulumi.Output<GetSamlProviderResult> getSamlProviderOutput(
   GetSamlProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getSamlProvider:getSamlProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSamlProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getSamlProvider:getSamlProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSamlProviderResult.fromMap);
 }
 
 /// Use this data source to lookup information about IAM Server Certificates.
@@ -6145,11 +6171,13 @@ pulumi.Output<GetServerCertificateResult> getServerCertificateOutput(
   GetServerCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getServerCertificate:getServerCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getServerCertificate:getServerCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerCertificateResult.fromMap);
 }
 
 /// This data source provides information on the IAM source role of an STS assumed role. For non-role ARNs, this data source simply passes the ARN through in `issuerArn`.
@@ -6403,11 +6431,13 @@ pulumi.Output<GetSessionContextResult> getSessionContextOutput(
   GetSessionContextArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getSessionContext:getSessionContext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSessionContextResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getSessionContext:getSessionContext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSessionContextResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -6534,11 +6564,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getUser:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getUser:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// Use this data source to get information about a SSH public key associated with the specified IAM user.
@@ -6677,11 +6709,13 @@ pulumi.Output<GetUserSshKeyResult> getUserSshKeyOutput(
   GetUserSshKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getUserSshKey:getUserSshKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserSshKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getUserSshKey:getUserSshKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserSshKeyResult.fromMap);
 }
 
 /// Use this data source to get the ARNs and Names of IAM Users.
@@ -7006,9 +7040,11 @@ pulumi.Output<GetUsersResult> getUsersOutput(
   GetUsersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:iam/getUsers:getUsers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUsersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:iam/getUsers:getUsers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUsersResult.fromMap);
 }

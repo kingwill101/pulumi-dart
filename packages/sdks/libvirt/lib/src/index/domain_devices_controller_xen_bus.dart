@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesControllerXenBus {
+class const DomainDevicesControllerXenBus({
   /// Sets the maximum number of event channels supported by the Xen bus controller device.
-  final pulumi.Input<double?>? maxEventChannels;
+  final pulumi.Input<double?>? maxEventChannels,
+
   /// Configures the maximum number of grant frames allowed for the Xen bus controller device.
-  final pulumi.Input<double?>? maxGrantFrames;
-
-  /// Creates a new [DomainDevicesControllerXenBus].
-  /// [maxEventChannels] Sets the maximum number of event channels supported by the Xen bus controller device.
-  /// [maxGrantFrames] Configures the maximum number of grant frames allowed for the Xen bus controller device.
-  const DomainDevicesControllerXenBus({
-    this.maxEventChannels,
-    this.maxGrantFrames,
-  });
-
+  final pulumi.Input<double?>? maxGrantFrames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxEventChannels': ?maxEventChannels,
@@ -23,10 +16,16 @@ class DomainDevicesControllerXenBus {
     };
   }
 
-  factory DomainDevicesControllerXenBus.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesControllerXenBus(
-      maxEventChannels: (() { final guardedValue = map['maxEventChannels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maxGrantFrames: (() { final guardedValue = map['maxGrantFrames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxEventChannels: pulumi.decodeOptionalInput(
+        map['maxEventChannels'],
+        pulumi.decodeNumber,
+      ),
+      maxGrantFrames: pulumi.decodeOptionalInput(
+        map['maxGrantFrames'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

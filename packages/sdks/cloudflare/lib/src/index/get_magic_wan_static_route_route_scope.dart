@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMagicWanStaticRouteRouteScope {
+class const GetMagicWanStaticRouteRouteScope({
   /// List of colo names for the ECMP scope.
-  final pulumi.Input<List<String>> coloNames;
+  required final pulumi.Input<List<String>> coloNames,
+
   /// List of colo regions for the ECMP scope.
-  final pulumi.Input<List<String>> coloRegions;
-
-  /// Creates a new [GetMagicWanStaticRouteRouteScope].
-  /// [coloNames] List of colo names for the ECMP scope.
-  /// [coloRegions] List of colo regions for the ECMP scope.
-  const GetMagicWanStaticRouteRouteScope({
-    required this.coloNames,
-    required this.coloRegions,
-  });
-
+  required final pulumi.Input<List<String>> coloRegions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'coloNames': coloNames,
@@ -23,10 +16,16 @@ class GetMagicWanStaticRouteRouteScope {
     };
   }
 
-  factory GetMagicWanStaticRouteRouteScope.fromMap(Map<String, dynamic> map) {
-    return GetMagicWanStaticRouteRouteScope(
-      coloNames: pulumi.Input.fromValue((map['coloNames'] as List).cast<String>()),
-      coloRegions: pulumi.Input.fromValue((map['coloRegions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      coloNames: pulumi.decodeInput(
+        map['coloNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      coloRegions: pulumi.decodeInput(
+        map['coloRegions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

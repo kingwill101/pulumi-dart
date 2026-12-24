@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the parameters for using CDN managed certificate for securing custom domain.
-class CdnCertificateSourceParametersResponse {
+class const CdnCertificateSourceParametersResponse({
   /// Type of certificate used
-  final pulumi.Input<String> certificateType;
+  required final pulumi.Input<String> certificateType,
+
   /// Expected value is 'CdnCertificateSourceParameters'.
-  final pulumi.Input<String> typeName;
-
-  /// Creates a new [CdnCertificateSourceParametersResponse].
-  /// [certificateType] Type of certificate used
-  /// [typeName] Expected value is 'CdnCertificateSourceParameters'.
-  const CdnCertificateSourceParametersResponse({
-    required this.certificateType,
-    required this.typeName,
-  });
-
+  required final pulumi.Input<String> typeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateType': certificateType,
@@ -24,10 +17,13 @@ class CdnCertificateSourceParametersResponse {
     };
   }
 
-  factory CdnCertificateSourceParametersResponse.fromMap(Map<String, dynamic> map) {
-    return CdnCertificateSourceParametersResponse(
-      certificateType: pulumi.Input.fromValue(map['certificateType'] as String),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateType: pulumi.decodeInput(
+        map['certificateType'],
+        pulumi.decodeString,
+      ),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
     );
   }
 }

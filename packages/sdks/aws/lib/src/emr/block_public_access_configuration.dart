@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'block_public_access_configuration_args.dart';
 import 'block_public_access_configuration_permitted_public_security_group_rule_range.dart';
 import 'block_public_access_configuration_state.dart';
@@ -545,8 +546,13 @@ class BlockPublicAccessConfiguration extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<bool> blockPublicSecurityGroupRules;
+
   /// Configuration block for defining permitted public security group rule port ranges. Can be defined multiple times per resource. Only valid if `blockPublicSecurityGroupRules` is set to `true`.
-  late final pulumi.Output<List<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>?> permittedPublicSecurityGroupRuleRanges;
+  late final pulumi.Output<
+    List<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>?
+  >
+  permittedPublicSecurityGroupRuleRanges;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -559,13 +565,30 @@ class BlockPublicAccessConfiguration extends pulumi.CustomResource {
     BlockPublicAccessConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/blockPublicAccessConfiguration:BlockPublicAccessConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    blockPublicSecurityGroupRules = registerOutput<bool>('blockPublicSecurityGroupRules');
-    permittedPublicSecurityGroupRuleRanges = registerOutput<List<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>?>('permittedPublicSecurityGroupRuleRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>(guardedValue, (value) => BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:emr/blockPublicAccessConfiguration:BlockPublicAccessConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    blockPublicSecurityGroupRules = registerOutput<bool>(
+      'blockPublicSecurityGroupRules',
+    );
+    permittedPublicSecurityGroupRuleRanges =
+        registerOutput<
+          List<
+            BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange
+          >?
+        >(
+          'permittedPublicSecurityGroupRuleRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange
+                  .fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
   }
 
@@ -588,13 +611,30 @@ class BlockPublicAccessConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/blockPublicAccessConfiguration:BlockPublicAccessConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    blockPublicSecurityGroupRules = registerOutput<bool>('blockPublicSecurityGroupRules');
-    permittedPublicSecurityGroupRuleRanges = registerOutput<List<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>?>('permittedPublicSecurityGroupRuleRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>(guardedValue, (value) => BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:emr/blockPublicAccessConfiguration:BlockPublicAccessConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    blockPublicSecurityGroupRules = registerOutput<bool>(
+      'blockPublicSecurityGroupRules',
+    );
+    permittedPublicSecurityGroupRuleRanges =
+        registerOutput<
+          List<
+            BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange
+          >?
+        >(
+          'permittedPublicSecurityGroupRuleRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange
+                  .fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
   }
 
@@ -607,8 +647,25 @@ class BlockPublicAccessConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    blockPublicSecurityGroupRules = registerOutput<bool>('blockPublicSecurityGroupRules');
-    permittedPublicSecurityGroupRuleRanges = registerOutput<List<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>?>('permittedPublicSecurityGroupRuleRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange>(guardedValue, (value) => BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange.fromMap((value as Map).cast<String, dynamic>())); });
+    blockPublicSecurityGroupRules = registerOutput<bool>(
+      'blockPublicSecurityGroupRules',
+    );
+    permittedPublicSecurityGroupRuleRanges =
+        registerOutput<
+          List<
+            BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange
+          >?
+        >(
+          'permittedPublicSecurityGroupRuleRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRange
+                  .fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
   }
 }

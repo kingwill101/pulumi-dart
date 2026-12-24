@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVersion.
 /// {@endtemplate}
 /// {@macro pulumi_appengine_v1_get_version_args_doc}
-class GetVersionArgs {
-  final pulumi.Input<String> appId;
-  final pulumi.Input<String> serviceId;
-  final pulumi.Input<String> versionId;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetVersionArgs].
-  /// [appId] Required.
-  /// [serviceId] Required.
-  /// [versionId] Required.
-  /// [view] Optional.
-  const GetVersionArgs({
-    required this.appId,
-    required this.serviceId,
-    required this.versionId,
-    this.view,
-  });
-
+class const GetVersionArgs({
+  required final pulumi.Input<String> appId,
+  required final pulumi.Input<String> serviceId,
+  required final pulumi.Input<String> versionId,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -33,12 +21,12 @@ class GetVersionArgs {
     };
   }
 
-  factory GetVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetVersionArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      serviceId: pulumi.Input.fromValue(map['serviceId'] as String),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      serviceId: pulumi.decodeInput(map['serviceId'], pulumi.decodeString),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

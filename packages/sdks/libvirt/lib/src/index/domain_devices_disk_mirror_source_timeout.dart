@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorSourceTimeout {
+class const DomainDevicesDiskMirrorSourceTimeout({
   /// Specifies the duration in seconds for the timeout configuration in disk mirroring.
-  final pulumi.Input<String> seconds;
-
-  /// Creates a new [DomainDevicesDiskMirrorSourceTimeout].
-  /// [seconds] Specifies the duration in seconds for the timeout configuration in disk mirroring.
-  const DomainDevicesDiskMirrorSourceTimeout({
-    required this.seconds,
-  });
-
+  required final pulumi.Input<String> seconds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'seconds': seconds,
-    };
+    return <String, dynamic>{'seconds': seconds};
   }
 
-  factory DomainDevicesDiskMirrorSourceTimeout.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorSourceTimeout(
-      seconds: pulumi.Input.fromValue(map['seconds'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      seconds: pulumi.decodeInput(map['seconds'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'android_app_args.dart';
 import 'android_app_state.dart';
 
@@ -453,9 +454,11 @@ class AndroidApp extends pulumi.CustomResource {
   /// If apiKeyId is not set during creation, then Firebase automatically associates an apiKeyId with the AndroidApp.
   /// This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned.
   late final pulumi.Output<String> apiKeyId;
+
   /// The globally unique, Firebase-assigned identifier of the AndroidApp.
   /// This identifier should be treated as an opaque token, as the data format is not specified.
   late final pulumi.Output<String> appId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -463,22 +466,29 @@ class AndroidApp extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The user-assigned display name of the AndroidApp.
   late final pulumi.Output<String> displayName;
+
   /// This checksum is computed by the server based on the value of other fields, and it may be sent
   /// with update requests to ensure the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The fully qualified resource name of the AndroidApp, for example:
   /// projects/projectId/androidApps/appId
   late final pulumi.Output<String> name;
+
   /// The canonical package name of the Android app as would appear in the Google Play
   /// Developer Console.
   late final pulumi.Output<String> packageName;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The SHA1 certificate hashes for the AndroidApp.
   late final pulumi.Output<List<String>?> sha1Hashes;
+
   /// The SHA256 certificate hashes for the AndroidApp.
   late final pulumi.Output<List<String>?> sha256Hashes;
 
@@ -491,11 +501,11 @@ class AndroidApp extends pulumi.CustomResource {
     AndroidAppArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/androidApp:AndroidApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/androidApp:AndroidApp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     apiKeyId = registerOutput<String>('apiKeyId');
     appId = registerOutput<String>('appId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -504,8 +514,20 @@ class AndroidApp extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     packageName = registerOutput<String>('packageName');
     project = registerOutput<String>('project');
-    sha1Hashes = registerOutput<List<String>?>('sha1Hashes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sha256Hashes = registerOutput<List<String>?>('sha256Hashes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sha1Hashes = registerOutput<List<String>?>(
+      'sha1Hashes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sha256Hashes = registerOutput<List<String>?>(
+      'sha256Hashes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AndroidApp] resource's state with the given [name] and [id].
@@ -527,11 +549,11 @@ class AndroidApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/androidApp:AndroidApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/androidApp:AndroidApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKeyId = registerOutput<String>('apiKeyId');
     appId = registerOutput<String>('appId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -540,8 +562,20 @@ class AndroidApp extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     packageName = registerOutput<String>('packageName');
     project = registerOutput<String>('project');
-    sha1Hashes = registerOutput<List<String>?>('sha1Hashes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sha256Hashes = registerOutput<List<String>?>('sha256Hashes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sha1Hashes = registerOutput<List<String>?>(
+      'sha1Hashes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sha256Hashes = registerOutput<List<String>?>(
+      'sha256Hashes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AndroidApp] resource.
@@ -558,10 +592,22 @@ class AndroidApp extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packageName = registerOutput<String>('packageName');
     project = registerOutput<String>('project');
-    sha1Hashes = registerOutput<List<String>?>('sha1Hashes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sha256Hashes = registerOutput<List<String>?>('sha256Hashes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sha1Hashes = registerOutput<List<String>?>(
+      'sha1Hashes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sha256Hashes = registerOutput<List<String>?>(
+      'sha256Hashes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

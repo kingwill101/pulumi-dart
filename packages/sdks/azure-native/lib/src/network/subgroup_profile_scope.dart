@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Scope of the subgroup profile.
-enum SubgroupProfileScope implements pulumi.PulumiEnum<String> {
+enum SubgroupProfileScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   verticalConnect("VerticalConnect");
 
-  const SubgroupProfileScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubgroupProfileScope fromValue(String value) {
-    for (final item in SubgroupProfileScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubgroupProfileScope value: $value');
-  }
+  static SubgroupProfileScope fromValue(String value) => switch (value) {
+    "None" => .none,
+    "VerticalConnect" => .verticalConnect,
+    _ => throw ArgumentError('Unknown SubgroupProfileScope value: $value'),
+  };
 }

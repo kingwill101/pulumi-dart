@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The redundancy Settings of a Vault
-class VaultPropertiesResponseRedundancySettings {
+class const VaultPropertiesResponseRedundancySettings({
   /// Flag to show if Cross Region Restore is enabled on the Vault or not
-  final pulumi.Input<String?>? crossRegionRestore;
+  final pulumi.Input<String?>? crossRegionRestore,
+
   /// The storage redundancy setting of a vault
-  final pulumi.Input<String?>? standardTierStorageRedundancy;
-
-  /// Creates a new [VaultPropertiesResponseRedundancySettings].
-  /// [crossRegionRestore] Flag to show if Cross Region Restore is enabled on the Vault or not
-  /// [standardTierStorageRedundancy] The storage redundancy setting of a vault
-  const VaultPropertiesResponseRedundancySettings({
-    this.crossRegionRestore,
-    this.standardTierStorageRedundancy,
-  });
-
+  final pulumi.Input<String?>? standardTierStorageRedundancy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossRegionRestore': ?crossRegionRestore,
@@ -24,10 +17,16 @@ class VaultPropertiesResponseRedundancySettings {
     };
   }
 
-  factory VaultPropertiesResponseRedundancySettings.fromMap(Map<String, dynamic> map) {
-    return VaultPropertiesResponseRedundancySettings(
-      crossRegionRestore: (() { final guardedValue = map['crossRegionRestore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      standardTierStorageRedundancy: (() { final guardedValue = map['standardTierStorageRedundancy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossRegionRestore: pulumi.decodeOptionalInput(
+        map['crossRegionRestore'],
+        pulumi.decodeString,
+      ),
+      standardTierStorageRedundancy: pulumi.decodeOptionalInput(
+        map['standardTierStorageRedundancy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

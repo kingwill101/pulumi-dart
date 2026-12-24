@@ -2,52 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDbServersDbServerProperty {
+class const GetDbServersDbServerProperty({
   /// Output only
-  final pulumi.Input<List<String>> dbNodeIds;
-  /// Output only
-  final pulumi.Input<int> dbNodeStorageSizeGb;
-  /// Output only
-  final pulumi.Input<int> maxDbNodeStorageSizeGb;
-  /// Output only
-  final pulumi.Input<int> maxMemorySizeGb;
-  /// Output only
-  final pulumi.Input<int> maxOcpuCount;
-  /// Output only
-  final pulumi.Input<int> memorySizeGb;
-  /// Output only
-  final pulumi.Input<String> ocid;
-  /// Output only
-  final pulumi.Input<int> ocpuCount;
-  /// Output only
-  final pulumi.Input<String> state;
-  /// Output only
-  final pulumi.Input<int> vmCount;
+  required final pulumi.Input<List<String>> dbNodeIds,
 
-  /// Creates a new [GetDbServersDbServerProperty].
-  /// [dbNodeIds] Output only
-  /// [dbNodeStorageSizeGb] Output only
-  /// [maxDbNodeStorageSizeGb] Output only
-  /// [maxMemorySizeGb] Output only
-  /// [maxOcpuCount] Output only
-  /// [memorySizeGb] Output only
-  /// [ocid] Output only
-  /// [ocpuCount] Output only
-  /// [state] Output only
-  /// [vmCount] Output only
-  const GetDbServersDbServerProperty({
-    required this.dbNodeIds,
-    required this.dbNodeStorageSizeGb,
-    required this.maxDbNodeStorageSizeGb,
-    required this.maxMemorySizeGb,
-    required this.maxOcpuCount,
-    required this.memorySizeGb,
-    required this.ocid,
-    required this.ocpuCount,
-    required this.state,
-    required this.vmCount,
-  });
+  /// Output only
+  required final pulumi.Input<int> dbNodeStorageSizeGb,
 
+  /// Output only
+  required final pulumi.Input<int> maxDbNodeStorageSizeGb,
+
+  /// Output only
+  required final pulumi.Input<int> maxMemorySizeGb,
+
+  /// Output only
+  required final pulumi.Input<int> maxOcpuCount,
+
+  /// Output only
+  required final pulumi.Input<int> memorySizeGb,
+
+  /// Output only
+  required final pulumi.Input<String> ocid,
+
+  /// Output only
+  required final pulumi.Input<int> ocpuCount,
+
+  /// Output only
+  required final pulumi.Input<String> state,
+
+  /// Output only
+  required final pulumi.Input<int> vmCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbNodeIds': dbNodeIds,
@@ -63,18 +48,30 @@ class GetDbServersDbServerProperty {
     };
   }
 
-  factory GetDbServersDbServerProperty.fromMap(Map<String, dynamic> map) {
-    return GetDbServersDbServerProperty(
-      dbNodeIds: pulumi.Input.fromValue((map['dbNodeIds'] as List).cast<String>()),
-      dbNodeStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dbNodeStorageSizeGb'])),
-      maxDbNodeStorageSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxDbNodeStorageSizeGb'])),
-      maxMemorySizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxMemorySizeGb'])),
-      maxOcpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxOcpuCount'])),
-      memorySizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memorySizeGb'])),
-      ocid: pulumi.Input.fromValue(map['ocid'] as String),
-      ocpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ocpuCount'])),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      vmCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['vmCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbNodeIds: pulumi.decodeInput(
+        map['dbNodeIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dbNodeStorageSizeGb: pulumi.decodeInput(
+        map['dbNodeStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      maxDbNodeStorageSizeGb: pulumi.decodeInput(
+        map['maxDbNodeStorageSizeGb'],
+        pulumi.decodeInt,
+      ),
+      maxMemorySizeGb: pulumi.decodeInput(
+        map['maxMemorySizeGb'],
+        pulumi.decodeInt,
+      ),
+      maxOcpuCount: pulumi.decodeInput(map['maxOcpuCount'], pulumi.decodeInt),
+      memorySizeGb: pulumi.decodeInput(map['memorySizeGb'], pulumi.decodeInt),
+      ocid: pulumi.decodeInput(map['ocid'], pulumi.decodeString),
+      ocpuCount: pulumi.decodeInput(map['ocpuCount'], pulumi.decodeInt),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      vmCount: pulumi.decodeInput(map['vmCount'], pulumi.decodeInt),
     );
   }
 }

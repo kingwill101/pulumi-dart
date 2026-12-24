@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Issue contract Update Properties.
-class KeyVaultLastAccessStatusContractPropertiesResponse {
+class const KeyVaultLastAccessStatusContractPropertiesResponse({
   /// Last status code for sync and refresh of secret from key vault.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Details of the error else empty.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Last time secret was accessed. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard.
-  final pulumi.Input<String?>? timeStampUtc;
-
-  /// Creates a new [KeyVaultLastAccessStatusContractPropertiesResponse].
-  /// [code] Last status code for sync and refresh of secret from key vault.
-  /// [message] Details of the error else empty.
-  /// [timeStampUtc] Last time secret was accessed. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard.
-  const KeyVaultLastAccessStatusContractPropertiesResponse({
-    this.code,
-    this.message,
-    this.timeStampUtc,
-  });
-
+  final pulumi.Input<String?>? timeStampUtc,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
@@ -29,11 +21,14 @@ class KeyVaultLastAccessStatusContractPropertiesResponse {
     };
   }
 
-  factory KeyVaultLastAccessStatusContractPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultLastAccessStatusContractPropertiesResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeStampUtc: (() { final guardedValue = map['timeStampUtc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      timeStampUtc: pulumi.decodeOptionalInput(
+        map['timeStampUtc'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

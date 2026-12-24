@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnections.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_get_connections_get_connections_args_doc}
-class GetConnectionsArgs {
+class const GetConnectionsArgs({
   /// ID of the device of the connections to retrieve.
-  final pulumi.Input<String?>? deviceId;
+  final pulumi.Input<String?>? deviceId,
+
   /// ID of the Global Network of the connections to retrieve.
-  final pulumi.Input<String> globalNetworkId;
+  required final pulumi.Input<String> globalNetworkId,
+
   /// Restricts the list to the connections with these tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetConnectionsArgs].
-  /// [deviceId] ID of the device of the connections to retrieve.
-  /// [globalNetworkId] ID of the Global Network of the connections to retrieve.
-  /// [tags] Restricts the list to the connections with these tags.
-  const GetConnectionsArgs({
-    this.deviceId,
-    required this.globalNetworkId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceId': ?deviceId,
@@ -32,11 +24,20 @@ class GetConnectionsArgs {
     };
   }
 
-  factory GetConnectionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectionsArgs(
-      deviceId: (() { final guardedValue = map['deviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalNetworkId: pulumi.Input.fromValue(map['globalNetworkId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceId: pulumi.decodeOptionalInput(
+        map['deviceId'],
+        pulumi.decodeString,
+      ),
+      globalNetworkId: pulumi.decodeInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

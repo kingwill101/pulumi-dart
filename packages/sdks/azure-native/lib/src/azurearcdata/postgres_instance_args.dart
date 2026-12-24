@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location.dart';
 import 'postgres_instance_properties.dart';
 import 'postgres_instance_sku.dart';
@@ -9,61 +10,82 @@ import 'postgres_instance_sku.dart';
 /// The set of arguments for PostgresInstance.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_postgres_instance_args_doc}
-class PostgresInstanceArgs {
+class const PostgresInstanceArgs({
   /// The extendedLocation of the resource.
-  final pulumi.Input<ExtendedLocation?>? extendedLocation;
+  final pulumi.Input<ExtendedLocation?>? extendedLocation,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Name of Postgres Instance
-  final pulumi.Input<String?>? postgresInstanceName;
+  final pulumi.Input<String?>? postgresInstanceName,
+
   /// null
-  final pulumi.Input<PostgresInstanceProperties> properties;
+  required final pulumi.Input<PostgresInstanceProperties> properties,
+
   /// The name of the Azure resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource sku.
-  final pulumi.Input<PostgresInstanceSku?>? sku;
+  final pulumi.Input<PostgresInstanceSku?>? sku,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [PostgresInstanceArgs].
-  /// [extendedLocation] The extendedLocation of the resource.
-  /// [location] The geo-location where the resource lives
-  /// [postgresInstanceName] Name of Postgres Instance
-  /// [properties] null
-  /// [resourceGroupName] The name of the Azure resource group
-  /// [sku] Resource sku.
-  /// [tags] Resource tags.
-  const PostgresInstanceArgs({
-    this.extendedLocation,
-    this.location,
-    this.postgresInstanceName,
-    required this.properties,
-    required this.resourceGroupName,
-    this.sku,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'extendedLocation': ?pulumi.Input.mapOptionalInputValue<ExtendedLocation, Map<String, dynamic>>(extendedLocation, (value) => value.toMap()),
+      'extendedLocation':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExtendedLocation,
+            Map<String, dynamic>
+          >(extendedLocation, (value) => value.toMap()),
       'location': ?location,
       'postgresInstanceName': ?postgresInstanceName,
-      'properties': pulumi.Input.mapInputValue<PostgresInstanceProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          pulumi.Input.mapInputValue<
+            PostgresInstanceProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
-      'sku': ?pulumi.Input.mapOptionalInputValue<PostgresInstanceSku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku':
+          ?pulumi.Input.mapOptionalInputValue<
+            PostgresInstanceSku,
+            Map<String, dynamic>
+          >(sku, (value) => value.toMap()),
       'tags': ?tags,
     };
   }
 
-  factory PostgresInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return PostgresInstanceArgs(
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExtendedLocation.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      postgresInstanceName: (() { final guardedValue = map['postgresInstanceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(PostgresInstanceProperties.fromMap((map['properties']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PostgresInstanceSku.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extendedLocation: pulumi.decodeOptionalObjectInput(
+        map['extendedLocation'],
+        ExtendedLocation.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      postgresInstanceName: pulumi.decodeOptionalInput(
+        map['postgresInstanceName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeObjectInput(
+        map['properties'],
+        PostgresInstanceProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalObjectInput(
+        map['sku'],
+        PostgresInstanceSku.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

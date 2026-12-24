@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_services_result.dart';
 
 /// Use this data source to retrieve the list of AWS service identifiers available for use with the `aws.uxc.AccountCustomizations` resource's `visibleServices` attribute.
@@ -241,10 +242,7 @@ import 'get_services_result.dart';
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetServicesResult> getServices(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetServicesResult> getServices({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'aws:uxc/getServices:getServices',
@@ -254,13 +252,14 @@ Future<GetServicesResult> getServices(
   return GetServicesResult.fromMap(result);
 }
 
-pulumi.Output<GetServicesResult> getServicesOutput(
-  {
+pulumi.Output<GetServicesResult> getServicesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:uxc/getServices:getServices',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetServicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:uxc/getServices:getServices',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetServicesResult.fromMap);
 }

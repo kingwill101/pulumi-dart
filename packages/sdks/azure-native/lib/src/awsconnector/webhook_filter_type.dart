@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum WebhookFilterType implements pulumi.PulumiEnum<String> {
+enum WebhookFilterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aCTORACCOUNTID("ACTOR_ACCOUNT_ID"),
   bASEREF("BASE_REF"),
   cOMMITMESSAGE("COMMIT_MESSAGE"),
@@ -12,16 +13,16 @@ enum WebhookFilterType implements pulumi.PulumiEnum<String> {
   tAGNAME("TAG_NAME"),
   wORKFLOWNAME("WORKFLOW_NAME");
 
-  const WebhookFilterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebhookFilterType fromValue(String value) {
-    for (final item in WebhookFilterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebhookFilterType value: $value');
-  }
+  static WebhookFilterType fromValue(String value) => switch (value) {
+    "ACTOR_ACCOUNT_ID" => .aCTORACCOUNTID,
+    "BASE_REF" => .bASEREF,
+    "COMMIT_MESSAGE" => .cOMMITMESSAGE,
+    "EVENT" => .eVENT,
+    "FILE_PATH" => .fILEPATH,
+    "HEAD_REF" => .hEADREF,
+    "RELEASE_NAME" => .rELEASENAME,
+    "TAG_NAME" => .tAGNAME,
+    "WORKFLOW_NAME" => .wORKFLOWNAME,
+    _ => throw ArgumentError('Unknown WebhookFilterType value: $value'),
+  };
 }

@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MPI distribution configuration.
-class MpiResponse {
+class const MpiResponse({
   /// Enum to determine the job distribution type.
   /// Expected value is 'Mpi'.
-  final pulumi.Input<String> distributionType;
+  required final pulumi.Input<String> distributionType,
+
   /// Number of processes per MPI node.
-  final pulumi.Input<int?>? processCountPerInstance;
-
-  /// Creates a new [MpiResponse].
-  /// [distributionType] Enum to determine the job distribution type.
-  /// [processCountPerInstance] Number of processes per MPI node.
-  const MpiResponse({
-    required this.distributionType,
-    this.processCountPerInstance,
-  });
-
+  final pulumi.Input<int?>? processCountPerInstance,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'distributionType': distributionType,
@@ -25,10 +18,16 @@ class MpiResponse {
     };
   }
 
-  factory MpiResponse.fromMap(Map<String, dynamic> map) {
-    return MpiResponse(
-      distributionType: pulumi.Input.fromValue(map['distributionType'] as String),
-      processCountPerInstance: (() { final guardedValue = map['processCountPerInstance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      distributionType: pulumi.decodeInput(
+        map['distributionType'],
+        pulumi.decodeString,
+      ),
+      processCountPerInstance: pulumi.decodeOptionalInput(
+        map['processCountPerInstance'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

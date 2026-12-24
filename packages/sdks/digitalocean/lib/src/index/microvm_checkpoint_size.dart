@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MicrovmCheckpointSize {
+class const MicrovmCheckpointSize({
   /// The number of vCPUs.
-  final pulumi.Input<int> cpu;
+  required final pulumi.Input<int> cpu,
+
   /// The size of the disk in GB.
-  final pulumi.Input<int?>? disk;
+  final pulumi.Input<int?>? disk,
+
   /// The amount of memory in MiB.
-  final pulumi.Input<int> memory;
-
-  /// Creates a new [MicrovmCheckpointSize].
-  /// [cpu] The number of vCPUs.
-  /// [disk] The size of the disk in GB.
-  /// [memory] The amount of memory in MiB.
-  const MicrovmCheckpointSize({
-    required this.cpu,
-    this.disk,
-    required this.memory,
-  });
-
+  required final pulumi.Input<int> memory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': cpu,
-      'disk': ?disk,
-      'memory': memory,
-    };
+    return <String, dynamic>{'cpu': cpu, 'disk': ?disk, 'memory': memory};
   }
 
-  factory MicrovmCheckpointSize.fromMap(Map<String, dynamic> map) {
-    return MicrovmCheckpointSize(
-      cpu: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['cpu'])),
-      disk: (() { final guardedValue = map['disk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      memory: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memory'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeInt),
+      disk: pulumi.decodeOptionalInput(map['disk'], pulumi.decodeInt),
+      memory: pulumi.decodeInput(map['memory'], pulumi.decodeInt),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApicategory.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_apicategory_args_doc}
-class GetApicategoryArgs {
-  final pulumi.Input<String> apicategoryId;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [GetApicategoryArgs].
-  /// [apicategoryId] Required.
-  /// [organizationId] Required.
-  /// [siteId] Required.
-  const GetApicategoryArgs({
-    required this.apicategoryId,
-    required this.organizationId,
-    required this.siteId,
-  });
-
+class const GetApicategoryArgs({
+  required final pulumi.Input<String> apicategoryId,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apicategoryId': apicategoryId,
@@ -29,11 +19,17 @@ class GetApicategoryArgs {
     };
   }
 
-  factory GetApicategoryArgs.fromMap(Map<String, dynamic> map) {
-    return GetApicategoryArgs(
-      apicategoryId: pulumi.Input.fromValue(map['apicategoryId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apicategoryId: pulumi.decodeInput(
+        map['apicategoryId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

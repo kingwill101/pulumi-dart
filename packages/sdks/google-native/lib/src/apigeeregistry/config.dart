@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Available configurations to provision an Instance.
-class Config {
+class const Config({
   /// The Customer Managed Encryption Key (CMEK) used for data encryption. The CMEK name should follow the format of `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`, where the `location` must match InstanceConfig.location.
-  final pulumi.Input<String> cmekKeyName;
-
-  /// Creates a new [Config].
-  /// [cmekKeyName] The Customer Managed Encryption Key (CMEK) used for data encryption. The CMEK name should follow the format of `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`, where the `location` must match InstanceConfig.location.
-  const Config({
-    required this.cmekKeyName,
-  });
-
+  required final pulumi.Input<String> cmekKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cmekKeyName': cmekKeyName,
-    };
+    return <String, dynamic>{'cmekKeyName': cmekKeyName};
   }
 
-  factory Config.fromMap(Map<String, dynamic> map) {
-    return Config(
-      cmekKeyName: pulumi.Input.fromValue(map['cmekKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cmekKeyName: pulumi.decodeInput(map['cmekKeyName'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthzPolicyCustomProviderCloudIap {
+class const AuthzPolicyCustomProviderCloudIap({
   /// Enable Cloud IAP at the AuthzPolicy level.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [AuthzPolicyCustomProviderCloudIap].
-  /// [enabled] Enable Cloud IAP at the AuthzPolicy level.
-  const AuthzPolicyCustomProviderCloudIap({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory AuthzPolicyCustomProviderCloudIap.fromMap(Map<String, dynamic> map) {
-    return AuthzPolicyCustomProviderCloudIap(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

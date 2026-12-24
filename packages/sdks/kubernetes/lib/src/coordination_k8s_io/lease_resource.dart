@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'lease_coordination_k8s_io_v1beta1_args.dart';
 import 'lease_spec_coordination_k8s_io_v1beta1.dart';
@@ -7,10 +8,13 @@ import 'lease_spec_coordination_k8s_io_v1beta1.dart';
 class LeaseResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// Specification of the Lease. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
   late final pulumi.Output<LeaseSpecCoordinationK8sIoV1beta1> spec;
 
@@ -23,15 +27,24 @@ class LeaseResource extends pulumi.CustomResource {
     LeaseCoordinationK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:coordination.k8s.io/v1beta1:Lease',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:coordination.k8s.io/v1beta1:Lease',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<LeaseSpecCoordinationK8sIoV1beta1>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LeaseSpecCoordinationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<LeaseSpecCoordinationK8sIoV1beta1>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LeaseSpecCoordinationK8sIoV1beta1.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LeaseResource] resource.
@@ -45,7 +58,16 @@ class LeaseResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<LeaseSpecCoordinationK8sIoV1beta1>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LeaseSpecCoordinationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<LeaseSpecCoordinationK8sIoV1beta1>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LeaseSpecCoordinationK8sIoV1beta1.fromMap,
+      ),
+    );
   }
 }

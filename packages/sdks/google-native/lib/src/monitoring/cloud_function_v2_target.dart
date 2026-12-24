@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Synthetic Monitor deployed to a Cloud Functions V2 instance.
-class CloudFunctionV2Target {
+class const CloudFunctionV2Target({
   /// Fully qualified GCFv2 resource name i.e. projects/{project}/locations/{location}/functions/{function} Required.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [CloudFunctionV2Target].
-  /// [name] Fully qualified GCFv2 resource name i.e. projects/{project}/locations/{location}/functions/{function} Required.
-  const CloudFunctionV2Target({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory CloudFunctionV2Target.fromMap(Map<String, dynamic> map) {
-    return CloudFunctionV2Target(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

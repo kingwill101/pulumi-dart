@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceServiceConnectConfigurationServiceTlsIssuerCertAuthority {
+class const ServiceServiceConnectConfigurationServiceTlsIssuerCertAuthority({
   /// ARN of the `aws.acmpca.CertificateAuthority` used to create the TLS Certificates.
-  final pulumi.Input<String> awsPcaAuthorityArn;
-
-  /// Creates a new [ServiceServiceConnectConfigurationServiceTlsIssuerCertAuthority].
-  /// [awsPcaAuthorityArn] ARN of the `aws.acmpca.CertificateAuthority` used to create the TLS Certificates.
-  const ServiceServiceConnectConfigurationServiceTlsIssuerCertAuthority({
-    required this.awsPcaAuthorityArn,
-  });
-
+  required final pulumi.Input<String> awsPcaAuthorityArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'awsPcaAuthorityArn': awsPcaAuthorityArn,
-    };
+    return <String, dynamic>{'awsPcaAuthorityArn': awsPcaAuthorityArn};
   }
 
-  factory ServiceServiceConnectConfigurationServiceTlsIssuerCertAuthority.fromMap(Map<String, dynamic> map) {
-    return ServiceServiceConnectConfigurationServiceTlsIssuerCertAuthority(
-      awsPcaAuthorityArn: pulumi.Input.fromValue(map['awsPcaAuthorityArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsPcaAuthorityArn: pulumi.decodeInput(
+        map['awsPcaAuthorityArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

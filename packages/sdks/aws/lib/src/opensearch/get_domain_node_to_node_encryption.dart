@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainNodeToNodeEncryption {
+class const GetDomainNodeToNodeEncryption({
   /// Enabled disabled toggle for off-peak update window
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetDomainNodeToNodeEncryption].
-  /// [enabled] Enabled disabled toggle for off-peak update window
-  const GetDomainNodeToNodeEncryption({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetDomainNodeToNodeEncryption.fromMap(Map<String, dynamic> map) {
-    return GetDomainNodeToNodeEncryption(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

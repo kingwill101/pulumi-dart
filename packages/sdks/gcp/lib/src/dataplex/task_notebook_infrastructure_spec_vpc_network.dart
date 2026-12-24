@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskNotebookInfrastructureSpecVpcNetwork {
+class const TaskNotebookInfrastructureSpecVpcNetwork({
   /// The Cloud VPC network in which the job is run. By default, the Cloud VPC network named Default within the project is used.
-  final pulumi.Input<String?>? network;
+  final pulumi.Input<String?>? network,
+
   /// List of network tags to apply to the job.
-  final pulumi.Input<List<String>?>? networkTags;
+  final pulumi.Input<List<String>?>? networkTags,
+
   /// The Cloud VPC sub-network in which the job is run.
-  final pulumi.Input<String?>? subNetwork;
-
-  /// Creates a new [TaskNotebookInfrastructureSpecVpcNetwork].
-  /// [network] The Cloud VPC network in which the job is run. By default, the Cloud VPC network named Default within the project is used.
-  /// [networkTags] List of network tags to apply to the job.
-  /// [subNetwork] The Cloud VPC sub-network in which the job is run.
-  const TaskNotebookInfrastructureSpecVpcNetwork({
-    this.network,
-    this.networkTags,
-    this.subNetwork,
-  });
-
+  final pulumi.Input<String?>? subNetwork,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'network': ?network,
@@ -28,11 +20,17 @@ class TaskNotebookInfrastructureSpecVpcNetwork {
     };
   }
 
-  factory TaskNotebookInfrastructureSpecVpcNetwork.fromMap(Map<String, dynamic> map) {
-    return TaskNotebookInfrastructureSpecVpcNetwork(
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkTags: (() { final guardedValue = map['networkTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subNetwork: (() { final guardedValue = map['subNetwork']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      network: pulumi.decodeOptionalInput(map['network'], pulumi.decodeString),
+      networkTags: pulumi.decodeOptionalInput(
+        map['networkTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subNetwork: pulumi.decodeOptionalInput(
+        map['subNetwork'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Minimum TLS version that the firewall should use when negotiating connections with both clients and servers. If this is not set, then the default value is to allow the broadest set of clients and servers (TLS 1.0 or higher). Setting this to more restrictive values may improve security, but may also prevent the firewall from connecting to some clients or servers. Note that Secure Web Proxy does not yet honor this field.
-enum TlsInspectionPolicyMinTlsVersion implements pulumi.PulumiEnum<String> {
+enum TlsInspectionPolicyMinTlsVersion(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tlsVersionUnspecified("TLS_VERSION_UNSPECIFIED"),
   tls10("TLS_1_0"),
   tls11("TLS_1_1"),
   tls12("TLS_1_2"),
   tls13("TLS_1_3");
 
-  const TlsInspectionPolicyMinTlsVersion(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TlsInspectionPolicyMinTlsVersion fromValue(String value) {
-    for (final item in TlsInspectionPolicyMinTlsVersion.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TlsInspectionPolicyMinTlsVersion value: $value');
-  }
+  static TlsInspectionPolicyMinTlsVersion fromValue(String value) =>
+      switch (value) {
+        "TLS_VERSION_UNSPECIFIED" => .tlsVersionUnspecified,
+        "TLS_1_0" => .tls10,
+        "TLS_1_1" => .tls11,
+        "TLS_1_2" => .tls12,
+        "TLS_1_3" => .tls13,
+        _ => throw ArgumentError(
+          'Unknown TlsInspectionPolicyMinTlsVersion value: $value',
+        ),
+      };
 }

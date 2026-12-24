@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEventHubAuthorizationRule.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_event_hub_authorization_rule_args_doc}
-class GetEventHubAuthorizationRuleArgs {
+class const GetEventHubAuthorizationRuleArgs({
   /// The authorization rule name.
-  final pulumi.Input<String> authorizationRuleName;
+  required final pulumi.Input<String> authorizationRuleName,
+
   /// The Event Hub name
-  final pulumi.Input<String> eventHubName;
+  required final pulumi.Input<String> eventHubName,
+
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEventHubAuthorizationRuleArgs].
-  /// [authorizationRuleName] The authorization rule name.
-  /// [eventHubName] The Event Hub name
-  /// [namespaceName] The Namespace name
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  const GetEventHubAuthorizationRuleArgs({
-    required this.authorizationRuleName,
-    required this.eventHubName,
-    required this.namespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationRuleName': authorizationRuleName,
@@ -37,12 +28,24 @@ class GetEventHubAuthorizationRuleArgs {
     };
   }
 
-  factory GetEventHubAuthorizationRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetEventHubAuthorizationRuleArgs(
-      authorizationRuleName: pulumi.Input.fromValue(map['authorizationRuleName'] as String),
-      eventHubName: pulumi.Input.fromValue(map['eventHubName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationRuleName: pulumi.decodeInput(
+        map['authorizationRuleName'],
+        pulumi.decodeString,
+      ),
+      eventHubName: pulumi.decodeInput(
+        map['eventHubName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

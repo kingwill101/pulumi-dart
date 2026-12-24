@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Linked server Id
-class RedisLinkedServerResponse {
+class const RedisLinkedServerResponse({
   /// Linked server Id.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [RedisLinkedServerResponse].
-  /// [id] Linked server Id.
-  const RedisLinkedServerResponse({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory RedisLinkedServerResponse.fromMap(Map<String, dynamic> map) {
-    return RedisLinkedServerResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

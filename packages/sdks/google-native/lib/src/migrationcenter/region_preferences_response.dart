@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user preferences relating to target regions.
-class RegionPreferencesResponse {
+class const RegionPreferencesResponse({
   /// A list of preferred regions, ordered by the most preferred region first. Set only valid Google Cloud region names. See https://cloud.google.com/compute/docs/regions-zones for available regions.
-  final pulumi.Input<List<String>> preferredRegions;
-
-  /// Creates a new [RegionPreferencesResponse].
-  /// [preferredRegions] A list of preferred regions, ordered by the most preferred region first. Set only valid Google Cloud region names. See https://cloud.google.com/compute/docs/regions-zones for available regions.
-  const RegionPreferencesResponse({
-    required this.preferredRegions,
-  });
-
+  required final pulumi.Input<List<String>> preferredRegions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'preferredRegions': preferredRegions,
-    };
+    return <String, dynamic>{'preferredRegions': preferredRegions};
   }
 
-  factory RegionPreferencesResponse.fromMap(Map<String, dynamic> map) {
-    return RegionPreferencesResponse(
-      preferredRegions: pulumi.Input.fromValue((map['preferredRegions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preferredRegions: pulumi.decodeInput(
+        map['preferredRegions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

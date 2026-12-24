@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExternalCredentials {
-  final pulumi.Input<String> audience;
-  final pulumi.Input<String> identityToken;
-  final pulumi.Input<String> serviceAccountEmail;
-
-  /// Creates a new [ExternalCredentials].
-  /// [audience] Required.
-  /// [identityToken] Required.
-  /// [serviceAccountEmail] Required.
-  const ExternalCredentials({
-    required this.audience,
-    required this.identityToken,
-    required this.serviceAccountEmail,
-  });
-
+class const ExternalCredentials({
+  required final pulumi.Input<String> audience,
+  required final pulumi.Input<String> identityToken,
+  required final pulumi.Input<String> serviceAccountEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audience': audience,
@@ -25,11 +15,17 @@ class ExternalCredentials {
     };
   }
 
-  factory ExternalCredentials.fromMap(Map<String, dynamic> map) {
-    return ExternalCredentials(
-      audience: pulumi.Input.fromValue(map['audience'] as String),
-      identityToken: pulumi.Input.fromValue(map['identityToken'] as String),
-      serviceAccountEmail: pulumi.Input.fromValue(map['serviceAccountEmail'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audience: pulumi.decodeInput(map['audience'], pulumi.decodeString),
+      identityToken: pulumi.decodeInput(
+        map['identityToken'],
+        pulumi.decodeString,
+      ),
+      serviceAccountEmail: pulumi.decodeInput(
+        map['serviceAccountEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

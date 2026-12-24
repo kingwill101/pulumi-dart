@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOutboundWebIdentityFederation.
-class GetOutboundWebIdentityFederationResult {
+class const GetOutboundWebIdentityFederationResult({
   /// A unique issuer URL for your AWS account that hosts the OpenID Connect (OIDC) discovery endpoints.
-  final String? issuerIdentifier;
-
-  /// Creates a new [GetOutboundWebIdentityFederationResult].
-  /// [issuerIdentifier] A unique issuer URL for your AWS account that hosts the OpenID Connect (OIDC) discovery endpoints.
-  const GetOutboundWebIdentityFederationResult({
-    this.issuerIdentifier,
-  });
-
+  final String? issuerIdentifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'issuerIdentifier': ?issuerIdentifier,
-    };
+    return <String, dynamic>{'issuerIdentifier': ?issuerIdentifier};
   }
 
-  factory GetOutboundWebIdentityFederationResult.fromMap(Map<String, dynamic> map) {
-    return GetOutboundWebIdentityFederationResult(
-      issuerIdentifier: (() { final guardedValue = map['issuerIdentifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issuerIdentifier: pulumi.decodeOptional(
+        map['issuerIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

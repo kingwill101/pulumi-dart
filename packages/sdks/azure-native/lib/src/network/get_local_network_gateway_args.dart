@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLocalNetworkGateway.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_local_network_gateway_args_doc}
-class GetLocalNetworkGatewayArgs {
+class const GetLocalNetworkGatewayArgs({
   /// The name of the local network gateway.
-  final pulumi.Input<String> localNetworkGatewayName;
+  required final pulumi.Input<String> localNetworkGatewayName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLocalNetworkGatewayArgs].
-  /// [localNetworkGatewayName] The name of the local network gateway.
-  /// [resourceGroupName] The name of the resource group.
-  const GetLocalNetworkGatewayArgs({
-    required this.localNetworkGatewayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'localNetworkGatewayName': localNetworkGatewayName,
@@ -27,10 +20,16 @@ class GetLocalNetworkGatewayArgs {
     };
   }
 
-  factory GetLocalNetworkGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetLocalNetworkGatewayArgs(
-      localNetworkGatewayName: pulumi.Input.fromValue(map['localNetworkGatewayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localNetworkGatewayName: pulumi.decodeInput(
+        map['localNetworkGatewayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

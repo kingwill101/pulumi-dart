@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateLinkServicesForSCCPowershell.
 /// {@endtemplate}
 /// {@macro pulumi_securityandcompliance_get_private_link_services_for_sccpowershell_args_doc}
-class GetPrivateLinkServicesForSCCPowershellArgs {
+class const GetPrivateLinkServicesForSCCPowershellArgs({
   /// The name of the resource group that contains the service instance.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the service instance.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetPrivateLinkServicesForSCCPowershellArgs].
-  /// [resourceGroupName] The name of the resource group that contains the service instance.
-  /// [resourceName] The name of the service instance.
-  const GetPrivateLinkServicesForSCCPowershellArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetPrivateLinkServicesForSCCPowershellArgs {
     };
   }
 
-  factory GetPrivateLinkServicesForSCCPowershellArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkServicesForSCCPowershellArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

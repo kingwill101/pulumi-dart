@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAnalyticsDataAgentDataAnalyticsAgentStagingContextOptionsDatasource {
+class const DataAnalyticsDataAgentDataAnalyticsAgentStagingContextOptionsDatasource({
   /// Optional. Limits the bytes billed for each BigQuery query job.
-  final pulumi.Input<int?>? bigQueryMaxBilledBytes;
-
-  /// Creates a new [DataAnalyticsDataAgentDataAnalyticsAgentStagingContextOptionsDatasource].
-  /// [bigQueryMaxBilledBytes] Optional. Limits the bytes billed for each BigQuery query job.
-  const DataAnalyticsDataAgentDataAnalyticsAgentStagingContextOptionsDatasource({
-    this.bigQueryMaxBilledBytes,
-  });
-
+  final pulumi.Input<int?>? bigQueryMaxBilledBytes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bigQueryMaxBilledBytes': ?bigQueryMaxBilledBytes,
-    };
+    return <String, dynamic>{'bigQueryMaxBilledBytes': ?bigQueryMaxBilledBytes};
   }
 
-  factory DataAnalyticsDataAgentDataAnalyticsAgentStagingContextOptionsDatasource.fromMap(Map<String, dynamic> map) {
-    return DataAnalyticsDataAgentDataAnalyticsAgentStagingContextOptionsDatasource(
-      bigQueryMaxBilledBytes: (() { final guardedValue = map['bigQueryMaxBilledBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bigQueryMaxBilledBytes: pulumi.decodeOptionalInput(
+        map['bigQueryMaxBilledBytes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

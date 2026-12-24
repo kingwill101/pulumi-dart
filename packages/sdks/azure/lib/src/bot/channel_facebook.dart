@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_facebook_args.dart';
 import 'channel_facebook_page.dart';
 import 'channel_facebook_state.dart';
@@ -306,14 +307,19 @@ import 'channel_facebook_state.dart';
 class ChannelFacebook extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// The Facebook Application ID for the Facebook Channel.
   late final pulumi.Output<String> facebookApplicationId;
+
   /// The Facebook Application Secret for the Facebook Channel.
   late final pulumi.Output<String> facebookApplicationSecret;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// One or more `page` blocks as defined below.
   late final pulumi.Output<List<ChannelFacebookPage>> pages;
+
   /// The name of the resource group where the Facebook Channel should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -326,17 +332,26 @@ class ChannelFacebook extends pulumi.CustomResource {
     ChannelFacebookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelFacebook:ChannelFacebook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['facebookApplicationSecret'],
-        ) {
+         'azure:bot/channelFacebook:ChannelFacebook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['facebookApplicationSecret'],
+       ) {
     botName = registerOutput<String>('botName');
     facebookApplicationId = registerOutput<String>('facebookApplicationId');
-    facebookApplicationSecret = registerOutput<String>('facebookApplicationSecret', isSecret: true);
+    facebookApplicationSecret = registerOutput<String>(
+      'facebookApplicationSecret',
+      isSecret: true,
+    );
     location = registerOutput<String>('location');
-    pages = registerOutput<List<ChannelFacebookPage>>('pages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelFacebookPage>(guardedValue, (value) => ChannelFacebookPage.fromMap((value as Map).cast<String, dynamic>())); });
+    pages = registerOutput<List<ChannelFacebookPage>>(
+      'pages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelFacebookPage.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 
@@ -359,16 +374,25 @@ class ChannelFacebook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelFacebook:ChannelFacebook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelFacebook:ChannelFacebook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
     facebookApplicationId = registerOutput<String>('facebookApplicationId');
-    facebookApplicationSecret = registerOutput<String>('facebookApplicationSecret', isSecret: true);
+    facebookApplicationSecret = registerOutput<String>(
+      'facebookApplicationSecret',
+      isSecret: true,
+    );
     location = registerOutput<String>('location');
-    pages = registerOutput<List<ChannelFacebookPage>>('pages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelFacebookPage>(guardedValue, (value) => ChannelFacebookPage.fromMap((value as Map).cast<String, dynamic>())); });
+    pages = registerOutput<List<ChannelFacebookPage>>(
+      'pages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelFacebookPage.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 
@@ -379,14 +403,23 @@ class ChannelFacebook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['facebookApplicationSecret'],
+        additionalSecretOutputs: const ['facebookApplicationSecret'],
         isResourceReference: true,
       ) {
     botName = registerOutput<String>('botName');
     facebookApplicationId = registerOutput<String>('facebookApplicationId');
-    facebookApplicationSecret = registerOutput<String>('facebookApplicationSecret', isSecret: true);
+    facebookApplicationSecret = registerOutput<String>(
+      'facebookApplicationSecret',
+      isSecret: true,
+    );
     location = registerOutput<String>('location');
-    pages = registerOutput<List<ChannelFacebookPage>>('pages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelFacebookPage>(guardedValue, (value) => ChannelFacebookPage.fromMap((value as Map).cast<String, dynamic>())); });
+    pages = registerOutput<List<ChannelFacebookPage>>(
+      'pages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ChannelFacebookPage.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

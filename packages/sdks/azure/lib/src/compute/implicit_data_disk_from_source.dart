@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'implicit_data_disk_from_source_args.dart';
 import 'implicit_data_disk_from_source_state.dart';
 
@@ -799,8 +800,10 @@ import 'implicit_data_disk_from_source_state.dart';
 class ImplicitDataDiskFromSource extends pulumi.CustomResource {
   /// Specifies the caching requirements for this Data Disk. Possible values are `ReadOnly` and `ReadWrite`.
   late final pulumi.Output<String?> caching;
+
   /// Specifies the Create Option of the Data Disk. The only possible value is `Copy`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> createOption;
+
   /// Specifies the size of the Data Disk in gigabytes.
   ///
   /// &gt; **Note:** Updating `diskSizeGb` to shrink the disk size is not supported on Azure and forces a new Data Disk to be created.
@@ -811,14 +814,19 @@ class ImplicitDataDiskFromSource extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Expanding Ultra Disks and Premium SSD v2 disks without downtime has additional limitations. Allow up to 10 minutes for the correct size to be reflected, and a `rescan` function may be required. For more details, refer to [Expand with Ultra Disks and Premium SSD v2](https://learn.microsoft.com/azure/virtual-machines/linux/expand-disks?tabs=ubuntu#expand-with-ultra-disks-and-premium-ssd-v2).
   late final pulumi.Output<int> diskSizeGb;
+
   /// The Logical Unit Number of the Data Disk, which needs to be unique within the Virtual Machine. Changing this forces a new resource to be created.
   late final pulumi.Output<int> lun;
+
   /// Specifies the name of this Data Disk. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the source resource which this Data Disk was created from. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sourceResourceId;
+
   /// The ID of the Virtual Machine to which the Data Disk should be attached. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualMachineId;
+
   /// Specifies if Write Accelerator is enabled on the disk. This can only be enabled on `Premium_LRS` managed disks with no caching and [M-Series VMs](https://docs.microsoft.com/azure/virtual-machines/workloads/sap/how-to-enable-write-accelerator). Defaults to `false`.
   late final pulumi.Output<bool?> writeAcceleratorEnabled;
 
@@ -831,11 +839,11 @@ class ImplicitDataDiskFromSource extends pulumi.CustomResource {
     ImplicitDataDiskFromSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/implicitDataDiskFromSource:ImplicitDataDiskFromSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:compute/implicitDataDiskFromSource:ImplicitDataDiskFromSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     caching = registerOutput<String?>('caching');
     createOption = registerOutput<String>('createOption');
     diskSizeGb = registerOutput<int>('diskSizeGb');
@@ -865,11 +873,11 @@ class ImplicitDataDiskFromSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/implicitDataDiskFromSource:ImplicitDataDiskFromSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:compute/implicitDataDiskFromSource:ImplicitDataDiskFromSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     caching = registerOutput<String?>('caching');
     createOption = registerOutput<String>('createOption');
     diskSizeGb = registerOutput<int>('diskSizeGb');
@@ -893,7 +901,7 @@ class ImplicitDataDiskFromSource extends pulumi.CustomResource {
     createOption = registerOutput<String>('createOption');
     diskSizeGb = registerOutput<int>('diskSizeGb');
     lun = registerOutput<int>('lun');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     sourceResourceId = registerOutput<String>('sourceResourceId');
     virtualMachineId = registerOutput<String>('virtualMachineId');
     writeAcceleratorEnabled = registerOutput<bool?>('writeAcceleratorEnabled');

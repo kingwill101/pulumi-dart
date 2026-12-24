@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RoleType implements pulumi.PulumiEnum<String> {
+enum RoleType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   user("user"),
   admin("admin");
 
-  const RoleType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoleType fromValue(String value) {
-    for (final item in RoleType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoleType value: $value');
-  }
+  static RoleType fromValue(String value) => switch (value) {
+    "user" => .user,
+    "admin" => .admin,
+    _ => throw ArgumentError('Unknown RoleType value: $value'),
+  };
 }

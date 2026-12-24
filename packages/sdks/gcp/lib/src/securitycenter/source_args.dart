@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Source.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_source_source_args_doc}
-class SourceArgs {
+class const SourceArgs({
   /// The description of the source (max of 1024 characters).
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The source’s display name. A source’s display name must be unique
   /// amongst its siblings, for example, two sources with the same parent
   /// can't share the same display name. The display name must start and end
   /// with a letter or digit, may contain letters, digits, spaces, hyphens,
   /// and underscores, and can be no longer than 32 characters.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The organization whose Cloud Security Command Center the Source
   /// lives in.
-  final pulumi.Input<String> organization;
-
-  /// Creates a new [SourceArgs].
-  /// [description] The description of the source (max of 1024 characters).
-  /// [displayName] The source’s display name. A source’s display name must be unique
-  /// [organization] The organization whose Cloud Security Command Center the Source
-  const SourceArgs({
-    this.description,
-    required this.displayName,
-    required this.organization,
-  });
-
+  required final pulumi.Input<String> organization,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -37,11 +29,17 @@ class SourceArgs {
     };
   }
 
-  factory SourceArgs.fromMap(Map<String, dynamic> map) {
-    return SourceArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

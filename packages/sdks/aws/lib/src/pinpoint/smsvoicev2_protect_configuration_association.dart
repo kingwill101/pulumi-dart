@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_protect_configuration_association_args.dart';
 import 'smsvoicev2_protect_configuration_association_state.dart';
 
@@ -211,10 +212,12 @@ import 'smsvoicev2_protect_configuration_association_state.dart';
 class Smsvoicev2ProtectConfigurationAssociation extends pulumi.CustomResource {
   /// Name of the configuration set.
   late final pulumi.Output<String> configurationSetName;
+
   /// ID of the protect configuration.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> protectConfigurationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   ///
   /// &gt; **Note:** A configuration set can have only one protect configuration. Creating this resource for a configuration set that already has a protect configuration replaces it.
@@ -229,11 +232,11 @@ class Smsvoicev2ProtectConfigurationAssociation extends pulumi.CustomResource {
     Smsvoicev2ProtectConfigurationAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     configurationSetName = registerOutput<String>('configurationSetName');
     protectConfigurationId = registerOutput<String>('protectConfigurationId');
     region = registerOutput<String>('region');
@@ -258,11 +261,11 @@ class Smsvoicev2ProtectConfigurationAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/smsvoicev2ProtectConfigurationAssociation:Smsvoicev2ProtectConfigurationAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configurationSetName = registerOutput<String>('configurationSetName');
     protectConfigurationId = registerOutput<String>('protectConfigurationId');
     region = registerOutput<String>('region');

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AttachedClusterError {
+class const AttachedClusterError({
   /// Human-friendly description of the error.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [AttachedClusterError].
-  /// [message] Human-friendly description of the error.
-  const AttachedClusterError({
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-    };
+    return <String, dynamic>{'message': ?message};
   }
 
-  factory AttachedClusterError.fromMap(Map<String, dynamic> map) {
-    return AttachedClusterError(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

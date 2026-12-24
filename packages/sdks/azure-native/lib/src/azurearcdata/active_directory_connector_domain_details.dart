@@ -1,18 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'active_directory_domain_controllers.dart';
 
 /// Active Directory domain details
 class ActiveDirectoryConnectorDomainDetails {
   /// null
   final pulumi.Input<ActiveDirectoryDomainControllers?>? domainControllers;
+
   /// NETBIOS name of the Active Directory domain.
   final pulumi.Input<String?>? netbiosDomainName;
+
   /// The distinguished name of the Active Directory Organizational Unit.
   final pulumi.Input<String?>? ouDistinguishedName;
+
   /// Name (uppercase) of the Active Directory domain that this AD connector will be associated with.
   final pulumi.Input<String> realm;
+
   /// The service account provisioning mode for this Active Directory connector.
   final pulumi.Input<dynamic>? serviceAccountProvisioning;
 
@@ -22,17 +27,22 @@ class ActiveDirectoryConnectorDomainDetails {
   /// [ouDistinguishedName] The distinguished name of the Active Directory Organizational Unit.
   /// [realm] Name (uppercase) of the Active Directory domain that this AD connector will be associated with.
   /// [serviceAccountProvisioning] The service account provisioning mode for this Active Directory connector.
-  ActiveDirectoryConnectorDomainDetails({
+  new({
     this.domainControllers,
     this.netbiosDomainName,
     this.ouDistinguishedName,
     required this.realm,
     pulumi.Input<dynamic>? serviceAccountProvisioning,
-  }) : serviceAccountProvisioning = serviceAccountProvisioning ?? pulumi.Input.fromValue('manual');
+  }) : serviceAccountProvisioning =
+           serviceAccountProvisioning ?? pulumi.Input.fromValue('manual');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'domainControllers': ?pulumi.Input.mapOptionalInputValue<ActiveDirectoryDomainControllers, Map<String, dynamic>>(domainControllers, (value) => value.toMap()),
+      'domainControllers':
+          ?pulumi.Input.mapOptionalInputValue<
+            ActiveDirectoryDomainControllers,
+            Map<String, dynamic>
+          >(domainControllers, (value) => value.toMap()),
       'netbiosDomainName': ?netbiosDomainName,
       'ouDistinguishedName': ?ouDistinguishedName,
       'realm': realm,
@@ -40,13 +50,25 @@ class ActiveDirectoryConnectorDomainDetails {
     };
   }
 
-  factory ActiveDirectoryConnectorDomainDetails.fromMap(Map<String, dynamic> map) {
-    return ActiveDirectoryConnectorDomainDetails(
-      domainControllers: (() { final guardedValue = map['domainControllers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ActiveDirectoryDomainControllers.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      netbiosDomainName: (() { final guardedValue = map['netbiosDomainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ouDistinguishedName: (() { final guardedValue = map['ouDistinguishedName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      realm: pulumi.Input.fromValue(map['realm'] as String),
-      serviceAccountProvisioning: (() { final guardedValue = map['serviceAccountProvisioning']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainControllers: pulumi.decodeOptionalObjectInput(
+        map['domainControllers'],
+        ActiveDirectoryDomainControllers.fromMap,
+      ),
+      netbiosDomainName: pulumi.decodeOptionalInput(
+        map['netbiosDomainName'],
+        pulumi.decodeString,
+      ),
+      ouDistinguishedName: pulumi.decodeOptionalInput(
+        map['ouDistinguishedName'],
+        pulumi.decodeString,
+      ),
+      realm: pulumi.decodeInput(map['realm'], pulumi.decodeString),
+      serviceAccountProvisioning: pulumi.decodeOptionalInput(
+        map['serviceAccountProvisioning'],
+        (value) => value,
+      ),
     );
   }
 }

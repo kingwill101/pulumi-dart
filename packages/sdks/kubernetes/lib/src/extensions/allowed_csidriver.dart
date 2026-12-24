@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AllowedCSIDriver represents a single inline CSI Driver that is allowed to be used.
-class AllowedCSIDriver {
+class const AllowedCSIDriver({
   /// Name is the registered name of the CSI driver
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AllowedCSIDriver].
-  /// [name] Name is the registered name of the CSI driver
-  const AllowedCSIDriver({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory AllowedCSIDriver.fromMap(Map<String, dynamic> map) {
-    return AllowedCSIDriver(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'appgroup_args.dart';
 import 'google_cloud_apigee_v1_attribute_response.dart';
 
@@ -6,23 +7,33 @@ import 'google_cloud_apigee_v1_attribute_response.dart';
 class Appgroup extends pulumi.CustomResource {
   /// Internal identifier that cannot be edited
   late final pulumi.Output<String> appGroupId;
+
   /// A list of attributes
-  late final pulumi.Output<List<GoogleCloudApigeeV1AttributeResponse>> attributes;
+  late final pulumi.Output<List<GoogleCloudApigeeV1AttributeResponse>>
+  attributes;
+
   /// channel identifier identifies the owner maintaing this grouping.
   late final pulumi.Output<String> channelId;
+
   /// A reference to the associated storefront/marketplace.
   late final pulumi.Output<String> channelUri;
+
   /// Created time as milliseconds since epoch.
   late final pulumi.Output<String> createdAt;
+
   /// app group name displayed in the UI
   late final pulumi.Output<String> displayName;
+
   /// Modified time as milliseconds since epoch.
   late final pulumi.Output<String> lastModifiedAt;
+
   /// Immutable. Name of the AppGroup. Characters you can use in the name are restricted to: A-Z0-9._\-$ %.
   late final pulumi.Output<String> name;
+
   /// Immutable. the org the app group is created
   late final pulumi.Output<String> organization;
   late final pulumi.Output<String> organizationId;
+
   /// Valid values are `active` or `inactive`. Note that the status of the AppGroup should be updated via UpdateAppGroupRequest by setting the action as `active` or `inactive`.
   late final pulumi.Output<String> status;
 
@@ -35,13 +46,25 @@ class Appgroup extends pulumi.CustomResource {
     AppgroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:apigee/v1:Appgroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['organizationId']).merge(options),
-        ) {
+         'google-native:apigee/v1:Appgroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['organizationId'],
+         ).merge(options),
+       ) {
     appGroupId = registerOutput<String>('appGroupId');
-    attributes = registerOutput<List<GoogleCloudApigeeV1AttributeResponse>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudApigeeV1AttributeResponse>(guardedValue, (value) => GoogleCloudApigeeV1AttributeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<GoogleCloudApigeeV1AttributeResponse>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudApigeeV1AttributeResponse.fromMap,
+        ),
+      ),
+    );
     channelId = registerOutput<String>('channelId');
     channelUri = registerOutput<String>('channelUri');
     createdAt = registerOutput<String>('createdAt');
@@ -63,13 +86,22 @@ class Appgroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     appGroupId = registerOutput<String>('appGroupId');
-    attributes = registerOutput<List<GoogleCloudApigeeV1AttributeResponse>>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudApigeeV1AttributeResponse>(guardedValue, (value) => GoogleCloudApigeeV1AttributeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<GoogleCloudApigeeV1AttributeResponse>>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudApigeeV1AttributeResponse.fromMap,
+        ),
+      ),
+    );
     channelId = registerOutput<String>('channelId');
     channelUri = registerOutput<String>('channelUri');
     createdAt = registerOutput<String>('createdAt');
     displayName = registerOutput<String>('displayName');
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     organizationId = registerOutput<String>('organizationId');
     status = registerOutput<String>('status');

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ManagementAssociation properties supported by the OperationsManagement resource provider.
-class ManagementAssociationProperties {
+class const ManagementAssociationProperties({
   /// The applicationId of the appliance for this association.
-  final pulumi.Input<String> applicationId;
-
-  /// Creates a new [ManagementAssociationProperties].
-  /// [applicationId] The applicationId of the appliance for this association.
-  const ManagementAssociationProperties({
-    required this.applicationId,
-  });
-
+  required final pulumi.Input<String> applicationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'applicationId': applicationId,
-    };
+    return <String, dynamic>{'applicationId': applicationId};
   }
 
-  factory ManagementAssociationProperties.fromMap(Map<String, dynamic> map) {
-    return ManagementAssociationProperties(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

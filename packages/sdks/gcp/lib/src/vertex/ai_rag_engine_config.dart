@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_rag_engine_config_args.dart';
 import 'ai_rag_engine_config_rag_managed_db_config.dart';
 import 'ai_rag_engine_config_state.dart';
@@ -39,14 +40,19 @@ class AiRagEngineConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The resource name of the Dataset. This value is set by Google.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Required. The config of the RagManagedDb used by RagEngine.
   /// Structure is documented below.
-  late final pulumi.Output<AiRagEngineConfigRagManagedDbConfig> ragManagedDbConfig;
+  late final pulumi.Output<AiRagEngineConfigRagManagedDbConfig>
+  ragManagedDbConfig;
+
   /// The region of the RagEngineConfig. eg us-central1
   late final pulumi.Output<String> region;
 
@@ -59,15 +65,21 @@ class AiRagEngineConfig extends pulumi.CustomResource {
     AiRagEngineConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiRagEngineConfig:AiRagEngineConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vertex/aiRagEngineConfig:AiRagEngineConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    ragManagedDbConfig = registerOutput<AiRagEngineConfigRagManagedDbConfig>('ragManagedDbConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagEngineConfigRagManagedDbConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ragManagedDbConfig = registerOutput<AiRagEngineConfigRagManagedDbConfig>(
+      'ragManagedDbConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagEngineConfigRagManagedDbConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -90,15 +102,21 @@ class AiRagEngineConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiRagEngineConfig:AiRagEngineConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiRagEngineConfig:AiRagEngineConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    ragManagedDbConfig = registerOutput<AiRagEngineConfigRagManagedDbConfig>('ragManagedDbConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagEngineConfigRagManagedDbConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ragManagedDbConfig = registerOutput<AiRagEngineConfigRagManagedDbConfig>(
+      'ragManagedDbConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagEngineConfigRagManagedDbConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -112,9 +130,15 @@ class AiRagEngineConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    ragManagedDbConfig = registerOutput<AiRagEngineConfigRagManagedDbConfig>('ragManagedDbConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiRagEngineConfigRagManagedDbConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ragManagedDbConfig = registerOutput<AiRagEngineConfigRagManagedDbConfig>(
+      'ragManagedDbConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiRagEngineConfigRagManagedDbConfig.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flexible_database_args.dart';
 import 'flexible_database_state.dart';
 
@@ -264,12 +265,16 @@ import 'flexible_database_state.dart';
 class FlexibleDatabase extends pulumi.CustomResource {
   /// Specifies the Charset for the MySQL Database, which needs [to be a valid MySQL Charset](https://dev.mysql.com/doc/refman/5.7/en/charset-charsets.html). Changing this forces a new resource to be created.
   late final pulumi.Output<String> charset;
+
   /// Specifies the Collation for the MySQL Database, which needs [to be a valid MySQL Collation](https://dev.mysql.com/doc/refman/5.7/en/charset-mysql.html). Changing this forces a new resource to be created.
   late final pulumi.Output<String> collation;
+
   /// Specifies the name of the MySQL Database, which needs [to be a valid MySQL identifier](https://dev.mysql.com/doc/refman/5.7/en/identifiers.html). Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which the MySQL Server exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies the name of the MySQL Flexible Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> serverName;
 
@@ -282,11 +287,11 @@ class FlexibleDatabase extends pulumi.CustomResource {
     FlexibleDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mysql/flexibleDatabase:FlexibleDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mysql/flexibleDatabase:FlexibleDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     charset = registerOutput<String>('charset');
     collation = registerOutput<String>('collation');
     this.name = registerOutput<String>('name');
@@ -313,11 +318,11 @@ class FlexibleDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mysql/flexibleDatabase:FlexibleDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mysql/flexibleDatabase:FlexibleDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     charset = registerOutput<String>('charset');
     collation = registerOutput<String>('collation');
     this.name = registerOutput<String>('name');
@@ -336,7 +341,7 @@ class FlexibleDatabase extends pulumi.CustomResource {
       ) {
     charset = registerOutput<String>('charset');
     collation = registerOutput<String>('collation');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serverName = registerOutput<String>('serverName');
   }

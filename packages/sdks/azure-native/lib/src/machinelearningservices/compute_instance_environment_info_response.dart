@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Environment information
-class ComputeInstanceEnvironmentInfoResponse {
+class const ComputeInstanceEnvironmentInfoResponse({
   /// name of environment.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// version of environment.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [ComputeInstanceEnvironmentInfoResponse].
-  /// [name] name of environment.
-  /// [version] version of environment.
-  const ComputeInstanceEnvironmentInfoResponse({
-    this.name,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'version': ?version,
-    };
+    return <String, dynamic>{'name': ?name, 'version': ?version};
   }
 
-  factory ComputeInstanceEnvironmentInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ComputeInstanceEnvironmentInfoResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

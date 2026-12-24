@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the mapping for SID to Environment/Applications.
-class SapLandscapeMonitorSidMappingResponse {
+class const SapLandscapeMonitorSidMappingResponse({
   /// Gets or sets the name of the grouping.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Gets or sets the list of SID's.
-  final pulumi.Input<List<String>?>? topSid;
-
-  /// Creates a new [SapLandscapeMonitorSidMappingResponse].
-  /// [name] Gets or sets the name of the grouping.
-  /// [topSid] Gets or sets the list of SID's.
-  const SapLandscapeMonitorSidMappingResponse({
-    this.name,
-    this.topSid,
-  });
-
+  final pulumi.Input<List<String>?>? topSid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'topSid': ?topSid,
-    };
+    return <String, dynamic>{'name': ?name, 'topSid': ?topSid};
   }
 
-  factory SapLandscapeMonitorSidMappingResponse.fromMap(Map<String, dynamic> map) {
-    return SapLandscapeMonitorSidMappingResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      topSid: (() { final guardedValue = map['topSid']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      topSid: pulumi.decodeOptionalInput(
+        map['topSid'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

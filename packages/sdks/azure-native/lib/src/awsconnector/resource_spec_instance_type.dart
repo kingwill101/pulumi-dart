@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The instance type that the image version runs on.
-enum ResourceSpecInstanceType implements pulumi.PulumiEnum<String> {
+enum ResourceSpecInstanceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   mlC512xlarge("ml.c5.12xlarge"),
   mlC518xlarge("ml.c5.18xlarge"),
   mlC524xlarge("ml.c5.24xlarge"),
@@ -66,16 +67,70 @@ enum ResourceSpecInstanceType implements pulumi.PulumiEnum<String> {
   mlTrn1n32xlarge("ml.trn1n.32xlarge"),
   system("system");
 
-  const ResourceSpecInstanceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceSpecInstanceType fromValue(String value) {
-    for (final item in ResourceSpecInstanceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceSpecInstanceType value: $value');
-  }
+  static ResourceSpecInstanceType fromValue(String value) => switch (value) {
+    "ml.c5.12xlarge" => .mlC512xlarge,
+    "ml.c5.18xlarge" => .mlC518xlarge,
+    "ml.c5.24xlarge" => .mlC524xlarge,
+    "ml.c5.2xlarge" => .mlC52xlarge,
+    "ml.c5.4xlarge" => .mlC54xlarge,
+    "ml.c5.9xlarge" => .mlC59xlarge,
+    "ml.c5.large" => .mlC5Large,
+    "ml.c5.xlarge" => .mlC5Xlarge,
+    "ml.g4dn.12xlarge" => .mlG4dn12xlarge,
+    "ml.g4dn.16xlarge" => .mlG4dn16xlarge,
+    "ml.g4dn.2xlarge" => .mlG4dn2xlarge,
+    "ml.g4dn.4xlarge" => .mlG4dn4xlarge,
+    "ml.g4dn.8xlarge" => .mlG4dn8xlarge,
+    "ml.g4dn.xlarge" => .mlG4dnXlarge,
+    "ml.g5.12xlarge" => .mlG512xlarge,
+    "ml.g5.16xlarge" => .mlG516xlarge,
+    "ml.g5.24xlarge" => .mlG524xlarge,
+    "ml.g5.2xlarge" => .mlG52xlarge,
+    "ml.g5.48xlarge" => .mlG548xlarge,
+    "ml.g5.4xlarge" => .mlG54xlarge,
+    "ml.g5.8xlarge" => .mlG58xlarge,
+    "ml.g5.xlarge" => .mlG5Xlarge,
+    "ml.geospatial.interactive" => .mlGeospatialInteractive,
+    "ml.m5.12xlarge" => .mlM512xlarge,
+    "ml.m5.16xlarge" => .mlM516xlarge,
+    "ml.m5.24xlarge" => .mlM524xlarge,
+    "ml.m5.2xlarge" => .mlM52xlarge,
+    "ml.m5.4xlarge" => .mlM54xlarge,
+    "ml.m5.8xlarge" => .mlM58xlarge,
+    "ml.m5.large" => .mlM5Large,
+    "ml.m5.xlarge" => .mlM5Xlarge,
+    "ml.m5d.12xlarge" => .mlM5d12xlarge,
+    "ml.m5d.16xlarge" => .mlM5d16xlarge,
+    "ml.m5d.24xlarge" => .mlM5d24xlarge,
+    "ml.m5d.2xlarge" => .mlM5d2xlarge,
+    "ml.m5d.4xlarge" => .mlM5d4xlarge,
+    "ml.m5d.8xlarge" => .mlM5d8xlarge,
+    "ml.m5d.large" => .mlM5dLarge,
+    "ml.m5d.xlarge" => .mlM5dXlarge,
+    "ml.p3.16xlarge" => .mlP316xlarge,
+    "ml.p3.2xlarge" => .mlP32xlarge,
+    "ml.p3.8xlarge" => .mlP38xlarge,
+    "ml.p3dn.24xlarge" => .mlP3dn24xlarge,
+    "ml.p4d.24xlarge" => .mlP4d24xlarge,
+    "ml.p4de.24xlarge" => .mlP4de24xlarge,
+    "ml.r5.12xlarge" => .mlR512xlarge,
+    "ml.r5.16xlarge" => .mlR516xlarge,
+    "ml.r5.24xlarge" => .mlR524xlarge,
+    "ml.r5.2xlarge" => .mlR52xlarge,
+    "ml.r5.4xlarge" => .mlR54xlarge,
+    "ml.r5.8xlarge" => .mlR58xlarge,
+    "ml.r5.large" => .mlR5Large,
+    "ml.r5.xlarge" => .mlR5Xlarge,
+    "ml.t3.2xlarge" => .mlT32xlarge,
+    "ml.t3.large" => .mlT3Large,
+    "ml.t3.medium" => .mlT3Medium,
+    "ml.t3.micro" => .mlT3Micro,
+    "ml.t3.small" => .mlT3Small,
+    "ml.t3.xlarge" => .mlT3Xlarge,
+    "ml.trn1.2xlarge" => .mlTrn12xlarge,
+    "ml.trn1.32xlarge" => .mlTrn132xlarge,
+    "ml.trn1n.32xlarge" => .mlTrn1n32xlarge,
+    "system" => .system,
+    _ => throw ArgumentError('Unknown ResourceSpecInstanceType value: $value'),
+  };
 }

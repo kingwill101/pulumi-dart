@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertRuleAnomalyDuplicateRequiredDataConnector {
+class const AlertRuleAnomalyDuplicateRequiredDataConnector({
   /// The ID of the required Data Connector.
-  final pulumi.Input<String?>? connectorId;
+  final pulumi.Input<String?>? connectorId,
+
   /// A list of data types of the required Data Connector.
-  final pulumi.Input<List<String>?>? dataTypes;
-
-  /// Creates a new [AlertRuleAnomalyDuplicateRequiredDataConnector].
-  /// [connectorId] The ID of the required Data Connector.
-  /// [dataTypes] A list of data types of the required Data Connector.
-  const AlertRuleAnomalyDuplicateRequiredDataConnector({
-    this.connectorId,
-    this.dataTypes,
-  });
-
+  final pulumi.Input<List<String>?>? dataTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorId': ?connectorId,
@@ -23,10 +16,16 @@ class AlertRuleAnomalyDuplicateRequiredDataConnector {
     };
   }
 
-  factory AlertRuleAnomalyDuplicateRequiredDataConnector.fromMap(Map<String, dynamic> map) {
-    return AlertRuleAnomalyDuplicateRequiredDataConnector(
-      connectorId: (() { final guardedValue = map['connectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataTypes: (() { final guardedValue = map['dataTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorId: pulumi.decodeOptionalInput(
+        map['connectorId'],
+        pulumi.decodeString,
+      ),
+      dataTypes: pulumi.decodeOptionalInput(
+        map['dataTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

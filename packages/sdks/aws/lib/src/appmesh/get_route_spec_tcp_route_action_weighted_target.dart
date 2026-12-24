@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRouteSpecTcpRouteActionWeightedTarget {
-  final pulumi.Input<int> port;
-  final pulumi.Input<String> virtualNode;
-  final pulumi.Input<int> weight;
-
-  /// Creates a new [GetRouteSpecTcpRouteActionWeightedTarget].
-  /// [port] Required.
-  /// [virtualNode] Required.
-  /// [weight] Required.
-  const GetRouteSpecTcpRouteActionWeightedTarget({
-    required this.port,
-    required this.virtualNode,
-    required this.weight,
-  });
-
+class const GetRouteSpecTcpRouteActionWeightedTarget({
+  required final pulumi.Input<int> port,
+  required final pulumi.Input<String> virtualNode,
+  required final pulumi.Input<int> weight,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'port': port,
@@ -25,11 +15,11 @@ class GetRouteSpecTcpRouteActionWeightedTarget {
     };
   }
 
-  factory GetRouteSpecTcpRouteActionWeightedTarget.fromMap(Map<String, dynamic> map) {
-    return GetRouteSpecTcpRouteActionWeightedTarget(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      virtualNode: pulumi.Input.fromValue(map['virtualNode'] as String),
-      weight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      virtualNode: pulumi.decodeInput(map['virtualNode'], pulumi.decodeString),
+      weight: pulumi.decodeInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'workload_network_dns_service_args.dart';
 
@@ -203,26 +204,37 @@ import 'workload_network_dns_service_args.dart';
 class WorkloadNetworkDnsService extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Default DNS zone of the DNS Service.
   late final pulumi.Output<String?> defaultDnsZone;
+
   /// Display name of the DNS Service.
   late final pulumi.Output<String?> displayName;
+
   /// DNS service IP of the DNS Service.
   late final pulumi.Output<String?> dnsServiceIp;
+
   /// FQDN zones of the DNS Service.
   late final pulumi.Output<List<String>?> fqdnZones;
+
   /// DNS Service log level.
   late final pulumi.Output<String?> logLevel;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state
   late final pulumi.Output<String> provisioningState;
+
   /// NSX revision number.
   late final pulumi.Output<double?> revision;
+
   /// DNS Service status.
   late final pulumi.Output<String> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -235,22 +247,32 @@ class WorkloadNetworkDnsService extends pulumi.CustomResource {
     WorkloadNetworkDnsServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:avs:WorkloadNetworkDnsService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:avs:WorkloadNetworkDnsService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultDnsZone = registerOutput<String?>('defaultDnsZone');
     displayName = registerOutput<String?>('displayName');
     dnsServiceIp = registerOutput<String?>('dnsServiceIp');
-    fqdnZones = registerOutput<List<String>?>('fqdnZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdnZones = registerOutput<List<String>?>(
+      'fqdnZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logLevel = registerOutput<String?>('logLevel');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     revision = registerOutput<double?>('revision');
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -267,13 +289,23 @@ class WorkloadNetworkDnsService extends pulumi.CustomResource {
     defaultDnsZone = registerOutput<String?>('defaultDnsZone');
     displayName = registerOutput<String?>('displayName');
     dnsServiceIp = registerOutput<String?>('dnsServiceIp');
-    fqdnZones = registerOutput<List<String>?>('fqdnZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdnZones = registerOutput<List<String>?>(
+      'fqdnZones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     logLevel = registerOutput<String?>('logLevel');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     revision = registerOutput<double?>('revision');
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

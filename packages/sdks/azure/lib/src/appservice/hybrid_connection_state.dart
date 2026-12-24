@@ -3,55 +3,38 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering HybridConnection resources.
-class HybridConnectionState {
+class const HybridConnectionState({
   /// Specifies the name of the App Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? appServiceName;
+  final pulumi.Input<String?>? appServiceName,
+
   /// The hostname of the endpoint.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// The name of the Relay Namespace.
-  final pulumi.Input<String?>? namespaceName;
+  final pulumi.Input<String?>? namespaceName,
+
   /// The port of the endpoint.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// The ID of the Service Bus Relay. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? relayId;
-  final pulumi.Input<String?>? relayName;
+  final pulumi.Input<String?>? relayId,
+  final pulumi.Input<String?>? relayName,
+
   /// The name of the resource group in which to create the App Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// The name of the Service Bus key which has Send permissions. Defaults to `RootManageSharedAccessKey`.
-  final pulumi.Input<String?>? sendKeyName;
+  final pulumi.Input<String?>? sendKeyName,
+
   /// The value of the Service Bus Primary Access key.
-  final pulumi.Input<String?>? sendKeyValue;
+  final pulumi.Input<String?>? sendKeyValue,
+
   /// The name of the Service Bus namespace.
-  final pulumi.Input<String?>? serviceBusNamespace;
+  final pulumi.Input<String?>? serviceBusNamespace,
+
   /// The suffix for the service bus endpoint.
-  final pulumi.Input<String?>? serviceBusSuffix;
-
-  /// Creates a new [HybridConnectionState].
-  /// [appServiceName] Specifies the name of the App Service. Changing this forces a new resource to be created.
-  /// [hostname] The hostname of the endpoint.
-  /// [namespaceName] The name of the Relay Namespace.
-  /// [port] The port of the endpoint.
-  /// [relayId] The ID of the Service Bus Relay. Changing this forces a new resource to be created.
-  /// [relayName] Optional.
-  /// [resourceGroupName] The name of the resource group in which to create the App Service. Changing this forces a new resource to be created.
-  /// [sendKeyName] The name of the Service Bus key which has Send permissions. Defaults to `RootManageSharedAccessKey`.
-  /// [sendKeyValue] The value of the Service Bus Primary Access key.
-  /// [serviceBusNamespace] The name of the Service Bus namespace.
-  /// [serviceBusSuffix] The suffix for the service bus endpoint.
-  const HybridConnectionState({
-    this.appServiceName,
-    this.hostname,
-    this.namespaceName,
-    this.port,
-    this.relayId,
-    this.relayName,
-    this.resourceGroupName,
-    this.sendKeyName,
-    this.sendKeyValue,
-    this.serviceBusNamespace,
-    this.serviceBusSuffix,
-  });
-
+  final pulumi.Input<String?>? serviceBusSuffix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appServiceName': ?appServiceName,
@@ -68,19 +51,46 @@ class HybridConnectionState {
     };
   }
 
-  factory HybridConnectionState.fromMap(Map<String, dynamic> map) {
-    return HybridConnectionState(
-      appServiceName: (() { final guardedValue = map['appServiceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: (() { final guardedValue = map['namespaceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      relayId: (() { final guardedValue = map['relayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relayName: (() { final guardedValue = map['relayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sendKeyName: (() { final guardedValue = map['sendKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sendKeyValue: (() { final guardedValue = map['sendKeyValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusNamespace: (() { final guardedValue = map['serviceBusNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusSuffix: (() { final guardedValue = map['serviceBusSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appServiceName: pulumi.decodeOptionalInput(
+        map['appServiceName'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeOptionalInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      relayId: pulumi.decodeOptionalInput(map['relayId'], pulumi.decodeString),
+      relayName: pulumi.decodeOptionalInput(
+        map['relayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sendKeyName: pulumi.decodeOptionalInput(
+        map['sendKeyName'],
+        pulumi.decodeString,
+      ),
+      sendKeyValue: pulumi.decodeOptionalInput(
+        map['sendKeyValue'],
+        pulumi.decodeString,
+      ),
+      serviceBusNamespace: pulumi.decodeOptionalInput(
+        map['serviceBusNamespace'],
+        pulumi.decodeString,
+      ),
+      serviceBusSuffix: pulumi.decodeOptionalInput(
+        map['serviceBusSuffix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

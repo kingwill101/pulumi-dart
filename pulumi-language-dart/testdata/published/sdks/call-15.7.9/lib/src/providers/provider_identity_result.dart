@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by Provider.identity.
-class ProviderIdentityResult {
-  final String result;
-
-  /// Creates a new [ProviderIdentityResult].
-  /// [result] Required.
-  const ProviderIdentityResult({
-    required this.result,
-  });
-
+class const ProviderIdentityResult({
+  required final String result,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'result': result,
     };
   }
 
-  factory ProviderIdentityResult.fromMap(Map<String, dynamic> map) {
-    return ProviderIdentityResult(
-      result: map['result'] as String,
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      result: pulumi.decodeString(map['result']),
     );
   }
 }

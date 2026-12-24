@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Sku name
-enum AzureDiskSkuName implements pulumi.PulumiEnum<String> {
+enum AzureDiskSkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   premiumLRS("Premium_LRS"),
   standardLRS("Standard_LRS"),
   standardSSDLRS("StandardSSD_LRS"),
@@ -10,16 +11,14 @@ enum AzureDiskSkuName implements pulumi.PulumiEnum<String> {
   premiumV2LRS("PremiumV2_LRS"),
   standardSSDZRS("StandardSSD_ZRS");
 
-  const AzureDiskSkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureDiskSkuName fromValue(String value) {
-    for (final item in AzureDiskSkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureDiskSkuName value: $value');
-  }
+  static AzureDiskSkuName fromValue(String value) => switch (value) {
+    "Premium_LRS" => .premiumLRS,
+    "Standard_LRS" => .standardLRS,
+    "StandardSSD_LRS" => .standardSSDLRS,
+    "UltraSSD_LRS" => .ultraSSDLRS,
+    "Premium_ZRS" => .premiumZRS,
+    "PremiumV2_LRS" => .premiumV2LRS,
+    "StandardSSD_ZRS" => .standardSSDZRS,
+    _ => throw ArgumentError('Unknown AzureDiskSkuName value: $value'),
+  };
 }

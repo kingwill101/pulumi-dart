@@ -3,21 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes where the config file that kicked off the build came from. This is effectively a pointer to the source where buildConfig came from.
-class GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource {
-  final pulumi.Input<Map<String, String>?>? digest;
-  final pulumi.Input<String?>? entryPoint;
-  final pulumi.Input<String?>? uri;
-
-  /// Creates a new [GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource].
-  /// [digest] Optional.
-  /// [entryPoint] Optional.
-  /// [uri] Optional.
-  const GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource({
-    this.digest,
-    this.entryPoint,
-    this.uri,
-  });
-
+class const GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource({
+  final pulumi.Input<Map<String, String>?>? digest,
+  final pulumi.Input<String?>? entryPoint,
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'digest': ?digest,
@@ -26,11 +16,17 @@ class GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource {
     };
   }
 
-  factory GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource.fromMap(Map<String, dynamic> map) {
-    return GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource(
-      digest: (() { final guardedValue = map['digest']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      entryPoint: (() { final guardedValue = map['entryPoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      digest: pulumi.decodeOptionalInput(
+        map['digest'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      entryPoint: pulumi.decodeOptionalInput(
+        map['entryPoint'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceTemplateConfidentialInstanceConfig {
+class const InstanceTemplateConfidentialInstanceConfig({
   /// Defines the confidential computing technology the instance uses. SEV is an AMD feature. TDX is an Intel feature. One of the following values is required: `SEV`, `SEV_SNP`, `TDX`. `onHostMaintenance` can be set to MIGRATE if `confidentialInstanceType` is set to `SEV` and `minCpuPlatform` is set to `"AMD Milan"` or `"AMD Genoa"`. Otherwise, `onHostMaintenance` has to be set to TERMINATE or this will fail to create the VM. If `SEV_SNP`, currently `minCpuPlatform` has to be set to `"AMD Milan"` or this will fail to create the VM.
-  final pulumi.Input<String?>? confidentialInstanceType;
+  final pulumi.Input<String?>? confidentialInstanceType,
+
   /// Defines whether the instance should have confidential compute enabled with AMD SEV. If enabled, `onHostMaintenance` can be set to MIGRATE if `minCpuPlatform` is set to `"AMD Milan"` or `"AMD Genoa"`. Otherwise, `onHostMaintenance` has to be set to TERMINATE or this will fail to create the VM.
-  final pulumi.Input<bool?>? enableConfidentialCompute;
-
-  /// Creates a new [InstanceTemplateConfidentialInstanceConfig].
-  /// [confidentialInstanceType] Defines the confidential computing technology the instance uses. SEV is an AMD feature. TDX is an Intel feature. One of the following values is required: `SEV`, `SEV_SNP`, `TDX`. `onHostMaintenance` can be set to MIGRATE if `confidentialInstanceType` is set to `SEV` and `minCpuPlatform` is set to `"AMD Milan"` or `"AMD Genoa"`. Otherwise, `onHostMaintenance` has to be set to TERMINATE or this will fail to create the VM. If `SEV_SNP`, currently `minCpuPlatform` has to be set to `"AMD Milan"` or this will fail to create the VM.
-  /// [enableConfidentialCompute] Defines whether the instance should have confidential compute enabled with AMD SEV. If enabled, `onHostMaintenance` can be set to MIGRATE if `minCpuPlatform` is set to `"AMD Milan"` or `"AMD Genoa"`. Otherwise, `onHostMaintenance` has to be set to TERMINATE or this will fail to create the VM.
-  const InstanceTemplateConfidentialInstanceConfig({
-    this.confidentialInstanceType,
-    this.enableConfidentialCompute,
-  });
-
+  final pulumi.Input<bool?>? enableConfidentialCompute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidentialInstanceType': ?confidentialInstanceType,
@@ -23,10 +16,16 @@ class InstanceTemplateConfidentialInstanceConfig {
     };
   }
 
-  factory InstanceTemplateConfidentialInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return InstanceTemplateConfidentialInstanceConfig(
-      confidentialInstanceType: (() { final guardedValue = map['confidentialInstanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableConfidentialCompute: (() { final guardedValue = map['enableConfidentialCompute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidentialInstanceType: pulumi.decodeOptionalInput(
+        map['confidentialInstanceType'],
+        pulumi.decodeString,
+      ),
+      enableConfidentialCompute: pulumi.decodeOptionalInput(
+        map['enableConfidentialCompute'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

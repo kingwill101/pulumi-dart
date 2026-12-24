@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Partner region information for the failover group.
-class PartnerRegionInfoResponse {
+class const PartnerRegionInfoResponse({
   /// Geo location of the partner managed instances.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Replication role of the partner managed instances.
-  final pulumi.Input<String> replicationRole;
-
-  /// Creates a new [PartnerRegionInfoResponse].
-  /// [location] Geo location of the partner managed instances.
-  /// [replicationRole] Replication role of the partner managed instances.
-  const PartnerRegionInfoResponse({
-    this.location,
-    required this.replicationRole,
-  });
-
+  required final pulumi.Input<String> replicationRole,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -24,10 +17,16 @@ class PartnerRegionInfoResponse {
     };
   }
 
-  factory PartnerRegionInfoResponse.fromMap(Map<String, dynamic> map) {
-    return PartnerRegionInfoResponse(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationRole: pulumi.Input.fromValue(map['replicationRole'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      replicationRole: pulumi.decodeInput(
+        map['replicationRole'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

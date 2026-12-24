@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Application Insights key
-class ApplicationInsightsResponse {
+class const ApplicationInsightsResponse({
   /// Resource id for Application Insights
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Application Insights key
-  final pulumi.Input<String?>? key;
-
-  /// Creates a new [ApplicationInsightsResponse].
-  /// [id] Resource id for Application Insights
-  /// [key] Application Insights key
-  const ApplicationInsightsResponse({
-    this.id,
-    this.key,
-  });
-
+  final pulumi.Input<String?>? key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'key': ?key,
-    };
+    return <String, dynamic>{'id': ?id, 'key': ?key};
   }
 
-  factory ApplicationInsightsResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationInsightsResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
     );
   }
 }

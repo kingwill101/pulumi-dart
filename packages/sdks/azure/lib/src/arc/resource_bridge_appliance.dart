@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_bridge_appliance_args.dart';
 import 'resource_bridge_appliance_identity.dart';
 import 'resource_bridge_appliance_state.dart';
@@ -238,18 +239,25 @@ import 'resource_bridge_appliance_state.dart';
 class ResourceBridgeAppliance extends pulumi.CustomResource {
   /// Specifies a supported Fabric/Infrastructure for this Arc Resource Bridge Appliance. The possible value is `AKSEdge`.
   late final pulumi.Output<String> distro;
+
   /// An `identity` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<ResourceBridgeApplianceIdentity> identity;
+
   /// The infrastructure provider about the connected Arc Resource Bridge Appliance. Possible values are `HCI`,`SCVMM` and `VMWare`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> infrastructureProvider;
+
   /// The Azure Region where the Arc Resource Bridge Appliance should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The Name which should be used for this Arc Resource Bridge Appliance. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The `publicKeyBase64` is an RSA public key in PKCS1 format encoded in base64. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> publicKeyBase64;
+
   /// Specifies the resource group where the Arc Resource Bridge Appliance exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Arc Resource Bridge Appliance.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -262,19 +270,31 @@ class ResourceBridgeAppliance extends pulumi.CustomResource {
     ResourceBridgeApplianceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:arc/resourceBridgeAppliance:ResourceBridgeAppliance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:arc/resourceBridgeAppliance:ResourceBridgeAppliance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     distro = registerOutput<String>('distro');
-    identity = registerOutput<ResourceBridgeApplianceIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceBridgeApplianceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ResourceBridgeApplianceIdentity>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceBridgeApplianceIdentity.fromMap,
+      ),
+    );
     infrastructureProvider = registerOutput<String>('infrastructureProvider');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     publicKeyBase64 = registerOutput<String?>('publicKeyBase64');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ResourceBridgeAppliance] resource's state with the given [name] and [id].
@@ -296,19 +316,31 @@ class ResourceBridgeAppliance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:arc/resourceBridgeAppliance:ResourceBridgeAppliance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:arc/resourceBridgeAppliance:ResourceBridgeAppliance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     distro = registerOutput<String>('distro');
-    identity = registerOutput<ResourceBridgeApplianceIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceBridgeApplianceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ResourceBridgeApplianceIdentity>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceBridgeApplianceIdentity.fromMap,
+      ),
+    );
     infrastructureProvider = registerOutput<String>('infrastructureProvider');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     publicKeyBase64 = registerOutput<String?>('publicKeyBase64');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceBridgeAppliance] resource.
@@ -321,12 +353,24 @@ class ResourceBridgeAppliance extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     distro = registerOutput<String>('distro');
-    identity = registerOutput<ResourceBridgeApplianceIdentity>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceBridgeApplianceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ResourceBridgeApplianceIdentity>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ResourceBridgeApplianceIdentity.fromMap,
+      ),
+    );
     infrastructureProvider = registerOutput<String>('infrastructureProvider');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     publicKeyBase64 = registerOutput<String?>('publicKeyBase64');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

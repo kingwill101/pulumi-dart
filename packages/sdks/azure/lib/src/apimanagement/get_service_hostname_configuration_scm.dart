@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceHostnameConfigurationScm {
+class const GetServiceHostnameConfigurationScm({
   /// The Hostname used for the SCM URL.
-  final pulumi.Input<String> hostName;
+  required final pulumi.Input<String> hostName,
+
   /// The ID of the Key Vault Secret which contains the SSL Certificate.
-  final pulumi.Input<String> keyVaultCertificateId;
-  final pulumi.Input<String> keyVaultId;
+  required final pulumi.Input<String> keyVaultCertificateId,
+  required final pulumi.Input<String> keyVaultId,
+
   /// Is Client Certificate Negotiation enabled?
-  final pulumi.Input<bool> negotiateClientCertificate;
-
-  /// Creates a new [GetServiceHostnameConfigurationScm].
-  /// [hostName] The Hostname used for the SCM URL.
-  /// [keyVaultCertificateId] The ID of the Key Vault Secret which contains the SSL Certificate.
-  /// [keyVaultId] Required.
-  /// [negotiateClientCertificate] Is Client Certificate Negotiation enabled?
-  const GetServiceHostnameConfigurationScm({
-    required this.hostName,
-    required this.keyVaultCertificateId,
-    required this.keyVaultId,
-    required this.negotiateClientCertificate,
-  });
-
+  required final pulumi.Input<bool> negotiateClientCertificate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostName': hostName,
@@ -32,12 +22,18 @@ class GetServiceHostnameConfigurationScm {
     };
   }
 
-  factory GetServiceHostnameConfigurationScm.fromMap(Map<String, dynamic> map) {
-    return GetServiceHostnameConfigurationScm(
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      keyVaultCertificateId: pulumi.Input.fromValue(map['keyVaultCertificateId'] as String),
-      keyVaultId: pulumi.Input.fromValue(map['keyVaultId'] as String),
-      negotiateClientCertificate: pulumi.Input.fromValue(map['negotiateClientCertificate'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      keyVaultCertificateId: pulumi.decodeInput(
+        map['keyVaultCertificateId'],
+        pulumi.decodeString,
+      ),
+      keyVaultId: pulumi.decodeInput(map['keyVaultId'], pulumi.decodeString),
+      negotiateClientCertificate: pulumi.decodeInput(
+        map['negotiateClientCertificate'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

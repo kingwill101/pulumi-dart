@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowAccessControlContent {
+class const WorkflowAccessControlContent({
   /// A list of the allowed caller IP address ranges.
-  final pulumi.Input<List<String>> allowedCallerIpAddressRanges;
-
-  /// Creates a new [WorkflowAccessControlContent].
-  /// [allowedCallerIpAddressRanges] A list of the allowed caller IP address ranges.
-  const WorkflowAccessControlContent({
-    required this.allowedCallerIpAddressRanges,
-  });
-
+  required final pulumi.Input<List<String>> allowedCallerIpAddressRanges,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedCallerIpAddressRanges': allowedCallerIpAddressRanges,
     };
   }
 
-  factory WorkflowAccessControlContent.fromMap(Map<String, dynamic> map) {
-    return WorkflowAccessControlContent(
-      allowedCallerIpAddressRanges: pulumi.Input.fromValue((map['allowedCallerIpAddressRanges'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedCallerIpAddressRanges: pulumi.decodeInput(
+        map['allowedCallerIpAddressRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

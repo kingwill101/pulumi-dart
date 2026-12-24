@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualMachineTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_virtual_machine_template_args_doc}
-class GetVirtualMachineTemplateArgs {
+class const GetVirtualMachineTemplateArgs({
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the virtual machine template resource.
-  final pulumi.Input<String> virtualMachineTemplateName;
-
-  /// Creates a new [GetVirtualMachineTemplateArgs].
-  /// [resourceGroupName] The Resource Group Name.
-  /// [virtualMachineTemplateName] Name of the virtual machine template resource.
-  const GetVirtualMachineTemplateArgs({
-    required this.resourceGroupName,
-    required this.virtualMachineTemplateName,
-  });
-
+  required final pulumi.Input<String> virtualMachineTemplateName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualMachineTemplateArgs {
     };
   }
 
-  factory GetVirtualMachineTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineTemplateArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualMachineTemplateName: pulumi.Input.fromValue(map['virtualMachineTemplateName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualMachineTemplateName: pulumi.decodeInput(
+        map['virtualMachineTemplateName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

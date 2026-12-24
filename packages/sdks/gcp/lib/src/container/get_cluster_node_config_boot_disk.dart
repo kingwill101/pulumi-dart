@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigBootDisk {
+class const GetClusterNodeConfigBootDisk({
   /// Type of the disk attached to each node. Such as pd-standard, pd-balanced or pd-ssd
-  final pulumi.Input<String> diskType;
+  required final pulumi.Input<String> diskType,
+
   /// Configured IOPs provisioning. Only valid with disk type hyperdisk-balanced.
-  final pulumi.Input<int> provisionedIops;
+  required final pulumi.Input<int> provisionedIops,
+
   /// Configured throughput provisioning. Only valid with disk type hyperdisk-balanced.
-  final pulumi.Input<int> provisionedThroughput;
+  required final pulumi.Input<int> provisionedThroughput,
+
   /// Size of the disk attached to each node, specified in GB. The smallest allowed disk size is 10GB.
-  final pulumi.Input<int> sizeGb;
-
-  /// Creates a new [GetClusterNodeConfigBootDisk].
-  /// [diskType] Type of the disk attached to each node. Such as pd-standard, pd-balanced or pd-ssd
-  /// [provisionedIops] Configured IOPs provisioning. Only valid with disk type hyperdisk-balanced.
-  /// [provisionedThroughput] Configured throughput provisioning. Only valid with disk type hyperdisk-balanced.
-  /// [sizeGb] Size of the disk attached to each node, specified in GB. The smallest allowed disk size is 10GB.
-  const GetClusterNodeConfigBootDisk({
-    required this.diskType,
-    required this.provisionedIops,
-    required this.provisionedThroughput,
-    required this.sizeGb,
-  });
-
+  required final pulumi.Input<int> sizeGb,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskType': diskType,
@@ -33,12 +24,18 @@ class GetClusterNodeConfigBootDisk {
     };
   }
 
-  factory GetClusterNodeConfigBootDisk.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigBootDisk(
-      diskType: pulumi.Input.fromValue(map['diskType'] as String),
-      provisionedIops: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['provisionedIops'])),
-      provisionedThroughput: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['provisionedThroughput'])),
-      sizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sizeGb'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskType: pulumi.decodeInput(map['diskType'], pulumi.decodeString),
+      provisionedIops: pulumi.decodeInput(
+        map['provisionedIops'],
+        pulumi.decodeInt,
+      ),
+      provisionedThroughput: pulumi.decodeInput(
+        map['provisionedThroughput'],
+        pulumi.decodeInt,
+      ),
+      sizeGb: pulumi.decodeInput(map['sizeGb'], pulumi.decodeInt),
     );
   }
 }

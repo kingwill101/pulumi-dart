@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IamPolicyAssignmentIdentities {
+class const IamPolicyAssignmentIdentities({
   /// Array of QuickSight group names to assign the policy to.
-  final pulumi.Input<List<String>?>? groups;
+  final pulumi.Input<List<String>?>? groups,
+
   /// Array of QuickSight user names to assign the policy to.
-  final pulumi.Input<List<String>?>? users;
-
-  /// Creates a new [IamPolicyAssignmentIdentities].
-  /// [groups] Array of QuickSight group names to assign the policy to.
-  /// [users] Array of QuickSight user names to assign the policy to.
-  const IamPolicyAssignmentIdentities({
-    this.groups,
-    this.users,
-  });
-
+  final pulumi.Input<List<String>?>? users,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groups': ?groups,
-      'users': ?users,
-    };
+    return <String, dynamic>{'groups': ?groups, 'users': ?users};
   }
 
-  factory IamPolicyAssignmentIdentities.fromMap(Map<String, dynamic> map) {
-    return IamPolicyAssignmentIdentities(
-      groups: (() { final guardedValue = map['groups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      users: (() { final guardedValue = map['users']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groups: pulumi.decodeOptionalInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      users: pulumi.decodeOptionalInput(
+        map['users'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

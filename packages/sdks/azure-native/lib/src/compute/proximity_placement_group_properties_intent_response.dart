@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the user intent of the proximity placement group.
-class ProximityPlacementGroupPropertiesIntentResponse {
+class const ProximityPlacementGroupPropertiesIntentResponse({
   /// Specifies possible sizes of virtual machines that can be created in the proximity placement group.
-  final pulumi.Input<List<String>?>? vmSizes;
-
-  /// Creates a new [ProximityPlacementGroupPropertiesIntentResponse].
-  /// [vmSizes] Specifies possible sizes of virtual machines that can be created in the proximity placement group.
-  const ProximityPlacementGroupPropertiesIntentResponse({
-    this.vmSizes,
-  });
-
+  final pulumi.Input<List<String>?>? vmSizes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vmSizes': ?vmSizes,
-    };
+    return <String, dynamic>{'vmSizes': ?vmSizes};
   }
 
-  factory ProximityPlacementGroupPropertiesIntentResponse.fromMap(Map<String, dynamic> map) {
-    return ProximityPlacementGroupPropertiesIntentResponse(
-      vmSizes: (() { final guardedValue = map['vmSizes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vmSizes: pulumi.decodeOptionalInput(
+        map['vmSizes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_private_endpoint_connection_args.dart';
 import 'get_private_endpoint_connection_result.dart';
 import 'get_service_args.dart';
@@ -30,15 +31,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:search:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:search:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the search service with the given name in the given resource group.
@@ -65,11 +69,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:search:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:search:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Gets the details of the shared private link resource managed by the search service in the given resource group.
@@ -92,15 +98,18 @@ Future<GetSharedPrivateLinkResourceResult> getSharedPrivateLinkResource(
   return GetSharedPrivateLinkResourceResult.fromMap(result);
 }
 
-pulumi.Output<GetSharedPrivateLinkResourceResult> getSharedPrivateLinkResourceOutput(
+pulumi.Output<GetSharedPrivateLinkResourceResult>
+getSharedPrivateLinkResourceOutput(
   GetSharedPrivateLinkResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:search:getSharedPrivateLinkResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedPrivateLinkResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:search:getSharedPrivateLinkResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedPrivateLinkResourceResult.fromMap);
 }
 
 /// Gets the primary and secondary admin API keys for the specified Azure AI Search service.
@@ -127,11 +136,13 @@ pulumi.Output<ListAdminKeyResult> listAdminKeyOutput(
   ListAdminKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:search:listAdminKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListAdminKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:search:listAdminKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListAdminKeyResult.fromMap);
 }
 
 /// Returns the list of query API keys for the given Azure AI Search service.
@@ -154,13 +165,16 @@ Future<ListQueryKeyBySearchServiceResult> listQueryKeyBySearchService(
   return ListQueryKeyBySearchServiceResult.fromMap(result);
 }
 
-pulumi.Output<ListQueryKeyBySearchServiceResult> listQueryKeyBySearchServiceOutput(
+pulumi.Output<ListQueryKeyBySearchServiceResult>
+listQueryKeyBySearchServiceOutput(
   ListQueryKeyBySearchServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:search:listQueryKeyBySearchService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListQueryKeyBySearchServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:search:listQueryKeyBySearchService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListQueryKeyBySearchServiceResult.fromMap);
 }

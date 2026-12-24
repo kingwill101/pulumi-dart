@@ -1,43 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stage_spec_response.dart';
 
 /// Workflow Version Properties
-class WorkflowVersionV2PropertiesResponse {
+class const WorkflowVersionV2PropertiesResponse({
   /// Resolved configuration values
-  final pulumi.Input<String> configuration;
+  required final pulumi.Input<String> configuration,
+
   /// Provisioning state of resource
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Review id of resolved config for this workflow version
-  final pulumi.Input<String> reviewId;
+  required final pulumi.Input<String> reviewId,
+
   /// Revision number of resolved config for this workflow version
-  final pulumi.Input<int> revision;
+  required final pulumi.Input<int> revision,
+
   /// Execution specification
-  final pulumi.Input<dynamic>? specification;
+  final pulumi.Input<dynamic>? specification,
+
   /// A list of stage specs
-  final pulumi.Input<List<StageSpecResponse>> stageSpec;
+  required final pulumi.Input<List<StageSpecResponse>> stageSpec,
+
   /// State of workflow version
-  final pulumi.Input<String> state;
-
-  /// Creates a new [WorkflowVersionV2PropertiesResponse].
-  /// [configuration] Resolved configuration values
-  /// [provisioningState] Provisioning state of resource
-  /// [reviewId] Review id of resolved config for this workflow version
-  /// [revision] Revision number of resolved config for this workflow version
-  /// [specification] Execution specification
-  /// [stageSpec] A list of stage specs
-  /// [state] State of workflow version
-  const WorkflowVersionV2PropertiesResponse({
-    required this.configuration,
-    required this.provisioningState,
-    required this.reviewId,
-    required this.revision,
-    this.specification,
-    required this.stageSpec,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configuration': configuration,
@@ -45,20 +34,43 @@ class WorkflowVersionV2PropertiesResponse {
       'reviewId': reviewId,
       'revision': revision,
       'specification': ?specification,
-      'stageSpec': pulumi.Input.mapInputValue<List<StageSpecResponse>, List<Map<String, dynamic>>>(stageSpec, (value) => pulumi.Input.encodeList<StageSpecResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'stageSpec':
+          pulumi.Input.mapInputValue<
+            List<StageSpecResponse>,
+            List<Map<String, dynamic>>
+          >(
+            stageSpec,
+            (value) =>
+                pulumi.Input.encodeList<
+                  StageSpecResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'state': state,
     };
   }
 
-  factory WorkflowVersionV2PropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return WorkflowVersionV2PropertiesResponse(
-      configuration: pulumi.Input.fromValue(map['configuration'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      reviewId: pulumi.Input.fromValue(map['reviewId'] as String),
-      revision: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['revision'])),
-      specification: (() { final guardedValue = map['specification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      stageSpec: pulumi.Input.fromValue(pulumi.Input.decodeList<StageSpecResponse>(map['stageSpec']!, (value) => StageSpecResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configuration: pulumi.decodeInput(
+        map['configuration'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      reviewId: pulumi.decodeInput(map['reviewId'], pulumi.decodeString),
+      revision: pulumi.decodeInput(map['revision'], pulumi.decodeInt),
+      specification: pulumi.decodeOptionalInput(
+        map['specification'],
+        (value) => value,
+      ),
+      stageSpec: pulumi.decodeInput(
+        map['stageSpec'],
+        (value) => pulumi.decodeObjectList(value, StageSpecResponse.fromMap),
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

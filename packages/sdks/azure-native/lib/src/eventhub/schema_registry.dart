@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_registry_args.dart';
 import 'system_data_response.dart';
 
@@ -177,22 +178,30 @@ import 'system_data_response.dart';
 class SchemaRegistry extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Exact time the Schema Group was created.
   late final pulumi.Output<String> createdAtUtc;
+
   /// The ETag value.
   late final pulumi.Output<String> eTag;
+
   /// dictionary object for SchemaGroup group properties
   late final pulumi.Output<Map<String, String>?> groupProperties;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
   late final pulumi.Output<String?> schemaCompatibility;
   late final pulumi.Output<String?> schemaType;
+
   /// The system meta data relating to this resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.EventHub/Namespaces" or "Microsoft.EventHub/Namespaces/EventHubs"
   late final pulumi.Output<String> type;
+
   /// Exact time the Schema Group was updated
   late final pulumi.Output<String> updatedAtUtc;
 
@@ -205,20 +214,30 @@ class SchemaRegistry extends pulumi.CustomResource {
     SchemaRegistryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:eventhub:SchemaRegistry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:eventhub:SchemaRegistry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdAtUtc = registerOutput<String>('createdAtUtc');
     eTag = registerOutput<String>('eTag');
-    groupProperties = registerOutput<Map<String, String>?>('groupProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    groupProperties = registerOutput<Map<String, String>?>(
+      'groupProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     schemaCompatibility = registerOutput<String?>('schemaCompatibility');
     schemaType = registerOutput<String?>('schemaType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAtUtc = registerOutput<String>('updatedAtUtc');
   }
@@ -235,12 +254,22 @@ class SchemaRegistry extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdAtUtc = registerOutput<String>('createdAtUtc');
     eTag = registerOutput<String>('eTag');
-    groupProperties = registerOutput<Map<String, String>?>('groupProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    groupProperties = registerOutput<Map<String, String>?>(
+      'groupProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     schemaCompatibility = registerOutput<String?>('schemaCompatibility');
     schemaType = registerOutput<String?>('schemaType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAtUtc = registerOutput<String>('updatedAtUtc');
   }

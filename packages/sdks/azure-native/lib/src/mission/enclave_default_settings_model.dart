@@ -9,19 +9,20 @@ class EnclaveDefaultSettingsModel {
 
   /// Creates a new [EnclaveDefaultSettingsModel].
   /// [diagnosticDestination] Diagnostic Destination.
-  EnclaveDefaultSettingsModel({
-    pulumi.Input<dynamic>? diagnosticDestination,
-  }) : diagnosticDestination = diagnosticDestination ?? pulumi.Input.fromValue('EnclaveOnly');
+  new({pulumi.Input<dynamic>? diagnosticDestination})
+    : diagnosticDestination =
+          diagnosticDestination ?? pulumi.Input.fromValue('EnclaveOnly');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'diagnosticDestination': ?diagnosticDestination,
-    };
+    return <String, dynamic>{'diagnosticDestination': ?diagnosticDestination};
   }
 
-  factory EnclaveDefaultSettingsModel.fromMap(Map<String, dynamic> map) {
-    return EnclaveDefaultSettingsModel(
-      diagnosticDestination: (() { final guardedValue = map['diagnosticDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diagnosticDestination: pulumi.decodeOptionalInput(
+        map['diagnosticDestination'],
+        (value) => value,
+      ),
     );
   }
 }

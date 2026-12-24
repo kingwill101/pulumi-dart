@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful {
-  final pulumi.Input<String> behavior;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful].
-  /// [behavior] Required.
-  const PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful({
-    required this.behavior,
-  });
-
+class const PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful({
+  required final pulumi.Input<String> behavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'behavior': behavior,
-    };
+    return <String, dynamic>{'behavior': behavior};
   }
 
-  factory PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepCustomActionLambdaConfigUngraceful(
-      behavior: pulumi.Input.fromValue(map['behavior'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      behavior: pulumi.decodeInput(map['behavior'], pulumi.decodeString),
     );
   }
 }

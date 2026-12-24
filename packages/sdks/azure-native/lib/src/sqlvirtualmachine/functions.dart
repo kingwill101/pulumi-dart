@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_availability_group_listener_args.dart';
 import 'get_availability_group_listener_result.dart';
 import 'get_sql_virtual_machine_args.dart';
@@ -26,15 +27,18 @@ Future<GetAvailabilityGroupListenerResult> getAvailabilityGroupListener(
   return GetAvailabilityGroupListenerResult.fromMap(result);
 }
 
-pulumi.Output<GetAvailabilityGroupListenerResult> getAvailabilityGroupListenerOutput(
+pulumi.Output<GetAvailabilityGroupListenerResult>
+getAvailabilityGroupListenerOutput(
   GetAvailabilityGroupListenerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:sqlvirtualmachine:getAvailabilityGroupListener',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAvailabilityGroupListenerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:sqlvirtualmachine:getAvailabilityGroupListener',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAvailabilityGroupListenerResult.fromMap);
 }
 
 /// Gets a SQL virtual machine.
@@ -61,11 +65,13 @@ pulumi.Output<GetSqlVirtualMachineResult> getSqlVirtualMachineOutput(
   GetSqlVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:sqlvirtualmachine:getSqlVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:sqlvirtualmachine:getSqlVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlVirtualMachineResult.fromMap);
 }
 
 /// Gets a SQL virtual machine group.
@@ -92,9 +98,11 @@ pulumi.Output<GetSqlVirtualMachineGroupResult> getSqlVirtualMachineGroupOutput(
   GetSqlVirtualMachineGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:sqlvirtualmachine:getSqlVirtualMachineGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlVirtualMachineGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:sqlvirtualmachine:getSqlVirtualMachineGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlVirtualMachineGroupResult.fromMap);
 }

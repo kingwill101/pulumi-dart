@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccountSasPolicy {
+class const AccountSasPolicy({
   /// The SAS expiration action. Possible values are `Log` and `Block`. Defaults to `Log`.
-  final pulumi.Input<String?>? expirationAction;
+  final pulumi.Input<String?>? expirationAction,
+
   /// The SAS expiration period in format of `DD.HH:MM:SS`.
-  final pulumi.Input<String> expirationPeriod;
-
-  /// Creates a new [AccountSasPolicy].
-  /// [expirationAction] The SAS expiration action. Possible values are `Log` and `Block`. Defaults to `Log`.
-  /// [expirationPeriod] The SAS expiration period in format of `DD.HH:MM:SS`.
-  const AccountSasPolicy({
-    this.expirationAction,
-    required this.expirationPeriod,
-  });
-
+  required final pulumi.Input<String> expirationPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationAction': ?expirationAction,
@@ -23,10 +16,16 @@ class AccountSasPolicy {
     };
   }
 
-  factory AccountSasPolicy.fromMap(Map<String, dynamic> map) {
-    return AccountSasPolicy(
-      expirationAction: (() { final guardedValue = map['expirationAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expirationPeriod: pulumi.Input.fromValue(map['expirationPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationAction: pulumi.decodeOptionalInput(
+        map['expirationAction'],
+        pulumi.decodeString,
+      ),
+      expirationPeriod: pulumi.decodeInput(
+        map['expirationPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

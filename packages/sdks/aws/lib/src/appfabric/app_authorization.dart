@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_authorization_args.dart';
 import 'app_authorization_credential.dart';
 import 'app_authorization_state.dart';
@@ -206,31 +207,43 @@ import 'app_authorization_timeouts.dart';
 class AppAuthorization extends pulumi.CustomResource {
   /// Name of the application. For valid values, see the [CreateAppAuthorization API reference](https://docs.aws.amazon.com/appfabric/latest/api/API_CreateAppAuthorization.html).
   late final pulumi.Output<String> app;
+
   /// ARN of the app bundle to use for the request.
   late final pulumi.Output<String> appBundleArn;
+
   /// ARN of the App Authorization.
   late final pulumi.Output<String> arn;
+
   /// Authorization type for the app authorization. Valid values are `oauth2` and `apiKey`.
   late final pulumi.Output<String> authType;
+
   /// Application URL for the OAuth flow.
   late final pulumi.Output<String> authUrl;
+
   /// Timestamp of when the app authorization was created.
   late final pulumi.Output<String> createdAt;
+
   /// Credentials for the application, such as an API key or OAuth2 client ID and secret. Specify credentials that match the authorization type for your request. For example, if the authorization type for your request is OAuth2 (`oauth2`), then you should provide only the OAuth2 credentials. See `credential` Block for details.
   late final pulumi.Output<AppAuthorizationCredential> credential;
+
   /// User persona of the app authorization.
   late final pulumi.Output<String> persona;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Information about an application tenant, such as the application display name and identifier. See `tenant` Block for details.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<AppAuthorizationTenant>> tenants;
   late final pulumi.Output<AppAuthorizationTimeouts?> timeouts;
+
   /// Timestamp of when the app authorization was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -243,24 +256,51 @@ class AppAuthorization extends pulumi.CustomResource {
     AppAuthorizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appfabric/appAuthorization:AppAuthorization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:appfabric/appAuthorization:AppAuthorization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     app = registerOutput<String>('app');
     appBundleArn = registerOutput<String>('appBundleArn');
     arn = registerOutput<String>('arn');
     authType = registerOutput<String>('authType');
     authUrl = registerOutput<String>('authUrl');
     createdAt = registerOutput<String>('createdAt');
-    credential = registerOutput<AppAuthorizationCredential>('credential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credential = registerOutput<AppAuthorizationCredential>(
+      'credential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAuthorizationCredential.fromMap),
+    );
     persona = registerOutput<String>('persona');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenants = registerOutput<List<AppAuthorizationTenant>>('tenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppAuthorizationTenant>(guardedValue, (value) => AppAuthorizationTenant.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AppAuthorizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenants = registerOutput<List<AppAuthorizationTenant>>(
+      'tenants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppAuthorizationTenant.fromMap),
+      ),
+    );
+    timeouts = registerOutput<AppAuthorizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAuthorizationTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -283,24 +323,51 @@ class AppAuthorization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appfabric/appAuthorization:AppAuthorization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appfabric/appAuthorization:AppAuthorization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     app = registerOutput<String>('app');
     appBundleArn = registerOutput<String>('appBundleArn');
     arn = registerOutput<String>('arn');
     authType = registerOutput<String>('authType');
     authUrl = registerOutput<String>('authUrl');
     createdAt = registerOutput<String>('createdAt');
-    credential = registerOutput<AppAuthorizationCredential>('credential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credential = registerOutput<AppAuthorizationCredential>(
+      'credential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAuthorizationCredential.fromMap),
+    );
     persona = registerOutput<String>('persona');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenants = registerOutput<List<AppAuthorizationTenant>>('tenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppAuthorizationTenant>(guardedValue, (value) => AppAuthorizationTenant.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AppAuthorizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenants = registerOutput<List<AppAuthorizationTenant>>(
+      'tenants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppAuthorizationTenant.fromMap),
+      ),
+    );
+    timeouts = registerOutput<AppAuthorizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAuthorizationTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -319,13 +386,40 @@ class AppAuthorization extends pulumi.CustomResource {
     authType = registerOutput<String>('authType');
     authUrl = registerOutput<String>('authUrl');
     createdAt = registerOutput<String>('createdAt');
-    credential = registerOutput<AppAuthorizationCredential>('credential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credential = registerOutput<AppAuthorizationCredential>(
+      'credential',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAuthorizationCredential.fromMap),
+    );
     persona = registerOutput<String>('persona');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tenants = registerOutput<List<AppAuthorizationTenant>>('tenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AppAuthorizationTenant>(guardedValue, (value) => AppAuthorizationTenant.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<AppAuthorizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AppAuthorizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tenants = registerOutput<List<AppAuthorizationTenant>>(
+      'tenants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AppAuthorizationTenant.fromMap),
+      ),
+    );
+    timeouts = registerOutput<AppAuthorizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AppAuthorizationTimeouts.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

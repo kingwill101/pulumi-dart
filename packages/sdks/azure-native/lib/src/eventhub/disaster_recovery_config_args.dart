@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DisasterRecoveryConfig.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_disaster_recovery_config_args_doc}
-class DisasterRecoveryConfigArgs {
+class const DisasterRecoveryConfigArgs({
   /// The Disaster Recovery configuration name
-  final pulumi.Input<String?>? alias;
+  final pulumi.Input<String?>? alias,
+
   /// Alternate name specified when alias and namespace names are same.
-  final pulumi.Input<String?>? alternateName;
+  final pulumi.Input<String?>? alternateName,
+
   /// The Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// ARM Id of the Primary/Secondary eventhub namespace name, which is part of GEO DR pairing
-  final pulumi.Input<String?>? partnerNamespace;
+  final pulumi.Input<String?>? partnerNamespace,
+
   /// Name of the resource group within the azure subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [DisasterRecoveryConfigArgs].
-  /// [alias] The Disaster Recovery configuration name
-  /// [alternateName] Alternate name specified when alias and namespace names are same.
-  /// [namespaceName] The Namespace name
-  /// [partnerNamespace] ARM Id of the Primary/Secondary eventhub namespace name, which is part of GEO DR pairing
-  /// [resourceGroupName] Name of the resource group within the azure subscription.
-  const DisasterRecoveryConfigArgs({
-    this.alias,
-    this.alternateName,
-    required this.namespaceName,
-    this.partnerNamespace,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': ?alias,
@@ -42,13 +32,25 @@ class DisasterRecoveryConfigArgs {
     };
   }
 
-  factory DisasterRecoveryConfigArgs.fromMap(Map<String, dynamic> map) {
-    return DisasterRecoveryConfigArgs(
-      alias: (() { final guardedValue = map['alias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      alternateName: (() { final guardedValue = map['alternateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      partnerNamespace: (() { final guardedValue = map['partnerNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeOptionalInput(map['alias'], pulumi.decodeString),
+      alternateName: pulumi.decodeOptionalInput(
+        map['alternateName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      partnerNamespace: pulumi.decodeOptionalInput(
+        map['partnerNamespace'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

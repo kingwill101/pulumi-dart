@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subnet_args.dart';
 import 'subnet_state.dart';
 
@@ -814,59 +815,85 @@ import 'subnet_state.dart';
 class Subnet extends pulumi.CustomResource {
   /// The ARN of the subnet.
   late final pulumi.Output<String> arn;
+
   /// Specify true to indicate
   /// that network interfaces created in the specified subnet should be
   /// assigned an IPv6 address. Default is `false`
   late final pulumi.Output<bool?> assignIpv6AddressOnCreation;
+
   /// AZ for the subnet.
   late final pulumi.Output<String> availabilityZone;
+
   /// AZ ID of the subnet. This argument is not supported in all regions or partitions. If necessary, use `availabilityZone` instead.
   late final pulumi.Output<String> availabilityZoneId;
+
   /// The IPv4 CIDR block for the subnet.
   late final pulumi.Output<String> cidrBlock;
+
   /// The customer owned IPv4 address pool. Typically used with the `mapCustomerOwnedIpOnLaunch` argument. The `outpostArn` argument must be specified when configured.
   late final pulumi.Output<String?> customerOwnedIpv4Pool;
+
   /// Indicates whether DNS queries made to the Amazon-provided DNS Resolver in this subnet should return synthetic IPv6 addresses for IPv4-only destinations. Default: `false`.
   late final pulumi.Output<bool?> enableDns64;
+
   /// Indicates the device position for local network interfaces in this subnet. For example, 1 indicates local network interfaces in this subnet are the secondary network interface (eth1). A local network interface cannot be the primary network interface (eth0).
   late final pulumi.Output<int?> enableLniAtDeviceIndex;
+
   /// Indicates whether to respond to DNS queries for instance hostnames with DNS A records. Default: `false`.
   late final pulumi.Output<bool?> enableResourceNameDnsARecordOnLaunch;
+
   /// Indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records. Default: `false`.
   late final pulumi.Output<bool?> enableResourceNameDnsAaaaRecordOnLaunch;
+
   /// ID of an IPv4 VPC Resource Planning IPAM Pool. The CIDR of this pool is used to allocate the CIDR for the subnet.
   late final pulumi.Output<String?> ipv4IpamPoolId;
+
   /// Netmask. Requires specifying a `ipv4IpamPoolId`.
   late final pulumi.Output<int?> ipv4NetmaskLength;
+
   /// The IPv6 network range for the subnet,
   /// in CIDR notation. The subnet size must use a /64 prefix length. If the existing IPv6 subnet was created with `assignIpv6AddressOnCreation = true`, changing this value will force resource recreation.
   late final pulumi.Output<String> ipv6CidrBlock;
+
   /// The association ID for the IPv6 CIDR block.
   late final pulumi.Output<String> ipv6CidrBlockAssociationId;
+
   /// ID of an IPv6 VPC Resource Planning IPAM Pool. The CIDR of this pool is used to allocate the CIDR for the subnet.
   late final pulumi.Output<String?> ipv6IpamPoolId;
+
   /// Indicates whether to create an IPv6-only subnet. Default: `false`.
   late final pulumi.Output<bool?> ipv6Native;
+
   /// Netmask. Requires specifying a `ipv6IpamPoolId`. Valid values are from 44 to 64 in increments of 4.
   late final pulumi.Output<int?> ipv6NetmaskLength;
+
   /// Specify `true` to indicate that network interfaces created in the subnet should be assigned a customer owned IP address. The `customerOwnedIpv4Pool` and `outpostArn` arguments must be specified when set to `true`. Default is `false`.
   late final pulumi.Output<bool?> mapCustomerOwnedIpOnLaunch;
+
   /// Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
   late final pulumi.Output<bool?> mapPublicIpOnLaunch;
+
   /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
   late final pulumi.Output<String> networkFirewallConnectivityType;
+
   /// ARN of the Outpost.
   late final pulumi.Output<String?> outpostArn;
+
   /// The ID of the AWS account that owns the subnet.
   late final pulumi.Output<String> ownerId;
+
   /// The type of hostnames to assign to instances in the subnet at launch. For IPv6-only subnets, an instance DNS name must be based on the instance ID. For dual-stack and IPv4-only subnets, you can specify whether DNS names use the instance IPv4 address or the instance ID. Valid values: `ip-name`, `resource-name`.
   late final pulumi.Output<String> privateDnsHostnameTypeOnLaunch;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The VPC ID.
   late final pulumi.Output<String> vpcId;
 
@@ -874,42 +901,65 @@ class Subnet extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Subnet]. {@macro pulumi_ec2_subnet_subnet_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Subnet(
-    String name, {
-    SubnetArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:ec2/subnet:Subnet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Subnet(String name, {SubnetArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:ec2/subnet:Subnet',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    assignIpv6AddressOnCreation = registerOutput<bool?>('assignIpv6AddressOnCreation');
+    assignIpv6AddressOnCreation = registerOutput<bool?>(
+      'assignIpv6AddressOnCreation',
+    );
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     cidrBlock = registerOutput<String>('cidrBlock');
     customerOwnedIpv4Pool = registerOutput<String?>('customerOwnedIpv4Pool');
     enableDns64 = registerOutput<bool?>('enableDns64');
     enableLniAtDeviceIndex = registerOutput<int?>('enableLniAtDeviceIndex');
-    enableResourceNameDnsARecordOnLaunch = registerOutput<bool?>('enableResourceNameDnsARecordOnLaunch');
-    enableResourceNameDnsAaaaRecordOnLaunch = registerOutput<bool?>('enableResourceNameDnsAaaaRecordOnLaunch');
+    enableResourceNameDnsARecordOnLaunch = registerOutput<bool?>(
+      'enableResourceNameDnsARecordOnLaunch',
+    );
+    enableResourceNameDnsAaaaRecordOnLaunch = registerOutput<bool?>(
+      'enableResourceNameDnsAaaaRecordOnLaunch',
+    );
     ipv4IpamPoolId = registerOutput<String?>('ipv4IpamPoolId');
     ipv4NetmaskLength = registerOutput<int?>('ipv4NetmaskLength');
     ipv6CidrBlock = registerOutput<String>('ipv6CidrBlock');
-    ipv6CidrBlockAssociationId = registerOutput<String>('ipv6CidrBlockAssociationId');
+    ipv6CidrBlockAssociationId = registerOutput<String>(
+      'ipv6CidrBlockAssociationId',
+    );
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6Native = registerOutput<bool?>('ipv6Native');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
-    mapCustomerOwnedIpOnLaunch = registerOutput<bool?>('mapCustomerOwnedIpOnLaunch');
+    mapCustomerOwnedIpOnLaunch = registerOutput<bool?>(
+      'mapCustomerOwnedIpOnLaunch',
+    );
     mapPublicIpOnLaunch = registerOutput<bool?>('mapPublicIpOnLaunch');
-    networkFirewallConnectivityType = registerOutput<String>('networkFirewallConnectivityType');
+    networkFirewallConnectivityType = registerOutput<String>(
+      'networkFirewallConnectivityType',
+    );
     outpostArn = registerOutput<String?>('outpostArn');
     ownerId = registerOutput<String>('ownerId');
-    privateDnsHostnameTypeOnLaunch = registerOutput<String>('privateDnsHostnameTypeOnLaunch');
+    privateDnsHostnameTypeOnLaunch = registerOutput<String>(
+      'privateDnsHostnameTypeOnLaunch',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -932,37 +982,63 @@ class Subnet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/subnet:Subnet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/subnet:Subnet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    assignIpv6AddressOnCreation = registerOutput<bool?>('assignIpv6AddressOnCreation');
+    assignIpv6AddressOnCreation = registerOutput<bool?>(
+      'assignIpv6AddressOnCreation',
+    );
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     cidrBlock = registerOutput<String>('cidrBlock');
     customerOwnedIpv4Pool = registerOutput<String?>('customerOwnedIpv4Pool');
     enableDns64 = registerOutput<bool?>('enableDns64');
     enableLniAtDeviceIndex = registerOutput<int?>('enableLniAtDeviceIndex');
-    enableResourceNameDnsARecordOnLaunch = registerOutput<bool?>('enableResourceNameDnsARecordOnLaunch');
-    enableResourceNameDnsAaaaRecordOnLaunch = registerOutput<bool?>('enableResourceNameDnsAaaaRecordOnLaunch');
+    enableResourceNameDnsARecordOnLaunch = registerOutput<bool?>(
+      'enableResourceNameDnsARecordOnLaunch',
+    );
+    enableResourceNameDnsAaaaRecordOnLaunch = registerOutput<bool?>(
+      'enableResourceNameDnsAaaaRecordOnLaunch',
+    );
     ipv4IpamPoolId = registerOutput<String?>('ipv4IpamPoolId');
     ipv4NetmaskLength = registerOutput<int?>('ipv4NetmaskLength');
     ipv6CidrBlock = registerOutput<String>('ipv6CidrBlock');
-    ipv6CidrBlockAssociationId = registerOutput<String>('ipv6CidrBlockAssociationId');
+    ipv6CidrBlockAssociationId = registerOutput<String>(
+      'ipv6CidrBlockAssociationId',
+    );
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6Native = registerOutput<bool?>('ipv6Native');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
-    mapCustomerOwnedIpOnLaunch = registerOutput<bool?>('mapCustomerOwnedIpOnLaunch');
+    mapCustomerOwnedIpOnLaunch = registerOutput<bool?>(
+      'mapCustomerOwnedIpOnLaunch',
+    );
     mapPublicIpOnLaunch = registerOutput<bool?>('mapPublicIpOnLaunch');
-    networkFirewallConnectivityType = registerOutput<String>('networkFirewallConnectivityType');
+    networkFirewallConnectivityType = registerOutput<String>(
+      'networkFirewallConnectivityType',
+    );
     outpostArn = registerOutput<String?>('outpostArn');
     ownerId = registerOutput<String>('ownerId');
-    privateDnsHostnameTypeOnLaunch = registerOutput<String>('privateDnsHostnameTypeOnLaunch');
+    privateDnsHostnameTypeOnLaunch = registerOutput<String>(
+      'privateDnsHostnameTypeOnLaunch',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -976,31 +1052,57 @@ class Subnet extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    assignIpv6AddressOnCreation = registerOutput<bool?>('assignIpv6AddressOnCreation');
+    assignIpv6AddressOnCreation = registerOutput<bool?>(
+      'assignIpv6AddressOnCreation',
+    );
     availabilityZone = registerOutput<String>('availabilityZone');
     availabilityZoneId = registerOutput<String>('availabilityZoneId');
     cidrBlock = registerOutput<String>('cidrBlock');
     customerOwnedIpv4Pool = registerOutput<String?>('customerOwnedIpv4Pool');
     enableDns64 = registerOutput<bool?>('enableDns64');
     enableLniAtDeviceIndex = registerOutput<int?>('enableLniAtDeviceIndex');
-    enableResourceNameDnsARecordOnLaunch = registerOutput<bool?>('enableResourceNameDnsARecordOnLaunch');
-    enableResourceNameDnsAaaaRecordOnLaunch = registerOutput<bool?>('enableResourceNameDnsAaaaRecordOnLaunch');
+    enableResourceNameDnsARecordOnLaunch = registerOutput<bool?>(
+      'enableResourceNameDnsARecordOnLaunch',
+    );
+    enableResourceNameDnsAaaaRecordOnLaunch = registerOutput<bool?>(
+      'enableResourceNameDnsAaaaRecordOnLaunch',
+    );
     ipv4IpamPoolId = registerOutput<String?>('ipv4IpamPoolId');
     ipv4NetmaskLength = registerOutput<int?>('ipv4NetmaskLength');
     ipv6CidrBlock = registerOutput<String>('ipv6CidrBlock');
-    ipv6CidrBlockAssociationId = registerOutput<String>('ipv6CidrBlockAssociationId');
+    ipv6CidrBlockAssociationId = registerOutput<String>(
+      'ipv6CidrBlockAssociationId',
+    );
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6Native = registerOutput<bool?>('ipv6Native');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
-    mapCustomerOwnedIpOnLaunch = registerOutput<bool?>('mapCustomerOwnedIpOnLaunch');
+    mapCustomerOwnedIpOnLaunch = registerOutput<bool?>(
+      'mapCustomerOwnedIpOnLaunch',
+    );
     mapPublicIpOnLaunch = registerOutput<bool?>('mapPublicIpOnLaunch');
-    networkFirewallConnectivityType = registerOutput<String>('networkFirewallConnectivityType');
+    networkFirewallConnectivityType = registerOutput<String>(
+      'networkFirewallConnectivityType',
+    );
     outpostArn = registerOutput<String?>('outpostArn');
     ownerId = registerOutput<String>('ownerId');
-    privateDnsHostnameTypeOnLaunch = registerOutput<String>('privateDnsHostnameTypeOnLaunch');
+    privateDnsHostnameTypeOnLaunch = registerOutput<String>(
+      'privateDnsHostnameTypeOnLaunch',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

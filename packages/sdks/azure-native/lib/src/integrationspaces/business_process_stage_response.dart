@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of business process stage.
-class BusinessProcessStageResponse {
+class const BusinessProcessStageResponse({
   /// The description of the business stage.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The properties within the properties of the business process stage.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// The property to keep track of stages before current in the business process stage.
-  final pulumi.Input<List<String>?>? stagesBefore;
-
-  /// Creates a new [BusinessProcessStageResponse].
-  /// [description] The description of the business stage.
-  /// [properties] The properties within the properties of the business process stage.
-  /// [stagesBefore] The property to keep track of stages before current in the business process stage.
-  const BusinessProcessStageResponse({
-    this.description,
-    this.properties,
-    this.stagesBefore,
-  });
-
+  final pulumi.Input<List<String>?>? stagesBefore,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,20 @@ class BusinessProcessStageResponse {
     };
   }
 
-  factory BusinessProcessStageResponse.fromMap(Map<String, dynamic> map) {
-    return BusinessProcessStageResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      stagesBefore: (() { final guardedValue = map['stagesBefore']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      stagesBefore: pulumi.decodeOptionalInput(
+        map['stagesBefore'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

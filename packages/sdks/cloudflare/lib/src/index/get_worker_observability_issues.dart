@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerObservabilityIssues {
+class const GetWorkerObservabilityIssues({
   /// Whether real-time Issues are enabled for the Worker.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetWorkerObservabilityIssues].
-  /// [enabled] Whether real-time Issues are enabled for the Worker.
-  const GetWorkerObservabilityIssues({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetWorkerObservabilityIssues.fromMap(Map<String, dynamic> map) {
-    return GetWorkerObservabilityIssues(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

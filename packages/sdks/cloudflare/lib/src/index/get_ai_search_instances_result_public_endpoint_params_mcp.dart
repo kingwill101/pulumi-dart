@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstancesResultPublicEndpointParamsMcp {
-  final pulumi.Input<String> description;
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [GetAiSearchInstancesResultPublicEndpointParamsMcp].
-  /// [description] Required.
-  /// [disabled] Required.
-  const GetAiSearchInstancesResultPublicEndpointParamsMcp({
-    required this.description,
-    required this.disabled,
-  });
-
+class const GetAiSearchInstancesResultPublicEndpointParamsMcp({
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': description,
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'description': description, 'disabled': disabled};
   }
 
-  factory GetAiSearchInstancesResultPublicEndpointParamsMcp.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstancesResultPublicEndpointParamsMcp(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

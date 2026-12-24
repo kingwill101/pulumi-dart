@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayPrivateLinkConfigurationIpConfiguration {
+class const GetApplicationGatewayPrivateLinkConfigurationIpConfiguration({
   /// The name of this Application Gateway.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Is this the Primary IP Configuration?
-  final pulumi.Input<bool> primary;
+  required final pulumi.Input<bool> primary,
+
   /// The Static IP Address which is used.
-  final pulumi.Input<String> privateIpAddress;
+  required final pulumi.Input<String> privateIpAddress,
+
   /// The allocation method used for the Private IP Address.
-  final pulumi.Input<String> privateIpAddressAllocation;
+  required final pulumi.Input<String> privateIpAddressAllocation,
+
   /// The ID of the subnet the private link configuration is connected to.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [GetApplicationGatewayPrivateLinkConfigurationIpConfiguration].
-  /// [name] The name of this Application Gateway.
-  /// [primary] Is this the Primary IP Configuration?
-  /// [privateIpAddress] The Static IP Address which is used.
-  /// [privateIpAddressAllocation] The allocation method used for the Private IP Address.
-  /// [subnetId] The ID of the subnet the private link configuration is connected to.
-  const GetApplicationGatewayPrivateLinkConfigurationIpConfiguration({
-    required this.name,
-    required this.primary,
-    required this.privateIpAddress,
-    required this.privateIpAddressAllocation,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -38,13 +28,19 @@ class GetApplicationGatewayPrivateLinkConfigurationIpConfiguration {
     };
   }
 
-  factory GetApplicationGatewayPrivateLinkConfigurationIpConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayPrivateLinkConfigurationIpConfiguration(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      primary: pulumi.Input.fromValue(map['primary'] as bool),
-      privateIpAddress: pulumi.Input.fromValue(map['privateIpAddress'] as String),
-      privateIpAddressAllocation: pulumi.Input.fromValue(map['privateIpAddressAllocation'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      primary: pulumi.decodeInput(map['primary'], pulumi.decodeBool),
+      privateIpAddress: pulumi.decodeInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      privateIpAddressAllocation: pulumi.decodeInput(
+        map['privateIpAddressAllocation'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

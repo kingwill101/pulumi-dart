@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_index_capacity_unit.dart';
 import 'get_index_document_metadata_configuration_update.dart';
 import 'get_index_index_statistic.dart';
@@ -9,131 +10,196 @@ import 'get_index_user_group_resolution_configuration.dart';
 import 'get_index_user_token_configuration.dart';
 
 /// Result data returned by getIndex.
-class GetIndexResult {
+class const GetIndexResult({
   /// ARN of the Index.
-  final String? arn;
+  final String? arn,
+
   /// Block that sets the number of additional document storage and query capacity units that should be used by the index. Detailed below.
-  final List<GetIndexCapacityUnit>? capacityUnits;
+  final List<GetIndexCapacityUnit>? capacityUnits,
+
   /// Unix datetime that the index was created.
-  final String? createdAt;
+  final String? createdAt,
+
   /// Description of the Index.
-  final String? description;
+  final String? description,
+
   /// One or more blocks that specify the configuration settings for any metadata applied to the documents in the index. Detailed below.
-  final List<GetIndexDocumentMetadataConfigurationUpdate>? documentMetadataConfigurationUpdates;
+  final List<GetIndexDocumentMetadataConfigurationUpdate>?
+  documentMetadataConfigurationUpdates,
+
   /// Amazon Kendra edition for the index.
-  final String? edition;
+  final String? edition,
+
   /// When the Status field value is `FAILED`, this contains a message that explains why.
-  final String? errorMessage;
-  final String? id;
+  final String? errorMessage,
+  final String? id,
+
   /// Block that provides information about the number of FAQ questions and answers and the number of text documents indexed. Detailed below.
-  final List<GetIndexIndexStatistic>? indexStatistics;
+  final List<GetIndexIndexStatistic>? indexStatistics,
+
   /// Name of the index field. Minimum length of 1. Maximum length of 30.
-  final String? name;
-  final String? region;
+  final String? name,
+  final String? region,
+
   /// AWS Identity and Access Management (IAM) role that gives Amazon Kendra permissions to access your Amazon CloudWatch logs and metrics. This is also the role you use when you call the `BatchPutDocument` API to index documents from an Amazon S3 bucket.
-  final String? roleArn;
+  final String? roleArn,
+
   /// Block that specifies the identifier of the AWS KMS customer managed key (CMK) that's used to encrypt data indexed by Amazon Kendra. Amazon Kendra doesn't support asymmetric CMKs. Detailed below.
-  final List<GetIndexServerSideEncryptionConfiguration>? serverSideEncryptionConfigurations;
+  final List<GetIndexServerSideEncryptionConfiguration>?
+  serverSideEncryptionConfigurations,
+
   /// Current status of the index. When the value is `ACTIVE`, the index is ready for use. If the Status field value is `FAILED`, the `errorMessage` field contains a message that explains why.
-  final String? status;
+  final String? status,
+
   /// Metadata that helps organize the Indices you create.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Unix datetime that the index was last updated.
-  final String? updatedAt;
+  final String? updatedAt,
+
   /// User context policy. Valid values are `ATTRIBUTE_FILTER` or `USER_TOKEN`. For more information, refer to [UserContextPolicy](https://docs.aws.amazon.com/kendra/latest/APIReference/API_CreateIndex.html#kendra-CreateIndex-request-UserContextPolicy).
-  final String? userContextPolicy;
+  final String? userContextPolicy,
+
   /// Block that enables fetching access levels of groups and users from an AWS Single Sign-On identity source. Detailed below.
-  final List<GetIndexUserGroupResolutionConfiguration>? userGroupResolutionConfigurations;
+  final List<GetIndexUserGroupResolutionConfiguration>?
+  userGroupResolutionConfigurations,
+
   /// Block that specifies the user token configuration. Detailed below.
-  final List<GetIndexUserTokenConfiguration>? userTokenConfigurations;
-
-  /// Creates a new [GetIndexResult].
-  /// [arn] ARN of the Index.
-  /// [capacityUnits] Block that sets the number of additional document storage and query capacity units that should be used by the index. Detailed below.
-  /// [createdAt] Unix datetime that the index was created.
-  /// [description] Description of the Index.
-  /// [documentMetadataConfigurationUpdates] One or more blocks that specify the configuration settings for any metadata applied to the documents in the index. Detailed below.
-  /// [edition] Amazon Kendra edition for the index.
-  /// [errorMessage] When the Status field value is `FAILED`, this contains a message that explains why.
-  /// [id] Optional.
-  /// [indexStatistics] Block that provides information about the number of FAQ questions and answers and the number of text documents indexed. Detailed below.
-  /// [name] Name of the index field. Minimum length of 1. Maximum length of 30.
-  /// [region] Optional.
-  /// [roleArn] AWS Identity and Access Management (IAM) role that gives Amazon Kendra permissions to access your Amazon CloudWatch logs and metrics. This is also the role you use when you call the `BatchPutDocument` API to index documents from an Amazon S3 bucket.
-  /// [serverSideEncryptionConfigurations] Block that specifies the identifier of the AWS KMS customer managed key (CMK) that's used to encrypt data indexed by Amazon Kendra. Amazon Kendra doesn't support asymmetric CMKs. Detailed below.
-  /// [status] Current status of the index. When the value is `ACTIVE`, the index is ready for use. If the Status field value is `FAILED`, the `errorMessage` field contains a message that explains why.
-  /// [tags] Metadata that helps organize the Indices you create.
-  /// [updatedAt] Unix datetime that the index was last updated.
-  /// [userContextPolicy] User context policy. Valid values are `ATTRIBUTE_FILTER` or `USER_TOKEN`. For more information, refer to [UserContextPolicy](https://docs.aws.amazon.com/kendra/latest/APIReference/API_CreateIndex.html#kendra-CreateIndex-request-UserContextPolicy).
-  /// [userGroupResolutionConfigurations] Block that enables fetching access levels of groups and users from an AWS Single Sign-On identity source. Detailed below.
-  /// [userTokenConfigurations] Block that specifies the user token configuration. Detailed below.
-  const GetIndexResult({
-    this.arn,
-    this.capacityUnits,
-    this.createdAt,
-    this.description,
-    this.documentMetadataConfigurationUpdates,
-    this.edition,
-    this.errorMessage,
-    this.id,
-    this.indexStatistics,
-    this.name,
-    this.region,
-    this.roleArn,
-    this.serverSideEncryptionConfigurations,
-    this.status,
-    this.tags,
-    this.updatedAt,
-    this.userContextPolicy,
-    this.userGroupResolutionConfigurations,
-    this.userTokenConfigurations,
-  });
-
+  final List<GetIndexUserTokenConfiguration>? userTokenConfigurations,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
-      'capacityUnits': ?(() { final guardedValue = capacityUnits; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIndexCapacityUnit, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'capacityUnits': ?switch (capacityUnits) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetIndexCapacityUnit, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'createdAt': ?createdAt,
       'description': ?description,
-      'documentMetadataConfigurationUpdates': ?(() { final guardedValue = documentMetadataConfigurationUpdates; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIndexDocumentMetadataConfigurationUpdate, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'documentMetadataConfigurationUpdates':
+          ?switch (documentMetadataConfigurationUpdates) {
+            null => null,
+            final guardedValue =>
+              pulumi.Input.encodeList<
+                GetIndexDocumentMetadataConfigurationUpdate,
+                Map<String, dynamic>
+              >(guardedValue, (value) => value.toMap()),
+          },
       'edition': ?edition,
       'errorMessage': ?errorMessage,
       'id': ?id,
-      'indexStatistics': ?(() { final guardedValue = indexStatistics; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIndexIndexStatistic, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'indexStatistics': ?switch (indexStatistics) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetIndexIndexStatistic, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'name': ?name,
       'region': ?region,
       'roleArn': ?roleArn,
-      'serverSideEncryptionConfigurations': ?(() { final guardedValue = serverSideEncryptionConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIndexServerSideEncryptionConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'serverSideEncryptionConfigurations':
+          ?switch (serverSideEncryptionConfigurations) {
+            null => null,
+            final guardedValue =>
+              pulumi.Input.encodeList<
+                GetIndexServerSideEncryptionConfiguration,
+                Map<String, dynamic>
+              >(guardedValue, (value) => value.toMap()),
+          },
       'status': ?status,
       'tags': ?tags,
       'updatedAt': ?updatedAt,
       'userContextPolicy': ?userContextPolicy,
-      'userGroupResolutionConfigurations': ?(() { final guardedValue = userGroupResolutionConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIndexUserGroupResolutionConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'userTokenConfigurations': ?(() { final guardedValue = userTokenConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetIndexUserTokenConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'userGroupResolutionConfigurations':
+          ?switch (userGroupResolutionConfigurations) {
+            null => null,
+            final guardedValue =>
+              pulumi.Input.encodeList<
+                GetIndexUserGroupResolutionConfiguration,
+                Map<String, dynamic>
+              >(guardedValue, (value) => value.toMap()),
+          },
+      'userTokenConfigurations': ?switch (userTokenConfigurations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetIndexUserTokenConfiguration,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetIndexResult.fromMap(Map<String, dynamic> map) {
-    return GetIndexResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      capacityUnits: (() { final guardedValue = map['capacityUnits']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIndexCapacityUnit>(guardedValue, (value) => GetIndexCapacityUnit.fromMap((value as Map).cast<String, dynamic>())); })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      documentMetadataConfigurationUpdates: (() { final guardedValue = map['documentMetadataConfigurationUpdates']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIndexDocumentMetadataConfigurationUpdate>(guardedValue, (value) => GetIndexDocumentMetadataConfigurationUpdate.fromMap((value as Map).cast<String, dynamic>())); })(),
-      edition: (() { final guardedValue = map['edition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      errorMessage: (() { final guardedValue = map['errorMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      indexStatistics: (() { final guardedValue = map['indexStatistics']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIndexIndexStatistic>(guardedValue, (value) => GetIndexIndexStatistic.fromMap((value as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serverSideEncryptionConfigurations: (() { final guardedValue = map['serverSideEncryptionConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIndexServerSideEncryptionConfiguration>(guardedValue, (value) => GetIndexServerSideEncryptionConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userContextPolicy: (() { final guardedValue = map['userContextPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userGroupResolutionConfigurations: (() { final guardedValue = map['userGroupResolutionConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIndexUserGroupResolutionConfiguration>(guardedValue, (value) => GetIndexUserGroupResolutionConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
-      userTokenConfigurations: (() { final guardedValue = map['userTokenConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetIndexUserTokenConfiguration>(guardedValue, (value) => GetIndexUserTokenConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      capacityUnits: pulumi.decodeOptional(
+        map['capacityUnits'],
+        (value) => pulumi.decodeObjectList(value, GetIndexCapacityUnit.fromMap),
+      ),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      documentMetadataConfigurationUpdates: pulumi.decodeOptional(
+        map['documentMetadataConfigurationUpdates'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetIndexDocumentMetadataConfigurationUpdate.fromMap,
+        ),
+      ),
+      edition: pulumi.decodeOptional(map['edition'], pulumi.decodeString),
+      errorMessage: pulumi.decodeOptional(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      indexStatistics: pulumi.decodeOptional(
+        map['indexStatistics'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetIndexIndexStatistic.fromMap),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptional(map['roleArn'], pulumi.decodeString),
+      serverSideEncryptionConfigurations: pulumi.decodeOptional(
+        map['serverSideEncryptionConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetIndexServerSideEncryptionConfiguration.fromMap,
+        ),
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
+      userContextPolicy: pulumi.decodeOptional(
+        map['userContextPolicy'],
+        pulumi.decodeString,
+      ),
+      userGroupResolutionConfigurations: pulumi.decodeOptional(
+        map['userGroupResolutionConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetIndexUserGroupResolutionConfiguration.fromMap,
+        ),
+      ),
+      userTokenConfigurations: pulumi.decodeOptional(
+        map['userTokenConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetIndexUserTokenConfiguration.fromMap,
+        ),
+      ),
     );
   }
 }

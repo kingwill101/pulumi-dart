@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PatchDeploymentPatchConfigGoo {
+class const PatchDeploymentPatchConfigGoo({
   /// goo update settings. Use this setting to override the default goo patch rules.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [PatchDeploymentPatchConfigGoo].
-  /// [enabled] goo update settings. Use this setting to override the default goo patch rules.
-  const PatchDeploymentPatchConfigGoo({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory PatchDeploymentPatchConfigGoo.fromMap(Map<String, dynamic> map) {
-    return PatchDeploymentPatchConfigGoo(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

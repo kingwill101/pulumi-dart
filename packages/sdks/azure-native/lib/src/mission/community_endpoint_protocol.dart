@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Community Endpoint Protocol Enum
-enum CommunityEndpointProtocol implements pulumi.PulumiEnum<String> {
+enum CommunityEndpointProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aNY("ANY"),
   tCP("TCP"),
   uDP("UDP"),
@@ -11,16 +12,15 @@ enum CommunityEndpointProtocol implements pulumi.PulumiEnum<String> {
   hTTPS("HTTPS"),
   hTTP("HTTP");
 
-  const CommunityEndpointProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CommunityEndpointProtocol fromValue(String value) {
-    for (final item in CommunityEndpointProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CommunityEndpointProtocol value: $value');
-  }
+  static CommunityEndpointProtocol fromValue(String value) => switch (value) {
+    "ANY" => .aNY,
+    "TCP" => .tCP,
+    "UDP" => .uDP,
+    "ICMP" => .iCMP,
+    "ESP" => .eSP,
+    "AH" => .aH,
+    "HTTPS" => .hTTPS,
+    "HTTP" => .hTTP,
+    _ => throw ArgumentError('Unknown CommunityEndpointProtocol value: $value'),
+  };
 }

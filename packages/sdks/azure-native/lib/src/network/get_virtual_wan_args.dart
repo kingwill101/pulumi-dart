@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualWan.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_wan_args_doc}
-class GetVirtualWanArgs {
+class const GetVirtualWanArgs({
   /// The resource group name of the VirtualWan.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VirtualWAN being retrieved.
-  final pulumi.Input<String> virtualWANName;
-
-  /// Creates a new [GetVirtualWanArgs].
-  /// [resourceGroupName] The resource group name of the VirtualWan.
-  /// [virtualWANName] The name of the VirtualWAN being retrieved.
-  const GetVirtualWanArgs({
-    required this.resourceGroupName,
-    required this.virtualWANName,
-  });
-
+  required final pulumi.Input<String> virtualWANName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVirtualWanArgs {
     };
   }
 
-  factory GetVirtualWanArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualWanArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualWANName: pulumi.Input.fromValue(map['virtualWANName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualWANName: pulumi.decodeInput(
+        map['virtualWANName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

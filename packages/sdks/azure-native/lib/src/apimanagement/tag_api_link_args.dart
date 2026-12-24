@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TagApiLink.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_tag_api_link_args_doc}
-class TagApiLinkArgs {
+class const TagApiLinkArgs({
   /// Full resource Id of an API.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Tag-API link identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String?>? apiLinkId;
+  final pulumi.Input<String?>? apiLinkId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Tag identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> tagId;
-
-  /// Creates a new [TagApiLinkArgs].
-  /// [apiId] Full resource Id of an API.
-  /// [apiLinkId] Tag-API link identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  /// [tagId] Tag identifier. Must be unique in the current API Management service instance.
-  const TagApiLinkArgs({
-    required this.apiId,
-    this.apiLinkId,
-    required this.resourceGroupName,
-    required this.serviceName,
-    required this.tagId,
-  });
-
+  required final pulumi.Input<String> tagId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -42,13 +32,19 @@ class TagApiLinkArgs {
     };
   }
 
-  factory TagApiLinkArgs.fromMap(Map<String, dynamic> map) {
-    return TagApiLinkArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      apiLinkId: (() { final guardedValue = map['apiLinkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      tagId: pulumi.Input.fromValue(map['tagId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      apiLinkId: pulumi.decodeOptionalInput(
+        map['apiLinkId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      tagId: pulumi.decodeInput(map['tagId'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ThemeConfigurationTypographyFontFamily {
+class const ThemeConfigurationTypographyFontFamily({
   /// Font family name.
-  final pulumi.Input<String?>? fontFamily;
-
-  /// Creates a new [ThemeConfigurationTypographyFontFamily].
-  /// [fontFamily] Font family name.
-  const ThemeConfigurationTypographyFontFamily({
-    this.fontFamily,
-  });
-
+  final pulumi.Input<String?>? fontFamily,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fontFamily': ?fontFamily,
-    };
+    return <String, dynamic>{'fontFamily': ?fontFamily};
   }
 
-  factory ThemeConfigurationTypographyFontFamily.fromMap(Map<String, dynamic> map) {
-    return ThemeConfigurationTypographyFontFamily(
-      fontFamily: (() { final guardedValue = map['fontFamily']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fontFamily: pulumi.decodeOptionalInput(
+        map['fontFamily'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

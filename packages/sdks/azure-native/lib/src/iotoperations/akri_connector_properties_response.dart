@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AkriConnector properties.
-class AkriConnectorPropertiesResponse {
+class const AkriConnectorPropertiesResponse({
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [AkriConnectorPropertiesResponse].
-  /// [provisioningState] The status of the last operation.
-  const AkriConnectorPropertiesResponse({
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'provisioningState': provisioningState,
-    };
+    return <String, dynamic>{'provisioningState': provisioningState};
   }
 
-  factory AkriConnectorPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorPropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

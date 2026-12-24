@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Intrusion detection signatures specification states.
-class FirewallPolicyIntrusionDetectionSignatureSpecification {
+class const FirewallPolicyIntrusionDetectionSignatureSpecification({
   /// Signature id.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The signature state.
-  final pulumi.Input<dynamic>? mode;
-
-  /// Creates a new [FirewallPolicyIntrusionDetectionSignatureSpecification].
-  /// [id] Signature id.
-  /// [mode] The signature state.
-  const FirewallPolicyIntrusionDetectionSignatureSpecification({
-    this.id,
-    this.mode,
-  });
-
+  final pulumi.Input<dynamic>? mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'mode': ?mode,
-    };
+    return <String, dynamic>{'id': ?id, 'mode': ?mode};
   }
 
-  factory FirewallPolicyIntrusionDetectionSignatureSpecification.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyIntrusionDetectionSignatureSpecification(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      mode: pulumi.decodeOptionalInput(map['mode'], (value) => value),
     );
   }
 }

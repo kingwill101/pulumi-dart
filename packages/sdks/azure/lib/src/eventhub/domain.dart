@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_identity.dart';
 import 'domain_inbound_ip_rule.dart';
@@ -205,34 +206,50 @@ import 'domain_state.dart';
 class Domain extends pulumi.CustomResource {
   /// Whether to create the domain topic when the first event subscription at the scope of the domain topic is created. Defaults to `true`.
   late final pulumi.Output<bool?> autoCreateTopicWithFirstSubscription;
+
   /// Whether to delete the domain topic when the last event subscription at the scope of the domain topic is deleted. Defaults to `true`.
   late final pulumi.Output<bool?> autoDeleteTopicWithLastSubscription;
+
   /// The Endpoint associated with the EventGrid Domain.
   late final pulumi.Output<String> endpoint;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<DomainIdentity?> identity;
+
   /// One or more `inboundIpRule` blocks as defined below.
   late final pulumi.Output<List<DomainInboundIpRule>?> inboundIpRules;
+
   /// A `inputMappingDefaultValues` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<DomainInputMappingDefaultValues?> inputMappingDefaultValues;
+  late final pulumi.Output<DomainInputMappingDefaultValues?>
+  inputMappingDefaultValues;
+
   /// A `inputMappingFields` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<DomainInputMappingFields?> inputMappingFields;
+
   /// Specifies the schema in which incoming events will be published to this domain. Allowed values are `CloudEventSchemaV1_0`, `CustomEventSchema`, or `EventGridSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> inputSchema;
+
   /// Whether local authentication methods is enabled for the EventGrid Domain. Defaults to `true`.
   late final pulumi.Output<bool?> localAuthEnabled;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the EventGrid Domain resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Primary Shared Access Key associated with the EventGrid Domain.
   late final pulumi.Output<String> primaryAccessKey;
+
   /// Whether or not public network access is allowed for this server. Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the resource group in which the EventGrid Domain exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Secondary Shared Access Key associated with the EventGrid Domain.
   late final pulumi.Output<String> secondaryAccessKey;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -240,33 +257,72 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_eventhub_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:eventhub/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
-        ) {
-    autoCreateTopicWithFirstSubscription = registerOutput<bool?>('autoCreateTopicWithFirstSubscription');
-    autoDeleteTopicWithLastSubscription = registerOutput<bool?>('autoDeleteTopicWithLastSubscription');
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:eventhub/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'secondaryAccessKey',
+        ],
+      ) {
+    autoCreateTopicWithFirstSubscription = registerOutput<bool?>(
+      'autoCreateTopicWithFirstSubscription',
+    );
+    autoDeleteTopicWithLastSubscription = registerOutput<bool?>(
+      'autoDeleteTopicWithLastSubscription',
+    );
     endpoint = registerOutput<String>('endpoint');
-    identity = registerOutput<DomainIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundIpRules = registerOutput<List<DomainInboundIpRule>?>('inboundIpRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainInboundIpRule>(guardedValue, (value) => DomainInboundIpRule.fromMap((value as Map).cast<String, dynamic>())); });
-    inputMappingDefaultValues = registerOutput<DomainInputMappingDefaultValues?>('inputMappingDefaultValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainInputMappingDefaultValues.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputMappingFields = registerOutput<DomainInputMappingFields?>('inputMappingFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainInputMappingFields.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<DomainIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainIdentity.fromMap),
+    );
+    inboundIpRules = registerOutput<List<DomainInboundIpRule>?>(
+      'inboundIpRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainInboundIpRule.fromMap),
+      ),
+    );
+    inputMappingDefaultValues =
+        registerOutput<DomainInputMappingDefaultValues?>(
+          'inputMappingDefaultValues',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DomainInputMappingDefaultValues.fromMap,
+          ),
+        );
+    inputMappingFields = registerOutput<DomainInputMappingFields?>(
+      'inputMappingFields',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainInputMappingFields.fromMap),
+    );
     inputSchema = registerOutput<String?>('inputSchema');
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Domain] resource's state with the given [name] and [id].
@@ -288,27 +344,66 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoCreateTopicWithFirstSubscription = registerOutput<bool?>('autoCreateTopicWithFirstSubscription');
-    autoDeleteTopicWithLastSubscription = registerOutput<bool?>('autoDeleteTopicWithLastSubscription');
+         'azure:eventhub/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoCreateTopicWithFirstSubscription = registerOutput<bool?>(
+      'autoCreateTopicWithFirstSubscription',
+    );
+    autoDeleteTopicWithLastSubscription = registerOutput<bool?>(
+      'autoDeleteTopicWithLastSubscription',
+    );
     endpoint = registerOutput<String>('endpoint');
-    identity = registerOutput<DomainIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundIpRules = registerOutput<List<DomainInboundIpRule>?>('inboundIpRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainInboundIpRule>(guardedValue, (value) => DomainInboundIpRule.fromMap((value as Map).cast<String, dynamic>())); });
-    inputMappingDefaultValues = registerOutput<DomainInputMappingDefaultValues?>('inputMappingDefaultValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainInputMappingDefaultValues.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputMappingFields = registerOutput<DomainInputMappingFields?>('inputMappingFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainInputMappingFields.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<DomainIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainIdentity.fromMap),
+    );
+    inboundIpRules = registerOutput<List<DomainInboundIpRule>?>(
+      'inboundIpRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainInboundIpRule.fromMap),
+      ),
+    );
+    inputMappingDefaultValues =
+        registerOutput<DomainInputMappingDefaultValues?>(
+          'inputMappingDefaultValues',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DomainInputMappingDefaultValues.fromMap,
+          ),
+        );
+    inputMappingFields = registerOutput<DomainInputMappingFields?>(
+      'inputMappingFields',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainInputMappingFields.fromMap),
+    );
     inputSchema = registerOutput<String?>('inputSchema');
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Domain] resource.
@@ -318,24 +413,66 @@ class Domain extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryAccessKey', 'secondaryAccessKey'],
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'secondaryAccessKey',
+        ],
         isResourceReference: true,
       ) {
-    autoCreateTopicWithFirstSubscription = registerOutput<bool?>('autoCreateTopicWithFirstSubscription');
-    autoDeleteTopicWithLastSubscription = registerOutput<bool?>('autoDeleteTopicWithLastSubscription');
+    autoCreateTopicWithFirstSubscription = registerOutput<bool?>(
+      'autoCreateTopicWithFirstSubscription',
+    );
+    autoDeleteTopicWithLastSubscription = registerOutput<bool?>(
+      'autoDeleteTopicWithLastSubscription',
+    );
     endpoint = registerOutput<String>('endpoint');
-    identity = registerOutput<DomainIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundIpRules = registerOutput<List<DomainInboundIpRule>?>('inboundIpRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainInboundIpRule>(guardedValue, (value) => DomainInboundIpRule.fromMap((value as Map).cast<String, dynamic>())); });
-    inputMappingDefaultValues = registerOutput<DomainInputMappingDefaultValues?>('inputMappingDefaultValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainInputMappingDefaultValues.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputMappingFields = registerOutput<DomainInputMappingFields?>('inputMappingFields', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainInputMappingFields.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<DomainIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainIdentity.fromMap),
+    );
+    inboundIpRules = registerOutput<List<DomainInboundIpRule>?>(
+      'inboundIpRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainInboundIpRule.fromMap),
+      ),
+    );
+    inputMappingDefaultValues =
+        registerOutput<DomainInputMappingDefaultValues?>(
+          'inputMappingDefaultValues',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DomainInputMappingDefaultValues.fromMap,
+          ),
+        );
+    inputMappingFields = registerOutput<DomainInputMappingFields?>(
+      'inputMappingFields',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DomainInputMappingFields.fromMap),
+    );
     inputSchema = registerOutput<String?>('inputSchema');
     localAuthEnabled = registerOutput<bool?>('localAuthEnabled');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    name = registerOutput<String>('name');
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

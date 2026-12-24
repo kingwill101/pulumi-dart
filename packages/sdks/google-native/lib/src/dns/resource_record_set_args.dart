@@ -1,55 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rrset_routing_policy.dart';
 
 /// {@template pulumi_dns_v1_resource_record_set_args_doc}
 /// The set of arguments for ResourceRecordSet.
 /// {@endtemplate}
 /// {@macro pulumi_dns_v1_resource_record_set_args_doc}
-class ResourceRecordSetArgs {
+class const ResourceRecordSetArgs({
   /// For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection.
-  final pulumi.Input<String?>? clientOperationId;
-  final pulumi.Input<String?>? kind;
-  final pulumi.Input<String> managedZone;
+  final pulumi.Input<String?>? clientOperationId,
+  final pulumi.Input<String?>? kind,
+  required final pulumi.Input<String> managedZone,
+
   /// For example, www.example.com.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+
   /// Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid ResourceRecordSet contains only rrdata (for static resolution) or a routing_policy (for dynamic resolution).
-  final pulumi.Input<RRSetRoutingPolicy?>? routingPolicy;
+  final pulumi.Input<RRSetRoutingPolicy?>? routingPolicy,
+
   /// As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
-  final pulumi.Input<List<String>?>? rrdatas;
+  final pulumi.Input<List<String>?>? rrdatas,
+
   /// As defined in RFC 4034 (section 3.2).
-  final pulumi.Input<List<String>?>? signatureRrdatas;
+  final pulumi.Input<List<String>?>? signatureRrdatas,
+
   /// Number of seconds that this ResourceRecordSet can be cached by resolvers.
-  final pulumi.Input<int?>? ttl;
+  final pulumi.Input<int?>? ttl,
+
   /// The identifier of a supported record type. See the list of Supported DNS record types.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ResourceRecordSetArgs].
-  /// [clientOperationId] For mutating operation requests only. An optional identifier specified by the client. Must be unique for operation resources in the Operations collection.
-  /// [kind] Optional.
-  /// [managedZone] Required.
-  /// [name] For example, www.example.com.
-  /// [project] Optional.
-  /// [routingPolicy] Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid ResourceRecordSet contains only rrdata (for static resolution) or a routing_policy (for dynamic resolution).
-  /// [rrdatas] As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
-  /// [signatureRrdatas] As defined in RFC 4034 (section 3.2).
-  /// [ttl] Number of seconds that this ResourceRecordSet can be cached by resolvers.
-  /// [type] The identifier of a supported record type. See the list of Supported DNS record types.
-  const ResourceRecordSetArgs({
-    this.clientOperationId,
-    this.kind,
-    required this.managedZone,
-    this.name,
-    this.project,
-    this.routingPolicy,
-    this.rrdatas,
-    this.signatureRrdatas,
-    this.ttl,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientOperationId': ?clientOperationId,
@@ -57,7 +40,11 @@ class ResourceRecordSetArgs {
       'managedZone': managedZone,
       'name': ?name,
       'project': ?project,
-      'routingPolicy': ?pulumi.Input.mapOptionalInputValue<RRSetRoutingPolicy, Map<String, dynamic>>(routingPolicy, (value) => value.toMap()),
+      'routingPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RRSetRoutingPolicy,
+            Map<String, dynamic>
+          >(routingPolicy, (value) => value.toMap()),
       'rrdatas': ?rrdatas,
       'signatureRrdatas': ?signatureRrdatas,
       'ttl': ?ttl,
@@ -65,18 +52,30 @@ class ResourceRecordSetArgs {
     };
   }
 
-  factory ResourceRecordSetArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceRecordSetArgs(
-      clientOperationId: (() { final guardedValue = map['clientOperationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedZone: pulumi.Input.fromValue(map['managedZone'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routingPolicy: (() { final guardedValue = map['routingPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RRSetRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rrdatas: (() { final guardedValue = map['rrdatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      signatureRrdatas: (() { final guardedValue = map['signatureRrdatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientOperationId: pulumi.decodeOptionalInput(
+        map['clientOperationId'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      managedZone: pulumi.decodeInput(map['managedZone'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      routingPolicy: pulumi.decodeOptionalObjectInput(
+        map['routingPolicy'],
+        RRSetRoutingPolicy.fromMap,
+      ),
+      rrdatas: pulumi.decodeOptionalInput(
+        map['rrdatas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      signatureRrdatas: pulumi.decodeOptionalInput(
+        map['signatureRrdatas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeInt),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

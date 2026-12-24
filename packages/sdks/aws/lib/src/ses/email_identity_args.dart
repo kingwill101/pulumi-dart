@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EmailIdentity.
 /// {@endtemplate}
 /// {@macro pulumi_ses_email_identity_email_identity_args_doc}
-class EmailIdentityArgs {
+class const EmailIdentityArgs({
   /// Email address to assign to SES.
-  final pulumi.Input<String> email;
+  required final pulumi.Input<String> email,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [EmailIdentityArgs].
-  /// [email] Email address to assign to SES.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const EmailIdentityArgs({
-    required this.email,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-      'region': ?region,
-    };
+    return <String, dynamic>{'email': email, 'region': ?region};
   }
 
-  factory EmailIdentityArgs.fromMap(Map<String, dynamic> map) {
-    return EmailIdentityArgs(
-      email: pulumi.Input.fromValue(map['email'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeInput(map['email'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

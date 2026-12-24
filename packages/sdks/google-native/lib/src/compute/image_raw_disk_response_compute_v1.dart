@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The parameters of the raw disk image.
-class ImageRawDiskResponseComputeV1 {
+class const ImageRawDiskResponseComputeV1({
   /// The format used to encode and transmit the block device, which should be TAR. This is just a container and transmission format and not a runtime format. Provided by the client when the disk image is created.
-  final pulumi.Input<String> containerType;
+  required final pulumi.Input<String> containerType,
+
   /// [Deprecated] This field is deprecated. An optional SHA1 checksum of the disk image before unpackaging provided by the client when the disk image is created.
-  final pulumi.Input<String> sha1Checksum;
+  required final pulumi.Input<String> sha1Checksum,
+
   /// The full Google Cloud Storage URL where the raw disk image archive is stored. The following are valid formats for the URL: - https://storage.googleapis.com/bucket_name/image_archive_name - https://storage.googleapis.com/bucket_name/folder_name/ image_archive_name In order to create an image, you must provide the full or partial URL of one of the following: - The rawDisk.source URL - The sourceDisk URL - The sourceImage URL - The sourceSnapshot URL
-  final pulumi.Input<String> source;
-
-  /// Creates a new [ImageRawDiskResponseComputeV1].
-  /// [containerType] The format used to encode and transmit the block device, which should be TAR. This is just a container and transmission format and not a runtime format. Provided by the client when the disk image is created.
-  /// [sha1Checksum] [Deprecated] This field is deprecated. An optional SHA1 checksum of the disk image before unpackaging provided by the client when the disk image is created.
-  /// [source] The full Google Cloud Storage URL where the raw disk image archive is stored. The following are valid formats for the URL: - https://storage.googleapis.com/bucket_name/image_archive_name - https://storage.googleapis.com/bucket_name/folder_name/ image_archive_name In order to create an image, you must provide the full or partial URL of one of the following: - The rawDisk.source URL - The sourceDisk URL - The sourceImage URL - The sourceSnapshot URL
-  const ImageRawDiskResponseComputeV1({
-    required this.containerType,
-    required this.sha1Checksum,
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerType': containerType,
@@ -29,11 +21,17 @@ class ImageRawDiskResponseComputeV1 {
     };
   }
 
-  factory ImageRawDiskResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return ImageRawDiskResponseComputeV1(
-      containerType: pulumi.Input.fromValue(map['containerType'] as String),
-      sha1Checksum: pulumi.Input.fromValue(map['sha1Checksum'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerType: pulumi.decodeInput(
+        map['containerType'],
+        pulumi.decodeString,
+      ),
+      sha1Checksum: pulumi.decodeInput(
+        map['sha1Checksum'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
     );
   }
 }

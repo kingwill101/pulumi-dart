@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_target_type_iam_member_args.dart';
 import 'custom_target_type_iam_member_condition.dart';
 import 'custom_target_type_iam_member_state.dart';
@@ -21,12 +22,18 @@ class CustomTargetTypeIamMember extends pulumi.CustomResource {
     CustomTargetTypeIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:clouddeploy/customTargetTypeIamMember:CustomTargetTypeIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<CustomTargetTypeIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomTargetTypeIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:clouddeploy/customTargetTypeIamMember:CustomTargetTypeIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<CustomTargetTypeIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomTargetTypeIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     member = registerOutput<String>('member');
@@ -54,12 +61,18 @@ class CustomTargetTypeIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:clouddeploy/customTargetTypeIamMember:CustomTargetTypeIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<CustomTargetTypeIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomTargetTypeIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:clouddeploy/customTargetTypeIamMember:CustomTargetTypeIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<CustomTargetTypeIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomTargetTypeIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     member = registerOutput<String>('member');
@@ -77,11 +90,17 @@ class CustomTargetTypeIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<CustomTargetTypeIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomTargetTypeIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<CustomTargetTypeIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomTargetTypeIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     member = registerOutput<String>('member');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     role = registerOutput<String>('role');
   }

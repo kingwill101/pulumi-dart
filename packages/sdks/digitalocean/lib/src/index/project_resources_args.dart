@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProjectResources.
 /// {@endtemplate}
 /// {@macro pulumi_index_project_resources_project_resources_args_doc}
-class ProjectResourcesArgs {
+class const ProjectResourcesArgs({
   /// the ID of the project
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// a list of uniform resource names (URNs) for the resources associated with the project
-  final pulumi.Input<List<String>> resources;
-
-  /// Creates a new [ProjectResourcesArgs].
-  /// [project] the ID of the project
-  /// [resources] a list of uniform resource names (URNs) for the resources associated with the project
-  const ProjectResourcesArgs({
-    required this.project,
-    required this.resources,
-  });
-
+  required final pulumi.Input<List<String>> resources,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': project,
-      'resources': resources,
-    };
+    return <String, dynamic>{'project': project, 'resources': resources};
   }
 
-  factory ProjectResourcesArgs.fromMap(Map<String, dynamic> map) {
-    return ProjectResourcesArgs(
-      project: pulumi.Input.fromValue(map['project'] as String),
-      resources: pulumi.Input.fromValue((map['resources'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      resources: pulumi.decodeInput(
+        map['resources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

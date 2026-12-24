@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InvitationAccepter.
 /// {@endtemplate}
 /// {@macro pulumi_macie2_invitation_accepter_invitation_accepter_args_doc}
-class InvitationAccepterArgs {
+class const InvitationAccepterArgs({
   /// AWS account ID for the account that sent the invitation.
-  final pulumi.Input<String> administratorAccountId;
+  required final pulumi.Input<String> administratorAccountId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [InvitationAccepterArgs].
-  /// [administratorAccountId] AWS account ID for the account that sent the invitation.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const InvitationAccepterArgs({
-    required this.administratorAccountId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorAccountId': administratorAccountId,
@@ -27,10 +20,13 @@ class InvitationAccepterArgs {
     };
   }
 
-  factory InvitationAccepterArgs.fromMap(Map<String, dynamic> map) {
-    return InvitationAccepterArgs(
-      administratorAccountId: pulumi.Input.fromValue(map['administratorAccountId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorAccountId: pulumi.decodeInput(
+        map['administratorAccountId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

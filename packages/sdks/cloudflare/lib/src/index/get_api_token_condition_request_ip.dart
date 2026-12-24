@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApiTokenConditionRequestIp {
+class const GetApiTokenConditionRequestIp({
   /// List of IPv4/IPv6 CIDR addresses.
-  final pulumi.Input<List<String>> ins;
+  required final pulumi.Input<List<String>> ins,
+
   /// List of IPv4/IPv6 CIDR addresses.
-  final pulumi.Input<List<String>> notIns;
-
-  /// Creates a new [GetApiTokenConditionRequestIp].
-  /// [ins] List of IPv4/IPv6 CIDR addresses.
-  /// [notIns] List of IPv4/IPv6 CIDR addresses.
-  const GetApiTokenConditionRequestIp({
-    required this.ins,
-    required this.notIns,
-  });
-
+  required final pulumi.Input<List<String>> notIns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ins': ins,
-      'notIns': notIns,
-    };
+    return <String, dynamic>{'ins': ins, 'notIns': notIns};
   }
 
-  factory GetApiTokenConditionRequestIp.fromMap(Map<String, dynamic> map) {
-    return GetApiTokenConditionRequestIp(
-      ins: pulumi.Input.fromValue((map['ins'] as List).cast<String>()),
-      notIns: pulumi.Input.fromValue((map['notIns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ins: pulumi.decodeInput(
+        map['ins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notIns: pulumi.decodeInput(
+        map['notIns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

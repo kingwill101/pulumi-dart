@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'archive_args.dart';
 import 'archive_retention.dart';
 import 'archive_retention_actual.dart';
@@ -133,26 +134,36 @@ import 'archive_state.dart';
 class Archive extends pulumi.CustomResource {
   /// ARN of the archive.
   late final pulumi.Output<String> arn;
+
   /// Timestamp of when the archive was created.
   late final pulumi.Output<String> createdTimestamp;
+
   /// ARN of the KMS key used to encrypt the archive.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Timestamp of when the archive was updated.
   late final pulumi.Output<String> lastUpdatedTimestamp;
+
   /// Name of the archive.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Retention policy for the archive. See `retention` Block.
   late final pulumi.Output<ArchiveRetention?> retention;
+
   /// Effective retention policy for the archive, including the default (`SIX_MONTHS`) when no `retention` block is configured. See `retentionActual` Block below.
   late final pulumi.Output<List<ArchiveRetentionActual>> retentionActuals;
+
   /// Current state of the archive. Always set to `ACTIVE` and will only be set to `PENDING_DELETION` when the archive is deleted.
   late final pulumi.Output<String> state;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -165,22 +176,45 @@ class Archive extends pulumi.CustomResource {
     ArchiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/archive:Archive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:mailmanager/archive:Archive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    retention = registerOutput<ArchiveRetention?>('retention', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ArchiveRetention.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionActuals = registerOutput<List<ArchiveRetentionActual>>('retentionActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArchiveRetentionActual>(guardedValue, (value) => ArchiveRetentionActual.fromMap((value as Map).cast<String, dynamic>())); });
+    retention = registerOutput<ArchiveRetention?>(
+      'retention',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ArchiveRetention.fromMap),
+    );
+    retentionActuals = registerOutput<List<ArchiveRetentionActual>>(
+      'retentionActuals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ArchiveRetentionActual.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Archive] resource's state with the given [name] and [id].
@@ -202,22 +236,45 @@ class Archive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/archive:Archive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mailmanager/archive:Archive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    retention = registerOutput<ArchiveRetention?>('retention', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ArchiveRetention.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionActuals = registerOutput<List<ArchiveRetentionActual>>('retentionActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArchiveRetentionActual>(guardedValue, (value) => ArchiveRetentionActual.fromMap((value as Map).cast<String, dynamic>())); });
+    retention = registerOutput<ArchiveRetention?>(
+      'retention',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ArchiveRetention.fromMap),
+    );
+    retentionActuals = registerOutput<List<ArchiveRetentionActual>>(
+      'retentionActuals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ArchiveRetentionActual.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Archive] resource.
@@ -233,12 +290,35 @@ class Archive extends pulumi.CustomResource {
     createdTimestamp = registerOutput<String>('createdTimestamp');
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    retention = registerOutput<ArchiveRetention?>('retention', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ArchiveRetention.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    retentionActuals = registerOutput<List<ArchiveRetentionActual>>('retentionActuals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArchiveRetentionActual>(guardedValue, (value) => ArchiveRetentionActual.fromMap((value as Map).cast<String, dynamic>())); });
+    retention = registerOutput<ArchiveRetention?>(
+      'retention',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ArchiveRetention.fromMap),
+    );
+    retentionActuals = registerOutput<List<ArchiveRetentionActual>>(
+      'retentionActuals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ArchiveRetentionActual.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

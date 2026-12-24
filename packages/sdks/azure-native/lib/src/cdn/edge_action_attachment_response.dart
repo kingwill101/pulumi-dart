@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Edge action attachment information
-class EdgeActionAttachmentResponse {
+class const EdgeActionAttachmentResponse({
   /// The attached resource Id
-  final pulumi.Input<String> attachedResourceId;
+  required final pulumi.Input<String> attachedResourceId,
+
   /// The edge action attachment id
-  final pulumi.Input<String> id;
-
-  /// Creates a new [EdgeActionAttachmentResponse].
-  /// [attachedResourceId] The attached resource Id
-  /// [id] The edge action attachment id
-  const EdgeActionAttachmentResponse({
-    required this.attachedResourceId,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachedResourceId': attachedResourceId,
@@ -24,10 +17,13 @@ class EdgeActionAttachmentResponse {
     };
   }
 
-  factory EdgeActionAttachmentResponse.fromMap(Map<String, dynamic> map) {
-    return EdgeActionAttachmentResponse(
-      attachedResourceId: pulumi.Input.fromValue(map['attachedResourceId'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachedResourceId: pulumi.decodeInput(
+        map['attachedResourceId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

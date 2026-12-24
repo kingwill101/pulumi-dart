@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainAdvancedSecurityOptionsMasterUserOptions {
+class const DomainAdvancedSecurityOptionsMasterUserOptions({
   /// ARN for the main user. Only specify if `internalUserDatabaseEnabled` is not set or set to `false`.
-  final pulumi.Input<String?>? masterUserArn;
+  final pulumi.Input<String?>? masterUserArn,
+
   /// Main user's username, which is stored in the Amazon OpenSearch Service domain's internal database. Only specify if `internalUserDatabaseEnabled` is set to `true`.
-  final pulumi.Input<String?>? masterUserName;
+  final pulumi.Input<String?>? masterUserName,
+
   /// Main user's password, which is stored in the Amazon OpenSearch Service domain's internal database. Only specify if `internalUserDatabaseEnabled` is set to `true`.
-  final pulumi.Input<String?>? masterUserPassword;
-
-  /// Creates a new [DomainAdvancedSecurityOptionsMasterUserOptions].
-  /// [masterUserArn] ARN for the main user. Only specify if `internalUserDatabaseEnabled` is not set or set to `false`.
-  /// [masterUserName] Main user's username, which is stored in the Amazon OpenSearch Service domain's internal database. Only specify if `internalUserDatabaseEnabled` is set to `true`.
-  /// [masterUserPassword] Main user's password, which is stored in the Amazon OpenSearch Service domain's internal database. Only specify if `internalUserDatabaseEnabled` is set to `true`.
-  const DomainAdvancedSecurityOptionsMasterUserOptions({
-    this.masterUserArn,
-    this.masterUserName,
-    this.masterUserPassword,
-  });
-
+  final pulumi.Input<String?>? masterUserPassword,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'masterUserArn': ?masterUserArn,
@@ -28,11 +20,20 @@ class DomainAdvancedSecurityOptionsMasterUserOptions {
     };
   }
 
-  factory DomainAdvancedSecurityOptionsMasterUserOptions.fromMap(Map<String, dynamic> map) {
-    return DomainAdvancedSecurityOptionsMasterUserOptions(
-      masterUserArn: (() { final guardedValue = map['masterUserArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      masterUserName: (() { final guardedValue = map['masterUserName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      masterUserPassword: (() { final guardedValue = map['masterUserPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      masterUserArn: pulumi.decodeOptionalInput(
+        map['masterUserArn'],
+        pulumi.decodeString,
+      ),
+      masterUserName: pulumi.decodeOptionalInput(
+        map['masterUserName'],
+        pulumi.decodeString,
+      ),
+      masterUserPassword: pulumi.decodeOptionalInput(
+        map['masterUserPassword'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

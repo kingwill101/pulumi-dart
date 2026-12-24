@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of InstanceIpv4Prefix
-class InstanceIpv4Prefix {
+class const InstanceIpv4Prefix({
   /// &lt;p&gt;One or more IPv4 prefixes assigned to the network interface.&lt;/p&gt;
-  final pulumi.Input<String?>? ipv4Prefix;
-
-  /// Creates a new [InstanceIpv4Prefix].
-  /// [ipv4Prefix] &lt;p&gt;One or more IPv4 prefixes assigned to the network interface.&lt;/p&gt;
-  const InstanceIpv4Prefix({
-    this.ipv4Prefix,
-  });
-
+  final pulumi.Input<String?>? ipv4Prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipv4Prefix': ?ipv4Prefix,
-    };
+    return <String, dynamic>{'ipv4Prefix': ?ipv4Prefix};
   }
 
-  factory InstanceIpv4Prefix.fromMap(Map<String, dynamic> map) {
-    return InstanceIpv4Prefix(
-      ipv4Prefix: (() { final guardedValue = map['ipv4Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv4Prefix: pulumi.decodeOptionalInput(
+        map['ipv4Prefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

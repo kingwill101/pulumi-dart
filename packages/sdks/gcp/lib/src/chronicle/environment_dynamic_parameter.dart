@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentDynamicParameter {
+class const EnvironmentDynamicParameter({
   /// The ID of the dynamic parameter.
-  final pulumi.Input<int> dynamicParameterId;
+  required final pulumi.Input<int> dynamicParameterId,
+
   /// (Output)
   /// The ID of the environment.
-  final pulumi.Input<int?>? environmentId;
+  final pulumi.Input<int?>? environmentId,
+
   /// The value of the dynamic parameter.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [EnvironmentDynamicParameter].
-  /// [dynamicParameterId] The ID of the dynamic parameter.
-  /// [environmentId] (Output)
-  /// [value] The value of the dynamic parameter.
-  const EnvironmentDynamicParameter({
-    required this.dynamicParameterId,
-    this.environmentId,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dynamicParameterId': dynamicParameterId,
@@ -29,11 +21,17 @@ class EnvironmentDynamicParameter {
     };
   }
 
-  factory EnvironmentDynamicParameter.fromMap(Map<String, dynamic> map) {
-    return EnvironmentDynamicParameter(
-      dynamicParameterId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['dynamicParameterId'])),
-      environmentId: (() { final guardedValue = map['environmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dynamicParameterId: pulumi.decodeInput(
+        map['dynamicParameterId'],
+        pulumi.decodeInt,
+      ),
+      environmentId: pulumi.decodeOptionalInput(
+        map['environmentId'],
+        pulumi.decodeInt,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

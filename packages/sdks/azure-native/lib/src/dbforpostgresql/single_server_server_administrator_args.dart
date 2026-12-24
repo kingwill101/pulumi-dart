@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SingleServerServerAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_dbforpostgresql_single_server_server_administrator_args_doc}
-class SingleServerServerAdministratorArgs {
+class const SingleServerServerAdministratorArgs({
   /// The type of administrator.
-  final pulumi.Input<dynamic> administratorType;
+  required final pulumi.Input<dynamic> administratorType,
+
   /// The server administrator login account name.
-  final pulumi.Input<String> login;
+  required final pulumi.Input<String> login,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The server administrator Sid (Secure ID).
-  final pulumi.Input<String> sid;
+  required final pulumi.Input<String> sid,
+
   /// The server Active Directory Administrator tenant id.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [SingleServerServerAdministratorArgs].
-  /// [administratorType] The type of administrator.
-  /// [login] The server administrator login account name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  /// [sid] The server administrator Sid (Secure ID).
-  /// [tenantId] The server Active Directory Administrator tenant id.
-  const SingleServerServerAdministratorArgs({
-    required this.administratorType,
-    required this.login,
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.sid,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorType': administratorType,
@@ -47,14 +36,20 @@ class SingleServerServerAdministratorArgs {
     };
   }
 
-  factory SingleServerServerAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return SingleServerServerAdministratorArgs(
-      administratorType: pulumi.Input.fromValue(map['administratorType']),
-      login: pulumi.Input.fromValue(map['login'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      sid: pulumi.Input.fromValue(map['sid'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorType: pulumi.decodeInput(
+        map['administratorType'],
+        (value) => value,
+      ),
+      login: pulumi.decodeInput(map['login'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      sid: pulumi.decodeInput(map['sid'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

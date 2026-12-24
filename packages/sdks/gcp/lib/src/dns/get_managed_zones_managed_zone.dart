@@ -2,37 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedZonesManagedZone {
-  final pulumi.Input<String> description;
-  final pulumi.Input<String> dnsName;
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> managedZoneId;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<List<String>> nameServers;
+class const GetManagedZonesManagedZone({
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<String> dnsName,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> managedZoneId,
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<List<String>> nameServers,
+
   /// The ID of the project containing Google Cloud DNS zones. If this is not provided the default project will be used.
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> visibility;
-
-  /// Creates a new [GetManagedZonesManagedZone].
-  /// [description] Required.
-  /// [dnsName] Required.
-  /// [id] Required.
-  /// [managedZoneId] Required.
-  /// [name] Optional.
-  /// [nameServers] Required.
-  /// [project] The ID of the project containing Google Cloud DNS zones. If this is not provided the default project will be used.
-  /// [visibility] Required.
-  const GetManagedZonesManagedZone({
-    required this.description,
-    required this.dnsName,
-    required this.id,
-    required this.managedZoneId,
-    this.name,
-    required this.nameServers,
-    this.project,
-    required this.visibility,
-  });
-
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> visibility,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -46,16 +27,22 @@ class GetManagedZonesManagedZone {
     };
   }
 
-  factory GetManagedZonesManagedZone.fromMap(Map<String, dynamic> map) {
-    return GetManagedZonesManagedZone(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      dnsName: pulumi.Input.fromValue(map['dnsName'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      managedZoneId: pulumi.Input.fromValue(map['managedZoneId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nameServers: pulumi.Input.fromValue((map['nameServers'] as List).cast<String>()),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visibility: pulumi.Input.fromValue(map['visibility'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      dnsName: pulumi.decodeInput(map['dnsName'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      managedZoneId: pulumi.decodeInput(
+        map['managedZoneId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nameServers: pulumi.decodeInput(
+        map['nameServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      visibility: pulumi.decodeInput(map['visibility'], pulumi.decodeString),
     );
   }
 }

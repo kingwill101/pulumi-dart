@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The kind of the DataSource.
-enum DataSourceKind implements pulumi.PulumiEnum<String> {
+enum DataSourceKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWindowsEvent("WindowsEvent"),
   valueWindowsPerformanceCounter("WindowsPerformanceCounter"),
   valueIISLogs("IISLogs"),
@@ -17,7 +18,9 @@ enum DataSourceKind implements pulumi.PulumiEnum<String> {
   valueChangeTrackingCustomPath("ChangeTrackingCustomPath"),
   valueChangeTrackingPath("ChangeTrackingPath"),
   valueChangeTrackingServices("ChangeTrackingServices"),
-  valueChangeTrackingDataTypeConfiguration("ChangeTrackingDataTypeConfiguration"),
+  valueChangeTrackingDataTypeConfiguration(
+    "ChangeTrackingDataTypeConfiguration",
+  ),
   valueChangeTrackingDefaultRegistry("ChangeTrackingDefaultRegistry"),
   valueChangeTrackingRegistry("ChangeTrackingRegistry"),
   valueChangeTrackingLinuxPath("ChangeTrackingLinuxPath"),
@@ -25,10 +28,18 @@ enum DataSourceKind implements pulumi.PulumiEnum<String> {
   valueChangeTrackingContentLocation("ChangeTrackingContentLocation"),
   valueWindowsTelemetry("WindowsTelemetry"),
   valueOffice365("Office365"),
-  valueSecurityWindowsBaselineConfiguration("SecurityWindowsBaselineConfiguration"),
-  valueSecurityCenterSecurityWindowsBaselineConfiguration("SecurityCenterSecurityWindowsBaselineConfiguration"),
-  valueSecurityEventCollectionConfiguration("SecurityEventCollectionConfiguration"),
-  valueSecurityInsightsSecurityEventCollectionConfiguration("SecurityInsightsSecurityEventCollectionConfiguration"),
+  valueSecurityWindowsBaselineConfiguration(
+    "SecurityWindowsBaselineConfiguration",
+  ),
+  valueSecurityCenterSecurityWindowsBaselineConfiguration(
+    "SecurityCenterSecurityWindowsBaselineConfiguration",
+  ),
+  valueSecurityEventCollectionConfiguration(
+    "SecurityEventCollectionConfiguration",
+  ),
+  valueSecurityInsightsSecurityEventCollectionConfiguration(
+    "SecurityInsightsSecurityEventCollectionConfiguration",
+  ),
   valueImportComputerGroup("ImportComputerGroup"),
   valueNetworkMonitoring("NetworkMonitoring"),
   valueItsm("Itsm"),
@@ -36,16 +47,45 @@ enum DataSourceKind implements pulumi.PulumiEnum<String> {
   valueApplicationInsights("ApplicationInsights"),
   valueSqlDataClassification("SqlDataClassification");
 
-  const DataSourceKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DataSourceKind fromValue(String value) {
-    for (final item in DataSourceKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DataSourceKind value: $value');
-  }
+  static DataSourceKind fromValue(String value) => switch (value) {
+    "WindowsEvent" => .valueWindowsEvent,
+    "WindowsPerformanceCounter" => .valueWindowsPerformanceCounter,
+    "IISLogs" => .valueIISLogs,
+    "LinuxSyslog" => .valueLinuxSyslog,
+    "LinuxSyslogCollection" => .valueLinuxSyslogCollection,
+    "LinuxPerformanceObject" => .valueLinuxPerformanceObject,
+    "LinuxPerformanceCollection" => .valueLinuxPerformanceCollection,
+    "CustomLog" => .valueCustomLog,
+    "CustomLogCollection" => .valueCustomLogCollection,
+    "AzureAuditLog" => .valueAzureAuditLog,
+    "AzureActivityLog" => .valueAzureActivityLog,
+    "GenericDataSource" => .valueGenericDataSource,
+    "ChangeTrackingCustomPath" => .valueChangeTrackingCustomPath,
+    "ChangeTrackingPath" => .valueChangeTrackingPath,
+    "ChangeTrackingServices" => .valueChangeTrackingServices,
+    "ChangeTrackingDataTypeConfiguration" =>
+      .valueChangeTrackingDataTypeConfiguration,
+    "ChangeTrackingDefaultRegistry" => .valueChangeTrackingDefaultRegistry,
+    "ChangeTrackingRegistry" => .valueChangeTrackingRegistry,
+    "ChangeTrackingLinuxPath" => .valueChangeTrackingLinuxPath,
+    "LinuxChangeTrackingPath" => .valueLinuxChangeTrackingPath,
+    "ChangeTrackingContentLocation" => .valueChangeTrackingContentLocation,
+    "WindowsTelemetry" => .valueWindowsTelemetry,
+    "Office365" => .valueOffice365,
+    "SecurityWindowsBaselineConfiguration" =>
+      .valueSecurityWindowsBaselineConfiguration,
+    "SecurityCenterSecurityWindowsBaselineConfiguration" =>
+      .valueSecurityCenterSecurityWindowsBaselineConfiguration,
+    "SecurityEventCollectionConfiguration" =>
+      .valueSecurityEventCollectionConfiguration,
+    "SecurityInsightsSecurityEventCollectionConfiguration" =>
+      .valueSecurityInsightsSecurityEventCollectionConfiguration,
+    "ImportComputerGroup" => .valueImportComputerGroup,
+    "NetworkMonitoring" => .valueNetworkMonitoring,
+    "Itsm" => .valueItsm,
+    "DnsAnalytics" => .valueDnsAnalytics,
+    "ApplicationInsights" => .valueApplicationInsights,
+    "SqlDataClassification" => .valueSqlDataClassification,
+    _ => throw ArgumentError('Unknown DataSourceKind value: $value'),
+  };
 }

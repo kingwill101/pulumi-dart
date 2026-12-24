@@ -1,31 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getEncryptionScope.
-class GetEncryptionScopeResult {
+class const GetEncryptionScopeResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The ID of the Key Vault Key.
-  final String? keyVaultKeyId;
-  final String? name;
+  final String? keyVaultKeyId,
+  final String? name,
+
   /// The source of the Storage Encryption Scope.
-  final String? source;
-  final String? storageAccountId;
-
-  /// Creates a new [GetEncryptionScopeResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [keyVaultKeyId] The ID of the Key Vault Key.
-  /// [name] Optional.
-  /// [source] The source of the Storage Encryption Scope.
-  /// [storageAccountId] Optional.
-  const GetEncryptionScopeResult({
-    this.id,
-    this.keyVaultKeyId,
-    this.name,
-    this.source,
-    this.storageAccountId,
-  });
-
+  final String? source,
+  final String? storageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -36,13 +25,19 @@ class GetEncryptionScopeResult {
     };
   }
 
-  factory GetEncryptionScopeResult.fromMap(Map<String, dynamic> map) {
-    return GetEncryptionScopeResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyVaultKeyId: (() { final guardedValue = map['keyVaultKeyId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      keyVaultKeyId: pulumi.decodeOptional(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      source: pulumi.decodeOptional(map['source'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeOptional(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

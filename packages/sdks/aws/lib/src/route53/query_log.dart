@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'query_log_args.dart';
 import 'query_log_state.dart';
 
@@ -410,8 +411,10 @@ import 'query_log_state.dart';
 class QueryLog extends pulumi.CustomResource {
   /// ARN of the Query Logging Config.
   late final pulumi.Output<String> arn;
+
   /// CloudWatch log group ARN to send query logs.
   late final pulumi.Output<String> cloudwatchLogGroupArn;
+
   /// Route53 hosted zone ID to enable query logs.
   late final pulumi.Output<String> zoneId;
 
@@ -424,11 +427,11 @@ class QueryLog extends pulumi.CustomResource {
     QueryLogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/queryLog:QueryLog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:route53/queryLog:QueryLog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     cloudwatchLogGroupArn = registerOutput<String>('cloudwatchLogGroupArn');
     zoneId = registerOutput<String>('zoneId');
@@ -453,11 +456,11 @@ class QueryLog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/queryLog:QueryLog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53/queryLog:QueryLog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     cloudwatchLogGroupArn = registerOutput<String>('cloudwatchLogGroupArn');
     zoneId = registerOutput<String>('zoneId');

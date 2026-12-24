@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by greet.
-class GreetResult {
-  final String? greeting;
-
-  /// Creates a new [GreetResult].
-  /// [greeting] Optional.
-  const GreetResult({
-    this.greeting,
-  });
-
+class const GreetResult({
+  final String? greeting,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'greeting': ?greeting,
     };
   }
 
-  factory GreetResult.fromMap(Map<String, dynamic> map) {
-    return GreetResult(
-      greeting: (() { final guardedValue = map['greeting']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      greeting: pulumi.decodeOptional(map['greeting'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// OTLP Receiver.
-class OtlpReceiver {
+class const OtlpReceiver({
   /// OTLP GRPC endpoint definition. Example: 0.0.0.0:&lt;port&gt;.
-  final pulumi.Input<String> endpoint;
-
-  /// Creates a new [OtlpReceiver].
-  /// [endpoint] OTLP GRPC endpoint definition. Example: 0.0.0.0:&lt;port&gt;.
-  const OtlpReceiver({
-    required this.endpoint,
-  });
-
+  required final pulumi.Input<String> endpoint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endpoint': endpoint,
-    };
+    return <String, dynamic>{'endpoint': endpoint};
   }
 
-  factory OtlpReceiver.fromMap(Map<String, dynamic> map) {
-    return OtlpReceiver(
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
     );
   }
 }

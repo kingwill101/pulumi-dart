@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_routing_catch_all_action.dart';
 import 'email_routing_catch_all_args.dart';
 import 'email_routing_catch_all_matcher.dart';
@@ -219,22 +220,29 @@ import 'email_routing_catch_all_state.dart';
 class EmailRoutingCatchAll extends pulumi.CustomResource {
   /// List actions for the catch-all routing rule.
   late final pulumi.Output<List<EmailRoutingCatchAllAction>> actions;
+
   /// Routing rule status.
   late final pulumi.Output<bool> enabled;
+
   /// List of matchers for the catch-all routing rule.
   late final pulumi.Output<List<EmailRoutingCatchAllMatcher>> matchers;
+
   /// Routing rule name.
   late final pulumi.Output<String?> name;
+
   /// Public tag (script_tag) of the Worker that owns this rule. Required when
   /// `source` is `wrangler`.
   late final pulumi.Output<String?> ownerWorkerTag;
+
   /// Who manages the rule. `api` covers dashboard, generic API, and Terraform;
   /// `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults
   /// to `api` when omitted on write.
   /// Available values: "api", "wrangler".
   late final pulumi.Output<String> source;
+
   /// Routing rule tag. (Deprecated, replaced by routing rule identifier)
   late final pulumi.Output<String> tag;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -247,14 +255,28 @@ class EmailRoutingCatchAll extends pulumi.CustomResource {
     EmailRoutingCatchAllArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingCatchAll:EmailRoutingCatchAll',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    actions = registerOutput<List<EmailRoutingCatchAllAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingCatchAllAction>(guardedValue, (value) => EmailRoutingCatchAllAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/emailRoutingCatchAll:EmailRoutingCatchAll',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    actions = registerOutput<List<EmailRoutingCatchAllAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingCatchAllAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    matchers = registerOutput<List<EmailRoutingCatchAllMatcher>>('matchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingCatchAllMatcher>(guardedValue, (value) => EmailRoutingCatchAllMatcher.fromMap((value as Map).cast<String, dynamic>())); });
+    matchers = registerOutput<List<EmailRoutingCatchAllMatcher>>(
+      'matchers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingCatchAllMatcher.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     ownerWorkerTag = registerOutput<String?>('ownerWorkerTag');
     source = registerOutput<String>('source');
@@ -281,14 +303,28 @@ class EmailRoutingCatchAll extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/emailRoutingCatchAll:EmailRoutingCatchAll',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<EmailRoutingCatchAllAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingCatchAllAction>(guardedValue, (value) => EmailRoutingCatchAllAction.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/emailRoutingCatchAll:EmailRoutingCatchAll',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<EmailRoutingCatchAllAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingCatchAllAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    matchers = registerOutput<List<EmailRoutingCatchAllMatcher>>('matchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingCatchAllMatcher>(guardedValue, (value) => EmailRoutingCatchAllMatcher.fromMap((value as Map).cast<String, dynamic>())); });
+    matchers = registerOutput<List<EmailRoutingCatchAllMatcher>>(
+      'matchers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingCatchAllMatcher.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     ownerWorkerTag = registerOutput<String?>('ownerWorkerTag');
     source = registerOutput<String>('source');
@@ -305,10 +341,24 @@ class EmailRoutingCatchAll extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<EmailRoutingCatchAllAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingCatchAllAction>(guardedValue, (value) => EmailRoutingCatchAllAction.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<EmailRoutingCatchAllAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingCatchAllAction.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    matchers = registerOutput<List<EmailRoutingCatchAllMatcher>>('matchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EmailRoutingCatchAllMatcher>(guardedValue, (value) => EmailRoutingCatchAllMatcher.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String?>('name');
+    matchers = registerOutput<List<EmailRoutingCatchAllMatcher>>(
+      'matchers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EmailRoutingCatchAllMatcher.fromMap),
+      ),
+    );
+    name = registerOutput<String?>('name');
     ownerWorkerTag = registerOutput<String?>('ownerWorkerTag');
     source = registerOutput<String>('source');
     tag = registerOutput<String>('tag');

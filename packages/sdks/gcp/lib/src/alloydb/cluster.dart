@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_automated_backup_policy.dart';
 import 'cluster_backup_source.dart';
@@ -2432,34 +2433,47 @@ class Cluster extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// The automated backup policy for this cluster. AutomatedBackupPolicy is disabled by default.
   /// Structure is documented below.
   late final pulumi.Output<ClusterAutomatedBackupPolicy> automatedBackupPolicy;
+
   /// Cluster created from backup.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterBackupSource>> backupSources;
+
   /// Cluster created from a BackupDR backup.
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterBackupdrBackupSource>> backupdrBackupSources;
+  late final pulumi.Output<List<ClusterBackupdrBackupSource>>
+  backupdrBackupSources;
+
   /// The ID of the alloydb cluster.
   late final pulumi.Output<String> clusterId;
+
   /// The type of cluster. If not set, defaults to PRIMARY.
   /// Default value is `PRIMARY`.
   /// Possible values are: `PRIMARY`, `SECONDARY`.
   late final pulumi.Output<String?> clusterType;
+
   /// The continuous backup config for this cluster.
   /// If no policy is provided then the default policy will be used. The default policy takes one backup a day and retains backups for 14 days.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterContinuousBackupConfig> continuousBackupConfig;
+  late final pulumi.Output<ClusterContinuousBackupConfig>
+  continuousBackupConfig;
+
   /// ContinuousBackupInfo describes the continuous backup properties of a cluster.
   /// Structure is documented below.
-  late final pulumi.Output<List<ClusterContinuousBackupInfo>> continuousBackupInfos;
+  late final pulumi.Output<List<ClusterContinuousBackupInfo>>
+  continuousBackupInfos;
+
   /// The database engine major version. This is an optional field and it's populated at the Cluster creation time.
   /// Note: Changing this field to a higer version results in upgrading the AlloyDB cluster which is an irreversible change.
   late final pulumi.Output<String> databaseVersion;
+
   /// Configuration for Dataplex integration. This is an optional field. If not set, Dataplex integration will be enabled by default.
   /// Structure is documented below.
   late final pulumi.Output<ClusterDataplexConfig> dataplexConfig;
+
   /// Policy to determine if the cluster should be deleted forcefully.
   /// Deleting a cluster forcefully, deletes the cluster and all its associated instances within the cluster.
   /// Deleting a Secondary cluster with a secondary instance REQUIRES setting deletionPolicy = "FORCE" otherwise an error is returned. This is needed as there is no support to delete just the secondary instance, and the only way to delete secondary instance is to delete the associated secondary cluster forcefully which also deletes the secondary instance.
@@ -2472,86 +2486,118 @@ class Cluster extends pulumi.CustomResource {
   ///
   /// Possible values: DEFAULT, FORCE, PREVENT, ABANDON, DELETE
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether Terraform will be prevented from destroying the cluster.
   /// When the field is set to true or unset in Terraform state, a `pulumi up`
   /// or `terraform destroy` that would delete the cluster will fail.
   /// When the field is set to false, deleting the cluster is allowed.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// User-settable and human-readable display name for the Cluster.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// EncryptionConfig describes the encryption config of a cluster or a backup that is encrypted with a CMEK (customer-managed encryption key).
   /// Structure is documented below.
   late final pulumi.Output<ClusterEncryptionConfig?> encryptionConfig;
+
   /// (Output)
   /// Output only. The encryption information for the WALs and backups required for ContinuousBackup.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterEncryptionInfo>> encryptionInfos;
+
   /// For Resource freshness validation (https://google.aip.dev/154)
   late final pulumi.Output<String?> etag;
+
   /// Initial user to setup during cluster creation. If unset for new Clusters, a postgres role with null password is created. You will need to create additional users or set the password in order to log in.
   /// Structure is documented below.
   late final pulumi.Output<ClusterInitialUser?> initialUser;
+
   /// User-defined labels for the alloydb cluster.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location where the alloydb cluster should reside.
   late final pulumi.Output<String> location;
+
   /// MaintenanceUpdatePolicy defines the policy for system updates.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterMaintenanceUpdatePolicy?> maintenanceUpdatePolicy;
+  late final pulumi.Output<ClusterMaintenanceUpdatePolicy?>
+  maintenanceUpdatePolicy;
+
   /// Cluster created via DMS migration.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterMigrationSource>> migrationSources;
+
   /// The name of the cluster resource.
   late final pulumi.Output<String> name;
+
   /// Metadata related to network configuration.
   /// Structure is documented below.
   late final pulumi.Output<ClusterNetworkConfig> networkConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configuration for Private Service Connect (PSC) for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<ClusterPscConfig?> pscConfig;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Output only. Reconciling (https://google.aip.dev/128#reconciliation).
   /// Set to true if the current state of Cluster does not match the user's intended state, and the service is actively updating the resource to reconcile them.
   /// This can happen due to user-triggered updates or system actions like failover or maintenance.
   late final pulumi.Output<bool> reconciling;
+
   /// The source when restoring from a backup. Conflicts with 'restore_continuous_backup_source', 'restore_backupdr_backup_source' and 'restore_backupdr_pitr_source', they can't be set together.
   /// Structure is documented below.
   late final pulumi.Output<ClusterRestoreBackupSource?> restoreBackupSource;
+
   /// The source when restoring from a backup. Conflicts with 'restore_continuous_backup_source',  'restore_backup_source' and 'restore_backupdr_pitr_source', they can't be set together.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterRestoreBackupdrBackupSource?> restoreBackupdrBackupSource;
+  late final pulumi.Output<ClusterRestoreBackupdrBackupSource?>
+  restoreBackupdrBackupSource;
+
   /// The BackupDR source used for point in time recovery. Conflicts with 'restore_backupdr_backup_source', 'restore_continuous_backup_source' and 'restore_backupdr_backup_source', they can't be set togeter.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterRestoreBackupdrPitrSource?> restoreBackupdrPitrSource;
+  late final pulumi.Output<ClusterRestoreBackupdrPitrSource?>
+  restoreBackupdrPitrSource;
+
   /// The source when restoring via point in time recovery (PITR). Conflicts with 'restore_backup_source', 'restore_backupdr_backup_source' and 'restore_backupdr_pitr_source', they can't be set together.
   /// Structure is documented below.
-  late final pulumi.Output<ClusterRestoreContinuousBackupSource?> restoreContinuousBackupSource;
+  late final pulumi.Output<ClusterRestoreContinuousBackupSource?>
+  restoreContinuousBackupSource;
+
   /// Configuration of the secondary cluster for Cross Region Replication. This should be set if and only if the cluster is of type SECONDARY.
   /// Structure is documented below.
   late final pulumi.Output<ClusterSecondaryConfig?> secondaryConfig;
+
   /// Set to true to skip awaiting on the major version upgrade of the cluster.
   /// Possible values: true, false
   /// Default value: "true"
   late final pulumi.Output<bool?> skipAwaitMajorVersionUpgrade;
+
   /// Output only. The current serving state of the cluster.
   late final pulumi.Output<String> state;
+
   /// The subscrition type of cluster.
   /// Possible values are: `TRIAL`, `STANDARD`.
   late final pulumi.Output<String> subscriptionType;
+
   /// Contains information and all metadata related to TRIAL clusters.
   /// Structure is documented below.
   late final pulumi.Output<List<ClusterTrialMetadata>> trialMetadatas;
+
   /// The system-generated UID of the resource.
   late final pulumi.Output<String> uid;
 
@@ -2564,50 +2610,191 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:alloydb/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    automatedBackupPolicy = registerOutput<ClusterAutomatedBackupPolicy>('automatedBackupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutomatedBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backupSources = registerOutput<List<ClusterBackupSource>>('backupSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterBackupSource>(guardedValue, (value) => ClusterBackupSource.fromMap((value as Map).cast<String, dynamic>())); });
-    backupdrBackupSources = registerOutput<List<ClusterBackupdrBackupSource>>('backupdrBackupSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterBackupdrBackupSource>(guardedValue, (value) => ClusterBackupdrBackupSource.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:alloydb/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    automatedBackupPolicy = registerOutput<ClusterAutomatedBackupPolicy>(
+      'automatedBackupPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterAutomatedBackupPolicy.fromMap,
+      ),
+    );
+    backupSources = registerOutput<List<ClusterBackupSource>>(
+      'backupSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterBackupSource.fromMap),
+      ),
+    );
+    backupdrBackupSources = registerOutput<List<ClusterBackupdrBackupSource>>(
+      'backupdrBackupSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterBackupdrBackupSource.fromMap),
+      ),
+    );
     clusterId = registerOutput<String>('clusterId');
     clusterType = registerOutput<String?>('clusterType');
-    continuousBackupConfig = registerOutput<ClusterContinuousBackupConfig>('continuousBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterContinuousBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    continuousBackupInfos = registerOutput<List<ClusterContinuousBackupInfo>>('continuousBackupInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterContinuousBackupInfo>(guardedValue, (value) => ClusterContinuousBackupInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    continuousBackupConfig = registerOutput<ClusterContinuousBackupConfig>(
+      'continuousBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterContinuousBackupConfig.fromMap,
+      ),
+    );
+    continuousBackupInfos = registerOutput<List<ClusterContinuousBackupInfo>>(
+      'continuousBackupInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterContinuousBackupInfo.fromMap),
+      ),
+    );
     databaseVersion = registerOutput<String>('databaseVersion');
-    dataplexConfig = registerOutput<ClusterDataplexConfig>('dataplexConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDataplexConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataplexConfig = registerOutput<ClusterDataplexConfig>(
+      'dataplexConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDataplexConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionConfig = registerOutput<ClusterEncryptionConfig?>('encryptionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEncryptionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionInfos = registerOutput<List<ClusterEncryptionInfo>>('encryptionInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterEncryptionInfo>(guardedValue, (value) => ClusterEncryptionInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionConfig = registerOutput<ClusterEncryptionConfig?>(
+      'encryptionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEncryptionConfig.fromMap),
+    );
+    encryptionInfos = registerOutput<List<ClusterEncryptionInfo>>(
+      'encryptionInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterEncryptionInfo.fromMap),
+      ),
+    );
     etag = registerOutput<String?>('etag');
-    initialUser = registerOutput<ClusterInitialUser?>('initialUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterInitialUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    initialUser = registerOutput<ClusterInitialUser?>(
+      'initialUser',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterInitialUser.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenanceUpdatePolicy = registerOutput<ClusterMaintenanceUpdatePolicy?>('maintenanceUpdatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenanceUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    migrationSources = registerOutput<List<ClusterMigrationSource>>('migrationSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMigrationSource>(guardedValue, (value) => ClusterMigrationSource.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenanceUpdatePolicy = registerOutput<ClusterMaintenanceUpdatePolicy?>(
+      'maintenanceUpdatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterMaintenanceUpdatePolicy.fromMap,
+      ),
+    );
+    migrationSources = registerOutput<List<ClusterMigrationSource>>(
+      'migrationSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMigrationSource.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<ClusterNetworkConfig>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfig = registerOutput<ClusterNetworkConfig>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNetworkConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pscConfig = registerOutput<ClusterPscConfig?>('pscConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPscConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscConfig = registerOutput<ClusterPscConfig?>(
+      'pscConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPscConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    restoreBackupSource = registerOutput<ClusterRestoreBackupSource?>('restoreBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreBackupdrBackupSource = registerOutput<ClusterRestoreBackupdrBackupSource?>('restoreBackupdrBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupdrBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreBackupdrPitrSource = registerOutput<ClusterRestoreBackupdrPitrSource?>('restoreBackupdrPitrSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupdrPitrSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreContinuousBackupSource = registerOutput<ClusterRestoreContinuousBackupSource?>('restoreContinuousBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreContinuousBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secondaryConfig = registerOutput<ClusterSecondaryConfig?>('secondaryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecondaryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    skipAwaitMajorVersionUpgrade = registerOutput<bool?>('skipAwaitMajorVersionUpgrade');
+    restoreBackupSource = registerOutput<ClusterRestoreBackupSource?>(
+      'restoreBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRestoreBackupSource.fromMap),
+    );
+    restoreBackupdrBackupSource =
+        registerOutput<ClusterRestoreBackupdrBackupSource?>(
+          'restoreBackupdrBackupSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreBackupdrBackupSource.fromMap,
+          ),
+        );
+    restoreBackupdrPitrSource =
+        registerOutput<ClusterRestoreBackupdrPitrSource?>(
+          'restoreBackupdrPitrSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreBackupdrPitrSource.fromMap,
+          ),
+        );
+    restoreContinuousBackupSource =
+        registerOutput<ClusterRestoreContinuousBackupSource?>(
+          'restoreContinuousBackupSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreContinuousBackupSource.fromMap,
+          ),
+        );
+    secondaryConfig = registerOutput<ClusterSecondaryConfig?>(
+      'secondaryConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecondaryConfig.fromMap),
+    );
+    skipAwaitMajorVersionUpgrade = registerOutput<bool?>(
+      'skipAwaitMajorVersionUpgrade',
+    );
     state = registerOutput<String>('state');
     subscriptionType = registerOutput<String>('subscriptionType');
-    trialMetadatas = registerOutput<List<ClusterTrialMetadata>>('trialMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterTrialMetadata>(guardedValue, (value) => ClusterTrialMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    trialMetadatas = registerOutput<List<ClusterTrialMetadata>>(
+      'trialMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterTrialMetadata.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
   }
 
@@ -2630,49 +2817,190 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:alloydb/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    automatedBackupPolicy = registerOutput<ClusterAutomatedBackupPolicy>('automatedBackupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutomatedBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backupSources = registerOutput<List<ClusterBackupSource>>('backupSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterBackupSource>(guardedValue, (value) => ClusterBackupSource.fromMap((value as Map).cast<String, dynamic>())); });
-    backupdrBackupSources = registerOutput<List<ClusterBackupdrBackupSource>>('backupdrBackupSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterBackupdrBackupSource>(guardedValue, (value) => ClusterBackupdrBackupSource.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:alloydb/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    automatedBackupPolicy = registerOutput<ClusterAutomatedBackupPolicy>(
+      'automatedBackupPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterAutomatedBackupPolicy.fromMap,
+      ),
+    );
+    backupSources = registerOutput<List<ClusterBackupSource>>(
+      'backupSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterBackupSource.fromMap),
+      ),
+    );
+    backupdrBackupSources = registerOutput<List<ClusterBackupdrBackupSource>>(
+      'backupdrBackupSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterBackupdrBackupSource.fromMap),
+      ),
+    );
     clusterId = registerOutput<String>('clusterId');
     clusterType = registerOutput<String?>('clusterType');
-    continuousBackupConfig = registerOutput<ClusterContinuousBackupConfig>('continuousBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterContinuousBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    continuousBackupInfos = registerOutput<List<ClusterContinuousBackupInfo>>('continuousBackupInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterContinuousBackupInfo>(guardedValue, (value) => ClusterContinuousBackupInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    continuousBackupConfig = registerOutput<ClusterContinuousBackupConfig>(
+      'continuousBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterContinuousBackupConfig.fromMap,
+      ),
+    );
+    continuousBackupInfos = registerOutput<List<ClusterContinuousBackupInfo>>(
+      'continuousBackupInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterContinuousBackupInfo.fromMap),
+      ),
+    );
     databaseVersion = registerOutput<String>('databaseVersion');
-    dataplexConfig = registerOutput<ClusterDataplexConfig>('dataplexConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDataplexConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataplexConfig = registerOutput<ClusterDataplexConfig>(
+      'dataplexConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDataplexConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionConfig = registerOutput<ClusterEncryptionConfig?>('encryptionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEncryptionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionInfos = registerOutput<List<ClusterEncryptionInfo>>('encryptionInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterEncryptionInfo>(guardedValue, (value) => ClusterEncryptionInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionConfig = registerOutput<ClusterEncryptionConfig?>(
+      'encryptionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEncryptionConfig.fromMap),
+    );
+    encryptionInfos = registerOutput<List<ClusterEncryptionInfo>>(
+      'encryptionInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterEncryptionInfo.fromMap),
+      ),
+    );
     etag = registerOutput<String?>('etag');
-    initialUser = registerOutput<ClusterInitialUser?>('initialUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterInitialUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    initialUser = registerOutput<ClusterInitialUser?>(
+      'initialUser',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterInitialUser.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenanceUpdatePolicy = registerOutput<ClusterMaintenanceUpdatePolicy?>('maintenanceUpdatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenanceUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    migrationSources = registerOutput<List<ClusterMigrationSource>>('migrationSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMigrationSource>(guardedValue, (value) => ClusterMigrationSource.fromMap((value as Map).cast<String, dynamic>())); });
+    maintenanceUpdatePolicy = registerOutput<ClusterMaintenanceUpdatePolicy?>(
+      'maintenanceUpdatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterMaintenanceUpdatePolicy.fromMap,
+      ),
+    );
+    migrationSources = registerOutput<List<ClusterMigrationSource>>(
+      'migrationSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMigrationSource.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<ClusterNetworkConfig>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfig = registerOutput<ClusterNetworkConfig>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNetworkConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pscConfig = registerOutput<ClusterPscConfig?>('pscConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPscConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscConfig = registerOutput<ClusterPscConfig?>(
+      'pscConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPscConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    restoreBackupSource = registerOutput<ClusterRestoreBackupSource?>('restoreBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreBackupdrBackupSource = registerOutput<ClusterRestoreBackupdrBackupSource?>('restoreBackupdrBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupdrBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreBackupdrPitrSource = registerOutput<ClusterRestoreBackupdrPitrSource?>('restoreBackupdrPitrSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupdrPitrSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreContinuousBackupSource = registerOutput<ClusterRestoreContinuousBackupSource?>('restoreContinuousBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreContinuousBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secondaryConfig = registerOutput<ClusterSecondaryConfig?>('secondaryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecondaryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    skipAwaitMajorVersionUpgrade = registerOutput<bool?>('skipAwaitMajorVersionUpgrade');
+    restoreBackupSource = registerOutput<ClusterRestoreBackupSource?>(
+      'restoreBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRestoreBackupSource.fromMap),
+    );
+    restoreBackupdrBackupSource =
+        registerOutput<ClusterRestoreBackupdrBackupSource?>(
+          'restoreBackupdrBackupSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreBackupdrBackupSource.fromMap,
+          ),
+        );
+    restoreBackupdrPitrSource =
+        registerOutput<ClusterRestoreBackupdrPitrSource?>(
+          'restoreBackupdrPitrSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreBackupdrPitrSource.fromMap,
+          ),
+        );
+    restoreContinuousBackupSource =
+        registerOutput<ClusterRestoreContinuousBackupSource?>(
+          'restoreContinuousBackupSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreContinuousBackupSource.fromMap,
+          ),
+        );
+    secondaryConfig = registerOutput<ClusterSecondaryConfig?>(
+      'secondaryConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecondaryConfig.fromMap),
+    );
+    skipAwaitMajorVersionUpgrade = registerOutput<bool?>(
+      'skipAwaitMajorVersionUpgrade',
+    );
     this.state = registerOutput<String>('state');
     subscriptionType = registerOutput<String>('subscriptionType');
-    trialMetadatas = registerOutput<List<ClusterTrialMetadata>>('trialMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterTrialMetadata>(guardedValue, (value) => ClusterTrialMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    trialMetadatas = registerOutput<List<ClusterTrialMetadata>>(
+      'trialMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterTrialMetadata.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
   }
 
@@ -2683,47 +3011,188 @@ class Cluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    automatedBackupPolicy = registerOutput<ClusterAutomatedBackupPolicy>('automatedBackupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAutomatedBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backupSources = registerOutput<List<ClusterBackupSource>>('backupSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterBackupSource>(guardedValue, (value) => ClusterBackupSource.fromMap((value as Map).cast<String, dynamic>())); });
-    backupdrBackupSources = registerOutput<List<ClusterBackupdrBackupSource>>('backupdrBackupSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterBackupdrBackupSource>(guardedValue, (value) => ClusterBackupdrBackupSource.fromMap((value as Map).cast<String, dynamic>())); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    automatedBackupPolicy = registerOutput<ClusterAutomatedBackupPolicy>(
+      'automatedBackupPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterAutomatedBackupPolicy.fromMap,
+      ),
+    );
+    backupSources = registerOutput<List<ClusterBackupSource>>(
+      'backupSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterBackupSource.fromMap),
+      ),
+    );
+    backupdrBackupSources = registerOutput<List<ClusterBackupdrBackupSource>>(
+      'backupdrBackupSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterBackupdrBackupSource.fromMap),
+      ),
+    );
     clusterId = registerOutput<String>('clusterId');
     clusterType = registerOutput<String?>('clusterType');
-    continuousBackupConfig = registerOutput<ClusterContinuousBackupConfig>('continuousBackupConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterContinuousBackupConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    continuousBackupInfos = registerOutput<List<ClusterContinuousBackupInfo>>('continuousBackupInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterContinuousBackupInfo>(guardedValue, (value) => ClusterContinuousBackupInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    continuousBackupConfig = registerOutput<ClusterContinuousBackupConfig>(
+      'continuousBackupConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterContinuousBackupConfig.fromMap,
+      ),
+    );
+    continuousBackupInfos = registerOutput<List<ClusterContinuousBackupInfo>>(
+      'continuousBackupInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterContinuousBackupInfo.fromMap),
+      ),
+    );
     databaseVersion = registerOutput<String>('databaseVersion');
-    dataplexConfig = registerOutput<ClusterDataplexConfig>('dataplexConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDataplexConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataplexConfig = registerOutput<ClusterDataplexConfig>(
+      'dataplexConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDataplexConfig.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    encryptionConfig = registerOutput<ClusterEncryptionConfig?>('encryptionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEncryptionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionInfos = registerOutput<List<ClusterEncryptionInfo>>('encryptionInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterEncryptionInfo>(guardedValue, (value) => ClusterEncryptionInfo.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    encryptionConfig = registerOutput<ClusterEncryptionConfig?>(
+      'encryptionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEncryptionConfig.fromMap),
+    );
+    encryptionInfos = registerOutput<List<ClusterEncryptionInfo>>(
+      'encryptionInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterEncryptionInfo.fromMap),
+      ),
+    );
     etag = registerOutput<String?>('etag');
-    initialUser = registerOutput<ClusterInitialUser?>('initialUser', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterInitialUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    initialUser = registerOutput<ClusterInitialUser?>(
+      'initialUser',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterInitialUser.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenanceUpdatePolicy = registerOutput<ClusterMaintenanceUpdatePolicy?>('maintenanceUpdatePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterMaintenanceUpdatePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    migrationSources = registerOutput<List<ClusterMigrationSource>>('migrationSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterMigrationSource>(guardedValue, (value) => ClusterMigrationSource.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    networkConfig = registerOutput<ClusterNetworkConfig>('networkConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterNetworkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    maintenanceUpdatePolicy = registerOutput<ClusterMaintenanceUpdatePolicy?>(
+      'maintenanceUpdatePolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterMaintenanceUpdatePolicy.fromMap,
+      ),
+    );
+    migrationSources = registerOutput<List<ClusterMigrationSource>>(
+      'migrationSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterMigrationSource.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkConfig = registerOutput<ClusterNetworkConfig>(
+      'networkConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterNetworkConfig.fromMap),
+    );
     project = registerOutput<String>('project');
-    pscConfig = registerOutput<ClusterPscConfig?>('pscConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPscConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pscConfig = registerOutput<ClusterPscConfig?>(
+      'pscConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPscConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reconciling = registerOutput<bool>('reconciling');
-    restoreBackupSource = registerOutput<ClusterRestoreBackupSource?>('restoreBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreBackupdrBackupSource = registerOutput<ClusterRestoreBackupdrBackupSource?>('restoreBackupdrBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupdrBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreBackupdrPitrSource = registerOutput<ClusterRestoreBackupdrPitrSource?>('restoreBackupdrPitrSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreBackupdrPitrSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    restoreContinuousBackupSource = registerOutput<ClusterRestoreContinuousBackupSource?>('restoreContinuousBackupSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRestoreContinuousBackupSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secondaryConfig = registerOutput<ClusterSecondaryConfig?>('secondaryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSecondaryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    skipAwaitMajorVersionUpgrade = registerOutput<bool?>('skipAwaitMajorVersionUpgrade');
+    restoreBackupSource = registerOutput<ClusterRestoreBackupSource?>(
+      'restoreBackupSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRestoreBackupSource.fromMap),
+    );
+    restoreBackupdrBackupSource =
+        registerOutput<ClusterRestoreBackupdrBackupSource?>(
+          'restoreBackupdrBackupSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreBackupdrBackupSource.fromMap,
+          ),
+        );
+    restoreBackupdrPitrSource =
+        registerOutput<ClusterRestoreBackupdrPitrSource?>(
+          'restoreBackupdrPitrSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreBackupdrPitrSource.fromMap,
+          ),
+        );
+    restoreContinuousBackupSource =
+        registerOutput<ClusterRestoreContinuousBackupSource?>(
+          'restoreContinuousBackupSource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterRestoreContinuousBackupSource.fromMap,
+          ),
+        );
+    secondaryConfig = registerOutput<ClusterSecondaryConfig?>(
+      'secondaryConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSecondaryConfig.fromMap),
+    );
+    skipAwaitMajorVersionUpgrade = registerOutput<bool?>(
+      'skipAwaitMajorVersionUpgrade',
+    );
     state = registerOutput<String>('state');
     subscriptionType = registerOutput<String>('subscriptionType');
-    trialMetadatas = registerOutput<List<ClusterTrialMetadata>>('trialMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterTrialMetadata>(guardedValue, (value) => ClusterTrialMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    trialMetadatas = registerOutput<List<ClusterTrialMetadata>>(
+      'trialMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterTrialMetadata.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
   }
 }

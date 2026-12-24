@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Shipping address where customer wishes to receive the device.
-class ShippingAddressResponse {
+class const ShippingAddressResponse({
   /// Type of address.
-  final pulumi.Input<String?>? addressType;
+  final pulumi.Input<String?>? addressType,
+
   /// Name of the City.
-  final pulumi.Input<String?>? city;
+  final pulumi.Input<String?>? city,
+
   /// Name of the company.
-  final pulumi.Input<String?>? companyName;
+  final pulumi.Input<String?>? companyName,
+
   /// Name of the Country.
-  final pulumi.Input<String> country;
+  required final pulumi.Input<String> country,
+
   /// Postal code.
-  final pulumi.Input<String?>? postalCode;
+  final pulumi.Input<String?>? postalCode,
+
   /// Name of the State or Province.
-  final pulumi.Input<String?>? stateOrProvince;
+  final pulumi.Input<String?>? stateOrProvince,
+
   /// Street Address line 1.
-  final pulumi.Input<String?>? streetAddress1;
+  final pulumi.Input<String?>? streetAddress1,
+
   /// Street Address line 2.
-  final pulumi.Input<String?>? streetAddress2;
+  final pulumi.Input<String?>? streetAddress2,
+
   /// Street Address line 3.
-  final pulumi.Input<String?>? streetAddress3;
+  final pulumi.Input<String?>? streetAddress3,
+
   /// Extended Zip Code.
-  final pulumi.Input<String?>? zipExtendedCode;
-
-  /// Creates a new [ShippingAddressResponse].
-  /// [addressType] Type of address.
-  /// [city] Name of the City.
-  /// [companyName] Name of the company.
-  /// [country] Name of the Country.
-  /// [postalCode] Postal code.
-  /// [stateOrProvince] Name of the State or Province.
-  /// [streetAddress1] Street Address line 1.
-  /// [streetAddress2] Street Address line 2.
-  /// [streetAddress3] Street Address line 3.
-  /// [zipExtendedCode] Extended Zip Code.
-  const ShippingAddressResponse({
-    this.addressType,
-    this.city,
-    this.companyName,
-    required this.country,
-    this.postalCode,
-    this.stateOrProvince,
-    this.streetAddress1,
-    this.streetAddress2,
-    this.streetAddress3,
-    this.zipExtendedCode,
-  });
-
+  final pulumi.Input<String?>? zipExtendedCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressType': ?addressType,
@@ -64,18 +49,42 @@ class ShippingAddressResponse {
     };
   }
 
-  factory ShippingAddressResponse.fromMap(Map<String, dynamic> map) {
-    return ShippingAddressResponse(
-      addressType: (() { final guardedValue = map['addressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      city: (() { final guardedValue = map['city']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      companyName: (() { final guardedValue = map['companyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      country: pulumi.Input.fromValue(map['country'] as String),
-      postalCode: (() { final guardedValue = map['postalCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stateOrProvince: (() { final guardedValue = map['stateOrProvince']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress1: (() { final guardedValue = map['streetAddress1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress2: (() { final guardedValue = map['streetAddress2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streetAddress3: (() { final guardedValue = map['streetAddress3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zipExtendedCode: (() { final guardedValue = map['zipExtendedCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressType: pulumi.decodeOptionalInput(
+        map['addressType'],
+        pulumi.decodeString,
+      ),
+      city: pulumi.decodeOptionalInput(map['city'], pulumi.decodeString),
+      companyName: pulumi.decodeOptionalInput(
+        map['companyName'],
+        pulumi.decodeString,
+      ),
+      country: pulumi.decodeInput(map['country'], pulumi.decodeString),
+      postalCode: pulumi.decodeOptionalInput(
+        map['postalCode'],
+        pulumi.decodeString,
+      ),
+      stateOrProvince: pulumi.decodeOptionalInput(
+        map['stateOrProvince'],
+        pulumi.decodeString,
+      ),
+      streetAddress1: pulumi.decodeOptionalInput(
+        map['streetAddress1'],
+        pulumi.decodeString,
+      ),
+      streetAddress2: pulumi.decodeOptionalInput(
+        map['streetAddress2'],
+        pulumi.decodeString,
+      ),
+      streetAddress3: pulumi.decodeOptionalInput(
+        map['streetAddress3'],
+        pulumi.decodeString,
+      ),
+      zipExtendedCode: pulumi.decodeOptionalInput(
+        map['zipExtendedCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flow_access_control_configuration_response.dart';
 import 'flow_endpoints_configuration_response.dart';
 import 'managed_service_identity_response.dart';
@@ -508,41 +509,62 @@ import 'workflow_parameter_response.dart';
 /// ```
 class Workflow extends pulumi.CustomResource {
   /// The access control configuration.
-  late final pulumi.Output<FlowAccessControlConfigurationResponse?> accessControl;
+  late final pulumi.Output<FlowAccessControlConfigurationResponse?>
+  accessControl;
+
   /// Gets the access endpoint.
   late final pulumi.Output<String> accessEndpoint;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets the changed time.
   late final pulumi.Output<String> changedTime;
+
   /// Gets the created time.
   late final pulumi.Output<String> createdTime;
+
   /// The definition.
   late final pulumi.Output<dynamic> definition;
+
   /// The endpoints configuration.
-  late final pulumi.Output<FlowEndpointsConfigurationResponse?> endpointsConfiguration;
+  late final pulumi.Output<FlowEndpointsConfigurationResponse?>
+  endpointsConfiguration;
+
   /// Managed service identity properties.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// The integration account.
   late final pulumi.Output<ResourceReferenceResponse?> integrationAccount;
+
   /// The integration service environment.
-  late final pulumi.Output<ResourceReferenceResponse?> integrationServiceEnvironment;
+  late final pulumi.Output<ResourceReferenceResponse?>
+  integrationServiceEnvironment;
+
   /// The resource location.
   late final pulumi.Output<String?> location;
+
   /// Gets the resource name.
   late final pulumi.Output<String> name;
+
   /// The parameters.
   late final pulumi.Output<Map<String, WorkflowParameterResponse>?> parameters;
+
   /// Gets the provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// The sku.
   late final pulumi.Output<SkuResponse> sku;
+
   /// The state.
   late final pulumi.Output<String?> state;
+
   /// The resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Gets the resource type.
   late final pulumi.Output<String> type;
+
   /// Gets the version.
   late final pulumi.Output<String> version;
 
@@ -555,28 +577,71 @@ class Workflow extends pulumi.CustomResource {
     WorkflowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:logic:Workflow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessControl = registerOutput<FlowAccessControlConfigurationResponse?>('accessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowAccessControlConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:logic:Workflow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessControl = registerOutput<FlowAccessControlConfigurationResponse?>(
+      'accessControl',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlowAccessControlConfigurationResponse.fromMap,
+      ),
+    );
     accessEndpoint = registerOutput<String>('accessEndpoint');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     changedTime = registerOutput<String>('changedTime');
     createdTime = registerOutput<String>('createdTime');
     definition = registerOutput<dynamic>('definition');
-    endpointsConfiguration = registerOutput<FlowEndpointsConfigurationResponse?>('endpointsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowEndpointsConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationAccount = registerOutput<ResourceReferenceResponse?>('integrationAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationServiceEnvironment = registerOutput<ResourceReferenceResponse?>('integrationServiceEnvironment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointsConfiguration =
+        registerOutput<FlowEndpointsConfigurationResponse?>(
+          'endpointsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlowEndpointsConfigurationResponse.fromMap,
+          ),
+        );
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    integrationAccount = registerOutput<ResourceReferenceResponse?>(
+      'integrationAccount',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceReferenceResponse.fromMap),
+    );
+    integrationServiceEnvironment = registerOutput<ResourceReferenceResponse?>(
+      'integrationServiceEnvironment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceReferenceResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, WorkflowParameterResponse>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkflowParameterResponse>(guardedValue, (value) => WorkflowParameterResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, WorkflowParameterResponse>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectMap(value, WorkflowParameterResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<SkuResponse>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SkuResponse>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
     state = registerOutput<String?>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
   }
@@ -590,23 +655,66 @@ class Workflow extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessControl = registerOutput<FlowAccessControlConfigurationResponse?>('accessControl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowAccessControlConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessControl = registerOutput<FlowAccessControlConfigurationResponse?>(
+      'accessControl',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlowAccessControlConfigurationResponse.fromMap,
+      ),
+    );
     accessEndpoint = registerOutput<String>('accessEndpoint');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     changedTime = registerOutput<String>('changedTime');
     createdTime = registerOutput<String>('createdTime');
     definition = registerOutput<dynamic>('definition');
-    endpointsConfiguration = registerOutput<FlowEndpointsConfigurationResponse?>('endpointsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowEndpointsConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationAccount = registerOutput<ResourceReferenceResponse?>('integrationAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    integrationServiceEnvironment = registerOutput<ResourceReferenceResponse?>('integrationServiceEnvironment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointsConfiguration =
+        registerOutput<FlowEndpointsConfigurationResponse?>(
+          'endpointsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlowEndpointsConfigurationResponse.fromMap,
+          ),
+        );
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    integrationAccount = registerOutput<ResourceReferenceResponse?>(
+      'integrationAccount',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceReferenceResponse.fromMap),
+    );
+    integrationServiceEnvironment = registerOutput<ResourceReferenceResponse?>(
+      'integrationServiceEnvironment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceReferenceResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, WorkflowParameterResponse>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkflowParameterResponse>(guardedValue, (value) => WorkflowParameterResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, WorkflowParameterResponse>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectMap(value, WorkflowParameterResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<SkuResponse>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SkuResponse>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
     state = registerOutput<String?>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
   }

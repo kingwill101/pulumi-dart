@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scram_secret_association_args.dart';
 import 'scram_secret_association_state.dart';
 
@@ -541,8 +542,10 @@ import 'scram_secret_association_state.dart';
 class ScramSecretAssociation extends pulumi.CustomResource {
   /// ARN of the MSK cluster.
   late final pulumi.Output<String> clusterArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS Secrets Manager secret ARNs.
   late final pulumi.Output<List<String>> secretArnLists;
 
@@ -555,14 +558,20 @@ class ScramSecretAssociation extends pulumi.CustomResource {
     ScramSecretAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/scramSecretAssociation:ScramSecretAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/scramSecretAssociation:ScramSecretAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     clusterArn = registerOutput<String>('clusterArn');
     region = registerOutput<String>('region');
-    secretArnLists = registerOutput<List<String>>('secretArnLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secretArnLists = registerOutput<List<String>>(
+      'secretArnLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ScramSecretAssociation] resource's state with the given [name] and [id].
@@ -584,14 +593,20 @@ class ScramSecretAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/scramSecretAssociation:ScramSecretAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/scramSecretAssociation:ScramSecretAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterArn = registerOutput<String>('clusterArn');
     region = registerOutput<String>('region');
-    secretArnLists = registerOutput<List<String>>('secretArnLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secretArnLists = registerOutput<List<String>>(
+      'secretArnLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ScramSecretAssociation] resource.
@@ -605,6 +620,12 @@ class ScramSecretAssociation extends pulumi.CustomResource {
       ) {
     clusterArn = registerOutput<String>('clusterArn');
     region = registerOutput<String>('region');
-    secretArnLists = registerOutput<List<String>>('secretArnLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secretArnLists = registerOutput<List<String>>(
+      'secretArnLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_set_args.dart';
 import 'get_data_set_result.dart';
 import 'get_quicksight_analysis_args.dart';
@@ -134,11 +135,13 @@ pulumi.Output<GetDataSetResult> getDataSetOutput(
   GetDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:quicksight/getDataSet:getDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:quicksight/getDataSet:getDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataSetResult.fromMap);
 }
 
 /// Data source for managing an AWS QuickSight Analysis.
@@ -265,11 +268,13 @@ pulumi.Output<GetQuicksightAnalysisResult> getQuicksightAnalysisOutput(
   GetQuicksightAnalysisArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:quicksight/getQuicksightAnalysis:getQuicksightAnalysis',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQuicksightAnalysisResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:quicksight/getQuicksightAnalysis:getQuicksightAnalysis',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQuicksightAnalysisResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -398,11 +403,13 @@ pulumi.Output<GetQuicksightGroupResult> getQuicksightGroupOutput(
   GetQuicksightGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:quicksight/getQuicksightGroup:getQuicksightGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQuicksightGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:quicksight/getQuicksightGroup:getQuicksightGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQuicksightGroupResult.fromMap);
 }
 
 /// This data source can be used to fetch information about a specific
@@ -531,11 +538,13 @@ pulumi.Output<GetQuicksightUserResult> getQuicksightUserOutput(
   GetQuicksightUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:quicksight/getQuicksightUser:getQuicksightUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQuicksightUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:quicksight/getQuicksightUser:getQuicksightUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQuicksightUserResult.fromMap);
 }
 
 /// Data source for managing an AWS QuickSight Theme.
@@ -662,9 +671,11 @@ pulumi.Output<GetThemeResult> getThemeOutput(
   GetThemeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:quicksight/getTheme:getTheme',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetThemeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:quicksight/getTheme:getTheme',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetThemeResult.fromMap);
 }

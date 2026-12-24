@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// QueryOverride. Query message defines query override for HTTP targets.
-class QueryOverrideResponseCloudtasksV2beta3 {
+class const QueryOverrideResponseCloudtasksV2beta3({
   /// The query parameters (e.g., qparam1=123&qparam2=456). Default is an empty string.
-  final pulumi.Input<String> queryParams;
-
-  /// Creates a new [QueryOverrideResponseCloudtasksV2beta3].
-  /// [queryParams] The query parameters (e.g., qparam1=123&qparam2=456). Default is an empty string.
-  const QueryOverrideResponseCloudtasksV2beta3({
-    required this.queryParams,
-  });
-
+  required final pulumi.Input<String> queryParams,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'queryParams': queryParams,
-    };
+    return <String, dynamic>{'queryParams': queryParams};
   }
 
-  factory QueryOverrideResponseCloudtasksV2beta3.fromMap(Map<String, dynamic> map) {
-    return QueryOverrideResponseCloudtasksV2beta3(
-      queryParams: pulumi.Input.fromValue(map['queryParams'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      queryParams: pulumi.decodeInput(map['queryParams'], pulumi.decodeString),
     );
   }
 }

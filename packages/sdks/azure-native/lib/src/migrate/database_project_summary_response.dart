@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The database project summary class.
-class DatabaseProjectSummaryResponse {
+class const DatabaseProjectSummaryResponse({
   /// Gets or sets the extended summary.
-  final pulumi.Input<Map<String, String>?>? extendedSummary;
+  final pulumi.Input<Map<String, String>?>? extendedSummary,
+
   /// Gets the Instance type.
   /// Expected value is 'Databases'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// Gets or sets the time when summary was last refreshed.
-  final pulumi.Input<String?>? lastSummaryRefreshedTime;
+  final pulumi.Input<String?>? lastSummaryRefreshedTime,
+
   /// Gets or sets the state of refresh summary.
-  final pulumi.Input<String?>? refreshSummaryState;
-
-  /// Creates a new [DatabaseProjectSummaryResponse].
-  /// [extendedSummary] Gets or sets the extended summary.
-  /// [instanceType] Gets the Instance type.
-  /// [lastSummaryRefreshedTime] Gets or sets the time when summary was last refreshed.
-  /// [refreshSummaryState] Gets or sets the state of refresh summary.
-  const DatabaseProjectSummaryResponse({
-    this.extendedSummary,
-    required this.instanceType,
-    this.lastSummaryRefreshedTime,
-    this.refreshSummaryState,
-  });
-
+  final pulumi.Input<String?>? refreshSummaryState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extendedSummary': ?extendedSummary,
@@ -35,12 +26,24 @@ class DatabaseProjectSummaryResponse {
     };
   }
 
-  factory DatabaseProjectSummaryResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseProjectSummaryResponse(
-      extendedSummary: (() { final guardedValue = map['extendedSummary']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      lastSummaryRefreshedTime: (() { final guardedValue = map['lastSummaryRefreshedTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      refreshSummaryState: (() { final guardedValue = map['refreshSummaryState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extendedSummary: pulumi.decodeOptionalInput(
+        map['extendedSummary'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      lastSummaryRefreshedTime: pulumi.decodeOptionalInput(
+        map['lastSummaryRefreshedTime'],
+        pulumi.decodeString,
+      ),
+      refreshSummaryState: pulumi.decodeOptionalInput(
+        map['refreshSummaryState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

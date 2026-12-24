@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Telemetry Configuration for the Dataproc Metastore service.
-class TelemetryConfigResponse {
+class const TelemetryConfigResponse({
   /// The output format of the Dataproc Metastore service's logs.
-  final pulumi.Input<String> logFormat;
-
-  /// Creates a new [TelemetryConfigResponse].
-  /// [logFormat] The output format of the Dataproc Metastore service's logs.
-  const TelemetryConfigResponse({
-    required this.logFormat,
-  });
-
+  required final pulumi.Input<String> logFormat,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logFormat': logFormat,
-    };
+    return <String, dynamic>{'logFormat': logFormat};
   }
 
-  factory TelemetryConfigResponse.fromMap(Map<String, dynamic> map) {
-    return TelemetryConfigResponse(
-      logFormat: pulumi.Input.fromValue(map['logFormat'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logFormat: pulumi.decodeInput(map['logFormat'], pulumi.decodeString),
     );
   }
 }

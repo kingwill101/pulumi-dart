@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceFromTemplateServiceAccount {
+class const InstanceFromTemplateServiceAccount({
   /// The service account e-mail address.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// A list of service scopes.
-  final pulumi.Input<List<String>> scopes;
-
-  /// Creates a new [InstanceFromTemplateServiceAccount].
-  /// [email] The service account e-mail address.
-  /// [scopes] A list of service scopes.
-  const InstanceFromTemplateServiceAccount({
-    this.email,
-    required this.scopes,
-  });
-
+  required final pulumi.Input<List<String>> scopes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': ?email,
-      'scopes': scopes,
-    };
+    return <String, dynamic>{'email': ?email, 'scopes': scopes};
   }
 
-  factory InstanceFromTemplateServiceAccount.fromMap(Map<String, dynamic> map) {
-    return InstanceFromTemplateServiceAccount(
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scopes: pulumi.Input.fromValue((map['scopes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      scopes: pulumi.decodeInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

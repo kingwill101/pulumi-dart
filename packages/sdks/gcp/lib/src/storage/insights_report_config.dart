@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'insights_report_config_args.dart';
 import 'insights_report_config_csv_options.dart';
 import 'insights_report_config_frequency_options.dart';
@@ -539,6 +540,7 @@ class InsightsReportConfig extends pulumi.CustomResource {
   /// Options for configuring the format of the inventory report CSV file.
   /// Structure is documented below.
   late final pulumi.Output<InsightsReportConfigCsvOptions?> csvOptions;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -546,33 +548,46 @@ class InsightsReportConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The editable display name of the inventory report configuration. Has a limit of 256 characters. Can be empty.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// If set, all the inventory report details associated with this report configuration are deleted.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// Options for configuring how inventory reports are generated.
   /// Structure is documented below.
-  late final pulumi.Output<InsightsReportConfigFrequencyOptions?> frequencyOptions;
+  late final pulumi.Output<InsightsReportConfigFrequencyOptions?>
+  frequencyOptions;
+
   /// Labels as key value pairs. Have a character limit of 64 per key and value.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location of the ReportConfig. The source and destination buckets specified in the ReportConfig
   /// must be in the same location.
   late final pulumi.Output<String> location;
+
   /// The UUID of the inventory report configuration.
   late final pulumi.Output<String> name;
+
   /// Options for including metadata in an inventory report.
   /// Structure is documented below.
-  late final pulumi.Output<InsightsReportConfigObjectMetadataReportOptions?> objectMetadataReportOptions;
+  late final pulumi.Output<InsightsReportConfigObjectMetadataReportOptions?>
+  objectMetadataReportOptions;
+
   /// An option for outputting inventory reports as parquet files.
   late final pulumi.Output<Map<String, dynamic>?> parquetOptions;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
@@ -586,25 +601,64 @@ class InsightsReportConfig extends pulumi.CustomResource {
     InsightsReportConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/insightsReportConfig:InsightsReportConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    csvOptions = registerOutput<InsightsReportConfigCsvOptions?>('csvOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigCsvOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:storage/insightsReportConfig:InsightsReportConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    csvOptions = registerOutput<InsightsReportConfigCsvOptions?>(
+      'csvOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsReportConfigCsvOptions.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    frequencyOptions = registerOutput<InsightsReportConfigFrequencyOptions?>('frequencyOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigFrequencyOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    frequencyOptions = registerOutput<InsightsReportConfigFrequencyOptions?>(
+      'frequencyOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsReportConfigFrequencyOptions.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    objectMetadataReportOptions = registerOutput<InsightsReportConfigObjectMetadataReportOptions?>('objectMetadataReportOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigObjectMetadataReportOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    objectMetadataReportOptions =
+        registerOutput<InsightsReportConfigObjectMetadataReportOptions?>(
+          'objectMetadataReportOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InsightsReportConfigObjectMetadataReportOptions.fromMap,
+          ),
+        );
     parquetOptions = registerOutput<Map<String, dynamic>?>('parquetOptions');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 
   /// Gets an existing [InsightsReportConfig] resource's state with the given [name] and [id].
@@ -626,24 +680,63 @@ class InsightsReportConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/insightsReportConfig:InsightsReportConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    csvOptions = registerOutput<InsightsReportConfigCsvOptions?>('csvOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigCsvOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:storage/insightsReportConfig:InsightsReportConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    csvOptions = registerOutput<InsightsReportConfigCsvOptions?>(
+      'csvOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsReportConfigCsvOptions.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    frequencyOptions = registerOutput<InsightsReportConfigFrequencyOptions?>('frequencyOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigFrequencyOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    frequencyOptions = registerOutput<InsightsReportConfigFrequencyOptions?>(
+      'frequencyOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsReportConfigFrequencyOptions.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    objectMetadataReportOptions = registerOutput<InsightsReportConfigObjectMetadataReportOptions?>('objectMetadataReportOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigObjectMetadataReportOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    objectMetadataReportOptions =
+        registerOutput<InsightsReportConfigObjectMetadataReportOptions?>(
+          'objectMetadataReportOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InsightsReportConfigObjectMetadataReportOptions.fromMap,
+          ),
+        );
     parquetOptions = registerOutput<Map<String, dynamic>?>('parquetOptions');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 
   /// Creates a typed reference to an existing [InsightsReportConfig] resource.
@@ -653,21 +746,60 @@ class InsightsReportConfig extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    csvOptions = registerOutput<InsightsReportConfigCsvOptions?>('csvOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigCsvOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    csvOptions = registerOutput<InsightsReportConfigCsvOptions?>(
+      'csvOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsReportConfigCsvOptions.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    frequencyOptions = registerOutput<InsightsReportConfigFrequencyOptions?>('frequencyOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigFrequencyOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    frequencyOptions = registerOutput<InsightsReportConfigFrequencyOptions?>(
+      'frequencyOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InsightsReportConfigFrequencyOptions.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    objectMetadataReportOptions = registerOutput<InsightsReportConfigObjectMetadataReportOptions?>('objectMetadataReportOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InsightsReportConfigObjectMetadataReportOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    objectMetadataReportOptions =
+        registerOutput<InsightsReportConfigObjectMetadataReportOptions?>(
+          'objectMetadataReportOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InsightsReportConfigObjectMetadataReportOptions.fromMap,
+          ),
+        );
     parquetOptions = registerOutput<Map<String, dynamic>?>('parquetOptions');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 }

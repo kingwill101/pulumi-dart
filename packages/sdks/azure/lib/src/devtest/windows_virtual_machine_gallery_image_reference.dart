@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsVirtualMachineGalleryImageReference {
+class const WindowsVirtualMachineGalleryImageReference({
   /// The Offer of the Gallery Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> offer;
+  required final pulumi.Input<String> offer,
+
   /// The Publisher of the Gallery Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> publisher;
+  required final pulumi.Input<String> publisher,
+
   /// The SKU of the Gallery Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sku;
+  required final pulumi.Input<String> sku,
+
   /// The Version of the Gallery Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [WindowsVirtualMachineGalleryImageReference].
-  /// [offer] The Offer of the Gallery Image. Changing this forces a new resource to be created.
-  /// [publisher] The Publisher of the Gallery Image. Changing this forces a new resource to be created.
-  /// [sku] The SKU of the Gallery Image. Changing this forces a new resource to be created.
-  /// [version] The Version of the Gallery Image. Changing this forces a new resource to be created.
-  const WindowsVirtualMachineGalleryImageReference({
-    required this.offer,
-    required this.publisher,
-    required this.sku,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offer': offer,
@@ -33,12 +24,12 @@ class WindowsVirtualMachineGalleryImageReference {
     };
   }
 
-  factory WindowsVirtualMachineGalleryImageReference.fromMap(Map<String, dynamic> map) {
-    return WindowsVirtualMachineGalleryImageReference(
-      offer: pulumi.Input.fromValue(map['offer'] as String),
-      publisher: pulumi.Input.fromValue(map['publisher'] as String),
-      sku: pulumi.Input.fromValue(map['sku'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offer: pulumi.decodeInput(map['offer'], pulumi.decodeString),
+      publisher: pulumi.decodeInput(map['publisher'], pulumi.decodeString),
+      sku: pulumi.decodeInput(map['sku'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

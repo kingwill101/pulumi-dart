@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_alias_args.dart';
 import 'get_alias_result.dart';
 import 'get_code_signing_config_args.dart';
@@ -931,11 +932,13 @@ pulumi.Output<GetAliasResult> getAliasOutput(
   GetAliasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getAlias:getAlias',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getAlias:getAlias',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAliasResult.fromMap);
 }
 
 /// Provides details about an AWS Lambda Code Signing Config. Use this data source to retrieve information about an existing code signing configuration for Lambda functions to ensure code integrity and authenticity.
@@ -1815,11 +1818,13 @@ pulumi.Output<GetCodeSigningConfigResult> getCodeSigningConfigOutput(
   GetCodeSigningConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getCodeSigningConfig:getCodeSigningConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCodeSigningConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getCodeSigningConfig:getCodeSigningConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCodeSigningConfigResult.fromMap);
 }
 
 /// Provides details about an AWS Lambda Function. Use this data source to obtain information about an existing Lambda function for use in other resources or as a reference for function configurations.
@@ -2653,11 +2658,13 @@ pulumi.Output<GetFunctionResult> getFunctionOutput(
   GetFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getFunction:getFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getFunction:getFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionResult.fromMap);
 }
 
 /// Provides details about an AWS Lambda Function URL. Use this data source to retrieve information about an existing function URL configuration.
@@ -3169,11 +3176,13 @@ pulumi.Output<GetFunctionUrlResult> getFunctionUrlOutput(
   GetFunctionUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getFunctionUrl:getFunctionUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getFunctionUrl:getFunctionUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionUrlResult.fromMap);
 }
 
 /// Provides a list of AWS Lambda Functions in the current region. Use this data source to discover existing Lambda functions for inventory, monitoring, or bulk operations.
@@ -3782,11 +3791,13 @@ pulumi.Output<GetFunctionsResult> getFunctionsOutput(
   GetFunctionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getFunctions:getFunctions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getFunctions:getFunctions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionsResult.fromMap);
 }
 
 /// Invokes an AWS Lambda Function and returns its results. Use this data source to execute Lambda functions during Pulumi operations and use their results in other resources or outputs.
@@ -4271,11 +4282,13 @@ pulumi.Output<GetInvocationResult> getInvocationOutput(
   GetInvocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getInvocation:getInvocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInvocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getInvocation:getInvocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInvocationResult.fromMap);
 }
 
 /// Provides details about an AWS Lambda Layer Version. Use this data source to retrieve information about a specific layer version or find the latest version compatible with your runtime and architecture requirements.
@@ -5387,9 +5400,11 @@ pulumi.Output<GetLayerVersionResult> getLayerVersionOutput(
   GetLayerVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lambda/getLayerVersion:getLayerVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLayerVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lambda/getLayerVersion:getLayerVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLayerVersionResult.fromMap);
 }

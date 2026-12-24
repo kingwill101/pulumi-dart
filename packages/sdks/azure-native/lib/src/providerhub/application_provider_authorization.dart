@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationProviderAuthorization {
+class const ApplicationProviderAuthorization({
   /// The managed by role definition ID for the application.
-  final pulumi.Input<String?>? managedByRoleDefinitionId;
+  final pulumi.Input<String?>? managedByRoleDefinitionId,
+
   /// The role definition ID for the application.
-  final pulumi.Input<String?>? roleDefinitionId;
-
-  /// Creates a new [ApplicationProviderAuthorization].
-  /// [managedByRoleDefinitionId] The managed by role definition ID for the application.
-  /// [roleDefinitionId] The role definition ID for the application.
-  const ApplicationProviderAuthorization({
-    this.managedByRoleDefinitionId,
-    this.roleDefinitionId,
-  });
-
+  final pulumi.Input<String?>? roleDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedByRoleDefinitionId': ?managedByRoleDefinitionId,
@@ -23,10 +16,16 @@ class ApplicationProviderAuthorization {
     };
   }
 
-  factory ApplicationProviderAuthorization.fromMap(Map<String, dynamic> map) {
-    return ApplicationProviderAuthorization(
-      managedByRoleDefinitionId: (() { final guardedValue = map['managedByRoleDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleDefinitionId: (() { final guardedValue = map['roleDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedByRoleDefinitionId: pulumi.decodeOptionalInput(
+        map['managedByRoleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeOptionalInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

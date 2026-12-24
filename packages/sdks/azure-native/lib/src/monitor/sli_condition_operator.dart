@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Operator used in the filtering condition.
-enum SliConditionOperator implements pulumi.PulumiEnum<String> {
+enum SliConditionOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   equal("eq"),
   notEqual("ne"),
   lessThan("lt"),
@@ -15,16 +16,19 @@ enum SliConditionOperator implements pulumi.PulumiEnum<String> {
   contains("contains"),
   notContains("notcontains");
 
-  const SliConditionOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SliConditionOperator fromValue(String value) {
-    for (final item in SliConditionOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SliConditionOperator value: $value');
-  }
+  static SliConditionOperator fromValue(String value) => switch (value) {
+    "eq" => .equal,
+    "ne" => .notEqual,
+    "lt" => .lessThan,
+    "lte" => .lessThanOrEqual,
+    "gt" => .greaterThan,
+    "gte" => .greaterThanOrEqual,
+    "in" => .in_,
+    "notin" => .notIn,
+    "startswith" => .startsWith,
+    "notstartswith" => .notStartsWith,
+    "contains" => .contains,
+    "notcontains" => .notContains,
+    _ => throw ArgumentError('Unknown SliConditionOperator value: $value'),
+  };
 }

@@ -1,67 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_space_response.dart';
 import 'bgp_settings_response.dart';
 
 /// Result data returned by getLocalNetworkGateway.
-class GetLocalNetworkGatewayResult {
+class const GetLocalNetworkGatewayResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Local network gateway's BGP speaker settings.
-  final BgpSettingsResponse? bgpSettings;
+  final BgpSettingsResponse? bgpSettings,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// FQDN of local network gateway.
-  final String? fqdn;
+  final String? fqdn,
+
   /// IP address of local network gateway.
-  final String? gatewayIpAddress;
+  final String? gatewayIpAddress,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Local network site address space.
-  final AddressSpaceResponse? localNetworkAddressSpace;
+  final AddressSpaceResponse? localNetworkAddressSpace,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The provisioning state of the local network gateway resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The resource GUID property of the local network gateway resource.
-  final String? resourceGuid;
+  final String? resourceGuid,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetLocalNetworkGatewayResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [bgpSettings] Local network gateway's BGP speaker settings.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [fqdn] FQDN of local network gateway.
-  /// [gatewayIpAddress] IP address of local network gateway.
-  /// [id] Resource ID.
-  /// [localNetworkAddressSpace] Local network site address space.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [provisioningState] The provisioning state of the local network gateway resource.
-  /// [resourceGuid] The resource GUID property of the local network gateway resource.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetLocalNetworkGatewayResult({
-    this.azureApiVersion,
-    this.bgpSettings,
-    this.etag,
-    this.fqdn,
-    this.gatewayIpAddress,
-    this.id,
-    this.localNetworkAddressSpace,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.resourceGuid,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -80,21 +64,42 @@ class GetLocalNetworkGatewayResult {
     };
   }
 
-  factory GetLocalNetworkGatewayResult.fromMap(Map<String, dynamic> map) {
-    return GetLocalNetworkGatewayResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      bgpSettings: (() { final guardedValue = map['bgpSettings']; if (guardedValue == null) return null; return BgpSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      gatewayIpAddress: (() { final guardedValue = map['gatewayIpAddress']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localNetworkAddressSpace: (() { final guardedValue = map['localNetworkAddressSpace']; if (guardedValue == null) return null; return AddressSpaceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGuid: (() { final guardedValue = map['resourceGuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      bgpSettings: pulumi.decodeNullableObject(
+        map['bgpSettings'],
+        BgpSettingsResponse.fromMap,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      fqdn: pulumi.decodeOptional(map['fqdn'], pulumi.decodeString),
+      gatewayIpAddress: pulumi.decodeOptional(
+        map['gatewayIpAddress'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      localNetworkAddressSpace: pulumi.decodeNullableObject(
+        map['localNetworkAddressSpace'],
+        AddressSpaceResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceGuid: pulumi.decodeOptional(
+        map['resourceGuid'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

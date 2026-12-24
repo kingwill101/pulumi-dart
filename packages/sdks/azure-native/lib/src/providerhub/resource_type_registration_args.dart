@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_type_registration_properties.dart';
 
 /// {@template pulumi_providerhub_resource_type_registration_args_doc}
@@ -11,8 +12,10 @@ class ResourceTypeRegistrationArgs {
   /// Resource type registration kind. This Metadata is also used by portal/tooling/etc to render different UX experiences for resources of the same type.
   final pulumi.Input<dynamic>? kind;
   final pulumi.Input<ResourceTypeRegistrationProperties?>? properties;
+
   /// The name of the resource provider hosted within ProviderHub.
   final pulumi.Input<String> providerNamespace;
+
   /// The resource type.
   final pulumi.Input<String?>? resourceType;
 
@@ -21,7 +24,7 @@ class ResourceTypeRegistrationArgs {
   /// [properties] Optional.
   /// [providerNamespace] The name of the resource provider hosted within ProviderHub.
   /// [resourceType] The resource type.
-  ResourceTypeRegistrationArgs({
+  new({
     pulumi.Input<dynamic>? kind,
     this.properties,
     required this.providerNamespace,
@@ -31,18 +34,31 @@ class ResourceTypeRegistrationArgs {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': ?kind,
-      'properties': ?pulumi.Input.mapOptionalInputValue<ResourceTypeRegistrationProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResourceTypeRegistrationProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'providerNamespace': providerNamespace,
       'resourceType': ?resourceType,
     };
   }
 
-  factory ResourceTypeRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationArgs(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResourceTypeRegistrationProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      providerNamespace: pulumi.Input.fromValue(map['providerNamespace'] as String),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], (value) => value),
+      properties: pulumi.decodeOptionalObjectInput(
+        map['properties'],
+        ResourceTypeRegistrationProperties.fromMap,
+      ),
+      providerNamespace: pulumi.decodeInput(
+        map['providerNamespace'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

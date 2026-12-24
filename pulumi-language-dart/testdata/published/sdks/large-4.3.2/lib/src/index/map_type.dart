@@ -18,7 +18,7 @@ class MapType extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '4.3.2').merge(options),
         ) {
-    value = registerOutput<Map<String, dynamic>>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
+    value = registerOutput<Map<String, dynamic>>('value', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => value)));
   }
 
   /// Creates a typed reference to an existing [MapType] resource.
@@ -30,6 +30,6 @@ class MapType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    value = registerOutput<Map<String, dynamic>>('value', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
+    value = registerOutput<Map<String, dynamic>>('value', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => value)));
   }
 }

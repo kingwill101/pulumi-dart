@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Plan for solution object supported by the OperationsManagement resource provider.
-class SolutionPlanResponse {
+class const SolutionPlanResponse({
   /// name of the solution to be created. For Microsoft published solution it should be in the format of solutionType(workspaceName). SolutionType part is case sensitive. For third party solution, it can be anything.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// name of the solution to enabled/add. For Microsoft published gallery solution it should be in the format of OMSGallery/&lt;solutionType&gt;. This is case sensitive
-  final pulumi.Input<String?>? product;
+  final pulumi.Input<String?>? product,
+
   /// promotionCode, Not really used now, can you left as empty
-  final pulumi.Input<String?>? promotionCode;
+  final pulumi.Input<String?>? promotionCode,
+
   /// Publisher name. For gallery solution, it is Microsoft.
-  final pulumi.Input<String?>? publisher;
-
-  /// Creates a new [SolutionPlanResponse].
-  /// [name] name of the solution to be created. For Microsoft published solution it should be in the format of solutionType(workspaceName). SolutionType part is case sensitive. For third party solution, it can be anything.
-  /// [product] name of the solution to enabled/add. For Microsoft published gallery solution it should be in the format of OMSGallery/&lt;solutionType&gt;. This is case sensitive
-  /// [promotionCode] promotionCode, Not really used now, can you left as empty
-  /// [publisher] Publisher name. For gallery solution, it is Microsoft.
-  const SolutionPlanResponse({
-    this.name,
-    this.product,
-    this.promotionCode,
-    this.publisher,
-  });
-
+  final pulumi.Input<String?>? publisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -34,12 +25,18 @@ class SolutionPlanResponse {
     };
   }
 
-  factory SolutionPlanResponse.fromMap(Map<String, dynamic> map) {
-    return SolutionPlanResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      product: (() { final guardedValue = map['product']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      promotionCode: (() { final guardedValue = map['promotionCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      product: pulumi.decodeOptionalInput(map['product'], pulumi.decodeString),
+      promotionCode: pulumi.decodeOptionalInput(
+        map['promotionCode'],
+        pulumi.decodeString,
+      ),
+      publisher: pulumi.decodeOptionalInput(
+        map['publisher'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

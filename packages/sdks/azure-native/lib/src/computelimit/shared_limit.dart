@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'limit_name_response.dart';
 import 'shared_limit_args.dart';
 import 'system_data_response.dart';
@@ -149,18 +150,25 @@ import 'system_data_response.dart';
 class SharedLimit extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The maximum permitted usage of the resource.
   late final pulumi.Output<int> limit;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The limit name properties.
   late final pulumi.Output<LimitNameResponse> resourceName;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The quota units, such as Count.
   late final pulumi.Output<String> unit;
 
@@ -173,17 +181,25 @@ class SharedLimit extends pulumi.CustomResource {
     SharedLimitArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:computelimit:SharedLimit',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:computelimit:SharedLimit',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     limit = registerOutput<int>('limit');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    resourceName = registerOutput<LimitNameResponse>('resourceName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LimitNameResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceName = registerOutput<LimitNameResponse>(
+      'resourceName',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LimitNameResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     unit = registerOutput<String>('unit');
   }
@@ -199,10 +215,18 @@ class SharedLimit extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     limit = registerOutput<int>('limit');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    resourceName = registerOutput<LimitNameResponse>('resourceName', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LimitNameResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceName = registerOutput<LimitNameResponse>(
+      'resourceName',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LimitNameResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     unit = registerOutput<String>('unit');
   }

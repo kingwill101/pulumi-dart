@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GlobalSettings.
 /// {@endtemplate}
 /// {@macro pulumi_backup_global_settings_global_settings_args_doc}
-class GlobalSettingsArgs {
+class const GlobalSettingsArgs({
   /// Resources and their opt-in preferences for the account. For a list of inputs, see [UpdateGlobalSettings](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_UpdateGlobalSettings.html) in the AWS Backup Developer Guide.
-  final pulumi.Input<Map<String, String>> globalSettings;
-
-  /// Creates a new [GlobalSettingsArgs].
-  /// [globalSettings] Resources and their opt-in preferences for the account. For a list of inputs, see [UpdateGlobalSettings](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_UpdateGlobalSettings.html) in the AWS Backup Developer Guide.
-  const GlobalSettingsArgs({
-    required this.globalSettings,
-  });
-
+  required final pulumi.Input<Map<String, String>> globalSettings,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'globalSettings': globalSettings,
-    };
+    return <String, dynamic>{'globalSettings': globalSettings};
   }
 
-  factory GlobalSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GlobalSettingsArgs(
-      globalSettings: pulumi.Input.fromValue((map['globalSettings'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalSettings: pulumi.decodeInput(
+        map['globalSettings'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

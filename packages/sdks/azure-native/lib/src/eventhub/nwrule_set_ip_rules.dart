@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The response from the List namespace operation.
-class NWRuleSetIpRules {
+class const NWRuleSetIpRules({
   /// The IP Filter Action
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// IP Mask
-  final pulumi.Input<String?>? ipMask;
-
-  /// Creates a new [NWRuleSetIpRules].
-  /// [action] The IP Filter Action
-  /// [ipMask] IP Mask
-  const NWRuleSetIpRules({
-    this.action,
-    this.ipMask,
-  });
-
+  final pulumi.Input<String?>? ipMask,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-      'ipMask': ?ipMask,
-    };
+    return <String, dynamic>{'action': ?action, 'ipMask': ?ipMask};
   }
 
-  factory NWRuleSetIpRules.fromMap(Map<String, dynamic> map) {
-    return NWRuleSetIpRules(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ipMask: (() { final guardedValue = map['ipMask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      ipMask: pulumi.decodeOptionalInput(map['ipMask'], pulumi.decodeString),
     );
   }
 }

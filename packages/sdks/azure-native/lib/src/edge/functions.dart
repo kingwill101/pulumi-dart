@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_config_template_args.dart';
 import 'get_config_template_result.dart';
 import 'get_configuration_args.dart';
@@ -78,11 +79,13 @@ pulumi.Output<GetConfigTemplateResult> getConfigTemplateOutput(
   GetConfigTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getConfigTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getConfigTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigTemplateResult.fromMap);
 }
 
 /// Get a Configuration Resource
@@ -109,11 +112,13 @@ pulumi.Output<GetConfigurationResult> getConfigurationOutput(
   GetConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationResult.fromMap);
 }
 
 /// Get a ConfigurationReference
@@ -140,11 +145,13 @@ pulumi.Output<GetConfigurationReferenceResult> getConfigurationReferenceOutput(
   GetConfigurationReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getConfigurationReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getConfigurationReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationReferenceResult.fromMap);
 }
 
 /// Get Context Resource
@@ -171,11 +178,13 @@ pulumi.Output<GetContextResult> getContextOutput(
   GetContextArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getContext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContextResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getContext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContextResult.fromMap);
 }
 
 /// Returns details of specified Diagnostic resource.
@@ -202,11 +211,13 @@ pulumi.Output<GetDiagnosticResult> getDiagnosticOutput(
   GetDiagnosticArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getDiagnostic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiagnosticResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getDiagnostic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiagnosticResult.fromMap);
 }
 
 /// Get a Dynamic Configuration Resource
@@ -233,11 +244,13 @@ pulumi.Output<GetDynamicConfigurationResult> getDynamicConfigurationOutput(
   GetDynamicConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getDynamicConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDynamicConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getDynamicConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDynamicConfigurationResult.fromMap);
 }
 
 /// Get a Dynamic Configuration Version Resource
@@ -260,15 +273,18 @@ Future<GetDynamicConfigurationVersionResult> getDynamicConfigurationVersion(
   return GetDynamicConfigurationVersionResult.fromMap(result);
 }
 
-pulumi.Output<GetDynamicConfigurationVersionResult> getDynamicConfigurationVersionOutput(
+pulumi.Output<GetDynamicConfigurationVersionResult>
+getDynamicConfigurationVersionOutput(
   GetDynamicConfigurationVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getDynamicConfigurationVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDynamicConfigurationVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getDynamicConfigurationVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDynamicConfigurationVersionResult.fromMap);
 }
 
 /// Get a DynamicSchema Resource
@@ -295,11 +311,13 @@ pulumi.Output<GetDynamicSchemaResult> getDynamicSchemaOutput(
   GetDynamicSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getDynamicSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDynamicSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getDynamicSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDynamicSchemaResult.fromMap);
 }
 
 /// Get a Dynamic Schema Version Resource
@@ -326,11 +344,13 @@ pulumi.Output<GetDynamicSchemaVersionResult> getDynamicSchemaVersionOutput(
   GetDynamicSchemaVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getDynamicSchemaVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDynamicSchemaVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getDynamicSchemaVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDynamicSchemaVersionResult.fromMap);
 }
 
 /// Get Execution Resource
@@ -357,11 +377,13 @@ pulumi.Output<GetExecutionResult> getExecutionOutput(
   GetExecutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionResult.fromMap);
 }
 
 /// Get ExecutionV2 Resource
@@ -386,11 +408,13 @@ pulumi.Output<GetExecutionV2Result> getExecutionV2Output(
   GetExecutionV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getExecutionV2',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getExecutionV2',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionV2Result.fromMap);
 }
 
 /// Get Instance Resource
@@ -417,11 +441,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Get a Schema Resource
@@ -448,11 +474,13 @@ pulumi.Output<GetSchemaResult> getSchemaOutput(
   GetSchemaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSchema',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSchema',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaResult.fromMap);
 }
 
 /// Get a Schema Reference Resource
@@ -479,11 +507,13 @@ pulumi.Output<GetSchemaReferenceResult> getSchemaReferenceOutput(
   GetSchemaReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSchemaReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSchemaReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaReferenceResult.fromMap);
 }
 
 /// Get a Schema Version Resource
@@ -510,11 +540,13 @@ pulumi.Output<GetSchemaVersionResult> getSchemaVersionOutput(
   GetSchemaVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSchemaVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchemaVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSchemaVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchemaVersionResult.fromMap);
 }
 
 /// Get a Site
@@ -541,11 +573,13 @@ pulumi.Output<GetSiteResult> getSiteOutput(
   GetSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteResult.fromMap);
 }
 
 /// Get Site Reference Resource
@@ -572,11 +606,13 @@ pulumi.Output<GetSiteReferenceResult> getSiteReferenceOutput(
   GetSiteReferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSiteReference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteReferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSiteReference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteReferenceResult.fromMap);
 }
 
 /// Get a Site
@@ -603,11 +639,13 @@ pulumi.Output<GetSitesByServiceGroupResult> getSitesByServiceGroupOutput(
   GetSitesByServiceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSitesByServiceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSitesByServiceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSitesByServiceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSitesByServiceGroupResult.fromMap);
 }
 
 /// Get a Site
@@ -634,11 +672,13 @@ pulumi.Output<GetSitesBySubscriptionResult> getSitesBySubscriptionOutput(
   GetSitesBySubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSitesBySubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSitesBySubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSitesBySubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSitesBySubscriptionResult.fromMap);
 }
 
 /// Get a Solution resource
@@ -665,11 +705,13 @@ pulumi.Output<GetSolutionResult> getSolutionOutput(
   GetSolutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSolution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSolution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionResult.fromMap);
 }
 
 /// Get a Solution Template Resource
@@ -696,11 +738,13 @@ pulumi.Output<GetSolutionTemplateResult> getSolutionTemplateOutput(
   GetSolutionTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSolutionTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSolutionTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionTemplateResult.fromMap);
 }
 
 /// Get a Solution Version Resource
@@ -727,11 +771,13 @@ pulumi.Output<GetSolutionVersionResult> getSolutionVersionOutput(
   GetSolutionVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getSolutionVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getSolutionVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionVersionResult.fromMap);
 }
 
 /// Get a Target Resource
@@ -758,11 +804,13 @@ pulumi.Output<GetTargetResult> getTargetOutput(
   GetTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTargetResult.fromMap);
 }
 
 /// Get a Workflow resource
@@ -789,11 +837,13 @@ pulumi.Output<GetWorkflowResult> getWorkflowOutput(
   GetWorkflowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getWorkflow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getWorkflow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowResult.fromMap);
 }
 
 /// Get a Workflow resource
@@ -818,11 +868,13 @@ pulumi.Output<GetWorkflowV2Result> getWorkflowV2Output(
   GetWorkflowV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getWorkflowV2',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getWorkflowV2',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowV2Result.fromMap);
 }
 
 /// Get a Workflow Version Resource
@@ -849,11 +901,13 @@ pulumi.Output<GetWorkflowVersionResult> getWorkflowVersionOutput(
   GetWorkflowVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getWorkflowVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getWorkflowVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowVersionResult.fromMap);
 }
 
 /// Get a Workflow Version Resource
@@ -878,9 +932,11 @@ pulumi.Output<GetWorkflowVersionV2Result> getWorkflowVersionV2Output(
   GetWorkflowVersionV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:edge:getWorkflowVersionV2',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkflowVersionV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:edge:getWorkflowVersionV2',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkflowVersionV2Result.fromMap);
 }

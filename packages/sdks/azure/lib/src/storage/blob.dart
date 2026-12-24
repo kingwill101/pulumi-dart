@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'blob_args.dart';
 import 'blob_state.dart';
 
@@ -292,44 +293,60 @@ import 'blob_state.dart';
 class Blob extends pulumi.CustomResource {
   /// The access tier of the storage blob. Possible values are `Archive`, `Cool` and `Hot`.
   late final pulumi.Output<String> accessTier;
+
   /// Controls the [cache control header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) content of the response when blob is requested .
   late final pulumi.Output<String?> cacheControl;
+
   /// The MD5 sum of the blob contents. Cannot be defined if `sourceUri` is defined, or if blob type is Append or Page. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> contentMd5;
+
   /// The content type of the storage blob. Cannot be defined if `sourceUri` is defined. Defaults to `application/octet-stream`.
   late final pulumi.Output<String?> contentType;
+
   /// The encryption scope to use for this blob.
   late final pulumi.Output<String?> encryptionScope;
+
   /// A map of custom blob metadata.
   late final pulumi.Output<Map<String, String>> metadata;
+
   /// The name of the storage blob. Must be unique within the storage container the blob is located. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The number of workers per CPU core to run for concurrent uploads. Defaults to `8`. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** `parallelism` is only applicable for Page blobs - support for [Block Blobs is blocked on the upstream issue](https://github.com/jackofallops/giovanni/issues/15).
   late final pulumi.Output<int?> parallelism;
+
   /// Used only for `page` blobs to specify the size in bytes of the blob to be created. Must be a multiple of 512. Defaults to `0`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `size` is required if `sourceUri` is not set.
   late final pulumi.Output<int?> size;
+
   /// An absolute path to a file on the local system. This field cannot be specified for Append blobs and cannot be specified if `sourceContent` or `sourceUri` is specified. Changing this forces a new resource to be created.
   late final pulumi.Output<dynamic> source;
+
   /// The content for this blob which should be defined inline. This field can only be specified for Block blobs and cannot be specified if `source` or `sourceUri` is specified. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> sourceContent;
+
   /// The URI of an existing blob, or a file in the Azure File service, to use as the source contents for the blob to be created. Changing this forces a new resource to be created. This field cannot be specified for Append blobs and cannot be specified if `source` or `sourceContent` is specified.
   late final pulumi.Output<String?> sourceUri;
+
   /// Specifies the storage account in which to create the storage container. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This property is deprecated in favour of `storageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
   late final pulumi.Output<String> storageAccountName;
+
   /// The ID of the storage container in which this blob should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageContainerId;
+
   /// The name of the storage container in which this blob should be created. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This property is deprecated in favour of `storageContainerId` and will be removed in version 5.0 of the AzureRM Provider.
   late final pulumi.Output<String> storageContainerName;
+
   /// The type of the storage blob to be created. Possible values are `Append`, `Block` or `Page`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> type;
+
   /// The URL of the blob
   late final pulumi.Output<String> url;
 
@@ -337,22 +354,25 @@ class Blob extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Blob]. {@macro pulumi_storage_blob_blob_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Blob(
-    String name, {
-    BlobArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:storage/blob:Blob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Blob(String name, {BlobArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:storage/blob:Blob',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     accessTier = registerOutput<String>('accessTier');
     cacheControl = registerOutput<String?>('cacheControl');
     contentMd5 = registerOutput<String?>('contentMd5');
     contentType = registerOutput<String?>('contentType');
     encryptionScope = registerOutput<String?>('encryptionScope');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     parallelism = registerOutput<int?>('parallelism');
     size = registerOutput<int?>('size');
@@ -385,17 +405,23 @@ class Blob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/blob:Blob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/blob:Blob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessTier = registerOutput<String>('accessTier');
     cacheControl = registerOutput<String?>('cacheControl');
     contentMd5 = registerOutput<String?>('contentMd5');
     contentType = registerOutput<String?>('contentType');
     encryptionScope = registerOutput<String?>('encryptionScope');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     parallelism = registerOutput<int?>('parallelism');
     size = registerOutput<int?>('size');
@@ -423,8 +449,14 @@ class Blob extends pulumi.CustomResource {
     contentMd5 = registerOutput<String?>('contentMd5');
     contentType = registerOutput<String?>('contentType');
     encryptionScope = registerOutput<String?>('encryptionScope');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     parallelism = registerOutput<int?>('parallelism');
     size = registerOutput<int?>('size');
     source = registerOutput<dynamic>('source');

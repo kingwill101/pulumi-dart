@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataCellsFilterTableDataColumnWildcard {
+class const DataCellsFilterTableDataColumnWildcard({
   /// (Optional) Excludes column names. Any column with this name will be excluded.
-  final pulumi.Input<List<String>?>? excludedColumnNames;
-
-  /// Creates a new [DataCellsFilterTableDataColumnWildcard].
-  /// [excludedColumnNames] (Optional) Excludes column names. Any column with this name will be excluded.
-  const DataCellsFilterTableDataColumnWildcard({
-    this.excludedColumnNames,
-  });
-
+  final pulumi.Input<List<String>?>? excludedColumnNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'excludedColumnNames': ?excludedColumnNames,
-    };
+    return <String, dynamic>{'excludedColumnNames': ?excludedColumnNames};
   }
 
-  factory DataCellsFilterTableDataColumnWildcard.fromMap(Map<String, dynamic> map) {
-    return DataCellsFilterTableDataColumnWildcard(
-      excludedColumnNames: (() { final guardedValue = map['excludedColumnNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludedColumnNames: pulumi.decodeOptionalInput(
+        map['excludedColumnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

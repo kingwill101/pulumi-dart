@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionConnectorVersionInfraConfig {
+class const ConnectionConnectorVersionInfraConfig({
   /// (Output)
   /// Max QPS supported by the connector version before throttling of requests.
-  final pulumi.Input<String?>? ratelimitThreshold;
-
-  /// Creates a new [ConnectionConnectorVersionInfraConfig].
-  /// [ratelimitThreshold] (Output)
-  const ConnectionConnectorVersionInfraConfig({
-    this.ratelimitThreshold,
-  });
-
+  final pulumi.Input<String?>? ratelimitThreshold,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ratelimitThreshold': ?ratelimitThreshold,
-    };
+    return <String, dynamic>{'ratelimitThreshold': ?ratelimitThreshold};
   }
 
-  factory ConnectionConnectorVersionInfraConfig.fromMap(Map<String, dynamic> map) {
-    return ConnectionConnectorVersionInfraConfig(
-      ratelimitThreshold: (() { final guardedValue = map['ratelimitThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ratelimitThreshold: pulumi.decodeOptionalInput(
+        map['ratelimitThreshold'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

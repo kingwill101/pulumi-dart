@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptionTemplateDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_core_get_subscription_template_deployment_get_subscription_template_deployment_args_doc}
-class GetSubscriptionTemplateDeploymentArgs {
+class const GetSubscriptionTemplateDeploymentArgs({
   /// The name of this Subscription Template Deployment.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetSubscriptionTemplateDeploymentArgs].
-  /// [name] The name of this Subscription Template Deployment.
-  const GetSubscriptionTemplateDeploymentArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetSubscriptionTemplateDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionTemplateDeploymentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

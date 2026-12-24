@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// **Anthosobservability**: Per-Membership Feature spec.
-class AnthosObservabilityMembershipSpec {
+class const AnthosObservabilityMembershipSpec({
   /// Use full of metrics rather than optimized metrics. See https://cloud.google.com/anthos/clusters/docs/on-prem/1.8/concepts/logging-and-monitoring#optimized_metrics_default_metrics
-  final pulumi.Input<bool?>? doNotOptimizeMetrics;
+  final pulumi.Input<bool?>? doNotOptimizeMetrics,
+
   /// Enable collecting and reporting metrics and logs from user apps.
-  final pulumi.Input<bool?>? enableStackdriverOnApplications;
+  final pulumi.Input<bool?>? enableStackdriverOnApplications,
+
   /// the version of stackdriver operator used by this feature
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [AnthosObservabilityMembershipSpec].
-  /// [doNotOptimizeMetrics] Use full of metrics rather than optimized metrics. See https://cloud.google.com/anthos/clusters/docs/on-prem/1.8/concepts/logging-and-monitoring#optimized_metrics_default_metrics
-  /// [enableStackdriverOnApplications] Enable collecting and reporting metrics and logs from user apps.
-  /// [version] the version of stackdriver operator used by this feature
-  const AnthosObservabilityMembershipSpec({
-    this.doNotOptimizeMetrics,
-    this.enableStackdriverOnApplications,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'doNotOptimizeMetrics': ?doNotOptimizeMetrics,
@@ -29,11 +21,17 @@ class AnthosObservabilityMembershipSpec {
     };
   }
 
-  factory AnthosObservabilityMembershipSpec.fromMap(Map<String, dynamic> map) {
-    return AnthosObservabilityMembershipSpec(
-      doNotOptimizeMetrics: (() { final guardedValue = map['doNotOptimizeMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableStackdriverOnApplications: (() { final guardedValue = map['enableStackdriverOnApplications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      doNotOptimizeMetrics: pulumi.decodeOptionalInput(
+        map['doNotOptimizeMetrics'],
+        pulumi.decodeBool,
+      ),
+      enableStackdriverOnApplications: pulumi.decodeOptionalInput(
+        map['enableStackdriverOnApplications'],
+        pulumi.decodeBool,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

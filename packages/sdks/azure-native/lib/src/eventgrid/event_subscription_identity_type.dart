@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of managed identity used. Can be either 'SystemAssigned' or 'UserAssigned'.
-enum EventSubscriptionIdentityType implements pulumi.PulumiEnum<String> {
+enum EventSubscriptionIdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAssigned("SystemAssigned"),
   valueUserAssigned("UserAssigned");
 
-  const EventSubscriptionIdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EventSubscriptionIdentityType fromValue(String value) {
-    for (final item in EventSubscriptionIdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EventSubscriptionIdentityType value: $value');
-  }
+  static EventSubscriptionIdentityType fromValue(String value) =>
+      switch (value) {
+        "SystemAssigned" => .valueSystemAssigned,
+        "UserAssigned" => .valueUserAssigned,
+        _ => throw ArgumentError(
+          'Unknown EventSubscriptionIdentityType value: $value',
+        ),
+      };
 }

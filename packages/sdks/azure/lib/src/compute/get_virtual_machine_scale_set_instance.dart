@@ -2,56 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualMachineScaleSetInstance {
+class const GetVirtualMachineScaleSetInstance({
   /// The Hostname of this Virtual Machine.
-  final pulumi.Input<String> computerName;
+  required final pulumi.Input<String> computerName,
+
   /// The Instance ID of this Virtual Machine.
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// Whether the latest model has been applied to this Virtual Machine.
-  final pulumi.Input<bool> latestModelApplied;
+  required final pulumi.Input<bool> latestModelApplied,
+
   /// The name of this Virtual Machine Scale Set.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The power state of the virtual machine.
-  final pulumi.Input<String> powerState;
+  required final pulumi.Input<String> powerState,
+
   /// The Primary Private IP Address assigned to this Virtual Machine.
-  final pulumi.Input<String> privateIpAddress;
+  required final pulumi.Input<String> privateIpAddress,
+
   /// A list of Private IP Addresses assigned to this Virtual Machine.
-  final pulumi.Input<List<String>> privateIpAddresses;
+  required final pulumi.Input<List<String>> privateIpAddresses,
+
   /// A `publicIpAddress` block as defined below.
-  final pulumi.Input<String> publicIpAddress;
+  required final pulumi.Input<String> publicIpAddress,
+
   /// A list of the Public IP Addresses assigned to this Virtual Machine.
-  final pulumi.Input<List<String>> publicIpAddresses;
+  required final pulumi.Input<List<String>> publicIpAddresses,
+
   /// The unique ID of the virtual machine.
-  final pulumi.Input<String> virtualMachineId;
+  required final pulumi.Input<String> virtualMachineId,
+
   /// The zones of the virtual machine.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetVirtualMachineScaleSetInstance].
-  /// [computerName] The Hostname of this Virtual Machine.
-  /// [instanceId] The Instance ID of this Virtual Machine.
-  /// [latestModelApplied] Whether the latest model has been applied to this Virtual Machine.
-  /// [name] The name of this Virtual Machine Scale Set.
-  /// [powerState] The power state of the virtual machine.
-  /// [privateIpAddress] The Primary Private IP Address assigned to this Virtual Machine.
-  /// [privateIpAddresses] A list of Private IP Addresses assigned to this Virtual Machine.
-  /// [publicIpAddress] A `publicIpAddress` block as defined below.
-  /// [publicIpAddresses] A list of the Public IP Addresses assigned to this Virtual Machine.
-  /// [virtualMachineId] The unique ID of the virtual machine.
-  /// [zone] The zones of the virtual machine.
-  const GetVirtualMachineScaleSetInstance({
-    required this.computerName,
-    required this.instanceId,
-    required this.latestModelApplied,
-    required this.name,
-    required this.powerState,
-    required this.privateIpAddress,
-    required this.privateIpAddresses,
-    required this.publicIpAddress,
-    required this.publicIpAddresses,
-    required this.virtualMachineId,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computerName': computerName,
@@ -68,19 +52,40 @@ class GetVirtualMachineScaleSetInstance {
     };
   }
 
-  factory GetVirtualMachineScaleSetInstance.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineScaleSetInstance(
-      computerName: pulumi.Input.fromValue(map['computerName'] as String),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      latestModelApplied: pulumi.Input.fromValue(map['latestModelApplied'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      powerState: pulumi.Input.fromValue(map['powerState'] as String),
-      privateIpAddress: pulumi.Input.fromValue(map['privateIpAddress'] as String),
-      privateIpAddresses: pulumi.Input.fromValue((map['privateIpAddresses'] as List).cast<String>()),
-      publicIpAddress: pulumi.Input.fromValue(map['publicIpAddress'] as String),
-      publicIpAddresses: pulumi.Input.fromValue((map['publicIpAddresses'] as List).cast<String>()),
-      virtualMachineId: pulumi.Input.fromValue(map['virtualMachineId'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computerName: pulumi.decodeInput(
+        map['computerName'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      latestModelApplied: pulumi.decodeInput(
+        map['latestModelApplied'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      powerState: pulumi.decodeInput(map['powerState'], pulumi.decodeString),
+      privateIpAddress: pulumi.decodeInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      privateIpAddresses: pulumi.decodeInput(
+        map['privateIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publicIpAddress: pulumi.decodeInput(
+        map['publicIpAddress'],
+        pulumi.decodeString,
+      ),
+      publicIpAddresses: pulumi.decodeInput(
+        map['publicIpAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      virtualMachineId: pulumi.decodeInput(
+        map['virtualMachineId'],
+        pulumi.decodeString,
+      ),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

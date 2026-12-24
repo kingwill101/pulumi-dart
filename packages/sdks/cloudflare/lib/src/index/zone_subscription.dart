@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_subscription_args.dart';
 import 'zone_subscription_rate_plan.dart';
 import 'zone_subscription_state.dart';
@@ -204,21 +205,28 @@ import 'zone_subscription_state.dart';
 class ZoneSubscription extends pulumi.CustomResource {
   /// The monetary unit in which pricing information is displayed.
   late final pulumi.Output<String> currency;
+
   /// The end of the current period and also when the next billing is due.
   late final pulumi.Output<String> currentPeriodEnd;
+
   /// When the current billing period started. May match initial*period*start if this is the first period.
   late final pulumi.Output<String> currentPeriodStart;
+
   /// How often the subscription is renewed automatically.
   /// Available values: "weekly", "monthly", "quarterly", "yearly".
   /// Note: Some plans may not support frequency configuration and will return "not-applicable".
   late final pulumi.Output<String> frequency;
+
   /// The price of the subscription that will be billed, in US dollars.
   late final pulumi.Output<double> price;
+
   /// The rate plan applied to the subscription.
   late final pulumi.Output<ZoneSubscriptionRatePlan> ratePlan;
+
   /// The state that the subscription is in.
   /// Available values: "Trial", "Provisioned", "Paid", "AwaitingPayment", "Cancelled", "Failed", "Expired".
   late final pulumi.Output<String> state;
+
   /// Identifier
   late final pulumi.Output<String> zoneId;
 
@@ -231,17 +239,21 @@ class ZoneSubscription extends pulumi.CustomResource {
     ZoneSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneSubscription:ZoneSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zoneSubscription:ZoneSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     currency = registerOutput<String>('currency');
     currentPeriodEnd = registerOutput<String>('currentPeriodEnd');
     currentPeriodStart = registerOutput<String>('currentPeriodStart');
     frequency = registerOutput<String>('frequency');
     price = registerOutput<double>('price');
-    ratePlan = registerOutput<ZoneSubscriptionRatePlan>('ratePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneSubscriptionRatePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ratePlan = registerOutput<ZoneSubscriptionRatePlan>(
+      'ratePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneSubscriptionRatePlan.fromMap),
+    );
     state = registerOutput<String>('state');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -265,17 +277,21 @@ class ZoneSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneSubscription:ZoneSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zoneSubscription:ZoneSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     currency = registerOutput<String>('currency');
     currentPeriodEnd = registerOutput<String>('currentPeriodEnd');
     currentPeriodStart = registerOutput<String>('currentPeriodStart');
     frequency = registerOutput<String>('frequency');
     price = registerOutput<double>('price');
-    ratePlan = registerOutput<ZoneSubscriptionRatePlan>('ratePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneSubscriptionRatePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ratePlan = registerOutput<ZoneSubscriptionRatePlan>(
+      'ratePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneSubscriptionRatePlan.fromMap),
+    );
     this.state = registerOutput<String>('state');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -294,7 +310,11 @@ class ZoneSubscription extends pulumi.CustomResource {
     currentPeriodStart = registerOutput<String>('currentPeriodStart');
     frequency = registerOutput<String>('frequency');
     price = registerOutput<double>('price');
-    ratePlan = registerOutput<ZoneSubscriptionRatePlan>('ratePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneSubscriptionRatePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ratePlan = registerOutput<ZoneSubscriptionRatePlan>(
+      'ratePlan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneSubscriptionRatePlan.fromMap),
+    );
     state = registerOutput<String>('state');
     zoneId = registerOutput<String>('zoneId');
   }

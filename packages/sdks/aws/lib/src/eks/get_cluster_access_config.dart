@@ -2,31 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAccessConfig {
+class const GetClusterAccessConfig({
   /// Values returned are `CONFIG_MAP`, `API` or `API_AND_CONFIG_MAP`
-  final pulumi.Input<String> authenticationMode;
+  required final pulumi.Input<String> authenticationMode,
+
   /// Default to `true`.
-  final pulumi.Input<bool> bootstrapClusterCreatorAdminPermissions;
-
-  /// Creates a new [GetClusterAccessConfig].
-  /// [authenticationMode] Values returned are `CONFIG_MAP`, `API` or `API_AND_CONFIG_MAP`
-  /// [bootstrapClusterCreatorAdminPermissions] Default to `true`.
-  const GetClusterAccessConfig({
-    required this.authenticationMode,
-    required this.bootstrapClusterCreatorAdminPermissions,
-  });
-
+  required final pulumi.Input<bool> bootstrapClusterCreatorAdminPermissions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationMode': authenticationMode,
-      'bootstrapClusterCreatorAdminPermissions': bootstrapClusterCreatorAdminPermissions,
+      'bootstrapClusterCreatorAdminPermissions':
+          bootstrapClusterCreatorAdminPermissions,
     };
   }
 
-  factory GetClusterAccessConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterAccessConfig(
-      authenticationMode: pulumi.Input.fromValue(map['authenticationMode'] as String),
-      bootstrapClusterCreatorAdminPermissions: pulumi.Input.fromValue(map['bootstrapClusterCreatorAdminPermissions'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationMode: pulumi.decodeInput(
+        map['authenticationMode'],
+        pulumi.decodeString,
+      ),
+      bootstrapClusterCreatorAdminPermissions: pulumi.decodeInput(
+        map['bootstrapClusterCreatorAdminPermissions'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

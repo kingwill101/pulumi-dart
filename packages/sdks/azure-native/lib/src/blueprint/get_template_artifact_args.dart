@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTemplateArtifact.
 /// {@endtemplate}
 /// {@macro pulumi_blueprint_get_template_artifact_args_doc}
-class GetTemplateArtifactArgs {
+class const GetTemplateArtifactArgs({
   /// Name of the blueprint artifact.
-  final pulumi.Input<String> artifactName;
+  required final pulumi.Input<String> artifactName,
+
   /// Name of the blueprint definition.
-  final pulumi.Input<String> blueprintName;
+  required final pulumi.Input<String> blueprintName,
+
   /// The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  final pulumi.Input<String> resourceScope;
-
-  /// Creates a new [GetTemplateArtifactArgs].
-  /// [artifactName] Name of the blueprint artifact.
-  /// [blueprintName] Name of the blueprint definition.
-  /// [resourceScope] The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  const GetTemplateArtifactArgs({
-    required this.artifactName,
-    required this.blueprintName,
-    required this.resourceScope,
-  });
-
+  required final pulumi.Input<String> resourceScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactName': artifactName,
@@ -32,11 +24,20 @@ class GetTemplateArtifactArgs {
     };
   }
 
-  factory GetTemplateArtifactArgs.fromMap(Map<String, dynamic> map) {
-    return GetTemplateArtifactArgs(
-      artifactName: pulumi.Input.fromValue(map['artifactName'] as String),
-      blueprintName: pulumi.Input.fromValue(map['blueprintName'] as String),
-      resourceScope: pulumi.Input.fromValue(map['resourceScope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactName: pulumi.decodeInput(
+        map['artifactName'],
+        pulumi.decodeString,
+      ),
+      blueprintName: pulumi.decodeInput(
+        map['blueprintName'],
+        pulumi.decodeString,
+      ),
+      resourceScope: pulumi.decodeInput(
+        map['resourceScope'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

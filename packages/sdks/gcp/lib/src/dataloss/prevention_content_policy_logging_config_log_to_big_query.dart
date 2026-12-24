@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionContentPolicyLoggingConfigLogToBigQuery {
+class const PreventionContentPolicyLoggingConfigLogToBigQuery({
   /// The dataset ID of the BigQuery table to log to.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// The project ID of the BigQuery table to log to.
-  final pulumi.Input<String> projectId;
+  required final pulumi.Input<String> projectId,
+
   /// The table ID of the BigQuery table to log to.
-  final pulumi.Input<String> tableId;
-
-  /// Creates a new [PreventionContentPolicyLoggingConfigLogToBigQuery].
-  /// [datasetId] The dataset ID of the BigQuery table to log to.
-  /// [projectId] The project ID of the BigQuery table to log to.
-  /// [tableId] The table ID of the BigQuery table to log to.
-  const PreventionContentPolicyLoggingConfigLogToBigQuery({
-    required this.datasetId,
-    required this.projectId,
-    required this.tableId,
-  });
-
+  required final pulumi.Input<String> tableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -28,11 +20,11 @@ class PreventionContentPolicyLoggingConfigLogToBigQuery {
     };
   }
 
-  factory PreventionContentPolicyLoggingConfigLogToBigQuery.fromMap(Map<String, dynamic> map) {
-    return PreventionContentPolicyLoggingConfigLogToBigQuery(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      tableId: pulumi.Input.fromValue(map['tableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      tableId: pulumi.decodeInput(map['tableId'], pulumi.decodeString),
     );
   }
 }

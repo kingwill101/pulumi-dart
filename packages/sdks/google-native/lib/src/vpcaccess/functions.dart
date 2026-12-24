@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connector_args.dart';
 import 'get_connector_result.dart';
 import 'get_connector_vpcaccess_v1beta1_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetConnectorResult> getConnectorOutput(
   GetConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vpcaccess/v1:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vpcaccess/v1:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorResult.fromMap);
 }
 
 /// Gets a Serverless VPC Access connector. Returns NOT_FOUND if the resource does not exist.
@@ -47,13 +50,16 @@ Future<GetConnectorVpcaccessV1beta1Result> getConnectorVpcaccessV1beta1(
   return GetConnectorVpcaccessV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetConnectorVpcaccessV1beta1Result> getConnectorVpcaccessV1beta1Output(
+pulumi.Output<GetConnectorVpcaccessV1beta1Result>
+getConnectorVpcaccessV1beta1Output(
   GetConnectorVpcaccessV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:vpcaccess/v1beta1:getConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectorVpcaccessV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:vpcaccess/v1beta1:getConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectorVpcaccessV1beta1Result.fromMap);
 }

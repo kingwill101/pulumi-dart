@@ -1,57 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCertificate.
-class GetCertificateResult {
+class const GetCertificateResult({
   /// The expiration date for the certificate.
-  final String? expirationDate;
+  final String? expirationDate,
+
   /// The friendly name of the certificate.
-  final String? friendlyName;
+  final String? friendlyName,
+
   /// List of host names the certificate applies to.
-  final List<String>? hostNames;
+  final List<String>? hostNames,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The issue date for the certificate.
-  final String? issueDate;
+  final String? issueDate,
+
   /// The name of the certificate issuer.
-  final String? issuer;
-  final String? location;
-  final String? name;
-  final String? resourceGroupName;
+  final String? issuer,
+  final String? location,
+  final String? name,
+  final String? resourceGroupName,
+
   /// The subject name of the certificate.
-  final String? subjectName;
-  final Map<String, String>? tags;
+  final String? subjectName,
+  final Map<String, String>? tags,
+
   /// The thumbprint for the certificate.
-  final String? thumbprint;
-
-  /// Creates a new [GetCertificateResult].
-  /// [expirationDate] The expiration date for the certificate.
-  /// [friendlyName] The friendly name of the certificate.
-  /// [hostNames] List of host names the certificate applies to.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [issueDate] The issue date for the certificate.
-  /// [issuer] The name of the certificate issuer.
-  /// [location] Optional.
-  /// [name] Optional.
-  /// [resourceGroupName] Optional.
-  /// [subjectName] The subject name of the certificate.
-  /// [tags] Optional.
-  /// [thumbprint] The thumbprint for the certificate.
-  const GetCertificateResult({
-    this.expirationDate,
-    this.friendlyName,
-    this.hostNames,
-    this.id,
-    this.issueDate,
-    this.issuer,
-    this.location,
-    this.name,
-    this.resourceGroupName,
-    this.subjectName,
-    this.tags,
-    this.thumbprint,
-  });
-
+  final String? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationDate': ?expirationDate,
@@ -69,20 +49,38 @@ class GetCertificateResult {
     };
   }
 
-  factory GetCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetCertificateResult(
-      expirationDate: (() { final guardedValue = map['expirationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hostNames: (() { final guardedValue = map['hostNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      issueDate: (() { final guardedValue = map['issueDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subjectName: (() { final guardedValue = map['subjectName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationDate: pulumi.decodeOptional(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      friendlyName: pulumi.decodeOptional(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      hostNames: pulumi.decodeOptional(
+        map['hostNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      issueDate: pulumi.decodeOptional(map['issueDate'], pulumi.decodeString),
+      issuer: pulumi.decodeOptional(map['issuer'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subjectName: pulumi.decodeOptional(
+        map['subjectName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      thumbprint: pulumi.decodeOptional(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

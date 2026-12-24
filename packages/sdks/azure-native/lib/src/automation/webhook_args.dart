@@ -1,58 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'runbook_association_property.dart';
 
 /// {@template pulumi_automation_webhook_args_doc}
 /// The set of arguments for Webhook.
 /// {@endtemplate}
 /// {@macro pulumi_automation_webhook_args_doc}
-class WebhookArgs {
+class const WebhookArgs({
   /// The name of the automation account.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// Gets or sets the expiry time.
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// Gets or sets the value of the enabled flag of webhook.
-  final pulumi.Input<bool?>? isEnabled;
+  final pulumi.Input<bool?>? isEnabled,
+
   /// Gets or sets the name of the webhook.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Gets or sets the parameters of the job.
-  final pulumi.Input<Map<String, String>?>? parameters;
+  final pulumi.Input<Map<String, String>?>? parameters,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Gets or sets the name of the hybrid worker group the webhook job will run on.
-  final pulumi.Input<String?>? runOn;
+  final pulumi.Input<String?>? runOn,
+
   /// Gets or sets the runbook.
-  final pulumi.Input<RunbookAssociationProperty?>? runbook;
+  final pulumi.Input<RunbookAssociationProperty?>? runbook,
+
   /// Gets or sets the uri.
-  final pulumi.Input<String?>? uri;
+  final pulumi.Input<String?>? uri,
+
   /// The webhook name.
-  final pulumi.Input<String?>? webhookName;
-
-  /// Creates a new [WebhookArgs].
-  /// [automationAccountName] The name of the automation account.
-  /// [expiryTime] Gets or sets the expiry time.
-  /// [isEnabled] Gets or sets the value of the enabled flag of webhook.
-  /// [name] Gets or sets the name of the webhook.
-  /// [parameters] Gets or sets the parameters of the job.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [runOn] Gets or sets the name of the hybrid worker group the webhook job will run on.
-  /// [runbook] Gets or sets the runbook.
-  /// [uri] Gets or sets the uri.
-  /// [webhookName] The webhook name.
-  const WebhookArgs({
-    required this.automationAccountName,
-    this.expiryTime,
-    this.isEnabled,
-    required this.name,
-    this.parameters,
-    required this.resourceGroupName,
-    this.runOn,
-    this.runbook,
-    this.uri,
-    this.webhookName,
-  });
-
+  final pulumi.Input<String?>? webhookName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -62,24 +48,49 @@ class WebhookArgs {
       'parameters': ?parameters,
       'resourceGroupName': resourceGroupName,
       'runOn': ?runOn,
-      'runbook': ?pulumi.Input.mapOptionalInputValue<RunbookAssociationProperty, Map<String, dynamic>>(runbook, (value) => value.toMap()),
+      'runbook':
+          ?pulumi.Input.mapOptionalInputValue<
+            RunbookAssociationProperty,
+            Map<String, dynamic>
+          >(runbook, (value) => value.toMap()),
       'uri': ?uri,
       'webhookName': ?webhookName,
     };
   }
 
-  factory WebhookArgs.fromMap(Map<String, dynamic> map) {
-    return WebhookArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      runOn: (() { final guardedValue = map['runOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runbook: (() { final guardedValue = map['runbook']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RunbookAssociationProperty.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webhookName: (() { final guardedValue = map['webhookName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      isEnabled: pulumi.decodeOptionalInput(
+        map['isEnabled'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      runOn: pulumi.decodeOptionalInput(map['runOn'], pulumi.decodeString),
+      runbook: pulumi.decodeOptionalObjectInput(
+        map['runbook'],
+        RunbookAssociationProperty.fromMap,
+      ),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
+      webhookName: pulumi.decodeOptionalInput(
+        map['webhookName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

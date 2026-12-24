@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetLogicalTableMapDataTransformProjectOperation {
-  final pulumi.Input<List<String>> projectedColumns;
-
-  /// Creates a new [GetDataSetLogicalTableMapDataTransformProjectOperation].
-  /// [projectedColumns] Required.
-  const GetDataSetLogicalTableMapDataTransformProjectOperation({
-    required this.projectedColumns,
-  });
-
+class const GetDataSetLogicalTableMapDataTransformProjectOperation({
+  required final pulumi.Input<List<String>> projectedColumns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectedColumns': projectedColumns,
-    };
+    return <String, dynamic>{'projectedColumns': projectedColumns};
   }
 
-  factory GetDataSetLogicalTableMapDataTransformProjectOperation.fromMap(Map<String, dynamic> map) {
-    return GetDataSetLogicalTableMapDataTransformProjectOperation(
-      projectedColumns: pulumi.Input.fromValue((map['projectedColumns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectedColumns: pulumi.decodeInput(
+        map['projectedColumns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for identity.
 /// {@endtemplate}
 /// {@macro pulumi_index_identity_invoke_args_doc}
-class IdentityInvokeArgs {
-  final pulumi.Input<String> input;
-
-  /// Creates a new [IdentityInvokeArgs].
-  /// [input] Required.
-  const IdentityInvokeArgs({
-    required this.input,
-  });
-
+class const IdentityInvokeArgs({
+  required final pulumi.Input<String> input,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'input': input,
     };
   }
 
-  factory IdentityInvokeArgs.fromMap(Map<String, dynamic> map) {
-    return IdentityInvokeArgs(
-      input: pulumi.Input.fromValue(map['input'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      input: pulumi.decodeInput(map['input'], pulumi.decodeString),
     );
   }
 }

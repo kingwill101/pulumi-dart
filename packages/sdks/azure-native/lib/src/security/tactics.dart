@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Tactic of the assessment
-enum Tactics implements pulumi.PulumiEnum<String> {
+enum Tactics(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueReconnaissance("Reconnaissance"),
   valueResourceDevelopment("Resource Development"),
   valueInitialAccess("Initial Access"),
@@ -17,16 +18,21 @@ enum Tactics implements pulumi.PulumiEnum<String> {
   valueExfiltration("Exfiltration"),
   valueImpact("Impact");
 
-  const Tactics(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Tactics fromValue(String value) {
-    for (final item in Tactics.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Tactics value: $value');
-  }
+  static Tactics fromValue(String value) => switch (value) {
+    "Reconnaissance" => .valueReconnaissance,
+    "Resource Development" => .valueResourceDevelopment,
+    "Initial Access" => .valueInitialAccess,
+    "Execution" => .valueExecution,
+    "Persistence" => .valuePersistence,
+    "Privilege Escalation" => .valuePrivilegeEscalation,
+    "Defense Evasion" => .valueDefenseEvasion,
+    "Credential Access" => .valueCredentialAccess,
+    "Discovery" => .valueDiscovery,
+    "Lateral Movement" => .valueLateralMovement,
+    "Collection" => .valueCollection,
+    "Command and Control" => .valueCommandAndControl,
+    "Exfiltration" => .valueExfiltration,
+    "Impact" => .valueImpact,
+    _ => throw ArgumentError('Unknown Tactics value: $value'),
+  };
 }

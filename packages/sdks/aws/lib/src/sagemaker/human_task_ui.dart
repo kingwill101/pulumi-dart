@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'human_task_uiargs.dart';
 import 'human_task_uistate.dart';
 import 'human_task_uiui_template.dart';
@@ -170,14 +171,19 @@ import 'human_task_uiui_template.dart';
 class HumanTaskUI extends pulumi.CustomResource {
   /// ARN assigned by AWS to this Human Task UI.
   late final pulumi.Output<String> arn;
+
   /// The name of the Human Task UI.
   late final pulumi.Output<String> humanTaskUiName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The Liquid template for the worker user interface. See UI Template below.
   late final pulumi.Output<HumanTaskUIUiTemplate> uiTemplate;
 
@@ -190,17 +196,33 @@ class HumanTaskUI extends pulumi.CustomResource {
     HumanTaskUIArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/humanTaskUI:HumanTaskUI',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/humanTaskUI:HumanTaskUI',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     humanTaskUiName = registerOutput<String>('humanTaskUiName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    uiTemplate = registerOutput<HumanTaskUIUiTemplate>('uiTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HumanTaskUIUiTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    uiTemplate = registerOutput<HumanTaskUIUiTemplate>(
+      'uiTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HumanTaskUIUiTemplate.fromMap),
+    );
   }
 
   /// Gets an existing [HumanTaskUI] resource's state with the given [name] and [id].
@@ -222,17 +244,33 @@ class HumanTaskUI extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/humanTaskUI:HumanTaskUI',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/humanTaskUI:HumanTaskUI',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     humanTaskUiName = registerOutput<String>('humanTaskUiName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    uiTemplate = registerOutput<HumanTaskUIUiTemplate>('uiTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HumanTaskUIUiTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    uiTemplate = registerOutput<HumanTaskUIUiTemplate>(
+      'uiTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HumanTaskUIUiTemplate.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [HumanTaskUI] resource.
@@ -247,8 +285,24 @@ class HumanTaskUI extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     humanTaskUiName = registerOutput<String>('humanTaskUiName');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    uiTemplate = registerOutput<HumanTaskUIUiTemplate>('uiTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HumanTaskUIUiTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    uiTemplate = registerOutput<HumanTaskUIUiTemplate>(
+      'uiTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HumanTaskUIUiTemplate.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_folder_big_query_export_args.dart';
 import 'get_folder_big_query_export_result.dart';
 import 'get_folder_notification_config_args.dart';
@@ -52,11 +53,13 @@ pulumi.Output<GetFolderBigQueryExportResult> getFolderBigQueryExportOutput(
   GetFolderBigQueryExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getFolderBigQueryExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderBigQueryExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getFolderBigQueryExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderBigQueryExportResult.fromMap);
 }
 
 /// Gets a notification config.
@@ -75,21 +78,25 @@ Future<GetFolderNotificationConfigResult> getFolderNotificationConfig(
   return GetFolderNotificationConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetFolderNotificationConfigResult> getFolderNotificationConfigOutput(
+pulumi.Output<GetFolderNotificationConfigResult>
+getFolderNotificationConfigOutput(
   GetFolderNotificationConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getFolderNotificationConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderNotificationConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getFolderNotificationConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderNotificationConfigResult.fromMap);
 }
 
 /// Retrieves a SecurityHealthAnalyticsCustomModule.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securitycenter_v1_get_folder_security_health_analytics_setting_custom_module_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFolderSecurityHealthAnalyticsSettingCustomModuleResult> getFolderSecurityHealthAnalyticsSettingCustomModule(
+Future<GetFolderSecurityHealthAnalyticsSettingCustomModuleResult>
+getFolderSecurityHealthAnalyticsSettingCustomModule(
   GetFolderSecurityHealthAnalyticsSettingCustomModuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -99,18 +106,23 @@ Future<GetFolderSecurityHealthAnalyticsSettingCustomModuleResult> getFolderSecur
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetFolderSecurityHealthAnalyticsSettingCustomModuleResult.fromMap(result);
+  return GetFolderSecurityHealthAnalyticsSettingCustomModuleResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetFolderSecurityHealthAnalyticsSettingCustomModuleResult> getFolderSecurityHealthAnalyticsSettingCustomModuleOutput(
+pulumi.Output<GetFolderSecurityHealthAnalyticsSettingCustomModuleResult>
+getFolderSecurityHealthAnalyticsSettingCustomModuleOutput(
   GetFolderSecurityHealthAnalyticsSettingCustomModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getFolderSecurityHealthAnalyticsSettingCustomModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderSecurityHealthAnalyticsSettingCustomModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getFolderSecurityHealthAnalyticsSettingCustomModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderSecurityHealthAnalyticsSettingCustomModuleResult.fromMap);
 }
 
 /// Gets a mute config.
@@ -133,11 +145,13 @@ pulumi.Output<GetMuteConfigResult> getMuteConfigOutput(
   GetMuteConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getMuteConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMuteConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getMuteConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMuteConfigResult.fromMap);
 }
 
 /// Gets a notification config.
@@ -160,11 +174,13 @@ pulumi.Output<GetNotificationConfigResult> getNotificationConfigOutput(
   GetNotificationConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getNotificationConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getNotificationConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationConfigResult.fromMap);
 }
 
 /// Gets a BigQuery export.
@@ -183,21 +199,25 @@ Future<GetOrganizationBigQueryExportResult> getOrganizationBigQueryExport(
   return GetOrganizationBigQueryExportResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationBigQueryExportResult> getOrganizationBigQueryExportOutput(
+pulumi.Output<GetOrganizationBigQueryExportResult>
+getOrganizationBigQueryExportOutput(
   GetOrganizationBigQueryExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getOrganizationBigQueryExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationBigQueryExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getOrganizationBigQueryExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationBigQueryExportResult.fromMap);
 }
 
 /// Gets an Event Threat Detection custom module.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securitycenter_v1_get_organization_event_threat_detection_setting_custom_module_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationEventThreatDetectionSettingCustomModuleResult> getOrganizationEventThreatDetectionSettingCustomModule(
+Future<GetOrganizationEventThreatDetectionSettingCustomModuleResult>
+getOrganizationEventThreatDetectionSettingCustomModule(
   GetOrganizationEventThreatDetectionSettingCustomModuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -207,18 +227,25 @@ Future<GetOrganizationEventThreatDetectionSettingCustomModuleResult> getOrganiza
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationEventThreatDetectionSettingCustomModuleResult.fromMap(result);
+  return GetOrganizationEventThreatDetectionSettingCustomModuleResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationEventThreatDetectionSettingCustomModuleResult> getOrganizationEventThreatDetectionSettingCustomModuleOutput(
+pulumi.Output<GetOrganizationEventThreatDetectionSettingCustomModuleResult>
+getOrganizationEventThreatDetectionSettingCustomModuleOutput(
   GetOrganizationEventThreatDetectionSettingCustomModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getOrganizationEventThreatDetectionSettingCustomModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationEventThreatDetectionSettingCustomModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getOrganizationEventThreatDetectionSettingCustomModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetOrganizationEventThreatDetectionSettingCustomModuleResult.fromMap,
+      );
 }
 
 /// Gets a mute config.
@@ -241,17 +268,20 @@ pulumi.Output<GetOrganizationMuteConfigResult> getOrganizationMuteConfigOutput(
   GetOrganizationMuteConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getOrganizationMuteConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationMuteConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getOrganizationMuteConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationMuteConfigResult.fromMap);
 }
 
 /// Gets a notification config.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securitycenter_v1_get_organization_notification_config_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationNotificationConfigResult> getOrganizationNotificationConfig(
+Future<GetOrganizationNotificationConfigResult>
+getOrganizationNotificationConfig(
   GetOrganizationNotificationConfigArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -264,21 +294,25 @@ Future<GetOrganizationNotificationConfigResult> getOrganizationNotificationConfi
   return GetOrganizationNotificationConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationNotificationConfigResult> getOrganizationNotificationConfigOutput(
+pulumi.Output<GetOrganizationNotificationConfigResult>
+getOrganizationNotificationConfigOutput(
   GetOrganizationNotificationConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getOrganizationNotificationConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationNotificationConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getOrganizationNotificationConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationNotificationConfigResult.fromMap);
 }
 
 /// Retrieves a SecurityHealthAnalyticsCustomModule.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securitycenter_v1_get_organization_security_health_analytics_setting_custom_module_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult> getOrganizationSecurityHealthAnalyticsSettingCustomModule(
+Future<GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult>
+getOrganizationSecurityHealthAnalyticsSettingCustomModule(
   GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -288,18 +322,25 @@ Future<GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult> getOrgan
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult.fromMap(result);
+  return GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult> getOrganizationSecurityHealthAnalyticsSettingCustomModuleOutput(
+pulumi.Output<GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult>
+getOrganizationSecurityHealthAnalyticsSettingCustomModuleOutput(
   GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getOrganizationSecurityHealthAnalyticsSettingCustomModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getOrganizationSecurityHealthAnalyticsSettingCustomModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetOrganizationSecurityHealthAnalyticsSettingCustomModuleResult.fromMap,
+      );
 }
 
 /// Gets the access control policy on the specified Source.
@@ -318,15 +359,18 @@ Future<GetOrganizationSourceIamPolicyResult> getOrganizationSourceIamPolicy(
   return GetOrganizationSourceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetOrganizationSourceIamPolicyResult> getOrganizationSourceIamPolicyOutput(
+pulumi.Output<GetOrganizationSourceIamPolicyResult>
+getOrganizationSourceIamPolicyOutput(
   GetOrganizationSourceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getOrganizationSourceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSourceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getOrganizationSourceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSourceIamPolicyResult.fromMap);
 }
 
 /// Gets a BigQuery export.
@@ -349,17 +393,20 @@ pulumi.Output<GetProjectBigQueryExportResult> getProjectBigQueryExportOutput(
   GetProjectBigQueryExportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getProjectBigQueryExport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectBigQueryExportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getProjectBigQueryExport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectBigQueryExportResult.fromMap);
 }
 
 /// Retrieves a SecurityHealthAnalyticsCustomModule.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securitycenter_v1_get_project_security_health_analytics_setting_custom_module_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProjectSecurityHealthAnalyticsSettingCustomModuleResult> getProjectSecurityHealthAnalyticsSettingCustomModule(
+Future<GetProjectSecurityHealthAnalyticsSettingCustomModuleResult>
+getProjectSecurityHealthAnalyticsSettingCustomModule(
   GetProjectSecurityHealthAnalyticsSettingCustomModuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -369,18 +416,25 @@ Future<GetProjectSecurityHealthAnalyticsSettingCustomModuleResult> getProjectSec
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetProjectSecurityHealthAnalyticsSettingCustomModuleResult.fromMap(result);
+  return GetProjectSecurityHealthAnalyticsSettingCustomModuleResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetProjectSecurityHealthAnalyticsSettingCustomModuleResult> getProjectSecurityHealthAnalyticsSettingCustomModuleOutput(
+pulumi.Output<GetProjectSecurityHealthAnalyticsSettingCustomModuleResult>
+getProjectSecurityHealthAnalyticsSettingCustomModuleOutput(
   GetProjectSecurityHealthAnalyticsSettingCustomModuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getProjectSecurityHealthAnalyticsSettingCustomModule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectSecurityHealthAnalyticsSettingCustomModuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getProjectSecurityHealthAnalyticsSettingCustomModule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetProjectSecurityHealthAnalyticsSettingCustomModuleResult.fromMap,
+      );
 }
 
 /// Gets a source.
@@ -403,17 +457,20 @@ pulumi.Output<GetSourceResult> getSourceOutput(
   GetSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceResult.fromMap);
 }
 
 /// Gets the access control policy on the specified Source.
 /// [args] Arguments passed to this invoke. {@macro pulumi_securitycenter_v1beta1_get_organization_source_iam_policy_securitycenter_v1beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetOrganizationSourceIamPolicySecuritycenterV1beta1Result> getOrganizationSourceIamPolicySecuritycenterV1beta1(
+Future<GetOrganizationSourceIamPolicySecuritycenterV1beta1Result>
+getOrganizationSourceIamPolicySecuritycenterV1beta1(
   GetOrganizationSourceIamPolicySecuritycenterV1beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -423,18 +480,23 @@ Future<GetOrganizationSourceIamPolicySecuritycenterV1beta1Result> getOrganizatio
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetOrganizationSourceIamPolicySecuritycenterV1beta1Result.fromMap(result);
+  return GetOrganizationSourceIamPolicySecuritycenterV1beta1Result.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetOrganizationSourceIamPolicySecuritycenterV1beta1Result> getOrganizationSourceIamPolicySecuritycenterV1beta1Output(
+pulumi.Output<GetOrganizationSourceIamPolicySecuritycenterV1beta1Result>
+getOrganizationSourceIamPolicySecuritycenterV1beta1Output(
   GetOrganizationSourceIamPolicySecuritycenterV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1beta1:getOrganizationSourceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSourceIamPolicySecuritycenterV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1beta1:getOrganizationSourceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSourceIamPolicySecuritycenterV1beta1Result.fromMap);
 }
 
 /// Gets a source.
@@ -453,13 +515,16 @@ Future<GetSourceSecuritycenterV1beta1Result> getSourceSecuritycenterV1beta1(
   return GetSourceSecuritycenterV1beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSourceSecuritycenterV1beta1Result> getSourceSecuritycenterV1beta1Output(
+pulumi.Output<GetSourceSecuritycenterV1beta1Result>
+getSourceSecuritycenterV1beta1Output(
   GetSourceSecuritycenterV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:securitycenter/v1beta1:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceSecuritycenterV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:securitycenter/v1beta1:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceSecuritycenterV1beta1Result.fromMap);
 }

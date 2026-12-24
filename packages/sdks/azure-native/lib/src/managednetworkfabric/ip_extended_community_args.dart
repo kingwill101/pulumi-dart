@@ -1,61 +1,82 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_extended_community_rule.dart';
 
 /// {@template pulumi_managednetworkfabric_ip_extended_community_args_doc}
 /// The set of arguments for IpExtendedCommunity.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_ip_extended_community_args_doc}
-class IpExtendedCommunityArgs {
+class const IpExtendedCommunityArgs({
   /// Switch configuration description.
-  final pulumi.Input<String?>? annotation;
+  final pulumi.Input<String?>? annotation,
+
   /// Name of the IP Extended Community.
-  final pulumi.Input<String?>? ipExtendedCommunityName;
+  final pulumi.Input<String?>? ipExtendedCommunityName,
+
   /// List of IP Extended Community Rules.
-  final pulumi.Input<List<IpExtendedCommunityRule>> ipExtendedCommunityRules;
+  required final pulumi.Input<List<IpExtendedCommunityRule>>
+  ipExtendedCommunityRules,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [IpExtendedCommunityArgs].
-  /// [annotation] Switch configuration description.
-  /// [ipExtendedCommunityName] Name of the IP Extended Community.
-  /// [ipExtendedCommunityRules] List of IP Extended Community Rules.
-  /// [location] The geo-location where the resource lives
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const IpExtendedCommunityArgs({
-    this.annotation,
-    this.ipExtendedCommunityName,
-    required this.ipExtendedCommunityRules,
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotation': ?annotation,
       'ipExtendedCommunityName': ?ipExtendedCommunityName,
-      'ipExtendedCommunityRules': pulumi.Input.mapInputValue<List<IpExtendedCommunityRule>, List<Map<String, dynamic>>>(ipExtendedCommunityRules, (value) => pulumi.Input.encodeList<IpExtendedCommunityRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipExtendedCommunityRules':
+          pulumi.Input.mapInputValue<
+            List<IpExtendedCommunityRule>,
+            List<Map<String, dynamic>>
+          >(
+            ipExtendedCommunityRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  IpExtendedCommunityRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'location': ?location,
       'resourceGroupName': resourceGroupName,
       'tags': ?tags,
     };
   }
 
-  factory IpExtendedCommunityArgs.fromMap(Map<String, dynamic> map) {
-    return IpExtendedCommunityArgs(
-      annotation: (() { final guardedValue = map['annotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipExtendedCommunityName: (() { final guardedValue = map['ipExtendedCommunityName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipExtendedCommunityRules: pulumi.Input.fromValue(pulumi.Input.decodeList<IpExtendedCommunityRule>(map['ipExtendedCommunityRules']!, (value) => IpExtendedCommunityRule.fromMap((value as Map).cast<String, dynamic>()))),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotation: pulumi.decodeOptionalInput(
+        map['annotation'],
+        pulumi.decodeString,
+      ),
+      ipExtendedCommunityName: pulumi.decodeOptionalInput(
+        map['ipExtendedCommunityName'],
+        pulumi.decodeString,
+      ),
+      ipExtendedCommunityRules: pulumi.decodeInput(
+        map['ipExtendedCommunityRules'],
+        (value) =>
+            pulumi.decodeObjectList(value, IpExtendedCommunityRule.fromMap),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information regarding the low disk mode state
-class CloudTieringLowDiskModeResponse {
+class const CloudTieringLowDiskModeResponse({
   /// Last updated timestamp
-  final pulumi.Input<String> lastUpdatedTimestamp;
+  required final pulumi.Input<String> lastUpdatedTimestamp,
+
   /// Low disk mode state
-  final pulumi.Input<String> state;
-
-  /// Creates a new [CloudTieringLowDiskModeResponse].
-  /// [lastUpdatedTimestamp] Last updated timestamp
-  /// [state] Low disk mode state
-  const CloudTieringLowDiskModeResponse({
-    required this.lastUpdatedTimestamp,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastUpdatedTimestamp': lastUpdatedTimestamp,
@@ -24,10 +17,13 @@ class CloudTieringLowDiskModeResponse {
     };
   }
 
-  factory CloudTieringLowDiskModeResponse.fromMap(Map<String, dynamic> map) {
-    return CloudTieringLowDiskModeResponse(
-      lastUpdatedTimestamp: pulumi.Input.fromValue(map['lastUpdatedTimestamp'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastUpdatedTimestamp: pulumi.decodeInput(
+        map['lastUpdatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

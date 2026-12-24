@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'run_command_args.dart';
 import 'run_command_error_blob_managed_identity.dart';
 import 'run_command_instance_view.dart';
@@ -1703,30 +1704,45 @@ import 'run_command_state.dart';
 /// ```
 class RunCommand extends pulumi.CustomResource {
   /// An `errorBlobManagedIdentity` block as defined below. User-assigned managed Identity that has access to errorBlobUri storage blob.
-  late final pulumi.Output<RunCommandErrorBlobManagedIdentity?> errorBlobManagedIdentity;
+  late final pulumi.Output<RunCommandErrorBlobManagedIdentity?>
+  errorBlobManagedIdentity;
+
   /// Specifies the Azure storage blob where script error stream will be uploaded.
   late final pulumi.Output<String?> errorBlobUri;
   late final pulumi.Output<List<RunCommandInstanceView>> instanceViews;
+
   /// The Azure Region where the Virtual Machine Run Command should exist. Changing this forces a new Virtual Machine Run Command to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this Virtual Machine Run Command. Changing this forces a new Virtual Machine Run Command to be created.
   late final pulumi.Output<String> name;
+
   /// An `outputBlobManagedIdentity` block as defined below. User-assigned managed Identity that has access to outputBlobUri storage blob.
-  late final pulumi.Output<RunCommandOutputBlobManagedIdentity?> outputBlobManagedIdentity;
+  late final pulumi.Output<RunCommandOutputBlobManagedIdentity?>
+  outputBlobManagedIdentity;
+
   /// Specifies the Azure storage blob where script output stream will be uploaded. It can be basic blob URI with SAS token.
   late final pulumi.Output<String?> outputBlobUri;
+
   /// A list of `parameter` blocks as defined below. The parameters used by the script.
   late final pulumi.Output<List<RunCommandParameter>?> parameters;
+
   /// A list of `protectedParameter` blocks as defined below. The protected parameters used by the script.
-  late final pulumi.Output<List<RunCommandProtectedParameter>?> protectedParameters;
+  late final pulumi.Output<List<RunCommandProtectedParameter>?>
+  protectedParameters;
+
   /// Specifies the user account password on the VM when executing the Virtual Machine Run Command.
   late final pulumi.Output<String?> runAsPassword;
+
   /// Specifies the user account on the VM when executing the Virtual Machine Run Command.
   late final pulumi.Output<String?> runAsUser;
+
   /// A `source` block as defined below. The source of the run command script.
   late final pulumi.Output<RunCommandSource> source;
+
   /// A mapping of tags which should be assigned to the Virtual Machine Run Command.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Virtual Machine ID within which this Virtual Machine Run Command should exist. Changing this forces a new Virtual Machine Run Command to be created.
   late final pulumi.Output<String> virtualMachineId;
 
@@ -1739,25 +1755,79 @@ class RunCommand extends pulumi.CustomResource {
     RunCommandArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/runCommand:RunCommand',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['errorBlobManagedIdentity', 'outputBlobManagedIdentity', 'protectedParameters', 'runAsPassword'],
-        ) {
-    errorBlobManagedIdentity = registerOutput<RunCommandErrorBlobManagedIdentity?>('errorBlobManagedIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandErrorBlobManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+         'azure:compute/runCommand:RunCommand',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'errorBlobManagedIdentity',
+           'outputBlobManagedIdentity',
+           'protectedParameters',
+           'runAsPassword',
+         ],
+       ) {
+    errorBlobManagedIdentity =
+        registerOutput<RunCommandErrorBlobManagedIdentity?>(
+          'errorBlobManagedIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RunCommandErrorBlobManagedIdentity.fromMap,
+          ),
+          isSecret: true,
+        );
     errorBlobUri = registerOutput<String?>('errorBlobUri');
-    instanceViews = registerOutput<List<RunCommandInstanceView>>('instanceViews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandInstanceView>(guardedValue, (value) => RunCommandInstanceView.fromMap((value as Map).cast<String, dynamic>())); });
+    instanceViews = registerOutput<List<RunCommandInstanceView>>(
+      'instanceViews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RunCommandInstanceView.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    outputBlobManagedIdentity = registerOutput<RunCommandOutputBlobManagedIdentity?>('outputBlobManagedIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandOutputBlobManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+    outputBlobManagedIdentity =
+        registerOutput<RunCommandOutputBlobManagedIdentity?>(
+          'outputBlobManagedIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RunCommandOutputBlobManagedIdentity.fromMap,
+          ),
+          isSecret: true,
+        );
     outputBlobUri = registerOutput<String?>('outputBlobUri');
-    parameters = registerOutput<List<RunCommandParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandParameter>(guardedValue, (value) => RunCommandParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    protectedParameters = registerOutput<List<RunCommandProtectedParameter>?>('protectedParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandProtectedParameter>(guardedValue, (value) => RunCommandProtectedParameter.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    parameters = registerOutput<List<RunCommandParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RunCommandParameter.fromMap),
+      ),
+    );
+    protectedParameters = registerOutput<List<RunCommandProtectedParameter>?>(
+      'protectedParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RunCommandProtectedParameter.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     runAsPassword = registerOutput<String?>('runAsPassword', isSecret: true);
     runAsUser = registerOutput<String?>('runAsUser');
-    source = registerOutput<RunCommandSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    source = registerOutput<RunCommandSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunCommandSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -1780,24 +1850,73 @@ class RunCommand extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/runCommand:RunCommand',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    errorBlobManagedIdentity = registerOutput<RunCommandErrorBlobManagedIdentity?>('errorBlobManagedIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandErrorBlobManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+         'azure:compute/runCommand:RunCommand',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    errorBlobManagedIdentity =
+        registerOutput<RunCommandErrorBlobManagedIdentity?>(
+          'errorBlobManagedIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RunCommandErrorBlobManagedIdentity.fromMap,
+          ),
+          isSecret: true,
+        );
     errorBlobUri = registerOutput<String?>('errorBlobUri');
-    instanceViews = registerOutput<List<RunCommandInstanceView>>('instanceViews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandInstanceView>(guardedValue, (value) => RunCommandInstanceView.fromMap((value as Map).cast<String, dynamic>())); });
+    instanceViews = registerOutput<List<RunCommandInstanceView>>(
+      'instanceViews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RunCommandInstanceView.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    outputBlobManagedIdentity = registerOutput<RunCommandOutputBlobManagedIdentity?>('outputBlobManagedIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandOutputBlobManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+    outputBlobManagedIdentity =
+        registerOutput<RunCommandOutputBlobManagedIdentity?>(
+          'outputBlobManagedIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RunCommandOutputBlobManagedIdentity.fromMap,
+          ),
+          isSecret: true,
+        );
     outputBlobUri = registerOutput<String?>('outputBlobUri');
-    parameters = registerOutput<List<RunCommandParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandParameter>(guardedValue, (value) => RunCommandParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    protectedParameters = registerOutput<List<RunCommandProtectedParameter>?>('protectedParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandProtectedParameter>(guardedValue, (value) => RunCommandProtectedParameter.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    parameters = registerOutput<List<RunCommandParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RunCommandParameter.fromMap),
+      ),
+    );
+    protectedParameters = registerOutput<List<RunCommandProtectedParameter>?>(
+      'protectedParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RunCommandProtectedParameter.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     runAsPassword = registerOutput<String?>('runAsPassword', isSecret: true);
     runAsUser = registerOutput<String?>('runAsUser');
-    source = registerOutput<RunCommandSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    source = registerOutput<RunCommandSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunCommandSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 
@@ -1808,22 +1927,76 @@ class RunCommand extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['errorBlobManagedIdentity', 'outputBlobManagedIdentity', 'protectedParameters', 'runAsPassword'],
+        additionalSecretOutputs: const [
+          'errorBlobManagedIdentity',
+          'outputBlobManagedIdentity',
+          'protectedParameters',
+          'runAsPassword',
+        ],
         isResourceReference: true,
       ) {
-    errorBlobManagedIdentity = registerOutput<RunCommandErrorBlobManagedIdentity?>('errorBlobManagedIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandErrorBlobManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+    errorBlobManagedIdentity =
+        registerOutput<RunCommandErrorBlobManagedIdentity?>(
+          'errorBlobManagedIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RunCommandErrorBlobManagedIdentity.fromMap,
+          ),
+          isSecret: true,
+        );
     errorBlobUri = registerOutput<String?>('errorBlobUri');
-    instanceViews = registerOutput<List<RunCommandInstanceView>>('instanceViews', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandInstanceView>(guardedValue, (value) => RunCommandInstanceView.fromMap((value as Map).cast<String, dynamic>())); });
+    instanceViews = registerOutput<List<RunCommandInstanceView>>(
+      'instanceViews',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RunCommandInstanceView.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    outputBlobManagedIdentity = registerOutput<RunCommandOutputBlobManagedIdentity?>('outputBlobManagedIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandOutputBlobManagedIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); }, isSecret: true);
+    name = registerOutput<String>('name');
+    outputBlobManagedIdentity =
+        registerOutput<RunCommandOutputBlobManagedIdentity?>(
+          'outputBlobManagedIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RunCommandOutputBlobManagedIdentity.fromMap,
+          ),
+          isSecret: true,
+        );
     outputBlobUri = registerOutput<String?>('outputBlobUri');
-    parameters = registerOutput<List<RunCommandParameter>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandParameter>(guardedValue, (value) => RunCommandParameter.fromMap((value as Map).cast<String, dynamic>())); });
-    protectedParameters = registerOutput<List<RunCommandProtectedParameter>?>('protectedParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RunCommandProtectedParameter>(guardedValue, (value) => RunCommandProtectedParameter.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
+    parameters = registerOutput<List<RunCommandParameter>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RunCommandParameter.fromMap),
+      ),
+    );
+    protectedParameters = registerOutput<List<RunCommandProtectedParameter>?>(
+      'protectedParameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RunCommandProtectedParameter.fromMap,
+        ),
+      ),
+      isSecret: true,
+    );
     runAsPassword = registerOutput<String?>('runAsPassword', isSecret: true);
     runAsUser = registerOutput<String?>('runAsUser');
-    source = registerOutput<RunCommandSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RunCommandSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    source = registerOutput<RunCommandSource>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RunCommandSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtualMachineId = registerOutput<String>('virtualMachineId');
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listSqlMigrationServiceAuthKeys.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_list_sql_migration_service_auth_keys_args_doc}
-class ListSqlMigrationServiceAuthKeysArgs {
+class const ListSqlMigrationServiceAuthKeysArgs({
   /// Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the SQL Migration Service.
-  final pulumi.Input<String> sqlMigrationServiceName;
-
-  /// Creates a new [ListSqlMigrationServiceAuthKeysArgs].
-  /// [resourceGroupName] Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [sqlMigrationServiceName] Name of the SQL Migration Service.
-  const ListSqlMigrationServiceAuthKeysArgs({
-    required this.resourceGroupName,
-    required this.sqlMigrationServiceName,
-  });
-
+  required final pulumi.Input<String> sqlMigrationServiceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListSqlMigrationServiceAuthKeysArgs {
     };
   }
 
-  factory ListSqlMigrationServiceAuthKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListSqlMigrationServiceAuthKeysArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlMigrationServiceName: pulumi.Input.fromValue(map['sqlMigrationServiceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlMigrationServiceName: pulumi.decodeInput(
+        map['sqlMigrationServiceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

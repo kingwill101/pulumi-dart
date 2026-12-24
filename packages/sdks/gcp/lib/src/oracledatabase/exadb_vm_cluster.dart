@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'exadb_vm_cluster_args.dart';
 import 'exadb_vm_cluster_identity_connector.dart';
 import 'exadb_vm_cluster_properties.dart';
@@ -870,8 +871,10 @@ class ExadbVmCluster extends pulumi.CustomResource {
   /// Format:
   /// projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}
   late final pulumi.Output<String> backupOdbSubnet;
+
   /// The date and time that the ExadbVmCluster was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -879,54 +882,70 @@ class ExadbVmCluster extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether or not to allow Terraform to destroy the instance. Unless this field is set to false in Terraform state, a terraform destroy or pulumi up that would delete the instance will fail.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// The display name for the ExadbVmCluster. The name does not have to
   /// be unique within your project. The name must be 1-255 characters long and
   /// can only contain alphanumeric characters.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The ID of the subscription entitlement associated with the ExadbVmCluster.
   late final pulumi.Output<String> entitlementId;
+
   /// The ID of the ExadbVmCluster to create. This value is
   /// restricted to (^a-z?$) and must be a maximum of
   /// 63 characters in length. The value must start with a letter and end with a
   /// letter or a number.
   late final pulumi.Output<String> exadbVmClusterId;
+
   /// The GCP Oracle zone where Oracle ExadbVmCluster is hosted.
   /// Example: us-east4-b-r2.
   /// During creation, the system will pick the zone assigned to the
   /// ExascaleDbStorageVault.
   late final pulumi.Output<String> gcpOracleZone;
+
   /// The identity connector details which will allow OCI to securely access
   /// the resources in the customer project.
   /// Structure is documented below.
-  late final pulumi.Output<List<ExadbVmClusterIdentityConnector>> identityConnectors;
+  late final pulumi.Output<List<ExadbVmClusterIdentityConnector>>
+  identityConnectors;
+
   /// The labels or tags associated with the ExadbVmCluster.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The name of the ExadbVmCluster resource in the following format:
   /// projects/{project}/locations/{region}/exadbVmClusters/{exadb_vm_cluster}
   late final pulumi.Output<String> name;
+
   /// The name of the OdbNetwork associated with the ExadbVmCluster.
   /// Format: projects/{project}/locations/{location}/odbNetworks/{odb_network}
   /// It is optional but if specified, this should match the parent ODBNetwork of
   /// the OdbSubnet.
   late final pulumi.Output<String?> odbNetwork;
+
   /// The name of the OdbSubnet associated with the ExadbVmCluster for IP
   /// allocation. Format:
   /// projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}
   late final pulumi.Output<String> odbSubnet;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The properties of an ExadbVmCluster.
   /// Structure is documented below.
   late final pulumi.Output<ExadbVmClusterProperties> properties;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
@@ -940,30 +959,63 @@ class ExadbVmCluster extends pulumi.CustomResource {
     ExadbVmClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:oracledatabase/exadbVmCluster:ExadbVmCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:oracledatabase/exadbVmCluster:ExadbVmCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     backupOdbSubnet = registerOutput<String>('backupOdbSubnet');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     entitlementId = registerOutput<String>('entitlementId');
     exadbVmClusterId = registerOutput<String>('exadbVmClusterId');
     gcpOracleZone = registerOutput<String>('gcpOracleZone');
-    identityConnectors = registerOutput<List<ExadbVmClusterIdentityConnector>>('identityConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExadbVmClusterIdentityConnector>(guardedValue, (value) => ExadbVmClusterIdentityConnector.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    identityConnectors = registerOutput<List<ExadbVmClusterIdentityConnector>>(
+      'identityConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExadbVmClusterIdentityConnector.fromMap,
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     odbNetwork = registerOutput<String?>('odbNetwork');
     odbSubnet = registerOutput<String>('odbSubnet');
     project = registerOutput<String>('project');
-    properties = registerOutput<ExadbVmClusterProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExadbVmClusterProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    properties = registerOutput<ExadbVmClusterProperties>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExadbVmClusterProperties.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 
   /// Gets an existing [ExadbVmCluster] resource's state with the given [name] and [id].
@@ -985,29 +1037,62 @@ class ExadbVmCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:oracledatabase/exadbVmCluster:ExadbVmCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:oracledatabase/exadbVmCluster:ExadbVmCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backupOdbSubnet = registerOutput<String>('backupOdbSubnet');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     entitlementId = registerOutput<String>('entitlementId');
     exadbVmClusterId = registerOutput<String>('exadbVmClusterId');
     gcpOracleZone = registerOutput<String>('gcpOracleZone');
-    identityConnectors = registerOutput<List<ExadbVmClusterIdentityConnector>>('identityConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExadbVmClusterIdentityConnector>(guardedValue, (value) => ExadbVmClusterIdentityConnector.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    identityConnectors = registerOutput<List<ExadbVmClusterIdentityConnector>>(
+      'identityConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExadbVmClusterIdentityConnector.fromMap,
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     odbNetwork = registerOutput<String?>('odbNetwork');
     odbSubnet = registerOutput<String>('odbSubnet');
     project = registerOutput<String>('project');
-    properties = registerOutput<ExadbVmClusterProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExadbVmClusterProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    properties = registerOutput<ExadbVmClusterProperties>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExadbVmClusterProperties.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 
   /// Creates a typed reference to an existing [ExadbVmCluster] resource.
@@ -1017,7 +1102,7 @@ class ExadbVmCluster extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     backupOdbSubnet = registerOutput<String>('backupOdbSubnet');
@@ -1025,18 +1110,51 @@ class ExadbVmCluster extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     entitlementId = registerOutput<String>('entitlementId');
     exadbVmClusterId = registerOutput<String>('exadbVmClusterId');
     gcpOracleZone = registerOutput<String>('gcpOracleZone');
-    identityConnectors = registerOutput<List<ExadbVmClusterIdentityConnector>>('identityConnectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExadbVmClusterIdentityConnector>(guardedValue, (value) => ExadbVmClusterIdentityConnector.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    identityConnectors = registerOutput<List<ExadbVmClusterIdentityConnector>>(
+      'identityConnectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExadbVmClusterIdentityConnector.fromMap,
+        ),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     odbNetwork = registerOutput<String?>('odbNetwork');
     odbSubnet = registerOutput<String>('odbSubnet');
     project = registerOutput<String>('project');
-    properties = registerOutput<ExadbVmClusterProperties>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExadbVmClusterProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    properties = registerOutput<ExadbVmClusterProperties>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExadbVmClusterProperties.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
   }
 }

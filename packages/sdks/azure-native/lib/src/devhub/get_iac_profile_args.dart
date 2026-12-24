@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIacProfile.
 /// {@endtemplate}
 /// {@macro pulumi_devhub_get_iac_profile_args_doc}
-class GetIacProfileArgs {
+class const GetIacProfileArgs({
   /// The name of the IacProfile.
-  final pulumi.Input<String> iacProfileName;
+  required final pulumi.Input<String> iacProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIacProfileArgs].
-  /// [iacProfileName] The name of the IacProfile.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetIacProfileArgs({
-    required this.iacProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'iacProfileName': iacProfileName,
@@ -27,10 +20,16 @@ class GetIacProfileArgs {
     };
   }
 
-  factory GetIacProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetIacProfileArgs(
-      iacProfileName: pulumi.Input.fromValue(map['iacProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      iacProfileName: pulumi.decodeInput(
+        map['iacProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

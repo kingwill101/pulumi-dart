@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegistryTaskRegistryCredentialSource {
+class const RegistryTaskRegistryCredentialSource({
   /// The login mode for the source registry. Possible values are `None` and `Default`.
-  final pulumi.Input<String> loginMode;
-
-  /// Creates a new [RegistryTaskRegistryCredentialSource].
-  /// [loginMode] The login mode for the source registry. Possible values are `None` and `Default`.
-  const RegistryTaskRegistryCredentialSource({
-    required this.loginMode,
-  });
-
+  required final pulumi.Input<String> loginMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'loginMode': loginMode,
-    };
+    return <String, dynamic>{'loginMode': loginMode};
   }
 
-  factory RegistryTaskRegistryCredentialSource.fromMap(Map<String, dynamic> map) {
-    return RegistryTaskRegistryCredentialSource(
-      loginMode: pulumi.Input.fromValue(map['loginMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loginMode: pulumi.decodeInput(map['loginMode'], pulumi.decodeString),
     );
   }
 }

@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A ShareSynchronization data transfer object.
-class ShareSynchronizationResponse {
+class const ShareSynchronizationResponse({
   /// Email of the user who created the synchronization
-  final pulumi.Input<String?>? consumerEmail;
+  final pulumi.Input<String?>? consumerEmail,
+
   /// Name of the user who created the synchronization
-  final pulumi.Input<String?>? consumerName;
+  final pulumi.Input<String?>? consumerName,
+
   /// Tenant name of the consumer who created the synchronization
-  final pulumi.Input<String?>? consumerTenantName;
+  final pulumi.Input<String?>? consumerTenantName,
+
   /// synchronization duration
-  final pulumi.Input<int?>? durationMs;
+  final pulumi.Input<int?>? durationMs,
+
   /// End time of synchronization
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// message of synchronization
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// start time of synchronization
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// Raw Status
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Synchronization id
-  final pulumi.Input<String?>? synchronizationId;
+  final pulumi.Input<String?>? synchronizationId,
+
   /// Synchronization mode
-  final pulumi.Input<String> synchronizationMode;
-
-  /// Creates a new [ShareSynchronizationResponse].
-  /// [consumerEmail] Email of the user who created the synchronization
-  /// [consumerName] Name of the user who created the synchronization
-  /// [consumerTenantName] Tenant name of the consumer who created the synchronization
-  /// [durationMs] synchronization duration
-  /// [endTime] End time of synchronization
-  /// [message] message of synchronization
-  /// [startTime] start time of synchronization
-  /// [status] Raw Status
-  /// [synchronizationId] Synchronization id
-  /// [synchronizationMode] Synchronization mode
-  const ShareSynchronizationResponse({
-    this.consumerEmail,
-    this.consumerName,
-    this.consumerTenantName,
-    this.durationMs,
-    this.endTime,
-    this.message,
-    this.startTime,
-    this.status,
-    this.synchronizationId,
-    required this.synchronizationMode,
-  });
-
+  required final pulumi.Input<String> synchronizationMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerEmail': ?consumerEmail,
@@ -64,18 +49,39 @@ class ShareSynchronizationResponse {
     };
   }
 
-  factory ShareSynchronizationResponse.fromMap(Map<String, dynamic> map) {
-    return ShareSynchronizationResponse(
-      consumerEmail: (() { final guardedValue = map['consumerEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      consumerName: (() { final guardedValue = map['consumerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      consumerTenantName: (() { final guardedValue = map['consumerTenantName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      durationMs: (() { final guardedValue = map['durationMs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synchronizationId: (() { final guardedValue = map['synchronizationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synchronizationMode: pulumi.Input.fromValue(map['synchronizationMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerEmail: pulumi.decodeOptionalInput(
+        map['consumerEmail'],
+        pulumi.decodeString,
+      ),
+      consumerName: pulumi.decodeOptionalInput(
+        map['consumerName'],
+        pulumi.decodeString,
+      ),
+      consumerTenantName: pulumi.decodeOptionalInput(
+        map['consumerTenantName'],
+        pulumi.decodeString,
+      ),
+      durationMs: pulumi.decodeOptionalInput(
+        map['durationMs'],
+        pulumi.decodeInt,
+      ),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      synchronizationId: pulumi.decodeOptionalInput(
+        map['synchronizationId'],
+        pulumi.decodeString,
+      ),
+      synchronizationMode: pulumi.decodeInput(
+        map['synchronizationMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

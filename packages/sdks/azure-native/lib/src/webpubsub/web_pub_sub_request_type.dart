@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The incoming request type to the service
-enum WebPubSubRequestType implements pulumi.PulumiEnum<String> {
+enum WebPubSubRequestType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueClientConnection("ClientConnection"),
   valueServerConnection("ServerConnection"),
   valueRESTAPI("RESTAPI"),
   valueTrace("Trace");
 
-  const WebPubSubRequestType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebPubSubRequestType fromValue(String value) {
-    for (final item in WebPubSubRequestType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebPubSubRequestType value: $value');
-  }
+  static WebPubSubRequestType fromValue(String value) => switch (value) {
+    "ClientConnection" => .valueClientConnection,
+    "ServerConnection" => .valueServerConnection,
+    "RESTAPI" => .valueRESTAPI,
+    "Trace" => .valueTrace,
+    _ => throw ArgumentError('Unknown WebPubSubRequestType value: $value'),
+  };
 }

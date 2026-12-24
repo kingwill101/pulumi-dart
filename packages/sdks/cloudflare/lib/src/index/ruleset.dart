@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ruleset_args.dart';
 import 'ruleset_rule.dart';
 import 'ruleset_state.dart';
@@ -299,22 +300,30 @@ import 'ruleset_state.dart';
 class Ruleset extends pulumi.CustomResource {
   /// The unique ID of the account.
   late final pulumi.Output<String?> accountId;
+
   /// An informative description of the ruleset.
   late final pulumi.Output<String> description;
+
   /// The kind of the ruleset.
   /// Available values: "managed", "custom", "root", "zone".
   late final pulumi.Output<String> kind;
+
   /// The timestamp of when the ruleset was last modified.
   late final pulumi.Output<String> lastUpdated;
+
   /// The human-readable name of the ruleset.
   late final pulumi.Output<String> name;
+
   /// The phase of the ruleset.
   /// Available values: "ddos*l4", "ddos*l7", "http*config*settings", "http*custom*errors", "http*log*custom*fields", "http*ratelimit", "http*request*cache*settings", "http*request*dynamic*redirect", "http*request*firewall*custom", "http*request*firewall*managed", "http*request*late*transform", "http*request*origin", "http*request*redirect", "http*request*sanitize", "http*request*sbfm", "http*request*transform", "http*response*cache*settings", "http*response*compression", "http*response*firewall*managed", "http*response*headers*transform", "magic*transit", "magic*transit*ids*managed", "magic*transit*managed", "magic*transit*ratelimit".
   late final pulumi.Output<String> phase;
+
   /// The list of rules in the ruleset.
   late final pulumi.Output<List<RulesetRule>> rules;
+
   /// The version of the ruleset.
   late final pulumi.Output<String> version;
+
   /// The unique ID of the zone.
   late final pulumi.Output<String?> zoneId;
 
@@ -327,18 +336,24 @@ class Ruleset extends pulumi.CustomResource {
     RulesetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/ruleset:Ruleset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/ruleset:Ruleset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
     description = registerOutput<String>('description');
     kind = registerOutput<String>('kind');
     lastUpdated = registerOutput<String>('lastUpdated');
     this.name = registerOutput<String>('name');
     phase = registerOutput<String>('phase');
-    rules = registerOutput<List<RulesetRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RulesetRule>(guardedValue, (value) => RulesetRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RulesetRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RulesetRule.fromMap),
+      ),
+    );
     version = registerOutput<String>('version');
     zoneId = registerOutput<String?>('zoneId');
   }
@@ -362,18 +377,24 @@ class Ruleset extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/ruleset:Ruleset',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/ruleset:Ruleset',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     description = registerOutput<String>('description');
     kind = registerOutput<String>('kind');
     lastUpdated = registerOutput<String>('lastUpdated');
     this.name = registerOutput<String>('name');
     phase = registerOutput<String>('phase');
-    rules = registerOutput<List<RulesetRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RulesetRule>(guardedValue, (value) => RulesetRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RulesetRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RulesetRule.fromMap),
+      ),
+    );
     version = registerOutput<String>('version');
     zoneId = registerOutput<String?>('zoneId');
   }
@@ -391,9 +412,15 @@ class Ruleset extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     kind = registerOutput<String>('kind');
     lastUpdated = registerOutput<String>('lastUpdated');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     phase = registerOutput<String>('phase');
-    rules = registerOutput<List<RulesetRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RulesetRule>(guardedValue, (value) => RulesetRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<RulesetRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RulesetRule.fromMap),
+      ),
+    );
     version = registerOutput<String>('version');
     zoneId = registerOutput<String?>('zoneId');
   }

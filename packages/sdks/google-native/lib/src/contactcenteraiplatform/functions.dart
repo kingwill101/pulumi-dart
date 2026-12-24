@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_contact_center_args.dart';
 import 'get_contact_center_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<GetContactCenterResult> getContactCenterOutput(
   GetContactCenterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:contactcenteraiplatform/v1alpha1:getContactCenter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContactCenterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:contactcenteraiplatform/v1alpha1:getContactCenter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContactCenterResult.fromMap);
 }

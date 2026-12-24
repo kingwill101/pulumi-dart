@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_file_v1beta1_get_snapshot_file_v1beta1_args_doc}
-class GetSnapshotFileV1beta1Args {
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> snapshotId;
-
-  /// Creates a new [GetSnapshotFileV1beta1Args].
-  /// [instanceId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [snapshotId] Required.
-  const GetSnapshotFileV1beta1Args({
-    required this.instanceId,
-    required this.location,
-    this.project,
-    required this.snapshotId,
-  });
-
+class const GetSnapshotFileV1beta1Args({
+  required final pulumi.Input<String> instanceId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> snapshotId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -33,12 +21,12 @@ class GetSnapshotFileV1beta1Args {
     };
   }
 
-  factory GetSnapshotFileV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotFileV1beta1Args(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotId: pulumi.Input.fromValue(map['snapshotId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      snapshotId: pulumi.decodeInput(map['snapshotId'], pulumi.decodeString),
     );
   }
 }

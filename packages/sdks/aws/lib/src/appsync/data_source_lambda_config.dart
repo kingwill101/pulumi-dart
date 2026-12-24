@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceLambdaConfig {
+class const DataSourceLambdaConfig({
   /// ARN for the Lambda function.
-  final pulumi.Input<String> functionArn;
-
-  /// Creates a new [DataSourceLambdaConfig].
-  /// [functionArn] ARN for the Lambda function.
-  const DataSourceLambdaConfig({
-    required this.functionArn,
-  });
-
+  required final pulumi.Input<String> functionArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'functionArn': functionArn,
-    };
+    return <String, dynamic>{'functionArn': functionArn};
   }
 
-  factory DataSourceLambdaConfig.fromMap(Map<String, dynamic> map) {
-    return DataSourceLambdaConfig(
-      functionArn: pulumi.Input.fromValue(map['functionArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionArn: pulumi.decodeInput(map['functionArn'], pulumi.decodeString),
     );
   }
 }

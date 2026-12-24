@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of OriginGroupMember
-class OriginGroupMemberResponse {
+class const OriginGroupMemberResponse({
   /// The ID for an origin in an origin group.
-  final pulumi.Input<String?>? originId;
-
-  /// Creates a new [OriginGroupMemberResponse].
-  /// [originId] The ID for an origin in an origin group.
-  const OriginGroupMemberResponse({
-    this.originId,
-  });
-
+  final pulumi.Input<String?>? originId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'originId': ?originId,
-    };
+    return <String, dynamic>{'originId': ?originId};
   }
 
-  factory OriginGroupMemberResponse.fromMap(Map<String, dynamic> map) {
-    return OriginGroupMemberResponse(
-      originId: (() { final guardedValue = map['originId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      originId: pulumi.decodeOptionalInput(
+        map['originId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

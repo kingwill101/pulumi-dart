@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings for history tracking for FHIR resources.
-class ResourceVersionPolicyConfigurationResponse {
+class const ResourceVersionPolicyConfigurationResponse({
   /// The default value for tracking history across all resources.
-  final pulumi.Input<String?>? default_;
+  final pulumi.Input<String?>? default_,
+
   /// A list of FHIR Resources and their version policy overrides.
-  final pulumi.Input<Map<String, String>?>? resourceTypeOverrides;
-
-  /// Creates a new [ResourceVersionPolicyConfigurationResponse].
-  /// [default_] The default value for tracking history across all resources.
-  /// [resourceTypeOverrides] A list of FHIR Resources and their version policy overrides.
-  const ResourceVersionPolicyConfigurationResponse({
-    this.default_,
-    this.resourceTypeOverrides,
-  });
-
+  final pulumi.Input<Map<String, String>?>? resourceTypeOverrides,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'default': ?default_,
@@ -24,10 +17,13 @@ class ResourceVersionPolicyConfigurationResponse {
     };
   }
 
-  factory ResourceVersionPolicyConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceVersionPolicyConfigurationResponse(
-      default_: (() { final guardedValue = map['default']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceTypeOverrides: (() { final guardedValue = map['resourceTypeOverrides']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      default_: pulumi.decodeOptionalInput(map['default'], pulumi.decodeString),
+      resourceTypeOverrides: pulumi.decodeOptionalInput(
+        map['resourceTypeOverrides'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

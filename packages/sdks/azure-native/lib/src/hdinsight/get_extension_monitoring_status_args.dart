@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExtensionMonitoringStatus.
 /// {@endtemplate}
 /// {@macro pulumi_hdinsight_get_extension_monitoring_status_args_doc}
-class GetExtensionMonitoringStatusArgs {
+class const GetExtensionMonitoringStatusArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetExtensionMonitoringStatusArgs].
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group.
-  const GetExtensionMonitoringStatusArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -27,10 +20,13 @@ class GetExtensionMonitoringStatusArgs {
     };
   }
 
-  factory GetExtensionMonitoringStatusArgs.fromMap(Map<String, dynamic> map) {
-    return GetExtensionMonitoringStatusArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

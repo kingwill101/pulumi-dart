@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2models_bot_args.dart';
 import 'v2models_bot_data_privacy.dart';
 import 'v2models_bot_member.dart';
@@ -345,28 +346,38 @@ import 'v2models_bot_timeouts.dart';
 /// ```
 class V2modelsBot extends pulumi.CustomResource {
   late final pulumi.Output<String> arn;
+
   /// Provides information on additional privacy protections Amazon Lex should use with the bot's data. See `dataPrivacy`
   late final pulumi.Output<List<V2modelsBotDataPrivacy>> dataPrivacies;
+
   /// Description of the bot. It appears in lists to help you identify a particular bot.
   late final pulumi.Output<String?> description;
+
   /// Time, in seconds, that Amazon Lex should keep information about a user's conversation with the bot. You can specify between 60 (1 minute) and 86,400 (24 hours) seconds.
   late final pulumi.Output<int> idleSessionTtlInSeconds;
+
   /// List of bot members in a network to be created. See `botMembers`.
   late final pulumi.Output<List<V2modelsBotMember>?> members;
+
   /// Name of the bot. The bot name must be unique in the account that creates the bot. Type String. Length Constraints: Minimum length of 1. Maximum length of 100.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of an IAM role that has permission to access the bot.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// List of tags to add to the bot. You can only add tags when you create a bot.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// List of tags to add to the test alias for a bot. You can only add tags when you create a bot.
   late final pulumi.Output<Map<String, String>?> testBotAliasTags;
   late final pulumi.Output<V2modelsBotTimeouts?> timeouts;
+
   /// Type of a bot to create. Possible values are `"Bot"` and `"BotNetwork"`.
   late final pulumi.Output<String> type;
 
@@ -379,23 +390,58 @@ class V2modelsBot extends pulumi.CustomResource {
     V2modelsBotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lex/v2modelsBot:V2modelsBot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lex/v2modelsBot:V2modelsBot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    dataPrivacies = registerOutput<List<V2modelsBotDataPrivacy>>('dataPrivacies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsBotDataPrivacy>(guardedValue, (value) => V2modelsBotDataPrivacy.fromMap((value as Map).cast<String, dynamic>())); });
+    dataPrivacies = registerOutput<List<V2modelsBotDataPrivacy>>(
+      'dataPrivacies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsBotDataPrivacy.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     idleSessionTtlInSeconds = registerOutput<int>('idleSessionTtlInSeconds');
-    members = registerOutput<List<V2modelsBotMember>?>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsBotMember>(guardedValue, (value) => V2modelsBotMember.fromMap((value as Map).cast<String, dynamic>())); });
+    members = registerOutput<List<V2modelsBotMember>?>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, V2modelsBotMember.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    testBotAliasTags = registerOutput<Map<String, String>?>('testBotAliasTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<V2modelsBotTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsBotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    testBotAliasTags = registerOutput<Map<String, String>?>(
+      'testBotAliasTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<V2modelsBotTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2modelsBotTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -418,23 +464,58 @@ class V2modelsBot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lex/v2modelsBot:V2modelsBot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lex/v2modelsBot:V2modelsBot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    dataPrivacies = registerOutput<List<V2modelsBotDataPrivacy>>('dataPrivacies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsBotDataPrivacy>(guardedValue, (value) => V2modelsBotDataPrivacy.fromMap((value as Map).cast<String, dynamic>())); });
+    dataPrivacies = registerOutput<List<V2modelsBotDataPrivacy>>(
+      'dataPrivacies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsBotDataPrivacy.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     idleSessionTtlInSeconds = registerOutput<int>('idleSessionTtlInSeconds');
-    members = registerOutput<List<V2modelsBotMember>?>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsBotMember>(guardedValue, (value) => V2modelsBotMember.fromMap((value as Map).cast<String, dynamic>())); });
+    members = registerOutput<List<V2modelsBotMember>?>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, V2modelsBotMember.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    testBotAliasTags = registerOutput<Map<String, String>?>('testBotAliasTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<V2modelsBotTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsBotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    testBotAliasTags = registerOutput<Map<String, String>?>(
+      'testBotAliasTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<V2modelsBotTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2modelsBotTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -448,17 +529,52 @@ class V2modelsBot extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    dataPrivacies = registerOutput<List<V2modelsBotDataPrivacy>>('dataPrivacies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsBotDataPrivacy>(guardedValue, (value) => V2modelsBotDataPrivacy.fromMap((value as Map).cast<String, dynamic>())); });
+    dataPrivacies = registerOutput<List<V2modelsBotDataPrivacy>>(
+      'dataPrivacies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsBotDataPrivacy.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     idleSessionTtlInSeconds = registerOutput<int>('idleSessionTtlInSeconds');
-    members = registerOutput<List<V2modelsBotMember>?>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<V2modelsBotMember>(guardedValue, (value) => V2modelsBotMember.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    members = registerOutput<List<V2modelsBotMember>?>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, V2modelsBotMember.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    testBotAliasTags = registerOutput<Map<String, String>?>('testBotAliasTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<V2modelsBotTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2modelsBotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    testBotAliasTags = registerOutput<Map<String, String>?>(
+      'testBotAliasTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<V2modelsBotTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2modelsBotTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

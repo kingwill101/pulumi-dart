@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegistryApprovalConfiguration {
+class const GetRegistryApprovalConfiguration({
   /// Set of rules that determine which registry records are automatically approved on submission. When empty, submitted records require manual review.
-  final pulumi.Input<List<String>> autoApprovalRules;
-
-  /// Creates a new [GetRegistryApprovalConfiguration].
-  /// [autoApprovalRules] Set of rules that determine which registry records are automatically approved on submission. When empty, submitted records require manual review.
-  const GetRegistryApprovalConfiguration({
-    required this.autoApprovalRules,
-  });
-
+  required final pulumi.Input<List<String>> autoApprovalRules,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'autoApprovalRules': autoApprovalRules,
-    };
+    return <String, dynamic>{'autoApprovalRules': autoApprovalRules};
   }
 
-  factory GetRegistryApprovalConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetRegistryApprovalConfiguration(
-      autoApprovalRules: pulumi.Input.fromValue((map['autoApprovalRules'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoApprovalRules: pulumi.decodeInput(
+        map['autoApprovalRules'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVault.
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_vault_args_doc}
-class GetVaultArgs {
+class const GetVaultArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the vault.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [GetVaultArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vaultName] The name of the vault.
-  const GetVaultArgs({
-    required this.resourceGroupName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetVaultArgs {
     };
   }
 
-  factory GetVaultArgs.fromMap(Map<String, dynamic> map) {
-    return GetVaultArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

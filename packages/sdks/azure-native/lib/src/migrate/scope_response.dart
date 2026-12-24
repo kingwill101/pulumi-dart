@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Scope of the assessment.
-class ScopeResponse {
+class const ScopeResponse({
   /// The ARG query.
-  final pulumi.Input<String?>? azureResourceGraphQuery;
+  final pulumi.Input<String?>? azureResourceGraphQuery,
+
   /// The scope type
-  final pulumi.Input<String?>? scopeType;
+  final pulumi.Input<String?>? scopeType,
+
   /// The server group arm id.
-  final pulumi.Input<String?>? serverGroupId;
-
-  /// Creates a new [ScopeResponse].
-  /// [azureResourceGraphQuery] The ARG query.
-  /// [scopeType] The scope type
-  /// [serverGroupId] The server group arm id.
-  const ScopeResponse({
-    this.azureResourceGraphQuery,
-    this.scopeType,
-    this.serverGroupId,
-  });
-
+  final pulumi.Input<String?>? serverGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureResourceGraphQuery': ?azureResourceGraphQuery,
@@ -29,11 +21,20 @@ class ScopeResponse {
     };
   }
 
-  factory ScopeResponse.fromMap(Map<String, dynamic> map) {
-    return ScopeResponse(
-      azureResourceGraphQuery: (() { final guardedValue = map['azureResourceGraphQuery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scopeType: (() { final guardedValue = map['scopeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverGroupId: (() { final guardedValue = map['serverGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureResourceGraphQuery: pulumi.decodeOptionalInput(
+        map['azureResourceGraphQuery'],
+        pulumi.decodeString,
+      ),
+      scopeType: pulumi.decodeOptionalInput(
+        map['scopeType'],
+        pulumi.decodeString,
+      ),
+      serverGroupId: pulumi.decodeOptionalInput(
+        map['serverGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureSkuResponse {
+class const AzureSkuResponse({
   /// SKU name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// SKU tier
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [AzureSkuResponse].
-  /// [name] SKU name
-  /// [tier] SKU tier
-  const AzureSkuResponse({
-    required this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': tier};
   }
 
-  factory AzureSkuResponse.fromMap(Map<String, dynamic> map) {
-    return AzureSkuResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

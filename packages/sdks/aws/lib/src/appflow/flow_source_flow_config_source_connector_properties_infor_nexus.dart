@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowSourceFlowConfigSourceConnectorPropertiesInforNexus {
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [FlowSourceFlowConfigSourceConnectorPropertiesInforNexus].
-  /// [object_] Required.
-  const FlowSourceFlowConfigSourceConnectorPropertiesInforNexus({
-    required this.object_,
-  });
-
+class const FlowSourceFlowConfigSourceConnectorPropertiesInforNexus({
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'object': object_,
-    };
+    return <String, dynamic>{'object': object_};
   }
 
-  factory FlowSourceFlowConfigSourceConnectorPropertiesInforNexus.fromMap(Map<String, dynamic> map) {
-    return FlowSourceFlowConfigSourceConnectorPropertiesInforNexus(
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

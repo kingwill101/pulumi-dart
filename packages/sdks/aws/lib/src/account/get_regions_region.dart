@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionsRegion {
+class const GetRegionsRegion({
   /// The Region code of a given Region
-  final pulumi.Input<String> regionName;
+  required final pulumi.Input<String> regionName,
+
   /// The opt-in status of the region. Possible values are `ENABLED`, `ENABLING`, `DISABLING`, `DISABLED`, and `ENABLED_BY_DEFAULT`.
-  final pulumi.Input<String> regionOptStatus;
-
-  /// Creates a new [GetRegionsRegion].
-  /// [regionName] The Region code of a given Region
-  /// [regionOptStatus] The opt-in status of the region. Possible values are `ENABLED`, `ENABLING`, `DISABLING`, `DISABLED`, and `ENABLED_BY_DEFAULT`.
-  const GetRegionsRegion({
-    required this.regionName,
-    required this.regionOptStatus,
-  });
-
+  required final pulumi.Input<String> regionOptStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'regionName': regionName,
@@ -23,10 +16,13 @@ class GetRegionsRegion {
     };
   }
 
-  factory GetRegionsRegion.fromMap(Map<String, dynamic> map) {
-    return GetRegionsRegion(
-      regionName: pulumi.Input.fromValue(map['regionName'] as String),
-      regionOptStatus: pulumi.Input.fromValue(map['regionOptStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regionName: pulumi.decodeInput(map['regionName'], pulumi.decodeString),
+      regionOptStatus: pulumi.decodeInput(
+        map['regionOptStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

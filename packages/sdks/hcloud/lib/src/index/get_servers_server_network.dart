@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServersServerNetwork {
-  final pulumi.Input<List<String>> aliasIps;
-  final pulumi.Input<String> ip;
-  final pulumi.Input<String> macAddress;
-  final pulumi.Input<int> networkId;
-
-  /// Creates a new [GetServersServerNetwork].
-  /// [aliasIps] Required.
-  /// [ip] Required.
-  /// [macAddress] Required.
-  /// [networkId] Required.
-  const GetServersServerNetwork({
-    required this.aliasIps,
-    required this.ip,
-    required this.macAddress,
-    required this.networkId,
-  });
-
+class const GetServersServerNetwork({
+  required final pulumi.Input<List<String>> aliasIps,
+  required final pulumi.Input<String> ip,
+  required final pulumi.Input<String> macAddress,
+  required final pulumi.Input<int> networkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aliasIps': aliasIps,
@@ -29,12 +17,15 @@ class GetServersServerNetwork {
     };
   }
 
-  factory GetServersServerNetwork.fromMap(Map<String, dynamic> map) {
-    return GetServersServerNetwork(
-      aliasIps: pulumi.Input.fromValue((map['aliasIps'] as List).cast<String>()),
-      ip: pulumi.Input.fromValue(map['ip'] as String),
-      macAddress: pulumi.Input.fromValue(map['macAddress'] as String),
-      networkId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['networkId'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliasIps: pulumi.decodeInput(
+        map['aliasIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ip: pulumi.decodeInput(map['ip'], pulumi.decodeString),
+      macAddress: pulumi.decodeInput(map['macAddress'], pulumi.decodeString),
+      networkId: pulumi.decodeInput(map['networkId'], pulumi.decodeInt),
     );
   }
 }

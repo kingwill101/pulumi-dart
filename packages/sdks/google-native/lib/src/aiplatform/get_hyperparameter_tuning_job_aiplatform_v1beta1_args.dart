@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHyperparameterTuningJob.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1beta1_get_hyperparameter_tuning_job_aiplatform_v1beta1_args_doc}
-class GetHyperparameterTuningJobAiplatformV1beta1Args {
-  final pulumi.Input<String> hyperparameterTuningJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHyperparameterTuningJobAiplatformV1beta1Args].
-  /// [hyperparameterTuningJobId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetHyperparameterTuningJobAiplatformV1beta1Args({
-    required this.hyperparameterTuningJobId,
-    required this.location,
-    this.project,
-  });
-
+class const GetHyperparameterTuningJobAiplatformV1beta1Args({
+  required final pulumi.Input<String> hyperparameterTuningJobId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hyperparameterTuningJobId': hyperparameterTuningJobId,
@@ -29,11 +19,14 @@ class GetHyperparameterTuningJobAiplatformV1beta1Args {
     };
   }
 
-  factory GetHyperparameterTuningJobAiplatformV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetHyperparameterTuningJobAiplatformV1beta1Args(
-      hyperparameterTuningJobId: pulumi.Input.fromValue(map['hyperparameterTuningJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hyperparameterTuningJobId: pulumi.decodeInput(
+        map['hyperparameterTuningJobId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

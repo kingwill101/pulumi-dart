@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolved_subnet_spec.dart';
 import 'vpc_args.dart';
+
 import 'package:pulumi_aws/ec2.dart' as pulumi_aws_ec2;
 
 /// The VPC component provides a VPC with configured subnets and NAT gateways.
@@ -146,31 +148,44 @@ import 'package:pulumi_aws/ec2.dart' as pulumi_aws_ec2;
 class Vpc extends pulumi.ComponentResource {
   /// The EIPs for any NAT Gateways for the VPC. If no NAT Gateways are specified, this will be an empty list.
   late final pulumi.Output<List<pulumi_aws_ec2.Eip>?> eips;
+
   /// The Internet Gateway for the VPC.
   late final pulumi.Output<pulumi_aws_ec2.InternetGateway?> internetGateway;
   late final pulumi.Output<List<String>?> isolatedSubnetIds;
+
   /// The VPC's isolated subnets.
   late final pulumi.Output<List<pulumi_aws_ec2.Subnet>?> isolatedSubnets;
+
   /// The NAT Gateways for the VPC. If no NAT Gateways are specified, this will be an empty list.
   late final pulumi.Output<List<pulumi_aws_ec2.NatGateway>?> natGateways;
   late final pulumi.Output<List<String>?> privateSubnetIds;
+
   /// The VPC's private subnets.
   late final pulumi.Output<List<pulumi_aws_ec2.Subnet>?> privateSubnets;
   late final pulumi.Output<List<String>?> publicSubnetIds;
+
   /// The VPC's public subnets.
   late final pulumi.Output<List<pulumi_aws_ec2.Subnet>?> publicSubnets;
+
   /// The Route Table Associations for the VPC.
-  late final pulumi.Output<List<pulumi_aws_ec2.RouteTableAssociation>?> routeTableAssociations;
+  late final pulumi.Output<List<pulumi_aws_ec2.RouteTableAssociation>?>
+  routeTableAssociations;
+
   /// The Route Tables for the VPC.
   late final pulumi.Output<List<pulumi_aws_ec2.RouteTable>?> routeTables;
+
   /// The Routes for the VPC.
   late final pulumi.Output<List<pulumi_aws_ec2.Route>?> routes;
+
   /// The resolved subnet specs layout deployed to each availability zone.
   late final pulumi.Output<List<ResolvedSubnetSpec>?> subnetLayout;
+
   /// The VPC's subnets.
   late final pulumi.Output<List<pulumi_aws_ec2.Subnet>?> subnets;
+
   /// The VPC.
   late final pulumi.Output<pulumi_aws_ec2.Vpc?> vpc;
+
   /// The VPC Endpoints that are enabled
   late final pulumi.Output<List<pulumi_aws_ec2.VpcEndpoint>?> vpcEndpoints;
   late final pulumi.Output<String?> vpcId;
@@ -179,33 +194,135 @@ class Vpc extends pulumi.ComponentResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Vpc]. {@macro pulumi_ec2_vpc_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Vpc(
-    String name, {
-    VpcArgs? args,
-    pulumi.ComponentResourceOptions? options,
-  }) : super(
-          'awsx:ec2:Vpc',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
-          remote: true,
-        ) {
-    eips = registerOutput<List<pulumi_aws_ec2.Eip>?>('eips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.Eip>(); });
-    internetGateway = registerOutput<pulumi_aws_ec2.InternetGateway?>('internetGateway');
-    isolatedSubnetIds = registerOutput<List<String>?>('isolatedSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    isolatedSubnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>('isolatedSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.Subnet>(); });
-    natGateways = registerOutput<List<pulumi_aws_ec2.NatGateway>?>('natGateways', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.NatGateway>(); });
-    privateSubnetIds = registerOutput<List<String>?>('privateSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    privateSubnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>('privateSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.Subnet>(); });
-    publicSubnetIds = registerOutput<List<String>?>('publicSubnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    publicSubnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>('publicSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.Subnet>(); });
-    routeTableAssociations = registerOutput<List<pulumi_aws_ec2.RouteTableAssociation>?>('routeTableAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.RouteTableAssociation>(); });
-    routeTables = registerOutput<List<pulumi_aws_ec2.RouteTable>?>('routeTables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.RouteTable>(); });
-    routes = registerOutput<List<pulumi_aws_ec2.Route>?>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.Route>(); });
-    subnetLayout = registerOutput<List<ResolvedSubnetSpec>?>('subnetLayout', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolvedSubnetSpec>(guardedValue, (value) => ResolvedSubnetSpec.fromMap((value as Map).cast<String, dynamic>())); });
-    subnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.Subnet>(); });
+  Vpc(String name, {VpcArgs? args, pulumi.ComponentResourceOptions? options})
+    : super(
+        'awsx:ec2:Vpc',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.ComponentResourceOptions(version: '3.16.0').merge(options),
+        remote: true,
+      ) {
+    eips = registerOutput<List<pulumi_aws_ec2.Eip>?>(
+      'eips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeList(value, (value) => value as pulumi_aws_ec2.Eip),
+      ),
+    );
+    internetGateway = registerOutput<pulumi_aws_ec2.InternetGateway?>(
+      'internetGateway',
+    );
+    isolatedSubnetIds = registerOutput<List<String>?>(
+      'isolatedSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    isolatedSubnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>(
+      'isolatedSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeList(value, (value) => value as pulumi_aws_ec2.Subnet),
+      ),
+    );
+    natGateways = registerOutput<List<pulumi_aws_ec2.NatGateway>?>(
+      'natGateways',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => value as pulumi_aws_ec2.NatGateway,
+        ),
+      ),
+    );
+    privateSubnetIds = registerOutput<List<String>?>(
+      'privateSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    privateSubnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>(
+      'privateSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeList(value, (value) => value as pulumi_aws_ec2.Subnet),
+      ),
+    );
+    publicSubnetIds = registerOutput<List<String>?>(
+      'publicSubnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    publicSubnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>(
+      'publicSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeList(value, (value) => value as pulumi_aws_ec2.Subnet),
+      ),
+    );
+    routeTableAssociations =
+        registerOutput<List<pulumi_aws_ec2.RouteTableAssociation>?>(
+          'routeTableAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeList(
+              value,
+              (value) => value as pulumi_aws_ec2.RouteTableAssociation,
+            ),
+          ),
+        );
+    routeTables = registerOutput<List<pulumi_aws_ec2.RouteTable>?>(
+      'routeTables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => value as pulumi_aws_ec2.RouteTable,
+        ),
+      ),
+    );
+    routes = registerOutput<List<pulumi_aws_ec2.Route>?>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeList(value, (value) => value as pulumi_aws_ec2.Route),
+      ),
+    );
+    subnetLayout = registerOutput<List<ResolvedSubnetSpec>?>(
+      'subnetLayout',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResolvedSubnetSpec.fromMap),
+      ),
+    );
+    subnets = registerOutput<List<pulumi_aws_ec2.Subnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeList(value, (value) => value as pulumi_aws_ec2.Subnet),
+      ),
+    );
     vpc = registerOutput<pulumi_aws_ec2.Vpc?>('vpc');
-    vpcEndpoints = registerOutput<List<pulumi_aws_ec2.VpcEndpoint>?>('vpcEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<pulumi_aws_ec2.VpcEndpoint>(); });
+    vpcEndpoints = registerOutput<List<pulumi_aws_ec2.VpcEndpoint>?>(
+      'vpcEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => value as pulumi_aws_ec2.VpcEndpoint,
+        ),
+      ),
+    );
     vpcId = registerOutput<String?>('vpcId');
   }
 }

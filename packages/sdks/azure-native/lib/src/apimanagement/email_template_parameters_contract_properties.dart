@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Email Template Parameter contract.
-class EmailTemplateParametersContractProperties {
+class const EmailTemplateParametersContractProperties({
   /// Template parameter description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Template parameter name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Template parameter title.
-  final pulumi.Input<String?>? title;
-
-  /// Creates a new [EmailTemplateParametersContractProperties].
-  /// [description] Template parameter description.
-  /// [name] Template parameter name.
-  /// [title] Template parameter title.
-  const EmailTemplateParametersContractProperties({
-    this.description,
-    this.name,
-    this.title,
-  });
-
+  final pulumi.Input<String?>? title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,14 @@ class EmailTemplateParametersContractProperties {
     };
   }
 
-  factory EmailTemplateParametersContractProperties.fromMap(Map<String, dynamic> map) {
-    return EmailTemplateParametersContractProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      title: (() { final guardedValue = map['title']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      title: pulumi.decodeOptionalInput(map['title'], pulumi.decodeString),
     );
   }
 }

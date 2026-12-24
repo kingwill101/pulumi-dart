@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Network Adapter configuration of a DataBox.
-class ApplianceNetworkConfigurationResponse {
+class const ApplianceNetworkConfigurationResponse({
   /// Mac Address.
-  final pulumi.Input<String> macAddress;
+  required final pulumi.Input<String> macAddress,
+
   /// Name of the network.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ApplianceNetworkConfigurationResponse].
-  /// [macAddress] Mac Address.
-  /// [name] Name of the network.
-  const ApplianceNetworkConfigurationResponse({
-    required this.macAddress,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'macAddress': macAddress,
-      'name': name,
-    };
+    return <String, dynamic>{'macAddress': macAddress, 'name': name};
   }
 
-  factory ApplianceNetworkConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ApplianceNetworkConfigurationResponse(
-      macAddress: pulumi.Input.fromValue(map['macAddress'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      macAddress: pulumi.decodeInput(map['macAddress'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

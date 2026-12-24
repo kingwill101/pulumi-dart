@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// List of error enums for alerts.
-class EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse {
-  final pulumi.Input<List<String>> enumStrings;
-  final pulumi.Input<String> filterType;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse].
-  /// [enumStrings] Required.
-  /// [filterType] Required.
-  const EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse({
-    required this.enumStrings,
-    required this.filterType,
-  });
-
+class const EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse({
+  required final pulumi.Input<List<String>> enumStrings,
+  required final pulumi.Input<String> filterType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enumStrings': enumStrings,
@@ -22,10 +14,13 @@ class EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse {
     };
   }
 
-  factory EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoBaseAlertConfigErrorEnumListResponse(
-      enumStrings: pulumi.Input.fromValue((map['enumStrings'] as List).cast<String>()),
-      filterType: pulumi.Input.fromValue(map['filterType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enumStrings: pulumi.decodeInput(
+        map['enumStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filterType: pulumi.decodeInput(map['filterType'], pulumi.decodeString),
     );
   }
 }

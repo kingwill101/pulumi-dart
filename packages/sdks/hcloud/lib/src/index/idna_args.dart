@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for idna.
 /// {@endtemplate}
 /// {@macro pulumi_index_idna_idna_args_doc}
-class IdnaArgs {
+class const IdnaArgs({
   /// Domain to convert.
-  final pulumi.Input<String> domain;
-
-  /// Creates a new [IdnaArgs].
-  /// [domain] Domain to convert.
-  const IdnaArgs({
-    required this.domain,
-  });
-
+  required final pulumi.Input<String> domain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': domain,
-    };
+    return <String, dynamic>{'domain': domain};
   }
 
-  factory IdnaArgs.fromMap(Map<String, dynamic> map) {
-    return IdnaArgs(
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(domain: pulumi.decodeInput(map['domain'], pulumi.decodeString));
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInferenceTokenType.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_inference_token_type_get_inference_token_type_args_doc}
-class GetInferenceTokenTypeArgs {
+class const GetInferenceTokenTypeArgs({
   /// ID of the Inference Token Type.
-  final pulumi.Input<int?>? id;
+  final pulumi.Input<int?>? id,
+
   /// Name of the Inference Token Type.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetInferenceTokenTypeArgs].
-  /// [id] ID of the Inference Token Type.
-  /// [name] Name of the Inference Token Type.
-  const GetInferenceTokenTypeArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetInferenceTokenTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetInferenceTokenTypeArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

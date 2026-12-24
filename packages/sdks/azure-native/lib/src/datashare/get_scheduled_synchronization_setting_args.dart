@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScheduledSynchronizationSetting.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_get_scheduled_synchronization_setting_args_doc}
-class GetScheduledSynchronizationSettingArgs {
+class const GetScheduledSynchronizationSettingArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the share.
-  final pulumi.Input<String> shareName;
+  required final pulumi.Input<String> shareName,
+
   /// The name of the synchronizationSetting.
-  final pulumi.Input<String> synchronizationSettingName;
-
-  /// Creates a new [GetScheduledSynchronizationSettingArgs].
-  /// [accountName] The name of the share account.
-  /// [resourceGroupName] The resource group name.
-  /// [shareName] The name of the share.
-  /// [synchronizationSettingName] The name of the synchronizationSetting.
-  const GetScheduledSynchronizationSettingArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-    required this.shareName,
-    required this.synchronizationSettingName,
-  });
-
+  required final pulumi.Input<String> synchronizationSettingName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class GetScheduledSynchronizationSettingArgs {
     };
   }
 
-  factory GetScheduledSynchronizationSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetScheduledSynchronizationSettingArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareName: pulumi.Input.fromValue(map['shareName'] as String),
-      synchronizationSettingName: pulumi.Input.fromValue(map['synchronizationSettingName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareName: pulumi.decodeInput(map['shareName'], pulumi.decodeString),
+      synchronizationSettingName: pulumi.decodeInput(
+        map['synchronizationSettingName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

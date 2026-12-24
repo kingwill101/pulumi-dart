@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCertificateCertificatePolicyLifetimeActionAction {
+class const GetCertificateCertificatePolicyLifetimeActionAction({
   /// The Type of action to be performed when the lifetime trigger is triggered.
-  final pulumi.Input<String> actionType;
-
-  /// Creates a new [GetCertificateCertificatePolicyLifetimeActionAction].
-  /// [actionType] The Type of action to be performed when the lifetime trigger is triggered.
-  const GetCertificateCertificatePolicyLifetimeActionAction({
-    required this.actionType,
-  });
-
+  required final pulumi.Input<String> actionType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actionType': actionType,
-    };
+    return <String, dynamic>{'actionType': actionType};
   }
 
-  factory GetCertificateCertificatePolicyLifetimeActionAction.fromMap(Map<String, dynamic> map) {
-    return GetCertificateCertificatePolicyLifetimeActionAction(
-      actionType: pulumi.Input.fromValue(map['actionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeInput(map['actionType'], pulumi.decodeString),
     );
   }
 }

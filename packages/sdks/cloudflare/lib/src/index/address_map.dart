@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_map_args.dart';
 import 'address_map_membership.dart';
 import 'address_map_state.dart';
@@ -184,18 +185,24 @@ import 'address_map_state.dart';
 class AddressMap extends pulumi.CustomResource {
   /// Identifier of a Cloudflare account.
   late final pulumi.Output<String> accountId;
+
   /// If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps.
   late final pulumi.Output<bool> canDelete;
+
   /// If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps.
   late final pulumi.Output<bool> canModifyIps;
   late final pulumi.Output<String> createdAt;
+
   /// If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
   late final pulumi.Output<String?> defaultSni;
+
   /// An optional description field which may be used to describe the types of IPs or zones on the map.
   late final pulumi.Output<String?> description;
+
   /// Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
   late final pulumi.Output<bool> enabled;
   late final pulumi.Output<List<String>?> ips;
+
   /// Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership.
   late final pulumi.Output<List<AddressMapMembership>?> memberships;
   late final pulumi.Output<String> modifiedAt;
@@ -209,11 +216,11 @@ class AddressMap extends pulumi.CustomResource {
     AddressMapArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/addressMap:AddressMap',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/addressMap:AddressMap',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     canDelete = registerOutput<bool>('canDelete');
     canModifyIps = registerOutput<bool>('canModifyIps');
@@ -221,8 +228,20 @@ class AddressMap extends pulumi.CustomResource {
     defaultSni = registerOutput<String?>('defaultSni');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
-    ips = registerOutput<List<String>?>('ips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    memberships = registerOutput<List<AddressMapMembership>?>('memberships', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressMapMembership>(guardedValue, (value) => AddressMapMembership.fromMap((value as Map).cast<String, dynamic>())); });
+    ips = registerOutput<List<String>?>(
+      'ips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    memberships = registerOutput<List<AddressMapMembership>?>(
+      'memberships',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AddressMapMembership.fromMap),
+      ),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
   }
 
@@ -245,11 +264,11 @@ class AddressMap extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/addressMap:AddressMap',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/addressMap:AddressMap',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     canDelete = registerOutput<bool>('canDelete');
     canModifyIps = registerOutput<bool>('canModifyIps');
@@ -257,8 +276,20 @@ class AddressMap extends pulumi.CustomResource {
     defaultSni = registerOutput<String?>('defaultSni');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
-    ips = registerOutput<List<String>?>('ips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    memberships = registerOutput<List<AddressMapMembership>?>('memberships', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressMapMembership>(guardedValue, (value) => AddressMapMembership.fromMap((value as Map).cast<String, dynamic>())); });
+    ips = registerOutput<List<String>?>(
+      'ips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    memberships = registerOutput<List<AddressMapMembership>?>(
+      'memberships',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AddressMapMembership.fromMap),
+      ),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
   }
 
@@ -278,8 +309,20 @@ class AddressMap extends pulumi.CustomResource {
     defaultSni = registerOutput<String?>('defaultSni');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
-    ips = registerOutput<List<String>?>('ips', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    memberships = registerOutput<List<AddressMapMembership>?>('memberships', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AddressMapMembership>(guardedValue, (value) => AddressMapMembership.fromMap((value as Map).cast<String, dynamic>())); });
+    ips = registerOutput<List<String>?>(
+      'ips',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    memberships = registerOutput<List<AddressMapMembership>?>(
+      'memberships',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AddressMapMembership.fromMap),
+      ),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
   }
 }

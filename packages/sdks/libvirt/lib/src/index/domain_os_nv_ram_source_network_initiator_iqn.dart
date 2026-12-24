@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainOsNvRamSourceNetworkInitiatorIqn {
+class const DomainOsNvRamSourceNetworkInitiatorIqn({
   /// Sets a name attribute for the iSCSI initiator's IQN for identification purposes.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [DomainOsNvRamSourceNetworkInitiatorIqn].
-  /// [name] Sets a name attribute for the iSCSI initiator's IQN for identification purposes.
-  const DomainOsNvRamSourceNetworkInitiatorIqn({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory DomainOsNvRamSourceNetworkInitiatorIqn.fromMap(Map<String, dynamic> map) {
-    return DomainOsNvRamSourceNetworkInitiatorIqn(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

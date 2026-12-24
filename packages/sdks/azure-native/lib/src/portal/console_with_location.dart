@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'console_properties_response.dart';
 import 'console_with_location_args.dart';
 
@@ -146,6 +147,7 @@ import 'console_with_location_args.dart';
 class ConsoleWithLocation extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Cloud shell console properties.
   late final pulumi.Output<ConsolePropertiesResponse> properties;
 
@@ -158,13 +160,17 @@ class ConsoleWithLocation extends pulumi.CustomResource {
     ConsoleWithLocationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:portal:ConsoleWithLocation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:portal:ConsoleWithLocation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    properties = registerOutput<ConsolePropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConsolePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<ConsolePropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConsolePropertiesResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ConsoleWithLocation] resource.
@@ -177,6 +183,10 @@ class ConsoleWithLocation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    properties = registerOutput<ConsolePropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConsolePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<ConsolePropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConsolePropertiesResponse.fromMap),
+    );
   }
 }

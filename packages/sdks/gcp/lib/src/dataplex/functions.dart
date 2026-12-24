@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_aspect_type_iam_policy_args.dart';
 import 'get_aspect_type_iam_policy_result.dart';
 import 'get_asset_iam_policy_args.dart';
@@ -159,11 +160,13 @@ pulumi.Output<GetAspectTypeIamPolicyResult> getAspectTypeIamPolicyOutput(
   GetAspectTypeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getAspectTypeIamPolicy:getAspectTypeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAspectTypeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getAspectTypeIamPolicy:getAspectTypeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAspectTypeIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for asset
@@ -317,11 +320,13 @@ pulumi.Output<GetAssetIamPolicyResult> getAssetIamPolicyOutput(
   GetAssetIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getAssetIamPolicy:getAssetIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssetIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getAssetIamPolicy:getAssetIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssetIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for dataproduct
@@ -461,11 +466,13 @@ pulumi.Output<GetDataProductIamPolicyResult> getDataProductIamPolicyOutput(
   GetDataProductIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getDataProductIamPolicy:getDataProductIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataProductIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getDataProductIamPolicy:getDataProductIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataProductIamPolicyResult.fromMap);
 }
 
 /// Retrieves the generated data quality rules for the creating a new data quality scan.
@@ -607,11 +614,13 @@ pulumi.Output<GetDataQualityRulesResult> getDataQualityRulesOutput(
   GetDataQualityRulesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getDataQualityRules:getDataQualityRules',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataQualityRulesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getDataQualityRules:getDataQualityRules',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataQualityRulesResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for datascan
@@ -751,11 +760,13 @@ pulumi.Output<GetDatascanIamPolicyResult> getDatascanIamPolicyOutput(
   GetDatascanIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getDatascanIamPolicy:getDatascanIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatascanIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getDatascanIamPolicy:getDatascanIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatascanIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for entrygroup
@@ -895,11 +906,13 @@ pulumi.Output<GetEntryGroupIamPolicyResult> getEntryGroupIamPolicyOutput(
   GetEntryGroupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getEntryGroupIamPolicy:getEntryGroupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntryGroupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getEntryGroupIamPolicy:getEntryGroupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntryGroupIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for entrytype
@@ -1039,11 +1052,13 @@ pulumi.Output<GetEntryTypeIamPolicyResult> getEntryTypeIamPolicyOutput(
   GetEntryTypeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getEntryTypeIamPolicy:getEntryTypeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntryTypeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getEntryTypeIamPolicy:getEntryTypeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntryTypeIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for glossary
@@ -1183,11 +1198,13 @@ pulumi.Output<GetGlossaryIamPolicyResult> getGlossaryIamPolicyOutput(
   GetGlossaryIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getGlossaryIamPolicy:getGlossaryIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlossaryIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getGlossaryIamPolicy:getGlossaryIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlossaryIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for lake
@@ -1327,11 +1344,13 @@ pulumi.Output<GetLakeIamPolicyResult> getLakeIamPolicyOutput(
   GetLakeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getLakeIamPolicy:getLakeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLakeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getLakeIamPolicy:getLakeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLakeIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for task
@@ -1478,11 +1497,13 @@ pulumi.Output<GetTaskIamPolicyResult> getTaskIamPolicyOutput(
   GetTaskIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getTaskIamPolicy:getTaskIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTaskIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getTaskIamPolicy:getTaskIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTaskIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for zone
@@ -1629,9 +1650,11 @@ pulumi.Output<GetZoneIamPolicyResult> getZoneIamPolicyOutput(
   GetZoneIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:dataplex/getZoneIamPolicy:getZoneIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:dataplex/getZoneIamPolicy:getZoneIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneIamPolicyResult.fromMap);
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Serializer and deserializer information.
-class SerDeInfo {
+class const SerDeInfo({
   /// The fully qualified Java class name of the serialization library.
-  final pulumi.Input<String?>? serializationLib;
-
-  /// Creates a new [SerDeInfo].
-  /// [serializationLib] The fully qualified Java class name of the serialization library.
-  const SerDeInfo({
-    this.serializationLib,
-  });
-
+  final pulumi.Input<String?>? serializationLib,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serializationLib': ?serializationLib,
-    };
+    return <String, dynamic>{'serializationLib': ?serializationLib};
   }
 
-  factory SerDeInfo.fromMap(Map<String, dynamic> map) {
-    return SerDeInfo(
-      serializationLib: (() { final guardedValue = map['serializationLib']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serializationLib: pulumi.decodeOptionalInput(
+        map['serializationLib'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

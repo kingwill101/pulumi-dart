@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes product display information.
-class DisplayInfoResponse {
+class const DisplayInfoResponse({
   /// Configuration display name.
-  final pulumi.Input<String> configurationDisplayName;
+  required final pulumi.Input<String> configurationDisplayName,
+
   /// Product family display name.
-  final pulumi.Input<String> productFamilyDisplayName;
-
-  /// Creates a new [DisplayInfoResponse].
-  /// [configurationDisplayName] Configuration display name.
-  /// [productFamilyDisplayName] Product family display name.
-  const DisplayInfoResponse({
-    required this.configurationDisplayName,
-    required this.productFamilyDisplayName,
-  });
-
+  required final pulumi.Input<String> productFamilyDisplayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationDisplayName': configurationDisplayName,
@@ -24,10 +17,16 @@ class DisplayInfoResponse {
     };
   }
 
-  factory DisplayInfoResponse.fromMap(Map<String, dynamic> map) {
-    return DisplayInfoResponse(
-      configurationDisplayName: pulumi.Input.fromValue(map['configurationDisplayName'] as String),
-      productFamilyDisplayName: pulumi.Input.fromValue(map['productFamilyDisplayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationDisplayName: pulumi.decodeInput(
+        map['configurationDisplayName'],
+        pulumi.decodeString,
+      ),
+      productFamilyDisplayName: pulumi.decodeInput(
+        map['productFamilyDisplayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

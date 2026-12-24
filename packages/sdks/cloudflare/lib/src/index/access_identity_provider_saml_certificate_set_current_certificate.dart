@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessIdentityProviderSamlCertificateSetCurrentCertificate {
+class const AccessIdentityProviderSamlCertificateSetCurrentCertificate({
   /// Indicates whether this is the currently active certificate
-  final pulumi.Input<bool?>? isCurrent;
+  final pulumi.Input<bool?>? isCurrent,
+
   /// Certificate expiration date. Certificates are automatically rotated 30 days before expiration.
-  final pulumi.Input<String?>? notAfter;
+  final pulumi.Input<String?>? notAfter,
+
   /// PEM-encoded X.509 certificate containing the public key.
   /// Configure this certificate in your external SAML Identity Provider to enable encryption.
-  final pulumi.Input<String?>? publicCertificate;
+  final pulumi.Input<String?>? publicCertificate,
+
   /// Unique identifier for the certificate
-  final pulumi.Input<String?>? uid;
-
-  /// Creates a new [AccessIdentityProviderSamlCertificateSetCurrentCertificate].
-  /// [isCurrent] Indicates whether this is the currently active certificate
-  /// [notAfter] Certificate expiration date. Certificates are automatically rotated 30 days before expiration.
-  /// [publicCertificate] PEM-encoded X.509 certificate containing the public key.
-  /// [uid] Unique identifier for the certificate
-  const AccessIdentityProviderSamlCertificateSetCurrentCertificate({
-    this.isCurrent,
-    this.notAfter,
-    this.publicCertificate,
-    this.uid,
-  });
-
+  final pulumi.Input<String?>? uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isCurrent': ?isCurrent,
@@ -34,12 +25,21 @@ class AccessIdentityProviderSamlCertificateSetCurrentCertificate {
     };
   }
 
-  factory AccessIdentityProviderSamlCertificateSetCurrentCertificate.fromMap(Map<String, dynamic> map) {
-    return AccessIdentityProviderSamlCertificateSetCurrentCertificate(
-      isCurrent: (() { final guardedValue = map['isCurrent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      notAfter: (() { final guardedValue = map['notAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicCertificate: (() { final guardedValue = map['publicCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isCurrent: pulumi.decodeOptionalInput(
+        map['isCurrent'],
+        pulumi.decodeBool,
+      ),
+      notAfter: pulumi.decodeOptionalInput(
+        map['notAfter'],
+        pulumi.decodeString,
+      ),
+      publicCertificate: pulumi.decodeOptionalInput(
+        map['publicCertificate'],
+        pulumi.decodeString,
+      ),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeString),
     );
   }
 }

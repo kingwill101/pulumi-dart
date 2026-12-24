@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firewall_args.dart';
 import 'get_firewall_policy_args.dart';
 import 'get_firewall_policy_result.dart';
@@ -455,11 +456,13 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
   GetFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkfirewall/getFirewall:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkfirewall/getFirewall:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallResult.fromMap);
 }
 
 /// Retrieve information about a firewall policy.
@@ -804,11 +807,13 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
   GetFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkfirewall/getFirewallPolicy:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkfirewall/getFirewallPolicy:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyResult.fromMap);
 }
 
 /// Retrieve information about a Network Firewall resource policy.
@@ -933,9 +938,11 @@ pulumi.Output<GetResourcePolicyResult> getResourcePolicyOutput(
   GetResourcePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:networkfirewall/getResourcePolicy:getResourcePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:networkfirewall/getResourcePolicy:getResourcePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcePolicyResult.fromMap);
 }

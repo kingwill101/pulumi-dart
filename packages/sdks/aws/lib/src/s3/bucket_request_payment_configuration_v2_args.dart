@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for BucketRequestPaymentConfigurationV2.
 /// {@endtemplate}
 /// {@macro pulumi_s3_bucket_request_payment_configuration_v2_bucket_request_payment_configuration_v2_args_doc}
-class BucketRequestPaymentConfigurationV2Args {
+class const BucketRequestPaymentConfigurationV2Args({
   /// Name of the bucket.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Account ID of the expected bucket owner.
-  final pulumi.Input<String?>? expectedBucketOwner;
+  final pulumi.Input<String?>? expectedBucketOwner,
+
   /// Who pays for the download and request fees. Valid values: `BucketOwner`, `Requester`.
-  final pulumi.Input<String> payer;
+  required final pulumi.Input<String> payer,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [BucketRequestPaymentConfigurationV2Args].
-  /// [bucket] Name of the bucket.
-  /// [expectedBucketOwner] Account ID of the expected bucket owner.
-  /// [payer] Who pays for the download and request fees. Valid values: `BucketOwner`, `Requester`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const BucketRequestPaymentConfigurationV2Args({
-    required this.bucket,
-    this.expectedBucketOwner,
-    required this.payer,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -37,12 +28,15 @@ class BucketRequestPaymentConfigurationV2Args {
     };
   }
 
-  factory BucketRequestPaymentConfigurationV2Args.fromMap(Map<String, dynamic> map) {
-    return BucketRequestPaymentConfigurationV2Args(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      expectedBucketOwner: (() { final guardedValue = map['expectedBucketOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      payer: pulumi.Input.fromValue(map['payer'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      expectedBucketOwner: pulumi.decodeOptionalInput(
+        map['expectedBucketOwner'],
+        pulumi.decodeString,
+      ),
+      payer: pulumi.decodeInput(map['payer'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

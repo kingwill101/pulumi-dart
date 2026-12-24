@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo {
+class const GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo({
   /// API Key value
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Created By user ID for the API Key
-  final pulumi.Input<String?>? createdBy;
+  final pulumi.Input<String?>? createdBy,
+
   /// Deleted At timestamp for the API Key
-  final pulumi.Input<String> deletedAt;
+  required final pulumi.Input<String> deletedAt,
+
   /// Name of the API Key
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Updated At timestamp for the API Key
-  final pulumi.Input<String?>? secretKey;
+  final pulumi.Input<String?>? secretKey,
+
   /// API Key value
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo].
-  /// [createdAt] API Key value
-  /// [createdBy] Created By user ID for the API Key
-  /// [deletedAt] Deleted At timestamp for the API Key
-  /// [name] Name of the API Key
-  /// [secretKey] Updated At timestamp for the API Key
-  /// [uuid] API Key value
-  const GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo({
-    required this.createdAt,
-    this.createdBy,
-    required this.deletedAt,
-    this.name,
-    this.secretKey,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -43,14 +32,20 @@ class GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo {
     };
   }
 
-  factory GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentsByOpenaiApiKeyAgentChildAgentApiKeyInfo(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletedAt: pulumi.Input.fromValue(map['deletedAt'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretKey: (() { final guardedValue = map['secretKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      createdBy: pulumi.decodeOptionalInput(
+        map['createdBy'],
+        pulumi.decodeString,
+      ),
+      deletedAt: pulumi.decodeInput(map['deletedAt'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      secretKey: pulumi.decodeOptionalInput(
+        map['secretKey'],
+        pulumi.decodeString,
+      ),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

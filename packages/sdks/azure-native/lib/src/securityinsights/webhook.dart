@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Detail about the webhook object.
-class Webhook {
+class const Webhook({
   /// A flag to instruct the backend service to rotate webhook secret.
-  final pulumi.Input<bool?>? rotateWebhookSecret;
-
-  /// Creates a new [Webhook].
-  /// [rotateWebhookSecret] A flag to instruct the backend service to rotate webhook secret.
-  const Webhook({
-    this.rotateWebhookSecret,
-  });
-
+  final pulumi.Input<bool?>? rotateWebhookSecret,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rotateWebhookSecret': ?rotateWebhookSecret,
-    };
+    return <String, dynamic>{'rotateWebhookSecret': ?rotateWebhookSecret};
   }
 
-  factory Webhook.fromMap(Map<String, dynamic> map) {
-    return Webhook(
-      rotateWebhookSecret: (() { final guardedValue = map['rotateWebhookSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rotateWebhookSecret: pulumi.decodeOptionalInput(
+        map['rotateWebhookSecret'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

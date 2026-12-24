@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification of the GRPC Endpoint.
-class GoogleCloudNetworksecurityV1beta1GrpcEndpointResponse {
+class const GoogleCloudNetworksecurityV1beta1GrpcEndpointResponse({
   /// The target URI of the gRPC endpoint. Only UDS path is supported, and should start with "unix:".
-  final pulumi.Input<String> targetUri;
-
-  /// Creates a new [GoogleCloudNetworksecurityV1beta1GrpcEndpointResponse].
-  /// [targetUri] The target URI of the gRPC endpoint. Only UDS path is supported, and should start with "unix:".
-  const GoogleCloudNetworksecurityV1beta1GrpcEndpointResponse({
-    required this.targetUri,
-  });
-
+  required final pulumi.Input<String> targetUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetUri': targetUri,
-    };
+    return <String, dynamic>{'targetUri': targetUri};
   }
 
-  factory GoogleCloudNetworksecurityV1beta1GrpcEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudNetworksecurityV1beta1GrpcEndpointResponse(
-      targetUri: pulumi.Input.fromValue(map['targetUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetUri: pulumi.decodeInput(map['targetUri'], pulumi.decodeString),
     );
   }
 }

@@ -6,28 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAddress.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_address_get_address_args_doc}
-class GetAddressArgs {
+class const GetAddressArgs({
   /// A unique name for the resource, required by GCE.
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The Region in which the created address reside.
   /// If it is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetAddressArgs].
-  /// [name] A unique name for the resource, required by GCE.
-  /// [project] The project in which the resource belongs. If it
-  /// [region] The Region in which the created address reside.
-  const GetAddressArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -36,11 +28,11 @@ class GetAddressArgs {
     };
   }
 
-  factory GetAddressArgs.fromMap(Map<String, dynamic> map) {
-    return GetAddressArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

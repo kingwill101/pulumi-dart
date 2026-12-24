@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Git source settings for a deployment.
-class DeploymentSettingsGitAuthBasicAuth {
+class const DeploymentSettingsGitAuthBasicAuth({
   /// Password for git basic authentication.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// User name for git basic authentication.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [DeploymentSettingsGitAuthBasicAuth].
-  /// [password] Password for git basic authentication.
-  /// [username] User name for git basic authentication.
-  const DeploymentSettingsGitAuthBasicAuth({
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': password,
-      'username': username,
-    };
+    return <String, dynamic>{'password': password, 'username': username};
   }
 
-  factory DeploymentSettingsGitAuthBasicAuth.fromMap(Map<String, dynamic> map) {
-    return DeploymentSettingsGitAuthBasicAuth(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

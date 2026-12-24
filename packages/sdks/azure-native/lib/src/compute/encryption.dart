@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption at rest settings for disk or snapshot
-class Encryption {
+class const Encryption({
   /// ResourceId of the disk encryption set to use for enabling encryption at rest.
-  final pulumi.Input<String?>? diskEncryptionSetId;
+  final pulumi.Input<String?>? diskEncryptionSetId,
+
   /// The type of key used to encrypt the data of the disk.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [Encryption].
-  /// [diskEncryptionSetId] ResourceId of the disk encryption set to use for enabling encryption at rest.
-  /// [type] The type of key used to encrypt the data of the disk.
-  const Encryption({
-    this.diskEncryptionSetId,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskEncryptionSetId': ?diskEncryptionSetId,
@@ -24,10 +17,13 @@ class Encryption {
     };
   }
 
-  factory Encryption.fromMap(Map<String, dynamic> map) {
-    return Encryption(
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

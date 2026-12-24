@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiagnosticCategories.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_get_diagnostic_categories_get_diagnostic_categories_args_doc}
-class GetDiagnosticCategoriesArgs {
+class const GetDiagnosticCategoriesArgs({
   /// The ID of an existing Resource which Monitor Diagnostics Categories should be retrieved for.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [GetDiagnosticCategoriesArgs].
-  /// [resourceId] The ID of an existing Resource which Monitor Diagnostics Categories should be retrieved for.
-  const GetDiagnosticCategoriesArgs({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory GetDiagnosticCategoriesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiagnosticCategoriesArgs(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

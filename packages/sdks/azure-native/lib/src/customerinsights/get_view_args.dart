@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getView.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_get_view_args_doc}
-class GetViewArgs {
+class const GetViewArgs({
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The user ID. Use * to retrieve hub level view.
-  final pulumi.Input<String> userId;
+  required final pulumi.Input<String> userId,
+
   /// The name of the view.
-  final pulumi.Input<String> viewName;
-
-  /// Creates a new [GetViewArgs].
-  /// [hubName] The name of the hub.
-  /// [resourceGroupName] The name of the resource group.
-  /// [userId] The user ID. Use * to retrieve hub level view.
-  /// [viewName] The name of the view.
-  const GetViewArgs({
-    required this.hubName,
-    required this.resourceGroupName,
-    required this.userId,
-    required this.viewName,
-  });
-
+  required final pulumi.Input<String> viewName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hubName': hubName,
@@ -37,12 +28,15 @@ class GetViewArgs {
     };
   }
 
-  factory GetViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetViewArgs(
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
-      viewName: pulumi.Input.fromValue(map['viewName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
+      viewName: pulumi.decodeInput(map['viewName'], pulumi.decodeString),
     );
   }
 }

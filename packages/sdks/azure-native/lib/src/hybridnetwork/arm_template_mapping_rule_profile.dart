@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Template mapping rule profile
-class ArmTemplateMappingRuleProfile {
+class const ArmTemplateMappingRuleProfile({
   /// List of template parameters.
-  final pulumi.Input<String?>? templateParameters;
-
-  /// Creates a new [ArmTemplateMappingRuleProfile].
-  /// [templateParameters] List of template parameters.
-  const ArmTemplateMappingRuleProfile({
-    this.templateParameters,
-  });
-
+  final pulumi.Input<String?>? templateParameters,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'templateParameters': ?templateParameters,
-    };
+    return <String, dynamic>{'templateParameters': ?templateParameters};
   }
 
-  factory ArmTemplateMappingRuleProfile.fromMap(Map<String, dynamic> map) {
-    return ArmTemplateMappingRuleProfile(
-      templateParameters: (() { final guardedValue = map['templateParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      templateParameters: pulumi.decodeOptionalInput(
+        map['templateParameters'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// JIT approver definition.
-class JitApproverDefinition {
+class const JitApproverDefinition({
   /// The approver display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The approver service principal Id.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The approver type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [JitApproverDefinition].
-  /// [displayName] The approver display name.
-  /// [id] The approver service principal Id.
-  /// [type] The approver type.
-  const JitApproverDefinition({
-    this.displayName,
-    required this.id,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,11 +21,14 @@ class JitApproverDefinition {
     };
   }
 
-  factory JitApproverDefinition.fromMap(Map<String, dynamic> map) {
-    return JitApproverDefinition(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

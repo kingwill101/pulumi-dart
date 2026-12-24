@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of preserved resources.
-class StatefulPolicyPreservedStateResponseComputeV1 {
+class const StatefulPolicyPreservedStateResponseComputeV1({
   /// Disks created on the instances that will be preserved on instance delete, update, etc. This map is keyed with the device names of the disks.
-  final pulumi.Input<Map<String, String>> disks;
+  required final pulumi.Input<Map<String, String>> disks,
+
   /// External network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name.
-  final pulumi.Input<Map<String, String>> externalIPs;
+  required final pulumi.Input<Map<String, String>> externalIPs,
+
   /// Internal network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name.
-  final pulumi.Input<Map<String, String>> internalIPs;
-
-  /// Creates a new [StatefulPolicyPreservedStateResponseComputeV1].
-  /// [disks] Disks created on the instances that will be preserved on instance delete, update, etc. This map is keyed with the device names of the disks.
-  /// [externalIPs] External network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name.
-  /// [internalIPs] Internal network IPs assigned to the instances that will be preserved on instance delete, update, etc. This map is keyed with the network interface name.
-  const StatefulPolicyPreservedStateResponseComputeV1({
-    required this.disks,
-    required this.externalIPs,
-    required this.internalIPs,
-  });
-
+  required final pulumi.Input<Map<String, String>> internalIPs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disks': disks,
@@ -29,11 +21,20 @@ class StatefulPolicyPreservedStateResponseComputeV1 {
     };
   }
 
-  factory StatefulPolicyPreservedStateResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return StatefulPolicyPreservedStateResponseComputeV1(
-      disks: pulumi.Input.fromValue((map['disks'] as Map).cast<String, String>()),
-      externalIPs: pulumi.Input.fromValue((map['externalIPs'] as Map).cast<String, String>()),
-      internalIPs: pulumi.Input.fromValue((map['internalIPs'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disks: pulumi.decodeInput(
+        map['disks'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      externalIPs: pulumi.decodeInput(
+        map['externalIPs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      internalIPs: pulumi.decodeInput(
+        map['internalIPs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

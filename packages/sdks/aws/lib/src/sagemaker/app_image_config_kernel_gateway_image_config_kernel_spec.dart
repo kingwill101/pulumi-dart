@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppImageConfigKernelGatewayImageConfigKernelSpec {
+class const AppImageConfigKernelGatewayImageConfigKernelSpec({
   /// The display name of the kernel.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The name of the kernel.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AppImageConfigKernelGatewayImageConfigKernelSpec].
-  /// [displayName] The display name of the kernel.
-  /// [name] The name of the kernel.
-  const AppImageConfigKernelGatewayImageConfigKernelSpec({
-    this.displayName,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': ?displayName,
-      'name': name,
-    };
+    return <String, dynamic>{'displayName': ?displayName, 'name': name};
   }
 
-  factory AppImageConfigKernelGatewayImageConfigKernelSpec.fromMap(Map<String, dynamic> map) {
-    return AppImageConfigKernelGatewayImageConfigKernelSpec(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

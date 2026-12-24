@@ -1,24 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRegistrationCode.
-class GetRegistrationCodeResult {
+class const GetRegistrationCodeResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
+  final String? id,
+  final String? region,
+
   /// The CA certificate registration code.
-  final String? registrationCode;
-
-  /// Creates a new [GetRegistrationCodeResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [registrationCode] The CA certificate registration code.
-  const GetRegistrationCodeResult({
-    this.id,
-    this.region,
-    this.registrationCode,
-  });
-
+  final String? registrationCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -27,11 +19,14 @@ class GetRegistrationCodeResult {
     };
   }
 
-  factory GetRegistrationCodeResult.fromMap(Map<String, dynamic> map) {
-    return GetRegistrationCodeResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      registrationCode: (() { final guardedValue = map['registrationCode']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      registrationCode: pulumi.decodeOptional(
+        map['registrationCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

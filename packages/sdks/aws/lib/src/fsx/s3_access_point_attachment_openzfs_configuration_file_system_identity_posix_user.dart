@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser {
+class const S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser({
   /// GID of the file system user.
-  final pulumi.Input<int> gid;
+  required final pulumi.Input<int> gid,
+
   /// List of secondary GIDs for the file system user.
-  final pulumi.Input<List<int>?>? secondaryGids;
+  final pulumi.Input<List<int>?>? secondaryGids,
+
   /// UID of the file system user.
-  final pulumi.Input<int> uid;
-
-  /// Creates a new [S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser].
-  /// [gid] GID of the file system user.
-  /// [secondaryGids] List of secondary GIDs for the file system user.
-  /// [uid] UID of the file system user.
-  const S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser({
-    required this.gid,
-    this.secondaryGids,
-    required this.uid,
-  });
-
+  required final pulumi.Input<int> uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gid': gid,
@@ -28,11 +20,14 @@ class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser {
     };
   }
 
-  factory S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser.fromMap(Map<String, dynamic> map) {
-    return S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser(
-      gid: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['gid'])),
-      secondaryGids: (() { final guardedValue = map['secondaryGids']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      uid: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['uid'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gid: pulumi.decodeInput(map['gid'], pulumi.decodeInt),
+      secondaryGids: pulumi.decodeOptionalInput(
+        map['secondaryGids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      uid: pulumi.decodeInput(map['uid'], pulumi.decodeInt),
     );
   }
 }

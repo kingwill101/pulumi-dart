@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'build_config_response_cloudfunctions_v2beta.dart';
 import 'event_trigger_response_cloudfunctions_v2beta.dart';
 import 'function_cloudfunctions_v2beta_args.dart';
@@ -9,32 +10,48 @@ import 'service_config_response_cloudfunctions_v2beta.dart';
 class FunctionCloudfunctionsV2beta extends pulumi.CustomResource {
   /// Describes the Build step of the function that builds a container from the given source.
   late final pulumi.Output<BuildConfigResponseCloudfunctionsV2beta> buildConfig;
+
   /// User-provided description of a function.
   late final pulumi.Output<String> description;
+
   /// Describe whether the function is 1st Gen or 2nd Gen.
   late final pulumi.Output<String> environment;
+
   /// An Eventarc trigger managed by Google Cloud Functions that fires events in response to a condition in another service.
-  late final pulumi.Output<EventTriggerResponseCloudfunctionsV2beta> eventTrigger;
+  late final pulumi.Output<EventTriggerResponseCloudfunctionsV2beta>
+  eventTrigger;
+
   /// The ID to use for the function, which will become the final component of the function's resource name. This value should be 4-63 characters, and valid characters are /a-z-/.
   late final pulumi.Output<String?> functionId;
+
   /// [Preview] Resource name of a KMS crypto key (managed by the user) used to encrypt/decrypt function resources. It must match the pattern `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`.
   late final pulumi.Output<String> kmsKeyName;
+
   /// Labels associated with this Cloud Function.
   late final pulumi.Output<Map<String, String>> labels;
   late final pulumi.Output<String> location;
+
   /// A user-defined name of the function. Function names must be unique globally and match pattern `projects/*/locations/*/functions/*`
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// Reserved for future use.
   late final pulumi.Output<bool> satisfiesPzs;
+
   /// Describes the Service being deployed. Currently deploys services to Cloud Run (fully managed).
-  late final pulumi.Output<ServiceConfigResponseCloudfunctionsV2beta> serviceConfig;
+  late final pulumi.Output<ServiceConfigResponseCloudfunctionsV2beta>
+  serviceConfig;
+
   /// State of the function.
   late final pulumi.Output<String> state;
+
   /// State Messages for this Cloud Function.
-  late final pulumi.Output<List<GoogleCloudFunctionsV2betaStateMessageResponse>> stateMessages;
+  late final pulumi.Output<List<GoogleCloudFunctionsV2betaStateMessageResponse>>
+  stateMessages;
+
   /// The last update timestamp of a Cloud Function.
   late final pulumi.Output<String> updateTime;
+
   /// The deployed url for the function.
   late final pulumi.Output<String> url;
 
@@ -47,25 +64,62 @@ class FunctionCloudfunctionsV2beta extends pulumi.CustomResource {
     FunctionCloudfunctionsV2betaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:cloudfunctions/v2beta:Function',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
-    buildConfig = registerOutput<BuildConfigResponseCloudfunctionsV2beta>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BuildConfigResponseCloudfunctionsV2beta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'google-native:cloudfunctions/v2beta:Function',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
+    buildConfig = registerOutput<BuildConfigResponseCloudfunctionsV2beta>(
+      'buildConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BuildConfigResponseCloudfunctionsV2beta.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     environment = registerOutput<String>('environment');
-    eventTrigger = registerOutput<EventTriggerResponseCloudfunctionsV2beta>('eventTrigger', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTriggerResponseCloudfunctionsV2beta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventTrigger = registerOutput<EventTriggerResponseCloudfunctionsV2beta>(
+      'eventTrigger',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventTriggerResponseCloudfunctionsV2beta.fromMap,
+      ),
+    );
     functionId = registerOutput<String?>('functionId');
     kmsKeyName = registerOutput<String>('kmsKeyName');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
-    serviceConfig = registerOutput<ServiceConfigResponseCloudfunctionsV2beta>('serviceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceConfigResponseCloudfunctionsV2beta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceConfig = registerOutput<ServiceConfigResponseCloudfunctionsV2beta>(
+      'serviceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceConfigResponseCloudfunctionsV2beta.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
-    stateMessages = registerOutput<List<GoogleCloudFunctionsV2betaStateMessageResponse>>('stateMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudFunctionsV2betaStateMessageResponse>(guardedValue, (value) => GoogleCloudFunctionsV2betaStateMessageResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    stateMessages =
+        registerOutput<List<GoogleCloudFunctionsV2betaStateMessageResponse>>(
+          'stateMessages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudFunctionsV2betaStateMessageResponse.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
     url = registerOutput<String>('url');
   }
@@ -79,20 +133,54 @@ class FunctionCloudfunctionsV2beta extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    buildConfig = registerOutput<BuildConfigResponseCloudfunctionsV2beta>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BuildConfigResponseCloudfunctionsV2beta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<BuildConfigResponseCloudfunctionsV2beta>(
+      'buildConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BuildConfigResponseCloudfunctionsV2beta.fromMap,
+      ),
+    );
     description = registerOutput<String>('description');
     environment = registerOutput<String>('environment');
-    eventTrigger = registerOutput<EventTriggerResponseCloudfunctionsV2beta>('eventTrigger', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTriggerResponseCloudfunctionsV2beta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    eventTrigger = registerOutput<EventTriggerResponseCloudfunctionsV2beta>(
+      'eventTrigger',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventTriggerResponseCloudfunctionsV2beta.fromMap,
+      ),
+    );
     functionId = registerOutput<String?>('functionId');
     kmsKeyName = registerOutput<String>('kmsKeyName');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
-    serviceConfig = registerOutput<ServiceConfigResponseCloudfunctionsV2beta>('serviceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceConfigResponseCloudfunctionsV2beta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceConfig = registerOutput<ServiceConfigResponseCloudfunctionsV2beta>(
+      'serviceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceConfigResponseCloudfunctionsV2beta.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
-    stateMessages = registerOutput<List<GoogleCloudFunctionsV2betaStateMessageResponse>>('stateMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudFunctionsV2betaStateMessageResponse>(guardedValue, (value) => GoogleCloudFunctionsV2betaStateMessageResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    stateMessages =
+        registerOutput<List<GoogleCloudFunctionsV2betaStateMessageResponse>>(
+          'stateMessages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudFunctionsV2betaStateMessageResponse.fromMap,
+            ),
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
     url = registerOutput<String>('url');
   }

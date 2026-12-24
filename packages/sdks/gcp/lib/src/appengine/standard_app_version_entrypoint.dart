@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StandardAppVersionEntrypoint {
+class const StandardAppVersionEntrypoint({
   /// The format should be a shell command that can be fed to bash -c.
-  final pulumi.Input<String> shell;
-
-  /// Creates a new [StandardAppVersionEntrypoint].
-  /// [shell] The format should be a shell command that can be fed to bash -c.
-  const StandardAppVersionEntrypoint({
-    required this.shell,
-  });
-
+  required final pulumi.Input<String> shell,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'shell': shell,
-    };
+    return <String, dynamic>{'shell': shell};
   }
 
-  factory StandardAppVersionEntrypoint.fromMap(Map<String, dynamic> map) {
-    return StandardAppVersionEntrypoint(
-      shell: pulumi.Input.fromValue(map['shell'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(shell: pulumi.decodeInput(map['shell'], pulumi.decodeString));
   }
 }

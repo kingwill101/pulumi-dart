@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Settings {
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<Map<String, String>> tags;
-
-  /// Creates a new [Settings].
-  /// [enabled] Required.
-  /// [tags] Required.
-  const Settings({
-    required this.enabled,
-    required this.tags,
-  });
-
+class const Settings({
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<Map<String, String>> tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -21,10 +13,10 @@ class Settings {
     };
   }
 
-  factory Settings.fromMap(Map<String, dynamic> map) {
-    return Settings(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      tags: pulumi.decodeInput(map['tags'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
     );
   }
 }

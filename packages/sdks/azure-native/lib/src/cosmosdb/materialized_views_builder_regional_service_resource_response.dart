@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource for a regional service location.
-class MaterializedViewsBuilderRegionalServiceResourceResponse {
+class const MaterializedViewsBuilderRegionalServiceResourceResponse({
   /// The location name.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The regional service name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Describes the status of a service.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [MaterializedViewsBuilderRegionalServiceResourceResponse].
-  /// [location] The location name.
-  /// [name] The regional service name.
-  /// [status] Describes the status of a service.
-  const MaterializedViewsBuilderRegionalServiceResourceResponse({
-    required this.location,
-    required this.name,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +21,11 @@ class MaterializedViewsBuilderRegionalServiceResourceResponse {
     };
   }
 
-  factory MaterializedViewsBuilderRegionalServiceResourceResponse.fromMap(Map<String, dynamic> map) {
-    return MaterializedViewsBuilderRegionalServiceResourceResponse(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

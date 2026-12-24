@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'network_interface_args.dart';
 import 'network_interface_dns_settings_response.dart';
@@ -512,62 +513,93 @@ import 'sub_resource_response.dart';
 class NetworkInterface extends pulumi.CustomResource {
   /// Auxiliary mode of Network Interface resource.
   late final pulumi.Output<String?> auxiliaryMode;
+
   /// Auxiliary sku of Network Interface resource.
   late final pulumi.Output<String?> auxiliarySku;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Whether default outbound connectivity for nic was configured or not.
   late final pulumi.Output<bool> defaultOutboundConnectivityEnabled;
+
   /// Indicates whether to disable tcp state tracking.
   late final pulumi.Output<bool?> disableTcpStateTracking;
+
   /// The DNS settings in network interface.
   late final pulumi.Output<NetworkInterfaceDnsSettingsResponse?> dnsSettings;
+
   /// A reference to the dscp configuration to which the network interface is linked.
   late final pulumi.Output<SubResourceResponse> dscpConfiguration;
+
   /// If the network interface is configured for accelerated networking. Not applicable to VM sizes which require accelerated networking.
   late final pulumi.Output<bool?> enableAcceleratedNetworking;
+
   /// Indicates whether IP forwarding is enabled on this network interface.
   late final pulumi.Output<bool?> enableIPForwarding;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The extended location of the network interface.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// A list of references to linked BareMetal resources.
   late final pulumi.Output<List<String>> hostedWorkloads;
+
   /// A list of IPConfigurations of the network interface.
-  late final pulumi.Output<List<NetworkInterfaceIPConfigurationResponse>?> ipConfigurations;
+  late final pulumi.Output<List<NetworkInterfaceIPConfigurationResponse>?>
+  ipConfigurations;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// The MAC address of the network interface.
   late final pulumi.Output<String> macAddress;
+
   /// Migration phase of Network Interface resource.
   late final pulumi.Output<String?> migrationPhase;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The reference to the NetworkSecurityGroup resource.
   late final pulumi.Output<NetworkSecurityGroupResponse?> networkSecurityGroup;
+
   /// Type of Network Interface resource.
   late final pulumi.Output<String?> nicType;
+
   /// Whether this is a primary network interface on a virtual machine.
   late final pulumi.Output<bool> primary;
+
   /// A reference to the private endpoint to which the network interface is linked.
   late final pulumi.Output<PrivateEndpointResponse> privateEndpoint;
+
   /// Privatelinkservice of the network interface resource.
   late final pulumi.Output<PrivateLinkServiceResponse?> privateLinkService;
+
   /// The provisioning state of the network interface resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the network interface resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A list of TapConfigurations of the network interface.
-  late final pulumi.Output<List<NetworkInterfaceTapConfigurationResponse>> tapConfigurations;
+  late final pulumi.Output<List<NetworkInterfaceTapConfigurationResponse>>
+  tapConfigurations;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The reference to a virtual machine.
   late final pulumi.Output<SubResourceResponse> virtualMachine;
+
   /// Whether the virtual machine this nic is attached to supports encryption.
   late final pulumi.Output<bool> vnetEncryptionSupported;
+
   /// WorkloadType of the NetworkInterface for BareMetal resources
   late final pulumi.Output<String?> workloadType;
 
@@ -580,39 +612,107 @@ class NetworkInterface extends pulumi.CustomResource {
     NetworkInterfaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NetworkInterface',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:NetworkInterface',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     auxiliaryMode = registerOutput<String?>('auxiliaryMode');
     auxiliarySku = registerOutput<String?>('auxiliarySku');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    defaultOutboundConnectivityEnabled = registerOutput<bool>('defaultOutboundConnectivityEnabled');
+    defaultOutboundConnectivityEnabled = registerOutput<bool>(
+      'defaultOutboundConnectivityEnabled',
+    );
     disableTcpStateTracking = registerOutput<bool?>('disableTcpStateTracking');
-    dnsSettings = registerOutput<NetworkInterfaceDnsSettingsResponse?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkInterfaceDnsSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dscpConfiguration = registerOutput<SubResourceResponse>('dscpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    enableAcceleratedNetworking = registerOutput<bool?>('enableAcceleratedNetworking');
+    dnsSettings = registerOutput<NetworkInterfaceDnsSettingsResponse?>(
+      'dnsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkInterfaceDnsSettingsResponse.fromMap,
+      ),
+    );
+    dscpConfiguration = registerOutput<SubResourceResponse>(
+      'dscpConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    enableAcceleratedNetworking = registerOutput<bool?>(
+      'enableAcceleratedNetworking',
+    );
     enableIPForwarding = registerOutput<bool?>('enableIPForwarding');
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hostedWorkloads = registerOutput<List<String>>('hostedWorkloads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipConfigurations = registerOutput<List<NetworkInterfaceIPConfigurationResponse>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceIPConfigurationResponse>(guardedValue, (value) => NetworkInterfaceIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    hostedWorkloads = registerOutput<List<String>>(
+      'hostedWorkloads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipConfigurations =
+        registerOutput<List<NetworkInterfaceIPConfigurationResponse>?>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInterfaceIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
     macAddress = registerOutput<String>('macAddress');
     migrationPhase = registerOutput<String?>('migrationPhase');
     this.name = registerOutput<String>('name');
-    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>('networkSecurityGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkSecurityGroupResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>(
+      'networkSecurityGroup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkSecurityGroupResponse.fromMap,
+      ),
+    );
     nicType = registerOutput<String?>('nicType');
     primary = registerOutput<bool>('primary');
-    privateEndpoint = registerOutput<PrivateEndpointResponse>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkService = registerOutput<PrivateLinkServiceResponse?>('privateLinkService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServiceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint = registerOutput<PrivateEndpointResponse>(
+      'privateEndpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateEndpointResponse.fromMap),
+    );
+    privateLinkService = registerOutput<PrivateLinkServiceResponse?>(
+      'privateLinkService',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateLinkServiceResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tapConfigurations = registerOutput<List<NetworkInterfaceTapConfigurationResponse>>('tapConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceTapConfigurationResponse>(guardedValue, (value) => NetworkInterfaceTapConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tapConfigurations =
+        registerOutput<List<NetworkInterfaceTapConfigurationResponse>>(
+          'tapConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInterfaceTapConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     type = registerOutput<String>('type');
-    virtualMachine = registerOutput<SubResourceResponse>('virtualMachine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualMachine = registerOutput<SubResourceResponse>(
+      'virtualMachine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     vnetEncryptionSupported = registerOutput<bool>('vnetEncryptionSupported');
     workloadType = registerOutput<String?>('workloadType');
   }
@@ -629,31 +729,99 @@ class NetworkInterface extends pulumi.CustomResource {
     auxiliaryMode = registerOutput<String?>('auxiliaryMode');
     auxiliarySku = registerOutput<String?>('auxiliarySku');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    defaultOutboundConnectivityEnabled = registerOutput<bool>('defaultOutboundConnectivityEnabled');
+    defaultOutboundConnectivityEnabled = registerOutput<bool>(
+      'defaultOutboundConnectivityEnabled',
+    );
     disableTcpStateTracking = registerOutput<bool?>('disableTcpStateTracking');
-    dnsSettings = registerOutput<NetworkInterfaceDnsSettingsResponse?>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkInterfaceDnsSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dscpConfiguration = registerOutput<SubResourceResponse>('dscpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    enableAcceleratedNetworking = registerOutput<bool?>('enableAcceleratedNetworking');
+    dnsSettings = registerOutput<NetworkInterfaceDnsSettingsResponse?>(
+      'dnsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkInterfaceDnsSettingsResponse.fromMap,
+      ),
+    );
+    dscpConfiguration = registerOutput<SubResourceResponse>(
+      'dscpConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    enableAcceleratedNetworking = registerOutput<bool?>(
+      'enableAcceleratedNetworking',
+    );
     enableIPForwarding = registerOutput<bool?>('enableIPForwarding');
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    hostedWorkloads = registerOutput<List<String>>('hostedWorkloads', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipConfigurations = registerOutput<List<NetworkInterfaceIPConfigurationResponse>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceIPConfigurationResponse>(guardedValue, (value) => NetworkInterfaceIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    hostedWorkloads = registerOutput<List<String>>(
+      'hostedWorkloads',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipConfigurations =
+        registerOutput<List<NetworkInterfaceIPConfigurationResponse>?>(
+          'ipConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInterfaceIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
     macAddress = registerOutput<String>('macAddress');
     migrationPhase = registerOutput<String?>('migrationPhase');
-    this.name = registerOutput<String>('name');
-    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>('networkSecurityGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkSecurityGroupResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkSecurityGroup = registerOutput<NetworkSecurityGroupResponse?>(
+      'networkSecurityGroup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkSecurityGroupResponse.fromMap,
+      ),
+    );
     nicType = registerOutput<String?>('nicType');
     primary = registerOutput<bool>('primary');
-    privateEndpoint = registerOutput<PrivateEndpointResponse>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkService = registerOutput<PrivateLinkServiceResponse?>('privateLinkService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PrivateLinkServiceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint = registerOutput<PrivateEndpointResponse>(
+      'privateEndpoint',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateEndpointResponse.fromMap),
+    );
+    privateLinkService = registerOutput<PrivateLinkServiceResponse?>(
+      'privateLinkService',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PrivateLinkServiceResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tapConfigurations = registerOutput<List<NetworkInterfaceTapConfigurationResponse>>('tapConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceTapConfigurationResponse>(guardedValue, (value) => NetworkInterfaceTapConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tapConfigurations =
+        registerOutput<List<NetworkInterfaceTapConfigurationResponse>>(
+          'tapConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkInterfaceTapConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     type = registerOutput<String>('type');
-    virtualMachine = registerOutput<SubResourceResponse>('virtualMachine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualMachine = registerOutput<SubResourceResponse>(
+      'virtualMachine',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
     vnetEncryptionSupported = registerOutput<bool>('vnetEncryptionSupported');
     workloadType = registerOutput<String?>('workloadType');
   }

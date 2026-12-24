@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Admins are owners of a Task, and have all permissions on a particular task identified by the task name. By default, Eventbus periodically scans all task metadata and syncs (adds) any new admins defined here to Zanzibar.
-class EnterpriseCrmEventbusProtoTaskMetadataAdmin {
-  final pulumi.Input<String?>? googleGroupEmail;
-  final pulumi.Input<String?>? userEmail;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoTaskMetadataAdmin].
-  /// [googleGroupEmail] Optional.
-  /// [userEmail] Optional.
-  const EnterpriseCrmEventbusProtoTaskMetadataAdmin({
-    this.googleGroupEmail,
-    this.userEmail,
-  });
-
+class const EnterpriseCrmEventbusProtoTaskMetadataAdmin({
+  final pulumi.Input<String?>? googleGroupEmail,
+  final pulumi.Input<String?>? userEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'googleGroupEmail': ?googleGroupEmail,
@@ -22,10 +14,16 @@ class EnterpriseCrmEventbusProtoTaskMetadataAdmin {
     };
   }
 
-  factory EnterpriseCrmEventbusProtoTaskMetadataAdmin.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoTaskMetadataAdmin(
-      googleGroupEmail: (() { final guardedValue = map['googleGroupEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userEmail: (() { final guardedValue = map['userEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      googleGroupEmail: pulumi.decodeOptionalInput(
+        map['googleGroupEmail'],
+        pulumi.decodeString,
+      ),
+      userEmail: pulumi.decodeOptionalInput(
+        map['userEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

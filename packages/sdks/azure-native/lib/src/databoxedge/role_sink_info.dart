@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Compute role against which events will be raised.
-class RoleSinkInfo {
+class const RoleSinkInfo({
   /// Compute role ID.
-  final pulumi.Input<String> roleId;
-
-  /// Creates a new [RoleSinkInfo].
-  /// [roleId] Compute role ID.
-  const RoleSinkInfo({
-    required this.roleId,
-  });
-
+  required final pulumi.Input<String> roleId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'roleId': roleId,
-    };
+    return <String, dynamic>{'roleId': roleId};
   }
 
-  factory RoleSinkInfo.fromMap(Map<String, dynamic> map) {
-    return RoleSinkInfo(
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString));
   }
 }

@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getEmailIdentity.
-class GetEmailIdentityResult {
+class const GetEmailIdentityResult({
   /// ARN of the email identity.
-  final String? arn;
-  final String? email;
+  final String? arn,
+  final String? email,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
-
-  /// Creates a new [GetEmailIdentityResult].
-  /// [arn] ARN of the email identity.
-  /// [email] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  const GetEmailIdentityResult({
-    this.arn,
-    this.email,
-    this.id,
-    this.region,
-  });
-
+  final String? id,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -31,12 +21,12 @@ class GetEmailIdentityResult {
     };
   }
 
-  factory GetEmailIdentityResult.fromMap(Map<String, dynamic> map) {
-    return GetEmailIdentityResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      email: pulumi.decodeOptional(map['email'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

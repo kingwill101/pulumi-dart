@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_domain_acl_args.dart';
 import 'zero_trust_cws_domain_acl_entry.dart';
 import 'zero_trust_cws_domain_acl_state.dart';
@@ -167,11 +168,14 @@ class ZeroTrustCwsDomainAcl extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Default action when no entry matches
   /// Available values: "ALLOW", "BLOCK".
   late final pulumi.Output<String> defaultAction;
+
   /// Domain entries for this ACL. Each domain must appear at most once.
   late final pulumi.Output<List<ZeroTrustCwsDomainAclEntry>> entries;
+
   /// Name of the domain ACL
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> updatedAt;
@@ -185,15 +189,22 @@ class ZeroTrustCwsDomainAcl extends pulumi.CustomResource {
     ZeroTrustCwsDomainAclArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsDomainAcl:ZeroTrustCwsDomainAcl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsDomainAcl:ZeroTrustCwsDomainAcl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     defaultAction = registerOutput<String>('defaultAction');
-    entries = registerOutput<List<ZeroTrustCwsDomainAclEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCwsDomainAclEntry>(guardedValue, (value) => ZeroTrustCwsDomainAclEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<ZeroTrustCwsDomainAclEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCwsDomainAclEntry.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -217,15 +228,22 @@ class ZeroTrustCwsDomainAcl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsDomainAcl:ZeroTrustCwsDomainAcl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsDomainAcl:ZeroTrustCwsDomainAcl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     defaultAction = registerOutput<String>('defaultAction');
-    entries = registerOutput<List<ZeroTrustCwsDomainAclEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCwsDomainAclEntry>(guardedValue, (value) => ZeroTrustCwsDomainAclEntry.fromMap((value as Map).cast<String, dynamic>())); });
+    entries = registerOutput<List<ZeroTrustCwsDomainAclEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCwsDomainAclEntry.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -242,8 +260,15 @@ class ZeroTrustCwsDomainAcl extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     defaultAction = registerOutput<String>('defaultAction');
-    entries = registerOutput<List<ZeroTrustCwsDomainAclEntry>>('entries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCwsDomainAclEntry>(guardedValue, (value) => ZeroTrustCwsDomainAclEntry.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    entries = registerOutput<List<ZeroTrustCwsDomainAclEntry>>(
+      'entries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCwsDomainAclEntry.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

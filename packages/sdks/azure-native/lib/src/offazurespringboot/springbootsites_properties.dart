@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The springbootsites resource definition.
-class SpringbootsitesProperties {
+class const SpringbootsitesProperties({
   /// The master site ID from Azure Migrate.
-  final pulumi.Input<String?>? masterSiteId;
+  final pulumi.Input<String?>? masterSiteId,
+
   /// The migrate project ID from Azure Migrate.
-  final pulumi.Input<String?>? migrateProjectId;
+  final pulumi.Input<String?>? migrateProjectId,
+
   /// The resource provisioning state.
-  final pulumi.Input<dynamic>? provisioningState;
-
-  /// Creates a new [SpringbootsitesProperties].
-  /// [masterSiteId] The master site ID from Azure Migrate.
-  /// [migrateProjectId] The migrate project ID from Azure Migrate.
-  /// [provisioningState] The resource provisioning state.
-  const SpringbootsitesProperties({
-    this.masterSiteId,
-    this.migrateProjectId,
-    this.provisioningState,
-  });
-
+  final pulumi.Input<dynamic>? provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'masterSiteId': ?masterSiteId,
@@ -29,11 +21,20 @@ class SpringbootsitesProperties {
     };
   }
 
-  factory SpringbootsitesProperties.fromMap(Map<String, dynamic> map) {
-    return SpringbootsitesProperties(
-      masterSiteId: (() { final guardedValue = map['masterSiteId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      migrateProjectId: (() { final guardedValue = map['migrateProjectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      masterSiteId: pulumi.decodeOptionalInput(
+        map['masterSiteId'],
+        pulumi.decodeString,
+      ),
+      migrateProjectId: pulumi.decodeOptionalInput(
+        map['migrateProjectId'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        (value) => value,
+      ),
     );
   }
 }

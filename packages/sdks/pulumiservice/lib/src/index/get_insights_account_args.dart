@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInsightsAccount.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_insights_account_args_doc}
-class GetInsightsAccountArgs {
-  final pulumi.Input<String> accountName;
-  final pulumi.Input<String> organizationName;
-
-  /// Creates a new [GetInsightsAccountArgs].
-  /// [accountName] Required.
-  /// [organizationName] Required.
-  const GetInsightsAccountArgs({
-    required this.accountName,
-    required this.organizationName,
-  });
-
+class const GetInsightsAccountArgs({
+  required final pulumi.Input<String> accountName,
+  required final pulumi.Input<String> organizationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -25,10 +17,13 @@ class GetInsightsAccountArgs {
     };
   }
 
-  factory GetInsightsAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetInsightsAccountArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      organizationName: pulumi.Input.fromValue(map['organizationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      organizationName: pulumi.decodeInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

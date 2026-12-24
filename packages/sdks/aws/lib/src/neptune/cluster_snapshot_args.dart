@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ClusterSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_neptune_cluster_snapshot_cluster_snapshot_args_doc}
-class ClusterSnapshotArgs {
+class const ClusterSnapshotArgs({
   /// DB Cluster Identifier from which to take the snapshot.
-  final pulumi.Input<String> dbClusterIdentifier;
+  required final pulumi.Input<String> dbClusterIdentifier,
+
   /// Identifier for the snapshot.
-  final pulumi.Input<String> dbClusterSnapshotIdentifier;
+  required final pulumi.Input<String> dbClusterSnapshotIdentifier,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ClusterSnapshotArgs].
-  /// [dbClusterIdentifier] DB Cluster Identifier from which to take the snapshot.
-  /// [dbClusterSnapshotIdentifier] Identifier for the snapshot.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ClusterSnapshotArgs({
-    required this.dbClusterIdentifier,
-    required this.dbClusterSnapshotIdentifier,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbClusterIdentifier': dbClusterIdentifier,
@@ -32,11 +24,17 @@ class ClusterSnapshotArgs {
     };
   }
 
-  factory ClusterSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterSnapshotArgs(
-      dbClusterIdentifier: pulumi.Input.fromValue(map['dbClusterIdentifier'] as String),
-      dbClusterSnapshotIdentifier: pulumi.Input.fromValue(map['dbClusterSnapshotIdentifier'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbClusterIdentifier: pulumi.decodeInput(
+        map['dbClusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      dbClusterSnapshotIdentifier: pulumi.decodeInput(
+        map['dbClusterSnapshotIdentifier'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

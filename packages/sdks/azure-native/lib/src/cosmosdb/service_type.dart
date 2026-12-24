@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServiceType for the service.
-enum ServiceType implements pulumi.PulumiEnum<String> {
+enum ServiceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSqlDedicatedGateway("SqlDedicatedGateway"),
   valueDataTransfer("DataTransfer"),
   valueGraphAPICompute("GraphAPICompute"),
   valueMaterializedViewsBuilder("MaterializedViewsBuilder");
 
-  const ServiceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceType fromValue(String value) {
-    for (final item in ServiceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceType value: $value');
-  }
+  static ServiceType fromValue(String value) => switch (value) {
+    "SqlDedicatedGateway" => .valueSqlDedicatedGateway,
+    "DataTransfer" => .valueDataTransfer,
+    "GraphAPICompute" => .valueGraphAPICompute,
+    "MaterializedViewsBuilder" => .valueMaterializedViewsBuilder,
+    _ => throw ArgumentError('Unknown ServiceType value: $value'),
+  };
 }

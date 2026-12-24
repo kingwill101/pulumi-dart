@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseInstancesInstanceDnsName {
-  final pulumi.Input<String> connectionType;
-  final pulumi.Input<String> dnsScope;
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetDatabaseInstancesInstanceDnsName].
-  /// [connectionType] Required.
-  /// [dnsScope] Required.
-  /// [name] Required.
-  const GetDatabaseInstancesInstanceDnsName({
-    required this.connectionType,
-    required this.dnsScope,
-    required this.name,
-  });
-
+class const GetDatabaseInstancesInstanceDnsName({
+  required final pulumi.Input<String> connectionType,
+  required final pulumi.Input<String> dnsScope,
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionType': connectionType,
@@ -25,11 +15,14 @@ class GetDatabaseInstancesInstanceDnsName {
     };
   }
 
-  factory GetDatabaseInstancesInstanceDnsName.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstancesInstanceDnsName(
-      connectionType: pulumi.Input.fromValue(map['connectionType'] as String),
-      dnsScope: pulumi.Input.fromValue(map['dnsScope'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionType: pulumi.decodeInput(
+        map['connectionType'],
+        pulumi.decodeString,
+      ),
+      dnsScope: pulumi.decodeInput(map['dnsScope'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

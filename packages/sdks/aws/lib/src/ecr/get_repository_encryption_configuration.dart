@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRepositoryEncryptionConfiguration {
+class const GetRepositoryEncryptionConfiguration({
   /// Encryption type to use for the repository, either `AES256` or `KMS`.
-  final pulumi.Input<String> encryptionType;
+  required final pulumi.Input<String> encryptionType,
+
   /// If `encryptionType` is `KMS`, the ARN of the KMS key used.
-  final pulumi.Input<String> kmsKey;
-
-  /// Creates a new [GetRepositoryEncryptionConfiguration].
-  /// [encryptionType] Encryption type to use for the repository, either `AES256` or `KMS`.
-  /// [kmsKey] If `encryptionType` is `KMS`, the ARN of the KMS key used.
-  const GetRepositoryEncryptionConfiguration({
-    required this.encryptionType,
-    required this.kmsKey,
-  });
-
+  required final pulumi.Input<String> kmsKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionType': encryptionType,
@@ -23,10 +16,13 @@ class GetRepositoryEncryptionConfiguration {
     };
   }
 
-  factory GetRepositoryEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryEncryptionConfiguration(
-      encryptionType: pulumi.Input.fromValue(map['encryptionType'] as String),
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionType: pulumi.decodeInput(
+        map['encryptionType'],
+        pulumi.decodeString,
+      ),
+      kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString),
     );
   }
 }

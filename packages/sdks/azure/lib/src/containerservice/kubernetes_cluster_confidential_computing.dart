@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterConfidentialComputing {
+class const KubernetesClusterConfidentialComputing({
   /// Should the SGX quote helper be enabled?
-  final pulumi.Input<bool> sgxQuoteHelperEnabled;
-
-  /// Creates a new [KubernetesClusterConfidentialComputing].
-  /// [sgxQuoteHelperEnabled] Should the SGX quote helper be enabled?
-  const KubernetesClusterConfidentialComputing({
-    required this.sgxQuoteHelperEnabled,
-  });
-
+  required final pulumi.Input<bool> sgxQuoteHelperEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sgxQuoteHelperEnabled': sgxQuoteHelperEnabled,
-    };
+    return <String, dynamic>{'sgxQuoteHelperEnabled': sgxQuoteHelperEnabled};
   }
 
-  factory KubernetesClusterConfidentialComputing.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterConfidentialComputing(
-      sgxQuoteHelperEnabled: pulumi.Input.fromValue(map['sgxQuoteHelperEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sgxQuoteHelperEnabled: pulumi.decodeInput(
+        map['sgxQuoteHelperEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

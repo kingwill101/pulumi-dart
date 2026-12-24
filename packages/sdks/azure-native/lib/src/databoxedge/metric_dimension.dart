@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The metric dimension
-class MetricDimension {
+class const MetricDimension({
   /// The dimension value.
-  final pulumi.Input<String> sourceName;
+  required final pulumi.Input<String> sourceName,
+
   /// The dimension type.
-  final pulumi.Input<String> sourceType;
-
-  /// Creates a new [MetricDimension].
-  /// [sourceName] The dimension value.
-  /// [sourceType] The dimension type.
-  const MetricDimension({
-    required this.sourceName,
-    required this.sourceType,
-  });
-
+  required final pulumi.Input<String> sourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceName': sourceName,
@@ -24,10 +17,10 @@ class MetricDimension {
     };
   }
 
-  factory MetricDimension.fromMap(Map<String, dynamic> map) {
-    return MetricDimension(
-      sourceName: pulumi.Input.fromValue(map['sourceName'] as String),
-      sourceType: pulumi.Input.fromValue(map['sourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceName: pulumi.decodeInput(map['sourceName'], pulumi.decodeString),
+      sourceType: pulumi.decodeInput(map['sourceType'], pulumi.decodeString),
     );
   }
 }

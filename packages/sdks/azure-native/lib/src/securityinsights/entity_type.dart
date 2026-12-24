@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the query's source entity
-enum EntityType implements pulumi.PulumiEnum<String> {
+enum EntityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAccount("Account"),
   valueHost("Host"),
   valueFile("File"),
@@ -25,16 +26,29 @@ enum EntityType implements pulumi.PulumiEnum<String> {
   valueSubmissionMail("SubmissionMail"),
   valueNic("Nic");
 
-  const EntityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EntityType fromValue(String value) {
-    for (final item in EntityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EntityType value: $value');
-  }
+  static EntityType fromValue(String value) => switch (value) {
+    "Account" => .valueAccount,
+    "Host" => .valueHost,
+    "File" => .valueFile,
+    "AzureResource" => .valueAzureResource,
+    "CloudApplication" => .valueCloudApplication,
+    "DNS" => .valueDNS,
+    "FileHash" => .valueFileHash,
+    "IP" => .valueIP,
+    "Malware" => .valueMalware,
+    "Process" => .valueProcess,
+    "RegistryKey" => .valueRegistryKey,
+    "RegistryValue" => .valueRegistryValue,
+    "SecurityGroup" => .valueSecurityGroup,
+    "URL" => .valueURL,
+    "IoTDevice" => .valueIoTDevice,
+    "SecurityAlert" => .valueSecurityAlert,
+    "HuntingBookmark" => .valueHuntingBookmark,
+    "MailCluster" => .valueMailCluster,
+    "MailMessage" => .valueMailMessage,
+    "Mailbox" => .valueMailbox,
+    "SubmissionMail" => .valueSubmissionMail,
+    "Nic" => .valueNic,
+    _ => throw ArgumentError('Unknown EntityType value: $value'),
+  };
 }

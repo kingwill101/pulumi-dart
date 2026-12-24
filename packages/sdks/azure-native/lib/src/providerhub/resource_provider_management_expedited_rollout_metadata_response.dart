@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for expedited rollout.
-class ResourceProviderManagementExpeditedRolloutMetadataResponse {
+class const ResourceProviderManagementExpeditedRolloutMetadataResponse({
   /// Expedited rollout enabled?
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Expedited rollout intent.
-  final pulumi.Input<String?>? expeditedRolloutIntent;
-
-  /// Creates a new [ResourceProviderManagementExpeditedRolloutMetadataResponse].
-  /// [enabled] Expedited rollout enabled?
-  /// [expeditedRolloutIntent] Expedited rollout intent.
-  const ResourceProviderManagementExpeditedRolloutMetadataResponse({
-    this.enabled,
-    this.expeditedRolloutIntent,
-  });
-
+  final pulumi.Input<String?>? expeditedRolloutIntent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -24,10 +17,13 @@ class ResourceProviderManagementExpeditedRolloutMetadataResponse {
     };
   }
 
-  factory ResourceProviderManagementExpeditedRolloutMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderManagementExpeditedRolloutMetadataResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      expeditedRolloutIntent: (() { final guardedValue = map['expeditedRolloutIntent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      expeditedRolloutIntent: pulumi.decodeOptionalInput(
+        map['expeditedRolloutIntent'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesMachineLearning {
-  final pulumi.Input<bool?>? purgeSoftDeletedWorkspaceOnDestroy;
-
-  /// Creates a new [FeaturesMachineLearning].
-  /// [purgeSoftDeletedWorkspaceOnDestroy] Optional.
-  const FeaturesMachineLearning({
-    this.purgeSoftDeletedWorkspaceOnDestroy,
-  });
-
+class const FeaturesMachineLearning({
+  final pulumi.Input<bool?>? purgeSoftDeletedWorkspaceOnDestroy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'purgeSoftDeletedWorkspaceOnDestroy': ?purgeSoftDeletedWorkspaceOnDestroy,
     };
   }
 
-  factory FeaturesMachineLearning.fromMap(Map<String, dynamic> map) {
-    return FeaturesMachineLearning(
-      purgeSoftDeletedWorkspaceOnDestroy: (() { final guardedValue = map['purgeSoftDeletedWorkspaceOnDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      purgeSoftDeletedWorkspaceOnDestroy: pulumi.decodeOptionalInput(
+        map['purgeSoftDeletedWorkspaceOnDestroy'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

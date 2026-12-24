@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingAccount.
 /// {@endtemplate}
 /// {@macro pulumi_cloudbilling_v1_get_billing_account_args_doc}
-class GetBillingAccountArgs {
-  final pulumi.Input<String> billingAccountId;
-
-  /// Creates a new [GetBillingAccountArgs].
-  /// [billingAccountId] Required.
-  const GetBillingAccountArgs({
-    required this.billingAccountId,
-  });
-
+class const GetBillingAccountArgs({
+  required final pulumi.Input<String> billingAccountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'billingAccountId': billingAccountId,
-    };
+    return <String, dynamic>{'billingAccountId': billingAccountId};
   }
 
-  factory GetBillingAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingAccountArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

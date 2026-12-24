@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listWorkflowAccessKeySecretKeys.
 /// {@endtemplate}
 /// {@macro pulumi_logic_list_workflow_access_key_secret_keys_args_doc}
-class ListWorkflowAccessKeySecretKeysArgs {
+class const ListWorkflowAccessKeySecretKeysArgs({
   /// The workflow access key name.
-  final pulumi.Input<String> accessKeyName;
+  required final pulumi.Input<String> accessKeyName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The workflow name.
-  final pulumi.Input<String> workflowName;
-
-  /// Creates a new [ListWorkflowAccessKeySecretKeysArgs].
-  /// [accessKeyName] The workflow access key name.
-  /// [resourceGroupName] The resource group name.
-  /// [workflowName] The workflow name.
-  const ListWorkflowAccessKeySecretKeysArgs({
-    required this.accessKeyName,
-    required this.resourceGroupName,
-    required this.workflowName,
-  });
-
+  required final pulumi.Input<String> workflowName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyName': accessKeyName,
@@ -32,11 +24,20 @@ class ListWorkflowAccessKeySecretKeysArgs {
     };
   }
 
-  factory ListWorkflowAccessKeySecretKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListWorkflowAccessKeySecretKeysArgs(
-      accessKeyName: pulumi.Input.fromValue(map['accessKeyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workflowName: pulumi.Input.fromValue(map['workflowName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKeyName: pulumi.decodeInput(
+        map['accessKeyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workflowName: pulumi.decodeInput(
+        map['workflowName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

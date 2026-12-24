@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_business_process_development_artifact_args.dart';
 import 'get_application_business_process_development_artifact_result.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// The get business process development artifact action.
@@ -48,7 +51,8 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
 /// Uses Azure REST API version 2023-11-14-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_integrationspaces_get_application_business_process_development_artifact_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetApplicationBusinessProcessDevelopmentArtifactResult> getApplicationBusinessProcessDevelopmentArtifact(
+Future<GetApplicationBusinessProcessDevelopmentArtifactResult>
+getApplicationBusinessProcessDevelopmentArtifact(
   GetApplicationBusinessProcessDevelopmentArtifactArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -61,15 +65,18 @@ Future<GetApplicationBusinessProcessDevelopmentArtifactResult> getApplicationBus
   return GetApplicationBusinessProcessDevelopmentArtifactResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationBusinessProcessDevelopmentArtifactResult> getApplicationBusinessProcessDevelopmentArtifactOutput(
+pulumi.Output<GetApplicationBusinessProcessDevelopmentArtifactResult>
+getApplicationBusinessProcessDevelopmentArtifactOutput(
   GetApplicationBusinessProcessDevelopmentArtifactArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:getApplicationBusinessProcessDevelopmentArtifact',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationBusinessProcessDevelopmentArtifactResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:getApplicationBusinessProcessDevelopmentArtifact',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationBusinessProcessDevelopmentArtifactResult.fromMap);
 }
 
 /// Get a ApplicationResource
@@ -94,11 +101,13 @@ pulumi.Output<GetApplicationResourceResult> getApplicationResourceOutput(
   GetApplicationResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:getApplicationResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:getApplicationResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResourceResult.fromMap);
 }
 
 /// Get a BusinessProcess
@@ -123,11 +132,13 @@ pulumi.Output<GetBusinessProcessResult> getBusinessProcessOutput(
   GetBusinessProcessArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:getBusinessProcess',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBusinessProcessResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:getBusinessProcess',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBusinessProcessResult.fromMap);
 }
 
 /// Get a InfrastructureResource
@@ -152,11 +163,13 @@ pulumi.Output<GetInfrastructureResourceResult> getInfrastructureResourceOutput(
   GetInfrastructureResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:getInfrastructureResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInfrastructureResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:getInfrastructureResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInfrastructureResourceResult.fromMap);
 }
 
 /// Get a Space
@@ -181,11 +194,13 @@ pulumi.Output<GetSpaceResult> getSpaceOutput(
   GetSpaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:getSpace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:getSpace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpaceResult.fromMap);
 }
 
 /// The list business process development artifacts action.
@@ -193,7 +208,8 @@ pulumi.Output<GetSpaceResult> getSpaceOutput(
 /// Uses Azure REST API version 2023-11-14-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_integrationspaces_list_application_business_process_development_artifacts_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListApplicationBusinessProcessDevelopmentArtifactsResult> listApplicationBusinessProcessDevelopmentArtifacts(
+Future<ListApplicationBusinessProcessDevelopmentArtifactsResult>
+listApplicationBusinessProcessDevelopmentArtifacts(
   ListApplicationBusinessProcessDevelopmentArtifactsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -203,16 +219,21 @@ Future<ListApplicationBusinessProcessDevelopmentArtifactsResult> listApplication
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListApplicationBusinessProcessDevelopmentArtifactsResult.fromMap(result);
+  return ListApplicationBusinessProcessDevelopmentArtifactsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListApplicationBusinessProcessDevelopmentArtifactsResult> listApplicationBusinessProcessDevelopmentArtifactsOutput(
+pulumi.Output<ListApplicationBusinessProcessDevelopmentArtifactsResult>
+listApplicationBusinessProcessDevelopmentArtifactsOutput(
   ListApplicationBusinessProcessDevelopmentArtifactsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:integrationspaces:listApplicationBusinessProcessDevelopmentArtifacts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApplicationBusinessProcessDevelopmentArtifactsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:integrationspaces:listApplicationBusinessProcessDevelopmentArtifacts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApplicationBusinessProcessDevelopmentArtifactsResult.fromMap);
 }

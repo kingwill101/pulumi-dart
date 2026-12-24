@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_issuer_admin.dart';
 import 'certificate_issuer_args.dart';
 import 'certificate_issuer_state.dart';
@@ -284,16 +285,22 @@ import 'certificate_issuer_state.dart';
 class CertificateIssuer extends pulumi.CustomResource {
   /// The account number with the third-party Certificate Issuer.
   late final pulumi.Output<String?> accountId;
+
   /// One or more `admin` blocks as defined below.
   late final pulumi.Output<List<CertificateIssuerAdmin>?> admins;
+
   /// The ID of the Key Vault in which to create the Certificate Issuer. Changing this forces a new resource to be created.
   late final pulumi.Output<String> keyVaultId;
+
   /// The name which should be used for this Key Vault Certificate Issuer. Changing this forces a new Key Vault Certificate Issuer to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the organization as provided to the issuer.
   late final pulumi.Output<String?> orgId;
+
   /// The password associated with the account and organization ID at the third-party Certificate Issuer. If not specified, will not overwrite any previous value.
   late final pulumi.Output<String?> password;
+
   /// The name of the third-party Certificate Issuer. Possible values are: `DigiCert`, `GlobalSign`, `OneCertV2-PrivateCA`, `OneCertV2-PublicCA` and `SslAdminV2`.
   late final pulumi.Output<String> providerName;
 
@@ -306,14 +313,21 @@ class CertificateIssuer extends pulumi.CustomResource {
     CertificateIssuerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/certificateIssuer:CertificateIssuer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:keyvault/certificateIssuer:CertificateIssuer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     accountId = registerOutput<String?>('accountId');
-    admins = registerOutput<List<CertificateIssuerAdmin>?>('admins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateIssuerAdmin>(guardedValue, (value) => CertificateIssuerAdmin.fromMap((value as Map).cast<String, dynamic>())); });
+    admins = registerOutput<List<CertificateIssuerAdmin>?>(
+      'admins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateIssuerAdmin.fromMap),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String?>('orgId');
@@ -340,13 +354,20 @@ class CertificateIssuer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:keyvault/certificateIssuer:CertificateIssuer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:keyvault/certificateIssuer:CertificateIssuer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    admins = registerOutput<List<CertificateIssuerAdmin>?>('admins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateIssuerAdmin>(guardedValue, (value) => CertificateIssuerAdmin.fromMap((value as Map).cast<String, dynamic>())); });
+    admins = registerOutput<List<CertificateIssuerAdmin>?>(
+      'admins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateIssuerAdmin.fromMap),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String?>('orgId');
@@ -361,13 +382,20 @@ class CertificateIssuer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
-    admins = registerOutput<List<CertificateIssuerAdmin>?>('admins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CertificateIssuerAdmin>(guardedValue, (value) => CertificateIssuerAdmin.fromMap((value as Map).cast<String, dynamic>())); });
+    admins = registerOutput<List<CertificateIssuerAdmin>?>(
+      'admins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CertificateIssuerAdmin.fromMap),
+      ),
+    );
     keyVaultId = registerOutput<String>('keyVaultId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String?>('orgId');
     password = registerOutput<String?>('password', isSecret: true);
     providerName = registerOutput<String>('providerName');

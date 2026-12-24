@@ -1,34 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'example_message_chunk.dart';
 
-class ExampleMessage {
+class const ExampleMessage({
   /// Content of the message as a series of chunks.
   /// Structure is documented below.
-  final pulumi.Input<List<ExampleMessageChunk>?>? chunks;
+  final pulumi.Input<List<ExampleMessageChunk>?>? chunks,
+
   /// The role within the conversation, e.g., user, agent.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [ExampleMessage].
-  /// [chunks] Content of the message as a series of chunks.
-  /// [role] The role within the conversation, e.g., user, agent.
-  const ExampleMessage({
-    this.chunks,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'chunks': ?pulumi.Input.mapOptionalInputValue<List<ExampleMessageChunk>, List<Map<String, dynamic>>>(chunks, (value) => pulumi.Input.encodeList<ExampleMessageChunk, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'chunks':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ExampleMessageChunk>,
+            List<Map<String, dynamic>>
+          >(
+            chunks,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ExampleMessageChunk,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'role': ?role,
     };
   }
 
-  factory ExampleMessage.fromMap(Map<String, dynamic> map) {
-    return ExampleMessage(
-      chunks: (() { final guardedValue = map['chunks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ExampleMessageChunk>(guardedValue, (value) => ExampleMessageChunk.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chunks: pulumi.decodeOptionalInput(
+        map['chunks'],
+        (value) => pulumi.decodeObjectList(value, ExampleMessageChunk.fromMap),
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

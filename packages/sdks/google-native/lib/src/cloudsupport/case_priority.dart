@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The priority of this case.
-enum CasePriority implements pulumi.PulumiEnum<String> {
+enum CasePriority(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   priorityUnspecified("PRIORITY_UNSPECIFIED"),
   p0("P0"),
   p1("P1"),
@@ -9,16 +10,13 @@ enum CasePriority implements pulumi.PulumiEnum<String> {
   p3("P3"),
   p4("P4");
 
-  const CasePriority(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CasePriority fromValue(String value) {
-    for (final item in CasePriority.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CasePriority value: $value');
-  }
+  static CasePriority fromValue(String value) => switch (value) {
+    "PRIORITY_UNSPECIFIED" => .priorityUnspecified,
+    "P0" => .p0,
+    "P1" => .p1,
+    "P2" => .p2,
+    "P3" => .p3,
+    "P4" => .p4,
+    _ => throw ArgumentError('Unknown CasePriority value: $value'),
+  };
 }

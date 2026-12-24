@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'core_network_connector_args.dart';
 import 'core_network_connector_configuration.dart';
 import 'core_network_connector_state.dart';
@@ -496,18 +497,24 @@ import 'core_network_connector_timeouts.dart';
 class CoreNetworkConnector extends pulumi.CustomResource {
   /// ARN of the network connector.
   late final pulumi.Output<String> arn;
+
   /// Network configuration of the connector. See `configuration` Block below.
   late final pulumi.Output<CoreNetworkConnectorConfiguration> configuration;
+
   /// Number of the connector's latest version. Each configuration change creates a new immutable version.
   late final pulumi.Output<int> latestVersion;
+
   /// Version-qualified ARN of the connector's latest version. Use it for `service_config.egress_network_connector_arn` on an `aws.lambdaweb.FunctionRevision` resource.
   late final pulumi.Output<String> latestVersionArn;
+
   /// Name of the network connector, unique within the account and Region. Changing this forces a new resource.
   late final pulumi.Output<String> name;
+
   /// ARN of the IAM role that the network connector service assumes to manage elastic network interfaces in your VPC.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> operatorRole;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<CoreNetworkConnectorTimeouts?> timeouts;
@@ -521,19 +528,31 @@ class CoreNetworkConnector extends pulumi.CustomResource {
     CoreNetworkConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/coreNetworkConnector:CoreNetworkConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lambda/coreNetworkConnector:CoreNetworkConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<CoreNetworkConnectorConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CoreNetworkConnectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<CoreNetworkConnectorConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CoreNetworkConnectorConfiguration.fromMap,
+      ),
+    );
     latestVersion = registerOutput<int>('latestVersion');
     latestVersionArn = registerOutput<String>('latestVersionArn');
     this.name = registerOutput<String>('name');
     operatorRole = registerOutput<String>('operatorRole');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<CoreNetworkConnectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CoreNetworkConnectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CoreNetworkConnectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CoreNetworkConnectorTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [CoreNetworkConnector] resource's state with the given [name] and [id].
@@ -555,19 +574,31 @@ class CoreNetworkConnector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lambda/coreNetworkConnector:CoreNetworkConnector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lambda/coreNetworkConnector:CoreNetworkConnector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<CoreNetworkConnectorConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CoreNetworkConnectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<CoreNetworkConnectorConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CoreNetworkConnectorConfiguration.fromMap,
+      ),
+    );
     latestVersion = registerOutput<int>('latestVersion');
     latestVersionArn = registerOutput<String>('latestVersionArn');
     this.name = registerOutput<String>('name');
     operatorRole = registerOutput<String>('operatorRole');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<CoreNetworkConnectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CoreNetworkConnectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CoreNetworkConnectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CoreNetworkConnectorTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CoreNetworkConnector] resource.
@@ -580,12 +611,24 @@ class CoreNetworkConnector extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    configuration = registerOutput<CoreNetworkConnectorConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CoreNetworkConnectorConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configuration = registerOutput<CoreNetworkConnectorConfiguration>(
+      'configuration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CoreNetworkConnectorConfiguration.fromMap,
+      ),
+    );
     latestVersion = registerOutput<int>('latestVersion');
     latestVersionArn = registerOutput<String>('latestVersionArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     operatorRole = registerOutput<String>('operatorRole');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<CoreNetworkConnectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CoreNetworkConnectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CoreNetworkConnectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CoreNetworkConnectorTimeouts.fromMap,
+      ),
+    );
   }
 }

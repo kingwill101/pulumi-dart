@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The operator to use for the node resources specified in the `values` parameter.
-enum SchedulingNodeAffinityOperator implements pulumi.PulumiEnum<String> {
+enum SchedulingNodeAffinityOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   operatorUnspecified("OPERATOR_UNSPECIFIED"),
   in_("IN"),
   notIn("NOT_IN");
 
-  const SchedulingNodeAffinityOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SchedulingNodeAffinityOperator fromValue(String value) {
-    for (final item in SchedulingNodeAffinityOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SchedulingNodeAffinityOperator value: $value');
-  }
+  static SchedulingNodeAffinityOperator fromValue(String value) =>
+      switch (value) {
+        "OPERATOR_UNSPECIFIED" => .operatorUnspecified,
+        "IN" => .in_,
+        "NOT_IN" => .notIn,
+        _ => throw ArgumentError(
+          'Unknown SchedulingNodeAffinityOperator value: $value',
+        ),
+      };
 }

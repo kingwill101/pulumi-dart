@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lb_stickiness_policy_args.dart';
 import 'lb_stickiness_policy_state.dart';
 
@@ -202,12 +203,15 @@ import 'lb_stickiness_policy_state.dart';
 class LbStickinessPolicy extends pulumi.CustomResource {
   /// Cookie duration in seconds. This determines the length of the session stickiness.
   late final pulumi.Output<int> cookieDuration;
+
   /// Whether to enable session stickiness for the load balancer.
   late final pulumi.Output<bool> enabled;
+
   /// Name of the load balancer to which you want to enable session stickiness.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> lbName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -220,11 +224,11 @@ class LbStickinessPolicy extends pulumi.CustomResource {
     LbStickinessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lightsail/lbStickinessPolicy:LbStickinessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lightsail/lbStickinessPolicy:LbStickinessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cookieDuration = registerOutput<int>('cookieDuration');
     enabled = registerOutput<bool>('enabled');
     lbName = registerOutput<String>('lbName');
@@ -250,11 +254,11 @@ class LbStickinessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lightsail/lbStickinessPolicy:LbStickinessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lightsail/lbStickinessPolicy:LbStickinessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cookieDuration = registerOutput<int>('cookieDuration');
     enabled = registerOutput<bool>('enabled');
     lbName = registerOutput<String>('lbName');

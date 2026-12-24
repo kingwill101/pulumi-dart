@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_task_args.dart';
 import 'capacity_task_instance_pool.dart';
 import 'capacity_task_instances_to_exclude.dart';
@@ -479,28 +480,40 @@ import 'capacity_task_timeouts.dart';
 class CapacityTask extends pulumi.CustomResource {
   /// ID of a specific Outposts asset (hardware server) to target for the capacity task. If omitted, AWS selects an appropriate asset automatically. Discover valid asset IDs with the `aws.outposts.getAssets` data source. Changing this value forces a new resource.
   late final pulumi.Output<String> assetId;
+
   /// ID assigned by AWS to the capacity task (for example, `cap-1a2b3c4d5e6f7g8h9`).
   late final pulumi.Output<String> capacityTaskId;
+
   /// RFC 3339 timestamp at which the capacity task reached a terminal state (if any).
   late final pulumi.Output<String> completionDate;
+
   /// RFC 3339 timestamp at which the capacity task was created.
   late final pulumi.Output<String> creationDate;
+
   /// Human-readable reason reported by AWS when the capacity task failed. `null` unless the terminal state is `FAILED`.
   late final pulumi.Output<String> failureReason;
+
   /// One or more `instancePool` blocks defining the desired instance-type layout for the Outpost. See below. At least one block is required. Changing any value forces a new resource.
   late final pulumi.Output<List<CapacityTaskInstancePool>?> instancePools;
+
   /// Single `instancesToExclude` block specifying user-owned running instances that must not be stopped to free up capacity. See below. Note: AWS does not return this value via the Get/Describe API; after import, you must add the block back to your configuration manually — see Import.
   late final pulumi.Output<CapacityTaskInstancesToExclude?> instancesToExclude;
+
   /// ID of the Amazon Web Services Outposts order associated with the capacity task. Changing this value forces a new resource.
   late final pulumi.Output<String> orderId;
+
   /// ID or ARN of the Outpost on which to run the capacity task. Both forms are accepted; the provider normalizes the value internally. Changing this value forces a new resource.
   late final pulumi.Output<String> outpostIdentifier;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current status of the capacity task. One of `REQUESTED`, `IN_PROGRESS`, `WAITING_FOR_EVACUATION`, `CANCELLATION_IN_PROGRESS`, `COMPLETED`, `CANCELLED`, or `FAILED`. See the [AWS documentation](https://docs.aws.amazon.com/outposts/latest/APIReference/API_GetCapacityTask.html) for semantics.
   late final pulumi.Output<String> status;
+
   /// Action to take if running instances block the capacity task. Valid values are `WAIT_FOR_EVACUATION` and `FAIL_TASK`. Changing this value forces a new resource.
   late final pulumi.Output<String> taskActionOnBlockingInstances;
+
   /// Configuration block with timeouts. See below.
   late final pulumi.Output<CapacityTaskTimeouts?> timeouts;
 
@@ -513,24 +526,43 @@ class CapacityTask extends pulumi.CustomResource {
     CapacityTaskArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:outposts/capacityTask:CapacityTask',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:outposts/capacityTask:CapacityTask',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     assetId = registerOutput<String>('assetId');
     capacityTaskId = registerOutput<String>('capacityTaskId');
     completionDate = registerOutput<String>('completionDate');
     creationDate = registerOutput<String>('creationDate');
     failureReason = registerOutput<String>('failureReason');
-    instancePools = registerOutput<List<CapacityTaskInstancePool>?>('instancePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityTaskInstancePool>(guardedValue, (value) => CapacityTaskInstancePool.fromMap((value as Map).cast<String, dynamic>())); });
-    instancesToExclude = registerOutput<CapacityTaskInstancesToExclude?>('instancesToExclude', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityTaskInstancesToExclude.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instancePools = registerOutput<List<CapacityTaskInstancePool>?>(
+      'instancePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CapacityTaskInstancePool.fromMap),
+      ),
+    );
+    instancesToExclude = registerOutput<CapacityTaskInstancesToExclude?>(
+      'instancesToExclude',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityTaskInstancesToExclude.fromMap,
+      ),
+    );
     orderId = registerOutput<String>('orderId');
     outpostIdentifier = registerOutput<String>('outpostIdentifier');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    taskActionOnBlockingInstances = registerOutput<String>('taskActionOnBlockingInstances');
-    timeouts = registerOutput<CapacityTaskTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityTaskTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    taskActionOnBlockingInstances = registerOutput<String>(
+      'taskActionOnBlockingInstances',
+    );
+    timeouts = registerOutput<CapacityTaskTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityTaskTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [CapacityTask] resource's state with the given [name] and [id].
@@ -552,24 +584,43 @@ class CapacityTask extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:outposts/capacityTask:CapacityTask',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:outposts/capacityTask:CapacityTask',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assetId = registerOutput<String>('assetId');
     capacityTaskId = registerOutput<String>('capacityTaskId');
     completionDate = registerOutput<String>('completionDate');
     creationDate = registerOutput<String>('creationDate');
     failureReason = registerOutput<String>('failureReason');
-    instancePools = registerOutput<List<CapacityTaskInstancePool>?>('instancePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityTaskInstancePool>(guardedValue, (value) => CapacityTaskInstancePool.fromMap((value as Map).cast<String, dynamic>())); });
-    instancesToExclude = registerOutput<CapacityTaskInstancesToExclude?>('instancesToExclude', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityTaskInstancesToExclude.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instancePools = registerOutput<List<CapacityTaskInstancePool>?>(
+      'instancePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CapacityTaskInstancePool.fromMap),
+      ),
+    );
+    instancesToExclude = registerOutput<CapacityTaskInstancesToExclude?>(
+      'instancesToExclude',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityTaskInstancesToExclude.fromMap,
+      ),
+    );
     orderId = registerOutput<String>('orderId');
     outpostIdentifier = registerOutput<String>('outpostIdentifier');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    taskActionOnBlockingInstances = registerOutput<String>('taskActionOnBlockingInstances');
-    timeouts = registerOutput<CapacityTaskTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityTaskTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    taskActionOnBlockingInstances = registerOutput<String>(
+      'taskActionOnBlockingInstances',
+    );
+    timeouts = registerOutput<CapacityTaskTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityTaskTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CapacityTask] resource.
@@ -586,13 +637,32 @@ class CapacityTask extends pulumi.CustomResource {
     completionDate = registerOutput<String>('completionDate');
     creationDate = registerOutput<String>('creationDate');
     failureReason = registerOutput<String>('failureReason');
-    instancePools = registerOutput<List<CapacityTaskInstancePool>?>('instancePools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CapacityTaskInstancePool>(guardedValue, (value) => CapacityTaskInstancePool.fromMap((value as Map).cast<String, dynamic>())); });
-    instancesToExclude = registerOutput<CapacityTaskInstancesToExclude?>('instancesToExclude', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityTaskInstancesToExclude.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instancePools = registerOutput<List<CapacityTaskInstancePool>?>(
+      'instancePools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CapacityTaskInstancePool.fromMap),
+      ),
+    );
+    instancesToExclude = registerOutput<CapacityTaskInstancesToExclude?>(
+      'instancesToExclude',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CapacityTaskInstancesToExclude.fromMap,
+      ),
+    );
     orderId = registerOutput<String>('orderId');
     outpostIdentifier = registerOutput<String>('outpostIdentifier');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    taskActionOnBlockingInstances = registerOutput<String>('taskActionOnBlockingInstances');
-    timeouts = registerOutput<CapacityTaskTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityTaskTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    taskActionOnBlockingInstances = registerOutput<String>(
+      'taskActionOnBlockingInstances',
+    );
+    timeouts = registerOutput<CapacityTaskTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CapacityTaskTimeouts.fromMap),
+    );
   }
 }

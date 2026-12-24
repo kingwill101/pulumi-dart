@@ -3,49 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of certificate imported from key vault.
-class ContentCertificatePropertiesResponse {
+class const ContentCertificatePropertiesResponse({
   /// The activate date of certificate.
-  final pulumi.Input<String> activateDate;
+  required final pulumi.Input<String> activateDate,
+
   /// The domain list of certificate.
-  final pulumi.Input<List<String>> dnsNames;
+  required final pulumi.Input<List<String>> dnsNames,
+
   /// The expiration date of certificate.
-  final pulumi.Input<String> expirationDate;
+  required final pulumi.Input<String> expirationDate,
+
   /// The issue date of certificate.
-  final pulumi.Input<String> issuedDate;
+  required final pulumi.Input<String> issuedDate,
+
   /// The issuer of certificate.
-  final pulumi.Input<String> issuer;
+  required final pulumi.Input<String> issuer,
+
   /// Provisioning state of the Certificate
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The subject name of certificate.
-  final pulumi.Input<String> subjectName;
+  required final pulumi.Input<String> subjectName,
+
   /// The thumbprint of certificate.
-  final pulumi.Input<String> thumbprint;
+  required final pulumi.Input<String> thumbprint,
+
   /// The type of the certificate source.
   /// Expected value is 'ContentCertificate'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ContentCertificatePropertiesResponse].
-  /// [activateDate] The activate date of certificate.
-  /// [dnsNames] The domain list of certificate.
-  /// [expirationDate] The expiration date of certificate.
-  /// [issuedDate] The issue date of certificate.
-  /// [issuer] The issuer of certificate.
-  /// [provisioningState] Provisioning state of the Certificate
-  /// [subjectName] The subject name of certificate.
-  /// [thumbprint] The thumbprint of certificate.
-  /// [type] The type of the certificate source.
-  const ContentCertificatePropertiesResponse({
-    required this.activateDate,
-    required this.dnsNames,
-    required this.expirationDate,
-    required this.issuedDate,
-    required this.issuer,
-    required this.provisioningState,
-    required this.subjectName,
-    required this.thumbprint,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activateDate': activateDate,
@@ -60,17 +46,29 @@ class ContentCertificatePropertiesResponse {
     };
   }
 
-  factory ContentCertificatePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ContentCertificatePropertiesResponse(
-      activateDate: pulumi.Input.fromValue(map['activateDate'] as String),
-      dnsNames: pulumi.Input.fromValue((map['dnsNames'] as List).cast<String>()),
-      expirationDate: pulumi.Input.fromValue(map['expirationDate'] as String),
-      issuedDate: pulumi.Input.fromValue(map['issuedDate'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      subjectName: pulumi.Input.fromValue(map['subjectName'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activateDate: pulumi.decodeInput(
+        map['activateDate'],
+        pulumi.decodeString,
+      ),
+      dnsNames: pulumi.decodeInput(
+        map['dnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      expirationDate: pulumi.decodeInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      issuedDate: pulumi.decodeInput(map['issuedDate'], pulumi.decodeString),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      subjectName: pulumi.decodeInput(map['subjectName'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

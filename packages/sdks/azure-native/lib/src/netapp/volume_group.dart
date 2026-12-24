@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_group_args.dart';
 import 'volume_group_meta_data_response.dart';
 import 'volume_group_volume_properties_response.dart';
@@ -4215,16 +4216,22 @@ import 'volume_group_volume_properties_response.dart';
 class VolumeGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Volume group details
   late final pulumi.Output<VolumeGroupMetaDataResponse?> groupMetaData;
+
   /// Resource location
   late final pulumi.Output<String?> location;
+
   /// Resource name
   late final pulumi.Output<String> name;
+
   /// Azure lifecycle management
   late final pulumi.Output<String> provisioningState;
+
   /// Resource type
   late final pulumi.Output<String> type;
+
   /// List of volumes from group
   late final pulumi.Output<List<VolumeGroupVolumePropertiesResponse>?> volumes;
 
@@ -4237,18 +4244,31 @@ class VolumeGroup extends pulumi.CustomResource {
     VolumeGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:netapp:VolumeGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:netapp:VolumeGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    groupMetaData = registerOutput<VolumeGroupMetaDataResponse?>('groupMetaData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeGroupMetaDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    groupMetaData = registerOutput<VolumeGroupMetaDataResponse?>(
+      'groupMetaData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeGroupMetaDataResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
-    volumes = registerOutput<List<VolumeGroupVolumePropertiesResponse>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupVolumePropertiesResponse>(guardedValue, (value) => VolumeGroupVolumePropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupVolumePropertiesResponse>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeGroupVolumePropertiesResponse.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VolumeGroup] resource.
@@ -4261,11 +4281,24 @@ class VolumeGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    groupMetaData = registerOutput<VolumeGroupMetaDataResponse?>('groupMetaData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeGroupMetaDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    groupMetaData = registerOutput<VolumeGroupMetaDataResponse?>(
+      'groupMetaData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VolumeGroupMetaDataResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
-    volumes = registerOutput<List<VolumeGroupVolumePropertiesResponse>?>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupVolumePropertiesResponse>(guardedValue, (value) => VolumeGroupVolumePropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupVolumePropertiesResponse>?>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VolumeGroupVolumePropertiesResponse.fromMap,
+        ),
+      ),
+    );
   }
 }

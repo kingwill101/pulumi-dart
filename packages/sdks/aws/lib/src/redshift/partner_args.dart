@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Partner.
 /// {@endtemplate}
 /// {@macro pulumi_redshift_partner_partner_args_doc}
-class PartnerArgs {
+class const PartnerArgs({
   /// The Amazon Web Services account ID that owns the cluster.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The cluster identifier of the cluster that receives data from the partner.
-  final pulumi.Input<String> clusterIdentifier;
+  required final pulumi.Input<String> clusterIdentifier,
+
   /// The name of the database that receives data from the partner.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the partner that is authorized to send data.
-  final pulumi.Input<String> partnerName;
+  required final pulumi.Input<String> partnerName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [PartnerArgs].
-  /// [accountId] The Amazon Web Services account ID that owns the cluster.
-  /// [clusterIdentifier] The cluster identifier of the cluster that receives data from the partner.
-  /// [databaseName] The name of the database that receives data from the partner.
-  /// [partnerName] The name of the partner that is authorized to send data.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const PartnerArgs({
-    required this.accountId,
-    required this.clusterIdentifier,
-    required this.databaseName,
-    required this.partnerName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -42,13 +32,19 @@ class PartnerArgs {
     };
   }
 
-  factory PartnerArgs.fromMap(Map<String, dynamic> map) {
-    return PartnerArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      clusterIdentifier: pulumi.Input.fromValue(map['clusterIdentifier'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      partnerName: pulumi.Input.fromValue(map['partnerName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      clusterIdentifier: pulumi.decodeInput(
+        map['clusterIdentifier'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      partnerName: pulumi.decodeInput(map['partnerName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

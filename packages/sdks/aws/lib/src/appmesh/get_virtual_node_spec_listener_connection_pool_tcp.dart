@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualNodeSpecListenerConnectionPoolTcp {
+class const GetVirtualNodeSpecListenerConnectionPoolTcp({
   /// Maximum number of outbound TCP connections Envoy can establish concurrently with all hosts in upstream cluster.
-  final pulumi.Input<int> maxConnections;
-
-  /// Creates a new [GetVirtualNodeSpecListenerConnectionPoolTcp].
-  /// [maxConnections] Maximum number of outbound TCP connections Envoy can establish concurrently with all hosts in upstream cluster.
-  const GetVirtualNodeSpecListenerConnectionPoolTcp({
-    required this.maxConnections,
-  });
-
+  required final pulumi.Input<int> maxConnections,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxConnections': maxConnections,
-    };
+    return <String, dynamic>{'maxConnections': maxConnections};
   }
 
-  factory GetVirtualNodeSpecListenerConnectionPoolTcp.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNodeSpecListenerConnectionPoolTcp(
-      maxConnections: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxConnections'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxConnections: pulumi.decodeInput(
+        map['maxConnections'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

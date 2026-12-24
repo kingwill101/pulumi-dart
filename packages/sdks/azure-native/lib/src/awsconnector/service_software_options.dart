@@ -1,47 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_status_enum_value.dart';
 
 /// Definition of ServiceSoftwareOptions
-class ServiceSoftwareOptions {
+class const ServiceSoftwareOptions({
   /// &lt;p&gt;The timestamp, in Epoch time, until which you can manually request a service software update. After this date, we automatically update your service software.&lt;/p&gt;
-  final pulumi.Input<String?>? automatedUpdateDate;
+  final pulumi.Input<String?>? automatedUpdateDate,
+
   /// &lt;p&gt; True if you're able to cancel your service software version update. False if you can't cancel your service software update.&lt;/p&gt;
-  final pulumi.Input<bool?>? cancellable;
+  final pulumi.Input<bool?>? cancellable,
+
   /// &lt;p&gt;The current service software version present on the domain.&lt;/p&gt;
-  final pulumi.Input<String?>? currentVersion;
+  final pulumi.Input<String?>? currentVersion,
+
   /// &lt;p&gt;A description of the service software update status.&lt;/p&gt;
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// &lt;p&gt;The new service software version, if one is available.&lt;/p&gt;
-  final pulumi.Input<String?>? newVersion;
+  final pulumi.Input<String?>? newVersion,
+
   /// &lt;p&gt;True if a service software is never automatically updated. False if a service software is automatically updated after the automated update date.&lt;/p&gt;
-  final pulumi.Input<bool?>? optionalDeployment;
+  final pulumi.Input<bool?>? optionalDeployment,
+
   /// &lt;p&gt;True if you're able to update your service software version. False if you can't update your service software version.&lt;/p&gt;
-  final pulumi.Input<bool?>? updateAvailable;
+  final pulumi.Input<bool?>? updateAvailable,
+
   /// &lt;p&gt;The status of your service software update.&lt;/p&gt;
-  final pulumi.Input<DeploymentStatusEnumValue?>? updateStatus;
-
-  /// Creates a new [ServiceSoftwareOptions].
-  /// [automatedUpdateDate] &lt;p&gt;The timestamp, in Epoch time, until which you can manually request a service software update. After this date, we automatically update your service software.&lt;/p&gt;
-  /// [cancellable] &lt;p&gt; True if you're able to cancel your service software version update. False if you can't cancel your service software update.&lt;/p&gt;
-  /// [currentVersion] &lt;p&gt;The current service software version present on the domain.&lt;/p&gt;
-  /// [description] &lt;p&gt;A description of the service software update status.&lt;/p&gt;
-  /// [newVersion] &lt;p&gt;The new service software version, if one is available.&lt;/p&gt;
-  /// [optionalDeployment] &lt;p&gt;True if a service software is never automatically updated. False if a service software is automatically updated after the automated update date.&lt;/p&gt;
-  /// [updateAvailable] &lt;p&gt;True if you're able to update your service software version. False if you can't update your service software version.&lt;/p&gt;
-  /// [updateStatus] &lt;p&gt;The status of your service software update.&lt;/p&gt;
-  const ServiceSoftwareOptions({
-    this.automatedUpdateDate,
-    this.cancellable,
-    this.currentVersion,
-    this.description,
-    this.newVersion,
-    this.optionalDeployment,
-    this.updateAvailable,
-    this.updateStatus,
-  });
-
+  final pulumi.Input<DeploymentStatusEnumValue?>? updateStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automatedUpdateDate': ?automatedUpdateDate,
@@ -51,20 +39,48 @@ class ServiceSoftwareOptions {
       'newVersion': ?newVersion,
       'optionalDeployment': ?optionalDeployment,
       'updateAvailable': ?updateAvailable,
-      'updateStatus': ?pulumi.Input.mapOptionalInputValue<DeploymentStatusEnumValue, Map<String, dynamic>>(updateStatus, (value) => value.toMap()),
+      'updateStatus':
+          ?pulumi.Input.mapOptionalInputValue<
+            DeploymentStatusEnumValue,
+            Map<String, dynamic>
+          >(updateStatus, (value) => value.toMap()),
     };
   }
 
-  factory ServiceSoftwareOptions.fromMap(Map<String, dynamic> map) {
-    return ServiceSoftwareOptions(
-      automatedUpdateDate: (() { final guardedValue = map['automatedUpdateDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cancellable: (() { final guardedValue = map['cancellable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      currentVersion: (() { final guardedValue = map['currentVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      newVersion: (() { final guardedValue = map['newVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      optionalDeployment: (() { final guardedValue = map['optionalDeployment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      updateAvailable: (() { final guardedValue = map['updateAvailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      updateStatus: (() { final guardedValue = map['updateStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DeploymentStatusEnumValue.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automatedUpdateDate: pulumi.decodeOptionalInput(
+        map['automatedUpdateDate'],
+        pulumi.decodeString,
+      ),
+      cancellable: pulumi.decodeOptionalInput(
+        map['cancellable'],
+        pulumi.decodeBool,
+      ),
+      currentVersion: pulumi.decodeOptionalInput(
+        map['currentVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      newVersion: pulumi.decodeOptionalInput(
+        map['newVersion'],
+        pulumi.decodeString,
+      ),
+      optionalDeployment: pulumi.decodeOptionalInput(
+        map['optionalDeployment'],
+        pulumi.decodeBool,
+      ),
+      updateAvailable: pulumi.decodeOptionalInput(
+        map['updateAvailable'],
+        pulumi.decodeBool,
+      ),
+      updateStatus: pulumi.decodeOptionalObjectInput(
+        map['updateStatus'],
+        DeploymentStatusEnumValue.fromMap,
+      ),
     );
   }
 }

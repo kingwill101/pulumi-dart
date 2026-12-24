@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceSourceVds {
+class const DomainDevicesInterfaceSourceVds({
   /// Sets the connection identifier for connecting the network interface to the vDS.
-  final pulumi.Input<double?>? connectionId;
+  final pulumi.Input<double?>? connectionId,
+
   /// Defines the port group identifier for the vDS used by the network interface.
-  final pulumi.Input<String?>? portGroupId;
+  final pulumi.Input<String?>? portGroupId,
+
   /// Specifies the port ID within the vDS configuration for the network interface.
-  final pulumi.Input<double?>? portId;
+  final pulumi.Input<double?>? portId,
+
   /// Configures the switch ID for the vDS associated with the network interface.
-  final pulumi.Input<String> switchId;
-
-  /// Creates a new [DomainDevicesInterfaceSourceVds].
-  /// [connectionId] Sets the connection identifier for connecting the network interface to the vDS.
-  /// [portGroupId] Defines the port group identifier for the vDS used by the network interface.
-  /// [portId] Specifies the port ID within the vDS configuration for the network interface.
-  /// [switchId] Configures the switch ID for the vDS associated with the network interface.
-  const DomainDevicesInterfaceSourceVds({
-    this.connectionId,
-    this.portGroupId,
-    this.portId,
-    required this.switchId,
-  });
-
+  required final pulumi.Input<String> switchId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionId': ?connectionId,
@@ -33,12 +24,18 @@ class DomainDevicesInterfaceSourceVds {
     };
   }
 
-  factory DomainDevicesInterfaceSourceVds.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceSourceVds(
-      connectionId: (() { final guardedValue = map['connectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      portGroupId: (() { final guardedValue = map['portGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      portId: (() { final guardedValue = map['portId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      switchId: pulumi.Input.fromValue(map['switchId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionId: pulumi.decodeOptionalInput(
+        map['connectionId'],
+        pulumi.decodeNumber,
+      ),
+      portGroupId: pulumi.decodeOptionalInput(
+        map['portGroupId'],
+        pulumi.decodeString,
+      ),
+      portId: pulumi.decodeOptionalInput(map['portId'], pulumi.decodeNumber),
+      switchId: pulumi.decodeInput(map['switchId'], pulumi.decodeString),
     );
   }
 }

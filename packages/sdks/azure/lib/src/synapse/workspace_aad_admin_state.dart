@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkspaceAadAdmin resources.
-class WorkspaceAadAdminState {
+class const WorkspaceAadAdminState({
   /// The login name of the Azure AD Administrator of this Synapse Workspace.
-  final pulumi.Input<String?>? login;
+  final pulumi.Input<String?>? login,
+
   /// The object id of the Azure AD Administrator of this Synapse Workspace.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// The ID of the Synapse Workspace where the Azure AD Administrator should be configured.
-  final pulumi.Input<String?>? synapseWorkspaceId;
+  final pulumi.Input<String?>? synapseWorkspaceId,
+
   /// The tenant id of the Azure AD Administrator of this Synapse Workspace.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [WorkspaceAadAdminState].
-  /// [login] The login name of the Azure AD Administrator of this Synapse Workspace.
-  /// [objectId] The object id of the Azure AD Administrator of this Synapse Workspace.
-  /// [synapseWorkspaceId] The ID of the Synapse Workspace where the Azure AD Administrator should be configured.
-  /// [tenantId] The tenant id of the Azure AD Administrator of this Synapse Workspace.
-  const WorkspaceAadAdminState({
-    this.login,
-    this.objectId,
-    this.synapseWorkspaceId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'login': ?login,
@@ -34,12 +25,21 @@ class WorkspaceAadAdminState {
     };
   }
 
-  factory WorkspaceAadAdminState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceAadAdminState(
-      login: (() { final guardedValue = map['login']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      synapseWorkspaceId: (() { final guardedValue = map['synapseWorkspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      login: pulumi.decodeOptionalInput(map['login'], pulumi.decodeString),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      synapseWorkspaceId: pulumi.decodeOptionalInput(
+        map['synapseWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

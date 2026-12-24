@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_alias_args.dart';
 import 'agent_agent_alias_routing_configuration.dart';
 import 'agent_agent_alias_state.dart';
@@ -592,22 +593,31 @@ import 'agent_agent_alias_timeouts.dart';
 class AgentAgentAlias extends pulumi.CustomResource {
   /// ARN of the alias.
   late final pulumi.Output<String> agentAliasArn;
+
   /// Unique identifier of the alias.
   late final pulumi.Output<String> agentAliasId;
+
   /// Name of the alias.
   late final pulumi.Output<String> agentAliasName;
+
   /// Identifier of the agent to create an alias for.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> agentId;
+
   /// Description of the alias.
   late final pulumi.Output<String?> description;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Details about the routing configuration of the alias. See `routingConfiguration` Block for details.
-  late final pulumi.Output<List<AgentAgentAliasRoutingConfiguration>> routingConfigurations;
+  late final pulumi.Output<List<AgentAgentAliasRoutingConfiguration>>
+  routingConfigurations;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentAgentAliasTimeouts?> timeouts;
@@ -621,21 +631,47 @@ class AgentAgentAlias extends pulumi.CustomResource {
     AgentAgentAliasArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentAlias:AgentAgentAlias',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/agentAgentAlias:AgentAgentAlias',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     agentAliasArn = registerOutput<String>('agentAliasArn');
     agentAliasId = registerOutput<String>('agentAliasId');
     agentAliasName = registerOutput<String>('agentAliasName');
     agentId = registerOutput<String>('agentId');
     description = registerOutput<String?>('description');
     region = registerOutput<String>('region');
-    routingConfigurations = registerOutput<List<AgentAgentAliasRoutingConfiguration>>('routingConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentAgentAliasRoutingConfiguration>(guardedValue, (value) => AgentAgentAliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentAgentAliasTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentAliasTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingConfigurations =
+        registerOutput<List<AgentAgentAliasRoutingConfiguration>>(
+          'routingConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentAgentAliasRoutingConfiguration.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentAgentAliasTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentAgentAliasTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [AgentAgentAlias] resource's state with the given [name] and [id].
@@ -657,21 +693,47 @@ class AgentAgentAlias extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentAgentAlias:AgentAgentAlias',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/agentAgentAlias:AgentAgentAlias',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentAliasArn = registerOutput<String>('agentAliasArn');
     agentAliasId = registerOutput<String>('agentAliasId');
     agentAliasName = registerOutput<String>('agentAliasName');
     agentId = registerOutput<String>('agentId');
     description = registerOutput<String?>('description');
     region = registerOutput<String>('region');
-    routingConfigurations = registerOutput<List<AgentAgentAliasRoutingConfiguration>>('routingConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentAgentAliasRoutingConfiguration>(guardedValue, (value) => AgentAgentAliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentAgentAliasTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentAliasTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingConfigurations =
+        registerOutput<List<AgentAgentAliasRoutingConfiguration>>(
+          'routingConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentAgentAliasRoutingConfiguration.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentAgentAliasTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentAgentAliasTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentAgentAlias] resource.
@@ -689,9 +751,35 @@ class AgentAgentAlias extends pulumi.CustomResource {
     agentId = registerOutput<String>('agentId');
     description = registerOutput<String?>('description');
     region = registerOutput<String>('region');
-    routingConfigurations = registerOutput<List<AgentAgentAliasRoutingConfiguration>>('routingConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentAgentAliasRoutingConfiguration>(guardedValue, (value) => AgentAgentAliasRoutingConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentAgentAliasTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentAgentAliasTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routingConfigurations =
+        registerOutput<List<AgentAgentAliasRoutingConfiguration>>(
+          'routingConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentAgentAliasRoutingConfiguration.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentAgentAliasTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentAgentAliasTimeouts.fromMap),
+    );
   }
 }

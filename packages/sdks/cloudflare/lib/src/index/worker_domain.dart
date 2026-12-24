@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_domain_args.dart';
 import 'worker_domain_state.dart';
 
@@ -168,20 +169,28 @@ import 'worker_domain_state.dart';
 class WorkerDomain extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// ID of the TLS certificate issued for the domain.
   late final pulumi.Output<String> certId;
+
   /// Whether the configured hostname is routable for the domain. If disabled, then requests to the configured hostname will not be routed to the configured Worker. If disabled, then preview routing must be enabled, and only subdomains of the configured hostname will be routable.
   late final pulumi.Output<bool> enabled;
+
   /// Worker environment associated with the domain.
   late final pulumi.Output<String> environment;
+
   /// Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
   late final pulumi.Output<String> hostname;
+
   /// Whether previews are routable for the domain. If enabled, previews will be routable as subdomains of the configured hostname. For example, if the configured hostname is `app.example.com`, then requests to `my-feature.app.example.com` will be routed to the preview with slug `my-feature`, if such a preview exists. If preview routing is disabled, then hostname routing must be enabled.
   late final pulumi.Output<bool> previewsEnabled;
+
   /// Name of the Worker associated with the domain. Requests to the configured hostname will be routed to this Worker.
   late final pulumi.Output<String> service;
+
   /// ID of the zone containing the domain hostname.
   late final pulumi.Output<String> zoneId;
+
   /// Name of the zone containing the domain hostname.
   late final pulumi.Output<String> zoneName;
 
@@ -194,11 +203,11 @@ class WorkerDomain extends pulumi.CustomResource {
     WorkerDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workerDomain:WorkerDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workerDomain:WorkerDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     certId = registerOutput<String>('certId');
     enabled = registerOutput<bool>('enabled');
@@ -229,11 +238,11 @@ class WorkerDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workerDomain:WorkerDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workerDomain:WorkerDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     certId = registerOutput<String>('certId');
     enabled = registerOutput<bool>('enabled');

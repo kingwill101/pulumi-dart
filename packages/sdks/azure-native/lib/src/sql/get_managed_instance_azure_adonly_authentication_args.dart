@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedInstanceAzureADOnlyAuthentication.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_managed_instance_azure_adonly_authentication_args_doc}
-class GetManagedInstanceAzureADOnlyAuthenticationArgs {
+class const GetManagedInstanceAzureADOnlyAuthenticationArgs({
   /// The name of server azure active directory only authentication.
-  final pulumi.Input<String> authenticationName;
+  required final pulumi.Input<String> authenticationName,
+
   /// The name of the managed instance.
-  final pulumi.Input<String> managedInstanceName;
+  required final pulumi.Input<String> managedInstanceName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedInstanceAzureADOnlyAuthenticationArgs].
-  /// [authenticationName] The name of server azure active directory only authentication.
-  /// [managedInstanceName] The name of the managed instance.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  const GetManagedInstanceAzureADOnlyAuthenticationArgs({
-    required this.authenticationName,
-    required this.managedInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationName': authenticationName,
@@ -32,11 +24,20 @@ class GetManagedInstanceAzureADOnlyAuthenticationArgs {
     };
   }
 
-  factory GetManagedInstanceAzureADOnlyAuthenticationArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedInstanceAzureADOnlyAuthenticationArgs(
-      authenticationName: pulumi.Input.fromValue(map['authenticationName'] as String),
-      managedInstanceName: pulumi.Input.fromValue(map['managedInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationName: pulumi.decodeInput(
+        map['authenticationName'],
+        pulumi.decodeString,
+      ),
+      managedInstanceName: pulumi.decodeInput(
+        map['managedInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

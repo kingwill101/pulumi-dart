@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The peering type.
-enum ExpressRoutePeeringType implements pulumi.PulumiEnum<String> {
+enum ExpressRoutePeeringType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzurePublicPeering("AzurePublicPeering"),
   valueAzurePrivatePeering("AzurePrivatePeering"),
   valueMicrosoftPeering("MicrosoftPeering");
 
-  const ExpressRoutePeeringType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ExpressRoutePeeringType fromValue(String value) {
-    for (final item in ExpressRoutePeeringType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ExpressRoutePeeringType value: $value');
-  }
+  static ExpressRoutePeeringType fromValue(String value) => switch (value) {
+    "AzurePublicPeering" => .valueAzurePublicPeering,
+    "AzurePrivatePeering" => .valueAzurePrivatePeering,
+    "MicrosoftPeering" => .valueMicrosoftPeering,
+    _ => throw ArgumentError('Unknown ExpressRoutePeeringType value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hours_of_operation_args.dart';
 import 'hours_of_operation_config.dart';
 import 'hours_of_operation_state.dart';
@@ -328,22 +329,31 @@ import 'hours_of_operation_state.dart';
 class HoursOfOperation extends pulumi.CustomResource {
   /// ARN of the Hours of Operation.
   late final pulumi.Output<String> arn;
+
   /// One or more config blocks which define the configuration information for the hours of operation: day, start time, and end time . Config blocks are documented below.
   late final pulumi.Output<List<HoursOfOperationConfig>> configs;
+
   /// Specifies the description of the Hours of Operation.
   late final pulumi.Output<String?> description;
+
   /// The identifier for the hours of operation.
   late final pulumi.Output<String> hoursOfOperationId;
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
   late final pulumi.Output<String> instanceId;
+
   /// Specifies the name of the Hours of Operation.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tags to apply to the Hours of Operation. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Specifies the time zone of the Hours of Operation.
   late final pulumi.Output<String> timeZone;
 
@@ -356,20 +366,39 @@ class HoursOfOperation extends pulumi.CustomResource {
     HoursOfOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/hoursOfOperation:HoursOfOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:connect/hoursOfOperation:HoursOfOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    configs = registerOutput<List<HoursOfOperationConfig>>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HoursOfOperationConfig>(guardedValue, (value) => HoursOfOperationConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    configs = registerOutput<List<HoursOfOperationConfig>>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HoursOfOperationConfig.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     hoursOfOperationId = registerOutput<String>('hoursOfOperationId');
     instanceId = registerOutput<String>('instanceId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String>('timeZone');
   }
 
@@ -392,20 +421,39 @@ class HoursOfOperation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/hoursOfOperation:HoursOfOperation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/hoursOfOperation:HoursOfOperation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    configs = registerOutput<List<HoursOfOperationConfig>>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HoursOfOperationConfig>(guardedValue, (value) => HoursOfOperationConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    configs = registerOutput<List<HoursOfOperationConfig>>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HoursOfOperationConfig.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     hoursOfOperationId = registerOutput<String>('hoursOfOperationId');
     instanceId = registerOutput<String>('instanceId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String>('timeZone');
   }
 
@@ -419,14 +467,33 @@ class HoursOfOperation extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    configs = registerOutput<List<HoursOfOperationConfig>>('configs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HoursOfOperationConfig>(guardedValue, (value) => HoursOfOperationConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    configs = registerOutput<List<HoursOfOperationConfig>>(
+      'configs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HoursOfOperationConfig.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     hoursOfOperationId = registerOutput<String>('hoursOfOperationId');
     instanceId = registerOutput<String>('instanceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeZone = registerOutput<String>('timeZone');
   }
 }

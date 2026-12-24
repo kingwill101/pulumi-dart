@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Defender for servers connection configuration
-class DefenderForServersGcpOfferingDefenderForServersResponse {
+class const DefenderForServersGcpOfferingDefenderForServersResponse({
   /// The service account email address in GCP for this feature
-  final pulumi.Input<String?>? serviceAccountEmailAddress;
+  final pulumi.Input<String?>? serviceAccountEmailAddress,
+
   /// The workload identity provider id in GCP for this feature
-  final pulumi.Input<String?>? workloadIdentityProviderId;
-
-  /// Creates a new [DefenderForServersGcpOfferingDefenderForServersResponse].
-  /// [serviceAccountEmailAddress] The service account email address in GCP for this feature
-  /// [workloadIdentityProviderId] The workload identity provider id in GCP for this feature
-  const DefenderForServersGcpOfferingDefenderForServersResponse({
-    this.serviceAccountEmailAddress,
-    this.workloadIdentityProviderId,
-  });
-
+  final pulumi.Input<String?>? workloadIdentityProviderId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceAccountEmailAddress': ?serviceAccountEmailAddress,
@@ -24,10 +17,16 @@ class DefenderForServersGcpOfferingDefenderForServersResponse {
     };
   }
 
-  factory DefenderForServersGcpOfferingDefenderForServersResponse.fromMap(Map<String, dynamic> map) {
-    return DefenderForServersGcpOfferingDefenderForServersResponse(
-      serviceAccountEmailAddress: (() { final guardedValue = map['serviceAccountEmailAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadIdentityProviderId: (() { final guardedValue = map['workloadIdentityProviderId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAccountEmailAddress: pulumi.decodeOptionalInput(
+        map['serviceAccountEmailAddress'],
+        pulumi.decodeString,
+      ),
+      workloadIdentityProviderId: pulumi.decodeOptionalInput(
+        map['workloadIdentityProviderId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

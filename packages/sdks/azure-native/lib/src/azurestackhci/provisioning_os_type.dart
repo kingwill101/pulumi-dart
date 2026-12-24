@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target operating system to support polymorphic resource.
-enum ProvisioningOsType implements pulumi.PulumiEnum<String> {
+enum ProvisioningOsType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   azureLinux("AzureLinux"),
   hCI("HCI");
 
-  const ProvisioningOsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProvisioningOsType fromValue(String value) {
-    for (final item in ProvisioningOsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProvisioningOsType value: $value');
-  }
+  static ProvisioningOsType fromValue(String value) => switch (value) {
+    "AzureLinux" => .azureLinux,
+    "HCI" => .hCI,
+    _ => throw ArgumentError('Unknown ProvisioningOsType value: $value'),
+  };
 }

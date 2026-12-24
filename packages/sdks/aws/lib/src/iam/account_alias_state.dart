@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AccountAlias resources.
-class AccountAliasState {
+class const AccountAliasState({
   /// The account alias
-  final pulumi.Input<String?>? accountAlias;
-
-  /// Creates a new [AccountAliasState].
-  /// [accountAlias] The account alias
-  const AccountAliasState({
-    this.accountAlias,
-  });
-
+  final pulumi.Input<String?>? accountAlias,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountAlias': ?accountAlias,
-    };
+    return <String, dynamic>{'accountAlias': ?accountAlias};
   }
 
-  factory AccountAliasState.fromMap(Map<String, dynamic> map) {
-    return AccountAliasState(
-      accountAlias: (() { final guardedValue = map['accountAlias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountAlias: pulumi.decodeOptionalInput(
+        map['accountAlias'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

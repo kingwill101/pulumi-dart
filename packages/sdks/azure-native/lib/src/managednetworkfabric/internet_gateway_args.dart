@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for InternetGateway.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_internet_gateway_args_doc}
-class InternetGatewayArgs {
+class const InternetGatewayArgs({
   /// Switch configuration description.
-  final pulumi.Input<String?>? annotation;
+  final pulumi.Input<String?>? annotation,
+
   /// Name of the Internet Gateway.
-  final pulumi.Input<String?>? internetGatewayName;
+  final pulumi.Input<String?>? internetGatewayName,
+
   /// ARM Resource ID of the Internet Gateway Rule.
-  final pulumi.Input<String?>? internetGatewayRuleId;
+  final pulumi.Input<String?>? internetGatewayRuleId,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// ARM Resource ID of the Network Fabric Controller.
-  final pulumi.Input<String> networkFabricControllerId;
+  required final pulumi.Input<String> networkFabricControllerId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Gateway Type of the resource.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [InternetGatewayArgs].
-  /// [annotation] Switch configuration description.
-  /// [internetGatewayName] Name of the Internet Gateway.
-  /// [internetGatewayRuleId] ARM Resource ID of the Internet Gateway Rule.
-  /// [location] The geo-location where the resource lives
-  /// [networkFabricControllerId] ARM Resource ID of the Network Fabric Controller.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  /// [type] Gateway Type of the resource.
-  const InternetGatewayArgs({
-    this.annotation,
-    this.internetGatewayName,
-    this.internetGatewayRuleId,
-    this.location,
-    required this.networkFabricControllerId,
-    required this.resourceGroupName,
-    this.tags,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotation': ?annotation,
@@ -57,16 +44,37 @@ class InternetGatewayArgs {
     };
   }
 
-  factory InternetGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return InternetGatewayArgs(
-      annotation: (() { final guardedValue = map['annotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      internetGatewayName: (() { final guardedValue = map['internetGatewayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      internetGatewayRuleId: (() { final guardedValue = map['internetGatewayRuleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkFabricControllerId: pulumi.Input.fromValue(map['networkFabricControllerId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotation: pulumi.decodeOptionalInput(
+        map['annotation'],
+        pulumi.decodeString,
+      ),
+      internetGatewayName: pulumi.decodeOptionalInput(
+        map['internetGatewayName'],
+        pulumi.decodeString,
+      ),
+      internetGatewayRuleId: pulumi.decodeOptionalInput(
+        map['internetGatewayRuleId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      networkFabricControllerId: pulumi.decodeInput(
+        map['networkFabricControllerId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

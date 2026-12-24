@@ -1,23 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSlackWorkspace.
-class GetSlackWorkspaceResult {
-  final String? region;
+class const GetSlackWorkspaceResult({
+  final String? region,
+
   /// ID of the Slack Workspace assigned by AWS Chatbot.
-  final String? slackTeamId;
-  final String? slackTeamName;
-
-  /// Creates a new [GetSlackWorkspaceResult].
-  /// [region] Optional.
-  /// [slackTeamId] ID of the Slack Workspace assigned by AWS Chatbot.
-  /// [slackTeamName] Optional.
-  const GetSlackWorkspaceResult({
-    this.region,
-    this.slackTeamId,
-    this.slackTeamName,
-  });
-
+  final String? slackTeamId,
+  final String? slackTeamName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -26,11 +18,17 @@ class GetSlackWorkspaceResult {
     };
   }
 
-  factory GetSlackWorkspaceResult.fromMap(Map<String, dynamic> map) {
-    return GetSlackWorkspaceResult(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      slackTeamId: (() { final guardedValue = map['slackTeamId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      slackTeamName: (() { final guardedValue = map['slackTeamName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      slackTeamId: pulumi.decodeOptional(
+        map['slackTeamId'],
+        pulumi.decodeString,
+      ),
+      slackTeamName: pulumi.decodeOptional(
+        map['slackTeamName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

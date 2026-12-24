@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listConnectedClusterUserCredentials.
 /// {@endtemplate}
 /// {@macro pulumi_kubernetes_list_connected_cluster_user_credentials_args_doc}
-class ListConnectedClusterUserCredentialsArgs {
+class const ListConnectedClusterUserCredentialsArgs({
   /// The mode of client authentication.
-  final pulumi.Input<dynamic> authenticationMethod;
+  required final pulumi.Input<dynamic> authenticationMethod,
+
   /// Boolean value to indicate whether the request is for client side proxy or not
-  final pulumi.Input<bool> clientProxy;
+  required final pulumi.Input<bool> clientProxy,
+
   /// The name of the Kubernetes cluster on which get is called.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListConnectedClusterUserCredentialsArgs].
-  /// [authenticationMethod] The mode of client authentication.
-  /// [clientProxy] Boolean value to indicate whether the request is for client side proxy or not
-  /// [clusterName] The name of the Kubernetes cluster on which get is called.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListConnectedClusterUserCredentialsArgs({
-    required this.authenticationMethod,
-    required this.clientProxy,
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationMethod': authenticationMethod,
@@ -37,12 +28,18 @@ class ListConnectedClusterUserCredentialsArgs {
     };
   }
 
-  factory ListConnectedClusterUserCredentialsArgs.fromMap(Map<String, dynamic> map) {
-    return ListConnectedClusterUserCredentialsArgs(
-      authenticationMethod: pulumi.Input.fromValue(map['authenticationMethod']),
-      clientProxy: pulumi.Input.fromValue(map['clientProxy'] as bool),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationMethod: pulumi.decodeInput(
+        map['authenticationMethod'],
+        (value) => value,
+      ),
+      clientProxy: pulumi.decodeInput(map['clientProxy'], pulumi.decodeBool),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

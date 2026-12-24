@@ -6,64 +6,47 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Component.
 /// {@endtemplate}
 /// {@macro pulumi_imagebuilder_component_component_args_doc}
-class ComponentArgs {
+class const ComponentArgs({
   /// Change description of the component.
-  final pulumi.Input<String?>? changeDescription;
+  final pulumi.Input<String?>? changeDescription,
+
   /// Inline YAML string with data of the component. Exactly one of `data` and `uri` can be specified. the provider will only perform drift detection of its value when present in a configuration.
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// Description of the component.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// ARN of the KMS Key used to encrypt the component.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Name of the component.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Platform of the component.
-  final pulumi.Input<String> platform;
+  required final pulumi.Input<String> platform,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Whether to retain the old version when the resource is destroyed or replacement is necessary. Defaults to `false`.
-  final pulumi.Input<bool?>? skipDestroy;
+  final pulumi.Input<bool?>? skipDestroy,
+
   /// Set of Operating Systems (OS) supported by the component.
-  final pulumi.Input<List<String>?>? supportedOsVersions;
+  final pulumi.Input<List<String>?>? supportedOsVersions,
+
   /// Key-value map of resource tags for the component. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// S3 URI with data of the component. Exactly one of `data` and `uri` can be specified.
   ///
   /// &gt; **NOTE:** Updating `data` or `uri` requires specifying a new `version`. This causes replacement of the resource. The `skipDestroy` argument can be used to retain the old version.
-  final pulumi.Input<String?>? uri;
+  final pulumi.Input<String?>? uri,
+
   /// Version of the component.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> version;
-
-  /// Creates a new [ComponentArgs].
-  /// [changeDescription] Change description of the component.
-  /// [data] Inline YAML string with data of the component. Exactly one of `data` and `uri` can be specified. the provider will only perform drift detection of its value when present in a configuration.
-  /// [description] Description of the component.
-  /// [kmsKeyId] ARN of the KMS Key used to encrypt the component.
-  /// [name] Name of the component.
-  /// [platform] Platform of the component.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [skipDestroy] Whether to retain the old version when the resource is destroyed or replacement is necessary. Defaults to `false`.
-  /// [supportedOsVersions] Set of Operating Systems (OS) supported by the component.
-  /// [tags] Key-value map of resource tags for the component. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [uri] S3 URI with data of the component. Exactly one of `data` and `uri` can be specified.
-  /// [version] Version of the component.
-  const ComponentArgs({
-    this.changeDescription,
-    this.data,
-    this.description,
-    this.kmsKeyId,
-    this.name,
-    required this.platform,
-    this.region,
-    this.skipDestroy,
-    this.supportedOsVersions,
-    this.tags,
-    this.uri,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'changeDescription': ?changeDescription,
@@ -81,20 +64,38 @@ class ComponentArgs {
     };
   }
 
-  factory ComponentArgs.fromMap(Map<String, dynamic> map) {
-    return ComponentArgs(
-      changeDescription: (() { final guardedValue = map['changeDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      platform: pulumi.Input.fromValue(map['platform'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skipDestroy: (() { final guardedValue = map['skipDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      supportedOsVersions: (() { final guardedValue = map['supportedOsVersions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      changeDescription: pulumi.decodeOptionalInput(
+        map['changeDescription'],
+        pulumi.decodeString,
+      ),
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      platform: pulumi.decodeInput(map['platform'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      skipDestroy: pulumi.decodeOptionalInput(
+        map['skipDestroy'],
+        pulumi.decodeBool,
+      ),
+      supportedOsVersions: pulumi.decodeOptionalInput(
+        map['supportedOsVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

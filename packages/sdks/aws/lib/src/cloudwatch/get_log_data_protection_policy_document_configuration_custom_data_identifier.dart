@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifier {
+class const GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifier({
   /// Name of the custom data identifier
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Regular expression to match sensitive data
-  final pulumi.Input<String> regex;
-
-  /// Creates a new [GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifier].
-  /// [name] Name of the custom data identifier
-  /// [regex] Regular expression to match sensitive data
-  const GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifier({
-    required this.name,
-    required this.regex,
-  });
-
+  required final pulumi.Input<String> regex,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'regex': regex,
-    };
+    return <String, dynamic>{'name': name, 'regex': regex};
   }
 
-  factory GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifier.fromMap(Map<String, dynamic> map) {
-    return GetLogDataProtectionPolicyDocumentConfigurationCustomDataIdentifier(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      regex: pulumi.Input.fromValue(map['regex'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      regex: pulumi.decodeInput(map['regex'], pulumi.decodeString),
     );
   }
 }

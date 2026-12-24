@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScheduledAction.
 /// {@endtemplate}
 /// {@macro pulumi_computeschedule_get_scheduled_action_args_doc}
-class GetScheduledActionArgs {
+class const GetScheduledActionArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the ScheduledAction
-  final pulumi.Input<String> scheduledActionName;
-
-  /// Creates a new [GetScheduledActionArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scheduledActionName] The name of the ScheduledAction
-  const GetScheduledActionArgs({
-    required this.resourceGroupName,
-    required this.scheduledActionName,
-  });
-
+  required final pulumi.Input<String> scheduledActionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetScheduledActionArgs {
     };
   }
 
-  factory GetScheduledActionArgs.fromMap(Map<String, dynamic> map) {
-    return GetScheduledActionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scheduledActionName: pulumi.Input.fromValue(map['scheduledActionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scheduledActionName: pulumi.decodeInput(
+        map['scheduledActionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

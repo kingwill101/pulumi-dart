@@ -5,20 +5,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Possible enum values:
 /// - `"HTTP"` means that the scheme used will be http://
 /// - `"HTTPS"` means that the scheme used will be https://
-enum HTTPSchemeType implements pulumi.PulumiEnum<String> {
+enum HTTPSchemeType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHTTP("HTTP"),
   valueHTTPS("HTTPS");
 
-  const HTTPSchemeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HTTPSchemeType fromValue(String value) {
-    for (final item in HTTPSchemeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HTTPSchemeType value: $value');
-  }
+  static HTTPSchemeType fromValue(String value) => switch (value) {
+    "HTTP" => .valueHTTP,
+    "HTTPS" => .valueHTTPS,
+    _ => throw ArgumentError('Unknown HTTPSchemeType value: $value'),
+  };
 }

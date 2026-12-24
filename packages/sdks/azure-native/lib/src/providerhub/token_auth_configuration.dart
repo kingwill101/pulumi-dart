@@ -2,37 +2,39 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TokenAuthConfiguration {
+class const TokenAuthConfiguration({
   /// The authentication scheme.
-  final pulumi.Input<dynamic>? authenticationScheme;
+  final pulumi.Input<dynamic>? authenticationScheme,
+
   /// Whether certification authentication fallback is disabled.
-  final pulumi.Input<bool?>? disableCertificateAuthenticationFallback;
+  final pulumi.Input<bool?>? disableCertificateAuthenticationFallback,
+
   /// The signed request scope.
-  final pulumi.Input<dynamic>? signedRequestScope;
-
-  /// Creates a new [TokenAuthConfiguration].
-  /// [authenticationScheme] The authentication scheme.
-  /// [disableCertificateAuthenticationFallback] Whether certification authentication fallback is disabled.
-  /// [signedRequestScope] The signed request scope.
-  const TokenAuthConfiguration({
-    this.authenticationScheme,
-    this.disableCertificateAuthenticationFallback,
-    this.signedRequestScope,
-  });
-
+  final pulumi.Input<dynamic>? signedRequestScope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationScheme': ?authenticationScheme,
-      'disableCertificateAuthenticationFallback': ?disableCertificateAuthenticationFallback,
+      'disableCertificateAuthenticationFallback':
+          ?disableCertificateAuthenticationFallback,
       'signedRequestScope': ?signedRequestScope,
     };
   }
 
-  factory TokenAuthConfiguration.fromMap(Map<String, dynamic> map) {
-    return TokenAuthConfiguration(
-      authenticationScheme: (() { final guardedValue = map['authenticationScheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      disableCertificateAuthenticationFallback: (() { final guardedValue = map['disableCertificateAuthenticationFallback']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      signedRequestScope: (() { final guardedValue = map['signedRequestScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationScheme: pulumi.decodeOptionalInput(
+        map['authenticationScheme'],
+        (value) => value,
+      ),
+      disableCertificateAuthenticationFallback: pulumi.decodeOptionalInput(
+        map['disableCertificateAuthenticationFallback'],
+        pulumi.decodeBool,
+      ),
+      signedRequestScope: pulumi.decodeOptionalInput(
+        map['signedRequestScope'],
+        (value) => value,
+      ),
     );
   }
 }

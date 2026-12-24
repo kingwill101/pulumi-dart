@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the resource properties.
-class OsProfileResponse {
+class const OsProfileResponse({
   /// Gets or sets computer name.
-  final pulumi.Input<String?>? computerName;
+  final pulumi.Input<String?>? computerName,
+
   /// Gets or sets os name.
-  final pulumi.Input<String> osName;
+  required final pulumi.Input<String> osName,
+
   /// Gets or sets the type of the os.
-  final pulumi.Input<String> osType;
-
-  /// Creates a new [OsProfileResponse].
-  /// [computerName] Gets or sets computer name.
-  /// [osName] Gets or sets os name.
-  /// [osType] Gets or sets the type of the os.
-  const OsProfileResponse({
-    this.computerName,
-    required this.osName,
-    required this.osType,
-  });
-
+  required final pulumi.Input<String> osType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computerName': ?computerName,
@@ -29,11 +21,14 @@ class OsProfileResponse {
     };
   }
 
-  factory OsProfileResponse.fromMap(Map<String, dynamic> map) {
-    return OsProfileResponse(
-      computerName: (() { final guardedValue = map['computerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osName: pulumi.Input.fromValue(map['osName'] as String),
-      osType: pulumi.Input.fromValue(map['osType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computerName: pulumi.decodeOptionalInput(
+        map['computerName'],
+        pulumi.decodeString,
+      ),
+      osName: pulumi.decodeInput(map['osName'], pulumi.decodeString),
+      osType: pulumi.decodeInput(map['osType'], pulumi.decodeString),
     );
   }
 }

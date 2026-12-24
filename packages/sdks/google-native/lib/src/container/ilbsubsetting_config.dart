@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ILBSubsettingConfig contains the desired config of L4 Internal LoadBalancer subsetting on this cluster.
-class ILBSubsettingConfig {
+class const ILBSubsettingConfig({
   /// Enables l4 ILB subsetting for this cluster.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ILBSubsettingConfig].
-  /// [enabled] Enables l4 ILB subsetting for this cluster.
-  const ILBSubsettingConfig({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ILBSubsettingConfig.fromMap(Map<String, dynamic> map) {
-    return ILBSubsettingConfig(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_topic_event_subscription_advanced_filter.dart';
 import 'system_topic_event_subscription_args.dart';
 import 'system_topic_event_subscription_azure_function_endpoint.dart';
@@ -402,53 +403,85 @@ import 'system_topic_event_subscription_webhook_endpoint.dart';
 /// ```
 class SystemTopicEventSubscription extends pulumi.CustomResource {
   /// A `advancedFilter` block as defined below.
-  late final pulumi.Output<SystemTopicEventSubscriptionAdvancedFilter?> advancedFilter;
+  late final pulumi.Output<SystemTopicEventSubscriptionAdvancedFilter?>
+  advancedFilter;
+
   /// Specifies whether advanced filters should be evaluated against an array of values instead of expecting a singular value. Defaults to `false`.
   late final pulumi.Output<bool?> advancedFilteringOnArraysEnabled;
+
   /// An `azureFunctionEndpoint` block as defined below.
-  late final pulumi.Output<SystemTopicEventSubscriptionAzureFunctionEndpoint?> azureFunctionEndpoint;
+  late final pulumi.Output<SystemTopicEventSubscriptionAzureFunctionEndpoint?>
+  azureFunctionEndpoint;
+
   /// A `deadLetterIdentity` block as defined below.
   ///
   /// &gt; **Note:** `storageBlobDeadLetterDestination` must be specified when a `deadLetterIdentity` is specified
-  late final pulumi.Output<SystemTopicEventSubscriptionDeadLetterIdentity?> deadLetterIdentity;
+  late final pulumi.Output<SystemTopicEventSubscriptionDeadLetterIdentity?>
+  deadLetterIdentity;
+
   /// A `deliveryIdentity` block as defined below.
-  late final pulumi.Output<SystemTopicEventSubscriptionDeliveryIdentity?> deliveryIdentity;
+  late final pulumi.Output<SystemTopicEventSubscriptionDeliveryIdentity?>
+  deliveryIdentity;
+
   /// One or more `deliveryProperty` blocks as defined below.
-  late final pulumi.Output<List<SystemTopicEventSubscriptionDeliveryProperty>?> deliveryProperties;
+  late final pulumi.Output<List<SystemTopicEventSubscriptionDeliveryProperty>?>
+  deliveryProperties;
+
   /// Specifies the event delivery schema for the event subscription. Possible values include: `EventGridSchema`, `CloudEventSchemaV1_0`, `CustomInputSchema`. Defaults to `EventGridSchema`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> eventDeliverySchema;
+
   /// Specifies the id where the Event Hub is located.
   late final pulumi.Output<String> eventhubEndpointId;
+
   /// Specifies the expiration time of the event subscription (Datetime Format `RFC 3339`).
   late final pulumi.Output<String?> expirationTimeUtc;
+
   /// Specifies the id where the Hybrid Connection is located.
   late final pulumi.Output<String> hybridConnectionEndpointId;
+
   /// A list of applicable event types that need to be part of the event subscription.
   late final pulumi.Output<List<String>> includedEventTypes;
+
   /// A list of labels to assign to the event subscription.
   late final pulumi.Output<List<String>?> labels;
+
   /// The name which should be used for this Event Subscription. Changing this forces a new Event Subscription to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the System Topic exists. Changing this forces a new Event Subscription to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `retryPolicy` block as defined below.
   late final pulumi.Output<SystemTopicEventSubscriptionRetryPolicy> retryPolicy;
+
   /// Specifies the id where the Service Bus Queue is located.
   late final pulumi.Output<String?> serviceBusQueueEndpointId;
+
   /// Specifies the id where the Service Bus Topic is located.
   late final pulumi.Output<String?> serviceBusTopicEndpointId;
+
   /// A `storageBlobDeadLetterDestination` block as defined below.
-  late final pulumi.Output<SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?> storageBlobDeadLetterDestination;
+  late final pulumi.Output<
+    SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?
+  >
+  storageBlobDeadLetterDestination;
+
   /// A `storageQueueEndpoint` block as defined below.
-  late final pulumi.Output<SystemTopicEventSubscriptionStorageQueueEndpoint?> storageQueueEndpoint;
+  late final pulumi.Output<SystemTopicEventSubscriptionStorageQueueEndpoint?>
+  storageQueueEndpoint;
+
   /// A `subjectFilter` block as defined below.
-  late final pulumi.Output<SystemTopicEventSubscriptionSubjectFilter?> subjectFilter;
+  late final pulumi.Output<SystemTopicEventSubscriptionSubjectFilter?>
+  subjectFilter;
+
   /// The System Topic where the Event Subscription should be created in. Changing this forces a new Event Subscription to be created.
   late final pulumi.Output<String> systemTopic;
+
   /// A `webhookEndpoint` block as defined below.
   ///
   /// &gt; **Note:** One of `azureFunctionEndpoint`, `eventhubEndpointId`, `hybridConnectionEndpoint`, `hybridConnectionEndpointId`, `serviceBusQueueEndpointId`, `serviceBusTopicEndpointId`, `storageQueueEndpoint` or `webhookEndpoint` must be specified.
-  late final pulumi.Output<SystemTopicEventSubscriptionWebhookEndpoint?> webhookEndpoint;
+  late final pulumi.Output<SystemTopicEventSubscriptionWebhookEndpoint?>
+  webhookEndpoint;
 
   /// Creates a new [SystemTopicEventSubscription].
   /// [name] The Pulumi resource name.
@@ -459,33 +492,127 @@ class SystemTopicEventSubscription extends pulumi.CustomResource {
     SystemTopicEventSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/systemTopicEventSubscription:SystemTopicEventSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    advancedFilter = registerOutput<SystemTopicEventSubscriptionAdvancedFilter?>('advancedFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionAdvancedFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    advancedFilteringOnArraysEnabled = registerOutput<bool?>('advancedFilteringOnArraysEnabled');
-    azureFunctionEndpoint = registerOutput<SystemTopicEventSubscriptionAzureFunctionEndpoint?>('azureFunctionEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionAzureFunctionEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterIdentity = registerOutput<SystemTopicEventSubscriptionDeadLetterIdentity?>('deadLetterIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionDeadLetterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryIdentity = registerOutput<SystemTopicEventSubscriptionDeliveryIdentity?>('deliveryIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionDeliveryIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryProperties = registerOutput<List<SystemTopicEventSubscriptionDeliveryProperty>?>('deliveryProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SystemTopicEventSubscriptionDeliveryProperty>(guardedValue, (value) => SystemTopicEventSubscriptionDeliveryProperty.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:eventgrid/systemTopicEventSubscription:SystemTopicEventSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    advancedFilter =
+        registerOutput<SystemTopicEventSubscriptionAdvancedFilter?>(
+          'advancedFilter',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionAdvancedFilter.fromMap,
+          ),
+        );
+    advancedFilteringOnArraysEnabled = registerOutput<bool?>(
+      'advancedFilteringOnArraysEnabled',
+    );
+    azureFunctionEndpoint =
+        registerOutput<SystemTopicEventSubscriptionAzureFunctionEndpoint?>(
+          'azureFunctionEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionAzureFunctionEndpoint.fromMap,
+          ),
+        );
+    deadLetterIdentity =
+        registerOutput<SystemTopicEventSubscriptionDeadLetterIdentity?>(
+          'deadLetterIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionDeadLetterIdentity.fromMap,
+          ),
+        );
+    deliveryIdentity =
+        registerOutput<SystemTopicEventSubscriptionDeliveryIdentity?>(
+          'deliveryIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionDeliveryIdentity.fromMap,
+          ),
+        );
+    deliveryProperties =
+        registerOutput<List<SystemTopicEventSubscriptionDeliveryProperty>?>(
+          'deliveryProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SystemTopicEventSubscriptionDeliveryProperty.fromMap,
+            ),
+          ),
+        );
     eventDeliverySchema = registerOutput<String?>('eventDeliverySchema');
     eventhubEndpointId = registerOutput<String>('eventhubEndpointId');
     expirationTimeUtc = registerOutput<String?>('expirationTimeUtc');
-    hybridConnectionEndpointId = registerOutput<String>('hybridConnectionEndpointId');
-    includedEventTypes = registerOutput<List<String>>('includedEventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hybridConnectionEndpointId = registerOutput<String>(
+      'hybridConnectionEndpointId',
+    );
+    includedEventTypes = registerOutput<List<String>>(
+      'includedEventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retryPolicy = registerOutput<SystemTopicEventSubscriptionRetryPolicy>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceBusQueueEndpointId = registerOutput<String?>('serviceBusQueueEndpointId');
-    serviceBusTopicEndpointId = registerOutput<String?>('serviceBusTopicEndpointId');
-    storageBlobDeadLetterDestination = registerOutput<SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?>('storageBlobDeadLetterDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionStorageBlobDeadLetterDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageQueueEndpoint = registerOutput<SystemTopicEventSubscriptionStorageQueueEndpoint?>('storageQueueEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionStorageQueueEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjectFilter = registerOutput<SystemTopicEventSubscriptionSubjectFilter?>('subjectFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionSubjectFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<SystemTopicEventSubscriptionRetryPolicy>(
+      'retryPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SystemTopicEventSubscriptionRetryPolicy.fromMap,
+      ),
+    );
+    serviceBusQueueEndpointId = registerOutput<String?>(
+      'serviceBusQueueEndpointId',
+    );
+    serviceBusTopicEndpointId = registerOutput<String?>(
+      'serviceBusTopicEndpointId',
+    );
+    storageBlobDeadLetterDestination =
+        registerOutput<
+          SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?
+        >(
+          'storageBlobDeadLetterDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionStorageBlobDeadLetterDestination
+                .fromMap,
+          ),
+        );
+    storageQueueEndpoint =
+        registerOutput<SystemTopicEventSubscriptionStorageQueueEndpoint?>(
+          'storageQueueEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionStorageQueueEndpoint.fromMap,
+          ),
+        );
+    subjectFilter = registerOutput<SystemTopicEventSubscriptionSubjectFilter?>(
+      'subjectFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SystemTopicEventSubscriptionSubjectFilter.fromMap,
+      ),
+    );
     systemTopic = registerOutput<String>('systemTopic');
-    webhookEndpoint = registerOutput<SystemTopicEventSubscriptionWebhookEndpoint?>('webhookEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionWebhookEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    webhookEndpoint =
+        registerOutput<SystemTopicEventSubscriptionWebhookEndpoint?>(
+          'webhookEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionWebhookEndpoint.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [SystemTopicEventSubscription] resource's state with the given [name] and [id].
@@ -507,33 +634,127 @@ class SystemTopicEventSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/systemTopicEventSubscription:SystemTopicEventSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    advancedFilter = registerOutput<SystemTopicEventSubscriptionAdvancedFilter?>('advancedFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionAdvancedFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    advancedFilteringOnArraysEnabled = registerOutput<bool?>('advancedFilteringOnArraysEnabled');
-    azureFunctionEndpoint = registerOutput<SystemTopicEventSubscriptionAzureFunctionEndpoint?>('azureFunctionEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionAzureFunctionEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterIdentity = registerOutput<SystemTopicEventSubscriptionDeadLetterIdentity?>('deadLetterIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionDeadLetterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryIdentity = registerOutput<SystemTopicEventSubscriptionDeliveryIdentity?>('deliveryIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionDeliveryIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryProperties = registerOutput<List<SystemTopicEventSubscriptionDeliveryProperty>?>('deliveryProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SystemTopicEventSubscriptionDeliveryProperty>(guardedValue, (value) => SystemTopicEventSubscriptionDeliveryProperty.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:eventgrid/systemTopicEventSubscription:SystemTopicEventSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    advancedFilter =
+        registerOutput<SystemTopicEventSubscriptionAdvancedFilter?>(
+          'advancedFilter',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionAdvancedFilter.fromMap,
+          ),
+        );
+    advancedFilteringOnArraysEnabled = registerOutput<bool?>(
+      'advancedFilteringOnArraysEnabled',
+    );
+    azureFunctionEndpoint =
+        registerOutput<SystemTopicEventSubscriptionAzureFunctionEndpoint?>(
+          'azureFunctionEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionAzureFunctionEndpoint.fromMap,
+          ),
+        );
+    deadLetterIdentity =
+        registerOutput<SystemTopicEventSubscriptionDeadLetterIdentity?>(
+          'deadLetterIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionDeadLetterIdentity.fromMap,
+          ),
+        );
+    deliveryIdentity =
+        registerOutput<SystemTopicEventSubscriptionDeliveryIdentity?>(
+          'deliveryIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionDeliveryIdentity.fromMap,
+          ),
+        );
+    deliveryProperties =
+        registerOutput<List<SystemTopicEventSubscriptionDeliveryProperty>?>(
+          'deliveryProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SystemTopicEventSubscriptionDeliveryProperty.fromMap,
+            ),
+          ),
+        );
     eventDeliverySchema = registerOutput<String?>('eventDeliverySchema');
     eventhubEndpointId = registerOutput<String>('eventhubEndpointId');
     expirationTimeUtc = registerOutput<String?>('expirationTimeUtc');
-    hybridConnectionEndpointId = registerOutput<String>('hybridConnectionEndpointId');
-    includedEventTypes = registerOutput<List<String>>('includedEventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hybridConnectionEndpointId = registerOutput<String>(
+      'hybridConnectionEndpointId',
+    );
+    includedEventTypes = registerOutput<List<String>>(
+      'includedEventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retryPolicy = registerOutput<SystemTopicEventSubscriptionRetryPolicy>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceBusQueueEndpointId = registerOutput<String?>('serviceBusQueueEndpointId');
-    serviceBusTopicEndpointId = registerOutput<String?>('serviceBusTopicEndpointId');
-    storageBlobDeadLetterDestination = registerOutput<SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?>('storageBlobDeadLetterDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionStorageBlobDeadLetterDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageQueueEndpoint = registerOutput<SystemTopicEventSubscriptionStorageQueueEndpoint?>('storageQueueEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionStorageQueueEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjectFilter = registerOutput<SystemTopicEventSubscriptionSubjectFilter?>('subjectFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionSubjectFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<SystemTopicEventSubscriptionRetryPolicy>(
+      'retryPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SystemTopicEventSubscriptionRetryPolicy.fromMap,
+      ),
+    );
+    serviceBusQueueEndpointId = registerOutput<String?>(
+      'serviceBusQueueEndpointId',
+    );
+    serviceBusTopicEndpointId = registerOutput<String?>(
+      'serviceBusTopicEndpointId',
+    );
+    storageBlobDeadLetterDestination =
+        registerOutput<
+          SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?
+        >(
+          'storageBlobDeadLetterDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionStorageBlobDeadLetterDestination
+                .fromMap,
+          ),
+        );
+    storageQueueEndpoint =
+        registerOutput<SystemTopicEventSubscriptionStorageQueueEndpoint?>(
+          'storageQueueEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionStorageQueueEndpoint.fromMap,
+          ),
+        );
+    subjectFilter = registerOutput<SystemTopicEventSubscriptionSubjectFilter?>(
+      'subjectFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SystemTopicEventSubscriptionSubjectFilter.fromMap,
+      ),
+    );
     systemTopic = registerOutput<String>('systemTopic');
-    webhookEndpoint = registerOutput<SystemTopicEventSubscriptionWebhookEndpoint?>('webhookEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionWebhookEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    webhookEndpoint =
+        registerOutput<SystemTopicEventSubscriptionWebhookEndpoint?>(
+          'webhookEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionWebhookEndpoint.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [SystemTopicEventSubscription] resource.
@@ -545,27 +766,121 @@ class SystemTopicEventSubscription extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    advancedFilter = registerOutput<SystemTopicEventSubscriptionAdvancedFilter?>('advancedFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionAdvancedFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    advancedFilteringOnArraysEnabled = registerOutput<bool?>('advancedFilteringOnArraysEnabled');
-    azureFunctionEndpoint = registerOutput<SystemTopicEventSubscriptionAzureFunctionEndpoint?>('azureFunctionEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionAzureFunctionEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterIdentity = registerOutput<SystemTopicEventSubscriptionDeadLetterIdentity?>('deadLetterIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionDeadLetterIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryIdentity = registerOutput<SystemTopicEventSubscriptionDeliveryIdentity?>('deliveryIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionDeliveryIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deliveryProperties = registerOutput<List<SystemTopicEventSubscriptionDeliveryProperty>?>('deliveryProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SystemTopicEventSubscriptionDeliveryProperty>(guardedValue, (value) => SystemTopicEventSubscriptionDeliveryProperty.fromMap((value as Map).cast<String, dynamic>())); });
+    advancedFilter =
+        registerOutput<SystemTopicEventSubscriptionAdvancedFilter?>(
+          'advancedFilter',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionAdvancedFilter.fromMap,
+          ),
+        );
+    advancedFilteringOnArraysEnabled = registerOutput<bool?>(
+      'advancedFilteringOnArraysEnabled',
+    );
+    azureFunctionEndpoint =
+        registerOutput<SystemTopicEventSubscriptionAzureFunctionEndpoint?>(
+          'azureFunctionEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionAzureFunctionEndpoint.fromMap,
+          ),
+        );
+    deadLetterIdentity =
+        registerOutput<SystemTopicEventSubscriptionDeadLetterIdentity?>(
+          'deadLetterIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionDeadLetterIdentity.fromMap,
+          ),
+        );
+    deliveryIdentity =
+        registerOutput<SystemTopicEventSubscriptionDeliveryIdentity?>(
+          'deliveryIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionDeliveryIdentity.fromMap,
+          ),
+        );
+    deliveryProperties =
+        registerOutput<List<SystemTopicEventSubscriptionDeliveryProperty>?>(
+          'deliveryProperties',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SystemTopicEventSubscriptionDeliveryProperty.fromMap,
+            ),
+          ),
+        );
     eventDeliverySchema = registerOutput<String?>('eventDeliverySchema');
     eventhubEndpointId = registerOutput<String>('eventhubEndpointId');
     expirationTimeUtc = registerOutput<String?>('expirationTimeUtc');
-    hybridConnectionEndpointId = registerOutput<String>('hybridConnectionEndpointId');
-    includedEventTypes = registerOutput<List<String>>('includedEventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<List<String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    hybridConnectionEndpointId = registerOutput<String>(
+      'hybridConnectionEndpointId',
+    );
+    includedEventTypes = registerOutput<List<String>>(
+      'includedEventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<List<String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retryPolicy = registerOutput<SystemTopicEventSubscriptionRetryPolicy>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceBusQueueEndpointId = registerOutput<String?>('serviceBusQueueEndpointId');
-    serviceBusTopicEndpointId = registerOutput<String?>('serviceBusTopicEndpointId');
-    storageBlobDeadLetterDestination = registerOutput<SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?>('storageBlobDeadLetterDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionStorageBlobDeadLetterDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageQueueEndpoint = registerOutput<SystemTopicEventSubscriptionStorageQueueEndpoint?>('storageQueueEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionStorageQueueEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subjectFilter = registerOutput<SystemTopicEventSubscriptionSubjectFilter?>('subjectFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionSubjectFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<SystemTopicEventSubscriptionRetryPolicy>(
+      'retryPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SystemTopicEventSubscriptionRetryPolicy.fromMap,
+      ),
+    );
+    serviceBusQueueEndpointId = registerOutput<String?>(
+      'serviceBusQueueEndpointId',
+    );
+    serviceBusTopicEndpointId = registerOutput<String?>(
+      'serviceBusTopicEndpointId',
+    );
+    storageBlobDeadLetterDestination =
+        registerOutput<
+          SystemTopicEventSubscriptionStorageBlobDeadLetterDestination?
+        >(
+          'storageBlobDeadLetterDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionStorageBlobDeadLetterDestination
+                .fromMap,
+          ),
+        );
+    storageQueueEndpoint =
+        registerOutput<SystemTopicEventSubscriptionStorageQueueEndpoint?>(
+          'storageQueueEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionStorageQueueEndpoint.fromMap,
+          ),
+        );
+    subjectFilter = registerOutput<SystemTopicEventSubscriptionSubjectFilter?>(
+      'subjectFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SystemTopicEventSubscriptionSubjectFilter.fromMap,
+      ),
+    );
     systemTopic = registerOutput<String>('systemTopic');
-    webhookEndpoint = registerOutput<SystemTopicEventSubscriptionWebhookEndpoint?>('webhookEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemTopicEventSubscriptionWebhookEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    webhookEndpoint =
+        registerOutput<SystemTopicEventSubscriptionWebhookEndpoint?>(
+          'webhookEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SystemTopicEventSubscriptionWebhookEndpoint.fromMap,
+          ),
+        );
   }
 }

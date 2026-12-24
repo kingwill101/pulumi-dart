@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserSettingsToolbarConfiguration {
+class const UserSettingsToolbarConfiguration({
   /// List of toolbar items to be hidden.
-  final pulumi.Input<List<String>?>? hiddenToolbarItems;
+  final pulumi.Input<List<String>?>? hiddenToolbarItems,
+
   /// Maximum display resolution that is allowed for the session.
-  final pulumi.Input<String?>? maxDisplayResolution;
+  final pulumi.Input<String?>? maxDisplayResolution,
+
   /// Type of toolbar displayed during the session.
-  final pulumi.Input<String?>? toolbarType;
+  final pulumi.Input<String?>? toolbarType,
+
   /// Visual mode of the toolbar.
-  final pulumi.Input<String?>? visualMode;
-
-  /// Creates a new [UserSettingsToolbarConfiguration].
-  /// [hiddenToolbarItems] List of toolbar items to be hidden.
-  /// [maxDisplayResolution] Maximum display resolution that is allowed for the session.
-  /// [toolbarType] Type of toolbar displayed during the session.
-  /// [visualMode] Visual mode of the toolbar.
-  const UserSettingsToolbarConfiguration({
-    this.hiddenToolbarItems,
-    this.maxDisplayResolution,
-    this.toolbarType,
-    this.visualMode,
-  });
-
+  final pulumi.Input<String?>? visualMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hiddenToolbarItems': ?hiddenToolbarItems,
@@ -33,12 +24,24 @@ class UserSettingsToolbarConfiguration {
     };
   }
 
-  factory UserSettingsToolbarConfiguration.fromMap(Map<String, dynamic> map) {
-    return UserSettingsToolbarConfiguration(
-      hiddenToolbarItems: (() { final guardedValue = map['hiddenToolbarItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      maxDisplayResolution: (() { final guardedValue = map['maxDisplayResolution']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      toolbarType: (() { final guardedValue = map['toolbarType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      visualMode: (() { final guardedValue = map['visualMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hiddenToolbarItems: pulumi.decodeOptionalInput(
+        map['hiddenToolbarItems'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      maxDisplayResolution: pulumi.decodeOptionalInput(
+        map['maxDisplayResolution'],
+        pulumi.decodeString,
+      ),
+      toolbarType: pulumi.decodeOptionalInput(
+        map['toolbarType'],
+        pulumi.decodeString,
+      ),
+      visualMode: pulumi.decodeOptionalInput(
+        map['visualMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

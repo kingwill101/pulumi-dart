@@ -3,18 +3,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Catalog claim for a discount.
-class CatalogClaimsItemResponse {
-  final pulumi.Input<String?>? catalogClaimsItemType;
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [CatalogClaimsItemResponse].
-  /// [catalogClaimsItemType] Optional.
-  /// [value] Optional.
-  const CatalogClaimsItemResponse({
-    this.catalogClaimsItemType,
-    this.value,
-  });
-
+class const CatalogClaimsItemResponse({
+  final pulumi.Input<String?>? catalogClaimsItemType,
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogClaimsItemType': ?catalogClaimsItemType,
@@ -22,10 +14,13 @@ class CatalogClaimsItemResponse {
     };
   }
 
-  factory CatalogClaimsItemResponse.fromMap(Map<String, dynamic> map) {
-    return CatalogClaimsItemResponse(
-      catalogClaimsItemType: (() { final guardedValue = map['catalogClaimsItemType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogClaimsItemType: pulumi.decodeOptionalInput(
+        map['catalogClaimsItemType'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

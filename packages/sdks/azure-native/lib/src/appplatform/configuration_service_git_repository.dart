@@ -3,64 +3,46 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Git repository property payload for Application Configuration Service
-class ConfigurationServiceGitRepository {
+class const ConfigurationServiceGitRepository({
   /// Resource Id of CA certificate for https URL of Git repository.
-  final pulumi.Input<String?>? caCertResourceId;
+  final pulumi.Input<String?>? caCertResourceId,
+
   /// Git libraries used to support various repository providers
-  final pulumi.Input<dynamic>? gitImplementation;
+  final pulumi.Input<dynamic>? gitImplementation,
+
   /// Public sshKey of git repository.
-  final pulumi.Input<String?>? hostKey;
+  final pulumi.Input<String?>? hostKey,
+
   /// SshKey algorithm of git repository.
-  final pulumi.Input<String?>? hostKeyAlgorithm;
+  final pulumi.Input<String?>? hostKeyAlgorithm,
+
   /// Label of the repository
-  final pulumi.Input<String> label;
+  required final pulumi.Input<String> label,
+
   /// Name of the repository
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Password of git repository basic auth.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Collection of patterns of the repository
-  final pulumi.Input<List<String>> patterns;
+  required final pulumi.Input<List<String>> patterns,
+
   /// Private sshKey algorithm of git repository.
-  final pulumi.Input<String?>? privateKey;
+  final pulumi.Input<String?>? privateKey,
+
   /// Searching path of the repository
-  final pulumi.Input<List<String>?>? searchPaths;
+  final pulumi.Input<List<String>?>? searchPaths,
+
   /// Strict host key checking or not.
-  final pulumi.Input<bool?>? strictHostKeyChecking;
+  final pulumi.Input<bool?>? strictHostKeyChecking,
+
   /// URI of the repository
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// Username of git repository basic auth.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [ConfigurationServiceGitRepository].
-  /// [caCertResourceId] Resource Id of CA certificate for https URL of Git repository.
-  /// [gitImplementation] Git libraries used to support various repository providers
-  /// [hostKey] Public sshKey of git repository.
-  /// [hostKeyAlgorithm] SshKey algorithm of git repository.
-  /// [label] Label of the repository
-  /// [name] Name of the repository
-  /// [password] Password of git repository basic auth.
-  /// [patterns] Collection of patterns of the repository
-  /// [privateKey] Private sshKey algorithm of git repository.
-  /// [searchPaths] Searching path of the repository
-  /// [strictHostKeyChecking] Strict host key checking or not.
-  /// [uri] URI of the repository
-  /// [username] Username of git repository basic auth.
-  const ConfigurationServiceGitRepository({
-    this.caCertResourceId,
-    this.gitImplementation,
-    this.hostKey,
-    this.hostKeyAlgorithm,
-    required this.label,
-    required this.name,
-    this.password,
-    required this.patterns,
-    this.privateKey,
-    this.searchPaths,
-    this.strictHostKeyChecking,
-    required this.uri,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caCertResourceId': ?caCertResourceId,
@@ -79,21 +61,48 @@ class ConfigurationServiceGitRepository {
     };
   }
 
-  factory ConfigurationServiceGitRepository.fromMap(Map<String, dynamic> map) {
-    return ConfigurationServiceGitRepository(
-      caCertResourceId: (() { final guardedValue = map['caCertResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gitImplementation: (() { final guardedValue = map['gitImplementation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      hostKey: (() { final guardedValue = map['hostKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hostKeyAlgorithm: (() { final guardedValue = map['hostKeyAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: pulumi.Input.fromValue(map['label'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      patterns: pulumi.Input.fromValue((map['patterns'] as List).cast<String>()),
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      searchPaths: (() { final guardedValue = map['searchPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      strictHostKeyChecking: (() { final guardedValue = map['strictHostKeyChecking']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caCertResourceId: pulumi.decodeOptionalInput(
+        map['caCertResourceId'],
+        pulumi.decodeString,
+      ),
+      gitImplementation: pulumi.decodeOptionalInput(
+        map['gitImplementation'],
+        (value) => value,
+      ),
+      hostKey: pulumi.decodeOptionalInput(map['hostKey'], pulumi.decodeString),
+      hostKeyAlgorithm: pulumi.decodeOptionalInput(
+        map['hostKeyAlgorithm'],
+        pulumi.decodeString,
+      ),
+      label: pulumi.decodeInput(map['label'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      patterns: pulumi.decodeInput(
+        map['patterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        pulumi.decodeString,
+      ),
+      searchPaths: pulumi.decodeOptionalInput(
+        map['searchPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      strictHostKeyChecking: pulumi.decodeOptionalInput(
+        map['strictHostKeyChecking'],
+        pulumi.decodeBool,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

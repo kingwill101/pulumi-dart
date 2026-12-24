@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterWindowsProfile {
+class const GetKubernetesClusterWindowsProfile({
   /// The username associated with the administrator account of the Windows VMs.
-  final pulumi.Input<String> adminUsername;
-
-  /// Creates a new [GetKubernetesClusterWindowsProfile].
-  /// [adminUsername] The username associated with the administrator account of the Windows VMs.
-  const GetKubernetesClusterWindowsProfile({
-    required this.adminUsername,
-  });
-
+  required final pulumi.Input<String> adminUsername,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'adminUsername': adminUsername,
-    };
+    return <String, dynamic>{'adminUsername': adminUsername};
   }
 
-  factory GetKubernetesClusterWindowsProfile.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterWindowsProfile(
-      adminUsername: pulumi.Input.fromValue(map['adminUsername'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminUsername: pulumi.decodeInput(
+        map['adminUsername'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

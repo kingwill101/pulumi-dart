@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceBinding.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1beta1_get_service_binding_networkservices_v1beta1_args_doc}
-class GetServiceBindingNetworkservicesV1beta1Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> serviceBindingId;
-
-  /// Creates a new [GetServiceBindingNetworkservicesV1beta1Args].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [serviceBindingId] Required.
-  const GetServiceBindingNetworkservicesV1beta1Args({
-    required this.location,
-    this.project,
-    required this.serviceBindingId,
-  });
-
+class const GetServiceBindingNetworkservicesV1beta1Args({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> serviceBindingId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetServiceBindingNetworkservicesV1beta1Args {
     };
   }
 
-  factory GetServiceBindingNetworkservicesV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetServiceBindingNetworkservicesV1beta1Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBindingId: pulumi.Input.fromValue(map['serviceBindingId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceBindingId: pulumi.decodeInput(
+        map['serviceBindingId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

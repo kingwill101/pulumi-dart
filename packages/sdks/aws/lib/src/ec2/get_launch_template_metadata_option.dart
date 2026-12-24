@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchTemplateMetadataOption {
-  final pulumi.Input<String> httpEndpoint;
-  final pulumi.Input<String> httpProtocolIpv6;
-  final pulumi.Input<int> httpPutResponseHopLimit;
-  final pulumi.Input<String> httpTokens;
-  final pulumi.Input<String> instanceMetadataTags;
-
-  /// Creates a new [GetLaunchTemplateMetadataOption].
-  /// [httpEndpoint] Required.
-  /// [httpProtocolIpv6] Required.
-  /// [httpPutResponseHopLimit] Required.
-  /// [httpTokens] Required.
-  /// [instanceMetadataTags] Required.
-  const GetLaunchTemplateMetadataOption({
-    required this.httpEndpoint,
-    required this.httpProtocolIpv6,
-    required this.httpPutResponseHopLimit,
-    required this.httpTokens,
-    required this.instanceMetadataTags,
-  });
-
+class const GetLaunchTemplateMetadataOption({
+  required final pulumi.Input<String> httpEndpoint,
+  required final pulumi.Input<String> httpProtocolIpv6,
+  required final pulumi.Input<int> httpPutResponseHopLimit,
+  required final pulumi.Input<String> httpTokens,
+  required final pulumi.Input<String> instanceMetadataTags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpEndpoint': httpEndpoint,
@@ -33,13 +19,25 @@ class GetLaunchTemplateMetadataOption {
     };
   }
 
-  factory GetLaunchTemplateMetadataOption.fromMap(Map<String, dynamic> map) {
-    return GetLaunchTemplateMetadataOption(
-      httpEndpoint: pulumi.Input.fromValue(map['httpEndpoint'] as String),
-      httpProtocolIpv6: pulumi.Input.fromValue(map['httpProtocolIpv6'] as String),
-      httpPutResponseHopLimit: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['httpPutResponseHopLimit'])),
-      httpTokens: pulumi.Input.fromValue(map['httpTokens'] as String),
-      instanceMetadataTags: pulumi.Input.fromValue(map['instanceMetadataTags'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpEndpoint: pulumi.decodeInput(
+        map['httpEndpoint'],
+        pulumi.decodeString,
+      ),
+      httpProtocolIpv6: pulumi.decodeInput(
+        map['httpProtocolIpv6'],
+        pulumi.decodeString,
+      ),
+      httpPutResponseHopLimit: pulumi.decodeInput(
+        map['httpPutResponseHopLimit'],
+        pulumi.decodeInt,
+      ),
+      httpTokens: pulumi.decodeInput(map['httpTokens'], pulumi.decodeString),
+      instanceMetadataTags: pulumi.decodeInput(
+        map['instanceMetadataTags'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

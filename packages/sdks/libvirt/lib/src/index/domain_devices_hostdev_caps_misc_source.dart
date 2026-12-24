@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesHostdevCapsMiscSource {
+class const DomainDevicesHostdevCapsMiscSource({
   /// Defines character-specific attributes for the source of the miscellaneous capabilities.
-  final pulumi.Input<String> char;
-
-  /// Creates a new [DomainDevicesHostdevCapsMiscSource].
-  /// [char] Defines character-specific attributes for the source of the miscellaneous capabilities.
-  const DomainDevicesHostdevCapsMiscSource({
-    required this.char,
-  });
-
+  required final pulumi.Input<String> char,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'char': char,
-    };
+    return <String, dynamic>{'char': char};
   }
 
-  factory DomainDevicesHostdevCapsMiscSource.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesHostdevCapsMiscSource(
-      char: pulumi.Input.fromValue(map['char'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(char: pulumi.decodeInput(map['char'], pulumi.decodeString));
   }
 }

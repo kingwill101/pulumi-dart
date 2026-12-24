@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_result.dart';
 import 'get_action_gateway_connection_args.dart';
 import 'get_action_gateway_connection_result.dart';
@@ -288,10 +289,7 @@ import 'get_vpc_result.dart';
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetAccountResult> getAccount(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetAccountResult> getAccount({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'digitalocean:index/getAccount:getAccount',
@@ -301,15 +299,16 @@ Future<GetAccountResult> getAccount(
   return GetAccountResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountResult> getAccountOutput(
-  {
+pulumi.Output<GetAccountResult> getAccountOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAccount:getAccount',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAccount:getAccount',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Get information about an [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)
@@ -456,15 +455,18 @@ Future<GetActionGatewayConnectionResult> getActionGatewayConnection(
   return GetActionGatewayConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetActionGatewayConnectionResult> getActionGatewayConnectionOutput(
+pulumi.Output<GetActionGatewayConnectionResult>
+getActionGatewayConnectionOutput(
   GetActionGatewayConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getActionGatewayConnection:getActionGatewayConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionGatewayConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getActionGatewayConnection:getActionGatewayConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionGatewayConnectionResult.fromMap);
 }
 
 /// Get information about an [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)
@@ -828,11 +830,13 @@ pulumi.Output<GetActionGatewayEndpointResult> getActionGatewayEndpointOutput(
   GetActionGatewayEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getActionGatewayEndpoint:getActionGatewayEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionGatewayEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getActionGatewayEndpoint:getActionGatewayEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionGatewayEndpointResult.fromMap);
 }
 
 /// Get information about an [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)
@@ -1004,7 +1008,8 @@ pulumi.Output<GetActionGatewayEndpointResult> getActionGatewayEndpointOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_action_gateway_provider_credential_get_action_gateway_provider_credential_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetActionGatewayProviderCredentialResult> getActionGatewayProviderCredential(
+Future<GetActionGatewayProviderCredentialResult>
+getActionGatewayProviderCredential(
   GetActionGatewayProviderCredentialArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1017,15 +1022,18 @@ Future<GetActionGatewayProviderCredentialResult> getActionGatewayProviderCredent
   return GetActionGatewayProviderCredentialResult.fromMap(result);
 }
 
-pulumi.Output<GetActionGatewayProviderCredentialResult> getActionGatewayProviderCredentialOutput(
+pulumi.Output<GetActionGatewayProviderCredentialResult>
+getActionGatewayProviderCredentialOutput(
   GetActionGatewayProviderCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getActionGatewayProviderCredential:getActionGatewayProviderCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionGatewayProviderCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getActionGatewayProviderCredential:getActionGatewayProviderCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionGatewayProviderCredentialResult.fromMap);
 }
 
 /// Get information on the [Action Gateway](https://docs.digitalocean.com/products/managed-agents/action-gateway/)
@@ -1190,11 +1198,13 @@ pulumi.Output<GetActionGatewayProvidersResult> getActionGatewayProvidersOutput(
   GetActionGatewayProvidersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getActionGatewayProviders:getActionGatewayProviders',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionGatewayProvidersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getActionGatewayProviders:getActionGatewayProviders',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionGatewayProvidersResult.fromMap);
 }
 
 /// Get information about the latest or a specific version of an
@@ -1335,11 +1345,13 @@ pulumi.Output<GetActionGatewayToolbeltResult> getActionGatewayToolbeltOutput(
   GetActionGatewayToolbeltArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getActionGatewayToolbelt:getActionGatewayToolbelt',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActionGatewayToolbeltResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getActionGatewayToolbelt:getActionGatewayToolbelt',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActionGatewayToolbeltResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_agent_get_agent_platform_agent_args_doc}
@@ -1361,11 +1373,13 @@ pulumi.Output<GetAgentPlatformAgentResult> getAgentPlatformAgentOutput(
   GetAgentPlatformAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformAgent:getAgentPlatformAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformAgent:getAgentPlatformAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformAgentResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_agent_versions_get_agent_platform_agent_versions_args_doc}
@@ -1383,15 +1397,18 @@ Future<GetAgentPlatformAgentVersionsResult> getAgentPlatformAgentVersions(
   return GetAgentPlatformAgentVersionsResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformAgentVersionsResult> getAgentPlatformAgentVersionsOutput(
+pulumi.Output<GetAgentPlatformAgentVersionsResult>
+getAgentPlatformAgentVersionsOutput(
   GetAgentPlatformAgentVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformAgentVersions:getAgentPlatformAgentVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformAgentVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformAgentVersions:getAgentPlatformAgentVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformAgentVersionsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_agents_get_agent_platform_agents_args_doc}
@@ -1413,16 +1430,19 @@ pulumi.Output<GetAgentPlatformAgentsResult> getAgentPlatformAgentsOutput(
   GetAgentPlatformAgentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformAgents:getAgentPlatformAgents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformAgentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformAgents:getAgentPlatformAgents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformAgentsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_agents_by_openai_api_key_get_agent_platform_agents_by_openai_api_key_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAgentPlatformAgentsByOpenaiApiKeyResult> getAgentPlatformAgentsByOpenaiApiKey(
+Future<GetAgentPlatformAgentsByOpenaiApiKeyResult>
+getAgentPlatformAgentsByOpenaiApiKey(
   GetAgentPlatformAgentsByOpenaiApiKeyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1435,15 +1455,18 @@ Future<GetAgentPlatformAgentsByOpenaiApiKeyResult> getAgentPlatformAgentsByOpena
   return GetAgentPlatformAgentsByOpenaiApiKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformAgentsByOpenaiApiKeyResult> getAgentPlatformAgentsByOpenaiApiKeyOutput(
+pulumi.Output<GetAgentPlatformAgentsByOpenaiApiKeyResult>
+getAgentPlatformAgentsByOpenaiApiKeyOutput(
   GetAgentPlatformAgentsByOpenaiApiKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformAgentsByOpenaiApiKey:getAgentPlatformAgentsByOpenaiApiKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformAgentsByOpenaiApiKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformAgentsByOpenaiApiKey:getAgentPlatformAgentsByOpenaiApiKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformAgentsByOpenaiApiKeyResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_custom_model_get_agent_platform_custom_model_args_doc}
@@ -1461,15 +1484,18 @@ Future<GetAgentPlatformCustomModelResult> getAgentPlatformCustomModel(
   return GetAgentPlatformCustomModelResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformCustomModelResult> getAgentPlatformCustomModelOutput(
+pulumi.Output<GetAgentPlatformCustomModelResult>
+getAgentPlatformCustomModelOutput(
   GetAgentPlatformCustomModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformCustomModel:getAgentPlatformCustomModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformCustomModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformCustomModel:getAgentPlatformCustomModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformCustomModelResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_custom_models_get_agent_platform_custom_models_args_doc}
@@ -1487,15 +1513,18 @@ Future<GetAgentPlatformCustomModelsResult> getAgentPlatformCustomModels(
   return GetAgentPlatformCustomModelsResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformCustomModelsResult> getAgentPlatformCustomModelsOutput(
+pulumi.Output<GetAgentPlatformCustomModelsResult>
+getAgentPlatformCustomModelsOutput(
   GetAgentPlatformCustomModelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformCustomModels:getAgentPlatformCustomModels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformCustomModelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformCustomModels:getAgentPlatformCustomModels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformCustomModelsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_indexing_job_get_agent_platform_indexing_job_args_doc}
@@ -1513,20 +1542,24 @@ Future<GetAgentPlatformIndexingJobResult> getAgentPlatformIndexingJob(
   return GetAgentPlatformIndexingJobResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformIndexingJobResult> getAgentPlatformIndexingJobOutput(
+pulumi.Output<GetAgentPlatformIndexingJobResult>
+getAgentPlatformIndexingJobOutput(
   GetAgentPlatformIndexingJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformIndexingJob:getAgentPlatformIndexingJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformIndexingJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformIndexingJob:getAgentPlatformIndexingJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformIndexingJobResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_indexing_job_data_sources_get_agent_platform_indexing_job_data_sources_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAgentPlatformIndexingJobDataSourcesResult> getAgentPlatformIndexingJobDataSources(
+Future<GetAgentPlatformIndexingJobDataSourcesResult>
+getAgentPlatformIndexingJobDataSources(
   GetAgentPlatformIndexingJobDataSourcesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1539,15 +1572,18 @@ Future<GetAgentPlatformIndexingJobDataSourcesResult> getAgentPlatformIndexingJob
   return GetAgentPlatformIndexingJobDataSourcesResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformIndexingJobDataSourcesResult> getAgentPlatformIndexingJobDataSourcesOutput(
+pulumi.Output<GetAgentPlatformIndexingJobDataSourcesResult>
+getAgentPlatformIndexingJobDataSourcesOutput(
   GetAgentPlatformIndexingJobDataSourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformIndexingJobDataSources:getAgentPlatformIndexingJobDataSources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformIndexingJobDataSourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformIndexingJobDataSources:getAgentPlatformIndexingJobDataSources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformIndexingJobDataSourcesResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_knowledge_base_get_agent_platform_knowledge_base_args_doc}
@@ -1565,20 +1601,24 @@ Future<GetAgentPlatformKnowledgeBaseResult> getAgentPlatformKnowledgeBase(
   return GetAgentPlatformKnowledgeBaseResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformKnowledgeBaseResult> getAgentPlatformKnowledgeBaseOutput(
+pulumi.Output<GetAgentPlatformKnowledgeBaseResult>
+getAgentPlatformKnowledgeBaseOutput(
   GetAgentPlatformKnowledgeBaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformKnowledgeBase:getAgentPlatformKnowledgeBase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformKnowledgeBaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformKnowledgeBase:getAgentPlatformKnowledgeBase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformKnowledgeBaseResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_knowledge_base_data_sources_get_agent_platform_knowledge_base_data_sources_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAgentPlatformKnowledgeBaseDataSourcesResult> getAgentPlatformKnowledgeBaseDataSources(
+Future<GetAgentPlatformKnowledgeBaseDataSourcesResult>
+getAgentPlatformKnowledgeBaseDataSources(
   GetAgentPlatformKnowledgeBaseDataSourcesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1591,20 +1631,24 @@ Future<GetAgentPlatformKnowledgeBaseDataSourcesResult> getAgentPlatformKnowledge
   return GetAgentPlatformKnowledgeBaseDataSourcesResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformKnowledgeBaseDataSourcesResult> getAgentPlatformKnowledgeBaseDataSourcesOutput(
+pulumi.Output<GetAgentPlatformKnowledgeBaseDataSourcesResult>
+getAgentPlatformKnowledgeBaseDataSourcesOutput(
   GetAgentPlatformKnowledgeBaseDataSourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformKnowledgeBaseDataSources:getAgentPlatformKnowledgeBaseDataSources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformKnowledgeBaseDataSourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformKnowledgeBaseDataSources:getAgentPlatformKnowledgeBaseDataSources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformKnowledgeBaseDataSourcesResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_knowledge_base_indexing_jobs_get_agent_platform_knowledge_base_indexing_jobs_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAgentPlatformKnowledgeBaseIndexingJobsResult> getAgentPlatformKnowledgeBaseIndexingJobs(
+Future<GetAgentPlatformKnowledgeBaseIndexingJobsResult>
+getAgentPlatformKnowledgeBaseIndexingJobs(
   GetAgentPlatformKnowledgeBaseIndexingJobsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1617,15 +1661,18 @@ Future<GetAgentPlatformKnowledgeBaseIndexingJobsResult> getAgentPlatformKnowledg
   return GetAgentPlatformKnowledgeBaseIndexingJobsResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformKnowledgeBaseIndexingJobsResult> getAgentPlatformKnowledgeBaseIndexingJobsOutput(
+pulumi.Output<GetAgentPlatformKnowledgeBaseIndexingJobsResult>
+getAgentPlatformKnowledgeBaseIndexingJobsOutput(
   GetAgentPlatformKnowledgeBaseIndexingJobsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformKnowledgeBaseIndexingJobs:getAgentPlatformKnowledgeBaseIndexingJobs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformKnowledgeBaseIndexingJobsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformKnowledgeBaseIndexingJobs:getAgentPlatformKnowledgeBaseIndexingJobs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformKnowledgeBaseIndexingJobsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_knowledge_bases_get_agent_platform_knowledge_bases_args_doc}
@@ -1643,15 +1690,18 @@ Future<GetAgentPlatformKnowledgeBasesResult> getAgentPlatformKnowledgeBases(
   return GetAgentPlatformKnowledgeBasesResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformKnowledgeBasesResult> getAgentPlatformKnowledgeBasesOutput(
+pulumi.Output<GetAgentPlatformKnowledgeBasesResult>
+getAgentPlatformKnowledgeBasesOutput(
   GetAgentPlatformKnowledgeBasesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformKnowledgeBases:getAgentPlatformKnowledgeBases',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformKnowledgeBasesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformKnowledgeBases:getAgentPlatformKnowledgeBases',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformKnowledgeBasesResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_models_get_agent_platform_models_args_doc}
@@ -1673,11 +1723,13 @@ pulumi.Output<GetAgentPlatformModelsResult> getAgentPlatformModelsOutput(
   GetAgentPlatformModelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformModels:getAgentPlatformModels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformModelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformModels:getAgentPlatformModels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformModelsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_openai_api_key_get_agent_platform_openai_api_key_args_doc}
@@ -1695,15 +1747,18 @@ Future<GetAgentPlatformOpenaiApiKeyResult> getAgentPlatformOpenaiApiKey(
   return GetAgentPlatformOpenaiApiKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformOpenaiApiKeyResult> getAgentPlatformOpenaiApiKeyOutput(
+pulumi.Output<GetAgentPlatformOpenaiApiKeyResult>
+getAgentPlatformOpenaiApiKeyOutput(
   GetAgentPlatformOpenaiApiKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformOpenaiApiKey:getAgentPlatformOpenaiApiKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformOpenaiApiKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformOpenaiApiKey:getAgentPlatformOpenaiApiKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformOpenaiApiKeyResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_openai_api_keys_get_agent_platform_openai_api_keys_args_doc}
@@ -1721,15 +1776,18 @@ Future<GetAgentPlatformOpenaiApiKeysResult> getAgentPlatformOpenaiApiKeys(
   return GetAgentPlatformOpenaiApiKeysResult.fromMap(result);
 }
 
-pulumi.Output<GetAgentPlatformOpenaiApiKeysResult> getAgentPlatformOpenaiApiKeysOutput(
+pulumi.Output<GetAgentPlatformOpenaiApiKeysResult>
+getAgentPlatformOpenaiApiKeysOutput(
   GetAgentPlatformOpenaiApiKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformOpenaiApiKeys:getAgentPlatformOpenaiApiKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformOpenaiApiKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformOpenaiApiKeys:getAgentPlatformOpenaiApiKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformOpenaiApiKeysResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_agent_platform_regions_get_agent_platform_regions_args_doc}
@@ -1751,11 +1809,13 @@ pulumi.Output<GetAgentPlatformRegionsResult> getAgentPlatformRegionsOutput(
   GetAgentPlatformRegionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getAgentPlatformRegions:getAgentPlatformRegions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPlatformRegionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getAgentPlatformRegions:getAgentPlatformRegions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPlatformRegionsResult.fromMap);
 }
 
 /// Get information on a DigitalOcean App.
@@ -1896,11 +1956,13 @@ pulumi.Output<GetAppResult> getAppOutput(
   GetAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getApp:getApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getApp:getApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppResult.fromMap);
 }
 
 /// Get information on a BYOIP (Bring Your Own IP) prefix. This data source provides the
@@ -2216,11 +2278,13 @@ pulumi.Output<GetByoipPrefixResult> getByoipPrefixOutput(
   GetByoipPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getByoipPrefix:getByoipPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetByoipPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getByoipPrefix:getByoipPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetByoipPrefixResult.fromMap);
 }
 
 /// Get information about IP addresses that have been **already assigned** from a
@@ -2338,11 +2402,13 @@ pulumi.Output<GetByoipPrefixResourcesResult> getByoipPrefixResourcesOutput(
   GetByoipPrefixResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getByoipPrefixResources:getByoipPrefixResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetByoipPrefixResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getByoipPrefixResources:getByoipPrefixResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetByoipPrefixResourcesResult.fromMap);
 }
 
 /// Get information on a certificate. This data source provides the name, type, state,
@@ -2474,11 +2540,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_container_registries_get_container_registries_args_doc}
@@ -2500,11 +2568,13 @@ pulumi.Output<GetContainerRegistriesResult> getContainerRegistriesOutput(
   GetContainerRegistriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getContainerRegistries:getContainerRegistries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerRegistriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getContainerRegistries:getContainerRegistries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerRegistriesResult.fromMap);
 }
 
 /// Get information on a container registry. This data source provides the name as
@@ -2638,11 +2708,13 @@ pulumi.Output<GetContainerRegistryResult> getContainerRegistryOutput(
   GetContainerRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getContainerRegistry:getContainerRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainerRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getContainerRegistry:getContainerRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainerRegistryResult.fromMap);
 }
 
 /// Provides the CA certificate for a DigitalOcean database.
@@ -2781,11 +2853,13 @@ pulumi.Output<GetDatabaseCaResult> getDatabaseCaOutput(
   GetDatabaseCaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDatabaseCa:getDatabaseCa',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseCaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDatabaseCa:getDatabaseCa',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseCaResult.fromMap);
 }
 
 /// Provides information on a DigitalOcean database cluster resource.
@@ -2924,11 +2998,13 @@ pulumi.Output<GetDatabaseClusterResult> getDatabaseClusterOutput(
   GetDatabaseClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDatabaseCluster:getDatabaseCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDatabaseCluster:getDatabaseCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseClusterResult.fromMap);
 }
 
 /// Provides information on a DigitalOcean PostgreSQL database connection pool.
@@ -3102,11 +3178,13 @@ pulumi.Output<GetDatabaseConnectionPoolResult> getDatabaseConnectionPoolOutput(
   GetDatabaseConnectionPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDatabaseConnectionPool:getDatabaseConnectionPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseConnectionPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDatabaseConnectionPool:getDatabaseConnectionPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseConnectionPoolResult.fromMap);
 }
 
 /// Provides access to the metrics credentials for DigitalOcean database clusters. These credentials are account-wide and can be used to access metrics for any database cluster in the account.
@@ -3224,8 +3302,7 @@ pulumi.Output<GetDatabaseConnectionPoolResult> getDatabaseConnectionPoolOutput(
 ///   metricsPassword: ${example.password}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseMetricsCredentialsResult> getDatabaseMetricsCredentials(
-  {
+Future<GetDatabaseMetricsCredentialsResult> getDatabaseMetricsCredentials({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -3237,15 +3314,15 @@ Future<GetDatabaseMetricsCredentialsResult> getDatabaseMetricsCredentials(
   return GetDatabaseMetricsCredentialsResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMetricsCredentialsResult> getDatabaseMetricsCredentialsOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDatabaseMetricsCredentials:getDatabaseMetricsCredentials',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetDatabaseMetricsCredentialsResult.fromMap);
+pulumi.Output<GetDatabaseMetricsCredentialsResult>
+getDatabaseMetricsCredentialsOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDatabaseMetricsCredentials:getDatabaseMetricsCredentials',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetDatabaseMetricsCredentialsResult.fromMap);
 }
 
 /// Provides information on a DigitalOcean database replica.
@@ -3419,11 +3496,13 @@ pulumi.Output<GetDatabaseReplicaResult> getDatabaseReplicaOutput(
   GetDatabaseReplicaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDatabaseReplica:getDatabaseReplica',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseReplicaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDatabaseReplica:getDatabaseReplica',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseReplicaResult.fromMap);
 }
 
 /// Provides information on a DigitalOcean database user resource.
@@ -3597,11 +3676,13 @@ pulumi.Output<GetDatabaseUserResult> getDatabaseUserOutput(
   GetDatabaseUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDatabaseUser:getDatabaseUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDatabaseUser:getDatabaseUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseUserResult.fromMap);
 }
 
 /// Get information on a dedicated inference endpoint for use in other resources. This
@@ -3742,11 +3823,13 @@ pulumi.Output<GetDedicatedInferenceResult> getDedicatedInferenceOutput(
   GetDedicatedInferenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDedicatedInference:getDedicatedInference',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedInferenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDedicatedInference:getDedicatedInference',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedInferenceResult.fromMap);
 }
 
 /// Returns a list of accelerators (GPUs) attached to a dedicated inference endpoint,
@@ -4012,7 +4095,8 @@ pulumi.Output<GetDedicatedInferenceResult> getDedicatedInferenceOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_dedicated_inference_accelerators_get_dedicated_inference_accelerators_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDedicatedInferenceAcceleratorsResult> getDedicatedInferenceAccelerators(
+Future<GetDedicatedInferenceAcceleratorsResult>
+getDedicatedInferenceAccelerators(
   GetDedicatedInferenceAcceleratorsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -4025,15 +4109,18 @@ Future<GetDedicatedInferenceAcceleratorsResult> getDedicatedInferenceAccelerator
   return GetDedicatedInferenceAcceleratorsResult.fromMap(result);
 }
 
-pulumi.Output<GetDedicatedInferenceAcceleratorsResult> getDedicatedInferenceAcceleratorsOutput(
+pulumi.Output<GetDedicatedInferenceAcceleratorsResult>
+getDedicatedInferenceAcceleratorsOutput(
   GetDedicatedInferenceAcceleratorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDedicatedInferenceAccelerators:getDedicatedInferenceAccelerators',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedInferenceAcceleratorsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDedicatedInferenceAccelerators:getDedicatedInferenceAccelerators',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedInferenceAcceleratorsResult.fromMap);
 }
 
 /// Returns the supported GPU and model compatibility matrix for dedicated inference
@@ -4144,10 +4231,8 @@ pulumi.Output<GetDedicatedInferenceAcceleratorsResult> getDedicatedInferenceAcce
 ///   gpuModelConfigs: ${available.gpuModelConfigs}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetDedicatedInferenceGpuModelConfigResult> getDedicatedInferenceGpuModelConfig(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetDedicatedInferenceGpuModelConfigResult>
+getDedicatedInferenceGpuModelConfig({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'digitalocean:index/getDedicatedInferenceGpuModelConfig:getDedicatedInferenceGpuModelConfig',
@@ -4157,15 +4242,17 @@ Future<GetDedicatedInferenceGpuModelConfigResult> getDedicatedInferenceGpuModelC
   return GetDedicatedInferenceGpuModelConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetDedicatedInferenceGpuModelConfigResult> getDedicatedInferenceGpuModelConfigOutput(
-  {
+pulumi.Output<GetDedicatedInferenceGpuModelConfigResult>
+getDedicatedInferenceGpuModelConfigOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDedicatedInferenceGpuModelConfig:getDedicatedInferenceGpuModelConfig',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetDedicatedInferenceGpuModelConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDedicatedInferenceGpuModelConfig:getDedicatedInferenceGpuModelConfig',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetDedicatedInferenceGpuModelConfigResult.fromMap);
 }
 
 /// Returns the available GPU sizes and their configurations for dedicated inference
@@ -4284,8 +4371,7 @@ pulumi.Output<GetDedicatedInferenceGpuModelConfigResult> getDedicatedInferenceGp
 ///   sizes: ${available.sizes}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetDedicatedInferenceSizesResult> getDedicatedInferenceSizes(
-  {
+Future<GetDedicatedInferenceSizesResult> getDedicatedInferenceSizes({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -4297,15 +4383,15 @@ Future<GetDedicatedInferenceSizesResult> getDedicatedInferenceSizes(
   return GetDedicatedInferenceSizesResult.fromMap(result);
 }
 
-pulumi.Output<GetDedicatedInferenceSizesResult> getDedicatedInferenceSizesOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDedicatedInferenceSizes:getDedicatedInferenceSizes',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetDedicatedInferenceSizesResult.fromMap);
+pulumi.Output<GetDedicatedInferenceSizesResult>
+getDedicatedInferenceSizesOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDedicatedInferenceSizes:getDedicatedInferenceSizes',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetDedicatedInferenceSizesResult.fromMap);
 }
 
 /// Returns a list of API tokens for a dedicated inference endpoint, with the ability
@@ -4587,15 +4673,18 @@ Future<GetDedicatedInferenceTokensResult> getDedicatedInferenceTokens(
   return GetDedicatedInferenceTokensResult.fromMap(result);
 }
 
-pulumi.Output<GetDedicatedInferenceTokensResult> getDedicatedInferenceTokensOutput(
+pulumi.Output<GetDedicatedInferenceTokensResult>
+getDedicatedInferenceTokensOutput(
   GetDedicatedInferenceTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDedicatedInferenceTokens:getDedicatedInferenceTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedInferenceTokensResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDedicatedInferenceTokens:getDedicatedInferenceTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedInferenceTokensResult.fromMap);
 }
 
 /// Returns a list of dedicated inference endpoints in your DigitalOcean account,
@@ -5032,11 +5121,13 @@ pulumi.Output<GetDedicatedInferencesResult> getDedicatedInferencesOutput(
   GetDedicatedInferencesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDedicatedInferences:getDedicatedInferences',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDedicatedInferencesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDedicatedInferences:getDedicatedInferences',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDedicatedInferencesResult.fromMap);
 }
 
 /// Get information on a domain. This data source provides the name, TTL, and zone
@@ -5204,11 +5295,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDomain:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDomain:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Get information on domains for use in other resources, with the ability to filter and sort the results.
@@ -5383,11 +5476,13 @@ pulumi.Output<GetDomainsResult> getDomainsOutput(
   GetDomainsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDomains:getDomains',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDomains:getDomains',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainsResult.fromMap);
 }
 
 /// Get information on a Droplet for use in other resources. This data source provides
@@ -5740,11 +5835,13 @@ pulumi.Output<GetDropletResult> getDropletOutput(
   GetDropletArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDroplet:getDroplet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDropletResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDroplet:getDroplet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDropletResult.fromMap);
 }
 
 /// Get information on a Droplet Autoscale pool for use with other managed resources. This datasource provides all the
@@ -5977,11 +6074,13 @@ pulumi.Output<GetDropletAutoscaleResult> getDropletAutoscaleOutput(
   GetDropletAutoscaleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDropletAutoscale:getDropletAutoscale',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDropletAutoscaleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDropletAutoscale:getDropletAutoscale',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDropletAutoscaleResult.fromMap);
 }
 
 /// Droplet snapshots are saved instances of a Droplet. Use this data
@@ -6296,11 +6395,13 @@ pulumi.Output<GetDropletSnapshotResult> getDropletSnapshotOutput(
   GetDropletSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDropletSnapshot:getDropletSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDropletSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDropletSnapshot:getDropletSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDropletSnapshotResult.fromMap);
 }
 
 /// Get information on Droplets for use in other resources, with the ability to filter and sort the results.
@@ -6680,11 +6781,13 @@ pulumi.Output<GetDropletsResult> getDropletsOutput(
   GetDropletsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getDroplets:getDroplets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDropletsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getDroplets:getDroplets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDropletsResult.fromMap);
 }
 
 /// Get information on a DigitalOcean Firewall.
@@ -6825,11 +6928,13 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
   GetFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getFirewall:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getFirewall:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallResult.fromMap);
 }
 
 /// &gt; **Deprecated:** DigitalOcean Floating IPs have been renamed reserved IPs. This data source will be removed in a future release. Please use `digitalocean.ReservedIp` instead.
@@ -6995,11 +7100,13 @@ pulumi.Output<GetFloatingIpResult> getFloatingIpOutput(
   GetFloatingIpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getFloatingIp:getFloatingIp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFloatingIpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getFloatingIp:getFloatingIp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFloatingIpResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_agent_get_gradientai_agent_args_doc}
@@ -7021,11 +7128,13 @@ pulumi.Output<GetGradientaiAgentResult> getGradientaiAgentOutput(
   GetGradientaiAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiAgent:getGradientaiAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiAgent:getGradientaiAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiAgentResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_agent_versions_get_gradientai_agent_versions_args_doc}
@@ -7043,15 +7152,18 @@ Future<GetGradientaiAgentVersionsResult> getGradientaiAgentVersions(
   return GetGradientaiAgentVersionsResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiAgentVersionsResult> getGradientaiAgentVersionsOutput(
+pulumi.Output<GetGradientaiAgentVersionsResult>
+getGradientaiAgentVersionsOutput(
   GetGradientaiAgentVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiAgentVersions:getGradientaiAgentVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiAgentVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiAgentVersions:getGradientaiAgentVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiAgentVersionsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_agents_get_gradientai_agents_args_doc}
@@ -7073,16 +7185,19 @@ pulumi.Output<GetGradientaiAgentsResult> getGradientaiAgentsOutput(
   GetGradientaiAgentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiAgents:getGradientaiAgents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiAgentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiAgents:getGradientaiAgents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiAgentsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_agents_by_openai_api_key_get_gradientai_agents_by_openai_api_key_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGradientaiAgentsByOpenaiApiKeyResult> getGradientaiAgentsByOpenaiApiKey(
+Future<GetGradientaiAgentsByOpenaiApiKeyResult>
+getGradientaiAgentsByOpenaiApiKey(
   GetGradientaiAgentsByOpenaiApiKeyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7095,15 +7210,18 @@ Future<GetGradientaiAgentsByOpenaiApiKeyResult> getGradientaiAgentsByOpenaiApiKe
   return GetGradientaiAgentsByOpenaiApiKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiAgentsByOpenaiApiKeyResult> getGradientaiAgentsByOpenaiApiKeyOutput(
+pulumi.Output<GetGradientaiAgentsByOpenaiApiKeyResult>
+getGradientaiAgentsByOpenaiApiKeyOutput(
   GetGradientaiAgentsByOpenaiApiKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiAgentsByOpenaiApiKey:getGradientaiAgentsByOpenaiApiKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiAgentsByOpenaiApiKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiAgentsByOpenaiApiKey:getGradientaiAgentsByOpenaiApiKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiAgentsByOpenaiApiKeyResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_indexing_job_get_gradientai_indexing_job_args_doc}
@@ -7125,16 +7243,19 @@ pulumi.Output<GetGradientaiIndexingJobResult> getGradientaiIndexingJobOutput(
   GetGradientaiIndexingJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiIndexingJob:getGradientaiIndexingJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiIndexingJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiIndexingJob:getGradientaiIndexingJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiIndexingJobResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_indexing_job_data_sources_get_gradientai_indexing_job_data_sources_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGradientaiIndexingJobDataSourcesResult> getGradientaiIndexingJobDataSources(
+Future<GetGradientaiIndexingJobDataSourcesResult>
+getGradientaiIndexingJobDataSources(
   GetGradientaiIndexingJobDataSourcesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7147,15 +7268,18 @@ Future<GetGradientaiIndexingJobDataSourcesResult> getGradientaiIndexingJobDataSo
   return GetGradientaiIndexingJobDataSourcesResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiIndexingJobDataSourcesResult> getGradientaiIndexingJobDataSourcesOutput(
+pulumi.Output<GetGradientaiIndexingJobDataSourcesResult>
+getGradientaiIndexingJobDataSourcesOutput(
   GetGradientaiIndexingJobDataSourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiIndexingJobDataSources:getGradientaiIndexingJobDataSources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiIndexingJobDataSourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiIndexingJobDataSources:getGradientaiIndexingJobDataSources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiIndexingJobDataSourcesResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_knowledge_base_get_gradientai_knowledge_base_args_doc}
@@ -7173,20 +7297,24 @@ Future<GetGradientaiKnowledgeBaseResult> getGradientaiKnowledgeBase(
   return GetGradientaiKnowledgeBaseResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiKnowledgeBaseResult> getGradientaiKnowledgeBaseOutput(
+pulumi.Output<GetGradientaiKnowledgeBaseResult>
+getGradientaiKnowledgeBaseOutput(
   GetGradientaiKnowledgeBaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiKnowledgeBase:getGradientaiKnowledgeBase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiKnowledgeBaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiKnowledgeBase:getGradientaiKnowledgeBase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiKnowledgeBaseResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_knowledge_base_data_sources_get_gradientai_knowledge_base_data_sources_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGradientaiKnowledgeBaseDataSourcesResult> getGradientaiKnowledgeBaseDataSources(
+Future<GetGradientaiKnowledgeBaseDataSourcesResult>
+getGradientaiKnowledgeBaseDataSources(
   GetGradientaiKnowledgeBaseDataSourcesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7199,20 +7327,24 @@ Future<GetGradientaiKnowledgeBaseDataSourcesResult> getGradientaiKnowledgeBaseDa
   return GetGradientaiKnowledgeBaseDataSourcesResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiKnowledgeBaseDataSourcesResult> getGradientaiKnowledgeBaseDataSourcesOutput(
+pulumi.Output<GetGradientaiKnowledgeBaseDataSourcesResult>
+getGradientaiKnowledgeBaseDataSourcesOutput(
   GetGradientaiKnowledgeBaseDataSourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiKnowledgeBaseDataSources:getGradientaiKnowledgeBaseDataSources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiKnowledgeBaseDataSourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiKnowledgeBaseDataSources:getGradientaiKnowledgeBaseDataSources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiKnowledgeBaseDataSourcesResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_knowledge_base_indexing_jobs_get_gradientai_knowledge_base_indexing_jobs_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetGradientaiKnowledgeBaseIndexingJobsResult> getGradientaiKnowledgeBaseIndexingJobs(
+Future<GetGradientaiKnowledgeBaseIndexingJobsResult>
+getGradientaiKnowledgeBaseIndexingJobs(
   GetGradientaiKnowledgeBaseIndexingJobsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -7225,15 +7357,18 @@ Future<GetGradientaiKnowledgeBaseIndexingJobsResult> getGradientaiKnowledgeBaseI
   return GetGradientaiKnowledgeBaseIndexingJobsResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiKnowledgeBaseIndexingJobsResult> getGradientaiKnowledgeBaseIndexingJobsOutput(
+pulumi.Output<GetGradientaiKnowledgeBaseIndexingJobsResult>
+getGradientaiKnowledgeBaseIndexingJobsOutput(
   GetGradientaiKnowledgeBaseIndexingJobsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiKnowledgeBaseIndexingJobs:getGradientaiKnowledgeBaseIndexingJobs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiKnowledgeBaseIndexingJobsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiKnowledgeBaseIndexingJobs:getGradientaiKnowledgeBaseIndexingJobs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiKnowledgeBaseIndexingJobsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_knowledge_bases_get_gradientai_knowledge_bases_args_doc}
@@ -7251,15 +7386,18 @@ Future<GetGradientaiKnowledgeBasesResult> getGradientaiKnowledgeBases(
   return GetGradientaiKnowledgeBasesResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiKnowledgeBasesResult> getGradientaiKnowledgeBasesOutput(
+pulumi.Output<GetGradientaiKnowledgeBasesResult>
+getGradientaiKnowledgeBasesOutput(
   GetGradientaiKnowledgeBasesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiKnowledgeBases:getGradientaiKnowledgeBases',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiKnowledgeBasesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiKnowledgeBases:getGradientaiKnowledgeBases',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiKnowledgeBasesResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_models_get_gradientai_models_args_doc}
@@ -7281,11 +7419,13 @@ pulumi.Output<GetGradientaiModelsResult> getGradientaiModelsOutput(
   GetGradientaiModelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiModels:getGradientaiModels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiModelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiModels:getGradientaiModels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiModelsResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_openai_api_key_get_gradientai_openai_api_key_args_doc}
@@ -7307,11 +7447,13 @@ pulumi.Output<GetGradientaiOpenaiApiKeyResult> getGradientaiOpenaiApiKeyOutput(
   GetGradientaiOpenaiApiKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiOpenaiApiKey:getGradientaiOpenaiApiKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiOpenaiApiKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiOpenaiApiKey:getGradientaiOpenaiApiKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiOpenaiApiKeyResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_openai_api_keys_get_gradientai_openai_api_keys_args_doc}
@@ -7329,15 +7471,18 @@ Future<GetGradientaiOpenaiApiKeysResult> getGradientaiOpenaiApiKeys(
   return GetGradientaiOpenaiApiKeysResult.fromMap(result);
 }
 
-pulumi.Output<GetGradientaiOpenaiApiKeysResult> getGradientaiOpenaiApiKeysOutput(
+pulumi.Output<GetGradientaiOpenaiApiKeysResult>
+getGradientaiOpenaiApiKeysOutput(
   GetGradientaiOpenaiApiKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiOpenaiApiKeys:getGradientaiOpenaiApiKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiOpenaiApiKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiOpenaiApiKeys:getGradientaiOpenaiApiKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiOpenaiApiKeysResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_gradientai_regions_get_gradientai_regions_args_doc}
@@ -7359,11 +7504,13 @@ pulumi.Output<GetGradientaiRegionsResult> getGradientaiRegionsOutput(
   GetGradientaiRegionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getGradientaiRegions:getGradientaiRegions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGradientaiRegionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getGradientaiRegions:getGradientaiRegions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGradientaiRegionsResult.fromMap);
 }
 
 /// Get information on an image for use in other resources (e.g. creating a Droplet
@@ -7757,11 +7904,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Get information on images for use in other resources (e.g. creating a Droplet
@@ -8139,11 +8288,13 @@ pulumi.Output<GetImagesResult> getImagesOutput(
   GetImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getImages:getImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getImages:getImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagesResult.fromMap);
 }
 
 /// Retrieves information about a DigitalOcean Kubernetes cluster for use in other resources. This data source provides all of the cluster's properties as configured on your DigitalOcean account. This is useful if the cluster in question is not managed by Terraform.
@@ -8268,11 +8419,13 @@ pulumi.Output<GetKubernetesClusterResult> getKubernetesClusterOutput(
   GetKubernetesClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getKubernetesCluster:getKubernetesCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getKubernetesCluster:getKubernetesCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesClusterResult.fromMap);
 }
 
 /// Provides access to the available DigitalOcean Kubernetes Service versions.
@@ -8771,11 +8924,13 @@ pulumi.Output<GetKubernetesVersionsResult> getKubernetesVersionsOutput(
   GetKubernetesVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getKubernetesVersions:getKubernetesVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getKubernetesVersions:getKubernetesVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesVersionsResult.fromMap);
 }
 
 /// Get information on a load balancer for use in other resources. This data source
@@ -9024,11 +9179,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getLoadBalancer:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getLoadBalancer:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// Get information on a MicroVM for use in other resources. This is useful if the
@@ -9278,11 +9435,13 @@ pulumi.Output<GetMicrovmResult> getMicrovmOutput(
   GetMicrovmArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getMicrovm:getMicrovm',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMicrovmResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getMicrovm:getMicrovm',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMicrovmResult.fromMap);
 }
 
 /// Get information on MicroVM checkpoints for use in other resources, with the
@@ -9543,11 +9702,13 @@ pulumi.Output<GetMicrovmCheckpointsResult> getMicrovmCheckpointsOutput(
   GetMicrovmCheckpointsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getMicrovmCheckpoints:getMicrovmCheckpoints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMicrovmCheckpointsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getMicrovmCheckpoints:getMicrovmCheckpoints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMicrovmCheckpointsResult.fromMap);
 }
 
 /// Get information on MicroVMs for use in other resources, with the ability to
@@ -9864,11 +10025,13 @@ pulumi.Output<GetMicrovmsResult> getMicrovmsOutput(
   GetMicrovmsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getMicrovms:getMicrovms',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMicrovmsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getMicrovms:getMicrovms',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMicrovmsResult.fromMap);
 }
 
 /// Get information about a DigitalOcean NFS share.
@@ -10002,11 +10165,13 @@ pulumi.Output<GetNfsResult> getNfsOutput(
   GetNfsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getNfs:getNfs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNfsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getNfs:getNfs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNfsResult.fromMap);
 }
 
 /// Get information about a DigitalOcean NFS access point.
@@ -10250,11 +10415,13 @@ pulumi.Output<GetNfsAccessPointResult> getNfsAccessPointOutput(
   GetNfsAccessPointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getNfsAccessPoint:getNfsAccessPoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNfsAccessPointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getNfsAccessPoint:getNfsAccessPoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNfsAccessPointResult.fromMap);
 }
 
 /// Get information about a DigitalOcean NFS snapshot.
@@ -10381,11 +10548,13 @@ pulumi.Output<GetNfsSnapshotResult> getNfsSnapshotOutput(
   GetNfsSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getNfsSnapshot:getNfsSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNfsSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getNfsSnapshot:getNfsSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNfsSnapshotResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_partner_attachment_get_partner_attachment_args_doc}
@@ -10407,11 +10576,13 @@ pulumi.Output<GetPartnerAttachmentResult> getPartnerAttachmentOutput(
   GetPartnerAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getPartnerAttachment:getPartnerAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getPartnerAttachment:getPartnerAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerAttachmentResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_get_partner_attachment_service_key_get_partner_attachment_service_key_args_doc}
@@ -10429,15 +10600,18 @@ Future<GetPartnerAttachmentServiceKeyResult> getPartnerAttachmentServiceKey(
   return GetPartnerAttachmentServiceKeyResult.fromMap(result);
 }
 
-pulumi.Output<GetPartnerAttachmentServiceKeyResult> getPartnerAttachmentServiceKeyOutput(
+pulumi.Output<GetPartnerAttachmentServiceKeyResult>
+getPartnerAttachmentServiceKeyOutput(
   GetPartnerAttachmentServiceKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getPartnerAttachmentServiceKey:getPartnerAttachmentServiceKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerAttachmentServiceKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getPartnerAttachmentServiceKey:getPartnerAttachmentServiceKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerAttachmentServiceKeyResult.fromMap);
 }
 
 /// Get information on a single DigitalOcean project. If neither the `id` nor `name` attributes are provided,
@@ -10580,11 +10754,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getProject:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getProject:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// Retrieve information about all DigitalOcean projects associated with an account, with
@@ -10960,11 +11136,13 @@ pulumi.Output<GetProjectsResult> getProjectsOutput(
   GetProjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getProjects:getProjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getProjects:getProjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectsResult.fromMap);
 }
 
 /// Get information on a DNS record. This data source provides the name, TTL, and zone
@@ -11140,11 +11318,13 @@ pulumi.Output<GetRecordResult> getRecordOutput(
   GetRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getRecord:getRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getRecord:getRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecordResult.fromMap);
 }
 
 /// Retrieve information about all DNS records within a domain, with the ability to filter and sort the results.
@@ -11334,11 +11514,13 @@ pulumi.Output<GetRecordsResult> getRecordsOutput(
   GetRecordsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getRecords:getRecords',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecordsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getRecords:getRecords',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecordsResult.fromMap);
 }
 
 /// Get information on a single DigitalOcean region. This is useful to find out
@@ -11478,11 +11660,13 @@ pulumi.Output<GetRegionResult> getRegionOutput(
   GetRegionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getRegion:getRegion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getRegion:getRegion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionResult.fromMap);
 }
 
 /// Retrieve information about all supported DigitalOcean regions, with the ability to
@@ -11856,11 +12040,13 @@ pulumi.Output<GetRegionsResult> getRegionsOutput(
   GetRegionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getRegions:getRegions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getRegions:getRegions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegionsResult.fromMap);
 }
 
 /// Get information on a reserved IP. This data source provides the region and Droplet id
@@ -12024,11 +12210,13 @@ pulumi.Output<GetReservedIpResult> getReservedIpOutput(
   GetReservedIpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getReservedIp:getReservedIp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservedIpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getReservedIp:getReservedIp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservedIpResult.fromMap);
 }
 
 /// Get information on a reserved IPv6. This data source provides the regionSlug and droplet id as configured on your DigitalOcean account. This is useful if the reserved IPv6 in question is not managed by Terraform or you need to find the Droplet the IP is
@@ -12186,11 +12374,13 @@ pulumi.Output<GetReservedIpv6Result> getReservedIpv6Output(
   GetReservedIpv6Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getReservedIpv6:getReservedIpv6',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservedIpv6Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getReservedIpv6:getReservedIpv6',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservedIpv6Result.fromMap);
 }
 
 /// Retrieves information about the Droplet sizes that DigitalOcean supports, with
@@ -12798,11 +12988,13 @@ pulumi.Output<GetSizesResult> getSizesOutput(
   GetSizesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSizes:getSizes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSizesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSizes:getSizes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSizesResult.fromMap);
 }
 
 /// Get information on a Spaces bucket for use in other resources. This is useful if the Spaces bucket in question
@@ -12951,11 +13143,13 @@ pulumi.Output<GetSpacesBucketResult> getSpacesBucketOutput(
   GetSpacesBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSpacesBucket:getSpacesBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpacesBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSpacesBucket:getSpacesBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpacesBucketResult.fromMap);
 }
 
 /// The Spaces object data source allows access to the metadata and
@@ -13164,11 +13358,13 @@ pulumi.Output<GetSpacesBucketObjectResult> getSpacesBucketObjectOutput(
   GetSpacesBucketObjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSpacesBucketObject:getSpacesBucketObject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpacesBucketObjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSpacesBucketObject:getSpacesBucketObject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpacesBucketObjectResult.fromMap);
 }
 
 /// &gt; **NOTE on `maxKeys`:** Retrieving very large numbers of keys can adversely affect Terraform's performance.
@@ -13193,11 +13389,13 @@ pulumi.Output<GetSpacesBucketObjectsResult> getSpacesBucketObjectsOutput(
   GetSpacesBucketObjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSpacesBucketObjects:getSpacesBucketObjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpacesBucketObjectsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSpacesBucketObjects:getSpacesBucketObjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpacesBucketObjectsResult.fromMap);
 }
 
 /// Get information on Spaces buckets for use in other resources, with the ability to filter and sort the results.
@@ -13532,11 +13730,13 @@ pulumi.Output<GetSpacesBucketsResult> getSpacesBucketsOutput(
   GetSpacesBucketsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSpacesBuckets:getSpacesBuckets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpacesBucketsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSpacesBuckets:getSpacesBuckets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpacesBucketsResult.fromMap);
 }
 
 /// Get information on a Spaces key for use in other resources. This is useful if the Spaces key in question
@@ -13678,11 +13878,13 @@ pulumi.Output<GetSpacesKeyResult> getSpacesKeyOutput(
   GetSpacesKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSpacesKey:getSpacesKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSpacesKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSpacesKey:getSpacesKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSpacesKeyResult.fromMap);
 }
 
 /// Get information on a ssh key. This data source provides the name, public key,
@@ -13883,11 +14085,13 @@ pulumi.Output<GetSshKeyResult> getSshKeyOutput(
   GetSshKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSshKey:getSshKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSshKey:getSshKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshKeyResult.fromMap);
 }
 
 /// Get information on SSH Keys for use in other resources.
@@ -14194,11 +14398,13 @@ pulumi.Output<GetSshKeysResult> getSshKeysOutput(
   GetSshKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getSshKeys:getSshKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getSshKeys:getSshKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshKeysResult.fromMap);
 }
 
 /// Get information on a tag. This data source provides the name as configured on
@@ -14398,11 +14604,13 @@ pulumi.Output<GetTagResult> getTagOutput(
   GetTagArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getTag:getTag',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getTag:getTag',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagResult.fromMap);
 }
 
 /// Returns a list of tags in your DigitalOcean account, with the ability to
@@ -14570,11 +14778,13 @@ pulumi.Output<GetTagsResult> getTagsOutput(
   GetTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getTags:getTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getTags:getTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagsResult.fromMap);
 }
 
 /// Provides information on a DigitalOcean vector database resource.
@@ -14816,11 +15026,13 @@ pulumi.Output<GetVectorDatabaseResult> getVectorDatabaseOutput(
   GetVectorDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getVectorDatabase:getVectorDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVectorDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getVectorDatabase:getVectorDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVectorDatabaseResult.fromMap);
 }
 
 /// Get information on a volume for use in other resources. This data source provides
@@ -15166,11 +15378,13 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getVolume:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getVolume:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }
 
 /// Volume snapshots are saved instances of a block storage volume. Use this data
@@ -15485,11 +15699,13 @@ pulumi.Output<GetVolumeSnapshotResult> getVolumeSnapshotOutput(
   GetVolumeSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getVolumeSnapshot:getVolumeSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getVolumeSnapshot:getVolumeSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeSnapshotResult.fromMap);
 }
 
 /// Retrieve information about a VPC for use in other resources.
@@ -15789,11 +16005,13 @@ pulumi.Output<GetVpcResult> getVpcOutput(
   GetVpcArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getVpc:getVpc',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getVpc:getVpc',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcResult.fromMap);
 }
 
 /// Get information on a VPC NAT Gateway for use with other managed resources  This datasource provides all the VPC
@@ -16027,11 +16245,13 @@ pulumi.Output<GetVpcNatGatewayResult> getVpcNatGatewayOutput(
   GetVpcNatGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getVpcNatGateway:getVpcNatGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcNatGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getVpcNatGateway:getVpcNatGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcNatGatewayResult.fromMap);
 }
 
 /// Retrieve information about a VPC Peering for use in other resources.
@@ -16599,9 +16819,11 @@ pulumi.Output<GetVpcPeeringResult> getVpcPeeringOutput(
   GetVpcPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'digitalocean:index/getVpcPeering:getVpcPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'digitalocean:index/getVpcPeering:getVpcPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcPeeringResult.fromMap);
 }

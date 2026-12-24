@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorization_rule_args.dart';
 import 'authorization_rule_state.dart';
 
@@ -325,26 +326,36 @@ import 'authorization_rule_state.dart';
 class AuthorizationRule extends pulumi.CustomResource {
   /// Does this Authorization Rule have Listen access to the Notification Hub? Defaults to `false`.
   late final pulumi.Output<bool?> listen;
+
   /// Does this Authorization Rule have Manage access to the Notification Hub? Defaults to `false`.
   ///
   /// &gt; **Note:** If `manage` is set to `true` then both `send` and `listen` must also be set to `true`.
   late final pulumi.Output<bool?> manage;
+
   /// The name to use for this Authorization Rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Notification Hub Namespace in which the Notification Hub exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> namespaceName;
+
   /// The name of the Notification Hub for which the Authorization Rule should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> notificationHubName;
+
   /// The Primary Access Key associated with this Authorization Rule.
   late final pulumi.Output<String> primaryAccessKey;
+
   /// The Primary Connetion String associated with this Authorization Rule.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The name of the Resource Group in which the Notification Hub Namespace exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Secondary Access Key associated with this Authorization Rule.
   late final pulumi.Output<String> secondaryAccessKey;
+
   /// The Secondary Connetion String associated with this Authorization Rule.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// Does this Authorization Rule have Send access to the Notification Hub? Defaults to `false`.
   late final pulumi.Output<bool?> send;
 
@@ -357,22 +368,39 @@ class AuthorizationRule extends pulumi.CustomResource {
     AuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:notificationhub/authorizationRule:AuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryAccessKey', 'primaryConnectionString', 'secondaryAccessKey', 'secondaryConnectionString'],
-        ) {
+         'azure:notificationhub/authorizationRule:AuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryAccessKey',
+           'primaryConnectionString',
+           'secondaryAccessKey',
+           'secondaryConnectionString',
+         ],
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
     notificationHubName = registerOutput<String>('notificationHubName');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     send = registerOutput<bool?>('send');
   }
 
@@ -395,21 +423,33 @@ class AuthorizationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:notificationhub/authorizationRule:AuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:notificationhub/authorizationRule:AuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
     notificationHubName = registerOutput<String>('notificationHubName');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     send = registerOutput<bool?>('send');
   }
 
@@ -420,19 +460,36 @@ class AuthorizationRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryAccessKey', 'primaryConnectionString', 'secondaryAccessKey', 'secondaryConnectionString'],
+        additionalSecretOutputs: const [
+          'primaryAccessKey',
+          'primaryConnectionString',
+          'secondaryAccessKey',
+          'secondaryConnectionString',
+        ],
         isResourceReference: true,
       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
     notificationHubName = registerOutput<String>('notificationHubName');
-    primaryAccessKey = registerOutput<String>('primaryAccessKey', isSecret: true);
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
+    primaryAccessKey = registerOutput<String>(
+      'primaryAccessKey',
+      isSecret: true,
+    );
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryAccessKey = registerOutput<String>('secondaryAccessKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
+    secondaryAccessKey = registerOutput<String>(
+      'secondaryAccessKey',
+      isSecret: true,
+    );
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
     send = registerOutput<bool?>('send');
   }
 }

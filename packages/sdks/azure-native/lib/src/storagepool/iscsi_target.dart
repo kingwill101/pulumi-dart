@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'acl_response.dart';
 import 'iscsi_lun_response.dart';
 import 'iscsi_target_args.dart';
@@ -203,32 +204,46 @@ import 'system_metadata_response.dart';
 class IscsiTarget extends pulumi.CustomResource {
   /// Mode for Target connectivity.
   late final pulumi.Output<String> aclMode;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of private IPv4 addresses to connect to the iSCSI Target.
   late final pulumi.Output<List<String>?> endpoints;
+
   /// List of LUNs to be exposed through iSCSI Target.
   late final pulumi.Output<List<IscsiLunResponse>?> luns;
+
   /// Azure resource id. Indicates if this resource is managed by another Azure resource.
   late final pulumi.Output<String> managedBy;
+
   /// List of Azure resource ids that manage this resource.
   late final pulumi.Output<List<String>> managedByExtended;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The port used by iSCSI Target portal group.
   late final pulumi.Output<int?> port;
+
   /// State of the operation on the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// List of identifiers for active sessions on the iSCSI target
   late final pulumi.Output<List<String>> sessions;
+
   /// Access Control List (ACL) for an iSCSI Target; defines LUN masking policy
   late final pulumi.Output<List<AclResponse>?> staticAcls;
+
   /// Operational status of the iSCSI Target.
   late final pulumi.Output<String> status;
+
   /// Resource metadata required by ARM RPC
   late final pulumi.Output<SystemMetadataResponse> systemData;
+
   /// iSCSI Target IQN (iSCSI Qualified Name); example: "iqn.2005-03.org.iscsi:server".
   late final pulumi.Output<String> targetIqn;
+
   /// The type of the resource. Ex- Microsoft.Compute/virtualMachines or Microsoft.Storage/storageAccounts.
   late final pulumi.Output<String> type;
 
@@ -241,24 +256,58 @@ class IscsiTarget extends pulumi.CustomResource {
     IscsiTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:storagepool:IscsiTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:storagepool:IscsiTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclMode = registerOutput<String>('aclMode');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    endpoints = registerOutput<List<String>?>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    luns = registerOutput<List<IscsiLunResponse>?>('luns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IscsiLunResponse>(guardedValue, (value) => IscsiLunResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<String>?>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    luns = registerOutput<List<IscsiLunResponse>?>(
+      'luns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IscsiLunResponse.fromMap),
+      ),
+    );
     managedBy = registerOutput<String>('managedBy');
-    managedByExtended = registerOutput<List<String>>('managedByExtended', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    managedByExtended = registerOutput<List<String>>(
+      'managedByExtended',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
     provisioningState = registerOutput<String>('provisioningState');
-    sessions = registerOutput<List<String>>('sessions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    staticAcls = registerOutput<List<AclResponse>?>('staticAcls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclResponse>(guardedValue, (value) => AclResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    sessions = registerOutput<List<String>>(
+      'sessions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    staticAcls = registerOutput<List<AclResponse>?>(
+      'staticAcls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclResponse.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemMetadataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemMetadataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemMetadataResponse.fromMap),
+    );
     targetIqn = registerOutput<String>('targetIqn');
     type = registerOutput<String>('type');
   }
@@ -274,17 +323,51 @@ class IscsiTarget extends pulumi.CustomResource {
       ) {
     aclMode = registerOutput<String>('aclMode');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    endpoints = registerOutput<List<String>?>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    luns = registerOutput<List<IscsiLunResponse>?>('luns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IscsiLunResponse>(guardedValue, (value) => IscsiLunResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    endpoints = registerOutput<List<String>?>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    luns = registerOutput<List<IscsiLunResponse>?>(
+      'luns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IscsiLunResponse.fromMap),
+      ),
+    );
     managedBy = registerOutput<String>('managedBy');
-    managedByExtended = registerOutput<List<String>>('managedByExtended', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    managedByExtended = registerOutput<List<String>>(
+      'managedByExtended',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
     provisioningState = registerOutput<String>('provisioningState');
-    sessions = registerOutput<List<String>>('sessions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    staticAcls = registerOutput<List<AclResponse>?>('staticAcls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AclResponse>(guardedValue, (value) => AclResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    sessions = registerOutput<List<String>>(
+      'sessions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    staticAcls = registerOutput<List<AclResponse>?>(
+      'staticAcls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AclResponse.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemMetadataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemMetadataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemMetadataResponse.fromMap),
+    );
     targetIqn = registerOutput<String>('targetIqn');
     type = registerOutput<String>('type');
   }

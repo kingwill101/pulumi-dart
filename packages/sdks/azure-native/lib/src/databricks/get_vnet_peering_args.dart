@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVNetPeering.
 /// {@endtemplate}
 /// {@macro pulumi_databricks_get_vnet_peering_args_doc}
-class GetVNetPeeringArgs {
+class const GetVNetPeeringArgs({
   /// The name of the workspace vNet peering.
-  final pulumi.Input<String> peeringName;
+  required final pulumi.Input<String> peeringName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetVNetPeeringArgs].
-  /// [peeringName] The name of the workspace vNet peering.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetVNetPeeringArgs({
-    required this.peeringName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peeringName': peeringName,
@@ -32,11 +24,17 @@ class GetVNetPeeringArgs {
     };
   }
 
-  factory GetVNetPeeringArgs.fromMap(Map<String, dynamic> map) {
-    return GetVNetPeeringArgs(
-      peeringName: pulumi.Input.fromValue(map['peeringName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peeringName: pulumi.decodeInput(map['peeringName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

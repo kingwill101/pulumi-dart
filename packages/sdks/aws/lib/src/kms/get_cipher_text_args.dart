@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCipherText.
 /// {@endtemplate}
 /// {@macro pulumi_kms_get_cipher_text_get_cipher_text_args_doc}
-class GetCipherTextArgs {
+class const GetCipherTextArgs({
   /// Mapping that makes up the encryption context.
-  final pulumi.Input<Map<String, String>?>? context;
+  final pulumi.Input<Map<String, String>?>? context,
+
   /// Globally unique key ID for the customer master key.
-  final pulumi.Input<String> keyId;
+  required final pulumi.Input<String> keyId,
+
   /// Data to be encrypted. Note that this may show up in logs, and it will be stored in the state file.
-  final pulumi.Input<String> plaintext;
+  required final pulumi.Input<String> plaintext,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetCipherTextArgs].
-  /// [context] Mapping that makes up the encryption context.
-  /// [keyId] Globally unique key ID for the customer master key.
-  /// [plaintext] Data to be encrypted. Note that this may show up in logs, and it will be stored in the state file.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetCipherTextArgs({
-    this.context,
-    required this.keyId,
-    required this.plaintext,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'context': ?context,
@@ -37,12 +28,15 @@ class GetCipherTextArgs {
     };
   }
 
-  factory GetCipherTextArgs.fromMap(Map<String, dynamic> map) {
-    return GetCipherTextArgs(
-      context: (() { final guardedValue = map['context']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
-      plaintext: pulumi.Input.fromValue(map['plaintext'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeOptionalInput(
+        map['context'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString),
+      plaintext: pulumi.decodeInput(map['plaintext'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

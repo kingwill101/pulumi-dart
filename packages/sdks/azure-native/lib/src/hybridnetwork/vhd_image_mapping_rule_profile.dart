@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Vhd mapping rule profile
-class VhdImageMappingRuleProfile {
+class const VhdImageMappingRuleProfile({
   /// List of values.
-  final pulumi.Input<String?>? userConfiguration;
-
-  /// Creates a new [VhdImageMappingRuleProfile].
-  /// [userConfiguration] List of values.
-  const VhdImageMappingRuleProfile({
-    this.userConfiguration,
-  });
-
+  final pulumi.Input<String?>? userConfiguration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'userConfiguration': ?userConfiguration,
-    };
+    return <String, dynamic>{'userConfiguration': ?userConfiguration};
   }
 
-  factory VhdImageMappingRuleProfile.fromMap(Map<String, dynamic> map) {
-    return VhdImageMappingRuleProfile(
-      userConfiguration: (() { final guardedValue = map['userConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userConfiguration: pulumi.decodeOptionalInput(
+        map['userConfiguration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,52 +3,38 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering EndpointServicebusTopic resources.
-class EndpointServicebusTopicState {
+class const EndpointServicebusTopicState({
   /// Type used to authenticate against the Service Bus Topic endpoint. Possible values are `keyBased` and `identityBased`. Defaults to `keyBased`.
-  final pulumi.Input<String?>? authenticationType;
+  final pulumi.Input<String?>? authenticationType,
+
   /// The connection string for the endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `keyBased`.
-  final pulumi.Input<String?>? connectionString;
+  final pulumi.Input<String?>? connectionString,
+
   /// URI of the Service Bus endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  final pulumi.Input<String?>? endpointUri;
+  final pulumi.Input<String?>? endpointUri,
+
   /// Name of the Service Bus Topic. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  final pulumi.Input<String?>? entityPath;
+  final pulumi.Input<String?>? entityPath,
+
   /// ID of the User Managed Identity used to authenticate against the Service Bus Topic endpoint.
   ///
   /// &gt; **Note:** `identityId` can only be specified when `authenticationType` is `identityBased`. It must be one of the `identityIds` of the Iot Hub. If not specified when `authenticationType` is `identityBased`, System Assigned Managed Identity of the Iot Hub will be used.
-  final pulumi.Input<String?>? identityId;
+  final pulumi.Input<String?>? identityId,
+
   /// The IoTHub ID for the endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? iothubId;
+  final pulumi.Input<String?>? iothubId,
+
   /// The name of the endpoint. The name must be unique across endpoint types. The following names are reserved: `events`, `operationsMonitoringEvents`, `fileNotifications` and `$default`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group under which the Service Bus Topic has been created. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// The subscription ID for the endpoint.
   ///
   /// &gt; **Note:** When `subscriptionId` isn't specified it will be set to the subscription ID of the IoT Hub resource.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [EndpointServicebusTopicState].
-  /// [authenticationType] Type used to authenticate against the Service Bus Topic endpoint. Possible values are `keyBased` and `identityBased`. Defaults to `keyBased`.
-  /// [connectionString] The connection string for the endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `keyBased`.
-  /// [endpointUri] URI of the Service Bus endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  /// [entityPath] Name of the Service Bus Topic. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
-  /// [identityId] ID of the User Managed Identity used to authenticate against the Service Bus Topic endpoint.
-  /// [iothubId] The IoTHub ID for the endpoint. Changing this forces a new resource to be created.
-  /// [name] The name of the endpoint. The name must be unique across endpoint types. The following names are reserved: `events`, `operationsMonitoringEvents`, `fileNotifications` and `$default`. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group under which the Service Bus Topic has been created. Changing this forces a new resource to be created.
-  /// [subscriptionId] The subscription ID for the endpoint.
-  const EndpointServicebusTopicState({
-    this.authenticationType,
-    this.connectionString,
-    this.endpointUri,
-    this.entityPath,
-    this.identityId,
-    this.iothubId,
-    this.name,
-    this.resourceGroupName,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationType': ?authenticationType,
@@ -63,17 +49,41 @@ class EndpointServicebusTopicState {
     };
   }
 
-  factory EndpointServicebusTopicState.fromMap(Map<String, dynamic> map) {
-    return EndpointServicebusTopicState(
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointUri: (() { final guardedValue = map['endpointUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityPath: (() { final guardedValue = map['entityPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityId: (() { final guardedValue = map['identityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iothubId: (() { final guardedValue = map['iothubId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      endpointUri: pulumi.decodeOptionalInput(
+        map['endpointUri'],
+        pulumi.decodeString,
+      ),
+      entityPath: pulumi.decodeOptionalInput(
+        map['entityPath'],
+        pulumi.decodeString,
+      ),
+      identityId: pulumi.decodeOptionalInput(
+        map['identityId'],
+        pulumi.decodeString,
+      ),
+      iothubId: pulumi.decodeOptionalInput(
+        map['iothubId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

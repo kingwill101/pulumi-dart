@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_attachment_args.dart';
 import 'get_attachment_result.dart';
 import 'get_attachments_args.dart';
@@ -225,11 +226,13 @@ pulumi.Output<GetAttachmentResult> getAttachmentOutput(
   GetAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getAttachment:getAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getAttachment:getAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttachmentResult.fromMap);
 }
 
 /// Get information on EC2 Transit Gateway Attachments.
@@ -355,11 +358,13 @@ pulumi.Output<GetAttachmentsResult> getAttachmentsOutput(
   GetAttachmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getAttachments:getAttachments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAttachmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getAttachments:getAttachments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAttachmentsResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway Connect.
@@ -622,11 +627,13 @@ pulumi.Output<GetConnectResult> getConnectOutput(
   GetConnectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getConnect:getConnect',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getConnect:getConnect',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway Connect Peer.
@@ -889,11 +896,13 @@ pulumi.Output<GetConnectPeerResult> getConnectPeerOutput(
   GetConnectPeerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getConnectPeer:getConnectPeer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectPeerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getConnectPeer:getConnectPeer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectPeerResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway's attachment to a Direct Connect Gateway.
@@ -1012,7 +1021,8 @@ pulumi.Output<GetConnectPeerResult> getConnectPeerOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_ec2transitgateway_get_direct_connect_gateway_attachment_get_direct_connect_gateway_attachment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDirectConnectGatewayAttachmentResult> getDirectConnectGatewayAttachment(
+Future<GetDirectConnectGatewayAttachmentResult>
+getDirectConnectGatewayAttachment(
   GetDirectConnectGatewayAttachmentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1025,15 +1035,18 @@ Future<GetDirectConnectGatewayAttachmentResult> getDirectConnectGatewayAttachmen
   return GetDirectConnectGatewayAttachmentResult.fromMap(result);
 }
 
-pulumi.Output<GetDirectConnectGatewayAttachmentResult> getDirectConnectGatewayAttachmentOutput(
+pulumi.Output<GetDirectConnectGatewayAttachmentResult>
+getDirectConnectGatewayAttachmentOutput(
   GetDirectConnectGatewayAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getDirectConnectGatewayAttachment:getDirectConnectGatewayAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDirectConnectGatewayAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getDirectConnectGatewayAttachment:getDirectConnectGatewayAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDirectConnectGatewayAttachmentResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway Multicast Domain.
@@ -1296,11 +1309,13 @@ pulumi.Output<GetMulticastDomainResult> getMulticastDomainOutput(
   GetMulticastDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getMulticastDomain:getMulticastDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMulticastDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getMulticastDomain:getMulticastDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMulticastDomainResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway Peering Attachment.
@@ -1563,11 +1578,13 @@ pulumi.Output<GetPeeringAttachmentResult> getPeeringAttachmentOutput(
   GetPeeringAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getPeeringAttachment:getPeeringAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPeeringAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getPeeringAttachment:getPeeringAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPeeringAttachmentResult.fromMap);
 }
 
 /// Get information on EC2 Transit Gateway Peering Attachments.
@@ -1762,11 +1779,13 @@ pulumi.Output<GetPeeringAttachmentsResult> getPeeringAttachmentsOutput(
   GetPeeringAttachmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getPeeringAttachments:getPeeringAttachments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPeeringAttachmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getPeeringAttachments:getPeeringAttachments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPeeringAttachmentsResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway Route Table.
@@ -2067,11 +2086,13 @@ pulumi.Output<GetRouteTableResult> getRouteTableOutput(
   GetRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getRouteTable:getRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getRouteTable:getRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTableResult.fromMap);
 }
 
 /// Provides information for multiple EC2 Transit Gateway Route Table Associations, such as their identifiers.
@@ -2198,11 +2219,13 @@ pulumi.Output<GetRouteTableAssociationsResult> getRouteTableAssociationsOutput(
   GetRouteTableAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getRouteTableAssociations:getRouteTableAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTableAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getRouteTableAssociations:getRouteTableAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTableAssociationsResult.fromMap);
 }
 
 /// Provides information for multiple EC2 Transit Gateway Route Table Propagations, such as their identifiers.
@@ -2329,11 +2352,13 @@ pulumi.Output<GetRouteTablePropagationsResult> getRouteTablePropagationsOutput(
   GetRouteTablePropagationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getRouteTablePropagations:getRouteTablePropagations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTablePropagationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getRouteTablePropagations:getRouteTablePropagations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTablePropagationsResult.fromMap);
 }
 
 /// Provides informations for routes of a specific transit gateway, such as state, type, CIDR
@@ -2498,11 +2523,13 @@ pulumi.Output<GetRouteTableRoutesResult> getRouteTableRoutesOutput(
   GetRouteTableRoutesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getRouteTableRoutes:getRouteTableRoutes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTableRoutesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getRouteTableRoutes:getRouteTableRoutes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTableRoutesResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway.
@@ -2765,11 +2792,13 @@ pulumi.Output<GetTransitGatewayResult> getTransitGatewayOutput(
   GetTransitGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getTransitGateway:getTransitGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTransitGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getTransitGateway:getTransitGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTransitGatewayResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway VPC Attachment.
@@ -3034,11 +3063,13 @@ pulumi.Output<GetVpcAttachmentResult> getVpcAttachmentOutput(
   GetVpcAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getVpcAttachment:getVpcAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getVpcAttachment:getVpcAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcAttachmentResult.fromMap);
 }
 
 /// Get information on EC2 Transit Gateway VPC Attachments.
@@ -3140,11 +3171,13 @@ pulumi.Output<GetVpcAttachmentsResult> getVpcAttachmentsOutput(
   GetVpcAttachmentsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getVpcAttachments:getVpcAttachments',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpcAttachmentsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getVpcAttachments:getVpcAttachments',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpcAttachmentsResult.fromMap);
 }
 
 /// Get information on an EC2 Transit Gateway VPN Attachment.
@@ -3416,9 +3449,11 @@ pulumi.Output<GetVpnAttachmentResult> getVpnAttachmentOutput(
   GetVpnAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ec2transitgateway/getVpnAttachment:getVpnAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ec2transitgateway/getVpnAttachment:getVpnAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnAttachmentResult.fromMap);
 }

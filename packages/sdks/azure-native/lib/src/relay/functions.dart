@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hybrid_connection_args.dart';
 import 'get_hybrid_connection_authorization_rule_args.dart';
 import 'get_hybrid_connection_authorization_rule_result.dart';
@@ -44,11 +45,13 @@ pulumi.Output<GetHybridConnectionResult> getHybridConnectionOutput(
   GetHybridConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getHybridConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getHybridConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridConnectionResult.fromMap);
 }
 
 /// Hybrid connection authorization rule for a hybrid connection by name.
@@ -58,7 +61,8 @@ pulumi.Output<GetHybridConnectionResult> getHybridConnectionOutput(
 /// Other available API versions: 2021-11-01, 2026-01-01, 2026-07-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native relay [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_relay_get_hybrid_connection_authorization_rule_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetHybridConnectionAuthorizationRuleResult> getHybridConnectionAuthorizationRule(
+Future<GetHybridConnectionAuthorizationRuleResult>
+getHybridConnectionAuthorizationRule(
   GetHybridConnectionAuthorizationRuleArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -71,15 +75,18 @@ Future<GetHybridConnectionAuthorizationRuleResult> getHybridConnectionAuthorizat
   return GetHybridConnectionAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetHybridConnectionAuthorizationRuleResult> getHybridConnectionAuthorizationRuleOutput(
+pulumi.Output<GetHybridConnectionAuthorizationRuleResult>
+getHybridConnectionAuthorizationRuleOutput(
   GetHybridConnectionAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getHybridConnectionAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridConnectionAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getHybridConnectionAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridConnectionAuthorizationRuleResult.fromMap);
 }
 
 /// Returns the description for the specified namespace.
@@ -106,11 +113,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Authorization rule for a namespace by name.
@@ -133,15 +142,18 @@ Future<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule(
   return GetNamespaceAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRuleOutput(
+pulumi.Output<GetNamespaceAuthorizationRuleResult>
+getNamespaceAuthorizationRuleOutput(
   GetNamespaceAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getNamespaceAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getNamespaceAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAuthorizationRuleResult.fromMap);
 }
 
 /// Gets a description for the specified Private Endpoint Connection name.
@@ -164,15 +176,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Returns the description for the specified WCF relay.
@@ -199,11 +214,13 @@ pulumi.Output<GetWCFRelayResult> getWCFRelayOutput(
   GetWCFRelayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getWCFRelay',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWCFRelayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getWCFRelay',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWCFRelayResult.fromMap);
 }
 
 /// Get authorizationRule for a WCF relay by name.
@@ -226,15 +243,18 @@ Future<GetWCFRelayAuthorizationRuleResult> getWCFRelayAuthorizationRule(
   return GetWCFRelayAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetWCFRelayAuthorizationRuleResult> getWCFRelayAuthorizationRuleOutput(
+pulumi.Output<GetWCFRelayAuthorizationRuleResult>
+getWCFRelayAuthorizationRuleOutput(
   GetWCFRelayAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:getWCFRelayAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWCFRelayAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:getWCFRelayAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWCFRelayAuthorizationRuleResult.fromMap);
 }
 
 /// Primary and secondary connection strings to the hybrid connection.
@@ -261,11 +281,13 @@ pulumi.Output<ListHybridConnectionKeysResult> listHybridConnectionKeysOutput(
   ListHybridConnectionKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:listHybridConnectionKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListHybridConnectionKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:listHybridConnectionKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListHybridConnectionKeysResult.fromMap);
 }
 
 /// Primary and secondary connection strings to the namespace.
@@ -292,11 +314,13 @@ pulumi.Output<ListNamespaceKeysResult> listNamespaceKeysOutput(
   ListNamespaceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:listNamespaceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:listNamespaceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceKeysResult.fromMap);
 }
 
 /// Primary and secondary connection strings to the WCF relay.
@@ -323,9 +347,11 @@ pulumi.Output<ListWCFRelayKeysResult> listWCFRelayKeysOutput(
   ListWCFRelayKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:relay:listWCFRelayKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWCFRelayKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:relay:listWCFRelayKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWCFRelayKeysResult.fromMap);
 }

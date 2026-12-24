@@ -1,28 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_remote_repository_config_upstream_credentials_username_password_credentials.dart';
 
-class RepositoryRemoteRepositoryConfigUpstreamCredentials {
+class const RepositoryRemoteRepositoryConfigUpstreamCredentials({
   /// Use username and password to access the remote repository.
   /// Structure is documented below.
-  final pulumi.Input<RepositoryRemoteRepositoryConfigUpstreamCredentialsUsernamePasswordCredentials?>? usernamePasswordCredentials;
-
-  /// Creates a new [RepositoryRemoteRepositoryConfigUpstreamCredentials].
-  /// [usernamePasswordCredentials] Use username and password to access the remote repository.
-  const RepositoryRemoteRepositoryConfigUpstreamCredentials({
-    this.usernamePasswordCredentials,
-  });
-
+  final pulumi.Input<
+    RepositoryRemoteRepositoryConfigUpstreamCredentialsUsernamePasswordCredentials?
+  >?
+  usernamePasswordCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'usernamePasswordCredentials': ?pulumi.Input.mapOptionalInputValue<RepositoryRemoteRepositoryConfigUpstreamCredentialsUsernamePasswordCredentials, Map<String, dynamic>>(usernamePasswordCredentials, (value) => value.toMap()),
+      'usernamePasswordCredentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryRemoteRepositoryConfigUpstreamCredentialsUsernamePasswordCredentials,
+            Map<String, dynamic>
+          >(usernamePasswordCredentials, (value) => value.toMap()),
     };
   }
 
-  factory RepositoryRemoteRepositoryConfigUpstreamCredentials.fromMap(Map<String, dynamic> map) {
-    return RepositoryRemoteRepositoryConfigUpstreamCredentials(
-      usernamePasswordCredentials: (() { final guardedValue = map['usernamePasswordCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryRemoteRepositoryConfigUpstreamCredentialsUsernamePasswordCredentials.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      usernamePasswordCredentials: pulumi.decodeOptionalObjectInput(
+        map['usernamePasswordCredentials'],
+        RepositoryRemoteRepositoryConfigUpstreamCredentialsUsernamePasswordCredentials
+            .fromMap,
+      ),
     );
   }
 }

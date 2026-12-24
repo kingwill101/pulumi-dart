@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustTunnelWarpConnectorConfigConfigVip {
+class const ZeroTrustTunnelWarpConnectorConfigConfigVip({
   /// Virtual IP address (IPv4 or IPv6).
-  final pulumi.Input<String> address;
-
-  /// Creates a new [ZeroTrustTunnelWarpConnectorConfigConfigVip].
-  /// [address] Virtual IP address (IPv4 or IPv6).
-  const ZeroTrustTunnelWarpConnectorConfigConfigVip({
-    required this.address,
-  });
-
+  required final pulumi.Input<String> address,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': address,
-    };
+    return <String, dynamic>{'address': address};
   }
 
-  factory ZeroTrustTunnelWarpConnectorConfigConfigVip.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustTunnelWarpConnectorConfigConfigVip(
-      address: pulumi.Input.fromValue(map['address'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
     );
   }
 }

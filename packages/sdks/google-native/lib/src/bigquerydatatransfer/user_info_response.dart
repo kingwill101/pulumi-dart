@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about a user.
-class UserInfoResponse {
+class const UserInfoResponse({
   /// E-mail address of the user.
-  final pulumi.Input<String> email;
-
-  /// Creates a new [UserInfoResponse].
-  /// [email] E-mail address of the user.
-  const UserInfoResponse({
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-    };
+    return <String, dynamic>{'email': email};
   }
 
-  factory UserInfoResponse.fromMap(Map<String, dynamic> map) {
-    return UserInfoResponse(
-      email: pulumi.Input.fromValue(map['email'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(email: pulumi.decodeInput(map['email'], pulumi.decodeString));
   }
 }

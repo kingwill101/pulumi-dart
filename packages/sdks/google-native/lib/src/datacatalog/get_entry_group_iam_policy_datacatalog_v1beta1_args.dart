@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEntryGroupIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_datacatalog_v1beta1_get_entry_group_iam_policy_datacatalog_v1beta1_args_doc}
-class GetEntryGroupIamPolicyDatacatalogV1beta1Args {
-  final pulumi.Input<String> entryGroupId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetEntryGroupIamPolicyDatacatalogV1beta1Args].
-  /// [entryGroupId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetEntryGroupIamPolicyDatacatalogV1beta1Args({
-    required this.entryGroupId,
-    required this.location,
-    this.project,
-  });
-
+class const GetEntryGroupIamPolicyDatacatalogV1beta1Args({
+  required final pulumi.Input<String> entryGroupId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entryGroupId': entryGroupId,
@@ -29,11 +19,14 @@ class GetEntryGroupIamPolicyDatacatalogV1beta1Args {
     };
   }
 
-  factory GetEntryGroupIamPolicyDatacatalogV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetEntryGroupIamPolicyDatacatalogV1beta1Args(
-      entryGroupId: pulumi.Input.fromValue(map['entryGroupId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entryGroupId: pulumi.decodeInput(
+        map['entryGroupId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

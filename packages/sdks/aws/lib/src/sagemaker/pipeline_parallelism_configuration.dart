@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineParallelismConfiguration {
+class const PipelineParallelismConfiguration({
   /// The max number of steps that can be executed in parallel.
-  final pulumi.Input<int> maxParallelExecutionSteps;
-
-  /// Creates a new [PipelineParallelismConfiguration].
-  /// [maxParallelExecutionSteps] The max number of steps that can be executed in parallel.
-  const PipelineParallelismConfiguration({
-    required this.maxParallelExecutionSteps,
-  });
-
+  required final pulumi.Input<int> maxParallelExecutionSteps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxParallelExecutionSteps': maxParallelExecutionSteps,
     };
   }
 
-  factory PipelineParallelismConfiguration.fromMap(Map<String, dynamic> map) {
-    return PipelineParallelismConfiguration(
-      maxParallelExecutionSteps: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxParallelExecutionSteps'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxParallelExecutionSteps: pulumi.decodeInput(
+        map['maxParallelExecutionSteps'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

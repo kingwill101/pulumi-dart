@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_index_resource_args_doc}
-class ResourceArgs {
-  final pulumi.Input<String> bytes;
-  final pulumi.Input<String> expectBase64;
-
-  /// Creates a new [ResourceArgs].
-  /// [bytes] Required.
-  /// [expectBase64] Required.
-  const ResourceArgs({
-    required this.bytes,
-    required this.expectBase64,
-  });
-
+class const ResourceArgs({
+  required final pulumi.Input<String> bytes,
+  required final pulumi.Input<String> expectBase64,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bytes': bytes,
@@ -25,10 +17,10 @@ class ResourceArgs {
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      bytes: pulumi.Input.fromValue(map['bytes'] as String),
-      expectBase64: pulumi.Input.fromValue(map['expectBase64'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytes: pulumi.decodeInput(map['bytes'], pulumi.decodeString),
+      expectBase64: pulumi.decodeInput(map['expectBase64'], pulumi.decodeString),
     );
   }
 }

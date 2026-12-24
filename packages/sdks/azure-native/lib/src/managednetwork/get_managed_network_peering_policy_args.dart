@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedNetworkPeeringPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_managednetwork_get_managed_network_peering_policy_args_doc}
-class GetManagedNetworkPeeringPolicyArgs {
+class const GetManagedNetworkPeeringPolicyArgs({
   /// The name of the Managed Network.
-  final pulumi.Input<String> managedNetworkName;
+  required final pulumi.Input<String> managedNetworkName,
+
   /// The name of the Managed Network Peering Policy.
-  final pulumi.Input<String> managedNetworkPeeringPolicyName;
+  required final pulumi.Input<String> managedNetworkPeeringPolicyName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedNetworkPeeringPolicyArgs].
-  /// [managedNetworkName] The name of the Managed Network.
-  /// [managedNetworkPeeringPolicyName] The name of the Managed Network Peering Policy.
-  /// [resourceGroupName] The name of the resource group.
-  const GetManagedNetworkPeeringPolicyArgs({
-    required this.managedNetworkName,
-    required this.managedNetworkPeeringPolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedNetworkName': managedNetworkName,
@@ -32,11 +24,20 @@ class GetManagedNetworkPeeringPolicyArgs {
     };
   }
 
-  factory GetManagedNetworkPeeringPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedNetworkPeeringPolicyArgs(
-      managedNetworkName: pulumi.Input.fromValue(map['managedNetworkName'] as String),
-      managedNetworkPeeringPolicyName: pulumi.Input.fromValue(map['managedNetworkPeeringPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedNetworkName: pulumi.decodeInput(
+        map['managedNetworkName'],
+        pulumi.decodeString,
+      ),
+      managedNetworkPeeringPolicyName: pulumi.decodeInput(
+        map['managedNetworkPeeringPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

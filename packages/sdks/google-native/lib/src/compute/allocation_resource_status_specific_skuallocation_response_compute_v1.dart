@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains Properties set for the reservation.
-class AllocationResourceStatusSpecificSKUAllocationResponseComputeV1 {
+class const AllocationResourceStatusSpecificSKUAllocationResponseComputeV1({
   /// ID of the instance template used to populate reservation properties.
-  final pulumi.Input<String> sourceInstanceTemplateId;
-
-  /// Creates a new [AllocationResourceStatusSpecificSKUAllocationResponseComputeV1].
-  /// [sourceInstanceTemplateId] ID of the instance template used to populate reservation properties.
-  const AllocationResourceStatusSpecificSKUAllocationResponseComputeV1({
-    required this.sourceInstanceTemplateId,
-  });
-
+  required final pulumi.Input<String> sourceInstanceTemplateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceInstanceTemplateId': sourceInstanceTemplateId,
     };
   }
 
-  factory AllocationResourceStatusSpecificSKUAllocationResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return AllocationResourceStatusSpecificSKUAllocationResponseComputeV1(
-      sourceInstanceTemplateId: pulumi.Input.fromValue(map['sourceInstanceTemplateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceInstanceTemplateId: pulumi.decodeInput(
+        map['sourceInstanceTemplateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

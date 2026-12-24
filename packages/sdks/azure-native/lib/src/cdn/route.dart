@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'activated_resource_reference_response.dart';
 import 'afd_route_cache_configuration_response.dart';
 import 'resource_reference_response.dart';
@@ -380,37 +381,55 @@ import 'system_data_response.dart';
 class Route extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The caching configuration for this route. To disable caching, do not provide a cacheConfiguration object.
-  late final pulumi.Output<AfdRouteCacheConfigurationResponse?> cacheConfiguration;
+  late final pulumi.Output<AfdRouteCacheConfigurationResponse?>
+  cacheConfiguration;
+
   /// Domains referenced by this endpoint.
-  late final pulumi.Output<List<ActivatedResourceReferenceResponse>?> customDomains;
+  late final pulumi.Output<List<ActivatedResourceReferenceResponse>?>
+  customDomains;
   late final pulumi.Output<String> deploymentStatus;
+
   /// Whether to enable use of this rule. Permitted values are 'Enabled' or 'Disabled'
   late final pulumi.Output<String?> enabledState;
+
   /// The name of the endpoint which holds the route.
   late final pulumi.Output<String> endpointName;
+
   /// Protocol this rule will use when forwarding traffic to backends.
   late final pulumi.Output<String?> forwardingProtocol;
+
   /// Whether to automatically redirect HTTP traffic to HTTPS traffic. Note that this is a easy way to set up this rule and it will be the first rule that gets executed.
   late final pulumi.Output<String?> httpsRedirect;
+
   /// whether this route will be linked to the default endpoint domain.
   late final pulumi.Output<String?> linkToDefaultDomain;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// A reference to the origin group.
   late final pulumi.Output<ResourceReferenceResponse?> originGroup;
+
   /// A directory path on the origin that AzureFrontDoor can use to retrieve content from, e.g. contoso.cloudapp.net/originpath.
   late final pulumi.Output<String?> originPath;
+
   /// The route patterns of the rule.
   late final pulumi.Output<List<String>?> patternsToMatch;
+
   /// Provisioning status
   late final pulumi.Output<String> provisioningState;
+
   /// rule sets referenced by this endpoint.
   late final pulumi.Output<List<ResourceReferenceResponse>?> ruleSets;
+
   /// List of supported protocols for this route.
   late final pulumi.Output<List<String>?> supportedProtocols;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -418,19 +437,31 @@ class Route extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Route]. {@macro pulumi_cdn_route_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Route(
-    String name, {
-    RouteArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:cdn:Route',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Route(String name, {RouteArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:cdn:Route',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cacheConfiguration = registerOutput<AfdRouteCacheConfigurationResponse?>('cacheConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AfdRouteCacheConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customDomains = registerOutput<List<ActivatedResourceReferenceResponse>?>('customDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivatedResourceReferenceResponse>(guardedValue, (value) => ActivatedResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    cacheConfiguration = registerOutput<AfdRouteCacheConfigurationResponse?>(
+      'cacheConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AfdRouteCacheConfigurationResponse.fromMap,
+      ),
+    );
+    customDomains = registerOutput<List<ActivatedResourceReferenceResponse>?>(
+      'customDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActivatedResourceReferenceResponse.fromMap,
+        ),
+      ),
+    );
     deploymentStatus = registerOutput<String>('deploymentStatus');
     enabledState = registerOutput<String?>('enabledState');
     endpointName = registerOutput<String>('endpointName');
@@ -438,13 +469,40 @@ class Route extends pulumi.CustomResource {
     httpsRedirect = registerOutput<String?>('httpsRedirect');
     linkToDefaultDomain = registerOutput<String?>('linkToDefaultDomain');
     this.name = registerOutput<String>('name');
-    originGroup = registerOutput<ResourceReferenceResponse?>('originGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    originGroup = registerOutput<ResourceReferenceResponse?>(
+      'originGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceReferenceResponse.fromMap),
+    );
     originPath = registerOutput<String?>('originPath');
-    patternsToMatch = registerOutput<List<String>?>('patternsToMatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    patternsToMatch = registerOutput<List<String>?>(
+      'patternsToMatch',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    ruleSets = registerOutput<List<ResourceReferenceResponse>?>('ruleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceReferenceResponse>(guardedValue, (value) => ResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    supportedProtocols = registerOutput<List<String>?>('supportedProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSets = registerOutput<List<ResourceReferenceResponse>?>(
+      'ruleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceReferenceResponse.fromMap),
+      ),
+    );
+    supportedProtocols = registerOutput<List<String>?>(
+      'supportedProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -458,22 +516,64 @@ class Route extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cacheConfiguration = registerOutput<AfdRouteCacheConfigurationResponse?>('cacheConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AfdRouteCacheConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    customDomains = registerOutput<List<ActivatedResourceReferenceResponse>?>('customDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActivatedResourceReferenceResponse>(guardedValue, (value) => ActivatedResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    cacheConfiguration = registerOutput<AfdRouteCacheConfigurationResponse?>(
+      'cacheConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AfdRouteCacheConfigurationResponse.fromMap,
+      ),
+    );
+    customDomains = registerOutput<List<ActivatedResourceReferenceResponse>?>(
+      'customDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ActivatedResourceReferenceResponse.fromMap,
+        ),
+      ),
+    );
     deploymentStatus = registerOutput<String>('deploymentStatus');
     enabledState = registerOutput<String?>('enabledState');
     endpointName = registerOutput<String>('endpointName');
     forwardingProtocol = registerOutput<String?>('forwardingProtocol');
     httpsRedirect = registerOutput<String?>('httpsRedirect');
     linkToDefaultDomain = registerOutput<String?>('linkToDefaultDomain');
-    this.name = registerOutput<String>('name');
-    originGroup = registerOutput<ResourceReferenceResponse?>('originGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    originGroup = registerOutput<ResourceReferenceResponse?>(
+      'originGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourceReferenceResponse.fromMap),
+    );
     originPath = registerOutput<String?>('originPath');
-    patternsToMatch = registerOutput<List<String>?>('patternsToMatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    patternsToMatch = registerOutput<List<String>?>(
+      'patternsToMatch',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    ruleSets = registerOutput<List<ResourceReferenceResponse>?>('ruleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceReferenceResponse>(guardedValue, (value) => ResourceReferenceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    supportedProtocols = registerOutput<List<String>?>('supportedProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleSets = registerOutput<List<ResourceReferenceResponse>?>(
+      'ruleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceReferenceResponse.fromMap),
+      ),
+    );
+    supportedProtocols = registerOutput<List<String>?>(
+      'supportedProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

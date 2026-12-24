@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTaxonomyPolicyTagIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_datacatalog_v1_get_taxonomy_policy_tag_iam_policy_args_doc}
-class GetTaxonomyPolicyTagIamPolicyArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> policyTagId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> taxonomyId;
-
-  /// Creates a new [GetTaxonomyPolicyTagIamPolicyArgs].
-  /// [location] Required.
-  /// [policyTagId] Required.
-  /// [project] Optional.
-  /// [taxonomyId] Required.
-  const GetTaxonomyPolicyTagIamPolicyArgs({
-    required this.location,
-    required this.policyTagId,
-    this.project,
-    required this.taxonomyId,
-  });
-
+class const GetTaxonomyPolicyTagIamPolicyArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> policyTagId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> taxonomyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,12 @@ class GetTaxonomyPolicyTagIamPolicyArgs {
     };
   }
 
-  factory GetTaxonomyPolicyTagIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTaxonomyPolicyTagIamPolicyArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      policyTagId: pulumi.Input.fromValue(map['policyTagId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taxonomyId: pulumi.Input.fromValue(map['taxonomyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      policyTagId: pulumi.decodeInput(map['policyTagId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      taxonomyId: pulumi.decodeInput(map['taxonomyId'], pulumi.decodeString),
     );
   }
 }

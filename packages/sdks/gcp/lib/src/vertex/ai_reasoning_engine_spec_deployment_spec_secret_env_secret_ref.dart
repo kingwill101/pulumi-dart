@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiReasoningEngineSpecDeploymentSpecSecretEnvSecretRef {
+class const AiReasoningEngineSpecDeploymentSpecSecretEnvSecretRef({
   /// The name of the secret in Cloud Secret Manager.
   /// Format: {secret_name}.
-  final pulumi.Input<String> secret;
+  required final pulumi.Input<String> secret,
+
   /// The Cloud Secret Manager secret version. Can be 'latest'
   /// for the latest version, an integer for a specific
   /// version, or a version alias.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [AiReasoningEngineSpecDeploymentSpecSecretEnvSecretRef].
-  /// [secret] The name of the secret in Cloud Secret Manager.
-  /// [version] The Cloud Secret Manager secret version. Can be 'latest'
-  const AiReasoningEngineSpecDeploymentSpecSecretEnvSecretRef({
-    required this.secret,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secret': secret,
-      'version': ?version,
-    };
+    return <String, dynamic>{'secret': secret, 'version': ?version};
   }
 
-  factory AiReasoningEngineSpecDeploymentSpecSecretEnvSecretRef.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineSpecDeploymentSpecSecretEnvSecretRef(
-      secret: pulumi.Input.fromValue(map['secret'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secret: pulumi.decodeInput(map['secret'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

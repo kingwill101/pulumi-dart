@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContainerAppsSessionPool.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_container_apps_session_pool_args_doc}
-class GetContainerAppsSessionPoolArgs {
+class const GetContainerAppsSessionPoolArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the session pool.
-  final pulumi.Input<String> sessionPoolName;
-
-  /// Creates a new [GetContainerAppsSessionPoolArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sessionPoolName] Name of the session pool.
-  const GetContainerAppsSessionPoolArgs({
-    required this.resourceGroupName,
-    required this.sessionPoolName,
-  });
-
+  required final pulumi.Input<String> sessionPoolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetContainerAppsSessionPoolArgs {
     };
   }
 
-  factory GetContainerAppsSessionPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetContainerAppsSessionPoolArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sessionPoolName: pulumi.Input.fromValue(map['sessionPoolName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sessionPoolName: pulumi.decodeInput(
+        map['sessionPoolName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

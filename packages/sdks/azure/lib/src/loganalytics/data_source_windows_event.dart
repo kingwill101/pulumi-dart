@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_source_windows_event_args.dart';
 import 'data_source_windows_event_state.dart';
 
@@ -257,12 +258,16 @@ import 'data_source_windows_event_state.dart';
 class DataSourceWindowsEvent extends pulumi.CustomResource {
   /// Specifies the name of the Windows Event Log to collect events from.
   late final pulumi.Output<String> eventLogName;
+
   /// Specifies an array of event types applied to the specified event log. Possible values include `Error`, `Warning` and `Information`.
   late final pulumi.Output<List<String>> eventTypes;
+
   /// The name which should be used for this Log Analytics Windows Event DataSource. Changing this forces a new Log Analytics Windows Event DataSource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Log Analytics Windows Event DataSource should exist. Changing this forces a new Log Analytics Windows Event DataSource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name of the Log Analytics Workspace where the Log Analytics Windows Event DataSource should exist. Changing this forces a new Log Analytics Windows Event DataSource to be created.
   late final pulumi.Output<String> workspaceName;
 
@@ -275,13 +280,19 @@ class DataSourceWindowsEvent extends pulumi.CustomResource {
     DataSourceWindowsEventArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/dataSourceWindowsEvent:DataSourceWindowsEvent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:loganalytics/dataSourceWindowsEvent:DataSourceWindowsEvent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     eventLogName = registerOutput<String>('eventLogName');
-    eventTypes = registerOutput<List<String>>('eventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    eventTypes = registerOutput<List<String>>(
+      'eventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     workspaceName = registerOutput<String>('workspaceName');
@@ -306,13 +317,19 @@ class DataSourceWindowsEvent extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/dataSourceWindowsEvent:DataSourceWindowsEvent',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:loganalytics/dataSourceWindowsEvent:DataSourceWindowsEvent',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     eventLogName = registerOutput<String>('eventLogName');
-    eventTypes = registerOutput<List<String>>('eventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    eventTypes = registerOutput<List<String>>(
+      'eventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     workspaceName = registerOutput<String>('workspaceName');
@@ -328,8 +345,14 @@ class DataSourceWindowsEvent extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     eventLogName = registerOutput<String>('eventLogName');
-    eventTypes = registerOutput<List<String>>('eventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    eventTypes = registerOutput<List<String>>(
+      'eventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     workspaceName = registerOutput<String>('workspaceName');
   }

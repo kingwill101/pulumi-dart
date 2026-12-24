@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationEnvironmentIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_organization_environment_iam_policy_args_doc}
-class GetOrganizationEnvironmentIamPolicyArgs {
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationEnvironmentIamPolicyArgs].
-  /// [environmentId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [organizationId] Required.
-  const GetOrganizationEnvironmentIamPolicyArgs({
-    required this.environmentId,
-    this.optionsRequestedPolicyVersion,
-    required this.organizationId,
-  });
-
+class const GetOrganizationEnvironmentIamPolicyArgs({
+  required final pulumi.Input<String> environmentId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -29,11 +19,20 @@ class GetOrganizationEnvironmentIamPolicyArgs {
     };
   }
 
-  factory GetOrganizationEnvironmentIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationEnvironmentIamPolicyArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

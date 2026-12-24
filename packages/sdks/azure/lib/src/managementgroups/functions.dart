@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_management_group_args.dart';
 import 'get_management_group_result.dart';
 
@@ -146,9 +147,11 @@ pulumi.Output<GetManagementGroupResult> getManagementGroupOutput(
   GetManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:managementgroups/getManagementGroup:getManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:managementgroups/getManagementGroup:getManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementGroupResult.fromMap);
 }

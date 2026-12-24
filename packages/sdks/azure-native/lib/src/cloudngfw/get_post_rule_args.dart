@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPostRule.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_post_rule_args_doc}
-class GetPostRuleArgs {
+class const GetPostRuleArgs({
   /// GlobalRulestack resource name
-  final pulumi.Input<String> globalRulestackName;
+  required final pulumi.Input<String> globalRulestackName,
+
   /// Post Rule priority
-  final pulumi.Input<String> priority;
-
-  /// Creates a new [GetPostRuleArgs].
-  /// [globalRulestackName] GlobalRulestack resource name
-  /// [priority] Post Rule priority
-  const GetPostRuleArgs({
-    required this.globalRulestackName,
-    required this.priority,
-  });
-
+  required final pulumi.Input<String> priority,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'globalRulestackName': globalRulestackName,
@@ -27,10 +20,13 @@ class GetPostRuleArgs {
     };
   }
 
-  factory GetPostRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetPostRuleArgs(
-      globalRulestackName: pulumi.Input.fromValue(map['globalRulestackName'] as String),
-      priority: pulumi.Input.fromValue(map['priority'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalRulestackName: pulumi.decodeInput(
+        map['globalRulestackName'],
+        pulumi.decodeString,
+      ),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeString),
     );
   }
 }

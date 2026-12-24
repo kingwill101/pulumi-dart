@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolNodeConfigLinuxNodeConfigSwapConfigEncryptionConfig {
+class const GetClusterNodePoolNodeConfigLinuxNodeConfigSwapConfigEncryptionConfig({
   /// If true, swap space will not be encrypted. Defaults to false (encrypted).
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [GetClusterNodePoolNodeConfigLinuxNodeConfigSwapConfigEncryptionConfig].
-  /// [disabled] If true, swap space will not be encrypted. Defaults to false (encrypted).
-  const GetClusterNodePoolNodeConfigLinuxNodeConfigSwapConfigEncryptionConfig({
-    required this.disabled,
-  });
-
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory GetClusterNodePoolNodeConfigLinuxNodeConfigSwapConfigEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolNodeConfigLinuxNodeConfigSwapConfigEncryptionConfig(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

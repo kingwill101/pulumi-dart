@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum SubsettingPolicy implements pulumi.PulumiEnum<String> {
+enum SubsettingPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   consistentHashSubsetting("CONSISTENT_HASH_SUBSETTING"),
   none("NONE");
 
-  const SubsettingPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubsettingPolicy fromValue(String value) {
-    for (final item in SubsettingPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubsettingPolicy value: $value');
-  }
+  static SubsettingPolicy fromValue(String value) => switch (value) {
+    "CONSISTENT_HASH_SUBSETTING" => .consistentHashSubsetting,
+    "NONE" => .none,
+    _ => throw ArgumentError('Unknown SubsettingPolicy value: $value'),
+  };
 }

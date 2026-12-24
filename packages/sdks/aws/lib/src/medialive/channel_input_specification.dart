@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelInputSpecification {
+class const ChannelInputSpecification({
   /// Codec to use for the input.
-  final pulumi.Input<String> codec;
+  required final pulumi.Input<String> codec,
+
   /// Maximum input resolution.
-  final pulumi.Input<String> inputResolution;
+  required final pulumi.Input<String> inputResolution,
+
   /// Maximum input bitrate for an input.
-  final pulumi.Input<String> maximumBitrate;
-
-  /// Creates a new [ChannelInputSpecification].
-  /// [codec] Codec to use for the input.
-  /// [inputResolution] Maximum input resolution.
-  /// [maximumBitrate] Maximum input bitrate for an input.
-  const ChannelInputSpecification({
-    required this.codec,
-    required this.inputResolution,
-    required this.maximumBitrate,
-  });
-
+  required final pulumi.Input<String> maximumBitrate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'codec': codec,
@@ -28,11 +20,17 @@ class ChannelInputSpecification {
     };
   }
 
-  factory ChannelInputSpecification.fromMap(Map<String, dynamic> map) {
-    return ChannelInputSpecification(
-      codec: pulumi.Input.fromValue(map['codec'] as String),
-      inputResolution: pulumi.Input.fromValue(map['inputResolution'] as String),
-      maximumBitrate: pulumi.Input.fromValue(map['maximumBitrate'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codec: pulumi.decodeInput(map['codec'], pulumi.decodeString),
+      inputResolution: pulumi.decodeInput(
+        map['inputResolution'],
+        pulumi.decodeString,
+      ),
+      maximumBitrate: pulumi.decodeInput(
+        map['maximumBitrate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BudgetActionDefinitionSsmActionDefinition {
+class const BudgetActionDefinitionSsmActionDefinition({
   /// Action subType. Valid values are `STOP_EC2_INSTANCES` or `STOP_RDS_INSTANCES`.
-  final pulumi.Input<String> actionSubType;
+  required final pulumi.Input<String> actionSubType,
+
   /// EC2 and RDS instance IDs.
-  final pulumi.Input<List<String>> instanceIds;
+  required final pulumi.Input<List<String>> instanceIds,
+
   /// Region to run the SSM document.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [BudgetActionDefinitionSsmActionDefinition].
-  /// [actionSubType] Action subType. Valid values are `STOP_EC2_INSTANCES` or `STOP_RDS_INSTANCES`.
-  /// [instanceIds] EC2 and RDS instance IDs.
-  /// [region] Region to run the SSM document.
-  const BudgetActionDefinitionSsmActionDefinition({
-    required this.actionSubType,
-    required this.instanceIds,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionSubType': actionSubType,
@@ -28,11 +20,17 @@ class BudgetActionDefinitionSsmActionDefinition {
     };
   }
 
-  factory BudgetActionDefinitionSsmActionDefinition.fromMap(Map<String, dynamic> map) {
-    return BudgetActionDefinitionSsmActionDefinition(
-      actionSubType: pulumi.Input.fromValue(map['actionSubType'] as String),
-      instanceIds: pulumi.Input.fromValue((map['instanceIds'] as List).cast<String>()),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionSubType: pulumi.decodeInput(
+        map['actionSubType'],
+        pulumi.decodeString,
+      ),
+      instanceIds: pulumi.decodeInput(
+        map['instanceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

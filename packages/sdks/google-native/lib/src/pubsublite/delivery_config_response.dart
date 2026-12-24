@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings for a subscription's message delivery.
-class DeliveryConfigResponse {
+class const DeliveryConfigResponse({
   /// The DeliveryRequirement for this subscription.
-  final pulumi.Input<String> deliveryRequirement;
-
-  /// Creates a new [DeliveryConfigResponse].
-  /// [deliveryRequirement] The DeliveryRequirement for this subscription.
-  const DeliveryConfigResponse({
-    required this.deliveryRequirement,
-  });
-
+  required final pulumi.Input<String> deliveryRequirement,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deliveryRequirement': deliveryRequirement,
-    };
+    return <String, dynamic>{'deliveryRequirement': deliveryRequirement};
   }
 
-  factory DeliveryConfigResponse.fromMap(Map<String, dynamic> map) {
-    return DeliveryConfigResponse(
-      deliveryRequirement: pulumi.Input.fromValue(map['deliveryRequirement'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryRequirement: pulumi.decodeInput(
+        map['deliveryRequirement'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

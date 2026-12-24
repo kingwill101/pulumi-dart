@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfigurationExactResponseFields {
+class const V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfigurationExactResponseFields({
   /// Field name for the answer.
-  final pulumi.Input<String> answerField;
+  required final pulumi.Input<String> answerField,
+
   /// Field name for the question.
-  final pulumi.Input<String> questionField;
-
-  /// Creates a new [V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfigurationExactResponseFields].
-  /// [answerField] Field name for the answer.
-  /// [questionField] Field name for the question.
-  const V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfigurationExactResponseFields({
-    required this.answerField,
-    required this.questionField,
-  });
-
+  required final pulumi.Input<String> questionField,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'answerField': answerField,
@@ -23,10 +16,13 @@ class V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfi
     };
   }
 
-  factory V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfigurationExactResponseFields.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentQnaIntentConfigurationDataSourceConfigurationOpensearchConfigurationExactResponseFields(
-      answerField: pulumi.Input.fromValue(map['answerField'] as String),
-      questionField: pulumi.Input.fromValue(map['questionField'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      answerField: pulumi.decodeInput(map['answerField'], pulumi.decodeString),
+      questionField: pulumi.decodeInput(
+        map['questionField'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

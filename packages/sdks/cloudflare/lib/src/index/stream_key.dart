@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_key_args.dart';
 import 'stream_key_state.dart';
 
@@ -120,12 +121,16 @@ import 'stream_key_state.dart';
 class StreamKey extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The date and time a signing key was created.
   late final pulumi.Output<String> created;
+
   /// The signing key in JWK format.
   late final pulumi.Output<String> jwk;
+
   /// The unique identifier for the signing key.
   late final pulumi.Output<String> keyId;
+
   /// The signing key in PEM format.
   late final pulumi.Output<String> pem;
 
@@ -138,12 +143,12 @@ class StreamKey extends pulumi.CustomResource {
     StreamKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamKey:StreamKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['jwk', 'pem'],
-        ) {
+         'cloudflare:index/streamKey:StreamKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['jwk', 'pem'],
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     jwk = registerOutput<String>('jwk', isSecret: true);
@@ -170,11 +175,11 @@ class StreamKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/streamKey:StreamKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/streamKey:StreamKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     created = registerOutput<String>('created');
     jwk = registerOutput<String>('jwk', isSecret: true);
@@ -189,7 +194,7 @@ class StreamKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['jwk', 'pem'],
+        additionalSecretOutputs: const ['jwk', 'pem'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');

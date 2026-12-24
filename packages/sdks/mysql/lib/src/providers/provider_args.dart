@@ -25,7 +25,7 @@ class ProviderArgs {
   /// [proxy] Optional.
   /// [tls] Optional.
   /// [username] Optional.
-  ProviderArgs({
+  new({
     this.authenticationPlugin,
     this.endpoint,
     this.maxConnLifetimeSec,
@@ -49,16 +49,34 @@ class ProviderArgs {
     };
   }
 
-  factory ProviderArgs.fromMap(Map<String, dynamic> map) {
-    return ProviderArgs(
-      authenticationPlugin: (() { final guardedValue = map['authenticationPlugin']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxConnLifetimeSec: (() { final guardedValue = map['maxConnLifetimeSec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxOpenConns: (() { final guardedValue = map['maxOpenConns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      proxy: (() { final guardedValue = map['proxy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tls: (() { final guardedValue = map['tls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationPlugin: pulumi.decodeOptionalInput(
+        map['authenticationPlugin'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      maxConnLifetimeSec: pulumi.decodeOptionalInput(
+        map['maxConnLifetimeSec'],
+        pulumi.decodeInt,
+      ),
+      maxOpenConns: pulumi.decodeOptionalInput(
+        map['maxOpenConns'],
+        pulumi.decodeInt,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      proxy: pulumi.decodeOptionalInput(map['proxy'], pulumi.decodeString),
+      tls: pulumi.decodeOptionalInput(map['tls'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

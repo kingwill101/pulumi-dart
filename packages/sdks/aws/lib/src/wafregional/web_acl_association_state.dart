@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WebAclAssociation resources.
-class WebAclAssociationState {
+class const WebAclAssociationState({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
-  final pulumi.Input<String?>? resourceArn;
+  final pulumi.Input<String?>? resourceArn,
+
   /// ID of the WAF Regional WebACL to create an association.
-  final pulumi.Input<String?>? webAclId;
-
-  /// Creates a new [WebAclAssociationState].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of the resource to associate with. For example, an Application Load Balancer or API Gateway Stage.
-  /// [webAclId] ID of the WAF Regional WebACL to create an association.
-  const WebAclAssociationState({
-    this.region,
-    this.resourceArn,
-    this.webAclId,
-  });
-
+  final pulumi.Input<String?>? webAclId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -29,11 +21,17 @@ class WebAclAssociationState {
     };
   }
 
-  factory WebAclAssociationState.fromMap(Map<String, dynamic> map) {
-    return WebAclAssociationState(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webAclId: (() { final guardedValue = map['webAclId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
+      webAclId: pulumi.decodeOptionalInput(
+        map['webAclId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

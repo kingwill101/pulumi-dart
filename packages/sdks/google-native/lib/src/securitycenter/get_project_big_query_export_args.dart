@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProjectBigQueryExport.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_get_project_big_query_export_args_doc}
-class GetProjectBigQueryExportArgs {
-  final pulumi.Input<String> bigQueryExportId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetProjectBigQueryExportArgs].
-  /// [bigQueryExportId] Required.
-  /// [project] Optional.
-  const GetProjectBigQueryExportArgs({
-    required this.bigQueryExportId,
-    this.project,
-  });
-
+class const GetProjectBigQueryExportArgs({
+  required final pulumi.Input<String> bigQueryExportId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bigQueryExportId': bigQueryExportId,
@@ -25,10 +17,13 @@ class GetProjectBigQueryExportArgs {
     };
   }
 
-  factory GetProjectBigQueryExportArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectBigQueryExportArgs(
-      bigQueryExportId: pulumi.Input.fromValue(map['bigQueryExportId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bigQueryExportId: pulumi.decodeInput(
+        map['bigQueryExportId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

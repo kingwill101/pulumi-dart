@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 import 'provider_terraform_config_result.dart';
 
@@ -9,12 +10,16 @@ import 'provider_terraform_config_result.dart';
 class ProviderProvider extends pulumi.ProviderResource {
   /// The URL to use for the DigitalOcean API.
   late final pulumi.Output<String?> apiEndpoint;
+
   /// The access key ID for Spaces API operations.
   late final pulumi.Output<String?> spacesAccessId;
+
   /// The URL to use for the DigitalOcean Spaces API.
   late final pulumi.Output<String?> spacesEndpoint;
+
   /// The secret access key for Spaces API operations.
   late final pulumi.Output<String?> spacesSecretKey;
+
   /// The token key for API operations.
   late final pulumi.Output<String?> token;
 
@@ -27,12 +32,12 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean',
-          name,
-          pulumi.Input.mapToInputs((args ?? ProviderArgs()).toMap()),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['token'],
-        ) {
+         'digitalocean',
+         name,
+         pulumi.Input.mapToInputs((args ?? ProviderArgs()).toMap()),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['token'],
+       ) {
     apiEndpoint = registerOutput<String?>('apiEndpoint');
     spacesAccessId = registerOutput<String?>('spacesAccessId');
     spacesEndpoint = registerOutput<String?>('spacesEndpoint');

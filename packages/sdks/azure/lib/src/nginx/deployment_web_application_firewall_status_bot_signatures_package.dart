@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeploymentWebApplicationFirewallStatusBotSignaturesPackage {
+class const DeploymentWebApplicationFirewallStatusBotSignaturesPackage({
   /// The revision date and time of the threat campaigns package.
-  final pulumi.Input<String?>? revisionDatetime;
+  final pulumi.Input<String?>? revisionDatetime,
+
   /// The version of the threat campaigns package.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [DeploymentWebApplicationFirewallStatusBotSignaturesPackage].
-  /// [revisionDatetime] The revision date and time of the threat campaigns package.
-  /// [version] The version of the threat campaigns package.
-  const DeploymentWebApplicationFirewallStatusBotSignaturesPackage({
-    this.revisionDatetime,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'revisionDatetime': ?revisionDatetime,
@@ -23,10 +16,13 @@ class DeploymentWebApplicationFirewallStatusBotSignaturesPackage {
     };
   }
 
-  factory DeploymentWebApplicationFirewallStatusBotSignaturesPackage.fromMap(Map<String, dynamic> map) {
-    return DeploymentWebApplicationFirewallStatusBotSignaturesPackage(
-      revisionDatetime: (() { final guardedValue = map['revisionDatetime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revisionDatetime: pulumi.decodeOptionalInput(
+        map['revisionDatetime'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

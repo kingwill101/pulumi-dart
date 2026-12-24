@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'machine_group_args.dart';
 import 'machine_reference_with_hints_response.dart';
 
@@ -208,21 +209,29 @@ import 'machine_reference_with_hints_response.dart';
 class MachineGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Count of machines in this group. The value of count may be bigger than the number of machines in case of the group has been truncated due to exceeding the max number of machines a group can handle.
   late final pulumi.Output<int?> count;
+
   /// User defined name for the group
   late final pulumi.Output<String> displayName;
+
   /// Resource ETAG.
   late final pulumi.Output<String?> etag;
+
   /// Type of the machine group
   late final pulumi.Output<String?> groupType;
+
   /// Additional resource type qualifier.
   /// Expected value is 'machineGroup'.
   late final pulumi.Output<String> kind;
+
   /// References of the machines in this group. The hints within each reference do not represent the current value of the corresponding fields. They are a snapshot created during the last time the machine group was updated.
   late final pulumi.Output<List<MachineReferenceWithHintsResponse>?> machines;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -235,18 +244,27 @@ class MachineGroup extends pulumi.CustomResource {
     MachineGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:operationalinsights:MachineGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:operationalinsights:MachineGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     count = registerOutput<int?>('count');
     displayName = registerOutput<String>('displayName');
     etag = registerOutput<String?>('etag');
     groupType = registerOutput<String?>('groupType');
     kind = registerOutput<String>('kind');
-    machines = registerOutput<List<MachineReferenceWithHintsResponse>?>('machines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MachineReferenceWithHintsResponse>(guardedValue, (value) => MachineReferenceWithHintsResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    machines = registerOutput<List<MachineReferenceWithHintsResponse>?>(
+      'machines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MachineReferenceWithHintsResponse.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
@@ -266,8 +284,17 @@ class MachineGroup extends pulumi.CustomResource {
     etag = registerOutput<String?>('etag');
     groupType = registerOutput<String?>('groupType');
     kind = registerOutput<String>('kind');
-    machines = registerOutput<List<MachineReferenceWithHintsResponse>?>('machines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MachineReferenceWithHintsResponse>(guardedValue, (value) => MachineReferenceWithHintsResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    machines = registerOutput<List<MachineReferenceWithHintsResponse>?>(
+      'machines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MachineReferenceWithHintsResponse.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

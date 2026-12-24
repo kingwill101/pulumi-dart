@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lite_subscription_args.dart';
 import 'lite_subscription_delivery_config.dart';
 import 'lite_subscription_state.dart';
@@ -315,18 +316,24 @@ class LiteSubscription extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The settings for this subscription's message delivery.
   /// Structure is documented below.
   late final pulumi.Output<LiteSubscriptionDeliveryConfig?> deliveryConfig;
+
   /// Name of the subscription.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the pubsub lite topic.
   late final pulumi.Output<String?> region;
+
   /// A reference to a Topic resource.
   late final pulumi.Output<String> topic;
+
   /// The zone of the pubsub lite topic.
   late final pulumi.Output<String> zone;
 
@@ -339,13 +346,19 @@ class LiteSubscription extends pulumi.CustomResource {
     LiteSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/liteSubscription:LiteSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:pubsub/liteSubscription:LiteSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deliveryConfig = registerOutput<LiteSubscriptionDeliveryConfig?>('deliveryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteSubscriptionDeliveryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryConfig = registerOutput<LiteSubscriptionDeliveryConfig?>(
+      'deliveryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LiteSubscriptionDeliveryConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
@@ -372,13 +385,19 @@ class LiteSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/liteSubscription:LiteSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:pubsub/liteSubscription:LiteSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deliveryConfig = registerOutput<LiteSubscriptionDeliveryConfig?>('deliveryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteSubscriptionDeliveryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliveryConfig = registerOutput<LiteSubscriptionDeliveryConfig?>(
+      'deliveryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LiteSubscriptionDeliveryConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
@@ -396,8 +415,14 @@ class LiteSubscription extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deliveryConfig = registerOutput<LiteSubscriptionDeliveryConfig?>('deliveryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LiteSubscriptionDeliveryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    deliveryConfig = registerOutput<LiteSubscriptionDeliveryConfig?>(
+      'deliveryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LiteSubscriptionDeliveryConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     topic = registerOutput<String>('topic');

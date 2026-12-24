@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a header message. A header can have a key and a value.
-class Header {
+class const Header({
   /// The Key of the header.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The Value of the header.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [Header].
-  /// [key] The Key of the header.
-  /// [value] The Value of the header.
-  const Header({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory Header.fromMap(Map<String, dynamic> map) {
-    return Header(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rule results properties.
-class RuleResultsPropertiesResponse {
+class const RuleResultsPropertiesResponse({
   /// Expected results in the baseline.
-  final pulumi.Input<List<List<String>>?>? results;
-
-  /// Creates a new [RuleResultsPropertiesResponse].
-  /// [results] Expected results in the baseline.
-  const RuleResultsPropertiesResponse({
-    this.results,
-  });
-
+  final pulumi.Input<List<List<String>>?>? results,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'results': ?results,
-    };
+    return <String, dynamic>{'results': ?results};
   }
 
-  factory RuleResultsPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return RuleResultsPropertiesResponse(
-      results: (() { final guardedValue = map['results']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<List<String>>(guardedValue, (value) => (value as List).cast<String>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      results: pulumi.decodeOptionalInput(
+        map['results'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
     );
   }
 }

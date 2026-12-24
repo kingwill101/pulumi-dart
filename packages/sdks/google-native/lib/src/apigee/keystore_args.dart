@@ -6,22 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Keystore.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_keystore_args_doc}
-class KeystoreArgs {
-  final pulumi.Input<String> environmentId;
+class const KeystoreArgs({
+  required final pulumi.Input<String> environmentId,
+
   /// Resource ID for this keystore. Values must match the regular expression `[\w[:space:].-]{1,255}`.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [KeystoreArgs].
-  /// [environmentId] Required.
-  /// [name] Resource ID for this keystore. Values must match the regular expression `[\w[:space:].-]{1,255}`.
-  /// [organizationId] Required.
-  const KeystoreArgs({
-    required this.environmentId,
-    this.name,
-    required this.organizationId,
-  });
-
+  final pulumi.Input<String?>? name,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -30,11 +21,17 @@ class KeystoreArgs {
     };
   }
 
-  factory KeystoreArgs.fromMap(Map<String, dynamic> map) {
-    return KeystoreArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

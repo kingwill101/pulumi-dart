@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVariableValue.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_variable_value_args_doc}
-class GetVariableValueArgs {
+class const GetVariableValueArgs({
   /// The name of the variable to operate on.
-  final pulumi.Input<String> variableName;
+  required final pulumi.Input<String> variableName,
+
   /// The name of the variable value to operate on.
-  final pulumi.Input<String> variableValueName;
-
-  /// Creates a new [GetVariableValueArgs].
-  /// [variableName] The name of the variable to operate on.
-  /// [variableValueName] The name of the variable value to operate on.
-  const GetVariableValueArgs({
-    required this.variableName,
-    required this.variableValueName,
-  });
-
+  required final pulumi.Input<String> variableValueName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'variableName': variableName,
@@ -27,10 +20,16 @@ class GetVariableValueArgs {
     };
   }
 
-  factory GetVariableValueArgs.fromMap(Map<String, dynamic> map) {
-    return GetVariableValueArgs(
-      variableName: pulumi.Input.fromValue(map['variableName'] as String),
-      variableValueName: pulumi.Input.fromValue(map['variableValueName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      variableName: pulumi.decodeInput(
+        map['variableName'],
+        pulumi.decodeString,
+      ),
+      variableValueName: pulumi.decodeInput(
+        map['variableValueName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

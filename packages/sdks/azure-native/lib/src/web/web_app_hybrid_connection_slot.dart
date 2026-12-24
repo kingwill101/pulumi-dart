@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'web_app_hybrid_connection_slot_args.dart';
 
@@ -17,29 +18,41 @@ import 'web_app_hybrid_connection_slot_args.dart';
 class WebAppHybridConnectionSlot extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The hostname of the endpoint.
   late final pulumi.Output<String?> hostname;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The port of the endpoint.
   late final pulumi.Output<int?> port;
+
   /// The ARM URI to the Service Bus relay.
   late final pulumi.Output<String?> relayArmUri;
+
   /// The name of the Service Bus relay.
   late final pulumi.Output<String?> relayName;
+
   /// The name of the Service Bus key which has Send permissions. This is used to authenticate to Service Bus.
   late final pulumi.Output<String?> sendKeyName;
+
   /// The value of the Service Bus key. This is used to authenticate to Service Bus. In ARM this key will not be returned
   /// normally, use the POST /listKeys API instead.
   late final pulumi.Output<String?> sendKeyValue;
+
   /// The name of the Service Bus namespace.
   late final pulumi.Output<String?> serviceBusNamespace;
+
   /// The suffix for the service bus endpoint. By default this is .servicebus.windows.net
   late final pulumi.Output<String?> serviceBusSuffix;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -52,11 +65,11 @@ class WebAppHybridConnectionSlot extends pulumi.CustomResource {
     WebAppHybridConnectionSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppHybridConnectionSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppHybridConnectionSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     hostname = registerOutput<String?>('hostname');
     kind = registerOutput<String?>('kind');
@@ -68,7 +81,11 @@ class WebAppHybridConnectionSlot extends pulumi.CustomResource {
     sendKeyValue = registerOutput<String?>('sendKeyValue');
     serviceBusNamespace = registerOutput<String?>('serviceBusNamespace');
     serviceBusSuffix = registerOutput<String?>('serviceBusSuffix');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -84,7 +101,7 @@ class WebAppHybridConnectionSlot extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     hostname = registerOutput<String?>('hostname');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     port = registerOutput<int?>('port');
     relayArmUri = registerOutput<String?>('relayArmUri');
     relayName = registerOutput<String?>('relayName');
@@ -92,7 +109,11 @@ class WebAppHybridConnectionSlot extends pulumi.CustomResource {
     sendKeyValue = registerOutput<String?>('sendKeyValue');
     serviceBusNamespace = registerOutput<String?>('serviceBusNamespace');
     serviceBusSuffix = registerOutput<String?>('serviceBusSuffix');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

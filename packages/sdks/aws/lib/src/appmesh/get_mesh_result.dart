@@ -1,52 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_mesh_spec.dart';
 
 /// Result data returned by getMesh.
-class GetMeshResult {
+class const GetMeshResult({
   /// ARN of the service mesh.
-  final String? arn;
+  final String? arn,
+
   /// Creation date of the service mesh.
-  final String? createdDate;
+  final String? createdDate,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Last update date of the service mesh.
-  final String? lastUpdatedDate;
-  final String? meshOwner;
-  final String? name;
-  final String? region;
+  final String? lastUpdatedDate,
+  final String? meshOwner,
+  final String? name,
+  final String? region,
+
   /// Resource owner's AWS account ID.
-  final String? resourceOwner;
+  final String? resourceOwner,
+
   /// Service mesh specification. See the `aws.appmesh.Mesh` resource for details.
-  final List<GetMeshSpec>? specs;
+  final List<GetMeshSpec>? specs,
+
   /// Map of tags.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetMeshResult].
-  /// [arn] ARN of the service mesh.
-  /// [createdDate] Creation date of the service mesh.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [lastUpdatedDate] Last update date of the service mesh.
-  /// [meshOwner] Optional.
-  /// [name] Optional.
-  /// [region] Optional.
-  /// [resourceOwner] Resource owner's AWS account ID.
-  /// [specs] Service mesh specification. See the `aws.appmesh.Mesh` resource for details.
-  /// [tags] Map of tags.
-  const GetMeshResult({
-    this.arn,
-    this.createdDate,
-    this.id,
-    this.lastUpdatedDate,
-    this.meshOwner,
-    this.name,
-    this.region,
-    this.resourceOwner,
-    this.specs,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -57,23 +40,45 @@ class GetMeshResult {
       'name': ?name,
       'region': ?region,
       'resourceOwner': ?resourceOwner,
-      'specs': ?(() { final guardedValue = specs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetMeshSpec, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'specs': ?switch (specs) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetMeshSpec, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'tags': ?tags,
     };
   }
 
-  factory GetMeshResult.fromMap(Map<String, dynamic> map) {
-    return GetMeshResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdDate: (() { final guardedValue = map['createdDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastUpdatedDate: (() { final guardedValue = map['lastUpdatedDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      meshOwner: (() { final guardedValue = map['meshOwner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceOwner: (() { final guardedValue = map['resourceOwner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      specs: (() { final guardedValue = map['specs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetMeshSpec>(guardedValue, (value) => GetMeshSpec.fromMap((value as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      createdDate: pulumi.decodeOptional(
+        map['createdDate'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastUpdatedDate: pulumi.decodeOptional(
+        map['lastUpdatedDate'],
+        pulumi.decodeString,
+      ),
+      meshOwner: pulumi.decodeOptional(map['meshOwner'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      resourceOwner: pulumi.decodeOptional(
+        map['resourceOwner'],
+        pulumi.decodeString,
+      ),
+      specs: pulumi.decodeOptional(
+        map['specs'],
+        (value) => pulumi.decodeObjectList(value, GetMeshSpec.fromMap),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

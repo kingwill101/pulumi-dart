@@ -1,49 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_model_properties.dart';
 
 /// {@template pulumi_datareplication_policy_args_doc}
 /// The set of arguments for Policy.
 /// {@endtemplate}
 /// {@macro pulumi_datareplication_policy_args_doc}
-class PolicyArgs {
+class const PolicyArgs({
   /// The policy name.
-  final pulumi.Input<String?>? policyName;
+  final pulumi.Input<String?>? policyName,
+
   /// Policy model properties.
-  final pulumi.Input<PolicyModelProperties> properties;
+  required final pulumi.Input<PolicyModelProperties> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The vault name.
-  final pulumi.Input<String> vaultName;
-
-  /// Creates a new [PolicyArgs].
-  /// [policyName] The policy name.
-  /// [properties] Policy model properties.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vaultName] The vault name.
-  const PolicyArgs({
-    this.policyName,
-    required this.properties,
-    required this.resourceGroupName,
-    required this.vaultName,
-  });
-
+  required final pulumi.Input<String> vaultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyName': ?policyName,
-      'properties': pulumi.Input.mapInputValue<PolicyModelProperties, Map<String, dynamic>>(properties, (value) => value.toMap()),
+      'properties':
+          pulumi.Input.mapInputValue<
+            PolicyModelProperties,
+            Map<String, dynamic>
+          >(properties, (value) => value.toMap()),
       'resourceGroupName': resourceGroupName,
       'vaultName': vaultName,
     };
   }
 
-  factory PolicyArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyArgs(
-      policyName: (() { final guardedValue = map['policyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(PolicyModelProperties.fromMap((map['properties']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vaultName: pulumi.Input.fromValue(map['vaultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyName: pulumi.decodeOptionalInput(
+        map['policyName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeObjectInput(
+        map['properties'],
+        PolicyModelProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
 }

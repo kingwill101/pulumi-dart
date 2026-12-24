@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dps_certificate_args.dart';
 import 'get_dps_certificate_result.dart';
 import 'get_iot_dps_resource_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetDpsCertificateResult> getDpsCertificateOutput(
   GetDpsCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceprovisioningservices:getDpsCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDpsCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceprovisioningservices:getDpsCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDpsCertificateResult.fromMap);
 }
 
 /// Get the metadata of the provisioning service without SAS keys.
@@ -65,11 +68,13 @@ pulumi.Output<GetIotDpsResourceResult> getIotDpsResourceOutput(
   GetIotDpsResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceprovisioningservices:getIotDpsResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIotDpsResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceprovisioningservices:getIotDpsResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIotDpsResourceResult.fromMap);
 }
 
 /// Get private endpoint connection properties
@@ -79,7 +84,8 @@ pulumi.Output<GetIotDpsResourceResult> getIotDpsResourceOutput(
 /// Other available API versions: 2020-03-01, 2020-09-01-preview, 2021-10-15, 2022-02-05, 2022-12-12, 2025-02-01-preview, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native deviceprovisioningservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_deviceprovisioningservices_get_iot_dps_resource_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIotDpsResourcePrivateEndpointConnectionResult> getIotDpsResourcePrivateEndpointConnection(
+Future<GetIotDpsResourcePrivateEndpointConnectionResult>
+getIotDpsResourcePrivateEndpointConnection(
   GetIotDpsResourcePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -92,15 +98,18 @@ Future<GetIotDpsResourcePrivateEndpointConnectionResult> getIotDpsResourcePrivat
   return GetIotDpsResourcePrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetIotDpsResourcePrivateEndpointConnectionResult> getIotDpsResourcePrivateEndpointConnectionOutput(
+pulumi.Output<GetIotDpsResourcePrivateEndpointConnectionResult>
+getIotDpsResourcePrivateEndpointConnectionOutput(
   GetIotDpsResourcePrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceprovisioningservices:getIotDpsResourcePrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIotDpsResourcePrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceprovisioningservices:getIotDpsResourcePrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIotDpsResourcePrivateEndpointConnectionResult.fromMap);
 }
 
 /// List the primary and secondary keys for a provisioning service.
@@ -127,11 +136,13 @@ pulumi.Output<ListIotDpsResourceKeysResult> listIotDpsResourceKeysOutput(
   ListIotDpsResourceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceprovisioningservices:listIotDpsResourceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIotDpsResourceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceprovisioningservices:listIotDpsResourceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIotDpsResourceKeysResult.fromMap);
 }
 
 /// List primary and secondary keys for a specific key name
@@ -154,13 +165,16 @@ Future<ListIotDpsResourceKeysForKeyNameResult> listIotDpsResourceKeysForKeyName(
   return ListIotDpsResourceKeysForKeyNameResult.fromMap(result);
 }
 
-pulumi.Output<ListIotDpsResourceKeysForKeyNameResult> listIotDpsResourceKeysForKeyNameOutput(
+pulumi.Output<ListIotDpsResourceKeysForKeyNameResult>
+listIotDpsResourceKeysForKeyNameOutput(
   ListIotDpsResourceKeysForKeyNameArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceprovisioningservices:listIotDpsResourceKeysForKeyName',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListIotDpsResourceKeysForKeyNameResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceprovisioningservices:listIotDpsResourceKeysForKeyName',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListIotDpsResourceKeysForKeyNameResult.fromMap);
 }

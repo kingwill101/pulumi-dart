@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cert Manager private key properties
-class CertManagerPrivateKey {
+class const CertManagerPrivateKey({
   /// algorithm for private key.
-  final pulumi.Input<dynamic> algorithm;
+  required final pulumi.Input<dynamic> algorithm,
+
   /// cert-manager private key rotationPolicy.
-  final pulumi.Input<dynamic> rotationPolicy;
-
-  /// Creates a new [CertManagerPrivateKey].
-  /// [algorithm] algorithm for private key.
-  /// [rotationPolicy] cert-manager private key rotationPolicy.
-  const CertManagerPrivateKey({
-    required this.algorithm,
-    required this.rotationPolicy,
-  });
-
+  required final pulumi.Input<dynamic> rotationPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'algorithm': algorithm,
@@ -24,10 +17,13 @@ class CertManagerPrivateKey {
     };
   }
 
-  factory CertManagerPrivateKey.fromMap(Map<String, dynamic> map) {
-    return CertManagerPrivateKey(
-      algorithm: pulumi.Input.fromValue(map['algorithm']),
-      rotationPolicy: pulumi.Input.fromValue(map['rotationPolicy']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeInput(map['algorithm'], (value) => value),
+      rotationPolicy: pulumi.decodeInput(
+        map['rotationPolicy'],
+        (value) => value,
+      ),
     );
   }
 }

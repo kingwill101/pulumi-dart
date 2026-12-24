@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlServerRegistration.
 /// {@endtemplate}
 /// {@macro pulumi_azuredata_get_sql_server_registration_args_doc}
-class GetSqlServerRegistrationArgs {
+class const GetSqlServerRegistrationArgs({
   /// Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the SQL Server registration.
-  final pulumi.Input<String> sqlServerRegistrationName;
-
-  /// Creates a new [GetSqlServerRegistrationArgs].
-  /// [resourceGroupName] Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [sqlServerRegistrationName] Name of the SQL Server registration.
-  const GetSqlServerRegistrationArgs({
-    required this.resourceGroupName,
-    required this.sqlServerRegistrationName,
-  });
-
+  required final pulumi.Input<String> sqlServerRegistrationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSqlServerRegistrationArgs {
     };
   }
 
-  factory GetSqlServerRegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlServerRegistrationArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlServerRegistrationName: pulumi.Input.fromValue(map['sqlServerRegistrationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlServerRegistrationName: pulumi.decodeInput(
+        map['sqlServerRegistrationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_immutability_policy_args.dart';
 import 'container_immutability_policy_state.dart';
 
@@ -316,14 +317,18 @@ import 'container_immutability_policy_state.dart';
 class ContainerImmutabilityPolicy extends pulumi.CustomResource {
   /// The time interval in days that the data needs to be kept in a non-erasable and non-modifiable state.
   late final pulumi.Output<int> immutabilityPeriodInDays;
+
   /// Whether to lock this immutability policy. Cannot be set to `false` once the policy has been locked.
   ///
   /// &gt; **Note:** Once an Immutability Policy has been locked, it cannot be unlocked. After locking, it will only be possible to increase the value for `retentionPeriodInDays` up to 5 times for the lifetime of the policy. No other properties will be updateable. Furthermore, the Storage Container and the Storage Account in which it resides will become protected by the policy. It will no longer be possible to delete the Storage Container or the Storage Account. Please refer to [official documentation](https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-policy-configure-container-scope?tabs=azure-portal#lock-a-time-based-retention-policy) for more information.
   late final pulumi.Output<bool?> locked;
+
   /// Whether to allow protected append writes to block and append blobs to the container. Defaults to `false`. Cannot be set with `protectedAppendWritesEnabled`.
   late final pulumi.Output<bool?> protectedAppendWritesAllEnabled;
+
   /// Whether to allow protected append writes to append blobs to the container. Defaults to `false`. Cannot be set with `protectedAppendWritesAllEnabled`.
   late final pulumi.Output<bool?> protectedAppendWritesEnabled;
+
   /// The Resource Manager ID of the Storage Container where this Immutability Policy should be applied. Changing this forces a new resource to be created.
   late final pulumi.Output<String> storageContainerResourceManagerId;
 
@@ -336,16 +341,22 @@ class ContainerImmutabilityPolicy extends pulumi.CustomResource {
     ContainerImmutabilityPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/containerImmutabilityPolicy:ContainerImmutabilityPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:storage/containerImmutabilityPolicy:ContainerImmutabilityPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     immutabilityPeriodInDays = registerOutput<int>('immutabilityPeriodInDays');
     locked = registerOutput<bool?>('locked');
-    protectedAppendWritesAllEnabled = registerOutput<bool?>('protectedAppendWritesAllEnabled');
-    protectedAppendWritesEnabled = registerOutput<bool?>('protectedAppendWritesEnabled');
-    storageContainerResourceManagerId = registerOutput<String>('storageContainerResourceManagerId');
+    protectedAppendWritesAllEnabled = registerOutput<bool?>(
+      'protectedAppendWritesAllEnabled',
+    );
+    protectedAppendWritesEnabled = registerOutput<bool?>(
+      'protectedAppendWritesEnabled',
+    );
+    storageContainerResourceManagerId = registerOutput<String>(
+      'storageContainerResourceManagerId',
+    );
   }
 
   /// Gets an existing [ContainerImmutabilityPolicy] resource's state with the given [name] and [id].
@@ -367,16 +378,22 @@ class ContainerImmutabilityPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/containerImmutabilityPolicy:ContainerImmutabilityPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/containerImmutabilityPolicy:ContainerImmutabilityPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     immutabilityPeriodInDays = registerOutput<int>('immutabilityPeriodInDays');
     locked = registerOutput<bool?>('locked');
-    protectedAppendWritesAllEnabled = registerOutput<bool?>('protectedAppendWritesAllEnabled');
-    protectedAppendWritesEnabled = registerOutput<bool?>('protectedAppendWritesEnabled');
-    storageContainerResourceManagerId = registerOutput<String>('storageContainerResourceManagerId');
+    protectedAppendWritesAllEnabled = registerOutput<bool?>(
+      'protectedAppendWritesAllEnabled',
+    );
+    protectedAppendWritesEnabled = registerOutput<bool?>(
+      'protectedAppendWritesEnabled',
+    );
+    storageContainerResourceManagerId = registerOutput<String>(
+      'storageContainerResourceManagerId',
+    );
   }
 
   /// Creates a typed reference to an existing [ContainerImmutabilityPolicy] resource.
@@ -390,8 +407,14 @@ class ContainerImmutabilityPolicy extends pulumi.CustomResource {
       ) {
     immutabilityPeriodInDays = registerOutput<int>('immutabilityPeriodInDays');
     locked = registerOutput<bool?>('locked');
-    protectedAppendWritesAllEnabled = registerOutput<bool?>('protectedAppendWritesAllEnabled');
-    protectedAppendWritesEnabled = registerOutput<bool?>('protectedAppendWritesEnabled');
-    storageContainerResourceManagerId = registerOutput<String>('storageContainerResourceManagerId');
+    protectedAppendWritesAllEnabled = registerOutput<bool?>(
+      'protectedAppendWritesAllEnabled',
+    );
+    protectedAppendWritesEnabled = registerOutput<bool?>(
+      'protectedAppendWritesEnabled',
+    );
+    storageContainerResourceManagerId = registerOutput<String>(
+      'storageContainerResourceManagerId',
+    );
   }
 }

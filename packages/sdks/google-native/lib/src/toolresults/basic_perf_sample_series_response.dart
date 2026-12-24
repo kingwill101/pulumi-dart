@@ -3,21 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encapsulates the metadata for basic sample series represented by a line chart
-class BasicPerfSampleSeriesResponse {
-  final pulumi.Input<String> perfMetricType;
-  final pulumi.Input<String> perfUnit;
-  final pulumi.Input<String> sampleSeriesLabel;
-
-  /// Creates a new [BasicPerfSampleSeriesResponse].
-  /// [perfMetricType] Required.
-  /// [perfUnit] Required.
-  /// [sampleSeriesLabel] Required.
-  const BasicPerfSampleSeriesResponse({
-    required this.perfMetricType,
-    required this.perfUnit,
-    required this.sampleSeriesLabel,
-  });
-
+class const BasicPerfSampleSeriesResponse({
+  required final pulumi.Input<String> perfMetricType,
+  required final pulumi.Input<String> perfUnit,
+  required final pulumi.Input<String> sampleSeriesLabel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'perfMetricType': perfMetricType,
@@ -26,11 +16,17 @@ class BasicPerfSampleSeriesResponse {
     };
   }
 
-  factory BasicPerfSampleSeriesResponse.fromMap(Map<String, dynamic> map) {
-    return BasicPerfSampleSeriesResponse(
-      perfMetricType: pulumi.Input.fromValue(map['perfMetricType'] as String),
-      perfUnit: pulumi.Input.fromValue(map['perfUnit'] as String),
-      sampleSeriesLabel: pulumi.Input.fromValue(map['sampleSeriesLabel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      perfMetricType: pulumi.decodeInput(
+        map['perfMetricType'],
+        pulumi.decodeString,
+      ),
+      perfUnit: pulumi.decodeInput(map['perfUnit'], pulumi.decodeString),
+      sampleSeriesLabel: pulumi.decodeInput(
+        map['sampleSeriesLabel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

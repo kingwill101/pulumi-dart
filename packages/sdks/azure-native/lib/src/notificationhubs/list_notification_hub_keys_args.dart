@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listNotificationHubKeys.
 /// {@endtemplate}
 /// {@macro pulumi_notificationhubs_list_notification_hub_keys_args_doc}
-class ListNotificationHubKeysArgs {
+class const ListNotificationHubKeysArgs({
   /// Authorization Rule Name
-  final pulumi.Input<String> authorizationRuleName;
+  required final pulumi.Input<String> authorizationRuleName,
+
   /// Namespace name
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// Notification Hub name
-  final pulumi.Input<String> notificationHubName;
+  required final pulumi.Input<String> notificationHubName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListNotificationHubKeysArgs].
-  /// [authorizationRuleName] Authorization Rule Name
-  /// [namespaceName] Namespace name
-  /// [notificationHubName] Notification Hub name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListNotificationHubKeysArgs({
-    required this.authorizationRuleName,
-    required this.namespaceName,
-    required this.notificationHubName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizationRuleName': authorizationRuleName,
@@ -37,12 +28,24 @@ class ListNotificationHubKeysArgs {
     };
   }
 
-  factory ListNotificationHubKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListNotificationHubKeysArgs(
-      authorizationRuleName: pulumi.Input.fromValue(map['authorizationRuleName'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      notificationHubName: pulumi.Input.fromValue(map['notificationHubName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationRuleName: pulumi.decodeInput(
+        map['authorizationRuleName'],
+        pulumi.decodeString,
+      ),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      notificationHubName: pulumi.decodeInput(
+        map['notificationHubName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,46 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resiliency_recommendation_components_response.dart';
 
 /// Result data returned by getVirtualNetworkGatewayResiliencyInformation.
-class GetVirtualNetworkGatewayResiliencyInformationResult {
+class const GetVirtualNetworkGatewayResiliencyInformationResult({
   /// List of Resiliency based Recommendation Components for the gateway
-  final List<ResiliencyRecommendationComponentsResponse>? components;
+  final List<ResiliencyRecommendationComponentsResponse>? components,
+
   /// Timestamp denoting the last time when the resiliency score was computed for the gateway
-  final String? lastComputedTime;
+  final String? lastComputedTime,
+
   /// Maximum increase expected in the score if all of the recommendations are applied for the gateway
-  final String? maxScoreFromRecommendations;
+  final String? maxScoreFromRecommendations,
+
   /// Minimum increase expected in the score if the at least one of the recommendations is applied for the gateway
-  final String? minScoreFromRecommendations;
+  final String? minScoreFromRecommendations,
+
   /// Timestamp denoting the next eligible time to re-compute the resiliency score for the gateway
-  final String? nextEligibleComputeTime;
+  final String? nextEligibleComputeTime,
+
   /// Current Resiliency Score for the gateway
-  final String? overallScore;
+  final String? overallScore,
+
   /// Update in the Resiliency Score for the gateway from the last computed score
-  final String? scoreChange;
-
-  /// Creates a new [GetVirtualNetworkGatewayResiliencyInformationResult].
-  /// [components] List of Resiliency based Recommendation Components for the gateway
-  /// [lastComputedTime] Timestamp denoting the last time when the resiliency score was computed for the gateway
-  /// [maxScoreFromRecommendations] Maximum increase expected in the score if all of the recommendations are applied for the gateway
-  /// [minScoreFromRecommendations] Minimum increase expected in the score if the at least one of the recommendations is applied for the gateway
-  /// [nextEligibleComputeTime] Timestamp denoting the next eligible time to re-compute the resiliency score for the gateway
-  /// [overallScore] Current Resiliency Score for the gateway
-  /// [scoreChange] Update in the Resiliency Score for the gateway from the last computed score
-  const GetVirtualNetworkGatewayResiliencyInformationResult({
-    this.components,
-    this.lastComputedTime,
-    this.maxScoreFromRecommendations,
-    this.minScoreFromRecommendations,
-    this.nextEligibleComputeTime,
-    this.overallScore,
-    this.scoreChange,
-  });
-
+  final String? scoreChange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'components': ?(() { final guardedValue = components; if (guardedValue == null) return null; return pulumi.Input.encodeList<ResiliencyRecommendationComponentsResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'components': ?switch (components) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ResiliencyRecommendationComponentsResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'lastComputedTime': ?lastComputedTime,
       'maxScoreFromRecommendations': ?maxScoreFromRecommendations,
       'minScoreFromRecommendations': ?minScoreFromRecommendations,
@@ -50,15 +46,39 @@ class GetVirtualNetworkGatewayResiliencyInformationResult {
     };
   }
 
-  factory GetVirtualNetworkGatewayResiliencyInformationResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayResiliencyInformationResult(
-      components: (() { final guardedValue = map['components']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResiliencyRecommendationComponentsResponse>(guardedValue, (value) => ResiliencyRecommendationComponentsResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      lastComputedTime: (() { final guardedValue = map['lastComputedTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxScoreFromRecommendations: (() { final guardedValue = map['maxScoreFromRecommendations']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      minScoreFromRecommendations: (() { final guardedValue = map['minScoreFromRecommendations']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nextEligibleComputeTime: (() { final guardedValue = map['nextEligibleComputeTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      overallScore: (() { final guardedValue = map['overallScore']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scoreChange: (() { final guardedValue = map['scoreChange']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      components: pulumi.decodeOptional(
+        map['components'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ResiliencyRecommendationComponentsResponse.fromMap,
+        ),
+      ),
+      lastComputedTime: pulumi.decodeOptional(
+        map['lastComputedTime'],
+        pulumi.decodeString,
+      ),
+      maxScoreFromRecommendations: pulumi.decodeOptional(
+        map['maxScoreFromRecommendations'],
+        pulumi.decodeString,
+      ),
+      minScoreFromRecommendations: pulumi.decodeOptional(
+        map['minScoreFromRecommendations'],
+        pulumi.decodeString,
+      ),
+      nextEligibleComputeTime: pulumi.decodeOptional(
+        map['nextEligibleComputeTime'],
+        pulumi.decodeString,
+      ),
+      overallScore: pulumi.decodeOptional(
+        map['overallScore'],
+        pulumi.decodeString,
+      ),
+      scoreChange: pulumi.decodeOptional(
+        map['scoreChange'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

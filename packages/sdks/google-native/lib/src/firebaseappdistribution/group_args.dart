@@ -6,27 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Group.
 /// {@endtemplate}
 /// {@macro pulumi_firebaseappdistribution_v1_group_args_doc}
-class GroupArgs {
+class const GroupArgs({
   /// The display name of the group.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Optional. The "alias" to use for the group, which will become the final component of the group's resource name. This value must be unique per project. The field is named `groupId` to comply with AIP guidance for user-specified IDs. This value should be 4-63 characters, and valid characters are `/a-z-/`. If not set, it will be generated based on the display name.
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// The name of the group resource. Format: `projects/{project_number}/groups/{group_alias}`
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GroupArgs].
-  /// [displayName] The display name of the group.
-  /// [groupId] Optional. The "alias" to use for the group, which will become the final component of the group's resource name. This value must be unique per project. The field is named `groupId` to comply with AIP guidance for user-specified IDs. This value should be 4-63 characters, and valid characters are `/a-z-/`. If not set, it will be generated based on the display name.
-  /// [name] The name of the group resource. Format: `projects/{project_number}/groups/{group_alias}`
-  /// [project] Optional.
-  const GroupArgs({
-    required this.displayName,
-    this.groupId,
-    this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -36,12 +26,12 @@ class GroupArgs {
     };
   }
 
-  factory GroupArgs.fromMap(Map<String, dynamic> map) {
-    return GroupArgs(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

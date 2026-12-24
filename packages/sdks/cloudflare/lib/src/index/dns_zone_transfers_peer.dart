@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_zone_transfers_peer_args.dart';
 import 'dns_zone_transfers_peer_state.dart';
 
@@ -128,14 +129,19 @@ import 'dns_zone_transfers_peer_state.dart';
 /// ```
 class DnsZoneTransfersPeer extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to.
   late final pulumi.Output<String?> ip;
+
   /// Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones.
   late final pulumi.Output<bool?> ixfrEnable;
+
   /// The name of the peer.
   late final pulumi.Output<String> name;
+
   /// DNS port of primary or secondary nameserver, depending on what zone this peer is linked to.
   late final pulumi.Output<double?> port;
+
   /// TSIG authentication will be used for zone transfer if configured.
   late final pulumi.Output<String?> tsigId;
 
@@ -148,11 +154,11 @@ class DnsZoneTransfersPeer extends pulumi.CustomResource {
     DnsZoneTransfersPeerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersPeer:DnsZoneTransfersPeer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dnsZoneTransfersPeer:DnsZoneTransfersPeer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     ip = registerOutput<String?>('ip');
     ixfrEnable = registerOutput<bool?>('ixfrEnable');
@@ -180,11 +186,11 @@ class DnsZoneTransfersPeer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersPeer:DnsZoneTransfersPeer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dnsZoneTransfersPeer:DnsZoneTransfersPeer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     ip = registerOutput<String?>('ip');
     ixfrEnable = registerOutput<bool?>('ixfrEnable');
@@ -205,7 +211,7 @@ class DnsZoneTransfersPeer extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     ip = registerOutput<String?>('ip');
     ixfrEnable = registerOutput<bool?>('ixfrEnable');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     port = registerOutput<double?>('port');
     tsigId = registerOutput<String?>('tsigId');
   }

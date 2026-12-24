@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSfdcChannel.
 /// {@endtemplate}
 /// {@macro pulumi_integrations_v1alpha_get_sfdc_channel_args_doc}
-class GetSfdcChannelArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> productId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sfdcChannelId;
-  final pulumi.Input<String> sfdcInstanceId;
-
-  /// Creates a new [GetSfdcChannelArgs].
-  /// [location] Required.
-  /// [productId] Required.
-  /// [project] Optional.
-  /// [sfdcChannelId] Required.
-  /// [sfdcInstanceId] Required.
-  const GetSfdcChannelArgs({
-    required this.location,
-    required this.productId,
-    this.project,
-    required this.sfdcChannelId,
-    required this.sfdcInstanceId,
-  });
-
+class const GetSfdcChannelArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> productId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sfdcChannelId,
+  required final pulumi.Input<String> sfdcInstanceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -37,13 +23,19 @@ class GetSfdcChannelArgs {
     };
   }
 
-  factory GetSfdcChannelArgs.fromMap(Map<String, dynamic> map) {
-    return GetSfdcChannelArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sfdcChannelId: pulumi.Input.fromValue(map['sfdcChannelId'] as String),
-      sfdcInstanceId: pulumi.Input.fromValue(map['sfdcInstanceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sfdcChannelId: pulumi.decodeInput(
+        map['sfdcChannelId'],
+        pulumi.decodeString,
+      ),
+      sfdcInstanceId: pulumi.decodeInput(
+        map['sfdcInstanceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

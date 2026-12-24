@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkPeering.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_peering_get_virtual_network_peering_args_doc}
-class GetVirtualNetworkPeeringArgs {
+class const GetVirtualNetworkPeeringArgs({
   /// The name of this virtual network peering.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource ID of the virtual network.
-  final pulumi.Input<String> virtualNetworkId;
-
-  /// Creates a new [GetVirtualNetworkPeeringArgs].
-  /// [name] The name of this virtual network peering.
-  /// [virtualNetworkId] The resource ID of the virtual network.
-  const GetVirtualNetworkPeeringArgs({
-    required this.name,
-    required this.virtualNetworkId,
-  });
-
+  required final pulumi.Input<String> virtualNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetVirtualNetworkPeeringArgs {
     };
   }
 
-  factory GetVirtualNetworkPeeringArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkPeeringArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      virtualNetworkId: pulumi.Input.fromValue(map['virtualNetworkId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      virtualNetworkId: pulumi.decodeInput(
+        map['virtualNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

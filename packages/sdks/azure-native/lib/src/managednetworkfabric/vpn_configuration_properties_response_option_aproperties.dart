@@ -1,24 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bfd_configuration_response.dart';
 
 /// option A properties
 class VpnConfigurationPropertiesResponseOptionAProperties {
   /// BFD Configuration properties.
   final pulumi.Input<BfdConfigurationResponse?>? bfdConfiguration;
+
   /// MTU to use for option A peering.
   final pulumi.Input<int?>? mtu;
+
   /// Peer ASN number.Example : 28
   final pulumi.Input<double> peerASN;
+
   /// IPv4 Address Prefix.
   final pulumi.Input<String?>? primaryIpv4Prefix;
+
   /// IPv6 Address Prefix.
   final pulumi.Input<String?>? primaryIpv6Prefix;
+
   /// Secondary IPv4 Address Prefix.
   final pulumi.Input<String?>? secondaryIpv4Prefix;
+
   /// Secondary IPv6 Address Prefix.
   final pulumi.Input<String?>? secondaryIpv6Prefix;
+
   /// Vlan Id.Example : 501
   final pulumi.Input<int> vlanId;
 
@@ -31,7 +39,7 @@ class VpnConfigurationPropertiesResponseOptionAProperties {
   /// [secondaryIpv4Prefix] Secondary IPv4 Address Prefix.
   /// [secondaryIpv6Prefix] Secondary IPv6 Address Prefix.
   /// [vlanId] Vlan Id.Example : 501
-  VpnConfigurationPropertiesResponseOptionAProperties({
+  new({
     this.bfdConfiguration,
     pulumi.Input<int?>? mtu,
     required this.peerASN,
@@ -44,7 +52,11 @@ class VpnConfigurationPropertiesResponseOptionAProperties {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'bfdConfiguration': ?pulumi.Input.mapOptionalInputValue<BfdConfigurationResponse, Map<String, dynamic>>(bfdConfiguration, (value) => value.toMap()),
+      'bfdConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            BfdConfigurationResponse,
+            Map<String, dynamic>
+          >(bfdConfiguration, (value) => value.toMap()),
       'mtu': ?mtu,
       'peerASN': peerASN,
       'primaryIpv4Prefix': ?primaryIpv4Prefix,
@@ -55,16 +67,31 @@ class VpnConfigurationPropertiesResponseOptionAProperties {
     };
   }
 
-  factory VpnConfigurationPropertiesResponseOptionAProperties.fromMap(Map<String, dynamic> map) {
-    return VpnConfigurationPropertiesResponseOptionAProperties(
-      bfdConfiguration: (() { final guardedValue = map['bfdConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BfdConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mtu: (() { final guardedValue = map['mtu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      peerASN: pulumi.Input.fromValue((map['peerASN'] as num).toDouble()),
-      primaryIpv4Prefix: (() { final guardedValue = map['primaryIpv4Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryIpv6Prefix: (() { final guardedValue = map['primaryIpv6Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryIpv4Prefix: (() { final guardedValue = map['secondaryIpv4Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryIpv6Prefix: (() { final guardedValue = map['secondaryIpv6Prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vlanId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['vlanId'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bfdConfiguration: pulumi.decodeOptionalObjectInput(
+        map['bfdConfiguration'],
+        BfdConfigurationResponse.fromMap,
+      ),
+      mtu: pulumi.decodeOptionalInput(map['mtu'], pulumi.decodeInt),
+      peerASN: pulumi.decodeInput(map['peerASN'], pulumi.decodeNumber),
+      primaryIpv4Prefix: pulumi.decodeOptionalInput(
+        map['primaryIpv4Prefix'],
+        pulumi.decodeString,
+      ),
+      primaryIpv6Prefix: pulumi.decodeOptionalInput(
+        map['primaryIpv6Prefix'],
+        pulumi.decodeString,
+      ),
+      secondaryIpv4Prefix: pulumi.decodeOptionalInput(
+        map['secondaryIpv4Prefix'],
+        pulumi.decodeString,
+      ),
+      secondaryIpv6Prefix: pulumi.decodeOptionalInput(
+        map['secondaryIpv6Prefix'],
+        pulumi.decodeString,
+      ),
+      vlanId: pulumi.decodeInput(map['vlanId'], pulumi.decodeInt),
     );
   }
 }

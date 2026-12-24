@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_release_args.dart';
 import 'api_release_state.dart';
 
@@ -353,8 +354,10 @@ import 'api_release_state.dart';
 class ApiRelease extends pulumi.CustomResource {
   /// The ID of the API Management API. Changing this forces a new API Management API Release to be created.
   late final pulumi.Output<String> apiId;
+
   /// The name which should be used for this API Management API Release. Changing this forces a new API Management API Release to be created.
   late final pulumi.Output<String> name;
+
   /// The Release Notes.
   late final pulumi.Output<String?> notes;
 
@@ -367,11 +370,11 @@ class ApiRelease extends pulumi.CustomResource {
     ApiReleaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiRelease:ApiRelease',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/apiRelease:ApiRelease',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiId = registerOutput<String>('apiId');
     this.name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
@@ -396,11 +399,11 @@ class ApiRelease extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiRelease:ApiRelease',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/apiRelease:ApiRelease',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiId = registerOutput<String>('apiId');
     this.name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
@@ -416,7 +419,7 @@ class ApiRelease extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiId = registerOutput<String>('apiId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
   }
 }

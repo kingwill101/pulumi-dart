@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dashboard_chart_args.dart';
 import 'dashboard_chart_chart_layout.dart';
 import 'dashboard_chart_dashboard_chart.dart';
@@ -1340,15 +1341,19 @@ import 'dashboard_chart_state.dart';
 class DashboardChart extends pulumi.CustomResource {
   /// The unique identifier of the chart, automatically extracted from the full resource name.
   late final pulumi.Output<String> chartId;
+
   /// The layout of this chart within the NativeDashboard.
   /// Structure is documented below.
   late final pulumi.Output<DashboardChartChartLayout?> chartLayout;
+
   /// Core configuration details for the DashboardChart.
   /// Structure is documented below.
   late final pulumi.Output<DashboardChartDashboardChart> dashboardChart;
+
   /// The complete specification of the query for this chart. This includes the raw query string, execution parameters (like time windows), and server-generated metadata.
   /// Structure is documented below.
   late final pulumi.Output<DashboardChartDashboardQuery?> dashboardQuery;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1356,14 +1361,19 @@ class DashboardChart extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID of the Chronicle instance.
   late final pulumi.Output<String> instance;
+
   /// The location of the Chronicle instance.
   late final pulumi.Output<String> location;
+
   /// The full resource name of the DashboardChart.
   late final pulumi.Output<String> name;
+
   /// The parent NativeDashboard resource name, formatted as projects/{project}/locations/{location}/instances/{instance}/nativeDashboards/{dashboard_id}
   late final pulumi.Output<String?> nativeDashboard;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -1377,15 +1387,31 @@ class DashboardChart extends pulumi.CustomResource {
     DashboardChartArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dashboardChart:DashboardChart',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/dashboardChart:DashboardChart',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     chartId = registerOutput<String>('chartId');
-    chartLayout = registerOutput<DashboardChartChartLayout?>('chartLayout', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartChartLayout.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dashboardChart = registerOutput<DashboardChartDashboardChart>('dashboardChart', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartDashboardChart.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dashboardQuery = registerOutput<DashboardChartDashboardQuery?>('dashboardQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartDashboardQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    chartLayout = registerOutput<DashboardChartChartLayout?>(
+      'chartLayout',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DashboardChartChartLayout.fromMap),
+    );
+    dashboardChart = registerOutput<DashboardChartDashboardChart>(
+      'dashboardChart',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DashboardChartDashboardChart.fromMap,
+      ),
+    );
+    dashboardQuery = registerOutput<DashboardChartDashboardQuery?>(
+      'dashboardQuery',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DashboardChartDashboardQuery.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
@@ -1413,15 +1439,31 @@ class DashboardChart extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/dashboardChart:DashboardChart',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/dashboardChart:DashboardChart',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     chartId = registerOutput<String>('chartId');
-    chartLayout = registerOutput<DashboardChartChartLayout?>('chartLayout', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartChartLayout.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dashboardChart = registerOutput<DashboardChartDashboardChart>('dashboardChart', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartDashboardChart.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dashboardQuery = registerOutput<DashboardChartDashboardQuery?>('dashboardQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartDashboardQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    chartLayout = registerOutput<DashboardChartChartLayout?>(
+      'chartLayout',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DashboardChartChartLayout.fromMap),
+    );
+    dashboardChart = registerOutput<DashboardChartDashboardChart>(
+      'dashboardChart',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DashboardChartDashboardChart.fromMap,
+      ),
+    );
+    dashboardQuery = registerOutput<DashboardChartDashboardQuery?>(
+      'dashboardQuery',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DashboardChartDashboardQuery.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
@@ -1440,13 +1482,29 @@ class DashboardChart extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     chartId = registerOutput<String>('chartId');
-    chartLayout = registerOutput<DashboardChartChartLayout?>('chartLayout', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartChartLayout.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dashboardChart = registerOutput<DashboardChartDashboardChart>('dashboardChart', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartDashboardChart.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dashboardQuery = registerOutput<DashboardChartDashboardQuery?>('dashboardQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DashboardChartDashboardQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    chartLayout = registerOutput<DashboardChartChartLayout?>(
+      'chartLayout',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DashboardChartChartLayout.fromMap),
+    );
+    dashboardChart = registerOutput<DashboardChartDashboardChart>(
+      'dashboardChart',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DashboardChartDashboardChart.fromMap,
+      ),
+    );
+    dashboardQuery = registerOutput<DashboardChartDashboardQuery?>(
+      'dashboardQuery',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DashboardChartDashboardQuery.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nativeDashboard = registerOutput<String?>('nativeDashboard');
     project = registerOutput<String>('project');
   }

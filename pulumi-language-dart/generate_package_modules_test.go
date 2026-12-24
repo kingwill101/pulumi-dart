@@ -81,10 +81,10 @@ func TestGeneratePackageStripsRedundantModulePrefixFromNestedResourceNames(t *te
 	require.NoError(t, err)
 
 	_, content := readGeneratedPackageLibraries(t, targetDir, "pulumi_sample")
-	assert.Contains(t, content, "class PublicAccessBlockConfiguration")
-	assert.Contains(t, content, "class PublicAccessBlockConfigurationArgs")
+	assert.Contains(t, content, "class PublicAccessBlockConfiguration extends pulumi.CustomResource")
+	assert.Contains(t, content, "class const PublicAccessBlockConfigurationArgs({")
 	assert.Contains(t, content, "class Rule extends pulumi.CustomResource")
-	assert.Contains(t, content, "class RuleArgs")
+	assert.Contains(t, content, "class const RuleArgs({")
 	assert.NotContains(t, content, "class AccessPointRule")
 	assert.NotContains(t, content, "class AccessPointPublicAccessBlockConfiguration")
 }
@@ -148,13 +148,13 @@ func TestGeneratePackageEmitsCanonicalModuleSymbolsForTokens(t *testing.T) {
 
 	assert.Contains(t, content, "// FILE: alpha.dart")
 	assert.Contains(t, content, "// FILE: beta.dart")
-	assert.Contains(t, content, "class Shape ")
+	assert.Contains(t, content, "class const Shape({")
 	assert.Contains(t, content, "class Widget extends pulumi.CustomResource")
-	assert.Contains(t, content, "class WidgetArgs ")
+	assert.Contains(t, content, "class const WidgetArgs({")
 	assert.Contains(t, content, "Future<GetWidgetResult> getWidget(")
-	assert.Contains(t, content, "class GetWidgetArgs ")
-	assert.Contains(t, content, "class GetWidgetResult ")
-	assert.Contains(t, content, "enum Mode ")
+	assert.Contains(t, content, "class const GetWidgetArgs({")
+	assert.Contains(t, content, "class const GetWidgetResult({")
+	assert.Contains(t, content, "enum Mode(@override final String wireValue)")
 }
 
 func TestGeneratePackageSanitizesRuntimeTypeFieldName(t *testing.T) {
@@ -183,9 +183,9 @@ func TestGeneratePackageSanitizesRuntimeTypeFieldName(t *testing.T) {
 	require.NoError(t, err)
 
 	_, content := readGeneratedPackageLibraries(t, targetDir, "pulumi_sample")
-	assert.Contains(t, content, "final pulumi.Input<String> runtimeType_;")
+	assert.Contains(t, content, "final pulumi.Input<String> runtimeType_,")
 	assert.Contains(t, content, "'runtimeType': runtimeType_,")
-	assert.Contains(t, content, "runtimeType_: pulumi.Input.fromValue(map['runtimeType'] as String)")
+	assert.Contains(t, content, "runtimeType_: pulumi.decodeInput(map['runtimeType'], pulumi.decodeString)")
 }
 
 func TestGeneratePackageSanitizesDocCommentMarkup(t *testing.T) {

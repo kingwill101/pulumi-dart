@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flagship_app_args.dart';
 import 'flagship_app_state.dart';
 
@@ -130,9 +131,11 @@ class FlagshipApp extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the Flagship app.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Name of the Flagship app (1–64 letters, numbers, hyphens, or underscores).
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> updatedAt;
+
   /// Email of the actor who last modified the app, or `edge-gateway` for gateway-authenticated changes.
   late final pulumi.Output<String> updatedBy;
 
@@ -145,11 +148,11 @@ class FlagshipApp extends pulumi.CustomResource {
     FlagshipAppArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/flagshipApp:FlagshipApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/flagshipApp:FlagshipApp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
@@ -176,11 +179,11 @@ class FlagshipApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/flagshipApp:FlagshipApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/flagshipApp:FlagshipApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     this.name = registerOutput<String>('name');
@@ -199,7 +202,7 @@ class FlagshipApp extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
     updatedBy = registerOutput<String>('updatedBy');
   }

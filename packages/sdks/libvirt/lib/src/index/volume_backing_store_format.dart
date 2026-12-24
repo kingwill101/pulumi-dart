@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeBackingStoreFormat {
+class const VolumeBackingStoreFormat({
   /// Specifies the type of the backing store format used for the storage volume.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [VolumeBackingStoreFormat].
-  /// [type] Specifies the type of the backing store format used for the storage volume.
-  const VolumeBackingStoreFormat({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory VolumeBackingStoreFormat.fromMap(Map<String, dynamic> map) {
-    return VolumeBackingStoreFormat(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

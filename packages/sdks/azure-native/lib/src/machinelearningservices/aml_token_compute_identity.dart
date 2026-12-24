@@ -3,26 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AML token compute identity definition.
-class AmlTokenComputeIdentity {
+class const AmlTokenComputeIdentity({
   /// Monitor compute identity type enum.
   /// Expected value is 'AmlToken'.
-  final pulumi.Input<String> computeIdentityType;
-
-  /// Creates a new [AmlTokenComputeIdentity].
-  /// [computeIdentityType] Monitor compute identity type enum.
-  const AmlTokenComputeIdentity({
-    required this.computeIdentityType,
-  });
-
+  required final pulumi.Input<String> computeIdentityType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'computeIdentityType': computeIdentityType,
-    };
+    return <String, dynamic>{'computeIdentityType': computeIdentityType};
   }
 
-  factory AmlTokenComputeIdentity.fromMap(Map<String, dynamic> map) {
-    return AmlTokenComputeIdentity(
-      computeIdentityType: pulumi.Input.fromValue(map['computeIdentityType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeIdentityType: pulumi.decodeInput(
+        map['computeIdentityType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

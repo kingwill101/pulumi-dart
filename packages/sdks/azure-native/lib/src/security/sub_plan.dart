@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The available sub plans
-enum SubPlan implements pulumi.PulumiEnum<String> {
+enum SubPlan(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   p1("P1"),
   p2("P2");
 
-  const SubPlan(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubPlan fromValue(String value) {
-    for (final item in SubPlan.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubPlan value: $value');
-  }
+  static SubPlan fromValue(String value) => switch (value) {
+    "P1" => .p1,
+    "P2" => .p2,
+    _ => throw ArgumentError('Unknown SubPlan value: $value'),
+  };
 }

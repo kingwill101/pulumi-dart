@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_provider_feature_registration_args.dart';
 import 'resource_provider_feature_registration_state.dart';
 
@@ -138,6 +139,7 @@ import 'resource_provider_feature_registration_state.dart';
 class ResourceProviderFeatureRegistration extends pulumi.CustomResource {
   /// Specifies the name of the feature to register. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Resource Provider name. Changing this forces a new resource to be created.
   late final pulumi.Output<String> providerName;
 
@@ -150,11 +152,11 @@ class ResourceProviderFeatureRegistration extends pulumi.CustomResource {
     ResourceProviderFeatureRegistrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceProviderFeatureRegistration:ResourceProviderFeatureRegistration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:core/resourceProviderFeatureRegistration:ResourceProviderFeatureRegistration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     providerName = registerOutput<String>('providerName');
   }
@@ -178,11 +180,11 @@ class ResourceProviderFeatureRegistration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/resourceProviderFeatureRegistration:ResourceProviderFeatureRegistration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:core/resourceProviderFeatureRegistration:ResourceProviderFeatureRegistration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     providerName = registerOutput<String>('providerName');
   }
@@ -196,7 +198,7 @@ class ResourceProviderFeatureRegistration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     providerName = registerOutput<String>('providerName');
   }
 }

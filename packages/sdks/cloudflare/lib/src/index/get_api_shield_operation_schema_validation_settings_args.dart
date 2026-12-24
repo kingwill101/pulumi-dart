@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiShieldOperationSchemaValidationSettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_api_shield_operation_schema_validation_settings_get_api_shield_operation_schema_validation_settings_args_doc}
-class GetApiShieldOperationSchemaValidationSettingsArgs {
-  final pulumi.Input<String> operationId;
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetApiShieldOperationSchemaValidationSettingsArgs].
-  /// [operationId] Required.
-  /// [zoneId] Optional.
-  const GetApiShieldOperationSchemaValidationSettingsArgs({
-    required this.operationId,
-    this.zoneId,
-  });
-
+class const GetApiShieldOperationSchemaValidationSettingsArgs({
+  required final pulumi.Input<String> operationId,
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operationId': operationId,
-      'zoneId': ?zoneId,
-    };
+    return <String, dynamic>{'operationId': operationId, 'zoneId': ?zoneId};
   }
 
-  factory GetApiShieldOperationSchemaValidationSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldOperationSchemaValidationSettingsArgs(
-      operationId: pulumi.Input.fromValue(map['operationId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationId: pulumi.decodeInput(map['operationId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayPolicyRuleSettingsForensicCopy {
+class const GetZeroTrustGatewayPolicyRuleSettingsForensicCopy({
   /// Enable sending the copy to storage.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetZeroTrustGatewayPolicyRuleSettingsForensicCopy].
-  /// [enabled] Enable sending the copy to storage.
-  const GetZeroTrustGatewayPolicyRuleSettingsForensicCopy({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetZeroTrustGatewayPolicyRuleSettingsForensicCopy.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayPolicyRuleSettingsForensicCopy(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

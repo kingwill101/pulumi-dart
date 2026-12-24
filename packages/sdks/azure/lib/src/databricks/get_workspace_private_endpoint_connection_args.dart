@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspacePrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_databricks_get_workspace_private_endpoint_connection_get_workspace_private_endpoint_connection_args_doc}
-class GetWorkspacePrivateEndpointConnectionArgs {
+class const GetWorkspacePrivateEndpointConnectionArgs({
   /// The resource ID of the Private Endpoint.
-  final pulumi.Input<String> privateEndpointId;
+  required final pulumi.Input<String> privateEndpointId,
+
   /// The resource ID of the Databricks Workspace.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [GetWorkspacePrivateEndpointConnectionArgs].
-  /// [privateEndpointId] The resource ID of the Private Endpoint.
-  /// [workspaceId] The resource ID of the Databricks Workspace.
-  const GetWorkspacePrivateEndpointConnectionArgs({
-    required this.privateEndpointId,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateEndpointId': privateEndpointId,
@@ -27,10 +20,13 @@ class GetWorkspacePrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetWorkspacePrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspacePrivateEndpointConnectionArgs(
-      privateEndpointId: pulumi.Input.fromValue(map['privateEndpointId'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateEndpointId: pulumi.decodeInput(
+        map['privateEndpointId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

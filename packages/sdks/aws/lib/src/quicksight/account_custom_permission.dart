@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_custom_permission_args.dart';
 import 'account_custom_permission_state.dart';
 
@@ -191,10 +192,12 @@ import 'account_custom_permission_state.dart';
 class AccountCustomPermission extends pulumi.CustomResource {
   /// AWS account ID. Defaults to the account ID determined from the provider configuration.
   late final pulumi.Output<String> awsAccountId;
+
   /// Name of the custom permissions profile to apply to the account.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> customPermissionsName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -207,11 +210,11 @@ class AccountCustomPermission extends pulumi.CustomResource {
     AccountCustomPermissionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/accountCustomPermission:AccountCustomPermission',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:quicksight/accountCustomPermission:AccountCustomPermission',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     customPermissionsName = registerOutput<String>('customPermissionsName');
     region = registerOutput<String>('region');
@@ -236,11 +239,11 @@ class AccountCustomPermission extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:quicksight/accountCustomPermission:AccountCustomPermission',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:quicksight/accountCustomPermission:AccountCustomPermission',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     customPermissionsName = registerOutput<String>('customPermissionsName');
     region = registerOutput<String>('region');

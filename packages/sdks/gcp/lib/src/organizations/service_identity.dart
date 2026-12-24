@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_identity_args.dart';
 import 'service_identity_state.dart';
 
@@ -186,10 +187,13 @@ import 'service_identity_state.dart';
 class ServiceIdentity extends pulumi.CustomResource {
   /// The email address of the Google managed service account.
   late final pulumi.Output<String> email;
+
   /// The Identity of the Google managed service account in the form 'serviceAccount:{email}'. This value is often used to refer to the service account in order to grant IAM permissions.
   late final pulumi.Output<String> member;
+
   /// The organization in which the resource belongs.
   late final pulumi.Output<String> organization;
+
   /// The service to generate identity for.
   ///
   /// - - -
@@ -204,11 +208,11 @@ class ServiceIdentity extends pulumi.CustomResource {
     ServiceIdentityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:organizations/serviceIdentity:ServiceIdentity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:organizations/serviceIdentity:ServiceIdentity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     email = registerOutput<String>('email');
     member = registerOutput<String>('member');
     organization = registerOutput<String>('organization');
@@ -234,11 +238,11 @@ class ServiceIdentity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:organizations/serviceIdentity:ServiceIdentity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:organizations/serviceIdentity:ServiceIdentity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     email = registerOutput<String>('email');
     member = registerOutput<String>('member');
     organization = registerOutput<String>('organization');

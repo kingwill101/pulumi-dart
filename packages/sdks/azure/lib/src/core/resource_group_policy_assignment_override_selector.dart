@@ -2,34 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceGroupPolicyAssignmentOverrideSelector {
-  final pulumi.Input<List<String>?>? ins;
-  final pulumi.Input<String?>? kind;
-  final pulumi.Input<List<String>?>? notIns;
-
-  /// Creates a new [ResourceGroupPolicyAssignmentOverrideSelector].
-  /// [ins] Optional.
-  /// [kind] Optional.
-  /// [notIns] Optional.
-  const ResourceGroupPolicyAssignmentOverrideSelector({
-    this.ins,
-    this.kind,
-    this.notIns,
-  });
-
+class const ResourceGroupPolicyAssignmentOverrideSelector({
+  final pulumi.Input<List<String>?>? ins,
+  final pulumi.Input<String?>? kind,
+  final pulumi.Input<List<String>?>? notIns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ins': ?ins,
-      'kind': ?kind,
-      'notIns': ?notIns,
-    };
+    return <String, dynamic>{'ins': ?ins, 'kind': ?kind, 'notIns': ?notIns};
   }
 
-  factory ResourceGroupPolicyAssignmentOverrideSelector.fromMap(Map<String, dynamic> map) {
-    return ResourceGroupPolicyAssignmentOverrideSelector(
-      ins: (() { final guardedValue = map['ins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notIns: (() { final guardedValue = map['notIns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ins: pulumi.decodeOptionalInput(
+        map['ins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      notIns: pulumi.decodeOptionalInput(
+        map['notIns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

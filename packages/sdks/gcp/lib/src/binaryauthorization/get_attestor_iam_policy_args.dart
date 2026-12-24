@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttestorIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_binaryauthorization_get_attestor_iam_policy_get_attestor_iam_policy_args_doc}
-class GetAttestorIamPolicyArgs {
+class const GetAttestorIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> attestor;
+  required final pulumi.Input<String> attestor,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAttestorIamPolicyArgs].
-  /// [attestor] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  const GetAttestorIamPolicyArgs({
-    required this.attestor,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attestor': attestor,
-      'project': ?project,
-    };
+    return <String, dynamic>{'attestor': attestor, 'project': ?project};
   }
 
-  factory GetAttestorIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttestorIamPolicyArgs(
-      attestor: pulumi.Input.fromValue(map['attestor'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attestor: pulumi.decodeInput(map['attestor'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

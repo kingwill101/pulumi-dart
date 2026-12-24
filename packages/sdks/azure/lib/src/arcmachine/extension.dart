@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extension_args.dart';
 import 'extension_state.dart';
 
@@ -232,28 +233,38 @@ import 'extension_state.dart';
 class Extension extends pulumi.CustomResource {
   /// The ID of the Hybrid Compute Machine Extension. Changing this forces a new Hybrid Compute Machine Extension to be created.
   late final pulumi.Output<String> arcMachineId;
+
   /// Indicates whether the extension should be automatically upgraded by the platform if there is a newer version available. Supported values are `true` and `false`. Defaults to `true`.
   ///
   /// &gt; **Note:** When `automaticUpgradeEnabled` can only be set during creation. Any later change will be ignored.
   ///
   /// &gt; **Note:** When `automaticUpgradeEnabled` is set to `true`, the `typeHandlerVersion` is automatically updated by the Azure platform when a new version is available and any change in `typeHandlerVersion` will be automatically ignored.
   late final pulumi.Output<bool?> automaticUpgradeEnabled;
+
   /// How the extension handler should be forced to update even if the extension configuration has not changed.
   late final pulumi.Output<String?> forceUpdateTag;
+
   /// The Azure Region where the Hybrid Compute Machine Extension should exist. Changing this forces a new Hybrid Compute Machine Extension to be created.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Hybrid Compute Machine Extension. Changing this forces a new Hybrid Compute Machine Extension to be created.
   late final pulumi.Output<String> name;
+
   /// Json formatted protected settings for the extension.
   late final pulumi.Output<String?> protectedSettings;
+
   /// The name of the extension handler publisher, such as `Microsoft.Azure.Monitor`. Changing this forces a new Hybrid Compute Machine Extension to be created.
   late final pulumi.Output<String> publisher;
+
   /// Json formatted public settings for the extension.
   late final pulumi.Output<String?> settings;
+
   /// A mapping of tags which should be assigned to the Hybrid Compute Machine Extension.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the type of the extension. For example `CustomScriptExtension` or `AzureMonitorLinuxAgent`. Changing this forces a new Hybrid Compute Machine Extension to be created.
   late final pulumi.Output<String> type;
+
   /// Specifies the version of the script handler.
   ///
   /// &gt; **Note:** 1. When `automaticUpgradeEnabled` is set to `false` and no `typeHandlerVersion` is specified, the `typeHandlerVersion` change should be manually ignored by `ignoreChanges` lifecycle block. This is because the `typeHandlerVersion` is set by the Azure platform when the extension is created. 2. When `automaticUpgradeEnabled` is set to `false` and `typeHandlerVersion` is specified, the provider will check whether the version prefix is aligned with user input. For example, if user specifies `1.24` in `typeHandlerVersion`, `1.24.1` will be considered as no diff.
@@ -268,21 +279,30 @@ class Extension extends pulumi.CustomResource {
     ExtensionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:arcmachine/extension:Extension',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['protectedSettings'],
-        ) {
+         'azure:arcmachine/extension:Extension',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['protectedSettings'],
+       ) {
     arcMachineId = registerOutput<String>('arcMachineId');
     automaticUpgradeEnabled = registerOutput<bool?>('automaticUpgradeEnabled');
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    protectedSettings = registerOutput<String?>('protectedSettings', isSecret: true);
+    protectedSettings = registerOutput<String?>(
+      'protectedSettings',
+      isSecret: true,
+    );
     publisher = registerOutput<String>('publisher');
     settings = registerOutput<String?>('settings');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     typeHandlerVersion = registerOutput<String?>('typeHandlerVersion');
   }
@@ -306,20 +326,29 @@ class Extension extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:arcmachine/extension:Extension',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:arcmachine/extension:Extension',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arcMachineId = registerOutput<String>('arcMachineId');
     automaticUpgradeEnabled = registerOutput<bool?>('automaticUpgradeEnabled');
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    protectedSettings = registerOutput<String?>('protectedSettings', isSecret: true);
+    protectedSettings = registerOutput<String?>(
+      'protectedSettings',
+      isSecret: true,
+    );
     publisher = registerOutput<String>('publisher');
     settings = registerOutput<String?>('settings');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     typeHandlerVersion = registerOutput<String?>('typeHandlerVersion');
   }
@@ -331,18 +360,27 @@ class Extension extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['protectedSettings'],
+        additionalSecretOutputs: const ['protectedSettings'],
         isResourceReference: true,
       ) {
     arcMachineId = registerOutput<String>('arcMachineId');
     automaticUpgradeEnabled = registerOutput<bool?>('automaticUpgradeEnabled');
     forceUpdateTag = registerOutput<String?>('forceUpdateTag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    protectedSettings = registerOutput<String?>('protectedSettings', isSecret: true);
+    name = registerOutput<String>('name');
+    protectedSettings = registerOutput<String?>(
+      'protectedSettings',
+      isSecret: true,
+    );
     publisher = registerOutput<String>('publisher');
     settings = registerOutput<String?>('settings');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     typeHandlerVersion = registerOutput<String?>('typeHandlerVersion');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_crypto_key_args.dart';
 import 'get_crypto_key_result.dart';
 import 'get_crypto_key_version_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetCryptoKeyResult> getCryptoKeyOutput(
   GetCryptoKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getCryptoKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCryptoKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getCryptoKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCryptoKeyResult.fromMap);
 }
 
 /// Returns metadata for a given CryptoKeyVersion.
@@ -67,11 +70,13 @@ pulumi.Output<GetCryptoKeyVersionResult> getCryptoKeyVersionOutput(
   GetCryptoKeyVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getCryptoKeyVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCryptoKeyVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getCryptoKeyVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCryptoKeyVersionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -94,11 +99,13 @@ pulumi.Output<GetEkmConfigIamPolicyResult> getEkmConfigIamPolicyOutput(
   GetEkmConfigIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getEkmConfigIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEkmConfigIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getEkmConfigIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEkmConfigIamPolicyResult.fromMap);
 }
 
 /// Returns metadata for a given EkmConnection.
@@ -121,11 +128,13 @@ pulumi.Output<GetEkmConnectionResult> getEkmConnectionOutput(
   GetEkmConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getEkmConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEkmConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getEkmConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEkmConnectionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -148,11 +157,13 @@ pulumi.Output<GetEkmConnectionIamPolicyResult> getEkmConnectionIamPolicyOutput(
   GetEkmConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getEkmConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEkmConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getEkmConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEkmConnectionIamPolicyResult.fromMap);
 }
 
 /// Returns metadata for a given ImportJob.
@@ -175,11 +186,13 @@ pulumi.Output<GetImportJobResult> getImportJobOutput(
   GetImportJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getImportJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getImportJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportJobResult.fromMap);
 }
 
 /// Returns metadata for a given KeyRing.
@@ -202,11 +215,13 @@ pulumi.Output<GetKeyRingResult> getKeyRingOutput(
   GetKeyRingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getKeyRing',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyRingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getKeyRing',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyRingResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -225,15 +240,18 @@ Future<GetKeyRingCryptoKeyIamPolicyResult> getKeyRingCryptoKeyIamPolicy(
   return GetKeyRingCryptoKeyIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetKeyRingCryptoKeyIamPolicyResult> getKeyRingCryptoKeyIamPolicyOutput(
+pulumi.Output<GetKeyRingCryptoKeyIamPolicyResult>
+getKeyRingCryptoKeyIamPolicyOutput(
   GetKeyRingCryptoKeyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getKeyRingCryptoKeyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyRingCryptoKeyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getKeyRingCryptoKeyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyRingCryptoKeyIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -256,11 +274,13 @@ pulumi.Output<GetKeyRingIamPolicyResult> getKeyRingIamPolicyOutput(
   GetKeyRingIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getKeyRingIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyRingIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getKeyRingIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyRingIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -279,13 +299,16 @@ Future<GetKeyRingImportJobIamPolicyResult> getKeyRingImportJobIamPolicy(
   return GetKeyRingImportJobIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetKeyRingImportJobIamPolicyResult> getKeyRingImportJobIamPolicyOutput(
+pulumi.Output<GetKeyRingImportJobIamPolicyResult>
+getKeyRingImportJobIamPolicyOutput(
   GetKeyRingImportJobIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:cloudkms/v1:getKeyRingImportJobIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKeyRingImportJobIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:cloudkms/v1:getKeyRingImportJobIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKeyRingImportJobIamPolicyResult.fromMap);
 }

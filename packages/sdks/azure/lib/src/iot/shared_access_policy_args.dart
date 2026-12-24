@@ -6,44 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SharedAccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iot_shared_access_policy_shared_access_policy_args_doc}
-class SharedAccessPolicyArgs {
+class const SharedAccessPolicyArgs({
   /// Adds `DeviceConnect` permission to this Shared Access Account. It allows sending and receiving on the device-side endpoints.
   ///
   /// &gt; **Note:** At least one of `registryRead`, `registryWrite`, `serviceConnect`, `deviceConnect` permissions must be set to `true`.
-  final pulumi.Input<bool?>? deviceConnect;
+  final pulumi.Input<bool?>? deviceConnect,
+
   /// The name of the IoTHub to which this Shared Access Policy belongs. Changing this forces a new resource to be created.
-  final pulumi.Input<String> iothubName;
+  required final pulumi.Input<String> iothubName,
+
   /// Specifies the name of the IotHub Shared Access Policy resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Adds `RegistryRead` permission to this Shared Access Account. It allows read access to the identity registry.
-  final pulumi.Input<bool?>? registryRead;
+  final pulumi.Input<bool?>? registryRead,
+
   /// Adds `RegistryWrite` permission to this Shared Access Account. It allows write access to the identity registry.
   ///
   /// &gt; **Note:** When `registryWrite` is set to `true`, `registryRead` must also be set to true. This is a limitation of the Azure REST API
-  final pulumi.Input<bool?>? registryWrite;
+  final pulumi.Input<bool?>? registryWrite,
+
   /// The name of the resource group under which the IotHub Shared Access Policy resource has to be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Adds `ServiceConnect` permission to this Shared Access Account. It allows sending and receiving on the cloud-side endpoints.
-  final pulumi.Input<bool?>? serviceConnect;
-
-  /// Creates a new [SharedAccessPolicyArgs].
-  /// [deviceConnect] Adds `DeviceConnect` permission to this Shared Access Account. It allows sending and receiving on the device-side endpoints.
-  /// [iothubName] The name of the IoTHub to which this Shared Access Policy belongs. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the IotHub Shared Access Policy resource. Changing this forces a new resource to be created.
-  /// [registryRead] Adds `RegistryRead` permission to this Shared Access Account. It allows read access to the identity registry.
-  /// [registryWrite] Adds `RegistryWrite` permission to this Shared Access Account. It allows write access to the identity registry.
-  /// [resourceGroupName] The name of the resource group under which the IotHub Shared Access Policy resource has to be created. Changing this forces a new resource to be created.
-  /// [serviceConnect] Adds `ServiceConnect` permission to this Shared Access Account. It allows sending and receiving on the cloud-side endpoints.
-  const SharedAccessPolicyArgs({
-    this.deviceConnect,
-    required this.iothubName,
-    this.name,
-    this.registryRead,
-    this.registryWrite,
-    required this.resourceGroupName,
-    this.serviceConnect,
-  });
-
+  final pulumi.Input<bool?>? serviceConnect,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceConnect': ?deviceConnect,
@@ -56,15 +44,30 @@ class SharedAccessPolicyArgs {
     };
   }
 
-  factory SharedAccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return SharedAccessPolicyArgs(
-      deviceConnect: (() { final guardedValue = map['deviceConnect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      iothubName: pulumi.Input.fromValue(map['iothubName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryRead: (() { final guardedValue = map['registryRead']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      registryWrite: (() { final guardedValue = map['registryWrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceConnect: (() { final guardedValue = map['serviceConnect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceConnect: pulumi.decodeOptionalInput(
+        map['deviceConnect'],
+        pulumi.decodeBool,
+      ),
+      iothubName: pulumi.decodeInput(map['iothubName'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      registryRead: pulumi.decodeOptionalInput(
+        map['registryRead'],
+        pulumi.decodeBool,
+      ),
+      registryWrite: pulumi.decodeOptionalInput(
+        map['registryWrite'],
+        pulumi.decodeBool,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceConnect: pulumi.decodeOptionalInput(
+        map['serviceConnect'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

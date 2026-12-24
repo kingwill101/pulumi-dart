@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hyper_parameter_tuning_job_args.dart';
 import 'hyper_parameter_tuning_job_autotune.dart';
 import 'hyper_parameter_tuning_job_config.dart';
@@ -747,31 +748,45 @@ import 'hyper_parameter_tuning_job_warm_start_config.dart';
 class HyperParameterTuningJob extends pulumi.CustomResource {
   /// ARN of the Hyper Parameter Tuning Job.
   late final pulumi.Output<String> arn;
+
   /// Autotune settings. See `autotune`.
   late final pulumi.Output<HyperParameterTuningJobAutotune?> autotune;
+
   /// Tuning job settings. See `config`.
   late final pulumi.Output<HyperParameterTuningJobConfig> config;
+
   /// Reason returned by SageMaker AI when a job fails.
   late final pulumi.Output<String> failureReason;
+
   /// Name of the tuning job.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current tuning job status.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to this resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<HyperParameterTuningJobTimeouts?> timeouts;
+
   /// Single training job definition for tuning. See `trainingJobDefinition`.
-  late final pulumi.Output<HyperParameterTuningJobTrainingJobDefinition?> trainingJobDefinition;
+  late final pulumi.Output<HyperParameterTuningJobTrainingJobDefinition?>
+  trainingJobDefinition;
+
   /// Multiple training job definitions for tuning. See `trainingJobDefinition`.
-  late final pulumi.Output<List<HyperParameterTuningJobTrainingJobDefinition>?> trainingJobDefinitions;
+  late final pulumi.Output<List<HyperParameterTuningJobTrainingJobDefinition>?>
+  trainingJobDefinitions;
+
   /// Warm start settings. See `warmStartConfig`.
-  late final pulumi.Output<HyperParameterTuningJobWarmStartConfig?> warmStartConfig;
+  late final pulumi.Output<HyperParameterTuningJobWarmStartConfig?>
+  warmStartConfig;
 
   /// Creates a new [HyperParameterTuningJob].
   /// [name] The Pulumi resource name.
@@ -782,24 +797,77 @@ class HyperParameterTuningJob extends pulumi.CustomResource {
     HyperParameterTuningJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/hyperParameterTuningJob:HyperParameterTuningJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/hyperParameterTuningJob:HyperParameterTuningJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    autotune = registerOutput<HyperParameterTuningJobAutotune?>('autotune', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobAutotune.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    config = registerOutput<HyperParameterTuningJobConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autotune = registerOutput<HyperParameterTuningJobAutotune?>(
+      'autotune',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobAutotune.fromMap,
+      ),
+    );
+    config = registerOutput<HyperParameterTuningJobConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobConfig.fromMap,
+      ),
+    );
     failureReason = registerOutput<String>('failureReason');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HyperParameterTuningJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingJobDefinition = registerOutput<HyperParameterTuningJobTrainingJobDefinition?>('trainingJobDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobTrainingJobDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingJobDefinitions = registerOutput<List<HyperParameterTuningJobTrainingJobDefinition>?>('trainingJobDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HyperParameterTuningJobTrainingJobDefinition>(guardedValue, (value) => HyperParameterTuningJobTrainingJobDefinition.fromMap((value as Map).cast<String, dynamic>())); });
-    warmStartConfig = registerOutput<HyperParameterTuningJobWarmStartConfig?>('warmStartConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobWarmStartConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HyperParameterTuningJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobTimeouts.fromMap,
+      ),
+    );
+    trainingJobDefinition =
+        registerOutput<HyperParameterTuningJobTrainingJobDefinition?>(
+          'trainingJobDefinition',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HyperParameterTuningJobTrainingJobDefinition.fromMap,
+          ),
+        );
+    trainingJobDefinitions =
+        registerOutput<List<HyperParameterTuningJobTrainingJobDefinition>?>(
+          'trainingJobDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              HyperParameterTuningJobTrainingJobDefinition.fromMap,
+            ),
+          ),
+        );
+    warmStartConfig = registerOutput<HyperParameterTuningJobWarmStartConfig?>(
+      'warmStartConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobWarmStartConfig.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [HyperParameterTuningJob] resource's state with the given [name] and [id].
@@ -821,24 +889,77 @@ class HyperParameterTuningJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/hyperParameterTuningJob:HyperParameterTuningJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/hyperParameterTuningJob:HyperParameterTuningJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    autotune = registerOutput<HyperParameterTuningJobAutotune?>('autotune', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobAutotune.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    config = registerOutput<HyperParameterTuningJobConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autotune = registerOutput<HyperParameterTuningJobAutotune?>(
+      'autotune',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobAutotune.fromMap,
+      ),
+    );
+    config = registerOutput<HyperParameterTuningJobConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobConfig.fromMap,
+      ),
+    );
     failureReason = registerOutput<String>('failureReason');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HyperParameterTuningJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingJobDefinition = registerOutput<HyperParameterTuningJobTrainingJobDefinition?>('trainingJobDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobTrainingJobDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingJobDefinitions = registerOutput<List<HyperParameterTuningJobTrainingJobDefinition>?>('trainingJobDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HyperParameterTuningJobTrainingJobDefinition>(guardedValue, (value) => HyperParameterTuningJobTrainingJobDefinition.fromMap((value as Map).cast<String, dynamic>())); });
-    warmStartConfig = registerOutput<HyperParameterTuningJobWarmStartConfig?>('warmStartConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobWarmStartConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HyperParameterTuningJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobTimeouts.fromMap,
+      ),
+    );
+    trainingJobDefinition =
+        registerOutput<HyperParameterTuningJobTrainingJobDefinition?>(
+          'trainingJobDefinition',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HyperParameterTuningJobTrainingJobDefinition.fromMap,
+          ),
+        );
+    trainingJobDefinitions =
+        registerOutput<List<HyperParameterTuningJobTrainingJobDefinition>?>(
+          'trainingJobDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              HyperParameterTuningJobTrainingJobDefinition.fromMap,
+            ),
+          ),
+        );
+    warmStartConfig = registerOutput<HyperParameterTuningJobWarmStartConfig?>(
+      'warmStartConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobWarmStartConfig.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [HyperParameterTuningJob] resource.
@@ -851,17 +972,70 @@ class HyperParameterTuningJob extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    autotune = registerOutput<HyperParameterTuningJobAutotune?>('autotune', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobAutotune.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    config = registerOutput<HyperParameterTuningJobConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autotune = registerOutput<HyperParameterTuningJobAutotune?>(
+      'autotune',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobAutotune.fromMap,
+      ),
+    );
+    config = registerOutput<HyperParameterTuningJobConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobConfig.fromMap,
+      ),
+    );
     failureReason = registerOutput<String>('failureReason');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HyperParameterTuningJobTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingJobDefinition = registerOutput<HyperParameterTuningJobTrainingJobDefinition?>('trainingJobDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobTrainingJobDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingJobDefinitions = registerOutput<List<HyperParameterTuningJobTrainingJobDefinition>?>('trainingJobDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HyperParameterTuningJobTrainingJobDefinition>(guardedValue, (value) => HyperParameterTuningJobTrainingJobDefinition.fromMap((value as Map).cast<String, dynamic>())); });
-    warmStartConfig = registerOutput<HyperParameterTuningJobWarmStartConfig?>('warmStartConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperParameterTuningJobWarmStartConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HyperParameterTuningJobTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobTimeouts.fromMap,
+      ),
+    );
+    trainingJobDefinition =
+        registerOutput<HyperParameterTuningJobTrainingJobDefinition?>(
+          'trainingJobDefinition',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HyperParameterTuningJobTrainingJobDefinition.fromMap,
+          ),
+        );
+    trainingJobDefinitions =
+        registerOutput<List<HyperParameterTuningJobTrainingJobDefinition>?>(
+          'trainingJobDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              HyperParameterTuningJobTrainingJobDefinition.fromMap,
+            ),
+          ),
+        );
+    warmStartConfig = registerOutput<HyperParameterTuningJobWarmStartConfig?>(
+      'warmStartConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HyperParameterTuningJobWarmStartConfig.fromMap,
+      ),
+    );
   }
 }

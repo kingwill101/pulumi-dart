@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_args.dart';
 import 'namespace_identity.dart';
 import 'namespace_inbound_ip_rule.dart';
@@ -204,24 +205,34 @@ import 'namespace_topic_spaces_configuration.dart';
 class Namespace extends pulumi.CustomResource {
   /// Specifies the Capacity / Throughput Units for an Eventgrid Namespace. Valid values can be between `1` and `40`.
   late final pulumi.Output<int?> capacity;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<NamespaceIdentity?> identity;
+
   /// One or more `inboundIpRule` blocks as defined below.
   late final pulumi.Output<List<NamespaceInboundIpRule>?> inboundIpRules;
+
   /// Specifies the supported Azure location where the resource should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Event Grid Namespace resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Whether or not public network access is allowed for this server. Possible values are `Enabled` and `Disabled`. Defaults to `Enabled`.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// The name of the resource group in which the Event Grid Namespace should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Defines which tier to use. The only possible value is `Standard`. Defaults to `Standard`.
   late final pulumi.Output<String?> sku;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `topicSpacesConfiguration` block as defined below. Changing this forces a new resource to be created.
-  late final pulumi.Output<List<NamespaceTopicSpacesConfiguration>?> topicSpacesConfigurations;
+  late final pulumi.Output<List<NamespaceTopicSpacesConfiguration>?>
+  topicSpacesConfigurations;
 
   /// Creates a new [Namespace].
   /// [name] The Pulumi resource name.
@@ -232,21 +243,48 @@ class Namespace extends pulumi.CustomResource {
     NamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/namespace:Namespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:eventgrid/namespace:Namespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     capacity = registerOutput<int?>('capacity');
-    identity = registerOutput<NamespaceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundIpRules = registerOutput<List<NamespaceInboundIpRule>?>('inboundIpRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceInboundIpRule>(guardedValue, (value) => NamespaceInboundIpRule.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<NamespaceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamespaceIdentity.fromMap),
+    );
+    inboundIpRules = registerOutput<List<NamespaceInboundIpRule>?>(
+      'inboundIpRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceInboundIpRule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topicSpacesConfigurations = registerOutput<List<NamespaceTopicSpacesConfiguration>?>('topicSpacesConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceTopicSpacesConfiguration>(guardedValue, (value) => NamespaceTopicSpacesConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topicSpacesConfigurations =
+        registerOutput<List<NamespaceTopicSpacesConfiguration>?>(
+          'topicSpacesConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NamespaceTopicSpacesConfiguration.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [Namespace] resource's state with the given [name] and [id].
@@ -268,21 +306,48 @@ class Namespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/namespace:Namespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:eventgrid/namespace:Namespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     capacity = registerOutput<int?>('capacity');
-    identity = registerOutput<NamespaceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundIpRules = registerOutput<List<NamespaceInboundIpRule>?>('inboundIpRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceInboundIpRule>(guardedValue, (value) => NamespaceInboundIpRule.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<NamespaceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamespaceIdentity.fromMap),
+    );
+    inboundIpRules = registerOutput<List<NamespaceInboundIpRule>?>(
+      'inboundIpRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceInboundIpRule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topicSpacesConfigurations = registerOutput<List<NamespaceTopicSpacesConfiguration>?>('topicSpacesConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceTopicSpacesConfiguration>(guardedValue, (value) => NamespaceTopicSpacesConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topicSpacesConfigurations =
+        registerOutput<List<NamespaceTopicSpacesConfiguration>?>(
+          'topicSpacesConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NamespaceTopicSpacesConfiguration.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [Namespace] resource.
@@ -295,14 +360,41 @@ class Namespace extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     capacity = registerOutput<int?>('capacity');
-    identity = registerOutput<NamespaceIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamespaceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundIpRules = registerOutput<List<NamespaceInboundIpRule>?>('inboundIpRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceInboundIpRule>(guardedValue, (value) => NamespaceInboundIpRule.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<NamespaceIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamespaceIdentity.fromMap),
+    );
+    inboundIpRules = registerOutput<List<NamespaceInboundIpRule>?>(
+      'inboundIpRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NamespaceInboundIpRule.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    topicSpacesConfigurations = registerOutput<List<NamespaceTopicSpacesConfiguration>?>('topicSpacesConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NamespaceTopicSpacesConfiguration>(guardedValue, (value) => NamespaceTopicSpacesConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    topicSpacesConfigurations =
+        registerOutput<List<NamespaceTopicSpacesConfiguration>?>(
+          'topicSpacesConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NamespaceTopicSpacesConfiguration.fromMap,
+            ),
+          ),
+        );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings that will be leveraged for AmazonRdsForOracle source partitioning.
-class AmazonRdsForOraclePartitionSettings {
+class const AmazonRdsForOraclePartitionSettings({
   /// The name of the column in integer type that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionColumnName;
+  final pulumi.Input<dynamic>? partitionColumnName,
+
   /// The minimum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionLowerBound;
+  final pulumi.Input<dynamic>? partitionLowerBound,
+
   /// Names of the physical partitions of AmazonRdsForOracle table.
-  final pulumi.Input<dynamic>? partitionNames;
+  final pulumi.Input<dynamic>? partitionNames,
+
   /// The maximum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? partitionUpperBound;
-
-  /// Creates a new [AmazonRdsForOraclePartitionSettings].
-  /// [partitionColumnName] The name of the column in integer type that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
-  /// [partitionLowerBound] The minimum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
-  /// [partitionNames] Names of the physical partitions of AmazonRdsForOracle table.
-  /// [partitionUpperBound] The maximum value of column specified in partitionColumnName that will be used for proceeding range partitioning. Type: string (or Expression with resultType string).
-  const AmazonRdsForOraclePartitionSettings({
-    this.partitionColumnName,
-    this.partitionLowerBound,
-    this.partitionNames,
-    this.partitionUpperBound,
-  });
-
+  final pulumi.Input<dynamic>? partitionUpperBound,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partitionColumnName': ?partitionColumnName,
@@ -34,12 +25,24 @@ class AmazonRdsForOraclePartitionSettings {
     };
   }
 
-  factory AmazonRdsForOraclePartitionSettings.fromMap(Map<String, dynamic> map) {
-    return AmazonRdsForOraclePartitionSettings(
-      partitionColumnName: (() { final guardedValue = map['partitionColumnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionLowerBound: (() { final guardedValue = map['partitionLowerBound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionNames: (() { final guardedValue = map['partitionNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      partitionUpperBound: (() { final guardedValue = map['partitionUpperBound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionColumnName: pulumi.decodeOptionalInput(
+        map['partitionColumnName'],
+        (value) => value,
+      ),
+      partitionLowerBound: pulumi.decodeOptionalInput(
+        map['partitionLowerBound'],
+        (value) => value,
+      ),
+      partitionNames: pulumi.decodeOptionalInput(
+        map['partitionNames'],
+        (value) => value,
+      ),
+      partitionUpperBound: pulumi.decodeOptionalInput(
+        map['partitionUpperBound'],
+        (value) => value,
+      ),
     );
   }
 }

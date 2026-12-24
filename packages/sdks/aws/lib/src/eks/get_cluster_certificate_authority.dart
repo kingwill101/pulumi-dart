@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterCertificateAuthority {
+class const GetClusterCertificateAuthority({
   /// The base64 encoded certificate data required to communicate with your cluster. Add this to the `certificate-authority-data` section of the `kubeconfig` file for your cluster.
-  final pulumi.Input<String> data;
-
-  /// Creates a new [GetClusterCertificateAuthority].
-  /// [data] The base64 encoded certificate data required to communicate with your cluster. Add this to the `certificate-authority-data` section of the `kubeconfig` file for your cluster.
-  const GetClusterCertificateAuthority({
-    required this.data,
-  });
-
+  required final pulumi.Input<String> data,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': data,
-    };
+    return <String, dynamic>{'data': data};
   }
 
-  factory GetClusterCertificateAuthority.fromMap(Map<String, dynamic> map) {
-    return GetClusterCertificateAuthority(
-      data: pulumi.Input.fromValue(map['data'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(data: pulumi.decodeInput(map['data'], pulumi.decodeString));
   }
 }

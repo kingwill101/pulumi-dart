@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobQueryUserDefinedFunctionResource {
+class const JobQueryUserDefinedFunctionResource({
   /// An inline resource that contains code for a user-defined function (UDF).
   /// Providing a inline code resource is equivalent to providing a URI for a file containing the same code.
-  final pulumi.Input<String?>? inlineCode;
+  final pulumi.Input<String?>? inlineCode,
+
   /// A code resource to load from a Google Cloud Storage URI (gs://bucket/path).
-  final pulumi.Input<String?>? resourceUri;
-
-  /// Creates a new [JobQueryUserDefinedFunctionResource].
-  /// [inlineCode] An inline resource that contains code for a user-defined function (UDF).
-  /// [resourceUri] A code resource to load from a Google Cloud Storage URI (gs://bucket/path).
-  const JobQueryUserDefinedFunctionResource({
-    this.inlineCode,
-    this.resourceUri,
-  });
-
+  final pulumi.Input<String?>? resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inlineCode': ?inlineCode,
@@ -24,10 +17,16 @@ class JobQueryUserDefinedFunctionResource {
     };
   }
 
-  factory JobQueryUserDefinedFunctionResource.fromMap(Map<String, dynamic> map) {
-    return JobQueryUserDefinedFunctionResource(
-      inlineCode: (() { final guardedValue = map['inlineCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUri: (() { final guardedValue = map['resourceUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inlineCode: pulumi.decodeOptionalInput(
+        map['inlineCode'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeOptionalInput(
+        map['resourceUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

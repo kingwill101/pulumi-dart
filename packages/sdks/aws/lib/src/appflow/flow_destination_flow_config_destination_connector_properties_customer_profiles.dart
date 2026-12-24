@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles {
+class const FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles({
   /// Unique name of the Amazon Connect Customer Profiles domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Object specified in the Amazon Connect Customer Profiles flow destination.
-  final pulumi.Input<String?>? objectTypeName;
-
-  /// Creates a new [FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles].
-  /// [domainName] Unique name of the Amazon Connect Customer Profiles domain.
-  /// [objectTypeName] Object specified in the Amazon Connect Customer Profiles flow destination.
-  const FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles({
-    required this.domainName,
-    this.objectTypeName,
-  });
-
+  final pulumi.Input<String?>? objectTypeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainName': domainName,
@@ -23,10 +16,13 @@ class FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles {
     };
   }
 
-  factory FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles.fromMap(Map<String, dynamic> map) {
-    return FlowDestinationFlowConfigDestinationConnectorPropertiesCustomerProfiles(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      objectTypeName: (() { final guardedValue = map['objectTypeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      objectTypeName: pulumi.decodeOptionalInput(
+        map['objectTypeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

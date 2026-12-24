@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEvidence.
 /// {@endtemplate}
 /// {@macro pulumi_appcomplianceautomation_get_evidence_args_doc}
-class GetEvidenceArgs {
+class const GetEvidenceArgs({
   /// The evidence name.
-  final pulumi.Input<String> evidenceName;
+  required final pulumi.Input<String> evidenceName,
+
   /// Report Name.
-  final pulumi.Input<String> reportName;
-
-  /// Creates a new [GetEvidenceArgs].
-  /// [evidenceName] The evidence name.
-  /// [reportName] Report Name.
-  const GetEvidenceArgs({
-    required this.evidenceName,
-    required this.reportName,
-  });
-
+  required final pulumi.Input<String> reportName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'evidenceName': evidenceName,
@@ -27,10 +20,13 @@ class GetEvidenceArgs {
     };
   }
 
-  factory GetEvidenceArgs.fromMap(Map<String, dynamic> map) {
-    return GetEvidenceArgs(
-      evidenceName: pulumi.Input.fromValue(map['evidenceName'] as String),
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      evidenceName: pulumi.decodeInput(
+        map['evidenceName'],
+        pulumi.decodeString,
+      ),
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
     );
   }
 }

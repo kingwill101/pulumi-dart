@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_variant_args.dart';
 import 'image_variant_options.dart';
 import 'image_variant_state.dart';
@@ -181,10 +182,13 @@ import 'image_variant_state.dart';
 class ImageVariant extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// The ID of this resource.
   late final pulumi.Output<String> imageVariantId;
+
   /// Indicates whether the variant can access an image without a signature, regardless of image access control.
   late final pulumi.Output<bool> neverRequireSignedUrls;
+
   /// Allows you to define image resizing sizes for different use cases.
   late final pulumi.Output<ImageVariantOptions> options;
 
@@ -197,15 +201,19 @@ class ImageVariant extends pulumi.CustomResource {
     ImageVariantArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/imageVariant:ImageVariant',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/imageVariant:ImageVariant',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     imageVariantId = registerOutput<String>('imageVariantId');
     neverRequireSignedUrls = registerOutput<bool>('neverRequireSignedUrls');
-    this.options = registerOutput<ImageVariantOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageVariantOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.options = registerOutput<ImageVariantOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageVariantOptions.fromMap),
+    );
   }
 
   /// Gets an existing [ImageVariant] resource's state with the given [name] and [id].
@@ -227,15 +235,19 @@ class ImageVariant extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/imageVariant:ImageVariant',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/imageVariant:ImageVariant',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     imageVariantId = registerOutput<String>('imageVariantId');
     neverRequireSignedUrls = registerOutput<bool>('neverRequireSignedUrls');
-    this.options = registerOutput<ImageVariantOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageVariantOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    this.options = registerOutput<ImageVariantOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageVariantOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ImageVariant] resource.
@@ -250,6 +262,10 @@ class ImageVariant extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     imageVariantId = registerOutput<String>('imageVariantId');
     neverRequireSignedUrls = registerOutput<bool>('neverRequireSignedUrls');
-    this.options = registerOutput<ImageVariantOptions>('options', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageVariantOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    options = registerOutput<ImageVariantOptions>(
+      'options',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageVariantOptions.fromMap),
+    );
   }
 }

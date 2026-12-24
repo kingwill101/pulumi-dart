@@ -6,31 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkGatewayConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_gateway_connection_args_doc}
-class GetVirtualNetworkGatewayConnectionArgs {
+class const GetVirtualNetworkGatewayConnectionArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network gateway connection.
-  final pulumi.Input<String> virtualNetworkGatewayConnectionName;
-
-  /// Creates a new [GetVirtualNetworkGatewayConnectionArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualNetworkGatewayConnectionName] The name of the virtual network gateway connection.
-  const GetVirtualNetworkGatewayConnectionArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkGatewayConnectionName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkGatewayConnectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
-      'virtualNetworkGatewayConnectionName': virtualNetworkGatewayConnectionName,
+      'virtualNetworkGatewayConnectionName':
+          virtualNetworkGatewayConnectionName,
     };
   }
 
-  factory GetVirtualNetworkGatewayConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayConnectionArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkGatewayConnectionName: pulumi.Input.fromValue(map['virtualNetworkGatewayConnectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkGatewayConnectionName: pulumi.decodeInput(
+        map['virtualNetworkGatewayConnectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

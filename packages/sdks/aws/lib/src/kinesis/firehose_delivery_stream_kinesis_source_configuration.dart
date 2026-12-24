@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirehoseDeliveryStreamKinesisSourceConfiguration {
+class const FirehoseDeliveryStreamKinesisSourceConfiguration({
   /// Kinesis stream used as the source of the firehose delivery stream.
-  final pulumi.Input<String> kinesisStreamArn;
+  required final pulumi.Input<String> kinesisStreamArn,
+
   /// ARN of the role that provides access to the source Kinesis stream.
-  final pulumi.Input<String> roleArn;
-
-  /// Creates a new [FirehoseDeliveryStreamKinesisSourceConfiguration].
-  /// [kinesisStreamArn] Kinesis stream used as the source of the firehose delivery stream.
-  /// [roleArn] ARN of the role that provides access to the source Kinesis stream.
-  const FirehoseDeliveryStreamKinesisSourceConfiguration({
-    required this.kinesisStreamArn,
-    required this.roleArn,
-  });
-
+  required final pulumi.Input<String> roleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kinesisStreamArn': kinesisStreamArn,
@@ -23,10 +16,13 @@ class FirehoseDeliveryStreamKinesisSourceConfiguration {
     };
   }
 
-  factory FirehoseDeliveryStreamKinesisSourceConfiguration.fromMap(Map<String, dynamic> map) {
-    return FirehoseDeliveryStreamKinesisSourceConfiguration(
-      kinesisStreamArn: pulumi.Input.fromValue(map['kinesisStreamArn'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kinesisStreamArn: pulumi.decodeInput(
+        map['kinesisStreamArn'],
+        pulumi.decodeString,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCommunity.
 /// {@endtemplate}
 /// {@macro pulumi_mission_get_community_args_doc}
-class GetCommunityArgs {
+class const GetCommunityArgs({
   /// The name of the communityResource Resource
-  final pulumi.Input<String> communityName;
+  required final pulumi.Input<String> communityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCommunityArgs].
-  /// [communityName] The name of the communityResource Resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCommunityArgs({
-    required this.communityName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'communityName': communityName,
@@ -27,10 +20,16 @@ class GetCommunityArgs {
     };
   }
 
-  factory GetCommunityArgs.fromMap(Map<String, dynamic> map) {
-    return GetCommunityArgs(
-      communityName: pulumi.Input.fromValue(map['communityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      communityName: pulumi.decodeInput(
+        map['communityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

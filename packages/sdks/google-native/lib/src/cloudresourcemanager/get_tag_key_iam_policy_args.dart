@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTagKeyIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v3_get_tag_key_iam_policy_args_doc}
-class GetTagKeyIamPolicyArgs {
-  final pulumi.Input<String> tagKeyId;
-
-  /// Creates a new [GetTagKeyIamPolicyArgs].
-  /// [tagKeyId] Required.
-  const GetTagKeyIamPolicyArgs({
-    required this.tagKeyId,
-  });
-
+class const GetTagKeyIamPolicyArgs({
+  required final pulumi.Input<String> tagKeyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tagKeyId': tagKeyId,
-    };
+    return <String, dynamic>{'tagKeyId': tagKeyId};
   }
 
-  factory GetTagKeyIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetTagKeyIamPolicyArgs(
-      tagKeyId: pulumi.Input.fromValue(map['tagKeyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tagKeyId: pulumi.decodeInput(map['tagKeyId'], pulumi.decodeString),
     );
   }
 }

@@ -2,52 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoleAssignmentsRoleAssignment {
+class const GetRoleAssignmentsRoleAssignment({
   /// The condition that limits the resource the role can be assigned to.
-  final pulumi.Input<String> condition;
+  required final pulumi.Input<String> condition,
+
   /// The version of the condition.
-  final pulumi.Input<String> conditionVersion;
+  required final pulumi.Input<String> conditionVersion,
+
   /// The ID of the delegated managed identity resource.
-  final pulumi.Input<String> delegatedManagedIdentityResourceId;
+  required final pulumi.Input<String> delegatedManagedIdentityResourceId,
+
   /// The description for this Role Assignment.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The principal ID to filter the list of Role Assignments against.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The type of the `principalId`.
-  final pulumi.Input<String> principalType;
+  required final pulumi.Input<String> principalType,
+
   /// The ID of the Role Assignment.
-  final pulumi.Input<String> roleAssignmentId;
+  required final pulumi.Input<String> roleAssignmentId,
+
   /// The name of the Role Assignment.
-  final pulumi.Input<String> roleAssignmentName;
+  required final pulumi.Input<String> roleAssignmentName,
+
   /// The scope of the Role Assignment.
-  final pulumi.Input<String> roleAssignmentScope;
+  required final pulumi.Input<String> roleAssignmentScope,
+
   /// The ID of the Role Definition.
-  final pulumi.Input<String> roleDefinitionId;
-
-  /// Creates a new [GetRoleAssignmentsRoleAssignment].
-  /// [condition] The condition that limits the resource the role can be assigned to.
-  /// [conditionVersion] The version of the condition.
-  /// [delegatedManagedIdentityResourceId] The ID of the delegated managed identity resource.
-  /// [description] The description for this Role Assignment.
-  /// [principalId] The principal ID to filter the list of Role Assignments against.
-  /// [principalType] The type of the `principalId`.
-  /// [roleAssignmentId] The ID of the Role Assignment.
-  /// [roleAssignmentName] The name of the Role Assignment.
-  /// [roleAssignmentScope] The scope of the Role Assignment.
-  /// [roleDefinitionId] The ID of the Role Definition.
-  const GetRoleAssignmentsRoleAssignment({
-    required this.condition,
-    required this.conditionVersion,
-    required this.delegatedManagedIdentityResourceId,
-    required this.description,
-    required this.principalId,
-    required this.principalType,
-    required this.roleAssignmentId,
-    required this.roleAssignmentName,
-    required this.roleAssignmentScope,
-    required this.roleDefinitionId,
-  });
-
+  required final pulumi.Input<String> roleDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'condition': condition,
@@ -63,18 +48,39 @@ class GetRoleAssignmentsRoleAssignment {
     };
   }
 
-  factory GetRoleAssignmentsRoleAssignment.fromMap(Map<String, dynamic> map) {
-    return GetRoleAssignmentsRoleAssignment(
-      condition: pulumi.Input.fromValue(map['condition'] as String),
-      conditionVersion: pulumi.Input.fromValue(map['conditionVersion'] as String),
-      delegatedManagedIdentityResourceId: pulumi.Input.fromValue(map['delegatedManagedIdentityResourceId'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      principalType: pulumi.Input.fromValue(map['principalType'] as String),
-      roleAssignmentId: pulumi.Input.fromValue(map['roleAssignmentId'] as String),
-      roleAssignmentName: pulumi.Input.fromValue(map['roleAssignmentName'] as String),
-      roleAssignmentScope: pulumi.Input.fromValue(map['roleAssignmentScope'] as String),
-      roleDefinitionId: pulumi.Input.fromValue(map['roleDefinitionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeInput(map['condition'], pulumi.decodeString),
+      conditionVersion: pulumi.decodeInput(
+        map['conditionVersion'],
+        pulumi.decodeString,
+      ),
+      delegatedManagedIdentityResourceId: pulumi.decodeInput(
+        map['delegatedManagedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      principalType: pulumi.decodeInput(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
+      roleAssignmentId: pulumi.decodeInput(
+        map['roleAssignmentId'],
+        pulumi.decodeString,
+      ),
+      roleAssignmentName: pulumi.decodeInput(
+        map['roleAssignmentName'],
+        pulumi.decodeString,
+      ),
+      roleAssignmentScope: pulumi.decodeInput(
+        map['roleAssignmentScope'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database level key used for encryption at rest.
-class DatabaseKeyResponse {
+class const DatabaseKeyResponse({
   /// The database key creation date.
-  final pulumi.Input<String> creationDate;
+  required final pulumi.Input<String> creationDate,
+
   /// Subregion of the server key.
-  final pulumi.Input<String> subregion;
+  required final pulumi.Input<String> subregion,
+
   /// Thumbprint of the database key.
-  final pulumi.Input<String> thumbprint;
+  required final pulumi.Input<String> thumbprint,
+
   /// The database key type. Only supported value is 'AzureKeyVault'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DatabaseKeyResponse].
-  /// [creationDate] The database key creation date.
-  /// [subregion] Subregion of the server key.
-  /// [thumbprint] Thumbprint of the database key.
-  /// [type] The database key type. Only supported value is 'AzureKeyVault'.
-  const DatabaseKeyResponse({
-    required this.creationDate,
-    required this.subregion,
-    required this.thumbprint,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creationDate': creationDate,
@@ -34,12 +25,15 @@ class DatabaseKeyResponse {
     };
   }
 
-  factory DatabaseKeyResponse.fromMap(Map<String, dynamic> map) {
-    return DatabaseKeyResponse(
-      creationDate: pulumi.Input.fromValue(map['creationDate'] as String),
-      subregion: pulumi.Input.fromValue(map['subregion'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationDate: pulumi.decodeInput(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      subregion: pulumi.decodeInput(map['subregion'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

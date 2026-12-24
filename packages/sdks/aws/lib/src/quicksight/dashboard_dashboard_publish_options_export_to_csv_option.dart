@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardDashboardPublishOptionsExportToCsvOption {
+class const DashboardDashboardPublishOptionsExportToCsvOption({
   /// Availability status. Possibles values: ENABLED, DISABLED.
-  final pulumi.Input<String?>? availabilityStatus;
-
-  /// Creates a new [DashboardDashboardPublishOptionsExportToCsvOption].
-  /// [availabilityStatus] Availability status. Possibles values: ENABLED, DISABLED.
-  const DashboardDashboardPublishOptionsExportToCsvOption({
-    this.availabilityStatus,
-  });
-
+  final pulumi.Input<String?>? availabilityStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'availabilityStatus': ?availabilityStatus,
-    };
+    return <String, dynamic>{'availabilityStatus': ?availabilityStatus};
   }
 
-  factory DashboardDashboardPublishOptionsExportToCsvOption.fromMap(Map<String, dynamic> map) {
-    return DashboardDashboardPublishOptionsExportToCsvOption(
-      availabilityStatus: (() { final guardedValue = map['availabilityStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityStatus: pulumi.decodeOptionalInput(
+        map['availabilityStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,62 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku.dart';
 
 /// {@template pulumi_vmwarecloudsimple_dedicated_cloud_node_args_doc}
 /// The set of arguments for DedicatedCloudNode.
 /// {@endtemplate}
 /// {@macro pulumi_vmwarecloudsimple_dedicated_cloud_node_args_doc}
-class DedicatedCloudNodeArgs {
+class const DedicatedCloudNodeArgs({
   /// Availability Zone id, e.g. "az1"
-  final pulumi.Input<String> availabilityZoneId;
+  required final pulumi.Input<String> availabilityZoneId,
+
   /// dedicated cloud node name
-  final pulumi.Input<String?>? dedicatedCloudNodeName;
+  final pulumi.Input<String?>? dedicatedCloudNodeName,
+
   /// SKU's id
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Azure region
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// SKU's name
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// count of nodes to create
-  final pulumi.Input<int> nodesCount;
+  required final pulumi.Input<int> nodesCount,
+
   /// Placement Group id, e.g. "n1"
-  final pulumi.Input<String> placementGroupId;
+  required final pulumi.Input<String> placementGroupId,
+
   /// purchase id
-  final pulumi.Input<String> purchaseId;
+  required final pulumi.Input<String> purchaseId,
+
   /// The name of the resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Dedicated Cloud Nodes SKU
-  final pulumi.Input<Sku?>? sku;
+  final pulumi.Input<Sku?>? sku,
+
   /// Dedicated Cloud Nodes tags
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [DedicatedCloudNodeArgs].
-  /// [availabilityZoneId] Availability Zone id, e.g. "az1"
-  /// [dedicatedCloudNodeName] dedicated cloud node name
-  /// [id] SKU's id
-  /// [location] Azure region
-  /// [name] SKU's name
-  /// [nodesCount] count of nodes to create
-  /// [placementGroupId] Placement Group id, e.g. "n1"
-  /// [purchaseId] purchase id
-  /// [resourceGroupName] The name of the resource group
-  /// [sku] Dedicated Cloud Nodes SKU
-  /// [tags] Dedicated Cloud Nodes tags
-  const DedicatedCloudNodeArgs({
-    required this.availabilityZoneId,
-    this.dedicatedCloudNodeName,
-    required this.id,
-    this.location,
-    required this.name,
-    required this.nodesCount,
-    required this.placementGroupId,
-    required this.purchaseId,
-    required this.resourceGroupName,
-    this.sku,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZoneId': availabilityZoneId,
@@ -68,24 +53,45 @@ class DedicatedCloudNodeArgs {
       'placementGroupId': placementGroupId,
       'purchaseId': purchaseId,
       'resourceGroupName': resourceGroupName,
-      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'tags': ?tags,
     };
   }
 
-  factory DedicatedCloudNodeArgs.fromMap(Map<String, dynamic> map) {
-    return DedicatedCloudNodeArgs(
-      availabilityZoneId: pulumi.Input.fromValue(map['availabilityZoneId'] as String),
-      dedicatedCloudNodeName: (() { final guardedValue = map['dedicatedCloudNodeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nodesCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['nodesCount'])),
-      placementGroupId: pulumi.Input.fromValue(map['placementGroupId'] as String),
-      purchaseId: pulumi.Input.fromValue(map['purchaseId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Sku.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZoneId: pulumi.decodeInput(
+        map['availabilityZoneId'],
+        pulumi.decodeString,
+      ),
+      dedicatedCloudNodeName: pulumi.decodeOptionalInput(
+        map['dedicatedCloudNodeName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nodesCount: pulumi.decodeInput(map['nodesCount'], pulumi.decodeInt),
+      placementGroupId: pulumi.decodeInput(
+        map['placementGroupId'],
+        pulumi.decodeString,
+      ),
+      purchaseId: pulumi.decodeInput(map['purchaseId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalObjectInput(map['sku'], Sku.fromMap),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

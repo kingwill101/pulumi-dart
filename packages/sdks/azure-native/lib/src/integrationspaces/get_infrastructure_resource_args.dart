@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInfrastructureResource.
 /// {@endtemplate}
 /// {@macro pulumi_integrationspaces_get_infrastructure_resource_args_doc}
-class GetInfrastructureResourceArgs {
+class const GetInfrastructureResourceArgs({
   /// The name of the infrastructure resource in the space.
-  final pulumi.Input<String> infrastructureResourceName;
+  required final pulumi.Input<String> infrastructureResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the space
-  final pulumi.Input<String> spaceName;
-
-  /// Creates a new [GetInfrastructureResourceArgs].
-  /// [infrastructureResourceName] The name of the infrastructure resource in the space.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [spaceName] The name of the space
-  const GetInfrastructureResourceArgs({
-    required this.infrastructureResourceName,
-    required this.resourceGroupName,
-    required this.spaceName,
-  });
-
+  required final pulumi.Input<String> spaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'infrastructureResourceName': infrastructureResourceName,
@@ -32,11 +24,17 @@ class GetInfrastructureResourceArgs {
     };
   }
 
-  factory GetInfrastructureResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInfrastructureResourceArgs(
-      infrastructureResourceName: pulumi.Input.fromValue(map['infrastructureResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      spaceName: pulumi.Input.fromValue(map['spaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      infrastructureResourceName: pulumi.decodeInput(
+        map['infrastructureResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      spaceName: pulumi.decodeInput(map['spaceName'], pulumi.decodeString),
     );
   }
 }

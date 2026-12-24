@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nfs_attachment_args.dart';
 import 'nfs_attachment_state.dart';
 
@@ -559,8 +560,10 @@ import 'nfs_attachment_state.dart';
 class NfsAttachment extends pulumi.CustomResource {
   /// The region of the NFS share.
   late final pulumi.Output<String> region;
+
   /// The ID of the NFS share to attach.
   late final pulumi.Output<String> shareId;
+
   /// The ID of the VPC to attach the NFS share to.
   late final pulumi.Output<String> vpcId;
 
@@ -573,11 +576,11 @@ class NfsAttachment extends pulumi.CustomResource {
     NfsAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/nfsAttachment:NfsAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/nfsAttachment:NfsAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     shareId = registerOutput<String>('shareId');
     vpcId = registerOutput<String>('vpcId');
@@ -602,11 +605,11 @@ class NfsAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/nfsAttachment:NfsAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/nfsAttachment:NfsAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     shareId = registerOutput<String>('shareId');
     vpcId = registerOutput<String>('vpcId');

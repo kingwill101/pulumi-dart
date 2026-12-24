@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_zone_transfers_incoming_args.dart';
 import 'dns_zone_transfers_incoming_state.dart';
 
@@ -164,16 +165,22 @@ class DnsZoneTransfersIncoming extends pulumi.CustomResource {
   /// How often should a secondary zone auto refresh regardless of DNS NOTIFY.
   /// Not applicable for primary zones.
   late final pulumi.Output<double> autoRefreshSeconds;
+
   /// The time for a specific event.
   late final pulumi.Output<String> checkedTime;
+
   /// The time for a specific event.
   late final pulumi.Output<String> createdTime;
+
   /// The time for a specific event.
   late final pulumi.Output<String> modifiedTime;
+
   /// Zone name.
   late final pulumi.Output<String> name;
+
   /// A list of peer tags.
   late final pulumi.Output<List<String>> peers;
+
   /// The serial number of the SOA for the given zone.
   late final pulumi.Output<double> soaSerial;
   late final pulumi.Output<String> zoneId;
@@ -187,17 +194,23 @@ class DnsZoneTransfersIncoming extends pulumi.CustomResource {
     DnsZoneTransfersIncomingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersIncoming:DnsZoneTransfersIncoming',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dnsZoneTransfersIncoming:DnsZoneTransfersIncoming',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     autoRefreshSeconds = registerOutput<double>('autoRefreshSeconds');
     checkedTime = registerOutput<String>('checkedTime');
     createdTime = registerOutput<String>('createdTime');
     modifiedTime = registerOutput<String>('modifiedTime');
     this.name = registerOutput<String>('name');
-    peers = registerOutput<List<String>>('peers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    peers = registerOutput<List<String>>(
+      'peers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     soaSerial = registerOutput<double>('soaSerial');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -221,17 +234,23 @@ class DnsZoneTransfersIncoming extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dnsZoneTransfersIncoming:DnsZoneTransfersIncoming',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dnsZoneTransfersIncoming:DnsZoneTransfersIncoming',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     autoRefreshSeconds = registerOutput<double>('autoRefreshSeconds');
     checkedTime = registerOutput<String>('checkedTime');
     createdTime = registerOutput<String>('createdTime');
     modifiedTime = registerOutput<String>('modifiedTime');
     this.name = registerOutput<String>('name');
-    peers = registerOutput<List<String>>('peers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    peers = registerOutput<List<String>>(
+      'peers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     soaSerial = registerOutput<double>('soaSerial');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -249,8 +268,14 @@ class DnsZoneTransfersIncoming extends pulumi.CustomResource {
     checkedTime = registerOutput<String>('checkedTime');
     createdTime = registerOutput<String>('createdTime');
     modifiedTime = registerOutput<String>('modifiedTime');
-    this.name = registerOutput<String>('name');
-    peers = registerOutput<List<String>>('peers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    peers = registerOutput<List<String>>(
+      'peers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     soaSerial = registerOutput<double>('soaSerial');
     zoneId = registerOutput<String>('zoneId');
   }

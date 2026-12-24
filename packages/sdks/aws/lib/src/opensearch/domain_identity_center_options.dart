@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainIdentityCenterOptions {
-  final pulumi.Input<bool?>? enabledApiAccess;
-  final pulumi.Input<String?>? identityCenterInstanceArn;
+class const DomainIdentityCenterOptions({
+  final pulumi.Input<bool?>? enabledApiAccess,
+  final pulumi.Input<String?>? identityCenterInstanceArn,
+
   /// Element of the JWT assertion to use for roles. Default is `roles`.
-  final pulumi.Input<String?>? rolesKey;
+  final pulumi.Input<String?>? rolesKey,
+
   /// Element of the JWT assertion to use for the user name. Default is `sub`.
-  final pulumi.Input<String?>? subjectKey;
-
-  /// Creates a new [DomainIdentityCenterOptions].
-  /// [enabledApiAccess] Optional.
-  /// [identityCenterInstanceArn] Optional.
-  /// [rolesKey] Element of the JWT assertion to use for roles. Default is `roles`.
-  /// [subjectKey] Element of the JWT assertion to use for the user name. Default is `sub`.
-  const DomainIdentityCenterOptions({
-    this.enabledApiAccess,
-    this.identityCenterInstanceArn,
-    this.rolesKey,
-    this.subjectKey,
-  });
-
+  final pulumi.Input<String?>? subjectKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabledApiAccess': ?enabledApiAccess,
@@ -31,12 +21,24 @@ class DomainIdentityCenterOptions {
     };
   }
 
-  factory DomainIdentityCenterOptions.fromMap(Map<String, dynamic> map) {
-    return DomainIdentityCenterOptions(
-      enabledApiAccess: (() { final guardedValue = map['enabledApiAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      identityCenterInstanceArn: (() { final guardedValue = map['identityCenterInstanceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rolesKey: (() { final guardedValue = map['rolesKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subjectKey: (() { final guardedValue = map['subjectKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledApiAccess: pulumi.decodeOptionalInput(
+        map['enabledApiAccess'],
+        pulumi.decodeBool,
+      ),
+      identityCenterInstanceArn: pulumi.decodeOptionalInput(
+        map['identityCenterInstanceArn'],
+        pulumi.decodeString,
+      ),
+      rolesKey: pulumi.decodeOptionalInput(
+        map['rolesKey'],
+        pulumi.decodeString,
+      ),
+      subjectKey: pulumi.decodeOptionalInput(
+        map['subjectKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentStacksWhatIfResultsAtManagementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_stacks_what_if_results_at_management_group_args_doc}
-class GetDeploymentStacksWhatIfResultsAtManagementGroupArgs {
+class const GetDeploymentStacksWhatIfResultsAtManagementGroupArgs({
   /// Name of the deployment stack what-if result.
-  final pulumi.Input<String> deploymentStacksWhatIfResultName;
+  required final pulumi.Input<String> deploymentStacksWhatIfResultName,
+
   /// The management group ID.
-  final pulumi.Input<String> managementGroupId;
-
-  /// Creates a new [GetDeploymentStacksWhatIfResultsAtManagementGroupArgs].
-  /// [deploymentStacksWhatIfResultName] Name of the deployment stack what-if result.
-  /// [managementGroupId] The management group ID.
-  const GetDeploymentStacksWhatIfResultsAtManagementGroupArgs({
-    required this.deploymentStacksWhatIfResultName,
-    required this.managementGroupId,
-  });
-
+  required final pulumi.Input<String> managementGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentStacksWhatIfResultName': deploymentStacksWhatIfResultName,
@@ -27,10 +20,16 @@ class GetDeploymentStacksWhatIfResultsAtManagementGroupArgs {
     };
   }
 
-  factory GetDeploymentStacksWhatIfResultsAtManagementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentStacksWhatIfResultsAtManagementGroupArgs(
-      deploymentStacksWhatIfResultName: pulumi.Input.fromValue(map['deploymentStacksWhatIfResultName'] as String),
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentStacksWhatIfResultName: pulumi.decodeInput(
+        map['deploymentStacksWhatIfResultName'],
+        pulumi.decodeString,
+      ),
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

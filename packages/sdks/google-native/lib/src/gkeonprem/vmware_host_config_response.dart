@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the common parameters for all the hosts irrespective of their IP address.
-class VmwareHostConfigResponse {
+class const VmwareHostConfigResponse({
   /// DNS search domains.
-  final pulumi.Input<List<String>> dnsSearchDomains;
+  required final pulumi.Input<List<String>> dnsSearchDomains,
+
   /// DNS servers.
-  final pulumi.Input<List<String>> dnsServers;
+  required final pulumi.Input<List<String>> dnsServers,
+
   /// NTP servers.
-  final pulumi.Input<List<String>> ntpServers;
-
-  /// Creates a new [VmwareHostConfigResponse].
-  /// [dnsSearchDomains] DNS search domains.
-  /// [dnsServers] DNS servers.
-  /// [ntpServers] NTP servers.
-  const VmwareHostConfigResponse({
-    required this.dnsSearchDomains,
-    required this.dnsServers,
-    required this.ntpServers,
-  });
-
+  required final pulumi.Input<List<String>> ntpServers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsSearchDomains': dnsSearchDomains,
@@ -29,11 +21,20 @@ class VmwareHostConfigResponse {
     };
   }
 
-  factory VmwareHostConfigResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareHostConfigResponse(
-      dnsSearchDomains: pulumi.Input.fromValue((map['dnsSearchDomains'] as List).cast<String>()),
-      dnsServers: pulumi.Input.fromValue((map['dnsServers'] as List).cast<String>()),
-      ntpServers: pulumi.Input.fromValue((map['ntpServers'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsSearchDomains: pulumi.decodeInput(
+        map['dnsSearchDomains'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dnsServers: pulumi.decodeInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ntpServers: pulumi.decodeInput(
+        map['ntpServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorCapacityAutoscalingScaleInPolicy {
+class const ConnectorCapacityAutoscalingScaleInPolicy({
   /// CPU utilization percentage threshold at which you want connector scale in to be triggered.
-  final pulumi.Input<int?>? cpuUtilizationPercentage;
-
-  /// Creates a new [ConnectorCapacityAutoscalingScaleInPolicy].
-  /// [cpuUtilizationPercentage] CPU utilization percentage threshold at which you want connector scale in to be triggered.
-  const ConnectorCapacityAutoscalingScaleInPolicy({
-    this.cpuUtilizationPercentage,
-  });
-
+  final pulumi.Input<int?>? cpuUtilizationPercentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuUtilizationPercentage': ?cpuUtilizationPercentage,
     };
   }
 
-  factory ConnectorCapacityAutoscalingScaleInPolicy.fromMap(Map<String, dynamic> map) {
-    return ConnectorCapacityAutoscalingScaleInPolicy(
-      cpuUtilizationPercentage: (() { final guardedValue = map['cpuUtilizationPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuUtilizationPercentage: pulumi.decodeOptionalInput(
+        map['cpuUtilizationPercentage'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

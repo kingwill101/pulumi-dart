@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule {
+class const SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule({
   /// The days of the week to perform autoscale. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
-  final pulumi.Input<List<String>> days;
+  required final pulumi.Input<List<String>> days,
+
   /// The number of worker nodes to autoscale at the specified time.
-  final pulumi.Input<int> targetInstanceCount;
+  required final pulumi.Input<int> targetInstanceCount,
+
   /// The time of day to perform the autoscale in 24hour format.
-  final pulumi.Input<String> time;
-
-  /// Creates a new [SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule].
-  /// [days] The days of the week to perform autoscale. Possible values are `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` and `Sunday`.
-  /// [targetInstanceCount] The number of worker nodes to autoscale at the specified time.
-  /// [time] The time of day to perform the autoscale in 24hour format.
-  const SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule({
-    required this.days,
-    required this.targetInstanceCount,
-    required this.time,
-  });
-
+  required final pulumi.Input<String> time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'days': days,
@@ -28,11 +20,17 @@ class SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule {
     };
   }
 
-  factory SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule.fromMap(Map<String, dynamic> map) {
-    return SparkClusterRolesWorkerNodeAutoscaleRecurrenceSchedule(
-      days: pulumi.Input.fromValue((map['days'] as List).cast<String>()),
-      targetInstanceCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetInstanceCount'])),
-      time: pulumi.Input.fromValue(map['time'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      days: pulumi.decodeInput(
+        map['days'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      targetInstanceCount: pulumi.decodeInput(
+        map['targetInstanceCount'],
+        pulumi.decodeInt,
+      ),
+      time: pulumi.decodeInput(map['time'], pulumi.decodeString),
     );
   }
 }

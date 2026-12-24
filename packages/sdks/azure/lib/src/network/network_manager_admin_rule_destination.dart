@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkManagerAdminRuleDestination {
+class const NetworkManagerAdminRuleDestination({
   /// Specifies the address prefix.
-  final pulumi.Input<String> addressPrefix;
+  required final pulumi.Input<String> addressPrefix,
+
   /// Specifies the address prefix type. Possible values are `IPPrefix` and `ServiceTag`. For more information, please see [this document](https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#source-and-destination-types).
-  final pulumi.Input<String> addressPrefixType;
-
-  /// Creates a new [NetworkManagerAdminRuleDestination].
-  /// [addressPrefix] Specifies the address prefix.
-  /// [addressPrefixType] Specifies the address prefix type. Possible values are `IPPrefix` and `ServiceTag`. For more information, please see [this document](https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins#source-and-destination-types).
-  const NetworkManagerAdminRuleDestination({
-    required this.addressPrefix,
-    required this.addressPrefixType,
-  });
-
+  required final pulumi.Input<String> addressPrefixType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': addressPrefix,
@@ -23,10 +16,16 @@ class NetworkManagerAdminRuleDestination {
     };
   }
 
-  factory NetworkManagerAdminRuleDestination.fromMap(Map<String, dynamic> map) {
-    return NetworkManagerAdminRuleDestination(
-      addressPrefix: pulumi.Input.fromValue(map['addressPrefix'] as String),
-      addressPrefixType: pulumi.Input.fromValue(map['addressPrefixType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      addressPrefixType: pulumi.decodeInput(
+        map['addressPrefixType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

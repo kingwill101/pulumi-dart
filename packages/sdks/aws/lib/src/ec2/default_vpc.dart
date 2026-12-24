@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_vpc_args.dart';
 import 'default_vpc_network_firewall_association.dart';
 import 'default_vpc_state.dart';
@@ -154,6 +155,7 @@ import 'default_vpc_state.dart';
 class DefaultVpc extends pulumi.CustomResource {
   late final pulumi.Output<String> arn;
   late final pulumi.Output<bool?> assignGeneratedIpv6CidrBlock;
+
   /// The primary IPv4 CIDR block for the VPC
   late final pulumi.Output<String> cidrBlock;
   late final pulumi.Output<String> defaultNetworkAclId;
@@ -164,8 +166,10 @@ class DefaultVpc extends pulumi.CustomResource {
   late final pulumi.Output<bool?> enableDnsSupport;
   late final pulumi.Output<bool> enableNetworkAddressUsageMetrics;
   late final pulumi.Output<bool> existingDefaultVpc;
+
   /// Whether destroying the resource deletes the default VPC. Default: `false`
   late final pulumi.Output<bool?> forceDestroy;
+
   /// The allowed tenancy of instances launched into the VPC
   late final pulumi.Output<String> instanceTenancy;
   late final pulumi.Output<String> ipv6AssociationId;
@@ -174,9 +178,12 @@ class DefaultVpc extends pulumi.CustomResource {
   late final pulumi.Output<String?> ipv6IpamPoolId;
   late final pulumi.Output<int?> ipv6NetmaskLength;
   late final pulumi.Output<String> mainRouteTableId;
+
   /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
-  late final pulumi.Output<List<DefaultVpcNetworkFirewallAssociation>> networkFirewallAssociations;
+  late final pulumi.Output<List<DefaultVpcNetworkFirewallAssociation>>
+  networkFirewallAssociations;
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
   late final pulumi.Output<String> region;
   late final pulumi.Output<Map<String, String>?> tags;
@@ -191,13 +198,15 @@ class DefaultVpc extends pulumi.CustomResource {
     DefaultVpcArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/defaultVpc:DefaultVpc',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/defaultVpc:DefaultVpc',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    assignGeneratedIpv6CidrBlock = registerOutput<bool?>('assignGeneratedIpv6CidrBlock');
+    assignGeneratedIpv6CidrBlock = registerOutput<bool?>(
+      'assignGeneratedIpv6CidrBlock',
+    );
     cidrBlock = registerOutput<String>('cidrBlock');
     defaultNetworkAclId = registerOutput<String>('defaultNetworkAclId');
     defaultRouteTableId = registerOutput<String>('defaultRouteTableId');
@@ -205,21 +214,47 @@ class DefaultVpc extends pulumi.CustomResource {
     dhcpOptionsId = registerOutput<String>('dhcpOptionsId');
     enableDnsHostnames = registerOutput<bool?>('enableDnsHostnames');
     enableDnsSupport = registerOutput<bool?>('enableDnsSupport');
-    enableNetworkAddressUsageMetrics = registerOutput<bool>('enableNetworkAddressUsageMetrics');
+    enableNetworkAddressUsageMetrics = registerOutput<bool>(
+      'enableNetworkAddressUsageMetrics',
+    );
     existingDefaultVpc = registerOutput<bool>('existingDefaultVpc');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     instanceTenancy = registerOutput<String>('instanceTenancy');
     ipv6AssociationId = registerOutput<String>('ipv6AssociationId');
     ipv6CidrBlock = registerOutput<String>('ipv6CidrBlock');
-    ipv6CidrBlockNetworkBorderGroup = registerOutput<String>('ipv6CidrBlockNetworkBorderGroup');
+    ipv6CidrBlockNetworkBorderGroup = registerOutput<String>(
+      'ipv6CidrBlockNetworkBorderGroup',
+    );
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
-    networkFirewallAssociations = registerOutput<List<DefaultVpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    networkFirewallAssociations =
+        registerOutput<List<DefaultVpcNetworkFirewallAssociation>>(
+          'networkFirewallAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DefaultVpcNetworkFirewallAssociation.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DefaultVpc] resource's state with the given [name] and [id].
@@ -241,13 +276,15 @@ class DefaultVpc extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/defaultVpc:DefaultVpc',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/defaultVpc:DefaultVpc',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    assignGeneratedIpv6CidrBlock = registerOutput<bool?>('assignGeneratedIpv6CidrBlock');
+    assignGeneratedIpv6CidrBlock = registerOutput<bool?>(
+      'assignGeneratedIpv6CidrBlock',
+    );
     cidrBlock = registerOutput<String>('cidrBlock');
     defaultNetworkAclId = registerOutput<String>('defaultNetworkAclId');
     defaultRouteTableId = registerOutput<String>('defaultRouteTableId');
@@ -255,21 +292,47 @@ class DefaultVpc extends pulumi.CustomResource {
     dhcpOptionsId = registerOutput<String>('dhcpOptionsId');
     enableDnsHostnames = registerOutput<bool?>('enableDnsHostnames');
     enableDnsSupport = registerOutput<bool?>('enableDnsSupport');
-    enableNetworkAddressUsageMetrics = registerOutput<bool>('enableNetworkAddressUsageMetrics');
+    enableNetworkAddressUsageMetrics = registerOutput<bool>(
+      'enableNetworkAddressUsageMetrics',
+    );
     existingDefaultVpc = registerOutput<bool>('existingDefaultVpc');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     instanceTenancy = registerOutput<String>('instanceTenancy');
     ipv6AssociationId = registerOutput<String>('ipv6AssociationId');
     ipv6CidrBlock = registerOutput<String>('ipv6CidrBlock');
-    ipv6CidrBlockNetworkBorderGroup = registerOutput<String>('ipv6CidrBlockNetworkBorderGroup');
+    ipv6CidrBlockNetworkBorderGroup = registerOutput<String>(
+      'ipv6CidrBlockNetworkBorderGroup',
+    );
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
-    networkFirewallAssociations = registerOutput<List<DefaultVpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    networkFirewallAssociations =
+        registerOutput<List<DefaultVpcNetworkFirewallAssociation>>(
+          'networkFirewallAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DefaultVpcNetworkFirewallAssociation.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DefaultVpc] resource.
@@ -282,7 +345,9 @@ class DefaultVpc extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    assignGeneratedIpv6CidrBlock = registerOutput<bool?>('assignGeneratedIpv6CidrBlock');
+    assignGeneratedIpv6CidrBlock = registerOutput<bool?>(
+      'assignGeneratedIpv6CidrBlock',
+    );
     cidrBlock = registerOutput<String>('cidrBlock');
     defaultNetworkAclId = registerOutput<String>('defaultNetworkAclId');
     defaultRouteTableId = registerOutput<String>('defaultRouteTableId');
@@ -290,20 +355,46 @@ class DefaultVpc extends pulumi.CustomResource {
     dhcpOptionsId = registerOutput<String>('dhcpOptionsId');
     enableDnsHostnames = registerOutput<bool?>('enableDnsHostnames');
     enableDnsSupport = registerOutput<bool?>('enableDnsSupport');
-    enableNetworkAddressUsageMetrics = registerOutput<bool>('enableNetworkAddressUsageMetrics');
+    enableNetworkAddressUsageMetrics = registerOutput<bool>(
+      'enableNetworkAddressUsageMetrics',
+    );
     existingDefaultVpc = registerOutput<bool>('existingDefaultVpc');
     forceDestroy = registerOutput<bool?>('forceDestroy');
     instanceTenancy = registerOutput<String>('instanceTenancy');
     ipv6AssociationId = registerOutput<String>('ipv6AssociationId');
     ipv6CidrBlock = registerOutput<String>('ipv6CidrBlock');
-    ipv6CidrBlockNetworkBorderGroup = registerOutput<String>('ipv6CidrBlockNetworkBorderGroup');
+    ipv6CidrBlockNetworkBorderGroup = registerOutput<String>(
+      'ipv6CidrBlockNetworkBorderGroup',
+    );
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
-    networkFirewallAssociations = registerOutput<List<DefaultVpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    networkFirewallAssociations =
+        registerOutput<List<DefaultVpcNetworkFirewallAssociation>>(
+          'networkFirewallAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DefaultVpcNetworkFirewallAssociation.fromMap,
+            ),
+          ),
+        );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

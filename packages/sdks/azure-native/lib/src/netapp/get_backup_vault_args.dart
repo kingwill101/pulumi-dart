@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackupVault.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_backup_vault_args_doc}
-class GetBackupVaultArgs {
+class const GetBackupVaultArgs({
   /// The name of the NetApp account
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Backup Vault
-  final pulumi.Input<String> backupVaultName;
+  required final pulumi.Input<String> backupVaultName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBackupVaultArgs].
-  /// [accountName] The name of the NetApp account
-  /// [backupVaultName] The name of the Backup Vault
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBackupVaultArgs({
-    required this.accountName,
-    required this.backupVaultName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetBackupVaultArgs {
     };
   }
 
-  factory GetBackupVaultArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupVaultArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      backupVaultName: pulumi.Input.fromValue(map['backupVaultName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      backupVaultName: pulumi.decodeInput(
+        map['backupVaultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

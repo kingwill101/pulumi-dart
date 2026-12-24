@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_target_appsync_target.dart';
 import 'event_target_args.dart';
 import 'event_target_batch_target.dart';
@@ -4648,47 +4649,69 @@ import 'event_target_state.dart';
 class EventTarget extends pulumi.CustomResource {
   /// Parameters used when you are using the rule to invoke an AppSync GraphQL API mutation. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetAppsyncTarget?> appsyncTarget;
+
   /// ARN of the target.
   late final pulumi.Output<String> arn;
+
   /// Parameters used when you are using the rule to invoke an Amazon Batch Job. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetBatchTarget?> batchTarget;
+
   /// Parameters used when you are providing a dead letter config. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetDeadLetterConfig?> deadLetterConfig;
+
   /// Parameters used when you are using the rule to invoke Amazon ECS Task. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetEcsTarget?> ecsTarget;
+
   /// The name or ARN of the event bus to associate with the rule.
   /// If you omit this, the `default` event bus is used.
   late final pulumi.Output<String?> eventBusName;
+
   /// Used to delete managed rules created by AWS. Defaults to `false`.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// Parameters used when you are using the rule to invoke an API Gateway REST endpoint. Documented below. A maximum of 1 is allowed.
   late final pulumi.Output<EventTargetHttpTarget?> httpTarget;
+
   /// Valid JSON text passed to the target. Conflicts with `inputPath` and `inputTransformer`.
   late final pulumi.Output<String?> input;
+
   /// The value of the [JSONPath](http://goessner.net/articles/JsonPath/) that is used for extracting part of the matched event when passing it to the target. Conflicts with `input` and `inputTransformer`.
   late final pulumi.Output<String?> inputPath;
+
   /// Parameters used when you are providing a custom input to a target based on certain event data. Conflicts with `input` and `inputPath`.
   late final pulumi.Output<EventTargetInputTransformer?> inputTransformer;
+
   /// Parameters used when you are using the rule to invoke an Amazon Kinesis Stream. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetKinesisTarget?> kinesisTarget;
+
   /// Parameters used when you are using the rule to invoke an Amazon Redshift Statement. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetRedshiftTarget?> redshiftTarget;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Parameters used when you are providing retry policies. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetRetryPolicy?> retryPolicy;
+
   /// ARN of the IAM role to be used for this target when the rule is triggered. Required if `ecsTarget` is used or target in `arn` is EC2 instance, Kinesis data stream, Step Functions state machine, or Event Bus in different account or region.
   late final pulumi.Output<String?> roleArn;
+
   /// The name of the rule you want to add targets to.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> rule;
+
   /// Parameters used when you are using the rule to invoke Amazon EC2 Run Command. Documented below. A maximum of 5 are allowed.
-  late final pulumi.Output<List<EventTargetRunCommandTarget>?> runCommandTargets;
+  late final pulumi.Output<List<EventTargetRunCommandTarget>?>
+  runCommandTargets;
+
   /// Parameters used when you are using the rule to invoke an Amazon SageMaker AI Pipeline. Documented below. A maximum of 1 are allowed.
-  late final pulumi.Output<EventTargetSagemakerPipelineTarget?> sagemakerPipelineTarget;
+  late final pulumi.Output<EventTargetSagemakerPipelineTarget?>
+  sagemakerPipelineTarget;
+
   /// Parameters used when you are using the rule to invoke an Amazon SQS Queue. Documented below. A maximum of 1 are allowed.
   late final pulumi.Output<EventTargetSqsTarget?> sqsTarget;
+
   /// The unique target assignment ID. If missing, will generate a random, unique ID.
   late final pulumi.Output<String> targetId;
 
@@ -4701,31 +4724,85 @@ class EventTarget extends pulumi.CustomResource {
     EventTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/eventTarget:EventTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    appsyncTarget = registerOutput<EventTargetAppsyncTarget?>('appsyncTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetAppsyncTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cloudwatch/eventTarget:EventTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    appsyncTarget = registerOutput<EventTargetAppsyncTarget?>(
+      'appsyncTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetAppsyncTarget.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    batchTarget = registerOutput<EventTargetBatchTarget?>('batchTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetBatchTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterConfig = registerOutput<EventTargetDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ecsTarget = registerOutput<EventTargetEcsTarget?>('ecsTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetEcsTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    batchTarget = registerOutput<EventTargetBatchTarget?>(
+      'batchTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetBatchTarget.fromMap),
+    );
+    deadLetterConfig = registerOutput<EventTargetDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetDeadLetterConfig.fromMap),
+    );
+    ecsTarget = registerOutput<EventTargetEcsTarget?>(
+      'ecsTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetEcsTarget.fromMap),
+    );
     eventBusName = registerOutput<String?>('eventBusName');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    httpTarget = registerOutput<EventTargetHttpTarget?>('httpTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetHttpTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpTarget = registerOutput<EventTargetHttpTarget?>(
+      'httpTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetHttpTarget.fromMap),
+    );
     input = registerOutput<String?>('input');
     inputPath = registerOutput<String?>('inputPath');
-    inputTransformer = registerOutput<EventTargetInputTransformer?>('inputTransformer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetInputTransformer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kinesisTarget = registerOutput<EventTargetKinesisTarget?>('kinesisTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetKinesisTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redshiftTarget = registerOutput<EventTargetRedshiftTarget?>('redshiftTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetRedshiftTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputTransformer = registerOutput<EventTargetInputTransformer?>(
+      'inputTransformer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetInputTransformer.fromMap),
+    );
+    kinesisTarget = registerOutput<EventTargetKinesisTarget?>(
+      'kinesisTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetKinesisTarget.fromMap),
+    );
+    redshiftTarget = registerOutput<EventTargetRedshiftTarget?>(
+      'redshiftTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetRedshiftTarget.fromMap),
+    );
     region = registerOutput<String>('region');
-    retryPolicy = registerOutput<EventTargetRetryPolicy?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<EventTargetRetryPolicy?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetRetryPolicy.fromMap),
+    );
     roleArn = registerOutput<String?>('roleArn');
     rule = registerOutput<String>('rule');
-    runCommandTargets = registerOutput<List<EventTargetRunCommandTarget>?>('runCommandTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventTargetRunCommandTarget>(guardedValue, (value) => EventTargetRunCommandTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    sagemakerPipelineTarget = registerOutput<EventTargetSagemakerPipelineTarget?>('sagemakerPipelineTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetSagemakerPipelineTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sqsTarget = registerOutput<EventTargetSqsTarget?>('sqsTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetSqsTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    runCommandTargets = registerOutput<List<EventTargetRunCommandTarget>?>(
+      'runCommandTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EventTargetRunCommandTarget.fromMap),
+      ),
+    );
+    sagemakerPipelineTarget =
+        registerOutput<EventTargetSagemakerPipelineTarget?>(
+          'sagemakerPipelineTarget',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventTargetSagemakerPipelineTarget.fromMap,
+          ),
+        );
+    sqsTarget = registerOutput<EventTargetSqsTarget?>(
+      'sqsTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetSqsTarget.fromMap),
+    );
     targetId = registerOutput<String>('targetId');
   }
 
@@ -4748,31 +4825,85 @@ class EventTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/eventTarget:EventTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appsyncTarget = registerOutput<EventTargetAppsyncTarget?>('appsyncTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetAppsyncTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:cloudwatch/eventTarget:EventTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appsyncTarget = registerOutput<EventTargetAppsyncTarget?>(
+      'appsyncTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetAppsyncTarget.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    batchTarget = registerOutput<EventTargetBatchTarget?>('batchTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetBatchTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterConfig = registerOutput<EventTargetDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ecsTarget = registerOutput<EventTargetEcsTarget?>('ecsTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetEcsTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    batchTarget = registerOutput<EventTargetBatchTarget?>(
+      'batchTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetBatchTarget.fromMap),
+    );
+    deadLetterConfig = registerOutput<EventTargetDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetDeadLetterConfig.fromMap),
+    );
+    ecsTarget = registerOutput<EventTargetEcsTarget?>(
+      'ecsTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetEcsTarget.fromMap),
+    );
     eventBusName = registerOutput<String?>('eventBusName');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    httpTarget = registerOutput<EventTargetHttpTarget?>('httpTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetHttpTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpTarget = registerOutput<EventTargetHttpTarget?>(
+      'httpTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetHttpTarget.fromMap),
+    );
     input = registerOutput<String?>('input');
     inputPath = registerOutput<String?>('inputPath');
-    inputTransformer = registerOutput<EventTargetInputTransformer?>('inputTransformer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetInputTransformer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kinesisTarget = registerOutput<EventTargetKinesisTarget?>('kinesisTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetKinesisTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redshiftTarget = registerOutput<EventTargetRedshiftTarget?>('redshiftTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetRedshiftTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputTransformer = registerOutput<EventTargetInputTransformer?>(
+      'inputTransformer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetInputTransformer.fromMap),
+    );
+    kinesisTarget = registerOutput<EventTargetKinesisTarget?>(
+      'kinesisTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetKinesisTarget.fromMap),
+    );
+    redshiftTarget = registerOutput<EventTargetRedshiftTarget?>(
+      'redshiftTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetRedshiftTarget.fromMap),
+    );
     region = registerOutput<String>('region');
-    retryPolicy = registerOutput<EventTargetRetryPolicy?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<EventTargetRetryPolicy?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetRetryPolicy.fromMap),
+    );
     roleArn = registerOutput<String?>('roleArn');
     rule = registerOutput<String>('rule');
-    runCommandTargets = registerOutput<List<EventTargetRunCommandTarget>?>('runCommandTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventTargetRunCommandTarget>(guardedValue, (value) => EventTargetRunCommandTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    sagemakerPipelineTarget = registerOutput<EventTargetSagemakerPipelineTarget?>('sagemakerPipelineTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetSagemakerPipelineTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sqsTarget = registerOutput<EventTargetSqsTarget?>('sqsTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetSqsTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    runCommandTargets = registerOutput<List<EventTargetRunCommandTarget>?>(
+      'runCommandTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EventTargetRunCommandTarget.fromMap),
+      ),
+    );
+    sagemakerPipelineTarget =
+        registerOutput<EventTargetSagemakerPipelineTarget?>(
+          'sagemakerPipelineTarget',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventTargetSagemakerPipelineTarget.fromMap,
+          ),
+        );
+    sqsTarget = registerOutput<EventTargetSqsTarget?>(
+      'sqsTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetSqsTarget.fromMap),
+    );
     targetId = registerOutput<String>('targetId');
   }
 
@@ -4785,26 +4916,80 @@ class EventTarget extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appsyncTarget = registerOutput<EventTargetAppsyncTarget?>('appsyncTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetAppsyncTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appsyncTarget = registerOutput<EventTargetAppsyncTarget?>(
+      'appsyncTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetAppsyncTarget.fromMap),
+    );
     arn = registerOutput<String>('arn');
-    batchTarget = registerOutput<EventTargetBatchTarget?>('batchTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetBatchTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterConfig = registerOutput<EventTargetDeadLetterConfig?>('deadLetterConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetDeadLetterConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ecsTarget = registerOutput<EventTargetEcsTarget?>('ecsTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetEcsTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    batchTarget = registerOutput<EventTargetBatchTarget?>(
+      'batchTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetBatchTarget.fromMap),
+    );
+    deadLetterConfig = registerOutput<EventTargetDeadLetterConfig?>(
+      'deadLetterConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetDeadLetterConfig.fromMap),
+    );
+    ecsTarget = registerOutput<EventTargetEcsTarget?>(
+      'ecsTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetEcsTarget.fromMap),
+    );
     eventBusName = registerOutput<String?>('eventBusName');
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    httpTarget = registerOutput<EventTargetHttpTarget?>('httpTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetHttpTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpTarget = registerOutput<EventTargetHttpTarget?>(
+      'httpTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetHttpTarget.fromMap),
+    );
     input = registerOutput<String?>('input');
     inputPath = registerOutput<String?>('inputPath');
-    inputTransformer = registerOutput<EventTargetInputTransformer?>('inputTransformer', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetInputTransformer.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kinesisTarget = registerOutput<EventTargetKinesisTarget?>('kinesisTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetKinesisTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    redshiftTarget = registerOutput<EventTargetRedshiftTarget?>('redshiftTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetRedshiftTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputTransformer = registerOutput<EventTargetInputTransformer?>(
+      'inputTransformer',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetInputTransformer.fromMap),
+    );
+    kinesisTarget = registerOutput<EventTargetKinesisTarget?>(
+      'kinesisTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetKinesisTarget.fromMap),
+    );
+    redshiftTarget = registerOutput<EventTargetRedshiftTarget?>(
+      'redshiftTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetRedshiftTarget.fromMap),
+    );
     region = registerOutput<String>('region');
-    retryPolicy = registerOutput<EventTargetRetryPolicy?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retryPolicy = registerOutput<EventTargetRetryPolicy?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetRetryPolicy.fromMap),
+    );
     roleArn = registerOutput<String?>('roleArn');
     rule = registerOutput<String>('rule');
-    runCommandTargets = registerOutput<List<EventTargetRunCommandTarget>?>('runCommandTargets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EventTargetRunCommandTarget>(guardedValue, (value) => EventTargetRunCommandTarget.fromMap((value as Map).cast<String, dynamic>())); });
-    sagemakerPipelineTarget = registerOutput<EventTargetSagemakerPipelineTarget?>('sagemakerPipelineTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetSagemakerPipelineTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sqsTarget = registerOutput<EventTargetSqsTarget?>('sqsTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetSqsTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    runCommandTargets = registerOutput<List<EventTargetRunCommandTarget>?>(
+      'runCommandTargets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EventTargetRunCommandTarget.fromMap),
+      ),
+    );
+    sagemakerPipelineTarget =
+        registerOutput<EventTargetSagemakerPipelineTarget?>(
+          'sagemakerPipelineTarget',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EventTargetSagemakerPipelineTarget.fromMap,
+          ),
+        );
+    sqsTarget = registerOutput<EventTargetSqsTarget?>(
+      'sqsTarget',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventTargetSqsTarget.fromMap),
+    );
     targetId = registerOutput<String>('targetId');
   }
 }

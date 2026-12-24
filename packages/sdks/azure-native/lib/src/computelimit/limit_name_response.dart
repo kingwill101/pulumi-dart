@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the limit name.
-class LimitNameResponse {
+class const LimitNameResponse({
   /// The localized limit name.
-  final pulumi.Input<String> localizedValue;
+  required final pulumi.Input<String> localizedValue,
+
   /// The limit name.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [LimitNameResponse].
-  /// [localizedValue] The localized limit name.
-  /// [value] The limit name.
-  const LimitNameResponse({
-    required this.localizedValue,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'localizedValue': localizedValue,
-      'value': value,
-    };
+    return <String, dynamic>{'localizedValue': localizedValue, 'value': value};
   }
 
-  factory LimitNameResponse.fromMap(Map<String, dynamic> map) {
-    return LimitNameResponse(
-      localizedValue: pulumi.Input.fromValue(map['localizedValue'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      localizedValue: pulumi.decodeInput(
+        map['localizedValue'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

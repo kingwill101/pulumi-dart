@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobSourceControlDetails {
+class const JobSourceControlDetails({
   /// Type of authentication, which can be an authentication token stored in Amazon Web Services Secrets Manager, or a personal access token. Valid values are: `PERSONAL_ACCESS_TOKEN` and `AWS_SECRETS_MANAGER`.
-  final pulumi.Input<String?>? authStrategy;
+  final pulumi.Input<String?>? authStrategy,
+
   /// Value of an authorization token.
-  final pulumi.Input<String?>? authToken;
+  final pulumi.Input<String?>? authToken,
+
   /// Branch in the remote repository.
-  final pulumi.Input<String?>? branch;
+  final pulumi.Input<String?>? branch,
+
   /// Folder in the remote repository.
-  final pulumi.Input<String?>? folder;
+  final pulumi.Input<String?>? folder,
+
   /// Last commit ID for a commit in the remote repository.
-  final pulumi.Input<String?>? lastCommitId;
+  final pulumi.Input<String?>? lastCommitId,
+
   /// Owner of the remote repository that contains the job artifacts.
-  final pulumi.Input<String?>? owner;
+  final pulumi.Input<String?>? owner,
+
   /// Provider for the remote repository. Valid values are: `GITHUB`, `GITLAB`, `BITBUCKET`, and `AWS_CODE_COMMIT`.
-  final pulumi.Input<String?>? provider;
+  final pulumi.Input<String?>? provider,
+
   /// Name of the remote repository that contains the job artifacts.
-  final pulumi.Input<String?>? repository;
-
-  /// Creates a new [JobSourceControlDetails].
-  /// [authStrategy] Type of authentication, which can be an authentication token stored in Amazon Web Services Secrets Manager, or a personal access token. Valid values are: `PERSONAL_ACCESS_TOKEN` and `AWS_SECRETS_MANAGER`.
-  /// [authToken] Value of an authorization token.
-  /// [branch] Branch in the remote repository.
-  /// [folder] Folder in the remote repository.
-  /// [lastCommitId] Last commit ID for a commit in the remote repository.
-  /// [owner] Owner of the remote repository that contains the job artifacts.
-  /// [provider] Provider for the remote repository. Valid values are: `GITHUB`, `GITLAB`, `BITBUCKET`, and `AWS_CODE_COMMIT`.
-  /// [repository] Name of the remote repository that contains the job artifacts.
-  const JobSourceControlDetails({
-    this.authStrategy,
-    this.authToken,
-    this.branch,
-    this.folder,
-    this.lastCommitId,
-    this.owner,
-    this.provider,
-    this.repository,
-  });
-
+  final pulumi.Input<String?>? repository,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authStrategy': ?authStrategy,
@@ -53,16 +40,31 @@ class JobSourceControlDetails {
     };
   }
 
-  factory JobSourceControlDetails.fromMap(Map<String, dynamic> map) {
-    return JobSourceControlDetails(
-      authStrategy: (() { final guardedValue = map['authStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authToken: (() { final guardedValue = map['authToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      branch: (() { final guardedValue = map['branch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastCommitId: (() { final guardedValue = map['lastCommitId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provider: (() { final guardedValue = map['provider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repository: (() { final guardedValue = map['repository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authStrategy: pulumi.decodeOptionalInput(
+        map['authStrategy'],
+        pulumi.decodeString,
+      ),
+      authToken: pulumi.decodeOptionalInput(
+        map['authToken'],
+        pulumi.decodeString,
+      ),
+      branch: pulumi.decodeOptionalInput(map['branch'], pulumi.decodeString),
+      folder: pulumi.decodeOptionalInput(map['folder'], pulumi.decodeString),
+      lastCommitId: pulumi.decodeOptionalInput(
+        map['lastCommitId'],
+        pulumi.decodeString,
+      ),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
+      provider: pulumi.decodeOptionalInput(
+        map['provider'],
+        pulumi.decodeString,
+      ),
+      repository: pulumi.decodeOptionalInput(
+        map['repository'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

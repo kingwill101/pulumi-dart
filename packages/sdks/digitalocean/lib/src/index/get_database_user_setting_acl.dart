@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatabaseUserSettingAcl {
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> permission;
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [GetDatabaseUserSettingAcl].
-  /// [id] Required.
-  /// [permission] Required.
-  /// [topic] Required.
-  const GetDatabaseUserSettingAcl({
-    required this.id,
-    required this.permission,
-    required this.topic,
-  });
-
+class const GetDatabaseUserSettingAcl({
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> permission,
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -25,11 +15,11 @@ class GetDatabaseUserSettingAcl {
     };
   }
 
-  factory GetDatabaseUserSettingAcl.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseUserSettingAcl(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      permission: pulumi.Input.fromValue(map['permission'] as String),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      permission: pulumi.decodeInput(map['permission'], pulumi.decodeString),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

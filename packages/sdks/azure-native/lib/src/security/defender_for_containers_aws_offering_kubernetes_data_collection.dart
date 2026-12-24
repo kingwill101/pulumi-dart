@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The kubernetes data collection connection configuration
-class DefenderForContainersAwsOfferingKubernetesDataCollection {
+class const DefenderForContainersAwsOfferingKubernetesDataCollection({
   /// The cloud role ARN in AWS for this feature used for reading data
-  final pulumi.Input<String?>? cloudRoleArn;
-
-  /// Creates a new [DefenderForContainersAwsOfferingKubernetesDataCollection].
-  /// [cloudRoleArn] The cloud role ARN in AWS for this feature used for reading data
-  const DefenderForContainersAwsOfferingKubernetesDataCollection({
-    this.cloudRoleArn,
-  });
-
+  final pulumi.Input<String?>? cloudRoleArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cloudRoleArn': ?cloudRoleArn,
-    };
+    return <String, dynamic>{'cloudRoleArn': ?cloudRoleArn};
   }
 
-  factory DefenderForContainersAwsOfferingKubernetesDataCollection.fromMap(Map<String, dynamic> map) {
-    return DefenderForContainersAwsOfferingKubernetesDataCollection(
-      cloudRoleArn: (() { final guardedValue = map['cloudRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudRoleArn: pulumi.decodeOptionalInput(
+        map['cloudRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

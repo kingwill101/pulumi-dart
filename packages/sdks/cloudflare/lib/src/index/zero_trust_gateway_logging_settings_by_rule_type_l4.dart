@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayLoggingSettingsByRuleTypeL4 {
+class const ZeroTrustGatewayLoggingSettingsByRuleTypeL4({
   /// Specify whether to log all requests to this service.
-  final pulumi.Input<bool?>? logAll;
+  final pulumi.Input<bool?>? logAll,
+
   /// Specify whether to log only blocking requests to this service.
-  final pulumi.Input<bool?>? logBlocks;
-
-  /// Creates a new [ZeroTrustGatewayLoggingSettingsByRuleTypeL4].
-  /// [logAll] Specify whether to log all requests to this service.
-  /// [logBlocks] Specify whether to log only blocking requests to this service.
-  const ZeroTrustGatewayLoggingSettingsByRuleTypeL4({
-    this.logAll,
-    this.logBlocks,
-  });
-
+  final pulumi.Input<bool?>? logBlocks,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logAll': ?logAll,
-      'logBlocks': ?logBlocks,
-    };
+    return <String, dynamic>{'logAll': ?logAll, 'logBlocks': ?logBlocks};
   }
 
-  factory ZeroTrustGatewayLoggingSettingsByRuleTypeL4.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayLoggingSettingsByRuleTypeL4(
-      logAll: (() { final guardedValue = map['logAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logBlocks: (() { final guardedValue = map['logBlocks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logAll: pulumi.decodeOptionalInput(map['logAll'], pulumi.decodeBool),
+      logBlocks: pulumi.decodeOptionalInput(
+        map['logBlocks'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

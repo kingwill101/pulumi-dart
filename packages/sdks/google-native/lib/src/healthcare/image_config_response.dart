@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies how to handle de-identification of image pixels.
-class ImageConfigResponse {
+class const ImageConfigResponse({
   /// Determines how to redact text from image.
-  final pulumi.Input<String> textRedactionMode;
-
-  /// Creates a new [ImageConfigResponse].
-  /// [textRedactionMode] Determines how to redact text from image.
-  const ImageConfigResponse({
-    required this.textRedactionMode,
-  });
-
+  required final pulumi.Input<String> textRedactionMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'textRedactionMode': textRedactionMode,
-    };
+    return <String, dynamic>{'textRedactionMode': textRedactionMode};
   }
 
-  factory ImageConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ImageConfigResponse(
-      textRedactionMode: pulumi.Input.fromValue(map['textRedactionMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      textRedactionMode: pulumi.decodeInput(
+        map['textRedactionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

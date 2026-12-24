@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelDestinationSetting {
+class const ChannelDestinationSetting({
   /// Key used to extract the password from EC2 Parameter store.
-  final pulumi.Input<String?>? passwordParam;
+  final pulumi.Input<String?>? passwordParam,
+
   /// Stream name for RTMP destinations (URLs of type `rtmp://`).
-  final pulumi.Input<String?>? streamName;
+  final pulumi.Input<String?>? streamName,
+
   /// URL for the destination.
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// Username for the destination.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [ChannelDestinationSetting].
-  /// [passwordParam] Key used to extract the password from EC2 Parameter store.
-  /// [streamName] Stream name for RTMP destinations (URLs of type `rtmp://`).
-  /// [url] URL for the destination.
-  /// [username] Username for the destination.
-  const ChannelDestinationSetting({
-    this.passwordParam,
-    this.streamName,
-    this.url,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'passwordParam': ?passwordParam,
@@ -33,12 +24,21 @@ class ChannelDestinationSetting {
     };
   }
 
-  factory ChannelDestinationSetting.fromMap(Map<String, dynamic> map) {
-    return ChannelDestinationSetting(
-      passwordParam: (() { final guardedValue = map['passwordParam']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streamName: (() { final guardedValue = map['streamName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      passwordParam: pulumi.decodeOptionalInput(
+        map['passwordParam'],
+        pulumi.decodeString,
+      ),
+      streamName: pulumi.decodeOptionalInput(
+        map['streamName'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PluginInstanceAuthConfigOauth2ClientCredentialsConfigClientSecret {
+class const PluginInstanceAuthConfigOauth2ClientCredentialsConfigClientSecret({
   /// The resource name of the secret version in the format,
   /// format as: `projects/*/secrets/*/versions/*`.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [PluginInstanceAuthConfigOauth2ClientCredentialsConfigClientSecret].
-  /// [secretVersion] The resource name of the secret version in the format,
-  const PluginInstanceAuthConfigOauth2ClientCredentialsConfigClientSecret({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory PluginInstanceAuthConfigOauth2ClientCredentialsConfigClientSecret.fromMap(Map<String, dynamic> map) {
-    return PluginInstanceAuthConfigOauth2ClientCredentialsConfigClientSecret(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

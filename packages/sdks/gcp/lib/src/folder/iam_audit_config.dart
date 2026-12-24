@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iam_audit_config_args.dart';
 import 'iam_audit_config_audit_log_config.dart';
 import 'iam_audit_config_state.dart';
@@ -1912,10 +1913,13 @@ import 'iam_audit_config_state.dart';
 class IamAuditConfig extends pulumi.CustomResource {
   /// The configuration for logging of each type of permission.  This can be specified multiple times.  Structure is documented below.
   late final pulumi.Output<List<IamAuditConfigAuditLogConfig>> auditLogConfigs;
+
   /// (Computed) The etag of the folder's IAM policy.
   late final pulumi.Output<String> etag;
+
   /// The resource name of the folder the policy is attached to. Its format is folders/{folder_id}.
   late final pulumi.Output<String> folder;
+
   /// Service which will be enabled for audit logging.  The special value `allServices` covers all services.  Note that if there are gcp.folder.IamAuditConfig resources covering both `allServices` and a specific service then the union of the two AuditConfigs is used for that service: the `logTypes` specified in each `auditLogConfig` are enabled, and the `exemptedMembers` in each `auditLogConfig` are exempted.
   late final pulumi.Output<String> service;
 
@@ -1928,12 +1932,21 @@ class IamAuditConfig extends pulumi.CustomResource {
     IamAuditConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:folder/iamAuditConfig:IamAuditConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    auditLogConfigs = registerOutput<List<IamAuditConfigAuditLogConfig>>('auditLogConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IamAuditConfigAuditLogConfig>(guardedValue, (value) => IamAuditConfigAuditLogConfig.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:folder/iamAuditConfig:IamAuditConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    auditLogConfigs = registerOutput<List<IamAuditConfigAuditLogConfig>>(
+      'auditLogConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          IamAuditConfigAuditLogConfig.fromMap,
+        ),
+      ),
+    );
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     service = registerOutput<String>('service');
@@ -1958,12 +1971,21 @@ class IamAuditConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:folder/iamAuditConfig:IamAuditConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    auditLogConfigs = registerOutput<List<IamAuditConfigAuditLogConfig>>('auditLogConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IamAuditConfigAuditLogConfig>(guardedValue, (value) => IamAuditConfigAuditLogConfig.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:folder/iamAuditConfig:IamAuditConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    auditLogConfigs = registerOutput<List<IamAuditConfigAuditLogConfig>>(
+      'auditLogConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          IamAuditConfigAuditLogConfig.fromMap,
+        ),
+      ),
+    );
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     service = registerOutput<String>('service');
@@ -1978,7 +2000,16 @@ class IamAuditConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    auditLogConfigs = registerOutput<List<IamAuditConfigAuditLogConfig>>('auditLogConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IamAuditConfigAuditLogConfig>(guardedValue, (value) => IamAuditConfigAuditLogConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    auditLogConfigs = registerOutput<List<IamAuditConfigAuditLogConfig>>(
+      'auditLogConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          IamAuditConfigAuditLogConfig.fromMap,
+        ),
+      ),
+    );
     etag = registerOutput<String>('etag');
     folder = registerOutput<String>('folder');
     service = registerOutput<String>('service');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_namespace_args.dart';
 import 'channel_namespace_handler_configs.dart';
 import 'channel_namespace_publish_auth_mode.dart';
@@ -132,24 +133,35 @@ import 'channel_namespace_subscribe_auth_mode.dart';
 class ChannelNamespace extends pulumi.CustomResource {
   /// Event API ID.
   late final pulumi.Output<String> apiId;
+
   /// ARN of the channel namespace.
   late final pulumi.Output<String> channelNamespaceArn;
+
   /// Event handler functions that run custom business logic to process published events and subscribe requests.
   late final pulumi.Output<String?> codeHandlers;
+
   /// Configuration for the `onPublish` and `onSubscribe` handlers. See `handlerConfigs` below.
   late final pulumi.Output<ChannelNamespaceHandlerConfigs?> handlerConfigs;
+
   /// Name of the channel namespace.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Authorization modes to use for publishing messages on the channel namespace. This configuration overrides the default API authorization configuration. See `publishAuthMode` below.
-  late final pulumi.Output<List<ChannelNamespacePublishAuthMode>?> publishAuthModes;
+  late final pulumi.Output<List<ChannelNamespacePublishAuthMode>?>
+  publishAuthModes;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Authorization modes to use for subscribing to messages on the channel namespace. This configuration overrides the default API authorization configuration. See `subscribeAuthMode` below.
-  late final pulumi.Output<List<ChannelNamespaceSubscribeAuthMode>?> subscribeAuthModes;
+  late final pulumi.Output<List<ChannelNamespaceSubscribeAuthMode>?>
+  subscribeAuthModes;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -162,21 +174,58 @@ class ChannelNamespace extends pulumi.CustomResource {
     ChannelNamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appsync/channelNamespace:ChannelNamespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:appsync/channelNamespace:ChannelNamespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     apiId = registerOutput<String>('apiId');
     channelNamespaceArn = registerOutput<String>('channelNamespaceArn');
     codeHandlers = registerOutput<String?>('codeHandlers');
-    handlerConfigs = registerOutput<ChannelNamespaceHandlerConfigs?>('handlerConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelNamespaceHandlerConfigs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    handlerConfigs = registerOutput<ChannelNamespaceHandlerConfigs?>(
+      'handlerConfigs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelNamespaceHandlerConfigs.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    publishAuthModes = registerOutput<List<ChannelNamespacePublishAuthMode>?>('publishAuthModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelNamespacePublishAuthMode>(guardedValue, (value) => ChannelNamespacePublishAuthMode.fromMap((value as Map).cast<String, dynamic>())); });
+    publishAuthModes = registerOutput<List<ChannelNamespacePublishAuthMode>?>(
+      'publishAuthModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChannelNamespacePublishAuthMode.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    subscribeAuthModes = registerOutput<List<ChannelNamespaceSubscribeAuthMode>?>('subscribeAuthModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelNamespaceSubscribeAuthMode>(guardedValue, (value) => ChannelNamespaceSubscribeAuthMode.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subscribeAuthModes =
+        registerOutput<List<ChannelNamespaceSubscribeAuthMode>?>(
+          'subscribeAuthModes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ChannelNamespaceSubscribeAuthMode.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ChannelNamespace] resource's state with the given [name] and [id].
@@ -198,21 +247,58 @@ class ChannelNamespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appsync/channelNamespace:ChannelNamespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appsync/channelNamespace:ChannelNamespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiId = registerOutput<String>('apiId');
     channelNamespaceArn = registerOutput<String>('channelNamespaceArn');
     codeHandlers = registerOutput<String?>('codeHandlers');
-    handlerConfigs = registerOutput<ChannelNamespaceHandlerConfigs?>('handlerConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelNamespaceHandlerConfigs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    handlerConfigs = registerOutput<ChannelNamespaceHandlerConfigs?>(
+      'handlerConfigs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelNamespaceHandlerConfigs.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    publishAuthModes = registerOutput<List<ChannelNamespacePublishAuthMode>?>('publishAuthModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelNamespacePublishAuthMode>(guardedValue, (value) => ChannelNamespacePublishAuthMode.fromMap((value as Map).cast<String, dynamic>())); });
+    publishAuthModes = registerOutput<List<ChannelNamespacePublishAuthMode>?>(
+      'publishAuthModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChannelNamespacePublishAuthMode.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    subscribeAuthModes = registerOutput<List<ChannelNamespaceSubscribeAuthMode>?>('subscribeAuthModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelNamespaceSubscribeAuthMode>(guardedValue, (value) => ChannelNamespaceSubscribeAuthMode.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subscribeAuthModes =
+        registerOutput<List<ChannelNamespaceSubscribeAuthMode>?>(
+          'subscribeAuthModes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ChannelNamespaceSubscribeAuthMode.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ChannelNamespace] resource.
@@ -227,12 +313,49 @@ class ChannelNamespace extends pulumi.CustomResource {
     apiId = registerOutput<String>('apiId');
     channelNamespaceArn = registerOutput<String>('channelNamespaceArn');
     codeHandlers = registerOutput<String?>('codeHandlers');
-    handlerConfigs = registerOutput<ChannelNamespaceHandlerConfigs?>('handlerConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChannelNamespaceHandlerConfigs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    publishAuthModes = registerOutput<List<ChannelNamespacePublishAuthMode>?>('publishAuthModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelNamespacePublishAuthMode>(guardedValue, (value) => ChannelNamespacePublishAuthMode.fromMap((value as Map).cast<String, dynamic>())); });
+    handlerConfigs = registerOutput<ChannelNamespaceHandlerConfigs?>(
+      'handlerConfigs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChannelNamespaceHandlerConfigs.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    publishAuthModes = registerOutput<List<ChannelNamespacePublishAuthMode>?>(
+      'publishAuthModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChannelNamespacePublishAuthMode.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    subscribeAuthModes = registerOutput<List<ChannelNamespaceSubscribeAuthMode>?>('subscribeAuthModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelNamespaceSubscribeAuthMode>(guardedValue, (value) => ChannelNamespaceSubscribeAuthMode.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subscribeAuthModes =
+        registerOutput<List<ChannelNamespaceSubscribeAuthMode>?>(
+          'subscribeAuthModes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ChannelNamespaceSubscribeAuthMode.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workflow_args.dart';
 import 'workflow_state.dart';
 
@@ -339,29 +340,41 @@ import 'workflow_state.dart';
 class Workflow extends pulumi.CustomResource {
   /// ARN of the workflow.
   late final pulumi.Output<String> arn;
+
   /// Change description of the workflow.
   late final pulumi.Output<String?> changeDescription;
+
   /// Inline YAML string with data of the workflow. Exactly one of `data` and `uri` can be specified.
   late final pulumi.Output<String> data;
+
   /// Date the workflow was created.
   late final pulumi.Output<String> dateCreated;
+
   /// Description of the workflow.
   late final pulumi.Output<String?> description;
+
   /// ARN of the KMS Key used to encrypt the workflow.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Name of the workflow.
   late final pulumi.Output<String> name;
+
   /// Owner of the workflow.
   late final pulumi.Output<String> owner;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags for the workflow. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of the workflow. Valid values: `BUILD`, `TEST`.
   late final pulumi.Output<String> type;
+
   /// S3 URI with data of the workflow. Exactly one of `data` and `uri` can be specified.
   late final pulumi.Output<String?> uri;
+
   /// Version of the workflow.
   ///
   /// The following arguments are optional:
@@ -376,11 +389,11 @@ class Workflow extends pulumi.CustomResource {
     WorkflowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:imagebuilder/workflow:Workflow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:imagebuilder/workflow:Workflow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     changeDescription = registerOutput<String?>('changeDescription');
     data = registerOutput<String>('data');
@@ -390,8 +403,20 @@ class Workflow extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uri = registerOutput<String?>('uri');
     version = registerOutput<String>('version');
@@ -416,11 +441,11 @@ class Workflow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:imagebuilder/workflow:Workflow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:imagebuilder/workflow:Workflow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     changeDescription = registerOutput<String?>('changeDescription');
     data = registerOutput<String>('data');
@@ -430,8 +455,20 @@ class Workflow extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uri = registerOutput<String?>('uri');
     version = registerOutput<String>('version');
@@ -452,11 +489,23 @@ class Workflow extends pulumi.CustomResource {
     dateCreated = registerOutput<String>('dateCreated');
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uri = registerOutput<String?>('uri');
     version = registerOutput<String>('version');

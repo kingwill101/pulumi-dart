@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EfsLocationEc2Config {
+class const EfsLocationEc2Config({
   /// List of ARNs of the EC2 Security Groups that are associated with the EFS Mount Target.
-  final pulumi.Input<List<String>> securityGroupArns;
+  required final pulumi.Input<List<String>> securityGroupArns,
+
   /// ARN of the EC2 Subnet that is associated with the EFS Mount Target.
-  final pulumi.Input<String> subnetArn;
-
-  /// Creates a new [EfsLocationEc2Config].
-  /// [securityGroupArns] List of ARNs of the EC2 Security Groups that are associated with the EFS Mount Target.
-  /// [subnetArn] ARN of the EC2 Subnet that is associated with the EFS Mount Target.
-  const EfsLocationEc2Config({
-    required this.securityGroupArns,
-    required this.subnetArn,
-  });
-
+  required final pulumi.Input<String> subnetArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupArns': securityGroupArns,
@@ -23,10 +16,13 @@ class EfsLocationEc2Config {
     };
   }
 
-  factory EfsLocationEc2Config.fromMap(Map<String, dynamic> map) {
-    return EfsLocationEc2Config(
-      securityGroupArns: pulumi.Input.fromValue((map['securityGroupArns'] as List).cast<String>()),
-      subnetArn: pulumi.Input.fromValue(map['subnetArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupArns: pulumi.decodeInput(
+        map['securityGroupArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetArn: pulumi.decodeInput(map['subnetArn'], pulumi.decodeString),
     );
   }
 }

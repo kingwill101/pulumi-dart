@@ -1,90 +1,68 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_mapping_properties_response.dart';
 
 /// Result data returned by getConnectorMapping.
-class GetConnectorMappingResult {
+class const GetConnectorMappingResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The connector mapping name
-  final String? connectorMappingName;
+  final String? connectorMappingName,
+
   /// The connector name.
-  final String? connectorName;
+  final String? connectorName,
+
   /// Type of connector.
-  final String? connectorType;
+  final String? connectorType,
+
   /// The created time.
-  final String? created;
+  final String? created,
+
   /// The DataFormat ID.
-  final String? dataFormatId;
+  final String? dataFormatId,
+
   /// The description of the connector mapping.
-  final String? description;
+  final String? description,
+
   /// Display name for the connector mapping.
-  final String? displayName;
+  final String? displayName,
+
   /// Defines which entity type the file should map to.
-  final String? entityType;
+  final String? entityType,
+
   /// The mapping entity name.
-  final String? entityTypeName;
+  final String? entityTypeName,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The last modified time.
-  final String? lastModified;
+  final String? lastModified,
+
   /// The properties of the mapping.
-  final ConnectorMappingPropertiesResponse? mappingProperties;
+  final ConnectorMappingPropertiesResponse? mappingProperties,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The next run time based on customer's settings.
-  final String? nextRunTime;
+  final String? nextRunTime,
+
   /// The RunId.
-  final String? runId;
+  final String? runId,
+
   /// State of connector mapping.
-  final String? state;
+  final String? state,
+
   /// The hub name.
-  final String? tenantId;
+  final String? tenantId,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetConnectorMappingResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [connectorMappingName] The connector mapping name
-  /// [connectorName] The connector name.
-  /// [connectorType] Type of connector.
-  /// [created] The created time.
-  /// [dataFormatId] The DataFormat ID.
-  /// [description] The description of the connector mapping.
-  /// [displayName] Display name for the connector mapping.
-  /// [entityType] Defines which entity type the file should map to.
-  /// [entityTypeName] The mapping entity name.
-  /// [id] Resource ID.
-  /// [lastModified] The last modified time.
-  /// [mappingProperties] The properties of the mapping.
-  /// [name] Resource name.
-  /// [nextRunTime] The next run time based on customer's settings.
-  /// [runId] The RunId.
-  /// [state] State of connector mapping.
-  /// [tenantId] The hub name.
-  /// [type] Resource type.
-  const GetConnectorMappingResult({
-    this.azureApiVersion,
-    this.connectorMappingName,
-    this.connectorName,
-    this.connectorType,
-    this.created,
-    this.dataFormatId,
-    this.description,
-    this.displayName,
-    this.entityType,
-    this.entityTypeName,
-    this.id,
-    this.lastModified,
-    this.mappingProperties,
-    this.name,
-    this.nextRunTime,
-    this.runId,
-    this.state,
-    this.tenantId,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -109,27 +87,60 @@ class GetConnectorMappingResult {
     };
   }
 
-  factory GetConnectorMappingResult.fromMap(Map<String, dynamic> map) {
-    return GetConnectorMappingResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectorMappingName: (() { final guardedValue = map['connectorMappingName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectorName: (() { final guardedValue = map['connectorName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectorType: (() { final guardedValue = map['connectorType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataFormatId: (() { final guardedValue = map['dataFormatId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      entityType: (() { final guardedValue = map['entityType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      entityTypeName: (() { final guardedValue = map['entityTypeName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mappingProperties: (() { final guardedValue = map['mappingProperties']; if (guardedValue == null) return null; return ConnectorMappingPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nextRunTime: (() { final guardedValue = map['nextRunTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      runId: (() { final guardedValue = map['runId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connectorMappingName: pulumi.decodeOptional(
+        map['connectorMappingName'],
+        pulumi.decodeString,
+      ),
+      connectorName: pulumi.decodeOptional(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      connectorType: pulumi.decodeOptional(
+        map['connectorType'],
+        pulumi.decodeString,
+      ),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      dataFormatId: pulumi.decodeOptional(
+        map['dataFormatId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      entityType: pulumi.decodeOptional(map['entityType'], pulumi.decodeString),
+      entityTypeName: pulumi.decodeOptional(
+        map['entityTypeName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lastModified: pulumi.decodeOptional(
+        map['lastModified'],
+        pulumi.decodeString,
+      ),
+      mappingProperties: pulumi.decodeNullableObject(
+        map['mappingProperties'],
+        ConnectorMappingPropertiesResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      nextRunTime: pulumi.decodeOptional(
+        map['nextRunTime'],
+        pulumi.decodeString,
+      ),
+      runId: pulumi.decodeOptional(map['runId'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getIdentityAwareProxyClient.
-class GetIdentityAwareProxyClientResult {
+class const GetIdentityAwareProxyClientResult({
   /// Human-friendly name given to the OAuth client.
-  final String? displayName;
+  final String? displayName,
+
   /// Unique identifier of the OAuth client.
-  final String? name;
+  final String? name,
+
   /// Client secret of the OAuth client.
-  final String? secret;
-
-  /// Creates a new [GetIdentityAwareProxyClientResult].
-  /// [displayName] Human-friendly name given to the OAuth client.
-  /// [name] Unique identifier of the OAuth client.
-  /// [secret] Client secret of the OAuth client.
-  const GetIdentityAwareProxyClientResult({
-    this.displayName,
-    this.name,
-    this.secret,
-  });
-
+  final String? secret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -28,11 +21,14 @@ class GetIdentityAwareProxyClientResult {
     };
   }
 
-  factory GetIdentityAwareProxyClientResult.fromMap(Map<String, dynamic> map) {
-    return GetIdentityAwareProxyClientResult(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secret: (() { final guardedValue = map['secret']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      secret: pulumi.decodeOptional(map['secret'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkForwardPf {
+class const NetworkForwardPf({
   /// Specifies the device to be used for per-packet forwarding service.
-  final pulumi.Input<String> dev;
-
-  /// Creates a new [NetworkForwardPf].
-  /// [dev] Specifies the device to be used for per-packet forwarding service.
-  const NetworkForwardPf({
-    required this.dev,
-  });
-
+  required final pulumi.Input<String> dev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': dev,
-    };
+    return <String, dynamic>{'dev': dev};
   }
 
-  factory NetworkForwardPf.fromMap(Map<String, dynamic> map) {
-    return NetworkForwardPf(
-      dev: pulumi.Input.fromValue(map['dev'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dev: pulumi.decodeInput(map['dev'], pulumi.decodeString));
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigMonitoringRequestLogging {
+class const ConfigMonitoringRequestLogging({
   /// Whether logging is enabled for this project or not.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ConfigMonitoringRequestLogging].
-  /// [enabled] Whether logging is enabled for this project or not.
-  const ConfigMonitoringRequestLogging({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ConfigMonitoringRequestLogging.fromMap(Map<String, dynamic> map) {
-    return ConfigMonitoringRequestLogging(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_agent_anomaly_detection_scope_args.dart';
 import 'ai_agent_anomaly_detection_scope_encryption_spec.dart';
 import 'ai_agent_anomaly_detection_scope_state.dart';
@@ -302,12 +303,14 @@ class AiAgentAnomalyDetectionScope extends pulumi.CustomResource {
   /// final component of the scope's resource name. This value should be 1-63
   /// characters and valid characters are /[a-z][0-9]-/.
   late final pulumi.Output<String> agentAnomalyDetectionScopeId;
+
   /// When true, newly discovered agents that share log and observability
   /// buckets with this scope are automatically enrolled as ACTIVE monitored
   /// agents, up to the project's monitored agent quota. When false, newly
   /// discovered agents are added as DISABLED monitored agents and must be
   /// enabled explicitly.
   late final pulumi.Output<bool?> autoEnroll;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -315,29 +318,38 @@ class AiAgentAnomalyDetectionScope extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User provided display name of the AgentAnomalyDetectionScope.
   late final pulumi.Output<String?> displayName;
+
   /// Customer-managed encryption key spec for the scope. If set, this scope
   /// and all sub-resources are secured by this key. The key must be a Cloud
   /// KMS key co-located with the scope location (for example, `us` for a `us`
   /// scope, `europe` for an `eu` scope, or matching single region).
   /// Structure is documented below.
-  late final pulumi.Output<AiAgentAnomalyDetectionScopeEncryptionSpec?> encryptionSpec;
+  late final pulumi.Output<AiAgentAnomalyDetectionScopeEncryptionSpec?>
+  encryptionSpec;
+
   /// Customer owned Cloud Logging bucket resource names attached to this scope.
   /// Format: projects/{{project}}/locations/{{location}}/buckets/{{bucket}}.
   late final pulumi.Output<List<String>> logBuckets;
+
   /// The resource name of the AgentAnomalyDetectionScope, in the format
   /// projects/{{project}}/locations/{{location}}/agentAnomalyDetectionScopes/{{agent_anomaly_detection_scope}}
   late final pulumi.Output<String> name;
+
   /// Customer owned Cloud Observability bucket resource names attached to this
   /// scope.
   /// Format: projects/{{project}}/locations/{{location}}/buckets/{{bucket}}/datasets/{{dataset}}.
   late final pulumi.Output<List<String>> observabilityBuckets;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the AgentAnomalyDetectionScope, e.g. us-central1.
   late final pulumi.Output<String> region;
+
   /// The lifecycle state of the scope.
   late final pulumi.Output<String> state;
 
@@ -350,19 +362,40 @@ class AiAgentAnomalyDetectionScope extends pulumi.CustomResource {
     AiAgentAnomalyDetectionScopeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiAgentAnomalyDetectionScope:AiAgentAnomalyDetectionScope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    agentAnomalyDetectionScopeId = registerOutput<String>('agentAnomalyDetectionScopeId');
+         'gcp:vertex/aiAgentAnomalyDetectionScope:AiAgentAnomalyDetectionScope',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    agentAnomalyDetectionScopeId = registerOutput<String>(
+      'agentAnomalyDetectionScopeId',
+    );
     autoEnroll = registerOutput<bool?>('autoEnroll');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    encryptionSpec = registerOutput<AiAgentAnomalyDetectionScopeEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiAgentAnomalyDetectionScopeEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logBuckets = registerOutput<List<String>>('logBuckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    encryptionSpec =
+        registerOutput<AiAgentAnomalyDetectionScopeEncryptionSpec?>(
+          'encryptionSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiAgentAnomalyDetectionScopeEncryptionSpec.fromMap,
+          ),
+        );
+    logBuckets = registerOutput<List<String>>(
+      'logBuckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    observabilityBuckets = registerOutput<List<String>>('observabilityBuckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    observabilityBuckets = registerOutput<List<String>>(
+      'observabilityBuckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
@@ -387,19 +420,40 @@ class AiAgentAnomalyDetectionScope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiAgentAnomalyDetectionScope:AiAgentAnomalyDetectionScope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentAnomalyDetectionScopeId = registerOutput<String>('agentAnomalyDetectionScopeId');
+         'gcp:vertex/aiAgentAnomalyDetectionScope:AiAgentAnomalyDetectionScope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentAnomalyDetectionScopeId = registerOutput<String>(
+      'agentAnomalyDetectionScopeId',
+    );
     autoEnroll = registerOutput<bool?>('autoEnroll');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    encryptionSpec = registerOutput<AiAgentAnomalyDetectionScopeEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiAgentAnomalyDetectionScopeEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logBuckets = registerOutput<List<String>>('logBuckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    encryptionSpec =
+        registerOutput<AiAgentAnomalyDetectionScopeEncryptionSpec?>(
+          'encryptionSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiAgentAnomalyDetectionScopeEncryptionSpec.fromMap,
+          ),
+        );
+    logBuckets = registerOutput<List<String>>(
+      'logBuckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    observabilityBuckets = registerOutput<List<String>>('observabilityBuckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    observabilityBuckets = registerOutput<List<String>>(
+      'observabilityBuckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
@@ -414,14 +468,35 @@ class AiAgentAnomalyDetectionScope extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    agentAnomalyDetectionScopeId = registerOutput<String>('agentAnomalyDetectionScopeId');
+    agentAnomalyDetectionScopeId = registerOutput<String>(
+      'agentAnomalyDetectionScopeId',
+    );
     autoEnroll = registerOutput<bool?>('autoEnroll');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    encryptionSpec = registerOutput<AiAgentAnomalyDetectionScopeEncryptionSpec?>('encryptionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiAgentAnomalyDetectionScopeEncryptionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logBuckets = registerOutput<List<String>>('logBuckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    observabilityBuckets = registerOutput<List<String>>('observabilityBuckets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    encryptionSpec =
+        registerOutput<AiAgentAnomalyDetectionScopeEncryptionSpec?>(
+          'encryptionSpec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiAgentAnomalyDetectionScopeEncryptionSpec.fromMap,
+          ),
+        );
+    logBuckets = registerOutput<List<String>>(
+      'logBuckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    observabilityBuckets = registerOutput<List<String>>(
+      'observabilityBuckets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRange {
+class const RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRange({
   /// (Optional)
-  final pulumi.Input<String?>? ipCidrRange;
+  final pulumi.Input<String?>? ipCidrRange,
+
   /// (Optional)
-  final pulumi.Input<String?>? subnetworkRangeName;
-
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRange].
-  /// [ipCidrRange] (Optional)
-  /// [subnetworkRangeName] (Optional)
-  const RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRange({
-    this.ipCidrRange,
-    this.subnetworkRangeName,
-  });
-
+  final pulumi.Input<String?>? subnetworkRangeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipCidrRange': ?ipCidrRange,
@@ -23,10 +16,16 @@ class RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRang
     };
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRange.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesNetworkInterfaceAliasIpRange(
-      ipCidrRange: (() { final guardedValue = map['ipCidrRange']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetworkRangeName: (() { final guardedValue = map['subnetworkRangeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipCidrRange: pulumi.decodeOptionalInput(
+        map['ipCidrRange'],
+        pulumi.decodeString,
+      ),
+      subnetworkRangeName: pulumi.decodeOptionalInput(
+        map['subnetworkRangeName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

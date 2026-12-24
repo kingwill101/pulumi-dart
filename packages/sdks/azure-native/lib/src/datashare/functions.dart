@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_adlsgen1_file_data_set_args.dart';
@@ -96,11 +97,13 @@ pulumi.Output<GetADLSGen1FileDataSetResult> getADLSGen1FileDataSetOutput(
   GetADLSGen1FileDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen1FileDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen1FileDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen1FileDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen1FileDataSetResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -125,11 +128,13 @@ pulumi.Output<GetADLSGen1FolderDataSetResult> getADLSGen1FolderDataSetOutput(
   GetADLSGen1FolderDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen1FolderDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen1FolderDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen1FolderDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen1FolderDataSetResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -154,11 +159,13 @@ pulumi.Output<GetADLSGen2FileDataSetResult> getADLSGen2FileDataSetOutput(
   GetADLSGen2FileDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen2FileDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen2FileDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen2FileDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen2FileDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -179,15 +186,18 @@ Future<GetADLSGen2FileDataSetMappingResult> getADLSGen2FileDataSetMapping(
   return GetADLSGen2FileDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetADLSGen2FileDataSetMappingResult> getADLSGen2FileDataSetMappingOutput(
+pulumi.Output<GetADLSGen2FileDataSetMappingResult>
+getADLSGen2FileDataSetMappingOutput(
   GetADLSGen2FileDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen2FileDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen2FileDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen2FileDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen2FileDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -208,15 +218,18 @@ Future<GetADLSGen2FileSystemDataSetResult> getADLSGen2FileSystemDataSet(
   return GetADLSGen2FileSystemDataSetResult.fromMap(result);
 }
 
-pulumi.Output<GetADLSGen2FileSystemDataSetResult> getADLSGen2FileSystemDataSetOutput(
+pulumi.Output<GetADLSGen2FileSystemDataSetResult>
+getADLSGen2FileSystemDataSetOutput(
   GetADLSGen2FileSystemDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen2FileSystemDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen2FileSystemDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen2FileSystemDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen2FileSystemDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -224,7 +237,8 @@ pulumi.Output<GetADLSGen2FileSystemDataSetResult> getADLSGen2FileSystemDataSetOu
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_get_adlsgen2_file_system_data_set_mapping_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetADLSGen2FileSystemDataSetMappingResult> getADLSGen2FileSystemDataSetMapping(
+Future<GetADLSGen2FileSystemDataSetMappingResult>
+getADLSGen2FileSystemDataSetMapping(
   GetADLSGen2FileSystemDataSetMappingArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -237,15 +251,18 @@ Future<GetADLSGen2FileSystemDataSetMappingResult> getADLSGen2FileSystemDataSetMa
   return GetADLSGen2FileSystemDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetADLSGen2FileSystemDataSetMappingResult> getADLSGen2FileSystemDataSetMappingOutput(
+pulumi.Output<GetADLSGen2FileSystemDataSetMappingResult>
+getADLSGen2FileSystemDataSetMappingOutput(
   GetADLSGen2FileSystemDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen2FileSystemDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen2FileSystemDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen2FileSystemDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen2FileSystemDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -270,11 +287,13 @@ pulumi.Output<GetADLSGen2FolderDataSetResult> getADLSGen2FolderDataSetOutput(
   GetADLSGen2FolderDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen2FolderDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen2FolderDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen2FolderDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen2FolderDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -295,15 +314,18 @@ Future<GetADLSGen2FolderDataSetMappingResult> getADLSGen2FolderDataSetMapping(
   return GetADLSGen2FolderDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetADLSGen2FolderDataSetMappingResult> getADLSGen2FolderDataSetMappingOutput(
+pulumi.Output<GetADLSGen2FolderDataSetMappingResult>
+getADLSGen2FolderDataSetMappingOutput(
   GetADLSGen2FolderDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getADLSGen2FolderDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetADLSGen2FolderDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getADLSGen2FolderDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetADLSGen2FolderDataSetMappingResult.fromMap);
 }
 
 /// Get an account
@@ -328,11 +350,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -357,11 +381,13 @@ pulumi.Output<GetBlobContainerDataSetResult> getBlobContainerDataSetOutput(
   GetBlobContainerDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getBlobContainerDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobContainerDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getBlobContainerDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobContainerDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -382,15 +408,18 @@ Future<GetBlobContainerDataSetMappingResult> getBlobContainerDataSetMapping(
   return GetBlobContainerDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetBlobContainerDataSetMappingResult> getBlobContainerDataSetMappingOutput(
+pulumi.Output<GetBlobContainerDataSetMappingResult>
+getBlobContainerDataSetMappingOutput(
   GetBlobContainerDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getBlobContainerDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobContainerDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getBlobContainerDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobContainerDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -415,11 +444,13 @@ pulumi.Output<GetBlobDataSetResult> getBlobDataSetOutput(
   GetBlobDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getBlobDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getBlobDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -444,11 +475,13 @@ pulumi.Output<GetBlobDataSetMappingResult> getBlobDataSetMappingOutput(
   GetBlobDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getBlobDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getBlobDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -473,11 +506,13 @@ pulumi.Output<GetBlobFolderDataSetResult> getBlobFolderDataSetOutput(
   GetBlobFolderDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getBlobFolderDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobFolderDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getBlobFolderDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobFolderDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -498,15 +533,18 @@ Future<GetBlobFolderDataSetMappingResult> getBlobFolderDataSetMapping(
   return GetBlobFolderDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetBlobFolderDataSetMappingResult> getBlobFolderDataSetMappingOutput(
+pulumi.Output<GetBlobFolderDataSetMappingResult>
+getBlobFolderDataSetMappingOutput(
   GetBlobFolderDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getBlobFolderDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobFolderDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getBlobFolderDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobFolderDataSetMappingResult.fromMap);
 }
 
 /// Get an invitation in a share
@@ -531,11 +569,13 @@ pulumi.Output<GetInvitationResult> getInvitationOutput(
   GetInvitationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getInvitation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInvitationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getInvitation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInvitationResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -560,11 +600,13 @@ pulumi.Output<GetKustoClusterDataSetResult> getKustoClusterDataSetOutput(
   GetKustoClusterDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getKustoClusterDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKustoClusterDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getKustoClusterDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKustoClusterDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -585,15 +627,18 @@ Future<GetKustoClusterDataSetMappingResult> getKustoClusterDataSetMapping(
   return GetKustoClusterDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetKustoClusterDataSetMappingResult> getKustoClusterDataSetMappingOutput(
+pulumi.Output<GetKustoClusterDataSetMappingResult>
+getKustoClusterDataSetMappingOutput(
   GetKustoClusterDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getKustoClusterDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKustoClusterDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getKustoClusterDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKustoClusterDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -618,11 +663,13 @@ pulumi.Output<GetKustoDatabaseDataSetResult> getKustoDatabaseDataSetOutput(
   GetKustoDatabaseDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getKustoDatabaseDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKustoDatabaseDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getKustoDatabaseDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKustoDatabaseDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -643,15 +690,18 @@ Future<GetKustoDatabaseDataSetMappingResult> getKustoDatabaseDataSetMapping(
   return GetKustoDatabaseDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetKustoDatabaseDataSetMappingResult> getKustoDatabaseDataSetMappingOutput(
+pulumi.Output<GetKustoDatabaseDataSetMappingResult>
+getKustoDatabaseDataSetMappingOutput(
   GetKustoDatabaseDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getKustoDatabaseDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKustoDatabaseDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getKustoDatabaseDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKustoDatabaseDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -676,11 +726,13 @@ pulumi.Output<GetKustoTableDataSetResult> getKustoTableDataSetOutput(
   GetKustoTableDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getKustoTableDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKustoTableDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getKustoTableDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKustoTableDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -701,15 +753,18 @@ Future<GetKustoTableDataSetMappingResult> getKustoTableDataSetMapping(
   return GetKustoTableDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetKustoTableDataSetMappingResult> getKustoTableDataSetMappingOutput(
+pulumi.Output<GetKustoTableDataSetMappingResult>
+getKustoTableDataSetMappingOutput(
   GetKustoTableDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getKustoTableDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKustoTableDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getKustoTableDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKustoTableDataSetMappingResult.fromMap);
 }
 
 /// Get a synchronizationSetting in a share
@@ -717,7 +772,8 @@ pulumi.Output<GetKustoTableDataSetMappingResult> getKustoTableDataSetMappingOutp
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_get_scheduled_synchronization_setting_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetScheduledSynchronizationSettingResult> getScheduledSynchronizationSetting(
+Future<GetScheduledSynchronizationSettingResult>
+getScheduledSynchronizationSetting(
   GetScheduledSynchronizationSettingArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -730,15 +786,18 @@ Future<GetScheduledSynchronizationSettingResult> getScheduledSynchronizationSett
   return GetScheduledSynchronizationSettingResult.fromMap(result);
 }
 
-pulumi.Output<GetScheduledSynchronizationSettingResult> getScheduledSynchronizationSettingOutput(
+pulumi.Output<GetScheduledSynchronizationSettingResult>
+getScheduledSynchronizationSettingOutput(
   GetScheduledSynchronizationSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getScheduledSynchronizationSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledSynchronizationSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getScheduledSynchronizationSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledSynchronizationSettingResult.fromMap);
 }
 
 /// Get a Trigger in a shareSubscription
@@ -763,11 +822,13 @@ pulumi.Output<GetScheduledTriggerResult> getScheduledTriggerOutput(
   GetScheduledTriggerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getScheduledTrigger',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScheduledTriggerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getScheduledTrigger',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScheduledTriggerResult.fromMap);
 }
 
 /// Get a share
@@ -792,11 +853,13 @@ pulumi.Output<GetShareResult> getShareOutput(
   GetShareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getShare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getShare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareResult.fromMap);
 }
 
 /// Get a shareSubscription in an account
@@ -821,11 +884,13 @@ pulumi.Output<GetShareSubscriptionResult> getShareSubscriptionOutput(
   GetShareSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getShareSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getShareSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareSubscriptionResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -850,11 +915,13 @@ pulumi.Output<GetSqlDBTableDataSetResult> getSqlDBTableDataSetOutput(
   GetSqlDBTableDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getSqlDBTableDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlDBTableDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getSqlDBTableDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlDBTableDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -875,15 +942,18 @@ Future<GetSqlDBTableDataSetMappingResult> getSqlDBTableDataSetMapping(
   return GetSqlDBTableDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlDBTableDataSetMappingResult> getSqlDBTableDataSetMappingOutput(
+pulumi.Output<GetSqlDBTableDataSetMappingResult>
+getSqlDBTableDataSetMappingOutput(
   GetSqlDBTableDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getSqlDBTableDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlDBTableDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getSqlDBTableDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlDBTableDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -908,11 +978,13 @@ pulumi.Output<GetSqlDWTableDataSetResult> getSqlDWTableDataSetOutput(
   GetSqlDWTableDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getSqlDWTableDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlDWTableDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getSqlDWTableDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlDWTableDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -933,15 +1005,18 @@ Future<GetSqlDWTableDataSetMappingResult> getSqlDWTableDataSetMapping(
   return GetSqlDWTableDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlDWTableDataSetMappingResult> getSqlDWTableDataSetMappingOutput(
+pulumi.Output<GetSqlDWTableDataSetMappingResult>
+getSqlDWTableDataSetMappingOutput(
   GetSqlDWTableDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getSqlDWTableDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlDWTableDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getSqlDWTableDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlDWTableDataSetMappingResult.fromMap);
 }
 
 /// Get a DataSet in a share
@@ -949,7 +1024,8 @@ pulumi.Output<GetSqlDWTableDataSetMappingResult> getSqlDWTableDataSetMappingOutp
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_get_synapse_workspace_sql_pool_table_data_set_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSynapseWorkspaceSqlPoolTableDataSetResult> getSynapseWorkspaceSqlPoolTableDataSet(
+Future<GetSynapseWorkspaceSqlPoolTableDataSetResult>
+getSynapseWorkspaceSqlPoolTableDataSet(
   GetSynapseWorkspaceSqlPoolTableDataSetArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -962,15 +1038,18 @@ Future<GetSynapseWorkspaceSqlPoolTableDataSetResult> getSynapseWorkspaceSqlPoolT
   return GetSynapseWorkspaceSqlPoolTableDataSetResult.fromMap(result);
 }
 
-pulumi.Output<GetSynapseWorkspaceSqlPoolTableDataSetResult> getSynapseWorkspaceSqlPoolTableDataSetOutput(
+pulumi.Output<GetSynapseWorkspaceSqlPoolTableDataSetResult>
+getSynapseWorkspaceSqlPoolTableDataSetOutput(
   GetSynapseWorkspaceSqlPoolTableDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getSynapseWorkspaceSqlPoolTableDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSynapseWorkspaceSqlPoolTableDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getSynapseWorkspaceSqlPoolTableDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSynapseWorkspaceSqlPoolTableDataSetResult.fromMap);
 }
 
 /// Get a DataSetMapping in a shareSubscription
@@ -978,7 +1057,8 @@ pulumi.Output<GetSynapseWorkspaceSqlPoolTableDataSetResult> getSynapseWorkspaceS
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_get_synapse_workspace_sql_pool_table_data_set_mapping_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSynapseWorkspaceSqlPoolTableDataSetMappingResult> getSynapseWorkspaceSqlPoolTableDataSetMapping(
+Future<GetSynapseWorkspaceSqlPoolTableDataSetMappingResult>
+getSynapseWorkspaceSqlPoolTableDataSetMapping(
   GetSynapseWorkspaceSqlPoolTableDataSetMappingArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -991,15 +1071,18 @@ Future<GetSynapseWorkspaceSqlPoolTableDataSetMappingResult> getSynapseWorkspaceS
   return GetSynapseWorkspaceSqlPoolTableDataSetMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetSynapseWorkspaceSqlPoolTableDataSetMappingResult> getSynapseWorkspaceSqlPoolTableDataSetMappingOutput(
+pulumi.Output<GetSynapseWorkspaceSqlPoolTableDataSetMappingResult>
+getSynapseWorkspaceSqlPoolTableDataSetMappingOutput(
   GetSynapseWorkspaceSqlPoolTableDataSetMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:getSynapseWorkspaceSqlPoolTableDataSetMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSynapseWorkspaceSqlPoolTableDataSetMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:getSynapseWorkspaceSqlPoolTableDataSetMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSynapseWorkspaceSqlPoolTableDataSetMappingResult.fromMap);
 }
 
 /// Get synchronization settings set on a share
@@ -1007,7 +1090,8 @@ pulumi.Output<GetSynapseWorkspaceSqlPoolTableDataSetMappingResult> getSynapseWor
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_list_share_subscription_source_share_synchronization_settings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListShareSubscriptionSourceShareSynchronizationSettingsResult> listShareSubscriptionSourceShareSynchronizationSettings(
+Future<ListShareSubscriptionSourceShareSynchronizationSettingsResult>
+listShareSubscriptionSourceShareSynchronizationSettings(
   ListShareSubscriptionSourceShareSynchronizationSettingsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1017,18 +1101,25 @@ Future<ListShareSubscriptionSourceShareSynchronizationSettingsResult> listShareS
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListShareSubscriptionSourceShareSynchronizationSettingsResult.fromMap(result);
+  return ListShareSubscriptionSourceShareSynchronizationSettingsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListShareSubscriptionSourceShareSynchronizationSettingsResult> listShareSubscriptionSourceShareSynchronizationSettingsOutput(
+pulumi.Output<ListShareSubscriptionSourceShareSynchronizationSettingsResult>
+listShareSubscriptionSourceShareSynchronizationSettingsOutput(
   ListShareSubscriptionSourceShareSynchronizationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:listShareSubscriptionSourceShareSynchronizationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListShareSubscriptionSourceShareSynchronizationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:listShareSubscriptionSourceShareSynchronizationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        ListShareSubscriptionSourceShareSynchronizationSettingsResult.fromMap,
+      );
 }
 
 /// List synchronization details
@@ -1036,7 +1127,8 @@ pulumi.Output<ListShareSubscriptionSourceShareSynchronizationSettingsResult> lis
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_list_share_subscription_synchronization_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListShareSubscriptionSynchronizationDetailsResult> listShareSubscriptionSynchronizationDetails(
+Future<ListShareSubscriptionSynchronizationDetailsResult>
+listShareSubscriptionSynchronizationDetails(
   ListShareSubscriptionSynchronizationDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1049,15 +1141,18 @@ Future<ListShareSubscriptionSynchronizationDetailsResult> listShareSubscriptionS
   return ListShareSubscriptionSynchronizationDetailsResult.fromMap(result);
 }
 
-pulumi.Output<ListShareSubscriptionSynchronizationDetailsResult> listShareSubscriptionSynchronizationDetailsOutput(
+pulumi.Output<ListShareSubscriptionSynchronizationDetailsResult>
+listShareSubscriptionSynchronizationDetailsOutput(
   ListShareSubscriptionSynchronizationDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:listShareSubscriptionSynchronizationDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListShareSubscriptionSynchronizationDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:listShareSubscriptionSynchronizationDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListShareSubscriptionSynchronizationDetailsResult.fromMap);
 }
 
 /// List synchronizations of a share subscription
@@ -1065,7 +1160,8 @@ pulumi.Output<ListShareSubscriptionSynchronizationDetailsResult> listShareSubscr
 /// Uses Azure REST API version 2021-08-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datashare_list_share_subscription_synchronizations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListShareSubscriptionSynchronizationsResult> listShareSubscriptionSynchronizations(
+Future<ListShareSubscriptionSynchronizationsResult>
+listShareSubscriptionSynchronizations(
   ListShareSubscriptionSynchronizationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1078,15 +1174,18 @@ Future<ListShareSubscriptionSynchronizationsResult> listShareSubscriptionSynchro
   return ListShareSubscriptionSynchronizationsResult.fromMap(result);
 }
 
-pulumi.Output<ListShareSubscriptionSynchronizationsResult> listShareSubscriptionSynchronizationsOutput(
+pulumi.Output<ListShareSubscriptionSynchronizationsResult>
+listShareSubscriptionSynchronizationsOutput(
   ListShareSubscriptionSynchronizationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:listShareSubscriptionSynchronizations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListShareSubscriptionSynchronizationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:listShareSubscriptionSynchronizations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListShareSubscriptionSynchronizationsResult.fromMap);
 }
 
 /// List synchronization details
@@ -1107,15 +1206,18 @@ Future<ListShareSynchronizationDetailsResult> listShareSynchronizationDetails(
   return ListShareSynchronizationDetailsResult.fromMap(result);
 }
 
-pulumi.Output<ListShareSynchronizationDetailsResult> listShareSynchronizationDetailsOutput(
+pulumi.Output<ListShareSynchronizationDetailsResult>
+listShareSynchronizationDetailsOutput(
   ListShareSynchronizationDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:listShareSynchronizationDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListShareSynchronizationDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:listShareSynchronizationDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListShareSynchronizationDetailsResult.fromMap);
 }
 
 /// List synchronizations of a share
@@ -1140,9 +1242,11 @@ pulumi.Output<ListShareSynchronizationsResult> listShareSynchronizationsOutput(
   ListShareSynchronizationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datashare:listShareSynchronizations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListShareSynchronizationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datashare:listShareSynchronizations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListShareSynchronizationsResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_network_endpoint_group_app_engine.dart';
 import 'region_network_endpoint_group_args.dart';
 import 'region_network_endpoint_group_cloud_function.dart';
@@ -2653,14 +2654,18 @@ class RegionNetworkEndpointGroup extends pulumi.CustomResource {
   /// Only one of cloud_run, app_engine, cloudFunction or serverlessDeployment may be set.
   /// Structure is documented below.
   late final pulumi.Output<RegionNetworkEndpointGroupAppEngine?> appEngine;
+
   /// This field is only used for SERVERLESS NEGs.
   /// Only one of cloud_run, app_engine, cloudFunction or serverlessDeployment may be set.
   /// Structure is documented below.
-  late final pulumi.Output<RegionNetworkEndpointGroupCloudFunction?> cloudFunction;
+  late final pulumi.Output<RegionNetworkEndpointGroupCloudFunction?>
+  cloudFunction;
+
   /// This field is only used for SERVERLESS NEGs.
   /// Only one of cloud_run, app_engine, cloudFunction or serverlessDeployment may be set.
   /// Structure is documented below.
   late final pulumi.Output<RegionNetworkEndpointGroupCloudRun?> cloudRun;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2668,9 +2673,11 @@ class RegionNetworkEndpointGroup extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when
   /// you create the resource.
   late final pulumi.Output<String?> description;
+
   /// Name of the resource; provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -2679,33 +2686,43 @@ class RegionNetworkEndpointGroup extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// This field is only used for PSC and INTERNET NEGs.
   /// The URL of the network to which all network endpoints in the NEG belong. Uses
   /// "default" project network if unspecified.
   late final pulumi.Output<String> network;
+
   /// Type of network endpoints in this network endpoint group. Defaults to SERVERLESS.
   /// Default value is `SERVERLESS`.
   /// Possible values are: `SERVERLESS`, `PRIVATE_SERVICE_CONNECT`, `INTERNET_IP_PORT`, `INTERNET_FQDN_PORT`, `GCE_VM_IP_PORTMAP`.
   late final pulumi.Output<String?> networkEndpointType;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// This field is only used for PSC NEGs.
   /// Structure is documented below.
   late final pulumi.Output<RegionNetworkEndpointGroupPscData> pscData;
+
   /// This field is only used for PSC and INTERNET NEGs.
   /// The target service url used to set up private service connection to
   /// a Google API or a PSC Producer Service Attachment.
   late final pulumi.Output<String?> pscTargetService;
+
   /// A reference to the region where the regional NEGs reside.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// (Optional, Beta)
   /// This field is only used for SERVERLESS NEGs.
   /// Only one of cloudRun, appEngine, cloudFunction or serverlessDeployment may be set.
   /// Structure is documented below.
-  late final pulumi.Output<RegionNetworkEndpointGroupServerlessDeployment?> serverlessDeployment;
+  late final pulumi.Output<RegionNetworkEndpointGroupServerlessDeployment?>
+  serverlessDeployment;
+
   /// This field is only used for PSC NEGs.
   /// Optional URL of the subnetwork to which all network endpoints in the NEG belong.
   late final pulumi.Output<String?> subnetwork;
@@ -2719,25 +2736,56 @@ class RegionNetworkEndpointGroup extends pulumi.CustomResource {
     RegionNetworkEndpointGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionNetworkEndpointGroup:RegionNetworkEndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    appEngine = registerOutput<RegionNetworkEndpointGroupAppEngine?>('appEngine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupAppEngine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudFunction = registerOutput<RegionNetworkEndpointGroupCloudFunction?>('cloudFunction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupCloudFunction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudRun = registerOutput<RegionNetworkEndpointGroupCloudRun?>('cloudRun', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupCloudRun.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionNetworkEndpointGroup:RegionNetworkEndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    appEngine = registerOutput<RegionNetworkEndpointGroupAppEngine?>(
+      'appEngine',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupAppEngine.fromMap,
+      ),
+    );
+    cloudFunction = registerOutput<RegionNetworkEndpointGroupCloudFunction?>(
+      'cloudFunction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupCloudFunction.fromMap,
+      ),
+    );
+    cloudRun = registerOutput<RegionNetworkEndpointGroupCloudRun?>(
+      'cloudRun',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupCloudRun.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     networkEndpointType = registerOutput<String?>('networkEndpointType');
     project = registerOutput<String>('project');
-    pscData = registerOutput<RegionNetworkEndpointGroupPscData>('pscData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupPscData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pscData = registerOutput<RegionNetworkEndpointGroupPscData>(
+      'pscData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupPscData.fromMap,
+      ),
+    );
     pscTargetService = registerOutput<String?>('pscTargetService');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    serverlessDeployment = registerOutput<RegionNetworkEndpointGroupServerlessDeployment?>('serverlessDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupServerlessDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverlessDeployment =
+        registerOutput<RegionNetworkEndpointGroupServerlessDeployment?>(
+          'serverlessDeployment',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionNetworkEndpointGroupServerlessDeployment.fromMap,
+          ),
+        );
     subnetwork = registerOutput<String?>('subnetwork');
   }
 
@@ -2760,25 +2808,56 @@ class RegionNetworkEndpointGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionNetworkEndpointGroup:RegionNetworkEndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appEngine = registerOutput<RegionNetworkEndpointGroupAppEngine?>('appEngine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupAppEngine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudFunction = registerOutput<RegionNetworkEndpointGroupCloudFunction?>('cloudFunction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupCloudFunction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudRun = registerOutput<RegionNetworkEndpointGroupCloudRun?>('cloudRun', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupCloudRun.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/regionNetworkEndpointGroup:RegionNetworkEndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appEngine = registerOutput<RegionNetworkEndpointGroupAppEngine?>(
+      'appEngine',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupAppEngine.fromMap,
+      ),
+    );
+    cloudFunction = registerOutput<RegionNetworkEndpointGroupCloudFunction?>(
+      'cloudFunction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupCloudFunction.fromMap,
+      ),
+    );
+    cloudRun = registerOutput<RegionNetworkEndpointGroupCloudRun?>(
+      'cloudRun',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupCloudRun.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     networkEndpointType = registerOutput<String?>('networkEndpointType');
     project = registerOutput<String>('project');
-    pscData = registerOutput<RegionNetworkEndpointGroupPscData>('pscData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupPscData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pscData = registerOutput<RegionNetworkEndpointGroupPscData>(
+      'pscData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupPscData.fromMap,
+      ),
+    );
     pscTargetService = registerOutput<String?>('pscTargetService');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    serverlessDeployment = registerOutput<RegionNetworkEndpointGroupServerlessDeployment?>('serverlessDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupServerlessDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverlessDeployment =
+        registerOutput<RegionNetworkEndpointGroupServerlessDeployment?>(
+          'serverlessDeployment',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionNetworkEndpointGroupServerlessDeployment.fromMap,
+          ),
+        );
     subnetwork = registerOutput<String?>('subnetwork');
   }
 
@@ -2791,20 +2870,51 @@ class RegionNetworkEndpointGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appEngine = registerOutput<RegionNetworkEndpointGroupAppEngine?>('appEngine', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupAppEngine.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudFunction = registerOutput<RegionNetworkEndpointGroupCloudFunction?>('cloudFunction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupCloudFunction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudRun = registerOutput<RegionNetworkEndpointGroupCloudRun?>('cloudRun', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupCloudRun.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appEngine = registerOutput<RegionNetworkEndpointGroupAppEngine?>(
+      'appEngine',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupAppEngine.fromMap,
+      ),
+    );
+    cloudFunction = registerOutput<RegionNetworkEndpointGroupCloudFunction?>(
+      'cloudFunction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupCloudFunction.fromMap,
+      ),
+    );
+    cloudRun = registerOutput<RegionNetworkEndpointGroupCloudRun?>(
+      'cloudRun',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupCloudRun.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     networkEndpointType = registerOutput<String?>('networkEndpointType');
     project = registerOutput<String>('project');
-    pscData = registerOutput<RegionNetworkEndpointGroupPscData>('pscData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupPscData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pscData = registerOutput<RegionNetworkEndpointGroupPscData>(
+      'pscData',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegionNetworkEndpointGroupPscData.fromMap,
+      ),
+    );
     pscTargetService = registerOutput<String?>('pscTargetService');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    serverlessDeployment = registerOutput<RegionNetworkEndpointGroupServerlessDeployment?>('serverlessDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionNetworkEndpointGroupServerlessDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverlessDeployment =
+        registerOutput<RegionNetworkEndpointGroupServerlessDeployment?>(
+          'serverlessDeployment',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RegionNetworkEndpointGroupServerlessDeployment.fromMap,
+          ),
+        );
     subnetwork = registerOutput<String?>('subnetwork');
   }
 }

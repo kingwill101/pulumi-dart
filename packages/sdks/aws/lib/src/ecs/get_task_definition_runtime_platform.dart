@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTaskDefinitionRuntimePlatform {
+class const GetTaskDefinitionRuntimePlatform({
   /// Must be set to either `X86_64` or `ARM64`; see [CPU architecture](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#runtime-platform)
-  final pulumi.Input<String> cpuArchitecture;
+  required final pulumi.Input<String> cpuArchitecture,
+
   /// If the `requiresCompatibilities` is `FARGATE` this field is required; must be set to a valid option from the [operating system family in the runtime platform](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#runtime-platform) setting
-  final pulumi.Input<String> operatingSystemFamily;
-
-  /// Creates a new [GetTaskDefinitionRuntimePlatform].
-  /// [cpuArchitecture] Must be set to either `X86_64` or `ARM64`; see [CPU architecture](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#runtime-platform)
-  /// [operatingSystemFamily] If the `requiresCompatibilities` is `FARGATE` this field is required; must be set to a valid option from the [operating system family in the runtime platform](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#runtime-platform) setting
-  const GetTaskDefinitionRuntimePlatform({
-    required this.cpuArchitecture,
-    required this.operatingSystemFamily,
-  });
-
+  required final pulumi.Input<String> operatingSystemFamily,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuArchitecture': cpuArchitecture,
@@ -23,10 +16,16 @@ class GetTaskDefinitionRuntimePlatform {
     };
   }
 
-  factory GetTaskDefinitionRuntimePlatform.fromMap(Map<String, dynamic> map) {
-    return GetTaskDefinitionRuntimePlatform(
-      cpuArchitecture: pulumi.Input.fromValue(map['cpuArchitecture'] as String),
-      operatingSystemFamily: pulumi.Input.fromValue(map['operatingSystemFamily'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuArchitecture: pulumi.decodeInput(
+        map['cpuArchitecture'],
+        pulumi.decodeString,
+      ),
+      operatingSystemFamily: pulumi.decodeInput(
+        map['operatingSystemFamily'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentNetworkConfiguration {
+class const EnvironmentNetworkConfiguration({
   /// Security groups IDs for the environment. At least one of the security group needs to allow MWAA resources to talk to each other, otherwise MWAA cannot be provisioned.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// Private subnet IDs in which the environment should be created. MWAA requires two subnets.
-  final pulumi.Input<List<String>> subnetIds;
-
-  /// Creates a new [EnvironmentNetworkConfiguration].
-  /// [securityGroupIds] Security groups IDs for the environment. At least one of the security group needs to allow MWAA resources to talk to each other, otherwise MWAA cannot be provisioned.
-  /// [subnetIds] Private subnet IDs in which the environment should be created. MWAA requires two subnets.
-  const EnvironmentNetworkConfiguration({
-    required this.securityGroupIds,
-    required this.subnetIds,
-  });
-
+  required final pulumi.Input<List<String>> subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': securityGroupIds,
@@ -23,10 +16,16 @@ class EnvironmentNetworkConfiguration {
     };
   }
 
-  factory EnvironmentNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return EnvironmentNetworkConfiguration(
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

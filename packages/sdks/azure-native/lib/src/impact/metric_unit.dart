@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Unit of the metric ex: Bytes, Percentage, Count, Seconds, Milliseconds, Bytes/Second, Count/Second, etc.., Other
-enum MetricUnit implements pulumi.PulumiEnum<String> {
+enum MetricUnit(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   byteSeconds("ByteSeconds"),
   bytes("Bytes"),
   bytesPerSecond("BytesPerSecond"),
@@ -15,16 +16,19 @@ enum MetricUnit implements pulumi.PulumiEnum<String> {
   seconds("Seconds"),
   other("Other");
 
-  const MetricUnit(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MetricUnit fromValue(String value) {
-    for (final item in MetricUnit.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MetricUnit value: $value');
-  }
+  static MetricUnit fromValue(String value) => switch (value) {
+    "ByteSeconds" => .byteSeconds,
+    "Bytes" => .bytes,
+    "BytesPerSecond" => .bytesPerSecond,
+    "Cores" => .cores,
+    "Count" => .count,
+    "CountPerSecond" => .countPerSecond,
+    "MilliCores" => .milliCores,
+    "MilliSeconds" => .milliSeconds,
+    "NanoCores" => .nanoCores,
+    "Percent" => .percent,
+    "Seconds" => .seconds,
+    "Other" => .other,
+    _ => throw ArgumentError('Unknown MetricUnit value: $value'),
+  };
 }

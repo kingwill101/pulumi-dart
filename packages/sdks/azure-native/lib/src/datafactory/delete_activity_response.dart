@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'activity_dependency_response.dart';
 import 'activity_policy_response.dart';
 import 'dataset_reference_response.dart';
@@ -9,110 +10,162 @@ import 'log_storage_settings_response.dart';
 import 'user_property_response.dart';
 
 /// Delete activity.
-class DeleteActivityResponse {
+class const DeleteActivityResponse({
   /// Delete activity dataset reference.
-  final pulumi.Input<DatasetReferenceResponse> dataset;
+  required final pulumi.Input<DatasetReferenceResponse> dataset,
+
   /// Activity depends on condition.
-  final pulumi.Input<List<ActivityDependencyResponse>?>? dependsOn;
+  final pulumi.Input<List<ActivityDependencyResponse>?>? dependsOn,
+
   /// Activity description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether to record detailed logs of delete-activity execution. Default value is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? enableLogging;
+  final pulumi.Input<dynamic>? enableLogging,
+
   /// Linked service reference.
-  final pulumi.Input<LinkedServiceReferenceResponse?>? linkedServiceName;
+  final pulumi.Input<LinkedServiceReferenceResponse?>? linkedServiceName,
+
   /// Log storage settings customer need to provide when enableLogging is true.
-  final pulumi.Input<LogStorageSettingsResponse?>? logStorageSettings;
+  final pulumi.Input<LogStorageSettingsResponse?>? logStorageSettings,
+
   /// The max concurrent connections to connect data source at the same time.
-  final pulumi.Input<int?>? maxConcurrentConnections;
+  final pulumi.Input<int?>? maxConcurrentConnections,
+
   /// Activity name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Status result of the activity when the state is set to Inactive. This is an optional property and if not provided when the activity is inactive, the status will be Succeeded by default.
-  final pulumi.Input<String?>? onInactiveMarkAs;
+  final pulumi.Input<String?>? onInactiveMarkAs,
+
   /// Activity policy.
-  final pulumi.Input<ActivityPolicyResponse?>? policy;
+  final pulumi.Input<ActivityPolicyResponse?>? policy,
+
   /// If true, files or sub-folders under current folder path will be deleted recursively. Default is false. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? recursive;
+  final pulumi.Input<dynamic>? recursive,
+
   /// Activity state. This is an optional property and if not provided, the state will be Active by default.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Delete activity store settings.
-  final pulumi.Input<dynamic>? storeSettings;
+  final pulumi.Input<dynamic>? storeSettings,
+
   /// Type of activity.
   /// Expected value is 'Delete'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Activity user properties.
-  final pulumi.Input<List<UserPropertyResponse>?>? userProperties;
-
-  /// Creates a new [DeleteActivityResponse].
-  /// [dataset] Delete activity dataset reference.
-  /// [dependsOn] Activity depends on condition.
-  /// [description] Activity description.
-  /// [enableLogging] Whether to record detailed logs of delete-activity execution. Default value is false. Type: boolean (or Expression with resultType boolean).
-  /// [linkedServiceName] Linked service reference.
-  /// [logStorageSettings] Log storage settings customer need to provide when enableLogging is true.
-  /// [maxConcurrentConnections] The max concurrent connections to connect data source at the same time.
-  /// [name] Activity name.
-  /// [onInactiveMarkAs] Status result of the activity when the state is set to Inactive. This is an optional property and if not provided when the activity is inactive, the status will be Succeeded by default.
-  /// [policy] Activity policy.
-  /// [recursive] If true, files or sub-folders under current folder path will be deleted recursively. Default is false. Type: boolean (or Expression with resultType boolean).
-  /// [state] Activity state. This is an optional property and if not provided, the state will be Active by default.
-  /// [storeSettings] Delete activity store settings.
-  /// [type] Type of activity.
-  /// [userProperties] Activity user properties.
-  const DeleteActivityResponse({
-    required this.dataset,
-    this.dependsOn,
-    this.description,
-    this.enableLogging,
-    this.linkedServiceName,
-    this.logStorageSettings,
-    this.maxConcurrentConnections,
-    required this.name,
-    this.onInactiveMarkAs,
-    this.policy,
-    this.recursive,
-    this.state,
-    this.storeSettings,
-    required this.type,
-    this.userProperties,
-  });
-
+  final pulumi.Input<List<UserPropertyResponse>?>? userProperties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataset': pulumi.Input.mapInputValue<DatasetReferenceResponse, Map<String, dynamic>>(dataset, (value) => value.toMap()),
-      'dependsOn': ?pulumi.Input.mapOptionalInputValue<List<ActivityDependencyResponse>, List<Map<String, dynamic>>>(dependsOn, (value) => pulumi.Input.encodeList<ActivityDependencyResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dataset':
+          pulumi.Input.mapInputValue<
+            DatasetReferenceResponse,
+            Map<String, dynamic>
+          >(dataset, (value) => value.toMap()),
+      'dependsOn':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ActivityDependencyResponse>,
+            List<Map<String, dynamic>>
+          >(
+            dependsOn,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ActivityDependencyResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'description': ?description,
       'enableLogging': ?enableLogging,
-      'linkedServiceName': ?pulumi.Input.mapOptionalInputValue<LinkedServiceReferenceResponse, Map<String, dynamic>>(linkedServiceName, (value) => value.toMap()),
-      'logStorageSettings': ?pulumi.Input.mapOptionalInputValue<LogStorageSettingsResponse, Map<String, dynamic>>(logStorageSettings, (value) => value.toMap()),
+      'linkedServiceName':
+          ?pulumi.Input.mapOptionalInputValue<
+            LinkedServiceReferenceResponse,
+            Map<String, dynamic>
+          >(linkedServiceName, (value) => value.toMap()),
+      'logStorageSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            LogStorageSettingsResponse,
+            Map<String, dynamic>
+          >(logStorageSettings, (value) => value.toMap()),
       'maxConcurrentConnections': ?maxConcurrentConnections,
       'name': name,
       'onInactiveMarkAs': ?onInactiveMarkAs,
-      'policy': ?pulumi.Input.mapOptionalInputValue<ActivityPolicyResponse, Map<String, dynamic>>(policy, (value) => value.toMap()),
+      'policy':
+          ?pulumi.Input.mapOptionalInputValue<
+            ActivityPolicyResponse,
+            Map<String, dynamic>
+          >(policy, (value) => value.toMap()),
       'recursive': ?recursive,
       'state': ?state,
       'storeSettings': ?storeSettings,
       'type': type,
-      'userProperties': ?pulumi.Input.mapOptionalInputValue<List<UserPropertyResponse>, List<Map<String, dynamic>>>(userProperties, (value) => pulumi.Input.encodeList<UserPropertyResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'userProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<UserPropertyResponse>,
+            List<Map<String, dynamic>>
+          >(
+            userProperties,
+            (value) =>
+                pulumi.Input.encodeList<
+                  UserPropertyResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory DeleteActivityResponse.fromMap(Map<String, dynamic> map) {
-    return DeleteActivityResponse(
-      dataset: pulumi.Input.fromValue(DatasetReferenceResponse.fromMap((map['dataset']! as Map).cast<String, dynamic>())),
-      dependsOn: (() { final guardedValue = map['dependsOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ActivityDependencyResponse>(guardedValue, (value) => ActivityDependencyResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableLogging: (() { final guardedValue = map['enableLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      linkedServiceName: (() { final guardedValue = map['linkedServiceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LinkedServiceReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      logStorageSettings: (() { final guardedValue = map['logStorageSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LogStorageSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      maxConcurrentConnections: (() { final guardedValue = map['maxConcurrentConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      onInactiveMarkAs: (() { final guardedValue = map['onInactiveMarkAs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ActivityPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      recursive: (() { final guardedValue = map['recursive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storeSettings: (() { final guardedValue = map['storeSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userProperties: (() { final guardedValue = map['userProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<UserPropertyResponse>(guardedValue, (value) => UserPropertyResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeObjectInput(
+        map['dataset'],
+        DatasetReferenceResponse.fromMap,
+      ),
+      dependsOn: pulumi.decodeOptionalInput(
+        map['dependsOn'],
+        (value) =>
+            pulumi.decodeObjectList(value, ActivityDependencyResponse.fromMap),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enableLogging: pulumi.decodeOptionalInput(
+        map['enableLogging'],
+        (value) => value,
+      ),
+      linkedServiceName: pulumi.decodeOptionalObjectInput(
+        map['linkedServiceName'],
+        LinkedServiceReferenceResponse.fromMap,
+      ),
+      logStorageSettings: pulumi.decodeOptionalObjectInput(
+        map['logStorageSettings'],
+        LogStorageSettingsResponse.fromMap,
+      ),
+      maxConcurrentConnections: pulumi.decodeOptionalInput(
+        map['maxConcurrentConnections'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      onInactiveMarkAs: pulumi.decodeOptionalInput(
+        map['onInactiveMarkAs'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeOptionalObjectInput(
+        map['policy'],
+        ActivityPolicyResponse.fromMap,
+      ),
+      recursive: pulumi.decodeOptionalInput(map['recursive'], (value) => value),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      storeSettings: pulumi.decodeOptionalInput(
+        map['storeSettings'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userProperties: pulumi.decodeOptionalInput(
+        map['userProperties'],
+        (value) => pulumi.decodeObjectList(value, UserPropertyResponse.fromMap),
+      ),
     );
   }
 }

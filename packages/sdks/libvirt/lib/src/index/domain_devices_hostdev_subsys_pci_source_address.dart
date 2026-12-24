@@ -1,38 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_devices_hostdev_subsys_pci_source_address_zpci.dart';
 
-class DomainDevicesHostdevSubsysPciSourceAddress {
+class const DomainDevicesHostdevSubsysPciSourceAddress({
   /// Sets the bus number for the PCI device's address.
-  final pulumi.Input<double?>? bus;
+  final pulumi.Input<double?>? bus,
+
   /// Specifies the domain number for the PCI device's address.
-  final pulumi.Input<double?>? domain;
+  final pulumi.Input<double?>? domain,
+
   /// Defines the function number of the PCI device's address.
-  final pulumi.Input<double?>? function;
+  final pulumi.Input<double?>? function,
+
   /// Indicates whether multi-function capability is enabled for the PCI device.
-  final pulumi.Input<String?>? multiFunction;
+  final pulumi.Input<String?>? multiFunction,
+
   /// Specifies the slot number in the PCI bus for the device.
-  final pulumi.Input<double?>? slot;
+  final pulumi.Input<double?>? slot,
+
   /// Configures the settings specific to zPCI addressing for the PCI device.
-  final pulumi.Input<DomainDevicesHostdevSubsysPciSourceAddressZpci?>? zpci;
-
-  /// Creates a new [DomainDevicesHostdevSubsysPciSourceAddress].
-  /// [bus] Sets the bus number for the PCI device's address.
-  /// [domain] Specifies the domain number for the PCI device's address.
-  /// [function] Defines the function number of the PCI device's address.
-  /// [multiFunction] Indicates whether multi-function capability is enabled for the PCI device.
-  /// [slot] Specifies the slot number in the PCI bus for the device.
-  /// [zpci] Configures the settings specific to zPCI addressing for the PCI device.
-  const DomainDevicesHostdevSubsysPciSourceAddress({
-    this.bus,
-    this.domain,
-    this.function,
-    this.multiFunction,
-    this.slot,
-    this.zpci,
-  });
-
+  final pulumi.Input<DomainDevicesHostdevSubsysPciSourceAddressZpci?>? zpci,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bus': ?bus,
@@ -40,18 +30,31 @@ class DomainDevicesHostdevSubsysPciSourceAddress {
       'function': ?function,
       'multiFunction': ?multiFunction,
       'slot': ?slot,
-      'zpci': ?pulumi.Input.mapOptionalInputValue<DomainDevicesHostdevSubsysPciSourceAddressZpci, Map<String, dynamic>>(zpci, (value) => value.toMap()),
+      'zpci':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainDevicesHostdevSubsysPciSourceAddressZpci,
+            Map<String, dynamic>
+          >(zpci, (value) => value.toMap()),
     };
   }
 
-  factory DomainDevicesHostdevSubsysPciSourceAddress.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesHostdevSubsysPciSourceAddress(
-      bus: (() { final guardedValue = map['bus']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      function: (() { final guardedValue = map['function']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      multiFunction: (() { final guardedValue = map['multiFunction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slot: (() { final guardedValue = map['slot']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      zpci: (() { final guardedValue = map['zpci']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainDevicesHostdevSubsysPciSourceAddressZpci.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bus: pulumi.decodeOptionalInput(map['bus'], pulumi.decodeNumber),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeNumber),
+      function: pulumi.decodeOptionalInput(
+        map['function'],
+        pulumi.decodeNumber,
+      ),
+      multiFunction: pulumi.decodeOptionalInput(
+        map['multiFunction'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeOptionalInput(map['slot'], pulumi.decodeNumber),
+      zpci: pulumi.decodeOptionalObjectInput(
+        map['zpci'],
+        DomainDevicesHostdevSubsysPciSourceAddressZpci.fromMap,
+      ),
     );
   }
 }

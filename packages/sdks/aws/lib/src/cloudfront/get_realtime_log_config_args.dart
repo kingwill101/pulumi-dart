@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRealtimeLogConfig.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_get_realtime_log_config_get_realtime_log_config_args_doc}
-class GetRealtimeLogConfigArgs {
+class const GetRealtimeLogConfigArgs({
   /// Unique name to identify this real-time log configuration.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetRealtimeLogConfigArgs].
-  /// [name] Unique name to identify this real-time log configuration.
-  const GetRealtimeLogConfigArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetRealtimeLogConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetRealtimeLogConfigArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

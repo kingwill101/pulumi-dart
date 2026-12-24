@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Connector.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_connector_args_doc}
-class ConnectorArgs {
+class const ConnectorArgs({
   /// Name of the connector.
-  final pulumi.Input<String?>? connectorName;
+  final pulumi.Input<String?>? connectorName,
+
   /// The connector properties.
-  final pulumi.Input<Map<String, dynamic>> connectorProperties;
+  required final pulumi.Input<Map<String, dynamic>> connectorProperties,
+
   /// Type of connector.
-  final pulumi.Input<dynamic> connectorType;
+  required final pulumi.Input<dynamic> connectorType,
+
   /// Description of the connector.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Display name of the connector.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// If this is an internal connector.
-  final pulumi.Input<bool?>? isInternal;
+  final pulumi.Input<bool?>? isInternal,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ConnectorArgs].
-  /// [connectorName] Name of the connector.
-  /// [connectorProperties] The connector properties.
-  /// [connectorType] Type of connector.
-  /// [description] Description of the connector.
-  /// [displayName] Display name of the connector.
-  /// [hubName] The name of the hub.
-  /// [isInternal] If this is an internal connector.
-  /// [resourceGroupName] The name of the resource group.
-  const ConnectorArgs({
-    this.connectorName,
-    required this.connectorProperties,
-    required this.connectorType,
-    this.description,
-    this.displayName,
-    required this.hubName,
-    this.isInternal,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorName': ?connectorName,
@@ -57,16 +44,34 @@ class ConnectorArgs {
     };
   }
 
-  factory ConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return ConnectorArgs(
-      connectorName: (() { final guardedValue = map['connectorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectorProperties: pulumi.Input.fromValue((map['connectorProperties'] as Map).cast<String, dynamic>()),
-      connectorType: pulumi.Input.fromValue(map['connectorType']),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      isInternal: (() { final guardedValue = map['isInternal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorName: pulumi.decodeOptionalInput(
+        map['connectorName'],
+        pulumi.decodeString,
+      ),
+      connectorProperties: pulumi.decodeInput(
+        map['connectorProperties'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      connectorType: pulumi.decodeInput(map['connectorType'], (value) => value),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      isInternal: pulumi.decodeOptionalInput(
+        map['isInternal'],
+        pulumi.decodeBool,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

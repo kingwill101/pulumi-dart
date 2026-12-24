@@ -1,59 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getActionGatewayToolbelt.
-class GetActionGatewayToolbeltResult {
+class const GetActionGatewayToolbeltResult({
   /// When the version was created.
-  final String? createdAt;
+  final String? createdAt,
+
   /// The description of the toolbelt.
-  final String? description;
+  final String? description,
+
   /// The human-readable label of the toolbelt.
-  final String? displayName;
+  final String? displayName,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// The version-pinned reference to the toolbelt, such as `search-toolbelt@2`.
-  final String? reference;
+  final String? reference,
+
   /// The reference to the latest version of the toolbelt.
-  final String? referenceLatest;
+  final String? referenceLatest,
+
   /// The status of the toolbelt.
-  final String? status;
+  final String? status,
+
   /// The number of tools in the toolbelt.
-  final int? toolCount;
+  final int? toolCount,
+
   /// The members of the version, each pinned as `&lt;tool_slug&gt;@&lt;version&gt;`.
-  final List<String>? tools;
+  final List<String>? tools,
+
   /// When the toolbelt was last modified.
-  final String? updatedAt;
-  final String? version;
-
-  /// Creates a new [GetActionGatewayToolbeltResult].
-  /// [createdAt] When the version was created.
-  /// [description] The description of the toolbelt.
-  /// [displayName] The human-readable label of the toolbelt.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [reference] The version-pinned reference to the toolbelt, such as `search-toolbelt@2`.
-  /// [referenceLatest] The reference to the latest version of the toolbelt.
-  /// [status] The status of the toolbelt.
-  /// [toolCount] The number of tools in the toolbelt.
-  /// [tools] The members of the version, each pinned as `&lt;tool_slug&gt;@&lt;version&gt;`.
-  /// [updatedAt] When the toolbelt was last modified.
-  /// [version] Optional.
-  const GetActionGatewayToolbeltResult({
-    this.createdAt,
-    this.description,
-    this.displayName,
-    this.id,
-    this.name,
-    this.reference,
-    this.referenceLatest,
-    this.status,
-    this.toolCount,
-    this.tools,
-    this.updatedAt,
-    this.version,
-  });
-
+  final String? updatedAt,
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -71,20 +53,32 @@ class GetActionGatewayToolbeltResult {
     };
   }
 
-  factory GetActionGatewayToolbeltResult.fromMap(Map<String, dynamic> map) {
-    return GetActionGatewayToolbeltResult(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      reference: (() { final guardedValue = map['reference']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      referenceLatest: (() { final guardedValue = map['referenceLatest']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      toolCount: (() { final guardedValue = map['toolCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      tools: (() { final guardedValue = map['tools']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      reference: pulumi.decodeOptional(map['reference'], pulumi.decodeString),
+      referenceLatest: pulumi.decodeOptional(
+        map['referenceLatest'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      toolCount: pulumi.decodeOptional(map['toolCount'], pulumi.decodeInt),
+      tools: pulumi.decodeOptional(
+        map['tools'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

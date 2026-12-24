@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_security_policy_args.dart';
 import 'frontdoor_security_policy_security_policies.dart';
 import 'frontdoor_security_policy_state.dart';
@@ -695,10 +696,13 @@ import 'frontdoor_security_policy_state.dart';
 class FrontdoorSecurityPolicy extends pulumi.CustomResource {
   /// The Front Door Profile Resource Id that is linked to this Front Door Security Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cdnFrontdoorProfileId;
+
   /// The name which should be used for this Front Door Security Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `securityPolicies` block as defined below.
-  late final pulumi.Output<FrontdoorSecurityPolicySecurityPolicies> securityPolicies;
+  late final pulumi.Output<FrontdoorSecurityPolicySecurityPolicies>
+  securityPolicies;
 
   /// Creates a new [FrontdoorSecurityPolicy].
   /// [name] The Pulumi resource name.
@@ -709,14 +713,20 @@ class FrontdoorSecurityPolicy extends pulumi.CustomResource {
     FrontdoorSecurityPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorSecurityPolicy:FrontdoorSecurityPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cdn/frontdoorSecurityPolicy:FrontdoorSecurityPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
     this.name = registerOutput<String>('name');
-    securityPolicies = registerOutput<FrontdoorSecurityPolicySecurityPolicies>('securityPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorSecurityPolicySecurityPolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityPolicies = registerOutput<FrontdoorSecurityPolicySecurityPolicies>(
+      'securityPolicies',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorSecurityPolicySecurityPolicies.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [FrontdoorSecurityPolicy] resource's state with the given [name] and [id].
@@ -738,14 +748,20 @@ class FrontdoorSecurityPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorSecurityPolicy:FrontdoorSecurityPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cdn/frontdoorSecurityPolicy:FrontdoorSecurityPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
     this.name = registerOutput<String>('name');
-    securityPolicies = registerOutput<FrontdoorSecurityPolicySecurityPolicies>('securityPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorSecurityPolicySecurityPolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    securityPolicies = registerOutput<FrontdoorSecurityPolicySecurityPolicies>(
+      'securityPolicies',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorSecurityPolicySecurityPolicies.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FrontdoorSecurityPolicy] resource.
@@ -758,7 +774,13 @@ class FrontdoorSecurityPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
-    this.name = registerOutput<String>('name');
-    securityPolicies = registerOutput<FrontdoorSecurityPolicySecurityPolicies>('securityPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorSecurityPolicySecurityPolicies.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    securityPolicies = registerOutput<FrontdoorSecurityPolicySecurityPolicies>(
+      'securityPolicies',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorSecurityPolicySecurityPolicies.fromMap,
+      ),
+    );
   }
 }

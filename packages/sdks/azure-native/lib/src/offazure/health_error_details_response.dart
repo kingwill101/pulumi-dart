@@ -3,64 +3,46 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Error contract returned when some exception occurs in Rest API.
-class HealthErrorDetailsResponse {
+class const HealthErrorDetailsResponse({
   /// Gets the appliance name.
-  final pulumi.Input<String> applianceName;
+  required final pulumi.Input<String> applianceName,
+
   /// Gets the error name.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Gets discovery scope for which             error is encountered.
-  final pulumi.Input<String> discoveryScope;
+  required final pulumi.Input<String> discoveryScope,
+
   /// Gets the error ID.
-  final pulumi.Input<double> id;
+  required final pulumi.Input<double> id,
+
   /// Gets the error message.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Gets the message parameters.
-  final pulumi.Input<Map<String, String>> messageParameters;
+  required final pulumi.Input<Map<String, String>> messageParameters,
+
   /// Gets the possible causes of error.
-  final pulumi.Input<String> possibleCauses;
+  required final pulumi.Input<String> possibleCauses,
+
   /// Gets the recommended action to resolve error.
-  final pulumi.Input<String> recommendedAction;
+  required final pulumi.Input<String> recommendedAction,
+
   /// Gets run as account id used while performing discovery             of entity.
-  final pulumi.Input<String> runAsAccountId;
+  required final pulumi.Input<String> runAsAccountId,
+
   /// Gets the error severity.
-  final pulumi.Input<String> severity;
+  required final pulumi.Input<String> severity,
+
   /// Gets the error source.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// Gets the error summary message.
-  final pulumi.Input<String> summaryMessage;
+  required final pulumi.Input<String> summaryMessage,
+
   /// Gets the time stamp when the error was updated.
-  final pulumi.Input<String> updatedTimeStamp;
-
-  /// Creates a new [HealthErrorDetailsResponse].
-  /// [applianceName] Gets the appliance name.
-  /// [code] Gets the error name.
-  /// [discoveryScope] Gets discovery scope for which             error is encountered.
-  /// [id] Gets the error ID.
-  /// [message] Gets the error message.
-  /// [messageParameters] Gets the message parameters.
-  /// [possibleCauses] Gets the possible causes of error.
-  /// [recommendedAction] Gets the recommended action to resolve error.
-  /// [runAsAccountId] Gets run as account id used while performing discovery             of entity.
-  /// [severity] Gets the error severity.
-  /// [source] Gets the error source.
-  /// [summaryMessage] Gets the error summary message.
-  /// [updatedTimeStamp] Gets the time stamp when the error was updated.
-  const HealthErrorDetailsResponse({
-    required this.applianceName,
-    required this.code,
-    required this.discoveryScope,
-    required this.id,
-    required this.message,
-    required this.messageParameters,
-    required this.possibleCauses,
-    required this.recommendedAction,
-    required this.runAsAccountId,
-    required this.severity,
-    required this.source,
-    required this.summaryMessage,
-    required this.updatedTimeStamp,
-  });
-
+  required final pulumi.Input<String> updatedTimeStamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applianceName': applianceName,
@@ -79,21 +61,45 @@ class HealthErrorDetailsResponse {
     };
   }
 
-  factory HealthErrorDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return HealthErrorDetailsResponse(
-      applianceName: pulumi.Input.fromValue(map['applianceName'] as String),
-      code: pulumi.Input.fromValue(map['code'] as String),
-      discoveryScope: pulumi.Input.fromValue(map['discoveryScope'] as String),
-      id: pulumi.Input.fromValue((map['id'] as num).toDouble()),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      messageParameters: pulumi.Input.fromValue((map['messageParameters'] as Map).cast<String, String>()),
-      possibleCauses: pulumi.Input.fromValue(map['possibleCauses'] as String),
-      recommendedAction: pulumi.Input.fromValue(map['recommendedAction'] as String),
-      runAsAccountId: pulumi.Input.fromValue(map['runAsAccountId'] as String),
-      severity: pulumi.Input.fromValue(map['severity'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      summaryMessage: pulumi.Input.fromValue(map['summaryMessage'] as String),
-      updatedTimeStamp: pulumi.Input.fromValue(map['updatedTimeStamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applianceName: pulumi.decodeInput(
+        map['applianceName'],
+        pulumi.decodeString,
+      ),
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      discoveryScope: pulumi.decodeInput(
+        map['discoveryScope'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeNumber),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      messageParameters: pulumi.decodeInput(
+        map['messageParameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      possibleCauses: pulumi.decodeInput(
+        map['possibleCauses'],
+        pulumi.decodeString,
+      ),
+      recommendedAction: pulumi.decodeInput(
+        map['recommendedAction'],
+        pulumi.decodeString,
+      ),
+      runAsAccountId: pulumi.decodeInput(
+        map['runAsAccountId'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeInput(map['severity'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      summaryMessage: pulumi.decodeInput(
+        map['summaryMessage'],
+        pulumi.decodeString,
+      ),
+      updatedTimeStamp: pulumi.decodeInput(
+        map['updatedTimeStamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

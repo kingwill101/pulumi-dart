@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource {
+class const GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource({
   /// Identifier of the VPC Lattice resource configuration, specified as a resource configuration ID or ARN.
-  final pulumi.Input<String> resourceConfigurationIdentifier;
-
-  /// Creates a new [GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource].
-  /// [resourceConfigurationIdentifier] Identifier of the VPC Lattice resource configuration, specified as a resource configuration ID or ARN.
-  const GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource({
-    required this.resourceConfigurationIdentifier,
-  });
-
+  required final pulumi.Input<String> resourceConfigurationIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceConfigurationIdentifier': resourceConfigurationIdentifier,
     };
   }
 
-  factory GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource.fromMap(Map<String, dynamic> map) {
-    return GetRegistryDiscoveryConfigurationAuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridePrivateEndpointSelfManagedLatticeResource(
-      resourceConfigurationIdentifier: pulumi.Input.fromValue(map['resourceConfigurationIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceConfigurationIdentifier: pulumi.decodeInput(
+        map['resourceConfigurationIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

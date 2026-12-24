@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RepositoryPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_ecrpublic_repository_policy_repository_policy_args_doc}
-class RepositoryPolicyArgs {
+class const RepositoryPolicyArgs({
   /// The policy document. This is a JSON formatted string.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the repository to apply the policy.
-  final pulumi.Input<String> repositoryName;
-
-  /// Creates a new [RepositoryPolicyArgs].
-  /// [policy] The policy document. This is a JSON formatted string.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [repositoryName] Name of the repository to apply the policy.
-  const RepositoryPolicyArgs({
-    required this.policy,
-    this.region,
-    required this.repositoryName,
-  });
-
+  required final pulumi.Input<String> repositoryName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,
@@ -32,11 +24,14 @@ class RepositoryPolicyArgs {
     };
   }
 
-  factory RepositoryPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return RepositoryPolicyArgs(
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,31 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRateBasedRule.
-class GetRateBasedRuleResult {
+class const GetRateBasedRuleResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-
-  /// Creates a new [GetRateBasedRuleResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  const GetRateBasedRuleResult({
-    this.id,
-    this.name,
-  });
-
+  final String? id,
+  final String? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetRateBasedRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetRateBasedRuleResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsHlsCdnSettingHlsS3Settings {
+class const ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsHlsCdnSettingHlsS3Settings({
   /// Canned ACL to apply to each S3 request.
-  final pulumi.Input<String?>? cannedAcl;
-
-  /// Creates a new [ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsHlsCdnSettingHlsS3Settings].
-  /// [cannedAcl] Canned ACL to apply to each S3 request.
-  const ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsHlsCdnSettingHlsS3Settings({
-    this.cannedAcl,
-  });
-
+  final pulumi.Input<String?>? cannedAcl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cannedAcl': ?cannedAcl,
-    };
+    return <String, dynamic>{'cannedAcl': ?cannedAcl};
   }
 
-  factory ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsHlsCdnSettingHlsS3Settings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsOutputGroupOutputGroupSettingsHlsGroupSettingsHlsCdnSettingHlsS3Settings(
-      cannedAcl: (() { final guardedValue = map['cannedAcl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cannedAcl: pulumi.decodeOptionalInput(
+        map['cannedAcl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

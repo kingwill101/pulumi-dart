@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_endpoint_iam_member_args.dart';
 import 'ai_endpoint_iam_member_condition.dart';
 import 'ai_endpoint_iam_member_state.dart';
@@ -21,12 +22,18 @@ class AiEndpointIamMember extends pulumi.CustomResource {
     AiEndpointIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiEndpointIamMember:AiEndpointIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<AiEndpointIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiEndpointIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiEndpointIamMember:AiEndpointIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<AiEndpointIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiEndpointIamMemberCondition.fromMap,
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
@@ -54,12 +61,18 @@ class AiEndpointIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiEndpointIamMember:AiEndpointIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<AiEndpointIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiEndpointIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiEndpointIamMember:AiEndpointIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<AiEndpointIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiEndpointIamMemberCondition.fromMap,
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
@@ -77,7 +90,13 @@ class AiEndpointIamMember extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<AiEndpointIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiEndpointIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AiEndpointIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiEndpointIamMemberCondition.fromMap,
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');

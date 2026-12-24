@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistryGroupIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudiot_v1_get_registry_group_iam_policy_args_doc}
-class GetRegistryGroupIamPolicyArgs {
-  final pulumi.Input<String> groupId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> registryId;
-
-  /// Creates a new [GetRegistryGroupIamPolicyArgs].
-  /// [groupId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [registryId] Required.
-  const GetRegistryGroupIamPolicyArgs({
-    required this.groupId,
-    required this.location,
-    this.project,
-    required this.registryId,
-  });
-
+class const GetRegistryGroupIamPolicyArgs({
+  required final pulumi.Input<String> groupId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> registryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': groupId,
@@ -33,12 +21,12 @@ class GetRegistryGroupIamPolicyArgs {
     };
   }
 
-  factory GetRegistryGroupIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistryGroupIamPolicyArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registryId: pulumi.Input.fromValue(map['registryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      registryId: pulumi.decodeInput(map['registryId'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceConfigLabel {
+class const ServiceConfigLabel({
   /// Name of the label
-  final pulumi.Input<String> label;
+  required final pulumi.Input<String> label,
+
   /// Value of the label
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ServiceConfigLabel].
-  /// [label] Name of the label
-  /// [value] Value of the label
-  const ServiceConfigLabel({
-    required this.label,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'label': label,
-      'value': value,
-    };
+    return <String, dynamic>{'label': label, 'value': value};
   }
 
-  factory ServiceConfigLabel.fromMap(Map<String, dynamic> map) {
-    return ServiceConfigLabel(
-      label: pulumi.Input.fromValue(map['label'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      label: pulumi.decodeInput(map['label'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

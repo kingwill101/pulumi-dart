@@ -1,53 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Full view of the custom domain suffix configuration for ASEv3.
-class CustomDnsSuffixConfigurationResponse {
+class const CustomDnsSuffixConfigurationResponse({
   /// The URL referencing the Azure Key Vault certificate secret that should be used as the default SSL/TLS certificate for sites with the custom domain suffix.
-  final pulumi.Input<String?>? certificateUrl;
+  final pulumi.Input<String?>? certificateUrl,
+
   /// The default custom domain suffix to use for all sites deployed on the ASE.
-  final pulumi.Input<String?>? dnsSuffix;
+  final pulumi.Input<String?>? dnsSuffix,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The user-assigned identity to use for resolving the key vault certificate reference. If not specified, the system-assigned ASE identity will be used if available.
-  final pulumi.Input<String?>? keyVaultReferenceIdentity;
+  final pulumi.Input<String?>? keyVaultReferenceIdentity,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// The name of the resource
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> provisioningDetails;
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> provisioningDetails,
+  required final pulumi.Input<String> provisioningState,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final pulumi.Input<SystemDataResponse> systemData;
+  required final pulumi.Input<SystemDataResponse> systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final pulumi.Input<String> type;
-
-  /// Creates a new [CustomDnsSuffixConfigurationResponse].
-  /// [certificateUrl] The URL referencing the Azure Key Vault certificate secret that should be used as the default SSL/TLS certificate for sites with the custom domain suffix.
-  /// [dnsSuffix] The default custom domain suffix to use for all sites deployed on the ASE.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [keyVaultReferenceIdentity] The user-assigned identity to use for resolving the key vault certificate reference. If not specified, the system-assigned ASE identity will be used if available.
-  /// [kind] Kind of resource.
-  /// [name] The name of the resource
-  /// [provisioningDetails] Required.
-  /// [provisioningState] Required.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const CustomDnsSuffixConfigurationResponse({
-    this.certificateUrl,
-    this.dnsSuffix,
-    required this.id,
-    this.keyVaultReferenceIdentity,
-    this.kind,
-    required this.name,
-    required this.provisioningDetails,
-    required this.provisioningState,
-    required this.systemData,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateUrl': ?certificateUrl,
@@ -58,23 +42,45 @@ class CustomDnsSuffixConfigurationResponse {
       'name': name,
       'provisioningDetails': provisioningDetails,
       'provisioningState': provisioningState,
-      'systemData': pulumi.Input.mapInputValue<SystemDataResponse, Map<String, dynamic>>(systemData, (value) => value.toMap()),
+      'systemData':
+          pulumi.Input.mapInputValue<SystemDataResponse, Map<String, dynamic>>(
+            systemData,
+            (value) => value.toMap(),
+          ),
       'type': type,
     };
   }
 
-  factory CustomDnsSuffixConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return CustomDnsSuffixConfigurationResponse(
-      certificateUrl: (() { final guardedValue = map['certificateUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsSuffix: (() { final guardedValue = map['dnsSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      keyVaultReferenceIdentity: (() { final guardedValue = map['keyVaultReferenceIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      provisioningDetails: pulumi.Input.fromValue(map['provisioningDetails'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      systemData: pulumi.Input.fromValue(SystemDataResponse.fromMap((map['systemData']! as Map).cast<String, dynamic>())),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateUrl: pulumi.decodeOptionalInput(
+        map['certificateUrl'],
+        pulumi.decodeString,
+      ),
+      dnsSuffix: pulumi.decodeOptionalInput(
+        map['dnsSuffix'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      keyVaultReferenceIdentity: pulumi.decodeOptionalInput(
+        map['keyVaultReferenceIdentity'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      provisioningDetails: pulumi.decodeInput(
+        map['provisioningDetails'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeObjectInput(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

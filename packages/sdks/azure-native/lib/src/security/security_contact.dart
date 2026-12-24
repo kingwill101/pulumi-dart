@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_contact_args.dart';
 import 'security_contact_properties_notifications_by_role_response.dart';
 import 'system_data_response.dart';
@@ -262,20 +263,31 @@ import 'system_data_response.dart';
 class SecurityContact extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of email addresses which will get notifications from Microsoft Defender for Cloud by the configurations defined in this security contact.
   late final pulumi.Output<String?> emails;
+
   /// Indicates whether the security contact is enabled.
   late final pulumi.Output<bool?> isEnabled;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Defines whether to send email notifications from Microsoft Defender for Cloud to persons with specific RBAC roles on the subscription.
-  late final pulumi.Output<SecurityContactPropertiesNotificationsByRoleResponse?> notificationsByRole;
+  late final pulumi.Output<
+    SecurityContactPropertiesNotificationsByRoleResponse?
+  >
+  notificationsByRole;
+
   /// A collection of sources types which evaluate the email notification.
   late final pulumi.Output<List<dynamic>?> notificationsSources;
+
   /// The security contact's phone number
   late final pulumi.Output<String?> phone;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -288,19 +300,36 @@ class SecurityContact extends pulumi.CustomResource {
     SecurityContactArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:SecurityContact',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:SecurityContact',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     emails = registerOutput<String?>('emails');
     isEnabled = registerOutput<bool?>('isEnabled');
     this.name = registerOutput<String>('name');
-    notificationsByRole = registerOutput<SecurityContactPropertiesNotificationsByRoleResponse?>('notificationsByRole', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityContactPropertiesNotificationsByRoleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationsSources = registerOutput<List<dynamic>?>('notificationsSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    notificationsByRole =
+        registerOutput<SecurityContactPropertiesNotificationsByRoleResponse?>(
+          'notificationsByRole',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityContactPropertiesNotificationsByRoleResponse.fromMap,
+          ),
+        );
+    notificationsSources = registerOutput<List<dynamic>?>(
+      'notificationsSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     phone = registerOutput<String?>('phone');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -316,11 +345,28 @@ class SecurityContact extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     emails = registerOutput<String?>('emails');
     isEnabled = registerOutput<bool?>('isEnabled');
-    this.name = registerOutput<String>('name');
-    notificationsByRole = registerOutput<SecurityContactPropertiesNotificationsByRoleResponse?>('notificationsByRole', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityContactPropertiesNotificationsByRoleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    notificationsSources = registerOutput<List<dynamic>?>('notificationsSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    name = registerOutput<String>('name');
+    notificationsByRole =
+        registerOutput<SecurityContactPropertiesNotificationsByRoleResponse?>(
+          'notificationsByRole',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecurityContactPropertiesNotificationsByRoleResponse.fromMap,
+          ),
+        );
+    notificationsSources = registerOutput<List<dynamic>?>(
+      'notificationsSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     phone = registerOutput<String?>('phone');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

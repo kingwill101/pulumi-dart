@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The tracking correlation context.
-class TrackingCorrelationContextResponse {
+class const TrackingCorrelationContextResponse({
   /// The operation name for correlation context.
-  final pulumi.Input<String?>? operationName;
+  final pulumi.Input<String?>? operationName,
+
   /// The operation type for correlation context.
-  final pulumi.Input<String?>? operationType;
+  final pulumi.Input<String?>? operationType,
+
   /// The name of the correlation property.
-  final pulumi.Input<String?>? propertyName;
+  final pulumi.Input<String?>? propertyName,
+
   /// The template expression for correlation context property value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TrackingCorrelationContextResponse].
-  /// [operationName] The operation name for correlation context.
-  /// [operationType] The operation type for correlation context.
-  /// [propertyName] The name of the correlation property.
-  /// [value] The template expression for correlation context property value.
-  const TrackingCorrelationContextResponse({
-    this.operationName,
-    this.operationType,
-    this.propertyName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operationName': ?operationName,
@@ -34,12 +25,21 @@ class TrackingCorrelationContextResponse {
     };
   }
 
-  factory TrackingCorrelationContextResponse.fromMap(Map<String, dynamic> map) {
-    return TrackingCorrelationContextResponse(
-      operationName: (() { final guardedValue = map['operationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operationType: (() { final guardedValue = map['operationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      propertyName: (() { final guardedValue = map['propertyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationName: pulumi.decodeOptionalInput(
+        map['operationName'],
+        pulumi.decodeString,
+      ),
+      operationType: pulumi.decodeOptionalInput(
+        map['operationType'],
+        pulumi.decodeString,
+      ),
+      propertyName: pulumi.decodeOptionalInput(
+        map['propertyName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

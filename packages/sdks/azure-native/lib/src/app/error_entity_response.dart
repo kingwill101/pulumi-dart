@@ -3,50 +3,59 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Body of the error response returned from the API.
-class ErrorEntityResponse {
+class const ErrorEntityResponse({
   /// Basic error code.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Error Details.
-  final pulumi.Input<List<ErrorEntityResponse>?>? details;
+  final pulumi.Input<List<ErrorEntityResponse>?>? details,
+
   /// Type of error.
-  final pulumi.Input<String?>? extendedCode;
+  final pulumi.Input<String?>? extendedCode,
+
   /// Inner errors.
-  final pulumi.Input<List<ErrorEntityResponse>?>? innerErrors;
+  final pulumi.Input<List<ErrorEntityResponse>?>? innerErrors,
+
   /// Any details of the error.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Message template.
-  final pulumi.Input<String?>? messageTemplate;
+  final pulumi.Input<String?>? messageTemplate,
+
   /// Parameters for the template.
-  final pulumi.Input<List<String>?>? parameters;
+  final pulumi.Input<List<String>?>? parameters,
+
   /// The error target.
-  final pulumi.Input<String?>? target;
-
-  /// Creates a new [ErrorEntityResponse].
-  /// [code] Basic error code.
-  /// [details] Error Details.
-  /// [extendedCode] Type of error.
-  /// [innerErrors] Inner errors.
-  /// [message] Any details of the error.
-  /// [messageTemplate] Message template.
-  /// [parameters] Parameters for the template.
-  /// [target] The error target.
-  const ErrorEntityResponse({
-    this.code,
-    this.details,
-    this.extendedCode,
-    this.innerErrors,
-    this.message,
-    this.messageTemplate,
-    this.parameters,
-    this.target,
-  });
-
+  final pulumi.Input<String?>? target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': ?code,
-      'details': ?pulumi.Input.mapOptionalInputValue<List<ErrorEntityResponse>, List<Map<String, dynamic>>>(details, (value) => pulumi.Input.encodeList<ErrorEntityResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'details':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ErrorEntityResponse>,
+            List<Map<String, dynamic>>
+          >(
+            details,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ErrorEntityResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'extendedCode': ?extendedCode,
-      'innerErrors': ?pulumi.Input.mapOptionalInputValue<List<ErrorEntityResponse>, List<Map<String, dynamic>>>(innerErrors, (value) => pulumi.Input.encodeList<ErrorEntityResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'innerErrors':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ErrorEntityResponse>,
+            List<Map<String, dynamic>>
+          >(
+            innerErrors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ErrorEntityResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'message': ?message,
       'messageTemplate': ?messageTemplate,
       'parameters': ?parameters,
@@ -54,16 +63,31 @@ class ErrorEntityResponse {
     };
   }
 
-  factory ErrorEntityResponse.fromMap(Map<String, dynamic> map) {
-    return ErrorEntityResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ErrorEntityResponse>(guardedValue, (value) => ErrorEntityResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      extendedCode: (() { final guardedValue = map['extendedCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      innerErrors: (() { final guardedValue = map['innerErrors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ErrorEntityResponse>(guardedValue, (value) => ErrorEntityResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      messageTemplate: (() { final guardedValue = map['messageTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      details: pulumi.decodeOptionalInput(
+        map['details'],
+        (value) => pulumi.decodeObjectList(value, ErrorEntityResponse.fromMap),
+      ),
+      extendedCode: pulumi.decodeOptionalInput(
+        map['extendedCode'],
+        pulumi.decodeString,
+      ),
+      innerErrors: pulumi.decodeOptionalInput(
+        map['innerErrors'],
+        (value) => pulumi.decodeObjectList(value, ErrorEntityResponse.fromMap),
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      messageTemplate: pulumi.decodeOptionalInput(
+        map['messageTemplate'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
     );
   }
 }

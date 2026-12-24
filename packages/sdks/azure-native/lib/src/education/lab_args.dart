@@ -1,59 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'amount.dart';
 
 /// {@template pulumi_education_lab_args_doc}
 /// The set of arguments for Lab.
 /// {@endtemplate}
 /// {@macro pulumi_education_lab_args_doc}
-class LabArgs {
+class const LabArgs({
   /// The name of the billing account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The name of the billing profile.
-  final pulumi.Input<String> billingProfileName;
+  required final pulumi.Input<String> billingProfileName,
+
   /// Default monetary cap for each student in this lab
-  final pulumi.Input<Amount> budgetPerStudent;
+  required final pulumi.Input<Amount> budgetPerStudent,
+
   /// The type of currency being used for the value.
-  final pulumi.Input<String?>? currency;
+  final pulumi.Input<String?>? currency,
+
   /// Detail description of this lab
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Lab Display Name
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Default expiration date for each student in this lab
-  final pulumi.Input<String> expirationDate;
+  required final pulumi.Input<String> expirationDate,
+
   /// The name of the invoice section.
-  final pulumi.Input<String> invoiceSectionName;
+  required final pulumi.Input<String> invoiceSectionName,
+
   /// Amount value.
-  final pulumi.Input<double?>? value;
-
-  /// Creates a new [LabArgs].
-  /// [billingAccountName] The name of the billing account.
-  /// [billingProfileName] The name of the billing profile.
-  /// [budgetPerStudent] Default monetary cap for each student in this lab
-  /// [currency] The type of currency being used for the value.
-  /// [description] Detail description of this lab
-  /// [displayName] Lab Display Name
-  /// [expirationDate] Default expiration date for each student in this lab
-  /// [invoiceSectionName] The name of the invoice section.
-  /// [value] Amount value.
-  const LabArgs({
-    required this.billingAccountName,
-    required this.billingProfileName,
-    required this.budgetPerStudent,
-    this.currency,
-    required this.description,
-    required this.displayName,
-    required this.expirationDate,
-    required this.invoiceSectionName,
-    this.value,
-  });
-
+  final pulumi.Input<double?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
       'billingProfileName': billingProfileName,
-      'budgetPerStudent': pulumi.Input.mapInputValue<Amount, Map<String, dynamic>>(budgetPerStudent, (value) => value.toMap()),
+      'budgetPerStudent':
+          pulumi.Input.mapInputValue<Amount, Map<String, dynamic>>(
+            budgetPerStudent,
+            (value) => value.toMap(),
+          ),
       'currency': ?currency,
       'description': description,
       'displayName': displayName,
@@ -63,17 +54,35 @@ class LabArgs {
     };
   }
 
-  factory LabArgs.fromMap(Map<String, dynamic> map) {
-    return LabArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      billingProfileName: pulumi.Input.fromValue(map['billingProfileName'] as String),
-      budgetPerStudent: pulumi.Input.fromValue(Amount.fromMap((map['budgetPerStudent']! as Map).cast<String, dynamic>())),
-      currency: (() { final guardedValue = map['currency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      expirationDate: pulumi.Input.fromValue(map['expirationDate'] as String),
-      invoiceSectionName: pulumi.Input.fromValue(map['invoiceSectionName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingProfileName: pulumi.decodeInput(
+        map['billingProfileName'],
+        pulumi.decodeString,
+      ),
+      budgetPerStudent: pulumi.decodeObjectInput(
+        map['budgetPerStudent'],
+        Amount.fromMap,
+      ),
+      currency: pulumi.decodeOptionalInput(
+        map['currency'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      expirationDate: pulumi.decodeInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      invoiceSectionName: pulumi.decodeInput(
+        map['invoiceSectionName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeNumber),
     );
   }
 }

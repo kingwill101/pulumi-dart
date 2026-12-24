@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the database.
-enum DatabaseState implements pulumi.PulumiEnum<String> {
+enum DatabaseState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueOnline("Online"),
   valueRestoring("Restoring"),
   valueRecovering("Recovering"),
@@ -12,16 +13,16 @@ enum DatabaseState implements pulumi.PulumiEnum<String> {
   valueCopying("Copying"),
   valueOfflineSecondary("OfflineSecondary");
 
-  const DatabaseState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabaseState fromValue(String value) {
-    for (final item in DatabaseState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabaseState value: $value');
-  }
+  static DatabaseState fromValue(String value) => switch (value) {
+    "Online" => .valueOnline,
+    "Restoring" => .valueRestoring,
+    "Recovering" => .valueRecovering,
+    "RecoveryPending" => .valueRecoveryPending,
+    "Suspect" => .valueSuspect,
+    "Emergency" => .valueEmergency,
+    "Offline" => .valueOffline,
+    "Copying" => .valueCopying,
+    "OfflineSecondary" => .valueOfflineSecondary,
+    _ => throw ArgumentError('Unknown DatabaseState value: $value'),
+  };
 }

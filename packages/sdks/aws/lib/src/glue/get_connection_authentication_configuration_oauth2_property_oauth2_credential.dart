@@ -2,43 +2,41 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConnectionAuthenticationConfigurationOauth2PropertyOauth2Credential {
+class const GetConnectionAuthenticationConfigurationOauth2PropertyOauth2Credential({
   /// Access token used for OAuth2 authentication.
-  final pulumi.Input<String> accessToken;
+  required final pulumi.Input<String> accessToken,
+
   /// JWT token used for OAuth2 authentication.
-  final pulumi.Input<String> jwtToken;
+  required final pulumi.Input<String> jwtToken,
+
   /// Refresh token used for OAuth2 authentication.
-  final pulumi.Input<String> refreshToken;
+  required final pulumi.Input<String> refreshToken,
+
   /// Client secret of the user-managed client application.
-  final pulumi.Input<String> userManagedClientApplicationClientSecret;
-
-  /// Creates a new [GetConnectionAuthenticationConfigurationOauth2PropertyOauth2Credential].
-  /// [accessToken] Access token used for OAuth2 authentication.
-  /// [jwtToken] JWT token used for OAuth2 authentication.
-  /// [refreshToken] Refresh token used for OAuth2 authentication.
-  /// [userManagedClientApplicationClientSecret] Client secret of the user-managed client application.
-  const GetConnectionAuthenticationConfigurationOauth2PropertyOauth2Credential({
-    required this.accessToken,
-    required this.jwtToken,
-    required this.refreshToken,
-    required this.userManagedClientApplicationClientSecret,
-  });
-
+  required final pulumi.Input<String> userManagedClientApplicationClientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': accessToken,
       'jwtToken': jwtToken,
       'refreshToken': refreshToken,
-      'userManagedClientApplicationClientSecret': userManagedClientApplicationClientSecret,
+      'userManagedClientApplicationClientSecret':
+          userManagedClientApplicationClientSecret,
     };
   }
 
-  factory GetConnectionAuthenticationConfigurationOauth2PropertyOauth2Credential.fromMap(Map<String, dynamic> map) {
-    return GetConnectionAuthenticationConfigurationOauth2PropertyOauth2Credential(
-      accessToken: pulumi.Input.fromValue(map['accessToken'] as String),
-      jwtToken: pulumi.Input.fromValue(map['jwtToken'] as String),
-      refreshToken: pulumi.Input.fromValue(map['refreshToken'] as String),
-      userManagedClientApplicationClientSecret: pulumi.Input.fromValue(map['userManagedClientApplicationClientSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessToken: pulumi.decodeInput(map['accessToken'], pulumi.decodeString),
+      jwtToken: pulumi.decodeInput(map['jwtToken'], pulumi.decodeString),
+      refreshToken: pulumi.decodeInput(
+        map['refreshToken'],
+        pulumi.decodeString,
+      ),
+      userManagedClientApplicationClientSecret: pulumi.decodeInput(
+        map['userManagedClientApplicationClientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

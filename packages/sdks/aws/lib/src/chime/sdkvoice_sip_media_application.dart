@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sdkvoice_sip_media_application_args.dart';
 import 'sdkvoice_sip_media_application_endpoints.dart';
 import 'sdkvoice_sip_media_application_state.dart';
@@ -152,18 +153,24 @@ import 'sdkvoice_sip_media_application_state.dart';
 class SdkvoiceSipMediaApplication extends pulumi.CustomResource {
   /// ARN of the AWS Chime SDK Voice Sip Media Application
   late final pulumi.Output<String> arn;
+
   /// The AWS Region in which the AWS Chime SDK Voice Sip Media Application is created.
   late final pulumi.Output<String> awsRegion;
+
   /// List of endpoints (Lambda ARNs) specified for the SIP media application. Currently, only one endpoint is supported. See `endpoints`.
   late final pulumi.Output<SdkvoiceSipMediaApplicationEndpoints> endpoints;
+
   /// The name of the AWS Chime SDK Voice Sip Media Application.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -176,18 +183,36 @@ class SdkvoiceSipMediaApplication extends pulumi.CustomResource {
     SdkvoiceSipMediaApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/sdkvoiceSipMediaApplication:SdkvoiceSipMediaApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:chime/sdkvoiceSipMediaApplication:SdkvoiceSipMediaApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsRegion = registerOutput<String>('awsRegion');
-    endpoints = registerOutput<SdkvoiceSipMediaApplicationEndpoints>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceSipMediaApplicationEndpoints.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<SdkvoiceSipMediaApplicationEndpoints>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SdkvoiceSipMediaApplicationEndpoints.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [SdkvoiceSipMediaApplication] resource's state with the given [name] and [id].
@@ -209,18 +234,36 @@ class SdkvoiceSipMediaApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/sdkvoiceSipMediaApplication:SdkvoiceSipMediaApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:chime/sdkvoiceSipMediaApplication:SdkvoiceSipMediaApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsRegion = registerOutput<String>('awsRegion');
-    endpoints = registerOutput<SdkvoiceSipMediaApplicationEndpoints>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceSipMediaApplicationEndpoints.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpoints = registerOutput<SdkvoiceSipMediaApplicationEndpoints>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SdkvoiceSipMediaApplicationEndpoints.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SdkvoiceSipMediaApplication] resource.
@@ -234,10 +277,28 @@ class SdkvoiceSipMediaApplication extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     awsRegion = registerOutput<String>('awsRegion');
-    endpoints = registerOutput<SdkvoiceSipMediaApplicationEndpoints>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceSipMediaApplicationEndpoints.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    endpoints = registerOutput<SdkvoiceSipMediaApplicationEndpoints>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SdkvoiceSipMediaApplicationEndpoints.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_broker_node_group_info.dart';
 import 'cluster_client_authentication.dart';
@@ -1374,72 +1375,106 @@ import 'cluster_state.dart';
 class Cluster extends pulumi.CustomResource {
   /// ARN of the MSK cluster.
   late final pulumi.Output<String> arn;
+
   /// Comma separated list of one or more hostname:port pairs of kafka brokers suitable to bootstrap connectivity to the kafka cluster. Contains a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `PLAINTEXT` or `TLS_PLAINTEXT`. The resource sorts values alphabetically. AWS may not always return all endpoints so this value is not guaranteed to be stable across applies.
   late final pulumi.Output<String> bootstrapBrokers;
+
   /// One or more IPv6 DNS names (or IP addresses) and plaintext port pairs. For example, `2001:db8:1234:1a00:*:80,2001:db8:1234:1a02:*:80,2001:db8:1234:1a04:*:80`. This attribute will have a value if the cluster is configured with `broker_node_group_info.0.connectivity_info.0.network_type` set to `DUAL` and `encryption_info.0.encryption_in_transit.0.client_broker` is set to `PLAINTEXT` or `TLS_PLAINTEXT`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersIpv6;
+
   /// One or more DNS names (or IP addresses) and SASL IAM port pairs. For example, `b-1-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9198,b-2-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9198,b-3-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9198`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.iam` is set to `true` and `broker_node_group_info.0.connectivity_info.0.public_access.0.type` is set to `SERVICE_PROVIDED_EIPS` and the cluster fulfill all other requirements for public access. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersPublicSaslIam;
+
   /// One or more DNS names (or IP addresses) and SASL SCRAM port pairs. For example, `b-1-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9196,b-2-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9196,b-3-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9196`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.scram` is set to `true` and `broker_node_group_info.0.connectivity_info.0.public_access.0.type` is set to `SERVICE_PROVIDED_EIPS` and the cluster fulfill all other requirements for public access. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersPublicSaslScram;
+
   /// One or more DNS names (or IP addresses) and TLS port pairs. For example, `b-1-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9194,b-2-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9194,b-3-public.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9194`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `broker_node_group_info.0.connectivity_info.0.public_access.0.type` is set to `SERVICE_PROVIDED_EIPS` and the cluster fulfill all other requirements for public access. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersPublicTls;
+
   /// One or more DNS names (or IP addresses) and SASL IAM port pairs. For example, `b-1.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9098,b-2.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9098,b-3.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9098`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.iam` is set to `true`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersSaslIam;
+
   /// One or more IPv6 DNS names (or IP addresses) and SASL IAM port pairs. This attribute will have a value if the cluster is configured with `broker_node_group_info.0.connectivity_info.0.network_type` set to `DUAL` and `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.iam` is set to `true`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersSaslIamIpv6;
+
   /// One or more DNS names (or IP addresses) and SASL SCRAM port pairs. For example, `b-1.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9096,b-2.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9096,b-3.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9096`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.scram` is set to `true`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersSaslScram;
+
   /// One or more IPv6 DNS names (or IP addresses) and SASL SCRAM port pairs. This attribute will have a value if the cluster is configured with `broker_node_group_info.0.connectivity_info.0.network_type` set to `DUAL` and `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS` and `client_authentication.0.sasl.0.scram` is set to `true`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersSaslScramIpv6;
+
   /// One or more DNS names (or IP addresses) and TLS port pairs. For example, `b-1.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9094,b-2.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9094,b-3.exampleClusterName.abcde.c2.kafka.us-east-1.amazonaws.com:9094`. This attribute will have a value if `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersTls;
+
   /// One or more IPv6 DNS names (or IP addresses) and TLS port pairs. This attribute will have a value if the cluster is configured with `broker_node_group_info.0.connectivity_info.0.network_type` set to `DUAL` and `encryption_info.0.encryption_in_transit.0.client_broker` is set to `TLS_PLAINTEXT` or `TLS`. The resource sorts the list alphabetically. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersTlsIpv6;
+
   /// One or more DNS names (or IP addresses) and SASL IAM port pairs for VPC connectivity. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersVpcConnectivitySaslIam;
+
   /// One or more DNS names (or IP addresses) and SASL SCRAM port pairs for VPC connectivity. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersVpcConnectivitySaslScram;
+
   /// One or more DNS names (or IP addresses) and TLS port pairs for VPC connectivity. AWS may not always return all endpoints so the values may not be stable across applies.
   late final pulumi.Output<String> bootstrapBrokersVpcConnectivityTls;
+
   /// Configuration block for the broker nodes of the Kafka cluster. See `brokerNodeGroupInfo` Block below.
   late final pulumi.Output<ClusterBrokerNodeGroupInfo> brokerNodeGroupInfo;
+
   /// Configuration block for specifying a client authentication. See `clientAuthentication` Block below.
   late final pulumi.Output<ClusterClientAuthentication?> clientAuthentication;
+
   /// Name of the MSK cluster.
   late final pulumi.Output<String> clusterName;
+
   /// UUID of the MSK cluster, for use in IAM policies.
   late final pulumi.Output<String> clusterUuid;
+
   /// Configuration block for specifying an MSK Configuration to attach to Kafka brokers. See `configurationInfo` Block below.
   late final pulumi.Output<ClusterConfigurationInfo?> configurationInfo;
+
   /// Current version of the MSK Cluster used for updates, e.g., `K13V1IB3VIYZZH`
   late final pulumi.Output<String> currentVersion;
+
   /// Status indicating whether Amazon MSK requires customer action for the cluster. Valid values are `NONE`, `ACTION_RECOMMENDED`, and `CRITICAL_ACTION_REQUIRED`.
   late final pulumi.Output<String> customerActionStatus;
+
   /// Configuration block for specifying encryption. See `encryptionInfo` Block below.
   late final pulumi.Output<ClusterEncryptionInfo?> encryptionInfo;
+
   /// Desired enhanced MSK CloudWatch monitoring level. See [Monitoring Amazon MSK with Amazon CloudWatch](https://docs.aws.amazon.com/msk/latest/developerguide/monitoring.html).
   late final pulumi.Output<String?> enhancedMonitoring;
+
   /// Desired Kafka software version.
   late final pulumi.Output<String> kafkaVersion;
+
   /// Configuration block for streaming broker logs to Cloudwatch/S3/Kinesis Firehose. See `loggingInfo` Block below.
   late final pulumi.Output<ClusterLoggingInfo?> loggingInfo;
+
   /// Desired total number of broker nodes in the kafka cluster. It must be a multiple of the number of specified client subnets.
   late final pulumi.Output<int> numberOfBrokerNodes;
+
   /// Configuration block for JMX and Node monitoring for the MSK cluster. See `openMonitoring` Block below.
   late final pulumi.Output<ClusterOpenMonitoring?> openMonitoring;
+
   /// Configuration block for intelligent rebalancing. See `rebalancing` Block below. Only applicable to MSK Provisioned clusters with Express brokers.
   late final pulumi.Output<ClusterRebalancing> rebalancing;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Controls storage mode for supported storage tiers. Valid values are: `LOCAL` or `TIERED`.
   late final pulumi.Output<String> storageMode;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Comma separated list of one or more hostname:port pairs to use to connect to the Apache Zookeeper cluster. The returned values are sorted alphabetically. The AWS API may not return all endpoints, so this value is not guaranteed to be stable across applies.
   late final pulumi.Output<String> zookeeperConnectString;
+
   /// Comma separated list of one or more hostname:port pairs to use to connect to the Apache Zookeeper cluster via TLS. The returned values are sorted alphabetically. The AWS API may not return all endpoints, so this value is not guaranteed to be stable across applies.
   late final pulumi.Output<String> zookeeperConnectStringTls;
 
@@ -1452,46 +1487,106 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     bootstrapBrokers = registerOutput<String>('bootstrapBrokers');
     bootstrapBrokersIpv6 = registerOutput<String>('bootstrapBrokersIpv6');
-    bootstrapBrokersPublicSaslIam = registerOutput<String>('bootstrapBrokersPublicSaslIam');
-    bootstrapBrokersPublicSaslScram = registerOutput<String>('bootstrapBrokersPublicSaslScram');
-    bootstrapBrokersPublicTls = registerOutput<String>('bootstrapBrokersPublicTls');
+    bootstrapBrokersPublicSaslIam = registerOutput<String>(
+      'bootstrapBrokersPublicSaslIam',
+    );
+    bootstrapBrokersPublicSaslScram = registerOutput<String>(
+      'bootstrapBrokersPublicSaslScram',
+    );
+    bootstrapBrokersPublicTls = registerOutput<String>(
+      'bootstrapBrokersPublicTls',
+    );
     bootstrapBrokersSaslIam = registerOutput<String>('bootstrapBrokersSaslIam');
-    bootstrapBrokersSaslIamIpv6 = registerOutput<String>('bootstrapBrokersSaslIamIpv6');
-    bootstrapBrokersSaslScram = registerOutput<String>('bootstrapBrokersSaslScram');
-    bootstrapBrokersSaslScramIpv6 = registerOutput<String>('bootstrapBrokersSaslScramIpv6');
+    bootstrapBrokersSaslIamIpv6 = registerOutput<String>(
+      'bootstrapBrokersSaslIamIpv6',
+    );
+    bootstrapBrokersSaslScram = registerOutput<String>(
+      'bootstrapBrokersSaslScram',
+    );
+    bootstrapBrokersSaslScramIpv6 = registerOutput<String>(
+      'bootstrapBrokersSaslScramIpv6',
+    );
     bootstrapBrokersTls = registerOutput<String>('bootstrapBrokersTls');
     bootstrapBrokersTlsIpv6 = registerOutput<String>('bootstrapBrokersTlsIpv6');
-    bootstrapBrokersVpcConnectivitySaslIam = registerOutput<String>('bootstrapBrokersVpcConnectivitySaslIam');
-    bootstrapBrokersVpcConnectivitySaslScram = registerOutput<String>('bootstrapBrokersVpcConnectivitySaslScram');
-    bootstrapBrokersVpcConnectivityTls = registerOutput<String>('bootstrapBrokersVpcConnectivityTls');
-    brokerNodeGroupInfo = registerOutput<ClusterBrokerNodeGroupInfo>('brokerNodeGroupInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBrokerNodeGroupInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientAuthentication = registerOutput<ClusterClientAuthentication?>('clientAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bootstrapBrokersVpcConnectivitySaslIam = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivitySaslIam',
+    );
+    bootstrapBrokersVpcConnectivitySaslScram = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivitySaslScram',
+    );
+    bootstrapBrokersVpcConnectivityTls = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivityTls',
+    );
+    brokerNodeGroupInfo = registerOutput<ClusterBrokerNodeGroupInfo>(
+      'brokerNodeGroupInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBrokerNodeGroupInfo.fromMap),
+    );
+    clientAuthentication = registerOutput<ClusterClientAuthentication?>(
+      'clientAuthentication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClientAuthentication.fromMap),
+    );
     clusterName = registerOutput<String>('clusterName');
     clusterUuid = registerOutput<String>('clusterUuid');
-    configurationInfo = registerOutput<ClusterConfigurationInfo?>('configurationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationInfo = registerOutput<ClusterConfigurationInfo?>(
+      'configurationInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfigurationInfo.fromMap),
+    );
     currentVersion = registerOutput<String>('currentVersion');
     customerActionStatus = registerOutput<String>('customerActionStatus');
-    encryptionInfo = registerOutput<ClusterEncryptionInfo?>('encryptionInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEncryptionInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionInfo = registerOutput<ClusterEncryptionInfo?>(
+      'encryptionInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEncryptionInfo.fromMap),
+    );
     enhancedMonitoring = registerOutput<String?>('enhancedMonitoring');
     kafkaVersion = registerOutput<String>('kafkaVersion');
-    loggingInfo = registerOutput<ClusterLoggingInfo?>('loggingInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingInfo = registerOutput<ClusterLoggingInfo?>(
+      'loggingInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterLoggingInfo.fromMap),
+    );
     numberOfBrokerNodes = registerOutput<int>('numberOfBrokerNodes');
-    openMonitoring = registerOutput<ClusterOpenMonitoring?>('openMonitoring', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterOpenMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rebalancing = registerOutput<ClusterRebalancing>('rebalancing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRebalancing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openMonitoring = registerOutput<ClusterOpenMonitoring?>(
+      'openMonitoring',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterOpenMonitoring.fromMap),
+    );
+    rebalancing = registerOutput<ClusterRebalancing>(
+      'rebalancing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRebalancing.fromMap),
+    );
     region = registerOutput<String>('region');
     storageMode = registerOutput<String>('storageMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zookeeperConnectString = registerOutput<String>('zookeeperConnectString');
-    zookeeperConnectStringTls = registerOutput<String>('zookeeperConnectStringTls');
+    zookeeperConnectStringTls = registerOutput<String>(
+      'zookeeperConnectStringTls',
+    );
   }
 
   /// Gets an existing [Cluster] resource's state with the given [name] and [id].
@@ -1513,46 +1608,106 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     bootstrapBrokers = registerOutput<String>('bootstrapBrokers');
     bootstrapBrokersIpv6 = registerOutput<String>('bootstrapBrokersIpv6');
-    bootstrapBrokersPublicSaslIam = registerOutput<String>('bootstrapBrokersPublicSaslIam');
-    bootstrapBrokersPublicSaslScram = registerOutput<String>('bootstrapBrokersPublicSaslScram');
-    bootstrapBrokersPublicTls = registerOutput<String>('bootstrapBrokersPublicTls');
+    bootstrapBrokersPublicSaslIam = registerOutput<String>(
+      'bootstrapBrokersPublicSaslIam',
+    );
+    bootstrapBrokersPublicSaslScram = registerOutput<String>(
+      'bootstrapBrokersPublicSaslScram',
+    );
+    bootstrapBrokersPublicTls = registerOutput<String>(
+      'bootstrapBrokersPublicTls',
+    );
     bootstrapBrokersSaslIam = registerOutput<String>('bootstrapBrokersSaslIam');
-    bootstrapBrokersSaslIamIpv6 = registerOutput<String>('bootstrapBrokersSaslIamIpv6');
-    bootstrapBrokersSaslScram = registerOutput<String>('bootstrapBrokersSaslScram');
-    bootstrapBrokersSaslScramIpv6 = registerOutput<String>('bootstrapBrokersSaslScramIpv6');
+    bootstrapBrokersSaslIamIpv6 = registerOutput<String>(
+      'bootstrapBrokersSaslIamIpv6',
+    );
+    bootstrapBrokersSaslScram = registerOutput<String>(
+      'bootstrapBrokersSaslScram',
+    );
+    bootstrapBrokersSaslScramIpv6 = registerOutput<String>(
+      'bootstrapBrokersSaslScramIpv6',
+    );
     bootstrapBrokersTls = registerOutput<String>('bootstrapBrokersTls');
     bootstrapBrokersTlsIpv6 = registerOutput<String>('bootstrapBrokersTlsIpv6');
-    bootstrapBrokersVpcConnectivitySaslIam = registerOutput<String>('bootstrapBrokersVpcConnectivitySaslIam');
-    bootstrapBrokersVpcConnectivitySaslScram = registerOutput<String>('bootstrapBrokersVpcConnectivitySaslScram');
-    bootstrapBrokersVpcConnectivityTls = registerOutput<String>('bootstrapBrokersVpcConnectivityTls');
-    brokerNodeGroupInfo = registerOutput<ClusterBrokerNodeGroupInfo>('brokerNodeGroupInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBrokerNodeGroupInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientAuthentication = registerOutput<ClusterClientAuthentication?>('clientAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bootstrapBrokersVpcConnectivitySaslIam = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivitySaslIam',
+    );
+    bootstrapBrokersVpcConnectivitySaslScram = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivitySaslScram',
+    );
+    bootstrapBrokersVpcConnectivityTls = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivityTls',
+    );
+    brokerNodeGroupInfo = registerOutput<ClusterBrokerNodeGroupInfo>(
+      'brokerNodeGroupInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBrokerNodeGroupInfo.fromMap),
+    );
+    clientAuthentication = registerOutput<ClusterClientAuthentication?>(
+      'clientAuthentication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClientAuthentication.fromMap),
+    );
     clusterName = registerOutput<String>('clusterName');
     clusterUuid = registerOutput<String>('clusterUuid');
-    configurationInfo = registerOutput<ClusterConfigurationInfo?>('configurationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationInfo = registerOutput<ClusterConfigurationInfo?>(
+      'configurationInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfigurationInfo.fromMap),
+    );
     currentVersion = registerOutput<String>('currentVersion');
     customerActionStatus = registerOutput<String>('customerActionStatus');
-    encryptionInfo = registerOutput<ClusterEncryptionInfo?>('encryptionInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEncryptionInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionInfo = registerOutput<ClusterEncryptionInfo?>(
+      'encryptionInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEncryptionInfo.fromMap),
+    );
     enhancedMonitoring = registerOutput<String?>('enhancedMonitoring');
     kafkaVersion = registerOutput<String>('kafkaVersion');
-    loggingInfo = registerOutput<ClusterLoggingInfo?>('loggingInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingInfo = registerOutput<ClusterLoggingInfo?>(
+      'loggingInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterLoggingInfo.fromMap),
+    );
     numberOfBrokerNodes = registerOutput<int>('numberOfBrokerNodes');
-    openMonitoring = registerOutput<ClusterOpenMonitoring?>('openMonitoring', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterOpenMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rebalancing = registerOutput<ClusterRebalancing>('rebalancing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRebalancing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openMonitoring = registerOutput<ClusterOpenMonitoring?>(
+      'openMonitoring',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterOpenMonitoring.fromMap),
+    );
+    rebalancing = registerOutput<ClusterRebalancing>(
+      'rebalancing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRebalancing.fromMap),
+    );
     region = registerOutput<String>('region');
     storageMode = registerOutput<String>('storageMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zookeeperConnectString = registerOutput<String>('zookeeperConnectString');
-    zookeeperConnectStringTls = registerOutput<String>('zookeeperConnectStringTls');
+    zookeeperConnectStringTls = registerOutput<String>(
+      'zookeeperConnectStringTls',
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -1567,37 +1722,97 @@ class Cluster extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     bootstrapBrokers = registerOutput<String>('bootstrapBrokers');
     bootstrapBrokersIpv6 = registerOutput<String>('bootstrapBrokersIpv6');
-    bootstrapBrokersPublicSaslIam = registerOutput<String>('bootstrapBrokersPublicSaslIam');
-    bootstrapBrokersPublicSaslScram = registerOutput<String>('bootstrapBrokersPublicSaslScram');
-    bootstrapBrokersPublicTls = registerOutput<String>('bootstrapBrokersPublicTls');
+    bootstrapBrokersPublicSaslIam = registerOutput<String>(
+      'bootstrapBrokersPublicSaslIam',
+    );
+    bootstrapBrokersPublicSaslScram = registerOutput<String>(
+      'bootstrapBrokersPublicSaslScram',
+    );
+    bootstrapBrokersPublicTls = registerOutput<String>(
+      'bootstrapBrokersPublicTls',
+    );
     bootstrapBrokersSaslIam = registerOutput<String>('bootstrapBrokersSaslIam');
-    bootstrapBrokersSaslIamIpv6 = registerOutput<String>('bootstrapBrokersSaslIamIpv6');
-    bootstrapBrokersSaslScram = registerOutput<String>('bootstrapBrokersSaslScram');
-    bootstrapBrokersSaslScramIpv6 = registerOutput<String>('bootstrapBrokersSaslScramIpv6');
+    bootstrapBrokersSaslIamIpv6 = registerOutput<String>(
+      'bootstrapBrokersSaslIamIpv6',
+    );
+    bootstrapBrokersSaslScram = registerOutput<String>(
+      'bootstrapBrokersSaslScram',
+    );
+    bootstrapBrokersSaslScramIpv6 = registerOutput<String>(
+      'bootstrapBrokersSaslScramIpv6',
+    );
     bootstrapBrokersTls = registerOutput<String>('bootstrapBrokersTls');
     bootstrapBrokersTlsIpv6 = registerOutput<String>('bootstrapBrokersTlsIpv6');
-    bootstrapBrokersVpcConnectivitySaslIam = registerOutput<String>('bootstrapBrokersVpcConnectivitySaslIam');
-    bootstrapBrokersVpcConnectivitySaslScram = registerOutput<String>('bootstrapBrokersVpcConnectivitySaslScram');
-    bootstrapBrokersVpcConnectivityTls = registerOutput<String>('bootstrapBrokersVpcConnectivityTls');
-    brokerNodeGroupInfo = registerOutput<ClusterBrokerNodeGroupInfo>('brokerNodeGroupInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterBrokerNodeGroupInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientAuthentication = registerOutput<ClusterClientAuthentication?>('clientAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bootstrapBrokersVpcConnectivitySaslIam = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivitySaslIam',
+    );
+    bootstrapBrokersVpcConnectivitySaslScram = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivitySaslScram',
+    );
+    bootstrapBrokersVpcConnectivityTls = registerOutput<String>(
+      'bootstrapBrokersVpcConnectivityTls',
+    );
+    brokerNodeGroupInfo = registerOutput<ClusterBrokerNodeGroupInfo>(
+      'brokerNodeGroupInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterBrokerNodeGroupInfo.fromMap),
+    );
+    clientAuthentication = registerOutput<ClusterClientAuthentication?>(
+      'clientAuthentication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterClientAuthentication.fromMap),
+    );
     clusterName = registerOutput<String>('clusterName');
     clusterUuid = registerOutput<String>('clusterUuid');
-    configurationInfo = registerOutput<ClusterConfigurationInfo?>('configurationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationInfo = registerOutput<ClusterConfigurationInfo?>(
+      'configurationInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterConfigurationInfo.fromMap),
+    );
     currentVersion = registerOutput<String>('currentVersion');
     customerActionStatus = registerOutput<String>('customerActionStatus');
-    encryptionInfo = registerOutput<ClusterEncryptionInfo?>('encryptionInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterEncryptionInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionInfo = registerOutput<ClusterEncryptionInfo?>(
+      'encryptionInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterEncryptionInfo.fromMap),
+    );
     enhancedMonitoring = registerOutput<String?>('enhancedMonitoring');
     kafkaVersion = registerOutput<String>('kafkaVersion');
-    loggingInfo = registerOutput<ClusterLoggingInfo?>('loggingInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loggingInfo = registerOutput<ClusterLoggingInfo?>(
+      'loggingInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterLoggingInfo.fromMap),
+    );
     numberOfBrokerNodes = registerOutput<int>('numberOfBrokerNodes');
-    openMonitoring = registerOutput<ClusterOpenMonitoring?>('openMonitoring', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterOpenMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rebalancing = registerOutput<ClusterRebalancing>('rebalancing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterRebalancing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openMonitoring = registerOutput<ClusterOpenMonitoring?>(
+      'openMonitoring',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterOpenMonitoring.fromMap),
+    );
+    rebalancing = registerOutput<ClusterRebalancing>(
+      'rebalancing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterRebalancing.fromMap),
+    );
     region = registerOutput<String>('region');
     storageMode = registerOutput<String>('storageMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     zookeeperConnectString = registerOutput<String>('zookeeperConnectString');
-    zookeeperConnectStringTls = registerOutput<String>('zookeeperConnectStringTls');
+    zookeeperConnectStringTls = registerOutput<String>(
+      'zookeeperConnectStringTls',
+    );
   }
 }

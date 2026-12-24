@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingRoleAssignmentByBillingAccount.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_billing_role_assignment_by_billing_account_args_doc}
-class GetBillingRoleAssignmentByBillingAccountArgs {
+class const GetBillingRoleAssignmentByBillingAccountArgs({
   /// The ID that uniquely identifies a billing account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The ID that uniquely identifies a role assignment.
-  final pulumi.Input<String> billingRoleAssignmentName;
-
-  /// Creates a new [GetBillingRoleAssignmentByBillingAccountArgs].
-  /// [billingAccountName] The ID that uniquely identifies a billing account.
-  /// [billingRoleAssignmentName] The ID that uniquely identifies a role assignment.
-  const GetBillingRoleAssignmentByBillingAccountArgs({
-    required this.billingAccountName,
-    required this.billingRoleAssignmentName,
-  });
-
+  required final pulumi.Input<String> billingRoleAssignmentName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -27,10 +20,16 @@ class GetBillingRoleAssignmentByBillingAccountArgs {
     };
   }
 
-  factory GetBillingRoleAssignmentByBillingAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingRoleAssignmentByBillingAccountArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      billingRoleAssignmentName: pulumi.Input.fromValue(map['billingRoleAssignmentName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingRoleAssignmentName: pulumi.decodeInput(
+        map['billingRoleAssignmentName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

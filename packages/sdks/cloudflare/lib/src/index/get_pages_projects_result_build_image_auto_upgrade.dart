@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultBuildImageAutoUpgrade {
+class const GetPagesProjectsResultBuildImageAutoUpgrade({
   /// The retired build image major version the project is set to.
-  final pulumi.Input<int> fromVersion;
+  required final pulumi.Input<int> fromVersion,
+
   /// The build image major version the project's builds run on.
-  final pulumi.Input<int> toVersion;
-
-  /// Creates a new [GetPagesProjectsResultBuildImageAutoUpgrade].
-  /// [fromVersion] The retired build image major version the project is set to.
-  /// [toVersion] The build image major version the project's builds run on.
-  const GetPagesProjectsResultBuildImageAutoUpgrade({
-    required this.fromVersion,
-    required this.toVersion,
-  });
-
+  required final pulumi.Input<int> toVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fromVersion': fromVersion,
@@ -23,10 +16,10 @@ class GetPagesProjectsResultBuildImageAutoUpgrade {
     };
   }
 
-  factory GetPagesProjectsResultBuildImageAutoUpgrade.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultBuildImageAutoUpgrade(
-      fromVersion: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['fromVersion'])),
-      toVersion: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['toVersion'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fromVersion: pulumi.decodeInput(map['fromVersion'], pulumi.decodeInt),
+      toVersion: pulumi.decodeInput(map['toVersion'], pulumi.decodeInt),
     );
   }
 }

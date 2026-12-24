@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterUpgradePolicy {
+class const GetClusterUpgradePolicy({
   /// Support type to use for the cluster.
-  final pulumi.Input<String> supportType;
-
-  /// Creates a new [GetClusterUpgradePolicy].
-  /// [supportType] Support type to use for the cluster.
-  const GetClusterUpgradePolicy({
-    required this.supportType,
-  });
-
+  required final pulumi.Input<String> supportType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'supportType': supportType,
-    };
+    return <String, dynamic>{'supportType': supportType};
   }
 
-  factory GetClusterUpgradePolicy.fromMap(Map<String, dynamic> map) {
-    return GetClusterUpgradePolicy(
-      supportType: pulumi.Input.fromValue(map['supportType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      supportType: pulumi.decodeInput(map['supportType'], pulumi.decodeString),
     );
   }
 }

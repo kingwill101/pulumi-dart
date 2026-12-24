@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_keyvaluemaps_entries_args.dart';
 import 'environment_keyvaluemaps_entries_state.dart';
 
@@ -656,11 +657,14 @@ class EnvironmentKeyvaluemapsEntries extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Apigee environment keyvalumaps Id associated with the Apigee environment,
   /// in the format `organizations/{{org_name}}/environments/{{env_name}}/keyvaluemaps/{{keyvaluemap_name}}`.
   late final pulumi.Output<String> envKeyvaluemapId;
+
   /// Required. Resource URI that can be used to identify the scope of the key value map entries.
   late final pulumi.Output<String> name;
+
   /// Required. Data or payload that is being retrieved and associated with the unique key.
   late final pulumi.Output<String> value;
 
@@ -673,11 +677,11 @@ class EnvironmentKeyvaluemapsEntries extends pulumi.CustomResource {
     EnvironmentKeyvaluemapsEntriesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentKeyvaluemapsEntries:EnvironmentKeyvaluemapsEntries',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/environmentKeyvaluemapsEntries:EnvironmentKeyvaluemapsEntries',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envKeyvaluemapId = registerOutput<String>('envKeyvaluemapId');
     this.name = registerOutput<String>('name');
@@ -703,11 +707,11 @@ class EnvironmentKeyvaluemapsEntries extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/environmentKeyvaluemapsEntries:EnvironmentKeyvaluemapsEntries',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/environmentKeyvaluemapsEntries:EnvironmentKeyvaluemapsEntries',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envKeyvaluemapId = registerOutput<String>('envKeyvaluemapId');
     this.name = registerOutput<String>('name');
@@ -725,7 +729,7 @@ class EnvironmentKeyvaluemapsEntries extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envKeyvaluemapId = registerOutput<String>('envKeyvaluemapId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     value = registerOutput<String>('value');
   }
 }

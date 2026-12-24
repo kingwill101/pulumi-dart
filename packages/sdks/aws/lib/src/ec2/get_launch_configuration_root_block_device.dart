@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLaunchConfigurationRootBlockDevice {
+class const GetLaunchConfigurationRootBlockDevice({
   /// Whether the EBS Volume will be deleted on instance termination.
-  final pulumi.Input<bool> deleteOnTermination;
+  required final pulumi.Input<bool> deleteOnTermination,
+
   /// Whether the volume is Encrypted.
-  final pulumi.Input<bool> encrypted;
+  required final pulumi.Input<bool> encrypted,
+
   /// Provisioned IOPs of the volume.
-  final pulumi.Input<int> iops;
+  required final pulumi.Input<int> iops,
+
   /// Throughput of the volume.
-  final pulumi.Input<int> throughput;
+  required final pulumi.Input<int> throughput,
+
   /// Size of the volume.
-  final pulumi.Input<int> volumeSize;
+  required final pulumi.Input<int> volumeSize,
+
   /// Type of the volume.
-  final pulumi.Input<String> volumeType;
-
-  /// Creates a new [GetLaunchConfigurationRootBlockDevice].
-  /// [deleteOnTermination] Whether the EBS Volume will be deleted on instance termination.
-  /// [encrypted] Whether the volume is Encrypted.
-  /// [iops] Provisioned IOPs of the volume.
-  /// [throughput] Throughput of the volume.
-  /// [volumeSize] Size of the volume.
-  /// [volumeType] Type of the volume.
-  const GetLaunchConfigurationRootBlockDevice({
-    required this.deleteOnTermination,
-    required this.encrypted,
-    required this.iops,
-    required this.throughput,
-    required this.volumeSize,
-    required this.volumeType,
-  });
-
+  required final pulumi.Input<String> volumeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteOnTermination': deleteOnTermination,
@@ -43,14 +32,17 @@ class GetLaunchConfigurationRootBlockDevice {
     };
   }
 
-  factory GetLaunchConfigurationRootBlockDevice.fromMap(Map<String, dynamic> map) {
-    return GetLaunchConfigurationRootBlockDevice(
-      deleteOnTermination: pulumi.Input.fromValue(map['deleteOnTermination'] as bool),
-      encrypted: pulumi.Input.fromValue(map['encrypted'] as bool),
-      iops: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['iops'])),
-      throughput: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['throughput'])),
-      volumeSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['volumeSize'])),
-      volumeType: pulumi.Input.fromValue(map['volumeType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteOnTermination: pulumi.decodeInput(
+        map['deleteOnTermination'],
+        pulumi.decodeBool,
+      ),
+      encrypted: pulumi.decodeInput(map['encrypted'], pulumi.decodeBool),
+      iops: pulumi.decodeInput(map['iops'], pulumi.decodeInt),
+      throughput: pulumi.decodeInput(map['throughput'], pulumi.decodeInt),
+      volumeSize: pulumi.decodeInput(map['volumeSize'], pulumi.decodeInt),
+      volumeType: pulumi.decodeInput(map['volumeType'], pulumi.decodeString),
     );
   }
 }

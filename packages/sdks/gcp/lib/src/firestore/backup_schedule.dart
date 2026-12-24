@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backup_schedule_args.dart';
 import 'backup_schedule_state.dart';
 import 'backup_schedule_weekly_recurrence.dart';
@@ -448,8 +449,10 @@ import 'backup_schedule_weekly_recurrence.dart';
 class BackupSchedule extends pulumi.CustomResource {
   /// For a schedule that runs daily.
   late final pulumi.Output<Map<String, dynamic>?> dailyRecurrence;
+
   /// The Firestore database id. Defaults to `"(default)"`.
   late final pulumi.Output<String?> database;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -457,16 +460,20 @@ class BackupSchedule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The unique backup schedule identifier across all locations and databases for the given project. Format:
   /// `projects/{{project}}/databases/{{database}}/backupSchedules/{{backupSchedule}}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// At what relative time in the future, compared to its creation time, the backup should be deleted, e.g. keep backups for 7 days.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
   /// You can set this to a value up to 14 weeks.
   late final pulumi.Output<String> retention;
+
   /// For a schedule that runs weekly on a specific day.
   /// Structure is documented below.
   late final pulumi.Output<BackupScheduleWeeklyRecurrence?> weeklyRecurrence;
@@ -480,18 +487,24 @@ class BackupSchedule extends pulumi.CustomResource {
     BackupScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/backupSchedule:BackupSchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firestore/backupSchedule:BackupSchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     dailyRecurrence = registerOutput<Map<String, dynamic>?>('dailyRecurrence');
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     retention = registerOutput<String>('retention');
-    weeklyRecurrence = registerOutput<BackupScheduleWeeklyRecurrence?>('weeklyRecurrence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupScheduleWeeklyRecurrence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    weeklyRecurrence = registerOutput<BackupScheduleWeeklyRecurrence?>(
+      'weeklyRecurrence',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BackupScheduleWeeklyRecurrence.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [BackupSchedule] resource's state with the given [name] and [id].
@@ -513,18 +526,24 @@ class BackupSchedule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/backupSchedule:BackupSchedule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firestore/backupSchedule:BackupSchedule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dailyRecurrence = registerOutput<Map<String, dynamic>?>('dailyRecurrence');
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     retention = registerOutput<String>('retention');
-    weeklyRecurrence = registerOutput<BackupScheduleWeeklyRecurrence?>('weeklyRecurrence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupScheduleWeeklyRecurrence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    weeklyRecurrence = registerOutput<BackupScheduleWeeklyRecurrence?>(
+      'weeklyRecurrence',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BackupScheduleWeeklyRecurrence.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BackupSchedule] resource.
@@ -539,9 +558,15 @@ class BackupSchedule extends pulumi.CustomResource {
     dailyRecurrence = registerOutput<Map<String, dynamic>?>('dailyRecurrence');
     database = registerOutput<String?>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     retention = registerOutput<String>('retention');
-    weeklyRecurrence = registerOutput<BackupScheduleWeeklyRecurrence?>('weeklyRecurrence', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackupScheduleWeeklyRecurrence.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    weeklyRecurrence = registerOutput<BackupScheduleWeeklyRecurrence?>(
+      'weeklyRecurrence',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BackupScheduleWeeklyRecurrence.fromMap,
+      ),
+    );
   }
 }

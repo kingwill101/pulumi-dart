@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum Permission implements pulumi.PulumiEnum<String> {
+enum Permission(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   fULLCONTROL("FULL_CONTROL"),
   rEAD("READ"),
   rEADACP("READ_ACP"),
   wRITE("WRITE"),
   wRITEACP("WRITE_ACP");
 
-  const Permission(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Permission fromValue(String value) {
-    for (final item in Permission.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Permission value: $value');
-  }
+  static Permission fromValue(String value) => switch (value) {
+    "FULL_CONTROL" => .fULLCONTROL,
+    "READ" => .rEAD,
+    "READ_ACP" => .rEADACP,
+    "WRITE" => .wRITE,
+    "WRITE_ACP" => .wRITEACP,
+    _ => throw ArgumentError('Unknown Permission value: $value'),
+  };
 }

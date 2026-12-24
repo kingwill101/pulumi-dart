@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container App credentials.
-class AzureCredentialsResponse {
+class const AzureCredentialsResponse({
   /// Subscription Id.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [AzureCredentialsResponse].
-  /// [subscriptionId] Subscription Id.
-  const AzureCredentialsResponse({
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subscriptionId': ?subscriptionId,
-    };
+    return <String, dynamic>{'subscriptionId': ?subscriptionId};
   }
 
-  factory AzureCredentialsResponse.fromMap(Map<String, dynamic> map) {
-    return AzureCredentialsResponse(
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

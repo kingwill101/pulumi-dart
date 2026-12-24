@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPoolUserAccountLinuxUserConfiguration {
+class const GetPoolUserAccountLinuxUserConfiguration({
   /// The user ID of the user account.
-  final pulumi.Input<int> gid;
+  required final pulumi.Input<int> gid,
+
   /// The SSH private key for the user account.
-  final pulumi.Input<String> sshPrivateKey;
+  required final pulumi.Input<String> sshPrivateKey,
+
   /// The group ID for the user account.
-  final pulumi.Input<int> uid;
-
-  /// Creates a new [GetPoolUserAccountLinuxUserConfiguration].
-  /// [gid] The user ID of the user account.
-  /// [sshPrivateKey] The SSH private key for the user account.
-  /// [uid] The group ID for the user account.
-  const GetPoolUserAccountLinuxUserConfiguration({
-    required this.gid,
-    required this.sshPrivateKey,
-    required this.uid,
-  });
-
+  required final pulumi.Input<int> uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gid': gid,
@@ -28,11 +20,14 @@ class GetPoolUserAccountLinuxUserConfiguration {
     };
   }
 
-  factory GetPoolUserAccountLinuxUserConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetPoolUserAccountLinuxUserConfiguration(
-      gid: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['gid'])),
-      sshPrivateKey: pulumi.Input.fromValue(map['sshPrivateKey'] as String),
-      uid: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['uid'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gid: pulumi.decodeInput(map['gid'], pulumi.decodeInt),
+      sshPrivateKey: pulumi.decodeInput(
+        map['sshPrivateKey'],
+        pulumi.decodeString,
+      ),
+      uid: pulumi.decodeInput(map['uid'], pulumi.decodeInt),
     );
   }
 }

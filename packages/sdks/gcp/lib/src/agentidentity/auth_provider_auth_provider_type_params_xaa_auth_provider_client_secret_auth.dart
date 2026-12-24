@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth {
+class const AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth({
   /// Required. The client identifier.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Required. Input only. The client secret.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String> clientSecret;
-
-  /// Creates a new [AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth].
-  /// [clientId] Required. The client identifier.
-  /// [clientSecret] Required. Input only. The client secret.
-  const AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth({
-    required this.clientId,
-    required this.clientSecret,
-  });
-
+  required final pulumi.Input<String> clientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -24,10 +17,13 @@ class AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth {
     };
   }
 
-  factory AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth.fromMap(Map<String, dynamic> map) {
-    return AuthProviderAuthProviderTypeParamsXaaAuthProviderClientSecretAuth(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

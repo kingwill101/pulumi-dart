@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_args.dart';
 import 'resource_state.dart';
 
@@ -188,12 +189,16 @@ import 'resource_state.dart';
 class ResourceType extends pulumi.CustomResource {
   /// ID of the parent API resource
   late final pulumi.Output<String> parentId;
+
   /// Complete path for this API resource, including all parent paths.
   late final pulumi.Output<String> path;
+
   /// Last path segment of this API resource.
   late final pulumi.Output<String> pathPart;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the associated REST API
   late final pulumi.Output<String> restApi;
 
@@ -206,11 +211,11 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/resource:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apigateway/resource:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     parentId = registerOutput<String>('parentId');
     path = registerOutput<String>('path');
     pathPart = registerOutput<String>('pathPart');
@@ -237,11 +242,11 @@ class ResourceType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/resource:Resource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apigateway/resource:Resource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     parentId = registerOutput<String>('parentId');
     path = registerOutput<String>('path');
     pathPart = registerOutput<String>('pathPart');

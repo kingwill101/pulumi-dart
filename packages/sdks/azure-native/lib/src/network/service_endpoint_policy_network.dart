@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_endpoint_policy_args.dart';
 import 'service_endpoint_policy_definition_response.dart';
 import 'subnet_response.dart';
@@ -360,28 +361,41 @@ import 'subnet_response.dart';
 class ServiceEndpointPolicyNetwork extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A collection of contextual service endpoint policy.
   late final pulumi.Output<List<String>?> contextualServiceEndpointPolicies;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Kind of service endpoint policy. This is metadata used for the Azure portal experience.
   late final pulumi.Output<String> kind;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the service endpoint policy resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the service endpoint policy resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// The alias indicating if the policy belongs to a service
   late final pulumi.Output<String?> serviceAlias;
+
   /// A collection of service endpoint policy definitions of the service endpoint policy.
-  late final pulumi.Output<List<ServiceEndpointPolicyDefinitionResponse>?> serviceEndpointPolicyDefinitions;
+  late final pulumi.Output<List<ServiceEndpointPolicyDefinitionResponse>?>
+  serviceEndpointPolicyDefinitions;
+
   /// A collection of references to subnets.
   late final pulumi.Output<List<SubnetResponse>> subnets;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -394,13 +408,19 @@ class ServiceEndpointPolicyNetwork extends pulumi.CustomResource {
     ServiceEndpointPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:ServiceEndpointPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:ServiceEndpointPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    contextualServiceEndpointPolicies = registerOutput<List<String>?>('contextualServiceEndpointPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    contextualServiceEndpointPolicies = registerOutput<List<String>?>(
+      'contextualServiceEndpointPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     kind = registerOutput<String>('kind');
     location = registerOutput<String?>('location');
@@ -408,9 +428,31 @@ class ServiceEndpointPolicyNetwork extends pulumi.CustomResource {
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
     serviceAlias = registerOutput<String?>('serviceAlias');
-    serviceEndpointPolicyDefinitions = registerOutput<List<ServiceEndpointPolicyDefinitionResponse>?>('serviceEndpointPolicyDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceEndpointPolicyDefinitionResponse>(guardedValue, (value) => ServiceEndpointPolicyDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    subnets = registerOutput<List<SubnetResponse>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceEndpointPolicyDefinitions =
+        registerOutput<List<ServiceEndpointPolicyDefinitionResponse>?>(
+          'serviceEndpointPolicyDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceEndpointPolicyDefinitionResponse.fromMap,
+            ),
+          ),
+        );
+    subnets = registerOutput<List<SubnetResponse>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -424,17 +466,45 @@ class ServiceEndpointPolicyNetwork extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    contextualServiceEndpointPolicies = registerOutput<List<String>?>('contextualServiceEndpointPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    contextualServiceEndpointPolicies = registerOutput<List<String>?>(
+      'contextualServiceEndpointPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     kind = registerOutput<String>('kind');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
     serviceAlias = registerOutput<String?>('serviceAlias');
-    serviceEndpointPolicyDefinitions = registerOutput<List<ServiceEndpointPolicyDefinitionResponse>?>('serviceEndpointPolicyDefinitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceEndpointPolicyDefinitionResponse>(guardedValue, (value) => ServiceEndpointPolicyDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    subnets = registerOutput<List<SubnetResponse>>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubnetResponse>(guardedValue, (value) => SubnetResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceEndpointPolicyDefinitions =
+        registerOutput<List<ServiceEndpointPolicyDefinitionResponse>?>(
+          'serviceEndpointPolicyDefinitions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServiceEndpointPolicyDefinitionResponse.fromMap,
+            ),
+          ),
+        );
+    subnets = registerOutput<List<SubnetResponse>>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubnetResponse.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

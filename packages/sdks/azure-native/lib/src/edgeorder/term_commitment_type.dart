@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Term Commitment Type
-enum TermCommitmentType implements pulumi.PulumiEnum<String> {
+enum TermCommitmentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   trial("Trial"),
   timed("Timed");
 
-  const TermCommitmentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TermCommitmentType fromValue(String value) {
-    for (final item in TermCommitmentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TermCommitmentType value: $value');
-  }
+  static TermCommitmentType fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Trial" => .trial,
+    "Timed" => .timed,
+    _ => throw ArgumentError('Unknown TermCommitmentType value: $value'),
+  };
 }

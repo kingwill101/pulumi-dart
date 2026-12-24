@@ -1,57 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getView.
-class GetViewResult {
+class const GetViewResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Date time when view was last modified.
-  final String? changed;
+  final String? changed,
+
   /// Date time when view was created.
-  final String? created;
+  final String? created,
+
   /// View definition.
-  final String? definition;
+  final String? definition,
+
   /// Localized display name for the view.
-  final Map<String, String>? displayName;
+  final Map<String, String>? displayName,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// the hub name.
-  final String? tenantId;
+  final String? tenantId,
+
   /// Resource type.
-  final String? type;
+  final String? type,
+
   /// the user ID.
-  final String? userId;
+  final String? userId,
+
   /// Name of the view.
-  final String? viewName;
-
-  /// Creates a new [GetViewResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [changed] Date time when view was last modified.
-  /// [created] Date time when view was created.
-  /// [definition] View definition.
-  /// [displayName] Localized display name for the view.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [tenantId] the hub name.
-  /// [type] Resource type.
-  /// [userId] the user ID.
-  /// [viewName] Name of the view.
-  const GetViewResult({
-    this.azureApiVersion,
-    this.changed,
-    this.created,
-    this.definition,
-    this.displayName,
-    this.id,
-    this.name,
-    this.tenantId,
-    this.type,
-    this.userId,
-    this.viewName,
-  });
-
+  final String? viewName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -68,19 +53,25 @@ class GetViewResult {
     };
   }
 
-  factory GetViewResult.fromMap(Map<String, dynamic> map) {
-    return GetViewResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      changed: (() { final guardedValue = map['changed']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      definition: (() { final guardedValue = map['definition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userId: (() { final guardedValue = map['userId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      viewName: (() { final guardedValue = map['viewName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      changed: pulumi.decodeOptional(map['changed'], pulumi.decodeString),
+      created: pulumi.decodeOptional(map['created'], pulumi.decodeString),
+      definition: pulumi.decodeOptional(map['definition'], pulumi.decodeString),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      userId: pulumi.decodeOptional(map['userId'], pulumi.decodeString),
+      viewName: pulumi.decodeOptional(map['viewName'], pulumi.decodeString),
     );
   }
 }

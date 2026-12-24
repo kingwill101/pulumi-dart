@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineSourceTriggerDescriptorResponse {
+class const PipelineSourceTriggerDescriptorResponse({
   /// The timestamp when the source update happened.
-  final pulumi.Input<String?>? timestamp;
-
-  /// Creates a new [PipelineSourceTriggerDescriptorResponse].
-  /// [timestamp] The timestamp when the source update happened.
-  const PipelineSourceTriggerDescriptorResponse({
-    this.timestamp,
-  });
-
+  final pulumi.Input<String?>? timestamp,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'timestamp': ?timestamp,
-    };
+    return <String, dynamic>{'timestamp': ?timestamp};
   }
 
-  factory PipelineSourceTriggerDescriptorResponse.fromMap(Map<String, dynamic> map) {
-    return PipelineSourceTriggerDescriptorResponse(
-      timestamp: (() { final guardedValue = map['timestamp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      timestamp: pulumi.decodeOptionalInput(
+        map['timestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

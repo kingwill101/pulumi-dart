@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptionRaiPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_subscription_rai_policy_args_doc}
-class GetSubscriptionRaiPolicyArgs {
+class const GetSubscriptionRaiPolicyArgs({
   /// The name of the RaiPolicy associated with the Cognitive Services Account
-  final pulumi.Input<String> raiPolicyName;
-
-  /// Creates a new [GetSubscriptionRaiPolicyArgs].
-  /// [raiPolicyName] The name of the RaiPolicy associated with the Cognitive Services Account
-  const GetSubscriptionRaiPolicyArgs({
-    required this.raiPolicyName,
-  });
-
+  required final pulumi.Input<String> raiPolicyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'raiPolicyName': raiPolicyName,
-    };
+    return <String, dynamic>{'raiPolicyName': raiPolicyName};
   }
 
-  factory GetSubscriptionRaiPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionRaiPolicyArgs(
-      raiPolicyName: pulumi.Input.fromValue(map['raiPolicyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      raiPolicyName: pulumi.decodeInput(
+        map['raiPolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

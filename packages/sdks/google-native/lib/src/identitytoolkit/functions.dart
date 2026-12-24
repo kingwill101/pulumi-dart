@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_default_supported_idp_config_args.dart';
 import 'get_default_supported_idp_config_result.dart';
 import 'get_inbound_saml_config_args.dart';
@@ -26,15 +27,18 @@ Future<GetDefaultSupportedIdpConfigResult> getDefaultSupportedIdpConfig(
   return GetDefaultSupportedIdpConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetDefaultSupportedIdpConfigResult> getDefaultSupportedIdpConfigOutput(
+pulumi.Output<GetDefaultSupportedIdpConfigResult>
+getDefaultSupportedIdpConfigOutput(
   GetDefaultSupportedIdpConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:identitytoolkit/v2:getDefaultSupportedIdpConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultSupportedIdpConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:identitytoolkit/v2:getDefaultSupportedIdpConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultSupportedIdpConfigResult.fromMap);
 }
 
 /// Retrieve an inbound SAML configuration for an Identity Toolkit project.
@@ -57,11 +61,13 @@ pulumi.Output<GetInboundSamlConfigResult> getInboundSamlConfigOutput(
   GetInboundSamlConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:identitytoolkit/v2:getInboundSamlConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInboundSamlConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:identitytoolkit/v2:getInboundSamlConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInboundSamlConfigResult.fromMap);
 }
 
 /// Retrieve an Oidc Idp configuration for an Identity Toolkit project.
@@ -84,11 +90,13 @@ pulumi.Output<GetOauthIdpConfigResult> getOauthIdpConfigOutput(
   GetOauthIdpConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:identitytoolkit/v2:getOauthIdpConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOauthIdpConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:identitytoolkit/v2:getOauthIdpConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOauthIdpConfigResult.fromMap);
 }
 
 /// Get a tenant. Requires read permission on the Tenant resource.
@@ -111,11 +119,13 @@ pulumi.Output<GetTenantResult> getTenantOutput(
   GetTenantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:identitytoolkit/v2:getTenant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTenantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:identitytoolkit/v2:getTenant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTenantResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. An error is returned if the resource does not exist. An empty policy is returned if the resource exists but does not have a policy set on it. Caller must have the right Google IAM permission on the resource.
@@ -138,9 +148,11 @@ pulumi.Output<GetTenantIamPolicyResult> getTenantIamPolicyOutput(
   GetTenantIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:identitytoolkit/v2:getTenantIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTenantIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:identitytoolkit/v2:getTenantIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTenantIamPolicyResult.fromMap);
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Object level immutability properties of the container.
-class ImmutableStorageWithVersioningResponse {
+class const ImmutableStorageWithVersioningResponse({
   /// This is an immutable property, when set to true it enables object level immutability at the container level.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// This property denotes the container level immutability to object level immutability migration state.
-  final pulumi.Input<String> migrationState;
+  required final pulumi.Input<String> migrationState,
+
   /// Returns the date and time the object level immutability was enabled.
-  final pulumi.Input<String> timeStamp;
-
-  /// Creates a new [ImmutableStorageWithVersioningResponse].
-  /// [enabled] This is an immutable property, when set to true it enables object level immutability at the container level.
-  /// [migrationState] This property denotes the container level immutability to object level immutability migration state.
-  /// [timeStamp] Returns the date and time the object level immutability was enabled.
-  const ImmutableStorageWithVersioningResponse({
-    this.enabled,
-    required this.migrationState,
-    required this.timeStamp,
-  });
-
+  required final pulumi.Input<String> timeStamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
@@ -29,11 +21,14 @@ class ImmutableStorageWithVersioningResponse {
     };
   }
 
-  factory ImmutableStorageWithVersioningResponse.fromMap(Map<String, dynamic> map) {
-    return ImmutableStorageWithVersioningResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      migrationState: pulumi.Input.fromValue(map['migrationState'] as String),
-      timeStamp: pulumi.Input.fromValue(map['timeStamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      migrationState: pulumi.decodeInput(
+        map['migrationState'],
+        pulumi.decodeString,
+      ),
+      timeStamp: pulumi.decodeInput(map['timeStamp'], pulumi.decodeString),
     );
   }
 }

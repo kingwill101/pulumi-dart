@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_hierarchy_group_args.dart';
 import 'user_hierarchy_group_hierarchy_path.dart';
 import 'user_hierarchy_group_state.dart';
@@ -347,23 +348,33 @@ import 'user_hierarchy_group_state.dart';
 class UserHierarchyGroup extends pulumi.CustomResource {
   /// The ARN of the hierarchy group.
   late final pulumi.Output<String> arn;
+
   /// The identifier for the hierarchy group.
   late final pulumi.Output<String> hierarchyGroupId;
+
   /// A block that contains information about the levels in the hierarchy group. The `hierarchyPath` block is documented below.
-  late final pulumi.Output<List<UserHierarchyGroupHierarchyPath>> hierarchyPaths;
+  late final pulumi.Output<List<UserHierarchyGroupHierarchyPath>>
+  hierarchyPaths;
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
   late final pulumi.Output<String> instanceId;
+
   /// The identifier of the level in the hierarchy group.
   late final pulumi.Output<String> levelId;
+
   /// The name of the user hierarchy group. Must not be more than 100 characters.
   late final pulumi.Output<String> name;
+
   /// The identifier for the parent hierarchy group. The user hierarchy is created at level one if the parent group ID is null.
   late final pulumi.Output<String?> parentGroupId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tags to apply to the hierarchy group. If configured with a provider
   /// `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -376,21 +387,42 @@ class UserHierarchyGroup extends pulumi.CustomResource {
     UserHierarchyGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/userHierarchyGroup:UserHierarchyGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:connect/userHierarchyGroup:UserHierarchyGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     hierarchyGroupId = registerOutput<String>('hierarchyGroupId');
-    hierarchyPaths = registerOutput<List<UserHierarchyGroupHierarchyPath>>('hierarchyPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserHierarchyGroupHierarchyPath>(guardedValue, (value) => UserHierarchyGroupHierarchyPath.fromMap((value as Map).cast<String, dynamic>())); });
+    hierarchyPaths = registerOutput<List<UserHierarchyGroupHierarchyPath>>(
+      'hierarchyPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserHierarchyGroupHierarchyPath.fromMap,
+        ),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     levelId = registerOutput<String>('levelId');
     this.name = registerOutput<String>('name');
     parentGroupId = registerOutput<String?>('parentGroupId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [UserHierarchyGroup] resource's state with the given [name] and [id].
@@ -412,21 +444,42 @@ class UserHierarchyGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/userHierarchyGroup:UserHierarchyGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:connect/userHierarchyGroup:UserHierarchyGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     hierarchyGroupId = registerOutput<String>('hierarchyGroupId');
-    hierarchyPaths = registerOutput<List<UserHierarchyGroupHierarchyPath>>('hierarchyPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserHierarchyGroupHierarchyPath>(guardedValue, (value) => UserHierarchyGroupHierarchyPath.fromMap((value as Map).cast<String, dynamic>())); });
+    hierarchyPaths = registerOutput<List<UserHierarchyGroupHierarchyPath>>(
+      'hierarchyPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserHierarchyGroupHierarchyPath.fromMap,
+        ),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     levelId = registerOutput<String>('levelId');
     this.name = registerOutput<String>('name');
     parentGroupId = registerOutput<String?>('parentGroupId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [UserHierarchyGroup] resource.
@@ -440,13 +493,34 @@ class UserHierarchyGroup extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     hierarchyGroupId = registerOutput<String>('hierarchyGroupId');
-    hierarchyPaths = registerOutput<List<UserHierarchyGroupHierarchyPath>>('hierarchyPaths', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserHierarchyGroupHierarchyPath>(guardedValue, (value) => UserHierarchyGroupHierarchyPath.fromMap((value as Map).cast<String, dynamic>())); });
+    hierarchyPaths = registerOutput<List<UserHierarchyGroupHierarchyPath>>(
+      'hierarchyPaths',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          UserHierarchyGroupHierarchyPath.fromMap,
+        ),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     levelId = registerOutput<String>('levelId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parentGroupId = registerOutput<String?>('parentGroupId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StorageBlobDestination {
+class const StorageBlobDestination({
   /// The container name of the Storage Blob.
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// A friendly name for the destination.
   /// This name should be unique across all destinations (regardless of type) within the data collection rule.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The resource ID of the storage account.
-  final pulumi.Input<String?>? storageAccountResourceId;
-
-  /// Creates a new [StorageBlobDestination].
-  /// [containerName] The container name of the Storage Blob.
-  /// [name] A friendly name for the destination.
-  /// [storageAccountResourceId] The resource ID of the storage account.
-  const StorageBlobDestination({
-    this.containerName,
-    this.name,
-    this.storageAccountResourceId,
-  });
-
+  final pulumi.Input<String?>? storageAccountResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': ?containerName,
@@ -29,11 +21,17 @@ class StorageBlobDestination {
     };
   }
 
-  factory StorageBlobDestination.fromMap(Map<String, dynamic> map) {
-    return StorageBlobDestination(
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountResourceId: (() { final guardedValue = map['storageAccountResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      storageAccountResourceId: pulumi.decodeOptionalInput(
+        map['storageAccountResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class URLMapHeaderActionRequestHeadersToAdd {
+class const URLMapHeaderActionRequestHeadersToAdd({
   /// The name of the header to add.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// The value of the header to add.
-  final pulumi.Input<String> headerValue;
+  required final pulumi.Input<String> headerValue,
+
   /// If false, headerValue is appended to any values that already exist for the header.
   /// If true, headerValue is set for the header, discarding any values that were set for that header.
-  final pulumi.Input<bool> replace;
-
-  /// Creates a new [URLMapHeaderActionRequestHeadersToAdd].
-  /// [headerName] The name of the header to add.
-  /// [headerValue] The value of the header to add.
-  /// [replace] If false, headerValue is appended to any values that already exist for the header.
-  const URLMapHeaderActionRequestHeadersToAdd({
-    required this.headerName,
-    required this.headerValue,
-    required this.replace,
-  });
-
+  required final pulumi.Input<bool> replace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -29,11 +21,11 @@ class URLMapHeaderActionRequestHeadersToAdd {
     };
   }
 
-  factory URLMapHeaderActionRequestHeadersToAdd.fromMap(Map<String, dynamic> map) {
-    return URLMapHeaderActionRequestHeadersToAdd(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: pulumi.Input.fromValue(map['headerValue'] as String),
-      replace: pulumi.Input.fromValue(map['replace'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeInput(map['headerValue'], pulumi.decodeString),
+      replace: pulumi.decodeInput(map['replace'], pulumi.decodeBool),
     );
   }
 }

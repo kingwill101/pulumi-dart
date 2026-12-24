@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information used to connect to a CIFS file system.
-class CIFSMountConfiguration {
+class const CIFSMountConfiguration({
   /// These are 'net use' options in Windows and 'mount' options in Linux.
-  final pulumi.Input<String?>? mountOptions;
+  final pulumi.Input<String?>? mountOptions,
+
   /// The password to use for authentication against the CIFS file system.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable.
-  final pulumi.Input<String> relativeMountPath;
+  required final pulumi.Input<String> relativeMountPath,
+
   /// The URI of the file system to mount.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// The user to use for authentication against the CIFS file system.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [CIFSMountConfiguration].
-  /// [mountOptions] These are 'net use' options in Windows and 'mount' options in Linux.
-  /// [password] The password to use for authentication against the CIFS file system.
-  /// [relativeMountPath] All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable.
-  /// [source] The URI of the file system to mount.
-  /// [userName] The user to use for authentication against the CIFS file system.
-  const CIFSMountConfiguration({
-    this.mountOptions,
-    required this.password,
-    required this.relativeMountPath,
-    required this.source,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mountOptions': ?mountOptions,
@@ -39,13 +29,19 @@ class CIFSMountConfiguration {
     };
   }
 
-  factory CIFSMountConfiguration.fromMap(Map<String, dynamic> map) {
-    return CIFSMountConfiguration(
-      mountOptions: (() { final guardedValue = map['mountOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: pulumi.Input.fromValue(map['password'] as String),
-      relativeMountPath: pulumi.Input.fromValue(map['relativeMountPath'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mountOptions: pulumi.decodeOptionalInput(
+        map['mountOptions'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      relativeMountPath: pulumi.decodeInput(
+        map['relativeMountPath'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

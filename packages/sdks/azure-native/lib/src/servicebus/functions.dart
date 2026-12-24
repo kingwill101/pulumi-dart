@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_disaster_recovery_config_args.dart';
 import 'get_disaster_recovery_config_result.dart';
 import 'get_migration_config_args.dart';
@@ -60,11 +61,13 @@ pulumi.Output<GetDisasterRecoveryConfigResult> getDisasterRecoveryConfigOutput(
   GetDisasterRecoveryConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getDisasterRecoveryConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDisasterRecoveryConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getDisasterRecoveryConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDisasterRecoveryConfigResult.fromMap);
 }
 
 /// Retrieves Migration Config
@@ -91,11 +94,13 @@ pulumi.Output<GetMigrationConfigResult> getMigrationConfigOutput(
   GetMigrationConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getMigrationConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrationConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getMigrationConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrationConfigResult.fromMap);
 }
 
 /// Gets a description for the specified namespace.
@@ -122,11 +127,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Gets an authorization rule for a namespace by rule name.
@@ -149,15 +156,18 @@ Future<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRule(
   return GetNamespaceAuthorizationRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceAuthorizationRuleResult> getNamespaceAuthorizationRuleOutput(
+pulumi.Output<GetNamespaceAuthorizationRuleResult>
+getNamespaceAuthorizationRuleOutput(
   GetNamespaceAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getNamespaceAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getNamespaceAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceAuthorizationRuleResult.fromMap);
 }
 
 /// Gets an IpFilterRule for a Namespace by rule name.
@@ -182,11 +192,13 @@ pulumi.Output<GetNamespaceIpFilterRuleResult> getNamespaceIpFilterRuleOutput(
   GetNamespaceIpFilterRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getNamespaceIpFilterRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceIpFilterRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getNamespaceIpFilterRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceIpFilterRuleResult.fromMap);
 }
 
 /// Gets NetworkRuleSet for a Namespace.
@@ -209,15 +221,18 @@ Future<GetNamespaceNetworkRuleSetResult> getNamespaceNetworkRuleSet(
   return GetNamespaceNetworkRuleSetResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceNetworkRuleSetResult> getNamespaceNetworkRuleSetOutput(
+pulumi.Output<GetNamespaceNetworkRuleSetResult>
+getNamespaceNetworkRuleSetOutput(
   GetNamespaceNetworkRuleSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getNamespaceNetworkRuleSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceNetworkRuleSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getNamespaceNetworkRuleSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceNetworkRuleSetResult.fromMap);
 }
 
 /// Gets an VirtualNetworkRule for a Namespace by rule name.
@@ -238,15 +253,18 @@ Future<GetNamespaceVirtualNetworkRuleResult> getNamespaceVirtualNetworkRule(
   return GetNamespaceVirtualNetworkRuleResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceVirtualNetworkRuleResult> getNamespaceVirtualNetworkRuleOutput(
+pulumi.Output<GetNamespaceVirtualNetworkRuleResult>
+getNamespaceVirtualNetworkRuleOutput(
   GetNamespaceVirtualNetworkRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getNamespaceVirtualNetworkRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceVirtualNetworkRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getNamespaceVirtualNetworkRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceVirtualNetworkRuleResult.fromMap);
 }
 
 /// Gets a description for the specified Private Endpoint Connection.
@@ -269,15 +287,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Returns a description for the specified queue.
@@ -304,11 +325,13 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }
 
 /// Gets an authorization rule for a queue by rule name.
@@ -335,11 +358,13 @@ pulumi.Output<GetQueueAuthorizationRuleResult> getQueueAuthorizationRuleOutput(
   GetQueueAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getQueueAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getQueueAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueAuthorizationRuleResult.fromMap);
 }
 
 /// Retrieves the description for the specified rule.
@@ -366,11 +391,13 @@ pulumi.Output<GetRuleResult> getRuleOutput(
   GetRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleResult.fromMap);
 }
 
 /// Returns a subscription description for the specified topic.
@@ -397,11 +424,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Returns a description for the specified topic.
@@ -428,11 +457,13 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }
 
 /// Returns the specified authorization rule.
@@ -459,11 +490,13 @@ pulumi.Output<GetTopicAuthorizationRuleResult> getTopicAuthorizationRuleOutput(
   GetTopicAuthorizationRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:getTopicAuthorizationRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicAuthorizationRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:getTopicAuthorizationRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicAuthorizationRuleResult.fromMap);
 }
 
 /// Gets the primary and secondary connection strings for the namespace.
@@ -486,15 +519,18 @@ Future<ListDisasterRecoveryConfigKeysResult> listDisasterRecoveryConfigKeys(
   return ListDisasterRecoveryConfigKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListDisasterRecoveryConfigKeysResult> listDisasterRecoveryConfigKeysOutput(
+pulumi.Output<ListDisasterRecoveryConfigKeysResult>
+listDisasterRecoveryConfigKeysOutput(
   ListDisasterRecoveryConfigKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:listDisasterRecoveryConfigKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDisasterRecoveryConfigKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:listDisasterRecoveryConfigKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDisasterRecoveryConfigKeysResult.fromMap);
 }
 
 /// Gets the primary and secondary connection strings for the namespace.
@@ -521,11 +557,13 @@ pulumi.Output<ListNamespaceKeysResult> listNamespaceKeysOutput(
   ListNamespaceKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:listNamespaceKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:listNamespaceKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceKeysResult.fromMap);
 }
 
 /// Primary and secondary connection strings to the queue.
@@ -552,11 +590,13 @@ pulumi.Output<ListQueueKeysResult> listQueueKeysOutput(
   ListQueueKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:listQueueKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListQueueKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:listQueueKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListQueueKeysResult.fromMap);
 }
 
 /// Gets the primary and secondary connection strings for the topic.
@@ -583,9 +623,11 @@ pulumi.Output<ListTopicKeysResult> listTopicKeysOutput(
   ListTopicKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicebus:listTopicKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListTopicKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicebus:listTopicKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListTopicKeysResult.fromMap);
 }

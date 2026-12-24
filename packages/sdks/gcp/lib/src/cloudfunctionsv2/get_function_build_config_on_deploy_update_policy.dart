@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionBuildConfigOnDeployUpdatePolicy {
+class const GetFunctionBuildConfigOnDeployUpdatePolicy({
   /// The runtime version which was used during latest function deployment.
-  final pulumi.Input<String> runtimeVersion;
-
-  /// Creates a new [GetFunctionBuildConfigOnDeployUpdatePolicy].
-  /// [runtimeVersion] The runtime version which was used during latest function deployment.
-  const GetFunctionBuildConfigOnDeployUpdatePolicy({
-    required this.runtimeVersion,
-  });
-
+  required final pulumi.Input<String> runtimeVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'runtimeVersion': runtimeVersion,
-    };
+    return <String, dynamic>{'runtimeVersion': runtimeVersion};
   }
 
-  factory GetFunctionBuildConfigOnDeployUpdatePolicy.fromMap(Map<String, dynamic> map) {
-    return GetFunctionBuildConfigOnDeployUpdatePolicy(
-      runtimeVersion: pulumi.Input.fromValue(map['runtimeVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      runtimeVersion: pulumi.decodeInput(
+        map['runtimeVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

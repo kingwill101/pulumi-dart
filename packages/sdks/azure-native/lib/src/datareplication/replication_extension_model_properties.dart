@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Replication extension model properties.
-class ReplicationExtensionModelProperties {
+class const ReplicationExtensionModelProperties({
   /// Replication extension model custom properties.
-  final pulumi.Input<dynamic> customProperties;
-
-  /// Creates a new [ReplicationExtensionModelProperties].
-  /// [customProperties] Replication extension model custom properties.
-  const ReplicationExtensionModelProperties({
-    required this.customProperties,
-  });
-
+  required final pulumi.Input<dynamic> customProperties,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'customProperties': customProperties,
-    };
+    return <String, dynamic>{'customProperties': customProperties};
   }
 
-  factory ReplicationExtensionModelProperties.fromMap(Map<String, dynamic> map) {
-    return ReplicationExtensionModelProperties(
-      customProperties: pulumi.Input.fromValue(map['customProperties']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customProperties: pulumi.decodeInput(
+        map['customProperties'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupPolicyAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_iam_group_policy_attachment_group_policy_attachment_args_doc}
-class GroupPolicyAttachmentArgs {
+class const GroupPolicyAttachmentArgs({
   /// The group the policy should be applied to
-  final pulumi.Input<dynamic> group;
+  required final pulumi.Input<dynamic> group,
+
   /// The ARN of the policy you want to apply
-  final pulumi.Input<String> policyArn;
-
-  /// Creates a new [GroupPolicyAttachmentArgs].
-  /// [group] The group the policy should be applied to
-  /// [policyArn] The ARN of the policy you want to apply
-  const GroupPolicyAttachmentArgs({
-    required this.group,
-    required this.policyArn,
-  });
-
+  required final pulumi.Input<String> policyArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'group': group,
-      'policyArn': policyArn,
-    };
+    return <String, dynamic>{'group': group, 'policyArn': policyArn};
   }
 
-  factory GroupPolicyAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GroupPolicyAttachmentArgs(
-      group: pulumi.Input.fromValue(map['group']),
-      policyArn: pulumi.Input.fromValue(map['policyArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      group: pulumi.decodeInput(map['group'], (value) => value),
+      policyArn: pulumi.decodeInput(map['policyArn'], pulumi.decodeString),
     );
   }
 }

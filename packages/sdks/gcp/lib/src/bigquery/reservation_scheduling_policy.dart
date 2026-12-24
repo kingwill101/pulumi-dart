@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReservationSchedulingPolicy {
+class const ReservationSchedulingPolicy({
   /// If present and &gt; 0, the reservation will attempt to limit the concurrency
   /// of jobs running for any particular project within it to the given value.
-  final pulumi.Input<int?>? concurrency;
+  final pulumi.Input<int?>? concurrency,
+
   /// If present and &gt; 0, the reservation will attempt to limit the slot
   /// consumption of queries running for any particular project within it to
   /// the given value.
-  final pulumi.Input<int?>? maxSlots;
-
-  /// Creates a new [ReservationSchedulingPolicy].
-  /// [concurrency] If present and &gt; 0, the reservation will attempt to limit the concurrency
-  /// [maxSlots] If present and &gt; 0, the reservation will attempt to limit the slot
-  const ReservationSchedulingPolicy({
-    this.concurrency,
-    this.maxSlots,
-  });
-
+  final pulumi.Input<int?>? maxSlots,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'concurrency': ?concurrency,
@@ -26,10 +19,13 @@ class ReservationSchedulingPolicy {
     };
   }
 
-  factory ReservationSchedulingPolicy.fromMap(Map<String, dynamic> map) {
-    return ReservationSchedulingPolicy(
-      concurrency: (() { final guardedValue = map['concurrency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxSlots: (() { final guardedValue = map['maxSlots']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      concurrency: pulumi.decodeOptionalInput(
+        map['concurrency'],
+        pulumi.decodeInt,
+      ),
+      maxSlots: pulumi.decodeOptionalInput(map['maxSlots'], pulumi.decodeInt),
     );
   }
 }

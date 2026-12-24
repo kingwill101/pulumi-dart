@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExternalVpnGateway.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_external_vpn_gateway_compute_beta_args_doc}
-class GetExternalVpnGatewayComputeBetaArgs {
-  final pulumi.Input<String> externalVpnGateway;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetExternalVpnGatewayComputeBetaArgs].
-  /// [externalVpnGateway] Required.
-  /// [project] Optional.
-  const GetExternalVpnGatewayComputeBetaArgs({
-    required this.externalVpnGateway,
-    this.project,
-  });
-
+class const GetExternalVpnGatewayComputeBetaArgs({
+  required final pulumi.Input<String> externalVpnGateway,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'externalVpnGateway': externalVpnGateway,
@@ -25,10 +17,13 @@ class GetExternalVpnGatewayComputeBetaArgs {
     };
   }
 
-  factory GetExternalVpnGatewayComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetExternalVpnGatewayComputeBetaArgs(
-      externalVpnGateway: pulumi.Input.fromValue(map['externalVpnGateway'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalVpnGateway: pulumi.decodeInput(
+        map['externalVpnGateway'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

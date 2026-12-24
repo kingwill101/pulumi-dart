@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceConcurrencyControlOption {
+class const ResourceConcurrencyControlOption({
   /// The policy.
-  final pulumi.Input<dynamic>? policy;
-
-  /// Creates a new [ResourceConcurrencyControlOption].
-  /// [policy] The policy.
-  const ResourceConcurrencyControlOption({
-    this.policy,
-  });
-
+  final pulumi.Input<dynamic>? policy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'policy': ?policy,
-    };
+    return <String, dynamic>{'policy': ?policy};
   }
 
-  factory ResourceConcurrencyControlOption.fromMap(Map<String, dynamic> map) {
-    return ResourceConcurrencyControlOption(
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policy: pulumi.decodeOptionalInput(map['policy'], (value) => value),
     );
   }
 }

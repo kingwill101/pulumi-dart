@@ -6,35 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAssetIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_get_asset_iam_policy_get_asset_iam_policy_args_doc}
-class GetAssetIamPolicyArgs {
+class const GetAssetIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> asset;
+  required final pulumi.Input<String> asset,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> dataplexZone;
+  required final pulumi.Input<String> dataplexZone,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> lake;
+  required final pulumi.Input<String> lake,
+
   /// Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no location is provided in the parent identifier and no
   /// location is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAssetIamPolicyArgs].
-  /// [asset] Used to find the parent resource to bind the IAM policy to
-  /// [dataplexZone] Used to find the parent resource to bind the IAM policy to
-  /// [lake] Used to find the parent resource to bind the IAM policy to
-  /// [location] Used to find the parent resource to bind the IAM policy to. If not specified,
-  /// [project] The ID of the project in which the resource belongs.
-  const GetAssetIamPolicyArgs({
-    required this.asset,
-    required this.dataplexZone,
-    required this.lake,
-    this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asset': asset,
@@ -45,13 +35,19 @@ class GetAssetIamPolicyArgs {
     };
   }
 
-  factory GetAssetIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAssetIamPolicyArgs(
-      asset: pulumi.Input.fromValue(map['asset'] as String),
-      dataplexZone: pulumi.Input.fromValue(map['dataplexZone'] as String),
-      lake: pulumi.Input.fromValue(map['lake'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asset: pulumi.decodeInput(map['asset'], pulumi.decodeString),
+      dataplexZone: pulumi.decodeInput(
+        map['dataplexZone'],
+        pulumi.decodeString,
+      ),
+      lake: pulumi.decodeInput(map['lake'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

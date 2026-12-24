@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NotificationPolicyMechanismsEmail {
+class const NotificationPolicyMechanismsEmail({
   /// The email address
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [NotificationPolicyMechanismsEmail].
-  /// [id] The email address
-  const NotificationPolicyMechanismsEmail({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory NotificationPolicyMechanismsEmail.fromMap(Map<String, dynamic> map) {
-    return NotificationPolicyMechanismsEmail(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

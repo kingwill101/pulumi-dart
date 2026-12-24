@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of the credit
-enum CreditStatus implements pulumi.PulumiEnum<String> {
+enum CreditStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   pending("Pending"),
   active("Active"),
@@ -12,16 +13,16 @@ enum CreditStatus implements pulumi.PulumiEnum<String> {
   exhausted("Exhausted"),
   notStarted("NotStarted");
 
-  const CreditStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CreditStatus fromValue(String value) {
-    for (final item in CreditStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CreditStatus value: $value');
-  }
+  static CreditStatus fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Pending" => .pending,
+    "Active" => .active,
+    "Succeeded" => .succeeded,
+    "Canceled" => .canceled,
+    "Failed" => .failed,
+    "Expired" => .expired,
+    "Exhausted" => .exhausted,
+    "NotStarted" => .notStarted,
+    _ => throw ArgumentError('Unknown CreditStatus value: $value'),
+  };
 }

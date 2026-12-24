@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutonomousDatabaseScheduledOperation {
+class const AutonomousDatabaseScheduledOperation({
   /// Day of the week.
-  final pulumi.Input<String> dayOfWeek;
+  required final pulumi.Input<String> dayOfWeek,
+
   /// Scheduled start time in UTC.
-  final pulumi.Input<String?>? scheduledStartTime;
+  final pulumi.Input<String?>? scheduledStartTime,
+
   /// Scheduled stop time in UTC.
-  final pulumi.Input<String?>? scheduledStopTime;
-
-  /// Creates a new [AutonomousDatabaseScheduledOperation].
-  /// [dayOfWeek] Day of the week.
-  /// [scheduledStartTime] Scheduled start time in UTC.
-  /// [scheduledStopTime] Scheduled stop time in UTC.
-  const AutonomousDatabaseScheduledOperation({
-    required this.dayOfWeek,
-    this.scheduledStartTime,
-    this.scheduledStopTime,
-  });
-
+  final pulumi.Input<String?>? scheduledStopTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfWeek': dayOfWeek,
@@ -28,11 +20,17 @@ class AutonomousDatabaseScheduledOperation {
     };
   }
 
-  factory AutonomousDatabaseScheduledOperation.fromMap(Map<String, dynamic> map) {
-    return AutonomousDatabaseScheduledOperation(
-      dayOfWeek: pulumi.Input.fromValue(map['dayOfWeek'] as String),
-      scheduledStartTime: (() { final guardedValue = map['scheduledStartTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheduledStopTime: (() { final guardedValue = map['scheduledStopTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfWeek: pulumi.decodeInput(map['dayOfWeek'], pulumi.decodeString),
+      scheduledStartTime: pulumi.decodeOptionalInput(
+        map['scheduledStartTime'],
+        pulumi.decodeString,
+      ),
+      scheduledStopTime: pulumi.decodeOptionalInput(
+        map['scheduledStopTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

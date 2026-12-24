@@ -1,34 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'target_directory_result_properties_response.dart';
 
 /// Result data returned by getSubscriptionTarDirectory.
-class GetSubscriptionTarDirectoryResult {
+class const GetSubscriptionTarDirectoryResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Fully qualified ID for the Subscription Changed Directory resource.
-  final String? id;
+  final String? id,
+
   /// Subscription Name.
-  final String? name;
+  final String? name,
+
   /// Subscription Changed Target Directory response properties.
-  final TargetDirectoryResultPropertiesResponse? properties;
+  final TargetDirectoryResultPropertiesResponse? properties,
+
   /// Resource type, Microsoft.Subscription/changeTenantRequest.
-  final String? type;
-
-  /// Creates a new [GetSubscriptionTarDirectoryResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Fully qualified ID for the Subscription Changed Directory resource.
-  /// [name] Subscription Name.
-  /// [properties] Subscription Changed Target Directory response properties.
-  /// [type] Resource type, Microsoft.Subscription/changeTenantRequest.
-  const GetSubscriptionTarDirectoryResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -39,13 +31,19 @@ class GetSubscriptionTarDirectoryResult {
     };
   }
 
-  factory GetSubscriptionTarDirectoryResult.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionTarDirectoryResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return TargetDirectoryResultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        TargetDirectoryResultPropertiesResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

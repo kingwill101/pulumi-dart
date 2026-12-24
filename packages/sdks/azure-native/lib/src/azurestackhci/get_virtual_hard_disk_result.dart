@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'system_data_response.dart';
 import 'virtual_hard_disk_status_response.dart';
@@ -8,42 +10,61 @@ import 'virtual_hard_disk_status_response.dart';
 class GetVirtualHardDiskResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Block size in bytes
   final int? blockSizeBytes;
+
   /// Storage ContainerID of the storage container to be used for VHD
   final String? containerId;
+
   /// Boolean indicating whether it is an existing local hard disk or if one should be created.
   final bool? createFromLocal;
+
   /// The format of the actual VHD file [vhd, vhdx]
   final String? diskFileFormat;
+
   /// Size of the disk in GB
   final double? diskSizeGB;
+
   /// URL for downloading or accessing the virtual hard disk. This URL points to a secure link from where the VHD can be downloaded or accessed directly.
   final String? downloadUrl;
+
   /// Boolean for enabling dynamic sizing on the virtual hard disk
   final bool? dynamic_;
+
   /// The extendedLocation of the resource.
   final ExtendedLocationResponse? extendedLocation;
+
   /// The hypervisor generation of the Virtual Machine [V1, V2]
   final String? hyperVGeneration;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// The geo-location where the resource lives
   final String? location;
+
   /// Logical sector in bytes
   final int? logicalSectorBytes;
+
   /// The name of the resource
   final String? name;
+
   /// Physical sector in bytes
   final int? physicalSectorBytes;
+
   /// Provisioning state of the virtual hard disk.
   final String? provisioningState;
+
   /// The observed state of virtual hard disks
   final VirtualHardDiskStatusResponse? status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Resource tags.
   final Map<String, String>? tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -68,7 +89,7 @@ class GetVirtualHardDiskResult {
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [tags] Resource tags.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetVirtualHardDiskResult({
+  new({
     this.azureApiVersion,
     this.blockSizeBytes,
     this.containerId,
@@ -116,28 +137,70 @@ class GetVirtualHardDiskResult {
     };
   }
 
-  factory GetVirtualHardDiskResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualHardDiskResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      blockSizeBytes: (() { final guardedValue = map['blockSizeBytes']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      containerId: (() { final guardedValue = map['containerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createFromLocal: (() { final guardedValue = map['createFromLocal']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      diskFileFormat: (() { final guardedValue = map['diskFileFormat']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      diskSizeGB: (() { final guardedValue = map['diskSizeGB']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      downloadUrl: (() { final guardedValue = map['downloadUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dynamic_: (() { final guardedValue = map['dynamic']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      hyperVGeneration: (() { final guardedValue = map['hyperVGeneration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      logicalSectorBytes: (() { final guardedValue = map['logicalSectorBytes']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      physicalSectorBytes: (() { final guardedValue = map['physicalSectorBytes']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return VirtualHardDiskStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      blockSizeBytes: pulumi.decodeOptional(
+        map['blockSizeBytes'],
+        pulumi.decodeInt,
+      ),
+      containerId: pulumi.decodeOptional(
+        map['containerId'],
+        pulumi.decodeString,
+      ),
+      createFromLocal: pulumi.decodeOptional(
+        map['createFromLocal'],
+        pulumi.decodeBool,
+      ),
+      diskFileFormat: pulumi.decodeOptional(
+        map['diskFileFormat'],
+        pulumi.decodeString,
+      ),
+      diskSizeGB: pulumi.decodeOptional(map['diskSizeGB'], pulumi.decodeNumber),
+      downloadUrl: pulumi.decodeOptional(
+        map['downloadUrl'],
+        pulumi.decodeString,
+      ),
+      dynamic_: pulumi.decodeOptional(map['dynamic'], pulumi.decodeBool),
+      extendedLocation: pulumi.decodeNullableObject(
+        map['extendedLocation'],
+        ExtendedLocationResponse.fromMap,
+      ),
+      hyperVGeneration: pulumi.decodeOptional(
+        map['hyperVGeneration'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      logicalSectorBytes: pulumi.decodeOptional(
+        map['logicalSectorBytes'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      physicalSectorBytes: pulumi.decodeOptional(
+        map['physicalSectorBytes'],
+        pulumi.decodeInt,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeNullableObject(
+        map['status'],
+        VirtualHardDiskStatusResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

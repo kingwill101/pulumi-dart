@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SourceControlSecurityTokenProperties {
+class const SourceControlSecurityTokenProperties({
   /// The access token.
-  final pulumi.Input<String?>? accessToken;
+  final pulumi.Input<String?>? accessToken,
+
   /// The refresh token.
-  final pulumi.Input<String?>? refreshToken;
+  final pulumi.Input<String?>? refreshToken,
+
   /// The token type. Must be either PersonalAccessToken or Oauth.
-  final pulumi.Input<dynamic>? tokenType;
-
-  /// Creates a new [SourceControlSecurityTokenProperties].
-  /// [accessToken] The access token.
-  /// [refreshToken] The refresh token.
-  /// [tokenType] The token type. Must be either PersonalAccessToken or Oauth.
-  const SourceControlSecurityTokenProperties({
-    this.accessToken,
-    this.refreshToken,
-    this.tokenType,
-  });
-
+  final pulumi.Input<dynamic>? tokenType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -28,11 +20,17 @@ class SourceControlSecurityTokenProperties {
     };
   }
 
-  factory SourceControlSecurityTokenProperties.fromMap(Map<String, dynamic> map) {
-    return SourceControlSecurityTokenProperties(
-      accessToken: (() { final guardedValue = map['accessToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      refreshToken: (() { final guardedValue = map['refreshToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenType: (() { final guardedValue = map['tokenType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessToken: pulumi.decodeOptionalInput(
+        map['accessToken'],
+        pulumi.decodeString,
+      ),
+      refreshToken: pulumi.decodeOptionalInput(
+        map['refreshToken'],
+        pulumi.decodeString,
+      ),
+      tokenType: pulumi.decodeOptionalInput(map['tokenType'], (value) => value),
     );
   }
 }

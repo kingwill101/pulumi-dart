@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the type of identity framework.
-enum IdentityConfigurationType implements pulumi.PulumiEnum<String> {
+enum IdentityConfigurationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   managed("Managed"),
   aMLToken("AMLToken"),
   userIdentity("UserIdentity");
 
-  const IdentityConfigurationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityConfigurationType fromValue(String value) {
-    for (final item in IdentityConfigurationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityConfigurationType value: $value');
-  }
+  static IdentityConfigurationType fromValue(String value) => switch (value) {
+    "Managed" => .managed,
+    "AMLToken" => .aMLToken,
+    "UserIdentity" => .userIdentity,
+    _ => throw ArgumentError('Unknown IdentityConfigurationType value: $value'),
+  };
 }

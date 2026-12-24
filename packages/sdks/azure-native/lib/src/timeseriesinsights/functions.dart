@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_policy_args.dart';
 import 'get_access_policy_result.dart';
 import 'get_event_hub_event_source_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetAccessPolicyResult> getAccessPolicyOutput(
   GetAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:timeseriesinsights:getAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:timeseriesinsights:getAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessPolicyResult.fromMap);
 }
 
 /// Gets the event source with the specified name in the specified environment.
@@ -65,11 +68,13 @@ pulumi.Output<GetEventHubEventSourceResult> getEventHubEventSourceOutput(
   GetEventHubEventSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:timeseriesinsights:getEventHubEventSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventHubEventSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:timeseriesinsights:getEventHubEventSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventHubEventSourceResult.fromMap);
 }
 
 /// Gets the environment with the specified name in the specified subscription and resource group.
@@ -94,11 +99,13 @@ pulumi.Output<GetGen1EnvironmentResult> getGen1EnvironmentOutput(
   GetGen1EnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:timeseriesinsights:getGen1Environment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGen1EnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:timeseriesinsights:getGen1Environment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGen1EnvironmentResult.fromMap);
 }
 
 /// Gets the environment with the specified name in the specified subscription and resource group.
@@ -123,11 +130,13 @@ pulumi.Output<GetGen2EnvironmentResult> getGen2EnvironmentOutput(
   GetGen2EnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:timeseriesinsights:getGen2Environment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGen2EnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:timeseriesinsights:getGen2Environment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGen2EnvironmentResult.fromMap);
 }
 
 /// Gets the event source with the specified name in the specified environment.
@@ -152,11 +161,13 @@ pulumi.Output<GetIoTHubEventSourceResult> getIoTHubEventSourceOutput(
   GetIoTHubEventSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:timeseriesinsights:getIoTHubEventSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIoTHubEventSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:timeseriesinsights:getIoTHubEventSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIoTHubEventSourceResult.fromMap);
 }
 
 /// Gets the reference data set with the specified name in the specified environment.
@@ -183,9 +194,11 @@ pulumi.Output<GetReferenceDataSetResult> getReferenceDataSetOutput(
   GetReferenceDataSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:timeseriesinsights:getReferenceDataSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReferenceDataSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:timeseriesinsights:getReferenceDataSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReferenceDataSetResult.fromMap);
 }

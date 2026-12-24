@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Delete option with duration
-class AbsoluteDeleteOptionResponse {
+class const AbsoluteDeleteOptionResponse({
   /// Duration of deletion after given timespan
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// Type of the specific object - used for deserializing
   /// Expected value is 'AbsoluteDeleteOption'.
-  final pulumi.Input<String> objectType;
-
-  /// Creates a new [AbsoluteDeleteOptionResponse].
-  /// [duration] Duration of deletion after given timespan
-  /// [objectType] Type of the specific object - used for deserializing
-  const AbsoluteDeleteOptionResponse({
-    required this.duration,
-    required this.objectType,
-  });
-
+  required final pulumi.Input<String> objectType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'duration': duration,
-      'objectType': objectType,
-    };
+    return <String, dynamic>{'duration': duration, 'objectType': objectType};
   }
 
-  factory AbsoluteDeleteOptionResponse.fromMap(Map<String, dynamic> map) {
-    return AbsoluteDeleteOptionResponse(
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
     );
   }
 }

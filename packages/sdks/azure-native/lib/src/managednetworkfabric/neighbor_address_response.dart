@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Neighbor Address properties.
-class NeighborAddressResponse {
+class const NeighborAddressResponse({
   /// IP Address.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Configuration state of the resource.
-  final pulumi.Input<String> configurationState;
-
-  /// Creates a new [NeighborAddressResponse].
-  /// [address] IP Address.
-  /// [configurationState] Configuration state of the resource.
-  const NeighborAddressResponse({
-    this.address,
-    required this.configurationState,
-  });
-
+  required final pulumi.Input<String> configurationState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': ?address,
@@ -24,10 +17,13 @@ class NeighborAddressResponse {
     };
   }
 
-  factory NeighborAddressResponse.fromMap(Map<String, dynamic> map) {
-    return NeighborAddressResponse(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      configurationState: pulumi.Input.fromValue(map['configurationState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      configurationState: pulumi.decodeInput(
+        map['configurationState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

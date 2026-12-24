@@ -1,44 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_shard_node_endpoint.dart';
 
-class ClusterShardNode {
+class const ClusterShardNode({
   /// Availability Zone in which the node resides.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// Date and time when the node was created. Example: `2022-01-01T21:00:00Z`.
-  final pulumi.Input<String?>? createTime;
-  final pulumi.Input<List<ClusterShardNodeEndpoint>?>? endpoints;
+  final pulumi.Input<String?>? createTime,
+  final pulumi.Input<List<ClusterShardNodeEndpoint>?>? endpoints,
+
   /// Name of the cluster. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ClusterShardNode].
-  /// [availabilityZone] Availability Zone in which the node resides.
-  /// [createTime] Date and time when the node was created. Example: `2022-01-01T21:00:00Z`.
-  /// [endpoints] Optional.
-  /// [name] Name of the cluster. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
-  const ClusterShardNode({
-    this.availabilityZone,
-    this.createTime,
-    this.endpoints,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': ?availabilityZone,
       'createTime': ?createTime,
-      'endpoints': ?pulumi.Input.mapOptionalInputValue<List<ClusterShardNodeEndpoint>, List<Map<String, dynamic>>>(endpoints, (value) => pulumi.Input.encodeList<ClusterShardNodeEndpoint, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'endpoints':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ClusterShardNodeEndpoint>,
+            List<Map<String, dynamic>>
+          >(
+            endpoints,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ClusterShardNodeEndpoint,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
     };
   }
 
-  factory ClusterShardNode.fromMap(Map<String, dynamic> map) {
-    return ClusterShardNode(
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoints: (() { final guardedValue = map['endpoints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ClusterShardNodeEndpoint>(guardedValue, (value) => ClusterShardNodeEndpoint.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      endpoints: pulumi.decodeOptionalInput(
+        map['endpoints'],
+        (value) =>
+            pulumi.decodeObjectList(value, ClusterShardNodeEndpoint.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

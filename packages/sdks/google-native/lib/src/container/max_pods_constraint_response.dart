@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Constraints applied to pods.
-class MaxPodsConstraintResponse {
+class const MaxPodsConstraintResponse({
   /// Constraint enforced on the max num of pods per node.
-  final pulumi.Input<String> maxPodsPerNode;
-
-  /// Creates a new [MaxPodsConstraintResponse].
-  /// [maxPodsPerNode] Constraint enforced on the max num of pods per node.
-  const MaxPodsConstraintResponse({
-    required this.maxPodsPerNode,
-  });
-
+  required final pulumi.Input<String> maxPodsPerNode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxPodsPerNode': maxPodsPerNode,
-    };
+    return <String, dynamic>{'maxPodsPerNode': maxPodsPerNode};
   }
 
-  factory MaxPodsConstraintResponse.fromMap(Map<String, dynamic> map) {
-    return MaxPodsConstraintResponse(
-      maxPodsPerNode: pulumi.Input.fromValue(map['maxPodsPerNode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPodsPerNode: pulumi.decodeInput(
+        map['maxPodsPerNode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

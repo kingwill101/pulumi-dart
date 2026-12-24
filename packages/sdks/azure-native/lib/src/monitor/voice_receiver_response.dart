@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A voice receiver.
-class VoiceReceiverResponse {
+class const VoiceReceiverResponse({
   /// The country code of the voice receiver.
-  final pulumi.Input<String> countryCode;
+  required final pulumi.Input<String> countryCode,
+
   /// The name of the voice receiver. Names must be unique across all receivers within an action group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The phone number of the voice receiver.
-  final pulumi.Input<String> phoneNumber;
-
-  /// Creates a new [VoiceReceiverResponse].
-  /// [countryCode] The country code of the voice receiver.
-  /// [name] The name of the voice receiver. Names must be unique across all receivers within an action group.
-  /// [phoneNumber] The phone number of the voice receiver.
-  const VoiceReceiverResponse({
-    required this.countryCode,
-    required this.name,
-    required this.phoneNumber,
-  });
-
+  required final pulumi.Input<String> phoneNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'countryCode': countryCode,
@@ -29,11 +21,11 @@ class VoiceReceiverResponse {
     };
   }
 
-  factory VoiceReceiverResponse.fromMap(Map<String, dynamic> map) {
-    return VoiceReceiverResponse(
-      countryCode: pulumi.Input.fromValue(map['countryCode'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      phoneNumber: pulumi.Input.fromValue(map['phoneNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      countryCode: pulumi.decodeInput(map['countryCode'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      phoneNumber: pulumi.decodeInput(map['phoneNumber'], pulumi.decodeString),
     );
   }
 }

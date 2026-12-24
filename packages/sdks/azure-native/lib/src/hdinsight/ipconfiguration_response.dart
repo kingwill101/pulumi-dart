@@ -1,47 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_id_response.dart';
 
 /// The ip configurations for the private link service.
-class IPConfigurationResponse {
+class const IPConfigurationResponse({
   /// The private link IP configuration id.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of private link IP configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Indicates whether this IP configuration is primary for the corresponding NIC.
-  final pulumi.Input<bool?>? primary;
+  final pulumi.Input<bool?>? primary,
+
   /// The IP address.
-  final pulumi.Input<String?>? privateIPAddress;
+  final pulumi.Input<String?>? privateIPAddress,
+
   /// The method that private IP address is allocated.
-  final pulumi.Input<String?>? privateIPAllocationMethod;
+  final pulumi.Input<String?>? privateIPAllocationMethod,
+
   /// The private link configuration provisioning state, which only appears in the response.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The subnet resource id.
-  final pulumi.Input<ResourceIdResponse?>? subnet;
+  final pulumi.Input<ResourceIdResponse?>? subnet,
+
   /// The type of the private link IP configuration.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [IPConfigurationResponse].
-  /// [id] The private link IP configuration id.
-  /// [name] The name of private link IP configuration.
-  /// [primary] Indicates whether this IP configuration is primary for the corresponding NIC.
-  /// [privateIPAddress] The IP address.
-  /// [privateIPAllocationMethod] The method that private IP address is allocated.
-  /// [provisioningState] The private link configuration provisioning state, which only appears in the response.
-  /// [subnet] The subnet resource id.
-  /// [type] The type of the private link IP configuration.
-  const IPConfigurationResponse({
-    required this.id,
-    required this.name,
-    this.primary,
-    this.privateIPAddress,
-    this.privateIPAllocationMethod,
-    required this.provisioningState,
-    this.subnet,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -50,21 +38,37 @@ class IPConfigurationResponse {
       'privateIPAddress': ?privateIPAddress,
       'privateIPAllocationMethod': ?privateIPAllocationMethod,
       'provisioningState': provisioningState,
-      'subnet': ?pulumi.Input.mapOptionalInputValue<ResourceIdResponse, Map<String, dynamic>>(subnet, (value) => value.toMap()),
+      'subnet':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResourceIdResponse,
+            Map<String, dynamic>
+          >(subnet, (value) => value.toMap()),
       'type': type,
     };
   }
 
-  factory IPConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return IPConfigurationResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      primary: (() { final guardedValue = map['primary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      privateIPAddress: (() { final guardedValue = map['privateIPAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIPAllocationMethod: (() { final guardedValue = map['privateIPAllocationMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      subnet: (() { final guardedValue = map['subnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResourceIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      primary: pulumi.decodeOptionalInput(map['primary'], pulumi.decodeBool),
+      privateIPAddress: pulumi.decodeOptionalInput(
+        map['privateIPAddress'],
+        pulumi.decodeString,
+      ),
+      privateIPAllocationMethod: pulumi.decodeOptionalInput(
+        map['privateIPAllocationMethod'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      subnet: pulumi.decodeOptionalObjectInput(
+        map['subnet'],
+        ResourceIdResponse.fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

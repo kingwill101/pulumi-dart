@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SqlResourceSqlRoleAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_sql_resource_sql_role_assignment_args_doc}
-class SqlResourceSqlRoleAssignmentArgs {
+class const SqlResourceSqlRoleAssignmentArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The GUID for the Role Assignment.
-  final pulumi.Input<String?>? roleAssignmentId;
+  final pulumi.Input<String?>? roleAssignmentId,
+
   /// The unique identifier for the associated Role Definition.
-  final pulumi.Input<String?>? roleDefinitionId;
+  final pulumi.Input<String?>? roleDefinitionId,
+
   /// The data plane resource path for which access is being granted through this Role Assignment.
-  final pulumi.Input<String?>? scope;
-
-  /// Creates a new [SqlResourceSqlRoleAssignmentArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [principalId] The unique identifier for the associated AAD principal in the AAD graph to which access is being granted through this Role Assignment. Tenant ID for the principal is inferred using the tenant associated with the subscription.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [roleAssignmentId] The GUID for the Role Assignment.
-  /// [roleDefinitionId] The unique identifier for the associated Role Definition.
-  /// [scope] The data plane resource path for which access is being granted through this Role Assignment.
-  const SqlResourceSqlRoleAssignmentArgs({
-    required this.accountName,
-    this.principalId,
-    required this.resourceGroupName,
-    this.roleAssignmentId,
-    this.roleDefinitionId,
-    this.scope,
-  });
-
+  final pulumi.Input<String?>? scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -47,14 +36,26 @@ class SqlResourceSqlRoleAssignmentArgs {
     };
   }
 
-  factory SqlResourceSqlRoleAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return SqlResourceSqlRoleAssignmentArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleAssignmentId: (() { final guardedValue = map['roleAssignmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleDefinitionId: (() { final guardedValue = map['roleDefinitionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleAssignmentId: pulumi.decodeOptionalInput(
+        map['roleAssignmentId'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeOptionalInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
     );
   }
 }

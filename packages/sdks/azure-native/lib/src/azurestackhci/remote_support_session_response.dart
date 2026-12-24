@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a remote support session.
-class RemoteSupportSessionResponse {
+class const RemoteSupportSessionResponse({
   /// The level of access granted during the remote support session.
-  final pulumi.Input<String> accessLevel;
+  required final pulumi.Input<String> accessLevel,
+
   /// The end time of the remote support session, in UTC.
-  final pulumi.Input<String> sessionEndTime;
+  required final pulumi.Input<String> sessionEndTime,
+
   /// Unique session Id.
-  final pulumi.Input<String> sessionId;
+  required final pulumi.Input<String> sessionId,
+
   /// The start time of the remote support session, in UTC.
-  final pulumi.Input<String> sessionStartTime;
+  required final pulumi.Input<String> sessionStartTime,
+
   /// The location where the session transcript is stored.
-  final pulumi.Input<String> transcriptLocation;
-
-  /// Creates a new [RemoteSupportSessionResponse].
-  /// [accessLevel] The level of access granted during the remote support session.
-  /// [sessionEndTime] The end time of the remote support session, in UTC.
-  /// [sessionId] Unique session Id.
-  /// [sessionStartTime] The start time of the remote support session, in UTC.
-  /// [transcriptLocation] The location where the session transcript is stored.
-  const RemoteSupportSessionResponse({
-    required this.accessLevel,
-    required this.sessionEndTime,
-    required this.sessionId,
-    required this.sessionStartTime,
-    required this.transcriptLocation,
-  });
-
+  required final pulumi.Input<String> transcriptLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessLevel': accessLevel,
@@ -39,13 +29,22 @@ class RemoteSupportSessionResponse {
     };
   }
 
-  factory RemoteSupportSessionResponse.fromMap(Map<String, dynamic> map) {
-    return RemoteSupportSessionResponse(
-      accessLevel: pulumi.Input.fromValue(map['accessLevel'] as String),
-      sessionEndTime: pulumi.Input.fromValue(map['sessionEndTime'] as String),
-      sessionId: pulumi.Input.fromValue(map['sessionId'] as String),
-      sessionStartTime: pulumi.Input.fromValue(map['sessionStartTime'] as String),
-      transcriptLocation: pulumi.Input.fromValue(map['transcriptLocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessLevel: pulumi.decodeInput(map['accessLevel'], pulumi.decodeString),
+      sessionEndTime: pulumi.decodeInput(
+        map['sessionEndTime'],
+        pulumi.decodeString,
+      ),
+      sessionId: pulumi.decodeInput(map['sessionId'], pulumi.decodeString),
+      sessionStartTime: pulumi.decodeInput(
+        map['sessionStartTime'],
+        pulumi.decodeString,
+      ),
+      transcriptLocation: pulumi.decodeInput(
+        map['transcriptLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

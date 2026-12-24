@@ -6,56 +6,40 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SnapshotCopy.
 /// {@endtemplate}
 /// {@macro pulumi_rds_snapshot_copy_snapshot_copy_args_doc}
-class SnapshotCopyArgs {
+class const SnapshotCopyArgs({
   /// Whether to copy existing tags. Defaults to `false`.
-  final pulumi.Input<bool?>? copyTags;
+  final pulumi.Input<bool?>? copyTags,
+
   /// Destination Region to place snapshot copy.
-  final pulumi.Input<String?>? destinationRegion;
+  final pulumi.Input<String?>? destinationRegion,
+
   /// KMS key ID.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Name of an option group to associate with the copy of the snapshot.
-  final pulumi.Input<String?>? optionGroupName;
+  final pulumi.Input<String?>? optionGroupName,
+
   /// URL that contains a Signature Version 4 signed request.
-  final pulumi.Input<String?>? presignedUrl;
+  final pulumi.Input<String?>? presignedUrl,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of AWS Account IDs to share the snapshot with. Use `all` to make the snapshot public.
-  final pulumi.Input<List<String>?>? sharedAccounts;
+  final pulumi.Input<List<String>?>? sharedAccounts,
+
   /// Snapshot identifier of the source snapshot.
-  final pulumi.Input<String> sourceDbSnapshotIdentifier;
+  required final pulumi.Input<String> sourceDbSnapshotIdentifier,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// External custom Availability Zone.
-  final pulumi.Input<String?>? targetCustomAvailabilityZone;
+  final pulumi.Input<String?>? targetCustomAvailabilityZone,
+
   /// Identifier for the snapshot.
-  final pulumi.Input<String> targetDbSnapshotIdentifier;
-
-  /// Creates a new [SnapshotCopyArgs].
-  /// [copyTags] Whether to copy existing tags. Defaults to `false`.
-  /// [destinationRegion] Destination Region to place snapshot copy.
-  /// [kmsKeyId] KMS key ID.
-  /// [optionGroupName] Name of an option group to associate with the copy of the snapshot.
-  /// [presignedUrl] URL that contains a Signature Version 4 signed request.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sharedAccounts] List of AWS Account IDs to share the snapshot with. Use `all` to make the snapshot public.
-  /// [sourceDbSnapshotIdentifier] Snapshot identifier of the source snapshot.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [targetCustomAvailabilityZone] External custom Availability Zone.
-  /// [targetDbSnapshotIdentifier] Identifier for the snapshot.
-  const SnapshotCopyArgs({
-    this.copyTags,
-    this.destinationRegion,
-    this.kmsKeyId,
-    this.optionGroupName,
-    this.presignedUrl,
-    this.region,
-    this.sharedAccounts,
-    required this.sourceDbSnapshotIdentifier,
-    this.tags,
-    this.targetCustomAvailabilityZone,
-    required this.targetDbSnapshotIdentifier,
-  });
-
+  required final pulumi.Input<String> targetDbSnapshotIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'copyTags': ?copyTags,
@@ -72,19 +56,46 @@ class SnapshotCopyArgs {
     };
   }
 
-  factory SnapshotCopyArgs.fromMap(Map<String, dynamic> map) {
-    return SnapshotCopyArgs(
-      copyTags: (() { final guardedValue = map['copyTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      destinationRegion: (() { final guardedValue = map['destinationRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      optionGroupName: (() { final guardedValue = map['optionGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      presignedUrl: (() { final guardedValue = map['presignedUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharedAccounts: (() { final guardedValue = map['sharedAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sourceDbSnapshotIdentifier: pulumi.Input.fromValue(map['sourceDbSnapshotIdentifier'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetCustomAvailabilityZone: (() { final guardedValue = map['targetCustomAvailabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetDbSnapshotIdentifier: pulumi.Input.fromValue(map['targetDbSnapshotIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copyTags: pulumi.decodeOptionalInput(map['copyTags'], pulumi.decodeBool),
+      destinationRegion: pulumi.decodeOptionalInput(
+        map['destinationRegion'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      optionGroupName: pulumi.decodeOptionalInput(
+        map['optionGroupName'],
+        pulumi.decodeString,
+      ),
+      presignedUrl: pulumi.decodeOptionalInput(
+        map['presignedUrl'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      sharedAccounts: pulumi.decodeOptionalInput(
+        map['sharedAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceDbSnapshotIdentifier: pulumi.decodeInput(
+        map['sourceDbSnapshotIdentifier'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetCustomAvailabilityZone: pulumi.decodeOptionalInput(
+        map['targetCustomAvailabilityZone'],
+        pulumi.decodeString,
+      ),
+      targetDbSnapshotIdentifier: pulumi.decodeInput(
+        map['targetDbSnapshotIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

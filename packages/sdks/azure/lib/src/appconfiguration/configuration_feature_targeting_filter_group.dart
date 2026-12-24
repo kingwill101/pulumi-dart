@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigurationFeatureTargetingFilterGroup {
+class const ConfigurationFeatureTargetingFilterGroup({
   /// The name of the group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Rollout percentage of the group.
-  final pulumi.Input<int> rolloutPercentage;
-
-  /// Creates a new [ConfigurationFeatureTargetingFilterGroup].
-  /// [name] The name of the group.
-  /// [rolloutPercentage] Rollout percentage of the group.
-  const ConfigurationFeatureTargetingFilterGroup({
-    required this.name,
-    required this.rolloutPercentage,
-  });
-
+  required final pulumi.Input<int> rolloutPercentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -23,10 +16,13 @@ class ConfigurationFeatureTargetingFilterGroup {
     };
   }
 
-  factory ConfigurationFeatureTargetingFilterGroup.fromMap(Map<String, dynamic> map) {
-    return ConfigurationFeatureTargetingFilterGroup(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      rolloutPercentage: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['rolloutPercentage'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      rolloutPercentage: pulumi.decodeInput(
+        map['rolloutPercentage'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a managed rule group override setting.
-class ManagedRuleOverride {
+class const ManagedRuleOverride({
   /// Describes the override action to be applied when rule matches.
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// Identifier for the managed rule.
-  final pulumi.Input<String> ruleId;
+  required final pulumi.Input<String> ruleId,
+
   /// Describes the override sensitivity to be applied when rule matches.
-  final pulumi.Input<dynamic>? sensitivity;
+  final pulumi.Input<dynamic>? sensitivity,
+
   /// The state of the managed rule. Defaults to Disabled if not specified.
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [ManagedRuleOverride].
-  /// [action] Describes the override action to be applied when rule matches.
-  /// [ruleId] Identifier for the managed rule.
-  /// [sensitivity] Describes the override sensitivity to be applied when rule matches.
-  /// [state] The state of the managed rule. Defaults to Disabled if not specified.
-  const ManagedRuleOverride({
-    this.action,
-    required this.ruleId,
-    this.sensitivity,
-    this.state,
-  });
-
+  final pulumi.Input<dynamic>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -34,12 +25,15 @@ class ManagedRuleOverride {
     };
   }
 
-  factory ManagedRuleOverride.fromMap(Map<String, dynamic> map) {
-    return ManagedRuleOverride(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
-      sensitivity: (() { final guardedValue = map['sensitivity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
+      sensitivity: pulumi.decodeOptionalInput(
+        map['sensitivity'],
+        (value) => value,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

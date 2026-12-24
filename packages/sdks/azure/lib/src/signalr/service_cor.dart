@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceCor {
+class const ServiceCor({
   /// A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
-  final pulumi.Input<List<String>> allowedOrigins;
-
-  /// Creates a new [ServiceCor].
-  /// [allowedOrigins] A list of origins which should be able to make cross-origin calls. `*` can be used to allow all calls.
-  const ServiceCor({
-    required this.allowedOrigins,
-  });
-
+  required final pulumi.Input<List<String>> allowedOrigins,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedOrigins': allowedOrigins,
-    };
+    return <String, dynamic>{'allowedOrigins': allowedOrigins};
   }
 
-  factory ServiceCor.fromMap(Map<String, dynamic> map) {
-    return ServiceCor(
-      allowedOrigins: pulumi.Input.fromValue((map['allowedOrigins'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

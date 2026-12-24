@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_projects_get_iam_policy_get_iam_policy_args_doc}
-class GetIamPolicyArgs {
+class const GetIamPolicyArgs({
   /// The project id of the target project. This is not
   /// inferred from the provider.
-  final pulumi.Input<String> project;
-
-  /// Creates a new [GetIamPolicyArgs].
-  /// [project] The project id of the target project. This is not
-  const GetIamPolicyArgs({
-    required this.project,
-  });
-
+  required final pulumi.Input<String> project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': project,
-    };
+    return <String, dynamic>{'project': project};
   }
 
-  factory GetIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetIamPolicyArgs(
-      project: pulumi.Input.fromValue(map['project'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
     );
   }
 }

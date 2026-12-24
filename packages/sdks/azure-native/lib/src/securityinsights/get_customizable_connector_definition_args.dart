@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomizableConnectorDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_get_customizable_connector_definition_args_doc}
-class GetCustomizableConnectorDefinitionArgs {
+class const GetCustomizableConnectorDefinitionArgs({
   /// The data connector definition name.
-  final pulumi.Input<String> dataConnectorDefinitionName;
+  required final pulumi.Input<String> dataConnectorDefinitionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetCustomizableConnectorDefinitionArgs].
-  /// [dataConnectorDefinitionName] The data connector definition name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetCustomizableConnectorDefinitionArgs({
-    required this.dataConnectorDefinitionName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataConnectorDefinitionName': dataConnectorDefinitionName,
@@ -32,11 +24,20 @@ class GetCustomizableConnectorDefinitionArgs {
     };
   }
 
-  factory GetCustomizableConnectorDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomizableConnectorDefinitionArgs(
-      dataConnectorDefinitionName: pulumi.Input.fromValue(map['dataConnectorDefinitionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataConnectorDefinitionName: pulumi.decodeInput(
+        map['dataConnectorDefinitionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

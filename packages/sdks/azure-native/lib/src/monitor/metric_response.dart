@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a metric in the destination AMW account.
-class MetricResponse {
+class const MetricResponse({
   /// The name of the metric.
-  final pulumi.Input<String> metricName;
+  required final pulumi.Input<String> metricName,
+
   /// The namespace of the metric.
-  final pulumi.Input<String> metricNamespace;
-
-  /// Creates a new [MetricResponse].
-  /// [metricName] The name of the metric.
-  /// [metricNamespace] The namespace of the metric.
-  const MetricResponse({
-    required this.metricName,
-    required this.metricNamespace,
-  });
-
+  required final pulumi.Input<String> metricNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metricName': metricName,
@@ -24,10 +17,13 @@ class MetricResponse {
     };
   }
 
-  factory MetricResponse.fromMap(Map<String, dynamic> map) {
-    return MetricResponse(
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
-      metricNamespace: pulumi.Input.fromValue(map['metricNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
+      metricNamespace: pulumi.decodeInput(
+        map['metricNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

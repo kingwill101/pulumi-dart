@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_policy_fragment_args.dart';
 import 'workspace_policy_fragment_state.dart';
 
@@ -340,12 +341,16 @@ import 'workspace_policy_fragment_state.dart';
 class WorkspacePolicyFragment extends pulumi.CustomResource {
   /// Specifies the ID of the API Management Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementWorkspaceId;
+
   /// Specifies the description for the API Management Workspace Policy Fragment.
   late final pulumi.Output<String?> description;
+
   /// Specifies the name of the API Management Workspace Policy Fragment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the XML content of the API Management Workspace Policy Fragment.
   late final pulumi.Output<String> xmlContent;
+
   /// Specifies the XML format of the API Management Workspace Policy Fragment. Possible values are `xml` or `rawxml`. Defaults to `xml`.
   late final pulumi.Output<String?> xmlFormat;
 
@@ -358,12 +363,14 @@ class WorkspacePolicyFragment extends pulumi.CustomResource {
     WorkspacePolicyFragmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspacePolicyFragment:WorkspacePolicyFragment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+         'azure:apimanagement/workspacePolicyFragment:WorkspacePolicyFragment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     xmlContent = registerOutput<String>('xmlContent');
@@ -389,12 +396,14 @@ class WorkspacePolicyFragment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/workspacePolicyFragment:WorkspacePolicyFragment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+         'azure:apimanagement/workspacePolicyFragment:WorkspacePolicyFragment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     xmlContent = registerOutput<String>('xmlContent');
@@ -410,9 +419,11 @@ class WorkspacePolicyFragment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    apiManagementWorkspaceId = registerOutput<String>('apiManagementWorkspaceId');
+    apiManagementWorkspaceId = registerOutput<String>(
+      'apiManagementWorkspaceId',
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     xmlContent = registerOutput<String>('xmlContent');
     xmlFormat = registerOutput<String?>('xmlFormat');
   }

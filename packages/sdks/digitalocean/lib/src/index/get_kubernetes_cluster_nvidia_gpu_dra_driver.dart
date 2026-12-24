@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterNvidiaGpuDraDriver {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetKubernetesClusterNvidiaGpuDraDriver].
-  /// [enabled] Required.
-  const GetKubernetesClusterNvidiaGpuDraDriver({
-    required this.enabled,
-  });
-
+class const GetKubernetesClusterNvidiaGpuDraDriver({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetKubernetesClusterNvidiaGpuDraDriver.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterNvidiaGpuDraDriver(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_args.dart';
 import 'connector_capacity.dart';
 import 'connector_kafka_cluster.dart';
@@ -461,38 +462,56 @@ import 'connector_worker_configuration.dart';
 class Connector extends pulumi.CustomResource {
   /// ARN of the connector.
   late final pulumi.Output<String> arn;
+
   /// Information about the capacity allocated to the connector. See `capacity` Block for details.
   late final pulumi.Output<ConnectorCapacity> capacity;
+
   /// Map of keys to values that represent the configuration for the connector.
   late final pulumi.Output<Map<String, String>> connectorConfiguration;
+
   /// Summary description of the connector.
   late final pulumi.Output<String?> description;
+
   /// Apache Kafka cluster to connect to. See `kafkaCluster` Block for details.
   late final pulumi.Output<ConnectorKafkaCluster> kafkaCluster;
+
   /// Details of the client authentication used by the Apache Kafka cluster. See `kafkaClusterClientAuthentication` Block for details.
-  late final pulumi.Output<ConnectorKafkaClusterClientAuthentication> kafkaClusterClientAuthentication;
+  late final pulumi.Output<ConnectorKafkaClusterClientAuthentication>
+  kafkaClusterClientAuthentication;
+
   /// Details of encryption in transit to the Apache Kafka cluster. See `kafkaClusterEncryptionInTransit` Block for details.
-  late final pulumi.Output<ConnectorKafkaClusterEncryptionInTransit> kafkaClusterEncryptionInTransit;
+  late final pulumi.Output<ConnectorKafkaClusterEncryptionInTransit>
+  kafkaClusterEncryptionInTransit;
+
   /// Version of Kafka Connect. It has to be compatible with both the Apache Kafka cluster's version and the plugins.
   late final pulumi.Output<String> kafkaconnectVersion;
+
   /// Details about log delivery. See `logDelivery` Block for details.
   late final pulumi.Output<ConnectorLogDelivery?> logDelivery;
+
   /// Name of the connector.
   late final pulumi.Output<String> name;
+
   /// Plugins to use for the connector. See `plugin` Block for details.
   late final pulumi.Output<List<ConnectorPlugin>> plugins;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role used by the connector to access the Amazon Web Services resources that it needs. The types of resources depends on the logic of the connector. For example, a connector that has Amazon S3 as a destination must have permissions that allow it to write to the S3 destination bucket.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> serviceExecutionRoleArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Current version of the connector.
   late final pulumi.Output<String> version;
+
   /// Worker configuration to use with the connector. See `workerConfiguration` Block for details.
   late final pulumi.Output<ConnectorWorkerConfiguration?> workerConfiguration;
 
@@ -505,28 +524,84 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mskconnect/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:mskconnect/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    capacity = registerOutput<ConnectorCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorConfiguration = registerOutput<Map<String, String>>('connectorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    capacity = registerOutput<ConnectorCapacity>(
+      'capacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorCapacity.fromMap),
+    );
+    connectorConfiguration = registerOutput<Map<String, String>>(
+      'connectorConfiguration',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    kafkaCluster = registerOutput<ConnectorKafkaCluster>('kafkaCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kafkaClusterClientAuthentication = registerOutput<ConnectorKafkaClusterClientAuthentication>('kafkaClusterClientAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kafkaClusterEncryptionInTransit = registerOutput<ConnectorKafkaClusterEncryptionInTransit>('kafkaClusterEncryptionInTransit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaClusterEncryptionInTransit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kafkaCluster = registerOutput<ConnectorKafkaCluster>(
+      'kafkaCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorKafkaCluster.fromMap),
+    );
+    kafkaClusterClientAuthentication =
+        registerOutput<ConnectorKafkaClusterClientAuthentication>(
+          'kafkaClusterClientAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorKafkaClusterClientAuthentication.fromMap,
+          ),
+        );
+    kafkaClusterEncryptionInTransit =
+        registerOutput<ConnectorKafkaClusterEncryptionInTransit>(
+          'kafkaClusterEncryptionInTransit',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorKafkaClusterEncryptionInTransit.fromMap,
+          ),
+        );
     kafkaconnectVersion = registerOutput<String>('kafkaconnectVersion');
-    logDelivery = registerOutput<ConnectorLogDelivery?>('logDelivery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorLogDelivery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logDelivery = registerOutput<ConnectorLogDelivery?>(
+      'logDelivery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorLogDelivery.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    plugins = registerOutput<List<ConnectorPlugin>>('plugins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectorPlugin>(guardedValue, (value) => ConnectorPlugin.fromMap((value as Map).cast<String, dynamic>())); });
+    plugins = registerOutput<List<ConnectorPlugin>>(
+      'plugins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectorPlugin.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     serviceExecutionRoleArn = registerOutput<String>('serviceExecutionRoleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
-    workerConfiguration = registerOutput<ConnectorWorkerConfiguration?>('workerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorWorkerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerConfiguration = registerOutput<ConnectorWorkerConfiguration?>(
+      'workerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorWorkerConfiguration.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Connector] resource's state with the given [name] and [id].
@@ -548,28 +623,84 @@ class Connector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mskconnect/connector:Connector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mskconnect/connector:Connector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    capacity = registerOutput<ConnectorCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorConfiguration = registerOutput<Map<String, String>>('connectorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    capacity = registerOutput<ConnectorCapacity>(
+      'capacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorCapacity.fromMap),
+    );
+    connectorConfiguration = registerOutput<Map<String, String>>(
+      'connectorConfiguration',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    kafkaCluster = registerOutput<ConnectorKafkaCluster>('kafkaCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kafkaClusterClientAuthentication = registerOutput<ConnectorKafkaClusterClientAuthentication>('kafkaClusterClientAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kafkaClusterEncryptionInTransit = registerOutput<ConnectorKafkaClusterEncryptionInTransit>('kafkaClusterEncryptionInTransit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaClusterEncryptionInTransit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kafkaCluster = registerOutput<ConnectorKafkaCluster>(
+      'kafkaCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorKafkaCluster.fromMap),
+    );
+    kafkaClusterClientAuthentication =
+        registerOutput<ConnectorKafkaClusterClientAuthentication>(
+          'kafkaClusterClientAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorKafkaClusterClientAuthentication.fromMap,
+          ),
+        );
+    kafkaClusterEncryptionInTransit =
+        registerOutput<ConnectorKafkaClusterEncryptionInTransit>(
+          'kafkaClusterEncryptionInTransit',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorKafkaClusterEncryptionInTransit.fromMap,
+          ),
+        );
     kafkaconnectVersion = registerOutput<String>('kafkaconnectVersion');
-    logDelivery = registerOutput<ConnectorLogDelivery?>('logDelivery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorLogDelivery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logDelivery = registerOutput<ConnectorLogDelivery?>(
+      'logDelivery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorLogDelivery.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    plugins = registerOutput<List<ConnectorPlugin>>('plugins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectorPlugin>(guardedValue, (value) => ConnectorPlugin.fromMap((value as Map).cast<String, dynamic>())); });
+    plugins = registerOutput<List<ConnectorPlugin>>(
+      'plugins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectorPlugin.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     serviceExecutionRoleArn = registerOutput<String>('serviceExecutionRoleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
-    workerConfiguration = registerOutput<ConnectorWorkerConfiguration?>('workerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorWorkerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerConfiguration = registerOutput<ConnectorWorkerConfiguration?>(
+      'workerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorWorkerConfiguration.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Connector] resource.
@@ -582,21 +713,77 @@ class Connector extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    capacity = registerOutput<ConnectorCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectorConfiguration = registerOutput<Map<String, String>>('connectorConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    capacity = registerOutput<ConnectorCapacity>(
+      'capacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorCapacity.fromMap),
+    );
+    connectorConfiguration = registerOutput<Map<String, String>>(
+      'connectorConfiguration',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String?>('description');
-    kafkaCluster = registerOutput<ConnectorKafkaCluster>('kafkaCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kafkaClusterClientAuthentication = registerOutput<ConnectorKafkaClusterClientAuthentication>('kafkaClusterClientAuthentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    kafkaClusterEncryptionInTransit = registerOutput<ConnectorKafkaClusterEncryptionInTransit>('kafkaClusterEncryptionInTransit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorKafkaClusterEncryptionInTransit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kafkaCluster = registerOutput<ConnectorKafkaCluster>(
+      'kafkaCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorKafkaCluster.fromMap),
+    );
+    kafkaClusterClientAuthentication =
+        registerOutput<ConnectorKafkaClusterClientAuthentication>(
+          'kafkaClusterClientAuthentication',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorKafkaClusterClientAuthentication.fromMap,
+          ),
+        );
+    kafkaClusterEncryptionInTransit =
+        registerOutput<ConnectorKafkaClusterEncryptionInTransit>(
+          'kafkaClusterEncryptionInTransit',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectorKafkaClusterEncryptionInTransit.fromMap,
+          ),
+        );
     kafkaconnectVersion = registerOutput<String>('kafkaconnectVersion');
-    logDelivery = registerOutput<ConnectorLogDelivery?>('logDelivery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorLogDelivery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    plugins = registerOutput<List<ConnectorPlugin>>('plugins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectorPlugin>(guardedValue, (value) => ConnectorPlugin.fromMap((value as Map).cast<String, dynamic>())); });
+    logDelivery = registerOutput<ConnectorLogDelivery?>(
+      'logDelivery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectorLogDelivery.fromMap),
+    );
+    name = registerOutput<String>('name');
+    plugins = registerOutput<List<ConnectorPlugin>>(
+      'plugins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ConnectorPlugin.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     serviceExecutionRoleArn = registerOutput<String>('serviceExecutionRoleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     version = registerOutput<String>('version');
-    workerConfiguration = registerOutput<ConnectorWorkerConfiguration?>('workerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectorWorkerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerConfiguration = registerOutput<ConnectorWorkerConfiguration?>(
+      'workerConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectorWorkerConfiguration.fromMap,
+      ),
+    );
   }
 }

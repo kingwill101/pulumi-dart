@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Observability profile to enable advanced network metrics and flow logs with historical contexts.
-class AdvancedNetworkingObservabilityResponse {
+class const AdvancedNetworkingObservabilityResponse({
   /// Indicates the enablement of Advanced Networking observability functionalities on clusters.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [AdvancedNetworkingObservabilityResponse].
-  /// [enabled] Indicates the enablement of Advanced Networking observability functionalities on clusters.
-  const AdvancedNetworkingObservabilityResponse({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory AdvancedNetworkingObservabilityResponse.fromMap(Map<String, dynamic> map) {
-    return AdvancedNetworkingObservabilityResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

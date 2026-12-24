@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dns_namespace_args.dart';
 import 'get_dns_namespace_result.dart';
 import 'get_http_namespace_args.dart';
@@ -135,11 +136,13 @@ pulumi.Output<GetDnsNamespaceResult> getDnsNamespaceOutput(
   GetDnsNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicediscovery/getDnsNamespace:getDnsNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDnsNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicediscovery/getDnsNamespace:getDnsNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDnsNamespaceResult.fromMap);
 }
 
 /// ## Example Usage
@@ -262,11 +265,13 @@ pulumi.Output<GetHttpNamespaceResult> getHttpNamespaceOutput(
   GetHttpNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicediscovery/getHttpNamespace:getHttpNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHttpNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicediscovery/getHttpNamespace:getHttpNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHttpNamespaceResult.fromMap);
 }
 
 /// Retrieves information about a Service Discovery Service.
@@ -398,9 +403,11 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicediscovery/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicediscovery/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }

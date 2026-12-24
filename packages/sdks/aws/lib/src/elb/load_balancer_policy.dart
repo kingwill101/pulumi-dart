@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_policy_args.dart';
 import 'load_balancer_policy_policy_attribute.dart';
 import 'load_balancer_policy_state.dart';
@@ -673,12 +674,17 @@ import 'load_balancer_policy_state.dart';
 class LoadBalancerPolicy extends pulumi.CustomResource {
   /// The load balancer on which the policy is defined.
   late final pulumi.Output<String> loadBalancerName;
+
   /// Policy attribute to apply to the policy.
-  late final pulumi.Output<List<LoadBalancerPolicyPolicyAttribute>> policyAttributes;
+  late final pulumi.Output<List<LoadBalancerPolicyPolicyAttribute>>
+  policyAttributes;
+
   /// The name of the load balancer policy.
   late final pulumi.Output<String> policyName;
+
   /// The policy type.
   late final pulumi.Output<String> policyTypeName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -691,13 +697,22 @@ class LoadBalancerPolicy extends pulumi.CustomResource {
     LoadBalancerPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/loadBalancerPolicy:LoadBalancerPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:elb/loadBalancerPolicy:LoadBalancerPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     loadBalancerName = registerOutput<String>('loadBalancerName');
-    policyAttributes = registerOutput<List<LoadBalancerPolicyPolicyAttribute>>('policyAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPolicyPolicyAttribute>(guardedValue, (value) => LoadBalancerPolicyPolicyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    policyAttributes = registerOutput<List<LoadBalancerPolicyPolicyAttribute>>(
+      'policyAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LoadBalancerPolicyPolicyAttribute.fromMap,
+        ),
+      ),
+    );
     policyName = registerOutput<String>('policyName');
     policyTypeName = registerOutput<String>('policyTypeName');
     region = registerOutput<String>('region');
@@ -722,13 +737,22 @@ class LoadBalancerPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/loadBalancerPolicy:LoadBalancerPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elb/loadBalancerPolicy:LoadBalancerPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     loadBalancerName = registerOutput<String>('loadBalancerName');
-    policyAttributes = registerOutput<List<LoadBalancerPolicyPolicyAttribute>>('policyAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPolicyPolicyAttribute>(guardedValue, (value) => LoadBalancerPolicyPolicyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    policyAttributes = registerOutput<List<LoadBalancerPolicyPolicyAttribute>>(
+      'policyAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LoadBalancerPolicyPolicyAttribute.fromMap,
+        ),
+      ),
+    );
     policyName = registerOutput<String>('policyName');
     policyTypeName = registerOutput<String>('policyTypeName');
     region = registerOutput<String>('region');
@@ -744,7 +768,16 @@ class LoadBalancerPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     loadBalancerName = registerOutput<String>('loadBalancerName');
-    policyAttributes = registerOutput<List<LoadBalancerPolicyPolicyAttribute>>('policyAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPolicyPolicyAttribute>(guardedValue, (value) => LoadBalancerPolicyPolicyAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    policyAttributes = registerOutput<List<LoadBalancerPolicyPolicyAttribute>>(
+      'policyAttributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LoadBalancerPolicyPolicyAttribute.fromMap,
+        ),
+      ),
+    );
     policyName = registerOutput<String>('policyName');
     policyTypeName = registerOutput<String>('policyTypeName');
     region = registerOutput<String>('region');

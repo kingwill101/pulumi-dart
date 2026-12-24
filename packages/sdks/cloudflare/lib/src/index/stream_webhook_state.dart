@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering StreamWebhook resources.
-class StreamWebhookState {
+class const StreamWebhookState({
   /// The account identifier tag.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The date and time the webhook was last modified.
-  final pulumi.Input<String?>? modified;
+  final pulumi.Input<String?>? modified,
+
   /// The URL where webhooks will be sent.
-  final pulumi.Input<String?>? notificationUrl;
+  final pulumi.Input<String?>? notificationUrl,
+
   /// The secret used to verify webhook signatures.
-  final pulumi.Input<String?>? secret;
-
-  /// Creates a new [StreamWebhookState].
-  /// [accountId] The account identifier tag.
-  /// [modified] The date and time the webhook was last modified.
-  /// [notificationUrl] The URL where webhooks will be sent.
-  /// [secret] The secret used to verify webhook signatures.
-  const StreamWebhookState({
-    this.accountId,
-    this.modified,
-    this.notificationUrl,
-    this.secret,
-  });
-
+  final pulumi.Input<String?>? secret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -34,12 +25,21 @@ class StreamWebhookState {
     };
   }
 
-  factory StreamWebhookState.fromMap(Map<String, dynamic> map) {
-    return StreamWebhookState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modified: (() { final guardedValue = map['modified']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notificationUrl: (() { final guardedValue = map['notificationUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secret: (() { final guardedValue = map['secret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      modified: pulumi.decodeOptionalInput(
+        map['modified'],
+        pulumi.decodeString,
+      ),
+      notificationUrl: pulumi.decodeOptionalInput(
+        map['notificationUrl'],
+        pulumi.decodeString,
+      ),
+      secret: pulumi.decodeOptionalInput(map['secret'], pulumi.decodeString),
     );
   }
 }

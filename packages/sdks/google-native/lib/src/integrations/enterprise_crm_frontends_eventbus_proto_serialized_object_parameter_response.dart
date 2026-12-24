@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameterResponse {
-  final pulumi.Input<String> objectValue;
-
-  /// Creates a new [EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameterResponse].
-  /// [objectValue] Required.
-  const EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameterResponse({
-    required this.objectValue,
-  });
-
+class const EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameterResponse({
+  required final pulumi.Input<String> objectValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectValue': objectValue,
-    };
+    return <String, dynamic>{'objectValue': objectValue};
   }
 
-  factory EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameterResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmFrontendsEventbusProtoSerializedObjectParameterResponse(
-      objectValue: pulumi.Input.fromValue(map['objectValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectValue: pulumi.decodeInput(map['objectValue'], pulumi.decodeString),
     );
   }
 }

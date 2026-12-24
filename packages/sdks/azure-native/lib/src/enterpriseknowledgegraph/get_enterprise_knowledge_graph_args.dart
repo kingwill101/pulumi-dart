@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnterpriseKnowledgeGraph.
 /// {@endtemplate}
 /// {@macro pulumi_enterpriseknowledgegraph_get_enterprise_knowledge_graph_args_doc}
-class GetEnterpriseKnowledgeGraphArgs {
+class const GetEnterpriseKnowledgeGraphArgs({
   /// The name of the EnterpriseKnowledgeGraph resource group in the user subscription.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the EnterpriseKnowledgeGraph resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetEnterpriseKnowledgeGraphArgs].
-  /// [resourceGroupName] The name of the EnterpriseKnowledgeGraph resource group in the user subscription.
-  /// [resourceName] The name of the EnterpriseKnowledgeGraph resource.
-  const GetEnterpriseKnowledgeGraphArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetEnterpriseKnowledgeGraphArgs {
     };
   }
 
-  factory GetEnterpriseKnowledgeGraphArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnterpriseKnowledgeGraphArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

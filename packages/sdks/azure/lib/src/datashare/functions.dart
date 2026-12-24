@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_dataset_blob_storage_args.dart';
@@ -163,11 +164,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datashare/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datashare/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Share Blob Storage Dataset.
@@ -321,11 +324,13 @@ pulumi.Output<GetDatasetBlobStorageResult> getDatasetBlobStorageOutput(
   GetDatasetBlobStorageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datashare/getDatasetBlobStorage:getDatasetBlobStorage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetBlobStorageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datashare/getDatasetBlobStorage:getDatasetBlobStorage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetBlobStorageResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Share Data Lake Gen2 Dataset.
@@ -479,11 +484,13 @@ pulumi.Output<GetDatasetDataLakeGen2Result> getDatasetDataLakeGen2Output(
   GetDatasetDataLakeGen2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datashare/getDatasetDataLakeGen2:getDatasetDataLakeGen2',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetDataLakeGen2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datashare/getDatasetDataLakeGen2:getDatasetDataLakeGen2',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetDataLakeGen2Result.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Share Kusto Cluster Dataset.
@@ -637,11 +644,13 @@ pulumi.Output<GetDatasetKustoClusterResult> getDatasetKustoClusterOutput(
   GetDatasetKustoClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datashare/getDatasetKustoCluster:getDatasetKustoCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetKustoClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datashare/getDatasetKustoCluster:getDatasetKustoCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetKustoClusterResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Share Kusto Database Dataset.
@@ -795,11 +804,13 @@ pulumi.Output<GetDatasetKustoDatabaseResult> getDatasetKustoDatabaseOutput(
   GetDatasetKustoDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datashare/getDatasetKustoDatabase:getDatasetKustoDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetKustoDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datashare/getDatasetKustoDatabase:getDatasetKustoDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetKustoDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Data Share.
@@ -988,9 +999,11 @@ pulumi.Output<GetShareResult> getShareOutput(
   GetShareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:datashare/getShare:getShare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:datashare/getShare:getShare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareResult.fromMap);
 }

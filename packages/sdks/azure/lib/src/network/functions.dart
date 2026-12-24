@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_gateway_args.dart';
 import 'get_application_gateway_result.dart';
 import 'get_application_security_group_args.dart';
@@ -227,11 +228,13 @@ pulumi.Output<GetApplicationGatewayResult> getApplicationGatewayOutput(
   GetApplicationGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getApplicationGateway:getApplicationGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getApplicationGateway:getApplicationGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationGatewayResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Application Security Group.
@@ -381,15 +384,18 @@ Future<GetApplicationSecurityGroupResult> getApplicationSecurityGroup(
   return GetApplicationSecurityGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetApplicationSecurityGroupResult> getApplicationSecurityGroupOutput(
+pulumi.Output<GetApplicationSecurityGroupResult>
+getApplicationSecurityGroupOutput(
   GetApplicationSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getApplicationSecurityGroup:getApplicationSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getApplicationSecurityGroup:getApplicationSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationSecurityGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing ExpressRoute circuit.
@@ -552,11 +558,13 @@ pulumi.Output<GetExpressRouteCircuitResult> getExpressRouteCircuitOutput(
   GetExpressRouteCircuitArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getExpressRouteCircuit:getExpressRouteCircuit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExpressRouteCircuitResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getExpressRouteCircuit:getExpressRouteCircuit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExpressRouteCircuitResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Azure Firewall.
@@ -710,11 +718,13 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
   GetFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getFirewall:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getFirewall:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Firewall Policy.
@@ -868,11 +878,13 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
   GetFirewallPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getFirewallPolicy:getFirewallPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getFirewallPolicy:getFirewallPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Network Gateway Connection.
@@ -1026,11 +1038,13 @@ pulumi.Output<GetGatewayConnectionResult> getGatewayConnectionOutput(
   GetGatewayConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getGatewayConnection:getGatewayConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getGatewayConnection:getGatewayConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayConnectionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing IP Group.
@@ -1184,11 +1198,13 @@ pulumi.Output<GetIpGroupResult> getIpGroupOutput(
   GetIpGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getIpGroup:getIpGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getIpGroup:getIpGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpGroupResult.fromMap);
 }
 
 /// Use this data source to access information about existing IP Groups.
@@ -1342,11 +1358,13 @@ pulumi.Output<GetIpGroupsResult> getIpGroupsOutput(
   GetIpGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getIpGroups:getIpGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getIpGroups:getIpGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpGroupsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Local Network Gateway.
@@ -1500,11 +1518,13 @@ pulumi.Output<GetLocalNetworkGatewayResult> getLocalNetworkGatewayOutput(
   GetLocalNetworkGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getLocalNetworkGateway:getLocalNetworkGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalNetworkGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getLocalNetworkGateway:getLocalNetworkGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalNetworkGatewayResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NAT Gateway.
@@ -1534,11 +1554,13 @@ pulumi.Output<GetNatGatewayResult> getNatGatewayOutput(
   GetNatGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNatGateway:getNatGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNatGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNatGateway:getNatGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNatGatewayResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Azure Network DDoS Protection Plan.
@@ -1688,15 +1710,18 @@ Future<GetNetworkDdosProtectionPlanResult> getNetworkDdosProtectionPlan(
   return GetNetworkDdosProtectionPlanResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkDdosProtectionPlanResult> getNetworkDdosProtectionPlanOutput(
+pulumi.Output<GetNetworkDdosProtectionPlanResult>
+getNetworkDdosProtectionPlanOutput(
   GetNetworkDdosProtectionPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkDdosProtectionPlan:getNetworkDdosProtectionPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkDdosProtectionPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkDdosProtectionPlan:getNetworkDdosProtectionPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkDdosProtectionPlanResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Interface.
@@ -1850,11 +1875,13 @@ pulumi.Output<GetNetworkInterfaceResult> getNetworkInterfaceOutput(
   GetNetworkInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkInterface:getNetworkInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkInterface:getNetworkInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceResult.fromMap);
 }
 
 /// Use this data source to access information about a Network Manager.
@@ -2159,11 +2186,13 @@ pulumi.Output<GetNetworkManagerResult> getNetworkManagerOutput(
   GetNetworkManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkManager:getNetworkManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkManager:getNetworkManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkManagerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Manager Connectivity Configuration.
@@ -2300,7 +2329,8 @@ pulumi.Output<GetNetworkManagerResult> getNetworkManagerOutput(
 /// * `Microsoft.Network` - 2025-01-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_manager_connectivity_configuration_get_network_manager_connectivity_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkManagerConnectivityConfigurationResult> getNetworkManagerConnectivityConfiguration(
+Future<GetNetworkManagerConnectivityConfigurationResult>
+getNetworkManagerConnectivityConfiguration(
   GetNetworkManagerConnectivityConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -2313,15 +2343,18 @@ Future<GetNetworkManagerConnectivityConfigurationResult> getNetworkManagerConnec
   return GetNetworkManagerConnectivityConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkManagerConnectivityConfigurationResult> getNetworkManagerConnectivityConfigurationOutput(
+pulumi.Output<GetNetworkManagerConnectivityConfigurationResult>
+getNetworkManagerConnectivityConfigurationOutput(
   GetNetworkManagerConnectivityConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkManagerConnectivityConfiguration:getNetworkManagerConnectivityConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkManagerConnectivityConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkManagerConnectivityConfiguration:getNetworkManagerConnectivityConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkManagerConnectivityConfigurationResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Manager IPAM Pool.
@@ -2675,11 +2708,13 @@ pulumi.Output<GetNetworkManagerIpamPoolResult> getNetworkManagerIpamPoolOutput(
   GetNetworkManagerIpamPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkManagerIpamPool:getNetworkManagerIpamPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkManagerIpamPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkManagerIpamPool:getNetworkManagerIpamPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkManagerIpamPoolResult.fromMap);
 }
 
 /// Use this data source to access information about a Network Manager Network Group.
@@ -3020,15 +3055,18 @@ Future<GetNetworkManagerNetworkGroupResult> getNetworkManagerNetworkGroup(
   return GetNetworkManagerNetworkGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkManagerNetworkGroupResult> getNetworkManagerNetworkGroupOutput(
+pulumi.Output<GetNetworkManagerNetworkGroupResult>
+getNetworkManagerNetworkGroupOutput(
   GetNetworkManagerNetworkGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkManagerNetworkGroup:getNetworkManagerNetworkGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkManagerNetworkGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkManagerNetworkGroup:getNetworkManagerNetworkGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkManagerNetworkGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Security Group.
@@ -3182,11 +3220,13 @@ pulumi.Output<GetNetworkSecurityGroupResult> getNetworkSecurityGroupOutput(
   GetNetworkSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkSecurityGroup:getNetworkSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkSecurityGroup:getNetworkSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Security Perimeter.
@@ -3336,15 +3376,18 @@ Future<GetNetworkSecurityPerimeterResult> getNetworkSecurityPerimeter(
   return GetNetworkSecurityPerimeterResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterResult> getNetworkSecurityPerimeterOutput(
+pulumi.Output<GetNetworkSecurityPerimeterResult>
+getNetworkSecurityPerimeterOutput(
   GetNetworkSecurityPerimeterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkSecurityPerimeter:getNetworkSecurityPerimeter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkSecurityPerimeter:getNetworkSecurityPerimeter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Security Perimeter Profile.
@@ -3516,7 +3559,8 @@ pulumi.Output<GetNetworkSecurityPerimeterResult> getNetworkSecurityPerimeterOutp
 /// * `Microsoft.Network` - 2025-01-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_network_get_network_security_perimeter_profile_get_network_security_perimeter_profile_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNetworkSecurityPerimeterProfileResult> getNetworkSecurityPerimeterProfile(
+Future<GetNetworkSecurityPerimeterProfileResult>
+getNetworkSecurityPerimeterProfile(
   GetNetworkSecurityPerimeterProfileArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -3529,15 +3573,18 @@ Future<GetNetworkSecurityPerimeterProfileResult> getNetworkSecurityPerimeterProf
   return GetNetworkSecurityPerimeterProfileResult.fromMap(result);
 }
 
-pulumi.Output<GetNetworkSecurityPerimeterProfileResult> getNetworkSecurityPerimeterProfileOutput(
+pulumi.Output<GetNetworkSecurityPerimeterProfileResult>
+getNetworkSecurityPerimeterProfileOutput(
   GetNetworkSecurityPerimeterProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkSecurityPerimeterProfile:getNetworkSecurityPerimeterProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityPerimeterProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkSecurityPerimeterProfile:getNetworkSecurityPerimeterProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityPerimeterProfileResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Network Watcher.
@@ -3691,11 +3738,13 @@ pulumi.Output<GetNetworkWatcherResult> getNetworkWatcherOutput(
   GetNetworkWatcherArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getNetworkWatcher:getNetworkWatcher',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkWatcherResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getNetworkWatcher:getNetworkWatcher',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkWatcherResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Public IP Address.
@@ -4387,11 +4436,13 @@ pulumi.Output<GetPublicIPResult> getPublicIPOutput(
   GetPublicIPArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getPublicIP:getPublicIP',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIPResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getPublicIP:getPublicIP',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIPResult.fromMap);
 }
 
 /// Use this data source to access information about a set of existing Public IP Addresses.
@@ -4531,11 +4582,13 @@ pulumi.Output<GetPublicIPsResult> getPublicIPsOutput(
   GetPublicIPsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getPublicIPs:getPublicIPs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIPsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getPublicIPs:getPublicIPs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIPsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Public IP Prefix.
@@ -4691,11 +4744,13 @@ pulumi.Output<GetPublicIpPrefixResult> getPublicIpPrefixOutput(
   GetPublicIpPrefixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getPublicIpPrefix:getPublicIpPrefix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIpPrefixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getPublicIpPrefix:getPublicIpPrefix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIpPrefixResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Route Filter.
@@ -4849,11 +4904,13 @@ pulumi.Output<GetRouteFilterResult> getRouteFilterOutput(
   GetRouteFilterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getRouteFilter:getRouteFilter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteFilterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getRouteFilter:getRouteFilter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteFilterResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Route Table.
@@ -4993,11 +5050,13 @@ pulumi.Output<GetRouteTableResult> getRouteTableOutput(
   GetRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getRouteTable:getRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getRouteTable:getRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRouteTableResult.fromMap);
 }
 
 /// Use this data source to access information about Service Tags.
@@ -5167,11 +5226,13 @@ pulumi.Output<GetServiceTagsResult> getServiceTagsOutput(
   GetServiceTagsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getServiceTags:getServiceTags',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceTagsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getServiceTags:getServiceTags',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceTagsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Subnet within a Virtual Network.
@@ -5332,11 +5393,13 @@ pulumi.Output<GetSubnetResult> getSubnetOutput(
   GetSubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getSubnet:getSubnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getSubnet:getSubnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetResult.fromMap);
 }
 
 /// Use this data source to access the ID of a specified Traffic Manager Geographical Location within the Geographical Hierarchy.
@@ -5485,11 +5548,13 @@ pulumi.Output<GetTrafficManagerResult> getTrafficManagerOutput(
   GetTrafficManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getTrafficManager:getTrafficManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrafficManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getTrafficManager:getTrafficManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrafficManagerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Traffic Manager Profile.
@@ -5643,11 +5708,13 @@ pulumi.Output<GetTrafficManagerProfileResult> getTrafficManagerProfileOutput(
   GetTrafficManagerProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getTrafficManagerProfile:getTrafficManagerProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrafficManagerProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getTrafficManagerProfile:getTrafficManagerProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrafficManagerProfileResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing Virtual Hub.
@@ -5801,11 +5868,13 @@ pulumi.Output<GetVirtualHubResult> getVirtualHubOutput(
   GetVirtualHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualHub:getVirtualHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualHub:getVirtualHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing Virtual Hub Connection.
@@ -5966,11 +6035,13 @@ pulumi.Output<GetVirtualHubConnectionResult> getVirtualHubConnectionOutput(
   GetVirtualHubConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualHubConnection:getVirtualHubConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualHubConnection:getVirtualHubConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubConnectionResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing Virtual Hub Route Table.
@@ -6131,11 +6202,13 @@ pulumi.Output<GetVirtualHubRouteTableResult> getVirtualHubRouteTableOutput(
   GetVirtualHubRouteTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualHubRouteTable:getVirtualHubRouteTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHubRouteTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualHubRouteTable:getVirtualHubRouteTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHubRouteTableResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Network.
@@ -6289,11 +6362,13 @@ pulumi.Output<GetVirtualNetworkResult> getVirtualNetworkOutput(
   GetVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualNetwork:getVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualNetwork:getVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Network Gateway.
@@ -6447,11 +6522,13 @@ pulumi.Output<GetVirtualNetworkGatewayResult> getVirtualNetworkGatewayOutput(
   GetVirtualNetworkGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualNetworkGateway:getVirtualNetworkGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualNetworkGateway:getVirtualNetworkGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkGatewayResult.fromMap);
 }
 
 /// Use this data source to access information about an existing virtual network peering.
@@ -6640,11 +6717,13 @@ pulumi.Output<GetVirtualNetworkPeeringResult> getVirtualNetworkPeeringOutput(
   GetVirtualNetworkPeeringArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualNetworkPeering:getVirtualNetworkPeering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkPeeringResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualNetworkPeering:getVirtualNetworkPeering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkPeeringResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Virtual Wan.
@@ -6870,11 +6949,13 @@ pulumi.Output<GetVirtualWanResult> getVirtualWanOutput(
   GetVirtualWanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVirtualWan:getVirtualWan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualWanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVirtualWan:getVirtualWan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualWanResult.fromMap);
 }
 
 /// Use this data source to access information about an existing VPN Gateway within a Virtual Hub.
@@ -7028,11 +7109,13 @@ pulumi.Output<GetVpnGatewayResult> getVpnGatewayOutput(
   GetVpnGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVpnGateway:getVpnGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVpnGateway:getVpnGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnGatewayResult.fromMap);
 }
 
 /// Use this data source to access information about an existing VPN Server Configuration.
@@ -7186,9 +7269,11 @@ pulumi.Output<GetVpnServerConfigurationResult> getVpnServerConfigurationOutput(
   GetVpnServerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:network/getVpnServerConfiguration:getVpnServerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVpnServerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:network/getVpnServerConfiguration:getVpnServerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVpnServerConfigurationResult.fromMap);
 }

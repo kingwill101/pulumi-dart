@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAddonsConfigHorizontalPodAutoscaling {
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [GetClusterAddonsConfigHorizontalPodAutoscaling].
-  /// [disabled] Required.
-  const GetClusterAddonsConfigHorizontalPodAutoscaling({
-    required this.disabled,
-  });
-
+class const GetClusterAddonsConfigHorizontalPodAutoscaling({
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory GetClusterAddonsConfigHorizontalPodAutoscaling.fromMap(Map<String, dynamic> map) {
-    return GetClusterAddonsConfigHorizontalPodAutoscaling(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

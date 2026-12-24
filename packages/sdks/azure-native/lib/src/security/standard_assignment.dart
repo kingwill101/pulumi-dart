@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assigned_standard_item_response.dart';
 import 'standard_assignment_args.dart';
 import 'standard_assignment_metadata_response.dart';
@@ -420,28 +421,42 @@ import 'system_data_response.dart';
 class StandardAssignment extends pulumi.CustomResource {
   /// Standard item with key as applied to this standard assignment over the given scope
   late final pulumi.Output<AssignedStandardItemResponse?> assignedStandard;
+
   /// Additional data about assignment that has Attest effect
-  late final pulumi.Output<StandardAssignmentPropertiesAttestationDataResponse?> attestationData;
+  late final pulumi.Output<StandardAssignmentPropertiesAttestationDataResponse?>
+  attestationData;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Description of the standardAssignment
   late final pulumi.Output<String?> description;
+
   /// Display name of the standardAssignment
   late final pulumi.Output<String?> displayName;
+
   /// Expected effect of this assignment (Audit/Exempt/Attest)
   late final pulumi.Output<String?> effect;
+
   /// Excluded scopes, filter out the descendants of the scope (on management scopes)
   late final pulumi.Output<List<String>?> excludedScopes;
+
   /// Additional data about assignment that has Exempt effect
-  late final pulumi.Output<StandardAssignmentPropertiesExemptionDataResponse?> exemptionData;
+  late final pulumi.Output<StandardAssignmentPropertiesExemptionDataResponse?>
+  exemptionData;
+
   /// Expiration date of this assignment as a full ISO date
   late final pulumi.Output<String?> expiresOn;
+
   /// The standard assignment metadata.
   late final pulumi.Output<StandardAssignmentMetadataResponse?> metadata;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -454,23 +469,59 @@ class StandardAssignment extends pulumi.CustomResource {
     StandardAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:StandardAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assignedStandard = registerOutput<AssignedStandardItemResponse?>('assignedStandard', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssignedStandardItemResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    attestationData = registerOutput<StandardAssignmentPropertiesAttestationDataResponse?>('attestationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StandardAssignmentPropertiesAttestationDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:security:StandardAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assignedStandard = registerOutput<AssignedStandardItemResponse?>(
+      'assignedStandard',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssignedStandardItemResponse.fromMap,
+      ),
+    );
+    attestationData =
+        registerOutput<StandardAssignmentPropertiesAttestationDataResponse?>(
+          'attestationData',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StandardAssignmentPropertiesAttestationDataResponse.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     effect = registerOutput<String?>('effect');
-    excludedScopes = registerOutput<List<String>?>('excludedScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    exemptionData = registerOutput<StandardAssignmentPropertiesExemptionDataResponse?>('exemptionData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StandardAssignmentPropertiesExemptionDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludedScopes = registerOutput<List<String>?>(
+      'excludedScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    exemptionData =
+        registerOutput<StandardAssignmentPropertiesExemptionDataResponse?>(
+          'exemptionData',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StandardAssignmentPropertiesExemptionDataResponse.fromMap,
+          ),
+        );
     expiresOn = registerOutput<String?>('expiresOn');
-    metadata = registerOutput<StandardAssignmentMetadataResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StandardAssignmentMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<StandardAssignmentMetadataResponse?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StandardAssignmentMetadataResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -483,18 +534,54 @@ class StandardAssignment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assignedStandard = registerOutput<AssignedStandardItemResponse?>('assignedStandard', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssignedStandardItemResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    attestationData = registerOutput<StandardAssignmentPropertiesAttestationDataResponse?>('attestationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StandardAssignmentPropertiesAttestationDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    assignedStandard = registerOutput<AssignedStandardItemResponse?>(
+      'assignedStandard',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AssignedStandardItemResponse.fromMap,
+      ),
+    );
+    attestationData =
+        registerOutput<StandardAssignmentPropertiesAttestationDataResponse?>(
+          'attestationData',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StandardAssignmentPropertiesAttestationDataResponse.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     effect = registerOutput<String?>('effect');
-    excludedScopes = registerOutput<List<String>?>('excludedScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    exemptionData = registerOutput<StandardAssignmentPropertiesExemptionDataResponse?>('exemptionData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StandardAssignmentPropertiesExemptionDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludedScopes = registerOutput<List<String>?>(
+      'excludedScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    exemptionData =
+        registerOutput<StandardAssignmentPropertiesExemptionDataResponse?>(
+          'exemptionData',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StandardAssignmentPropertiesExemptionDataResponse.fromMap,
+          ),
+        );
     expiresOn = registerOutput<String?>('expiresOn');
-    metadata = registerOutput<StandardAssignmentMetadataResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StandardAssignmentMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<StandardAssignmentMetadataResponse?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StandardAssignmentMetadataResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

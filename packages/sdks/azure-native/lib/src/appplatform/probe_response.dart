@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ProbeResponse {
   /// Indicate whether the probe is disabled.
   final pulumi.Input<bool> disableProbe;
+
   /// Minimum consecutive failures for the probe to be considered failed after having succeeded. Minimum value is 1.
   final pulumi.Input<int?>? failureThreshold;
+
   /// Number of seconds after the App Instance has started before probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
   final pulumi.Input<int?>? initialDelaySeconds;
+
   /// How often (in seconds) to perform the probe. Minimum value is 1.
   final pulumi.Input<int?>? periodSeconds;
+
   /// The action of the probe.
   final pulumi.Input<dynamic>? probeAction;
+
   /// Minimum consecutive successes for the probe to be considered successful after having failed. Must be 1 for liveness and startup. Minimum value is 1.
   final pulumi.Input<int?>? successThreshold;
+
   /// Number of seconds after which the probe times out. Minimum value is 1.
   final pulumi.Input<int?>? timeoutSeconds;
 
@@ -27,7 +33,7 @@ class ProbeResponse {
   /// [probeAction] The action of the probe.
   /// [successThreshold] Minimum consecutive successes for the probe to be considered successful after having failed. Must be 1 for liveness and startup. Minimum value is 1.
   /// [timeoutSeconds] Number of seconds after which the probe times out. Minimum value is 1.
-  ProbeResponse({
+  new({
     pulumi.Input<bool>? disableProbe,
     this.failureThreshold,
     this.initialDelaySeconds,
@@ -49,15 +55,33 @@ class ProbeResponse {
     };
   }
 
-  factory ProbeResponse.fromMap(Map<String, dynamic> map) {
-    return ProbeResponse(
-      disableProbe: pulumi.Input.fromValue(map['disableProbe'] as bool),
-      failureThreshold: (() { final guardedValue = map['failureThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      initialDelaySeconds: (() { final guardedValue = map['initialDelaySeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      periodSeconds: (() { final guardedValue = map['periodSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      probeAction: (() { final guardedValue = map['probeAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      successThreshold: (() { final guardedValue = map['successThreshold']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      timeoutSeconds: (() { final guardedValue = map['timeoutSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disableProbe: pulumi.decodeInput(map['disableProbe'], pulumi.decodeBool),
+      failureThreshold: pulumi.decodeOptionalInput(
+        map['failureThreshold'],
+        pulumi.decodeInt,
+      ),
+      initialDelaySeconds: pulumi.decodeOptionalInput(
+        map['initialDelaySeconds'],
+        pulumi.decodeInt,
+      ),
+      periodSeconds: pulumi.decodeOptionalInput(
+        map['periodSeconds'],
+        pulumi.decodeInt,
+      ),
+      probeAction: pulumi.decodeOptionalInput(
+        map['probeAction'],
+        (value) => value,
+      ),
+      successThreshold: pulumi.decodeOptionalInput(
+        map['successThreshold'],
+        pulumi.decodeInt,
+      ),
+      timeoutSeconds: pulumi.decodeOptionalInput(
+        map['timeoutSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRulesetRuleActionParametersCacheKeyCustomKeyQueryStringExclude {
+class const GetRulesetRuleActionParametersCacheKeyCustomKeyQueryStringExclude({
   /// Whether to exclude all query string parameters from the cache key.
-  final pulumi.Input<bool> all;
+  required final pulumi.Input<bool> all,
+
   /// A list of query string parameters to exclude from the cache key.
-  final pulumi.Input<List<String>> lists;
-
-  /// Creates a new [GetRulesetRuleActionParametersCacheKeyCustomKeyQueryStringExclude].
-  /// [all] Whether to exclude all query string parameters from the cache key.
-  /// [lists] A list of query string parameters to exclude from the cache key.
-  const GetRulesetRuleActionParametersCacheKeyCustomKeyQueryStringExclude({
-    required this.all,
-    required this.lists,
-  });
-
+  required final pulumi.Input<List<String>> lists,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'all': all,
-      'lists': lists,
-    };
+    return <String, dynamic>{'all': all, 'lists': lists};
   }
 
-  factory GetRulesetRuleActionParametersCacheKeyCustomKeyQueryStringExclude.fromMap(Map<String, dynamic> map) {
-    return GetRulesetRuleActionParametersCacheKeyCustomKeyQueryStringExclude(
-      all: pulumi.Input.fromValue(map['all'] as bool),
-      lists: pulumi.Input.fromValue((map['lists'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeInput(map['all'], pulumi.decodeBool),
+      lists: pulumi.decodeInput(
+        map['lists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

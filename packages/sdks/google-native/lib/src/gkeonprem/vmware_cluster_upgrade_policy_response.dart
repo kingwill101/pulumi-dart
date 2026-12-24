@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VmwareClusterUpgradePolicy defines the cluster upgrade policy.
-class VmwareClusterUpgradePolicyResponse {
+class const VmwareClusterUpgradePolicyResponse({
   /// Controls whether the upgrade applies to the control plane only.
-  final pulumi.Input<bool> controlPlaneOnly;
-
-  /// Creates a new [VmwareClusterUpgradePolicyResponse].
-  /// [controlPlaneOnly] Controls whether the upgrade applies to the control plane only.
-  const VmwareClusterUpgradePolicyResponse({
-    required this.controlPlaneOnly,
-  });
-
+  required final pulumi.Input<bool> controlPlaneOnly,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'controlPlaneOnly': controlPlaneOnly,
-    };
+    return <String, dynamic>{'controlPlaneOnly': controlPlaneOnly};
   }
 
-  factory VmwareClusterUpgradePolicyResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareClusterUpgradePolicyResponse(
-      controlPlaneOnly: pulumi.Input.fromValue(map['controlPlaneOnly'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      controlPlaneOnly: pulumi.decodeInput(
+        map['controlPlaneOnly'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

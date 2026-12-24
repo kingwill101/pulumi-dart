@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The encryptionScope state.
-enum EncryptionScopeState implements pulumi.PulumiEnum<String> {
+enum EncryptionScopeState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDisabled("Disabled"),
   valueEnabled("Enabled");
 
-  const EncryptionScopeState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EncryptionScopeState fromValue(String value) {
-    for (final item in EncryptionScopeState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EncryptionScopeState value: $value');
-  }
+  static EncryptionScopeState fromValue(String value) => switch (value) {
+    "Disabled" => .valueDisabled,
+    "Enabled" => .valueEnabled,
+    _ => throw ArgumentError('Unknown EncryptionScopeState value: $value'),
+  };
 }

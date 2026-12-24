@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_args.dart';
 import 'instance_state.dart';
 import 'instance_verified_access_trust_provider.dart';
@@ -348,23 +349,32 @@ import 'instance_verified_access_trust_provider.dart';
 class Instance extends pulumi.CustomResource {
   /// Custom subdomain for the CIDR endpoints.
   late final pulumi.Output<String?> cidrEndpointsCustomSubdomain;
+
   /// Time that the Verified Access Instance was created.
   late final pulumi.Output<String> creationTime;
+
   /// Description for the AWS Verified Access Instance.
   late final pulumi.Output<String?> description;
+
   /// Whether to enable support for Federal Information Processing Standards (FIPS) on the AWS Verified Access Instance.
   late final pulumi.Output<bool?> fipsEnabled;
+
   /// Time that the Verified Access Instance was last updated.
   late final pulumi.Output<String> lastUpdatedTime;
+
   /// List of DNS names servers that clients can use to connect to the Verified Access Instance.
   late final pulumi.Output<List<String>> nameServers;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// One or more blocks providing information about the AWS Verified Access Trust Providers. See verifiedAccessTrustProviders below for details.
-  late final pulumi.Output<List<InstanceVerifiedAccessTrustProvider>> verifiedAccessTrustProviders;
+  late final pulumi.Output<List<InstanceVerifiedAccessTrustProvider>>
+  verifiedAccessTrustProviders;
 
   /// Creates a new [Instance].
   /// [name] The Pulumi resource name.
@@ -375,21 +385,51 @@ class Instance extends pulumi.CustomResource {
     InstanceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    cidrEndpointsCustomSubdomain = registerOutput<String?>('cidrEndpointsCustomSubdomain');
+         'aws:verifiedaccess/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    cidrEndpointsCustomSubdomain = registerOutput<String?>(
+      'cidrEndpointsCustomSubdomain',
+    );
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    verifiedAccessTrustProviders = registerOutput<List<InstanceVerifiedAccessTrustProvider>>('verifiedAccessTrustProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceVerifiedAccessTrustProvider>(guardedValue, (value) => InstanceVerifiedAccessTrustProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    verifiedAccessTrustProviders =
+        registerOutput<List<InstanceVerifiedAccessTrustProvider>>(
+          'verifiedAccessTrustProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceVerifiedAccessTrustProvider.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [Instance] resource's state with the given [name] and [id].
@@ -411,21 +451,51 @@ class Instance extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedaccess/instance:Instance',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cidrEndpointsCustomSubdomain = registerOutput<String?>('cidrEndpointsCustomSubdomain');
+         'aws:verifiedaccess/instance:Instance',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cidrEndpointsCustomSubdomain = registerOutput<String?>(
+      'cidrEndpointsCustomSubdomain',
+    );
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    verifiedAccessTrustProviders = registerOutput<List<InstanceVerifiedAccessTrustProvider>>('verifiedAccessTrustProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceVerifiedAccessTrustProvider>(guardedValue, (value) => InstanceVerifiedAccessTrustProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    verifiedAccessTrustProviders =
+        registerOutput<List<InstanceVerifiedAccessTrustProvider>>(
+          'verifiedAccessTrustProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceVerifiedAccessTrustProvider.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [Instance] resource.
@@ -437,15 +507,45 @@ class Instance extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cidrEndpointsCustomSubdomain = registerOutput<String?>('cidrEndpointsCustomSubdomain');
+    cidrEndpointsCustomSubdomain = registerOutput<String?>(
+      'cidrEndpointsCustomSubdomain',
+    );
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     lastUpdatedTime = registerOutput<String>('lastUpdatedTime');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    verifiedAccessTrustProviders = registerOutput<List<InstanceVerifiedAccessTrustProvider>>('verifiedAccessTrustProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceVerifiedAccessTrustProvider>(guardedValue, (value) => InstanceVerifiedAccessTrustProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    verifiedAccessTrustProviders =
+        registerOutput<List<InstanceVerifiedAccessTrustProvider>>(
+          'verifiedAccessTrustProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceVerifiedAccessTrustProvider.fromMap,
+            ),
+          ),
+        );
   }
 }

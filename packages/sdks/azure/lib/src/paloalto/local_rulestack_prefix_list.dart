@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'local_rulestack_prefix_list_args.dart';
 import 'local_rulestack_prefix_list_state.dart';
 
@@ -235,12 +236,16 @@ import 'local_rulestack_prefix_list_state.dart';
 class LocalRulestackPrefixList extends pulumi.CustomResource {
   /// The comment for Audit purposes.
   late final pulumi.Output<String?> auditComment;
+
   /// The description for the Prefix List.
   late final pulumi.Output<String?> description;
+
   /// The name which should be used for this Palo Alto Local Rulestack Prefix List.
   late final pulumi.Output<String> name;
+
   /// Specifies a list of Prefixes.
   late final pulumi.Output<List<String>> prefixLists;
+
   /// The ID of the Local Rulestack on which to create this Prefix List. Changing this forces a new Palo Alto Local Rulestack Prefix List to be created.
   late final pulumi.Output<String> rulestackId;
 
@@ -253,15 +258,21 @@ class LocalRulestackPrefixList extends pulumi.CustomResource {
     LocalRulestackPrefixListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackPrefixList:LocalRulestackPrefixList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:paloalto/localRulestackPrefixList:LocalRulestackPrefixList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    prefixLists = registerOutput<List<String>>('prefixLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    prefixLists = registerOutput<List<String>>(
+      'prefixLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rulestackId = registerOutput<String>('rulestackId');
   }
 
@@ -284,15 +295,21 @@ class LocalRulestackPrefixList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:paloalto/localRulestackPrefixList:LocalRulestackPrefixList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:paloalto/localRulestackPrefixList:LocalRulestackPrefixList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    prefixLists = registerOutput<List<String>>('prefixLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    prefixLists = registerOutput<List<String>>(
+      'prefixLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rulestackId = registerOutput<String>('rulestackId');
   }
 
@@ -307,8 +324,14 @@ class LocalRulestackPrefixList extends pulumi.CustomResource {
       ) {
     auditComment = registerOutput<String?>('auditComment');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    prefixLists = registerOutput<List<String>>('prefixLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    prefixLists = registerOutput<List<String>>(
+      'prefixLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rulestackId = registerOutput<String>('rulestackId');
   }
 }

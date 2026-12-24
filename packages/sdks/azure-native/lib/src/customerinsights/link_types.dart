@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Link type.
-enum LinkTypes implements pulumi.PulumiEnum<String> {
+enum LinkTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUpdateAlways("UpdateAlways"),
   valueCopyIfNull("CopyIfNull");
 
-  const LinkTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LinkTypes fromValue(String value) {
-    for (final item in LinkTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LinkTypes value: $value');
-  }
+  static LinkTypes fromValue(String value) => switch (value) {
+    "UpdateAlways" => .valueUpdateAlways,
+    "CopyIfNull" => .valueCopyIfNull,
+    _ => throw ArgumentError('Unknown LinkTypes value: $value'),
+  };
 }

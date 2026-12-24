@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings {
+class const GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings({
   /// Enable notification.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Indicates whether to pass the context information as query parameters.
-  final pulumi.Input<bool> includeContext;
+  required final pulumi.Input<bool> includeContext,
+
   /// Customize the message shown in the notification.
-  final pulumi.Input<String> msg;
+  required final pulumi.Input<String> msg,
+
   /// Defines an optional URL to direct users to additional information. If unset, the notification opens a block page.
-  final pulumi.Input<String> supportUrl;
-
-  /// Creates a new [GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings].
-  /// [enabled] Enable notification.
-  /// [includeContext] Indicates whether to pass the context information as query parameters.
-  /// [msg] Customize the message shown in the notification.
-  /// [supportUrl] Defines an optional URL to direct users to additional information. If unset, the notification opens a block page.
-  const GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings({
-    required this.enabled,
-    required this.includeContext,
-    required this.msg,
-    required this.supportUrl,
-  });
-
+  required final pulumi.Input<String> supportUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -33,12 +24,15 @@ class GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings {
     };
   }
 
-  factory GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayPolicyRuleSettingsNotificationSettings(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      includeContext: pulumi.Input.fromValue(map['includeContext'] as bool),
-      msg: pulumi.Input.fromValue(map['msg'] as String),
-      supportUrl: pulumi.Input.fromValue(map['supportUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      includeContext: pulumi.decodeInput(
+        map['includeContext'],
+        pulumi.decodeBool,
+      ),
+      msg: pulumi.decodeInput(map['msg'], pulumi.decodeString),
+      supportUrl: pulumi.decodeInput(map['supportUrl'], pulumi.decodeString),
     );
   }
 }

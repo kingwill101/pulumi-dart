@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessGroupRequireCommonName {
+class const AccessGroupRequireCommonName({
   /// The common name to match.
-  final pulumi.Input<String> commonName;
-
-  /// Creates a new [AccessGroupRequireCommonName].
-  /// [commonName] The common name to match.
-  const AccessGroupRequireCommonName({
-    required this.commonName,
-  });
-
+  required final pulumi.Input<String> commonName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'commonName': commonName,
-    };
+    return <String, dynamic>{'commonName': commonName};
   }
 
-  factory AccessGroupRequireCommonName.fromMap(Map<String, dynamic> map) {
-    return AccessGroupRequireCommonName(
-      commonName: pulumi.Input.fromValue(map['commonName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonName: pulumi.decodeInput(map['commonName'], pulumi.decodeString),
     );
   }
 }

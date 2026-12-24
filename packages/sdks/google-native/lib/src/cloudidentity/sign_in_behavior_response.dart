@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Controls sign-in behavior.
-class SignInBehaviorResponse {
+class const SignInBehaviorResponse({
   /// When to redirect sign-ins to the IdP.
-  final pulumi.Input<String> redirectCondition;
-
-  /// Creates a new [SignInBehaviorResponse].
-  /// [redirectCondition] When to redirect sign-ins to the IdP.
-  const SignInBehaviorResponse({
-    required this.redirectCondition,
-  });
-
+  required final pulumi.Input<String> redirectCondition,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'redirectCondition': redirectCondition,
-    };
+    return <String, dynamic>{'redirectCondition': redirectCondition};
   }
 
-  factory SignInBehaviorResponse.fromMap(Map<String, dynamic> map) {
-    return SignInBehaviorResponse(
-      redirectCondition: pulumi.Input.fromValue(map['redirectCondition'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      redirectCondition: pulumi.decodeInput(
+        map['redirectCondition'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

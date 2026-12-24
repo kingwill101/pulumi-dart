@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the full text path specification.
-class FullTextPath {
+class const FullTextPath({
   /// The language of the full text field in the document.
-  final pulumi.Input<String?>? language;
+  final pulumi.Input<String?>? language,
+
   /// The path to the full text field in the document.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [FullTextPath].
-  /// [language] The language of the full text field in the document.
-  /// [path] The path to the full text field in the document.
-  const FullTextPath({
-    this.language,
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'language': ?language,
-      'path': path,
-    };
+    return <String, dynamic>{'language': ?language, 'path': path};
   }
 
-  factory FullTextPath.fromMap(Map<String, dynamic> map) {
-    return FullTextPath(
-      language: (() { final guardedValue = map['language']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: pulumi.Input.fromValue(map['path'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      language: pulumi.decodeOptionalInput(
+        map['language'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
     );
   }
 }

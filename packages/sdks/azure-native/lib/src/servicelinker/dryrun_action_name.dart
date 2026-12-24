@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of action for you dryrun job.
-enum DryrunActionName implements pulumi.PulumiEnum<String> {
+enum DryrunActionName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCreateOrUpdate("createOrUpdate");
 
-  const DryrunActionName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DryrunActionName fromValue(String value) {
-    for (final item in DryrunActionName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DryrunActionName value: $value');
-  }
+  static DryrunActionName fromValue(String value) => switch (value) {
+    "createOrUpdate" => .valueCreateOrUpdate,
+    _ => throw ArgumentError('Unknown DryrunActionName value: $value'),
+  };
 }

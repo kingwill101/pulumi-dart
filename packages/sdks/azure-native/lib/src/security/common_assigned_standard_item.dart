@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describe the properties of a of a standard assignments object reference
-class CommonAssignedStandardItem {
+class const CommonAssignedStandardItem({
   /// Full resourceId of the Microsoft.Security/standard object
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [CommonAssignedStandardItem].
-  /// [id] Full resourceId of the Microsoft.Security/standard object
-  const CommonAssignedStandardItem({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory CommonAssignedStandardItem.fromMap(Map<String, dynamic> map) {
-    return CommonAssignedStandardItem(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

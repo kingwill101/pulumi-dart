@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_conditional_credit_args.dart';
 import 'get_conditional_credit_result.dart';
 import 'get_credit_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetConditionalCreditResult> getConditionalCreditOutput(
   GetConditionalCreditArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingbenefits:getConditionalCredit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConditionalCreditResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingbenefits:getConditionalCredit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConditionalCreditResult.fromMap);
 }
 
 /// Get a credit.
@@ -67,11 +70,13 @@ pulumi.Output<GetCreditResult> getCreditOutput(
   GetCreditArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingbenefits:getCredit',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCreditResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingbenefits:getCredit',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCreditResult.fromMap);
 }
 
 /// Get discount at resource group level
@@ -98,11 +103,13 @@ pulumi.Output<GetDiscountResult> getDiscountOutput(
   GetDiscountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingbenefits:getDiscount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingbenefits:getDiscount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscountResult.fromMap);
 }
 
 /// This operation retrieves properties for free services.
@@ -129,11 +136,13 @@ pulumi.Output<GetFreeServiceResult> getFreeServiceOutput(
   GetFreeServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingbenefits:getFreeService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFreeServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingbenefits:getFreeService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFreeServiceResult.fromMap);
 }
 
 /// Get a MACC.
@@ -160,11 +169,13 @@ pulumi.Output<GetMaccResult> getMaccOutput(
   GetMaccArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingbenefits:getMacc',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMaccResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingbenefits:getMacc',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMaccResult.fromMap);
 }
 
 /// Get a credit source.
@@ -191,9 +202,11 @@ pulumi.Output<GetSourceResult> getSourceOutput(
   GetSourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:billingbenefits:getSource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:billingbenefits:getSource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSourceResult.fromMap);
 }

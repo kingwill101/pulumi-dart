@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InventoryConfigurationOptionalFields enum
-enum InventoryConfigurationOptionalFields implements pulumi.PulumiEnum<String> {
+enum InventoryConfigurationOptionalFields(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   bucketKeyStatus("BucketKeyStatus"),
   checksumAlgorithm("ChecksumAlgorithm"),
   eTag("ETag"),
@@ -18,16 +19,25 @@ enum InventoryConfigurationOptionalFields implements pulumi.PulumiEnum<String> {
   size("Size"),
   storageClass("StorageClass");
 
-  const InventoryConfigurationOptionalFields(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InventoryConfigurationOptionalFields fromValue(String value) {
-    for (final item in InventoryConfigurationOptionalFields.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InventoryConfigurationOptionalFields value: $value');
-  }
+  static InventoryConfigurationOptionalFields fromValue(String value) =>
+      switch (value) {
+        "BucketKeyStatus" => .bucketKeyStatus,
+        "ChecksumAlgorithm" => .checksumAlgorithm,
+        "ETag" => .eTag,
+        "EncryptionStatus" => .encryptionStatus,
+        "IntelligentTieringAccessTier" => .intelligentTieringAccessTier,
+        "IsMultipartUploaded" => .isMultipartUploaded,
+        "LastModifiedDate" => .lastModifiedDate,
+        "ObjectAccessControlList" => .objectAccessControlList,
+        "ObjectLockLegalHoldStatus" => .objectLockLegalHoldStatus,
+        "ObjectLockMode" => .objectLockMode,
+        "ObjectLockRetainUntilDate" => .objectLockRetainUntilDate,
+        "ObjectOwner" => .objectOwner,
+        "ReplicationStatus" => .replicationStatus,
+        "Size" => .size,
+        "StorageClass" => .storageClass,
+        _ => throw ArgumentError(
+          'Unknown InventoryConfigurationOptionalFields value: $value',
+        ),
+      };
 }

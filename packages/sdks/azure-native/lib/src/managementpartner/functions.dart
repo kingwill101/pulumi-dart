@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_partner_args.dart';
 import 'get_partner_result.dart';
 
@@ -24,9 +25,11 @@ pulumi.Output<GetPartnerResult> getPartnerOutput(
   GetPartnerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managementpartner:getPartner',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managementpartner:getPartner',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerResult.fromMap);
 }

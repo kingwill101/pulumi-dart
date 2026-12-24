@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZoneVmExtensionPolicyExtensionPolicy {
+class const ZoneVmExtensionPolicyExtensionPolicy({
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> extensionName;
+  required final pulumi.Input<String> extensionName,
+
   /// The specific version of the extension to install.
-  final pulumi.Input<String?>? pinnedVersion;
+  final pulumi.Input<String?>? pinnedVersion,
+
   /// String-based configuration data for the extension.
-  final pulumi.Input<String?>? stringConfig;
-
-  /// Creates a new [ZoneVmExtensionPolicyExtensionPolicy].
-  /// [extensionName] The identifier for this object. Format specified above.
-  /// [pinnedVersion] The specific version of the extension to install.
-  /// [stringConfig] String-based configuration data for the extension.
-  const ZoneVmExtensionPolicyExtensionPolicy({
-    required this.extensionName,
-    this.pinnedVersion,
-    this.stringConfig,
-  });
-
+  final pulumi.Input<String?>? stringConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extensionName': extensionName,
@@ -28,11 +20,20 @@ class ZoneVmExtensionPolicyExtensionPolicy {
     };
   }
 
-  factory ZoneVmExtensionPolicyExtensionPolicy.fromMap(Map<String, dynamic> map) {
-    return ZoneVmExtensionPolicyExtensionPolicy(
-      extensionName: pulumi.Input.fromValue(map['extensionName'] as String),
-      pinnedVersion: (() { final guardedValue = map['pinnedVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stringConfig: (() { final guardedValue = map['stringConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extensionName: pulumi.decodeInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
+      pinnedVersion: pulumi.decodeOptionalInput(
+        map['pinnedVersion'],
+        pulumi.decodeString,
+      ),
+      stringConfig: pulumi.decodeOptionalInput(
+        map['stringConfig'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

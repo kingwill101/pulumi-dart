@@ -1,33 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2models_intent_confirmation_setting_declination_conditional_default_branch_next_step_intent_slot.dart';
 
-class V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntent {
+class const V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntent({
   /// Name of the intent.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Configuration block for all of the slot value overrides for the intent. The name of the slot maps to the value of the slot. Slots that are not included in the map aren't overridden. See `slot`.
-  final pulumi.Input<List<V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot>?>? slots;
-
-  /// Creates a new [V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntent].
-  /// [name] Name of the intent.
-  /// [slots] Configuration block for all of the slot value overrides for the intent. The name of the slot maps to the value of the slot. Slots that are not included in the map aren't overridden. See `slot`.
-  const V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntent({
-    this.name,
-    this.slots,
-  });
-
+  final pulumi.Input<
+    List<
+      V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot
+    >?
+  >?
+  slots,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
-      'slots': ?pulumi.Input.mapOptionalInputValue<List<V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot>, List<Map<String, dynamic>>>(slots, (value) => pulumi.Input.encodeList<V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'slots':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot
+            >,
+            List<Map<String, dynamic>>
+          >(
+            slots,
+            (value) =>
+                pulumi.Input.encodeList<
+                  V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntent.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntent(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slots: (() { final guardedValue = map['slots']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot>(guardedValue, (value) => V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      slots: pulumi.decodeOptionalInput(
+        map['slots'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          V2modelsIntentConfirmationSettingDeclinationConditionalDefaultBranchNextStepIntentSlot
+              .fromMap,
+        ),
+      ),
     );
   }
 }

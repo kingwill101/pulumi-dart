@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDiscoveryConfigTargetBigQueryTargetCadenceInspectTemplateModifiedCadence {
+class const PreventionDiscoveryConfigTargetBigQueryTargetCadenceInspectTemplateModifiedCadence({
   /// How frequently data profiles can be updated when the template is modified. Defaults to never.
   /// Possible values are: `UPDATE_FREQUENCY_NEVER`, `UPDATE_FREQUENCY_DAILY`, `UPDATE_FREQUENCY_MONTHLY`.
-  final pulumi.Input<String?>? frequency;
-
-  /// Creates a new [PreventionDiscoveryConfigTargetBigQueryTargetCadenceInspectTemplateModifiedCadence].
-  /// [frequency] How frequently data profiles can be updated when the template is modified. Defaults to never.
-  const PreventionDiscoveryConfigTargetBigQueryTargetCadenceInspectTemplateModifiedCadence({
-    this.frequency,
-  });
-
+  final pulumi.Input<String?>? frequency,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'frequency': ?frequency,
-    };
+    return <String, dynamic>{'frequency': ?frequency};
   }
 
-  factory PreventionDiscoveryConfigTargetBigQueryTargetCadenceInspectTemplateModifiedCadence.fromMap(Map<String, dynamic> map) {
-    return PreventionDiscoveryConfigTargetBigQueryTargetCadenceInspectTemplateModifiedCadence(
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      frequency: pulumi.decodeOptionalInput(
+        map['frequency'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

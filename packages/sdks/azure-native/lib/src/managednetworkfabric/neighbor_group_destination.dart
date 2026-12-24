@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An array of destination IPv4 Addresses or IPv6 Addresses.
-class NeighborGroupDestination {
+class const NeighborGroupDestination({
   /// Array of IPv4 Addresses.
-  final pulumi.Input<List<String>?>? ipv4Addresses;
+  final pulumi.Input<List<String>?>? ipv4Addresses,
+
   /// Array of IPv6 Addresses.
-  final pulumi.Input<List<String>?>? ipv6Addresses;
-
-  /// Creates a new [NeighborGroupDestination].
-  /// [ipv4Addresses] Array of IPv4 Addresses.
-  /// [ipv6Addresses] Array of IPv6 Addresses.
-  const NeighborGroupDestination({
-    this.ipv4Addresses,
-    this.ipv6Addresses,
-  });
-
+  final pulumi.Input<List<String>?>? ipv6Addresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipv4Addresses': ?ipv4Addresses,
@@ -24,10 +17,16 @@ class NeighborGroupDestination {
     };
   }
 
-  factory NeighborGroupDestination.fromMap(Map<String, dynamic> map) {
-    return NeighborGroupDestination(
-      ipv4Addresses: (() { final guardedValue = map['ipv4Addresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipv6Addresses: (() { final guardedValue = map['ipv6Addresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv4Addresses: pulumi.decodeOptionalInput(
+        map['ipv4Addresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipv6Addresses: pulumi.decodeOptionalInput(
+        map['ipv6Addresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

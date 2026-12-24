@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reconciliation Policy.
-class ReconciliationPolicy {
+class const ReconciliationPolicy({
   /// Policy interval.
-  final pulumi.Input<String?>? interval;
+  final pulumi.Input<String?>? interval,
+
   /// Policy type
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [ReconciliationPolicy].
-  /// [interval] Policy interval.
-  /// [type] Policy type
-  const ReconciliationPolicy({
-    this.interval,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'interval': ?interval,
-      'type': type,
-    };
+    return <String, dynamic>{'interval': ?interval, 'type': type};
   }
 
-  factory ReconciliationPolicy.fromMap(Map<String, dynamic> map) {
-    return ReconciliationPolicy(
-      interval: (() { final guardedValue = map['interval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interval: pulumi.decodeOptionalInput(
+        map['interval'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

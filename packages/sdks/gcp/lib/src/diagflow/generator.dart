@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'generator_agent_coaching_context.dart';
 import 'generator_args.dart';
 import 'generator_free_form_context.dart';
@@ -772,6 +773,7 @@ class Generator extends pulumi.CustomResource {
   /// Input of prebuilt Agent Coaching feature.
   /// Structure is documented below.
   late final pulumi.Output<GeneratorAgentCoachingContext?> agentCoachingContext;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -779,30 +781,41 @@ class Generator extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Human readable description of the generator.
   late final pulumi.Output<String?> description;
+
   /// Input of free form generator to LLM.
   /// Structure is documented below.
   late final pulumi.Output<GeneratorFreeFormContext?> freeFormContext;
+
   /// Optional. The ID to use for the generator, which will become the final component of the generator's resource name.
   late final pulumi.Output<String> generatorId;
+
   /// Optional. Inference parameters for this generator.
   /// Structure is documented below.
   late final pulumi.Output<GeneratorInferenceParameter?> inferenceParameter;
+
   /// desc
   late final pulumi.Output<String> location;
+
   /// The resource name of the generator.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Optional. The published Large Language Model name. * To use the latest model version, specify the model name without version number. Example: text-bison * To use a stable model version, specify the version number as well. Example: text-bison@002.
   late final pulumi.Output<String?> publishedModel;
+
   /// Input of prebuilt Summarization feature.
   /// Structure is documented below.
   late final pulumi.Output<GeneratorSummarizationContext?> summarizationContext;
+
   /// Optional. Resource names of the tools that the generator can choose from. Format: `projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/tools/&lt;tool ID&gt;`.
   late final pulumi.Output<List<String>?> tools;
+
   /// Optional. The trigger event of the generator. It defines when the generator is triggered in a conversation.
   /// Possible values are: `END_OF_UTTERANCE`, `MANUAL_CALL`, `CUSTOMER_MESSAGE`, `AGENT_MESSAGE`.
   late final pulumi.Output<String?> triggerEvent;
@@ -816,23 +829,49 @@ class Generator extends pulumi.CustomResource {
     GeneratorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/generator:Generator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    agentCoachingContext = registerOutput<GeneratorAgentCoachingContext?>('agentCoachingContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorAgentCoachingContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/generator:Generator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    agentCoachingContext = registerOutput<GeneratorAgentCoachingContext?>(
+      'agentCoachingContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeneratorAgentCoachingContext.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    freeFormContext = registerOutput<GeneratorFreeFormContext?>('freeFormContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorFreeFormContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    freeFormContext = registerOutput<GeneratorFreeFormContext?>(
+      'freeFormContext',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GeneratorFreeFormContext.fromMap),
+    );
     generatorId = registerOutput<String>('generatorId');
-    inferenceParameter = registerOutput<GeneratorInferenceParameter?>('inferenceParameter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorInferenceParameter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceParameter = registerOutput<GeneratorInferenceParameter?>(
+      'inferenceParameter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GeneratorInferenceParameter.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     publishedModel = registerOutput<String?>('publishedModel');
-    summarizationContext = registerOutput<GeneratorSummarizationContext?>('summarizationContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorSummarizationContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tools = registerOutput<List<String>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    summarizationContext = registerOutput<GeneratorSummarizationContext?>(
+      'summarizationContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeneratorSummarizationContext.fromMap,
+      ),
+    );
+    tools = registerOutput<List<String>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     triggerEvent = registerOutput<String?>('triggerEvent');
   }
 
@@ -855,23 +894,49 @@ class Generator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/generator:Generator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentCoachingContext = registerOutput<GeneratorAgentCoachingContext?>('agentCoachingContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorAgentCoachingContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/generator:Generator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentCoachingContext = registerOutput<GeneratorAgentCoachingContext?>(
+      'agentCoachingContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeneratorAgentCoachingContext.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    freeFormContext = registerOutput<GeneratorFreeFormContext?>('freeFormContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorFreeFormContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    freeFormContext = registerOutput<GeneratorFreeFormContext?>(
+      'freeFormContext',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GeneratorFreeFormContext.fromMap),
+    );
     generatorId = registerOutput<String>('generatorId');
-    inferenceParameter = registerOutput<GeneratorInferenceParameter?>('inferenceParameter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorInferenceParameter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceParameter = registerOutput<GeneratorInferenceParameter?>(
+      'inferenceParameter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GeneratorInferenceParameter.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     publishedModel = registerOutput<String?>('publishedModel');
-    summarizationContext = registerOutput<GeneratorSummarizationContext?>('summarizationContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorSummarizationContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tools = registerOutput<List<String>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    summarizationContext = registerOutput<GeneratorSummarizationContext?>(
+      'summarizationContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeneratorSummarizationContext.fromMap,
+      ),
+    );
+    tools = registerOutput<List<String>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     triggerEvent = registerOutput<String?>('triggerEvent');
   }
 
@@ -884,18 +949,44 @@ class Generator extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    agentCoachingContext = registerOutput<GeneratorAgentCoachingContext?>('agentCoachingContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorAgentCoachingContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentCoachingContext = registerOutput<GeneratorAgentCoachingContext?>(
+      'agentCoachingContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeneratorAgentCoachingContext.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    freeFormContext = registerOutput<GeneratorFreeFormContext?>('freeFormContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorFreeFormContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    freeFormContext = registerOutput<GeneratorFreeFormContext?>(
+      'freeFormContext',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GeneratorFreeFormContext.fromMap),
+    );
     generatorId = registerOutput<String>('generatorId');
-    inferenceParameter = registerOutput<GeneratorInferenceParameter?>('inferenceParameter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorInferenceParameter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceParameter = registerOutput<GeneratorInferenceParameter?>(
+      'inferenceParameter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GeneratorInferenceParameter.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     publishedModel = registerOutput<String?>('publishedModel');
-    summarizationContext = registerOutput<GeneratorSummarizationContext?>('summarizationContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeneratorSummarizationContext.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tools = registerOutput<List<String>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    summarizationContext = registerOutput<GeneratorSummarizationContext?>(
+      'summarizationContext',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeneratorSummarizationContext.fromMap,
+      ),
+    );
+    tools = registerOutput<List<String>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     triggerEvent = registerOutput<String?>('triggerEvent');
   }
 }

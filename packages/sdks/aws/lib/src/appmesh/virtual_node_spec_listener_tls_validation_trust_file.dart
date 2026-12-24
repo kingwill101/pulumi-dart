@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNodeSpecListenerTlsValidationTrustFile {
+class const VirtualNodeSpecListenerTlsValidationTrustFile({
   /// Certificate trust chain for a certificate stored on the file system of the mesh endpoint that the proxy is running on. Must be between 1 and 255 characters in length.
-  final pulumi.Input<String> certificateChain;
-
-  /// Creates a new [VirtualNodeSpecListenerTlsValidationTrustFile].
-  /// [certificateChain] Certificate trust chain for a certificate stored on the file system of the mesh endpoint that the proxy is running on. Must be between 1 and 255 characters in length.
-  const VirtualNodeSpecListenerTlsValidationTrustFile({
-    required this.certificateChain,
-  });
-
+  required final pulumi.Input<String> certificateChain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateChain': certificateChain,
-    };
+    return <String, dynamic>{'certificateChain': certificateChain};
   }
 
-  factory VirtualNodeSpecListenerTlsValidationTrustFile.fromMap(Map<String, dynamic> map) {
-    return VirtualNodeSpecListenerTlsValidationTrustFile(
-      certificateChain: pulumi.Input.fromValue(map['certificateChain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateChain: pulumi.decodeInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

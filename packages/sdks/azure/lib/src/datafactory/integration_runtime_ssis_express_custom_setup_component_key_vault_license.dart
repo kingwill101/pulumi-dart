@@ -2,27 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense {
-  final pulumi.Input<String> linkedServiceName;
+class const IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense({
+  required final pulumi.Input<String> linkedServiceName,
+
   /// A map of parameters to associate with the Key Vault Data Factory Linked Service.
-  final pulumi.Input<Map<String, String>?>? parameters;
+  final pulumi.Input<Map<String, String>?>? parameters,
+
   /// Specifies the secret name in Azure Key Vault.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// Specifies the secret version in Azure Key Vault.
-  final pulumi.Input<String?>? secretVersion;
-
-  /// Creates a new [IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense].
-  /// [linkedServiceName] Required.
-  /// [parameters] A map of parameters to associate with the Key Vault Data Factory Linked Service.
-  /// [secretName] Specifies the secret name in Azure Key Vault.
-  /// [secretVersion] Specifies the secret version in Azure Key Vault.
-  const IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense({
-    required this.linkedServiceName,
-    this.parameters,
-    required this.secretName,
-    this.secretVersion,
-  });
-
+  final pulumi.Input<String?>? secretVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'linkedServiceName': linkedServiceName,
@@ -32,12 +23,21 @@ class IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense {
     };
   }
 
-  factory IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeSsisExpressCustomSetupComponentKeyVaultLicense(
-      linkedServiceName: pulumi.Input.fromValue(map['linkedServiceName'] as String),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      secretVersion: (() { final guardedValue = map['secretVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedServiceName: pulumi.decodeInput(
+        map['linkedServiceName'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      secretVersion: pulumi.decodeOptionalInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

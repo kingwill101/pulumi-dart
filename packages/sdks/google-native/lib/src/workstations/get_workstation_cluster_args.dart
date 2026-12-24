@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkstationCluster.
 /// {@endtemplate}
 /// {@macro pulumi_workstations_v1_get_workstation_cluster_args_doc}
-class GetWorkstationClusterArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> workstationClusterId;
-
-  /// Creates a new [GetWorkstationClusterArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [workstationClusterId] Required.
-  const GetWorkstationClusterArgs({
-    required this.location,
-    this.project,
-    required this.workstationClusterId,
-  });
-
+class const GetWorkstationClusterArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> workstationClusterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetWorkstationClusterArgs {
     };
   }
 
-  factory GetWorkstationClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkstationClusterArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workstationClusterId: pulumi.Input.fromValue(map['workstationClusterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workstationClusterId: pulumi.decodeInput(
+        map['workstationClusterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

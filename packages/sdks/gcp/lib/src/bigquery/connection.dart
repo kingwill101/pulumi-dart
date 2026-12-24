@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_args.dart';
 import 'connection_aws.dart';
 import 'connection_azure.dart';
@@ -3236,25 +3237,32 @@ class Connection extends pulumi.CustomResource {
   /// Connection properties specific to Amazon Web Services.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionAws?> aws;
+
   /// Container for connection properties specific to Azure.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionAzure?> azure;
+
   /// Container for connection properties for delegation of access to GCP resources.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionCloudResource?> cloudResource;
+
   /// Connection properties specific to Cloud Spanner
   /// Structure is documented below.
   late final pulumi.Output<ConnectionCloudSpanner?> cloudSpanner;
+
   /// Connection properties specific to the Cloud SQL.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionCloudSql?> cloudSql;
+
   /// Connector configuration. This is a generic configuration that is used to connect to
   /// external data sources such as AlloyDB, MySQL, and PostgreSQL using the BigQuery
   /// Connector framework.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionConfiguration?> configuration;
+
   /// Optional connection id that should be assigned to the created connection.
   late final pulumi.Output<String> connectionId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3262,15 +3270,20 @@ class Connection extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A descriptive description for the connection
   late final pulumi.Output<String?> description;
+
   /// A descriptive name for the connection
   late final pulumi.Output<String?> friendlyName;
+
   /// True if the connection has credential assigned.
   late final pulumi.Output<bool> hasCredential;
+
   /// Optional. The Cloud KMS key that is used for encryption.
   /// Example: projects/[kmsProjectId]/locations/[region]/keyRings/[keyRegion]/cryptoKeys/[key]
   late final pulumi.Output<String?> kmsKeyName;
+
   /// The geographic location where the connection should reside.
   /// Cloud SQL instance must be in the same location as the connection
   /// with following exceptions: Cloud SQL us-central1 maps to BigQuery US, Cloud SQL europe-west1 maps to BigQuery EU.
@@ -3279,16 +3292,20 @@ class Connection extends pulumi.CustomResource {
   /// AWS allowed regions are aws-us-east-1
   /// Azure allowed regions are azure-eastus2
   late final pulumi.Output<String?> location;
+
   /// The resource name of the connection in the form of:
   /// "projects/{project_id}/locations/{location_id}/connections/{connectionId}"
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Connection properties specific to Salesforce Data Cloud.
   /// This connection type is intended for use only by Salesforce partner projects.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionSalesforceDataCloud?> salesforceDataCloud;
+
   /// Container for connection properties to execute stored procedures for Apache Spark. resources.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionSpark?> spark;
@@ -3302,17 +3319,40 @@ class Connection extends pulumi.CustomResource {
     ConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    aws = registerOutput<ConnectionAws?>('aws', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAws.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    azure = registerOutput<ConnectionAzure?>('azure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAzure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudResource = registerOutput<ConnectionCloudResource?>('cloudResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudSpanner = registerOutput<ConnectionCloudSpanner?>('cloudSpanner', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudSpanner.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudSql = registerOutput<ConnectionCloudSql?>('cloudSql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudSql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    configuration = registerOutput<ConnectionConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigquery/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    aws = registerOutput<ConnectionAws?>(
+      'aws',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ConnectionAws.fromMap),
+    );
+    azure = registerOutput<ConnectionAzure?>(
+      'azure',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionAzure.fromMap),
+    );
+    cloudResource = registerOutput<ConnectionCloudResource?>(
+      'cloudResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudResource.fromMap),
+    );
+    cloudSpanner = registerOutput<ConnectionCloudSpanner?>(
+      'cloudSpanner',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudSpanner.fromMap),
+    );
+    cloudSql = registerOutput<ConnectionCloudSql?>(
+      'cloudSql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudSql.fromMap),
+    );
+    configuration = registerOutput<ConnectionConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionConfiguration.fromMap),
+    );
     connectionId = registerOutput<String>('connectionId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -3322,8 +3362,18 @@ class Connection extends pulumi.CustomResource {
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    salesforceDataCloud = registerOutput<ConnectionSalesforceDataCloud?>('salesforceDataCloud', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSalesforceDataCloud.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spark = registerOutput<ConnectionSpark?>('spark', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSpark.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    salesforceDataCloud = registerOutput<ConnectionSalesforceDataCloud?>(
+      'salesforceDataCloud',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectionSalesforceDataCloud.fromMap,
+      ),
+    );
+    spark = registerOutput<ConnectionSpark?>(
+      'spark',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionSpark.fromMap),
+    );
   }
 
   /// Gets an existing [Connection] resource's state with the given [name] and [id].
@@ -3345,17 +3395,40 @@ class Connection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aws = registerOutput<ConnectionAws?>('aws', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAws.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    azure = registerOutput<ConnectionAzure?>('azure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAzure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudResource = registerOutput<ConnectionCloudResource?>('cloudResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudSpanner = registerOutput<ConnectionCloudSpanner?>('cloudSpanner', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudSpanner.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudSql = registerOutput<ConnectionCloudSql?>('cloudSql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudSql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    configuration = registerOutput<ConnectionConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigquery/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aws = registerOutput<ConnectionAws?>(
+      'aws',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ConnectionAws.fromMap),
+    );
+    azure = registerOutput<ConnectionAzure?>(
+      'azure',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionAzure.fromMap),
+    );
+    cloudResource = registerOutput<ConnectionCloudResource?>(
+      'cloudResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudResource.fromMap),
+    );
+    cloudSpanner = registerOutput<ConnectionCloudSpanner?>(
+      'cloudSpanner',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudSpanner.fromMap),
+    );
+    cloudSql = registerOutput<ConnectionCloudSql?>(
+      'cloudSql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudSql.fromMap),
+    );
+    configuration = registerOutput<ConnectionConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionConfiguration.fromMap),
+    );
     connectionId = registerOutput<String>('connectionId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -3365,8 +3438,18 @@ class Connection extends pulumi.CustomResource {
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    salesforceDataCloud = registerOutput<ConnectionSalesforceDataCloud?>('salesforceDataCloud', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSalesforceDataCloud.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spark = registerOutput<ConnectionSpark?>('spark', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSpark.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    salesforceDataCloud = registerOutput<ConnectionSalesforceDataCloud?>(
+      'salesforceDataCloud',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectionSalesforceDataCloud.fromMap,
+      ),
+    );
+    spark = registerOutput<ConnectionSpark?>(
+      'spark',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionSpark.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Connection] resource.
@@ -3378,12 +3461,35 @@ class Connection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aws = registerOutput<ConnectionAws?>('aws', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAws.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    azure = registerOutput<ConnectionAzure?>('azure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAzure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudResource = registerOutput<ConnectionCloudResource?>('cloudResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudResource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudSpanner = registerOutput<ConnectionCloudSpanner?>('cloudSpanner', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudSpanner.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudSql = registerOutput<ConnectionCloudSql?>('cloudSql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionCloudSql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    configuration = registerOutput<ConnectionConfiguration?>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    aws = registerOutput<ConnectionAws?>(
+      'aws',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ConnectionAws.fromMap),
+    );
+    azure = registerOutput<ConnectionAzure?>(
+      'azure',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionAzure.fromMap),
+    );
+    cloudResource = registerOutput<ConnectionCloudResource?>(
+      'cloudResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudResource.fromMap),
+    );
+    cloudSpanner = registerOutput<ConnectionCloudSpanner?>(
+      'cloudSpanner',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudSpanner.fromMap),
+    );
+    cloudSql = registerOutput<ConnectionCloudSql?>(
+      'cloudSql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionCloudSql.fromMap),
+    );
+    configuration = registerOutput<ConnectionConfiguration?>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionConfiguration.fromMap),
+    );
     connectionId = registerOutput<String>('connectionId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -3391,9 +3497,19 @@ class Connection extends pulumi.CustomResource {
     hasCredential = registerOutput<bool>('hasCredential');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    salesforceDataCloud = registerOutput<ConnectionSalesforceDataCloud?>('salesforceDataCloud', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSalesforceDataCloud.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spark = registerOutput<ConnectionSpark?>('spark', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionSpark.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    salesforceDataCloud = registerOutput<ConnectionSalesforceDataCloud?>(
+      'salesforceDataCloud',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ConnectionSalesforceDataCloud.fromMap,
+      ),
+    );
+    spark = registerOutput<ConnectionSpark?>(
+      'spark',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionSpark.fromMap),
+    );
   }
 }

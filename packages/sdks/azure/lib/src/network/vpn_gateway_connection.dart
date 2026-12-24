@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpn_gateway_connection_args.dart';
 import 'vpn_gateway_connection_routing.dart';
 import 'vpn_gateway_connection_state.dart';
@@ -537,16 +538,23 @@ import 'vpn_gateway_connection_vpn_link.dart';
 class VpnGatewayConnection extends pulumi.CustomResource {
   /// Whether Internet Security is enabled for this VPN Connection. Defaults to `false`.
   late final pulumi.Output<bool?> internetSecurityEnabled;
+
   /// The name which should be used for this VPN Gateway Connection. Changing this forces a new VPN Gateway Connection to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the remote VPN Site, which will connect to the VPN Gateway. Changing this forces a new VPN Gateway Connection to be created.
   late final pulumi.Output<String> remoteVpnSiteId;
+
   /// A `routing` block as defined below. If this is not specified, there will be a default route table created implicitly.
   late final pulumi.Output<VpnGatewayConnectionRouting> routing;
+
   /// One or more `trafficSelectorPolicy` blocks as defined below.
-  late final pulumi.Output<List<VpnGatewayConnectionTrafficSelectorPolicy>?> trafficSelectorPolicies;
+  late final pulumi.Output<List<VpnGatewayConnectionTrafficSelectorPolicy>?>
+  trafficSelectorPolicies;
+
   /// The ID of the VPN Gateway that this VPN Gateway Connection belongs to. Changing this forces a new VPN Gateway Connection to be created.
   late final pulumi.Output<String> vpnGatewayId;
+
   /// One or more `vpnLink` blocks as defined below.
   late final pulumi.Output<List<VpnGatewayConnectionVpnLink>> vpnLinks;
 
@@ -559,18 +567,39 @@ class VpnGatewayConnection extends pulumi.CustomResource {
     VpnGatewayConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/vpnGatewayConnection:VpnGatewayConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/vpnGatewayConnection:VpnGatewayConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     internetSecurityEnabled = registerOutput<bool?>('internetSecurityEnabled');
     this.name = registerOutput<String>('name');
     remoteVpnSiteId = registerOutput<String>('remoteVpnSiteId');
-    routing = registerOutput<VpnGatewayConnectionRouting>('routing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnGatewayConnectionRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficSelectorPolicies = registerOutput<List<VpnGatewayConnectionTrafficSelectorPolicy>?>('trafficSelectorPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayConnectionTrafficSelectorPolicy>(guardedValue, (value) => VpnGatewayConnectionTrafficSelectorPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    routing = registerOutput<VpnGatewayConnectionRouting>(
+      'routing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnGatewayConnectionRouting.fromMap),
+    );
+    trafficSelectorPolicies =
+        registerOutput<List<VpnGatewayConnectionTrafficSelectorPolicy>?>(
+          'trafficSelectorPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpnGatewayConnectionTrafficSelectorPolicy.fromMap,
+            ),
+          ),
+        );
     vpnGatewayId = registerOutput<String>('vpnGatewayId');
-    vpnLinks = registerOutput<List<VpnGatewayConnectionVpnLink>>('vpnLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayConnectionVpnLink>(guardedValue, (value) => VpnGatewayConnectionVpnLink.fromMap((value as Map).cast<String, dynamic>())); });
+    vpnLinks = registerOutput<List<VpnGatewayConnectionVpnLink>>(
+      'vpnLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnGatewayConnectionVpnLink.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [VpnGatewayConnection] resource's state with the given [name] and [id].
@@ -592,18 +621,39 @@ class VpnGatewayConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/vpnGatewayConnection:VpnGatewayConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/vpnGatewayConnection:VpnGatewayConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     internetSecurityEnabled = registerOutput<bool?>('internetSecurityEnabled');
     this.name = registerOutput<String>('name');
     remoteVpnSiteId = registerOutput<String>('remoteVpnSiteId');
-    routing = registerOutput<VpnGatewayConnectionRouting>('routing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnGatewayConnectionRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficSelectorPolicies = registerOutput<List<VpnGatewayConnectionTrafficSelectorPolicy>?>('trafficSelectorPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayConnectionTrafficSelectorPolicy>(guardedValue, (value) => VpnGatewayConnectionTrafficSelectorPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    routing = registerOutput<VpnGatewayConnectionRouting>(
+      'routing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnGatewayConnectionRouting.fromMap),
+    );
+    trafficSelectorPolicies =
+        registerOutput<List<VpnGatewayConnectionTrafficSelectorPolicy>?>(
+          'trafficSelectorPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpnGatewayConnectionTrafficSelectorPolicy.fromMap,
+            ),
+          ),
+        );
     vpnGatewayId = registerOutput<String>('vpnGatewayId');
-    vpnLinks = registerOutput<List<VpnGatewayConnectionVpnLink>>('vpnLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayConnectionVpnLink>(guardedValue, (value) => VpnGatewayConnectionVpnLink.fromMap((value as Map).cast<String, dynamic>())); });
+    vpnLinks = registerOutput<List<VpnGatewayConnectionVpnLink>>(
+      'vpnLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnGatewayConnectionVpnLink.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpnGatewayConnection] resource.
@@ -616,11 +666,32 @@ class VpnGatewayConnection extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     internetSecurityEnabled = registerOutput<bool?>('internetSecurityEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     remoteVpnSiteId = registerOutput<String>('remoteVpnSiteId');
-    routing = registerOutput<VpnGatewayConnectionRouting>('routing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnGatewayConnectionRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trafficSelectorPolicies = registerOutput<List<VpnGatewayConnectionTrafficSelectorPolicy>?>('trafficSelectorPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayConnectionTrafficSelectorPolicy>(guardedValue, (value) => VpnGatewayConnectionTrafficSelectorPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    routing = registerOutput<VpnGatewayConnectionRouting>(
+      'routing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpnGatewayConnectionRouting.fromMap),
+    );
+    trafficSelectorPolicies =
+        registerOutput<List<VpnGatewayConnectionTrafficSelectorPolicy>?>(
+          'trafficSelectorPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpnGatewayConnectionTrafficSelectorPolicy.fromMap,
+            ),
+          ),
+        );
     vpnGatewayId = registerOutput<String>('vpnGatewayId');
-    vpnLinks = registerOutput<List<VpnGatewayConnectionVpnLink>>('vpnLinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnGatewayConnectionVpnLink>(guardedValue, (value) => VpnGatewayConnectionVpnLink.fromMap((value as Map).cast<String, dynamic>())); });
+    vpnLinks = registerOutput<List<VpnGatewayConnectionVpnLink>>(
+      'vpnLinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnGatewayConnectionVpnLink.fromMap),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_args.dart';
 import 'group_external_id.dart';
 import 'group_state.dart';
@@ -137,18 +138,24 @@ import 'group_state.dart';
 class Group extends pulumi.CustomResource {
   /// ARN of the Group.
   late final pulumi.Output<String> arn;
+
   /// A string containing the description of the group.
   late final pulumi.Output<String?> description;
+
   /// A string containing the name of the group. This value is commonly displayed when the group is referenced.
   late final pulumi.Output<String> displayName;
+
   /// A list of external IDs that contains the identifiers issued to this resource by an external identity provider. See External IDs below.
   late final pulumi.Output<List<GroupExternalId>> externalIds;
+
   /// The identifier of the newly created group in the identity store.
   late final pulumi.Output<String> groupId;
+
   /// The globally unique identifier for the identity store.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> identityStoreId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -156,20 +163,23 @@ class Group extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Group]. {@macro pulumi_identitystore_group_group_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Group(
-    String name, {
-    GroupArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:identitystore/group:Group',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Group(String name, {GroupArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:identitystore/group:Group',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    externalIds = registerOutput<List<GroupExternalId>>('externalIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupExternalId>(guardedValue, (value) => GroupExternalId.fromMap((value as Map).cast<String, dynamic>())); });
+    externalIds = registerOutput<List<GroupExternalId>>(
+      'externalIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GroupExternalId.fromMap),
+      ),
+    );
     groupId = registerOutput<String>('groupId');
     identityStoreId = registerOutput<String>('identityStoreId');
     region = registerOutput<String>('region');
@@ -194,15 +204,21 @@ class Group extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:identitystore/group:Group',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:identitystore/group:Group',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    externalIds = registerOutput<List<GroupExternalId>>('externalIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupExternalId>(guardedValue, (value) => GroupExternalId.fromMap((value as Map).cast<String, dynamic>())); });
+    externalIds = registerOutput<List<GroupExternalId>>(
+      'externalIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GroupExternalId.fromMap),
+      ),
+    );
     groupId = registerOutput<String>('groupId');
     identityStoreId = registerOutput<String>('identityStoreId');
     region = registerOutput<String>('region');
@@ -220,7 +236,13 @@ class Group extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    externalIds = registerOutput<List<GroupExternalId>>('externalIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupExternalId>(guardedValue, (value) => GroupExternalId.fromMap((value as Map).cast<String, dynamic>())); });
+    externalIds = registerOutput<List<GroupExternalId>>(
+      'externalIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GroupExternalId.fromMap),
+      ),
+    );
     groupId = registerOutput<String>('groupId');
     identityStoreId = registerOutput<String>('identityStoreId');
     region = registerOutput<String>('region');

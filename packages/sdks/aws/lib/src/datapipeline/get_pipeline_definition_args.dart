@@ -1,43 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_pipeline_definition_parameter_value.dart';
 
 /// {@template pulumi_datapipeline_get_pipeline_definition_get_pipeline_definition_args_doc}
 /// Arguments for getPipelineDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_datapipeline_get_pipeline_definition_get_pipeline_definition_args_doc}
-class GetPipelineDefinitionArgs {
+class const GetPipelineDefinitionArgs({
   /// Parameter values used in the pipeline definition. See below
-  final pulumi.Input<List<GetPipelineDefinitionParameterValue>?>? parameterValues;
+  final pulumi.Input<List<GetPipelineDefinitionParameterValue>?>?
+  parameterValues,
+
   /// ID of the pipeline.
-  final pulumi.Input<String> pipelineId;
+  required final pulumi.Input<String> pipelineId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetPipelineDefinitionArgs].
-  /// [parameterValues] Parameter values used in the pipeline definition. See below
-  /// [pipelineId] ID of the pipeline.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetPipelineDefinitionArgs({
-    this.parameterValues,
-    required this.pipelineId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'parameterValues': ?pulumi.Input.mapOptionalInputValue<List<GetPipelineDefinitionParameterValue>, List<Map<String, dynamic>>>(parameterValues, (value) => pulumi.Input.encodeList<GetPipelineDefinitionParameterValue, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameterValues':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GetPipelineDefinitionParameterValue>,
+            List<Map<String, dynamic>>
+          >(
+            parameterValues,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetPipelineDefinitionParameterValue,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'pipelineId': pipelineId,
       'region': ?region,
     };
   }
 
-  factory GetPipelineDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPipelineDefinitionArgs(
-      parameterValues: (() { final guardedValue = map['parameterValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GetPipelineDefinitionParameterValue>(guardedValue, (value) => GetPipelineDefinitionParameterValue.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      pipelineId: pulumi.Input.fromValue(map['pipelineId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameterValues: pulumi.decodeOptionalInput(
+        map['parameterValues'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetPipelineDefinitionParameterValue.fromMap,
+        ),
+      ),
+      pipelineId: pulumi.decodeInput(map['pipelineId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

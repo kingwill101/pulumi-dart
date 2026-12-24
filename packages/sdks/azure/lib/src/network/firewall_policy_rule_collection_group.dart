@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_policy_rule_collection_group_application_rule_collection.dart';
 import 'firewall_policy_rule_collection_group_args.dart';
 import 'firewall_policy_rule_collection_group_nat_rule_collection.dart';
@@ -688,15 +689,29 @@ import 'firewall_policy_rule_collection_group_state.dart';
 /// ```
 class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
   /// One or more `applicationRuleCollection` blocks as defined below.
-  late final pulumi.Output<List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?> applicationRuleCollections;
+  late final pulumi.Output<
+    List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?
+  >
+  applicationRuleCollections;
+
   /// The ID of the Firewall Policy where the Firewall Policy Rule Collection Group should exist. Changing this forces a new Firewall Policy Rule Collection Group to be created.
   late final pulumi.Output<String> firewallPolicyId;
+
   /// The name which should be used for this Firewall Policy Rule Collection Group. Changing this forces a new Firewall Policy Rule Collection Group to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `natRuleCollection` blocks as defined below.
-  late final pulumi.Output<List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?> natRuleCollections;
+  late final pulumi.Output<
+    List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?
+  >
+  natRuleCollections;
+
   /// One or more `networkRuleCollection` blocks as defined below.
-  late final pulumi.Output<List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?> networkRuleCollections;
+  late final pulumi.Output<
+    List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?
+  >
+  networkRuleCollections;
+
   /// The priority of the Firewall Policy Rule Collection Group. The range is 100-65000.
   late final pulumi.Output<int> priority;
 
@@ -709,16 +724,53 @@ class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
     FirewallPolicyRuleCollectionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewallPolicyRuleCollectionGroup:FirewallPolicyRuleCollectionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    applicationRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?>('applicationRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupApplicationRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/firewallPolicyRuleCollectionGroup:FirewallPolicyRuleCollectionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    applicationRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?
+        >(
+          'applicationRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupApplicationRuleCollection
+                  .fromMap,
+            ),
+          ),
+        );
     firewallPolicyId = registerOutput<String>('firewallPolicyId');
     this.name = registerOutput<String>('name');
-    natRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?>('natRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupNatRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupNatRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
-    networkRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?>('networkRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupNetworkRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
+    natRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?
+        >(
+          'natRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupNatRuleCollection.fromMap,
+            ),
+          ),
+        );
+    networkRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?
+        >(
+          'networkRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupNetworkRuleCollection.fromMap,
+            ),
+          ),
+        );
     priority = registerOutput<int>('priority');
   }
 
@@ -741,16 +793,53 @@ class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewallPolicyRuleCollectionGroup:FirewallPolicyRuleCollectionGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?>('applicationRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupApplicationRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/firewallPolicyRuleCollectionGroup:FirewallPolicyRuleCollectionGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?
+        >(
+          'applicationRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupApplicationRuleCollection
+                  .fromMap,
+            ),
+          ),
+        );
     firewallPolicyId = registerOutput<String>('firewallPolicyId');
     this.name = registerOutput<String>('name');
-    natRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?>('natRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupNatRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupNatRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
-    networkRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?>('networkRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupNetworkRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
+    natRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?
+        >(
+          'natRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupNatRuleCollection.fromMap,
+            ),
+          ),
+        );
+    networkRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?
+        >(
+          'networkRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupNetworkRuleCollection.fromMap,
+            ),
+          ),
+        );
     priority = registerOutput<int>('priority');
   }
 
@@ -763,11 +852,48 @@ class FirewallPolicyRuleCollectionGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?>('applicationRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupApplicationRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
+    applicationRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?
+        >(
+          'applicationRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupApplicationRuleCollection
+                  .fromMap,
+            ),
+          ),
+        );
     firewallPolicyId = registerOutput<String>('firewallPolicyId');
-    this.name = registerOutput<String>('name');
-    natRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?>('natRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupNatRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupNatRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
-    networkRuleCollections = registerOutput<List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?>('networkRuleCollections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>(guardedValue, (value) => FirewallPolicyRuleCollectionGroupNetworkRuleCollection.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    natRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupNatRuleCollection>?
+        >(
+          'natRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupNatRuleCollection.fromMap,
+            ),
+          ),
+        );
+    networkRuleCollections =
+        registerOutput<
+          List<FirewallPolicyRuleCollectionGroupNetworkRuleCollection>?
+        >(
+          'networkRuleCollections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FirewallPolicyRuleCollectionGroupNetworkRuleCollection.fromMap,
+            ),
+          ),
+        );
     priority = registerOutput<int>('priority');
   }
 }

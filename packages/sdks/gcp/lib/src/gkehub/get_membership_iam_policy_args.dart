@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMembershipIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_get_membership_iam_policy_get_membership_iam_policy_args_doc}
-class GetMembershipIamPolicyArgs {
+class const GetMembershipIamPolicyArgs({
   /// Location of the membership.
   /// The default value is `global`.
   /// Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no location is provided in the parent identifier and no
   /// location is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> membershipId;
+  required final pulumi.Input<String> membershipId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMembershipIamPolicyArgs].
-  /// [location] Location of the membership.
-  /// [membershipId] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  const GetMembershipIamPolicyArgs({
-    this.location,
-    required this.membershipId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -37,11 +29,17 @@ class GetMembershipIamPolicyArgs {
     };
   }
 
-  factory GetMembershipIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetMembershipIamPolicyArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      membershipId: pulumi.Input.fromValue(map['membershipId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      membershipId: pulumi.decodeInput(
+        map['membershipId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

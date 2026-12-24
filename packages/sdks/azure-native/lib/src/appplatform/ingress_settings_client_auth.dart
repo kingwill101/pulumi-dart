@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Client-Certification Authentication.
-class IngressSettingsClientAuth {
+class const IngressSettingsClientAuth({
   /// Collection of certificate resource id.
-  final pulumi.Input<List<String>?>? certificates;
-
-  /// Creates a new [IngressSettingsClientAuth].
-  /// [certificates] Collection of certificate resource id.
-  const IngressSettingsClientAuth({
-    this.certificates,
-  });
-
+  final pulumi.Input<List<String>?>? certificates,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificates': ?certificates,
-    };
+    return <String, dynamic>{'certificates': ?certificates};
   }
 
-  factory IngressSettingsClientAuth.fromMap(Map<String, dynamic> map) {
-    return IngressSettingsClientAuth(
-      certificates: (() { final guardedValue = map['certificates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificates: pulumi.decodeOptionalInput(
+        map['certificates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

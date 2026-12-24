@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationCloudWatchMonitoringConfiguration {
+class const JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationCloudWatchMonitoringConfiguration({
   /// The name of the log group for log publishing.
-  final pulumi.Input<String> logGroupName;
+  required final pulumi.Input<String> logGroupName,
+
   /// The specified name prefix for log streams.
-  final pulumi.Input<String?>? logStreamNamePrefix;
-
-  /// Creates a new [JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationCloudWatchMonitoringConfiguration].
-  /// [logGroupName] The name of the log group for log publishing.
-  /// [logStreamNamePrefix] The specified name prefix for log streams.
-  const JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationCloudWatchMonitoringConfiguration({
-    required this.logGroupName,
-    this.logStreamNamePrefix,
-  });
-
+  final pulumi.Input<String?>? logStreamNamePrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logGroupName': logGroupName,
@@ -23,10 +16,16 @@ class JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationClo
     };
   }
 
-  factory JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationCloudWatchMonitoringConfiguration.fromMap(Map<String, dynamic> map) {
-    return JobTemplateJobTemplateDataConfigurationOverridesMonitoringConfigurationCloudWatchMonitoringConfiguration(
-      logGroupName: pulumi.Input.fromValue(map['logGroupName'] as String),
-      logStreamNamePrefix: (() { final guardedValue = map['logStreamNamePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupName: pulumi.decodeInput(
+        map['logGroupName'],
+        pulumi.decodeString,
+      ),
+      logStreamNamePrefix: pulumi.decodeOptionalInput(
+        map['logStreamNamePrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

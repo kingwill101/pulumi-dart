@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig {
+class const GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig({
   /// Rate limit key name applicable only for the following key types: HTTP_HEADER -- Name of the HTTP header whose value is taken as the key value. HTTP_COOKIE -- Name of the HTTP cookie whose value is taken as the key value.
-  final pulumi.Input<String> enforceOnKeyName;
+  required final pulumi.Input<String> enforceOnKeyName,
+
   /// Determines the key to enforce the rateLimitThreshold on
-  final pulumi.Input<String> enforceOnKeyType;
-
-  /// Creates a new [GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig].
-  /// [enforceOnKeyName] Rate limit key name applicable only for the following key types: HTTP_HEADER -- Name of the HTTP header whose value is taken as the key value. HTTP_COOKIE -- Name of the HTTP cookie whose value is taken as the key value.
-  /// [enforceOnKeyType] Determines the key to enforce the rateLimitThreshold on
-  const GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig({
-    required this.enforceOnKeyName,
-    required this.enforceOnKeyType,
-  });
-
+  required final pulumi.Input<String> enforceOnKeyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enforceOnKeyName': enforceOnKeyName,
@@ -23,10 +16,16 @@ class GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig {
     };
   }
 
-  factory GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig.fromMap(Map<String, dynamic> map) {
-    return GetSecurityPolicyRuleRateLimitOptionEnforceOnKeyConfig(
-      enforceOnKeyName: pulumi.Input.fromValue(map['enforceOnKeyName'] as String),
-      enforceOnKeyType: pulumi.Input.fromValue(map['enforceOnKeyType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforceOnKeyName: pulumi.decodeInput(
+        map['enforceOnKeyName'],
+        pulumi.decodeString,
+      ),
+      enforceOnKeyType: pulumi.decodeInput(
+        map['enforceOnKeyType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

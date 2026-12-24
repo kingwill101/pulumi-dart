@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hook_args.dart';
 import 'hook_push_option.dart';
 import 'hook_state.dart';
@@ -623,6 +624,7 @@ import 'hook_state.dart';
 class Hook extends pulumi.CustomResource {
   /// Create timestamp.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -630,37 +632,50 @@ class Hook extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Determines if the hook disabled or not.
   /// Set to true to stop sending traffic.
   late final pulumi.Output<bool?> disabled;
+
   /// The events that trigger hook on.
   /// Each value may be one of: `PUSH`, `PULL_REQUEST`, `PULL_REQUEST_COMMENT`.
   late final pulumi.Output<List<String>> events;
+
   /// The ID for the Hook.
   late final pulumi.Output<String> hookId;
+
   /// The location for the Repository.
   late final pulumi.Output<String> location;
+
   /// A unique identifier for a Hook. The name should be of the format:
   /// `projects/{project}/locations/{location_id}/repositories/{repository_id}/hooks/{hook_id}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The trigger option for push events.
   /// Structure is documented below.
   late final pulumi.Output<HookPushOption> pushOption;
+
   /// The ID for the Repository.
   late final pulumi.Output<String> repositoryId;
+
   /// The sensitive query string to be appended to the target URI.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String?> sensitiveQueryString;
+
   /// Determines if the hook uses the Repository Service Account to
   /// generate an OIDC ID Token for webhook authentication.
   late final pulumi.Output<bool?> serviceAccountAuth;
+
   /// The target URI to which the payloads will be delivered.
   late final pulumi.Output<String> targetUri;
+
   /// Unique identifier of the hook.
   late final pulumi.Output<String> uid;
+
   /// Update timestamp.
   late final pulumi.Output<String> updateTime;
 
@@ -668,28 +683,38 @@ class Hook extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Hook]. {@macro pulumi_securesourcemanager_hook_hook_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Hook(
-    String name, {
-    HookArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:securesourcemanager/hook:Hook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['sensitiveQueryString'],
-        ) {
+  Hook(String name, {HookArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:securesourcemanager/hook:Hook',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['sensitiveQueryString'],
+      ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool?>('disabled');
-    events = registerOutput<List<String>>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hookId = registerOutput<String>('hookId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pushOption = registerOutput<HookPushOption>('pushOption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HookPushOption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pushOption = registerOutput<HookPushOption>(
+      'pushOption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HookPushOption.fromMap),
+    );
     repositoryId = registerOutput<String>('repositoryId');
-    sensitiveQueryString = registerOutput<String?>('sensitiveQueryString', isSecret: true);
+    sensitiveQueryString = registerOutput<String?>(
+      'sensitiveQueryString',
+      isSecret: true,
+    );
     serviceAccountAuth = registerOutput<bool?>('serviceAccountAuth');
     targetUri = registerOutput<String>('targetUri');
     uid = registerOutput<String>('uid');
@@ -715,22 +740,35 @@ class Hook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securesourcemanager/hook:Hook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securesourcemanager/hook:Hook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool?>('disabled');
-    events = registerOutput<List<String>>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hookId = registerOutput<String>('hookId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pushOption = registerOutput<HookPushOption>('pushOption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HookPushOption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pushOption = registerOutput<HookPushOption>(
+      'pushOption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HookPushOption.fromMap),
+    );
     repositoryId = registerOutput<String>('repositoryId');
-    sensitiveQueryString = registerOutput<String?>('sensitiveQueryString', isSecret: true);
+    sensitiveQueryString = registerOutput<String?>(
+      'sensitiveQueryString',
+      isSecret: true,
+    );
     serviceAccountAuth = registerOutput<bool?>('serviceAccountAuth');
     targetUri = registerOutput<String>('targetUri');
     uid = registerOutput<String>('uid');
@@ -744,20 +782,33 @@ class Hook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['sensitiveQueryString'],
+        additionalSecretOutputs: const ['sensitiveQueryString'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool?>('disabled');
-    events = registerOutput<List<String>>('events', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    events = registerOutput<List<String>>(
+      'events',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hookId = registerOutput<String>('hookId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pushOption = registerOutput<HookPushOption>('pushOption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HookPushOption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pushOption = registerOutput<HookPushOption>(
+      'pushOption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HookPushOption.fromMap),
+    );
     repositoryId = registerOutput<String>('repositoryId');
-    sensitiveQueryString = registerOutput<String?>('sensitiveQueryString', isSecret: true);
+    sensitiveQueryString = registerOutput<String?>(
+      'sensitiveQueryString',
+      isSecret: true,
+    );
     serviceAccountAuth = registerOutput<bool?>('serviceAccountAuth');
     targetUri = registerOutput<String>('targetUri');
     uid = registerOutput<String>('uid');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'filter_args.dart';
 import 'filter_body.dart';
 import 'filter_state.dart';
@@ -177,14 +178,19 @@ import 'filter_state.dart';
 /// ```
 class Filter extends pulumi.CustomResource {
   late final pulumi.Output<List<FilterBody>> bodies;
+
   /// An informative summary of the filter.
   late final pulumi.Output<String?> description;
+
   /// The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/).
   late final pulumi.Output<String?> expression;
+
   /// When true, indicates that the filter is currently paused.
   late final pulumi.Output<bool?> paused;
+
   /// A short reference tag. Allows you to select related filters.
   late final pulumi.Output<String?> ref;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -192,17 +198,20 @@ class Filter extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Filter]. {@macro pulumi_index_filter_filter_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Filter(
-    String name, {
-    FilterArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/filter:Filter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    bodies = registerOutput<List<FilterBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilterBody>(guardedValue, (value) => FilterBody.fromMap((value as Map).cast<String, dynamic>())); });
+  Filter(String name, {FilterArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/filter:Filter',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
+    bodies = registerOutput<List<FilterBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FilterBody.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     expression = registerOutput<String?>('expression');
     paused = registerOutput<bool?>('paused');
@@ -229,12 +238,18 @@ class Filter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/filter:Filter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bodies = registerOutput<List<FilterBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilterBody>(guardedValue, (value) => FilterBody.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/filter:Filter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bodies = registerOutput<List<FilterBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FilterBody.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     expression = registerOutput<String?>('expression');
     paused = registerOutput<bool?>('paused');
@@ -251,7 +266,13 @@ class Filter extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bodies = registerOutput<List<FilterBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FilterBody>(guardedValue, (value) => FilterBody.fromMap((value as Map).cast<String, dynamic>())); });
+    bodies = registerOutput<List<FilterBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FilterBody.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
     expression = registerOutput<String?>('expression');
     paused = registerOutput<bool?>('paused');

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutoscaleSettingNotificationWebhook {
+class const AutoscaleSettingNotificationWebhook({
   /// A map of settings.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// The HTTPS URI which should receive scale notifications.
-  final pulumi.Input<String> serviceUri;
-
-  /// Creates a new [AutoscaleSettingNotificationWebhook].
-  /// [properties] A map of settings.
-  /// [serviceUri] The HTTPS URI which should receive scale notifications.
-  const AutoscaleSettingNotificationWebhook({
-    this.properties,
-    required this.serviceUri,
-  });
-
+  required final pulumi.Input<String> serviceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'properties': ?properties,
@@ -23,10 +16,13 @@ class AutoscaleSettingNotificationWebhook {
     };
   }
 
-  factory AutoscaleSettingNotificationWebhook.fromMap(Map<String, dynamic> map) {
-    return AutoscaleSettingNotificationWebhook(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      serviceUri: pulumi.Input.fromValue(map['serviceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      serviceUri: pulumi.decodeInput(map['serviceUri'], pulumi.decodeString),
     );
   }
 }

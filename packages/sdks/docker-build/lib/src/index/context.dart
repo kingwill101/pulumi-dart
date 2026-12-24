@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Context {
+class const Context({
   /// Resources to use for build context.
   ///
   /// The location can be:
@@ -11,23 +11,15 @@ class Context {
   /// * A remote URL of a Git repository, tarball, or plain text file
   /// (`https://github.com/user/myrepo.git`, `http://server/context.tar.gz`,
   /// etc.).
-  final pulumi.Input<String> location;
-
-  /// Creates a new [Context].
-  /// [location] Resources to use for build context.
-  const Context({
-    required this.location,
-  });
-
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-    };
+    return <String, dynamic>{'location': location};
   }
 
-  factory Context.fromMap(Map<String, dynamic> map) {
-    return Context(
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppSpecFunctionRoute {
+class const AppSpecFunctionRoute({
   /// Paths must start with `/` and must be unique within the app.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// An optional flag to preserve the path that is forwarded to the backend service.
-  final pulumi.Input<bool?>? preservePathPrefix;
-
-  /// Creates a new [AppSpecFunctionRoute].
-  /// [path] Paths must start with `/` and must be unique within the app.
-  /// [preservePathPrefix] An optional flag to preserve the path that is forwarded to the backend service.
-  const AppSpecFunctionRoute({
-    this.path,
-    this.preservePathPrefix,
-  });
-
+  final pulumi.Input<bool?>? preservePathPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'path': ?path,
@@ -23,10 +16,13 @@ class AppSpecFunctionRoute {
     };
   }
 
-  factory AppSpecFunctionRoute.fromMap(Map<String, dynamic> map) {
-    return AppSpecFunctionRoute(
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      preservePathPrefix: (() { final guardedValue = map['preservePathPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      preservePathPrefix: pulumi.decodeOptionalInput(
+        map['preservePathPrefix'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

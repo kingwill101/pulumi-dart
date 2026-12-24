@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_key_args.dart';
 import 'api_key_state.dart';
 
@@ -133,10 +134,13 @@ import 'api_key_state.dart';
 class ApiKey extends pulumi.CustomResource {
   /// Generated API key. This value is sensitive.
   late final pulumi.Output<String> apiKey;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. Changing this forces a new resource to be created. **NOTE:** WAFv2 API Keys deployed for `CLOUDFRONT` must be created within the `us-east-1` region.
   late final pulumi.Output<String> scope;
+
   /// Domains that you can use the API key with, for example `example.com`. You can specify up to 5 domains. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>> tokenDomains;
 
@@ -144,21 +148,24 @@ class ApiKey extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [ApiKey]. {@macro pulumi_wafv2_api_key_api_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  ApiKey(
-    String name, {
-    ApiKeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:wafv2/apiKey:ApiKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['apiKey'],
-        ) {
+  ApiKey(String name, {ApiKeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:wafv2/apiKey:ApiKey',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+        additionalSecretOutputs: const ['apiKey'],
+      ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     region = registerOutput<String>('region');
     scope = registerOutput<String>('scope');
-    tokenDomains = registerOutput<List<String>>('tokenDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tokenDomains = registerOutput<List<String>>(
+      'tokenDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ApiKey] resource's state with the given [name] and [id].
@@ -180,15 +187,21 @@ class ApiKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/apiKey:ApiKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafv2/apiKey:ApiKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     region = registerOutput<String>('region');
     scope = registerOutput<String>('scope');
-    tokenDomains = registerOutput<List<String>>('tokenDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tokenDomains = registerOutput<List<String>>(
+      'tokenDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApiKey] resource.
@@ -198,12 +211,18 @@ class ApiKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey'],
+        additionalSecretOutputs: const ['apiKey'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     region = registerOutput<String>('region');
     scope = registerOutput<String>('scope');
-    tokenDomains = registerOutput<List<String>>('tokenDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tokenDomains = registerOutput<List<String>>(
+      'tokenDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

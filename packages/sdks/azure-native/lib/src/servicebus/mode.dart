@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Setting to Enable or Disable Confidential Compute
-enum Mode implements pulumi.PulumiEnum<String> {
+enum Mode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled");
 
-  const Mode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Mode fromValue(String value) {
-    for (final item in Mode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Mode value: $value');
-  }
+  static Mode fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    _ => throw ArgumentError('Unknown Mode value: $value'),
+  };
 }

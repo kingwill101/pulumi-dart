@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_service_identity.dart';
 import 'sku.dart';
 
@@ -8,67 +9,82 @@ import 'sku.dart';
 /// The set of arguments for Compute.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_compute_args_doc}
-class ComputeArgs {
+class const ComputeArgs({
   /// Name of the Azure Machine Learning compute.
-  final pulumi.Input<String?>? computeName;
+  final pulumi.Input<String?>? computeName,
+
   /// The identity of the resource.
-  final pulumi.Input<ManagedServiceIdentity?>? identity;
+  final pulumi.Input<ManagedServiceIdentity?>? identity,
+
   /// Specifies the location of the resource.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The resource-specific properties for this resource.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The sku of the workspace.
-  final pulumi.Input<Sku?>? sku;
+  final pulumi.Input<Sku?>? sku,
+
   /// Contains resource tags defined as key/value pairs.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ComputeArgs].
-  /// [computeName] Name of the Azure Machine Learning compute.
-  /// [identity] The identity of the resource.
-  /// [location] Specifies the location of the resource.
-  /// [properties] The resource-specific properties for this resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sku] The sku of the workspace.
-  /// [tags] Contains resource tags defined as key/value pairs.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const ComputeArgs({
-    this.computeName,
-    this.identity,
-    this.location,
-    this.properties,
-    required this.resourceGroupName,
-    this.sku,
-    this.tags,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeName': ?computeName,
-      'identity': ?pulumi.Input.mapOptionalInputValue<ManagedServiceIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            ManagedServiceIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'location': ?location,
       'properties': ?properties,
       'resourceGroupName': resourceGroupName,
-      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(sku, (value) => value.toMap()),
+      'sku': ?pulumi.Input.mapOptionalInputValue<Sku, Map<String, dynamic>>(
+        sku,
+        (value) => value.toMap(),
+      ),
       'tags': ?tags,
       'workspaceName': workspaceName,
     };
   }
 
-  factory ComputeArgs.fromMap(Map<String, dynamic> map) {
-    return ComputeArgs(
-      computeName: (() { final guardedValue = map['computeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ManagedServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Sku.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeName: pulumi.decodeOptionalInput(
+        map['computeName'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        ManagedServiceIdentity.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalObjectInput(map['sku'], Sku.fromMap),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

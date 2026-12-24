@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetProjectProject {
+class const GetProjectProject({
   /// Creation time in RFC3339 UTC "Zulu" format.
-  final pulumi.Input<String> createTime;
+  required final pulumi.Input<String> createTime,
+
   /// A set of key/value label pairs assigned on a project.
-  final pulumi.Input<Map<String, String>> labels;
+  required final pulumi.Input<Map<String, String>> labels,
+
   /// The Project lifecycle state.
-  final pulumi.Input<String> lifecycleState;
+  required final pulumi.Input<String> lifecycleState,
+
   /// The optional user-assigned display name of the project.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The numeric identifier of the project.
-  final pulumi.Input<String> number;
+  required final pulumi.Input<String> number,
+
   /// An optional reference to a parent resource.
-  final pulumi.Input<Map<String, String>> parent;
+  required final pulumi.Input<Map<String, String>> parent,
+
   /// The project id of the project.
-  final pulumi.Input<String> projectId;
-
-  /// Creates a new [GetProjectProject].
-  /// [createTime] Creation time in RFC3339 UTC "Zulu" format.
-  /// [labels] A set of key/value label pairs assigned on a project.
-  /// [lifecycleState] The Project lifecycle state.
-  /// [name] The optional user-assigned display name of the project.
-  /// [number] The numeric identifier of the project.
-  /// [parent] An optional reference to a parent resource.
-  /// [projectId] The project id of the project.
-  const GetProjectProject({
-    required this.createTime,
-    required this.labels,
-    required this.lifecycleState,
-    required this.name,
-    required this.number,
-    required this.parent,
-    required this.projectId,
-  });
-
+  required final pulumi.Input<String> projectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': createTime,
@@ -48,15 +36,24 @@ class GetProjectProject {
     };
   }
 
-  factory GetProjectProject.fromMap(Map<String, dynamic> map) {
-    return GetProjectProject(
-      createTime: pulumi.Input.fromValue(map['createTime'] as String),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      lifecycleState: pulumi.Input.fromValue(map['lifecycleState'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      number: pulumi.Input.fromValue(map['number'] as String),
-      parent: pulumi.Input.fromValue((map['parent'] as Map).cast<String, String>()),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeInput(map['createTime'], pulumi.decodeString),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      lifecycleState: pulumi.decodeInput(
+        map['lifecycleState'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      number: pulumi.decodeInput(map['number'], pulumi.decodeString),
+      parent: pulumi.decodeInput(
+        map['parent'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
     );
   }
 }

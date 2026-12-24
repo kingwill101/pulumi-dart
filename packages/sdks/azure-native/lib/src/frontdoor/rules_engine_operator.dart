@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to apply to the match condition.
-enum RulesEngineOperator implements pulumi.PulumiEnum<String> {
+enum RulesEngineOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   iPMatch("IPMatch"),
   geoMatch("GeoMatch"),
@@ -14,16 +15,18 @@ enum RulesEngineOperator implements pulumi.PulumiEnum<String> {
   beginsWith("BeginsWith"),
   endsWith("EndsWith");
 
-  const RulesEngineOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RulesEngineOperator fromValue(String value) {
-    for (final item in RulesEngineOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RulesEngineOperator value: $value');
-  }
+  static RulesEngineOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "IPMatch" => .iPMatch,
+    "GeoMatch" => .geoMatch,
+    "Equal" => .equal,
+    "Contains" => .contains,
+    "LessThan" => .lessThan,
+    "GreaterThan" => .greaterThan,
+    "LessThanOrEqual" => .lessThanOrEqual,
+    "GreaterThanOrEqual" => .greaterThanOrEqual,
+    "BeginsWith" => .beginsWith,
+    "EndsWith" => .endsWith,
+    _ => throw ArgumentError('Unknown RulesEngineOperator value: $value'),
+  };
 }

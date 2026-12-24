@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAccountManagedBy {
+class const GetAccountManagedBy({
   /// ID of the parent Organization, if one exists
-  final pulumi.Input<String> parentOrgId;
+  required final pulumi.Input<String> parentOrgId,
+
   /// Name of the parent Organization, if one exists
-  final pulumi.Input<String> parentOrgName;
+  required final pulumi.Input<String> parentOrgName,
+
   /// ID of the root Organization, if one exists
-  final pulumi.Input<String> rootOrgId;
+  required final pulumi.Input<String> rootOrgId,
+
   /// Indicates whether the parent Organization hierarchy should be displayed
-  final pulumi.Input<bool> shouldDisplayParentOrgs;
-
-  /// Creates a new [GetAccountManagedBy].
-  /// [parentOrgId] ID of the parent Organization, if one exists
-  /// [parentOrgName] Name of the parent Organization, if one exists
-  /// [rootOrgId] ID of the root Organization, if one exists
-  /// [shouldDisplayParentOrgs] Indicates whether the parent Organization hierarchy should be displayed
-  const GetAccountManagedBy({
-    required this.parentOrgId,
-    required this.parentOrgName,
-    required this.rootOrgId,
-    required this.shouldDisplayParentOrgs,
-  });
-
+  required final pulumi.Input<bool> shouldDisplayParentOrgs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parentOrgId': parentOrgId,
@@ -33,12 +24,18 @@ class GetAccountManagedBy {
     };
   }
 
-  factory GetAccountManagedBy.fromMap(Map<String, dynamic> map) {
-    return GetAccountManagedBy(
-      parentOrgId: pulumi.Input.fromValue(map['parentOrgId'] as String),
-      parentOrgName: pulumi.Input.fromValue(map['parentOrgName'] as String),
-      rootOrgId: pulumi.Input.fromValue(map['rootOrgId'] as String),
-      shouldDisplayParentOrgs: pulumi.Input.fromValue(map['shouldDisplayParentOrgs'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parentOrgId: pulumi.decodeInput(map['parentOrgId'], pulumi.decodeString),
+      parentOrgName: pulumi.decodeInput(
+        map['parentOrgName'],
+        pulumi.decodeString,
+      ),
+      rootOrgId: pulumi.decodeInput(map['rootOrgId'], pulumi.decodeString),
+      shouldDisplayParentOrgs: pulumi.decodeInput(
+        map['shouldDisplayParentOrgs'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

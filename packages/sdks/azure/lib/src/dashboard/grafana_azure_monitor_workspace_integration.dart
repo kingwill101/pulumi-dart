@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GrafanaAzureMonitorWorkspaceIntegration {
+class const GrafanaAzureMonitorWorkspaceIntegration({
   /// Specifies the resource ID of the connected Azure Monitor Workspace.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [GrafanaAzureMonitorWorkspaceIntegration].
-  /// [resourceId] Specifies the resource ID of the connected Azure Monitor Workspace.
-  const GrafanaAzureMonitorWorkspaceIntegration({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory GrafanaAzureMonitorWorkspaceIntegration.fromMap(Map<String, dynamic> map) {
-    return GrafanaAzureMonitorWorkspaceIntegration(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

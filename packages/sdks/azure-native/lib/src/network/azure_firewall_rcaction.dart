@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the AzureFirewallRCAction.
-class AzureFirewallRCAction {
+class const AzureFirewallRCAction({
   /// The type of action.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [AzureFirewallRCAction].
-  /// [type] The type of action.
-  const AzureFirewallRCAction({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory AzureFirewallRCAction.fromMap(Map<String, dynamic> map) {
-    return AzureFirewallRCAction(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

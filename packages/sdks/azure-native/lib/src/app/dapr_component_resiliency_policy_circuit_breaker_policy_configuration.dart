@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Dapr Component Resiliency Policy Circuit Breaker Policy Configuration.
-class DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration {
+class const DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration({
   /// The number of consecutive errors before the circuit is opened.
-  final pulumi.Input<int?>? consecutiveErrors;
+  final pulumi.Input<int?>? consecutiveErrors,
+
   /// The optional interval in seconds after which the error count resets to 0. An interval of 0 will never reset. If not specified, the timeoutInSeconds value will be used.
-  final pulumi.Input<int?>? intervalInSeconds;
+  final pulumi.Input<int?>? intervalInSeconds,
+
   /// The interval in seconds until a retry attempt is made after the circuit is opened.
-  final pulumi.Input<int?>? timeoutInSeconds;
-
-  /// Creates a new [DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration].
-  /// [consecutiveErrors] The number of consecutive errors before the circuit is opened.
-  /// [intervalInSeconds] The optional interval in seconds after which the error count resets to 0. An interval of 0 will never reset. If not specified, the timeoutInSeconds value will be used.
-  /// [timeoutInSeconds] The interval in seconds until a retry attempt is made after the circuit is opened.
-  const DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration({
-    this.consecutiveErrors,
-    this.intervalInSeconds,
-    this.timeoutInSeconds,
-  });
-
+  final pulumi.Input<int?>? timeoutInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consecutiveErrors': ?consecutiveErrors,
@@ -29,11 +21,20 @@ class DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration {
     };
   }
 
-  factory DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration.fromMap(Map<String, dynamic> map) {
-    return DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(
-      consecutiveErrors: (() { final guardedValue = map['consecutiveErrors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      intervalInSeconds: (() { final guardedValue = map['intervalInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      timeoutInSeconds: (() { final guardedValue = map['timeoutInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consecutiveErrors: pulumi.decodeOptionalInput(
+        map['consecutiveErrors'],
+        pulumi.decodeInt,
+      ),
+      intervalInSeconds: pulumi.decodeOptionalInput(
+        map['intervalInSeconds'],
+        pulumi.decodeInt,
+      ),
+      timeoutInSeconds: pulumi.decodeOptionalInput(
+        map['timeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

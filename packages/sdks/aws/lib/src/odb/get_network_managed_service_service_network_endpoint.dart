@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkManagedServiceServiceNetworkEndpoint {
+class const GetNetworkManagedServiceServiceNetworkEndpoint({
   /// Unique identifier of the VPC endpoint.
-  final pulumi.Input<String> vpcEndpointId;
+  required final pulumi.Input<String> vpcEndpointId,
+
   /// Type of the VPC endpoint.
-  final pulumi.Input<String> vpcEndpointType;
-
-  /// Creates a new [GetNetworkManagedServiceServiceNetworkEndpoint].
-  /// [vpcEndpointId] Unique identifier of the VPC endpoint.
-  /// [vpcEndpointType] Type of the VPC endpoint.
-  const GetNetworkManagedServiceServiceNetworkEndpoint({
-    required this.vpcEndpointId,
-    required this.vpcEndpointType,
-  });
-
+  required final pulumi.Input<String> vpcEndpointType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'vpcEndpointId': vpcEndpointId,
@@ -23,10 +16,16 @@ class GetNetworkManagedServiceServiceNetworkEndpoint {
     };
   }
 
-  factory GetNetworkManagedServiceServiceNetworkEndpoint.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagedServiceServiceNetworkEndpoint(
-      vpcEndpointId: pulumi.Input.fromValue(map['vpcEndpointId'] as String),
-      vpcEndpointType: pulumi.Input.fromValue(map['vpcEndpointType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vpcEndpointId: pulumi.decodeInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
+      vpcEndpointType: pulumi.decodeInput(
+        map['vpcEndpointType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

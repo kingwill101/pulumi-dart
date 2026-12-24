@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanResponse {
+class const PlanResponse({
   /// Plan accessibility
-  final pulumi.Input<String?>? accessibility;
+  final pulumi.Input<String?>? accessibility,
+
   /// Alternative stack type
-  final pulumi.Input<String> altStackReference;
+  required final pulumi.Input<String> altStackReference,
+
   /// Friendly name for the plan for display in the marketplace
-  final pulumi.Input<String> planDisplayName;
+  required final pulumi.Input<String> planDisplayName,
+
   /// Text identifier for this plan
-  final pulumi.Input<String> planId;
+  required final pulumi.Input<String> planId,
+
   /// Identifier for this plan
-  final pulumi.Input<String> skuId;
+  required final pulumi.Input<String> skuId,
+
   /// Stack type (classic or arm)
-  final pulumi.Input<String> stackType;
-
-  /// Creates a new [PlanResponse].
-  /// [accessibility] Plan accessibility
-  /// [altStackReference] Alternative stack type
-  /// [planDisplayName] Friendly name for the plan for display in the marketplace
-  /// [planId] Text identifier for this plan
-  /// [skuId] Identifier for this plan
-  /// [stackType] Stack type (classic or arm)
-  const PlanResponse({
-    this.accessibility,
-    required this.altStackReference,
-    required this.planDisplayName,
-    required this.planId,
-    required this.skuId,
-    required this.stackType,
-  });
-
+  required final pulumi.Input<String> stackType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessibility': ?accessibility,
@@ -43,14 +32,23 @@ class PlanResponse {
     };
   }
 
-  factory PlanResponse.fromMap(Map<String, dynamic> map) {
-    return PlanResponse(
-      accessibility: (() { final guardedValue = map['accessibility']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      altStackReference: pulumi.Input.fromValue(map['altStackReference'] as String),
-      planDisplayName: pulumi.Input.fromValue(map['planDisplayName'] as String),
-      planId: pulumi.Input.fromValue(map['planId'] as String),
-      skuId: pulumi.Input.fromValue(map['skuId'] as String),
-      stackType: pulumi.Input.fromValue(map['stackType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessibility: pulumi.decodeOptionalInput(
+        map['accessibility'],
+        pulumi.decodeString,
+      ),
+      altStackReference: pulumi.decodeInput(
+        map['altStackReference'],
+        pulumi.decodeString,
+      ),
+      planDisplayName: pulumi.decodeInput(
+        map['planDisplayName'],
+        pulumi.decodeString,
+      ),
+      planId: pulumi.decodeInput(map['planId'], pulumi.decodeString),
+      skuId: pulumi.decodeInput(map['skuId'], pulumi.decodeString),
+      stackType: pulumi.decodeInput(map['stackType'], pulumi.decodeString),
     );
   }
 }

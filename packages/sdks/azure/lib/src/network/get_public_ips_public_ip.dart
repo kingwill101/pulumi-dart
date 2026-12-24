@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPublicIPsPublicIp {
+class const GetPublicIPsPublicIp({
   /// The Domain Name Label of the Public IP Address
-  final pulumi.Input<String> domainNameLabel;
+  required final pulumi.Input<String> domainNameLabel,
+
   /// The FQDN of the Public IP Address
-  final pulumi.Input<String> fqdn;
+  required final pulumi.Input<String> fqdn,
+
   /// The ID of the Public IP Address
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The IP address of the Public IP Address
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// The Name of the Public IP Address
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetPublicIPsPublicIp].
-  /// [domainNameLabel] The Domain Name Label of the Public IP Address
-  /// [fqdn] The FQDN of the Public IP Address
-  /// [id] The ID of the Public IP Address
-  /// [ipAddress] The IP address of the Public IP Address
-  /// [name] The Name of the Public IP Address
-  const GetPublicIPsPublicIp({
-    required this.domainNameLabel,
-    required this.fqdn,
-    required this.id,
-    required this.ipAddress,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainNameLabel': domainNameLabel,
@@ -38,13 +28,16 @@ class GetPublicIPsPublicIp {
     };
   }
 
-  factory GetPublicIPsPublicIp.fromMap(Map<String, dynamic> map) {
-    return GetPublicIPsPublicIp(
-      domainNameLabel: pulumi.Input.fromValue(map['domainNameLabel'] as String),
-      fqdn: pulumi.Input.fromValue(map['fqdn'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainNameLabel: pulumi.decodeInput(
+        map['domainNameLabel'],
+        pulumi.decodeString,
+      ),
+      fqdn: pulumi.decodeInput(map['fqdn'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

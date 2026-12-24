@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ModelCardExportJobExportArtifact {
+class const ModelCardExportJobExportArtifact({
   /// Amazon S3 URI of the exported model artifacts.
-  final pulumi.Input<String> s3ExportArtifacts;
-
-  /// Creates a new [ModelCardExportJobExportArtifact].
-  /// [s3ExportArtifacts] Amazon S3 URI of the exported model artifacts.
-  const ModelCardExportJobExportArtifact({
-    required this.s3ExportArtifacts,
-  });
-
+  required final pulumi.Input<String> s3ExportArtifacts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      's3ExportArtifacts': s3ExportArtifacts,
-    };
+    return <String, dynamic>{'s3ExportArtifacts': s3ExportArtifacts};
   }
 
-  factory ModelCardExportJobExportArtifact.fromMap(Map<String, dynamic> map) {
-    return ModelCardExportJobExportArtifact(
-      s3ExportArtifacts: pulumi.Input.fromValue(map['s3ExportArtifacts'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      s3ExportArtifacts: pulumi.decodeInput(
+        map['s3ExportArtifacts'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

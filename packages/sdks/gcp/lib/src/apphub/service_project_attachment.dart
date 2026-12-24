@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_project_attachment_args.dart';
 import 'service_project_attachment_state.dart';
 
@@ -500,6 +501,7 @@ import 'service_project_attachment_state.dart';
 class ServiceProjectAttachment extends pulumi.CustomResource {
   /// Output only. Create time.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -507,19 +509,25 @@ class ServiceProjectAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// "Identifier. The resource name of a ServiceProjectAttachment. Format:\"projects/{host-project-id}/locations/global/serviceProjectAttachments/{service-project-id}.\""
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// "Immutable. Service project name in the format: \"projects/abc\"
   /// or \"projects/123\". As input, project name with either project id or number
   /// are accepted. As output, this field will contain project number."
   late final pulumi.Output<String?> serviceProject;
+
   /// Required. The service project attachment identifier must contain the projectId of the service project specified in the service_project_attachment.service_project field. Hint: "projects/{project_id}"
   late final pulumi.Output<String> serviceProjectAttachmentId;
+
   /// ServiceProjectAttachment state.
   late final pulumi.Output<String> state;
+
   /// Output only. A globally unique identifier (in UUID4 format) for the `ServiceProjectAttachment`.
   late final pulumi.Output<String> uid;
 
@@ -532,17 +540,19 @@ class ServiceProjectAttachment extends pulumi.CustomResource {
     ServiceProjectAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/serviceProjectAttachment:ServiceProjectAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apphub/serviceProjectAttachment:ServiceProjectAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceProject = registerOutput<String?>('serviceProject');
-    serviceProjectAttachmentId = registerOutput<String>('serviceProjectAttachmentId');
+    serviceProjectAttachmentId = registerOutput<String>(
+      'serviceProjectAttachmentId',
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
   }
@@ -566,17 +576,19 @@ class ServiceProjectAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/serviceProjectAttachment:ServiceProjectAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apphub/serviceProjectAttachment:ServiceProjectAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceProject = registerOutput<String?>('serviceProject');
-    serviceProjectAttachmentId = registerOutput<String>('serviceProjectAttachmentId');
+    serviceProjectAttachmentId = registerOutput<String>(
+      'serviceProjectAttachmentId',
+    );
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
   }
@@ -592,10 +604,12 @@ class ServiceProjectAttachment extends pulumi.CustomResource {
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     serviceProject = registerOutput<String?>('serviceProject');
-    serviceProjectAttachmentId = registerOutput<String>('serviceProjectAttachmentId');
+    serviceProjectAttachmentId = registerOutput<String>(
+      'serviceProjectAttachmentId',
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
   }

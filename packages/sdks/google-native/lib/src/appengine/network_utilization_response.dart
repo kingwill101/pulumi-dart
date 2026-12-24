@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target scaling by network usage. Only applicable in the App Engine flexible environment.
-class NetworkUtilizationResponse {
+class const NetworkUtilizationResponse({
   /// Target bytes received per second.
-  final pulumi.Input<int> targetReceivedBytesPerSecond;
+  required final pulumi.Input<int> targetReceivedBytesPerSecond,
+
   /// Target packets received per second.
-  final pulumi.Input<int> targetReceivedPacketsPerSecond;
+  required final pulumi.Input<int> targetReceivedPacketsPerSecond,
+
   /// Target bytes sent per second.
-  final pulumi.Input<int> targetSentBytesPerSecond;
+  required final pulumi.Input<int> targetSentBytesPerSecond,
+
   /// Target packets sent per second.
-  final pulumi.Input<int> targetSentPacketsPerSecond;
-
-  /// Creates a new [NetworkUtilizationResponse].
-  /// [targetReceivedBytesPerSecond] Target bytes received per second.
-  /// [targetReceivedPacketsPerSecond] Target packets received per second.
-  /// [targetSentBytesPerSecond] Target bytes sent per second.
-  /// [targetSentPacketsPerSecond] Target packets sent per second.
-  const NetworkUtilizationResponse({
-    required this.targetReceivedBytesPerSecond,
-    required this.targetReceivedPacketsPerSecond,
-    required this.targetSentBytesPerSecond,
-    required this.targetSentPacketsPerSecond,
-  });
-
+  required final pulumi.Input<int> targetSentPacketsPerSecond,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetReceivedBytesPerSecond': targetReceivedBytesPerSecond,
@@ -34,12 +25,24 @@ class NetworkUtilizationResponse {
     };
   }
 
-  factory NetworkUtilizationResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkUtilizationResponse(
-      targetReceivedBytesPerSecond: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetReceivedBytesPerSecond'])),
-      targetReceivedPacketsPerSecond: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetReceivedPacketsPerSecond'])),
-      targetSentBytesPerSecond: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetSentBytesPerSecond'])),
-      targetSentPacketsPerSecond: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['targetSentPacketsPerSecond'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetReceivedBytesPerSecond: pulumi.decodeInput(
+        map['targetReceivedBytesPerSecond'],
+        pulumi.decodeInt,
+      ),
+      targetReceivedPacketsPerSecond: pulumi.decodeInput(
+        map['targetReceivedPacketsPerSecond'],
+        pulumi.decodeInt,
+      ),
+      targetSentBytesPerSecond: pulumi.decodeInput(
+        map['targetSentBytesPerSecond'],
+        pulumi.decodeInt,
+      ),
+      targetSentPacketsPerSecond: pulumi.decodeInput(
+        map['targetSentPacketsPerSecond'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

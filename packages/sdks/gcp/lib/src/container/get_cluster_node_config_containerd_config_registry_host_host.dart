@@ -1,65 +1,117 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_node_config_containerd_config_registry_host_host_ca.dart';
 import 'get_cluster_node_config_containerd_config_registry_host_host_client.dart';
 import 'get_cluster_node_config_containerd_config_registry_host_host_header.dart';
 
-class GetClusterNodeConfigContainerdConfigRegistryHostHost {
+class const GetClusterNodeConfigContainerdConfigRegistryHostHost({
   /// Represent the capabilities of the registry host, specifying what operations a host is capable of performing.
-  final pulumi.Input<List<String>> capabilities;
+  required final pulumi.Input<List<String>> capabilities,
+
   /// Configures the registry host certificate.
-  final pulumi.Input<List<GetClusterNodeConfigContainerdConfigRegistryHostHostCa>> cas;
+  required final pulumi.Input<
+    List<GetClusterNodeConfigContainerdConfigRegistryHostHostCa>
+  >
+  cas,
+
   /// Configures the registry host client certificate and key.
-  final pulumi.Input<List<GetClusterNodeConfigContainerdConfigRegistryHostHostClient>> clients;
+  required final pulumi.Input<
+    List<GetClusterNodeConfigContainerdConfigRegistryHostHostClient>
+  >
+  clients,
+
   /// Specifies the maximum duration allowed for a connection attempt to complete.
-  final pulumi.Input<String> dialTimeout;
+  required final pulumi.Input<String> dialTimeout,
+
   /// Configures the registry host headers.
-  final pulumi.Input<List<GetClusterNodeConfigContainerdConfigRegistryHostHostHeader>> headers;
+  required final pulumi.Input<
+    List<GetClusterNodeConfigContainerdConfigRegistryHostHostHeader>
+  >
+  headers,
+
   /// Configures the registry host/mirror.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// Indicate the host's API root endpoint is defined in the URL path rather than by the API specification.
-  final pulumi.Input<bool> overridePath;
-
-  /// Creates a new [GetClusterNodeConfigContainerdConfigRegistryHostHost].
-  /// [capabilities] Represent the capabilities of the registry host, specifying what operations a host is capable of performing.
-  /// [cas] Configures the registry host certificate.
-  /// [clients] Configures the registry host client certificate and key.
-  /// [dialTimeout] Specifies the maximum duration allowed for a connection attempt to complete.
-  /// [headers] Configures the registry host headers.
-  /// [host] Configures the registry host/mirror.
-  /// [overridePath] Indicate the host's API root endpoint is defined in the URL path rather than by the API specification.
-  const GetClusterNodeConfigContainerdConfigRegistryHostHost({
-    required this.capabilities,
-    required this.cas,
-    required this.clients,
-    required this.dialTimeout,
-    required this.headers,
-    required this.host,
-    required this.overridePath,
-  });
-
+  required final pulumi.Input<bool> overridePath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilities': capabilities,
-      'cas': pulumi.Input.mapInputValue<List<GetClusterNodeConfigContainerdConfigRegistryHostHostCa>, List<Map<String, dynamic>>>(cas, (value) => pulumi.Input.encodeList<GetClusterNodeConfigContainerdConfigRegistryHostHostCa, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'clients': pulumi.Input.mapInputValue<List<GetClusterNodeConfigContainerdConfigRegistryHostHostClient>, List<Map<String, dynamic>>>(clients, (value) => pulumi.Input.encodeList<GetClusterNodeConfigContainerdConfigRegistryHostHostClient, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'cas':
+          pulumi.Input.mapInputValue<
+            List<GetClusterNodeConfigContainerdConfigRegistryHostHostCa>,
+            List<Map<String, dynamic>>
+          >(
+            cas,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetClusterNodeConfigContainerdConfigRegistryHostHostCa,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'clients':
+          pulumi.Input.mapInputValue<
+            List<GetClusterNodeConfigContainerdConfigRegistryHostHostClient>,
+            List<Map<String, dynamic>>
+          >(
+            clients,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetClusterNodeConfigContainerdConfigRegistryHostHostClient,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'dialTimeout': dialTimeout,
-      'headers': pulumi.Input.mapInputValue<List<GetClusterNodeConfigContainerdConfigRegistryHostHostHeader>, List<Map<String, dynamic>>>(headers, (value) => pulumi.Input.encodeList<GetClusterNodeConfigContainerdConfigRegistryHostHostHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'headers':
+          pulumi.Input.mapInputValue<
+            List<GetClusterNodeConfigContainerdConfigRegistryHostHostHeader>,
+            List<Map<String, dynamic>>
+          >(
+            headers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetClusterNodeConfigContainerdConfigRegistryHostHostHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'host': host,
       'overridePath': overridePath,
     };
   }
 
-  factory GetClusterNodeConfigContainerdConfigRegistryHostHost.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigContainerdConfigRegistryHostHost(
-      capabilities: pulumi.Input.fromValue((map['capabilities'] as List).cast<String>()),
-      cas: pulumi.Input.fromValue(pulumi.Input.decodeList<GetClusterNodeConfigContainerdConfigRegistryHostHostCa>(map['cas']!, (value) => GetClusterNodeConfigContainerdConfigRegistryHostHostCa.fromMap((value as Map).cast<String, dynamic>()))),
-      clients: pulumi.Input.fromValue(pulumi.Input.decodeList<GetClusterNodeConfigContainerdConfigRegistryHostHostClient>(map['clients']!, (value) => GetClusterNodeConfigContainerdConfigRegistryHostHostClient.fromMap((value as Map).cast<String, dynamic>()))),
-      dialTimeout: pulumi.Input.fromValue(map['dialTimeout'] as String),
-      headers: pulumi.Input.fromValue(pulumi.Input.decodeList<GetClusterNodeConfigContainerdConfigRegistryHostHostHeader>(map['headers']!, (value) => GetClusterNodeConfigContainerdConfigRegistryHostHostHeader.fromMap((value as Map).cast<String, dynamic>()))),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      overridePath: pulumi.Input.fromValue(map['overridePath'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilities: pulumi.decodeInput(
+        map['capabilities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      cas: pulumi.decodeInput(
+        map['cas'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetClusterNodeConfigContainerdConfigRegistryHostHostCa.fromMap,
+        ),
+      ),
+      clients: pulumi.decodeInput(
+        map['clients'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetClusterNodeConfigContainerdConfigRegistryHostHostClient.fromMap,
+        ),
+      ),
+      dialTimeout: pulumi.decodeInput(map['dialTimeout'], pulumi.decodeString),
+      headers: pulumi.decodeInput(
+        map['headers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetClusterNodeConfigContainerdConfigRegistryHostHostHeader.fromMap,
+        ),
+      ),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      overridePath: pulumi.decodeInput(map['overridePath'], pulumi.decodeBool),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AccessBridgeEndpoint describes a single advertised service endpoint.
-class AccessBridgeEndpointResponse {
+class const AccessBridgeEndpointResponse({
   /// The fully qualified domain name used to describe the certificate name for the endpoint.
-  final pulumi.Input<String> fqdn;
+  required final pulumi.Input<String> fqdn,
+
   /// The IPv4 address associated with the endpoint.
-  final pulumi.Input<String> ipv4Address;
+  required final pulumi.Input<String> ipv4Address,
+
   /// The IPv6 address associated with the endpoint.
-  final pulumi.Input<String> ipv6Address;
+  required final pulumi.Input<String> ipv6Address,
+
   /// The name that identifies the type of endpoint (for example VIP or host).
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AccessBridgeEndpointResponse].
-  /// [fqdn] The fully qualified domain name used to describe the certificate name for the endpoint.
-  /// [ipv4Address] The IPv4 address associated with the endpoint.
-  /// [ipv6Address] The IPv6 address associated with the endpoint.
-  /// [name] The name that identifies the type of endpoint (for example VIP or host).
-  const AccessBridgeEndpointResponse({
-    required this.fqdn,
-    required this.ipv4Address,
-    required this.ipv6Address,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fqdn': fqdn,
@@ -34,12 +25,12 @@ class AccessBridgeEndpointResponse {
     };
   }
 
-  factory AccessBridgeEndpointResponse.fromMap(Map<String, dynamic> map) {
-    return AccessBridgeEndpointResponse(
-      fqdn: pulumi.Input.fromValue(map['fqdn'] as String),
-      ipv4Address: pulumi.Input.fromValue(map['ipv4Address'] as String),
-      ipv6Address: pulumi.Input.fromValue(map['ipv6Address'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fqdn: pulumi.decodeInput(map['fqdn'], pulumi.decodeString),
+      ipv4Address: pulumi.decodeInput(map['ipv4Address'], pulumi.decodeString),
+      ipv6Address: pulumi.decodeInput(map['ipv6Address'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

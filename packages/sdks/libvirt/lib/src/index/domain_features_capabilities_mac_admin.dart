@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesCapabilitiesMacAdmin {
+class const DomainFeaturesCapabilitiesMacAdmin({
   /// Sets the state of the capability to wake from an alarm.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DomainFeaturesCapabilitiesMacAdmin].
-  /// [state] Sets the state of the capability to wake from an alarm.
-  const DomainFeaturesCapabilitiesMacAdmin({
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory DomainFeaturesCapabilitiesMacAdmin.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesCapabilitiesMacAdmin(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

@@ -1,67 +1,134 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_default_user_settings_jupyter_lab_app_settings_app_lifecycle_management.dart';
 import 'domain_default_user_settings_jupyter_lab_app_settings_code_repository.dart';
 import 'domain_default_user_settings_jupyter_lab_app_settings_custom_image.dart';
 import 'domain_default_user_settings_jupyter_lab_app_settings_default_resource_spec.dart';
 import 'domain_default_user_settings_jupyter_lab_app_settings_emr_settings.dart';
 
-class DomainDefaultUserSettingsJupyterLabAppSettings {
+class const DomainDefaultUserSettingsJupyterLabAppSettings({
   /// Indicates whether idle shutdown is activated for JupyterLab applications. see `appLifecycleManagement` Block below.
-  final pulumi.Input<DomainDefaultUserSettingsJupyterLabAppSettingsAppLifecycleManagement?>? appLifecycleManagement;
+  final pulumi.Input<
+    DomainDefaultUserSettingsJupyterLabAppSettingsAppLifecycleManagement?
+  >?
+  appLifecycleManagement,
+
   /// The lifecycle configuration that runs before the default lifecycle configuration. It can override changes made in the default lifecycle configuration.
-  final pulumi.Input<String?>? builtInLifecycleConfigArn;
+  final pulumi.Input<String?>? builtInLifecycleConfigArn,
+
   /// A list of Git repositories that SageMaker AI automatically displays to users for cloning in the JupyterServer application. see `codeRepository` Block below.
-  final pulumi.Input<List<DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository>?>? codeRepositories;
+  final pulumi.Input<
+    List<DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository>?
+  >?
+  codeRepositories,
+
   /// A list of custom SageMaker AI images that are configured to run as a JupyterLab app. see `customImage` Block below.
-  final pulumi.Input<List<DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage>?>? customImages;
+  final pulumi.Input<
+    List<DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage>?
+  >?
+  customImages,
+
   /// Default instance type and the ARN of the SageMaker AI image created on the instance. see `defaultResourceSpec` Block below.
-  final pulumi.Input<DomainDefaultUserSettingsJupyterLabAppSettingsDefaultResourceSpec?>? defaultResourceSpec;
+  final pulumi.Input<
+    DomainDefaultUserSettingsJupyterLabAppSettingsDefaultResourceSpec?
+  >?
+  defaultResourceSpec,
+
   /// The configuration parameters that specify the IAM roles assumed by the execution role of SageMaker AI (assumable roles) and the cluster instances or job execution environments (execution roles or runtime roles) to manage and access resources required for running Amazon EMR clusters or Amazon EMR Serverless applications. see `emrSettings` Block below.
-  final pulumi.Input<DomainDefaultUserSettingsJupyterLabAppSettingsEmrSettings?>? emrSettings;
+  final pulumi.Input<
+    DomainDefaultUserSettingsJupyterLabAppSettingsEmrSettings?
+  >?
+  emrSettings,
+
   /// ARN of the Lifecycle Configurations.
-  final pulumi.Input<List<String>?>? lifecycleConfigArns;
-
-  /// Creates a new [DomainDefaultUserSettingsJupyterLabAppSettings].
-  /// [appLifecycleManagement] Indicates whether idle shutdown is activated for JupyterLab applications. see `appLifecycleManagement` Block below.
-  /// [builtInLifecycleConfigArn] The lifecycle configuration that runs before the default lifecycle configuration. It can override changes made in the default lifecycle configuration.
-  /// [codeRepositories] A list of Git repositories that SageMaker AI automatically displays to users for cloning in the JupyterServer application. see `codeRepository` Block below.
-  /// [customImages] A list of custom SageMaker AI images that are configured to run as a JupyterLab app. see `customImage` Block below.
-  /// [defaultResourceSpec] Default instance type and the ARN of the SageMaker AI image created on the instance. see `defaultResourceSpec` Block below.
-  /// [emrSettings] The configuration parameters that specify the IAM roles assumed by the execution role of SageMaker AI (assumable roles) and the cluster instances or job execution environments (execution roles or runtime roles) to manage and access resources required for running Amazon EMR clusters or Amazon EMR Serverless applications. see `emrSettings` Block below.
-  /// [lifecycleConfigArns] ARN of the Lifecycle Configurations.
-  const DomainDefaultUserSettingsJupyterLabAppSettings({
-    this.appLifecycleManagement,
-    this.builtInLifecycleConfigArn,
-    this.codeRepositories,
-    this.customImages,
-    this.defaultResourceSpec,
-    this.emrSettings,
-    this.lifecycleConfigArns,
-  });
-
+  final pulumi.Input<List<String>?>? lifecycleConfigArns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'appLifecycleManagement': ?pulumi.Input.mapOptionalInputValue<DomainDefaultUserSettingsJupyterLabAppSettingsAppLifecycleManagement, Map<String, dynamic>>(appLifecycleManagement, (value) => value.toMap()),
+      'appLifecycleManagement':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainDefaultUserSettingsJupyterLabAppSettingsAppLifecycleManagement,
+            Map<String, dynamic>
+          >(appLifecycleManagement, (value) => value.toMap()),
       'builtInLifecycleConfigArn': ?builtInLifecycleConfigArn,
-      'codeRepositories': ?pulumi.Input.mapOptionalInputValue<List<DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository>, List<Map<String, dynamic>>>(codeRepositories, (value) => pulumi.Input.encodeList<DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'customImages': ?pulumi.Input.mapOptionalInputValue<List<DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage>, List<Map<String, dynamic>>>(customImages, (value) => pulumi.Input.encodeList<DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'defaultResourceSpec': ?pulumi.Input.mapOptionalInputValue<DomainDefaultUserSettingsJupyterLabAppSettingsDefaultResourceSpec, Map<String, dynamic>>(defaultResourceSpec, (value) => value.toMap()),
-      'emrSettings': ?pulumi.Input.mapOptionalInputValue<DomainDefaultUserSettingsJupyterLabAppSettingsEmrSettings, Map<String, dynamic>>(emrSettings, (value) => value.toMap()),
+      'codeRepositories':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository>,
+            List<Map<String, dynamic>>
+          >(
+            codeRepositories,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'customImages':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage>,
+            List<Map<String, dynamic>>
+          >(
+            customImages,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'defaultResourceSpec':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainDefaultUserSettingsJupyterLabAppSettingsDefaultResourceSpec,
+            Map<String, dynamic>
+          >(defaultResourceSpec, (value) => value.toMap()),
+      'emrSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainDefaultUserSettingsJupyterLabAppSettingsEmrSettings,
+            Map<String, dynamic>
+          >(emrSettings, (value) => value.toMap()),
       'lifecycleConfigArns': ?lifecycleConfigArns,
     };
   }
 
-  factory DomainDefaultUserSettingsJupyterLabAppSettings.fromMap(Map<String, dynamic> map) {
-    return DomainDefaultUserSettingsJupyterLabAppSettings(
-      appLifecycleManagement: (() { final guardedValue = map['appLifecycleManagement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainDefaultUserSettingsJupyterLabAppSettingsAppLifecycleManagement.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      builtInLifecycleConfigArn: (() { final guardedValue = map['builtInLifecycleConfigArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      codeRepositories: (() { final guardedValue = map['codeRepositories']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository>(guardedValue, (value) => DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      customImages: (() { final guardedValue = map['customImages']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage>(guardedValue, (value) => DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      defaultResourceSpec: (() { final guardedValue = map['defaultResourceSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainDefaultUserSettingsJupyterLabAppSettingsDefaultResourceSpec.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      emrSettings: (() { final guardedValue = map['emrSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainDefaultUserSettingsJupyterLabAppSettingsEmrSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      lifecycleConfigArns: (() { final guardedValue = map['lifecycleConfigArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appLifecycleManagement: pulumi.decodeOptionalObjectInput(
+        map['appLifecycleManagement'],
+        DomainDefaultUserSettingsJupyterLabAppSettingsAppLifecycleManagement
+            .fromMap,
+      ),
+      builtInLifecycleConfigArn: pulumi.decodeOptionalInput(
+        map['builtInLifecycleConfigArn'],
+        pulumi.decodeString,
+      ),
+      codeRepositories: pulumi.decodeOptionalInput(
+        map['codeRepositories'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DomainDefaultUserSettingsJupyterLabAppSettingsCodeRepository.fromMap,
+        ),
+      ),
+      customImages: pulumi.decodeOptionalInput(
+        map['customImages'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DomainDefaultUserSettingsJupyterLabAppSettingsCustomImage.fromMap,
+        ),
+      ),
+      defaultResourceSpec: pulumi.decodeOptionalObjectInput(
+        map['defaultResourceSpec'],
+        DomainDefaultUserSettingsJupyterLabAppSettingsDefaultResourceSpec
+            .fromMap,
+      ),
+      emrSettings: pulumi.decodeOptionalObjectInput(
+        map['emrSettings'],
+        DomainDefaultUserSettingsJupyterLabAppSettingsEmrSettings.fromMap,
+      ),
+      lifecycleConfigArns: pulumi.decodeOptionalInput(
+        map['lifecycleConfigArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

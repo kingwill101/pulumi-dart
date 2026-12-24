@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDlpPredefinedEntry.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_dlp_predefined_entry_get_zero_trust_dlp_predefined_entry_args_doc}
-class GetZeroTrustDlpPredefinedEntryArgs {
-  final pulumi.Input<String?>? accountId;
-  final pulumi.Input<String> entryId;
-
-  /// Creates a new [GetZeroTrustDlpPredefinedEntryArgs].
-  /// [accountId] Optional.
-  /// [entryId] Required.
-  const GetZeroTrustDlpPredefinedEntryArgs({
-    this.accountId,
-    required this.entryId,
-  });
-
+class const GetZeroTrustDlpPredefinedEntryArgs({
+  final pulumi.Input<String?>? accountId,
+  required final pulumi.Input<String> entryId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'entryId': entryId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'entryId': entryId};
   }
 
-  factory GetZeroTrustDlpPredefinedEntryArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpPredefinedEntryArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entryId: pulumi.Input.fromValue(map['entryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      entryId: pulumi.decodeInput(map['entryId'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PersonalToken.
 /// {@endtemplate}
 /// {@macro pulumi_api_tokens_personal_token_args_doc}
-class PersonalTokenArgs {
+class const PersonalTokenArgs({
   /// The description
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The expiration time
-  final pulumi.Input<int> expires;
+  required final pulumi.Input<int> expires,
+
   /// Tracks the context that triggered token creation (e.g., redirect URL or referral source)
-  final pulumi.Input<String?>? reason;
-
-  /// Creates a new [PersonalTokenArgs].
-  /// [description] The description
-  /// [expires] The expiration time
-  /// [reason] Tracks the context that triggered token creation (e.g., redirect URL or referral source)
-  const PersonalTokenArgs({
-    required this.description,
-    required this.expires,
-    this.reason,
-  });
-
+  final pulumi.Input<String?>? reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -32,11 +24,11 @@ class PersonalTokenArgs {
     };
   }
 
-  factory PersonalTokenArgs.fromMap(Map<String, dynamic> map) {
-    return PersonalTokenArgs(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      expires: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['expires'])),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      expires: pulumi.decodeInput(map['expires'], pulumi.decodeInt),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
     );
   }
 }

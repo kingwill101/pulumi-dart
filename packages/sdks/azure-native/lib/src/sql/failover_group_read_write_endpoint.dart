@@ -3,31 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Read-write endpoint of the failover group instance.
-class FailoverGroupReadWriteEndpoint {
+class const FailoverGroupReadWriteEndpoint({
   /// Failover policy of the read-write endpoint for the failover group. If failoverPolicy is Automatic then failoverWithDataLossGracePeriodMinutes is required.
-  final pulumi.Input<dynamic> failoverPolicy;
+  required final pulumi.Input<dynamic> failoverPolicy,
+
   /// Grace period before failover with data loss is attempted for the read-write endpoint. If failoverPolicy is Automatic then failoverWithDataLossGracePeriodMinutes is required.
-  final pulumi.Input<int?>? failoverWithDataLossGracePeriodMinutes;
-
-  /// Creates a new [FailoverGroupReadWriteEndpoint].
-  /// [failoverPolicy] Failover policy of the read-write endpoint for the failover group. If failoverPolicy is Automatic then failoverWithDataLossGracePeriodMinutes is required.
-  /// [failoverWithDataLossGracePeriodMinutes] Grace period before failover with data loss is attempted for the read-write endpoint. If failoverPolicy is Automatic then failoverWithDataLossGracePeriodMinutes is required.
-  const FailoverGroupReadWriteEndpoint({
-    required this.failoverPolicy,
-    this.failoverWithDataLossGracePeriodMinutes,
-  });
-
+  final pulumi.Input<int?>? failoverWithDataLossGracePeriodMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failoverPolicy': failoverPolicy,
-      'failoverWithDataLossGracePeriodMinutes': ?failoverWithDataLossGracePeriodMinutes,
+      'failoverWithDataLossGracePeriodMinutes':
+          ?failoverWithDataLossGracePeriodMinutes,
     };
   }
 
-  factory FailoverGroupReadWriteEndpoint.fromMap(Map<String, dynamic> map) {
-    return FailoverGroupReadWriteEndpoint(
-      failoverPolicy: pulumi.Input.fromValue(map['failoverPolicy']),
-      failoverWithDataLossGracePeriodMinutes: (() { final guardedValue = map['failoverWithDataLossGracePeriodMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failoverPolicy: pulumi.decodeInput(
+        map['failoverPolicy'],
+        (value) => value,
+      ),
+      failoverWithDataLossGracePeriodMinutes: pulumi.decodeOptionalInput(
+        map['failoverWithDataLossGracePeriodMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

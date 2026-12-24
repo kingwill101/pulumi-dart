@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hub_content_args.dart';
 import 'get_hub_content_result.dart';
 import 'get_prebuilt_ecr_image_args.dart';
@@ -294,11 +295,13 @@ pulumi.Output<GetHubContentResult> getHubContentOutput(
   GetHubContentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sagemaker/getHubContent:getHubContent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHubContentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sagemaker/getHubContent:getHubContent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHubContentResult.fromMap);
 }
 
 /// Get information about prebuilt Amazon SageMaker AI  Docker images.
@@ -434,9 +437,11 @@ pulumi.Output<GetPrebuiltEcrImageResult> getPrebuiltEcrImageOutput(
   GetPrebuiltEcrImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:sagemaker/getPrebuiltEcrImage:getPrebuiltEcrImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrebuiltEcrImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:sagemaker/getPrebuiltEcrImage:getPrebuiltEcrImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrebuiltEcrImageResult.fromMap);
 }

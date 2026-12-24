@@ -1,49 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSandboxCustomImage.
-class GetSandboxCustomImageResult {
+class const GetSandboxCustomImageResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The base image name on which the custom image is built on top of. It can be one of the LanguageExtensionImageName (e.g.: 'Python3_10_8', 'Python3_10_8_DL') or the name of an existing custom image. Either this property or languageVersion should be specified.
-  final String? baseImageName;
+  final String? baseImageName,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The language name, for example Python.
-  final String? language;
+  final String? language,
+
   /// The version of the language. Either this property or baseImageName should be specified.
-  final String? languageVersion;
+  final String? languageVersion,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The provisioned state of the resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The requirements file content.
-  final String? requirementsFileContent;
+  final String? requirementsFileContent,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetSandboxCustomImageResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [baseImageName] The base image name on which the custom image is built on top of. It can be one of the LanguageExtensionImageName (e.g.: 'Python3_10_8', 'Python3_10_8_DL') or the name of an existing custom image. Either this property or languageVersion should be specified.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [language] The language name, for example Python.
-  /// [languageVersion] The version of the language. Either this property or baseImageName should be specified.
-  /// [name] The name of the resource
-  /// [provisioningState] The provisioned state of the resource.
-  /// [requirementsFileContent] The requirements file content.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetSandboxCustomImageResult({
-    this.azureApiVersion,
-    this.baseImageName,
-    this.id,
-    this.language,
-    this.languageVersion,
-    this.name,
-    this.provisioningState,
-    this.requirementsFileContent,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -58,17 +45,32 @@ class GetSandboxCustomImageResult {
     };
   }
 
-  factory GetSandboxCustomImageResult.fromMap(Map<String, dynamic> map) {
-    return GetSandboxCustomImageResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      baseImageName: (() { final guardedValue = map['baseImageName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      language: (() { final guardedValue = map['language']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      languageVersion: (() { final guardedValue = map['languageVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requirementsFileContent: (() { final guardedValue = map['requirementsFileContent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      baseImageName: pulumi.decodeOptional(
+        map['baseImageName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      language: pulumi.decodeOptional(map['language'], pulumi.decodeString),
+      languageVersion: pulumi.decodeOptional(
+        map['languageVersion'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      requirementsFileContent: pulumi.decodeOptional(
+        map['requirementsFileContent'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

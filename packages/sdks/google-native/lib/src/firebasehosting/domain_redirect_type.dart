@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The redirect status code.
-enum DomainRedirectType implements pulumi.PulumiEnum<String> {
+enum DomainRedirectType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   redirectTypeUnspecified("REDIRECT_TYPE_UNSPECIFIED"),
   movedPermanently("MOVED_PERMANENTLY");
 
-  const DomainRedirectType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DomainRedirectType fromValue(String value) {
-    for (final item in DomainRedirectType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DomainRedirectType value: $value');
-  }
+  static DomainRedirectType fromValue(String value) => switch (value) {
+    "REDIRECT_TYPE_UNSPECIFIED" => .redirectTypeUnspecified,
+    "MOVED_PERMANENTLY" => .movedPermanently,
+    _ => throw ArgumentError('Unknown DomainRedirectType value: $value'),
+  };
 }

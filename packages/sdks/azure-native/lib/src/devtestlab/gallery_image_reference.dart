@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The reference information for an Azure Marketplace image.
-class GalleryImageReference {
+class const GalleryImageReference({
   /// The offer of the gallery image.
-  final pulumi.Input<String?>? offer;
+  final pulumi.Input<String?>? offer,
+
   /// The OS type of the gallery image.
-  final pulumi.Input<String?>? osType;
+  final pulumi.Input<String?>? osType,
+
   /// The publisher of the gallery image.
-  final pulumi.Input<String?>? publisher;
+  final pulumi.Input<String?>? publisher,
+
   /// The SKU of the gallery image.
-  final pulumi.Input<String?>? sku;
+  final pulumi.Input<String?>? sku,
+
   /// The version of the gallery image.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [GalleryImageReference].
-  /// [offer] The offer of the gallery image.
-  /// [osType] The OS type of the gallery image.
-  /// [publisher] The publisher of the gallery image.
-  /// [sku] The SKU of the gallery image.
-  /// [version] The version of the gallery image.
-  const GalleryImageReference({
-    this.offer,
-    this.osType,
-    this.publisher,
-    this.sku,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'offer': ?offer,
@@ -39,13 +29,16 @@ class GalleryImageReference {
     };
   }
 
-  factory GalleryImageReference.fromMap(Map<String, dynamic> map) {
-    return GalleryImageReference(
-      offer: (() { final guardedValue = map['offer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      offer: pulumi.decodeOptionalInput(map['offer'], pulumi.decodeString),
+      osType: pulumi.decodeOptionalInput(map['osType'], pulumi.decodeString),
+      publisher: pulumi.decodeOptionalInput(
+        map['publisher'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptionalInput(map['sku'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_azure_bare_metal_instance_args.dart';
 import 'get_azure_bare_metal_instance_result.dart';
 import 'get_azure_bare_metal_storage_instance_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAzureBareMetalInstanceResult> getAzureBareMetalInstanceOutput(
   GetAzureBareMetalInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:baremetalinfrastructure:getAzureBareMetalInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureBareMetalInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:baremetalinfrastructure:getAzureBareMetalInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureBareMetalInstanceResult.fromMap);
 }
 
 /// Gets an Azure Bare Metal Storage instance for the specified subscription, resource group, and instance name.
@@ -53,13 +56,16 @@ Future<GetAzureBareMetalStorageInstanceResult> getAzureBareMetalStorageInstance(
   return GetAzureBareMetalStorageInstanceResult.fromMap(result);
 }
 
-pulumi.Output<GetAzureBareMetalStorageInstanceResult> getAzureBareMetalStorageInstanceOutput(
+pulumi.Output<GetAzureBareMetalStorageInstanceResult>
+getAzureBareMetalStorageInstanceOutput(
   GetAzureBareMetalStorageInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:baremetalinfrastructure:getAzureBareMetalStorageInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureBareMetalStorageInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:baremetalinfrastructure:getAzureBareMetalStorageInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureBareMetalStorageInstanceResult.fromMap);
 }

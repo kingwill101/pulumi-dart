@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServerAddressByClientCIDR helps the client to determine the server address that they should use, depending on the clientCIDR that they match.
-class ServerAddressByClientCIDRPatch {
+class const ServerAddressByClientCIDRPatch({
   /// The CIDR with which clients can match their IP to figure out the server address that they should use.
-  final pulumi.Input<String?>? clientCIDR;
+  final pulumi.Input<String?>? clientCIDR,
+
   /// Address of this server, suitable for a client that matches the above CIDR. This can be a hostname, hostname:port, IP or IP:port.
-  final pulumi.Input<String?>? serverAddress;
-
-  /// Creates a new [ServerAddressByClientCIDRPatch].
-  /// [clientCIDR] The CIDR with which clients can match their IP to figure out the server address that they should use.
-  /// [serverAddress] Address of this server, suitable for a client that matches the above CIDR. This can be a hostname, hostname:port, IP or IP:port.
-  const ServerAddressByClientCIDRPatch({
-    this.clientCIDR,
-    this.serverAddress,
-  });
-
+  final pulumi.Input<String?>? serverAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientCIDR': ?clientCIDR,
@@ -24,10 +17,16 @@ class ServerAddressByClientCIDRPatch {
     };
   }
 
-  factory ServerAddressByClientCIDRPatch.fromMap(Map<String, dynamic> map) {
-    return ServerAddressByClientCIDRPatch(
-      clientCIDR: (() { final guardedValue = map['clientCIDR']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverAddress: (() { final guardedValue = map['serverAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientCIDR: pulumi.decodeOptionalInput(
+        map['clientCIDR'],
+        pulumi.decodeString,
+      ),
+      serverAddress: pulumi.decodeOptionalInput(
+        map['serverAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

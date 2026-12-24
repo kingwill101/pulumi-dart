@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_namespace_iam_policy_args.dart';
 import 'get_namespace_iam_policy_result.dart';
 import 'get_service_iam_policy_args.dart';
@@ -127,11 +128,13 @@ pulumi.Output<GetNamespaceIamPolicyResult> getNamespaceIamPolicyOutput(
   GetNamespaceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:servicedirectory/getNamespaceIamPolicy:getNamespaceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:servicedirectory/getNamespaceIamPolicy:getNamespaceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for service
@@ -257,9 +260,11 @@ pulumi.Output<GetServiceIamPolicyResult> getServiceIamPolicyOutput(
   GetServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:servicedirectory/getServiceIamPolicy:getServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:servicedirectory/getServiceIamPolicy:getServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceIamPolicyResult.fromMap);
 }

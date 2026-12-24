@@ -3,34 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering StandardsControlAssociation resources.
-class StandardsControlAssociationState {
+class const StandardsControlAssociationState({
   /// The desired enablement status of the control in the standard. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? associationStatus;
+  final pulumi.Input<String?>? associationStatus,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The unique identifier for the security control whose enablement status you want to update.
-  final pulumi.Input<String?>? securityControlId;
+  final pulumi.Input<String?>? securityControlId,
+
   /// ARN of the standard in which you want to update the control's enablement status.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? standardsArn;
+  final pulumi.Input<String?>? standardsArn,
+
   /// The reason for updating the control's enablement status in the standard. Required when `associationStatus` is `DISABLED`.
-  final pulumi.Input<String?>? updatedReason;
-
-  /// Creates a new [StandardsControlAssociationState].
-  /// [associationStatus] The desired enablement status of the control in the standard. Valid values: `ENABLED`, `DISABLED`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityControlId] The unique identifier for the security control whose enablement status you want to update.
-  /// [standardsArn] ARN of the standard in which you want to update the control's enablement status.
-  /// [updatedReason] The reason for updating the control's enablement status in the standard. Required when `associationStatus` is `DISABLED`.
-  const StandardsControlAssociationState({
-    this.associationStatus,
-    this.region,
-    this.securityControlId,
-    this.standardsArn,
-    this.updatedReason,
-  });
-
+  final pulumi.Input<String?>? updatedReason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associationStatus': ?associationStatus,
@@ -41,13 +31,25 @@ class StandardsControlAssociationState {
     };
   }
 
-  factory StandardsControlAssociationState.fromMap(Map<String, dynamic> map) {
-    return StandardsControlAssociationState(
-      associationStatus: (() { final guardedValue = map['associationStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityControlId: (() { final guardedValue = map['securityControlId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      standardsArn: (() { final guardedValue = map['standardsArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedReason: (() { final guardedValue = map['updatedReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associationStatus: pulumi.decodeOptionalInput(
+        map['associationStatus'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityControlId: pulumi.decodeOptionalInput(
+        map['securityControlId'],
+        pulumi.decodeString,
+      ),
+      standardsArn: pulumi.decodeOptionalInput(
+        map['standardsArn'],
+        pulumi.decodeString,
+      ),
+      updatedReason: pulumi.decodeOptionalInput(
+        map['updatedReason'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

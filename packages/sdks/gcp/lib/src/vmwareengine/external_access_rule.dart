@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'external_access_rule_args.dart';
 import 'external_access_rule_destination_ip_range.dart';
 import 'external_access_rule_source_ip_range.dart';
@@ -856,10 +857,12 @@ class ExternalAccessRule extends pulumi.CustomResource {
   /// The action that the external access rule performs.
   /// Possible values are: `ALLOW`, `DENY`.
   late final pulumi.Output<String> action;
+
   /// Creation time of this resource.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and
   /// up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -867,34 +870,48 @@ class ExternalAccessRule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// User-provided description for the external access rule.
   late final pulumi.Output<String?> description;
+
   /// If destination ranges are specified, the external access rule applies only to
   /// traffic that has a destination IP address in these ranges.
   /// Structure is documented below.
-  late final pulumi.Output<List<ExternalAccessRuleDestinationIpRange>> destinationIpRanges;
+  late final pulumi.Output<List<ExternalAccessRuleDestinationIpRange>>
+  destinationIpRanges;
+
   /// A list of destination ports to which the external access rule applies.
   late final pulumi.Output<List<String>> destinationPorts;
+
   /// The IP protocol to which the external access rule applies.
   late final pulumi.Output<String> ipProtocol;
+
   /// The ID of the external access rule.
   late final pulumi.Output<String> name;
+
   /// The resource name of the network policy.
   /// Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names.
   /// For example: projects/my-project/locations/us-west1-a/networkPolicies/my-policy
   late final pulumi.Output<String> parent;
+
   /// External access rule priority, which determines the external access rule to use when multiple rules apply.
   late final pulumi.Output<int> priority;
+
   /// If source ranges are specified, the external access rule applies only to
   /// traffic that has a source IP address in these ranges.
   /// Structure is documented below.
-  late final pulumi.Output<List<ExternalAccessRuleSourceIpRange>> sourceIpRanges;
+  late final pulumi.Output<List<ExternalAccessRuleSourceIpRange>>
+  sourceIpRanges;
+
   /// A list of source ports to which the external access rule applies.
   late final pulumi.Output<List<String>> sourcePorts;
+
   /// State of the Cluster.
   late final pulumi.Output<String> state;
+
   /// System-generated unique identifier for the resource.
   late final pulumi.Output<String> uid;
+
   /// Last updated time of this resource.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine
   /// fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
@@ -909,23 +926,54 @@ class ExternalAccessRule extends pulumi.CustomResource {
     ExternalAccessRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vmwareengine/externalAccessRule:ExternalAccessRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:vmwareengine/externalAccessRule:ExternalAccessRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     action = registerOutput<String>('action');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destinationIpRanges = registerOutput<List<ExternalAccessRuleDestinationIpRange>>('destinationIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalAccessRuleDestinationIpRange>(guardedValue, (value) => ExternalAccessRuleDestinationIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    destinationPorts = registerOutput<List<String>>('destinationPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinationIpRanges =
+        registerOutput<List<ExternalAccessRuleDestinationIpRange>>(
+          'destinationIpRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExternalAccessRuleDestinationIpRange.fromMap,
+            ),
+          ),
+        );
+    destinationPorts = registerOutput<List<String>>(
+      'destinationPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipProtocol = registerOutput<String>('ipProtocol');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     priority = registerOutput<int>('priority');
-    sourceIpRanges = registerOutput<List<ExternalAccessRuleSourceIpRange>>('sourceIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalAccessRuleSourceIpRange>(guardedValue, (value) => ExternalAccessRuleSourceIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    sourcePorts = registerOutput<List<String>>('sourcePorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceIpRanges = registerOutput<List<ExternalAccessRuleSourceIpRange>>(
+      'sourceIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExternalAccessRuleSourceIpRange.fromMap,
+        ),
+      ),
+    );
+    sourcePorts = registerOutput<List<String>>(
+      'sourcePorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -950,23 +998,54 @@ class ExternalAccessRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vmwareengine/externalAccessRule:ExternalAccessRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vmwareengine/externalAccessRule:ExternalAccessRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destinationIpRanges = registerOutput<List<ExternalAccessRuleDestinationIpRange>>('destinationIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalAccessRuleDestinationIpRange>(guardedValue, (value) => ExternalAccessRuleDestinationIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    destinationPorts = registerOutput<List<String>>('destinationPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinationIpRanges =
+        registerOutput<List<ExternalAccessRuleDestinationIpRange>>(
+          'destinationIpRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExternalAccessRuleDestinationIpRange.fromMap,
+            ),
+          ),
+        );
+    destinationPorts = registerOutput<List<String>>(
+      'destinationPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipProtocol = registerOutput<String>('ipProtocol');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     priority = registerOutput<int>('priority');
-    sourceIpRanges = registerOutput<List<ExternalAccessRuleSourceIpRange>>('sourceIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalAccessRuleSourceIpRange>(guardedValue, (value) => ExternalAccessRuleSourceIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    sourcePorts = registerOutput<List<String>>('sourcePorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceIpRanges = registerOutput<List<ExternalAccessRuleSourceIpRange>>(
+      'sourceIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExternalAccessRuleSourceIpRange.fromMap,
+        ),
+      ),
+    );
+    sourcePorts = registerOutput<List<String>>(
+      'sourcePorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -985,14 +1064,45 @@ class ExternalAccessRule extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    destinationIpRanges = registerOutput<List<ExternalAccessRuleDestinationIpRange>>('destinationIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalAccessRuleDestinationIpRange>(guardedValue, (value) => ExternalAccessRuleDestinationIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    destinationPorts = registerOutput<List<String>>('destinationPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinationIpRanges =
+        registerOutput<List<ExternalAccessRuleDestinationIpRange>>(
+          'destinationIpRanges',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExternalAccessRuleDestinationIpRange.fromMap,
+            ),
+          ),
+        );
+    destinationPorts = registerOutput<List<String>>(
+      'destinationPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ipProtocol = registerOutput<String>('ipProtocol');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     priority = registerOutput<int>('priority');
-    sourceIpRanges = registerOutput<List<ExternalAccessRuleSourceIpRange>>('sourceIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExternalAccessRuleSourceIpRange>(guardedValue, (value) => ExternalAccessRuleSourceIpRange.fromMap((value as Map).cast<String, dynamic>())); });
-    sourcePorts = registerOutput<List<String>>('sourcePorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceIpRanges = registerOutput<List<ExternalAccessRuleSourceIpRange>>(
+      'sourceIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExternalAccessRuleSourceIpRange.fromMap,
+        ),
+      ),
+    );
+    sourcePorts = registerOutput<List<String>>(
+      'sourcePorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

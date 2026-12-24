@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDbServerDbServerPatchingDetail {
+class const GetDbServerDbServerPatchingDetail({
   /// Estimated time, in minutes, that it takes to patch the database server.
-  final pulumi.Input<int> estimatedPatchDuration;
+  required final pulumi.Input<int> estimatedPatchDuration,
+
   /// Status of the patching operation.
-  final pulumi.Input<String> patchingStatus;
+  required final pulumi.Input<String> patchingStatus,
+
   /// Date and time when the patching operation ended.
-  final pulumi.Input<String> timePatchingEnded;
+  required final pulumi.Input<String> timePatchingEnded,
+
   /// Date and time when the patching operation started.
-  final pulumi.Input<String> timePatchingStarted;
-
-  /// Creates a new [GetDbServerDbServerPatchingDetail].
-  /// [estimatedPatchDuration] Estimated time, in minutes, that it takes to patch the database server.
-  /// [patchingStatus] Status of the patching operation.
-  /// [timePatchingEnded] Date and time when the patching operation ended.
-  /// [timePatchingStarted] Date and time when the patching operation started.
-  const GetDbServerDbServerPatchingDetail({
-    required this.estimatedPatchDuration,
-    required this.patchingStatus,
-    required this.timePatchingEnded,
-    required this.timePatchingStarted,
-  });
-
+  required final pulumi.Input<String> timePatchingStarted,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'estimatedPatchDuration': estimatedPatchDuration,
@@ -33,12 +24,24 @@ class GetDbServerDbServerPatchingDetail {
     };
   }
 
-  factory GetDbServerDbServerPatchingDetail.fromMap(Map<String, dynamic> map) {
-    return GetDbServerDbServerPatchingDetail(
-      estimatedPatchDuration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['estimatedPatchDuration'])),
-      patchingStatus: pulumi.Input.fromValue(map['patchingStatus'] as String),
-      timePatchingEnded: pulumi.Input.fromValue(map['timePatchingEnded'] as String),
-      timePatchingStarted: pulumi.Input.fromValue(map['timePatchingStarted'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      estimatedPatchDuration: pulumi.decodeInput(
+        map['estimatedPatchDuration'],
+        pulumi.decodeInt,
+      ),
+      patchingStatus: pulumi.decodeInput(
+        map['patchingStatus'],
+        pulumi.decodeString,
+      ),
+      timePatchingEnded: pulumi.decodeInput(
+        map['timePatchingEnded'],
+        pulumi.decodeString,
+      ),
+      timePatchingStarted: pulumi.decodeInput(
+        map['timePatchingStarted'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,10 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackendServiceLocalityLbPolicyCustomPolicy {
+class const BackendServiceLocalityLbPolicyCustomPolicy({
   /// An optional, arbitrary JSON object with configuration data, understood
   /// by a locally installed custom policy implementation.
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// Identifies the custom policy.
   /// The value should match the type the custom implementation is registered
   /// with on the gRPC clients. It should follow protocol buffer
@@ -13,27 +14,16 @@ class BackendServiceLocalityLbPolicyCustomPolicy {
   /// myorg.CustomLbPolicy). The maximum length is 256 characters.
   /// Note that specifying the same custom policy more than once for a
   /// backend is not a valid configuration and will be rejected.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [BackendServiceLocalityLbPolicyCustomPolicy].
-  /// [data] An optional, arbitrary JSON object with configuration data, understood
-  /// [name] Identifies the custom policy.
-  const BackendServiceLocalityLbPolicyCustomPolicy({
-    this.data,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': ?data,
-      'name': name,
-    };
+    return <String, dynamic>{'data': ?data, 'name': name};
   }
 
-  factory BackendServiceLocalityLbPolicyCustomPolicy.fromMap(Map<String, dynamic> map) {
-    return BackendServiceLocalityLbPolicyCustomPolicy(
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

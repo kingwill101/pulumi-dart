@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// StorageProfile of edge machine.
-class StorageProfileResponse {
+class const StorageProfileResponse({
   /// Number of storage disks in the device with $CanPool as true.
-  final pulumi.Input<double> poolableDisksCount;
-
-  /// Creates a new [StorageProfileResponse].
-  /// [poolableDisksCount] Number of storage disks in the device with $CanPool as true.
-  const StorageProfileResponse({
-    required this.poolableDisksCount,
-  });
-
+  required final pulumi.Input<double> poolableDisksCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'poolableDisksCount': poolableDisksCount,
-    };
+    return <String, dynamic>{'poolableDisksCount': poolableDisksCount};
   }
 
-  factory StorageProfileResponse.fromMap(Map<String, dynamic> map) {
-    return StorageProfileResponse(
-      poolableDisksCount: pulumi.Input.fromValue((map['poolableDisksCount'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      poolableDisksCount: pulumi.decodeInput(
+        map['poolableDisksCount'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The min/max number of replicas allowed if enabling autoscaling
-class GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse {
+class const GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse({
   /// Optional. max replicas in the node pool, must be ≥ replica_count and &gt; min_replica_count or will throw error
-  final pulumi.Input<String> maxReplicaCount;
+  required final pulumi.Input<String> maxReplicaCount,
+
   /// Optional. min replicas in the node pool, must be ≤ replica_count and &lt; max_replica_count or will throw error
-  final pulumi.Input<String> minReplicaCount;
-
-  /// Creates a new [GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse].
-  /// [maxReplicaCount] Optional. max replicas in the node pool, must be ≥ replica_count and &gt; min_replica_count or will throw error
-  /// [minReplicaCount] Optional. min replicas in the node pool, must be ≤ replica_count and &lt; max_replica_count or will throw error
-  const GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse({
-    required this.maxReplicaCount,
-    required this.minReplicaCount,
-  });
-
+  required final pulumi.Input<String> minReplicaCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxReplicaCount': maxReplicaCount,
@@ -24,10 +17,16 @@ class GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1beta1ResourcePoolAutoscalingSpecResponse(
-      maxReplicaCount: pulumi.Input.fromValue(map['maxReplicaCount'] as String),
-      minReplicaCount: pulumi.Input.fromValue(map['minReplicaCount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxReplicaCount: pulumi.decodeInput(
+        map['maxReplicaCount'],
+        pulumi.decodeString,
+      ),
+      minReplicaCount: pulumi.decodeInput(
+        map['minReplicaCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

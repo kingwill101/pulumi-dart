@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a column to sort
-class OrderBy {
+class const OrderBy({
   /// Describes the actual column name to sort by
-  final pulumi.Input<String?>? field;
+  final pulumi.Input<String?>? field,
+
   /// Describes if results should be in ascending/descending order
-  final pulumi.Input<dynamic>? order;
-
-  /// Creates a new [OrderBy].
-  /// [field] Describes the actual column name to sort by
-  /// [order] Describes if results should be in ascending/descending order
-  const OrderBy({
-    this.field,
-    this.order,
-  });
-
+  final pulumi.Input<dynamic>? order,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': ?field,
-      'order': ?order,
-    };
+    return <String, dynamic>{'field': ?field, 'order': ?order};
   }
 
-  factory OrderBy.fromMap(Map<String, dynamic> map) {
-    return OrderBy(
-      field: (() { final guardedValue = map['field']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      order: (() { final guardedValue = map['order']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeOptionalInput(map['field'], pulumi.decodeString),
+      order: pulumi.decodeOptionalInput(map['order'], (value) => value),
     );
   }
 }

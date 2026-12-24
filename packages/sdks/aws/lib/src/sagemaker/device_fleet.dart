@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'device_fleet_args.dart';
 import 'device_fleet_output_config.dart';
 import 'device_fleet_state.dart';
@@ -152,21 +153,29 @@ import 'device_fleet_state.dart';
 class DeviceFleet extends pulumi.CustomResource {
   /// ARN assigned by AWS to this Device Fleet.
   late final pulumi.Output<String> arn;
+
   /// A description of the fleet.
   late final pulumi.Output<String?> description;
+
   /// The name of the Device Fleet (must be unique).
   late final pulumi.Output<String> deviceFleetName;
+
   /// Whether to create an AWS IoT Role Alias during device fleet creation. The name of the role alias generated will match this pattern: "SageMakerEdge-{DeviceFleetName}".
   late final pulumi.Output<bool?> enableIotRoleAlias;
   late final pulumi.Output<String> iotRoleAlias;
+
   /// Specifies details about the repository. see Output Config details below.
   late final pulumi.Output<DeviceFleetOutputConfig> outputConfig;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN that has access to AWS Internet of Things (IoT).
   late final pulumi.Output<String> roleArn;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -179,21 +188,37 @@ class DeviceFleet extends pulumi.CustomResource {
     DeviceFleetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/deviceFleet:DeviceFleet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/deviceFleet:DeviceFleet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     deviceFleetName = registerOutput<String>('deviceFleetName');
     enableIotRoleAlias = registerOutput<bool?>('enableIotRoleAlias');
     iotRoleAlias = registerOutput<String>('iotRoleAlias');
-    outputConfig = registerOutput<DeviceFleetOutputConfig>('outputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceFleetOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputConfig = registerOutput<DeviceFleetOutputConfig>(
+      'outputConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceFleetOutputConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DeviceFleet] resource's state with the given [name] and [id].
@@ -215,21 +240,37 @@ class DeviceFleet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/deviceFleet:DeviceFleet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/deviceFleet:DeviceFleet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     deviceFleetName = registerOutput<String>('deviceFleetName');
     enableIotRoleAlias = registerOutput<bool?>('enableIotRoleAlias');
     iotRoleAlias = registerOutput<String>('iotRoleAlias');
-    outputConfig = registerOutput<DeviceFleetOutputConfig>('outputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceFleetOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputConfig = registerOutput<DeviceFleetOutputConfig>(
+      'outputConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceFleetOutputConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DeviceFleet] resource.
@@ -246,10 +287,26 @@ class DeviceFleet extends pulumi.CustomResource {
     deviceFleetName = registerOutput<String>('deviceFleetName');
     enableIotRoleAlias = registerOutput<bool?>('enableIotRoleAlias');
     iotRoleAlias = registerOutput<String>('iotRoleAlias');
-    outputConfig = registerOutput<DeviceFleetOutputConfig>('outputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeviceFleetOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputConfig = registerOutput<DeviceFleetOutputConfig>(
+      'outputConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeviceFleetOutputConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

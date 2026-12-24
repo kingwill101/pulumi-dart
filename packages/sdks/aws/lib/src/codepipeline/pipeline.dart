@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_args.dart';
 import 'pipeline_artifact_store.dart';
 import 'pipeline_stage.dart';
@@ -1172,28 +1173,40 @@ import 'pipeline_variable.dart';
 class Pipeline extends pulumi.CustomResource {
   /// CodePipeline ARN.
   late final pulumi.Output<String> arn;
+
   /// One or more artifactStore blocks. Artifact stores are documented below.
   late final pulumi.Output<List<PipelineArtifactStore>> artifactStores;
+
   /// The method that the pipeline will use to handle multiple executions. The default mode is `SUPERSEDED`. For value values, refer to the [AWS documentation](https://docs.aws.amazon.com/codepipeline/latest/APIReference/API_PipelineDeclaration.html#CodePipeline-Type-PipelineDeclaration-executionMode).
   late final pulumi.Output<String?> executionMode;
+
   /// The name of the pipeline.
   late final pulumi.Output<String> name;
+
   /// Type of the pipeline. Possible values are: `V1` and `V2`. Default value is `V1`.
   late final pulumi.Output<String?> pipelineType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Service role ARN that grants AWS CodePipeline permission to make calls to AWS services on your behalf.
   late final pulumi.Output<String> roleArn;
+
   /// A stage block. Stages are documented below.
   late final pulumi.Output<List<PipelineStage>> stages;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// A list of all triggers present on the pipeline, including default triggers added by AWS for `V2` pipelines which omit an explicit `trigger` definition.
   late final pulumi.Output<List<PipelineTriggerAll>> triggerAlls;
+
   /// A trigger block. Valid only when `pipelineType` is `V2`. Triggers are documented below.
   late final pulumi.Output<List<PipelineTrigger>?> triggers;
+
   /// A pipeline-level variable block. Valid only when `pipelineType` is `V2`. Variable are documented below.
   ///
   /// **Note:** `QUEUED` or `PARALLEL` mode can only be used with V2 pipelines.
@@ -1208,24 +1221,67 @@ class Pipeline extends pulumi.CustomResource {
     PipelineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codepipeline/pipeline:Pipeline',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:codepipeline/pipeline:Pipeline',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    artifactStores = registerOutput<List<PipelineArtifactStore>>('artifactStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineArtifactStore>(guardedValue, (value) => PipelineArtifactStore.fromMap((value as Map).cast<String, dynamic>())); });
+    artifactStores = registerOutput<List<PipelineArtifactStore>>(
+      'artifactStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PipelineArtifactStore.fromMap),
+      ),
+    );
     executionMode = registerOutput<String?>('executionMode');
     this.name = registerOutput<String>('name');
     pipelineType = registerOutput<String?>('pipelineType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    stages = registerOutput<List<PipelineStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineStage>(guardedValue, (value) => PipelineStage.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    triggerAlls = registerOutput<List<PipelineTriggerAll>>('triggerAlls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTriggerAll>(guardedValue, (value) => PipelineTriggerAll.fromMap((value as Map).cast<String, dynamic>())); });
-    triggers = registerOutput<List<PipelineTrigger>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTrigger>(guardedValue, (value) => PipelineTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    variables = registerOutput<List<PipelineVariable>?>('variables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineVariable>(guardedValue, (value) => PipelineVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<PipelineStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineStage.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    triggerAlls = registerOutput<List<PipelineTriggerAll>>(
+      'triggerAlls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineTriggerAll.fromMap),
+      ),
+    );
+    triggers = registerOutput<List<PipelineTrigger>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineTrigger.fromMap),
+      ),
+    );
+    variables = registerOutput<List<PipelineVariable>?>(
+      'variables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineVariable.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Pipeline] resource's state with the given [name] and [id].
@@ -1247,24 +1303,67 @@ class Pipeline extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codepipeline/pipeline:Pipeline',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codepipeline/pipeline:Pipeline',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    artifactStores = registerOutput<List<PipelineArtifactStore>>('artifactStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineArtifactStore>(guardedValue, (value) => PipelineArtifactStore.fromMap((value as Map).cast<String, dynamic>())); });
+    artifactStores = registerOutput<List<PipelineArtifactStore>>(
+      'artifactStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PipelineArtifactStore.fromMap),
+      ),
+    );
     executionMode = registerOutput<String?>('executionMode');
     this.name = registerOutput<String>('name');
     pipelineType = registerOutput<String?>('pipelineType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    stages = registerOutput<List<PipelineStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineStage>(guardedValue, (value) => PipelineStage.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    triggerAlls = registerOutput<List<PipelineTriggerAll>>('triggerAlls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTriggerAll>(guardedValue, (value) => PipelineTriggerAll.fromMap((value as Map).cast<String, dynamic>())); });
-    triggers = registerOutput<List<PipelineTrigger>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTrigger>(guardedValue, (value) => PipelineTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    variables = registerOutput<List<PipelineVariable>?>('variables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineVariable>(guardedValue, (value) => PipelineVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<PipelineStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineStage.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    triggerAlls = registerOutput<List<PipelineTriggerAll>>(
+      'triggerAlls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineTriggerAll.fromMap),
+      ),
+    );
+    triggers = registerOutput<List<PipelineTrigger>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineTrigger.fromMap),
+      ),
+    );
+    variables = registerOutput<List<PipelineVariable>?>(
+      'variables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineVariable.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Pipeline] resource.
@@ -1277,17 +1376,60 @@ class Pipeline extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    artifactStores = registerOutput<List<PipelineArtifactStore>>('artifactStores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineArtifactStore>(guardedValue, (value) => PipelineArtifactStore.fromMap((value as Map).cast<String, dynamic>())); });
+    artifactStores = registerOutput<List<PipelineArtifactStore>>(
+      'artifactStores',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PipelineArtifactStore.fromMap),
+      ),
+    );
     executionMode = registerOutput<String?>('executionMode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     pipelineType = registerOutput<String?>('pipelineType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    stages = registerOutput<List<PipelineStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineStage>(guardedValue, (value) => PipelineStage.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    triggerAlls = registerOutput<List<PipelineTriggerAll>>('triggerAlls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTriggerAll>(guardedValue, (value) => PipelineTriggerAll.fromMap((value as Map).cast<String, dynamic>())); });
-    triggers = registerOutput<List<PipelineTrigger>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTrigger>(guardedValue, (value) => PipelineTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    variables = registerOutput<List<PipelineVariable>?>('variables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineVariable>(guardedValue, (value) => PipelineVariable.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<PipelineStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineStage.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    triggerAlls = registerOutput<List<PipelineTriggerAll>>(
+      'triggerAlls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineTriggerAll.fromMap),
+      ),
+    );
+    triggers = registerOutput<List<PipelineTrigger>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineTrigger.fromMap),
+      ),
+    );
+    variables = registerOutput<List<PipelineVariable>?>(
+      'variables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PipelineVariable.fromMap),
+      ),
+    );
   }
 }

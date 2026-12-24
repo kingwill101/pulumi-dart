@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAppLoggingSettingCloudLoggingSetting {
+class const AppVersionSnapshotAppLoggingSettingCloudLoggingSetting({
   /// (Output)
   /// Whether to enable Cloud Logging for the sessions.
-  final pulumi.Input<bool?>? enableCloudLogging;
-
-  /// Creates a new [AppVersionSnapshotAppLoggingSettingCloudLoggingSetting].
-  /// [enableCloudLogging] (Output)
-  const AppVersionSnapshotAppLoggingSettingCloudLoggingSetting({
-    this.enableCloudLogging,
-  });
-
+  final pulumi.Input<bool?>? enableCloudLogging,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableCloudLogging': ?enableCloudLogging,
-    };
+    return <String, dynamic>{'enableCloudLogging': ?enableCloudLogging};
   }
 
-  factory AppVersionSnapshotAppLoggingSettingCloudLoggingSetting.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAppLoggingSettingCloudLoggingSetting(
-      enableCloudLogging: (() { final guardedValue = map['enableCloudLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableCloudLogging: pulumi.decodeOptionalInput(
+        map['enableCloudLogging'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

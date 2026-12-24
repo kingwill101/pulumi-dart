@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TimerTrigger {
   /// The name of the trigger.
   final pulumi.Input<String> name;
+
   /// The CRON expression for the task schedule
   final pulumi.Input<String> schedule;
+
   /// The current status of trigger.
   final pulumi.Input<dynamic>? status;
 
@@ -15,7 +17,7 @@ class TimerTrigger {
   /// [name] The name of the trigger.
   /// [schedule] The CRON expression for the task schedule
   /// [status] The current status of trigger.
-  TimerTrigger({
+  new({
     required this.name,
     required this.schedule,
     pulumi.Input<dynamic>? status,
@@ -29,11 +31,11 @@ class TimerTrigger {
     };
   }
 
-  factory TimerTrigger.fromMap(Map<String, dynamic> map) {
-    return TimerTrigger(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      schedule: pulumi.Input.fromValue(map['schedule'] as String),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      schedule: pulumi.decodeInput(map['schedule'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpaceSpaceSettingsJupyterServerAppSettingsCodeRepository {
+class const SpaceSpaceSettingsJupyterServerAppSettingsCodeRepository({
   /// The URL of the Git repository.
-  final pulumi.Input<String> repositoryUrl;
-
-  /// Creates a new [SpaceSpaceSettingsJupyterServerAppSettingsCodeRepository].
-  /// [repositoryUrl] The URL of the Git repository.
-  const SpaceSpaceSettingsJupyterServerAppSettingsCodeRepository({
-    required this.repositoryUrl,
-  });
-
+  required final pulumi.Input<String> repositoryUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'repositoryUrl': repositoryUrl,
-    };
+    return <String, dynamic>{'repositoryUrl': repositoryUrl};
   }
 
-  factory SpaceSpaceSettingsJupyterServerAppSettingsCodeRepository.fromMap(Map<String, dynamic> map) {
-    return SpaceSpaceSettingsJupyterServerAppSettingsCodeRepository(
-      repositoryUrl: pulumi.Input.fromValue(map['repositoryUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      repositoryUrl: pulumi.decodeInput(
+        map['repositoryUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by refs.
-class RefsResult {
-  final Map<String, List<String>>? result;
-
-  /// Creates a new [RefsResult].
-  /// [result] Optional.
-  const RefsResult({
-    this.result,
-  });
-
+class const RefsResult({
+  final Map<String, List<String>>? result,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'result': ?result,
     };
   }
 
-  factory RefsResult.fromMap(Map<String, dynamic> map) {
-    return RefsResult(
-      result: (() { final guardedValue = map['result']; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<List<String>>(guardedValue, (value) => (value as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      result: pulumi.decodeOptional(map['result'], (value) => pulumi.decodeMap(value, (value) => pulumi.decodeList(value, pulumi.decodeString))),
     );
   }
 }

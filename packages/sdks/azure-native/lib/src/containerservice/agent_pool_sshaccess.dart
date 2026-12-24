@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SSH access method of an agent pool.
-enum AgentPoolSSHAccess implements pulumi.PulumiEnum<String> {
+enum AgentPoolSSHAccess(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueLocalUser("LocalUser"),
   valueDisabled("Disabled");
 
-  const AgentPoolSSHAccess(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AgentPoolSSHAccess fromValue(String value) {
-    for (final item in AgentPoolSSHAccess.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AgentPoolSSHAccess value: $value');
-  }
+  static AgentPoolSSHAccess fromValue(String value) => switch (value) {
+    "LocalUser" => .valueLocalUser,
+    "Disabled" => .valueDisabled,
+    _ => throw ArgumentError('Unknown AgentPoolSSHAccess value: $value'),
+  };
 }

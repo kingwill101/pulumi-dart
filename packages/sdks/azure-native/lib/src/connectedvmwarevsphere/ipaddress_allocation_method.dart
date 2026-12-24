@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the nic allocation method.
-enum IPAddressAllocationMethod implements pulumi.PulumiEnum<String> {
+enum IPAddressAllocationMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnset("unset"),
   valueDynamic("dynamic"),
   valueStatic("static"),
@@ -9,16 +10,13 @@ enum IPAddressAllocationMethod implements pulumi.PulumiEnum<String> {
   valueRandom("random"),
   valueOther("other");
 
-  const IPAddressAllocationMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IPAddressAllocationMethod fromValue(String value) {
-    for (final item in IPAddressAllocationMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IPAddressAllocationMethod value: $value');
-  }
+  static IPAddressAllocationMethod fromValue(String value) => switch (value) {
+    "unset" => .valueUnset,
+    "dynamic" => .valueDynamic,
+    "static" => .valueStatic,
+    "linklayer" => .valueLinklayer,
+    "random" => .valueRandom,
+    "other" => .valueOther,
+    _ => throw ArgumentError('Unknown IPAddressAllocationMethod value: $value'),
+  };
 }

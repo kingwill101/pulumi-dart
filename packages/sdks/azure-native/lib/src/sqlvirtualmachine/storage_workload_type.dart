@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage workload type.
-enum StorageWorkloadType implements pulumi.PulumiEnum<String> {
+enum StorageWorkloadType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   gENERAL("GENERAL"),
   oLTP("OLTP"),
   dW("DW");
 
-  const StorageWorkloadType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StorageWorkloadType fromValue(String value) {
-    for (final item in StorageWorkloadType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StorageWorkloadType value: $value');
-  }
+  static StorageWorkloadType fromValue(String value) => switch (value) {
+    "GENERAL" => .gENERAL,
+    "OLTP" => .oLTP,
+    "DW" => .dW,
+    _ => throw ArgumentError('Unknown StorageWorkloadType value: $value'),
+  };
 }

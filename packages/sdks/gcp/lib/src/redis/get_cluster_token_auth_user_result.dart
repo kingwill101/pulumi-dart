@@ -1,38 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getClusterTokenAuthUser.
-class GetClusterTokenAuthUserResult {
-  final String? cluster;
-  final String? deletionPolicy;
+class const GetClusterTokenAuthUserResult({
+  final String? cluster,
+  final String? deletionPolicy,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? project;
-  final String? region;
-  final String? state;
-  final String? userId;
-
-  /// Creates a new [GetClusterTokenAuthUserResult].
-  /// [cluster] Optional.
-  /// [deletionPolicy] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [project] Optional.
-  /// [region] Optional.
-  /// [state] Optional.
-  /// [userId] Optional.
-  const GetClusterTokenAuthUserResult({
-    this.cluster,
-    this.deletionPolicy,
-    this.id,
-    this.name,
-    this.project,
-    this.region,
-    this.state,
-    this.userId,
-  });
-
+  final String? id,
+  final String? name,
+  final String? project,
+  final String? region,
+  final String? state,
+  final String? userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cluster': ?cluster,
@@ -46,16 +28,19 @@ class GetClusterTokenAuthUserResult {
     };
   }
 
-  factory GetClusterTokenAuthUserResult.fromMap(Map<String, dynamic> map) {
-    return GetClusterTokenAuthUserResult(
-      cluster: (() { final guardedValue = map['cluster']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userId: (() { final guardedValue = map['userId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cluster: pulumi.decodeOptional(map['cluster'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      userId: pulumi.decodeOptional(map['userId'], pulumi.decodeString),
     );
   }
 }

@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class FirstPartyAppDefinition {
   /// The architecture of a first party application of a Test Base Account.
   final pulumi.Input<dynamic>? architecture;
+
   /// The channel info of a first party application of a Test Base Account.
   final pulumi.Input<String?>? channel;
+
   /// Specifies how the first party applications should be inter-operated with user's application.
   final pulumi.Input<dynamic>? interopExecutionMode;
+
   /// The media name of a first party application of a Test Base Account.
   final pulumi.Input<String?>? name;
+
   /// The ring info of a first party application of a Test Base Account.
   final pulumi.Input<String?>? ring;
 
@@ -21,13 +25,15 @@ class FirstPartyAppDefinition {
   /// [interopExecutionMode] Specifies how the first party applications should be inter-operated with user's application.
   /// [name] The media name of a first party application of a Test Base Account.
   /// [ring] The ring info of a first party application of a Test Base Account.
-  FirstPartyAppDefinition({
+  new({
     this.architecture,
     this.channel,
     pulumi.Input<dynamic>? interopExecutionMode,
     this.name,
     this.ring,
-  }) : interopExecutionMode = interopExecutionMode ?? pulumi.Input.fromValue('firstPartyAppWithTests');
+  }) : interopExecutionMode =
+           interopExecutionMode ??
+           pulumi.Input.fromValue('firstPartyAppWithTests');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -39,13 +45,19 @@ class FirstPartyAppDefinition {
     };
   }
 
-  factory FirstPartyAppDefinition.fromMap(Map<String, dynamic> map) {
-    return FirstPartyAppDefinition(
-      architecture: (() { final guardedValue = map['architecture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      channel: (() { final guardedValue = map['channel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      interopExecutionMode: (() { final guardedValue = map['interopExecutionMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ring: (() { final guardedValue = map['ring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      architecture: pulumi.decodeOptionalInput(
+        map['architecture'],
+        (value) => value,
+      ),
+      channel: pulumi.decodeOptionalInput(map['channel'], pulumi.decodeString),
+      interopExecutionMode: pulumi.decodeOptionalInput(
+        map['interopExecutionMode'],
+        (value) => value,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      ring: pulumi.decodeOptionalInput(map['ring'], pulumi.decodeString),
     );
   }
 }

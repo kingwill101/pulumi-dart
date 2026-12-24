@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fabric_args.dart';
 import 'fabric_state.dart';
 
@@ -279,10 +280,13 @@ import 'fabric_state.dart';
 class Fabric extends pulumi.CustomResource {
   /// In what region should the fabric be located. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the network mapping. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the vault that should be updated. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryVaultName;
+
   /// Name of the resource group where the vault that should be updated is located. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -290,16 +294,13 @@ class Fabric extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Fabric]. {@macro pulumi_siterecovery_fabric_fabric_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Fabric(
-    String name, {
-    FabricArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:siterecovery/fabric:Fabric',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+  Fabric(String name, {FabricArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:siterecovery/fabric:Fabric',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
@@ -325,11 +326,11 @@ class Fabric extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/fabric:Fabric',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:siterecovery/fabric:Fabric',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
@@ -346,7 +347,7 @@ class Fabric extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }

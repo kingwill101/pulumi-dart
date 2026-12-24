@@ -9,60 +9,88 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetS3ReferenceArgs {
   /// AWS access key.
   final pulumi.Input<String?>? accessKey;
+
   /// The duration, in seconds, of the assume role session.
   final pulumi.Input<int?>? assumeRoleDurationSeconds;
+
   /// IAM Policy JSON describing further restricting permissions for the IAM Role being assumed.
   final pulumi.Input<String?>? assumeRolePolicy;
+
   /// Amazon Resource Names (ARNs) of IAM Policies describing further restricting permissions for the IAM Role being assumed.
   final pulumi.Input<List<String>?>? assumeRolePolicyArns;
+
   /// Assume role session tags.
   final pulumi.Input<Map<String, String>?>? assumeRoleTags;
+
   /// Assume role session tag keys to pass to any subsequent sessions.
   final pulumi.Input<List<String>?>? assumeRoleTransitiveTagKeys;
+
   /// The name of the S3 bucket.
   final pulumi.Input<String> bucket;
+
   /// Whether to enable server side encryption of the state file.
   final pulumi.Input<bool?>? encrypt;
+
   /// A custom endpoint for the S3 API.
   final pulumi.Input<String?>? endpoint;
+
   /// The external ID to use when assuming the role.
   final pulumi.Input<String?>? externalId;
+
   /// Force s3 to use path-style addressing instead of virtual hosted-bucket addressing. Required by most S3-compatible stores.
   final pulumi.Input<bool?>? forcePathStyle;
+
   /// A custom endpoint for the IAM API.
   final pulumi.Input<String?>? iamEndpoint;
+
   /// The path to the state file inside the bucket. When using a non-default workspace, the state path is /workspace_key_prefix/workspace_name/key.
   final pulumi.Input<String> key;
+
   /// The ARN of a KMS Key to use for encrypting the state.
   final pulumi.Input<String?>? kmsKeyId;
+
   /// The maximum number of times an AWS API request is retried on retryable failure.
   final pulumi.Input<int?>? maxRetries;
+
   /// AWS profile name as set in the shared credentials file.
   final pulumi.Input<String?>? profile;
+
   /// AWS region of the S3 bucket. Falls back to the AWS_REGION or AWS_DEFAULT_REGION environment variables when unset.
   final pulumi.Input<String?>? region;
+
   /// The ARN of an IAM Role to be assumed in order to read the state.
   final pulumi.Input<String?>? roleArn;
+
   /// AWS secret key.
   final pulumi.Input<String?>? secretKey;
+
   /// The session name to use when assuming the role.
   final pulumi.Input<String?>? sessionName;
+
   /// Path to a shared credentials file.
   final pulumi.Input<String?>? sharedCredentialsFile;
+
   /// Skip the credentials validation via the STS API.
   final pulumi.Input<bool?>? skipCredentialsValidation;
+
   /// Skip the AWS Metadata API check.
   final pulumi.Input<bool?>? skipMetadataApiCheck;
+
   /// Skip static validation of region name.
   final pulumi.Input<bool?>? skipRegionValidation;
+
   /// The base64-encoded encryption key to use for server-side encryption with customer-provided keys (SSE-C).
   final pulumi.Input<String?>? sseCustomerKey;
+
   /// A custom endpoint for the STS API.
   final pulumi.Input<String?>? stsEndpoint;
+
   /// AWS session token.
   final pulumi.Input<String?>? token;
+
   /// The Terraform workspace to read state from.
   final pulumi.Input<String?>? workspace;
+
   /// The prefix applied to the non-default state path inside the bucket.
   final pulumi.Input<String?>? workspaceKeyPrefix;
 
@@ -96,7 +124,7 @@ class GetS3ReferenceArgs {
   /// [token] AWS session token.
   /// [workspace] The Terraform workspace to read state from.
   /// [workspaceKeyPrefix] The prefix applied to the non-default state path inside the bucket.
-  GetS3ReferenceArgs({
+  new({
     this.accessKey,
     this.assumeRoleDurationSeconds,
     this.assumeRolePolicy,
@@ -162,37 +190,103 @@ class GetS3ReferenceArgs {
     };
   }
 
-  factory GetS3ReferenceArgs.fromMap(Map<String, dynamic> map) {
-    return GetS3ReferenceArgs(
-      accessKey: (() { final guardedValue = map['accessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      assumeRoleDurationSeconds: (() { final guardedValue = map['assumeRoleDurationSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      assumeRolePolicy: (() { final guardedValue = map['assumeRolePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      assumeRolePolicyArns: (() { final guardedValue = map['assumeRolePolicyArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      assumeRoleTags: (() { final guardedValue = map['assumeRoleTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      assumeRoleTransitiveTagKeys: (() { final guardedValue = map['assumeRoleTransitiveTagKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      encrypt: (() { final guardedValue = map['encrypt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      forcePathStyle: (() { final guardedValue = map['forcePathStyle']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      iamEndpoint: (() { final guardedValue = map['iamEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxRetries: (() { final guardedValue = map['maxRetries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      profile: (() { final guardedValue = map['profile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretKey: (() { final guardedValue = map['secretKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionName: (() { final guardedValue = map['sessionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharedCredentialsFile: (() { final guardedValue = map['sharedCredentialsFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      skipCredentialsValidation: (() { final guardedValue = map['skipCredentialsValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      skipMetadataApiCheck: (() { final guardedValue = map['skipMetadataApiCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      skipRegionValidation: (() { final guardedValue = map['skipRegionValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sseCustomerKey: (() { final guardedValue = map['sseCustomerKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      stsEndpoint: (() { final guardedValue = map['stsEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspace: (() { final guardedValue = map['workspace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceKeyPrefix: (() { final guardedValue = map['workspaceKeyPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKey: pulumi.decodeOptionalInput(
+        map['accessKey'],
+        pulumi.decodeString,
+      ),
+      assumeRoleDurationSeconds: pulumi.decodeOptionalInput(
+        map['assumeRoleDurationSeconds'],
+        pulumi.decodeInt,
+      ),
+      assumeRolePolicy: pulumi.decodeOptionalInput(
+        map['assumeRolePolicy'],
+        pulumi.decodeString,
+      ),
+      assumeRolePolicyArns: pulumi.decodeOptionalInput(
+        map['assumeRolePolicyArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      assumeRoleTags: pulumi.decodeOptionalInput(
+        map['assumeRoleTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      assumeRoleTransitiveTagKeys: pulumi.decodeOptionalInput(
+        map['assumeRoleTransitiveTagKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      encrypt: pulumi.decodeOptionalInput(map['encrypt'], pulumi.decodeBool),
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      forcePathStyle: pulumi.decodeOptionalInput(
+        map['forcePathStyle'],
+        pulumi.decodeBool,
+      ),
+      iamEndpoint: pulumi.decodeOptionalInput(
+        map['iamEndpoint'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      maxRetries: pulumi.decodeOptionalInput(
+        map['maxRetries'],
+        pulumi.decodeInt,
+      ),
+      profile: pulumi.decodeOptionalInput(map['profile'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      secretKey: pulumi.decodeOptionalInput(
+        map['secretKey'],
+        pulumi.decodeString,
+      ),
+      sessionName: pulumi.decodeOptionalInput(
+        map['sessionName'],
+        pulumi.decodeString,
+      ),
+      sharedCredentialsFile: pulumi.decodeOptionalInput(
+        map['sharedCredentialsFile'],
+        pulumi.decodeString,
+      ),
+      skipCredentialsValidation: pulumi.decodeOptionalInput(
+        map['skipCredentialsValidation'],
+        pulumi.decodeBool,
+      ),
+      skipMetadataApiCheck: pulumi.decodeOptionalInput(
+        map['skipMetadataApiCheck'],
+        pulumi.decodeBool,
+      ),
+      skipRegionValidation: pulumi.decodeOptionalInput(
+        map['skipRegionValidation'],
+        pulumi.decodeBool,
+      ),
+      sseCustomerKey: pulumi.decodeOptionalInput(
+        map['sseCustomerKey'],
+        pulumi.decodeString,
+      ),
+      stsEndpoint: pulumi.decodeOptionalInput(
+        map['stsEndpoint'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptionalInput(map['token'], pulumi.decodeString),
+      workspace: pulumi.decodeOptionalInput(
+        map['workspace'],
+        pulumi.decodeString,
+      ),
+      workspaceKeyPrefix: pulumi.decodeOptionalInput(
+        map['workspaceKeyPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

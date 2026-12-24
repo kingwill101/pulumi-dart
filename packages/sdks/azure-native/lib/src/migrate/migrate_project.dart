@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'migrate_project_args.dart';
 import 'migrate_project_properties_response.dart';
 import 'migrate_project_response_tags.dart';
@@ -179,16 +180,22 @@ import 'migrate_project_response_tags.dart';
 class MigrateProject extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets the eTag for concurrency control.
   late final pulumi.Output<String?> eTag;
+
   /// Gets or sets the Azure location in which migrate project is created.
   late final pulumi.Output<String?> location;
+
   /// Gets the name of the migrate project.
   late final pulumi.Output<String> name;
+
   /// Gets or sets the nested properties.
   late final pulumi.Output<MigrateProjectPropertiesResponse> properties;
+
   /// Gets or sets the tags.
   late final pulumi.Output<MigrateProjectResponseTags?> tags;
+
   /// Handled by resource provider. Type = Microsoft.Migrate/MigrateProject.
   late final pulumi.Output<String> type;
 
@@ -201,17 +208,27 @@ class MigrateProject extends pulumi.CustomResource {
     MigrateProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:migrate:MigrateProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:migrate:MigrateProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String?>('eTag');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<MigrateProjectPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrateProjectPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<MigrateProjectResponseTags?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrateProjectResponseTags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<MigrateProjectPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrateProjectPropertiesResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<MigrateProjectResponseTags?>(
+      'tags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrateProjectResponseTags.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -227,9 +244,19 @@ class MigrateProject extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     eTag = registerOutput<String?>('eTag');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<MigrateProjectPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrateProjectPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<MigrateProjectResponseTags?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrateProjectResponseTags.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<MigrateProjectPropertiesResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrateProjectPropertiesResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<MigrateProjectResponseTags?>(
+      'tags',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrateProjectResponseTags.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum PingStatus implements pulumi.PulumiEnum<String> {
+enum PingStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   connectionLost("ConnectionLost"),
   inactive("Inactive"),
   online("Online");
 
-  const PingStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PingStatus fromValue(String value) {
-    for (final item in PingStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PingStatus value: $value');
-  }
+  static PingStatus fromValue(String value) => switch (value) {
+    "ConnectionLost" => .connectionLost,
+    "Inactive" => .inactive,
+    "Online" => .online,
+    _ => throw ArgumentError('Unknown PingStatus value: $value'),
+  };
 }

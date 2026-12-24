@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEmail {
+class const RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEmail({
   /// The email HTML body.
-  final pulumi.Input<String> htmlBody;
+  required final pulumi.Input<String> htmlBody,
+
   /// The email subject.
-  final pulumi.Input<String> subject;
+  required final pulumi.Input<String> subject,
+
   /// The email text body.
-  final pulumi.Input<String> textBody;
-
-  /// Creates a new [RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEmail].
-  /// [htmlBody] The email HTML body.
-  /// [subject] The email subject.
-  /// [textBody] The email text body.
-  const RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEmail({
-    required this.htmlBody,
-    required this.subject,
-    required this.textBody,
-  });
-
+  required final pulumi.Input<String> textBody,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'htmlBody': htmlBody,
@@ -28,11 +20,11 @@ class RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEma
     };
   }
 
-  factory RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEmail.fromMap(Map<String, dynamic> map) {
-    return RiskConfigurationAccountTakeoverRiskConfigurationNotifyConfigurationMfaEmail(
-      htmlBody: pulumi.Input.fromValue(map['htmlBody'] as String),
-      subject: pulumi.Input.fromValue(map['subject'] as String),
-      textBody: pulumi.Input.fromValue(map['textBody'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      htmlBody: pulumi.decodeInput(map['htmlBody'], pulumi.decodeString),
+      subject: pulumi.decodeInput(map['subject'], pulumi.decodeString),
+      textBody: pulumi.decodeInput(map['textBody'], pulumi.decodeString),
     );
   }
 }

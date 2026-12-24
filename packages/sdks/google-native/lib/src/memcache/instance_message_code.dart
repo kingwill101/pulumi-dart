@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A code that correspond to one type of user-facing message.
-enum InstanceMessageCode implements pulumi.PulumiEnum<String> {
+enum InstanceMessageCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   codeUnspecified("CODE_UNSPECIFIED"),
   zoneDistributionUnbalanced("ZONE_DISTRIBUTION_UNBALANCED");
 
-  const InstanceMessageCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceMessageCode fromValue(String value) {
-    for (final item in InstanceMessageCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceMessageCode value: $value');
-  }
+  static InstanceMessageCode fromValue(String value) => switch (value) {
+    "CODE_UNSPECIFIED" => .codeUnspecified,
+    "ZONE_DISTRIBUTION_UNBALANCED" => .zoneDistributionUnbalanced,
+    _ => throw ArgumentError('Unknown InstanceMessageCode value: $value'),
+  };
 }

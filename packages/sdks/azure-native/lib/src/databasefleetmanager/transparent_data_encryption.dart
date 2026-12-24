@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Transparent Data Encryption properties.
-class TransparentDataEncryption {
+class const TransparentDataEncryption({
   /// Enable key auto rotation
-  final pulumi.Input<bool?>? enableAutoRotation;
+  final pulumi.Input<bool?>? enableAutoRotation,
+
   /// Customer Managed Key (CMK) Uri.
-  final pulumi.Input<String?>? keyUri;
+  final pulumi.Input<String?>? keyUri,
+
   /// Additional Keys
-  final pulumi.Input<List<String>?>? keys;
-
-  /// Creates a new [TransparentDataEncryption].
-  /// [enableAutoRotation] Enable key auto rotation
-  /// [keyUri] Customer Managed Key (CMK) Uri.
-  /// [keys] Additional Keys
-  const TransparentDataEncryption({
-    this.enableAutoRotation,
-    this.keyUri,
-    this.keys,
-  });
-
+  final pulumi.Input<List<String>?>? keys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableAutoRotation': ?enableAutoRotation,
@@ -29,11 +21,17 @@ class TransparentDataEncryption {
     };
   }
 
-  factory TransparentDataEncryption.fromMap(Map<String, dynamic> map) {
-    return TransparentDataEncryption(
-      enableAutoRotation: (() { final guardedValue = map['enableAutoRotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      keyUri: (() { final guardedValue = map['keyUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keys: (() { final guardedValue = map['keys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableAutoRotation: pulumi.decodeOptionalInput(
+        map['enableAutoRotation'],
+        pulumi.decodeBool,
+      ),
+      keyUri: pulumi.decodeOptionalInput(map['keyUri'], pulumi.decodeString),
+      keys: pulumi.decodeOptionalInput(
+        map['keys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

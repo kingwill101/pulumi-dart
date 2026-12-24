@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'output_powerbi_args.dart';
 import 'output_powerbi_state.dart';
 
@@ -231,18 +232,25 @@ import 'output_powerbi_state.dart';
 class OutputPowerbi extends pulumi.CustomResource {
   /// The name of the Power BI dataset.
   late final pulumi.Output<String> dataset;
+
   /// The ID of the Power BI group, this must be a valid UUID.
   late final pulumi.Output<String> groupId;
+
   /// The name of the Power BI group. Use this property to help remember which specific Power BI group id was used.
   late final pulumi.Output<String> groupName;
+
   /// The name of the Stream Output. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobId;
+
   /// The name of the Power BI table under the specified dataset.
   late final pulumi.Output<String> table;
+
   /// The user display name of the user that was used to obtain the refresh token.
   late final pulumi.Output<String?> tokenUserDisplayName;
+
   /// The user principal name (UPN) of the user that was used to obtain the refresh token.
   late final pulumi.Output<String?> tokenUserPrincipalName;
 
@@ -255,11 +263,11 @@ class OutputPowerbi extends pulumi.CustomResource {
     OutputPowerbiArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputPowerbi:OutputPowerbi',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:streamanalytics/outputPowerbi:OutputPowerbi',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dataset = registerOutput<String>('dataset');
     groupId = registerOutput<String>('groupId');
     groupName = registerOutput<String>('groupName');
@@ -289,11 +297,11 @@ class OutputPowerbi extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputPowerbi:OutputPowerbi',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/outputPowerbi:OutputPowerbi',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataset = registerOutput<String>('dataset');
     groupId = registerOutput<String>('groupId');
     groupName = registerOutput<String>('groupName');
@@ -316,7 +324,7 @@ class OutputPowerbi extends pulumi.CustomResource {
     dataset = registerOutput<String>('dataset');
     groupId = registerOutput<String>('groupId');
     groupName = registerOutput<String>('groupName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
     table = registerOutput<String>('table');
     tokenUserDisplayName = registerOutput<String?>('tokenUserDisplayName');

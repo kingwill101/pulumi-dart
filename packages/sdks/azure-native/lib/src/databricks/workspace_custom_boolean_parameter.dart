@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The value which should be used for this field.
-class WorkspaceCustomBooleanParameter {
+class const WorkspaceCustomBooleanParameter({
   /// The type of variable that this is
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// The value which should be used for this field.
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [WorkspaceCustomBooleanParameter].
-  /// [type] The type of variable that this is
-  /// [value] The value which should be used for this field.
-  const WorkspaceCustomBooleanParameter({
-    this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-      'value': value,
-    };
+    return <String, dynamic>{'type': ?type, 'value': value};
   }
 
-  factory WorkspaceCustomBooleanParameter.fromMap(Map<String, dynamic> map) {
-    return WorkspaceCustomBooleanParameter(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

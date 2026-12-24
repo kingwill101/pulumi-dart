@@ -2,24 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeRestoreParameters {
+class const VolumeRestoreParameters({
   /// Full name of the backup to use for creating this volume.
   /// `sourceSnapshot` and `sourceBackup` cannot be used simultaneously.
   /// Format: `projects/{{project}}/locations/{{location}}/backupVaults/{{backupVaultId}}/backups/{{backup}}`.
-  final pulumi.Input<String?>? sourceBackup;
+  final pulumi.Input<String?>? sourceBackup,
+
   /// Full name of the snapshot to use for creating this volume.
   /// `sourceSnapshot` and `sourceBackup` cannot be used simultaneously.
   /// Format: `projects/{{project}}/locations/{{location}}/volumes/{{volume}}/snapshots/{{snapshot}}`.
-  final pulumi.Input<String?>? sourceSnapshot;
-
-  /// Creates a new [VolumeRestoreParameters].
-  /// [sourceBackup] Full name of the backup to use for creating this volume.
-  /// [sourceSnapshot] Full name of the snapshot to use for creating this volume.
-  const VolumeRestoreParameters({
-    this.sourceBackup,
-    this.sourceSnapshot,
-  });
-
+  final pulumi.Input<String?>? sourceSnapshot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceBackup': ?sourceBackup,
@@ -27,10 +20,16 @@ class VolumeRestoreParameters {
     };
   }
 
-  factory VolumeRestoreParameters.fromMap(Map<String, dynamic> map) {
-    return VolumeRestoreParameters(
-      sourceBackup: (() { final guardedValue = map['sourceBackup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceSnapshot: (() { final guardedValue = map['sourceSnapshot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceBackup: pulumi.decodeOptionalInput(
+        map['sourceBackup'],
+        pulumi.decodeString,
+      ),
+      sourceSnapshot: pulumi.decodeOptionalInput(
+        map['sourceSnapshot'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

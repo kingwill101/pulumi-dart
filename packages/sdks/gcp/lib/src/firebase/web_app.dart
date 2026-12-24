@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_app_args.dart';
 import 'web_app_state.dart';
 
@@ -687,11 +688,14 @@ class WebApp extends pulumi.CustomResource {
   /// If apiKeyId is not set during creation, then Firebase automatically associates an apiKeyId with the WebApp.
   /// This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned.
   late final pulumi.Output<String> apiKeyId;
+
   /// The globally unique, Firebase-assigned identifier of the App.
   /// This identifier should be treated as an opaque token, as the data format is not specified.
   late final pulumi.Output<String> appId;
+
   /// The URLs where the `WebApp` is hosted.
   late final pulumi.Output<List<String>> appUrls;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -699,11 +703,14 @@ class WebApp extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The user-assigned display name of the App.
   late final pulumi.Output<String> displayName;
+
   /// The fully qualified resource name of the App, for example:
   /// projects/projectId/webApps/appId
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -712,19 +719,22 @@ class WebApp extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [WebApp]. {@macro pulumi_firebase_web_app_web_app_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  WebApp(
-    String name, {
-    WebAppArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:firebase/webApp:WebApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  WebApp(String name, {WebAppArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:firebase/webApp:WebApp',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     apiKeyId = registerOutput<String>('apiKeyId');
     appId = registerOutput<String>('appId');
-    appUrls = registerOutput<List<String>>('appUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    appUrls = registerOutput<List<String>>(
+      'appUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -750,14 +760,20 @@ class WebApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/webApp:WebApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/webApp:WebApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKeyId = registerOutput<String>('apiKeyId');
     appId = registerOutput<String>('appId');
-    appUrls = registerOutput<List<String>>('appUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    appUrls = registerOutput<List<String>>(
+      'appUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -775,10 +791,16 @@ class WebApp extends pulumi.CustomResource {
       ) {
     apiKeyId = registerOutput<String>('apiKeyId');
     appId = registerOutput<String>('appId');
-    appUrls = registerOutput<List<String>>('appUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    appUrls = registerOutput<List<String>>(
+      'appUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

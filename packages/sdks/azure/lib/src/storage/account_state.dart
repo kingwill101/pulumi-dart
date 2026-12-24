@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_azure_files_authentication.dart';
 import 'account_blob_properties.dart';
 import 'account_custom_domain.dart';
@@ -15,492 +16,377 @@ import 'account_share_properties.dart';
 import 'account_static_website.dart';
 
 /// Input properties used for looking up and filtering Account resources.
-class AccountState {
+class const AccountState({
   /// Defines the access tier for `BlobStorage`, `FileStorage` and `StorageV2` accounts. Valid options are `Hot`, `Cool`, `Cold`, `Smart` and `Premium`. Defaults to `Hot`.
-  final pulumi.Input<String?>? accessTier;
+  final pulumi.Input<String?>? accessTier,
+
   /// Defines the Kind of account. Valid options are `BlobStorage`, `BlockBlobStorage`, `FileStorage`, `Storage` and `StorageV2`. Defaults to `StorageV2`.
   ///
   /// &gt; **Note:** Changing the `accountKind` value from `Storage` to `StorageV2` will not trigger a force new on the storage account, it will only upgrade the existing storage account from `Storage` to `StorageV2` keeping the existing storage account in place.
-  final pulumi.Input<String?>? accountKind;
+  final pulumi.Input<String?>? accountKind,
+
   /// Defines the type of replication to use for this storage account. Valid options are `LRS`, `GRS`, `RAGRS`, `ZRS`, `GZRS` and `RAGZRS`. Changing this forces a new resource to be created when types `LRS`, `GRS` and `RAGRS` are changed to `ZRS`, `GZRS` or `RAGZRS` and vice versa.
-  final pulumi.Input<String?>? accountReplicationType;
+  final pulumi.Input<String?>? accountReplicationType,
+
   /// Defines the Tier to use for this storage account. Valid options are `Standard` and `Premium`. For `BlockBlobStorage` and `FileStorage` accounts only `Premium` is valid. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Blobs with a tier of `Premium` are of account kind `StorageV2`.
-  final pulumi.Input<String?>? accountTier;
+  final pulumi.Input<String?>? accountTier,
+
   /// Allow or disallow nested items within this Account to opt into being public. Defaults to `true`.
   ///
   /// &gt; **Note:** At this time `allowNestedItemsToBePublic` is only supported in the Public Cloud, China Cloud, and US Government Cloud.
-  final pulumi.Input<bool?>? allowNestedItemsToBePublic;
+  final pulumi.Input<bool?>? allowNestedItemsToBePublic,
+
   /// The permitted scope for copy operations between storage accounts. Possible values are `AAD`, `PrivateLink` and `All`.
-  final pulumi.Input<String?>? allowedCopyScope;
+  final pulumi.Input<String?>? allowedCopyScope,
+
   /// A `azureFilesAuthentication` block as defined below.
-  final pulumi.Input<AccountAzureFilesAuthentication?>? azureFilesAuthentication;
+  final pulumi.Input<AccountAzureFilesAuthentication?>?
+  azureFilesAuthentication,
+
   /// A `blobProperties` block as defined below.
-  final pulumi.Input<AccountBlobProperties?>? blobProperties;
+  final pulumi.Input<AccountBlobProperties?>? blobProperties,
+
   /// Should cross Tenant replication be enabled? Defaults to `false`.
-  final pulumi.Input<bool?>? crossTenantReplicationEnabled;
+  final pulumi.Input<bool?>? crossTenantReplicationEnabled,
+
   /// A `customDomain` block as documented below.
-  final pulumi.Input<AccountCustomDomain?>? customDomain;
+  final pulumi.Input<AccountCustomDomain?>? customDomain,
+
   /// A `customerManagedKey` block as documented below.
   ///
   /// &gt; **Note:** It's possible to define a Customer Managed Key both within either the `customerManagedKey` block or by using the `azure.storage.CustomerManagedKey` resource. However, it's not possible to use both methods to manage a Customer Managed Key for a Storage Account, since these will conflict. When using the `azure.storage.CustomerManagedKey` resource, you will need to use `ignoreChanges` on the `customerManagedKey` block.
-  final pulumi.Input<AccountCustomerManagedKey?>? customerManagedKey;
+  final pulumi.Input<AccountCustomerManagedKey?>? customerManagedKey,
+
   /// Default to Azure Active Directory authorization in the Azure portal when accessing the Storage Account. The default value is `false`
-  final pulumi.Input<bool?>? defaultToOauthAuthentication;
+  final pulumi.Input<bool?>? defaultToOauthAuthentication,
+
   /// Specifies which DNS endpoint type to use. Possible values are `Standard` and `AzureDnsZone`. Defaults to `Standard`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Azure DNS zone support requires `PartitionedDns` feature to be enabled. To enable this feature for your subscription, use the following command: `az feature register --namespace "Microsoft.Storage" --name "PartitionedDns"`.
-  final pulumi.Input<String?>? dnsEndpointType;
+  final pulumi.Input<String?>? dnsEndpointType,
+
   /// Specifies the Edge Zone within the Azure Region where this Storage Account should exist. Changing this forces a new Storage Account to be created.
-  final pulumi.Input<String?>? edgeZone;
+  final pulumi.Input<String?>? edgeZone,
+
   /// Boolean flag which forces HTTPS if enabled, see [here](https://docs.microsoft.com/azure/storage/storage-require-secure-transfer/) for more information. Defaults to `true`.
-  final pulumi.Input<bool?>? httpsTrafficOnlyEnabled;
+  final pulumi.Input<bool?>? httpsTrafficOnlyEnabled,
+
   /// An `identity` block as defined below.
-  final pulumi.Input<AccountIdentity?>? identity;
+  final pulumi.Input<AccountIdentity?>? identity,
+
   /// An `immutabilityPolicy` block as defined below. Changing this forces a new resource to be created.
-  final pulumi.Input<AccountImmutabilityPolicy?>? immutabilityPolicy;
+  final pulumi.Input<AccountImmutabilityPolicy?>? immutabilityPolicy,
+
   /// Is infrastructure encryption enabled? Changing this forces a new resource to be created. Defaults to `false`.
   ///
   /// &gt; **Note:** This can only be `true` when `accountKind` is `StorageV2` or when `accountTier` is `Premium` *and* `accountKind` is one of `BlockBlobStorage` or `FileStorage`.
-  final pulumi.Input<bool?>? infrastructureEncryptionEnabled;
+  final pulumi.Input<bool?>? infrastructureEncryptionEnabled,
+
   /// Is Hierarchical Namespace enabled? This can be used with Azure Data Lake Storage Gen 2 ([see here for more information](https://docs.microsoft.com/azure/storage/blobs/data-lake-storage-quickstart-create-account/)). Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can only be `true` when `accountTier` is `Standard` or when `accountTier` is `Premium` *and* `accountKind` is `BlockBlobStorage`
-  final pulumi.Input<bool?>? isHnsEnabled;
+  final pulumi.Input<bool?>? isHnsEnabled,
+
   /// Are Large File Shares Enabled? Defaults to `false`.
   ///
   /// &gt; **Note:** Large File Shares are enabled by default when using an `accountKind` of `FileStorage`.
-  final pulumi.Input<bool?>? largeFileShareEnabled;
+  final pulumi.Input<bool?>? largeFileShareEnabled,
+
   /// Is Local User Enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? localUserEnabled;
+  final pulumi.Input<bool?>? localUserEnabled,
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The minimum supported TLS version for the storage account. Possible values are `TLS1_0`, `TLS1_1` and `TLS1_2`. Defaults to `TLS1_2` for new storage accounts.
   ///
   /// &gt; **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more.
   ///
   /// &gt; **Note:** At this time `minTlsVersion` is only supported in the Public Cloud, China Cloud, and US Government Cloud.
-  final pulumi.Input<String?>? minTlsVersion;
+  final pulumi.Input<String?>? minTlsVersion,
+
   /// Specifies the name of the storage account. Only lowercase Alphanumeric characters allowed. Changing this forces a new resource to be created. This must be unique across the entire Azure service, not just within the resource group.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A `networkRules` block as documented below.
-  final pulumi.Input<AccountNetworkRules?>? networkRules;
+  final pulumi.Input<AccountNetworkRules?>? networkRules,
+
   /// Is NFSv3 protocol enabled? Changing this forces a new resource to be created. Defaults to `false`.
   ///
   /// &gt; **Note:** This can only be `true` when `accountTier` is `Standard` and `accountKind` is `StorageV2`, or `accountTier` is `Premium` and `accountKind` is `BlockBlobStorage`. Additionally, the `isHnsEnabled` is `true` and `accountReplicationType` must be `LRS` or `RAGRS`.
-  final pulumi.Input<bool?>? nfsv3Enabled;
+  final pulumi.Input<bool?>? nfsv3Enabled,
+
   /// The primary access key for the storage account.
-  final pulumi.Input<String?>? primaryAccessKey;
+  final pulumi.Input<String?>? primaryAccessKey,
+
   /// The connection string associated with the primary blob location.
-  final pulumi.Input<String?>? primaryBlobConnectionString;
+  final pulumi.Input<String?>? primaryBlobConnectionString,
+
   /// The endpoint URL for blob storage in the primary location.
-  final pulumi.Input<String?>? primaryBlobEndpoint;
+  final pulumi.Input<String?>? primaryBlobEndpoint,
+
   /// The hostname with port if applicable for blob storage in the primary location.
-  final pulumi.Input<String?>? primaryBlobHost;
+  final pulumi.Input<String?>? primaryBlobHost,
+
   /// The internet routing endpoint URL for blob storage in the primary location.
-  final pulumi.Input<String?>? primaryBlobInternetEndpoint;
+  final pulumi.Input<String?>? primaryBlobInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for blob storage in the primary location.
-  final pulumi.Input<String?>? primaryBlobInternetHost;
+  final pulumi.Input<String?>? primaryBlobInternetHost,
+
   /// The microsoft routing endpoint URL for blob storage in the primary location.
-  final pulumi.Input<String?>? primaryBlobMicrosoftEndpoint;
+  final pulumi.Input<String?>? primaryBlobMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for blob storage in the primary location.
-  final pulumi.Input<String?>? primaryBlobMicrosoftHost;
+  final pulumi.Input<String?>? primaryBlobMicrosoftHost,
+
   /// The connection string associated with the primary location.
-  final pulumi.Input<String?>? primaryConnectionString;
+  final pulumi.Input<String?>? primaryConnectionString,
+
   /// The endpoint URL for DFS storage in the primary location.
-  final pulumi.Input<String?>? primaryDfsEndpoint;
+  final pulumi.Input<String?>? primaryDfsEndpoint,
+
   /// The hostname with port if applicable for DFS storage in the primary location.
-  final pulumi.Input<String?>? primaryDfsHost;
+  final pulumi.Input<String?>? primaryDfsHost,
+
   /// The internet routing endpoint URL for DFS storage in the primary location.
-  final pulumi.Input<String?>? primaryDfsInternetEndpoint;
+  final pulumi.Input<String?>? primaryDfsInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for DFS storage in the primary location.
-  final pulumi.Input<String?>? primaryDfsInternetHost;
+  final pulumi.Input<String?>? primaryDfsInternetHost,
+
   /// The microsoft routing endpoint URL for DFS storage in the primary location.
-  final pulumi.Input<String?>? primaryDfsMicrosoftEndpoint;
+  final pulumi.Input<String?>? primaryDfsMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for DFS storage in the primary location.
-  final pulumi.Input<String?>? primaryDfsMicrosoftHost;
+  final pulumi.Input<String?>? primaryDfsMicrosoftHost,
+
   /// The endpoint URL for file storage in the primary location.
-  final pulumi.Input<String?>? primaryFileEndpoint;
+  final pulumi.Input<String?>? primaryFileEndpoint,
+
   /// The hostname with port if applicable for file storage in the primary location.
-  final pulumi.Input<String?>? primaryFileHost;
+  final pulumi.Input<String?>? primaryFileHost,
+
   /// The internet routing endpoint URL for file storage in the primary location.
-  final pulumi.Input<String?>? primaryFileInternetEndpoint;
+  final pulumi.Input<String?>? primaryFileInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for file storage in the primary location.
-  final pulumi.Input<String?>? primaryFileInternetHost;
+  final pulumi.Input<String?>? primaryFileInternetHost,
+
   /// The microsoft routing endpoint URL for file storage in the primary location.
-  final pulumi.Input<String?>? primaryFileMicrosoftEndpoint;
+  final pulumi.Input<String?>? primaryFileMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for file storage in the primary location.
-  final pulumi.Input<String?>? primaryFileMicrosoftHost;
+  final pulumi.Input<String?>? primaryFileMicrosoftHost,
+
   /// The primary location of the storage account.
-  final pulumi.Input<String?>? primaryLocation;
+  final pulumi.Input<String?>? primaryLocation,
+
   /// The endpoint URL for queue storage in the primary location.
-  final pulumi.Input<String?>? primaryQueueEndpoint;
+  final pulumi.Input<String?>? primaryQueueEndpoint,
+
   /// The hostname with port if applicable for queue storage in the primary location.
-  final pulumi.Input<String?>? primaryQueueHost;
+  final pulumi.Input<String?>? primaryQueueHost,
+
   /// The microsoft routing endpoint URL for queue storage in the primary location.
-  final pulumi.Input<String?>? primaryQueueMicrosoftEndpoint;
+  final pulumi.Input<String?>? primaryQueueMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for queue storage in the primary location.
-  final pulumi.Input<String?>? primaryQueueMicrosoftHost;
+  final pulumi.Input<String?>? primaryQueueMicrosoftHost,
+
   /// The endpoint URL for table storage in the primary location.
-  final pulumi.Input<String?>? primaryTableEndpoint;
+  final pulumi.Input<String?>? primaryTableEndpoint,
+
   /// The hostname with port if applicable for table storage in the primary location.
-  final pulumi.Input<String?>? primaryTableHost;
+  final pulumi.Input<String?>? primaryTableHost,
+
   /// The microsoft routing endpoint URL for table storage in the primary location.
-  final pulumi.Input<String?>? primaryTableMicrosoftEndpoint;
+  final pulumi.Input<String?>? primaryTableMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for table storage in the primary location.
-  final pulumi.Input<String?>? primaryTableMicrosoftHost;
+  final pulumi.Input<String?>? primaryTableMicrosoftHost,
+
   /// The endpoint URL for web storage in the primary location.
-  final pulumi.Input<String?>? primaryWebEndpoint;
+  final pulumi.Input<String?>? primaryWebEndpoint,
+
   /// The hostname with port if applicable for web storage in the primary location.
-  final pulumi.Input<String?>? primaryWebHost;
+  final pulumi.Input<String?>? primaryWebHost,
+
   /// The internet routing endpoint URL for web storage in the primary location.
-  final pulumi.Input<String?>? primaryWebInternetEndpoint;
+  final pulumi.Input<String?>? primaryWebInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for web storage in the primary location.
-  final pulumi.Input<String?>? primaryWebInternetHost;
+  final pulumi.Input<String?>? primaryWebInternetHost,
+
   /// The microsoft routing endpoint URL for web storage in the primary location.
-  final pulumi.Input<String?>? primaryWebMicrosoftEndpoint;
+  final pulumi.Input<String?>? primaryWebMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for web storage in the primary location.
-  final pulumi.Input<String?>? primaryWebMicrosoftHost;
+  final pulumi.Input<String?>? primaryWebMicrosoftHost,
+
   /// Specifies the version of the **provisioned** billing model (e.g. when `accountKind = "FileStorage"` for Storage File). Possible value is `V2`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? provisionedBillingModelVersion;
+  final pulumi.Input<String?>? provisionedBillingModelVersion,
+
   /// Whether the public network access is enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? publicNetworkAccessEnabled;
+  final pulumi.Input<bool?>? publicNetworkAccessEnabled,
+
   /// The encryption type of the queue service. Possible values are `Service` and `Account`. Changing this forces a new resource to be created. Default value is `Service`.
-  final pulumi.Input<String?>? queueEncryptionKeyType;
+  final pulumi.Input<String?>? queueEncryptionKeyType,
+
   /// A `queueProperties` block as defined below.
   ///
   /// &gt; **Note:** `queueProperties` can only be configured when `accountTier` is set to `Standard` and `accountKind` is set to either `Storage` or `StorageV2`.
-  final pulumi.Input<AccountQueueProperties?>? queueProperties;
+  final pulumi.Input<AccountQueueProperties?>? queueProperties,
+
   /// The name of the resource group in which to create the storage account. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// A `routing` block as defined below.
-  final pulumi.Input<AccountRouting?>? routing;
+  final pulumi.Input<AccountRouting?>? routing,
+
   /// A `sasPolicy` block as defined below.
-  final pulumi.Input<AccountSasPolicy?>? sasPolicy;
+  final pulumi.Input<AccountSasPolicy?>? sasPolicy,
+
   /// The secondary access key for the storage account.
-  final pulumi.Input<String?>? secondaryAccessKey;
+  final pulumi.Input<String?>? secondaryAccessKey,
+
   /// The connection string associated with the secondary blob location.
-  final pulumi.Input<String?>? secondaryBlobConnectionString;
+  final pulumi.Input<String?>? secondaryBlobConnectionString,
+
   /// The endpoint URL for blob storage in the secondary location.
-  final pulumi.Input<String?>? secondaryBlobEndpoint;
+  final pulumi.Input<String?>? secondaryBlobEndpoint,
+
   /// The hostname with port if applicable for blob storage in the secondary location.
-  final pulumi.Input<String?>? secondaryBlobHost;
+  final pulumi.Input<String?>? secondaryBlobHost,
+
   /// The internet routing endpoint URL for blob storage in the secondary location.
-  final pulumi.Input<String?>? secondaryBlobInternetEndpoint;
+  final pulumi.Input<String?>? secondaryBlobInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for blob storage in the secondary location.
-  final pulumi.Input<String?>? secondaryBlobInternetHost;
+  final pulumi.Input<String?>? secondaryBlobInternetHost,
+
   /// The microsoft routing endpoint URL for blob storage in the secondary location.
-  final pulumi.Input<String?>? secondaryBlobMicrosoftEndpoint;
+  final pulumi.Input<String?>? secondaryBlobMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for blob storage in the secondary location.
-  final pulumi.Input<String?>? secondaryBlobMicrosoftHost;
+  final pulumi.Input<String?>? secondaryBlobMicrosoftHost,
+
   /// The connection string associated with the secondary location.
-  final pulumi.Input<String?>? secondaryConnectionString;
+  final pulumi.Input<String?>? secondaryConnectionString,
+
   /// The endpoint URL for DFS storage in the secondary location.
-  final pulumi.Input<String?>? secondaryDfsEndpoint;
+  final pulumi.Input<String?>? secondaryDfsEndpoint,
+
   /// The hostname with port if applicable for DFS storage in the secondary location.
-  final pulumi.Input<String?>? secondaryDfsHost;
+  final pulumi.Input<String?>? secondaryDfsHost,
+
   /// The internet routing endpoint URL for DFS storage in the secondary location.
-  final pulumi.Input<String?>? secondaryDfsInternetEndpoint;
+  final pulumi.Input<String?>? secondaryDfsInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for DFS storage in the secondary location.
-  final pulumi.Input<String?>? secondaryDfsInternetHost;
+  final pulumi.Input<String?>? secondaryDfsInternetHost,
+
   /// The microsoft routing endpoint URL for DFS storage in the secondary location.
-  final pulumi.Input<String?>? secondaryDfsMicrosoftEndpoint;
+  final pulumi.Input<String?>? secondaryDfsMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for DFS storage in the secondary location.
-  final pulumi.Input<String?>? secondaryDfsMicrosoftHost;
+  final pulumi.Input<String?>? secondaryDfsMicrosoftHost,
+
   /// The endpoint URL for file storage in the secondary location.
-  final pulumi.Input<String?>? secondaryFileEndpoint;
+  final pulumi.Input<String?>? secondaryFileEndpoint,
+
   /// The hostname with port if applicable for file storage in the secondary location.
-  final pulumi.Input<String?>? secondaryFileHost;
+  final pulumi.Input<String?>? secondaryFileHost,
+
   /// The internet routing endpoint URL for file storage in the secondary location.
-  final pulumi.Input<String?>? secondaryFileInternetEndpoint;
+  final pulumi.Input<String?>? secondaryFileInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for file storage in the secondary location.
-  final pulumi.Input<String?>? secondaryFileInternetHost;
+  final pulumi.Input<String?>? secondaryFileInternetHost,
+
   /// The microsoft routing endpoint URL for file storage in the secondary location.
-  final pulumi.Input<String?>? secondaryFileMicrosoftEndpoint;
+  final pulumi.Input<String?>? secondaryFileMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for file storage in the secondary location.
-  final pulumi.Input<String?>? secondaryFileMicrosoftHost;
+  final pulumi.Input<String?>? secondaryFileMicrosoftHost,
+
   /// The secondary location of the storage account.
-  final pulumi.Input<String?>? secondaryLocation;
+  final pulumi.Input<String?>? secondaryLocation,
+
   /// The endpoint URL for queue storage in the secondary location.
-  final pulumi.Input<String?>? secondaryQueueEndpoint;
+  final pulumi.Input<String?>? secondaryQueueEndpoint,
+
   /// The hostname with port if applicable for queue storage in the secondary location.
-  final pulumi.Input<String?>? secondaryQueueHost;
+  final pulumi.Input<String?>? secondaryQueueHost,
+
   /// The microsoft routing endpoint URL for queue storage in the secondary location.
-  final pulumi.Input<String?>? secondaryQueueMicrosoftEndpoint;
+  final pulumi.Input<String?>? secondaryQueueMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for queue storage in the secondary location.
-  final pulumi.Input<String?>? secondaryQueueMicrosoftHost;
+  final pulumi.Input<String?>? secondaryQueueMicrosoftHost,
+
   /// The endpoint URL for table storage in the secondary location.
-  final pulumi.Input<String?>? secondaryTableEndpoint;
+  final pulumi.Input<String?>? secondaryTableEndpoint,
+
   /// The hostname with port if applicable for table storage in the secondary location.
-  final pulumi.Input<String?>? secondaryTableHost;
+  final pulumi.Input<String?>? secondaryTableHost,
+
   /// The microsoft routing endpoint URL for table storage in the secondary location.
-  final pulumi.Input<String?>? secondaryTableMicrosoftEndpoint;
+  final pulumi.Input<String?>? secondaryTableMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for table storage in the secondary location.
-  final pulumi.Input<String?>? secondaryTableMicrosoftHost;
+  final pulumi.Input<String?>? secondaryTableMicrosoftHost,
+
   /// The endpoint URL for web storage in the secondary location.
-  final pulumi.Input<String?>? secondaryWebEndpoint;
+  final pulumi.Input<String?>? secondaryWebEndpoint,
+
   /// The hostname with port if applicable for web storage in the secondary location.
-  final pulumi.Input<String?>? secondaryWebHost;
+  final pulumi.Input<String?>? secondaryWebHost,
+
   /// The internet routing endpoint URL for web storage in the secondary location.
-  final pulumi.Input<String?>? secondaryWebInternetEndpoint;
+  final pulumi.Input<String?>? secondaryWebInternetEndpoint,
+
   /// The internet routing hostname with port if applicable for web storage in the secondary location.
-  final pulumi.Input<String?>? secondaryWebInternetHost;
+  final pulumi.Input<String?>? secondaryWebInternetHost,
+
   /// The microsoft routing endpoint URL for web storage in the secondary location.
-  final pulumi.Input<String?>? secondaryWebMicrosoftEndpoint;
+  final pulumi.Input<String?>? secondaryWebMicrosoftEndpoint,
+
   /// The microsoft routing hostname with port if applicable for web storage in the secondary location.
-  final pulumi.Input<String?>? secondaryWebMicrosoftHost;
+  final pulumi.Input<String?>? secondaryWebMicrosoftHost,
+
   /// Boolean, enable SFTP for the storage account
   ///
   /// &gt; **Note:** SFTP support requires `isHnsEnabled` set to `true`. [More information on SFTP support can be found here](https://learn.microsoft.com/azure/storage/blobs/secure-file-transfer-protocol-support). Defaults to `false`
-  final pulumi.Input<bool?>? sftpEnabled;
+  final pulumi.Input<bool?>? sftpEnabled,
+
   /// A `shareProperties` block as defined below.
   ///
   /// &gt; **Note:** `shareProperties` can only be configured when either `accountTier` is `Standard` and `accountKind` is either `Storage` or `StorageV2` - or when `accountTier` is `Premium` and `accountKind` is `FileStorage`.
-  final pulumi.Input<AccountShareProperties?>? shareProperties;
+  final pulumi.Input<AccountShareProperties?>? shareProperties,
+
   /// Indicates whether the storage account permits requests to be authorized with the account access key via Shared Key. If false, then all requests, including shared access signatures, must be authorized with Azure Active Directory (Azure AD). Defaults to `true`.
   ///
   /// &gt; **Note:** Terraform uses Shared Key Authorisation to provision Storage Containers, Blobs and other items - when Shared Key Access is disabled, you will need to enable the `storageUseAzuread` flag in the Provider block to use Azure AD for authentication, however not all Azure Storage services support Active Directory authentication.
-  final pulumi.Input<bool?>? sharedAccessKeyEnabled;
+  final pulumi.Input<bool?>? sharedAccessKeyEnabled,
+
   /// A `staticWebsite` block as defined below.
   ///
   /// &gt; **Note:** `staticWebsite` can only be set when the `accountKind` is set to `StorageV2` or `BlockBlobStorage`.
   ///
   /// &gt; **Note:** If `staticWebsite` is specified, the service will automatically create a `azure.storage.Container` named `$web`.
-  final pulumi.Input<AccountStaticWebsite?>? staticWebsite;
+  final pulumi.Input<AccountStaticWebsite?>? staticWebsite,
+
   /// The encryption type of the table service. Possible values are `Service` and `Account`. Changing this forces a new resource to be created. Default value is `Service`.
   ///
   /// &gt; **Note:** `queueEncryptionKeyType` and `tableEncryptionKeyType` cannot be set to `Account` when `accountKind` is set `Storage`
-  final pulumi.Input<String?>? tableEncryptionKeyType;
+  final pulumi.Input<String?>? tableEncryptionKeyType,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [AccountState].
-  /// [accessTier] Defines the access tier for `BlobStorage`, `FileStorage` and `StorageV2` accounts. Valid options are `Hot`, `Cool`, `Cold`, `Smart` and `Premium`. Defaults to `Hot`.
-  /// [accountKind] Defines the Kind of account. Valid options are `BlobStorage`, `BlockBlobStorage`, `FileStorage`, `Storage` and `StorageV2`. Defaults to `StorageV2`.
-  /// [accountReplicationType] Defines the type of replication to use for this storage account. Valid options are `LRS`, `GRS`, `RAGRS`, `ZRS`, `GZRS` and `RAGZRS`. Changing this forces a new resource to be created when types `LRS`, `GRS` and `RAGRS` are changed to `ZRS`, `GZRS` or `RAGZRS` and vice versa.
-  /// [accountTier] Defines the Tier to use for this storage account. Valid options are `Standard` and `Premium`. For `BlockBlobStorage` and `FileStorage` accounts only `Premium` is valid. Changing this forces a new resource to be created.
-  /// [allowNestedItemsToBePublic] Allow or disallow nested items within this Account to opt into being public. Defaults to `true`.
-  /// [allowedCopyScope] The permitted scope for copy operations between storage accounts. Possible values are `AAD`, `PrivateLink` and `All`.
-  /// [azureFilesAuthentication] A `azureFilesAuthentication` block as defined below.
-  /// [blobProperties] A `blobProperties` block as defined below.
-  /// [crossTenantReplicationEnabled] Should cross Tenant replication be enabled? Defaults to `false`.
-  /// [customDomain] A `customDomain` block as documented below.
-  /// [customerManagedKey] A `customerManagedKey` block as documented below.
-  /// [defaultToOauthAuthentication] Default to Azure Active Directory authorization in the Azure portal when accessing the Storage Account. The default value is `false`
-  /// [dnsEndpointType] Specifies which DNS endpoint type to use. Possible values are `Standard` and `AzureDnsZone`. Defaults to `Standard`. Changing this forces a new resource to be created.
-  /// [edgeZone] Specifies the Edge Zone within the Azure Region where this Storage Account should exist. Changing this forces a new Storage Account to be created.
-  /// [httpsTrafficOnlyEnabled] Boolean flag which forces HTTPS if enabled, see [here](https://docs.microsoft.com/azure/storage/storage-require-secure-transfer/) for more information. Defaults to `true`.
-  /// [identity] An `identity` block as defined below.
-  /// [immutabilityPolicy] An `immutabilityPolicy` block as defined below. Changing this forces a new resource to be created.
-  /// [infrastructureEncryptionEnabled] Is infrastructure encryption enabled? Changing this forces a new resource to be created. Defaults to `false`.
-  /// [isHnsEnabled] Is Hierarchical Namespace enabled? This can be used with Azure Data Lake Storage Gen 2 ([see here for more information](https://docs.microsoft.com/azure/storage/blobs/data-lake-storage-quickstart-create-account/)). Changing this forces a new resource to be created.
-  /// [largeFileShareEnabled] Are Large File Shares Enabled? Defaults to `false`.
-  /// [localUserEnabled] Is Local User Enabled? Defaults to `true`.
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [minTlsVersion] The minimum supported TLS version for the storage account. Possible values are `TLS1_0`, `TLS1_1` and `TLS1_2`. Defaults to `TLS1_2` for new storage accounts.
-  /// [name] Specifies the name of the storage account. Only lowercase Alphanumeric characters allowed. Changing this forces a new resource to be created. This must be unique across the entire Azure service, not just within the resource group.
-  /// [networkRules] A `networkRules` block as documented below.
-  /// [nfsv3Enabled] Is NFSv3 protocol enabled? Changing this forces a new resource to be created. Defaults to `false`.
-  /// [primaryAccessKey] The primary access key for the storage account.
-  /// [primaryBlobConnectionString] The connection string associated with the primary blob location.
-  /// [primaryBlobEndpoint] The endpoint URL for blob storage in the primary location.
-  /// [primaryBlobHost] The hostname with port if applicable for blob storage in the primary location.
-  /// [primaryBlobInternetEndpoint] The internet routing endpoint URL for blob storage in the primary location.
-  /// [primaryBlobInternetHost] The internet routing hostname with port if applicable for blob storage in the primary location.
-  /// [primaryBlobMicrosoftEndpoint] The microsoft routing endpoint URL for blob storage in the primary location.
-  /// [primaryBlobMicrosoftHost] The microsoft routing hostname with port if applicable for blob storage in the primary location.
-  /// [primaryConnectionString] The connection string associated with the primary location.
-  /// [primaryDfsEndpoint] The endpoint URL for DFS storage in the primary location.
-  /// [primaryDfsHost] The hostname with port if applicable for DFS storage in the primary location.
-  /// [primaryDfsInternetEndpoint] The internet routing endpoint URL for DFS storage in the primary location.
-  /// [primaryDfsInternetHost] The internet routing hostname with port if applicable for DFS storage in the primary location.
-  /// [primaryDfsMicrosoftEndpoint] The microsoft routing endpoint URL for DFS storage in the primary location.
-  /// [primaryDfsMicrosoftHost] The microsoft routing hostname with port if applicable for DFS storage in the primary location.
-  /// [primaryFileEndpoint] The endpoint URL for file storage in the primary location.
-  /// [primaryFileHost] The hostname with port if applicable for file storage in the primary location.
-  /// [primaryFileInternetEndpoint] The internet routing endpoint URL for file storage in the primary location.
-  /// [primaryFileInternetHost] The internet routing hostname with port if applicable for file storage in the primary location.
-  /// [primaryFileMicrosoftEndpoint] The microsoft routing endpoint URL for file storage in the primary location.
-  /// [primaryFileMicrosoftHost] The microsoft routing hostname with port if applicable for file storage in the primary location.
-  /// [primaryLocation] The primary location of the storage account.
-  /// [primaryQueueEndpoint] The endpoint URL for queue storage in the primary location.
-  /// [primaryQueueHost] The hostname with port if applicable for queue storage in the primary location.
-  /// [primaryQueueMicrosoftEndpoint] The microsoft routing endpoint URL for queue storage in the primary location.
-  /// [primaryQueueMicrosoftHost] The microsoft routing hostname with port if applicable for queue storage in the primary location.
-  /// [primaryTableEndpoint] The endpoint URL for table storage in the primary location.
-  /// [primaryTableHost] The hostname with port if applicable for table storage in the primary location.
-  /// [primaryTableMicrosoftEndpoint] The microsoft routing endpoint URL for table storage in the primary location.
-  /// [primaryTableMicrosoftHost] The microsoft routing hostname with port if applicable for table storage in the primary location.
-  /// [primaryWebEndpoint] The endpoint URL for web storage in the primary location.
-  /// [primaryWebHost] The hostname with port if applicable for web storage in the primary location.
-  /// [primaryWebInternetEndpoint] The internet routing endpoint URL for web storage in the primary location.
-  /// [primaryWebInternetHost] The internet routing hostname with port if applicable for web storage in the primary location.
-  /// [primaryWebMicrosoftEndpoint] The microsoft routing endpoint URL for web storage in the primary location.
-  /// [primaryWebMicrosoftHost] The microsoft routing hostname with port if applicable for web storage in the primary location.
-  /// [provisionedBillingModelVersion] Specifies the version of the **provisioned** billing model (e.g. when `accountKind = "FileStorage"` for Storage File). Possible value is `V2`. Changing this forces a new resource to be created.
-  /// [publicNetworkAccessEnabled] Whether the public network access is enabled? Defaults to `true`.
-  /// [queueEncryptionKeyType] The encryption type of the queue service. Possible values are `Service` and `Account`. Changing this forces a new resource to be created. Default value is `Service`.
-  /// [queueProperties] A `queueProperties` block as defined below.
-  /// [resourceGroupName] The name of the resource group in which to create the storage account. Changing this forces a new resource to be created.
-  /// [routing] A `routing` block as defined below.
-  /// [sasPolicy] A `sasPolicy` block as defined below.
-  /// [secondaryAccessKey] The secondary access key for the storage account.
-  /// [secondaryBlobConnectionString] The connection string associated with the secondary blob location.
-  /// [secondaryBlobEndpoint] The endpoint URL for blob storage in the secondary location.
-  /// [secondaryBlobHost] The hostname with port if applicable for blob storage in the secondary location.
-  /// [secondaryBlobInternetEndpoint] The internet routing endpoint URL for blob storage in the secondary location.
-  /// [secondaryBlobInternetHost] The internet routing hostname with port if applicable for blob storage in the secondary location.
-  /// [secondaryBlobMicrosoftEndpoint] The microsoft routing endpoint URL for blob storage in the secondary location.
-  /// [secondaryBlobMicrosoftHost] The microsoft routing hostname with port if applicable for blob storage in the secondary location.
-  /// [secondaryConnectionString] The connection string associated with the secondary location.
-  /// [secondaryDfsEndpoint] The endpoint URL for DFS storage in the secondary location.
-  /// [secondaryDfsHost] The hostname with port if applicable for DFS storage in the secondary location.
-  /// [secondaryDfsInternetEndpoint] The internet routing endpoint URL for DFS storage in the secondary location.
-  /// [secondaryDfsInternetHost] The internet routing hostname with port if applicable for DFS storage in the secondary location.
-  /// [secondaryDfsMicrosoftEndpoint] The microsoft routing endpoint URL for DFS storage in the secondary location.
-  /// [secondaryDfsMicrosoftHost] The microsoft routing hostname with port if applicable for DFS storage in the secondary location.
-  /// [secondaryFileEndpoint] The endpoint URL for file storage in the secondary location.
-  /// [secondaryFileHost] The hostname with port if applicable for file storage in the secondary location.
-  /// [secondaryFileInternetEndpoint] The internet routing endpoint URL for file storage in the secondary location.
-  /// [secondaryFileInternetHost] The internet routing hostname with port if applicable for file storage in the secondary location.
-  /// [secondaryFileMicrosoftEndpoint] The microsoft routing endpoint URL for file storage in the secondary location.
-  /// [secondaryFileMicrosoftHost] The microsoft routing hostname with port if applicable for file storage in the secondary location.
-  /// [secondaryLocation] The secondary location of the storage account.
-  /// [secondaryQueueEndpoint] The endpoint URL for queue storage in the secondary location.
-  /// [secondaryQueueHost] The hostname with port if applicable for queue storage in the secondary location.
-  /// [secondaryQueueMicrosoftEndpoint] The microsoft routing endpoint URL for queue storage in the secondary location.
-  /// [secondaryQueueMicrosoftHost] The microsoft routing hostname with port if applicable for queue storage in the secondary location.
-  /// [secondaryTableEndpoint] The endpoint URL for table storage in the secondary location.
-  /// [secondaryTableHost] The hostname with port if applicable for table storage in the secondary location.
-  /// [secondaryTableMicrosoftEndpoint] The microsoft routing endpoint URL for table storage in the secondary location.
-  /// [secondaryTableMicrosoftHost] The microsoft routing hostname with port if applicable for table storage in the secondary location.
-  /// [secondaryWebEndpoint] The endpoint URL for web storage in the secondary location.
-  /// [secondaryWebHost] The hostname with port if applicable for web storage in the secondary location.
-  /// [secondaryWebInternetEndpoint] The internet routing endpoint URL for web storage in the secondary location.
-  /// [secondaryWebInternetHost] The internet routing hostname with port if applicable for web storage in the secondary location.
-  /// [secondaryWebMicrosoftEndpoint] The microsoft routing endpoint URL for web storage in the secondary location.
-  /// [secondaryWebMicrosoftHost] The microsoft routing hostname with port if applicable for web storage in the secondary location.
-  /// [sftpEnabled] Boolean, enable SFTP for the storage account
-  /// [shareProperties] A `shareProperties` block as defined below.
-  /// [sharedAccessKeyEnabled] Indicates whether the storage account permits requests to be authorized with the account access key via Shared Key. If false, then all requests, including shared access signatures, must be authorized with Azure Active Directory (Azure AD). Defaults to `true`.
-  /// [staticWebsite] A `staticWebsite` block as defined below.
-  /// [tableEncryptionKeyType] The encryption type of the table service. Possible values are `Service` and `Account`. Changing this forces a new resource to be created. Default value is `Service`.
-  /// [tags] A mapping of tags to assign to the resource.
-  const AccountState({
-    this.accessTier,
-    this.accountKind,
-    this.accountReplicationType,
-    this.accountTier,
-    this.allowNestedItemsToBePublic,
-    this.allowedCopyScope,
-    this.azureFilesAuthentication,
-    this.blobProperties,
-    this.crossTenantReplicationEnabled,
-    this.customDomain,
-    this.customerManagedKey,
-    this.defaultToOauthAuthentication,
-    this.dnsEndpointType,
-    this.edgeZone,
-    this.httpsTrafficOnlyEnabled,
-    this.identity,
-    this.immutabilityPolicy,
-    this.infrastructureEncryptionEnabled,
-    this.isHnsEnabled,
-    this.largeFileShareEnabled,
-    this.localUserEnabled,
-    this.location,
-    this.minTlsVersion,
-    this.name,
-    this.networkRules,
-    this.nfsv3Enabled,
-    this.primaryAccessKey,
-    this.primaryBlobConnectionString,
-    this.primaryBlobEndpoint,
-    this.primaryBlobHost,
-    this.primaryBlobInternetEndpoint,
-    this.primaryBlobInternetHost,
-    this.primaryBlobMicrosoftEndpoint,
-    this.primaryBlobMicrosoftHost,
-    this.primaryConnectionString,
-    this.primaryDfsEndpoint,
-    this.primaryDfsHost,
-    this.primaryDfsInternetEndpoint,
-    this.primaryDfsInternetHost,
-    this.primaryDfsMicrosoftEndpoint,
-    this.primaryDfsMicrosoftHost,
-    this.primaryFileEndpoint,
-    this.primaryFileHost,
-    this.primaryFileInternetEndpoint,
-    this.primaryFileInternetHost,
-    this.primaryFileMicrosoftEndpoint,
-    this.primaryFileMicrosoftHost,
-    this.primaryLocation,
-    this.primaryQueueEndpoint,
-    this.primaryQueueHost,
-    this.primaryQueueMicrosoftEndpoint,
-    this.primaryQueueMicrosoftHost,
-    this.primaryTableEndpoint,
-    this.primaryTableHost,
-    this.primaryTableMicrosoftEndpoint,
-    this.primaryTableMicrosoftHost,
-    this.primaryWebEndpoint,
-    this.primaryWebHost,
-    this.primaryWebInternetEndpoint,
-    this.primaryWebInternetHost,
-    this.primaryWebMicrosoftEndpoint,
-    this.primaryWebMicrosoftHost,
-    this.provisionedBillingModelVersion,
-    this.publicNetworkAccessEnabled,
-    this.queueEncryptionKeyType,
-    this.queueProperties,
-    this.resourceGroupName,
-    this.routing,
-    this.sasPolicy,
-    this.secondaryAccessKey,
-    this.secondaryBlobConnectionString,
-    this.secondaryBlobEndpoint,
-    this.secondaryBlobHost,
-    this.secondaryBlobInternetEndpoint,
-    this.secondaryBlobInternetHost,
-    this.secondaryBlobMicrosoftEndpoint,
-    this.secondaryBlobMicrosoftHost,
-    this.secondaryConnectionString,
-    this.secondaryDfsEndpoint,
-    this.secondaryDfsHost,
-    this.secondaryDfsInternetEndpoint,
-    this.secondaryDfsInternetHost,
-    this.secondaryDfsMicrosoftEndpoint,
-    this.secondaryDfsMicrosoftHost,
-    this.secondaryFileEndpoint,
-    this.secondaryFileHost,
-    this.secondaryFileInternetEndpoint,
-    this.secondaryFileInternetHost,
-    this.secondaryFileMicrosoftEndpoint,
-    this.secondaryFileMicrosoftHost,
-    this.secondaryLocation,
-    this.secondaryQueueEndpoint,
-    this.secondaryQueueHost,
-    this.secondaryQueueMicrosoftEndpoint,
-    this.secondaryQueueMicrosoftHost,
-    this.secondaryTableEndpoint,
-    this.secondaryTableHost,
-    this.secondaryTableMicrosoftEndpoint,
-    this.secondaryTableMicrosoftHost,
-    this.secondaryWebEndpoint,
-    this.secondaryWebHost,
-    this.secondaryWebInternetEndpoint,
-    this.secondaryWebInternetHost,
-    this.secondaryWebMicrosoftEndpoint,
-    this.secondaryWebMicrosoftHost,
-    this.sftpEnabled,
-    this.shareProperties,
-    this.sharedAccessKeyEnabled,
-    this.staticWebsite,
-    this.tableEncryptionKeyType,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessTier': ?accessTier,
@@ -509,17 +395,41 @@ class AccountState {
       'accountTier': ?accountTier,
       'allowNestedItemsToBePublic': ?allowNestedItemsToBePublic,
       'allowedCopyScope': ?allowedCopyScope,
-      'azureFilesAuthentication': ?pulumi.Input.mapOptionalInputValue<AccountAzureFilesAuthentication, Map<String, dynamic>>(azureFilesAuthentication, (value) => value.toMap()),
-      'blobProperties': ?pulumi.Input.mapOptionalInputValue<AccountBlobProperties, Map<String, dynamic>>(blobProperties, (value) => value.toMap()),
+      'azureFilesAuthentication':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountAzureFilesAuthentication,
+            Map<String, dynamic>
+          >(azureFilesAuthentication, (value) => value.toMap()),
+      'blobProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountBlobProperties,
+            Map<String, dynamic>
+          >(blobProperties, (value) => value.toMap()),
       'crossTenantReplicationEnabled': ?crossTenantReplicationEnabled,
-      'customDomain': ?pulumi.Input.mapOptionalInputValue<AccountCustomDomain, Map<String, dynamic>>(customDomain, (value) => value.toMap()),
-      'customerManagedKey': ?pulumi.Input.mapOptionalInputValue<AccountCustomerManagedKey, Map<String, dynamic>>(customerManagedKey, (value) => value.toMap()),
+      'customDomain':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountCustomDomain,
+            Map<String, dynamic>
+          >(customDomain, (value) => value.toMap()),
+      'customerManagedKey':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountCustomerManagedKey,
+            Map<String, dynamic>
+          >(customerManagedKey, (value) => value.toMap()),
       'defaultToOauthAuthentication': ?defaultToOauthAuthentication,
       'dnsEndpointType': ?dnsEndpointType,
       'edgeZone': ?edgeZone,
       'httpsTrafficOnlyEnabled': ?httpsTrafficOnlyEnabled,
-      'identity': ?pulumi.Input.mapOptionalInputValue<AccountIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
-      'immutabilityPolicy': ?pulumi.Input.mapOptionalInputValue<AccountImmutabilityPolicy, Map<String, dynamic>>(immutabilityPolicy, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
+      'immutabilityPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountImmutabilityPolicy,
+            Map<String, dynamic>
+          >(immutabilityPolicy, (value) => value.toMap()),
       'infrastructureEncryptionEnabled': ?infrastructureEncryptionEnabled,
       'isHnsEnabled': ?isHnsEnabled,
       'largeFileShareEnabled': ?largeFileShareEnabled,
@@ -527,7 +437,11 @@ class AccountState {
       'location': ?location,
       'minTlsVersion': ?minTlsVersion,
       'name': ?name,
-      'networkRules': ?pulumi.Input.mapOptionalInputValue<AccountNetworkRules, Map<String, dynamic>>(networkRules, (value) => value.toMap()),
+      'networkRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountNetworkRules,
+            Map<String, dynamic>
+          >(networkRules, (value) => value.toMap()),
       'nfsv3Enabled': ?nfsv3Enabled,
       'primaryAccessKey': ?primaryAccessKey,
       'primaryBlobConnectionString': ?primaryBlobConnectionString,
@@ -568,10 +482,22 @@ class AccountState {
       'provisionedBillingModelVersion': ?provisionedBillingModelVersion,
       'publicNetworkAccessEnabled': ?publicNetworkAccessEnabled,
       'queueEncryptionKeyType': ?queueEncryptionKeyType,
-      'queueProperties': ?pulumi.Input.mapOptionalInputValue<AccountQueueProperties, Map<String, dynamic>>(queueProperties, (value) => value.toMap()),
+      'queueProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountQueueProperties,
+            Map<String, dynamic>
+          >(queueProperties, (value) => value.toMap()),
       'resourceGroupName': ?resourceGroupName,
-      'routing': ?pulumi.Input.mapOptionalInputValue<AccountRouting, Map<String, dynamic>>(routing, (value) => value.toMap()),
-      'sasPolicy': ?pulumi.Input.mapOptionalInputValue<AccountSasPolicy, Map<String, dynamic>>(sasPolicy, (value) => value.toMap()),
+      'routing':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountRouting,
+            Map<String, dynamic>
+          >(routing, (value) => value.toMap()),
+      'sasPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountSasPolicy,
+            Map<String, dynamic>
+          >(sasPolicy, (value) => value.toMap()),
       'secondaryAccessKey': ?secondaryAccessKey,
       'secondaryBlobConnectionString': ?secondaryBlobConnectionString,
       'secondaryBlobEndpoint': ?secondaryBlobEndpoint,
@@ -609,127 +535,465 @@ class AccountState {
       'secondaryWebMicrosoftEndpoint': ?secondaryWebMicrosoftEndpoint,
       'secondaryWebMicrosoftHost': ?secondaryWebMicrosoftHost,
       'sftpEnabled': ?sftpEnabled,
-      'shareProperties': ?pulumi.Input.mapOptionalInputValue<AccountShareProperties, Map<String, dynamic>>(shareProperties, (value) => value.toMap()),
+      'shareProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountShareProperties,
+            Map<String, dynamic>
+          >(shareProperties, (value) => value.toMap()),
       'sharedAccessKeyEnabled': ?sharedAccessKeyEnabled,
-      'staticWebsite': ?pulumi.Input.mapOptionalInputValue<AccountStaticWebsite, Map<String, dynamic>>(staticWebsite, (value) => value.toMap()),
+      'staticWebsite':
+          ?pulumi.Input.mapOptionalInputValue<
+            AccountStaticWebsite,
+            Map<String, dynamic>
+          >(staticWebsite, (value) => value.toMap()),
       'tableEncryptionKeyType': ?tableEncryptionKeyType,
       'tags': ?tags,
     };
   }
 
-  factory AccountState.fromMap(Map<String, dynamic> map) {
-    return AccountState(
-      accessTier: (() { final guardedValue = map['accessTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accountKind: (() { final guardedValue = map['accountKind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accountReplicationType: (() { final guardedValue = map['accountReplicationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accountTier: (() { final guardedValue = map['accountTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      allowNestedItemsToBePublic: (() { final guardedValue = map['allowNestedItemsToBePublic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      allowedCopyScope: (() { final guardedValue = map['allowedCopyScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureFilesAuthentication: (() { final guardedValue = map['azureFilesAuthentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountAzureFilesAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      blobProperties: (() { final guardedValue = map['blobProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountBlobProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      crossTenantReplicationEnabled: (() { final guardedValue = map['crossTenantReplicationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      customDomain: (() { final guardedValue = map['customDomain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountCustomDomain.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      customerManagedKey: (() { final guardedValue = map['customerManagedKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountCustomerManagedKey.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      defaultToOauthAuthentication: (() { final guardedValue = map['defaultToOauthAuthentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dnsEndpointType: (() { final guardedValue = map['dnsEndpointType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      edgeZone: (() { final guardedValue = map['edgeZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      httpsTrafficOnlyEnabled: (() { final guardedValue = map['httpsTrafficOnlyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      immutabilityPolicy: (() { final guardedValue = map['immutabilityPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountImmutabilityPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      infrastructureEncryptionEnabled: (() { final guardedValue = map['infrastructureEncryptionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isHnsEnabled: (() { final guardedValue = map['isHnsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      largeFileShareEnabled: (() { final guardedValue = map['largeFileShareEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      localUserEnabled: (() { final guardedValue = map['localUserEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minTlsVersion: (() { final guardedValue = map['minTlsVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkRules: (() { final guardedValue = map['networkRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountNetworkRules.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      nfsv3Enabled: (() { final guardedValue = map['nfsv3Enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      primaryAccessKey: (() { final guardedValue = map['primaryAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobConnectionString: (() { final guardedValue = map['primaryBlobConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobEndpoint: (() { final guardedValue = map['primaryBlobEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobHost: (() { final guardedValue = map['primaryBlobHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobInternetEndpoint: (() { final guardedValue = map['primaryBlobInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobInternetHost: (() { final guardedValue = map['primaryBlobInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobMicrosoftEndpoint: (() { final guardedValue = map['primaryBlobMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryBlobMicrosoftHost: (() { final guardedValue = map['primaryBlobMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryConnectionString: (() { final guardedValue = map['primaryConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryDfsEndpoint: (() { final guardedValue = map['primaryDfsEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryDfsHost: (() { final guardedValue = map['primaryDfsHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryDfsInternetEndpoint: (() { final guardedValue = map['primaryDfsInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryDfsInternetHost: (() { final guardedValue = map['primaryDfsInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryDfsMicrosoftEndpoint: (() { final guardedValue = map['primaryDfsMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryDfsMicrosoftHost: (() { final guardedValue = map['primaryDfsMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFileEndpoint: (() { final guardedValue = map['primaryFileEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFileHost: (() { final guardedValue = map['primaryFileHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFileInternetEndpoint: (() { final guardedValue = map['primaryFileInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFileInternetHost: (() { final guardedValue = map['primaryFileInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFileMicrosoftEndpoint: (() { final guardedValue = map['primaryFileMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFileMicrosoftHost: (() { final guardedValue = map['primaryFileMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryLocation: (() { final guardedValue = map['primaryLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryQueueEndpoint: (() { final guardedValue = map['primaryQueueEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryQueueHost: (() { final guardedValue = map['primaryQueueHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryQueueMicrosoftEndpoint: (() { final guardedValue = map['primaryQueueMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryQueueMicrosoftHost: (() { final guardedValue = map['primaryQueueMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryTableEndpoint: (() { final guardedValue = map['primaryTableEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryTableHost: (() { final guardedValue = map['primaryTableHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryTableMicrosoftEndpoint: (() { final guardedValue = map['primaryTableMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryTableMicrosoftHost: (() { final guardedValue = map['primaryTableMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryWebEndpoint: (() { final guardedValue = map['primaryWebEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryWebHost: (() { final guardedValue = map['primaryWebHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryWebInternetEndpoint: (() { final guardedValue = map['primaryWebInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryWebInternetHost: (() { final guardedValue = map['primaryWebInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryWebMicrosoftEndpoint: (() { final guardedValue = map['primaryWebMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryWebMicrosoftHost: (() { final guardedValue = map['primaryWebMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisionedBillingModelVersion: (() { final guardedValue = map['provisionedBillingModelVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccessEnabled: (() { final guardedValue = map['publicNetworkAccessEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      queueEncryptionKeyType: (() { final guardedValue = map['queueEncryptionKeyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queueProperties: (() { final guardedValue = map['queueProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountQueueProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routing: (() { final guardedValue = map['routing']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountRouting.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sasPolicy: (() { final guardedValue = map['sasPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountSasPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      secondaryAccessKey: (() { final guardedValue = map['secondaryAccessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobConnectionString: (() { final guardedValue = map['secondaryBlobConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobEndpoint: (() { final guardedValue = map['secondaryBlobEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobHost: (() { final guardedValue = map['secondaryBlobHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobInternetEndpoint: (() { final guardedValue = map['secondaryBlobInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobInternetHost: (() { final guardedValue = map['secondaryBlobInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobMicrosoftEndpoint: (() { final guardedValue = map['secondaryBlobMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryBlobMicrosoftHost: (() { final guardedValue = map['secondaryBlobMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryConnectionString: (() { final guardedValue = map['secondaryConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryDfsEndpoint: (() { final guardedValue = map['secondaryDfsEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryDfsHost: (() { final guardedValue = map['secondaryDfsHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryDfsInternetEndpoint: (() { final guardedValue = map['secondaryDfsInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryDfsInternetHost: (() { final guardedValue = map['secondaryDfsInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryDfsMicrosoftEndpoint: (() { final guardedValue = map['secondaryDfsMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryDfsMicrosoftHost: (() { final guardedValue = map['secondaryDfsMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryFileEndpoint: (() { final guardedValue = map['secondaryFileEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryFileHost: (() { final guardedValue = map['secondaryFileHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryFileInternetEndpoint: (() { final guardedValue = map['secondaryFileInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryFileInternetHost: (() { final guardedValue = map['secondaryFileInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryFileMicrosoftEndpoint: (() { final guardedValue = map['secondaryFileMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryFileMicrosoftHost: (() { final guardedValue = map['secondaryFileMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryLocation: (() { final guardedValue = map['secondaryLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryQueueEndpoint: (() { final guardedValue = map['secondaryQueueEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryQueueHost: (() { final guardedValue = map['secondaryQueueHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryQueueMicrosoftEndpoint: (() { final guardedValue = map['secondaryQueueMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryQueueMicrosoftHost: (() { final guardedValue = map['secondaryQueueMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryTableEndpoint: (() { final guardedValue = map['secondaryTableEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryTableHost: (() { final guardedValue = map['secondaryTableHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryTableMicrosoftEndpoint: (() { final guardedValue = map['secondaryTableMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryTableMicrosoftHost: (() { final guardedValue = map['secondaryTableMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryWebEndpoint: (() { final guardedValue = map['secondaryWebEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryWebHost: (() { final guardedValue = map['secondaryWebHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryWebInternetEndpoint: (() { final guardedValue = map['secondaryWebInternetEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryWebInternetHost: (() { final guardedValue = map['secondaryWebInternetHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryWebMicrosoftEndpoint: (() { final guardedValue = map['secondaryWebMicrosoftEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryWebMicrosoftHost: (() { final guardedValue = map['secondaryWebMicrosoftHost']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sftpEnabled: (() { final guardedValue = map['sftpEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      shareProperties: (() { final guardedValue = map['shareProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountShareProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      sharedAccessKeyEnabled: (() { final guardedValue = map['sharedAccessKeyEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      staticWebsite: (() { final guardedValue = map['staticWebsite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AccountStaticWebsite.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tableEncryptionKeyType: (() { final guardedValue = map['tableEncryptionKeyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessTier: pulumi.decodeOptionalInput(
+        map['accessTier'],
+        pulumi.decodeString,
+      ),
+      accountKind: pulumi.decodeOptionalInput(
+        map['accountKind'],
+        pulumi.decodeString,
+      ),
+      accountReplicationType: pulumi.decodeOptionalInput(
+        map['accountReplicationType'],
+        pulumi.decodeString,
+      ),
+      accountTier: pulumi.decodeOptionalInput(
+        map['accountTier'],
+        pulumi.decodeString,
+      ),
+      allowNestedItemsToBePublic: pulumi.decodeOptionalInput(
+        map['allowNestedItemsToBePublic'],
+        pulumi.decodeBool,
+      ),
+      allowedCopyScope: pulumi.decodeOptionalInput(
+        map['allowedCopyScope'],
+        pulumi.decodeString,
+      ),
+      azureFilesAuthentication: pulumi.decodeOptionalObjectInput(
+        map['azureFilesAuthentication'],
+        AccountAzureFilesAuthentication.fromMap,
+      ),
+      blobProperties: pulumi.decodeOptionalObjectInput(
+        map['blobProperties'],
+        AccountBlobProperties.fromMap,
+      ),
+      crossTenantReplicationEnabled: pulumi.decodeOptionalInput(
+        map['crossTenantReplicationEnabled'],
+        pulumi.decodeBool,
+      ),
+      customDomain: pulumi.decodeOptionalObjectInput(
+        map['customDomain'],
+        AccountCustomDomain.fromMap,
+      ),
+      customerManagedKey: pulumi.decodeOptionalObjectInput(
+        map['customerManagedKey'],
+        AccountCustomerManagedKey.fromMap,
+      ),
+      defaultToOauthAuthentication: pulumi.decodeOptionalInput(
+        map['defaultToOauthAuthentication'],
+        pulumi.decodeBool,
+      ),
+      dnsEndpointType: pulumi.decodeOptionalInput(
+        map['dnsEndpointType'],
+        pulumi.decodeString,
+      ),
+      edgeZone: pulumi.decodeOptionalInput(
+        map['edgeZone'],
+        pulumi.decodeString,
+      ),
+      httpsTrafficOnlyEnabled: pulumi.decodeOptionalInput(
+        map['httpsTrafficOnlyEnabled'],
+        pulumi.decodeBool,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        AccountIdentity.fromMap,
+      ),
+      immutabilityPolicy: pulumi.decodeOptionalObjectInput(
+        map['immutabilityPolicy'],
+        AccountImmutabilityPolicy.fromMap,
+      ),
+      infrastructureEncryptionEnabled: pulumi.decodeOptionalInput(
+        map['infrastructureEncryptionEnabled'],
+        pulumi.decodeBool,
+      ),
+      isHnsEnabled: pulumi.decodeOptionalInput(
+        map['isHnsEnabled'],
+        pulumi.decodeBool,
+      ),
+      largeFileShareEnabled: pulumi.decodeOptionalInput(
+        map['largeFileShareEnabled'],
+        pulumi.decodeBool,
+      ),
+      localUserEnabled: pulumi.decodeOptionalInput(
+        map['localUserEnabled'],
+        pulumi.decodeBool,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      minTlsVersion: pulumi.decodeOptionalInput(
+        map['minTlsVersion'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkRules: pulumi.decodeOptionalObjectInput(
+        map['networkRules'],
+        AccountNetworkRules.fromMap,
+      ),
+      nfsv3Enabled: pulumi.decodeOptionalInput(
+        map['nfsv3Enabled'],
+        pulumi.decodeBool,
+      ),
+      primaryAccessKey: pulumi.decodeOptionalInput(
+        map['primaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      primaryBlobConnectionString: pulumi.decodeOptionalInput(
+        map['primaryBlobConnectionString'],
+        pulumi.decodeString,
+      ),
+      primaryBlobEndpoint: pulumi.decodeOptionalInput(
+        map['primaryBlobEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryBlobHost: pulumi.decodeOptionalInput(
+        map['primaryBlobHost'],
+        pulumi.decodeString,
+      ),
+      primaryBlobInternetEndpoint: pulumi.decodeOptionalInput(
+        map['primaryBlobInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryBlobInternetHost: pulumi.decodeOptionalInput(
+        map['primaryBlobInternetHost'],
+        pulumi.decodeString,
+      ),
+      primaryBlobMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['primaryBlobMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryBlobMicrosoftHost: pulumi.decodeOptionalInput(
+        map['primaryBlobMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      primaryConnectionString: pulumi.decodeOptionalInput(
+        map['primaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      primaryDfsEndpoint: pulumi.decodeOptionalInput(
+        map['primaryDfsEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryDfsHost: pulumi.decodeOptionalInput(
+        map['primaryDfsHost'],
+        pulumi.decodeString,
+      ),
+      primaryDfsInternetEndpoint: pulumi.decodeOptionalInput(
+        map['primaryDfsInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryDfsInternetHost: pulumi.decodeOptionalInput(
+        map['primaryDfsInternetHost'],
+        pulumi.decodeString,
+      ),
+      primaryDfsMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['primaryDfsMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryDfsMicrosoftHost: pulumi.decodeOptionalInput(
+        map['primaryDfsMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      primaryFileEndpoint: pulumi.decodeOptionalInput(
+        map['primaryFileEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryFileHost: pulumi.decodeOptionalInput(
+        map['primaryFileHost'],
+        pulumi.decodeString,
+      ),
+      primaryFileInternetEndpoint: pulumi.decodeOptionalInput(
+        map['primaryFileInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryFileInternetHost: pulumi.decodeOptionalInput(
+        map['primaryFileInternetHost'],
+        pulumi.decodeString,
+      ),
+      primaryFileMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['primaryFileMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryFileMicrosoftHost: pulumi.decodeOptionalInput(
+        map['primaryFileMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      primaryLocation: pulumi.decodeOptionalInput(
+        map['primaryLocation'],
+        pulumi.decodeString,
+      ),
+      primaryQueueEndpoint: pulumi.decodeOptionalInput(
+        map['primaryQueueEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryQueueHost: pulumi.decodeOptionalInput(
+        map['primaryQueueHost'],
+        pulumi.decodeString,
+      ),
+      primaryQueueMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['primaryQueueMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryQueueMicrosoftHost: pulumi.decodeOptionalInput(
+        map['primaryQueueMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      primaryTableEndpoint: pulumi.decodeOptionalInput(
+        map['primaryTableEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryTableHost: pulumi.decodeOptionalInput(
+        map['primaryTableHost'],
+        pulumi.decodeString,
+      ),
+      primaryTableMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['primaryTableMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryTableMicrosoftHost: pulumi.decodeOptionalInput(
+        map['primaryTableMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      primaryWebEndpoint: pulumi.decodeOptionalInput(
+        map['primaryWebEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryWebHost: pulumi.decodeOptionalInput(
+        map['primaryWebHost'],
+        pulumi.decodeString,
+      ),
+      primaryWebInternetEndpoint: pulumi.decodeOptionalInput(
+        map['primaryWebInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryWebInternetHost: pulumi.decodeOptionalInput(
+        map['primaryWebInternetHost'],
+        pulumi.decodeString,
+      ),
+      primaryWebMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['primaryWebMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      primaryWebMicrosoftHost: pulumi.decodeOptionalInput(
+        map['primaryWebMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      provisionedBillingModelVersion: pulumi.decodeOptionalInput(
+        map['provisionedBillingModelVersion'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccessEnabled: pulumi.decodeOptionalInput(
+        map['publicNetworkAccessEnabled'],
+        pulumi.decodeBool,
+      ),
+      queueEncryptionKeyType: pulumi.decodeOptionalInput(
+        map['queueEncryptionKeyType'],
+        pulumi.decodeString,
+      ),
+      queueProperties: pulumi.decodeOptionalObjectInput(
+        map['queueProperties'],
+        AccountQueueProperties.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routing: pulumi.decodeOptionalObjectInput(
+        map['routing'],
+        AccountRouting.fromMap,
+      ),
+      sasPolicy: pulumi.decodeOptionalObjectInput(
+        map['sasPolicy'],
+        AccountSasPolicy.fromMap,
+      ),
+      secondaryAccessKey: pulumi.decodeOptionalInput(
+        map['secondaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobConnectionString: pulumi.decodeOptionalInput(
+        map['secondaryBlobConnectionString'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryBlobEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobHost: pulumi.decodeOptionalInput(
+        map['secondaryBlobHost'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobInternetEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryBlobInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobInternetHost: pulumi.decodeOptionalInput(
+        map['secondaryBlobInternetHost'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryBlobMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryBlobMicrosoftHost: pulumi.decodeOptionalInput(
+        map['secondaryBlobMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      secondaryConnectionString: pulumi.decodeOptionalInput(
+        map['secondaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      secondaryDfsEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryDfsEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryDfsHost: pulumi.decodeOptionalInput(
+        map['secondaryDfsHost'],
+        pulumi.decodeString,
+      ),
+      secondaryDfsInternetEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryDfsInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryDfsInternetHost: pulumi.decodeOptionalInput(
+        map['secondaryDfsInternetHost'],
+        pulumi.decodeString,
+      ),
+      secondaryDfsMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryDfsMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryDfsMicrosoftHost: pulumi.decodeOptionalInput(
+        map['secondaryDfsMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      secondaryFileEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryFileEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryFileHost: pulumi.decodeOptionalInput(
+        map['secondaryFileHost'],
+        pulumi.decodeString,
+      ),
+      secondaryFileInternetEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryFileInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryFileInternetHost: pulumi.decodeOptionalInput(
+        map['secondaryFileInternetHost'],
+        pulumi.decodeString,
+      ),
+      secondaryFileMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryFileMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryFileMicrosoftHost: pulumi.decodeOptionalInput(
+        map['secondaryFileMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      secondaryLocation: pulumi.decodeOptionalInput(
+        map['secondaryLocation'],
+        pulumi.decodeString,
+      ),
+      secondaryQueueEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryQueueEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryQueueHost: pulumi.decodeOptionalInput(
+        map['secondaryQueueHost'],
+        pulumi.decodeString,
+      ),
+      secondaryQueueMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryQueueMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryQueueMicrosoftHost: pulumi.decodeOptionalInput(
+        map['secondaryQueueMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      secondaryTableEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryTableEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryTableHost: pulumi.decodeOptionalInput(
+        map['secondaryTableHost'],
+        pulumi.decodeString,
+      ),
+      secondaryTableMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryTableMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryTableMicrosoftHost: pulumi.decodeOptionalInput(
+        map['secondaryTableMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      secondaryWebEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryWebEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryWebHost: pulumi.decodeOptionalInput(
+        map['secondaryWebHost'],
+        pulumi.decodeString,
+      ),
+      secondaryWebInternetEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryWebInternetEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryWebInternetHost: pulumi.decodeOptionalInput(
+        map['secondaryWebInternetHost'],
+        pulumi.decodeString,
+      ),
+      secondaryWebMicrosoftEndpoint: pulumi.decodeOptionalInput(
+        map['secondaryWebMicrosoftEndpoint'],
+        pulumi.decodeString,
+      ),
+      secondaryWebMicrosoftHost: pulumi.decodeOptionalInput(
+        map['secondaryWebMicrosoftHost'],
+        pulumi.decodeString,
+      ),
+      sftpEnabled: pulumi.decodeOptionalInput(
+        map['sftpEnabled'],
+        pulumi.decodeBool,
+      ),
+      shareProperties: pulumi.decodeOptionalObjectInput(
+        map['shareProperties'],
+        AccountShareProperties.fromMap,
+      ),
+      sharedAccessKeyEnabled: pulumi.decodeOptionalInput(
+        map['sharedAccessKeyEnabled'],
+        pulumi.decodeBool,
+      ),
+      staticWebsite: pulumi.decodeOptionalObjectInput(
+        map['staticWebsite'],
+        AccountStaticWebsite.fromMap,
+      ),
+      tableEncryptionKeyType: pulumi.decodeOptionalInput(
+        map['tableEncryptionKeyType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

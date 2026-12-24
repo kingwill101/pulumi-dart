@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specify what to do with extra properties when executing a request.
-enum ValidationOptionsUndeclaredProperties implements pulumi.PulumiEnum<String> {
+enum ValidationOptionsUndeclaredProperties(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   include("INCLUDE"),
   ignore("IGNORE"),
@@ -9,16 +10,16 @@ enum ValidationOptionsUndeclaredProperties implements pulumi.PulumiEnum<String> 
   ignoreWithWarnings("IGNORE_WITH_WARNINGS"),
   fail("FAIL");
 
-  const ValidationOptionsUndeclaredProperties(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ValidationOptionsUndeclaredProperties fromValue(String value) {
-    for (final item in ValidationOptionsUndeclaredProperties.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ValidationOptionsUndeclaredProperties value: $value');
-  }
+  static ValidationOptionsUndeclaredProperties fromValue(String value) =>
+      switch (value) {
+        "UNKNOWN" => .unknown,
+        "INCLUDE" => .include,
+        "IGNORE" => .ignore,
+        "INCLUDE_WITH_WARNINGS" => .includeWithWarnings,
+        "IGNORE_WITH_WARNINGS" => .ignoreWithWarnings,
+        "FAIL" => .fail,
+        _ => throw ArgumentError(
+          'Unknown ValidationOptionsUndeclaredProperties value: $value',
+        ),
+      };
 }

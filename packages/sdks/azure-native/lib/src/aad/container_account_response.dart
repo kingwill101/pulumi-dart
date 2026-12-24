@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container Account Description
-class ContainerAccountResponse {
+class const ContainerAccountResponse({
   /// The account name
-  final pulumi.Input<String?>? accountName;
+  final pulumi.Input<String?>? accountName,
+
   /// The account password
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The account spn
-  final pulumi.Input<String?>? spn;
-
-  /// Creates a new [ContainerAccountResponse].
-  /// [accountName] The account name
-  /// [password] The account password
-  /// [spn] The account spn
-  const ContainerAccountResponse({
-    this.accountName,
-    this.password,
-    this.spn,
-  });
-
+  final pulumi.Input<String?>? spn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': ?accountName,
@@ -29,11 +21,17 @@ class ContainerAccountResponse {
     };
   }
 
-  factory ContainerAccountResponse.fromMap(Map<String, dynamic> map) {
-    return ContainerAccountResponse(
-      accountName: (() { final guardedValue = map['accountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      spn: (() { final guardedValue = map['spn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeOptionalInput(
+        map['accountName'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      spn: pulumi.decodeOptionalInput(map['spn'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_policies_exclusive_args.dart';
 import 'group_policies_exclusive_state.dart';
 
@@ -256,6 +257,7 @@ import 'group_policies_exclusive_state.dart';
 class GroupPoliciesExclusive extends pulumi.CustomResource {
   /// IAM group name.
   late final pulumi.Output<String> groupName;
+
   /// A list of inline policy names to be assigned to the group. Policies attached to this group but not configured in this argument will be removed.
   late final pulumi.Output<List<String>> policyNames;
 
@@ -268,13 +270,19 @@ class GroupPoliciesExclusive extends pulumi.CustomResource {
     GroupPoliciesExclusiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupPoliciesExclusive:GroupPoliciesExclusive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/groupPoliciesExclusive:GroupPoliciesExclusive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     groupName = registerOutput<String>('groupName');
-    policyNames = registerOutput<List<String>>('policyNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyNames = registerOutput<List<String>>(
+      'policyNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [GroupPoliciesExclusive] resource's state with the given [name] and [id].
@@ -296,13 +304,19 @@ class GroupPoliciesExclusive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupPoliciesExclusive:GroupPoliciesExclusive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/groupPoliciesExclusive:GroupPoliciesExclusive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     groupName = registerOutput<String>('groupName');
-    policyNames = registerOutput<List<String>>('policyNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyNames = registerOutput<List<String>>(
+      'policyNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [GroupPoliciesExclusive] resource.
@@ -315,6 +329,12 @@ class GroupPoliciesExclusive extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     groupName = registerOutput<String>('groupName');
-    policyNames = registerOutput<List<String>>('policyNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policyNames = registerOutput<List<String>>(
+      'policyNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'servicecatalog_portfolio_status_args.dart';
 import 'servicecatalog_portfolio_status_state.dart';
 
@@ -127,6 +128,7 @@ import 'servicecatalog_portfolio_status_state.dart';
 class ServicecatalogPortfolioStatus extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether Service Catalog is enabled or disabled in SageMaker. Valid values are `Enabled` and `Disabled`.
   late final pulumi.Output<String> status;
 
@@ -139,11 +141,11 @@ class ServicecatalogPortfolioStatus extends pulumi.CustomResource {
     ServicecatalogPortfolioStatusArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/servicecatalogPortfolioStatus:ServicecatalogPortfolioStatus',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/servicecatalogPortfolioStatus:ServicecatalogPortfolioStatus',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
   }
@@ -167,11 +169,11 @@ class ServicecatalogPortfolioStatus extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/servicecatalogPortfolioStatus:ServicecatalogPortfolioStatus',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/servicecatalogPortfolioStatus:ServicecatalogPortfolioStatus',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
   }

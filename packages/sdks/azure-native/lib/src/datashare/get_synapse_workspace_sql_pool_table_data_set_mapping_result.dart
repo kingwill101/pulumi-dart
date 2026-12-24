@@ -1,55 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getSynapseWorkspaceSqlPoolTableDataSetMapping.
-class GetSynapseWorkspaceSqlPoolTableDataSetMappingResult {
+class const GetSynapseWorkspaceSqlPoolTableDataSetMappingResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The id of the source data set.
-  final String? dataSetId;
+  final String? dataSetId,
+
   /// Gets the status of the data set mapping.
-  final String? dataSetMappingStatus;
+  final String? dataSetMappingStatus,
+
   /// The resource id of the azure resource
-  final String? id;
+  final String? id,
+
   /// Kind of data set mapping.
   /// Expected value is 'SynapseWorkspaceSqlPoolTable'.
-  final String? kind;
+  final String? kind,
+
   /// Name of the azure resource
-  final String? name;
+  final String? name,
+
   /// Provisioning state of the data set mapping.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Resource id of the Synapse Workspace SQL Pool Table
-  final String? synapseWorkspaceSqlPoolTableResourceId;
+  final String? synapseWorkspaceSqlPoolTableResourceId,
+
   /// System Data of the Azure resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Type of the azure resource
-  final String? type;
-
-  /// Creates a new [GetSynapseWorkspaceSqlPoolTableDataSetMappingResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [dataSetId] The id of the source data set.
-  /// [dataSetMappingStatus] Gets the status of the data set mapping.
-  /// [id] The resource id of the azure resource
-  /// [kind] Kind of data set mapping.
-  /// [name] Name of the azure resource
-  /// [provisioningState] Provisioning state of the data set mapping.
-  /// [synapseWorkspaceSqlPoolTableResourceId] Resource id of the Synapse Workspace SQL Pool Table
-  /// [systemData] System Data of the Azure resource.
-  /// [type] Type of the azure resource
-  const GetSynapseWorkspaceSqlPoolTableDataSetMappingResult({
-    this.azureApiVersion,
-    this.dataSetId,
-    this.dataSetMappingStatus,
-    this.id,
-    this.kind,
-    this.name,
-    this.provisioningState,
-    this.synapseWorkspaceSqlPoolTableResourceId,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -59,24 +46,40 @@ class GetSynapseWorkspaceSqlPoolTableDataSetMappingResult {
       'kind': ?kind,
       'name': ?name,
       'provisioningState': ?provisioningState,
-      'synapseWorkspaceSqlPoolTableResourceId': ?synapseWorkspaceSqlPoolTableResourceId,
+      'synapseWorkspaceSqlPoolTableResourceId':
+          ?synapseWorkspaceSqlPoolTableResourceId,
       'systemData': ?systemData?.toMap(),
       'type': ?type,
     };
   }
 
-  factory GetSynapseWorkspaceSqlPoolTableDataSetMappingResult.fromMap(Map<String, dynamic> map) {
-    return GetSynapseWorkspaceSqlPoolTableDataSetMappingResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataSetId: (() { final guardedValue = map['dataSetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataSetMappingStatus: (() { final guardedValue = map['dataSetMappingStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      synapseWorkspaceSqlPoolTableResourceId: (() { final guardedValue = map['synapseWorkspaceSqlPoolTableResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      dataSetId: pulumi.decodeOptional(map['dataSetId'], pulumi.decodeString),
+      dataSetMappingStatus: pulumi.decodeOptional(
+        map['dataSetMappingStatus'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      synapseWorkspaceSqlPoolTableResourceId: pulumi.decodeOptional(
+        map['synapseWorkspaceSqlPoolTableResourceId'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

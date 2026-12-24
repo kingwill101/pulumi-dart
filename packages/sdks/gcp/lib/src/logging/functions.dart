@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_folder_settings_args.dart';
 import 'get_folder_settings_result.dart';
 import 'get_log_view_args.dart';
@@ -143,11 +144,13 @@ pulumi.Output<GetFolderSettingsResult> getFolderSettingsOutput(
   GetFolderSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getFolderSettings:getFolderSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getFolderSettings:getFolderSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderSettingsResult.fromMap);
 }
 
 /// Get information about a Google Cloud Logging Log View. For more information, see the
@@ -295,11 +298,13 @@ pulumi.Output<GetLogViewResult> getLogViewOutput(
   GetLogViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getLogView:getLogView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getLogView:getLogView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogViewResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for logview
@@ -446,11 +451,13 @@ pulumi.Output<GetLogViewIamPolicyResult> getLogViewIamPolicyOutput(
   GetLogViewIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getLogViewIamPolicy:getLogViewIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogViewIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getLogViewIamPolicy:getLogViewIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogViewIamPolicyResult.fromMap);
 }
 
 /// Describes the settings associated with a organization.
@@ -582,11 +589,13 @@ pulumi.Output<GetOrganizationSettingsResult> getOrganizationSettingsOutput(
   GetOrganizationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getOrganizationSettings:getOrganizationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getOrganizationSettings:getOrganizationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSettingsResult.fromMap);
 }
 
 /// Describes the customer-managed encryption key (CMEK) settings associated with a project.
@@ -719,11 +728,13 @@ pulumi.Output<GetProjectCmekSettingsResult> getProjectCmekSettingsOutput(
   GetProjectCmekSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getProjectCmekSettings:getProjectCmekSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectCmekSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getProjectCmekSettings:getProjectCmekSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectCmekSettingsResult.fromMap);
 }
 
 /// Describes the settings associated with a project.
@@ -855,11 +866,13 @@ pulumi.Output<GetProjectSettingsResult> getProjectSettingsOutput(
   GetProjectSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getProjectSettings:getProjectSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getProjectSettings:getProjectSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectSettingsResult.fromMap);
 }
 
 /// Use this data source to get a project, folder, organization or billing account logging sink details.
@@ -990,9 +1003,11 @@ pulumi.Output<GetSinkResult> getSinkOutput(
   GetSinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:logging/getSink:getSink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:logging/getSink:getSink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSinkResult.fromMap);
 }

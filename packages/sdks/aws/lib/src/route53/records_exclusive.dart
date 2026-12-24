@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'records_exclusive_args.dart';
 import 'records_exclusive_resource_record_set.dart';
 import 'records_exclusive_state.dart';
@@ -370,8 +371,10 @@ import 'records_exclusive_timeouts.dart';
 class RecordsExclusive extends pulumi.CustomResource {
   /// A list of all resource record sets associated with the hosted zone.
   /// See `resourceRecordSet` below.
-  late final pulumi.Output<List<RecordsExclusiveResourceRecordSet>?> resourceRecordSets;
+  late final pulumi.Output<List<RecordsExclusiveResourceRecordSet>?>
+  resourceRecordSets;
   late final pulumi.Output<RecordsExclusiveTimeouts?> timeouts;
+
   /// ID of the hosted zone containing the resource record sets.
   ///
   /// The following arguments are optional:
@@ -386,13 +389,27 @@ class RecordsExclusive extends pulumi.CustomResource {
     RecordsExclusiveArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/recordsExclusive:RecordsExclusive',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    resourceRecordSets = registerOutput<List<RecordsExclusiveResourceRecordSet>?>('resourceRecordSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordsExclusiveResourceRecordSet>(guardedValue, (value) => RecordsExclusiveResourceRecordSet.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<RecordsExclusiveTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordsExclusiveTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:route53/recordsExclusive:RecordsExclusive',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    resourceRecordSets =
+        registerOutput<List<RecordsExclusiveResourceRecordSet>?>(
+          'resourceRecordSets',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordsExclusiveResourceRecordSet.fromMap,
+            ),
+          ),
+        );
+    timeouts = registerOutput<RecordsExclusiveTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordsExclusiveTimeouts.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -415,13 +432,27 @@ class RecordsExclusive extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/recordsExclusive:RecordsExclusive',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    resourceRecordSets = registerOutput<List<RecordsExclusiveResourceRecordSet>?>('resourceRecordSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordsExclusiveResourceRecordSet>(guardedValue, (value) => RecordsExclusiveResourceRecordSet.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<RecordsExclusiveTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordsExclusiveTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:route53/recordsExclusive:RecordsExclusive',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    resourceRecordSets =
+        registerOutput<List<RecordsExclusiveResourceRecordSet>?>(
+          'resourceRecordSets',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordsExclusiveResourceRecordSet.fromMap,
+            ),
+          ),
+        );
+    timeouts = registerOutput<RecordsExclusiveTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordsExclusiveTimeouts.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -434,8 +465,22 @@ class RecordsExclusive extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    resourceRecordSets = registerOutput<List<RecordsExclusiveResourceRecordSet>?>('resourceRecordSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RecordsExclusiveResourceRecordSet>(guardedValue, (value) => RecordsExclusiveResourceRecordSet.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<RecordsExclusiveTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordsExclusiveTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceRecordSets =
+        registerOutput<List<RecordsExclusiveResourceRecordSet>?>(
+          'resourceRecordSets',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RecordsExclusiveResourceRecordSet.fromMap,
+            ),
+          ),
+        );
+    timeouts = registerOutput<RecordsExclusiveTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordsExclusiveTimeouts.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

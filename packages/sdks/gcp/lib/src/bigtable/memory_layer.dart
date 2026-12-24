@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'memory_layer_args.dart';
 import 'memory_layer_memory_config.dart';
 import 'memory_layer_state.dart';
@@ -358,6 +359,7 @@ import 'memory_layer_state.dart';
 class MemoryLayer extends pulumi.CustomResource {
   /// The ID of the cluster to enable the memory layer on.
   late final pulumi.Output<String> cluster;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -365,18 +367,24 @@ class MemoryLayer extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// System-generated token used by the server to ensure that the client has an up-to-date value before proceeding.
   late final pulumi.Output<String> etag;
+
   /// The name of the instance to enable the memory layer within.
   late final pulumi.Output<String> instance;
+
   /// The memory configuration for the cluster.
   /// Structure is documented below.
   late final pulumi.Output<List<MemoryLayerMemoryConfig>> memoryConfigs;
+
   /// The unique name of the memory layer. Values are of the form `projects/&lt;project&gt;/instances/&lt;instance&gt;/clusters/&lt;cluster&gt;/memoryLayer`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The current state of the memory layer.
   late final pulumi.Output<String> state;
 
@@ -389,16 +397,23 @@ class MemoryLayer extends pulumi.CustomResource {
     MemoryLayerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/memoryLayer:MemoryLayer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigtable/memoryLayer:MemoryLayer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     instance = registerOutput<String>('instance');
-    memoryConfigs = registerOutput<List<MemoryLayerMemoryConfig>>('memoryConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MemoryLayerMemoryConfig>(guardedValue, (value) => MemoryLayerMemoryConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    memoryConfigs = registerOutput<List<MemoryLayerMemoryConfig>>(
+      'memoryConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MemoryLayerMemoryConfig.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
@@ -423,16 +438,23 @@ class MemoryLayer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/memoryLayer:MemoryLayer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigtable/memoryLayer:MemoryLayer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     instance = registerOutput<String>('instance');
-    memoryConfigs = registerOutput<List<MemoryLayerMemoryConfig>>('memoryConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MemoryLayerMemoryConfig>(guardedValue, (value) => MemoryLayerMemoryConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    memoryConfigs = registerOutput<List<MemoryLayerMemoryConfig>>(
+      'memoryConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MemoryLayerMemoryConfig.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     this.state = registerOutput<String>('state');
@@ -451,8 +473,15 @@ class MemoryLayer extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
     instance = registerOutput<String>('instance');
-    memoryConfigs = registerOutput<List<MemoryLayerMemoryConfig>>('memoryConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MemoryLayerMemoryConfig>(guardedValue, (value) => MemoryLayerMemoryConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    memoryConfigs = registerOutput<List<MemoryLayerMemoryConfig>>(
+      'memoryConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MemoryLayerMemoryConfig.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
   }

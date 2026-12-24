@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For display only. Metadata associated with a Cloud Function.
-class CloudFunctionInfoResponseNetworkmanagementV1beta1 {
+class const CloudFunctionInfoResponseNetworkmanagementV1beta1({
   /// Name of a Cloud Function.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// Location in which the Cloud Function is deployed.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// URI of a Cloud Function.
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// Latest successfully deployed version id of the Cloud Function.
-  final pulumi.Input<String> versionId;
-
-  /// Creates a new [CloudFunctionInfoResponseNetworkmanagementV1beta1].
-  /// [displayName] Name of a Cloud Function.
-  /// [location] Location in which the Cloud Function is deployed.
-  /// [uri] URI of a Cloud Function.
-  /// [versionId] Latest successfully deployed version id of the Cloud Function.
-  const CloudFunctionInfoResponseNetworkmanagementV1beta1({
-    required this.displayName,
-    required this.location,
-    required this.uri,
-    required this.versionId,
-  });
-
+  required final pulumi.Input<String> versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -34,12 +25,12 @@ class CloudFunctionInfoResponseNetworkmanagementV1beta1 {
     };
   }
 
-  factory CloudFunctionInfoResponseNetworkmanagementV1beta1.fromMap(Map<String, dynamic> map) {
-    return CloudFunctionInfoResponseNetworkmanagementV1beta1(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
     );
   }
 }

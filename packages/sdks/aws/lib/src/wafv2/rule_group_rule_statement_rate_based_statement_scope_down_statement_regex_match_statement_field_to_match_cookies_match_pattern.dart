@@ -2,22 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatementFieldToMatchCookiesMatchPattern {
+class const RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatementFieldToMatchCookiesMatchPattern({
   /// Empty configuration block that is used for inspecting all headers.
-  final pulumi.Input<Map<String, dynamic>?>? all;
-  final pulumi.Input<List<String>?>? excludedCookies;
-  final pulumi.Input<List<String>?>? includedCookies;
-
-  /// Creates a new [RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatementFieldToMatchCookiesMatchPattern].
-  /// [all] Empty configuration block that is used for inspecting all headers.
-  /// [excludedCookies] Optional.
-  /// [includedCookies] Optional.
-  const RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatementFieldToMatchCookiesMatchPattern({
-    this.all,
-    this.excludedCookies,
-    this.includedCookies,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? all,
+  final pulumi.Input<List<String>?>? excludedCookies,
+  final pulumi.Input<List<String>?>? includedCookies,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'all': ?all,
@@ -26,11 +16,20 @@ class RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatem
     };
   }
 
-  factory RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatementFieldToMatchCookiesMatchPattern.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRateBasedStatementScopeDownStatementRegexMatchStatementFieldToMatchCookiesMatchPattern(
-      all: (() { final guardedValue = map['all']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      excludedCookies: (() { final guardedValue = map['excludedCookies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includedCookies: (() { final guardedValue = map['includedCookies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      all: pulumi.decodeOptionalInput(
+        map['all'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      excludedCookies: pulumi.decodeOptionalInput(
+        map['excludedCookies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includedCookies: pulumi.decodeOptionalInput(
+        map['includedCookies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

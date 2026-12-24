@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_group_oracle_args.dart';
 import 'volume_group_oracle_state.dart';
 import 'volume_group_oracle_volume.dart';
@@ -2259,16 +2260,22 @@ import 'volume_group_oracle_volume.dart';
 class VolumeGroupOracle extends pulumi.CustomResource {
   /// Name of the account where the application volume group belong to. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> accountName;
+
   /// The Oracle System ID. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> applicationIdentifier;
+
   /// Volume group description. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> groupDescription;
+
   /// The Azure Region where the Application Volume Group should exist. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> location;
+
   /// The name which should be used for this Application Volume Group. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Application Volume Group should exist. Changing this forces a new Application Volume Group to be created and data will be lost.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `volume` blocks as defined below.
   late final pulumi.Output<List<VolumeGroupOracleVolume>> volumes;
 
@@ -2281,18 +2288,25 @@ class VolumeGroupOracle extends pulumi.CustomResource {
     VolumeGroupOracleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/volumeGroupOracle:VolumeGroupOracle',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:netapp/volumeGroupOracle:VolumeGroupOracle',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     accountName = registerOutput<String>('accountName');
     applicationIdentifier = registerOutput<String>('applicationIdentifier');
     groupDescription = registerOutput<String>('groupDescription');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    volumes = registerOutput<List<VolumeGroupOracleVolume>>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupOracleVolume>(guardedValue, (value) => VolumeGroupOracleVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupOracleVolume>>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VolumeGroupOracleVolume.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [VolumeGroupOracle] resource's state with the given [name] and [id].
@@ -2314,18 +2328,25 @@ class VolumeGroupOracle extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/volumeGroupOracle:VolumeGroupOracle',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:netapp/volumeGroupOracle:VolumeGroupOracle',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountName = registerOutput<String>('accountName');
     applicationIdentifier = registerOutput<String>('applicationIdentifier');
     groupDescription = registerOutput<String>('groupDescription');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    volumes = registerOutput<List<VolumeGroupOracleVolume>>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupOracleVolume>(guardedValue, (value) => VolumeGroupOracleVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupOracleVolume>>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VolumeGroupOracleVolume.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VolumeGroupOracle] resource.
@@ -2341,8 +2362,15 @@ class VolumeGroupOracle extends pulumi.CustomResource {
     applicationIdentifier = registerOutput<String>('applicationIdentifier');
     groupDescription = registerOutput<String>('groupDescription');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    volumes = registerOutput<List<VolumeGroupOracleVolume>>('volumes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeGroupOracleVolume>(guardedValue, (value) => VolumeGroupOracleVolume.fromMap((value as Map).cast<String, dynamic>())); });
+    volumes = registerOutput<List<VolumeGroupOracleVolume>>(
+      'volumes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VolumeGroupOracleVolume.fromMap),
+      ),
+    );
   }
 }

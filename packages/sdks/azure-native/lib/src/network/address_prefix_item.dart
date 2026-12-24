@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Address prefix item.
-class AddressPrefixItem {
+class const AddressPrefixItem({
   /// Address prefix.
-  final pulumi.Input<String?>? addressPrefix;
+  final pulumi.Input<String?>? addressPrefix,
+
   /// Address prefix type.
-  final pulumi.Input<dynamic>? addressPrefixType;
-
-  /// Creates a new [AddressPrefixItem].
-  /// [addressPrefix] Address prefix.
-  /// [addressPrefixType] Address prefix type.
-  const AddressPrefixItem({
-    this.addressPrefix,
-    this.addressPrefixType,
-  });
-
+  final pulumi.Input<dynamic>? addressPrefixType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': ?addressPrefix,
@@ -24,10 +17,16 @@ class AddressPrefixItem {
     };
   }
 
-  factory AddressPrefixItem.fromMap(Map<String, dynamic> map) {
-    return AddressPrefixItem(
-      addressPrefix: (() { final guardedValue = map['addressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      addressPrefixType: (() { final guardedValue = map['addressPrefixType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeOptionalInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      addressPrefixType: pulumi.decodeOptionalInput(
+        map['addressPrefixType'],
+        (value) => value,
+      ),
     );
   }
 }

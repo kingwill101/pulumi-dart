@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SecurityTokenServicePreferences.
 /// {@endtemplate}
 /// {@macro pulumi_iam_security_token_service_preferences_security_token_service_preferences_args_doc}
-class SecurityTokenServicePreferencesArgs {
+class const SecurityTokenServicePreferencesArgs({
   /// The version of the STS global endpoint token. Valid values: `v1Token`, `v2Token`.
-  final pulumi.Input<String> globalEndpointTokenVersion;
-
-  /// Creates a new [SecurityTokenServicePreferencesArgs].
-  /// [globalEndpointTokenVersion] The version of the STS global endpoint token. Valid values: `v1Token`, `v2Token`.
-  const SecurityTokenServicePreferencesArgs({
-    required this.globalEndpointTokenVersion,
-  });
-
+  required final pulumi.Input<String> globalEndpointTokenVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'globalEndpointTokenVersion': globalEndpointTokenVersion,
     };
   }
 
-  factory SecurityTokenServicePreferencesArgs.fromMap(Map<String, dynamic> map) {
-    return SecurityTokenServicePreferencesArgs(
-      globalEndpointTokenVersion: pulumi.Input.fromValue(map['globalEndpointTokenVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalEndpointTokenVersion: pulumi.decodeInput(
+        map['globalEndpointTokenVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

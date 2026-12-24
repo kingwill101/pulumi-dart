@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Determines which release channel to use for default injection and service mesh APIs.
-enum ServiceMeshMembershipSpecDefaultChannel implements pulumi.PulumiEnum<String> {
+enum ServiceMeshMembershipSpecDefaultChannel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   channelUnspecified("CHANNEL_UNSPECIFIED"),
   rapid("RAPID"),
   regular("REGULAR"),
   stable("STABLE");
 
-  const ServiceMeshMembershipSpecDefaultChannel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceMeshMembershipSpecDefaultChannel fromValue(String value) {
-    for (final item in ServiceMeshMembershipSpecDefaultChannel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceMeshMembershipSpecDefaultChannel value: $value');
-  }
+  static ServiceMeshMembershipSpecDefaultChannel fromValue(String value) =>
+      switch (value) {
+        "CHANNEL_UNSPECIFIED" => .channelUnspecified,
+        "RAPID" => .rapid,
+        "REGULAR" => .regular,
+        "STABLE" => .stable,
+        _ => throw ArgumentError(
+          'Unknown ServiceMeshMembershipSpecDefaultChannel value: $value',
+        ),
+      };
 }

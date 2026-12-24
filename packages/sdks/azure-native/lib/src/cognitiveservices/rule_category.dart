@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Category of a managed network Outbound Rule of a cognitive services account.
-enum RuleCategory implements pulumi.PulumiEnum<String> {
+enum RuleCategory(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   required("Required"),
   recommended("Recommended"),
   userDefined("UserDefined"),
   dependency("Dependency");
 
-  const RuleCategory(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RuleCategory fromValue(String value) {
-    for (final item in RuleCategory.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RuleCategory value: $value');
-  }
+  static RuleCategory fromValue(String value) => switch (value) {
+    "Required" => .required,
+    "Recommended" => .recommended,
+    "UserDefined" => .userDefined,
+    "Dependency" => .dependency,
+    _ => throw ArgumentError('Unknown RuleCategory value: $value'),
+  };
 }

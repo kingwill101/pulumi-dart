@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of IoT Security recommendation.
-enum RecommendationType implements pulumi.PulumiEnum<String> {
+enum RecommendationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   ioTACRAuthentication("IoT_ACRAuthentication"),
   ioTAgentSendsUnutilizedMessages("IoT_AgentSendsUnutilizedMessages"),
   ioTBaseline("IoT_Baseline"),
@@ -19,16 +20,23 @@ enum RecommendationType implements pulumi.PulumiEnum<String> {
   ioTSharedCredentials("IoT_SharedCredentials"),
   ioTVulnerableTLSCipherSuite("IoT_VulnerableTLSCipherSuite");
 
-  const RecommendationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RecommendationType fromValue(String value) {
-    for (final item in RecommendationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RecommendationType value: $value');
-  }
+  static RecommendationType fromValue(String value) => switch (value) {
+    "IoT_ACRAuthentication" => .ioTACRAuthentication,
+    "IoT_AgentSendsUnutilizedMessages" => .ioTAgentSendsUnutilizedMessages,
+    "IoT_Baseline" => .ioTBaseline,
+    "IoT_EdgeHubMemOptimize" => .ioTEdgeHubMemOptimize,
+    "IoT_EdgeLoggingOptions" => .ioTEdgeLoggingOptions,
+    "IoT_InconsistentModuleSettings" => .ioTInconsistentModuleSettings,
+    "IoT_InstallAgent" => .ioTInstallAgent,
+    "IoT_IPFilter_DenyAll" => .ioTIPFilterDenyAll,
+    "IoT_IPFilter_PermissiveRule" => .ioTIPFilterPermissiveRule,
+    "IoT_OpenPorts" => .ioTOpenPorts,
+    "IoT_PermissiveFirewallPolicy" => .ioTPermissiveFirewallPolicy,
+    "IoT_PermissiveInputFirewallRules" => .ioTPermissiveInputFirewallRules,
+    "IoT_PermissiveOutputFirewallRules" => .ioTPermissiveOutputFirewallRules,
+    "IoT_PrivilegedDockerOptions" => .ioTPrivilegedDockerOptions,
+    "IoT_SharedCredentials" => .ioTSharedCredentials,
+    "IoT_VulnerableTLSCipherSuite" => .ioTVulnerableTLSCipherSuite,
+    _ => throw ArgumentError('Unknown RecommendationType value: $value'),
+  };
 }

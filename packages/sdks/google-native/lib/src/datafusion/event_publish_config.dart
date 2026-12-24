@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Confirguration of PubSubEventWriter.
-class EventPublishConfig {
+class const EventPublishConfig({
   /// Option to enable Event Publishing.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The resource name of the Pub/Sub topic. Format: projects/{project_id}/topics/{topic_id}
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [EventPublishConfig].
-  /// [enabled] Option to enable Event Publishing.
-  /// [topic] The resource name of the Pub/Sub topic. Format: projects/{project_id}/topics/{topic_id}
-  const EventPublishConfig({
-    required this.enabled,
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'topic': topic,
-    };
+    return <String, dynamic>{'enabled': enabled, 'topic': topic};
   }
 
-  factory EventPublishConfig.fromMap(Map<String, dynamic> map) {
-    return EventPublishConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLifecyclePolicyDocumentRuleAction {
+class const GetLifecyclePolicyDocumentRuleAction({
   /// The storage class you want the lifecycle policy to transition the image to. `archive` is the only supported value.
-  final pulumi.Input<String?>? targetStorageClass;
+  final pulumi.Input<String?>? targetStorageClass,
+
   /// Specify an action type. The supported values are `expire` (to delete images) and `transition` (to move images to archive storage).
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetLifecyclePolicyDocumentRuleAction].
-  /// [targetStorageClass] The storage class you want the lifecycle policy to transition the image to. `archive` is the only supported value.
-  /// [type] Specify an action type. The supported values are `expire` (to delete images) and `transition` (to move images to archive storage).
-  const GetLifecyclePolicyDocumentRuleAction({
-    this.targetStorageClass,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetStorageClass': ?targetStorageClass,
@@ -23,10 +16,13 @@ class GetLifecyclePolicyDocumentRuleAction {
     };
   }
 
-  factory GetLifecyclePolicyDocumentRuleAction.fromMap(Map<String, dynamic> map) {
-    return GetLifecyclePolicyDocumentRuleAction(
-      targetStorageClass: (() { final guardedValue = map['targetStorageClass']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetStorageClass: pulumi.decodeOptionalInput(
+        map['targetStorageClass'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

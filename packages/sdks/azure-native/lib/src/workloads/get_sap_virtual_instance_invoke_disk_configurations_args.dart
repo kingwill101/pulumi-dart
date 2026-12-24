@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSapVirtualInstanceInvokeDiskConfigurations.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_get_sap_virtual_instance_invoke_disk_configurations_args_doc}
-class GetSapVirtualInstanceInvokeDiskConfigurationsArgs {
+class const GetSapVirtualInstanceInvokeDiskConfigurationsArgs({
   /// The geo-location where the SAP resources will be created.
-  final pulumi.Input<String> appLocation;
+  required final pulumi.Input<String> appLocation,
+
   /// The database type. Eg: HANA, DB2, etc
-  final pulumi.Input<dynamic> databaseType;
+  required final pulumi.Input<dynamic> databaseType,
+
   /// The VM SKU for database instance.
-  final pulumi.Input<String> dbVmSku;
+  required final pulumi.Input<String> dbVmSku,
+
   /// The deployment type. Eg: SingleServer/ThreeTier
-  final pulumi.Input<dynamic> deploymentType;
+  required final pulumi.Input<dynamic> deploymentType,
+
   /// Defines the environment type - Production/Non Production.
-  final pulumi.Input<dynamic> environment;
+  required final pulumi.Input<dynamic> environment,
+
   /// The name of the Azure region.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Defines the SAP Product type.
-  final pulumi.Input<dynamic> sapProduct;
-
-  /// Creates a new [GetSapVirtualInstanceInvokeDiskConfigurationsArgs].
-  /// [appLocation] The geo-location where the SAP resources will be created.
-  /// [databaseType] The database type. Eg: HANA, DB2, etc
-  /// [dbVmSku] The VM SKU for database instance.
-  /// [deploymentType] The deployment type. Eg: SingleServer/ThreeTier
-  /// [environment] Defines the environment type - Production/Non Production.
-  /// [location] The name of the Azure region.
-  /// [sapProduct] Defines the SAP Product type.
-  const GetSapVirtualInstanceInvokeDiskConfigurationsArgs({
-    required this.appLocation,
-    required this.databaseType,
-    required this.dbVmSku,
-    required this.deploymentType,
-    required this.environment,
-    required this.location,
-    required this.sapProduct,
-  });
-
+  required final pulumi.Input<dynamic> sapProduct,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appLocation': appLocation,
@@ -52,15 +40,18 @@ class GetSapVirtualInstanceInvokeDiskConfigurationsArgs {
     };
   }
 
-  factory GetSapVirtualInstanceInvokeDiskConfigurationsArgs.fromMap(Map<String, dynamic> map) {
-    return GetSapVirtualInstanceInvokeDiskConfigurationsArgs(
-      appLocation: pulumi.Input.fromValue(map['appLocation'] as String),
-      databaseType: pulumi.Input.fromValue(map['databaseType']),
-      dbVmSku: pulumi.Input.fromValue(map['dbVmSku'] as String),
-      deploymentType: pulumi.Input.fromValue(map['deploymentType']),
-      environment: pulumi.Input.fromValue(map['environment']),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      sapProduct: pulumi.Input.fromValue(map['sapProduct']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appLocation: pulumi.decodeInput(map['appLocation'], pulumi.decodeString),
+      databaseType: pulumi.decodeInput(map['databaseType'], (value) => value),
+      dbVmSku: pulumi.decodeInput(map['dbVmSku'], pulumi.decodeString),
+      deploymentType: pulumi.decodeInput(
+        map['deploymentType'],
+        (value) => value,
+      ),
+      environment: pulumi.decodeInput(map['environment'], (value) => value),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      sapProduct: pulumi.decodeInput(map['sapProduct'], (value) => value),
     );
   }
 }

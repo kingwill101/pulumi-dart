@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ingress_connection_args.dart';
 import 'vpc_ingress_connection_ingress_vpc_configuration.dart';
 import 'vpc_ingress_connection_state.dart';
@@ -183,20 +184,29 @@ import 'vpc_ingress_connection_state.dart';
 class VpcIngressConnection extends pulumi.CustomResource {
   /// ARN of the VPC Ingress Connection.
   late final pulumi.Output<String> arn;
+
   /// Domain name associated with the VPC Ingress Connection resource.
   late final pulumi.Output<String> domainName;
+
   /// Specifications for the customer’s Amazon VPC and the related AWS PrivateLink VPC endpoint that are used to create the VPC Ingress Connection resource. See `ingressVpcConfiguration` Block below for more details.
-  late final pulumi.Output<VpcIngressConnectionIngressVpcConfiguration> ingressVpcConfiguration;
+  late final pulumi.Output<VpcIngressConnectionIngressVpcConfiguration>
+  ingressVpcConfiguration;
+
   /// Name for the VPC Ingress Connection resource. It must be unique across all the active VPC Ingress Connections in your AWS account in the AWS Region.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN for this App Runner service that is used to create the VPC Ingress Connection resource.
   late final pulumi.Output<String> serviceArn;
+
   /// Current status of the VPC Ingress Connection.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -209,20 +219,39 @@ class VpcIngressConnection extends pulumi.CustomResource {
     VpcIngressConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/vpcIngressConnection:VpcIngressConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apprunner/vpcIngressConnection:VpcIngressConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     domainName = registerOutput<String>('domainName');
-    ingressVpcConfiguration = registerOutput<VpcIngressConnectionIngressVpcConfiguration>('ingressVpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcIngressConnectionIngressVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressVpcConfiguration =
+        registerOutput<VpcIngressConnectionIngressVpcConfiguration>(
+          'ingressVpcConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VpcIngressConnectionIngressVpcConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [VpcIngressConnection] resource's state with the given [name] and [id].
@@ -244,20 +273,39 @@ class VpcIngressConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/vpcIngressConnection:VpcIngressConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apprunner/vpcIngressConnection:VpcIngressConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     domainName = registerOutput<String>('domainName');
-    ingressVpcConfiguration = registerOutput<VpcIngressConnectionIngressVpcConfiguration>('ingressVpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcIngressConnectionIngressVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressVpcConfiguration =
+        registerOutput<VpcIngressConnectionIngressVpcConfiguration>(
+          'ingressVpcConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VpcIngressConnectionIngressVpcConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpcIngressConnection] resource.
@@ -271,12 +319,31 @@ class VpcIngressConnection extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     domainName = registerOutput<String>('domainName');
-    ingressVpcConfiguration = registerOutput<VpcIngressConnectionIngressVpcConfiguration>('ingressVpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcIngressConnectionIngressVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    ingressVpcConfiguration =
+        registerOutput<VpcIngressConnectionIngressVpcConfiguration>(
+          'ingressVpcConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VpcIngressConnectionIngressVpcConfiguration.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serviceArn = registerOutput<String>('serviceArn');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

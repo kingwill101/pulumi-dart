@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Pub/Sub destination.
-class PubsubDestinationResponse {
+class const PubsubDestinationResponse({
   /// The name of the Pub/Sub topic to publish to. Example: `projects/PROJECT_ID/topics/TOPIC_ID`.
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [PubsubDestinationResponse].
-  /// [topic] The name of the Pub/Sub topic to publish to. Example: `projects/PROJECT_ID/topics/TOPIC_ID`.
-  const PubsubDestinationResponse({
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topic': topic,
-    };
+    return <String, dynamic>{'topic': topic};
   }
 
-  factory PubsubDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return PubsubDestinationResponse(
-      topic: pulumi.Input.fromValue(map['topic'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(topic: pulumi.decodeInput(map['topic'], pulumi.decodeString));
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service Account used as a credential.
-class ServiceAccountResponse {
+class const ServiceAccountResponse({
   /// The IAM service account email address like test@myproject.iam.gserviceaccount.com
-  final pulumi.Input<String> email;
-
-  /// Creates a new [ServiceAccountResponse].
-  /// [email] The IAM service account email address like test@myproject.iam.gserviceaccount.com
-  const ServiceAccountResponse({
-    required this.email,
-  });
-
+  required final pulumi.Input<String> email,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'email': email,
-    };
+    return <String, dynamic>{'email': email};
   }
 
-  factory ServiceAccountResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceAccountResponse(
-      email: pulumi.Input.fromValue(map['email'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(email: pulumi.decodeInput(map['email'], pulumi.decodeString));
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_execution_args.dart';
 import 'get_execution_result.dart';
 import 'get_history_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetExecutionResult> getExecutionOutput(
   GetExecutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:toolresults/v1beta3:getExecution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExecutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:toolresults/v1beta3:getExecution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExecutionResult.fromMap);
 }
 
 /// Gets a History. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the History does not exist
@@ -55,11 +58,13 @@ pulumi.Output<GetHistoryResult> getHistoryOutput(
   GetHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:toolresults/v1beta3:getHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:toolresults/v1beta3:getHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHistoryResult.fromMap);
 }
 
 /// Gets a PerfSampleSeries. May return any of the following error code(s): - NOT_FOUND - The specified PerfSampleSeries does not exist
@@ -82,11 +87,13 @@ pulumi.Output<GetPerfSampleSeriesResult> getPerfSampleSeriesOutput(
   GetPerfSampleSeriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:toolresults/v1beta3:getPerfSampleSeries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPerfSampleSeriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:toolresults/v1beta3:getPerfSampleSeries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPerfSampleSeriesResult.fromMap);
 }
 
 /// Gets a Step. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the Step does not exist
@@ -109,9 +116,11 @@ pulumi.Output<GetStepResult> getStepOutput(
   GetStepArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:toolresults/v1beta3:getStep',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStepResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:toolresults/v1beta3:getStep',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStepResult.fromMap);
 }

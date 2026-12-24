@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StandardAppVersionDeploymentFile {
+class const StandardAppVersionDeploymentFile({
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// SHA1 checksum of the file
-  final pulumi.Input<String?>? sha1Sum;
+  final pulumi.Input<String?>? sha1Sum,
+
   /// Source URL
-  final pulumi.Input<String> sourceUrl;
-
-  /// Creates a new [StandardAppVersionDeploymentFile].
-  /// [name] The identifier for this object. Format specified above.
-  /// [sha1Sum] SHA1 checksum of the file
-  /// [sourceUrl] Source URL
-  const StandardAppVersionDeploymentFile({
-    required this.name,
-    this.sha1Sum,
-    required this.sourceUrl,
-  });
-
+  required final pulumi.Input<String> sourceUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,11 @@ class StandardAppVersionDeploymentFile {
     };
   }
 
-  factory StandardAppVersionDeploymentFile.fromMap(Map<String, dynamic> map) {
-    return StandardAppVersionDeploymentFile(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sha1Sum: (() { final guardedValue = map['sha1Sum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceUrl: pulumi.Input.fromValue(map['sourceUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sha1Sum: pulumi.decodeOptionalInput(map['sha1Sum'], pulumi.decodeString),
+      sourceUrl: pulumi.decodeInput(map['sourceUrl'], pulumi.decodeString),
     );
   }
 }

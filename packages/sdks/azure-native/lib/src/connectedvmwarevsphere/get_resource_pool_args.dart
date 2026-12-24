@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourcePool.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_resource_pool_args_doc}
-class GetResourcePoolArgs {
+class const GetResourcePoolArgs({
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the resourcePool.
-  final pulumi.Input<String> resourcePoolName;
-
-  /// Creates a new [GetResourcePoolArgs].
-  /// [resourceGroupName] The Resource Group Name.
-  /// [resourcePoolName] Name of the resourcePool.
-  const GetResourcePoolArgs({
-    required this.resourceGroupName,
-    required this.resourcePoolName,
-  });
-
+  required final pulumi.Input<String> resourcePoolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetResourcePoolArgs {
     };
   }
 
-  factory GetResourcePoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourcePoolArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourcePoolName: pulumi.Input.fromValue(map['resourcePoolName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourcePoolName: pulumi.decodeInput(
+        map['resourcePoolName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

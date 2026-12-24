@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of database.
-enum ConnectionStringType implements pulumi.PulumiEnum<String> {
+enum ConnectionStringType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMySql("MySql"),
   valueSQLServer("SQLServer"),
   valueSQLAzure("SQLAzure"),
@@ -14,16 +15,18 @@ enum ConnectionStringType implements pulumi.PulumiEnum<String> {
   valueRedisCache("RedisCache"),
   valuePostgreSQL("PostgreSQL");
 
-  const ConnectionStringType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConnectionStringType fromValue(String value) {
-    for (final item in ConnectionStringType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConnectionStringType value: $value');
-  }
+  static ConnectionStringType fromValue(String value) => switch (value) {
+    "MySql" => .valueMySql,
+    "SQLServer" => .valueSQLServer,
+    "SQLAzure" => .valueSQLAzure,
+    "Custom" => .valueCustom,
+    "NotificationHub" => .valueNotificationHub,
+    "ServiceBus" => .valueServiceBus,
+    "EventHub" => .valueEventHub,
+    "ApiHub" => .valueApiHub,
+    "DocDb" => .valueDocDb,
+    "RedisCache" => .valueRedisCache,
+    "PostgreSQL" => .valuePostgreSQL,
+    _ => throw ArgumentError('Unknown ConnectionStringType value: $value'),
+  };
 }

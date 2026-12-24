@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metadata_author.dart';
 import 'metadata_categories.dart';
 import 'metadata_dependencies.dart';
@@ -11,125 +12,106 @@ import 'metadata_support.dart';
 /// The set of arguments for ContentPackage.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_content_package_args_doc}
-class ContentPackageArgs {
+class const ContentPackageArgs({
   /// The author of the package
-  final pulumi.Input<MetadataAuthor?>? author;
+  final pulumi.Input<MetadataAuthor?>? author,
+
   /// The categories of the package
-  final pulumi.Input<MetadataCategories?>? categories;
+  final pulumi.Input<MetadataCategories?>? categories,
+
   /// The content id of the package
-  final pulumi.Input<String> contentId;
+  required final pulumi.Input<String> contentId,
+
   /// The package kind
-  final pulumi.Input<dynamic> contentKind;
+  required final pulumi.Input<dynamic> contentKind,
+
   /// Unique ID for the content. It should be generated based on the contentId, contentKind and the contentVersion of the package
-  final pulumi.Input<String> contentProductId;
+  required final pulumi.Input<String> contentProductId,
+
   /// The version of the content schema.
-  final pulumi.Input<String?>? contentSchemaVersion;
+  final pulumi.Input<String?>? contentSchemaVersion,
+
   /// The support tier of the package
-  final pulumi.Input<MetadataDependencies?>? dependencies;
+  final pulumi.Input<MetadataDependencies?>? dependencies,
+
   /// The description of the package
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of the package
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// first publish date package item
-  final pulumi.Input<String?>? firstPublishDate;
+  final pulumi.Input<String?>? firstPublishDate,
+
   /// the icon identifier. this id can later be fetched from the content metadata
-  final pulumi.Input<String?>? icon;
+  final pulumi.Input<String?>? icon,
+
   /// Flag indicates if this template is deprecated
-  final pulumi.Input<dynamic>? isDeprecated;
+  final pulumi.Input<dynamic>? isDeprecated,
+
   /// Flag indicates if this package is among the featured list.
-  final pulumi.Input<dynamic>? isFeatured;
+  final pulumi.Input<dynamic>? isFeatured,
+
   /// Flag indicates if this is a newly published package.
-  final pulumi.Input<dynamic>? isNew;
+  final pulumi.Input<dynamic>? isNew,
+
   /// Flag indicates if this package is in preview.
-  final pulumi.Input<dynamic>? isPreview;
+  final pulumi.Input<dynamic>? isPreview,
+
   /// last publish date for the package item
-  final pulumi.Input<String?>? lastPublishDate;
+  final pulumi.Input<String?>? lastPublishDate,
+
   /// package Id
-  final pulumi.Input<String?>? packageId;
+  final pulumi.Input<String?>? packageId,
+
   /// Providers for the package item
-  final pulumi.Input<List<String>?>? providers;
+  final pulumi.Input<List<String>?>? providers,
+
   /// The publisher display name of the package
-  final pulumi.Input<String?>? publisherDisplayName;
+  final pulumi.Input<String?>? publisherDisplayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The source of the package
-  final pulumi.Input<MetadataSource?>? source;
+  final pulumi.Input<MetadataSource?>? source,
+
   /// The support tier of the package
-  final pulumi.Input<MetadataSupport?>? support;
+  final pulumi.Input<MetadataSupport?>? support,
+
   /// the tactics the resource covers
-  final pulumi.Input<List<String>?>? threatAnalysisTactics;
+  final pulumi.Input<List<String>?>? threatAnalysisTactics,
+
   /// the techniques the resource covers, these have to be aligned with the tactics being used
-  final pulumi.Input<List<String>?>? threatAnalysisTechniques;
+  final pulumi.Input<List<String>?>? threatAnalysisTechniques,
+
   /// the latest version number of the package
-  final pulumi.Input<String> version;
+  required final pulumi.Input<String> version,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ContentPackageArgs].
-  /// [author] The author of the package
-  /// [categories] The categories of the package
-  /// [contentId] The content id of the package
-  /// [contentKind] The package kind
-  /// [contentProductId] Unique ID for the content. It should be generated based on the contentId, contentKind and the contentVersion of the package
-  /// [contentSchemaVersion] The version of the content schema.
-  /// [dependencies] The support tier of the package
-  /// [description] The description of the package
-  /// [displayName] The display name of the package
-  /// [firstPublishDate] first publish date package item
-  /// [icon] the icon identifier. this id can later be fetched from the content metadata
-  /// [isDeprecated] Flag indicates if this template is deprecated
-  /// [isFeatured] Flag indicates if this package is among the featured list.
-  /// [isNew] Flag indicates if this is a newly published package.
-  /// [isPreview] Flag indicates if this package is in preview.
-  /// [lastPublishDate] last publish date for the package item
-  /// [packageId] package Id
-  /// [providers] Providers for the package item
-  /// [publisherDisplayName] The publisher display name of the package
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [source] The source of the package
-  /// [support] The support tier of the package
-  /// [threatAnalysisTactics] the tactics the resource covers
-  /// [threatAnalysisTechniques] the techniques the resource covers, these have to be aligned with the tactics being used
-  /// [version] the latest version number of the package
-  /// [workspaceName] The name of the workspace.
-  const ContentPackageArgs({
-    this.author,
-    this.categories,
-    required this.contentId,
-    required this.contentKind,
-    required this.contentProductId,
-    this.contentSchemaVersion,
-    this.dependencies,
-    this.description,
-    required this.displayName,
-    this.firstPublishDate,
-    this.icon,
-    this.isDeprecated,
-    this.isFeatured,
-    this.isNew,
-    this.isPreview,
-    this.lastPublishDate,
-    this.packageId,
-    this.providers,
-    this.publisherDisplayName,
-    required this.resourceGroupName,
-    this.source,
-    this.support,
-    this.threatAnalysisTactics,
-    this.threatAnalysisTechniques,
-    required this.version,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'author': ?pulumi.Input.mapOptionalInputValue<MetadataAuthor, Map<String, dynamic>>(author, (value) => value.toMap()),
-      'categories': ?pulumi.Input.mapOptionalInputValue<MetadataCategories, Map<String, dynamic>>(categories, (value) => value.toMap()),
+      'author':
+          ?pulumi.Input.mapOptionalInputValue<
+            MetadataAuthor,
+            Map<String, dynamic>
+          >(author, (value) => value.toMap()),
+      'categories':
+          ?pulumi.Input.mapOptionalInputValue<
+            MetadataCategories,
+            Map<String, dynamic>
+          >(categories, (value) => value.toMap()),
       'contentId': contentId,
       'contentKind': contentKind,
       'contentProductId': contentProductId,
       'contentSchemaVersion': ?contentSchemaVersion,
-      'dependencies': ?pulumi.Input.mapOptionalInputValue<MetadataDependencies, Map<String, dynamic>>(dependencies, (value) => value.toMap()),
+      'dependencies':
+          ?pulumi.Input.mapOptionalInputValue<
+            MetadataDependencies,
+            Map<String, dynamic>
+          >(dependencies, (value) => value.toMap()),
       'description': ?description,
       'displayName': displayName,
       'firstPublishDate': ?firstPublishDate,
@@ -143,8 +125,16 @@ class ContentPackageArgs {
       'providers': ?providers,
       'publisherDisplayName': ?publisherDisplayName,
       'resourceGroupName': resourceGroupName,
-      'source': ?pulumi.Input.mapOptionalInputValue<MetadataSource, Map<String, dynamic>>(source, (value) => value.toMap()),
-      'support': ?pulumi.Input.mapOptionalInputValue<MetadataSupport, Map<String, dynamic>>(support, (value) => value.toMap()),
+      'source':
+          ?pulumi.Input.mapOptionalInputValue<
+            MetadataSource,
+            Map<String, dynamic>
+          >(source, (value) => value.toMap()),
+      'support':
+          ?pulumi.Input.mapOptionalInputValue<
+            MetadataSupport,
+            Map<String, dynamic>
+          >(support, (value) => value.toMap()),
       'threatAnalysisTactics': ?threatAnalysisTactics,
       'threatAnalysisTechniques': ?threatAnalysisTechniques,
       'version': version,
@@ -152,34 +142,91 @@ class ContentPackageArgs {
     };
   }
 
-  factory ContentPackageArgs.fromMap(Map<String, dynamic> map) {
-    return ContentPackageArgs(
-      author: (() { final guardedValue = map['author']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MetadataAuthor.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      categories: (() { final guardedValue = map['categories']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MetadataCategories.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      contentId: pulumi.Input.fromValue(map['contentId'] as String),
-      contentKind: pulumi.Input.fromValue(map['contentKind']),
-      contentProductId: pulumi.Input.fromValue(map['contentProductId'] as String),
-      contentSchemaVersion: (() { final guardedValue = map['contentSchemaVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dependencies: (() { final guardedValue = map['dependencies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MetadataDependencies.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      firstPublishDate: (() { final guardedValue = map['firstPublishDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      icon: (() { final guardedValue = map['icon']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDeprecated: (() { final guardedValue = map['isDeprecated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      isFeatured: (() { final guardedValue = map['isFeatured']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      isNew: (() { final guardedValue = map['isNew']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      isPreview: (() { final guardedValue = map['isPreview']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      lastPublishDate: (() { final guardedValue = map['lastPublishDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      packageId: (() { final guardedValue = map['packageId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      providers: (() { final guardedValue = map['providers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      publisherDisplayName: (() { final guardedValue = map['publisherDisplayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MetadataSource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      support: (() { final guardedValue = map['support']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MetadataSupport.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      threatAnalysisTactics: (() { final guardedValue = map['threatAnalysisTactics']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      threatAnalysisTechniques: (() { final guardedValue = map['threatAnalysisTechniques']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      version: pulumi.Input.fromValue(map['version'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      author: pulumi.decodeOptionalObjectInput(
+        map['author'],
+        MetadataAuthor.fromMap,
+      ),
+      categories: pulumi.decodeOptionalObjectInput(
+        map['categories'],
+        MetadataCategories.fromMap,
+      ),
+      contentId: pulumi.decodeInput(map['contentId'], pulumi.decodeString),
+      contentKind: pulumi.decodeInput(map['contentKind'], (value) => value),
+      contentProductId: pulumi.decodeInput(
+        map['contentProductId'],
+        pulumi.decodeString,
+      ),
+      contentSchemaVersion: pulumi.decodeOptionalInput(
+        map['contentSchemaVersion'],
+        pulumi.decodeString,
+      ),
+      dependencies: pulumi.decodeOptionalObjectInput(
+        map['dependencies'],
+        MetadataDependencies.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      firstPublishDate: pulumi.decodeOptionalInput(
+        map['firstPublishDate'],
+        pulumi.decodeString,
+      ),
+      icon: pulumi.decodeOptionalInput(map['icon'], pulumi.decodeString),
+      isDeprecated: pulumi.decodeOptionalInput(
+        map['isDeprecated'],
+        (value) => value,
+      ),
+      isFeatured: pulumi.decodeOptionalInput(
+        map['isFeatured'],
+        (value) => value,
+      ),
+      isNew: pulumi.decodeOptionalInput(map['isNew'], (value) => value),
+      isPreview: pulumi.decodeOptionalInput(map['isPreview'], (value) => value),
+      lastPublishDate: pulumi.decodeOptionalInput(
+        map['lastPublishDate'],
+        pulumi.decodeString,
+      ),
+      packageId: pulumi.decodeOptionalInput(
+        map['packageId'],
+        pulumi.decodeString,
+      ),
+      providers: pulumi.decodeOptionalInput(
+        map['providers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publisherDisplayName: pulumi.decodeOptionalInput(
+        map['publisherDisplayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeOptionalObjectInput(
+        map['source'],
+        MetadataSource.fromMap,
+      ),
+      support: pulumi.decodeOptionalObjectInput(
+        map['support'],
+        MetadataSupport.fromMap,
+      ),
+      threatAnalysisTactics: pulumi.decodeOptionalInput(
+        map['threatAnalysisTactics'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      threatAnalysisTechniques: pulumi.decodeOptionalInput(
+        map['threatAnalysisTechniques'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

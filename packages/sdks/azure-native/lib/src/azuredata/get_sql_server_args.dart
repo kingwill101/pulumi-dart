@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlServer.
 /// {@endtemplate}
 /// {@macro pulumi_azuredata_get_sql_server_args_doc}
-class GetSqlServerArgs {
+class const GetSqlServerArgs({
   /// The child resources to include in the response.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the SQL Server.
-  final pulumi.Input<String> sqlServerName;
+  required final pulumi.Input<String> sqlServerName,
+
   /// Name of the SQL Server registration.
-  final pulumi.Input<String> sqlServerRegistrationName;
-
-  /// Creates a new [GetSqlServerArgs].
-  /// [expand] The child resources to include in the response.
-  /// [resourceGroupName] Name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [sqlServerName] Name of the SQL Server.
-  /// [sqlServerRegistrationName] Name of the SQL Server registration.
-  const GetSqlServerArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.sqlServerName,
-    required this.sqlServerRegistrationName,
-  });
-
+  required final pulumi.Input<String> sqlServerRegistrationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -37,12 +28,21 @@ class GetSqlServerArgs {
     };
   }
 
-  factory GetSqlServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlServerArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlServerName: pulumi.Input.fromValue(map['sqlServerName'] as String),
-      sqlServerRegistrationName: pulumi.Input.fromValue(map['sqlServerRegistrationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlServerName: pulumi.decodeInput(
+        map['sqlServerName'],
+        pulumi.decodeString,
+      ),
+      sqlServerRegistrationName: pulumi.decodeInput(
+        map['sqlServerRegistrationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

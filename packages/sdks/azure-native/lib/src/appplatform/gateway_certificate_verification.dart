@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether to enable certificate verification or not
-enum GatewayCertificateVerification implements pulumi.PulumiEnum<String> {
+enum GatewayCertificateVerification(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const GatewayCertificateVerification(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GatewayCertificateVerification fromValue(String value) {
-    for (final item in GatewayCertificateVerification.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GatewayCertificateVerification value: $value');
-  }
+  static GatewayCertificateVerification fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        _ => throw ArgumentError(
+          'Unknown GatewayCertificateVerification value: $value',
+        ),
+      };
 }

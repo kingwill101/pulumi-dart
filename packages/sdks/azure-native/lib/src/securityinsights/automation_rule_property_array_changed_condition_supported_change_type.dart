@@ -1,18 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AutomationRulePropertyArrayChangedConditionSupportedChangeType implements pulumi.PulumiEnum<String> {
+enum AutomationRulePropertyArrayChangedConditionSupportedChangeType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   valueAdded("Added");
 
-  const AutomationRulePropertyArrayChangedConditionSupportedChangeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutomationRulePropertyArrayChangedConditionSupportedChangeType fromValue(String value) {
-    for (final item in AutomationRulePropertyArrayChangedConditionSupportedChangeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutomationRulePropertyArrayChangedConditionSupportedChangeType value: $value');
-  }
+  static AutomationRulePropertyArrayChangedConditionSupportedChangeType
+  fromValue(String value) => switch (value) {
+    "Added" => .valueAdded,
+    _ => throw ArgumentError(
+      'Unknown AutomationRulePropertyArrayChangedConditionSupportedChangeType value: $value',
+    ),
+  };
 }

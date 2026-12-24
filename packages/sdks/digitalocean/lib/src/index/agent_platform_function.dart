@@ -1,22 +1,30 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_platform_function_args.dart';
 import 'agent_platform_function_state.dart';
 
 class AgentPlatformFunction extends pulumi.CustomResource {
   /// The name of the Agent Platform resource.
   late final pulumi.Output<String> agentId;
+
   /// The region where the Agent Platform resource will be created.
   late final pulumi.Output<String> description;
+
   /// The model to use for the Agent Platform resource.
   late final pulumi.Output<String?> faasName;
+
   /// The current status of the Agent Platform resource.
   late final pulumi.Output<String> faasNamespace;
+
   /// The creation timestamp of the Agent Platform resource.
   late final pulumi.Output<String> functionName;
+
   /// The unique identifier of the Agent Platform function.
   late final pulumi.Output<String> functionUuid;
+
   /// The input schema of the Agent Platform resource.
   late final pulumi.Output<String> inputSchema;
+
   /// The output schema of the Agent Platform resource.
   late final pulumi.Output<String?> outputSchema;
 
@@ -29,11 +37,11 @@ class AgentPlatformFunction extends pulumi.CustomResource {
     AgentPlatformFunctionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/agentPlatformFunction:AgentPlatformFunction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/agentPlatformFunction:AgentPlatformFunction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     agentId = registerOutput<String>('agentId');
     description = registerOutput<String>('description');
     faasName = registerOutput<String?>('faasName');
@@ -63,11 +71,11 @@ class AgentPlatformFunction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/agentPlatformFunction:AgentPlatformFunction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/agentPlatformFunction:AgentPlatformFunction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentId = registerOutput<String>('agentId');
     description = registerOutput<String>('description');
     faasName = registerOutput<String?>('faasName');

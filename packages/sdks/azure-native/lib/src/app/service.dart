@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container App to be a dev service
-class Service {
+class const Service({
   /// Dev ContainerApp service type
-  final pulumi.Input<String> type;
-
-  /// Creates a new [Service].
-  /// [type] Dev ContainerApp service type
-  const Service({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory Service.fromMap(Map<String, dynamic> map) {
-    return Service(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

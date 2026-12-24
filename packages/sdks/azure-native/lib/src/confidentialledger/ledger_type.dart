@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of Confidential Ledger
-enum LedgerType implements pulumi.PulumiEnum<String> {
+enum LedgerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valuePublic("Public"),
   valuePrivate("Private");
 
-  const LedgerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LedgerType fromValue(String value) {
-    for (final item in LedgerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LedgerType value: $value');
-  }
+  static LedgerType fromValue(String value) => switch (value) {
+    "Unknown" => .valueUnknown,
+    "Public" => .valuePublic,
+    "Private" => .valuePrivate,
+    _ => throw ArgumentError('Unknown LedgerType value: $value'),
+  };
 }

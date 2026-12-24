@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_integration_args.dart';
 import 'data_integration_schedule_config.dart';
 import 'data_integration_state.dart';
@@ -197,20 +198,28 @@ import 'data_integration_state.dart';
 class DataIntegration extends pulumi.CustomResource {
   /// ARN of the Data Integration.
   late final pulumi.Output<String> arn;
+
   /// Description of the Data Integration.
   late final pulumi.Output<String?> description;
+
   /// KMS key ARN for the Data Integration.
   late final pulumi.Output<String> kmsKey;
+
   /// Name of the Data Integration.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block that defines the name of the data and how often it should be pulled from the source. See `scheduleConfig` Block for details.
   late final pulumi.Output<DataIntegrationScheduleConfig> scheduleConfig;
+
   /// URI of the data source. Create an AppFlow Connector Profile and reference the name of the profile in the URL. An example of this value for Salesforce is `Salesforce://AppFlow/example` where `example` is the name of the AppFlow Connector Profile.
   late final pulumi.Output<String> sourceUri;
+
   /// Tags to apply to the Data Integration. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -223,20 +232,38 @@ class DataIntegration extends pulumi.CustomResource {
     DataIntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appintegrations/dataIntegration:DataIntegration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:appintegrations/dataIntegration:DataIntegration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     kmsKey = registerOutput<String>('kmsKey');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scheduleConfig = registerOutput<DataIntegrationScheduleConfig>('scheduleConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataIntegrationScheduleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleConfig = registerOutput<DataIntegrationScheduleConfig>(
+      'scheduleConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataIntegrationScheduleConfig.fromMap,
+      ),
+    );
     sourceUri = registerOutput<String>('sourceUri');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DataIntegration] resource's state with the given [name] and [id].
@@ -258,20 +285,38 @@ class DataIntegration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appintegrations/dataIntegration:DataIntegration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appintegrations/dataIntegration:DataIntegration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     kmsKey = registerOutput<String>('kmsKey');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scheduleConfig = registerOutput<DataIntegrationScheduleConfig>('scheduleConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataIntegrationScheduleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleConfig = registerOutput<DataIntegrationScheduleConfig>(
+      'scheduleConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataIntegrationScheduleConfig.fromMap,
+      ),
+    );
     sourceUri = registerOutput<String>('sourceUri');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DataIntegration] resource.
@@ -286,11 +331,29 @@ class DataIntegration extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     kmsKey = registerOutput<String>('kmsKey');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scheduleConfig = registerOutput<DataIntegrationScheduleConfig>('scheduleConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataIntegrationScheduleConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleConfig = registerOutput<DataIntegrationScheduleConfig>(
+      'scheduleConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DataIntegrationScheduleConfig.fromMap,
+      ),
+    );
     sourceUri = registerOutput<String>('sourceUri');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

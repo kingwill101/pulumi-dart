@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_database_migrations_mongo_to_cosmos_db_rumongo_args.dart';
 import 'get_database_migrations_mongo_to_cosmos_db_rumongo_result.dart';
 import 'get_database_migrations_mongo_to_cosmos_dbv_core_mongo_args.dart';
@@ -35,7 +36,8 @@ import 'list_sql_migration_service_monitoring_data_result.dart';
 /// Other available API versions: 2025-03-15-preview, 2025-06-30, 2025-09-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native datamigration [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datamigration_get_database_migrations_mongo_to_cosmos_db_rumongo_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseMigrationsMongoToCosmosDbRUMongoResult> getDatabaseMigrationsMongoToCosmosDbRUMongo(
+Future<GetDatabaseMigrationsMongoToCosmosDbRUMongoResult>
+getDatabaseMigrationsMongoToCosmosDbRUMongo(
   GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -48,15 +50,18 @@ Future<GetDatabaseMigrationsMongoToCosmosDbRUMongoResult> getDatabaseMigrationsM
   return GetDatabaseMigrationsMongoToCosmosDbRUMongoResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMigrationsMongoToCosmosDbRUMongoResult> getDatabaseMigrationsMongoToCosmosDbRUMongoOutput(
+pulumi.Output<GetDatabaseMigrationsMongoToCosmosDbRUMongoResult>
+getDatabaseMigrationsMongoToCosmosDbRUMongoOutput(
   GetDatabaseMigrationsMongoToCosmosDbRUMongoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getDatabaseMigrationsMongoToCosmosDbRUMongo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseMigrationsMongoToCosmosDbRUMongoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getDatabaseMigrationsMongoToCosmosDbRUMongo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseMigrationsMongoToCosmosDbRUMongoResult.fromMap);
 }
 
 /// Get Database Migration resource.
@@ -66,7 +71,8 @@ pulumi.Output<GetDatabaseMigrationsMongoToCosmosDbRUMongoResult> getDatabaseMigr
 /// Other available API versions: 2025-03-15-preview, 2025-06-30, 2025-09-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native datamigration [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datamigration_get_database_migrations_mongo_to_cosmos_dbv_core_mongo_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult> getDatabaseMigrationsMongoToCosmosDbvCoreMongo(
+Future<GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult>
+getDatabaseMigrationsMongoToCosmosDbvCoreMongo(
   GetDatabaseMigrationsMongoToCosmosDbvCoreMongoArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -79,15 +85,18 @@ Future<GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult> getDatabaseMigratio
   return GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult> getDatabaseMigrationsMongoToCosmosDbvCoreMongoOutput(
+pulumi.Output<GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult>
+getDatabaseMigrationsMongoToCosmosDbvCoreMongoOutput(
   GetDatabaseMigrationsMongoToCosmosDbvCoreMongoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getDatabaseMigrationsMongoToCosmosDbvCoreMongo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getDatabaseMigrationsMongoToCosmosDbvCoreMongo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResult.fromMap);
 }
 
 /// Retrieve the Database Migration resource.
@@ -110,15 +119,18 @@ Future<GetDatabaseMigrationsSqlDbResult> getDatabaseMigrationsSqlDb(
   return GetDatabaseMigrationsSqlDbResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMigrationsSqlDbResult> getDatabaseMigrationsSqlDbOutput(
+pulumi.Output<GetDatabaseMigrationsSqlDbResult>
+getDatabaseMigrationsSqlDbOutput(
   GetDatabaseMigrationsSqlDbArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getDatabaseMigrationsSqlDb',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseMigrationsSqlDbResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getDatabaseMigrationsSqlDb',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseMigrationsSqlDbResult.fromMap);
 }
 
 /// Retrieve the specified database migration for a given SQL Managed Instance.
@@ -141,15 +153,18 @@ Future<GetDatabaseMigrationsSqlMiResult> getDatabaseMigrationsSqlMi(
   return GetDatabaseMigrationsSqlMiResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMigrationsSqlMiResult> getDatabaseMigrationsSqlMiOutput(
+pulumi.Output<GetDatabaseMigrationsSqlMiResult>
+getDatabaseMigrationsSqlMiOutput(
   GetDatabaseMigrationsSqlMiArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getDatabaseMigrationsSqlMi',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseMigrationsSqlMiResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getDatabaseMigrationsSqlMi',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseMigrationsSqlMiResult.fromMap);
 }
 
 /// Retrieve the specified database migration for a given SQL VM.
@@ -172,15 +187,18 @@ Future<GetDatabaseMigrationsSqlVmResult> getDatabaseMigrationsSqlVm(
   return GetDatabaseMigrationsSqlVmResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseMigrationsSqlVmResult> getDatabaseMigrationsSqlVmOutput(
+pulumi.Output<GetDatabaseMigrationsSqlVmResult>
+getDatabaseMigrationsSqlVmOutput(
   GetDatabaseMigrationsSqlVmArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getDatabaseMigrationsSqlVm',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseMigrationsSqlVmResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getDatabaseMigrationsSqlVm',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseMigrationsSqlVmResult.fromMap);
 }
 
 /// The files resource is a nested, proxy-only resource representing a file stored under the project resource. This method retrieves information about a file.
@@ -207,11 +225,13 @@ pulumi.Output<GetFileResult> getFileOutput(
   GetFileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getFile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getFile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFileResult.fromMap);
 }
 
 /// Retrieve the Database Migration Service
@@ -238,11 +258,13 @@ pulumi.Output<GetMigrationServiceResult> getMigrationServiceOutput(
   GetMigrationServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getMigrationService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMigrationServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getMigrationService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMigrationServiceResult.fromMap);
 }
 
 /// The project resource is a nested resource representing a stored migration project. The GET method retrieves information about a project.
@@ -269,11 +291,13 @@ pulumi.Output<GetProjectResult> getProjectOutput(
   GetProjectArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getProject',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getProject',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectResult.fromMap);
 }
 
 /// The services resource is the top-level resource that represents the Azure Database Migration Service (classic). The GET method retrieves information about a service instance.
@@ -300,11 +324,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// The service tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The GET method retrieves information about a service task.
@@ -331,11 +357,13 @@ pulumi.Output<GetServiceTaskResult> getServiceTaskOutput(
   GetServiceTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getServiceTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getServiceTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceTaskResult.fromMap);
 }
 
 /// Retrieve the Database Migration Service
@@ -362,11 +390,13 @@ pulumi.Output<GetSqlMigrationServiceResult> getSqlMigrationServiceOutput(
   GetSqlMigrationServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getSqlMigrationService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlMigrationServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getSqlMigrationService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlMigrationServiceResult.fromMap);
 }
 
 /// The tasks resource is a nested, proxy-only resource representing work performed by a DMS (classic) instance. The GET method retrieves information about a task.
@@ -393,11 +423,13 @@ pulumi.Output<GetTaskResult> getTaskOutput(
   GetTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:getTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:getTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTaskResult.fromMap);
 }
 
 /// Retrieve the List of Authentication Keys for Self Hosted Integration Runtime.
@@ -420,15 +452,18 @@ Future<ListSqlMigrationServiceAuthKeysResult> listSqlMigrationServiceAuthKeys(
   return ListSqlMigrationServiceAuthKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListSqlMigrationServiceAuthKeysResult> listSqlMigrationServiceAuthKeysOutput(
+pulumi.Output<ListSqlMigrationServiceAuthKeysResult>
+listSqlMigrationServiceAuthKeysOutput(
   ListSqlMigrationServiceAuthKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:listSqlMigrationServiceAuthKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSqlMigrationServiceAuthKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:listSqlMigrationServiceAuthKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSqlMigrationServiceAuthKeysResult.fromMap);
 }
 
 /// Retrieve the registered Integration Runtime nodes and their monitoring data for a given Database Migration Service.
@@ -438,7 +473,8 @@ pulumi.Output<ListSqlMigrationServiceAuthKeysResult> listSqlMigrationServiceAuth
 /// Other available API versions: 2021-10-30-preview, 2022-01-30-preview, 2022-03-30-preview, 2025-03-15-preview, 2025-06-30, 2025-09-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native datamigration [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_datamigration_list_sql_migration_service_monitoring_data_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListSqlMigrationServiceMonitoringDataResult> listSqlMigrationServiceMonitoringData(
+Future<ListSqlMigrationServiceMonitoringDataResult>
+listSqlMigrationServiceMonitoringData(
   ListSqlMigrationServiceMonitoringDataArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -451,13 +487,16 @@ Future<ListSqlMigrationServiceMonitoringDataResult> listSqlMigrationServiceMonit
   return ListSqlMigrationServiceMonitoringDataResult.fromMap(result);
 }
 
-pulumi.Output<ListSqlMigrationServiceMonitoringDataResult> listSqlMigrationServiceMonitoringDataOutput(
+pulumi.Output<ListSqlMigrationServiceMonitoringDataResult>
+listSqlMigrationServiceMonitoringDataOutput(
   ListSqlMigrationServiceMonitoringDataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datamigration:listSqlMigrationServiceMonitoringData',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSqlMigrationServiceMonitoringDataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datamigration:listSqlMigrationServiceMonitoringData',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSqlMigrationServiceMonitoringDataResult.fromMap);
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BareMetalAdminManualLbConfig represents configuration parameters for a manual load balancer.
-class BareMetalAdminManualLbConfigResponse {
+class const BareMetalAdminManualLbConfigResponse({
   /// Whether manual load balancing is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [BareMetalAdminManualLbConfigResponse].
-  /// [enabled] Whether manual load balancing is enabled.
-  const BareMetalAdminManualLbConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory BareMetalAdminManualLbConfigResponse.fromMap(Map<String, dynamic> map) {
-    return BareMetalAdminManualLbConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

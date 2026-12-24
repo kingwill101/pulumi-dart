@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Effective Virtual Network
-class EffectiveVirtualNetworkResponse {
+class const EffectiveVirtualNetworkResponse({
   /// Effective vnet Id.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Location of vnet.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Membership Type.
-  final pulumi.Input<String?>? membershipType;
-
-  /// Creates a new [EffectiveVirtualNetworkResponse].
-  /// [id] Effective vnet Id.
-  /// [location] Location of vnet.
-  /// [membershipType] Membership Type.
-  const EffectiveVirtualNetworkResponse({
-    this.id,
-    this.location,
-    this.membershipType,
-  });
-
+  final pulumi.Input<String?>? membershipType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -29,11 +21,17 @@ class EffectiveVirtualNetworkResponse {
     };
   }
 
-  factory EffectiveVirtualNetworkResponse.fromMap(Map<String, dynamic> map) {
-    return EffectiveVirtualNetworkResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      membershipType: (() { final guardedValue = map['membershipType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      membershipType: pulumi.decodeOptionalInput(
+        map['membershipType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

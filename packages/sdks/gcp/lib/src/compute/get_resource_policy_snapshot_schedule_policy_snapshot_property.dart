@@ -2,31 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetResourcePolicySnapshotSchedulePolicySnapshotProperty {
+class const GetResourcePolicySnapshotSchedulePolicySnapshotProperty({
   /// Creates the new snapshot in the snapshot chain labeled with the
   /// specified name. The chain name must be 1-63 characters long and comply
   /// with RFC1035.
-  final pulumi.Input<String> chainName;
+  required final pulumi.Input<String> chainName,
+
   /// Whether to perform a 'guest aware' snapshot.
-  final pulumi.Input<bool> guestFlush;
+  required final pulumi.Input<bool> guestFlush,
+
   /// A set of key-value pairs.
-  final pulumi.Input<Map<String, String>> labels;
+  required final pulumi.Input<Map<String, String>> labels,
+
   /// Cloud Storage bucket location to store the auto snapshot
   /// (regional or multi-regional)
-  final pulumi.Input<List<String>> storageLocations;
-
-  /// Creates a new [GetResourcePolicySnapshotSchedulePolicySnapshotProperty].
-  /// [chainName] Creates the new snapshot in the snapshot chain labeled with the
-  /// [guestFlush] Whether to perform a 'guest aware' snapshot.
-  /// [labels] A set of key-value pairs.
-  /// [storageLocations] Cloud Storage bucket location to store the auto snapshot
-  const GetResourcePolicySnapshotSchedulePolicySnapshotProperty({
-    required this.chainName,
-    required this.guestFlush,
-    required this.labels,
-    required this.storageLocations,
-  });
-
+  required final pulumi.Input<List<String>> storageLocations,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'chainName': chainName,
@@ -36,12 +27,18 @@ class GetResourcePolicySnapshotSchedulePolicySnapshotProperty {
     };
   }
 
-  factory GetResourcePolicySnapshotSchedulePolicySnapshotProperty.fromMap(Map<String, dynamic> map) {
-    return GetResourcePolicySnapshotSchedulePolicySnapshotProperty(
-      chainName: pulumi.Input.fromValue(map['chainName'] as String),
-      guestFlush: pulumi.Input.fromValue(map['guestFlush'] as bool),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      storageLocations: pulumi.Input.fromValue((map['storageLocations'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chainName: pulumi.decodeInput(map['chainName'], pulumi.decodeString),
+      guestFlush: pulumi.decodeInput(map['guestFlush'], pulumi.decodeBool),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      storageLocations: pulumi.decodeInput(
+        map['storageLocations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

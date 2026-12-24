@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamStreamModeDetails {
+class const StreamStreamModeDetails({
   /// Capacity mode of the stream. Must be either `PROVISIONED` or `ON_DEMAND`.
-  final pulumi.Input<String> streamMode;
-
-  /// Creates a new [StreamStreamModeDetails].
-  /// [streamMode] Capacity mode of the stream. Must be either `PROVISIONED` or `ON_DEMAND`.
-  const StreamStreamModeDetails({
-    required this.streamMode,
-  });
-
+  required final pulumi.Input<String> streamMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'streamMode': streamMode,
-    };
+    return <String, dynamic>{'streamMode': streamMode};
   }
 
-  factory StreamStreamModeDetails.fromMap(Map<String, dynamic> map) {
-    return StreamStreamModeDetails(
-      streamMode: pulumi.Input.fromValue(map['streamMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      streamMode: pulumi.decodeInput(map['streamMode'], pulumi.decodeString),
     );
   }
 }

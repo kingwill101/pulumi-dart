@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CertificateValidation.
 /// {@endtemplate}
 /// {@macro pulumi_acm_certificate_validation_certificate_validation_args_doc}
-class CertificateValidationArgs {
+class const CertificateValidationArgs({
   /// ARN of the certificate that is being validated.
-  final pulumi.Input<String> certificateArn;
+  required final pulumi.Input<String> certificateArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of FQDNs that implement the validation. Only valid for DNS validation method ACM certificates. If this is set, the resource can implement additional sanity checks and has an explicit dependency on the resource that is implementing the validation
-  final pulumi.Input<List<String>?>? validationRecordFqdns;
-
-  /// Creates a new [CertificateValidationArgs].
-  /// [certificateArn] ARN of the certificate that is being validated.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [validationRecordFqdns] List of FQDNs that implement the validation. Only valid for DNS validation method ACM certificates. If this is set, the resource can implement additional sanity checks and has an explicit dependency on the resource that is implementing the validation
-  const CertificateValidationArgs({
-    required this.certificateArn,
-    this.region,
-    this.validationRecordFqdns,
-  });
-
+  final pulumi.Input<List<String>?>? validationRecordFqdns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateArn': certificateArn,
@@ -32,11 +24,17 @@ class CertificateValidationArgs {
     };
   }
 
-  factory CertificateValidationArgs.fromMap(Map<String, dynamic> map) {
-    return CertificateValidationArgs(
-      certificateArn: pulumi.Input.fromValue(map['certificateArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validationRecordFqdns: (() { final guardedValue = map['validationRecordFqdns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      validationRecordFqdns: pulumi.decodeOptionalInput(
+        map['validationRecordFqdns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

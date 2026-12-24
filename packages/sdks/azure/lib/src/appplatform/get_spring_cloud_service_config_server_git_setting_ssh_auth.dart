@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSpringCloudServiceConfigServerGitSettingSshAuth {
+class const GetSpringCloudServiceConfigServerGitSettingSshAuth({
   /// The host key of the Git repository server.
-  final pulumi.Input<String> hostKey;
+  required final pulumi.Input<String> hostKey,
+
   /// The host key algorithm.
-  final pulumi.Input<String> hostKeyAlgorithm;
+  required final pulumi.Input<String> hostKeyAlgorithm,
+
   /// The SSH private key to access the Git repository, needed when the URI starts with `git@` or `ssh://`.
-  final pulumi.Input<String> privateKey;
+  required final pulumi.Input<String> privateKey,
+
   /// Indicates whether the Config Server instance will fail to start if the hostKey does not match.
-  final pulumi.Input<bool> strictHostKeyCheckingEnabled;
-
-  /// Creates a new [GetSpringCloudServiceConfigServerGitSettingSshAuth].
-  /// [hostKey] The host key of the Git repository server.
-  /// [hostKeyAlgorithm] The host key algorithm.
-  /// [privateKey] The SSH private key to access the Git repository, needed when the URI starts with `git@` or `ssh://`.
-  /// [strictHostKeyCheckingEnabled] Indicates whether the Config Server instance will fail to start if the hostKey does not match.
-  const GetSpringCloudServiceConfigServerGitSettingSshAuth({
-    required this.hostKey,
-    required this.hostKeyAlgorithm,
-    required this.privateKey,
-    required this.strictHostKeyCheckingEnabled,
-  });
-
+  required final pulumi.Input<bool> strictHostKeyCheckingEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostKey': hostKey,
@@ -33,12 +24,18 @@ class GetSpringCloudServiceConfigServerGitSettingSshAuth {
     };
   }
 
-  factory GetSpringCloudServiceConfigServerGitSettingSshAuth.fromMap(Map<String, dynamic> map) {
-    return GetSpringCloudServiceConfigServerGitSettingSshAuth(
-      hostKey: pulumi.Input.fromValue(map['hostKey'] as String),
-      hostKeyAlgorithm: pulumi.Input.fromValue(map['hostKeyAlgorithm'] as String),
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
-      strictHostKeyCheckingEnabled: pulumi.Input.fromValue(map['strictHostKeyCheckingEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostKey: pulumi.decodeInput(map['hostKey'], pulumi.decodeString),
+      hostKeyAlgorithm: pulumi.decodeInput(
+        map['hostKeyAlgorithm'],
+        pulumi.decodeString,
+      ),
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
+      strictHostKeyCheckingEnabled: pulumi.decodeInput(
+        map['strictHostKeyCheckingEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

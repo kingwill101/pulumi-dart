@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_company_args.dart';
 import 'get_company_jobs_v4_args.dart';
 import 'get_company_jobs_v4_result.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetCompanyResult> getCompanyOutput(
   GetCompanyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:jobs/v3:getCompany',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCompanyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:jobs/v3:getCompany',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCompanyResult.fromMap);
 }
 
 /// Retrieves the specified job, whose status is OPEN or recently EXPIRED within the last 90 days.
@@ -57,11 +60,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:jobs/v3:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:jobs/v3:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// Retrieves specified company.
@@ -84,11 +89,13 @@ pulumi.Output<GetCompanyJobsV4Result> getCompanyJobsV4Output(
   GetCompanyJobsV4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:jobs/v4:getCompany',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCompanyJobsV4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:jobs/v4:getCompany',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCompanyJobsV4Result.fromMap);
 }
 
 /// Retrieves the specified job, whose status is OPEN or recently EXPIRED within the last 90 days.
@@ -111,11 +118,13 @@ pulumi.Output<GetJobJobsV4Result> getJobJobsV4Output(
   GetJobJobsV4Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:jobs/v4:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobJobsV4Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:jobs/v4:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobJobsV4Result.fromMap);
 }
 
 /// Retrieves specified tenant.
@@ -138,9 +147,11 @@ pulumi.Output<GetTenantResult> getTenantOutput(
   GetTenantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:jobs/v4:getTenant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTenantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:jobs/v4:getTenant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTenantResult.fromMap);
 }

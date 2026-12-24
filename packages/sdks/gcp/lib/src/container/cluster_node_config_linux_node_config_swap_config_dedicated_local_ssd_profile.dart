@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterNodeConfigLinuxNodeConfigSwapConfigDedicatedLocalSsdProfile {
+class const ClusterNodeConfigLinuxNodeConfigSwapConfigDedicatedLocalSsdProfile({
   /// The number of physical local NVMe SSD disks to attach.
-  final pulumi.Input<int?>? diskCount;
-
-  /// Creates a new [ClusterNodeConfigLinuxNodeConfigSwapConfigDedicatedLocalSsdProfile].
-  /// [diskCount] The number of physical local NVMe SSD disks to attach.
-  const ClusterNodeConfigLinuxNodeConfigSwapConfigDedicatedLocalSsdProfile({
-    this.diskCount,
-  });
-
+  final pulumi.Input<int?>? diskCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'diskCount': ?diskCount,
-    };
+    return <String, dynamic>{'diskCount': ?diskCount};
   }
 
-  factory ClusterNodeConfigLinuxNodeConfigSwapConfigDedicatedLocalSsdProfile.fromMap(Map<String, dynamic> map) {
-    return ClusterNodeConfigLinuxNodeConfigSwapConfigDedicatedLocalSsdProfile(
-      diskCount: (() { final guardedValue = map['diskCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskCount: pulumi.decodeOptionalInput(map['diskCount'], pulumi.decodeInt),
     );
   }
 }

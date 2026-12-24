@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Linux Server licensing settings.
-class LinuxServerLicensingSettings {
+class const LinuxServerLicensingSettings({
   /// Licence Cost.
-  final pulumi.Input<double> licenseCost;
-
-  /// Creates a new [LinuxServerLicensingSettings].
-  /// [licenseCost] Licence Cost.
-  const LinuxServerLicensingSettings({
-    required this.licenseCost,
-  });
-
+  required final pulumi.Input<double> licenseCost,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'licenseCost': licenseCost,
-    };
+    return <String, dynamic>{'licenseCost': licenseCost};
   }
 
-  factory LinuxServerLicensingSettings.fromMap(Map<String, dynamic> map) {
-    return LinuxServerLicensingSettings(
-      licenseCost: pulumi.Input.fromValue((map['licenseCost'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licenseCost: pulumi.decodeInput(map['licenseCost'], pulumi.decodeNumber),
     );
   }
 }

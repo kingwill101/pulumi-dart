@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotGuardrailActionGenerativeAnswer {
+class const AppVersionSnapshotGuardrailActionGenerativeAnswer({
   /// (Output)
   /// The prompt definition. If not set, default prompt will be used.
-  final pulumi.Input<String?>? prompt;
-
-  /// Creates a new [AppVersionSnapshotGuardrailActionGenerativeAnswer].
-  /// [prompt] (Output)
-  const AppVersionSnapshotGuardrailActionGenerativeAnswer({
-    this.prompt,
-  });
-
+  final pulumi.Input<String?>? prompt,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prompt': ?prompt,
-    };
+    return <String, dynamic>{'prompt': ?prompt};
   }
 
-  factory AppVersionSnapshotGuardrailActionGenerativeAnswer.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotGuardrailActionGenerativeAnswer(
-      prompt: (() { final guardedValue = map['prompt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prompt: pulumi.decodeOptionalInput(map['prompt'], pulumi.decodeString),
     );
   }
 }

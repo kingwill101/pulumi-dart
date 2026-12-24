@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterDatabaseEncryption {
+class const ClusterDatabaseEncryption({
   /// the key to use to encrypt/decrypt secrets.  See the [DatabaseEncryption definition](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters#Cluster.DatabaseEncryption) for more information.
   ///
   /// &lt;a name="nestedEnableK8sBetaApis"&gt;&lt;/a&gt;The `enableK8sBetaApis` block supports:
-  final pulumi.Input<String?>? keyName;
+  final pulumi.Input<String?>? keyName,
+
   /// `ENCRYPTED` or `DECRYPTED`
-  final pulumi.Input<String> state;
-
-  /// Creates a new [ClusterDatabaseEncryption].
-  /// [keyName] the key to use to encrypt/decrypt secrets.  See the [DatabaseEncryption definition](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters#Cluster.DatabaseEncryption) for more information.
-  /// [state] `ENCRYPTED` or `DECRYPTED`
-  const ClusterDatabaseEncryption({
-    this.keyName,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyName': ?keyName,
-      'state': state,
-    };
+    return <String, dynamic>{'keyName': ?keyName, 'state': state};
   }
 
-  factory ClusterDatabaseEncryption.fromMap(Map<String, dynamic> map) {
-    return ClusterDatabaseEncryption(
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

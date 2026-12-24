@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MultitenantDistributionCacheBehaviorFunctionAssociation {
+class const MultitenantDistributionCacheBehaviorFunctionAssociation({
   /// Specific event to trigger this function. Valid values: `viewer-request`, `origin-request`, `viewer-response`, `origin-response`.
-  final pulumi.Input<String> eventType;
+  required final pulumi.Input<String> eventType,
+
   /// ARN of the CloudFront function.
-  final pulumi.Input<String> functionArn;
-
-  /// Creates a new [MultitenantDistributionCacheBehaviorFunctionAssociation].
-  /// [eventType] Specific event to trigger this function. Valid values: `viewer-request`, `origin-request`, `viewer-response`, `origin-response`.
-  /// [functionArn] ARN of the CloudFront function.
-  const MultitenantDistributionCacheBehaviorFunctionAssociation({
-    required this.eventType,
-    required this.functionArn,
-  });
-
+  required final pulumi.Input<String> functionArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventType': eventType,
@@ -23,10 +16,10 @@ class MultitenantDistributionCacheBehaviorFunctionAssociation {
     };
   }
 
-  factory MultitenantDistributionCacheBehaviorFunctionAssociation.fromMap(Map<String, dynamic> map) {
-    return MultitenantDistributionCacheBehaviorFunctionAssociation(
-      eventType: pulumi.Input.fromValue(map['eventType'] as String),
-      functionArn: pulumi.Input.fromValue(map['functionArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventType: pulumi.decodeInput(map['eventType'], pulumi.decodeString),
+      functionArn: pulumi.decodeInput(map['functionArn'], pulumi.decodeString),
     );
   }
 }

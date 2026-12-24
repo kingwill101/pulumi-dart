@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Volumes mounted within the app container. Only applicable in the App Engine flexible environment.
-class Volume {
+class const Volume({
   /// Unique name for the volume.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Volume size in gigabytes.
-  final pulumi.Input<double?>? sizeGb;
+  final pulumi.Input<double?>? sizeGb,
+
   /// Underlying volume type, e.g. 'tmpfs'.
-  final pulumi.Input<String?>? volumeType;
-
-  /// Creates a new [Volume].
-  /// [name] Unique name for the volume.
-  /// [sizeGb] Volume size in gigabytes.
-  /// [volumeType] Underlying volume type, e.g. 'tmpfs'.
-  const Volume({
-    this.name,
-    this.sizeGb,
-    this.volumeType,
-  });
-
+  final pulumi.Input<String?>? volumeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,14 @@ class Volume {
     };
   }
 
-  factory Volume.fromMap(Map<String, dynamic> map) {
-    return Volume(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sizeGb: (() { final guardedValue = map['sizeGb']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      volumeType: (() { final guardedValue = map['volumeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      sizeGb: pulumi.decodeOptionalInput(map['sizeGb'], pulumi.decodeNumber),
+      volumeType: pulumi.decodeOptionalInput(
+        map['volumeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

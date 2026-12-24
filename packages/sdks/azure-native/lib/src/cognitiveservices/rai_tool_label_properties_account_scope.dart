@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Account-level tool label definition.
-class RaiToolLabelPropertiesAccountScope {
+class const RaiToolLabelPropertiesAccountScope({
   /// Dictionary of label key-value pairs for the account scope.
-  final pulumi.Input<Map<String, String>?>? labelValues;
-
-  /// Creates a new [RaiToolLabelPropertiesAccountScope].
-  /// [labelValues] Dictionary of label key-value pairs for the account scope.
-  const RaiToolLabelPropertiesAccountScope({
-    this.labelValues,
-  });
-
+  final pulumi.Input<Map<String, String>?>? labelValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'labelValues': ?labelValues,
-    };
+    return <String, dynamic>{'labelValues': ?labelValues};
   }
 
-  factory RaiToolLabelPropertiesAccountScope.fromMap(Map<String, dynamic> map) {
-    return RaiToolLabelPropertiesAccountScope(
-      labelValues: (() { final guardedValue = map['labelValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labelValues: pulumi.decodeOptionalInput(
+        map['labelValues'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

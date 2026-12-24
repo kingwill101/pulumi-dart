@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCapacityCommitment.
 /// {@endtemplate}
 /// {@macro pulumi_bigqueryreservation_v1_get_capacity_commitment_args_doc}
-class GetCapacityCommitmentArgs {
-  final pulumi.Input<String> capacityCommitmentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCapacityCommitmentArgs].
-  /// [capacityCommitmentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetCapacityCommitmentArgs({
-    required this.capacityCommitmentId,
-    required this.location,
-    this.project,
-  });
-
+class const GetCapacityCommitmentArgs({
+  required final pulumi.Input<String> capacityCommitmentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityCommitmentId': capacityCommitmentId,
@@ -29,11 +19,14 @@ class GetCapacityCommitmentArgs {
     };
   }
 
-  factory GetCapacityCommitmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetCapacityCommitmentArgs(
-      capacityCommitmentId: pulumi.Input.fromValue(map['capacityCommitmentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityCommitmentId: pulumi.decodeInput(
+        map['capacityCommitmentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

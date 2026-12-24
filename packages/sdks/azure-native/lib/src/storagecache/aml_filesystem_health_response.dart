@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An indication of AML file system health. Gives more information about health than just that related to provisioning.
-class AmlFilesystemHealthResponse {
+class const AmlFilesystemHealthResponse({
   /// List of AML file system health states.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Server-defined error code for the AML file system health
-  final pulumi.Input<String?>? statusCode;
+  final pulumi.Input<String?>? statusCode,
+
   /// Describes the health state.
-  final pulumi.Input<String?>? statusDescription;
-
-  /// Creates a new [AmlFilesystemHealthResponse].
-  /// [state] List of AML file system health states.
-  /// [statusCode] Server-defined error code for the AML file system health
-  /// [statusDescription] Describes the health state.
-  const AmlFilesystemHealthResponse({
-    this.state,
-    this.statusCode,
-    this.statusDescription,
-  });
-
+  final pulumi.Input<String?>? statusDescription,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'state': ?state,
@@ -29,11 +21,17 @@ class AmlFilesystemHealthResponse {
     };
   }
 
-  factory AmlFilesystemHealthResponse.fromMap(Map<String, dynamic> map) {
-    return AmlFilesystemHealthResponse(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusCode: (() { final guardedValue = map['statusCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusDescription: (() { final guardedValue = map['statusDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      statusCode: pulumi.decodeOptionalInput(
+        map['statusCode'],
+        pulumi.decodeString,
+      ),
+      statusDescription: pulumi.decodeOptionalInput(
+        map['statusDescription'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

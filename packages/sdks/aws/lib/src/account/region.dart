@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_args.dart';
 import 'region_state.dart';
 
@@ -127,10 +128,13 @@ import 'region_state.dart';
 class Region extends pulumi.CustomResource {
   /// The ID of the target account when managing member accounts. Will manage current user's account by default if omitted. To use this parameter, the caller must be an identity in the organization's management account or a delegated administrator account. The specified account ID must also be a member account in the same organization. The organization must have all features enabled, and the organization must have trusted access enabled for the Account Management service, and optionally a delegated admin account assigned.
   late final pulumi.Output<String?> accountId;
+
   /// Whether the region is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// The region opt status.
   late final pulumi.Output<String> optStatus;
+
   /// The region name to manage.
   late final pulumi.Output<String> regionName;
 
@@ -138,16 +142,13 @@ class Region extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Region]. {@macro pulumi_account_region_region_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Region(
-    String name, {
-    RegionArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:account/region:Region',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Region(String name, {RegionArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:account/region:Region',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accountId = registerOutput<String?>('accountId');
     enabled = registerOutput<bool>('enabled');
     optStatus = registerOutput<String>('optStatus');
@@ -173,11 +174,11 @@ class Region extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:account/region:Region',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:account/region:Region',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     enabled = registerOutput<bool>('enabled');
     optStatus = registerOutput<String>('optStatus');

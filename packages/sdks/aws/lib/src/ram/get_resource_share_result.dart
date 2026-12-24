@@ -1,58 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_resource_share_filter.dart';
 
 /// Result data returned by getResourceShare.
-class GetResourceShareResult {
+class const GetResourceShareResult({
   /// ARN of the resource share.
-  final String? arn;
-  final List<GetResourceShareFilter>? filters;
+  final String? arn,
+  final List<GetResourceShareFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// ID of the AWS account that owns the resource share.
-  final String? owningAccountId;
-  final String? region;
+  final String? owningAccountId,
+  final String? region,
+
   /// List of resource ARNs associated with the resource share.
-  final List<String>? resourceArns;
-  final String? resourceOwner;
-  final String? resourceShareStatus;
+  final List<String>? resourceArns,
+  final String? resourceOwner,
+  final String? resourceShareStatus,
+
   /// Status of the resource share.
-  final String? status;
+  final String? status,
+
   /// Tags attached to the resource share.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetResourceShareResult].
-  /// [arn] ARN of the resource share.
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [owningAccountId] ID of the AWS account that owns the resource share.
-  /// [region] Optional.
-  /// [resourceArns] List of resource ARNs associated with the resource share.
-  /// [resourceOwner] Optional.
-  /// [resourceShareStatus] Optional.
-  /// [status] Status of the resource share.
-  /// [tags] Tags attached to the resource share.
-  const GetResourceShareResult({
-    this.arn,
-    this.filters,
-    this.id,
-    this.name,
-    this.owningAccountId,
-    this.region,
-    this.resourceArns,
-    this.resourceOwner,
-    this.resourceShareStatus,
-    this.status,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetResourceShareFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetResourceShareFilter, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
       'name': ?name,
       'owningAccountId': ?owningAccountId,
@@ -65,19 +52,38 @@ class GetResourceShareResult {
     };
   }
 
-  factory GetResourceShareResult.fromMap(Map<String, dynamic> map) {
-    return GetResourceShareResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetResourceShareFilter>(guardedValue, (value) => GetResourceShareFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      owningAccountId: (() { final guardedValue = map['owningAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceArns: (() { final guardedValue = map['resourceArns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      resourceOwner: (() { final guardedValue = map['resourceOwner']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceShareStatus: (() { final guardedValue = map['resourceShareStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetResourceShareFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      owningAccountId: pulumi.decodeOptional(
+        map['owningAccountId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      resourceArns: pulumi.decodeOptional(
+        map['resourceArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceOwner: pulumi.decodeOptional(
+        map['resourceOwner'],
+        pulumi.decodeString,
+      ),
+      resourceShareStatus: pulumi.decodeOptional(
+        map['resourceShareStatus'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

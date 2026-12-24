@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ssh_public_key_args.dart';
 
 /// Create an SSH public key
@@ -6,10 +7,13 @@ import 'ssh_public_key_args.dart';
 class SshPublicKey extends pulumi.CustomResource {
   /// An expiration time in microseconds since epoch.
   late final pulumi.Output<String> expirationTimeUsec;
+
   /// The SHA-256 fingerprint of the SSH public key.
   late final pulumi.Output<String> fingerprint;
+
   /// Public key text in SSH format, defined by RFC4253 section 6.6.
   late final pulumi.Output<String> key;
+
   /// The canonical resource name.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> userId;
@@ -23,11 +27,14 @@ class SshPublicKey extends pulumi.CustomResource {
     SshPublicKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:oslogin/v1:SshPublicKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['userId']).merge(options),
-        ) {
+         'google-native:oslogin/v1:SshPublicKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['userId'],
+         ).merge(options),
+       ) {
     expirationTimeUsec = registerOutput<String>('expirationTimeUsec');
     fingerprint = registerOutput<String>('fingerprint');
     key = registerOutput<String>('key');
@@ -47,7 +54,7 @@ class SshPublicKey extends pulumi.CustomResource {
     expirationTimeUsec = registerOutput<String>('expirationTimeUsec');
     fingerprint = registerOutput<String>('fingerprint');
     key = registerOutput<String>('key');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     userId = registerOutput<String>('userId');
   }
 }

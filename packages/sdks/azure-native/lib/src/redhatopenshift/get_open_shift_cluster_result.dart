@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'apiserver_profile_response.dart';
 import 'cluster_profile_response.dart';
 import 'console_profile_response.dart';
@@ -12,80 +13,58 @@ import 'system_data_response.dart';
 import 'worker_profile_response.dart';
 
 /// Result data returned by getOpenShiftCluster.
-class GetOpenShiftClusterResult {
+class const GetOpenShiftClusterResult({
   /// The cluster API server profile.
-  final APIServerProfileResponse? apiserverProfile;
+  final APIServerProfileResponse? apiserverProfile,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The cluster profile.
-  final ClusterProfileResponse? clusterProfile;
+  final ClusterProfileResponse? clusterProfile,
+
   /// The console profile.
-  final ConsoleProfileResponse? consoleProfile;
+  final ConsoleProfileResponse? consoleProfile,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The cluster ingress profiles.
-  final List<IngressProfileResponse>? ingressProfiles;
+  final List<IngressProfileResponse>? ingressProfiles,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The cluster master profile.
-  final MasterProfileResponse? masterProfile;
+  final MasterProfileResponse? masterProfile,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The cluster network profile.
-  final NetworkProfileResponse? networkProfile;
+  final NetworkProfileResponse? networkProfile,
+
   /// The cluster provisioning state.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The cluster service principal profile.
-  final ServicePrincipalProfileResponse? servicePrincipalProfile;
+  final ServicePrincipalProfileResponse? servicePrincipalProfile,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// The cluster worker profiles.
-  final List<WorkerProfileResponse>? workerProfiles;
+  final List<WorkerProfileResponse>? workerProfiles,
+
   /// The cluster worker profiles status.
-  final List<WorkerProfileResponse>? workerProfilesStatus;
-
-  /// Creates a new [GetOpenShiftClusterResult].
-  /// [apiserverProfile] The cluster API server profile.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [clusterProfile] The cluster profile.
-  /// [consoleProfile] The console profile.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [ingressProfiles] The cluster ingress profiles.
-  /// [location] The geo-location where the resource lives
-  /// [masterProfile] The cluster master profile.
-  /// [name] The name of the resource
-  /// [networkProfile] The cluster network profile.
-  /// [provisioningState] The cluster provisioning state.
-  /// [servicePrincipalProfile] The cluster service principal profile.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [workerProfiles] The cluster worker profiles.
-  /// [workerProfilesStatus] The cluster worker profiles status.
-  const GetOpenShiftClusterResult({
-    this.apiserverProfile,
-    this.azureApiVersion,
-    this.clusterProfile,
-    this.consoleProfile,
-    this.id,
-    this.ingressProfiles,
-    this.location,
-    this.masterProfile,
-    this.name,
-    this.networkProfile,
-    this.provisioningState,
-    this.servicePrincipalProfile,
-    this.systemData,
-    this.tags,
-    this.type,
-    this.workerProfiles,
-    this.workerProfilesStatus,
-  });
-
+  final List<WorkerProfileResponse>? workerProfilesStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiserverProfile': ?apiserverProfile?.toMap(),
@@ -93,7 +72,14 @@ class GetOpenShiftClusterResult {
       'clusterProfile': ?clusterProfile?.toMap(),
       'consoleProfile': ?consoleProfile?.toMap(),
       'id': ?id,
-      'ingressProfiles': ?(() { final guardedValue = ingressProfiles; if (guardedValue == null) return null; return pulumi.Input.encodeList<IngressProfileResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'ingressProfiles': ?switch (ingressProfiles) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<IngressProfileResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'location': ?location,
       'masterProfile': ?masterProfile?.toMap(),
       'name': ?name,
@@ -103,30 +89,86 @@ class GetOpenShiftClusterResult {
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
       'type': ?type,
-      'workerProfiles': ?(() { final guardedValue = workerProfiles; if (guardedValue == null) return null; return pulumi.Input.encodeList<WorkerProfileResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'workerProfilesStatus': ?(() { final guardedValue = workerProfilesStatus; if (guardedValue == null) return null; return pulumi.Input.encodeList<WorkerProfileResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'workerProfiles': ?switch (workerProfiles) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<WorkerProfileResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'workerProfilesStatus': ?switch (workerProfilesStatus) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<WorkerProfileResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetOpenShiftClusterResult.fromMap(Map<String, dynamic> map) {
-    return GetOpenShiftClusterResult(
-      apiserverProfile: (() { final guardedValue = map['apiserverProfile']; if (guardedValue == null) return null; return APIServerProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterProfile: (() { final guardedValue = map['clusterProfile']; if (guardedValue == null) return null; return ClusterProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      consoleProfile: (() { final guardedValue = map['consoleProfile']; if (guardedValue == null) return null; return ConsoleProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ingressProfiles: (() { final guardedValue = map['ingressProfiles']; if (guardedValue == null) return null; return pulumi.Input.decodeList<IngressProfileResponse>(guardedValue, (value) => IngressProfileResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      masterProfile: (() { final guardedValue = map['masterProfile']; if (guardedValue == null) return null; return MasterProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkProfile: (() { final guardedValue = map['networkProfile']; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      servicePrincipalProfile: (() { final guardedValue = map['servicePrincipalProfile']; if (guardedValue == null) return null; return ServicePrincipalProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      workerProfiles: (() { final guardedValue = map['workerProfiles']; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerProfileResponse>(guardedValue, (value) => WorkerProfileResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      workerProfilesStatus: (() { final guardedValue = map['workerProfilesStatus']; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerProfileResponse>(guardedValue, (value) => WorkerProfileResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiserverProfile: pulumi.decodeNullableObject(
+        map['apiserverProfile'],
+        APIServerProfileResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clusterProfile: pulumi.decodeNullableObject(
+        map['clusterProfile'],
+        ClusterProfileResponse.fromMap,
+      ),
+      consoleProfile: pulumi.decodeNullableObject(
+        map['consoleProfile'],
+        ConsoleProfileResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ingressProfiles: pulumi.decodeOptional(
+        map['ingressProfiles'],
+        (value) =>
+            pulumi.decodeObjectList(value, IngressProfileResponse.fromMap),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      masterProfile: pulumi.decodeNullableObject(
+        map['masterProfile'],
+        MasterProfileResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkProfile: pulumi.decodeNullableObject(
+        map['networkProfile'],
+        NetworkProfileResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      servicePrincipalProfile: pulumi.decodeNullableObject(
+        map['servicePrincipalProfile'],
+        ServicePrincipalProfileResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      workerProfiles: pulumi.decodeOptional(
+        map['workerProfiles'],
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerProfileResponse.fromMap),
+      ),
+      workerProfilesStatus: pulumi.decodeOptional(
+        map['workerProfilesStatus'],
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerProfileResponse.fromMap),
+      ),
     );
   }
 }

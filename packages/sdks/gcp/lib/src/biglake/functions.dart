@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_hive_catalog_iam_policy_args.dart';
 import 'get_hive_catalog_iam_policy_result.dart';
 import 'get_hive_database_iam_policy_args.dart';
@@ -142,11 +143,13 @@ pulumi.Output<GetHiveCatalogIamPolicyResult> getHiveCatalogIamPolicyOutput(
   GetHiveCatalogIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:biglake/getHiveCatalogIamPolicy:getHiveCatalogIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHiveCatalogIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:biglake/getHiveCatalogIamPolicy:getHiveCatalogIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHiveCatalogIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for hivedatabase
@@ -286,11 +289,13 @@ pulumi.Output<GetHiveDatabaseIamPolicyResult> getHiveDatabaseIamPolicyOutput(
   GetHiveDatabaseIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:biglake/getHiveDatabaseIamPolicy:getHiveDatabaseIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHiveDatabaseIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:biglake/getHiveDatabaseIamPolicy:getHiveDatabaseIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHiveDatabaseIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for hivetable
@@ -437,11 +442,13 @@ pulumi.Output<GetHiveTableIamPolicyResult> getHiveTableIamPolicyOutput(
   GetHiveTableIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:biglake/getHiveTableIamPolicy:getHiveTableIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHiveTableIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:biglake/getHiveTableIamPolicy:getHiveTableIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHiveTableIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for icebergcatalog
@@ -570,15 +577,18 @@ Future<GetIcebergCatalogIamPolicyResult> getIcebergCatalogIamPolicy(
   return GetIcebergCatalogIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetIcebergCatalogIamPolicyResult> getIcebergCatalogIamPolicyOutput(
+pulumi.Output<GetIcebergCatalogIamPolicyResult>
+getIcebergCatalogIamPolicyOutput(
   GetIcebergCatalogIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:biglake/getIcebergCatalogIamPolicy:getIcebergCatalogIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIcebergCatalogIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:biglake/getIcebergCatalogIamPolicy:getIcebergCatalogIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIcebergCatalogIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for icebergnamespace
@@ -714,15 +724,18 @@ Future<GetIcebergNamespaceIamPolicyResult> getIcebergNamespaceIamPolicy(
   return GetIcebergNamespaceIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetIcebergNamespaceIamPolicyResult> getIcebergNamespaceIamPolicyOutput(
+pulumi.Output<GetIcebergNamespaceIamPolicyResult>
+getIcebergNamespaceIamPolicyOutput(
   GetIcebergNamespaceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:biglake/getIcebergNamespaceIamPolicy:getIcebergNamespaceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIcebergNamespaceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:biglake/getIcebergNamespaceIamPolicy:getIcebergNamespaceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIcebergNamespaceIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for icebergtable
@@ -869,9 +882,11 @@ pulumi.Output<GetIcebergTableIamPolicyResult> getIcebergTableIamPolicyOutput(
   GetIcebergTableIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:biglake/getIcebergTableIamPolicy:getIcebergTableIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIcebergTableIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:biglake/getIcebergTableIamPolicy:getIcebergTableIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIcebergTableIamPolicyResult.fromMap);
 }

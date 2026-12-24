@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Disk encryption configuration for an instance.
-class DiskEncryptionConfigurationSqladminV1beta4 {
+class const DiskEncryptionConfigurationSqladminV1beta4({
   /// This is always `sql#diskEncryptionConfiguration`.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Resource name of KMS key for disk encryption
-  final pulumi.Input<String?>? kmsKeyName;
-
-  /// Creates a new [DiskEncryptionConfigurationSqladminV1beta4].
-  /// [kind] This is always `sql#diskEncryptionConfiguration`.
-  /// [kmsKeyName] Resource name of KMS key for disk encryption
-  const DiskEncryptionConfigurationSqladminV1beta4({
-    this.kind,
-    this.kmsKeyName,
-  });
-
+  final pulumi.Input<String?>? kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kind': ?kind,
-      'kmsKeyName': ?kmsKeyName,
-    };
+    return <String, dynamic>{'kind': ?kind, 'kmsKeyName': ?kmsKeyName};
   }
 
-  factory DiskEncryptionConfigurationSqladminV1beta4.fromMap(Map<String, dynamic> map) {
-    return DiskEncryptionConfigurationSqladminV1beta4(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

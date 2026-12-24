@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGovernanceAssignment.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_governance_assignment_args_doc}
-class GetGovernanceAssignmentArgs {
+class const GetGovernanceAssignmentArgs({
   /// The assessment key of the governance assignment.
-  final pulumi.Input<String> assessmentName;
+  required final pulumi.Input<String> assessmentName,
+
   /// The governance assignment key.
-  final pulumi.Input<String> assignmentKey;
+  required final pulumi.Input<String> assignmentKey,
+
   /// The scope of the governance assignment.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetGovernanceAssignmentArgs].
-  /// [assessmentName] The assessment key of the governance assignment.
-  /// [assignmentKey] The governance assignment key.
-  /// [scope] The scope of the governance assignment.
-  const GetGovernanceAssignmentArgs({
-    required this.assessmentName,
-    required this.assignmentKey,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentName': assessmentName,
@@ -32,11 +24,17 @@ class GetGovernanceAssignmentArgs {
     };
   }
 
-  factory GetGovernanceAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetGovernanceAssignmentArgs(
-      assessmentName: pulumi.Input.fromValue(map['assessmentName'] as String),
-      assignmentKey: pulumi.Input.fromValue(map['assignmentKey'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentName: pulumi.decodeInput(
+        map['assessmentName'],
+        pulumi.decodeString,
+      ),
+      assignmentKey: pulumi.decodeInput(
+        map['assignmentKey'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

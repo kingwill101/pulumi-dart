@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of a single parameter for an entity.
-class GlobalParameterSpecification {
+class const GlobalParameterSpecification({
   /// Global Parameter type.
-  final pulumi.Input<dynamic> type;
+  required final pulumi.Input<dynamic> type,
+
   /// Value of parameter.
-  final pulumi.Input<dynamic> value;
-
-  /// Creates a new [GlobalParameterSpecification].
-  /// [type] Global Parameter type.
-  /// [value] Value of parameter.
-  const GlobalParameterSpecification({
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<dynamic> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'value': value,
-    };
+    return <String, dynamic>{'type': type, 'value': value};
   }
 
-  factory GlobalParameterSpecification.fromMap(Map<String, dynamic> map) {
-    return GlobalParameterSpecification(
-      type: pulumi.Input.fromValue(map['type']),
-      value: pulumi.Input.fromValue(map['value']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], (value) => value),
+      value: pulumi.decodeInput(map['value'], (value) => value),
     );
   }
 }

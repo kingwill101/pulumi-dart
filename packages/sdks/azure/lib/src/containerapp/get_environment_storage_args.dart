@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironmentStorage.
 /// {@endtemplate}
 /// {@macro pulumi_containerapp_get_environment_storage_get_environment_storage_args_doc}
-class GetEnvironmentStorageArgs {
+class const GetEnvironmentStorageArgs({
   /// The ID of the Container App Environment to which this storage belongs.
-  final pulumi.Input<String> containerAppEnvironmentId;
+  required final pulumi.Input<String> containerAppEnvironmentId,
+
   /// The name of the Container App Environment Storage.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetEnvironmentStorageArgs].
-  /// [containerAppEnvironmentId] The ID of the Container App Environment to which this storage belongs.
-  /// [name] The name of the Container App Environment Storage.
-  const GetEnvironmentStorageArgs({
-    required this.containerAppEnvironmentId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerAppEnvironmentId': containerAppEnvironmentId,
@@ -27,10 +20,13 @@ class GetEnvironmentStorageArgs {
     };
   }
 
-  factory GetEnvironmentStorageArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentStorageArgs(
-      containerAppEnvironmentId: pulumi.Input.fromValue(map['containerAppEnvironmentId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerAppEnvironmentId: pulumi.decodeInput(
+        map['containerAppEnvironmentId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

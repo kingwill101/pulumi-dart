@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Images that are exempted from normal checks based on name pattern only.
-class ImageAllowlist {
+class const ImageAllowlist({
   /// A disjunction of image patterns to allow. If any of these patterns match, then the image is considered exempted by this allowlist.
-  final pulumi.Input<List<String>> allowPattern;
-
-  /// Creates a new [ImageAllowlist].
-  /// [allowPattern] A disjunction of image patterns to allow. If any of these patterns match, then the image is considered exempted by this allowlist.
-  const ImageAllowlist({
-    required this.allowPattern,
-  });
-
+  required final pulumi.Input<List<String>> allowPattern,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowPattern': allowPattern,
-    };
+    return <String, dynamic>{'allowPattern': allowPattern};
   }
 
-  factory ImageAllowlist.fromMap(Map<String, dynamic> map) {
-    return ImageAllowlist(
-      allowPattern: pulumi.Input.fromValue((map['allowPattern'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowPattern: pulumi.decodeInput(
+        map['allowPattern'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

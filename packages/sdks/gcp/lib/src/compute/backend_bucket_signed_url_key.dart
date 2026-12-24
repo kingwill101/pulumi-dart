@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_bucket_signed_url_key_args.dart';
 import 'backend_bucket_signed_url_key_state.dart';
 
@@ -275,6 +276,7 @@ import 'backend_bucket_signed_url_key_state.dart';
 class BackendBucketSignedUrlKey extends pulumi.CustomResource {
   /// The backend bucket this signed URL key belongs.
   late final pulumi.Output<String> backendBucket;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -282,12 +284,15 @@ class BackendBucketSignedUrlKey extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// 128-bit key value used for signing the URL. The key value must be a
   /// valid RFC 4648 Section 5 base64url encoded string.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> keyValue;
+
   /// Name of the signed URL key.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -301,12 +306,12 @@ class BackendBucketSignedUrlKey extends pulumi.CustomResource {
     BackendBucketSignedUrlKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/backendBucketSignedUrlKey:BackendBucketSignedUrlKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['keyValue'],
-        ) {
+         'gcp:compute/backendBucketSignedUrlKey:BackendBucketSignedUrlKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['keyValue'],
+       ) {
     backendBucket = registerOutput<String>('backendBucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     keyValue = registerOutput<String>('keyValue', isSecret: true);
@@ -333,11 +338,11 @@ class BackendBucketSignedUrlKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/backendBucketSignedUrlKey:BackendBucketSignedUrlKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/backendBucketSignedUrlKey:BackendBucketSignedUrlKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     backendBucket = registerOutput<String>('backendBucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     keyValue = registerOutput<String>('keyValue', isSecret: true);
@@ -352,13 +357,13 @@ class BackendBucketSignedUrlKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['keyValue'],
+        additionalSecretOutputs: const ['keyValue'],
         isResourceReference: true,
       ) {
     backendBucket = registerOutput<String>('backendBucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     keyValue = registerOutput<String>('keyValue', isSecret: true);
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

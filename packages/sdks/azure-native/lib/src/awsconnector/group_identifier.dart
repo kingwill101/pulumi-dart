@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of GroupIdentifier
-class GroupIdentifier {
+class const GroupIdentifier({
   /// &lt;p&gt;The ID of the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// &lt;p&gt;The name of the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? groupName;
-
-  /// Creates a new [GroupIdentifier].
-  /// [groupId] &lt;p&gt;The ID of the security group.&lt;/p&gt;
-  /// [groupName] &lt;p&gt;The name of the security group.&lt;/p&gt;
-  const GroupIdentifier({
-    this.groupId,
-    this.groupName,
-  });
-
+  final pulumi.Input<String?>? groupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': ?groupId,
-      'groupName': ?groupName,
-    };
+    return <String, dynamic>{'groupId': ?groupId, 'groupName': ?groupName};
   }
 
-  factory GroupIdentifier.fromMap(Map<String, dynamic> map) {
-    return GroupIdentifier(
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mx_record_args.dart';
 import 'mx_record_record.dart';
 import 'mx_record_state.dart';
@@ -315,16 +316,22 @@ import 'mx_record_state.dart';
 class MxRecord extends pulumi.CustomResource {
   /// The FQDN of the DNS MX Record.
   late final pulumi.Output<String> fqdn;
+
   /// The name of the DNS MX Record. Changing this forces a new resource to be created. Default to '@' for root zone entry.
   late final pulumi.Output<String> name;
+
   /// One or more `record` blocks as defined below.
   late final pulumi.Output<List<MxRecordRecord>> records;
+
   /// Specifies the resource group where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The Time To Live (TTL) of the DNS record in seconds.
   late final pulumi.Output<int> ttl;
+
   /// Specifies the Private DNS Zone where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> zoneName;
 
@@ -337,16 +344,28 @@ class MxRecord extends pulumi.CustomResource {
     MxRecordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/mxRecord:MxRecord',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:privatedns/mxRecord:MxRecord',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     fqdn = registerOutput<String>('fqdn');
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<MxRecordRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MxRecordRecord>(guardedValue, (value) => MxRecordRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    records = registerOutput<List<MxRecordRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MxRecordRecord.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     ttl = registerOutput<int>('ttl');
     zoneName = registerOutput<String>('zoneName');
   }
@@ -370,16 +389,28 @@ class MxRecord extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:privatedns/mxRecord:MxRecord',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:privatedns/mxRecord:MxRecord',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     fqdn = registerOutput<String>('fqdn');
     this.name = registerOutput<String>('name');
-    records = registerOutput<List<MxRecordRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MxRecordRecord>(guardedValue, (value) => MxRecordRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    records = registerOutput<List<MxRecordRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MxRecordRecord.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     ttl = registerOutput<int>('ttl');
     zoneName = registerOutput<String>('zoneName');
   }
@@ -394,10 +425,22 @@ class MxRecord extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     fqdn = registerOutput<String>('fqdn');
-    this.name = registerOutput<String>('name');
-    records = registerOutput<List<MxRecordRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MxRecordRecord>(guardedValue, (value) => MxRecordRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    records = registerOutput<List<MxRecordRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MxRecordRecord.fromMap),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     ttl = registerOutput<int>('ttl');
     zoneName = registerOutput<String>('zoneName');
   }

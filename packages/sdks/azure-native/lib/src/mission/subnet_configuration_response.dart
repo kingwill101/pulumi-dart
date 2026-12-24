@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Subnet Configuration
-class SubnetConfigurationResponse {
+class const SubnetConfigurationResponse({
   /// Address prefix.
-  final pulumi.Input<String> addressPrefix;
+  required final pulumi.Input<String> addressPrefix,
+
   /// Network prefix size.
-  final pulumi.Input<int> networkPrefixSize;
+  required final pulumi.Input<int> networkPrefixSize,
+
   /// Network security group ID.
-  final pulumi.Input<String> networkSecurityGroupResourceId;
+  required final pulumi.Input<String> networkSecurityGroupResourceId,
+
   /// Subnet delegation.
-  final pulumi.Input<String?>? subnetDelegation;
+  final pulumi.Input<String?>? subnetDelegation,
+
   /// Subnet name.
-  final pulumi.Input<String> subnetName;
+  required final pulumi.Input<String> subnetName,
+
   /// Subnet Resource ID.
-  final pulumi.Input<String> subnetResourceId;
-
-  /// Creates a new [SubnetConfigurationResponse].
-  /// [addressPrefix] Address prefix.
-  /// [networkPrefixSize] Network prefix size.
-  /// [networkSecurityGroupResourceId] Network security group ID.
-  /// [subnetDelegation] Subnet delegation.
-  /// [subnetName] Subnet name.
-  /// [subnetResourceId] Subnet Resource ID.
-  const SubnetConfigurationResponse({
-    required this.addressPrefix,
-    required this.networkPrefixSize,
-    required this.networkSecurityGroupResourceId,
-    this.subnetDelegation,
-    required this.subnetName,
-    required this.subnetResourceId,
-  });
-
+  required final pulumi.Input<String> subnetResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': addressPrefix,
@@ -44,14 +33,29 @@ class SubnetConfigurationResponse {
     };
   }
 
-  factory SubnetConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return SubnetConfigurationResponse(
-      addressPrefix: pulumi.Input.fromValue(map['addressPrefix'] as String),
-      networkPrefixSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['networkPrefixSize'])),
-      networkSecurityGroupResourceId: pulumi.Input.fromValue(map['networkSecurityGroupResourceId'] as String),
-      subnetDelegation: (() { final guardedValue = map['subnetDelegation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetName: pulumi.Input.fromValue(map['subnetName'] as String),
-      subnetResourceId: pulumi.Input.fromValue(map['subnetResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      networkPrefixSize: pulumi.decodeInput(
+        map['networkPrefixSize'],
+        pulumi.decodeInt,
+      ),
+      networkSecurityGroupResourceId: pulumi.decodeInput(
+        map['networkSecurityGroupResourceId'],
+        pulumi.decodeString,
+      ),
+      subnetDelegation: pulumi.decodeOptionalInput(
+        map['subnetDelegation'],
+        pulumi.decodeString,
+      ),
+      subnetName: pulumi.decodeInput(map['subnetName'], pulumi.decodeString),
+      subnetResourceId: pulumi.decodeInput(
+        map['subnetResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,34 +6,49 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class EdgeMachineNicDetailResponse {
   /// Adapter Name of NIC
   final pulumi.Input<String> adapterName;
+
   /// Component Id of NIC
   final pulumi.Input<String> componentId;
+
   /// Default Gateway of NIC
   final pulumi.Input<String> defaultGateway;
+
   /// Default Isolation of Management NIC
   final pulumi.Input<String> defaultIsolationId;
+
   /// DNS Servers for NIC
   final pulumi.Input<List<String>> dnsServers;
+
   /// Driver Version of NIC
   final pulumi.Input<String> driverVersion;
+
   /// Interface Description of NIC
   final pulumi.Input<String> interfaceDescription;
+
   /// Subnet Mask of NIC
   final pulumi.Input<String> ip4Address;
+
   /// MAC address information of NIC.
   final pulumi.Input<String> macAddress;
+
   /// The status of NIC, up, disconnected.
   final pulumi.Input<String> nicStatus;
+
   /// The type of NIC, physical, virtual, management.
   final pulumi.Input<String> nicType;
+
   /// Describes the RDMA capability of the network adapter.
   final pulumi.Input<String> rdmaCapability;
+
   /// The slot attached to the NIC.
   final pulumi.Input<String> slot;
+
   /// Subnet Mask of NIC
   final pulumi.Input<String> subnetMask;
+
   /// The switch attached to the NIC, if any.
   final pulumi.Input<String> switchName;
+
   /// The VLAN ID of the physical NIC.
   final pulumi.Input<String> vlanId;
 
@@ -54,7 +69,7 @@ class EdgeMachineNicDetailResponse {
   /// [subnetMask] Subnet Mask of NIC
   /// [switchName] The switch attached to the NIC, if any.
   /// [vlanId] The VLAN ID of the physical NIC.
-  EdgeMachineNicDetailResponse({
+  new({
     required this.adapterName,
     required this.componentId,
     required this.defaultGateway,
@@ -94,24 +109,42 @@ class EdgeMachineNicDetailResponse {
     };
   }
 
-  factory EdgeMachineNicDetailResponse.fromMap(Map<String, dynamic> map) {
-    return EdgeMachineNicDetailResponse(
-      adapterName: pulumi.Input.fromValue(map['adapterName'] as String),
-      componentId: pulumi.Input.fromValue(map['componentId'] as String),
-      defaultGateway: pulumi.Input.fromValue(map['defaultGateway'] as String),
-      defaultIsolationId: pulumi.Input.fromValue(map['defaultIsolationId'] as String),
-      dnsServers: pulumi.Input.fromValue((map['dnsServers'] as List).cast<String>()),
-      driverVersion: pulumi.Input.fromValue(map['driverVersion'] as String),
-      interfaceDescription: pulumi.Input.fromValue(map['interfaceDescription'] as String),
-      ip4Address: pulumi.Input.fromValue(map['ip4Address'] as String),
-      macAddress: pulumi.Input.fromValue(map['macAddress'] as String),
-      nicStatus: pulumi.Input.fromValue(map['nicStatus'] as String),
-      nicType: pulumi.Input.fromValue(map['nicType'] as String),
-      rdmaCapability: pulumi.Input.fromValue(map['rdmaCapability'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
-      subnetMask: pulumi.Input.fromValue(map['subnetMask'] as String),
-      switchName: pulumi.Input.fromValue(map['switchName'] as String),
-      vlanId: pulumi.Input.fromValue(map['vlanId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adapterName: pulumi.decodeInput(map['adapterName'], pulumi.decodeString),
+      componentId: pulumi.decodeInput(map['componentId'], pulumi.decodeString),
+      defaultGateway: pulumi.decodeInput(
+        map['defaultGateway'],
+        pulumi.decodeString,
+      ),
+      defaultIsolationId: pulumi.decodeInput(
+        map['defaultIsolationId'],
+        pulumi.decodeString,
+      ),
+      dnsServers: pulumi.decodeInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      driverVersion: pulumi.decodeInput(
+        map['driverVersion'],
+        pulumi.decodeString,
+      ),
+      interfaceDescription: pulumi.decodeInput(
+        map['interfaceDescription'],
+        pulumi.decodeString,
+      ),
+      ip4Address: pulumi.decodeInput(map['ip4Address'], pulumi.decodeString),
+      macAddress: pulumi.decodeInput(map['macAddress'], pulumi.decodeString),
+      nicStatus: pulumi.decodeInput(map['nicStatus'], pulumi.decodeString),
+      nicType: pulumi.decodeInput(map['nicType'], pulumi.decodeString),
+      rdmaCapability: pulumi.decodeInput(
+        map['rdmaCapability'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
+      subnetMask: pulumi.decodeInput(map['subnetMask'], pulumi.decodeString),
+      switchName: pulumi.decodeInput(map['switchName'], pulumi.decodeString),
+      vlanId: pulumi.decodeInput(map['vlanId'], pulumi.decodeString),
     );
   }
 }

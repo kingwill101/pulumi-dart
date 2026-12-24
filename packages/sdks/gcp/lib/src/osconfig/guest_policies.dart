@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'guest_policies_args.dart';
 import 'guest_policies_assignment.dart';
 import 'guest_policies_package.dart';
@@ -1166,9 +1167,11 @@ class GuestPolicies extends pulumi.CustomResource {
   /// [handles assignment conflicts](https://cloud.google.com/compute/docs/os-config-management/create-guest-policy#handle-conflicts).
   /// Structure is documented below.
   late final pulumi.Output<GuestPoliciesAssignment> assignment;
+
   /// Time this guest policy was created. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds.
   /// Example: "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1176,10 +1179,13 @@ class GuestPolicies extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the guest policy. Length of the description is limited to 1024 characters.
   late final pulumi.Output<String?> description;
+
   /// The etag for this guest policy. If this is provided on update, it must match the server's etag.
   late final pulumi.Output<String> etag;
+
   /// The logical name of the guest policy in the project with the following restrictions:
   /// * Must contain only lowercase letters, numbers, and hyphens.
   /// * Must start with a letter.
@@ -1187,22 +1193,29 @@ class GuestPolicies extends pulumi.CustomResource {
   /// * Must end with a number or a letter.
   /// * Must be unique within the project.
   late final pulumi.Output<String> guestPolicyId;
+
   /// Unique name of the resource in this project using one of the following forms: projects/{project_number}/guestPolicies/{guestPolicyId}.
   late final pulumi.Output<String> name;
+
   /// A list of package repositories to configure on the VM instance.
   /// This is done before any other configs are applied so they can use these repos.
   /// Package repositories are only configured if the corresponding package manager(s) are available.
   /// Structure is documented below.
-  late final pulumi.Output<List<GuestPoliciesPackageRepository>?> packageRepositories;
+  late final pulumi.Output<List<GuestPoliciesPackageRepository>?>
+  packageRepositories;
+
   /// The software packages to be managed by this policy.
   /// Structure is documented below.
   late final pulumi.Output<List<GuestPoliciesPackage>?> packages;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A list of Recipes to install on the VM instance.
   /// Structure is documented below.
   late final pulumi.Output<List<GuestPoliciesRecipe>?> recipes;
+
   /// Last time this guest policy was updated. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds.
   /// Example: "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String> updateTime;
@@ -1216,22 +1229,47 @@ class GuestPolicies extends pulumi.CustomResource {
     GuestPoliciesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:osconfig/guestPolicies:GuestPolicies',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    assignment = registerOutput<GuestPoliciesAssignment>('assignment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestPoliciesAssignment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:osconfig/guestPolicies:GuestPolicies',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    assignment = registerOutput<GuestPoliciesAssignment>(
+      'assignment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuestPoliciesAssignment.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     guestPolicyId = registerOutput<String>('guestPolicyId');
     this.name = registerOutput<String>('name');
-    packageRepositories = registerOutput<List<GuestPoliciesPackageRepository>?>('packageRepositories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesPackageRepository>(guardedValue, (value) => GuestPoliciesPackageRepository.fromMap((value as Map).cast<String, dynamic>())); });
-    packages = registerOutput<List<GuestPoliciesPackage>?>('packages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesPackage>(guardedValue, (value) => GuestPoliciesPackage.fromMap((value as Map).cast<String, dynamic>())); });
+    packageRepositories = registerOutput<List<GuestPoliciesPackageRepository>?>(
+      'packageRepositories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GuestPoliciesPackageRepository.fromMap,
+        ),
+      ),
+    );
+    packages = registerOutput<List<GuestPoliciesPackage>?>(
+      'packages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GuestPoliciesPackage.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    recipes = registerOutput<List<GuestPoliciesRecipe>?>('recipes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesRecipe>(guardedValue, (value) => GuestPoliciesRecipe.fromMap((value as Map).cast<String, dynamic>())); });
+    recipes = registerOutput<List<GuestPoliciesRecipe>?>(
+      'recipes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GuestPoliciesRecipe.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1254,22 +1292,47 @@ class GuestPolicies extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:osconfig/guestPolicies:GuestPolicies',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assignment = registerOutput<GuestPoliciesAssignment>('assignment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestPoliciesAssignment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:osconfig/guestPolicies:GuestPolicies',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assignment = registerOutput<GuestPoliciesAssignment>(
+      'assignment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuestPoliciesAssignment.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     guestPolicyId = registerOutput<String>('guestPolicyId');
     this.name = registerOutput<String>('name');
-    packageRepositories = registerOutput<List<GuestPoliciesPackageRepository>?>('packageRepositories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesPackageRepository>(guardedValue, (value) => GuestPoliciesPackageRepository.fromMap((value as Map).cast<String, dynamic>())); });
-    packages = registerOutput<List<GuestPoliciesPackage>?>('packages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesPackage>(guardedValue, (value) => GuestPoliciesPackage.fromMap((value as Map).cast<String, dynamic>())); });
+    packageRepositories = registerOutput<List<GuestPoliciesPackageRepository>?>(
+      'packageRepositories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GuestPoliciesPackageRepository.fromMap,
+        ),
+      ),
+    );
+    packages = registerOutput<List<GuestPoliciesPackage>?>(
+      'packages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GuestPoliciesPackage.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    recipes = registerOutput<List<GuestPoliciesRecipe>?>('recipes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesRecipe>(guardedValue, (value) => GuestPoliciesRecipe.fromMap((value as Map).cast<String, dynamic>())); });
+    recipes = registerOutput<List<GuestPoliciesRecipe>?>(
+      'recipes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GuestPoliciesRecipe.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1282,17 +1345,42 @@ class GuestPolicies extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assignment = registerOutput<GuestPoliciesAssignment>('assignment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestPoliciesAssignment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    assignment = registerOutput<GuestPoliciesAssignment>(
+      'assignment',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GuestPoliciesAssignment.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
     guestPolicyId = registerOutput<String>('guestPolicyId');
-    this.name = registerOutput<String>('name');
-    packageRepositories = registerOutput<List<GuestPoliciesPackageRepository>?>('packageRepositories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesPackageRepository>(guardedValue, (value) => GuestPoliciesPackageRepository.fromMap((value as Map).cast<String, dynamic>())); });
-    packages = registerOutput<List<GuestPoliciesPackage>?>('packages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesPackage>(guardedValue, (value) => GuestPoliciesPackage.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    packageRepositories = registerOutput<List<GuestPoliciesPackageRepository>?>(
+      'packageRepositories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GuestPoliciesPackageRepository.fromMap,
+        ),
+      ),
+    );
+    packages = registerOutput<List<GuestPoliciesPackage>?>(
+      'packages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GuestPoliciesPackage.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    recipes = registerOutput<List<GuestPoliciesRecipe>?>('recipes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GuestPoliciesRecipe>(guardedValue, (value) => GuestPoliciesRecipe.fromMap((value as Map).cast<String, dynamic>())); });
+    recipes = registerOutput<List<GuestPoliciesRecipe>?>(
+      'recipes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GuestPoliciesRecipe.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

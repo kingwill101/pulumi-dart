@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The managed instance's service principal configuration for a resource.
-class ServicePrincipal {
+class const ServicePrincipal({
   /// Service principal type.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [ServicePrincipal].
-  /// [type] Service principal type.
-  const ServicePrincipal({
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-    };
+    return <String, dynamic>{'type': ?type};
   }
 
-  factory ServicePrincipal.fromMap(Map<String, dynamic> map) {
-    return ServicePrincipal(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

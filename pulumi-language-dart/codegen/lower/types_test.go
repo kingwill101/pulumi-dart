@@ -22,7 +22,7 @@ func TestDecodeExpressionForNestedObjectCollection(t *testing.T) {
 	}
 
 	require.Equal(t,
-		"pulumi.Input.decodeList<Widget>(raw, (value) => Widget.fromMap((value as Map).cast<String, dynamic>()))",
+		"pulumi.decodeObjectList(raw, Widget.fromMap)",
 		DecodeExpression(typeSpec, "raw"),
 	)
 	require.True(t, NeedsDecodeListHelper(typeSpec))
@@ -31,8 +31,8 @@ func TestDecodeExpressionForNestedObjectCollection(t *testing.T) {
 func TestDecodeExpressionNormalizesWireNumbers(t *testing.T) {
 	t.Parallel()
 
-	require.Equal(t, "((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(raw)", DecodeExpression(schemair.Type{Kind: "scalar", DartType: "int"}, "raw"))
-	require.Equal(t, "(raw as num).toDouble()", DecodeExpression(schemair.Type{Kind: "scalar", DartType: "double"}, "raw"))
+	require.Equal(t, "pulumi.decodeInt(raw)", DecodeExpression(schemair.Type{Kind: "scalar", DartType: "int"}, "raw"))
+	require.Equal(t, "pulumi.decodeNumber(raw)", DecodeExpression(schemair.Type{Kind: "scalar", DartType: "double"}, "raw"))
 }
 
 func TestObjectPropertyTypeWrapsInputs(t *testing.T) {

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustLocalFallbackDomainDomain {
+class const ZeroTrustLocalFallbackDomainDomain({
   /// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
-  final pulumi.Input<List<String>?>? dnsServers;
+  final pulumi.Input<List<String>?>? dnsServers,
+
   /// The domain suffix to match when resolving locally.
-  final pulumi.Input<String> suffix;
-
-  /// Creates a new [ZeroTrustLocalFallbackDomainDomain].
-  /// [description] A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
-  /// [dnsServers] A list of IP addresses to handle domain resolution. Null is treated as an empty list.
-  /// [suffix] The domain suffix to match when resolving locally.
-  const ZeroTrustLocalFallbackDomainDomain({
-    this.description,
-    this.dnsServers,
-    required this.suffix,
-  });
-
+  required final pulumi.Input<String> suffix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -28,11 +20,17 @@ class ZeroTrustLocalFallbackDomainDomain {
     };
   }
 
-  factory ZeroTrustLocalFallbackDomainDomain.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustLocalFallbackDomainDomain(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      suffix: pulumi.Input.fromValue(map['suffix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      suffix: pulumi.decodeInput(map['suffix'], pulumi.decodeString),
     );
   }
 }

@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDefaultServiceAccount.
 /// {@endtemplate}
 /// {@macro pulumi_bigquery_get_default_service_account_get_default_service_account_args_doc}
-class GetDefaultServiceAccountArgs {
+class const GetDefaultServiceAccountArgs({
   /// The project the unique service account was created for. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDefaultServiceAccountArgs].
-  /// [project] The project the unique service account was created for. If it is not provided, the provider project is used.
-  const GetDefaultServiceAccountArgs({
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetDefaultServiceAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetDefaultServiceAccountArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

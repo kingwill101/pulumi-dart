@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ipsec_policy_response.dart';
 import 'routing_configuration_vpn_connection_response.dart';
 import 'sub_resource_response.dart';
@@ -456,48 +457,72 @@ import 'vpn_site_link_connection_response.dart';
 class VpnConnectionNetwork extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Expected bandwidth in MBPS.
   late final pulumi.Output<int?> connectionBandwidth;
+
   /// The connection status.
   late final pulumi.Output<String> connectionStatus;
+
   /// DPD timeout in seconds for vpn connection.
   late final pulumi.Output<int?> dpdTimeoutSeconds;
+
   /// Egress bytes transferred.
   late final pulumi.Output<double> egressBytesTransferred;
+
   /// EnableBgp flag.
   late final pulumi.Output<bool?> enableBgp;
+
   /// Enable internet security.
   late final pulumi.Output<bool?> enableInternetSecurity;
+
   /// EnableBgp flag.
   late final pulumi.Output<bool?> enableRateLimiting;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Ingress bytes transferred.
   late final pulumi.Output<double> ingressBytesTransferred;
+
   /// The IPSec Policies to be considered by this connection.
   late final pulumi.Output<List<IpsecPolicyResponse>?> ipsecPolicies;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// The provisioning state of the VPN connection resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Id of the connected vpn site.
   late final pulumi.Output<SubResourceResponse?> remoteVpnSite;
+
   /// The Routing Configuration indicating the associated and propagated route tables on this connection.
-  late final pulumi.Output<RoutingConfigurationVpnConnectionResponse?> routingConfiguration;
+  late final pulumi.Output<RoutingConfigurationVpnConnectionResponse?>
+  routingConfiguration;
+
   /// Routing weight for vpn connection.
   late final pulumi.Output<int?> routingWeight;
+
   /// SharedKey for the vpn connection.
   late final pulumi.Output<String?> sharedKey;
+
   /// The Traffic Selector Policies to be considered by this connection.
-  late final pulumi.Output<List<TrafficSelectorPolicyResponse>?> trafficSelectorPolicies;
+  late final pulumi.Output<List<TrafficSelectorPolicyResponse>?>
+  trafficSelectorPolicies;
+
   /// Use local azure ip to initiate connection.
   late final pulumi.Output<bool?> useLocalAzureIpAddress;
+
   /// Enable policy-based traffic selectors.
   late final pulumi.Output<bool?> usePolicyBasedTrafficSelectors;
+
   /// Connection protocol used for this connection.
   late final pulumi.Output<String?> vpnConnectionProtocolType;
+
   /// List of all vpn site link connections to the gateway.
-  late final pulumi.Output<List<VpnSiteLinkConnectionResponse>?> vpnLinkConnections;
+  late final pulumi.Output<List<VpnSiteLinkConnectionResponse>?>
+  vpnLinkConnections;
 
   /// Creates a new [VpnConnectionNetwork].
   /// [name] The Pulumi resource name.
@@ -508,11 +533,11 @@ class VpnConnectionNetwork extends pulumi.CustomResource {
     VpnConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:VpnConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:VpnConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     connectionBandwidth = registerOutput<int?>('connectionBandwidth');
     connectionStatus = registerOutput<String>('connectionStatus');
@@ -523,18 +548,58 @@ class VpnConnectionNetwork extends pulumi.CustomResource {
     enableRateLimiting = registerOutput<bool?>('enableRateLimiting');
     etag = registerOutput<String>('etag');
     ingressBytesTransferred = registerOutput<double>('ingressBytesTransferred');
-    ipsecPolicies = registerOutput<List<IpsecPolicyResponse>?>('ipsecPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpsecPolicyResponse>(guardedValue, (value) => IpsecPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    ipsecPolicies = registerOutput<List<IpsecPolicyResponse>?>(
+      'ipsecPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpsecPolicyResponse.fromMap),
+      ),
+    );
     this.name = registerOutput<String?>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    remoteVpnSite = registerOutput<SubResourceResponse?>('remoteVpnSite', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    routingConfiguration = registerOutput<RoutingConfigurationVpnConnectionResponse?>('routingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutingConfigurationVpnConnectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteVpnSite = registerOutput<SubResourceResponse?>(
+      'remoteVpnSite',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    routingConfiguration =
+        registerOutput<RoutingConfigurationVpnConnectionResponse?>(
+          'routingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoutingConfigurationVpnConnectionResponse.fromMap,
+          ),
+        );
     routingWeight = registerOutput<int?>('routingWeight');
     sharedKey = registerOutput<String?>('sharedKey');
-    trafficSelectorPolicies = registerOutput<List<TrafficSelectorPolicyResponse>?>('trafficSelectorPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficSelectorPolicyResponse>(guardedValue, (value) => TrafficSelectorPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    trafficSelectorPolicies =
+        registerOutput<List<TrafficSelectorPolicyResponse>?>(
+          'trafficSelectorPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficSelectorPolicyResponse.fromMap,
+            ),
+          ),
+        );
     useLocalAzureIpAddress = registerOutput<bool?>('useLocalAzureIpAddress');
-    usePolicyBasedTrafficSelectors = registerOutput<bool?>('usePolicyBasedTrafficSelectors');
-    vpnConnectionProtocolType = registerOutput<String?>('vpnConnectionProtocolType');
-    vpnLinkConnections = registerOutput<List<VpnSiteLinkConnectionResponse>?>('vpnLinkConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnSiteLinkConnectionResponse>(guardedValue, (value) => VpnSiteLinkConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    usePolicyBasedTrafficSelectors = registerOutput<bool?>(
+      'usePolicyBasedTrafficSelectors',
+    );
+    vpnConnectionProtocolType = registerOutput<String?>(
+      'vpnConnectionProtocolType',
+    );
+    vpnLinkConnections = registerOutput<List<VpnSiteLinkConnectionResponse>?>(
+      'vpnLinkConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VpnSiteLinkConnectionResponse.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [VpnConnectionNetwork] resource.
@@ -556,17 +621,57 @@ class VpnConnectionNetwork extends pulumi.CustomResource {
     enableRateLimiting = registerOutput<bool?>('enableRateLimiting');
     etag = registerOutput<String>('etag');
     ingressBytesTransferred = registerOutput<double>('ingressBytesTransferred');
-    ipsecPolicies = registerOutput<List<IpsecPolicyResponse>?>('ipsecPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IpsecPolicyResponse>(guardedValue, (value) => IpsecPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String?>('name');
+    ipsecPolicies = registerOutput<List<IpsecPolicyResponse>?>(
+      'ipsecPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IpsecPolicyResponse.fromMap),
+      ),
+    );
+    name = registerOutput<String?>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    remoteVpnSite = registerOutput<SubResourceResponse?>('remoteVpnSite', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    routingConfiguration = registerOutput<RoutingConfigurationVpnConnectionResponse?>('routingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RoutingConfigurationVpnConnectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    remoteVpnSite = registerOutput<SubResourceResponse?>(
+      'remoteVpnSite',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    routingConfiguration =
+        registerOutput<RoutingConfigurationVpnConnectionResponse?>(
+          'routingConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RoutingConfigurationVpnConnectionResponse.fromMap,
+          ),
+        );
     routingWeight = registerOutput<int?>('routingWeight');
     sharedKey = registerOutput<String?>('sharedKey');
-    trafficSelectorPolicies = registerOutput<List<TrafficSelectorPolicyResponse>?>('trafficSelectorPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficSelectorPolicyResponse>(guardedValue, (value) => TrafficSelectorPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    trafficSelectorPolicies =
+        registerOutput<List<TrafficSelectorPolicyResponse>?>(
+          'trafficSelectorPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficSelectorPolicyResponse.fromMap,
+            ),
+          ),
+        );
     useLocalAzureIpAddress = registerOutput<bool?>('useLocalAzureIpAddress');
-    usePolicyBasedTrafficSelectors = registerOutput<bool?>('usePolicyBasedTrafficSelectors');
-    vpnConnectionProtocolType = registerOutput<String?>('vpnConnectionProtocolType');
-    vpnLinkConnections = registerOutput<List<VpnSiteLinkConnectionResponse>?>('vpnLinkConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnSiteLinkConnectionResponse>(guardedValue, (value) => VpnSiteLinkConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    usePolicyBasedTrafficSelectors = registerOutput<bool?>(
+      'usePolicyBasedTrafficSelectors',
+    );
+    vpnConnectionProtocolType = registerOutput<String?>(
+      'vpnConnectionProtocolType',
+    );
+    vpnLinkConnections = registerOutput<List<VpnSiteLinkConnectionResponse>?>(
+      'vpnLinkConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VpnSiteLinkConnectionResponse.fromMap,
+        ),
+      ),
+    );
   }
 }

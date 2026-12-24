@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// See RepoType below.
-enum GitRepoSourceRepoType implements pulumi.PulumiEnum<String> {
+enum GitRepoSourceRepoType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   cloudSourceRepositories("CLOUD_SOURCE_REPOSITORIES"),
   github("GITHUB"),
   bitbucketServer("BITBUCKET_SERVER"),
   gitlab("GITLAB");
 
-  const GitRepoSourceRepoType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GitRepoSourceRepoType fromValue(String value) {
-    for (final item in GitRepoSourceRepoType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GitRepoSourceRepoType value: $value');
-  }
+  static GitRepoSourceRepoType fromValue(String value) => switch (value) {
+    "UNKNOWN" => .unknown,
+    "CLOUD_SOURCE_REPOSITORIES" => .cloudSourceRepositories,
+    "GITHUB" => .github,
+    "BITBUCKET_SERVER" => .bitbucketServer,
+    "GITLAB" => .gitlab,
+    _ => throw ArgumentError('Unknown GitRepoSourceRepoType value: $value'),
+  };
 }

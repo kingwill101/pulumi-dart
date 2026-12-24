@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_args.dart';
 import 'firewall_ip_configuration.dart';
 import 'firewall_management_ip_configuration.dart';
@@ -421,32 +422,47 @@ import 'firewall_virtual_hub.dart';
 class Firewall extends pulumi.CustomResource {
   /// Whether DNS proxy is enabled. It will forward DNS requests to the DNS servers when set to `true`. It will be set to `true` if `dnsServers` provided with a not empty list.
   late final pulumi.Output<bool> dnsProxyEnabled;
+
   /// A list of DNS servers that the Azure Firewall will direct DNS traffic to the for name resolution.
   late final pulumi.Output<List<String>?> dnsServers;
+
   /// The ID of the Firewall Policy applied to this Firewall.
   late final pulumi.Output<String?> firewallPolicyId;
+
   /// An `ipConfiguration` block as documented below.
   late final pulumi.Output<List<FirewallIpConfiguration>?> ipConfigurations;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `managementIpConfiguration` block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the `subnetId` in an existing block forces a new resource to be created. Changing this forces a new resource to be created.
-  late final pulumi.Output<FirewallManagementIpConfiguration?> managementIpConfiguration;
+  late final pulumi.Output<FirewallManagementIpConfiguration?>
+  managementIpConfiguration;
+
   /// Specifies the name of the Firewall. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of SNAT private CIDR IP ranges, or the special string `IANAPrivateRanges`, which indicates Azure Firewall does not SNAT when the destination IP address is a private range per IANA RFC 1918.
   late final pulumi.Output<List<String>?> privateIpRanges;
+
   /// The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// SKU name of the Firewall. Possible values are `AZFW_Hub` and `AZFW_VNet`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> skuName;
+
   /// SKU tier of the Firewall. Possible values are `Premium`, `Standard` and `Basic`.
   late final pulumi.Output<String> skuTier;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The operation mode for threat intelligence-based filtering. Possible values are: `Off`, `Alert` and `Deny`. Defaults to `Alert`.
   late final pulumi.Output<String> threatIntelMode;
+
   /// A `virtualHub` block as documented below.
   late final pulumi.Output<FirewallVirtualHub?> virtualHub;
+
   /// Specifies a list of Availability Zones in which this Azure Firewall should be located. Changing this forces a new Azure Firewall to be created.
   ///
   /// &gt; **Note:** Availability Zones are [only supported in several regions at this time](https://docs.microsoft.com/azure/availability-zones/az-overview).
@@ -461,26 +477,68 @@ class Firewall extends pulumi.CustomResource {
     FirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dnsProxyEnabled = registerOutput<bool>('dnsProxyEnabled');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     firewallPolicyId = registerOutput<String?>('firewallPolicyId');
-    ipConfigurations = registerOutput<List<FirewallIpConfiguration>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallIpConfiguration>(guardedValue, (value) => FirewallIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations = registerOutput<List<FirewallIpConfiguration>?>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    managementIpConfiguration = registerOutput<FirewallManagementIpConfiguration?>('managementIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallManagementIpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementIpConfiguration =
+        registerOutput<FirewallManagementIpConfiguration?>(
+          'managementIpConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirewallManagementIpConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    privateIpRanges = registerOutput<List<String>?>('privateIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateIpRanges = registerOutput<List<String>?>(
+      'privateIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     skuTier = registerOutput<String>('skuTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threatIntelMode = registerOutput<String>('threatIntelMode');
-    virtualHub = registerOutput<FirewallVirtualHub?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallVirtualHub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualHub = registerOutput<FirewallVirtualHub?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallVirtualHub.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Firewall] resource's state with the given [name] and [id].
@@ -502,26 +560,68 @@ class Firewall extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dnsProxyEnabled = registerOutput<bool>('dnsProxyEnabled');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     firewallPolicyId = registerOutput<String?>('firewallPolicyId');
-    ipConfigurations = registerOutput<List<FirewallIpConfiguration>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallIpConfiguration>(guardedValue, (value) => FirewallIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations = registerOutput<List<FirewallIpConfiguration>?>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    managementIpConfiguration = registerOutput<FirewallManagementIpConfiguration?>('managementIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallManagementIpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managementIpConfiguration =
+        registerOutput<FirewallManagementIpConfiguration?>(
+          'managementIpConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirewallManagementIpConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    privateIpRanges = registerOutput<List<String>?>('privateIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    privateIpRanges = registerOutput<List<String>?>(
+      'privateIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     skuTier = registerOutput<String>('skuTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threatIntelMode = registerOutput<String>('threatIntelMode');
-    virtualHub = registerOutput<FirewallVirtualHub?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallVirtualHub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualHub = registerOutput<FirewallVirtualHub?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallVirtualHub.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Firewall] resource.
@@ -534,19 +634,61 @@ class Firewall extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     dnsProxyEnabled = registerOutput<bool>('dnsProxyEnabled');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     firewallPolicyId = registerOutput<String?>('firewallPolicyId');
-    ipConfigurations = registerOutput<List<FirewallIpConfiguration>?>('ipConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallIpConfiguration>(guardedValue, (value) => FirewallIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    ipConfigurations = registerOutput<List<FirewallIpConfiguration>?>(
+      'ipConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallIpConfiguration.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    managementIpConfiguration = registerOutput<FirewallManagementIpConfiguration?>('managementIpConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallManagementIpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    privateIpRanges = registerOutput<List<String>?>('privateIpRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    managementIpConfiguration =
+        registerOutput<FirewallManagementIpConfiguration?>(
+          'managementIpConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FirewallManagementIpConfiguration.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    privateIpRanges = registerOutput<List<String>?>(
+      'privateIpRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     skuName = registerOutput<String>('skuName');
     skuTier = registerOutput<String>('skuTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     threatIntelMode = registerOutput<String>('threatIntelMode');
-    virtualHub = registerOutput<FirewallVirtualHub?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallVirtualHub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    virtualHub = registerOutput<FirewallVirtualHub?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallVirtualHub.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

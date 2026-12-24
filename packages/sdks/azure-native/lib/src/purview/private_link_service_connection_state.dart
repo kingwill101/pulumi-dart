@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The private link service connection state.
-class PrivateLinkServiceConnectionState {
+class const PrivateLinkServiceConnectionState({
   /// The required actions.
-  final pulumi.Input<String?>? actionsRequired;
+  final pulumi.Input<String?>? actionsRequired,
+
   /// The description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The status.
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [PrivateLinkServiceConnectionState].
-  /// [actionsRequired] The required actions.
-  /// [description] The description.
-  /// [status] The status.
-  const PrivateLinkServiceConnectionState({
-    this.actionsRequired,
-    this.description,
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': ?actionsRequired,
@@ -29,11 +21,17 @@ class PrivateLinkServiceConnectionState {
     };
   }
 
-  factory PrivateLinkServiceConnectionState.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionState(
-      actionsRequired: (() { final guardedValue = map['actionsRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeOptionalInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

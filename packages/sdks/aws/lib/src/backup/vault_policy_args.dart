@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VaultPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_backup_vault_policy_vault_policy_args_doc}
-class VaultPolicyArgs {
+class const VaultPolicyArgs({
   /// Name of the backup vault to add policy for.
-  final pulumi.Input<String> backupVaultName;
+  required final pulumi.Input<String> backupVaultName,
+
   /// Backup vault access policy document in JSON format.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [VaultPolicyArgs].
-  /// [backupVaultName] Name of the backup vault to add policy for.
-  /// [policy] Backup vault access policy document in JSON format.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const VaultPolicyArgs({
-    required this.backupVaultName,
-    required this.policy,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupVaultName': backupVaultName,
@@ -32,11 +24,14 @@ class VaultPolicyArgs {
     };
   }
 
-  factory VaultPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return VaultPolicyArgs(
-      backupVaultName: pulumi.Input.fromValue(map['backupVaultName'] as String),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupVaultName: pulumi.decodeInput(
+        map['backupVaultName'],
+        pulumi.decodeString,
+      ),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

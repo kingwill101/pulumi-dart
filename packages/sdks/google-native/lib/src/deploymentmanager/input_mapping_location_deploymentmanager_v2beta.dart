@@ -1,23 +1,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The location where this mapping applies.
-enum InputMappingLocationDeploymentmanagerV2beta implements pulumi.PulumiEnum<String> {
+enum InputMappingLocationDeploymentmanagerV2beta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   path("PATH"),
   query("QUERY"),
   body("BODY"),
   header("HEADER");
 
-  const InputMappingLocationDeploymentmanagerV2beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InputMappingLocationDeploymentmanagerV2beta fromValue(String value) {
-    for (final item in InputMappingLocationDeploymentmanagerV2beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InputMappingLocationDeploymentmanagerV2beta value: $value');
-  }
+  static InputMappingLocationDeploymentmanagerV2beta fromValue(String value) =>
+      switch (value) {
+        "UNKNOWN" => .unknown,
+        "PATH" => .path,
+        "QUERY" => .query,
+        "BODY" => .body,
+        "HEADER" => .header,
+        _ => throw ArgumentError(
+          'Unknown InputMappingLocationDeploymentmanagerV2beta value: $value',
+        ),
+      };
 }

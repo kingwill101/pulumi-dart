@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_record.dart';
 import 'domain_state.dart';
@@ -143,18 +144,25 @@ import 'domain_state.dart';
 class Domain extends pulumi.CustomResource {
   /// DKIM verification status. Values: `PENDING`, `VERIFIED`, `FAILED`.
   late final pulumi.Output<String> dkimVerificationStatus;
+
   /// Mail domain name to register. Changing this forces a new resource.
   late final pulumi.Output<String> domainName;
+
   /// Whether this domain is the default mail domain for the organization.
   late final pulumi.Output<bool> isDefault;
+
   /// Whether this is the auto-provisioned test domain.
   late final pulumi.Output<bool> isTestDomain;
+
   /// Identifier of the WorkMail organization. Changing this forces a new resource.
   late final pulumi.Output<String> organizationId;
+
   /// Domain ownership verification status. Values: `PENDING`, `VERIFIED`, `FAILED`.
   late final pulumi.Output<String> ownershipVerificationStatus;
+
   /// List of DNS records required for domain verification. See `records` Block below.
   late final pulumi.Output<List<DomainRecord>> records;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -162,23 +170,28 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_workmail_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:workmail/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:workmail/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     dkimVerificationStatus = registerOutput<String>('dkimVerificationStatus');
     domainName = registerOutput<String>('domainName');
     isDefault = registerOutput<bool>('isDefault');
     isTestDomain = registerOutput<bool>('isTestDomain');
     organizationId = registerOutput<String>('organizationId');
-    ownershipVerificationStatus = registerOutput<String>('ownershipVerificationStatus');
-    records = registerOutput<List<DomainRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainRecord>(guardedValue, (value) => DomainRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    ownershipVerificationStatus = registerOutput<String>(
+      'ownershipVerificationStatus',
+    );
+    records = registerOutput<List<DomainRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainRecord.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -201,18 +214,26 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workmail/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dkimVerificationStatus = registerOutput<String>('dkimVerificationStatus');
     domainName = registerOutput<String>('domainName');
     isDefault = registerOutput<bool>('isDefault');
     isTestDomain = registerOutput<bool>('isTestDomain');
     organizationId = registerOutput<String>('organizationId');
-    ownershipVerificationStatus = registerOutput<String>('ownershipVerificationStatus');
-    records = registerOutput<List<DomainRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainRecord>(guardedValue, (value) => DomainRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    ownershipVerificationStatus = registerOutput<String>(
+      'ownershipVerificationStatus',
+    );
+    records = registerOutput<List<DomainRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainRecord.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -230,8 +251,16 @@ class Domain extends pulumi.CustomResource {
     isDefault = registerOutput<bool>('isDefault');
     isTestDomain = registerOutput<bool>('isTestDomain');
     organizationId = registerOutput<String>('organizationId');
-    ownershipVerificationStatus = registerOutput<String>('ownershipVerificationStatus');
-    records = registerOutput<List<DomainRecord>>('records', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DomainRecord>(guardedValue, (value) => DomainRecord.fromMap((value as Map).cast<String, dynamic>())); });
+    ownershipVerificationStatus = registerOutput<String>(
+      'ownershipVerificationStatus',
+    );
+    records = registerOutput<List<DomainRecord>>(
+      'records',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DomainRecord.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 }

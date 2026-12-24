@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxTestCaseLastTestResultConversationTurnUserInputInputEvent {
+class const CxTestCaseLastTestResultConversationTurnUserInputInputEvent({
   /// Name of the event.
-  final pulumi.Input<String> event;
-
-  /// Creates a new [CxTestCaseLastTestResultConversationTurnUserInputInputEvent].
-  /// [event] Name of the event.
-  const CxTestCaseLastTestResultConversationTurnUserInputInputEvent({
-    required this.event,
-  });
-
+  required final pulumi.Input<String> event,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'event': event,
-    };
+    return <String, dynamic>{'event': event};
   }
 
-  factory CxTestCaseLastTestResultConversationTurnUserInputInputEvent.fromMap(Map<String, dynamic> map) {
-    return CxTestCaseLastTestResultConversationTurnUserInputInputEvent(
-      event: pulumi.Input.fromValue(map['event'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(event: pulumi.decodeInput(map['event'], pulumi.decodeString));
   }
 }

@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ConnectionProfileResponse {
   /// The enabled access level for Client Access over RDP.
   final pulumi.Input<String?>? clientRdpAccess;
+
   /// The enabled access level for Client Access over SSH.
   final pulumi.Input<String?>? clientSshAccess;
+
   /// The enabled access level for Web Access over RDP.
   final pulumi.Input<String?>? webRdpAccess;
+
   /// The enabled access level for Web Access over SSH.
   final pulumi.Input<String?>? webSshAccess;
 
@@ -18,12 +21,15 @@ class ConnectionProfileResponse {
   /// [clientSshAccess] The enabled access level for Client Access over SSH.
   /// [webRdpAccess] The enabled access level for Web Access over RDP.
   /// [webSshAccess] The enabled access level for Web Access over SSH.
-  ConnectionProfileResponse({
+  new({
     pulumi.Input<String?>? clientRdpAccess,
     pulumi.Input<String?>? clientSshAccess,
     pulumi.Input<String?>? webRdpAccess,
     pulumi.Input<String?>? webSshAccess,
-  }) : clientRdpAccess = clientRdpAccess ?? pulumi.Input.fromValue('None'), clientSshAccess = clientSshAccess ?? pulumi.Input.fromValue('None'), webRdpAccess = webRdpAccess ?? pulumi.Input.fromValue('None'), webSshAccess = webSshAccess ?? pulumi.Input.fromValue('None');
+  }) : clientRdpAccess = clientRdpAccess ?? pulumi.Input.fromValue('None'),
+       clientSshAccess = clientSshAccess ?? pulumi.Input.fromValue('None'),
+       webRdpAccess = webRdpAccess ?? pulumi.Input.fromValue('None'),
+       webSshAccess = webSshAccess ?? pulumi.Input.fromValue('None');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -34,12 +40,24 @@ class ConnectionProfileResponse {
     };
   }
 
-  factory ConnectionProfileResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectionProfileResponse(
-      clientRdpAccess: (() { final guardedValue = map['clientRdpAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSshAccess: (() { final guardedValue = map['clientSshAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webRdpAccess: (() { final guardedValue = map['webRdpAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webSshAccess: (() { final guardedValue = map['webSshAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientRdpAccess: pulumi.decodeOptionalInput(
+        map['clientRdpAccess'],
+        pulumi.decodeString,
+      ),
+      clientSshAccess: pulumi.decodeOptionalInput(
+        map['clientSshAccess'],
+        pulumi.decodeString,
+      ),
+      webRdpAccess: pulumi.decodeOptionalInput(
+        map['webRdpAccess'],
+        pulumi.decodeString,
+      ),
+      webSshAccess: pulumi.decodeOptionalInput(
+        map['webSshAccess'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

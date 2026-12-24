@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Summary of what was modified during a transformation.
-class GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse {
+class const GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse({
   /// Number of successfully applied transformations.
-  final pulumi.Input<String> transformationCount;
+  required final pulumi.Input<String> transformationCount,
+
   /// Number of errors encountered while trying to apply transformations.
-  final pulumi.Input<String> transformationErrorCount;
+  required final pulumi.Input<String> transformationErrorCount,
+
   /// Total size in bytes that were transformed in some way.
-  final pulumi.Input<String> transformedBytes;
-
-  /// Creates a new [GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse].
-  /// [transformationCount] Number of successfully applied transformations.
-  /// [transformationErrorCount] Number of errors encountered while trying to apply transformations.
-  /// [transformedBytes] Total size in bytes that were transformed in some way.
-  const GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse({
-    required this.transformationCount,
-    required this.transformationErrorCount,
-    required this.transformedBytes,
-  });
-
+  required final pulumi.Input<String> transformedBytes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'transformationCount': transformationCount,
@@ -29,11 +21,20 @@ class GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse {
     };
   }
 
-  factory GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2DeidentifyDataSourceStatsResponse(
-      transformationCount: pulumi.Input.fromValue(map['transformationCount'] as String),
-      transformationErrorCount: pulumi.Input.fromValue(map['transformationErrorCount'] as String),
-      transformedBytes: pulumi.Input.fromValue(map['transformedBytes'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      transformationCount: pulumi.decodeInput(
+        map['transformationCount'],
+        pulumi.decodeString,
+      ),
+      transformationErrorCount: pulumi.decodeInput(
+        map['transformationErrorCount'],
+        pulumi.decodeString,
+      ),
+      transformedBytes: pulumi.decodeInput(
+        map['transformedBytes'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

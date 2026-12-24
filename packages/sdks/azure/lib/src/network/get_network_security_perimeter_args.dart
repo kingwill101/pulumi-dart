@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkSecurityPerimeter.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_security_perimeter_get_network_security_perimeter_args_doc}
-class GetNetworkSecurityPerimeterArgs {
+class const GetNetworkSecurityPerimeterArgs({
   /// The name of this Network Security Perimeter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Network Security Perimeter exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkSecurityPerimeterArgs].
-  /// [name] The name of this Network Security Perimeter.
-  /// [resourceGroupName] The name of the Resource Group where the Network Security Perimeter exists.
-  const GetNetworkSecurityPerimeterArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetNetworkSecurityPerimeterArgs {
     };
   }
 
-  factory GetNetworkSecurityPerimeterArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkSecurityPerimeterArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceTarget {
+class const DomainDevicesInterfaceTarget({
   /// Specifies the device associated with the target interface.
-  final pulumi.Input<String> dev;
+  required final pulumi.Input<String> dev,
+
   /// Controls whether the target interface is managed by the virtual network.
-  final pulumi.Input<bool?>? managed;
-
-  /// Creates a new [DomainDevicesInterfaceTarget].
-  /// [dev] Specifies the device associated with the target interface.
-  /// [managed] Controls whether the target interface is managed by the virtual network.
-  const DomainDevicesInterfaceTarget({
-    required this.dev,
-    this.managed,
-  });
-
+  final pulumi.Input<bool?>? managed,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': dev,
-      'managed': ?managed,
-    };
+    return <String, dynamic>{'dev': dev, 'managed': ?managed};
   }
 
-  factory DomainDevicesInterfaceTarget.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceTarget(
-      dev: pulumi.Input.fromValue(map['dev'] as String),
-      managed: (() { final guardedValue = map['managed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dev: pulumi.decodeInput(map['dev'], pulumi.decodeString),
+      managed: pulumi.decodeOptionalInput(map['managed'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_action.dart';
 import 'web_acl_rule_args.dart';
 import 'web_acl_rule_captcha_config.dart';
@@ -3079,25 +3080,35 @@ import 'web_acl_rule_visibility_config.dart';
 class WebAclRuleWafv2 extends pulumi.CustomResource {
   /// Action to take when the rule matches. See Action below. Conflicts with `overrideAction`.
   late final pulumi.Output<WebAclRuleAction?> action;
+
   /// CAPTCHA configuration that overrides the web ACL level setting. See Captcha Config below.
   late final pulumi.Output<WebAclRuleCaptchaConfig?> captchaConfig;
+
   /// Challenge configuration that overrides the web ACL level setting. See Challenge Config below.
   late final pulumi.Output<WebAclRuleChallengeConfig?> challengeConfig;
+
   /// Name of the rule. Must be unique within the Web ACL.
   late final pulumi.Output<String> name;
+
   /// Override action for managed rule groups. See Override Action below. Conflicts with `action`.
   late final pulumi.Output<WebAclRuleOverrideAction?> overrideAction;
+
   /// Rule priority. Rules with lower priority are evaluated first.
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Labels to apply to matching web requests. See Rule Label below.
   late final pulumi.Output<List<WebAclRuleRuleLabel>?> ruleLabels;
+
   /// Rule statement. See Statement below.
   late final pulumi.Output<WebAclRuleStatement?> statement;
   late final pulumi.Output<WebAclRuleTimeouts?> timeouts;
+
   /// CloudWatch metrics configuration. See Visibility Config below.
   late final pulumi.Output<WebAclRuleVisibilityConfig?> visibilityConfig;
+
   /// ARN of the Web ACL to add the rule to.
   ///
   /// The following arguments are optional:
@@ -3112,22 +3123,56 @@ class WebAclRuleWafv2 extends pulumi.CustomResource {
     WebAclRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclRule:WebAclRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    action = registerOutput<WebAclRuleAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    captchaConfig = registerOutput<WebAclRuleCaptchaConfig?>('captchaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleCaptchaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    challengeConfig = registerOutput<WebAclRuleChallengeConfig?>('challengeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleChallengeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:wafv2/webAclRule:WebAclRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    action = registerOutput<WebAclRuleAction?>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleAction.fromMap),
+    );
+    captchaConfig = registerOutput<WebAclRuleCaptchaConfig?>(
+      'captchaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleCaptchaConfig.fromMap),
+    );
+    challengeConfig = registerOutput<WebAclRuleChallengeConfig?>(
+      'challengeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleChallengeConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    overrideAction = registerOutput<WebAclRuleOverrideAction?>('overrideAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleOverrideAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    overrideAction = registerOutput<WebAclRuleOverrideAction?>(
+      'overrideAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleOverrideAction.fromMap),
+    );
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
-    ruleLabels = registerOutput<List<WebAclRuleRuleLabel>?>('ruleLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclRuleRuleLabel>(guardedValue, (value) => WebAclRuleRuleLabel.fromMap((value as Map).cast<String, dynamic>())); });
-    statement = registerOutput<WebAclRuleStatement?>('statement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleStatement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<WebAclRuleTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    visibilityConfig = registerOutput<WebAclRuleVisibilityConfig?>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleLabels = registerOutput<List<WebAclRuleRuleLabel>?>(
+      'ruleLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAclRuleRuleLabel.fromMap),
+      ),
+    );
+    statement = registerOutput<WebAclRuleStatement?>(
+      'statement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleStatement.fromMap),
+    );
+    timeouts = registerOutput<WebAclRuleTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleTimeouts.fromMap),
+    );
+    visibilityConfig = registerOutput<WebAclRuleVisibilityConfig?>(
+      'visibilityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleVisibilityConfig.fromMap),
+    );
     webAclArn = registerOutput<String>('webAclArn');
   }
 
@@ -3150,22 +3195,56 @@ class WebAclRuleWafv2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafv2/webAclRule:WebAclRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<WebAclRuleAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    captchaConfig = registerOutput<WebAclRuleCaptchaConfig?>('captchaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleCaptchaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    challengeConfig = registerOutput<WebAclRuleChallengeConfig?>('challengeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleChallengeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:wafv2/webAclRule:WebAclRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<WebAclRuleAction?>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleAction.fromMap),
+    );
+    captchaConfig = registerOutput<WebAclRuleCaptchaConfig?>(
+      'captchaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleCaptchaConfig.fromMap),
+    );
+    challengeConfig = registerOutput<WebAclRuleChallengeConfig?>(
+      'challengeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleChallengeConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    overrideAction = registerOutput<WebAclRuleOverrideAction?>('overrideAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleOverrideAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    overrideAction = registerOutput<WebAclRuleOverrideAction?>(
+      'overrideAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleOverrideAction.fromMap),
+    );
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
-    ruleLabels = registerOutput<List<WebAclRuleRuleLabel>?>('ruleLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclRuleRuleLabel>(guardedValue, (value) => WebAclRuleRuleLabel.fromMap((value as Map).cast<String, dynamic>())); });
-    statement = registerOutput<WebAclRuleStatement?>('statement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleStatement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<WebAclRuleTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    visibilityConfig = registerOutput<WebAclRuleVisibilityConfig?>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleLabels = registerOutput<List<WebAclRuleRuleLabel>?>(
+      'ruleLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAclRuleRuleLabel.fromMap),
+      ),
+    );
+    statement = registerOutput<WebAclRuleStatement?>(
+      'statement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleStatement.fromMap),
+    );
+    timeouts = registerOutput<WebAclRuleTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleTimeouts.fromMap),
+    );
+    visibilityConfig = registerOutput<WebAclRuleVisibilityConfig?>(
+      'visibilityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleVisibilityConfig.fromMap),
+    );
     webAclArn = registerOutput<String>('webAclArn');
   }
 
@@ -3178,17 +3257,51 @@ class WebAclRuleWafv2 extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<WebAclRuleAction?>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    captchaConfig = registerOutput<WebAclRuleCaptchaConfig?>('captchaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleCaptchaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    challengeConfig = registerOutput<WebAclRuleChallengeConfig?>('challengeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleChallengeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    overrideAction = registerOutput<WebAclRuleOverrideAction?>('overrideAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleOverrideAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<WebAclRuleAction?>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleAction.fromMap),
+    );
+    captchaConfig = registerOutput<WebAclRuleCaptchaConfig?>(
+      'captchaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleCaptchaConfig.fromMap),
+    );
+    challengeConfig = registerOutput<WebAclRuleChallengeConfig?>(
+      'challengeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleChallengeConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
+    overrideAction = registerOutput<WebAclRuleOverrideAction?>(
+      'overrideAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleOverrideAction.fromMap),
+    );
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
-    ruleLabels = registerOutput<List<WebAclRuleRuleLabel>?>('ruleLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WebAclRuleRuleLabel>(guardedValue, (value) => WebAclRuleRuleLabel.fromMap((value as Map).cast<String, dynamic>())); });
-    statement = registerOutput<WebAclRuleStatement?>('statement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleStatement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<WebAclRuleTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    visibilityConfig = registerOutput<WebAclRuleVisibilityConfig?>('visibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebAclRuleVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleLabels = registerOutput<List<WebAclRuleRuleLabel>?>(
+      'ruleLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WebAclRuleRuleLabel.fromMap),
+      ),
+    );
+    statement = registerOutput<WebAclRuleStatement?>(
+      'statement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleStatement.fromMap),
+    );
+    timeouts = registerOutput<WebAclRuleTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleTimeouts.fromMap),
+    );
+    visibilityConfig = registerOutput<WebAclRuleVisibilityConfig?>(
+      'visibilityConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebAclRuleVisibilityConfig.fromMap),
+    );
     webAclArn = registerOutput<String>('webAclArn');
   }
 }

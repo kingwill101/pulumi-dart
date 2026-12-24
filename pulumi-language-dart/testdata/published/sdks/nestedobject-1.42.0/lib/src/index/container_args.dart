@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Container.
 /// {@endtemplate}
 /// {@macro pulumi_index_container_args_doc}
-class ContainerArgs {
-  final pulumi.Input<List<String>> inputs;
-
-  /// Creates a new [ContainerArgs].
-  /// [inputs] Required.
-  const ContainerArgs({
-    required this.inputs,
-  });
-
+class const ContainerArgs({
+  required final pulumi.Input<List<String>> inputs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputs': inputs,
     };
   }
 
-  factory ContainerArgs.fromMap(Map<String, dynamic> map) {
-    return ContainerArgs(
-      inputs: pulumi.Input.fromValue((map['inputs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputs: pulumi.decodeInput(map['inputs'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
     );
   }
 }

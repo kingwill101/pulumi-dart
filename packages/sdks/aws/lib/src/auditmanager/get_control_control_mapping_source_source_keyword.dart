@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetControlControlMappingSourceSourceKeyword {
-  final pulumi.Input<String> keywordInputType;
-  final pulumi.Input<String> keywordValue;
-
-  /// Creates a new [GetControlControlMappingSourceSourceKeyword].
-  /// [keywordInputType] Required.
-  /// [keywordValue] Required.
-  const GetControlControlMappingSourceSourceKeyword({
-    required this.keywordInputType,
-    required this.keywordValue,
-  });
-
+class const GetControlControlMappingSourceSourceKeyword({
+  required final pulumi.Input<String> keywordInputType,
+  required final pulumi.Input<String> keywordValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keywordInputType': keywordInputType,
@@ -21,10 +13,16 @@ class GetControlControlMappingSourceSourceKeyword {
     };
   }
 
-  factory GetControlControlMappingSourceSourceKeyword.fromMap(Map<String, dynamic> map) {
-    return GetControlControlMappingSourceSourceKeyword(
-      keywordInputType: pulumi.Input.fromValue(map['keywordInputType'] as String),
-      keywordValue: pulumi.Input.fromValue(map['keywordValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keywordInputType: pulumi.decodeInput(
+        map['keywordInputType'],
+        pulumi.decodeString,
+      ),
+      keywordValue: pulumi.decodeInput(
+        map['keywordValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

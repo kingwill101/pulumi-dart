@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The customer billing metadata
-class CustomerMetadataResponse {
+class const CustomerMetadataResponse({
   /// Customer billing account id
-  final pulumi.Input<String> billingAccountId;
+  required final pulumi.Input<String> billingAccountId,
+
   /// Customer billing profile id
-  final pulumi.Input<String> billingProfileId;
-
-  /// Creates a new [CustomerMetadataResponse].
-  /// [billingAccountId] Customer billing account id
-  /// [billingProfileId] Customer billing profile id
-  const CustomerMetadataResponse({
-    required this.billingAccountId,
-    required this.billingProfileId,
-  });
-
+  required final pulumi.Input<String> billingProfileId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -24,10 +17,16 @@ class CustomerMetadataResponse {
     };
   }
 
-  factory CustomerMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return CustomerMetadataResponse(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      billingProfileId: pulumi.Input.fromValue(map['billingProfileId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      billingProfileId: pulumi.decodeInput(
+        map['billingProfileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VaultLockConfiguration resources.
-class VaultLockConfigurationState {
+class const VaultLockConfigurationState({
   /// ARN of the vault.
-  final pulumi.Input<String?>? backupVaultArn;
+  final pulumi.Input<String?>? backupVaultArn,
+
   /// Name of the backup vault to add a lock configuration for.
-  final pulumi.Input<String?>? backupVaultName;
+  final pulumi.Input<String?>? backupVaultName,
+
   /// Number of days before the lock date. If omitted creates a vault lock in `governance` mode, otherwise it will create a vault lock in `compliance` mode.
-  final pulumi.Input<int?>? changeableForDays;
+  final pulumi.Input<int?>? changeableForDays,
+
   /// Maximum retention period that the vault retains its recovery points.
-  final pulumi.Input<int?>? maxRetentionDays;
+  final pulumi.Input<int?>? maxRetentionDays,
+
   /// Minimum retention period that the vault retains its recovery points.
-  final pulumi.Input<int?>? minRetentionDays;
+  final pulumi.Input<int?>? minRetentionDays,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [VaultLockConfigurationState].
-  /// [backupVaultArn] ARN of the vault.
-  /// [backupVaultName] Name of the backup vault to add a lock configuration for.
-  /// [changeableForDays] Number of days before the lock date. If omitted creates a vault lock in `governance` mode, otherwise it will create a vault lock in `compliance` mode.
-  /// [maxRetentionDays] Maximum retention period that the vault retains its recovery points.
-  /// [minRetentionDays] Minimum retention period that the vault retains its recovery points.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const VaultLockConfigurationState({
-    this.backupVaultArn,
-    this.backupVaultName,
-    this.changeableForDays,
-    this.maxRetentionDays,
-    this.minRetentionDays,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupVaultArn': ?backupVaultArn,
@@ -44,14 +33,29 @@ class VaultLockConfigurationState {
     };
   }
 
-  factory VaultLockConfigurationState.fromMap(Map<String, dynamic> map) {
-    return VaultLockConfigurationState(
-      backupVaultArn: (() { final guardedValue = map['backupVaultArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      backupVaultName: (() { final guardedValue = map['backupVaultName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      changeableForDays: (() { final guardedValue = map['changeableForDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxRetentionDays: (() { final guardedValue = map['maxRetentionDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minRetentionDays: (() { final guardedValue = map['minRetentionDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupVaultArn: pulumi.decodeOptionalInput(
+        map['backupVaultArn'],
+        pulumi.decodeString,
+      ),
+      backupVaultName: pulumi.decodeOptionalInput(
+        map['backupVaultName'],
+        pulumi.decodeString,
+      ),
+      changeableForDays: pulumi.decodeOptionalInput(
+        map['changeableForDays'],
+        pulumi.decodeInt,
+      ),
+      maxRetentionDays: pulumi.decodeOptionalInput(
+        map['maxRetentionDays'],
+        pulumi.decodeInt,
+      ),
+      minRetentionDays: pulumi.decodeOptionalInput(
+        map['minRetentionDays'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

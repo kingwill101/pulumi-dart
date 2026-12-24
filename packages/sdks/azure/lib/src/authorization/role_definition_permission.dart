@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RoleDefinitionPermission {
+class const RoleDefinitionPermission({
   /// One or more Allowed Actions, such as `*`, `Microsoft.Resources/subscriptions/resourceGroups/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  final pulumi.Input<List<String>?>? actions;
+  final pulumi.Input<List<String>?>? actions,
+
   /// One or more Allowed Data Actions, such as `*`, `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  final pulumi.Input<List<String>?>? dataActions;
+  final pulumi.Input<List<String>?>? dataActions,
+
   /// One or more Disallowed Actions, such as `*`, `Microsoft.Resources/subscriptions/resourceGroups/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  final pulumi.Input<List<String>?>? notActions;
+  final pulumi.Input<List<String>?>? notActions,
+
   /// One or more Disallowed Data Actions, such as `*`, `Microsoft.Resources/subscriptions/resourceGroups/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  final pulumi.Input<List<String>?>? notDataActions;
-
-  /// Creates a new [RoleDefinitionPermission].
-  /// [actions] One or more Allowed Actions, such as `*`, `Microsoft.Resources/subscriptions/resourceGroups/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  /// [dataActions] One or more Allowed Data Actions, such as `*`, `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  /// [notActions] One or more Disallowed Actions, such as `*`, `Microsoft.Resources/subscriptions/resourceGroups/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  /// [notDataActions] One or more Disallowed Data Actions, such as `*`, `Microsoft.Resources/subscriptions/resourceGroups/read`. See ['Azure Resource Manager resource provider operations'](https://docs.microsoft.com/azure/role-based-access-control/resource-provider-operations) for details.
-  const RoleDefinitionPermission({
-    this.actions,
-    this.dataActions,
-    this.notActions,
-    this.notDataActions,
-  });
-
+  final pulumi.Input<List<String>?>? notDataActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': ?actions,
@@ -33,12 +24,24 @@ class RoleDefinitionPermission {
     };
   }
 
-  factory RoleDefinitionPermission.fromMap(Map<String, dynamic> map) {
-    return RoleDefinitionPermission(
-      actions: (() { final guardedValue = map['actions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      dataActions: (() { final guardedValue = map['dataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notActions: (() { final guardedValue = map['notActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notDataActions: (() { final guardedValue = map['notDataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeOptionalInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dataActions: pulumi.decodeOptionalInput(
+        map['dataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notActions: pulumi.decodeOptionalInput(
+        map['notActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notDataActions: pulumi.decodeOptionalInput(
+        map['notDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

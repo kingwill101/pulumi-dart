@@ -6,41 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApiShieldSchema.
 /// {@endtemplate}
 /// {@macro pulumi_index_api_shield_schema_api_shield_schema_args_doc}
-class ApiShieldSchemaArgs {
+class const ApiShieldSchemaArgs({
   /// Schema file bytes
-  final pulumi.Input<String> file;
+  required final pulumi.Input<String> file,
+
   /// Kind of schema
   /// Available values: "openapiV3".
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Name of the schema
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Omit the source-files of schemas and only retrieve their meta-data.
-  final pulumi.Input<bool?>? omitSource;
-  final pulumi.Input<String?>? schemaId;
+  final pulumi.Input<bool?>? omitSource,
+  final pulumi.Input<String?>? schemaId,
+
   /// Flag whether schema is enabled for validation.
   /// Available values: "true", "false".
-  final pulumi.Input<String?>? validationEnabled;
+  final pulumi.Input<String?>? validationEnabled,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [ApiShieldSchemaArgs].
-  /// [file] Schema file bytes
-  /// [kind] Kind of schema
-  /// [name] Name of the schema
-  /// [omitSource] Omit the source-files of schemas and only retrieve their meta-data.
-  /// [schemaId] Optional.
-  /// [validationEnabled] Flag whether schema is enabled for validation.
-  /// [zoneId] Identifier.
-  const ApiShieldSchemaArgs({
-    required this.file,
-    required this.kind,
-    this.name,
-    this.omitSource,
-    this.schemaId,
-    this.validationEnabled,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'file': file,
@@ -53,15 +40,24 @@ class ApiShieldSchemaArgs {
     };
   }
 
-  factory ApiShieldSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return ApiShieldSchemaArgs(
-      file: pulumi.Input.fromValue(map['file'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      omitSource: (() { final guardedValue = map['omitSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      schemaId: (() { final guardedValue = map['schemaId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      validationEnabled: (() { final guardedValue = map['validationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      file: pulumi.decodeInput(map['file'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      omitSource: pulumi.decodeOptionalInput(
+        map['omitSource'],
+        pulumi.decodeBool,
+      ),
+      schemaId: pulumi.decodeOptionalInput(
+        map['schemaId'],
+        pulumi.decodeString,
+      ),
+      validationEnabled: pulumi.decodeOptionalInput(
+        map['validationEnabled'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

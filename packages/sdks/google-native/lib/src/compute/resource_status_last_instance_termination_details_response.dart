@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceStatusLastInstanceTerminationDetailsResponse {
+class const ResourceStatusLastInstanceTerminationDetailsResponse({
   /// Reason for termination
-  final pulumi.Input<String> terminationReason;
-
-  /// Creates a new [ResourceStatusLastInstanceTerminationDetailsResponse].
-  /// [terminationReason] Reason for termination
-  const ResourceStatusLastInstanceTerminationDetailsResponse({
-    required this.terminationReason,
-  });
-
+  required final pulumi.Input<String> terminationReason,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'terminationReason': terminationReason,
-    };
+    return <String, dynamic>{'terminationReason': terminationReason};
   }
 
-  factory ResourceStatusLastInstanceTerminationDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceStatusLastInstanceTerminationDetailsResponse(
-      terminationReason: pulumi.Input.fromValue(map['terminationReason'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      terminationReason: pulumi.decodeInput(
+        map['terminationReason'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

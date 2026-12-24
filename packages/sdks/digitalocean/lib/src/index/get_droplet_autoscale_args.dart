@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDropletAutoscale.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_droplet_autoscale_get_droplet_autoscale_args_doc}
-class GetDropletAutoscaleArgs {
+class const GetDropletAutoscaleArgs({
   /// The ID of Droplet Autoscale pool.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of Droplet Autoscale pool.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetDropletAutoscaleArgs].
-  /// [id] The ID of Droplet Autoscale pool.
-  /// [name] The name of Droplet Autoscale pool.
-  const GetDropletAutoscaleArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetDropletAutoscaleArgs.fromMap(Map<String, dynamic> map) {
-    return GetDropletAutoscaleArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataAttributeBinding.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_data_attribute_binding_args_doc}
-class GetDataAttributeBindingArgs {
-  final pulumi.Input<String> dataAttributeBindingId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDataAttributeBindingArgs].
-  /// [dataAttributeBindingId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDataAttributeBindingArgs({
-    required this.dataAttributeBindingId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDataAttributeBindingArgs({
+  required final pulumi.Input<String> dataAttributeBindingId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataAttributeBindingId': dataAttributeBindingId,
@@ -29,11 +19,14 @@ class GetDataAttributeBindingArgs {
     };
   }
 
-  factory GetDataAttributeBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataAttributeBindingArgs(
-      dataAttributeBindingId: pulumi.Input.fromValue(map['dataAttributeBindingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataAttributeBindingId: pulumi.decodeInput(
+        map['dataAttributeBindingId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

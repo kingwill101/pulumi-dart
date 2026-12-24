@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The dialect of the Cloud Spanner Database.
-enum DatabaseDatabaseDialect implements pulumi.PulumiEnum<String> {
+enum DatabaseDatabaseDialect(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   databaseDialectUnspecified("DATABASE_DIALECT_UNSPECIFIED"),
   googleStandardSql("GOOGLE_STANDARD_SQL"),
   postgresql("POSTGRESQL");
 
-  const DatabaseDatabaseDialect(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabaseDatabaseDialect fromValue(String value) {
-    for (final item in DatabaseDatabaseDialect.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabaseDatabaseDialect value: $value');
-  }
+  static DatabaseDatabaseDialect fromValue(String value) => switch (value) {
+    "DATABASE_DIALECT_UNSPECIFIED" => .databaseDialectUnspecified,
+    "GOOGLE_STANDARD_SQL" => .googleStandardSql,
+    "POSTGRESQL" => .postgresql,
+    _ => throw ArgumentError('Unknown DatabaseDatabaseDialect value: $value'),
+  };
 }

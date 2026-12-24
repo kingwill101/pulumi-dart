@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes properties of an component as related to the standard
-class StandardComponentProperties {
+class const StandardComponentProperties({
   /// Component Key matching componentMetadata
-  final pulumi.Input<String?>? key;
-
-  /// Creates a new [StandardComponentProperties].
-  /// [key] Component Key matching componentMetadata
-  const StandardComponentProperties({
-    this.key,
-  });
-
+  final pulumi.Input<String?>? key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-    };
+    return <String, dynamic>{'key': ?key};
   }
 
-  factory StandardComponentProperties.fromMap(Map<String, dynamic> map) {
-    return StandardComponentProperties(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
     );
   }
 }

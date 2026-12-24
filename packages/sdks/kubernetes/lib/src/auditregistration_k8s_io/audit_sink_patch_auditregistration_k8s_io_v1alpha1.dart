@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'audit_sink_patch_args.dart';
 import 'audit_sink_spec_patch.dart';
@@ -10,12 +11,15 @@ import 'audit_sink_spec_patch.dart';
 /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
 /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
 /// AuditSink represents a cluster level audit sink
-class AuditSinkPatchAuditregistrationK8sIoV1alpha1 extends pulumi.CustomResource {
+class AuditSinkPatchAuditregistrationK8sIoV1alpha1
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Spec defines the audit configuration spec
   late final pulumi.Output<AuditSinkSpecPatch?> spec;
 
@@ -28,15 +32,23 @@ class AuditSinkPatchAuditregistrationK8sIoV1alpha1 extends pulumi.CustomResource
     AuditSinkPatchArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:auditregistration.k8s.io/v1alpha1:AuditSinkPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:auditregistration.k8s.io/v1alpha1:AuditSinkPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<AuditSinkSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuditSinkSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<AuditSinkSpecPatch?>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuditSinkSpecPatch.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AuditSinkPatchAuditregistrationK8sIoV1alpha1] resource.
@@ -50,7 +62,15 @@ class AuditSinkPatchAuditregistrationK8sIoV1alpha1 extends pulumi.CustomResource
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<AuditSinkSpecPatch?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuditSinkSpecPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<AuditSinkSpecPatch?>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuditSinkSpecPatch.fromMap),
+    );
   }
 }

@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetActionGatewayProvidersProviderConnectionParameter {
+class const GetActionGatewayProvidersProviderConnectionParameter({
   /// The values the parameter accepts, when restricted.
-  final pulumi.Input<List<String>> allowedValues;
+  required final pulumi.Input<List<String>> allowedValues,
+
   /// The parameter's description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The kind of input the parameter takes.
-  final pulumi.Input<String> inputKind;
+  required final pulumi.Input<String> inputKind,
+
   /// The parameter's key in `connectionParameters`.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The parameter's label.
-  final pulumi.Input<String> label;
+  required final pulumi.Input<String> label,
+
   /// Whether the parameter is required.
-  final pulumi.Input<bool> required;
-
-  /// Creates a new [GetActionGatewayProvidersProviderConnectionParameter].
-  /// [allowedValues] The values the parameter accepts, when restricted.
-  /// [description] The parameter's description.
-  /// [inputKind] The kind of input the parameter takes.
-  /// [key] The parameter's key in `connectionParameters`.
-  /// [label] The parameter's label.
-  /// [required] Whether the parameter is required.
-  const GetActionGatewayProvidersProviderConnectionParameter({
-    required this.allowedValues,
-    required this.description,
-    required this.inputKind,
-    required this.key,
-    required this.label,
-    required this.required,
-  });
-
+  required final pulumi.Input<bool> required,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedValues': allowedValues,
@@ -43,14 +32,17 @@ class GetActionGatewayProvidersProviderConnectionParameter {
     };
   }
 
-  factory GetActionGatewayProvidersProviderConnectionParameter.fromMap(Map<String, dynamic> map) {
-    return GetActionGatewayProvidersProviderConnectionParameter(
-      allowedValues: pulumi.Input.fromValue((map['allowedValues'] as List).cast<String>()),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      inputKind: pulumi.Input.fromValue(map['inputKind'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      label: pulumi.Input.fromValue(map['label'] as String),
-      required: pulumi.Input.fromValue(map['required'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeInput(
+        map['allowedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      inputKind: pulumi.decodeInput(map['inputKind'], pulumi.decodeString),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      label: pulumi.decodeInput(map['label'], pulumi.decodeString),
+      required: pulumi.decodeInput(map['required'], pulumi.decodeBool),
     );
   }
 }

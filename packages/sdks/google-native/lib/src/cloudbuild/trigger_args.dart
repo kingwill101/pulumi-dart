@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'approval_config.dart';
 import 'bitbucket_server_trigger_config.dart';
 import 'build.dart';
@@ -19,185 +20,268 @@ import 'webhook_config.dart';
 /// The set of arguments for Trigger.
 /// {@endtemplate}
 /// {@macro pulumi_cloudbuild_v1_trigger_args_doc}
-class TriggerArgs {
+class const TriggerArgs({
   /// Configuration for manual approval to start a build invocation of this BuildTrigger.
-  final pulumi.Input<ApprovalConfig?>? approvalConfig;
+  final pulumi.Input<ApprovalConfig?>? approvalConfig,
+
   /// Autodetect build configuration. The following precedence is used (case insensitive): 1. cloudbuild.yaml 2. cloudbuild.yml 3. cloudbuild.json 4. Dockerfile Currently only available for GitHub App Triggers.
-  final pulumi.Input<bool?>? autodetect;
+  final pulumi.Input<bool?>? autodetect,
+
   /// BitbucketServerTriggerConfig describes the configuration of a trigger that creates a build whenever a Bitbucket Server event is received.
-  final pulumi.Input<BitbucketServerTriggerConfig?>? bitbucketServerTriggerConfig;
+  final pulumi.Input<BitbucketServerTriggerConfig?>?
+  bitbucketServerTriggerConfig,
+
   /// Contents of the build template.
-  final pulumi.Input<Build?>? build;
+  final pulumi.Input<Build?>? build,
+
   /// Human-readable description of this trigger.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// If true, the trigger will never automatically execute a build.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// EventType allows the user to explicitly set the type of event to which this BuildTrigger should respond. This field will be validated against the rest of the configuration if it is set.
-  final pulumi.Input<TriggerEventType?>? eventType;
+  final pulumi.Input<TriggerEventType?>? eventType,
+
   /// Path, from the source root, to the build configuration file (i.e. cloudbuild.yaml).
-  final pulumi.Input<String?>? filename;
+  final pulumi.Input<String?>? filename,
+
   /// A Common Expression Language string.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The file source describing the local or remote Build template.
-  final pulumi.Input<GitFileSource?>? gitFileSource;
+  final pulumi.Input<GitFileSource?>? gitFileSource,
+
   /// GitHubEventsConfig describes the configuration of a trigger that creates a build whenever a GitHub event is received. Mutually exclusive with `trigger_template`.
-  final pulumi.Input<GitHubEventsConfig?>? github;
+  final pulumi.Input<GitHubEventsConfig?>? github,
+
   /// GitLabEnterpriseEventsConfig describes the configuration of a trigger that creates a build whenever a GitLab Enterprise event is received.
-  final pulumi.Input<GitLabEventsConfig?>? gitlabEnterpriseEventsConfig;
+  final pulumi.Input<GitLabEventsConfig?>? gitlabEnterpriseEventsConfig,
+
   /// ignored_files and included_files are file glob matches using https://golang.org/pkg/path/filepath/#Match extended with support for "**". If ignored_files and changed files are both empty, then they are not used to determine whether or not to trigger a build. If ignored_files is not empty, then we ignore any files that match any of the ignored_file globs. If the change has no files that are outside of the ignored_files globs, then we do not trigger a build.
-  final pulumi.Input<List<String>?>? ignoredFiles;
+  final pulumi.Input<List<String>?>? ignoredFiles,
+
   /// If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub page when build status is final. Setting this field to INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in INVALID_ARGUMENT error.
-  final pulumi.Input<TriggerIncludeBuildLogs?>? includeBuildLogs;
+  final pulumi.Input<TriggerIncludeBuildLogs?>? includeBuildLogs,
+
   /// If any of the files altered in the commit pass the ignored_files filter and included_files is empty, then as far as this filter is concerned, we should trigger the build. If any of the files altered in the commit pass the ignored_files filter and included_files is not empty, then we make sure that at least one of those files matches a included_files glob. If not, then we do not trigger a build.
-  final pulumi.Input<List<String>?>? includedFiles;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<List<String>?>? includedFiles,
+  final pulumi.Input<String?>? location,
+
   /// User-assigned name of the trigger. Must be unique within the project. Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+
   /// Required. ID of the project for which to configure automatic builds.
-  final pulumi.Input<String> projectId;
+  required final pulumi.Input<String> projectId,
+
   /// PubsubConfig describes the configuration of a trigger that creates a build whenever a Pub/Sub message is published.
-  final pulumi.Input<PubsubConfig?>? pubsubConfig;
+  final pulumi.Input<PubsubConfig?>? pubsubConfig,
+
   /// The configuration of a trigger that creates a build whenever an event from Repo API is received.
-  final pulumi.Input<RepositoryEventConfig?>? repositoryEventConfig;
+  final pulumi.Input<RepositoryEventConfig?>? repositoryEventConfig,
+
   /// The `Trigger` name with format: `projects/{project}/locations/{location}/triggers/{trigger}`, where {trigger} is a unique identifier generated by the service.
-  final pulumi.Input<String?>? resourceName;
+  final pulumi.Input<String?>? resourceName,
+
   /// The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. If no service account is set, then the standard Cloud Build service account ([PROJECT_NUM]@system.gserviceaccount.com) will be used instead. Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
-  final pulumi.Input<String?>? serviceAccount;
+  final pulumi.Input<String?>? serviceAccount,
+
   /// The repo and ref of the repository from which to build. This field is used only for those triggers that do not respond to SCM events. Triggers that respond to such events build source at whatever commit caused the event. This field is currently only used by Webhook, Pub/Sub, Manual, and Cron triggers.
-  final pulumi.Input<GitRepoSource?>? sourceToBuild;
+  final pulumi.Input<GitRepoSource?>? sourceToBuild,
+
   /// Substitutions for Build resource. The keys must match the following regular expression: `^_[A-Z0-9_]+$`.
-  final pulumi.Input<Map<String, String>?>? substitutions;
+  final pulumi.Input<Map<String, String>?>? substitutions,
+
   /// Tags for annotation of a `BuildTrigger`
-  final pulumi.Input<List<String>?>? tags;
+  final pulumi.Input<List<String>?>? tags,
+
   /// Template describing the types of source changes to trigger a build. Branch and tag names in trigger templates are interpreted as regular expressions. Any branch or tag change that matches that regular expression will trigger a build. Mutually exclusive with `github`.
-  final pulumi.Input<RepoSource?>? triggerTemplate;
+  final pulumi.Input<RepoSource?>? triggerTemplate,
+
   /// WebhookConfig describes the configuration of a trigger that creates a build whenever a webhook is sent to a trigger's webhook URL.
-  final pulumi.Input<WebhookConfig?>? webhookConfig;
-
-  /// Creates a new [TriggerArgs].
-  /// [approvalConfig] Configuration for manual approval to start a build invocation of this BuildTrigger.
-  /// [autodetect] Autodetect build configuration. The following precedence is used (case insensitive): 1. cloudbuild.yaml 2. cloudbuild.yml 3. cloudbuild.json 4. Dockerfile Currently only available for GitHub App Triggers.
-  /// [bitbucketServerTriggerConfig] BitbucketServerTriggerConfig describes the configuration of a trigger that creates a build whenever a Bitbucket Server event is received.
-  /// [build] Contents of the build template.
-  /// [description] Human-readable description of this trigger.
-  /// [disabled] If true, the trigger will never automatically execute a build.
-  /// [eventType] EventType allows the user to explicitly set the type of event to which this BuildTrigger should respond. This field will be validated against the rest of the configuration if it is set.
-  /// [filename] Path, from the source root, to the build configuration file (i.e. cloudbuild.yaml).
-  /// [filter] A Common Expression Language string.
-  /// [gitFileSource] The file source describing the local or remote Build template.
-  /// [github] GitHubEventsConfig describes the configuration of a trigger that creates a build whenever a GitHub event is received. Mutually exclusive with `trigger_template`.
-  /// [gitlabEnterpriseEventsConfig] GitLabEnterpriseEventsConfig describes the configuration of a trigger that creates a build whenever a GitLab Enterprise event is received.
-  /// [ignoredFiles] ignored_files and included_files are file glob matches using https://golang.org/pkg/path/filepath/#Match extended with support for "**". If ignored_files and changed files are both empty, then they are not used to determine whether or not to trigger a build. If ignored_files is not empty, then we ignore any files that match any of the ignored_file globs. If the change has no files that are outside of the ignored_files globs, then we do not trigger a build.
-  /// [includeBuildLogs] If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub page when build status is final. Setting this field to INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in INVALID_ARGUMENT error.
-  /// [includedFiles] If any of the files altered in the commit pass the ignored_files filter and included_files is empty, then as far as this filter is concerned, we should trigger the build. If any of the files altered in the commit pass the ignored_files filter and included_files is not empty, then we make sure that at least one of those files matches a included_files glob. If not, then we do not trigger a build.
-  /// [location] Optional.
-  /// [name] User-assigned name of the trigger. Must be unique within the project. Trigger names must meet the following requirements: + They must contain only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin and end with an alphanumeric character.
-  /// [project] Optional.
-  /// [projectId] Required. ID of the project for which to configure automatic builds.
-  /// [pubsubConfig] PubsubConfig describes the configuration of a trigger that creates a build whenever a Pub/Sub message is published.
-  /// [repositoryEventConfig] The configuration of a trigger that creates a build whenever an event from Repo API is received.
-  /// [resourceName] The `Trigger` name with format: `projects/{project}/locations/{location}/triggers/{trigger}`, where {trigger} is a unique identifier generated by the service.
-  /// [serviceAccount] The service account used for all user-controlled operations including UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild. If no service account is set, then the standard Cloud Build service account ([PROJECT_NUM]@system.gserviceaccount.com) will be used instead. Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
-  /// [sourceToBuild] The repo and ref of the repository from which to build. This field is used only for those triggers that do not respond to SCM events. Triggers that respond to such events build source at whatever commit caused the event. This field is currently only used by Webhook, Pub/Sub, Manual, and Cron triggers.
-  /// [substitutions] Substitutions for Build resource. The keys must match the following regular expression: `^_[A-Z0-9_]+$`.
-  /// [tags] Tags for annotation of a `BuildTrigger`
-  /// [triggerTemplate] Template describing the types of source changes to trigger a build. Branch and tag names in trigger templates are interpreted as regular expressions. Any branch or tag change that matches that regular expression will trigger a build. Mutually exclusive with `github`.
-  /// [webhookConfig] WebhookConfig describes the configuration of a trigger that creates a build whenever a webhook is sent to a trigger's webhook URL.
-  const TriggerArgs({
-    this.approvalConfig,
-    this.autodetect,
-    this.bitbucketServerTriggerConfig,
-    this.build,
-    this.description,
-    this.disabled,
-    this.eventType,
-    this.filename,
-    this.filter,
-    this.gitFileSource,
-    this.github,
-    this.gitlabEnterpriseEventsConfig,
-    this.ignoredFiles,
-    this.includeBuildLogs,
-    this.includedFiles,
-    this.location,
-    this.name,
-    this.project,
-    required this.projectId,
-    this.pubsubConfig,
-    this.repositoryEventConfig,
-    this.resourceName,
-    this.serviceAccount,
-    this.sourceToBuild,
-    this.substitutions,
-    this.tags,
-    this.triggerTemplate,
-    this.webhookConfig,
-  });
-
+  final pulumi.Input<WebhookConfig?>? webhookConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'approvalConfig': ?pulumi.Input.mapOptionalInputValue<ApprovalConfig, Map<String, dynamic>>(approvalConfig, (value) => value.toMap()),
+      'approvalConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ApprovalConfig,
+            Map<String, dynamic>
+          >(approvalConfig, (value) => value.toMap()),
       'autodetect': ?autodetect,
-      'bitbucketServerTriggerConfig': ?pulumi.Input.mapOptionalInputValue<BitbucketServerTriggerConfig, Map<String, dynamic>>(bitbucketServerTriggerConfig, (value) => value.toMap()),
-      'build': ?pulumi.Input.mapOptionalInputValue<Build, Map<String, dynamic>>(build, (value) => value.toMap()),
+      'bitbucketServerTriggerConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            BitbucketServerTriggerConfig,
+            Map<String, dynamic>
+          >(bitbucketServerTriggerConfig, (value) => value.toMap()),
+      'build': ?pulumi.Input.mapOptionalInputValue<Build, Map<String, dynamic>>(
+        build,
+        (value) => value.toMap(),
+      ),
       'description': ?description,
       'disabled': ?disabled,
-      'eventType': ?pulumi.Input.mapOptionalInputValue<TriggerEventType, String>(eventType, (value) => value.wireValue),
+      'eventType':
+          ?pulumi.Input.mapOptionalInputValue<TriggerEventType, String>(
+            eventType,
+            (value) => value.wireValue,
+          ),
       'filename': ?filename,
       'filter': ?filter,
-      'gitFileSource': ?pulumi.Input.mapOptionalInputValue<GitFileSource, Map<String, dynamic>>(gitFileSource, (value) => value.toMap()),
-      'github': ?pulumi.Input.mapOptionalInputValue<GitHubEventsConfig, Map<String, dynamic>>(github, (value) => value.toMap()),
-      'gitlabEnterpriseEventsConfig': ?pulumi.Input.mapOptionalInputValue<GitLabEventsConfig, Map<String, dynamic>>(gitlabEnterpriseEventsConfig, (value) => value.toMap()),
+      'gitFileSource':
+          ?pulumi.Input.mapOptionalInputValue<
+            GitFileSource,
+            Map<String, dynamic>
+          >(gitFileSource, (value) => value.toMap()),
+      'github':
+          ?pulumi.Input.mapOptionalInputValue<
+            GitHubEventsConfig,
+            Map<String, dynamic>
+          >(github, (value) => value.toMap()),
+      'gitlabEnterpriseEventsConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            GitLabEventsConfig,
+            Map<String, dynamic>
+          >(gitlabEnterpriseEventsConfig, (value) => value.toMap()),
       'ignoredFiles': ?ignoredFiles,
-      'includeBuildLogs': ?pulumi.Input.mapOptionalInputValue<TriggerIncludeBuildLogs, String>(includeBuildLogs, (value) => value.wireValue),
+      'includeBuildLogs':
+          ?pulumi.Input.mapOptionalInputValue<TriggerIncludeBuildLogs, String>(
+            includeBuildLogs,
+            (value) => value.wireValue,
+          ),
       'includedFiles': ?includedFiles,
       'location': ?location,
       'name': ?name,
       'project': ?project,
       'projectId': projectId,
-      'pubsubConfig': ?pulumi.Input.mapOptionalInputValue<PubsubConfig, Map<String, dynamic>>(pubsubConfig, (value) => value.toMap()),
-      'repositoryEventConfig': ?pulumi.Input.mapOptionalInputValue<RepositoryEventConfig, Map<String, dynamic>>(repositoryEventConfig, (value) => value.toMap()),
+      'pubsubConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            PubsubConfig,
+            Map<String, dynamic>
+          >(pubsubConfig, (value) => value.toMap()),
+      'repositoryEventConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            RepositoryEventConfig,
+            Map<String, dynamic>
+          >(repositoryEventConfig, (value) => value.toMap()),
       'resourceName': ?resourceName,
       'serviceAccount': ?serviceAccount,
-      'sourceToBuild': ?pulumi.Input.mapOptionalInputValue<GitRepoSource, Map<String, dynamic>>(sourceToBuild, (value) => value.toMap()),
+      'sourceToBuild':
+          ?pulumi.Input.mapOptionalInputValue<
+            GitRepoSource,
+            Map<String, dynamic>
+          >(sourceToBuild, (value) => value.toMap()),
       'substitutions': ?substitutions,
       'tags': ?tags,
-      'triggerTemplate': ?pulumi.Input.mapOptionalInputValue<RepoSource, Map<String, dynamic>>(triggerTemplate, (value) => value.toMap()),
-      'webhookConfig': ?pulumi.Input.mapOptionalInputValue<WebhookConfig, Map<String, dynamic>>(webhookConfig, (value) => value.toMap()),
+      'triggerTemplate':
+          ?pulumi.Input.mapOptionalInputValue<RepoSource, Map<String, dynamic>>(
+            triggerTemplate,
+            (value) => value.toMap(),
+          ),
+      'webhookConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebhookConfig,
+            Map<String, dynamic>
+          >(webhookConfig, (value) => value.toMap()),
     };
   }
 
-  factory TriggerArgs.fromMap(Map<String, dynamic> map) {
-    return TriggerArgs(
-      approvalConfig: (() { final guardedValue = map['approvalConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      autodetect: (() { final guardedValue = map['autodetect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      bitbucketServerTriggerConfig: (() { final guardedValue = map['bitbucketServerTriggerConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BitbucketServerTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      build: (() { final guardedValue = map['build']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Build.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      eventType: (() { final guardedValue = map['eventType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TriggerEventType.fromValue(guardedValue as String)); })(),
-      filename: (() { final guardedValue = map['filename']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gitFileSource: (() { final guardedValue = map['gitFileSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GitFileSource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      github: (() { final guardedValue = map['github']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GitHubEventsConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      gitlabEnterpriseEventsConfig: (() { final guardedValue = map['gitlabEnterpriseEventsConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GitLabEventsConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ignoredFiles: (() { final guardedValue = map['ignoredFiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includeBuildLogs: (() { final guardedValue = map['includeBuildLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TriggerIncludeBuildLogs.fromValue(guardedValue as String)); })(),
-      includedFiles: (() { final guardedValue = map['includedFiles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      pubsubConfig: (() { final guardedValue = map['pubsubConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PubsubConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      repositoryEventConfig: (() { final guardedValue = map['repositoryEventConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepositoryEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccount: (() { final guardedValue = map['serviceAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceToBuild: (() { final guardedValue = map['sourceToBuild']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GitRepoSource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      substitutions: (() { final guardedValue = map['substitutions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      triggerTemplate: (() { final guardedValue = map['triggerTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RepoSource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      webhookConfig: (() { final guardedValue = map['webhookConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebhookConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      approvalConfig: pulumi.decodeOptionalObjectInput(
+        map['approvalConfig'],
+        ApprovalConfig.fromMap,
+      ),
+      autodetect: pulumi.decodeOptionalInput(
+        map['autodetect'],
+        pulumi.decodeBool,
+      ),
+      bitbucketServerTriggerConfig: pulumi.decodeOptionalObjectInput(
+        map['bitbucketServerTriggerConfig'],
+        BitbucketServerTriggerConfig.fromMap,
+      ),
+      build: pulumi.decodeOptionalObjectInput(map['build'], Build.fromMap),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      eventType: pulumi.decodeEnumOptionalInput(
+        map['eventType'],
+        TriggerEventType.fromValue,
+      ),
+      filename: pulumi.decodeOptionalInput(
+        map['filename'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      gitFileSource: pulumi.decodeOptionalObjectInput(
+        map['gitFileSource'],
+        GitFileSource.fromMap,
+      ),
+      github: pulumi.decodeOptionalObjectInput(
+        map['github'],
+        GitHubEventsConfig.fromMap,
+      ),
+      gitlabEnterpriseEventsConfig: pulumi.decodeOptionalObjectInput(
+        map['gitlabEnterpriseEventsConfig'],
+        GitLabEventsConfig.fromMap,
+      ),
+      ignoredFiles: pulumi.decodeOptionalInput(
+        map['ignoredFiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includeBuildLogs: pulumi.decodeEnumOptionalInput(
+        map['includeBuildLogs'],
+        TriggerIncludeBuildLogs.fromValue,
+      ),
+      includedFiles: pulumi.decodeOptionalInput(
+        map['includedFiles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      pubsubConfig: pulumi.decodeOptionalObjectInput(
+        map['pubsubConfig'],
+        PubsubConfig.fromMap,
+      ),
+      repositoryEventConfig: pulumi.decodeOptionalObjectInput(
+        map['repositoryEventConfig'],
+        RepositoryEventConfig.fromMap,
+      ),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      serviceAccount: pulumi.decodeOptionalInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
+      sourceToBuild: pulumi.decodeOptionalObjectInput(
+        map['sourceToBuild'],
+        GitRepoSource.fromMap,
+      ),
+      substitutions: pulumi.decodeOptionalInput(
+        map['substitutions'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      triggerTemplate: pulumi.decodeOptionalObjectInput(
+        map['triggerTemplate'],
+        RepoSource.fromMap,
+      ),
+      webhookConfig: pulumi.decodeOptionalObjectInput(
+        map['webhookConfig'],
+        WebhookConfig.fromMap,
+      ),
     );
   }
 }

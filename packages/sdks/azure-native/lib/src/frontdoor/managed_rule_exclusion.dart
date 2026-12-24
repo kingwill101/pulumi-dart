@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Exclude variables from managed rule evaluation.
-class ManagedRuleExclusion {
+class const ManagedRuleExclusion({
   /// The variable type to be excluded.
-  final pulumi.Input<dynamic> matchVariable;
+  required final pulumi.Input<dynamic> matchVariable,
+
   /// Selector value for which elements in the collection this exclusion applies to.
-  final pulumi.Input<String> selector;
+  required final pulumi.Input<String> selector,
+
   /// Comparison operator to apply to the selector when specifying which elements in the collection this exclusion applies to.
-  final pulumi.Input<dynamic> selectorMatchOperator;
-
-  /// Creates a new [ManagedRuleExclusion].
-  /// [matchVariable] The variable type to be excluded.
-  /// [selector] Selector value for which elements in the collection this exclusion applies to.
-  /// [selectorMatchOperator] Comparison operator to apply to the selector when specifying which elements in the collection this exclusion applies to.
-  const ManagedRuleExclusion({
-    required this.matchVariable,
-    required this.selector,
-    required this.selectorMatchOperator,
-  });
-
+  required final pulumi.Input<dynamic> selectorMatchOperator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchVariable': matchVariable,
@@ -29,11 +21,14 @@ class ManagedRuleExclusion {
     };
   }
 
-  factory ManagedRuleExclusion.fromMap(Map<String, dynamic> map) {
-    return ManagedRuleExclusion(
-      matchVariable: pulumi.Input.fromValue(map['matchVariable']),
-      selector: pulumi.Input.fromValue(map['selector'] as String),
-      selectorMatchOperator: pulumi.Input.fromValue(map['selectorMatchOperator']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchVariable: pulumi.decodeInput(map['matchVariable'], (value) => value),
+      selector: pulumi.decodeInput(map['selector'], pulumi.decodeString),
+      selectorMatchOperator: pulumi.decodeInput(
+        map['selectorMatchOperator'],
+        (value) => value,
+      ),
     );
   }
 }

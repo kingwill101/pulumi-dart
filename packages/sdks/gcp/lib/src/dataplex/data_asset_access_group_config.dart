@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAssetAccessGroupConfig {
+class const DataAssetAccessGroupConfig({
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> accessGroup;
+  required final pulumi.Input<String> accessGroup,
+
   /// IAM roles granted on the resource.
-  final pulumi.Input<List<String>?>? iamRoles;
-
-  /// Creates a new [DataAssetAccessGroupConfig].
-  /// [accessGroup] The identifier for this object. Format specified above.
-  /// [iamRoles] IAM roles granted on the resource.
-  const DataAssetAccessGroupConfig({
-    required this.accessGroup,
-    this.iamRoles,
-  });
-
+  final pulumi.Input<List<String>?>? iamRoles,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accessGroup': accessGroup,
-      'iamRoles': ?iamRoles,
-    };
+    return <String, dynamic>{'accessGroup': accessGroup, 'iamRoles': ?iamRoles};
   }
 
-  factory DataAssetAccessGroupConfig.fromMap(Map<String, dynamic> map) {
-    return DataAssetAccessGroupConfig(
-      accessGroup: pulumi.Input.fromValue(map['accessGroup'] as String),
-      iamRoles: (() { final guardedValue = map['iamRoles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessGroup: pulumi.decodeInput(map['accessGroup'], pulumi.decodeString),
+      iamRoles: pulumi.decodeOptionalInput(
+        map['iamRoles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

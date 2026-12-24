@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage format used for the file represented by the share.
-enum AzureContainerDataFormat implements pulumi.PulumiEnum<String> {
+enum AzureContainerDataFormat(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBlockBlob("BlockBlob"),
   valuePageBlob("PageBlob"),
   valueAzureFile("AzureFile");
 
-  const AzureContainerDataFormat(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureContainerDataFormat fromValue(String value) {
-    for (final item in AzureContainerDataFormat.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureContainerDataFormat value: $value');
-  }
+  static AzureContainerDataFormat fromValue(String value) => switch (value) {
+    "BlockBlob" => .valueBlockBlob,
+    "PageBlob" => .valuePageBlob,
+    "AzureFile" => .valueAzureFile,
+    _ => throw ArgumentError('Unknown AzureContainerDataFormat value: $value'),
+  };
 }

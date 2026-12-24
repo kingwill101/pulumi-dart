@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_backend_service_backend.dart';
 import 'region_backend_service_cdn_policy.dart';
 import 'region_backend_service_circuit_breakers.dart';
@@ -20,32 +21,39 @@ import 'region_backend_service_subsetting.dart';
 import 'region_backend_service_tls_settings.dart';
 
 /// Input properties used for looking up and filtering RegionBackendService resources.
-class RegionBackendServiceState {
+class const RegionBackendServiceState({
   /// Lifetime of cookies in seconds if sessionAffinity is
   /// GENERATED_COOKIE. If set to 0, the cookie is non-persistent and lasts
   /// only until the end of the browser session (or equivalent). The
   /// maximum allowed value for TTL is one day.
   /// When the load balancing scheme is INTERNAL, this field is not used.
-  final pulumi.Input<int?>? affinityCookieTtlSec;
+  final pulumi.Input<int?>? affinityCookieTtlSec,
+
   /// The set of backends that serve this RegionBackendService.
   /// Structure is documented below.
-  final pulumi.Input<List<RegionBackendServiceBackend>?>? backends;
+  final pulumi.Input<List<RegionBackendServiceBackend>?>? backends,
+
   /// Cloud CDN configuration for this BackendService.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceCdnPolicy?>? cdnPolicy;
+  final pulumi.Input<RegionBackendServiceCdnPolicy?>? cdnPolicy,
+
   /// Settings controlling the volume of connections to a backend service. This field
   /// is applicable only when the `loadBalancingScheme` is set to INTERNAL_MANAGED
   /// and the `protocol` is set to HTTP, HTTPS, HTTP2 or H2C.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceCircuitBreakers?>? circuitBreakers;
+  final pulumi.Input<RegionBackendServiceCircuitBreakers?>? circuitBreakers,
+
   /// Time for which instance will be drained (not accept new
   /// connections, but still work to finish started).
-  final pulumi.Input<int?>? connectionDrainingTimeoutSec;
+  final pulumi.Input<int?>? connectionDrainingTimeoutSec,
+
   /// Connection Tracking configuration for this BackendService.
   /// This is available only for Layer 4 Internal Load Balancing and
   /// Network Load Balancing.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceConnectionTrackingPolicy?>? connectionTrackingPolicy;
+  final pulumi.Input<RegionBackendServiceConnectionTrackingPolicy?>?
+  connectionTrackingPolicy,
+
   /// Consistent Hash-based load balancing can be used to provide soft session
   /// affinity based on HTTP headers, cookies or other properties. This load balancing
   /// policy is applicable only for HTTP connections. The affinity to a particular
@@ -53,36 +61,46 @@ class RegionBackendServiceState {
   /// destination service. This field specifies parameters that control consistent
   /// hashing.
   /// This field only applies when all of the following are true -
-  final pulumi.Input<RegionBackendServiceConsistentHash?>? consistentHash;
+  final pulumi.Input<RegionBackendServiceConsistentHash?>? consistentHash,
+
   /// Creation timestamp in RFC3339 text format.
-  final pulumi.Input<String?>? creationTimestamp;
+  final pulumi.Input<String?>? creationTimestamp,
+
   /// List of custom metrics that are used for the WEIGHTED_ROUND_ROBIN locality_lb_policy.
   /// Structure is documented below.
-  final pulumi.Input<List<RegionBackendServiceCustomMetric>?>? customMetrics;
+  final pulumi.Input<List<RegionBackendServiceCustomMetric>?>? customMetrics,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// An optional description of this resource.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// (Optional, Beta)
   /// Dynamic forwarding configuration. This field is used to configure the backend service with dynamic forwarding
   /// feature which together with Service Extension allows customized and complex routing logic.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceDynamicForwarding?>? dynamicForwarding;
+  final pulumi.Input<RegionBackendServiceDynamicForwarding?>? dynamicForwarding,
+
   /// If true, enable Cloud CDN for this RegionBackendService.
-  final pulumi.Input<bool?>? enableCdn;
+  final pulumi.Input<bool?>? enableCdn,
+
   /// Policy for failovers.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceFailoverPolicy?>? failoverPolicy;
+  final pulumi.Input<RegionBackendServiceFailoverPolicy?>? failoverPolicy,
+
   /// Fingerprint of this resource. A hash of the contents stored in this
   /// object. This field is used in optimistic locking.
-  final pulumi.Input<String?>? fingerprint;
+  final pulumi.Input<String?>? fingerprint,
+
   /// The unique identifier for the resource. This identifier is defined by the server.
-  final pulumi.Input<int?>? generatedId;
+  final pulumi.Input<int?>? generatedId,
+
   /// Configures self-managed High Availability (HA) for External and Internal Protocol Forwarding.
   /// The backends of this regional backend service must only specify zonal network endpoint groups
   /// (NEGs) of type GCE_VM_IP. Note that haPolicy is not for load balancing, and therefore cannot
@@ -92,27 +110,32 @@ class RegionBackendServiceState {
   /// haPolicy can only be specified for External Passthrough Network Load Balancers and Internal
   /// Passthrough Network Load Balancers.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceHaPolicy?>? haPolicy;
+  final pulumi.Input<RegionBackendServiceHaPolicy?>? haPolicy,
+
   /// The set of URLs to HealthCheck resources for health checking
   /// this RegionBackendService. Currently at most one health
   /// check can be specified.
   /// A health check must be specified unless the backend service uses an internet
   /// or serverless NEG as a backend.
-  final pulumi.Input<String?>? healthChecks;
+  final pulumi.Input<String?>? healthChecks,
+
   /// Settings for enabling Cloud Identity Aware Proxy.
   /// If OAuth client is not set, Google-managed OAuth client is used.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceIap?>? iap;
+  final pulumi.Input<RegionBackendServiceIap?>? iap,
+
   /// Specifies preference of traffic to the backend (from the proxy and from the client for proxyless gRPC).
   /// Possible values are: `IPV4_ONLY`, `PREFER_IPV6`, `IPV6_ONLY`.
-  final pulumi.Input<String?>? ipAddressSelectionPolicy;
+  final pulumi.Input<String?>? ipAddressSelectionPolicy,
+
   /// Indicates what kind of load balancing this regional backend service
   /// will be used for. A backend service created for one type of load
   /// balancing cannot be used with the other(s). For more information, refer to
   /// [Choosing a load balancer](https://cloud.google.com/load-balancing/docs/backend-service).
   /// Default value is `INTERNAL`.
   /// Possible values are: `EXTERNAL`, `EXTERNAL_MANAGED`, `INTERNAL`, `INTERNAL_MANAGED`, `INTERNAL_SELF_MANAGED`.
-  final pulumi.Input<String?>? loadBalancingScheme;
+  final pulumi.Input<String?>? loadBalancingScheme,
+
   /// The load balancing algorithm used within the scope of the locality.
   /// The possible values are:
   /// * `ROUND_ROBIN`: This is a simple policy in which each healthy backend
@@ -165,11 +188,13 @@ class RegionBackendServiceState {
   /// by a URL map that is bound to target gRPC proxy that has validateForProxyless
   /// field set to true.
   /// Possible values are: `ROUND_ROBIN`, `LEAST_REQUEST`, `RING_HASH`, `RANDOM`, `ORIGINAL_DESTINATION`, `MAGLEV`, `WEIGHTED_MAGLEV`, `WEIGHTED_ROUND_ROBIN`.
-  final pulumi.Input<String?>? localityLbPolicy;
+  final pulumi.Input<String?>? localityLbPolicy,
+
   /// This field denotes the logging options for the load balancer traffic served by this backend service.
   /// If logging is enabled, logs will be exported to Stackdriver.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceLogConfig?>? logConfig;
+  final pulumi.Input<RegionBackendServiceLogConfig?>? logConfig,
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -177,23 +202,29 @@ class RegionBackendServiceState {
   /// first character must be a lowercase letter, and all following
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The URL of the network to which this backend service belongs.
   /// This field must be set for Internal Passthrough Network Load Balancers when the haPolicy is enabled, and for External Passthrough Network Load Balancers when the haPolicy fastIpMove is enabled.
   /// This field can only be specified when the load balancing scheme is set to INTERNAL, or when the load balancing scheme is set to EXTERNAL and haPolicy fastIpMove is enabled.
   /// Changes to this field force recreation of the resource.
-  final pulumi.Input<String?>? network;
+  final pulumi.Input<String?>? network,
+
   /// Configures traffic steering properties of internal passthrough Network Load Balancers.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceNetworkPassThroughLbTrafficPolicy?>? networkPassThroughLbTrafficPolicy;
+  final pulumi.Input<RegionBackendServiceNetworkPassThroughLbTrafficPolicy?>?
+  networkPassThroughLbTrafficPolicy,
+
   /// Settings controlling eviction of unhealthy hosts from the load balancing pool.
   /// This field is applicable only when the `loadBalancingScheme` is set
   /// to INTERNAL_MANAGED and the `protocol` is set to HTTP, HTTPS, HTTP2 or H2C.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceOutlierDetection?>? outlierDetection;
+  final pulumi.Input<RegionBackendServiceOutlierDetection?>? outlierDetection,
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceParams?>? params;
+  final pulumi.Input<RegionBackendServiceParams?>? params,
+
   /// A named port on a backend instance group representing the port for
   /// communication to the backend VMs in that group. Required when the
   /// loadBalancingScheme is EXTERNAL, EXTERNAL_MANAGED, INTERNAL_MANAGED, or INTERNAL_SELF_MANAGED
@@ -201,161 +232,159 @@ class RegionBackendServiceState {
   /// backend instance group. This parameter has no meaning if the backends are NEGs. API sets a
   /// default of "http" if not given.
   /// Must be omitted when the loadBalancingScheme is INTERNAL (Internal TCP/UDP Load Balancing).
-  final pulumi.Input<String?>? portName;
+  final pulumi.Input<String?>? portName,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The protocol this BackendService uses to communicate with backends.
   /// The default is HTTP. Possible values are HTTP, HTTPS, HTTP2, H2C, TCP, SSL, UDP
   /// or GRPC. Refer to the documentation for the load balancers or for Traffic Director
   /// for more information.
   /// Possible values are: `HTTP`, `HTTPS`, `HTTP2`, `TCP`, `SSL`, `UDP`, `GRPC`, `UNSPECIFIED`, `H2C`.
-  final pulumi.Input<String?>? protocol;
+  final pulumi.Input<String?>? protocol,
+
   /// The Region in which the created backend service should reside.
   /// If it is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The security policy associated with this backend service.
-  final pulumi.Input<String?>? securityPolicy;
+  final pulumi.Input<String?>? securityPolicy,
+
   /// The URI of the created resource.
-  final pulumi.Input<String?>? selfLink;
+  final pulumi.Input<String?>? selfLink,
+
   /// URL to networkservices.ServiceLbPolicy resource.
   /// Can only be set if load balancing scheme is EXTERNAL_MANAGED, INTERNAL_MANAGED or INTERNAL_SELF_MANAGED.
   /// The service lb policy must be regional and in the same region as the backend service.
-  final pulumi.Input<String?>? serviceLbPolicy;
+  final pulumi.Input<String?>? serviceLbPolicy,
+
   /// Type of session affinity to use. The default is NONE. Session affinity is
   /// not applicable if the protocol is UDP.
   /// Possible values are: `NONE`, `CLIENT_IP`, `CLIENT_IP_PORT_PROTO`, `CLIENT_IP_PROTO`, `GENERATED_COOKIE`, `HEADER_FIELD`, `HTTP_COOKIE`, `CLIENT_IP_NO_DESTINATION`, `STRONG_COOKIE_AFFINITY`.
-  final pulumi.Input<String?>? sessionAffinity;
+  final pulumi.Input<String?>? sessionAffinity,
+
   /// Describes the HTTP cookie used for stateful session affinity. This field is applicable and required if the sessionAffinity is set to STRONG_COOKIE_AFFINITY.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceStrongSessionAffinityCookie?>? strongSessionAffinityCookie;
+  final pulumi.Input<RegionBackendServiceStrongSessionAffinityCookie?>?
+  strongSessionAffinityCookie,
+
   /// (Optional, Beta)
   /// Subsetting configuration for this BackendService. Currently this is applicable only for Internal TCP/UDP load balancing and Internal HTTP(S) load balancing.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceSubsetting?>? subsetting;
+  final pulumi.Input<RegionBackendServiceSubsetting?>? subsetting,
+
   /// The backend service timeout has a different meaning depending on the type of load balancer.
   /// For more information see, [Backend service settings](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices).
   /// The default is 30 seconds.
   /// The full range of timeout values allowed goes from 1 through 2,147,483,647 seconds.
-  final pulumi.Input<int?>? timeoutSec;
+  final pulumi.Input<int?>? timeoutSec,
+
   /// Configuration for Backend Authenticated TLS and mTLS. May only be specified when the backend protocol is SSL, HTTPS or HTTP2.
   /// Structure is documented below.
-  final pulumi.Input<RegionBackendServiceTlsSettings?>? tlsSettings;
-
-  /// Creates a new [RegionBackendServiceState].
-  /// [affinityCookieTtlSec] Lifetime of cookies in seconds if sessionAffinity is
-  /// [backends] The set of backends that serve this RegionBackendService.
-  /// [cdnPolicy] Cloud CDN configuration for this BackendService.
-  /// [circuitBreakers] Settings controlling the volume of connections to a backend service. This field
-  /// [connectionDrainingTimeoutSec] Time for which instance will be drained (not accept new
-  /// [connectionTrackingPolicy] Connection Tracking configuration for this BackendService.
-  /// [consistentHash] Consistent Hash-based load balancing can be used to provide soft session
-  /// [creationTimestamp] Creation timestamp in RFC3339 text format.
-  /// [customMetrics] List of custom metrics that are used for the WEIGHTED_ROUND_ROBIN locality_lb_policy.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] An optional description of this resource.
-  /// [dynamicForwarding] (Optional, Beta)
-  /// [enableCdn] If true, enable Cloud CDN for this RegionBackendService.
-  /// [failoverPolicy] Policy for failovers.
-  /// [fingerprint] Fingerprint of this resource. A hash of the contents stored in this
-  /// [generatedId] The unique identifier for the resource. This identifier is defined by the server.
-  /// [haPolicy] Configures self-managed High Availability (HA) for External and Internal Protocol Forwarding.
-  /// [healthChecks] The set of URLs to HealthCheck resources for health checking
-  /// [iap] Settings for enabling Cloud Identity Aware Proxy.
-  /// [ipAddressSelectionPolicy] Specifies preference of traffic to the backend (from the proxy and from the client for proxyless gRPC).
-  /// [loadBalancingScheme] Indicates what kind of load balancing this regional backend service
-  /// [localityLbPolicy] The load balancing algorithm used within the scope of the locality.
-  /// [logConfig] This field denotes the logging options for the load balancer traffic served by this backend service.
-  /// [name] Name of the resource. Provided by the client when the resource is
-  /// [network] The URL of the network to which this backend service belongs.
-  /// [networkPassThroughLbTrafficPolicy] Configures traffic steering properties of internal passthrough Network Load Balancers.
-  /// [outlierDetection] Settings controlling eviction of unhealthy hosts from the load balancing pool.
-  /// [params] Additional params passed with the request, but not persisted as part of resource payload
-  /// [portName] A named port on a backend instance group representing the port for
-  /// [project] The ID of the project in which the resource belongs.
-  /// [protocol] The protocol this BackendService uses to communicate with backends.
-  /// [region] The Region in which the created backend service should reside.
-  /// [securityPolicy] The security policy associated with this backend service.
-  /// [selfLink] The URI of the created resource.
-  /// [serviceLbPolicy] URL to networkservices.ServiceLbPolicy resource.
-  /// [sessionAffinity] Type of session affinity to use. The default is NONE. Session affinity is
-  /// [strongSessionAffinityCookie] Describes the HTTP cookie used for stateful session affinity. This field is applicable and required if the sessionAffinity is set to STRONG_COOKIE_AFFINITY.
-  /// [subsetting] (Optional, Beta)
-  /// [timeoutSec] The backend service timeout has a different meaning depending on the type of load balancer.
-  /// [tlsSettings] Configuration for Backend Authenticated TLS and mTLS. May only be specified when the backend protocol is SSL, HTTPS or HTTP2.
-  const RegionBackendServiceState({
-    this.affinityCookieTtlSec,
-    this.backends,
-    this.cdnPolicy,
-    this.circuitBreakers,
-    this.connectionDrainingTimeoutSec,
-    this.connectionTrackingPolicy,
-    this.consistentHash,
-    this.creationTimestamp,
-    this.customMetrics,
-    this.deletionPolicy,
-    this.description,
-    this.dynamicForwarding,
-    this.enableCdn,
-    this.failoverPolicy,
-    this.fingerprint,
-    this.generatedId,
-    this.haPolicy,
-    this.healthChecks,
-    this.iap,
-    this.ipAddressSelectionPolicy,
-    this.loadBalancingScheme,
-    this.localityLbPolicy,
-    this.logConfig,
-    this.name,
-    this.network,
-    this.networkPassThroughLbTrafficPolicy,
-    this.outlierDetection,
-    this.params,
-    this.portName,
-    this.project,
-    this.protocol,
-    this.region,
-    this.securityPolicy,
-    this.selfLink,
-    this.serviceLbPolicy,
-    this.sessionAffinity,
-    this.strongSessionAffinityCookie,
-    this.subsetting,
-    this.timeoutSec,
-    this.tlsSettings,
-  });
-
+  final pulumi.Input<RegionBackendServiceTlsSettings?>? tlsSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'affinityCookieTtlSec': ?affinityCookieTtlSec,
-      'backends': ?pulumi.Input.mapOptionalInputValue<List<RegionBackendServiceBackend>, List<Map<String, dynamic>>>(backends, (value) => pulumi.Input.encodeList<RegionBackendServiceBackend, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'cdnPolicy': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceCdnPolicy, Map<String, dynamic>>(cdnPolicy, (value) => value.toMap()),
-      'circuitBreakers': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceCircuitBreakers, Map<String, dynamic>>(circuitBreakers, (value) => value.toMap()),
+      'backends':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RegionBackendServiceBackend>,
+            List<Map<String, dynamic>>
+          >(
+            backends,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RegionBackendServiceBackend,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'cdnPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceCdnPolicy,
+            Map<String, dynamic>
+          >(cdnPolicy, (value) => value.toMap()),
+      'circuitBreakers':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceCircuitBreakers,
+            Map<String, dynamic>
+          >(circuitBreakers, (value) => value.toMap()),
       'connectionDrainingTimeoutSec': ?connectionDrainingTimeoutSec,
-      'connectionTrackingPolicy': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceConnectionTrackingPolicy, Map<String, dynamic>>(connectionTrackingPolicy, (value) => value.toMap()),
-      'consistentHash': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceConsistentHash, Map<String, dynamic>>(consistentHash, (value) => value.toMap()),
+      'connectionTrackingPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceConnectionTrackingPolicy,
+            Map<String, dynamic>
+          >(connectionTrackingPolicy, (value) => value.toMap()),
+      'consistentHash':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceConsistentHash,
+            Map<String, dynamic>
+          >(consistentHash, (value) => value.toMap()),
       'creationTimestamp': ?creationTimestamp,
-      'customMetrics': ?pulumi.Input.mapOptionalInputValue<List<RegionBackendServiceCustomMetric>, List<Map<String, dynamic>>>(customMetrics, (value) => pulumi.Input.encodeList<RegionBackendServiceCustomMetric, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customMetrics':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RegionBackendServiceCustomMetric>,
+            List<Map<String, dynamic>>
+          >(
+            customMetrics,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RegionBackendServiceCustomMetric,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'deletionPolicy': ?deletionPolicy,
       'description': ?description,
-      'dynamicForwarding': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceDynamicForwarding, Map<String, dynamic>>(dynamicForwarding, (value) => value.toMap()),
+      'dynamicForwarding':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceDynamicForwarding,
+            Map<String, dynamic>
+          >(dynamicForwarding, (value) => value.toMap()),
       'enableCdn': ?enableCdn,
-      'failoverPolicy': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceFailoverPolicy, Map<String, dynamic>>(failoverPolicy, (value) => value.toMap()),
+      'failoverPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceFailoverPolicy,
+            Map<String, dynamic>
+          >(failoverPolicy, (value) => value.toMap()),
       'fingerprint': ?fingerprint,
       'generatedId': ?generatedId,
-      'haPolicy': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceHaPolicy, Map<String, dynamic>>(haPolicy, (value) => value.toMap()),
+      'haPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceHaPolicy,
+            Map<String, dynamic>
+          >(haPolicy, (value) => value.toMap()),
       'healthChecks': ?healthChecks,
-      'iap': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceIap, Map<String, dynamic>>(iap, (value) => value.toMap()),
+      'iap':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceIap,
+            Map<String, dynamic>
+          >(iap, (value) => value.toMap()),
       'ipAddressSelectionPolicy': ?ipAddressSelectionPolicy,
       'loadBalancingScheme': ?loadBalancingScheme,
       'localityLbPolicy': ?localityLbPolicy,
-      'logConfig': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceLogConfig, Map<String, dynamic>>(logConfig, (value) => value.toMap()),
+      'logConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceLogConfig,
+            Map<String, dynamic>
+          >(logConfig, (value) => value.toMap()),
       'name': ?name,
       'network': ?network,
-      'networkPassThroughLbTrafficPolicy': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceNetworkPassThroughLbTrafficPolicy, Map<String, dynamic>>(networkPassThroughLbTrafficPolicy, (value) => value.toMap()),
-      'outlierDetection': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceOutlierDetection, Map<String, dynamic>>(outlierDetection, (value) => value.toMap()),
-      'params': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceParams, Map<String, dynamic>>(params, (value) => value.toMap()),
+      'networkPassThroughLbTrafficPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceNetworkPassThroughLbTrafficPolicy,
+            Map<String, dynamic>
+          >(networkPassThroughLbTrafficPolicy, (value) => value.toMap()),
+      'outlierDetection':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceOutlierDetection,
+            Map<String, dynamic>
+          >(outlierDetection, (value) => value.toMap()),
+      'params':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceParams,
+            Map<String, dynamic>
+          >(params, (value) => value.toMap()),
       'portName': ?portName,
       'project': ?project,
       'protocol': ?protocol,
@@ -364,55 +393,179 @@ class RegionBackendServiceState {
       'selfLink': ?selfLink,
       'serviceLbPolicy': ?serviceLbPolicy,
       'sessionAffinity': ?sessionAffinity,
-      'strongSessionAffinityCookie': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceStrongSessionAffinityCookie, Map<String, dynamic>>(strongSessionAffinityCookie, (value) => value.toMap()),
-      'subsetting': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceSubsetting, Map<String, dynamic>>(subsetting, (value) => value.toMap()),
+      'strongSessionAffinityCookie':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceStrongSessionAffinityCookie,
+            Map<String, dynamic>
+          >(strongSessionAffinityCookie, (value) => value.toMap()),
+      'subsetting':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceSubsetting,
+            Map<String, dynamic>
+          >(subsetting, (value) => value.toMap()),
       'timeoutSec': ?timeoutSec,
-      'tlsSettings': ?pulumi.Input.mapOptionalInputValue<RegionBackendServiceTlsSettings, Map<String, dynamic>>(tlsSettings, (value) => value.toMap()),
+      'tlsSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionBackendServiceTlsSettings,
+            Map<String, dynamic>
+          >(tlsSettings, (value) => value.toMap()),
     };
   }
 
-  factory RegionBackendServiceState.fromMap(Map<String, dynamic> map) {
-    return RegionBackendServiceState(
-      affinityCookieTtlSec: (() { final guardedValue = map['affinityCookieTtlSec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      backends: (() { final guardedValue = map['backends']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RegionBackendServiceBackend>(guardedValue, (value) => RegionBackendServiceBackend.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      cdnPolicy: (() { final guardedValue = map['cdnPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceCdnPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      circuitBreakers: (() { final guardedValue = map['circuitBreakers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceCircuitBreakers.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      connectionDrainingTimeoutSec: (() { final guardedValue = map['connectionDrainingTimeoutSec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      connectionTrackingPolicy: (() { final guardedValue = map['connectionTrackingPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceConnectionTrackingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      consistentHash: (() { final guardedValue = map['consistentHash']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceConsistentHash.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      creationTimestamp: (() { final guardedValue = map['creationTimestamp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customMetrics: (() { final guardedValue = map['customMetrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RegionBackendServiceCustomMetric>(guardedValue, (value) => RegionBackendServiceCustomMetric.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dynamicForwarding: (() { final guardedValue = map['dynamicForwarding']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceDynamicForwarding.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      enableCdn: (() { final guardedValue = map['enableCdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      failoverPolicy: (() { final guardedValue = map['failoverPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceFailoverPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      fingerprint: (() { final guardedValue = map['fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      generatedId: (() { final guardedValue = map['generatedId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      haPolicy: (() { final guardedValue = map['haPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceHaPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      healthChecks: (() { final guardedValue = map['healthChecks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iap: (() { final guardedValue = map['iap']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceIap.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ipAddressSelectionPolicy: (() { final guardedValue = map['ipAddressSelectionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancingScheme: (() { final guardedValue = map['loadBalancingScheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      localityLbPolicy: (() { final guardedValue = map['localityLbPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logConfig: (() { final guardedValue = map['logConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkPassThroughLbTrafficPolicy: (() { final guardedValue = map['networkPassThroughLbTrafficPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceNetworkPassThroughLbTrafficPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      outlierDetection: (() { final guardedValue = map['outlierDetection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceOutlierDetection.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      params: (() { final guardedValue = map['params']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceParams.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      portName: (() { final guardedValue = map['portName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityPolicy: (() { final guardedValue = map['securityPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceLbPolicy: (() { final guardedValue = map['serviceLbPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionAffinity: (() { final guardedValue = map['sessionAffinity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      strongSessionAffinityCookie: (() { final guardedValue = map['strongSessionAffinityCookie']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceStrongSessionAffinityCookie.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      subsetting: (() { final guardedValue = map['subsetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceSubsetting.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      timeoutSec: (() { final guardedValue = map['timeoutSec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      tlsSettings: (() { final guardedValue = map['tlsSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionBackendServiceTlsSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      affinityCookieTtlSec: pulumi.decodeOptionalInput(
+        map['affinityCookieTtlSec'],
+        pulumi.decodeInt,
+      ),
+      backends: pulumi.decodeOptionalInput(
+        map['backends'],
+        (value) =>
+            pulumi.decodeObjectList(value, RegionBackendServiceBackend.fromMap),
+      ),
+      cdnPolicy: pulumi.decodeOptionalObjectInput(
+        map['cdnPolicy'],
+        RegionBackendServiceCdnPolicy.fromMap,
+      ),
+      circuitBreakers: pulumi.decodeOptionalObjectInput(
+        map['circuitBreakers'],
+        RegionBackendServiceCircuitBreakers.fromMap,
+      ),
+      connectionDrainingTimeoutSec: pulumi.decodeOptionalInput(
+        map['connectionDrainingTimeoutSec'],
+        pulumi.decodeInt,
+      ),
+      connectionTrackingPolicy: pulumi.decodeOptionalObjectInput(
+        map['connectionTrackingPolicy'],
+        RegionBackendServiceConnectionTrackingPolicy.fromMap,
+      ),
+      consistentHash: pulumi.decodeOptionalObjectInput(
+        map['consistentHash'],
+        RegionBackendServiceConsistentHash.fromMap,
+      ),
+      creationTimestamp: pulumi.decodeOptionalInput(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      customMetrics: pulumi.decodeOptionalInput(
+        map['customMetrics'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegionBackendServiceCustomMetric.fromMap,
+        ),
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      dynamicForwarding: pulumi.decodeOptionalObjectInput(
+        map['dynamicForwarding'],
+        RegionBackendServiceDynamicForwarding.fromMap,
+      ),
+      enableCdn: pulumi.decodeOptionalInput(
+        map['enableCdn'],
+        pulumi.decodeBool,
+      ),
+      failoverPolicy: pulumi.decodeOptionalObjectInput(
+        map['failoverPolicy'],
+        RegionBackendServiceFailoverPolicy.fromMap,
+      ),
+      fingerprint: pulumi.decodeOptionalInput(
+        map['fingerprint'],
+        pulumi.decodeString,
+      ),
+      generatedId: pulumi.decodeOptionalInput(
+        map['generatedId'],
+        pulumi.decodeInt,
+      ),
+      haPolicy: pulumi.decodeOptionalObjectInput(
+        map['haPolicy'],
+        RegionBackendServiceHaPolicy.fromMap,
+      ),
+      healthChecks: pulumi.decodeOptionalInput(
+        map['healthChecks'],
+        pulumi.decodeString,
+      ),
+      iap: pulumi.decodeOptionalObjectInput(
+        map['iap'],
+        RegionBackendServiceIap.fromMap,
+      ),
+      ipAddressSelectionPolicy: pulumi.decodeOptionalInput(
+        map['ipAddressSelectionPolicy'],
+        pulumi.decodeString,
+      ),
+      loadBalancingScheme: pulumi.decodeOptionalInput(
+        map['loadBalancingScheme'],
+        pulumi.decodeString,
+      ),
+      localityLbPolicy: pulumi.decodeOptionalInput(
+        map['localityLbPolicy'],
+        pulumi.decodeString,
+      ),
+      logConfig: pulumi.decodeOptionalObjectInput(
+        map['logConfig'],
+        RegionBackendServiceLogConfig.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      network: pulumi.decodeOptionalInput(map['network'], pulumi.decodeString),
+      networkPassThroughLbTrafficPolicy: pulumi.decodeOptionalObjectInput(
+        map['networkPassThroughLbTrafficPolicy'],
+        RegionBackendServiceNetworkPassThroughLbTrafficPolicy.fromMap,
+      ),
+      outlierDetection: pulumi.decodeOptionalObjectInput(
+        map['outlierDetection'],
+        RegionBackendServiceOutlierDetection.fromMap,
+      ),
+      params: pulumi.decodeOptionalObjectInput(
+        map['params'],
+        RegionBackendServiceParams.fromMap,
+      ),
+      portName: pulumi.decodeOptionalInput(
+        map['portName'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      protocol: pulumi.decodeOptionalInput(
+        map['protocol'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityPolicy: pulumi.decodeOptionalInput(
+        map['securityPolicy'],
+        pulumi.decodeString,
+      ),
+      selfLink: pulumi.decodeOptionalInput(
+        map['selfLink'],
+        pulumi.decodeString,
+      ),
+      serviceLbPolicy: pulumi.decodeOptionalInput(
+        map['serviceLbPolicy'],
+        pulumi.decodeString,
+      ),
+      sessionAffinity: pulumi.decodeOptionalInput(
+        map['sessionAffinity'],
+        pulumi.decodeString,
+      ),
+      strongSessionAffinityCookie: pulumi.decodeOptionalObjectInput(
+        map['strongSessionAffinityCookie'],
+        RegionBackendServiceStrongSessionAffinityCookie.fromMap,
+      ),
+      subsetting: pulumi.decodeOptionalObjectInput(
+        map['subsetting'],
+        RegionBackendServiceSubsetting.fromMap,
+      ),
+      timeoutSec: pulumi.decodeOptionalInput(
+        map['timeoutSec'],
+        pulumi.decodeInt,
+      ),
+      tlsSettings: pulumi.decodeOptionalObjectInput(
+        map['tlsSettings'],
+        RegionBackendServiceTlsSettings.fromMap,
+      ),
     );
   }
 }

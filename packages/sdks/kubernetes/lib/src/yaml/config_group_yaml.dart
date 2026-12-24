@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'config_group_yaml_args.dart';
 
 /// {{% notes type="info" %}}
@@ -534,12 +535,12 @@ class ConfigGroupYaml extends pulumi.ComponentResource {
     ConfigGroupYamlArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'kubernetes:yaml:ConfigGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.ComponentResourceOptions(),
-          remote: true,
-        ) {
+         'kubernetes:yaml:ConfigGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.ComponentResourceOptions(),
+         remote: true,
+       ) {
     resources = registerOutput<String?>('resources');
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Process name filter for dependency map visualization apis
-class ProcessNameFilter {
+class const ProcessNameFilter({
   /// Operator for process name filter
-  final pulumi.Input<dynamic> operator;
+  required final pulumi.Input<dynamic> operator,
+
   /// List of process names on which the operator should be applied
-  final pulumi.Input<List<String>> processNames;
-
-  /// Creates a new [ProcessNameFilter].
-  /// [operator] Operator for process name filter
-  /// [processNames] List of process names on which the operator should be applied
-  const ProcessNameFilter({
-    required this.operator,
-    required this.processNames,
-  });
-
+  required final pulumi.Input<List<String>> processNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operator': operator,
@@ -24,10 +17,13 @@ class ProcessNameFilter {
     };
   }
 
-  factory ProcessNameFilter.fromMap(Map<String, dynamic> map) {
-    return ProcessNameFilter(
-      operator: pulumi.Input.fromValue(map['operator']),
-      processNames: pulumi.Input.fromValue((map['processNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], (value) => value),
+      processNames: pulumi.decodeInput(
+        map['processNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

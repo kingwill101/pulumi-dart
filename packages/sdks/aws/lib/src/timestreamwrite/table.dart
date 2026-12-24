@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_args.dart';
 import 'table_magnetic_store_write_properties.dart';
 import 'table_retention_properties.dart';
@@ -457,20 +458,29 @@ import 'table_state.dart';
 class Table extends pulumi.CustomResource {
   /// ARN that uniquely identifies this table.
   late final pulumi.Output<String> arn;
+
   /// Name of the Timestream database.
   late final pulumi.Output<String> databaseName;
+
   /// Properties to set on the table when enabling magnetic store writes. See `magneticStoreWriteProperties` Block below for more details.
-  late final pulumi.Output<TableMagneticStoreWriteProperties> magneticStoreWriteProperties;
+  late final pulumi.Output<TableMagneticStoreWriteProperties>
+  magneticStoreWriteProperties;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Retention duration for the memory store and magnetic store. See `retentionProperties` Block below for more details. If not provided, `magneticStoreRetentionPeriodInDays` defaults to 73000 and `memoryStoreRetentionPeriodInHours` defaults to 6.
   late final pulumi.Output<TableRetentionProperties> retentionProperties;
+
   /// Schema of the table. See `schema` Block below for more details.
   late final pulumi.Output<TableSchema> schema;
+
   /// Name of the Timestream table.
   late final pulumi.Output<String> tableName;
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -478,25 +488,48 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_timestreamwrite_table_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:timestreamwrite/table:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:timestreamwrite/table:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     databaseName = registerOutput<String>('databaseName');
-    magneticStoreWriteProperties = registerOutput<TableMagneticStoreWriteProperties>('magneticStoreWriteProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableMagneticStoreWriteProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    magneticStoreWriteProperties =
+        registerOutput<TableMagneticStoreWriteProperties>(
+          'magneticStoreWriteProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TableMagneticStoreWriteProperties.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    retentionProperties = registerOutput<TableRetentionProperties>('retentionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableRetentionProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schema = registerOutput<TableSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionProperties = registerOutput<TableRetentionProperties>(
+      'retentionProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableRetentionProperties.fromMap),
+    );
+    schema = registerOutput<TableSchema>(
+      'schema',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableSchema.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Table] resource's state with the given [name] and [id].
@@ -518,20 +551,46 @@ class Table extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:timestreamwrite/table:Table',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:timestreamwrite/table:Table',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     databaseName = registerOutput<String>('databaseName');
-    magneticStoreWriteProperties = registerOutput<TableMagneticStoreWriteProperties>('magneticStoreWriteProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableMagneticStoreWriteProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    magneticStoreWriteProperties =
+        registerOutput<TableMagneticStoreWriteProperties>(
+          'magneticStoreWriteProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TableMagneticStoreWriteProperties.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    retentionProperties = registerOutput<TableRetentionProperties>('retentionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableRetentionProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schema = registerOutput<TableSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionProperties = registerOutput<TableRetentionProperties>(
+      'retentionProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableRetentionProperties.fromMap),
+    );
+    schema = registerOutput<TableSchema>(
+      'schema',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableSchema.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Table] resource.
@@ -545,12 +604,38 @@ class Table extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     databaseName = registerOutput<String>('databaseName');
-    magneticStoreWriteProperties = registerOutput<TableMagneticStoreWriteProperties>('magneticStoreWriteProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableMagneticStoreWriteProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    magneticStoreWriteProperties =
+        registerOutput<TableMagneticStoreWriteProperties>(
+          'magneticStoreWriteProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TableMagneticStoreWriteProperties.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    retentionProperties = registerOutput<TableRetentionProperties>('retentionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableRetentionProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schema = registerOutput<TableSchema>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionProperties = registerOutput<TableRetentionProperties>(
+      'retentionProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableRetentionProperties.fromMap),
+    );
+    schema = registerOutput<TableSchema>(
+      'schema',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableSchema.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

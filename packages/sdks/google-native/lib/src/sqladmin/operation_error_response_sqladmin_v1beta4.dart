@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Database instance operation error.
-class OperationErrorResponseSqladminV1beta4 {
+class const OperationErrorResponseSqladminV1beta4({
   /// Identifies the specific error that occurred.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// This is always `sql#operationError`.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Additional information about the error encountered.
-  final pulumi.Input<String> message;
-
-  /// Creates a new [OperationErrorResponseSqladminV1beta4].
-  /// [code] Identifies the specific error that occurred.
-  /// [kind] This is always `sql#operationError`.
-  /// [message] Additional information about the error encountered.
-  const OperationErrorResponseSqladminV1beta4({
-    required this.code,
-    required this.kind,
-    required this.message,
-  });
-
+  required final pulumi.Input<String> message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': code,
-      'kind': kind,
-      'message': message,
-    };
+    return <String, dynamic>{'code': code, 'kind': kind, 'message': message};
   }
 
-  factory OperationErrorResponseSqladminV1beta4.fromMap(Map<String, dynamic> map) {
-    return OperationErrorResponseSqladminV1beta4(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
     );
   }
 }

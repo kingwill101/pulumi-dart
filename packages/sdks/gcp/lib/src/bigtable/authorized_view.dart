@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorized_view_args.dart';
 import 'authorized_view_state.dart';
 import 'authorized_view_subset_view.dart';
@@ -544,18 +545,24 @@ class AuthorizedView extends pulumi.CustomResource {
   ///
   /// -----
   late final pulumi.Output<String> deletionPolicy;
+
   /// A field to make the table protected against data loss i.e. when set to PROTECTED, deleting the table, the column families in the table, and the instance containing the table would be prohibited.
   /// If not provided, currently deletion protection will be set to UNPROTECTED as it is the API default value. Note this field configs the deletion protection provided by the API in the backend, and should not be confused with Terraform-side deletion protection.
   late final pulumi.Output<String> deletionProtection;
+
   /// The name of the Bigtable instance in which the authorized view belongs.
   late final pulumi.Output<String> instanceName;
+
   /// The name of the authorized view. Must be 1-50 characters and must only contain hyphens, underscores, periods, letters and numbers.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// An AuthorizedView permitting access to an explicit subset of a Table. Structure is documented below.
   late final pulumi.Output<AuthorizedViewSubsetView?> subsetView;
+
   /// The name of the Bigtable table in which the authorized view belongs.
   late final pulumi.Output<String> tableName;
 
@@ -568,17 +575,21 @@ class AuthorizedView extends pulumi.CustomResource {
     AuthorizedViewArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/authorizedView:AuthorizedView',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigtable/authorizedView:AuthorizedView',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<String>('deletionProtection');
     instanceName = registerOutput<String>('instanceName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    subsetView = registerOutput<AuthorizedViewSubsetView?>('subsetView', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorizedViewSubsetView.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subsetView = registerOutput<AuthorizedViewSubsetView?>(
+      'subsetView',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorizedViewSubsetView.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
   }
 
@@ -601,17 +612,21 @@ class AuthorizedView extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/authorizedView:AuthorizedView',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigtable/authorizedView:AuthorizedView',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<String>('deletionProtection');
     instanceName = registerOutput<String>('instanceName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    subsetView = registerOutput<AuthorizedViewSubsetView?>('subsetView', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorizedViewSubsetView.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subsetView = registerOutput<AuthorizedViewSubsetView?>(
+      'subsetView',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorizedViewSubsetView.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
   }
 
@@ -627,9 +642,13 @@ class AuthorizedView extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<String>('deletionProtection');
     instanceName = registerOutput<String>('instanceName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    subsetView = registerOutput<AuthorizedViewSubsetView?>('subsetView', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AuthorizedViewSubsetView.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    subsetView = registerOutput<AuthorizedViewSubsetView?>(
+      'subsetView',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AuthorizedViewSubsetView.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
   }
 }

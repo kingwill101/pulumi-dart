@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hybrid_runbook_worker_args.dart';
 import 'system_data_response.dart';
 
@@ -169,26 +170,37 @@ import 'system_data_response.dart';
 class HybridRunbookWorker extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets the assigned machine IP address.
   late final pulumi.Output<String?> ip;
+
   /// Last Heartbeat from the Worker
   late final pulumi.Output<String?> lastSeenDateTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets or sets the registration time of the worker machine.
   late final pulumi.Output<String?> registeredDateTime;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Azure Resource Manager Id for a virtual machine.
   late final pulumi.Output<String?> vmResourceId;
+
   /// Name of the HybridWorker.
   late final pulumi.Output<String?> workerName;
+
   /// Type of the HybridWorker.
   late final pulumi.Output<String?> workerType;
 
@@ -201,19 +213,29 @@ class HybridRunbookWorker extends pulumi.CustomResource {
     HybridRunbookWorkerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:automation:HybridRunbookWorker',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:automation:HybridRunbookWorker',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     ip = registerOutput<String?>('ip');
     lastSeenDateTime = registerOutput<String?>('lastSeenDateTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     registeredDateTime = registerOutput<String?>('registeredDateTime');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vmResourceId = registerOutput<String?>('vmResourceId');
     workerName = registerOutput<String?>('workerName');
@@ -233,10 +255,20 @@ class HybridRunbookWorker extends pulumi.CustomResource {
     ip = registerOutput<String?>('ip');
     lastSeenDateTime = registerOutput<String?>('lastSeenDateTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     registeredDateTime = registerOutput<String?>('registeredDateTime');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     vmResourceId = registerOutput<String?>('vmResourceId');
     workerName = registerOutput<String?>('workerName');

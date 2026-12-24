@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetUserGroupPolicyResourceGroupScopeObject {
+class const GetUserGroupPolicyResourceGroupScopeObject({
   /// This is a combination of pre-defined resource name and identifier (like Zone ID etc.)
-  final pulumi.Input<String> key;
-
-  /// Creates a new [GetUserGroupPolicyResourceGroupScopeObject].
-  /// [key] This is a combination of pre-defined resource name and identifier (like Zone ID etc.)
-  const GetUserGroupPolicyResourceGroupScopeObject({
-    required this.key,
-  });
-
+  required final pulumi.Input<String> key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-    };
+    return <String, dynamic>{'key': key};
   }
 
-  factory GetUserGroupPolicyResourceGroupScopeObject.fromMap(Map<String, dynamic> map) {
-    return GetUserGroupPolicyResourceGroupScopeObject(
-      key: pulumi.Input.fromValue(map['key'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(key: pulumi.decodeInput(map['key'], pulumi.decodeString));
   }
 }

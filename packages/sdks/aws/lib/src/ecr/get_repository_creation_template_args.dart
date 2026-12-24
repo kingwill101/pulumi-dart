@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRepositoryCreationTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_ecr_get_repository_creation_template_get_repository_creation_template_args_doc}
-class GetRepositoryCreationTemplateArgs {
+class const GetRepositoryCreationTemplateArgs({
   /// The repository name prefix that the template matches against.
-  final pulumi.Input<String> prefix;
+  required final pulumi.Input<String> prefix,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assign to any created repositories.
-  final pulumi.Input<Map<String, String>?>? resourceTags;
-
-  /// Creates a new [GetRepositoryCreationTemplateArgs].
-  /// [prefix] The repository name prefix that the template matches against.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceTags] A map of tags to assign to any created repositories.
-  const GetRepositoryCreationTemplateArgs({
-    required this.prefix,
-    this.region,
-    this.resourceTags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? resourceTags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'prefix': prefix,
@@ -32,11 +24,14 @@ class GetRepositoryCreationTemplateArgs {
     };
   }
 
-  factory GetRepositoryCreationTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryCreationTemplateArgs(
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceTags: (() { final guardedValue = map['resourceTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceTags: pulumi.decodeOptionalInput(
+        map['resourceTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

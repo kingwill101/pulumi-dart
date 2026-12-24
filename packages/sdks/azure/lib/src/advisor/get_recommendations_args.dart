@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRecommendations.
 /// {@endtemplate}
 /// {@macro pulumi_advisor_get_recommendations_get_recommendations_args_doc}
-class GetRecommendationsArgs {
+class const GetRecommendationsArgs({
   /// Specifies a list of categories in which the Advisor Recommendations will be listed. Possible values are `HighAvailability`, `Security`, `Performance`, `Cost` and `OperationalExcellence`.
-  final pulumi.Input<List<String>?>? filterByCategories;
+  final pulumi.Input<List<String>?>? filterByCategories,
+
   /// Specifies a list of recommendation types about which the Advisor Recommendations will be listed.
-  final pulumi.Input<List<String>?>? filterByRecommendationTypeGuids;
+  final pulumi.Input<List<String>?>? filterByRecommendationTypeGuids,
+
   /// Specifies a list of resource groups about which the Advisor Recommendations will be listed.
-  final pulumi.Input<List<String>?>? filterByResourceGroups;
+  final pulumi.Input<List<String>?>? filterByResourceGroups,
+
   /// Specifies a list of resource about which the Advisor Recommendations will be listed.
-  final pulumi.Input<List<String>?>? filterByResourceIds;
-
-  /// Creates a new [GetRecommendationsArgs].
-  /// [filterByCategories] Specifies a list of categories in which the Advisor Recommendations will be listed. Possible values are `HighAvailability`, `Security`, `Performance`, `Cost` and `OperationalExcellence`.
-  /// [filterByRecommendationTypeGuids] Specifies a list of recommendation types about which the Advisor Recommendations will be listed.
-  /// [filterByResourceGroups] Specifies a list of resource groups about which the Advisor Recommendations will be listed.
-  /// [filterByResourceIds] Specifies a list of resource about which the Advisor Recommendations will be listed.
-  const GetRecommendationsArgs({
-    this.filterByCategories,
-    this.filterByRecommendationTypeGuids,
-    this.filterByResourceGroups,
-    this.filterByResourceIds,
-  });
-
+  final pulumi.Input<List<String>?>? filterByResourceIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filterByCategories': ?filterByCategories,
@@ -37,12 +28,24 @@ class GetRecommendationsArgs {
     };
   }
 
-  factory GetRecommendationsArgs.fromMap(Map<String, dynamic> map) {
-    return GetRecommendationsArgs(
-      filterByCategories: (() { final guardedValue = map['filterByCategories']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      filterByRecommendationTypeGuids: (() { final guardedValue = map['filterByRecommendationTypeGuids']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      filterByResourceGroups: (() { final guardedValue = map['filterByResourceGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      filterByResourceIds: (() { final guardedValue = map['filterByResourceIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterByCategories: pulumi.decodeOptionalInput(
+        map['filterByCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filterByRecommendationTypeGuids: pulumi.decodeOptionalInput(
+        map['filterByRecommendationTypeGuids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filterByResourceGroups: pulumi.decodeOptionalInput(
+        map['filterByResourceGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filterByResourceIds: pulumi.decodeOptionalInput(
+        map['filterByResourceIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

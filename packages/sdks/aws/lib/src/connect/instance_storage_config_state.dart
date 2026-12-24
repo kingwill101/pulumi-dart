@@ -1,52 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_storage_config_storage_config.dart';
 
 /// Input properties used for looking up and filtering InstanceStorageConfig resources.
-class InstanceStorageConfigState {
+class const InstanceStorageConfigState({
   /// The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.
-  final pulumi.Input<String?>? associationId;
+  final pulumi.Input<String?>? associationId,
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A valid resource type. Valid Values: `AGENT_EVENTS` | `ATTACHMENTS` | `CALL_RECORDINGS` | `CHAT_TRANSCRIPTS` | `CONTACT_EVALUATIONS` | `CONTACT_TRACE_RECORDS` | `EMAIL_MESSAGES` | `MEDIA_STREAMS` | `REAL_TIME_CONTACT_ANALYSIS_CHAT_SEGMENTS` | `REAL_TIME_CONTACT_ANALYSIS_SEGMENTS` | `REAL_TIME_CONTACT_ANALYSIS_VOICE_SEGMENTS` | `SCHEDULED_REPORTS` | `SCREEN_RECORDINGS`.
-  final pulumi.Input<String?>? resourceType;
+  final pulumi.Input<String?>? resourceType,
+
   /// Specifies the storage configuration options for the Connect Instance. Documented below.
-  final pulumi.Input<InstanceStorageConfigStorageConfig?>? storageConfig;
-
-  /// Creates a new [InstanceStorageConfigState].
-  /// [associationId] The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.
-  /// [instanceId] Specifies the identifier of the hosting Amazon Connect Instance.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceType] A valid resource type. Valid Values: `AGENT_EVENTS` | `ATTACHMENTS` | `CALL_RECORDINGS` | `CHAT_TRANSCRIPTS` | `CONTACT_EVALUATIONS` | `CONTACT_TRACE_RECORDS` | `EMAIL_MESSAGES` | `MEDIA_STREAMS` | `REAL_TIME_CONTACT_ANALYSIS_CHAT_SEGMENTS` | `REAL_TIME_CONTACT_ANALYSIS_SEGMENTS` | `REAL_TIME_CONTACT_ANALYSIS_VOICE_SEGMENTS` | `SCHEDULED_REPORTS` | `SCREEN_RECORDINGS`.
-  /// [storageConfig] Specifies the storage configuration options for the Connect Instance. Documented below.
-  const InstanceStorageConfigState({
-    this.associationId,
-    this.instanceId,
-    this.region,
-    this.resourceType,
-    this.storageConfig,
-  });
-
+  final pulumi.Input<InstanceStorageConfigStorageConfig?>? storageConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associationId': ?associationId,
       'instanceId': ?instanceId,
       'region': ?region,
       'resourceType': ?resourceType,
-      'storageConfig': ?pulumi.Input.mapOptionalInputValue<InstanceStorageConfigStorageConfig, Map<String, dynamic>>(storageConfig, (value) => value.toMap()),
+      'storageConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            InstanceStorageConfigStorageConfig,
+            Map<String, dynamic>
+          >(storageConfig, (value) => value.toMap()),
     };
   }
 
-  factory InstanceStorageConfigState.fromMap(Map<String, dynamic> map) {
-    return InstanceStorageConfigState(
-      associationId: (() { final guardedValue = map['associationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceType: (() { final guardedValue = map['resourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageConfig: (() { final guardedValue = map['storageConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InstanceStorageConfigStorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associationId: pulumi.decodeOptionalInput(
+        map['associationId'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceType: pulumi.decodeOptionalInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      storageConfig: pulumi.decodeOptionalObjectInput(
+        map['storageConfig'],
+        InstanceStorageConfigStorageConfig.fromMap,
+      ),
     );
   }
 }

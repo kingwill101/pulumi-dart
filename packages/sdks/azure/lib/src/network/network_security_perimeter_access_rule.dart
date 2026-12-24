@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_security_perimeter_access_rule_args.dart';
 import 'network_security_perimeter_access_rule_state.dart';
 
@@ -282,16 +283,22 @@ import 'network_security_perimeter_access_rule_state.dart';
 class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
   /// Specifies a list of CIDRs. Can only be specified when direction is set to `Inbound`. Conflicts with `fqdns`, `serviceTags`, `subscriptionIds`.
   late final pulumi.Output<List<String>?> addressPrefixes;
+
   /// The direction of the rule. Possible values are `Inbound` and `Outbound`. Changing this forces a new Network Security Perimeter Access Rule to be created.
   late final pulumi.Output<String> direction;
+
   /// Specifies a list of fully qualified domain names. Can only be specified when direction is set to `Outbound`. Conflicts with `addressPrefixes`, `serviceTags`, and `subscriptionIds`.
   late final pulumi.Output<List<String>?> fqdns;
+
   /// The name which should be used for this Network Security Perimeter Access Rule. Changing this forces a new Network Security Perimeter Access Rule to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Network Security Perimeter Profile within which this Access Rule is created. Changing this forces a new Network Security Perimeter Access Rule to be created.
   late final pulumi.Output<String> networkSecurityPerimeterProfileId;
+
   /// Specifies a list of service tags. Can only be specified when direction is set to `Inbound`. Conflicts with `addressPrefixes`, `fqdns`, and `subscriptionIds`.
   late final pulumi.Output<List<String>?> serviceTags;
+
   /// Specifies a list of subscription IDs this rule applies to. Can only be specified when direction is set to `Inbound`. Conflicts with `addressPrefixes`, `fqdns`, and `serviceTags`.
   late final pulumi.Output<List<String>?> subscriptionIds;
 
@@ -304,18 +311,44 @@ class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
     NetworkSecurityPerimeterAccessRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkSecurityPerimeterAccessRule:NetworkSecurityPerimeterAccessRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkSecurityPerimeterAccessRule:NetworkSecurityPerimeterAccessRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     direction = registerOutput<String>('direction');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkSecurityPerimeterProfileId = registerOutput<String>('networkSecurityPerimeterProfileId');
-    serviceTags = registerOutput<List<String>?>('serviceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subscriptionIds = registerOutput<List<String>?>('subscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkSecurityPerimeterProfileId = registerOutput<String>(
+      'networkSecurityPerimeterProfileId',
+    );
+    serviceTags = registerOutput<List<String>?>(
+      'serviceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subscriptionIds = registerOutput<List<String>?>(
+      'subscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkSecurityPerimeterAccessRule] resource's state with the given [name] and [id].
@@ -337,18 +370,44 @@ class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkSecurityPerimeterAccessRule:NetworkSecurityPerimeterAccessRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkSecurityPerimeterAccessRule:NetworkSecurityPerimeterAccessRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     direction = registerOutput<String>('direction');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkSecurityPerimeterProfileId = registerOutput<String>('networkSecurityPerimeterProfileId');
-    serviceTags = registerOutput<List<String>?>('serviceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subscriptionIds = registerOutput<List<String>?>('subscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkSecurityPerimeterProfileId = registerOutput<String>(
+      'networkSecurityPerimeterProfileId',
+    );
+    serviceTags = registerOutput<List<String>?>(
+      'serviceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subscriptionIds = registerOutput<List<String>?>(
+      'subscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkSecurityPerimeterAccessRule] resource.
@@ -360,12 +419,38 @@ class NetworkSecurityPerimeterAccessRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addressPrefixes = registerOutput<List<String>?>('addressPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    addressPrefixes = registerOutput<List<String>?>(
+      'addressPrefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     direction = registerOutput<String>('direction');
-    fqdns = registerOutput<List<String>?>('fqdns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    networkSecurityPerimeterProfileId = registerOutput<String>('networkSecurityPerimeterProfileId');
-    serviceTags = registerOutput<List<String>?>('serviceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    subscriptionIds = registerOutput<List<String>?>('subscriptionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    fqdns = registerOutput<List<String>?>(
+      'fqdns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkSecurityPerimeterProfileId = registerOutput<String>(
+      'networkSecurityPerimeterProfileId',
+    );
+    serviceTags = registerOutput<List<String>?>(
+      'serviceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    subscriptionIds = registerOutput<List<String>?>(
+      'subscriptionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

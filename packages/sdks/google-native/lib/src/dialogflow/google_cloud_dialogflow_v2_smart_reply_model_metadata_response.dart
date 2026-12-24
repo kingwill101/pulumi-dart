@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for smart reply models.
-class GoogleCloudDialogflowV2SmartReplyModelMetadataResponse {
+class const GoogleCloudDialogflowV2SmartReplyModelMetadataResponse({
   /// Optional. Type of the smart reply model. If not provided, model_type is used.
-  final pulumi.Input<String> trainingModelType;
-
-  /// Creates a new [GoogleCloudDialogflowV2SmartReplyModelMetadataResponse].
-  /// [trainingModelType] Optional. Type of the smart reply model. If not provided, model_type is used.
-  const GoogleCloudDialogflowV2SmartReplyModelMetadataResponse({
-    required this.trainingModelType,
-  });
-
+  required final pulumi.Input<String> trainingModelType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'trainingModelType': trainingModelType,
-    };
+    return <String, dynamic>{'trainingModelType': trainingModelType};
   }
 
-  factory GoogleCloudDialogflowV2SmartReplyModelMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2SmartReplyModelMetadataResponse(
-      trainingModelType: pulumi.Input.fromValue(map['trainingModelType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trainingModelType: pulumi.decodeInput(
+        map['trainingModelType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

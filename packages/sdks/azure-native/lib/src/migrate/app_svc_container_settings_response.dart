@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// App service container settings.
-class AppSvcContainerSettingsResponse {
+class const AppSvcContainerSettingsResponse({
   /// Gets or sets the isolation required.
-  final pulumi.Input<bool> isolationRequired;
-
-  /// Creates a new [AppSvcContainerSettingsResponse].
-  /// [isolationRequired] Gets or sets the isolation required.
-  const AppSvcContainerSettingsResponse({
-    required this.isolationRequired,
-  });
-
+  required final pulumi.Input<bool> isolationRequired,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isolationRequired': isolationRequired,
-    };
+    return <String, dynamic>{'isolationRequired': isolationRequired};
   }
 
-  factory AppSvcContainerSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return AppSvcContainerSettingsResponse(
-      isolationRequired: pulumi.Input.fromValue(map['isolationRequired'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isolationRequired: pulumi.decodeInput(
+        map['isolationRequired'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

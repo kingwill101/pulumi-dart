@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOriginRequestPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_get_origin_request_policy_get_origin_request_policy_args_doc}
-class GetOriginRequestPolicyArgs {
+class const GetOriginRequestPolicyArgs({
   /// Identifier for the origin request policy.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Unique name to identify the origin request policy.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetOriginRequestPolicyArgs].
-  /// [id] Identifier for the origin request policy.
-  /// [name] Unique name to identify the origin request policy.
-  const GetOriginRequestPolicyArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetOriginRequestPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetOriginRequestPolicyArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

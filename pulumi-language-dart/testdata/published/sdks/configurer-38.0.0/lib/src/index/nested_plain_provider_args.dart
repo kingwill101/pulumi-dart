@@ -7,24 +7,18 @@ import 'configurer.dart';
 /// Arguments for nestedPlainProvider.
 /// {@endtemplate}
 /// {@macro pulumi_index_nested_plain_provider_args_doc}
-class NestedPlainProviderArgs {
-  final pulumi.Input<Configurer> self;
-
-  /// Creates a new [NestedPlainProviderArgs].
-  /// [self] Required.
-  const NestedPlainProviderArgs({
-    required this.self,
-  });
-
+class const NestedPlainProviderArgs({
+  required final pulumi.Input<Configurer> self,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '__self__': self,
     };
   }
 
-  factory NestedPlainProviderArgs.fromMap(Map<String, dynamic> map) {
-    return NestedPlainProviderArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as Configurer),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(map['__self__'], (value) => value as Configurer),
     );
   }
 }

@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainsDomain {
+class const GetDomainsDomain({
   /// (Required) The name of the domain.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The TTL of the domain.
-  final pulumi.Input<int> ttl;
+  required final pulumi.Input<int> ttl,
+
   /// The uniform resource name of the domain
-  final pulumi.Input<String> urn;
-
-  /// Creates a new [GetDomainsDomain].
-  /// [name] (Required) The name of the domain.
-  /// [ttl] The TTL of the domain.
-  /// [urn] The uniform resource name of the domain
-  const GetDomainsDomain({
-    required this.name,
-    required this.ttl,
-    required this.urn,
-  });
-
+  required final pulumi.Input<String> urn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'ttl': ttl,
-      'urn': urn,
-    };
+    return <String, dynamic>{'name': name, 'ttl': ttl, 'urn': urn};
   }
 
-  factory GetDomainsDomain.fromMap(Map<String, dynamic> map) {
-    return GetDomainsDomain(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      ttl: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ttl'])),
-      urn: pulumi.Input.fromValue(map['urn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      ttl: pulumi.decodeInput(map['ttl'], pulumi.decodeInt),
+      urn: pulumi.decodeInput(map['urn'], pulumi.decodeString),
     );
   }
 }

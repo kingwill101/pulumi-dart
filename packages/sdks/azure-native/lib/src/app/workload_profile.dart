@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class WorkloadProfile {
   /// Whether to use a FIPS-enabled OS. Supported only for dedicated workload profiles.
   final pulumi.Input<bool?>? enableFips;
+
   /// The maximum capacity.
   final pulumi.Input<int?>? maximumCount;
+
   /// The minimum capacity.
   final pulumi.Input<int?>? minimumCount;
+
   /// Workload profile type for the workloads to run on.
   final pulumi.Input<String> name;
+
   /// Workload profile type for the workloads to run on.
   final pulumi.Input<String> workloadProfileType;
 
@@ -21,7 +25,7 @@ class WorkloadProfile {
   /// [minimumCount] The minimum capacity.
   /// [name] Workload profile type for the workloads to run on.
   /// [workloadProfileType] Workload profile type for the workloads to run on.
-  WorkloadProfile({
+  new({
     pulumi.Input<bool?>? enableFips,
     this.maximumCount,
     this.minimumCount,
@@ -39,13 +43,25 @@ class WorkloadProfile {
     };
   }
 
-  factory WorkloadProfile.fromMap(Map<String, dynamic> map) {
-    return WorkloadProfile(
-      enableFips: (() { final guardedValue = map['enableFips']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      maximumCount: (() { final guardedValue = map['maximumCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minimumCount: (() { final guardedValue = map['minimumCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      workloadProfileType: pulumi.Input.fromValue(map['workloadProfileType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableFips: pulumi.decodeOptionalInput(
+        map['enableFips'],
+        pulumi.decodeBool,
+      ),
+      maximumCount: pulumi.decodeOptionalInput(
+        map['maximumCount'],
+        pulumi.decodeInt,
+      ),
+      minimumCount: pulumi.decodeOptionalInput(
+        map['minimumCount'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      workloadProfileType: pulumi.decodeInput(
+        map['workloadProfileType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

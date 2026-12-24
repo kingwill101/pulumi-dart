@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering PhoneNumberContactFlowAssociation resources.
-class PhoneNumberContactFlowAssociationState {
+class const PhoneNumberContactFlowAssociationState({
   /// Contact flow ID.
-  final pulumi.Input<String?>? contactFlowId;
+  final pulumi.Input<String?>? contactFlowId,
+
   /// Amazon Connect instance ID.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Phone number ID.
-  final pulumi.Input<String?>? phoneNumberId;
+  final pulumi.Input<String?>? phoneNumberId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [PhoneNumberContactFlowAssociationState].
-  /// [contactFlowId] Contact flow ID.
-  /// [instanceId] Amazon Connect instance ID.
-  /// [phoneNumberId] Phone number ID.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const PhoneNumberContactFlowAssociationState({
-    this.contactFlowId,
-    this.instanceId,
-    this.phoneNumberId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactFlowId': ?contactFlowId,
@@ -34,12 +25,21 @@ class PhoneNumberContactFlowAssociationState {
     };
   }
 
-  factory PhoneNumberContactFlowAssociationState.fromMap(Map<String, dynamic> map) {
-    return PhoneNumberContactFlowAssociationState(
-      contactFlowId: (() { final guardedValue = map['contactFlowId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumberId: (() { final guardedValue = map['phoneNumberId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactFlowId: pulumi.decodeOptionalInput(
+        map['contactFlowId'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      phoneNumberId: pulumi.decodeOptionalInput(
+        map['phoneNumberId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

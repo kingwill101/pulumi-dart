@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AlertsState implements pulumi.PulumiEnum<String> {
+enum AlertsState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const AlertsState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AlertsState fromValue(String value) {
-    for (final item in AlertsState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AlertsState value: $value');
-  }
+  static AlertsState fromValue(String value) => switch (value) {
+    "Enabled" => .valueEnabled,
+    "Disabled" => .valueDisabled,
+    _ => throw ArgumentError('Unknown AlertsState value: $value'),
+  };
 }

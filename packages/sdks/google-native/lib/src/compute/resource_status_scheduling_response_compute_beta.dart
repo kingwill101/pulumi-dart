@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceStatusSchedulingResponseComputeBeta {
+class const ResourceStatusSchedulingResponseComputeBeta({
   /// Time in future when the instance will be terminated in RFC3339 text format.
-  final pulumi.Input<String> terminationTimestamp;
-
-  /// Creates a new [ResourceStatusSchedulingResponseComputeBeta].
-  /// [terminationTimestamp] Time in future when the instance will be terminated in RFC3339 text format.
-  const ResourceStatusSchedulingResponseComputeBeta({
-    required this.terminationTimestamp,
-  });
-
+  required final pulumi.Input<String> terminationTimestamp,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'terminationTimestamp': terminationTimestamp,
-    };
+    return <String, dynamic>{'terminationTimestamp': terminationTimestamp};
   }
 
-  factory ResourceStatusSchedulingResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return ResourceStatusSchedulingResponseComputeBeta(
-      terminationTimestamp: pulumi.Input.fromValue(map['terminationTimestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      terminationTimestamp: pulumi.decodeInput(
+        map['terminationTimestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

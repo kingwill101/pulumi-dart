@@ -2,38 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserName {
+class const UserName({
   /// The family name of the user.
-  final pulumi.Input<String> familyName;
+  required final pulumi.Input<String> familyName,
+
   /// The name that is typically displayed when the name is shown for display.
-  final pulumi.Input<String?>? formatted;
+  final pulumi.Input<String?>? formatted,
+
   /// The given name of the user.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> givenName;
+  required final pulumi.Input<String> givenName,
+
   /// The honorific prefix of the user.
-  final pulumi.Input<String?>? honorificPrefix;
+  final pulumi.Input<String?>? honorificPrefix,
+
   /// The honorific suffix of the user.
-  final pulumi.Input<String?>? honorificSuffix;
+  final pulumi.Input<String?>? honorificSuffix,
+
   /// The middle name of the user.
-  final pulumi.Input<String?>? middleName;
-
-  /// Creates a new [UserName].
-  /// [familyName] The family name of the user.
-  /// [formatted] The name that is typically displayed when the name is shown for display.
-  /// [givenName] The given name of the user.
-  /// [honorificPrefix] The honorific prefix of the user.
-  /// [honorificSuffix] The honorific suffix of the user.
-  /// [middleName] The middle name of the user.
-  const UserName({
-    required this.familyName,
-    this.formatted,
-    required this.givenName,
-    this.honorificPrefix,
-    this.honorificSuffix,
-    this.middleName,
-  });
-
+  final pulumi.Input<String?>? middleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'familyName': familyName,
@@ -45,14 +34,26 @@ class UserName {
     };
   }
 
-  factory UserName.fromMap(Map<String, dynamic> map) {
-    return UserName(
-      familyName: pulumi.Input.fromValue(map['familyName'] as String),
-      formatted: (() { final guardedValue = map['formatted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      givenName: pulumi.Input.fromValue(map['givenName'] as String),
-      honorificPrefix: (() { final guardedValue = map['honorificPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      honorificSuffix: (() { final guardedValue = map['honorificSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      middleName: (() { final guardedValue = map['middleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      familyName: pulumi.decodeInput(map['familyName'], pulumi.decodeString),
+      formatted: pulumi.decodeOptionalInput(
+        map['formatted'],
+        pulumi.decodeString,
+      ),
+      givenName: pulumi.decodeInput(map['givenName'], pulumi.decodeString),
+      honorificPrefix: pulumi.decodeOptionalInput(
+        map['honorificPrefix'],
+        pulumi.decodeString,
+      ),
+      honorificSuffix: pulumi.decodeOptionalInput(
+        map['honorificSuffix'],
+        pulumi.decodeString,
+      ),
+      middleName: pulumi.decodeOptionalInput(
+        map['middleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

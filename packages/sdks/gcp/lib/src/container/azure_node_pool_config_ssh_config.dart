@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AzureNodePoolConfigSshConfig {
+class const AzureNodePoolConfigSshConfig({
   /// The SSH public key data for VMs managed by Anthos. This accepts the authorizedKeys file format used in OpenSSH according to the sshd(8) manual page.
-  final pulumi.Input<String> authorizedKey;
-
-  /// Creates a new [AzureNodePoolConfigSshConfig].
-  /// [authorizedKey] The SSH public key data for VMs managed by Anthos. This accepts the authorizedKeys file format used in OpenSSH according to the sshd(8) manual page.
-  const AzureNodePoolConfigSshConfig({
-    required this.authorizedKey,
-  });
-
+  required final pulumi.Input<String> authorizedKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authorizedKey': authorizedKey,
-    };
+    return <String, dynamic>{'authorizedKey': authorizedKey};
   }
 
-  factory AzureNodePoolConfigSshConfig.fromMap(Map<String, dynamic> map) {
-    return AzureNodePoolConfigSshConfig(
-      authorizedKey: pulumi.Input.fromValue(map['authorizedKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizedKey: pulumi.decodeInput(
+        map['authorizedKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

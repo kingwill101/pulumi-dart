@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcEndpointServicePrivateDnsNameConfiguration {
+class const VpcEndpointServicePrivateDnsNameConfiguration({
   /// Name of the record subdomain the service provider needs to create.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// State of the VPC endpoint service.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Endpoint service verification type, for example `TXT`.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Value the service provider adds to the private DNS name domain record before verification.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [VpcEndpointServicePrivateDnsNameConfiguration].
-  /// [name] Name of the record subdomain the service provider needs to create.
-  /// [state] State of the VPC endpoint service.
-  /// [type] Endpoint service verification type, for example `TXT`.
-  /// [value] Value the service provider adds to the private DNS name domain record before verification.
-  const VpcEndpointServicePrivateDnsNameConfiguration({
-    this.name,
-    this.state,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -33,12 +24,12 @@ class VpcEndpointServicePrivateDnsNameConfiguration {
     };
   }
 
-  factory VpcEndpointServicePrivateDnsNameConfiguration.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointServicePrivateDnsNameConfiguration(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

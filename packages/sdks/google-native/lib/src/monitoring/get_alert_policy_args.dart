@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAlertPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_v3_get_alert_policy_args_doc}
-class GetAlertPolicyArgs {
-  final pulumi.Input<String> alertPolicyId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAlertPolicyArgs].
-  /// [alertPolicyId] Required.
-  /// [project] Optional.
-  const GetAlertPolicyArgs({
-    required this.alertPolicyId,
-    this.project,
-  });
-
+class const GetAlertPolicyArgs({
+  required final pulumi.Input<String> alertPolicyId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertPolicyId': alertPolicyId,
@@ -25,10 +17,13 @@ class GetAlertPolicyArgs {
     };
   }
 
-  factory GetAlertPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAlertPolicyArgs(
-      alertPolicyId: pulumi.Input.fromValue(map['alertPolicyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertPolicyId: pulumi.decodeInput(
+        map['alertPolicyId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The recovered Dockerfile directive used to construct this layer.
-enum LayerDirective implements pulumi.PulumiEnum<String> {
+enum LayerDirective(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   directiveUnspecified("DIRECTIVE_UNSPECIFIED"),
   maintainer("MAINTAINER"),
   run("RUN"),
@@ -21,16 +22,25 @@ enum LayerDirective implements pulumi.PulumiEnum<String> {
   healthcheck("HEALTHCHECK"),
   shell("SHELL");
 
-  const LayerDirective(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LayerDirective fromValue(String value) {
-    for (final item in LayerDirective.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LayerDirective value: $value');
-  }
+  static LayerDirective fromValue(String value) => switch (value) {
+    "DIRECTIVE_UNSPECIFIED" => .directiveUnspecified,
+    "MAINTAINER" => .maintainer,
+    "RUN" => .run,
+    "CMD" => .cmd,
+    "LABEL" => .label,
+    "EXPOSE" => .expose,
+    "ENV" => .env,
+    "ADD" => .add,
+    "COPY" => .copy,
+    "ENTRYPOINT" => .entrypoint,
+    "VOLUME" => .volume,
+    "USER" => .user,
+    "WORKDIR" => .workdir,
+    "ARG" => .arg,
+    "ONBUILD" => .onbuild,
+    "STOPSIGNAL" => .stopsignal,
+    "HEALTHCHECK" => .healthcheck,
+    "SHELL" => .shell,
+    _ => throw ArgumentError('Unknown LayerDirective value: $value'),
+  };
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IpamPool prefix allocation reference.
-class IpamPoolPrefixAllocation {
+class const IpamPoolPrefixAllocation({
   /// Resource id of the associated Azure IpamPool resource.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Number of IP addresses to allocate.
-  final pulumi.Input<String?>? numberOfIpAddresses;
-
-  /// Creates a new [IpamPoolPrefixAllocation].
-  /// [id] Resource id of the associated Azure IpamPool resource.
-  /// [numberOfIpAddresses] Number of IP addresses to allocate.
-  const IpamPoolPrefixAllocation({
-    this.id,
-    this.numberOfIpAddresses,
-  });
-
+  final pulumi.Input<String?>? numberOfIpAddresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -24,10 +17,13 @@ class IpamPoolPrefixAllocation {
     };
   }
 
-  factory IpamPoolPrefixAllocation.fromMap(Map<String, dynamic> map) {
-    return IpamPoolPrefixAllocation(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numberOfIpAddresses: (() { final guardedValue = map['numberOfIpAddresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      numberOfIpAddresses: pulumi.decodeOptionalInput(
+        map['numberOfIpAddresses'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

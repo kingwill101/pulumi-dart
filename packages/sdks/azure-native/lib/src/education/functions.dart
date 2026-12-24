@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_lab_args.dart';
 import 'get_lab_result.dart';
 import 'get_student_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetLabResult> getLabOutput(
   GetLabArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:education:getLab',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLabResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:education:getLab',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLabResult.fromMap);
 }
 
 /// Get the details for a specific student in the specified lab by student alias
@@ -55,9 +58,11 @@ pulumi.Output<GetStudentResult> getStudentOutput(
   GetStudentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:education:getStudent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStudentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:education:getStudent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStudentResult.fromMap);
 }

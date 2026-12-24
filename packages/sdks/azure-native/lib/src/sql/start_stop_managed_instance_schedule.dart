@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schedule_item_response.dart';
 import 'start_stop_managed_instance_schedule_args.dart';
 import 'system_data_response.dart';
@@ -491,20 +492,28 @@ import 'system_data_response.dart';
 class StartStopManagedInstanceSchedule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The description of the schedule.
   late final pulumi.Output<String?> description;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Timestamp when the next action will be executed in the corresponding schedule time zone.
   late final pulumi.Output<String> nextExecutionTime;
+
   /// Next action to be executed (Start or Stop)
   late final pulumi.Output<String> nextRunAction;
+
   /// Schedule list.
   late final pulumi.Output<List<ScheduleItemResponse>> scheduleList;
+
   /// System data of the scheduled resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The time zone of the schedule.
   late final pulumi.Output<String?> timeZoneId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -517,18 +526,28 @@ class StartStopManagedInstanceSchedule extends pulumi.CustomResource {
     StartStopManagedInstanceScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:StartStopManagedInstanceSchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:StartStopManagedInstanceSchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     nextExecutionTime = registerOutput<String>('nextExecutionTime');
     nextRunAction = registerOutput<String>('nextRunAction');
-    scheduleList = registerOutput<List<ScheduleItemResponse>>('scheduleList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduleItemResponse>(guardedValue, (value) => ScheduleItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleList = registerOutput<List<ScheduleItemResponse>>(
+      'scheduleList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScheduleItemResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     timeZoneId = registerOutput<String?>('timeZoneId');
     type = registerOutput<String>('type');
   }
@@ -544,11 +563,21 @@ class StartStopManagedInstanceSchedule extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nextExecutionTime = registerOutput<String>('nextExecutionTime');
     nextRunAction = registerOutput<String>('nextRunAction');
-    scheduleList = registerOutput<List<ScheduleItemResponse>>('scheduleList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduleItemResponse>(guardedValue, (value) => ScheduleItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleList = registerOutput<List<ScheduleItemResponse>>(
+      'scheduleList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ScheduleItemResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     timeZoneId = registerOutput<String?>('timeZoneId');
     type = registerOutput<String>('type');
   }

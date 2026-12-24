@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcIpv4CidrBlockAssociation resources.
-class VpcIpv4CidrBlockAssociationState {
+class const VpcIpv4CidrBlockAssociationState({
   /// IPv4 CIDR block for the VPC. CIDR can be explicitly set or it can be derived from IPAM using `ipv4NetmaskLength`.
-  final pulumi.Input<String?>? cidrBlock;
+  final pulumi.Input<String?>? cidrBlock,
+
   /// ID of an IPv4 IPAM pool you want to use for allocating this VPC's CIDR. IPAM is a VPC feature that you can use to automate your IP address management workflows including assigning, tracking, troubleshooting, and auditing IP addresses across AWS Regions and accounts. Using IPAM you can monitor IP address usage throughout your AWS Organization.
-  final pulumi.Input<String?>? ipv4IpamPoolId;
+  final pulumi.Input<String?>? ipv4IpamPoolId,
+
   /// Netmask length of the IPv4 CIDR you want to allocate to this VPC. Requires specifying a `ipv4IpamPoolId`.
-  final pulumi.Input<int?>? ipv4NetmaskLength;
+  final pulumi.Input<int?>? ipv4NetmaskLength,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the VPC to make the association with.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [VpcIpv4CidrBlockAssociationState].
-  /// [cidrBlock] IPv4 CIDR block for the VPC. CIDR can be explicitly set or it can be derived from IPAM using `ipv4NetmaskLength`.
-  /// [ipv4IpamPoolId] ID of an IPv4 IPAM pool you want to use for allocating this VPC's CIDR. IPAM is a VPC feature that you can use to automate your IP address management workflows including assigning, tracking, troubleshooting, and auditing IP addresses across AWS Regions and accounts. Using IPAM you can monitor IP address usage throughout your AWS Organization.
-  /// [ipv4NetmaskLength] Netmask length of the IPv4 CIDR you want to allocate to this VPC. Requires specifying a `ipv4IpamPoolId`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcId] ID of the VPC to make the association with.
-  const VpcIpv4CidrBlockAssociationState({
-    this.cidrBlock,
-    this.ipv4IpamPoolId,
-    this.ipv4NetmaskLength,
-    this.region,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidrBlock': ?cidrBlock,
@@ -39,13 +29,22 @@ class VpcIpv4CidrBlockAssociationState {
     };
   }
 
-  factory VpcIpv4CidrBlockAssociationState.fromMap(Map<String, dynamic> map) {
-    return VpcIpv4CidrBlockAssociationState(
-      cidrBlock: (() { final guardedValue = map['cidrBlock']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv4IpamPoolId: (() { final guardedValue = map['ipv4IpamPoolId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipv4NetmaskLength: (() { final guardedValue = map['ipv4NetmaskLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrBlock: pulumi.decodeOptionalInput(
+        map['cidrBlock'],
+        pulumi.decodeString,
+      ),
+      ipv4IpamPoolId: pulumi.decodeOptionalInput(
+        map['ipv4IpamPoolId'],
+        pulumi.decodeString,
+      ),
+      ipv4NetmaskLength: pulumi.decodeOptionalInput(
+        map['ipv4NetmaskLength'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

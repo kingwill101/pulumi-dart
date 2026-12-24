@@ -2,33 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RunCommandInstanceView {
-  final pulumi.Input<String?>? endTime;
-  final pulumi.Input<String?>? errorMessage;
-  final pulumi.Input<String?>? executionMessage;
-  final pulumi.Input<String?>? executionState;
-  final pulumi.Input<int?>? exitCode;
-  final pulumi.Input<String?>? output;
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [RunCommandInstanceView].
-  /// [endTime] Optional.
-  /// [errorMessage] Optional.
-  /// [executionMessage] Optional.
-  /// [executionState] Optional.
-  /// [exitCode] Optional.
-  /// [output] Optional.
-  /// [startTime] Optional.
-  const RunCommandInstanceView({
-    this.endTime,
-    this.errorMessage,
-    this.executionMessage,
-    this.executionState,
-    this.exitCode,
-    this.output,
-    this.startTime,
-  });
-
+class const RunCommandInstanceView({
+  final pulumi.Input<String?>? endTime,
+  final pulumi.Input<String?>? errorMessage,
+  final pulumi.Input<String?>? executionMessage,
+  final pulumi.Input<String?>? executionState,
+  final pulumi.Input<int?>? exitCode,
+  final pulumi.Input<String?>? output,
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTime': ?endTime,
@@ -41,15 +23,27 @@ class RunCommandInstanceView {
     };
   }
 
-  factory RunCommandInstanceView.fromMap(Map<String, dynamic> map) {
-    return RunCommandInstanceView(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      errorMessage: (() { final guardedValue = map['errorMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      executionMessage: (() { final guardedValue = map['executionMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      executionState: (() { final guardedValue = map['executionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exitCode: (() { final guardedValue = map['exitCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      output: (() { final guardedValue = map['output']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      errorMessage: pulumi.decodeOptionalInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      executionMessage: pulumi.decodeOptionalInput(
+        map['executionMessage'],
+        pulumi.decodeString,
+      ),
+      executionState: pulumi.decodeOptionalInput(
+        map['executionState'],
+        pulumi.decodeString,
+      ),
+      exitCode: pulumi.decodeOptionalInput(map['exitCode'], pulumi.decodeInt),
+      output: pulumi.decodeOptionalInput(map['output'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

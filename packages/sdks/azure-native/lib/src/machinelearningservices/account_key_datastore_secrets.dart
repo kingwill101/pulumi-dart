@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Datastore account key secrets.
-class AccountKeyDatastoreSecrets {
+class const AccountKeyDatastoreSecrets({
   /// Storage account key.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Enum to determine the datastore secrets type.
   /// Expected value is 'AccountKey'.
-  final pulumi.Input<String> secretsType;
-
-  /// Creates a new [AccountKeyDatastoreSecrets].
-  /// [key] Storage account key.
-  /// [secretsType] Enum to determine the datastore secrets type.
-  const AccountKeyDatastoreSecrets({
-    this.key,
-    required this.secretsType,
-  });
-
+  required final pulumi.Input<String> secretsType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'secretsType': secretsType,
-    };
+    return <String, dynamic>{'key': ?key, 'secretsType': secretsType};
   }
 
-  factory AccountKeyDatastoreSecrets.fromMap(Map<String, dynamic> map) {
-    return AccountKeyDatastoreSecrets(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretsType: pulumi.Input.fromValue(map['secretsType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      secretsType: pulumi.decodeInput(map['secretsType'], pulumi.decodeString),
     );
   }
 }

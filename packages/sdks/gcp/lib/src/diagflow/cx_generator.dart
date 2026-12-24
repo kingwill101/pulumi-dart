@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_generator_args.dart';
 import 'cx_generator_llm_model_settings.dart';
 import 'cx_generator_model_parameter.dart';
@@ -324,27 +325,35 @@ class CxGenerator extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The human-readable name of the generator, unique within the agent.
   late final pulumi.Output<String> displayName;
+
   /// The language to create generators for the following fields:
   /// * Generator.prompt_text.text
   /// If not specified, the agent's default language is used.
   late final pulumi.Output<String?> languageCode;
+
   /// The LLM model settings.
   /// Structure is documented below.
   late final pulumi.Output<CxGeneratorLlmModelSettings?> llmModelSettings;
+
   /// Parameters passed to the LLM to configure its behavior.
   /// Structure is documented below.
   late final pulumi.Output<CxGeneratorModelParameter?> modelParameter;
+
   /// The unique identifier of the Generator.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;/generators/&lt;Generator ID&gt;.
   late final pulumi.Output<String> name;
+
   /// The agent to create a Generator for.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;.
   late final pulumi.Output<String?> parent;
+
   /// List of custom placeholders in the prompt text.
   /// Structure is documented below.
   late final pulumi.Output<List<CxGeneratorPlaceholder>?> placeholders;
+
   /// Prompt for the LLM model.
   /// Structure is documented below.
   late final pulumi.Output<CxGeneratorPromptText> promptText;
@@ -358,20 +367,39 @@ class CxGenerator extends pulumi.CustomResource {
     CxGeneratorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxGenerator:CxGenerator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:diagflow/cxGenerator:CxGenerator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     languageCode = registerOutput<String?>('languageCode');
-    llmModelSettings = registerOutput<CxGeneratorLlmModelSettings?>('llmModelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorLlmModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelParameter = registerOutput<CxGeneratorModelParameter?>('modelParameter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorModelParameter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmModelSettings = registerOutput<CxGeneratorLlmModelSettings?>(
+      'llmModelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorLlmModelSettings.fromMap),
+    );
+    modelParameter = registerOutput<CxGeneratorModelParameter?>(
+      'modelParameter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorModelParameter.fromMap),
+    );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
-    placeholders = registerOutput<List<CxGeneratorPlaceholder>?>('placeholders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxGeneratorPlaceholder>(guardedValue, (value) => CxGeneratorPlaceholder.fromMap((value as Map).cast<String, dynamic>())); });
-    promptText = registerOutput<CxGeneratorPromptText>('promptText', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorPromptText.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    placeholders = registerOutput<List<CxGeneratorPlaceholder>?>(
+      'placeholders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxGeneratorPlaceholder.fromMap),
+      ),
+    );
+    promptText = registerOutput<CxGeneratorPromptText>(
+      'promptText',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorPromptText.fromMap),
+    );
   }
 
   /// Gets an existing [CxGenerator] resource's state with the given [name] and [id].
@@ -393,20 +421,39 @@ class CxGenerator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxGenerator:CxGenerator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/cxGenerator:CxGenerator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     languageCode = registerOutput<String?>('languageCode');
-    llmModelSettings = registerOutput<CxGeneratorLlmModelSettings?>('llmModelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorLlmModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelParameter = registerOutput<CxGeneratorModelParameter?>('modelParameter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorModelParameter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmModelSettings = registerOutput<CxGeneratorLlmModelSettings?>(
+      'llmModelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorLlmModelSettings.fromMap),
+    );
+    modelParameter = registerOutput<CxGeneratorModelParameter?>(
+      'modelParameter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorModelParameter.fromMap),
+    );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
-    placeholders = registerOutput<List<CxGeneratorPlaceholder>?>('placeholders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxGeneratorPlaceholder>(guardedValue, (value) => CxGeneratorPlaceholder.fromMap((value as Map).cast<String, dynamic>())); });
-    promptText = registerOutput<CxGeneratorPromptText>('promptText', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorPromptText.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    placeholders = registerOutput<List<CxGeneratorPlaceholder>?>(
+      'placeholders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxGeneratorPlaceholder.fromMap),
+      ),
+    );
+    promptText = registerOutput<CxGeneratorPromptText>(
+      'promptText',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorPromptText.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CxGenerator] resource.
@@ -421,11 +468,30 @@ class CxGenerator extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     languageCode = registerOutput<String?>('languageCode');
-    llmModelSettings = registerOutput<CxGeneratorLlmModelSettings?>('llmModelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorLlmModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    modelParameter = registerOutput<CxGeneratorModelParameter?>('modelParameter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorModelParameter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    llmModelSettings = registerOutput<CxGeneratorLlmModelSettings?>(
+      'llmModelSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorLlmModelSettings.fromMap),
+    );
+    modelParameter = registerOutput<CxGeneratorModelParameter?>(
+      'modelParameter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorModelParameter.fromMap),
+    );
+    name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
-    placeholders = registerOutput<List<CxGeneratorPlaceholder>?>('placeholders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxGeneratorPlaceholder>(guardedValue, (value) => CxGeneratorPlaceholder.fromMap((value as Map).cast<String, dynamic>())); });
-    promptText = registerOutput<CxGeneratorPromptText>('promptText', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGeneratorPromptText.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    placeholders = registerOutput<List<CxGeneratorPlaceholder>?>(
+      'placeholders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxGeneratorPlaceholder.fromMap),
+      ),
+    );
+    promptText = registerOutput<CxGeneratorPromptText>(
+      'promptText',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxGeneratorPromptText.fromMap),
+    );
   }
 }

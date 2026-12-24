@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Google Cloud Storage location for the input content.
-class GcsSourceResponse {
+class const GcsSourceResponse({
   /// Source data URI. For example, `gs://my_bucket/my_object`.
-  final pulumi.Input<String> inputUri;
-
-  /// Creates a new [GcsSourceResponse].
-  /// [inputUri] Source data URI. For example, `gs://my_bucket/my_object`.
-  const GcsSourceResponse({
-    required this.inputUri,
-  });
-
+  required final pulumi.Input<String> inputUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inputUri': inputUri,
-    };
+    return <String, dynamic>{'inputUri': inputUri};
   }
 
-  factory GcsSourceResponse.fromMap(Map<String, dynamic> map) {
-    return GcsSourceResponse(
-      inputUri: pulumi.Input.fromValue(map['inputUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inputUri: pulumi.decodeInput(map['inputUri'], pulumi.decodeString),
     );
   }
 }

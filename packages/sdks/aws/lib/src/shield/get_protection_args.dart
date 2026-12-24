@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProtection.
 /// {@endtemplate}
 /// {@macro pulumi_shield_get_protection_get_protection_args_doc}
-class GetProtectionArgs {
+class const GetProtectionArgs({
   /// Unique identifier for the protection.
-  final pulumi.Input<String?>? protectionId;
+  final pulumi.Input<String?>? protectionId,
+
   /// ARN of the resource being protected.
   ///
   /// &gt; Exactly one of `protectionId` or `resourceArn` is required.
-  final pulumi.Input<String?>? resourceArn;
-
-  /// Creates a new [GetProtectionArgs].
-  /// [protectionId] Unique identifier for the protection.
-  /// [resourceArn] ARN of the resource being protected.
-  const GetProtectionArgs({
-    this.protectionId,
-    this.resourceArn,
-  });
-
+  final pulumi.Input<String?>? resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'protectionId': ?protectionId,
@@ -29,10 +22,16 @@ class GetProtectionArgs {
     };
   }
 
-  factory GetProtectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetProtectionArgs(
-      protectionId: (() { final guardedValue = map['protectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      protectionId: pulumi.decodeOptionalInput(
+        map['protectionId'],
+        pulumi.decodeString,
+      ),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

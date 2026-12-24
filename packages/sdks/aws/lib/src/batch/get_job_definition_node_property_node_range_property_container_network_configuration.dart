@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionNodePropertyNodeRangePropertyContainerNetworkConfiguration {
+class const GetJobDefinitionNodePropertyNodeRangePropertyContainerNetworkConfiguration({
   /// Whether the job has a public IP address.
-  final pulumi.Input<bool> assignPublicIp;
-
-  /// Creates a new [GetJobDefinitionNodePropertyNodeRangePropertyContainerNetworkConfiguration].
-  /// [assignPublicIp] Whether the job has a public IP address.
-  const GetJobDefinitionNodePropertyNodeRangePropertyContainerNetworkConfiguration({
-    required this.assignPublicIp,
-  });
-
+  required final pulumi.Input<bool> assignPublicIp,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'assignPublicIp': assignPublicIp,
-    };
+    return <String, dynamic>{'assignPublicIp': assignPublicIp};
   }
 
-  factory GetJobDefinitionNodePropertyNodeRangePropertyContainerNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionNodePropertyNodeRangePropertyContainerNetworkConfiguration(
-      assignPublicIp: pulumi.Input.fromValue(map['assignPublicIp'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignPublicIp: pulumi.decodeInput(
+        map['assignPublicIp'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

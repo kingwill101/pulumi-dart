@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dashboard_args.dart';
 import 'dashboard_state.dart';
 
@@ -740,6 +741,7 @@ class Dashboard extends pulumi.CustomResource {
   ///
   /// - - -
   late final pulumi.Output<String> dashboardJson;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -747,6 +749,7 @@ class Dashboard extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -760,11 +763,11 @@ class Dashboard extends pulumi.CustomResource {
     DashboardArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/dashboard:Dashboard',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:monitoring/dashboard:Dashboard',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     dashboardJson = registerOutput<String>('dashboardJson');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');
@@ -789,11 +792,11 @@ class Dashboard extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:monitoring/dashboard:Dashboard',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:monitoring/dashboard:Dashboard',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dashboardJson = registerOutput<String>('dashboardJson');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');

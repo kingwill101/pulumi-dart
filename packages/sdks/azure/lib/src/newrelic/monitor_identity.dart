@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MonitorIdentity {
+class const MonitorIdentity({
   /// The Principal ID for the Service Principal associated with the Identity of this Azure Native New Relic Monitor.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The Tenant ID for the Service Principal associated with the Identity of this Azure Native New Relic Monitor.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// Specifies the identity type of the Azure Native New Relic Monitor. The only possible value is `SystemAssigned`. Changing this forces a new Azure Native New Relic Monitor to be created.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [MonitorIdentity].
-  /// [principalId] The Principal ID for the Service Principal associated with the Identity of this Azure Native New Relic Monitor.
-  /// [tenantId] The Tenant ID for the Service Principal associated with the Identity of this Azure Native New Relic Monitor.
-  /// [type] Specifies the identity type of the Azure Native New Relic Monitor. The only possible value is `SystemAssigned`. Changing this forces a new Azure Native New Relic Monitor to be created.
-  const MonitorIdentity({
-    this.principalId,
-    this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -28,11 +20,17 @@ class MonitorIdentity {
     };
   }
 
-  factory MonitorIdentity.fromMap(Map<String, dynamic> map) {
-    return MonitorIdentity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

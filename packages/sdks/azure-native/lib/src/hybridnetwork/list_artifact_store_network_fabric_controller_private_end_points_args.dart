@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listArtifactStoreNetworkFabricControllerPrivateEndPoints.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_list_artifact_store_network_fabric_controller_private_end_points_args_doc}
-class ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs {
+class const ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs({
   /// The name of the artifact store.
-  final pulumi.Input<String> artifactStoreName;
+  required final pulumi.Input<String> artifactStoreName,
+
   /// The name of the publisher.
-  final pulumi.Input<String> publisherName;
+  required final pulumi.Input<String> publisherName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs].
-  /// [artifactStoreName] The name of the artifact store.
-  /// [publisherName] The name of the publisher.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs({
-    required this.artifactStoreName,
-    required this.publisherName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactStoreName': artifactStoreName,
@@ -32,11 +24,20 @@ class ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs {
     };
   }
 
-  factory ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs.fromMap(Map<String, dynamic> map) {
-    return ListArtifactStoreNetworkFabricControllerPrivateEndPointsArgs(
-      artifactStoreName: pulumi.Input.fromValue(map['artifactStoreName'] as String),
-      publisherName: pulumi.Input.fromValue(map['publisherName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactStoreName: pulumi.decodeInput(
+        map['artifactStoreName'],
+        pulumi.decodeString,
+      ),
+      publisherName: pulumi.decodeInput(
+        map['publisherName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

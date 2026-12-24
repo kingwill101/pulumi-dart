@@ -2,37 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch {
+class const EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch({
   /// The value of the header should exactly match contents of exactMatch.
-  final pulumi.Input<String?>? exactMatch;
+  final pulumi.Input<String?>? exactMatch,
+
   /// The header name to match on.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// If set to false (default), the headerMatch is considered a match if the match criteria above are met.
   /// If set to true, the headerMatch is considered a match if the match criteria above are NOT met.
-  final pulumi.Input<bool?>? invertMatch;
+  final pulumi.Input<bool?>? invertMatch,
+
   /// The value of the header must start with the contents of prefixMatch.
-  final pulumi.Input<String?>? prefixMatch;
+  final pulumi.Input<String?>? prefixMatch,
+
   /// A header with the contents of headerName must exist. The match takes place whether or not the request's header has a value.
-  final pulumi.Input<bool?>? presentMatch;
+  final pulumi.Input<bool?>? presentMatch,
+
   /// The value of the header must end with the contents of suffixMatch.
-  final pulumi.Input<String?>? suffixMatch;
-
-  /// Creates a new [EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch].
-  /// [exactMatch] The value of the header should exactly match contents of exactMatch.
-  /// [headerName] The header name to match on.
-  /// [invertMatch] If set to false (default), the headerMatch is considered a match if the match criteria above are met.
-  /// [prefixMatch] The value of the header must start with the contents of prefixMatch.
-  /// [presentMatch] A header with the contents of headerName must exist. The match takes place whether or not the request's header has a value.
-  /// [suffixMatch] The value of the header must end with the contents of suffixMatch.
-  const EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch({
-    this.exactMatch,
-    required this.headerName,
-    this.invertMatch,
-    this.prefixMatch,
-    this.presentMatch,
-    this.suffixMatch,
-  });
-
+  final pulumi.Input<String?>? suffixMatch,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exactMatch': ?exactMatch,
@@ -44,14 +33,29 @@ class EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch {
     };
   }
 
-  factory EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch.fromMap(Map<String, dynamic> map) {
-    return EdgeCacheServiceRoutingPathMatcherRouteRuleMatchRuleHeaderMatch(
-      exactMatch: (() { final guardedValue = map['exactMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      invertMatch: (() { final guardedValue = map['invertMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      prefixMatch: (() { final guardedValue = map['prefixMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      presentMatch: (() { final guardedValue = map['presentMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      suffixMatch: (() { final guardedValue = map['suffixMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exactMatch: pulumi.decodeOptionalInput(
+        map['exactMatch'],
+        pulumi.decodeString,
+      ),
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      invertMatch: pulumi.decodeOptionalInput(
+        map['invertMatch'],
+        pulumi.decodeBool,
+      ),
+      prefixMatch: pulumi.decodeOptionalInput(
+        map['prefixMatch'],
+        pulumi.decodeString,
+      ),
+      presentMatch: pulumi.decodeOptionalInput(
+        map['presentMatch'],
+        pulumi.decodeBool,
+      ),
+      suffixMatch: pulumi.decodeOptionalInput(
+        map['suffixMatch'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

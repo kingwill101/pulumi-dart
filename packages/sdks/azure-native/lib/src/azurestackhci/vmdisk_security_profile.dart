@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the security profile settings for the managed disk. NOTE: It can only be set for Confidential VMs
-class VMDiskSecurityProfile {
+class const VMDiskSecurityProfile({
   /// Specifies the EncryptionType of the managed disk. It is set to NonPersistedTPM for not persisting firmware state in the VMGuestState blob. NOTE: It can be set for only Confidential VMs.
-  final pulumi.Input<dynamic>? securityEncryptionType;
-
-  /// Creates a new [VMDiskSecurityProfile].
-  /// [securityEncryptionType] Specifies the EncryptionType of the managed disk. It is set to NonPersistedTPM for not persisting firmware state in the VMGuestState blob. NOTE: It can be set for only Confidential VMs.
-  const VMDiskSecurityProfile({
-    this.securityEncryptionType,
-  });
-
+  final pulumi.Input<dynamic>? securityEncryptionType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'securityEncryptionType': ?securityEncryptionType,
-    };
+    return <String, dynamic>{'securityEncryptionType': ?securityEncryptionType};
   }
 
-  factory VMDiskSecurityProfile.fromMap(Map<String, dynamic> map) {
-    return VMDiskSecurityProfile(
-      securityEncryptionType: (() { final guardedValue = map['securityEncryptionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityEncryptionType: pulumi.decodeOptionalInput(
+        map['securityEncryptionType'],
+        (value) => value,
+      ),
     );
   }
 }

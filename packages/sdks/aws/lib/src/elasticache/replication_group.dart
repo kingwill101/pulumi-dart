@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_group_args.dart';
 import 'replication_group_log_delivery_configuration.dart';
 import 'replication_group_node_group_configuration.dart';
@@ -1576,43 +1577,59 @@ import 'replication_group_state.dart';
 class ReplicationGroup extends pulumi.CustomResource {
   /// Specifies whether any modifications are applied immediately, or during the next maintenance window. Default is `false`.
   late final pulumi.Output<bool> applyImmediately;
+
   /// ARN of the created ElastiCache Replication Group.
   late final pulumi.Output<String> arn;
+
   /// Whether to enable encryption at rest.
   /// When `engine` is `redis`, default is `false`.
   /// When `engine` is `valkey`, default is `true`.
   late final pulumi.Output<bool> atRestEncryptionEnabled;
+
   /// Password used to access a password protected server. Can be specified only if `transitEncryptionEnabled = true`.
   late final pulumi.Output<String?> authToken;
+
   /// Strategy used when modifying `authToken` or `authTokenWo` on an existing replication group. Not used during initial create. Valid values are `SET`, `ROTATE`, and `DELETE`. If omitted during an auth token change, AWS defaults to `ROTATE`. If value is `DELETE` then `authToken` and `authTokenWo` must be omitted.
   late final pulumi.Output<String?> authTokenUpdateStrategy;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Password used to access a password protected server, whose value will not be stored in state. Can be specified only if `transitEncryptionEnabled = true`. Conflicts with `authToken`. If set, requires `authTokenWoVersion` to be set.
   late final pulumi.Output<String?> authTokenWo;
+
   /// Required when `authTokenWo` is set. Changing this value triggers an update to `authTokenWo`.
   late final pulumi.Output<int?> authTokenWoVersion;
+
   /// Specifies whether minor version engine upgrades will be applied automatically to the underlying Cache Cluster instances during the maintenance window.
   /// Only supported for engine types `"redis"` and `"valkey"` and if the engine version is 6 or higher.
   /// If this argument is not explicitly set in the configuration, AWS will set a default value of `true` and Terraform will not detect drift on this attribute.
   late final pulumi.Output<bool> autoMinorVersionUpgrade;
+
   /// Specifies whether a read-only replica will be automatically promoted to read/write primary if the existing primary fails. If enabled, `numCacheClusters` must be greater than 1. Must be enabled for Redis (cluster mode enabled) replication groups. Defaults to `false`.
   late final pulumi.Output<bool?> automaticFailoverEnabled;
+
   /// Indicates if cluster mode is enabled.
   late final pulumi.Output<bool> clusterEnabled;
+
   /// Specifies whether cluster mode is enabled or disabled. Valid values are `enabled` or `disabled` or `compatible`
   late final pulumi.Output<String> clusterMode;
+
   /// Address of the replication group configuration endpoint when cluster mode is enabled.
   late final pulumi.Output<String> configurationEndpointAddress;
+
   /// Enables data tiering. Data tiering is only supported for replication groups using the r6gd node type. This parameter must be set to `true` when using r6gd nodes.
   late final pulumi.Output<bool> dataTieringEnabled;
+
   /// User-created description for the replication group. Must not be empty.
   late final pulumi.Output<String> description;
+
   /// Specifies the durability mode for the replication group. Valid values are `default`, `async`, `sync`, or `disabled`. Requires cluster mode enabled and Valkey 9.0 or higher.
   late final pulumi.Output<String> durability;
+
   /// Name of the cache engine to be used for the clusters in this replication group.
   /// Valid values are `redis` or `valkey`.
   /// Default is `redis`.
   late final pulumi.Output<String> engine;
+
   /// Version number of the cache engine to be used for the cache clusters in this replication group.
   /// If the version is 7 or higher, the major and minor version should be set, e.g., `7.2`.
   /// If the version is 6, the major and minor version can be set, e.g., `6.2`,
@@ -1620,96 +1637,133 @@ class ReplicationGroup extends pulumi.CustomResource {
   /// Otherwise, specify the full version desired, e.g., `5.0.6`.
   /// The actual engine version used is returned in the attribute `engineVersionActual`, see Attribute Reference below.
   late final pulumi.Output<String> engineVersion;
+
   /// Because ElastiCache pulls the latest minor or patch for a version, this attribute returns the running version of the cache engine.
   late final pulumi.Output<String> engineVersionActual;
+
   /// The name of your final node group (shard) snapshot. ElastiCache creates the snapshot from the primary node in the cluster. If omitted, no final snapshot will be made.
   late final pulumi.Output<String?> finalSnapshotIdentifier;
+
   /// The ID of the global replication group to which this replication group should belong. If this parameter is specified, the replication group is added to the specified global replication group as a secondary replication group; otherwise, the replication group is not part of any global replication group. If `globalReplicationGroupId` is set, the `numNodeGroups` parameter cannot be set.
   late final pulumi.Output<String> globalReplicationGroupId;
+
   /// The IP version to advertise in the discovery protocol. Valid values are `ipv4` or `ipv6`.
   late final pulumi.Output<String> ipDiscovery;
+
   /// The ARN of the key that you wish to use if encrypting at rest. If not supplied, uses service managed encryption. Can be specified only if `atRestEncryptionEnabled = true`.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Specifies the destination and format of Redis OSS/Valkey [SLOWLOG](https://redis.io/commands/slowlog) or Redis OSS/Valkey [Engine Log](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/Log_Delivery.html#Log_contents-engine-log). See the documentation on [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/Log_Delivery.html#Log_contents-engine-log). See Log Delivery Configuration below for more details.
-  late final pulumi.Output<List<ReplicationGroupLogDeliveryConfiguration>?> logDeliveryConfigurations;
+  late final pulumi.Output<List<ReplicationGroupLogDeliveryConfiguration>?>
+  logDeliveryConfigurations;
+
   /// Specifies the weekly time range for when maintenance on the cache cluster is performed. The format is `ddd:hh24:mi-ddd:hh24:mi` (24H Clock UTC). The minimum maintenance window is a 60 minute period. Example: `sun:05:00-sun:09:00`
   late final pulumi.Output<String> maintenanceWindow;
+
   /// Identifiers of all the nodes that are part of this replication group.
   late final pulumi.Output<List<String>> memberClusters;
+
   /// Specifies whether to enable Multi-AZ Support for the replication group.
   /// If `true`, `automaticFailoverEnabled` must also be enabled.
   /// Defaults to `false`.
   late final pulumi.Output<bool?> multiAzEnabled;
+
   /// The IP versions for cache cluster connections. Valid values are `ipv4`, `ipv6` or `dualStack`.
   late final pulumi.Output<String> networkType;
+
   /// Configuration block for node groups (shards). Can be specified only if `numNodeGroups` is set. Conflicts with `preferredCacheClusterAzs`. See Node Group Configuration below for more details.
-  late final pulumi.Output<List<ReplicationGroupNodeGroupConfiguration>> nodeGroupConfigurations;
+  late final pulumi.Output<List<ReplicationGroupNodeGroupConfiguration>>
+  nodeGroupConfigurations;
+
   /// Instance class to be used.
   /// See AWS documentation for information on [supported node types](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/CacheNodes.SupportedTypes.html) and [guidance on selecting node types](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/nodes-select-size.html).
   /// Required unless `globalReplicationGroupId` is set.
   /// Cannot be set if `globalReplicationGroupId` is set.
   late final pulumi.Output<String> nodeType;
+
   /// ARN of an SNS topic to send ElastiCache notifications to. Example: `arn:aws:sns:us-east-1:012345678999:my_sns_topic`
   late final pulumi.Output<String?> notificationTopicArn;
+
   /// Number of cache clusters (primary and replicas) this replication group will have.
   /// If `automaticFailoverEnabled` or `multiAzEnabled` are `true`, must be at least 2.
   /// Updates will occur before other modifications.
   /// Conflicts with `numNodeGroups` and `replicasPerNodeGroup`.
   /// Defaults to `1`.
   late final pulumi.Output<int> numCacheClusters;
+
   /// Number of node groups (shards) for this Redis replication group.
   /// Changing this number will trigger a resizing operation before other settings modifications.
   /// Conflicts with `numCacheClusters`.
   late final pulumi.Output<int> numNodeGroups;
+
   /// Name of the parameter group to associate with this replication group. If this argument is omitted, the default cache parameter group for the specified engine is used. To enable "cluster mode", i.e., data sharding, use a parameter group that has the parameter `cluster-enabled` set to true.
   late final pulumi.Output<String> parameterGroupName;
+
   /// Port number on which each of the cache nodes will accept connections. For Memcache the default is 11211, and for Redis the default port is 6379.
   late final pulumi.Output<int?> port;
+
   /// List of EC2 availability zones in which the replication group's cache clusters will be created. The order of the availability zones in the list is considered. The first item in the list will be the primary node. Ignored when updating.
   late final pulumi.Output<List<String>?> preferredCacheClusterAzs;
+
   /// (Redis only) Address of the endpoint for the primary node in the replication group, if the cluster mode is disabled.
   late final pulumi.Output<String> primaryEndpointAddress;
+
   /// (Redis only) Address of the endpoint for the reader node in the replication group, if the cluster mode is disabled.
   late final pulumi.Output<String> readerEndpointAddress;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Number of replica nodes in each node group.
   /// Changing this number will trigger a resizing operation before other settings modifications.
   /// Default AWS limit is 5. Higher values may be available with a quota increase.
   /// Conflicts with `numCacheClusters`.
   /// Can only be set if `numNodeGroups` is set.
   late final pulumi.Output<int> replicasPerNodeGroup;
+
   /// Replication group identifier. This parameter is stored as a lowercase string.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> replicationGroupId;
+
   /// IDs of one or more Amazon VPC security groups associated with this replication group. Use this parameter only when you are creating a replication group in a VPC.
   late final pulumi.Output<List<String>> securityGroupIds;
+
   /// Names of one or more Amazon VPC security groups associated with this replication group. Use this parameter only when you are creating a replication group in a VPC.
   late final pulumi.Output<List<String>> securityGroupNames;
+
   /// List of ARNs that identify Redis RDB snapshot files stored in Amazon S3. The names object names cannot contain any commas.
   late final pulumi.Output<List<String>?> snapshotArns;
+
   /// Name of a snapshot from which to restore data into the new node group. Changing the `snapshotName` forces a new resource.
   late final pulumi.Output<String?> snapshotName;
+
   /// Number of days for which ElastiCache will retain automatic cache cluster snapshots before deleting them. For example, if you set SnapshotRetentionLimit to 5, then a snapshot that was taken today will be retained for 5 days before being deleted. If the value of `snapshotRetentionLimit` is set to zero (0), backups are turned off. Please note that setting a `snapshotRetentionLimit` is not supported on cache.t1.micro cache nodes
   late final pulumi.Output<int?> snapshotRetentionLimit;
+
   /// Daily time range (in UTC) during which ElastiCache will begin taking a daily snapshot of your cache cluster. The minimum snapshot window is a 60 minute period. Example: `05:00-09:00`
   late final pulumi.Output<String> snapshotWindow;
+
   /// Name of the cache subnet group to be used for the replication group.
   late final pulumi.Output<String> subnetGroupName;
+
   /// Map of tags to assign to the resource. Adding tags to this resource will add or overwrite any existing tags on the clusters in the replication group and not to the group itself. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether to enable encryption in transit.
   /// Changing this argument with an `engineVersion` &lt; `7.0.5` will force a replacement.
   /// Engine versions prior to `7.0.5` only allow this transit encryption to be configured during creation of the replication group.
   late final pulumi.Output<bool> transitEncryptionEnabled;
+
   /// A setting that enables clients to migrate to in-transit encryption with no downtime.
   /// Valid values are `preferred` and `required`.
   /// When enabling encryption on an existing replication group, this must first be set to `preferred` before setting it to `required` in a subsequent apply.
   /// See the `TransitEncryptionMode` field in the [`CreateReplicationGroup` API documentation](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateReplicationGroup.html) for additional details.
   late final pulumi.Output<String> transitEncryptionMode;
+
   /// User Group ID to associate with the replication group. Only a maximum of one (1) user group ID is valid. **NOTE:** This argument _is_ a set because the AWS specification allows for multiple IDs. However, in practice, AWS only allows a maximum size of one.
   late final pulumi.Output<List<String>?> userGroupIds;
 
@@ -1722,64 +1776,142 @@ class ReplicationGroup extends pulumi.CustomResource {
     ReplicationGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/replicationGroup:ReplicationGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['authToken', 'authTokenWo'],
-        ) {
+         'aws:elasticache/replicationGroup:ReplicationGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['authToken', 'authTokenWo'],
+       ) {
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
     atRestEncryptionEnabled = registerOutput<bool>('atRestEncryptionEnabled');
     authToken = registerOutput<String?>('authToken', isSecret: true);
-    authTokenUpdateStrategy = registerOutput<String?>('authTokenUpdateStrategy');
+    authTokenUpdateStrategy = registerOutput<String?>(
+      'authTokenUpdateStrategy',
+    );
     authTokenWo = registerOutput<String?>('authTokenWo', isSecret: true);
     authTokenWoVersion = registerOutput<int?>('authTokenWoVersion');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
-    automaticFailoverEnabled = registerOutput<bool?>('automaticFailoverEnabled');
+    automaticFailoverEnabled = registerOutput<bool?>(
+      'automaticFailoverEnabled',
+    );
     clusterEnabled = registerOutput<bool>('clusterEnabled');
     clusterMode = registerOutput<String>('clusterMode');
-    configurationEndpointAddress = registerOutput<String>('configurationEndpointAddress');
+    configurationEndpointAddress = registerOutput<String>(
+      'configurationEndpointAddress',
+    );
     dataTieringEnabled = registerOutput<bool>('dataTieringEnabled');
     description = registerOutput<String>('description');
     durability = registerOutput<String>('durability');
     engine = registerOutput<String>('engine');
     engineVersion = registerOutput<String>('engineVersion');
     engineVersionActual = registerOutput<String>('engineVersionActual');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    globalReplicationGroupId = registerOutput<String>('globalReplicationGroupId');
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    globalReplicationGroupId = registerOutput<String>(
+      'globalReplicationGroupId',
+    );
     ipDiscovery = registerOutput<String>('ipDiscovery');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    logDeliveryConfigurations = registerOutput<List<ReplicationGroupLogDeliveryConfiguration>?>('logDeliveryConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationGroupLogDeliveryConfiguration>(guardedValue, (value) => ReplicationGroupLogDeliveryConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    logDeliveryConfigurations =
+        registerOutput<List<ReplicationGroupLogDeliveryConfiguration>?>(
+          'logDeliveryConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationGroupLogDeliveryConfiguration.fromMap,
+            ),
+          ),
+        );
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
-    memberClusters = registerOutput<List<String>>('memberClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    memberClusters = registerOutput<List<String>>(
+      'memberClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     multiAzEnabled = registerOutput<bool?>('multiAzEnabled');
     networkType = registerOutput<String>('networkType');
-    nodeGroupConfigurations = registerOutput<List<ReplicationGroupNodeGroupConfiguration>>('nodeGroupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationGroupNodeGroupConfiguration>(guardedValue, (value) => ReplicationGroupNodeGroupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeGroupConfigurations =
+        registerOutput<List<ReplicationGroupNodeGroupConfiguration>>(
+          'nodeGroupConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationGroupNodeGroupConfiguration.fromMap,
+            ),
+          ),
+        );
     nodeType = registerOutput<String>('nodeType');
     notificationTopicArn = registerOutput<String?>('notificationTopicArn');
     numCacheClusters = registerOutput<int>('numCacheClusters');
     numNodeGroups = registerOutput<int>('numNodeGroups');
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int?>('port');
-    preferredCacheClusterAzs = registerOutput<List<String>?>('preferredCacheClusterAzs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    preferredCacheClusterAzs = registerOutput<List<String>?>(
+      'preferredCacheClusterAzs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryEndpointAddress = registerOutput<String>('primaryEndpointAddress');
     readerEndpointAddress = registerOutput<String>('readerEndpointAddress');
     region = registerOutput<String>('region');
     replicasPerNodeGroup = registerOutput<int>('replicasPerNodeGroup');
     replicationGroupId = registerOutput<String>('replicationGroupId');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityGroupNames = registerOutput<List<String>>('securityGroupNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    snapshotArns = registerOutput<List<String>?>('snapshotArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityGroupNames = registerOutput<List<String>>(
+      'securityGroupNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    snapshotArns = registerOutput<List<String>?>(
+      'snapshotArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotName = registerOutput<String?>('snapshotName');
     snapshotRetentionLimit = registerOutput<int?>('snapshotRetentionLimit');
     snapshotWindow = registerOutput<String>('snapshotWindow');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     transitEncryptionEnabled = registerOutput<bool>('transitEncryptionEnabled');
     transitEncryptionMode = registerOutput<String>('transitEncryptionMode');
-    userGroupIds = registerOutput<List<String>?>('userGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    userGroupIds = registerOutput<List<String>?>(
+      'userGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ReplicationGroup] resource's state with the given [name] and [id].
@@ -1801,63 +1933,141 @@ class ReplicationGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/replicationGroup:ReplicationGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elasticache/replicationGroup:ReplicationGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
     atRestEncryptionEnabled = registerOutput<bool>('atRestEncryptionEnabled');
     authToken = registerOutput<String?>('authToken', isSecret: true);
-    authTokenUpdateStrategy = registerOutput<String?>('authTokenUpdateStrategy');
+    authTokenUpdateStrategy = registerOutput<String?>(
+      'authTokenUpdateStrategy',
+    );
     authTokenWo = registerOutput<String?>('authTokenWo', isSecret: true);
     authTokenWoVersion = registerOutput<int?>('authTokenWoVersion');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
-    automaticFailoverEnabled = registerOutput<bool?>('automaticFailoverEnabled');
+    automaticFailoverEnabled = registerOutput<bool?>(
+      'automaticFailoverEnabled',
+    );
     clusterEnabled = registerOutput<bool>('clusterEnabled');
     clusterMode = registerOutput<String>('clusterMode');
-    configurationEndpointAddress = registerOutput<String>('configurationEndpointAddress');
+    configurationEndpointAddress = registerOutput<String>(
+      'configurationEndpointAddress',
+    );
     dataTieringEnabled = registerOutput<bool>('dataTieringEnabled');
     description = registerOutput<String>('description');
     durability = registerOutput<String>('durability');
     engine = registerOutput<String>('engine');
     engineVersion = registerOutput<String>('engineVersion');
     engineVersionActual = registerOutput<String>('engineVersionActual');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    globalReplicationGroupId = registerOutput<String>('globalReplicationGroupId');
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    globalReplicationGroupId = registerOutput<String>(
+      'globalReplicationGroupId',
+    );
     ipDiscovery = registerOutput<String>('ipDiscovery');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    logDeliveryConfigurations = registerOutput<List<ReplicationGroupLogDeliveryConfiguration>?>('logDeliveryConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationGroupLogDeliveryConfiguration>(guardedValue, (value) => ReplicationGroupLogDeliveryConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    logDeliveryConfigurations =
+        registerOutput<List<ReplicationGroupLogDeliveryConfiguration>?>(
+          'logDeliveryConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationGroupLogDeliveryConfiguration.fromMap,
+            ),
+          ),
+        );
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
-    memberClusters = registerOutput<List<String>>('memberClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    memberClusters = registerOutput<List<String>>(
+      'memberClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     multiAzEnabled = registerOutput<bool?>('multiAzEnabled');
     networkType = registerOutput<String>('networkType');
-    nodeGroupConfigurations = registerOutput<List<ReplicationGroupNodeGroupConfiguration>>('nodeGroupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationGroupNodeGroupConfiguration>(guardedValue, (value) => ReplicationGroupNodeGroupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeGroupConfigurations =
+        registerOutput<List<ReplicationGroupNodeGroupConfiguration>>(
+          'nodeGroupConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationGroupNodeGroupConfiguration.fromMap,
+            ),
+          ),
+        );
     nodeType = registerOutput<String>('nodeType');
     notificationTopicArn = registerOutput<String?>('notificationTopicArn');
     numCacheClusters = registerOutput<int>('numCacheClusters');
     numNodeGroups = registerOutput<int>('numNodeGroups');
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int?>('port');
-    preferredCacheClusterAzs = registerOutput<List<String>?>('preferredCacheClusterAzs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    preferredCacheClusterAzs = registerOutput<List<String>?>(
+      'preferredCacheClusterAzs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryEndpointAddress = registerOutput<String>('primaryEndpointAddress');
     readerEndpointAddress = registerOutput<String>('readerEndpointAddress');
     region = registerOutput<String>('region');
     replicasPerNodeGroup = registerOutput<int>('replicasPerNodeGroup');
     replicationGroupId = registerOutput<String>('replicationGroupId');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityGroupNames = registerOutput<List<String>>('securityGroupNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    snapshotArns = registerOutput<List<String>?>('snapshotArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityGroupNames = registerOutput<List<String>>(
+      'securityGroupNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    snapshotArns = registerOutput<List<String>?>(
+      'snapshotArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotName = registerOutput<String?>('snapshotName');
     snapshotRetentionLimit = registerOutput<int?>('snapshotRetentionLimit');
     snapshotWindow = registerOutput<String>('snapshotWindow');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     transitEncryptionEnabled = registerOutput<bool>('transitEncryptionEnabled');
     transitEncryptionMode = registerOutput<String>('transitEncryptionMode');
-    userGroupIds = registerOutput<List<String>?>('userGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    userGroupIds = registerOutput<List<String>?>(
+      'userGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ReplicationGroup] resource.
@@ -1867,60 +2077,138 @@ class ReplicationGroup extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['authToken', 'authTokenWo'],
+        additionalSecretOutputs: const ['authToken', 'authTokenWo'],
         isResourceReference: true,
       ) {
     applyImmediately = registerOutput<bool>('applyImmediately');
     arn = registerOutput<String>('arn');
     atRestEncryptionEnabled = registerOutput<bool>('atRestEncryptionEnabled');
     authToken = registerOutput<String?>('authToken', isSecret: true);
-    authTokenUpdateStrategy = registerOutput<String?>('authTokenUpdateStrategy');
+    authTokenUpdateStrategy = registerOutput<String?>(
+      'authTokenUpdateStrategy',
+    );
     authTokenWo = registerOutput<String?>('authTokenWo', isSecret: true);
     authTokenWoVersion = registerOutput<int?>('authTokenWoVersion');
     autoMinorVersionUpgrade = registerOutput<bool>('autoMinorVersionUpgrade');
-    automaticFailoverEnabled = registerOutput<bool?>('automaticFailoverEnabled');
+    automaticFailoverEnabled = registerOutput<bool?>(
+      'automaticFailoverEnabled',
+    );
     clusterEnabled = registerOutput<bool>('clusterEnabled');
     clusterMode = registerOutput<String>('clusterMode');
-    configurationEndpointAddress = registerOutput<String>('configurationEndpointAddress');
+    configurationEndpointAddress = registerOutput<String>(
+      'configurationEndpointAddress',
+    );
     dataTieringEnabled = registerOutput<bool>('dataTieringEnabled');
     description = registerOutput<String>('description');
     durability = registerOutput<String>('durability');
     engine = registerOutput<String>('engine');
     engineVersion = registerOutput<String>('engineVersion');
     engineVersionActual = registerOutput<String>('engineVersionActual');
-    finalSnapshotIdentifier = registerOutput<String?>('finalSnapshotIdentifier');
-    globalReplicationGroupId = registerOutput<String>('globalReplicationGroupId');
+    finalSnapshotIdentifier = registerOutput<String?>(
+      'finalSnapshotIdentifier',
+    );
+    globalReplicationGroupId = registerOutput<String>(
+      'globalReplicationGroupId',
+    );
     ipDiscovery = registerOutput<String>('ipDiscovery');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    logDeliveryConfigurations = registerOutput<List<ReplicationGroupLogDeliveryConfiguration>?>('logDeliveryConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationGroupLogDeliveryConfiguration>(guardedValue, (value) => ReplicationGroupLogDeliveryConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    logDeliveryConfigurations =
+        registerOutput<List<ReplicationGroupLogDeliveryConfiguration>?>(
+          'logDeliveryConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationGroupLogDeliveryConfiguration.fromMap,
+            ),
+          ),
+        );
     maintenanceWindow = registerOutput<String>('maintenanceWindow');
-    memberClusters = registerOutput<List<String>>('memberClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    memberClusters = registerOutput<List<String>>(
+      'memberClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     multiAzEnabled = registerOutput<bool?>('multiAzEnabled');
     networkType = registerOutput<String>('networkType');
-    nodeGroupConfigurations = registerOutput<List<ReplicationGroupNodeGroupConfiguration>>('nodeGroupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicationGroupNodeGroupConfiguration>(guardedValue, (value) => ReplicationGroupNodeGroupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeGroupConfigurations =
+        registerOutput<List<ReplicationGroupNodeGroupConfiguration>>(
+          'nodeGroupConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ReplicationGroupNodeGroupConfiguration.fromMap,
+            ),
+          ),
+        );
     nodeType = registerOutput<String>('nodeType');
     notificationTopicArn = registerOutput<String?>('notificationTopicArn');
     numCacheClusters = registerOutput<int>('numCacheClusters');
     numNodeGroups = registerOutput<int>('numNodeGroups');
     parameterGroupName = registerOutput<String>('parameterGroupName');
     port = registerOutput<int?>('port');
-    preferredCacheClusterAzs = registerOutput<List<String>?>('preferredCacheClusterAzs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    preferredCacheClusterAzs = registerOutput<List<String>?>(
+      'preferredCacheClusterAzs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     primaryEndpointAddress = registerOutput<String>('primaryEndpointAddress');
     readerEndpointAddress = registerOutput<String>('readerEndpointAddress');
     region = registerOutput<String>('region');
     replicasPerNodeGroup = registerOutput<int>('replicasPerNodeGroup');
     replicationGroupId = registerOutput<String>('replicationGroupId');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    securityGroupNames = registerOutput<List<String>>('securityGroupNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    snapshotArns = registerOutput<List<String>?>('snapshotArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    securityGroupNames = registerOutput<List<String>>(
+      'securityGroupNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    snapshotArns = registerOutput<List<String>?>(
+      'snapshotArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotName = registerOutput<String?>('snapshotName');
     snapshotRetentionLimit = registerOutput<int?>('snapshotRetentionLimit');
     snapshotWindow = registerOutput<String>('snapshotWindow');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     transitEncryptionEnabled = registerOutput<bool>('transitEncryptionEnabled');
     transitEncryptionMode = registerOutput<String>('transitEncryptionMode');
-    userGroupIds = registerOutput<List<String>?>('userGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    userGroupIds = registerOutput<List<String>?>(
+      'userGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

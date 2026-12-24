@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFirewallRule.
 /// {@endtemplate}
 /// {@macro pulumi_dbformariadb_get_firewall_rule_args_doc}
-class GetFirewallRuleArgs {
+class const GetFirewallRuleArgs({
   /// The name of the server firewall rule.
-  final pulumi.Input<String> firewallRuleName;
+  required final pulumi.Input<String> firewallRuleName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetFirewallRuleArgs].
-  /// [firewallRuleName] The name of the server firewall rule.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  const GetFirewallRuleArgs({
-    required this.firewallRuleName,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallRuleName': firewallRuleName,
@@ -32,11 +24,17 @@ class GetFirewallRuleArgs {
     };
   }
 
-  factory GetFirewallRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetFirewallRuleArgs(
-      firewallRuleName: pulumi.Input.fromValue(map['firewallRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallRuleName: pulumi.decodeInput(
+        map['firewallRuleName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

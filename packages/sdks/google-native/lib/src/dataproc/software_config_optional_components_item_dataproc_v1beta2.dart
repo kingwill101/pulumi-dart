@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum SoftwareConfigOptionalComponentsItemDataprocV1beta2 implements pulumi.PulumiEnum<String> {
+enum SoftwareConfigOptionalComponentsItemDataprocV1beta2(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   componentUnspecified("COMPONENT_UNSPECIFIED"),
   anaconda("ANACONDA"),
   docker("DOCKER"),
@@ -16,16 +18,25 @@ enum SoftwareConfigOptionalComponentsItemDataprocV1beta2 implements pulumi.Pulum
   zeppelin("ZEPPELIN"),
   zookeeper("ZOOKEEPER");
 
-  const SoftwareConfigOptionalComponentsItemDataprocV1beta2(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SoftwareConfigOptionalComponentsItemDataprocV1beta2 fromValue(String value) {
-    for (final item in SoftwareConfigOptionalComponentsItemDataprocV1beta2.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SoftwareConfigOptionalComponentsItemDataprocV1beta2 value: $value');
-  }
+  static SoftwareConfigOptionalComponentsItemDataprocV1beta2 fromValue(
+    String value,
+  ) => switch (value) {
+    "COMPONENT_UNSPECIFIED" => .componentUnspecified,
+    "ANACONDA" => .anaconda,
+    "DOCKER" => .docker,
+    "DRUID" => .druid,
+    "FLINK" => .flink,
+    "HBASE" => .hbase,
+    "HIVE_WEBHCAT" => .hiveWebhcat,
+    "JUPYTER" => .jupyter,
+    "KERBEROS" => .kerberos,
+    "PRESTO" => .presto,
+    "RANGER" => .ranger,
+    "SOLR" => .solr,
+    "ZEPPELIN" => .zeppelin,
+    "ZOOKEEPER" => .zookeeper,
+    _ => throw ArgumentError(
+      'Unknown SoftwareConfigOptionalComponentsItemDataprocV1beta2 value: $value',
+    ),
+  };
 }

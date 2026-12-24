@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6 {
+class const GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6({
   /// Specify the IPv6 address of the upstream resolver.
-  final pulumi.Input<String> ip;
+  required final pulumi.Input<String> ip,
+
   /// Specify a port number to use for the upstream resolver. Defaults to 53 if unspecified.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Indicate whether to connect to this resolver over a private network. Must set when vnetId set.
-  final pulumi.Input<bool> routeThroughPrivateNetwork;
+  required final pulumi.Input<bool> routeThroughPrivateNetwork,
+
   /// Specify an optional virtual network for this resolver. Uses default virtual network id if omitted.
-  final pulumi.Input<String> vnetId;
-
-  /// Creates a new [GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6].
-  /// [ip] Specify the IPv6 address of the upstream resolver.
-  /// [port] Specify a port number to use for the upstream resolver. Defaults to 53 if unspecified.
-  /// [routeThroughPrivateNetwork] Indicate whether to connect to this resolver over a private network. Must set when vnetId set.
-  /// [vnetId] Specify an optional virtual network for this resolver. Uses default virtual network id if omitted.
-  const GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6({
-    required this.ip,
-    required this.port,
-    required this.routeThroughPrivateNetwork,
-    required this.vnetId,
-  });
-
+  required final pulumi.Input<String> vnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ip': ip,
@@ -33,12 +24,15 @@ class GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6 {
     };
   }
 
-  factory GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayPoliciesResultRuleSettingsDnsResolversIpv6(
-      ip: pulumi.Input.fromValue(map['ip'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      routeThroughPrivateNetwork: pulumi.Input.fromValue(map['routeThroughPrivateNetwork'] as bool),
-      vnetId: pulumi.Input.fromValue(map['vnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ip: pulumi.decodeInput(map['ip'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      routeThroughPrivateNetwork: pulumi.decodeInput(
+        map['routeThroughPrivateNetwork'],
+        pulumi.decodeBool,
+      ),
+      vnetId: pulumi.decodeInput(map['vnetId'], pulumi.decodeString),
     );
   }
 }

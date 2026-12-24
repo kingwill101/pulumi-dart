@@ -4,25 +4,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the Managed Identity used by ADE to get access token for keyvault
 /// operations.
-class EncryptionIdentity {
+class const EncryptionIdentity({
   /// Specifies ARM Resource ID of one of the user identities associated with the VM.
-  final pulumi.Input<String?>? userAssignedIdentityResourceId;
-
-  /// Creates a new [EncryptionIdentity].
-  /// [userAssignedIdentityResourceId] Specifies ARM Resource ID of one of the user identities associated with the VM.
-  const EncryptionIdentity({
-    this.userAssignedIdentityResourceId,
-  });
-
+  final pulumi.Input<String?>? userAssignedIdentityResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'userAssignedIdentityResourceId': ?userAssignedIdentityResourceId,
     };
   }
 
-  factory EncryptionIdentity.fromMap(Map<String, dynamic> map) {
-    return EncryptionIdentity(
-      userAssignedIdentityResourceId: (() { final guardedValue = map['userAssignedIdentityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userAssignedIdentityResourceId: pulumi.decodeOptionalInput(
+        map['userAssignedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

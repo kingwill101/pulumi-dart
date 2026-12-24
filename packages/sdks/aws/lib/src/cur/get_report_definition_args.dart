@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReportDefinition.
 /// {@endtemplate}
 /// {@macro pulumi_cur_get_report_definition_get_report_definition_args_doc}
-class GetReportDefinitionArgs {
+class const GetReportDefinitionArgs({
   /// Name of the report definition to match.
-  final pulumi.Input<String> reportName;
+  required final pulumi.Input<String> reportName,
+
   /// Map of key-value pairs assigned to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetReportDefinitionArgs].
-  /// [reportName] Name of the report definition to match.
-  /// [tags] Map of key-value pairs assigned to the resource.
-  const GetReportDefinitionArgs({
-    required this.reportName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'reportName': reportName,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'reportName': reportName, 'tags': ?tags};
   }
 
-  factory GetReportDefinitionArgs.fromMap(Map<String, dynamic> map) {
-    return GetReportDefinitionArgs(
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

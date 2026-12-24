@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates which kind of Arc machine placement on-premises, such as HCI, SCVMM or VMware etc.
-enum ArcKindEnum implements pulumi.PulumiEnum<String> {
+enum ArcKindEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAVS("AVS"),
   valueHCI("HCI"),
   valueSCVMM("SCVMM"),
@@ -10,16 +11,14 @@ enum ArcKindEnum implements pulumi.PulumiEnum<String> {
   valueGCP("GCP"),
   valueAWS("AWS");
 
-  const ArcKindEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ArcKindEnum fromValue(String value) {
-    for (final item in ArcKindEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ArcKindEnum value: $value');
-  }
+  static ArcKindEnum fromValue(String value) => switch (value) {
+    "AVS" => .valueAVS,
+    "HCI" => .valueHCI,
+    "SCVMM" => .valueSCVMM,
+    "VMware" => .valueVMware,
+    "EPS" => .valueEPS,
+    "GCP" => .valueGCP,
+    "AWS" => .valueAWS,
+    _ => throw ArgumentError('Unknown ArcKindEnum value: $value'),
+  };
 }

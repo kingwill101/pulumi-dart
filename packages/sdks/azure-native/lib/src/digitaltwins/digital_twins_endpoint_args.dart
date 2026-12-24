@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DigitalTwinsEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_digitaltwins_digital_twins_endpoint_args_doc}
-class DigitalTwinsEndpointArgs {
+class const DigitalTwinsEndpointArgs({
   /// Name of Endpoint Resource.
-  final pulumi.Input<String?>? endpointName;
+  final pulumi.Input<String?>? endpointName,
+
   /// DigitalTwinsInstance endpoint resource properties.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group that contains the DigitalTwinsInstance.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the DigitalTwinsInstance.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [DigitalTwinsEndpointArgs].
-  /// [endpointName] Name of Endpoint Resource.
-  /// [properties] DigitalTwinsInstance endpoint resource properties.
-  /// [resourceGroupName] The name of the resource group that contains the DigitalTwinsInstance.
-  /// [resourceName] The name of the DigitalTwinsInstance.
-  const DigitalTwinsEndpointArgs({
-    this.endpointName,
-    required this.properties,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': ?endpointName,
@@ -37,12 +28,21 @@ class DigitalTwinsEndpointArgs {
     };
   }
 
-  factory DigitalTwinsEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return DigitalTwinsEndpointArgs(
-      endpointName: (() { final guardedValue = map['endpointName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointName: pulumi.decodeOptionalInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

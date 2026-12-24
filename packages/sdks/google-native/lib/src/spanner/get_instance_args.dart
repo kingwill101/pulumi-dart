@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstance.
 /// {@endtemplate}
 /// {@macro pulumi_spanner_v1_get_instance_args_doc}
-class GetInstanceArgs {
-  final pulumi.Input<String?>? fieldMask;
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInstanceArgs].
-  /// [fieldMask] Optional.
-  /// [instanceId] Required.
-  /// [project] Optional.
-  const GetInstanceArgs({
-    this.fieldMask,
-    required this.instanceId,
-    this.project,
-  });
-
+class const GetInstanceArgs({
+  final pulumi.Input<String?>? fieldMask,
+  required final pulumi.Input<String> instanceId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fieldMask': ?fieldMask,
@@ -29,11 +19,14 @@ class GetInstanceArgs {
     };
   }
 
-  factory GetInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceArgs(
-      fieldMask: (() { final guardedValue = map['fieldMask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fieldMask: pulumi.decodeOptionalInput(
+        map['fieldMask'],
+        pulumi.decodeString,
+      ),
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

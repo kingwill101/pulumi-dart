@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_hub_authorization_rule_args.dart';
 import 'system_data_response.dart';
 
@@ -186,32 +187,44 @@ import 'system_data_response.dart';
 class NotificationHubAuthorizationRule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets a string that describes the claim type
   late final pulumi.Output<String> claimType;
+
   /// Gets a string that describes the claim value
   late final pulumi.Output<String> claimValue;
+
   /// Gets the created time for this rule
   late final pulumi.Output<String> createdTime;
+
   /// Gets a string that describes the authorization rule.
   late final pulumi.Output<String> keyName;
   late final pulumi.Output<String?> location;
+
   /// Gets the last modified time for this rule
   late final pulumi.Output<String> modifiedTime;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets a base64-encoded 256-bit primary key for signing and
   /// validating the SAS token.
   late final pulumi.Output<String?> primaryKey;
+
   /// Gets the revision number for the rule
   late final pulumi.Output<int> revision;
+
   /// Gets or sets the rights associated with the rule.
   late final pulumi.Output<List<String>> rights;
+
   /// Gets a base64-encoded 256-bit primary key for signing and
   /// validating the SAS token.
   late final pulumi.Output<String?> secondaryKey;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -224,11 +237,11 @@ class NotificationHubAuthorizationRule extends pulumi.CustomResource {
     NotificationHubAuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:notificationhubs:NotificationHubAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:notificationhubs:NotificationHubAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     claimType = registerOutput<String>('claimType');
     claimValue = registerOutput<String>('claimValue');
@@ -239,10 +252,26 @@ class NotificationHubAuthorizationRule extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     primaryKey = registerOutput<String?>('primaryKey');
     revision = registerOutput<int>('revision');
-    rights = registerOutput<List<String>>('rights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rights = registerOutput<List<String>>(
+      'rights',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     secondaryKey = registerOutput<String?>('secondaryKey');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -262,13 +291,29 @@ class NotificationHubAuthorizationRule extends pulumi.CustomResource {
     keyName = registerOutput<String>('keyName');
     location = registerOutput<String?>('location');
     modifiedTime = registerOutput<String>('modifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     primaryKey = registerOutput<String?>('primaryKey');
     revision = registerOutput<int>('revision');
-    rights = registerOutput<List<String>>('rights', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rights = registerOutput<List<String>>(
+      'rights',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     secondaryKey = registerOutput<String?>('secondaryKey');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

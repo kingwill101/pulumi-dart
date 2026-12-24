@@ -1,30 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKafkaVersion.
-class GetKafkaVersionResult {
+class const GetKafkaVersionResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<String>? preferredVersions;
-  final String? region;
+  final String? id,
+  final List<String>? preferredVersions,
+  final String? region,
+
   /// Status of the MSK Kafka version eg. `ACTIVE` or `DEPRECATED`.
-  final String? status;
-  final String? version;
-
-  /// Creates a new [GetKafkaVersionResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [preferredVersions] Optional.
-  /// [region] Optional.
-  /// [status] Status of the MSK Kafka version eg. `ACTIVE` or `DEPRECATED`.
-  /// [version] Optional.
-  const GetKafkaVersionResult({
-    this.id,
-    this.preferredVersions,
-    this.region,
-    this.status,
-    this.version,
-  });
-
+  final String? status,
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -35,13 +23,16 @@ class GetKafkaVersionResult {
     };
   }
 
-  factory GetKafkaVersionResult.fromMap(Map<String, dynamic> map) {
-    return GetKafkaVersionResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      preferredVersions: (() { final guardedValue = map['preferredVersions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      preferredVersions: pulumi.decodeOptional(
+        map['preferredVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

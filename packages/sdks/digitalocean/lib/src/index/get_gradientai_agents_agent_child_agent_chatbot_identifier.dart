@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentsAgentChildAgentChatbotIdentifier {
-  final pulumi.Input<String> chatbotId;
-
-  /// Creates a new [GetGradientaiAgentsAgentChildAgentChatbotIdentifier].
-  /// [chatbotId] Required.
-  const GetGradientaiAgentsAgentChildAgentChatbotIdentifier({
-    required this.chatbotId,
-  });
-
+class const GetGradientaiAgentsAgentChildAgentChatbotIdentifier({
+  required final pulumi.Input<String> chatbotId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'chatbotId': chatbotId,
-    };
+    return <String, dynamic>{'chatbotId': chatbotId};
   }
 
-  factory GetGradientaiAgentsAgentChildAgentChatbotIdentifier.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentsAgentChildAgentChatbotIdentifier(
-      chatbotId: pulumi.Input.fromValue(map['chatbotId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chatbotId: pulumi.decodeInput(map['chatbotId'], pulumi.decodeString),
     );
   }
 }

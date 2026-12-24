@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationInteractiveConfiguration {
+class const ApplicationInteractiveConfiguration({
   /// Enables an Apache Livy endpoint that you can connect to and run interactive jobs.
-  final pulumi.Input<bool?>? livyEndpointEnabled;
+  final pulumi.Input<bool?>? livyEndpointEnabled,
+
   /// Enables you to connect an application to Amazon EMR Studio to run interactive workloads in a notebook.
-  final pulumi.Input<bool?>? studioEnabled;
-
-  /// Creates a new [ApplicationInteractiveConfiguration].
-  /// [livyEndpointEnabled] Enables an Apache Livy endpoint that you can connect to and run interactive jobs.
-  /// [studioEnabled] Enables you to connect an application to Amazon EMR Studio to run interactive workloads in a notebook.
-  const ApplicationInteractiveConfiguration({
-    this.livyEndpointEnabled,
-    this.studioEnabled,
-  });
-
+  final pulumi.Input<bool?>? studioEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'livyEndpointEnabled': ?livyEndpointEnabled,
@@ -23,10 +16,16 @@ class ApplicationInteractiveConfiguration {
     };
   }
 
-  factory ApplicationInteractiveConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationInteractiveConfiguration(
-      livyEndpointEnabled: (() { final guardedValue = map['livyEndpointEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      studioEnabled: (() { final guardedValue = map['studioEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      livyEndpointEnabled: pulumi.decodeOptionalInput(
+        map['livyEndpointEnabled'],
+        pulumi.decodeBool,
+      ),
+      studioEnabled: pulumi.decodeOptionalInput(
+        map['studioEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

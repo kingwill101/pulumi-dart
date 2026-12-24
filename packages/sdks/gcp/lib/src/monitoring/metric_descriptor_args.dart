@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metric_descriptor_label.dart';
 import 'metric_descriptor_metadata.dart';
 
@@ -8,35 +9,44 @@ import 'metric_descriptor_metadata.dart';
 /// The set of arguments for MetricDescriptor.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_metric_descriptor_metric_descriptor_args_doc}
-class MetricDescriptorArgs {
+class const MetricDescriptorArgs({
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// A detailed description of the metric, which can be used in documentation.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A concise name for the metric, which can be displayed in user interfaces. Use sentence case without an ending period, for example "Request count".
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The set of labels that can be used to describe a specific instance of this metric type. In order to delete a label, the entire resource must be deleted, then created with the desired labels.
   /// Structure is documented below.
-  final pulumi.Input<List<MetricDescriptorLabel>?>? labels;
+  final pulumi.Input<List<MetricDescriptorLabel>?>? labels,
+
   /// The launch stage of the metric definition.
   /// Possible values are: `LAUNCH_STAGE_UNSPECIFIED`, `UNIMPLEMENTED`, `PRELAUNCH`, `EARLY_ACCESS`, `ALPHA`, `BETA`, `GA`, `DEPRECATED`.
-  final pulumi.Input<String?>? launchStage;
+  final pulumi.Input<String?>? launchStage,
+
   /// Metadata which can be used to guide usage of the metric.
   /// Structure is documented below.
-  final pulumi.Input<MetricDescriptorMetadata?>? metadata;
+  final pulumi.Input<MetricDescriptorMetadata?>? metadata,
+
   /// Whether the metric records instantaneous values, changes to a value, etc. Some combinations of metricKind and valueType might not be supported.
   /// Possible values are: `METRIC_KIND_UNSPECIFIED`, `GAUGE`, `DELTA`, `CUMULATIVE`.
-  final pulumi.Input<String> metricKind;
+  required final pulumi.Input<String> metricKind,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The metric type, including its DNS name prefix. The type is not URL-encoded. All service defined metrics must be prefixed with the service name, in the format of {service name}/{relative metric name}, such as cloudsql.googleapis.com/database/cpu/utilization. The relative metric name must have only upper and lower-case letters, digits, '/' and underscores '_' are allowed. Additionally, the maximum number of characters allowed for the relativeMetricName is 100. All user-defined metric types have the DNS name custom.googleapis.com, external.googleapis.com, or logging.googleapis.com/user/.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The units in which the metric value is reported. It is only applicable if the
   /// valueType is INT64, DOUBLE, or DISTRIBUTION. The unit defines the representation of
   /// the stored metric values.
@@ -54,45 +64,35 @@ class MetricDescriptorArgs {
   /// The supported units are a subset of The Unified Code for Units of Measure standard.
   /// More info can be found in the API documentation
   /// (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.metricDescriptors).
-  final pulumi.Input<String?>? unit;
+  final pulumi.Input<String?>? unit,
+
   /// Whether the measurement is an integer, a floating-point number, etc. Some combinations of metricKind and valueType might not be supported.
   /// Possible values are: `BOOL`, `INT64`, `DOUBLE`, `STRING`, `DISTRIBUTION`.
-  final pulumi.Input<String> valueType;
-
-  /// Creates a new [MetricDescriptorArgs].
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] A detailed description of the metric, which can be used in documentation.
-  /// [displayName] A concise name for the metric, which can be displayed in user interfaces. Use sentence case without an ending period, for example "Request count".
-  /// [labels] The set of labels that can be used to describe a specific instance of this metric type. In order to delete a label, the entire resource must be deleted, then created with the desired labels.
-  /// [launchStage] The launch stage of the metric definition.
-  /// [metadata] Metadata which can be used to guide usage of the metric.
-  /// [metricKind] Whether the metric records instantaneous values, changes to a value, etc. Some combinations of metricKind and valueType might not be supported.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [type] The metric type, including its DNS name prefix. The type is not URL-encoded. All service defined metrics must be prefixed with the service name, in the format of {service name}/{relative metric name}, such as cloudsql.googleapis.com/database/cpu/utilization. The relative metric name must have only upper and lower-case letters, digits, '/' and underscores '_' are allowed. Additionally, the maximum number of characters allowed for the relativeMetricName is 100. All user-defined metric types have the DNS name custom.googleapis.com, external.googleapis.com, or logging.googleapis.com/user/.
-  /// [unit] The units in which the metric value is reported. It is only applicable if the
-  /// [valueType] Whether the measurement is an integer, a floating-point number, etc. Some combinations of metricKind and valueType might not be supported.
-  const MetricDescriptorArgs({
-    this.deletionPolicy,
-    this.description,
-    this.displayName,
-    this.labels,
-    this.launchStage,
-    this.metadata,
-    required this.metricKind,
-    this.project,
-    required this.type,
-    this.unit,
-    required this.valueType,
-  });
-
+  required final pulumi.Input<String> valueType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
       'description': ?description,
       'displayName': ?displayName,
-      'labels': ?pulumi.Input.mapOptionalInputValue<List<MetricDescriptorLabel>, List<Map<String, dynamic>>>(labels, (value) => pulumi.Input.encodeList<MetricDescriptorLabel, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'labels':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MetricDescriptorLabel>,
+            List<Map<String, dynamic>>
+          >(
+            labels,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MetricDescriptorLabel,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'launchStage': ?launchStage,
-      'metadata': ?pulumi.Input.mapOptionalInputValue<MetricDescriptorMetadata, Map<String, dynamic>>(metadata, (value) => value.toMap()),
+      'metadata':
+          ?pulumi.Input.mapOptionalInputValue<
+            MetricDescriptorMetadata,
+            Map<String, dynamic>
+          >(metadata, (value) => value.toMap()),
       'metricKind': metricKind,
       'project': ?project,
       'type': type,
@@ -101,19 +101,38 @@ class MetricDescriptorArgs {
     };
   }
 
-  factory MetricDescriptorArgs.fromMap(Map<String, dynamic> map) {
-    return MetricDescriptorArgs(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MetricDescriptorLabel>(guardedValue, (value) => MetricDescriptorLabel.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      launchStage: (() { final guardedValue = map['launchStage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MetricDescriptorMetadata.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      metricKind: pulumi.Input.fromValue(map['metricKind'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      unit: (() { final guardedValue = map['unit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      valueType: pulumi.Input.fromValue(map['valueType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) =>
+            pulumi.decodeObjectList(value, MetricDescriptorLabel.fromMap),
+      ),
+      launchStage: pulumi.decodeOptionalInput(
+        map['launchStage'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalObjectInput(
+        map['metadata'],
+        MetricDescriptorMetadata.fromMap,
+      ),
+      metricKind: pulumi.decodeInput(map['metricKind'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      unit: pulumi.decodeOptionalInput(map['unit'], pulumi.decodeString),
+      valueType: pulumi.decodeInput(map['valueType'], pulumi.decodeString),
     );
   }
 }

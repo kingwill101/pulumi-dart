@@ -1,39 +1,61 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firewall_firewall_status_capacity_usage_summary_cidr_ip_set_reference.dart';
 
-class GetFirewallFirewallStatusCapacityUsageSummaryCidr {
+class const GetFirewallFirewallStatusCapacityUsageSummaryCidr({
   /// Available number of CIDR blocks available for use by the IP set references in a firewall.
-  final pulumi.Input<int> availableCidrCount;
+  required final pulumi.Input<int> availableCidrCount,
+
   /// List of IP set references used by a firewall.
-  final pulumi.Input<List<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference>> ipSetReferences;
+  required final pulumi.Input<
+    List<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference>
+  >
+  ipSetReferences,
+
   /// Number of CIDR blocks used by the IP set references in a firewall.
-  final pulumi.Input<int> utilizedCidrCount;
-
-  /// Creates a new [GetFirewallFirewallStatusCapacityUsageSummaryCidr].
-  /// [availableCidrCount] Available number of CIDR blocks available for use by the IP set references in a firewall.
-  /// [ipSetReferences] List of IP set references used by a firewall.
-  /// [utilizedCidrCount] Number of CIDR blocks used by the IP set references in a firewall.
-  const GetFirewallFirewallStatusCapacityUsageSummaryCidr({
-    required this.availableCidrCount,
-    required this.ipSetReferences,
-    required this.utilizedCidrCount,
-  });
-
+  required final pulumi.Input<int> utilizedCidrCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availableCidrCount': availableCidrCount,
-      'ipSetReferences': pulumi.Input.mapInputValue<List<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference>, List<Map<String, dynamic>>>(ipSetReferences, (value) => pulumi.Input.encodeList<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipSetReferences':
+          pulumi.Input.mapInputValue<
+            List<
+              GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference
+            >,
+            List<Map<String, dynamic>>
+          >(
+            ipSetReferences,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'utilizedCidrCount': utilizedCidrCount,
     };
   }
 
-  factory GetFirewallFirewallStatusCapacityUsageSummaryCidr.fromMap(Map<String, dynamic> map) {
-    return GetFirewallFirewallStatusCapacityUsageSummaryCidr(
-      availableCidrCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['availableCidrCount'])),
-      ipSetReferences: pulumi.Input.fromValue(pulumi.Input.decodeList<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference>(map['ipSetReferences']!, (value) => GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference.fromMap((value as Map).cast<String, dynamic>()))),
-      utilizedCidrCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['utilizedCidrCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availableCidrCount: pulumi.decodeInput(
+        map['availableCidrCount'],
+        pulumi.decodeInt,
+      ),
+      ipSetReferences: pulumi.decodeInput(
+        map['ipSetReferences'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference
+              .fromMap,
+        ),
+      ),
+      utilizedCidrCount: pulumi.decodeInput(
+        map['utilizedCidrCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_perimeter_dry_run_ingress_policy_args.dart';
 import 'service_perimeter_dry_run_ingress_policy_ingress_from.dart';
 import 'service_perimeter_dry_run_ingress_policy_ingress_to.dart';
@@ -27,6 +28,7 @@ import 'service_perimeter_dry_run_ingress_policy_state.dart';
 class ServicePerimeterDryRunIngressPolicy extends pulumi.CustomResource {
   /// The name of the Access Policy this resource belongs to.
   late final pulumi.Output<String> accessPolicyId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -34,18 +36,25 @@ class ServicePerimeterDryRunIngressPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The perimeter etag is internally used to prevent overwriting the list of policies on PATCH calls. It is retrieved from the same GET perimeter API call that's used to get the current list of policies. The policy defined in this resource is added or removed from that list, and then this etag is sent with the PATCH call along with the updated policies.
   late final pulumi.Output<String> etag;
+
   /// Defines the conditions on the source of a request causing this `IngressPolicy`
   /// to apply.
   /// Structure is documented below.
-  late final pulumi.Output<ServicePerimeterDryRunIngressPolicyIngressFrom?> ingressFrom;
+  late final pulumi.Output<ServicePerimeterDryRunIngressPolicyIngressFrom?>
+  ingressFrom;
+
   /// Defines the conditions on the `ApiOperation` and request destination that cause
   /// this `IngressPolicy` to apply.
   /// Structure is documented below.
-  late final pulumi.Output<ServicePerimeterDryRunIngressPolicyIngressTo?> ingressTo;
+  late final pulumi.Output<ServicePerimeterDryRunIngressPolicyIngressTo?>
+  ingressTo;
+
   /// The name of the Service Perimeter to add this resource to.
   late final pulumi.Output<String> perimeter;
+
   /// Human readable title. Must be unique within the perimeter. Does not affect behavior.
   late final pulumi.Output<String?> title;
 
@@ -58,16 +67,29 @@ class ServicePerimeterDryRunIngressPolicy extends pulumi.CustomResource {
     ServicePerimeterDryRunIngressPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/servicePerimeterDryRunIngressPolicy:ServicePerimeterDryRunIngressPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:accesscontextmanager/servicePerimeterDryRunIngressPolicy:ServicePerimeterDryRunIngressPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    ingressFrom = registerOutput<ServicePerimeterDryRunIngressPolicyIngressFrom?>('ingressFrom', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePerimeterDryRunIngressPolicyIngressFrom.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingressTo = registerOutput<ServicePerimeterDryRunIngressPolicyIngressTo?>('ingressTo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePerimeterDryRunIngressPolicyIngressTo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressFrom =
+        registerOutput<ServicePerimeterDryRunIngressPolicyIngressFrom?>(
+          'ingressFrom',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ServicePerimeterDryRunIngressPolicyIngressFrom.fromMap,
+          ),
+        );
+    ingressTo = registerOutput<ServicePerimeterDryRunIngressPolicyIngressTo?>(
+      'ingressTo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServicePerimeterDryRunIngressPolicyIngressTo.fromMap,
+      ),
+    );
     perimeter = registerOutput<String>('perimeter');
     title = registerOutput<String?>('title');
   }
@@ -91,16 +113,29 @@ class ServicePerimeterDryRunIngressPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/servicePerimeterDryRunIngressPolicy:ServicePerimeterDryRunIngressPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:accesscontextmanager/servicePerimeterDryRunIngressPolicy:ServicePerimeterDryRunIngressPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    ingressFrom = registerOutput<ServicePerimeterDryRunIngressPolicyIngressFrom?>('ingressFrom', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePerimeterDryRunIngressPolicyIngressFrom.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingressTo = registerOutput<ServicePerimeterDryRunIngressPolicyIngressTo?>('ingressTo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePerimeterDryRunIngressPolicyIngressTo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressFrom =
+        registerOutput<ServicePerimeterDryRunIngressPolicyIngressFrom?>(
+          'ingressFrom',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ServicePerimeterDryRunIngressPolicyIngressFrom.fromMap,
+          ),
+        );
+    ingressTo = registerOutput<ServicePerimeterDryRunIngressPolicyIngressTo?>(
+      'ingressTo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServicePerimeterDryRunIngressPolicyIngressTo.fromMap,
+      ),
+    );
     perimeter = registerOutput<String>('perimeter');
     title = registerOutput<String?>('title');
   }
@@ -117,8 +152,21 @@ class ServicePerimeterDryRunIngressPolicy extends pulumi.CustomResource {
     accessPolicyId = registerOutput<String>('accessPolicyId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     etag = registerOutput<String>('etag');
-    ingressFrom = registerOutput<ServicePerimeterDryRunIngressPolicyIngressFrom?>('ingressFrom', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePerimeterDryRunIngressPolicyIngressFrom.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingressTo = registerOutput<ServicePerimeterDryRunIngressPolicyIngressTo?>('ingressTo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServicePerimeterDryRunIngressPolicyIngressTo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ingressFrom =
+        registerOutput<ServicePerimeterDryRunIngressPolicyIngressFrom?>(
+          'ingressFrom',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ServicePerimeterDryRunIngressPolicyIngressFrom.fromMap,
+          ),
+        );
+    ingressTo = registerOutput<ServicePerimeterDryRunIngressPolicyIngressTo?>(
+      'ingressTo',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServicePerimeterDryRunIngressPolicyIngressTo.fromMap,
+      ),
+    );
     perimeter = registerOutput<String>('perimeter');
     title = registerOutput<String?>('title');
   }

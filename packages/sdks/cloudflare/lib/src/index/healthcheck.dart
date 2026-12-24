@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'healthcheck_args.dart';
 import 'healthcheck_http_config.dart';
 import 'healthcheck_state.dart';
@@ -368,37 +369,52 @@ import 'healthcheck_tcp_config.dart';
 class Healthcheck extends pulumi.CustomResource {
   /// The hostname or IP address of the origin server to run health checks on.
   late final pulumi.Output<String> address;
+
   /// A list of regions from which to run health checks. Null means Cloudflare will pick a default region.
   late final pulumi.Output<List<String>?> checkRegions;
+
   /// The number of consecutive fails required from a health check before changing the health to unhealthy.
   late final pulumi.Output<int> consecutiveFails;
+
   /// The number of consecutive successes required from a health check before changing the health to healthy.
   late final pulumi.Output<int> consecutiveSuccesses;
   late final pulumi.Output<String> createdOn;
+
   /// A human-readable description of the health check.
   late final pulumi.Output<String> description;
+
   /// The current failure reason if status is unhealthy.
   late final pulumi.Output<String> failureReason;
+
   /// Parameters specific to an HTTP or HTTPS health check.
   late final pulumi.Output<HealthcheckHttpConfig> httpConfig;
+
   /// The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations.
   late final pulumi.Output<int> interval;
   late final pulumi.Output<String> modifiedOn;
+
   /// A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed.
   late final pulumi.Output<String> name;
+
   /// The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately.
   late final pulumi.Output<int> retries;
+
   /// The current status of the origin server according to the health check.
   /// Available values: "unknown", "healthy", "unhealthy", "suspended".
   late final pulumi.Output<String> status;
+
   /// If suspended, no health checks are sent to the origin.
   late final pulumi.Output<bool> suspended;
+
   /// Parameters specific to TCP health check.
   late final pulumi.Output<HealthcheckTcpConfig> tcpConfig;
+
   /// The timeout (in seconds) before marking the health check as failed.
   late final pulumi.Output<int> timeout;
+
   /// The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'.
   late final pulumi.Output<String> type;
+
   /// Identifier
   late final pulumi.Output<String> zoneId;
 
@@ -411,26 +427,40 @@ class Healthcheck extends pulumi.CustomResource {
     HealthcheckArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/healthcheck:Healthcheck',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/healthcheck:Healthcheck',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     address = registerOutput<String>('address');
-    checkRegions = registerOutput<List<String>?>('checkRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    checkRegions = registerOutput<List<String>?>(
+      'checkRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     consecutiveFails = registerOutput<int>('consecutiveFails');
     consecutiveSuccesses = registerOutput<int>('consecutiveSuccesses');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     failureReason = registerOutput<String>('failureReason');
-    httpConfig = registerOutput<HealthcheckHttpConfig>('httpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HealthcheckHttpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpConfig = registerOutput<HealthcheckHttpConfig>(
+      'httpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HealthcheckHttpConfig.fromMap),
+    );
     interval = registerOutput<int>('interval');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     retries = registerOutput<int>('retries');
     status = registerOutput<String>('status');
     suspended = registerOutput<bool>('suspended');
-    tcpConfig = registerOutput<HealthcheckTcpConfig>('tcpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HealthcheckTcpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tcpConfig = registerOutput<HealthcheckTcpConfig>(
+      'tcpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HealthcheckTcpConfig.fromMap),
+    );
     timeout = registerOutput<int>('timeout');
     type = registerOutput<String>('type');
     zoneId = registerOutput<String>('zoneId');
@@ -455,26 +485,40 @@ class Healthcheck extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/healthcheck:Healthcheck',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/healthcheck:Healthcheck',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     address = registerOutput<String>('address');
-    checkRegions = registerOutput<List<String>?>('checkRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    checkRegions = registerOutput<List<String>?>(
+      'checkRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     consecutiveFails = registerOutput<int>('consecutiveFails');
     consecutiveSuccesses = registerOutput<int>('consecutiveSuccesses');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     failureReason = registerOutput<String>('failureReason');
-    httpConfig = registerOutput<HealthcheckHttpConfig>('httpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HealthcheckHttpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpConfig = registerOutput<HealthcheckHttpConfig>(
+      'httpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HealthcheckHttpConfig.fromMap),
+    );
     interval = registerOutput<int>('interval');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     retries = registerOutput<int>('retries');
     status = registerOutput<String>('status');
     suspended = registerOutput<bool>('suspended');
-    tcpConfig = registerOutput<HealthcheckTcpConfig>('tcpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HealthcheckTcpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tcpConfig = registerOutput<HealthcheckTcpConfig>(
+      'tcpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HealthcheckTcpConfig.fromMap),
+    );
     timeout = registerOutput<int>('timeout');
     type = registerOutput<String>('type');
     zoneId = registerOutput<String>('zoneId');
@@ -490,20 +534,34 @@ class Healthcheck extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     address = registerOutput<String>('address');
-    checkRegions = registerOutput<List<String>?>('checkRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    checkRegions = registerOutput<List<String>?>(
+      'checkRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     consecutiveFails = registerOutput<int>('consecutiveFails');
     consecutiveSuccesses = registerOutput<int>('consecutiveSuccesses');
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     failureReason = registerOutput<String>('failureReason');
-    httpConfig = registerOutput<HealthcheckHttpConfig>('httpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HealthcheckHttpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpConfig = registerOutput<HealthcheckHttpConfig>(
+      'httpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HealthcheckHttpConfig.fromMap),
+    );
     interval = registerOutput<int>('interval');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     retries = registerOutput<int>('retries');
     status = registerOutput<String>('status');
     suspended = registerOutput<bool>('suspended');
-    tcpConfig = registerOutput<HealthcheckTcpConfig>('tcpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HealthcheckTcpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tcpConfig = registerOutput<HealthcheckTcpConfig>(
+      'tcpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HealthcheckTcpConfig.fromMap),
+    );
     timeout = registerOutput<int>('timeout');
     type = registerOutput<String>('type');
     zoneId = registerOutput<String>('zoneId');

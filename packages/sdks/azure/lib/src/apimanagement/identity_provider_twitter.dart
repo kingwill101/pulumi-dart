@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_provider_twitter_args.dart';
 import 'identity_provider_twitter_state.dart';
 
@@ -257,10 +258,13 @@ import 'identity_provider_twitter_state.dart';
 class IdentityProviderTwitter extends pulumi.CustomResource {
   /// App Consumer API key for Twitter.
   late final pulumi.Output<String> apiKey;
+
   /// The Name of the API Management Service where this Twitter Identity Provider should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// App Consumer API secret key for Twitter.
   late final pulumi.Output<String> apiSecretKey;
+
   /// The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -273,12 +277,12 @@ class IdentityProviderTwitter extends pulumi.CustomResource {
     IdentityProviderTwitterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/identityProviderTwitter:IdentityProviderTwitter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'apiSecretKey'],
-        ) {
+         'azure:apimanagement/identityProviderTwitter:IdentityProviderTwitter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['apiKey', 'apiSecretKey'],
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     apiManagementName = registerOutput<String>('apiManagementName');
     apiSecretKey = registerOutput<String>('apiSecretKey', isSecret: true);
@@ -304,11 +308,11 @@ class IdentityProviderTwitter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/identityProviderTwitter:IdentityProviderTwitter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/identityProviderTwitter:IdentityProviderTwitter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     apiManagementName = registerOutput<String>('apiManagementName');
     apiSecretKey = registerOutput<String>('apiSecretKey', isSecret: true);
@@ -322,7 +326,7 @@ class IdentityProviderTwitter extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey', 'apiSecretKey'],
+        additionalSecretOutputs: const ['apiKey', 'apiSecretKey'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);

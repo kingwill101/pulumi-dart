@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntegrationRuntimeConnectionInfo.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_get_integration_runtime_connection_info_args_doc}
-class GetIntegrationRuntimeConnectionInfoArgs {
+class const GetIntegrationRuntimeConnectionInfoArgs({
   /// Integration runtime name
-  final pulumi.Input<String> integrationRuntimeName;
+  required final pulumi.Input<String> integrationRuntimeName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetIntegrationRuntimeConnectionInfoArgs].
-  /// [integrationRuntimeName] Integration runtime name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the workspace.
-  const GetIntegrationRuntimeConnectionInfoArgs({
-    required this.integrationRuntimeName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationRuntimeName': integrationRuntimeName,
@@ -32,11 +24,20 @@ class GetIntegrationRuntimeConnectionInfoArgs {
     };
   }
 
-  factory GetIntegrationRuntimeConnectionInfoArgs.fromMap(Map<String, dynamic> map) {
-    return GetIntegrationRuntimeConnectionInfoArgs(
-      integrationRuntimeName: pulumi.Input.fromValue(map['integrationRuntimeName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationRuntimeName: pulumi.decodeInput(
+        map['integrationRuntimeName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

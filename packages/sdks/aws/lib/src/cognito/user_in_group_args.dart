@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for UserInGroup.
 /// {@endtemplate}
 /// {@macro pulumi_cognito_user_in_group_user_in_group_args_doc}
-class UserInGroupArgs {
+class const UserInGroupArgs({
   /// The name of the group to which the user is to be added.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The user pool ID of the user and group.
-  final pulumi.Input<String> userPoolId;
+  required final pulumi.Input<String> userPoolId,
+
   /// The username of the user to be added to the group.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [UserInGroupArgs].
-  /// [groupName] The name of the group to which the user is to be added.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [userPoolId] The user pool ID of the user and group.
-  /// [username] The username of the user to be added to the group.
-  const UserInGroupArgs({
-    required this.groupName,
-    this.region,
-    required this.userPoolId,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': groupName,
@@ -37,12 +28,12 @@ class UserInGroupArgs {
     };
   }
 
-  factory UserInGroupArgs.fromMap(Map<String, dynamic> map) {
-    return UserInGroupArgs(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userPoolId: pulumi.Input.fromValue(map['userPoolId'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      userPoolId: pulumi.decodeInput(map['userPoolId'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

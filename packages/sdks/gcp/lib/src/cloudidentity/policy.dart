@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_args.dart';
 import 'policy_policy_query.dart';
 import 'policy_setting.dart';
@@ -263,6 +264,7 @@ import 'policy_state.dart';
 class Policy extends pulumi.CustomResource {
   /// The customer that the Policy belongs to. Format: `customers/{customer_id}`.
   late final pulumi.Output<String> customer;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -270,11 +272,14 @@ class Policy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The resource name of the Policy. Format: `policies/{policy_id}`.
   late final pulumi.Output<String> name;
+
   /// The PolicyQuery the Setting applies to.
   /// Structure is documented below.
   late final pulumi.Output<PolicyPolicyQuery> policyQuery;
+
   /// The Setting configured by this Policy.
   /// Structure is documented below.
   late final pulumi.Output<PolicySetting> setting;
@@ -283,21 +288,25 @@ class Policy extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Policy]. {@macro pulumi_cloudidentity_policy_policy_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Policy(
-    String name, {
-    PolicyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:cloudidentity/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Policy(String name, {PolicyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:cloudidentity/policy:Policy',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
-    policyQuery = registerOutput<PolicyPolicyQuery>('policyQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPolicyQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    setting = registerOutput<PolicySetting>('setting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policyQuery = registerOutput<PolicyPolicyQuery>(
+      'policyQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPolicyQuery.fromMap),
+    );
+    setting = registerOutput<PolicySetting>(
+      'setting',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PolicySetting.fromMap),
+    );
   }
 
   /// Gets an existing [Policy] resource's state with the given [name] and [id].
@@ -319,16 +328,23 @@ class Policy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/policy:Policy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:cloudidentity/policy:Policy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
-    policyQuery = registerOutput<PolicyPolicyQuery>('policyQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPolicyQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    setting = registerOutput<PolicySetting>('setting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policyQuery = registerOutput<PolicyPolicyQuery>(
+      'policyQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPolicyQuery.fromMap),
+    );
+    setting = registerOutput<PolicySetting>(
+      'setting',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PolicySetting.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Policy] resource.
@@ -342,8 +358,15 @@ class Policy extends pulumi.CustomResource {
       ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
-    policyQuery = registerOutput<PolicyPolicyQuery>('policyQuery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyPolicyQuery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    setting = registerOutput<PolicySetting>('setting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicySetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    policyQuery = registerOutput<PolicyPolicyQuery>(
+      'policyQuery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyPolicyQuery.fromMap),
+    );
+    setting = registerOutput<PolicySetting>(
+      'setting',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, PolicySetting.fromMap),
+    );
   }
 }

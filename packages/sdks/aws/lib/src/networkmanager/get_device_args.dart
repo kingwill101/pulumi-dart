@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDevice.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_get_device_get_device_args_doc}
-class GetDeviceArgs {
+class const GetDeviceArgs({
   /// ID of the device.
-  final pulumi.Input<String> deviceId;
+  required final pulumi.Input<String> deviceId,
+
   /// ID of the global network.
-  final pulumi.Input<String> globalNetworkId;
+  required final pulumi.Input<String> globalNetworkId,
+
   /// Key-value tags for the device.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetDeviceArgs].
-  /// [deviceId] ID of the device.
-  /// [globalNetworkId] ID of the global network.
-  /// [tags] Key-value tags for the device.
-  const GetDeviceArgs({
-    required this.deviceId,
-    required this.globalNetworkId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceId': deviceId,
@@ -32,11 +24,17 @@ class GetDeviceArgs {
     };
   }
 
-  factory GetDeviceArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeviceArgs(
-      deviceId: pulumi.Input.fromValue(map['deviceId'] as String),
-      globalNetworkId: pulumi.Input.fromValue(map['globalNetworkId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceId: pulumi.decodeInput(map['deviceId'], pulumi.decodeString),
+      globalNetworkId: pulumi.decodeInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobStatistics5Response {
+class const JobStatistics5Response({
   /// Number of logical bytes copied to the destination table.
-  final pulumi.Input<String> copiedLogicalBytes;
+  required final pulumi.Input<String> copiedLogicalBytes,
+
   /// Number of rows copied to the destination table.
-  final pulumi.Input<String> copiedRows;
-
-  /// Creates a new [JobStatistics5Response].
-  /// [copiedLogicalBytes] Number of logical bytes copied to the destination table.
-  /// [copiedRows] Number of rows copied to the destination table.
-  const JobStatistics5Response({
-    required this.copiedLogicalBytes,
-    required this.copiedRows,
-  });
-
+  required final pulumi.Input<String> copiedRows,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'copiedLogicalBytes': copiedLogicalBytes,
@@ -23,10 +16,13 @@ class JobStatistics5Response {
     };
   }
 
-  factory JobStatistics5Response.fromMap(Map<String, dynamic> map) {
-    return JobStatistics5Response(
-      copiedLogicalBytes: pulumi.Input.fromValue(map['copiedLogicalBytes'] as String),
-      copiedRows: pulumi.Input.fromValue(map['copiedRows'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copiedLogicalBytes: pulumi.decodeInput(
+        map['copiedLogicalBytes'],
+        pulumi.decodeString,
+      ),
+      copiedRows: pulumi.decodeInput(map['copiedRows'], pulumi.decodeString),
     );
   }
 }

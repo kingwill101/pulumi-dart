@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'portal_tenant_configuration_args.dart';
 import 'portal_tenant_configuration_state.dart';
 
@@ -144,12 +145,14 @@ class PortalTenantConfiguration extends pulumi.CustomResource {
     PortalTenantConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/portalTenantConfiguration:PortalTenantConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    privateMarkdownStorageEnforced = registerOutput<bool>('privateMarkdownStorageEnforced');
+         'azure:core/portalTenantConfiguration:PortalTenantConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    privateMarkdownStorageEnforced = registerOutput<bool>(
+      'privateMarkdownStorageEnforced',
+    );
   }
 
   /// Gets an existing [PortalTenantConfiguration] resource's state with the given [name] and [id].
@@ -171,12 +174,14 @@ class PortalTenantConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/portalTenantConfiguration:PortalTenantConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    privateMarkdownStorageEnforced = registerOutput<bool>('privateMarkdownStorageEnforced');
+         'azure:core/portalTenantConfiguration:PortalTenantConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    privateMarkdownStorageEnforced = registerOutput<bool>(
+      'privateMarkdownStorageEnforced',
+    );
   }
 
   /// Creates a typed reference to an existing [PortalTenantConfiguration] resource.
@@ -188,6 +193,8 @@ class PortalTenantConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    privateMarkdownStorageEnforced = registerOutput<bool>('privateMarkdownStorageEnforced');
+    privateMarkdownStorageEnforced = registerOutput<bool>(
+      'privateMarkdownStorageEnforced',
+    );
   }
 }

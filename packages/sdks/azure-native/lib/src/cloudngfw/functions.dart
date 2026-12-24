@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_object_global_rulestack_args.dart';
 import 'get_certificate_object_global_rulestack_result.dart';
 import 'get_certificate_object_local_rulestack_args.dart';
@@ -76,7 +77,8 @@ import 'list_palo_alto_networks_cloudngfw_operation_support_info_result.dart';
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_get_certificate_object_global_rulestack_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCertificateObjectGlobalRulestackResult> getCertificateObjectGlobalRulestack(
+Future<GetCertificateObjectGlobalRulestackResult>
+getCertificateObjectGlobalRulestack(
   GetCertificateObjectGlobalRulestackArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -89,15 +91,18 @@ Future<GetCertificateObjectGlobalRulestackResult> getCertificateObjectGlobalRule
   return GetCertificateObjectGlobalRulestackResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateObjectGlobalRulestackResult> getCertificateObjectGlobalRulestackOutput(
+pulumi.Output<GetCertificateObjectGlobalRulestackResult>
+getCertificateObjectGlobalRulestackOutput(
   GetCertificateObjectGlobalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getCertificateObjectGlobalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateObjectGlobalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getCertificateObjectGlobalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateObjectGlobalRulestackResult.fromMap);
 }
 
 /// Get a CertificateObjectLocalRulestackResource
@@ -107,7 +112,8 @@ pulumi.Output<GetCertificateObjectGlobalRulestackResult> getCertificateObjectGlo
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_get_certificate_object_local_rulestack_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetCertificateObjectLocalRulestackResult> getCertificateObjectLocalRulestack(
+Future<GetCertificateObjectLocalRulestackResult>
+getCertificateObjectLocalRulestack(
   GetCertificateObjectLocalRulestackArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -120,15 +126,18 @@ Future<GetCertificateObjectLocalRulestackResult> getCertificateObjectLocalRulest
   return GetCertificateObjectLocalRulestackResult.fromMap(result);
 }
 
-pulumi.Output<GetCertificateObjectLocalRulestackResult> getCertificateObjectLocalRulestackOutput(
+pulumi.Output<GetCertificateObjectLocalRulestackResult>
+getCertificateObjectLocalRulestackOutput(
   GetCertificateObjectLocalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getCertificateObjectLocalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateObjectLocalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getCertificateObjectLocalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateObjectLocalRulestackResult.fromMap);
 }
 
 /// Get a FirewallResource
@@ -155,11 +164,13 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
   GetFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallResult.fromMap);
 }
 
 /// Get Global Rulestack associated with the Firewall
@@ -182,15 +193,18 @@ Future<GetFirewallGlobalRulestackResult> getFirewallGlobalRulestack(
   return GetFirewallGlobalRulestackResult.fromMap(result);
 }
 
-pulumi.Output<GetFirewallGlobalRulestackResult> getFirewallGlobalRulestackOutput(
+pulumi.Output<GetFirewallGlobalRulestackResult>
+getFirewallGlobalRulestackOutput(
   GetFirewallGlobalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getFirewallGlobalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallGlobalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getFirewallGlobalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallGlobalRulestackResult.fromMap);
 }
 
 /// Log Profile for Firewall
@@ -217,11 +231,13 @@ pulumi.Output<GetFirewallLogProfileResult> getFirewallLogProfileOutput(
   GetFirewallLogProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getFirewallLogProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallLogProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getFirewallLogProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallLogProfileResult.fromMap);
 }
 
 /// support info for firewall.
@@ -248,11 +264,13 @@ pulumi.Output<GetFirewallSupportInfoResult> getFirewallSupportInfoOutput(
   GetFirewallSupportInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getFirewallSupportInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallSupportInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getFirewallSupportInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallSupportInfoResult.fromMap);
 }
 
 /// Get a FqdnListGlobalRulestackResource
@@ -275,15 +293,18 @@ Future<GetFqdnListGlobalRulestackResult> getFqdnListGlobalRulestack(
   return GetFqdnListGlobalRulestackResult.fromMap(result);
 }
 
-pulumi.Output<GetFqdnListGlobalRulestackResult> getFqdnListGlobalRulestackOutput(
+pulumi.Output<GetFqdnListGlobalRulestackResult>
+getFqdnListGlobalRulestackOutput(
   GetFqdnListGlobalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getFqdnListGlobalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFqdnListGlobalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getFqdnListGlobalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFqdnListGlobalRulestackResult.fromMap);
 }
 
 /// Get a FqdnListLocalRulestackResource
@@ -310,11 +331,13 @@ pulumi.Output<GetFqdnListLocalRulestackResult> getFqdnListLocalRulestackOutput(
   GetFqdnListLocalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getFqdnListLocalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFqdnListLocalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getFqdnListLocalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFqdnListLocalRulestackResult.fromMap);
 }
 
 /// Get a GlobalRulestackResource
@@ -341,11 +364,13 @@ pulumi.Output<GetGlobalRulestackResult> getGlobalRulestackOutput(
   GetGlobalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getGlobalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getGlobalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalRulestackResult.fromMap);
 }
 
 /// Get changelog
@@ -368,15 +393,18 @@ Future<GetGlobalRulestackChangeLogResult> getGlobalRulestackChangeLog(
   return GetGlobalRulestackChangeLogResult.fromMap(result);
 }
 
-pulumi.Output<GetGlobalRulestackChangeLogResult> getGlobalRulestackChangeLogOutput(
+pulumi.Output<GetGlobalRulestackChangeLogResult>
+getGlobalRulestackChangeLogOutput(
   GetGlobalRulestackChangeLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getGlobalRulestackChangeLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalRulestackChangeLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getGlobalRulestackChangeLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalRulestackChangeLogResult.fromMap);
 }
 
 /// Get a LocalRulesResource
@@ -403,11 +431,13 @@ pulumi.Output<GetLocalRuleResult> getLocalRuleOutput(
   GetLocalRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getLocalRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getLocalRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalRuleResult.fromMap);
 }
 
 /// Get counters
@@ -434,11 +464,13 @@ pulumi.Output<GetLocalRuleCountersResult> getLocalRuleCountersOutput(
   GetLocalRuleCountersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getLocalRuleCounters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalRuleCountersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getLocalRuleCounters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalRuleCountersResult.fromMap);
 }
 
 /// Get a LocalRulestackResource
@@ -465,11 +497,13 @@ pulumi.Output<GetLocalRulestackResult> getLocalRulestackOutput(
   GetLocalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getLocalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getLocalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalRulestackResult.fromMap);
 }
 
 /// Get changelog
@@ -492,15 +526,18 @@ Future<GetLocalRulestackChangeLogResult> getLocalRulestackChangeLog(
   return GetLocalRulestackChangeLogResult.fromMap(result);
 }
 
-pulumi.Output<GetLocalRulestackChangeLogResult> getLocalRulestackChangeLogOutput(
+pulumi.Output<GetLocalRulestackChangeLogResult>
+getLocalRulestackChangeLogOutput(
   GetLocalRulestackChangeLogArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getLocalRulestackChangeLog',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalRulestackChangeLogResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getLocalRulestackChangeLog',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalRulestackChangeLogResult.fromMap);
 }
 
 /// support info for rulestack.
@@ -523,15 +560,18 @@ Future<GetLocalRulestackSupportInfoResult> getLocalRulestackSupportInfo(
   return GetLocalRulestackSupportInfoResult.fromMap(result);
 }
 
-pulumi.Output<GetLocalRulestackSupportInfoResult> getLocalRulestackSupportInfoOutput(
+pulumi.Output<GetLocalRulestackSupportInfoResult>
+getLocalRulestackSupportInfoOutput(
   GetLocalRulestackSupportInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getLocalRulestackSupportInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalRulestackSupportInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getLocalRulestackSupportInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalRulestackSupportInfoResult.fromMap);
 }
 
 /// Get a PostRulesResource
@@ -558,11 +598,13 @@ pulumi.Output<GetPostRuleResult> getPostRuleOutput(
   GetPostRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getPostRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPostRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getPostRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPostRuleResult.fromMap);
 }
 
 /// Get counters
@@ -589,11 +631,13 @@ pulumi.Output<GetPostRuleCountersResult> getPostRuleCountersOutput(
   GetPostRuleCountersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getPostRuleCounters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPostRuleCountersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getPostRuleCounters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPostRuleCountersResult.fromMap);
 }
 
 /// Get a PreRulesResource
@@ -620,11 +664,13 @@ pulumi.Output<GetPreRuleResult> getPreRuleOutput(
   GetPreRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getPreRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPreRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getPreRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPreRuleResult.fromMap);
 }
 
 /// Get counters
@@ -651,11 +697,13 @@ pulumi.Output<GetPreRuleCountersResult> getPreRuleCountersOutput(
   GetPreRuleCountersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getPreRuleCounters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPreRuleCountersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getPreRuleCounters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPreRuleCountersResult.fromMap);
 }
 
 /// Get a PrefixListGlobalRulestackResource
@@ -678,15 +726,18 @@ Future<GetPrefixListGlobalRulestackResult> getPrefixListGlobalRulestack(
   return GetPrefixListGlobalRulestackResult.fromMap(result);
 }
 
-pulumi.Output<GetPrefixListGlobalRulestackResult> getPrefixListGlobalRulestackOutput(
+pulumi.Output<GetPrefixListGlobalRulestackResult>
+getPrefixListGlobalRulestackOutput(
   GetPrefixListGlobalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getPrefixListGlobalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrefixListGlobalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getPrefixListGlobalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrefixListGlobalRulestackResult.fromMap);
 }
 
 /// Get a PrefixListResource
@@ -709,15 +760,18 @@ Future<GetPrefixListLocalRulestackResult> getPrefixListLocalRulestack(
   return GetPrefixListLocalRulestackResult.fromMap(result);
 }
 
-pulumi.Output<GetPrefixListLocalRulestackResult> getPrefixListLocalRulestackOutput(
+pulumi.Output<GetPrefixListLocalRulestackResult>
+getPrefixListLocalRulestackOutput(
   GetPrefixListLocalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:getPrefixListLocalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrefixListLocalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:getPrefixListLocalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrefixListLocalRulestackResult.fromMap);
 }
 
 /// Get the list of advanced security objects
@@ -727,7 +781,8 @@ pulumi.Output<GetPrefixListLocalRulestackResult> getPrefixListLocalRulestackOutp
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_list_global_rulestack_advanced_security_objects_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListGlobalRulestackAdvancedSecurityObjectsResult> listGlobalRulestackAdvancedSecurityObjects(
+Future<ListGlobalRulestackAdvancedSecurityObjectsResult>
+listGlobalRulestackAdvancedSecurityObjects(
   ListGlobalRulestackAdvancedSecurityObjectsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -740,15 +795,18 @@ Future<ListGlobalRulestackAdvancedSecurityObjectsResult> listGlobalRulestackAdva
   return ListGlobalRulestackAdvancedSecurityObjectsResult.fromMap(result);
 }
 
-pulumi.Output<ListGlobalRulestackAdvancedSecurityObjectsResult> listGlobalRulestackAdvancedSecurityObjectsOutput(
+pulumi.Output<ListGlobalRulestackAdvancedSecurityObjectsResult>
+listGlobalRulestackAdvancedSecurityObjectsOutput(
   ListGlobalRulestackAdvancedSecurityObjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listGlobalRulestackAdvancedSecurityObjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGlobalRulestackAdvancedSecurityObjectsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listGlobalRulestackAdvancedSecurityObjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGlobalRulestackAdvancedSecurityObjectsResult.fromMap);
 }
 
 /// List of AppIds for GlobalRulestack ApiVersion
@@ -775,11 +833,13 @@ pulumi.Output<ListGlobalRulestackAppIdsResult> listGlobalRulestackAppIdsOutput(
   ListGlobalRulestackAppIdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listGlobalRulestackAppIds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGlobalRulestackAppIdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listGlobalRulestackAppIds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGlobalRulestackAppIdsResult.fromMap);
 }
 
 /// List of countries for Rulestack
@@ -802,15 +862,18 @@ Future<ListGlobalRulestackCountriesResult> listGlobalRulestackCountries(
   return ListGlobalRulestackCountriesResult.fromMap(result);
 }
 
-pulumi.Output<ListGlobalRulestackCountriesResult> listGlobalRulestackCountriesOutput(
+pulumi.Output<ListGlobalRulestackCountriesResult>
+listGlobalRulestackCountriesOutput(
   ListGlobalRulestackCountriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listGlobalRulestackCountries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGlobalRulestackCountriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listGlobalRulestackCountries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGlobalRulestackCountriesResult.fromMap);
 }
 
 /// List of Firewalls associated with Rulestack
@@ -833,15 +896,18 @@ Future<ListGlobalRulestackFirewallsResult> listGlobalRulestackFirewalls(
   return ListGlobalRulestackFirewallsResult.fromMap(result);
 }
 
-pulumi.Output<ListGlobalRulestackFirewallsResult> listGlobalRulestackFirewallsOutput(
+pulumi.Output<ListGlobalRulestackFirewallsResult>
+listGlobalRulestackFirewallsOutput(
   ListGlobalRulestackFirewallsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listGlobalRulestackFirewalls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGlobalRulestackFirewallsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listGlobalRulestackFirewalls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGlobalRulestackFirewallsResult.fromMap);
 }
 
 /// List predefined URL categories for rulestack
@@ -851,7 +917,8 @@ pulumi.Output<ListGlobalRulestackFirewallsResult> listGlobalRulestackFirewallsOu
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_list_global_rulestack_predefined_url_categories_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListGlobalRulestackPredefinedUrlCategoriesResult> listGlobalRulestackPredefinedUrlCategories(
+Future<ListGlobalRulestackPredefinedUrlCategoriesResult>
+listGlobalRulestackPredefinedUrlCategories(
   ListGlobalRulestackPredefinedUrlCategoriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -864,15 +931,18 @@ Future<ListGlobalRulestackPredefinedUrlCategoriesResult> listGlobalRulestackPred
   return ListGlobalRulestackPredefinedUrlCategoriesResult.fromMap(result);
 }
 
-pulumi.Output<ListGlobalRulestackPredefinedUrlCategoriesResult> listGlobalRulestackPredefinedUrlCategoriesOutput(
+pulumi.Output<ListGlobalRulestackPredefinedUrlCategoriesResult>
+listGlobalRulestackPredefinedUrlCategoriesOutput(
   ListGlobalRulestackPredefinedUrlCategoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listGlobalRulestackPredefinedUrlCategories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGlobalRulestackPredefinedUrlCategoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listGlobalRulestackPredefinedUrlCategories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGlobalRulestackPredefinedUrlCategoriesResult.fromMap);
 }
 
 /// List the security services for rulestack
@@ -882,7 +952,8 @@ pulumi.Output<ListGlobalRulestackPredefinedUrlCategoriesResult> listGlobalRulest
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_list_global_rulestack_security_services_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListGlobalRulestackSecurityServicesResult> listGlobalRulestackSecurityServices(
+Future<ListGlobalRulestackSecurityServicesResult>
+listGlobalRulestackSecurityServices(
   ListGlobalRulestackSecurityServicesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -895,15 +966,18 @@ Future<ListGlobalRulestackSecurityServicesResult> listGlobalRulestackSecuritySer
   return ListGlobalRulestackSecurityServicesResult.fromMap(result);
 }
 
-pulumi.Output<ListGlobalRulestackSecurityServicesResult> listGlobalRulestackSecurityServicesOutput(
+pulumi.Output<ListGlobalRulestackSecurityServicesResult>
+listGlobalRulestackSecurityServicesOutput(
   ListGlobalRulestackSecurityServicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listGlobalRulestackSecurityServices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListGlobalRulestackSecurityServicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listGlobalRulestackSecurityServices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListGlobalRulestackSecurityServicesResult.fromMap);
 }
 
 /// Get the list of advanced security objects
@@ -913,7 +987,8 @@ pulumi.Output<ListGlobalRulestackSecurityServicesResult> listGlobalRulestackSecu
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_list_local_rulestack_advanced_security_objects_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListLocalRulestackAdvancedSecurityObjectsResult> listLocalRulestackAdvancedSecurityObjects(
+Future<ListLocalRulestackAdvancedSecurityObjectsResult>
+listLocalRulestackAdvancedSecurityObjects(
   ListLocalRulestackAdvancedSecurityObjectsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -926,15 +1001,18 @@ Future<ListLocalRulestackAdvancedSecurityObjectsResult> listLocalRulestackAdvanc
   return ListLocalRulestackAdvancedSecurityObjectsResult.fromMap(result);
 }
 
-pulumi.Output<ListLocalRulestackAdvancedSecurityObjectsResult> listLocalRulestackAdvancedSecurityObjectsOutput(
+pulumi.Output<ListLocalRulestackAdvancedSecurityObjectsResult>
+listLocalRulestackAdvancedSecurityObjectsOutput(
   ListLocalRulestackAdvancedSecurityObjectsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listLocalRulestackAdvancedSecurityObjects',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLocalRulestackAdvancedSecurityObjectsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listLocalRulestackAdvancedSecurityObjects',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLocalRulestackAdvancedSecurityObjectsResult.fromMap);
 }
 
 /// List of AppIds for LocalRulestack ApiVersion
@@ -961,11 +1039,13 @@ pulumi.Output<ListLocalRulestackAppIdsResult> listLocalRulestackAppIdsOutput(
   ListLocalRulestackAppIdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listLocalRulestackAppIds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLocalRulestackAppIdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listLocalRulestackAppIds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLocalRulestackAppIdsResult.fromMap);
 }
 
 /// List of countries for Rulestack
@@ -988,15 +1068,18 @@ Future<ListLocalRulestackCountriesResult> listLocalRulestackCountries(
   return ListLocalRulestackCountriesResult.fromMap(result);
 }
 
-pulumi.Output<ListLocalRulestackCountriesResult> listLocalRulestackCountriesOutput(
+pulumi.Output<ListLocalRulestackCountriesResult>
+listLocalRulestackCountriesOutput(
   ListLocalRulestackCountriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listLocalRulestackCountries',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLocalRulestackCountriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listLocalRulestackCountries',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLocalRulestackCountriesResult.fromMap);
 }
 
 /// List of Firewalls associated with Rulestack
@@ -1019,15 +1102,18 @@ Future<ListLocalRulestackFirewallsResult> listLocalRulestackFirewalls(
   return ListLocalRulestackFirewallsResult.fromMap(result);
 }
 
-pulumi.Output<ListLocalRulestackFirewallsResult> listLocalRulestackFirewallsOutput(
+pulumi.Output<ListLocalRulestackFirewallsResult>
+listLocalRulestackFirewallsOutput(
   ListLocalRulestackFirewallsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listLocalRulestackFirewalls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLocalRulestackFirewallsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listLocalRulestackFirewalls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLocalRulestackFirewallsResult.fromMap);
 }
 
 /// List predefined URL categories for rulestack
@@ -1037,7 +1123,8 @@ pulumi.Output<ListLocalRulestackFirewallsResult> listLocalRulestackFirewallsOutp
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_list_local_rulestack_predefined_url_categories_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListLocalRulestackPredefinedUrlCategoriesResult> listLocalRulestackPredefinedUrlCategories(
+Future<ListLocalRulestackPredefinedUrlCategoriesResult>
+listLocalRulestackPredefinedUrlCategories(
   ListLocalRulestackPredefinedUrlCategoriesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1050,15 +1137,18 @@ Future<ListLocalRulestackPredefinedUrlCategoriesResult> listLocalRulestackPredef
   return ListLocalRulestackPredefinedUrlCategoriesResult.fromMap(result);
 }
 
-pulumi.Output<ListLocalRulestackPredefinedUrlCategoriesResult> listLocalRulestackPredefinedUrlCategoriesOutput(
+pulumi.Output<ListLocalRulestackPredefinedUrlCategoriesResult>
+listLocalRulestackPredefinedUrlCategoriesOutput(
   ListLocalRulestackPredefinedUrlCategoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listLocalRulestackPredefinedUrlCategories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLocalRulestackPredefinedUrlCategoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listLocalRulestackPredefinedUrlCategories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLocalRulestackPredefinedUrlCategoriesResult.fromMap);
 }
 
 /// List the security services for rulestack
@@ -1068,7 +1158,8 @@ pulumi.Output<ListLocalRulestackPredefinedUrlCategoriesResult> listLocalRulestac
 /// Other available API versions: 2023-09-01, 2023-10-10-preview, 2024-01-19-preview, 2024-02-07-preview, 2025-02-06-preview, 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_cloudngfw_list_local_rulestack_security_services_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListLocalRulestackSecurityServicesResult> listLocalRulestackSecurityServices(
+Future<ListLocalRulestackSecurityServicesResult>
+listLocalRulestackSecurityServices(
   ListLocalRulestackSecurityServicesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1081,15 +1172,18 @@ Future<ListLocalRulestackSecurityServicesResult> listLocalRulestackSecurityServi
   return ListLocalRulestackSecurityServicesResult.fromMap(result);
 }
 
-pulumi.Output<ListLocalRulestackSecurityServicesResult> listLocalRulestackSecurityServicesOutput(
+pulumi.Output<ListLocalRulestackSecurityServicesResult>
+listLocalRulestackSecurityServicesOutput(
   ListLocalRulestackSecurityServicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listLocalRulestackSecurityServices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListLocalRulestackSecurityServicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listLocalRulestackSecurityServices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListLocalRulestackSecurityServicesResult.fromMap);
 }
 
 /// Cloud Manager Tenant
@@ -1098,8 +1192,8 @@ pulumi.Output<ListLocalRulestackSecurityServicesResult> listLocalRulestackSecuri
 ///
 /// Other available API versions: 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult> listPaloAltoNetworksCloudngfwOperationCloudManagerTenants(
-  {
+Future<ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult>
+listPaloAltoNetworksCloudngfwOperationCloudManagerTenants({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1108,18 +1202,24 @@ Future<ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult> listPalo
     const <String, dynamic>{},
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult.fromMap(result);
+  return ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult> listPaloAltoNetworksCloudngfwOperationCloudManagerTenantsOutput(
-  {
+pulumi.Output<ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult>
+listPaloAltoNetworksCloudngfwOperationCloudManagerTenantsOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listPaloAltoNetworksCloudngfwOperationCloudManagerTenants',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listPaloAltoNetworksCloudngfwOperationCloudManagerTenants',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(
+        ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult.fromMap,
+      );
 }
 
 /// Product serial and status for the service
@@ -1128,8 +1228,8 @@ pulumi.Output<ListPaloAltoNetworksCloudngfwOperationCloudManagerTenantsResult> l
 ///
 /// Other available API versions: 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult> listPaloAltoNetworksCloudngfwOperationProductSerialNumberStatus(
-  {
+Future<ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult>
+listPaloAltoNetworksCloudngfwOperationProductSerialNumberStatus({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1138,18 +1238,27 @@ Future<ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult> li
     const <String, dynamic>{},
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult.fromMap(result);
+  return ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult> listPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusOutput(
-  {
+pulumi.Output<
+  ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult
+>
+listPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listPaloAltoNetworksCloudngfwOperationProductSerialNumberStatus',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listPaloAltoNetworksCloudngfwOperationProductSerialNumberStatus',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(
+        ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusResult
+            .fromMap,
+      );
 }
 
 /// Support information for the service
@@ -1158,8 +1267,8 @@ pulumi.Output<ListPaloAltoNetworksCloudngfwOperationProductSerialNumberStatusRes
 ///
 /// Other available API versions: 2025-07-07-preview, 2025-10-08, 2026-01-26-preview, 2026-05-11-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native cloudngfw [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [options] Invoke options controlling this call.
-Future<ListPaloAltoNetworksCloudngfwOperationSupportInfoResult> listPaloAltoNetworksCloudngfwOperationSupportInfo(
-  {
+Future<ListPaloAltoNetworksCloudngfwOperationSupportInfoResult>
+listPaloAltoNetworksCloudngfwOperationSupportInfo({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -1168,16 +1277,20 @@ Future<ListPaloAltoNetworksCloudngfwOperationSupportInfoResult> listPaloAltoNetw
     const <String, dynamic>{},
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return ListPaloAltoNetworksCloudngfwOperationSupportInfoResult.fromMap(result);
+  return ListPaloAltoNetworksCloudngfwOperationSupportInfoResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<ListPaloAltoNetworksCloudngfwOperationSupportInfoResult> listPaloAltoNetworksCloudngfwOperationSupportInfoOutput(
-  {
+pulumi.Output<ListPaloAltoNetworksCloudngfwOperationSupportInfoResult>
+listPaloAltoNetworksCloudngfwOperationSupportInfoOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudngfw:listPaloAltoNetworksCloudngfwOperationSupportInfo',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListPaloAltoNetworksCloudngfwOperationSupportInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudngfw:listPaloAltoNetworksCloudngfwOperationSupportInfo',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListPaloAltoNetworksCloudngfwOperationSupportInfoResult.fromMap);
 }

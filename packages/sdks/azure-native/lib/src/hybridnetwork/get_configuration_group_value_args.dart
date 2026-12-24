@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationGroupValue.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_get_configuration_group_value_args_doc}
-class GetConfigurationGroupValueArgs {
+class const GetConfigurationGroupValueArgs({
   /// The name of the configuration group value.
-  final pulumi.Input<String> configurationGroupValueName;
+  required final pulumi.Input<String> configurationGroupValueName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConfigurationGroupValueArgs].
-  /// [configurationGroupValueName] The name of the configuration group value.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConfigurationGroupValueArgs({
-    required this.configurationGroupValueName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationGroupValueName': configurationGroupValueName,
@@ -27,10 +20,16 @@ class GetConfigurationGroupValueArgs {
     };
   }
 
-  factory GetConfigurationGroupValueArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationGroupValueArgs(
-      configurationGroupValueName: pulumi.Input.fromValue(map['configurationGroupValueName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationGroupValueName: pulumi.decodeInput(
+        map['configurationGroupValueName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metric computation method to use for validation metrics in image tasks.
-enum ValidationMetricType implements pulumi.PulumiEnum<String> {
+enum ValidationMetricType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   coco("Coco"),
   voc("Voc"),
   cocoVoc("CocoVoc");
 
-  const ValidationMetricType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ValidationMetricType fromValue(String value) {
-    for (final item in ValidationMetricType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ValidationMetricType value: $value');
-  }
+  static ValidationMetricType fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Coco" => .coco,
+    "Voc" => .voc,
+    "CocoVoc" => .cocoVoc,
+    _ => throw ArgumentError('Unknown ValidationMetricType value: $value'),
+  };
 }

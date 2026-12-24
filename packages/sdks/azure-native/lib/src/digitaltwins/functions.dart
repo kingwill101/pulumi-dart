@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_digital_twin_args.dart';
 import 'get_digital_twin_result.dart';
 import 'get_digital_twins_endpoint_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetDigitalTwinResult> getDigitalTwinOutput(
   GetDigitalTwinArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:digitaltwins:getDigitalTwin',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDigitalTwinResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:digitaltwins:getDigitalTwin',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDigitalTwinResult.fromMap);
 }
 
 /// Get DigitalTwinsInstances Endpoint.
@@ -59,11 +62,13 @@ pulumi.Output<GetDigitalTwinsEndpointResult> getDigitalTwinsEndpointOutput(
   GetDigitalTwinsEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:digitaltwins:getDigitalTwinsEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDigitalTwinsEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:digitaltwins:getDigitalTwinsEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDigitalTwinsEndpointResult.fromMap);
 }
 
 /// Get private endpoint connection properties for the given private endpoint.
@@ -84,15 +89,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:digitaltwins:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:digitaltwins:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get the description of an existing time series database connection.
@@ -113,13 +121,16 @@ Future<GetTimeSeriesDatabaseConnectionResult> getTimeSeriesDatabaseConnection(
   return GetTimeSeriesDatabaseConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetTimeSeriesDatabaseConnectionResult> getTimeSeriesDatabaseConnectionOutput(
+pulumi.Output<GetTimeSeriesDatabaseConnectionResult>
+getTimeSeriesDatabaseConnectionOutput(
   GetTimeSeriesDatabaseConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:digitaltwins:getTimeSeriesDatabaseConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTimeSeriesDatabaseConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:digitaltwins:getTimeSeriesDatabaseConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTimeSeriesDatabaseConnectionResult.fromMap);
 }

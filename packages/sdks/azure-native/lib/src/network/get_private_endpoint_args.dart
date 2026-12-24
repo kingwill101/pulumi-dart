@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_private_endpoint_args_doc}
-class GetPrivateEndpointArgs {
+class const GetPrivateEndpointArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the private endpoint.
-  final pulumi.Input<String> privateEndpointName;
+  required final pulumi.Input<String> privateEndpointName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateEndpointArgs].
-  /// [expand] Expands referenced resources.
-  /// [privateEndpointName] The name of the private endpoint.
-  /// [resourceGroupName] The name of the resource group.
-  const GetPrivateEndpointArgs({
-    this.expand,
-    required this.privateEndpointName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetPrivateEndpointArgs {
     };
   }
 
-  factory GetPrivateEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateEndpointName: pulumi.Input.fromValue(map['privateEndpointName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      privateEndpointName: pulumi.decodeInput(
+        map['privateEndpointName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

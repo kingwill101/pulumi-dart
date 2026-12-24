@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The password that will be used for authenticating the token of a container registry.
-class TokenPasswordResponse {
+class const TokenPasswordResponse({
   /// The creation datetime of the password.
-  final pulumi.Input<String?>? creationTime;
+  final pulumi.Input<String?>? creationTime,
+
   /// The expiry datetime of the password.
-  final pulumi.Input<String?>? expiry;
+  final pulumi.Input<String?>? expiry,
+
   /// The password name "password1" or "password2"
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The password value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [TokenPasswordResponse].
-  /// [creationTime] The creation datetime of the password.
-  /// [expiry] The expiry datetime of the password.
-  /// [name] The password name "password1" or "password2"
-  /// [value] The password value.
-  const TokenPasswordResponse({
-    this.creationTime,
-    this.expiry,
-    this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creationTime': ?creationTime,
@@ -34,12 +25,15 @@ class TokenPasswordResponse {
     };
   }
 
-  factory TokenPasswordResponse.fromMap(Map<String, dynamic> map) {
-    return TokenPasswordResponse(
-      creationTime: (() { final guardedValue = map['creationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiry: (() { final guardedValue = map['expiry']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationTime: pulumi.decodeOptionalInput(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      expiry: pulumi.decodeOptionalInput(map['expiry'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

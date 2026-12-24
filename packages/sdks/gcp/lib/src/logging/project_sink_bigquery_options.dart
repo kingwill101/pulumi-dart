@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectSinkBigqueryOptions {
+class const ProjectSinkBigqueryOptions({
   /// Whether to use [BigQuery's partition tables](https://cloud.google.com/bigquery/docs/partitioned-tables).
   /// By default, Logging creates dated tables based on the log entries' timestamps, e.g. `syslog20170523`. With partitioned
   /// tables the date suffix is no longer present and [special query syntax](https://cloud.google.com/bigquery/docs/querying-partitioned-tables)
   /// has to be used instead. In both cases, tables are sharded based on UTC timezone.
-  final pulumi.Input<bool> usePartitionedTables;
-
-  /// Creates a new [ProjectSinkBigqueryOptions].
-  /// [usePartitionedTables] Whether to use [BigQuery's partition tables](https://cloud.google.com/bigquery/docs/partitioned-tables).
-  const ProjectSinkBigqueryOptions({
-    required this.usePartitionedTables,
-  });
-
+  required final pulumi.Input<bool> usePartitionedTables,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'usePartitionedTables': usePartitionedTables,
-    };
+    return <String, dynamic>{'usePartitionedTables': usePartitionedTables};
   }
 
-  factory ProjectSinkBigqueryOptions.fromMap(Map<String, dynamic> map) {
-    return ProjectSinkBigqueryOptions(
-      usePartitionedTables: pulumi.Input.fromValue(map['usePartitionedTables'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      usePartitionedTables: pulumi.decodeInput(
+        map['usePartitionedTables'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

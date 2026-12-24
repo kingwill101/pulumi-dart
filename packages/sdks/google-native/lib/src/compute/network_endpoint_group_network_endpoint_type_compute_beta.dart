@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of network endpoints in this network endpoint group. Can be one of GCE_VM_IP, GCE_VM_IP_PORT, NON_GCP_PRIVATE_IP_PORT, INTERNET_FQDN_PORT, INTERNET_IP_PORT, SERVERLESS, PRIVATE_SERVICE_CONNECT.
-enum NetworkEndpointGroupNetworkEndpointTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum NetworkEndpointGroupNetworkEndpointTypeComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   gceVmIp("GCE_VM_IP"),
   gceVmIpPort("GCE_VM_IP_PORT"),
   internetFqdnPort("INTERNET_FQDN_PORT"),
@@ -10,16 +12,18 @@ enum NetworkEndpointGroupNetworkEndpointTypeComputeBeta implements pulumi.Pulumi
   privateServiceConnect("PRIVATE_SERVICE_CONNECT"),
   serverless("SERVERLESS");
 
-  const NetworkEndpointGroupNetworkEndpointTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkEndpointGroupNetworkEndpointTypeComputeBeta fromValue(String value) {
-    for (final item in NetworkEndpointGroupNetworkEndpointTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkEndpointGroupNetworkEndpointTypeComputeBeta value: $value');
-  }
+  static NetworkEndpointGroupNetworkEndpointTypeComputeBeta fromValue(
+    String value,
+  ) => switch (value) {
+    "GCE_VM_IP" => .gceVmIp,
+    "GCE_VM_IP_PORT" => .gceVmIpPort,
+    "INTERNET_FQDN_PORT" => .internetFqdnPort,
+    "INTERNET_IP_PORT" => .internetIpPort,
+    "NON_GCP_PRIVATE_IP_PORT" => .nonGcpPrivateIpPort,
+    "PRIVATE_SERVICE_CONNECT" => .privateServiceConnect,
+    "SERVERLESS" => .serverless,
+    _ => throw ArgumentError(
+      'Unknown NetworkEndpointGroupNetworkEndpointTypeComputeBeta value: $value',
+    ),
+  };
 }

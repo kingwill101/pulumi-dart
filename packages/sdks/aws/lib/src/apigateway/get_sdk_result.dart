@@ -1,44 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSdk.
-class GetSdkResult {
+class const GetSdkResult({
   /// SDK as a string.
-  final String? body;
+  final String? body,
+
   /// Content-disposition header value in the HTTP response.
-  final String? contentDisposition;
+  final String? contentDisposition,
+
   /// Content-type header value in the HTTP response.
-  final String? contentType;
+  final String? contentType,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final Map<String, String>? parameters;
-  final String? region;
-  final String? restApiId;
-  final String? sdkType;
-  final String? stageName;
-
-  /// Creates a new [GetSdkResult].
-  /// [body] SDK as a string.
-  /// [contentDisposition] Content-disposition header value in the HTTP response.
-  /// [contentType] Content-type header value in the HTTP response.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [parameters] Optional.
-  /// [region] Optional.
-  /// [restApiId] Optional.
-  /// [sdkType] Optional.
-  /// [stageName] Optional.
-  const GetSdkResult({
-    this.body,
-    this.contentDisposition,
-    this.contentType,
-    this.id,
-    this.parameters,
-    this.region,
-    this.restApiId,
-    this.sdkType,
-    this.stageName,
-  });
-
+  final String? id,
+  final Map<String, String>? parameters,
+  final String? region,
+  final String? restApiId,
+  final String? sdkType,
+  final String? stageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': ?body,
@@ -53,17 +35,26 @@ class GetSdkResult {
     };
   }
 
-  factory GetSdkResult.fromMap(Map<String, dynamic> map) {
-    return GetSdkResult(
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentDisposition: (() { final guardedValue = map['contentDisposition']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      restApiId: (() { final guardedValue = map['restApiId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sdkType: (() { final guardedValue = map['sdkType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stageName: (() { final guardedValue = map['stageName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeOptional(map['body'], pulumi.decodeString),
+      contentDisposition: pulumi.decodeOptional(
+        map['contentDisposition'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      parameters: pulumi.decodeOptional(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      restApiId: pulumi.decodeOptional(map['restApiId'], pulumi.decodeString),
+      sdkType: pulumi.decodeOptional(map['sdkType'], pulumi.decodeString),
+      stageName: pulumi.decodeOptional(map['stageName'], pulumi.decodeString),
     );
   }
 }

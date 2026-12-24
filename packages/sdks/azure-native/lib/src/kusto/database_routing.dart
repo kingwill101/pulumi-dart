@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indication for database routing information from the data connection, by default only database routing information is allowed
-enum DatabaseRouting implements pulumi.PulumiEnum<String> {
+enum DatabaseRouting(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSingle("Single"),
   valueMulti("Multi");
 
-  const DatabaseRouting(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DatabaseRouting fromValue(String value) {
-    for (final item in DatabaseRouting.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DatabaseRouting value: $value');
-  }
+  static DatabaseRouting fromValue(String value) => switch (value) {
+    "Single" => .valueSingle,
+    "Multi" => .valueMulti,
+    _ => throw ArgumentError('Unknown DatabaseRouting value: $value'),
+  };
 }

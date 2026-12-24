@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWorkspaceNotebookKeys.
-class ListWorkspaceNotebookKeysResult {
+class const ListWorkspaceNotebookKeysResult({
   /// The primary access key of the Notebook
-  final String? primaryAccessKey;
+  final String? primaryAccessKey,
+
   /// The secondary access key of the Notebook
-  final String? secondaryAccessKey;
-
-  /// Creates a new [ListWorkspaceNotebookKeysResult].
-  /// [primaryAccessKey] The primary access key of the Notebook
-  /// [secondaryAccessKey] The secondary access key of the Notebook
-  const ListWorkspaceNotebookKeysResult({
-    this.primaryAccessKey,
-    this.secondaryAccessKey,
-  });
-
+  final String? secondaryAccessKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryAccessKey': ?primaryAccessKey,
@@ -23,10 +17,16 @@ class ListWorkspaceNotebookKeysResult {
     };
   }
 
-  factory ListWorkspaceNotebookKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListWorkspaceNotebookKeysResult(
-      primaryAccessKey: (() { final guardedValue = map['primaryAccessKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryAccessKey: (() { final guardedValue = map['secondaryAccessKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryAccessKey: pulumi.decodeOptional(
+        map['primaryAccessKey'],
+        pulumi.decodeString,
+      ),
+      secondaryAccessKey: pulumi.decodeOptional(
+        map['secondaryAccessKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

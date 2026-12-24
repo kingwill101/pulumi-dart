@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Test coverage for the endpoint.
-enum CoverageLevel implements pulumi.PulumiEnum<String> {
+enum CoverageLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDefault("Default"),
   valueLow("Low"),
   valueBelowAverage("BelowAverage"),
@@ -9,16 +10,13 @@ enum CoverageLevel implements pulumi.PulumiEnum<String> {
   valueAboveAverage("AboveAverage"),
   valueFull("Full");
 
-  const CoverageLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CoverageLevel fromValue(String value) {
-    for (final item in CoverageLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CoverageLevel value: $value');
-  }
+  static CoverageLevel fromValue(String value) => switch (value) {
+    "Default" => .valueDefault,
+    "Low" => .valueLow,
+    "BelowAverage" => .valueBelowAverage,
+    "Average" => .valueAverage,
+    "AboveAverage" => .valueAboveAverage,
+    "Full" => .valueFull,
+    _ => throw ArgumentError('Unknown CoverageLevel value: $value'),
+  };
 }

@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getView.
-class GetViewResult {
+class const GetViewResult({
   /// The time at which this view was created.
-  final String? createTime;
+  final String? createTime,
+
   /// The human-readable display name of the view.
-  final String? displayName;
+  final String? displayName,
+
   /// Immutable. The resource name of the view. Format: projects/{project}/locations/{location}/views/{view}
-  final String? name;
+  final String? name,
+
   /// The most recent time at which the view was updated.
-  final String? updateTime;
+  final String? updateTime,
+
   /// String with specific view properties, must be non-empty.
-  final String? value;
-
-  /// Creates a new [GetViewResult].
-  /// [createTime] The time at which this view was created.
-  /// [displayName] The human-readable display name of the view.
-  /// [name] Immutable. The resource name of the view. Format: projects/{project}/locations/{location}/views/{view}
-  /// [updateTime] The most recent time at which the view was updated.
-  /// [value] String with specific view properties, must be non-empty.
-  const GetViewResult({
-    this.createTime,
-    this.displayName,
-    this.name,
-    this.updateTime,
-    this.value,
-  });
-
+  final String? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -38,13 +29,16 @@ class GetViewResult {
     };
   }
 
-  factory GetViewResult.fromMap(Map<String, dynamic> map) {
-    return GetViewResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

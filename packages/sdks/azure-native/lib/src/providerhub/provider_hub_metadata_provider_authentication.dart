@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The provider authentication.
-class ProviderHubMetadataProviderAuthentication {
+class const ProviderHubMetadataProviderAuthentication({
   /// The allowed audiences.
-  final pulumi.Input<List<String>> allowedAudiences;
-
-  /// Creates a new [ProviderHubMetadataProviderAuthentication].
-  /// [allowedAudiences] The allowed audiences.
-  const ProviderHubMetadataProviderAuthentication({
-    required this.allowedAudiences,
-  });
-
+  required final pulumi.Input<List<String>> allowedAudiences,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedAudiences': allowedAudiences,
-    };
+    return <String, dynamic>{'allowedAudiences': allowedAudiences};
   }
 
-  factory ProviderHubMetadataProviderAuthentication.fromMap(Map<String, dynamic> map) {
-    return ProviderHubMetadataProviderAuthentication(
-      allowedAudiences: pulumi.Input.fromValue((map['allowedAudiences'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedAudiences: pulumi.decodeInput(
+        map['allowedAudiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

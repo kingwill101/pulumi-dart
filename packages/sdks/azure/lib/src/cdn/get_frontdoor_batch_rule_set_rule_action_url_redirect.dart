@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleActionUrlRedirect {
+class const GetFrontdoorBatchRuleSetRuleActionUrlRedirect({
   /// The destination fragment for the redirect action.
-  final pulumi.Input<String> destinationFragment;
+  required final pulumi.Input<String> destinationFragment,
+
   /// The destination host name for the redirect action.
-  final pulumi.Input<String> destinationHostName;
+  required final pulumi.Input<String> destinationHostName,
+
   /// The destination path for the rewrite action.
-  final pulumi.Input<String> destinationPath;
+  required final pulumi.Input<String> destinationPath,
+
   /// One or more `queryString` blocks as defined below.
-  final pulumi.Input<String> queryString;
+  required final pulumi.Input<String> queryString,
+
   /// The redirect protocol for the redirect action.
-  final pulumi.Input<String> redirectProtocol;
+  required final pulumi.Input<String> redirectProtocol,
+
   /// The redirect type for the redirect action.
-  final pulumi.Input<String> redirectType;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleActionUrlRedirect].
-  /// [destinationFragment] The destination fragment for the redirect action.
-  /// [destinationHostName] The destination host name for the redirect action.
-  /// [destinationPath] The destination path for the rewrite action.
-  /// [queryString] One or more `queryString` blocks as defined below.
-  /// [redirectProtocol] The redirect protocol for the redirect action.
-  /// [redirectType] The redirect type for the redirect action.
-  const GetFrontdoorBatchRuleSetRuleActionUrlRedirect({
-    required this.destinationFragment,
-    required this.destinationHostName,
-    required this.destinationPath,
-    required this.queryString,
-    required this.redirectProtocol,
-    required this.redirectType,
-  });
-
+  required final pulumi.Input<String> redirectType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationFragment': destinationFragment,
@@ -43,14 +32,29 @@ class GetFrontdoorBatchRuleSetRuleActionUrlRedirect {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetRuleActionUrlRedirect.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleActionUrlRedirect(
-      destinationFragment: pulumi.Input.fromValue(map['destinationFragment'] as String),
-      destinationHostName: pulumi.Input.fromValue(map['destinationHostName'] as String),
-      destinationPath: pulumi.Input.fromValue(map['destinationPath'] as String),
-      queryString: pulumi.Input.fromValue(map['queryString'] as String),
-      redirectProtocol: pulumi.Input.fromValue(map['redirectProtocol'] as String),
-      redirectType: pulumi.Input.fromValue(map['redirectType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationFragment: pulumi.decodeInput(
+        map['destinationFragment'],
+        pulumi.decodeString,
+      ),
+      destinationHostName: pulumi.decodeInput(
+        map['destinationHostName'],
+        pulumi.decodeString,
+      ),
+      destinationPath: pulumi.decodeInput(
+        map['destinationPath'],
+        pulumi.decodeString,
+      ),
+      queryString: pulumi.decodeInput(map['queryString'], pulumi.decodeString),
+      redirectProtocol: pulumi.decodeInput(
+        map['redirectProtocol'],
+        pulumi.decodeString,
+      ),
+      redirectType: pulumi.decodeInput(
+        map['redirectType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

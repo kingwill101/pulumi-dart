@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineStreamWorkerBinding {
+class const PipelineStreamWorkerBinding({
   /// Indicates that the worker binding is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [PipelineStreamWorkerBinding].
-  /// [enabled] Indicates that the worker binding is enabled.
-  const PipelineStreamWorkerBinding({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory PipelineStreamWorkerBinding.fromMap(Map<String, dynamic> map) {
-    return PipelineStreamWorkerBinding(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

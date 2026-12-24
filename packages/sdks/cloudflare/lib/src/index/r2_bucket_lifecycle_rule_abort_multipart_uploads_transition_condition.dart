@@ -2,30 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class R2BucketLifecycleRuleAbortMultipartUploadsTransitionCondition {
-  final pulumi.Input<int> maxAge;
+class const R2BucketLifecycleRuleAbortMultipartUploadsTransitionCondition({
+  required final pulumi.Input<int> maxAge,
+
   /// Available values: "Age".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [R2BucketLifecycleRuleAbortMultipartUploadsTransitionCondition].
-  /// [maxAge] Required.
-  /// [type] Available values: "Age".
-  const R2BucketLifecycleRuleAbortMultipartUploadsTransitionCondition({
-    required this.maxAge,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxAge': maxAge,
-      'type': type,
-    };
+    return <String, dynamic>{'maxAge': maxAge, 'type': type};
   }
 
-  factory R2BucketLifecycleRuleAbortMultipartUploadsTransitionCondition.fromMap(Map<String, dynamic> map) {
-    return R2BucketLifecycleRuleAbortMultipartUploadsTransitionCondition(
-      maxAge: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxAge'])),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxAge: pulumi.decodeInput(map['maxAge'], pulumi.decodeInt),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

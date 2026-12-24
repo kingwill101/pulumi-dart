@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Enrichment.
 /// {@endtemplate}
 /// {@macro pulumi_iot_enrichment_enrichment_args_doc}
-class EnrichmentArgs {
+class const EnrichmentArgs({
   /// The list of endpoints which will be enriched.
-  final pulumi.Input<List<String>> endpointNames;
+  required final pulumi.Input<List<String>> endpointNames,
+
   /// The IoTHub name of the enrichment. Changing this forces a new resource to be created.
-  final pulumi.Input<String> iothubName;
+  required final pulumi.Input<String> iothubName,
+
   /// The key of the enrichment. Changing this forces a new resource to be created.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The name of the resource group under which the IoTHub resource is created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The value of the enrichment. Value can be any static string, the name of the IoT hub sending the message (use `$iothubname`) or information from the device twin (ex: `$twin.tags.latitude`)
-  final pulumi.Input<String> value;
-
-  /// Creates a new [EnrichmentArgs].
-  /// [endpointNames] The list of endpoints which will be enriched.
-  /// [iothubName] The IoTHub name of the enrichment. Changing this forces a new resource to be created.
-  /// [key] The key of the enrichment. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group under which the IoTHub resource is created. Changing this forces a new resource to be created.
-  /// [value] The value of the enrichment. Value can be any static string, the name of the IoT hub sending the message (use `$iothubname`) or information from the device twin (ex: `$twin.tags.latitude`)
-  const EnrichmentArgs({
-    required this.endpointNames,
-    required this.iothubName,
-    required this.key,
-    required this.resourceGroupName,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointNames': endpointNames,
@@ -42,13 +32,19 @@ class EnrichmentArgs {
     };
   }
 
-  factory EnrichmentArgs.fromMap(Map<String, dynamic> map) {
-    return EnrichmentArgs(
-      endpointNames: pulumi.Input.fromValue((map['endpointNames'] as List).cast<String>()),
-      iothubName: pulumi.Input.fromValue(map['iothubName'] as String),
-      key: pulumi.Input.fromValue(map['key'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointNames: pulumi.decodeInput(
+        map['endpointNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      iothubName: pulumi.decodeInput(map['iothubName'], pulumi.decodeString),
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

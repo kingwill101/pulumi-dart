@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackendCredentialsAuthorization {
+class const BackendCredentialsAuthorization({
   /// The authentication Parameter value.
-  final pulumi.Input<String?>? parameter;
+  final pulumi.Input<String?>? parameter,
+
   /// The authentication Scheme name.
-  final pulumi.Input<String?>? scheme;
-
-  /// Creates a new [BackendCredentialsAuthorization].
-  /// [parameter] The authentication Parameter value.
-  /// [scheme] The authentication Scheme name.
-  const BackendCredentialsAuthorization({
-    this.parameter,
-    this.scheme,
-  });
-
+  final pulumi.Input<String?>? scheme,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parameter': ?parameter,
-      'scheme': ?scheme,
-    };
+    return <String, dynamic>{'parameter': ?parameter, 'scheme': ?scheme};
   }
 
-  factory BackendCredentialsAuthorization.fromMap(Map<String, dynamic> map) {
-    return BackendCredentialsAuthorization(
-      parameter: (() { final guardedValue = map['parameter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheme: (() { final guardedValue = map['scheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameter: pulumi.decodeOptionalInput(
+        map['parameter'],
+        pulumi.decodeString,
+      ),
+      scheme: pulumi.decodeOptionalInput(map['scheme'], pulumi.decodeString),
     );
   }
 }

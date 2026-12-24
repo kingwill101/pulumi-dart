@@ -1,62 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'filter_finding_criteria.dart';
 
 /// Input properties used for looking up and filtering Filter resources.
-class FilterState {
+class const FilterState({
   /// Action that is to be applied to the findings that match the filter. Can be one of `ARCHIVE` or `NOOP`.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// ARN of the GuardDuty filter.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Description of the filter.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// ID of a GuardDuty detector, attached to your account.
-  final pulumi.Input<String?>? detectorId;
+  final pulumi.Input<String?>? detectorId,
+
   /// Criteria to be used in the filter for querying findings. Contains one or more `criterion` blocks, documented below.
-  final pulumi.Input<FilterFindingCriteria?>? findingCriteria;
+  final pulumi.Input<FilterFindingCriteria?>? findingCriteria,
+
   /// Name of your filter.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the findings.
-  final pulumi.Input<int?>? rank;
+  final pulumi.Input<int?>? rank,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Tags that you want to add to the Filter resource. A tag consists of a key and a value. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [FilterState].
-  /// [action] Action that is to be applied to the findings that match the filter. Can be one of `ARCHIVE` or `NOOP`.
-  /// [arn] ARN of the GuardDuty filter.
-  /// [description] Description of the filter.
-  /// [detectorId] ID of a GuardDuty detector, attached to your account.
-  /// [findingCriteria] Criteria to be used in the filter for querying findings. Contains one or more `criterion` blocks, documented below.
-  /// [name] Name of your filter.
-  /// [rank] Position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the findings.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Tags that you want to add to the Filter resource. A tag consists of a key and a value. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const FilterState({
-    this.action,
-    this.arn,
-    this.description,
-    this.detectorId,
-    this.findingCriteria,
-    this.name,
-    this.rank,
-    this.region,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
       'arn': ?arn,
       'description': ?description,
       'detectorId': ?detectorId,
-      'findingCriteria': ?pulumi.Input.mapOptionalInputValue<FilterFindingCriteria, Map<String, dynamic>>(findingCriteria, (value) => value.toMap()),
+      'findingCriteria':
+          ?pulumi.Input.mapOptionalInputValue<
+            FilterFindingCriteria,
+            Map<String, dynamic>
+          >(findingCriteria, (value) => value.toMap()),
       'name': ?name,
       'rank': ?rank,
       'region': ?region,
@@ -65,18 +55,33 @@ class FilterState {
     };
   }
 
-  factory FilterState.fromMap(Map<String, dynamic> map) {
-    return FilterState(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      detectorId: (() { final guardedValue = map['detectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      findingCriteria: (() { final guardedValue = map['findingCriteria']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FilterFindingCriteria.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rank: (() { final guardedValue = map['rank']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      detectorId: pulumi.decodeOptionalInput(
+        map['detectorId'],
+        pulumi.decodeString,
+      ),
+      findingCriteria: pulumi.decodeOptionalObjectInput(
+        map['findingCriteria'],
+        FilterFindingCriteria.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      rank: pulumi.decodeOptionalInput(map['rank'], pulumi.decodeInt),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_feature_store_entity_type_iam_binding_args.dart';
 import 'ai_feature_store_entity_type_iam_binding_condition.dart';
 import 'ai_feature_store_entity_type_iam_binding_state.dart';
@@ -964,13 +965,18 @@ import 'ai_feature_store_entity_type_iam_binding_state.dart';
 /// &gt; **Custom Roles** If you're importing a IAM resource with a custom role, make sure to use the
 /// full name of the custom role, e.g. `[projects/my-project|organizations/my-org]/roles/my-custom-role`.
 class AiFeatureStoreEntityTypeIamBinding extends pulumi.CustomResource {
-  late final pulumi.Output<AiFeatureStoreEntityTypeIamBindingCondition?> condition;
+  late final pulumi.Output<AiFeatureStoreEntityTypeIamBindingCondition?>
+  condition;
+
   /// Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> entitytype;
+
   /// (Computed) The etag of the IAM policy.
   late final pulumi.Output<String> etag;
+
   /// The name of the Featurestore to use, in the format projects/{project}/locations/{location}/featurestores/{featurestore}. Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> featurestore;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -984,6 +990,7 @@ class AiFeatureStoreEntityTypeIamBinding extends pulumi.CustomResource {
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
   late final pulumi.Output<List<String>> members;
+
   /// The role that should be applied. Only one
   /// `gcp.vertex.AiFeatureStoreEntityTypeIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
@@ -998,16 +1005,28 @@ class AiFeatureStoreEntityTypeIamBinding extends pulumi.CustomResource {
     AiFeatureStoreEntityTypeIamBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiFeatureStoreEntityTypeIamBinding:AiFeatureStoreEntityTypeIamBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    condition = registerOutput<AiFeatureStoreEntityTypeIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureStoreEntityTypeIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiFeatureStoreEntityTypeIamBinding:AiFeatureStoreEntityTypeIamBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    condition = registerOutput<AiFeatureStoreEntityTypeIamBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiFeatureStoreEntityTypeIamBindingCondition.fromMap,
+      ),
+    );
     entitytype = registerOutput<String>('entitytype');
     etag = registerOutput<String>('etag');
     featurestore = registerOutput<String>('featurestore');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     role = registerOutput<String>('role');
   }
 
@@ -1030,16 +1049,28 @@ class AiFeatureStoreEntityTypeIamBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiFeatureStoreEntityTypeIamBinding:AiFeatureStoreEntityTypeIamBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    condition = registerOutput<AiFeatureStoreEntityTypeIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureStoreEntityTypeIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiFeatureStoreEntityTypeIamBinding:AiFeatureStoreEntityTypeIamBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    condition = registerOutput<AiFeatureStoreEntityTypeIamBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiFeatureStoreEntityTypeIamBindingCondition.fromMap,
+      ),
+    );
     entitytype = registerOutput<String>('entitytype');
     etag = registerOutput<String>('etag');
     featurestore = registerOutput<String>('featurestore');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     role = registerOutput<String>('role');
   }
 
@@ -1052,11 +1083,23 @@ class AiFeatureStoreEntityTypeIamBinding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    condition = registerOutput<AiFeatureStoreEntityTypeIamBindingCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureStoreEntityTypeIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AiFeatureStoreEntityTypeIamBindingCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiFeatureStoreEntityTypeIamBindingCondition.fromMap,
+      ),
+    );
     entitytype = registerOutput<String>('entitytype');
     etag = registerOutput<String>('etag');
     featurestore = registerOutput<String>('featurestore');
-    members = registerOutput<List<String>>('members', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    members = registerOutput<List<String>>(
+      'members',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     role = registerOutput<String>('role');
   }
 }

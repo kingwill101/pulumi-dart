@@ -2,11 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig {
+class const RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig({
   /// Rate limit key name applicable only for the following key types:
   /// HTTP_HEADER -- Name of the HTTP header whose value is taken as the key value.
   /// HTTP_COOKIE -- Name of the HTTP cookie whose value is taken as the key value.
-  final pulumi.Input<String?>? enforceOnKeyName;
+  final pulumi.Input<String?>? enforceOnKeyName,
+
   /// Determines the key to enforce the rateLimitThreshold on. Possible values are:
   /// * ALL: A single rate limit threshold is applied to all the requests matching this rule. This is the default value if "enforceOnKeyConfigs" is not configured.
   /// * IP: The source IP address of the request is the key. Each IP has this limit enforced separately.
@@ -21,16 +22,8 @@ class RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig {
   /// * USER_IP: The IP address of the originating client, which is resolved based on "userIpRequestHeaders" configured with the security policy. If there is no "userIpRequestHeaders" configuration or an IP address cannot be resolved from it, the key type defaults to IP.
   /// * ASN: The autonomous system number of the originating client. If not available, the key type defaults to ALL.
   /// Possible values are: `ALL`, `IP`, `HTTP_HEADER`, `XFF_IP`, `HTTP_COOKIE`, `HTTP_PATH`, `SNI`, `REGION_CODE`, `TLS_JA3_FINGERPRINT`, `TLS_JA4_FINGERPRINT`, `USER_IP`, `ASN`.
-  final pulumi.Input<String?>? enforceOnKeyType;
-
-  /// Creates a new [RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig].
-  /// [enforceOnKeyName] Rate limit key name applicable only for the following key types:
-  /// [enforceOnKeyType] Determines the key to enforce the rateLimitThreshold on. Possible values are:
-  const RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig({
-    this.enforceOnKeyName,
-    this.enforceOnKeyType,
-  });
-
+  final pulumi.Input<String?>? enforceOnKeyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enforceOnKeyName': ?enforceOnKeyName,
@@ -38,10 +31,16 @@ class RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig {
     };
   }
 
-  factory RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig.fromMap(Map<String, dynamic> map) {
-    return RegionSecurityPolicyRuleRateLimitOptionsEnforceOnKeyConfig(
-      enforceOnKeyName: (() { final guardedValue = map['enforceOnKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enforceOnKeyType: (() { final guardedValue = map['enforceOnKeyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforceOnKeyName: pulumi.decodeOptionalInput(
+        map['enforceOnKeyName'],
+        pulumi.decodeString,
+      ),
+      enforceOnKeyType: pulumi.decodeOptionalInput(
+        map['enforceOnKeyType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

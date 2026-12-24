@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The throughput capacity configuration for each partition.
-class CapacityResponse {
+class const CapacityResponse({
   /// Publish throughput capacity per partition in MiB/s. Must be &gt;= 4 and &lt;= 16.
-  final pulumi.Input<int> publishMibPerSec;
+  required final pulumi.Input<int> publishMibPerSec,
+
   /// Subscribe throughput capacity per partition in MiB/s. Must be &gt;= 4 and &lt;= 32.
-  final pulumi.Input<int> subscribeMibPerSec;
-
-  /// Creates a new [CapacityResponse].
-  /// [publishMibPerSec] Publish throughput capacity per partition in MiB/s. Must be &gt;= 4 and &lt;= 16.
-  /// [subscribeMibPerSec] Subscribe throughput capacity per partition in MiB/s. Must be &gt;= 4 and &lt;= 32.
-  const CapacityResponse({
-    required this.publishMibPerSec,
-    required this.subscribeMibPerSec,
-  });
-
+  required final pulumi.Input<int> subscribeMibPerSec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publishMibPerSec': publishMibPerSec,
@@ -24,10 +17,16 @@ class CapacityResponse {
     };
   }
 
-  factory CapacityResponse.fromMap(Map<String, dynamic> map) {
-    return CapacityResponse(
-      publishMibPerSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['publishMibPerSec'])),
-      subscribeMibPerSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['subscribeMibPerSec'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publishMibPerSec: pulumi.decodeInput(
+        map['publishMibPerSec'],
+        pulumi.decodeInt,
+      ),
+      subscribeMibPerSec: pulumi.decodeInput(
+        map['subscribeMibPerSec'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersOverridesCategory {
+class const RulesetRuleActionParametersOverridesCategory({
   /// The action to override rules in the category with.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// The name of the category to override.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// Whether to enable execution of rules in the category.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The sensitivity level to use for rules in the category. This option is only applicable for DDoS phases.
   /// Available values: "default", "medium", "low", "eoff".
-  final pulumi.Input<String?>? sensitivityLevel;
-
-  /// Creates a new [RulesetRuleActionParametersOverridesCategory].
-  /// [action] The action to override rules in the category with.
-  /// [category] The name of the category to override.
-  /// [enabled] Whether to enable execution of rules in the category.
-  /// [sensitivityLevel] The sensitivity level to use for rules in the category. This option is only applicable for DDoS phases.
-  const RulesetRuleActionParametersOverridesCategory({
-    this.action,
-    required this.category,
-    this.enabled,
-    this.sensitivityLevel,
-  });
-
+  final pulumi.Input<String?>? sensitivityLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -34,12 +25,15 @@ class RulesetRuleActionParametersOverridesCategory {
     };
   }
 
-  factory RulesetRuleActionParametersOverridesCategory.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersOverridesCategory(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      category: pulumi.Input.fromValue(map['category'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sensitivityLevel: (() { final guardedValue = map['sensitivityLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      sensitivityLevel: pulumi.decodeOptionalInput(
+        map['sensitivityLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is deprecated and has no effect. Do not use.
-enum ConditionSysComputeBeta implements pulumi.PulumiEnum<String> {
+enum ConditionSysComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   ip("IP"),
   name("NAME"),
   noAttr("NO_ATTR"),
   region("REGION"),
   service("SERVICE");
 
-  const ConditionSysComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConditionSysComputeBeta fromValue(String value) {
-    for (final item in ConditionSysComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConditionSysComputeBeta value: $value');
-  }
+  static ConditionSysComputeBeta fromValue(String value) => switch (value) {
+    "IP" => .ip,
+    "NAME" => .name,
+    "NO_ATTR" => .noAttr,
+    "REGION" => .region,
+    "SERVICE" => .service,
+    _ => throw ArgumentError('Unknown ConditionSysComputeBeta value: $value'),
+  };
 }

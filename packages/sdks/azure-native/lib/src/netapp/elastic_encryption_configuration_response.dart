@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CMK Encryption Configuration
-class ElasticEncryptionConfigurationResponse {
+class const ElasticEncryptionConfigurationResponse({
   /// Pool Encryption Key Source.
-  final pulumi.Input<String> elasticPoolEncryptionKeySource;
+  required final pulumi.Input<String> elasticPoolEncryptionKeySource,
+
   /// The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'.
-  final pulumi.Input<String> keyVaultPrivateEndpointResourceId;
-
-  /// Creates a new [ElasticEncryptionConfigurationResponse].
-  /// [elasticPoolEncryptionKeySource] Pool Encryption Key Source.
-  /// [keyVaultPrivateEndpointResourceId] The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'.
-  const ElasticEncryptionConfigurationResponse({
-    required this.elasticPoolEncryptionKeySource,
-    required this.keyVaultPrivateEndpointResourceId,
-  });
-
+  required final pulumi.Input<String> keyVaultPrivateEndpointResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticPoolEncryptionKeySource': elasticPoolEncryptionKeySource,
@@ -24,10 +17,16 @@ class ElasticEncryptionConfigurationResponse {
     };
   }
 
-  factory ElasticEncryptionConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticEncryptionConfigurationResponse(
-      elasticPoolEncryptionKeySource: pulumi.Input.fromValue(map['elasticPoolEncryptionKeySource'] as String),
-      keyVaultPrivateEndpointResourceId: pulumi.Input.fromValue(map['keyVaultPrivateEndpointResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticPoolEncryptionKeySource: pulumi.decodeInput(
+        map['elasticPoolEncryptionKeySource'],
+        pulumi.decodeString,
+      ),
+      keyVaultPrivateEndpointResourceId: pulumi.decodeInput(
+        map['keyVaultPrivateEndpointResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

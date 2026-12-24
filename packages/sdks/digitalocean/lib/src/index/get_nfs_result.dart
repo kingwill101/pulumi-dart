@@ -1,48 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNfs.
-class GetNfsResult {
+class const GetNfsResult({
   /// The host IP of the NFS server accessible from the associated VPC.
-  final String? host;
+  final String? host,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The mount path for accessing the NFS share.
-  final String? mountPath;
+  final String? mountPath,
+
   /// Name of the NFS share.
-  final String? name;
+  final String? name,
+
   /// The performance tier of the NFS share (`standard` or `high`).
-  final String? performanceTier;
+  final String? performanceTier,
+
   /// The region where the NFS share is located.
-  final String? region;
+  final String? region,
+
   /// The size of the NFS share in GiB.
-  final int? size;
+  final int? size,
+
   /// The current status of the NFS share.
-  final String? status;
-  final List<String>? tags;
-
-  /// Creates a new [GetNfsResult].
-  /// [host] The host IP of the NFS server accessible from the associated VPC.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [mountPath] The mount path for accessing the NFS share.
-  /// [name] Name of the NFS share.
-  /// [performanceTier] The performance tier of the NFS share (`standard` or `high`).
-  /// [region] The region where the NFS share is located.
-  /// [size] The size of the NFS share in GiB.
-  /// [status] The current status of the NFS share.
-  /// [tags] Optional.
-  const GetNfsResult({
-    this.host,
-    this.id,
-    this.mountPath,
-    this.name,
-    this.performanceTier,
-    this.region,
-    this.size,
-    this.status,
-    this.tags,
-  });
-
+  final String? status,
+  final List<String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': ?host,
@@ -57,17 +43,23 @@ class GetNfsResult {
     };
   }
 
-  factory GetNfsResult.fromMap(Map<String, dynamic> map) {
-    return GetNfsResult(
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mountPath: (() { final guardedValue = map['mountPath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      performanceTier: (() { final guardedValue = map['performanceTier']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeOptional(map['host'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      mountPath: pulumi.decodeOptional(map['mountPath'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      performanceTier: pulumi.decodeOptional(
+        map['performanceTier'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeInt),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }
